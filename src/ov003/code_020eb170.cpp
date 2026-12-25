@@ -317,6 +317,14 @@ static inline s32 dec_b4f4(struct Unkov003_020ea02c_2 *a0) {
 struct V_b4f4 {
     s32 a, b;
 };
+struct Quad_b4f4 {
+    struct V_b4f4 xy;
+    struct V_b4f4 zw;
+};
+static inline void set_xy_b4f4(struct Unkov003_020eb4f4T *d, s32 x, s32 y) {
+    d->mUnk_04 = y;
+    d->mUnk_00 = x;
+}
 static inline s32 func_ov003_020eb4f4_inline2(struct Unkov003_020eb4f4Z *p) {
     s32 r = 0;
     s32 v = p->mUnk_1e6;
@@ -325,7 +333,7 @@ static inline s32 func_ov003_020eb4f4_inline2(struct Unkov003_020eb4f4Z *p) {
     }
     return r;
 }
-// non-matching: regs, sched
+// non-matching: order
 s32 func_ov003_020eb4f4(struct Unkov003_020ea02c_2 *a0) {
     struct Unkov003_0211e22c_2 *v1;
     struct Unkov003_020eb4f4U *v2;
@@ -386,7 +394,8 @@ s32 func_ov003_020eb4f4(struct Unkov003_020ea02c_2 *a0) {
                         }
                         if (func_ov003_020eb4f4_inline2(v11) && func_02056c28((struct Unk02056c28 *) v11, 0) != 0) {
                             if (v11->mUnk_242 != 7) {
-                                *(struct Vec3 *) &sp2c = *(struct Vec3 *) &v11->mUnk_218;
+                                set_xy_b4f4(&sp2c, v11->mUnk_218, v11->mUnk_21c);
+                                sp2c.mUnk_08 = v11->mUnk_220;
                                 if (sp2c.mUnk_08 != 0) {
                                     v15 = &a0->mUnk_f8;
                                     if (((UnkVirtuals *) v15)->func_v22(&sp2c) != 0) {
@@ -395,11 +404,9 @@ s32 func_ov003_020eb4f4(struct Unkov003_020ea02c_2 *a0) {
                                     }
                                 }
                             } else {
-                                *(struct V_b4f4 *) &sp1c.mUnk_00 = *(struct V_b4f4 *) &v11->mUnk_208;
-                                *(struct V_b4f4 *) &sp1c.mUnk_08 = *(struct V_b4f4 *) &v11->mUnk_210;
+                                *(struct Quad_b4f4 *) &sp1c = *(struct Quad_b4f4 *) &v11->mUnk_208;
                                 v20 = func_02056c70((struct Unk02056c28 *) v11);
-                                sp10.mUnk_00 = a0->mUnk_2cc;
-                                sp10.mUnk_04 = a0->mUnk_2d0;
+                                set_xy_b4f4(&sp10, a0->mUnk_2cc, a0->mUnk_2d0);
                                 sp10.mUnk_08 = a0->mUnk_2d4 + v20;
                                 if (func_02003be4((void *) &sp1c, (struct Unk02003a90_2 *) &sp10) != 0) {
                                     a0->mUnk_14 = 0x1e;

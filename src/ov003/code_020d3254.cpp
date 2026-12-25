@@ -1489,9 +1489,9 @@ s32 func_ov003_020d3a14(struct Unkov003_020d2284 *a0) {
     return *(u8 *) ((u8 *) a0 + 0x4e) != 0;
 }
 
-static inline struct Unkov003_020dd790 *func_ov003_020d3a5c_inline() {
+static inline struct Unkov003_020dd790 *func_ov003_020d3a5c_inline(struct Unkov003_0211e230 *manager) {
     for (s32 i = 0; i < 4; i++) {
-        struct Unkov003_020dd790 *p = data_ov003_0211e224.mUnk_0c->mUnk_00[i];
+        struct Unkov003_020dd790 *p = manager->mUnk_00[i];
         if (p != 0 && p->mUnk_159 == 1) {
             return p;
         }
@@ -1499,7 +1499,7 @@ static inline struct Unkov003_020dd790 *func_ov003_020d3a5c_inline() {
     return 0;
 }
 
-// non-matching: regs, sched
+// non-matching: order
 void func_ov003_020d3a5c(CCaptureContext *a0) {
     if (!func_ov003_020d40cc(a0)) {
         return;
@@ -1508,7 +1508,7 @@ void func_ov003_020d3a5c(CCaptureContext *a0) {
     u8 *b = (u8 *) &data_020b7ad8;
     struct Unk020b797c *c = &data_020b797c;
     struct Unkov003_020d3254D *d = (struct Unkov003_020d3254D *) (b + 0x28);
-    p = func_ov003_020d3a5c_inline();
+    p = func_ov003_020d3a5c_inline(data_ov003_0211e224.mUnk_0c);
     if (p == 0) {
         return;
     }
@@ -1520,8 +1520,9 @@ void func_ov003_020d3a5c(CCaptureContext *a0) {
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
         d->mUnk_09 = func_ov003_020d52bc((struct Unkov003_020d52bc *) ((u8 *) a0 + 0x60));
+        s32 count = c->mUnk_8a;
         d->mUnk_0a = p->mUnk_8c;
-        d->mUnk_0c = c->mUnk_8a;
+        d->mUnk_0c = count;
         for (s32 i = 0; i < d->mUnk_0c; i++) {
             d->mUnk_10[i] = p->mUnk_20[i].mUnk_0b == 0 ? 1 : 0;
         }
@@ -1530,9 +1531,10 @@ void func_ov003_020d3a5c(CCaptureContext *a0) {
         d->mUnk_05 = c->mUnk_75;
         d->mUnk_06 = v->func_v4();
         d->mUnk_07 = v->func_v6();
+        s32 count = c->mUnk_8a;
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
-        d->mUnk_0c = c->mUnk_8a;
+        d->mUnk_0c = count;
         for (s32 i = 0; i < d->mUnk_0c; i++) {
             d->mUnk_10[i] = 0;
         }

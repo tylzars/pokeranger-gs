@@ -1919,29 +1919,24 @@ s32 CCaptureContext::func_v13() {
     return 1;
 }
 
-struct Unkov003_020d3198Z {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u8 mUnk_0c[0x4];
-};
-
-static inline void func_ov003_020d3198_inline(s32 o, s32 p, u8 n) {
-    u8 b[16];
-    if (*(u8 *) ((u8 *) p + 0xd) == 0) {
-        b[1] = 0xff;
-    } else {
-        b[0] = *(u16 *) ((u8 *) p + 4);
-        b[1] = *(u16 *) ((u8 *) p + 6);
-    }
-    ((s32(*)(...)) func_ov003_020e4824)(o, 0, b, n);
-}
-// non-matching: order
+#pragma opt_propagation off
 void func_ov003_020d3198(s32 a0) {
+    u8 b[16];
     if ((*(u16 *) ((u8 *) a0 + 0x28) & 2) == 0) {
         return;
     }
-    func_ov003_020d3198_inline(*(s32 *) ((u8 *) ((struct Unkov003_020d3198Z *) &data_ov003_0211e224) + 0xc),
-                               func_02001d9c((s32) (((u8 *) &data_020aa19c))), 1);
+    struct Unk02001d9c *link = data_020aa19c.func_02001d9c();
+    s32 count = 1;
+    struct Unkov003_0211e230 *manager = data_ov003_0211e224.mUnk_0c;
+    if (link->mUnk_0d == 0) {
+        b[1] = 0xff;
+    } else {
+        b[0] = link->mUnk_04;
+        b[1] = link->mUnk_06;
+    }
+    func_ov003_020e4824((struct Unkov003_020e4824C **) manager, 0, (struct Unkov003_020e4824B *) b, count);
 }
+#pragma opt_propagation reset
 
 void CCaptureContext::func_ov003_020d3208(s32 a1) {
     s32 v1;

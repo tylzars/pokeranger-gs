@@ -1302,10 +1302,6 @@ static inline BOOL func_ov003_02100de4_inline(struct Unkov003_0211e4dc *a0) {
     return a0->mUnk_14 || a0->mUnk_34;
 }
 
-static inline BOOL func_ov003_02100de4_inline_j(struct Unkov003_0211e4dc *a0) {
-    return a0->mUnk_14 || a0->mUnk_34;
-}
-
 // non-matching: size
 void CSkyContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
@@ -1350,7 +1346,7 @@ void CSkyContext::func_v1(s32 a1) {
     if (mUnk_2278 && func_0200937c(mUnk_2278) == 1) {
         mUnk_2278 = 0;
     }
-    if (func_ov003_02100de4_inline_j((struct Unkov003_0211e4dc *) &mUnk_e08)) {
+    if (mUnk_e08.func_ov002_02115438_inline()) {
         func_0200eb58((struct Unk0200eb58X *) &mUnk_e08);
     }
 }

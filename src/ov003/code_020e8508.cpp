@@ -461,30 +461,26 @@ struct Unkov003_020e88ecZ {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size, frame
+#pragma opt_propagation off
+// non-matching: size
 s32 func_ov003_020e88ec(struct Unkov003_020e88ec_3 *a0, u32 a1, s32 a2) {
-    u8 *v1 __attribute__((aligned(4)));
-    u32 v2;
-    s32 v3;
+    u8 *v1 = a0->mUnk_0d;
+    u32 v2 = v1[a2];
+    s32 v3 = 0;
     s32 v4;
-    s32 v5;
     struct Unkov003_0211e230_22 *v6;
     struct Unkov003_020de054_6 *v7;
-    struct Unkov003_020e78a0_4 *v8;
-    struct Unkov003_020e78a0_4 *v9;
     u8 sp8[8];
     struct Unkov003_020e88ecZ sp0;
 
-    v1 = a0->mUnk_0d;
-    v2 = v1[a2];
-    v3 = 0;
     if (v2 != 0xff) {
         if (a0->mUnk_0d[a1] != 0xff || a1 < v2) {
             a0->mUnk_11[v2] = 0xff;
-            a0->mUnk_11[a1] = a2;
             a0->mUnk_0d[a2] = a1;
+            a0->mUnk_11[a1] = a2;
+        } else {
+            return v3;
         }
-        return v3;
     } else {
         v4 = a0->mUnk_11[a2];
         if (v4 != 0xff) {
@@ -492,7 +488,7 @@ s32 func_ov003_020e88ec(struct Unkov003_020e88ec_3 *a0, u32 a1, s32 a2) {
                 func_ov003_020e8a54((struct Unkov003_020e884c *) a0, a2);
                 return v3;
             }
-            v5 = func_ov003_020e8a68(a0, a2);
+            s32 v5 = func_ov003_020e8a68(a0, a2);
             v1[a2] = a1;
             if (a1 != v5) {
                 a0->mUnk_11[a1] = a2;
@@ -509,7 +505,7 @@ s32 func_ov003_020e88ec(struct Unkov003_020e88ec_3 *a0, u32 a1, s32 a2) {
     func_02052954((struct Unk02052954B *) &v6->mUnk_00[a1]->mUnk_170, (struct Unk02052954_2 *) sp8);
     v7 = v6->mUnk_00[a2];
     if (v7->mUnk_23c == 3) {
-        v8 = &a0->mUnk_1c[a2];
+        struct Unkov003_020e78a0_4 *v8 = &a0->mUnk_1c[a2];
         sp0.mUnk_00 = v8->mUnk_0c;
         sp0.mUnk_04 = v8->mUnk_10;
     } else {
@@ -520,6 +516,7 @@ s32 func_ov003_020e88ec(struct Unkov003_020e88ec_3 *a0, u32 a1, s32 a2) {
     func_ov003_020e7b3c((CCaptureDeltaLine *) &a0->mUnk_1c[a1], (Unk020031ac *) sp8, (Unk020031ac *) &sp0);
     return v3 != 0 ? 2 : 1;
 }
+#pragma opt_propagation reset
 
 void func_ov003_020e8a54(struct Unkov003_020e884c *a0, s32 a1) {
     a0->mUnk_11[a1] = 0xff;

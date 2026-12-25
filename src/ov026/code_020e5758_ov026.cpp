@@ -176,7 +176,10 @@ struct Unkov026_020e5b24Z {
 
 typedef s32 (*FN)(...);
 
-// non-matching: frame, regs, order: 29 words differ (first +0x0)
+struct Slot_e5b24 {
+    s32 a, b;
+};
+// non-matching: regs
 void func_ov026_020e5b24(s32 a0) {
     s32 v7;
     u32 v1 __attribute__((aligned(4)));
@@ -186,21 +189,20 @@ void func_ov026_020e5b24(s32 a0) {
     s32 v8;
     s32 v9;
     s32 v10;
-    u8 sp34[64];
-    u8 sp74[1];
+    struct Slot_e5b24 list[8];
 
-    v1 = (s32) sp34;
+    v1 = (s32) list;
     do {
         func_ov026_020d1f9c((struct Unkov026_020d1f9c *) v1);
         v1 += 8;
-    } while (v1 < ((s32) sp74));
+    } while (v1 < (s32) &list[8]);
     v3 = 0;
     v4 = *(s32 *) ((u8 *) ((u8 *) &data_020b99f8));
     s32 v5 = (s32) ((u8 *) &data_020b874c);
     v6 = 0;
-    v7 = (s32) sp34;
+    v7 = (s32) list;
     do {
-        if (((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v4) + 0x48))(v4, v6) != 0) {
+        if (((UnkStruct_020422a4 *) v4)->vfunc_48(v6) != 0) {
             v8 = *(s16 *) ((u8 *) v5 + 0xfcc);
             v9 = 0;
             if (v8 > 0) {
@@ -218,12 +220,12 @@ void func_ov026_020e5b24(s32 a0) {
     } while (v6 < 4);
     if (v3 < 8) {
         do {
-            *(s32 *) ((u8 *) ((s32) sp34) + (v3 << 3) + 4) = -1;
-            *(s32 *) ((u8 *) ((s32) sp34) + (v3 << 3)) = -1;
+            *(s32 *) ((u8 *) ((s32) list) + (v3 << 3) + 4) = -1;
+            *(s32 *) ((u8 *) ((s32) list) + (v3 << 3)) = -1;
             v3++;
         } while (v3 < 8);
     }
-    if (((s32(*)(...)) func_ov026_020e37c0)(a0, *(struct Unkov026_020e5b24Z *) ((u8 *) sp34)) == 0) {
+    if (((s32(*)(...)) func_ov026_020e37c0)(a0, *(struct Unkov026_020e5b24Z *) ((u8 *) list)) == 0) {
         return;
     }
     if (func_02062540((struct Unk02062540Z *) a0) == 0) {

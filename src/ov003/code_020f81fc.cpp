@@ -437,7 +437,7 @@ static inline Vec3 func_ov003_020f8770_pos(struct Unkov003_020f8770V *a) {
     return *(Vec3 *) &a->mUnk_1d4;
 }
 // non-matching: size, frame
-void func_ov003_020f8770(struct Unkov003_020f8770X *a0, struct Unkov003_020f8770V *a1, s32 a2) {
+void func_ov003_020f8770(struct Unkov003_020f8770X *a0, struct Unkov003_020f8770V *a1, u16 a2) {
     a0->mUnk_534 = 1;
     a0->mUnk_530 = a2;
     a0->mUnk_532 = a2;

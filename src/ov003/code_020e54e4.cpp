@@ -44,19 +44,19 @@ struct Unkov003_020e54e4R {
 
 // non-matching: regs, sched
 s32 func_ov003_020e54e4(s32 a0, s32 a1) {
+    struct Unkov003_020e54e4R *line = (struct Unkov003_020e54e4R *) a0;
     s32 v1;
     u32 v4;
 
-    for (v1 = 0; v1 < *(s32 *) ((u8 *) a0 + 8) - 3; v1++) {
-        v4 = v1 + *(s32 *) ((u8 *) a0 + 0xc);
-        if (v4 >= (*(s32 *) ((u8 *) a0 + 4))) {
-            v4 -= (*(s32 *) ((u8 *) a0 + 4));
+    for (v1 = 0; v1 < line->mUnk_08 - 3; v1++) {
+        v4 = v1 + line->mUnk_0c;
+        if (v4 >= line->mUnk_04) {
+            v4 -= line->mUnk_04;
         }
         if (((s32(*)(struct Unkov003_020e54e4Z, struct Unkov003_020e54e4Z)) func_ov003_020e5194)(
-                *(struct Unkov003_020e54e4Z *) a1,
-                *(struct Unkov003_020e54e4Z *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x20) + (v4 * 0x10))) != 0) {
-            *(s32 *) ((u8 *) a0 + 0x40) = v1;
-            *(s32 *) ((u8 *) a0 + 0x44) = *(s32 *) ((u8 *) a0 + 8) - v1 - 1;
+                *(struct Unkov003_020e54e4Z *) a1, line->mUnk_20[v4]) != 0) {
+            line->mUnk_40 = v1;
+            line->mUnk_44 = line->mUnk_08 - v1 - 1;
             return 1;
         }
     }

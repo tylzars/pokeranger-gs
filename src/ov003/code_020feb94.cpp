@@ -583,7 +583,7 @@ struct Unkov003_020ff4b8U {
 extern u8 data_020b94e4[0x2c];
 s32 func_ov003_020ff9c4(...);
 
-// non-matching: regs, sched
+// non-matching: order
 s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *a0) {
     struct Unkov003_020ff4b8X **v1;
     struct Unkov003_020ff4b8X **v2;
@@ -675,7 +675,7 @@ s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *a0) {
                         v17 = v14->mUnk_05;
                         v14++;
                         if (v17 != 0) {
-                            v15 |= (1 << v16) & 0xff;
+                            v15 |= (u8) (1 << v16);
                         }
                     }
                     if (v15 == (u8) ((v9->mUnk_02 & 0xff00) >> 8)) {

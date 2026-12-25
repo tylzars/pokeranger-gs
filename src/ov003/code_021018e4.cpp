@@ -1255,20 +1255,14 @@ static inline void func_ov003_021023c8_inline(u16 a1, s32 a3, s32 a4, s32 a5) {
 
 static inline void func_ov003_021023c8_inline_j(u16 a1, s32 a3, s32 a4, s32 a5) {
     struct Unk020bd508 *p = &data_020bd508;
-    u16 v1 = p->mUnk_02;
 
     if (a3 < 0) {
         a3 = p->mUnk_04;
         a4 = p->mUnk_08;
     }
-    p->mUnk_00 = a1;
-    p->mUnk_02 = v1;
-    p->mUnk_04 = a3;
-    p->mUnk_08 = a4;
-    p->mUnk_0c = a5;
+    p->func_ov024_020d077c_inline(a1, p->mUnk_02, a3, a4, a5);
 }
 
-// non-matching: order
 s32 func_ov003_021023c8(s32 *a0) {
     u16 v2 = a0[0];
     s32 v5 = a0[3];

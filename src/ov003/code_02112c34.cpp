@@ -317,12 +317,11 @@ s32 CSkyUpperFreeFlight::func_v7() {
     return 0;
 }
 
-// non-matching: regs
 void CSkyUpperFreeFlight::func_v8() {
-    u8 *p = (u8 *) this + 0x200;
-    for (s32 i = 0; i < 7; i++, p += 0x94) {
+    struct Unk0200b91c *anim = &data_020aa7d4[1];
+    for (s32 i = 0; i < 7; i++) {
         if (mUnk_174[i].mUnk_00 == 1) {
-            func_0200b91c(&mUnk_174[i].mUnk_04, *(volatile u32 *) 0x4000000 & 0x300010, &data_020aa7d4[1], p);
+            func_0200b91c(&mUnk_174[i].mUnk_04, *(volatile u32 *) 0x4000000 & 0x300010, anim, &mUnk_174[i].mUnk_8c);
         }
     }
 }

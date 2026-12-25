@@ -98,7 +98,6 @@ struct Unkov003_0211e228 *func_ov003_02107e10(void) {
 struct P7e20 {
     s32 x, y;
 };
-// non-matching: regs, sched
 void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) {
     s32 a0 = (s32) this;
     s32 a1 = (s32) param_1;
@@ -119,17 +118,17 @@ void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) 
         case 1: {
             struct P7e20 pos = *(struct P7e20 *) ((u8 *) a1 + 0x6b0);
             struct P7e20 vel = *(struct P7e20 *) ((u8 *) a1 + 0x6b8);
-            s32 obj = (s32) a1 + 0x1f4;
+            CSkyUpper *upper = &((CSkyContext *) a1)->mUnk_df4;
             if (*(s32 *) ((u8 *) a1 + 0x2250) == 0) {
                 pos.x = 0x80000;
                 pos.y = 0x78000;
-                func_ov003_02112b74((CSkyUpper *) (obj + 0xc00), 1);
+                func_ov003_02112b74(upper, 1);
             } else {
                 pos = *(struct P7e20 *) ((u8 *) a1 + 0x6b0);
                 if (*(s32 *) ((u8 *) a1 + 0x2330) != 0) {
-                    func_ov003_02112b74((CSkyUpper *) (obj + 0xc00), 3);
+                    func_ov003_02112b74(upper, 3);
                 } else {
-                    func_ov003_02112b74((CSkyUpper *) (obj + 0xc00), 2);
+                    func_ov003_02112b74(upper, 2);
                 }
             }
             ((void (*)(...)) func_ov003_0210cff4)((s32) a1 + 0x18, pos, vel, -0x3c);
