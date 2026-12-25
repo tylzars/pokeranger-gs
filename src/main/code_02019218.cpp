@@ -16,21 +16,11 @@
 #include "array_delete.h"
 #include "unk_virtuals.h"
 
-struct Unk0200d3f4_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov026_020d29ec *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov026_020defc4 **mUnk_0c;
-    /* 10 */ struct Unkov026_020defc4C **mUnk_10;
-    /* 14 */ struct Unkov026_020defc4C **mUnk_14;
-    /* 18 */ struct Unk0200d3f4B *mUnk_18;
-};
-
 struct Unk0200ac1c_2 {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ s32 mUnk_14;
     /* 18 */ struct Unk0200d2f8 *mUnk_18;
-    /* 1c */ struct Unk0200d3f4_2 mUnk_1c;
+    /* 1c */ Unk0200d3f4 mUnk_1c;
     /* 38 */ u8 mUnk_38[0x10];
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;

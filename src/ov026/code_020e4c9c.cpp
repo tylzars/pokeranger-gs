@@ -16,6 +16,7 @@
 #include "main/code_02045bb4.h"
 #include "main/code_02044308.h"
 #include "main/code_0200148c.h"
+#include "ov002/code_020d2f50.h"
 
 extern u8 data_020b9768[];
 extern s32 data_020b9794[];
@@ -270,16 +271,9 @@ struct Unkov026_020d9b04B_5 {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unkov026_020d1d9c_6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov026_020d9b04B_5 mUnk_04[1];
-    /* 14 */ u8 pad_14[0xc];
-    /* 20 */ s32 mUnk_20;
-};
-
 struct Unkov026_020e54a8B {
     /* 0000 */ u8 pad_00[0x2400];
-    /* 2400 */ struct Unkov026_020d1d9c_6 mUnk_2400;
+    /* 2400 */ Unkov026_020d1d9c mUnk_2400;
 };
 
 struct Unkov026_020e54a8C {

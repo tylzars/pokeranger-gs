@@ -45,15 +45,10 @@ s32 func_ov004_022940c0(void) {
     return 0;
 }
 
-struct Unkov004_022f1aa4_3 {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ struct Unkov027_020eaa60 *mUnk_04;
-};
-
 s32 func_ov004_02294110(void) {
     s32 v1;
 
-    ((struct Unkov004_022f1aa4_3 * (*) (...)) SetWhState)(3);
+    ((Unkov004_022f1aa4 * (*) (...)) SetWhState)(3);
     v1 = (s32) WM_EndMP((WMCallback) func_ov004_02294140);
     if (v1 == 2) {
         return 1;

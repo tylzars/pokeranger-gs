@@ -4,7 +4,6 @@
 #include "main/code_02022580.h"
 
 struct Unkov026_020d9a88Z;
-struct Unkov026_020d99a0Z;
 class CMultiPlayLevelUpScene;
 struct Unkov026_020d9b04Y;
 struct Unkov026_020d9b04Z;
@@ -67,7 +66,7 @@ public:
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-s32 func_ov026_020d99a0(struct Unkov026_020d99a0Z *a0, s32 a1);
+s32 func_ov026_020d99a0(CMultiPlayLevelUpScene *a0, s32 a1);
 void func_ov026_020d9a24(struct Unkov026_020d9b04Y *a0);
 void func_ov026_020d9a88(struct Unkov026_020d9a88Z *a0);
 s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0);

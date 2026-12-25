@@ -486,26 +486,6 @@ s32 CCapturePokeAssistMaelstrom::func_v7() {
 
 void CCapturePokeAssistMaelstrom::func_v8() {}
 
-struct Unk02013730_67 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
-
 void CCapturePokeAssistMaelstrom::func_v5() {
     data_020b6468.func_02025e2c(0xf0, data_020b6468.func_02023648(0xf0), -2);
     data_020b617c.func_0202208c(0x183);

@@ -7,7 +7,6 @@ class CSkyPlayer;
 struct Unk020031ac;
 
 struct Unkov003_0210d198_5;
-struct Unkov003_0210a16c_7;
 struct Unkov003_02122cd8;
 struct Unkov003_0211e4dc;
 struct Unk020126e4B;
@@ -127,7 +126,7 @@ struct Unkov003_0210d288B;
 s32 func_ov003_0210d4b4(Unkov003_0210dbccZ *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003_0211e4dc *a2);
 s32 func_ov003_0210d938(struct Unkov003_0210d938Y *a0, struct Unkov003_0210d938Z *a1, s32 a2);
-struct Unkov003_0210d198_5 *func_ov003_0210d978(struct Unkov003_0210d198_5 *a0, struct Unkov003_0210a16c_7 *a1);
+struct Unkov003_0210d198_5 *func_ov003_0210d978(struct Unkov003_0210d198_5 *a0, Unkov003_0210a16c *a1);
 void func_ov003_0210d99c(struct Unkov003_0210d99c *a0);
 s32 func_ov003_0210d9d8(struct Unkov003_0210d9d8 *a0, s32 a1);
 void func_ov003_0210daac(struct Unkov003_0210daacY *a0);

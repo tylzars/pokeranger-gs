@@ -86,7 +86,7 @@ void func_ov004_02284d60(void) {
     MIi_CpuClear16(0, b16, 0x16);
     MIi_CpuCopy16(v1->mUnk_02, b16, v1->mUnk_01 << 1);
     func_ov004_0229701c(v2, 8, 0x35, 0xf0, 0x1c, 2, 0x480, b16);
-    func_ov004_02297188((struct Unkov004_02296dfc_4 *) v2);
+    func_ov004_02297188((Unkov004_02296dfc *) v2);
     SetChildWaitCallback(func_ov004_02285124);
     func_ov004_022921c8(0x1d, 4, 0, -1, 0);
     func_ov004_02281b5c(func_ov004_02284eb0);

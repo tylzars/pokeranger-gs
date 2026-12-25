@@ -413,42 +413,7 @@ void func_02008a74(struct Unk02007c64 *a0) {
     a0->mUnk_dc = 0;
 }
 
-struct Unk02007b08_7 {
-    /* 00 */ struct Unk02007b08B *mUnk_00;
-    /* 04 */ struct Unk02007b08B *mUnk_04;
-    /* 08 */ struct Unk02007ba8 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x54];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ u8 pad_78[0x4];
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ u8 pad_80[0x18];
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ s32 mUnk_cc;
-    /* d0 */ s32 mUnk_d0;
-    /* d4 */ s32 mUnk_d4;
-    /* d8 */ s32 mUnk_d8;
-    /* dc */ s32 mUnk_dc;
-    /* e0 */ u8 pad_e0[0x28];
-};
-
-s32 func_02008b64(struct Unk02007b08_7 *a0) {
+s32 func_02008b64(Unk02007b08 *a0) {
     s32 v1;
     s32 v2;
 

@@ -156,31 +156,6 @@ struct Unk02033348 {
     /* 154 */ s32 mUnk_154;
 };
 
-struct Unk02033348B_2 {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk02033348D *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u8 pad_34[0x4];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
-    /* 40 */ u8 mUnk_40;
-    /* 41 */ u8 mUnk_41;
-    /* 42 */ u8 mUnk_42;
-    /* 43 */ u8 pad_43[0x1];
-    /* 44 */ u16 mUnk_44;
-};
-
 struct Unk02033348C {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ s32 (*mUnk_14)(...);
@@ -189,7 +164,7 @@ struct Unk02033348C {
 s32 func_02029298(...);
 s32 func_02033c28(...);
 
-void func_02033348(struct Unk02033348 *a0, struct Unk02033348B_2 *a1) {
+void func_02033348(struct Unk02033348 *a0, Unk02033348B *a1) {
     s32 v1 __attribute__((aligned(4)));
     s64 v2;
     s32 v3;
@@ -593,40 +568,6 @@ void CEnvEffectFilterBase::func_v8(u32 a1) {
 
 void CEnvEffectFilterBase::func_v27() {}
 
-struct Unk02033dd8 {
-    /* 000 */ u8 pad_00[0x7c];
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 mUnk_84;
-    /* 088 */ u8 pad_88[0x8];
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ u8 pad_94[0x8];
-    /* 09c */ u16 mUnk_9c;
-    /* 09e */ u8 pad_9e[0x2];
-    /* 0a0 */ s32 mUnk_a0;
-    /* 0a4 */ s32 mUnk_a4;
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
-    /* 0cc */ struct Unk020293ecB mUnk_cc;
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ u8 pad_f0[0x40];
-    /* 130 */ struct Unk02030ad0B mUnk_130;
-    /* 13c */ struct Unk02030a88 mUnk_13c;
-    /* 148 */ s32 mUnk_148;
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ s32 mUnk_150;
-    /* 154 */ s32 mUnk_154[2];
-    /* 15c */ s32 mUnk_15c;
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ s32 mUnk_168;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ struct Unk02030ad0B mUnk_174;
-    /* 180 */ u8 pad_180[0xc];
-    /* 18c */ struct Unk02030620 mUnk_18c[1];
-};
-
 struct Unk02033dd8B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -646,7 +587,7 @@ struct Unk02033dd8B {
 };
 
 void CEnvEffectFilterBase::func_v28(struct Unk02033348B *a1) {
-    struct Unk02033dd8 *a0 = (struct Unk02033dd8 *) this;
+    Unk02029290 *a0 = (Unk02029290 *) this;
     struct Unk02033dd8B *b1 = (struct Unk02033dd8B *) a1;
     s32 v1 __attribute__((aligned(4)));
 

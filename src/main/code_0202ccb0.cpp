@@ -75,7 +75,7 @@ struct Unk0202cd98 {
     /* 0f8 */ struct Unk02030ad0 *mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ u8 pad_100[0x4];
-    /* 104 */ struct Unk0202cd98C_2 *mUnk_104[4];
+    /* 104 */ Unk0202cd98C *mUnk_104[4];
     /* 114 */ s32 mUnk_114[28];
     /* 184 */ s32 mUnk_184;
     /* 188 */ u8 pad_188[0x18];
@@ -91,25 +91,17 @@ struct Unk0202cd98B {
     /* 10 */ struct Unk02030ad0 *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 pad_18[0x14];
-    /* 2c */ struct Unk0202cd98C_2 *mUnk_2c[4];
+    /* 2c */ Unk0202cd98C *mUnk_2c[4];
     /* 3c */ s32 mUnk_3c[5];
     /* 50 */ s32 mUnk_50[4];
     /* 60 */ s32 mUnk_60[1];
-};
-
-struct Unk0202cd98C_2 {
-    /* 00 */ u8 pad_00[0xb];
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x5];
-    /* 12 */ u8 mUnk_12;
 };
 
 void CEnvEffectRain::func_v7(struct Unk02033348B *a1) {
     struct Unk0202cd98 *a0 = (struct Unk0202cd98 *) this;
     struct Unk0202cd98B *p1 = (struct Unk0202cd98B *) a1;
     s32 v1 __attribute__((aligned(4)));
-    struct Unk0202cd98C_2 *v2;
+    Unk0202cd98C *v2;
     s32 v3;
 
     a0->mUnk_f8 = p1->mUnk_10;

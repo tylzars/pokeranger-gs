@@ -279,11 +279,6 @@ void CMultiPlayToFieldScene::func_v12() {
     func_02009094(&data_020aa770);
 }
 
-struct Unk020b6208_7 {
-    /* 000 */ u8 pad_00[0x248];
-    /* 248 */ s32 mUnk_248;
-};
-
 s32 CMultiPlayToFieldScene::func_v2() {
     s32 v1;
 
@@ -291,7 +286,7 @@ s32 CMultiPlayToFieldScene::func_v2() {
     v1 = mUnk_68;
     switch (v1) {
         case 0:
-            if (func_02022800((u16 *) (struct Unk020b6208_7 *) func_020227d8()) == 0) {
+            if (func_02022800((u16 *) (Unk020b6208 *) func_020227d8()) == 0) {
                 ((s32(*)(...)) func_02022538)(&data_020b61b0, 0, 0x1e, 1);
                 ((s32(*)(...)) func_02022538)(&data_020b61b0, 1, 0x1e, 1);
                 mUnk_68 = 1;

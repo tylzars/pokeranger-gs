@@ -5,8 +5,6 @@
 #include "ov028/code_020d8888.h"
 
 struct Unkov028_020da8f4Z;
-struct Unkov028_020da81c_2;
-struct Unkov028_020da71c_2;
 struct Unkov028_020da564Z;
 class CDemoErrorState;
 struct Unkov028_020d233c;
@@ -44,9 +42,9 @@ struct Unkov028_020daed0 {
     /* 10d0 */ s32 mUnk_10d0;
 };
 
-s32 func_ov028_020da71c(struct Unkov028_020da71c_2 *a0, s32 a1);
+s32 func_ov028_020da71c(Unkov028_020da71c *a0, s32 a1);
 void func_ov028_020da7e0(s32 *a0);
-s32 func_ov028_020da81c(struct Unkov028_020da81c_2 *a0);
+s32 func_ov028_020da81c(Unkov028_020da81c *a0);
 void func_ov028_020da88c(s32 a0, struct Unkov028_020da88c *a1, s32 a2, s32 a3, s32 a4);
 s32 func_ov028_020da8ac(struct Unkov028_020da71c *a0, struct Unkov028_020da8ac *a1);
 void func_ov028_020da964(struct Unkov028_020da964 *a0);

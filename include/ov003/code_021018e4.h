@@ -273,6 +273,16 @@ void func_ov003_02101ce0(CStaffrollContext *a0);
 void func_ov003_02101d48(CSkyContext *a0, s32 a1);
 void func_ov003_02101e2c(struct Unkov003_02101e2c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 struct Unkov003_02100de4_3;
+
+struct Unkov003_02113f94 {
+    /* 000 */ s32 pad_00[117];
+    /* 1d4 */ struct Unk01ff8050B *mUnk_1d4;
+    /* 1d8 */ s32 pad_1d8[146];
+    /* 420 */ s32 mUnk_420;
+    /* 424 */ s32 mUnk_424;
+    /* 428 */ s32 mUnk_428;
+};
+
 void func_ov003_02101a88(struct Unkov003_02100de4_3 *a0);
 void func_ov003_02101e64(struct Unkov003_02101e64 *a0, s32 a1);
 void func_ov003_02101ef8(struct Unkov003_02101ef8 *a0);

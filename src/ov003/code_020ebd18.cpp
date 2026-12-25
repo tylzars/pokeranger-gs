@@ -229,7 +229,7 @@ void func_ov003_020ec010(struct Unkov003_020ead48_4 *a0, s32 a1, s32 a2) {
     a0->mUnk_00 = a1 << 0xc;
     a0->mUnk_04 = a2 << 0xc;
     v1 = 0;
-    v2 = (CActor *) func_ov003_020ec980((s32) a0, (struct Unkov003_020ead48_3 *) a0);
+    v2 = (CActor *) func_ov003_020ec980((s32) a0, (Unkov003_020ead48 *) a0);
     if (v2) {
         v3 = v2->func_v11();
         a0->mUnk_08 = v3->mUnk_00;

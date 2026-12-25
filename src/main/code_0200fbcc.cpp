@@ -191,17 +191,12 @@ struct Unk0200fe6c_2 {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ u32 mUnk_14;
     /* 18 */ u8 pad_18[0x10];
-    /* 28 */ struct Unk0200fe6cB_2 *mUnk_28;
+    /* 28 */ Unk0200fe6cB *mUnk_28;
 };
 
-struct Unk0200fe6cB_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-};
-
-struct Unk0200fe6cB_2 *func_0200fe6c(struct Unk0200fe6c_2 *a0, s32 a1) {
+Unk0200fe6cB *func_0200fe6c(struct Unk0200fe6c_2 *a0, s32 a1) {
     u32 v1 __attribute__((aligned(4)));
-    struct Unk0200fe6cB_2 *v2;
+    Unk0200fe6cB *v2;
 
     v1 = 0;
     if (v1 < a0->mUnk_14) {
@@ -473,13 +468,6 @@ CActorDLCell::CActorDLCell(void *a1, s32 a2, u16 a3) {
     mUnk_34 = 0;
     mUnk_04 = a3;
 }
-
-struct Unk0200ce0c_2 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 mUnk_1c;
-};
 
 void CActorDLCell::func_v2(s32 a1, s32 a2) {
     s32 v1;

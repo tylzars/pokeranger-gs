@@ -5,7 +5,6 @@
 struct Unkov002_020dc53c_2;
 struct Unkov002_020de4b8Y;
 struct Unkov002_020de3e8_2;
-struct Unkov002_020de3a8;
 struct Unkov002_020de2b0;
 struct Unkov002_020ddf3c_m;
 struct Unkov002_020ddbd0U_2;
@@ -75,6 +74,8 @@ void func_ov002_020ddd6c(CFieldToCaptureState *a0, s32 a1, s32 a2);
 s32 func_ov002_020ddf3c(struct Unkov002_020ddf3c *a0, s32 a1);
 s32 func_ov002_020ddfac(struct Unkov002_020ddf3c_m *a0);
 void func_ov002_020de2b0(struct Unkov002_020de2b0 *a0, s32 a1, s32 a2);
+void func_ov002_020de38c(struct Unkov002_020de38cY *a0, s32 a1, s32 a2);
+void func_ov002_020de3e8(struct Unkov002_020de3e8_2 *a0);
 s32 func_ov002_020de4a0(u16 *a0, u16 *a1);
 s32 func_ov002_020de514(void *a0, struct Unkov002_020de514 *a1);
 void func_ov002_020de6a4(struct Unkov002_020dc53c_2 *a0);

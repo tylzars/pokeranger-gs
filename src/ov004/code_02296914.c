@@ -2,9 +2,9 @@
 #include "ov004/code_022965e4.h"
 #include "ov004/code_02296914.h"
 #include "types.h"
+#include "ov004/code_0227d1c8.h"
 
-struct Unkov004_02297f74_2;
-struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+struct Unkov004_02297f74 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
 void func_ov004_0229895c(u32 a0, TaskEntry *a1);
 
 extern BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;

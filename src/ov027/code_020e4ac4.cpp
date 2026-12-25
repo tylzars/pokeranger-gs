@@ -116,7 +116,7 @@ void func_ov027_020e53f0(struct Unkov027_020e537c *a0, CRangerNetScene *a1, s32 
     a0->mUnk_08 = a3;
     for (v2 = 0; v2 < 4; v2++) {
         func_ov027_020e3a00((struct Unkov027_020e3a00_4 *) ((s32) a0 + 0xc + v2 * 0x54),
-                            (struct Unk02062598_3 *) a0->mUnk_00, (struct Unk02016900_10 *) a0->mUnk_04,
+                            (struct Unk02062598_3 *) a0->mUnk_00, (Unk02016900 *) a0->mUnk_04,
                             (struct Unk020b617c_55 *) a0->mUnk_08, v2);
     }
 }

@@ -62,17 +62,6 @@ void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-struct Unkov003_020e6c58_14 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 struct Unkov003_020e6f5c_14 {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -89,7 +78,7 @@ struct Unkov003_020e6f5c_14 {
     /* 178 */ u8 pad_178[0x1];
     /* 179 */ u8 mUnk_179;
     /* 17a */ u8 pad_17a[0x6a];
-    /* 1e4 */ struct Unkov003_020e6c58_14 mUnk_1e4;
+    /* 1e4 */ Unkov003_020e6c58 mUnk_1e4;
 };
 
 struct Unkov003_020e6fc4B {
@@ -138,17 +127,6 @@ void func_ov003_020e6fb0(struct Unkov003_020e6fb0_9 *a0, s32 a1) {
     ((CActor *) v1)->func_v2(a1);
 }
 
-struct Unkov003_0211e230_27 {
-    /* 00 */ struct Unkov003_020de054 *mUnk_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 pad_1d[0x3];
-    /* 20 */ struct Unkov003_020e461c *mUnk_20;
-};
-
 void func_ov003_020e6fc4(struct Unkov003_020e6f5c_14 *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -163,7 +141,7 @@ void func_ov003_020e6fc4(struct Unkov003_020e6f5c_14 *a0, s32 a1) {
     a0->mUnk_174 = v1;
     v2 = a1;
     a0->mUnk_1e4.mUnk_14 = a0->mUnk_00;
-    if (!(struct Unkov003_0211e230_27 *) func_ov003_020d40cc(
+    if (!(Unkov003_0211e230 *) func_ov003_020d40cc(
             (CCaptureContext *) (*(Unkov003_0211e224 *) &data_ov003_0211e224).mUnk_00)) {
         v2 = 0;
     }

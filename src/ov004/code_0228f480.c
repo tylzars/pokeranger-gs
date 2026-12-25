@@ -4,9 +4,9 @@
 #include "code_02079c48.h"
 #include "ov004/code_02281b5c.h"
 #include "ov004/code_0228f5a4.h"
+#include "ov004/code_0227d1c8.h"
 
-struct Unkov004_02297f74_2;
-struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+struct Unkov004_02297f74 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
 
 void MIi_CpuCopyFast(const void *src, void *dest, u32 size);
 void AdvanceBg2ScrUpload(TaskEntry *task, void *arg);

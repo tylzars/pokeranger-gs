@@ -7,7 +7,6 @@ struct Unk020b617c_24;
 #include "main/code_020023ac.h"
 
 struct Unk02021700;
-struct Unk02021700B_3;
 struct Unk020215a8Z;
 struct Unk02021394W;
 struct Unk02021070W;
@@ -60,7 +59,7 @@ void func_02021678(s32 a0);
 extern s32 (*data_020a2f18[5])(void);
 void **func_02021698(void **a0);
 void *func_020216b8(void *a0);
-struct Unk02021700B_3 *func_02021700(struct Unk02021700 *a0);
+Unk02021700B *func_02021700(struct Unk02021700 *a0);
 void func_0202172c(s32 *a0);
 s32 *func_02021738(s32 *a0);
 void func_02021840(s32 a0);

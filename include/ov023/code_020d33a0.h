@@ -11,7 +11,6 @@ class IDrawableListener;
 struct Unkov023_020d3e08;
 struct Unkov023_020d3e08B;
 struct Unkov023_020d3d70_2;
-struct Unkov023_020d34acY;
 struct Unkov023_020d33a0Z;
 struct Unk01ff8050B;
 struct Unk02012dd0Z;
@@ -118,7 +117,7 @@ struct Unkov023_020d5a7cY {
 };
 
 void func_ov023_020d33a0(struct Unkov023_020d33a0Z *a0);
-struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2);
+CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2);
 void func_ov023_020d3d70(CWaterEnemyObject *a0);
 void func_ov023_020d3de0(CWaterEnemyObject *a0);
 void func_ov023_020d3e08(CWaterEnemyObject *a0, Unk020031ac *a1, s32 a2, s32 a3);

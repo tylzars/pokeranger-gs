@@ -103,13 +103,8 @@ s32 func_ov023_020d5b18(CWaterActor *a0, s32 a1) {
 struct Unk0200fe58C_5 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ struct Unk0201071cF_3 **mUnk_08;
+    /* 08 */ Unk0201071cF **mUnk_08;
     /* 0c */ s32 *mUnk_0c;
-};
-
-struct Unk0201071cF_3 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
 };
 
 static inline s32 func_ov023_020d5b84_inline(CWaterActor *a0) {
@@ -120,7 +115,7 @@ void CWaterActor::func_v3() {
     CWaterActor *a0 = this;
     struct Unk0200fe58C_5 *v1;
     s32 v2;
-    struct Unk0201071cF_3 *v4;
+    Unk0201071cF *v4;
     s32 v5;
     Unk020031ac *v6;
     s32 v7;

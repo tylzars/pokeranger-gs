@@ -32,63 +32,9 @@
 #include "ov002/code_020d6408_types.h"
 #include "g3_inlines.h"
 
-struct Unkov002_0211fb68B_21 {
-    /* 00 */ struct Unkov002_02118414 *mUnk_00[8];
-};
-
-struct Unkov003_0211e4dc_75 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0xc];
-    /* 28 */ struct Unkov002_020f6cf8 *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 pad_30[0x4];
-    /* 34 */ s32 mUnk_34;
-};
-
-struct Unkov002_020f4d20_21 {
-    /* 000 */ u8 pad_00[0xdf4];
-    /* df4 */ s32 mUnk_df4;
-    /* df8 */ u8 pad_df8[0x4];
-    /* dfc */ struct Unkov003_0211e4dc_75 mUnk_dfc;
-    /* e34 */ struct Unkov003_0211e4dc_75 mUnk_e34;
-    /* e6c */ u8 pad_e6c[0x38];
-    /* ea4 */ struct Unkov003_0211e4dc_75 mUnk_ea4;
-    /* edc */ u8 pad_edc[0x38];
-    /* f14 */ s32 mUnk_f14;
-    /* f18 */ s32 mUnk_f18;
-    /* f1c */ s32 mUnk_f1c;
-    /* f20 */ u8 pad_f20[0x4];
-    /* f24 */ s32 mUnk_f24;
-    /* f28 */ s32 mUnk_f28;
-    /* f2c */ s32 mUnk_f2c;
-    /* f30 */ s32 mUnk_f30;
-    /* f34 */ s32 mUnk_f34;
-    /* f38 */ struct Unk020c15a8 *mUnk_f38;
-    /* f3c */ struct Unk020c15a8 *mUnk_f3c;
-    /* f40 */ struct Unk020c15a8 *mUnk_f40;
-};
-
-struct Unkov002_020f162cC_21 {
-    /* 000 */ u8 pad_00[0x184];
-    /* 184 */ struct Unk020b617c *mUnk_184;
-    /* 188 */ u8 pad_188[0x4];
-    /* 18c */ u8 mUnk_18c[0x20];
-    /* 1ac */ s32 mUnk_1ac;
-    /* 1b0 */ s32 mUnk_1b0;
-    /* 1b4 */ s32 mUnk_1b4;
-    /* 1b8 */ u8 pad_1b8[0x4];
-    /* 1bc */ s32 mUnk_1bc;
-};
-
 struct Unkov002_020f6de4_20 {
     /* 0000 */ u8 pad_00[0xd04];
-    /* 0d04 */ struct Unkov002_020f4d20_21 mUnk_d04;
+    /* 0d04 */ Unkov002_020f4d20 mUnk_d04;
     /* 1c48 */ struct Unk020c15a8 *mUnk_1c48;
     /* 1c4c */ struct Unkov002_02129980 *mUnk_1c4c;
     /* 1c50 */ u8 pad_1c50[0x18];
@@ -101,7 +47,7 @@ struct Unkov002_020f6de4_20 {
     /* 1c76 */ u8 pad_1c76[0x2];
     /* 1c78 */ struct Unk0203fdd8 mUnk_1c78;
     /* 1c84 */ u8 pad_1c84[0x80];
-    /* 1d04 */ struct Unkov002_020f162cC_21 mUnk_1d04;
+    /* 1d04 */ Unkov002_020f162cC mUnk_1d04;
     /* 1ec4 */ s32 mUnk_1ec4;
     /* 1ec8 */ u8 pad_1ec8[0x4];
     /* 1ecc */ s32 mUnk_1ecc;
@@ -160,7 +106,7 @@ struct Unk0200d1d4_27 {
 };
 
 struct Unkov002_021260e0_21 {
-    /* 0000 */ struct Unkov002_0211fb68B_21 mUnk_00;
+    /* 0000 */ Unkov002_0211fb68B mUnk_00;
     /* 0020 */ u8 pad_20[0x90];
     /* 00b0 */ struct Unk0200d1d4_27 mUnk_b0;
     /* 0128 */ struct Unkov002_020d9e58B **mUnk_128;
@@ -625,16 +571,6 @@ void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
     param_1->func_v0();
 }
 
-struct Unk02010668_9 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk02010668_9 *mUnk_2c;
-};
-
 struct Unkov002_020dad98 {
     /* 00 */ u8 pad_00[0x38];
     /* 38 */ s32 mUnk_38;
@@ -647,7 +583,7 @@ void UnkStruct_020dad98::func_ov002_020dad98(s32 a1) {
     u32 v1;
     u32 v3;
     struct Unkov002_02120b84B *v4;
-    struct Unk02010668_9 *v5;
+    Unk02010668 *v5;
     s32 v6;
 
     a0->mUnk_38 = 0;
@@ -660,8 +596,8 @@ void UnkStruct_020dad98::func_ov002_020dad98(s32 a1) {
     v1 = data_ov002_0211fa30[a1];
     func_0200e4f0((struct Unk0200e724Z *) a0, v1 + 0x14);
     for (u32 v2 = 0; v2 < data_ov002_0211fa30[a1]; v2++) {
-        v5 = (struct Unk02010668_9 *) func_0200e724((struct Unk0200e724Z *) a0, data_ov002_02120b84[a1][v2].mUnk_00, -1,
-                                                    data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0, 0);
+        v5 = (Unk02010668 *) func_0200e724((struct Unk0200e724Z *) a0, data_ov002_02120b84[a1][v2].mUnk_00, -1,
+                                           data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0, 0);
         if (data_ov002_02120b84[a1][v2].mUnk_00 == 0x18dc) {
             a0->mUnk_38 = (int) (v5);
         }

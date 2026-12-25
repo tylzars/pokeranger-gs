@@ -149,10 +149,9 @@ struct Unk0202f5f4 {
     /* 11 */ u8 mUnk_11;
 };
 
-struct Unk0202f5f4_2;
 struct Unk02023088_12;
 s32 func_0202e4d0(s32 a0, struct Unk0202e4d0 *a1);
-void func_0202f5f4(CEnvEffectEmitter *a0, struct Unk0202f5f4_2 *a1, struct Unk02023088_12 *a2);
+void func_0202f5f4(CEnvEffectEmitter *a0, Unk0202f5f4 *a1, struct Unk02023088_12 *a2);
 struct Unk0202ea08C;
 struct Unk0202ed8c;
 struct Unk0202ef24V;

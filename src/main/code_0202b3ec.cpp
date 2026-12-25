@@ -277,32 +277,11 @@ void CEnvEffectEncounter::func_v8(u32 a1) {
     mUnk_70 = mUnk_70 + 1;
 }
 
-struct Unk0202b87c {
-    /* 000 */ u8 pad_00[0x1c];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x10];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ u8 pad_40[0x58];
-    /* 098 */ s16 mUnk_98;
-    /* 09a */ s16 mUnk_9a;
-    /* 09c */ u8 pad_9c[0x2];
-    /* 09e */ u16 mUnk_9e;
-    /* 0a0 */ u8 pad_a0[0x8];
-    /* 0a8 */ struct Unk02029298B mUnk_a8;
-    /* 0cc */ u8 pad_cc[0x24];
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ u8 pad_f4[0x10];
-    /* 104 */ struct Unk0202b87cC *mUnk_104;
-};
-
 typedef s32 (*FN)(...);
 
 // non-matching: regs, sched
 void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
-    struct Unk0202b87c *a0 = (struct Unk0202b87c *) this;
+    Unk020292c4 *a0 = (Unk020292c4 *) this;
     IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk0202b87cC *v2;

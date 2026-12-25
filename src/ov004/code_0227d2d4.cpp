@@ -312,7 +312,7 @@ s32 func_ov004_0227da28(s32 a0, s32 a1, s32 a2) {
     v1 = func_ov004_02296bfc(1, 0);
     v2 = (u16 *) GetMessageEntryAndWriteDigit(data_ov004_022f19d8, a0, a1, a2);
     func_ov004_0229701c(v1, 0x14, 0, 0xd8, 0x40, 2, func_ov004_0227dd8c(), v2);
-    func_ov004_02297188((struct Unkov004_02296dfc_4 *) v1);
+    func_ov004_02297188((Unkov004_02296dfc *) v1);
     gSubScreenMessageShown = 1;
     return 1;
 }

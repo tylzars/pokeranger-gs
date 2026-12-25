@@ -4,7 +4,6 @@
 
 #include "main/code_0200fbcc.h"
 
-struct Unk02010938_2;
 struct Unk0201071c_4;
 struct Unk02010938;
 struct Unk0200fe6c;
@@ -120,7 +119,7 @@ struct Unk02010a20T {
     /* f9 */ u8 mUnk_f9;
 };
 
-void func_02010938(struct Unk02010938_2 *a0);
+void func_02010938(Unk02010938 *a0);
 void func_02010968(void *a0, s32 a1);
 s32 func_020109d8(struct Unk020109d8Z *a0, s32 a1);
 void func_02010a04(CSkyCapturePokemon *p, s32 a1, CActor *a2);

@@ -206,7 +206,7 @@ void CDemoLogoState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     GXS_SetVisiblePlane(0x2);
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     GX_SetVisiblePlane(0x3);
-    func_ov028_020d2924((struct Unkov028_020d2924_4 *) a1, 1, 0, 1);
+    func_ov028_020d2924((Unkov028_020d29d4Z *) a1, 1, 0, 1);
     v1 = func_0207331c((vu16 *) 0x400006c) > 0 ? 2 : 1;
     func_020224f0(&data_020b61b0, 0, 0x1e, v1);
     func_020224f0(&data_020b61b0, 1, 0x1e, v1);

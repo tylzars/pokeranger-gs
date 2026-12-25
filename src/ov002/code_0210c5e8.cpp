@@ -156,7 +156,7 @@ void CCommuPokemonManage::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s3
         }
         case 3:
             a2->func_v50(0);
-            func_ov002_020fecac((struct Unkov002_020fecacY *) a2, (struct Unk020031ac *) a2->func_v11());
+            func_ov002_020fecac((CFieldWildPokemon *) a2, (struct Unk020031ac *) a2->func_v11());
             if (a2->mUnk_1d8.mUnk_3b4 != 4) {
                 ((CActorIcon *) &a2->mUnk_1d8)->func_0204f3a8(4);
             }

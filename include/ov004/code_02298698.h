@@ -7,7 +7,6 @@
 #include "ov004/oam_buffers.h"
 
 struct Unkov004_02298954;
-struct Unkov004_02297f74_2;
 struct Unkov004_022f1998_4;
 struct Unkov004_022f1b2c;
 
@@ -31,7 +30,7 @@ extern "C" {
 }
 #endif
 
-struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+struct Unkov004_02297f74 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
 void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1);
 void func_ov004_0229895c(u32 a0, TaskEntry *a1);
 void func_ov004_0229897c(s32 a0, void *a1);

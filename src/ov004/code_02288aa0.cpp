@@ -126,7 +126,7 @@ void func_ov004_02288b20(void) {
     if (v3 != 0) {
         func_ov004_0229701c(v4, 0xd, 0x3c, 0xe6, 0x5e, 2, func_ov004_0227dd8c(), v5);
     }
-    func_ov004_02297188((struct Unkov004_02296dfc_4 *) v4);
+    func_ov004_02297188((Unkov004_02296dfc *) v4);
 }
 
 extern u8 data_ov004_022b2254[];

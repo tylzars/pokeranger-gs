@@ -4,7 +4,6 @@
 #include "ov002/code_020e8a64.h"
 
 struct Unkov002_020e9214;
-struct Unkov002_020e98a4_15;
 struct Unk020b617c_13;
 struct Unk01ff8050B;
 struct Unk02021700B;
@@ -82,5 +81,5 @@ struct Unkov002_020ffd3cB {
 };
 
 void func_ov002_020e986c(s32 a0, struct Unk020b617c_13 *a1, s32 a2);
-void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, struct Unk020b617c_13 *a1, struct Unkov002_020e98a4_15 *a2,
-                         struct Unkov002_020e98a4_15 *a3);
+void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, struct Unk020b617c_13 *a1, Unkov002_020e98a4 *a2,
+                         Unkov002_020e98a4 *a3);

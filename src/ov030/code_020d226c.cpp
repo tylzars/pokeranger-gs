@@ -403,7 +403,7 @@ void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
 }
 
 struct Unk020c15a8_15 {
-    /* 000 */ struct Unkov002_0210d3ecD_7 *mUnk_00;
+    /* 000 */ Unkov002_0210d3ecD *mUnk_00;
     /* 004 */ u32 mUnk_04;
     /* 008 */ struct Unk0200e470 **mUnk_08;
     /* 00c */ u32 mUnk_0c;
@@ -441,16 +441,6 @@ struct Unk020c15a8_15 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
-struct Unkov030_020d2e7c_2 {
-    /* 000 */ struct Unkov030_020d3a38B_2 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ struct Unk0201fd68 *mUnk_0c;
-    /* 010 */ struct Unk020c15a8_15 mUnk_10;
-    /* 6d0 */ u8 pad_6d0[0x578];
-    /* c48 */ s32 mUnk_c48;
-};
-
 struct Unkov030_020d3a38B_2 {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ s32 (*mUnk_18)(...);
@@ -463,22 +453,10 @@ struct Unkov030_020d3a38B_2 {
     /* 44 */ s32 (*mUnk_44)(...);
 };
 
-struct Unkov002_0210d3ecD_7 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
 void CSignMemoInputState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
-    struct Unkov030_020d2e7c_2 *a0 = (struct Unkov030_020d2e7c_2 *) this;
+    CSignMemoInputState *a0 = this;
     s32 p1 = (s32) a1;
-    struct Unk020c15a8_15 *v1;
+    CActorManage *v1;
 
     data_020b4da4.func_0201d5b4();
     ((UnkVirtuals *) a0)->func_v12();

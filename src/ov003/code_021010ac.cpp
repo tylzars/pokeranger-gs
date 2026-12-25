@@ -111,15 +111,9 @@ void CSkyContext::func_v3() {
     ((UnkVirtuals *) v1)->func_v6();
 }
 
-struct Unkov003_0210bcb4_3 {
-    /* 00 */ struct Unkov003_0210bcb4B *mUnk_00;
-    /* 04 */ u8 pad_04[0xc8];
-    /* cc */ s32 mUnk_cc;
-};
-
 struct Unkov003_02101190 {
     /* 0000 */ u8 pad_00[0xd24];
-    /* 0d24 */ struct Unkov003_0210bcb4_3 mUnk_d24;
+    /* 0d24 */ Unkov003_0210bcb4 mUnk_d24;
     /* 0df4 */ struct Unkov003_02101190C *mUnk_df4;
     /* 0df8 */ u8 pad_df8[0x68];
     /* 0e60 */ u8 mUnk_e60[0x13cc];

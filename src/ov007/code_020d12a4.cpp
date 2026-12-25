@@ -385,20 +385,10 @@ struct Unkov026_020d7bb8_13 {
     /* 04 */ struct Unkov003_0210bb3cB *mUnk_04[1];
 };
 
-struct Unk0200d3f4_14 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 **mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov026_020defc4 **mUnk_0c;
-    /* 10 */ struct Unkov026_020defc4C **mUnk_10;
-    /* 14 */ struct Unkov026_020defc4C **mUnk_14;
-    /* 18 */ struct Unk0200d3f4B *mUnk_18;
-};
-
 struct Unkov026_020ded50_12 {
     /* 00 */ void *mUnk_00;
     /* 04 */ struct Unkov026_020d7bb8_13 mUnk_04;
-    /* 0c */ struct Unk0200d3f4_14 mUnk_0c;
+    /* 0c */ Unk0200d3f4 mUnk_0c;
 };
 
 struct Unk0200a988_9 {

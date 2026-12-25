@@ -6,7 +6,6 @@
 struct Unkov003_02117930Z;
 struct Unkov003_021178d4_25;
 struct Unkov003_0211784c;
-struct Unkov003_021176e4_3;
 struct Unkov003_02117438Y;
 struct Unk01ff8050B;
 struct Unkov003_021176e4;
@@ -42,7 +41,7 @@ void func_ov003_021173fc(CSkyCaptureContext *a0);
 void func_ov003_02117438(struct Unkov003_02117438Y *a0);
 void func_ov003_021176e4(struct Unkov003_021176e4 *a0);
 void func_ov003_021176f4(s32 a0);
-void func_ov003_021176f8(struct Unkov003_021176e4_3 *a0);
+void func_ov003_021176f8(Unkov003_021176e4 *a0);
 void func_ov003_0211784c(struct Unkov003_0211784c *a0);
 struct Unkov003_021178d4_25 *func_ov003_021178d4(struct Unkov003_021178d4_25 *a0);
 s32 func_ov003_02117930(struct Unkov003_02117930Z *a0);

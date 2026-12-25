@@ -417,7 +417,7 @@ public:
     /* 28c */ s32 mUnk_28c;
     /* 290 */ s32 mUnk_290;
     /* 294 */ s32 mUnk_294;
-    /* 298 */ struct Unkov003_0211e4dc_81 *mUnk_298;
+    /* 298 */ Unkov003_0211e4dc *mUnk_298;
     /* 29c */ s32 mUnk_29c;
     /* 2a0 */ s32 mUnk_2a0;
     /* 2a4 */ s32 mUnk_2a4;
@@ -465,7 +465,6 @@ s32 func_02063570(s32 a0, s32 a1);
 void func_0206394c(s32 a0, s8 *a1);
 
 struct Unk020643f0;
-struct Unkov003_0211e4dc_81;
 struct Unk02063f00Z;
 struct Unk01ff8050B;
 struct Unk02063a0cB;
@@ -519,7 +518,7 @@ void func_02064068(CTutorialObject *a0, struct Unkov002_020ec5d8 *a1, s32 a2, s3
 void func_02064154(CTutorialObject *a0);
 void func_02064210(CTutorialObject *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_020642e0(struct Unk020642e0Z *a0, s32 a1, s32 a2);
-void func_0206435c(CTutorialObject *a0, struct Unkov003_0211e4dc_81 *a1, s32 a2, s32 a3, s32 a4);
+void func_0206435c(CTutorialObject *a0, Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4);
 void func_020643f0(struct Unk020643f0 *a0, s32 a1);
 void func_02064434(struct Unk02064434Z *a0, s32 a1, s32 a2);
 void func_02064558(struct Unk02063a0cB *a0);

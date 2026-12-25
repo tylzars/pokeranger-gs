@@ -11,16 +11,7 @@
 #include "ov027/code_020e7c50.h"
 #include "string.h"
 #include "ov027/code_020db65c_types.h"
-
-struct Unkov027_020e2664_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk02062598 *mUnk_08;
-    /* 0c */ struct Unk02016900 *mUnk_0c;
-    /* 10 */ struct Unk020b617c *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
+#include "ov002/code_02108724.h"
 
 s32 func_ov027_020de150(...);
 
@@ -49,7 +40,7 @@ u8 data_ov027_020eabc8[4] = {0x2d, 0, 0, 0};
 u8 data_ov027_020eabcc[8] = "%s %s";
 u8 data_ov027_020eabd4[8] = "%s %05d";
 
-s32 func_ov027_020e28a4(struct Unkov027_020e2664_3 *a0, s32 a1) {
+s32 func_ov027_020e28a4(Unkov027_020e2664 *a0, s32 a1) {
     s32 v1;
 
     if (a0->mUnk_00 != 0) {

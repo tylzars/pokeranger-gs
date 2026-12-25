@@ -27,7 +27,12 @@ struct Unk0203ad40B {
 struct Unk0203b020Z {
     /* 0 */ u8 pad_00[0xc];
     /* c */ u16 mUnk_0c;
-    /* e */ u8 pad_0e[0x52];
+    /* e */ u8 pad_0e[0x12];
+    /* 20 */ u8 mUnk_20;
+    /* 21 */ u8 pad_21[0xb];
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ u8 pad_34[0x2c];
 };
 
 class CEnvEffectPokemonTeleport : public CEnvEffMassPrimBase {

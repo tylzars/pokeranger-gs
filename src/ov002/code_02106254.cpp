@@ -334,37 +334,12 @@ struct Unk02000ff0 {
     /* 2404 */ s32 mUnk_2404;
 };
 
-struct Unkov002_02129980_4 {
-    /* 00 */ struct Unkov002_020d4140D *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk02000ff0 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk020b61b0_10 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 // non-matching: regs, order
 void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     Unk020011cc *v3;
     s32 v4;
-    struct Unk020b61b0_10 *v5;
+    UnkStruct_020b61b0 *v5;
 
     a0->mUnk_14 = 0;
     if (a2 != 0) {
@@ -388,26 +363,20 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         v3 = &data_020aa0c8;
         v4 = v3->mUnk_1c;
         ((Unk020011cc *) v3)->func_02000ff0(1);
-        func_ov002_02106970((struct Unkov002_02129980_4 *) a0, 1);
-        data_020aa0c8.func_02000ff0(v4);
+        func_ov002_02106970(a0, 1);
+        ((Unk020011cc *) &data_020aa0c8)->func_02000ff0(v4);
         return;
     }
     a0->mUnk_10 = 1;
     if (a0->mUnk_18 == 0) {
         return;
     }
-    v5 = ((struct Unk020b61b0_10 *) &data_020b61b0);
+    v5 = ((UnkStruct_020b61b0 *) &data_020b61b0);
     if (func_02022580((s32) v5, (s32) 1) != 0) {
         return;
     }
     func_02022538((s32) v5, (s32) 1, (s32) 0xa, (s32) 1);
 }
-
-struct Unk02002330_11 {
-    /* 00 */ u8 pad_00[0x70];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-};
 
 struct Unk02002190B_10 {
     /* 00 */ u8 pad_00[0x4];
@@ -422,17 +391,6 @@ struct Unk02002190_10 {
     /* 0400 */ struct Unk02002190B_10 mUnk_400;
     /* 0460 */ u8 pad_460[0x5fa0];
     /* 6400 */ struct Unk02002190B_10 mUnk_6400;
-};
-
-struct Unk020aa2d4_10 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x50];
-    /* 060 */ struct Unk02002330_11 mUnk_60[4];
-    /* 240 */ u8 pad_240[0x2c];
-    /* 26c */ struct Unk02002190_10 mUnk_26c;
 };
 
 extern u8 data_ov002_02124798[];
@@ -454,23 +412,23 @@ struct W02106970 {
     virtual s32 f30();
     virtual s32 f34();
 };
-s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1) {
+s32 func_ov002_02106970(CFieldUpper *a0, s32 a1) {
     __typeof__(data_020b61b0) &w = data_020b61b0;
     s32 v1;
-    struct Unk020aa2d4_10 *v2;
-    struct Unk02000ff0 *v3;
-    struct Unk02000ff0 *v4;
+    CBinaryFileLoadManage *v2;
+    Unkov002_02106884B *v3;
+    Unkov002_02106884B *v4;
     s32 v5;
-    struct Unk02000ff0 *v6;
-    struct Unk02000ff0 *v7;
-    struct Unk02000ff0 *v8;
-    struct Unk02000ff0 *v9;
+    Unkov002_02106884B *v6;
+    Unkov002_02106884B *v7;
+    Unkov002_02106884B *v8;
+    Unkov002_02106884B *v9;
     s32 v10;
-    struct Unk02000ff0 *v11;
-    struct Unk02000ff0 *v12;
+    Unkov002_02106884B *v11;
+    Unkov002_02106884B *v12;
 
     v1 = a0->mUnk_08;
-    v2 = (*(struct Unk020aa2d4_10 **) &data_020aa2d4);
+    v2 = (*(CBinaryFileLoadManage **) &data_020aa2d4);
     if (a0->mUnk_04 == v1) {
         v3 = a0->mUnk_0c;
         if (v3->mUnk_04 != 0) {
@@ -479,13 +437,11 @@ s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1) {
             ((W02106970 *) v4)->f30();
             if (a1 != 0) {
                 v5 = v2->mUnk_08;
-                ((CBinaryFileLoadManage *) v2)
-                    ->func_02002960(0, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
+                (v2)->func_02002960(0, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
                 do {
                     v6 = a0->mUnk_0c;
                 } while (((W02106970 *) v6)->f34() == 0);
-                ((CBinaryFileLoadManage *) v2)
-                    ->func_02002960(v5, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
+                (v2)->func_02002960(v5, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
                 v7 = a0->mUnk_0c;
                 ((W02106970 *) v7)->f08();
                 if (a0->mUnk_18 == 0) {
@@ -498,20 +454,18 @@ s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1) {
             return 1;
         }
     }
-    func_ov002_02106654((CFieldUpper *) a0, v1);
+    func_ov002_02106654(a0, v1);
     v8 = a0->mUnk_0c;
     ((W02106970 *) v8)->f0c();
     v9 = a0->mUnk_0c;
     ((W02106970 *) v9)->f10();
     if (a1 != 0) {
         v10 = v2->mUnk_08;
-        ((CBinaryFileLoadManage *) v2)
-            ->func_02002960(0, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
+        (v2)->func_02002960(0, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
         do {
             v11 = a0->mUnk_0c;
         } while (((W02106970 *) v11)->f14() == 0);
-        ((CBinaryFileLoadManage *) v2)
-            ->func_02002960(v10, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
+        (v2)->func_02002960(v10, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
         v12 = a0->mUnk_0c;
         ((W02106970 *) v12)->f08();
         if (a0->mUnk_18 == 0) {
@@ -524,16 +478,16 @@ s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1) {
     return 0;
 }
 
-void func_ov002_02106b74(struct Unkov002_02129980_4 *a0) {
+void func_ov002_02106b74(CFieldUpper *a0) {
     s32 v1;
-    struct Unk020b61b0_10 *v2;
+    UnkStruct_020b61b0 *v2;
     s32 v3;
-    struct Unk02000ff0 *v4;
-    struct Unk02000ff0 *v5;
-    struct Unk02000ff0 *v6;
+    Unkov002_02106884B *v4;
+    Unkov002_02106884B *v5;
+    Unkov002_02106884B *v6;
 
     v1 = a0->mUnk_10;
-    v2 = ((struct Unk020b61b0_10 *) &data_020b61b0);
+    v2 = ((UnkStruct_020b61b0 *) &data_020b61b0);
     switch (v1) {
         case 0:
             break;
@@ -795,43 +749,9 @@ s32 CFieldUpperNormal::func_v13() {
     return 1;
 }
 
-struct Unk02017d5cD_3 {
-    /* 00 */ u8 pad_00[0x78];
-};
-
-struct Unk02017d5c_3 {
-    /* 000 */ u8 mUnk_00[0x4];
-    /* 004 */ struct Unk02017d5cH **mUnk_04;
-    /* 008 */ struct Unk02017d5cD_3 mUnk_08;
-    /* 080 */ u8 pad_80[0x348];
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ struct Unk02017d5cE mUnk_3d8;
-    /* 450 */ u8 pad_450[0xb88];
-    /* fd8 */ u32 mUnk_fd8;
-    /* fdc */ s32 *mUnk_fdc;
-    /* fe0 */ s32 mUnk_fe0;
-    /* fe4 */ u8 pad_fe4[0x90];
-};
-
-struct Unk020161dc_3 {
-    /* 0000 */ u8 pad_00[0x274];
-    /* 0274 */ s32 mUnk_274;
-    /* 0278 */ s32 mUnk_278;
-    /* 027c */ struct Unk02017d5c_3 mUnk_27c;
-    /* 12f0 */ u8 pad_12f0[0x1074];
-    /* 2364 */ s32 mUnk_2364;
-    /* 2368 */ u8 mUnk_2368[0x4];
-    /* 236c */ s32 (*mUnk_236c)(...);
-    /* 2370 */ s32 (*mUnk_2370)(...);
-    /* 2374 */ s32 (*mUnk_2374)(...);
-};
-
 struct Unkov002_021074f4 {
     /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ struct Unk020161dc_3 mUnk_08;
+    /* 0008 */ Unk020161dc mUnk_08;
     /* 2380 */ u8 pad_2380[0x68];
     /* 23e8 */ struct Unkov002_021074f4C **mUnk_23e8;
     /* 23ec */ u8 pad_23ec[0x8];

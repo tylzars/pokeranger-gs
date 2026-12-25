@@ -4,8 +4,6 @@
 #include "fixed_arctangent.h"
 #include "main/code_02010000.h"
 
-struct Unk020552ac;
-struct Unk02054900_m;
 struct Unk02054900;
 struct Unk02054900B;
 class UnkStruct_02054900;
@@ -446,8 +444,8 @@ extern const u16 data_0209c49c[9][4];
 
 void func_02054830(CPokemonSkill *a0, UnkStruct_02053858 *a1);
 void func_02054900(struct Unk020570ecW *a0, s32 a1);
-void func_02054d8c(struct Unk02054900_m *a0, s32 a1);
-void func_020552ac(struct Unk020552ac *a0, struct Unk02054900 *a1, s32 a2, s32 a3, s32 a4);
+void func_02054d8c(Unk020570ecW *a0, s32 a1);
+void func_020552ac(CPokemonSkill *a0, struct Unk02054900 *a1, s32 a2, s32 a3, s32 a4);
 void func_02054cbc(struct Unk02054cbcV *a0, s32 a1);
 void func_02054e98(CPokemonSkill *a0, s32 a1);
 void func_02054fc4(struct Unk02054fc4Z *a0, s32 a1);

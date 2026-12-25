@@ -140,13 +140,6 @@ void CFieldTargetObjectPokeSwitch::func_v2(s32 a1) {
     func_v30(a1);
 }
 
-struct Unkov002_020ec880B_26 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov002_020ec880B_26 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unkov002_020edc20_3 {
     /* 000 */ struct Unkov002_020edc20B *mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -157,7 +150,7 @@ struct Unkov002_020edc20_3 {
     /* 130 */ u8 pad_130[0x4b0];
     /* 5e0 */ struct Unkov002_020efc54B *mUnk_5e0;
     /* 5e4 */ u8 pad_5e4[0x220];
-    /* 804 */ struct Unkov002_020ec880B_26 mUnk_804;
+    /* 804 */ Unkov002_020ec880B mUnk_804;
     /* 814 */ u8 pad_814[0xc];
     /* 820 */ s32 mUnk_820;
     /* 824 */ s32 mUnk_824;

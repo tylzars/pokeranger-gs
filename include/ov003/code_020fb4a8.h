@@ -7,6 +7,7 @@
 #include "main/code_0200b4c0.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+struct Unkov026_020dcfac_3;
 struct Unkov003_020d2a30_8;
 struct Unkov003_020fb218;
 class CCaptureResultState;
@@ -144,7 +145,7 @@ struct Unkov028_020dd188_2 {
     /* 13c */ s32 mUnk_13c;
     /* 140 */ u8 pad_140[0x4];
     /* 144 */ s32 mUnk_144;
-    /* 148 */ struct Unkov026_020dcfac_3 mUnk_148;
+    /* 148 */ Unkov026_020dcfac_3 mUnk_148;
 };
 
 struct Unk020a1e78_5 {

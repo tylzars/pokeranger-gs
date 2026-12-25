@@ -46,16 +46,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d98fc(s32 a1) {
     return 0;
 }
 
-struct Unkov026_020d99a0Z {
-    /* 0000 */ s32 pad_00[2290];
-    /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ s32 pad_23cc[49];
-    /* 2490 */ s32 mUnk_2490;
-    /* 2494 */ s32 mUnk_2494;
-    /* 2498 */ s32 mUnk_2498;
-};
-
-s32 func_ov026_020d99a0(struct Unkov026_020d99a0Z *a0, s32 a1) {
+s32 func_ov026_020d99a0(CMultiPlayLevelUpScene *a0, s32 a1) {
     void *v1;
 
     v1 = &data_020bd32c;
@@ -364,38 +355,38 @@ void CMultiPlayLevelUpScene::func_ov026_020da188(s32 a1, s32 a2) {
     if (a2 != 0) {
         func_020624f8(0xf2);
     }
-    ((CMultiPlayLevelUpScene *) this)->mUnk_251c = a1;
+    mUnk_251c = a1;
     switch (a1) {
         case 0:
-            func_0201734c((struct Unk02016c84Y *) &((CMultiPlayLevelUpScene *) this)->mUnk_10, 0, 7, 0xbe, 0x3f);
+            func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 7, 0xbe, 0x3f);
             func_ov026_020da338((s32) ((void *) this), 0);
             break;
         case 1:
-            func_0201734c((struct Unk02016c84Y *) &((CMultiPlayLevelUpScene *) this)->mUnk_10, 0, 7, 0xdb, 0x3f);
+            func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 7, 0xdb, 0x3f);
             func_ov026_020da338((s32) ((void *) this), 0);
             break;
         case 2:
-            func_0201734c((struct Unk02016c84Y *) &((CMultiPlayLevelUpScene *) this)->mUnk_10, 0, 7, 0xbe, 0x4f);
+            func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 7, 0xbe, 0x4f);
             func_ov026_020da338((s32) ((void *) this), 0);
             break;
         case 3:
-            func_0201734c((struct Unk02016c84Y *) &((CMultiPlayLevelUpScene *) this)->mUnk_10, 0, 7, 0xdb, 0x4f);
+            func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 7, 0xdb, 0x4f);
             func_ov026_020da338((s32) ((void *) this), 0);
             break;
         case 4:
-            func_0201734c((struct Unk02016c84Y *) &((CMultiPlayLevelUpScene *) this)->mUnk_10, 0, 7, 0xbe, 0x5f);
+            func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 7, 0xbe, 0x5f);
             func_ov026_020da338((s32) ((void *) this), 0);
             break;
         case 5:
-            func_0201734c((struct Unk02016c84Y *) &((CMultiPlayLevelUpScene *) this)->mUnk_10, 0, 7, 0xdb, 0x5f);
+            func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 7, 0xdb, 0x5f);
             func_ov026_020da338((s32) ((void *) this), 0);
             break;
         case 6:
-            func_0201734c((struct Unk02016c84Y *) &((CMultiPlayLevelUpScene *) this)->mUnk_10, 0, 8, 0x1d, 0x86);
+            func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 8, 0x1d, 0x86);
             func_ov026_020da338((s32) ((void *) this), 1);
             break;
         case 7:
-            func_0201734c((struct Unk02016c84Y *) &((CMultiPlayLevelUpScene *) this)->mUnk_10, 0, 8, 0x8d, 0x86);
+            func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 8, 0x8d, 0x86);
             func_ov026_020da338((s32) ((void *) this), 1);
             break;
     }
@@ -414,22 +405,22 @@ void func_ov026_020da338(s32 a0, s32 a1) {
 void CMultiPlayLevelUpScene::func_ov026_020da380(s32 a1) {
     switch (a1) {
         case 0:
-            ((CMultiPlayLevelUpScene *) this)->func_ov026_020d8c58(0);
+            func_ov026_020d8c58(0);
             break;
         case 1:
-            ((CMultiPlayLevelUpScene *) this)->func_ov026_020d8c58(1);
+            func_ov026_020d8c58(1);
             break;
         case 2:
-            ((CMultiPlayLevelUpScene *) this)->func_ov026_020d8c58(2);
+            func_ov026_020d8c58(2);
             break;
         case 3:
-            ((CMultiPlayLevelUpScene *) this)->func_ov026_020d8c58(3);
+            func_ov026_020d8c58(3);
             break;
         case 4:
-            ((CMultiPlayLevelUpScene *) this)->func_ov026_020d8c58(4);
+            func_ov026_020d8c58(4);
             break;
         case 5:
-            ((CMultiPlayLevelUpScene *) this)->func_ov026_020d8c58(5);
+            func_ov026_020d8c58(5);
             break;
         case 6:
             func_ov026_020da038(((void *) this), 0);

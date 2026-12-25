@@ -383,15 +383,6 @@ void CEnvEffectPokemonTeleport::func_v8(u32 a1) {
     }
 }
 
-struct Unk0203b020Z_2 {
-    /* 00 */ s32 pad_00[8];
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 pad_21[0xb];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 pad_34[11];
-};
-
 struct Unk0203b020Y {
     /* 00 */ s32 pad_00[3];
     /* 0c */ s32 mUnk_0c;
@@ -420,7 +411,7 @@ struct Unk0203b020X {
     /* 164 */ u8 mUnk_164[0x4];
     /* 168 */ u16 mUnk_168;
     /* 16a */ u8 pad_16a[0x2e];
-    /* 198 */ struct Unk0203b020Z_2 *mUnk_198;
+    /* 198 */ Unk0203b020Z *mUnk_198;
     /* 19c */ struct Unk0203b020Y *mUnk_19c;
 };
 
@@ -431,9 +422,9 @@ const struct Unk0209bdd8 data_0209c288[2] = {{0x1000, 0x1000, 0, 0xa, 0x1199, 0x
 void CEnvEffectPokemonTeleport::func_v29() {
     struct Unk0203b020X *a0 = (struct Unk0203b020X *) this;
     s32 v1 __attribute__((aligned(4)));
-    struct Unk0203b020Z_2 *v2;
+    Unk0203b020Z *v2;
     s32 v3;
-    struct Unk0203b020Z_2 *v4;
+    Unk0203b020Z *v4;
     struct Unk0203b020Y *v5;
     s32 v6;
 

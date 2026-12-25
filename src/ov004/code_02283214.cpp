@@ -101,7 +101,7 @@ void func_ov004_022832fc(void) {
         func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     }
     func_ov004_0229701c(v1, 8, 0x78, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
-    func_ov004_02297188((struct Unkov004_02296dfc_4 *) v1);
+    func_ov004_02297188((Unkov004_02296dfc *) v1);
 }
 
 void func_ov004_02283500(void) {

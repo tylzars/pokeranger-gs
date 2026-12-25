@@ -512,7 +512,7 @@ void func_ov004_02286a50(void) {
             v1++;
         } while (v6 < v3);
     }
-    func_ov004_02297188((struct Unkov004_02296dfc_4 *) data_ov004_022f1a18.mUnk_04->mUnk_0c);
+    func_ov004_02297188((Unkov004_02296dfc *) data_ov004_022f1a18.mUnk_04->mUnk_0c);
     func_ov004_02286cfc();
 }
 
@@ -775,4 +775,3 @@ void func_ov004_02287228(void) {
     CloseMessageBox();
     func_ov004_02281b5c(UpdateApListMessageClose);
 }
-

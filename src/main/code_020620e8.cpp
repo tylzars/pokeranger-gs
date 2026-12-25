@@ -241,27 +241,13 @@ struct Unk02061de0 {
     /* 23bc */ s32 mUnk_23bc;
 };
 
-struct Unk020b61b0_12 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 void func_020625b0(struct Unk02061de0 *a0) {
-    struct Unk020b61b0_12 *v1;
+    UnkStruct_020b61b0 *v1;
 
     if (a0->mUnk_23b8 == 0) {
         return;
     }
-    v1 = ((struct Unk020b61b0_12 *) &data_020b61b0);
+    v1 = ((UnkStruct_020b61b0 *) &data_020b61b0);
     if (a0->mUnk_23bc == 1) {
         func_020225a0((UnkStruct_020b61b0 *) v1, 0);
         func_020225a0((UnkStruct_020b61b0 *) v1, 1);

@@ -24,6 +24,7 @@
 #include "main/code_0200e724.h"
 #include "code_02070dfc.h"
 #include "main/code_02003060.h"
+#include "main/code_02053fac.h"
 
 struct Unkov023_020d33a0Z {
     /* 00 */ s32 pad_00[1];
@@ -91,19 +92,10 @@ struct Unkov023_020d34acZ {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-struct Unkov023_020d34acY {
-    /* 000 */ struct Unkov023_020d34acZ *mUnk_00;
-    /* 004 */ s32 pad_04[73];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 pad_12c[42];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-};
+CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
+    CSkyCapturePokemon *v1;
 
-struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
-    struct Unkov023_020d34acY *v1;
-
-    v1 = (struct Unkov023_020d34acY *) func_02012dd0((struct Unk02012dd0Z *) a0, a1);
+    v1 = (CSkyCapturePokemon *) func_02012dd0((struct Unk02012dd0Z *) a0, a1);
     if (v1) {
         func_02010668((void *) v1,
                       (void *) (s32) func_0200e724((struct Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814, a2, 0xff, 5,
@@ -118,7 +110,7 @@ struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
         if (a1 != 0) {
             v1->mUnk_1d8 = v1->mUnk_1d8 | 0x40000000;
         }
-        func_02010a04((CSkyCapturePokemon *) v1, 0, 0);
+        func_02010a04(v1, 0, 0);
     }
     return v1;
 }

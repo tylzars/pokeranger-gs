@@ -37,21 +37,10 @@ struct Unk0206abb0_2 {
     /* 04 */ s32 (*mUnk_04)(...);
 };
 
-struct Unkov004_02296dfc_4 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ struct Unkov004_022970dc *mUnk_14;
-    /* 18 */ struct Unkov004_02296dfc_4 *mUnk_18;
-    /* 1c */ struct Unkov004_02296bfc *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
 struct Unkov004_022f1ac4B {
     /* 000 */ struct Unk0206abb0_2 mUnk_00[2];
     /* 010 */ u8 mUnk_10[0x600];
-    /* 610 */ struct Unkov004_02296dfc_4 mUnk_610;
+    /* 610 */ Unkov004_02296dfc mUnk_610;
     /* 640 */ u8 pad_640[0x28];
     /* 668 */ s32 mUnk_668;
     /* 66c */ u8 pad_66c[0x4];
@@ -283,7 +272,7 @@ void func_ov004_022970f0(struct Unkov004_02296af4Y *a0, s32 a1, s32 a2, OamRange
     func_0206bdf4((struct Unk02006c4c *) v1, a0->mUnk_2e, a0->mUnk_2f, a1, a2, 0, a0->mUnk_2c, 2);
 }
 
-void func_ov004_02297188(struct Unkov004_02296dfc_4 *a0) {
+void func_ov004_02297188(Unkov004_02296dfc *a0) {
     struct Unkov004_022f1ac4B *v1;
 
     v1 = (Unkov004_022f1ac4B *) (data_ov004_022f1ac4);

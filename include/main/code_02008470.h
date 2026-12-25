@@ -7,7 +7,6 @@
 #include "code_0206abb0.h"
 #include "main/code_02009000.h"
 
-struct Unk02007b08_7;
 struct Unk02007c64;
 struct Unk02008910;
 struct Unk02008888;
@@ -228,7 +227,7 @@ void func_02008a48(struct Unk02008230 *a0, s32 a1);
 void func_02008a58(struct Unk02007b08 *a0);
 void func_02008a6c(struct Unk02007b08 *a0, s32 a1);
 void func_02008a74(struct Unk02007c64 *a0);
-s32 func_02008b64(struct Unk02007b08_7 *a0);
+s32 func_02008b64(Unk02007b08 *a0);
 s32 func_02008bc4(void);
 s32 func_02008c24(void);
 void func_02008c84(struct Unk02008c84 *a0, s32 a1, s32 a2);

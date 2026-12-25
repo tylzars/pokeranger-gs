@@ -211,28 +211,18 @@ void CCapturePokemon::func_ov003_020f85d8() {
     mUnk_534 = 0;
 }
 
-struct Unk02010668_27 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk02010668_27 *mUnk_2c;
-};
-
 struct Unkov003_020f85e4B {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ s32 (*mUnk_14)(...);
 };
 
 void func_ov003_020f85e4(CActor *a0, struct Unkov003_0211e4dc *a1) {
-    struct Unk02010668_27 *v2;
+    Unk02010668 *v2;
     s32 v1;
     CActor *v3;
     CActor *v4;
 
-    v2 = (struct Unk02010668_27 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a1, 0x18df, 0xff, 0x45);
+    v2 = (Unk02010668 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a1, 0x18df, 0xff, 0x45);
     v3 = a0;
     for (v1 = 0; v1 < 2; v1++) {
         func_02010668(v3, v2, 0);

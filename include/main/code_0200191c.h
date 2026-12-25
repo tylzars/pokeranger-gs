@@ -6,7 +6,6 @@
 #include "ov002/code_020d6408_types.h"
 
 struct Unk02002218;
-struct Unk02001854_2;
 struct Unk01ff8050B;
 struct Unk02001854;
 struct Unk02001994X;

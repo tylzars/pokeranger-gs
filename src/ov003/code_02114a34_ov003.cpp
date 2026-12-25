@@ -18,25 +18,15 @@ void func_ov003_02114a94(struct Unkov003_02114a88 *a0) {
 
 void func_ov003_02114aac(u8 *a0) {}
 
-struct Unk02010668_10 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk02010668_10 *mUnk_2c;
-};
-
 void func_ov003_02114ab0(struct Unkov003_02114a88 *a0, s32 a1, struct Unkov003_0211e4dc *a2) {
     s32 v1;
-    struct Unk02010668_10 *v2;
-    struct Unk02010668_10 *v3;
+    Unk02010668 *v2;
+    Unk02010668 *v3;
 
     v1 = a1 | 0x10000 | 0x80000000;
     a0->mUnk_cd4 = v1;
     if ((v1 & 2) != 0) {
-        v2 = (struct Unk02010668_10 *) func_0200e724((struct Unk0200e724Z *) a2, 0x2512, -1, 5, 0, 0, 0, 0, 0, 0);
+        v2 = (Unk02010668 *) func_0200e724((struct Unk0200e724Z *) a2, 0x2512, -1, 5, 0, 0, 0, 0, 0, 0);
         func_02010668(a0, v2, 0);
         a0->mUnk_128 = 1;
         a0->mUnk_130 = 0x2000;
@@ -52,7 +42,7 @@ void func_ov003_02114ab0(struct Unkov003_02114a88 *a0, s32 a1, struct Unkov003_0
         ((CActor *) &a0->mUnk_1d4)->func_v6();
     }
     if ((a0->mUnk_cd4 & 4) != 0) {
-        v3 = (struct Unk02010668_10 *) func_0200e724((struct Unk0200e724Z *) a2, 0x2513, -1, 5, 0, 0, 0, 0, 0, 0);
+        v3 = (Unk02010668 *) func_0200e724((struct Unk0200e724Z *) a2, 0x2513, -1, 5, 0, 0, 0, 0, 0, 0);
         func_02010668(&a0->mUnk_750, v3, 0);
         a0->mUnk_878 = 1;
         a0->mUnk_880 = 0x2000;
@@ -73,10 +63,9 @@ void func_ov003_02114ab0(struct Unkov003_02114a88 *a0, s32 a1, struct Unkov003_0
     if ((a0->mUnk_cd4 & 0x10) == 0) {
         return;
     }
-    func_02010668(
-        (void *) &a0->mUnk_af8,
-        (void *) (struct Unk02010668_10 *) func_0200e724((struct Unk0200e724Z *) a2, 0x2514, -1, 5, 0, 0, 0, 0, 0, 0),
-        0);
+    func_02010668((void *) &a0->mUnk_af8,
+                  (void *) (Unk02010668 *) func_0200e724((struct Unk0200e724Z *) a2, 0x2514, -1, 5, 0, 0, 0, 0, 0, 0),
+                  0);
     a0->mUnk_c20 = 1;
     a0->mUnk_c28 = 0x2000;
     ((CActor *) &a0->mUnk_af8)->func_v9(0xde000, 0xc0000);

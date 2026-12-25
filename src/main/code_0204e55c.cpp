@@ -204,14 +204,6 @@ struct Unk020a4cdc {
     /* 88 */ s32 (*mUnk_88)(...);
 };
 
-struct Unk0204e9e8Z_2 {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0xa];
-    /* 16 */ u8 mUnk_16;
-};
-
 s32 func_02043d20(...);
 
 // non-matching: size
@@ -237,11 +229,11 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     s32 v7;
     s32 v5;
     s32 v6;
-    struct Unk0204e9e8Z_2 *v8;
+    Unk0204e9e8Z *v8;
     s32 v9;
     s32 v10;
     s32 v11;
-    struct Unk0204e9e8Z_2 *v12;
+    Unk0204e9e8Z *v12;
     s32 v13;
     s32 v14;
 
@@ -264,7 +256,7 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     v6 = (*(u64 *) &v4->mUnk_04 & 0x1000000000000ULL) != 0;
     v7 = -1;
     if (v6 == 0) {
-        v8 = (struct Unk0204e9e8Z_2 *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
+        v8 = (Unk0204e9e8Z *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
         v5 = v8->mUnk_0a - data_020b974c.mUnk_24;
         if (v5 <= 0) {
             v7 = 1;
@@ -305,7 +297,7 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
         func_0208cf44((void *) &a0->mUnk_0c,
                       (const void *) (s32) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000112, 1));
     } else {
-        v12 = (struct Unk0204e9e8Z_2 *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
+        v12 = (Unk0204e9e8Z *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
         func_0204e650((struct Unk0204e650Z *) a0, (char *) &a0->mUnk_0c, v12->mUnk_16, v12->mUnk_08, (u16) v5);
     }
     v13 = 1;

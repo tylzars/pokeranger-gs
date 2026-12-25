@@ -21,6 +21,7 @@
 #include "registers.h"
 #include "ov004/code_02298698.h"
 #include "ov004/code_0228a9cc.h"
+#include "ov004/code_02280bd0.h"
 
 struct Unkov004_022f1a2c data_ov004_022f1a2c;
 
@@ -120,29 +121,6 @@ struct Unkov004_02297a30_2 {
     /* 47 */ u8 mUnk_47;
 };
 
-struct Unkov004_02297a70_4 {
-    /* 00 */ struct Unkov004_022866b8 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov004_02296dfc *mUnk_0c;
-    /* 10 */ s32 *mUnk_10[5];
-    /* 24 */ s32 *mUnk_24[5];
-    /* 38 */ struct Unkov004_02297a70_4 *mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u8 pad_42[0xe];
-    /* 50 */ s8 mUnk_50;
-    /* 51 */ u8 mUnk_51;
-    /* 52 */ u8 mUnk_52;
-    /* 53 */ u8 mUnk_53;
-    /* 54 */ u8 mUnk_54;
-    /* 55 */ u8 pad_55[0x1];
-    /* 56 */ u8 mUnk_56;
-    /* 57 */ u8 mUnk_57;
-    /* 58 */ u8 pad_58[0x1];
-    /* 59 */ u8 mUnk_59;
-};
-
 struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
     struct Unkov004_02297a30_2 *v1;
     struct Unkov004_02297a30_2 *v2;
@@ -192,7 +170,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08->mUnk_38 = v6;
         return v6;
     }
-    if (((struct Unkov004_02297a70_4 * (*) (...)) AreKeysReleased)(0x200)) {
+    if (((Unkov004_02297a70 * (*) (...)) AreKeysReleased)(0x200)) {
         v7 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
         v7->mUnk_47 = 0;
         return v7;
@@ -213,7 +191,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08->mUnk_38 = v10;
         return v10;
     }
-    if (((struct Unkov004_02297a70_4 * (*) (...)) AreKeysReleased)(0x100)) {
+    if (((Unkov004_02297a70 * (*) (...)) AreKeysReleased)(0x100)) {
         v11 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
         v11->mUnk_47 = 0;
         return v11;
@@ -221,7 +199,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x40)) {
         return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(1);
     }
-    if (((struct Unkov004_02297a70_4 * (*) (...)) AreKeysReleased)(0x40)) {
+    if (((Unkov004_02297a70 * (*) (...)) AreKeysReleased)(0x40)) {
         v12 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
         v12->mUnk_47 = 0;
         return v12;
@@ -229,7 +207,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x80)) {
         return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(3);
     }
-    if (((struct Unkov004_02297a70_4 * (*) (...)) AreKeysReleased)(0x80)) {
+    if (((Unkov004_02297a70 * (*) (...)) AreKeysReleased)(0x80)) {
         v13 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
         v13->mUnk_47 = 0;
         return v13;

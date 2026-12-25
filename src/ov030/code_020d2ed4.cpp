@@ -373,22 +373,12 @@ void CSignMemoInputState::func_v13(s32 a1) {
     }
 }
 
-struct Unk02010668_19 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk02010668_19 *mUnk_2c;
-};
-
 void CSignMemoInputState::func_v14() {
     CSignMemoContext *v1;
     s32 v2;
     struct Unkov002_02117438 *v3;
     CActor *v4;
-    struct Unk02010668_19 *v5;
+    Unk02010668 *v5;
 
     v1 = &data_ov030_020d5e30.mUnk_00;
     v2 = func_ov030_020d0968(((u8 *) &data_ov030_020d5ed0), v1->mUnk_9c);
@@ -403,8 +393,8 @@ void CSignMemoInputState::func_v14() {
     if (!v4) {
         return;
     }
-    v5 = (struct Unk02010668_19 *) func_0200e724((struct Unk0200e724Z *) &v1->mUnk_18, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0,
-                                                 0, 0, 0, 0, 0);
+    v5 = (Unk02010668 *) func_0200e724((struct Unk0200e724Z *) &v1->mUnk_18, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0,
+                                       0, 0);
     mUnk_c80 = (struct Unk0200e61cZ *) v5;
     func_02010668((void *) v4, (void *) mUnk_c80, 0);
     v4->func_v5(1, 0);
@@ -436,27 +426,14 @@ void CSignMemoInputState::func_v15() {
 
 CSignMemoNewState::CSignMemoNewState() {}
 
-struct Unkov030_020d05e0_3 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ u8 mUnk_18[0x74];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-};
-
 void CSignMemoNewState::func_v0(struct Unkov030_020d05e0 *param_1) {
     CSignMemoNewState *a0 = this;
-    struct Unkov030_020d05e0_3 *a1 = (struct Unkov030_020d05e0_3 *) param_1;
+    Unkov030_020d05e0 *a1 = (Unkov030_020d05e0 *) param_1;
     func_020741d0();
     func_020741e4();
     func_02073f6c(8);
     GXS_SetVisiblePlane(0x10);
-    ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v0((struct Unkov030_020d05e0 *) a1);
+    ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v0(a1);
     data_020bd32c.func_0205c43c(0xf, 0);
     func_020224f0(&data_020b61b0, 0, 0xf, 1);
     func_020224f0(&data_020b61b0, 1, 0xf, 1);

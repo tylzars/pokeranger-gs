@@ -36,7 +36,7 @@ void func_0204872c(struct Unk0204856c *a0) {
         case 0xa:
             break;
         case 6:
-            func_020487d8((struct Unk0204856c_2 *) a0);
+            func_020487d8((CCommuWireless *) a0);
             break;
         case 7:
             func_020488ec(a0);
@@ -68,16 +68,6 @@ void CCommuWireless::func_020487c8(s32 a1) {
         mUnk_244 = a1;
     }
 }
-
-struct Unk0204856c_2 {
-    /* 000 */ struct Unk0204856cB *mUnk_00;
-    /* 004 */ u8 mUnk_04[0x6];
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ u8 pad_0c[0x238];
-    /* 244 */ s32 mUnk_244;
-    /* 248 */ s32 mUnk_248;
-    /* 24c */ s32 mUnk_24c;
-};
 
 struct Unkov002_02114a78D_5 {
     /* 00 */ u8 mUnk_00;
@@ -148,13 +138,13 @@ struct Unk0204856cB {
     /* 6c */ s32 (*mUnk_6c)(...);
 };
 
-void func_020487d8(struct Unk0204856c_2 *a0) {
+void func_020487d8(CCommuWireless *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = ((CCommuWireless *) a0)->func_v2();
+    v1 = a0->func_v2();
     if (v1 == 0) {
         return;
     }
@@ -172,12 +162,12 @@ void func_020487d8(struct Unk0204856c_2 *a0) {
                 default:
                     return;
                 case 9:
-                    ((CCommuWireless *) a0)->func_020487c8(1);
+                    a0->func_020487c8(1);
                     break;
                 case 7:
                     v4 = func_0204ac28();
                     if (v4 == 0) {
-                        ((CCommuWireless *) a0)->func_020487c8(1);
+                        a0->func_020487c8(1);
                         break;
                     }
                     data_020b9ac0.mUnk_02 = WM_GetNextTgid();
@@ -188,7 +178,7 @@ void func_020487d8(struct Unk0204856c_2 *a0) {
                     data_020b974c.mUnk_d0 = ((struct Unk020b874c_6 *) &data_020b874c)[0].mUnk_20;
                     func_0204a9a8(((u8 *) &data_020b97fc), 0x24);
                     func_0204af64(4, data_020b9ac0.mUnk_02, v4);
-                    ((CCommuWireless *) a0)->func_020487c8(3);
+                    a0->func_020487c8(3);
                     break;
             }
             break;

@@ -6,7 +6,6 @@
 #include "main/code_0201ab68.h"
 #include "main/code_02013b3c.h"
 
-struct Unkov002_02129980_4;
 struct Unk02018cb0Z;
 struct Unk02018cb0Z;
 class CFieldUpper;
@@ -180,7 +179,7 @@ struct Unkov002_02106970 {
 void func_ov002_021065e8(CFieldUpper *a0);
 void func_ov002_02106654(CFieldUpper *a0, s32 a1);
 void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1);
+s32 func_ov002_02106970(CFieldUpper *a0, s32 a1);
 
 class CFieldUpperNormal;
 void func_ov002_02107a0c(CFieldUpperNormal *a0);

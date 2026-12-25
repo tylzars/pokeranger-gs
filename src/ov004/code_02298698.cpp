@@ -52,23 +52,6 @@ struct Unkov004_022f1998_4 {
     /* 08 */ s8 mUnk_08;
 };
 
-struct Unkov004_022f1b28_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unkov004_02297f74 *mUnk_10;
-    /* 14 */ u8 pad_14[0x8];
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 pad_1d[0x13];
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 pad_31[0x3];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 mUnk_38;
-    /* 39 */ u8 pad_39[0x3];
-    /* 3c */ struct Unkov004_022f1b28_3 *mUnk_3c;
-};
-
 struct Unkov004_022f1998_4 *func_ov004_022987bc(void) {
     s32 v1;
 
@@ -77,7 +60,7 @@ struct Unkov004_022f1998_4 *func_ov004_022987bc(void) {
         func_ov004_022965c8((PointerStack *) data_ov004_022f1b28[v1].mUnk_00);
     }
     return ((struct Unkov004_022f1998_4 * (*) (...))
-                FreeExpHeapBlockAndClearPointer)(((struct Unkov004_022f1b28_3 **) &data_ov004_022f1b28));
+                FreeExpHeapBlockAndClearPointer)(((Unkov004_022f1b28 **) &data_ov004_022f1b28));
 }
 
 void func_ov004_02298804(int a0) {
@@ -100,17 +83,8 @@ void func_ov004_02298804(int a0) {
     }
 }
 
-struct Unkov004_02297f74_2 {
-    /* 00 */ struct Unkov004_02297f74_2 *mUnk_00;
-    /* 04 */ struct Unkov004_02297f74_2 *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-};
-
-struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3) {
-    return (Unkov004_02297f74_2 *) (func_ov004_022988c8(a0, a1, (s32) a2, a3, 0));
+Unkov004_02297f74 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3) {
+    return (Unkov004_02297f74 *) (func_ov004_022988c8(a0, a1, (s32) a2, a3, 0));
 }
 
 TaskEntry *func_ov004_022988c8(s32 a0, s32 a1, s32 a2, u32 a3, u8 a4) {

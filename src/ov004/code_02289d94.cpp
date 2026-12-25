@@ -151,7 +151,7 @@ void func_ov004_0228a088(void) {
         v1++;
     } while (v4 < 5);
     RequestBg2ScrUpload();
-    func_ov004_02297188((struct Unkov004_02296dfc_4 *) data_ov004_022f1a2c.mUnk_08->mUnk_14);
+    func_ov004_02297188((Unkov004_02296dfc *) data_ov004_022f1a2c.mUnk_08->mUnk_14);
     func_ov004_0228a7bc();
 }
 

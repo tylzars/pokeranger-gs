@@ -4,7 +4,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d6408.h"
 
-struct Unkov002_020fecacY;
+class CFieldWildPokemon;
 struct Unkov002_020febf0Y;
 struct Unkov002_020fe73c_2;
 struct Unk020108b8_2_j;
@@ -60,4 +60,4 @@ void func_ov002_020fe6f0(struct Unkov002_020fe6f0Z *a0, s32 a1);
 s32 func_ov002_020fe73c(struct Unkov002_020fe73c_2 *a0);
 s32 func_ov002_020fe7b8(struct Unkov002_020fe7b8Z *a0);
 s32 func_ov002_020feb38(struct Unkov002_020feb38Y *a0);
-void func_ov002_020fecac(struct Unkov002_020fecacY *a0, struct Unk020031ac *a1);
+void func_ov002_020fecac(CFieldWildPokemon *a0, struct Unk020031ac *a1);

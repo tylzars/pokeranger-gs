@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unkov030_020d2e7c_2;
 struct Unk02044c24X;
 class CSignMemoListState;
 struct Unkov030_020d226cU;

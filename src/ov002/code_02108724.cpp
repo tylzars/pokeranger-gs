@@ -212,38 +212,12 @@ void CFieldUpperTarget::func_v3() {
     func_02009e60(sp1c);
 }
 
-struct Unk0205f2b4_2 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x1];
-    /* 09 */ s8 mUnk_09;
-    /* 0a */ s8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ s8 mUnk_0e;
-    /* 0f */ s8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 pad_16[0x1];
-    /* 17 */ s8 mUnk_17;
-    /* 18 */ s8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-};
-
 void CFieldUpperTarget::func_v4() {
     s32 v1;
     s32 v4;
     struct Unkov002_02117438 *v5;
     s32 v6;
-    struct Unk0205f2b4_2 *v7;
+    Unk0205f2b4 *v7;
 
     mUnk_23d8 = 0;
     for (v1 = 0; v1 < 7; v1++) {
@@ -267,7 +241,7 @@ void CFieldUpperTarget::func_v4() {
     }
     mUnk_2468 = (&data_020bd32c)->func_0205c418(0);
     v6 = mUnk_2468;
-    v7 = (struct Unk0205f2b4_2 *) data_020bd3a4.func_0205f2b4(v6);
+    v7 = (Unk0205f2b4 *) data_020bd3a4.func_0205f2b4(v6);
     mUnk_246c = v7->mUnk_02;
     mUnk_2470 = v7->mUnk_06;
     mUnk_2474 = v7->mUnk_13;

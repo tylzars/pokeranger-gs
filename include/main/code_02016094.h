@@ -248,7 +248,8 @@ struct Unk02017d5cV {
     /* 3d0 */ s32 mUnk_3d0;
     /* 3d4 */ s32 mUnk_3d4;
     /* 3d8 */ struct Unk0200ac1c mUnk_3d8[24];
-    /* f18 */ s32 pad_f18[48];
+    /* f18 */ s32 mUnk_f18[0x18];
+    /* f78 */ s32 mUnk_f78[0x18];
     /* fd8 */ u32 mUnk_fd8;
     /* fdc */ s32 *mUnk_fdc;
     /* fe0 */ s32 mUnk_fe0;

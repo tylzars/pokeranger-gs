@@ -4,9 +4,9 @@
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
 
+struct Unkov003_02111e08B;
 class CSkyEnemyObject;
 struct Unkov003_02111e08;
-struct Unkov003_02111e08B_2;
 struct Unkov003_02111d68Z;
 struct Unkov003_02111408;
 class CSkyEnvEffectManage;
@@ -244,6 +244,6 @@ void func_ov003_02111bb8(struct Unkov003_0210a16c *a0);
 s32 func_ov003_02111d68(struct Unkov003_02111d68Z *a0);
 s32 func_ov003_02111650(CSkyEnemyObject *a0);
 void func_ov003_0211175c(struct Unkov003_0210a16c_6 *a0);
-struct Unkov003_02111e08B_2 *func_ov003_02111e08(struct Unkov003_02111e08 *a0);
+Unkov003_02111e08B *func_ov003_02111e08(struct Unkov003_02111e08 *a0);
 struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Unk020031ac a1, Unk020031ac a2, s32 a3,
                                                s32 a4);

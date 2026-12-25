@@ -7,7 +7,6 @@
 #include "types.h"
 #include "code_0206abb0.h"
 
-struct Unkov004_02296dfc_4;
 struct Unkov004_022f1998_2;
 struct Unkov004_02296af4Y;
 struct Unkov004_02296dfc;
@@ -24,7 +23,7 @@ void func_ov004_02296f70(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s
 void func_ov004_0229701c(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, void *a7);
 void func_ov004_022970dc(struct Unkov004_02296dfc *a0, s32 a1);
 void func_ov004_022970f0(struct Unkov004_02296af4Y *a0, s32 a1, s32 a2, OamRange *a3, s32 a4);
-void func_ov004_02297188(struct Unkov004_02296dfc_4 *a0);
+void func_ov004_02297188(struct Unkov004_02296dfc *a0);
 
 struct Unk0206bab4Z;
 struct Unkov004_02296d74Z;

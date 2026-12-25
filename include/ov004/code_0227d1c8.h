@@ -26,4 +26,11 @@ extern const u8 data_ov004_022af468[];
 extern struct Unkov004_022f1944B *data_ov004_022f1944;
 
 TaskEntry *func_ov004_0227d1c8(s32 a0);
-extern "C" void ReleaseAnimatedIcon(void);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void ReleaseAnimatedIcon(void);
+#ifdef __cplusplus
+}
+#endif

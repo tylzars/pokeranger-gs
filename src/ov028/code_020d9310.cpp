@@ -43,7 +43,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
             }
             break;
         case 2:
-            if (func_ov028_020d2b2c((Unkov028_020d8fd8Z *) a1) == 1) {
+            if (func_ov028_020d2b2c(a1) == 1) {
                 mUnk_04 = 9;
             } else if (func_ov028_020dbc7c(&mUnk_0c) == 1) {
                 mUnk_08 = 0;
@@ -138,7 +138,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
                     a1->mUnk_16c &= ~4;
                     GX_SetVisiblePlane(0);
                     mUnk_2dc = 0;
-                    func_ov028_020d97d0((struct Unkov028_020d8fd8Z *) a1);
+                    func_ov028_020d97d0(a1);
                     mUnk_08 = 0;
                     mUnk_04 = 3;
                 }
@@ -177,7 +177,7 @@ void CDemoMenuState::func_v4() {
 void CDemoMenuState::func_ov028_020d97d0(struct Unkov028_020d8fd8Z *a1) {
     func_0200e978(&a1->mUnk_17c);
     ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
-    func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
+    func_ov028_020d42a8((CDemoObjectManage *) a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
     func_ov028_020dba64((struct Unkov028_020db9d8_3 *) &mUnk_0c);
     func_0201da34((s32) &data_020b4da4);
@@ -214,14 +214,6 @@ struct Unkov028_020da8f4 {
     /* 8e8 */ s32 mUnk_8e8;
 };
 
-struct Unkov028_020db270_2 {
-    /* 000 */ struct Unkov028_020db290 *mUnk_00;
-    /* 004 */ u8 pad_04[0x124];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-};
-
 struct Unkov028_020dae4c {
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -235,7 +227,7 @@ struct Unkov028_020da4c4 {
     /* 0944 */ u8 pad_944[0x107c];
     /* 19c0 */ s32 mUnk_19c0;
     /* 19c4 */ u8 pad_19c4[0x4];
-    /* 19c8 */ struct Unkov028_020db270_2 mUnk_19c8;
+    /* 19c8 */ Unkov028_020db270 mUnk_19c8;
 };
 
 void CDemoGameTitleState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
@@ -292,25 +284,9 @@ CDemoGameTitleState::~CDemoGameTitleState() {}
 
 CDemoContinueState::CDemoContinueState() {}
 
-struct Unkov028_020d2c7c_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0xc];
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0x16];
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u8 pad_46[0x2];
-};
-
 struct Unkov028_020d9968B_2 {
     /* 000 */ u8 pad_00[0x120];
-    /* 120 */ struct Unkov028_020d2c7c_2 mUnk_120;
+    /* 120 */ Unkov028_020d2c7c mUnk_120;
     /* 168 */ u8 pad_168[0x4];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x58];
@@ -319,7 +295,7 @@ struct Unkov028_020d9968B_2 {
 
 void CDemoContinueState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d9968B_2 *a1 = (struct Unkov028_020d9968B_2 *) param_1;
-    struct Unkov028_020d2c7c_2 *v1;
+    Unkov028_020d2c7c *v1;
 
     func_02074180();
     GX_SetBankForTex(1);
@@ -327,7 +303,7 @@ void CDemoContinueState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     func_02073708(2);
     v1 = &a1->mUnk_120;
     v1->mUnk_44 = v1->mUnk_2c = 0;
-    func_ov028_020d2c7c((struct Unkov028_020d2c7c *) v1, 0, 0, 0, 0x10000);
+    func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
     func_0201c65c(&data_020b4da4, 3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     a1->mUnk_16c = (a1->mUnk_16c | 2) & ~5;
@@ -351,36 +327,8 @@ void CDemoContinueState::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
 
-struct Unkov028_020d2924 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ struct Unkov028_020d2c7c_2 mUnk_120;
-    /* 168 */ u8 pad_168[0x4];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x8];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ struct Unkov003_0211e4dc mUnk_17c;
-    /* 1b4 */ u8 mUnk_1b4[0x10];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x4];
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 pad_1d4[0x4];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ u8 pad_668[0x4];
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
-};
-
 void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
-    struct Unkov028_020d2924 *a1 = (struct Unkov028_020d2924 *) param_1;
+    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     s32 v1 __attribute__((aligned(4)));
     void *v2;
     s32 v3;
@@ -437,11 +385,11 @@ void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
         case 8:
             if (func_02022664((struct Unk02022610 *) &data_020b61b0, 0) == 0) {
                 if ((mUnk_08 & 1) != 0) {
-                    func_ov028_020d2924((struct Unkov028_020d2924_4 *) a1, 1, 1, 1);
+                    func_ov028_020d2924((Unkov028_020d29d4Z *) a1, 1, 1, 1);
                 }
                 a1->mUnk_16c = a1->mUnk_16c & ~3 & ~4;
                 GX_SetVisiblePlane(0);
-                func_ov028_020d9e38((struct Unkov028_020d8fd8Z *) a1);
+                func_ov028_020d9e38(a1);
                 mUnk_0c = 0;
                 mUnk_04 = 6;
             }
@@ -487,7 +435,7 @@ void CDemoContinueState::func_v4() {
 void CDemoContinueState::func_ov028_020d9e38(struct Unkov028_020d8fd8Z *a1) {
     func_0200e978(&a1->mUnk_17c);
     ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
-    func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
+    func_ov028_020d42a8((CDemoObjectManage *) a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
     func_0201da34((s32) &data_020b4da4);
     mUnk_10 = 0;

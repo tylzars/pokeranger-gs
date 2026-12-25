@@ -182,30 +182,6 @@ void UnkStruct_02001d9c::func_02001d10(s32 a1) {
     func_02001854(((struct Unk02001854 *) this), -1);
 }
 
-struct Unk02001854_2 {
-    /* 00 */ struct Unk02001d64 *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 pad_18[0x2a];
-    /* 42 */ u8 mUnk_42[0x50];
-    /* 92 */ u8 mUnk_92;
-    /* 93 */ u8 pad_93[0x1];
-    /* 94 */ struct Unk02001d64D *mUnk_94;
-    /* 98 */ u8 pad_98[0x48];
-    /* e0 */ struct Unk02001d64E *mUnk_e0;
-};
-
 struct Unk02001d64 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -222,7 +198,7 @@ struct Unk02001d64E {
 };
 
 void UnkStruct_02001d9c::func_02001d64() {
-    struct Unk02001854_2 *a0 = (struct Unk02001854_2 *) this;
+    Unk02001854 *a0 = (Unk02001854 *) this;
     ((CTouchPanel *) a0)->func_v2();
     ((CTouchPanel *) &a0->mUnk_94)->func_v2();
     ((CTouchPanel *) &a0->mUnk_e0)->func_v2();
@@ -323,56 +299,6 @@ void func_02001f6c(struct Unk02001f6c *a0) {
     a0->mUnk_0c = func_0207d6e4(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
 }
 
-struct Unk020a1e78_49 {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
-    /* 38 */ s32 (*mUnk_38)(...);
-    /* 3c */ s32 (*mUnk_3c)(...);
-    /* 40 */ s32 (*mUnk_40)(...);
-    /* 44 */ s32 (*mUnk_44)(...);
-    /* 48 */ u8 pad_48[0x4];
-    /* 4c */ s32 (*mUnk_4c)(...);
-    /* 50 */ s32 (*mUnk_50)(...);
-    /* 54 */ u8 pad_54[0x4];
-    /* 58 */ s32 (*mUnk_58)(...);
-    /* 5c */ s32 (*mUnk_5c)(...);
-    /* 60 */ s32 (*mUnk_60)(...);
-    /* 64 */ s32 (*mUnk_64)(...);
-    /* 68 */ s32 (*mUnk_68)(...);
-    /* 6c */ u8 pad_6c[0xc];
-    /* 78 */ s32 (*mUnk_78)(...);
-    /* 7c */ u8 pad_7c[0x10];
-    /* 8c */ s32 (*mUnk_8c)(...);
-    /* 90 */ s32 (*mUnk_90)(...);
-    /* 94 */ u8 pad_94[0xc];
-    /* a0 */ struct Unk0206e778 *mUnk_a0;
-    /* a4 */ struct Unk0206e778 *mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ struct Unk020c5ccc *mUnk_ac;
-    /* b0 */ struct Unk020c4664 *mUnk_b0;
-    /* b4 */ struct Unk020c4664 *mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ struct Unk020c4664 *mUnk_cc;
-    /* d0 */ u8 pad_d0[0x4];
-    /* d4 */ s32 (*mUnk_d4)(...);
-};
-
 CBinaryFileBase::CBinaryFileBase() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
 
 CBinaryFileBase::~CBinaryFileBase() {
@@ -399,7 +325,7 @@ void func_02002038(struct Unk02002038Z *a0) {
     a0->mUnk_08 = 0;
 }
 
-extern struct Unk020a1e78_49 data_020a1e9c;
+extern Unk020a1e78 data_020a1e9c;
 
 CBinaryFile::CBinaryFile() : mUnk_10(0), mUnk_14(0) {}
 

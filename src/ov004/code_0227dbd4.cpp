@@ -38,7 +38,7 @@ void func_ov004_0227dc5c(s32 a0) {
     v1 = func_ov004_02296bfc(0, 0);
     v2 = GetMessageEntry(data_ov004_022f19d8, a0);
     func_ov004_0229701c(v1, 0xd, 0x28, 0xe6, 0x70, 2, func_ov004_0227dd8c(), v2);
-    func_ov004_02297188((struct Unkov004_02296dfc_4 *) v1);
+    func_ov004_02297188((Unkov004_02296dfc *) v1);
 }
 
 void func_ov004_0227dcd0(u8 *a0, s32 a1) {
@@ -52,7 +52,7 @@ void func_ov004_0227dcd0(u8 *a0, s32 a1) {
     v3 = func_ov004_02281be4();
     func_ov004_02296e84(v1, data_ov004_022af4cc[v3].mUnk_00, data_ov004_022af4cc[func_ov004_02281be4()].mUnk_02, 2,
                         0x209, a0);
-    func_ov004_02297188((struct Unkov004_02296dfc_4 *) v1);
+    func_ov004_02297188((Unkov004_02296dfc *) v1);
 }
 
 s32 func_ov004_0227dd8c(void) {

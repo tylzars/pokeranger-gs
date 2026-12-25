@@ -152,16 +152,12 @@ void func_0200dc70(s32 a0) {
     func_02021840((s32) &data_020b617c);
 }
 
-struct Unk02076ae4_2 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
 struct Unk027e0000_2 {
     /* 0000 */ s32 mUnk_00[3552];
     /* 3780 */ s32 mUnk_3780;
     /* 3784 */ u8 pad_3784[0x7f8];
     /* 3f7c */ s32 mUnk_3f7c;
-    /* 3f80 */ struct Unk02076ae4_2 mUnk_3f80;
+    /* 3f80 */ Unk02076ae4 mUnk_3f80;
     /* 3f81 */ u8 pad_3f81[0x77];
     /* 3ff8 */ s32 mUnk_3ff8;
 };
@@ -464,7 +460,7 @@ void func_0200e418(s32 a0, s32 (*a1)(...)) {
 }
 
 struct Unkov003_0211e4dc_70 {
-    /* 00 */ struct Unk020a1e78_38 *mUnk_00;
+    /* 00 */ Unk020a1e78 *mUnk_00;
     /* 04 */ struct Unk02010668 **mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ struct Unk0200e9ccB *mUnk_0c;
@@ -476,56 +472,6 @@ struct Unkov003_0211e4dc_70 {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ u8 pad_30[0x4];
     /* 34 */ s32 mUnk_34;
-};
-
-struct Unk020a1e78_38 {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
-    /* 38 */ s32 (*mUnk_38)(...);
-    /* 3c */ s32 (*mUnk_3c)(...);
-    /* 40 */ s32 (*mUnk_40)(...);
-    /* 44 */ s32 (*mUnk_44)(...);
-    /* 48 */ u8 pad_48[0x4];
-    /* 4c */ s32 (*mUnk_4c)(...);
-    /* 50 */ s32 (*mUnk_50)(...);
-    /* 54 */ u8 pad_54[0x4];
-    /* 58 */ s32 (*mUnk_58)(...);
-    /* 5c */ s32 (*mUnk_5c)(...);
-    /* 60 */ s32 (*mUnk_60)(...);
-    /* 64 */ s32 (*mUnk_64)(...);
-    /* 68 */ s32 (*mUnk_68)(...);
-    /* 6c */ u8 pad_6c[0xc];
-    /* 78 */ s32 (*mUnk_78)(...);
-    /* 7c */ u8 pad_7c[0x10];
-    /* 8c */ s32 (*mUnk_8c)(...);
-    /* 90 */ s32 (*mUnk_90)(...);
-    /* 94 */ u8 pad_94[0xc];
-    /* a0 */ struct Unk0206e778 *mUnk_a0;
-    /* a4 */ struct Unk0206e778 *mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ struct Unk020c5ccc *mUnk_ac;
-    /* b0 */ struct Unk020c4664 *mUnk_b0;
-    /* b4 */ struct Unk020c4664 *mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ struct Unk020c4664 *mUnk_cc;
-    /* d0 */ u8 pad_d0[0x4];
-    /* d4 */ s32 (*mUnk_d4)(...);
 };
 
 CActorDataManage::~CActorDataManage() {

@@ -4,6 +4,7 @@
 #include "code_020da500.h"
 #include "ov027/code_020da180.h"
 #include "ov027/code_020da458.h"
+#include "ov027/code_020d8ad8.h"
 
 extern u8 data_ov027_020eaa60[];
 extern u8 data_ov027_020eacdc[];
@@ -85,20 +86,8 @@ s32 func_ov027_020da548(void) {
     return func_ov027_020da4d0()->mUnk_03;
 }
 
-struct Unkov027_020da558_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-};
-
-struct Unkov027_020da558_3 *func_ov027_020da558(void) {
-    return (Unkov027_020da558_3 *) (func_ov027_020da4d0()->mUnk_24);
+Unkov027_020da558 *func_ov027_020da558(void) {
+    return (Unkov027_020da558 *) (func_ov027_020da4d0()->mUnk_24);
 }
 
 s32 func_ov027_020da568(void) {
@@ -117,16 +106,8 @@ s32 func_ov027_020da598(void) {
     return func_ov027_020da4d0()->mUnk_3c;
 }
 
-struct Unkov027_020da5a8_4 {
-    /* 00 */ u8 pad_00[0x44];
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 pad_48[0x8];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u32 mUnk_54;
-};
-
-struct Unkov027_020da5a8_4 *func_ov027_020da5a8(void) {
-    return (Unkov027_020da5a8_4 *) (func_ov027_020da4d0()->mUnk_28);
+Unkov027_020da5a8 *func_ov027_020da5a8(void) {
+    return (Unkov027_020da5a8 *) (func_ov027_020da4d0()->mUnk_28);
 }
 
 struct Unkov027_020eacdc *func_ov027_020da5b8(s32 a0) {

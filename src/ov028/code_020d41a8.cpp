@@ -49,26 +49,19 @@ s32 func_ov028_020d4268(struct Unkov028_020d4268Y *p0) {
     return -1;
 }
 
-struct Unkov028_020d42a8 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unkov028_020d42a8D ***mUnk_08;
-};
-
 struct Unkov028_020d42a8D {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov028_020d42a8(struct Unkov028_020d42a8 *p0) {
-    CDemoObjectManage *a0 = (CDemoObjectManage *) p0;
+void func_ov028_020d42a8(CDemoObjectManage *p0) {
     u32 v1;
     CActor *v2;
 
     v1 = 0;
-    for (; v1 < a0->mUnk_04; v1++) {
-        ((CActor **) a0->mUnk_08)[v1]->func_02010668(0, 0);
-        v2 = ((CActor **) a0->mUnk_08)[v1];
+    for (; v1 < p0->mUnk_04; v1++) {
+        ((CActor **) p0->mUnk_08)[v1]->func_02010668(0, 0);
+        v2 = ((CActor **) p0->mUnk_08)[v1];
         v2->func_v7();
     }
 }

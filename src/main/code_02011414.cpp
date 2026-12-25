@@ -11,6 +11,7 @@
 #include "main/code_02011948.h"
 #include "main/code_02010000.h"
 #include "main/code_02062d28.h"
+#include "main/code_0201071c.h"
 
 struct Unk02011414 {
     /* 00 */ u8 pad_00[0x34];
@@ -327,15 +328,7 @@ void func_02011854(struct Unk02011854 *a0) {
     a0->mUnk_8c = 0;
 }
 
-struct Unk02011884B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-};
-
-void func_02011884(struct Unk02011884 *a0, struct Unk02011884B *a1) {
+void func_02011884(struct Unk02011884 *a0, Unk0200fe6cB *a1) {
     s32 v1;
     s32 v2;
 

@@ -7,7 +7,7 @@ struct Unk020114d4_48;
 #include "main/code_0200fbcc.h"
 #include "main/code_02010000.h"
 
-struct Unk02011884B;
+struct Unk0200fe6cB;
 struct Unk02011884;
 struct Unk02011668;
 struct Unk02011598Y;
@@ -155,4 +155,4 @@ void func_02011544(struct Unk020114d4 *a0, s32 a1);
 void func_02011558(struct Unk020114d4 *a0);
 void func_02011598(struct Unk02011598Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_02011854(struct Unk02011854 *a0);
-void func_02011884(struct Unk02011884 *a0, struct Unk02011884B *a1);
+void func_02011884(struct Unk02011884 *a0, Unk0200fe6cB *a1);
