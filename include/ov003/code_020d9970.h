@@ -157,7 +157,6 @@ struct Unkov003_0211e538 {
     /* 4 */ struct Unkov003_020da39cB *mUnk_04;
 };
 
-extern struct Unkov003_020d1d38W data_020b7ab8;
 extern struct Unkov003_0211e538 data_ov003_0211e538;
 
 void func_ov003_020da39c(struct Unkov003_020da39c *a0);

@@ -35,7 +35,6 @@ struct Unkov003_02105838 {
 
 extern u8 data_ov003_0211cd98[];
 extern u8 data_ov003_0211cda0[];
-extern struct Vec3 data_ov003_02122d30;
 
 struct Unkov003_02105954A {
     /* 00 */ u8 pad_00[0x4];
@@ -52,7 +51,8 @@ void func_ov003_02105954(struct Unkov003_02105954A *a0, CSkyContext *a1);
 
 struct Unkov003_02126564 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x84];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 mUnk_08[0x80];
 };
 
 extern struct Unkov003_02126564 data_ov003_02126564[1];

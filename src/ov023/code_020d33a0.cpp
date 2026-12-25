@@ -101,7 +101,6 @@ struct Unkov023_020d34acY {
     /* 1d8 */ s32 mUnk_1d8;
 };
 
-extern u8 data_ov023_020dac84[];
 
 struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
     struct Unkov023_020d34acY *v1;
@@ -110,7 +109,7 @@ struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
     if (v1) {
         func_02010668(
             (void *) v1,
-            (void *) (s32) func_0200e724((struct Unk0200e724Z *) data_ov023_020dac84, a2, 0xff, 5, 0, 0, 0, 0, 0, 0),
+            (void *) (s32) func_0200e724((struct Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814, a2, 0xff, 5, 0, 0, 0, 0, 0, 0),
             0);
         ((UnkVirtuals *) v1)->func_v6();
         ((UnkVirtuals *) v1)->func_v5(2, 0);
@@ -335,7 +334,7 @@ void CWaterEnemyObject::func_v2(s32 a1) {
     s32 v3;
     s32 v4;
 
-    if (func_ov023_020d37d4_inline(data_ov023_020da470.mUnk_854) == 1 && (mUnk_1d8 & 0x20000000) != 0) {
+    if (func_ov023_020d37d4_inline(data_ov023_020d9470.mUnk_1854) == 1 && (mUnk_1d8 & 0x20000000) != 0) {
         ((UnkStruct_02065970 *) ((u8 *) this + 0x720))->func_02065a80(0xfffff);
     }
     switch (mUnk_1d4) {
@@ -436,10 +435,10 @@ void CWaterEnemyObject::func_ov023_020d3c90() {
         return;
     }
     if (func_ov023_020d5a7c((struct Unk020108b8_6 *) this,
-                            (struct Unkov023_020d5a7cY *) ((s32) data_ov023_020d9488 + 0x1dc)) != 1) {
+                            (struct Unkov023_020d5a7cY *) ((s32) &data_ov023_020d9470.mUnk_18 + 0x1dc)) != 1) {
         return;
     }
-    func_ov023_020d6cc8((void *) ((s32) data_ov023_020d9488), 0x30000, 1);
+    func_ov023_020d6cc8((void *) ((s32) &data_ov023_020d9470.mUnk_18), 0x30000, 1);
 }
 
 struct Unk020114d4_48 {
@@ -954,7 +953,7 @@ void func_ov023_020d3ccc(struct Unk020108b8_7 *a0) {
     if (((s32) a0->mUnk_1d8.mUnk_00 & 0x8000000) == 0) {
         ((UnkVirtuals *) a0)->func_v5(2, 0);
     }
-    if ((*(struct Unkov023_020da470_2 *) &data_ov023_020da470).mUnk_860 != 0) {
+    if (data_ov023_020d9470.mUnk_1860 != 0) {
         if (v2 > v1) {
             func_02010968(a0, 0xe000);
             return;

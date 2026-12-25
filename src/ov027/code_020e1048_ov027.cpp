@@ -340,3 +340,7 @@ void func_ov027_020e1bd4(struct Unkov027_020e1bd4X *a0) {
     }
     a0->mUnk_54 = 0;
 }
+
+#pragma explicit_zero_data on
+u32 data_ov027_020eaaa0 = 0;
+#pragma explicit_zero_data reset

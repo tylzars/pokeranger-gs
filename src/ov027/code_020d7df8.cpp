@@ -644,3 +644,5 @@ s32 func_ov027_020d8a98(void) {
     }
     return 0;
 }
+
+s32 data_ov027_020eacc4;

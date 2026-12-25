@@ -40,8 +40,6 @@ struct Unk020c20bc_16 {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 data_020b4d84;
-
 void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -145,7 +143,7 @@ void func_0200dc70(s32 a0) {
     }
     func_020224ac((struct Unk020221d0 *) &data_020b61b0, 1);
     func_0200badc((struct Unk0200b91c *) &data_020aa7d4);
-    func_0200badc((struct Unk0200b91c *) &data_020aabec);
+    func_0200badc(&data_020aa7d4[1]);
     func_0200e348((struct Unk0200e018_3 *) self->mUnk_97f0);
     if (self->mUnk_97fc.mUnk_00_1) {
         self->mUnk_97fc.mUnk_00_2 = 1;
@@ -158,14 +156,14 @@ void func_0200dc70(s32 a0) {
         NNS_GfdDoVramTransfer();
         func_02069250((void *) data_020aa7a0, 0xc0);
         func_0200baa8((struct Unk0200b91c *) &data_020aa7d4);
-        func_0200baa8((struct Unk0200b91c *) &data_020aabec);
+        func_0200baa8(&data_020aa7d4[1]);
     }
     v5 = self->mUnk_97f8;
     if (v5 == 0) {
         func_0200e370((struct Unk0200e018_3 *) self->mUnk_97f0, v5);
         func_0200e398((struct Unk0200e018_3 *) self->mUnk_97f0);
         func_0200ba24((struct Unk0200b91c *) &data_020aa7d4, 0);
-        func_0200ba24((struct Unk0200b91c *) &data_020aabec, 0);
+        func_0200ba24(&data_020aa7d4[1], 0);
     }
     func_02021840((s32) ((u8 *) &data_020b617c));
 }
@@ -184,13 +182,12 @@ struct Unk027e0000_2 {
     /* 3ff8 */ s32 mUnk_3ff8;
 };
 
-extern s32 data_020b4d84;
-
+extern 
 void func_0200de38(void) {
     s32 *v1 __attribute__((aligned(4)));
 
     data_020aa2d4->func_02002ea4();
-    v1 = &data_020b4d84;
+    v1 = (s32 *) &data_020ab588.mUnk_97fc;
     if (*v1 << 0x1d >> 0x1f != 0) {
         OS_WakeupThreadDirect(&data_020ab4c8);
         *v1 = *v1 & ~4;
@@ -213,7 +210,7 @@ void func_0200dec4(void) {
         NNS_GfdDoVramTransfer();
         func_02069250(data_020aa7a0, 0xc0);
         func_0200baa8((struct Unk0200b91c *) data_020aa7d4);
-        func_0200baa8((struct Unk0200b91c *) data_020aabec);
+        func_0200baa8(&data_020aa7d4[1]);
         OS_SleepThread(0);
     }
 }
@@ -300,7 +297,7 @@ CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1) {
     }
     func_02000f98((struct Unk020aa0c8 *) &data_020aa0c8, 2);
     func_0200ba08((struct Unk0200b91c *) data_020aa7d4);
-    func_0200ba08((struct Unk0200b91c *) data_020aabec);
+    func_0200ba08(&data_020aa7d4[1]);
     lo = 0;
     void (**arenaHook)(s32, void **, void **) = data_020b4d88.mUnk_08;
     hi = 0;
@@ -724,6 +721,5 @@ s32 func_0200e688(struct Unk0200e688_2 *a0, struct Unk0200e688B_6 *a1, s32 a2, s
     return 0;
 }
 
-struct Unk020aa7d4 data_020aabec[131];
 s32 *data_020b4d94;
 s32 *data_020b4d90;

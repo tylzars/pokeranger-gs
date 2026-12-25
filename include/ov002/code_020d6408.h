@@ -12,8 +12,6 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_02022580.h"
 
-extern struct UnkStruct_0200c704 data_020ab020;
-extern u8 data_020ab240[];
 extern const s32 data_ov002_0211f9f0[];
 extern UnkStruct_020f80d0 data_ov002_02129914;
 extern CFieldContext *data_ov002_021260e0;

@@ -6,6 +6,7 @@
 #include "main/code_02006ae4.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200ab40.h"
+#include "main/code_020096fc.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200da64.h"
@@ -129,7 +130,7 @@ void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c 
     struct Unk0200baf8B b44;
 
     v1 = a0->mUnk_27c[a1].mUnk_00;
-    func_0200baf8((struct Unk0200baf8 *) (a1 == 0 ? (s32) data_020aa7d4 : (s32) data_020aabec), &b44,
+    func_0200baf8((struct Unk0200baf8 *) (a1 == 0 ? (s32) data_020aa7d4 : (s32) &data_020aa7d4[1]), &b44,
                   NNSi_G2dCalcRequiredOBJ(a3->mUnk_08 >> 3, a3->mUnk_0c >> 3), 0);
     if (v1 != 0) {
         if (a1 == 0) {
@@ -158,7 +159,7 @@ CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a
     return v2;
 }
 
-// non-matching: regs, order: 150 words differ (first +0x10)
+// non-matching: regs, order
 static inline BOOL func_02018cb0_inline(struct Unk02018cb0Z *a) {
     return a->mUnk_4c == 5;
 }

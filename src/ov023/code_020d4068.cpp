@@ -516,7 +516,7 @@ void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
     if (!v1) {
         return;
     }
-    v2 = data_ov023_020dac84;
+    v2 = (u8 *) &data_ov023_020d9470.mUnk_1814;
     v1->mUnk_00 = func_0200e724((struct Unk0200e724Z *) v2, a2, -1, 5, 0, 0, 0, 0, 0, 0);
     if (a3 != 0) {
         v1->mUnk_04 = func_0200e724((struct Unk0200e724Z *) v2, a3, -1, 5, 0, 0, 0, 0, 0, 0);

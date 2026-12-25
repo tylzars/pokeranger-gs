@@ -42,7 +42,7 @@ struct Unkov004_022b1830 data_ov004_022b1830[12] = {{1, 2},        {2, 4},      
 u8 data_ov004_022b17b8[4] = {9, 8, 0, 0};
 s32 data_ov004_022ef740[256];
 u8 data_ov004_022f01e8[2];
-u8 data_ov004_022f01ea[122];
+u8 data_ov004_022f01ea[118];
 
 s32 func_ov004_02278204(s32 a0, struct Unkov004_02277cc0 *a1, s32 a2, struct Unkov004_02278204 *a3, u8 *a4) {
     s32 v1;

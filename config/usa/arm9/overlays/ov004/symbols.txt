@@ -1887,12 +1887,10 @@ data_ov004_022af53c kind:data(any) addr:0x022af53c
 data_ov004_022af540 kind:data(any) addr:0x022af540
 data_ov004_022af544 kind:data(any) addr:0x022af544
 data_ov004_022af54c kind:data(any) addr:0x022af54c
-data_ov004_022af550 kind:data(any) addr:0x022af550
 data_ov004_022af554 kind:data(any) addr:0x022af554
 gEditKeyboardExtraKeyInputs kind:data(any) addr:0x022af55c
 data_ov004_022af564 kind:data(any) addr:0x022af564
 gEditKeyboardCursorPositions kind:data(any) addr:0x022af620
-data_ov004_022af622 kind:data(any) addr:0x022af622
 gEditKeyboardCursorMoves kind:data(any) addr:0x022af6f4
 data_ov004_022af7c8 kind:data(any) addr:0x022af7c8
 data_ov004_022af7cc kind:data(any) addr:0x022af7cc
@@ -2503,7 +2501,6 @@ data_ov004_022b30d4 kind:data(any) addr:0x022b30d4
 gMd5PaddingBytes kind:data(any) addr:0x022b3114
 data_ov004_022b3154 kind:data(any) addr:0x022b3154
 gSha1PaddingBytes kind:data(any) addr:0x022b3254
-data_ov004_022b3255 kind:data(any) addr:0x022b3255
 data_ov004_022b32a0 kind:bss addr:0x022b32a0
 data_ov004_022b32ac kind:bss addr:0x022b32ac
 data_ov004_022b32b8 kind:bss addr:0x022b32b8
@@ -2610,7 +2607,6 @@ gEdit kind:bss addr:0x022f1a20
 gEditAddr kind:bss addr:0x022f1a24
 data_ov004_022f1a28 kind:bss addr:0x022f1a28
 data_ov004_022f1a2c kind:bss addr:0x022f1a2c
-data_ov004_022f1a34 kind:bss addr:0x022f1a34
 gExchangeEntryShowNext kind:bss addr:0x022f1a38
 gExchangeKeyShowNext kind:bss addr:0x022f1a3c
 data_ov004_022f1a40 kind:bss addr:0x022f1a40
@@ -2680,7 +2676,6 @@ data_ov004_022f29c8 kind:bss addr:0x022f29c8
 data_ov004_022f29e0 kind:bss addr:0x022f29e0
 data_ov004_022f29fc kind:bss addr:0x022f29fc
 data_ov004_022f2a20 kind:bss addr:0x022f2a20
-data_ov004_022f2a28 kind:bss addr:0x022f2a28
 data_ov004_022f2a5c kind:bss addr:0x022f2a5c
 data_ov004_022f2a68 kind:bss addr:0x022f2a68
 data_ov004_022f2a80 kind:bss addr:0x022f2a80
@@ -2699,7 +2694,6 @@ data_ov004_022f2bf4 kind:bss addr:0x022f2bf4
 SOCLiSocketList kind:bss addr:0x022f2bfc
 SOCLiSocketListTrash kind:bss addr:0x022f2c00
 data_ov004_022f2c04 kind:bss addr:0x022f2c04
-data_ov004_022f2c44 kind:bss addr:0x022f2c44
 gSendFailed kind:bss addr:0x022f2c7c
 data_ov004_022f2c90 kind:bss addr:0x022f2c90
 data_ov004_022f2c98 kind:bss addr:0x022f2c98
@@ -2725,7 +2719,6 @@ data_ov004_022f3cc0 kind:bss addr:0x022f3cc0
 gRandomByteStateMixed kind:bss addr:0x022f44c0
 gHttpsEntries kind:bss addr:0x022f44c8
 gRandomByteState kind:bss addr:0x022f4638
-data_ov004_022f464b kind:bss addr:0x022f464b
 gWcmWork kind:bss addr:0x022f464c
 gWcmCpsifWork kind:bss addr:0x022f4650
 data_ov004_022f4654 kind:bss addr:0x022f4654

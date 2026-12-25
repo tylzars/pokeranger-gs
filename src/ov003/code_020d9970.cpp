@@ -878,8 +878,8 @@ struct Unkov003_020d9b80W {
 
 // non-matching: regs
 void func_ov003_020d9b80(struct Unkov003_020d9b80Z *a0) {
-    struct Unkov003_020d9b80W *w = (struct Unkov003_020d9b80W *) &data_020b79e8;
-    struct Unk020b7988 *x = &data_020b7988;
+    struct Unkov003_020d9b80W *w = (struct Unkov003_020d9b80W *) &data_020b797c.mUnk_6c;
+    struct Unk020b7988 *x = (struct Unk020b7988 *) &data_020b797c.mUnk_0c;
     a0->mUnk_00 = 0;
     for (s32 i = 0; i < 8; i++) {
         a0->mUnk_04[i] = -1;
@@ -1125,7 +1125,7 @@ void func_ov003_020da39c(struct Unkov003_020da39c *a0) {
 
     a0->mUnk_00 = 1;
     v1 = &data_ov003_0211e538;
-    v2 = (struct Unk020b7ab8 *) (&data_020b7ab8);
+    v2 = (struct Unk020b7ab8 *) &data_020b797c.mUnk_13c;
     a0->mUnk_1808 = v1->mUnk_04->mUnk_00;
     a0->mUnk_1800 = v1->mUnk_04->mUnk_02;
     if ((v2->mUnk_06 & 1) != 0) {

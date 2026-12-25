@@ -26,6 +26,7 @@
 #include "main/code_0200e724.h"
 #include "ov023/code_020d33a0.h"
 #include "ov023/code_020d59f4.h"
+#include "ov023/code_020d0d98.h"
 
 struct Unkov023_020d5b18 {
     /* 000 */ struct Unkov023_020d7d58 *mUnk_00;
@@ -223,13 +224,12 @@ struct Unkov023_020d82f8B {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-extern u8 data_ov023_020dac84[];
 
 void func_ov023_020d82f8(struct Unkov023_020d82f8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_1d4 = a1;
     ((UnkVirtuals *) a0)->func_v7();
     func_02010668((void *) a0,
-                  (void *) (struct Unk02010668_14 *) func_0200e724((struct Unk0200e724Z *) data_ov023_020dac84,
+                  (void *) (struct Unk02010668_14 *) func_0200e724((struct Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814,
                                                                    a0->mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0),
                   0);
     ((UnkVirtuals *) a0)->func_v5(1, 0);

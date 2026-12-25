@@ -359,8 +359,6 @@ struct Unkov002_0212669c {
     /* a0 */ s32 mUnk_a0;
 };
 
-extern struct Unkov002_02126264B *data_ov002_02126264[];
-extern struct Unkov002_0212669c data_ov002_0212669c;
 
 s32 func_ov002_0211e680(void);
 s32 func_ov002_0211e698(struct Unkov002_0211e698B **a0);

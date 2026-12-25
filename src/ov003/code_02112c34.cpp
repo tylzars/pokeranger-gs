@@ -149,7 +149,7 @@ struct Unkov003_02123148_11 {
     /* 10 */ struct Unkov003_0211c94c *mUnk_10;
 };
 
-// non-matching: size: 16 bytes smaller (0x14c vs 0x15c); 35 words differ (first +0x4)
+// non-matching: size
 struct Unkov003_02113100E {
     u8 pad[0x94];
 };
@@ -314,13 +314,13 @@ s32 func_ov003_02113290(struct Unkov003_02113290W *a0) {
     return 0;
 }
 
-// non-matching: regs: 12 words differ (first +0x4)
+// non-matching: regs
 void CSkyUpperFreeFlight::func_v8() {
     u8 *p = (u8 *) this + 0x200;
     for (s32 i = 0; i < 7; i++, p += 0x94) {
         if (mUnk_174[i].mUnk_00 == 1) {
             func_0200b91c(&mUnk_174[i].mUnk_04, *(volatile u32 *) 0x4000000 & 0x300010,
-                          (struct Unk0200b91c *) data_020aabec, p);
+                          &data_020aa7d4[1], p);
         }
     }
 }

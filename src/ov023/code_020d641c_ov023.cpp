@@ -504,7 +504,7 @@ s32 func_ov023_020d6a74(struct Unkov023_020d6758 *a0) {
 void CWaterPlayer::func_ov023_020d6c0c() {
     Unk020031ac v1 = *func_v11();
     Unk020031ac v2 = *(Unk020031ac *) &mUnk_b0.mUnk_14;
-    if (((struct Unkov023_020da470 *) &data_ov023_020da470)->mUnk_860 != 0) {
+    if (*(s32 *) ((u8 *) &data_ov023_020da470 + 0x860) != 0) {
         if (v2.mUnk_00 > v1.mUnk_00) {
             func_02010968(0xe000);
         } else if (v2.mUnk_00 < v1.mUnk_00) {
@@ -611,7 +611,7 @@ void func_ov023_020d6eec(s32 a0, s32 a1, s32 a2) {
     *(s32 *) ((u8 *) a0 + 0x1e4) = 0x7000;
     *(s32 *) ((u8 *) a0 + 0x128) = 1;
     *(s32 *) ((u8 *) a0 + 0x130) = 0x100;
-    func_0204f230((CActorIcon *) (a0 + 0x340), (s32) ((u8 *) &data_ov023_020dac84), (struct Unk0204f230 *) a0, (s32) 0,
+    func_0204f230((CActorIcon *) (a0 + 0x340), (s32) ((u8 *) &data_ov023_020d9470.mUnk_1814), (struct Unk0204f230 *) a0, (s32) 0,
                   (s32) 0, (s32) 0x20000);
     for (s32 i = 0; i < 2; i++) {
         struct El1d4_ *p = Get_((struct El1d4_ *) (a0 + 0x344), i);

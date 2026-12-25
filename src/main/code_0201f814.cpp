@@ -806,14 +806,6 @@ UnkStruct_0201fa34::UnkStruct_0201fa34() {}
 UnkStruct_0201fa34::~UnkStruct_0201fa34() {}
 
 extern u8 data_020b6158[];
-struct Unk020b7920 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 pad_16[0x12];
-};
-
-struct Unk020b7920 data_020b7920;
-
 struct Unk0201fad4Vec {
     u8 *mUnk_00;
     s32 mUnk_04;
@@ -886,7 +878,7 @@ void func_0201fad4(s32 a0, s32 a1, s32 a2) {
     func_0200ce64((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0));
     ((CFieldCaptureLine *) (s32) ((u8 *) &data_020b6d20))->func_0203eac0();
     *(s32 *) ((u8 *) ((u8 *) &data_020b6d20) + 4) = 0x1000;
-    data_020b7920.mUnk_14 = 0x7fff;
+    data_020b6d20.mUnk_c14 = 0x7fff;
     func_020697b0();
     func_0201fd58((UnkStruct_0201fa34 *) a0);
     func_02021070((struct Unk02021070W *) a0);

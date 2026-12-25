@@ -618,6 +618,6 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     } else if (mUnk_1f48 != NULL) {
         func_ov002_021068a8(mUnk_1f48, 5, 0, 1, 1);
     }
-    func_0200c704((s32) &data_020ab020);
-    func_0200cdcc((s32) data_020ab240);
+    func_0200c704((s32) &data_020ab014.mUnk_0c);
+    func_0200cdcc((s32) &data_020ab234.mUnk_0c);
 }

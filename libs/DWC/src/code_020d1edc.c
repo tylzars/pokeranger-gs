@@ -33,3 +33,5 @@ void func_ov027_020d1edc(s32 a0) {
     (*(struct Unkov027_020eaca0_2 **) &data_ov027_020eaca0)->mUnk_00 = a0;
     ((s32(*)()) func_ov027_020d53b8)((*(struct Unkov027_020eaca0_2 **) &data_ov027_020eaca0)->mUnk_04);
 }
+
+struct Unkov027_020d1f44 *data_ov027_020eaca0;

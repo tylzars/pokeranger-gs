@@ -76,17 +76,9 @@ struct Unkov003_02126550 {
     /* 2c */ u8 pad_2c[0x5c];
 };
 
-struct Unkov003_02126568 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x84];
-};
-
 extern s32 data_ov003_0211c9c0[];
 extern struct Unkov003_02122cd8 data_ov003_02122cd8[4];
-extern struct Unkov003_02122cd8 data_ov003_02122df4;
-extern struct Unkov003_02122cd8 data_ov003_0212302c;
 extern struct Unkov003_02126550 data_ov003_02126550[];
-extern struct Unkov003_02126568 data_ov003_02126568[];
 
 s32 func_ov003_02102548(struct Unkov003_02102e28 *a0);
 s32 func_ov003_02102570(struct Unkov003_02102e28 *a0);

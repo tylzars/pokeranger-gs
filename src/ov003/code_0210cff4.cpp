@@ -780,7 +780,7 @@ void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003
         *(s32 *) ((u8 *) a0 + 0x284) = 0;
         *(s32 *) ((u8 *) a0 + 0x288) = 0;
         func_ov003_0210b448((struct Unkov003_0210b448Y *) ((s32) a0 + 0x8b4), (struct Unkov003_02111e08B *) a0,
-                            (struct Unkov003_02122df4 *) &data_ov003_02122df4);
+                            (struct Unkov003_02122df4 *) &data_ov003_02122cd8[1]);
         *(s32 *) ((u8 *) a0 + 0xa9c) |= 0x80000000;
     }
     func_ov003_0210b4e0((struct Unkov003_0210a90c *) ((s32) a0 + 0x8b4), 0x20);

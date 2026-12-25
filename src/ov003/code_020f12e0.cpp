@@ -1322,7 +1322,7 @@ void func_ov003_020f1a0c(struct Unkov003_020f1a0cX *a0) {
     a0->mUnk_238 = 0;
     a0->mUnk_21a = 1;
     ((UnkStruct_020b617c *) a0->mUnk_3ff4)->func_0202208c(0x142);
-    v1 = &data_020b7ab8;
+    v1 = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
     v2 = data_ov003_0211e22c->mUnk_1e;
     v3 = (v1->mUnk_06 & 1) != 0 ? 0xf0 : v2 * 6 + 0x3c;
     func_ov003_020f8770((struct Unkov003_020f8770X *) a0->mUnk_2fe4, (struct Unkov003_020f8770V *) a0, (u16) v3);

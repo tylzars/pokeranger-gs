@@ -28,7 +28,6 @@
 #include "ov003/code_020d3f24.h"
 #include "ov003/code_020f26f4.h"
 
-u8 data_ov003_0211e1a0[24];
 
 void func_ov003_020e9ebc(struct Unkov003_020ea56cV *a0) {
     CPokemonSkill *v1;
@@ -138,8 +137,6 @@ void func_ov003_020ea0b8(struct Unkov003_020ea56cV *a0) {
     a0->mUnk_06 = a0->mUnk_06 | 1;
 }
 
-extern u8 data_ov003_0211e1a0[];
-
 void func_ov003_020ea1c8(struct Unkov003_020ea56cV *a0) {
     struct Unk02010668 *v1;
     u16 *v2;
@@ -153,7 +150,7 @@ void func_ov003_020ea1c8(struct Unkov003_020ea56cV *a0) {
         v2 = (u16 *) a0->mUnk_4f8;
         if (v2) {
             func_020530b4(a0->mUnk_f4, *v2);
-            func_ov003_020d1a14((struct Unkov003_020d18d8 *) data_ov003_0211e1a0,
+            func_ov003_020d1a14((struct Unkov003_020d18d8 *) data_ov003_0211e134.mUnk_6c,
                                 (struct Unkov003_020d1a14 *) a0->mUnk_f4);
             a0->mUnk_f4->mUnk_17 |= 0x10;
             func_02053650((struct Unk02053650W *) a0->mUnk_f4, (struct Unk02010668 *) v1, 0xb, 0);
@@ -208,7 +205,7 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
                 v5 += 0x18;
             } while (v4 < 1);
             if (func_ov003_020d40cc(((CCaptureContext *) data_ov003_0211e224.mUnk_00)) != 0) {
-                a0->mUnk_f8.func_02010668((void *) v2, *(s32 *) ((u8 *) &data_ov003_0211e134 + 0x14));
+                a0->mUnk_f8.func_02010668((void *) v2, data_ov003_0211e134.mUnk_14);
             } else {
                 a0->mUnk_f8.func_02010668((void *) v2, 0);
             }

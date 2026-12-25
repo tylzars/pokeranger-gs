@@ -16,6 +16,7 @@
 #include "main/code_020528fc.h"
 #include "ov002/code_020e457c.h"
 #include "ov002/code_020dc424.h"
+#include "main/code_02022580.h"
 
 struct Unkov002_020ddb80B {
     /* 00 */ s32 mUnk_00;
@@ -1554,8 +1555,8 @@ void func_ov002_020de71c(struct Unkov002_020dc6d4_4 *a0) {
     for (v5 = 0; v5 < 0xa; v5++) {
         if (v4 == data_ov002_0211fa60[v5].mUnk_00) {
             v6 = data_ov002_0211fa60[v5].mUnk_02;
-            func_0202a130((struct Unk0202a34c *) &data_020b6950, v6);
-            func_0202a160((struct Unk0202a34c *) &data_020b6950, v6 + 1);
+            func_0202a130((struct Unk0202a34c *) &data_020b6468.mUnk_4e8, v6);
+            func_0202a160((struct Unk0202a34c *) &data_020b6468.mUnk_4e8, v6 + 1);
         }
     }
 }

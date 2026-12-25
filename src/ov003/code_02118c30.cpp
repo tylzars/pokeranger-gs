@@ -272,8 +272,9 @@ void CStaffrollContext::func_v8(s32 a1) {
         (struct Unkov003_0211929c *) &mUnk_23d0,
         (struct Unk02009370 *) (struct Unk02009370 *) func_ov003_021019e8((struct Unkov003_021019e8 *) this, 0x25d8));
     func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
-    data_ov003_0212302c.mUnk_00 |= 0xa;
-    func_ov003_0210f6e0((struct Unkov003_0210f6e0Z *) mUnk_e58, (struct Unkov003_02122cd8 *) &data_ov003_0212302c);
+    struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
+    v5->mUnk_00 |= 0xa;
+    func_ov003_0210f6e0((struct Unkov003_0210f6e0Z *) mUnk_e58, v5);
     func_ov003_02111d68((struct Unkov003_02111d68Z *) mUnk_e5c);
     mUnk_2330 = 0;
     func_ov003_021056ac(&mUnk_1fd0, 0x536);

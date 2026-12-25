@@ -12,6 +12,7 @@
 #include "main/code_02028e3c.h"
 #include "main/code_0201071c.h"
 #include "main/code_0201c47c.h"
+#include "main/code_02022580.h"
 
 char data_ov002_021213f8[8] = "Proc";
 char data_ov002_02121480[24] = "FieldTeleportState.cpp";
@@ -35,7 +36,7 @@ static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Unk020031
 }
 
 static inline s32 func_ov002_020e457c_inline4(s32 a) {
-    if (func_02029d1c(&data_020b6950, a) == 1 && func_02029f84(&data_020b6950, a + 1) == 1) {
+    if (func_02029d1c(&data_020b6468.mUnk_4e8, a) == 1 && func_02029f84(&data_020b6468.mUnk_4e8, a + 1) == 1) {
         return 1;
     }
     return 0;

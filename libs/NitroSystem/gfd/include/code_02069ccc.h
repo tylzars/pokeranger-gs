@@ -8,8 +8,6 @@
 extern "C" {
 #endif
 
-extern u8 data_020c2220[];
-
 void func_02069ccc(void);
 s32 func_02069d64(NNSG2dBinaryFileHeader *a0, s32 *a1);
 

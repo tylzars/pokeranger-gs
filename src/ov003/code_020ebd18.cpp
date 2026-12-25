@@ -27,6 +27,7 @@
 #include "main/code_0205ea50.h"
 #include "unk_virtuals.h"
 #include "ov003/code_020ec980.h"
+#include "ov003/code_020f06f8.h"
 
 struct Unkov003_020ebd18Z {
     /* 00 */ s32 pad_00[2];
@@ -524,8 +525,6 @@ struct Unkov003_020ec24cW {
     /* ed5 */ u8 mUnk_ed5;
 };
 
-struct Unkov003_020ec24cV data_ov003_0211e14c[7];
-
 s32 func_ov003_020ec24c(struct Unkov003_020ec24cW *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -545,7 +544,7 @@ s32 func_ov003_020ec24c(struct Unkov003_020ec24cW *a0, s32 a1, s32 a2) {
     v3 = (s32 *) func_0205f25c(&data_020bd37c, a1);
     func_02041f5c((s32) ((u8 *) &data_020b7c78), (s32) a1);
     func_ov003_020e9ef8((struct Unkov003_020ea56cV *) v2, a1, a2, 1);
-    v4 = &data_ov003_0211e14c[a0->mUnk_ed5];
+    v4 = (struct Unkov003_020ec24cV *) &data_ov003_0211e134.mUnk_18[a0->mUnk_ed5];
     v5 = v4->mUnk_04;
     v6 = v5 != 0;
     v7 = v6 != 0 ? (s32) func_0200e9cc((void *) a0->mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, v4->mUnk_00, v5, 0, 0, 0, 0)
@@ -610,7 +609,7 @@ s32 func_ov003_020ec3b4(struct Unkov003_020ec3b4W *a0, s32 a1, s32 a2, s32 a3) {
     v3 = (s32 *) func_0205f25c(&data_020bd37c, a1);
     func_02041f5c((s32) ((u8 *) &data_020b7c78), (s32) a1);
     func_ov003_020e9fa8((struct Unkov003_020ea56cV *) v2, a1, a2, a3, 1);
-    v4 = (Unkov003_020ec3b4V *) (&data_ov003_0211e14c[a0->mUnk_ed5]);
+    v4 = (Unkov003_020ec3b4V *) &data_ov003_0211e134.mUnk_18[a0->mUnk_ed5];
     v5 = v4->mUnk_04;
     v6 = v5 != 0;
     v7 = v6 != 0 ? (s32) func_0200e9cc((void *) a0->mUnk_eb8, *v3 + 0x6b7, 1, 0x4c, v4->mUnk_00, v5, 0, 0, 0, 0)

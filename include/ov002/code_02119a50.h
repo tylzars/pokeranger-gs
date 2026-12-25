@@ -19,17 +19,6 @@ struct Unk020418d4Y {
     /* 9 */ u8 pad_09[0x2b];
 };
 
-struct Unk020b7a7c {
-    /* 00 */ u8 pad_00[0x3c];
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u16 mUnk_42;
-    /* 44 */ u8 pad_44[0x10];
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u16 mUnk_56;
-};
-
 struct Unkov002_02119afcZ {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -59,7 +48,6 @@ struct Unkov002_02119e94Z {
     /* 8 */ s32 mUnk_08;
 };
 
-extern struct Unk020b7a7c data_020b7a7c;
 extern class CFieldUpper data_ov002_02129980;
 
 s32 func_ov002_02119a50(struct Unkov002_02119644 *a0);

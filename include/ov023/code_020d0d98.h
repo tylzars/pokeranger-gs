@@ -97,11 +97,22 @@ public:
     /* 180c */ u8 pad_180c[0x4];
     /* 1810 */ struct Unkov023_020d83c0 mUnk_1810;
     /* 1814 */ CActorDataManage mUnk_1814;
-    /* 184c */ u8 pad_184c[0x10];
+    /* 184c */ u8 pad_184c[0x8];
+    /* 1854 */ s32 mUnk_1854;
+    /* 1858 */ u8 pad_1858[0x4];
     /* 185c */ s32 mUnk_185c;
-    /* 1860 */ u8 pad_1860[0x14];
+    /* 1860 */ s32 mUnk_1860;
+    /* 1864 */ class CFieldPartyNpc *mUnk_1864;
+    /* 1868 */ struct Unk020c15a8_11 *mUnk_1868;
+    /* 186c */ struct Unkov023_020d2220Z *mUnk_186c;
+    /* 1870 */ u8 pad_1870[0x4];
     /* 1874 */ s32 mUnk_1874;
     /* 1878 */ struct Unkov023_020d7dfc mUnk_1878;
+    /* 1acc */ u8 pad_1acc[0x4];
+    /* 1ad0 */ s32 mUnk_1ad0;
+    /* 1ad4 */ s32 mUnk_1ad4;
+    /* 1ad8 */ s32 mUnk_1ad8;
+    /* 1adc */ u8 pad_1adc[0x48];
 };
 
 struct Unkov023_020d0e9cY {
@@ -340,10 +351,8 @@ extern u8 data_020bd504[];
 extern u8 data_ov023_020d8c34[];
 extern u8 data_ov023_020d8c3c[];
 extern CWaterContext data_ov023_020d9470;
-extern struct Unkov023_020d9ddc data_ov023_020d9ddc;
+// The same bytes as data_ov023_020d9470 + 0x1000: two functions load this address on its own.
 extern struct Unkov023_020d37d4X data_ov023_020da470;
-extern u8 data_ov023_020dac84[];
-extern u8 data_ov023_020dace8[];
 extern u8 data_ov023_020daf94[];
 extern u8 data_ov023_020dafcc[];
 extern u8 data_ov023_020dafe8[];

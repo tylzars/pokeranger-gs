@@ -392,3 +392,5 @@ void func_ov002_020d3fac(void) {
     }
     *(s32 *) ((u8 *) &data_ov002_021260e0) = 0;
 }
+
+CFieldContext *data_ov002_021260e0;

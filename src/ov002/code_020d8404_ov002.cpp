@@ -30,8 +30,6 @@
 #include "main/code_0205c43c.h"
 #include "main/code_020620e8.h"
 
-u8 data_ov002_02126158[8];
-u8 data_ov002_02128ae0[8];
 u8 data_ov002_02128b18[20];
 u8 data_ov002_02128b94[20];
 u8 data_ov002_02128fc0[88];
@@ -51,11 +49,11 @@ u8 data_ov002_02129244[4];
 void *CFieldContext::func_v14(s32 a1) {
     switch (a1) {
         case 1:
-            return data_ov002_02126158;
+            return &data_ov002_02126158;
         case 2:
             return &data_ov002_021261ec;
         case 3:
-            return data_ov002_02128ae0;
+            return &data_ov002_02128ae0;
         case 4:
             return ((u8 *) &data_ov002_02128afc);
         case 5:

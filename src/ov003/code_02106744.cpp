@@ -18,6 +18,7 @@
 #include "ov003/code_0210b67c.h"
 #include "ov003/code_021159bc.h"
 #include "ov003/code_02117324.h"
+#include "main/code_0206149c.h"
 
 static inline struct Unk020bd320A *func_v0_inline(Unk020bd32c *a) {
     return (struct Unk020bd320A *) &((s32 *) a->mUnk_00)[a->mUnk_04];
@@ -82,7 +83,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     func_02012dd0(0)->func_v15(0x7fff);
 
     Unk020bd32c *h = &data_020bd32c;
-    struct Unk020b79e8 *e = (struct Unk020b79e8 *) data_020b79e8;
+    struct Unk020b79e8 *e = (struct Unk020b79e8 *) &data_020b797c.mUnk_6c;
     e->mUnk_00 = func_v0_inline2(h);
     e->mUnk_04 = func_0205d804((s32) h);
     e->mUnk_06 = ((s32(*)(Unk020bd32c *)) func_0205d860)(h);
@@ -111,9 +112,10 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
         (struct Unkov003_02106744C *) func_02041f5c((s32) data_020b7c78, data_ov003_02126550[0].mUnk_1c.mUnk_04);
     mUnk_278 = 0;
     a->mUnk_e48 &= ~0x1000;
-    func_ov003_02106744_inline(((struct Unk020b7ab8 *) &data_020b7ab8));
+    struct Unk020b7ab8 *q = (struct Unk020b7ab8 *) &data_020b797c.mUnk_13c;
+    func_ov003_02106744_inline(q);
     if (f->mUnk_48 == 3) {
-        ((struct Unk020b7ab8 *) &data_020b7ab8)->mUnk_06 |= 1;
+        q->mUnk_06 |= 1;
         a->mUnk_e48 |= 0x1000;
         mUnk_278 = 1;
         func_ov003_02117388(a->mUnk_23b0, data_ov003_02126550[0].mUnk_10, 5);

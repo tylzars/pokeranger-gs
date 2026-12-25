@@ -44,7 +44,6 @@ struct Unkov002_020da304Z {
     /* 21c8 */ s32 mUnk_21c8;
 };
 
-extern u8 data_ov002_02128ae8[];
 
 struct Unkov002_020da370B {
     /* 000 */ u8 pad_00[0x864];

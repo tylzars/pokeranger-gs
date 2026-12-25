@@ -136,8 +136,8 @@ extern u8 data_ov030_020d5a2c[];
 extern struct Unkov030_020d1564Y *data_ov030_020d5e20;
 extern struct Unkov030_020d0940 data_ov030_020d5e30;
 extern UnkStruct_020d0a8c data_ov030_020d5eec;
-extern u8 data_ov030_020f1100[];
-extern u8 data_ov030_020f1d9c[];
+extern class CSignMemoNewState data_ov030_020f1100;
+extern class CSignMemoOverwriteState data_ov030_020f1d9c;
 extern u8 data_ov030_020f3678[];
 
 void func_ov030_020d05e0(struct Unkov030_020d05e0Z *a0);

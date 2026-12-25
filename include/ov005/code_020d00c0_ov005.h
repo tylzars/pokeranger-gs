@@ -46,7 +46,6 @@ struct Unkov005_020d13a0 {
 };
 
 extern u8 data_020b9920[];
-extern u8 data_020b9930[];
 extern u8 data_020b99a0[];
 extern u8 data_020bcf5c[];
 extern u8 data_ov005_020d0fa0[];

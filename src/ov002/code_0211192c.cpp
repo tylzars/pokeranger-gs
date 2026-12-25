@@ -1170,7 +1170,7 @@ void CCommuFieldTargetClearState::func_v4(CFieldContext *a1) {
     func_ov002_02112024();
     ((struct Unkov002_02111fecY *) a1)->mUnk_1df8 = 0;
     (*(s32 *) ((u8 *) this + 0xc)) = 0;
-    (*(struct Unkov002_02111fecX *) data_020b6b68).mUnk_94 = 0;
+    data_020b6468.mUnk_4e8.mUnk_2ac = 0;
     func_ov002_020d3f64((struct Unkov002_020d3f64Y_2 *) &mUnk_10);
 }
 

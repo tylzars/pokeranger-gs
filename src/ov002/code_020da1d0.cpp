@@ -28,6 +28,7 @@
 #include "ov002/code_020e9be0.h"
 #include "unk_virtuals.h"
 #include "main/code_0200e724.h"
+#include "ov002/code_0211feac.h"
 
 struct Unkov002_0211fb68B_21 {
     /* 00 */ struct Unkov002_02118414 *mUnk_00[8];
@@ -227,7 +228,6 @@ struct Unkov002_02120b84B data_ov002_02120bdc[13] = {
 struct Unkov002_02120b84B *data_ov002_02120b84[2] = {data_ov002_02120bdc, data_ov002_02120b8c};
 
 const s32 data_ov002_0211fa30[2] = {0xd, 0xa};
-u8 data_ov002_02128ae8[8];
 
 void func_ov002_020da1d0(struct Unkov002_021260e0_21 *a0) {
     s32 v1;
@@ -566,7 +566,7 @@ void func_ov002_020da68c(struct Unkov002_020da68c *a0) {
 
 void *CFieldContextP::func_v14(s32 a1) {
     if (a1 == 3) {
-        return data_ov002_02128ae8;
+        return &data_ov002_02128ae0.mUnk_08;
     }
     return CFieldContext::func_v14(a1);
 }

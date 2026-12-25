@@ -83,8 +83,8 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     *(s32 *) ((u8 *) this + 0x2bc) = 0;
     *(s32 *) ((u8 *) this + 0x7ac) = 0;
     func_ov002_020d3f64((struct Unkov002_020d3f64Y_2 *) ((s32) this + 0x7b0));
-    *(u16 *) ((u8 *) data_020b6b68 + 0x94) = 0;
-    func_02012ae0((struct Unk02012ae0_8 *) ((s32) data_020b6be8));
+    data_020b6468.mUnk_4e8.mUnk_2ac = 0;
+    func_02012ae0((struct Unk02012ae0_8 *) &data_020b6468.mUnk_4e8.mUnk_298);
     func_02056808((s32) &data_020bd2c4);
     func_02002150((struct Unk02002150Z *) ((s32) this + 0x2e4));
 }
@@ -359,7 +359,7 @@ static inline BOOL func_ov002_020dc6d4_inline(CFieldPokemon *a) {
 }
 
 static inline BOOL func_ov002_020dc6d4_inline2(s32 a) {
-    return func_02029d1c(&data_020b6950, a) == 1 && func_02029f84(&data_020b6950, a + 1) == 1;
+    return func_02029d1c(&data_020b6468.mUnk_4e8, a) == 1 && func_02029f84(&data_020b6468.mUnk_4e8, a + 1) == 1;
 }
 
 s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
@@ -398,8 +398,8 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;
-                    func_02029c04((struct Unk02029c04W *) &data_020b6950, v5);
-                    func_02029e9c((struct Unk02029e9cX *) &data_020b6950, v5 + 1);
+                    func_02029c04((struct Unk02029c04W *) &data_020b6468.mUnk_4e8, v5);
+                    func_02029e9c((struct Unk02029e9cX *) &data_020b6468.mUnk_4e8, v5 + 1);
                     break;
                 }
             }
@@ -522,8 +522,8 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;
-                    func_02029c04((struct Unk02029c04W *) &data_020b6950, v5);
-                    func_02029e9c((struct Unk02029e9cX *) &data_020b6950, v5 + 1);
+                    func_02029c04((struct Unk02029c04W *) &data_020b6468.mUnk_4e8, v5);
+                    func_02029e9c((struct Unk02029e9cX *) &data_020b6468.mUnk_4e8, v5 + 1);
                     break;
                 }
             }

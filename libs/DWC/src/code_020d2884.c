@@ -49,3 +49,5 @@ void func_ov027_020d2884(s32 a0) {
         (struct Unkov027_020d1f44B *) (*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4)->mUnk_08);
     func_ov027_020d0d58(0, 0, 0);
 }
+
+struct Unkov027_020d2c04 *data_ov027_020eaca4;

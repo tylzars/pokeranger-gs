@@ -37,7 +37,6 @@ struct Unk020400b0;
 struct Unk0204f2c4;
 struct Unk02051784Z;
 struct Unk020a1e78;
-struct Unk020b4588;
 struct Unk020bd31c;
 class CActor;
 class CFieldTargetClearState;
@@ -363,13 +362,6 @@ struct Unk0203fdd8 {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unk020b4588 {
-    /* 000 */ u8 pad_00[0x7f0];
-    /* 7f0 */ s32 mUnk_7f0;
-    /* 7f4 */ u8 pad_7f4[0x8];
-    /* 7fc */ s32 mUnk_7fc;
-};
-
 struct Unkov002_020d31d4B {
     /* 00 */ u8 pad_00[0x24];
     /* 24 */ s32 mUnk_24;
@@ -652,7 +644,6 @@ struct Unkov007_020d0a70C {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-extern struct Unk020b4588 data_020b4588;
 extern s32 *data_020b4d94;
 extern u8 data_ov002_02120880[];
 extern u8 data_ov002_021208b8[];

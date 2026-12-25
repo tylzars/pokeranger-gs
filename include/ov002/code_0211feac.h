@@ -18,3 +18,5 @@ struct Unkov002_02128ae0 {
     /* 8 */ void *mUnk_08;
     /* c */ u8 pad_0c[0x4];
 };
+
+extern struct Unkov002_02128ae0 data_ov002_02128ae0;

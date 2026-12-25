@@ -10,6 +10,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_0201c47c.h"
 #include "main/code_0205ea50.h"
+#include "main/code_02022580.h"
 
 static inline s32 func_ov002_020e71a8_inline2(s32 a) {
     return (a << 12) / 64;
@@ -17,7 +18,7 @@ static inline s32 func_ov002_020e71a8_inline2(s32 a) {
 
 static inline BOOL func_ov002_020e71a8_inline() {
     s32 a = func_02028e3c(&data_020b6468, 0x7e);
-    return func_02029d1c(&data_020b6950, a) == 1 && func_02029f84(&data_020b6950, a + 1) == 1;
+    return func_02029d1c(&data_020b6468.mUnk_4e8, a) == 1 && func_02029f84(&data_020b6468.mUnk_4e8, a + 1) == 1;
 }
 
 static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Unk020031ac *c) {

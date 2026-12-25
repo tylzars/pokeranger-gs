@@ -14,7 +14,6 @@ struct UnkStruct_02029d1c {
     /* 1c */ u8 pad_1c[0x1fc];
 };
 
-extern struct UnkStruct_02029d1c data_020b6950;
 extern char data_ov002_021213f8[];
 extern char data_ov002_02121480[];
 

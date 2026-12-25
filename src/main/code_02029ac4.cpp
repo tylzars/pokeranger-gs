@@ -22,12 +22,12 @@
 #include "main/code_0203068c.h"
 #include "main/code_02023f64.h"
 #include "ov002/code_020d6408.h"
+#include "main/code_020096fc.h"
 
 s32 _Znwm(...);
 
 const u8 data_0209bca8[8] = {1, 0, 4, 0, 8, 0, 0xc, 0};
 const s32 data_0209bcb0[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 data_020ab240[516];
 
 s32 func_02029ac4(void *a0, s32 a1) {
     s32 v1;
@@ -49,7 +49,7 @@ s32 func_02029ac4(void *a0, s32 a1) {
             *(s32 *) ((u8 *) v5 + 4) = v6;
             func_0200bbbc((struct Unk0200bbbcZ *) v6, (struct Unk0200bbbcY *) *(s32 *) ((u8 *) a0 + 0x18), 0);
             v7 = *(s32 *) ((u8 *) v5 + 4);
-            ((UnkVirtuals *) v7)->func_v2(&data_020ab020, 0, 0, 0);
+            ((UnkVirtuals *) v7)->func_v2(&data_020ab014.mUnk_0c, 0, 0, 0);
             func_02002150((struct Unk02002150Z *) a0);
             if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + (v2 << 3) + 0x3c) + 0xc) == 0) {
                 func_0202a1d0((struct Unk0202a34c *) a0, v2);
@@ -117,7 +117,7 @@ s32 func_02029c04(struct Unk02029c04W *a0, s32 a1) {
         v5->mUnk_04 = v6;
         func_0200bbbc((struct Unk0200bbbcZ *) v6, (struct Unk0200bbbcY *) a0->mUnk_18, 0);
         v7 = v5->mUnk_04;
-        ((UnkVirtuals *) v7)->func_v2(&data_020ab020, 1, 0, 0);
+        ((UnkVirtuals *) v7)->func_v2(&data_020ab014.mUnk_0c, 1, 0, 0);
         v1 = v2;
     }
     return v1;
@@ -175,7 +175,7 @@ s32 func_02029d8c(struct Unk0202a34c *a0, s32 a1) {
             }
             v5->mUnk_04 = v6;
             func_0200c710(v6, a0->mUnk_34);
-            func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) &data_020ab240, 0, 0, 0);
+            func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
             func_02002150(&a0->mUnk_1c);
             if (((struct Unkov002_02113460Y *) a0->mUnk_100[v2].mUnk_04)->mUnk_04 == 0) {
                 func_0202a23c(a0, v2);
@@ -240,7 +240,7 @@ s32 func_02029e9c(struct Unk02029e9cX *a0, s32 a1) {
         }
         v5->mUnk_04 = v6;
         func_0200c710((struct Unkov002_02113460Y *) v6, (struct Unkov002_02113460U *) a0->mUnk_34);
-        func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) ((u8 *) &data_020ab240), 1, 0, 0);
+        func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) &data_020ab234.mUnk_0c, 1, 0, 0);
         v1 = v2;
     }
     return v1;

@@ -73,7 +73,7 @@ from:0x020d0774 kind:arm_call to:0x020d2060 module:overlay(25)
 from:0x020d0780 kind:arm_call to:0x020d0900 module:overlay(25)
 from:0x020d07b0 kind:arm_call to:0x020d0994 module:overlay(25)
 from:0x020d07c0 kind:load to:0x020d07c4 module:overlay(25)
-from:0x020d084c kind:load to:0x020aabec module:main
+from:0x020d084c kind:load to:0x020aa7d4 add:0x418 module:main
 from:0x020d0860 kind:load to:0x020d2168 module:overlay(25)
 from:0x020d0874 kind:arm_call to:0x020d2518 module:overlay(25)
 from:0x020d087c kind:arm_call to:0x0200e470 module:main

@@ -8,6 +8,7 @@
 #include "main/code_0200910c.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200ab40.h"
+#include "main/code_020096fc.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02016094.h"
@@ -329,7 +330,7 @@ void func_0201af9c(struct Unk0201af9c *a0, s32 a1, struct Unk020aa7d4_4 *a2) {
     v1 = a0->mUnk_2c->mUnk_2c;
     sp0.mUnk_04 = a0->mUnk_18 * 0x1000;
     sp0.mUnk_00 = a0->mUnk_14 * 0x1000;
-    a2 = v1 == 0 ? ((struct Unk020aa7d4_4 *) &data_020aa7d4) : ((struct Unk020aa7d4_4 *) &data_020aabec);
+    a2 = v1 == 0 ? ((struct Unk020aa7d4_4 *) &data_020aa7d4) : ((struct Unk020aa7d4_4 *) &data_020aa7d4[1]);
     v2 = *(volatile s32 *) 0x4000000;
     func_0200b95c((struct Unk0200b95c *) &a0->mUnk_34, v2 & 0x300010, (struct Unk0200b91c *) a2, (void *) &sp0);
 }

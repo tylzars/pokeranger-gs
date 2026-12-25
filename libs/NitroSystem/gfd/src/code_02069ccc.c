@@ -29,8 +29,8 @@ void func_02069ccc(void) {
                       (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_10 >> 4);
     func_02069494((struct Unk020c221c_6 *) ((struct Unk020c221c_4 *) &gPlttVramManager));
     NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk020c221c_4 *) &gPlttVramManager),
-                            (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2220), 0,
+                            &gPlttVramManager.mBlockList, 0,
                             (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_08);
     func_0206969c((struct Unk020c221c_3 *) ((struct Unk020c221c_4 *) &gPlttVramManager),
-                  (struct Unk020694ecB_3 **) ((u8 *) &data_020c2220));
+                  (struct Unk020694ecB_3 **) &gPlttVramManager.mBlockList);
 }

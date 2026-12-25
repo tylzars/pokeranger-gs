@@ -90,7 +90,7 @@ void func_ov003_020de234(s32 a0) {
     if ((s32) func_ov003_020d40cc((CCaptureContext *) *(s32 *) ((u8 *) a0 + 0x44c8)) == 0) {
         return;
     }
-    if (((*(struct Unkov003_020de234X *) &data_020b7a7c).mUnk_42 & 2) != 0) {
+    if ((data_020b797c.mUnk_142 & 2) != 0) {
         return;
     }
     if ((*(struct Unkov003_020de234Y *) &data_020b797c).mUnk_10 == 0xb5) {

@@ -10,6 +10,7 @@
 #include "ov023/code_020d59f4.h"
 #include "ov023/code_020d641c_ov023.h"
 #include "unk_virtuals.h"
+#include "ov023/code_020d0d98.h"
 
 CWaterLaser::CWaterLaser() {}
 
@@ -307,7 +308,7 @@ void func_ov023_020d54e8(struct Unkov023_020d54e8T *a0) {
     if ((a0->mUnk_1d8 & 0x80000000) != 0) {
         return;
     }
-    struct Unkov023_020d54e8_108 *g = (struct Unkov023_020d54e8_108 *) data_ov023_020d9488;
+    struct Unkov023_020d54e8_108 *g = (struct Unkov023_020d54e8_108 *) &data_ov023_020d9470.mUnk_18;
     struct Unkov023_020d54e8S v9 = *a0->func_v11();
     a0->mUnk_2d54.mUnk_00 = v9.mUnk_00;
     a0->mUnk_2d54.mUnk_04 = v9.mUnk_04 + v3 * -0x8000;
@@ -343,7 +344,7 @@ void func_ov023_020d5680(struct Unkov023_020d5680U *a0) {
     if ((a0->mUnk_1d8 & 0x80000000) == 0) {
         return;
     }
-    struct Unkov023_020d54e8_108 *limits = (struct Unkov023_020d54e8_108 *) data_ov023_020d9488;
+    struct Unkov023_020d54e8_108 *limits = (struct Unkov023_020d54e8_108 *) &data_ov023_020d9470.mUnk_18;
     s32 y = a0->mUnk_2d54.mUnk_04;
     if (a0->mUnk_2d48->mUnk_0c < 0) {
         if (y < limits->mUnk_1e0) {
@@ -902,7 +903,7 @@ static inline struct Unkov023_020d57e8V mk_(s32 x, s32 y) {
 }
 // non-matching: frame, regs, sched
 void func_ov023_020d57e8(struct Unk020108b8_5 *a0) {
-    struct Unkov023_020d9488 *g = (struct Unkov023_020d9488 *) &data_ov023_020d9488;
+    struct Unkov023_020d9488 *g = (struct Unkov023_020d9488 *) &data_ov023_020d9470.mUnk_18;
     if (((s32) a0->mUnk_1d8.mUnk_00 & 0x80000000) != 0) {
         struct Unkov023_020d57e8V q;
         q = mk_(((struct Unkov023_020d57e8V *) ((UnkVirtuals *) a0)->func_v11())->x, g->mUnk_1dc.mUnk_04);

@@ -2,6 +2,7 @@
 #include "main/code_0200191c.h"
 #include "main/code_020023ac.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200ce30.h"
 #include "main/code_02019e94.h"
 #include "main/code_0201ab68.h"
 #include "main/code_0201cfa4.h"
@@ -169,5 +170,5 @@ void CCommuField::func_v12() {
     data_020b617c.func_02021c30(0x14);
     func_0201da34((s32) &data_020b4da4);
     func_ov002_020d3fac();
-    *(s32 *) ((u8 *) &data_020b4588 + 0x7fc) = (*(s32 *) ((u8 *) &data_020b4588 + 0x7fc) & ~1) | 1;
+    data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
 }

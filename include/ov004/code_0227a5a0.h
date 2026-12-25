@@ -23,12 +23,6 @@ struct Unkov004_0227aca0C {
     /* c */ struct Unkov004_0227aca0 mUnk_0c;
 };
 
-struct Unkov004_022f0590 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unkov004_0227b024 {
     /* 0 */ u8 mUnk_00[5];
 };
@@ -60,21 +54,24 @@ struct Unkov004_0227ad9cB {
     /* 30 */ struct Unkov004_0227ad9c mUnk_30[4];
 };
 
+struct Unkov004_022f0590 {
+    /* 00 */ u8 pad_00[0xc];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+};
+
 struct Unkov004_022f0664 {
-    /* 000 */ u8 pad_000[0x15c];
-    /* 15c */ struct Unkov004_0227ad9c mUnk_15c[4];
-    /* 1fc */ u8 pad_1fc[0x58];
+    /* 000 */ u8 pad_000[0x100];
+    /* 100 */ u32 mUnk_100[11];
+    /* 12c */ struct Unkov004_0227ad9cB mUnk_12c;
+    /* 1fc */ struct Unkov004_0227b024D mUnk_1fc;
 };
 
 extern char data_ov004_022b1920[5];
 extern ExchangeResult data_ov004_022f057c;
 extern struct Unkov004_022f0590 data_ov004_022f0590;
-extern u8 data_ov004_022f05a4[4][0x20];
-extern struct Unkov004_0227b024D data_ov004_022f0624;
-extern struct Unkov004_022f0664 data_ov004_022f0664;
-extern u32 data_ov004_022f0764[];
 extern struct Unkov004_0227ad9cB data_ov004_022f0790;
-extern struct Unkov004_0227b024D data_ov004_022f0860;
+extern struct Unkov004_022f0664 data_ov004_022f0664;
 extern struct Unkov004_0227aca0B data_ov004_022f08b8;
 extern struct Unkov004_0227aca0B data_ov004_022f08c0;
 extern char data_ov004_022f0920[];

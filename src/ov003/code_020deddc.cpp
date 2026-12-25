@@ -28,6 +28,7 @@
 #include "main/code_0205aab0.h"
 #include "ov003/code_020e1c74.h"
 #include "unk_virtuals.h"
+#include "main/code_0206149c.h"
 
 struct Unkov003_020e6fb0_5 {
     /* 00 */ u8 pad_00[0x10];
@@ -1616,7 +1617,7 @@ void func_ov003_020df8bc(struct Unkov003_020df8bc *a0, s32 a1) {
 }
 
 s32 func_ov003_020df8ec(struct Unkov003_020dd790 *a0) {
-    return a0->mUnk_158 * 0x34 + (s32) data_020b79e8;
+    return a0->mUnk_158 * 0x34 + (s32) &data_020b797c.mUnk_6c;
 }
 
 struct Unkov003_020df904 {

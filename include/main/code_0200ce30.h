@@ -190,8 +190,6 @@ struct Unk020b61d4 {
     /* 04 */ u8 pad_04[0x24];
 };
 
-extern struct Unk020b61d4 data_020b61d4;
-
 void func_0200ce64(struct Unk0200ce64 *a0);
 void func_0200ce84(s32 a0);
 struct Unk0200ce64 *func_0200ce88(struct Unk0200ce64 *a0);

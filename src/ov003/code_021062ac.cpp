@@ -6,6 +6,7 @@
 #include "ov003/code_020d25ac.h"
 #include "ov003/code_020ff7fc.h"
 #include "ov003/code_02102428.h"
+#include "ov003/code_02105720.h"
 #include "main/code_02028e3c.h"
 #include "unk_virtuals.h"
 #include "ov003/code_02107494.h"
@@ -118,8 +119,6 @@ struct Unkov003_02106360_110 {
     /* 80 */ s32 pad_80[2];
 };
 
-extern struct Unkov003_02106360_110 data_ov003_0212656c[];
-
 struct V02106360 {
     s32 x, y;
 };
@@ -159,7 +158,7 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
     struct Unkov003_02106360_109 sp1c;
 
     a0->mUnk_10 = 0x14;
-    v1 = &data_ov003_0212656c[a0->mUnk_0c].mUnk_00[a0->mUnk_14];
+    v1 = &((struct Unkov003_02106360_110 *) data_ov003_02126564[0].mUnk_08)[a0->mUnk_0c].mUnk_00[a0->mUnk_14];
     sp1c.mUnk_04 = v1->mUnk_04;
     sp1c.mUnk_06 = v1->mUnk_06;
     sp1c.mUnk_08 = 0;

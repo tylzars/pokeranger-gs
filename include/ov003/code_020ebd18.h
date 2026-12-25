@@ -155,4 +155,3 @@ struct Unkov003_020ec24cV {
     /* 08 */ s32 pad_08[1];
 };
 
-extern struct Unkov003_020ec24cV data_ov003_0211e14c[7];

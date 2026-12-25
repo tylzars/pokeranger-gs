@@ -198,6 +198,5 @@ data_ov030_020f1098 kind:bss addr:0x020f1098
 data_ov030_020f1100 kind:bss addr:0x020f1100
 data_ov030_020f1d90 kind:bss addr:0x020f1d90
 data_ov030_020f1d9c kind:bss addr:0x020f1d9c
-data_ov030_020f29c4 kind:bss addr:0x020f29c4
 @3992 kind:bss addr:0x020f366c local
 data_ov030_020f3678 kind:bss addr:0x020f3678

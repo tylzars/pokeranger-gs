@@ -1,4 +1,5 @@
 #include "ov002/code_020d7cb4.h"
+#include "ov002/code_020daeac_ov002.h"
 #include "ov002/code_020f88ac.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
@@ -50,7 +51,6 @@ struct Unkov002_020d7cb4 {
     /* 874 */ u8 mUnk_874;
 };
 
-u8 data_ov002_02126160[128];
 
 void func_ov002_020d7cb4(struct Unkov002_020d7cb4 *a0) {
     s32 v2;
@@ -943,7 +943,6 @@ struct Unkov002_020d7d20_2 {
     /* 237c */ struct Unk02012ae0_31 *mUnk_237c;
 };
 
-extern u8 data_ov002_02126160[];
 extern u8 data_ov002_02129248[];
 extern s32 data_ov002_02129918;
 
@@ -993,7 +992,7 @@ void func_ov002_020d7d20(struct Unkov002_020d7d20_2 *a0) {
     data_ov002_0212991c.mUnk_00 = 0;
     func_02023108((struct Unk020b6468_11 *) &data_020b6468);
     func_ov002_020d3bc8((struct UnkStruct_020d3894 *) &a0->mUnk_b0);
-    func_ov002_021048f4((UnkStruct_0210132c *) data_ov002_02126160);
+    func_ov002_021048f4((UnkStruct_0210132c *) &data_ov002_02126158.mUnk_08);
     func_ov002_020d87d4((struct Unkov002_020d87d4X_2 *) a0);
     data_020b617c.func_02021f7c();
 }

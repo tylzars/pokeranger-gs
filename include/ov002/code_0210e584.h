@@ -57,7 +57,7 @@ extern u8 data_ov002_0212c89c[];
 extern u8 data_ov002_0212c8c0[];
 extern u8 data_ov002_0212c8e0[];
 extern u8 data_ov002_0212c988[];
-extern u8 data_ov002_0212cc78[];
+extern class CCommuFieldAuthoringEventState data_ov002_0212cc78;
 extern u8 data_ov002_0212cf00[];
 
 s32 func_ov002_0210ea5c(CCommuContext *a0, s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3);

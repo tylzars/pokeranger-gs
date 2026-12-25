@@ -881,7 +881,7 @@ void func_ov003_020dde30(struct Unkov003_020dd790_4 *a0) {
     if (v1->mUnk_1e != 0) {
         a0->mUnk_e9 = 1;
     }
-    if (((*(struct Unk020b7a7c_3 *) &data_020b7a7c).mUnk_42 & 1) != 0) {
+    if ((data_020b797c.mUnk_142 & 1) != 0) {
         a0->mUnk_ea = 1;
     }
     a0->mUnk_44b4 = (int) (func_0205f3c4(((u8 *) &data_020bd41c), a0->mUnk_08));

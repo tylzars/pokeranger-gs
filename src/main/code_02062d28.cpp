@@ -1,5 +1,6 @@
 #include "main/code_02062d28.h"
 #include "main/code_02000b98.h"
+#include "main/code_02001000.h"
 #include "main/code_0200191c.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200ab40.h"
@@ -2221,15 +2222,6 @@ struct Unk02063a30 {
 
 CTouchEmulation::CTouchEmulation() {}
 
-struct Unk020aa272 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
-extern struct Unk020aa272 data_020aa272;
-
 void CTouchEmulation::func_v2(s32 a1) {
     struct Unk02063d28_2 *a0 = (struct Unk02063d28_2 *) this;
     s32 b1 = (s32) a1;
@@ -2238,7 +2230,7 @@ void CTouchEmulation::func_v2(s32 a1) {
     u32 v3;
 
     CTutorialObject::func_v2(b1);
-    v1 = &data_020aa272;
+    v1 = &data_020aa19c.mUnk_d6;
     v1->mUnk_06 = 3;
     v1->mUnk_04 = 0;
     v2 = a0->mUnk_260;
@@ -2256,15 +2248,11 @@ void CTouchEmulation::func_v2(s32 a1) {
 }
 
 void func_02064558(struct Unk02063a0cB *a0) {
-    struct GP {
-        u8 p[0x4];
-        u16 x, y;
-    };
-    GP *gp = (GP *) &data_020aa272;
+    struct Unk020aa272 *gp = &data_020aa19c.mUnk_d6;
     s32 t0 = 3;
     s32 t1 = 0;
-    gp->y = t0;
-    gp->x = t1;
+    gp->mUnk_06 = t0;
+    gp->mUnk_04 = t1;
     a0->mUnk_260 = a0->mUnk_260 & -0x80000001;
 }
 

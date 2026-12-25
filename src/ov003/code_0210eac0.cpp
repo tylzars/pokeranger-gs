@@ -113,7 +113,7 @@ void func_ov003_0210ec64(struct Unkov003_0210ec64 *a0, struct Unkov003_0211e4dc 
         v3->mUnk_1d2 = 3;
         ((UnkVirtuals *) v3)->func_v7();
         v3->mUnk_08 = v2 | 0x30000000;
-        v3->mUnk_1e0 = &data_ov003_02122df4;
+        v3->mUnk_1e0 = &data_ov003_02122cd8[1];
         v3->mUnk_160 = 0x2000;
         v3->mUnk_164 = 0x2000;
     }

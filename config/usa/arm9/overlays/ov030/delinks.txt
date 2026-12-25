@@ -64,12 +64,13 @@ src/ov030/code_020d58c4.cpp:
 src/ov030/code_020d58f0.cpp:
     .init       start:0x020d58f0 end:0x020d591c
     .ctor       start:0x020d5980 end:0x020d5984
-    .bss        start:0x020f10f4 end:0x020f29c4
+    .bss        start:0x020f10f4 end:0x020f1d90
 
 // provisional: file name and boundaries
 src/ov030/code_020d591c.cpp:
     .init       start:0x020d591c end:0x020d5948
     .ctor       start:0x020d5984 end:0x020d5988
+    .bss        start:0x020f1d90 end:0x020f366c
 
 // provisional: file name and boundaries
 src/ov030/code_020d5948.cpp:

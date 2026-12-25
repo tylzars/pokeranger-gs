@@ -22,6 +22,7 @@
 #include "ov003/code_020f06f8.h"
 #include "ov003/code_020f37b8.h"
 #include "ov003/code_020f8eac.h"
+#include "main/code_0206149c.h"
 
 char data_ov003_0211c2c4[12] = "%s%s%s%s%s";
 char data_ov003_0211c2d0[4] = " ";
@@ -49,7 +50,7 @@ void func_ov003_020f9aec(CCaptureBeforeState *a0, CCaptureContext *a1) {
             .func_0205f25c(((struct Unkov003_020f0fa4Z *) func_02012dd0((struct Unk02012dd0Z *) b, 0))->mUnk_1e6)
             ->mUnk_2e;
     g = &data_020aa770;
-    h = &data_020b7ab8;
+    h = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
     d = g->func_0200918c(0x1000000, h->mUnk_18);
     if (func_ov003_020f3c0c(b) > 1) {
         if (h->mUnk_18 == 1) {

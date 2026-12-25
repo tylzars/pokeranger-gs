@@ -85,7 +85,6 @@ struct Unkov030_020d3a38S {
     /* 2e */ u16 mUnk_2e;
 };
 
-extern u8 data_020b6d2c[];
 
 s32 func_ov030_020d3a38(struct Unkov030_020d3a38Y *a0, struct Unkov030_020d3a38X *a1, s32 a2) {
     void *v1;
@@ -115,7 +114,7 @@ s32 func_ov030_020d3a38(struct Unkov030_020d3a38Y *a0, struct Unkov030_020d3a38X
             func_0203f0f0((struct Unk0203f0bc *) ((struct Unkov030_020d3a38T *) &data_020b6d20), a0->mUnk_3c, 0);
             ((s32(*)(...)) func_ov030_020d3fa0)(a0);
             v4 = (*(struct Unkov030_020d3a38T *) &data_020b6d20).mUnk_c08;
-            ((s32(*)(...)) MIi_CpuCopy32)(data_020b6d2c, a0->mUnk_4c, v4 << 3);
+            ((s32(*)(...)) MIi_CpuCopy32)(data_020b6d20.mUnk_0c, a0->mUnk_4c, v4 << 3);
             a0->mUnk_c48 = v4;
             func_ov030_020d5088((struct Unkov030_020d5088 *) a0->mUnk_40);
             ((UnkVirtuals *) a0)->func_v16();
@@ -327,11 +326,6 @@ struct Unk020b6d20 {
     /* c24 */ s32 mUnk_c24;
 };
 
-struct Unk020b7920_m {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u16 mUnk_14;
-};
-
 struct Unkov030_020d4120Z {
     /* 00 */ s32 pad_00[6];
     /* 18 */ s32 (*mUnk_18)(...);
@@ -356,7 +350,7 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
                 return;
             }
             v2 = data_020b6d20.mUnk_c08;
-            MIi_CpuCopy32(&data_020b6d20.pad_0c[0], mUnk_40.pad_0c, v2 * 8);
+            MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v2 * 8);
             mUnk_40.mUnk_c08 = v2;
             func_ov030_020d5088((struct Unkov030_020d5088 *) &mUnk_40);
             func_v16();
@@ -376,7 +370,7 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
             ((CActor *) func_02012dd0((struct Unk02012dd0Z *) &mUnk_10, 1))->func_v7();
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x400;
-            data_020b7920.mUnk_14 = 0x7fff;
+            data_020b6d20.mUnk_c14 = 0x7fff;
             v1->func_020224f0(0, 0xf, 1);
             v1->func_020224f0(1, 0xf, 1);
             mUnk_04 = 8;

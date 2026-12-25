@@ -117,7 +117,6 @@ public:
     /* b8 */ s32 mUnk_b8;
 };
 
-extern u8 data_020ab240[];
 #ifdef __cplusplus
 extern "C" {
 #endif

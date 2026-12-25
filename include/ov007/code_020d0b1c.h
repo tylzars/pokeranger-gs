@@ -11,11 +11,6 @@
 
 class CActor;
 
-struct Unk020b7920 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u16 mUnk_14;
-};
-
 class CSignScene : public CScene {
 public:
     CSignScene();
@@ -77,4 +72,3 @@ public:
     /* 5a6c */ s32 mUnk_5a6c;
 };
 
-extern struct Unk020b7920 data_020b7920;

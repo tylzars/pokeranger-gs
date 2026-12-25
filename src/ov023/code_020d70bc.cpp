@@ -99,7 +99,7 @@ void func_ov023_020d70bc(struct Unkov023_020d9488_2 *a0) {
     struct Unkov023_020d70bcB **v3;
     struct Unkov023_020d70bcB **v4;
 
-    v1 = (struct Unk02010668_17 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) ((u8 *) &data_ov023_020dac84), 0x18d6,
+    v1 = (struct Unk02010668_17 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) ((u8 *) &data_ov023_020d9470.mUnk_1814), 0x18d6,
                                                  -1, 5);
     if (!v1) {
         return;

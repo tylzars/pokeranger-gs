@@ -5873,8 +5873,6 @@ data_020a9b60 kind:data(any) addr:0x020a9b60
 data_020a9b64 kind:data(any) addr:0x020a9b64
 data_020a9b74 kind:data(any) addr:0x020a9b74
 gStdioFiles kind:data(any) addr:0x020a9b88
-data_020a9bd4 kind:data(any) addr:0x020a9bd4
-data_020a9c20 kind:data(any) addr:0x020a9c20
 data_020a9c6c kind:data(any) addr:0x020a9c6c
 data_020a9c70 kind:data(any) addr:0x020a9c70
 data_020a9c74 kind:data(any) addr:0x020a9c74
@@ -5963,17 +5961,12 @@ data_020aa7b0 kind:bss addr:0x020aa7b0
 data_020aa7bc kind:bss addr:0x020aa7bc
 data_020aa7c8 kind:bss addr:0x020aa7c8
 data_020aa7d4 kind:bss addr:0x020aa7d4
-data_020aa880 kind:bss addr:0x020aa880
-data_020aa898 kind:bss addr:0x020aa898
-data_020aabec kind:bss addr:0x020aabec
 data_020ab004 kind:bss addr:0x020ab004
 @1059 kind:bss addr:0x020ab008 local
 data_020ab014 kind:bss addr:0x020ab014
-data_020ab020 kind:bss addr:0x020ab020
 data_020ab224 kind:bss addr:0x020ab224
 data_020ab228 kind:bss addr:0x020ab228
 data_020ab234 kind:bss addr:0x020ab234
-data_020ab240 kind:bss addr:0x020ab240
 @1327 kind:bss addr:0x020ab444 local
 data_020ab450 kind:bss addr:0x020ab450
 @1327 kind:bss addr:0x020ab474 local
@@ -5985,9 +5978,6 @@ data_020ab4bc kind:bss addr:0x020ab4bc
 data_020ab4c8 kind:bss addr:0x020ab4c8
 @1125 kind:bss addr:0x020ab57c local
 data_020ab588 kind:bss addr:0x020ab588
-data_020b020a kind:bss addr:0x020b020a
-data_020b4588 kind:bss addr:0x020b4588
-data_020b4d84 kind:bss addr:0x020b4d84
 data_020b4d88 kind:bss addr:0x020b4d88
 data_020b4d90 kind:bss addr:0x020b4d90
 data_020b4d94 kind:bss addr:0x020b4d94
@@ -6001,22 +5991,15 @@ data_020b6160 kind:bss addr:0x020b6160
 data_020b617c kind:bss addr:0x020b617c
 @941 kind:bss addr:0x020b61a4
 data_020b61b0 kind:bss addr:0x020b61b0
-data_020b61d4 kind:bss addr:0x020b61d4
 @1669 kind:bss addr:0x020b61fc local
 data_020b6208 kind:bss addr:0x020b6208
 data_020b6454 kind:bss addr:0x020b6454
 @1669 kind:bss addr:0x020b645c local
 data_020b6468 kind:bss addr:0x020b6468
-data_020b6950 kind:bss addr:0x020b6950
-data_020b6b68 kind:bss addr:0x020b6b68
-data_020b6be8 kind:bss addr:0x020b6be8
 data_020b6d0c kind:bss addr:0x020b6d0c
 data_020b6d10 kind:bss addr:0x020b6d10
 @256 kind:bss addr:0x020b6d14 local
 data_020b6d20 kind:bss addr:0x020b6d20
-data_020b6d2c kind:bss addr:0x020b6d2c
-data_020b7914 kind:bss addr:0x020b7914
-data_020b7920 kind:bss addr:0x020b7920
 @1669 kind:bss addr:0x020b7948 local
 data_020b7954 kind:bss addr:0x020b7954
 data_020b797c kind:bss addr:0x020b797c
@@ -6028,8 +6011,6 @@ data_020b7ad8 kind:bss addr:0x020b7ad8
 data_020b7adc kind:bss addr:0x020b7adc
 @1101 kind:bss addr:0x020b7b2c local
 data_020b7b38 kind:bss addr:0x020b7b38
-data_020b7b44 kind:bss addr:0x020b7b44
-data_020b7c38 kind:bss addr:0x020b7c38
 @949 kind:bss addr:0x020b7c6c local
 data_020b7c78 kind:bss addr:0x020b7c78
 data_020b7c7c kind:bss addr:0x020b7c7c
@@ -6189,18 +6170,12 @@ gTexVramManager kind:bss addr:0x020c2200
 gPlttVramManager kind:bss addr:0x020c221c
 data_020c2220 kind:bss addr:0x020c2220
 data_020c2230 kind:bss addr:0x020c2230
-data_020c2238 kind:bss addr:0x020c2238
 data_020c2240 kind:bss addr:0x020c2240
-data_020c2250 kind:bss addr:0x020c2250
-data_020c225c kind:bss addr:0x020c225c
 sCaptureLock kind:bss addr:0x020c4640
 sFreeList kind:bss addr:0x020c464c
 sPrioList kind:bss addr:0x020c4658
 sSeqPlayer kind:bss addr:0x020c4664
 sPlayer kind:bss addr:0x020c4aa4
-data_020c4abc kind:bss addr:0x020c4abc
-data_020c4ac0 kind:bss addr:0x020c4ac0
-data_020c4ac4 kind:bss addr:0x020c4ac4
 sStrmListInitialized kind:bss addr:0x020c4f24
 sStrmList kind:bss addr:0x020c4f28
 sStrmBufferPtrs kind:bss addr:0x020c4f34
@@ -6237,11 +6212,6 @@ data_020c64bc kind:bss addr:0x020c64bc
 gSubBgExtPaletteLoadBankMask kind:bss addr:0x020c64c0
 data_020c64dc kind:bss addr:0x020c64dc
 OSi_IrqCallbackInfo kind:bss addr:0x020c64fc
-data_020c6500 kind:bss addr:0x020c6500
-data_020c6504 kind:bss addr:0x020c6504
-data_020c652c kind:bss addr:0x020c652c
-data_020c6530 kind:bss addr:0x020c6530
-data_020c6534 kind:bss addr:0x020c6534
 v1$43 kind:bss addr:0x020c655c local
 data_020c6560 kind:bss addr:0x020c6560
 data_020c656c kind:bss addr:0x020c656c
@@ -6282,14 +6252,12 @@ data_020c8504 kind:bss addr:0x020c8504
 data_020c850c kind:bss addr:0x020c850c
 fsi_arc_rom kind:bss addr:0x020c8514
 gTouchPanelState kind:bss addr:0x020c8570
-data_020c858c kind:bss addr:0x020c858c
 gPowerCommand kind:bss addr:0x020c85ac
 data_020c85c0 kind:bss addr:0x020c85c0
 data_020c85c4 kind:bss addr:0x020c85c4
 data_020c85c8 kind:bss addr:0x020c85c8
 gClockRequest kind:bss addr:0x020c85d8
 gMicrophoneCommand kind:bss addr:0x020c85e0
-data_020c85e4 kind:bss addr:0x020c85e4
 data_020c8608 kind:bss addr:0x020c8608
 data_020c860c kind:bss addr:0x020c860c
 data_020c8620 kind:bss addr:0x020c8620
@@ -6328,7 +6296,6 @@ data_020cf580 kind:bss addr:0x020cf580
 data_020cf584 kind:bss addr:0x020cf584
 data_020cf640 kind:bss addr:0x020cf640
 data_020cf728 kind:bss addr:0x020cf728
-data_020cf72c kind:bss addr:0x020cf72c
 data_020cf750 kind:bss addr:0x020cf750
 data_020cfb50 kind:bss addr:0x020cfb50
 data_020cfb60 kind:bss addr:0x020cfb60

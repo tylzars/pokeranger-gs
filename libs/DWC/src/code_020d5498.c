@@ -50,3 +50,5 @@ void func_ov027_020d54a0(s32 a0) {
     (*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00->mUnk_251 = 0xff;
     (*(struct Unkov027_020eacb0_2 *) &data_ov027_020eacb0).mUnk_00->mUnk_252 = 0;
 }
+
+struct Unkov027_020d56fcB *data_ov027_020eacb0;

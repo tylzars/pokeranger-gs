@@ -110,3 +110,5 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
     (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_683 = 0;
     return 1;
 }
+
+struct Unkov027_020d4a3cB data_ov027_020eaca8;

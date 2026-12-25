@@ -63,7 +63,7 @@ src/ov023/code_020d7d58.cpp:
 src/ov023/code_020d88b4.cpp:
     .init       start:0x020d88b4 end:0x020d89cc
     .ctor       start:0x020d8b4c end:0x020d8b50
-    .bss        start:0x020d9464 end:0x020daf3c
+    .bss        start:0x020d9464 end:0x020daf94
 
 // provisional: file name and boundaries
 src/ov023/code_020d89cc.cpp:

@@ -834,7 +834,7 @@ s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0) {
 }
 
 s32 func_ov003_020d40fc(CCaptureContext *a0) {
-    return data_020b7a7c.mUnk_42 & 1;
+    return data_020b797c.mUnk_142 & 1;
 }
 
 s32 func_ov003_020d4110(struct Unkov003_020d2284 *a0) {

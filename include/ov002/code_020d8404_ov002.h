@@ -4,6 +4,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02012314.h"
 #include "ov002/code_020d2f50.h"
+#include "ov002/code_0211feac.h"
 
 struct Unkov002_020d8870X_2;
 struct Unkov002_020d87d4X_2;
@@ -66,7 +67,16 @@ struct Unkov002_020ddf20B {
 struct Unkov002_020df420B {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0xc];
+    /* 8 */ s32 mUnk_08;
+    /* c */ u8 pad_0c[0x8];
+};
+
+struct Unkov002_02126750 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 pad_02[0x2];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
 };
 
 class CFieldToCaptureState : public CFieldState {
@@ -98,11 +108,12 @@ public:
     /* 3a0 */ s32 mUnk_3a0;
     /* 3a4 */ u8 pad_3a4[0x1c];
     /* 3c0 */ struct Unkov002_020ddf20B mUnk_3c0[1];
-    /* 3e8 */ u8 pad_3e8[0xcc];
-    /* 4b4 */ struct Unkov002_020df420B mUnk_4b4[3];
-    /* 4f0 */ u8 pad_4f0[0x10];
+    /* 3e8 */ u8 pad_3e8[0xc8];
+    /* 4b0 */ struct Unkov002_020df420B mUnk_4b0[4];
     /* 500 */ u8 mUnk_500;
-    /* 501 */ u8 pad_501[0x2a7];
+    /* 501 */ u8 pad_501[0x63];
+    /* 564 */ struct Unkov002_02126750 mUnk_564;
+    /* 56c */ u8 pad_56c[0x23c];
     /* 7a8 */ struct Unkov002_020ee804 *mUnk_7a8;
     /* 7ac */ struct Unkov002_020de3d4B *mUnk_7ac;
 };
@@ -132,9 +143,8 @@ struct Unkov002_020d8a9cZ {
     /* 124 */ s32 mUnk_124;
 };
 
-extern u8 data_ov002_02126158[];
+extern class CFieldNormalState data_ov002_02126158;
 extern CFieldToCaptureState data_ov002_021261ec;
-extern u8 data_ov002_02128ae0[];
 extern struct Unkov002_020dfeec data_ov002_02128afc;
 extern u8 data_ov002_02128b18[];
 extern u8 data_ov002_02128b94[];

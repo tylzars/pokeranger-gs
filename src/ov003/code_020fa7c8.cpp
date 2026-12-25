@@ -40,6 +40,7 @@
 #include "ov003/code_020d55cc.h"
 #include "ov003/code_020e2908.h"
 #include "ov003/code_020fb4a8.h"
+#include "main/code_0206149c.h"
 
 struct Unk02012f04B *data_ov003_0211e22c;
 
@@ -94,7 +95,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, struct
             if (func_ov003_020d40cc(a1) != 0) {
                 if (data_020b61b0.func_02022664(0) == 0) {
                     if (func_ov003_020d40cc(a1) == 0 && func_ov003_020d40fc(a1) != 0) {
-                        func_ov003_020d351c(a1, data_020b7a7c.mUnk_3c);
+                        func_ov003_020d351c(a1, data_020b797c.mUnk_13c);
                     }
                     func_ov003_020f3e94(v1, 1);
                     a1->mUnk_2b = 3;
@@ -105,7 +106,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, struct
             } else {
                 if (data_020b61b0.func_02022664(0) == 0) {
                     if (func_ov003_020d40cc(a1) == 0 && func_ov003_020d40fc(a1) != 0) {
-                        func_ov003_020d351c(a1, data_020b7a7c.mUnk_3c);
+                        func_ov003_020d351c(a1, data_020b797c.mUnk_13c);
                     }
                     func_ov003_020f3e94(v1, 1);
                     a1->mUnk_2b = 3;
@@ -131,7 +132,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, struct
         } else if (func_ov003_020e4ecc(v2) != 0) {
             func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) a1, 3);
             return 1;
-        } else if (func_ov003_020d40cc(a1) == 0 && a1->mUnk_31 != 0 && (data_020b7a7c.mUnk_42 & 1) == 0) {
+        } else if (func_ov003_020d40cc(a1) == 0 && a1->mUnk_31 != 0 && (data_020b797c.mUnk_142 & 1) == 0) {
             func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) a1, 6);
             return 1;
         } else if (func_ov003_020d40cc(a1) != 0 && func_ov003_020f3ef4(v1) != 0) {
@@ -985,7 +986,7 @@ s32 func_ov003_020fac58(struct Unkov003_020fac58 *a0, struct Unkov003_020d2a30_7
             func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) a1, 5);
         }
         if (a0->mUnk_08 == 0xa && (v2 = a1->mUnk_b0) != 0 &&
-            ((*(struct Unk020b7a7c_2 *) &data_020b7a7c).mUnk_42 & 1) == 0) {
+            (data_020b797c.mUnk_142 & 1) == 0) {
             func_ov003_020d5860((struct Unkov003_020d5860 *) v2, data_ov003_0211e22c->mUnk_1c);
         }
         if (a0->mUnk_08 == 0x78) {

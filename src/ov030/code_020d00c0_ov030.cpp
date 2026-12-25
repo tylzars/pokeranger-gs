@@ -36,8 +36,6 @@ u8 data_ov030_020d59ac[16] = "LoadResource";
 u8 data_ov030_020d59bc[16] = "ReleaseResource";
 u8 data_ov030_020d5a2c[20] = {0x53, 0x69, 0x67, 0x6e, 0x4d, 0x65, 0x6d, 0x6f, 0x53, 0x63,
                               0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0};
-u8 data_ov030_020f1100[3216];
-u8 data_ov030_020f1d9c[6352];
 u8 data_ov030_020f3678[3240];
 
 CSignMemoScene::CSignMemoScene() {}
@@ -231,7 +229,7 @@ void func_ov030_020d0700(void) {
     s32 n = 0;
     s32 y, x;
 
-    p = data_020aabec;
+    p = (struct Unk020aa7d4 *) &data_020aa7d4[1];
 
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     for (y = 0; y < 192; y += 64) {
@@ -272,9 +270,9 @@ void *CSignMemoContext::func_v0(s32 a1) {
         case 1:
             return (u8 *) &data_ov030_020d5eec;
         case 2:
-            return data_ov030_020f1d9c;
+            return &data_ov030_020f1d9c;
         case 3:
-            return data_ov030_020f1100;
+            return &data_ov030_020f1100;
         case 4:
             return data_ov030_020f3678;
     }

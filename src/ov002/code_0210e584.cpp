@@ -169,7 +169,6 @@ u8 data_ov002_0212c89c[24];
 u8 data_ov002_0212c8c0[20];
 u8 data_ov002_0212c8e0[124];
 u8 data_ov002_0212c988[732];
-u8 data_ov002_0212cc78[636];
 
 void func_ov002_0210e584(struct Unkov002_020d5aac_3 *a0) {
     u32 v1;
@@ -471,7 +470,7 @@ void *CCommuContext::func_v14(s32 a1) {
         case 0x18:
             return data_ov002_0212c988;
         case 0x19:
-            return data_ov002_0212cc78;
+            return &data_ov002_0212cc78;
         case 0x1a:
             return data_ov002_0212cf00;
         default:

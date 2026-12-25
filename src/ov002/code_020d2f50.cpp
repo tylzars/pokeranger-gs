@@ -7,6 +7,7 @@
 #include "main/code_0200910c.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_0200da64.h"
+#include "main/code_0200ce30.h"
 #include "main/code_02012314.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0201c47c.h"
@@ -282,7 +283,7 @@ s32 CFieldScene::func_v2() {
         func_0201d5b4((u8 *) &data_020b4da4);
         r = ::func_ov002_020d337c((struct Unkov002_020d337cY *) this, (struct Unkov002_020d337cW *) mUnk_14, 0);
     } else {
-        data_020b4588.mUnk_7fc &= ~1;
+        data_020ab588.mUnk_97fc.mUnk_00_0 = 0;
     }
     q = (CActorManage *) ((CFieldContext *) mUnk_14)->mUnk_1f3c;
     for (i = 0; i < (u32) q->mUnk_0c; i++) {
@@ -368,7 +369,7 @@ void CFieldScene::func_v12() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
     func_ov002_020d3fac();
-    *(s32 *) ((u8 *) &data_020b4588 + 0x7fc) = (*(s32 *) ((u8 *) &data_020b4588 + 0x7fc) & ~1) | 1;
+    data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
     func_0205f410((void *) ((s32) &data_020bd444));
 }
 
@@ -469,8 +470,7 @@ s32 func_ov002_020d337c(struct Unkov002_020d337cY *a0, struct Unkov002_020d337cW
     }
     v6 = a1->mUnk_1f18;
     if (v6 != 0) {
-        (*(struct Unkov002_020d337cV *) &data_020b4588).mUnk_7fc =
-            ((*(struct Unkov002_020d337cV *) &data_020b4588).mUnk_7fc & ~1) | 1;
+        data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
         a1->mUnk_21bc = 1;
         a1->mUnk_21c0 = 0;
         v7 = (Unkov002_020d337cZ **) (((UnkVirtuals *) a1)->func_v14(v6));
@@ -845,12 +845,12 @@ void CFieldScene::func_v6() {
 }
 
 void func_ov002_020d3758(void) {
-    func_0200e3c0(data_020b4588.mUnk_7f0, (void (*)(...)) func_0203e6e4);
+    func_0200e3c0((s32) data_020ab588.mUnk_97f0, (void (*)(...)) func_0203e6e4);
 }
 
 void func_ov002_020d3778(s32 a0, s32 (*a1)(...)) {
     a1 = (s32(*)(...))(data_020b4d94 ? *data_020b4d94 : 0);
-    func_0200e3c0(data_020b4588.mUnk_7f0, (void (*)(...)) a1);
+    func_0200e3c0((s32) data_020ab588.mUnk_97f0, (void (*)(...)) a1);
 }
 
 void UnkStruct_020d3894::func_ov002_020d37a8() {

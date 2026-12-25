@@ -14,6 +14,7 @@
 #include "ov002/code_02106254.h"
 #include "ov002/code_02108724.h"
 #include "main/code_0200148c.h"
+#include "main/code_02022580.h"
 
 void CFieldTargetClearState::func_v1(CFieldContext *a1, s32 a2) {
     func_ov002_020d3cf0((s32) &mUnk_7b0);
@@ -134,8 +135,8 @@ void CFieldTargetClearState::func_v1(CFieldContext *a1, s32 a2) {
             }
             func_ov002_020dc53c();
             func_ov002_020dd0b8(this, (s32) a1);
-            *(u16 *) (data_020b6b68 + 0x94) = 0;
-            func_02012ae0((struct Unk02012ae0_8 *) data_020b6be8);
+            data_020b6468.mUnk_4e8.mUnk_2ac = 0;
+            func_02012ae0((struct Unk02012ae0_8 *) &data_020b6468.mUnk_4e8.mUnk_298);
             func_ov002_020d3f64((struct Unkov002_020d3f64Y_2 *) &mUnk_7b0);
             CFieldUpper *v6 = a1->mUnk_1f48;
             switch (v6->mUnk_04) {

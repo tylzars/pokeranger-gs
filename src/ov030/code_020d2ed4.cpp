@@ -33,6 +33,7 @@
 #include "main/code_0202068c.h"
 #include "ov007/code_020d0b1c.h"
 #include "ov002/code_021160d8.h"
+#include "main/code_0203e000.h"
 
 struct Unkov030_020d2ed4X {
     /* 00 */ s32 pad_00[3];
@@ -1068,7 +1069,7 @@ void func_ov030_020d3414(struct Unkov030_020d3414Y *a0, s32 a1, s32 a2) {
     struct Unkov030_020d3414W *v4;
 
     func_020419e8((struct Unk020419e8Z *) ((struct Unkov030_020d3414V *) &data_020b7b38), 0x1aaa, 0x1aab);
-    data_020b7c38.mUnk_32 = 0x7fff;
+    data_020b7b38.mUnk_132 = 0x7fff;
     if ((*(struct Unkov030_020d3414V *) &data_020b7b38).mUnk_12e == 3) {
         func_02041b64((struct Unk02041b64X *) ((struct Unkov030_020d3414V *) &data_020b7b38));
     }
@@ -1190,7 +1191,7 @@ void func_ov030_020d3708(struct Unkov030_020d3708 *a0, s32 a1) {
                 v2 = 7 - (v2 - 8);
             }
             v3 = v2 + 0x18;
-            data_020b7920.mUnk_14 = v3 | (v3 << 5) | (v3 << 0xa);
+            data_020b6d20.mUnk_c14 = v3 | (v3 << 5) | (v3 << 0xa);
             break;
         case 1:
             v4 = a0->mUnk_30 + 1;
@@ -1198,7 +1199,7 @@ void func_ov030_020d3708(struct Unkov030_020d3708 *a0, s32 a1) {
             v6 = data_ov030_020d57a0[v5].mUnk_00;
             v7 = data_ov030_020d5798[v5].mUnk_00 | (data_ov030_020d579c[v5].mUnk_00 << 5);
             a0->mUnk_30 = v5;
-            data_020b7920.mUnk_14 = v7 | (v6 << 0xa);
+            data_020b6d20.mUnk_c14 = v7 | (v6 << 0xa);
             break;
         case 2:
             v8 = a0->mUnk_30 + 2;
@@ -1208,7 +1209,7 @@ void func_ov030_020d3708(struct Unkov030_020d3708 *a0, s32 a1) {
                 v9 = 7 - (v9 - 8);
             }
             v10 = v9 + 0x18;
-            data_020b7920.mUnk_14 = v10 | (v10 << 5) | (v10 << 0xa);
+            data_020b6d20.mUnk_c14 = v10 | (v10 << 5) | (v10 << 0xa);
             break;
     }
 }

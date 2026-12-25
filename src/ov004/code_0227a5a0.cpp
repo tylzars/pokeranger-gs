@@ -21,14 +21,10 @@
 #include "string.h"
 #include "code_0208e2dc.h"
 
-struct Unkov004_0227b024D data_ov004_022f0860;
 
-u32 data_ov004_022f0764[11];
 
 char data_ov004_022b1920[5] = "WARP";
 
-u8 data_ov004_022f05a4[4][0x20];
-struct Unkov004_0227b024D data_ov004_022f0624;
 struct Unkov004_022f0664 data_ov004_022f0664;
 
 #pragma thumb on
@@ -469,8 +465,8 @@ s32 func_ov004_0227ad9c(u8 *a0) {
     while ((v5 = func_ov004_0227a904(&v4, v2 + v3, &v6, &v7)) != 0) {
         switch (v6) {
             case 0x201:
-                __builtin__clear(data_ov004_022f0764, 0x20);
-                memcpy(data_ov004_022f0764, v5, v7);
+                __builtin__clear(data_ov004_022f0664.mUnk_100, 0x20);
+                memcpy(data_ov004_022f0664.mUnk_100, v5, v7);
                 v1 = 1;
                 break;
             case 0x202:
@@ -480,7 +476,7 @@ s32 func_ov004_0227ad9c(u8 *a0) {
                 u16 v9 = *(u16 *) v5;
 
                 for (v8 = 0; v8 < 4; v8++) {
-                    data_ov004_022f0664.mUnk_15c[v8].mUnk_00 = func_ov004_0227a5a0_inline(v9);
+                    data_ov004_022f0664.mUnk_12c.mUnk_30[v8].mUnk_00 = func_ov004_0227a5a0_inline(v9);
                 }
                 break;
             }
@@ -488,7 +484,7 @@ s32 func_ov004_0227ad9c(u8 *a0) {
                 u16 v9 = *(u16 *) v5;
 
                 for (v8 = 0; v8 < 4; v8++) {
-                    data_ov004_022f0664.mUnk_15c[v8].mUnk_04 = func_ov004_0227a5a0_inline(v9);
+                    data_ov004_022f0664.mUnk_12c.mUnk_30[v8].mUnk_04 = func_ov004_0227a5a0_inline(v9);
                 }
                 break;
             }
@@ -510,8 +506,8 @@ s32 func_ov004_0227ad9c(u8 *a0) {
                 }
                 break;
             case 0x20a:
-                __builtin__clear(&data_ov004_022f0860, 0x48);
-                memcpy(&data_ov004_022f0860, v5, v7);
+                __builtin__clear(&data_ov004_022f0664.mUnk_1fc, 0x48);
+                memcpy(&data_ov004_022f0664.mUnk_1fc, v5, v7);
                 break;
         }
     }
@@ -574,7 +570,7 @@ s32 func_ov004_0227b024(void) {
     s32 v2;
 
     v1 = 1;
-    strcpy(data_ov004_022f057c.mText, (char *) data_ov004_022f0764);
+    strcpy(data_ov004_022f057c.mText, (char *) data_ov004_022f0664.mUnk_100);
     switch (data_ov004_022f0790.mUnk_00) {
         case 0:
             data_ov004_022f0590.mUnk_0c = 0;
@@ -596,27 +592,27 @@ s32 func_ov004_0227b024(void) {
                         break;
                     case 5:
                         data_ov004_022f0590.mUnk_0c = 1;
-                        *(struct Unkov004_0227b024 *) data_ov004_022f05a4[v2] = *(struct Unkov004_0227b024 *) v3;
+                        *(struct Unkov004_0227b024 *) data_ov004_022f057c.mValueBytes[v2] = *(struct Unkov004_0227b024 *) v3;
                         break;
                     case 10:
                         data_ov004_022f0590.mUnk_0c = 1;
-                        func_ov004_0227af70(data_ov004_022f05a4[v2], v3, 10);
+                        func_ov004_0227af70(data_ov004_022f057c.mValueBytes[v2], v3, 10);
                         break;
                     case 13:
                         data_ov004_022f0590.mUnk_0c = 2;
-                        *(struct Unkov004_0227b024B *) data_ov004_022f05a4[v2] = *(struct Unkov004_0227b024B *) v3;
+                        *(struct Unkov004_0227b024B *) data_ov004_022f057c.mValueBytes[v2] = *(struct Unkov004_0227b024B *) v3;
                         break;
                     case 26:
                         data_ov004_022f0590.mUnk_0c = 2;
-                        func_ov004_0227af70(data_ov004_022f05a4[v2], v3, 26);
+                        func_ov004_0227af70(data_ov004_022f057c.mValueBytes[v2], v3, 26);
                         break;
                     case 16:
                         data_ov004_022f0590.mUnk_0c = 3;
-                        *(struct Unkov004_0227b024C *) data_ov004_022f05a4[v2] = *(struct Unkov004_0227b024C *) v3;
+                        *(struct Unkov004_0227b024C *) data_ov004_022f057c.mValueBytes[v2] = *(struct Unkov004_0227b024C *) v3;
                         break;
                     case 32:
                         data_ov004_022f0590.mUnk_0c = 3;
-                        func_ov004_0227af70(data_ov004_022f05a4[v2], v3, 32);
+                        func_ov004_0227af70(data_ov004_022f057c.mValueBytes[v2], v3, 32);
                         break;
                     default:
                         v1 = -7;
@@ -626,11 +622,11 @@ s32 func_ov004_0227b024(void) {
             break;
         case 2:
             data_ov004_022f0590.mUnk_0c = 4;
-            __memcpy(&data_ov004_022f0624, &data_ov004_022f0860, 0x40);
+            __memcpy(&data_ov004_022f057c.mItem20aWords, &data_ov004_022f0664.mUnk_1fc, 0x40);
             break;
         case 3:
             data_ov004_022f0590.mUnk_0c = 5;
-            __memcpy(&data_ov004_022f0624, &data_ov004_022f0860, 0x40);
+            __memcpy(&data_ov004_022f057c.mItem20aWords, &data_ov004_022f0664.mUnk_1fc, 0x40);
             break;
         default:
             v1 = -7;

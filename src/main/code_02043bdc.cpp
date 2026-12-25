@@ -269,4 +269,3 @@ struct Unk020b8780 data_020b8780[4];
 u8 data_020b93c8[68];
 struct Unk020b8838 data_020b8838[4];
 u8 data_020b911c[684];
-s32 data_020b8824[5];

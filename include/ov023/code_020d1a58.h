@@ -299,11 +299,6 @@ public:
     /* 0 */ s32 mUnk_00;
 };
 
-extern u8 data_ov023_020d9488[];
-extern struct Unk020114d4 data_ov023_020d95d0;
-extern struct Unkov023_020d5c8c data_ov023_020d969c;
-extern struct Unkov023_020d9d70 data_ov023_020d9d70;
-extern u8 data_ov023_020d9e04[];
 
 s32 func_ov023_020d1a58(s32 *a0);
 s32 func_ov023_020d1a80(s32 *a0);

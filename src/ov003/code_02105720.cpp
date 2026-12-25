@@ -881,7 +881,7 @@ void func_ov003_02105954(struct Unkov003_02105954A *a0, CSkyContext *a1) {
     ((struct Unkov003_0210f194 *) a1->mUnk_e54)->mUnk_18 = *(s32 *) ((u8 *) a1 + 0x274) * 5 + 0x199;
     ((UnkVirtuals *) &a0->mUnk_08)->func_v0(a1);
 
-    struct Vec3 b0 = data_ov003_02122d30;
+    struct Vec3 b0 = *(struct Vec3 *) &data_ov003_02122cd8[0].mUnk_58;
     func_02026408(&data_020b6468, 5, (u16) b0.x, -1);
     func_02026428(&data_020b6468, 5, (u16) b0.y, -1);
     func_02026448(&data_020b6468, 5, (u16) b0.z, -1);
@@ -1020,7 +1020,7 @@ void func_ov003_02105a68(struct Unkov003_02105a68 *a0, struct Unkov003_02105a68B
     a0->mUnk_34 = 0;
     a0->mUnk_38 = a1->mUnk_2c4;
     a0->mUnk_18 = data_ov003_02126564[a0->mUnk_0c].mUnk_00;
-    a0->mUnk_20 = ((struct Unkov003_02126568_2 *) &data_ov003_02126568)[a0->mUnk_0c].mUnk_00;
+    a0->mUnk_20 = ((struct Unkov003_02126568_2 *) &data_ov003_02126564[0].mUnk_04)[a0->mUnk_0c].mUnk_00;
     a1->mUnk_e48 = a1->mUnk_e48 | 0x2000;
     a0->mUnk_04 = a0->mUnk_08 = 0;
 }

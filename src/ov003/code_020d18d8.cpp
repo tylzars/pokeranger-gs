@@ -643,7 +643,7 @@ void func_ov003_020d1ca0(struct Unkov003_020d1ca0 *a0, s32 a1) {
 void CCaptureContext::func_ov003_020d1d38() {
     UnkStruct_020b617c *v4;
     s32 v5;
-    struct Unkov003_020d1d38W *v2 = &data_020b7ab8;
+    struct Unkov003_020d1d38W *v2 = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
     struct Unkov003_020d1d38T *v3 = &data_020b7ad8;
     s32 v1;
 
@@ -702,7 +702,7 @@ void CCaptureContext::func_ov003_020d1d38() {
         data_ov003_0211e224.mUnk_08->mUnk_00->mUnk_0c(data_ov003_0211e224.mUnk_08, 1);
     }
     func_0200ba08((struct Unk0200b91c *) data_020aa7d4);
-    func_0200ba08((struct Unk0200b91c *) data_020aabec);
+    func_0200ba08(&data_020aa7d4[1]);
     func_0200910c(&data_020aa770, 0x1000001);
     func_0200910c(&data_020aa770, 0x10000e4);
     if (::func_ov003_020d40cc(this) != 0) {

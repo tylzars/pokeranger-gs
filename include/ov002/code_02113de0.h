@@ -57,7 +57,6 @@ void func_ov002_02114490(struct Unkov002_02114490Y *a0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern s32 data_020b8824[];
 #ifdef __cplusplus
 }
 #endif

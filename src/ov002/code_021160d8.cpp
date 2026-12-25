@@ -393,7 +393,7 @@ void func_ov002_02116704(struct Unkov002_02116704Y *a0) {
 
     func_020419e8((struct Unk020419e8Z *) &data_020b7b38, 0x1a04, 0x1a05);
     func_02041e98((struct Unk020419e8Z *) &data_020b7b38, func_0204efe4((struct Unk0204efdc *) &data_020bd2ac));
-    data_020b7c38.mUnk_32 = 0x4a52;
+    data_020b7b38.mUnk_132 = 0x4a52;
     if (data_020b7b38.mUnk_12e == 3) {
         func_02041b64((struct Unk02041b64X *) &data_020b7b38);
     }

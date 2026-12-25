@@ -18,7 +18,7 @@ public:
     s32 func_0203eb9c(s32 a1, s32 a2);
     void func_0203f0f0(s32 a1, s32 a2);
 
-    /* 00c */ u8 pad_0c[0xbfc];
+    /* 00c */ u8 mUnk_0c[0xbfc];
     /* c08 */ s32 mUnk_c08;
     /* c0c */ s32 mUnk_c0c;
     /* c10 */ s32 mUnk_c10;

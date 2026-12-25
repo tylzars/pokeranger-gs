@@ -67,3 +67,6 @@ void func_ov027_020d2b30(s32 a0, s32 a1, u8 *a2) {
         }
     }
 }
+u8 data_ov027_020ea9d0[6] = " GAME";
+char data_ov027_020ea9c8[6] = "FREAK";
+u8 data_ov027_020ea9d8[6] = " FULL";

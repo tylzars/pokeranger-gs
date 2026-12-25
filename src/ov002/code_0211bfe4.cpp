@@ -972,7 +972,7 @@ s32 func_ov002_0211caf8(s32 *a0) {
 
     v1 = 1;
     v2 = func_02028e3c(&data_020b6468, *a0);
-    if (func_02029d1c(&data_020b6950, v2) == 1 && func_02029f84(&data_020b6950, v2 + 1) == 1) {
+    if (func_02029d1c(&data_020b6468.mUnk_4e8, v2) == 1 && func_02029f84(&data_020b6468.mUnk_4e8, v2 + 1) == 1) {
         v3 = 1;
     } else {
         v3 = 0;

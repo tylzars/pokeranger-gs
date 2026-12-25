@@ -28,6 +28,7 @@
 #include "ov030/code_020d226c.h"
 #include "code_02074110.h"
 #include "main/code_0205f000.h"
+#include "main/code_0203e000.h"
 
 void *func_0205f25c(void *a0, s32 a1);
 
@@ -153,7 +154,6 @@ struct Unkov030_020d4990S {
     /* 2e */ u16 mUnk_2e;
 };
 
-extern u8 data_020b6d2c[];
 
 s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X *a1, s32 a2) {
     void *v1;
@@ -183,7 +183,7 @@ s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X
             }
             func_0203f0f0((struct Unk0203f0bc *) ((struct Unkov030_020d4990T *) &data_020b6d20), a1->mUnk_9c, 0);
             v4 = (*(struct Unkov030_020d4990T *) &data_020b6d20).mUnk_c08;
-            ((s32(*)(...)) MIi_CpuCopy32)(data_020b6d2c, a0->mUnk_4c, v4 << 3);
+            ((s32(*)(...)) MIi_CpuCopy32)(data_020b6d20.mUnk_0c, a0->mUnk_4c, v4 << 3);
             a0->mUnk_c48 = v4;
             func_ov030_020d5088((struct Unkov030_020d5088 *) a0->mUnk_40);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;

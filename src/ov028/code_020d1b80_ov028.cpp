@@ -152,7 +152,7 @@ void func_ov028_020d1e34(s32 a0) {
     func_ov028_020d78c4(*(s32 *) ((u8 *) a0 + 0x14) + 0x1e0);
     v1 += (((s32(*)(...)) func_ov000_020d0460)((s32) func_ov028_020d1b80, (s32) func_ov028_020d22f0, 0) == h) << 7;
     FS_UnloadOverlay(0, id);
-    func_0200e3c0(*(s32 *) ((u8 *) ((u8 *) &data_020b4588) + 0x7f0), (void (*)(...)) v1);
+    func_0200e3c0((s32) data_020ab588.mUnk_97f0, (void (*)(...)) v1);
 }
 
 struct Unkov028_020d1f90Z {
@@ -360,12 +360,12 @@ void CDemoScene::func_v7(s32 a1) {
 void CDemoWaterState::func_v4() {}
 
 void func_ov028_020d22f0(void) {
-    func_0200e418(data_020b4588.mUnk_7f0, 0);
+    func_0200e418((s32) data_020ab588.mUnk_97f0, 0);
 }
 
 void func_ov028_020d230c(s32 a0, s32 (*a1)(...)) {
     a1 = (s32(*)(...))(data_020b4d90 ? *data_020b4d90 : 0);
-    func_0200e418(data_020b4588.mUnk_7f0, a1);
+    func_0200e418((s32) data_020ab588.mUnk_97f0, a1);
 }
 
 void func_ov028_020d233c(struct Unkov028_020d233c *a0) {
@@ -500,7 +500,7 @@ void func_ov028_020d25e4(void) {
     s32 n = 0;
     s32 y, x;
 
-    p = data_020aabec;
+    p = (struct Unk020aa7d4 *) &data_020aa7d4[1];
 
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     for (y = 0; y < 192; y += 64) {

@@ -47,7 +47,6 @@ extern s32 data_ov004_022f2990;
 extern s32 (*data_ov004_022f2994)(...);
 extern u8 *data_ov004_022f299c[];
 extern struct Unkov004_022f2a20 data_ov004_022f2a20;
-extern u8 data_ov004_022f2a28[];
 
 s32 func_ov004_0229bd98(s8 *a0, s32 a1, char *a2, s32 a3);
 s32 func_ov004_0229be1c(void);

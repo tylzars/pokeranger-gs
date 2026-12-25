@@ -42,6 +42,7 @@
 #include "ov003/code_020d4908_ov003.h"
 #include "ov003/code_020f4420.h"
 #include "ov003/code_020f37b8.h"
+#include "main/code_0206149c.h"
 
 struct Unk020b7c7c_5Y {
     /* 00 */ struct Unk020a1e78 *mUnk_00;
@@ -1272,7 +1273,7 @@ void func_ov003_020d2644(struct Unkov003_020d2284_3 *a0) {
     v1 = (Unkov003_020d2644Y *) (((UnkVirtuals *) a0)->func_v20());
     v2 = 0;
     if (v2 < v1->mUnk_1c) {
-        v3 = &data_020b7988;
+        v3 = (struct Unk020b7988 *) &data_020b797c.mUnk_0c;
         v4 = &v1->mUnk_20;
         do {
             if ((struct Unkov003_0211e230_14 *) func_ov003_020d40cc((CCaptureContext *) a0)) {

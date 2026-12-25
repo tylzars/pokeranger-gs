@@ -147,15 +147,6 @@ struct Unkov028_020dd188_2 {
     /* 148 */ struct Unkov026_020dcfac_3 mUnk_148;
 };
 
-struct Unkov003_020fb758 {
-    Unkov003_020fb758();
-    ~Unkov003_020fb758();
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x18];
-    /* 1c */ u8 mUnk_1c[0x78];
-    /* 94 */ struct Unkov028_020dd188_2 mUnk_94;
-};
-
 struct Unk020a1e78_5 {
     /* 00 */ s32 (*mUnk_00)(...);
     /* 04 */ s32 (*mUnk_04)(...);

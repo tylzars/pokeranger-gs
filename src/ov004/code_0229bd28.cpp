@@ -10,7 +10,6 @@
 #include "wifi_settings_nvram_backup.h"
 #include "ov004/code_02298698.h"
 
-u8 data_ov004_022f2a28[0x34];
 
 char data_ov004_022f29fc[0x24];
 
@@ -409,7 +408,7 @@ s32 func_ov004_0229c4e8(struct Unkov004_022f29a8 *a0) {
             if (v8 >= 0 && v8 < 0xa) {
                 b0.mUnk_00[3] = v8 + 0x30;
             }
-            func_ov004_0229d794((u8 *) &b0.mUnk_00[4], data_ov004_022f2a28, 9);
+            func_ov004_0229d794((u8 *) &b0.mUnk_00[4], data_ov004_022f2a20.mUnk_08, 9);
         }
         func_ov004_0229c068(a0, &b0, 0xd);
         return 1;

@@ -58,3 +58,5 @@ void func_ov027_020d5894(WirelessMessage *a0) {
             break;
     }
 }
+
+char data_ov027_020ea9e4[4] = "DP";

@@ -15,8 +15,6 @@ struct Unk020b7988 {
     /* 08 */ u8 pad_08[0x4];
 };
 
-extern struct Unk020b7988 data_020b7988;
-
 struct Unkov003_020d2a30_10;
 struct Unkov003_020d273c;
 struct Unkov003_020d2284_3;

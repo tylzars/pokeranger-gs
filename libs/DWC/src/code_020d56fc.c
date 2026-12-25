@@ -40,3 +40,5 @@ s32 func_ov027_020d577c(void) {
     func_ov027_020d5740(9);
     return 0;
 }
+
+struct Unkov027_020d63ec *data_ov027_020eacb4;

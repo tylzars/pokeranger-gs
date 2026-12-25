@@ -22,6 +22,13 @@ struct Unk02001d9c {
     /* 40 */ u8 mUnk_40;
 };
 
+struct Unk020aa272 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+};
+
 class UnkStruct_02001d9c {
 public:
     struct Unk02001d9c *func_02001d9c();
@@ -44,7 +51,9 @@ public:
     /* 092 */ u8 mUnk_92;
     /* 093 */ u8 pad_93[0x1];
     /* 094 */ void *mUnk_94;
-    /* 098 */ u8 pad_98[0x8c];
+    /* 098 */ u8 pad_98[0x3e];
+    /* 0d6 */ struct Unk020aa272 mUnk_d6;
+    /* 0de */ u8 pad_de[0x46];
     /* 124 */ s32 mUnk_124;
 };
 

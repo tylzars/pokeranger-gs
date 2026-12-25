@@ -4,6 +4,7 @@
 #include "main/code_0200910c.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200da64.h"
+#include "main/code_020096fc.h"
 #include "main/code_02016094.h"
 #include "main/code_02019218.h"
 #include "main/code_02019e94.h"
@@ -276,7 +277,7 @@ struct Unk02017d5cU_2 {
     /* 2368 */ u8 mUnk_2368[0x4];
 };
 
-// non-matching: regs: 35 words differ (first +0x8)
+// non-matching: regs
 void func_02017d5c(struct Unk02017d5cU_2 *a0) {
     s32 v2;
     struct Unk02017d5cV_2 *v1;
@@ -339,7 +340,7 @@ void func_02017d5c(struct Unk02017d5cU_2 *a0) {
         a0->mUnk_2364 = 0;
     }
     func_0200bb40((struct Unk0200b91c *) ((u8 *) &data_020aa7d4));
-    func_0200bb40((struct Unk0200b91c *) ((u8 *) &data_020aabec));
+    func_0200bb40(&data_020aa7d4[1]);
     if (a0->mUnk_278 != 0) {
         return;
     }
@@ -401,7 +402,7 @@ void func_02017fe0(struct Unk02017fe0Y *a0) {
     func_02018248((s32) a0);
 }
 
-// non-matching: size: 8 bytes larger (0x214 vs 0x20c); 22 words differ (first +0x8)
+// non-matching: size
 void func_0201803c(s32 a0) {
     s32 v2;
     s32 v3;

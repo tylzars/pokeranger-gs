@@ -20,6 +20,7 @@
 #include "ov003/code_020d0c58.h"
 #include "code_02079d64.h"
 #include "registers.h"
+#include "main/code_0206149c.h"
 
 struct Unkov003_0211dde0B *data_ov003_0211dde0;
 
@@ -1016,7 +1017,7 @@ void func_ov003_020d05c4(struct Unkov003_020d0520 *a0) {
     struct Unkov003_02122498B **v7;
 
     v1 = (*(struct Unkov003_0211dde0B_2 **) &data_ov003_0211dde0);
-    Unk020b7ab8_2 *g = (Unk020b7ab8_2 *) &data_020b7ab8;
+    Unk020b7ab8_2 *g = (Unk020b7ab8_2 *) &data_020b797c.mUnk_13c;
     s32 v2 = v1->mUnk_14;
     if (v2 == 0) {
         return;

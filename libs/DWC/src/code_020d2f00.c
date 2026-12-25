@@ -219,3 +219,5 @@ void func_ov027_020d3794(s32 a0) {
         data_ov027_020eaca8.mUnk_04->mUnk_679 = 2;
     }
 }
+
+struct Unkov027_020d37dcC data_ov027_020ea9e0 = {4, 4};

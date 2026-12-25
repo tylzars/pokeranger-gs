@@ -1660,7 +1660,7 @@ s32 func_ov003_020d3ca4(struct Unkov003_020d2284 *a0) {
         return 0;
     }
     k = (struct Unkov003_020d3ca4Z *) &data_020b797c;
-    if (((*(struct Unkov003_020d3ca4Y *) &data_020b7a7c).mUnk_42 & 3) != 0) {
+    if ((data_020b797c.mUnk_142 & 3) != 0) {
         return 0;
     }
     v1 = 0;
