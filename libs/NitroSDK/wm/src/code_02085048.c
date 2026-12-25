@@ -1,0 +1,99 @@
+#include "code_02085048.h"
+
+void DC_InvalidateRange(void *addr, u32 size);
+WMArm9Buf *func_02084ab0(void);
+int WMi_CheckStateEx(int paramNum, ...);
+asm void MIi_CpuCopyFast(const void *src, void *dest, u32 size);
+s32 WMi_CheckInitialized(void);
+void OS_GetMacAddress(void *macAddress);
+OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
+OSIntrMode OS_DisableInterrupts(void);
+asm void MI_CpuFill8(void *dest, u8 data, u32 size);
+u16 WM_GetAID(void);
+u16 WM_GetConnectedAIDs(void);
+
+int WM_SetPortCallback(u32 port, WMCallback callback, void *arg) {
+    WMInd enabled;
+    u32 e;
+    int r;
+    WMArm9Buf *w;
+    if (callback != 0) {
+        MI_CpuFill8(&enabled, 0, sizeof(enabled));
+        enabled.id = 0x82;
+        enabled.mUnk_02 = 0;
+        enabled.mUnk_04 = 0x19;
+        enabled.mUnk_06 = port;
+        enabled.mUnk_08 = 0;
+        enabled.mUnk_0c = 0;
+        enabled.mUnk_10 = 0;
+        enabled.mUnk_1a = 0xffff;
+        enabled.mUnk_1c = arg;
+        enabled.mUnk_12 = 0;
+        OS_GetMacAddress(enabled.mac);
+    }
+    e = OS_DisableInterrupts();
+    r = WMi_CheckInitialized();
+    if (r != 0) {
+        OS_RestoreInterrupts(e);
+        return r;
+    }
+    w = func_02084ab0();
+    w->indCb[port] = callback;
+    w->indArg[port] = arg;
+    if (callback != 0) {
+        enabled.mUnk_22 = WM_GetConnectedAIDs();
+        enabled.mUnk_20 = WM_GetAID();
+        callback(&enabled);
+    }
+    OS_RestoreInterrupts(e);
+    return 0;
+}
+
+// Copies the status area into statusBuf.
+int WM_ReadStatus(void *statusBuf) {
+    WMArm9Buf *work = func_02084ab0();
+    int r = WMi_CheckInitialized();
+    if (r != 0) {
+        return r;
+    }
+    if (statusBuf == 0) {
+        return 6;
+    }
+    DC_InvalidateRange(work->st, 2000);
+    MIi_CpuCopyFast(work->st, statusBuf, 2000);
+    return 0;
+}
+
+int WM_GetMPSendBufferSize(void) {
+    WMArm9Buf *work = func_02084ab0();
+    if (WMi_CheckStateEx(2, 7, 8) != 0) {
+        return 0;
+    }
+    DC_InvalidateRange(&work->st->mUnk_00c, 4);
+    if (work->st->mUnk_00c == 1) {
+        return 0;
+    }
+    DC_InvalidateRange(&work->st->mUnk_03c, 4);
+    return (work->st->mUnk_03c + 0x1f) & ~0x1f;
+}
+
+int WM_GetMPReceiveBufferSize(void) {
+    WMArm9Buf *work = func_02084ab0();
+    u32 r, t;
+    if (WMi_CheckStateEx(2, 7, 8) != 0) {
+        return 0;
+    }
+    DC_InvalidateRange(&work->st->mUnk_00c, 4);
+    if (work->st->mUnk_00c == 1) {
+        return 0;
+    }
+    DC_InvalidateRange(&work->st->mUnk_188, 2);
+    r = work->st->mUnk_188 == 0 ? 1 : 0;
+    DC_InvalidateRange(&work->st->mUnk_03e, 2);
+    t = work->st->mUnk_03e;
+    if (r == 1) {
+        DC_InvalidateRange(&work->st->mUnk_0f8, 2);
+        return (((t + 12) * work->st->mUnk_0f8 + 0x29) & ~0x1f) << 1;
+    }
+    return ((t + 0x51) & ~0x1f) << 1;
+}

@@ -1,0 +1,37 @@
+#include "code_020864a4.h"
+
+int WMi_SendCommand(u32 id, u16 paramNum, ...);
+asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
+int WMi_CheckStateEx(int paramNum, ...);
+void WMi_SetCallbackTable(u32 id, WMCallback callback);
+WMArm9Buf *func_02084ab0(void);
+void DC_StoreRange(const void *addr, u32 size);
+void DC_InvalidateRange(void *addr, u32 size);
+
+s32 WM_SetDCFData(WirelessMessageCallback a0, const void *a1, void *a2, u16 a3) {
+    WMArm9Buf *v1;
+    s32 v2;
+    s32 v3;
+    u32 b0[2];
+
+    v1 = func_02084ab0();
+    v2 = WMi_CheckStateEx(1, 0xb);
+    if (v2 != 0) {
+        return v2;
+    }
+    DC_InvalidateRange(&v1->st->mUnk_010, 4);
+    if (v1->st->mUnk_010 == 0) {
+        return 3;
+    }
+    if (a3 > 0x5e4) {
+        return 6;
+    }
+    DC_StoreRange(a2, a3);
+    WMi_SetCallbackTable(0x12, a0);
+    MI_CpuCopy8(a1, b0, 6);
+    v3 = WMi_SendCommand(0x12, 4, b0[0], b0[1], a2, a3);
+    if (v3 == 0) {
+        v3 = 2;
+    }
+    return v3;
+}

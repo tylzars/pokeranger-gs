@@ -1,0 +1,28 @@
+#pragma once
+
+#include "types.h"
+#include "code_02083370.h"
+#include "code_02084300.h"
+#include "code_020781a8.h"
+#include "os_reset.h"
+#include "code_02068e10.h"
+#include "code_0206ef2c.h"
+
+#define CARD_OWNER_NONE (-3)
+
+#define BOOT_TYPE_MULTIBOOT 2
+
+static inline BOOL IsBootType2(void) {
+    return *(vu16 *) &SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_TYPE_MULTIBOOT;
+}
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void CARDi_UnlockResource(u32 id, u32 target);
+void CARDi_InitCommon(void);
+
+#ifdef __cplusplus
+}
+#endif

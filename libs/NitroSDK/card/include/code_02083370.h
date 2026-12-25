@@ -1,0 +1,75 @@
+#pragma once
+
+#include "types.h"
+#include "code_02068e10.h"
+
+typedef struct CardCommandArg {
+    /* 00 */ s32 mResult;
+    /* 04 */ s32 mType;
+    /* 08 */ u8 mUnk_08[4];
+    /* 0c */ u8 *mUnk_0c;
+    /* 10 */ u8 *mUnk_10;
+    /* 14 */ s32 mLength;
+    /* 18 */ u32 mTotalSize;
+    /* 1c */ u32 mSectSize;
+    /* 20 */ u32 mPageSize;
+    /* 24 */ u32 mAddrWidth;
+    /* 28 */ u32 mUnk_28;
+    /* 2c */ u32 mUnk_2c;
+    /* 30 */ u32 mUnk_30;
+    /* 34 */ u32 mUnk_34;
+    /* 38 */ u32 mUnk_38;
+    /* 3c */ u32 mUnk_3c;
+    /* 40 */ u32 mUnk_40;
+    /* 44 */ u32 mUnk_44;
+    /* 48 */ u8 mUnk_48;
+    /* 49 */ u8 pad_49[0x3];
+    /* 4c */ u32 mUnk_4c;
+    /* 50 */ u8 pad_50[0x10];
+} CardCommandArg;
+
+typedef struct CARDiCommon {
+    /* 000 */ CardCommandArg *mCmd;
+    /* 004 */ s32 mCommand;
+    /* 008 */ volatile s32 mLockOwner;
+    /* 00c */ volatile s32 mLockRef;
+    /* 010 */ OSThreadQueue mLockQueue;
+    /* 018 */ u32 mLockTarget;
+    /* 01c */ u32 mSrc;
+    /* 020 */ u8 *mDst;
+    /* 024 */ u32 mLen;
+    /* 028 */ u32 mDma;
+    /* 02c */ u32 mReqType;
+    /* 030 */ u32 mReqRetry;
+    /* 034 */ u32 mReqMode;
+    /* 038 */ void (*mCallback)(void *a);
+    /* 03c */ void *mCallbackArg;
+    /* 040 */ void (*mTaskFunc)(struct CARDiCommon *a);
+    /* 044 */ OSThread mThread;
+    /* 104 */ OSThread *mCurTh;
+    /* 108 */ s32 mPriority;
+    /* 10c */ OSThreadQueue mBusyQ;
+    /* 114 */ vu32 mFlag;
+    /* 118 */ u32 mFlushThresholdIc;
+    /* 11c */ u32 mFlushThresholdDc;
+    /* 120 */ u8 mBackupCachePageBuf[0x100];
+} CARDiCommon;
+
+typedef enum CARDResult {
+    BACKUP_RESULT_SUCCESS = 0
+} CARDResult;
+
+#define ACCESS_FLAG_BUSY 0x4
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int CARDi_TryWaitAsync(void);
+CARDResult CARD_GetResultCode(void);
+void CARD_LockRom(u16 lockId);
+void CARD_UnlockRom(u16 lockId);
+
+#ifdef __cplusplus
+}
+#endif

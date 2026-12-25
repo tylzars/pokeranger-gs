@@ -1,0 +1,74 @@
+#pragma once
+
+#include "registers.h"
+#include "types.h"
+#include "code_02084300.h"
+#include "code_020781a8.h"
+#include "code_0206ef2c.h"
+
+// Callback of a command or an indication; called with a pointer to the message block.
+typedef void (*WMCallback)();
+
+typedef struct {
+    /* 000 */ u16 mUnk_000;
+    /* 002 */ u8 mUnk_002[0xa];
+    /* 00c */ u32 mUnk_00c;
+    /* 010 */ s32 mUnk_010;
+    /* 014 */ u8 mUnk_014[0x28];
+    /* 03c */ u16 mUnk_03c;
+    /* 03e */ u16 mUnk_03e;
+    /* 040 */ u8 mUnk_040[0x32];
+    /* 072 */ u16 mUnk_072;
+    /* 074 */ u8 mUnk_074[8];
+    /* 07c */ void *mUnk_07c;
+    /* 080 */ u8 mUnk_080[6];
+    /* 086 */ u16 mUnk_086;
+    /* 088 */ u8 mUnk_088[0x14];
+    /* 09c */ u16 mUnk_09c;
+    /* 09e */ u8 mUnk_09e[0x1e];
+    /* 0bc */ u16 mUnk_0bc;
+    /* 0be */ u8 mUnk_0be[8];
+    /* 0c6 */ u16 mUnk_0c6;
+    /* 0c8 */ u8 mUnk_0c8[0x30];
+    /* 0f8 */ u16 mUnk_0f8;
+    /* 0fa */ u8 mUnk_0fa[0x88];
+    /* 182 */ u16 mUnk_182;
+    /* 184 */ u8 mUnk_184[4];
+    /* 188 */ u16 mUnk_188;
+    /* 18a */ u8 mUnk_18a[0xe];
+    /* 198 */ s32 mUnk_198;
+} WMStatus;
+
+typedef struct {
+    /* 000 */ u32 mUnk_000;
+    /* 004 */ WMStatus *st;
+    /* 008 */ u8 mUnk_008[4];
+    /* 00c */ void *mUnk_00c;
+    /* 010 */ void *mUnk_010;
+    /* 014 */ u16 mUnk_014;
+    /* 016 */ u16 mUnk_016;
+    /* 018 */ WMCallback cbTable[0x2c];
+    /* 0c8 */ WMCallback mUnk_0c8;
+    /* 0cc */ WMCallback indCb[16];
+    /* 10c */ void *indArg[16];
+    /* 14c */ u32 bitmap;
+    /* 150 */ u16 mUnk_150;
+} WMArm9Buf;
+
+typedef struct {
+    /* 00 */ u16 init;
+    /* 04 */ WMArm9Buf *work;
+} WMState;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void CARD_TerminateForPulledOut(void);
+void CARDi_CheckPulledOutCore(u32 id);
+void CARDi_SendtoPxi(u32 data, u32 wait);
+s32 WM_Init(void *a0, u16 a1);
+
+#ifdef __cplusplus
+}
+#endif
