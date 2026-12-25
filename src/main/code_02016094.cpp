@@ -42,7 +42,7 @@ UnkStruct_02016148::UnkStruct_02016148() {}
 UnkStruct_02016148::~UnkStruct_02016148() {}
 
 UnkStruct_02016094::~UnkStruct_02016094() {
-    func_02017d5c((struct Unk02017d5cU_2 *) this);
+    func_02017d5c(this);
 }
 
 struct Unk020161dc_5 {
@@ -65,7 +65,7 @@ void func_0201620c(struct Unk020161dc_5 *a0, u32 a1, s32 a2) {
     u32 v4;
 
     a0->mUnk_278 = a2;
-    func_02017d5c((struct Unk02017d5cU_2 *) a0);
+    func_02017d5c((UnkStruct_02016094 *) a0);
     a0->mUnk_236c = func_02016040;
     a0->mUnk_2370 = func_0201605c;
     a0->mUnk_2374 = func_02016078;
@@ -107,16 +107,16 @@ void func_0201620c(struct Unk020161dc_5 *a0, u32 a1, s32 a2) {
 
 void func_0201633c(struct Unk0201633cX *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk0201633cY *v1;
-    struct Unk0201633cZ **v2;
+    COBJText *v2;
 
     if (a2 == 0) {
         a0->mUnk_270 = 2;
         return;
     }
     v1 = &a0->mUnk_27c[a1];
-    v2 = (struct Unk0201633cZ **) new COBJText;
+    v2 = new COBJText;
     v1->mUnk_00 = v2;
-    (*v2)->mUnk_08(v2, a2);
+    v2->func_v2(a2);
     v1->mUnk_3cc = a3;
     a0->mUnk_270 = 0;
     func_020164b0(a0, a1);
@@ -310,7 +310,7 @@ s32 func_020169a8(struct Unk020169a8Z *a0) {
 
 s32 func_02016a28(struct Unk020169a8Z *a0, void *a1, s32 a2) {
     u32 v3;
-    struct Unk02016fb8X *v4;
+    CMenuButton *v4;
     s32 v5;
     s32 v6;
     struct Unk02016fb8X *v1;
@@ -322,18 +322,18 @@ s32 func_02016a28(struct Unk020169a8Z *a0, void *a1, s32 a2) {
     }
     v2 = v1->mUnk_5c;
     for (v3 = 0; v3 < v2; v3++) {
-        v4 = (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) v1, func_0201a644(v1, v3));
+        v4 = (CMenuButton *) func_0201a5f8((struct Unk0201a5f8Y *) v1, func_0201a644(v1, v3));
         if (v4) {
             v5 = v4->mUnk_0c;
             if (v5 == 1) {
                 v6 = v4->mUnk_bc;
                 if (v6 == 1) {
                     if (a2 != 0) {
-                        if (v4->mUnk_04 != 0 && ((UnkVirtuals *) v4)->func_v7(a1) != 0) {
+                        if (v4->mUnk_04 != 0 && v4->func_v7((struct Unk0201a73cB *) a1) != 0) {
                             ((UnkVirtuals *) v4)->func_v8(0, 0);
                             return v4->mUnk_08;
                         }
-                    } else if (((UnkVirtuals *) v4)->func_v7(a1) != 0) {
+                    } else if (v4->func_v7((struct Unk0201a73cB *) a1) != 0) {
                         ((UnkVirtuals *) v4)->func_v8(0, 0);
                         return v4->mUnk_08;
                     }

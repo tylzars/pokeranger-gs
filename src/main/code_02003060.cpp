@@ -8,6 +8,7 @@ struct Unk0201025c_m {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
 };
 
 const s32 data_02096714[256] = {
@@ -51,7 +52,7 @@ s32 func_02003094(struct Unk0201025c **a0, s32 a1) {
     if (!v1) {
         return 0;
     }
-    return *(s32 *) (v1->mUnk_04 + a1 * func_02003040((struct Unk02003040B **) a0) + ((u8 *) v1 + 4));
+    return *(s32 *) (v1->mUnk_04 + a1 * func_02003040((struct Unk02003040B **) a0) + ((u8 *) &v1->mUnk_04));
 }
 
 s32 func_020030c4(void *a0, s32 a1) {
@@ -63,8 +64,8 @@ s32 func_020030c4(void *a0, s32 a1) {
     if (v1 == 0) {
         return 0;
     }
-    v2 = *(s32 *) ((u8 *) v1 + 0x10) & 1;
-    v3 = v1 + ((s32) a1 * func_02003040((struct Unk02003040B **) a0) + *(s32 *) ((u8 *) v1 + 4));
+    v2 = ((struct Unk0201025c_m *) v1)->mUnk_10 & 1;
+    v3 = v1 + ((s32) a1 * func_02003040((struct Unk02003040B **) a0) + ((struct Unk0201025c_m *) v1)->mUnk_04);
     if (v2 == 0 || (v3 = *(s32 *) ((u8 *) v3 + 8)) == 0) {
         v3 = 0;
     }

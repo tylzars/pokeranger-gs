@@ -358,7 +358,7 @@ void func_ov028_020da7e0(s32 *a0) {
     func_ov028_020da964((struct Unkov028_020da964 *) (a0 + 1));
     func_ov028_020daed0((struct Unkov028_020daed0 *) (a0 + 572));
     func_ov028_020db288(a0 + 1650);
-    data_020b6468.func_02023108();
+    ((UnkStruct_020287f4 *) &data_020b6468)->func_02023108();
     *a0 = 0;
 }
 

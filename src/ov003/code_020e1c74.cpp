@@ -60,7 +60,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
     if (v2 > 3) {
         v2 = 3;
     }
-    func_02012f04((struct Unk02012f04_2 *) b14, (struct Unk02012f04B_2 *) v16);
+    func_02012f04((struct Unk02012f04_2 *) b14, (CActorManage *) v16);
     while ((v5 = (struct Unkov003_020f2674 *) (void *) func_02012f54((struct Unk02012f04_2 *) b14)) != 0) {
         if (v5->mUnk_21b == 2) {
             v14 = func_ov003_020e29a8((s16) v5->mUnk_2c38->mUnk_0c[2], v2);
@@ -292,7 +292,7 @@ void func_ov003_020e22d4(s32 a0) {
     v4 = 0;
     do {
         v6 = v4 * v1;
-        if (func_02052910((struct Unk02052688 *) &p->mUnk_170, (struct Unk020139a0B *) ((s32) &sp0), v6 / 0x14) != 0) {
+        if (func_02052910((CLineBase *) &p->mUnk_170, (struct Unk020139a0B *) ((s32) &sp0), v6 / 0x14) != 0) {
             v3->func_v9(sp0.mUnk_00, sp0.mUnk_04);
             sp0.mUnk_04 -= 0x40000;
             v2->mUnk_240[0].mUnk_148.mUnk_18 = 0x1000;
@@ -608,7 +608,7 @@ s32 func_ov003_020e25d4(struct Unkov003_020e25d4 *a0) {
     v2 = 0;
     v3 = data_ov003_0211e234;
     func_02012f04((struct Unk02012f04_2 *) sp4,
-                  (struct Unk02012f04B_2 *) (*(struct Unkov003_0211e22c_3 **) &data_ov003_0211e22c));
+                  (CActorManage *) (*(struct Unkov003_0211e22c_3 **) &data_ov003_0211e22c));
     for (v4 = (struct Unkov003_020e25d4Y *) func_02012f54((struct Unk02012f04_2 *) sp4); v4;
          v4 = (struct Unkov003_020e25d4Y *) func_02012f54((struct Unk02012f04_2 *) sp4)) {
         v5 = v4->mUnk_1ea != 0;

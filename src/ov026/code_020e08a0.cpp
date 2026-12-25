@@ -23,7 +23,6 @@
 #include "vram_bank_assign_reset_and_disable.h"
 #include "registers.h"
 #include "code_02074f54.h"
-#include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 #include "code_02079d64.h"
 #include "main/code_02022580.h"
@@ -186,13 +185,8 @@ struct Unkov026_020e0c98X {
     /* 2508 */ s32 mUnk_2508;
 };
 
-struct Unkov026_020e0c98Q {
-    u8 pad[0x24f0];
-    struct Unkov026_020e0c98Z *m[4];
-};
-
 void CMultiPlayQuestFailureScene::func_v3() {
-    ((CMultiPlayMenuScene *) this)->CMultiPlayMenuScene::func_v3();
+    CMultiPlayMenuScene::func_v3();
     func_020182e8((u8 *) mUnk_23c4);
     if (mUnk_2508 == 0) {
         return;
@@ -202,10 +196,9 @@ void CMultiPlayQuestFailureScene::func_v3() {
     func_0200ce88((struct Unk0200ce64 *) v1);
     func_0200cf88((struct Unk0200ce64 *) v1);
     for (s32 i = 0; i < 4; i++) {
-        Unkov026_020e0c98Q *q = (Unkov026_020e0c98Q *) this;
-        if (q->m[i]) {
-            q->m[i]->mUnk_13c = mUnk_2500;
-            ((UnkVirtuals *) q->m[i])->func_v3();
+        if (mUnk_24f0[i]) {
+            mUnk_24f0[i]->mUnk_13c = mUnk_2500;
+            mUnk_24f0[i]->func_v3();
         }
     }
     func_0200cef8((struct Unk0200ce64 *) v1);

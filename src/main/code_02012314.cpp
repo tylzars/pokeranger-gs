@@ -342,7 +342,7 @@ struct Unk020a1e78_11 {
 };
 
 CActorManage::~CActorManage() {
-    ((UnkVirtuals *) this)->func_v4();
+    func_02012868();
 }
 
 struct Unk020127bc_4 {
@@ -355,7 +355,7 @@ struct Unk020127bc_4 {
 
 struct Unk020127bc_4 *func_020127bc(struct Unk020127bc_4 *a0) {
     a0->mUnk_00 = (Unk020a1e78_11 *) (&data_020a29bc);
-    ((UnkVirtuals *) a0)->func_v4();
+    ((CActorManage *) a0)->func_02012868();
     return a0;
 }
 
@@ -379,27 +379,25 @@ void CActorManage::func_v3(s32 a1) {
 
 s32 CActorManage::func_02012868() {
     u32 v1;
-    struct Unk01ff8050B ***v2;
-    struct Unk01ff8050B **v3;
-    struct Unk01ff8050B ***v4;
+    CActor **v2;
+    CActor *v3;
+    CActor **v4;
     s32 *v5;
 
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = (struct Unk01ff8050B ***) mUnk_08;
+            v2 = (CActor **) mUnk_08;
             if ((mUnk_10[v1 >> 5] & (1 << (v1 & 0x1f))) != 0) {
                 v2[v1] = 0;
             } else {
                 v3 = v2[v1];
                 if (v3) {
-                    if (v3) {
-                        (*v3)->mUnk_04(v3);
-                    }
+                    delete v3;
                     mUnk_08[v1] = 0;
                 }
             }
         }
-        v4 = (struct Unk01ff8050B ***) mUnk_08;
+        v4 = (CActor **) mUnk_08;
         if (v4) {
             func_020011b4(v4);
             mUnk_08 = 0;
@@ -440,7 +438,7 @@ struct Unk02012934D {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-struct Unk02012934_2 *func_02012934(struct Unk02012934B *a0, struct Unk02012934_2 *a1, s32 a2) {
+struct Unk02012934_2 *func_02012934(struct Unk02012934B *a0, CActor *a1, s32 a2) {
     struct Unk02012934_2 *r;
     struct Unk02012934_2 **v1 = a0->mUnk_08;
     r = 0;
@@ -453,8 +451,8 @@ struct Unk02012934_2 *func_02012934(struct Unk02012934B *a0, struct Unk02012934_
             if (!a1) {
                 a0->mUnk_08[i] = (Unk02012934_2 *) (((CActorManage *) a0)->func_v8());
             } else {
-                v1[i] = a1;
-                ((UnkVirtuals *) a1)->func_v4();
+                v1[i] = (struct Unk02012934_2 *) a1;
+                a1->func_v4();
             }
             if (a2 != 0) {
                 a0->mUnk_10[i >> 5] &= ~(1 << (i & 0x1f));
@@ -842,20 +840,14 @@ s32 func_02012eb4(struct Unk02012eb4 *a0, void *a1) {
 }
 
 struct Unk02012f04_2 {
-    /* 00 */ struct Unk02012f04B_2 *mUnk_00;
+    /* 00 */ CActorManage *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk02012f04B_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 *mUnk_08;
-};
-
-struct Unk02012f04_2 *func_02012f04(struct Unk02012f04_2 *a0, struct Unk02012f04B_2 *a1) {
+struct Unk02012f04_2 *func_02012f04(struct Unk02012f04_2 *a0, CActorManage *a1) {
     u32 v3;
 
     a0->mUnk_00 = a1;
@@ -880,7 +872,7 @@ s32 func_02012f54(struct Unk02012f04_2 *a0) {
         u32 v3 = v1 + 1;
         v2 = a0->mUnk_00->mUnk_08[v1];
         a0->mUnk_04 = v3;
-        struct Unk02012f04B_2 *v4;
+        CActorManage *v4;
         for (v4 = a0->mUnk_00; v3 < v4->mUnk_04; v4 = a0->mUnk_00) {
             if (v4->mUnk_08[v3] != 0) {
                 break;

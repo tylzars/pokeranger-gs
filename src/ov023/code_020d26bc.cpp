@@ -21,7 +21,6 @@
 #include "main/code_02011414.h"
 #include "main/code_02012fe8.h"
 #include "code_0206ac44.h"
-#include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 #include "main/code_02022580.h"
 #include "main/code_020218b4.h"
@@ -107,8 +106,8 @@ void CWaterInfoState::func_v0(struct Unkov023_020d2654 *a1) {
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x40, 1, v2, 1);
         v2 = func_0200918c(v1, (struct Unk02026704Y *) 0x100010f, 2);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x50, 1, v2, 1);
-        func_ov023_020d2f58((struct Unkov023_020d2f58 *) this, 1, 0x60, 5);
-        func_ov023_020d2f58((struct Unkov023_020d2f58 *) this, 1, 0x50, 6);
+        func_ov023_020d2f58(this, 1, 0x60, 5);
+        func_ov023_020d2f58(this, 1, 0x50, 6);
         (&mUnk_08)->func_v5(2, 0);
         (&mUnk_08)->func_v9(0x50000, 0x80000);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
@@ -118,8 +117,8 @@ void CWaterInfoState::func_v0(struct Unkov023_020d2654 *a1) {
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0, 1, v2, 1);
         v2 = func_0200918c(v1, (struct Unk02026704Y *) 0x100010f, 6);
         ((CBGText *) &mUnk_1dc)->func_v3(0, 0x80, 0x10, 1, v2, 1);
-        func_ov023_020d2f58((struct Unkov023_020d2f58 *) this, 1, 0x20, 3);
-        func_ov023_020d2f58((struct Unkov023_020d2f58 *) this, 1, 0x10, 4);
+        func_ov023_020d2f58(this, 1, 0x20, 3);
+        func_ov023_020d2f58(this, 1, 0x10, 4);
         (&mUnk_08)->func_v5(1, 0);
         (&mUnk_08)->func_v9(0x60000, 0x70000);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x500;
@@ -320,22 +319,6 @@ struct Unk020aa750 {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov023_020d2cd8Z {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 pad_0c[4];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov023_020d2cd8Y {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ struct Unkov023_020d2cd8Z *mUnk_08;
-    /* 00c */ s32 pad_0c[154];
-    /* 274 */ s32 mUnk_274;
-    /* 278 */ s32 mUnk_278;
-};
-
 struct Unkov023_020d2cd8X {
     /* 0000 */ s32 pad_00[1556];
     /* 1850 */ s32 mUnk_1850;
@@ -350,61 +333,60 @@ struct Unkov023_020d2cd8W {
 };
 
 void CWaterInfoState::func_v1(struct Unkov023_020d2654 *a1, s32 a2) {
-    struct Unkov023_020d2cd8Y *a0 = (struct Unkov023_020d2cd8Y *) this;
     struct Unkov023_020d2cd8X *p1 = (struct Unkov023_020d2cd8X *) a1;
     struct Unkov023_020d2cd8W *v1;
     s32 v2;
     s32 v3;
-    struct Unkov023_020d2cd8Z **v4;
+    CActor *v4;
     s32 v5;
-    struct Unkov023_020d2cd8Z **v6;
+    CActor *v6;
 
     v1 = (struct Unkov023_020d2cd8W *) data_020aa19c.func_02001d9c();
     data_020aa0f4.func_0200148c();
-    v2 = a0->mUnk_04;
+    v2 = mUnk_04;
     switch (v2) {
         case 1:
             if (data_020b61b0.func_02022664(0) == 0) {
-                a0->mUnk_274 = 0;
-                a0->mUnk_04 = 2;
+                mUnk_274 = 0;
+                mUnk_04 = 2;
             }
             break;
         case 2:
-            v3 = a0->mUnk_274 + 1;
-            a0->mUnk_274 = v3;
+            v3 = mUnk_274 + 1;
+            mUnk_274 = v3;
             if (v3 > 0x78) {
-                v4 = &a0->mUnk_08;
-                ((UnkVirtuals *) v4)->func_v7();
-                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mUnk_278 << 8);
-                a0->mUnk_04 = 3;
+                v4 = &mUnk_08;
+                v4->func_v7();
+                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (mUnk_278 << 8);
+                mUnk_04 = 3;
             }
             break;
         case 3:
             if (v1->mUnk_0c != 0) {
                 data_020b617c.func_0202208c(4);
                 if (p1->mUnk_185c != 0) {
-                    a0->mUnk_04 = 5;
+                    mUnk_04 = 5;
                 } else {
-                    a0->mUnk_274 = 0;
+                    mUnk_274 = 0;
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x800;
-                    a0->mUnk_04 = 4;
+                    mUnk_04 = 4;
                 }
             }
             break;
         case 4:
-            if (a0->mUnk_274 < 0x12c) {
-                a0->mUnk_274++;
+            if (mUnk_274 < 0x12c) {
+                mUnk_274++;
                 if (v1->mUnk_0c == 0) {
                     break;
                 }
                 data_020b617c.func_0202208c(4);
             }
-            a0->mUnk_04 = 5;
+            mUnk_04 = 5;
             break;
         case 5:
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
-            a0->mUnk_04 = 6;
+            mUnk_04 = 6;
             break;
         case 6:
             if (data_020b61b0.func_02022664(0) == 0) {
@@ -418,35 +400,23 @@ void CWaterInfoState::func_v1(struct Unkov023_020d2654 *a1, s32 a2) {
             }
             break;
     }
-    v6 = &a0->mUnk_08;
-    ((UnkVirtuals *) v6)->func_v2(1);
+    v6 = &mUnk_08;
+    v6->func_v2(1);
 }
 
 void CWaterInfoState::func_v4(struct Unkov023_020d2654 *a1) {
-    func_0200650c((struct Unk020064c4_2 *) ((struct Unk0200650cZ *) (((s32) this) + 0x1dc)));
-    func_0200650c((struct Unk020064c4_2 *) ((struct Unk0200650cZ *) (((s32) this) + 0x228)));
+    func_0200650c((struct Unk020064c4_2 *) &mUnk_1dc[0]);
+    func_0200650c((struct Unk020064c4_2 *) &mUnk_1dc[1]);
 }
 
-struct Unkov023_020d2f04 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unkov023_020d2f04C *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unkov023_020d2f04C {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
 void CWaterInfoState::func_v3() {
-    struct Unkov023_020d2f04 *a0 = (struct Unkov023_020d2f04 *) this;
-    struct Unkov023_020d2f04C **v1;
+    CActor *v1;
 
-    if ((u32) (a0->mUnk_0c << 0x1f) >> 0x1f == 0) {
+    if (mUnk_08.mUnk_04_0 == 0) {
         return;
     }
-    v1 = &a0->mUnk_08;
-    ((UnkVirtuals *) v1)->func_v3();
+    v1 = &mUnk_08;
+    v1->func_v3();
 }
 
 struct Unk0206abb0 {
@@ -460,30 +430,15 @@ s32 func_ov023_020d2f28(s32 a0, struct Unk0206abb0 *a1, s32 a2) {
     return 0x60 - ((v1 = func_0206ac44((NNSG2dFont *) a1, 0, (const u8 *) a2, 0)) % 2 + v1 / 2);
 }
 
-struct Unkov023_020d2f58B {
-    /* 00 */ struct Unkov023_020d2f58C *mUnk_00;
-    /* 04 */ u8 pad_04[0x48];
-};
-
-struct Unkov023_020d2f58 {
-    /* 000 */ u8 pad_00[0x1dc];
-    /* 1dc */ struct Unkov023_020d2f58B mUnk_1dc[1];
-};
-
-struct Unkov023_020d2f58C {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-void func_ov023_020d2f58(struct Unkov023_020d2f58 *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov023_020d2f58(CWaterInfoState *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk02008fb8B *v1;
     s32 v2;
-    struct Unkov023_020d2f58B *v3;
+    CBGText *v3;
 
     v1 = (struct Unk02008fb8B *) func_02008fb8(&data_020aa750, 0x1000114);
     v2 = (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x100010f, a3);
     v3 = &a0->mUnk_1dc[a1];
-    ((UnkVirtuals *) v3)->func_v3(0, a2, func_ov023_020d2f28((s32) a0, (struct Unk0206abb0 *) v1, v2), 1, v2, 0);
+    v3->func_v3(0, a2, func_ov023_020d2f28((s32) a0, (struct Unk0206abb0 *) v1, v2), 1, (const void *) v2, 0);
 }
 
 CWaterInfoState::~CWaterInfoState() {}
@@ -1127,28 +1082,13 @@ struct Unk020b617c_13 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unkov023_020d3040 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov023_020d3040C *mUnk_08;
-};
-
 struct Unkov023_020d3040C {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-class Unkov023_020d3040T {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-};
-
 void CWaterGameOverState::func_v0(struct Unkov023_020d2654 *param_1) {
-    struct Unkov023_020d3040 *a0 = (struct Unkov023_020d3040 *) this;
     struct Unkov023_020d9470 *a1 = (struct Unkov023_020d9470 *) param_1;
     struct Unk02008fb8B *v1;
     s32 v2;
@@ -1162,31 +1102,24 @@ void CWaterGameOverState::func_v0(struct Unkov023_020d2654 *param_1) {
     func_02008e30((struct Unk02008e30 *) ((struct Unk020aa714_4 *) ((struct Unk020aa714_4 *) &data_020aa714)), 0, 0,
                   0xf, 0x1000116);
     *(vu16 *) 0x5000000 = 0;
-    ((CBGText *) &a0->mUnk_08)->func_02006544(2, 4, 6);
-    ((Unkov023_020d3040T *) &a0->mUnk_08)->func_v2(1);
-    ((CBGText *) &a0->mUnk_08)->func_02006818(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
+    mUnk_08.func_02006544(2, 4, 6);
+    (&mUnk_08)->func_v2(1);
+    mUnk_08.func_02006818(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
     v1 = (struct Unk02008fb8B *) func_02008fb8(&data_020aa750, 0x1000114);
     v2 = (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x100010f, 0xe);
     v3 = func_0206ac44((NNSG2dFont *) v1, 1, (const u8 *) v2, 0);
-    ((Unkov023_020d3040T *) &a0->mUnk_08)->func_v3(0, 0x20, 0x60 - (v3 / 2 + v3 % 2), 1, v2, 0);
+    (&mUnk_08)->func_v3(0, 0x20, 0x60 - (v3 / 2 + v3 % 2), 1, (const void *) v2, 0);
     v4 = (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x100010f, 0xf);
     v5 = func_0206ac44((NNSG2dFont *) v1, 1, (const u8 *) v4, 0);
-    ((Unkov023_020d3040T *) &a0->mUnk_08)->func_v3(0, 0x10, 0x60 - (v5 / 2 + v5 % 2), 1, v4, 0);
+    (&mUnk_08)->func_v3(0, 0x10, 0x60 - (v5 / 2 + v5 % 2), 1, (const void *) v4, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x400;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
     data_020b617c.func_020219e4(0x35);
     data_020b617c.func_02021b1c(0x34, 0);
     data_020b61b0.func_020224f0(0, 0x1e, 0);
     data_020b61b0.func_020224f0(1, 0x1e, 0);
-    a0->mUnk_04 = 1;
+    mUnk_04 = 1;
 }
-
-struct Unkov023_020d3288 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4c];
-    /* 54 */ s32 mUnk_54;
-};
 
 struct Unkov023_020d3288B_2 {
     /* 0000 */ u8 pad_00[0x1858];
@@ -1194,29 +1127,28 @@ struct Unkov023_020d3288B_2 {
 };
 
 void CWaterGameOverState::func_v1(struct Unkov023_020d2654 *param_1, s32 a2) {
-    struct Unkov023_020d3288 *a0 = (struct Unkov023_020d3288 *) this;
     struct Unkov023_020d3288B_2 *a1 = (struct Unkov023_020d3288B_2 *) param_1;
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     switch (v1) {
         case 1:
             if (data_020b61b0.func_02022664(0) != 0) {
                 return;
             }
-            a0->mUnk_54 = 0;
-            a0->mUnk_04 = 2;
+            mUnk_54 = 0;
+            mUnk_04 = 2;
             break;
         case 2:
-            v2 = a0->mUnk_54 + 1;
-            a0->mUnk_54 = v2;
+            v2 = mUnk_54 + 1;
+            mUnk_54 = v2;
             if (v2 < 0xb4) {
                 return;
             }
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
-            a0->mUnk_04 = 3;
+            mUnk_04 = 3;
             break;
         case 3:
             if (data_020b61b0.func_02022664(0) != 0) {
@@ -1230,7 +1162,7 @@ void CWaterGameOverState::func_v1(struct Unkov023_020d2654 *param_1, s32 a2) {
 }
 
 void CWaterGameOverState::func_v4(struct Unkov023_020d2654 *a1) {
-    func_0200650c((struct Unk020064c4_2 *) ((struct Unk0200650cZ *) (((s32) this) + 8)));
+    func_0200650c((struct Unk020064c4_2 *) &mUnk_08);
 }
 
 void CWaterGameOverState::func_v3() {}

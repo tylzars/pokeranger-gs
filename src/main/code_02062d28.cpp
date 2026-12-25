@@ -1512,8 +1512,8 @@ void func_02064558(struct Unk02063a0cB *a0) {
     a0->mUnk_260 = a0->mUnk_260 & -0x80000001;
 }
 
-void *func_020645c8(s32 a0) {
-    return func_020639a4(&data_020c15a8, a0);
+CTutorialObject *func_020645c8(s32 a0) {
+    return (CTutorialObject *) func_020639a4(&data_020c15a8, a0);
 }
 
 s32 func_020645e0(void) {

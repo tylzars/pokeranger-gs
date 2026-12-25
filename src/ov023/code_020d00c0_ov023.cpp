@@ -40,10 +40,11 @@
 #include "g3_inlines.h"
 #include "gx_inlines.h"
 
-struct Unk02022414;
+class UnkStruct_020b61b0;
+
 struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
-void func_020225a0(struct Unk02022414 *a0, s32 a1);
+void func_020225a0(UnkStruct_020b61b0 *a0, s32 a1);
 void func_02022d24(struct Unk02022d24Z_2 *a0, struct Unk02022d24Y_2 *a1);
 
 Unk020c20cc data_ov023_020d8c80[97] = {
@@ -183,8 +184,8 @@ void CWaterScene::func_v9() {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
-    func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
-    func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
+    func_020225a0(&data_020b61b0, 0);
+    func_020225a0(&data_020b61b0, 1);
 }
 
 extern u8 data_ov023_020d8b8c[];
@@ -448,7 +449,7 @@ void CWaterContext::func_ov023_020d09d8() {
             mUnk_1870 = 0;
         }
     }
-    data_020b6468.func_02023108();
+    ((UnkStruct_020287f4 *) &data_020b6468)->func_02023108();
     v7 = 0;
     (*(s32 *) &data_ov023_020d9460) = v7;
     if (mUnk_1b00 > 0) {

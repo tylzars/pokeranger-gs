@@ -274,7 +274,7 @@ void CMultiPlayQuestFailureScene::func_v23() {
             mUnk_24f0[v1] = NULL;
         }
     }
-    func_02017d5c((struct Unk02017d5cU_2 *) mUnk_23c4);
+    func_02017d5c((UnkStruct_02016094 *) mUnk_23c4);
     if (mUnk_23c4 != NULL) {
         delete mUnk_23c4;
         mUnk_23c4 = NULL;

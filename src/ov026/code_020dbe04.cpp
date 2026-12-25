@@ -61,20 +61,20 @@ void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
     if (a2 < mUnk_241c) {
         v1 = mUnk_2414[a2];
         v2 = func_02062760(v1);
-        func_ov026_020dbc54((s32) this, v2, a1);
+        func_ov026_020dbc54(this, v2, a1);
         v3 = data_020bd32c.func_0205e1b0(v1) > 2;
         if (v3 != 0) {
-            func_ov026_020dbcc0((s32) this, v2, a1);
+            func_ov026_020dbcc0(this, v2, a1);
         }
         func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0xa,
                       func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f4, v1), 3, (a1 << 4) + 1, 1, 0, 0);
         return;
     }
-    func_ov026_020dbc54((s32) this, 8, a1);
+    func_ov026_020dbc54(this, 8, a1);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v33() {
-    func_ov026_020db858((struct Unkov026_020db858Y *) this, mUnk_2414[mUnk_23c8]);
+    func_ov026_020db858(this, mUnk_2414[mUnk_23c8]);
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v36() {
@@ -172,7 +172,7 @@ void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, struct Unkov026_020dc368
 }
 
 void func_ov026_020dc3b0(struct Unkov026_020dc3b0Z *a0, s32 a1) {
-    if (func_02062524((struct Unk02062524Z *) a0) != 0) {
+    if (func_02062524((CMultiPlayMenuScene *) a0) != 0) {
         return;
     }
     if (func_ov026_020d023c((s32) a0) != 0) {
@@ -222,19 +222,19 @@ void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
     func_020168ac((struct Unk02016750 *) (a0 + 0x10), 0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
     if (a2 < func_ov026_020d22b8((struct Unkov026_020d20e0Z *) (a0 + 0x2420))) {
         v1 = (struct Unkov026_020d22f0 *) func_ov026_020d22f0((struct Unkov026_020d20e0Z *) (a0 + 0x2420), a2);
-        func_ov026_020dbc54(a0, func_02062760(v1->mUnk_01), a1);
+        func_ov026_020dbc54(this, func_02062760(v1->mUnk_01), a1);
         OS_SPrintf((char *) sp14, (const char *) data_ov026_020e69b4, v1->mUnk_02);
         func_02016750((struct Unk02016750 *) (a0 + 0x10), 0, 0xa, (void *) sp14, 3, (a1 << 4) + 1, 1, 0, 0);
         return;
     }
-    func_ov026_020dbc54(a0, 8, a1);
+    func_ov026_020dbc54(this, 8, a1);
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v33() {
     if (func_ov026_020d22b8(mUnk_2420) <= 0) {
         return;
     }
-    func_ov026_020db858((struct Unkov026_020db858Y *) this, func_ov026_020d22f0(mUnk_2420, mUnk_23c8)->mUnk_01);
+    func_ov026_020db858(this, func_ov026_020d22f0(mUnk_2420, mUnk_23c8)->mUnk_01);
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v36() {

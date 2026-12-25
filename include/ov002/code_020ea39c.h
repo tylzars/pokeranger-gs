@@ -12,7 +12,7 @@ struct UnkStruct_020ea39c {
     void func_ov002_020ea380(CFieldActor *a);
     void func_ov002_020ea39c(CActor *a);
 
-    struct Unkov002_020ea6c4 *func_ov002_020ea6c4();
+    class CFieldCompanionState *func_ov002_020ea6c4();
     void func_ov002_020ea54c(CActor *a);
 
     /* 000 */ CActor *mUnk_00[10];

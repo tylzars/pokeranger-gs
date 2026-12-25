@@ -704,7 +704,7 @@ void CReleaseScene::func_ov002_0211734c() {
             return;
         }
         v4 = (s32 *) func_0205f25c(&data_020bd37c, v3);
-        func_ov002_02117438((struct Unkov002_02117438W *) this, v2, *v4 + 0x6b7, (struct Unkov002_02117438V *) v4);
+        func_ov002_02117438(this, v2, *v4 + 0x6b7, (struct Unkov002_02117438V *) v4);
         v2++;
     } while (v2 < mUnk_18);
 }

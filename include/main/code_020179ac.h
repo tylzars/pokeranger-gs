@@ -9,7 +9,6 @@
 #include "main/code_0201ab68.h"
 
 struct Unk02018320_2;
-struct Unk02017d5cU_2;
 struct Unk01ff8050B;
 struct Unk0200ac1c;
 struct Unk02013730;
@@ -502,7 +501,7 @@ public:
     void func_020626e8(s32 a1);
 
     /* 0010 */ UnkStruct_02016094 mUnk_10;
-    /* 2398 */ struct Unk020bd31c *mUnk_2398;
+    /* 2398 */ class UnkStruct_020aa770 *mUnk_2398;
     /* 239c */ UnkStruct_020b617c *mUnk_239c;
     /* 23a0 */ s32 mUnk_23a0;
     /* 23a4 */ s32 mUnk_23a4;
@@ -533,7 +532,7 @@ struct CMultiPlayPartnerInfo {
     virtual ~CMultiPlayPartnerInfo();
     void func_ov026_020d70c8(s32 a1, s32 a2);
     void func_ov026_020d7cb0(s32 a1, s32 a2, s32 a3);
-    void func_ov026_020d67a0(void *a1, s32 a2);
+    void func_ov026_020d67a0(class UnkStruct_02016094 *a1, s32 a2);
     void func_ov026_020d6ab8();
     void func_ov026_020d6cb0();
     s32 func_ov026_020d7c08();
@@ -548,9 +547,16 @@ struct CMultiPlayPartnerInfo {
     /* 18 */ struct Unk02018cb0Z *mUnk_18;
     /* 1c */ struct Unk02018cb0Z *mUnk_1c;
     /* 20 */ struct Unk02018cb0Z *mUnk_20;
-    /* 24 */ struct Unkov026_020d036c *mUnk_24[3];
-    /* 30 */ struct Unkov026_020d0840 *mUnk_30;
-    /* 34 */ struct Unkov026_020d0840 *mUnk_34;
+    /* 24 */ class CSingleDigitCounter *mUnk_24[3];
+    /* 30 */ class CTripleDigitCounter *mUnk_30;
+    /* 34 */ class CTripleDigitCounter *mUnk_34;
+};
+
+struct Unkov026_020d4430Z {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
 };
 
 class CMultiPlayPartnerSelectScene : public CMultiPlayScrollMenuScene {
@@ -598,21 +604,7 @@ public:
     /* 23f8 */ s32 mUnk_23f8;
     /* 23fc */ s32 mUnk_23fc;
     /* 2400 */ s32 mUnk_2400;
-    /* 2404 */ s32 mUnk_2404;
-    /* 2408 */ s32 mUnk_2408;
-    /* 240c */ s32 mUnk_240c;
-    /* 2410 */ s32 mUnk_2410;
-    /* 2414 */ s32 mUnk_2414;
-    /* 2418 */ s32 mUnk_2418;
-    /* 241c */ s32 mUnk_241c;
-    /* 2420 */ s32 mUnk_2420;
-    /* 2424 */ u8 pad_2424[0x50];
-    /* 2474 */ struct Unk01ff8050B **mUnk_2474;
-    /* 2478 */ u8 pad_2478[0x8];
-    /* 2480 */ s32 mUnk_2480;
-    /* 2484 */ u8 pad_2484[0x80];
-    /* 2504 */ s32 mUnk_2504;
-    /* 2508 */ u8 pad_2508[0xdc];
+    /* 2404 */ struct Unkov026_020d4430Z mUnk_2404[30];
     /* 25e4 */ s32 mUnk_25e4;
     /* 25e8 */ s32 mUnk_25e8;
     /* 25ec */ s32 mUnk_25ec;
@@ -694,7 +686,7 @@ s32 func_02017cc0(struct Unk02017cc0 *a0);
 void func_02017d00(struct Unk02017c30Z *a0, s32 a1, s32 a2);
 s32 func_02017d1c(struct Unk02017d1c *a0);
 s32 func_02017d3c(struct Unk02017d3c *a0);
-void func_02017d5c(struct Unk02017d5cU_2 *a0);
+void func_02017d5c(UnkStruct_02016094 *a0);
 void func_02017f4c(struct Unk02017f7cY *a0, s32 a1);
 void func_02017f7c(struct Unk02017f7cY *a0, s32 a1);
 void func_02017fe0(struct Unk02017fe0Y *a0);

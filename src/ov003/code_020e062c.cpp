@@ -218,7 +218,7 @@ s32 func_ov003_020e0990(struct Unkov003_020e0990_2 *a0) {
         v2 = v1->mUnk_ed0;
         if (v2) {
             v3 = v2->mUnk_4f8->mUnk_06;
-            func_02012f04((struct Unk02012f04_2 *) &v6, (struct Unk02012f04B_2 *) data_ov003_0211e22c);
+            func_02012f04((struct Unk02012f04_2 *) &v6, (CActorManage *) data_ov003_0211e22c);
             v4 = (struct Unkov003_020e0990Y *) (void *) func_02012f54((struct Unk02012f04_2 *) &v6);
             if (v4) {
                 do {

@@ -15,7 +15,6 @@ struct Unk02009370;
 struct Unk0201620cY;
 struct Unk0201633cX;
 struct Unk0201633cY;
-struct Unk0201633cZ;
 struct Unk020163b0;
 struct Unk020163b0B;
 struct Unk0201643cX;
@@ -72,7 +71,7 @@ struct Unk020064acA {
 };
 
 struct Unk0201633cY {
-    /* 000 */ struct Unk0201633cZ **mUnk_00;
+    /* 000 */ class COBJText *mUnk_00;
     /* 004 */ s32 pad_04[242];
     /* 3cc */ s32 mUnk_3cc;
     /* 3d0 */ s32 pad_3d0[809];
@@ -83,11 +82,6 @@ struct Unk0201633cX {
     /* 270 */ s32 mUnk_270;
     /* 274 */ s32 pad_274[2];
     /* 27c */ struct Unk0201633cY mUnk_27c[1];
-};
-
-struct Unk0201633cZ {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 (*mUnk_08)(...);
 };
 
 struct Unk020163b0B {

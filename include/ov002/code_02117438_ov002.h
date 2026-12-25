@@ -3,17 +3,16 @@
 #include "types.h"
 
 struct Unkov002_02117438V;
-struct Unkov002_02117438W;
 struct Unk02010668;
 class CReleaseScene;
 struct Unk020031ac;
 extern const struct Unk020031ac data_ov002_0211fbfc[];
 
-void func_ov002_02117438(struct Unkov002_02117438W *a0, s32 a1, s32 a2, struct Unkov002_02117438V *a3);
+void func_ov002_02117438(CReleaseScene *a0, s32 a1, s32 a2, struct Unkov002_02117438V *a3);
 struct Unk02010668 *func_ov002_02117598(CReleaseScene *a0, s32 a1, s32 a2);
 void func_ov002_02117c34(CReleaseScene *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-s32 func_ov002_02117e00(void *a0, s32 a1);
-s32 func_ov002_02117f20(void *a0, s32 a1);
+s32 func_ov002_02117e00(CReleaseScene *a0, s32 a1);
+s32 func_ov002_02117f20(CReleaseScene *a0, s32 a1);
 
 struct Unk02117e00_3 {
     /* 00 */ s32 mUnk_00[3];

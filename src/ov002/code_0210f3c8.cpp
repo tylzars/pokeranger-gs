@@ -45,7 +45,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     CFieldPlayer *q = func_v11(a1);
     BOOL t = a1 == v1->vfunc_74();
     ((struct Unkov002_0210f3c8Q *) func_v41(a1))->mUnk_148 = t;
-    func_ov002_020ea29c((struct Unkov002_020ea270 *) func_v13(a1), q, (struct Unkov002_020ea29c *) func_v41(a1));
+    func_ov002_020ea29c((UnkStruct_020ea1a0 *) func_v13(a1), q, (CFieldCompanionState *) func_v41(a1));
 
     CFieldActorManage *o = (CFieldActorManage *) func_v39(a1);
     s32 b = 3;

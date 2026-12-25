@@ -155,7 +155,7 @@ void func_ov004_022814c4(void) {
     data_ov004_022f19a4.mUnk_04->mUnk_10c = -1;
     data_ov004_022f19a4.mUnk_04->mUnk_10e = -1;
     OS_GetMacAddress(data_ov004_022f19a4.mUnk_04->mUnk_110);
-    if (func_ov004_02278e8c((s32(*)(...)) func_ov004_02281684, (s32(*)(...)) func_ov004_02281694) == 0) {
+    if (func_ov004_02278e8c(func_ov004_02281684, func_ov004_02281694) == 0) {
         return;
     }
     func_020793c0();
@@ -175,8 +175,8 @@ s32 func_ov004_02281624(void) {
     return 2;
 }
 
-void func_ov004_02281684(s32 a0) {
-    func_ov004_022975e8(a0, 0x20);
+void *func_ov004_02281684(u32 a0) {
+    return func_ov004_022975e8(a0, 0x20);
 }
 
 void func_ov004_02281694(void *a0) {

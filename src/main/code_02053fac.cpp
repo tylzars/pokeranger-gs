@@ -946,7 +946,7 @@ void func_02054640(struct Unk02054640V *a0) {
 
     a0->mUnk_188 = 0;
     func_02054620((struct Unk02054620 *) a0);
-    func_02052c50((struct Unk02052c50Y *) a0->mUnk_88);
+    func_02052c50((struct CPokemonSkillScriptManage *) a0->mUnk_88);
     if (a0->mUnk_180->mUnk_12 != -1) {
         return;
     }

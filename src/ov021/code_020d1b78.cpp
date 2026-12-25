@@ -169,14 +169,14 @@ void func_ov021_020d1f2c(s32 a0) {
             for (v2 = 0; v2 < 3; v2++) {
                 func_ov021_020d1d98((struct Unkov021_020d1d98 *) a0, v2, ((s32 *) &x)[v2], ((s32 *) &x)[v2 + 3]);
             }
-            *(s32 *) ((u8 *) a0 + 0x23a0) = 3;
+            self->n = 3;
             ((CNameEntryUsScene *) a0)->func_ov021_020d1eb4();
         } else {
             y = data_ov021_020d23c0;
             for (v4 = 0; v4 < 6; v4++) {
                 func_ov021_020d1d98((struct Unkov021_020d1d98 *) a0, v4, ((s32 *) &y)[v4], ((s32 *) &y)[v4 + 6]);
             }
-            *(s32 *) ((u8 *) a0 + 0x23a0) = 6;
+            self->n = 6;
             ((CNameEntryUsScene *) a0)->func_ov021_020d1eb4();
         }
     }

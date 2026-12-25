@@ -60,7 +60,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
 }
 
 void CMultiPlayDeokisisCheckScene::func_v12() {
-    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_10);
+    func_02017d5c(&mUnk_10);
     func_0201da34((s32) &data_020b4da4);
     func_02009094((struct Unk02009064 *) mUnk_2398);
     func_v23();

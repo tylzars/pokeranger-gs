@@ -167,18 +167,18 @@ void CSkyEnvEffectManage::func_v6(s32 a1) {
     s32 v2;
 
     func_ov003_0210f1c0();
-    ((CSkyEnvEffectManage *) this)->func_ov003_0210ee24();
-    ((CSkyEnvEffectManage *) this)->func_ov003_0210ee84();
+    func_ov003_0210ee24();
+    func_ov003_0210ee84();
     v1 = mUnk_1c - mUnk_18;
     mUnk_1c = v1;
     if (v1 < 0x200000) {
         do {
-            func_ov003_0210ef20((struct Unkov003_0210eda8 *) this);
+            func_ov003_0210ef20(this);
             v2 = mUnk_1c + (mUnk_14 << 0xc);
             mUnk_1c = v2;
         } while (v2 < 0x200000);
     }
-    ((CFieldActorManage *) this)->CActorManage::func_v6(a1);
+    CActorManage::func_v6(a1);
     mUnk_34 = 0;
     func_ov003_02102004((struct Unkov003_02102004Y *) &mUnk_4c, a1);
 }

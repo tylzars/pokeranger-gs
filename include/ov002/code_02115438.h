@@ -11,7 +11,6 @@ struct Unkov002_02115a64B;
 struct Unkov002_02115e64X;
 struct Unkov002_02115e64Y;
 struct Unkov002_02115e64Z;
-struct Unkov002_02115fa8Z;
 struct Unkov002_02115ffc;
 struct Unkov002_021160d8;
 
@@ -142,8 +141,8 @@ extern s32 data_020b98c8;
 
 s32 func_ov002_02115970(s32 a0);
 s32 func_ov002_02115b1c(void *a0, void *a1, void *a2);
-s32 func_ov002_02115d40(CCommuWaitingRoomState *a0, void *a1, UnkStruct_020422a4 *a2);
+s32 func_ov002_02115d40(CCommuWaitingRoomState *a0, CFieldContext *a1, UnkStruct_020422a4 *a2);
 s32 func_ov002_02115e64(CCommuWaitingRoomState *a0, CFieldContext *a1, UnkStruct_020422a4 *a2);
-s32 func_ov002_02115f34(CCommuWaitingRoomState *a0, void *a1, struct Unk01ff8050B **a2);
-s32 func_ov002_02115fa8(CCommuWaitingRoomState *a0, struct Unkov002_02115fa8Z **a1);
+s32 func_ov002_02115f34(CCommuWaitingRoomState *a0, void *a1, UnkStruct_020422a4 *a2);
+s32 func_ov002_02115fa8(CCommuWaitingRoomState *a0, CFieldContext *a1);
 s32 func_ov002_02115ffc(CCommuWaitingRoomState *a0, struct Unkov002_02115ffc *a1, UnkStruct_020422a4 *a2);

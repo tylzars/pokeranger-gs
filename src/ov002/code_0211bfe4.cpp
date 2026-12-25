@@ -711,8 +711,8 @@ s32 func_ov002_0211ca34(struct Unkov002_0211ca34 *a0) {
 }
 
 s32 func_ov002_0211caa0(struct Unkov002_02119644 *a0) {
-    func_02028d10((struct Unk020b6468_3 *) &data_020b6468, (struct Unk02026704Y *) a0->mUnk_00, a0->mUnk_04,
-                  a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10);
+    func_02028d10(&data_020b6468, (struct Unk02026704Y *) a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c,
+                  a0->mUnk_10);
     return 0;
 }
 

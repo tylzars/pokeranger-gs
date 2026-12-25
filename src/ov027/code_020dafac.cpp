@@ -12,6 +12,7 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d4a24.h"
 #include "ov027/code_020db13c.h"
+#include "main/code_0205c3a4.h"
 
 void CRangerNetScene::func_v12() {
     CMultiPlayMenuScene::func_v12();
@@ -47,7 +48,7 @@ s32 CRangerNetScene::func_ov027_020db0a8(s32 a1) {
 s32 CRangerNetScene::func_ov027_020db0c4(s32 a1) {
     s32 v1;
 
-    v1 = *(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x18c4);
+    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_18c4;
     if (v1 == 2) {
         return 1;
     }

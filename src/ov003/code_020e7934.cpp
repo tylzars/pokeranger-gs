@@ -315,7 +315,7 @@ static inline void func_ov003_020e82b0_inline2(s32 a0, s32 a1) {
     reg_G3_VTX_XY = (u16) a0 | (u16) a1 << 0x10;
 }
 
-static inline void func_ov003_020e82b0_inline3(struct Unkov003_020e82b0B *a0, s32 a1) {
+static inline void func_ov003_020e82b0_inline3(CCaptureDeltaPolygon *a0, s32 a1) {
     func_ov003_020e82b0_inline2(a0->mUnk_1c[a1].mUnk_00 << 4 >> 0x10, a0->mUnk_1c[a1].mUnk_04 << 4 >> 0x10);
 }
 
@@ -337,20 +337,18 @@ void CCaptureDeltaPolygon::func_ov003_020e82b0() {
             s32 v5 = mUnk_48[i].mUnk_00;
             G3_Scale(v5, v5, 0x1000);
             reg_G3_COLOR = 0x3ff;
-            G3_Begin(0);
-            func_ov003_020e82b0_inline(((struct Unkov003_020e82b0B *) this)->mUnk_1c[mUnk_40].mUnk_00 << 4 >> 0x10,
-                                       ((struct Unkov003_020e82b0B *) this)->mUnk_1c[mUnk_40].mUnk_04 << 4 >> 0x10, 1);
-            func_ov003_020e82b0_inline3((struct Unkov003_020e82b0B *) this, v1);
-            func_ov003_020e82b0_inline3((struct Unkov003_020e82b0B *) this, v2);
-            G3_End();
+            reg_G3_BEGIN_VTXS = 0;
+            func_ov003_020e82b0_inline(mUnk_1c[mUnk_40].mUnk_00 << 4 >> 0x10, mUnk_1c[mUnk_40].mUnk_04 << 4 >> 0x10, 1);
+            func_ov003_020e82b0_inline3(this, v1);
+            func_ov003_020e82b0_inline3(this, v2);
+            reg_G3_END_VTXS = 0;
             reg_G3_COLOR = 0x3ff;
-            G3_Begin(0);
-            func_ov003_020e82b0_inline(((struct Unkov003_020e82b0B *) this)->mUnk_1c[mUnk_40].mUnk_00 << 4 >> 0x10,
-                                       ((struct Unkov003_020e82b0B *) this)->mUnk_1c[mUnk_40].mUnk_04 << 4 >> 0x10, 1);
-            func_ov003_020e82b0_inline3((struct Unkov003_020e82b0B *) this, v2);
-            func_ov003_020e82b0_inline3((struct Unkov003_020e82b0B *) this, v3);
-            G3_End();
-            G3_PopMtx(1);
+            reg_G3_BEGIN_VTXS = 0;
+            func_ov003_020e82b0_inline(mUnk_1c[mUnk_40].mUnk_00 << 4 >> 0x10, mUnk_1c[mUnk_40].mUnk_04 << 4 >> 0x10, 1);
+            func_ov003_020e82b0_inline3(this, v2);
+            func_ov003_020e82b0_inline3(this, v3);
+            reg_G3_END_VTXS = 0;
+            reg_G3_MTX_POP = 1;
         }
     }
 }

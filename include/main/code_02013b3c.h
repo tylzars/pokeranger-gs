@@ -286,7 +286,7 @@ public:
     virtual void func_v8() = 0;
 
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
+    /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ s32 mUnk_14;
@@ -522,7 +522,7 @@ struct UnkStruct_02016148 {
     /* 0f18 */ s32 mUnk_f18[24];
     /* 0f78 */ s32 mUnk_f78[24];
     /* 0fd8 */ s32 mUnk_fd8;
-    /* 0fdc */ s32 mUnk_fdc;
+    /* 0fdc */ s32 *mUnk_fdc;
     /* 0fe0 */ s32 mUnk_fe0;
     /* 0fe4 */ struct UnkStruct_02016148B mUnk_fe4[4];
 };
@@ -586,8 +586,8 @@ public:
 
     /* 0000 */ u8 pad_00[0x274];
     /* 0274 */ s32 mUnk_274;
-    /* 0278 */ u8 pad_278[0x4];
+    /* 0278 */ s32 mUnk_278;
     /* 027c */ struct UnkStruct_02016148 mUnk_27c[2];
     /* 2364 */ s32 mUnk_2364;
-    /* 2368 */ u8 pad_2368[0x20];
+    /* 2368 */ u8 mUnk_2368[0x20];
 };

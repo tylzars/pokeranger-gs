@@ -6,7 +6,6 @@
 
 class IDrawableListener;
 struct Unkov023_020d7a78X;
-struct Unkov023_020d7408Y;
 struct Unkov023_020d7280_2;
 struct Unkov023_020d71b0;
 struct Unkov023_020d9488_2;
@@ -180,7 +179,7 @@ void func_ov023_020d71d8(struct Unkov023_020d7144Z *a0, s32 a1, s32 a2);
 void func_ov023_020d7254(struct Unkov023_020d7254 *a0);
 void func_ov023_020d7280(struct Unkov023_020d7280_2 *a0);
 void func_ov023_020d72f4(struct Unkov023_020d7254 *a0);
-s32 func_ov023_020d7408(struct Unkov023_020d7408Y *a0);
+s32 func_ov023_020d7408(CWaterPlayerControl *a0);
 void func_ov023_020d75f0(void);
 void func_ov023_020d765c(struct Unkov023_020d765c *a0, struct Unk0204f230 *a1, s32 a2);
 void func_ov023_020d7668(struct Unkov023_020d7668 *a0, s32 a1, s32 a2, s32 a3);

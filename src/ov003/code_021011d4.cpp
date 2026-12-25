@@ -76,8 +76,8 @@ void CSkyContext::func_v8(s32 a1) {
     if (mUnk_2250 == 0) {
         func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[0], (struct Unkov003_0211e4dc *) &mUnk_e08);
         ((CSkyEnemyObjectManage *) mUnk_e58)->func_ov003_0210f6e0((struct Unkov003_02122cd8 *) &data_ov003_02122cd8[0]);
-        func_ov003_02113f38((struct Unkov003_02113f38 *) &mUnk_e60);
-        func_ov003_02113f84((struct Unkov003_02113f94 *) &mUnk_e60, (struct Unkov003_0211e4dc *) &mUnk_e08);
+        func_ov003_02113f38(&mUnk_e60);
+        func_ov003_02113f84(&mUnk_e60, (struct Unkov003_0211e4dc *) &mUnk_e08);
         func_ov003_02114a88((struct Unkov003_02114a88 *) &mUnk_128c);
         func_ov003_02114ab0((struct Unkov003_02114a88 *) &mUnk_128c, 0x1f, (struct Unkov003_0211e4dc *) &mUnk_e08);
         data_020b6468.func_02023648(5);
@@ -91,7 +91,7 @@ void CSkyContext::func_v8(s32 a1) {
         if (data_020bd508.mUnk_0c == 1) {
             func_ov003_0210576c((u8 *) &mUnk_1fd0, data_ov003_0211c970);
         }
-        func_ov003_0210f150((struct Unkov003_0210eda8 *) mUnk_e54);
+        func_ov003_0210f150((CSkyEnvEffectManage *) mUnk_e54);
         mUnk_df4.func_v2();
         mUnk_df4.func_v3();
         func_ov003_02112be4(&mUnk_df4, 1);
@@ -111,7 +111,7 @@ void CSkyContext::func_v8(s32 a1) {
             func_ov003_021056ac(&mUnk_1fd0, data_020bd508.mUnk_00 + 0x534);
         }
         func_ov003_02105720((u8 *) &mUnk_1fd0);
-        func_ov003_0210f150((struct Unkov003_0210eda8 *) mUnk_e54);
+        func_ov003_0210f150((CSkyEnvEffectManage *) mUnk_e54);
         if (mUnk_2330 != 0) {
             func_ov003_02112be4(&mUnk_df4, 3);
         } else {

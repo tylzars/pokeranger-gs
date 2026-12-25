@@ -6,9 +6,9 @@
 #include "ov002/code_020ea39c.h"
 #include "ov002/code_020d8404_ov002.h"
 
+class CFieldCompanionState;
+
 struct Unkov002_020ea78c;
-struct Unkov002_020ea270;
-struct Unkov002_020ea29c;
 struct Unkov002_020e98a4_2;
 struct Unkov002_020e9fd8;
 struct Unk01ff8050B;
@@ -16,8 +16,6 @@ struct Unk020031ac;
 struct Unk02010668;
 struct Unkov002_020d4140X;
 struct Unkov002_020ea140;
-struct Unkov002_020ea354;
-struct Unkov002_020ea670;
 
 struct Unkov002_020d4140X {
     /* 0000 */ struct Unk01ff8050B *mUnk_00;
@@ -56,25 +54,11 @@ struct Unkov002_020ea140 {
     /* 144 */ s32 mUnk_144;
 };
 
-struct Unkov002_020ea670 {
-    /* 0 */ struct Unk01ff8050B *mUnk_00;
-    /* 4 */ u8 pad_04[0x130];
-};
-
-struct Unkov002_020ea354 {
-    /* 000 */ u8 pad_00[0x28];
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x4];
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ struct Unkov002_020ea670 mUnk_34[8];
-    /* 9d4 */ struct Unk01ff8050B **mUnk_9d4;
-};
-
 void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct Unkov002_020e98a4_2 *a1);
 void func_ov002_020ea140(struct Unkov002_020ea140 *a0);
-void func_ov002_020ea29c(struct Unkov002_020ea270 *a0, CFieldPlayer *a1, struct Unkov002_020ea29c *a2);
-void func_ov002_020ea354(struct Unkov002_020ea354 *a0);
+void func_ov002_020ea29c(struct UnkStruct_020ea1a0 *a0, CFieldPlayer *a1, CFieldCompanionState *a2);
+void func_ov002_020ea354(struct UnkStruct_020ea1a0 *a0);
 void func_ov002_020ea54c(s32 a0, s32 a1);
-void func_ov002_020ea670(struct Unkov002_020ea270 *a0);
-s32 func_ov002_020ea714(struct Unkov002_020ea354 *a0, struct Unkov002_020ea670 *a1);
+void func_ov002_020ea670(struct UnkStruct_020ea1a0 *a0);
+s32 func_ov002_020ea714(struct UnkStruct_020ea1a0 *a0, CFieldCompanionState *a1);
 s32 func_ov002_020ea78c(struct Unkov002_020ea78c *a0, struct Unk020031ac *a1);

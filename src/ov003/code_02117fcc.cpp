@@ -237,14 +237,9 @@ void func_ov003_021180d4(struct Unkov003_0211806c *a0, s32 a1, s32 a2) {
     func_ov003_0210cf10((struct Unkov003_0210cf10Y *) a0->mUnk_04, a0->mUnk_30);
 }
 
-struct Unkov003_02118410Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
 struct Unkov003_02118410Y {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unkov003_02118410Z **mUnk_04;
+    /* 04 */ CActor *mUnk_04;
     /* 08 */ s32 pad_08[1];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -265,7 +260,7 @@ struct Unkov003_02118410X {
 // non-matching: order
 s32 func_ov003_02118410(struct Unkov003_02118410Y *a0) {
     struct Unkov003_02118410X *v1;
-    struct Unkov003_02118410Z **v2;
+    CActor *v2;
     s32 x;
     s32 y;
     s32 dx;
@@ -274,7 +269,7 @@ s32 func_ov003_02118410(struct Unkov003_02118410Y *a0) {
     v1 = (struct Unkov003_02118410X *) data_020aa19c.func_02001d9c();
     if (v1->mUnk_0d != 0) {
         v2 = a0->mUnk_04;
-        Unk020031ac pos = *(Unk020031ac *) ((*v2)->mUnk_2c(v2));
+        Unk020031ac pos = *v2->func_v11();
         y = v1->mUnk_06 << 0xc;
         x = v1->mUnk_04 << 0xc;
         dx = x - pos.mUnk_00;
@@ -1284,14 +1279,8 @@ s32 func_ov003_02118a6c(CStaffrollScene *a0, CStaffrollContext *a1, s32 a2) {
 }
 
 void CStaffrollScene::func_v3() {
-    func_ov003_02118b80((struct Unkov003_02118b80 *) this);
+    func_ov003_02118b80(this);
 }
-
-struct Unkov003_02118b80 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unkov003_02118b80D **mUnk_10;
-    /* 14 */ struct Unkov003_02118b80E **mUnk_14;
-};
 
 struct Unk020ab4a0_17 {
     /* 00 */ u8 pad_00[0x4];
@@ -1302,30 +1291,18 @@ struct Unk020ab4a0_17 {
     /* 14 */ void *mUnk_14;
 };
 
-struct Unkov003_02118b80D {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-struct Unkov003_02118b80E {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
-void func_ov003_02118b80(struct Unkov003_02118b80 *a0) {
+void func_ov003_02118b80(CStaffrollScene *a0) {
     struct Unk020ab4a0_17 *v1;
-    struct Unkov003_02118b80E **v2;
-    struct Unkov003_02118b80D **v3;
+    CSkyState *v3;
 
     v1 = ((struct Unk020ab4a0_17 *) &data_020ab4a0);
     G3X_Reset();
     func_0200ce88((struct Unk0200ce64 *) v1);
-    func_0200cee4((struct Unk0200ce64 *) v1, (struct Unk0200d0a8 *) (a0->mUnk_14 + 1));
-    v2 = a0->mUnk_14;
-    (*v2)->mUnk_08(v2);
+    func_0200cee4((struct Unk0200ce64 *) v1, (struct Unk0200d0a8 *) &a0->mUnk_14->mUnk_04);
+    a0->mUnk_14->func_v2();
     v3 = a0->mUnk_10;
     if (v3) {
-        (*v3)->mUnk_0c(v3);
+        v3->func_v3();
     }
     func_0200cf88((struct Unk0200ce64 *) v1);
     func_0200cef8((struct Unk0200ce64 *) v1);
@@ -1333,18 +1310,12 @@ void func_ov003_02118b80(struct Unkov003_02118b80 *a0) {
 }
 
 void CStaffrollScene::func_v4() {
-    struct Unkov003_02118bf8Z **v1;
-
-    v1 = (struct Unkov003_02118bf8Z **) mUnk_14;
-    (*v1)->mUnk_0c(v1);
+    mUnk_14->func_v3();
 }
 
 void CStaffrollScene::func_v7(s32 a1) {
-    struct Unkov003_02118c10Z **v1;
-
-    v1 = (struct Unkov003_02118c10Z **) mUnk_14;
-    if (!v1) {
+    if (!mUnk_14) {
         return;
     }
-    (*v1)->mUnk_10(v1);
+    mUnk_14->func_v4();
 }

@@ -7,6 +7,7 @@
 #include "linked_texture_vram_alloc.h"
 
 class IDrawableListener;
+class UnkStruct_02029a00;
 struct Unk0202a34c_2;
 struct Unk02029ff4Y;
 struct Unk02029e9cX;
@@ -161,7 +162,7 @@ void func_0202a23c(struct Unk0202a34c *a0, s32 a1);
 void func_0202a290(struct Unk0202a34c *a0, s32 a1);
 void func_0202a2e0(struct Unk0202a34c *a0, s32 a1);
 struct Unk01ff8050B **func_0202a30c(struct Unk0202a30cZ *a0);
-s32 func_0202a34c(struct Unk0202a34c_2 *a0, s32 a1, s32 a2);
+s32 func_0202a34c(UnkStruct_02029a00 *a0, s32 a1, s32 a2);
 
 struct Unk0202b27cY;
 struct Unk0202b27cZ;

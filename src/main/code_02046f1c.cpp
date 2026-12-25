@@ -189,8 +189,8 @@ s32 func_02047264(s32 a0, s32 a1) {
         return 0;
     }
     v2 = v1->vfunc_44();
-    func_ov026_020e3774((struct Unkov026_020e3774 *) a1, v2, v1->vfunc_74());
-    func_ov026_020e5b24(a1);
+    func_ov026_020e3774((CMultiPlayTradeScene *) a1, v2, v1->vfunc_74());
+    func_ov026_020e5b24((CMultiPlayTradeScene *) a1);
     return 1;
 }
 

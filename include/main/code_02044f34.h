@@ -20,6 +20,7 @@ public:
     virtual void func_v9();
     virtual void func_v10();
     virtual void func_v12();
+    virtual void func_02047974() = 0;
 
     /* 010 */ s32 mUnk_10;
     /* 014 */ UnkStruct_0200ab40 mUnk_14[2];
@@ -31,8 +32,13 @@ public:
     /* 340 */ s32 mUnk_340;
     /* 344 */ CCommuMenu mUnk_344;
     /* 88c */ s32 mUnk_88c;
-    /* 890 */ u8 pad_890[0x8];
+    /* 890 */ s32 mUnk_890;
+    /* 894 */ s32 mUnk_894;
     /* 898 */ s32 mUnk_898;
+    /* 89c */ s32 mUnk_89c;
+    /* 8a0 */ s32 mUnk_8a0;
+    /* 8a4 */ s32 mUnk_8a4;
+    /* 8a8 */ u8 pad_8a8[0x4];
 };
 
 s32 func_020456b4(struct Unk02045bb4 *a0);

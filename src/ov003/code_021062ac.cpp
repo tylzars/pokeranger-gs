@@ -150,7 +150,7 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
         v4->mUnk_4000 = 0;
     }
     v5 = (s32) func_ov003_020d0b9c();
-    func_02012f04((struct Unk02012f04_2 *) sp14, (struct Unk02012f04B_2 *) v5);
+    func_02012f04((struct Unk02012f04_2 *) sp14, (CActorManage *) v5);
     v6 = 0;
     v7 = (struct Unkov003_02106360S *) func_02012f54((struct Unk02012f04_2 *) sp14);
     while (v7) {

@@ -3,6 +3,8 @@
 #include "types.h"
 #include "ov003/code_020ff7fc.h"
 
+class CSkyActor;
+
 struct Unk01ff8050B;
 struct Unk0207178c;
 class CSkyEnemyObject;
@@ -100,10 +102,10 @@ struct Unkov003_0210a90cZ {
     /* 224 */ void *mUnk_224;
 };
 
-s32 func_ov003_0210a634(struct Unkov003_0210a634 *a0, struct Unk0207178c *a1);
+s32 func_ov003_0210a634(CSkyActor *a0, struct Unk0207178c *a1);
 s32 func_ov003_0210a658(CSkyEnemyObject *a0, struct Unkov003_0210a658Y *a1);
-s32 func_ov003_0210a67c(struct Unkov003_0210a67cZ *a0, struct Unkov003_0210a67cY *a1);
+s32 func_ov003_0210a67c(CSkyActor *a0, struct Unkov003_0210a67cY *a1);
 void func_ov003_0210a90c(struct Unkov003_0210a90cZ *a0, struct Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4);
-void func_ov003_0210a6ac(struct Unkov003_0210a16c_2 *a0, s32 a1, s32 a2);
-void func_ov003_0210a704(struct Unkov003_0210a704 *a0);
+void func_ov003_0210a6ac(CSkyActor *a0, s32 a1, s32 a2);
+void func_ov003_0210a704(CSkyActor *a0);
 void func_ov003_0210a74c(struct Unkov003_0210a74cY *a0, struct Unkov003_0210a74cX *a1, struct Unkov003_0210a74cW *a2);

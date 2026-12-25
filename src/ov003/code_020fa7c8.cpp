@@ -125,7 +125,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, struct
             break;
     }
     if (func_ov003_020d1634() != 0) {
-        func_02012f04((struct Unk02012f04_2 *) &v3, (struct Unk02012f04B_2 *) v1);
+        func_02012f04((struct Unk02012f04_2 *) &v3, (CActorManage *) v1);
         if ((void *) func_02012f54((struct Unk02012f04_2 *) &v3) == 0) {
             if ((a1->mUnk_2d & 1) == 0) {
                 func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) a1, 2);
@@ -1286,7 +1286,7 @@ void CCaptureResultState::func_v0(CCaptureContext *p1) {
         func_0205f40c(((u8 *) &data_020bd444));
         func_0205f41c(((u8 *) &data_020bd444), 0x9b5);
     }
-    v4 = (COBJText *) new COBJText;
+    v4 = new COBJText;
     a0->mUnk_110 = v4;
     v4->func_v2(1);
     a0->mUnk_04 = 0;
@@ -1294,14 +1294,9 @@ void CCaptureResultState::func_v0(CCaptureContext *p1) {
 }
 
 void CCaptureResultState::func_v4(struct Unkov003_020f953cY *a1) {
-    struct Unk01ff8050B **v1;
-
     func_02006d98((struct Unk02006d08_4 *) mUnk_110);
-    v1 = mUnk_110;
-    if (v1) {
-        if (v1) {
-            (*v1)->mUnk_04(v1);
-        }
+    if (mUnk_110) {
+        delete mUnk_110;
         mUnk_110 = 0;
     }
     func_0200abfc((s32) &mUnk_10);

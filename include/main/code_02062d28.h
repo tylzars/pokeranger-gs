@@ -525,7 +525,7 @@ void func_0206435c(CTutorialObject *a0, struct Unkov003_0211e4dc_81 *a1, s32 a2,
 void func_020643f0(struct Unk020643f0 *a0, s32 a1);
 void func_02064434(struct Unk02064434Z *a0, s32 a1, s32 a2);
 void func_02064558(struct Unk02063a0cB *a0);
-void *func_020645c8(s32 a0);
+CTutorialObject *func_020645c8(s32 a0);
 s32 func_020645e0(void);
 s32 func_020645f8(void);
 s32 func_02064610(void);

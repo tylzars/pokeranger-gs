@@ -81,7 +81,7 @@ void ReleaseValueRecordsRequest(s32 a0);
 void func_ov004_022814c4(void);
 s32 func_ov004_02281624(void);
 
-void func_ov004_02281684(s32 a0);
+void *func_ov004_02281684(u32 a0);
 void func_ov004_02281694(void *a0);
 s32 func_ov004_022816a0(void *a0, s32 a1, s32 a2);
 s32 func_ov004_02281748(s32 a0, u32 a1);

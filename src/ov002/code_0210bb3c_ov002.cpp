@@ -969,7 +969,7 @@ void func_ov002_0210c334(CCommuPokemonManage *a0, s32 a1, s32 a2) {
     u8 sp0[8];
 
     v1 = data_020b874c.mUnk_01;
-    func_02012f04((struct Unk02012f04_2 *) sp0, (struct Unk02012f04B_2 *) &data_ov002_0212c590);
+    func_02012f04((struct Unk02012f04_2 *) sp0, (CActorManage *) &data_ov002_0212c590);
     v2 = 0;
     if (v2 >= a0->mUnk_0c) {
         return;
@@ -1015,7 +1015,7 @@ void func_ov002_0210c444(CCommuPokemonManage *a0, s32 a1, s32 a2) {
     s32 v4;
     u8 sp0[8];
 
-    func_02012f04((struct Unk02012f04_2 *) sp0, (struct Unk02012f04B_2 *) &data_ov002_0212c590);
+    func_02012f04((struct Unk02012f04_2 *) sp0, (CActorManage *) &data_ov002_0212c590);
     v1 = 0;
     for (; v1 < a0->mUnk_0c; v1++) {
         v2 = (UnkStruct_0210c978 *) func_02012f54((struct Unk02012f04_2 *) sp0);

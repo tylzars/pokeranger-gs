@@ -147,7 +147,7 @@ void CMultiPlayMenuScene::func_v23() {}
 
 void CMultiPlayMenuScene::func_v24() {}
 
-void func_02062400(CMultiPlayQuestSelectMemberScene *a0, s32 a1, s32 a2, s32 a3) {
+void func_02062400(CMultiPlayMenuScene *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_23ac = a1;
     a0->mUnk_23b0 = a2;
     a0->mUnk_23b4 = a3;
@@ -185,7 +185,7 @@ s32 CMultiPlayMenuScene::func_020624bc(s32 a1) {
     return mUnk_239c->func_02021c7c(a1);
 }
 
-void func_020624d0(struct Unk020624d0Z *a0, s32 a1) {
+void func_020624d0(CMultiPlayMenuScene *a0, s32 a1) {
     a0->mUnk_239c->func_02021c30(a1);
 }
 
@@ -197,15 +197,15 @@ void CMultiPlayMenuScene::func_020624f8(s32 a1) {
     mUnk_239c->func_0202208c(a1);
 }
 
-void CMultiPlayMenuScene::func_0206250c(s32 a1) {
-    mUnk_239c->func_020220ac(a1, 0);
+void func_0206250c(CMultiPlayMenuScene *a0, s32 a1) {
+    a0->mUnk_239c->func_020220ac(a1, 0);
 }
 
-s32 func_02062524(struct Unk02062524Z *a0) {
+s32 func_02062524(CMultiPlayMenuScene *a0) {
     return a0->mUnk_23a0 != -1;
 }
 
-s32 func_02062540(struct Unk02062540Z *a0) {
+s32 func_02062540(CMultiPlayMenuScene *a0) {
     return a0->mUnk_23a8;
 }
 
@@ -263,14 +263,14 @@ void func_020625b0(struct Unk02061de0 *a0) {
     }
     v1 = ((struct Unk020b61b0_12 *) &data_020b61b0);
     if (a0->mUnk_23bc == 1) {
-        func_020225a0((struct Unk02022414 *) v1, 0);
-        func_020225a0((struct Unk02022414 *) v1, 1);
+        func_020225a0((UnkStruct_020b61b0 *) v1, 0);
+        func_020225a0((UnkStruct_020b61b0 *) v1, 1);
         func_020224f0(v1, 0, 0x1e, 1);
         func_020224f0(v1, 1, 0x1e, 1);
         return;
     }
-    func_020225d8((struct Unk02022414 *) v1, 0);
-    func_020225d8((struct Unk02022414 *) v1, 1);
+    func_020225d8((UnkStruct_020b61b0 *) v1, 0);
+    func_020225d8((UnkStruct_020b61b0 *) v1, 1);
     func_020224f0(v1, 0, 0x1e, 2);
     func_020224f0(v1, 1, 0x1e, 2);
 }

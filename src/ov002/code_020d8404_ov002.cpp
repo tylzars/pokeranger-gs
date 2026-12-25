@@ -1094,7 +1094,7 @@ CFieldWildPokemon *CFieldContext::func_v34() {
 }
 
 void func_ov002_020d8bd0(CFieldContext *a0) {
-    func_ov002_020ea670((struct Unkov002_020ea270 *) a0->func_v13(-1));
+    func_ov002_020ea670((UnkStruct_020ea1a0 *) a0->func_v13(-1));
     {
         CFieldPartyManage b1;
         func_02012ae0((struct Unk02012ae0_8 *) func_ov002_020d4ccc());

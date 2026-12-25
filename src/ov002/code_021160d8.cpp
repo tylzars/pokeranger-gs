@@ -165,7 +165,7 @@ s32 CCommuWaitingRoomState::func_ov002_0211635c(struct Unkov002_02115b1c_3 *a1) 
     s32 v5;
     struct Unkov002_0211635cZ sp4;
 
-    func_02012f04((struct Unk02012f04_2 *) &sp4, (struct Unk02012f04B_2 *) a1->mUnk_237c);
+    func_02012f04((struct Unk02012f04_2 *) &sp4, (CActorManage *) a1->mUnk_237c);
     v1 = sp4.mUnk_04 >= 0;
     if (v1 != 0) {
         do {
@@ -405,10 +405,10 @@ void CReleaseScene::func_v10() {
         func_0205a3a4((struct Unk0205a3a4Z *) v10, 5);
         v10->mUnk_161c = 0;
     }
-    func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
-    func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
-    func_020224f0(&data_020b61b0, 0, 0x1e, 1);
-    func_020224f0(&data_020b61b0, 1, 0x1e, 1);
+    func_020225a0(&data_020b61b0, 0);
+    func_020225a0(&data_020b61b0, 1);
+    func_020224f0(((u8 *) &data_020b61b0), 0, 0x1e, 1);
+    func_020224f0(((u8 *) &data_020b61b0), 1, 0x1e, 1);
 }
 
 struct Unkov002_0210b5bc_9 {
@@ -1056,9 +1056,9 @@ void CReleaseScene::func_v12() {
     v1 = &mUnk_25e8;
     v1->func_02012868();
     func_0200e588((struct Unk0200e724Z *) &mUnk_257c);
-    ((CCaptureBG *) (&data_020b7b38))->func_02041adc();
-    func_0201da34((s32) &data_020b4da4);
-    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_64);
+    ((CCaptureBG *) (((struct Unk020b7b38_2 *) &data_020b7b38)))->func_02041adc();
+    func_0201da34((s32) ((u8 *) &data_020b4da4));
+    func_02017d5c((UnkStruct_02016094 *) &a0->mUnk_64);
     func_02060010(a0->mUnk_23ec);
     func_02009094(&data_020aa770);
     ((CPlayerGauge *) (*(struct Unk020b617c_9 **) &data_020bd31c))->func_02058584();

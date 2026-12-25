@@ -1395,7 +1395,7 @@ void func_ov002_020de71c(struct Unkov002_020dc6d4_4 *a0) {
 
     struct Unk02052da4_48 *v1 = &a0->mUnk_85c;
     for (v2 = 0; v2 < 8; v2++) {
-        func_02052f98((struct Unk02052da4_60 *) v1);
+        func_02052f98((CPokemonSkill *) v1);
         v1++;
     }
     func_0200e588((struct Unk0200e724Z *) &a0->mUnk_28bc);

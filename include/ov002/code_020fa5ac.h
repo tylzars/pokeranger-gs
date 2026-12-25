@@ -4,6 +4,8 @@
 #include "main/code_0200910c.h"
 #include "main/code_02055f40.h"
 
+class CFieldPokemon;
+
 struct Unkov002_020f7d84_3;
 struct Unkov002_020fab50;
 struct Unk020108b8_4;
@@ -14,7 +16,6 @@ struct Unkov002_020e914c;
 struct Unkov002_020ea78cC;
 struct Unkov002_020ec2b4;
 struct Unkov002_020faaec;
-struct Unkov002_020fb074;
 struct Unkov002_020fe7dcC;
 struct Unkov002_020fe7dcD;
 struct Unkov002_021260e0;
@@ -70,34 +71,9 @@ struct Unkov002_020faaec {
     /* 210 */ u8 mUnk_210;
 };
 
-struct Unkov002_020fb074 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0xb0];
-    /* 0b4 */ s32 mUnk_b4;
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ u8 pad_bc[0x80];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x20];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ u8 pad_168[0x69c];
-    /* 804 */ struct Unkov002_020ea78cC *mUnk_804;
-    /* 808 */ s32 mUnk_808;
-    /* 80c */ s32 mUnk_80c;
-    /* 810 */ u8 pad_810[0x2c];
-    /* 83c */ s32 mUnk_83c;
-    /* 840 */ s32 mUnk_840;
-    /* 844 */ s32 mUnk_844;
-    /* 848 */ s32 mUnk_848;
-    /* 84c */ s32 mUnk_84c;
-    /* 850 */ s32 mUnk_850;
-    /* 854 */ s32 mUnk_854;
-    /* 858 */ s32 mUnk_858;
-};
-
 void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0);
 void func_ov002_020fa76c(struct Unk020108b8_4 *a0, s32 a1);
-void func_ov002_020fb074(struct Unkov002_020fb074 *a0);
+void func_ov002_020fb074(CFieldPokemon *a0);
 
 struct Unkov002_020fac80 {
     /* 00 */ s32 mUnk_00;

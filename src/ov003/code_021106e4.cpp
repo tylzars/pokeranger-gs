@@ -110,7 +110,7 @@ void func_ov003_021106e4(struct Unkov003_021106e4Z *a0) {
         sp4.mUnk_00 = sp10 << 0xc;
         sp4.mUnk_04 = v8;
         ((UnkStruct_020287f4 *) v7)->func_02025dfc(0xf7, a0->mUnk_c90, (void *) &sp4);
-        v9 = func_ov003_0210a634((struct Unkov003_0210a634 *) a0, (struct Unk0207178c *) a0->mUnk_c94);
+        v9 = func_ov003_0210a634((CSkyActor *) a0, (struct Unk0207178c *) a0->mUnk_c94);
         func_02025ea8((struct Unk020b6468_2 *) v7, 0xf7, a0->mUnk_c90, v9, v9);
         v10 = func_ov003_0210a658((CSkyEnemyObject *) a0, (struct Unkov003_0210a658Y *) a0->mUnk_c94);
         if (v10 < 0) {
@@ -1164,7 +1164,7 @@ void func_ov003_02110f5c(struct Unkov003_02110f5cY *a0) {
     struct Unkov003_02110f5cW sp8;
     struct Unkov003_02110f5cW sp0;
 
-    a0->mUnk_22c = func_ov003_0210a67c((struct Unkov003_0210a67cZ *) a0, (struct Unkov003_0210a67cY *) a0->mUnk_1dc);
+    a0->mUnk_22c = func_ov003_0210a67c((CSkyActor *) a0, (struct Unkov003_0210a67cY *) a0->mUnk_1dc);
     if ((a0->mUnk_1e8 & 0x2000000) == 0) {
         return;
     }
@@ -1201,7 +1201,7 @@ void func_ov003_02110f5c(struct Unkov003_02110f5cY *a0) {
         }
         v8 = a0->mUnk_1e8;
         if ((v8 & 0x8000) != 0 && (v8 & 0x4000) != 0) {
-            func_ov003_0210a704((struct Unkov003_0210a704 *) a0);
+            func_ov003_0210a704((CSkyActor *) a0);
             v9 = (Unkov003_02110f5cX *) (((CSkyEnemyObject *) a0)->func_v11());
             v10 = v9->mUnk_04;
             sp8.mUnk_00 = v9->mUnk_00;
@@ -1209,7 +1209,7 @@ void func_ov003_02110f5c(struct Unkov003_02110f5cY *a0) {
             func_02025d04(&data_020b6468, 0xfb, &sp8, 0);
             func_02025d04(&data_020b6468, 0xfc, &sp8, 0);
             func_02025d04(&data_020b6468, 0xfa, &sp8, 0);
-            v11 = func_ov003_0210a634((struct Unkov003_0210a634 *) a0, (struct Unk0207178c *) a0->mUnk_1dc);
+            v11 = func_ov003_0210a634((CSkyActor *) a0, (struct Unk0207178c *) a0->mUnk_1dc);
             sp0.mUnk_00 = v11;
             sp0.mUnk_04 = v11;
             func_02025ef8(&data_020b6468, 0xfb, (struct Unk0202bd34B *) &sp0, 0);
@@ -1286,7 +1286,6 @@ void func_ov003_021112fc(CSkyEnemyObject *a0, struct Unkov003_0210414cZ *a1, s32
 
     func_ov003_0210a74c((struct Unkov003_0210a74cY *) a0, (struct Unkov003_0210a74cX *) &b,
                         (struct Unkov003_0210a74cW *) &d);
-    func_ov003_02111e4c(
-        (struct Unkov003_02111e4cW *) data_ov003_02123148->mUnk_e5c, d, *(Unk020031ac *) a1,
-        func_ov003_0210a67c((struct Unkov003_0210a67cZ *) a0, (struct Unkov003_0210a67cY *) &a0->mUnk_1dc), a3);
+    func_ov003_02111e4c((struct Unkov003_02111e4cW *) data_ov003_02123148->mUnk_e5c, d, *(Unk020031ac *) a1,
+                        func_ov003_0210a67c((CSkyActor *) a0, (struct Unkov003_0210a67cY *) &a0->mUnk_1dc), a3);
 }

@@ -286,7 +286,7 @@ void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
             if (v2 == 0) {
                 return;
             }
-            func_02012f04((struct Unk02012f04_2 *) &sp0, (struct Unk02012f04B_2 *) v2);
+            func_02012f04((struct Unk02012f04_2 *) &sp0, (CActorManage *) v2);
             v3 = sp0.mUnk_04 >= 0;
             if (v3 == 0) {
                 return;

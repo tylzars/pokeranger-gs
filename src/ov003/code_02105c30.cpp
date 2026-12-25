@@ -80,7 +80,7 @@ void CSkyCaptureState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 4:
-            if (func_02022610((struct Unk02022610_2 *) &data_020b61b0, 0) != 0) {
+            if (func_02022610(&data_020b61b0, 0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
             func_ov003_020e2fa4((struct Unkov003_020de054_8 *) func_ov003_02105c30_inline());
@@ -187,7 +187,7 @@ void CSkyCaptureState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 6:
-            if (func_02022610((struct Unk02022610_2 *) &data_020b61b0, 0) != 0) {
+            if (func_02022610(&data_020b61b0, 0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
             data_020b797c.mUnk_15c = 3;

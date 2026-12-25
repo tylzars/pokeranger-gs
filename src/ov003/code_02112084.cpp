@@ -311,7 +311,7 @@ void CSkyShotObject::func_v2(s32 a1) {
             func_ov003_02112524(this);
             break;
     }
-    func_ov003_0210a6ac((struct Unkov003_0210a16c_2 *) this, 0, 0);
+    func_ov003_0210a6ac(this, 0, 0);
     func_ov003_021125ec(this);
     CSkyActor::func_v2(a1);
     if ((mUnk_1e8 & 0x80) == 0) {

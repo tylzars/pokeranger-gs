@@ -2,4 +2,6 @@
 
 #include "types.h"
 
-void func_ov013_020d0e44(s32 a0);
+class CSubMap003Scene;
+
+void func_ov013_020d0e44(CSubMap003Scene *a0);

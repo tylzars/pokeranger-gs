@@ -639,7 +639,7 @@ void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1) {
     }
 }
 
-void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, CCapturePokemon *a1) {
+void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, CCapturePokemonState *a1) {
     void *v1;
 
     v1 = a0->mUnk_71c;

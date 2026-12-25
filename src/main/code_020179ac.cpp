@@ -243,51 +243,17 @@ struct Unk02017d5cY_2 {
     /* 04 */ s32 (*mUnk_04)(...);
 };
 
-struct Unk02017d5cX {
-    /* 00 */ s32 pad_00[30];
-};
-
-struct Unk02017d5cW {
-    /* 00 */ s32 pad_00[30];
-};
-
-struct Unk02017d5cV_2 {
-    /* 000 */ struct Unk02017d5cZ_2 **mUnk_00[1];
-    /* 004 */ struct Unk02017d5cY_2 **mUnk_04;
-    /* 008 */ struct Unk02017d5cX mUnk_08[8];
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ struct Unk02017d5cW mUnk_3d8[0x18];
-    /* f18 */ s32 mUnk_f18[0x18];
-    /* f78 */ s32 mUnk_f78[0x18];
-    /* fd8 */ u32 mUnk_fd8;
-    /* fdc */ s32 *mUnk_fdc;
-    /* fe0 */ s32 mUnk_fe0;
-    /* fe4 */ s32 pad_fe4[36];
-};
-
-struct Unk02017d5cU_2 {
-    /* 0000 */ s32 pad_00[158];
-    /* 0278 */ s32 mUnk_278;
-    /* 027c */ struct Unk02017d5cV_2 mUnk_27c;
-    /* 12f0 */ s32 pad_12f0[1053];
-    /* 2364 */ s32 mUnk_2364;
-    /* 2368 */ u8 mUnk_2368[0x4];
-};
-
 // non-matching: regs
-void func_02017d5c(struct Unk02017d5cU_2 *a0) {
+void func_02017d5c(UnkStruct_02016094 *a0) {
     s32 v2;
-    struct Unk02017d5cV_2 *v1;
+    struct UnkStruct_02016148 *v1;
     u32 v3;
     s32 v4;
     u32 v6;
     u32 v8;
     s32 v13;
 
-    v1 = &a0->mUnk_27c;
+    v1 = a0->mUnk_27c;
     for (v2 = 0; v2 < 2; v2++) {
         if (v1->mUnk_fdc) {
             for (v3 = 0; v3 < v1->mUnk_fd8; v3++) {
@@ -316,15 +282,15 @@ void func_02017d5c(struct Unk02017d5cU_2 *a0) {
         v1->mUnk_3cc = 0;
         v1->mUnk_3d0 = 0x20;
         v1->mUnk_3d4 = 0;
-        if (v1->mUnk_00[0]) {
-            if (v1->mUnk_00[0]) {
-                (*v1->mUnk_00[0])->mUnk_04(v1->mUnk_00[0]);
+        if (v1->mUnk_00) {
+            if (v1->mUnk_00) {
+                (*(struct Unk02017d5cZ_2 **) v1->mUnk_00)->mUnk_04((struct Unk02017d5cZ_2 **) v1->mUnk_00);
             }
-            v1->mUnk_00[0] = 0;
+            v1->mUnk_00 = 0;
         }
         if (v1->mUnk_04) {
             if (v1->mUnk_04) {
-                (*v1->mUnk_04)->mUnk_04(v1->mUnk_04);
+                (*(struct Unk02017d5cY_2 **) v1->mUnk_04)->mUnk_04((struct Unk02017d5cY_2 **) v1->mUnk_04);
             }
             v1->mUnk_04 = 0;
         }

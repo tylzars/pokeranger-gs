@@ -874,7 +874,7 @@ void CSkyPlayer::func_ov003_0210ce88() {
     mUnk_1dc.y = b.y;
     mUnk_1dc.z = b.z;
     func_02053858_inline4(mUnk_214, mUnk_214);
-    func_ov003_0210a6ac((struct Unkov003_0210a16c_2 *) this, 0, 0);
+    func_ov003_0210a6ac(this, 0, 0);
 }
 
 struct Unkov003_0210cf10Y {

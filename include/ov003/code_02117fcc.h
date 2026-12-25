@@ -2,15 +2,12 @@
 
 #include "types.h"
 
-struct Unkov003_02118b80;
 class CStaffrollContext;
 struct Unkov003_02122cd8;
 struct Unk01ff8050B;
 class CStaffrollScene;
 struct Unkov003_0210cf10;
 struct Unkov003_0211806cB;
-struct Unkov003_02118bf8Z;
-struct Unkov003_02118c10Z;
 
 class CSkyGamePlayerControl {
 public:
@@ -58,18 +55,8 @@ struct Unkov003_0211806cB {
     /* e48 */ s32 mUnk_e48;
 };
 
-struct Unkov003_02118bf8Z {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 (*mUnk_0c)(...);
-};
-
-struct Unkov003_02118c10Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
 extern u8 data_ov003_0211dcf4[];
 extern u8 data_ov003_0211dd58[];
 
 s32 func_ov003_02118a6c(CStaffrollScene *a0, CStaffrollContext *a1, s32 a2);
-void func_ov003_02118b80(struct Unkov003_02118b80 *a0);
+void func_ov003_02118b80(CStaffrollScene *a0);

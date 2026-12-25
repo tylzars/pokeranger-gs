@@ -966,7 +966,7 @@ s32 func_ov003_020dafcc(s32 a0) {
     v1 = 0;
     v2 = a0 + 0x3d0;
     do {
-        func_02052f98((struct Unk02052da4_60 *) v2);
+        func_02052f98((CPokemonSkill *) v2);
         v3 = v2 + 0xc;
         v1++;
         v2 = v3 + 0x400;

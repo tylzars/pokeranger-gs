@@ -26,11 +26,6 @@ struct Unkov003_021196c4 {
     /* 00 */ s32 mUnk_00[4][3];
 };
 
-struct Unkov003_020e82b0B {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ struct Unkov003_020de9c0 mUnk_1c[4];
-};
-
 class CCaptureDeltaPolygon : public CDrawable {
 public:
     virtual ~CCaptureDeltaPolygon() {}
@@ -55,7 +50,7 @@ public:
     /* 42 */ u16 mUnk_42;
     /* 44 */ u8 mUnk_44;
     /* 45 */ u8 pad_45[0x3];
-    /* 48 */ struct Unkov003_020e8028Z mUnk_48[9];
+    /* 48 */ struct Unkov003_020e8028Z mUnk_48[5];
 };
 
 struct Unkov003_020e7934C {

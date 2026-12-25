@@ -49,7 +49,8 @@ public:
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ u8 pad_f4[0x4];
+    /* 0f4 */ u16 mUnk_f4;
+    /* 0f6 */ u8 pad_f6[0x2];
     /* 0f8 */ struct Unk020292c4B *mUnk_f8[2];
     /* 100 */ struct Unk020292c4C *mUnk_100[2];
 };

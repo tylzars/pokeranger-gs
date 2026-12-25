@@ -46,11 +46,6 @@ struct Unkov002_021125c8X {
     /* 21ac */ s32 mUnk_21ac;
 };
 
-struct Unkov002_021125c8W {
-    /* 00 */ s32 pad_00[29];
-    /* 74 */ s32 (*mUnk_74)(...);
-};
-
 const u8 data_ov002_0211fbc4[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
 
 char data_ov002_021254fc[12] = "sToCapture";
@@ -58,7 +53,6 @@ s32 data_ov002_0212cc64[2];
 
 void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     struct Unkov002_021125c8X *a1 = (struct Unkov002_021125c8X *) param_1;
-    struct Unkov002_021125c8W **v1;
     s32 v2;
 
     mUnk_50 = a1->mUnk_21ac;
@@ -67,8 +61,7 @@ void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     func_02065940((struct Unk02065940 *) mUnk_58, (u8 *) mUnk_7c, 0x80);
     func_02010a04((CSkyCapturePokemon *) ((CFieldContext *) a1)->func_v11(-1), 1, 0);
     mUnk_54 = 0;
-    v1 = (*(struct Unkov002_021125c8W ***) &data_020b99f8);
-    v2 = (((UnkVirtuals *) v1)->func_v29() & 0xff) * 0x224;
+    v2 = (data_020b99f8->vfunc_74() & 0xff) * 0x224;
     ((u8 *) &data_020b8a92)[v2] &= 0x7f;
     ((u8 *) &data_020b8a92)[v2] |= 0x80;
 }
@@ -339,7 +332,7 @@ CCommuTextPrimitive::CCommuTextPrimitive() {
     mUnk_2c = 0;
     mUnk_38 = 0x1f;
     MIi_CpuClear16(0, mUnk_78, 0x40);
-    MIi_CpuClear16(0, mUnk_b8, 0x18);
+    MIi_CpuClear16(0, &mUnk_b8, 0x18);
 }
 
 CCommuTextPrimitive::~CCommuTextPrimitive() {
@@ -374,6 +367,19 @@ struct Unkov002_02113304_2 {
 struct Unkov002_02113408_2 {
     /* 00 */ u8 pad_00[0x1];
 };
+
+struct Unk020c20bc_2 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+};
+
+struct Unk020aa750_2 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+extern const u8 data_ov002_0211fbc4[5];
 
 struct Unkov002_02112ca0 {
     /* 0000 */ u8 pad_00[0x4];
@@ -423,19 +429,6 @@ struct Unkov002_02112ca0 {
     /* 0905 */ u8 pad_905[0x7ff];
     /* 1104 */ u16 mUnk_1104[1];
 };
-
-struct Unk020c20bc_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unk020aa750_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-extern const u8 data_ov002_0211fbc4[5];
 
 void CCommuTextPrimitive::func_v4() {
     struct Unkov002_02112ca0 *a0 = (struct Unkov002_02112ca0 *) this;
@@ -525,31 +518,7 @@ struct Unkov002_02112ea8B_2 {
     /* 00 */ u8 pad_00[0x1];
 };
 
-struct Unkov002_02112ea8C {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02[16];
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-};
-
-struct Unkov002_02112ea8 {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x64];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ struct Unkov002_02112ea8B_2 mUnk_78;
-    /* 079 */ u8 pad_79[0x3f];
-    /* 0b8 */ struct Unkov002_02112ea8C mUnk_b8;
-    /* 0d0 */ u8 pad_d0[0x2c];
-    /* 0fc */ struct Unkov002_02113778 *mUnk_fc;
-    /* 100 */ u8 pad_100[0x804];
-    /* 904 */ u8 mUnk_904[0x4];
-};
-
 void CCommuTextPrimitive::func_v5() {
-    struct Unkov002_02112ea8 *a0 = (struct Unkov002_02112ea8 *) this;
     struct Unkov002_02112ea8C *v1;
     s32 v2;
     s32 v3;
@@ -559,7 +528,7 @@ void CCommuTextPrimitive::func_v5() {
     s32 v7;
     struct Unkov002_02112ea8B_2 *v8;
 
-    v1 = &a0->mUnk_b8;
+    v1 = &mUnk_b8;
     v2 = v1->mUnk_12;
     switch (v2) {
         case 0:
@@ -570,15 +539,15 @@ void CCommuTextPrimitive::func_v5() {
         case 1:
             v3 = v1->mUnk_02[v1->mUnk_00];
             if (v3 == 1) {
-                a0->mUnk_0c = 0;
+                mUnk_0c = 0;
             } else if (v3 == 2) {
-                a0->mUnk_0c = 1;
+                mUnk_0c = 1;
             } else {
                 v4 = 0;
                 if (v3 == 3) {
                     v1->mUnk_16 = (short) (v4);
-                    if (a0->mUnk_74 != 0) {
-                        v4 = &a0->mUnk_78;
+                    if (mUnk_74 != 0) {
+                        v4 = (struct Unkov002_02112ea8B_2 *) mUnk_78;
                     }
                 } else {
                     v5 = data_ov002_0211fbc4[v3 - 4];
@@ -586,8 +555,8 @@ void CCommuTextPrimitive::func_v5() {
                     v4 = (struct Unkov002_02112ea8B_2 *) func_0200918c((void *) &data_020aa770,
                                                                        (struct Unk02026704Y *) 0x1000112, v5);
                 }
-                ::func_ov002_02113628((s32) a0, (s32) v4);
-                ((CCommuTextPrimitive *) a0)->func_ov002_02113778();
+                ::func_ov002_02113628((s32) this, (s32) v4);
+                func_ov002_02113778();
             }
             v6 = v1->mUnk_00 + 1;
             v1->mUnk_00 = v6 % 0x10;
@@ -611,8 +580,8 @@ void CCommuTextPrimitive::func_v5() {
     if (v1->mUnk_16) {
         return;
     }
-    ::func_ov002_02113628((s32) a0, (s32) 0);
-    ((CCommuTextPrimitive *) a0)->func_ov002_02113778();
+    ::func_ov002_02113628((s32) this, (s32) 0);
+    func_ov002_02113778();
 }
 
 s32 CCommuTextPrimitive::func_v2(s32 a1, struct Unk020291bcB *a2) {
@@ -630,6 +599,20 @@ void func_ov002_02113020(struct Unk0200cef8 *a0) {
     func_0200ce9c(&data_020ab4a0, a0);
 }
 
+// non-matching: regs
+static inline s32 mul3038(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
+static inline void func_ov002_02113038_inline1(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
+}
+static inline void func_ov002_02113038_inline2(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_SCALE = x;
+    reg_G3_MTX_SCALE = y;
+    reg_G3_MTX_SCALE = z;
+}
 struct Unkov002_02113038 {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 mUnk_0c;
@@ -646,20 +629,6 @@ struct Unkov002_02113038 {
     /* 34 */ s32 mUnk_34;
 };
 
-// non-matching: regs
-static inline s32 mul3038(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-static inline void func_ov002_02113038_inline1(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
-}
-static inline void func_ov002_02113038_inline2(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_SCALE = x;
-    reg_G3_MTX_SCALE = y;
-    reg_G3_MTX_SCALE = z;
-}
 void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
     struct Unkov002_02113038 *a0 = (struct Unkov002_02113038 *) this;
     s32 v1;
@@ -692,23 +661,11 @@ void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-struct Unkov002_02113148B {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02[1];
-};
-
-struct Unkov002_02113148 {
-    /* 00 */ u8 pad_00[0xb8];
-    /* b8 */ struct Unkov002_02113148B mUnk_b8;
-};
-
 void CCommuTextPrimitive::func_v7(s32 a1) {
-    struct Unkov002_02113148 *a0 = (struct Unkov002_02113148 *) this;
-    struct Unkov002_02113148B *v1;
+    struct Unkov002_02112ea8C *v1;
     s32 v2;
 
-    v1 = &a0->mUnk_b8;
+    v1 = &mUnk_b8;
     v1->mUnk_02[v1->mUnk_01] = a1;
     v2 = v1->mUnk_01 + 1;
     v1->mUnk_01 = v2 % 0x10;
@@ -719,18 +676,13 @@ void CCommuTextPrimitive::func_v8(s32 a1, s32 a2) {
     mUnk_28 = a2;
 }
 
-struct Unkov002_02113180B {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 (*mUnk_20)(...);
-};
-
 struct Unkov002_02113180Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov002_02113180(struct Unkov002_02113180B **a0, struct Unkov002_02113180Z a1) {
-    ((UnkVirtuals *) a0)->func_v8(a1.mUnk_00 >> 0xc, a1.mUnk_04 >> 0xc);
+void func_ov002_02113180(CCommuTextPrimitive *a0, struct Unkov002_02113180Z a1) {
+    a0->func_v8(a1.mUnk_00 >> 0xc, a1.mUnk_04 >> 0xc);
 }
 
 void CCommuTextPrimitive::func_ov002_021131b0(s32 *a1) {

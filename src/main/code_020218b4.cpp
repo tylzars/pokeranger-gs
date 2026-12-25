@@ -430,17 +430,17 @@ CFaderBase::CFaderBase() {
 CFaderBase::~CFaderBase() {}
 
 void func_020221a8(void *a0) {
-    func_020221b4((struct Unk020221b4 *) a0);
+    func_020221b4((CFaderBase *) a0);
 }
 
-void func_020221b4(struct Unk020221b4 *a0) {
+void func_020221b4(CFaderBase *a0) {
     a0->mUnk_04 = 0;
     a0->mUnk_08 = 0;
     a0->mUnk_1c = 0;
     a0->mUnk_10 = 1;
 }
 
-void func_020221d0(struct Unk020221d0 *a0, s32 a1) {
+void func_020221d0(CFaderBase *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -459,15 +459,15 @@ void func_020221d0(struct Unk020221d0 *a0, s32 a1) {
     func_02022234(a0);
 }
 
-void func_02022204(struct Unk02022204 *a0) {
+void func_02022204(CFaderBase *a0) {
     if (a0->mUnk_20 == 0) {
         return;
     }
-    ((UnkVirtuals *) a0)->func_v3(a0->mUnk_1c);
+    a0->func_v3(a0->mUnk_1c);
     a0->mUnk_20 = 0;
 }
 
-void func_02022234(struct Unk020221d0 *a0) {
+void func_02022234(CFaderBase *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -484,9 +484,9 @@ void func_02022234(struct Unk020221d0 *a0) {
     a0->mUnk_20 = 1;
 }
 
-void func_02022284(struct Unk02022284 *a0, s32 a1, s32 a2, s32 a3) {
+void func_02022284(CFaderBase *a0, s32 a1, s32 a2, s32 a3) {
     if (a1 == 0) {
-        ((UnkVirtuals *) a0)->func_v3(a3);
+        a0->func_v3(a3);
         a0->mUnk_20 = 0;
         a0->mUnk_08 = 0;
         a0->mUnk_0c = 0;
@@ -502,7 +502,7 @@ void func_02022284(struct Unk02022284 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_20 = 1;
 }
 
-void func_020222e4(struct Unk02022284 *a0, s32 a1, s32 a2) {
+void func_020222e4(CFaderBase *a0, s32 a1, s32 a2) {
     s32 v1;
 
     if (a2 != 0) {
@@ -519,7 +519,7 @@ void func_020222e4(struct Unk02022284 *a0, s32 a1, s32 a2) {
     func_02022284(a0, a1, -0x10, 0);
 }
 
-void func_02022324(struct Unk02022284 *a0, s32 a1, s32 a2) {
+void func_02022324(CFaderBase *a0, s32 a1, s32 a2) {
     s32 v1;
 
     if (a2 != 0) {
@@ -527,22 +527,22 @@ void func_02022324(struct Unk02022284 *a0, s32 a1, s32 a2) {
     }
     v1 = a0->mUnk_10;
     if (v1 == 2) {
-        func_02022284(a0, a1, (s16) ((UnkVirtuals *) a0)->func_v2(), 0x10);
+        func_02022284(a0, a1, (s16) a0->func_v2(), 0x10);
         return;
     }
     if (v1 != 1) {
         return;
     }
-    func_02022284(a0, a1, (s16) ((UnkVirtuals *) a0)->func_v2(), -0x10);
+    func_02022284(a0, a1, (s16) a0->func_v2(), -0x10);
 }
 
-s32 func_020223a4(struct Unk020223a4 *a0) {
+s32 func_020223a4(CFaderBase *a0) {
     s32 v1;
 
     if (a0->mUnk_08 > 0) {
         return a0->mUnk_18 == 0x10;
     }
-    v1 = a0->mUnk_00->mUnk_08(a0);
+    v1 = a0->func_v2();
     return v1 == 0x10 || v1 == -0x10;
 }
 
@@ -561,37 +561,37 @@ void UnkStruct_020b61b0::func_02022474() {
 }
 
 void func_02022494(s32 a0) {
-    func_020221b4((struct Unk020221b4 *) a0);
-    func_020221b4((struct Unk020221b4 *) (a0 + 0x24));
+    func_020221b4((CFaderBase *) a0);
+    func_020221b4((CFaderBase *) (a0 + 0x24));
 }
 
-void func_020224ac(struct Unk020221d0 *a0, s32 a1) {
+void func_020224ac(UnkStruct_020b61b0 *a0, s32 a1) {
     if (a0->mUnk_48 == 0) {
         return;
     }
-    func_020221d0(a0, a1);
-    func_020221d0((struct Unk020221d0 *) a0->mUnk_24, a1);
+    func_020221d0(&a0->mUnk_00, a1);
+    func_020221d0(&a0->mUnk_24, a1);
 }
 
 void func_020224d8(s32 a0) {
-    func_02022204((struct Unk02022204 *) a0);
-    func_02022204((struct Unk02022204 *) (a0 + 0x24));
+    func_02022204((CFaderBase *) a0);
+    func_02022204((CFaderBase *) (a0 + 0x24));
 }
 
 void func_020224f0(void *a0, s32 a1, s32 a2, s32 a3) {
     func_02022694();
     if (a1 == 0) {
-        func_020222e4((struct Unk02022284 *) a0, a2, a3);
+        func_020222e4((CFaderBase *) a0, a2, a3);
         return;
     }
-    func_020222e4((struct Unk02022284 *) ((u8 *) a0 + 0x24), a2, a3);
+    func_020222e4((CFaderBase *) ((u8 *) a0 + 0x24), a2, a3);
 }
 
 void func_02022538(s32 a0, s32 a1, s32 a2, s32 a3) {
     func_02022694();
     if (a1 == 0) {
-        func_02022324((struct Unk02022284 *) a0, a2, a3);
+        func_02022324((CFaderBase *) a0, a2, a3);
         return;
     }
-    func_02022324((struct Unk02022284 *) (a0 + 0x24), a2, a3);
+    func_02022324((CFaderBase *) (a0 + 0x24), a2, a3);
 }

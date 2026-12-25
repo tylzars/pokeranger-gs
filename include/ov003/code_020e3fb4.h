@@ -103,6 +103,9 @@ struct Unkov003_020e8750Y {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 pad_04[0x7];
     /* b */ u8 mUnk_0b;
+    /* c */ u8 pad_0c[0x1];
+    /* d */ u8 mUnk_0d[4];
+    /* 11 */ u8 mUnk_11[7];
 };
 
 void func_ov003_020e43ec(struct Unkov003_020e43ecV *a0);

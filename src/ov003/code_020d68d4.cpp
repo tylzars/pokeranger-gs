@@ -65,7 +65,7 @@ void func_ov003_020d6958(CCaptureUpperNormalScreen *p) {
     for (v1 = 0; v1 < 4; v1++) {
         a0->mUnk_24d0[v1] = 0;
     }
-    func_02012f04((struct Unk02012f04_2 *) sp0, (struct Unk02012f04B_2 *) a0->mUnk_2534);
+    func_02012f04((struct Unk02012f04_2 *) sp0, (CActorManage *) a0->mUnk_2534);
     for (v3 = (void *) func_02012f54((struct Unk02012f04_2 *) sp0); v3 != 0;
          v3 = (void *) func_02012f54((struct Unk02012f04_2 *) sp0)) {
         u16 v4 = ((struct Unkov003_020d6958V *) v3)->mUnk_1e6;
@@ -364,7 +364,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
     for (s32 i = 0; i < 4; i++) {
         mUnk_24d0[i] = 0;
     }
-    func_02012f04((struct Unk02012f04_2 *) b0, (struct Unk02012f04B_2 *) mUnk_2534);
+    func_02012f04((struct Unk02012f04_2 *) b0, (CActorManage *) mUnk_2534);
     for (v1 = (struct Unkov003_020d6fdcU *) (void *) func_02012f54((struct Unk02012f04_2 *) b0); v1 != 0;
          v1 = (struct Unkov003_020d6fdcU *) (void *) func_02012f54((struct Unk02012f04_2 *) b0)) {
         v2 = v1->mUnk_1e6;

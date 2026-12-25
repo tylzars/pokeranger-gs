@@ -494,7 +494,7 @@ void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
     struct Unk02032514Y_2 *v5;
     struct Unk02032514X *v6;
 
-    ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    ::func_02029678((CEnvEffectBase *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     v1 = 0;
     a0->mUnk_fc = p1->mUnk_28;
     while (v1 < 4) {
@@ -538,7 +538,7 @@ void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_da = a0->mUnk_94;
     a0->mUnk_dc = a0->mUnk_80;
     a0->mUnk_de = a0->mUnk_84;
-    func_020293ec((struct Unk02029290 *) a0, (struct Unk020293ecB *) &a0->mUnk_cc, 0);
+    func_020293ec((CEnvEffectBase *) a0, (struct Unk020293ecB *) &a0->mUnk_cc, 0);
     ((CEnvEffectGimickStorm *) a0)->func_02032b74(0);
     a0->mUnk_180 = 1;
     a0->mUnk_184 = 1;

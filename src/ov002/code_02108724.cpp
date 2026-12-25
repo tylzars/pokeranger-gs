@@ -137,7 +137,7 @@ s32 CFieldUpperPokemon::func_v5() {
 }
 
 void CFieldUpperPokemon::func_v6() {
-    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_40);
+    func_02017d5c(&mUnk_40);
 }
 
 s32 CFieldUpperPokemon::func_v7() {

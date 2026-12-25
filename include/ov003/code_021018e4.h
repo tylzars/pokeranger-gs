@@ -41,7 +41,6 @@ struct Unkov003_0210a16c;
 struct Unkov003_0210f194;
 struct Unkov003_02102e28;
 struct Unkov003_0210bcb4;
-struct Unkov003_02113f94;
 struct Unkov003_02115bac;
 struct Unkov003_0211618c;
 struct Unkov003_02122cd8;
@@ -107,15 +106,6 @@ struct Unkov003_02115bac {
     /* 230 */ s32 mUnk_230;
 };
 
-struct Unkov003_02113f94 {
-    /* 000 */ s32 pad_00[117];
-    /* 1d4 */ struct Unk01ff8050B *mUnk_1d4;
-    /* 1d8 */ s32 pad_1d8[146];
-    /* 420 */ s32 mUnk_420;
-    /* 424 */ s32 mUnk_424;
-    /* 428 */ s32 mUnk_428;
-};
-
 struct Unkov003_02101ef8 {
     /* 0 */ u8 pad_00[0xc];
     /* c */ s32 mUnk_0c;
@@ -149,7 +139,7 @@ public:
     /* 0e4c */ s32 mUnk_e4c;
     /* 0e50 */ s32 mUnk_e50;
     /* 0e54 */ struct Unkov003_0210f194 *mUnk_e54;
-    /* 0e58 */ struct Unk01ff8050B **mUnk_e58;
+    /* 0e58 */ class CSkyEnemyObjectManage *mUnk_e58;
     /* 0e5c */ struct Unk01ff8050B **mUnk_e5c;
     /* 0e60 */ UnkStruct_02113da0 mUnk_e60;
     /* 128c */ UnkStruct_ov003_02114138 mUnk_128c;

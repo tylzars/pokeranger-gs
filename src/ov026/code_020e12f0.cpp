@@ -62,7 +62,7 @@ void CMultiPlayQuestResultScene::func_v22() {
     ((CQuadrupleDigitCounter *) a0->mUnk_25cc)->func_ov026_020d0c50(0);
     ((CAnimatedTimeCounter *) a0->mUnk_25d0)->func_ov026_020d1478(0);
     if (a0->mUnk_23c8 > 1) {
-        func_02062400((CMultiPlayQuestSelectMemberScene *) a0, 0, 0xb, 0);
+        func_02062400((CMultiPlayMenuScene *) a0, 0, 0xb, 0);
     } else {
         func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0xb, 0);
     }
@@ -101,7 +101,7 @@ void CMultiPlayQuestResultScene::func_v23() {
     }
     func_ov026_020de358(&mUnk_2484);
     mUnk_253c.func_ov026_020defc4();
-    func_02017d5c((struct Unk02017d5cU_2 *) mUnk_23c4);
+    func_02017d5c((UnkStruct_02016094 *) mUnk_23c4);
     if (mUnk_23c4 != NULL) {
         delete mUnk_23c4;
         mUnk_23c4 = NULL;

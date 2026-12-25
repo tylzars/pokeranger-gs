@@ -42,7 +42,7 @@ s32 func_ov002_020ea8c0(s32 a0, s32 a1, s32 a2) {
 
     v1 = a2;
     v2 = -1;
-    func_02012f04((struct Unk02012f04_2 *) &sp0, (struct Unk02012f04B_2 *) a0);
+    func_02012f04((struct Unk02012f04_2 *) &sp0, (CActorManage *) a0);
     v3 = sp0.mUnk_04 >= 0;
     if (v3 != 0) {
         do {
@@ -220,7 +220,7 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
 
     struct Unkov002_020eab28Y it;
 
-    func_02012f04((struct Unk02012f04_2 *) &it, (struct Unk02012f04B_2 *) this);
+    func_02012f04((struct Unk02012f04_2 *) &it, this);
     while (it.func_ov002_020eab28_inline()) {
         struct UnkStruct_020ea134 *e =
             ((CFieldPokemon *) (void *) func_02012f54((struct Unk02012f04_2 *) &it))->mUnk_804;
@@ -434,7 +434,7 @@ void func_ov002_020eb058(struct Unkov002_020eb058Z *a0, s32 a1, s32 a2) {
     v1 = a1;
     a0->mUnk_1c = a2;
     if ((a2 & 1) != 0) {
-        func_02012f04((struct Unk02012f04_2 *) &sp4, (struct Unk02012f04B_2 *) a0);
+        func_02012f04((struct Unk02012f04_2 *) &sp4, (CActorManage *) a0);
         v2 = sp4.mUnk_04 >= 0;
         if (v2 != 0) {
             do {
@@ -448,7 +448,7 @@ void func_ov002_020eb058(struct Unkov002_020eb058Z *a0, s32 a1, s32 a2) {
                         v4->func_v6();
                         v6 = v5->mUnk_11c;
                         v4->func_v10((Unk020031ac *) v6->func_v11());
-                        func_ov002_020fb074((struct Unkov002_020fb074 *) v4);
+                        func_ov002_020fb074((CFieldPokemon *) v4);
                     }
                 }
                 v7 = sp4.mUnk_04 >= 0;
@@ -536,7 +536,7 @@ s32 func_ov002_020eb1e8(struct Unkov002_020eb1e8Z *a0) {
     }
     if (a0->mUnk_18 == 1) {
         if ((v1 & 1) != 0) {
-            func_02012f04((struct Unk02012f04_2 *) &sp8, (struct Unk02012f04B_2 *) a0);
+            func_02012f04((struct Unk02012f04_2 *) &sp8, (CActorManage *) a0);
             v2 = sp8.mUnk_04 >= 0;
             if (v2 != 0) {
                 do {
@@ -557,7 +557,7 @@ s32 func_ov002_020eb1e8(struct Unkov002_020eb1e8Z *a0) {
         }
     } else {
         if ((v1 & 1) != 0) {
-            func_02012f04((struct Unk02012f04_2 *) &sp0, (struct Unk02012f04B_2 *) a0);
+            func_02012f04((struct Unk02012f04_2 *) &sp0, (CActorManage *) a0);
             v7 = sp0.mUnk_04 >= 0;
             if (v7 != 0) {
                 do {
@@ -609,7 +609,7 @@ void func_ov002_020eb454(struct CFieldActorManage *a0, struct Unk020031ac *a1) {
     s32 v4;
     struct Unkov002_020eb454Z sp0;
 
-    func_02012f04((struct Unk02012f04_2 *) &sp0, (struct Unk02012f04B_2 *) a0);
+    func_02012f04((struct Unk02012f04_2 *) &sp0, (CActorManage *) a0);
     v1 = sp0.mUnk_04 >= 0;
     if (v1 != 0) {
         do {

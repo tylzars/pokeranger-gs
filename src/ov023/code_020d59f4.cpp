@@ -61,6 +61,15 @@ s32 func_ov023_020d5a7c(CWaterActor *a0, struct Unkov023_020d5a7cY *a1) {
     return v4;
 }
 
+struct Unkov023_020d7d58_2 {
+    /* 00 */ u8 pad_00[0x1c];
+    /* 1c */ s32 (*mUnk_1c)(...);
+    /* 20 */ u8 pad_20[0x4];
+    /* 24 */ s32 (*mUnk_24)(...);
+    /* 28 */ u8 pad_28[0x4];
+    /* 2c */ s32 (*mUnk_2c)(...);
+};
+
 struct Unkov023_020d5b18_2 {
     /* 000 */ struct Unkov023_020d7d58_2 *mUnk_00;
     /* 004 */ u8 pad_04[0x1e0];
@@ -69,13 +78,9 @@ struct Unkov023_020d5b18_2 {
     /* 1f0 */ s32 mUnk_1f0;
 };
 
-struct Unkov023_020d7d58_2 {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ u8 pad_28[0x4];
-    /* 2c */ s32 (*mUnk_2c)(...);
+struct Unkov023_020d5b18Z {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
 };
 
 s32 func_ov023_020d5b18(struct Unkov023_020d5b18_2 *a0, s32 a1) {

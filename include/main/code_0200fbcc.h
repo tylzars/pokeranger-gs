@@ -89,7 +89,8 @@ struct Unk0201071cF {
         return mUnk_08 != 0;
     }
 
-    /* 0 */ u8 pad_00[0x8];
+    /* 0 */ u8 pad_00[0x4];
+    /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
 

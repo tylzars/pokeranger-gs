@@ -172,7 +172,7 @@ s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0) {
     struct Unk02012f04 it;
     struct Unkov003_020e13e4Z *p;
 
-    func_02012f04((struct Unk02012f04_2 *) &it, (struct Unk02012f04B_2 *) v5);
+    func_02012f04((struct Unk02012f04_2 *) &it, (CActorManage *) v5);
     while ((p = (struct Unkov003_020e13e4Z *) (void *) func_02012f54((struct Unk02012f04_2 *) &it)) != NULL) {
         if (p->func_ov003_020e16d0_inline() && p->mUnk_1e0 != 0) {
             struct Unkov003_020e16d0V pos = p->mUnk_1d4;
@@ -264,7 +264,7 @@ s32 func_ov003_020e16d0(struct Unkov003_020dd790 *a0) {
     struct Unk02012f04 it;
     struct Unkov003_020e13e4Z *p;
 
-    func_02012f04((struct Unk02012f04_2 *) &it, (struct Unk02012f04B_2 *) v1);
+    func_02012f04((struct Unk02012f04_2 *) &it, (CActorManage *) v1);
     while ((p = (struct Unkov003_020e13e4Z *) (void *) func_02012f54((struct Unk02012f04_2 *) &it)) != NULL) {
         if (p->func_ov003_020e16d0_inline() && p->mUnk_1e0 != 0) {
             struct Unkov003_020e16d0V pos = p->mUnk_1d4;
@@ -494,7 +494,7 @@ s32 func_ov003_020e1b34(struct Unkov003_020e1a78 *a0) {
     if (a0->mUnk_1b8 == 3) {
         return v2;
     }
-    func_02012f04((struct Unk02012f04_2 *) sp0, (struct Unk02012f04B_2 *) v3);
+    func_02012f04((struct Unk02012f04_2 *) sp0, (CActorManage *) v3);
     v4 = (struct Unkov003_020e1b34Z *) func_02012f54((struct Unk02012f04_2 *) sp0);
     if (v4) {
         do {

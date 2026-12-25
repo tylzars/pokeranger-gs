@@ -295,7 +295,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 struct Unk020d6408H *e = func_ov002_020d6408_inline2(l, i);
                 Unk0205f25c *d = data_020bd37c.func_0205f25c(e->mUnk_06);
                 CFieldWildPokemon *p = (CFieldWildPokemon *) (struct Unk01ff8050B **) func_02012934(
-                    (struct Unk02012934B *) o, (struct Unk02012934_2 *) func_v34(), 1);
+                    (struct Unk02012934B *) o, (CActor *) func_v34(), 1);
                 struct Unk02010668 *r;
                 s32 g;
                 s32 j;

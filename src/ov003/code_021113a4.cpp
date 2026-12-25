@@ -238,9 +238,9 @@ void func_ov003_021113a4(struct Unkov003_0210a16c_6 *a0) {
     if ((a0->mUnk_1e8 & 1) == 0) {
         return;
     }
-    func_ov003_0210a704((struct Unkov003_0210a704 *) a0);
+    func_ov003_0210a704((CSkyActor *) a0);
     if ((a0->mUnk_1e8 & 0x10000) == 0) {
-        v2 = func_ov003_0210a634((struct Unkov003_0210a634 *) a0, (struct Unk0207178c *) &a0->mUnk_1dc);
+        v2 = func_ov003_0210a634((CSkyActor *) a0, (struct Unk0207178c *) &a0->mUnk_1dc);
         v3 = (s32) (((s64) a0->mUnk_230 * v2 + 0x800) >> 12);
         a0->mUnk_214 = v3;
         a0->mUnk_160 = v3;
@@ -704,7 +704,7 @@ void func_ov003_02111ac8(struct Unkov003_0210a16c_6 *a0) {
     a0->mUnk_230 = v3;
     if (v5 == 0) {
         if ((a0->mUnk_1e8 & 1) == 0) {
-            v6 = func_ov003_0210a634((struct Unkov003_0210a634 *) a0, (struct Unk0207178c *) &a0->mUnk_1dc);
+            v6 = func_ov003_0210a634((CSkyActor *) a0, (struct Unk0207178c *) &a0->mUnk_1dc);
             v3 = (s32) (((s64) v3 * v6 + 0x800) >> 12);
             a0->mUnk_214 = v3;
         }

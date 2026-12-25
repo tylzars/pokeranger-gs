@@ -225,24 +225,15 @@ void func_ov028_020dba64(struct Unkov028_020db9d8_3 *a0) {
     a0->mUnk_00 = 0;
 }
 
-void func_ov028_020dbaa8(s32 a0) {
-    s32 v1;
-    u32 v3;
-
-    v1 = a0;
-    if ((*(s32 *) ((u8 *) v1) & 1) == 0) {
+void func_ov028_020dbaa8(struct Unkov028_020db9d8 *a0) {
+    if ((a0->mUnk_00 & 1) == 0) {
         return;
     }
-    s32 v2 = v1 + 0xf8;
-    v3 = 0;
-    do {
-        if (*(s32 *) ((u8 *) v1 + 0xf4) == 1) {
-            func_0200b2c0((struct Unk0200b2c0_2 *) v2);
+    for (u32 v3 = 0; v3 < 2; v3++) {
+        if (a0->mUnk_f4[v3].mUnk_00 == 1) {
+            func_0200b2c0((struct Unk0200b2c0_2 *) &a0->mUnk_f4[v3].mUnk_04);
         }
-        v3++;
-        v1 += 0x94;
-        v2 += 0x94;
-    } while (v3 < 2);
+    }
 }
 
 void func_ov028_020dbaf0(s32 a0) {

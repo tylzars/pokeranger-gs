@@ -14,4 +14,4 @@ struct Unkov026_020d7b70 {
 void func_ov026_020d56ac(CMultiPlayPartnerSelectScene *a0, s32 a1, s32 a2);
 s32 func_ov026_020d5b9c(CMultiPlayPartnerSelectScene *a0, s32 a1);
 void func_ov026_020d5f98(CMultiPlayPartnerSelectScene *a0, s32 a1);
-void func_ov026_020d61a4(s32 a0, s32 a1);
+void func_ov026_020d61a4(CMultiPlayPartnerSelectScene *a0, s32 a1);

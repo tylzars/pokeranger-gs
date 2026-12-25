@@ -38,7 +38,6 @@
 #include "ov003/code_02116654.h"
 #include "main/code_02006ae4.h"
 #include "code_02069274.h"
-#include "unk_virtuals.h"
 #include "ov002/code_0211ccb8.h"
 #include "registers.h"
 
@@ -1044,10 +1043,6 @@ Unkov003_02102004::Unkov003_02102004() {}
 
 Unkov003_02102004::~Unkov003_02102004() {}
 
-struct Unkov003_02102004Z {
-    /* 00 */ u8 pad_00[0x2];
-};
-
 struct Unk02102004Rgb {
     u16 r : 5;
     u16 g : 5;
@@ -1061,7 +1056,8 @@ union Unk02102004Color {
 };
 
 struct Unkov003_02102004Y {
-    /* 00 */ struct Unkov003_02102004Z mUnk_00[4];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0x4];
     /* 08 */ union Unk02102004Color *mUnk_08;
     /* 0c */ s32 pad_0c[1];
     /* 10 */ union Unk02102004Color mUnk_10[0x10];
@@ -1071,11 +1067,11 @@ struct Unkov003_02102004Y {
 };
 
 void func_ov003_02102004(struct Unkov003_02102004Y *a0, s32 a1) {
-    if ((*(s32 *) ((u8 *) a0) & 1) == 0) {
+    if ((a0->mUnk_00 & 1) == 0) {
         return;
     }
     if (++a0->mUnk_50 >= a0->mUnk_54) {
-        *(s32 *) ((u8 *) a0) &= ~1;
+        a0->mUnk_00 &= ~1;
         MIi_CpuCopy16(a0->mUnk_08, a0->mUnk_10, 0x20);
     } else {
         for (s32 i = 0; i < 0x10; i++) {

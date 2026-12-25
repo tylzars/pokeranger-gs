@@ -350,7 +350,7 @@ void CPlayerStatusScene::func_v10() {
 }
 
 void CPlayerStatusScene::func_v12() {
-    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_14);
+    func_02017d5c(&mUnk_14);
     func_02009094(&data_020aa770);
     data_020bd444.func_0205f410();
 }

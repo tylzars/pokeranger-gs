@@ -805,7 +805,12 @@ UnkStruct_0201fa34::UnkStruct_0201fa34() {}
 
 UnkStruct_0201fa34::~UnkStruct_0201fa34() {}
 
-extern u8 data_020b6158[];
+struct Unk020b6158 {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
+
+extern struct Unk020b6158 data_020b6158;
 struct Unk0201fad4Vec {
     u8 *mUnk_00;
     s32 mUnk_04;
@@ -861,8 +866,8 @@ void func_0201fad4(s32 a0, s32 a1, s32 a2) {
         o->mUnk_347c = 0;
     }
     o->mUnk_3480 = 0;
-    *(s32 *) ((u8 *) data_020b6158) = a0;
-    *(s32 *) ((u8 *) data_020b6158 + 4) = 0;
+    data_020b6158.mUnk_00 = a0;
+    data_020b6158.mUnk_04 = 0;
     func_02020d98((struct Unk02020d98Z *) a0);
     for (s32 i = 0; i < o->mUnk_20; i++) {
         o->mUnk_1c[i].mUnk_0c = i;
@@ -877,7 +882,7 @@ void func_0201fad4(s32 a0, s32 a1, s32 a2) {
     o->mUnk_32e4 = 0;
     func_0200ce64((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0));
     ((CFieldCaptureLine *) (s32) ((u8 *) &data_020b6d20))->func_0203eac0();
-    *(s32 *) ((u8 *) ((u8 *) &data_020b6d20) + 4) = 0x1000;
+    data_020b6d20.mUnk_04 = 0x1000;
     data_020b6d20.mUnk_c14 = 0x7fff;
     func_020697b0();
     ((UnkStruct_0201fa34 *) a0)->func_0201fd58();
@@ -947,8 +952,8 @@ struct Unk020c6594_4 {
     /* 0e4 */ u8 mUnk_e4[0x44];
     /* 128 */ struct Unkov003_0211e4dc_55 mUnk_128;
     /* 160 */ u8 pad_160[0xc];
-    /* 16c */ struct Unk0201fcecC *mUnk_16c;
-    /* 170 */ u8 pad_170[0x350];
+    /* 16c */ CActorManage mUnk_16c;
+    /* 180 */ u8 pad_180[0x340];
     /* 4c0 */ s32 mUnk_4c0;
     /* 4c4 */ s32 mUnk_4c4;
     /* 4c8 */ struct Unk020cfca8_3 mUnk_4c8;
@@ -972,19 +977,11 @@ struct Unk020ab4a0_2 {
     /* 14 */ void *mUnk_14;
 };
 
-struct Unk0201fcecC {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
 void func_0201fcec(struct Unk0201fcec_2 *a0) {
-    struct Unk0201fcecC **v1;
-
     data_020b617c.func_020220ac(0xed, 0);
     func_02020ed0((struct Unk0201fcec *) a0);
     func_0200ce84((s32) ((struct Unk020ab4a0_2 *) &data_020ab4a0));
-    v1 = &a0->mUnk_337c.mUnk_16c;
-    ((UnkVirtuals *) v1)->func_v4();
+    a0->mUnk_337c.mUnk_16c.func_02012868();
     func_0200e588((struct Unk0200e724Z *) &a0->mUnk_337c.mUnk_128);
 }
 
@@ -997,4 +994,4 @@ void UnkStruct_0201fa34::func_0201fd58() {
     mUnk_3470 = 0;
 }
 
-u8 data_020b6158[8];
+struct Unk020b6158 data_020b6158;

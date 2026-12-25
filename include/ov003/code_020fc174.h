@@ -92,6 +92,8 @@ struct Unkov003_020fc174B {
 struct Unkov003_020fc174E {
     /* 0 */ u8 pad_00[0xc];
     /* c */ u16 mUnk_0c;
+    /* e */ u8 pad_0e[0x32];
+    /* 40 */ u8 mUnk_40[4];
 };
 
 struct Unkov003_020fc174F {

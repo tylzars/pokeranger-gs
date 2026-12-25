@@ -239,7 +239,7 @@ void UnkStruct_020287f4::func_02023108() {
     CEnvEffectBase *v10;
     CEnvEffectBase *v11;
 
-    func_02029964((struct Unk02001fa4_46 *) &o->mUnk_4e8);
+    func_02029964((UnkStruct_02029a00 *) &o->mUnk_4e8);
     for (v1 = 0; v1 < 0x20; v1++) {
         v2 = o->mUnk_00[v1];
         if (v2) {

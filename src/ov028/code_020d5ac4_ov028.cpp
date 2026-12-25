@@ -131,7 +131,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
 void CDemoLargeBmpMap::func_ov028_020d5e64(s32 a1) {
     mUnk_e20c = (void *) a1;
     mUnk_e210 = func_020010ec(func_ov028_020d7720((struct Unkov028_020d5e64 *) this, 0), 4);
-    func_ov028_020d776c((struct Unkov028_020d776cZ *) this, 0, mUnk_e210);
+    func_ov028_020d776c((CDemoLargeBmpMap *) this, 0, mUnk_e210);
     func_ov028_020d5ebc(mUnk_e210);
     mUnk_e214 = 1;
 }
@@ -378,7 +378,7 @@ void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
     if (mUnk_e20c != 0) {
         v9 = func_ov028_020d7720((struct Unkov028_020d5e64 *) this, 1);
         v10 = (s32) func_020010ec(v9, -4);
-        func_ov028_020d776c((struct Unkov028_020d776cZ *) this, 1, (void *) v10);
+        func_ov028_020d776c(this, 1, (void *) v10);
         DC_StoreRange((const void *) v10, v9);
         func_02076358();
         func_0207638c((const void *) (v10 + 0x10), mUnk_e1e4, mUnk_e1ec);

@@ -3,6 +3,8 @@
 #include "main/code_0200910c.h"
 #include "main/code_02016094.h"
 #include "main/code_020179ac.h"
+#include "main/code_02009000.h"
+#include "main/code_02013b3c.h"
 
 void CMultiPlayPartnerInfo::func_ov026_020d6ee4() {
     struct Unkov026_020d6ee4Z *a0 = (struct Unkov026_020d6ee4Z *) this;

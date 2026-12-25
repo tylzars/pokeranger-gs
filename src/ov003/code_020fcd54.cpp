@@ -882,19 +882,12 @@ s32 func_ov003_020fcd44(...);
 s32 func_0202208c(...);
 s32 func_ov003_020fcc84(...);
 
-struct Unkov003_020fd1ec {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
 void CCaptureIntrusionState::func_v3() {
-    struct Unkov003_020fd1ec *a0 = (struct Unkov003_020fd1ec *) this;
     s32 v1;
 
     func_ov003_020f91dc((s32) (*(CCaptureContext **) &data_ov003_0211e224)->mUnk_54);
-    for (s32 i = 0; i < a0->mUnk_20; i++) {
-        func_ov003_020fd454((struct Unkov003_020fd454 *) (a0->mUnk_1c + i * 0x30));
+    for (s32 i = 0; i < mUnk_20; i++) {
+        func_ov003_020fd454((struct Unkov003_020fd454 *) &mUnk_1c[i]);
     }
 }
 

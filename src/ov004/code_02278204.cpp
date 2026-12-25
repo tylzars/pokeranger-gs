@@ -518,7 +518,7 @@ void func_ov004_02278ae4(u8 *a0, s32 a1, u8 *a2) {
 
 s32 func_ov004_02278b14(s32 a0, s32 a1) {
     if (a1 > 0) {
-        return data_ov004_022f0260.mUnk_00(a1);
+        return (s32) data_ov004_022f0260.mUnk_00(a1);
     }
     return 0;
 }

@@ -91,43 +91,21 @@ struct Unkov030_020d48e4Z {
     /* 9c */ s32 mUnk_9c;
 };
 
-struct Unkov030_020d48e4Y {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 void CSignMemoRegisterState::func_v0(struct Unkov030_020d05e0 *param_1) {
-    s32 a0 = (s32) this;
     struct Unkov030_020d48e4Z *a1 = (struct Unkov030_020d48e4Z *) param_1;
-    struct Unkov030_020d48e4Y **v2;
+    CActor *v2;
 
-    ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v0((struct Unkov030_020d05e0 *) a1);
+    CSignMemoInputState::func_v0((struct Unkov030_020d05e0 *) a1);
     a1->mUnk_9c = data_020bd32c.func_0205c3a4(0x1d);
     data_020bd32c.func_0205c43c((s32) 0xf,
                                 (s32) func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
-    v2 = (struct Unkov030_020d48e4Y **) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 1);
-    (*v2)->mUnk_1c(v2);
-    func_ov030_020d4cf4((s32) a0);
+    v2 = mUnk_10.func_02012dd0(1);
+    v2->func_v7();
+    func_ov030_020d4cf4((s32) this);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x200;
     data_020b61b0.func_020224f0(0, 0x1e, 1);
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
-
-struct Unkov030_020d4990Z {
-    /* 00 */ s32 pad_00[14];
-    /* 38 */ s32 (*mUnk_38)(...);
-};
-
-struct Unkov030_020d4990Y {
-    /* 000 */ struct Unkov030_020d4990Z *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 mUnk_10[0x30];
-    /* 040 */ u8 mUnk_40[0xc];
-    /* 04c */ u8 mUnk_4c[0xbfc];
-    /* c48 */ s32 mUnk_c48;
-};
 
 struct Unkov030_020d4990X {
     /* 00 */ s32 pad_00[24];
@@ -135,11 +113,6 @@ struct Unkov030_020d4990X {
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 pad_68[13];
     /* 9c */ s32 mUnk_9c;
-};
-
-struct Unkov030_020d4990W {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 (*mUnk_1c)(...);
 };
 
 struct Unkov030_020d4990V {
@@ -158,7 +131,6 @@ struct Unkov030_020d4990S {
 };
 
 void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
-    struct Unkov030_020d4990Y *a0 = (struct Unkov030_020d4990Y *) this;
     struct Unkov030_020d4990X *a1 = (struct Unkov030_020d4990X *) param_1;
     void *v1;
     s32 v2;
@@ -166,7 +138,7 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unkov030_020d4990W **v7;
+    CActor *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -177,8 +149,8 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
     s32 v15;
 
     v1 = ((u8 *) &data_020b61b0);
-    ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v1((struct Unkov030_020d05e0 *) ((s32) a1), (s32) a2);
-    v2 = a0->mUnk_04;
+    CSignMemoInputState::func_v1((struct Unkov030_020d05e0 *) ((s32) a1), (s32) a2);
+    v2 = mUnk_04;
     switch (v2) {
         case 5:
             v3 = func_02022664((struct Unk02022610 *) v1, 0);
@@ -187,31 +159,31 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
             }
             data_020b6d20.func_0203f0f0(a1->mUnk_9c, 0);
             v4 = (*(struct Unkov030_020d4990T *) &data_020b6d20).mUnk_c08;
-            MIi_CpuCopy32(data_020b6d20.mUnk_0c, a0->mUnk_4c, v4 << 3);
-            a0->mUnk_c48 = v4;
-            func_ov030_020d5088((struct Unkov030_020d5088 *) a0->mUnk_40);
+            MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v4 << 3);
+            mUnk_40.mUnk_c08 = v4;
+            func_ov030_020d5088((struct Unkov030_020d5088 *) &mUnk_40);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
             func_020741e4();
             GX_SetBankForLCDC(8);
-            v5 = a0->mUnk_08 | 1;
-            a0->mUnk_08 = v5;
-            a0->mUnk_04 = 7;
+            v5 = mUnk_08 | 1;
+            mUnk_08 = v5;
+            mUnk_04 = 7;
             return;
         case 7:
-            v6 = (a0->mUnk_08 & 1) != 0;
+            v6 = (mUnk_08 & 1) != 0;
             if (v6 != 0) {
                 return;
             }
             func_02073f6c(8);
-            v7 = (struct Unkov030_020d4990W **) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_10, 1);
-            ((UnkVirtuals *) v7)->func_v7();
-            ((UnkVirtuals *) a0)->func_v14();
-            func_02020abc((struct Unk0201fd68_3 *) a0->mUnk_0c);
+            v7 = mUnk_10.func_02012dd0(1);
+            v7->func_v7();
+            func_v14();
+            func_02020abc((struct Unk0201fd68_3 *) mUnk_0c);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
             func_020224f0(v1, 0, 0xf, 2);
             func_020224f0(v1, 1, 0xf, 2);
-            a0->mUnk_04 = 8;
+            mUnk_04 = 8;
             return;
         case 8:
             v8 = func_02022664((struct Unk02022610 *) v1, 0);
@@ -226,7 +198,7 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
             } else {
                 func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
             }
-            a0->mUnk_04 = 9;
+            mUnk_04 = 9;
             return;
         case 9:
             v10 = data_020b4da4.func_0201ceac();
@@ -241,7 +213,7 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
             data_020b4da4.func_0201cec8();
             func_02022538((s32) v1, (s32) 0, (s32) 0x1e, (s32) 1);
             func_02022538((s32) v1, (s32) 1, (s32) 0x1e, (s32) 1);
-            a0->mUnk_04 = 6;
+            mUnk_04 = 6;
             return;
         case 6:
             v14 = func_02022664((struct Unk02022610 *) v1, 0);
@@ -328,8 +300,8 @@ s32 CSignMemoObject::func_v2(s32 a1, struct Unk020291bcB *a2) {
     reg_G3_MTX_SCALE = v2;
     reg_G3_MTX_SCALE = v2;
     reg_G3_MTX_SCALE = 0x1000;
-    v3 = (*(s32 *) ((u8 *) this + 0xc38));
-    reg_G3_MTX_TRANS = (*(s32 *) ((u8 *) this + 0xc34)) >> 0xc;
+    v3 = mUnk_c38;
+    reg_G3_MTX_TRANS = mUnk_c34 >> 0xc;
     reg_G3_MTX_TRANS = v3 >> 0xc;
     reg_G3_MTX_TRANS = 0;
     return mUnk_c08 + 1;

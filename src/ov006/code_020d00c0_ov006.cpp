@@ -129,11 +129,10 @@ void CCommuErrorMessageScene::func_v10() {
     func_0201c65c(&data_020b4da4, 1, 0, 1);
     func_0200910c(&data_020aa770, 0x1000112);
     data_020b617c.func_02021c8c();
-    data_020aa7a0.func_02009db0();
-    ((CBinaryFileLoadManage *) v1)
-        ->func_02002960(v2, (void *) data_ov006_020d0648, 0x18a, (void *) data_ov006_020d0660);
-    func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
-    func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
+    ((UnkStruct_02009df8 *) (((u8 *) &data_020aa7a0)))->func_02009db0();
+    ((CBinaryFileLoadManage *) v1)->func_02002960(v2, data_ov006_020d0648, 0x18a, data_ov006_020d0660);
+    func_020225a0(&data_020b61b0, 0);
+    func_020225a0(&data_020b61b0, 1);
     ((struct Unkov006_020d02bcY *) this)->mUnk_10 = 0;
 }
 

@@ -27,23 +27,24 @@
 #include "main/code_0200ce30.h"
 
 s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    struct Unkov028_020d6780 *a0 = (struct Unkov028_020d6780 *) this;
-    a0->mUnk_e1f4 = a1 + (a0->mUnk_e1f0 = 5);
+    mUnk_e1f4 = a1 + (mUnk_e1f0 = 5);
     for (s32 i = 0; (u32) i < 160; i++) {
-        if (a0->mUnk_e19c[i >> 5] & (1 << (i & 0x1f))) {
-            struct Unkov028_020d7404B *e = &a0->mUnk_d298[i];
+        if (mUnk_e19c[i >> 5] & (1 << (i & 0x1f))) {
+            struct Unkov028_020d7404B *e = &mUnk_d298[i];
             struct Unkov028_020d7404B *v1 = e;
 
-            func_ov028_020d7404(&a0->mUnk_d208[a0->mUnk_d298[i].mUnk_14], v1, a0->mUnk_d298[i].mUnk_14);
+            func_ov028_020d7404(&mUnk_d208[mUnk_d298[i].mUnk_14], v1, mUnk_d298[i].mUnk_14);
         }
     }
-    ((CDrawable *) a0->mUnk_a8)->func_v2(a0->mUnk_e1f4 - 3, a2);
-    ((CDrawable *) &a0->mUnk_d208[0])->func_v2(a0->mUnk_e1f4 - 2, a2);
-    ((CDrawable *) &a0->mUnk_d208[1])->func_v2(a0->mUnk_e1f4 - 1, a2);
-    ((CDrawable *) &a0->mUnk_d208[2])->func_v2(a0->mUnk_e1f4, a2);
-    ((CDrawable *) &a0->mUnk_d208[3])->func_v2(a0->mUnk_e1f4 - 10, a2);
-    return a0->mUnk_e1f0;
+    ((CDrawable *) &mUnk_a8)->func_v2(mUnk_e1f4 - 3, a2);
+    ((CDrawable *) &mUnk_d208[0])->func_v2(mUnk_e1f4 - 2, a2);
+    ((CDrawable *) &mUnk_d208[1])->func_v2(mUnk_e1f4 - 1, a2);
+    ((CDrawable *) &mUnk_d208[2])->func_v2(mUnk_e1f4, a2);
+    ((CDrawable *) &mUnk_d208[3])->func_v2(mUnk_e1f4 - 10, a2);
+    return mUnk_e1f0;
 }
+
+typedef s32 (*FN)(...);
 
 struct Unkov028_020d68bcD {
     /* 00 */ struct Unkov028_020d68bcG *mUnk_00;
@@ -56,18 +57,6 @@ struct Unkov028_020d68bc {
     /* 00ac */ u8 pad_ac[0xd15c];
     /* d208 */ struct Unkov028_020d68bcD mUnk_d208;
 };
-
-struct Unkov028_020d68bcF {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-struct Unkov028_020d68bcG {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-typedef s32 (*FN)(...);
 
 void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d68bc *a0 = (struct Unkov028_020d68bc *) this;
@@ -105,7 +94,7 @@ s32 CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6b
     if (!mUnk_e20c) {
         return;
     }
-    func_ov028_020d776c((struct Unkov028_020d776cZ *) this, (v18 + 0x2000000) & 0xffffff, a3->mUnk_00);
+    func_ov028_020d776c(this, (v18 + 0x2000000) & 0xffffff, a3->mUnk_00);
 
     struct Unkov028_020d6becD *v4 = a3->mUnk_00;
     u32 v5 = v4->mUnk_00;
@@ -219,74 +208,32 @@ void CDemoLargeBmpMap::func_ov028_020d6cb0(struct Unkov028_020d6cb0 *a1) {
 void func_ov028_020d6ce4(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3) {
     s32 v3;
     s32 v5;
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+    struct Unkov028_020d7404B *v1 __attribute__((aligned(4)));
+    CDemoLargeBmpMap *v2;
 
-    v1 = (s32) a0 + 0xd298;
-    v2 = (s32) a0;
+    v1 = a0->mUnk_d298;
+    v2 = a0;
     v3 = 0;
     do {
-        if ((*(s32 *) ((u8 *) a0 + (v3 >> 5 << 2) + 0xe19c) & (1 << (v3 & 0x1f))) != 0) {
-            v5 = *(s32 *) ((u8 *) v2 + 0xd2ac);
-            func_ov028_020d7404((struct Unkov028_020d7404 *) (((s32) a0 + 0xd208) + v5 * 0x24),
-                                (struct Unkov028_020d7404B *) v1, v5);
+        if (a0->mUnk_e19c[v3 >> 5] & (1 << (v3 & 0x1f))) {
+            v5 = v2->mUnk_d298[0].mUnk_14;
+            func_ov028_020d7404(&a0->mUnk_d208[v5], v1, v5);
         }
         v3++;
-        v1 += 0x18;
-        v2 += 0x18;
+        v1++;
+        v2 = (CDemoLargeBmpMap *) ((s32) v2 + sizeof(struct Unkov028_020d7404B));
     } while ((u32) v3 < 0xa0);
     func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0xa8));
     func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0xd208));
     func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0xd22c));
     func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0xd250));
     func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0xd274));
-    func_ov028_020d692c((CDemoLargeBmpMap *) a0);
+    func_ov028_020d692c(a0);
 }
 
 CDemoLargeBmpMapLayerPlane::CDemoLargeBmpMapLayerPlane() {}
 
 CDemoLargeBmpMapLayerPlane::~CDemoLargeBmpMapLayerPlane() {}
-
-struct Unk02079d24B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
-struct Unk02079d24 {
-    /* 00 */ struct Unk02079d24B mUnk_00;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
-struct Unk02074b2c {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov028_020d6de8C {
-    /* 0000 */ u8 pad_00[0xc5c0];
-    /* c5c0 */ s32 mUnk_c5c0;
-    /* c5c4 */ u8 pad_c5c4[0xc];
-    /* c5d0 */ struct Unk02074b2c mUnk_c5d0;
-    /* c5e4 */ u8 pad_c5e4[0xa1c];
-    /* d000 */ struct Unk02079d24 mUnk_d000;
-};
-
-struct Unkov028_020d6de8 {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ u8 mUnk_0c[0x124];
-    /* 130 */ struct Unkov028_020d6de8C mUnk_130;
-};
 
 struct Unkov028_020d6de8B {
     /* 00 */ s32 mUnk_00;
@@ -297,7 +244,6 @@ struct Unkov028_020d6de8B {
 };
 
 s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    struct Unkov028_020d6de8 *a0 = (struct Unkov028_020d6de8 *) this;
     struct Unkov028_020d6de8B *p2 = (struct Unkov028_020d6de8B *) a2;
     u8 spc[48];
 
@@ -308,23 +254,20 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020291bcB *a2) {
     R6Pair rp = *(R6Pair *) &p2->mUnk_00;
     rp.x -= 0x80000;
     rp.y -= 0x60000;
-    MTX_Identity43_(&a0->mUnk_130.mUnk_d000);
+    MTX_Identity43_(mUnk_d130);
     if (p2->mUnk_10 != 0) {
         MTX_RotZ43_(spc, p2->mUnk_08, p2->mUnk_0c);
-        func_02070fdc((struct Unk02070fdcZ *) &a0->mUnk_130.mUnk_d000, (struct Unk02070fdcZ *) &a0->mUnk_130.mUnk_d000,
-                      0x80000, 0x60000, 0);
-        func_020714b8((const MtxFx43 *) spc, (const MtxFx43 *) &a0->mUnk_130.mUnk_d000,
-                      (MtxFx43 *) &a0->mUnk_130.mUnk_d000);
-        func_02070fdc((struct Unk02070fdcZ *) &a0->mUnk_130.mUnk_d000, (struct Unk02070fdcZ *) &a0->mUnk_130.mUnk_d000,
+        func_02070fdc((struct Unk02070fdcZ *) mUnk_d130, (struct Unk02070fdcZ *) mUnk_d130, 0x80000, 0x60000, 0);
+        func_020714b8((const MtxFx43 *) spc, (const MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130);
+        func_02070fdc((struct Unk02070fdcZ *) mUnk_d130, (struct Unk02070fdcZ *) mUnk_d130,
                       -((rp.x >> 0xc) % 0x140 + 0x80 << 0xc), -((rp.y >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
     } else {
-        func_02070fdc((struct Unk02070fdcZ *) &a0->mUnk_130.mUnk_d000, (struct Unk02070fdcZ *) &a0->mUnk_130.mUnk_d000,
+        func_02070fdc((struct Unk02070fdcZ *) mUnk_d130, (struct Unk02070fdcZ *) mUnk_d130,
                       -((rp.x >> 0xc) % 0x140 << 0xc), -((rp.y >> 0xc) % 0x200 << 0xc), a1 + 1);
     }
-    MTX_ScaleApply43((const MtxFx43 *) &a0->mUnk_130.mUnk_d000, (MtxFx43 *) &a0->mUnk_130.mUnk_d000, 0x1000000,
-                     0x1000000, 0x1000);
-    func_02074b2c((struct Unk02074b2c_3 *) &a0->mUnk_130.mUnk_c5d0, (s32) &a0->mUnk_130.mUnk_d000);
-    DC_StoreRange(a0->mUnk_0c, a0->mUnk_130.mUnk_c5c0);
+    MTX_ScaleApply43((const MtxFx43 *) mUnk_d130, (MtxFx43 *) mUnk_d130, 0x1000000, 0x1000000, 0x1000);
+    func_02074b2c((struct Unk02074b2c_3 *) &mUnk_c700, (s32) mUnk_d130);
+    DC_StoreRange(mUnk_0c, mUnk_c6f0);
     return 1;
 }
 
@@ -407,7 +350,7 @@ CDemoLargeBmpMapLayerObjects::CDemoLargeBmpMapLayerObjects() : mUnk_0c(0), mUnk_
 
 CDemoLargeBmpMapLayerObjects::~CDemoLargeBmpMapLayerObjects() {}
 
-void func_ov028_020d7404(struct Unkov028_020d7404 *a0, struct Unkov028_020d7404B *a1, s32 a2) {
+void func_ov028_020d7404(CDemoLargeBmpMapLayerObjects *a0, struct Unkov028_020d7404B *a1, s32 a2) {
     if (a1) {
         a1->mUnk_10 = a0->mUnk_0c;
         a0->mUnk_0c = a1;

@@ -74,14 +74,12 @@ class COBJText;
 struct Unkov021_020d1eb4Z;
 class CWaterContext;
 class CWaterState;
-struct Unkov025_020d04acZ;
 struct Unkov026_020d036c;
 class CDoubleDigitCounter;
 struct Unkov026_020d099cA;
 struct Unkov026_020d1cd4Z;
 struct Unkov026_020d1f9c;
 struct Unkov026_020d201c;
-struct Unkov026_020d2810Z;
 struct Unkov027_020e2aa8Z;
 struct Unkov028_020d22b8Z;
 struct Unkov028_020d233c;
@@ -268,7 +266,7 @@ public:
     /* 23cc */ s32 mUnk_23cc;
     /* 23d0 */ s32 mUnk_23d0[1];
     /* 23d4 */ u8 pad_23d4[0x4];
-    /* 23d8 */ void **mUnk_23d8;
+    /* 23d8 */ s32 **mUnk_23d8;
     /* 23dc */ s32 mUnk_23dc;
     /* 23e0 */ s32 mUnk_23e0;
     /* 23e4 */ s32 mUnk_23e4[1];
@@ -286,7 +284,7 @@ public:
     /* 2414 */ u8 pad_2414[0x4];
     /* 2418 */ struct Unk0200a910 mUnk_2418;
     /* 2470 */ s32 mUnk_2470;
-    /* 2474 */ struct Unkov026_020d2810Z **mUnk_2474;
+    /* 2474 */ class COBJText *mUnk_2474;
     /* 2478 */ s32 mUnk_2478;
     /* 247c */ s32 mUnk_247c;
     /* 2480 */ s32 mUnk_2480;
@@ -867,12 +865,12 @@ public:
     /* 24dc */ struct Unkov026_020d1e50Z mUnk_24dc;
     /* 2500 */ s32 mUnk_2500;
     /* 2504 */ s32 mUnk_2504;
-    /* 2508 */ u8 pad_2508[0x80];
+    /* 2508 */ struct Unkov026_020d4430Z mUnk_2508[8];
     /* 2588 */ s32 mUnk_2588;
     /* 258c */ s32 mUnk_258c;
     /* 2590 */ s32 mUnk_2590;
-    /* 2594 */ u8 mUnk_2594[0x20];
-    /* 25b4 */ u8 mUnk_25b4[0x20];
+    /* 2594 */ struct Unk02018cb0Z *mUnk_2594[8];
+    /* 25b4 */ struct Unk02018cb0Z *mUnk_25b4[8];
     /* 25d4 */ s32 mUnk_25d4;
     /* 25d8 */ s32 mUnk_25d8;
     /* 25dc */ s32 mUnk_25dc;
@@ -1006,7 +1004,7 @@ struct Unkov002_02117a58Y {
     /* 0 */ CActor *mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
-    /* c */ u8 pad_0c[0x2];
+    /* c */ u16 mUnk_0c;
     /* e */ u16 mUnk_0e;
 };
 
@@ -1371,7 +1369,7 @@ public:
     s32 func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2);
 
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ struct Unkov025_020d04acZ *mUnk_14;
+    /* 14 */ CDoubleScreenContext *mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
 

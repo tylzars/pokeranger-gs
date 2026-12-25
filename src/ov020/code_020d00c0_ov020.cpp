@@ -215,6 +215,6 @@ void CNameEntryScene::func_v10() {
 }
 
 void CNameEntryScene::func_v12() {
-    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_14);
+    func_02017d5c(&mUnk_14);
     func_02009094(&data_020aa770);
 }

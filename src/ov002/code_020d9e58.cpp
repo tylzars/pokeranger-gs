@@ -16,7 +16,6 @@
 #include "ov002/code_02106254.h"
 #include "main/code_0205c43c.h"
 #include "main/code_0205d0e8.h"
-#include "unk_virtuals.h"
 #include "main/code_02003060.h"
 #include "ov002/code_020ed988.h"
 #include "ov002/code_020d6408_types.h"
@@ -481,7 +480,7 @@ struct Unkov002_020d4140_6 {
 void func_ov002_020d9f5c(struct Unkov002_020d4140_6 *a0, s32 a1) {
     Unk020bd32c *v1;
     struct Unk020c15a8_30 *v2;
-    u32 v3;
+    s32 v3;
     CFieldTargetObject *v4;
     s32 v5;
 
@@ -494,7 +493,7 @@ void func_ov002_020d9f5c(struct Unkov002_020d4140_6 *a0, s32 a1) {
     for (; v3 < v2->mUnk_0c; v3++) {
         v4 = (CFieldTargetObject *) func_02012dd0((struct Unk02012dd0Z *) v2, v3);
         if (v4 && (a1 == 0 || (v4->mUnk_920->mUnk_12 & 0x20) == 0)) {
-            v5 = ((s32(*)(...)) func_0205d2a4)(v1, a0->mUnk_1f30, v3);
+            v5 = func_0205d2a4(v1, a0->mUnk_1f30, v3);
             switch (v5) {
                 case 0:
                 default:
@@ -517,37 +516,21 @@ void func_ov002_020d9f5c(struct Unkov002_020d4140_6 *a0, s32 a1) {
     }
 }
 
-struct Unkov002_020da07c {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x5a8];
-    /* 5b0 */ struct Unkov002_020da07cC **mUnk_5b0[160];
-    /* 830 */ s32 mUnk_830;
-    /* 834 */ u8 pad_834[0x1c];
-    /* 850 */ s32 mUnk_850;
-};
-
-struct Unkov002_020da07cC {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ s32 (*mUnk_5c)(...);
-};
-
 void CFieldTargetObject::func_v7() {
-    struct Unkov002_020da07c *a0 = (struct Unkov002_020da07c *) this;
     s32 v1;
-    struct Unkov002_020da07cC **v2;
+    UnkStruct_02051784 *v2;
 
     v1 = 0;
-    a0->mUnk_04 = a0->mUnk_04 & ~1;
+    mUnk_04_0 = 0;
     do {
-        v2 = a0->mUnk_5b0[v1];
+        v2 = mUnk_5b0[v1];
         if (v2) {
-            ((UnkVirtuals *) v2)->func_v23(0);
+            v2->func_v23(0);
         }
         v1++;
     } while (v1 < 4);
-    a0->mUnk_830 = a0->mUnk_830 & ~2;
-    a0->mUnk_850 = a0->mUnk_850 & ~2;
+    mUnk_830 = mUnk_830 & ~2;
+    mUnk_850 = mUnk_850 & ~2;
 }
 
 s32 CFieldContext::func_ov002_020da0e0() {

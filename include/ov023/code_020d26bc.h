@@ -6,7 +6,7 @@
 #include "main/code_02010000.h"
 #include "main/code_02012314.h"
 
-struct Unkov023_020d2f58;
+class CWaterInfoState;
 struct Unk01ff8050B;
 struct Unkov023_020d2654;
 
@@ -50,4 +50,4 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-void func_ov023_020d2f58(struct Unkov023_020d2f58 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov023_020d2f58(CWaterInfoState *a0, s32 a1, s32 a2, s32 a3);

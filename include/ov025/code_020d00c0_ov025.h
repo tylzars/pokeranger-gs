@@ -17,7 +17,6 @@ struct Unk020291bcB;
 class CFieldPartyNpc;
 class CDoubleScreenObject;
 class CDoubleScreenContext;
-struct Unkov025_020d04acZ;
 class CDoubleScreenScene;
 struct Unkov025_020d0b0c;
 struct Unkov025_020d0c84Z;
@@ -79,8 +78,6 @@ public:
     /* 3dc */ s32 mUnk_3dc;
 };
 
-struct Unkov025_020d04acZ : public CDoubleScreenContext {};
-
 struct Unkov025_020d0b0c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -99,11 +96,11 @@ extern u8 data_ov025_020d2824[];
 extern Unk020c20cc data_ov025_020d28a8[54];
 extern CDoubleScreenContext data_ov025_020d2b10;
 
-void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0);
-void func_ov025_020d0588(struct Unkov025_020d0588Y_2 *a0);
-void func_ov025_020d05e4(struct Unkov025_020d2b10_m *a0);
-void func_ov025_020d06a0(struct Unkov025_020d06a0Y_2 *a0);
-void func_ov025_020d07b8(struct Unkov025_020d04acZ *a0);
+void func_ov025_020d03f4(CDoubleScreenScene *a0);
+void func_ov025_020d0588(CDoubleScreenContext *a0);
+void func_ov025_020d05e4(CDoubleScreenContext *a0);
+void func_ov025_020d06a0(CDoubleScreenContext *a0);
+void func_ov025_020d07b8(CDoubleScreenContext *a0);
 void func_ov025_020d07c4(void);
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0);
 s32 func_ov025_020d0af0(struct Unkov025_020d0b0c *a0);

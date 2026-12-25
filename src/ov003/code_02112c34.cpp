@@ -158,7 +158,7 @@ s32 CSkyUpperFreeFlight::func_v5() {
     s32 a0 = (s32) this;
     switch (mUnk_630) {
         case 0:
-            func_ov003_02113450((struct Unkov003_02113450 *) a0, 0x251c);
+            func_ov003_02113450(this, 0x251c);
             mUnk_630 = 1;
         case 1:
             if (func_ov003_02113568() == 0) {
@@ -322,13 +322,13 @@ void CSkyUpperFreeFlight::func_v9() {}
 
 void CSkyUpperFreeFlight::func_v10() {}
 
-void func_ov003_02113450(struct Unkov003_02113450 *a0, s32 a1) {
-    a0->mUnk_5d8.mUnk_00 = 5;
-    a0->mUnk_5d8.func_0200a8b8(&a0->mUnk_5d8.mUnk_04, 0x2515, 0);
-    a0->mUnk_5d8.func_0200a8b8(&a0->mUnk_5d8.mUnk_3c, 0x2516, 0);
-    a0->mUnk_5d8.func_0200a8b8(&a0->mUnk_5d8.mUnk_20, 0x2517, 0);
-    a0->mUnk_580.mUnk_00 = 4;
-    a0->mUnk_580.func_0200a8b8(&a0->mUnk_580.mUnk_20, 0x2518, 0);
+void func_ov003_02113450(CSkyUpperFreeFlight *a0, s32 a1) {
+    a0->mUnk_580[1].mUnk_00 = 5;
+    a0->mUnk_580[1].func_0200a8b8(&a0->mUnk_580[1].mUnk_04, 0x2515, 0);
+    a0->mUnk_580[1].func_0200a8b8(&a0->mUnk_580[1].mUnk_3c, 0x2516, 0);
+    a0->mUnk_580[1].func_0200a8b8(&a0->mUnk_580[1].mUnk_20, 0x2517, 0);
+    a0->mUnk_580[0].mUnk_00 = 4;
+    a0->mUnk_580[0].func_0200a8b8(&a0->mUnk_580[0].mUnk_20, 0x2518, 0);
     func_ov003_02113520((s32) a0, 0, a1);
     func_ov003_02113520((s32) a0, 1, 0x2520);
     func_ov003_02113520((s32) a0, 2, 0x2528);

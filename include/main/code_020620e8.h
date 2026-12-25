@@ -6,57 +6,13 @@
 
 class CMultiPlayMenuScene;
 struct Unk02004360;
-struct Unk02062414Z;
-struct Unk02062474Z;
-struct Unk020624bcZ;
-struct Unk020624d0Z;
-struct Unk0206250cZ;
-struct Unk02062524Z;
-struct Unk02062540Z;
 struct Unk020626e8Z;
 struct Unk020628b4;
 struct Unk020628c4;
 struct Unk02062c5cZ;
 struct Unk02062d28B;
 struct Unk02062d28C;
-class CMultiPlayQuestSelectMemberScene;
-
-struct Unk02062414Z {
-    /* 0000 */ s32 pad_00[2283];
-    /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ s32 mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-};
-
-struct Unk02062474Z {
-    /* 0000 */ s32 pad_00[2279];
-    /* 239c */ UnkStruct_020b617c *mUnk_239c;
-};
-
-struct Unk020624bcZ {
-    /* 0000 */ s32 pad_00[2279];
-    /* 239c */ UnkStruct_020b617c *mUnk_239c;
-};
-
-struct Unk020624d0Z {
-    /* 0000 */ s32 pad_00[2279];
-    /* 239c */ UnkStruct_020b617c *mUnk_239c;
-};
-
-struct Unk0206250cZ {
-    /* 0000 */ s32 pad_00[2279];
-    /* 239c */ UnkStruct_020b617c *mUnk_239c;
-};
-
-struct Unk02062524Z {
-    /* 0000 */ s32 pad_00[2280];
-    /* 23a0 */ s32 mUnk_23a0;
-};
-
-struct Unk02062540Z {
-    /* 0000 */ s32 pad_00[2282];
-    /* 23a8 */ s32 mUnk_23a8;
-};
+class CMultiPlayMenuScene;
 
 struct Unk020626e8Z {
     /* 0000 */ s32 pad_00[2287];
@@ -121,10 +77,10 @@ extern "C" {
 }
 #endif
 
-void func_02062400(CMultiPlayQuestSelectMemberScene *a0, s32 a1, s32 a2, s32 a3);
-void func_020624d0(struct Unk020624d0Z *a0, s32 a1);
-s32 func_02062524(struct Unk02062524Z *a0);
-s32 func_02062540(struct Unk02062540Z *a0);
+void func_02062400(CMultiPlayMenuScene *a0, s32 a1, s32 a2, s32 a3);
+void func_020624d0(CMultiPlayMenuScene *a0, s32 a1);
+s32 func_02062524(CMultiPlayMenuScene *a0);
+s32 func_02062540(CMultiPlayMenuScene *a0);
 void func_02062658(CMultiPlayMenuScene *a0);
 s32 func_02062760(s32 a0);
 s32 func_02062810(s32 a0);

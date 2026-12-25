@@ -43,6 +43,15 @@ struct Unkov002_02113304 {
     /* e */ s16 mUnk_0e;
 };
 
+struct Unkov002_02112ea8C {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 mUnk_02[16];
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ s16 mUnk_14;
+    /* 16 */ s16 mUnk_16;
+};
+
 class CCommuTextPrimitive : public CDrawable {
 public:
     CCommuTextPrimitive();
@@ -71,8 +80,8 @@ public:
     /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 mUnk_24;
     /* 0028 */ s32 mUnk_28;
-    /* 002c */ u16 mUnk_2c;
-    /* 002e */ u16 mUnk_2e;
+    /* 002c */ s16 mUnk_2c;
+    /* 002e */ s16 mUnk_2e;
     /* 0030 */ s32 mUnk_30;
     /* 0034 */ s32 mUnk_34;
     /* 0038 */ u16 mUnk_38;
@@ -92,8 +101,7 @@ public:
     /* 0072 */ u16 mUnk_72;
     /* 0074 */ s32 mUnk_74;
     /* 0078 */ u8 mUnk_78[0x40];
-    /* 00b8 */ u8 mUnk_b8[0x4];
-    /* 00bc */ u8 pad_bc[0x14];
+    /* 00b8 */ struct Unkov002_02112ea8C mUnk_b8;
     /* 00d0 */ void *mUnk_d0;
     /* 00d4 */ struct Unkov002_02113408 mUnk_d4;
     /* 00d5 */ u8 pad_d5[0x13];

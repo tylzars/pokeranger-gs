@@ -23,7 +23,7 @@ static inline void func_ov003_020e8508_inline2(s32 a0, s32 a1) {
     reg_G3_VTX_XY = (u16) a1 << 0x10 | (u16) a0;
 }
 
-static inline void func_ov003_020e8508_inline3(struct Unkov003_020e82b0B *a0, s32 a1) {
+static inline void func_ov003_020e8508_inline3(CCaptureDeltaPolygon *a0, s32 a1) {
     func_ov003_020e8508_inline2(a0->mUnk_1c[a1].mUnk_00 << 4 >> 0x10, a0->mUnk_1c[a1].mUnk_04 << 4 >> 0x10);
 }
 
@@ -45,12 +45,12 @@ void CCaptureDeltaPolygon::func_ov003_020e8508() {
             reg_G3_BEGIN_VTXS = 0;
             reg_G3_COLOR = 0x3ff;
             func_ov003_020e8508_inline(mUnk_14.mUnk_00 << 4 >> 0x10, mUnk_14.mUnk_04 << 4 >> 0x10, 1);
-            func_ov003_020e8508_inline3((struct Unkov003_020e82b0B *) this, b0.mUnk_00[v2][0]);
-            func_ov003_020e8508_inline3((struct Unkov003_020e82b0B *) this, b0.mUnk_00[v2][1]);
+            func_ov003_020e8508_inline3(this, b0.mUnk_00[v2][0]);
+            func_ov003_020e8508_inline3(this, b0.mUnk_00[v2][1]);
             reg_G3_COLOR = 0x3ff;
             func_ov003_020e8508_inline(mUnk_14.mUnk_00 << 4 >> 0x10, mUnk_14.mUnk_04 << 4 >> 0x10, 1);
-            func_ov003_020e8508_inline3((struct Unkov003_020e82b0B *) this, b0.mUnk_00[v2][2]);
-            func_ov003_020e8508_inline3((struct Unkov003_020e82b0B *) this, b0.mUnk_00[v2][3]);
+            func_ov003_020e8508_inline3(this, b0.mUnk_00[v2][2]);
+            func_ov003_020e8508_inline3(this, b0.mUnk_00[v2][3]);
             reg_G3_END_VTXS = 0;
             reg_G3_MTX_POP = 1;
         }
@@ -61,26 +61,13 @@ void func_ov003_020e8744(struct Unkov003_020e8750Y *a0) {
     func_ov003_020e8750(a0);
 }
 
-struct Unkov003_020e8750Z {
-    /* 00 */ u8 pad_00[0xd];
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 pad_0e[0x3];
-    /* 11 */ u8 mUnk_11;
-};
-
 struct Unkov003_020e8750Y *func_ov003_020e8750(struct Unkov003_020e8750Y *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    struct Unkov003_020e8750Z *v2;
-
-    v1 = 0;
-    a0->mUnk_0b = v1;
-    a0->mUnk_00 = v1;
-    do {
-        v2 = (struct Unkov003_020e8750Z *) ((u8 *) a0 + v1);
-        v2->mUnk_0d = 0xff;
-        v1++;
-        v2->mUnk_11 = 0xff;
-    } while (v1 < 4);
+    a0->mUnk_0b = 0;
+    a0->mUnk_00 = 0;
+    for (s32 v1 = 0; v1 < 4; v1++) {
+        a0->mUnk_0d[v1] = 0xff;
+        a0->mUnk_11[v1] = 0xff;
+    }
     return a0;
 }
 
@@ -539,8 +526,13 @@ s32 func_ov003_020e8a94(struct Unkov003_020e884c *a0, s32 a1) {
     return a0->mUnk_11[a1];
 }
 
+struct P020e8c3c {
+    s32 x, y;
+};
+
 struct Unkov003_020e8aa0 {
-    /* 00 */ u8 pad_00[0x8];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 pad_0a[0x1];
     /* 0b */ u8 mUnk_0b;
@@ -548,7 +540,9 @@ struct Unkov003_020e8aa0 {
     /* 0d */ u8 pad_0d[0x4];
     /* 11 */ u8 mUnk_11[7];
     /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unkov003_020e78a0_4 mUnk_1c[1];
+    /* 1c */ struct Unkov003_020e78a0_4 mUnk_1c[4];
+    /* cc */ CCaptureDeltaPolygon mUnk_cc;
+    /* 13c */ struct P020e8c3c mUnk_13c[4];
 };
 
 static inline struct Unkov003_020de054_6 *find020e8c3c(struct Unkov003_0211e230_22 *v2, s32 v4) {
@@ -602,9 +596,6 @@ void func_ov003_020e8aa0(struct Unkov003_020e8aa0 *a0) {
 s32 func_0202208c(...);
 s32 func_020220cc(...);
 
-struct P020e8c3c {
-    s32 x, y;
-};
 void func_ov003_020e8c3c(s32 a0, s32 a1) {
     struct Unkov003_020e8aa0 *o = (struct Unkov003_020e8aa0 *) a0;
     struct Unkov003_0211e230_22 *v2 = (Unkov003_0211e230_22 *) (data_ov003_0211e230);
@@ -639,15 +630,14 @@ void func_ov003_020e8c3c(s32 a0, s32 a1) {
         s32 v13 = v10 == v3 - 1 ? sp28[0] : sp28[v10 + 1];
         struct Unkov003_020de054_6 *v15 = find020e8c3c(v2, v12);
         find020e8c3c(v2, v13);
-        u8 *e = (u8 *) a0 + 0x1c + v12 * 0x2c;
+        struct Unkov003_020e78a0_4 *e = &o->mUnk_1c[v12];
         func_ov003_020e78a0(e);
-        *(s32 *) ((u8 *) a0 + v12 * 0x2c + 0x40) = 1;
+        o->mUnk_1c[v12].mUnk_24 = 1;
         ((CCaptureDeltaLine *) e)
-            ->func_ov003_020e7b3c((Unk020031ac *) ((P020e8c3c *) ((u8 *) a0 + 0x13c) + v12),
-                                  (Unk020031ac *) ((P020e8c3c *) ((u8 *) a0 + 0x13c) + v13));
+            ->func_ov003_020e7b3c((Unk020031ac *) &o->mUnk_13c[v12], (Unk020031ac *) &o->mUnk_13c[v13]);
         P020e8c3c *q = sp8;
-        q[v10] = ((P020e8c3c *) ((u8 *) a0 + 0x13c))[v12];
-        v9 += *(s16 *) ((u8 *) v15 + 0xe);
+        q[v10] = o->mUnk_13c[v12];
+        v9 += v15->mUnk_0e;
     }
     data_020b617c.func_0202208c(0x175);
     data_020b617c.func_020220cc(0x21d, 0x40);
@@ -656,9 +646,9 @@ void func_ov003_020e8c3c(s32 a0, s32 a1) {
         v13 = 0x1800;
     }
     o->mUnk_08 = (v9 * 0x8) * (s32) ((((s64) v13 * 0x2800) + 0x800) >> 12) >> 0xc;
-    ((CCaptureDeltaPolygon *) (((s32) a0 + 0xcc)))->func_ov003_020e7bac((Unk020031ac *) sp8, o->mUnk_18);
-    *(s32 *) ((u8 *) a0) = 2;
-    *(s32 *) ((u8 *) a0 + 4) = 0xa0;
+    o->mUnk_cc.func_ov003_020e7bac((Unk020031ac *) sp8, o->mUnk_18);
+    o->mUnk_00 = 2;
+    o->mUnk_04 = 0xa0;
 }
 
 struct Unkov003_020e8eb8C_2 {
@@ -817,8 +807,9 @@ void func_ov003_020e9164(struct Unkov003_020e88ec *a0, s32 a1, struct Unkov003_0
 }
 
 s32 func_ov003_020e91c0(struct Unkov003_020e88ec *a0, u32 a1) {
-    if (*(u8 *) ((u8 *) a0 + a1 + 0x11) == 0xff) {
+    if (a0->mUnk_11[a1] == 0xff) {
         return 0;
     }
-    return a1 * 0x2c + ((s32) a0 + 0x1c) + 0xc;
+    struct Unkov003_020e78a0 *v1 = &a0->mUnk_1c[a1];
+    return (s32) &v1->mUnk_0c;
 }

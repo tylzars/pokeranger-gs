@@ -184,7 +184,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 }
                 s32 c[2];
                 struct Unkov003_0211df3c *d = data_ov003_0211e234;
-                func_02012f04((struct Unk02012f04_2 *) c, (struct Unk02012f04B_2 *) b);
+                func_02012f04((struct Unk02012f04_2 *) c, (CActorManage *) b);
                 struct Unkov003_020d1670Z *e;
                 while ((e = (struct Unkov003_020d1670Z *) (void *) func_02012f54((struct Unk02012f04_2 *) c)) != 0) {
                     s32 f = e->mUnk_08 & 0xff;

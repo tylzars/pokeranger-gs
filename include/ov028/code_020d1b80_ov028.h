@@ -142,7 +142,8 @@ public:
     /* e1e4 */ s32 mUnk_e1e4;
     /* e1e8 */ s32 mUnk_e1e8;
     /* e1ec */ s32 mUnk_e1ec;
-    /* e1f0 */ u8 pad_e1f0[0x8];
+    /* e1f0 */ s32 mUnk_e1f0;
+    /* e1f4 */ s32 mUnk_e1f4;
     /* e1f8 */ s32 mUnk_e1f8;
     /* e1fc */ s32 mUnk_e1fc;
     /* e200 */ s32 mUnk_e200;

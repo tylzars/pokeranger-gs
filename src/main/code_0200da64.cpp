@@ -126,7 +126,7 @@ void func_0200dc70(s32 a0) {
         func_0200e2f8((struct Unk0200e018_3 *) self->mUnk_97f0);
         func_0200e320((struct Unk0200e018_3 *) self->mUnk_97f0);
     }
-    func_020224ac((struct Unk020221d0 *) &data_020b61b0, 1);
+    func_020224ac(&data_020b61b0, 1);
     func_0200badc((struct Unk0200b91c *) &data_020aa7d4);
     func_0200badc(&data_020aa7d4[1]);
     func_0200e348((struct Unk0200e018_3 *) self->mUnk_97f0);

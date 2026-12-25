@@ -47,6 +47,7 @@ struct Unkov003_020e461c {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ CCaptureDeltaLine mUnk_1c[4];
     /* cc */ CCaptureDeltaPolygon mUnk_cc;
+    /* 13c */ Unk020031ac mUnk_13c[4];
 };
 
 void func_ov003_020e884c(struct Unkov003_020e884c *a0);

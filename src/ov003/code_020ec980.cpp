@@ -75,7 +75,7 @@ struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, struct Unkov003_020ead48
     u8 sp8[8];
 
     func_02012f04((struct Unk02012f04_2 *) sp8,
-                  (struct Unk02012f04B_2 *) (*(struct Unkov003_0211e22c_14 **) &data_ov003_0211e22c));
+                  (CActorManage *) (*(struct Unkov003_0211e22c_14 **) &data_ov003_0211e22c));
     v1 = 0;
     v2 = 0x400000;
     for (v3 = (struct Unkov003_020ec980B **) func_02012f54((struct Unk02012f04_2 *) sp8); v3;

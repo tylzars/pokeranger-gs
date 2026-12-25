@@ -18,19 +18,8 @@ struct Unk02052688B {
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
 };
-struct Unk0205209cZ;
+class CActorEffect;
 struct Unk020523b8Z;
-
-struct Unk0205209cZ {
-    /* 000 */ u8 pad_00[0x1e9];
-    /* 1e9 */ u8 mUnk_1e9;
-    /* 1ea */ u8 pad_1ea[0xe];
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ s32 pad_1fc[21];
-    /* 250 */ s32 mUnk_250;
-    /* 254 */ s32 pad_254[2];
-    /* 25c */ u8 mUnk_25c;
-};
 
 struct Unk020523b8Z {
     /* 000 */ void *mUnk_00;
@@ -117,7 +106,7 @@ public:
 };
 
 void func_02051c24(s32 a0);
-void func_0205209c(struct Unk0205209cZ *a0);
+void func_0205209c(CActorEffect *a0);
 struct Unk020523b8Z *func_020523b8(s32 a0);
 void func_020525fc(void);
 void func_02052600(void);

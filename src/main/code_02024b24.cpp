@@ -78,5 +78,5 @@ void *func_02024c78(s32 a0, s32 a1) {
     if (a1 == 0x10c - v1) {
         v1 = 0x2125;
     }
-    return func_02029a94((struct Unk02029a94Y *) (a0 + 0x4e8), v1);
+    return func_02029a94((UnkStruct_02029a00 *) (a0 + 0x4e8), v1);
 }

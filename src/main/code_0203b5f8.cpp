@@ -108,7 +108,7 @@ void CEnvEffectEmitPrim::func_v7(struct Unk02033348B *a1) {
     if (a0->mUnk_1c == 0) {
         ((CEnvEffectBase *) a0)->func_02029298(&a0->mUnk_a8);
     } else {
-        func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+        func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
     }
     a0->mUnk_cc.mUnk_00 = 0;
     a0->mUnk_cc.mUnk_02 = 0;
@@ -122,7 +122,7 @@ void CEnvEffectEmitPrim::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_cc.mUnk_10 = a0->mUnk_80;
     a0->mUnk_cc.mUnk_12 = a0->mUnk_84;
     if (a0->mUnk_28 == 0) {
-        func_020293ec((struct Unk02029290 *) a0, &a0->mUnk_cc, 0);
+        func_020293ec((CEnvEffectBase *) a0, &a0->mUnk_cc, 0);
     } else {
         ((CEnvEffectBase *) a0)->func_02029424(&a0->mUnk_cc, 0);
     }
@@ -364,7 +364,7 @@ void CEnvEffectEmitPrim::func_v8(u32 a1) {
         a0->mUnk_104 = a0->mUnk_108;
         if (flag == 1) {
             a0->mUnk_a8.mUnk_18 = a0->mUnk_1f8.mUnk_04;
-            func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+            func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
             func_02031148((struct Unk02030fe4 *) a0->mUnk_1a8);
             a0->mUnk_cc.mUnk_0a = a0->mUnk_1b0;
             a0->mUnk_cc.mUnk_08 = a0->mUnk_1b2;
@@ -613,8 +613,8 @@ void CEnvEffectRoar::func_v7(struct Unk02033348B *a1) {
 
     a0->mUnk_f8 = p1->mUnk_10;
     a0->mUnk_fc = p1->mUnk_14;
-    ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
-    ::func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) p1->mUnk_00, p1->mUnk_04);
+    ::func_02029678((CEnvEffectBase *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    ::func_02029624((CEnvEffectBase *) a0, (Unk020292c4B *) p1->mUnk_00, p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0 *) p1->mUnk_10);
     for (v1 = 0; v1 < 4; v1++) {
         v2 = p1->mUnk_2c[v1];

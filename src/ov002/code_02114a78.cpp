@@ -256,9 +256,9 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     v2 = v1->vfunc_74();
     v3 = func_v11(a1);
     ((struct Unkov002_0211518cU *) func_v41(a1))->mUnk_148 = 0;
-    func_ov002_020ea354((struct Unkov002_020ea354 *) func_v13(a1));
+    func_ov002_020ea354((UnkStruct_020ea1a0 *) func_v13(a1));
     v4 = func_v13(a1);
-    func_ov002_020ea29c((struct Unkov002_020ea270 *) v4, v3, (struct Unkov002_020ea29c *) func_v41(a1));
+    func_ov002_020ea29c((UnkStruct_020ea1a0 *) v4, v3, (CFieldCompanionState *) func_v41(a1));
     v5 = func_v39(a1);
     v5->func_v3(1);
     if (a2 < 0) {

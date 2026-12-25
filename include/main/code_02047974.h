@@ -58,7 +58,6 @@ public:
     virtual s32 func_v13();
     virtual void func_02047974();
 
-    /* 89c */ u8 pad_89c[0x10];
     /* 8ac */ u8 mUnk_8ac;
     /* 8b0 */ CCommuWireless mUnk_8b0;
     /* b04 */ u8 pad_b04[0x4];

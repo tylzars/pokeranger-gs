@@ -29,7 +29,7 @@ void *data_ov004_022f0270[4];
 OSMessageQueue data_ov004_022f0280;
 WMBssDesc data_ov004_022f02a0 __attribute__((aligned(32)));
 
-s32 func_ov004_02278e8c(s32 (*a0)(...), s32 (*a1)(...)) {
+s32 func_ov004_02278e8c(void *(*a0)(u32), void (*a1)(void *)) {
     s32 v1;
     OSIntrMode v2;
     s32 b0;
@@ -47,7 +47,7 @@ s32 func_ov004_02278e8c(s32 (*a0)(...), s32 (*a1)(...)) {
     if (data_ov004_022f0260.mUnk_08 == 0) {
         return v1 - 2;
     }
-    if (func_ov004_02279928(func_ov004_02278e64, data_ov004_022f0260.mUnk_08, 0x5890) == 0) {
+    if (func_ov004_02279928(func_ov004_02278e64, (s32) data_ov004_022f0260.mUnk_08, 0x5890) == 0) {
         v1 = 0;
     }
     while (v1 != 0) {

@@ -8,7 +8,6 @@
 struct Unkov003_02112c34Y;
 struct Unkov003_02113290X;
 struct Unkov003_02113290Y;
-struct Unkov003_02113450;
 
 struct Unkov003_02113290X {
     /* 00 */ s32 pad_00[34];
@@ -48,14 +47,8 @@ public:
     /* 630 */ s32 mUnk_630;
 };
 
-struct Unkov003_02113450 {
-    /* 000 */ u8 pad_00[0x580];
-    /* 580 */ struct Unk0200a910 mUnk_580;
-    /* 5d8 */ struct Unk0200a910 mUnk_5d8;
-};
-
 void func_ov003_02112c34(struct Unkov003_02112c34Y *a0);
-void func_ov003_02113450(struct Unkov003_02113450 *a0, s32 a1);
+void func_ov003_02113450(CSkyUpperFreeFlight *a0, s32 a1);
 void func_ov003_02113520(s32 a0, s32 a1, s32 a2);
 void func_ov003_02113688(s32 a0);
 void func_ov003_021137b0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);

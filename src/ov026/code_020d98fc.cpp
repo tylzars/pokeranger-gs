@@ -362,7 +362,7 @@ void func_ov026_020da128(struct Unkov026_020da128Z *a0) {
 
 void CMultiPlayLevelUpScene::func_ov026_020da188(s32 a1, s32 a2) {
     if (a2 != 0) {
-        ((CMultiPlayMenuScene *) this)->func_020624f8(0xf2);
+        func_020624f8(0xf2);
     }
     ((CMultiPlayLevelUpScene *) this)->mUnk_251c = a1;
     switch (a1) {

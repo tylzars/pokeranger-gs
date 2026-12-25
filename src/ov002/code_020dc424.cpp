@@ -553,7 +553,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
                 func_ov002_020dd59c(a1);
                 func_ov002_020dd0b8(this, a1);
                 func_ov002_020de71c();
-                if (func_02022610((struct Unk02022610_2 *) &data_020b61b0, 0) != 0) {
+                if (func_02022610(&data_020b61b0, 0) != 0) {
                     data_020b61b0.func_020224f0(0, 16, 1);
                 }
                 mUnk_2c4 = 20;

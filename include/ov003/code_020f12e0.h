@@ -6,6 +6,8 @@
 #include "main/code_0205167c.h"
 #include "ov003/code_020edb9c.h"
 
+class CCapturePokemonState;
+
 struct Unk020108b8_10;
 struct Unkov003_020f0fa4_7;
 struct Unk01ff8050B;
@@ -101,12 +103,12 @@ struct Unkov003_020f0b38C {
 
 struct Unkov003_020f158cZ {
     /* 000 */ s32 pad_00[455];
-    /* 71c */ CCapturePokemon *mUnk_71c;
+    /* 71c */ class CCapturePokemonState *mUnk_71c;
 };
 
 void func_ov003_020f147c(struct Unkov003_020f147c *a0, s32 a1);
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1);
-void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, CCapturePokemon *a1);
+void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, CCapturePokemonState *a1);
 void func_ov003_020f1720(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020f1904(CCapturePokemon *a0, s32 a1);
 void func_ov003_020f1d14(struct Unkov003_020f0fa4Z *a0);

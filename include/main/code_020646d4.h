@@ -12,17 +12,13 @@ struct Unk02064210Y;
 struct Unk02064210Z;
 struct Unk02064640;
 struct Unk02064774Z;
-struct Unk020647a4Z;
 struct Unk0206486cZ;
 struct Unk020648e8Z;
-struct Unk02064910X;
-struct Unk02064910Y;
 struct Unk02064910Z;
 struct Unk02064954X;
 struct Unk02064954Z;
 struct Unk020649acZ;
 struct Unk02064a08Z;
-struct Unk02064a98Z;
 struct Unk02064ac0Z;
 struct Unk02064af0Z;
 struct Unk02064bf4Z;
@@ -83,11 +79,6 @@ struct Unk02064774Z {
     /* 25c */ s32 mUnk_25c;
 };
 
-struct Unk020647a4Z {
-    /* 00 */ s32 pad_00[13];
-    /* 34 */ s32 (*mUnk_34)(...);
-};
-
 struct Unk0206486cZ {
     /* 000 */ s32 pad_00[152];
     /* 260 */ s32 mUnk_260;
@@ -97,16 +88,6 @@ struct Unk020648e8Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02064910X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02064910Y {
-    /* 00 */ s32 pad_00[10];
-    /* 28 */ s32 (*mUnk_28)(...);
 };
 
 struct Unk02064910Z {
@@ -140,11 +121,6 @@ struct Unk02064a08Z {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
-
-struct Unk02064a98Z {
-    /* 00 */ s32 pad_00[13];
-    /* 34 */ s32 (*mUnk_34)(...);
 };
 
 struct Unk02064ac0Z {
@@ -236,7 +212,7 @@ struct Unk02064f0cZ {
     ~Unk02064f0cZ();
     /* 00 */ s32 mUnk_00[1];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[9];
+    /* 08 */ s32 mUnk_08[9];
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
 };
@@ -262,7 +238,7 @@ s32 func_02064a60(s32 *a0);
 s32 func_02064a98(s32 *a0);
 s32 func_02064ac0(struct Unk02064ac0Z *a0);
 s32 func_02064af0(struct Unk02064af0Z *a0);
-s32 func_02064b6c(s32 a0);
+s32 func_02064b6c(struct Unk02064640 *a0);
 s32 func_02064bac(s32 *a0);
 s32 func_02064bd0(s32 *a0);
 s32 func_02064bf4(struct Unk02064bf4Z *a0);

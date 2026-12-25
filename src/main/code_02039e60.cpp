@@ -304,7 +304,7 @@ void CEnvEffectWaterGameFilter::func_v7(struct Unk02033348B *a1) {
     CEnvEffectFilterBase::func_v28((struct Unk02033348B *) b1);
     a0->mUnk_a8.mUnk_08 = 3;
     a0->mUnk_a8.mUnk_0c = 0;
-    func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+    func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
     a0->mUnk_e8 = 0;
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
     func_02030cc8(1, (struct Unk02030ad0B *) &a0->mUnk_130);
@@ -356,7 +356,7 @@ void CEnvEffectWaterGameFilter::func_v27() {
         a0->mUnk_e8 = 0;
     }
     a0->mUnk_a8.mUnk_18 = a0->mUnk_130.mUnk_04;
-    func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+    func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
     v2 = a0->mUnk_ec + 1;
     v3 = v2 << 0xc;
     s32 k = 0x80000;
@@ -543,12 +543,12 @@ void CEnvEffectEventSign::func_v7(struct Unk02033348B *a1) {
         a0->mUnk_114[v1] = p1->mUnk_3c[v1];
         v1++;
     }
-    ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    ::func_02029678((CEnvEffectBase *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     a0->mUnk_f8 = p1->mUnk_10;
     a0->mUnk_fc = p1->mUnk_14;
     a0->mUnk_74 = a0->mUnk_f8->mUnk_06;
     ((UnkVirtuals *) a0)->func_v5(p1->mUnk_74);
-    ::func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) p1->mUnk_00[0], p1->mUnk_04);
+    ::func_02029624((CEnvEffectBase *) a0, (Unk020292c4B *) p1->mUnk_00[0], p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0 *) p1->mUnk_10);
     func_020305c4((struct Unk020305c4 *) a0->mUnk_fc, (struct Unk020305c4B *) a0->mUnk_124);
     func_02030ad0((struct Unk02030ad0 *) a0->mUnk_f8, (struct Unk02030ad0B *) a0->mUnk_164, 1);

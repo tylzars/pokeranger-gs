@@ -282,7 +282,7 @@ CMultiPlayMenuScene::CMultiPlayMenuScene(s32 a1) {
     mUnk_23b8 = a1;
     mUnk_23bc = 1;
     mUnk_23c0 = 0;
-    mUnk_2398 = (struct Unk020bd31c *) &data_020aa770;
+    mUnk_2398 = &data_020aa770;
     mUnk_239c = &data_020b617c;
 }
 
@@ -312,7 +312,7 @@ void CMultiPlayMenuScene::func_v10() {
 }
 
 void CMultiPlayMenuScene::func_v12() {
-    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_10);
+    func_02017d5c(&mUnk_10);
     func_02009094((struct Unk02009064 *) mUnk_2398);
     func_v23();
 }

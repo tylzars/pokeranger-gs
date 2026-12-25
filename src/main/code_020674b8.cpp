@@ -181,70 +181,38 @@ void func_02067748(s32 *a0) {
     func_02067948(data_020c21cc, *a0);
 }
 
-void func_02067768(s32 (****a0)(...)) {
-    s32 (***v1)(...);
-
-    v1 = *a0;
-    (*(*v1))(v1);
-}
-
-struct Unk02067780C {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
+// the object behind the handle the table functions data_020a96b0[17..22] are given
+struct IUnk02067768 {
+    virtual void func_v0() = 0;
+    virtual void func_v1(void *a1, s32 a2) = 0;
+    virtual void func_v2() = 0;
+    virtual void func_v3() = 0;
+    virtual void func_v4(s32 a1, void *a2, s32 a3) = 0;
+    virtual void func_v5() = 0;
 };
 
-void func_02067780(struct Unk02067780C ***a0, s32 a1) {
-    struct Unk02067780C **v1;
-
-    v1 = *a0;
-    ((UnkVirtuals *) v1)->func_v1(a0 + 1, a1 - 1);
+void func_02067768(IUnk02067768 **a0) {
+    (*a0)->func_v0();
 }
 
-void func_020677a8(struct Unk01ff8050B ***a0) {
-    struct Unk01ff8050B **v1;
-
-    v1 = *a0;
-    (*v1)->mUnk_08(v1);
+void func_02067780(IUnk02067768 **a0, s32 a1) {
+    (*a0)->func_v1(a0 + 1, a1 - 1);
 }
 
-void func_020677c0(struct Unk01ff8050B ***a0) {
-    struct Unk01ff8050B **v1;
-
-    v1 = *a0;
-    (*v1)->mUnk_0c(v1);
+void func_020677a8(IUnk02067768 **a0) {
+    (*a0)->func_v2();
 }
 
-struct Unk020677d8C_2 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
-struct Unk020677d8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk020677d8D **mUnk_04;
-    /* 08 */ struct Unk020677d8C_2 mUnk_08;
-};
-
-struct Unk020677d8D {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
+void func_020677c0(IUnk02067768 **a0) {
+    (*a0)->func_v3();
+}
 
 void func_020677d8(struct Unk020677d8 *a0, s32 a1) {
-    struct Unk020677d8D **v1;
-    s32 v2;
-    struct Unk020677d8C_2 *v3;
-
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_00;
-    v3 = &a0->mUnk_08;
-    ((UnkVirtuals *) v1)->func_v4(v2, v3, a1 - 2);
+    a0->mUnk_04->func_v4(a0->mUnk_00, &a0->mUnk_08, a1 - 2);
 }
 
-void func_02067800(struct Unk01ff8050B ***a0) {
-    struct Unk01ff8050B **v1;
-
-    v1 = *a0;
-    (*v1)->mUnk_14(v1);
+void func_02067800(IUnk02067768 **a0) {
+    (*a0)->func_v5();
 }
 
 struct Unk02067818_2 {

@@ -18,7 +18,8 @@ struct Unkov003_020d7df0B {
 
 struct Unkov003_020d892cB {
     /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x3];
+    /* 1 */ u8 pad_01[0x1];
+    /* 2 */ u16 mUnk_02;
 };
 
 class CCaptureUpperResultScreen : public UnkStruct_02112d98 {

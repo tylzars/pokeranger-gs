@@ -817,8 +817,8 @@ void CCaptureContext::func_v3() {
     if (((CCaptureContext *) a0)->func_ov003_020d4088() == 0) {
         func_02056808((s32) &data_020bd2c4);
     }
-    ((UnkStruct_020287f4 *) (&data_020b6468))->func_02023108();
-    ((CCaptureBG *) (&data_020b7b38))->func_02041adc();
+    ((UnkStruct_020287f4 *) &data_020b6468)->func_02023108();
+    ((CCaptureBG *) (((struct Unk020b7b38_4 *) &data_020b7b38)))->func_02041adc();
     func_ov003_020e472c((struct Unkov003_020e472cY *) data_ov003_0211e224.mUnk_0c);
     v4 = (Unkov003_0211e22c_8 *) (data_ov003_0211e224.mUnk_08);
     v4->mUnk_00->mUnk_10(v4);

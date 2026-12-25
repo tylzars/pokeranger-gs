@@ -264,7 +264,7 @@ void func_ov002_020f1a90(CFieldTargetObject *self, CFieldContext *a1) {
     s32 found = 0;
     if (v1 != 0) {
         struct Unkov002_020f1a90_111 sp18;
-        func_02012f04((struct Unk02012f04_2 *) &sp18, (struct Unk02012f04B_2 *) v1);
+        func_02012f04((struct Unk02012f04_2 *) &sp18, (CActorManage *) v1);
         while (has020f1a(&sp18)) {
             CActor *v5 = (CActor *) func_02012f54((struct Unk02012f04_2 *) &sp18);
             if (v5 && v5->mUnk_04_0 != 0) {
@@ -383,7 +383,7 @@ void CFieldTargetObjectDropItem::func_v49(void *a1, s32 a2) {
     s32 found = 0;
     if (v1 != 0) {
         struct Unkov002_020f1a90_111 sp18;
-        func_02012f04((struct Unk02012f04_2 *) &sp18, (struct Unk02012f04B_2 *) v1);
+        func_02012f04((struct Unk02012f04_2 *) &sp18, (CActorManage *) v1);
         while (has020f1a(&sp18)) {
             CActor *v5 = (CActor *) func_02012f54((struct Unk02012f04_2 *) &sp18);
             if (v5 && v5->mUnk_04_0 != 0) {

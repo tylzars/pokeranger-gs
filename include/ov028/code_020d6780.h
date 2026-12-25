@@ -10,7 +10,6 @@ struct Unk020291bcB;
 class CDemoLargeBmpMap;
 struct Unkov028_020d6becB;
 struct Unkov028_020d6cb0;
-struct Unkov028_020d7404;
 struct Unkov028_020d7404B;
 
 class CDemoLargeBmpMapLayerPlane : public CDrawable {
@@ -44,12 +43,6 @@ struct Unkov028_020d6cb0 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unkov028_020d7404 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ struct Unkov028_020d7404B *mUnk_0c;
-    /* 10 */ u8 pad_10[0x14];
-};
-
 struct Unkov028_020d7404B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -79,20 +72,7 @@ public:
     /* 20 */ s32 mUnk_20;
 };
 
-struct Unkov028_020d6780 {
-    /* 0000 */ u8 pad_00[0xa8];
-    /* 00a8 */ u8 mUnk_a8[0x2c];
-    /* 00d4 */ u8 pad_d4[0xd134];
-    /* d208 */ struct Unkov028_020d7404 mUnk_d208[4];
-    /* d298 */ struct Unkov028_020d7404B mUnk_d298[160];
-    /* e198 */ u8 pad_e198[0x4];
-    /* e19c */ u32 mUnk_e19c[5];
-    /* e1b0 */ u8 pad_e1b0[0x40];
-    /* e1f0 */ s32 mUnk_e1f0;
-    /* e1f4 */ s32 mUnk_e1f4;
-};
-
 void func_ov028_020d692c(CDemoLargeBmpMap *a0);
 void func_ov028_020d6c9c(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_ov028_020d6ce4(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3);
-void func_ov028_020d7404(struct Unkov028_020d7404 *a0, struct Unkov028_020d7404B *a1, s32 a2);
+void func_ov028_020d7404(CDemoLargeBmpMapLayerObjects *a0, struct Unkov028_020d7404B *a1, s32 a2);

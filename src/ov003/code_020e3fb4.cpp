@@ -63,7 +63,7 @@ s32 func_ov003_020e3fb4(s32 a0, s32 a1) {
         return 0;
     }
     v8 = (s32) data_ov003_0211e234;
-    func_02012f04((struct Unk02012f04_2 *) spc, (struct Unk02012f04B_2 *) data_ov003_0211e22c);
+    func_02012f04((struct Unk02012f04_2 *) spc, (CActorManage *) data_ov003_0211e22c);
     v9 = func_02012f54((struct Unk02012f04_2 *) spc);
     switch (v9) {
         case 0:
@@ -189,7 +189,7 @@ s32 func_ov003_020e413c(struct Unkov003_020e27c0 *a0, struct Unkov003_020e27c0B 
         } else {
             v9 = func_ov003_020e2908((void *) a0, (struct Unkov003_020e2908Z *) a1);
         }
-        func_02012f04((struct Unk02012f04_2 *) spc, (struct Unk02012f04B_2 *) v3);
+        func_02012f04((struct Unk02012f04_2 *) spc, (CActorManage *) v3);
         v11 = (struct Unkov003_020e413cY *) func_02012f54((struct Unk02012f04_2 *) spc);
         if (v11) {
             do {
@@ -248,7 +248,7 @@ s32 func_ov003_020e433c(s32 a0, struct Unkov003_020e433c *a1) {
         v3 = a1->mUnk_04;
         v4 = a1->mUnk_02;
         func_02012f04((struct Unk02012f04_2 *) sp4,
-                      (struct Unk02012f04B_2 *) (*(struct Unkov003_0211e22c_12 **) &data_ov003_0211e22c));
+                      (CActorManage *) (*(struct Unkov003_0211e22c_12 **) &data_ov003_0211e22c));
         v5 = (struct Unkov003_020e433cZ *) func_02012f54((struct Unk02012f04_2 *) sp4);
         if (v5) {
             v6 = v4;

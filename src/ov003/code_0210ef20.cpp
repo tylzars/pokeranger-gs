@@ -178,33 +178,6 @@ struct Unkov003_02102004_2 {
     /* 58 */ s32 mUnk_58;
 };
 
-struct Unkov003_0210eda8 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov003_0210f230_2 **mUnk_08;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ struct Unkov003_02102004_2 mUnk_4c;
-    /* a8 */ u8 pad_a8[0x4];
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-};
-
 struct Unkov003_0210f230_2 {
     /* 000 */ struct Unkov003_0210ef20 *mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -248,7 +221,7 @@ static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct Unkov0
     a0->mUnk_1dc = a1.mUnk_08;
 }
 
-void func_ov003_0210ef20(struct Unkov003_0210eda8 *a0) {
+void func_ov003_0210ef20(CSkyEnvEffectManage *a0) {
     struct Unkov003_02100a38_2 *v1 = (*(struct Unkov003_02123148_3 *) &data_ov003_02123148).mUnk_00;
     CSkyEnvEffect *v2 = (CSkyEnvEffect *) func_ov003_0210eee4((struct Unkov003_0210eda8_2 *) a0);
     s32 x = data_020c20bc_inline(0x41) - 0x20;
@@ -297,7 +270,7 @@ void func_ov003_0210ef20(struct Unkov003_0210eda8 *a0) {
     }
 }
 
-void func_ov003_0210f150(struct Unkov003_0210eda8 *a0) {
+void func_ov003_0210f150(CSkyEnvEffectManage *a0) {
     s32 v1;
 
     ((CSkyEnvEffectManage *) a0)->func_ov003_0210f1c0();

@@ -922,7 +922,7 @@ s32 func_ov003_020d1670(s32 a0) {
     s32 v1;
     u8 b0[8];
 
-    func_02012f04((struct Unk02012f04_2 *) b0, (struct Unk02012f04B_2 *) &data_ov003_02122174);
+    func_02012f04((struct Unk02012f04_2 *) b0, (CActorManage *) &data_ov003_02122174);
     v1 = 0;
     v2 = (struct Unkov003_020d1670Z *) (void *) func_02012f54((struct Unk02012f04_2 *) b0);
     if (v2) {

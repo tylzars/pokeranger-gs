@@ -33,7 +33,7 @@ void func_ov003_020e9ebc(struct Unkov003_020ea56cV *a0) {
 
     v1 = a0->mUnk_f4;
     if (v1 != 0) {
-        func_02052f98((struct Unk02052da4_60 *) v1);
+        func_02052f98(v1);
         a0->mUnk_f4 = 0;
     }
     func_0200e588((struct Unk0200e724Z *) &a0->mUnk_4b4);

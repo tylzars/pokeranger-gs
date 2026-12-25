@@ -162,7 +162,7 @@ void CActorEffectPokemonSkill::func_02056fa4(Unk02056f20B *a1) {
     if (a1->mUnk_13 != 0) {
         func_v6();
         func_v27();
-        func_0205209c((struct Unk0205209cZ *) this);
+        func_0205209c(this);
         func_v5(1, 0);
         v2 = a1->mUnk_1c;
         while (v2 > 0) {

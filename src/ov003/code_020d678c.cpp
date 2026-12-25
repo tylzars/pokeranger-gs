@@ -17,7 +17,7 @@
 #include "gx_inlines.h"
 
 void CCaptureUpperNormalScreen::func_v6() {
-    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_08);
+    func_02017d5c(&mUnk_08);
     func_020091b0(&data_020aa770, 0x10000ea);
     func_020091b0(&data_020aa770, 0x100010c);
     GXS_SetGraphicsMode(0);

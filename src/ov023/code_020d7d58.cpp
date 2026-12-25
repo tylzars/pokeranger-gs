@@ -61,14 +61,14 @@ void CWaterEnvEffect::func_v2(s32 a1) {
         s32 x;
         s32 y;
     };
-    if (func_ov023_020d5b18((struct Unkov023_020d5b18_2 *) this, 0) == 1) {
+    if (func_ov023_020d5b18(this, 0) == 1) {
         func_v7();
     } else {
         v2 = (Unkov023_020d7d58Z *) (func_v11());
         R6Pair rp = *(R6Pair *) &v2->mUnk_00;
         func_v9(rp.x, rp.y + mUnk_1f0);
     }
-    ::func_0201046c((struct Unk0201046cY *) this, a1);
+    func_0201046c(a1);
 }
 
 CWaterEnvEffect::~CWaterEnvEffect() {}
@@ -81,14 +81,12 @@ Unkov023_020d7dfc::~Unkov023_020d7dfc() {
     func_ov023_020d7ea8(this);
 }
 
-typedef s32 (*FN)(...);
-
 void func_ov023_020d7e3c(s32 a0, s32 a1) {
-    FN **v2;
+    CBinaryFileLoadManage *v2;
 
-    v2 = (*(FN * *volatile *) &data_020aa2d4);
-    ((UnkVirtuals *) ((*(FN * *volatile *) &data_020aa2d4)))->func_v0(a0, a1, 0, 0);
-    ((UnkVirtuals *) v2)->func_v0(a0 + 0x18, 0x512, 0, 0);
+    v2 = data_020aa2d4;
+    data_020aa2d4->func_v0((void *) a0, a1, 0, 0);
+    v2->func_v0((void *) (a0 + 0x18), 0x512, 0, 0);
     func_02065940((struct Unk02065940 *) (a0 + 0x30), (u8 *) (a0 + 0x54), 0x80);
 }
 

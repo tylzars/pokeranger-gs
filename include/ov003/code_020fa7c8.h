@@ -90,7 +90,7 @@ public:
     /* 00c */ s32 mUnk_0c;
     /* 010 */ UnkStruct_0200ab40 mUnk_10;
     /* 088 */ CG2DCell mUnk_88;
-    /* 110 */ struct Unk01ff8050B **mUnk_110;
+    /* 110 */ class COBJText *mUnk_110;
 };
 
 struct Unkov003_020fb218B {

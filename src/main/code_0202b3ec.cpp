@@ -110,7 +110,7 @@ void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
     struct Unk0202b3ecY sp10;
 
     a0->mUnk_ec = p1->mUnk_28;
-    ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_14, p1->mUnk_18, 0);
+    ::func_02029678((CEnvEffectBase *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_14, p1->mUnk_18, 0);
     a0->mUnk_88 = p1->mUnk_08;
     a0->mUnk_8c = p1->mUnk_0c;
     a0->mUnk_90 = p1->mUnk_14;
@@ -143,7 +143,7 @@ void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
     sp10.mUnk_0e = a0->mUnk_94;
     sp10.mUnk_10 = a0->mUnk_80;
     sp10.mUnk_12 = a0->mUnk_84;
-    func_020293ec((struct Unk02029290 *) a0, (struct Unk020293ecB *) &sp10, 0);
+    func_020293ec((CEnvEffectBase *) a0, (struct Unk020293ecB *) &sp10, 0);
     v4 = a0->mUnk_ec;
     if (v4 == 0xf2 || v4 == 0xf5 || v4 == 0xf6) {
         a0->mUnk_f0 = 1;
@@ -342,7 +342,7 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
                             G3_MtxMode(1);
                             a0->mUnk_a8.mUnk_14 = (0x20 - v3);
                             a0->mUnk_a8.mUnk_18 = v5->mUnk_0c;
-                            func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+                            func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
                             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
                             G3_PushMtx();
                             v9 = a0->mUnk_98 * 0x1000;

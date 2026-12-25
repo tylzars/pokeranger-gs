@@ -486,10 +486,10 @@ void CSkyEnemyObject::func_v2(s32 a1) {
     func_ov003_02110f5c((struct Unkov003_02110f5cY *) this);
     func_ov003_02110ad4((struct Unkov003_02110ad4Z *) this);
     func_ov003_02110d1c((struct Unkov003_0210a16c *) this);
-    func_ov003_0210a6ac((struct Unkov003_0210a16c_2 *) this, 0, 0);
+    func_ov003_0210a6ac(this, 0, 0);
     CSkyActor::func_v2(a1);
     if (mUnk_1e8 & 1) {
-        func_ov003_0210a704((struct Unkov003_0210a704 *) this);
+        func_ov003_0210a704(this);
         func_02053858_inline4(mUnk_230, mUnk_230);
     }
     ((CSkyActorIcon *) &mUnk_258)->func_v0(a1);
@@ -542,7 +542,7 @@ void func_ov003_02110028(struct Unkov003_0210a16c_4 *a0) {
         v8 = a0->mUnk_754;
         a0->mUnk_1dc.mUnk_08 = v8 + a0->mUnk_768 * (a0->mUnk_760 - v8) / a0->mUnk_764;
         if ((a0->mUnk_1e8 & 0x10000) == 0) {
-            v9 = func_ov003_0210a634((struct Unkov003_0210a634 *) a0, (struct Unk0207178c *) &a0->mUnk_1dc);
+            v9 = func_ov003_0210a634((CSkyActor *) a0, (struct Unk0207178c *) &a0->mUnk_1dc);
             if (v9 <= 0 || v9 > 0x6000) {
                 a0->mUnk_1e8 = a0->mUnk_1e8 | 0x40000000;
             }
@@ -629,8 +629,7 @@ void func_ov003_0211019c(struct Unkov003_0211019cY *a0) {
     v4 = a0->mUnk_754;
     if (v3 != v4 && (a0->mUnk_1e8 & 0x10000) == 0) {
         a0->mUnk_1e4 = v4 + a0->mUnk_768 * (v3 - v4) / a0->mUnk_764;
-        v6 = (s32) (((s64) a0->mUnk_230 *
-                         func_ov003_0210a634((struct Unkov003_0210a634 *) a0, (struct Unk0207178c *) a0->mUnk_1dc) +
+        v6 = (s32) (((s64) a0->mUnk_230 * func_ov003_0210a634((CSkyActor *) a0, (struct Unk0207178c *) a0->mUnk_1dc) +
                      0x800) >>
                     12);
         a0->mUnk_214 = v6;

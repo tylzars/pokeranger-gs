@@ -13,9 +13,10 @@
 #include "main/code_02022000.h"
 #include "ov016/code_020d00c0_ov016.h"
 
-struct Unk02022414;
+class UnkStruct_020b61b0;
+
 void func_020224f0(void *a0, s32 a1, s32 a2, s32 a3);
-void func_020225a0(struct Unk02022414 *a0, s32 a1);
+void func_020225a0(UnkStruct_020b61b0 *a0, s32 a1);
 
 extern u8 data_ov016_020d208c[];
 extern u8 data_ov016_020d20f0[];
@@ -128,10 +129,10 @@ void CFieldMenuScene::func_v10() {
                   (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 0xa), 0x24, 2, 3, 1, 0);
     a0->mUnk_250c = -1;
     a0->mUnk_2508 = data_020bd32c.func_0205c418(0);
-    func_ov016_020d19e0((s32) a0);
+    func_ov016_020d19e0((CFieldMenuScene *) ((s32) a0));
     ((Unk0205f6d4 *) &a0->mUnk_239c)->func_0205f88c();
-    func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
-    func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
+    func_020225a0((UnkStruct_020b61b0 *) &data_020b61b0, 0);
+    func_020225a0((UnkStruct_020b61b0 *) &data_020b61b0, 1);
     func_020224f0(&data_020b61b0, 0, 0x1e, 1);
     func_020224f0(&data_020b61b0, 1, 0x1e, 1);
 }

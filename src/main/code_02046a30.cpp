@@ -328,7 +328,7 @@ void func_02046cc4(void *a0) {
     v3->mUnk_0a = (u32) (v4->mUnk_00[v5] << 0x1f) >> 0x1f;
 }
 
-s32 func_02046d68(struct Unk02045bb4_2 *a0) {
+s32 func_02046d68(CCommuScene *a0) {
     s32 v1;
 
     v1 = a0->mUnk_89c;

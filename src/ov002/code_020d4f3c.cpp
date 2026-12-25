@@ -426,7 +426,7 @@ void func_ov002_020d4f3c(struct Unkov002_020d4140_5 *a0) {
     v1 = (CActorManage *) &a0->mUnk_22fc;
     v1->func_02012868();
     func_0200e588((struct Unk0200e724Z *) &a0->mUnk_22c4);
-    func_ov002_020ea354((struct Unkov002_020ea354 *) &a0->mUnk_130);
+    func_ov002_020ea354((UnkStruct_020ea1a0 *) &a0->mUnk_130);
     v2 = a0->mUnk_1f3c;
     v2->func_02012868();
     v3 = a0->mUnk_1f38;

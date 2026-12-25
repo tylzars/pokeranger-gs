@@ -26,7 +26,8 @@
 #include "main/code_0205f000.h"
 #include "main/code_020620e8.h"
 #include "ov002/code_020d1b80_ov002.h"
-#include "unk_virtuals.h"
+#include "ov002/code_020d2f50_types.h"
+#include "ov002/code_020d6408_types.h"
 #include "registers.h"
 
 u8 data_ov002_02124cc0[16] = "ReleaseResource";
@@ -154,17 +155,17 @@ void CCommuField::func_v9() {
 }
 
 void CCommuField::func_v12() {
-    UnkVirtuals *v1;
-    UnkVirtuals *v2;
+    CFieldState *v1;
+    CFieldContext *v2;
 
-    data_020aa2d4->func_020028bc();
-    data_020aa2d4->func_02002960(0, (void *) ((u8 *) ((s32) data_ov002_02124d14)), 0xb1,
-                                 (void *) ((u8 *) ((s32) data_ov002_02124cc0)));
-    v1 = (UnkVirtuals *) mUnk_10;
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
+    ((CBinaryFileLoadManage *) data_020aa2d4)
+        ->func_02002960(0, (u8 *) ((s32) data_ov002_02124d14), 0xb1, (u8 *) ((s32) data_ov002_02124cc0));
+    v1 = mUnk_10;
     if (v1 != 0) {
         v1->func_v4(mUnk_14);
     }
-    v2 = (UnkVirtuals *) mUnk_14;
+    v2 = mUnk_14;
     v2->func_v3();
     mUnk_14 = 0;
     func_0206515c();

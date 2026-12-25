@@ -482,10 +482,10 @@ void func_ov027_020d8860(s32 a0, s32 a1, s32 a2) {
     sp0.mUnk_06 = sp0.mUnk_02;
     sp0.mUnk_02 = v2;
     do {
-        v6 = v4 << 1;
+        v6 = v4;
         v4++;
-        *(u16 *) ((u8 *) (&sp0) + v6) = v3 ^ *(u16 *) ((u8 *) (&sp0) + v6);
-        v3 = *(u16 *) ((u8 *) (&sp0) + v6);
+        ((u16 *) &sp0)[v6] = v3 ^ ((u16 *) &sp0)[v6];
+        v3 = ((u16 *) &sp0)[v6];
     } while (v4 < 4);
     v7 = (s32) func_020010ec(0x104, 4);
     func_02067e0c((struct Unk02067e0cZ *) v7, (u8 *) &sp0, 8);

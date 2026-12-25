@@ -15,6 +15,8 @@
 #include "ov002/code_020f6224.h"
 #include "ov002/code_020e575c.h"
 #include "ov002/code_020e8a64.h"
+#include "main/code_02010000.h"
+#include "ov002/code_020d6408_types.h"
 
 void CFieldPokePortState::func_v3() {}
 
@@ -23,7 +25,7 @@ void CFieldPokePortState::func_v4(CFieldContext *a1) {
     struct Unkov002_020e58f0 *v2;
     struct Unkov002_020e58f0 *v3;
     struct Unkov002_020e58f0 *v4;
-    struct Unkov002_020e6f94W **v5;
+    CActor *v5;
 
     for (v1 = 0; v1 < mUnk_0c; v1++) {
         v2 = mUnk_18;
@@ -37,9 +39,8 @@ void CFieldPokePortState::func_v4(CFieldContext *a1) {
         func_02001124(v4);
         mUnk_18 = 0;
     }
-    v5 = (struct Unkov002_020e6f94W **) (struct Unk02012e2cZ *) func_02012e2c(
-        (struct Unk020c15a8_4 *) ((struct Unkov002_020e6f94X *) a1)->mUnk_1f44, (s32(*)()) 0x30d10002);
-    (*v5)->mUnk_18(v5);
+    v5 = a1->mUnk_1f44->func_02012e2c(0x30d10002);
+    v5->func_v6();
 }
 
 CFieldPokePortState::~CFieldPokePortState() {}

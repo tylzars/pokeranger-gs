@@ -76,7 +76,7 @@ void CCommuFieldUpperNormal::func_v6() {
         mUnk_16c = 0;
     }
     mUnk_304 = 0;
-    func_02017d5c((struct Unk02017d5cU_2 *) mUnk_29c);
+    func_02017d5c((UnkStruct_02016094 *) mUnk_29c);
 }
 
 struct Unk0204cd84 {

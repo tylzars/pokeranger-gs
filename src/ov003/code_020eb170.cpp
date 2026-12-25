@@ -371,7 +371,7 @@ s32 func_ov003_020eb4f4(struct Unkov003_020ea02c_2 *a0) {
     if (a0->mUnk_26 >= 4) {
         return 0;
     }
-    func_02012f04((struct Unk02012f04_2 *) sp8, (struct Unk02012f04B_2 *) v1);
+    func_02012f04((struct Unk02012f04_2 *) sp8, (CActorManage *) v1);
     for (v2 = (struct Unkov003_020eb4f4U *) func_02012f54((struct Unk02012f04_2 *) sp8); v2;
          v2 = (struct Unkov003_020eb4f4U *) func_02012f54((struct Unk02012f04_2 *) sp8)) {
         v3 = 0;

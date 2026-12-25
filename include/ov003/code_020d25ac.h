@@ -7,6 +7,7 @@
 #include "main/code_02062d28.h"
 #include "ov002/code_020d4a24.h"
 #include "ov003/code_020d00c0_ov003.h"
+#include "main/code_02010000.h"
 
 struct Unk020b7988 {
     /* 00 */ u8 pad_00[0x4];
@@ -118,19 +119,16 @@ struct Unk0205b1f8B {
 };
 
 struct Unkov003_020d4d38B {
-    /* 000 */ u8 pad_00[0x2b8];
-    /* 2b8 */ s32 mUnk_2b8;
-    /* 2bc */ u8 pad_2bc[0x94];
-    /* 350 */ struct Unk01ff8050B *mUnk_350;
-    /* 354 */ u8 pad_354[0xac];
-    /* 400 */ u8 mUnk_400[0x124];
+    /* 000 */ u8 pad_00[0x17c];
+    /* 17c */ CActor mUnk_17c;
+    /* 350 */ CActor mUnk_350;
     /* 524 */ u16 mUnk_524;
     /* 526 */ u8 pad_526[0x2];
     /* 528 */ s32 mUnk_528;
 };
 
 struct Unk0205b1f8 {
-    /* 0000 */ u8 pad_00[0x4];
+    /* 0000 */ s32 mUnk_00;
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ u8 pad_08[0x8];
     /* 0010 */ s32 mUnk_10;

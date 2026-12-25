@@ -612,7 +612,7 @@ void CCaptureUpperPokemonScreen::func_v6() {
         *(s32 *) ((u8 *) v2 + 8) = 0;
     } while (v1 < 5);
     ((s32(*)(...)) func_0206063c)((s32) this + 0x1c, 0);
-    func_02017d5c((struct Unk02017d5cU_2 *) ((s32) this + 0x54));
+    func_02017d5c((UnkStruct_02016094 *) ((s32) this + 0x54));
 }
 
 s32 CCaptureUpperPokemonScreen::func_v7() {
@@ -743,7 +743,7 @@ s32 CCaptureUpperPartyScreen::func_v5() {
 
 void CCaptureUpperPartyScreen::func_v6() {
     func_02060010((u8 *) &mUnk_08);
-    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_15c);
+    func_02017d5c(&mUnk_15c);
 }
 
 s32 CCaptureUpperPartyScreen::func_v7() {

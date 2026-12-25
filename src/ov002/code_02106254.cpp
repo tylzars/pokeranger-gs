@@ -863,7 +863,7 @@ void CFieldUpperNormal::func_v6() {
         a0->mUnk_23e8 = 0;
     }
     a0->mUnk_23f4 = 0;
-    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_08);
+    func_02017d5c((UnkStruct_02016094 *) &a0->mUnk_08);
 }
 
 struct Unkov002_0210755c {
@@ -1448,5 +1448,5 @@ s32 CFieldUpperSingle::func_v5() {
 }
 
 void CFieldUpperSingle::func_v6() {
-    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_08);
+    func_02017d5c(&mUnk_08);
 }

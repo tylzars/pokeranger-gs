@@ -177,13 +177,13 @@ void CMultiPlayQuestStartScene::func_v9() {
     func_v21();
     func_v19();
     OS_WaitVBlankIntr();
-    data_020aa7a0.func_02009db0();
-    func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
-    func_020224f0(&data_020b61b0, 0, 0x1e, 1);
+    ((UnkStruct_02009df8 *) &data_020aa7a0)->func_02009db0();
+    func_020225a0(&data_020b61b0, 0);
+    func_020224f0(((struct Unk020b61b0_13 *) &data_020b61b0), 0, 0x1e, 1);
 }
 
 void CMultiPlayQuestStartScene::func_v12() {
-    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_10);
+    func_02017d5c(&mUnk_10);
     func_020091b0(mUnk_2398, 0x10000f4);
     func_v23();
 }
@@ -308,7 +308,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     mUnk_10.func_020175b4(0, 6, 8, 0xc5, 1);
     func_ov026_020ddc28(0);
     if (mUnk_23d0 > 1) {
-        func_02062400((CMultiPlayQuestSelectMemberScene *) this, 0, 0xa, 0);
+        func_02062400(this, 0, 0xa, 0);
         return;
     }
     mUnk_10.func_02016d6c(0, 0xa, 0);

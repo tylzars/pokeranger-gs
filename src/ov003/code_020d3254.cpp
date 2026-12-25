@@ -844,8 +844,9 @@ void CCaptureContext::func_ov003_020d3754(s32 a1) {
 void func_ov003_020d37a4(struct Unkov003_020d2284 *a0, s32 a1, void *a2) {
     struct Unkov003_020f0b38 *v1;
 
-    v1 = (struct Unkov003_020f0b38 *) func_ov003_020f360c((CSkyEnvEffectManage *) data_ov003_0211e224.mUnk_08,
-                                                          (struct Unkov003_020f360cZ *) a1, (CCapturePokemon *) a2);
+    v1 =
+        (struct Unkov003_020f0b38 *) func_ov003_020f360c((CSkyEnvEffectManage *) data_ov003_0211e224.mUnk_08,
+                                                         (struct Unkov003_020f360cZ *) a1, (CCapturePokemonState *) a2);
     if (v1->mUnk_1ea != 0) {
         return;
     }

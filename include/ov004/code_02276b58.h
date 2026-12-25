@@ -5,10 +5,10 @@
 struct Unkov004_022f0260;
 
 struct Unkov004_022f0260 {
-    /* 0 */ s32 (*mUnk_00)(...);
+    /* 0 */ void *(*mUnk_00)(u32);
     /* 4 */ s32 (*mUnk_04)(...);
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 (*mUnk_0c)(...);
+    /* 8 */ void *mUnk_08;
+    /* c */ void (*mUnk_0c)(void *);
 };
 
 extern struct Unkov004_022f0260 data_ov004_022f0260;

@@ -25,9 +25,12 @@ public:
     void func_02034048();
     void func_02033eb0(s32 a1, s32 a2);
 
-    /* 0a8 */ u8 pad_a8[0x40];
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ u8 pad_ec[0x50];
+    /* 0ec */ s32 mUnk_ec;
+    /* 0f0 */ u8 pad_f0[0x40];
+    /* 130 */ struct Unk02030ad0B mUnk_130;
     /* 13c */ struct Unk02030ad0B mUnk_13c;
 };
 

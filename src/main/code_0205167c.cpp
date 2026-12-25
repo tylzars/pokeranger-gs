@@ -6,7 +6,6 @@
 #include "main/code_0201071c.h"
 #include "main/code_02011414.h"
 #include "main/code_02013b3c.h"
-#include "unk_virtuals.h"
 #include "main/code_02051c24.h"
 #include "main/code_02010000.h"
 
@@ -207,49 +206,21 @@ void func_020517e8(struct Unk020517e8_2 *a0, s32 a1) {
     setAngle020517e8(a0, 0);
 }
 
-struct Unk020519a0 {
-    /* 000 */ struct Unk020519a0B *mUnk_00;
-    /* 004 */ u8 pad_04[0xac];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ u8 pad_b4[0x34];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ u8 pad_f0[0x4c];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x9c];
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ u8 pad_1e4[0x2];
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 pad_1e7[0xd];
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ u8 pad_1f8[0x4a];
-    /* 242 */ u16 mUnk_242;
-};
-
-struct Unk020519a0B {
-    /* 00 */ u8 pad_00[0x68];
-    /* 68 */ s32 (*mUnk_68)(...);
-};
-
 s32 CActorEffect::func_v23(s32 a1) {
-    struct Unk020519a0 *a0 = (struct Unk020519a0 *) this;
     s32 v1;
 
     v1 = a1 != 0 ? 3 : 4;
-    a0->mUnk_1e6 = v1;
-    if (a0->mUnk_242 == 3) {
-        a0->mUnk_b0 = 6;
-        a0->mUnk_ec = 0;
-        a0->mUnk_e8 = 0;
+    mUnk_1e6 = v1;
+    if (mUnk_242 == 3) {
+        mUnk_b0.func_020139a0_inline();
     }
-    if (a0->mUnk_242 == 7) {
-        a0->mUnk_1f4 = 0x1000;
+    if (mUnk_242 == 7) {
+        mUnk_1f4 = 0x1000;
     }
-    a0->mUnk_13c = 0x1f;
-    ((UnkVirtuals *) a0)->func_v26();
-    a0->mUnk_1e0 = 0;
-    a0->mUnk_1dc = a1;
+    mUnk_13c = 0x1f;
+    func_v26();
+    mUnk_1e0 = 0;
+    mUnk_1dc = a1;
     return 1;
 }
 
@@ -289,7 +260,7 @@ s32 CActorEffect::func_v22(s32 a1, s32 a2, s32 a3) {
     ::func_02010668(this, 0, 0);
     func_v26();
     func_02051c24();
-    func_0205209c((struct Unk0205209cZ *) this);
+    func_0205209c(this);
     if (mUnk_242 != 7) {
         mUnk_148.mUnk_1c = mUnk_148.mUnk_18 = (s32) (((s64) mUnk_1f4 * mUnk_1f8 + 0x800) >> 12);
     }
