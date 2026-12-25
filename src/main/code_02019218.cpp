@@ -390,7 +390,7 @@ void func_02019c38(struct Unk02019c38 *a0) {
         delete[] (Unk0201b440 *) v5;
         a0->mUnk_68 = 0;
     }
-    ((s32(*)(...)) MIi_CpuClearFast)(0, a0->mUnk_3c, 0x20);
+    MIi_CpuClearFast(0, a0->mUnk_3c, 0x20);
 }
 
 struct Unk02019d1c_2 {

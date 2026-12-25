@@ -271,11 +271,11 @@ s32 func_ov028_020da4c4(s32 *a0) {
         return v1;
     }
     *a0 = *a0 | 2;
-    ((s32(*)(...)) MI_CpuFill8)(a0 + 1786, 0, 0x10);
+    MI_CpuFill8(a0 + 1786, 0, 0x10);
     func_ov028_020da8f4((struct Unkov028_020da8f4Z *) (a0 + 1));
     func_ov028_020dae4c((struct Unkov028_020dae4cY *) (a0 + 572));
     func_ov028_020db270((struct Unkov028_020db270 *) (a0 + 1650));
-    ((s32(*)(...)) MI_CpuFill8)(a0 + 1790, 0, 0x10);
+    MI_CpuFill8(a0 + 1790, 0, 0x10);
     v2 = (*a0 & 8) != 0;
     if (v2 == 1) {
         func_02022f5c((UnkStruct_020287f4 *) (UnkStruct_020287f4 *) &data_020b6468);
@@ -526,7 +526,7 @@ void func_ov028_020da8f4(struct Unkov028_020da8f4Z *a0) {
          (*(struct Unkov028_020da8f4Y *) &data_020c20bc).mUnk_08;
     (*(struct Unkov028_020da8f4Y *) &data_020c20bc).mUnk_00 = v1;
     a0->mUnk_14 = (u16) (v1 >> 0x10);
-    ((s32(*)(...)) func_02079c2c)(0, a0->mUnk_18, 0x8c4);
+    func_02079c2c(0, a0->mUnk_18, 0x8c4);
     a0->mUnk_04 = 0x10001;
 }
 

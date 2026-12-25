@@ -137,7 +137,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1f38() {
             }
             break;
         case 13:
-            ((s32(*)(...)) func_020624f8)((struct Unk020624bcZ *) this, 0x174);
+            func_020624f8((struct Unk020624bcZ *) this, 0x174);
             func_ov026_020e1f38_inline2(this)->func_02016c84(0, 32, 1);
             func_ov026_020e1cc4(14, 0, 0);
             break;

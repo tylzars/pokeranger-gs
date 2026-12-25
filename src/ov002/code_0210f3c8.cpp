@@ -454,13 +454,13 @@ void func_ov002_0210fa18(struct Unkov002_0210fa18Z *a0) {
             (*(struct Unkov002_0210fa18T *) &data_020b874c).mUnk_f90 = 1;
         }
         if (func_02044694((struct Unk020b99f8_13 *) v1) != 0) {
-            ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x1f8);
+            data_020b617c.func_0202208c(0x1f8);
             if (v3 >= 0) {
                 func_02044720((UnkStruct_020422a4 *) v1, v3);
             }
         } else if (v3 >= 0) {
             func_02044720((UnkStruct_020422a4 *) v1, v3);
-            ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x1f3);
+            data_020b617c.func_0202208c(0x1f3);
         }
     }
     v5 = ((UnkVirtuals *) v1)->func_v29();

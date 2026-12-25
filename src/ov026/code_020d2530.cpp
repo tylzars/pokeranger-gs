@@ -366,7 +366,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2ee0() {
     v1 = mUnk_23c8;
     switch (v1) {
         case 0:
-            ((s32(*)(...)) func_02016878)((struct Unk02016750 *) &mUnk_10, 0, 0xd, 0);
+            func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0xd, 0);
             func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0xe, 0);
             func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0xf, 0);
             func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x10, 0);
@@ -392,7 +392,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2ee0() {
             }
             break;
         case 1:
-            ((s32(*)(...)) func_02016878)((struct Unk02016750 *) &mUnk_10, 0, 0xd, 0);
+            func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0xd, 0);
             func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0xb, 0);
             func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x19, 0);
             func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x1a, 0);

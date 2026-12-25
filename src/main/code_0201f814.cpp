@@ -755,7 +755,7 @@ void func_0201f838(struct Unk0201e4f0 *a0) {
             if (v7 != 4) {
                 return;
             }
-            ((UnkStruct_020b617c *) ((struct Unk020b617c_21 *) &data_020b617c))->func_02021b1c(0x6a, 0);
+            data_020b617c.func_02021b1c(0x6a, 0);
             a0->mUnk_0c = 0;
             a0->mUnk_08 = 3;
             return;
@@ -980,7 +980,7 @@ struct Unk0201fcecC {
 void func_0201fcec(struct Unk0201fcec_2 *a0) {
     struct Unk0201fcecC **v1;
 
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_21 *) &data_020b617c))->func_020220ac(0xed, 0);
+    data_020b617c.func_020220ac(0xed, 0);
     func_02020ed0((struct Unk0201fcec *) a0);
     func_0200ce84((s32) ((struct Unk020ab4a0_2 *) &data_020ab4a0));
     v1 = &a0->mUnk_337c.mUnk_16c;

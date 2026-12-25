@@ -142,7 +142,7 @@ void func_0201c65c(void *b0, s32 a1, s32 a2, s32 a3) {
                                   0);
     *(s32 *) ((u8 *) a0 + 0x3d4) = 0;
     func_0201d7e4(a0);
-    ((s32(*)(...)) func_0201e4ec)((s32) a0 + 0x8bc);
+    func_0201e4ec((s32) a0 + 0x8bc);
     if (a1 < 0) {
         return;
     }

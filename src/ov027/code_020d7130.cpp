@@ -147,10 +147,10 @@ void func_ov027_020d7130(struct Unkov027_020d7130 *a0) {
             a0->mUnk_11e = 0x19;
             break;
         case 0xc:
-            ((s32(*)(...)) func_ov027_020d750c)((struct Unkov027_020d74e8Z *) a0);
+            func_ov027_020d750c((struct Unkov027_020d74e8Z *) a0);
             break;
         case 0x19:
-            ((s32(*)(...)) func_ov027_020d750c)((struct Unkov027_020d74e8Z *) a0);
+            func_ov027_020d750c((struct Unkov027_020d74e8Z *) a0);
             break;
         case 2:
         case 3:
@@ -362,7 +362,7 @@ void func_ov027_020d76c8(struct Unkov027_020d74e8Z *a0) {
             func_ov027_020d07e8();
             return;
         case 0x14:
-            ((s32(*)(...)) func_ov027_020d74e8)(a0, 8);
+            func_ov027_020d74e8(a0, 8);
             return;
         case 0x19:
             return;
@@ -416,7 +416,7 @@ void func_ov027_020d7834(struct Unkov027_020d7834Z *a0) {
             a0->mUnk_11e = 0xa;
             break;
         case 0xa:
-            ((s32(*)(...)) func_ov027_020db608)(a0->mUnk_00[0], 0x61, 0);
+            func_ov027_020db608(a0->mUnk_00[0], 0x61, 0);
             func_ov027_020d74e8((struct Unkov027_020d74e8Z *) a0, 4);
             break;
         case 0x14:

@@ -109,7 +109,7 @@ void CMultiPlayQuestFailureScene::func_v24() {
             }
             break;
         case 8:
-            ((s32(*)(...)) func_02016d6c)((struct Unk02016c84Y *) mUnk_23c4, 0, 0, 1);
+            func_02016d6c((struct Unk02016c84Y *) mUnk_23c4, 0, 0, 1);
             func_02016750((struct Unk02016750 *) mUnk_23c4, 0, 1,
                           func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f6, 7), 0x38, 0, 1, 1, 0);
             func_ov026_020e0d40(9);
@@ -197,7 +197,7 @@ void CMultiPlayQuestFailureScene::func_v3() {
     if (mUnk_2508 == 0) {
         return;
     }
-    ((s32(*)(...)) G3X_Reset)();
+    G3X_Reset();
     void *v1 = ((u8 *) &data_020ab4a0);
     ((s32(*)(...)) func_0200ce88)(v1);
     ((s32(*)(...)) func_0200cf88)(v1);

@@ -833,7 +833,7 @@ void func_ov016_020d1c20(struct Unkov016_020d1c20 *a0) {
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_53 *) &data_020b617c))->func_02021c8c();
+    data_020b617c.func_02021c8c();
     func_02009db0(((s32 *) &data_020aa7a0));
     func_0201620c((struct Unk020161dc_5 *) a0->mUnk_10, 1, 0);
     ((Unk0205f6d4 *) a0->mUnk_2398)->func_0205f88c();

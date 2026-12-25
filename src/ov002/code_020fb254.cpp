@@ -728,7 +728,7 @@ void func_ov002_020fb808(struct Unkov002_020fb808Y *a0) {
     if (((UnkVirtuals *) v2)->func_v34(spc.mUnk_00, spc.mUnk_04, 0x14, a0->mUnk_838->mUnk_44, 0x1e, 0x10) == 0) {
         return;
     }
-    ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x1d);
+    data_020b617c.func_0202208c(0x1d);
 }
 
 struct Unkov002_0210b5bc_11 {

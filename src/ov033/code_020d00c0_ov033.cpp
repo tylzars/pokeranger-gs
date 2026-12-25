@@ -32,7 +32,7 @@ s32 CRetryScene::func_v2() {
     v1->func_0201d5b4();
     switch (mUnk_10) {
         case 0:
-            ((s32(*)(...)) func_02022a04)((struct Unk020228b8 *) func_020227d8(), 0);
+            func_02022a04((struct Unk020228b8 *) func_020227d8(), 0);
             mUnk_10 = 1;
             break;
         case 1:
@@ -89,7 +89,7 @@ s32 CRetryScene::func_v2() {
             }
             break;
         case 8:
-            ((s32(*)(...)) func_02022a6c)((struct Unk020228b8 *) func_020227d8(), 0);
+            func_02022a6c((struct Unk020228b8 *) func_020227d8(), 0);
             mUnk_10 = 9;
             break;
         case 9:
@@ -925,7 +925,7 @@ void CRetryScene::func_v10() {
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
     func_0200910c(&data_020aa770, 0x10000e8);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_7 *) &data_020b617c))->func_02021c8c();
+    data_020b617c.func_02021c8c();
     func_02009db0(((s32 *) &data_020aa7a0));
     func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_5 *) &data_020b61b0), 0);
     func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_5 *) &data_020b61b0), 1);

@@ -724,13 +724,13 @@ s32 func_ov028_020d28c0(s32 a0, s32 a1) {
 
     gp = &data_020aa19c;
     if ((u16) (data_020aa0f4.mUnk_06 & a1) != 0) {
-        ((UnkStruct_020b617c *) ((struct Unk020b617c_42 *) &data_020b617c))->func_0202208c(0xe6);
+        data_020b617c.func_0202208c(0xe6);
         return 1;
     }
     if (gp->mUnk_0c == 0) {
         return 0;
     }
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_42 *) &data_020b617c))->func_0202208c(0xe6);
+    data_020b617c.func_0202208c(0xe6);
     return 1;
 }
 

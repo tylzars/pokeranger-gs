@@ -65,7 +65,7 @@ s32 func_02062d28(struct Unk020628b4 *a0, void **a1) {
     if (a1) {
         *a1 = 0;
     }
-    ((s32(*)(...)) MI_CpuFill8)((&data_020bd52c), 0, 0x4000);
+    MI_CpuFill8((&data_020bd52c), 0, 0x4000);
     func_020629b8(a0);
     s32 v1;
     do {
@@ -88,7 +88,7 @@ s32 func_02062d28(struct Unk020628b4 *a0, void **a1) {
     }
     u8 *body = (u8 *) &a0->mUnk_04;
     s8 sum[4];
-    ((s32(*)(...)) MI_CpuFill8)(sum, 0, 4);
+    MI_CpuFill8(sum, 0, 4);
     for (s32 i = 0; i < len; i += 4) {
         u8 *p = body + i;
         for (s32 j = 0; j < 4; j++) {
@@ -1260,7 +1260,7 @@ s32 func_02063894(CTutorialManage *a0, u8 *a1) {
     s32 v1;
     s32 v2;
 
-    ((s32(*)(...)) MI_CpuFill8)(&a0->mUnk_69c, 0, 0x20);
+    MI_CpuFill8(&a0->mUnk_69c, 0, 0x20);
     ((struct Unkov004_022f2d06_2 * (*) (...)) MI_CpuCopy8)(a1, &a0->mUnk_69c, (s32) GetStringLength((const void *) a1));
     func_02065940((struct Unk02065940 *) a0->mUnk_474, (u8 *) a0->mUnk_498, 0x80);
     func_02065970((UnkStruct_02065970 *) a0->mUnk_474);

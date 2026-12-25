@@ -65,7 +65,7 @@ s32 func_ov002_02108724(struct Unkov002_02108724Z *a0) {
             a0->mUnk_239c = v2 + 1;
         } else if (v2 == 0x1e) {
             if (a0->mUnk_2398 >= 0) {
-                ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(5);
+                data_020b617c.func_0202208c(5);
                 func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, a0->mUnk_2398, 2);
             }
             a0->mUnk_23a0 = a0->mUnk_23a0 | (1 << a0->mUnk_2398);

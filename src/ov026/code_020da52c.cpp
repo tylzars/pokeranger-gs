@@ -792,7 +792,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     func_0200910c(a0->mUnk_2398, 0x10000e8);
     func_0200910c(a0->mUnk_2398, 0x100010e);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_14 *) &data_020b617c))->func_02021c8c();
+    data_020b617c.func_02021c8c();
     func_0200a894((struct Unk0200a910 *) &a0->mUnk_23c8);
     a0->mUnk_23c8.mUnk_00 = (struct Unk020b617c_14 *) 0x4;
     ((Unk0200a910 *) &a0->mUnk_23c8)->func_0200a8b8((void *) &a0->mUnk_23c8.mUnk_04, 0xb72, 0);
@@ -1015,24 +1015,24 @@ void func_ov026_020da71c(struct Unkov026_020da52c *a0) {
                     ((CMultiPlayDeokisisCheckScene *) a0)->func_ov026_020daad0(9);
                     return;
                 case 1:
-                    ((s32(*)(...)) func_ov026_020daad0)(a0, 2);
+                    func_ov026_020daad0(a0, 2);
                     return;
                 case 2:
                 case 3:
                 case 4:
                 default:
-                    ((s32(*)(...)) func_ov026_020daad0)(a0, 3);
+                    func_ov026_020daad0(a0, 3);
                     return;
             }
             break;
         case 2:
-            ((s32(*)(...)) func_020224f0)(((struct Unk020b61b0_14 *) &data_020b61b0), 0, 0x1e, 1);
+            func_020224f0(((struct Unk020b61b0_14 *) &data_020b61b0), 0, 0x1e, 1);
             func_020224f0(((struct Unk020b61b0_14 *) &data_020b61b0), 1, 0x1e, 1);
             func_0201cccc((void *) v1, (struct Unk02026704Y *) 0x10000e8, 0xd, 0, 1, 1, 1, 1, 0);
             ((CMultiPlayDeokisisCheckScene *) a0)->func_ov026_020daad0(0xa);
             break;
         case 3:
-            ((s32(*)(...)) func_020224f0)(((struct Unk020b61b0_14 *) &data_020b61b0), 0, 0x1e, 1);
+            func_020224f0(((struct Unk020b61b0_14 *) &data_020b61b0), 0, 0x1e, 1);
             func_020224f0(((struct Unk020b61b0_14 *) &data_020b61b0), 1, 0x1e, 1);
             func_0201cccc((void *) v1, (struct Unk02026704Y *) 0x100010e, 0x3b, 0, 1, 1, 1, 1, 0);
             ((CMultiPlayDeokisisCheckScene *) a0)->func_ov026_020daad0(4);

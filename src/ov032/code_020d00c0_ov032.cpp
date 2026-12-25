@@ -252,7 +252,7 @@ void CDownloadMissionRestartScene::func_v10() {
     func_0200910c(&data_020aa770, 0x10000eb);
     func_0200910c(&data_020aa770, 0x10000e8);
     func_0200910c(&data_020aa770, 0x10000f9);
-    ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c8c();
+    data_020b617c.func_02021c8c();
     func_02009db0((s32 *) ((u8 *) &data_020aa7a0));
     func_0200a894((struct Unk0200a910 *) &mUnk_18);
     mUnk_18.mUnk_00 = 4;
@@ -346,7 +346,7 @@ s32 func_ov032_020d0530(struct Unkov032_020d0530 *a0) {
             }
             break;
         case 2:
-            ((s32(*)(...)) func_0205e8b0)((&data_020bd32c));
+            func_0205e8b0((&data_020bd32c));
             return 1;
         case 3:
             ((s32(*)(...)) func_02022a6c)(func_020227d8(), a0->mUnk_14 + 2);

@@ -128,14 +128,14 @@ void CCommuWireless::func_v19() {
     mUnk_244 = v1;
     (*(struct Unk0204856cX *) &data_020b874c).mUnk_01 = v1;
     while (v1 < 0xe) {
-        ((s32(*)(...)) MI_CpuFill8)(&data_020b7ccc[v1], 0, 0xc0);
+        MI_CpuFill8(&data_020b7ccc[v1], 0, 0xc0);
         data_020b99b8[v1] = 0;
         v1++;
     }
-    ((s32(*)(...)) MI_CpuFill8)(data_020b9b20, 0, 0x1c0);
-    ((s32(*)(...)) MI_CpuFill8)(data_020b9ce0, 0, 0x1c0);
-    ((s32(*)(...)) MI_CpuFill8)(data_020b9ea0, 0, 0x3c0);
-    ((s32(*)(...)) MI_CpuFill8)(data_020ba260, 0, 0x3c0);
+    MI_CpuFill8(data_020b9b20, 0, 0x1c0);
+    MI_CpuFill8(data_020b9ce0, 0, 0x1c0);
+    MI_CpuFill8(data_020b9ea0, 0, 0x3c0);
+    MI_CpuFill8(data_020ba260, 0, 0x3c0);
     func_v24(0);
     func_v27(0);
     v1 = 0;

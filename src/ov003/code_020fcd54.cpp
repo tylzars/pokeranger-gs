@@ -1132,7 +1132,7 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
             v8 = (*(struct Unkov003_020fd550X **) &data_020aa2d4);
             v9 = v8->mUnk_668 != v8->mUnk_66a;
             if (v9 == 0) {
-                ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021e10();
+                data_020b617c.func_02021e10();
                 a0->mUnk_08 = 0;
                 a0->mUnk_0a = 2;
                 v10 = (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230);

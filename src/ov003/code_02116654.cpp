@@ -1601,7 +1601,7 @@ void func_ov003_02116ad0(CSkyCapturePokemon *a0, s32 a1) {
         v7 = a0->mUnk_3ffc + 1;
         a0->mUnk_3ffc = v7;
         if (v7 == 0xf) {
-            ((UnkStruct_020b617c *) ((struct Unk020b617c_17 *) &data_020b617c))->func_0202208c(0x167);
+            data_020b617c.func_0202208c(0x167);
         } else if (v7 == 0x1e) {
             Unk020031ac *pos = a0->func_v11();
             s32 py = pos->mUnk_04;

@@ -505,8 +505,8 @@ void func_0201eb90(struct Unk0201eb90W *a0) {
     func_0200b8f8((struct Unk0200b2c0 *) &a0->mUnk_6b8);
     func_0200b8f8((struct Unk0200b2c0 *) &a0->mUnk_740);
     func_0200b8f8((struct Unk0200b2c0 *) &a0->mUnk_7c8);
-    ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021968(0x54);
-    ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021b1c(0x53, 0);
+    data_020b617c.func_02021968(0x54);
+    data_020b617c.func_02021b1c(0x53, 0);
     a0->mUnk_04 = 2;
 }
 
@@ -1280,6 +1280,6 @@ void func_0201eea0(struct Unk0201e4f0_2 *a0) {
     a0->mUnk_a7c = -0x40000;
     func_0200b888((struct Unk0200b888 *) &a0->mUnk_1f0, 1, 0x1000, 0);
     func_0200b888((struct Unk0200b888 *) &a0->mUnk_278, 0, 0x1000, 0);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_10 *) &data_020b617c))->func_02021968(0x6b);
+    data_020b617c.func_02021968(0x6b);
     a0->mUnk_04 = 2;
 }

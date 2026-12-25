@@ -301,8 +301,7 @@ struct Unk020601dcZ {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x1ac vs 0x1b0), the third screen setup drops the first store of mUnk_00
-// = 0
+// non-matching: size, frame
 void func_020601dc(u8 *a0) {
     u8 sp1c[32];
     struct Unk020601dcZ sp0;
@@ -524,26 +523,26 @@ void func_02060980(struct Unk0206084cZ *a0, s32 a1) {
         case 0:
         case 1:
         case 2:
-            ((s32(*)(...)) func_02016d6c)((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 0);
+            func_02016d6c((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 0);
             break;
         case 3:
-            ((s32(*)(...)) func_02016d6c)((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
+            func_02016d6c((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 3);
             break;
         case 4:
-            ((s32(*)(...)) func_02016d6c)((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
+            func_02016d6c((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 2);
             break;
         case 5:
-            ((s32(*)(...)) func_02016d6c)((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
+            func_02016d6c((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
             break;
         case 6:
-            ((s32(*)(...)) func_02016d6c)((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
+            func_02016d6c((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 0);
             break;
         case 7:
-            ((s32(*)(...)) func_02016d6c)((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
+            func_02016d6c((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 1);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_00, 1, 8, 4);
             break;
     }

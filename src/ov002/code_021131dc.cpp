@@ -1311,7 +1311,7 @@ void CCommuWaitingRoom::func_v12() {
         a0->mUnk_14 = 0;
     }
     func_0206515c();
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_32 *) &data_020b617c))->func_02021c30(0x14);
+    data_020b617c.func_02021c30(0x14);
     func_0201da34((s32) ((u8 *) &data_020b4da4));
     func_ov002_020d3fac();
     v3 = ((struct Unk020b8a92_6 *) &data_020b8a92);

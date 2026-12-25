@@ -42,7 +42,7 @@ void func_ov026_020dbe04(struct Unkov026_020dbe04 *a0) {
     a0->mUnk_2418 = v1;
     v2 = v1 << 2;
     a0->mUnk_2414 = (s32 *) func_020010ec(v2, 4);
-    ((s32(*)(...)) MIi_CpuClearFast)(0, a0->mUnk_2414, v2);
+    MIi_CpuClearFast(0, a0->mUnk_2414, v2);
     func_ov026_020dc144(a0);
     func_02017b80((struct Unk02017b80 *) a0->mUnk_10, 7, a0->mUnk_241c, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
     func_02017c30((struct Unk02017c30Z *) a0->mUnk_10, 2, 1, 0, 5, 4, 3);

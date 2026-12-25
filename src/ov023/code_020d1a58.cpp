@@ -1044,14 +1044,14 @@ s32 func_ov023_020d2464(struct Unkov023_020d2464Z *a0, struct Unkov023_020d2464Y
             a0->mUnk_2c = v7;
             if (v7 < 0) {
                 a0->mUnk_2c = 0x5a;
-                ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0xe8);
+                data_020b617c.func_0202208c(0xe8);
             }
         } else {
             a0->mUnk_2c = 0;
         }
         v8 = a0->mUnk_30;
-        if (v8 != ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c70()) {
-            ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c40(v8);
+        if (v8 != data_020b617c.func_02021c70()) {
+            data_020b617c.func_02021c40(v8);
         }
     }
     return 0;

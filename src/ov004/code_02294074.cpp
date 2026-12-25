@@ -58,7 +58,7 @@ s32 func_ov004_02294110(void) {
     if (v1 == 2) {
         return 1;
     }
-    ((s32(*)(...)) SetWhErrorCode)(v1);
+    SetWhErrorCode(v1);
     return 0;
 }
 

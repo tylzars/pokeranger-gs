@@ -173,11 +173,11 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
     if (v3) {
         return v3;
     }
-    if (((s32(*)(...)) AreKeysPressed)(1) != 0) {
+    if (AreKeysPressed(1) != 0) {
         return ((struct Unkov004_02297a30_2 * (*) (...))
                     func_ov004_022898a8)((*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_00);
     }
-    if (((s32(*)(...)) AreKeysPressed)(2) != 0) {
+    if (AreKeysPressed(2) != 0) {
         StartSoundSeq(7);
         (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08->mUnk_40 = 0xd;
         return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_02281b5c)(func_ov004_02289d28);

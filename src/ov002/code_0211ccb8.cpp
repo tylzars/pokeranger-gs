@@ -1054,7 +1054,7 @@ s32 func_ov002_0211d6ac(struct Unkov002_0211ccb8 *a0) {
 }
 
 s32 func_ov002_0211d6c8(void) {
-    ((CTutorialManage *) &data_020c15a8)->func_02063264();
+    data_020c15a8.func_02063264();
     return 0;
 }
 

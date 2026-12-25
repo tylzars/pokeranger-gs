@@ -1037,8 +1037,8 @@ void func_0202ab78(s32 a0, struct Unk0202ab78Z *a1) {
     sp30.mUnk_00 = (s32) (((s64) v1 * v3 + 0x800) >> 12) + 0x80000;
     sp30.mUnk_04 = 0;
     sp30.mUnk_08 = (s32) (((s64) v1 * (((s16 *) &FX_SinCosTable_)[v2 + 1]) + 0x800) >> 12) + 0x58000;
-    ((s32(*)(...)) MTX_Identity43_)(sp0);
-    ((s32(*)(...)) MTX_RotX43_)(sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
+    MTX_Identity43_(sp0);
+    MTX_RotX43_(sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
     MTX_MultVec43((const Vec3 *) &sp30, (const MtxFx43 *) sp0, (Vec3 *) &sp3c);
     a1->mUnk_1c = sp3c.mUnk_00 >> 0xc;
     a1->mUnk_20 = sp3c.mUnk_08 >> 0xc;

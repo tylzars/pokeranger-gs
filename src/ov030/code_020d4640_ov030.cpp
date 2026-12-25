@@ -186,7 +186,7 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
             }
             func_0203f0f0((struct Unk0203f0bc *) ((struct Unkov030_020d4990T *) &data_020b6d20), a1->mUnk_9c, 0);
             v4 = (*(struct Unkov030_020d4990T *) &data_020b6d20).mUnk_c08;
-            ((s32(*)(...)) MIi_CpuCopy32)(data_020b6d20.mUnk_0c, a0->mUnk_4c, v4 << 3);
+            MIi_CpuCopy32(data_020b6d20.mUnk_0c, a0->mUnk_4c, v4 << 3);
             a0->mUnk_c48 = v4;
             func_ov030_020d5088((struct Unkov030_020d5088 *) a0->mUnk_40);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
@@ -247,7 +247,7 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
             if (v14 != 0) {
                 return;
             }
-            ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c30(0x14);
+            data_020b617c.func_02021c30(0x14);
             v2 = a1->mUnk_60;
             v15 = a1->mUnk_64;
             if (v2 < 0) {

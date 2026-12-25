@@ -71,5 +71,5 @@ void func_ov004_02292d70(s32 a0, s32 a1) {
     }
     func_0208b2e8(0x100, 1);
     MB_CommSetParentStateCallback((MBParentStateCallback) func_ov004_02293480);
-    ((s32(*)(...)) SetMultiBootParentState)(1);
+    SetMultiBootParentState(1);
 }

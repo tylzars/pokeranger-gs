@@ -563,7 +563,7 @@ void func_02064e78(void) {
 }
 
 s32 func_02064e8c(s32 *a0) {
-    ((CTutorialManage *) (&data_020c15a8))->func_02063768(*a0);
+    data_020c15a8.func_02063768(*a0);
     return 0;
 }
 

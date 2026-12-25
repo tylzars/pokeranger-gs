@@ -882,7 +882,7 @@ struct Unk020b61b0_16 {
 
 void func_ov003_020fb5f8(struct Unkov003_020fb218 *a0, struct Unkov003_020d2a30_8 *a1) {
     func_ov003_020d41c8((struct Unkov003_020d41c8Z *) a1, 0);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_16 *) &data_020b617c))->func_0202208c(0x16f);
+    data_020b617c.func_0202208c(0x16f);
     if (a1->mUnk_ac != 0) {
         func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) a1, 0xa);
         return;

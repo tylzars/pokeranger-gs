@@ -130,7 +130,7 @@ void func_ov004_022814c4(void) {
 
     data_ov004_022f19a4.mUnk_04 = (struct Unkov004_022814c4_2 *) func_ov004_022975e8(0x26c, 4);
     data_ov004_022f19a4.mUnk_00 = 0;
-    ((s32(*)(...)) MIi_CpuClear16)(0, &sp0, 0x104);
+    MIi_CpuClear16(0, &sp0, 0x104);
     *(u8 *) &sp0.mUnk_00 = 0x50;
     sp0.mUnk_02 = 0xc;
     ((struct Unkov004_022f2d06_2 * (*) (...)) MI_CpuCopy8)(data_ov004_022af8d8, sp4, 0xc);

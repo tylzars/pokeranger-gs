@@ -218,7 +218,7 @@ void func_ov009_020d26d0(struct Unkov009_020d26d0 *a0) {
     func_02016750((struct Unk02016750 *) a0->mUnk_20, 0, 0x11, (void *) sp14, 6, 4, 1, 0, 0);
     OS_SPrintf((char *) sp14, (const char *) data_ov009_020d4934, v5);
     func_02016750((struct Unk02016750 *) a0->mUnk_20, 0, 0x11, (void *) sp14, 0x13, 4, 1, 0, 0);
-    ((s32(*)(...)) MIi_CpuClearFast)(0, G2_GetBG0ScrPtr(), 0x800);
+    MIi_CpuClearFast(0, G2_GetBG0ScrPtr(), 0x800);
     func_02016704((struct Unk02016704 *) a0->mUnk_20, 0, 0x12, 1, 0x1000115, -1, -1);
     func_02016878((struct Unk02016750 *) a0->mUnk_20, 0, 0x12, 0);
     func_02016750((struct Unk02016750 *) a0->mUnk_20, 0, 0x12,

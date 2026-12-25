@@ -268,18 +268,18 @@ s32 func_ov003_0210d4b4(struct Unkov003_0210d4b4Z *a0, s32 a1, s32 a2, s32 a3, s
         a0->mUnk_2ac = v4;
         if (v4 <= 0) {
             a0->mUnk_2ac = 0;
-            ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x1e);
+            data_020b617c.func_0202208c(0x1e);
         } else {
-            ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x54);
+            data_020b617c.func_0202208c(0x54);
             v5 = a0->mUnk_2b0;
             v6 = v5 * 0x14;
             v7 = v5 * 0x28;
             v8 = v6 / 0x64;
             v9 = v7 / 0x64;
             if (v3 > v8 && a0->mUnk_2ac <= v8) {
-                ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x26);
+                data_020b617c.func_0202208c(0x26);
             } else if (v3 > v9 && a0->mUnk_2ac <= v9) {
-                ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x25);
+                data_020b617c.func_0202208c(0x25);
             }
         }
         func_0205a2a8((void *) (*(s32 *) &data_020bd31c), a0->mUnk_2ac, 1);

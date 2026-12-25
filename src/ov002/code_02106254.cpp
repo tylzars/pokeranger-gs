@@ -1295,7 +1295,7 @@ s32 func_ov002_02107170(s32 a0) {
                 }
                 struct Unk02040ec4 *n = (struct Unk02040ec4 *) ((struct Unk02040ec4 * (*) (...)) _Znwm)(0x28cc);
                 if (n) {
-                    n = (struct Unk02040ec4 *) ((s32(*)(...)) func_02040ec4)(n);
+                    n = (struct Unk02040ec4 *) func_02040ec4(n);
                 }
                 *(struct Unk02040ec4 **) (a0 + 0x23e8) = n;
             }

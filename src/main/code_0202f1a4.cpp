@@ -372,7 +372,7 @@ void func_0202f5f4(struct Unk0202f070 *a0, struct Unk0202f5f4_2 *a1, struct Unk0
         a2->mUnk_04 = 8;
         a2->mUnk_10 = 8;
         a2->mUnk_76 = a0->mUnk_c8;
-        ((UnkStruct_020287f4 *) &data_020b6468)->func_020238cc((UnkStruct_02023088 *) a2, 0);
+        data_020b6468.func_020238cc((UnkStruct_02023088 *) a2, 0);
         v3++;
         v4 = a2->mUnk_0a + v2;
         a2->mUnk_0a = a2->mUnk_0c = v4;

@@ -1258,9 +1258,9 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020291bcB *p2) {
     R6Pair_360 rp = *(R6Pair_360 *) &a2->mUnk_00;
     rp.x -= 0x80000;
     rp.y -= 0x60000;
-    ((s32(*)(...)) MTX_Identity43_)(&a0->mUnk_b8);
+    MTX_Identity43_(&a0->mUnk_b8);
     if (a2->mUnk_10 != 0) {
-        ((s32(*)(...)) MTX_RotZ43_)(spc, a2->mUnk_08, a2->mUnk_0c);
+        MTX_RotZ43_(spc, a2->mUnk_08, a2->mUnk_0c);
         v3 = &a0->mUnk_b8;
         func_02070fdc((struct Unk02070fdcZ *) v3, (struct Unk02070fdcZ *) v3, 0x80000, 0x60000, 0);
         v4 = &a0->mUnk_b8;
@@ -1380,7 +1380,7 @@ void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     a0->mUnk_8c = sp5c.mUnk_08;
     a0->mUnk_90 = sp5c.mUnk_0c;
     a0->mUnk_94 = sp5c.mUnk_10;
-    ((s32(*)(...)) MTX_Identity43_)(a0->mUnk_b8);
+    MTX_Identity43_(a0->mUnk_b8);
     func_02074c3c((struct Unk02074b2c_2 *) &sp5c, (const void *) a0->mUnk_b8);
     func_02074cc8(&sp5c, 0x7fff);
     MTX_Identity44_(sp1c);

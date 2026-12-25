@@ -1186,7 +1186,7 @@ void CFieldContext::func_v7(s32 a1, s32 a2, s32 a3) {
 
     ((s32(*)(...)) func_ov002_020d7ed8)(((struct Unkov002_020d4140_4 *) this), a1);
     v1 = (Unkov002_020d8200Z *) (((UnkVirtuals *) this)->func_v31());
-    ((s32(*)(...)) MIi_CpuClearFast)(0, v1, 0xac);
+    MIi_CpuClearFast(0, v1, 0xac);
     (*(*(FN **) &data_020b7954))(((FN **) &data_020b7954), a1, a2, v1);
     v2 = a1 << 0x10;
     v1->mUnk_48 = v2 | 0x20000000;
@@ -1254,7 +1254,7 @@ void func_ov002_020d832c(struct Unkov002_020d4140_4 *a0, s32 a1) {
     func_ov002_020d8744((struct Unkov002_020d8744Z *) a0);
     func_ov002_020d85e8((struct Unkov002_020d85e8Z *) a0, a1);
     v2 = (Unkov002_020d832cZ *) (((UnkVirtuals *) a0)->func_v31());
-    ((s32(*)(...)) MIi_CpuClearFast)(0, v2, 0xac);
+    MIi_CpuClearFast(0, v2, 0xac);
     (*(*(FN **) &data_020b7954))(((FN **) &data_020b7954), v1->mUnk_00, -1, v2);
     v2->mUnk_5a = v1->mUnk_04;
     v2->mUnk_5c = v1->mUnk_06;

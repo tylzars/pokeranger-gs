@@ -33,7 +33,7 @@ s32 CDownloadMissionEndScene::func_v2() {
     func_0201d5b4(v1);
     switch (mUnk_10) {
         case 0:
-            ((s32(*)(...)) func_02022a04)((struct Unk020228b8 *) func_020227d8(), 0);
+            func_02022a04((struct Unk020228b8 *) func_020227d8(), 0);
             mUnk_10 = 1;
             break;
         case 1: {
@@ -93,13 +93,13 @@ s32 CDownloadMissionEndScene::func_v2() {
             func_0205efd8((struct Unk0205ebd4 *) &data_020bd358, mUnk_4234, 1);
             switch (mUnk_4234) {
                 case 0:
-                    ((s32(*)(...)) func_0205ec58)((struct Unk0205ebd4 *) &data_020bd358, 0, 1);
+                    func_0205ec58((struct Unk0205ebd4 *) &data_020bd358, 0, 1);
                     break;
                 case 1:
-                    ((s32(*)(...)) func_0205ec58)((struct Unk0205ebd4 *) &data_020bd358, 1, 1);
+                    func_0205ec58((struct Unk0205ebd4 *) &data_020bd358, 1, 1);
                     break;
                 case 2:
-                    ((s32(*)(...)) func_0205ec58)((struct Unk0205ebd4 *) &data_020bd358, 2, 1);
+                    func_0205ec58((struct Unk0205ebd4 *) &data_020bd358, 2, 1);
                     break;
                 case 3:
                 case 4:
@@ -128,7 +128,7 @@ s32 CDownloadMissionEndScene::func_v2() {
             }
             break;
         case 6:
-            ((s32(*)(...)) func_0201cccc)(v1, (struct Unk02026704Y *) 0x0100010e, 0x3e, 0, 1, 0, 1, 1, 0);
+            func_0201cccc(v1, (struct Unk02026704Y *) 0x0100010e, 0x3e, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 7;
@@ -140,7 +140,7 @@ s32 CDownloadMissionEndScene::func_v2() {
             }
             break;
         case 8:
-            ((s32(*)(...)) func_0201cccc)(v1, (struct Unk02026704Y *) 0x010000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            func_0201cccc(v1, (struct Unk02026704Y *) 0x010000e8, 0xd, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 9;

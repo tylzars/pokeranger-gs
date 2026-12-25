@@ -51,7 +51,7 @@ void func_ov004_02275bc0(void) {
         if (v1->mUnk_04 != 1) {
             return;
         }
-        ((s32(*)(...)) MI_CpuFill8)(&sp0, 0, 0xc);
+        MI_CpuFill8(&sp0, 0, 0xc);
         v2 = (*(struct Unkov004_022ef470_2 *) &data_ov004_022ef470).mUnk_04;
         sp0.mUnk_08 = v2->mUnk_08;
         sp0.mUnk_09 = v2->mUnk_0a;
@@ -176,7 +176,7 @@ struct Unkov004_02275e44Y {
     /* 04 */ struct Unkov004_02275e44Z *mUnk_04;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x174)
+// non-matching: regs, sched
 s32 func_ov004_02275e44(void) {
     struct Unkov004_02275e44Z *v1;
     s32 v2;

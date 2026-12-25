@@ -302,9 +302,9 @@ s32 func_ov028_020d6de8(struct Unkov028_020d6de8 *a0, s32 a1, struct Unkov028_02
     R6Pair rp = *(R6Pair *) &a2->mUnk_00;
     rp.x -= 0x80000;
     rp.y -= 0x60000;
-    ((s32(*)(...)) MTX_Identity43_)(&a0->mUnk_130.mUnk_d000);
+    MTX_Identity43_(&a0->mUnk_130.mUnk_d000);
     if (a2->mUnk_10 != 0) {
-        ((s32(*)(...)) MTX_RotZ43_)(spc, a2->mUnk_08, a2->mUnk_0c);
+        MTX_RotZ43_(spc, a2->mUnk_08, a2->mUnk_0c);
         func_02070fdc((struct Unk02070fdcZ *) &a0->mUnk_130.mUnk_d000, (struct Unk02070fdcZ *) &a0->mUnk_130.mUnk_d000,
                       0x80000, 0x60000, 0);
         func_020714b8((const MtxFx43 *) spc, (const MtxFx43 *) &a0->mUnk_130.mUnk_d000,

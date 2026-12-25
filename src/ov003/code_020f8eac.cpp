@@ -1179,7 +1179,7 @@ void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_
 
     switch (a0->mUnk_04) {
         case 0:
-            ((s32(*)(...)) func_020224f0)(&data_020b61b0, 0, 2, 0);
+            func_020224f0(&data_020b61b0, 0, 2, 0);
             a0->mUnk_70 = 0x60;
             a0->mUnk_06 = 0;
             a0->mUnk_04 = 1;
@@ -1212,7 +1212,7 @@ void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_
         case 2:
             if (((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 2))->mUnk_a8 >=
                 0x2c000) {
-                ((UnkStruct_020b617c *) ((struct Unk020b617c_22 *) &data_020b617c))->func_020220dc(0x21a, 0x40);
+                data_020b617c.func_020220dc(0x21a, 0x40);
                 ((UnkVirtuals *) ((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 0)))
                     ->func_v6();
                 sp0.mUnk_00 = 0xa8000;

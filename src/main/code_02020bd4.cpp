@@ -482,8 +482,8 @@ void func_02021070(struct Unk02021070W *a0) {
     ((s32(*)(...)) func_0200e4f0)(a0->mUnk_34a4, 0x20);
     v2 = &a0->mUnk_34e8;
     ((UnkVirtuals *) v2)->func_v3(0x20);
-    ((s32(*)(...)) MI_CpuFill8)(&a0->mUnk_34dc, 0, 0xc);
-    ((s32(*)(...)) MI_CpuFill8)(&a0->mUnk_34fc, 0, 0x30);
+    MI_CpuFill8(&a0->mUnk_34dc, 0, 0xc);
+    MI_CpuFill8(&a0->mUnk_34fc, 0, 0x30);
     a0->mUnk_34dc = ((s32(*)(...)) func_020212f8)(a0, 0x18fc, 0xf);
     v3 = ((struct Unk02021070X * (*) (...)) func_02012934)(&a0->mUnk_34e8, 0, 1);
     if (v3) {

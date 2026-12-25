@@ -806,7 +806,7 @@ s32 func_ov002_020ff110(struct Unkov002_020ff110X *a0, s32 a1, s32 a2) {
         v11 = v2->mUnk_f4 + v2->mUnk_f8 - (a0->mUnk_f4 + a0->mUnk_f8);
         if (v9 <= v10 << 0xc && func_02003228(v11) < 0x20000) {
             if (((UnkVirtuals *) v2)->func_v34(w.mUnk_00, v8, 0x14, a2, 0x1e, 0x10) != 0) {
-                ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x1d);
+                data_020b617c.func_0202208c(0x1d);
                 return 1;
             }
         }

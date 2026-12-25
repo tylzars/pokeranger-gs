@@ -135,7 +135,7 @@ void func_ov006_020d02bc(struct Unkov006_020d02bcY *a0) {
     ((Unk0200a910 *) &a0->mUnk_14)->func_0200a900();
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     func_0200910c(&data_020aa770, 0x1000112);
-    ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c8c();
+    data_020b617c.func_02021c8c();
     func_02009db0((s32 *) ((u8 *) &data_020aa7a0));
     func_02002960(v1, v2, data_ov006_020d0648, 0x18a, data_ov006_020d0660);
     func_020225a0((struct Unk02022414 *) ((u8 *) &data_020b61b0), 0);
@@ -182,7 +182,7 @@ s32 CCommuErrorMessageScene::func_v2() {
     v3 = mUnk_10;
     switch (v3) {
         case 0:
-            ((s32(*)(...)) func_020224f0)(v2, 0, 0x1e, 1);
+            func_020224f0(v2, 0, 0x1e, 1);
             func_020224f0(v2, 1, 0x1e, 1);
             func_0201cccc((void *) v1, (struct Unk02026704Y *) 0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
             mUnk_10 = 1;

@@ -942,7 +942,7 @@ void CDemoSignState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             if (func_ov028_020d28c0((s32) a1, (s32) 0x2fff) != 1) {
                 return;
             }
-            ((UnkStruct_020b617c *) ((struct Unk020b617c_51 *) &data_020b617c))->func_020220ac(0xed, 0);
+            data_020b617c.func_020220ac(0xed, 0);
             ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_32 *) &data_020b61b0), 0, 4, 2);
             ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_32 *) &data_020b61b0), 1, 4, 2);
             mUnk_04 = 1;
@@ -956,7 +956,7 @@ void CDemoSignState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
 }
 
 void CDemoSignState::func_v5(struct Unkov028_020d8fd8Z *a1) {
-    ((CTutorialManage *) &data_020c15a8)->func_02063264();
+    data_020c15a8.func_02063264();
     func_0200e978(&a1->mUnk_17c);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
 }
@@ -1090,7 +1090,7 @@ void CDemoWaterState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
                 return;
             }
             a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x40;
-            ((UnkStruct_020b617c *) ((struct Unk020b617c_51 *) &data_020b617c))->func_020220ac(0xce, 4);
+            data_020b617c.func_020220ac(0xce, 4);
             ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_32 *) &data_020b61b0), 0, 4, 2);
             ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_32 *) &data_020b61b0), 1, 4, 2);
             mUnk_04 = 2;

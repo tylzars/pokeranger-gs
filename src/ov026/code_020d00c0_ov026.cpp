@@ -723,7 +723,7 @@ struct Unkov026_020d14a8_2 *func_ov026_020d14a8(struct Unkov026_020d14a8_2 *a0, 
     a0->mUnk_10 = 0;
     a0->mUnk_14 = a4;
     a0->mUnk_18 = 0;
-    a0->mUnk_24 = ((s32(*)(...)) _ffix)(((s32(*)(...)) _fmul)(0x45800000, a5));
+    a0->mUnk_24 = _ffix(_fmul(0x45800000, a5));
     a0->mUnk_28 = a6;
     a0->mUnk_2c = a7;
     a0->mUnk_30 = a8;

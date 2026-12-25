@@ -909,9 +909,9 @@ void CCaptureScene::func_v12() {
         (*(struct Unkov003_0211dde0B_2 **) &data_ov003_0211dde0) = 0;
     }
     func_0206515c();
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_50 *) &data_020b617c))->func_02021c30(0);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_50 *) &data_020b617c))->func_020220ac(0x152, 0);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_50 *) &data_020b617c))->func_0202215c();
+    data_020b617c.func_02021c30(0);
+    data_020b617c.func_020220ac(0x152, 0);
+    data_020b617c.func_0202215c();
     func_02002960((*(struct Unk020aa2d4_14 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211a7e4), 0x130,
                   data_ov003_0211a77c);
 }

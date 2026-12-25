@@ -1053,7 +1053,7 @@ s32 func_ov002_020f56b0(struct Unkov002_020f56b0B **a0, s32 a1) {
                                  ->func_v11(((struct Unkov002_021260e0_10 **) &data_ov002_021260e0)),
                              0x30, 0x60, 0x260);
     if (v2 > 0) {
-        ((UnkStruct_020b617c *) ((struct Unk020b617c_15 *) &data_020b617c))->func_0202209c(data_ov002_02123c90[a1], v2);
+        data_020b617c.func_0202209c(data_ov002_02123c90[a1], v2);
     }
     return 0;
 }

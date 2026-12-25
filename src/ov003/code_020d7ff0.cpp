@@ -152,7 +152,7 @@ struct Unkov003_020d8404X {
 
 #pragma opt_strength_reduction off
 
-// non-matching: regs, sched: 10 words differ
+// non-matching: regs, sched
 void func_ov003_020d8404(struct Unkov003_020d8404Y *a0) {
     func_02016fb8((struct Unk02016c84Y *) a0->mUnk_08, 1, 0x11, 0);
     s32 v1 = 0;
@@ -1167,7 +1167,7 @@ void func_ov003_020d8ac0(struct Unkov003_020d8ac0 *a0) {
             if (a0->mUnk_2414 == 0) {
                 return;
             }
-            ((UnkStruct_020b617c *) ((struct Unk020b617c_39 *) &data_020b617c))->func_0202208c(0x158);
+            data_020b617c.func_0202208c(0x158);
             break;
         case 2:
             v3 = a0->mUnk_23bc - 0x200;
@@ -1198,7 +1198,7 @@ void func_ov003_020d8ac0(struct Unkov003_020d8ac0 *a0) {
             if (v7 != 0xe || (v8 = a0->mUnk_2414) != 0) {
                 return;
             }
-            ((UnkStruct_020b617c *) ((struct Unk020b617c_39 *) &data_020b617c))->func_0202208c(0x174);
+            data_020b617c.func_0202208c(0x174);
             break;
         case 4:
         default:

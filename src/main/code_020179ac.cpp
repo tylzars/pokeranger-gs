@@ -330,7 +330,7 @@ void func_02017d5c(struct Unk02017d5cU_2 *a0) {
         }
         v1++;
     }
-    ((s32(*)(...)) MIi_CpuClearFast)(0, a0->mUnk_2368, 0x20);
+    MIi_CpuClearFast(0, a0->mUnk_2368, 0x20);
     v13 = a0->mUnk_2364;
     if (v13 != 0) {
         if (v13 != 0) {

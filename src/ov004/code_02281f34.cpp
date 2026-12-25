@@ -89,7 +89,7 @@ void func_ov004_02281f34(TaskEntry *a0, void *a1) {
             gChildWaitSession->mCallback(2);
             return;
         case CHILD_WAIT_STATE_ENDED:
-            ((s32(*)(...)) func_ov004_0229895c)(0, a0);
+            func_ov004_0229895c(0, a0);
             FreeExpHeapBlockAndClearPointer(&gChildWaitSession);
             return;
     }

@@ -1799,7 +1799,7 @@ s32 func_ov003_020d3d80(struct Unkov003_020d2a30_22 *a0, s32 a1) {
     v1 = a0->mUnk_10;
     a0->mUnk_14 = a1;
     v2 = ((struct Unk020b7ad8_3 *) &data_020b7ad8);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_43 *) &data_020b617c))->func_02021c40(0x100);
+    data_020b617c.func_02021c40(0x100);
     switch (a1) {
         case 4:
             if ((struct Unkov003_0211e230_25 *) func_ov003_020d40cc((CCaptureContext *) a0)) {

@@ -1050,12 +1050,12 @@ s32 func_ov002_020de4b8(struct Unkov002_020de4b8Y *a0) {
 
     v1 = &a0->mUnk_2fc;
     v2 = 0;
-    if (((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_020220fc() == 0) {
+    if (data_020b617c.func_020220fc() == 0) {
         v3 = v1->mUnk_02;
         if (v3 >= v1->mUnk_00) {
             v2 = 1;
         } else {
-            ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_020220cc(v1->mUnk_04[v3], 0x40);
+            data_020b617c.func_020220cc(v1->mUnk_04[v3], 0x40);
             v1->mUnk_02 = v1->mUnk_02 + 1;
         }
     }

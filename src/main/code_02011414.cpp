@@ -497,7 +497,7 @@ void func_02011884(struct Unk02011884_11 *a0, struct Unk02011884B *a1) {
     a0->mUnk_3c = 0;
     a0->mUnk_48 = 0x1f000;
     a0->mUnk_4c = 0;
-    ((s32(*)(...)) MI_CpuFill8)(a0->mUnk_50, 0, 0x30);
+    MI_CpuFill8(a0->mUnk_50, 0, 0x30);
     a0->mUnk_80 = 0;
     a0->mUnk_88 = 0;
     a0->mUnk_8c = 0;

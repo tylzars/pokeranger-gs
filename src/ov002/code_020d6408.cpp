@@ -360,7 +360,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                     case 3:
                     case 9:
                     case 16:
-                        ((s32(*)(...)) func_02053038)(&p->mUnk_c08, d->mUnk_42);
+                        func_02053038(&p->mUnk_c08, d->mUnk_42);
                         func_02053650((CPokemonSkill *) &p->mUnk_c08, (struct Unk02010668 *) m, 1, 0);
                     case 1:
                     case 2:

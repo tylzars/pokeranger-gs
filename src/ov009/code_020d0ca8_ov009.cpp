@@ -60,7 +60,7 @@ void func_ov009_020d0e58(CDictionaryScene *a0, s32 a1) {
     func_02016878((struct Unk02016750 *) &a0->mUnk_20, 0, 0xd, 0);
     switch (a1) {
         case 0:
-            ((s32(*)(...)) func_02016c84)((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 5);
+            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 5);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 6, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 7, 4);
             func_02016750((struct Unk02016750 *) &a0->mUnk_20, 0, 0xb,
@@ -71,7 +71,7 @@ void func_ov009_020d0e58(CDictionaryScene *a0, s32 a1) {
                           func_0200918c(v1, (struct Unk02026704Y *) 0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 1:
-            ((s32(*)(...)) func_02016c84)((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 4);
+            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 6, 5);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 7, 4);
             func_02016750((struct Unk02016750 *) &a0->mUnk_20, 0, 0xb,
@@ -82,7 +82,7 @@ void func_ov009_020d0e58(CDictionaryScene *a0, s32 a1) {
                           func_0200918c(v1, (struct Unk02026704Y *) 0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 2:
-            ((s32(*)(...)) func_02016c84)((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 4);
+            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 6, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 7, 5);
             func_02016750((struct Unk02016750 *) &a0->mUnk_20, 0, 0xb,

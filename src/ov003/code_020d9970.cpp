@@ -1429,8 +1429,8 @@ void func_ov003_020da43c(struct Unkov003_020da43c *a0) {
     if ((*(struct Unk020b797c_2 *) &data_020b797c).mUnk_85 == 0) {
         return;
     }
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_4 *) &data_020b617c))->func_02021d6c(0xd2);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_4 *) &data_020b617c))->func_02021d6c(0xbc);
+    data_020b617c.func_02021d6c(0xd2);
+    data_020b617c.func_02021d6c(0xbc);
     func_ov003_020daef8((struct Unkov003_020daef8X *) &a0->mUnk_04);
     func_ov003_020daff8((struct Unkov003_020daff8W *) &a0->mUnk_04);
     func_ov003_020dc34c((CCapturePichuSupportBigIcon *) &a0->mUnk_04.mUnk_160c);

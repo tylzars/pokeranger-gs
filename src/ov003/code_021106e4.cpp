@@ -1519,7 +1519,7 @@ void func_ov003_021112fc(void *a0, struct Unkov003_0210414cZ *a1, s32 a2, s32 a3
 
     func_ov003_0210a74c((struct Unkov003_0210a74cY *) a0, (struct Unkov003_0210a74cX *) &b,
                         (struct Unkov003_0210a74cW *) &d);
-    ((s32(*)(...)) func_ov003_02111e4c)(
+    func_ov003_02111e4c(
         *(struct Unkov003_02111e4cW **) ((u8 *) data_ov003_02123148 + 0xe5c), d, *(Unk020031ac *) a1,
         func_ov003_0210a67c((struct Unkov003_0210a67cZ *) a0, (struct Unkov003_0210a67cY *) ((u8 *) a0 + 0x1dc)), a3);
 }

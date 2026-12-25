@@ -873,7 +873,7 @@ void func_ov002_020e9044(s32 a0, struct Unkov002_020da430 *a1, struct Unkov002_0
     func_0205daf4((&data_020bd32c),
                   ((struct Unkov002_02117438_5 *) func_0205f25c(&data_020bd37c, (u16) a2->mUnk_85c))->mUnk_2e, 1, 0);
     func_ov002_020f7764((struct Unkov002_020f7764Z *) a2, 0x21f, 0xb4);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_13 *) &data_020b617c))->func_0202208c(4);
+    data_020b617c.func_0202208c(4);
     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) ((struct Unkov002_021298b0_2 *) &data_ov002_021298b0),
                         (s32) a2->mUnk_824);
 }
