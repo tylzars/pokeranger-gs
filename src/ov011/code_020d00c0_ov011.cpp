@@ -26,7 +26,7 @@
 
 CSubMap001Scene::CSubMap001Scene() {
     data_020b617c.func_02021d7c();
-    mUnk_2454 = func_0205c418(&data_020bd32c, 0);
+    mUnk_2454 = data_020bd32c.func_0205c418(0);
     if (mUnk_2454 == 0) {
         func_020612e0((s32 *) &mUnk_2494, (u8 *) &mUnk_14);
     } else {
@@ -48,7 +48,7 @@ void CSubMap001Scene::func_v9() {
     struct Unk02009e6c b4;
 
     v1 = data_020aa2d4->mUnk_08;
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov011_020d1690, 0x4a, data_ov011_020d162c);
+    data_020aa2d4->func_02002960(0, (void *) data_ov011_020d1690, 0x4a, (void *) data_ov011_020d162c);
     func_02009aa0((s32 *) (&data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -103,6 +103,6 @@ void CSubMap001Scene::func_v9() {
     }
     OS_WaitVBlankIntr();
     func_02009db0((s32 *) (&data_020aa7a0));
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, v1, data_ov011_020d1690, 0xae, data_ov011_020d162c);
+    data_020aa2d4->func_02002960(v1, (void *) data_ov011_020d1690, 0xae, (void *) data_ov011_020d162c);
     func_02009e60(b32);
 }

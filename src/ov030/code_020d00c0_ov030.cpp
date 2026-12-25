@@ -76,7 +76,7 @@ void CSignMemoScene::func_v9() {
 }
 
 void CSignMemoScene::func_v10() {
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov030_020d5a2c, 0x85, data_ov030_020d59ac);
+    data_020aa2d4->func_02002960(0, (void *) data_ov030_020d5a2c, 0x85, (void *) data_ov030_020d59ac);
     mUnk_14 = (struct Unkov030_020d06dc *) &data_ov030_020d5e30;
     mUnk_10 = (CSignMemoState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(1);
     mUnk_14->mUnk_50 = 1;
@@ -95,8 +95,8 @@ void CSignMemoScene::func_v15() {
 }
 
 void CSignMemoScene::func_v12() {
-    func_020028bc((struct Unk020028bcY *) data_020aa2d4);
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov030_020d5a2c, 0xba, data_ov030_020d59bc);
+    data_020aa2d4->func_020028bc();
+    data_020aa2d4->func_02002960(0, (void *) data_ov030_020d5a2c, 0xba, (void *) data_ov030_020d59bc);
     func_ov030_020d0644((s32) mUnk_14);
     mUnk_14 = 0;
     func_0206515c();

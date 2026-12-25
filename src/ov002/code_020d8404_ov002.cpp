@@ -134,7 +134,7 @@ void func_ov002_020d85e8(struct Unkov002_020d85e8Z *a0, s32 a1) {
     v2 = (Unk0205f364 *) func_0205f364((void *) ((u8 *) &data_020bd3f4), a1);
     v1->func_v0(a0->mUnk_1fd0, v2->mUnk_02 + 0x47d, a0->mUnk_2370, 0);
     func_0200925c((struct Unk020bd31c *) a0->mUnk_2378, v2->mUnk_03 + 0x1000003, (struct Unk0200bb78 **) a0->mUnk_2374);
-    func_0200916c((struct Unk02009064 *) &data_020aa770, (struct Unk020bd31c *) a0->mUnk_2378);
+    data_020aa770.func_0200916c((struct Unk020bd31c *) a0->mUnk_2378);
     a0->mUnk_2188 = v2->mUnk_03 + 0x1000003;
 }
 
@@ -967,7 +967,7 @@ void func_ov002_020d8698(struct Unkov002_020d4140_7 *a0, s32 a1) {
     func_02079fa8(data_020bd32c.func_0205e9f4(), a0->mUnk_2370);
     func_0200200c((struct Unk0200200cZ *) &a0->mUnk_1fd0, (struct Unk0200bb78 **) a0->mUnk_2370, v2, 1);
     func_0200925c((struct Unk020bd31c *) a0->mUnk_2378, v1->mUnk_03 + 0x1000003, (struct Unk0200bb78 **) a0->mUnk_2374);
-    func_0200916c((struct Unk02009064 *) &data_020aa770, (struct Unk020bd31c *) a0->mUnk_2378);
+    data_020aa770.func_0200916c((struct Unk020bd31c *) a0->mUnk_2378);
     a0->mUnk_1fd0.mUnk_1b8 = v1->mUnk_03 + 0x1000003;
 }
 
@@ -976,7 +976,7 @@ void func_ov002_020d8744(struct Unkov002_020d8744Z *a0) {
     if (a0->mUnk_2188 == -1) {
         return;
     }
-    func_020091ec(&data_020aa770, (struct Unk02009064 *) a0->mUnk_2378);
+    data_020aa770.func_020091ec((struct Unk02009064 *) a0->mUnk_2378);
     a0->mUnk_2188 = -1;
     func_02009338((struct Unk02009064 *) a0->mUnk_2378);
 }
@@ -1089,7 +1089,7 @@ void CFieldContext::func_v25(s32 a1, s32 a2) {
 
 void CFieldContext::func_v26(s32 a1, s32 a2) {
     func_0205d3ac(&data_020bd32c, a1);
-    func_0205a2a8(mUnk_2184, a1, 1);
+    ((CPlayerGauge *) mUnk_2184)->func_0205a2a8(a1, 1);
 }
 
 void CFieldContext::func_v27(s32 a1) {
@@ -1199,7 +1199,9 @@ s32 CFieldContext::func_v20() {
         v1 = v2->mUnk_6c[0];
         if (v3 && (v4 = (CMapPlacementDataLayerFloorAttribute *) func_0203fdd8(v3, 8))) {
             v5 = func_v11(-1);
-            v6 = func_02040d1c(v4, func_02040df8(v4, (struct Unk02040860 *) v5->func_v11()));
+            v6 = ((CMapPlacementDataLayerFloorAttribute *) v4)
+                     ->func_02040d1c(((CMapPlacementDataLayerFloorAttribute *) v4)
+                                         ->func_02040df8((struct Unk02040860 *) v5->func_v11()));
             if (v6 >= 0 && v6 <= 0xe) {
                 v1 = v2->mUnk_6c[v6];
             } else if (v6 <= 0x16) {

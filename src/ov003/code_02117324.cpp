@@ -1011,7 +1011,8 @@ struct Unkov003_020fff8cB {
 
 extern u8 data_ov003_0211dc28[];
 void CSkyGameScene::func_v10() {
-    func_02002960((struct Unk020aa2d4_15 *) data_020aa2d4, 0, ((u8 *) &data_ov003_0211dc98), 0x8f, data_ov003_0211dc28);
+    ((CBinaryFileLoadManage *) data_020aa2d4)
+        ->func_02002960(0, ((u8 *) &data_ov003_0211dc98), 0x8f, data_ov003_0211dc28);
     mUnk_14 = &data_ov003_02123158;
     mUnk_10 = (CSkyState *) mUnk_14->func_v6(5);
     mUnk_14->mUnk_e40 = 5;
@@ -1032,9 +1033,9 @@ void CSkyGameScene::func_ov003_02117cb4() {
 }
 
 void CSkyGameScene::func_v12() {
-    func_020028bc((struct Unk020028bcY *) data_020aa2d4);
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, (u8 *) ((s32) data_ov003_0211dc98), 0xc6,
-                  (u8 *) ((s32) data_ov003_0211dc38));
+    data_020aa2d4->func_020028bc();
+    data_020aa2d4->func_02002960(0, (void *) ((u8 *) ((s32) data_ov003_0211dc98)), 0xc6,
+                                 (void *) ((u8 *) ((s32) data_ov003_0211dc38)));
     mUnk_14->func_v5();
     mUnk_14 = 0;
     func_0206515c();
@@ -1043,7 +1044,7 @@ void CSkyGameScene::func_v12() {
 }
 
 s32 CSkyGameScene::func_v2() {
-    func_0201d5b4((u8 *) &data_020b4da4);
+    data_020b4da4.func_0201d5b4();
     func_ov003_02117db0(mUnk_14, 0);
 }
 

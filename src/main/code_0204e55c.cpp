@@ -471,29 +471,29 @@ UnkStruct_020bd2ac::UnkStruct_020bd2ac() {}
 
 UnkStruct_020bd2ac::~UnkStruct_020bd2ac() {}
 
-struct Unk0204efdc *func_0204efcc(struct Unk0204efdc *a0, s32 a1) {
-    a0->mUnk_00 = a1;
-    return a0;
+struct Unk0204efdc *UnkStruct_020bd2ac::func_0204efcc(s32 a1) {
+    mUnk_00 = a1;
+    return ((struct Unk0204efdc *) this);
 }
 
-s32 func_0204efd4(struct Unk0204efdc *a0) {
-    return a0->mUnk_00;
+s32 UnkStruct_020bd2ac::func_0204efd4() {
+    return mUnk_00;
 }
 
-void func_0204efdc(struct Unk0204efdc *a0, s32 a1) {
-    a0->mUnk_08 = a1;
+void UnkStruct_020bd2ac::func_0204efdc(s32 a1) {
+    mUnk_08 = a1;
 }
 
 s32 func_0204efe4(struct Unk0204efdc *a0) {
     return a0->mUnk_08;
 }
 
-void func_0204efec(struct Unk0204efdc *a0, s32 a1) {
-    a0->mUnk_04 = a1;
+void UnkStruct_020bd2ac::func_0204efec(s32 a1) {
+    mUnk_04 = a1;
 }
 
-s32 func_0204eff4(struct Unk0204efdc *a0) {
-    return a0->mUnk_04;
+s32 UnkStruct_020bd2ac::func_0204eff4() {
+    return mUnk_04;
 }
 
 CActorIcon::CActorIcon() {
@@ -514,5 +514,5 @@ CActorIcon::CActorIcon() {
 }
 
 CActorIcon::~CActorIcon() {
-    func_0204f340((CActorIcon *) this);
+    func_0204f340();
 }

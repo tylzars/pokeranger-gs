@@ -87,8 +87,8 @@ void CDictionaryScene::func_v9() {
     struct Unk02009e6c sp18;
     struct Unkov009_020d014cY sp8;
 
-    func_02002960((void *) ((*(struct Unk020aa2d4 **) &data_020aa2d4)), 0, (void *) (data_ov009_020d4920), 0x48,
-                  (void *) (data_ov009_020d2d8c));
+    ((CBinaryFileLoadManage *) (((*(struct Unk020aa2d4 **) &data_020aa2d4))))
+        ->func_02002960(0, (void *) ((void *) (data_ov009_020d4920)), 0x48, (void *) ((void *) (data_ov009_020d2d8c)));
     func_02009aa0((s32 *) (((s32 *) &data_020aa7a0)));
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);

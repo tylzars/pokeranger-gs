@@ -504,7 +504,7 @@ s32 func_ov002_0211e948(struct Unkov002_0211e948Y *a0) {
 }
 
 s32 func_ov002_0211e958(s32 a0) {
-    func_ov002_020fa110(*(CFieldPokemon **) a0);
+    ((CFieldPokemon *) (*(CFieldPokemon **) a0))->func_ov002_020fa110();
     return 0;
 }
 
@@ -634,7 +634,7 @@ s32 func_ov002_0211eb10(struct Unkov002_0211eb10Y *a0) {
 }
 
 s32 func_ov002_0211eb20(struct Unkov002_0211eb20Z *a0) {
-    func_0204f3a8((CActorIcon *) (a0->mUnk_00 + 0x1d8), a0->mUnk_04);
+    ((CActorIcon *) ((a0->mUnk_00 + 0x1d8)))->func_0204f3a8(a0->mUnk_04);
     return 0;
 }
 
@@ -788,8 +788,9 @@ s32 func_ov002_0211ed1c(void) {
 
     v1 = (CFieldPokemon *) data_ov002_021261ec.mUnk_7ac;
     if (v1 != 0) {
-        func_ov002_020fa110((CFieldPokemon *) func_02012dd0((struct Unk02012dd0Z *) data_ov002_021260e0->mUnk_1f38,
-                                                            *(s32 *) &v1->mUnk_85c));
+        ((CFieldPokemon *) (func_02012dd0((struct Unk02012dd0Z *) data_ov002_021260e0->mUnk_1f38,
+                                          *(s32 *) &v1->mUnk_85c)))
+            ->func_ov002_020fa110();
     }
     return 0;
 }
@@ -1017,7 +1018,7 @@ s32 func_ov002_0211f030(void) {
     s32 v1;
 
     v1 = 1;
-    if (func_ov002_020dd998((struct Unkov002_020dd998_2 *) (&data_ov002_021261ec)) == 1) {
+    if (data_ov002_021261ec.func_ov002_020dd998() == 1) {
         v1 = 0;
     }
     return v1;

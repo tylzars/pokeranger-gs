@@ -124,15 +124,8 @@ struct Unkov003_0210daacZ {
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-void func_ov003_0210cff4(CSkyPlayer *a0, Unk020031ac a1, Unk020031ac a2, s32 a3);
-s32 func_ov003_0210d054(CSkyPlayer *a0);
-void func_ov003_0210d198(CSkyPlayer *a0, struct Unkov003_0210d198Y *a1, s32 a2);
-void func_ov003_0210d1f0(CSkyPlayer *a0);
 struct Unkov003_0210d288B;
-void func_ov003_0210d288(CSkyPlayer *a0, struct Unkov003_0210d288B *a1, s32 a2, s32 a3);
-void func_ov003_0210d338(CSkyPlayer *a0);
 s32 func_ov003_0210d4b4(struct Unkov003_0210d4b4Z *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov003_0210d69c(CSkyPlayer *a0);
 void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003_0211e4dc *a2);
 s32 func_ov003_0210d938(struct Unkov003_0210d938Y *a0, struct Unkov003_0210d938Z *a1, s32 a2);
 struct Unkov003_0210d198_5 *func_ov003_0210d978(struct Unkov003_0210d198_5 *a0, struct Unkov003_0210a16c_7 *a1);

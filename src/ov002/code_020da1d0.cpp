@@ -29,6 +29,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200e724.h"
 #include "ov002/code_0211feac.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unkov002_0211fb68B_21 {
     /* 00 */ struct Unkov002_02118414 *mUnk_00[8];
@@ -308,8 +309,8 @@ void func_ov002_020da258(struct Unkov002_021260e0_21 *a0) {
     a0->mUnk_2fc.mUnk_1edc = 0;
 }
 
-s32 func_ov002_020da304(CFieldContext *a0) {
-    return a0->mUnk_21c8 != 0;
+s32 CFieldContext::func_ov002_020da304() {
+    return mUnk_21c8 != 0;
 }
 
 void CFieldContext::func_ov002_020da31c() {
@@ -419,7 +420,8 @@ struct Unkov002_020da430T {
     /* 0c */ u32 mUnk_0c;
 };
 
-void func_ov002_020da430(struct Unkov002_020da430V *a0) {
+void CFieldContext::func_ov002_020da430() {
+    struct Unkov002_020da430V *a0 = (struct Unkov002_020da430V *) this;
     s32 v1;
     struct Unkov002_020da430Y *v2;
     u32 v3;
@@ -708,7 +710,8 @@ struct Unkov002_020dad98 {
 
 extern const s32 data_ov002_0211fa30[];
 
-void func_ov002_020dad98(struct Unkov002_020dad98 *a0, s32 a1) {
+void UnkStruct_020dad98::func_ov002_020dad98(s32 a1) {
+    struct Unkov002_020dad98 *a0 = (struct Unkov002_020dad98 *) this;
     u32 v1;
     u32 v3;
     struct Unkov002_02120b84B *v4;

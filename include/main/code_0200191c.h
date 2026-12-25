@@ -220,6 +220,7 @@ class CIrqControl {
 public:
     CIrqControl();
     virtual ~CIrqControl();
+    void func_02001e10();
 };
 
 struct E02002190 {
@@ -239,6 +240,12 @@ public:
     virtual s32 func_v0(void *a1, s32 a2, s32 a3, s32 a4);
     virtual s32 func_v1();
     virtual s32 func_v2();
+    void func_02002218();
+    void func_02002330(s32 a1);
+    void func_020028bc();
+    s32 func_02002960(s32 a1, void *a2, s32 a3, void *a4);
+    s32 func_02002a34(struct Unk02002a34B *p1);
+    s32 func_02002e10();
 
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ s32 mUnk_08;
@@ -280,10 +287,8 @@ extern CBinaryFileLoadManage *volatile data_020aa2d4;
 
 void func_02001ab8(struct Unk02001854 *a0);
 void func_02001b34(void);
-void func_02001d10(struct Unk02001854 *a0, s32 a1);
 void func_02001d64(struct Unk02001854_2 *a0);
 s32 func_02001d9c(s32 a0);
-void func_02001e10(s32 *a0);
 void func_02001e44(s32 a0, s32 a1);
 void func_02001e7c(s32 a0, s32 a1);
 void func_02001ec4(void);
@@ -296,6 +301,4 @@ struct Unk020b7c7c *func_020020a4(struct Unk020b7c7c *a0);
 void **func_020020d0(void **a0);
 void **func_02002128(void **a0);
 void func_02002150(struct Unk02002150Z *a0);
-void func_02002218(CBinaryFileLoadManage *a0);
 s32 func_02002254(struct Unk02002218 *a0, u32 a1, char *a2, s32 a3);
-void func_02002330(CBinaryFileLoadManage *a0, s32 a1);

@@ -189,7 +189,7 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                     ((CCommuAreaChangeScene *) a0)->func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
             a0->mUnk_20 = data_020aa2d4->mUnk_08;
-            func_02002960(data_020aa2d4, 1, data_ov005_020d1010, 0x125, data_ov005_020d0fa0);
+            data_020aa2d4->func_02002960(1, (void *) data_ov005_020d1010, 0x125, (void *) data_ov005_020d0fa0);
             data_ov005_020d13a0.mUnk_b4 = 0;
             a0->mUnk_14 = 0;
             a0->mUnk_1c = 0;
@@ -346,7 +346,8 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
             party5 = v4->mUnk_01;
             s32 n;
 
-            func_02002960(data_020aa2d4, a0->mUnk_20, data_ov005_020d1010, 0x224, data_ov005_020d0fa0);
+            data_020aa2d4->func_02002960(a0->mUnk_20, (void *) data_ov005_020d1010, 0x224,
+                                         (void *) data_ov005_020d0fa0);
             MIi_CpuCopyFast(&data_ov005_020d13a0, v4, 0xac);
             n = data_ov005_020d13a0.mUnk_b4;
             for (s32 i = 0; i < n; i++) {

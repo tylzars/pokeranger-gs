@@ -261,8 +261,8 @@ s32 func_ov002_0211a728(s32 *a0) {
     data_020b797c.mUnk_142 = data_020b797c.mUnk_142 | 1;
     v3 = ((&data_020bd32c));
     if (v2) {
-        func_0205c4b0(v3, 0, -1);
-        func_0205c4b0(v3, 1, (s16) *a0);
+        ((Unk020bd32c *) v3)->func_0205c4b0(0, -1);
+        ((Unk020bd32c *) v3)->func_0205c4b0(1, (s16) *a0);
         func_ov002_020e2fb0((struct Unkov002_020e2fb0 *) ((struct Unkov002_02126158_2 *) &data_ov002_02128c10));
         v2->mUnk_2fc.mUnk_d04.mUnk_f24 = v2->mUnk_2fc.mUnk_d04.mUnk_f24 & ~3;
         v2->mUnk_232c = *a0;
@@ -334,7 +334,7 @@ s32 func_ov002_0211a8c4(s32 *a0) {
     v4 = &data_020bd32c;
     if (v2) {
         v4->func_0205c3a4_inline()->mUnk_32 = v1;
-        func_0205c4b0(v4, 0, (s16) v3);
+        ((Unk020bd32c *) v4)->func_0205c4b0(0, (s16) v3);
         if (v2->mUnk_1f2c < 0) {
             v2->mUnk_1f2c = 0x33;
         }
@@ -512,7 +512,8 @@ s32 func_ov002_0211ad20(void) {
             !func_ov002_0211ad20_inline(*(struct Unkov002_0211ad20U **) &data_020aa2d4)) {
             v6 = (struct Unkov002_0211ad20U *) data_020aa2d4;
             v7 = v6->mUnk_08;
-            func_02002960(v6, 0, data_ov002_02125d00, 0x18a, data_ov002_02125d18);
+            ((CBinaryFileLoadManage *) v6)
+                ->func_02002960(0, (void *) data_ov002_02125d00, 0x18a, (void *) data_ov002_02125d18);
             func_ov002_020da1d0((struct Unkov002_021260e0_21 *) v1);
             func_ov002_020ea78c((struct Unkov002_020ea78c *) ((u8 *) &data_ov002_0212981c), v2->func_v11());
             func_ov002_020eb454((struct CFieldActorManage *) ((u8 *) &data_ov002_02129858), v2->func_v11());
@@ -521,8 +522,8 @@ s32 func_ov002_0211ad20(void) {
                 v9 = v1->func_v11(-1);
                 v8->func_v10(v9->func_v11());
             }
-            func_02002960((*(struct Unkov002_0211ad20U **) &data_020aa2d4), v7, data_ov002_02125d00, 0x18a,
-                          data_ov002_02125d18);
+            ((CBinaryFileLoadManage *) ((*(struct Unkov002_0211ad20U **) &data_020aa2d4)))
+                ->func_02002960(v7, (void *) data_ov002_02125d00, 0x18a, (void *) data_ov002_02125d18);
         } else {
             func_ov002_020da258((struct Unkov002_021260e0_21 *) v1);
             data_ov002_0212cfa0 = 1;
@@ -552,7 +553,7 @@ s32 func_ov002_0211afcc(void) {
     CFieldPokemon *v4;
     CFieldPlayer *v5;
 
-    v1 = func_ov002_020da304(data_ov002_021260e0);
+    v1 = data_ov002_021260e0->func_ov002_020da304();
     if (v1 == 0 && (*(s32 *) &data_ov002_0212cfa0) != 0) {
         v2 = data_ov002_021260e0;
         v3 = v2->func_v11(-1);
@@ -612,7 +613,7 @@ s32 func_ov002_0211b1cc(s32 *a0) {
 }
 
 s32 func_ov002_0211b1e8(s32 *a0) {
-    func_0205c4b0(&data_020bd32c, 0, (s16) *a0);
+    data_020bd32c.func_0205c4b0(0, (s16) *a0);
     func_ov002_021068a8(&data_ov002_02129980, 4, 0, 1, 0);
     return 0;
 }
@@ -673,7 +674,7 @@ s32 func_ov002_0211b32c(s32 *a0) {
 
     ((Unk020bd32c *) &data_020bd32c)->func_0205c4d4((char *) *a0, 1);
     v1 = data_ov002_021260e0;
-    func_0204efdc(&data_020bd2ac, v1->func_v20());
+    data_020bd2ac.func_0204efdc(v1->func_v20());
     v2 = data_ov002_021260e0;
     if (v2->mUnk_1f2c < 0) {
         v2->mUnk_1f2c = 7;
@@ -687,7 +688,7 @@ s32 func_ov002_0211b390(s32 *a0) {
 
     ((Unk020bd32c *) &data_020bd32c)->func_0205c4d4((char *) *a0, 0);
     v1 = data_ov002_021260e0;
-    func_0204efdc(&data_020bd2ac, v1->func_v20());
+    data_020bd2ac.func_0204efdc(v1->func_v20());
     v2 = data_ov002_021260e0;
     if (v2->mUnk_1f2c < 0) {
         v2->mUnk_1f2c = 7;
@@ -696,5 +697,5 @@ s32 func_ov002_0211b390(s32 *a0) {
 }
 
 void func_ov002_0211b3f4(void) {
-    func_0204efd4(&data_020bd2ac);
+    data_020bd2ac.func_0204efd4();
 }

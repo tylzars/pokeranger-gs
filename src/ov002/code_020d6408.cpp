@@ -167,8 +167,8 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     func_ov002_020d3894((struct Unk0200d1d4_26 *) &mUnk_b0, 0);
     ((CPlayerGauge *) mUnk_2184)->func_0205a4dc(mUnk_b0.mUnk_00.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mUnk_04 - 0x60000);
     if (a->mUnk_74 == 1) {
-        func_02023608(&data_020b6468, 4, 0);
-        func_020261c8(&data_020b6468, 0xe8, 1, 0);
+        data_020b6468.func_02023608(4, 0);
+        data_020b6468.func_020261c8(0xe8, 1, 0);
         func_0200e724((struct Unk0200e724Z *) &mUnk_22c4, 0x18e5, 1, 5, 0, 0, 0, 0, 0, 0);
     }
     n = data_020aa2d4;
@@ -252,8 +252,8 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 p->mUnk_7cc.mUnk_04 = y1;
                 p->mUnk_875 = 0;
                 p->mUnk_875 |= d->mUnk_12;
-                func_ov002_020edf6c((CFieldTargetObject *) p, d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11,
-                                    d->mUnk_0d);
+                ((CFieldTargetObject *) p)
+                    ->func_ov002_020edf6c(d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
                 p->mUnk_870 = e->mUnk_06;
                 p->func_v48(d->mUnk_04, e->mUnk_0e, e->mUnk_10, e->mUnk_12, e->mUnk_14, e->mUnk_16);
                 p->mUnk_920 = d;
@@ -434,7 +434,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 }
                 p->func_v34(x, y, z, e->mUnk_00 << 12, e->mUnk_02 << 12, r, j);
                 p->mUnk_f0.mUnk_04 = d->mUnk_53 << 12;
-                func_ov002_020f9d0c(p, d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
+                ((CFieldPokemon *) p)->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
                 p->mUnk_08 = v2;
                 p->mUnk_85c = e->mUnk_06;
                 p->mUnk_838 = d;

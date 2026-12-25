@@ -11,6 +11,4 @@ struct Unkov002_02104704 {
     /* 21bc */ s32 mUnk_21bc;
 };
 
-void func_ov002_02104704(void *a0, struct Unkov002_02104704 *a1, struct Unk020031ac *a2, s32 a3);
-
 void func_ov002_021048f4(UnkStruct_0210132c *a0);

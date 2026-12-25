@@ -380,13 +380,13 @@ struct Unkov026_020dbbc0_2 {
 s32 func_ov026_020dbbc0(struct Unk02062400_3 *a0, s32 a1) {
     if (a1 != 0) {
         if (a1 == 1) {
-            func_020624f8((struct Unk020624bcZ *) a0, 5);
+            ((CMultiPlayMenuScene *) a0)->func_020624f8(5);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 1, 0);
             ((UnkVirtuals *) a0)->func_v36();
             ((UnkVirtuals *) a0)->func_v27(-4);
         }
     } else {
-        func_020624f8((struct Unk020624bcZ *) a0, 6);
+        ((CMultiPlayMenuScene *) a0)->func_020624f8(6);
         func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0, 1);
         ((UnkVirtuals *) a0)->func_v27(-3);
     }

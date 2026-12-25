@@ -11,6 +11,7 @@ public:
     inline u16 func_ov016_020d0b0c_inline2(u16 a) {
         return mUnk_0a & a;
     }
+    void func_02001474();
 
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ u16 mUnk_04;

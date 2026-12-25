@@ -65,6 +65,11 @@ public:
     void func_0205341c(struct Unk02053650 *a1, s32 a2);
     void func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3);
     s32 func_02053768(s32 a1);
+    void func_020546c4();
+    s32 func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4);
+    void func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4);
+    void func_02055d44(CSkyCapturePokemon *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8);
+    void func_020542f0(CSkyCapturePokemon *a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;

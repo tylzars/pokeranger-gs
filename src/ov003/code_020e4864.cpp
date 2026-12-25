@@ -457,7 +457,7 @@ void func_ov003_020e4a60(s32 *a0) {
     for (v1 = 0; v1 < 4; v1++) {
         v2 = (struct Unkov003_020dfd7cZ *) a0[v1];
         if (v2 != 0) {
-            func_ov003_020dfd7c((CCapturePlayer *) v2);
+            ((CCapturePlayer *) v2)->func_ov003_020dfd7c();
         }
     }
 }
@@ -469,7 +469,7 @@ void func_ov003_020e4a8c(s32 *a0) {
     if (v1 == 0 || (v1 = *a0) == 0) {
         return;
     }
-    func_ov003_020dfdb4((CCapturePlayer *) v1);
+    ((CCapturePlayer *) v1)->func_ov003_020dfdb4();
 }
 
 void func_ov003_020e4abc(s32 *a0) {

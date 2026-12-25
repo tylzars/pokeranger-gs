@@ -112,6 +112,13 @@ public:
     virtual s32 func_v16();
     void func_ov003_020e0a64();
     CCapturePlayer *func_ov003_020e0be4(s32 a1);
+    void func_ov003_020dfc9c();
+    void func_ov003_020dfd7c();
+    void func_ov003_020dfdb4();
+    void func_ov003_020de690(s32 a1);
+    s32 func_ov003_020de9c0(s32 a1, s32 a2, s32 a3);
+    s32 func_ov003_020df8ec();
+    s32 func_ov003_020e0a24();
 
     /* 0010 */ struct Unkov003_020e21c8D *mUnk_10;
     /* 0014 */ u8 mUnk_14;

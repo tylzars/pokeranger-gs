@@ -271,7 +271,7 @@ void func_ov026_020e3e88(struct Unkov026_020e3bccZ *a0);
 void CMultiPlayTradeScene::func_v22() {
     struct Unkov026_020e3bccZ *a0 = (struct Unkov026_020e3bccZ *) this;
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0xe5);
-    func_02062474((struct Unk02062474Z *) a0, 0x33, 0x32);
+    ((CMultiPlayMenuScene *) a0)->func_02062474(0x33, 0x32);
     func_0200910c((void *) a0->mUnk_2398, 0x100010c);
     func_0200910c((void *) a0->mUnk_2398, 0x10000f6);
     func_02018354((struct Unk02018354Y_2 *) a0->mUnk_10, 0, 0x1388, 0x3000, 0x1000, 0, 1, 0);

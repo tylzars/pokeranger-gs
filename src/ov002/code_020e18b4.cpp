@@ -54,7 +54,7 @@ static inline void func_ov002_020e18b4_inline6(CFieldActor *a, s32 b) {
 }
 
 static inline void func_ov002_020e18b4_inline7(s32 a) {
-    func_02002960(data_020aa2d4, a, data_ov002_02121188, 0x18a, data_ov002_021211a0);
+    data_020aa2d4->func_02002960(a, (void *) data_ov002_02121188, 0x18a, (void *) data_ov002_021211a0);
 }
 
 static inline void func_ov002_020e18b4_inline8(Unk020bd32c *a, u32 b) {
@@ -176,7 +176,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                 !func_ov002_020e18b4_inline3((*(CBinaryFileLoadManage **) &data_020aa2d4))) {
                 CBinaryFileLoadManage *m = data_020aa2d4;
                 s32 o = m->mUnk_08;
-                func_02002960(m, 0, data_ov002_02121188, 0x18a, data_ov002_021211a0);
+                m->func_02002960(0, (void *) data_ov002_02121188, 0x18a, (void *) data_ov002_021211a0);
                 for (s32 i = 0; i < 2; i++) {
                     if (mUnk_d0[i] != -1) {
                         s32 c;
@@ -241,7 +241,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                         s->mUnk_f0.mUnk_04 = d->mUnk_53 << 12;
                         s->func_v5(1, 0);
                         s->func_02010a04(1, 0);
-                        func_ov002_020f9d0c(s, d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
+                        ((CFieldPokemon *) s)->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
                         s->mUnk_148.mUnk_8a = 4;
                         a1->func_v13(-1)->func_ov002_020ea39c(s);
                         if (a1->mUnk_22b8 == 1) {
@@ -366,7 +366,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                     s->mUnk_f0.mUnk_04 = d->mUnk_53 << 12;
                     s->func_v5(1, 0);
                     s->func_02010a04(1, 0);
-                    func_ov002_020f9d0c(s, d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
+                    ((CFieldPokemon *) s)->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
                     s->mUnk_148.mUnk_8a = 4;
                     a1->func_v13(-1)->func_ov002_020ea39c(s);
                     if (a1->mUnk_22b8 == 1) {

@@ -4,6 +4,3 @@
 
 class UnkStruct_020b4da4;
 struct Unk0201d6b4;
-
-void func_0201d5b4(u8 *a0);
-void func_0201d6b4(struct Unk0201d6b4 *a0);

@@ -180,10 +180,8 @@ extern s32 data_ov003_0211be40[];
 
 void func_ov003_020f752c(struct Unkov003_020f0fa4_9 *a0, struct Unkov003_020f752c_3 *a1);
 void func_ov003_020f7694(s32 a0);
-void func_ov003_020f7904(CCapturePokemon *a0);
 s32 func_ov003_020f79d8(s32 a0);
 void func_ov003_020f7a48(struct Unkov003_020f7a48 *a0);
-s32 func_ov003_020f7ae0(CCapturePokemonScriptManage *a0);
 s32 func_ov003_020f7b88(u8 *a0, s32 a1, s32 a2);
 s32 func_ov003_020f7c28(struct Unkov003_020f7c28 *a0);
 struct Unk02021700B *func_ov003_020f7ca8(struct Unkov003_020f7ca8 *a0, s32 a1);

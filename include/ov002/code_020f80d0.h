@@ -130,8 +130,6 @@ struct Unkov002_020f8854 {
 
 s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0Y *a1, s32 a2, s32 a3,
                         struct Unkov002_020f80d0X *a4, struct Unk0200327cD *a5, s32 *a6);
-s32 func_ov002_020f83c4(struct Unkov002_020f83c4D **a0, struct Unkov002_020f83c4B *a1, s32 a2,
-                        struct Unkov002_020f83c4C *a3);
 void func_ov002_020f8558(struct Unkov002_020f83c4D **a0);
 struct Unkov002_020f8854 *func_ov002_020f8580(s32 a0, s32 a1);
 struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, struct Unkov002_020f8694W *a1,

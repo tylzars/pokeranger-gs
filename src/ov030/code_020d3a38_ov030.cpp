@@ -111,7 +111,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             a1->mUnk_9c = a0->mUnk_3c;
-            func_0203f0f0((struct Unk0203f0bc *) ((struct Unkov030_020d3a38T *) &data_020b6d20), a0->mUnk_3c, 0);
+            ((CFieldCaptureLine *) (((struct Unkov030_020d3a38T *) &data_020b6d20)))->func_0203f0f0(a0->mUnk_3c, 0);
             func_ov030_020d3fa0((CSignMemoNewState *) this);
             v4 = data_020b6d20.mUnk_c08;
             MIi_CpuCopy32((const void *) data_020b6d20.mUnk_0c, (void *) a0->mUnk_4c, v4 << 3);
@@ -297,7 +297,7 @@ void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
     CSignMemoInputState::func_v0(a1);
     mUnk_c84 = 2;
-    func_0205c43c((&data_020bd32c), 0xf, func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
+    data_020bd32c.func_0205c43c(0xf, func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
     func_020224f0((void *) ((struct Unk020b61b0_12 *) &data_020b61b0), 0, 0xf, 1);
     func_020224f0((void *) ((struct Unk020b61b0_12 *) &data_020b61b0), 1, 0xf, 1);
     mUnk_04 = 1;
@@ -367,7 +367,7 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
             }
             data_020b4da4.func_0201cec8();
             if (v3 == 1) {
-                func_0203f0f0((struct Unk0203f0bc *) &data_020b6d20, a1->mUnk_9c, 1);
+                data_020b6d20.func_0203f0f0(a1->mUnk_9c, 1);
                 v1->func_02022538(0, 0xf, 1);
                 v1->func_02022538(1, 0xf, 1);
                 mUnk_04 = 6;

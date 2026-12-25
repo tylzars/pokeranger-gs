@@ -55,6 +55,9 @@ public:
     ~UnkStruct_020bd2ac();
     s32 func_0204efd4();
     s32 func_0204eff4();
+    struct Unk0204efdc *func_0204efcc(s32 a1);
+    void func_0204efdc(s32 a1);
+    void func_0204efec(s32 a1);
 };
 
 extern UnkStruct_020bd2ac data_020bd2ac;
@@ -92,11 +95,6 @@ void func_0204ec14(struct Unk0204ec14 *a0);
 void func_0204ed38(struct Unk0204ed38 *a0);
 void func_0204ef0c(struct Unk0204ef0c *a0, s32 a1);
 void func_0204ef24(struct Unk0204ed38 *a0, s32 a1);
-struct Unk0204efdc *func_0204efcc(struct Unk0204efdc *a0, s32 a1);
-s32 func_0204efd4(struct Unk0204efdc *a0);
-void func_0204efdc(struct Unk0204efdc *a0, s32 a1);
 s32 func_0204efe4(struct Unk0204efdc *a0);
-void func_0204efec(struct Unk0204efdc *a0, s32 a1);
-s32 func_0204eff4(struct Unk0204efdc *a0);
 CActor *func_0204effc(CActor *a0);
 CActorIcon *func_0204f1f8(CActorIcon *a0);

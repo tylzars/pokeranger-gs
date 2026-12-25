@@ -30,6 +30,7 @@ public:
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
+    s32 func_ov002_020f3690(CFieldContext *a1);
 
     /* 924 */ s32 mUnk_924;
     /* 928 */ s32 mUnk_928;
@@ -45,6 +46,8 @@ public:
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
+    void func_ov002_020f3998(CFieldContext *a1);
+    s32 func_ov002_020f39b0(CFieldContext *a1);
 
     /* 924 */ s32 mUnk_924;
 };
@@ -61,6 +64,11 @@ public:
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
+    void func_ov002_020f3c80(CFieldContext *a1);
+    s32 func_ov002_020f3d9c();
+    s32 func_ov002_020f3dc4(CFieldContext *a1);
+    void func_ov002_020f40bc(s32 a1);
+    void func_ov002_020f4190();
 
     /* 924 */ u32 mUnk_924;
     /* 928 */ u32 mUnk_928;
@@ -129,12 +137,3 @@ struct Unkov002_020f3dc4X {
     /* 00 */ s32 pad_00[11];
     /* 2c */ s32 (*mUnk_2c)(...);
 };
-
-void func_ov002_020f2fdc(CFieldTargetObjectElectricFloor *a0, CFieldContext *a1);
-s32 func_ov002_020f3160(CFieldTargetObjectElectricFloor *a0);
-s32 func_ov002_020f3188(CFieldTargetObjectElectricFloor *a0, CFieldContext *a1, s32 a2);
-void func_ov002_020f331c(CFieldTargetObjectElectricFloor *a0, s32 a1, s32 a2);
-void func_ov002_020f33a4(CFieldTargetObjectElectricFloor *a0);
-s32 func_ov002_020f3690(CFieldTargetObjectThrowRock *a0, CFieldContext *a1);
-void func_ov002_020f3998(CFieldTargetObjectMagmaFloor *a0, CFieldContext *a1);
-s32 func_ov002_020f39b0(CFieldTargetObjectMagmaFloor *a0, CFieldContext *a1);

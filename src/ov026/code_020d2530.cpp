@@ -115,7 +115,7 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
 
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0xe5);
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0x1fb);
-    func_02062474((struct Unk02062474Z *) a0, 0x31, 0x30);
+    ((CMultiPlayMenuScene *) a0)->func_02062474(0x31, 0x30);
     a0->mUnk_23d8 = (s32) func_02001180(8);
     func_0200910c((void *) a0->mUnk_2398, 0x10000ec);
     func_0200910c((void *) a0->mUnk_2398, 0x10000ed);

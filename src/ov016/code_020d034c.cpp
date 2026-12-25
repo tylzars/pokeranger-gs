@@ -794,9 +794,10 @@ void CFieldMenuScene::func_v10() {
     Unk020bd32c *v3;
     Unk020bd32c *v4;
 
-    func_02002960((void *) data_020aa2d4, 0, (void *) data_ov016_020d20f0, 0xa1, (void *) data_ov016_020d208c);
+    data_020aa2d4->func_02002960(0, (void *) ((void *) data_ov016_020d20f0), 0xa1,
+                                 (void *) ((void *) data_ov016_020d208c));
     v1 = &data_020aa770;
-    v2 = func_0205c3a4(&data_020bd32c, 0xa);
+    v2 = data_020bd32c.func_0205c3a4(0xa);
     a0->mUnk_24e8 = v2 & 1;
     a0->mUnk_24ec = v2 & 0x40;
     a0->mUnk_24f0 = v2 & 2;
@@ -894,7 +895,7 @@ void CFieldMenuScene::func_v10() {
     func_02016750((struct Unk02016750 *) a0->mUnk_14, 0, 0x14,
                   (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x10000e5, 0xa), 0x24, 2, 3, 1, 0);
     a0->mUnk_250c = -1;
-    a0->mUnk_2508 = func_0205c418(&data_020bd32c, 0);
+    a0->mUnk_2508 = data_020bd32c.func_0205c418(0);
     func_ov016_020d19e0((s32) a0);
     ((Unk0205f6d4 *) a0->mUnk_239c)->func_0205f88c();
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);

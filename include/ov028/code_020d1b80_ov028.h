@@ -108,6 +108,13 @@ public:
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     void func_ov028_020d6bec(s32 a1, s32 a2, s32 a3);
     void func_ov028_020d6cb0(struct Unkov028_020d6cb0 *a1);
+    void func_ov028_020d5d20(void *a1);
+    void func_ov028_020d5e64(s32 a1);
+    void func_ov028_020d5ebc(void *a1);
+    void func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_ov028_020d63a8();
+    void func_ov028_020d6460(s32 a1, s32 a2);
+    void func_ov028_020d65e0(s32 a1, s32 a2);
 
     /* 000c */ CBinaryFile mUnk_0c;
     /* 0024 */ CBinaryFile mUnk_24;
@@ -362,7 +369,6 @@ extern u8 data_ov028_020ecdcc[];
 extern u8 data_ov028_020ecde8[];
 
 s32 func_ov028_020d1b80(s32 (*a0)());
-void func_ov028_020d21cc(struct Unkov028_020d21cc *a0);
 void func_ov028_020d22f0(void);
 void func_ov028_020d230c(s32 a0, s32 (*a1)(...));
 void func_ov028_020d233c(struct Unkov028_020d233c *a0);

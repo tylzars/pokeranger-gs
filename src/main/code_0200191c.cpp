@@ -19,6 +19,7 @@
 #include "code_0207d19c.h"
 #include "code_0207d4d8.h"
 #include "fs_file_seek.h"
+#include "main/code_02001000.h"
 
 CTouchPanelDirect::~CTouchPanelDirect() {
     func_02001afc();
@@ -206,7 +207,7 @@ UnkStruct_02001c9c::UnkStruct_02001c9c() : mUnk_124(0) {}
 
 UnkStruct_02001c9c::~UnkStruct_02001c9c() {}
 
-void func_02001d10(struct Unk02001854 *a0, s32 a1) {
+void UnkStruct_02001d9c::func_02001d10(s32 a1) {
     TPCalibrateParam b0;
 
     TP_Init();
@@ -215,9 +216,9 @@ void func_02001d10(struct Unk02001854 *a0, s32 a1) {
     }
     TP_SetCalibrateParam(&b0);
     if (a1 != 0) {
-        func_02001ab8(a0);
+        func_02001ab8(((struct Unk02001854 *) this));
     }
-    func_02001854(a0, -1);
+    func_02001854(((struct Unk02001854 *) this), -1);
 }
 
 struct Unk02001854_2 {
@@ -285,11 +286,11 @@ CIrqControl::CIrqControl() {}
 
 CIrqControl::~CIrqControl() {}
 
-void func_02001e10(s32 *a0) {
+void CIrqControl::func_02001e10() {
     u16 r6old = *(vu16 *) 0x4000208;
     *(vu16 *) 0x4000208 = 1;
-    func_02001e44((s32) a0, (s32) 0);
-    func_02001e7c((s32) a0, (s32) 0);
+    func_02001e44((s32) ((s32 *) this), (s32) 0);
+    func_02001e7c((s32) ((s32 *) this), (s32) 0);
 }
 
 void func_02001e44(s32 a0, s32 a1) {
@@ -487,10 +488,10 @@ CBinaryFileLoadManage::~CBinaryFileLoadManage() {
     data_020aa2d4 = 0;
 }
 
-void func_02002218(CBinaryFileLoadManage *a0) {
-    MIi_CpuClearFast(0, a0->mUnk_666c, 0xc0);
-    a0->mUnk_66d0 = 2;
-    MIi_CpuClearFast(0, &a0->mUnk_60[0], 0x3c0);
+void CBinaryFileLoadManage::func_02002218() {
+    MIi_CpuClearFast(0, mUnk_666c, 0xc0);
+    mUnk_66d0 = 2;
+    MIi_CpuClearFast(0, &mUnk_60[0], 0x3c0);
 }
 
 struct Unk0207d590_3 {
@@ -563,14 +564,14 @@ s32 func_02002254(struct Unk02002218 *a0, u32 a1, char *a2, s32 a3) {
     return 1;
 }
 
-void func_02002330(CBinaryFileLoadManage *a0, s32 a1) {
+void CBinaryFileLoadManage::func_02002330(s32 a1) {
     void *v1;
 
-    v1 = a0->mUnk_60[a1].mUnk_70;
+    v1 = mUnk_60[a1].mUnk_70;
     if (v1 != 0) {
         func_02001124(v1);
     }
-    MIi_CpuClearFast(0, &a0->mUnk_60[a1], 0x78);
+    MIi_CpuClearFast(0, &mUnk_60[a1], 0x78);
 }
 
 void CBinaryFileLoadManage::func_0200236c() {
@@ -583,7 +584,7 @@ void CBinaryFileLoadManage::func_0200236c() {
     mUnk_668 = v1;
     mUnk_66a = v1;
     do {
-        func_02002330(this, v1);
+        func_02002330(v1);
         v1++;
     } while (v1 < 8);
 }

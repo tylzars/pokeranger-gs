@@ -6,6 +6,7 @@
 #include "main/code_02016094.h"
 #include "main/code_0200910c.h"
 #include "main/code_02016d6c.h"
+#include "ov018/code_020d00c0.h"
 
 struct E190c {
     s32 a;
@@ -23,10 +24,10 @@ struct Unkov018_020d190cY {
     /* 23bc */ void *mUnk_23bc;
 };
 
-void func_ov018_020d190c(void *a0, s32 a1, s32 a2) {
+void CStylerCustomScene::func_ov018_020d190c(s32 a1, s32 a2) {
     s32 v1;
     s32 v4;
-    struct Unkov018_020d190cY *self = (struct Unkov018_020d190cY *) a0;
+    struct Unkov018_020d190cY *self = (struct Unkov018_020d190cY *) this;
 
     v1 = self->mUnk_18;
     T190c t = {190, 31, 219, 31, 190, 47,  219, 47,  190, 63,  219, 63,  190, 79,  219, 79,
@@ -180,6 +181,6 @@ s32 func_ov018_020d1be0(struct Unkov018_020d1be0 *a0) {
         return 0;
     }
     a0->mUnk_23b8->func_0202208c(0xf2);
-    func_ov018_020d190c(a0, v1, v2);
+    ((CStylerCustomScene *) a0)->func_ov018_020d190c(v1, v2);
     return 1;
 }

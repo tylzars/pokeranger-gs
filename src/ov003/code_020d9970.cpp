@@ -759,9 +759,9 @@ void CCaptureUpperPokemonScreen::func_v4() {
     a0->mUnk_18 = (int) (func_0200910c((void *) &data_020aa770, 0x100003d));
     func_0201620c(
         (struct Unk020161dc_5 *) a0->mUnk_54, 1,
-        func_ov003_020d4088((struct Unkov003_020d4088Y *) (struct Unkov003_020d4088Y
-                                                               *) (*(struct Unkov003_0211e224_6 *) &data_ov003_0211e224)
-                                .mUnk_00));
+        ((CCaptureContext *) ((struct Unkov003_020d4088Y *) (*(struct Unkov003_0211e224_6 *) &data_ov003_0211e224)
+                                  .mUnk_00))
+            ->func_ov003_020d4088());
     a0->mUnk_23e0 = 0;
 }
 
@@ -984,7 +984,7 @@ void CCaptureUpperPartyScreen::func_v3() {
 
 void CCaptureUpperPartyScreen::func_v4() {
     func_0201620c((struct Unk020161dc_5 *) &mUnk_15c, 1,
-                  func_ov003_020d4088((struct Unkov003_020d4088Y *) data_ov003_0211e224.mUnk_00));
+                  ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088());
     mUnk_24e4 = 0;
 }
 
@@ -1442,7 +1442,7 @@ void func_ov003_020da43c(struct Unkov003_020da43c *a0) {
     data_020b617c.func_02021d6c(0xbc);
     func_ov003_020daef8((struct Unkov003_020daef8X *) &a0->mUnk_04);
     func_ov003_020daff8((struct Unkov003_020daff8W *) &a0->mUnk_04);
-    func_ov003_020dc34c((CCapturePichuSupportBigIcon *) &a0->mUnk_04.mUnk_160c);
-    func_ov003_020dc364((CCapturePichuSupportBigIcon *) &a0->mUnk_04.mUnk_160c);
+    ((CCapturePichuSupportBigIcon *) &a0->mUnk_04.mUnk_160c)->func_ov003_020dc34c();
+    ((CCapturePichuSupportBigIcon *) &a0->mUnk_04.mUnk_160c)->func_ov003_020dc364();
     a0->mUnk_04.mUnk_17f8 = a0->mUnk_04.mUnk_17f8 | 1;
 }

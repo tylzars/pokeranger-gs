@@ -25,6 +25,15 @@ public:
     void func_ov003_0210b238(s32 a1);
     void func_ov003_0210b2c8(s32 a1);
     virtual void func_v0(s32 a1);
+    void func_ov003_0210aba8(s32 a1, struct Unkov003_02111e08B *a2, s32 a3, s32 a4, s32 a5);
+    void func_ov003_0210abf0(s32 a1, s32 a2, s32 a3);
+    void func_ov003_0210ac00();
+    void func_ov003_0210ac68(s32 a1);
+    void func_ov003_0210acc8();
+    void func_ov003_0210b0e4(s32 a1);
+    void func_ov003_0210b358();
+    void func_ov003_0210b3a8(void *a1);
+    void func_ov003_0210b3c4(s32 a1);
 
     /* 004 */ CSkyActor mUnk_04[2];
     /* 4b4 */ CSkyActor *mUnk_4b4;
@@ -44,6 +53,8 @@ public:
     CSkyShadow();
     virtual ~CSkyShadow();
     virtual void func_v2(s32 a1);
+    void func_ov003_0210b448(struct Unkov003_02111e08B *a1, struct Unkov003_02122df4 *a2);
+    void func_ov003_0210b4e0(s32 a1);
 
     /* 258 */ CSkyActor *mUnk_258;
     /* 25c */ s32 mUnk_25c;
@@ -75,18 +86,3 @@ struct Unkov003_02111e08B {
     /* 2a0 */ s32 mUnk_2a0;
     /* 2a4 */ struct Unkov003_0210a90c mUnk_2a4;
 };
-
-void func_ov003_0210aba8(CSkyActorIcon *a0, s32 a1, struct Unkov003_02111e08B *a2, s32 a3, s32 a4, s32 a5);
-void func_ov003_0210abf0(CSkyActorIcon *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_0210ac00(CSkyActorIcon *a0);
-void func_ov003_0210ac68(CSkyActorIcon *a0, s32 a1);
-void func_ov003_0210acc8(CSkyActorIcon *a0);
-void func_ov003_0210af2c(CSkyActorIcon *a0, s32 a1);
-void func_ov003_0210afcc(CSkyActorIcon *a0, s32 a1);
-void func_ov003_0210b02c(CSkyActorIcon *a0, s32 a1);
-void func_ov003_0210b0e4(CSkyActorIcon *a0, s32 a1);
-void func_ov003_0210b358(CSkyActorIcon *a0);
-void func_ov003_0210b3a8(CSkyActorIcon *a0, void *a1);
-void func_ov003_0210b3c4(CSkyActorIcon *a0, s32 a1);
-void func_ov003_0210b448(CSkyShadow *a0, struct Unkov003_02111e08B *a1, struct Unkov003_02122df4 *a2);
-void func_ov003_0210b4e0(CSkyShadow *a0, s32 a1);

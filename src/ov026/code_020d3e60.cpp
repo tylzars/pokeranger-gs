@@ -158,7 +158,7 @@ void CMultiPlayPartnerSelectScene::func_v22() {
     func_ov026_020da420(((u8 *) &data_ov026_020e6d70), 0x100011a);
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0xe5);
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0x1fb);
-    func_02062474((struct Unk02062474Z *) a0, 0x31, 0x30);
+    ((CMultiPlayMenuScene *) a0)->func_02062474(0x31, 0x30);
     v1 = func_0202272c((struct Unk0202272c *) ((u8 *) &data_ov026_020e6d70));
     a0->mUnk_23e4 = v1;
     v2 = v1 * 0x4;
@@ -177,7 +177,7 @@ void CMultiPlayPartnerSelectScene::func_v22() {
     ((UnkStruct_02016094 *) a0->mUnk_10)->func_02016dfc(0, 0xd, 3);
     ((UnkStruct_02016094 *) a0->mUnk_10)->func_02016dfc(0, 0xe, 3);
     ((UnkStruct_02016094 *) a0->mUnk_10)->func_02016dfc(0, 0xf, 3);
-    func_ov026_020d60a4((CMultiPlayPartnerSelectScene *) a0, 0);
+    ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d60a4(0);
     ::func_ov026_020d5314((struct Unkov026_020d5314Z *) a0);
     a0->mUnk_2630 = 1;
 }
@@ -417,15 +417,15 @@ void CMultiPlayPartnerSelectScene::func_v24() {
         if (v2 < 0) {
             a0->mUnk_23dc = 0;
         }
-        func_ov026_020d5964((CMultiPlayPartnerSelectScene *) a0);
+        ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5964();
     }
     if (a0->mUnk_262c != 0) {
         if (a0->mUnk_23ec != 0) {
-            if (func_ov026_020d6128((CMultiPlayPartnerSelectScene *) a0) == 0) {
-                func_ov026_020d60a4((CMultiPlayPartnerSelectScene *) a0, 0);
+            if (((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d6128() == 0) {
+                ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d60a4(0);
             }
             ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d63c0();
-            func_ov026_020d62d8((CMultiPlayPartnerSelectScene *) a0);
+            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d62d8();
             func_02016878((struct Unk02016750 *) a0->mUnk_10, 0, 0x13, 0);
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1700;
         } else {

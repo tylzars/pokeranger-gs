@@ -9,7 +9,7 @@
 #include "code_0208cf78.h"
 #include "main/code_0205c3a4.h"
 
-void func_0205c43c(Unk020bd32c *a0, s32 a1, s32 a2) {
+void Unk020bd32c::func_0205c43c(s32 a1, s32 a2) {
     func_0205bd10_inline()->mUnk_1b04[a1] = a2;
 }
 
@@ -21,7 +21,7 @@ void Unk020bd32c::func_0205c484(s32 a1, s32 a2, s32 a3) {
     func_0205bd10_inline()->mUnk_1b5e[a1][a2] = a3;
 }
 
-void func_0205c4b0(Unk020bd32c *a0, s32 a1, s32 a2) {
+void Unk020bd32c::func_0205c4b0(s32 a1, s32 a2) {
     func_0205bd10_inline()->mUnk_1c8a[a1] = a2;
 }
 
@@ -41,10 +41,10 @@ void Unk020bd32c::func_0205c4d4(char *a1, s32 a2) {
         } while (v3 < 0x20);
         return;
     }
-    ::func_0205c5c8(this);
+    func_0205c5c8();
 }
 
-void func_0205c588(Unk020bd32c *a0, char *a1) {
+void Unk020bd32c::func_0205c588(char *a1) {
     s32 v1;
 
     for (v1 = 0; v1 < 0x20; v1++) {
@@ -52,7 +52,7 @@ void func_0205c588(Unk020bd32c *a0, char *a1) {
     }
 }
 
-void func_0205c5c8(Unk020bd32c *a0) {
+void Unk020bd32c::func_0205c5c8() {
     u32 v1;
 
     MI_CpuFill8(func_0205bd10_inline()->mUnk_49, 0, 0x20);
@@ -192,7 +192,7 @@ void Unk020bd32c::func_0205cb44(s32 a1) {
     }
 }
 
-s32 func_0205cbb4(void *a0, s32 a1) {
+s32 Unk020bd32c::func_0205cbb4(s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -223,7 +223,7 @@ s32 func_0205cbb4(void *a0, s32 a1) {
     return v2;
 }
 
-s32 func_0205cc5c(Unk020bd32c *a0, s32 a1, s32 a2) {
+s32 Unk020bd32c::func_0205cc5c(s32 a1, s32 a2) {
     s32 v1;
 
     if (a2 < 0) {

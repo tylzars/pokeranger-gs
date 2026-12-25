@@ -51,7 +51,7 @@ s32 CBrowserScene::func_v2() {
     if (mUnk_10 == 0) {
         switch (mUnk_1c) {
             case 0:
-                b = func_ov008_020d1644(this);
+                b = func_ov008_020d1644();
                 break;
             case 1:
                 b = func_ov008_020d164c();

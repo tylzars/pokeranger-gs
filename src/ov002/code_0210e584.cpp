@@ -253,8 +253,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     sp0.mUnk_6c = 0xffff;
     sp0.mUnk_6e = 0xffff;
     sp0.mUnk_70 = 0xffff;
-    sp0.mUnk_44 =
-        func_ov002_0210ea5c(this, (s32) sp0.mUnk_54, (struct Unkov002_0210ea5cZ *) data_ov002_0212c5ac, (s32) a3);
+    sp0.mUnk_44 = func_ov002_0210ea5c((s32) sp0.mUnk_54, (struct Unkov002_0210ea5cZ *) data_ov002_0212c5ac, (s32) a3);
     sp0.mUnk_40 = data_ov002_0212c5ac;
     sp0.mUnk_48 = v1->mUnk_02 + 0x20000000;
     func_v9((struct Unk02022d24Y *) &sp0);
@@ -267,7 +266,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     }
 }
 
-s32 func_ov002_0210ea5c(CCommuContext *a0, s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3) {
+s32 CCommuContext::func_ov002_0210ea5c(s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;

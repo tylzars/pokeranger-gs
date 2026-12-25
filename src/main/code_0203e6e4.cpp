@@ -352,7 +352,8 @@ void CFieldCaptureLine::func_0203ead4(struct Unk02010668 *a1) {
     mUnk_c20 = a1;
 }
 
-s32 func_0203eadc(struct Unk0203eadc *a0, s32 a1, s32 a2) {
+s32 CFieldCaptureLine::func_0203eadc(s32 a1, s32 a2) {
+    struct Unk0203eadc *a0 = (struct Unk0203eadc *) this;
     u32 v1;
     u32 v2;
     s32 v3;
@@ -397,9 +398,9 @@ s32 CFieldCaptureLine::func_0203eb9c(s32 a1, s32 a2) {
     s32 v9;
 
     if (mUnk_c08 == 0) {
-        return func_0203eadc((struct Unk0203eadc *) this, a1, a2);
+        return func_0203eadc(a1, a2);
     }
-    func_0203f0bc((struct Unk0203f0bc *) this, &v1);
+    func_0203f0bc(&v1);
     v2 = a1 - v1.mUnk_00;
     if (v2 < 0) {
         v2 = -v2;
@@ -414,8 +415,8 @@ s32 CFieldCaptureLine::func_0203eb9c(s32 a1, s32 a2) {
         v6 = ((s64) (a2 - v1.mUnk_04) << 12) / v4;
         v7 = (s32) (((s64) v4 << 12) / 0x8000) >> 12;
         for (v8 = 0; v8 < v7; v8++) {
-            func_0203f0bc((struct Unk0203f0bc *) this, &v1);
-            if (func_0203eadc((struct Unk0203eadc *) this, v1.mUnk_00 + MUL_FIXED12_ROUNDED(v5, 0x8000),
+            func_0203f0bc(&v1);
+            if (func_0203eadc(v1.mUnk_00 + MUL_FIXED12_ROUNDED(v5, 0x8000),
                               v1.mUnk_04 + MUL_FIXED12_ROUNDED(v6, 0x8000)) == 0) {
                 return 0;
             }

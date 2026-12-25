@@ -114,8 +114,6 @@ public:
 };
 
 s32 func_0205ac44(struct Unk020b617c_33 *a0, struct Unk0205ac44 *a1, s32 a2);
-s32 func_0205adb4(struct Unk020bd31c *a0, s32 a1, s32 a2, s32 a3);
-void func_0205add8(struct Unk020b617c_33 *a0, s32 a1);
 s32 func_0205aab0(struct Unk020b617c_33 *a0, struct Unk0205aab0 *a1, s32 a2);
 s32 func_0205ae88(struct Unk020b617c_33 *a0);
 void func_0205aea4(struct Unk0205aea4 *a0, s32 a1);

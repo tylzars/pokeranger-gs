@@ -96,7 +96,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, struct
         case 1:
             if (func_ov003_020d40cc(a1) != 0) {
                 if (data_020b61b0.func_02022664(0) == 0) {
-                    if (func_ov003_020d40cc(a1) == 0 && func_ov003_020d40fc(a1) != 0) {
+                    if (func_ov003_020d40cc(a1) == 0 && ((CCaptureContext *) a1)->func_ov003_020d40fc() != 0) {
                         ((CCaptureContext *) a1)->func_ov003_020d351c(data_020b797c.mUnk_13c);
                     }
                     func_ov003_020f3e94(v1, 1);
@@ -107,7 +107,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, struct
                 }
             } else {
                 if (data_020b61b0.func_02022664(0) == 0) {
-                    if (func_ov003_020d40cc(a1) == 0 && func_ov003_020d40fc(a1) != 0) {
+                    if (func_ov003_020d40cc(a1) == 0 && ((CCaptureContext *) a1)->func_ov003_020d40fc() != 0) {
                         ((CCaptureContext *) a1)->func_ov003_020d351c(data_020b797c.mUnk_13c);
                     }
                     func_ov003_020f3e94(v1, 1);
@@ -1570,7 +1570,8 @@ void CCaptureResultState::func_v0(CCaptureContext *p1) {
 
     ((CCaptureContext *) a1)->func_v4();
     func_ov003_020f84e0((struct Unkov003_0211e228 *) (data_ov003_0211e228));
-    func_02002960((*(struct Unk020aa2d4_7 **) &data_020aa2d4), 1, data_ov003_0211c47c, 0x72, data_ov003_0211c424);
+    ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_7 **) &data_020aa2d4)))
+        ->func_02002960(1, data_ov003_0211c47c, 0x72, data_ov003_0211c424);
     func_ov003_020d37d0((struct Unkov003_020d37d0Z *) a1);
     func_ov003_020d5c00(a1->mUnk_08, 2);
     v1 = 0;
@@ -1701,8 +1702,8 @@ s32 func_ov003_020fb218(struct Unkov003_020fb218_2 *a0, struct Unkov003_020d2284
             a0->mUnk_06 = a0->mUnk_06 + 1;
             if (a0->mUnk_06 == 0xa) {
                 func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
-                func_02002960((*(struct Unk020aa2d4_7 **) &data_020aa2d4), 1, ((u8 *) &data_ov003_0211c47c), 0xdd,
-                              data_ov003_0211c42c);
+                ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_7 **) &data_020aa2d4)))
+                    ->func_02002960(1, (void *) (((u8 *) &data_ov003_0211c47c)), 0xdd, (void *) data_ov003_0211c42c);
                 func_0201df04((UnkStruct_020b4da4 *) ((u8 *) &data_020b4da4), 0, a1->mUnk_89);
                 func_0201cccc((void *) ((u8 *) &data_020b4da4), (struct Unk02026704Y *) 0x10000e9, 0x27, 0, 1, 0, 0, 0,
                               0);

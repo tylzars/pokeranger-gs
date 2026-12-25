@@ -55,6 +55,7 @@ public:
     virtual ~CDemoActor() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    void func_ov028_020d548c(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
@@ -101,6 +102,10 @@ public:
     virtual void func_v3();
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);
     virtual s32 func_v21();
+    void func_ov028_020d4e70(s32 a1, s32 a2);
+    void func_ov028_020d4efc(s32 a1, s32 a2);
+    void func_ov028_020d4f94(s32 a1, s32 a2);
+    void func_ov028_020d5168(s32 a1, s32 a2, s32 a3, s32 a4);
 
     /* 220 */ s32 mUnk_220;
     /* 224 */ s32 mUnk_224;

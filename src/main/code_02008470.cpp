@@ -513,10 +513,10 @@ void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1) {
     v1 = data_020aa2d4;
     a0->mUnk_00 = a1;
     v2 = v1->mUnk_08;
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_020a2134, 0x31, data_020a2124);
+    data_020aa2d4->func_02002960(0, (void *) data_020a2134, 0x31, (void *) data_020a2124);
     v1->func_v0(&a0->mUnk_04, a0->mUnk_00, 0, 0);
     func_0206ab68((NNSG2dFont *) a0->mUnk_1c, a0->mUnk_04.mUnk_0c);
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, v2, data_020a2134, 0x3f, data_020a2124);
+    data_020aa2d4->func_02002960(v2, (void *) data_020a2134, 0x3f, (void *) data_020a2124);
 }
 
 Unk020aa714::Unk020aa714() : mUnk_38(0) {}

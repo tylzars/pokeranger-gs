@@ -5,6 +5,7 @@
 
 struct Unk02010668;
 
+struct Unk0203f0bcB;
 class CFieldCaptureLine : public CDrawable {
 public:
     CFieldCaptureLine() : mUnk_c08(0), mUnk_c10(0x400000), mUnk_c14(0x3ff) {
@@ -17,6 +18,8 @@ public:
     void func_0203ead4(struct Unk02010668 *a1);
     s32 func_0203eb9c(s32 a1, s32 a2);
     void func_0203f0f0(s32 a1, s32 a2);
+    s32 func_0203eadc(s32 a1, s32 a2);
+    s32 func_0203f0bc(struct Unk0203f0bcB *a1);
 
     /* 00c */ u8 mUnk_0c[0xbfc];
     /* c08 */ s32 mUnk_c08;

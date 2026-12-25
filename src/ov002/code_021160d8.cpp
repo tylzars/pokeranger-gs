@@ -48,7 +48,7 @@ void func_02057ad0(void);
 u8 data_ov002_021257d0[16] = "InitGraphics";
 u8 data_ov002_02125830[20] = "ReleaseScene.cpp";
 
-s32 func_ov002_021160d8(CCommuWaitingRoomState *a0, struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2) {
+s32 CCommuWaitingRoomState::func_ov002_021160d8(struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2) {
     s32 v1;
     s32 v2;
 
@@ -58,19 +58,19 @@ s32 func_ov002_021160d8(CCommuWaitingRoomState *a0, struct Unkov002_021160d8 *a1
         }
         return 0;
     }
-    v1 = a0->mUnk_94;
+    v1 = mUnk_94;
     if (v1 != 0x2d && v1 != 0x2f) {
         data_020b974c.mUnk_28 = 0;
         func_02005f88(0);
     }
-    v2 = a0->mUnk_94;
+    v2 = mUnk_94;
     if (a1->mUnk_1f2c < 0) {
         a1->mUnk_1f2c = v2;
     }
     return 1;
 }
 
-s32 func_ov002_02116170(CCommuWaitingRoomState *a0, UnkStruct_020422a4 *a1) {
+s32 CCommuWaitingRoomState::func_ov002_02116170(UnkStruct_020422a4 *a1) {
     s32 v1;
 
     v1 = 0;
@@ -82,24 +82,24 @@ s32 func_ov002_02116170(CCommuWaitingRoomState *a0, UnkStruct_020422a4 *a1) {
     if (v1 != 0) {
         func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
         func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x1000112, 0x17, 0, 1, 1, 1, 1, 0);
-        a0->mUnk_98 = 6;
+        mUnk_98 = 6;
         return 1;
     }
     return 0;
 }
 
-void func_ov002_02116240(CCommuWaitingRoomState *a0, s32 a1) {
+void CCommuWaitingRoomState::func_ov002_02116240(s32 a1) {
     data_020b61b0.func_02022538(0, 0x1e, 1);
     data_020b61b0.func_02022538(1, 0x1e, 1);
-    a0->mUnk_90 = 1;
-    a0->mUnk_94 = a1;
-    a0->mUnk_98 = 5;
+    mUnk_90 = 1;
+    mUnk_94 = a1;
+    mUnk_98 = 5;
 }
 
 void CCommuWaitingRoomState::func_v2(CFieldContext *a1, s32 a2) {}
 
 // non-matching: regs
-s32 func_ov002_02116294(CCommuWaitingRoomState *a0, Unk020031ac a1, s32 a2, s32 a3) {
+s32 CCommuWaitingRoomState::func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3) {
     UnkStruct_020422a4 *v2;
     s32 v7;
 
@@ -157,7 +157,7 @@ struct Unkov002_0211635cW {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov002_0211635c(CCommuWaitingRoomState *a0, struct Unkov002_02115b1c_3 *a1) {
+s32 CCommuWaitingRoomState::func_ov002_0211635c(struct Unkov002_02115b1c_3 *a1) {
     s32 v1;
     struct Unkov002_0211635cX *v3;
     struct Unkov002_0211635cW *v4;
@@ -171,7 +171,8 @@ s32 func_ov002_0211635c(CCommuWaitingRoomState *a0, struct Unkov002_02115b1c_3 *
             v3 = (struct Unkov002_0211635cX *) func_02012f54((struct Unk02012f04_2 *) (&sp4));
             if ((u32) (v3->mUnk_04 << 0x1f) >> 0x1f != 0) {
                 v4 = (Unkov002_0211635cW *) (v3->mUnk_00->mUnk_2c(v3));
-                if (func_ov002_02116294(a0, *(Unk020031ac *) &v4->mUnk_00, 0x18000, 0x10000) != 0) {
+                if (((CCommuWaitingRoomState *) this)
+                        ->func_ov002_02116294(*(Unk020031ac *) &v4->mUnk_00, 0x18000, 0x10000) != 0) {
                     return 1;
                 }
             }
@@ -309,7 +310,8 @@ extern u8 data_ov002_021257d0[];
 extern u8 data_ov002_02125830[];
 
 void CReleaseScene::func_v9() {
-    func_02002960((*(struct Unk020aa2d4_7 **) &data_020aa2d4), 0, data_ov002_02125830, 0x63, data_ov002_021257d0);
+    ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_7 **) &data_020aa2d4)))
+        ->func_02002960(0, (void *) data_ov002_02125830, 0x63, (void *) data_ov002_021257d0);
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 3, 1);
     func_02009dd0(((s32 *) &data_020aa7a0), 7);
@@ -384,7 +386,7 @@ void CReleaseScene::func_v10() {
     }
     v3 = 0;
     do {
-        v4 = func_0205cc5c((Unk020bd32c *) ((struct Unkov002_02116704S *) &data_020bd32c), v3, -1);
+        v4 = ((Unk020bd32c *) (((struct Unkov002_02116704S *) &data_020bd32c)))->func_0205cc5c(v3, -1);
         mUnk_44[v3] = v4;
         v3++;
     } while (v3 < 8);
@@ -396,8 +398,8 @@ void CReleaseScene::func_v10() {
     v7 = ((Unk020bd32c *) (((struct Unkov002_02116704S *) &data_020bd32c)))->func_0205d7a0();
     func_02057a94(0);
     data_020bd31c->func_02058300(0, (struct UnkStruct_020dad98 *) &mUnk_257c, 0);
-    func_020586c8((struct Unk020586c8Z *) data_020bd31c);
-    func_0205a2a8(data_020bd31c, v6, 0);
+    data_020bd31c->func_020586c8();
+    data_020bd31c->func_0205a2a8(v6, 0);
     v8 = data_020bd31c;
     v8->mUnk_1638 = v7;
     func_0205b2d0((struct Unk0205b2d0 *) &v8->mUnk_1c44, v7, 1);

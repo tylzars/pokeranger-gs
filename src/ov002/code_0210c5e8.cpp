@@ -22,7 +22,7 @@
 #include "main/code_0203ed84.h"
 #include "main/code_02012fe8.h"
 
-void func_ov002_0210c5e8(CCommuPokemonManage *a0, struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3) {
+void CCommuPokemonManage::func_ov002_0210c5e8(struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3) {
     u16 v2;
     u8 v3;
 
@@ -158,7 +158,7 @@ void CCommuPokemonManage::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s3
             a2->func_v50(0);
             func_ov002_020fecac((struct Unkov002_020fecacY *) a2, (struct Unk020031ac *) a2->func_v11());
             if (a2->mUnk_1d8.mUnk_3b4 != 4) {
-                func_0204f3a8((CActorIcon *) &a2->mUnk_1d8, 4);
+                ((CActorIcon *) &a2->mUnk_1d8)->func_0204f3a8(4);
             }
             break;
         case 4: {
@@ -255,7 +255,7 @@ void CCommuPokemonManage::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s3
     }
 }
 
-void func_ov002_0210cd4c(CCommuPokemonManage *a0, s32 a1, struct Unk020bd31c *a2) {
+void CCommuPokemonManage::func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2) {
     func_ov002_020fb938((struct Unk020b617c_11 *) a2);
 }
 

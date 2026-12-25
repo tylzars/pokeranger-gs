@@ -18,6 +18,7 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205d0e8.h"
 #include "main/code_0204e55c.h"
+#include "main/code_02010000.h"
 
 const u8 data_ov003_02119798[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 
@@ -31,8 +32,8 @@ void CSkyDirectionActor::func_v2(s32 a1) {
         return;
     }
     func_0201046c(a1);
-    func_ov003_0210b9c4(this);
-    func_ov003_0210ba50(this);
+    func_ov003_0210b9c4();
+    func_ov003_0210ba50();
 }
 
 struct Unk0200fe58C_4 {
@@ -69,7 +70,7 @@ static inline s32 func_ov003_0210b824_inline(CActor *a0) {
     return a0->mUnk_20.mUnk_2c;
 }
 
-void func_ov003_0210b824(CActor *a0, s32 a1) {
+void CActor::func_ov003_0210b824(s32 a1) {
     struct Unk0200fe58C_4 *v1;
     s32 v2;
     s32 v5;
@@ -85,21 +86,21 @@ void func_ov003_0210b824(CActor *a0, s32 a1) {
     s32 v15;
     struct Unkov003_0210b824Y spc;
 
-    if (a0->mUnk_04_0 == 0 || (a1 = a0->mUnk_10) == 0) {
+    if (mUnk_04_0 == 0 || (a1 = mUnk_10) == 0) {
         return;
     }
-    v1 = (struct Unk0200fe58C_4 *) func_0200fe58((struct Unk0200fe58 *) a0->mUnk_1c, (struct Unk0200fe58Y *) a1);
+    v1 = (struct Unk0200fe58C_4 *) func_0200fe58((struct Unk0200fe58 *) mUnk_1c, (struct Unk0200fe58Y *) a1);
     if (!v1) {
         return;
     }
-    v2 = a0->mUnk_20.mUnk_22;
+    v2 = mUnk_20.mUnk_22;
     struct Unk0201071cF_2 *v4 = v1->mUnk_08[v2];
     v5 = v1->mUnk_0c ? v1->mUnk_0c[v2] : 0;
     if (!v4) {
         return;
     }
-    v6 = a0->mUnk_13c;
-    v7 = a0->mUnk_20.mUnk_48;
+    v6 = mUnk_13c;
+    v7 = mUnk_20.mUnk_48;
     if (v6 < 0x1f) {
         v8 = v7 * v6;
         v7 = v8 / 0x1f;
@@ -107,22 +108,21 @@ void func_ov003_0210b824(CActor *a0, s32 a1) {
     if (v7 < 0x1000) {
         return;
     }
-    a0->mUnk_148.mUnk_20 = v7 >> 0xc;
-    v9 = a0->func_v11();
-    v10 = v9->mUnk_00 + a0->mUnk_20.mUnk_24.mUnk_00 >> 0xc;
-    v11 = v9->mUnk_04 + a0->mUnk_20.mUnk_24.mUnk_04 -
-              (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov003_0210b824_inline(a0)) >>
+    mUnk_148.mUnk_20 = v7 >> 0xc;
+    v9 = func_v11();
+    v10 = v9->mUnk_00 + mUnk_20.mUnk_24.mUnk_00 >> 0xc;
+    v11 = v9->mUnk_04 + mUnk_20.mUnk_24.mUnk_04 -
+              (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + func_ov003_0210b824_inline(this)) >>
           0xc;
-    SetScaleMatrix2x2(&spc, a0->mUnk_148.mUnk_18, a0->mUnk_148.mUnk_1c);
+    SetScaleMatrix2x2(&spc, mUnk_148.mUnk_18, mUnk_148.mUnk_1c);
     v12 = v11 - 0x60;
     v13 = v10 - 0x80;
     v14 = spc.mUnk_00 * v13 + spc.mUnk_08 * v12 >> 0xc;
     v15 = spc.mUnk_04 * v13 + spc.mUnk_0c * v12 >> 0xc;
     s32 y = v15 + 0x60;
-    func_02011598((struct Unk02011598Y *) &a0->mUnk_148, (s32) (v14 + 0x80), y, a0->func_v21(), (s32) v4, (s32) v5,
-                  (s32) a0->mUnk_144);
-    func_0200ce9c((struct Unk0200ce64 *) ((struct Unk020ab4a0_7 *) &data_020ab4a0),
-                  (struct Unk0200cef8 *) &a0->mUnk_148);
+    func_02011598((struct Unk02011598Y *) &mUnk_148, (s32) (v14 + 0x80), y, func_v21(), (s32) v4, (s32) v5,
+                  (s32) mUnk_144);
+    func_0200ce9c((struct Unk0200ce64 *) ((struct Unk020ab4a0_7 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_148);
 }
 
 void func_ov003_0210b998(struct Unkov003_0210b998 *a0, s32 a1, s32 a2) {
@@ -137,27 +137,27 @@ void func_ov003_0210b998(struct Unkov003_0210b998 *a0, s32 a1, s32 a2) {
     a0->mUnk_1e0 = a1;
 }
 
-void func_ov003_0210b9c4(CSkyDirectionActor *a0) {
+void CSkyDirectionActor::func_ov003_0210b9c4() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    if (a0->mUnk_1d8 == 0) {
+    if (mUnk_1d8 == 0) {
         return;
     }
-    v1 = a0->mUnk_1d4 + 1;
-    a0->mUnk_1d4 = v1;
-    v2 = a0->mUnk_1d8;
+    v1 = mUnk_1d4 + 1;
+    mUnk_1d4 = v1;
+    v2 = mUnk_1d8;
     if (v1 >= v2) {
-        v3 = a0->mUnk_1e0;
-        a0->mUnk_1d8 = 0;
+        v3 = mUnk_1e0;
+        mUnk_1d8 = 0;
     } else {
-        v4 = a0->mUnk_1dc;
-        v3 = v4 + v1 * (a0->mUnk_1e0 - v4) / v2;
+        v4 = mUnk_1dc;
+        v3 = v4 + v1 * (mUnk_1e0 - v4) / v2;
     }
-    a0->mUnk_148.mUnk_18 = v3;
-    a0->mUnk_148.mUnk_1c = v3;
+    mUnk_148.mUnk_18 = v3;
+    mUnk_148.mUnk_1c = v3;
 }
 
 void func_ov003_0210ba24(struct Unkov003_0210b998 *a0, s32 a1, s32 a2) {
@@ -171,26 +171,26 @@ void func_ov003_0210ba24(struct Unkov003_0210b998 *a0, s32 a1, s32 a2) {
     a0->mUnk_1ea = a1;
 }
 
-void func_ov003_0210ba50(CSkyDirectionActor *a0) {
+void CSkyDirectionActor::func_ov003_0210ba50() {
     s32 v1;
     s32 v2;
     s16 v3;
     s32 v4;
 
-    if (a0->mUnk_1e6 == 0) {
+    if (mUnk_1e6 == 0) {
         return;
     }
-    a0->mUnk_1e4 = a0->mUnk_1e4 + 1;
-    v1 = a0->mUnk_1e6;
-    v2 = a0->mUnk_1e4;
+    mUnk_1e4 = mUnk_1e4 + 1;
+    v1 = mUnk_1e6;
+    v2 = mUnk_1e4;
     if (v2 >= v1) {
-        v3 = a0->mUnk_1ea;
-        a0->mUnk_1e6 = 0;
+        v3 = mUnk_1ea;
+        mUnk_1e6 = 0;
     } else {
-        v4 = a0->mUnk_1e8;
-        v3 = v4 + v2 * (a0->mUnk_1ea - v4) / v1;
+        v4 = mUnk_1e8;
+        v3 = v4 + v2 * (mUnk_1ea - v4) / v1;
     }
-    a0->mUnk_13c = v3;
+    mUnk_13c = v3;
 }
 
 CSkyDirectionActor::~CSkyDirectionActor() {}

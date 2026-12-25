@@ -95,7 +95,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
     v16 = mUnk_2184;
     v16->func_ov002_020d4140_inline(v17);
     v18 = mUnk_2184;
-    func_0205a2a8(v18, func_v22(-1), 1);
+    ((CPlayerGauge *) v18)->func_0205a2a8(func_v22(-1), 1);
     func_v42((struct Unkov002_02114490Z **) param_2, v3);
     func_02043cb0(param_2);
 }
@@ -284,31 +284,31 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
         return;
     }
     v7 = v2 != a1;
-    mUnk_5798[a1] = (struct Unk0200e61cZ *) func_ov002_02115308(this, a1, a2, v7);
+    mUnk_5798[a1] = (struct Unk0200e61cZ *) func_ov002_02115308(a1, a2, v7);
 }
 
-struct Unk02010668 *func_ov002_02115308(CCommuWaitingRoomContext *a0, s32 a1, s32 a2, s32 a3) {
+struct Unk02010668 *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2, s32 a3) {
     CActorDataManage *v1;
     Unk0205f25c *v2;
     s32 v3;
     s32 v4;
     struct Unk02010668 *v5;
 
-    v1 = a0->mUnk_56b8;
+    v1 = mUnk_56b8;
     v2 = data_020bd37c.func_0205f25c(a2);
     func_0200e978((struct Unk0200e724Z *) (&v1[a1]));
     v3 = 3;
-    a0->mUnk_57b5 = a0->mUnk_57b5 | (1 << a1);
-    a0->mUnk_57b8[a1] = v2->mUnk_00 + 0x6b7;
+    mUnk_57b5 = mUnk_57b5 | (1 << a1);
+    mUnk_57b8[a1] = v2->mUnk_00 + 0x6b7;
     v4 = 5;
-    if (a1 == a0->func_v19()) {
+    if (a1 == func_v19()) {
         v3 |= 0x18;
         v4 = 0xc;
     }
     if (a3 != 0) {
-        return (struct Unk02010668 *) func_0200e9cc(&v1[a1], a0->mUnk_57b8[a1], v3, v4, 0, 0, 0, 0, 0, 0);
+        return (struct Unk02010668 *) func_0200e9cc(&v1[a1], mUnk_57b8[a1], v3, v4, 0, 0, 0, 0, 0, 0);
     }
     v5 = func_0200e724((struct Unk0200e724Z *) (&v1[a1]), v2->mUnk_00 + 0x6b7, v3, v4, 0, 0, 0, 0, 0, 0);
-    a0->mUnk_57b5 = a0->mUnk_57b5 & ~(1 << a1);
+    mUnk_57b5 = mUnk_57b5 & ~(1 << a1);
     return v5;
 }

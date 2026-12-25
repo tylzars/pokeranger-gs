@@ -23,6 +23,7 @@ public:
     void func_0201d7c0();
     s32 func_0201df68();
     void func_0201df70();
+    void func_0201d6b4();
 
     /* 000 */ COBJText mUnk_00;
     /* 048 */ s32 mUnk_48;

@@ -22,6 +22,7 @@ public:
     virtual void func_v28(struct Unk02033348B *a1);
     s32 func_02033ff8();
     void func_02034048();
+    void func_02033eb0(s32 a1, s32 a2);
 
     /* 0a8 */ u8 pad_a8[0x40];
     /* 0e8 */ s32 mUnk_e8;
@@ -30,5 +31,3 @@ public:
 };
 
 extern const u16 data_0209c0fa[];
-
-void func_02033eb0(struct Unk02033eb0Z *a0, s32 a1, s32 a2);

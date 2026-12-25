@@ -1392,7 +1392,7 @@ s32 func_ov003_020e27f8(s32 a0, s32 a1) {
     s32 t1;
 
     v1 = (Unk02042074 *) func_02042074(data_020b7ca4, *(u16 *) a1);
-    v3 = (Unkov003_020e27f8E *) func_ov003_020df8ec((struct Unkov003_020dd790 *) a0);
+    v3 = (Unkov003_020e27f8E *) ((CCapturePlayer *) a0)->func_ov003_020df8ec();
     v2 = v1->mUnk_07;
     v5 = func_02042080((struct Unk0202272c *) data_020b7ca4, v1->mUnk_06, v2 / 0xa * 0xa + 1);
     s32 sp0[7] = {0, 8, 15, 25, 40, 70, 70};

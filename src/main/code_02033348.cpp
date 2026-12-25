@@ -891,7 +891,8 @@ struct Unk02033eb0Y {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-void func_02033eb0(struct Unk02033eb0Z *a0, s32 a1, s32 a2) {
+void CEnvEffectFilterBase::func_02033eb0(s32 a1, s32 a2) {
+    struct Unk02033eb0Z *a0 = (struct Unk02033eb0Z *) this;
     s32 v1;
     s32 v2;
     s32 v3;

@@ -127,6 +127,7 @@ public:
     void func_ov027_020e2498(s32 a1);
     s32 func_ov027_020e24ac(s32 a1);
     s32 func_ov027_020e24c0();
+    void func_ov027_020e1bd4();
 
     /* 00 */ CRangerNetScene *mUnk_00;
     /* 04 */ struct Unk02016c84Y *mUnk_04;
@@ -309,6 +310,7 @@ public:
     void func_ov027_020de0ac();
     s32 func_ov027_020de128();
     void func_ov027_020de13c();
+    void func_ov027_020dec10();
 
     /* 23c4 */ struct Unk02004360 *mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;

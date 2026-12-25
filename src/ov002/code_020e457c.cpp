@@ -189,7 +189,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
                 return;
             }
             mUnk_54->func_v5(0x10, 0);
-            func_ov002_020fa110(mUnk_58);
+            ((CFieldPokemon *) mUnk_58)->func_ov002_020fa110();
             mUnk_64 = 0;
             mUnk_04 = 8;
             break;
@@ -202,7 +202,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             data_020b617c.func_0202208c(0x77);
             data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->func_v11()->mUnk_00 >> 12,
                                         a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
-            func_020260d0(&data_020b6468, 0x7e, 0x802, 0);
+            data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_64 = 0;
             mUnk_04 = 10;
             break;
@@ -224,7 +224,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             if (q->func_02022664(1) != 0) {
                 return;
             }
-            func_020266dc(&data_020b6468, 0x7e, 0);
+            data_020b6468.func_020266dc(0x7e, 0);
             mUnk_04 = 13;
             break;
         case 13: {
@@ -233,8 +233,8 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             s32 y;
             s32 x;
 
-            func_020028bc((struct Unk020028bcY *) data_020aa2d4);
-            func_02002960(data_020aa2d4, 0, data_ov002_02121480, 0x1f3, data_ov002_021213f8);
+            data_020aa2d4->func_020028bc();
+            data_020aa2d4->func_02002960(0, (void *) data_ov002_02121480, 0x1f3, (void *) data_ov002_021213f8);
             func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
             func_0200e978((struct Unk0200e724Z *) &a->mUnk_1ea4);
             a->func_v7(mUnk_5c, mUnk_60, 0);
@@ -291,9 +291,9 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             }
             data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->func_v11()->mUnk_00 >> 12,
                                         a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
-            func_020260d0(&data_020b6468, 0x7e, 0x802, 0);
+            data_020b6468.func_020260d0(0x7e, 0x802, 0);
             data_020b617c.func_02021d6c(0x152);
-            func_02002960(data_020aa2d4, 1, data_ov002_02121480, 0x251, data_ov002_021213f8);
+            data_020aa2d4->func_02002960(1, (void *) data_ov002_02121480, 0x251, (void *) data_ov002_021213f8);
             mUnk_64 = 0;
             mUnk_04 = 14;
             break;
@@ -311,7 +311,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             if (q->func_02022664(0) != 0) {
                 return;
             }
-            func_020266dc(&data_020b6468, 0x7e, 0);
+            data_020b6468.func_020266dc(0x7e, 0);
             a->mUnk_1f48->mUnk_18 = 1;
             mUnk_64 = 0;
             mUnk_04 = 16;
@@ -345,7 +345,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             }
             p->func_0201cec8();
             mUnk_54->func_v22(a->mUnk_120);
-            func_ov002_020fa110(mUnk_58);
+            ((CFieldPokemon *) mUnk_58)->func_ov002_020fa110();
             mUnk_04 = 20;
             break;
         case 20:

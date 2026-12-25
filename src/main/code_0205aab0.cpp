@@ -15,6 +15,7 @@
 #include "code_0207638c.h"
 #include "main/code_0205b768.h"
 #include "code_02074bf8.h"
+#include "main/code_020596a0.h"
 
 struct Unk020a20ec_23 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -627,7 +628,7 @@ s32 func_0205aab0(struct Unk020b617c_33 *a0, struct Unk0205aab0 *a1, s32 a2) {
             v5 = 0;
         }
         if (v5 != 0) {
-            if (func_0205a7c0((struct Unk0205a7c0Z *) a0, 1) != 0) {
+            if (((CPlayerGauge *) a0)->func_0205a7c0(1) != 0) {
                 if (a2 != 0) {
                     v6 = a0->mUnk_1000.mUnk_628;
                     if (v6 != -1) {
@@ -650,7 +651,7 @@ s32 func_0205aab0(struct Unk020b617c_33 *a0, struct Unk0205aab0 *a1, s32 a2) {
             v10 = 0;
         }
         if (v10 != 0) {
-            if (func_0205a7c0((struct Unk0205a7c0Z *) a0, 2) != 0) {
+            if (((CPlayerGauge *) a0)->func_0205a7c0(2) != 0) {
                 if (a2 != 0) {
                     v11 = a0->mUnk_1000.mUnk_62c;
                     if (v11 != -1) {
@@ -685,7 +686,7 @@ s32 func_0205ac44(struct Unk020b617c_33 *a0, struct Unk0205ac44 *a1, s32 a2) {
     if (a0->mUnk_1000.mUnk_614 != 1) {
         return 0;
     }
-    if (func_0205a7c0((struct Unk0205a7c0Z *) a0, 1) != 0) {
+    if (((CPlayerGauge *) a0)->func_0205a7c0(1) != 0) {
         v2 = a1->mUnk_00;
         if (v2 >= 0 && v2 < 0x1a && (v3 = a1->mUnk_04) >= 0xa8 && v3 < 0xc0) {
             v4 = 1;
@@ -705,7 +706,7 @@ s32 func_0205ac44(struct Unk020b617c_33 *a0, struct Unk0205ac44 *a1, s32 a2) {
             return 1;
         }
     }
-    if (func_0205a7c0((struct Unk0205a7c0Z *) a0, 2) != 0) {
+    if (((CPlayerGauge *) a0)->func_0205a7c0(2) != 0) {
         v7 = a1->mUnk_00;
         if (v7 >= 0xe6 && v7 < 0x100 && (v8 = a1->mUnk_04) >= 0xa8 && v8 < 0xc0) {
             v9 = 1;
@@ -728,15 +729,16 @@ s32 func_0205ac44(struct Unk020b617c_33 *a0, struct Unk0205ac44 *a1, s32 a2) {
     return 0;
 }
 
-s32 func_0205adb4(struct Unk020bd31c *a0, s32 a1, s32 a2, s32 a3) {
+s32 CPlayerGauge::func_0205adb4(s32 a1, s32 a2, s32 a3) {
     struct Unk0205ac44 b0;
 
     b0.mUnk_00 = a1;
     b0.mUnk_04 = a2;
-    return func_0205ac44((struct Unk020b617c_33 *) a0, &b0, a3);
+    return func_0205ac44((struct Unk020b617c_33 *) this, &b0, a3);
 }
 
-void func_0205add8(struct Unk020b617c_33 *a0, s32 a1) {
+void CPlayerGauge::func_0205add8(s32 a1) {
+    struct Unk020b617c_33 *a0 = (struct Unk020b617c_33 *) this;
     struct Unk020b617c_33 *v1;
     s32 v2;
     CActor *v3;

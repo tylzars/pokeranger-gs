@@ -926,15 +926,15 @@ void CEnvEffectStorm::func_v8(u32 a1) {
     }
     v1 = mUnk_74;
     if (v1 % 0x3c == 0x1e) {
-        func_02023648(&data_020b6468, 0xff);
+        data_020b6468.func_02023648(0xff);
     }
     v2 = mUnk_74;
     if (v2 % 0x3c == 0x3b) {
-        func_02023648(&data_020b6468, 0x101);
+        data_020b6468.func_02023648(0x101);
     }
     v3 = mUnk_74;
     if (v3 % 0x14 == 0x13) {
-        func_02023648(&data_020b6468, 0x100);
+        data_020b6468.func_02023648(0x100);
     }
     v4 = mUnk_74;
     if (v4 != 0) {

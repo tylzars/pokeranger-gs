@@ -67,7 +67,8 @@ void CBossProduceScene::func_v9() {
     struct Unk02009e34 sp20;
     struct Unk02009e6c screen;
 
-    func_02002960((*(struct Unk020aa2d4_2Y **) &data_020aa2d4), 0, data_ov022_020d0c50, 0x34, data_ov022_020d0bec);
+    ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_2Y **) &data_020aa2d4)))
+        ->func_02002960(0, (void *) data_ov022_020d0c50, 0x34, (void *) data_ov022_020d0bec);
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 5, 0);
     GX_SetBankForTex(0);
@@ -825,8 +826,8 @@ void CBossProduceScene::func_v10() {
     struct Unkov022_020d03e8Z sp10;
 
     a0->mUnk_10 = 0;
-    a0->mUnk_20 = func_0205c418((&data_020bd32c), 0);
-    a0->mUnk_24 = func_0205c418((&data_020bd32c), 1);
+    a0->mUnk_20 = data_020bd32c.func_0205c418(0);
+    a0->mUnk_24 = data_020bd32c.func_0205c418(1);
     func_0201620c((struct Unk020161dc_5 *) a0->mUnk_28, 1, 0);
     if (a0->mUnk_20 >= 0) {
         ((UnkStruct_020b617c *) ((struct Unk020b617c_9 *) &data_020b617c))->func_02021d7c();

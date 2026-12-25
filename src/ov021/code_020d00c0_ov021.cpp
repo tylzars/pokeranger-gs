@@ -37,7 +37,7 @@ void CNameEntryUsScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov021_020d2750, 0x3d, data_ov021_020d26ec);
+    data_020aa2d4->func_02002960(0, (void *) data_ov021_020d2750, 0x3d, (void *) data_ov021_020d26ec);
     func_02009aa0((s32 *) (&data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);

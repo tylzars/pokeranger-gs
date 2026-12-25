@@ -91,6 +91,7 @@ struct Unk02026a44;
 struct Unk02096e1c;
 struct Unk02028700;
 struct Unk02026704Y;
+struct Unk02026704Y_2;
 struct Unk02022610 {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
     /* 04 */ u8 pad_04[0x4];
@@ -387,6 +388,27 @@ public:
     void func_02028b70(s32 a1, s32 a2, s32 a3, struct Unkov003_0210a16c *a4, s32 a5);
     void func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_02028e3c(s32 a1);
+    s32 func_02023608(s32 a1, s32 a2);
+    s32 func_02023648(s32 a1);
+    s32 func_020237f0(UnkStruct_02023088 *a1);
+    s32 func_02025778(s32 a1);
+    void func_02025e2c(s32 a1, s32 a2, s32 a3);
+    s32 func_02025e78(s32 a1, s32 a2);
+    void func_020260d0(s32 a1, s32 a2, s32 a3);
+    void func_020261c8(s32 a1, s32 a2, s32 a3);
+    void func_0202623c(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_02026408(s32 a1, s32 a2, s32 a3);
+    void func_02026428(s32 a1, s32 a2, s32 a3);
+    void func_020266bc(s32 a1, s32 a2);
+    void func_020266dc(s32 a1, s32 a2);
+    s32 func_020267c4(s32 a1, s32 a2, s32 a3);
+    void func_02026850(s32 a1, s32 a2, s32 a3);
+    void func_02023108();
+    void func_02025dfc(s32 a1, s32 a2, void *a3);
+    void func_02025fc4(s32 a1, s32 a2, s32 a3);
+    void func_02026044(s32 a1, s32 a2, s32 a3);
+    void func_02026468(s32 a1, s32 a2, s32 a3);
+    void func_02026704(struct Unk02026704Y_2 *a1, struct Unk02026704Y *a2, void *a3);
 
     /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];
@@ -432,6 +454,8 @@ public:
     virtual void func_v28() = 0;
     virtual void func_v29() = 0;
     void func_02032fe8(s32 a1, struct Unk0202cd98C *a2);
+    void func_020330b8(s32 a1, s32 a2);
+    s32 func_020331c4();
 
     /* 0a8 */ u8 mUnk_a8[0x14];
     /* 0bc */ s32 mUnk_bc;

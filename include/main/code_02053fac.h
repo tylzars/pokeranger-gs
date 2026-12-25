@@ -200,9 +200,7 @@ struct Unkov003_020dbfccX {
 };
 
 s32 func_02053fac(struct Unk02053facW_2 *a0);
-void func_020542f0(struct Unk020542f0 *a0, CSkyCapturePokemon *a1);
 void func_02054620(struct Unk02054620 *a0);
 void func_02054640(struct Unk02054640V *a0);
-void func_020546c4(CPokemonSkill *a0);
 s32 func_02054708(struct Unk02054708 *a0);
 void func_02054710(struct Unk02054710 *a0, void *a1, void *a2);

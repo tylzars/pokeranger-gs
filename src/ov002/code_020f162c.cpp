@@ -96,11 +96,11 @@ void CFieldTargetObjectClumbleFloor::func_v49(void *a1, s32 a2) {
     }
 }
 
-void func_ov002_020f17bc(struct Unkov002_020ee100Y *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectClumbleFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     if (a2 == 0xffff) {
         a2 = 0x78;
     }
-    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
 }
 
 s32 CFieldTargetObjectClumbleFloor::func_v53(s32 a1, s32 a2) {
@@ -188,7 +188,7 @@ s32 CFieldTargetObjectPokeSwitch::func_v30(s32 a1) {
     struct Unkov002_020edc20_3 *a0 = (struct Unkov002_020edc20_3 *) this;
     func_ov002_020f1cb8((struct Unkov002_020ee290Y *) a0);
     if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1) != 0) {
-        func_ov002_020ee218(a0, 0);
+        ((CFieldTargetObject *) a0)->func_ov002_020ee218(0);
         if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
             a0->mUnk_830 = a0->mUnk_830 & ~2;
         }
@@ -351,9 +351,9 @@ void CFieldTargetObjectRaikouJump::func_v3() {
     }
 }
 
-void func_ov002_020f1ec4(struct Unkov002_020f1ec4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
-    a0->mUnk_13c = 0x16;
+void CFieldTargetObjectRaikouJump::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    mUnk_13c = 0x16;
 }
 
 void CFieldTargetObjectSuikunJump::func_v3() {
@@ -365,9 +365,9 @@ void CFieldTargetObjectSuikunJump::func_v3() {
     }
 }
 
-void func_ov002_020f1f48(struct Unkov002_020f1f48Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
-    a0->mUnk_13c = 0x16;
+void CFieldTargetObjectSuikunJump::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    mUnk_13c = 0x16;
 }
 
 CFieldTargetObjectRaikouJump::~CFieldTargetObjectRaikouJump() {}

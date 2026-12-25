@@ -5,11 +5,37 @@
 
 struct Unk0204f230;
 
+class CActor;
 class CActorIcon {
 public:
     CActorIcon();
     ~CActorIcon();
     virtual void func_v0(s32 a1);
+    void func_0204f230(s32 a1, CActor *a2, s32 a3, s32 a4, s32 a5);
+    void func_0204f2c4(s32 a1, s32 a2, s32 a3);
+    void func_0204f340();
+    void func_0204f3a8(s32 a1);
+    void func_0204f508();
+    void func_0204f71c();
+    void func_0204f75c(s32 a1);
+    void func_0204f7d4(s32 a1);
+    void func_0204f87c(s32 a1);
+    void func_0204f8f8(s32 a1);
+    void func_0204f95c(s32 a1);
+    void func_0204fa04(s32 a1);
+    void func_0204fac0(s32 a1);
+    void func_0204fb68(s32 a1);
+    void func_0204fca8(s32 a1);
+    void func_0204fd24(s32 a1);
+    void func_0204fda8(s32 a1);
+    void func_0204fe24(s32 a1);
+    void func_0204ff58(s32 a1);
+    void func_0204ffd4(s32 a1);
+    void func_02050008(s32 a1);
+    void func_02050084(s32 a1);
+    void func_020500b8(s32 a1);
+    void func_02050310(s32 a1);
+    void func_02050568(s32 a1);
 
     /* 004 */ CActor mUnk_04[2];
     /* 3ac */ s32 mUnk_3ac;

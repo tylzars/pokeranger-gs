@@ -1176,9 +1176,9 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
             v25 = (struct Unk020400b0_5 *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_1f74, 8);
             if (v25) {
                 v26 = a0->mUnk_128;
-                v27 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v25,
-                                    func_02040df8((CMapPlacementDataLayerFloorAttribute *) v25,
-                                                  (struct Unk02040860 *) v26->mUnk_00->mUnk_2c(v26)));
+                v27 = ((CMapPlacementDataLayerFloorAttribute *) v25)
+                          ->func_02040d1c(((CMapPlacementDataLayerFloorAttribute *) v25)
+                                              ->func_02040df8((struct Unk02040860 *) v26->mUnk_00->mUnk_2c(v26)));
                 if (v27 == 0xe || v27 == 0x1f) {
                     v28 = a0->mUnk_128;
                     v28->mUnk_00->mUnk_14(v28, 0x40000, 0);

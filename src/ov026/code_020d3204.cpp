@@ -185,11 +185,11 @@ struct Unkov026_020d3530Y {
 s32 func_ov026_020d3530(struct Unkov026_020d3530Y *a0, s32 a1) {
     switch (a1) {
         case 4:
-            func_020624f8((struct Unk020624bcZ *) a0, 0xe6);
+            ((CMultiPlayMenuScene *) a0)->func_020624f8(0xe6);
             func_ov026_020d3668((struct Unkov026_020d3668Y *) a0, 1);
             break;
         case 0:
-            func_020624f8((struct Unk020624bcZ *) a0, 0xe7);
+            ((CMultiPlayMenuScene *) a0)->func_020624f8(0xe7);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0, 1);
             if (a0->mUnk_23c8 == 0) {
                 ((UnkVirtuals *) a0)->func_v27(1);
@@ -199,13 +199,13 @@ s32 func_ov026_020d3530(struct Unkov026_020d3530Y *a0, s32 a1) {
             break;
         case 0x17:
             if (func_ov026_020d2ddc((struct Unkov026_020d2ddcZ *) a0, 0, 1) != 0) {
-                func_020624f8((struct Unk020624bcZ *) a0, 0xf1);
+                ((CMultiPlayMenuScene *) a0)->func_020624f8(0xf1);
                 a0->mUnk_240c = 1;
             }
             break;
         case 0x18:
             if (func_ov026_020d2ddc((struct Unkov026_020d2ddcZ *) a0, 1, 1) != 0) {
-                func_020624f8((struct Unk020624bcZ *) a0, 0xf1);
+                ((CMultiPlayMenuScene *) a0)->func_020624f8(0xf1);
                 a0->mUnk_240c = 1;
             }
             break;
@@ -376,7 +376,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3b94() {
     if (((CMultiPlayQuestDictionaryScene *) this)->func_ov026_020d3b5c() == 0) {
         return;
     }
-    func_020624f8((struct Unk020624bcZ *) this, 0xf1);
+    func_020624f8(0xf1);
     func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0x15, 3);
     func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0xe, 0, 0xa7);
     mUnk_2404 = 5;
@@ -388,7 +388,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3c14() {
     if (((CMultiPlayQuestDictionaryScene *) this)->func_ov026_020d3b78() == 0) {
         return;
     }
-    func_020624f8((struct Unk020624bcZ *) this, 0xf1);
+    func_020624f8(0xf1);
     func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0x16, 1);
     func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0xf, 0x98, 0xa7);
     mUnk_2408 = 5;

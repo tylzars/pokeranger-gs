@@ -831,13 +831,13 @@ s32 func_ov002_0211d3fc(s32 *a0) {
     s32 v1;
 
     v1 = *a0;
-    func_020266bc(&data_020b6468, 0x37, -1);
-    func_02026428(&data_020b6468, 0x37, v1, -1);
+    data_020b6468.func_020266bc(0x37, -1);
+    data_020b6468.func_02026428(0x37, v1, -1);
     return 0;
 }
 
 s32 func_ov002_0211d434(void) {
-    func_020266dc(&data_020b6468, 0x37, -1);
+    data_020b6468.func_020266dc(0x37, -1);
     return 0;
 }
 

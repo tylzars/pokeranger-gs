@@ -526,12 +526,14 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
             }
             func_0204d800((struct Unk0204d278 *) this, a1, v8,
                           (((struct Unk020b8878_3 *) &data_020b8878)[a2 & 0xff].mUnk_0a));
-            func_0204d88c((struct Unk0204d278 *) this, a1, ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_00,
-                          ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_01);
+            ((CCommuFieldUpperNormal *) this)
+                ->func_0204d88c(a1, ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_00,
+                                ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_01);
             return;
         }
-        func_0204d88c((struct Unk0204d278 *) this, a1, ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_00,
-                      ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_01);
+        ((CCommuFieldUpperNormal *) this)
+            ->func_0204d88c(a1, ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_00,
+                            ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_01);
         return;
     }
     if (a1 <= 0) {

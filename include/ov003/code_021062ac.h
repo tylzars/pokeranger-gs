@@ -19,6 +19,7 @@ public:
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
+    void func_ov003_021065f4(struct Unkov003_021062b0X *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -58,5 +59,3 @@ struct Unkov003_021062b0X {
     /* 2334 */ u8 pad_2334[0x7c];
     /* 23b0 */ struct Unkov003_020d2284 *mUnk_23b0;
 };
-
-void func_ov003_021065f4(CSkyCaptureState *a0, struct Unkov003_021062b0X *a1);

@@ -79,8 +79,8 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(struct Unkov003_020fc174B *a1
                 func_0201da34((s32) &data_020b4da4);
                 func_0201c65c((void *) &data_020b4da4, 1, 0, 1);
                 func_0201e190((u8 *) &data_020b4da4);
-                func_02002960((void *) data_020aa2d4, 1, (void *) data_ov003_0211c558, 0xee,
-                              (void *) data_ov003_0211c504);
+                data_020aa2d4->func_02002960(1, (void *) ((void *) data_ov003_0211c558), 0xee,
+                                             (void *) ((void *) data_ov003_0211c504));
                 mUnk_08 = func_0200910c((void *) &data_020aa770, 0x10000e9);
                 mUnk_0c = func_0200910c((void *) &data_020aa770, 0x100010e);
                 mUnk_10 = 0;
@@ -90,7 +90,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(struct Unkov003_020fc174B *a1
         case 1:
             if (func_0200937c((struct Unk02009370 *) mUnk_08) != 0 &&
                 func_0200937c((struct Unk02009370 *) mUnk_0c) != 0) {
-                if (func_ov003_020d4088((struct Unkov003_020d4088Y *) data_ov003_0211e224.mUnk_00) == 0) {
+                if (((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088() == 0) {
                     func_020097c4(1, 0, 0);
                 }
                 func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x10000e9, 0x24, 0, 1, 0, 0, 1, 0);

@@ -15,6 +15,7 @@ struct Unkov002_02115fa8Z;
 struct Unkov002_02115ffc;
 struct Unkov002_021160d8;
 
+struct Unkov002_02115b1c_3;
 struct Unkov002_02115a64B {
     /* 0 */ u8 pad_00[0x1];
 };
@@ -25,6 +26,11 @@ public:
     ~CCommuWaitingRoomState();
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v2(CFieldContext *a1, s32 a2);
+    s32 func_ov002_021160d8(struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2);
+    s32 func_ov002_02116170(UnkStruct_020422a4 *a1);
+    void func_ov002_02116240(s32 a1);
+    s32 func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3);
+    s32 func_ov002_0211635c(struct Unkov002_02115b1c_3 *a1);
 
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;

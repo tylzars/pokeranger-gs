@@ -514,7 +514,7 @@ void CEnvEffectRain::func_v29() {
             }
         }
     }
-    mUnk_9e = func_020331c4((struct Unk020331c4 *) this);
+    mUnk_9e = func_020331c4();
     mUnk_184++;
     mUnk_f4++;
 }
@@ -697,5 +697,5 @@ void func_0202d8d0(struct Unk0202cf6c *a0, s32 a1, s32 a2) {
 }
 
 void CEnvEffectRain::func_v24(s32 a1) {
-    func_020330b8((struct Unk020292c4 *) this, 0, a1);
+    func_020330b8(0, a1);
 }

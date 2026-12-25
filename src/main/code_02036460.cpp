@@ -243,11 +243,11 @@ void CEnvEffectSnowFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
 }
 
 void CEnvEffectSnowFilter::func_v24(s32 a1) {
-    func_02033eb0((struct Unk02033eb0Z *) this, 0, a1);
+    func_02033eb0(0, a1);
 }
 
 void CEnvEffectSnowFilter::func_v23(s32 a1) {
-    func_02033eb0((struct Unk02033eb0Z *) this, 1, a1);
+    func_02033eb0(1, a1);
 }
 
 s32 CEnvEffectSnowFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {

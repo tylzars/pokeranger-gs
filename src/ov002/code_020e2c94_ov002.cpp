@@ -101,13 +101,13 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     func_0200e978((struct Unk0200e724Z *) a1->mUnk_1ea4);
     func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
     func_ov002_02105cac((struct Unk020c15a8_25 *) a1->mUnk_1f44);
-    if ((func_0205c3a4(&data_020bd32c, 0xb) != 0 || func_0205c3a4(&data_020bd32c, 0x12) != 0 ||
-         func_0205c3a4(&data_020bd32c, 0x13) != 0) &&
+    if ((data_020bd32c.func_0205c3a4(0xb) != 0 || data_020bd32c.func_0205c3a4(0x12) != 0 ||
+         data_020bd32c.func_0205c3a4(0x13) != 0) &&
         !(&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_5 && *(u16 *) &a1->mUnk_22b8 == 0 &&
         !(&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_7) {
-        func_0205a6a4((CPlayerGauge *) a1->mUnk_2184, 1, 1);
+        ((CPlayerGauge *) a1->mUnk_2184)->func_0205a6a4(1, 1);
     } else {
-        func_0205a6a4((CPlayerGauge *) a1->mUnk_2184, 1, 0);
+        ((CPlayerGauge *) a1->mUnk_2184)->func_0205a6a4(1, 0);
     }
     if ((u32) (mUnk_3a0 << 0x1f) >> 0x1f != 0) {
         (&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_9 = 1;

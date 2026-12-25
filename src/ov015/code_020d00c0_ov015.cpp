@@ -34,7 +34,7 @@ void CQuestScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov015_020d1d3c, 0x46, data_ov015_020d1aec);
+    data_020aa2d4->func_02002960(0, (void *) data_ov015_020d1d3c, 0x46, (void *) data_ov015_020d1aec);
     func_02009aa0((s32 *) (&data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);

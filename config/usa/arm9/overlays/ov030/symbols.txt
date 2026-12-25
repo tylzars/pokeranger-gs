@@ -46,10 +46,10 @@ _ZN18CSignMemoListState19func_ov030_020d1840EP11Unk0200a910 kind:function(arm,si
 _Z19func_ov030_020d1864P17Unkov030_020d1864 kind:function(arm,size=0x26c) addr:0x020d1864
 _Z19func_ov030_020d1ad0P18CSignMemoListState kind:function(arm,size=0x3fc) addr:0x020d1ad0
 _Z19func_ov030_020d1eccP17Unkov030_020d1ecci kind:function(arm,size=0x4c) addr:0x020d1ecc
-_Z19func_ov030_020d1f18P18Unkov030_020d1f18Wi kind:function(arm,size=0x2d0) addr:0x020d1f18
-_Z19func_ov030_020d21e8P18Unkov030_020d21e8Y kind:function(arm,size=0x84) addr:0x020d21e8
+_ZN18CSignMemoListState19func_ov030_020d1f18Ei kind:function(arm,size=0x2d0) addr:0x020d1f18
+_ZN18CSignMemoListState19func_ov030_020d21e8Ev kind:function(arm,size=0x84) addr:0x020d21e8
 _Z19func_ov030_020d226cP18CSignMemoListStateP17Unkov030_020d05e0 kind:function(arm,size=0x570) addr:0x020d226c
-_Z19func_ov030_020d27dcPviiii kind:function(arm,size=0x2f4) addr:0x020d27dc
+_ZN18CSignMemoListState19func_ov030_020d27dcEiiii kind:function(arm,size=0x2f4) addr:0x020d27dc
 _Z19func_ov030_020d2ad0iiiiiiii kind:function(arm,size=0x7c) addr:0x020d2ad0
 _Z19func_ov030_020d2b4ciiiiiiii kind:function(arm,size=0x6c) addr:0x020d2b4c
 _ZN18CSignMemoListStateD1Ev kind:function(arm,size=0x8c) addr:0x020d2bb8

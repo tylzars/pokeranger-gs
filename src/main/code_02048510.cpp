@@ -9,7 +9,6 @@
 
 struct Unk0204856c;
 void func_0204872c(struct Unk0204856c *a0);
-void func_020487c8(struct Unk0204856c *a0, s32 a1);
 void func_020497f0(int a0);
 
 u8 data_020b9ce0[448];
@@ -36,7 +35,7 @@ extern u8 data_020ba260[];
 void CCommuWireless::func_v19() {
     s32 v1 __attribute__((aligned(4)));
 
-    func_020487c8((struct Unk0204856c *) this, 0);
+    func_020487c8(0);
     v1 = 0;
     mUnk_0a = v1;
     mUnk_244 = v1;

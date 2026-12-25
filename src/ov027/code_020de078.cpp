@@ -64,11 +64,11 @@ void CRangerNetScene::func_ov027_020de13c() {
 }
 
 void CRangerNetScene::func_ov027_020de150(s32 a1) {
-    func_020624f8((struct Unk020624bcZ *) this, a1);
+    func_020624f8(a1);
 }
 
 void CRangerNetScene::func_ov027_020de15c(s32 a1) {
-    func_0206250c((struct Unk0206250cZ *) this, a1);
+    func_0206250c(a1);
 }
 
 void CRangerNetScene::func_v15() {
@@ -94,7 +94,7 @@ void CRangerNetScene::func_v21() {
 }
 
 void CRangerNetScene::func_v22() {
-    func_02062474((struct Unk02062474Z *) this, 0x33, 0x32);
+    func_02062474(0x33, 0x32);
     func_020624e4(0x113);
     func_020624e4(0x114);
     func_020624e4(0x177);
@@ -112,7 +112,7 @@ void CRangerNetScene::func_v22() {
     mUnk_10.func_02018354(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
     mUnk_10.func_02018354(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
     func_ov027_020deae8();
-    func_ov027_020dec10(this);
+    func_ov027_020dec10();
     for (s32 v1 = 0; v1 < 4; v1++) {
         mUnk_10.func_02016dfc(0, v1, 3);
         mUnk_10.func_02016dfc(0, v1 + 10, 3);

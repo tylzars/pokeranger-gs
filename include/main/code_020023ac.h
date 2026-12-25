@@ -102,11 +102,8 @@ struct Unk020aa2e0 {
 extern struct Unk020aa2e0 data_020aa2e0;
 
 void func_02002800(s32 a0, s32 a1);
-void func_020028bc(struct Unk020028bcY *a0);
-s32 func_02002960(void *p, s32 a1, void *a2, s32 a3, void *a4);
 s32 func_020029a0(struct Unk020029a0 *a0, s32 a1);
 s32 func_02002d14(struct Unk020028bcY *a0, struct Unk02002d14Y *a1);
-s32 func_02002e10(struct Unk02002e10 *a0);
 void func_02002ea8(struct Unk02002ea8Z *a0, FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s32 a4);
 void func_02002f38(struct Unk02002ea8Z *a0);
 void func_02002f80(struct Unk02002ea8Z *a0);

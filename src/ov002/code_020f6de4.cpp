@@ -101,9 +101,10 @@ void CFieldActor::func_v2(s32 a1) {
     if (func_v2_inline2(*(s32 *) ((u8 *) this + 0x58c), -1)) {
         v7 = func_020126e4((struct Unk02012214 *) &mUnk_20, 0);
         if (v7) {
-            func_0204f2c4((CActorIcon *) &mUnk_1d8, ((s16 *) v7)[0] << 4, 0, (((s16 *) v7)[2] - ((s16 *) v7)[1]) << 4);
+            ((CActorIcon *) &mUnk_1d8)
+                ->func_0204f2c4(((s16 *) v7)[0] << 4, 0, (((s16 *) v7)[2] - ((s16 *) v7)[1]) << 4);
         } else {
-            func_0204f2c4((CActorIcon *) &mUnk_1d8, 0, 0, 0x20000);
+            ((CActorIcon *) &mUnk_1d8)->func_0204f2c4(0, 0, 0x20000);
         }
         ((UnkVirtuals *) &mUnk_1d8)->func_v0(a1);
     }
@@ -178,9 +179,10 @@ void CFieldActor::func_v2(s32 a1) {
     if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {
         v8 = func_0203fdd8((struct Unk0203f8f4Z *) &v6->mUnk_1f74, 10);
         if (v8) {
-            v9 = func_02040834(
-                (CMapPlacementDataLayerWallAttribute *) v8,
-                func_02040910((CMapPlacementDataLayerWallAttribute *) v8, (struct Unk02040860 *) func_v11()));
+            v9 =
+                ((CMapPlacementDataLayerWallAttribute *) v8)
+                    ->func_02040834(
+                        ((CMapPlacementDataLayerWallAttribute *) v8)->func_02040910((struct Unk02040860 *) func_v11()));
             if (v9 >= 1 && v9 <= 50) {
                 i = 1;
             }

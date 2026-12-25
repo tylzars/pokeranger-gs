@@ -552,7 +552,7 @@ s32 func_ov003_020f235c(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2, s32 a3) 
             v2 = b;
             a0->mUnk_4c.mUnk_1c0 = 0;
             ((CCapturePokemon *) a0)->func_ov003_020f12e0(0, 0);
-            func_0204f508((CActorIcon *) &a0->mUnk_4c.mUnk_3654);
+            ((CActorIcon *) &a0->mUnk_4c.mUnk_3654)->func_0204f508();
         }
         if (a2 != 0) {
             func_ov003_020f217c(a0, a2, a3);
@@ -670,7 +670,7 @@ s32 func_ov003_020f24fc(struct Unkov003_020f0fa4_8 *a0) {
             v10 = a0->mUnk_4c.mUnk_1c0;
             a0->mUnk_4c.mUnk_1c0 = 0;
             ((CCapturePokemon *) a0)->func_ov003_020f12e0(0, 0);
-            func_0204f508((CActorIcon *) &a0->mUnk_4c.mUnk_3654);
+            ((CActorIcon *) &a0->mUnk_4c.mUnk_3654)->func_0204f508();
         }
         return v10;
     }

@@ -12,6 +12,7 @@ class CActor;
 
 #include "fx_sincos.h"
 
+struct Unk02010980_2;
 struct Unk020031ac {
     s32 func_020031ac();
 
@@ -240,6 +241,8 @@ public:
         mUnk_148.mUnk_1c = a2;
     }
     void func_ov003_020d5604();
+    void func_02010980(struct Unk02010980_2 *a1);
+    void func_ov003_0210b824(s32 a1);
 
     /* 004 */ u32 mUnk_04_0 : 1;
     /* 004 */ u32 mUnk_04_1 : 1;

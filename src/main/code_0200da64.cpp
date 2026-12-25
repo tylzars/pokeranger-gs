@@ -114,7 +114,7 @@ void func_0200dc70(s32 a0) {
     func_02005f74();
     if (self->mUnk_97f8 == 0) {
         if (self->mUnk_97fc.mUnk_00_0) {
-            func_02001474((struct Unk02001420 *) &data_020aa0f4);
+            data_020aa0f4.func_02001474();
             func_02001d64((struct Unk02001854_2 *) &data_020aa19c);
         } else {
             self->mUnk_97fc.mUnk_00_0 = 1;
@@ -138,7 +138,7 @@ void func_0200dc70(s32 a0) {
     if (self->mUnk_97fc.mUnk_00_1) {
         self->mUnk_97fc.mUnk_00_2 = 1;
     }
-    func_02002e10((struct Unk02002e10 *) data_020aa2d4);
+    data_020aa2d4->func_02002e10();
     OS_WaitVBlankIntr();
     func_02001b34();
     func_020224d8((s32) ((u8 *) &data_020b61b0));

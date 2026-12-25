@@ -193,7 +193,7 @@ void CMultiPlayMenuScene::func_ov027_020deae8() {
     func_02016704((struct Unk02016704 *) &mUnk_10, 1, 0, 0, 0x1000115, -1, -1);
 }
 
-void func_ov027_020dec10(void *a0) {
+void CRangerNetScene::func_ov027_020dec10() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     *(volatile s32 *) 0x4000580 = 0xbfff0000;

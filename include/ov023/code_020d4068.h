@@ -169,6 +169,3 @@ void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct Unkov023_020d4574Z *a3);
 void func_ov023_020d45a4(s32 a0, s32 a1, s32 a2);
 void *func_ov023_020d45bc(s32 a0, s32 a1);
 s32 func_ov023_020d45d8(struct Unkov023_020d45d8Y *a0, s32 a1);
-void func_ov023_020d48bc(CWaterShotObject *a0);
-void func_ov023_020d4968(CWaterShotObject *a0);
-void func_ov023_020d4a74(CWaterShotObject *a0);

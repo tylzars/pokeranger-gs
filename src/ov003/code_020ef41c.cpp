@@ -785,7 +785,7 @@ void func_ov003_020ef740(s32 a0, s32 a1) {
         x = FX_Mul(x, scale);
         y = FX_Mul(y, scale);
         z = FX_Mul(z, scale);
-        func_0204f2c4(&obj->mUnk_36a0, x, 0, y - z);
+        ((CActorIcon *) &obj->mUnk_36a0)->func_0204f2c4(x, 0, y - z);
     }
     obj->mUnk_36a0.func_v0(a1);
     obj->mUnk_3a78.func_v2(a1);
@@ -1040,9 +1040,9 @@ void func_ov003_020efc34(struct Unkov003_020ef63c_2 *p0, s32 a1) {
             if (v2 == 0) {
                 return;
             }
-            func_020266dc(&data_020b6468, 0xa4, -1);
+            data_020b6468.func_020266dc(0xa4, -1);
             func_ov003_020f88b0((struct Unkov003_020f8770 *) &a0->mUnk_2fe4);
-            func_ov003_020f1c34((CCapturePokemon *) a0);
+            ((CCapturePokemon *) a0)->func_ov003_020f1c34();
             v3 = &a0->mUnk_2e10;
             a0->mUnk_f0.mUnk_04 = 0x190000;
             v3->func_v7();

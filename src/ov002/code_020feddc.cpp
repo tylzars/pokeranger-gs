@@ -928,7 +928,7 @@ s32 func_ov002_020ff2dc(struct Unkov002_020f7d84_4 *a0) {
         return 1;
     }
     for (v4 = 0; v4 < 4; v4++) {
-        for (v5 = 0; v5 < func_0205cbb4(v1, v4); v5++) {
+        for (v5 = 0; v5 < ((Unk020bd32c *) v1)->func_0205cbb4(v4); v5++) {
             if (v2 == func_0205ccf0(v1, v5, v4)) {
                 return 1;
             }

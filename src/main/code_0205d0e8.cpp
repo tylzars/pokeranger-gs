@@ -374,7 +374,7 @@ s32 Unk020bd32c::func_0205dd38() {
     return func_0205bd10_inline()->mUnk_18c3;
 }
 
-s32 func_0205dd58(Unk020bd32c *a0, s32 a1) {
+s32 Unk020bd32c::func_0205dd58(s32 a1) {
     if (a1 >= 0) {
         if (a1 < func_0205bd10_inline()->mUnk_18c3) {
             return func_0205bd10_inline()->mUnk_18bc[a1];

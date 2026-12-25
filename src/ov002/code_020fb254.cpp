@@ -1687,7 +1687,7 @@ void func_ov002_020fbddc(struct Unkov002_020fbddcX *a0, s32 a1) {
                 Unk020031ac *p = (Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
                 *(s32 *) ((u8 *) &sp20 + 0x34) = p->mUnk_00;
                 *(s32 *) ((u8 *) &sp20 + 0x38) = p->mUnk_04;
-                func_020237f0((UnkStruct_020287f4 *) &data_020b6468, (UnkStruct_02023088 *) &sp20);
+                data_020b6468.func_020237f0((UnkStruct_02023088 *) ((UnkStruct_02023088 *) &sp20));
                 func_ov002_020f6cf8((CFieldActor *) a0);
             }
             s32 k = a0->mUnk_838->mUnk_23;
@@ -1875,7 +1875,7 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
                 Unk020031ac *p = func_v11();
                 b.mUnk_34.mUnk_00 = p->mUnk_00;
                 b.mUnk_34.mUnk_04 = p->mUnk_04;
-                func_020237f0((UnkStruct_020287f4 *) &data_020b6468, (UnkStruct_02023088 *) &b);
+                data_020b6468.func_020237f0((UnkStruct_02023088 *) ((UnkStruct_02023088 *) &b));
                 mUnk_5e0.func_v7();
             }
             func_ov002_020fc0fc_inline(mUnk_838->mUnk_25, 2);
@@ -1895,7 +1895,7 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
                 Unk020031ac *p = func_v11();
                 b.mUnk_34.mUnk_00 = p->mUnk_00;
                 b.mUnk_34.mUnk_04 = p->mUnk_04;
-                func_020237f0((UnkStruct_020287f4 *) &data_020b6468, (UnkStruct_02023088 *) &b);
+                data_020b6468.func_020237f0((UnkStruct_02023088 *) ((UnkStruct_02023088 *) &b));
             }
             func_ov002_020fc0fc_inline(mUnk_838->mUnk_25, 1);
             break;
@@ -3682,7 +3682,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
 
                 v8.mUnk_02 = 0x10;
                 *(Unk020031ac *) &v8.mUnk_34 = *func_v11();
-                func_020237f0((UnkStruct_020287f4 *) &data_020b6468, (UnkStruct_02023088 *) &v8);
+                data_020b6468.func_020237f0((UnkStruct_02023088 *) ((UnkStruct_02023088 *) &v8));
             }
             if (mUnk_838->mUnk_23 >= 0) {
                 func_v5(8 << mUnk_838->mUnk_23, 0);

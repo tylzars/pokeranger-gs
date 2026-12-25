@@ -159,14 +159,14 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             p->mUnk_875 = 0;
             p->mUnk_875 |= d->mUnk_12;
             p->mUnk_920 = d;
-            func_ov002_020edf6c((CFieldTargetObject *) p, d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
+            ((CFieldTargetObject *) p)->func_ov002_020edf6c(d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
             p->mUnk_870 = 0x10c;
             p->func_02010968(0);
             p->func_v48(26, 0, 0, 0, 0, 7);
             *(s32 *) ((u8 *) p + 0x928) = data_020b874c.mUnk_f58[i].mUnk_04;
         }
     }
-    func_ov002_0210dc4c(this, g);
+    func_ov002_0210dc4c(g);
 
     CCommuPokemonManage *v6 = &data_ov002_0212c590;
     u32 j;

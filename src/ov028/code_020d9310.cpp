@@ -169,14 +169,14 @@ void CDemoMenuState::func_v3() {
 
 void CDemoMenuState::func_v4() {
     if (mUnk_2dc != 0) {
-        func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
+        data_020b4da4.func_0201d6b4();
     }
     mUnk_0c.func_ov028_020dbb7c();
 }
 
 void CDemoMenuState::func_ov028_020d97d0(struct Unkov028_020d8fd8Z *a1) {
     func_0200e978(&a1->mUnk_17c);
-    func_ov028_020d59fc((CDemoTextureDataManage *) &a1->mUnk_1b4);
+    ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
     func_ov028_020dba64((struct Unkov028_020db9d8_3 *) &mUnk_0c);
@@ -474,7 +474,7 @@ void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             }
             break;
     }
-    func_0201d5b4((u8 *) &data_020b4da4);
+    data_020b4da4.func_0201d5b4();
 }
 
 void CDemoContinueState::func_v4() {
@@ -484,7 +484,7 @@ void CDemoContinueState::func_v4() {
     if (mUnk_10 == 0) {
         return;
     }
-    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
+    data_020b4da4.func_0201d6b4();
     *(volatile s32 *) 0x4000018 = 0x100;
     *(volatile s32 *) 0x400001c = 0;
     if (data_ov028_020dd700.mUnk_00->mUnk_65c != 0) {
@@ -498,7 +498,7 @@ void CDemoContinueState::func_v4() {
 
 void CDemoContinueState::func_ov028_020d9e38(struct Unkov028_020d8fd8Z *a1) {
     func_0200e978(&a1->mUnk_17c);
-    func_ov028_020d59fc((CDemoTextureDataManage *) &a1->mUnk_1b4);
+    ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
     func_0201da34((s32) &data_020b4da4);

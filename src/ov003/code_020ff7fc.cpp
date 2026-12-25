@@ -1465,7 +1465,7 @@ struct Unkov003_02113da0_3 {
 extern u8 data_ov003_0211c8b0[];
 void CSkyScene::func_v10() {
     struct Unkov003_020fff8c *a0 = (struct Unkov003_020fff8c *) this;
-    func_02002960((struct Unk020aa2d4_16 *) data_020aa2d4, 0, (u8 *) &data_ov003_0211c910, 0x98, data_ov003_0211c8b0);
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, (u8 *) &data_ov003_0211c910, 0x98, data_ov003_0211c8b0);
     a0->mUnk_14 = &data_ov003_02123158;
     a0->mUnk_10 = a0->mUnk_14->func_v6(1);
     a0->mUnk_14->mUnk_e40 = 1;
@@ -1489,8 +1489,8 @@ void CSkyScene::func_ov003_02100078() {
 }
 
 void CSkyScene::func_v12() {
-    func_020028bc((struct Unk020028bcY *) data_020aa2d4);
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov003_0211c910, 0xcf, data_ov003_0211c8c0);
+    data_020aa2d4->func_020028bc();
+    data_020aa2d4->func_02002960(0, (void *) data_ov003_0211c910, 0xcf, (void *) data_ov003_0211c8c0);
     ((CSkyContext *) mUnk_14)->func_v5();
     mUnk_14 = 0;
     func_0206515c();
@@ -1499,7 +1499,7 @@ void CSkyScene::func_v12() {
 }
 
 s32 CSkyScene::func_v2() {
-    func_0201d5b4((u8 *) &data_020b4da4);
+    data_020b4da4.func_0201d5b4();
     func_ov003_02100174((struct Unkov003_02100174W *) mUnk_14, 0);
 }
 
@@ -1650,7 +1650,7 @@ void CSkyScene::func_v4() {
 }
 
 void CSkyScene::func_v7(s32 a1) {
-    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
+    data_020b4da4.func_0201d6b4();
     if (mUnk_14 != 0) {
         ((CSkyContext *) mUnk_14)->func_v4();
     }

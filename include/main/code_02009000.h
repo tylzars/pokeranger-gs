@@ -5,6 +5,7 @@
 
 struct Unk02009354B;
 
+struct Unk020bd31c;
 struct Unk02009064 {
     Unk02009064();
     ~Unk02009064();
@@ -24,6 +25,8 @@ public:
     void func_0200910c(u32 a1);
     const char *func_0200918c(u32 a1, s32 a2);
     void func_020091b0(u32 a1);
+    struct Unk020bd31c *func_0200916c(struct Unk020bd31c *a1);
+    void func_020091ec(struct Unk02009064 *a1);
 };
 
 extern UnkStruct_020aa770 data_020aa770;

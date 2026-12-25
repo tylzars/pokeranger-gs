@@ -193,15 +193,15 @@ void CSignScene::func_ov007_020d1554() {
     }
     if (mUnk_58f8 == -1) {
         d->func_0202208c(0xeb);
-        func_0204efcc(&data_020bd2ac, mUnk_58f8);
-        func_0204efec(&data_020bd2ac, mUnk_58fc);
+        data_020bd2ac.func_0204efcc(mUnk_58f8);
+        data_020bd2ac.func_0204efec(mUnk_58fc);
         return;
     }
     d->func_0202208c(0xea);
     mUnk_5900 = 2;
     mUnk_5904 = 0;
-    func_0204efcc(&data_020bd2ac, mUnk_58f8);
-    func_0204efec(&data_020bd2ac, mUnk_58fc);
+    data_020bd2ac.func_0204efcc(mUnk_58f8);
+    data_020bd2ac.func_0204efec(mUnk_58fc);
     data_020b6d20.func_0203f0f0(mUnk_58f8, 0);
 }
 
@@ -235,7 +235,7 @@ void CSignScene::func_v5() {}
 
 void CSignScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) &mUnk_3558);
-    func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
+    ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
 }
 
 struct Unkov007_020d1898Z {

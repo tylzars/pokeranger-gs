@@ -69,7 +69,7 @@ void CQuestScene::func_v10() {
     mUnk_18.func_02016750(0, 11, v1->func_0200918c(0x1000101, 3), 36, 3, 5, 1, 0);
     OS_SPrintf(v5, data_ov015_020d1d4c, mUnk_2498);
     mUnk_18.func_02016750(0, 12, v5, 12, 3, 5, 1, 0);
-    func_ov015_020d145c(this, mUnk_14);
+    func_ov015_020d145c(mUnk_14);
     if (data_020bd32c.func_0205c3a4(1) == 1) {
         mUnk_18.func_02016900(1, 2);
     }

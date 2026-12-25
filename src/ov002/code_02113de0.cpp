@@ -225,7 +225,7 @@ s32 func_ov002_02114418(struct Unkov002_02114418 *a0) {
 
 s32 CCommuWaitingRoom::func_v2() {
     func_02022694();
-    func_0201d5b4((u8 *) &data_020b4da4);
+    data_020b4da4.func_0201d5b4();
     func_ov002_020d337c(mUnk_14, mUnk_20);
 }
 
@@ -379,12 +379,12 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     }
     mUnk_5698 = 0;
     struct Unk020d4140B b18 = {4, 4, 0, 0, 0, 0, 8, 2, 2, 8, 4, 0};
-    func_ov002_020dad98((struct Unkov002_020dad98 *) &data_ov002_021260f0, 1);
+    data_ov002_021260f0.func_ov002_020dad98(1);
     mUnk_2184 = new CCommuFieldPlayerGauge();
     mUnk_2184->func_02058300(2, &data_ov002_021260f0, 0);
     mUnk_2184->func_020586c8();
     mUnk_2184->func_0205a3a4(1);
-    func_0205a68c(mUnk_2184, 0);
+    ((CPlayerGauge *) mUnk_2184)->func_0205a68c(0);
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d4ae8(&b18);

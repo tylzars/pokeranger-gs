@@ -38,6 +38,10 @@ struct Unkov002_0210e664Z;
 struct Unkov002_02114490Z;
 struct Unkov002_020f51d0D;
 
+struct Unk020b99f8;
+class CCommuPokemon;
+struct Unk020bd31c;
+struct Unkov002_0210ea5cZ;
 class CCommuFieldState : public CFieldNormalStateBase {
 public:
     CCommuFieldState();
@@ -120,6 +124,7 @@ public:
     virtual void func_v40(s32 a1, s32 a2);
     virtual s32 func_v41(s32 a1);
     virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);
+    s32 func_ov002_0210ea5c(s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3);
 
     /* 237c */ struct CFieldActorManage *mUnk_237c;
     /* 2380 */ u8 mUnk_2380;
@@ -154,6 +159,8 @@ public:
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
+    void func_ov002_0210c5e8(struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3);
+    void func_ov002_0210cd4c(s32 a1, struct Unk020bd31c *a2);
 };
 
 struct Unkov002_020ff504Z {

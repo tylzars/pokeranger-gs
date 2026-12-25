@@ -224,8 +224,8 @@ void func_02002800(s32 a0, s32 a1) {
     } while (v2 != (u16) v1);
 }
 
-void func_020028bc(struct Unk020028bcY *p0) {
-    CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) p0;
+void CBinaryFileLoadManage::func_020028bc() {
+    CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) this;
     u16 *v3;
     struct E02002190 *v2;
     s32 v1;
@@ -243,15 +243,15 @@ void func_020028bc(struct Unk020028bcY *p0) {
     v2 = a0->mUnk_66c;
     v3 = &a0->mUnk_668;
     do {
-        func_02002d14(p0, (struct Unk02002d14Y *) &v2[v1]);
+        func_02002d14(((struct Unk020028bcY *) this), (struct Unk02002d14Y *) &v2[v1]);
         *v3 = *v3 + 1;
         *v3 = *v3 & 0xff;
         v1 = a0->mUnk_668;
     } while (v1 != a0->mUnk_66a);
 }
 
-s32 func_02002960(void *p, s32 a1, void *a2, s32 a3, void *a4) {
-    CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) p;
+s32 CBinaryFileLoadManage::func_02002960(s32 a1, void *a2, s32 a3, void *a4) {
+    CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) this;
     s32 v1;
 
     if (a1 == 0) {
@@ -293,14 +293,14 @@ s32 func_020029bc(s32 a0, s32 a1, s32 a2, s32 a3) {
     sp8.mUnk_04 = a2;
     v1->mUnk_0c = 0;
     sp8.mUnk_08 = a3;
-    OS_CreateThread((OSThread *) obj->mUnk_872c, (void (*)(void *)) func_02001f6c, (void *) v1, (void *) (obj->mUnk_872c + 0x10c0),
-                    0x1000, 0xf);
+    OS_CreateThread((OSThread *) obj->mUnk_872c, (void (*)(void *)) func_02001f6c, (void *) v1,
+                    (void *) (obj->mUnk_872c + 0x10c0), 0x1000, 0xf);
     OS_WakeupThreadDirect((OSThread *) obj->mUnk_872c);
     return sp8.mUnk_0c;
 }
 
-s32 func_02002a34(struct Unk02002a34 *p0, struct Unk02002a34B *p1) {
-    CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) p0;
+s32 CBinaryFileLoadManage::func_02002a34(struct Unk02002a34B *p1) {
+    CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) this;
     E02002190 *a1 = (E02002190 *) p1;
     s32 v2;
     struct Unk02002330 *v3;
@@ -343,18 +343,18 @@ s32 func_02002a34(struct Unk02002a34 *p0, struct Unk02002a34B *p1) {
             v6 = ((struct Unk02002ea8Z *) a0->mUnk_434)->mUnk_0c;
             switch (v6) {
                 case 0x10:
-                    OS_CreateThread((OSThread *) a0->mUnk_872c, (void (*)(void *)) func_02002f80, a0->mUnk_434, a0->mUnk_872c + 0x10c0,
-                                    0x1000, 0xf);
+                    OS_CreateThread((OSThread *) a0->mUnk_872c, (void (*)(void *)) func_02002f80, a0->mUnk_434,
+                                    a0->mUnk_872c + 0x10c0, 0x1000, 0xf);
                     OS_WakeupThreadDirect((OSThread *) a0->mUnk_872c);
                     break;
                 case 0x20:
-                    OS_CreateThread((OSThread *) a0->mUnk_872c, (void (*)(void *)) func_02002fe0, a0->mUnk_434, a0->mUnk_872c + 0x10c0,
-                                    0x1000, 0xf);
+                    OS_CreateThread((OSThread *) a0->mUnk_872c, (void (*)(void *)) func_02002fe0, a0->mUnk_434,
+                                    a0->mUnk_872c + 0x10c0, 0x1000, 0xf);
                     OS_WakeupThreadDirect((OSThread *) a0->mUnk_872c);
                     break;
                 case 0x30:
-                    OS_CreateThread((OSThread *) a0->mUnk_872c, (void (*)(void *)) func_02003034, a0->mUnk_434, a0->mUnk_872c + 0x10c0,
-                                    0x1000, 0xf);
+                    OS_CreateThread((OSThread *) a0->mUnk_872c, (void (*)(void *)) func_02003034, a0->mUnk_434,
+                                    a0->mUnk_872c + 0x10c0, 0x1000, 0xf);
                     OS_WakeupThreadDirect((OSThread *) a0->mUnk_872c);
                     break;
                 default:
@@ -431,19 +431,19 @@ s32 CBinaryFileLoadManage::func_v2() {
     if (mUnk_0c != 0) {
         return 1;
     }
-    if (func_02002a34((struct Unk02002a34 *) this, (struct Unk02002a34B *) &mUnk_66c[mUnk_668]) != 0) {
+    if (func_02002a34((struct Unk02002a34B *) &mUnk_66c[mUnk_668]) != 0) {
         mUnk_668 = mUnk_668 + 1;
         mUnk_668 = mUnk_668 & 0xff;
     }
     return mUnk_668 == mUnk_66a;
 }
 
-s32 func_02002e10(struct Unk02002e10 *p0) {
-    CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) p0;
+s32 CBinaryFileLoadManage::func_02002e10() {
+    CBinaryFileLoadManage *a0 = (CBinaryFileLoadManage *) this;
 
     if (a0->mUnk_668 != a0->mUnk_66a && OS_IsThreadTerminated((OSThread *) a0->mUnk_666c) != 0) {
-        OS_CreateThread((OSThread *) a0->mUnk_666c, (void (*)(void *)) func_02001efc, (void *) a0,
-                        a0->mUnk_872c, 0x2000, 0x18);
+        OS_CreateThread((OSThread *) a0->mUnk_666c, (void (*)(void *)) func_02001efc, (void *) a0, a0->mUnk_872c,
+                        0x2000, 0x18);
         func_020778d4((struct Unk020778d4 *) a0->mUnk_666c, 0x100);
         OS_WakeupThreadDirect((OSThread *) a0->mUnk_666c);
     }

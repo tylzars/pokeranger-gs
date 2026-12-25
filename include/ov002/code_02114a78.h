@@ -28,6 +28,7 @@ public:
     virtual void func_v17();
     virtual void func_v40(s32 a1, s32 a2);
     virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);
+    struct Unk02010668 *func_ov002_02115308(s32 a1, s32 a2, s32 a3);
 
     /* 56b8 */ CActorDataManage mUnk_56b8[4];
     /* 5798 */ struct Unk0200e61cZ *mUnk_5798[4];
@@ -41,5 +42,3 @@ public:
     /* 57c8 */ s32 mUnk_57c8;
     /* 57cc */ u8 mUnk_57cc[4][6];
 };
-
-struct Unk02010668 *func_ov002_02115308(CCommuWaitingRoomContext *a0, s32 a1, s32 a2, s32 a3);

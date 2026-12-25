@@ -106,14 +106,14 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
     mUnk_50 = ((Unk020bd32c *) v1)->func_0205e3b0();
     v2 = 0;
     v3 = 0;
-    if (func_0205cbb4(v1, v2) > 0) {
+    if (((Unk020bd32c *) v1)->func_0205cbb4(v2) > 0) {
         do {
             if (func_0205ccf0(v1, v3, 0) == 0x58010fff) {
                 v2 = 1;
                 break;
             }
             v3++;
-        } while (v3 < func_0205cbb4(v1, 0));
+        } while (v3 < ((Unk020bd32c *) v1)->func_0205cbb4(0));
     }
     a1->mUnk_1f64 = 0x4bac7;
     mUnk_04 = 2;

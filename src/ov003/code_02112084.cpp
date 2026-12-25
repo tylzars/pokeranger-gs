@@ -52,7 +52,7 @@ void func_ov003_021120fc(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     sp0.mUnk_2c = 0;
     sp0.mUnk_30 = a3;
     sp0.mUnk_04 = a2;
-    func_020237f0(&data_020b6468, &sp0);
+    data_020b6468.func_020237f0((UnkStruct_02023088 *) (&sp0));
 }
 
 void func_ov003_02112160(CSkyShotObjectManage *a0, s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5,
@@ -92,7 +92,7 @@ void func_ov003_02112160(CSkyShotObjectManage *a0, s32 a1, struct Unk020031ac a2
     sp0.mUnk_30 = a6;
     sp0.mUnk_04 = a4;
     sp0.mUnk_0e = a7;
-    s32 v11 = func_020237f0(&data_020b6468, &sp0);
+    s32 v11 = data_020b6468.func_020237f0((UnkStruct_02023088 *) (&sp0));
     v1->mUnk_2a0 = sp0.mUnk_02;
     v1->mUnk_29c = v11;
 }
@@ -664,10 +664,10 @@ void func_ov003_021125a0(CSkyShotObject *a0) {
     a0->mUnk_1e8 = 0;
     a0->mUnk_1e8 |= 0x100;
     a0->mUnk_290 = 0;
-    func_ov003_0210b448(&a0->mUnk_2a4, (struct Unkov003_02111e08B *) a0,
-                        (struct Unkov003_02122df4 *) &data_ov003_02122cd8[1]);
+    ((CSkyShadow *) &a0->mUnk_2a4)
+        ->func_ov003_0210b448((struct Unkov003_02111e08B *) a0, (struct Unkov003_02122df4 *) &data_ov003_02122cd8[1]);
     a0->mUnk_2a4.mUnk_1e8 = a0->mUnk_2a4.mUnk_1e8 | 0x80000000;
-    func_ov003_0210b4e0(&a0->mUnk_2a4, 0x20);
+    ((CSkyShadow *) &a0->mUnk_2a4)->func_ov003_0210b4e0(0x20);
 }
 
 void func_ov003_02112524(CSkyShotObject *a0) {

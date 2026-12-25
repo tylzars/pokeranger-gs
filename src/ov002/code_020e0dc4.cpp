@@ -164,7 +164,7 @@ void CFieldGetoffPokemonState::func_v1(CFieldContext *a, s32 b) {
             mUnk_04 = 13;
             break;
         case 13:
-            if (func_ov002_020da304(a) != 0) {
+            if (((CFieldContext *) a)->func_ov002_020da304() != 0) {
                 return;
             }
             a->mUnk_1f64 = a->func_v16() | 0x30 | 0xc0000;

@@ -68,6 +68,7 @@ public:
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
+    void func_ov002_02111950();
 
     /* 10 */ s32 mUnk_10;
 };

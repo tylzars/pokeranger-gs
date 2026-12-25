@@ -819,10 +819,8 @@ struct Unkov003_0211e4dc {
 extern const struct Unk02096bac data_02096bac[];
 
 void *func_0200910c(void *a0, s32 a1);
-struct Unk020bd31c *func_0200916c(struct Unk02009064 *a0, struct Unk020bd31c *a1);
 void *func_0200918c(void *a0, struct Unk02026704Y *a1, s32 a2);
 void func_020091b0(void *a0, s32 a1);
-void func_020091ec(struct Unk02009064 *a0, struct Unk02009064 *a1);
 s32 func_02009200(struct Unk02009064 *a0, s32 a1);
 void func_0200925c(struct Unk020bd31c *a0, s32 a1, struct Unk0200bb78 **a2);
 void func_02009338(struct Unk02009064 *a0);

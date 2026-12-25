@@ -15,6 +15,7 @@
 #include "main/code_0205167c.h"
 #include "main/code_02022000.h"
 #include "main/code_020667e0.h"
+#include "main/code_02052d68.h"
 
 struct Unk02053facZ_2 {
     /* 00 */ s32 pad_00[3];
@@ -152,7 +153,7 @@ s32 func_02053fac(struct Unk02053facW_2 *a0) {
                     a0->mUnk_2d0 = a0->mUnk_08 + 0x401;
                 }
             }
-            func_020546c4((CPokemonSkill *) a0);
+            ((CPokemonSkill *) a0)->func_020546c4();
             a0->mUnk_0e = 2;
             return 1;
         case 2:
@@ -927,7 +928,8 @@ struct Unk020542f0E {
 };
 
 // non-matching: regs, order
-void func_020542f0(struct Unk020542f0 *a0, CSkyCapturePokemon *a1) {
+void CPokemonSkill::func_020542f0(CSkyCapturePokemon *a1) {
+    struct Unk020542f0 *a0 = (struct Unk020542f0 *) this;
     s32 v1 __attribute__((aligned(4)));
     struct Unk020542f0D *v2;
     struct Unk020542f0D *v3;
@@ -970,14 +972,14 @@ void func_020542f0(struct Unk020542f0 *a0, CSkyCapturePokemon *a1) {
 }
 
 void CPokemonSkill::func_v2(CSkyCapturePokemon *a1, s32 a2) {
-    func_020542f0((struct Unk020542f0 *) this, (CSkyCapturePokemon *) a1);
+    func_020542f0((CSkyCapturePokemon *) a1);
     mUnk_04 = a2;
     mUnk_1c = 0x78;
     mUnk_16 = 0;
     if (func_02053fac() == 0) {
         return;
     }
-    func_020546c4(this);
+    func_020546c4();
 }
 
 void CPokemonSkill::func_v3(CSkyCapturePokemon *a1, s32 a2) {
@@ -986,7 +988,7 @@ void CPokemonSkill::func_v3(CSkyCapturePokemon *a1, s32 a2) {
 }
 
 void CPokemonSkill::func_v4(CSkyCapturePokemon *a1, struct Unk0205444c *a2) {
-    func_020542f0((struct Unk020542f0 *) this, (CSkyCapturePokemon *) a1);
+    func_020542f0((CSkyCapturePokemon *) a1);
     mUnk_16 = 2;
     mUnk_74 = a2->mUnk_00;
     mUnk_78 = a2->mUnk_04;
@@ -994,11 +996,11 @@ void CPokemonSkill::func_v4(CSkyCapturePokemon *a1, struct Unk0205444c *a2) {
     if (func_02053fac() == 0) {
         return;
     }
-    func_020546c4(this);
+    func_020546c4();
 }
 
 void CPokemonSkill::func_v5(CSkyCapturePokemon *a1, struct Unk02054498 *a2) {
-    func_020542f0((struct Unk020542f0 *) this, (CSkyCapturePokemon *) a1);
+    func_020542f0((CSkyCapturePokemon *) a1);
     mUnk_16 = 1;
     mUnk_74 = a2->mUnk_00;
     mUnk_78 = a2->mUnk_04;
@@ -1006,22 +1008,22 @@ void CPokemonSkill::func_v5(CSkyCapturePokemon *a1, struct Unk02054498 *a2) {
     if (func_02053fac() == 0) {
         return;
     }
-    func_020546c4(this);
+    func_020546c4();
 }
 
 void CPokemonSkill::func_v6(CSkyCapturePokemon *a1, s32 a2) {
-    func_020542f0((struct Unk020542f0 *) this, (CSkyCapturePokemon *) a1);
+    func_020542f0((CSkyCapturePokemon *) a1);
     mUnk_04 = a2;
     mUnk_1c = 0x78;
     mUnk_16 = 3;
     if (func_02053fac() == 0) {
         return;
     }
-    func_020546c4(this);
+    func_020546c4();
 }
 
 void CPokemonSkill::func_v7(CSkyCapturePokemon *a1, struct Unk02054520 *a2) {
-    func_020542f0((struct Unk020542f0 *) this, (CSkyCapturePokemon *) a1);
+    func_020542f0((CSkyCapturePokemon *) a1);
     mUnk_1c = 0x78;
     mUnk_16 = 4;
     mUnk_74 = a2->mUnk_00;
@@ -1030,18 +1032,18 @@ void CPokemonSkill::func_v7(CSkyCapturePokemon *a1, struct Unk02054520 *a2) {
     if (func_02053fac() == 0) {
         return;
     }
-    func_020546c4(this);
+    func_020546c4();
 }
 
 void CPokemonSkill::func_v8(CSkyCapturePokemon *a1, s32 a2) {
-    func_020542f0((struct Unk020542f0 *) this, (CSkyCapturePokemon *) a1);
+    func_020542f0((CSkyCapturePokemon *) a1);
     mUnk_04 = a2;
     mUnk_1c = 0;
     mUnk_16 = 5;
     if (func_02053fac() == 0) {
         return;
     }
-    func_020546c4(this);
+    func_020546c4();
 }
 
 void CPokemonSkill::func_v9() {
@@ -1092,13 +1094,13 @@ void func_02054640(struct Unk02054640V *a0) {
 extern u8 data_020a8688[];
 
 #pragma opt_propagation off
-void func_020546c4(CPokemonSkill *a0) {
+void CPokemonSkill::func_020546c4() {
     u8 *d = data_020a8688;
 
-    ((UnkStruct_02065970 *) a0->mUnk_94)->func_02065970();
-    *--a0->mUnk_98 = a0;
-    func_020667e0(a0->mUnk_94, a0->mUnk_90, d);
-    a0->mUnk_85 = 1;
+    ((UnkStruct_02065970 *) mUnk_94)->func_02065970();
+    *--mUnk_98 = this;
+    func_020667e0(mUnk_94, mUnk_90, d);
+    mUnk_85 = 1;
 }
 #pragma opt_propagation reset
 

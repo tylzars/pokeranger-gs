@@ -117,7 +117,8 @@ struct Unkov018_020d0e5cY {
     /* 23dc */ s32 mUnk_23dc[1];
 };
 
-void func_ov018_020d0e5c(struct Unkov018_020d0e5cY *a0) {
+void CStylerCustomScene::func_ov018_020d0e5c() {
+    struct Unkov018_020d0e5cY *a0 = (struct Unkov018_020d0e5cY *) this;
     s32 v1;
     s32 v2;
     struct Unkov018_020d0e5cZ *v5;

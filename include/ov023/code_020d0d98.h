@@ -90,6 +90,11 @@ public:
     ~CWaterContext();
     virtual void func_v0();
     virtual void *func_v1(s32 a1);
+    void func_ov023_020d0690();
+    void func_ov023_020d08c0();
+    void func_ov023_020d09d8();
+    void func_ov023_020d0b34(s32 a1, s32 a2);
+    void func_ov023_020d0ca8();
 
     /* 0004 */ struct Unk0200d080 mUnk_04;
     /* 0018 */ CWaterPlayer mUnk_18;

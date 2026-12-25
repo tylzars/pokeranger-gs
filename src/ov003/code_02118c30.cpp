@@ -99,7 +99,7 @@ void CStaffrollContext::func_v5() {
     func_0200e588((struct Unk0200e724Z *) a0->mUnk_e08);
     func_ov003_0210bc7c(a0->mUnk_d24);
     func_ov003_02105708((s32) a0->mUnk_1fd0);
-    func_02023108((struct Unk020b6468_11 *) &data_020b6468);
+    ((UnkStruct_020287f4 *) &data_020b6468)->func_02023108();
     func_ov003_021193dc((s32) a0->mUnk_23d0);
     for (v4 = 0; v4 < a0->mUnk_2274; v4++) {
         func_020091b0(&data_020aa770, a0->mUnk_2254[v4]);
@@ -276,7 +276,7 @@ void CStaffrollContext::func_v8(s32 a1) {
     func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
     struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
     v5->mUnk_00 |= 0xa;
-    func_ov003_0210f6e0((CSkyEnemyObjectManage *) mUnk_e58, v5);
+    ((CSkyEnemyObjectManage *) mUnk_e58)->func_ov003_0210f6e0(v5);
     func_ov003_02111d68((struct Unkov003_02111d68Z *) mUnk_e5c);
     mUnk_2330 = 0;
     func_ov003_021056ac(&mUnk_1fd0, 0x536);
@@ -309,10 +309,10 @@ void CStaffrollContext::func_v8(s32 a1) {
         v4 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((v4 | 1) << 8);
     }
-    func_02023648(&data_020b6468, 7);
-    func_02023648(&data_020b6468, 0xb);
+    data_020b6468.func_02023648(7);
+    data_020b6468.func_02023648(0xb);
     ((struct Unk02010668 * (*) (...)) func_0200e724)((struct Unk0200e724Z *) v3, 0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 1, data_ov003_0211ddc4, 0x106, data_ov003_0211dd6c);
+    data_020aa2d4->func_02002960(1, (void *) data_ov003_0211ddc4, 0x106, (void *) data_ov003_0211dd6c);
     for (v1 = 0; v1 <= 0xa; v1++) {
         ((void *(*) (...)) func_0200e9cc)(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }

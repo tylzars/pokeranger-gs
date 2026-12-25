@@ -21,12 +21,16 @@ struct Unkov003_0210bcb4;
 struct Unkov003_0210bdd8;
 struct Unkov003_0210be38Z;
 
+struct Unkov003_0210d198Y;
+struct Unkov003_0210d288B;
 class CSkyDirectionActor : public CActor {
 public:
     CSkyDirectionActor();
     virtual ~CSkyDirectionActor();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    void func_ov003_0210b9c4();
+    void func_ov003_0210ba50();
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
@@ -78,6 +82,14 @@ public:
     virtual ~CSkyPlayer();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    void func_ov003_0210cff4(Unk020031ac a1, Unk020031ac a2, s32 a3);
+    s32 func_ov003_0210d054();
+    void func_ov003_0210d198(struct Unkov003_0210d198Y *a1, s32 a2);
+    void func_ov003_0210d1f0();
+    void func_ov003_0210d288(struct Unkov003_0210d288B *a1, s32 a2, s32 a3);
+    void func_ov003_0210d338();
+    void func_ov003_0210d62c(s32 a1, s32 a2, s32 a3);
+    void func_ov003_0210d69c();
 
     /* 258 */ s32 mUnk_258;
     /* 25c */ s32 mUnk_25c;
@@ -175,9 +187,7 @@ struct Unkov003_0210bdd8 {
 };
 
 void func_ov003_0210b998(struct Unkov003_0210b998 *a0, s32 a1, s32 a2);
-void func_ov003_0210b9c4(CSkyDirectionActor *a0);
 void func_ov003_0210ba24(struct Unkov003_0210b998 *a0, s32 a1, s32 a2);
-void func_ov003_0210ba50(CSkyDirectionActor *a0);
 void func_ov003_0210bb3c(struct Unkov003_0210bb3c_2 *a0);
 void func_ov003_0210bc7c(u8 *a0);
 void func_ov003_0210bc88(s32 a0);

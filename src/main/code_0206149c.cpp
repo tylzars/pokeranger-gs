@@ -52,10 +52,10 @@ void UnkStruct_0206149c::func_0206149c(s32 a1) {
     s32 v3;
     s32 v4;
 
-    mUnk_04 = func_0205c3a4(&data_020bd32c, 1);
-    mUnk_08 = func_0205c3a4(&data_020bd32c, 2);
-    mUnk_0c = func_0205c3a4(&data_020bd32c, 3);
-    mUnk_10 = func_0205c3a4(&data_020bd32c, 4);
+    mUnk_04 = data_020bd32c.func_0205c3a4(1);
+    mUnk_08 = data_020bd32c.func_0205c3a4(2);
+    mUnk_0c = data_020bd32c.func_0205c3a4(3);
+    mUnk_10 = data_020bd32c.func_0205c3a4(4);
     for (v1 = 0; v1 < 35; v1++) {
         mUnk_14[v1] = ((struct Unk020bd320A *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])->mUnk_1830[v1];
     }
@@ -133,7 +133,7 @@ s32 CSkyToFieldScene::func_v2() {
     if (e->mUnk_0c != 0) {
         data_020bd32c.func_0205c4d4((char *) e->mUnk_0c, 1);
     } else {
-        func_0205c5c8(&data_020bd32c);
+        data_020bd32c.func_0205c5c8();
     }
     return 1;
 }
@@ -227,7 +227,7 @@ s32 CCaptureToFieldScene::func_v2() {
         }
         func_0205d3ac(d, s->m2d);
         Set3e(s->m2f);
-        return func_0205cbb4(d, func_02061940_inline(v1)) >= 8 ? 0x13 : 1;
+        return ((Unk020bd32c *) d)->func_0205cbb4(func_02061940_inline(v1)) >= 8 ? 0x13 : 1;
     }
     return 1;
 }
@@ -303,8 +303,8 @@ void CMultiPlayMenuScene::func_v9() {
 }
 
 void CMultiPlayMenuScene::func_v10() {
-    func_02002960((struct Unk02002960Z *) (*(s32 *) ((u8 *) &data_020aa2d4)), 0, (u8 *) data_020a92f0, 0x2f,
-                  (u8 *) data_020a9250);
+    ((CBinaryFileLoadManage *) ((*(s32 *) ((u8 *) &data_020aa2d4))))
+        ->func_02002960(0, (void *) ((u8 *) data_020a92f0), 0x2f, (void *) ((u8 *) data_020a9250));
     func_0201620c((struct Unk020161dc_5 *) ((s32) this + 0x10), 1, 0);
     mUnk_239c->func_0202210c();
     func_v22();

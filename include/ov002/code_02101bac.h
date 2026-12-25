@@ -8,6 +8,8 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
+struct Unkov002_02104704;
+struct Unk020031ac;
 class UnkStruct_02040834 {
 public:
     s32 func_02040834(s32 a);
@@ -74,6 +76,7 @@ public:
     void func_ov002_02103b98(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
     void func_ov002_02104334(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
     void func_ov002_0210496c(CFieldContext *a);
+    void func_ov002_02104704(struct Unkov002_02104704 *a1, struct Unk020031ac *a2, s32 a3);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ UnkStruct_0210026c *mUnk_08;

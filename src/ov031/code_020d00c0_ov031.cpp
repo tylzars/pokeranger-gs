@@ -785,7 +785,7 @@ void CSaveBetweenChaptersScene::func_v10() {
     v5 = (s32) data_020bd32c.mUnk_00;
     v6 = data_020bd32c.mUnk_04;
     *(s32 *) ((u8 *) v5 + (v6 << 2)) |= 0x800;
-    if (func_0205c418(&data_020bd32c, v4) == 0) {
+    if (data_020bd32c.func_0205c418(v4) == 0) {
         v4 |= 0x80;
     }
     func_020228ec((struct Unk020228ec *) (struct Unk020b6208_5 *) func_020227d8(), v4);
@@ -794,7 +794,7 @@ void CSaveBetweenChaptersScene::func_v10() {
     func_020224f0(((struct Unk020b61b0_22 *) &data_020b61b0), 0, 0, 1);
     func_020224f0(((struct Unk020b61b0_22 *) &data_020b61b0), 1, 0, 1);
     mUnk_10 = 0;
-    if (v1 == 0x2a && func_0205c418(&data_020bd32c, 0) == 0) {
+    if (v1 == 0x2a && ((Unk020bd32c *) &data_020bd32c)->func_0205c418(0) == 0) {
         mUnk_14 = 0x25;
     } else {
         mUnk_14 = 1;
@@ -871,7 +871,7 @@ void CSaveBetweenChaptersScene::func_v3() {
 }
 
 void CSaveBetweenChaptersScene::func_v7(s32 a1) {
-    func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
+    ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
 }
 
 struct Unk02009064_31 {

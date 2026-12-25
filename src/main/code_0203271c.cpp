@@ -517,7 +517,8 @@ struct Unk020330b8Y {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-void func_020330b8(struct Unk020292c4 *a0, s32 a1, s32 a2) {
+void CEnvEffMassPrimBase::func_020330b8(s32 a1, s32 a2) {
+    struct Unk020292c4 *a0 = (struct Unk020292c4 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -563,7 +564,8 @@ struct Unk020331c4 {
     /* 3bc */ struct Unk02030ad0B_15 mUnk_3bc;
 };
 
-s32 func_020331c4(struct Unk020331c4 *a0) {
+s32 CEnvEffMassPrimBase::func_020331c4() {
+    struct Unk020331c4 *a0 = (struct Unk020331c4 *) this;
     u32 v1;
 
     func_02030e3c((struct Unk02030ad0B *) &a0->mUnk_3bc, 0);

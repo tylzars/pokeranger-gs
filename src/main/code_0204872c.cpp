@@ -58,14 +58,14 @@ void func_0204872c(struct Unk0204856c *a0) {
                 return;
             }
             func_02042100(a0->mUnk_04);
-            func_020487c8(a0, 0xa);
+            ((CCommuWireless *) a0)->func_020487c8(0xa);
             break;
     }
 }
 
-void func_020487c8(struct Unk0204856c *a0, s32 a1) {
-    if (a0->mUnk_244 != a1) {
-        a0->mUnk_244 = a1;
+void CCommuWireless::func_020487c8(s32 a1) {
+    if (mUnk_244 != a1) {
+        mUnk_244 = a1;
     }
 }
 
@@ -172,12 +172,12 @@ void func_020487d8(struct Unk0204856c_2 *a0) {
                 default:
                     return;
                 case 9:
-                    func_020487c8((struct Unk0204856c *) a0, 1);
+                    ((CCommuWireless *) a0)->func_020487c8(1);
                     break;
                 case 7:
                     v4 = func_0204ac28();
                     if (v4 == 0) {
-                        func_020487c8((struct Unk0204856c *) a0, 1);
+                        ((CCommuWireless *) a0)->func_020487c8(1);
                         break;
                     }
                     data_020b9ac0.mUnk_02 = WM_GetNextTgid();
@@ -188,7 +188,7 @@ void func_020487d8(struct Unk0204856c_2 *a0) {
                     data_020b974c.mUnk_d0 = ((struct Unk020b874c_6 *) &data_020b874c)[0].mUnk_20;
                     func_0204a9a8(((u8 *) &data_020b97fc), 0x24);
                     func_0204af64(4, data_020b9ac0.mUnk_02, v4);
-                    func_020487c8((struct Unk0204856c *) a0, 3);
+                    ((CCommuWireless *) a0)->func_020487c8(3);
                     break;
             }
             break;
@@ -239,7 +239,7 @@ void func_02048988(struct Unk0204856c *a0) {
         return;
     }
     if (!(func_0204b0a4(5, &data_020b7ccc[a0->mUnk_24c]) == 0)) {
-        func_020487c8(a0, 5);
+        ((CCommuWireless *) a0)->func_020487c8(5);
     } else {
         data_020b974c.mUnk_194 = 4;
     }
@@ -286,7 +286,7 @@ void CCommuWireless::func_v6() {
     data_020b974c.mUnk_194 = 0;
     data_020b974c.mUnk_26b = 0;
     data_020b9ac0.mUnk_0c = 0;
-    func_020487c8((struct Unk0204856c *) this, 6);
+    func_020487c8(6);
     mUnk_248 = 0;
 }
 
@@ -295,7 +295,7 @@ s32 CCommuWireless::func_v7(s32 a1) {
     data_020b974c.mUnk_194 = 0;
     data_020b974c.mUnk_26b = 0;
     mUnk_24c = a1;
-    func_020487c8((struct Unk0204856c *) this, 8);
+    func_020487c8(8);
     mUnk_248 = 0;
     return 1;
 }
@@ -327,7 +327,7 @@ s32 CCommuWireless::func_v8(u8 *a1) {
         return 0;
     }
     mUnk_24c = v1;
-    func_020487c8((struct Unk0204856c *) this, 8);
+    func_020487c8(8);
     return 1;
 }
 
@@ -385,7 +385,7 @@ void CCommuWireless::func_v9() {
         v1++;
         v2++;
     } while (v1 < 0xe);
-    func_020487c8((struct Unk0204856c *) this, 7);
+    func_020487c8(7);
 }
 
 void CCommuWireless::func_v30(s32 a1, s32 a2) {

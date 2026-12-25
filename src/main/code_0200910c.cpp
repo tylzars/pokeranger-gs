@@ -27,11 +27,11 @@ void *func_0200910c(void *a0, s32 a1) {
     return v3;
 }
 
-struct Unk020bd31c *func_0200916c(struct Unk02009064 *a0, struct Unk020bd31c *a1) {
-    ((struct Unk02009064 *) a1)->mUnk_28 = a0;
-    ((struct Unk02009064 *) a1)->mUnk_2c = a0->mUnk_2c;
-    a0->mUnk_2c->mUnk_28 = (struct Unk02009064 *) a1;
-    a0->mUnk_2c = (struct Unk02009064 *) a1;
+struct Unk020bd31c *UnkStruct_020aa770::func_0200916c(struct Unk020bd31c *a1) {
+    ((struct Unk02009064 *) a1)->mUnk_28 = ((struct Unk02009064 *) this);
+    ((struct Unk02009064 *) a1)->mUnk_2c = mUnk_2c;
+    mUnk_2c->mUnk_28 = (struct Unk02009064 *) a1;
+    mUnk_2c = (struct Unk02009064 *) a1;
     return a1;
 }
 
@@ -63,7 +63,7 @@ void func_020091b0(void *a0, s32 a1) {
     }
 }
 
-void func_020091ec(struct Unk02009064 *a0, struct Unk02009064 *a1) {
+void UnkStruct_020aa770::func_020091ec(struct Unk02009064 *a1) {
     struct Unk02009064 *v1;
     struct Unk02009064 *v2;
 

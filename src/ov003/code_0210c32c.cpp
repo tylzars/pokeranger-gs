@@ -53,10 +53,10 @@ const struct Unkov003_0210c870 *data_ov003_0211d350[11] = {
 void func_ov003_0210c32c(CSkyPlayer *a0) {
     switch (a0->mUnk_258) {
         case 4:
-            func_ov003_0210d1f0(a0);
+            ((CSkyPlayer *) a0)->func_ov003_0210d1f0();
             break;
         case 2:
-            if (func_ov003_0210d054(a0) == 1) {
+            if (((CSkyPlayer *) a0)->func_ov003_0210d054() == 1) {
                 a0->mUnk_258 = 3;
             }
             break;
@@ -64,7 +64,7 @@ void func_ov003_0210c32c(CSkyPlayer *a0) {
             func_ov003_02101c74((CStaffrollContext *) data_ov003_02123148);
             break;
         case 0xb:
-            func_ov003_0210d338(a0);
+            ((CSkyPlayer *) a0)->func_ov003_0210d338();
             break;
         case 8:
             if (a0->mUnk_25c == 0) {
@@ -148,7 +148,7 @@ void func_ov003_0210c3ec(struct Unkov003_0210c3ecY *a0) {
             }
             break;
         case 2:
-            if (func_ov003_0210d054((CSkyPlayer *) a0) == 1) {
+            if (((CSkyPlayer *) a0)->func_ov003_0210d054() == 1) {
                 a0->mUnk_258 = 3;
             }
             break;

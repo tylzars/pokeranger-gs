@@ -39,7 +39,7 @@ const u8 data_0209bfdc[4] = {0x1b, 0, 0, 0};
 const u8 data_0209bfe0[24] = {0, 0, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0x1b, 0, 0, 0, 0, 0, 0, 0};
 
 void CEnvEffectRain::func_v23(s32 a1) {
-    func_020330b8((struct Unk020292c4 *) this, 1, a1);
+    func_020330b8(1, a1);
 }
 
 struct Unk020a1e78_7 {

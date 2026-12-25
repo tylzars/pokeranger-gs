@@ -82,7 +82,7 @@ s32 CMultiPlayMenuScene::func_v2() {
     s32 v1;
 
     func_02017f4c((struct Unk02017f7cY *) &mUnk_10, 0x1000);
-    if (func_020626d0(this)) {
+    if (func_020626d0()) {
         return -2;
     }
     if (mUnk_23b0 != -1) {
@@ -110,12 +110,12 @@ s32 CMultiPlayMenuScene::func_v2() {
         }
         func_v24();
     }
-    if (mUnk_23a0 != -1 && !func_020626d0(this)) {
+    if (mUnk_23a0 != -1 && !func_020626d0()) {
         if (mUnk_23a4 != 0) {
             if (mUnk_23a0 != -2) {
                 return mUnk_23a0;
             }
-            func_020626e8((struct Unk020626e8Z *) this, -2);
+            func_020626e8(-2);
         } else {
             ::func_02062658((struct Unk02062658Z *) this);
         }
@@ -153,10 +153,10 @@ void func_02062400(CMultiPlayQuestSelectMemberScene *a0, s32 a1, s32 a2, s32 a3)
     a0->mUnk_23b4 = a3;
 }
 
-void func_02062414(struct Unk02062414Z *a0) {
-    a0->mUnk_23ac = 0;
-    a0->mUnk_23b0 = -1;
-    a0->mUnk_23b4 = 5;
+void CMultiPlayMenuScene::func_02062414() {
+    mUnk_23ac = 0;
+    mUnk_23b0 = -1;
+    mUnk_23b4 = 5;
 }
 
 s32 CMultiPlayMenuScene::func_v26() {
@@ -164,25 +164,25 @@ s32 CMultiPlayMenuScene::func_v26() {
 }
 
 void CMultiPlayMenuScene::func_v27(s32 a1) {
-    func_02062414((struct Unk02062414Z *) this);
+    func_02062414();
     mUnk_23a0 = a1;
 }
 
 void CRangerNetScene::func_02062458() {
-    func_02062414((struct Unk02062414Z *) this);
+    func_02062414();
     mUnk_23a0 = -2;
 }
 
-void func_02062474(struct Unk02062474Z *a0, s32 a1, s32 a2) {
-    if (func_020624bc((struct Unk020624bcZ *) a0, a2) != 0) {
+void CMultiPlayMenuScene::func_02062474(s32 a1, s32 a2) {
+    if (func_020624bc(a2) != 0) {
         return;
     }
-    a0->mUnk_239c->func_02021968(a1);
-    a0->mUnk_239c->func_02021b1c(a2, 0);
+    mUnk_239c->func_02021968(a1);
+    mUnk_239c->func_02021b1c(a2, 0);
 }
 
-s32 func_020624bc(struct Unk020624bcZ *a0, s32 a1) {
-    return a0->mUnk_239c->func_02021c7c(a1);
+s32 CMultiPlayMenuScene::func_020624bc(s32 a1) {
+    return mUnk_239c->func_02021c7c(a1);
 }
 
 void func_020624d0(struct Unk020624d0Z *a0, s32 a1) {
@@ -193,12 +193,12 @@ void CMultiPlayMenuScene::func_020624e4(s32 a1) {
     mUnk_239c->func_02021d6c(a1);
 }
 
-void func_020624f8(struct Unk020624bcZ *a0, s32 a1) {
-    a0->mUnk_239c->func_0202208c(a1);
+void CMultiPlayMenuScene::func_020624f8(s32 a1) {
+    mUnk_239c->func_0202208c(a1);
 }
 
-void func_0206250c(struct Unk0206250cZ *a0, s32 a1) {
-    a0->mUnk_239c->func_020220ac(a1, 0);
+void CMultiPlayMenuScene::func_0206250c(s32 a1) {
+    mUnk_239c->func_020220ac(a1, 0);
 }
 
 s32 func_02062524(struct Unk02062524Z *a0) {
@@ -300,15 +300,15 @@ void func_02062658(struct Unk02062658Z *a0) {
     func_02022538((s32) v1, (s32) 1, (s32) 0x1e, (s32) 2);
 }
 
-s32 func_020626d0(void *a0) {
+s32 CMultiPlayMenuScene::func_020626d0() {
     return func_02022664((struct Unk02022610 *) &data_020b61b0, 0);
 }
 
-void func_020626e8(struct Unk020626e8Z *a0, s32 a1) {
+void CMultiPlayMenuScene::func_020626e8(s32 a1) {
     s32 v1;
     u16 b0;
 
-    v1 = a0->mUnk_23bc == 1 ? 0 : 0xffff;
+    v1 = mUnk_23bc == 1 ? 0 : 0xffff;
     b0 = v1;
     MIi_CpuCopy16(&b0, (void *) HW_BG_PLTT, 2);
     MIi_CpuCopy16(&b0, (void *) HW_DB_BG_PLTT, 2);
@@ -367,7 +367,7 @@ s32 func_02062810(s32 a0) {
 
     v1 = func_0202272c((struct Unk0202272c *) ((struct Unk020bd4c0_2 *) &data_020bd4c0));
     if (a0 >= 0 && a0 < v1) {
-        return (s16) * (s32 *) func_0205f578((struct Unk0202272c *) ((struct Unk020bd4c0_2 *) &data_020bd4c0), a0);
+        return (s16) * (s32 *) ((UnkStruct_020bd4c0 *) (((struct Unk020bd4c0_2 *) &data_020bd4c0)))->func_0205f578(a0);
     }
     return -1;
 }
@@ -378,7 +378,7 @@ s32 func_02062858(s32 a0) {
 
     v1 = func_0202272c((struct Unk0202272c *) ((struct Unk020bd4c0_2 *) &data_020bd4c0));
     for (v2 = 0; v2 < v1; v2++) {
-        if (a0 == *(s32 *) func_0205f578((struct Unk0202272c *) ((struct Unk020bd4c0_2 *) &data_020bd4c0), v2)) {
+        if (a0 == *(s32 *) ((UnkStruct_020bd4c0 *) (((struct Unk020bd4c0_2 *) &data_020bd4c0)))->func_0205f578(v2)) {
             return (s16) v2;
         }
     }

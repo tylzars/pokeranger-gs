@@ -191,19 +191,19 @@ s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-void func_ov002_020d3c7c(CFieldTargetLineHandle *a0, Unk020031ac *a1) {
+void CFieldTargetLineHandle::func_ov002_020d3c7c(Unk020031ac *a1) {
     CActor *v1;
     s32 v2;
     CActor *v3;
 
-    a0->mUnk_70.mUnk_10 = a1->mUnk_00;
-    a0->mUnk_70.mUnk_14 = a1->mUnk_04;
-    v1 = a0->mUnk_28;
+    mUnk_70.mUnk_10 = a1->mUnk_00;
+    mUnk_70.mUnk_14 = a1->mUnk_04;
+    v1 = mUnk_28;
     if (v1) {
         v1->func_v3();
     }
     for (v2 = 0; v2 < 0x11; v2++) {
-        v3 = a0->mUnk_2c[v2];
+        v3 = mUnk_2c[v2];
         if (v3 && v3->mUnk_04_0 == 1) {
             v3->func_v3();
         }

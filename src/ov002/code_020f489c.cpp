@@ -183,7 +183,7 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 break;
         }
         mUnk_858 = a1;
-        func_ov002_020ee218(((struct Unkov002_020f4a64Y *) this), a2);
+        ((CFieldTargetObject *) (((struct Unkov002_020f4a64Y *) this)))->func_ov002_020ee218(a2);
         return 1;
     }
     return 0;
@@ -370,17 +370,17 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 1:
         case 2:
         case 3:
-            func_0204f3a8((CActorIcon *) &d->mUnk_1d8, e * 30 + 300);
+            ((CActorIcon *) &d->mUnk_1d8)->func_0204f3a8(e * 30 + 300);
             if (c->mUnk_2434 != NULL) {
                 func_0204ef0c(c->mUnk_2434->mUnk_04->mUnk_16c, 15);
             }
-            func_ov002_020ee218(this, 0x1f2);
+            func_ov002_020ee218(0x1f2);
             return;
         case 4:
         case 5:
         case 6: {
             s32 f = (e - 3) * 20;
-            func_0204f3a8((CActorIcon *) &d->mUnk_1d8, f + 200);
+            ((CActorIcon *) &d->mUnk_1d8)->func_0204f3a8(f + 200);
             struct Unk020b8a94 *g = &data_020b8a94[b->vfunc_74()];
             u8 i = g->mUnk_00;
             u8 h = g->mUnk_01;
@@ -394,7 +394,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             if (c->mUnk_2434 != NULL) {
                 func_0204ef0c(c->mUnk_2434->mUnk_04->mUnk_16c, 16);
             }
-            func_ov002_020ee218(this, 0x1f2);
+            func_ov002_020ee218(0x1f2);
             return;
         }
         case 7:
@@ -403,7 +403,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             func_ov002_0210ba14((struct Unkov002_0210ba14 *) d, 4);
             data_020b874c.mUnk_f98[data_020b874c.mUnk_fa8] = mUnk_928;
             data_020b874c.mUnk_fa8++;
-            func_ov002_020ee218(this, 0x1f2);
+            func_ov002_020ee218(0x1f2);
             return;
         case 10:
         case 11:
@@ -434,7 +434,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
                 data_020b974c.mUnk_59[l] |= (u8) k;
                 data_020b974c.mUnk_60[l][e - 10] = n;
             }
-            func_ov002_020ee218(this, 0x1f2);
+            func_ov002_020ee218(0x1f2);
             return;
         }
     }

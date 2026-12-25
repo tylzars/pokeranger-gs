@@ -3,6 +3,8 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
+class CFieldContext;
+class CFieldPlayer;
 class CFieldTargetObjectThunderBar : public CFieldTargetObject {
 public:
     CFieldTargetObjectThunderBar();
@@ -15,6 +17,8 @@ public:
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
+    void func_ov002_020eff08(CFieldContext *a1, s32 a2);
+    s32 func_ov002_020f0024(CFieldContext *a1);
 
     /* 924 */ u16 mUnk_924;
 };
@@ -34,6 +38,9 @@ public:
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
+    void func_ov002_020f0588(CFieldContext *a1);
+    void func_ov002_020f0680(CFieldContext *a1);
+    s32 func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFieldPlayer *a3);
 
     /* 924 */ u16 mUnk_924;
     /* 928 */ s32 mUnk_928;
@@ -41,9 +48,3 @@ public:
 
 class CFieldContext;
 class CFieldPlayer;
-
-void func_ov002_020eff08(CFieldTargetObjectThunderBar *a0, CFieldContext *a1, s32 a2);
-s32 func_ov002_020f0024(CFieldTargetObjectThunderBar *a0, CFieldContext *a1);
-void func_ov002_020f0588(CFieldTargetObjectMine *a0, CFieldContext *a1);
-void func_ov002_020f0680(CFieldTargetObjectMine *a0, CFieldContext *a1);
-s32 func_ov002_020f07b4(CFieldTargetObjectMine *a0, CFieldContext *a1, s32 a2, CFieldPlayer *a3);

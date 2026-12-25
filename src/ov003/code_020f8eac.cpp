@@ -340,7 +340,8 @@ void CCaptureBeforeState::func_v0(CCaptureContext *a1) {
 
     v1 = (struct Unk0205f0d0Z *) data_020aa2d4;
     v2 = v1->mUnk_08;
-    func_02002960((void *) v1, 0, (void *) data_ov003_0211c2ac, 0x5c, (void *) data_ov003_0211c1b8);
+    ((CBinaryFileLoadManage *) v1)
+        ->func_02002960(0, (void *) ((void *) data_ov003_0211c2ac), 0x5c, (void *) ((void *) data_ov003_0211c1b8));
     a1->mUnk_28 = a1->mUnk_28 & ~4;
     if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
         func_0201da34((s32) &data_020b4da4);
@@ -352,9 +353,10 @@ void CCaptureBeforeState::func_v0(CCaptureContext *a1) {
     func_02074124();
     GX_SetBankForBG(0x10);
     func_ov003_020f99f0(this, a1);
-    func_ov003_020f9aec(this, a1);
-    func_ov003_020f9fd4((CCaptureBeforeState *) this, (struct Unkov003_020f93e4Y *) a1);
-    func_02002960((void *) data_020aa2d4, v2, (void *) data_ov003_0211c2ac, 0x70, (void *) data_ov003_0211c1b8);
+    func_ov003_020f9aec(a1);
+    func_ov003_020f9fd4((struct Unkov003_020f93e4Y *) a1);
+    data_020aa2d4->func_02002960(v2, (void *) ((void *) data_ov003_0211c2ac), 0x70,
+                                 (void *) ((void *) data_ov003_0211c1b8));
     G2x_SetBlendAlpha_((vu16 *) &reg_G2_BLDCNT, 1, 3, 0x1d, 2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;

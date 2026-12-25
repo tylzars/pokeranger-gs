@@ -8,6 +8,7 @@
 #include "main/code_02012fe8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0204f230.h"
+#include "main/code_0204f000.h"
 
 struct Unk0204fea8 {
     /* 000 */ s32 pad_00[1];
@@ -73,7 +74,8 @@ void func_0204ff24(struct Unk0204f550 *a0, s32 a1) {
     a0->mUnk_04.mUnk_164 = 0x1000;
 }
 
-void func_0204ff58(struct Unk0204fea8 *a0, s32 a1) {
+void CActorIcon::func_0204ff58(s32 a1) {
+    struct Unk0204fea8 *a0 = (struct Unk0204fea8 *) this;
     if (a0->mUnk_3ac == 0 || a0->mUnk_3b0 == 0) {
         return;
     }
@@ -84,7 +86,8 @@ void func_0204ff58(struct Unk0204fea8 *a0, s32 a1) {
     a0->mUnk_1d8.func_v7();
 }
 
-void func_0204ffd4(struct Unk0204f550 *a0, s32 a1) {
+void CActorIcon::func_0204ffd4(s32 a1) {
+    struct Unk0204f550 *a0 = (struct Unk0204f550 *) this;
     struct Unk0204f550B *v1;
 
     v1 = &a0->mUnk_04;
@@ -93,7 +96,8 @@ void func_0204ffd4(struct Unk0204f550 *a0, s32 a1) {
     a0->mUnk_04.mUnk_164 = 0x1000;
 }
 
-void func_02050008(struct Unk0204fea8 *a0, s32 a1) {
+void CActorIcon::func_02050008(s32 a1) {
+    struct Unk0204fea8 *a0 = (struct Unk0204fea8 *) this;
     if (a0->mUnk_3ac == 0 || a0->mUnk_3b0 == 0) {
         return;
     }
@@ -104,7 +108,8 @@ void func_02050008(struct Unk0204fea8 *a0, s32 a1) {
     a0->mUnk_1d8.func_v7();
 }
 
-void func_02050084(struct Unk0204f550 *a0, s32 a1) {
+void CActorIcon::func_02050084(s32 a1) {
+    struct Unk0204f550 *a0 = (struct Unk0204f550 *) this;
     struct Unk0204f550B *v1;
 
     v1 = &a0->mUnk_04;
@@ -113,7 +118,8 @@ void func_02050084(struct Unk0204f550 *a0, s32 a1) {
     a0->mUnk_04.mUnk_164 = 0x1000;
 }
 
-void func_020500b8(struct Unk0204fea8 *a0, s32 a1) {
+void CActorIcon::func_020500b8(s32 a1) {
+    struct Unk0204fea8 *a0 = (struct Unk0204fea8 *) this;
     s32 v3;
     struct Unk0200e61cZ *v4;
     s32 v5;
@@ -169,11 +175,12 @@ void func_02050204(void *param_1, s32 a1) {
         ((CActor *) &a0->mUnk_1d8)->func_v8(a0->mUnk_3c4 - 0x8000, a0->mUnk_3c8, a0->mUnk_3cc + (v1 << 0xc));
     }
     if (a0->mUnk_3d4 > 0x3c) {
-        func_0204f508((CActorIcon *) a0);
+        ((CActorIcon *) a0)->func_0204f508();
     }
 }
 
-void func_02050310(struct Unk0204fea8 *a0, s32 a1) {
+void CActorIcon::func_02050310(s32 a1) {
+    struct Unk0204fea8 *a0 = (struct Unk0204fea8 *) this;
     s32 v3;
     struct Unk0200e61cZ *v4;
     s32 v5;
@@ -229,11 +236,12 @@ void func_0205045c(void *param_1, s32 a1) {
         ((CActor *) &a0->mUnk_1d8)->func_v8(a0->mUnk_3c4 - 0x8000, a0->mUnk_3c8, a0->mUnk_3cc + (v1 << 0xc));
     }
     if (a0->mUnk_3d4 > 0x3c) {
-        func_0204f508((CActorIcon *) a0);
+        ((CActorIcon *) a0)->func_0204f508();
     }
 }
 
-void func_02050568(struct Unk0204fea8 *a0, s32 a1) {
+void CActorIcon::func_02050568(s32 a1) {
+    struct Unk0204fea8 *a0 = (struct Unk0204fea8 *) this;
     s32 v3;
     struct Unk0200e61cZ *v4;
     s32 v5;
@@ -289,7 +297,7 @@ void func_020506b4(void *param_1, s32 a1) {
         ((CActor *) &a0->mUnk_1d8)->func_v8(a0->mUnk_3c4 - 0x8000, a0->mUnk_3c8, a0->mUnk_3cc + (v1 << 0xc));
     }
     if (a0->mUnk_3d4 > 0x3c) {
-        func_0204f508((CActorIcon *) a0);
+        ((CActorIcon *) a0)->func_0204f508();
     }
 }
 

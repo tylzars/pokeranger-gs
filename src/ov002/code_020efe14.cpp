@@ -41,14 +41,14 @@ s32 CFieldTargetObjectThunderBar::func_v35(s32 a1) {
 }
 
 void CFieldTargetObjectThunderBar::func_v50(void *a1, s32 a2, s32 a3) {
-    func_ov002_020eff08(this, (CFieldContext *) a1, a3);
+    func_ov002_020eff08((CFieldContext *) a1, a3);
 }
 
 void CFieldTargetObjectThunderBar::func_v49(void *a1, s32 a2) {
-    func_ov002_020eff08(this, (CFieldContext *) a1, a2);
+    func_ov002_020eff08((CFieldContext *) a1, a2);
 }
 
-void func_ov002_020eff08(CFieldTargetObjectThunderBar *a0, CFieldContext *a1, s32 a2) {
+void CFieldTargetObjectThunderBar::func_ov002_020eff08(CFieldContext *a1, s32 a2) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -65,14 +65,14 @@ void func_ov002_020eff08(CFieldTargetObjectThunderBar *a0, CFieldContext *a1, s3
         v4 = v3 % 0x78;
         v2 = v4 * 3;
     }
-    a0->mUnk_924 = v2 % 0x168;
-    v5 = a0->mUnk_924;
+    mUnk_924 = v2 % 0x168;
+    v5 = mUnk_924;
     v6 = v5 * 65535;
-    a0->func_02053858_inline2(v6 / 0x168);
-    if (func_ov002_020f0024(a0, a1) == 0) {
+    func_02053858_inline2(v6 / 0x168);
+    if (func_ov002_020f0024(a1) == 0) {
         return;
     }
-    func_ov002_020ee218(a0, 0);
+    func_ov002_020ee218(0);
 }
 
 struct Unkov002_020f0024S {
@@ -90,7 +90,7 @@ struct Unkov002_020f0024_108 {
 s32 MTX_RotZ33_(...);
 
 // non-matching: size, frame
-s32 func_ov002_020f0024(CFieldTargetObjectThunderBar *a0, CFieldContext *a1) {
+s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     CFieldPlayer *v1;
     s32 v2;
     s32 v3;
@@ -117,10 +117,10 @@ s32 func_ov002_020f0024(CFieldTargetObjectThunderBar *a0, CFieldContext *a1) {
     if (v1->mUnk_7f4 == 3) {
         return 0;
     }
-    v2 = a0->mUnk_7f4.mUnk_00 - a0->func_v11()->mUnk_00;
-    v3 = (0x168 - a0->mUnk_924) % 0x168;
-    v4 = a0->mUnk_7f4.mUnk_04 - a0->func_v11()->mUnk_04;
-    v5 = a0->func_v11();
+    v2 = mUnk_7f4.mUnk_00 - func_v11()->mUnk_00;
+    v3 = (0x168 - mUnk_924) % 0x168;
+    v4 = mUnk_7f4.mUnk_04 - func_v11()->mUnk_04;
+    v5 = func_v11();
     v6 = v1->func_v11();
     v7 = &sp24;
     v8 = v6->mUnk_00 - v5->mUnk_00;
@@ -168,17 +168,17 @@ s32 func_ov002_020f0024(CFieldTargetObjectThunderBar *a0, CFieldContext *a1) {
         spc.mUnk_04 = v15;
         spc.mUnk_08 = 0;
     }
-    v17 = a0->mUnk_148.mUnk_22 >> 4 << 1;
+    v17 = mUnk_148.mUnk_22 >> 4 << 1;
     MTX_RotZ33_(sp30, ((s16 *) &FX_SinCosTable_)[v17], ((s16 *) &FX_SinCosTable_)[v17 + 1]);
     MTX_MultVec33((const Vec3 *) &spc, (const MtxFx33 *) sp30, (Vec3 *) &sp18);
     if (v1->func_v34(sp18.mUnk_00, sp18.mUnk_04, 0x14, 3, 0x1e, 0x10) != 0) {
-        func_ov002_020ee218(a0, 0x1d);
+        func_ov002_020ee218(0x1d);
     }
     return 1;
 }
 
 void CFieldTargetObjectThunderBar::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((CFieldTargetObject *) this, a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
     mUnk_924 = 0;
 }
 
@@ -263,13 +263,13 @@ void CFieldTargetObjectMine::func_v50(void *a1, s32 a2, s32 a3) {
                 break;
         }
     }
-    func_ov002_020f0680(this, p1);
+    func_ov002_020f0680(p1);
 }
 
 void CFieldTargetObjectMine::func_v49(void *a1, s32 a2) {
     CFieldContext *p1 = (CFieldContext *) a1;
-    func_ov002_020f0588(this, p1);
-    func_ov002_020f0680(this, p1);
+    func_ov002_020f0588(p1);
+    func_ov002_020f0680(p1);
 }
 
 struct Unkov002_020f0588Z {
@@ -277,7 +277,7 @@ struct Unkov002_020f0588Z {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov002_020f0588(CFieldTargetObjectMine *a0, CFieldContext *a1) {
+void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
     s32 v1;
     struct CFieldActorManage *v2;
     s32 v3;
@@ -285,7 +285,7 @@ void func_ov002_020f0588(CFieldTargetObjectMine *a0, CFieldContext *a1) {
     s32 v6;
     struct Unkov002_020f0588Z sp0;
 
-    v1 = a0->func_v52();
+    v1 = func_v52();
     switch (v1) {
         case 0:
             v2 = a1->mUnk_1f40;
@@ -299,19 +299,19 @@ void func_ov002_020f0588(CFieldTargetObjectMine *a0, CFieldContext *a1) {
             }
             do {
                 v5 = func_02012f54((struct Unk02012f04_2 *) (&sp0));
-                if (v5 != 0 && func_ov002_020f07b4(a0, a1, a0->mUnk_7f4.mUnk_00 << 0xc, (CFieldPlayer *) v5) != 0) {
-                    a0->func_v33(0x198);
+                if (v5 != 0 && func_ov002_020f07b4(a1, mUnk_7f4.mUnk_00 << 0xc, (CFieldPlayer *) v5) != 0) {
+                    func_v33(0x198);
                 }
                 v6 = sp0.mUnk_04 >= 0;
             } while (v6 != 0);
             break;
         case 2:
-            a0->func_v34(0);
+            func_v34(0);
             break;
     }
 }
 
-void func_ov002_020f0680(CFieldTargetObjectMine *a0, CFieldContext *a1) {
+void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
     s32 v1;
     CFieldPlayer *v2;
     Unk020031ac *v3;
@@ -319,18 +319,18 @@ void func_ov002_020f0680(CFieldTargetObjectMine *a0, CFieldContext *a1) {
     Unk020031ac spc;
 
     if (a1->func_v29() != 0) {
-        a0->mUnk_928 = 1;
+        mUnk_928 = 1;
     } else {
-        v1 = a0->mUnk_858 != 0;
-        a0->mUnk_928 = v1;
+        v1 = mUnk_858 != 0;
+        mUnk_928 = v1;
     }
-    if (a0->mUnk_858 != 3) {
+    if (mUnk_858 != 3) {
         return;
     }
-    if (func_ov002_020f07b4(a0, a1, (v2 = a1->func_v11(-1))->mUnk_800 + (a0->mUnk_7f4.mUnk_08 << 0xc), v2) == 0) {
+    if (func_ov002_020f07b4(a1, (v2 = a1->func_v11(-1))->mUnk_800 + (mUnk_7f4.mUnk_08 << 0xc), v2) == 0) {
         return;
     }
-    v3 = a0->func_v11();
+    v3 = func_v11();
     v4 = v2->func_v11();
     spc.mUnk_00 = v4->mUnk_00 - v3->mUnk_00;
     spc.mUnk_04 = v4->mUnk_04 - v3->mUnk_04;
@@ -338,10 +338,10 @@ void func_ov002_020f0680(CFieldTargetObjectMine *a0, CFieldContext *a1) {
     if (v2->func_v34(spc.mUnk_00, spc.mUnk_04, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
-    func_ov002_020ee218(a0, 0x1d);
+    func_ov002_020ee218(0x1d);
 }
 
-s32 func_ov002_020f07b4(CFieldTargetObjectMine *a0, CFieldContext *a1, s32 a2, CFieldPlayer *a3) {
+s32 CFieldTargetObjectMine::func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFieldPlayer *a3) {
     Unk020031ac *v1;
     Unk020031ac *v2;
     s32 v3;
@@ -354,7 +354,7 @@ s32 func_ov002_020f07b4(CFieldTargetObjectMine *a0, CFieldContext *a1, s32 a2, C
     if (a3->mUnk_04_0 == 0) {
         return 0;
     }
-    v1 = a0->func_v11();
+    v1 = func_v11();
     v2 = a3->func_v11();
     v3 = v2->mUnk_00 - v1->mUnk_00;
     sp0.mUnk_00 = v3;
@@ -368,7 +368,7 @@ s32 func_ov002_020f07b4(CFieldTargetObjectMine *a0, CFieldContext *a1, s32 a2, C
 }
 
 void CFieldTargetObjectMine::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((CFieldTargetObject *) this, a1, a2, a3, a4, a5, a6);
+    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
     mUnk_924 = 0;
 }
 

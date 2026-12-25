@@ -865,7 +865,7 @@ s32 func_ov002_02119f00(s32 *a0) {
     v2 = -2;
     if ((v1 == v2 || (v2 = (v1 >> 0x1c) & 0xf) == 1 || v2 == 5) &&
         (v3 = (struct Unk0201046c_3 *) func_ov002_02118414(v1, 1))) {
-        func_ov002_020fa110((CFieldPokemon *) v3);
+        ((CFieldPokemon *) v3)->func_ov002_020fa110();
     }
     return 0;
 }
@@ -1127,7 +1127,7 @@ s32 func_ov002_0211a398(void) {
         u8 pad[32];
     } sp0;
 
-    func_0205c588((Unk020bd32c *) (&data_020bd32c), (char *) &sp0.v);
+    data_020bd32c.func_0205c588((char *) &sp0.v);
     return sp0.v != 0;
 }
 
@@ -1322,8 +1322,8 @@ s32 func_ov002_0211a6bc(void) {
 
     v1 = (*(struct Unkov002_021260e0_31 **) &data_ov002_021260e0);
     if (v1) {
-        func_0205c4b0((&data_020bd32c), 0, -1);
-        func_0205c4b0((&data_020bd32c), 1, -1);
+        data_020bd32c.func_0205c4b0(0, -1);
+        data_020bd32c.func_0205c4b0(1, -1);
         func_ov002_020e2fb0((struct Unkov002_020e2fb0 *) ((struct Unkov002_02126158_8 *) &data_ov002_02128c10));
         v1->mUnk_2fc.mUnk_d04.mUnk_f24 = v1->mUnk_2fc.mUnk_d04.mUnk_f24 & ~3;
         v1->mUnk_232c = -1;

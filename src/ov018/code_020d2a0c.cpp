@@ -78,7 +78,7 @@ void func_ov018_020d2a0c(struct Unkov018_020d2a0cY *a0) {
             ((UnkStruct_020b617c *) a0->mUnk_23b8)->func_0202208c(0xe7);
         }
         ((CStylerCustomScene *) a0)->func_ov018_020d0a68();
-        func_ov018_020d0e5c((struct Unkov018_020d0e5cY *) a0);
+        ((CStylerCustomScene *) a0)->func_ov018_020d0e5c();
         ((CStylerCustomScene *) a0)->func_ov018_020d0f68();
         ((CStylerCustomScene *) a0)->func_ov018_020d2b80();
         ((CStylerCustomScene *) a0)->func_ov018_020d3898();
@@ -167,7 +167,7 @@ void func_ov018_020d2cd4(struct Unkov018_020d2cd4Z *a0) {
         a0->mUnk_23f0 = a0->mUnk_23d4;
         a0->mUnk_23f4 = a0->mUnk_23d8;
         ((CStylerCustomScene *) a0)->func_ov018_020d0a68();
-        func_ov018_020d0e5c((struct Unkov018_020d0e5cY *) a0);
+        ((CStylerCustomScene *) a0)->func_ov018_020d0e5c();
         ((CStylerCustomScene *) a0)->func_ov018_020d0f68();
         ((CStylerCustomScene *) a0)->func_ov018_020d3fcc();
         ((CStylerCustomScene *) a0)->func_ov018_020d3898();
@@ -214,9 +214,9 @@ void CStylerCustomScene::func_ov018_020d2fe8() {
     mUnk_23d4 = mUnk_23f0;
     mUnk_23d8 = mUnk_23f4;
     ((CStylerCustomScene *) this)->func_ov018_020d0a68();
-    func_ov018_020d0e5c((struct Unkov018_020d0e5cY *) this);
+    func_ov018_020d0e5c();
     ((CStylerCustomScene *) this)->func_ov018_020d0f68();
-    func_ov018_020d190c(this, 0, 0);
+    func_ov018_020d190c(0, 0);
     ((CStylerCustomScene *) this)->func_ov018_020d2b80();
     data_020bd32c.func_0205d734(0, mUnk_23c0);
     data_020bd32c.func_0205d734(1, mUnk_23c4);

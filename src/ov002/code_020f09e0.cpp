@@ -74,12 +74,12 @@ void CFieldTargetObjectFallRock::func_v49(void *a1, s32 a2) {
         }
         if (mUnk_92c != 0) {
             if (g->func_v11(-1)->func_v34(v.mUnk_00, v.mUnk_04, 20, 5, 30, 16) != 0) {
-                func_ov002_020ee218(this, 29);
+                func_ov002_020ee218(29);
             }
             return;
         }
         if (g->func_v11(-1)->func_v34(0, 0, 60, 5, 30, 16) != 0) {
-            func_ov002_020ee218(this, 29);
+            func_ov002_020ee218(29);
         }
         g->func_ov002_020f09e0_inline(g->mUnk_1f30, -1, func_ov002_020d8b50((s32) g), func_ov002_020d8b70((s32) g),
                                       g->func_v11(-1)->mUnk_124);
@@ -786,7 +786,7 @@ void CFieldTargetObjectFallRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5
     if (a5 == 0xffff) {
         a5 = 4;
     }
-    func_ov002_020ee100(this, a1, a2, a3, v2, a5, a6);
+    CFieldTargetObject::func_v48(a1, a2, a3, v2, a5, a6);
     mUnk_92c = 0;
     mUnk_928 = 0;
     mUnk_930 = 0;

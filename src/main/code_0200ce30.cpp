@@ -431,24 +431,24 @@ void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 0);
     func_0200998c((s32 *) &data_020aa7a0);
-    func_02001e10((s32 *) &data_020aa2c4);
+    data_020aa2c4.func_02001e10();
     func_02001e44((s32) &data_020aa2c4, (s32) func_0200de38);
     func_02009aa0((s32 *) &data_020aa7a0);
     OS_WaitVBlankIntr();
     func_02009db0((s32 *) &data_020aa7a0);
     func_0200b9f8((struct Unk0200b91c *) data_020aa7d4, 0);
     func_0200b9f8(&data_020aa7d4[1], 1);
-    func_02001d10((struct Unk02001854 *) &data_020aa19c, 1);
+    data_020aa19c.func_02001d10(1);
     func_02021678((s32) &data_020b6160);
     mUnk_97f8 = 0;
-    func_02002218(&mUnk_04);
+    ((CBinaryFileLoadManage *) &mUnk_04)->func_02002218();
     for (v2 = 0; v2 < a1->mUnk_08; v2++) {
         if (a1->mUnk_0c[v2] != 0) {
             OS_SPrintf(v1, data_020a2704, a1->mUnk_10, a1->mUnk_0c[v2]);
             func_02002254((struct Unk02002218 *) &mUnk_04, v2, (char *) v1, 0);
         }
     }
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, (u8 *) data_020a2710, 0x145, (u8 *) data_020a26d8);
+    data_020aa2d4->func_02002960(0, (void *) ((u8 *) data_020a2710), 0x145, (void *) ((u8 *) data_020a26d8));
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 0);
     func_0205bcd4();
     func_0205eb50();
@@ -460,7 +460,7 @@ void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     func_02008dd8(&data_020aa714, 0, 0x1000116);
     func_02008dd8(&data_020aa714, 1, 0x1000117);
     func_02009080(&data_020aa770);
-    func_0204efcc(&data_020bd2ac, -1);
+    data_020bd2ac.func_0204efcc(-1);
     func_02022848((struct Unk02022848Z *) func_020227d8());
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);
     data_020b61b0.func_02022474();

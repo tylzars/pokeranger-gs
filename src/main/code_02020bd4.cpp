@@ -561,7 +561,7 @@ s32 func_02021394(struct Unk02021394W *a0, s32 a1) {
     s32 sp4[64];
 
     v1 = data_020aa2d4;
-    func_02002960(v1, 0, data_020a2f08, 0x2d, data_020a2ef8);
+    ((CBinaryFileLoadManage *) v1)->func_02002960(0, data_020a2f08, 0x2d, data_020a2ef8);
     v1->func_v0(a0, a1, 0, 0);
     a0->mUnk_24 = a0->mUnk_0c;
     a0->mUnk_28 = a0->mUnk_04 >> 2;
@@ -618,7 +618,7 @@ void func_020215a8(struct Unk020215a8Z *a0, s32 a1) {
     CBinaryFileLoadManage *v1;
 
     v1 = data_020aa2d4;
-    func_02002960(v1, 0, ((u8 *) &data_020a2f08), 0x73, data_020a2eec);
+    ((CBinaryFileLoadManage *) v1)->func_02002960(0, ((u8 *) &data_020a2f08), 0x73, data_020a2eec);
     v1->func_v0(a0->mUnk_30, a1, 0, 0);
     v2 = 0;
     v4 = a0->mUnk_3c;
@@ -781,9 +781,9 @@ void func_02021770(struct Unk02021770 *a0) {
     a0->mUnk_14 = -1;
     a0->mUnk_18 = -1;
     a0->mUnk_1c = -1;
-    func_0205c43c((&data_020bd32c), 6, 0);
-    func_0205c43c((&data_020bd32c), 7, 0);
-    func_0205c43c((&data_020bd32c), 8, 0);
+    data_020bd32c.func_0205c43c(6, 0);
+    data_020bd32c.func_0205c43c(7, 0);
+    data_020bd32c.func_0205c43c(8, 0);
     a0->mUnk_20 = -1;
     a0->mUnk_24 = -1;
 }

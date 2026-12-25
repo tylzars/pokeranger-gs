@@ -1024,7 +1024,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_v48(s32 a1, s32 a2, s32 a3, u
     CActor *v1;
     CActor *v2;
 
-    func_ov002_020ee100(obj, a1, a2, a3, a4, a5, a6);
+    ((CFieldTargetObject *) obj)->CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
     if (obj->mUnk_04_0 != 0) {
         obj->mUnk_850 = obj->mUnk_850 | 2;
     }

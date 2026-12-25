@@ -731,7 +731,7 @@ void CReleaseScene::func_v5() {
 
 void CReleaseScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) (&mUnk_64));
-    func_0201d6b4((struct Unk0201d6b4 *) (&data_020b4da4));
+    data_020b4da4.func_0201d6b4();
 }
 
 struct Unkov002_02117c34 {
@@ -800,7 +800,7 @@ void CReleaseScene::func_ov002_0211734c() {
         return;
     }
     do {
-        v3 = func_0205cc5c(&data_020bd32c, v2, -1);
+        v3 = data_020bd32c.func_0205cc5c(v2, -1);
         func_0205ccf0(&data_020bd32c, v2, -1);
         if (v3 < 0) {
             return;
@@ -817,7 +817,7 @@ void CReleaseScene::func_ov002_021173e8() {
     v1 = 0;
     mUnk_1c = v1;
     do {
-        if (func_0205cc5c(&data_020bd32c, v1, -1) < 0) {
+        if (data_020bd32c.func_0205cc5c(v1, -1) < 0) {
             return;
         }
         v1++;

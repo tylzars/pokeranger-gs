@@ -25,7 +25,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df074() {
     s32 v6;
 
     v1 = 0;
-    if (func_020624bc((struct Unk020624bcZ *) mUnk_04, 0x58) != 0) {
+    if (((CMultiPlayMenuScene *) mUnk_04)->func_020624bc(0x58) != 0) {
         return v1;
     }
     v2 = mUnk_7c;
@@ -35,7 +35,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df074() {
             v1 = 1;
         } else {
             if (mUnk_80 != 0) {
-                func_020624f8((struct Unk020624bcZ *) mUnk_04, 0x156);
+                ((CMultiPlayMenuScene *) mUnk_04)->func_020624f8(0x156);
                 mUnk_80 = 0;
             }
             v3 = data_020bd4e8;
@@ -75,7 +75,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df074() {
 void CMultiPlayQuestExperience::func_ov026_020df208() {
     s32 v1;
 
-    func_0206250c((struct Unk0206250cZ *) mUnk_04, 0x156);
+    ((CMultiPlayMenuScene *) mUnk_04)->func_0206250c(0x156);
     v1 = mUnk_58;
     if (v1 > 0) {
         func_ov026_020dfa80(v1);
@@ -259,7 +259,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df6a0() {
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df740() {
-    func_020624f8((struct Unk020624bcZ *) mUnk_04, 0x16f);
+    ((CMultiPlayMenuScene *) mUnk_04)->func_020624f8(0x16f);
     func_02016c84((struct Unk02016c84Y *) mUnk_08, mUnk_10, 0x28, 1);
     func_0201734c((struct Unk02016c84Y *) mUnk_08, mUnk_10, 0x29, 0x48, 0xa5);
 }
@@ -345,8 +345,8 @@ void CMultiPlayQuestExperience::func_ov026_020dfa80(s32 a1) {
     mUnk_74 = v1 - func_0205f640(data_020bd4e8, mUnk_3c);
     v2 = func_0205f660((struct Unk0202272c *) data_020bd4e8, mUnk_60);
     mUnk_78 = v2 - func_0205f660((struct Unk0202272c *) data_020bd4e8, mUnk_3c);
-    func_0206250c((struct Unk0206250cZ *) mUnk_04, 0x156);
-    func_02062474((struct Unk02062474Z *) mUnk_04, 0x59, 0x58);
+    ((CMultiPlayMenuScene *) mUnk_04)->func_0206250c(0x156);
+    ((CMultiPlayMenuScene *) mUnk_04)->func_02062474(0x59, 0x58);
     mUnk_80 = 1;
 }
 

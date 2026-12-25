@@ -21,4 +21,3 @@ extern CFieldEventActorManage data_ov002_02126138;
 
 void func_ov002_020dd0b8(void *a0, CFieldContext *a1);
 s32 func_ov002_020dd574(void);
-s32 func_ov002_020dd998(struct Unkov002_020dd998_2 *a0);

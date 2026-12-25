@@ -61,7 +61,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v1(CFieldContext *a, s32 a2) {
             f->mUnk_f0.mUnk_04 = c->mUnk_53 << 12;
             f->func_v5(1, 0);
             f->func_02010a04(1, 0);
-            func_ov002_020f9d0c(f, c->mUnk_4a, c->mUnk_4b, c->mUnk_4c, c->mUnk_4d);
+            ((CFieldPokemon *) f)->func_ov002_020f9d0c(c->mUnk_4a, c->mUnk_4b, c->mUnk_4c, c->mUnk_4d);
             a->func_v13(-1)->func_ov002_020ea39c(f);
             f->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(c->mUnk_4e));
             func_ov002_020f6cf8(f);
@@ -276,7 +276,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v1(CFieldContext *a, s32 a2) {
         case 7:
             data_020b617c.func_0202208c(0x77);
             data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
-            func_020260d0(&data_020b6468, 0x7e, 0x802, 0);
+            data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_04 = 8;
         case 8:
             if (a->func_v11(-1)->mUnk_f0.func_ov002_020e71a8_inline()) {
@@ -295,7 +295,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v1(CFieldContext *a, s32 a2) {
                 return;
             }
             a->func_v11(-1)->func_v5(1, 0);
-            func_020266dc(&data_020b6468, 0x7e, 0);
+            data_020b6468.func_020266dc(0x7e, 0);
             data_020b617c.func_020220ac(0x77, 30);
             func_ov002_020f6cf8(mUnk_60);
             mUnk_08 = 0;
@@ -340,7 +340,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v1(CFieldContext *a, s32 a2) {
         case 14:
             data_020b617c.func_0202208c(0x77);
             data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
-            func_020260d0(&data_020b6468, 0x7e, 0x802, 0);
+            data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_04 = 15;
             return;
         case 15:
@@ -364,7 +364,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v1(CFieldContext *a, s32 a2) {
                 return;
             }
             a->func_v11(-1)->func_v5(1, 0);
-            func_020266dc(&data_020b6468, 0x7e, 0);
+            data_020b6468.func_020266dc(0x7e, 0);
             data_020b617c.func_020220ac(0x77, 30);
             func_ov002_020f6cf8(mUnk_58);
             func_ov002_020f6cf8(mUnk_60);
@@ -391,7 +391,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v1(CFieldContext *a, s32 a2) {
             data_020b617c.func_020220cc(d->mUnk_2e, 0x40);
             data_020b617c.func_0202208c(0x77);
             data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
-            func_020260d0(&data_020b6468, 0x7e, 0x802, 0);
+            data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_08 = 0;
             mUnk_04 = 19;
             return;
@@ -408,7 +408,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v1(CFieldContext *a, s32 a2) {
             return;
         case 20:
             if (mUnk_08++ > 30) {
-                func_020266dc(&data_020b6468, 0x7e, 0);
+                data_020b6468.func_020266dc(0x7e, 0);
                 data_020b617c.func_020220ac(0x77, 30);
                 mUnk_08 = 0;
                 mUnk_04 = 21;
@@ -424,7 +424,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v1(CFieldContext *a, s32 a2) {
         case 22:
             data_020b617c.func_0202208c(0x77);
             data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
-            func_020260d0(&data_020b6468, 0x7e, 0x802, 0);
+            data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_04 = 24;
             return;
         case 24:
@@ -448,7 +448,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v1(CFieldContext *a, s32 a2) {
                 return;
             }
             a->func_v11(-1)->func_v5(1, 0);
-            func_020266dc(&data_020b6468, 0x7e, 0);
+            data_020b6468.func_020266dc(0x7e, 0);
             data_020b617c.func_020220ac(0x77, 30);
             func_ov002_020f6cf8(mUnk_58);
             func_ov002_020f6cf8(mUnk_60);

@@ -104,7 +104,7 @@ void CCapturePokemon::func_v3() {
         mUnk_2c3c.func_v3();
     }
     if (mUnk_1e8 != 0 && !b) {
-        func_0204f71c((CActorIcon *) &mUnk_36a0);
+        ((CActorIcon *) &mUnk_36a0)->func_0204f71c();
     }
     if (mUnk_211 != 0) {
         mUnk_3e20.func_v3();
@@ -191,7 +191,7 @@ s32 func_ov003_020f06f8(s32 a0) {
                     (struct Unkov003_0211e4dc_28 *) ((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc));
                 p->mUnk_2c3c.func_02010668(
                     (void *) func_0200e61c((struct Unkov003_0211e4dc_70 *) m, 0x18d9, 0xff, 0x45), 0);
-                v10 = func_ov003_020d4088((struct Unkov003_020d4088Y *) v2) != 0
+                v10 = ((CCaptureContext *) v2)->func_ov003_020d4088() != 0
                           ? (struct Unk02010668_3 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) m, 0x18dd, 1, 0x45)
                           : (struct Unk02010668_3 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) m, 0x18dc, 1, 0x45);
                 p->mUnk_2e10.func_02010668(v10, 0);
@@ -201,17 +201,18 @@ s32 func_ov003_020f06f8(s32 a0) {
                 p->mUnk_2e10.mUnk_148.mUnk_8a = 0xb;
                 p->mUnk_2e10.mUnk_13c = 0x10;
                 ((CActor *) &p->mUnk_2e10)->func_v9(-0x80000, -0x80000);
-                func_0204f230((CActorIcon *) &p->mUnk_36a0, (s32) ((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc),
-                              (CActor *) p, (s32) 0, (s32) 0, (s32) 0x20000);
+                ((CActorIcon *) &p->mUnk_36a0)
+                    ->func_0204f230((s32) ((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc), (CActor *) p, (s32) 0,
+                                    (s32) 0, (s32) 0x20000);
                 v14 = p->mUnk_1e8;
                 switch (v14) {
                     case 0:
                         break;
                     case 1:
-                        func_0204f3a8((CActorIcon *) &p->mUnk_36a0, 2);
+                        ((CActorIcon *) &p->mUnk_36a0)->func_0204f3a8(2);
                         break;
                     case 2:
-                        func_0204f3a8((CActorIcon *) &p->mUnk_36a0, 3);
+                        ((CActorIcon *) &p->mUnk_36a0)->func_0204f3a8(3);
                         break;
                 }
                 v15 = p->mUnk_213;

@@ -32,6 +32,13 @@ public:
     void func_ov008_020d30ac();
     void func_ov008_020d3e74();
     void func_ov008_020d34b0();
+    void func_ov008_020d2a84(s32 a1);
+    void func_ov008_020d2b4c(s32 a1);
+    void func_ov008_020d2db8(s32 a1);
+    void func_ov008_020d2e78(s32 a1);
+    s32 func_ov008_020d1644();
+    void func_ov008_020d3370();
+    void func_ov008_020d3d0c();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;

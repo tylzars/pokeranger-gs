@@ -37,5 +37,3 @@ void func_ov003_021157ac(struct Unkov003_021157ac *a0);
 void func_ov003_02115828(struct Unkov003_02115828Y *a0, struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4);
 void func_ov003_02115914(void);
 void func_ov003_02115958(void);
-void func_ov003_02114dc4(UnkStruct_ov003_02114138 *a0, s32 a1);
-void func_ov003_02115114(UnkStruct_ov003_02114138 *a0);

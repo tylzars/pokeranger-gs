@@ -367,6 +367,8 @@ public:
     void func_ov026_020d96e4();
     void func_ov026_020d9714(s32 a1, s32 a2, s32 a3);
     void func_ov026_020d9e00();
+    void func_ov026_020da188(s32 a1, s32 a2);
+    void func_ov026_020da380(s32 a1);
 
     /* 23c4 */ s32 mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
@@ -480,6 +482,8 @@ public:
     virtual s32 func_v34();
     virtual void func_v36();
     void func_ov026_020dbaac();
+    void func_ov026_020dc6d0(s32 a1);
+    void func_ov026_020dcaec();
 
     /* 2414 */ s32 mUnk_2414;
     /* 2418 */ s32 mUnk_2418;
@@ -504,6 +508,7 @@ public:
     virtual s32 func_v13();
     virtual void func_v14();
     s32 func_ov028_020d20b8(struct Unkov028_020d233c *a1, s32 a2);
+    void func_ov028_020d21cc();
 
     /* 10 */ CDemoState *mUnk_10;
     /* 14 */ struct Unkov028_020d233c *mUnk_14;
@@ -850,6 +855,7 @@ public:
     s32 func_ov026_020e5a38();
     void func_ov026_020e5a98();
     void func_ov026_020e5afc(s32 a1);
+    void func_ov026_020e5458(s32 a1);
 
     /* 23c8 */ CMultiPlaySealInfo mUnk_23c8;
     /* 2480 */ s32 mUnk_2480;
@@ -1315,6 +1321,8 @@ public:
     virtual void func_v10();
     virtual void func_v12();
     virtual s32 func_v13();
+    s32 func_ov023_020d0434(CWaterContext *a1, s32 a2);
+    void func_ov023_020d053c();
 
     /* 10 */ CWaterState *mUnk_10;
     /* 14 */ CWaterContext *mUnk_14;
@@ -1333,6 +1341,8 @@ public:
     virtual void func_v10();
     virtual void func_v12();
     virtual s32 func_v13();
+    s32 func_ov024_020d0d18();
+    s32 func_ov024_020d0eb8();
 
     /* 24 */ CActorDataManage mUnk_24;
     /* 5c */ s32 mUnk_5c;
@@ -1457,5 +1467,4 @@ extern struct Unk0200ce64 data_020ab4a0;
 
 void func_0203e6e4(s32 a0);
 s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3);
-s32 func_0203eadc(struct Unk0203eadc *a0, s32 a1, s32 a2);
 void func_0203ed2c(struct Unk0200cef8 *a0);

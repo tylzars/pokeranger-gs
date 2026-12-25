@@ -868,8 +868,8 @@ void CSkyNormalState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) {
     ((UnkVirtuals *) &a0->mUnk_08)->func_v0(a1);
 
     struct Vec3 b0 = *(struct Vec3 *) &data_ov003_02122cd8[0].mUnk_58;
-    func_02026408(&data_020b6468, 5, (u16) b0.x, -1);
-    func_02026428(&data_020b6468, 5, (u16) b0.y, -1);
+    data_020b6468.func_02026408(5, (u16) b0.x, -1);
+    data_020b6468.func_02026428(5, (u16) b0.y, -1);
     func_02026448(&data_020b6468, 5, (u16) b0.z, -1);
 }
 
@@ -959,10 +959,10 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     struct Unk020b617c_46 *v2;
 
     if (a1->mUnk_2250 == 0) {
-        func_0205a6a4((CPlayerGauge *) data_020bd31c, 1, 1);
+        ((CPlayerGauge *) data_020bd31c)->func_0205a6a4(1, 1);
     }
     if ((data_020bd508.mUnk_02 & 1) == 0) {
-        func_0205a6a4((CPlayerGauge *) data_020bd31c, 2, 1);
+        ((CPlayerGauge *) data_020bd31c)->func_0205a6a4(2, 1);
     }
     v1 = (*(struct Unk020b617c_46 **) &data_020bd31c);
     v1->mUnk_1000.mUnk_618 = 0;
@@ -974,8 +974,8 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
         v2->mUnk_1000.mUnk_618 = 0;
         func_0205a3a4((struct Unk0205a3a4Z *) v2, 4);
     }
-    func_0205a68c((CPlayerGauge *) data_020bd31c, 2);
-    func_0205a6a4((CPlayerGauge *) data_020bd31c, 2, 0);
+    ((CPlayerGauge *) data_020bd31c)->func_0205a68c(2);
+    ((CPlayerGauge *) data_020bd31c)->func_0205a6a4(2, 0);
     a1->mUnk_23b0->mUnk_4e = 1;
     if ((a1->mUnk_e48 & 0x800) != 0) {
         *(u32 *) &a1->mUnk_e48 &= ~0x400;

@@ -402,7 +402,7 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
     v2.mUnk_00 = a1;
     v2.mUnk_04 = a2;
     func_0200d140((struct Unk0200d140 *) &data_ov002_021260e0->mUnk_b0, &v2, &v1);
-    mUnk_2de0.mUnk_10 = func_0205adb4((struct Unk020bd31c *) this, v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
+    mUnk_2de0.mUnk_10 = ((CPlayerGauge *) this)->func_0205adb4(v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
     switch (mUnk_2de0.mUnk_10) {
         case 2:
             return 1;
@@ -414,7 +414,7 @@ s32 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     struct Unk020b974c *v1;
     s32 v2;
 
-    if (mUnk_1614 == 1 && func_0205a7c0((struct Unk0205a7c0Z *) this, 2) != 0 && mUnk_2de0.mUnk_10 == 2) {
+    if (mUnk_1614 == 1 && func_0205a7c0(2) != 0 && mUnk_2de0.mUnk_10 == 2) {
         if (mUnk_160c == 0) {
             v1 = &data_020b974c;
             v2 = 0;
@@ -423,7 +423,7 @@ s32 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             v2 = 1;
         }
         v1->mUnk_199 = v2;
-        func_0205add8((struct Unk020b617c_33 *) this, mUnk_2de0.mUnk_10);
+        func_0205add8(mUnk_2de0.mUnk_10);
     }
     return 1;
 }
@@ -1154,7 +1154,7 @@ struct Unk020b974c_11 {
 u16 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
     struct Unk020b974c *v1;
 
-    if (mUnk_1614 == 1 && func_0205a7c0((struct Unk0205a7c0Z *) this, 2) != 0 && (a2 & 0x100)) {
+    if (mUnk_1614 == 1 && func_0205a7c0(2) != 0 && (a2 & 0x100)) {
         if (mUnk_160c == 0) {
             v1 = &data_020b974c;
             v1->mUnk_199 = 0;
@@ -1162,7 +1162,7 @@ u16 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
             v1 = &data_020b974c;
             v1->mUnk_199 = 1;
         }
-        func_0205add8((struct Unk020b617c_33 *) this, 2);
+        func_0205add8(2);
         return 0x100;
     }
     return 0;
@@ -1300,8 +1300,8 @@ void CCommuWaitingRoom::func_v12() {
     struct Unkov002_02113cf8E **v2;
     struct Unkov002_02113cf8D **v1;
 
-    func_020028bc((struct Unk020028bcY *) (struct Unk020aa2d4_11 *) data_020aa2d4);
-    func_02002960((struct Unk020aa2d4_11 *) data_020aa2d4, 0, data_ov002_02125688, 0xa5, data_ov002_02125620);
+    ((CBinaryFileLoadManage *) ((struct Unk020aa2d4_11 *) data_020aa2d4))->func_020028bc();
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov002_02125688, 0xa5, data_ov002_02125620);
     v1 = a0->mUnk_10;
     if (v1) {
         (*v1)->mUnk_10(v1, a0->mUnk_14);

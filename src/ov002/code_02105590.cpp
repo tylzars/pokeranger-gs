@@ -629,7 +629,7 @@ void func_ov002_02105c3c(struct Unkov002_02105c3c *a0) {
             switch (v2->mUnk_1d8.mUnk_1f8.mUnk_1bc) {
                 case 7:
                 case 8:
-                    func_0204f508((CActorIcon *) &v2->mUnk_1d8);
+                    ((CActorIcon *) &v2->mUnk_1d8)->func_0204f508();
                     break;
             }
         }
@@ -1038,7 +1038,7 @@ void func_ov002_02105cac(struct Unk020c15a8_25 *a0) {
             }
             if (v5 > 0 &&
                 (v6 = (struct Unk02012e2c_2 *) func_02012e2c((struct Unk020c15a8_4 *) a0, (s32(*)()) v3->mUnk_08))) {
-                func_0204f3a8((CActorIcon *) &v6->mUnk_1c.mUnk_3c.mUnk_148.mUnk_38, v5);
+                ((CActorIcon *) &v6->mUnk_1c.mUnk_3c.mUnk_148.mUnk_38)->func_0204f3a8(v5);
                 func_ov002_020f7fdc((struct Unkov002_020f7fdc *) v6);
             }
         }

@@ -48,7 +48,7 @@ void CBGText::func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     v1->mUnk_14->mUnk_08(v1, a2, a3, a4, a5, a6);
 }
 
-void *func_02006b38(void *a0, s32 a1) {
+void *CBGText::func_02006b38(s32 a1) {
     void *ret = 0;
 
     switch (a1) {
@@ -80,7 +80,7 @@ void *func_02006b38(void *a0, s32 a1) {
     return ret;
 }
 
-u16 *func_02006bac(void *a0, s32 a1) {
+u16 *CBGText::func_02006bac(s32 a1) {
     u16 *ret = 0;
 
     switch (a1) {

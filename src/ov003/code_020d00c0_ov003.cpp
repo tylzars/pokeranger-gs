@@ -192,7 +192,7 @@ void func_ov003_020d0304(struct Unkov003_020d02dc *a0) {
     CCaptureContext *v5;
     CCaptureContext *v6;
 
-    func_02002960((struct Unk020aa2d4_14 *) data_020aa2d4, 0, data_ov003_0211a7e4, 0xef, data_ov003_0211a78c);
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov003_0211a7e4, 0xef, data_ov003_0211a78c);
     v1 = data_ov003_0211dde0;
     v1->func_v2((s32) a0);
     v2 = data_ov003_0211dde0;
@@ -210,7 +210,7 @@ void func_ov003_020d0304(struct Unkov003_020d02dc *a0) {
             v6->mUnk_0c = v6->mUnk_10;
             v6->mUnk_10 = 1;
         }
-    } else if (func_ov003_020d40fc((CCaptureContext *) v2) == 0) {
+    } else if (((CCaptureContext *) v2)->func_ov003_020d40fc() == 0) {
         a0->mUnk_14 = (CCaptureState *) &data_ov003_0212250c;
         ((CCaptureState *) &data_ov003_0212250c)->func_v0(data_ov003_0211dde0);
         v3 = data_ov003_0211dde0;
@@ -897,8 +897,8 @@ void CCaptureScene::func_v12() {
     data_020b617c.func_02021c30(0);
     data_020b617c.func_020220ac(0x152, 0);
     data_020b617c.func_0202215c();
-    func_02002960((struct Unk020aa2d4_14 *) data_020aa2d4, 0, ((u8 *) &data_ov003_0211a7e4), 0x130,
-                  data_ov003_0211a77c);
+    ((CBinaryFileLoadManage *) data_020aa2d4)
+        ->func_02002960(0, ((u8 *) &data_ov003_0211a7e4), 0x130, data_ov003_0211a77c);
 }
 
 void CCaptureScene::func_v14() {

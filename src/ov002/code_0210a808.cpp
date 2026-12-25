@@ -157,9 +157,9 @@ void CCommuField::func_v12() {
     UnkVirtuals *v1;
     UnkVirtuals *v2;
 
-    func_020028bc((struct Unk020028bcY *) data_020aa2d4);
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, (u8 *) ((s32) data_ov002_02124d14), 0xb1,
-                  (u8 *) ((s32) data_ov002_02124cc0));
+    data_020aa2d4->func_020028bc();
+    data_020aa2d4->func_02002960(0, (void *) ((u8 *) ((s32) data_ov002_02124d14)), 0xb1,
+                                 (void *) ((u8 *) ((s32) data_ov002_02124cc0)));
     v1 = (UnkVirtuals *) mUnk_10;
     if (v1 != 0) {
         v1->func_v4(mUnk_14);

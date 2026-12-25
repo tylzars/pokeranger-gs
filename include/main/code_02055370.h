@@ -106,11 +106,8 @@ struct Unkov003_020f8084B {
 };
 
 struct Unk02055370D *func_02055370(struct Unk02055370 *a0, s32 a1);
-s32 func_020555d0(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, u16 a4);
 struct Unk02055830D *func_02055830(struct Unk02055830 *a0, s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6);
 void func_020559c0(struct Unk020559c0 *a0, s32 a1, s16 a2);
 void func_02055b04(struct Unk02055b04 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6);
-void func_02055bec(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, u16 a4);
-void func_02055d44(CPokemonSkill *a0, CSkyCapturePokemon *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8);
 s32 func_02055e38(struct Unkov003_020f8084B *a0);
 void func_02055e5c(struct Unk02055e5c *a0, struct Unk02055e5cB *a1);

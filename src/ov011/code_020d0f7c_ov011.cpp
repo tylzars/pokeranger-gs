@@ -71,7 +71,7 @@ void CSubMap001Scene::func_v12() {
     if (mUnk_2454 == 0) {
         return;
     }
-    func_0205f410(((u8 *) &data_020bd444));
+    ((UnkStruct_020bd444 *) (((u8 *) &data_020bd444)))->func_0205f410();
 }
 
 struct Unkov011_020d0fb8Z {

@@ -66,7 +66,6 @@ struct Unkov003_020e4d6c {
 s32 func_ov003_020e062c(struct Unkov003_020dd790 *a0, s32 a1);
 s32 func_ov003_020e0934(struct Unkov003_020e0934 *a0);
 s32 func_ov003_020e0978(struct Unkov003_020e0978Y *a0);
-s32 func_ov003_020e0a24(struct Unkov003_020e0a24Z *a0);
 s32 func_ov003_020e0aa8(struct Unkov003_020dd790 *a0);
 s32 func_ov003_020e0a44(struct Unkov003_020e0a44 *a0, s32 a1);
 s32 func_ov003_020e0b88(CSkyCapturePlayer *a0);

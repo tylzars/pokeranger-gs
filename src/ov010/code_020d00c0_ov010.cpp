@@ -37,7 +37,7 @@
 CMapScene::CMapScene() {
     data_020b617c.func_02021d7c();
 
-    s32 v1 = func_0205c418(&data_020bd32c, 0);
+    s32 v1 = data_020bd32c.func_0205c418(0);
     mUnk_2458 = v1;
     if (v1 != 0) {
         mUnk_2458 = 1;
@@ -58,7 +58,7 @@ void CMapScene::func_v9() {
     struct Unk02009e6c b4;
 
     v1 = data_020aa2d4->mUnk_08;
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov010_020d1cf8, 0x48, data_ov010_020d1ab8);
+    data_020aa2d4->func_02002960(0, (void *) data_ov010_020d1cf8, 0x48, (void *) data_ov010_020d1ab8);
     func_02009aa0((s32 *) (&data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -145,7 +145,7 @@ void CMapScene::func_v9() {
     }
     OS_WaitVBlankIntr();
     func_02009db0((s32 *) (&data_020aa7a0));
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, v1, data_ov010_020d1cf8, 0xe8, data_ov010_020d1ab8);
+    data_020aa2d4->func_02002960(v1, (void *) data_ov010_020d1cf8, 0xe8, (void *) data_ov010_020d1ab8);
     func_02009e60(b32);
 }
 

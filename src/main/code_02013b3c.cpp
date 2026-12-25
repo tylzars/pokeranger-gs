@@ -665,7 +665,7 @@ void func_02014748(struct Unk02013fc4_2 *a0) {
         func_02001124((void *) v1);
         a0->mUnk_10f8 = 0;
     }
-    func_02002330((CBinaryFileLoadManage *) (*(struct Unk020aa2d4_3 **) &data_020aa2d4), 2);
+    ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_3 **) &data_020aa2d4)))->func_02002330(2);
     a0->mUnk_1148 = 0;
     a0->mUnk_114c = 0;
     v2 = a0->mUnk_1158;

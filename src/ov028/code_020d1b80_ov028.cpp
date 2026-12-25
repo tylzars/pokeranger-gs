@@ -139,8 +139,8 @@ void CDemoScene::func_v10() {
     FS_LoadOverlay(0, id);
     h = ~(s32) func_ov028_020d22f0;
     v1 += ((s32) func_ov000_020d0550((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d22f0, 0) == h) << 7;
-    func_02002960((void *) data_020aa2d4, 0, (void *) (s32) ((u8 *) &data_ov028_020dce40), 0xc5,
-                  (void *) data_ov028_020dcddc);
+    data_020aa2d4->func_02002960(0, (void *) ((void *) (s32) ((u8 *) &data_ov028_020dce40)), 0xc5,
+                                 (void *) ((void *) data_ov028_020dcddc));
     mUnk_14 = (struct Unkov028_020d233c *) &data_ov028_020dd710;
     mUnk_10 = (CDemoState *) data_ov028_020dd710.mUnk_00.func_v0(1);
     mUnk_14->mUnk_1c0 = 1;
@@ -169,9 +169,9 @@ void CDemoScene::func_v14() {
 }
 
 void CDemoScene::func_v12() {
-    func_020028bc((struct Unk020028bcY *) data_020aa2d4);
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, (u8 *) ((s32) data_ov028_020dce40), 0x10e,
-                  (u8 *) ((s32) data_ov028_020dcdec));
+    data_020aa2d4->func_020028bc();
+    data_020aa2d4->func_02002960(0, (void *) ((u8 *) ((s32) data_ov028_020dce40)), 0x10e,
+                                 (void *) ((u8 *) ((s32) data_ov028_020dcdec)));
     func_ov028_020d2410(mUnk_14);
     mUnk_14 = 0;
     func_0206515c();
@@ -231,7 +231,7 @@ s32 CDemoScene::func_ov028_020d20b8(struct Unkov028_020d233c *a1, s32 a2) {
 void CDemoState::func_v2(struct Unkov028_020d8fd8Z *a1, s32 a2) {}
 
 void CDemoScene::func_v3() {
-    func_ov028_020d21cc((struct Unkov028_020d21cc *) this);
+    func_ov028_020d21cc();
 }
 
 struct Unkov028_020d21cc {
@@ -273,7 +273,8 @@ struct Unkov028_020d21ccP {
 static inline s32 func_ov028_020d21cc_inline(struct Unkov028_020d257c_2 *v) {
     return (v->mUnk_1c8 & 4) != 0;
 }
-void func_ov028_020d21cc(struct Unkov028_020d21cc *a0) {
+void CDemoScene::func_ov028_020d21cc() {
+    struct Unkov028_020d21cc *a0 = (struct Unkov028_020d21cc *) this;
     struct Unk020ab4a0_13 *v1 = (struct Unk020ab4a0_13 *) &data_020ab4a0;
     struct Unkov028_020d257c_2 *v2 = a0->mUnk_14;
     G3X_Reset();
@@ -332,7 +333,7 @@ void func_ov028_020d233c(struct Unkov028_020d233c *a0) {
     data_ov028_020dd700.mUnk_00 = a0;
     func_ov028_020d2838((s32) a0);
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_17c, 0x20);
-    func_ov028_020d576c(&((CDemoContext *) a0)->mUnk_1b4, 0x10);
+    ((CDemoTextureDataManage *) (&((CDemoContext *) a0)->mUnk_1b4))->func_ov028_020d576c(0x10);
     ((CActorManage *) a0->mUnk_1d8)->func_v3(0x44);
     a0->mUnk_1d0 = -1;
     a0->mUnk_1c8 = 0;
@@ -363,7 +364,7 @@ void func_ov028_020d2410(struct Unkov028_020d233c *a0) {
     v2 = a0->mUnk_1d8;
     v2->func_02012868();
     func_0200e588((struct Unk0200e724Z *) a0->mUnk_17c);
-    func_ov028_020d57a4((CDemoTextureDataManage *) a0->mUnk_1b4);
+    ((CDemoTextureDataManage *) a0->mUnk_1b4)->func_ov028_020d57a4();
     func_ov028_020d78b8((struct Unk02002150Z *) a0->mUnk_1e0);
     func_ov028_020d5a68((s32) a0->mUnk_168);
     func_ov028_020db740((s32) a0->mUnk_16c);

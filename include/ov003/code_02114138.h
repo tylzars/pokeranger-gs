@@ -8,6 +8,8 @@ public:
     UnkStruct_ov003_02114138();
     ~UnkStruct_ov003_02114138();
     void func_ov003_02115198();
+    void func_ov003_02114dc4(s32 a1);
+    void func_ov003_02115114();
 
     /* 000 */ CActor mUnk_00;
     /* 1d4 */ CActor mUnk_1d4;

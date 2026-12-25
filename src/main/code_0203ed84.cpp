@@ -126,7 +126,8 @@ void CFieldCaptureLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     }
 }
 
-s32 func_0203f0bc(struct Unk0203f0bc *a0, struct Unk0203f0bcB *a1) {
+s32 CFieldCaptureLine::func_0203f0bc(struct Unk0203f0bcB *a1) {
+    struct Unk0203f0bc *a0 = (struct Unk0203f0bc *) this;
     s32 v1;
     struct Unk0203f0bcC *v2;
     s32 v3;
@@ -144,7 +145,8 @@ s32 func_0203f0bc(struct Unk0203f0bc *a0, struct Unk0203f0bcB *a1) {
     return 1;
 }
 
-void func_0203f0f0(struct Unk0203f0bc *a0, s32 a1, s32 a2) {
+void CFieldCaptureLine::func_0203f0f0(s32 a1, s32 a2) {
+    struct Unk0203f0bc *a0 = (struct Unk0203f0bc *) this;
     s32 v1;
     s32 v2;
     u32 v3;

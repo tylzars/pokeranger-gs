@@ -101,10 +101,10 @@ void func_02060b20(struct Unk020601d4_3 *a0) {
     a0->mUnk_20 = v1->mUnk_30;
     a0->mUnk_24 = v1->mUnk_31;
     a0->mUnk_2c = v1->mUnk_3e;
-    if ((u16) func_0205c418((&data_020bd32c), 1) == 0xff00) {
-        a0->mUnk_30 = func_0205c418((&data_020bd32c), 2);
-        func_0205c4b0((&data_020bd32c), 1, -1);
-        func_0205c4b0((&data_020bd32c), 2, -1);
+    if ((u16) data_020bd32c.func_0205c418(1) == 0xff00) {
+        a0->mUnk_30 = data_020bd32c.func_0205c418(2);
+        data_020bd32c.func_0205c4b0(1, -1);
+        data_020bd32c.func_0205c4b0(2, -1);
     } else if (a0->mUnk_14 >= 0x1f4) {
         a0->mUnk_30 = 7;
     } else {

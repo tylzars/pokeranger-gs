@@ -15,6 +15,7 @@
 #include "main/code_0205ea50.h"
 #include "main/code_0205b768.h"
 #include "main/code_0205c000.h"
+#include "main/code_0200148c.h"
 
 struct Unk020aa0a0 data_020aa0a0;
 
@@ -394,7 +395,8 @@ Unk02001420::Unk02001420() {
 
 Unk02001420::~Unk02001420() {}
 
-void func_02001474(struct Unk02001420 *a0) {
+void UnkStruct_020aa0f4::func_02001474() {
+    struct Unk02001420 *a0 = (struct Unk02001420 *) this;
     ((CPadKey *) &a0->mUnk_00)->func_02001294();
     ((CPadKey *) &a0->mUnk_30)->func_02001294();
 }

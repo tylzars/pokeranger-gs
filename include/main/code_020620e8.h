@@ -121,16 +121,9 @@ extern "C" {
 #endif
 
 void func_02062400(CMultiPlayQuestSelectMemberScene *a0, s32 a1, s32 a2, s32 a3);
-void func_02062414(struct Unk02062414Z *a0);
-void func_02062474(struct Unk02062474Z *a0, s32 a1, s32 a2);
-s32 func_020624bc(struct Unk020624bcZ *a0, s32 a1);
 void func_020624d0(struct Unk020624d0Z *a0, s32 a1);
-void func_020624f8(struct Unk020624bcZ *a0, s32 a1);
-void func_0206250c(struct Unk0206250cZ *a0, s32 a1);
 s32 func_02062524(struct Unk02062524Z *a0);
 s32 func_02062540(struct Unk02062540Z *a0);
-s32 func_020626d0(void *a0);
-void func_020626e8(struct Unk020626e8Z *a0, s32 a1);
 struct Unk02062658Z;
 void func_02062658(struct Unk02062658Z *a0);
 s32 func_02062760(s32 a0);

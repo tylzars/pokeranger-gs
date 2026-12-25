@@ -62,7 +62,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
                 func_ov003_02107494(a);
                 a->mUnk_222c = 0x3000c3;
                 func_ov003_0210fb5c((struct Unk020c15a8_4 *) a->mUnk_e58);
-                func_020266dc(&data_020b6468, 5, -1);
+                data_020b6468.func_020266dc(5, -1);
                 mUnk_1c = 0;
                 mUnk_18 = 6;
             }

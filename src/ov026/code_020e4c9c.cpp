@@ -144,7 +144,7 @@ s32 func_ov026_020e4f90(struct Unkov026_020e4f90Z *a0) {
                 ((CMultiPlayTradeScene *) a0)->func_ov026_020e50e0(a0->mUnk_2590);
             } else {
                 if (func_ov026_020e5a00(a0, a0->mUnk_2590) != 0) {
-                    func_ov026_020e5458((CMultiPlayTradeScene *) a0, a0->mUnk_2590 - 3);
+                    ((CMultiPlayTradeScene *) a0)->func_ov026_020e5458(a0->mUnk_2590 - 3);
                 } else if (a0->mUnk_2590 == 0xb) {
                     ((CMultiPlayTradeScene *) a0)->func_ov026_020e50e0(5);
                 } else if (a0->mUnk_2588 != 0) {
@@ -177,19 +177,19 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
     switch (a1) {
         case 0:
             if (func_ov026_020e4a28(0, 0)) {
-                func_020624f8((struct Unk020624bcZ *) this, 4);
+                func_020624f8(4);
                 mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
             }
             break;
         case 1:
             if (func_ov026_020e4a28(1, 0)) {
-                func_020624f8((struct Unk020624bcZ *) this, 4);
+                func_020624f8(4);
                 mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
             }
             break;
         case 2:
             if (func_ov026_020e4a28(2, 0)) {
-                func_020624f8((struct Unk020624bcZ *) this, 4);
+                func_020624f8(4);
                 mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
             }
             break;
@@ -198,7 +198,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
             s32 v4;
             s32 v5;
 
-            func_020624f8((struct Unk020624bcZ *) this, 5);
+            func_020624f8(5);
             mUnk_2480 = 1;
             func_ov026_020d1e50(&mUnk_24dc);
             v2 = data_020b99f8;
@@ -246,7 +246,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
             break;
         }
         case 6:
-            func_020624f8((struct Unk020624bcZ *) this, 5);
+            func_020624f8(5);
             mUnk_2588 = 1;
             mUnk_258c = 0;
             mUnk_10.func_02016c84(0, 6, 1);
@@ -267,15 +267,15 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
     return v1;
 }
 
-void func_ov026_020e5458(CMultiPlayTradeScene *a0, s32 a1) {
+void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
     if (a1 == -1) {
         return;
     }
-    func_020624f8((struct Unk020624bcZ *) a0, 4);
-    func_ov026_020d20a4((s32 *) ((u8 *) a0 + 0x2498), a1);
-    a0->func_ov026_020e5660(a1 + 3);
-    ((CMultiPlayTradeScene *) a0)->func_ov026_020e4520();
-    a0->func_ov026_020e4600();
+    func_020624f8(4);
+    func_ov026_020d20a4((s32 *) ((u8 *) this + 0x2498), a1);
+    func_ov026_020e5660(a1 + 3);
+    ((CMultiPlayTradeScene *) this)->func_ov026_020e4520();
+    func_ov026_020e4600();
 }
 
 typedef s32 (*FN)(...);

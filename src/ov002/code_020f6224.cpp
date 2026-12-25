@@ -45,7 +45,7 @@ CFieldActor::CFieldActor() {
     mUnk_7dc = 0;
     mUnk_04_1 = 1;
     mUnk_7da = 0x7fff;
-    func_0204f230(&mUnk_1d8, (s32) &data_ov002_021260f0, (CActor *) this, 0, 0, 0x20000);
+    ((CActorIcon *) &mUnk_1d8)->func_0204f230((s32) &data_ov002_021260f0, (CActor *) this, 0, 0, 0x20000);
     mUnk_7b6 = 0;
     mUnk_7b8 = 0x18;
     mUnk_7ba = 0;

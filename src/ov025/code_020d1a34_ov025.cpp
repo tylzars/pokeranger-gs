@@ -85,7 +85,7 @@ void func_ov025_020d1ad0(struct Unkov025_020d1ad0Y *a0) {
 class UnkStruct_02065970;
 
 void CDoubleScreenObject::func_v3() {
-    func_0204f71c((CActorIcon *) &mUnk_200);
+    ((CActorIcon *) &mUnk_200)->func_0204f71c();
     CActor::func_v3();
 }
 

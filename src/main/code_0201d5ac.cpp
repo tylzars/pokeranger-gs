@@ -12,8 +12,8 @@ s32 UnkStruct_020b4da4::func_0201d5ac() {
     return mUnk_8b0;
 }
 
-void func_0201d5b4(u8 *a0) {
-    UnkStruct_020b4da4 *v0 = (UnkStruct_020b4da4 *) a0;
+void UnkStruct_020b4da4::func_0201d5b4() {
+    UnkStruct_020b4da4 *v0 = (UnkStruct_020b4da4 *) this;
     s32 v1;
     s32 v2;
     UnkStruct_020b617c *v3;
@@ -53,8 +53,8 @@ void func_0201d5b4(u8 *a0) {
     func_0201dcc0((struct Unk02006d08_2 *) v0);
 }
 
-void func_0201d6b4(struct Unk0201d6b4 *a0) {
-    UnkStruct_020b4da4 *v0 = (UnkStruct_020b4da4 *) a0;
+void UnkStruct_020b4da4::func_0201d6b4() {
+    UnkStruct_020b4da4 *v0 = (UnkStruct_020b4da4 *) this;
     COBJText *v1;
 
     if (v0->mUnk_3d4 == 0) {

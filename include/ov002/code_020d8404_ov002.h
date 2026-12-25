@@ -104,6 +104,7 @@ public:
     s32 func_ov002_020de3d4();
     s32 func_ov002_020df634(s32 a1);
     void func_ov002_020e2fbc(u8 *a1);
+    s32 func_ov002_020dd998();
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ void *mUnk_08;

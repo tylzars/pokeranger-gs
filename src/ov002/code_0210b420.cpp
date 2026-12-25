@@ -899,12 +899,12 @@ void func_ov002_0210b72c(struct Unkov002_02100678Y *a0) {
     if (((CFieldActor *) a0)->mUnk_1d8.mUnk_3b4 == 4) {
         return;
     }
-    func_0204f3a8(&((CFieldActor *) a0)->mUnk_1d8, 4);
+    ((CActorIcon *) (&((CFieldActor *) a0)->mUnk_1d8))->func_0204f3a8(4);
     data_020b617c.func_0202208c(0);
 }
 
 void func_ov002_0210b764(s32 a0) {
-    func_0204f508((CActorIcon *) (a0 + 0x1d8));
+    ((CActorIcon *) ((a0 + 0x1d8)))->func_0204f508();
 }
 
 void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1) {
@@ -1159,7 +1159,7 @@ void CCommuPlayer::func_v35() {
     a0->mUnk_848 = 0;
     ((CActor *) a0)->func_v17(0x7fff);
     a0->mUnk_13c = 0x1f;
-    func_0204f508((CActorIcon *) &a0->mUnk_1d8);
+    ((CActorIcon *) &a0->mUnk_1d8)->func_0204f508();
     ((CActor *) a0)->func_v16();
     v1 = a0->mUnk_7f4;
     if (v1 == 3 || v1 == 8) {

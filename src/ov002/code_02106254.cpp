@@ -485,11 +485,13 @@ s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1) {
             ((W02106970 *) v4)->f30();
             if (a1 != 0) {
                 v5 = v2->mUnk_08;
-                func_02002960(v2, 0, data_ov002_02124798, 0x18a, data_ov002_021247b0);
+                ((CBinaryFileLoadManage *) v2)
+                    ->func_02002960(0, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
                 do {
                     v6 = a0->mUnk_0c;
                 } while (((W02106970 *) v6)->f34() == 0);
-                func_02002960(v2, v5, data_ov002_02124798, 0x18a, data_ov002_021247b0);
+                ((CBinaryFileLoadManage *) v2)
+                    ->func_02002960(v5, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
                 v7 = a0->mUnk_0c;
                 ((W02106970 *) v7)->f08();
                 if (a0->mUnk_18 == 0) {
@@ -509,11 +511,13 @@ s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1) {
     ((W02106970 *) v9)->f10();
     if (a1 != 0) {
         v10 = v2->mUnk_08;
-        func_02002960(v2, 0, data_ov002_02124798, 0x18a, data_ov002_021247b0);
+        ((CBinaryFileLoadManage *) v2)
+            ->func_02002960(0, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
         do {
             v11 = a0->mUnk_0c;
         } while (((W02106970 *) v11)->f14() == 0);
-        func_02002960(v2, v10, data_ov002_02124798, 0x18a, data_ov002_021247b0);
+        ((CBinaryFileLoadManage *) v2)
+            ->func_02002960(v10, (void *) data_ov002_02124798, 0x18a, (void *) data_ov002_021247b0);
         v12 = a0->mUnk_0c;
         ((W02106970 *) v12)->f08();
         if (a0->mUnk_18 == 0) {
@@ -1086,8 +1090,9 @@ s32 func_ov002_0210783c(CFieldUpperNormal *a0) {
         func_02016f68((struct Unk02016c84Y *) &a0->mUnk_08, 1, 0xa, (void *) a0->mUnk_2878, 0);
         v1 = &data_020bd32c;
         v2 = 0;
-        for (; v2 < func_0205cbb4(v1, -1); v2++) {
-            v3 = (struct Unkov002_02117438_3 *) func_0205f25c(&data_020bd37c, func_0205cc5c(v1, v2, -1));
+        for (; v2 < ((Unk020bd32c *) v1)->func_0205cbb4(-1); v2++) {
+            v3 = (struct Unkov002_02117438_3 *) func_0205f25c(&data_020bd37c,
+                                                              ((Unk020bd32c *) v1)->func_0205cc5c(v2, -1));
             func_02016f68((struct Unk02016c84Y *) &a0->mUnk_08, 1, data_ov002_021247d8[v2], (void *) a0->mUnk_287c[v2],
                           0);
             func_02016f68((struct Unk02016c84Y *) &a0->mUnk_08, 1, data_ov002_021247bc[v2], (void *) a0->mUnk_2898[v2],

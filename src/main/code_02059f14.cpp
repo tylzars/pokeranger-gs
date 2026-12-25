@@ -916,8 +916,8 @@ struct Unk02059f14B {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void func_0205a2a8(void *p, s32 a1, s32 a2) {
-    struct Unk020b617c_3 *a0 = (struct Unk020b617c_3 *) p;
+void CPlayerGauge::func_0205a2a8(s32 a1, s32 a2) {
+    struct Unk020b617c_3 *a0 = (struct Unk020b617c_3 *) this;
     s32 v4;
     s32 v5;
 
@@ -966,12 +966,12 @@ void func_0205a3a4(struct Unk0205a3a4Z *a0, s32 a1) {
 }
 
 void CPlayerGauge::func_0205a3b0(s32 a1, s32 a2) {
-    ::func_0205a2a8(this, a2, 0);
+    func_0205a2a8(a2, 0);
     func_02051784((struct Unk02051784Z *) &mUnk_2b54, 1, mUnk_2dc0);
     mUnk_2b54.func_v22(0, 0x78, 0);
 }
 
-void func_0205a400(struct CPlayerGauge *a0, s32 a1) {
+void CPlayerGauge::func_0205a400(s32 a1) {
     s32 v1;
     s32 v5;
     s32 v3;
@@ -979,33 +979,33 @@ void func_0205a400(struct CPlayerGauge *a0, s32 a1) {
     CActor *v6;
     UnkStruct_020596a0B *v7;
 
-    a0->mUnk_1608 = a1;
+    mUnk_1608 = a1;
     v1 = (s32) a1 + 5;
-    a0->mUnk_14[0].mUnk_130 = v1;
-    a0->mUnk_14[1].mUnk_130 = (s32) a1 + 1;
-    a0->mUnk_14[2].mUnk_130 = (s32) a1 + 2;
-    a0->mUnk_14[3].mUnk_130 = (s32) a1 + 3;
-    a0->mUnk_14[4].mUnk_130 = (s32) a1 + 4;
+    mUnk_14[0].mUnk_130 = v1;
+    mUnk_14[1].mUnk_130 = (s32) a1 + 1;
+    mUnk_14[2].mUnk_130 = (s32) a1 + 2;
+    mUnk_14[3].mUnk_130 = (s32) a1 + 3;
+    mUnk_14[4].mUnk_130 = (s32) a1 + 4;
     v2 = (s32) a1 + 6;
-    a0->mUnk_14[7].mUnk_130 = v2;
-    a0->mUnk_14[5].mUnk_130 = (s32) a1 + 7;
-    a0->mUnk_14[8].mUnk_130 = (s32) a1 + 8;
+    mUnk_14[7].mUnk_130 = v2;
+    mUnk_14[5].mUnk_130 = (s32) a1 + 7;
+    mUnk_14[8].mUnk_130 = (s32) a1 + 8;
     v3 = (s32) a1 + 0xa;
-    a0->mUnk_14[6].mUnk_130 = (s32) a1 + 9;
-    a0->mUnk_14[9].mUnk_130 = v3;
-    func_0205b294((struct Unk0205b294 *) &a0->mUnk_1670, v3);
-    func_0205b294((struct Unk0205b294 *) &a0->mUnk_1c44, (a1 + 0xa));
-    a0->mUnk_2b54.mUnk_130 = v1;
-    a0->mUnk_1430.mUnk_130 = v3;
-    a0->mUnk_125c.mUnk_130 = v3;
+    mUnk_14[6].mUnk_130 = (s32) a1 + 9;
+    mUnk_14[9].mUnk_130 = v3;
+    func_0205b294((struct Unk0205b294 *) &mUnk_1670, v3);
+    func_0205b294((struct Unk0205b294 *) &mUnk_1c44, (a1 + 0xa));
+    mUnk_2b54.mUnk_130 = v1;
+    mUnk_1430.mUnk_130 = v3;
+    mUnk_125c.mUnk_130 = v3;
     for (v5 = 0; v5 < 5; v5++) {
-        a0->mUnk_2230[v5].mUnk_130 = v1;
+        mUnk_2230[v5].mUnk_130 = v1;
     }
-    v6 = a0->mUnk_221c;
+    v6 = mUnk_221c;
     if (v6 != 0) {
         v6->mUnk_130 = v2;
     }
-    v7 = a0->mUnk_2218;
+    v7 = mUnk_2218;
     if (v7 != 0) {
         v7->mUnk_04 = a1;
     }
@@ -1037,7 +1037,7 @@ void func_0205a4f4(struct CPlayerGauge *a0, s32 a1) {
                     return;
                 }
                 func_02010668((void *) &a0->mUnk_125c, (void *) v1, 0);
-                if (func_0205a7c0((struct Unk0205a7c0Z *) a0, 1) != 0) {
+                if (((CPlayerGauge *) a0)->func_0205a7c0(1) != 0) {
                     (&a0->mUnk_125c)->func_v5(1, 1);
                     return;
                 }
@@ -1049,7 +1049,7 @@ void func_0205a4f4(struct CPlayerGauge *a0, s32 a1) {
                     return;
                 }
                 func_02010668((void *) &a0->mUnk_125c, (void *) v3, 0);
-                if (func_0205a7c0((struct Unk0205a7c0Z *) a0, 1) != 0) {
+                if (((CPlayerGauge *) a0)->func_0205a7c0(1) != 0) {
                     (&a0->mUnk_125c)->func_v5(1, 1);
                     return;
                 }
@@ -1080,12 +1080,12 @@ void func_0205a4f4(struct CPlayerGauge *a0, s32 a1) {
     }
 }
 
-void func_0205a68c(struct CPlayerGauge *a0, s32 a1) {
-    a0->mUnk_160d = a1;
-    func_0205a828(a0, a0->mUnk_1610);
+void CPlayerGauge::func_0205a68c(s32 a1) {
+    mUnk_160d = a1;
+    func_0205a828(this, mUnk_1610);
 }
 
-void func_0205a6a4(struct CPlayerGauge *a0, s32 a1, s32 a2) {
+void CPlayerGauge::func_0205a6a4(s32 a1, s32 a2) {
     CActor *v1;
     CActor *v2;
     CActor *v3;
@@ -1093,13 +1093,13 @@ void func_0205a6a4(struct CPlayerGauge *a0, s32 a1, s32 a2) {
 
     if (a1 == 1) {
         if (a2 == 1) {
-            a0->mUnk_1624 = a0->mUnk_1624 & ~1;
-            v1 = &a0->mUnk_125c;
+            mUnk_1624 = mUnk_1624 & ~1;
+            v1 = &mUnk_125c;
             v1->func_v5(1, 1);
         } else {
-            a0->mUnk_1624 = a0->mUnk_1624 | 1;
-            if (func_020109d8((struct Unk020109d8Z *) &a0->mUnk_125c, 4) != 0) {
-                v2 = &a0->mUnk_125c;
+            mUnk_1624 = mUnk_1624 | 1;
+            if (func_020109d8((struct Unk020109d8Z *) &mUnk_125c, 4) != 0) {
+                v2 = &mUnk_125c;
                 v2->func_v5(4, 1);
             }
         }
@@ -1108,28 +1108,28 @@ void func_0205a6a4(struct CPlayerGauge *a0, s32 a1, s32 a2) {
         return;
     }
     if (a2 == 1) {
-        a0->mUnk_1624 = a0->mUnk_1624 & ~2;
-        v3 = &a0->mUnk_1430;
+        mUnk_1624 = mUnk_1624 & ~2;
+        v3 = &mUnk_1430;
         v3->func_v5(1, 1);
         return;
     }
-    a0->mUnk_1624 = a0->mUnk_1624 | 2;
-    if (func_020109d8((struct Unk020109d8Z *) &a0->mUnk_1430, 4) == 0) {
+    mUnk_1624 = mUnk_1624 | 2;
+    if (func_020109d8((struct Unk020109d8Z *) &mUnk_1430, 4) == 0) {
         return;
     }
-    v4 = &a0->mUnk_1430;
+    v4 = &mUnk_1430;
     v4->func_v5(4, 1);
 }
 
-s32 func_0205a7c0(struct Unk0205a7c0Z *a0, s32 a1) {
+s32 CPlayerGauge::func_0205a7c0(s32 a1) {
     if (a1 == 1) {
-        if ((a0->mUnk_1624 & 1) == 0 && (a0->mUnk_160d & 2) != 0) {
+        if ((mUnk_1624 & 1) == 0 && (mUnk_160d & 2) != 0) {
             return 1;
         }
         return 0;
     }
     if (a1 == 2) {
-        if ((a0->mUnk_1624 & 2) == 0 && (a0->mUnk_160d & 1) != 0) {
+        if ((mUnk_1624 & 2) == 0 && (mUnk_160d & 1) != 0) {
             return 1;
         }
         return 0;
@@ -1174,7 +1174,8 @@ void CPlayerGauge::func_0205a868(s32 a1) {
     mUnk_2230[4].func_v5(1 << v2 % 10, 0);
 }
 
-void func_0205a9d8(struct Unk0205a9d8 *a0) {
+void CPlayerGauge::func_0205a9d8() {
+    struct Unk0205a9d8 *a0 = (struct Unk0205a9d8 *) this;
     struct Unk0205a9d8B *v1;
 
     a0->mUnk_2224 = 0x78;

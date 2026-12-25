@@ -960,7 +960,7 @@ void CRetryScene::func_v3() {
 }
 
 void CRetryScene::func_v7(s32 a1) {
-    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
+    data_020b4da4.func_0201d6b4();
 }
 
 struct Unkov033_020d0678Z {

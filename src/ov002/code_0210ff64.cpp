@@ -902,12 +902,12 @@ void CCommuFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
             }
             break;
         case 2:
-            ((s32(*)(...)) func_020028bc)((*(struct Unk020aa2d4_4 **) &data_020aa2d4));
-            func_02002960((*(struct Unk020aa2d4_4 **) &data_020aa2d4), 0, data_ov002_021251b0, 0x55,
-                          data_ov002_02125160);
+            ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_4 **) &data_020aa2d4)))->func_020028bc();
+            ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_4 **) &data_020aa2d4)))
+                ->func_02002960(0, (void *) data_ov002_021251b0, 0x55, (void *) data_ov002_02125160);
             ((UnkVirtuals *) a1)->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
-            func_ov002_0210dc4c(a1, v2);
+            ((CFieldContext *) a1)->func_ov002_0210dc4c(v2);
             v5 = (Unkov002_02110c74X *) (((UnkVirtuals *) v1)->func_v11());
             v1->mUnk_894 = v5->mUnk_00;
             v1->mUnk_898 = v5->mUnk_04;
@@ -921,8 +921,8 @@ void CCommuFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
                 func_0204c16c((struct Unk0204c16c *) v7, *v8 >> 0xc,
                               *(s32 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11() + 4) >> 0xc);
             }
-            func_02002960((*(struct Unk020aa2d4_4 **) &data_020aa2d4), 1, data_ov002_021251b0, 0x6c,
-                          data_ov002_02125160);
+            ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_4 **) &data_020aa2d4)))
+                ->func_02002960(1, (void *) data_ov002_021251b0, 0x6c, (void *) data_ov002_02125160);
             mUnk_10 = 3;
             break;
         case 3:
@@ -1236,8 +1236,6 @@ struct Unkov002_02111658G {
     /* 2394 */ s32 mUnk_2394;
 };
 
-void func_ov002_02111950(CCommuFieldToCaptureState *a0);
-
 void CCommuFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
     UnkStruct_020422a4 *v1;
@@ -1255,7 +1253,7 @@ void CCommuFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
             struct Unk020b8838 *q = &data_020b8838[v5];
             q->mUnk_00 = q->mUnk_00 & ~0xff000000 | 0x7000000;
             q->mUnk_0c = v3;
-            func_ov002_02111950((CCommuFieldToCaptureState *) this);
+            func_ov002_02111950();
             break;
         case 1:
             if (v0->func_02022664(0) != 0) {

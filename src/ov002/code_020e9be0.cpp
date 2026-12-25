@@ -69,7 +69,7 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, void *a2) {
                     } else {
                         mUnk_134 = a->mUnk_838->mUnk_28;
                     }
-                    func_ov002_020fa110(a);
+                    ((CFieldPokemon *) a)->func_ov002_020fa110();
                     mUnk_144 = 3;
                 case 3:
                     mUnk_134 += a1;

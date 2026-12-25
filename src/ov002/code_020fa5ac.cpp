@@ -954,7 +954,9 @@ void CFieldPokemon::func_v39() {
     v2 = (CMapPlacementDataLayerFloorAttribute *) func_0203fdd8(
         (struct Unk0203f8f4Z *) ((u8 *) data_ov002_021260e0 + 0x1f74), 8);
     if (v2 != 0) {
-        v1 = func_02040d1c(v2, func_02040df8(v2, (struct Unk02040860 *) func_v11()));
+        v1 = ((CMapPlacementDataLayerFloorAttribute *) v2)
+                 ->func_02040d1c(
+                     ((CMapPlacementDataLayerFloorAttribute *) v2)->func_02040df8((struct Unk02040860 *) func_v11()));
     }
     UnkStruct_02023088 b;
     v3 = (struct Unkov002_020fac80 *) func_v11();
@@ -964,13 +966,13 @@ void CFieldPokemon::func_v39() {
         case 2:
         case 5:
             b.mUnk_02 = 0x90;
-            func_020237f0(&data_020b6468, &b);
+            data_020b6468.func_020237f0((UnkStruct_02023088 *) (&b));
             b.mUnk_02 = 0x91;
-            func_020237f0(&data_020b6468, &b);
+            data_020b6468.func_020237f0((UnkStruct_02023088 *) (&b));
             break;
         case 1:
             b.mUnk_02 = 0x8e;
-            func_020237f0(&data_020b6468, &b);
+            data_020b6468.func_020237f0((UnkStruct_02023088 *) (&b));
             break;
         case 0:
         case 3:
@@ -979,7 +981,7 @@ void CFieldPokemon::func_v39() {
         case 9:
         case 0xb:
             b.mUnk_02 = 0x8d;
-            func_020237f0(&data_020b6468, &b);
+            data_020b6468.func_020237f0((UnkStruct_02023088 *) (&b));
             break;
         case 6:
         case 7:
@@ -1251,7 +1253,7 @@ void func_ov002_020fb074(struct Unkov002_020fb074 *a0) {
 }
 
 void CFieldPokemon::func_v23() {
-    func_ov002_020fa110(this);
+    func_ov002_020fa110();
 }
 
 void CFieldPokemon::func_v36(s32 a1) {

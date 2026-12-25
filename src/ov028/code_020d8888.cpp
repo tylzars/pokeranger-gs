@@ -1049,7 +1049,7 @@ void CDemoWaterState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     mUnk_0c.mUnk_04 = 0x80000000;
     a1->mUnk_08 = 0x100000;
     a1->mUnk_0c = 0x270000;
-    func_ov028_020d6184(&mUnk_0c, 0, 1, 0, 0x100, 0x2f0);
+    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6184(0, 1, 0, 0x100, 0x2f0);
     mUnk_0c.func_ov028_020d7820(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
     pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
@@ -1103,7 +1103,7 @@ void CDemoWaterState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
 }
 
 void CDemoWaterState::func_v5(struct Unkov028_020d8fd8Z *a1) {
-    func_ov028_020d63a8(&mUnk_0c);
+    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d63a8();
     func_0200e978(&a1->mUnk_17c);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
 }
@@ -1230,7 +1230,7 @@ void CDemoSkyState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
 
 void CDemoSkyState::func_v5(struct Unkov028_020d8fd8Z *a1) {
     func_0200e978(&a1->mUnk_17c);
-    func_ov028_020d59fc((CDemoTextureDataManage *) &a1->mUnk_1b4);
+    ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
 }
@@ -1346,7 +1346,7 @@ void CDemoTitleState::func_v4() {}
 
 void CDemoTitleState::func_ov028_020d91f4(struct Unkov028_020d8fd8Z *a1) {
     func_0200e978(&a1->mUnk_17c);
-    func_ov028_020d59fc((CDemoTextureDataManage *) &a1->mUnk_1b4);
+    ((CDemoTextureDataManage *) &a1->mUnk_1b4)->func_ov028_020d59fc();
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
 }

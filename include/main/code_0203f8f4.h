@@ -119,6 +119,8 @@ public:
     virtual void func_v4();
     s32 func_02040860(struct Unk02040860 *a1, struct Unk02040d48C *a2);
     s32 func_020408e0(struct Unk02040d48C *a1);
+    s32 func_02040834(s32 a1);
+    s32 func_02040910(struct Unk02040860 *a1);
 
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

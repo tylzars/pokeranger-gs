@@ -33,6 +33,13 @@ public:
         : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0), mUnk_14(3), mUnk_18(0), mUnk_1c(-1), mUnk_20(-1), mUnk_24(0) {
     }
     virtual ~CDemoTextureDataManage();
+    void func_ov028_020d576c(s32 a1);
+    void func_ov028_020d57a4();
+    struct Unkov028_020d59a0Z *func_ov028_020d57d8(s32 a1);
+    struct Unkov028_020d59a0Z *func_ov028_020d5854(s32 a1);
+    struct Unkov028_020d59a0Z *func_ov028_020d5954(s32 a1);
+    void func_ov028_020d59a0(struct Unkov028_020d59a0Z *a1);
+    void func_ov028_020d59fc();
 
     /* 04 */ struct Unkov028_020d59a0Z **mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -53,18 +60,6 @@ struct Unkov028_020d5a4c {
     /* 0 */ s32 mUnk_00;
 };
 
-void func_ov028_020d4e70(CDemoObject *a0, s32 a1, s32 a2);
-void func_ov028_020d4efc(CDemoObject *a0, s32 a1, s32 a2);
-void func_ov028_020d4f94(CDemoObject *a0, s32 a1, s32 a2);
-void func_ov028_020d5168(CDemoObject *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov028_020d548c(CDemoActor *a0, s32 a1);
-void func_ov028_020d576c(CDemoTextureDataManage *a0, s32 a1);
-void func_ov028_020d57a4(CDemoTextureDataManage *a0);
-struct Unkov028_020d59a0Z *func_ov028_020d57d8(CDemoTextureDataManage *a0, s32 a1);
-struct Unkov028_020d59a0Z *func_ov028_020d5854(CDemoTextureDataManage *a0, s32 a1);
-struct Unkov028_020d59a0Z *func_ov028_020d5954(CDemoTextureDataManage *a0, s32 a1);
-void func_ov028_020d59a0(CDemoTextureDataManage *a0, struct Unkov028_020d59a0Z *a1);
-void func_ov028_020d59fc(CDemoTextureDataManage *a0);
 void func_ov028_020d5a64(u8 *a0);
 void func_ov028_020d5a68(s32 a0);
 void func_ov028_020d5a84(void);

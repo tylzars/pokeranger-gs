@@ -87,6 +87,8 @@ public:
     virtual void func_v4(CFieldContext *a1);
     virtual void func_v0(s32 a1, s32 a2);
     virtual ~CCommuFieldTargetClearState();
+    void func_ov002_021120e0();
+    s32 func_ov002_021124b0();
 
     /* 008 */ class CFieldPokemon *mUnk_08;
     /* 00c */ class CActor *mUnk_0c;
@@ -219,6 +221,4 @@ struct Unkov002_02112280 {
 };
 
 void func_ov002_021119a8(void);
-void func_ov002_021120e0(CCommuFieldTargetClearState *a0);
 s32 func_ov002_021120fc(CCommuFieldTargetClearState *a0, CCommuContext *a1);
-s32 func_ov002_021124b0(struct Unkov002_02112280 *a0);

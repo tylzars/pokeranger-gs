@@ -16,9 +16,9 @@ _Z19func_ov015_020d1198P18Unkov015_020d1198Yi kind:function(arm,size=0x1e8) addr
 _ZN11CQuestScene19func_ov015_020d1380Ei kind:function(arm,size=0x30) addr:0x020d1380
 _ZN11CQuestScene19func_ov015_020d13b0Ei kind:function(arm,size=0x2c) addr:0x020d13b0
 _ZN11CQuestScene19func_ov015_020d13dcEv kind:function(arm,size=0x80) addr:0x020d13dc
-_Z19func_ov015_020d145cP11CQuestScenei kind:function(arm,size=0x19c) addr:0x020d145c
+_ZN11CQuestScene19func_ov015_020d145cEi kind:function(arm,size=0x19c) addr:0x020d145c
 _Z19func_ov015_020d15f8P17Unkov015_020d15f8 kind:function(arm,size=0xec) addr:0x020d15f8
-_Z19func_ov015_020d16e4P11CQuestScene kind:function(arm,size=0x11c) addr:0x020d16e4
+_ZN11CQuestScene19func_ov015_020d16e4Ev kind:function(arm,size=0x11c) addr:0x020d16e4
 _Z19func_ov015_020d1800P17Unkov015_020d1800 kind:function(arm,size=0x2c8) addr:0x020d1800
 _ZTI11CQuestScene kind:data(any) addr:0x020d1ae0
 data_ov015_020d1aec kind:data(any) addr:0x020d1aec

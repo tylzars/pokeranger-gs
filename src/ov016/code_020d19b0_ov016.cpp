@@ -830,7 +830,8 @@ void CFieldMenuSuspendScene::func_v10() {
 
     v1 = (*(struct Unk020aa2d4_17 **) &data_020aa2d4)->mUnk_08;
     ((struct Unkov016_020d1c20 *) this)->mUnk_24e0 = 0;
-    func_02002960((*(struct Unk020aa2d4_17 **) &data_020aa2d4), 0, data_ov016_020d217c, 0x79, data_ov016_020d2110);
+    ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_17 **) &data_020aa2d4)))
+        ->func_02002960(0, (void *) data_ov016_020d217c, 0x79, (void *) data_ov016_020d2110);
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x10000eb);
@@ -840,7 +841,8 @@ void CFieldMenuSuspendScene::func_v10() {
     ((Unk0205f6d4 *) ((struct Unkov016_020d1c20 *) this)->mUnk_2398)->func_0205f88c();
     data_020bd32c.func_0205e43c(0, 0);
     func_020228ec((struct Unk020228ec *) (struct Unk020b6208_8 *) func_020227d8(), 0x41);
-    func_02002960((*(struct Unk020aa2d4_17 **) &data_020aa2d4), v1, data_ov016_020d217c, 0x9b, data_ov016_020d2110);
+    ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_17 **) &data_020aa2d4)))
+        ->func_02002960(v1, data_ov016_020d217c, 0x9b, data_ov016_020d2110);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     data_020b61b0.func_020224f0(0, 0x1e, 1);
@@ -905,5 +907,5 @@ void CFieldMenuSuspendScene::func_v5() {
 
 void CFieldMenuSuspendScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) &mUnk_10);
-    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
+    data_020b4da4.func_0201d6b4();
 }

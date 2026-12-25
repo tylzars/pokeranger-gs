@@ -62,7 +62,7 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             p->func_v5(1, 0);
             p->func_02010a04(1, 0);
             p->func_02010968(0x4000);
-            func_ov002_020f9d0c(p, c->mUnk_4a, c->mUnk_4b, c->mUnk_4c, c->mUnk_4d);
+            ((CFieldPokemon *) p)->func_ov002_020f9d0c(c->mUnk_4a, c->mUnk_4b, c->mUnk_4c, c->mUnk_4d);
             p->mUnk_85c = b;
             p->mUnk_148.mUnk_8a = 2;
             p->mUnk_860_3 = 1;
@@ -99,7 +99,7 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             p->func_v5(1, 0);
             p->func_02010a04(1, 0);
             p->func_02010968(0x4000);
-            func_ov002_020f9d0c(p, c->mUnk_4a, c->mUnk_4b, c->mUnk_4c, c->mUnk_4d);
+            ((CFieldPokemon *) p)->func_ov002_020f9d0c(c->mUnk_4a, c->mUnk_4b, c->mUnk_4c, c->mUnk_4d);
             p->mUnk_85c = d;
             p->mUnk_148.mUnk_8a = 4;
             p->mUnk_824.mUnk_0c = 0x4000;

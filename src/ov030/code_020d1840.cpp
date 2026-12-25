@@ -181,7 +181,8 @@ void func_ov030_020d1ecc(struct Unkov030_020d1ecc *a0, s32 a1) {
     } while (v1 < v2);
 }
 
-void func_ov030_020d1f18(struct Unkov030_020d1f18W *a0, s32 a1) {
+void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
+    struct Unkov030_020d1f18W *a0 = (struct Unkov030_020d1f18W *) this;
     void *v1 = &data_020aa770;
     void *v2;
     s32 v3;
@@ -247,7 +248,8 @@ struct Unkov030_020d21e8X {
 };
 
 // non-matching: regs, sched
-void func_ov030_020d21e8(struct Unkov030_020d21e8Y *a0) {
+void CSignMemoListState::func_ov030_020d21e8() {
+    struct Unkov030_020d21e8Y *a0 = (struct Unkov030_020d21e8Y *) this;
     s32 v1;
     struct Unkov030_020d21e8Z *v2;
     s32 v3;

@@ -117,7 +117,7 @@ void CSignScene::func_v9() {
 }
 
 void CSignScene::func_v10() {
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov007_020d254c, 0xde, data_ov007_020d24fc);
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov007_020d254c, 0xde, data_ov007_020d24fc);
     mUnk_10.func_0201fad4(0x230f, 0x2310);
     mUnk_58f4 = 0;
     mUnk_58f8 = -1;
@@ -144,7 +144,7 @@ void CSignScene::func_v10() {
         b->func_0200910c(0x100010b);
     }
     func_ov007_020d1ebc();
-    func_0204efcc(&data_020bd2ac, mUnk_58f8);
+    data_020bd2ac.func_0204efcc(mUnk_58f8);
     data_020b7b38.func_020419e8(0x1a04, 0x1a05);
     switch (mUnk_591c) {
         case 0:

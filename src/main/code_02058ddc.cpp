@@ -147,7 +147,7 @@ BOOL func_02058ddc(struct Unk02058ddc *a0) {
     a0->mUnk_1430.mUnk_128 = 1;
     a0->mUnk_2b54.mUnk_128 = 1;
     func_0205a828((CPlayerGauge *) a0, 0);
-    func_0205a400((struct CPlayerGauge *) a0, a0->mUnk_1608);
+    ((CPlayerGauge *) a0)->func_0205a400(a0->mUnk_1608);
     a0->mUnk_14[9].func_02010668(v3, 0);
     a0->mUnk_14[9].func_v5(0x400, 0);
     a0->mUnk_14[9].mUnk_128 = 1;

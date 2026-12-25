@@ -54,6 +54,3 @@ struct Unkov002_0210c978V {
     /* 00 */ struct Unkov002_0210c978X mUnk_00[3];
     /* 2a */ u8 pad_2a[0x16];
 };
-
-void func_ov002_0210c5e8(CCommuPokemonManage *a0, struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3);
-void func_ov002_0210cd4c(CCommuPokemonManage *a0, s32 a1, struct Unk020bd31c *a2);

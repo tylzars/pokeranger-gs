@@ -95,7 +95,7 @@ s32 func_ov018_020d1e54(s32 a0) {
                         return 0;
                     }
                     if (o->m14 != j || o->m18 != i) {
-                        func_ov018_020d190c((void *) a0, j, i);
+                        ((CStylerCustomScene *) a0)->func_ov018_020d190c(j, i);
                     }
                     if (o->m18 < 7) {
                         func_ov018_020d2a0c((struct Unkov018_020d2a0cY *) a0);
@@ -338,7 +338,7 @@ void CStylerCustomScene::func_ov018_020d2198() {
     if (v1 > 0) {
         return;
     }
-    func_ov018_020d190c(this, 0, 0);
+    func_ov018_020d190c(0, 0);
     func_ov018_020d2b80();
     mUnk_10 = 0;
 }

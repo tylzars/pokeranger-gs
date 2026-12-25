@@ -10,9 +10,9 @@ _ZN18CPlayerStatusScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d17b4
 _ZN18CPlayerStatusScene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d17b8
 _Z19func_ov017_020d17c8iiiittttt kind:function(arm,size=0x54) addr:0x020d17c8
 _ZN18CPlayerStatusScene19func_ov017_020d181cEv kind:function(arm,size=0x7c) addr:0x020d181c
-_Z19func_ov017_020d1898P18CPlayerStatusScene kind:function(arm,size=0x220) addr:0x020d1898
+_ZN18CPlayerStatusScene19func_ov017_020d1898Ev kind:function(arm,size=0x220) addr:0x020d1898
 _ZN18CPlayerStatusScene19func_ov017_020d1ab8Ev kind:function(arm,size=0x7c) addr:0x020d1ab8
-_Z19func_ov017_020d1b34P18CPlayerStatusScene kind:function(arm,size=0x2c4) addr:0x020d1b34
+_ZN18CPlayerStatusScene19func_ov017_020d1b34Ev kind:function(arm,size=0x2c4) addr:0x020d1b34
 _Z19func_ov017_020d1df8P18CPlayerStatusSceneii kind:function(arm,size=0x3c) addr:0x020d1df8
 _Z19func_ov017_020d1e34P18CPlayerStatusSceneii kind:function(arm,size=0x40) addr:0x020d1e34
 @4340 kind:data(any) addr:0x020d1e74 local

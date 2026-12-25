@@ -582,7 +582,7 @@ void func_0201046c(struct Unk0201046cY *a0, s32 a1) {
         a0->mUnk_134 = a0->mUnk_138 = 0;
     }
     if (a0->mUnk_120 == 2 && (v11 = a0->mUnk_140)) {
-        func_02010980((CActor *) a0, (struct Unk02010980_2 *) v11->func_v11());
+        ((CActor *) a0)->func_02010980((struct Unk02010980_2 *) v11->func_v11());
     }
     if ((a0->mUnk_f0 & 0x80000000) != 0) {
         func_02013b3c((struct Unk02013b3c_2 *) &a0->mUnk_f0, a1);

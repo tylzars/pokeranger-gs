@@ -993,7 +993,7 @@ void CFieldContext::func_v10() {
     data_ov002_02129918 = 0;
     data_ov002_02129914.mUnk_00 = 0;
     data_ov002_0212991c.mUnk_00 = 0;
-    func_02023108((struct Unk020b6468_11 *) &data_020b6468);
+    data_020b6468.func_02023108();
     ((UnkStruct_020d3894 *) &a0->mUnk_b0)->func_ov002_020d3bc8();
     func_ov002_021048f4((UnkStruct_0210132c *) &data_ov002_02126158.mUnk_08);
     func_ov002_020d87d4((struct Unkov002_020d87d4X_2 *) a0);

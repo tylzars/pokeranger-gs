@@ -109,7 +109,7 @@ void CRangerNetScene::func_ov027_020df73c(s32 a1) {
         case 0:
             func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0x17, 0);
             func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0x18, 0);
-            func_02062414((struct Unk02062414Z *) this);
+            func_02062414();
             break;
         case 1:
             func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0x17, 0);

@@ -88,7 +88,7 @@ void CFieldChargeState::func_v1(CFieldContext *a1, s32 a2) {
             }
             break;
         case 6:
-            func_ov002_020fa110(mUnk_64);
+            ((CFieldPokemon *) mUnk_64)->func_ov002_020fa110();
             mUnk_64->func_v7();
             mUnk_5c->func_v6();
             mUnk_5c->func_v5(8, 0);

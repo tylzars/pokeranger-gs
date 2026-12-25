@@ -280,7 +280,7 @@ s32 CFieldScene::func_v2() {
         ((struct Unkov002_020d31d4B *) &((struct Unkov002_020d31d4C *) &data_020bd32c)
              ->mUnk_00[((struct Unkov002_020d31d4C *) &data_020bd32c)->mUnk_04])
             ->mUnk_2c = c;
-        func_0201d5b4((u8 *) &data_020b4da4);
+        ((UnkStruct_020b4da4 *) &data_020b4da4)->func_0201d5b4();
         r = ::func_ov002_020d337c(this, mUnk_14, 0);
     } else {
         data_020ab588.mUnk_97fc.mUnk_00_0 = 0;
@@ -330,14 +330,16 @@ void CFieldScene::func_ov002_020d2f70(s32 a1, s32 a2) {
     v1->mUnk_5a = mUnk_14->func_v11(-1)->func_v11()->mUnk_00 >> 0xc;
     v1->mUnk_5c = mUnk_14->func_v11(-1)->func_v11()->mUnk_04 >> 0xc;
     mUnk_14->func_v9((struct Unk02022d24Y *) v1);
-    func_02002960(data_020aa2d4, 1, (u8 *) ((s32) data_ov002_02120908), 0x2b5, (u8 *) ((s32) data_ov002_02120880));
+    ((CBinaryFileLoadManage *) data_020aa2d4)
+        ->func_02002960(1, (u8 *) ((s32) data_ov002_02120908), 0x2b5, (u8 *) ((s32) data_ov002_02120880));
 }
 
 void CFieldScene::func_v12() {
     CFieldState *v1;
 
-    func_020028bc((struct Unk020028bcY *) data_020aa2d4);
-    func_02002960(data_020aa2d4, 0, (u8 *) ((s32) data_ov002_02120908), 0x2c6, (u8 *) ((s32) data_ov002_021208b8));
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_020028bc();
+    ((CBinaryFileLoadManage *) data_020aa2d4)
+        ->func_02002960(0, (u8 *) ((s32) data_ov002_02120908), 0x2c6, (u8 *) ((s32) data_ov002_021208b8));
     v1 = mUnk_10;
     if (v1 != 0) {
         v1->func_v4(mUnk_14);
@@ -352,7 +354,7 @@ void CFieldScene::func_v12() {
     func_02009094(&data_020aa770);
     func_ov002_020d3fac();
     data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
-    func_0205f410((void *) ((s32) &data_020bd444));
+    ((UnkStruct_020bd444 *) (((s32) &data_020bd444)))->func_0205f410();
 }
 
 static inline void func_ov002_020d31d4_inline(struct Unk020031ac a0) {
@@ -624,7 +626,7 @@ void CFieldScene::func_v4() {
 void CFieldScene::func_v7(s32 a1) {
     CFieldContext *v1;
 
-    func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
+    ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
     v1 = mUnk_14;
     if (v1 == 0) {
         return;

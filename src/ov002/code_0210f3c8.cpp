@@ -74,7 +74,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
 
     struct Unk0205f25c *h = g->func_0205f25c(a2);
 
-    func_ov002_020f9d0c(f, h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
+    ((CFieldPokemon *) f)->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
     f->mUnk_838 = h;
     f->mUnk_f0.mUnk_04 = h->mUnk_53 << 12;
     f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);

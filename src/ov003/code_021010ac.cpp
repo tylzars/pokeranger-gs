@@ -86,7 +86,7 @@ void CSkyContext::func_v7() {
         (*v3)->mUnk_1c(v3);
     }
     if ((a0->mUnk_222c & 0x8000) != 0) {
-        func_ov003_02115114((UnkStruct_ov003_02114138 *) &a0->mUnk_128c);
+        ((UnkStruct_ov003_02114138 *) &a0->mUnk_128c)->func_ov003_02115114();
     }
     if ((a0->mUnk_222c & 0x2000) != 0) {
         func_ov003_02114090((struct Unkov003_02114090 *) &a0->mUnk_e60);

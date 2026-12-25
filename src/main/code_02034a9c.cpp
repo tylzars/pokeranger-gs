@@ -227,7 +227,7 @@ void CEnvEffectSnow::func_v29() {
             }
         }
     }
-    a0->mUnk_9e = func_020331c4((struct Unk020331c4 *) a0);
+    a0->mUnk_9e = ((CEnvEffMassPrimBase *) a0)->func_020331c4();
     a0->mUnk_184 = a0->mUnk_184 + 1;
     a0->mUnk_f4 = a0->mUnk_f4 + 1;
 }
@@ -416,11 +416,11 @@ struct Unk02034e8cU {
 };
 
 void CEnvEffectSnow::func_v24(s32 a1) {
-    func_020330b8((struct Unk020292c4 *) this, 0, a1);
+    func_020330b8(0, a1);
 }
 
 void CEnvEffectSnow::func_v23(s32 a1) {
-    func_020330b8((struct Unk020292c4 *) this, 1, a1);
+    func_020330b8(1, a1);
 }
 
 void CEnvEffectSnow::func_v28() {}

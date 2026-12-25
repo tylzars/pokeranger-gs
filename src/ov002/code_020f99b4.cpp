@@ -1289,11 +1289,11 @@ void CFieldPokemon::func_v2(s32 a1) {
     v13(v12, &sp0);
 }
 
-void func_ov002_020f9d0c(CFieldPokemon *a, s32 b, s32 c, s32 d, s32 e) {
-    a->mUnk_814.mUnk_00 = (b << 12) - ((d << 12) >> 1);
-    a->mUnk_814.mUnk_04 = (c << 12) - ((e << 12) >> 1);
-    a->mUnk_814.mUnk_08 = d << 12;
-    a->mUnk_814.mUnk_0c = e << 12;
+void CFieldPokemon::func_ov002_020f9d0c(s32 b, s32 c, s32 d, s32 e) {
+    mUnk_814.mUnk_00 = (b << 12) - ((d << 12) >> 1);
+    mUnk_814.mUnk_04 = (c << 12) - ((e << 12) >> 1);
+    mUnk_814.mUnk_08 = d << 12;
+    mUnk_814.mUnk_0c = e << 12;
 }
 
 static inline BOOL func_ov002_020f9d40_inline(const struct Unkov002_020f99b4Z_2 &a, const struct Unk020031ac &b) {
@@ -1453,7 +1453,7 @@ s32 func_ov002_020f9ff8(struct Unkov002_020f9f84 *p0) {
 s32 func_ov002_020fa070(s32 a0, s32 a1) {
     switch (a1) {
         case 0:
-            func_0204f508(&((CFieldPokemon *) a0)->mUnk_1d8);
+            ((CActorIcon *) (&((CFieldPokemon *) a0)->mUnk_1d8))->func_0204f508();
             break;
         case 3:
             func_ov002_020fa0f4((struct Unkov002_020fa0f4Z *) a0, 1);
@@ -1482,13 +1482,13 @@ void func_ov002_020fa0f4(struct Unkov002_020fa0f4Z *p0, s32 a1) {
     if (a1 == a0->mUnk_1d8.mUnk_3b4) {
         return;
     }
-    func_0204f3a8(&a0->mUnk_1d8, a1);
+    ((CActorIcon *) &a0->mUnk_1d8)->func_0204f3a8(a1);
 }
 
-void func_ov002_020fa110(CFieldPokemon *a0) {
+void CFieldPokemon::func_ov002_020fa110() {
     struct Unk0205f25c *v1;
 
-    v1 = a0->mUnk_838;
+    v1 = mUnk_838;
     if (v1 == 0) {
         return;
     }

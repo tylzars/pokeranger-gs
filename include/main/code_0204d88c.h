@@ -47,10 +47,8 @@ struct Unk020b97ee {
 extern struct Unk020b97ee data_020b97ee[];
 extern struct Unk0202272c data_020bcf34;
 
-void func_0204d88c(struct Unk0204d278 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_0204decc(struct Unk01ff8050B **a0);
 struct Unk0204cd84_2;
 void func_0204da00(struct Unk0204cd84_2 *a0);
 void func_0204dcd0(struct Unk0204cd84_2 *a0, s32 a1);
 void func_0204e2d8(CCommuFieldUpperNormal *a0, UnkStruct_020422a4 *a1);
-void func_0204e1cc(CCommuFieldUpperNormal *a0, s32 a1, s32 a2);

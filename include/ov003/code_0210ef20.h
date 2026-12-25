@@ -66,6 +66,8 @@ public:
     virtual ~CSkyEnvEffect();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    void func_ov003_0210f230();
+    void func_ov003_0210f248();
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
@@ -85,6 +87,7 @@ public:
     virtual ~CSkyEnemyObjectManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
+    void func_ov003_0210f6e0(struct Unkov003_02122cd8 *a1);
 
     /* 14 */ s32 mUnk_14;
 };
@@ -113,10 +116,6 @@ struct Unkov003_0210f784C {
 void func_ov003_0210ef20(struct Unkov003_0210eda8 *a0);
 void func_ov003_0210f150(struct Unkov003_0210eda8 *a0);
 void func_ov003_0210f194(struct Unkov003_0210f194 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_0210f1c0(CSkyEnvEffectManage *a0);
-void func_ov003_0210f230(CSkyEnvEffect *a0);
-void func_ov003_0210f248(CSkyEnvEffect *a0);
 s32 func_ov003_0210f5c8(struct Unk020106e8 *a0, struct Unk0207178c *a1);
 void func_ov003_0210f5f0(struct Unkov003_0210f5f0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6);
-void func_ov003_0210f6e0(CSkyEnemyObjectManage *a0, struct Unkov003_02122cd8 *a1);
 void *func_ov003_0210f810(struct Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);

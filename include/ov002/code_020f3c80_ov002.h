@@ -27,6 +27,8 @@ public:
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v52();
     virtual s32 func_v53(s32 a1, s32 a2);
+    s32 func_ov002_020f460c(s32 a1);
+    void func_ov002_020f4670(s32 a1);
 
     /* 924 */ s32 mUnk_924;
     /* 928 */ s32 mUnk_928;
@@ -35,10 +37,3 @@ public:
 
 extern const s16 data_ov002_0211fadc[];
 extern const s16 data_ov002_0211fae2[];
-
-void func_ov002_020f3c80(CFieldTargetObjectSpout *a0, CFieldContext *a1);
-s32 func_ov002_020f3d9c(CFieldTargetObjectSpout *a0);
-s32 func_ov002_020f3dc4(CFieldTargetObjectSpout *a0, CFieldContext *a1);
-void func_ov002_020f40bc(CFieldTargetObjectSpout *a0, s32 a1);
-void func_ov002_020f4190(CFieldTargetObjectSpout *a0);
-void func_ov002_020f4670(CFieldTargetObjectTreasureBox *a0, s32 a1);

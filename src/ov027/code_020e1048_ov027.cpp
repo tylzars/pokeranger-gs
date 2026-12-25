@@ -21,6 +21,7 @@
 #include "code_02090620.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02016d6c.h"
+#include "ov027/code_020db65c_types.h"
 
 s32 func_ov027_020e169c(...);
 
@@ -206,7 +207,7 @@ UnkStruct_ov027_020e1754::UnkStruct_ov027_020e1754()
 }
 
 UnkStruct_ov027_020e1754::~UnkStruct_ov027_020e1754() {
-    func_ov027_020e1bd4((struct Unkov027_020e1bd4X *) this);
+    func_ov027_020e1bd4();
 }
 
 void func_ov027_020e17ec(struct Unkov027_020e17ec *a0, s32 a1, UnkStruct_02016094 *a2) {
@@ -234,7 +235,8 @@ void func_ov027_020e17ec(struct Unkov027_020e17ec *a0, s32 a1, UnkStruct_0201609
     a0->mUnk_04->func_02016d6c(0, 0x2f, 0);
 }
 
-void func_ov027_020e1bd4(struct Unkov027_020e1bd4X *a0) {
+void UnkStruct_ov027_020e1754::func_ov027_020e1bd4() {
+    struct Unkov027_020e1bd4X *a0 = (struct Unkov027_020e1bd4X *) this;
     s32 v1;
     struct Unkov027_020e1bd4Y **v2;
     struct Unkov027_020e1bd4Z **v3;

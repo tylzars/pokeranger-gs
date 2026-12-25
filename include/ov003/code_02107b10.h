@@ -79,6 +79,9 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5();
+    s32 func_ov003_02108580();
+    s32 func_ov003_02109000();
+    void func_ov003_02108424();
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
@@ -115,4 +118,3 @@ public:
 extern struct Unkov003_0211e228 *data_ov003_0211e228;
 
 struct Unkov003_0211e228 *func_ov003_02107e10(void);
-void func_ov003_02108424(struct Unkov003_02108344 *a0);

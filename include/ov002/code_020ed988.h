@@ -66,6 +66,8 @@ public:
     virtual void func_v51();
     virtual s32 func_v52();
     virtual s32 func_v53(s32 a1, s32 a2);
+    void func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_ov002_020ee218(s32 a1);
 
     /* 7f4 */ struct Unk0200327cB mUnk_7f4;
     /* 804 */ CFieldTouchable mUnk_804;
@@ -139,7 +141,3 @@ struct Unkov002_020f10c4D {
     /* 0 */ u8 pad_00[0xd];
     /* d */ u8 mUnk_0d;
 };
-
-void func_ov002_020edf6c(CFieldTargetObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_ov002_020ee100(CFieldTargetObject *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-void func_ov002_020ee218(void *a0, s32 a1);

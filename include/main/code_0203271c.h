@@ -75,6 +75,4 @@ extern const struct Unk0209bdb8 data_0209c0d2;
 void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0_6 *a1);
 void func_02032ed8(CEnvEffectRain *a0, s32 a1, s32 a2, s32 a3, u8 a4);
 void func_02032f8c(CEnvEffectRain *a0, s32 a1, struct Unk02032f8cB *a2, s32 a3);
-s32 func_020331c4(struct Unk020331c4 *a0);
-void func_020330b8(struct Unk020292c4 *a0, s32 a1, s32 a2);
 void func_02033214(s32 a0);

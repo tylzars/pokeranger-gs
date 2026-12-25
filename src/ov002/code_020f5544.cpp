@@ -1233,20 +1233,8 @@ void CFieldTargetObjectFallIcicle::func_v49(void *a1, s32 a2) {
     if (((CFieldPlayer *) v20)->func_v34(p.x, p.y, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
-    func_ov002_020ee218(a0, 0x1d);
+    ((CFieldTargetObject *) a0)->func_ov002_020ee218(0x1d);
 }
-
-struct Unkov002_020f5ad8Z {
-    /* 000 */ s32 pad_00[497];
-    /* 7c4 */ s32 mUnk_7c4;
-    /* 7c8 */ s32 mUnk_7c8;
-    /* 7cc */ s32 pad_7cc[36];
-    /* 85c */ u32 mUnk_85c;
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ s32 pad_864[48];
-    /* 924 */ s32 mUnk_924;
-    /* 928 */ s32 mUnk_928;
-};
 
 struct Unkov002_020f5ad8Y {
     /* 0000 */ s32 pad_00[1917];
@@ -1258,35 +1246,31 @@ struct Unkov002_020f5ad8X {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov002_020f5ad8(struct Unkov002_020f5ad8Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    s32 v1;
-    s32 v2;
+void CFieldTargetObjectFallIcicle::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
 
     if (a2 == 0xffff) {
         a2 = 0;
     }
-    v1 = a4;
     if (a3 == 0xffff) {
         a3 = 0x100;
     }
-    if (v1 == 0xffff) {
+    if (a4 == 0xffff) {
         a4 = 0x180;
     }
-    v2 = a4;
     if (a5 == 0xffff) {
         a5 = 4;
     }
     if (a6 == 0xffff) {
         a6 = 0x40;
     }
-    ((s32(*)(...)) func_ov002_020ee100)(a0, a1, a2, a3, v2, a5, a6);
-    a0->mUnk_7c4 = 0x4cc;
-    a0->mUnk_7c8 = 0x4cc;
-    a0->mUnk_928 = 0;
-    if ((*(struct Unkov002_020f5ad8X *) &data_020bd32c).mUnk_00->mUnk_1df4[data_020bd32c.mUnk_04] <= a0->mUnk_85c) {
-        a0->mUnk_924 = a0->mUnk_860;
+    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    mUnk_7c4 = 0x4cc;
+    mUnk_7c8 = 0x4cc;
+    mUnk_928 = 0;
+    if ((*(struct Unkov002_020f5ad8X *) &data_020bd32c).mUnk_00->mUnk_1df4[data_020bd32c.mUnk_04] <= (u32) mUnk_85c) {
+        mUnk_924 = mUnk_860;
     } else {
-        a0->mUnk_924 = 0;
+        mUnk_924 = 0;
     }
 }
 
@@ -1428,7 +1412,7 @@ void CFieldTargetObjectFallVertical::func_v49(void *a0, s32 a2) {
                 return;
             }
             mUnk_830 |= 2;
-            func_ov002_020ee218(this, 0xa1);
+            func_ov002_020ee218(0xa1);
             break;
         }
         case 2: {
@@ -1461,74 +1445,45 @@ void CFieldTargetObjectFallVertical::func_v49(void *a0, s32 a2) {
             if (a1->func_v11(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
                 return;
             }
-            func_ov002_020ee218(this, 0x1d);
+            func_ov002_020ee218(0x1d);
             break;
         }
     }
 }
 
-struct Unkov002_020f606c {
-    /* 000 */ struct Unkov002_020f606cB *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x5d8];
-    /* 5e0 */ struct Unkov002_020f5670B *mUnk_5e0;
-    /* 5e4 */ u8 pad_5e4[0x24c];
-    /* 830 */ s32 mUnk_830;
-    /* 834 */ u8 pad_834[0x1c];
-    /* 850 */ s32 mUnk_850;
-    /* 854 */ u8 pad_854[0x20];
-    /* 874 */ u8 mUnk_874;
-    /* 875 */ u8 pad_875[0xaf];
-    /* 924 */ s32 mUnk_924;
-    /* 928 */ s32 mUnk_928;
-    /* 92c */ s32 mUnk_92c;
-    /* 930 */ u8 pad_930[0x4];
-    /* 934 */ s32 mUnk_934;
-    /* 938 */ s32 mUnk_938;
-};
-
-struct Unkov002_020f606cB {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-void func_ov002_020f606c(struct Unkov002_020f606c *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    s32 v1;
-    s32 v2;
+void CFieldTargetObjectFallVertical::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     struct Unkov002_020d3894B_11 *v3;
-    struct Unkov002_020f5670B **v4;
+    CActor *v4;
 
     if (a2 == 0xffff) {
         a2 = 0;
     }
-    v1 = a4;
     if (a3 == 0xffff) {
         a3 = 0x100;
     }
-    if (v1 == 0xffff) {
+    if (a4 == 0xffff) {
         a4 = 0x180;
     }
-    v2 = a4;
     if (a5 == 0xffff) {
         a5 = 4;
     }
     if (a6 == 0xffff) {
         a6 = 0x40;
     }
-    ((s32(*)(...)) func_ov002_020ee100)(a0, a1, a2, a3, v2, a5, a6);
-    v3 = (Unkov002_020d3894B_11 *) (((CActor *) a0)->func_v11());
-    a0->mUnk_934 = v3->mUnk_00;
-    v4 = &a0->mUnk_5e0;
-    a0->mUnk_938 = v3->mUnk_04;
-    ((CActor *) v4)->func_v7();
-    if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
-        a0->mUnk_850 = a0->mUnk_850 & ~2;
+    CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
+    v3 = (Unkov002_020d3894B_11 *) (func_v11());
+    mUnk_934.mUnk_00 = v3->mUnk_00;
+    v4 = &mUnk_5e0;
+    mUnk_934.mUnk_04 = v3->mUnk_04;
+    v4->func_v7();
+    if (mUnk_04_0 != 0) {
+        mUnk_850 = mUnk_850 & ~2;
     }
-    a0->mUnk_874 = a0->mUnk_874 & ~2;
-    a0->mUnk_830 = a0->mUnk_830 & ~2;
-    a0->mUnk_924 = 0;
-    a0->mUnk_928 = 0;
-    a0->mUnk_92c = 0;
+    mUnk_874_1 = 0;
+    mUnk_830 = mUnk_830 & ~2;
+    mUnk_924 = 0;
+    mUnk_928 = 0;
+    mUnk_92c = 0;
 }
 
 void CFieldTargetObjectFallVertical::func_v3() {

@@ -22,29 +22,29 @@ s32 data_ov015_020d1b4c[124] = {
     0x61, 0x18, 0x38, 0x35, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-void func_ov015_020d145c(CQuestScene *a0, s32 a1) {
-    func_02016878((struct Unk02016750 *) &a0->mUnk_18, 0, 0xd, 0);
-    func_02016750((struct Unk02016750 *) &a0->mUnk_18, 0, 0xd,
+void CQuestScene::func_ov015_020d145c(s32 a1) {
+    func_02016878((struct Unk02016750 *) &mUnk_18, 0, 0xd, 0);
+    func_02016750((struct Unk02016750 *) &mUnk_18, 0, 0xd,
                   (void *) (func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000101, a1 + 1)), 0x28, 2,
                   3, 1, 0);
     switch (a1) {
         case 0:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 0, 0);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 1, 4);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 2, 7);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 4, 9);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 0, 0);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 1, 4);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 2, 7);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 4, 9);
             break;
         case 1:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 0, 1);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 1, 3);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 2, 7);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 4, 0xa);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 0, 1);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 1, 3);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 2, 7);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 4, 0xa);
             break;
         case 2:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 0, 1);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 1, 4);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 2, 6);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 4, 0xb);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 0, 1);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 1, 4);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 2, 6);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 4, 0xb);
             break;
     }
 }
@@ -276,22 +276,22 @@ void func_ov015_020d15f8(struct Unkov015_020d15f8 *a0) {
     a0->mUnk_18.mUnk_74.mUnk_14.mUnk_20.mUnk_23e0 = a0->mUnk_18.mUnk_74.mUnk_14.mUnk_20.mUnk_23e4;
 }
 
-void func_ov015_020d16e4(CQuestScene *a0) {
-    func_02016fb8((struct Unk02016c84Y *) &a0->mUnk_18, 1, 1, 0);
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_18, 1, 0, 0);
-    func_02016878((struct Unk02016750 *) &a0->mUnk_18, 1, 2, 0);
-    func_02016878((struct Unk02016750 *) &a0->mUnk_18, 1, 3, 0);
-    func_02016878((struct Unk02016750 *) &a0->mUnk_18, 1, 4, 0);
-    func_02016878((struct Unk02016750 *) &a0->mUnk_18, 1, 5, 0);
-    func_02016878((struct Unk02016750 *) &a0->mUnk_18, 1, 6, 0);
-    func_02016878((struct Unk02016750 *) &a0->mUnk_18, 1, 7, 0);
-    func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 5);
-    func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 6);
-    func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 8);
-    func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0xa);
-    func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0xc);
-    func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0xe);
-    func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0x10);
+void CQuestScene::func_ov015_020d16e4() {
+    func_02016fb8((struct Unk02016c84Y *) &mUnk_18, 1, 1, 0);
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_18, 1, 0, 0);
+    func_02016878((struct Unk02016750 *) &mUnk_18, 1, 2, 0);
+    func_02016878((struct Unk02016750 *) &mUnk_18, 1, 3, 0);
+    func_02016878((struct Unk02016750 *) &mUnk_18, 1, 4, 0);
+    func_02016878((struct Unk02016750 *) &mUnk_18, 1, 5, 0);
+    func_02016878((struct Unk02016750 *) &mUnk_18, 1, 6, 0);
+    func_02016878((struct Unk02016750 *) &mUnk_18, 1, 7, 0);
+    func_02016900((struct Unk02016900 *) &mUnk_18, 1, 5);
+    func_02016900((struct Unk02016900 *) &mUnk_18, 1, 6);
+    func_02016900((struct Unk02016900 *) &mUnk_18, 1, 8);
+    func_02016900((struct Unk02016900 *) &mUnk_18, 1, 0xa);
+    func_02016900((struct Unk02016900 *) &mUnk_18, 1, 0xc);
+    func_02016900((struct Unk02016900 *) &mUnk_18, 1, 0xe);
+    func_02016900((struct Unk02016900 *) &mUnk_18, 1, 0x10);
 }
 
 struct Unkov015_020d1800 {

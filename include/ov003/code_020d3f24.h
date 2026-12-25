@@ -59,11 +59,8 @@ struct Unkov003_020d43e4 {
 s32 func_ov003_020d3f24(struct Unkov003_020d3f24 *a0, struct Unkov003_020d1578B_2 *a1);
 void func_ov003_020d3fd8(struct Unkov003_020d2284 *a0, s32 a1);
 void func_ov003_020d3fe8(void *a0);
-s32 func_ov003_020d4088(struct Unkov003_020d4088Y *a0);
 struct Unkov003_0211e230 *func_ov003_020d40cc(CCaptureContext *a0);
-s32 func_ov003_020d4160(CCaptureContext *a0);
 s32 func_ov003_020d40e0(struct Unkov003_020f93e4Y *a0);
-s32 func_ov003_020d40fc(CCaptureContext *a0);
 s32 func_ov003_020d4110(struct Unkov003_020d2284 *a0);
 void func_ov003_020d41c8(struct Unkov003_020d41c8Z *a0, s32 a1);
 s32 func_ov003_020d41dc(struct Unkov003_020d41c8Z *a0);

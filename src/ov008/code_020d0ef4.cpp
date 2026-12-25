@@ -14,6 +14,6 @@
 void CBrowserScene::func_v12() {
     func_02009094(&data_020aa770);
     func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_2c);
-    func_0205f410(&data_020bd444);
-    func_0205f470(&data_020bd46c);
+    data_020bd444.func_0205f410();
+    data_020bd46c.func_0205f470();
 }

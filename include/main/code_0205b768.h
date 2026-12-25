@@ -210,6 +210,3 @@ void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2);
 s32 func_0205bcb8(struct Unk0205b624 *a0);
 s32 func_0205bcd4(void);
 void func_0205c260(s32 a0, s32 a1);
-s32 func_0205c3a4(void *a0, s32 a1);
-s32 func_0205c3c8(Unk020bd32c *a0, s32 a1);
-s32 func_0205c418(Unk020bd32c *a0, s32 a1);

@@ -8,5 +8,3 @@
 #include "ov002/code_020f7514.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
-
-s32 func_ov002_020da304(CFieldContext *a);

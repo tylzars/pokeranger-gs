@@ -167,7 +167,7 @@ void CCommuScene::func_v10() {
     func_02005f88(1);
     v1 = (*(struct Unk0204537cY **) &data_020aa2d4);
     v2 = v1->mUnk_08;
-    func_02002960(v1, 0, data_020a4e9c, 0xf3, data_020a4e38);
+    ((CBinaryFileLoadManage *) v1)->func_02002960(0, (void *) data_020a4e9c, 0xf3, (void *) data_020a4e38);
     a0->mUnk_8a0 = 0;
     a0->mUnk_8a4 = 0;
     v3 = (*(struct Unk0204537cU *) &data_020b99f4).mUnk_04;
@@ -185,7 +185,8 @@ void CCommuScene::func_v10() {
     func_02046a30((struct Unk02046a30Z *) a0);
     func_0200113c(v4);
     func_0204b810((s32) ((u8 *) &data_020bcf0c));
-    func_02002960((*(struct Unk0204537cY **) &data_020aa2d4), v2, data_020a4e9c, 0x113, data_020a4e38);
+    ((CBinaryFileLoadManage *) ((*(struct Unk0204537cY **) &data_020aa2d4)))
+        ->func_02002960(v2, (void *) data_020a4e9c, 0x113, (void *) data_020a4e38);
 }
 
 struct Unk020b99f4_6 {

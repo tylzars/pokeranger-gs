@@ -325,7 +325,7 @@ struct Unk020b61b0_34 {
 s32 CMultiPlayToFieldScene::func_v2() {
     s32 v1;
 
-    func_0201d5b4(((u8 *) &data_020b4da4));
+    ((UnkStruct_020b4da4 *) (((u8 *) &data_020b4da4)))->func_0201d5b4();
     v1 = mUnk_68;
     switch (v1) {
         case 0:
@@ -349,7 +349,7 @@ void CMultiPlayToFieldScene::func_v3() {
 }
 
 void CMultiPlayToFieldScene::func_v7(s32 a1) {
-    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
+    data_020b4da4.func_0201d6b4();
 }
 
 CMultiPlayToFieldScene::~CMultiPlayToFieldScene() {}

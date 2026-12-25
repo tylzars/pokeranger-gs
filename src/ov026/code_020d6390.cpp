@@ -144,7 +144,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d67a0(void *a1, s32 a2) {
     mUnk_04->func_02018354(1, 0x1386, 0x3500, 0x1000, 0, 1, 0);
     func_ov026_020d6ab8();
     func_ov026_020d6cb0();
-    func_ov026_020d6ee4((struct Unkov026_020d6ee4Z *) this);
+    func_ov026_020d6ee4();
     v1 = (s32) new CTripleDigitCounter();
     mUnk_30 = (struct Unkov026_020d0840 *) v1;
     func_ov026_020d0840((struct Unkov026_020d0840Z *) mUnk_30, (s32) mUnk_04, 1, 0x18, 0x19, 0x1a, 0xe);

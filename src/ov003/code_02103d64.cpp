@@ -405,7 +405,7 @@ struct Unkov003_02104418A {
 
 static inline void func_ov003_02104418_inline(struct Unkov003_02104418A *a0, struct Unkov003_02104418B a1,
                                               struct Unkov003_02104418B a2, s32 a3) {
-    func_ov003_0210cff4((CSkyPlayer *) ((u8 *) a0 + 0x18), *(Unk020031ac *) &a1, *(Unk020031ac *) &a2, a3);
+    ((CSkyPlayer *) (((u8 *) a0 + 0x18)))->func_ov003_0210cff4(*(Unk020031ac *) &a1, *(Unk020031ac *) &a2, a3);
 }
 
 struct Unkov003_02104418A_j {
@@ -416,7 +416,7 @@ struct Unkov003_02104418A_j {
 
 static inline void func_ov003_02104418_inline_j(struct Unkov003_02104418A_j *a0, Unk020031ac a1, Unk020031ac a2,
                                                 s32 a3) {
-    func_ov003_0210cff4((CSkyPlayer *) ((u8 *) a0 + 0x18), a1, a2, a3);
+    ((CSkyPlayer *) (((u8 *) a0 + 0x18)))->func_ov003_0210cff4(a1, a2, a3);
 }
 
 s32 func_ov003_02104418(void) {
@@ -697,7 +697,7 @@ s32 func_ov003_021045a0(struct Unkov003_021045a0 *a0) {
     sp0.mUnk_04 = a0->mUnk_04 << 0xc;
     v2 = (*(struct Unkov003_02123148_15 *) &data_ov003_02123148).mUnk_00;
     sp0.mUnk_08 = v2->mUnk_18.mUnk_22c;
-    func_ov003_0210d198((CSkyPlayer *) &v2->mUnk_18, (struct Unkov003_0210d198Y *) &sp0, v1);
+    ((CSkyPlayer *) &v2->mUnk_18)->func_ov003_0210d198((struct Unkov003_0210d198Y *) &sp0, v1);
     return 0;
 }
 
@@ -709,7 +709,7 @@ s32 func_ov003_021045f0(s32 a0) {
     b0.mUnk_00 = args[0] << 0xc;
     b0.mUnk_04 = args[1] << 0xc;
     b0.mUnk_08 = (args[2] << 0xc) + 0xa646e;
-    func_ov003_0210d198(&data_ov003_02123148->mUnk_18, &b0, args[3]);
+    ((CSkyPlayer *) &data_ov003_02123148->mUnk_18)->func_ov003_0210d198(&b0, args[3]);
     return 0;
 }
 
@@ -727,7 +727,8 @@ s32 func_ov003_0210464c(s32 *a0) {
     struct Unkov003_02104418B b0;
 
     func_ov003_0210464c_inline_k(&b0, a0[0] << 0xc, a0[1] << 0xc);
-    func_ov003_0210d288(&data_ov003_02123148->mUnk_18, (struct Unkov003_0210d288B *) &b0, a0[2] << 0xc, a0[3]);
+    ((CSkyPlayer *) &data_ov003_02123148->mUnk_18)
+        ->func_ov003_0210d288((struct Unkov003_0210d288B *) &b0, a0[2] << 0xc, a0[3]);
     return 0;
 }
 
@@ -921,7 +922,7 @@ s32 func_ov003_021049b4(void) {
 s32 func_ov003_021049d4(s32 a0) {
     s32 *args = (s32 *) a0;
 
-    func_ov003_0210b4e0((CSkyShadow *) &data_ov003_02123148->mUnk_18.mUnk_8b4, args[0]);
+    ((CSkyShadow *) &data_ov003_02123148->mUnk_18.mUnk_8b4)->func_ov003_0210b4e0(args[0]);
     return 0;
 }
 

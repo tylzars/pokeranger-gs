@@ -359,7 +359,7 @@ void CFieldNormalStateBase::func_v4(CFieldContext *a1) {
         a1->mUnk_2184->func_ov002_020d4140_inline2();
     }
     a1->mUnk_10c = 0;
-    func_ov002_020da430((struct Unkov002_020da430V *) a1);
+    ((CFieldContext *) a1)->func_ov002_020da430();
 }
 
 inline CFieldTouchable::~CFieldTouchable() {}

@@ -174,6 +174,9 @@ public:
     void func_ov030_020d17ac(struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4);
     void func_ov030_020d17f8(struct Unk0200a910 *a1);
     void func_ov030_020d1840(struct Unk0200a910 *a1);
+    void func_ov030_020d1f18(s32 a1);
+    void func_ov030_020d21e8();
+    void func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4);
 
     /* 00004 */ s32 mUnk_04;
     /* 00008 */ s32 mUnk_08;

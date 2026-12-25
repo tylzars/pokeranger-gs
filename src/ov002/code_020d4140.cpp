@@ -42,7 +42,8 @@ void CFieldContext::func_v2(struct Unk020d6408G *a) {
 
         for (i = 0, f = 0; i < 7; f += 0xc00, i++) {
             mUnk_2368[i].func_0200be4c(0xc00, 0);
-            mUnk_2368[i].func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 0, (u16) ((f + e) >> 3) | 0xc00000, 0xc00);
+            mUnk_2368[i].func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 0,
+                                 (u16) ((f + e) >> 3) | 0xc00000, 0xc00);
         }
     }
     mUnk_236c = (CTextureVramBlock **) func_020010ec(8, 4);
@@ -68,7 +69,7 @@ void CFieldContext::func_v2(struct Unk020d6408G *a) {
         delete mUnk_128;
         mUnk_128 = NULL;
     }
-    func_ov002_020dad98((struct Unkov002_020dad98 *) &data_ov002_021260f0, 0);
+    data_ov002_021260f0.func_ov002_020dad98(0);
     mUnk_2184 = new CFieldPlayerGauge();
     mUnk_2184->func_02058300(0, &data_ov002_021260f0, 0);
     mUnk_2184->func_020586c8();

@@ -21,6 +21,8 @@ class CFieldTargetObject;
 
 void func_02002150(struct Unk02002150Z *a0);
 
+struct Unkov002_020f83c4B;
+struct Unkov002_020f83c4C;
 class CBinaryFileBase {
 public:
     CBinaryFileBase();
@@ -394,6 +396,8 @@ public:
     virtual void func_v37(struct Unkov002_020f9f3cB *a1, s32 a2);
     virtual s32 func_v38();
     virtual void func_v39();
+    void func_ov002_020f9d0c(s32 b, s32 c, s32 d, s32 e);
+    void func_ov002_020fa110();
 
     /* 07f4 */ s32 mUnk_7f4;
     /* 07f8 */ s32 mUnk_7f8;
@@ -858,6 +862,7 @@ struct Unk020d4140B {
 };
 
 struct UnkStruct_020dad98 {
+    void func_ov002_020dad98(s32 a1);
     /* 00 */ u8 pad_00[0x38];
     /* 38 */ struct Unk02010668 *mUnk_38;
 };
@@ -972,6 +977,9 @@ public:
     }
     void func_ov002_020d7fd4();
     s32 func_ov002_020da0e0();
+    s32 func_ov002_020da304();
+    void func_ov002_0210dc4c(UnkStruct_020422a4 *a1);
+    void func_ov002_020da430();
 
     /* 0004 */ struct Unk020d6408G mUnk_04;
     /* 00b0 */ struct UnkStruct_020d3894 mUnk_b0;
@@ -1087,6 +1095,7 @@ class UnkStruct_020f80d0 {
 public:
     BOOL func_ov002_020f80d0(const struct Unk020f88acC *a, s32 b, s32 c, Unk020031ac *d, Unk020031ac *e, s32 *f);
     void func_ov002_020f8558();
+    s32 func_ov002_020f83c4(struct Unkov002_020f83c4B *a1, s32 a2, struct Unkov002_020f83c4C *a3);
 
     /* 0 */ s32 mUnk_00;
 };

@@ -50,9 +50,9 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
             CEnvEffectBase::func_v18(0, -1);
             mUnk_118--;
             if (mUnk_118 == 0 && mUnk_7c == 0x34) {
-                func_020266bc(&data_020b6468, 0x1d, -1);
-                func_020266bc(&data_020b6468, 0xb5, -1);
-                func_020266bc(&data_020b6468, 0xb6, -1);
+                data_020b6468.func_020266bc(0x1d, -1);
+                data_020b6468.func_020266bc(0xb5, -1);
+                data_020b6468.func_020266bc(0xb6, -1);
             }
             return;
         }

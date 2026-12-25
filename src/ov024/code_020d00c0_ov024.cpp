@@ -802,7 +802,8 @@ extern u8 data_ov024_020d1294[];
 
 void CPlayerSelectScene::func_v10() {
     struct Unk0200a910 b0;
-    func_02002960((*(struct Unk020aa2d4_5 **) &data_020aa2d4), 0, data_ov024_020d1294, 0x8f, data_ov024_020d11e0);
+    ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_5 **) &data_020aa2d4)))
+        ->func_02002960(0, (void *) data_ov024_020d1294, 0x8f, (void *) data_ov024_020d11e0);
     b0.mUnk_00 = 2;
     b0.func_0200a8b8(&b0.mUnk_04, 0x253c, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x253e, 0);
@@ -903,7 +904,7 @@ s32 CPlayerSelectScene::func_v2() {
             }
             break;
         case 1:
-            if (func_ov024_020d0d18(this) == 1) {
+            if (func_ov024_020d0d18() == 1) {
                 mUnk_60 = mUnk_5c;
                 mUnk_64 = mUnk_68 != 0 ? 0x4000 : -0x4000;
                 mUnk_70 = 0;
@@ -913,7 +914,7 @@ s32 CPlayerSelectScene::func_v2() {
             }
             break;
         case 2:
-            if (func_ov024_020d0eb8(this) == 1 && data_020b4da4.func_0201ceac() == 0) {
+            if (func_ov024_020d0eb8() == 1 && data_020b4da4.func_0201ceac() == 0) {
                 func_02012dd0(mUnk_68)->mUnk_148.func_02011558();
                 mUnk_6c = 3;
             }
@@ -940,7 +941,7 @@ s32 CPlayerSelectScene::func_v2() {
             }
             break;
         case 4:
-            if (func_ov024_020d0eb8(this) == 1) {
+            if (func_ov024_020d0eb8() == 1) {
                 mUnk_68 = -1;
                 mUnk_6c = 1;
             }
@@ -1042,7 +1043,7 @@ void CPlayerSelectScene::func_v3() {
 void CPlayerSelectScene::func_v4() {}
 
 void CPlayerSelectScene::func_v7(s32 a1) {
-    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
+    data_020b4da4.func_0201d6b4();
 }
 
 const struct Unkov024_020d1108 data_ov024_020d1108[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};
@@ -1059,12 +1060,12 @@ static inline BOOL func_ov024_020d0d18_inline(const struct Unkov024_020d1108 *r,
 static inline s32 func_ov024_020d0d18_inline2(CPlayerSelectScene *a0) {
     return a0->mUnk_68;
 }
-s32 func_ov024_020d0d18(CPlayerSelectScene *a0) {
+s32 CPlayerSelectScene::func_ov024_020d0d18() {
     u32 i;
     struct Unk02001d9c *v1 = data_020aa19c.func_02001d9c();
     UnkStruct_020b617c *v5 = &data_020b617c;
     UnkStruct_020aa0f4 *v2 = data_020aa0f4.func_0200148c();
-    s32 v3 = func_ov024_020d0d18_inline2(a0);
+    s32 v3 = func_ov024_020d0d18_inline2(this);
     s32 v4 = 0;
 
     if (v1->mUnk_0c != 0) {
@@ -1072,7 +1073,7 @@ s32 func_ov024_020d0d18(CPlayerSelectScene *a0) {
         s16 y = v1->mUnk_06;
         for (i = 0; i < 2; i++) {
             if (func_ov024_020d0d18_inline(&data_ov024_020d1108[i], x, y) == 1) {
-                a0->mUnk_68 = i;
+                mUnk_68 = i;
                 v4 = 1;
                 break;
             }
@@ -1083,40 +1084,40 @@ s32 func_ov024_020d0d18(CPlayerSelectScene *a0) {
                 v4 = 1;
             }
         } else if ((u16) (v2->mUnk_06 & 0x20) != 0) {
-            a0->mUnk_68 = 0;
+            mUnk_68 = 0;
         } else if ((u16) (v2->mUnk_06 & 0x10) != 0) {
-            a0->mUnk_68 = 1;
+            mUnk_68 = 1;
         }
     }
     if (v4 == 1) {
         v5->func_0202208c(0xe3);
-    } else if (a0->mUnk_68 >= 0 && a0->mUnk_68 != v3) {
+    } else if (mUnk_68 >= 0 && mUnk_68 != v3) {
         v5->func_0202208c(0xf2);
     }
     for (s32 i = 0; i <= 1; i++) {
-        if (i == a0->mUnk_68) {
-            a0->func_02012dd0(i)->mUnk_148.func_02011544(0x7f20);
+        if (i == mUnk_68) {
+            func_02012dd0(i)->mUnk_148.func_02011544(0x7f20);
         } else {
-            a0->func_02012dd0(i)->mUnk_148.func_02011558();
+            func_02012dd0(i)->mUnk_148.func_02011558();
         }
     }
     return v4;
 }
 
-s32 func_ov024_020d0eb8(CPlayerSelectScene *a0) {
+s32 CPlayerSelectScene::func_ov024_020d0eb8() {
     s32 v1 = 0;
 
-    a0->mUnk_70++;
-    if (a0->mUnk_70 >= a0->mUnk_74) {
-        a0->mUnk_70 = a0->mUnk_74;
+    mUnk_70++;
+    if (mUnk_70 >= mUnk_74) {
+        mUnk_70 = mUnk_74;
         v1 = 1;
     }
-    a0->mUnk_5c = (a0->mUnk_60 * (a0->mUnk_74 - a0->mUnk_70) + a0->mUnk_64 * a0->mUnk_70) / a0->mUnk_74;
+    mUnk_5c = (mUnk_60 * (mUnk_74 - mUnk_70) + mUnk_64 * mUnk_70) / mUnk_74;
     s32 v6;
     s32 v2 = 0xc000;
     for (s32 i = 0; i <= 1; i++) {
-        CActor *v3 = a0->func_02012dd0(i);
-        u16 v5 = v2 + a0->mUnk_5c;
+        CActor *v3 = func_02012dd0(i);
+        u16 v5 = v2 + mUnk_5c;
         v6 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(v5 >> 4) * 2], 0x2c000);
         s32 v4 = 0x1000;
         s32 v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(v5 >> 4) * 2 + 1], 0x2c000);

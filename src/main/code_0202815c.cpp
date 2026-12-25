@@ -290,7 +290,7 @@ void UnkStruct_020287f4::func_02028820(s32 a1, s32 a2) {
         mUnk_7f8.mUnk_2c = 0;
         mUnk_7f8.mUnk_30 = 0x800;
     }
-    func_020237f0(&data_020b6468, (UnkStruct_02023088 *) &mUnk_7f8);
+    data_020b6468.func_020237f0((UnkStruct_02023088 *) ((UnkStruct_02023088 *) &mUnk_7f8));
 }
 
 void func_02028880(UnkStruct_020287f4 *a0, s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4) {
@@ -302,7 +302,7 @@ void func_02028880(UnkStruct_020287f4 *a0, s32 a1, struct Unk020031ac a2, struct
     b0.mUnk_3c.mUnk_00 = a3.mUnk_00;
     b0.mUnk_3c.mUnk_04 = a3.mUnk_04;
     b0.mUnk_04 = a4;
-    func_020237f0(&data_020b6468, &b0);
+    ((UnkStruct_020287f4 *) &data_020b6468)->func_020237f0(&b0);
 }
 
 void UnkStruct_020287f4::func_020288e4(struct Unk02026704Y *a1, s32 a2) {
@@ -462,7 +462,7 @@ void func_020289b8(struct Unk020232c8 *a0, s32 a1) {
                 f.mUnk_34.mUnk_04 = v.mUnk_04;
                 f.mUnk_0a = q->mUnk_08;
                 f.mUnk_18 = q->mUnk_0c;
-                func_020237f0(&data_020b6468, &f);
+                data_020b6468.func_020237f0((UnkStruct_02023088 *) (&f));
             }
         }
     }
@@ -714,7 +714,7 @@ s32 UnkStruct_020287f4::func_02028af4(s32 a1, s32 a2) {
 
     s32 v1 __attribute__((aligned(4))) = 0;
     while (v1 < 2) {
-        v2 = func_020267c4(this, 0xeb, v1, 0);
+        v2 = func_020267c4(0xeb, v1, 0);
         if (v2 != -1) {
             v5 = (Unk02025d04_2 *) (mUnk_00[v2]);
             v2 = v5->mUnk_00->mUnk_64(v5, (u16) a1, (u16) a2);
@@ -753,10 +753,10 @@ void UnkStruct_020287f4::func_02028b70(s32 a1, s32 a2, s32 a3, struct Unkov003_0
         b0.mUnk_34.mUnk_00 = v1;
         b0.mUnk_34.mUnk_04 = v2;
         b0.mUnk_78 = a4;
-        func_020237f0(this, &b0);
+        func_020237f0((UnkStruct_02023088 *) (&b0));
         return;
     }
-    func_02023648(this, a1);
+    func_02023648(a1);
 }
 
 void UnkStruct_020287f4::func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -833,7 +833,7 @@ void func_02028d10(struct Unk020b6468_3 *a0, struct Unk02026704Y *a1, s32 a2, s3
             }
         }
     }
-    v8 = func_020267c4((UnkStruct_020287f4 *) a0, (s32) a1, a2, 0);
+    v8 = ((UnkStruct_020287f4 *) a0)->func_020267c4((s32) a1, a2, 0);
     if (v8 == -1) {
         return;
     }

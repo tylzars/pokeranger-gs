@@ -201,7 +201,7 @@ void CDemoLargeBmpMap::func_ov028_020d6bec(s32 a1, s32 a2, s32 a3) {
 }
 
 void func_ov028_020d6c9c(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    func_ov028_020d65e0(a0, a2 - 0xa0, a3 - 0x100);
+    ((CDemoLargeBmpMap *) a0)->func_ov028_020d65e0(a2 - 0xa0, a3 - 0x100);
 }
 
 void CDemoLargeBmpMap::func_ov028_020d6cb0(struct Unkov028_020d6cb0 *a1) {

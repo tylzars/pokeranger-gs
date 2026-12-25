@@ -19,6 +19,7 @@ struct Unkov002_020f28bcX;
 struct Unkov002_020f28bcY;
 struct Unkov002_020f28bcZ;
 
+class CFieldContext;
 class CFieldTargetObjectDropItem : public CFieldTargetObject {
 public:
     CFieldTargetObjectDropItem() {
@@ -42,6 +43,10 @@ public:
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
+    void func_ov002_020f246c(CFieldContext *a1);
+    s32 func_ov002_020f255c();
+    s32 func_ov002_020f2584(CFieldContext *a1);
+    s32 func_ov002_020f2734();
 
     /* 924 */ s32 mUnk_924;
     /* 928 */ u32 mUnk_928;
@@ -58,6 +63,9 @@ public:
     virtual void func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
+    void func_ov002_020f28bc(CFieldContext *a1);
+    s32 func_ov002_020f2a0c(CFieldContext *a1);
+    s32 func_ov002_020f2a98(CFieldContext *a1);
 
     /* 924 */ u8 pad_924[0x4];
     /* 928 */ s32 mUnk_928;
@@ -89,6 +97,11 @@ public:
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
+    void func_ov002_020f2fdc(CFieldContext *a1);
+    s32 func_ov002_020f3160();
+    s32 func_ov002_020f3188(CFieldContext *a1, s32 a2);
+    void func_ov002_020f331c(s32 a1, s32 a2);
+    void func_ov002_020f33a4();
 
     /* 924 */ s32 mUnk_924;
     /* 928 */ u32 mUnk_928;
@@ -151,11 +164,3 @@ struct Unkov002_020f28bcZ {
     /* 20 */ s32 pad_20[45];
     /* d4 */ s32 (*mUnk_d4)(...);
 };
-
-void func_ov002_020f246c(CFieldTargetObjectSplinterFloor *a0, CFieldContext *a1);
-s32 func_ov002_020f255c(CFieldTargetObjectSplinterFloor *a0);
-s32 func_ov002_020f2584(CFieldTargetObjectSplinterFloor *a0, CFieldContext *a1);
-s32 func_ov002_020f2734(CFieldTargetObjectSplinterFloor *a0);
-void func_ov002_020f28bc(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1);
-s32 func_ov002_020f2a0c(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1);
-s32 func_ov002_020f2a98(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1);

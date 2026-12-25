@@ -555,7 +555,7 @@ void func_ov003_020f3ff8(struct Unk02012f04B *a0) {
     v2 = b0;
     do {
         if ((v1->mUnk_241 & 2) != 0) {
-            func_ov003_020f7904((CCapturePokemon *) v1);
+            ((CCapturePokemon *) v1)->func_ov003_020f7904();
         }
         v1 = (struct Unkov003_020f3ef4Z *) (void *) func_02012f54((struct Unk02012f04_2 *) v2);
     } while (v1);

@@ -708,8 +708,8 @@ void func_ov003_020f6d54(CCapturePokemon *a0) {
                     a0->mUnk_21b = (unsigned char) (v4);
                     v8 = a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_24 : 0;
                     v8->mUnk_18 = 1;
-                    func_02055d44(a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_24 : 0, (CSkyCapturePokemon *) a0, 0, 0, 0x800,
-                                  0x1000, 0, 0, 0);
+                    ((CPokemonSkill *) (a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_24 : 0))
+                        ->func_02055d44((CSkyCapturePokemon *) a0, 0, 0, 0x800, 0x1000, 0, 0, 0);
                     a0->mUnk_700 = 2;
                     a0->mUnk_6e4 = 0xa;
                     return;
@@ -1417,12 +1417,12 @@ void func_ov003_020f7804(s32 a0, s32 a1) {
     t->func_ov003_020f0a7c(1);
 }
 
-void func_ov003_020f7904(CCapturePokemon *a0) {
-    a0->mUnk_241 = 0;
-    a0->mUnk_702 = 0;
-    a0->mUnk_704 = 0;
-    a0->func_v28();
-    data_020b7b38.func_02041e98(a0->mUnk_242);
+void CCapturePokemon::func_ov003_020f7904() {
+    mUnk_241 = 0;
+    mUnk_702 = 0;
+    mUnk_704 = 0;
+    func_v28();
+    data_020b7b38.func_02041e98(mUnk_242);
 }
 
 void func_ov003_020f7944(CCapturePokemon *a0) {
@@ -1466,7 +1466,7 @@ s32 func_ov003_020f79d8(s32 a0) {
 CCapturePokemonScriptManage::CCapturePokemonScriptManage() : mUnk_04(0) {}
 
 CCapturePokemonScriptManage::~CCapturePokemonScriptManage() {
-    func_ov003_020f7ae0(this);
+    func_ov003_020f7ae0();
 }
 
 struct Unkov003_020f7ae0 {
@@ -1504,22 +1504,22 @@ static inline s32 func_ov003_020f7ae0_inline(struct Unkov003_020f7ae0 *a0) {
     return a0->mUnk_04.mUnk_14 == 5 || a0->mUnk_04.mUnk_14 == 0;
 }
 
-s32 func_ov003_020f7ae0(CCapturePokemonScriptManage *a0) {
+s32 CCapturePokemonScriptManage::func_ov003_020f7ae0() {
     s32 i;
 
-    if (a0->mUnk_04 != 0) {
+    if (mUnk_04 != 0) {
         for (i = 0; i < 1; i++) {
-            if (a0->mUnk_04[i].mUnk_00 != 0) {
-                a0->mUnk_04[i].mUnk_00 = 0;
+            if (mUnk_04[i].mUnk_00 != 0) {
+                mUnk_04[i].mUnk_00 = 0;
             }
-            if (!func_ov003_020f7ae0_inline(&a0->mUnk_04[i])) {
+            if (!func_ov003_020f7ae0_inline(&mUnk_04[i])) {
                 return 0;
             }
-            func_02002150((struct Unk02002150Z *) &a0->mUnk_04[i].mUnk_04);
+            func_02002150((struct Unk02002150Z *) &mUnk_04[i].mUnk_04);
         }
-        if (a0->mUnk_04 != 0) {
-            delete[] a0->mUnk_04;
-            a0->mUnk_04 = 0;
+        if (mUnk_04 != 0) {
+            delete[] mUnk_04;
+            mUnk_04 = 0;
         }
     }
     return 1;

@@ -493,6 +493,13 @@ public:
     virtual s32 func_v26();
     virtual void func_v27(s32 a1);
     void func_ov027_020deae8();
+    void func_02062414();
+    void func_02062474(s32 a1, s32 a2);
+    s32 func_020624bc(s32 a1);
+    void func_020624f8(s32 a1);
+    void func_0206250c(s32 a1);
+    s32 func_020626d0();
+    void func_020626e8(s32 a1);
 
     /* 0010 */ UnkStruct_02016094 mUnk_10;
     /* 2398 */ struct Unk020bd31c *mUnk_2398;
@@ -531,6 +538,7 @@ struct CMultiPlayPartnerInfo {
     void func_ov026_020d6cb0();
     s32 func_ov026_020d7c08();
     s32 func_ov026_020d7db0(s32 a1);
+    void func_ov026_020d6ee4();
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ class UnkStruct_020aa770 *mUnk_08;
@@ -564,6 +572,20 @@ public:
     void func_ov026_020d63c0();
     void func_ov026_020d63dc(s32 a1);
     void func_ov026_020d664c();
+    void func_ov026_020d5964();
+    void func_ov026_020d597c();
+    void func_ov026_020d5a04();
+    void func_ov026_020d5d18();
+    void func_ov026_020d5d28(s32 a1);
+    void func_ov026_020d5f54(s32 a1);
+    void func_ov026_020d6080(s32 a1);
+    void func_ov026_020d60a4(s32 a1);
+    s32 func_ov026_020d6128();
+    void func_ov026_020d6220();
+    void func_ov026_020d62a8();
+    void func_ov026_020d62d8();
+    void func_ov026_020d630c();
+    void func_ov026_020d633c();
 
     /* 23c8 */ struct Unk0201b440 mUnk_23c8;
     /* 23dc */ s32 mUnk_23dc;
@@ -624,6 +646,8 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
     void func_ov015_020d1144();
+    void func_ov015_020d145c(s32 a1);
+    void func_ov015_020d16e4();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;

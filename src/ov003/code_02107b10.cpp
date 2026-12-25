@@ -45,8 +45,8 @@ u8 data_ov003_0211d00c[12] = "gameover";
 // non-matching: size, frame
 void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     func_ov003_02114a94((struct Unkov003_02114a88 *) &param_1->mUnk_128c);
-    func_0205a6a4((CPlayerGauge *) data_020bd31c, 1, 0);
-    func_0205a6a4((CPlayerGauge *) data_020bd31c, 2, 0);
+    data_020bd31c->func_0205a6a4(1, 0);
+    data_020bd31c->func_0205a6a4(2, 0);
     func_ov003_020f3e28((struct Unkov003_0211e22c_17 *) *(s32 *) &data_ov003_0211e22c);
     func_ov003_02117324(param_1->mUnk_23b0);
     func_ov003_021173fc(param_1->mUnk_23b0);
@@ -108,7 +108,7 @@ void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) 
     v1 = mUnk_04;
     switch (v1) {
         case 0:
-            func_020266bc(&data_020b6468, 5, -1);
+            data_020b6468.func_020266bc(5, -1);
             v2 = data_020bd31c;
             v2->mUnk_1618 = 0;
             v2->func_0205a3a4(1);
@@ -131,7 +131,7 @@ void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) 
                     func_ov003_02112b74(upper, 2);
                 }
             }
-            func_ov003_0210cff4(&ctx->mUnk_18, *(Unk020031ac *) &pos, *(Unk020031ac *) &vel, -0x3c);
+            ((CSkyPlayer *) &ctx->mUnk_18)->func_ov003_0210cff4(*(Unk020031ac *) &pos, *(Unk020031ac *) &vel, -0x3c);
             func_ov003_021009ec((struct Unkov003_02122cd8 *) (s32) ((u8 *) &data_ov003_02122cd8), 0x38e, 0x3c);
             mUnk_04 = 2;
             break;
@@ -1194,7 +1194,7 @@ void CSkyMenuState::func_v0(CStaffrollContext *a1) {
     mUnk_964 = 0;
     mUnk_96c = 0;
     mUnk_970 = 0;
-    func_ov003_02108424((struct Unkov003_02108344 *) this);
+    func_ov003_02108424();
     a1->mUnk_e48 &= ~1;
     func_ov003_02108ee0();
     a1->mUnk_23b4 = mUnk_10[0].mUnk_00;
@@ -1208,8 +1208,8 @@ void CSkyMenuState::func_v0(CStaffrollContext *a1) {
     mUnk_04 = 0;
 }
 
-void func_ov003_02108424(struct Unkov003_02108344 *a0) {
-    CSkyMenuState *menu = (CSkyMenuState *) a0;
+void CSkyMenuState::func_ov003_02108424() {
+    CSkyMenuState *menu = (CSkyMenuState *) this;
     CBGText *v1;
 
     ((CBGText *) &menu->mUnk_b0)->func_02006544(3, 5, 1);

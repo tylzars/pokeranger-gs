@@ -569,5 +569,5 @@ void func_ov002_020fe060(struct Unk020108b8_12 *a0, s32 a1, s32 a2) {
         return;
     }
     a0->mUnk_1020 = 1;
-    func_ov002_020fa110((CFieldPokemon *) a0);
+    ((CFieldPokemon *) a0)->func_ov002_020fa110();
 }

@@ -31,7 +31,7 @@ void func_ov026_020d1898(struct Unkov026_020d1cd4Z *a0) {
             if (a0->mUnk_24 <= 0xf) {
                 a0->mUnk_24++;
             } else {
-                func_020624f8((struct Unk020624bcZ *) a0->mUnk_00, 0xf5);
+                ((CMultiPlayMenuScene *) a0->mUnk_00)->func_020624f8(0xf5);
                 func_02016c84(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 0);
                 func_02016c84(a0->mUnk_04, a0->mUnk_08, a0->mUnk_10, 2);
                 func_ov026_020d1cd4(a0, 3);

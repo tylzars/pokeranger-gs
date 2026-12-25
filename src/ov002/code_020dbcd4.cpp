@@ -22,8 +22,8 @@ void CFieldTargetClearState::func_v1(CFieldContext *a1, s32 a2) {
     if (mUnk_4c >= 1) {
         if (mUnk_574 == 1) {
             if (mUnk_7a8 != 0) {
-                func_0205c4b0(&data_020bd32c, 0, *(s16 *) ((u8 *) mUnk_7a8 + 0x85c));
-                func_0205c4b0(&data_020bd32c, 1, 0);
+                data_020bd32c.func_0205c4b0(0, *(s16 *) ((u8 *) mUnk_7a8 + 0x85c));
+                data_020bd32c.func_0205c4b0(1, 0);
                 a1->mUnk_1f48->mUnk_18 = 1;
                 func_ov002_021068a8(a1->mUnk_1f48, 3, 0, 1, 0);
                 mUnk_574 = 0;
@@ -31,7 +31,7 @@ void CFieldTargetClearState::func_v1(CFieldContext *a1, s32 a2) {
         } else {
             if (mUnk_578 == 1) {
                 if (mUnk_7ac != 0 && mUnk_57c == 0) {
-                    func_0205c4b0(&data_020bd32c, 0, (s16) * (s32 *) ((u8 *) mUnk_7ac + 0x870));
+                    data_020bd32c.func_0205c4b0(0, (s16) * (s32 *) ((u8 *) mUnk_7ac + 0x870));
                     a1->mUnk_1f48->mUnk_18 = 1;
                     func_ov002_021068a8(a1->mUnk_1f48, 2, 0, 1, 0);
                     mUnk_57c = 1;

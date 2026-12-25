@@ -117,7 +117,7 @@ void CMultiPlayQuestFailureScene::func_v24() {
         case 9:
             if (data_020aa0f4.func_0200148c()->func_ov016_020d0b0c_inline(1) ||
                 func_0201692c((struct Unk020169a8Z *) mUnk_23c4, 1) == 0) {
-                func_020624f8((struct Unk020624bcZ *) this, 0x16f);
+                func_020624f8(0x16f);
                 func_02016c84((struct Unk02016c84Y *) mUnk_23c4, 0, 0, 1);
                 func_0201734c((struct Unk02016c84Y *) mUnk_23c4, 0, 1, 0x48, 0xaa);
                 func_v27(-3);

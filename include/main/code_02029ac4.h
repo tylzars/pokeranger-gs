@@ -111,6 +111,7 @@ public:
     virtual ~CSkyEnvEffectManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
+    void func_ov003_0210f1c0();
 
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;

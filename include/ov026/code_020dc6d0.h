@@ -42,8 +42,6 @@ struct Unkov026_020dcee8 {
     /* 2424 */ u16 mUnk_2424;
 };
 
-void func_ov026_020dc6d0(CMultiPlayQuestSelectMemberScene *a0, s32 a1);
-void func_ov026_020dcaec(CMultiPlayQuestSelectMemberScene *a0);
 void func_ov026_020dce70(struct Unkov026_020dce70 *a0, s32 a1);
 void func_ov026_020dce88(struct Unkov026_020dce88 *a0, s32 a1);
 void func_ov026_020dcec8(struct Unkov026_020dcec8Y *a0, struct Unkov026_020dcec8X a1);

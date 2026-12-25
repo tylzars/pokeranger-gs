@@ -116,7 +116,7 @@ void CCommuField::func_v10() {
         data_ov002_0212c264 |= 1;
     }
     b.mUnk_44 =
-        func_ov002_0210ea5c((CCommuContext *) data_ov002_021260e0, b.mUnk_54, data_ov002_0212c268, (s32) mUnk_20);
+        ((CCommuContext *) data_ov002_021260e0)->func_ov002_0210ea5c(b.mUnk_54, data_ov002_0212c268, (s32) mUnk_20);
     b.mUnk_40 = data_ov002_0212c268;
     b.mUnk_48 = q->mUnk_02 + 0x20000000;
     func_ov002_020d2f70((s32) &b, 1);

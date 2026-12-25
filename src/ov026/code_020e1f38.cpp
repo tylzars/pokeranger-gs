@@ -30,7 +30,7 @@ void CMultiPlayQuestResultScene::func_v24() {
     switch (mUnk_25c0) {
         case 0:
             func_020624d0(1);
-            func_02062474((struct Unk02062474Z *) this, 54, 53);
+            func_02062474(54, 53);
             mUnk_25e0 = 0;
             func_ov026_020e1f38_inline2(this)->func_02016878(0, 6, 0);
             func_ov026_020e1f38_inline2(this)->func_02016878(0, 7, 0);
@@ -86,11 +86,11 @@ void CMultiPlayQuestResultScene::func_v24() {
             mUnk_25e0 = 1;
             func_ov026_020e2a08();
             func_ov026_020e1cc4(6, 0, 0);
-            func_020624f8((struct Unk020624bcZ *) this, 0x156);
+            func_020624f8(0x156);
             break;
         case 6:
             if (mUnk_25d0->func_ov026_020d1418()) {
-                func_0206250c((struct Unk0206250cZ *) this, 0x156);
+                func_0206250c(0x156);
                 func_ov026_020e1cc4(11, 1, 15);
             } else {
                 mUnk_25d0->func_ov026_020d133c();
@@ -99,10 +99,10 @@ void CMultiPlayQuestResultScene::func_v24() {
         case 7:
             func_ov026_020e2a84();
             func_ov026_020e1cc4(8, 0, 0);
-            func_020624f8((struct Unk020624bcZ *) this, 0x156);
+            func_020624f8(0x156);
         case 8:
             if (mUnk_25c8->func_ov026_020d1014()) {
-                func_0206250c((struct Unk0206250cZ *) this, 0x156);
+                func_0206250c(0x156);
                 func_ov026_020e1cc4(9, 1, 10);
             } else {
                 mUnk_25c8->func_ov026_020d0fac();
@@ -111,10 +111,10 @@ void CMultiPlayQuestResultScene::func_v24() {
         case 9:
             func_ov026_020e2aec();
             func_ov026_020e1cc4(10, 0, 0);
-            func_020624f8((struct Unk020624bcZ *) this, 0x156);
+            func_020624f8(0x156);
         case 10:
             if (mUnk_25cc->func_ov026_020d1178()) {
-                func_0206250c((struct Unk0206250cZ *) this, 0x156);
+                func_0206250c(0x156);
                 func_ov026_020e1cc4(16, 1, 10);
             } else {
                 mUnk_25cc->func_ov026_020d1110();
@@ -126,7 +126,7 @@ void CMultiPlayQuestResultScene::func_v24() {
             break;
         case 12:
             if (mUnk_25d4->func_ov026_020d166c()) {
-                func_020624f8((struct Unk020624bcZ *) this, 0x158);
+                func_020624f8(0x158);
                 if (mUnk_25d4->func_ov026_020d1720() == 32) {
                     func_ov026_020e1cc4(13, 1, 10);
                 } else {
@@ -137,7 +137,7 @@ void CMultiPlayQuestResultScene::func_v24() {
             }
             break;
         case 13:
-            func_020624f8((struct Unk020624bcZ *) this, 0x174);
+            func_020624f8(0x174);
             func_ov026_020e1f38_inline2(this)->func_02016c84(0, 32, 1);
             func_ov026_020e1cc4(14, 0, 0);
             break;
@@ -177,7 +177,7 @@ void CMultiPlayQuestResultScene::func_v24() {
             break;
         }
         case 19:
-            func_0206250c((struct Unk0206250cZ *) this, 0x156);
+            func_0206250c(0x156);
             func_ov026_020e2a08();
             func_ov026_020e2a84();
             func_ov026_020e2aec();
@@ -221,7 +221,7 @@ void CMultiPlayQuestResultScene::func_v24() {
                 a = TRUE;
             }
             if (a) {
-                func_020624f8((struct Unk020624bcZ *) this, 0x16f);
+                func_020624f8(0x16f);
                 if (func_ov026_020e2b70()) {
                     if (data_020b99f8 != NULL && data_020b99f8->func_020449d8()) {
                         data_020b974c.mUnk_194 = 3;
@@ -241,8 +241,8 @@ void CMultiPlayQuestResultScene::func_v24() {
             }
             break;
     }
-    if (func_020624bc((struct Unk020624bcZ *) this, 88)) {
+    if (func_020624bc(88)) {
         return;
     }
-    func_02062474((struct Unk02062474Z *) this, 54, 53);
+    func_02062474(54, 53);
 }

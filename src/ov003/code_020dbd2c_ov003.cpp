@@ -906,21 +906,21 @@ CCapturePichuSupportBigIcon::CCapturePichuSupportBigIcon() {}
 
 CCapturePichuSupportBigIcon::~CCapturePichuSupportBigIcon() {}
 
-void func_ov003_020dc34c(CCapturePichuSupportBigIcon *a0) {
-    a0->mUnk_1d8 = 0;
-    a0->mUnk_1e8 = 0;
-    a0->mUnk_1dc = 0;
+void CCapturePichuSupportBigIcon::func_ov003_020dc34c() {
+    mUnk_1d8 = 0;
+    mUnk_1e8 = 0;
+    mUnk_1dc = 0;
 }
 
 void func_ov003_020dc360(u8 *a0) {}
 
-void func_ov003_020dc364(CCapturePichuSupportBigIcon *a0) {
-    func_02010668((void *) a0,
-                  (void *) (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) (&data_ov003_0211e4dc),
-                                                                 0x1aae, 0xff, 0x4c),
-                  0);
-    a0->mUnk_128 = 1;
-    a0->mUnk_130 = 0x1028;
+void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
+    ::func_02010668((void *) this,
+                    (void *) (struct Unk0200e61cZ *) func_0200e61c(
+                        (struct Unkov003_0211e4dc_70 *) (&data_ov003_0211e4dc), 0x1aae, 0xff, 0x4c),
+                    0);
+    mUnk_128 = 1;
+    mUnk_130 = 0x1028;
 }
 
 struct Unkov003_020dc3b0 {
@@ -984,7 +984,7 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
             }
             break;
         case 4:
-            if (func_ov003_020dc96c(this, func_v11()) == 1) {
+            if (func_ov003_020dc96c(func_v11()) == 1) {
                 func_v5(1, 0);
                 mUnk_f0.func_02013d90(0x8000, 0x14, 0);
                 data_020b617c.func_020220cc(0xac, 0x40);
@@ -992,13 +992,13 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
                 mUnk_1e0 = 0;
                 mUnk_1dc = 5;
             } else if (!(data_ov003_0211e224.mUnk_00->mUnk_2d & 1) && func_ov003_020dca70() == 1) {
-                func_ov003_020dc8ac(this);
+                func_ov003_020dc8ac();
                 mUnk_1dc = 0xa;
             }
             break;
         case 0xa:
             if (func_v13() == 0 && func_ov003_020dca70() == 0) {
-                func_ov003_020dc808((struct Unkov003_020dc3b0 *) this, 0xb0000);
+                func_ov003_020dc808(0xb0000);
                 mUnk_1dc = 0xb;
             }
             break;
@@ -1056,8 +1056,8 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
     func_ov003_020dca24();
 }
 
-void func_ov003_020dc808(struct Unkov003_020dc3b0 *a0, s32 a1) {
-    CCapturePichuSupportBigIcon *icon = (CCapturePichuSupportBigIcon *) a0;
+void CCapturePichuSupportBigIcon::func_ov003_020dc808(s32 a1) {
+    CCapturePichuSupportBigIcon *icon = (CCapturePichuSupportBigIcon *) this;
     Unk020031ac sp0;
 
     icon->func_v9(0xc0000, 0xf0000);
@@ -1070,19 +1070,19 @@ void func_ov003_020dc808(struct Unkov003_020dc3b0 *a0, s32 a1) {
     icon->mUnk_1e0 = 0;
 }
 
-void func_ov003_020dc884(CCapturePichuSupportBigIcon *a0) {
-    func_ov003_020dc808((struct Unkov003_020dc3b0 *) a0, 0xc0000);
-    a0->mUnk_1d8 = a0->mUnk_1d8 | 1;
-    a0->mUnk_1dc = 2;
+void CCapturePichuSupportBigIcon::func_ov003_020dc884() {
+    func_ov003_020dc808(0xc0000);
+    mUnk_1d8 = mUnk_1d8 | 1;
+    mUnk_1dc = 2;
 }
 
-void func_ov003_020dc8ac(CCapturePichuSupportBigIcon *a0) {
+void CCapturePichuSupportBigIcon::func_ov003_020dc8ac() {
     Unk020031ac sp0;
 
-    a0->func_v5(1, 0);
-    sp0.mUnk_00 = a0->func_v11()->mUnk_00;
+    func_v5(1, 0);
+    sp0.mUnk_00 = func_v11()->mUnk_00;
     sp0.mUnk_04 = 0xf0000;
-    a0->func_v12(&sp0, 0x8000);
+    func_v12(&sp0, 0x8000);
 }
 
 void func_ov003_020dc90c(struct Unkov003_020dc3b0 *a0) {
@@ -1091,15 +1091,15 @@ void func_ov003_020dc90c(struct Unkov003_020dc3b0 *a0) {
 
     v1 = icon->mUnk_1dc;
     if (!(v1 == 0 || v1 == 8 || v1 == 9)) {
-        func_ov003_020dc8ac(icon);
+        ((CCapturePichuSupportBigIcon *) icon)->func_ov003_020dc8ac();
         icon->mUnk_1dc = 9;
     }
 }
 
-void func_ov003_020dc938(CCapturePichuSupportBigIcon *a0) {
-    a0->mUnk_1d8 = a0->mUnk_1d8 | 1;
-    a0->func_v5(1, 0);
-    a0->mUnk_1dc = 0xa;
+void CCapturePichuSupportBigIcon::func_ov003_020dc938() {
+    mUnk_1d8 = mUnk_1d8 | 1;
+    func_v5(1, 0);
+    mUnk_1dc = 0xa;
 }
 
 struct Unkov003_020dc96cY {
@@ -1123,7 +1123,7 @@ static inline BOOL func_ov003_020dc96c_inline(s32 px, s32 py, s32 x, s32 y, s32 
     return 0;
 }
 
-s32 func_ov003_020dc96c(CCapturePichuSupportBigIcon *a0, struct Unk020031ac *a1) {
+s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(struct Unk020031ac *a1) {
     s32 v1;
     struct Unkov003_020dc96cY *v2;
     s32 v3;

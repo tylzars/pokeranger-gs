@@ -77,26 +77,26 @@ void CPlayerGauge::func_02058584() {
     }
 }
 
-void func_020586c8(struct Unk020586c8Z *a0) {
+void CPlayerGauge::func_020586c8() {
     s32 v1;
 
-    ((CPlayerGauge *) a0)->func_02058740();
-    v1 = a0->mUnk_1604;
+    ((CPlayerGauge *) this)->func_02058740();
+    v1 = mUnk_1604;
     switch (v1) {
         case 0:
-            func_02058878((struct Unk02058878Z *) a0);
+            func_02058878((struct Unk02058878Z *) this);
             break;
         case 2:
-            func_020589a4((struct Unk020589a4Z *) a0);
+            func_020589a4((struct Unk020589a4Z *) this);
             break;
         case 1:
-            func_02058928((struct Unk02058928Z *) a0);
+            func_02058928((struct Unk02058928Z *) this);
             break;
     }
-    func_0205a400((struct CPlayerGauge *) a0, 0x1000);
-    a0->mUnk_1614 = 1;
-    a0->mUnk_1620 = 1;
-    func_02058ddc((struct Unk02058ddc *) a0);
+    ((CPlayerGauge *) this)->func_0205a400(0x1000);
+    mUnk_1614 = 1;
+    mUnk_1620 = 1;
+    func_02058ddc((struct Unk02058ddc *) this);
 }
 
 void CPlayerGauge::func_02058740() {

@@ -773,21 +773,21 @@ struct Unk02010980Z {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_02010980(CActor *a0, struct Unk02010980_2 *a1) {
+void CActor::func_02010980(struct Unk02010980_2 *a1) {
     struct Unk02010980Z *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = (Unk02010980Z *) a0->func_v11();
+    v1 = (Unk02010980Z *) func_v11();
     v2 = a1->mUnk_00 - v1->mUnk_00;
     v3 = a1->mUnk_04 - v1->mUnk_04;
     if (v2 == 0 && v3 == 0) {
         return;
     }
     v4 = FX_Atan2Idx(v3, v2);
-    func_02012214((struct Unk02012314 *) &a0->mUnk_20, v4);
-    a0->mUnk_124 = v4;
+    func_02012214((struct Unk02012314 *) &mUnk_20, v4);
+    mUnk_124 = v4;
 }
 
 s32 func_020109d8(struct Unk020109d8Z *a0, s32 a1) {

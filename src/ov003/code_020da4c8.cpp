@@ -47,7 +47,7 @@ void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1) {
                 a0->mUnk_180c = 0;
             }
             if (func_ov003_020da8bc((struct Unkov003_020da4c8 *) a0) == 1) {
-                func_ov003_020dc884(&a0->mUnk_1610);
+                ((CCapturePichuSupportBigIcon *) &a0->mUnk_1610)->func_ov003_020dc884();
                 a0->mUnk_00 = 2;
                 a0->mUnk_17fc |= 0x40;
             }
@@ -79,7 +79,7 @@ void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1) {
             s32 v5 = (a0->mUnk_1610.mUnk_1d8 & 1) != 0;
             if (v5 == 0) {
                 a0->mUnk_17fc &= ~8;
-                func_ov003_020db394(&a0->mUnk_04, a0->mUnk_1610.func_v11()->mUnk_00, 0);
+                ((CCapturePichuSupport *) &a0->mUnk_04)->func_ov003_020db394(a0->mUnk_1610.func_v11()->mUnk_00, 0);
                 a0->mUnk_00 = 4;
             }
             break;
@@ -98,8 +98,8 @@ void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1) {
                 s32 v8 = (a0->mUnk_1610.mUnk_1d8 & 1) != 0;
                 if (v8 == 0) {
                     a0->mUnk_17fc &= ~8;
-                    func_ov003_020db394(&a0->mUnk_04, a0->mUnk_1610.func_v11()->mUnk_00, 0);
-                    func_ov003_020db504(&a0->mUnk_04);
+                    ((CCapturePichuSupport *) &a0->mUnk_04)->func_ov003_020db394(a0->mUnk_1610.func_v11()->mUnk_00, 0);
+                    ((CCapturePichuSupport *) &a0->mUnk_04)->func_ov003_020db504();
                     a0->mUnk_00 = 9;
                 }
             }
@@ -112,7 +112,7 @@ void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1) {
                 if (v10 != 0) {
                     s32 v11 = (a0->mUnk_17fc & 0x40) != 0;
                     if (v11 != 0) {
-                        func_ov003_020dc938(&a0->mUnk_1610);
+                        ((CCapturePichuSupportBigIcon *) &a0->mUnk_1610)->func_ov003_020dc938();
                         a0->mUnk_00 = 2;
                     } else {
                         a0->mUnk_00 = 1;
@@ -1025,7 +1025,7 @@ s32 func_ov003_020daa50(struct Unkov003_020daa50 *a0) {
         a0->mUnk_00 = 8;
         return 8;
     }
-    func_ov003_020db504((CCapturePichuSupport *) &a0->mUnk_04);
+    ((CCapturePichuSupport *) &a0->mUnk_04)->func_ov003_020db504();
     func_ov003_020dc90c((struct Unkov003_020dc3b0 *) &a0->mUnk_1610);
     a0->mUnk_00 = 9;
     return 9;

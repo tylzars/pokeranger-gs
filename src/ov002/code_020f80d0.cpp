@@ -8,6 +8,7 @@
 #include "main/code_02004774.h"
 #include "main/code_02012fe8.h"
 #include "ov002/code_020ed988.h"
+#include "ov002/code_020d6408_types.h"
 
 s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0Y *a1, s32 a2, s32 a3,
                         struct Unkov002_020f80d0X *a4, struct Unk0200327cD *a5, s32 *a6) {
@@ -126,8 +127,7 @@ static inline s32 func_ov002_020f83c4_len(struct Unk0200327cC v) {
     return func_02003108(v.mUnk_00, v.mUnk_04);
 }
 
-s32 func_ov002_020f83c4(struct Unkov002_020f83c4D **a0, struct Unkov002_020f83c4B *a1, s32 a2,
-                        struct Unkov002_020f83c4C *a3) {
+s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unkov002_020f83c4B *a1, s32 a2, struct Unkov002_020f83c4C *a3) {
     s32 hit = 0;
     if (a3) {
         struct Unk0200327cC pt;
@@ -139,7 +139,7 @@ s32 func_ov002_020f83c4(struct Unkov002_020f83c4D **a0, struct Unkov002_020f83c4
         acc.mUnk_00 = 0;
         acc.mUnk_04 = 0;
         b32.z = a2;
-        for (struct Unkov002_020f83c4D *v4 = *a0; v4; v4 = v4->mUnk_00) {
+        for (struct Unkov002_020f83c4D *v4 = *((struct Unkov002_020f83c4D **) this); v4; v4 = v4->mUnk_00) {
             s32 v8 = (v4->mUnk_18 & 2) != 0;
             if (v8 != 0) {
                 s32 v9 = v4->mUnk_1c == 0

@@ -10,7 +10,7 @@
 #include "ov008/code_020d25e8_ov008.h"
 #include "ov008/code_020d28a4.h"
 
-s32 func_ov008_020d1644(void *a0) {
+s32 CBrowserScene::func_ov008_020d1644() {
     return 0;
 }
 

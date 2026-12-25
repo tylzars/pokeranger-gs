@@ -1213,7 +1213,8 @@ void func_ov002_020df30c(struct Unkov002_02126158_4 *a0, s32 a1, struct Unk02003
             }
             break;
     }
-    func_020237f0((UnkStruct_020287f4 *) ((struct Unk020b6468_19 *) &data_020b6468), (UnkStruct_02023088 *) &sp0);
+    ((UnkStruct_020287f4 *) (((struct Unk020b6468_19 *) &data_020b6468)))
+        ->func_020237f0((UnkStruct_02023088 *) ((UnkStruct_02023088 *) &sp0));
 }
 
 struct Unkov002_0211f668 {

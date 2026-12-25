@@ -434,8 +434,8 @@ void CBGText::func_02006544(s32 a1, s32 a2, s32 a3) {
             *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl7 | 8) << 8;
             break;
     }
-    v1 = (s32) func_02006b38((void *) this, mUnk_08);
-    v2 = (s32) func_02006bac((void *) this, mUnk_08);
+    v1 = (s32) func_02006b38(mUnk_08);
+    v2 = (s32) func_02006bac(mUnk_08);
     ((s32(*)(...)) MIi_CpuClearFast)(0, v1, 0x20);
     ((s32(*)(...)) MIi_CpuClearFast)(0, v2, 0x800);
 }
@@ -475,13 +475,13 @@ void CBGText::func_02006818(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 
     } else {
         mUnk_04[a1].mUnk_38 = 1;
     }
-    s32 v5 = (s32) func_02006b38(this, mUnk_08);
+    s32 v5 = (s32) func_02006b38(mUnk_08);
     func_02006818_inline0(&mUnk_04[a1], a2, a3);
     func_02006818_inline1(&mUnk_04[a1], a4, a5);
     func_0206bbd8(&mUnk_04[a1], (u8 *) (v5 + (a6 << 5)), mUnk_04[a1].mUnk_30, mUnk_04[a1].mUnk_34, 4);
     func_02006818_inline2(&mUnk_04[a1], func_02008fb8(d, a10), a7, a8);
     struct Unk0200696cB *e = &mUnk_04[a1];
-    NNS_G2dMapScrToCharText(func_02006bac(this, mUnk_08), e->mUnk_30, e->mUnk_34, e->mUnk_28, e->mUnk_2c, 0x20, a6, a9);
+    NNS_G2dMapScrToCharText(func_02006bac(mUnk_08), e->mUnk_30, e->mUnk_34, e->mUnk_28, e->mUnk_2c, 0x20, a6, a9);
     func_v7(a1, a11);
 }
 

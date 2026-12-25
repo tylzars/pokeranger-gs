@@ -2,8 +2,10 @@
 #include "main/code_02006ae4.h"
 #include "main/code_0200910c.h"
 #include "main/code_02016094.h"
+#include "main/code_020179ac.h"
 
-void func_ov026_020d6ee4(struct Unkov026_020d6ee4Z *a0) {
+void CMultiPlayPartnerInfo::func_ov026_020d6ee4() {
+    struct Unkov026_020d6ee4Z *a0 = (struct Unkov026_020d6ee4Z *) this;
     func_02016750(a0->mUnk_04, 1, 0, func_0200918c(a0->mUnk_08, (struct Unk02026704Y *) 0x10000fe, 0x19), 0x38, 0, 3, 1,
                   0);
     func_02016750(a0->mUnk_04, 1, 1, func_0200918c(a0->mUnk_08, (struct Unk02026704Y *) 0x10000fe, 0x1a), 0x48, 0, 3, 1,

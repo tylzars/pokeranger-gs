@@ -48,7 +48,7 @@ void CStylerCustomScene::func_v9() {
     s32 v1;
 
     v1 = data_020aa2d4->mUnk_08;
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov018_020d59b4, 0x5a, data_ov018_020d594c);
+    data_020aa2d4->func_02002960(0, (void *) data_ov018_020d59b4, 0x5a, (void *) data_ov018_020d594c);
     func_02009aa0((s32 *) &data_020aa7a0);
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -140,7 +140,7 @@ void CStylerCustomScene::func_v9() {
     func_0201c65c(&data_020b4da4, 0, 1, 1);
     OS_WaitVBlankIntr();
     func_02009db0((s32 *) &data_020aa7a0);
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, v1, data_ov018_020d59b4, 0xf5, data_ov018_020d594c);
+    data_020aa2d4->func_02002960(v1, (void *) data_ov018_020d59b4, 0xf5, (void *) data_ov018_020d594c);
     func_02009e60((u8 *) &b32);
 }
 
@@ -437,7 +437,7 @@ s32 func_ov018_020d0864(struct Unkov018_020d0864 *a0) {
                     data_020bd32c.func_0205d448(a0->mUnk_2454);
                     return 1;
                 }
-                func_0205c4b0((&data_020bd32c), 0, 2);
+                data_020bd32c.func_0205c4b0(0, 2);
                 return 0x14;
             }
             break;
@@ -454,5 +454,5 @@ void CStylerCustomScene::func_v5() {}
 
 void CStylerCustomScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) &mUnk_30);
-    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
+    data_020b4da4.func_0201d6b4();
 }

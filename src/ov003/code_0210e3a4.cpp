@@ -24,7 +24,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
 
     if ((a1->mUnk_270 == 1 || a1->mUnk_270 == 7) && mUnk_04->mUnk_2bc != 0) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
-            func_020266dc(&data_020b6468, 0xef, -1);
+            data_020b6468.func_020266dc(0xef, -1);
         }
         data_020b617c.func_0202208c(0x1ca);
         func_ov003_0210dfb8((struct Unkov003_0210df78_3 *) &mUnk_04->mUnk_b3c);
@@ -38,7 +38,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
             func_ov003_0210df78(&mUnk_04->mUnk_b3c, 0x10, 5, 0x7fff);
             mUnk_14 = 0x5a;
             data_020b617c.func_0202208c(0x1ca);
-            func_020266bc(&data_020b6468, 0xef, -1);
+            data_020b6468.func_020266bc(0xef, -1);
         } else if (mUnk_14 != 0) {
             mUnk_14--;
             if (mUnk_14 <= 0) {
@@ -48,7 +48,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
         }
     } else if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
         b->mUnk_cd0 &= ~1;
-        func_020266dc(&data_020b6468, 0xef, -1);
+        data_020b6468.func_020266dc(0xef, -1);
         data_020b617c.func_020220ac(0x1ca, 0xa);
         mUnk_1c = mUnk_20;
         func_ov003_0210dfb8((struct Unkov003_0210df78_3 *) &mUnk_04->mUnk_b3c);
@@ -193,7 +193,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
     if (func_ov003_0210e3a4_inline(b, 2) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;
-            func_020266dc(&data_020b6468, 0xef, -1);
+            data_020b6468.func_020266dc(0xef, -1);
             data_020b617c.func_020220ac(0x1ca, 0xa);
         }
         mUnk_04->mUnk_25c = 0;
@@ -208,7 +208,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(struct Unkov003_0210e384 *a1) {
     } else if (func_ov003_0210e3a4_inline(b, 0x1000) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;
-            func_020266dc(&data_020b6468, 0xef, -1);
+            data_020b6468.func_020266dc(0xef, -1);
             data_020b617c.func_020220ac(0x1ca, 0xa);
         }
         mUnk_1c = mUnk_20;

@@ -5,6 +5,7 @@
 
 struct Unk0205f2b4;
 
+struct Unk0205f4b0;
 struct Unk0205f25c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -85,12 +86,14 @@ class UnkStruct_020bd3a4 : public UnkStruct_0202272c {
 public:
     ~UnkStruct_020bd3a4();
     Unk0205f2b4 *func_0205f2b4(s32 a1);
+    void func_0205f280(s32 a1);
 };
 
 class UnkStruct_020bd3cc : public UnkStruct_0202272c {
 public:
     ~UnkStruct_020bd3cc();
     Unk0205f30c *func_0205f30c(s32 a1);
+    void func_0205f2d8(s32 a1);
 };
 
 class UnkStruct_020bd444 : public UnkStruct_0202272c {
@@ -99,12 +102,15 @@ public:
     void func_0205f40c();
     void func_0205f41c(u32 a1);
     Unk0205f450 *func_0205f450(s32 a1);
+    void func_0205f410();
 };
 
 class UnkStruct_020bd46c : public UnkStruct_0202272c {
 public:
     ~UnkStruct_020bd46c();
     void func_0205f47c(u32 a1);
+    void func_0205f470();
+    struct Unk0205f4b0 *func_0205f4b0(s32 a1);
 };
 
 class UnkStruct_020bd4c0 : public UnkStruct_0202272c {

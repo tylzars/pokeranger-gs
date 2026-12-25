@@ -94,11 +94,7 @@ extern const struct Unk02096c58 data_02096c76[];
 extern const struct Unk02096c58 data_02096c82[];
 extern const struct Unk02096c58 data_02096cac[];
 
-void func_02023108(struct Unk020b6468_11 *a0);
-s32 func_02023608(UnkStruct_020287f4 *a0, s32 a1, s32 a2);
-s32 func_02023648(UnkStruct_020287f4 *a0, s32 a1);
 void func_020232c8(struct Unk020232c8_2 *a0, s32 a1);
-s32 func_020237f0(UnkStruct_020287f4 *a0, UnkStruct_02023088 *a1);
 s32 func_020237fc(struct Unk020b6468_11 *a0, UnkStruct_02023088 *a1);
 struct Unk020232c8_2;
 struct Unk0202359cZ;

@@ -32,6 +32,8 @@ public:
     virtual void func_v4(struct Unkov003_020f953cY *a1);
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    void func_ov003_020f9aec(CCaptureContext *a1);
+    void func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1);
 
     /* 28 */ CActorDataManage mUnk_28;
     /* 60 */ s32 mUnk_60;

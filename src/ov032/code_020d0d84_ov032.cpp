@@ -30,7 +30,7 @@ static inline struct Unk020bd320A *func_ov032_020d0d84_inline() {
 s32 CDownloadMissionEndScene::func_v2() {
     u8 *v1 = (u8 *) &data_020b4da4;
 
-    func_0201d5b4(v1);
+    ((UnkStruct_020b4da4 *) v1)->func_0201d5b4();
     switch (mUnk_10) {
         case 0:
             func_02022a04((struct Unk020228b8 *) func_020227d8(), 0);
@@ -166,7 +166,7 @@ void CDownloadMissionEndScene::func_v3() {
 }
 
 void CDownloadMissionEndScene::func_v7(s32 a1) {
-    func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
+    ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201d6b4();
 }
 
 struct Unkov032_020d12d0Z {

@@ -798,7 +798,7 @@ void CCapturePokemon::func_v27() {
         func_0200119c((void *) v1);
         a0->mUnk_71c = 0;
     }
-    func_ov003_020f7ae0((CCapturePokemonScriptManage *) &a0->mUnk_28c);
+    ((CCapturePokemonScriptManage *) &a0->mUnk_28c)->func_ov003_020f7ae0();
     v2 = a0->mUnk_2c38;
     if (v2 != 0) {
         func_ov003_020f8188((struct Unkov003_020f8188 *) v2);

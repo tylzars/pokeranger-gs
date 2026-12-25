@@ -38,7 +38,7 @@ void CFieldScene::func_v10() {
     a += (~(u32) func_ov002_020d3758 ==
           func_ov000_020d0460((void (*)(void)) func_ov002_020d1b80, func_ov002_020d3758, 0)) *
          0x3a1;
-    func_02002960(data_020aa2d4, 0, data_ov002_02120908, 233, data_ov002_02120898);
+    data_020aa2d4->func_02002960(0, (void *) data_ov002_02120908, 233, (void *) data_ov002_02120898);
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x100010a);
     a -= (~(u32) func_ov002_020d3778 ==

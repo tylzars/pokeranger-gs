@@ -83,14 +83,14 @@ void CWaterPlayer::func_v2(s32 a1) {
     }
     if (mUnk_1d8 & 0x400000) {
         Unk020031ac v3 = *func_v11();
-        func_02025dfc((struct Unk020b6468_2 *) &data_020b6468, 0x1e, mUnk_950, (void *) &v3);
+        data_020b6468.func_02025dfc(0x1e, mUnk_950, (void *) &v3);
     }
 }
 
 void CWaterPlayer::func_v3() {
     CWaterActor::func_v3();
     if ((mUnk_1d8 & 0x8000000) != 0) {
-        func_0204f71c(&mUnk_340);
+        ((CActorIcon *) &mUnk_340)->func_0204f71c();
     }
     if (mUnk_740.mUnk_04_0) {
         mUnk_740.func_v3();
@@ -346,7 +346,7 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
                     data_020b617c.func_0202208c(0x25);
                 }
             }
-            func_0205a2a8(d->mUnk_1870, mUnk_72c, 1);
+            ((CPlayerGauge *) d->mUnk_1870)->func_0205a2a8(mUnk_72c, 1);
             return 1;
         }
     }
@@ -369,8 +369,9 @@ void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
     mUnk_1e4 = 0x7000;
     mUnk_128 = 1;
     mUnk_130 = 0x100;
-    func_0204f230(&mUnk_340, (s32) ((u8 *) &data_ov023_020d9470.mUnk_1814), (CActor *) this, (s32) 0, (s32) 0,
-                  (s32) 0x20000);
+    ((CActorIcon *) &mUnk_340)
+        ->func_0204f230((s32) ((u8 *) &data_ov023_020d9470.mUnk_1814), (CActor *) this, (s32) 0, (s32) 0,
+                        (s32) 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = Get_(mUnk_340.mUnk_04, i);
         p->mUnk_128 = 1;

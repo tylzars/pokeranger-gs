@@ -254,7 +254,9 @@ void CFieldPlayer::func_v2(s32 a1) {
     if (!v2) {
         return;
     }
-    if (::func_02040d1c(v2, ::func_02040df8(v2, (struct Unk02040860 *) ((CActor *) a0)->func_v11())) == 2) {
+    if (((CMapPlacementDataLayerFloorAttribute *) v2)
+            ->func_02040d1c(((CMapPlacementDataLayerFloorAttribute *) v2)
+                                ->func_02040df8((struct Unk02040860 *) ((CActor *) a0)->func_v11())) == 2) {
         if (a0->mUnk_5fc != a0->mUnk_824) {
             ::func_02010668((struct Unk02010668B *) a0->mUnk_5e0, a0->mUnk_824, 0);
             ((CActor *) a0->mUnk_5e0)->func_v5(1, 1);
@@ -315,7 +317,7 @@ void func_ov002_02100188(struct Unkov002_02100188Y *a0, s32 a1) {
         a0->mUnk_82c = v1;
         if (v1 <= 0) {
             func_ov002_021005e0(a0);
-            func_0204f508((CActorIcon *) a0->mUnk_1d8);
+            ((CActorIcon *) a0->mUnk_1d8)->func_0204f508();
             a0->mUnk_82c = 0;
             ((CActor *) a0)->func_v16();
         } else if ((v1 & 4) != 0) {
@@ -406,8 +408,8 @@ void func_ov002_0210026c(struct Unkov002_0210026cY *a0, s32 a1, struct Unkov002_
     b40.mUnk_04 = v2->mUnk_04 + mul0210026c(v6, FX_SinCosTable_[v5 >> 4 << 1]);
     v9 = a0->mUnk_828 != 0 ? 0xe000 : 0x7000;
     v10 = 0;
-    if (func_ov002_020f83c4((struct Unkov002_020f83c4D **) (&data_ov002_02129914), (struct Unkov002_020f83c4B *) v2, v9,
-                            (struct Unkov002_020f83c4C *) (&b48)) != 0) {
+    if (data_ov002_02129914.func_ov002_020f83c4((struct Unkov002_020f83c4B *) v2, v9,
+                                                (struct Unkov002_020f83c4C *) (&b48)) != 0) {
         v11 = b48.mUnk_00 - v2->mUnk_00;
         v12 = v2->mUnk_04;
         b28.mUnk_04 = v11;
@@ -492,7 +494,9 @@ s32 func_ov002_021005e0(void *a0) {
                                                                 8);
     v2 = 1;
     if (v1) {
-        v3 = func_02040d1c(v1, func_02040df8(v1, (struct Unk02040860 *) ((CActor *) a0)->func_v11()));
+        v3 = ((CMapPlacementDataLayerFloorAttribute *) v1)
+                 ->func_02040d1c(((CMapPlacementDataLayerFloorAttribute *) v1)
+                                     ->func_02040df8((struct Unk02040860 *) ((CActor *) a0)->func_v11()));
         if (v3 == 0xe || v3 == 0x1f) {
             v2 = 0;
         }

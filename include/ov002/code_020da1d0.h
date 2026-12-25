@@ -44,7 +44,6 @@ struct Unkov002_020da304Z {
     /* 21c8 */ s32 mUnk_21c8;
 };
 
-
 struct Unkov002_020da370B {
     /* 000 */ u8 pad_00[0x864];
 };
@@ -58,12 +57,9 @@ struct Unkov002_020da370 {
 
 void func_ov002_020da1d0(struct Unkov002_021260e0_21 *a0);
 void func_ov002_020da258(struct Unkov002_021260e0_21 *a0);
-s32 func_ov002_020da304(CFieldContext *a0);
 s32 func_ov002_020da370(s32 a0, struct Unk01ff8050B **a1);
-void func_ov002_020da430(struct Unkov002_020da430V *a0);
 void func_ov002_020da5d4(struct Unkov002_020da5d4 *a0);
 void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2);
-void func_ov002_020dad98(struct Unkov002_020dad98 *a0, s32 a1);
 
 struct Unkov002_02120b84B {
     /* 00 */ s32 mUnk_00;

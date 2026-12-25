@@ -32,6 +32,7 @@ struct Unk020aa272 {
 class UnkStruct_02001d9c {
 public:
     struct Unk02001d9c *func_02001d9c();
+    void func_02001d10(s32 a1);
 
     /* 000 */ void *mUnk_00;
     /* 004 */ u16 mUnk_04;

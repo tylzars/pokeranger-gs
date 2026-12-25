@@ -24,5 +24,3 @@ struct Unkov002_020ed57c {
     /* 7c4 */ u8 pad_7c4[0xb2];
     /* 876 */ u16 mUnk_876;
 };
-
-void func_ov002_0210dc4c(CFieldContext *a0, UnkStruct_020422a4 *a1);

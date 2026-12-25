@@ -1061,7 +1061,7 @@ void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1) {
     v4 = (s32) new UnkStruct_0205aec4;
     a0->mUnk_44b0 = v4;
     func_0205aea4((struct Unk0205aea4 *) v4, 2);
-    if (func_ov003_020d4088((struct Unkov003_020d4088Y *) a0->mUnk_44c8) == 0) {
+    if (((CCaptureContext *) a0->mUnk_44c8)->func_ov003_020d4088() == 0) {
         if ((s32) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) != 0) {
             func_ov003_020ed18c((struct Unkov003_020ed18c *) (s32) func_ov003_020e0518((void *) a0));
             v4 = func_ov003_020d40e0((struct Unkov003_020f93e4Y *) a0->mUnk_44c8) == 0;

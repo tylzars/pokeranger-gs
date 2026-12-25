@@ -296,7 +296,7 @@ void func_ov003_0210ef20(struct Unkov003_0210eda8 *a0) {
         func_ov003_0210ef20_inline_a(v2, pos);
         func_ov003_0210ef20_inline_b(v2, pos);
         v2->func_v6();
-        func_ov003_0210f230(v2);
+        ((CSkyEnvEffect *) v2)->func_ov003_0210f230();
     }
     if (a0->mUnk_48 & 1) {
         CSkyEnvEffect *v12 = (CSkyEnvEffect *) func_ov003_0210eee4((struct Unkov003_0210eda8_2 *) a0);
@@ -311,7 +311,7 @@ void func_ov003_0210ef20(struct Unkov003_0210eda8 *a0) {
             func_ov003_0210ef20_inline_a(v12, pos);
             func_ov003_0210ef20_inline_b(v12, pos);
             v12->func_v6();
-            func_ov003_0210f230(v12);
+            ((CSkyEnvEffect *) v12)->func_ov003_0210f230();
         }
     }
     a0->mUnk_20 += a0->mUnk_24;
@@ -333,7 +333,7 @@ void func_ov003_0210ef20(struct Unkov003_0210eda8 *a0) {
 void func_ov003_0210f150(struct Unkov003_0210eda8 *a0) {
     s32 v1;
 
-    func_ov003_0210f1c0((CSkyEnvEffectManage *) a0);
+    ((CSkyEnvEffectManage *) a0)->func_ov003_0210f1c0();
     for (v1 = a0->mUnk_1c = -0x60000; v1 < 0x200000; v1 = a0->mUnk_1c += a0->mUnk_14 << 0xc) {
         func_ov003_0210ef20(a0);
     }
@@ -351,21 +351,21 @@ void func_ov003_0210f194(struct Unkov003_0210f194 *a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-void func_ov003_0210f1c0(CSkyEnvEffectManage *a0) {
+void CSkyEnvEffectManage::func_ov003_0210f1c0() {
     s32 v1;
 
     v1 = data_ov003_02123148->mUnk_2250 == 1 ? 0xf : 0xa;
-    a0->mUnk_14 = v1;
+    mUnk_14 = v1;
 }
 
 CSkyEnvEffectManage::~CSkyEnvEffectManage() {}
 
-void func_ov003_0210f230(CSkyEnvEffect *a0) {
-    a0->mUnk_13c = 1;
+void CSkyEnvEffect::func_ov003_0210f230() {
+    mUnk_13c = 1;
 }
 
 void CSkyEnvEffect::func_v2(s32 a1) {
-    func_ov003_0210f248(this);
+    func_ov003_0210f248();
 }
 
 struct Unkov003_0210f248W {
@@ -396,9 +396,9 @@ static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct Unkov003
 }
 
 // non-matching: size
-void func_ov003_0210f248(CSkyEnvEffect *a0) {
+void CSkyEnvEffect::func_ov003_0210f248() {
     struct Unkov003_0210f248V *v1 = *(struct Unkov003_0210f248V **) &data_ov003_02123148;
-    struct Unkov003_0210ef20X pos = *(struct Unkov003_0210ef20X *) &a0->mUnk_1e4;
+    struct Unkov003_0210ef20X pos = *(struct Unkov003_0210ef20X *) &mUnk_1e4;
     u16 angle = v1->mUnk_e54->mUnk_34;
     s32 v14;
 
@@ -419,17 +419,17 @@ void func_ov003_0210f248(CSkyEnvEffect *a0) {
         }
     }
     pos.mUnk_08 += v1->mUnk_e54->mUnk_18;
-    pos.mUnk_04 = a0->mUnk_1d8 + v1->mUnk_e54->mUnk_30;
-    func_ov003_0210f248_inline(a0, pos);
+    pos.mUnk_04 = mUnk_1d8 + v1->mUnk_e54->mUnk_30;
+    func_ov003_0210f248_inline(this, pos);
     if (func_ov003_0210f248_flag(v1) && pos.mUnk_08 > 0x80000) {
-        a0->func_v7();
+        func_v7();
         return;
     }
-    v14 = func_ov003_02100968((struct Unkov003_02100394 *) a0->mUnk_1e0, (struct Unk0207178c *) &a0->mUnk_1e4);
+    v14 = func_ov003_02100968((struct Unkov003_02100394 *) mUnk_1e0, (struct Unk0207178c *) &mUnk_1e4);
     if (v14 > 0x40000) {
         s32 v15;
 
-        a0->mUnk_130 = (v14 >> 0xc) - 0x400;
+        mUnk_130 = (v14 >> 0xc) - 0x400;
         v15 = v14 - 0x140000;
         if (v15 > 0) {
             s32 v17 = (v15 << 5) / 0xc0000;
@@ -439,21 +439,21 @@ void func_ov003_0210f248(CSkyEnvEffect *a0) {
             } else if (v17 < 1) {
                 v17 = 1;
             }
-            a0->mUnk_13c = 0x1f - v17;
+            mUnk_13c = 0x1f - v17;
         } else {
-            a0->mUnk_13c = 0x1e;
+            mUnk_13c = 0x1e;
         }
         if (v1->mUnk_2250 != 0 && !func_ov003_0210f248_flag(v1)) {
             return;
         }
         if (func_02003228(pos.mUnk_00) - 0x20000 > v14) {
-            a0->mUnk_1f0 = a0->mUnk_1f0 | 0x80000000;
+            mUnk_1f0 = mUnk_1f0 | 0x80000000;
             return;
         }
-        a0->mUnk_1f0 = a0->mUnk_1f0 & ~0x80000000;
+        mUnk_1f0 = mUnk_1f0 & ~0x80000000;
         return;
     }
-    a0->func_v7();
+    func_v7();
 }
 
 struct Unk0200fe58C_3 {
@@ -569,18 +569,18 @@ s32 CSkyEnemyObjectManage::func_v8() {
     return (s32) new CSkyEnemyObject;
 }
 
-void func_ov003_0210f6e0(CSkyEnemyObjectManage *a0, struct Unkov003_02122cd8 *a1) {
+void CSkyEnemyObjectManage::func_ov003_0210f6e0(struct Unkov003_02122cd8 *a1) {
     s32 v1;
     u32 v2;
     CSkyEnemyObject *v3;
 
-    if (a0->mUnk_08 == 0) {
+    if (mUnk_08 == 0) {
         return;
     }
     v1 = 7;
     v2 = 0;
-    for (; v2 < a0->mUnk_04; v2++) {
-        v3 = (CSkyEnemyObject *) func_02012934((struct Unk02012934B *) a0, 0, 1);
+    for (; v2 < mUnk_04; v2++) {
+        v3 = (CSkyEnemyObject *) func_02012934((struct Unk02012934B *) this, 0, 1);
         func_ov003_0210fc8c((struct Unkov003_02111e08B *) v3, (void *) a1);
         v3->mUnk_128 = 1;
         v3->mUnk_130 = 0xb00;

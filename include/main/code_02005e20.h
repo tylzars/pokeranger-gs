@@ -113,6 +113,8 @@ public:
     virtual void func_v12(s32 a1);
     void func_02006544(s32 a1, s32 a2, s32 a3);
     void func_02006818(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
+    void *func_02006b38(s32 a1);
+    u16 *func_02006bac(s32 a1);
 
     /* 04 */ struct Unk0200696cB *mUnk_04;
     /* 08 */ s32 mUnk_08;

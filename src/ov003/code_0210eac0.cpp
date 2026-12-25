@@ -166,7 +166,7 @@ void CSkyEnvEffectManage::func_v6(s32 a1) {
     s32 v1;
     s32 v2;
 
-    func_ov003_0210f1c0((CSkyEnvEffectManage *) this);
+    func_ov003_0210f1c0();
     ((CSkyEnvEffectManage *) this)->func_ov003_0210ee24();
     ((CSkyEnvEffectManage *) this)->func_ov003_0210ee84();
     v1 = mUnk_1c - mUnk_18;

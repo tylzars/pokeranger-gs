@@ -30,6 +30,7 @@ public:
     virtual s32 func_v32(s32 a1);
     virtual s32 func_v33();
     virtual s32 func_v34();
+    void func_020487c8(s32 a1);
 
     /* 1d4 */ u8 pad_1d4[0x70];
     /* 244 */ s32 mUnk_244;

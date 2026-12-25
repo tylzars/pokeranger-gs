@@ -169,7 +169,8 @@ struct Unkov028_020d44ecY *func_ov028_020d44ec(s32 a0, s32 a1, s32 a2) {
 
     v1 = (CDemoObject *) ((CDemoObjectManage *) a0)->func_02012dd0(a1);
     if (v1) {
-        v2 = (s32) func_ov028_020d57d8(&((CDemoContext *) data_ov028_020dd700.mUnk_00)->mUnk_1b4, a2);
+        v2 = (s32) ((CDemoTextureDataManage *) (&((CDemoContext *) data_ov028_020dd700.mUnk_00)->mUnk_1b4))
+                 ->func_ov028_020d57d8(a2);
         func_ov028_020d4788((struct Unkov028_020d4788 *) v1);
         v1->func_02010668(0, 0);
         v1->mUnk_49c.mUnk_18 = (struct Unkov028_020d5294D *) v2;
