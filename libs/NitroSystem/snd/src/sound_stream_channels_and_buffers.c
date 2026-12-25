@@ -1,7 +1,7 @@
 #include "sound_stream_channels_and_buffers.h"
 #include "code_020680f0.h"
+#include "code_0206c928.h"
 
-BOOL NNS_SndLockChannel(u32 channels);
 extern s32 sStrmListInitialized;
 extern NNSFndList sStrmList;
 void StopStrmForSleep(NNSSndStrm *stream);

@@ -1,0 +1,37 @@
+#include "code_0206e654.h"
+#include "code_020680f0.h"
+#include "code_02068be4.h"
+#include "code_0206e778.h"
+
+s32 func_0206e4e4(NNSSndHeap *a0);
+
+s32 func_0206e654(NNSSndHeap *a0, s32 a1) {
+    s32 (*v4)(...);
+    NNSSndHeapSection *v3;
+    s32 v2;
+    struct Unk0206e654 *v1;
+
+    v1 = 0;
+    v2 = 0;
+    if (a1 == 0) {
+        return func_0206e4e4(a0);
+    }
+    while (a1 < a0->mSectionList.mCount) {
+        v3 = NNS_FndGetPrevListObject(&a0->mSectionList, 0);
+        for (v1 = NNS_FndGetPrevListObject(&v3->mBlockList, v1); v1;
+             v1 = NNS_FndGetPrevListObject(&v3->mBlockList, v1)) {
+            v4 = v1->mUnk_0c;
+            if (v4 != 0) {
+                v4(v1->mUnk_20, v1->mUnk_08, v1->mUnk_10, v1->mUnk_14);
+                v2 = 1;
+            }
+        }
+        NNS_FndRemoveListObject(&a0->mSectionList, v3);
+    }
+    NNS_FndFreeByStateToFrmHeap(a0->mHandle, a1);
+    if (v2 != 0) {
+        EraseSync();
+    }
+    NNS_FndRecordStateForFrmHeap(a0->mHandle, a0->mSectionList.mCount);
+    return NewSection(a0);
+}
