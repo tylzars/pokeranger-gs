@@ -108,4 +108,4 @@ s32 func_ov003_0210a67c(CSkyActor *a0, struct Unkov003_0210a67cY *a1);
 void func_ov003_0210a90c(struct Unkov003_0210a90cZ *a0, struct Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4);
 void func_ov003_0210a6ac(CSkyActor *a0, s32 a1, s32 a2);
 void func_ov003_0210a704(CSkyActor *a0);
-void func_ov003_0210a74c(struct Unkov003_0210a74cY *a0, struct Unkov003_0210a74cX *a1, struct Unkov003_0210a74cW *a2);
+void func_ov003_0210a74c(struct Unkov003_0210a74cY *a0, struct Unkov003_0210a74cX *a1, Unkov003_0210a74cX *a2);

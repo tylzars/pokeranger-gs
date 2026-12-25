@@ -117,3 +117,14 @@ void func_ov003_020f1904(CCapturePokemon *a0, s32 a1);
 void func_ov003_020f1d14(struct Unkov003_020f0fa4Z *a0);
 s32 func_ov003_020f1d94(Unkov003_020f0fa4 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov003_020f1e60(struct Unkov003_020f0b38 *a0);
+
+struct Unkov003_020feb94B;
+
+struct Unkov003_0211e22c {
+    /* 00 */ struct Unkov003_020feb94B *mUnk_00;
+    /* 04 */ u8 pad_04[0x8];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10[0xc];
+    /* 1c */ u16 mUnk_1c;
+    /* 1e */ u8 mUnk_1e;
+};

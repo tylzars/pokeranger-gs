@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
+struct Unkov003_02110478;
 
 struct Unkov003_02110478_11;
 
@@ -112,4 +113,4 @@ s32 func_ov003_021053d0(void);
 s32 func_ov003_02105448(void);
 s32 func_ov003_021054a8(void);
 s32 func_ov003_0210553c(struct Unkov002_020e98a4 *a0);
-s32 func_ov003_02105588(struct Unkov003_02110478_11 *a0);
+s32 func_ov003_02105588(Unkov003_02110478 *a0);

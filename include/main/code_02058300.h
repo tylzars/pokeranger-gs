@@ -50,3 +50,10 @@ struct Unk0205aec4Y {
 void func_02058878(struct Unk02058878Z *a0);
 void func_02058928(struct Unk02058928Z *a0);
 void func_020589a4(struct Unk020589a4Z *a0);
+
+struct Unk02058a20R;
+
+struct Unk02058a20G {
+    /* 00 */ struct Unk02058a20R *mUnk_00;
+    /* 04 */ u8 pad_04[0x1d0];
+};

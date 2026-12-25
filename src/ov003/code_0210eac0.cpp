@@ -15,32 +15,6 @@ s32 CSkyEnvEffectManage::func_v8() {
 
 void func_ov003_0210ec60(void) {}
 
-struct Unk02010668_21 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk02010668_21 *mUnk_2c;
-};
-
-struct Unk02012934_2 {
-    /* 00 */ struct Unk02012934C *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x3ff0];
-};
-
-struct Unkov003_02102218 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x48];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-};
-
 struct Unkov003_0210ec64 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ u32 mUnk_04;
@@ -77,15 +51,10 @@ struct Unkov003_0210ec64C {
     /* 1e0 */ struct Unkov003_02122cd8 *mUnk_1e0;
 };
 
-struct Unkov003_0210ec64D {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
+struct Unkov003_0210ec64D;
 
-void func_ov003_0210ec64(struct Unkov003_0210ec64 *a0, struct Unkov003_0211e4dc *a1) {
-    struct Unk02010668_21 *v1;
+void func_ov003_0210ec64(Unkov003_0210ec64 *a0, Unkov003_0211e4dc *a1) {
+    struct Unk02010668 *v1;
     u32 v2;
     struct Unkov003_0210ec64C *v3;
 
@@ -101,11 +70,11 @@ void func_ov003_0210ec64(struct Unkov003_0210ec64 *a0, struct Unkov003_0211e4dc 
     if (!a0->mUnk_08) {
         return;
     }
-    v1 = (struct Unk02010668_21 *) func_0200e724((struct Unk0200e724Z *) a1, 0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
-    func_ov003_02102218((struct Unkov003_02102218_2 *) &a0->mUnk_4c, (struct Unkov003_02102218B *) v1->mUnk_18, 0);
+    v1 = (Unk02010668 *) func_0200e724((Unk0200e724Z *) a1, 0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
+    func_ov003_02102218((Unkov003_02102218 *) &a0->mUnk_4c, (Unkov003_02102218B *) v1->mUnk_18, 0);
     v2 = 0;
     for (; v2 < a0->mUnk_04; v2++) {
-        func_02012934((struct Unk02012934B *) a0, 0, 1);
+        func_02012934((Unk02012934B *) a0, 0, 1);
         v3 = a0->mUnk_08[v2];
         func_02010668(v3, v1, 0);
         v3->mUnk_128 = 1;
@@ -118,49 +87,6 @@ void func_ov003_0210ec64(struct Unkov003_0210ec64 *a0, struct Unkov003_0211e4dc 
         v3->mUnk_164 = 0x2000;
     }
 }
-
-struct Unkov003_02102248_3 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
-struct Unkov003_02102004_3 {
-    /* 00 */ u8 mUnk_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 *mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unkov003_02102248_3 mUnk_10;
-    /* 11 */ u8 pad_11[0x3f];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-};
-
-struct Unkov003_0210eda8_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov003_0210f230 **mUnk_08;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ struct Unkov003_02102004_3 mUnk_4c;
-    /* a8 */ u8 pad_a8[0x4];
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-};
 
 void CSkyEnvEffectManage::func_v6(s32 a1) {
     s32 v1;
@@ -180,7 +106,7 @@ void CSkyEnvEffectManage::func_v6(s32 a1) {
     }
     CActorManage::func_v6(a1);
     mUnk_34 = 0;
-    func_ov003_02102004((struct Unkov003_02102004Y *) &mUnk_4c, a1);
+    func_ov003_02102004((Unkov003_02102004Y *) &mUnk_4c, a1);
 }
 
 void CSkyEnvEffectManage::func_ov003_0210ee24() {
@@ -238,7 +164,7 @@ struct Unkov003_0210f230_3 {
     /* 1ec */ s32 mUnk_1ec;
 };
 
-struct Unkov003_0210f230_3 *func_ov003_0210eee4(struct Unkov003_0210eda8_2 *a0) {
+struct Unkov003_0210f230_3 *func_ov003_0210eee4(CSkyEnvEffectManage *a0) {
     u32 v2;
 
     for (v2 = 0; v2 < a0->mUnk_04; v2++) {

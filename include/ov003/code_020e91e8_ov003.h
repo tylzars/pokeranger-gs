@@ -157,3 +157,29 @@ void func_ov003_020e9920(void);
 void func_ov003_020e9924(struct Unkov003_020e94a0_16 *a0);
 s32 func_ov003_020e9b44(s32 a0, s32 a1);
 void func_ov003_020e9e30(struct Unkov003_020ea56cV *a0, s32 a1, CPokemonSkill *a2);
+
+struct Unkov003_020e98b8B {
+    /* 00 */ u8 pad_00[0x84];
+    /* 84 */ u8 mUnk_84[0x110];
+};
+
+struct Unkov003_020e98b8C;
+struct Unkov003_020e93acD;
+struct Unkov003_020e93acC;
+
+struct Unkov003_020e93ac {
+    /* 000 */ u8 pad_00[0xf0];
+    /* 0f0 */ s32 mUnk_f0;
+    /* 0f4 */ struct Unkov003_020e98b8C *mUnk_f4;
+    /* 0f8 */ u8 pad_f8[0x10];
+    /* 108 */ s32 mUnk_108;
+    /* 10c */ u8 pad_10c[0x4];
+    /* 110 */ struct Unkov003_020e98b8B mUnk_110;
+    /* 2a4 */ u8 pad_2a4[0x9b0];
+    /* c54 */ struct Unkov003_020e93acD **mUnk_c54;
+    /* c58 */ u8 pad_c58[0x4];
+    /* c5c */ s32 mUnk_c5c;
+    /* c60 */ s32 mUnk_c60;
+    /* c64 */ s32 mUnk_c64;
+    /* c68 */ struct Unkov003_020e93acC *mUnk_c68;
+};

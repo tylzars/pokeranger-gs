@@ -28,12 +28,6 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-struct Unkov023_020d33a0Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unkov023_020d33a0Y {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 (*mUnk_1c)(...);
@@ -47,7 +41,7 @@ struct Unkov023_020d33a0X {
     /* 1d2 */ u8 mUnk_1d2;
 };
 
-void func_ov023_020d33a0(struct Unkov023_020d33a0Z *a0) {
+void func_ov023_020d33a0(CWaterEnemyObjectManage *a0) {
     s32 v1;
     u32 v2;
     struct Unkov023_020d33a0X *v3;

@@ -114,8 +114,14 @@ s32 func_ov003_02102cbc(void);
 s32 func_ov003_02102cdc(void);
 s32 func_ov003_02102cfc(s32 *a0);
 s32 func_ov003_02102d28(void);
-s32 func_ov003_02102d48(struct Unkov003_02102d48 *a0);
+s32 func_ov003_02102d48(Unkov003_02102becZ *a0);
 s32 func_ov003_02102e44(s32 *a0);
 s32 func_ov003_02102e78(void);
 s32 func_ov003_02102ed0(void);
-s32 func_ov003_02102fe0(struct Unkov003_02102fe0 *a0);
+s32 func_ov003_02102fe0(Unkov003_021026f8 *a0);
+
+struct Unkov003_02102b7cB {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0x58];
+    /* 5c */ struct Unkov003_02102180 mUnk_5c;
+};

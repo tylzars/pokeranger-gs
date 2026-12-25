@@ -75,7 +75,7 @@ CSignRegisterScene::~CSignRegisterScene() {}
 
 void CSignRegisterScene::func_v10() {
     data_020aa2d4->func_02002960(0, (void *) ((u8 *) data_ov030_020d5dfc), 0x2f, (void *) ((u8 *) data_ov030_020d5d88));
-    mUnk_14 = (struct Unkov030_020d06dc *) &data_ov030_020d5e30;
+    mUnk_14 = (CSignMemoContext *) &data_ov030_020d5e30;
     mUnk_10 = (CSignMemoState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(4);
     mUnk_14->mUnk_50 = 4;
     func_v15();

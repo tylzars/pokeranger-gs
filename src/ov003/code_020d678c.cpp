@@ -72,7 +72,7 @@ s32 CCaptureUpperNormalScreen::func_v7() {
             }
             break;
         case 1:
-            func_ov003_020d6ee8((struct Unkov003_020d67f0 *) a0);
+            func_ov003_020d6ee8((class CCaptureUpperNormalScreen *) a0);
             break;
     }
     if (((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088() == 0) {

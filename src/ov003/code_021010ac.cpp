@@ -30,8 +30,8 @@ struct Unkov003_021010ac {
     /* 0cfc */ struct Unkov003_02101ef8 mUnk_cfc;
     /* 0d0c */ u8 pad_d0c[0x148];
     /* 0e54 */ struct Unkov003_021010acF **mUnk_e54;
-    /* 0e58 */ struct Unkov003_021010acG **mUnk_e58;
-    /* 0e5c */ struct Unkov003_021010acH **mUnk_e5c;
+    /* 0e58 */ struct Unkov003_021010acF **mUnk_e58;
+    /* 0e5c */ struct Unkov003_021010acF **mUnk_e5c;
     /* 0e60 */ struct Unkov003_02114090_2 mUnk_e60;
     /* 1038 */ u8 pad_1038[0x254];
     /* 128c */ struct Unkov003_02115114_2 mUnk_128c;
@@ -46,26 +46,16 @@ struct Unkov003_021010acF {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-struct Unkov003_021010acG {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov003_021010acH {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 struct Unkov003_021010acI {
     /* 00 */ u8 pad_00[0x20];
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
 void CSkyContext::func_v7() {
-    struct Unkov003_021010ac *a0 = (struct Unkov003_021010ac *) this;
+    struct Unkov003_021010ac *a0 = (Unkov003_021010ac *) this;
     struct Unkov003_021010acF **v1;
-    struct Unkov003_021010acG **v2;
-    struct Unkov003_021010acH **v3;
+    struct Unkov003_021010acF **v2;
+    struct Unkov003_021010acF **v3;
     struct Unkov003_021010acI **v4;
 
     if ((a0->mUnk_222c & 0x80) != 0) {
@@ -90,22 +80,17 @@ void CSkyContext::func_v7() {
     if (v4) {
         (*v4)->mUnk_20(v4);
     }
-    func_ov003_02101ef8((struct Unkov003_02101ef8 *) &a0->mUnk_cfc);
+    func_ov003_02101ef8((Unkov003_02101ef8 *) &a0->mUnk_cfc);
 }
 
 struct Unkov003_02101174 {
     /* 000 */ u8 pad_00[0xdf4];
-    /* df4 */ struct Unkov003_02101174C *mUnk_df4;
-};
-
-struct Unkov003_02101174C {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 (*mUnk_18)(...);
+    /* df4 */ class CSkyContext *mUnk_df4;
 };
 
 void CSkyContext::func_v3() {
-    struct Unkov003_02101174 *a0 = (struct Unkov003_02101174 *) this;
-    struct Unkov003_02101174C **v1;
+    struct Unkov003_02101174 *a0 = (Unkov003_02101174 *) this;
+    class CSkyContext **v1;
 
     v1 = &a0->mUnk_df4;
     ((UnkVirtuals *) v1)->func_v6();
@@ -120,19 +105,16 @@ struct Unkov003_02101190 {
     /* 222c */ s32 mUnk_222c;
 };
 
-struct Unkov003_02101190C {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 (*mUnk_20)(...);
-};
+struct Unkov003_02101190C;
 
 void CSkyContext::func_v4() {
-    struct Unkov003_02101190 *a0 = (struct Unkov003_02101190 *) this;
+    struct Unkov003_02101190 *a0 = (Unkov003_02101190 *) this;
     struct Unkov003_02101190C **v1;
 
     if ((a0->mUnk_222c & 0x2000) != 0) {
         func_ov003_021140a8((s32) a0->mUnk_e60);
     }
-    func_ov003_0210bcb4((struct Unkov003_0210bcb4_2 *) &a0->mUnk_d24);
+    func_ov003_0210bcb4((Unkov003_0210bcb4_2 *) &a0->mUnk_d24);
     v1 = &a0->mUnk_df4;
     ((UnkVirtuals *) v1)->func_v8();
 }

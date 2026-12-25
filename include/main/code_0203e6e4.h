@@ -20,6 +20,7 @@
 #include "ov018/code_020d00c0.h"
 #include "ov027/code_020db65c_types.h"
 #include "ov021/code_020d0be4.h"
+class CSignMemoContext;
 
 class CActor;
 struct Unk01ff8050B;
@@ -86,7 +87,6 @@ struct Unkov028_020d233c;
 class CDemoState;
 struct Unkov030_020d05acZ;
 class CSignMemoInputState;
-struct Unkov030_020d06dc;
 
 class CDoubleScreenContext;
 struct Unk0203eadcB {
@@ -307,7 +307,7 @@ public:
     virtual void func_v16();
 
     /* 10 */ class CSignMemoState *mUnk_10;
-    /* 14 */ struct Unkov030_020d06dc *mUnk_14;
+    /* 14 */ class CSignMemoContext *mUnk_14;
 };
 
 class CSignListScene : public CSignMemoScene {

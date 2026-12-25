@@ -106,9 +106,9 @@ l_end:
 }
 
 void CMultiPlayTradeScene::func_ov026_020e4f18() {
-    func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x25, 0);
-    func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x25,
-                  func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f6, 0xe), mUnk_2644, mUnk_2648, 1, 1, 0);
+    func_02016878((Unk02016750 *) &mUnk_10, 0, 0x25, 0);
+    func_02016750((Unk02016750 *) &mUnk_10, 0, 0x25, func_0200918c(mUnk_2398, (Unk02026704Y *) 0x10000f6, 0xe),
+                  mUnk_2644, mUnk_2648, 1, 1, 0);
 }
 
 s32 func_ov026_020e4f90(CMultiPlayTradeScene *a0) {
@@ -264,13 +264,6 @@ extern u8 data_020b9778[];
 s32 func_ov026_020e2db0(...);
 s32 func_ov026_020e3934(...);
 
-struct Unkov026_020d9b04B_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unkov026_020e54a8B {
     /* 0000 */ u8 pad_00[0x2400];
     /* 2400 */ Unkov026_020d1d9c mUnk_2400;
@@ -307,20 +300,20 @@ struct Unkov026_020e54a8R {
         return x >= mUnk_00 && x < mUnk_00 + mUnk_08 && y >= mUnk_04 && y < mUnk_04 + mUnk_0c;
     }
 };
-static inline s32 func_ov026_020e54a8_inl(struct Unkov026_020e54a8R *r, s32 x, s32 y) {
+static inline s32 func_ov026_020e54a8_inl(Unkov026_020e54a8R *r, s32 x, s32 y) {
     if (x >= r->mUnk_00 && x < r->mUnk_00 + r->mUnk_08 && y >= r->mUnk_04 && y < r->mUnk_04 + r->mUnk_0c) {
         return 1;
     }
     return 0;
 }
-s32 func_ov026_020e54a8(struct Unkov026_020e54a8 *a0) {
-    struct Unk02001d9cT *v1 = (struct Unk02001d9cT *) func_02001d9c((s32) &data_020aa19c);
+s32 func_ov026_020e54a8(Unkov026_020e54a8 *a0) {
+    struct Unk02001d9cT *v1 = (Unk02001d9cT *) func_02001d9c((s32) &data_020aa19c);
     if (a0->mUnk_2504 != 3 && v1->mUnk_0c != 0) {
         s32 i;
         s32 x = v1->mUnk_04;
         s32 y = v1->mUnk_06;
-        for (i = 0; i < func_ov026_020d1f34((struct Unkov026_020d1e50Z *) &a0->mUnk_b8.mUnk_2400); i++) {
-            if (func_ov026_020e54a8_inl(&((struct Unkov026_020e54a8R *) a0->mUnk_2508)[i], x, y)) {
+        for (i = 0; i < func_ov026_020d1f34((Unkov026_020d1e50Z *) &a0->mUnk_b8.mUnk_2400); i++) {
+            if (func_ov026_020e54a8_inl(&((Unkov026_020e54a8R *) a0->mUnk_2508)[i], x, y)) {
                 return i;
             }
         }
@@ -331,7 +324,7 @@ s32 func_ov026_020e54a8(struct Unkov026_020e54a8 *a0) {
 void func_ov026_020e5570(CMultiPlayTradeScene *a0, s32 a1) {
     s32 v1;
 
-    if (a0->mUnk_2588 != 0 || func_ov026_020d1f34((struct Unkov026_020d1e50Z *) &a0->mUnk_24b8) <= 0) {
+    if (a0->mUnk_2588 != 0 || func_ov026_020d1f34((Unkov026_020d1e50Z *) &a0->mUnk_24b8) <= 0) {
         a0->func_ov026_020e5660(0xc);
         return;
     }
@@ -349,7 +342,7 @@ void func_ov026_020e5570(CMultiPlayTradeScene *a0, s32 a1) {
         return;
     }
     if (a1 == 0) {
-        v1 = func_ov026_020d1f34((struct Unkov026_020d1e50Z *) &a0->mUnk_24b8) > 1 ? 4 : 3;
+        v1 = func_ov026_020d1f34((Unkov026_020d1e50Z *) &a0->mUnk_24b8) > 1 ? 4 : 3;
         a0->func_ov026_020e5660(v1);
         return;
     }
@@ -365,13 +358,13 @@ void CMultiPlayTradeScene::func_ov026_020e5660(s32 a1) {
     mUnk_2590 = a1;
     if (a1 >= 0 && a1 <= 2) {
         func_ov026_020e5afc(0);
-        func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0x29, a1 * 0x4f + 8, 0);
+        func_0201734c((Unk02016c84Y *) &mUnk_10, 0, 0x29, a1 * 0x4f + 8, 0);
         return;
     }
     if (a1 >= 3 && a1 <= 0xa) {
         func_ov026_020e5afc(1);
         v1 = a1 - 3;
-        func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0x2a, v1 % 2 * 0x78 + 8, v1 / 2 * 0x18 + 0x17);
+        func_0201734c((Unk02016c84Y *) &mUnk_10, 0, 0x2a, v1 % 2 * 0x78 + 8, v1 / 2 * 0x18 + 0x17);
         return;
     }
     if (a1 < 0xb) {
@@ -381,5 +374,5 @@ void CMultiPlayTradeScene::func_ov026_020e5660(s32 a1) {
         return;
     }
     func_ov026_020e5afc(2);
-    func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0x2b, (a1 - 0xb) * 0x78 + 0xa, 0x87);
+    func_0201734c((Unk02016c84Y *) &mUnk_10, 0, 0x2b, (a1 - 0xb) * 0x78 + 0xa, 0x87);
 }

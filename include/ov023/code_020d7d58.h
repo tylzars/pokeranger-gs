@@ -4,6 +4,7 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_02062d28.h"
 #include "ov002/code_020d6408_types.h"
+struct Unkov023_020d7fc8;
 
 class CBGText;
 struct Unkov023_020d82f8;
@@ -49,7 +50,7 @@ void func_ov023_020d7ec0(struct Unkov023_020d7dfc *a0);
 void func_ov023_020d7efc(struct Unkov023_020d7dfc *a0, s8 *a1);
 void func_ov023_020d7f2c(struct Unkov023_020d7dfc *a0, s8 *a1);
 void func_ov023_020d7f80(struct Unkov023_020d7dfc *a0, s8 *a1);
-s32 func_ov023_020d7fc8(struct Unkov023_020d7fc8_3 *a0);
+s32 func_ov023_020d7fc8(Unkov023_020d7fc8 *a0);
 void func_ov023_020d800c(Unkov023_020d8004 *a0);
 void func_ov023_020d8110(s32 a0);
 void func_ov023_020d811c(void);

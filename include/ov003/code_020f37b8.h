@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02012314.h"
+struct Unkov003_020f40f4;
 
 struct Unkov003_020f0b38;
 class IDrawableListener;
@@ -129,7 +130,7 @@ void func_ov003_020f3f4c(s32 a0);
 s32 func_ov003_020f3fa0(struct Unk02012f04B *a0);
 void func_ov003_020f3ff8(struct Unk02012f04B *a0);
 void func_ov003_020f404c(void *a0, s32 a1, struct Unkov003_020f727cB *a2);
-void func_ov003_020f40f4(struct Unkov003_020f40f4_2 *a0, s32 a1, s32 a2, s32 a3, u16 a4);
+void func_ov003_020f40f4(Unkov003_020f40f4 *a0, s32 a1, s32 a2, s32 a3, u16 a4);
 void func_ov003_020f4288(struct Unkov003_020f4288X *a0);
 void func_ov003_020f4300(struct Unkov003_020f4300_2 *a0, s32 a1);
 void func_ov003_020f4354(struct Unkov003_020f4354X *a0);
@@ -141,3 +142,14 @@ struct Unkov003_020f37b8T {
 };
 
 extern struct Unkov003_020f37b8T data_ov003_02122194[1];
+
+struct Unkov003_020f40f4 {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x4];
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};

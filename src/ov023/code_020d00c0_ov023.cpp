@@ -406,7 +406,7 @@ void CWaterContext::func_ov023_020d08c0() {
         v1++;
     } while (v1 <= 0xa);
     func_0200e724((struct Unk0200e724Z *) v2, 0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
-    func_ov023_020d33a0((struct Unkov023_020d33a0Z *) mUnk_1864);
+    func_ov023_020d33a0((CWaterEnemyObjectManage *) mUnk_1864);
     ((CWaterShotObjectManage *) mUnk_1868)->func_ov023_020d40b8();
     func_ov023_020d7a78((struct Unkov023_020d7a78X *) mUnk_186c, (s32) v2);
     v3 = data_020bd504.mUnk_00;

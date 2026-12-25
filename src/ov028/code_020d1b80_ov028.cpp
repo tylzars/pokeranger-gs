@@ -403,7 +403,7 @@ void func_ov028_020d2674(struct Unkov028_020d2674 *a0) {
     if ((a0->mUnk_1dc & 0x20) != 0) {
         func_ov028_020d5a8c(a0->mUnk_168);
     }
-    func_ov028_020db7a4((struct Unkov028_020db7a4_2 *) &a0->mUnk_16c);
+    func_ov028_020db7a4((struct Unkov028_020db7a4 *) &a0->mUnk_16c);
     if ((a0->mUnk_1c8 & 4) == 0) {
         return;
     }

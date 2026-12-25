@@ -963,7 +963,7 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
                 u16 v14 = v11->mUnk_0c[v7];
                 p->e[p->mUnk_1e].mUnk_06 = v14;
                 p->e[p->mUnk_1e].mUnk_04 = v14;
-                func_ov003_020ec3b4((struct Unkov003_020ec3b4W *) p->mUnk_33ac, p->e[p->mUnk_1e].mUnk_00, v8 & 0xff,
+                func_ov003_020ec3b4((struct Unkov003_020ec24cW *) p->mUnk_33ac, p->e[p->mUnk_1e].mUnk_00, v8 & 0xff,
                                     v12);
                 break;
             }

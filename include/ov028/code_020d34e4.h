@@ -6,6 +6,7 @@ struct Unk0201071cF;
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
 #include "ov028/code_020d4e70.h"
+struct Unkov028_020d36b4;
 
 class IDrawableListener;
 struct Unkov028_020d3e2cZ;
@@ -270,5 +271,5 @@ s32 func_ov028_020d3624(s32 *a0);
 s32 func_ov028_020d366c(s32 *a0);
 s32 func_ov028_020d36b4(struct Unkov028_020d36b4 *a0);
 s32 func_ov028_020d36e8(s32 *a0);
-s32 func_ov028_020d37cc(struct Unkov028_020d37ccZ *a0);
-s32 func_ov028_020d3c24(struct Unkov028_020d3c24 *a0);
+s32 func_ov028_020d37cc(Unkov028_020d36b4 *a0);
+s32 func_ov028_020d3c24(Unkov028_020d36b4 *a0);

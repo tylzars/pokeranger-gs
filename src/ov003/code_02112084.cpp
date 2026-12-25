@@ -22,6 +22,7 @@
 #include "registers.h"
 #include "ov003/code_02103d64.h"
 #include "fx_mtx44.h"
+#include "ov003/code_020ff7fc.h"
 
 void func_ov003_02112084(CSkyShotObjectManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     UnkStruct_02112084 *v1;
@@ -254,7 +255,7 @@ void func_ov003_02112390(CSkyShotObject *a0) {
     a0->mUnk_130 = 0xc00 - (v8 >> 0xc);
     s32 sp4;
     s32 sp0;
-    func_ov003_021007a8((struct Unkov003_021007a8 *) a0->mUnk_1d8, (struct Unk0207178c_4 *) &sp14, (s32 *) &sp4,
+    func_ov003_021007a8((struct Unkov003_021007a8 *) a0->mUnk_1d8, (struct Unk0207178c *) &sp14, (s32 *) &sp4,
                         (s32 *) &sp0);
     a0->func_v9(sp4 << 0xc, sp0 << 0xc);
     if (v3 >= 0) {
@@ -316,7 +317,7 @@ void func_ov003_021125ec(CSkyShotObject *a0) {
     if (v2 >= 0x5000) {
         return;
     }
-    func_ov003_021007a8((struct Unkov003_021007a8 *) a0->mUnk_1d8, (struct Unk0207178c_4 *) &spc, (s32 *) &sp8,
+    func_ov003_021007a8((struct Unkov003_021007a8 *) a0->mUnk_1d8, (struct Unk0207178c *) &spc, (s32 *) &sp8,
                         (s32 *) &sp4);
     a0->func_v9(sp8 << 0xc, sp4 << 0xc);
     if ((v3->mUnk_e48 & 0x80) == 0) {

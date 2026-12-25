@@ -251,11 +251,6 @@ struct Unkov003_02113290W {
     /* 32c */ s32 mUnk_32c;
 };
 
-struct Unkov003_02113290V {
-    /* 0000 */ s32 pad_00[2285];
-    /* 23b4 */ s32 mUnk_23b4;
-};
-
 struct Unkov003_02113290U {
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ s16 mUnk_02;
@@ -264,7 +259,7 @@ struct Unkov003_02113290U {
 
 s32 CSkyUpperFreeFlight::func_v7() {
     struct Unkov003_02113290W *a0 = (struct Unkov003_02113290W *) this;
-    struct Unkov003_02113290V *v1;
+    class CSkyContext *v1;
     struct Unkov003_02113290U *v3;
     s32 v4;
     struct Unkov003_02113290Z *v5;
@@ -274,7 +269,7 @@ s32 CSkyUpperFreeFlight::func_v7() {
     s32 v9;
     s32 v11;
 
-    v1 = (*(struct Unkov003_02113290V **) &data_ov003_02123148);
+    v1 = (data_ov003_02123148);
     if (v1->mUnk_23b4 >= 0) {
         if (a0->mUnk_210 == 2) {
             func_0200b874((struct Unk0200b874 *) a0->mUnk_20c, 0);

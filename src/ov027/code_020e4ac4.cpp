@@ -11,6 +11,7 @@
 #include "ov027/code_020e4220.h"
 #include "ov027/code_020e57a4.h"
 #include "ov027/code_020df994.h"
+#include "main/code_02022000.h"
 
 void func_ov027_020e4ac4(struct Unkov027_020dec64 *a0, struct Unkov027_020e1298 a1, struct Unkov027_020e12dc a2,
                          struct Unkov027_020e12dc a3, struct Unkov027_020dfe50C a4) {
@@ -117,7 +118,7 @@ void func_ov027_020e53f0(struct Unkov027_020e537c *a0, CRangerNetScene *a1, s32 
     for (v2 = 0; v2 < 4; v2++) {
         func_ov027_020e3a00((struct Unkov027_020e3a00_4 *) ((s32) a0 + 0xc + v2 * 0x54),
                             (struct Unk02062598_3 *) a0->mUnk_00, (Unk02016900 *) a0->mUnk_04,
-                            (struct Unk020b617c_55 *) a0->mUnk_08, v2);
+                            (class UnkStruct_020b617c *) a0->mUnk_08, v2);
     }
 }
 

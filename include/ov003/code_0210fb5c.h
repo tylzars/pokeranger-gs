@@ -16,3 +16,9 @@ void func_ov003_0211019c(struct Unkov003_0211019cY *a0);
 void func_ov003_02110380(struct Unkov003_0210a16c_4 *a0);
 s32 func_ov003_02110478(struct Unkov003_0210a16c_4 *a0);
 void func_ov003_021105c4(struct Unkov003_021105c4Z *a0);
+
+struct Unkov003_02110478 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+};

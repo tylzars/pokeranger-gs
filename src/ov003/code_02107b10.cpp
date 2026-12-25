@@ -97,7 +97,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     }
     param_1->mUnk_18.mUnk_2b0 = save[0x2e];
     param_1->mUnk_18.mUnk_2ac = save[0x2d];
-    func_ov003_0210d978((struct Unkov003_0210d198_5 *) &param_1->mUnk_18, 0);
+    func_ov003_0210d978((struct Unkov003_0210d198 *) &param_1->mUnk_18, 0);
     func_ov003_020f84e0((struct Unkov003_0211e228 *) (s32) func_ov003_02107e10());
     mUnk_04 = 0;
     mUnk_08 = 0;

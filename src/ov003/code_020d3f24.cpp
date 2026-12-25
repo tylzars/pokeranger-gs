@@ -89,11 +89,11 @@ s32 func_ov003_020d3f24(struct Unkov003_020d3f24 *a0, struct Unkov003_020d1578B 
 }
 
 void func_ov003_020d3fd8(struct Unkov003_020d2284 *a0, s32 a1) {
-    func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) a0, 4);
+    func_ov003_020d3d80((struct Unkov003_020d2a30 *) a0, 4);
 }
 
 void func_ov003_020d3fe8(void *a0) {
-    func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) a0, 4);
+    func_ov003_020d3d80((struct Unkov003_020d2a30 *) a0, 4);
 }
 
 struct Unkov003_0211da34 {

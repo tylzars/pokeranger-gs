@@ -5,6 +5,7 @@
 #include "main/code_02012314.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020d25ac.h"
+struct Unkov003_020d2a30;
 
 class IDrawableListener;
 struct Unkov003_020d2a30_22;
@@ -297,7 +298,7 @@ void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0);
 s32 func_ov003_020d39bc(struct Unkov003_020d39bc *a0);
 s32 func_ov003_020d3a14(struct Unkov003_020d2284 *a0);
 s32 func_ov003_020d3ca4(struct Unkov003_020d2284 *a0);
-s32 func_ov003_020d3d80(struct Unkov003_020d2a30_22 *a0, s32 a1);
+s32 func_ov003_020d3d80(Unkov003_020d2a30 *a0, s32 a1);
 
 class UnkStruct_ov003_020d3254 {
 public:

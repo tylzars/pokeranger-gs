@@ -84,3 +84,20 @@ void func_ov002_0210b9d0(struct Unk020b617c_31 *a0);
 void func_ov002_0210b9f4(struct Unkov002_0210b9f4Z *a0);
 void func_ov002_0210ba04(struct Unkov002_0210ba04Z *a0);
 void func_ov002_0210ba14(struct Unkov002_0210ba14 *a0, s32 a1);
+
+struct Unkov002_0210b5bc {
+    /* 000 */ void *mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ s32 mUnk_10;
+    /* 014 */ u8 pad_14[0x100];
+    /* 114 */ s32 mUnk_114;
+    /* 118 */ u8 pad_118[0x4];
+    /* 11c */ s32 mUnk_11c;
+    /* 120 */ s32 mUnk_120;
+    /* 124 */ s32 mUnk_124;
+    /* 128 */ s32 mUnk_128;
+    /* 12c */ s32 mUnk_12c;
+    /* 130 */ s32 mUnk_130;
+};

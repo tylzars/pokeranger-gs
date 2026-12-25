@@ -101,7 +101,8 @@ struct Unkov003_020e4824C {
 
 struct Unkov003_020e8750Y {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x7];
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ u8 pad_08[0x3];
     /* b */ u8 mUnk_0b;
     /* c */ u8 pad_0c[0x1];
     /* d */ u8 mUnk_0d[4];

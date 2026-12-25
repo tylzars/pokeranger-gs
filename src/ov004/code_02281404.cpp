@@ -43,12 +43,6 @@
 #include "ov004/code_02297854.h"
 #include "registers.h"
 
-struct Unkov004_022f2d06_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ struct Unkov004_022f2d06_2 *mUnk_08;
-};
-
 struct Unkov004_022f19a4 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 pad_01[0x3];
@@ -72,11 +66,6 @@ struct Unkov004_022814c4_2 {
     /* 110 */ u8 mUnk_110[0x6];
     /* 116 */ u8 mUnk_116;
     /* 117 */ u8 mUnk_117[0x4];
-};
-
-struct Unkov004_022814c4Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
 };
 
 extern const u8 data_ov004_022af8d8[];
@@ -125,11 +114,11 @@ void func_ov004_022814c4(void) {
     s32 v5;
     struct Unkov004_022814c4B_2 *v4;
     s32 v6 __attribute__((aligned(4)));
-    struct Unkov004_022814c4Z *v1;
-    struct Unkov004_022814c4Z sp0;
+    struct Unkov004_022814c4B_2 *v1;
+    struct Unkov004_022814c4B_2 sp0;
     u8 sp4[256];
 
-    data_ov004_022f19a4.mUnk_04 = (struct Unkov004_022814c4_2 *) func_ov004_022975e8(0x26c, 4);
+    data_ov004_022f19a4.mUnk_04 = (Unkov004_022814c4_2 *) func_ov004_022975e8(0x26c, 4);
     data_ov004_022f19a4.mUnk_00 = 0;
     MIi_CpuClear16(0, &sp0, 0x104);
     *(u8 *) &sp0.mUnk_00 = 0x50;
@@ -164,7 +153,7 @@ void func_ov004_022814c4(void) {
 s32 func_ov004_02281624(void) {
     s32 v1;
 
-    if (func_ov004_02276b78((struct Unkov004_022814c4 *) data_ov004_022f19a4.mUnk_04) == 0) {
+    if (func_ov004_02276b78((Unkov004_022814c4 *) data_ov004_022f19a4.mUnk_04) == 0) {
         data_ov004_022f19a4.mUnk_00 = 1;
         return 1;
     }
@@ -182,19 +171,6 @@ void *func_ov004_02281684(u32 a0) {
 void func_ov004_02281694(void *a0) {
     FreeExpHeapBlock(a0);
 }
-
-struct Unkov004_022f19ac_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-};
 
 extern u8 data_ov004_022b1d54[];
 
@@ -249,11 +225,7 @@ s32 func_ov004_02281748(s32 a0, u32 a1) {
     return 1;
 }
 
-struct Unkov004_022f1998 {
-    /* 00 */ struct Unkov004_022980f4 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s8 mUnk_08;
-};
+struct Unkov004_022f1998;
 
 struct Unkov004_022f1998 *func_ov004_022817c4(void) {
     s32 v1;
@@ -278,7 +250,7 @@ struct Unkov004_022f1998 *func_ov004_022817c4(void) {
     GX_DispOff();
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x10000;
     SaveBankSettingsAndClearVram();
-    CreateExpHeapOverBuffer((void *) (*(struct Unkov004_022f19ac_2 *) &data_ov004_022f19ac).mUnk_04);
+    CreateExpHeapOverBuffer((void *) (*(Unkov004_022f19ac *) &data_ov004_022f19ac).mUnk_04);
     func_ov004_02297e1c();
     func_ov004_022986a8();
     func_ov004_022959c0();

@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+class CSkyPlayer;
 
 class CStaffrollContext;
 struct Unkov003_02122cd8;
 struct Unk01ff8050B;
 class CStaffrollScene;
-struct Unkov003_0210cf10;
 struct Unkov003_0211806cB;
 
 class CSkyGamePlayerControl {
@@ -17,7 +17,7 @@ public:
     s32 func_ov003_021184d4();
     virtual void func_v0(struct Unkov003_0211806cB *a1);
 
-    /* 04 */ struct Unkov003_0210cf10 *mUnk_04;
+    /* 04 */ class CSkyPlayer *mUnk_04;
     /* 08 */ struct Unkov003_02122cd8 *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -31,21 +31,6 @@ public:
     /* 2e */ u8 pad_2e[0x2];
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
-};
-
-struct Unkov003_0210cf10 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 pad_04[121];
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 pad_1ec[27];
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ s32 pad_25c[1];
-    /* 260 */ u16 mUnk_260;
-    /* 262 */ u8 pad_262[0x62e];
-    /* 890 */ s32 mUnk_890;
-    /* 894 */ s32 pad_894[3];
-    /* 8a0 */ s32 mUnk_8a0;
-    /* 8a4 */ s32 mUnk_8a4;
 };
 
 struct Unkov003_0211806cB {

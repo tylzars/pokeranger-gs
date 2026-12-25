@@ -29,6 +29,7 @@
 #include "ov030/code_020d5294_ov030.h"
 #include "main/code_020218b4.h"
 #include "gx_inlines.h"
+#include "main/code_0200ce30.h"
 
 struct Unkov030_020d1564Y *data_ov030_020d5e20;
 
@@ -263,8 +264,7 @@ void CSignMemoListState::func_v3() {
     }
     h = (struct Unk0200b91c *) &data_020aa7d4;
     for (v2 = 0; v2 < mUnk_1b1ec; v2++) {
-        func_ov030_020d51f0((struct Unkov030_020d51f0 *) &mUnk_c50[v2],
-                            (struct Unkov030_020d51f0B *) &mUnk_1b1ac.mUnk_04);
+        func_ov030_020d51f0((struct Unk0200cef8 *) &mUnk_c50[v2], (struct Unkov030_020d5088B *) &mUnk_1b1ac.mUnk_04);
     }
     for (v7 = 0; v7 < 5; v7++) {
         if (mUnk_1adb0[v7].mUnk_00 == 1) {

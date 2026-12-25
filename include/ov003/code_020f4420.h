@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0200910c.h"
 #include "ov003/code_020f3408.h"
+struct Unkov003_020f0fa4;
 
 struct Unkov003_020f26f4B;
 struct Unkov003_020f4d64Z;
@@ -431,7 +432,7 @@ void func_ov003_020f4858(struct Unkov003_020f4858 *a0, s32 a1, s32 a2);
 void func_ov003_020f4890(u8 *a0, s32 a1, s32 a2);
 s32 func_ov003_020f492c(struct Unkov003_020f492c *a0);
 s32 func_ov003_020f49f0(void *a0, struct Unkov003_020f49f0Z **a1, struct Unkov003_0211df3c *a2, u8 *a3);
-void func_ov003_020f4a14(struct Unkov003_020f0fa4_5 *a0, struct Unkov003_020f4a14 *a1);
+void func_ov003_020f4a14(Unkov003_020f0fa4 *a0, struct Unkov003_020f4a14 *a1);
 void func_ov003_020f4cc0(struct Unk020108b8 *a0);
 s32 func_ov003_020f4cf0(struct Unkov003_020f4cf0 *a0);
 s32 func_ov003_020f4d64(struct Unkov003_020f4d64Z *a0, struct Unkov003_020f4d64Z *a1, Unkov003_020f26f4B *a2, s32 a3,

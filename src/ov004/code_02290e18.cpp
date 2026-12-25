@@ -59,13 +59,13 @@ void func_ov004_02290e18(void) {
     s32 v2;
     u8 sp0[4];
 
-    data_ov004_022f1a8c = (struct Unkov004_022f1a8c_2 *) func_ov004_022975e8(0xa0, 4);
+    data_ov004_022f1a8c = (Unkov004_022f1a8c_2 *) func_ov004_022975e8(0xa0, 4);
     data_ov004_022f1a8c->mUnk_98 = (int) LoadFile((const u8 *) data_ov004_022b25ac, (u32 *) sp0, 0x20);
     func_0206c82c();
     v1 = data_ov004_022f1a8c;
-    func_0206deb0((struct Unkov004_022f1a8c_3 *) v1, (void *) v1->mUnk_98);
+    func_0206deb0((Unkov004_022f1a8c_3 *) v1, (void *) v1->mUnk_98);
     NNS_SndArcPlayerSetup(0);
-    func_0206cb98((struct Unk020c4664_3 **) &data_ov004_022f1a8c->mUnk_94);
+    func_0206cb98((Unk020c4664_3 **) &data_ov004_022f1a8c->mUnk_94);
     for (v2 = 0; v2 < 0x20; v2++) {
         NNS_SndPlayerSetPlayerVolume(v2, 0x7f);
         NNS_SndPlayerSetPlayableSeqCount(v2, 1);
@@ -74,16 +74,12 @@ void func_ov004_02290e18(void) {
     data_ov004_022f1a8c->mUnk_9c = (s32) func_ov004_022988b4((u32) 0, (s32) func_ov004_02290f9c, 0, (u32) 0xc8);
 }
 
-struct Unkov004_022f1998_3 {
-    /* 00 */ struct Unkov004_022980f4 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s8 mUnk_08;
-};
+struct Unkov004_022f1998_3;
 
 struct Unkov004_022f1998_3 *func_ov004_02290ee8(void) {
-    func_ov004_0229895c(0, (TaskEntry *) (*(struct Unkov004_022f1a8c_2 **) &data_ov004_022f1a8c)->mUnk_9c);
+    func_ov004_0229895c(0, (TaskEntry *) (*(Unkov004_022f1a8c_2 **) &data_ov004_022f1a8c)->mUnk_9c);
     return ((struct Unkov004_022f1998_3 * (*) (...))
-                FreeExpHeapBlockAndClearPointer)(((struct Unkov004_022f1a8c_2 **) &data_ov004_022f1a8c));
+                FreeExpHeapBlockAndClearPointer)(((Unkov004_022f1a8c_2 **) &data_ov004_022f1a8c));
 }
 
 void StartSoundSeq(u32 index) {
@@ -124,28 +120,21 @@ struct Unkov004_02290fa8X {
 void func_ov004_02290fa8(s32 a0) {
     s32 i;
 
-    (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04 =
-        (struct Unkov004_02290fa8Y *) func_ov004_022975e8(0x1c, 4);
+    (*(Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04 = (Unkov004_02290fa8Y *) func_ov004_022975e8(0x1c, 4);
     for (i = 0; i < 5; i++) {
-        (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i] =
+        (*(Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i] =
             (s32) CreateOamRangeFromNceImage(1, ((u8(*)[5]) data_ov004_022afda4)[a0][i], 1);
-        func_ov004_02296364((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i], -1,
-                            0);
-        func_ov004_02296274((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i], -1,
-                            -0x2a, ((struct Unkov004_02290fa8Z *) &data_ov004_022afdc2)[i].mUnk_02);
-        func_ov004_022961f4((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i], -1,
-                            0, ((u8(*)[5]) data_ov004_022afdb3)[a0][i]);
+        func_ov004_02296364((OamRange *) (*(Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i], -1, 0);
+        func_ov004_02296274((OamRange *) (*(Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i], -1, -0x2a,
+                            ((Unkov004_02290fa8Z *) &data_ov004_022afdc2)[i].mUnk_02);
+        func_ov004_022961f4((OamRange *) (*(Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i], -1, 0,
+                            ((u8(*)[5]) data_ov004_022afdb3)[a0][i]);
     }
-    (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_14 =
+    (*(Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_14 =
         (s32) func_ov004_022988b4((u32) 0, (s32) func_ov004_022910a4, 0, (u32) 0x78);
     LoadMenuPairScreenMap(a0);
     StartSoundSeq(0xd);
 }
-
-struct Unkov004_022910a4Z {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-};
 
 struct Unkov004_022910a4Y {
     /* 00 */ s32 pad_00[1];
@@ -159,21 +148,21 @@ void func_ov004_022910a4(s32 a0) {
     s32 sp4;
     u8 sp0[4];
 
-    GetOamRangeEntryPosition((OamRange *) *(*(struct Unkov004_022910a4Y *) &gMenuPairScreenMap).mUnk_04, 0,
-                             (s32 *) &sp4, (s32 *) sp0);
+    GetOamRangeEntryPosition((OamRange *) *(*(Unkov004_022910a4Y *) &gMenuPairScreenMap).mUnk_04, 0, (s32 *) &sp4,
+                             (s32 *) sp0);
     v1 = sp4 + 8;
     sp4 = v1;
     if (v1 < 0x20 || v1 > 0x100) {
         for (v2 = 0; v2 < 5; v2++) {
-            func_ov004_02296274((OamRange *) (*(struct Unkov004_022910a4Y *) &gMenuPairScreenMap).mUnk_04[v2], -1, sp4,
-                                ((struct Unkov004_022910a4Z *) &data_ov004_022afdc2)[v2].mUnk_02);
+            func_ov004_02296274((OamRange *) (*(Unkov004_022910a4Y *) &gMenuPairScreenMap).mUnk_04[v2], -1, sp4,
+                                ((Unkov004_02290fa8Z *) &data_ov004_022afdc2)[v2].mUnk_02);
         }
         return;
     }
     sp4 = 0x20;
     for (v3 = 0; v3 < 5; v3++) {
-        func_ov004_02296274((OamRange *) (*(struct Unkov004_022910a4Y *) &gMenuPairScreenMap).mUnk_04[v3], -1, sp4,
-                            ((struct Unkov004_022910a4Z *) &data_ov004_022afdc2)[v3].mUnk_02);
+        func_ov004_02296274((OamRange *) (*(Unkov004_022910a4Y *) &gMenuPairScreenMap).mUnk_04[v3], -1, sp4,
+                            ((Unkov004_02290fa8Z *) &data_ov004_022afdc2)[v3].mUnk_02);
     }
-    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_02291188);
+    func_ov004_02298954((Unkov004_02298954 *) a0, (s32) func_ov004_02291188);
 }

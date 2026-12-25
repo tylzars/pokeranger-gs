@@ -16,6 +16,7 @@
 #include "ov003/code_02114138.h"
 #include "ov003/code_02114dc4.h"
 #include "ov003/code_02118c30.h"
+struct Unkov003_02102218;
 
 class IDrawableListener;
 struct Unkov003_02102004_4;
@@ -272,7 +273,6 @@ void func_ov003_02101c74(CStaffrollContext *a0);
 void func_ov003_02101ce0(CStaffrollContext *a0);
 void func_ov003_02101d48(CSkyContext *a0, s32 a1);
 void func_ov003_02101e2c(struct Unkov003_02101e2c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-struct Unkov003_02100de4_3;
 
 struct Unkov003_02113f94 {
     /* 000 */ s32 pad_00[117];
@@ -283,13 +283,13 @@ struct Unkov003_02113f94 {
     /* 428 */ s32 mUnk_428;
 };
 
-void func_ov003_02101a88(struct Unkov003_02100de4_3 *a0);
+void func_ov003_02101a88(CSkyContext *a0);
 void func_ov003_02101e64(struct Unkov003_02101e64 *a0, s32 a1);
 void func_ov003_02101ef8(struct Unkov003_02101ef8 *a0);
 void func_ov003_02102004(struct Unkov003_02102004Y *a0, s32 a1);
 void func_ov003_02102180(struct Unkov003_02102180 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_021021f4(struct Unkov003_021021f4 *a0, s32 a1, s32 a2);
-void func_ov003_02102218(struct Unkov003_02102218_2 *a0, struct Unkov003_02102218B *a1, s32 a2);
+void func_ov003_02102218(Unkov003_02102218 *a0, struct Unkov003_02102218B *a1, s32 a2);
 void func_ov003_02102248(struct Unkov003_02102004_4 *a0);
 struct Unkov003_0210a16c *func_ov003_0210227c(s32 a0);
 s32 func_ov003_021022d4(struct Unkov003_02102e28 *a0);
@@ -300,3 +300,13 @@ s32 func_ov003_02102370(void);
 s32 func_ov003_021023a4(struct Unkov003_02102e28 *a0);
 s32 func_ov003_0210229c(s32 *a0);
 s32 func_ov003_021023c8(s32 *a0);
+
+struct Unkov003_02102218 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x4];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10[0x48];
+    /* 58 */ s32 mUnk_58;
+    /* 5c */ s32 mUnk_5c;
+};

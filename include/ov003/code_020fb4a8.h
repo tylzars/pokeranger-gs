@@ -6,6 +6,7 @@
 #include "main/code_0200ab40.h"
 #include "main/code_0200b4c0.h"
 #include "ov003/code_020d00c0_ov003.h"
+struct Unkov028_020dd188_2;
 
 struct Unkov026_020dcfac_3;
 struct Unkov003_020d2a30_8;
@@ -218,4 +219,8 @@ s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, struct Unkov003_020d2284 *a
                         struct Unkov003_020fb8a8B *a4);
 
 void func_ov003_020fb4a8(struct Unkov003_020fb218 *a0);
-void func_ov003_020fb5f8(struct Unkov003_020fb218 *a0, struct Unkov003_020d2a30_8 *a1);
+void func_ov003_020fb5f8(struct Unkov003_020fb218 *a0, CCaptureContext *a1);
+
+struct Unkov003_020fb4a8 {
+    /* 00 */ u8 pad_00[0x1];
+};

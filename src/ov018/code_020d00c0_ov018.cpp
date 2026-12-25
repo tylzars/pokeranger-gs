@@ -174,54 +174,6 @@ CStylerCustomScene::CStylerCustomScene() {
 
 CStylerCustomScene::~CStylerCustomScene() {}
 
-struct Unk02009064_14 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_14 *mUnk_28;
-    /* 2c */ struct Unk02009064_14 *mUnk_2c;
-};
-
-struct Unk02002330_7 {
-    /* 00 */ u8 pad_00[0x70];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-};
-
-struct Unk02002d14_6 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02002d14B *mUnk_04;
-    /* 08 */ u8 pad_08[0x58];
-};
-
-struct Unk02002190_6 {
-    /* 0000 */ u8 pad_00[0x3fc];
-    /* 03fc */ u16 mUnk_3fc;
-    /* 03fe */ u16 mUnk_3fe;
-    /* 0400 */ struct Unk02002d14_6 mUnk_400;
-    /* 0460 */ u8 pad_460[0x5fa0];
-    /* 6400 */ struct Unk02002d14_6 mUnk_6400;
-};
-
-struct Unk020aa2d4_6 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x50];
-    /* 060 */ struct Unk02002330_7 mUnk_60[4];
-    /* 240 */ u8 pad_240[0x2c];
-    /* 26c */ struct Unk02002190_6 mUnk_26c;
-};
-
-struct Unkov018_020d01b8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 extern u8 data_ov018_020d594c[];
 extern u8 data_ov018_020d59b4[];
 
@@ -247,9 +199,9 @@ void CStylerCustomScene::func_v10() {
     mUnk_23ec = mUnk_23d0;
     mUnk_23f0 = mUnk_23d4;
     mUnk_23f4 = mUnk_23d8;
-    func_0201620c((struct Unk020161dc_5 *) &mUnk_30, 1, 0);
-    func_02018354((struct Unk02018354Y_2 *) &mUnk_30, 0, 0x1381, 0x3320, 0x1000, 0x10, 1, 1);
-    func_02018354((struct Unk02018354Y_2 *) &mUnk_30, 1, 0x1382, 0x800, 0x1000, 0, 1, 0);
+    func_0201620c((Unk020161dc_5 *) &mUnk_30, 1, 0);
+    func_02018354((Unk02018354Y_2 *) &mUnk_30, 0, 0x1381, 0x3320, 0x1000, 0x10, 1, 1);
+    func_02018354((Unk02018354Y_2 *) &mUnk_30, 1, 0x1382, 0x800, 0x1000, 0, 1, 0);
     if (mUnk_2428 == 1) {
         func_0200910c((void *) mUnk_23bc, 0x100003e);
         mUnk_2454 = mUnk_1c;
@@ -262,8 +214,8 @@ void CStylerCustomScene::func_v10() {
         mUnk_244c = mUnk_23d4;
         mUnk_2450 = mUnk_23d8;
     }
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_30, 0, 0x46, 0);
-    func_02016d6c((struct Unk02016c84Y *) &mUnk_30, 0, 0x45, 0);
+    func_02016d6c((Unk02016c84Y *) &mUnk_30, 0, 0x46, 0);
+    func_02016d6c((Unk02016c84Y *) &mUnk_30, 0, 0x45, 0);
     func_ov018_020d3128();
     func_ov018_020d1420();
     data_020b61b0.func_020225a0(0);
@@ -272,54 +224,11 @@ void CStylerCustomScene::func_v10() {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-struct Unk02017d5cD_5 {
-    /* 00 */ u8 pad_00[0x78];
-};
-
-struct Unk02017d5cE_5 {
-    /* 00 */ u8 pad_00[0x78];
-};
-
-struct Unk02017d5c_5 {
-    /* 000 */ u8 mUnk_00[0x4];
-    /* 004 */ struct Unk02017d5cH **mUnk_04;
-    /* 008 */ struct Unk02017d5cD_5 mUnk_08;
-    /* 080 */ u8 pad_80[0x348];
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ struct Unk02017d5cE_5 mUnk_3d8;
-    /* 450 */ u8 pad_450[0xb88];
-    /* fd8 */ u32 mUnk_fd8;
-    /* fdc */ s32 *mUnk_fdc;
-    /* fe0 */ s32 mUnk_fe0;
-    /* fe4 */ u8 pad_fe4[0x90];
-};
-
-struct Unk020161dc_5 {
-    /* 0000 */ u8 pad_00[0x274];
-    /* 0274 */ s32 mUnk_274;
-    /* 0278 */ s32 mUnk_278;
-    /* 027c */ struct Unk02017d5c_5 mUnk_27c;
-    /* 12f0 */ u8 pad_12f0[0x1074];
-    /* 2364 */ s32 mUnk_2364;
-    /* 2368 */ u8 mUnk_2368[0x4];
-    /* 236c */ s32 (*mUnk_236c)(...);
-    /* 2370 */ s32 (*mUnk_2370)(...);
-    /* 2374 */ s32 (*mUnk_2374)(...);
-};
-
-struct Unkov018_020d0838 {
-    /* 0000 */ u8 pad_00[0x30];
-    /* 0030 */ struct Unk020161dc_5 mUnk_30;
-    /* 23a8 */ u8 pad_23a8[0x14];
-    /* 23bc */ struct Unk02009064_14 *mUnk_23bc;
-};
+struct Unk020161dc_5;
 
 void CStylerCustomScene::func_v12() {
     func_02017d5c(&mUnk_30);
-    func_02009094((struct Unk02009064 *) mUnk_23bc);
+    func_02009094((Unk02009064 *) mUnk_23bc);
     func_0201da34((s32) ((u8 *) &data_020b4da4));
 }
 
@@ -340,31 +249,17 @@ struct Unkov018_020d0864 {
     /* 2454 */ s32 mUnk_2454;
 };
 
-struct Unk020b61b0_15 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 s32 func_ov018_020d2198(...);
 s32 func_ov018_020d21d4(...);
 
-s32 func_ov018_020d0864(struct Unkov018_020d0864 *a0) {
+s32 func_ov018_020d0864(Unkov018_020d0864 *a0) {
     s32 v1;
 
     if (a0->mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
-        func_02017f4c((struct Unk02017f7cY *) a0->mUnk_30, 0x1000);
+        func_02017f4c((Unk02017f7cY *) a0->mUnk_30, 0x1000);
         return -2;
     }
-    func_02017f4c((struct Unk02017f7cY *) a0->mUnk_30, 0x1000);
+    func_02017f4c((Unk02017f7cY *) a0->mUnk_30, 0x1000);
     if (a0->mUnk_2428 == 1) {
         ((CStylerCustomScene *) a0)->func_ov018_020d3ff0();
     }
@@ -408,12 +303,12 @@ s32 func_ov018_020d0864(struct Unkov018_020d0864 *a0) {
 
 void CStylerCustomScene::func_v3() {
     func_020182e8((u8 *) &mUnk_30);
-    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
+    func_0201dd18((Unk0201dd18 *) &data_020b4da4);
 }
 
 void CStylerCustomScene::func_v5() {}
 
 void CStylerCustomScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320_2 *) &mUnk_30);
+    func_02018320((Unk02018320_2 *) &mUnk_30);
     data_020b4da4.func_0201d6b4();
 }

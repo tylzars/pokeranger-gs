@@ -247,3 +247,12 @@ void func_ov003_0211175c(struct Unkov003_0210a16c_6 *a0);
 Unkov003_02111e08B *func_ov003_02111e08(struct Unkov003_02111e08 *a0);
 struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Unk020031ac a1, Unk020031ac a2, s32 a3,
                                                s32 a4);
+
+struct Unkov003_02100a38;
+struct Unkov003_0211c94c;
+
+struct Unkov003_02123148 {
+    /* 00 */ struct Unkov003_02100a38 *mUnk_00;
+    /* 04 */ u8 pad_04[0xc];
+    /* 10 */ struct Unkov003_0211c94c *mUnk_10;
+};

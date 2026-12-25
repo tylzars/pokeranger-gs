@@ -611,8 +611,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     } else {
         data_020bd31c->func_02058300(1, (struct UnkStruct_020dad98 *) &data_ov003_0211e4dc, 0);
     }
-    func_ov003_020d0958((struct Unkov003_0211df3c_21 *) data_ov003_0211e224.mUnk_10,
-                        (struct Unkov003_020d0bac_3 *) this);
+    func_ov003_020d0958((struct Unkov003_0211df3c *) data_ov003_0211e224.mUnk_10, (struct Unkov003_020d0bac *) this);
     func_ov003_020f8228(data_ov003_0211e224.mUnk_04, data_ov003_0211e4a4);
     if (::func_ov003_020d40cc(this) != 0) {
         if (!func_ov003_020d4088()) {

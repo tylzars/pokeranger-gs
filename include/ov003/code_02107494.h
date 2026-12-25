@@ -37,7 +37,8 @@ public:
     virtual void func_v7();
 
     /* 1d4 */ COBJText mUnk_1d4;
-    /* 21c */ u8 pad_21c[0x8];
+    /* 21c */ u8 pad_21c[0x4];
+    /* 220 */ s32 mUnk_220;
     /* 224 */ s32 mUnk_224;
     /* 228 */ s32 mUnk_228;
     /* 22c */ s32 mUnk_22c;

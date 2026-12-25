@@ -28,7 +28,7 @@ struct Unkov028_020d8fd8Z {
     /* 1d0 */ s32 mUnk_1d0;
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ struct Unkov028_020d42a8Y *mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0x4];
+    /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ u8 mUnk_1e0[0x458];
     /* 638 */ u8 pad_638[0x24];
     /* 65c */ s32 mUnk_65c;

@@ -50,7 +50,9 @@ struct Unkov003_020e23b8Z {
 };
 
 struct Unkov003_020e26e8Z {
-    /* 0000 */ u8 pad_00[0x92];
+    /* 0000 */ u8 pad_00[0x1b];
+    /* 001b */ u8 mUnk_1b;
+    /* 001c */ u8 pad_1c[0x76];
     /* 0092 */ u16 mUnk_92;
     /* 0094 */ u8 pad_94[0x52];
     /* 00e6 */ u8 mUnk_e6;

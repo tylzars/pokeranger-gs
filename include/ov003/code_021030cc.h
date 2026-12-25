@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0200fbcc.h"
 #include "ov003/code_020ff7fc.h"
+struct Unkov003_021031a8;
 
 class IDrawableListener;
 struct Unk01ff8050B;
@@ -154,7 +155,7 @@ s32 func_ov003_02103460(struct Unkov003_02103460 *a0);
 s32 func_ov003_02103488(void);
 s32 func_ov003_021034a0(s32 *a0);
 struct Unkov003_02103758_2;
-s32 func_ov003_02103758(struct Unkov003_02103758_2 *a0);
+s32 func_ov003_02103758(Unkov003_021031a8 *a0);
 s32 func_ov003_021034c8(struct Unkov003_02102e28 *a0, s32 a1);
 s32 func_ov003_02103538(s32 *a0);
 s32 func_ov003_02103560(s32 *a0);
@@ -200,4 +201,4 @@ s32 func_ov003_021031a8(struct Unkov003_021031a8 *a0);
 s32 func_ov003_0210333c(s32 *a0);
 s32 func_ov003_02103380(struct Unkov003_02103380 *a0);
 s32 func_ov003_0210360c(struct Unkov003_0210360c *a0);
-s32 func_ov003_02103c38(struct Unkov003_02103c38 *a0);
+s32 func_ov003_02103c38(Unkov003_021031a8 *a0);

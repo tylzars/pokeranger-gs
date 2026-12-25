@@ -221,11 +221,6 @@ struct Unkov021_020d20f8Y {
     /* 26d0 */ s32 mUnk_26d0;
 };
 
-struct Unkov021_020d20f8X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 extern u8 data_ov021_020d2768[];
 
 void func_ov021_020d20f8(struct Unkov021_020d20f8Y *a0) {
@@ -235,7 +230,7 @@ void func_ov021_020d20f8(struct Unkov021_020d20f8Y *a0) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unkov021_020d20f8X *v7;
+    struct Unkov021_020d1d98C *v7;
     s32 v8;
     u8 sp14[52];
 
@@ -269,9 +264,9 @@ void func_ov021_020d20f8(struct Unkov021_020d20f8Y *a0) {
         a0->mUnk_26d0 = 0xf;
         func_02016900((struct Unk02016900 *) a0->mUnk_14, 0, 2);
         func_02016900((struct Unk02016900 *) a0->mUnk_14, 0, 4);
-        v7 = ((struct Unkov021_020d20f8X *) &data_020bd32c);
+        v7 = ((struct Unkov021_020d1d98C *) &data_020bd32c);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
-        v8 = (((struct Unkov021_020d20f8X *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
+        v8 = (((struct Unkov021_020d1d98C *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
         OS_SPrintf((char *) sp14, (const char *) data_ov021_020d2768, v8 + 4,
                    (s32) func_0200918c((void *) v3, (struct Unk02026704Y *) 0x10000ff, 0xe));
         func_02016750((struct Unk02016750 *) a0->mUnk_14, 0, 0x52, (void *) sp14, 0x60, 0, 0xb, 1, 0);

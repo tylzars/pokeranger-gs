@@ -353,16 +353,12 @@ void CNameEntryScene::func_ov020_020d1d4c() {
     mUnk_14.func_02016c84(0, mUnk_23ac + 8, 4);
 }
 
-struct Unkov020_020d1dc4B {
-    /* 00 */ s32 mUnk_00[60];
-};
-
 struct Unkov020_020d1dc4 {
     /* 0000 */ u8 pad_00[0x14];
     /* 0014 */ u8 mUnk_14[0x2398];
     /* 23ac */ s32 mUnk_23ac;
     /* 23b0 */ u8 pad_23b0[0x48];
-    /* 23f8 */ struct Unkov020_020d1dc4B mUnk_23f8[1];
+    /* 23f8 */ struct Unkov020_020d1918C mUnk_23f8[1];
 };
 
 void func_ov020_020d1dc4(struct Unkov020_020d1dc4 *a0) {

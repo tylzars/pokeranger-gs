@@ -20,6 +20,7 @@
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020f4420.h"
 #include "unk_virtuals.h"
+#include "ov003/code_020dd640.h"
 
 static inline struct Unkov003_020d0c58 *func_ov003_020d0c58_inline(struct Unkov003_020d0c58 **a) {
     for (s32 b = 0; b < 4; b++) {
@@ -533,7 +534,7 @@ void func_ov003_020d1038(s32 a0) {
             struct Unkov003_020d1038Z *v5 = &((struct Unkov003_020d1038Y *) a0)->mUnk_38[v3];
             struct Unkov003_020f0fa4_3 *v4 = (Unkov003_020f0fa4_3 *) (func_ov003_020f3408(v2, v3));
             if (v4) {
-                func_ov003_020f4a14((struct Unkov003_020f0fa4_5 *) v4, (struct Unkov003_020f4a14 *) v5);
+                func_ov003_020f4a14((struct Unkov003_020f0fa4 *) v4, (struct Unkov003_020f4a14 *) v5);
             }
         }
     }
@@ -878,7 +879,7 @@ void CCaptureCommandManage::func_v3(void *a1, s32 a2) {
         return;
     }
     if (v1 < 0xc0) {
-        func_ov003_020e498c((struct Unkov003_020e498cB **) func_ov003_020d0fc4(), (struct Unkov003_020e498cY *) a1, a2);
+        func_ov003_020e498c((class CCapturePlayer **) func_ov003_020d0fc4(), (struct Unkov003_020e498cY *) a1, a2);
         return;
     }
     func_ov003_020d3f24((struct Unkov003_020d3f24 *) mUnk_dc, (struct Unkov003_020d1578B *) a1);

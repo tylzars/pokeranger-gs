@@ -214,7 +214,8 @@ public:
     /* 0234 */ s32 mUnk_234;
     /* 0238 */ s32 mUnk_238;
     /* 023c */ u16 mUnk_23c;
-    /* 023e */ u8 pad_23e[0x3];
+    /* 023e */ u8 mUnk_23e;
+    /* 023f */ u8 pad_23f[0x2];
     /* 0241 */ u8 mUnk_241;
     /* 0242 */ u16 mUnk_242;
     /* 0244 */ struct Unkov003_020f7744 *mUnk_244;

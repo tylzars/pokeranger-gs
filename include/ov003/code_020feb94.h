@@ -62,3 +62,12 @@ void func_ov003_020fee4c(struct Unkov003_020d2284_2 *a0, struct Unkov003_020fee4
 void func_ov003_020feef4(struct Unkov003_020d2284_2 *a0);
 s32 func_ov003_020ff4a0(s32 a0);
 s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *a0);
+
+struct Unkov003_020feb94B {
+    /* 00 */ u8 pad_00[0xc];
+    /* 0c */ s32 (*mUnk_0c)(...);
+    /* 10 */ s32 (*mUnk_10)(...);
+    /* 14 */ s32 (*mUnk_14)(...);
+    /* 18 */ s32 (*mUnk_18)(...);
+    /* 1c */ s32 (*mUnk_1c)(...);
+};

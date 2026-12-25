@@ -164,7 +164,7 @@ public:
     /* 0ad */ u8 pad_ad[0x3];
     /* 0b0 */ CActor *mUnk_b0;
     /* 0b4 */ u16 mUnk_b4;
-    /* 0b6 */ u8 pad_b6[0x8];
+    /* 0b6 */ u16 mUnk_b6[4];
     /* 0be */ u16 mUnk_be;
     /* 0c0 */ u16 mUnk_c0;
     /* 0c2 */ u8 mUnk_c2;
@@ -179,7 +179,8 @@ public:
 
 struct Unkov003_020d0bac {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x8];
     /* 10 */ s32 mUnk_10;
     /* 14 */ u8 pad_14[0x1a];
     /* 2e */ u8 mUnk_2e;
@@ -283,7 +284,7 @@ extern struct Unkov003_0211df3c *data_ov003_0211e234;
 
 extern u8 data_ov003_0211ddf0[];
 
-void func_ov003_020d0848(struct Unkov003_0211df3c_21 *a0);
+void func_ov003_020d0848(Unkov003_0211df3c *a0);
 void func_ov003_020d0bac(struct Unkov003_0211df3c *a0);
 extern class CCaptureContext data_ov003_0211e244;
 
@@ -293,4 +294,4 @@ s32 func_ov003_020d0544(struct Unkov003_020d0520 *a0);
 void func_ov003_020d05c4(struct Unkov003_020d0520 *a0);
 void func_ov003_020d0990(struct Unkov003_0211df3c *a0);
 void *func_ov003_020d0b9c(void);
-void func_ov003_020d0958(struct Unkov003_0211df3c_21 *a0, struct Unkov003_020d0bac_3 *a1);
+void func_ov003_020d0958(Unkov003_0211df3c *a0, Unkov003_020d0bac *a1);

@@ -377,24 +377,13 @@ s32 func_ov003_020ec24c(struct Unkov003_020ec24cW *a0, s32 a1, s32 a2) {
     return 1;
 }
 
-struct Unkov003_020ec3b4W {
-    /* 000 */ s32 pad_00[942];
-    /* eb8 */ s32 mUnk_eb8;
-    /* ebc */ CActor *mUnk_ebc;
-    /* ec0 */ s32 pad_ec0[2];
-    /* ec8 */ s32 mUnk_ec8;
-    /* ecc */ s32 pad_ecc[2];
-    /* ed4 */ u8 mUnk_ed4;
-    /* ed5 */ u8 mUnk_ed5;
-};
-
 struct Unkov003_020ec3b4V {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 pad_08[1];
 };
 
-s32 func_ov003_020ec3b4(struct Unkov003_020ec3b4W *a0, s32 a1, s32 a2, s32 a3) {
+s32 func_ov003_020ec3b4(struct Unkov003_020ec24cW *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 *v3;

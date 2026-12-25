@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov027/code_020e03e4.h"
+class UnkStruct_020b617c;
 
 struct Unk02016900;
 struct Unkov027_020e348c;
@@ -98,7 +99,7 @@ void func_ov027_020e3864(struct Unkov027_020e3748 *a0);
 s32 func_ov027_020e3898(struct Unkov027_020e3748 *a0, s32 a1);
 s32 func_ov027_020e393c(struct Unkov027_020e3748 *a0);
 void func_ov027_020e3a00(struct Unkov027_020e3a00_4 *a0, struct Unk02062598_3 *a1, Unk02016900 *a2,
-                         struct Unk020b617c_55 *a3, s32 a4);
+                         UnkStruct_020b617c *a3, s32 a4);
 void func_ov027_020e3ac0(struct Unkov027_020e3a00_4 *a0);
 s32 func_ov027_020e3bd8(struct Unkov027_020e3bd8 *a0);
 void func_ov027_020e3be0(struct Unkov027_020e3be0 *a0);

@@ -8,7 +8,6 @@ struct Unk02026704Y;
 struct Unkov030_020d05acZ;
 struct Unkov030_020d05e0;
 struct Unkov030_020d05e0Z;
-struct Unkov030_020d06dc;
 struct Unkov030_020d0790;
 struct Unkov030_020d1564Y;
 struct Unkov030_020d55c4;
@@ -27,7 +26,9 @@ public:
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x28];
+    /* 64 */ s32 mUnk_64;
+    /* 68 */ u8 pad_68[0x4];
+    /* 6c */ s32 mUnk_6c[8];
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;
@@ -61,20 +62,6 @@ struct Unkov030_020d05e0Z {
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;
     /* 9c */ s32 mUnk_9c;
-};
-
-struct Unkov030_020d06dc {
-    /* 00 */ u8 pad_00[0x50];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ u8 pad_5c[0x4];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 pad_68[0x4];
-    /* 6c */ s32 mUnk_6c[8];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
 };
 
 struct Unkov030_020d0790 {
@@ -146,7 +133,7 @@ void func_ov030_020d0640(struct Unkov030_020d05e0Z *a0);
 void func_ov030_020d0644(s32 a0);
 void func_ov030_020d06d4(s32 a0, s32 a1, s32 a2);
 void func_ov030_020d06d8(s32 a0);
-void func_ov030_020d06dc(struct Unkov030_020d06dc *a0);
+void func_ov030_020d06dc(CSignMemoContext *a0);
 void func_ov030_020d0700(CSignMemoContext *a0);
 void func_ov030_020d0790(struct Unkov030_020d0790 *a0);
 s32 func_ov030_020d08a8(Unkov030_020d05e0 *a0, s32 a1);

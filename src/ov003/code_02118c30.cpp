@@ -29,8 +29,8 @@ struct Unkov003_02118c30 {
     /* 0d24 */ u8 mUnk_d24[0xe4];
     /* 0e08 */ u8 mUnk_e08[0x4c];
     /* 0e54 */ struct Unkov003_02118c30E **mUnk_e54;
-    /* 0e58 */ struct Unkov003_02118c30F **mUnk_e58;
-    /* 0e5c */ struct Unkov003_02118c30G **mUnk_e5c;
+    /* 0e58 */ struct Unkov003_02118c30E **mUnk_e58;
+    /* 0e5c */ struct Unkov003_02118c30E **mUnk_e5c;
     /* 0e60 */ u8 pad_e60[0x1170];
     /* 1fd0 */ u8 mUnk_1fd0[0x284];
     /* 2254 */ s32 mUnk_2254[8];
@@ -44,25 +44,15 @@ struct Unkov003_02118c30E {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-struct Unkov003_02118c30F {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
-struct Unkov003_02118c30G {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
 u8 data_ov003_0211dd6c[12] = "InitBase";
 u8 data_ov003_0211ddc4[28] = {0x53, 0x74, 0x61, 0x66, 0x66, 0x72, 0x6f, 0x6c, 0x6c, 0x43, 0x6f, 0x6e, 0x74, 0x65,
                               0x78, 0x74, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0};
 
 void CStaffrollContext::func_v5() {
-    struct Unkov003_02118c30 *a0 = (struct Unkov003_02118c30 *) this;
+    struct Unkov003_02118c30 *a0 = (Unkov003_02118c30 *) this;
     struct Unkov003_02118c30E **v1;
-    struct Unkov003_02118c30F **v2;
-    struct Unkov003_02118c30G **v3;
+    struct Unkov003_02118c30E **v2;
+    struct Unkov003_02118c30E **v3;
     s32 v4;
 
     v1 = a0->mUnk_e54;
@@ -71,7 +61,7 @@ void CStaffrollContext::func_v5() {
     (*v2)->mUnk_10(v2);
     v3 = a0->mUnk_e5c;
     (*v3)->mUnk_10(v3);
-    func_0200e588((struct Unk0200e724Z *) a0->mUnk_e08);
+    func_0200e588((Unk0200e724Z *) a0->mUnk_e08);
     func_ov003_0210bc7c(a0->mUnk_d24);
     func_ov003_02105708((s32) a0->mUnk_1fd0);
     data_020b6468.func_02023108();
@@ -105,8 +95,8 @@ struct Unkov003_02118e48 {
     /* 0cfc */ struct Unkov003_02101ef8 mUnk_cfc;
     /* 0d0c */ u8 pad_d0c[0x148];
     /* 0e54 */ struct Unkov003_02118e48E **mUnk_e54;
-    /* 0e58 */ struct Unkov003_02118e48F **mUnk_e58;
-    /* 0e5c */ struct Unkov003_02118e48G **mUnk_e5c;
+    /* 0e58 */ struct Unkov003_02118e48E **mUnk_e58;
+    /* 0e5c */ struct Unkov003_02118e48E **mUnk_e5c;
     /* 0e60 */ u8 pad_e60[0x13cc];
     /* 222c */ s32 mUnk_222c;
 };
@@ -116,21 +106,11 @@ struct Unkov003_02118e48E {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-struct Unkov003_02118e48F {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov003_02118e48G {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 void CStaffrollContext::func_v7() {
-    struct Unkov003_02118e48 *a0 = (struct Unkov003_02118e48 *) this;
+    struct Unkov003_02118e48 *a0 = (Unkov003_02118e48 *) this;
     struct Unkov003_02118e48E **v1;
-    struct Unkov003_02118e48F **v2;
-    struct Unkov003_02118e48G **v3;
+    struct Unkov003_02118e48E **v2;
+    struct Unkov003_02118e48E **v3;
 
     if ((a0->mUnk_222c & 0x80) != 0) {
         v1 = a0->mUnk_e54;
@@ -144,13 +124,13 @@ void CStaffrollContext::func_v7() {
         v3 = a0->mUnk_e5c;
         (*v3)->mUnk_1c(v3);
     }
-    func_ov003_02101ef8((struct Unkov003_02101ef8 *) &a0->mUnk_cfc);
+    func_ov003_02101ef8((Unkov003_02101ef8 *) &a0->mUnk_cfc);
 }
 
 void CStaffrollContext::func_v3() {}
 
 void CStaffrollContext::func_v4() {
-    func_ov003_0210bcb4((struct Unkov003_0210bcb4_2 *) &mUnk_d24);
+    func_ov003_0210bcb4((Unkov003_0210bcb4_2 *) &mUnk_d24);
     mUnk_23d0.func_ov003_02119588();
 }
 
@@ -160,17 +140,16 @@ void CStaffrollContext::func_v8(s32 a1) {
     u32 v4;
 
     data_020b6468.func_02022f5c();
-    func_ov003_0210bb3c((struct Unkov003_0210bb3c_2 *) &mUnk_d24);
-    v3 = (struct Unkov003_0211e4dc *) &mUnk_e08;
-    func_ov003_0210ec64((struct Unkov003_0210ec64 *) mUnk_e54, (struct Unkov003_0211e4dc *) v3);
-    func_ov003_0211929c(
-        (struct Unkov003_0211929c *) &mUnk_23d0,
-        (struct Unk02009370 *) (struct Unk02009370 *) func_ov003_021019e8((struct Unkov003_021019e8 *) this, 0x25d8));
+    func_ov003_0210bb3c((Unkov003_0210bb3c_2 *) &mUnk_d24);
+    v3 = (Unkov003_0211e4dc *) &mUnk_e08;
+    func_ov003_0210ec64((Unkov003_0210ec64 *) mUnk_e54, (Unkov003_0211e4dc *) v3);
+    func_ov003_0211929c((Unkov003_0211929c *) &mUnk_23d0,
+                        (Unk02009370 *) (Unk02009370 *) func_ov003_021019e8((Unkov003_021019e8 *) this, 0x25d8));
     func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
     struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
     v5->mUnk_00 |= 0xa;
     ((CSkyEnemyObjectManage *) mUnk_e58)->func_ov003_0210f6e0(v5);
-    func_ov003_02111d68((struct Unkov003_02111d68Z *) mUnk_e5c);
+    func_ov003_02111d68((Unkov003_02111d68Z *) mUnk_e5c);
     mUnk_2330 = 0;
     func_ov003_021056ac(&mUnk_1fd0, 0x536);
     func_ov003_02105720((u8 *) &mUnk_1fd0);
@@ -195,7 +174,7 @@ void CStaffrollContext::func_v8(s32 a1) {
         DC_StoreAll();
         v2.func_0200a910(0, 0, 0xc000);
         v2.func_0200a988(0, 0, 0);
-        func_0200aab8((struct Unk0200aa80 *) &v2, 0, 0);
+        func_0200aab8((Unk0200aa80 *) &v2, 0, 0);
         func_0200a8e0(&v2);
         func_0200a8f0(&v2);
         func_0200a900(&v2);
@@ -204,7 +183,7 @@ void CStaffrollContext::func_v8(s32 a1) {
     }
     data_020b6468.func_02023648(7);
     data_020b6468.func_02023648(0xb);
-    ((struct Unk02010668 * (*) (...)) func_0200e724)((struct Unk0200e724Z *) v3, 0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
+    ((struct Unk02010668 * (*) (...)) func_0200e724)((Unk0200e724Z *) v3, 0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
     data_020aa2d4->func_02002960(1, (void *) data_ov003_0211ddc4, 0x106, (void *) data_ov003_0211dd6c);
     for (v1 = 0; v1 <= 0xa; v1++) {
         ((void *(*) (...)) func_0200e9cc)(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
@@ -215,9 +194,9 @@ void CStaffrollContext::func_v8(s32 a1) {
 }
 
 struct Unkov003_0211929c {
-    /* 00 */ struct Unkov003_0211929cB *mUnk_00;
+    /* 00 */ struct Unk02009370 *mUnk_00;
     /* 04 */ u8 pad_04[0x48];
-    /* 4c */ struct Unkov003_0211929cD *mUnk_4c;
+    /* 4c */ struct Unk02009370 *mUnk_4c;
     /* 50 */ u8 pad_50[0x48];
     /* 98 */ s32 mUnk_98;
     /* 9c */ u8 pad_9c[0xc];
@@ -229,23 +208,13 @@ extern u8 data_ov003_0211ddc4[];
 
 Unkov003_02119264::Unkov003_02119264() : mUnk_9c(0), mUnk_a0(0), mUnk_a4(0), mUnk_ac(0xe49) {}
 
-struct Unkov003_0211929cB {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
-struct Unkov003_0211929cD {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
-void func_ov003_0211929c(struct Unkov003_0211929c *a0, struct Unk02009370 *a1) {
-    struct Unkov003_0211929cD **v1;
+void func_ov003_0211929c(Unkov003_0211929c *a0, Unk02009370 *a1) {
+    struct Unk02009370 **v1;
 
     a0->mUnk_98 = (s32) a1;
-    a0->mUnk_a8 = func_02009370((struct Unk02009370 *) a1);
-    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xc, 0x1000117);
-    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 1, 0xc, 0x1000117);
+    a0->mUnk_a8 = func_02009370((Unk02009370 *) a1);
+    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 0, 0xc, 0x1000117);
+    func_02008e30((Unk02008e30 *) &data_020aa714, 0, 1, 0xc, 0x1000117);
     ((CBGText *) a0)->func_02006544(3, 5, 1);
     ((UnkVirtuals *) a0)->func_v2(1);
     ((CBGText *) a0)->func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
@@ -256,27 +225,17 @@ void func_ov003_0211929c(struct Unkov003_0211929c *a0, struct Unk02009370 *a1) {
 }
 
 void func_ov003_021193dc(s32 a0) {
-    func_0200650c((struct Unk020064c4_2 *) a0);
-    func_0200650c((struct Unk020064c4_2 *) (a0 + 0x4c));
+    func_0200650c((Unk020064c4_2 *) a0);
+    func_0200650c((Unk020064c4_2 *) (a0 + 0x4c));
 }
 
-static inline s32 func_ov003_02118cf8_inline(struct Unkov003_0211e4dc *a0) {
+static inline s32 func_ov003_02118cf8_inline(Unkov003_0211e4dc *a0) {
     return a0->mUnk_14 != 0 || a0->mUnk_34 != 0;
 }
 
-struct Unkov003_021193f4B {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x10];
-    /* 20 */ s32 (*mUnk_20)(...);
-};
+struct Unkov003_021193f4B;
 
-struct Unkov003_021193f4D {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x10];
-    /* 20 */ s32 (*mUnk_20)(...);
-};
+struct Unkov003_021193f4D;
 
 void CStaffrollContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
@@ -290,24 +249,24 @@ void CStaffrollContext::func_v1(s32 a1) {
             ((UnkVirtuals *) mUnk_e54)->func_v6(a1);
         }
         func_020232c8(&data_020b6468, a1);
-        func_ov003_0210bc98((s32) (struct Unkov003_0210bcb4 *) &mUnk_d24, a1);
-        func_ov003_021193f4((struct Unkov003_021193f4_2 *) &mUnk_23d0, a1);
-        func_ov003_02100394((struct Unkov003_02100394_2 *) data_ov003_02122cd8, a1);
+        func_ov003_0210bc98((s32) (Unkov003_0210bcb4 *) &mUnk_d24, a1);
+        func_ov003_021193f4((Unkov003_021193f4_2 *) &mUnk_23d0, a1);
+        func_ov003_02100394((Unkov003_02100394_2 *) data_ov003_02122cd8, a1);
     }
-    func_ov003_02101e64((struct Unkov003_02101e64 *) &mUnk_cfc, a1);
+    func_ov003_02101e64((Unkov003_02101e64 *) &mUnk_cfc, a1);
     if (mUnk_2278 != 0 && func_0200937c(mUnk_2278) == 1) {
         mUnk_2278 = 0;
     }
-    struct Unkov003_0211e4dc *v1 = (struct Unkov003_0211e4dc *) &mUnk_e08;
+    struct Unkov003_0211e4dc *v1 = (Unkov003_0211e4dc *) &mUnk_e08;
     if (func_ov003_02118cf8_inline(v1)) {
-        func_0200eb58((struct Unk0200eb58X *) &mUnk_e08);
+        func_0200eb58((Unk0200eb58X *) &mUnk_e08);
     }
 }
 
 extern u8 data_ov003_0211dd6c[];
 extern u8 data_ov003_0211ddc4[];
 
-void func_ov003_021193f4(struct Unkov003_021193f4_2 *a0, s32 a1) {
+void func_ov003_021193f4(Unkov003_021193f4_2 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -343,7 +302,7 @@ void func_ov003_021193f4(struct Unkov003_021193f4_2 *a0, s32 a1) {
         if (v7 >= a0->mUnk_a4) {
             return;
         }
-        v9 = (s32) func_02009354((struct Unk02009354 *) a0->mUnk_98, v7);
+        v9 = (s32) func_02009354((Unk02009354 *) a0->mUnk_98, v7);
         ((UnkVirtuals *) a0)->func_v3(0, 0x80, v8, 1, v9, 1);
         return;
     }
@@ -360,7 +319,7 @@ void func_ov003_021193f4(struct Unkov003_021193f4_2 *a0, s32 a1) {
     if (v10 >= a0->mUnk_a4) {
         return;
     }
-    v13 = (s32) func_02009354((struct Unk02009354 *) a0->mUnk_98, v10);
+    v13 = (s32) func_02009354((Unk02009354 *) a0->mUnk_98, v10);
     v14 = &a0->mUnk_4c;
     ((UnkVirtuals *) v14)->func_v3(0, 0x80, v11, 1, v13, 1);
 }
