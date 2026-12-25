@@ -205,8 +205,8 @@ public:
     void func_ov002_0210107c();
     void func_ov002_021010e4();
     void func_ov002_02100188(s32 a1);
-    virtual void func_v2(s32 a1);
     virtual s32 func_v24();
+    virtual void func_v2(s32 a1);
     virtual s32 func_v25();
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
@@ -259,12 +259,12 @@ public:
     using CFieldActor::func_v5;
     CFieldNpc();
     s32 func_ov002_021063d8(CFieldContext *a1);
+    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual void func_v2(s32 a1);
     virtual void func_v4();
     virtual void func_v6();
     virtual void func_v7();
     virtual s32 func_v0(s32 a1, s32 a2);
-    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v3(CFieldContext *a1);
     virtual void func_v5(CFieldContext *a1);
 

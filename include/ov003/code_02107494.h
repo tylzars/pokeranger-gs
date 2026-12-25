@@ -60,9 +60,9 @@ public:
 class UnkStruct_021066e4 : public CSkyState, public CActorManage {
 public:
     UnkStruct_021066e4();
+    virtual void func_v3();
     virtual void func_v0(UnkStruct_0211dda0 *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
-    virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5();
     virtual ~UnkStruct_021066e4();

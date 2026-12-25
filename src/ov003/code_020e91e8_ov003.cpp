@@ -266,7 +266,6 @@ struct Unkov003_020e94d4Y_2 *func_ov003_020e94d4(struct Unkov003_020e94d4X_2 *a0
 }
 
 typedef s32 (*FN)(...);
-extern u8 data_ov003_02119764[];
 
 struct Unkov003_020e9580_self {
     /* 000 */ u8 pad_00[0xc1c];

@@ -799,8 +799,8 @@ struct Unkov028_020d4788 {
     /* 4b4 */ s32 mUnk_4b4;
 };
 
-// non-matching: size: 8 bytes smaller (0x70 vs 0x78); 27 words differ (first +0x0)
 #pragma opt_propagation off
+// non-matching: order: 5 words differ (first +0x24)
 void func_ov028_020d4788(struct Unkov028_020d4788 *a0) {
 
     *(s32 *) ((u8 *) a0 + 0x454) = 0;

@@ -18,6 +18,7 @@
 #include "code_02076ecc.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02003060.h"
+#include "ov002/code_020db61c.h"
 
 inline CUpperScreenBaseReload::~CUpperScreenBaseReload() {}
 

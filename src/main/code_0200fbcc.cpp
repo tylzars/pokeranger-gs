@@ -67,6 +67,7 @@ struct Unk0200fbccG {
     /* 0c */ u8 pad_0c[0x4];
 };
 
+// non-matching: frame, regs, order: 95 words differ (first +0x68)
 s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5, s32 *a6, s32 *a7,
                   struct Unk0200fbccE *a8, s32 a9) {
     struct Unk0200fbcc *v1 __attribute__((aligned(4)));

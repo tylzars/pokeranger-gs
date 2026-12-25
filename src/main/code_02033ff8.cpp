@@ -397,8 +397,8 @@ struct Unk02034400Z {
 
 s32 func_0203435c(...);
 
-// non-matching: order: movne r0, #1 then moveq r0, #0 at +0x34 vs moveq then movne
 #pragma opt_propagation off
+// non-matching: order: movne r0, #1 then moveq r0, #0 at +0x34 vs moveq then movne
 void func_02034400(struct Unk02034310 *a0, struct Unk02034400 *a1) {
     s32 v1;
     struct Unk020292c4B_4 *v2;

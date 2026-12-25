@@ -99,12 +99,12 @@ public:
     void func_ov003_020e6550();
     void func_ov003_020e6774();
     CCaptureStylerLine();
+    virtual s32 func_v7();
     virtual ~CCaptureStylerLine();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4(s32 a1, s32 a2);
     virtual void func_v6();
-    virtual s32 func_v7();
     virtual s32 func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
