@@ -306,33 +306,33 @@ CCaptureCircle::CCaptureCircle() {
 }
 
 CCaptureCircle::~CCaptureCircle() {
-    func_ov003_020e72c4(this);
+    func_ov003_020e72c4();
 }
 
-void func_ov003_020e725c(CCaptureCircle *a0, s32 a1) {
-    func_ov003_020e72c4(a0);
-    a0->mUnk_0c = a1;
-    a0->mUnk_10 = (struct Unkov003_020e7488C *) func_02094f20(a1, 0x10, 0, (s32(*)(...)) func_02052600, 0);
-    a0->mUnk_14 = (struct Unkov003_020e7488D *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
-    a0->mUnk_24 = 0x1f;
-    a0->mUnk_20 = 0;
+void CCaptureCircle::func_ov003_020e725c(s32 a1) {
+    func_ov003_020e72c4();
+    mUnk_0c = a1;
+    mUnk_10 = (struct Unkov003_020e7488C *) func_02094f20(a1, 0x10, 0, (s32(*)(...)) func_02052600, 0);
+    mUnk_14 = (struct Unkov003_020e7488D *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
+    mUnk_24 = 0x1f;
+    mUnk_20 = 0;
 }
 
-void func_ov003_020e72c4(CCaptureCircle *a0) {
+void CCaptureCircle::func_ov003_020e72c4() {
     void *v1;
     void *v2;
 
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     if (v1 != 0) {
         func_020011b4(v1);
-        a0->mUnk_10 = 0;
+        mUnk_10 = 0;
     }
-    v2 = a0->mUnk_14;
+    v2 = mUnk_14;
     if (v2 == 0) {
         return;
     }
     func_020011b4(v2);
-    a0->mUnk_14 = 0;
+    mUnk_14 = 0;
 }
 
 struct Unkov003_020e5580B_2 {

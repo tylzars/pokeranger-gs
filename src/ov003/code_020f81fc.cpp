@@ -142,7 +142,7 @@ void func_ov003_020f8478(struct Unkov003_0211e228 *a0, void *a1) {
     }
     do {
         if ((s32) a1 == a0->mUnk_1c0 + v1 * 0x40c) {
-            func_02053128((CPokemonSkill *) a1);
+            ((CPokemonSkill *) a1)->func_02053128();
             a0->mUnk_1c4 = a0->mUnk_1c4 & ~(1 << v1);
         }
         v1++;

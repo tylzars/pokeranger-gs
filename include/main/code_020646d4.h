@@ -473,7 +473,6 @@ s32 func_020652dc(struct Unk02065228 *a0, const s8 *a1);
 void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 func_02065930(s32 a0, u8 *a1);
 void func_02065940(struct Unk02065940 *a0, u8 *a1, s32 a2);
-void func_02065970(UnkStruct_02065970 *a0);
 struct Unk01ff8050B *func_02065998(const char *a0, ...);
 
 struct Unk01ff8050B;

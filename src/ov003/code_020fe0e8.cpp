@@ -2195,7 +2195,7 @@ s32 CCommuCaptureScene::func_v2() {
     s32 v11;
     struct Unkov003_020fe91cZ **v12;
 
-    if (func_020449d8(func_ov003_020feb84()) != 0) {
+    if (((UnkStruct_020422a4 *) (func_ov003_020feb84()))->func_020449d8() != 0) {
         func_ov003_020feb84();
         (*(struct Unkov003_020fe91cS *) &data_020b974c).mUnk_194 = 1;
         return -2;

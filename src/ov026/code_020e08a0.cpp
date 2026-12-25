@@ -264,44 +264,44 @@ void func_ov026_020e0f8c(CMultiPlayQuestResultScene *a0, struct Unkov026_020d201
     a0->mUnk_23cc.mUnk_00 = a1.mUnk_00;
 }
 
-void func_ov026_020e0fac(CMultiPlayQuestResultScene *a0, s32 a1) {
-    a0->mUnk_23dc = a1;
+void CMultiPlayQuestResultScene::func_ov026_020e0fac(s32 a1) {
+    mUnk_23dc = a1;
     if (a1 < 0) {
-        a0->mUnk_23dc = 0;
+        mUnk_23dc = 0;
     }
 }
 
-void func_ov026_020e0fc4(CMultiPlayQuestResultScene *a0, s32 a1) {
-    a0->mUnk_23e0 = a1;
+void CMultiPlayQuestResultScene::func_ov026_020e0fc4(s32 a1) {
+    mUnk_23e0 = a1;
     if (a1 < 0) {
-        a0->mUnk_23e0 = 0;
+        mUnk_23e0 = 0;
     }
 }
 
-void func_ov026_020e0fdc(CMultiPlayQuestResultScene *a0, s32 a1) {
-    a0->mUnk_23e4 = a1;
+void CMultiPlayQuestResultScene::func_ov026_020e0fdc(s32 a1) {
+    mUnk_23e4 = a1;
     if (a1 < 0) {
-        a0->mUnk_23e4 = 1;
+        mUnk_23e4 = 1;
     }
 }
 
-void func_ov026_020e0ff4(CMultiPlayQuestResultScene *a0, s32 a1) {
-    a0->mUnk_23ec = a1;
+void CMultiPlayQuestResultScene::func_ov026_020e0ff4(s32 a1) {
+    mUnk_23ec = a1;
     if (a1 >= 3 && a1 <= 6) {
         return;
     }
-    a0->mUnk_23ec = 3;
+    mUnk_23ec = 3;
 }
 
-void func_ov026_020e101c(CMultiPlayQuestResultScene *a0, s32 a1) {
-    a0->mUnk_23e8 = a1;
+void CMultiPlayQuestResultScene::func_ov026_020e101c(s32 a1) {
+    mUnk_23e8 = a1;
     if (a1 < 0) {
-        a0->mUnk_23e8 = 0x2a4;
+        mUnk_23e8 = 0x2a4;
     }
 }
 
-void func_ov026_020e1034(CMultiPlayQuestResultScene *a0, s32 a1) {
-    func_ov026_020de398((struct Unkov026_020de398 *) &a0->mUnk_2484, a1);
+void CMultiPlayQuestResultScene::func_ov026_020e1034(s32 a1) {
+    func_ov026_020de398((struct Unkov026_020de398 *) &mUnk_2484, a1);
 }
 
 struct Unkov026_020e1048Z {
@@ -316,12 +316,12 @@ void func_ov026_020e1048(s32 a0, struct Unkov026_020e1048Y a1) {
     ((s32(*)(...)) func_ov026_020de35c)(a0 + 0x2484, a1.mUnk_00);
 }
 
-void func_ov026_020e10a4(CMultiPlayQuestResultScene *a0, s32 a1) {
-    a0->mUnk_23f0 = a1;
+void CMultiPlayQuestResultScene::func_ov026_020e10a4(s32 a1) {
+    mUnk_23f0 = a1;
     if (a1 < 0 || a1 >= 0x2710) {
-        a0->mUnk_23f0 = 0;
+        mUnk_23f0 = 0;
     }
-    func_ov026_020df85c(&a0->mUnk_253c, a0->mUnk_23f0);
+    ((CMultiPlayQuestExperience *) &mUnk_253c)->func_ov026_020df85c(mUnk_23f0);
 }
 
 void CMultiPlayQuestResultScene::func_v18() {

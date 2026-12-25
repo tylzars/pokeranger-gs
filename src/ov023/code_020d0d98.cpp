@@ -1165,11 +1165,11 @@ s32 func_ov023_020d14e0(s32 *a0) {
 }
 
 void func_ov023_020d14fc(void) {
-    func_0201df68(&data_020b4da4);
+    data_020b4da4.func_0201df68();
 }
 
 s32 func_ov023_020d1510(void) {
-    func_0201df70(&data_020b4da4);
+    data_020b4da4.func_0201df70();
     return 0;
 }
 
@@ -1558,7 +1558,7 @@ s32 func_ov023_020d19b4(struct Unkov023_020d19b4Z *a0) {
     if (v2 != 0) {
         v3 = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &data_ov023_020d9470.mUnk_1878);
         func_02065940((struct Unk02065940 *) (v2 + 0x720), (u8 *) (v2 + 0x744), 0x80);
-        func_02065970((UnkStruct_02065970 *) (v2 + 0x720));
+        ((UnkStruct_02065970 *) ((v2 + 0x720)))->func_02065970();
         func_020667e0((void *) (v2 + 0x720), v3, v1);
     }
     return 0;

@@ -205,7 +205,7 @@ void func_ov026_020db858(struct Unkov026_020db858Y *a0, s32 a1) {
     s32 v8;
     s32 v10;
 
-    v1 = func_0205e1b0((Unk020bd32c *) ((u8 *) &data_020bd32c), a1);
+    v1 = ((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205e1b0(a1);
     v2 = 0;
     switch (v1) {
         case 0:
@@ -258,17 +258,17 @@ void func_ov026_020db858(struct Unkov026_020db858Y *a0, s32 a1) {
     } while (v8 < 5);
 }
 
-void func_ov026_020dbaac(CMultiPlayQuestSelectMemberScene *a0) {
+void CMultiPlayQuestSelectMemberScene::func_ov026_020dbaac() {
     s32 v1;
 
-    func_02016878((struct Unk02016750 *) ((s32) a0 + 0x10), 1, 2, 0);
-    func_02016878((struct Unk02016750 *) ((s32) a0 + 0x10), 1, 4, 0);
-    func_02016d6c((struct Unk02016c84Y *) ((s32) a0 + 0x10), 1, 0xa, 0);
+    func_02016878((struct Unk02016750 *) ((s32) this + 0x10), 1, 2, 0);
+    func_02016878((struct Unk02016750 *) ((s32) this + 0x10), 1, 4, 0);
+    func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 1, 0xa, 0);
     for (v1 = 0; v1 < 5; v1++) {
-        func_02016900((struct Unk02016900 *) ((s32) a0 + 0x10), 1, v1);
+        func_02016900((struct Unk02016900 *) ((s32) this + 0x10), 1, v1);
     }
-    ((CDoubleDigitCounter *) ((s32) a0 + 0x23e4))->func_ov026_020d065c(0, 0);
-    ((CDoubleDigitCounter *) ((s32) a0 + 0x23fc))->func_ov026_020d065c(0, 0);
+    ((CDoubleDigitCounter *) ((s32) this + 0x23e4))->func_ov026_020d065c(0, 0);
+    ((CDoubleDigitCounter *) ((s32) this + 0x23fc))->func_ov026_020d065c(0, 0);
 }
 
 s32 CMultiPlayQuestSelectScene::func_v35() {

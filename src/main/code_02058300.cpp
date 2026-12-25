@@ -80,7 +80,7 @@ void CPlayerGauge::func_02058584() {
 void func_020586c8(struct Unk020586c8Z *a0) {
     s32 v1;
 
-    func_02058740((struct CPlayerGauge *) a0);
+    ((CPlayerGauge *) a0)->func_02058740();
     v1 = a0->mUnk_1604;
     switch (v1) {
         case 0:
@@ -99,15 +99,15 @@ void func_020586c8(struct Unk020586c8Z *a0) {
     func_02058ddc((struct Unk02058ddc *) a0);
 }
 
-void func_02058740(struct CPlayerGauge *a0) {
-    func_0200e9cc(a0->mUnk_04, 0x18f4, 0xffff, 0x45, 0, 0, 0, 0, 0, 0);
-    func_0200e9cc(a0->mUnk_04, 0x18f5, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    func_0200e9cc(a0->mUnk_04, 0x18f8, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    a0->mUnk_2dc0 = func_0200e9cc(a0->mUnk_04, 0x19d2, 1, 0x45, 0, 0, 0, 0, 0, 0);
-    if (a0->mUnk_221c != 0) {
-        func_0200e9cc(a0->mUnk_04, 0x1000164, 1, 0x45, 0, 0, 0, 0, 0, 0);
+void CPlayerGauge::func_02058740() {
+    func_0200e9cc(mUnk_04, 0x18f4, 0xffff, 0x45, 0, 0, 0, 0, 0, 0);
+    func_0200e9cc(mUnk_04, 0x18f5, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    func_0200e9cc(mUnk_04, 0x18f8, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    mUnk_2dc0 = func_0200e9cc(mUnk_04, 0x19d2, 1, 0x45, 0, 0, 0, 0, 0, 0);
+    if (mUnk_221c != 0) {
+        func_0200e9cc(mUnk_04, 0x1000164, 1, 0x45, 0, 0, 0, 0, 0, 0);
     }
-    a0->func_020596a0();
+    func_020596a0();
 }
 
 void func_02058878(struct Unk02058878Z *a0) {

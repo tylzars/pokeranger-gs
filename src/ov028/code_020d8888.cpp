@@ -1077,8 +1077,7 @@ void CDemoWaterState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
     s32 v3;
 
     v2 = a1->mUnk_08;
-    func_ov028_020d6c9c(&mUnk_0c, a2, v2 >> 0xc, (a1->mUnk_0c >> 0xc) + 0x60, v2,
-                        a1->mUnk_0c);
+    func_ov028_020d6c9c(&mUnk_0c, a2, v2 >> 0xc, (a1->mUnk_0c >> 0xc) + 0x60, v2, a1->mUnk_0c);
     v3 = mUnk_04;
     switch (v3) {
         case 0:
@@ -1110,7 +1109,8 @@ void CDemoWaterState::func_v5(struct Unkov028_020d8fd8Z *a1) {
 }
 
 void CDemoWaterState::func_v3() {
-    func_ov028_020d6cb0(&mUnk_0c, (struct Unkov028_020d6cb0 *) &data_ov028_020dd700.mUnk_00->mUnk_08);
+    ((CDemoLargeBmpMap *) &mUnk_0c)
+        ->func_ov028_020d6cb0((struct Unkov028_020d6cb0 *) &data_ov028_020dd700.mUnk_00->mUnk_08);
 }
 
 CDemoWaterState::~CDemoWaterState() {}
@@ -1313,7 +1313,7 @@ void CDemoTitleState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             if (func_ov028_020d795c((struct Unkov028_020d795c_2 *) &a1->mUnk_1e0) == 2) {
                 a1->mUnk_1c8 &= ~0x10;
                 a1->mUnk_1c8 &= ~0x20;
-                func_ov028_020d91f4(this, (struct Unkov028_020d8fd8Z *) a1);
+                func_ov028_020d91f4((struct Unkov028_020d8fd8Z *) a1);
                 a1->mUnk_1c4 = 2;
                 return;
             }
@@ -1344,7 +1344,7 @@ void CDemoTitleState::func_v3() {}
 
 void CDemoTitleState::func_v4() {}
 
-void func_ov028_020d91f4(CDemoTitleState *a0, struct Unkov028_020d8fd8Z *a1) {
+void CDemoTitleState::func_ov028_020d91f4(struct Unkov028_020d8fd8Z *a1) {
     func_0200e978(&a1->mUnk_17c);
     func_ov028_020d59fc((CDemoTextureDataManage *) &a1->mUnk_1b4);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);

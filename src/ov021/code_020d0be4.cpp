@@ -48,7 +48,7 @@ s32 CNameEntryUsScene::func_v2() {
             mUnk_23f4 = 4;
             if (mUnk_23a0 > 0) {
                 mUnk_23a0--;
-                func_ov021_020d1eb4(this);
+                func_ov021_020d1eb4();
                 t->func_0202208c(0xe7);
             }
             func_ov021_020d1d98(mUnk_23a0, -1, -1);

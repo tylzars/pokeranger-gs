@@ -950,8 +950,8 @@ void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
             func_020232c8((struct Unk020232c8_2 *) ((struct Unk020b6468_15 *) &data_020b6468), a1);
         }
         if (a0->mUnk_22b8 != 0xa) {
-            func_0205a4dc((struct CPlayerGauge *) a0->mUnk_2184, a0->mUnk_b0.mUnk_00 - 0x80000,
-                          a0->mUnk_b0.mUnk_04 - 0x60000);
+            ((CPlayerGauge *) a0->mUnk_2184)
+                ->func_0205a4dc(a0->mUnk_b0.mUnk_00 - 0x80000, a0->mUnk_b0.mUnk_04 - 0x60000);
             v2 = a0->mUnk_2184;
             ((CPlayerGauge *) v2)->func_v0(a1);
         }
@@ -1379,7 +1379,6 @@ void CFieldContext::func_v17() {
 void func_ov002_020d5d8c(struct Unkov002_020d5d8cZ *a0, s32 a1) {
     a0->mUnk_1f28 = a1;
 }
-
 
 CFieldWildPokemon *CFieldContext::func_v15() {
     if (mUnk_1f38 != 0) {

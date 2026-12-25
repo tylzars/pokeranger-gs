@@ -16,6 +16,8 @@ struct Unk020403f8Y;
 struct Unk020401acB;
 class CMapPlacementDataLayerRunawayPoint;
 
+struct Unk02040860;
+struct Unk02040d48C;
 struct Unk0203fb18Z {
     /* 00 */ s32 (*mUnk_00)(...);
     /* 04 */ s32 pad_04[1];
@@ -115,6 +117,8 @@ public:
     }
     virtual s32 func_v3(u8 *a1);
     virtual void func_v4();
+    s32 func_02040860(struct Unk02040860 *a1, struct Unk02040d48C *a2);
+    s32 func_020408e0(struct Unk02040d48C *a1);
 
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -149,6 +153,11 @@ public:
     virtual s32 func_v0();
     virtual ~CMapPlacementDataLayerRunawayPoint();
     virtual s32 func_v3(u8 *a1);
+    s32 func_020400f8(s32 a1);
+    s32 func_020401ac(s32 a1);
+    void func_02040338(s32 a1);
+    void func_020403a0(s32 a1, s32 a2);
+    void func_020403d0(s32 a1, s32 a2);
 
     /* 0c */ struct Unk020401acB *mUnk_0c;
 };
@@ -167,9 +176,4 @@ struct Unk0203fb18Y *func_0203fb18(struct Unk0203f8f4Z *a0, s32 a1);
 void *func_0203fdd8(struct Unk0203f8f4Z *a0, s32 a1);
 struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1);
 struct Unk020400b0B *func_020400b0(struct Unk020400b0 *a0, s32 a1);
-s32 func_020400f8(CMapPlacementDataLayerRunawayPoint *a0, s32 a1);
-s32 func_020401ac(CMapPlacementDataLayerRunawayPoint *a0, s32 a1);
-void func_02040338(CMapPlacementDataLayerRunawayPoint *a0, s32 a1);
-void func_020403a0(CMapPlacementDataLayerRunawayPoint *a0, s32 a1, s32 a2);
-void func_020403d0(CMapPlacementDataLayerRunawayPoint *a0, s32 a1, s32 a2);
 void func_020403f8(struct Unk020400b0 *a0, s32 a1, s32 a2, s16 *a3, s16 *a4);

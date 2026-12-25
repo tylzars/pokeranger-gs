@@ -62,7 +62,7 @@ void CPowerManage::func_v1() {
         v2 = mUnk_08;
         switch (v2) {
             case 0:
-                func_0205e43c(&data_020bd32c, 0, 0);
+                data_020bd32c.func_0205e43c(0, 0);
                 PM_GoSleepMode(0xc, 0, 0);
                 func_02080988((RTCTime *) &b16);
                 func_020808dc((RTCDate *) &b0);
@@ -379,7 +379,7 @@ void func_0200650c(struct Unk020064c4_2 *a0) {
 
 void func_02006540(void) {}
 
-void func_02006544(CBGText *a0, s32 a1, s32 a2, s32 a3) {
+void CBGText::func_02006544(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     u32 pl0;
@@ -391,7 +391,7 @@ void func_02006544(CBGText *a0, s32 a1, s32 a2, s32 a3) {
     u32 pl6;
     u32 pl7;
 
-    a0->mUnk_08 = a1;
+    mUnk_08 = a1;
     switch (a1) {
         case 0:
             *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & 0x43) | (a2 << 8) | (a3 << 2);
@@ -434,8 +434,8 @@ void func_02006544(CBGText *a0, s32 a1, s32 a2, s32 a3) {
             *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl7 | 8) << 8;
             break;
     }
-    v1 = (s32) func_02006b38((void *) a0, a0->mUnk_08);
-    v2 = (s32) func_02006bac((void *) a0, a0->mUnk_08);
+    v1 = (s32) func_02006b38((void *) this, mUnk_08);
+    v2 = (s32) func_02006bac((void *) this, mUnk_08);
     ((s32(*)(...)) MIi_CpuClearFast)(0, v1, 0x20);
     ((s32(*)(...)) MIi_CpuClearFast)(0, v2, 0x800);
 }
@@ -465,26 +465,24 @@ static inline void func_02006818_inline2(struct Unk0200696cB *e, NNSG2dFont *fon
     e->mUnk_18.mUnk_0c = b;
 }
 
-void func_02006818(CBGText *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
-                   s32 a11) {
-    if (a1 >= a0->mUnk_14) {
+void CBGText::func_02006818(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
+    if (a1 >= mUnk_14) {
         return;
     }
     __typeof__(data_020aa750) *d = &data_020aa750;
     if (func_02009008((struct Unk02009008_2 *) d, a10) < 2) {
-        a0->mUnk_04[a1].mUnk_38 = 0;
+        mUnk_04[a1].mUnk_38 = 0;
     } else {
-        a0->mUnk_04[a1].mUnk_38 = 1;
+        mUnk_04[a1].mUnk_38 = 1;
     }
-    s32 v5 = (s32) func_02006b38(a0, a0->mUnk_08);
-    func_02006818_inline0(&a0->mUnk_04[a1], a2, a3);
-    func_02006818_inline1(&a0->mUnk_04[a1], a4, a5);
-    func_0206bbd8(&a0->mUnk_04[a1], (u8 *) (v5 + (a6 << 5)), a0->mUnk_04[a1].mUnk_30, a0->mUnk_04[a1].mUnk_34, 4);
-    func_02006818_inline2(&a0->mUnk_04[a1], (NNSG2dFont *) func_02008fb8((s32) d, (s32) a10), a7, a8);
-    struct Unk0200696cB *e = &a0->mUnk_04[a1];
-    NNS_G2dMapScrToCharText(func_02006bac(a0, a0->mUnk_08), e->mUnk_30, e->mUnk_34, e->mUnk_28, e->mUnk_2c, 0x20, a6,
-                            a9);
-    a0->func_v7(a1, a11);
+    s32 v5 = (s32) func_02006b38(this, mUnk_08);
+    func_02006818_inline0(&mUnk_04[a1], a2, a3);
+    func_02006818_inline1(&mUnk_04[a1], a4, a5);
+    func_0206bbd8(&mUnk_04[a1], (u8 *) (v5 + (a6 << 5)), mUnk_04[a1].mUnk_30, mUnk_04[a1].mUnk_34, 4);
+    func_02006818_inline2(&mUnk_04[a1], (NNSG2dFont *) func_02008fb8((s32) d, (s32) a10), a7, a8);
+    struct Unk0200696cB *e = &mUnk_04[a1];
+    NNS_G2dMapScrToCharText(func_02006bac(this, mUnk_08), e->mUnk_30, e->mUnk_34, e->mUnk_28, e->mUnk_2c, 0x20, a6, a9);
+    func_v7(a1, a11);
 }
 
 struct Unk0200747c_2 {

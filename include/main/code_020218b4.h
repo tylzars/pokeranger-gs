@@ -105,6 +105,7 @@ public:
     s32 func_02022610(s32 a1);
     void func_020225d8(s32 a1);
     s32 func_02022664(s32 a1);
+    void func_02022474();
 
     /* 00 */ CFaderMain mUnk_00;
     /* 24 */ CFaderSub mUnk_24;
@@ -120,7 +121,6 @@ void func_02022284(struct Unk02022284 *a0, s32 a1, s32 a2, s32 a3);
 void func_020222e4(struct Unk02022284 *a0, s32 a1, s32 a2);
 void func_02022324(struct Unk02022284 *a0, s32 a1, s32 a2);
 s32 func_020223a4(struct Unk020223a4 *a0);
-void func_02022474(UnkStruct_020b61b0 *a0);
 void func_02022494(s32 a0);
 void func_020224ac(struct Unk020221d0 *a0, s32 a1);
 void func_020224d8(s32 a0);

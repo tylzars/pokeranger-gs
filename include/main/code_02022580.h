@@ -86,6 +86,11 @@ struct Unkov003_0210dfd4D;
 struct Unkov003_0211e4dc;
 struct Vec3;
 
+class CEnvEffectPrimTri;
+struct Unk02026a44;
+struct Unk02096e1c;
+struct Unk02028700;
+struct Unk02026704Y;
 struct Unk02022610 {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
     /* 04 */ u8 pad_04[0x4];
@@ -366,6 +371,20 @@ public:
     void func_020270cc(s32 a, struct Unk020270cc *b);
     s32 func_0202730c(s32 a, UnkStruct_02023088 *b, s32 c, s32 d);
     CEnvEffectBase *func_02027d7c(s32 a);
+    void func_02022ea0(s32 a1, s32 a2);
+    void func_02022f5c();
+    void func_02022ffc();
+    s32 func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3);
+    CEnvEffectPrimTri *func_02026a44(struct Unk02026a44 *a1);
+    void func_02026ee0(s32 a1, s32 a2);
+    s32 func_0202815c(s32 a1, s32 a2, s32 a3);
+    struct Unk02096e1c *func_02028700(s32 a1, struct Unk02028700 *a2);
+    void func_02028820(s32 a1, s32 a2);
+    void func_020288e4(struct Unk02026704Y *a1, s32 a2);
+    s32 func_02028af4(s32 a1, s32 a2);
+    void func_02028b70(s32 a1, s32 a2, s32 a3, struct Unkov003_0210a16c *a4, s32 a5);
+    void func_02028cec(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 func_02028e3c(s32 a1);
 
     /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];
@@ -410,6 +429,7 @@ public:
     virtual void func_v27(s32 a1);
     virtual void func_v28() = 0;
     virtual void func_v29() = 0;
+    void func_02032fe8(s32 a1, struct Unk0202cd98C *a2);
 
     /* 0a8 */ u8 mUnk_a8[0x14];
     /* 0bc */ s32 mUnk_bc;
@@ -767,6 +787,3 @@ s32 func_02022bd0(u16 *a0);
 void func_02022be4(void);
 void func_02022bfc(void);
 void func_02022d24(struct Unk02022d24Z_2 *a0, struct Unk02022d24Y_2 *a1);
-void func_02022ea0(UnkStruct_020287f4 *a0, s32 a1, s32 a2);
-void func_02022f5c(UnkStruct_020287f4 *a0);
-void func_02022ffc(UnkStruct_020287f4 *a0);

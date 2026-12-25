@@ -94,18 +94,11 @@ struct Unk02096e1c {
 
 extern const struct Unk02096e1c data_02096e1c[20];
 
-s32 func_0202815c(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3);
-struct Unk02096e1c *func_02028700(UnkStruct_020287f4 *a0, s32 a1, struct Unk02028700 *a2);
 void func_0202878c(s32 a0);
 void func_020287a0(struct Unk020287a0 *a0, s32 a1, s32 a2);
 void func_020287f4(UnkStruct_020287f4 *a0, struct Unk020287f4Z a1, s32 a2, u8 *a3);
-void func_02028820(UnkStruct_020287f4 *a0, s32 a1, s32 a2);
 void func_02028880(s32 a0, s32 a1, struct Unk02028880Y a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-void func_020288e4(UnkStruct_020287f4 *a0, struct Unk02026704Y *a1, s32 a2);
 void func_020288f8(struct Unk020288f8 *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5);
 void func_02028980(struct Unk020232c8 *a0, struct Unk020289b8B *a1);
 void func_020289b8(struct Unk020232c8 *a0, s32 a1);
-s32 func_02028af4(UnkStruct_020287f4 *a0, s32 a1, s32 a2);
-void func_02028b70(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3, struct Unkov003_0210a16c *a4, s32 a5);
-void func_02028cec(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02028d10(struct Unk020b6468_3 *a0, struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4, s32 a5);

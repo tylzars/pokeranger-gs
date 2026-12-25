@@ -1018,7 +1018,7 @@ void func_ov021_020d1934(struct Unkov021_020d1934 *a0, s32 a1) {
             return;
         }
         a0->mUnk_23a0 = v5 + 1;
-        func_ov021_020d1eb4((CNameEntryUsScene *) a0);
+        ((CNameEntryUsScene *) a0)->func_ov021_020d1eb4();
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
         return;
     }
@@ -1029,7 +1029,7 @@ void func_ov021_020d1934(struct Unkov021_020d1934 *a0, s32 a1) {
         v6 = a0->mUnk_23a0;
         if (v6 > 0) {
             a0->mUnk_23a0 = v6 - 1;
-            func_ov021_020d1eb4((CNameEntryUsScene *) a0);
+            ((CNameEntryUsScene *) a0)->func_ov021_020d1eb4();
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
         }
         func_ov021_020d1d98((struct Unkov021_020d1d98 *) a0, a0->mUnk_23a0, -1, -1);
@@ -1053,7 +1053,7 @@ void func_ov021_020d1934(struct Unkov021_020d1934 *a0, s32 a1) {
         return;
     }
     a0->mUnk_23a0 = v8 + 1;
-    func_ov021_020d1eb4((CNameEntryUsScene *) a0);
+    ((CNameEntryUsScene *) a0)->func_ov021_020d1eb4();
     ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
 }
 

@@ -15,7 +15,7 @@ _Z19func_ov007_020d1ab4P18Unkov007_020d1ab4W kind:function(arm,size=0x2e8) addr:
 _Z19func_ov007_020d1d9ciii kind:function(arm,size=0x3c) addr:0x020d1d9c
 _Z19func_ov007_020d1dd8P17Unkov007_020d053c kind:function(arm,size=0xe4) addr:0x020d1dd8
 _ZN10CSignScene19func_ov007_020d1ebcEv kind:function(arm,size=0x4d0) addr:0x020d1ebc
-_Z19func_ov007_020d238cP10CSignSceneiiittttt kind:function(arm,size=0x54) addr:0x020d238c
+_ZN10CSignScene19func_ov007_020d238cEiiittttt kind:function(arm,size=0x54) addr:0x020d238c
 data_ov007_020d23e0 kind:data(any) addr:0x020d23e0
 @2819 kind:data(any) addr:0x020d23f0 local
 @2845 kind:data(any) addr:0x020d2450 local

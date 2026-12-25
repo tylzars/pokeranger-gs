@@ -1000,7 +1000,7 @@ void func_ov003_020f741c(struct Unkov003_020f741cY *a0) {
     v1 = a0->mUnk_242;
     func_02000ff0((struct Unk020aa0c8 *) ((u8 *) &data_020aa0c8), 3);
     if (func_ov003_020d1634() != 0) {
-        func_02065970((UnkStruct_02065970 *) a0->mUnk_298);
+        ((UnkStruct_02065970 *) a0->mUnk_298)->func_02065970();
     }
     func_ov003_020f7c28((struct Unkov003_020f7c28 *) a0->mUnk_28c);
     v2 = a0->mUnk_2c38;
@@ -1569,7 +1569,7 @@ void func_ov003_020f7904(CCapturePokemon *a0) {
     a0->mUnk_702 = 0;
     a0->mUnk_704 = 0;
     a0->func_v28();
-    func_02041e98((CCaptureBG *) &data_020b7b38, a0->mUnk_242);
+    data_020b7b38.func_02041e98(a0->mUnk_242);
 }
 
 void func_ov003_020f7944(CCapturePokemon *a0) {
@@ -2022,18 +2022,18 @@ void func_ov003_020f7efc(struct Unkov003_020f8084 *a0, s32 a1, u16 a2, s32 a3) {
     ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_00[a1] = a2;
     v2 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18dc, 1, 0x45);
     if (a3 != 0) {
-        func_02053038((CPokemonSkill *) ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1], a2);
+        ((CPokemonSkill *) (((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1]))->func_02053038(a2);
         v4 = ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1];
         v4->mUnk_17 = v4->mUnk_17 | 0x10;
-        func_02053650((CPokemonSkill *) ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1], (struct Unk02010668 *) v2,
-                      0xb, 0);
+        ((CPokemonSkill *) (((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1]))
+            ->func_02053650((struct Unk02010668 *) v2, 0xb, 0);
         return;
     }
-    func_020530b4((CPokemonSkill *) ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1], a2);
+    ((CPokemonSkill *) (((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1]))->func_020530b4(a2);
     v5 = ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1];
     v5->mUnk_17 = v5->mUnk_17 | 0x10;
-    func_02053650((CPokemonSkill *) ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1], (struct Unk02010668 *) v2, 0xb,
-                  0);
+    ((CPokemonSkill *) (((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1]))
+        ->func_02053650((struct Unk02010668 *) v2, 0xb, 0);
 }
 
 void func_ov003_020f7fe8(struct Unkov003_020f7fe8 *a0) {

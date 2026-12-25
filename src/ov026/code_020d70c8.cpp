@@ -91,8 +91,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
             u = 999;
         }
         func_ov026_020d08d0(mUnk_34, u, 0);
-        mUnk_04->func_02016750(1, 32, mUnk_08->func_0200918c(0x010000fd, func_ov026_020d7db0(this, a2)), 0, 0, 11, 0,
-                               0);
+        mUnk_04->func_02016750(1, 32, mUnk_08->func_0200918c(0x010000fd, func_ov026_020d7db0(a2)), 0, 0, 11, 0, 0);
     } else {
         for (s32 i = 0; i < 3; i++) {
             mUnk_04->func_02016d6c(1, i * 2 + 17, 1);

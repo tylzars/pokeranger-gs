@@ -246,6 +246,7 @@ public:
     virtual void func_v20();
     virtual void func_v23(s32 a1);
     virtual void func_v27();
+    s32 func_02033c38(s32 a1);
 
     /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
@@ -297,6 +298,4 @@ public:
     /* 1f0 */ s32 mUnk_1f0;
 };
 
-CEnvEffectPrimTri *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1);
 void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2);

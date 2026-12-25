@@ -4,7 +4,6 @@
 #include "main/code_02043bdc.h"
 #include "main/code_02045bb4.h"
 
-
 static inline void func_02046510_inline(u64 *a, u64 b) {
     *a = (*a & 0xffff000000000000ULL) | (b & 0x0000ffffffffffffULL);
 }
@@ -102,7 +101,7 @@ void func_02046510(void) {
 
                         if (!func_02046510_inline4(c, b)) {
                             data_020b874c.mUnk_11dc = c | b;
-                            func_0204413c(data_020b99f4.mUnk_04, *e * 30);
+                            ((UnkStruct_020422a4 *) data_020b99f4.mUnk_04)->func_0204413c(*e * 30);
                         }
                     }
                 }

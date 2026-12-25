@@ -81,7 +81,7 @@ s32 func_ov026_020e5758(struct Unkov026_020e5758 *a0, s32 a1, u32 a2) {
                 v5 = a2 - 3;
                 v1 = v5 % 2 != 0 ? a0->mUnk_2484 - 1 : 0;
             }
-        } else if (func_ov026_020e5a1c((CMultiPlayTradeScene *) a0, a2) != 0) {
+        } else if (((CMultiPlayTradeScene *) a0)->func_ov026_020e5a1c(a2) != 0) {
             if (a2 == 0xb) {
                 v3 = func_ov026_020d1f34((struct Unkov026_020d1e50Z *) &a0->mUnk_24b8);
                 if (v3 % 2 == 0) {
@@ -138,36 +138,36 @@ s32 func_ov026_020e5a00(void *a0, s32 a1) {
     return 0;
 }
 
-s32 func_ov026_020e5a1c(CMultiPlayTradeScene *a0, s32 a1) {
+s32 CMultiPlayTradeScene::func_ov026_020e5a1c(s32 a1) {
     if (a1 >= 0xb && a1 <= 0xc) {
         return 1;
     }
     return 0;
 }
 
-s32 func_ov026_020e5a38(CMultiPlayTradeScene *a0) {
-    if (func_02016db0((struct Unk02016db0Y *) &a0->mUnk_10, 0, 0x29) != 0 ||
-        func_02016db0((struct Unk02016db0Y *) &a0->mUnk_10, 0, 0x2a) != 0 ||
-        func_02016db0((struct Unk02016db0Y *) &a0->mUnk_10, 0, 0x2b) != 0) {
+s32 CMultiPlayTradeScene::func_ov026_020e5a38() {
+    if (func_02016db0((struct Unk02016db0Y *) &mUnk_10, 0, 0x29) != 0 ||
+        func_02016db0((struct Unk02016db0Y *) &mUnk_10, 0, 0x2a) != 0 ||
+        func_02016db0((struct Unk02016db0Y *) &mUnk_10, 0, 0x2b) != 0) {
         return 1;
     }
     return 0;
 }
 
-void func_ov026_020e5a98(CMultiPlayTradeScene *a0) {
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0x29, 0);
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0x2a, 0);
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0x2b, 0);
+void CMultiPlayTradeScene::func_ov026_020e5a98() {
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 0x29, 0);
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 0x2a, 0);
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 0x2b, 0);
 }
 
 void CMultiPlayTradeScene::func_ov026_020e5ae0() {
-    func_ov026_020e5a98(this);
+    func_ov026_020e5a98();
     mUnk_2590 = 0xe;
 }
 
-void func_ov026_020e5afc(CMultiPlayTradeScene *a0, s32 a1) {
-    func_ov026_020e5a98(a0);
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_10, 0, a1 + 0x29, 1);
+void CMultiPlayTradeScene::func_ov026_020e5afc(s32 a1) {
+    ((CMultiPlayTradeScene *) this)->func_ov026_020e5a98();
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, a1 + 0x29, 1);
 }
 
 struct Unkov026_020e5b24Z {

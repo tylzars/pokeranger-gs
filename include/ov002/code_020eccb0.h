@@ -109,7 +109,6 @@ void func_ov002_020eccb0(void **a0);
 void func_ov002_020eccd4(struct Unkov002_020eccd4 *a0);
 s32 func_ov002_020eccf0(struct Unkov002_020eccf0 *a0, struct Unkov002_020eccf0B *a1, s32 a2);
 void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, struct Unkov002_020d5d8cZ *a1);
-CFieldTargetObject *func_ov002_020ecf5c(struct UnkStruct_020ed510B *a0, s32 a1);
 CFieldTargetObject *func_ov002_020ed510(struct UnkStruct_020ed510B *a0, s32 a1);
 void func_ov002_020ed57c(struct Unkov002_020ed510_2 *a0, struct Unk01ff8050B **a1);
 struct Unkov002_020ed510_2 *func_ov002_020ed7fc(struct Unkov002_020ed510_2 *a0, s32 a1);

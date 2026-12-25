@@ -14,6 +14,7 @@ class CFieldUpper;
 struct UnkStruct_020d3894;
 struct Unkov002_02106884B;
 
+struct Unk02026704Y;
 struct Unkov002_02128bfc {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -26,6 +27,9 @@ public:
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
+    s32 func_ov002_020e2eb4();
+    void func_ov002_020e2ec8(s32 a1, s32 a2, s32 a3);
+    void func_ov002_020e2f54(struct Unk02026704Y *a1, s32 a2);
 
     /* 004 */ struct UnkStruct_020f6224 mUnk_04;
     /* 048 */ s32 mUnk_48[16];

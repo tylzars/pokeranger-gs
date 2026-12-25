@@ -82,8 +82,8 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
                     off.mUnk_00 = 0;
                     off.mUnk_04 = 0;
                     if (r->mUnk_01 != 0 && sub->mUnk_f0[a1].mUnk_0c == 0) {
-                        s8 dx = func_ov002_020df634((CFieldToCaptureState *) a0, r->mUnk_01);
-                        s8 dy = func_ov002_020df634((CFieldToCaptureState *) a0, r->mUnk_01);
+                        s8 dx = ((CFieldToCaptureState *) a0)->func_ov002_020df634(r->mUnk_01);
+                        s8 dy = ((CFieldToCaptureState *) a0)->func_ov002_020df634(r->mUnk_01);
                         if (r->mUnk_00 == 3) {
                             dx = 0;
                         } else if (r->mUnk_00 == 2) {
@@ -112,7 +112,7 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
     sub->mUnk_f0[a1].mUnk_08 = 0x3c;
 }
 
-s32 func_ov002_020df634(CFieldToCaptureState *a0, s32 a1) {
+s32 CFieldToCaptureState::func_ov002_020df634(s32 a1) {
     return (s8) (MATH_Rand16_i(&data_020c20bc, a1) - a1 / 2);
 }
 
@@ -200,7 +200,7 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     v3->mUnk_09 = data_020bd32c.func_0205c3a4_inline4();
     v3->mUnk_0a = v4->func_0205d7a0();
     v3->mUnk_0b = data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
-    v3->mUnk_0c = func_0205d7fc(v4);
+    v3->mUnk_0c = ((Unk020bd32c *) v4)->func_0205d7fc();
     v3->mUnk_0d = data_020bd32c.func_0205c3a4_inline()->mUnk_3f;
     v3->mUnk_18 = v4->mUnk_0c;
     for (i = 0; i < 7; i++) {

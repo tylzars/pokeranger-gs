@@ -98,7 +98,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
         case 0: {
             struct Unk020031ac w = a1->mUnk_b0.mUnk_40;
             if (w.mUnk_00 != 0 || w.mUnk_04 != 0) {
-                func_ov002_020d3bb0(&a1->mUnk_b0, Unk020031acB(0, 0), 0x4000);
+                ((UnkStruct_020d3894 *) &a1->mUnk_b0)->func_ov002_020d3bb0(Unk020031acB(0, 0), 0x4000);
                 return;
             }
             if (data_020b61b0.func_02022664(0)) {

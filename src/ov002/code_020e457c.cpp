@@ -91,7 +91,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             break;
         case 2:
             func_ov002_020e457c_inline(1);
-            func_02026ee0(&data_020b6468, 0x7e, 1);
+            data_020b6468.func_02026ee0(0x7e, 1);
             func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_0c);
             if (func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_0c, (u8 *) &a->mUnk_1ea4, *mUnk_58->mUnk_1c,
                                     0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
@@ -178,7 +178,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             } else {
                 mUnk_54->func_02010968(0x6000);
             }
-            if (func_ov002_020e457c_inline4(func_02028e3c(&data_020b6468, 0x7e)) != 1) {
+            if (func_ov002_020e457c_inline4(data_020b6468.func_02028e3c(0x7e)) != 1) {
                 return;
             }
             mUnk_54->func_v5(8, 0);
@@ -200,8 +200,8 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             break;
         case 9:
             data_020b617c.func_0202208c(0x77);
-            func_02028cec(&data_020b6468, 0x7e, a->func_v11(-1)->func_v11()->mUnk_00 >> 12,
-                          a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
+            data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->func_v11()->mUnk_00 >> 12,
+                                        a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
             func_020260d0(&data_020b6468, 0x7e, 0x802, 0);
             mUnk_64 = 0;
             mUnk_04 = 10;
@@ -286,11 +286,11 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             mUnk_54->func_v10(&w);
             mUnk_54->func_v6();
             if (func_02028f20((struct Unk02028f20Z *) &data_020b6468, 0x7e) == 0) {
-                func_02026ee0(&data_020b6468, 0x7e, 0);
+                data_020b6468.func_02026ee0(0x7e, 0);
                 mUnk_6c = 1;
             }
-            func_02028cec(&data_020b6468, 0x7e, a->func_v11(-1)->func_v11()->mUnk_00 >> 12,
-                          a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
+            data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->func_v11()->mUnk_00 >> 12,
+                                        a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
             func_020260d0(&data_020b6468, 0x7e, 0x802, 0);
             data_020b617c.func_02021d6c(0x152);
             func_02002960(data_020aa2d4, 1, data_ov002_02121480, 0x251, data_ov002_021213f8);

@@ -156,14 +156,14 @@ void CSignMemoInputState::func_v5(struct Unkov030_020d05e0 *param_1) {
     CActorManage *v2;
 
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
-    func_0201fd58((UnkStruct_0201fa34 *) mUnk_0c);
+    ((UnkStruct_0201fa34 *) mUnk_0c)->func_0201fd58();
     func_0201fcec((struct Unk0201fcec_2 *) mUnk_0c);
     v1 = (UnkStruct_0201fa34 *) mUnk_0c;
     if (v1) {
         delete v1;
         mUnk_0c = 0;
     }
-    func_02041adc((CCaptureBG *) ((struct Unk020b7b38_6 *) &data_020b7b38));
+    ((CCaptureBG *) (((struct Unk020b7b38_6 *) &data_020b7b38)))->func_02041adc();
     v2 = &mUnk_10;
     v2->func_02012868();
     func_0200e920((struct Unk0200e724Z *) (a1 + 0x18), (struct Unk0200e61cZ *) mUnk_c80);
@@ -210,7 +210,7 @@ void CSignMemoInputState::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
     v6 = &mUnk_10;
     v6->func_v3();
-    func_02041d28((CCaptureBG *) ((struct Unk020b7b38_6 *) &data_020b7b38));
+    ((CCaptureBG *) (((struct Unk020b7b38_6 *) &data_020b7b38)))->func_02041d28();
     func_02020b80((struct Unk02020b80_2 *) mUnk_0c);
     ((s32(*)(...)) func_ov030_020d0700)(((struct Unkov030_020d5e30_4 *) &data_ov030_020d5e30));
 }
@@ -308,10 +308,10 @@ void CSignMemoInputState::func_v10(struct Unkov030_020d05e0 *param_1, s32 a2) {
     CActor *v3;
     CActor *v4;
 
-    func_020419e8((CCaptureBG *) ((struct Unkov030_020d3414V *) &data_020b7b38), 0x1aaa, 0x1aab);
+    ((CCaptureBG *) (((struct Unkov030_020d3414V *) &data_020b7b38)))->func_020419e8(0x1aaa, 0x1aab);
     data_020b7b38.mUnk_132 = 0x7fff;
     if (data_020b7b38.mUnk_12e == 3) {
-        func_02041b64((CCaptureBG *) ((struct Unkov030_020d3414V *) &data_020b7b38));
+        ((CCaptureBG *) (((struct Unkov030_020d3414V *) &data_020b7b38)))->func_02041b64();
     }
     v1 = &mUnk_10;
     v1->func_v3(a2);

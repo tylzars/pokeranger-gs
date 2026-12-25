@@ -829,7 +829,7 @@ void CMenuLabel::func_v3() {
         mUnk_54 = mUnk_4c;
         mUnk_58 = mUnk_50;
     }
-    func_02007228(mUnk_44, mUnk_38, mUnk_54 >> 0xc, mUnk_58 >> 0xc);
+    ((COBJText *) mUnk_44)->func_02007228(mUnk_38, mUnk_54 >> 0xc, mUnk_58 >> 0xc);
 }
 
 void CMenuLabel::func_v4() {}

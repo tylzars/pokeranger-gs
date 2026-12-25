@@ -187,6 +187,7 @@ public:
     }
     virtual s32 func_v3(u8 *a1) = 0;
     virtual void func_v4();
+    s32 func_0203f5b8(u8 *a1, struct Unk0203f5b8X *a2, s32 a3);
 
     /* 8 */ struct Unk020400f8B *mUnk_08;
 };
@@ -277,7 +278,6 @@ struct Unk020a1e78_52 {
 
 s32 func_0203f0bc(struct Unk0203f0bc *a0, struct Unk0203f0bcB *a1);
 void func_0203f0f0(struct Unk0203f0bc *a0, s32 a1, s32 a2);
-s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, u8 *a1, struct Unk0203f5b8X *a2, s32 a3);
 struct Unk0203f8f4Z *func_0203f870(struct Unk0203f8f4Z *a0);
 struct Unk0203f8f4Z *func_0203f898(struct Unk0203f8f4Z *a0);
 s32 func_0203f8b4(struct Unk0203f8f4Z *a0, s32 a1);

@@ -107,6 +107,9 @@ public:
     virtual void func_v19();
     virtual struct Unkov003_0211de30 *func_v20();
     virtual s32 func_v21();
+    void func_ov003_020d351c(s32 a1);
+    s32 func_ov003_020d382c();
+    void func_ov003_020d3a5c();
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ struct Unkov003_020d32dcZ **mUnk_08;

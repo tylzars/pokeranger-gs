@@ -40,6 +40,8 @@ public:
     virtual void func_v7(s32 a1);
     virtual void func_v9();
     virtual void func_v12();
+    void func_ov020_020d1d4c();
+    void func_ov020_020d2100();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ UnkStruct_02016094 mUnk_14;

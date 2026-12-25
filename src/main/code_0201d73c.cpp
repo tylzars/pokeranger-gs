@@ -23,28 +23,28 @@ u8 data_020a2e94[16] = "WindowCharInit";
 u8 data_020a2eb4[16] = "LoadYesNoButton";
 u8 data_020a2ec4[20] = "LoadReleaseButton";
 
-void func_0201d73c(UnkStruct_020b4da4 *a0, s32 a1) {
-    func_020089f0((struct Unk020089f0 *) a0->mUnk_98, a1);
-    func_020089f0((struct Unk020089f0 *) a0->mUnk_1a0, a1);
-    func_020089f0((struct Unk020089f0 *) a0->mUnk_2a8, a1);
+void UnkStruct_020b4da4::func_0201d73c(s32 a1) {
+    func_020089f0((struct Unk020089f0 *) mUnk_98, a1);
+    func_020089f0((struct Unk020089f0 *) mUnk_1a0, a1);
+    func_020089f0((struct Unk020089f0 *) mUnk_2a8, a1);
 }
 
-void func_0201d76c(UnkStruct_020b4da4 *a0) {
-    func_02008a08((struct Unk02007b08 *) a0->mUnk_98);
-    func_02008a08((struct Unk02007b08 *) a0->mUnk_1a0);
-    func_02008a08((struct Unk02007b08 *) a0->mUnk_2a8);
+void UnkStruct_020b4da4::func_0201d76c() {
+    func_02008a08((struct Unk02007b08 *) mUnk_98);
+    func_02008a08((struct Unk02007b08 *) mUnk_1a0);
+    func_02008a08((struct Unk02007b08 *) mUnk_2a8);
 }
 
-void func_0201d790(UnkStruct_020b4da4 *a0, s32 a1) {
-    func_02008a1c((struct Unk02008a1c *) a0->mUnk_98, a1);
-    func_02008a1c((struct Unk02008a1c *) a0->mUnk_1a0, a1);
-    func_02008a1c((struct Unk02008a1c *) a0->mUnk_2a8, a1);
+void UnkStruct_020b4da4::func_0201d790(s32 a1) {
+    func_02008a1c((struct Unk02008a1c *) mUnk_98, a1);
+    func_02008a1c((struct Unk02008a1c *) mUnk_1a0, a1);
+    func_02008a1c((struct Unk02008a1c *) mUnk_2a8, a1);
 }
 
-void func_0201d7c0(UnkStruct_020b4da4 *a0) {
-    func_02008a34((struct Unk02007b08 *) a0->mUnk_98);
-    func_02008a34((struct Unk02007b08 *) a0->mUnk_1a0);
-    func_02008a34((struct Unk02007b08 *) a0->mUnk_2a8);
+void UnkStruct_020b4da4::func_0201d7c0() {
+    func_02008a34((struct Unk02007b08 *) mUnk_98);
+    func_02008a34((struct Unk02007b08 *) mUnk_1a0);
+    func_02008a34((struct Unk02007b08 *) mUnk_2a8);
 }
 
 extern u8 data_020a2e78[];
@@ -526,15 +526,15 @@ void func_0201df40(struct Unk0201df40 *a0, s32 a1) {
     func_0201e5cc((struct Unk0201e4f0 *) &a0->mUnk_8bc, a1);
 }
 
-s32 func_0201df68(UnkStruct_020b4da4 *a0) {
-    return a0->mUnk_8c4;
+s32 UnkStruct_020b4da4::func_0201df68() {
+    return mUnk_8c4;
 }
 
-void func_0201df70(UnkStruct_020b4da4 *a0) {
+void UnkStruct_020b4da4::func_0201df70() {
     s32 v1;
 
-    func_0201e620((struct Unk0201e4f0 *) a0->mUnk_8bc);
-    v1 = a0->mUnk_434;
+    func_0201e620((struct Unk0201e4f0 *) mUnk_8bc);
+    v1 = mUnk_434;
     switch (v1) {
         case 0:
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 2, 0x1d, 2);
@@ -549,7 +549,7 @@ void func_0201df70(UnkStruct_020b4da4 *a0) {
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 1, 0x1d, 2);
             break;
     }
-    func_0201d94c((s32) a0);
+    func_0201d94c((s32) this);
 }
 
 extern u8 data_020a2eb4[];

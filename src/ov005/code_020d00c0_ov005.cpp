@@ -112,7 +112,7 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
     s32 party;
     s32 place;
 
-    if (a0->mUnk_10 != 12 && func_020449d8(v1)) {
+    if (a0->mUnk_10 != 12 && ((UnkStruct_020422a4 *) v1)->func_020449d8()) {
         data_020b874c.mUnk_1194 = 1;
         return -2;
     }
@@ -150,12 +150,12 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
             for (s32 i = 0; i < 12; i++) {
                 data_020b874c.mUnk_c7c[i] = 0;
             }
-            func_02044350(v1);
-            func_0204438c(v1);
+            ((UnkStruct_020422a4 *) v1)->func_02044350();
+            ((UnkStruct_020422a4 *) v1)->func_0204438c();
             data_020b874c.mUnk_f94 = 0;
             data_020b874c.mUnk_1020 = -1;
             data_020b874c.mUnk_1058 = 0;
-            func_020446f4(v1);
+            ((UnkStruct_020422a4 *) v1)->func_020446f4();
             data_020b874c.mUnk_1178 = 0;
             data_020b874c.mUnk_1190 = 0;
             for (s32 i = 0; i < 4; i++) {
@@ -174,17 +174,19 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                 a0->mUnk_10 = 6;
                 break;
             }
-            func_0204b484(v4, data_020b874c.mUnk_20,
-                          data_020c20bc_inline(
-                              (s32) ((struct Unkov005_020d0154W *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20))
-                                  ->mUnk_17),
-                          (s32) data_020b99a0);
+            ((UnkStruct_0204b7b4 *) v4)
+                ->func_0204b484(data_020b874c.mUnk_20,
+                                data_020c20bc_inline((s32) ((struct Unkov005_020d0154W *) func_0204b8b8(
+                                                                &data_020bcf34, data_020b874c.mUnk_20))
+                                                         ->mUnk_17),
+                                (s32) data_020b99a0);
             data_ov005_020d13a0.mUnk_bc = data_020b874c.mUnk_20;
             data_ov005_020d13a0.mUnk_ac = 0;
             data_ov005_020d13a0.mUnk_b0 = 0;
             data_ov005_020d13a0.mUnk_b8 = 0;
             for (i = 0; i < 4; i++) {
-                data_ov005_020d13a0.mUnk_c0[i] = func_ov005_020d0f64(a0, data_ov005_020d13a0.mUnk_bc, i);
+                data_ov005_020d13a0.mUnk_c0[i] =
+                    ((CCommuAreaChangeScene *) a0)->func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
             a0->mUnk_20 = data_020aa2d4->mUnk_08;
             func_02002960(data_020aa2d4, 1, data_ov005_020d1010, 0x125, data_ov005_020d0fa0);
@@ -297,7 +299,8 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                 v2[i] = v4->mUnk_0c[k].mUnk_03++;
                 k = data_ov005_020d1040[i].mUnk_00;
                 data_ov005_020d13a0.mUnk_308[i].mUnk_01 = k;
-                data_ov005_020d13a0.mUnk_308[i].mUnk_04 = func_ov005_020d0f78(a0, data_ov005_020d13a0.mUnk_c8[k]);
+                data_ov005_020d13a0.mUnk_308[i].mUnk_04 =
+                    ((CCommuAreaChangeScene *) a0)->func_ov005_020d0f78(data_ov005_020d13a0.mUnk_c8[k]);
             }
             s32 j;
             s32 n = 0;
@@ -377,7 +380,7 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
             data_020b874c.mUnk_20 = data_ov005_020d13a0.mUnk_bc;
             s32 t = ((struct Unkov005_020d0154W *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20))->mUnk_06;
             data_020b874c.mUnk_f90 = 0;
-            func_0204416c(v1, t % 100, t / 100);
+            ((UnkStruct_020422a4 *) v1)->func_0204416c(t % 100, t / 100);
             func_02043f14(v3, 0, 0);
             data_020b874c.mUnk_c4 = data_ov005_020d13a0.mUnk_b8;
             data_020b874c.mUnk_cc = 0;

@@ -28,6 +28,7 @@ public:
     virtual void func_v6(s32 a1);
     virtual void func_v3();
     virtual s32 func_v8();
+    s32 func_ov028_020d3e2c();
 
     /* 14 */ s32 mUnk_14;
 };
@@ -255,7 +256,6 @@ s32 func_ov028_020d3d9c(s32 *a0);
 s32 func_ov028_020d3db8(s32 *a0);
 s32 func_ov028_020d3dd4(s32 *a0);
 s32 func_ov028_020d3df4(s32 *a0);
-s32 func_ov028_020d3e2c(CDemoObjectManage *a0);
 s32 func_ov028_020d34e4(struct Unkov028_020d34e4 *a0);
 s32 func_ov028_020d35e4(struct Unkov028_020d35e4 *a0);
 s32 func_ov028_020d3624(s32 *a0);

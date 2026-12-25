@@ -119,7 +119,7 @@ void CStylerCustomScene::func_ov018_020d21d4() {
                 mUnk_30.func_02016c84(0, 0x44, 3);
                 mUnk_30.func_02016d6c(0, 0x43, 0);
                 mUnk_30.func_02016d6c(0, 0x44, 0);
-                func_ov018_020d2fe8(this);
+                func_ov018_020d2fe8();
                 mUnk_10 = 0;
             } else {
                 v3 = mUnk_30.func_02017408(0, 0x43);

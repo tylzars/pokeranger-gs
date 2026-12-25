@@ -78,7 +78,7 @@ void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0
                 v3 = 0;
             }
             if (v3 != 0 &&
-                v3 == func_020443e8(data_020b99f8, ((struct Unkov002_020f49a0W *) data_020b8878)[v2].mUnk_08)) {
+                v3 == data_020b99f8->func_020443e8(((struct Unkov002_020f49a0W *) data_020b8878)[v2].mUnk_08)) {
                 ((UnkVirtuals *) a0)->func_v62(v2);
                 return;
             }

@@ -53,6 +53,7 @@ public:
     void func_0201fd40();
     s32 func_02021394(s32 a1);
     void func_020215a8(s32 a1);
+    void func_0201fd58();
 
     /* 34a4 */ CActorDataManage mUnk_34a4;
     /* 34dc */ u8 pad_34dc[0xc];
@@ -65,7 +66,6 @@ void func_0201f838(struct Unk0201e4f0 *a0);
 void func_0201fa20(s32 *a0);
 UnkStruct_0201fa34 *func_0201fa34(UnkStruct_0201fa34 *a0);
 s32 func_0201faa4(s32 a0);
-void func_0201fd58(UnkStruct_0201fa34 *a0);
 
 struct Unk0201fcec_2;
 void func_0201fcec(struct Unk0201fcec_2 *a0);

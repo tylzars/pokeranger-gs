@@ -20,27 +20,27 @@
 #include "registers.h"
 #include "unk_virtuals.h"
 
-void func_ov026_020d6390(CMultiPlayPartnerSelectScene *a0) {
+void CMultiPlayPartnerSelectScene::func_ov026_020d6390() {
     s32 v1;
 
     for (v1 = 0; v1 < 0x11; v1++) {
-        func_02016900((struct Unk02016900 *) &a0->mUnk_10, 0, v1 + 0x3c);
+        func_02016900((struct Unk02016900 *) &mUnk_10, 0, v1 + 0x3c);
     }
 }
 
-void func_ov026_020d63c0(CMultiPlayPartnerSelectScene *a0) {
-    func_02016878((struct Unk02016750 *) &a0->mUnk_10, 0, 0x12, 0);
+void CMultiPlayPartnerSelectScene::func_ov026_020d63c0() {
+    func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x12, 0);
 }
 
-void func_ov026_020d63dc(CMultiPlayPartnerSelectScene *a0, s32 a1) {
+void CMultiPlayPartnerSelectScene::func_ov026_020d63dc(s32 a1) {
     s32 v1;
 
-    if (a1 == a0->mUnk_25e4) {
+    if (a1 == mUnk_25e4) {
         return;
     }
     v1 = a1 - 2;
-    a0->mUnk_25e4 = a1;
-    func_020175b4((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0xe, (v1 % 5 << 5) + 0x28, (v1 / 5 << 5) + 0x40, 1);
+    mUnk_25e4 = a1;
+    func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 0xe, (v1 % 5 << 5) + 0x28, (v1 / 5 << 5) + 0x40, 1);
 }
 
 struct Unkov026_020d645cZ {
@@ -101,9 +101,9 @@ s32 func_ov026_020d6584(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {
     return ((s32(*)(...)) func_0201b5a8)(a0 + 0x23c8);
 }
 
-void func_ov026_020d664c(CMultiPlayPartnerSelectScene *a0) {
+void CMultiPlayPartnerSelectScene::func_ov026_020d664c() {
     *(u16 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x18c6) =
-        func_ov026_020d7c08(&a0->mUnk_25f4);
+        ((CMultiPlayPartnerInfo *) &mUnk_25f4)->func_ov026_020d7c08();
 }
 
 CMultiPlayPartnerInfo::CMultiPlayPartnerInfo() {
@@ -126,41 +126,41 @@ CMultiPlayPartnerInfo::~CMultiPlayPartnerInfo() {
     }
 }
 
-void func_ov026_020d67a0(struct CMultiPlayPartnerInfo *a0, void *a1, s32 a2) {
+void CMultiPlayPartnerInfo::func_ov026_020d67a0(void *a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
     s32 v4;
 
-    a0->mUnk_04 = (UnkStruct_02016094 *) a1;
+    mUnk_04 = (UnkStruct_02016094 *) a1;
     func_02041f08((s32 *) data_020b7c78);
     func_02041f14((s32) data_020b7c78, 1);
     func_02042030(data_020b7ca4);
     func_02042040(data_020b7ca4);
-    a0->mUnk_08->func_0200910c(0x10000fd);
-    a0->mUnk_08->func_0200910c(0x10000fe);
-    a0->mUnk_08->func_0200910c(0x100010c);
-    a0->mUnk_08->func_0200910c(0x1000106);
-    a0->mUnk_08->func_0200910c(0x1000108);
-    a0->mUnk_04->func_02018354(1, 0x1386, 0x3500, 0x1000, 0, 1, 0);
-    func_ov026_020d6ab8(a0);
-    func_ov026_020d6cb0(a0);
-    func_ov026_020d6ee4((struct Unkov026_020d6ee4Z *) a0);
+    mUnk_08->func_0200910c(0x10000fd);
+    mUnk_08->func_0200910c(0x10000fe);
+    mUnk_08->func_0200910c(0x100010c);
+    mUnk_08->func_0200910c(0x1000106);
+    mUnk_08->func_0200910c(0x1000108);
+    mUnk_04->func_02018354(1, 0x1386, 0x3500, 0x1000, 0, 1, 0);
+    func_ov026_020d6ab8();
+    func_ov026_020d6cb0();
+    func_ov026_020d6ee4((struct Unkov026_020d6ee4Z *) this);
     v1 = (s32) new CTripleDigitCounter();
-    a0->mUnk_30 = (struct Unkov026_020d0840 *) v1;
-    func_ov026_020d0840((struct Unkov026_020d0840Z *) a0->mUnk_30, (s32) a0->mUnk_04, 1, 0x18, 0x19, 0x1a, 0xe);
+    mUnk_30 = (struct Unkov026_020d0840 *) v1;
+    func_ov026_020d0840((struct Unkov026_020d0840Z *) mUnk_30, (s32) mUnk_04, 1, 0x18, 0x19, 0x1a, 0xe);
     v2 = (s32) new CTripleDigitCounter();
-    a0->mUnk_34 = (struct Unkov026_020d0840 *) v2;
-    func_ov026_020d0840((struct Unkov026_020d0840Z *) a0->mUnk_34, (s32) a0->mUnk_04, 1, 0x1c, 0x1e, 0x1f, 0xe);
+    mUnk_34 = (struct Unkov026_020d0840 *) v2;
+    func_ov026_020d0840((struct Unkov026_020d0840Z *) mUnk_34, (s32) mUnk_04, 1, 0x1c, 0x1e, 0x1f, 0xe);
     v3 = 0;
     do {
         v4 = (s32) new CSingleDigitCounter();
-        a0->mUnk_24[v3] = (struct Unkov026_020d036c *) v4;
+        mUnk_24[v3] = (struct Unkov026_020d036c *) v4;
         v3++;
     } while (v3 < 3);
-    func_ov026_020d0390((struct Unkov026_020d0390Z *) a0->mUnk_24[0], (s32) a0->mUnk_04, 1, 0x12, 0, 5, 0xb);
-    func_ov026_020d0390((struct Unkov026_020d0390Z *) a0->mUnk_24[1], (s32) a0->mUnk_04, 1, 0x14, 0, 5, 0xb);
-    func_ov026_020d0390((struct Unkov026_020d0390Z *) a0->mUnk_24[2], (s32) a0->mUnk_04, 1, 0x16, 0, 5, 0xb);
+    func_ov026_020d0390((struct Unkov026_020d0390Z *) mUnk_24[0], (s32) mUnk_04, 1, 0x12, 0, 5, 0xb);
+    func_ov026_020d0390((struct Unkov026_020d0390Z *) mUnk_24[1], (s32) mUnk_04, 1, 0x14, 0, 5, 0xb);
+    func_ov026_020d0390((struct Unkov026_020d0390Z *) mUnk_24[2], (s32) mUnk_04, 1, 0x16, 0, 5, 0xb);
     if (a2 != 0) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 3, 0xa, 6, 0xa);
@@ -202,35 +202,35 @@ void func_ov026_020d6a10(struct Unkov026_020d6a10 *a0) {
     func_02041f4c((s32) data_020b7c78);
 }
 
-void func_ov026_020d6ab8(struct CMultiPlayPartnerInfo *a0) {
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 0, 0, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 1, 1, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 3, 2, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 4, 3, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 5, 4, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 6, 5, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 7, 6, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 8, 7, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 9, 8, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 0xa, 9, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 0x20, 0xa, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) a0->mUnk_04, 1, 2, 0, 0x1000115, -1, -1);
+void CMultiPlayPartnerInfo::func_ov026_020d6ab8() {
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 0, 0, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 1, 1, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 3, 2, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 4, 3, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 5, 4, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 6, 5, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 7, 6, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 8, 7, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 9, 8, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 0xa, 9, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 0x20, 0xa, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) mUnk_04, 1, 2, 0, 0x1000115, -1, -1);
 }
 
-void func_ov026_020d6cb0(struct CMultiPlayPartnerInfo *a0) {
-    a0->mUnk_0c = func_02018cb0((struct Unk02018cb0X *) a0->mUnk_04, 1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
-    func_02016f68((struct Unk02016c84Y *) a0->mUnk_04, 1, 0xb, a0->mUnk_0c, 0);
-    func_0201704c((struct Unk0201704cX *) a0->mUnk_04, 1, 0xb);
-    a0->mUnk_10 = func_02018cb0((struct Unk02018cb0X *) a0->mUnk_04, 1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
-    func_02016f68((struct Unk02016c84Y *) a0->mUnk_04, 1, 0xc, a0->mUnk_10, 0);
-    a0->mUnk_14 = func_02018cb0((struct Unk02018cb0X *) a0->mUnk_04, 1, 0xe02, 0xe01, 0xe03, 0xe04, 2, 1);
-    func_02016f68((struct Unk02016c84Y *) a0->mUnk_04, 1, 0xd, a0->mUnk_14, 0);
-    func_0201704c((struct Unk0201704cX *) a0->mUnk_04, 1, 0xd);
-    a0->mUnk_18 = func_02018cb0((struct Unk02018cb0X *) a0->mUnk_04, 1, 0xe06, 0xe05, 0xe07, 0xe08, -2, 1);
-    func_02016f68((struct Unk02016c84Y *) a0->mUnk_04, 1, 0xe, a0->mUnk_18, 0);
-    a0->mUnk_1c = func_02018cb0((struct Unk02018cb0X *) a0->mUnk_04, 1, 0xe4a, 0xe49, 0xe4b, 0xe4c, 2, 1);
-    func_02016f68((struct Unk02016c84Y *) a0->mUnk_04, 1, 0xf, a0->mUnk_1c, 0);
-    func_0201704c((struct Unk0201704cX *) a0->mUnk_04, 1, 0xf);
-    a0->mUnk_20 = func_02018cb0((struct Unk02018cb0X *) a0->mUnk_04, 1, 0xe4e, 0xe4d, 0xe4f, 0xe50, -2, 1);
-    func_02016f68((struct Unk02016c84Y *) a0->mUnk_04, 1, 0x10, a0->mUnk_20, 0);
+void CMultiPlayPartnerInfo::func_ov026_020d6cb0() {
+    mUnk_0c = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
+    func_02016f68((struct Unk02016c84Y *) mUnk_04, 1, 0xb, mUnk_0c, 0);
+    func_0201704c((struct Unk0201704cX *) mUnk_04, 1, 0xb);
+    mUnk_10 = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, 0x143a, 0x1439, 0x143b, 0x143c, 1, 0);
+    func_02016f68((struct Unk02016c84Y *) mUnk_04, 1, 0xc, mUnk_10, 0);
+    mUnk_14 = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, 0xe02, 0xe01, 0xe03, 0xe04, 2, 1);
+    func_02016f68((struct Unk02016c84Y *) mUnk_04, 1, 0xd, mUnk_14, 0);
+    func_0201704c((struct Unk0201704cX *) mUnk_04, 1, 0xd);
+    mUnk_18 = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, 0xe06, 0xe05, 0xe07, 0xe08, -2, 1);
+    func_02016f68((struct Unk02016c84Y *) mUnk_04, 1, 0xe, mUnk_18, 0);
+    mUnk_1c = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, 0xe4a, 0xe49, 0xe4b, 0xe4c, 2, 1);
+    func_02016f68((struct Unk02016c84Y *) mUnk_04, 1, 0xf, mUnk_1c, 0);
+    func_0201704c((struct Unk0201704cX *) mUnk_04, 1, 0xf);
+    mUnk_20 = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, 0xe4e, 0xe4d, 0xe4f, 0xe50, -2, 1);
+    func_02016f68((struct Unk02016c84Y *) mUnk_04, 1, 0x10, mUnk_20, 0);
 }

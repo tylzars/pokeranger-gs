@@ -74,6 +74,7 @@ s32 func_ov002_02106860(...);
 #include "main/code_02059f14.h"
 #include "main/code_0205c000.h"
 #include "ov002/code_020dcee0.h"
+#include "ov002/code_020e18b4.h"
 void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     struct Unkov002_020e2cd0W *a1 = (struct Unkov002_020e2cd0W *) param_1;
     s32 v1 __attribute__((aligned(4)));
@@ -136,15 +137,15 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     func_ov002_0210779c((struct Unkov002_02106884B *) v18, 1);
 }
 
-s32 func_ov002_020e2eb4(CFieldAuthoringEventState *a0) {
-    return a0->mUnk_cc <= 5;
+s32 CFieldAuthoringEventState::func_ov002_020e2eb4() {
+    return mUnk_cc <= 5;
 }
 
-void func_ov002_020e2ec8(CFieldAuthoringEventState *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_48[a1] = a2;
-    a0->mUnk_88[a1] = a3;
-    if (func_ov002_020e2eb4(a0) == 0) {
-        a0->mUnk_cc = 4;
+void CFieldAuthoringEventState::func_ov002_020e2ec8(s32 a1, s32 a2, s32 a3) {
+    mUnk_48[a1] = a2;
+    mUnk_88[a1] = a3;
+    if (((CFieldAuthoringEventState *) this)->func_ov002_020e2eb4() == 0) {
+        mUnk_cc = 4;
     }
 }
 
@@ -175,7 +176,7 @@ void func_ov002_020e2ef0(struct Unkov002_020e2ef0Y_2 *a0, s32 a1, s32 a2, s8 *a3
     } else {
         a0->mUnk_d8[v1].mUnk_00 = 0;
     }
-    if (func_ov002_020e2eb4((CFieldAuthoringEventState *) a0) == 0) {
+    if (((CFieldAuthoringEventState *) a0)->func_ov002_020e2eb4() == 0) {
         a0->mUnk_cc = 4;
     }
 }

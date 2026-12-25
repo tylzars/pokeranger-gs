@@ -179,10 +179,10 @@ void CDemoScene::func_v12() {
 }
 
 s32 CDemoScene::func_v2() {
-    func_ov028_020d20b8(this, mUnk_14, 0);
+    func_ov028_020d20b8(mUnk_14, 0);
 }
 
-s32 func_ov028_020d20b8(CDemoScene *a0, struct Unkov028_020d233c *a1, s32 a2) {
+s32 CDemoScene::func_ov028_020d20b8(struct Unkov028_020d233c *a1, s32 a2) {
     CDemoState *v1;
     s32 v2;
     CDemoState *v3;
@@ -191,27 +191,27 @@ s32 func_ov028_020d20b8(CDemoScene *a0, struct Unkov028_020d233c *a1, s32 a2) {
     CDemoState *v7;
     s32 v8;
 
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     v2 = -2;
     if (v1) {
         v1->func_v1((struct Unkov028_020d8fd8Z *) a1, 1);
     }
     func_ov028_020d24f0(a1, 1, 0);
-    v3 = a0->mUnk_10;
+    v3 = mUnk_10;
     if (v3) {
         v3->func_v2((struct Unkov028_020d8fd8Z *) a1, 1);
     }
     s32 v4 = a1->mUnk_1c4;
     if (v4 != 0) {
         v5 = (CDemoState *) ((CDemoContext *) a1)->func_v0(v4);
-        v6 = a0->mUnk_10;
+        v6 = mUnk_10;
         if (v5 != v6) {
             if (v6) {
                 v6->func_v5((struct Unkov028_020d8fd8Z *) a1);
             }
-            a0->mUnk_10 = v5;
+            mUnk_10 = v5;
             a1->mUnk_1c0 = v4;
-            v7 = a0->mUnk_10;
+            v7 = mUnk_10;
             if (v7) {
                 v7->func_v0((struct Unkov028_020d8fd8Z *) a1);
             }
@@ -222,7 +222,7 @@ s32 func_ov028_020d20b8(CDemoScene *a0, struct Unkov028_020d233c *a1, s32 a2) {
     if (v8 >= 0) {
         v2 = v8;
         if (v8 == 1 || v8 == 0x1c || v8 == 0x36) {
-            func_0205e8b0((Unk020bd32c *) ((u8 *) &data_020bd32c));
+            ((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205e8b0();
         }
     }
     return v2;
@@ -342,7 +342,7 @@ void func_ov028_020d233c(struct Unkov028_020d233c *a0) {
 }
 
 void func_ov028_020d23c0(struct Unkov028_020d233c *a0) {
-    func_ov028_020d3e2c(a0->mUnk_1d8);
+    ((CDemoObjectManage *) a0->mUnk_1d8)->func_ov028_020d3e2c();
     func_ov028_020d2e74((struct Unkov028_020d2e74 *) &a0->mUnk_04, 0x111, 0);
     func_ov028_020db37c((struct Unkov028_020db37c *) a0->mUnk_16c);
     func_ov028_020db38c((s32) a0->mUnk_16c);

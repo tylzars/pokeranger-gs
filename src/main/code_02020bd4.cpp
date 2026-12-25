@@ -1507,7 +1507,7 @@ void func_02021850(struct Unk020b617c_24 *a0) {
     if ((s32) ((UnkStruct_020b617c *) a0)->func_02021c0c() != 0) {
         return;
     }
-    v1 = func_0205d944((&data_020bd32c));
+    v1 = data_020bd32c.func_0205d944();
     v2 = a0->mUnk_00;
     if (v1 == v2->mUnk_b8) {
         return;

@@ -26,6 +26,7 @@ struct Unk02016704B;
 struct Unk02016fb8X;
 struct Unk02069ed8;
 
+struct Unk0200b91c;
 struct Unk0200ad34 {
     /* 00 */ u8 pad_00[0x4c];
     /* 4c */ s32 mUnk_4c;
@@ -69,6 +70,9 @@ struct Unk0200b29cZ {
 struct CG2DCell {
     CG2DCell();
     ~CG2DCell();
+    s32 func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5);
+    s32 func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk0200b300B *a5, s32 a6);
+    void func_0200b908();
 
     /* 00 */ struct Unk0200ad34 *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -205,4 +209,3 @@ void func_0200b294(void *a0);
 void func_0200b298(void **a0);
 void func_0200b29c(struct Unk0200b29cZ *a0);
 void func_0200b2c0(struct Unk0200b2c0_2 *a0);
-s32 func_0200b300(struct CG2DCell *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5);

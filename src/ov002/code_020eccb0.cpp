@@ -19,6 +19,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 #include "main/code_02043bdc.h"
+#include "ov002/code_020d6408_types.h"
 
 void func_ov002_020eccb0(void **a0) {
     void *v1;
@@ -135,7 +136,7 @@ s32 CFieldTargetObjectManage::func_v8() {
     return (s32) new CFieldTargetObject();
 }
 
-CFieldTargetObject *func_ov002_020ecf5c(struct UnkStruct_020ed510B *a0, s32 a1) {
+CFieldTargetObject *UnkStruct_020ed510B::func_ov002_020ecf5c(s32 a1) {
     switch (a1) {
         case 0:
         case 32:
@@ -214,7 +215,7 @@ CFieldTargetObject *func_ov002_020ed510(struct UnkStruct_020ed510B *a0, s32 a1) 
     if (a0->mUnk_08 != 0) {
         for (u32 i = 0; i < a0->mUnk_04; i++) {
             if (a0->mUnk_08[i] == 0) {
-                a0->mUnk_08[i] = (s32) func_ov002_020ecf5c(a0, a1);
+                a0->mUnk_08[i] = (s32) ((UnkStruct_020ed510B *) a0)->func_ov002_020ecf5c(a1);
                 v1 = (CFieldTargetObject *) a0->mUnk_08[i];
                 a0->mUnk_0c++;
                 break;

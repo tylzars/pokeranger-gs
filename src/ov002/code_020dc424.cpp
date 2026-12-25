@@ -84,7 +84,7 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     *(s32 *) ((u8 *) ((s32) a1) + 0x1df8) = 0;
     *(s32 *) ((u8 *) this + 0x2bc) = 0;
     *(s32 *) ((u8 *) this + 0x7ac) = 0;
-    func_ov002_020d3f64((CFieldTargetLineHandle *) ((s32) this + 0x7b0));
+    ((CFieldTargetLineHandle *) (((s32) this + 0x7b0)))->func_ov002_020d3f64();
     data_020b6468.mUnk_4e8.mUnk_2ac = 0;
     func_02012ae0((struct Unk02012ae0_8 *) &data_020b6468.mUnk_4e8.mUnk_298);
     func_02056808((s32) &data_020bd2c4);
@@ -600,9 +600,9 @@ s32 func_ov002_020dce98(CFieldTargetClearState *a0) {
     s32 v1;
 
     v1 = -1;
-    if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0 && func_0201cfa4(&data_020b4da4) == 0) {
+    if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0 && data_020b4da4.func_0201cfa4() == 0) {
         func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
-        v1 = func_0201d5ac(&data_020b4da4);
+        v1 = data_020b4da4.func_0201d5ac();
     }
     return v1;
 }

@@ -1069,7 +1069,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
                 case 1:
                     break;
                 case 0xa:
-                    v8 = func_0205e3b0(&data_020bd32c);
+                    v8 = data_020bd32c.func_0205e3b0();
                     break;
                 default:
                     v8 = 0x6b;

@@ -96,8 +96,7 @@ void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1) {
                 s32 v8 = (a0->mUnk_1610.mUnk_1d8 & 1) != 0;
                 if (v8 == 0) {
                     a0->mUnk_17fc &= ~8;
-                    func_ov003_020db394(&a0->mUnk_04, a0->mUnk_1610.func_v11()->mUnk_00,
-                                        0);
+                    func_ov003_020db394(&a0->mUnk_04, a0->mUnk_1610.func_v11()->mUnk_00, 0);
                     func_ov003_020db504(&a0->mUnk_04);
                     a0->mUnk_00 = 9;
                 }
@@ -1321,7 +1320,7 @@ void func_ov003_020daef8(struct Unkov003_020daef8X *a0) {
     a0->mUnk_1e4 = v3;
     do {
         func_02052e78((struct Unk02052e78X_2 *) v4, 0x10, (u8 *) ((u8 *) &data_ov003_0211e4dc));
-        func_02053038((CPokemonSkill *) v4, data_ov003_0211b044[v3]);
+        ((CPokemonSkill *) v4)->func_02053038(data_ov003_0211b044[v3]);
         v4++;
         v3++;
     } while (v3 < 4);

@@ -35,7 +35,6 @@ struct Unkov003_020e884c {
     /* cc */ CCaptureDeltaPolygon mUnk_cc;
 };
 
-void func_ov003_020e8508(CCaptureDeltaPolygon *a0);
 void func_ov003_020e8744(struct Unkov003_020e8750Y *a0);
 struct Unkov003_020e8750Y *func_ov003_020e8750(struct Unkov003_020e8750Y *a0);
 void func_ov003_020e877c(struct Unkov003_020e877cX *a0);

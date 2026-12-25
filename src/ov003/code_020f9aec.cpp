@@ -42,9 +42,9 @@ void func_ov003_020f9aec(CCaptureBeforeState *a0, CCaptureContext *a1) {
     data_020aa770.func_0200910c(0x100010c);
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xf, 0x1000117);
     a = new CBGText;
-    func_02006544(a, 2, 1, 3);
+    ((CBGText *) a)->func_02006544(2, 1, 3);
     a->func_v2(1);
-    func_02006818(a, 0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
+    ((CBGText *) a)->func_02006818(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
     b = data_ov003_0211e22c;
     c = data_020bd37c
             .func_0205f25c(((struct Unkov003_020f0fa4Z *) func_02012dd0((struct Unk02012dd0Z *) b, 0))->mUnk_1e6)
@@ -64,7 +64,7 @@ void func_ov003_020f9aec(CCaptureBeforeState *a0, CCaptureContext *a1) {
     if (func_ov003_020f3c0c(b) > 1) {
         e = g->func_0200918c(0x100010c, 0x1f0);
     }
-    switch (func_0205eb40(&data_020bd32c)) {
+    switch (data_020bd32c.func_0205eb40()) {
         case 1:
             if (func_ov003_020f3c0c(b) > 1) {
                 OS_SPrintf(f, data_ov003_0211c2c4, d, data_ov003_0211c2d0, e, data_ov003_0211c2d0,

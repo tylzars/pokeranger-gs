@@ -215,7 +215,7 @@ void CEnvEffectRain::func_v7(struct Unk02033348B *a1) {
             v3 = a0->mUnk_104[v1]->mUnk_12;
             func_02032ed8((CEnvEffectRain *) a0, v1, a0->mUnk_104[v1]->mUnk_0b, a0->mUnk_104[v1]->mUnk_0c, v3);
             func_02032f8c((CEnvEffectRain *) a0, v1, (struct Unk02032f8cB *) a0->mUnk_1a0[v1], a0->mUnk_1b4[v1]);
-            func_02032fe8((CEnvEffMassPrimBase *) a0, v1, (struct Unk0202cd98C *) a0->mUnk_104[v1]);
+            ((CEnvEffMassPrimBase *) a0)->func_02032fe8(v1, (struct Unk0202cd98C *) a0->mUnk_104[v1]);
         }
     }
     a0->mUnk_184 = 1;

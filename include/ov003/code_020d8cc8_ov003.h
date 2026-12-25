@@ -54,8 +54,6 @@ struct Unkov003_020d8ee0Z {
 };
 
 void func_ov003_020d8cc8(struct Unkov003_020d7df0 *a0);
-void func_ov003_020d8ee0(CCaptureUpperResultScreen *a0);
 void func_ov003_020d9518(struct Unkov003_020d9518 *a0);
 void func_ov003_020d9594(struct Unkov003_020d9594 *a0);
-void func_ov003_020d96ec(CCaptureUpperResultScreen *a0);
 void func_ov003_020d9744(struct Unkov003_020d9744 *a0, s32 a1);

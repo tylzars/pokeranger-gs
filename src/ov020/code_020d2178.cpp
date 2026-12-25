@@ -32,7 +32,7 @@ void CNameEntryScene::func_ov020_020d2178() {
             }
         }
         mUnk_23a0 = 3;
-        func_ov020_020d2100(this);
+        func_ov020_020d2100();
     }
     u8 b4[32];
     s8 *d;

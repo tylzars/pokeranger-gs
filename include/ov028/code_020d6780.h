@@ -91,8 +91,6 @@ struct Unkov028_020d6780 {
 };
 
 void func_ov028_020d692c(CDemoLargeBmpMap *a0);
-void func_ov028_020d6bec(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3);
 void func_ov028_020d6c9c(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_ov028_020d6cb0(CDemoLargeBmpMap *a0, struct Unkov028_020d6cb0 *a1);
 void func_ov028_020d6ce4(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_ov028_020d7404(struct Unkov028_020d7404 *a0, struct Unkov028_020d7404B *a1, s32 a2);

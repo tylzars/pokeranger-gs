@@ -402,7 +402,7 @@ s32 CCommuScene::func_v2() {
     a0->mUnk_894 = 0;
     v1 = (Unk020b99f8_11 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04);
     if (v1->mUnk_00->mUnk_40(v1) == 0) {
-        func_02043fe8((UnkStruct_020422a4 *) (*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04);
+        ((UnkStruct_020422a4 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04))->func_02043fe8();
         v2 = (Unk020b99f8_11 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04);
         ((struct Unk020b874c_3 *) &data_020b874c)[0].mUnk_08 = 0;
         v3 = &data_020b87b0[v2->mUnk_00->mUnk_74(v2)];
@@ -623,7 +623,7 @@ s32 func_020456b4(struct Unk02045bb4 *a0) {
                     break;
                 case 0x2d:
                     v7 = (UnkStruct_020422a4 *) (*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04;
-                    if (func_020449d8(v7) != 0 && v7->vfunc_74() != 0) {
+                    if (((UnkStruct_020422a4 *) v7)->func_020449d8() != 0 && v7->vfunc_74() != 0) {
                         (*(struct Unk020b974c_15 *) &data_020b974c).mUnk_194 = 4;
                         func_0200e218((struct Unk0200e018 *) &a0->mUnk_334);
                         func_020462dc((struct Unk0204537c *) a0);

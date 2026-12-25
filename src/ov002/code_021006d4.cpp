@@ -1204,8 +1204,7 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
     a0->mUnk_f0.mUnk_04 = v6;
     sp14.mUnk_00 = 0;
     sp14.mUnk_04 = -v6;
-    func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &v4->mUnk_b0, *(const struct Unk020031ac *) &sp14,
-                        (s32) 0x200000);
+    ((UnkStruct_020d3894 *) &v4->mUnk_b0)->func_ov002_020d3bb0(*(const struct Unk020031ac *) &sp14, (s32) 0x200000);
     return 1;
 }
 

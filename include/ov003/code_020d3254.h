@@ -36,6 +36,7 @@ struct Unkov003_020e7934C;
 struct Unkov003_020e926c;
 struct Unkov003_0211e228;
 
+struct Unk020031ac;
 struct Unk020524c8A {
     /* 00 */ struct Unk020a82a8 *mUnk_00;
     /* 04 */ u8 pad_04[0x14];
@@ -85,6 +86,8 @@ public:
     virtual ~CCaptureCircle();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    void func_ov003_020e725c(s32 a1);
+    void func_ov003_020e72c4();
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct Unkov003_020e7488C *mUnk_10;
@@ -105,6 +108,7 @@ public:
     virtual ~CCaptureDeltaLine() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    s32 func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -287,14 +291,11 @@ extern struct Unkov003_0211e228 data_ov003_021222c0;
 
 void func_ov003_020d3254(s32 a0);
 void func_ov003_020d3470(struct Unkov003_020d3394 *a0);
-void func_ov003_020d351c(CCaptureContext *a0, s32 a1);
 void func_ov003_020d3724(void *a0, s32 a1);
 void func_ov003_020d37a4(struct Unkov003_020d2284 *a0, s32 a1, void *a2);
 void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0);
-s32 func_ov003_020d382c(CCaptureContext *a0);
 s32 func_ov003_020d39bc(struct Unkov003_020d39bc *a0);
 s32 func_ov003_020d3a14(struct Unkov003_020d2284 *a0);
-void func_ov003_020d3a5c(CCaptureContext *a0);
 s32 func_ov003_020d3ca4(struct Unkov003_020d2284 *a0);
 s32 func_ov003_020d3d80(struct Unkov003_020d2a30_22 *a0, s32 a1);
 

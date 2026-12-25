@@ -139,6 +139,8 @@ public:
     CDLChainProcessor() : mUnk_04(0), mUnk_08(NULL), mUnk_10(0), mUnk_18(0), mUnk_1c(1), mUnk_20(NULL) {}
     ~CDLChainProcessor();
     virtual void func_v0();
+    void func_01ff806c(s32 a1);
+    void func_01ff80ec();
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mUnk_08;

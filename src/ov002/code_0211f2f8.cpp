@@ -497,7 +497,7 @@ s32 func_ov002_0211f62c(void) {
 }
 
 s32 func_ov002_0211f64c(s32 *a0) {
-    func_ov002_020dd648(&data_ov002_021261ec, *a0);
+    data_ov002_021261ec.func_ov002_020dd648(*a0);
     return 0;
 }
 
@@ -617,7 +617,7 @@ s32 func_ov002_0211f7ec(s32 *a0) {
 }
 
 s32 func_ov002_0211f838(void) {
-    func_ov002_020ddb74(&data_ov002_021261ec);
+    data_ov002_021261ec.func_ov002_020ddb74();
     return 0;
 }
 
@@ -823,7 +823,7 @@ s32 func_ov002_0211f8b4(s32 *a0) {
     v1 = (*(struct Unk020b99f8_16 **) &data_020b99f8);
     v2 = ((UnkVirtuals *) v1)->func_v29();
     if (v1 && ((UnkStruct_020422a4 *) v1)->func_02043d00(v2 & 0xff) == 1) {
-        func_020440b4((UnkStruct_020422a4 *) v1, *a0);
+        ((UnkStruct_020422a4 *) v1)->func_020440b4(*a0);
     }
     return 0;
 }

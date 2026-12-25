@@ -3052,12 +3052,11 @@ void func_ov002_02104704(void *a0, struct Unkov002_02104704 *a1, struct Unk02003
                 data_ov002_021244c8->mUnk_00);
         }
         v3.mUnk_04 = 0;
-        func_ov002_020d3bb0((struct UnkStruct_020d3894 *) a1->mUnk_b0, v3,
-                            MUL_FIXED12_ROUNDED(a3, a1->mUnk_21bc << 12));
+        ((UnkStruct_020d3894 *) a1->mUnk_b0)->func_ov002_020d3bb0(v3, MUL_FIXED12_ROUNDED(a3, a1->mUnk_21bc << 12));
         return;
     }
     v4 = MUL_FIXED12_ROUNDED(a3, a1->mUnk_21bc << 12);
-    func_ov002_020d3bb0((struct UnkStruct_020d3894 *) a1->mUnk_b0, Unk020031acB(0, 0), v4);
+    ((UnkStruct_020d3894 *) a1->mUnk_b0)->func_ov002_020d3bb0(Unk020031acB(0, 0), v4);
 }
 
 void func_ov002_021048f4(UnkStruct_0210132c *a0) {
@@ -3118,8 +3117,8 @@ void UnkStruct_0210132c::func_ov002_0210496c(CFieldContext *a) {
             }
             Unk020031ac d;
             func_ov002_0210496c_inline2(d, 0, -func_ov002_0210496c_inline(mUnk_08->mUnk_f0));
-            func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &a->mUnk_b0,
-                                *(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &d), (s32) 0x200000);
+            ((UnkStruct_020d3894 *) &a->mUnk_b0)
+                ->func_ov002_020d3bb0(*(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &d), (s32) 0x200000);
             return;
         }
         case 3:
@@ -3136,7 +3135,7 @@ void UnkStruct_0210132c::func_ov002_0210496c(CFieldContext *a) {
             b->mUnk_f0.mUnk_04 = func_ov002_0210496c_inline(b->mUnk_f0) - c * b->mUnk_834.mUnk_04;
             if (func_ov002_0210496c_inline(mUnk_08->mUnk_f0) <= 0) {
                 mUnk_08->mUnk_f0.mUnk_04 = 0;
-                func_ov002_020d3bc8(&a->mUnk_b0);
+                ((UnkStruct_020d3894 *) &a->mUnk_b0)->func_ov002_020d3bc8();
                 mUnk_08->mUnk_854 = 2;
                 mUnk_08->func_v5(0x200, 0);
                 func_ov002_020f7a40((struct Unkov002_020f7a40Y *) mUnk_08, 1, 0);
@@ -3147,8 +3146,9 @@ void UnkStruct_0210132c::func_ov002_0210496c(CFieldContext *a) {
                 }
                 Unk020031ac e;
                 func_ov002_0210496c_inline2(e, 0, -func_ov002_0210496c_inline(mUnk_08->mUnk_f0));
-                func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &a->mUnk_b0,
-                                    *(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &e), (s32) 0x200000);
+                ((UnkStruct_020d3894 *) &a->mUnk_b0)
+                    ->func_ov002_020d3bb0(*(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &e),
+                                          (s32) 0x200000);
                 return;
             }
         }

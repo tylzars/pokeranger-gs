@@ -200,5 +200,3 @@ struct Unk020c5ccc {
     /* 16c */ s32 (*mUnk_16c)(...);
     /* 170 */ s32 (*mUnk_170)(...);
 };
-
-s32 func_0201cfa4(UnkStruct_020b4da4 *a0);

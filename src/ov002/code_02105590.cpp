@@ -1021,7 +1021,7 @@ void func_ov002_02105cac(struct Unk020c15a8_25 *a0) {
     do {
         v3 = (struct Unk020a88c0_2 *) func_0205f3e4(v1);
         if (v3->mUnk_04 == v2) {
-            v4 = func_0205c3ec(&data_020bd32c, v1, 0);
+            v4 = data_020bd32c.func_0205c3ec(v1, 0);
             v5 = -1;
             switch (v4) {
                 case 1:

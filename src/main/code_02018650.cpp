@@ -150,8 +150,9 @@ CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a
 
     v2 = a0->mUnk_27c[a1].mUnk_04;
     if (v2 != 0) {
-        func_02006818(v2, a2, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00 >> 3, a3->mUnk_04 >> 3,
-                      (u32) a0->mUnk_27c[a1].mUnk_3d0 >> 5, -1, 2, 0xe, a4, 0);
+        ((CBGText *) v2)
+            ->func_02006818(a2, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00 >> 3, a3->mUnk_04 >> 3,
+                            (u32) a0->mUnk_27c[a1].mUnk_3d0 >> 5, -1, 2, 0xe, a4, 0);
     }
     if (a0->mUnk_274 == 1) {
         a0->mUnk_27c[a1].mUnk_3d0 += (a3->mUnk_08 >> 3) * (a3->mUnk_0c >> 3) << 5;

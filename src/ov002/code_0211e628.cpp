@@ -574,8 +574,7 @@ void func_ov002_0211e9c8(struct Unkov002_0211e9c8B **a0) {
     struct Unkov002_021260e0_27 *v2;
 
     v2 = (*(struct Unkov002_021260e0_27 **) &data_ov002_021260e0);
-    func_0200d16c((struct Unk0200d140 *) &v2->mUnk_b0,
-                  (struct Unk0200d140B *) ((CActor *) *a0)->func_v11(),
+    func_0200d16c((struct Unk0200d140 *) &v2->mUnk_b0, (struct Unk0200d140B *) ((CActor *) *a0)->func_v11(),
                   (*a0)->mUnk_838->mUnk_19);
 }
 
@@ -730,7 +729,8 @@ s32 func_ov002_0211eb58(u32 a0) {
                 case 4:
                 case 5:
                 default:
-                    v1 = (s32) func_02012e2c((struct Unk020c15a8_4 *) &data_ov002_02126138, (s32(*)()) ((u16) a0 | 0x40000000));
+                    v1 = (s32) func_02012e2c((struct Unk020c15a8_4 *) &data_ov002_02126138,
+                                             (s32(*)())((u16) a0 | 0x40000000));
                     break;
             }
             break;
@@ -763,7 +763,7 @@ void func_ov002_0211ecac(void) {
 }
 
 void func_ov002_0211ecc0(void) {
-    func_ov002_020de3d4(&data_ov002_021261ec);
+    data_ov002_021261ec.func_ov002_020de3d4();
 }
 
 struct Unkov002_020df420B_7 {
@@ -969,8 +969,7 @@ s32 func_ov002_0211ee90(struct Unkov002_0211ee90 *a0) {
     s32 v4 = a0->mUnk_0c;
     CFieldToCaptureState *p = &data_ov002_021261ec;
     struct Unk020031ac b0;
-    struct Unk020031ac *v6 =
-        ((CActor *) p->mUnk_7ac)->func_v11();
+    struct Unk020031ac *v6 = ((CActor *) p->mUnk_7ac)->func_v11();
     s32 x, y;
 
     b0.mUnk_00 = v6->mUnk_00;
@@ -1174,7 +1173,7 @@ s32 func_ov002_0211f1ec(struct Unkov002_0211f1ecZ *a0) {
 }
 
 s32 func_ov002_0211f210(struct Unkov002_0211eda8 *a0) {
-    func_ov002_020de374(&data_ov002_021261ec, a0->mUnk_00, (u16) a0->mUnk_04);
+    data_ov002_021261ec.func_ov002_020de374(a0->mUnk_00, (u16) a0->mUnk_04);
     return 0;
 }
 

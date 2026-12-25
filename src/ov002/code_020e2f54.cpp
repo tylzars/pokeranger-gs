@@ -38,14 +38,15 @@
 #include "main/code_02013b3c.h"
 #include "ov002/code_020d7cb4.h"
 #include "ov002/code_020e9be0.h"
+#include "ov002/code_020e18b4.h"
 
-void func_ov002_020e2f54(CFieldAuthoringEventState *a0, struct Unk02026704Y *a1, s32 a2) {
+void CFieldAuthoringEventState::func_ov002_020e2f54(struct Unk02026704Y *a1, s32 a2) {
     s32 v1;
     s32 v2;
 
     v1 = -1;
     for (v2 = 0; v2 < 7; v2++) {
-        if (a0->mUnk_120[v2] == v1) {
+        if (mUnk_120[v2] == v1) {
             v1 = v2;
             break;
         }
@@ -53,10 +54,10 @@ void func_ov002_020e2f54(CFieldAuthoringEventState *a0, struct Unk02026704Y *a1,
     if (v1 < 0) {
         return;
     }
-    a0->mUnk_120[v1] = a2;
-    a0->mUnk_148[v1] = (s32) a1;
-    if (func_ov002_020e2eb4(a0) == 0) {
-        a0->mUnk_cc = 4;
+    mUnk_120[v1] = a2;
+    mUnk_148[v1] = (s32) a1;
+    if (((CFieldAuthoringEventState *) this)->func_ov002_020e2eb4() == 0) {
+        mUnk_cc = 4;
     }
 }
 
@@ -64,8 +65,8 @@ void func_ov002_020e2fb0(struct Unkov002_020e2fb0 *a0) {
     a0->mUnk_cc = 0xc;
 }
 
-void func_ov002_020e2fbc(CFieldToCaptureState *a0, u8 *a1) {
-    *(s32 *) ((u8 *) a0 + 0xcc) = 3;
+void CFieldToCaptureState::func_ov002_020e2fbc(u8 *a1) {
+    *(s32 *) ((u8 *) this + 0xcc) = 3;
     func_ov002_020d8568((struct Unkov002_020d8568Z *) (*(s32 *) ((u8 *) &data_ov002_021260e0)), a1, 1, 0);
 }
 
@@ -243,7 +244,7 @@ void CFieldToTitleState::func_v0(CFieldContext *a1) {
 }
 
 void CFieldToTitleState::func_v4(CFieldContext *a1) {
-    func_0205e93c(&data_020bd32c);
+    data_020bd32c.func_0205e93c();
 }
 
 struct Unkov002_020e3594 {
@@ -507,7 +508,7 @@ void CFieldChapterJumpState::func_v1(CFieldContext *a1, s32 a2) {
              .mUnk_00->mUnk_32[(*(struct Unkov002_020e37c0V *) &data_020bd32c).mUnk_04]
              .mUnk_00;
     v2 = (struct Unkov002_020e37c0Y *) func_0205f364((void *) ((u8 *) &data_020bd3f4), v1);
-    func_0205c310((Unk020bd32c *) ((struct Unkov002_020e37c0V *) &data_020bd32c));
+    ((Unk020bd32c *) (((struct Unkov002_020e37c0V *) &data_020bd32c)))->func_0205c310();
     func_ov002_020d832c((struct Unkov002_020d4140_4 *) p1, v1);
     func_02002960((void *) (*(s32 *) &data_020aa2d4), 1, (void *) data_ov002_0212134c, 0x2e,
                   (void *) data_ov002_021212fc);

@@ -437,87 +437,87 @@ void func_020419d0(void *a0, s32 a1, s32 a2) {
 
 typedef s32 (*FN)(...);
 
-s32 func_020419e8(CCaptureBG *a0, s32 a1, s32 a2) {
+s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     CBinaryFileLoadManage *v2;
     s32 v3;
     s32 v4;
     s32 v5 __attribute__((aligned(4)));
 
-    func_02041adc(a0);
+    func_02041adc();
     v2 = data_020aa2d4;
-    data_020aa2d4->func_v0(&a0->mUnk_0c, a1, 0, 0);
-    v2->func_v0(&a0->mUnk_28, a2, 0, 0);
+    data_020aa2d4->func_v0(&mUnk_0c, a1, 0, 0);
+    v2->func_v0(&mUnk_28, a2, 0, 0);
     v3 = 0;
-    a0->mUnk_44 = v3;
-    a0->mUnk_48 = v3;
-    a0->mUnk_132 = 0x7fff;
-    a0->mUnk_12e = v3;
-    v4 = a0->mUnk_0c.mUnk_14;
+    mUnk_44 = v3;
+    mUnk_48 = v3;
+    mUnk_132 = 0x7fff;
+    mUnk_12e = v3;
+    v4 = mUnk_0c.mUnk_14;
     if (v4 == 5) {
         v3 = 1;
     }
     if (v3 == 0) {
         return v4;
     }
-    v5 = a0->mUnk_28.mUnk_14 == 5;
+    v5 = mUnk_28.mUnk_14 == 5;
     if (v5 == 0) {
         return v5;
     }
-    a0->mUnk_44 = (s32) func_0200bff4((struct Unk020ab014 *) &data_020ab014,
-                                      (struct Unk0200bbbcY *) (struct Unk0200bbbcY *) a0->mUnk_0c.mUnk_18, 0, 1);
-    a0->mUnk_48 = func_0200c9e4((struct Unk020ab234 *) ((u8 *) &data_020ab234), (s32) a0->mUnk_28.mUnk_18, (s32) 1);
-    func_02041b64(a0);
-    a0->mUnk_12e = 3;
+    mUnk_44 = (s32) func_0200bff4((struct Unk020ab014 *) &data_020ab014,
+                                  (struct Unk0200bbbcY *) (struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
+    mUnk_48 = func_0200c9e4((struct Unk020ab234 *) ((u8 *) &data_020ab234), (s32) mUnk_28.mUnk_18, (s32) 1);
+    func_02041b64();
+    mUnk_12e = 3;
     return 3;
 }
 
-void func_02041adc(CCaptureBG *a0) {
+void CCaptureBG::func_02041adc() {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_44;
+    v1 = mUnk_44;
     if (v1 != 0) {
         func_0200c37c(&data_020ab014, v1);
-        func_02002150((struct Unk02002150Z *) &a0->mUnk_0c);
-        a0->mUnk_44 = 0;
+        func_02002150((struct Unk02002150Z *) &mUnk_0c);
+        mUnk_44 = 0;
     }
-    v2 = a0->mUnk_48;
+    v2 = mUnk_48;
     if (v2 != 0) {
         func_0200cbb0(&data_020ab234, v2);
-        func_02002150((struct Unk02002150Z *) &a0->mUnk_28);
-        a0->mUnk_48 = 0;
+        func_02002150((struct Unk02002150Z *) &mUnk_28);
+        mUnk_48 = 0;
     }
-    a0->mUnk_04 = -1;
-    a0->mUnk_12e = 0;
-    a0->mUnk_12c = 0;
-    a0->mUnk_12f = 0x1f;
-    a0->mUnk_130 = 0;
-    a0->mUnk_4c = 0;
-    a0->mUnk_50 = 0;
+    mUnk_04 = -1;
+    mUnk_12e = 0;
+    mUnk_12c = 0;
+    mUnk_12f = 0x1f;
+    mUnk_130 = 0;
+    mUnk_4c = 0;
+    mUnk_50 = 0;
 }
 
-void func_02041b64(CCaptureBG *a0) {
+void CCaptureBG::func_02041b64() {
     struct Unk0200c9e4 *v1;
     struct Unk02041b64Z *v2;
     struct Unk0207638cB b20;
 
-    func_020765e4(&b20, a0->mUnk_54, 0x50);
+    func_020765e4(&b20, mUnk_54, 0x50);
     func_02074c58(&b20, 0x1000000, 0x1000000, 0x1000);
     func_02074bd4(&b20, 3);
     func_02074c1c(&b20);
     func_02074bd4(&b20, 1);
-    func_02074ddc(&b20, 0, 0, 3, a0->mUnk_130, a0->mUnk_12f, 0);
-    a0->mUnk_124 = func_02076604(&b20);
-    DC_StoreRange(a0->mUnk_54, a0->mUnk_124);
-    func_020765e4(&b20, a0->mUnk_a4, 0x80);
-    v1 = (struct Unk0200c9e4 *) a0->mUnk_48;
+    func_02074ddc(&b20, 0, 0, 3, mUnk_130, mUnk_12f, 0);
+    mUnk_124 = func_02076604(&b20);
+    DC_StoreRange(mUnk_54, mUnk_124);
+    func_020765e4(&b20, mUnk_a4, 0x80);
+    v1 = (struct Unk0200c9e4 *) mUnk_48;
     func_02074e70(&b20, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
-    v2 = (struct Unk02041b64Z *) a0->mUnk_44;
+    v2 = (struct Unk02041b64Z *) mUnk_44;
     func_02074e1c(&b20, v2->mUnk_04, 0, v2->mUnk_20, v2->mUnk_24, 3, 0, 0, (u16) v2->mUnk_0c << 3);
     func_02074ea8(&b20, 1);
-    func_02074cc8(&b20, a0->mUnk_132);
+    func_02074cc8(&b20, mUnk_132);
     func_02074cec(&b20, 0, 0);
-    func_02074d30(&b20, 0, 0, a0->mUnk_12c);
+    func_02074d30(&b20, 0, 0, mUnk_12c);
     func_02074cec(&b20, 0, 0xc8000);
     func_02074d6c(&b20, 0, 0xc8);
     func_02074cec(&b20, 0x100000, 0xc8000);
@@ -525,38 +525,38 @@ void func_02041b64(CCaptureBG *a0) {
     func_02074cec(&b20, 0x100000, 0);
     func_02074d6c(&b20, 0x100, 0);
     func_02074ecc(&b20);
-    a0->mUnk_128 = func_02076604(&b20);
-    DC_StoreRange(a0->mUnk_a4, a0->mUnk_128);
+    mUnk_128 = func_02076604(&b20);
+    DC_StoreRange(mUnk_a4, mUnk_128);
 }
 
-void func_02041d28(CCaptureBG *a0) {
+void CCaptureBG::func_02041d28() {
     s32 v1;
     BOOL v2;
     BOOL v3;
 
-    v1 = a0->mUnk_12e;
+    v1 = mUnk_12e;
     switch (v1) {
         default:
             return;
         case 0:
-            v2 = a0->mUnk_0c.mUnk_14 == 5;
+            v2 = mUnk_0c.mUnk_14 == 5;
             if (!v2) {
                 return;
             }
-            v3 = a0->mUnk_28.mUnk_14 == 5;
+            v3 = mUnk_28.mUnk_14 == 5;
             if (!v3) {
                 return;
             }
-            a0->mUnk_44 = (s32) func_0200bff4(&data_020ab014, (struct Unk0200bbbcY *) a0->mUnk_0c.mUnk_18, 0, 1);
-            a0->mUnk_48 = func_0200c9e4((struct Unk020ab234 *) &data_020ab234, (s32) a0->mUnk_28.mUnk_18, (s32) 1);
-            a0->mUnk_12e = 2;
+            mUnk_44 = (s32) func_0200bff4(&data_020ab014, (struct Unk0200bbbcY *) mUnk_0c.mUnk_18, 0, 1);
+            mUnk_48 = func_0200c9e4((struct Unk020ab234 *) &data_020ab234, (s32) mUnk_28.mUnk_18, (s32) 1);
+            mUnk_12e = 2;
             return;
         case 2:
-            func_02041b64(a0);
-            a0->mUnk_12e = 3;
+            ((CCaptureBG *) this)->func_02041b64();
+            mUnk_12e = 3;
             return;
         case 3:
-            func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
+            func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
             return;
     }
 }
@@ -586,13 +586,13 @@ void CCaptureBG::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     ((UnkVirtuals *) p1)->func_v0();
 }
 
-void func_02041e98(CCaptureBG *a0, s32 a1) {
-    func_020419e8(a0, (a1 << 1) + 0x1a00, (a1 << 1) + 0x1a01);
+void CCaptureBG::func_02041e98(s32 a1) {
+    ((CCaptureBG *) this)->func_020419e8((a1 << 1) + 0x1a00, (a1 << 1) + 0x1a01);
 }
 
-void func_02041eb4(CCaptureBG *a0, s32 a1, s32 a2) {
-    a0->mUnk_4c = a1;
-    a0->mUnk_50 = a2;
+void CCaptureBG::func_02041eb4(s32 a1, s32 a2) {
+    mUnk_4c = a1;
+    mUnk_50 = a2;
 }
 
 void func_02041f08(s32 *a0) {

@@ -30,7 +30,7 @@ void CFieldPokePortState::func_v4(CFieldContext *a1) {
         v2 = mUnk_18;
         v3 = &v2[v1];
         if (v2[v1].mUnk_00 == 0) {
-            func_0205dc50(&data_020bd32c, v3->mUnk_14 & 0xff);
+            data_020bd32c.func_0205dc50(v3->mUnk_14 & 0xff);
         }
     }
     v4 = mUnk_18;
@@ -104,7 +104,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
 
     func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_0c);
     v1 = &data_020bd32c;
-    mUnk_50 = func_0205e3b0(v1);
+    mUnk_50 = ((Unk020bd32c *) v1)->func_0205e3b0();
     v2 = 0;
     v3 = 0;
     if (func_0205cbb4(v1, v2) > 0) {
@@ -120,7 +120,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
     mUnk_04 = 2;
     if (v2 != 0) {
         mUnk_70 = 0;
-    } else if (func_0205e970(v1) != 0) {
+    } else if (((Unk020bd32c *) v1)->func_0205e970() != 0) {
         mUnk_70 = 2;
     } else if (func_0205cbb4(&data_020bd32c, -1) >= 7) {
         mUnk_70 = 1;

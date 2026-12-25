@@ -9,8 +9,8 @@
 #include "main/code_02022000.h"
 #include "unk_virtuals.h"
 
-s32 func_0201d5ac(UnkStruct_020b4da4 *a0) {
-    return a0->mUnk_8b0;
+s32 UnkStruct_020b4da4::func_0201d5ac() {
+    return mUnk_8b0;
 }
 
 void func_0201d5b4(u8 *a0) {
@@ -64,14 +64,14 @@ void func_0201d6b4(struct Unk0201d6b4 *a0) {
     ((UnkVirtuals *) v0)->func_v10(0);
 }
 
-void func_0201d6f4(UnkStruct_020b4da4 *a0) {
-    func_020089d8((struct Unk02008230 *) a0->mUnk_98);
-    func_020089d8((struct Unk02008230 *) a0->mUnk_1a0);
-    func_020089d8((struct Unk02008230 *) a0->mUnk_2a8);
+void UnkStruct_020b4da4::func_0201d6f4() {
+    func_020089d8((struct Unk02008230 *) mUnk_98);
+    func_020089d8((struct Unk02008230 *) mUnk_1a0);
+    func_020089d8((struct Unk02008230 *) mUnk_2a8);
 }
 
-void func_0201d718(UnkStruct_020b4da4 *a0) {
-    func_020089e4((struct Unk02007b08 *) a0->mUnk_98);
-    func_020089e4((struct Unk02007b08 *) a0->mUnk_1a0);
-    func_020089e4((struct Unk02007b08 *) a0->mUnk_2a8);
+void UnkStruct_020b4da4::func_0201d718() {
+    func_020089e4((struct Unk02007b08 *) mUnk_98);
+    func_020089e4((struct Unk02007b08 *) mUnk_1a0);
+    func_020089e4((struct Unk02007b08 *) mUnk_2a8);
 }

@@ -131,7 +131,7 @@ static inline void func_ov029_020d00c0_inline2(Unk020bd32c *a0, const struct Unk
                 func_ov029_020d00c0_inline5(v1->mUnk_04, v1->mUnk_08);
                 func_ov029_020d00c0_inline3()->mUnk_2f = 0;
             }
-            func_0205c4d4(a0, v1->mUnk_0c, 1);
+            ((Unk020bd32c *) a0)->func_0205c4d4(v1->mUnk_0c, 1);
         }
     }
 }
@@ -149,22 +149,22 @@ void CMultiPlayToFieldScene::func_v10() {
     func_ov029_020d00c0_inline3()->mUnk_00_11 = 1;
     func_ov029_020d00c0_inline3()->mUnk_1def = v10->mUnk_04;
     if (v10->mUnk_00 >= 0) {
-        s32 v3 = func_0205e1b0(v1, v10->mUnk_00);
+        s32 v3 = ((Unk020bd32c *) v1)->func_0205e1b0(v10->mUnk_00);
         if (v10->mUnk_00 == 24 && v10->mUnk_30 != 0 && v3 < 1) {
             v3 = 1;
         }
         if (v3 >= 1) {
-            func_0205e164(v1, v10->mUnk_00, v10->mUnk_04, 0);
+            ((Unk020bd32c *) v1)->func_0205e164(v10->mUnk_00, v10->mUnk_04, 0);
         }
         for (s32 i = 0; i < 9; i++) {
             if (v10->mUnk_08[i] < 0) {
                 break;
             }
-            func_0205df18(v1, func_0205f584(&data_020bd4c0, v10->mUnk_08[i]), 1);
+            ((Unk020bd32c *) v1)->func_0205df18(func_0205f584(&data_020bd4c0, v10->mUnk_08[i]), 1);
         }
         s32 v12 = func_ov029_020d00c0_inline4();
         v12 += v10->mUnk_2c;
-        func_0205d504(v1, v12);
+        ((Unk020bd32c *) v1)->func_0205d504(v12);
         Unk020bd32cA *v4 = func_ov029_020d00c0_inline3();
         s32 v6 = v4->mUnk_1af4 ^ v4->mUnk_1dbc;
         v6 += v10->mUnk_2c;
@@ -193,13 +193,13 @@ void CMultiPlayToFieldScene::func_v10() {
                         if (data_ov029_020d0ce4[i].mUnk_10 != NULL) {
                             BOOL v8 = TRUE;
                             for (s32 j = 0; data_ov029_020d0ce4[i].mUnk_10[j] >= 0; j++) {
-                                if (func_0205e1b0(v1, data_ov029_020d0ce4[i].mUnk_10[j]) <= 2) {
+                                if (((Unk020bd32c *) v1)->func_0205e1b0(data_ov029_020d0ce4[i].mUnk_10[j]) <= 2) {
                                     v8 = FALSE;
                                     break;
                                 }
                             }
                             if (v8) {
-                                func_0205e164(v1, i, 1, 0);
+                                ((Unk020bd32c *) v1)->func_0205e164(i, 1, 0);
                             }
                         }
                     }
@@ -230,7 +230,7 @@ void CMultiPlayToFieldScene::func_v10() {
         func_ov029_020d00c0_inline5(300, 330);
         func_ov029_020d00c0_inline3()->mUnk_2f = 0xc0;
     }
-    if (func_0205e1b0(v1, 23) >= 3) {
+    if (((Unk020bd32c *) v1)->func_0205e1b0(23) >= 3) {
         Unk020bd32cA *v9 = func_ov029_020d00c0_inline3();
         if (v9->mUnk_2c == 0x161) {
             v9->mUnk_2c = 0x165;
@@ -257,7 +257,7 @@ void CMultiPlayToFieldScene::func_v10() {
     func_0200910c(&data_020aa770, 0x10000eb);
     data_020b617c.func_02021c8c();
     func_02009db0((s32 *) &data_020aa7a0);
-    func_0205e43c(&data_020bd32c, NULL, NULL);
+    data_020bd32c.func_0205e43c(NULL, NULL);
     func_020228ec((struct Unk020228ec *) func_020227d8(), 0x80);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);

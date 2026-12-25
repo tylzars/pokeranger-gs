@@ -949,9 +949,9 @@ void func_ov002_020de2b0(struct Unkov002_020de2b0 *a0, s32 a1, s32 a2) {
     func_ov002_020f6cf8((CFieldActor *) v2);
 }
 
-void func_ov002_020de374(CFieldToCaptureState *a0, s32 a1, s32 a2) {
-    a0->mUnk_38e[a1] = a2;
-    a0->mUnk_388 = 1;
+void CFieldToCaptureState::func_ov002_020de374(s32 a1, s32 a2) {
+    mUnk_38e[a1] = a2;
+    mUnk_388 = 1;
 }
 
 void func_ov002_020de38c(struct Unkov002_020de38cY *a0, s32 a1, s32 a2) {
@@ -981,10 +981,10 @@ s32 func_ov002_020de3a8(struct Unkov002_020de3a8 *a0) {
     return result;
 }
 
-s32 func_ov002_020de3d4(CFieldToCaptureState *a0) {
+s32 CFieldToCaptureState::func_ov002_020de3d4() {
     struct Unkov002_020de3d4B *v1;
 
-    v1 = a0->mUnk_7ac;
+    v1 = mUnk_7ac;
     return v1 ? v1->mUnk_08 : 0;
 }
 
@@ -1330,7 +1330,7 @@ void func_ov002_020de6a4(struct Unkov002_020dc53c_2 *a0) {
     func_0200e4f0((struct Unk0200e724Z *) &a0->mUnk_bc.mUnk_2800, 7);
     for (v2 = 0; v2 < 8; v2++) {
         func_02052e78((struct Unk02052e78X_2 *) &(&a0->mUnk_bc.mUnk_7a0)[v2], 5, (u8 *) &a0->mUnk_bc.mUnk_2800);
-        func_02053038((CPokemonSkill *) &(&a0->mUnk_bc.mUnk_7a0)[v2], (u16) a0->mUnk_98[v2]);
+        ((CPokemonSkill *) (&(&a0->mUnk_bc.mUnk_7a0)[v2]))->func_02053038((u16) a0->mUnk_98[v2]);
     }
 }
 

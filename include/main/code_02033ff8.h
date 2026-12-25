@@ -95,6 +95,3 @@ public:
     /* 3d0 */ struct Unk02034e8cB *mUnk_3d0;
     /* 3d4 */ struct Unk02034e8c *mUnk_3d4;
 };
-
-s32 func_02033ff8(CEnvEffectFilterBase *a0);
-void func_02034048(CEnvEffectFilterBase *a0);

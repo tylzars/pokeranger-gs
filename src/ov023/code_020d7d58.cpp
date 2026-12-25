@@ -103,7 +103,7 @@ void func_ov023_020d7ec0(struct Unkov023_020d7dfc *a0) {
 }
 
 void func_ov023_020d7efc(struct Unkov023_020d7dfc *a0, s8 *a1) {
-    func_02065970((UnkStruct_02065970 *) &a0->mUnk_30);
+    ((UnkStruct_02065970 *) &a0->mUnk_30)->func_02065970();
     func_020667e0(&a0->mUnk_30, (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1);
 }
 
@@ -271,9 +271,9 @@ void func_ov023_020d83c8(s32 *a0) {
     v4 = new CBGText();
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 1, 0xf, 0x1000116);
-    func_02006544(v2, 3, 0xf, 1);
+    ((CBGText *) v2)->func_02006544(3, 0xf, 1);
     v2->func_v2(2);
-    func_02006544(v4, 7, 0xf, 1);
+    ((CBGText *) v4)->func_02006544(7, 0xf, 1);
     v4->func_v2(2);
     *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | 0x304 | 0xc00;
     *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & 0x43) | 0x304 | 0xc00;
@@ -336,9 +336,9 @@ s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a
     v1 = (struct Unk02008fb8B_2 *) func_02008fb8((s32) ((struct Unk020aa750_2 *) &data_020aa750), (s32) 0x1000114);
     v2 = (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x100010f, a5);
     v4 = 0x60 - ((v3 = func_0206ac44((NNSG2dFont *) v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
-    func_02006818(a1, 0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    ((CBGText *) a1)->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
     a1->func_v3(0, 0xe, v4, a4, (const void *) v2, 0);
-    func_02006818(a2, 0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    ((CBGText *) a2)->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
     a2->func_v3(0, 0xe, v4, a4, (const void *) v2, 0);
     return a6 + 0x30;
 }

@@ -142,7 +142,7 @@ struct Unk0205f4b0_2 {
 void func_ov008_020d2b4c(CBrowserScene *a0, s32 a1) {
     for (s32 v1 = 0; v1 < a0->mUnk_2b84; v1++) {
         struct Unk0205f4b0_2 *v4 = (struct Unk0205f4b0_2 *) func_0205f4b0(&data_020bd46c, v1);
-        switch (func_0205eb40(&data_020bd32c)) {
+        switch (data_020bd32c.func_0205eb40()) {
             case 1: {
                 s32 v6 = *(u8 *) func_0205d9b8(&data_020bd32c,
                                                ((Unk0205f25c *) func_0205f25c(&data_020bd37c, v4->mUnk_00))->mUnk_2e);
@@ -479,7 +479,7 @@ void func_ov008_020d3024(struct Unkov008_020d3024 *a0) {
             func_ov008_020d30fc((struct Unkov008_020d3024 *) a0);
             break;
         case 1:
-            func_ov008_020d34b0((CBrowserScene *) a0);
+            ((CBrowserScene *) a0)->func_ov008_020d34b0();
             break;
         case 2:
             func_ov008_020d37f0((s32) a0);

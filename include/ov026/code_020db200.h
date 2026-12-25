@@ -33,7 +33,6 @@ struct Unk02062474 {
 
 void func_ov026_020db554(s32 a0);
 void func_ov026_020db858(struct Unkov026_020db858Y *a0, s32 a1);
-void func_ov026_020dbaac(CMultiPlayQuestSelectMemberScene *a0);
 s32 func_ov026_020dbbc0(struct Unk02062400_3 *a0, s32 a1);
 void func_ov026_020dbc54(s32 a0, s32 a1, s32 a2);
 void func_ov026_020dbcc0(s32 a0, s32 a1, s32 a2);

@@ -168,7 +168,7 @@ void func_ov009_020d2580(struct Unkov009_020d2580Z *a0) {
     if (data_ov009_020d33c0[(a0->mUnk_2530 << 1) + 1] != 0) {
         func_02016d6c((struct Unk02016c84Y *) a0->mUnk_20, 0, 8, 1);
     }
-    func_ov009_020d29cc((CDictionaryScene *) a0, data_ov009_020d3fd4[a0->mUnk_2534]);
+    ((CDictionaryScene *) a0)->func_ov009_020d29cc(data_ov009_020d3fd4[a0->mUnk_2534]);
 }
 
 struct Unkov009_020d26d0 {
@@ -226,32 +226,32 @@ void func_ov009_020d26d0(struct Unkov009_020d26d0 *a0) {
                   0xb, 0, 0);
 }
 
-void func_ov009_020d29cc(CDictionaryScene *a0, s32 a1) {
-    if (a0->mUnk_2538 == a1) {
+void CDictionaryScene::func_ov009_020d29cc(s32 a1) {
+    if (mUnk_2538 == a1) {
         return;
     }
-    a0->mUnk_253c.mUnk_00 = 7;
-    a0->mUnk_253c.func_0200a8b8(&a0->mUnk_253c.mUnk_04, a1, 0);
+    mUnk_253c.mUnk_00 = 7;
+    mUnk_253c.func_0200a8b8(&mUnk_253c.mUnk_04, a1, 0);
     DC_StoreAll();
-    a0->mUnk_253c.func_0200a910(0, 0x6200000, 0);
-    a0->mUnk_253c.func_0200a8e0();
-    a0->mUnk_2538 = a1;
-    func_ov009_020d2a44(a0);
+    mUnk_253c.func_0200a910(0, 0x6200000, 0);
+    mUnk_253c.func_0200a8e0();
+    mUnk_2538 = a1;
+    func_ov009_020d2a44();
 }
 
-void func_ov009_020d2a44(CDictionaryScene *a0) {
+void CDictionaryScene::func_ov009_020d2a44() {
     void *p = &data_020aa770;
     s32 i = 0;
 
-    a0->mUnk_2594 = 0x7000400;
-    a0->mUnk_2598 = i;
-    a0->mUnk_259c = i;
+    mUnk_2594 = 0x7000400;
+    mUnk_2598 = i;
+    mUnk_259c = i;
     for (;;) {
         if (data_ov009_020d449c[i] == 0) {
             return;
         }
-        if (a0->mUnk_2538 == data_ov009_020d449c[i]) {
-            func_ov009_020d2ae8(a0, data_ov009_020d449c[i + 1], data_ov009_020d449c[i + 2],
+        if (mUnk_2538 == data_ov009_020d449c[i]) {
+            func_ov009_020d2ae8(data_ov009_020d449c[i + 1], data_ov009_020d449c[i + 2],
                                 func_0200918c(p, (struct Unk02026704Y *) 0x10000e1, data_ov009_020d449c[i + 3]),
                                 data_ov009_020d449c[i + 4], data_ov009_020d449c[i + 5]);
         }
@@ -259,29 +259,29 @@ void func_ov009_020d2a44(CDictionaryScene *a0) {
     }
 }
 
-void func_ov009_020d2ae8(CDictionaryScene *a0, s32 a1, s32 a2, void *a3, s32 a4, s32 a5) {
-    s32 b = a0->mUnk_25a0->func_v6(0x1000115, a3);
+void CDictionaryScene::func_ov009_020d2ae8(s32 a1, s32 a2, void *a3, s32 a4, s32 a5) {
+    s32 b = mUnk_25a0->func_v6(0x1000115, a3);
     s32 e = b / 8 + 2;
     s32 d;
-    s32 c = a0->mUnk_259c;
+    s32 c = mUnk_259c;
     d = c + 1;
 
-    func_02006de4(a0->mUnk_25a0, c, 1, a0->mUnk_2594, e, 3, a1, a2, a0->mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
-    a0->mUnk_2594 += a0->mUnk_25a0->mUnk_0c[c].mUnk_0c << 3;
-    struct Unk0200696cB *f = &a0->mUnk_25a0->mUnk_08[c];
-    a0->mUnk_2598 += f->mUnk_30 * f->mUnk_34;
-    a0->mUnk_259c++;
-    a0->mUnk_25a0->func_v7(c, 0);
-    a0->mUnk_25a0->func_v3(c, b / 2 + 5, 3, a4, (const char *) a3, 1);
+    func_02006de4(mUnk_25a0, c, 1, mUnk_2594, e, 3, a1, a2, mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
+    mUnk_2594 += mUnk_25a0->mUnk_0c[c].mUnk_0c << 3;
+    struct Unk0200696cB *f = &mUnk_25a0->mUnk_08[c];
+    mUnk_2598 += f->mUnk_30 * f->mUnk_34;
+    mUnk_259c++;
+    mUnk_25a0->func_v7(c, 0);
+    mUnk_25a0->func_v3(c, b / 2 + 5, 3, a4, (const char *) a3, 1);
     if (a5 == 0) {
         return;
     }
-    func_02006de4(a0->mUnk_25a0, d, 1, a0->mUnk_2594, e, 3, a1, a2, a0->mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
-    a0->mUnk_2594 += a0->mUnk_25a0->mUnk_0c[d].mUnk_0c << 3;
-    f = &a0->mUnk_25a0->mUnk_08[d];
-    a0->mUnk_2598 += f->mUnk_30 * f->mUnk_34;
-    a0->mUnk_259c++;
-    a0->mUnk_25a0->func_v7(d, 0);
-    a0->mUnk_25a0->func_v8(d, 2, 0, 0, b + 8, 0x14);
-    a0->mUnk_25a0->func_v8(d, 1, 2, 2, b + 4, 0x10);
+    func_02006de4(mUnk_25a0, d, 1, mUnk_2594, e, 3, a1, a2, mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
+    mUnk_2594 += mUnk_25a0->mUnk_0c[d].mUnk_0c << 3;
+    f = &mUnk_25a0->mUnk_08[d];
+    mUnk_2598 += f->mUnk_30 * f->mUnk_34;
+    mUnk_259c++;
+    mUnk_25a0->func_v7(d, 0);
+    mUnk_25a0->func_v8(d, 2, 0, 0, b + 8, 0x14);
+    mUnk_25a0->func_v8(d, 1, 2, 2, b + 4, 0x10);
 }

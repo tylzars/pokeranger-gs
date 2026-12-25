@@ -42,6 +42,15 @@ public:
     virtual void func_v8();
     virtual void func_v9();
     virtual void func_v10();
+    void func_ov003_020d8244();
+    void func_ov003_020d8360();
+    void func_ov003_020d85b4();
+    void func_ov003_020d8778();
+    void func_ov003_020d87a0(s32 a1);
+    void func_ov003_020d8904();
+    void func_ov003_020d892c(s32 a1);
+    void func_ov003_020d8ee0();
+    void func_ov003_020d96ec();
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ u8 pad_2390[0x4];

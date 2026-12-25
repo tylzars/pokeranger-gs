@@ -168,7 +168,7 @@ s32 CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6b
     }
 }
 
-void func_ov028_020d6bec(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3) {
+void CDemoLargeBmpMap::func_ov028_020d6bec(s32 a1, s32 a2, s32 a3) {
     struct Unkov028_020d6460 *v1;
     s32 v4;
     u32 v3;
@@ -178,7 +178,7 @@ void func_ov028_020d6bec(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3) {
     if (a2 < 0) {
         return;
     }
-    v1 = a0->mUnk_3c;
+    v1 = mUnk_3c;
     v5 = (u32) v1->mUnk_02 >> 5;
     if (a2 >= v5) {
         return;
@@ -191,7 +191,7 @@ void func_ov028_020d6bec(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3) {
         func_02076170();
     }
     for (; v4 < v6; v4++) {
-        a0->func_ov028_020d6930(a1 + v4, a2, &a0->mUnk_40[v4], a3);
+        func_ov028_020d6930(a1 + v4, a2, &mUnk_40[v4], a3);
     }
     if (a3 == 0) {
         return;
@@ -203,7 +203,7 @@ void func_ov028_020d6c9c(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
     func_ov028_020d65e0(a0, a2 - 0xa0, a3 - 0x100);
 }
 
-void func_ov028_020d6cb0(CDemoLargeBmpMap *a0, struct Unkov028_020d6cb0 *a1) {
+void CDemoLargeBmpMap::func_ov028_020d6cb0(struct Unkov028_020d6cb0 *a1) {
     struct R6Pair {
         s32 x;
         s32 y;
@@ -211,7 +211,7 @@ void func_ov028_020d6cb0(CDemoLargeBmpMap *a0, struct Unkov028_020d6cb0 *a1) {
     R6Pair rp = *(R6Pair *) &a1->mUnk_00;
     rp.x -= 0xa0000;
     rp.y -= 0x100000;
-    ((s32(*)(...)) func_ov028_020d6ce4)(a0, rp.x >> 0xc, rp.y >> 0xc, rp.y);
+    ((s32(*)(...)) func_ov028_020d6ce4)(this, rp.x >> 0xc, rp.y >> 0xc, rp.y);
 }
 
 void func_ov028_020d6ce4(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {

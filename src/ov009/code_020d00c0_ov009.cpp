@@ -195,14 +195,14 @@ void CDictionaryScene::func_ov009_020d0450() {
     mUnk_20.func_02016704(0, 0x11, 6, 0x1000115, -1, -1);
     mUnk_20.func_0201734c(0, 0xf, mUnk_20.func_02017408(0, 0xf), mUnk_20.func_020174a8(0, 0xf) - 1);
     mUnk_20.func_0201734c(0, 0x10, mUnk_20.func_02017408(0, 0x10), mUnk_20.func_020174a8(0, 0x10) - 1);
-    func_ov009_020d0ca8(this, mUnk_14);
+    func_ov009_020d0ca8(mUnk_14);
     mUnk_20.func_02017b80(8, mUnk_252c, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
     mUnk_20.func_02017c30(2, 1, 0, 5, 4, 3);
     for (s32 i = 0; i < 8; i++) {
         func_ov009_020d0b1c((struct Unkov009_020d0b1cZ *) this, i, i);
         func_ov009_020d0bdc((struct Unkov009_020d0bdcZ *) this, i, i);
     }
-    func_ov009_020d0e58(this, mUnk_14);
+    func_ov009_020d0e58(mUnk_14);
     mUnk_20.func_02016dfc(0, 9, 3);
     mUnk_20.func_02016dfc(0, 8, 3);
     mUnk_20.func_02016dfc(0, 5, 1);
@@ -213,7 +213,7 @@ void CDictionaryScene::func_ov009_020d0450() {
     mUnk_20.func_02016e40(0, 4, 0xe0, 0x12);
     mUnk_25a0 = new COBJText();
     mUnk_25a0->func_v2(0xa);
-    func_ov009_020d29cc(this, 0x13b3);
+    func_ov009_020d29cc(0x13b3);
     mUnk_20.func_02017c64(0);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
@@ -345,7 +345,7 @@ s32 CDictionaryScene::func_v2() {
                 if (a0->mUnk_25a4 == 1) {
                     return -2;
                 }
-                func_ov009_020d0c64((CDictionaryScene *) a0);
+                ((CDictionaryScene *) a0)->func_ov009_020d0c64();
                 return ((CDictionaryScene *) a0)->func_ov009_020d1218();
             }
             a0->mUnk_18 = 1;
@@ -447,17 +447,17 @@ s32 func_ov009_020d0bdc(struct Unkov009_020d0bdcZ *a0, s32 a1, s32 a2) {
     return ((s32(*)(...)) func_02016900)(a0->mUnk_20, 0, a1);
 }
 
-void func_ov009_020d0c64(CDictionaryScene *a0) {
+void CDictionaryScene::func_ov009_020d0c64() {
     struct Unkov009_020d0c64A *p;
 
     for (;;) {
         p = (struct Unkov009_020d0c64A *) func_02017ca0(
-            (struct Unk02017ca0Z *) &((struct Unkov009_020d0c64Z *) a0)->mUnk_20);
+            (struct Unk02017ca0Z *) &((struct Unkov009_020d0c64Z *) this)->mUnk_20);
         if (!p) {
             return;
         }
-        func_ov009_020d0b1c((struct Unkov009_020d0b1cZ *) a0, p->mUnk_00, p->mUnk_04);
-        func_ov009_020d0bdc((struct Unkov009_020d0bdcZ *) a0, p->mUnk_00, p->mUnk_04);
+        func_ov009_020d0b1c((struct Unkov009_020d0b1cZ *) this, p->mUnk_00, p->mUnk_04);
+        func_ov009_020d0bdc((struct Unkov009_020d0bdcZ *) this, p->mUnk_00, p->mUnk_04);
         p->mUnk_00 = -1;
         p->mUnk_04 = -1;
     }

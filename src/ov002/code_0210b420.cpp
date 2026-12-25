@@ -130,7 +130,7 @@ void CCommuField::func_v11() {
 s32 CCommuField::func_v2() {
     s32 v1;
 
-    if (func_020449d8(mUnk_20) != 0) {
+    if (((UnkStruct_020422a4 *) mUnk_20)->func_020449d8() != 0) {
         v1 = data_020b974c.mUnk_178;
         if (v1 != 2 && v1 != 3) {
             data_020b974c.mUnk_194 = 1;

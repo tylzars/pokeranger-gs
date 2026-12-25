@@ -345,7 +345,7 @@ void func_ov003_020d4fc0(struct Unkov003_020d52bc *param_1) {
         if (e->mUnk_00 == 0) {
             break;
         }
-        if (func_0205dac4(&data_020bd32c, e->mUnk_00) != 6) {
+        if (data_020bd32c.func_0205dac4(e->mUnk_00) != 6) {
             a0->mUnk_29++;
         }
     }

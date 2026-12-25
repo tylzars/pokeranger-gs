@@ -148,7 +148,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
         case 12:
             if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline2() &&
                 !IsActorSlotActive(data_ov003_02122cd8)) {
-                func_ov003_020d351c(a->mUnk_23b0, data_ov003_02126550.mUnk_0c);
+                ((CCaptureContext *) a->mUnk_23b0)->func_ov003_020d351c(data_ov003_02126550.mUnk_0c);
                 a->mUnk_e44 = 2;
             }
             break;

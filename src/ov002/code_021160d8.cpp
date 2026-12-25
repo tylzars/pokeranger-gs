@@ -76,7 +76,7 @@ s32 func_ov002_02116170(CCommuWaitingRoomState *a0, UnkStruct_020422a4 *a1) {
     v1 = 0;
     if (data_020b974c.mUnk_28 == 0 || a1->vfunc_30() != 0) {
         v1 = 1;
-    } else if (a1->vfunc_74() != 0 && func_020449d8(a1) != 0) {
+    } else if (a1->vfunc_74() != 0 && ((UnkStruct_020422a4 *) a1)->func_020449d8() != 0) {
         v1 = 1;
     }
     if (v1 != 0) {
@@ -387,11 +387,11 @@ void CReleaseScene::func_v10() {
     CPlayerGauge *v9;
     CPlayerGauge *v10;
 
-    func_020419e8((CCaptureBG *) &data_020b7b38, 0x1a04, 0x1a05);
-    func_02041e98((CCaptureBG *) &data_020b7b38, func_0204efe4((struct Unk0204efdc *) &data_020bd2ac));
+    data_020b7b38.func_020419e8(0x1a04, 0x1a05);
+    data_020b7b38.func_02041e98(func_0204efe4((struct Unk0204efdc *) &data_020bd2ac));
     data_020b7b38.mUnk_132 = 0x4a52;
     if (data_020b7b38.mUnk_12e == 3) {
-        func_02041b64((CCaptureBG *) &data_020b7b38);
+        data_020b7b38.func_02041b64();
     }
     mUnk_1c = 0;
     mUnk_20 = 0;
@@ -427,7 +427,7 @@ void CReleaseScene::func_v10() {
           *(u8 *) ((u8 *) (*(struct Unkov002_02116704S *) &data_020bd32c).mUnk_00 +
                    ((*(struct Unkov002_02116704S *) &data_020bd32c).mUnk_04 << 2) + 0x1ded)) &
          0xff;
-    v7 = func_0205d7a0((Unk020bd32c *) ((struct Unkov002_02116704S *) &data_020bd32c));
+    v7 = ((Unk020bd32c *) (((struct Unkov002_02116704S *) &data_020bd32c)))->func_0205d7a0();
     func_02057a94(0);
     data_020bd31c->func_02058300(0, (struct UnkStruct_020dad98 *) &mUnk_257c, 0);
     func_020586c8((struct Unk020586c8Z *) data_020bd31c);
@@ -1203,7 +1203,7 @@ void CReleaseScene::func_v12() {
     v1 = &mUnk_25e8;
     v1->func_02012868();
     func_0200e588((struct Unk0200e724Z *) &mUnk_257c);
-    func_02041adc((CCaptureBG *) ((struct Unk020b7b38_2 *) &data_020b7b38));
+    ((CCaptureBG *) (((struct Unk020b7b38_2 *) &data_020b7b38)))->func_02041adc();
     func_0201da34((s32) ((u8 *) &data_020b4da4));
     func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_64);
     func_02060010(a0->mUnk_23ec);

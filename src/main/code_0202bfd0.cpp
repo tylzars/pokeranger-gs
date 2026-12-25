@@ -68,7 +68,7 @@ void CEnvEffectLenzFlare::func_v7(struct Unk02033348B *a1) {
             func_02032ed8((CEnvEffectRain *) this, v3, mUnk_104[v3]->mUnk_0b, mUnk_104[v3]->mUnk_0c,
                           mUnk_104[v3]->mUnk_12);
             func_02032f8c((CEnvEffectRain *) this, v3, mUnk_1a0[v3], mUnk_1b4[v3]);
-            func_02032fe8(this, v3, mUnk_104[v3]);
+            func_02032fe8(v3, mUnk_104[v3]);
         }
     }
     func_v27(0);
@@ -261,7 +261,7 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
     if (mUnk_3cc != 0) {
         return;
     }
-    func_0202ca60(this);
+    func_0202ca60();
 }
 
 static inline s32 func_0202c7e4_mul(s32 a0, s32 a1) {
@@ -357,12 +357,12 @@ void CEnvEffectLenzFlare::func_0202ca08() {
     mUnk_3e8 = 0x28;
 }
 
-void func_0202ca60(CEnvEffectLenzFlare *a0) {
+void CEnvEffectLenzFlare::func_0202ca60() {
     struct Unk0202cadcB *v1;
     u16 v4;
 
-    v1 = a0->mUnk_4c8;
-    if (a0->mUnk_10 == 1) {
+    v1 = mUnk_4c8;
+    if (mUnk_10 == 1) {
         if (v1->mUnk_6be < 0xc00) {
             v1->mUnk_6be += 0x10;
         } else {

@@ -808,7 +808,7 @@ void func_ov028_020d2924(struct Unkov028_020d2924_4 *a0, s32 a1, s32 a2, s32 a3)
     if (a2 == 1) {
         func_02022a6c((struct Unk020228b8 *) v1, a1);
     } else {
-        func_0205bd10((&data_020bd32c));
+        data_020bd32c.func_0205bd10();
         func_02021814((struct Unk02021814Z *) ((struct Unk020b617c_42 *) &data_020b617c));
         func_02022a04((struct Unk020228b8 *) v1, a1);
     }

@@ -589,7 +589,7 @@ void func_ov003_020de69c(struct Unkov003_020de158 *a0, s32 a1) {
     } else {
         func_ov003_020e062c((struct Unkov003_020dd790 *) a0, a1);
     }
-    func_ov003_020e0a64((CCapturePlayer *) a0);
+    ((CCapturePlayer *) a0)->func_ov003_020e0a64();
     v9 = a0->mUnk_33a8;
     if (v9 != 0) {
         func_ov003_020d48fc((struct Unk0205b1f8 *) v9, a1);

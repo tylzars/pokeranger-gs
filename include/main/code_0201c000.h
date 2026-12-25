@@ -12,6 +12,14 @@ public:
     s32 func_0201d5ac();
     void func_0201d5b4();
     void func_0201df04(s32 a1, s32 a2);
+    void func_0201d6f4();
+    void func_0201d718();
+    void func_0201d73c(s32 a1);
+    void func_0201d76c();
+    void func_0201d790(s32 a1);
+    void func_0201d7c0();
+    s32 func_0201df68();
+    void func_0201df70();
 
     /* 000 */ u8 mUnk_00[0x50];
     /* 050 */ u8 mUnk_50[0x48];

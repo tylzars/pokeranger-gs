@@ -48,7 +48,6 @@ struct Unk0205aec4Y {
 };
 
 void func_020586c8(struct Unk020586c8Z *a0);
-void func_02058740(struct CPlayerGauge *a0);
 void func_02058878(struct Unk02058878Z *a0);
 void func_02058928(struct Unk02058928Z *a0);
 void func_020589a4(struct Unk020589a4Z *a0);

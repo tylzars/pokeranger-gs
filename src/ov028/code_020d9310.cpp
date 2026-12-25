@@ -120,7 +120,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
                             func_0205eb48(&data_020bd32c);
                             break;
                         case 1:
-                            func_0205bd10(&data_020bd32c);
+                            data_020bd32c.func_0205bd10();
                             func_02021814((struct Unk02021814Z *) &data_020b617c);
                             if (a1->mUnk_1d0 < 0) {
                                 a1->mUnk_1d0 = 0x1c;
@@ -138,7 +138,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
                     a1->mUnk_16c &= ~4;
                     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
                     mUnk_2dc = 0;
-                    func_ov028_020d97d0(this, (struct Unkov028_020d8fd8Z *) a1);
+                    func_ov028_020d97d0((struct Unkov028_020d8fd8Z *) a1);
                     mUnk_08 = 0;
                     mUnk_04 = 3;
                 }
@@ -157,7 +157,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
 }
 
 void CDemoMenuState::func_v5(struct Unkov028_020d8fd8Z *a1) {
-    func_ov028_020d97d0(this, a1);
+    func_ov028_020d97d0(a1);
 }
 
 void CDemoMenuState::func_v3() {
@@ -174,12 +174,12 @@ void CDemoMenuState::func_v4() {
     mUnk_0c.func_ov028_020dbb7c();
 }
 
-void func_ov028_020d97d0(CDemoMenuState *a0, struct Unkov028_020d8fd8Z *a1) {
+void CDemoMenuState::func_ov028_020d97d0(struct Unkov028_020d8fd8Z *a1) {
     func_0200e978(&a1->mUnk_17c);
     func_ov028_020d59fc((CDemoTextureDataManage *) &a1->mUnk_1b4);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
-    func_ov028_020dba64((struct Unkov028_020db9d8_3 *) &a0->mUnk_0c);
+    func_ov028_020dba64((struct Unkov028_020db9d8_3 *) &mUnk_0c);
     func_0201da34((s32) &data_020b4da4);
 }
 
@@ -418,8 +418,8 @@ void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             }
             break;
         case 2:
-            if (func_0201cfa4((UnkStruct_020b4da4 *) v2) == 0) {
-                if (func_0201d5ac((UnkStruct_020b4da4 *) v2) == 1) {
+            if (((UnkStruct_020b4da4 *) v2)->func_0201cfa4() == 0) {
+                if (((UnkStruct_020b4da4 *) v2)->func_0201d5ac() == 1) {
                     mUnk_08 = mUnk_08 | 3;
                     func_0201cccc((void *) v2, (struct Unk02026704Y *) 0x10000e8, 0x13, 0, 1, 0, 1, 1, 0);
                     mUnk_04 = 9;
@@ -435,8 +435,8 @@ void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             }
             break;
         case 3:
-            if (func_0201ceac((struct Unk0201ceacY *) v2) == 0 && func_0201cfa4((UnkStruct_020b4da4 *) v2) == 0) {
-                if (func_0201d5ac((UnkStruct_020b4da4 *) v2) == 1) {
+            if (func_0201ceac((struct Unk0201ceacY *) v2) == 0 && ((UnkStruct_020b4da4 *) v2)->func_0201cfa4() == 0) {
+                if (((UnkStruct_020b4da4 *) v2)->func_0201d5ac() == 1) {
                     mUnk_08 = mUnk_08 | 1;
                     a1->mUnk_660 = 1;
                     mUnk_04 = 7;

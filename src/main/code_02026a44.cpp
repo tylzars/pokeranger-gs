@@ -16,7 +16,7 @@
 u8 data_020a3038[20] = "SetupEffectTexture";
 u8 data_020a3270[20] = "EnvEffectManage.cpp";
 
-CEnvEffectPrimTri *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1) {
+CEnvEffectPrimTri *UnkStruct_020287f4::func_02026a44(struct Unk02026a44 *a1) {
     struct Unk02029a60 *v1;
     CEnvEffectPrimTri *v2;
     CEnvEffectPrimTri *v4;
@@ -31,9 +31,9 @@ CEnvEffectPrimTri *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1)
     CEnvEffectPrimTri *v15;
     struct Unk02026a44Z b0;
 
-    b0.mUnk_08 = a0->mUnk_4e8.func_02029a60(a1->mUnk_04);
-    b0.mUnk_00 = a0->mUnk_4e8.func_02029a00(a1->mUnk_0c);
-    b0.mUnk_04 = a0->mUnk_4e8.func_02029a30(a1->mUnk_0c + 1);
+    b0.mUnk_08 = mUnk_4e8.func_02029a60(a1->mUnk_04);
+    b0.mUnk_00 = mUnk_4e8.func_02029a00(a1->mUnk_0c);
+    b0.mUnk_04 = mUnk_4e8.func_02029a30(a1->mUnk_0c + 1);
     v1 = b0.mUnk_08;
     b0.mUnk_18 = a1->mUnk_10;
     v2 = 0;
@@ -60,20 +60,20 @@ CEnvEffectPrimTri *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1)
         v2 = new CEnvEffectMorpthPrimTri;
         v9 = v2;
         v9->func_v6();
-        v10 = a0->mUnk_4e8.func_02029a60(a1->mUnk_08);
+        v10 = mUnk_4e8.func_02029a60(a1->mUnk_08);
         b0.mUnk_48 = v10;
         b0.mUnk_4c = v10->mUnk_08;
         b0.mUnk_60 = a1->mUnk_30;
         b0.mUnk_62 = a1->mUnk_32;
         b0.mUnk_64 = a1->mUnk_34;
-        v11 = a0->mUnk_4e8.func_02029a60(a1->mUnk_28);
+        v11 = mUnk_4e8.func_02029a60(a1->mUnk_28);
         b0.mUnk_50 = v11;
         b0.mUnk_54 = v11->mUnk_08;
         v12 = a1->mUnk_2c;
         if (v12 == 0) {
             b0.mUnk_68 = 0;
         } else {
-            v13 = a0->mUnk_4e8.func_02029a60(v12);
+            v13 = mUnk_4e8.func_02029a60(v12);
             b0.mUnk_58 = v13;
             b0.mUnk_5c = v13->mUnk_08;
             b0.mUnk_68 = 1;
@@ -182,7 +182,7 @@ static inline BOOL func_02026ee0_inline(const CBinaryFileLoadManage *d) {
     return d->mUnk_668 != d->mUnk_66a;
 }
 
-void func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2) {
+void UnkStruct_020287f4::func_02026ee0(s32 a1, s32 a2) {
     CBinaryFileLoadManage *d __attribute__((aligned(4)));
     struct Unk0209745cA *e;
     s32 i;
@@ -203,16 +203,16 @@ void func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2) {
         if (e->mUnk_00 == a1) {
             Unk020268d4 f;
             u16 j;
-            f.mUnk_10 = &p->mUnk_874->mUnk_10[e->mUnk_04];
-            f.mUnk_14 = &p->mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
+            f.mUnk_10 = &mUnk_874->mUnk_10[e->mUnk_04];
+            f.mUnk_14 = &mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
             for (j = 0; j < (u32) e->mUnk_06; j++) {
-                f.mUnk_2c[j] = &p->mUnk_874->mUnk_10[e->mUnk_04 + j];
-                f.mUnk_3c[j] = &p->mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
+                f.mUnk_2c[j] = &mUnk_874->mUnk_10[e->mUnk_04 + j];
+                f.mUnk_3c[j] = &mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
             }
             if (a2 == 1) {
-                func_020268d4((s32) p, &f, 1, 1);
+                func_020268d4((s32) this, &f, 1, 1);
             } else {
-                func_020268d4((s32) p, &f, 1, 0);
+                func_020268d4((s32) this, &f, 1, 0);
             }
         }
     }

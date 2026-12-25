@@ -239,9 +239,9 @@ void CSignMemoNewState::func_v17() {
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
     v2 = new CBGText();
-    func_02006544((CBGText *) v2, 2, 6, 3);
+    ((CBGText *) v2)->func_02006544(2, 6, 3);
     v2->func_v2(1);
-    func_02006818((CBGText *) v2, 0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
+    ((CBGText *) v2)->func_02006818(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
     v4 = (s32) func_0200918c(
         (void *) msg, (struct Unk02026704Y *) 0x1000104,
         func_ov030_020d09ac((u8 *) ((u8 *) &data_ov030_020d5ed0), data_ov030_020d5e30.mUnk_00.mUnk_9c));

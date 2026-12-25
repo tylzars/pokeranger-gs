@@ -235,7 +235,7 @@ void CDemoErrorState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
 }
 
 void CDemoErrorState::func_v5(struct Unkov028_020d8fd8Z *a1) {
-    func_ov028_020da254(this, a1);
+    func_ov028_020da254(a1);
 }
 
 void CDemoErrorState::func_v3() {
@@ -246,7 +246,7 @@ void CDemoErrorState::func_v4() {
     func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }
 
-void func_ov028_020da254(CDemoErrorState *a0, struct Unkov028_020d8fd8Z *a1) {
+void CDemoErrorState::func_ov028_020da254(struct Unkov028_020d8fd8Z *a1) {
     func_0200e978((struct Unk0200e724Z *) &a1->mUnk_17c);
     func_ov028_020d59fc((CDemoTextureDataManage *) &a1->mUnk_1b4);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
@@ -278,7 +278,7 @@ s32 func_ov028_020da4c4(s32 *a0) {
     MI_CpuFill8(a0 + 1790, 0, 0x10);
     v2 = (*a0 & 8) != 0;
     if (v2 == 1) {
-        func_02022f5c((UnkStruct_020287f4 *) (UnkStruct_020287f4 *) &data_020b6468);
+        ((UnkStruct_020287f4 *) ((UnkStruct_020287f4 *) &data_020b6468))->func_02022f5c();
     }
     return func_ov028_020da564((struct Unkov028_020da564Z *) a0);
 }

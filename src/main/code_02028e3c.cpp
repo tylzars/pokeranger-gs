@@ -30,7 +30,7 @@ struct Unk02028f20Z {
     /* 874 */ s32 mUnk_874;
 };
 
-s32 func_02028e3c(UnkStruct_020287f4 *a0, s32 a1) {
+s32 UnkStruct_020287f4::func_02028e3c(s32 a1) {
     s32 r __attribute__((aligned(4)));
     struct Unk0209745cA *e;
     s32 i;
@@ -40,9 +40,9 @@ s32 func_02028e3c(UnkStruct_020287f4 *a0, s32 a1) {
     for (i = 0; i < 0x81; e++, i++) {
         if (e->mUnk_00 == a1) {
             Unk020268d4 f;
-            f.mUnk_10 = &a0->mUnk_874->mUnk_10[e->mUnk_04];
-            f.mUnk_14 = &a0->mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
-            r = func_020268d4((s32) a0, &f, 1, 1);
+            f.mUnk_10 = &mUnk_874->mUnk_10[e->mUnk_04];
+            f.mUnk_14 = &mUnk_87c->mUnk_10[f.mUnk_10->mUnk_11];
+            r = func_020268d4((s32) this, &f, 1, 1);
             break;
         }
     }

@@ -159,7 +159,7 @@ void func_ov003_020dd640(struct Unkov003_020dd104 *a0) {
 
     a0->mUnk_160 = 0;
     func_ov003_020e78b8((struct Unkov003_020e78b8Z *) &a0->mUnk_210);
-    func_ov003_020e72c4((CCaptureCircle *) &a0->mUnk_1d4);
+    ((CCaptureCircle *) &a0->mUnk_1d4)->func_ov003_020e72c4();
     v1 = &a0->mUnk_170;
     ((UnkVirtuals *) v1)->func_v3();
     v2 = a0->mUnk_44c8;

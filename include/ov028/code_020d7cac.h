@@ -16,6 +16,7 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
+    void func_ov028_020d8798(s32 a1, s32 a2, s32 a3);
 
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -48,4 +49,3 @@ struct Unkov028_020d8864 {
 
 void func_ov028_020d82a0(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2);
 void func_ov028_020d8324(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2);
-void func_ov028_020d8798(CDemoLogoState *a0, s32 a1, s32 a2, s32 a3);

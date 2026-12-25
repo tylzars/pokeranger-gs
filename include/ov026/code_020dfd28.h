@@ -16,8 +16,5 @@ struct Unkov026_020dfdd8 {
 extern char data_ov026_020e6bd0[];
 extern char data_ov026_020e6bd8[];
 
-void func_ov026_020dfdc0(CMultiPlayQuestFailureScene *a0, s32 a1);
 void func_ov026_020dfdd8(struct Unkov026_020dfdd8 *a0, s32 a1);
 void func_ov026_020dfe18(CMultiPlayQuestFailureScene *a0, struct Unkov026_020d201c a1);
-void func_ov026_020dfe38(CMultiPlayQuestFailureScene *a0, s32 a1);
-void func_ov026_020e0330(CMultiPlayQuestFailureScene *a0);

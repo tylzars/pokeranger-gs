@@ -19,10 +19,6 @@ struct Unkov026_020d3204Z {
 s32 func_ov026_020d33d4(struct Unkov026_020d33d4Z *a0);
 s32 func_ov026_020d3530(struct Unkov026_020d3530Y *a0, s32 a1);
 void func_ov026_020d3668(struct Unkov026_020d3668Y *a0, s32 a1);
-s32 func_ov026_020d3b5c(CMultiPlayQuestDictionaryScene *a0);
-s32 func_ov026_020d3b78(CMultiPlayQuestDictionaryScene *a0);
-void func_ov026_020d3b94(CMultiPlayQuestDictionaryScene *a0);
-void func_ov026_020d3c14(CMultiPlayQuestDictionaryScene *a0);
 void func_ov026_020d3c94(struct Unkov026_020d3c94 *a0);
 void func_ov026_020d3d3c(struct Unkov026_020d3d3c *a0);
 void func_ov026_020d3dc4(struct Unkov026_020d3dc4Z *a0);

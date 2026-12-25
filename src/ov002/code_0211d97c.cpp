@@ -107,7 +107,7 @@ s32 func_ov002_0211da58(void) {
 }
 
 s32 func_ov002_0211da78(void) {
-    return func_ov002_020da0e0((CFieldContext *) data_ov002_021260e0);
+    return data_ov002_021260e0->func_ov002_020da0e0();
 }
 
 void *func_ov002_0211da90(s32 a0) {
@@ -1305,8 +1305,7 @@ void func_ov002_0211e384(struct Unk020108b8_10 **a0) {
     Unk0205f25c *v2 = v1->mUnk_838;
     v3 = v2->mUnk_12;
     v4 = v2->mUnk_10;
-    func_ov002_020ff014((struct Unk020108b8_6 *) v1, v4 << 0xc, v3, (u8 *) v1->func_v11(),
-                        v2->mUnk_16 << 0xc);
+    func_ov002_020ff014((struct Unk020108b8_6 *) v1, v4 << 0xc, v3, (u8 *) v1->func_v11(), v2->mUnk_16 << 0xc);
 }
 
 struct Unkov002_020ff078_2 {
@@ -1374,7 +1373,7 @@ void func_ov002_0211e47c(struct Unkov002_0211e47cY **a0) {
 }
 
 void func_ov002_0211e4b0(void) {
-    func_0205e3f8(&data_020bd32c);
+    data_020bd32c.func_0205e3f8();
 }
 
 s32 func_ov002_0211e4c4(struct Unkov002_0211de58 *a0) {

@@ -44,7 +44,6 @@ struct Unkov003_021195e8 {
 extern const s16 data_ov003_021195e0[4];
 extern const struct Unkov003_021195e8 data_ov003_021195e8[4];
 
-s32 func_ov003_020dca70(CCapturePichuSupportBigIcon *a0);
 void func_ov003_020dcb38(struct Unkov003_020dcb38 *a0);
 void func_ov003_020dcb54(void);
 void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1);

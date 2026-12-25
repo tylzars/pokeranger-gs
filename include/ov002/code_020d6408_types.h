@@ -587,6 +587,8 @@ struct UnkStruct_0200d080 {
 struct UnkStruct_020d3894 : public UnkStruct_0200d080 {
     void func_ov002_020d37a8();
     UnkStruct_020d3894() : mUnk_14(NULL), mUnk_38(0), mUnk_3c(0), mUnk_40(0, 0), mUnk_48(0x100000) {}
+    void func_ov002_020d3bb0(const struct Unk020031ac &a1, s32 a2);
+    void func_ov002_020d3bc8();
 
     /* 14 */ CActor *mUnk_14;
     /* 18 */ u8 pad_18[0x1c];
@@ -780,6 +782,7 @@ extern class CFieldPartyNpcManage data_ov002_02129858;
 struct UnkStruct_020ed510B : public CFieldActorManage {
     void func_ov002_020ed6c0(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
     void func_ov002_020ed750(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
+    CFieldTargetObject *func_ov002_020ecf5c(s32 a1);
 
     /* 14 */ s32 mUnk_14;
 };
@@ -957,6 +960,8 @@ public:
         mUnk_1f6e = d;
         mUnk_1f70 = e;
     }
+    void func_ov002_020d7fd4();
+    s32 func_ov002_020da0e0();
 
     /* 0004 */ u8 pad_04[0xac];
     /* 00b0 */ struct UnkStruct_020d3894 mUnk_b0;

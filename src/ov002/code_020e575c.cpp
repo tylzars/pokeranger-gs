@@ -142,7 +142,7 @@ void CFieldPokePortState::func_v0(CFieldContext *param_1) {
     struct Unkov002_020e57bcZ **v2;
     struct Unkov002_020e57bcV **v3;
 
-    mUnk_0c = func_0205dd38(&data_020bd32c);
+    mUnk_0c = data_020bd32c.func_0205dd38();
     v1 = (struct Unkov002_020e57bcZ **) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) a1->mUnk_1f44,
                                                                               (s32(*)()) 0x30d10002);
     mUnk_70 = (CFieldActor *) v1;

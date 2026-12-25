@@ -229,7 +229,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                                                     0x20000)) {
                         g = TRUE;
                         if (func_ov002_021100d8_inline4(mUnk_23a0)) {
-                            func_02044060(b, h->mUnk_7f1, 0);
+                            ((UnkStruct_020422a4 *) b)->func_02044060(h->mUnk_7f1, 0);
                             f = TRUE;
                         }
                     }
@@ -239,7 +239,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 if (func_ov002_021100d8_inline5(e, h->func_v11()->mUnk_00, h->func_v11()->mUnk_04, 0x20000, 0x18000)) {
                     g = TRUE;
                     if (func_ov002_021100d8_inline4(mUnk_23a0)) {
-                        func_02044060(b, h->mUnk_7f0, h->mUnk_7f1);
+                        ((UnkStruct_020422a4 *) b)->func_02044060(h->mUnk_7f0, h->mUnk_7f1);
                         f = TRUE;
                     }
                 }
@@ -964,7 +964,7 @@ void CCommuFieldClearState::func_v0(CFieldContext *a1) {
     } else {
         mUnk_10 = 0;
     }
-    func_020440b4(data_020b99f8, 4);
+    data_020b99f8->func_020440b4(4);
     mUnk_14 = 0;
 }
 
@@ -994,7 +994,7 @@ void CCommuFieldClearState::func_v1(CFieldContext *a1, s32 a2) {
             break;
         case 5:
             v2 = 0;
-            if (func_020449d8(v1) != 0) {
+            if (((UnkStruct_020422a4 *) v1)->func_020449d8() != 0) {
                 mUnk_10 = 6;
                 break;
             }
@@ -1097,7 +1097,7 @@ void CCommuFieldGameOverState::func_v1(CFieldContext *a1, s32 a2) {
                 break;
             }
             if (v3 != 0) {
-                func_020440b4(v1, 1);
+                ((UnkStruct_020422a4 *) v1)->func_020440b4(1);
             }
             mUnk_10 = 1;
             data_020b974c.mUnk_178 = 3;
@@ -1112,7 +1112,7 @@ void CCommuFieldGameOverState::func_v1(CFieldContext *a1, s32 a2) {
                     }
                 }
                 if (i < 4) {
-                    func_020440b4(v1, 1);
+                    ((UnkStruct_020422a4 *) v1)->func_020440b4(1);
                     break;
                 }
             }
@@ -1133,7 +1133,7 @@ void CCommuFieldGameOverState::func_v1(CFieldContext *a1, s32 a2) {
                 break;
             }
             UnkStruct_020422a4 *v2 = data_020b99f8_inline();
-            if (func_020449d8(v2) != 0) {
+            if (((UnkStruct_020422a4 *) v2)->func_020449d8() != 0) {
                 mUnk_10 = 7;
                 break;
             }
@@ -1254,7 +1254,7 @@ void CCommuFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
             mUnk_10 = 2;
         case 2:
             if (v1->func_02043d20(v5) != 2) {
-                func_02044024(v1, v3);
+                ((UnkStruct_020422a4 *) v1)->func_02044024(v3);
                 struct Unkov002_02111658D *d = (struct Unkov002_02111658D *) &data_020b797c;
                 func_020418d4((struct Unk020418d4Y *) d);
                 func_02041998((struct Unk02041998 *) d, (u16) v4, 0, 0, 0);

@@ -63,23 +63,23 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
             struct Unkov003_02107494 *entry = data_ov003_02126550.mUnk_14[i].mUnk_08;
             for (s32 j = 0; j < data_ov003_02126550.mUnk_14[i].mUnk_00; j++) {
                 Unk0205f25c *pokemon = data_020bd37c.func_0205f25c(entry[j].mUnk_04);
-                func_0205da58(player, pokemon->mUnk_2e, 1);
-                if (save[0x31] == 6 && func_0205dac4(player, pokemon->mUnk_2e) != 6) {
-                    func_0205d4d0(player, 1);
+                ((Unk020bd32c *) player)->func_0205da58(pokemon->mUnk_2e, 1);
+                if (save[0x31] == 6 && ((Unk020bd32c *) player)->func_0205dac4(pokemon->mUnk_2e) != 6) {
+                    ((Unk020bd32c *) player)->func_0205d4d0(1);
                 }
                 func_0205daf4(player, pokemon->mUnk_2e, save[0x31], 0);
             }
         }
-        func_0205eaf0(player, save[0x2c]);
-        func_0205eaa0(player, *(s32 *) (save + 0x28));
-        func_0205db34(player, save[0x32]);
+        ((Unk020bd32c *) player)->func_0205eaf0(save[0x2c]);
+        ((Unk020bd32c *) player)->func_0205eaa0(*(s32 *) (save + 0x28));
+        ((Unk020bd32c *) player)->func_0205db34(save[0x32]);
         if (param_1->mUnk_2250 == 0) {
             CActor *partner = (CActor *) param_1->mUnk_18.mUnk_2bc;
             partner->func_v7();
-            func_0205db50(player, ((struct Unkov003_0210a90c *) partner)->mUnk_9c4 & 0xff);
+            ((Unk020bd32c *) player)->func_0205db50(((struct Unkov003_0210a90c *) partner)->mUnk_9c4 & 0xff);
         }
     } else {
-        func_0205db34(player, 0);
+        ((Unk020bd32c *) player)->func_0205db34(0);
         for (s32 i = 0; i < 10; i++) {
             struct Unkov003_02107494 *entry = data_ov003_02126550.mUnk_14[i].mUnk_08;
             for (s32 j = 0; j < data_ov003_02126550.mUnk_14[i].mUnk_00; j++) {
@@ -1212,10 +1212,10 @@ void func_ov003_02108424(struct Unkov003_02108344 *a0) {
     CSkyMenuState *menu = (CSkyMenuState *) a0;
     CBGText *v1;
 
-    func_02006544(&menu->mUnk_b0, 3, 5, 1);
+    ((CBGText *) &menu->mUnk_b0)->func_02006544(3, 5, 1);
     v1 = &menu->mUnk_b0;
     v1->func_v2(1);
-    func_02006818(&menu->mUnk_b0, 0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
+    ((CBGText *) &menu->mUnk_b0)->func_02006818(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
     menu->mUnk_300.mUnk_00 = 3;
     menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_04, 0x2519, 0);
     menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_3c, 0x251a, 0);

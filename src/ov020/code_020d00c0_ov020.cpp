@@ -204,8 +204,8 @@ void CNameEntryScene::func_ov020_020d04e4() {
     if (data_020bd32c.func_0205c3a4_inline2() == 1) {
         mUnk_14.func_02016c84(0, 0, 1);
     }
-    func_ov020_020d2100(this);
-    func_ov020_020d1d4c(this);
+    func_ov020_020d2100();
+    func_ov020_020d1d4c();
     func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) this);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 0x19, 0x1a, 5);
     data_020b61b0.func_020225a0(0);

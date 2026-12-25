@@ -165,7 +165,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     mUnk_b0.mUnk_14 = func_v11(-1);
     mUnk_b0.mUnk_34 = 0;
     func_ov002_020d3894((struct Unk0200d1d4_26 *) &mUnk_b0, 0);
-    func_0205a4dc(mUnk_2184, mUnk_b0.mUnk_00.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mUnk_04 - 0x60000);
+    ((CPlayerGauge *) mUnk_2184)->func_0205a4dc(mUnk_b0.mUnk_00.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mUnk_04 - 0x60000);
     if (a->mUnk_74 == 1) {
         func_02023608(&data_020b6468, 4, 0);
         func_020261c8(&data_020b6468, 0xe8, 1, 0);
@@ -360,8 +360,8 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                     case 3:
                     case 9:
                     case 16:
-                        func_02053038(&p->mUnk_c08, d->mUnk_42);
-                        func_02053650((CPokemonSkill *) &p->mUnk_c08, (struct Unk02010668 *) m, 1, 0);
+                        ((CPokemonSkill *) &p->mUnk_c08)->func_02053038(d->mUnk_42);
+                        ((CPokemonSkill *) &p->mUnk_c08)->func_02053650((struct Unk02010668 *) m, 1, 0);
                     case 1:
                     case 2:
                     case 5:

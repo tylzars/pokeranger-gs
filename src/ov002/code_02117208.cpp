@@ -718,7 +718,7 @@ void CReleaseScene::func_v3() {
     v1 = &a0->mUnk_25e8;
     ((UnkVirtuals *) v1)->func_v7();
     data_020bd31c->func_02059f14();
-    func_02041d28((CCaptureBG *) &data_020b7b38);
+    data_020b7b38.func_02041d28();
     func_0200cf7c(&data_020ab4a0);
     func_0200d018(&data_020ab4a0);
     *(volatile s32 *) 0x4000448 = 1;

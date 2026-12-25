@@ -9,5 +9,4 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
-void func_ov002_020d3bc8(struct UnkStruct_020d3894 *a);
 s32 func_ov002_020da304(CFieldContext *a);

@@ -75,7 +75,6 @@ s32 func_ov025_020d1390(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d13ac(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d13cc(struct Unkov025_020d0b0c *a0);
 struct Unk020108b8_11 *func_ov025_020d1520(struct Unk020c15a8_12 *a0, s32 a1, s32 a2);
-void func_ov025_020d17a8(CDoubleScreenObject *a0);
 
 struct Unkov025_020d0e30;
 struct Unkov025_020d0f00;

@@ -122,7 +122,7 @@ void UnkStruct_02107494::func_ov003_021075b4() {
     if (v1->mUnk_14[0].mUnk_00 > 1) {
         v5 = v3->func_0200918c(0x100010c, 0x1f0);
     }
-    switch (func_0205eb40(&data_020bd32c)) {
+    switch (data_020bd32c.func_0205eb40()) {
         case 1:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
                 OS_SPrintf(b12, data_ov003_0211cf2c, v4, data_ov003_0211cf38, v5, data_ov003_0211cf38,

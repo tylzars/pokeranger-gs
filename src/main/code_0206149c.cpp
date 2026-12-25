@@ -131,7 +131,7 @@ s32 CSkyToFieldScene::func_v2() {
     data_020bd32c.func_0205c3a4_inline()->mUnk_24 = p;
     data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
     if (e->mUnk_0c != 0) {
-        func_0205c4d4(&data_020bd32c, (char *) e->mUnk_0c, 1);
+        data_020bd32c.func_0205c4d4((char *) e->mUnk_0c, 1);
     } else {
         func_0205c5c8(&data_020bd32c);
     }
@@ -219,18 +219,18 @@ s32 CCaptureToFieldScene::func_v2() {
                         }
                     }
                 }
-                func_0205da58(d, v6->mUnk_2e, 1);
-                if (s->m31 == 6 && func_0205dac4(d, v6->mUnk_2e) != 6) {
-                    func_0205d4d0(d, 1);
+                ((Unk020bd32c *) d)->func_0205da58(v6->mUnk_2e, 1);
+                if (s->m31 == 6 && ((Unk020bd32c *) d)->func_0205dac4(v6->mUnk_2e) != 6) {
+                    ((Unk020bd32c *) d)->func_0205d4d0(1);
                 }
                 func_0205daf4(d, v6->mUnk_2e, s->m31, 0);
             }
-            func_0205eaf0(d, s->m2c);
-            func_0205eaa0(d, s->m28);
-            func_0205db34(d, s->m32);
+            ((Unk020bd32c *) d)->func_0205eaf0(s->m2c);
+            ((Unk020bd32c *) d)->func_0205eaa0(s->m28);
+            ((Unk020bd32c *) d)->func_0205db34(s->m32);
         } else {
             data_020bd32c.mUnk_08 = (data_020bd32c.mUnk_08 & ~1) | 1;
-            func_0205db34(d, 0);
+            ((Unk020bd32c *) d)->func_0205db34(0);
             for (v10 = 0; v10 < g->mUnk_00; v10++) {
                 func_0205daf4(
                     d, ((struct Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c, e[v10].mUnk_04))->mUnk_2e, 2, 0);

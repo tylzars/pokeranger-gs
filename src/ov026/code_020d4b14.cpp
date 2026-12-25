@@ -21,88 +21,88 @@
 #include "main/code_0205c000.h"
 #include "main/code_0200148c.h"
 
-s32 func_ov026_020d4b14(CMultiPlayPartnerSelectScene *a0) {
+s32 CMultiPlayPartnerSelectScene::func_ov026_020d4b14() {
     s32 v1;
     UnkStruct_020aa0f4 *v2;
 
     v1 = 1;
     v2 = data_020aa0f4.func_0200148c();
     if ((u16) (v2->mUnk_06 & 2)) {
-        func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 0);
+        func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 0);
     } else if ((u16) (v2->mUnk_06 & 0x200)) {
-        s32 v3 = func_ov026_020d6128(a0);
+        s32 v3 = func_ov026_020d6128(this);
         if (v3 == 0) {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 0xa);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 0xa);
         } else if (v3 == 1) {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 7);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 7);
         } else if (v3 == 3) {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 8);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 8);
         } else if (v3 == 2) {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 9);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 9);
         } else {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 0xa);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 0xa);
         }
     } else if ((u16) (v2->mUnk_06 & 0x100)) {
-        s32 v3 = func_ov026_020d6128(a0);
+        s32 v3 = func_ov026_020d6128(this);
         if (v3 == 0) {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 8);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 8);
         } else if (v3 == 1) {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 9);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 9);
         } else if (v3 == 3) {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 0xa);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 0xa);
         } else if (v3 == 2) {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 7);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 7);
         } else {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 8);
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 8);
         }
     } else if ((u16) (v2->mUnk_06 & 1)) {
-        if (a0->mUnk_2400 == 1 || a0->mUnk_2400 == 2 || a0->mUnk_2400 == 3) {
-            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, 0xd);
-        } else if (a0->mUnk_2400 == 0) {
-            func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, 0);
+        if (mUnk_2400 == 1 || mUnk_2400 == 2 || mUnk_2400 == 3) {
+            func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) this, 0xd);
+        } else if (mUnk_2400 == 0) {
+            func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, 0);
         }
     } else if ((u16) (v2->mUnk_06 & 0x400)) {
-        if (a0->mUnk_2400 == 0) {
-            func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, 1);
+        if (mUnk_2400 == 0) {
+            func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, 1);
         }
     } else if ((u16) (v2->mUnk_06 & 0x40) || (u16) (v2->mUnk_0a & 0x40)) {
-        if (a0->mUnk_2400 == 1) {
-            if (a0->mUnk_25e4 - 5 >= 2) {
-                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, a0->mUnk_25e4 - 5);
+        if (mUnk_2400 == 1) {
+            if (mUnk_25e4 - 5 >= 2) {
+                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, mUnk_25e4 - 5);
             }
-        } else if (a0->mUnk_2400 == 2 || a0->mUnk_2400 == 3) {
-            if (a0->mUnk_25e4 - 6 >= 0xc) {
-                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, a0->mUnk_25e4 - 6);
+        } else if (mUnk_2400 == 2 || mUnk_2400 == 3) {
+            if (mUnk_25e4 - 6 >= 0xc) {
+                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, mUnk_25e4 - 6);
             }
         }
     } else if ((u16) (v2->mUnk_06 & 0x80) || (u16) (v2->mUnk_0a & 0x80)) {
-        if (a0->mUnk_2400 == 1) {
-            if (a0->mUnk_25e4 + 5 <= 0xa) {
-                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, a0->mUnk_25e4 + 5);
+        if (mUnk_2400 == 1) {
+            if (mUnk_25e4 + 5 <= 0xa) {
+                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, mUnk_25e4 + 5);
             }
-        } else if (a0->mUnk_2400 == 2 || a0->mUnk_2400 == 3) {
-            if (a0->mUnk_25e4 + 6 <= 0x1d) {
-                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, a0->mUnk_25e4 + 6);
+        } else if (mUnk_2400 == 2 || mUnk_2400 == 3) {
+            if (mUnk_25e4 + 6 <= 0x1d) {
+                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, mUnk_25e4 + 6);
             }
         }
     } else if ((u16) (v2->mUnk_06 & 0x20) || (u16) (v2->mUnk_0a & 0x20)) {
-        if (a0->mUnk_2400 == 1) {
-            if ((a0->mUnk_25e4 - 2) % 5 != 0) {
-                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, a0->mUnk_25e4 - 1);
+        if (mUnk_2400 == 1) {
+            if ((mUnk_25e4 - 2) % 5 != 0) {
+                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, mUnk_25e4 - 1);
             }
-        } else if (a0->mUnk_2400 == 2 || a0->mUnk_2400 == 3) {
-            if ((a0->mUnk_25e4 - 0xc) % 6 != 0) {
-                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, a0->mUnk_25e4 - 1);
+        } else if (mUnk_2400 == 2 || mUnk_2400 == 3) {
+            if ((mUnk_25e4 - 0xc) % 6 != 0) {
+                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, mUnk_25e4 - 1);
             }
         }
     } else if ((u16) (v2->mUnk_06 & 0x10) || (u16) (v2->mUnk_0a & 0x10)) {
-        if (a0->mUnk_2400 == 1) {
-            if ((a0->mUnk_25e4 - 2) % 5 != 4) {
-                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, a0->mUnk_25e4 + 1);
+        if (mUnk_2400 == 1) {
+            if ((mUnk_25e4 - 2) % 5 != 4) {
+                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, mUnk_25e4 + 1);
             }
-        } else if (a0->mUnk_2400 == 2 || a0->mUnk_2400 == 3) {
-            if ((a0->mUnk_25e4 - 0xc) % 6 != 5) {
-                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, a0->mUnk_25e4 + 1);
+        } else if (mUnk_2400 == 2 || mUnk_2400 == 3) {
+            if ((mUnk_25e4 - 0xc) % 6 != 5) {
+                func_ov026_020d50d8((struct Unkov026_020d50d8Y *) this, mUnk_25e4 + 1);
             }
         }
     } else {
@@ -169,7 +169,7 @@ s32 func_ov026_020d4f2c(struct Unkov026_020d4f2cY *a0, s32 a1) {
         case 0:
             ((s32(*)(...)) func_020624f8)(a0, 6);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0, v1);
-            func_ov026_020d664c((CMultiPlayPartnerSelectScene *) a0);
+            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d664c();
             ((UnkVirtuals *) a0)->func_v27(v1);
             break;
         case 1:
@@ -234,15 +234,15 @@ void func_ov026_020d50d8(struct Unkov026_020d50d8Y *a0, s32 a1) {
         func_020624f8((struct Unk020624bcZ *) a0, 5);
         func_02016900((struct Unk02016900 *) a0->mUnk_10, 0, 0x52);
         func_0201734c((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x11, 0xa0, 0xa9);
-        func_0205e2f0((Unk020bd32c *) ((u8 *) &data_020bd32c), func_02062858(a0->mUnk_23e0[a0->mUnk_23dc]));
-        func_ov026_020d664c((CMultiPlayPartnerSelectScene *) a0);
+        ((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205e2f0(func_02062858(a0->mUnk_23e0[a0->mUnk_23dc]));
+        ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d664c();
         ((UnkVirtuals *) a0)->func_v27(1);
     } else if (a1 >= 2 && a1 <= 0xb) {
         if (a1 > 0xa) {
             return;
         }
         func_020624f8((struct Unk020624bcZ *) a0, 0xf2);
-        func_ov026_020d63dc((CMultiPlayPartnerSelectScene *) a0, a1);
+        ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d63dc(a1);
     } else if (a1 >= 0xc && a1 <= 0x1d) {
         if (a0->mUnk_2400 == 2) {
             if ((a1 - 0xc) >= 7) {
@@ -311,7 +311,7 @@ void func_ov026_020d5314(struct Unkov026_020d5314Z *a0) {
     if (data_ov026_020e6d60 != 0) {
         a0->mUnk_23dc = func_0205c418((Unk020bd32c *) v1, 5);
     } else {
-        v5 = func_0205e3b0((Unk020bd32c *) (Unk020bd32c *) ((u8 *) &data_020bd32c));
+        v5 = ((Unk020bd32c *) ((Unk020bd32c *) ((u8 *) &data_020bd32c)))->func_0205e3b0();
         v6 = a0->mUnk_23e8;
         v7 = 0;
         v8 = 0;
@@ -396,7 +396,7 @@ void func_ov026_020d54d0(struct Unkov026_020d54d0Z *a0, s32 a1) {
                (*(volatile s32 *) &v1->mUnk_2400 == 2 && a1 + 1 == v10->mUnk_30))
                   ? 1
                   : 0;
-        if (func_0205dff8((Unk020bd32c *) ((u8 *) &data_020bd32c), v9) != 0) {
+        if (((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205dff8(v9) != 0) {
             if (v18) {
                 v3 = v1->mUnk_23e8 + 1;
             }
@@ -411,20 +411,20 @@ void func_ov026_020d54d0(struct Unkov026_020d54d0Z *a0, s32 a1) {
     v1->mUnk_23e8 = v3;
 }
 
-void func_ov026_020d5658(CMultiPlayPartnerSelectScene *a0) {
+void CMultiPlayPartnerSelectScene::func_ov026_020d5658() {
     struct Unk02017ca0 *v1;
 
-    if (((CMultiPlayPartnerSelectScene *) &a0->mUnk_10)->func_02017c84() == 0) {
+    if (((CMultiPlayPartnerSelectScene *) &mUnk_10)->func_02017c84() == 0) {
         return;
     }
-    v1 = (struct Unk02017ca0 *) func_02017ca0((struct Unk02017ca0Z *) &a0->mUnk_10);
+    v1 = (struct Unk02017ca0 *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_10);
     if (v1 == 0) {
         return;
     }
     do {
-        func_ov026_020d56ac((struct Unkov026_020d56ac *) a0, v1->mUnk_00, v1->mUnk_04);
+        func_ov026_020d56ac((struct Unkov026_020d56ac *) this, v1->mUnk_00, v1->mUnk_04);
         v1->mUnk_00 = -1;
         v1->mUnk_04 = -1;
-        v1 = (struct Unk02017ca0 *) func_02017ca0((struct Unk02017ca0Z *) &a0->mUnk_10);
+        v1 = (struct Unk02017ca0 *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_10);
     } while (v1 != 0);
 }

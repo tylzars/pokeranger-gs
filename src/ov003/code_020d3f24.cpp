@@ -768,7 +768,7 @@ s32 func_ov003_020d3f24(struct Unkov003_020d3f24 *a0, struct Unkov003_020d1578B_
             a0->mUnk_14 = 1;
             return 1;
         case 0xc8:
-            func_ov003_020d3a5c((CCaptureContext *) a0);
+            ((CCaptureContext *) a0)->func_ov003_020d3a5c();
             a0->mUnk_14 = 7;
             ((UnkStruct_020b617c *) v2)->func_02021c40(0x100);
             return 1;

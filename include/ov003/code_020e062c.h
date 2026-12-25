@@ -74,5 +74,3 @@ s32 func_ov003_020e0bc0(struct Unkov003_020e0bc0Z *a0);
 s32 func_ov003_020e0c80(struct Unkov003_020e0c80Y *a0);
 s32 func_ov003_020e0cdc(struct Unkov003_020dd790 *a0);
 void func_ov003_020e0ebc(struct Unkov003_020dd790 *a0);
-void func_ov003_020e0a64(CCapturePlayer *a0);
-CCapturePlayer *func_ov003_020e0be4(CCapturePlayer *a0, s32 a1);

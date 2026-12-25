@@ -37,6 +37,7 @@ class UnkStruct_0201c520 {
 public:
     UnkStruct_0201c520();
     ~UnkStruct_0201c520();
+    void func_0201e2f0();
 
     /* 0000 */ COBJText mUnk_00;
     /* 0048 */ s32 mUnk_48;

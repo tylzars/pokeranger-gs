@@ -90,6 +90,7 @@ struct Unkov030_020d05acZ;
 class CSignMemoInputState;
 struct Unkov030_020d06dc;
 
+class CDoubleScreenContext;
 struct Unk0203eadcB {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -257,6 +258,11 @@ public:
     virtual void func_v22();
     virtual void func_v23();
     virtual void func_v24();
+    void func_ov026_020d289c();
+    s32 func_ov026_020d3b5c();
+    s32 func_ov026_020d3b78();
+    void func_ov026_020d3b94();
+    void func_ov026_020d3c14();
 
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 mUnk_23cc;
@@ -353,6 +359,14 @@ public:
     virtual void func_v22();
     virtual void func_v23();
     virtual void func_v24();
+    void func_ov026_020d8524();
+    s32 func_ov026_020d9468();
+    s32 func_ov026_020d9500(s32 a1, s32 a2, s32 a3);
+    s32 func_ov026_020d9694();
+    void func_ov026_020d96c4();
+    void func_ov026_020d96e4();
+    void func_ov026_020d9714(s32 a1, s32 a2, s32 a3);
+    void func_ov026_020d9e00();
 
     /* 23c4 */ s32 mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
@@ -465,6 +479,7 @@ public:
     virtual void func_v33();
     virtual s32 func_v34();
     virtual void func_v36();
+    void func_ov026_020dbaac();
 
     /* 2414 */ s32 mUnk_2414;
     /* 2418 */ s32 mUnk_2418;
@@ -488,6 +503,7 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
     virtual void func_v14();
+    s32 func_ov028_020d20b8(struct Unkov028_020d233c *a1, s32 a2);
 
     /* 10 */ CDemoState *mUnk_10;
     /* 14 */ struct Unkov028_020d233c *mUnk_14;
@@ -615,6 +631,12 @@ public:
     void func_ov026_020df8d8(s32 a1);
     void func_ov026_020df91c(s32 a1, s32 a2, s32 a3);
     void func_ov026_020dfb2c(s32 a1);
+    void func_ov026_020ded98(void *a1, UnkStruct_02016094 *a2, s32 a3);
+    void func_ov026_020df2a4();
+    void func_ov026_020df2e4();
+    void func_ov026_020df3c4();
+    void func_ov026_020df464();
+    void func_ov026_020df85c(s32 a1);
 
     /* 04 */ struct Unk02062474 *mUnk_04;
     /* 08 */ struct Unk02016538 *mUnk_08;
@@ -667,6 +689,8 @@ public:
     virtual void func_v22();
     virtual void func_v23();
     virtual void func_v24();
+    void func_ov026_020dfdc0(s32 a1);
+    void func_ov026_020dfe38(s32 a1);
 
     /* 23c4 */ UnkStruct_02016094 *mUnk_23c4;
     /* 23c8 */ CMultiPlayQuestExperience mUnk_23c8;
@@ -737,6 +761,13 @@ public:
     virtual void func_v22();
     virtual void func_v23();
     virtual void func_v24();
+    void func_ov026_020e0fac(s32 a1);
+    void func_ov026_020e0fc4(s32 a1);
+    void func_ov026_020e0fdc(s32 a1);
+    void func_ov026_020e0ff4(s32 a1);
+    void func_ov026_020e101c(s32 a1);
+    void func_ov026_020e1034(s32 a1);
+    void func_ov026_020e10a4(s32 a1);
 
     /* 23c4 */ UnkStruct_02016094 *mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
@@ -814,6 +845,12 @@ public:
     virtual void func_v22();
     virtual void func_v23();
     virtual void func_v24();
+    void func_ov026_020e4168();
+    void func_ov026_020e4520();
+    s32 func_ov026_020e5a1c(s32 a1);
+    s32 func_ov026_020e5a38();
+    void func_ov026_020e5a98();
+    void func_ov026_020e5afc(s32 a1);
 
     /* 23c8 */ CMultiPlaySealInfo mUnk_23c8;
     /* 2480 */ s32 mUnk_2480;
@@ -1075,6 +1112,8 @@ public:
     virtual void func_v10();
     virtual void func_v12();
     virtual s32 func_v13();
+    s32 func_ov005_020d0f64(s32 a1, s32 a2);
+    s32 func_ov005_020d0f78(s32 a1);
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -1123,6 +1162,12 @@ public:
     virtual void func_v10();
     virtual void func_v12();
     virtual s32 func_v13();
+    void func_ov009_020d0c64();
+    void func_ov009_020d0ca8(s32 a1);
+    void func_ov009_020d0e58(s32 a1);
+    void func_ov009_020d29cc(s32 a1);
+    void func_ov009_020d2a44();
+    void func_ov009_020d2ae8(s32 a1, s32 a2, void *a3, s32 a4, s32 a5);
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;
@@ -1313,6 +1358,7 @@ public:
     virtual void func_v10();
     virtual void func_v12();
     virtual s32 func_v13();
+    s32 func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2);
 
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ struct Unkov025_020d04acZ *mUnk_14;

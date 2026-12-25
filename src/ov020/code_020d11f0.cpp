@@ -55,7 +55,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
         } else {
             a0->mUnk_23ac = v5 - 1;
         }
-        func_ov020_020d1d4c((CNameEntryScene *) a0);
+        ((CNameEntryScene *) a0)->func_ov020_020d1d4c();
         func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
         return;
@@ -67,7 +67,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
         } else {
             a0->mUnk_23ac = v7 + 1;
         }
-        func_ov020_020d1d4c((CNameEntryScene *) a0);
+        ((CNameEntryScene *) a0)->func_ov020_020d1d4c();
         func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
         return;
@@ -79,7 +79,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 0;
-            func_ov020_020d1d4c((CNameEntryScene *) a0);
+            ((CNameEntryScene *) a0)->func_ov020_020d1d4c();
             func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;
@@ -88,7 +88,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 1;
-            func_ov020_020d1d4c((CNameEntryScene *) a0);
+            ((CNameEntryScene *) a0)->func_ov020_020d1d4c();
             func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;
@@ -97,7 +97,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 2;
-            func_ov020_020d1d4c((CNameEntryScene *) a0);
+            ((CNameEntryScene *) a0)->func_ov020_020d1d4c();
             func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;
@@ -106,7 +106,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 3;
-            func_ov020_020d1d4c((CNameEntryScene *) a0);
+            ((CNameEntryScene *) a0)->func_ov020_020d1d4c();
             func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;

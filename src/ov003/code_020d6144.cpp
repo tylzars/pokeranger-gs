@@ -114,7 +114,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                     }
                     a->mUnk_2440[i + 4] = func_02018cb0((struct Unk02018cb0X *) &a->mUnk_08, 1, e, f, g, h, k, 1);
                 }
-                func_ov003_020d6a84(this);
+                func_ov003_020d6a84();
                 func_02016d6c((struct Unk02016c84Y *) &a->mUnk_08, 1, 8, 0);
                 a->mUnk_24a8 = 2;
             }
@@ -141,7 +141,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 func_0201734c((struct Unk02016c84Y *) &a->mUnk_08, 1, 0x33, b + 0x90,
                               func_020174a8((struct Unk02016c84Y *) &a->mUnk_08, 1, 0x33));
                 for (i = 0; i < 4; i++) {
-                    func_ov003_020d73f8(this, i);
+                    func_ov003_020d73f8(i);
                 }
                 a->mUnk_24a8 = 3;
             }

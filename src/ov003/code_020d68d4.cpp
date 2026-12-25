@@ -111,20 +111,20 @@ struct Unkov003_0211ad9c_m {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_ov003_020d6a84(CCaptureUpperNormalScreen *a0) {
+void CCaptureUpperNormalScreen::func_ov003_020d6a84() {
     s32 v1;
     s32 v3;
 
     v1 = 0;
-    func_02016704((struct Unk02016704 *) ((s32) a0 + 8), 1, 0x33, v1++, 0x1000115, -1, -1);
-    func_02016750((struct Unk02016750 *) ((s32) a0 + 8), 1, 0x33,
+    func_02016704((struct Unk02016704 *) ((s32) this + 8), 1, 0x33, v1++, 0x1000115, -1, -1);
+    func_02016750((struct Unk02016750 *) ((s32) this + 8), 1, 0x33,
                   (void *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x10000ea, 1), 0x28, 1,
                   3, 1, 0);
-    func_02016dfc((struct Unk02016c84Y *) ((s32) a0 + 8), 1, 0, 1);
+    func_02016dfc((struct Unk02016c84Y *) ((s32) this + 8), 1, 0, 1);
     struct Unkov003_0211ad9c_m *v2 = ((struct Unkov003_0211ad9c_m *) &data_ov003_0211ad9c);
     v3 = 0;
     for (; v3 < 4; v3++) {
-        func_02016704((struct Unk02016704 *) ((s32) a0 + 8), 1, v2->mUnk_18, v1, 0x1000115, -1, -1);
+        func_02016704((struct Unk02016704 *) ((s32) this + 8), 1, v2->mUnk_18, v1, 0x1000115, -1, -1);
         v1++;
         v2++;
     }
@@ -520,20 +520,20 @@ struct Unk0201a5f8_2 {
     /* e0 */ s32 mUnk_e0;
 };
 
-void func_ov003_020d73f8(CCaptureUpperNormalScreen *a0, s32 a1) {
+void CCaptureUpperNormalScreen::func_ov003_020d73f8(s32 a1) {
     struct Unkov003_0211ad9c_m *v1;
     s32 v2;
     s32 v3;
 
     v1 = &((struct Unkov003_0211ad9c_m *) &data_ov003_0211ad9c)[a1];
     for (v2 = 0; v2 < 7; v2++) {
-        v3 = func_02017408((struct Unk02016c84Y *) &a0->mUnk_08, 1, v1->mUnk_00[v2]);
-        func_0201734c((struct Unk02016c84Y *) &a0->mUnk_08, 1, v1->mUnk_00[v2], v3 + 0xf0,
-                      func_020174a8((struct Unk02016c84Y *) &a0->mUnk_08, 1, v1->mUnk_00[v2]));
+        v3 = func_02017408((struct Unk02016c84Y *) &mUnk_08, 1, v1->mUnk_00[v2]);
+        func_0201734c((struct Unk02016c84Y *) &mUnk_08, 1, v1->mUnk_00[v2], v3 + 0xf0,
+                      func_020174a8((struct Unk02016c84Y *) &mUnk_08, 1, v1->mUnk_00[v2]));
         if (a1 == 0) {
-            a0->mUnk_250c[v2] = v3;
+            mUnk_250c[v2] = v3;
         }
     }
-    a0->mUnk_24f0[a1].mUnk_00 = 0;
-    a0->mUnk_24f0[a1].mUnk_02 = a1 * 0xa;
+    mUnk_24f0[a1].mUnk_00 = 0;
+    mUnk_24f0[a1].mUnk_02 = a1 * 0xa;
 }

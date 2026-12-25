@@ -345,8 +345,8 @@ void CEnvEffectMorpthPrimTri::func_v7(struct Unk02033348B *a1) {
     s16 i = func_0203c828_inline(c);
     s32 e = mUnk_ec;
     s32 f = mUnk_f0;
-    s32 g = func_02033c38(this, mUnk_a0->mUnk_20);
-    s32 h = func_02033c38(this, mUnk_a0->mUnk_24);
+    s32 g = func_02033c38(mUnk_a0->mUnk_20);
+    s32 h = func_02033c38(mUnk_a0->mUnk_24);
     mUnk_28[1] = func_020010ec(i, 4);
     struct Unk0203d030B *d = a1->mUnk_48->mUnk_10;
     struct Unk0207638cB b __attribute__((aligned(4)));
@@ -381,8 +381,8 @@ void CEnvEffectMorpthPrimTri::func_v7(struct Unk02033348B *a1) {
     mUnk_154.mUnk_00 = p;
     mUnk_154.mUnk_18 = mUnk_ec;
     mUnk_154.mUnk_1c = mUnk_f0;
-    mUnk_154.mUnk_10 = func_02033c38(this, mUnk_a0->mUnk_20);
-    mUnk_154.mUnk_14 = func_02033c38(this, mUnk_a0->mUnk_24);
+    mUnk_154.mUnk_10 = func_02033c38(mUnk_a0->mUnk_20);
+    mUnk_154.mUnk_14 = func_02033c38(mUnk_a0->mUnk_24);
     mUnk_154.mUnk_58 = func_020010ec(p, 4);
     mUnk_154.mUnk_44 = a1->mUnk_48;
     s32 k = mUnk_154.mUnk_04 * sizeof(struct Unk0203d030B);

@@ -181,9 +181,9 @@ void CSkyMenuState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
             break;
         case 8:
             func_ov003_021092d0(this, mUnk_0c << 4, 16, 10);
-            if (func_0201ceac((struct Unk0201ceacY *) a) == 0 && func_0201cfa4((UnkStruct_020b4da4 *) a) == 0) {
+            if (func_0201ceac((struct Unk0201ceacY *) a) == 0 && ((UnkStruct_020b4da4 *) a)->func_0201cfa4() == 0) {
                 func_0201cec8((struct Unk02006d08 *) a);
-                if (func_0201d5ac((UnkStruct_020b4da4 *) a) == 1) {
+                if (((UnkStruct_020b4da4 *) a)->func_0201d5ac() == 1) {
                     data_020bd518 = mUnk_10[mUnk_fc].mUnk_08;
                     data_020b617c.func_0202208c(0x1c8);
                     p1->mUnk_e50 = 0x1a;

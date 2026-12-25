@@ -106,4 +106,3 @@ extern u8 data_ov002_0212104c[];
 extern u8 data_ov002_02121098[];
 
 void func_ov002_020df450(s32 a0, s32 a1, s32 a2);
-s32 func_ov002_020df634(CFieldToCaptureState *a0, s32 a1);

@@ -50,7 +50,7 @@ struct Unkov003_02125534 *CSkyContext::func_v6(s32 a1) {
         case 3:
             return &data_ov003_021255cc;
         case 4:
-            func_ov003_020d3a5c(mUnk_23b0);
+            ((CCaptureContext *) mUnk_23b0)->func_ov003_020d3a5c();
             return &data_ov003_02125858;
         case 2:
             mUnk_23b0->mUnk_1c = 0;

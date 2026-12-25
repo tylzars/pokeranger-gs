@@ -56,14 +56,14 @@ void func_ov003_020d3254(s32 a0) {
 
     v1 = *(u16 *) ((u8 *) a0 + 0x5c);
     if (v1 == 0) {
-        func_02041eb4((CCaptureBG *) (s32) ((u8 *) &data_020b7b38), 0, 0);
+        ((CCaptureBG *) ((s32) ((u8 *) &data_020b7b38)))->func_02041eb4(0, 0);
         return;
     }
     s32 sp0[4] = {-4096, 0, 4096, 0};
     v2 = (s32) sp0;
     v3 = *(s32 *) ((u8 *) v2 + ((v1 & 3) << 2));
     v4 = *(s32 *) ((u8 *) a0 + 0x58);
-    func_02041eb4((CCaptureBG *) (s32) ((u8 *) &data_020b7b38), 0, (s32) (((s64) v3 * v4 + 0x800) >> 12));
+    ((CCaptureBG *) ((s32) ((u8 *) &data_020b7b38)))->func_02041eb4(0, (s32) (((s64) v3 * v4 + 0x800) >> 12));
     (*(u16 *) ((u8 *) a0 + 0x5c))--;
 }
 
@@ -1235,9 +1235,9 @@ void CCaptureContext::func_v8() {
         v2 = a0->mUnk_48;
         if (v2 == 0 && (a0->mUnk_28 & 4) != 0) {
             func_0202359c((struct Unk0202359cZ *) ((struct Unk020b6468_11 *) &data_020b6468));
-            func_02041d28((CCaptureBG *) ((struct Unk020b7b38_7 *) &data_020b7b38));
+            ((CCaptureBG *) (((struct Unk020b7b38_7 *) &data_020b7b38)))->func_02041d28();
             if (a0->mUnk_200 != 0) {
-                func_02041d28((CCaptureBG *) &a0->mUnk_cc);
+                ((CCaptureBG *) &a0->mUnk_cc)->func_02041d28();
             }
             func_ov003_020e4948(
                 (struct Unkov003_0211e230_32 *) (*(struct Unkov003_0211e224_19 *) &data_ov003_0211e224).mUnk_0c);
@@ -1278,7 +1278,7 @@ void CCaptureContext::func_v10() {
 
 s32 func_020219b4(...);
 
-void func_ov003_020d351c(CCaptureContext *a0, s32 a1) {
+void CCaptureContext::func_ov003_020d351c(s32 a1) {
     struct Unk020b617c_43 *v1;
 
     v1 = (Unk020b617c_43 *) (&data_020b617c);
@@ -1380,7 +1380,7 @@ void func_ov003_020d37a4(struct Unkov003_020d2284 *a0, s32 a1, void *a2) {
     if (v1->mUnk_1ea != 0) {
         return;
     }
-    func_ov003_020f1a0c((CCapturePokemon *) v1);
+    ((CCapturePokemon *) v1)->func_ov003_020f1a0c();
 }
 
 void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0) {
@@ -1391,7 +1391,7 @@ void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0) {
     data_020b7b38.mUnk_04 = 0;
     a0->mUnk_1fe = 0x7fff;
     if (a0->mUnk_1fa == 3) {
-        func_02041b64((CCaptureBG *) a0->mUnk_cc);
+        ((CCaptureBG *) a0->mUnk_cc)->func_02041b64();
     }
     a0->mUnk_200 = 1;
 }
@@ -1407,11 +1407,11 @@ struct Unkov003_020d382cY {
     /* 10 */ struct Unkov003_020d382cZ mUnk_10[1];
 };
 
-s32 func_ov003_020d382c(CCaptureContext *a0) {
+s32 CCaptureContext::func_ov003_020d382c() {
     u8 *gp;
 
-    if ((s32) func_ov003_020d40cc((CCaptureContext *) a0) == 0 ||
-        func_ov003_020d4088((struct Unkov003_020d4088Y *) a0) != 0) {
+    if ((s32)::func_ov003_020d40cc((CCaptureContext *) this) == 0 ||
+        ::func_ov003_020d4088((struct Unkov003_020d4088Y *) this) != 0) {
         return 0;
     }
     gp = (u8 *) &data_020b7c78;
@@ -1502,8 +1502,8 @@ static inline struct Unkov003_020dd790 *func_ov003_020d3a5c_inline(struct Unkov0
 }
 
 // non-matching: order
-void func_ov003_020d3a5c(CCaptureContext *a0) {
-    if (!func_ov003_020d40cc(a0)) {
+void CCaptureContext::func_ov003_020d3a5c() {
+    if (!::func_ov003_020d40cc(this)) {
         return;
     }
     struct Unkov003_020dd790 *p;
@@ -1515,13 +1515,13 @@ void func_ov003_020d3a5c(CCaptureContext *a0) {
         return;
     }
     UnkStruct_ov003_020d3254 *v = (UnkStruct_ov003_020d3254 *) p;
-    if ((a0->mUnk_2d & 1) == 0) {
+    if ((mUnk_2d & 1) == 0) {
         d->mUnk_05 = v->func_v2();
         d->mUnk_06 = v->func_v4();
         d->mUnk_07 = v->func_v6();
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
-        d->mUnk_09 = func_ov003_020d52bc((struct Unkov003_020d52bc *) ((u8 *) a0 + 0x60));
+        d->mUnk_09 = func_ov003_020d52bc((struct Unkov003_020d52bc *) ((u8 *) this + 0x60));
         s32 count = c->mUnk_8a;
         d->mUnk_0a = p->mUnk_8c;
         d->mUnk_0c = count;
@@ -1857,7 +1857,7 @@ s32 func_ov003_020d3d80(struct Unkov003_020d2a30_22 *a0, s32 a1) {
         case 0xb:
             return 1;
         case 7:
-            ((s32(*)(...)) func_ov003_020d3a5c)(a0);
+            ((CCaptureContext *) a0)->func_ov003_020d3a5c();
             return 1;
     }
     return 0;

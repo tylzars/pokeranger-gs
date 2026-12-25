@@ -105,6 +105,7 @@ public:
     virtual void func_v19();
     virtual void func_v20();
     virtual void func_v27(s32 a1);
+    s32 func_0203271c();
 
     /* 0a8 */ struct Unk02032514Y *mUnk_a8;
     /* 0ac */ s32 mUnk_ac;

@@ -475,7 +475,7 @@ void func_0204c16c(struct Unk0204c16c *a0, s32 a1, s32 a2) {
     if (!v1) {
         return;
     }
-    v2 = func_0204df20((CCommuFieldUpperNormal *) v1);
+    v2 = ((CCommuFieldUpperNormal *) v1)->func_0204df20();
     v3 = a0->mUnk_04;
     ((CCommuFieldUpperNormal *) v3)->func_v12(a1 / v2, a2 / v2);
 }
@@ -487,7 +487,7 @@ void func_0204c1c8(struct Unk0204c1c8 *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0204de5c((CCommuFieldUpperNormal *) v1, -1);
+    ((CCommuFieldUpperNormal *) v1)->func_0204de5c(-1);
 }
 
 void func_0204c1e4(struct Unk0204c1e4 *a0) {
@@ -497,7 +497,7 @@ void func_0204c1e4(struct Unk0204c1e4 *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0204df28((CCommuFieldUpperNormal *) v1);
+    ((CCommuFieldUpperNormal *) v1)->func_0204df28();
 }
 
 s32 func_0204c1fc(struct Unk0204c1fcZ *a0, s32 a1) {

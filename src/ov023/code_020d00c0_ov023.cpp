@@ -45,8 +45,6 @@ struct UnkStruct_020287f4;
 struct Unkov023_020d40b8X;
 void func_020225a0(struct Unk02022414 *a0, s32 a1);
 void func_02022d24(struct Unk02022d24Z_2 *a0, struct Unk02022d24Y_2 *a1);
-void func_02022ffc(UnkStruct_020287f4 *a0);
-s32 func_ov023_020d40b8(CWaterShotObjectManage *a0);
 
 Unk020c20cc data_ov023_020d8c80[97] = {
     (Unk020c20cc) func_ov023_020d12f8,
@@ -402,7 +400,7 @@ void func_ov023_020d0690(CWaterContext *a0) {
     a0->mUnk_18.func_02010668(
         (void *) (s32) func_0200e724((struct Unk0200e724Z *) &a0->mUnk_1814, v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
     a0->mUnk_18.mUnk_08 = 0;
-    func_ov023_020d6eec(&a0->mUnk_18, (s32) 0, (s32) 0);
+    ((CWaterPlayer *) &a0->mUnk_18)->func_ov023_020d6eec((s32) 0, (s32) 0);
     v5 = new CPlayerGauge();
     a0->mUnk_1870 = v5;
     a0->mUnk_1870->func_02058300(1, (struct UnkStruct_020dad98 *) &a0->mUnk_1814, 0);
@@ -411,7 +409,7 @@ void func_ov023_020d0690(CWaterContext *a0) {
     v7 = a0->mUnk_18.mUnk_730;
     v6->func_ov002_020d4140_inline(v7);
     a0->mUnk_1870->func_0205a2a8(a0->mUnk_18.mUnk_72c, 0);
-    func_0205a4dc(a0->mUnk_1870, 0, -0xa8000);
+    ((CPlayerGauge *) a0->mUnk_1870)->func_0205a4dc(0, -0xa8000);
     func_0205a38c((struct Unk0205a38cZ *) a0->mUnk_1870,
                   ((struct Unkov023_020d0690T *) data_020bd32c.mUnk_00)->mUnk_3e[data_020bd32c.mUnk_04].mUnk_00);
     v8 = a0->mUnk_1870;
@@ -419,7 +417,7 @@ void func_ov023_020d0690(CWaterContext *a0) {
     v8->func_0205a3a4(1);
     func_0205a828((CPlayerGauge *) v8, 1);
     func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, 0);
-    func_02022ffc((UnkStruct_020287f4 *) &data_020b6468);
+    data_020b6468.func_02022ffc();
 }
 
 extern const u8 data_ov023_020d8878[];
@@ -438,7 +436,7 @@ void func_ov023_020d08c0(CWaterContext *a0) {
     } while (v1 <= 0xa);
     func_0200e724((struct Unk0200e724Z *) v2, 0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     func_ov023_020d33a0((struct Unkov023_020d33a0Z *) a0->mUnk_1864);
-    func_ov023_020d40b8((CWaterShotObjectManage *) a0->mUnk_1868);
+    ((CWaterShotObjectManage *) a0->mUnk_1868)->func_ov023_020d40b8();
     func_ov023_020d7a78((struct Unkov023_020d7a78X *) a0->mUnk_186c, (s32) v2);
     v3 = data_020bd504.mUnk_00;
     func_ov023_020d7e3c((s32) &a0->mUnk_1878, (s32) (v3 + 0x508));

@@ -239,6 +239,7 @@ public:
         mUnk_148.mUnk_18 = a1;
         mUnk_148.mUnk_1c = a2;
     }
+    void func_ov003_020d5604();
 
     /* 004 */ u32 mUnk_04_0 : 1;
     /* 004 */ u32 mUnk_04_1 : 1;

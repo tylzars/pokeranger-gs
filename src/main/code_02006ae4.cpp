@@ -682,20 +682,20 @@ s32 COBJText::func_v6(s32 a1, void *a2) {
     return func_0206ac44((NNSG2dFont *) func_02008fb8((s32) &data_020aa750, (s32) a1), 0, (u8 *) a2, 0);
 }
 
-void func_02007228(COBJText *a0, s32 a1, s32 a2, s32 a3) {
+void COBJText::func_02007228(s32 a1, s32 a2, s32 a3) {
     struct Unk0200696cB *v1;
 
-    if (a1 >= a0->mUnk_10) {
+    if (a1 >= mUnk_10) {
         return;
     }
-    v1 = &a0->mUnk_08[a1];
+    v1 = &mUnk_08[a1];
     v1->mUnk_28 = a2;
     v1->mUnk_2c = a3;
 }
 
-void func_0200724c(COBJText *a0, s32 a1, s32 a2) {
-    if (a1 < a0->mUnk_10) {
-        a0->mUnk_0c[a1].mUnk_14 = a2;
+void COBJText::func_0200724c(s32 a1, s32 a2) {
+    if (a1 < mUnk_10) {
+        mUnk_0c[a1].mUnk_14 = a2;
     }
 }
 

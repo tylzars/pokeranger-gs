@@ -722,7 +722,7 @@ struct Unkov003_020dca70Z {
     /* 272c */ s32 mUnk_272c;
 };
 
-s32 func_ov003_020dca70(CCapturePichuSupportBigIcon *a0) {
+s32 CCapturePichuSupportBigIcon::func_ov003_020dca70() {
     struct Unkov003_020dca70Z *v1;
     s32 v2 __attribute__((aligned(4)));
 
@@ -1093,7 +1093,7 @@ void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1) {
     }
     v1 = &a0->mUnk_170;
     ((UnkVirtuals *) v1)->func_v2(0x100);
-    func_ov003_020e725c((CCaptureCircle *) a0->mUnk_1d4, 0x100);
+    ((CCaptureCircle *) a0->mUnk_1d4)->func_ov003_020e725c(0x100);
     func_ov003_020e78a0(a0->mUnk_210);
     a0->mUnk_15a = 0;
     a0->mUnk_23f = 0;

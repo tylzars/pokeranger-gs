@@ -111,6 +111,8 @@ public:
     virtual void func_v10();
     virtual void func_v11(s32 a1, s32 a2);
     virtual void func_v12(s32 a1);
+    void func_02006544(s32 a1, s32 a2, s32 a3);
+    void func_02006818(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
 
     /* 04 */ struct Unk0200696cB *mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -161,7 +163,4 @@ s32 func_02006448(s8 *a0, u8 *a1, s32 a2);
 CBGText *func_020064ac(CBGText *a0);
 void **func_020064c4(void **a0);
 void func_0200650c(struct Unk020064c4_2 *a0);
-void func_02006544(CBGText *a0, s32 a1, s32 a2, s32 a3);
 void func_02006540(void);
-void func_02006818(CBGText *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
-                   s32 a11);

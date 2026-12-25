@@ -90,7 +90,7 @@ void func_0204e650(struct Unk0204e650Z *a0, char *a1, s32 a2, s32 a3, s32 a4) {
     v1 = v4->func_0200918c(0x1000112, 8);
     v2 = data_020a7eb4;
     v3 = a3 == 0 ? v4->func_0200918c(0x1000112, a2 + 5) : v4->func_0200918c(0x1000112, a2 + 2);
-    switch (func_0205eb40(&data_020bd32c)) {
+    switch (data_020bd32c.func_0205eb40()) {
         case 1:
         case 3:
             if (a3 == 0) {

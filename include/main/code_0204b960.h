@@ -183,6 +183,11 @@ public:
     virtual void func_v11();
     virtual void func_v12(s32 a1, s32 a2);
     virtual void func_v13(s32 a1);
+    void func_0204d638(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_0204de5c(s32 a1);
+    s32 func_0204df20();
+    void func_0204df28();
+    s32 func_0204e0f8(s32 a1);
 
     /* 004 */ UnkStruct_020422a4 *mUnk_04;
     /* 008 */ struct Unk0201a5f8 *mUnk_08;

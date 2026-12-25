@@ -1163,7 +1163,7 @@ void func_ov002_020fe19c(struct Unk020108b8_2_j *a0) {
     }
     struct Unk020400b0_2 *v1 = (struct Unk020400b0_2 *) func_0203fdd8(
         (struct Unk0203f8f4Z *) &(*(struct Unkov002_021260e0_2 **) &data_ov002_021260e0)->mUnk_2fc.mUnk_1c78, 6);
-    func_020403a0((CMapPlacementDataLayerRunawayPoint *) v1, a0->mUnk_bd2, a0->mUnk_bd3);
+    ((CMapPlacementDataLayerRunawayPoint *) v1)->func_020403a0(a0->mUnk_bd2, a0->mUnk_bd3);
     a0->mUnk_bd3 = -1;
 }
 

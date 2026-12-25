@@ -436,7 +436,7 @@ void CWaterEnemyObject::func_ov023_020d3c90() {
                             (struct Unkov023_020d5a7cY *) ((s32) &data_ov023_020d9470.mUnk_18 + 0x1dc)) != 1) {
         return;
     }
-    func_ov023_020d6cc8((CWaterPlayer *) ((s32) &data_ov023_020d9470.mUnk_18), 0x30000, 1);
+    ((CWaterPlayer *) (((s32) &data_ov023_020d9470.mUnk_18)))->func_ov023_020d6cc8(0x30000, 1);
 }
 
 struct Unk020114d4_48 {

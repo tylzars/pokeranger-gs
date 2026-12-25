@@ -295,7 +295,7 @@ void func_ov002_020fb42c(struct Unkov002_020fb42cW *a0) {
     }
     a0->mUnk_c04 = new CPokemonSkill;
     func_02052e78((struct Unk02052e78X_2 *) a0->mUnk_c04, 8, (u8 *) (v2 + 0x1edc));
-    func_02053038(a0->mUnk_c04, 0x5c);
+    ((CPokemonSkill *) a0->mUnk_c04)->func_02053038(0x5c);
     a0->mUnk_c04->func_v3((CSkyCapturePokemon *) a0, 0);
     a0->mUnk_c04->mUnk_08 = -0x12c;
 }
@@ -1854,7 +1854,7 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
                 mUnk_b0.func_020139a0_inline();
                 break;
             }
-            for (s32 i = 0; i < func_ov002_020da0e0((CFieldContext *) v1); i++) {
+            for (s32 i = 0; i < ((CFieldContext *) v1)->func_ov002_020da0e0(); i++) {
                 func_ov002_020ff110(i, mUnk_838->mUnk_44);
             }
             if (mUnk_bc8 < 0) {
@@ -2164,7 +2164,7 @@ void func_ov002_020fc708(struct Unkov002_020fc708X *a0, s32 a1) {
                 a0->mUnk_e8 = 0;
                 return;
             }
-            for (v11 = 0; v11 < func_ov002_020da0e0((CFieldContext *) v1); v11++) {
+            for (v11 = 0; v11 < ((CFieldContext *) v1)->func_ov002_020da0e0(); v11++) {
                 func_ov002_020ff110((struct Unkov002_020ff110X *) a0, v11, a0->mUnk_838->mUnk_44);
             }
             if ((a0->mUnk_838->mUnk_1c == 0 ? a0->mUnk_bc8 <= 0 : ((UnkVirtuals *) a0)->func_v13() == 0) == 0) {

@@ -17,6 +17,7 @@ class CPokemonSkill;
 class UnkStruct_02053858;
 class CSkyCapturePokemon;
 
+struct Unk02010668;
 struct CPokemonSkillScriptManage {
     CPokemonSkillScriptManage();
     virtual ~CPokemonSkillScriptManage();
@@ -58,6 +59,12 @@ public:
     virtual void func_v12();
     virtual void func_v13(struct Unk02055da8B *a1);
     virtual s32 func_v14(s32 a1);
+    void func_02053038(s32 a1);
+    void func_020530b4(s32 a1);
+    void func_02053128();
+    void func_0205341c(struct Unk02053650 *a1, s32 a2);
+    void func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3);
+    s32 func_02053768(s32 a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;

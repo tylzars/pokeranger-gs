@@ -23,7 +23,7 @@ static inline void func_ov002_020e0dc4_inline3(struct UnkStruct_020d3894 *a, s32
 
     v.mUnk_00 = b;
     v.mUnk_04 = c;
-    func_ov002_020d3bb0(a, v, d);
+    ((UnkStruct_020d3894 *) a)->func_ov002_020d3bb0(v, d);
 }
 
 // non-matching: regs, sched
@@ -183,7 +183,7 @@ void CFieldGetoffPokemonState::func_v1(CFieldContext *a, s32 b) {
                 data_020b617c.func_02021900(0);
             }
             func_ov002_020f7724(a->func_v11(-1), 0x1cc, 0x18);
-            func_ov002_020d3bc8(&a->mUnk_b0);
+            ((UnkStruct_020d3894 *) &a->mUnk_b0)->func_ov002_020d3bc8();
             break;
     }
 }

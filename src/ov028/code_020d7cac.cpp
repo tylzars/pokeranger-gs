@@ -257,8 +257,8 @@ void CDemoLogoState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d2924_2 *a1 = (struct Unkov028_020d2924_2 *) param_1;
     s32 v1;
 
-    func_ov028_020d8798(this, 1, 0x2566, 0);
-    func_ov028_020d8798(this, 1, 0x2563, 1);
+    func_ov028_020d8798(1, 0x2566, 0);
+    func_ov028_020d8798(1, 0x2563, 1);
     *(vu16 *) 0x5000000 = 0x7fff;
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
@@ -337,7 +337,7 @@ void CDemoLogoState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             }
             func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, 0);
             func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, 0);
-            func_ov028_020d8798(this, 1, 0x2569, 1);
+            func_ov028_020d8798(1, 0x2569, 1);
             *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
             mUnk_08 = 0;
             mUnk_04 = 4;
@@ -402,7 +402,7 @@ void CDemoLogoState::func_v3() {}
 
 void CDemoLogoState::func_v4() {}
 
-void func_ov028_020d8798(CDemoLogoState *a0, s32 a1, s32 a2, s32 a3) {
+void CDemoLogoState::func_ov028_020d8798(s32 a1, s32 a2, s32 a3) {
     struct Unk0200a910 b0;
 
     b0.mUnk_00 = a1 | (a3 << 2);

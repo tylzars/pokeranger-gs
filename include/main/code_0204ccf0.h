@@ -64,7 +64,6 @@ struct Unk0204e640 {
     /* 4 */ struct Unk02018320 *mUnk_04;
 };
 
-void func_0204d638(CCommuFieldUpperNormal *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 struct Unk0204cd84;
 struct Unk0204d668Y;
 

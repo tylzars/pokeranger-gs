@@ -838,7 +838,7 @@ void CFieldMenuSuspendScene::func_v10() {
     func_02009db0(((s32 *) &data_020aa7a0));
     func_0201620c((struct Unk020161dc_5 *) ((struct Unkov016_020d1c20 *) this)->mUnk_10, 1, 0);
     ((Unk0205f6d4 *) ((struct Unkov016_020d1c20 *) this)->mUnk_2398)->func_0205f88c();
-    func_0205e43c(&data_020bd32c, 0, 0);
+    data_020bd32c.func_0205e43c(0, 0);
     func_020228ec((struct Unk020228ec *) (struct Unk020b6208_8 *) func_020227d8(), 0x41);
     func_02002960((*(struct Unk020aa2d4_17 **) &data_020aa2d4), v1, data_ov016_020d217c, 0x9b, data_ov016_020d2110);
     func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_35 *) &data_020b61b0), 0);

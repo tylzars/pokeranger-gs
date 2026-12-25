@@ -224,7 +224,7 @@ void CSignScene::func_v3() {
     func_02020b80((struct Unk02020b80_2 *) &mUnk_10);
     func_020182e8((u8 *) &mUnk_3558);
     func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
-    func_02041d28((CCaptureBG *) &data_020b7b38);
+    ((CCaptureBG *) &data_020b7b38)->func_02041d28();
     func_0200cf7c((struct Unk0200ce64 *) (&data_020ab4a0));
     func_0200d018((struct Unk0200ce64 *) (&data_020ab4a0));
     *(volatile s32 *) 0x4000448 = 1;
@@ -529,6 +529,6 @@ void func_ov007_020d1dd8(struct Unkov007_020d053c *p0) {
             v4 = v2;
             v2 = 0;
         }
-        func_ov007_020d238c(a0, 0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
+        ((CSignScene *) a0)->func_ov007_020d238c(0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
     }
 }

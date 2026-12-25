@@ -212,7 +212,7 @@ s32 CMapPlacementDataLayerStartPoint::func_v0() {
 }
 
 s32 CMapPlacementDataLayerNpc::func_v3(u8 *a1) {
-    func_0203f5b8(this, a1, (struct Unk0203f5b8X *) data_0209c358, 0xc);
+    func_0203f5b8(a1, (struct Unk0203f5b8X *) data_0209c358, 0xc);
 }
 
 s32 CMapPlacementDataLayerNpc::func_v0() {
@@ -220,7 +220,7 @@ s32 CMapPlacementDataLayerNpc::func_v0() {
 }
 
 s32 CMapPlacementDataLayerEnemy::func_v3(u8 *a1) {
-    func_0203f5b8(this, a1, (struct Unk0203f5b8X *) data_0209c370, 0xe);
+    func_0203f5b8(a1, (struct Unk0203f5b8X *) data_0209c370, 0xe);
 }
 
 s32 CMapPlacementDataLayerEnemy::func_v0() {
@@ -228,7 +228,7 @@ s32 CMapPlacementDataLayerEnemy::func_v0() {
 }
 
 s32 CMapPlacementDataLayerObject::func_v3(u8 *a1) {
-    return func_0203f5b8(this, a1, (struct Unk0203f5b8X *) data_0209c38c, 0xb);
+    return func_0203f5b8(a1, (struct Unk0203f5b8X *) data_0209c38c, 0xb);
 }
 
 struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1) {
@@ -262,15 +262,15 @@ struct Unk020400b0B *func_020400b0(struct Unk020400b0 *a0, s32 a1) {
     return 0;
 }
 
-s32 func_020400f8(CMapPlacementDataLayerRunawayPoint *a0, s32 a1) {
+s32 CMapPlacementDataLayerRunawayPoint::func_020400f8(s32 a1) {
     s32 v2;
     struct Unk020400f8B *v3;
     s32 v1;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     v2 = 0;
     if (v1 > 0) {
-        v3 = a0->mUnk_08;
+        v3 = mUnk_08;
         do {
             if (a1 == v3->mUnk_0e) {
                 return v2;
@@ -301,25 +301,25 @@ s32 CMapPlacementDataLayerRunawayPoint::func_v3(u8 *a1) {
     return 1;
 }
 
-s32 func_020401ac(CMapPlacementDataLayerRunawayPoint *a0, s32 a1) {
+s32 CMapPlacementDataLayerRunawayPoint::func_020401ac(s32 a1) {
     s32 v1;
     struct Unk020401acB *v2;
     s32 v3;
     s32 v4;
     struct Unk020401acB *v6;
 
-    v1 = func_020400f8(a0, a1);
+    v1 = ((CMapPlacementDataLayerRunawayPoint *) this)->func_020400f8(a1);
     if (v1 < 0) {
         return -1;
     }
-    v2 = a0->mUnk_0c;
+    v2 = mUnk_0c;
     if (v2[v1].mUnk_00[0] == 0) {
         v3 = 0;
     } else {
         v4 = 0;
         v3 = data_020c20bc_inline(8);
-        v2 = a0->mUnk_0c;
-        v6 = &a0->mUnk_0c[v1];
+        v2 = mUnk_0c;
+        v6 = &mUnk_0c[v1];
         do {
             if (v6->mUnk_00[v3 + 1] == 0) {
                 v3++;
@@ -351,11 +351,11 @@ CMapPlacementDataLayerRunawayPoint::~CMapPlacementDataLayerRunawayPoint() {
     }
 }
 
-void func_02040338(CMapPlacementDataLayerRunawayPoint *a0, s32 a1) {
-    if (!a0->mUnk_0c) {
+void CMapPlacementDataLayerRunawayPoint::func_02040338(s32 a1) {
+    if (!mUnk_0c) {
         return;
     }
-    a0->func_02040360(func_020400f8(a0, a1));
+    func_02040360(((CMapPlacementDataLayerRunawayPoint *) this)->func_020400f8(a1));
 }
 
 void CMapPlacementDataLayerRunawayPoint::func_02040360(s32 a1) {
@@ -372,17 +372,17 @@ void CMapPlacementDataLayerRunawayPoint::func_02040360(s32 a1) {
     }
 }
 
-void func_020403a0(CMapPlacementDataLayerRunawayPoint *a0, s32 a1, s32 a2) {
-    if (!a0->mUnk_0c) {
+void CMapPlacementDataLayerRunawayPoint::func_020403a0(s32 a1, s32 a2) {
+    if (!mUnk_0c) {
         return;
     }
-    func_020403d0(a0, func_020400f8(a0, a1), a2);
+    func_020403d0(((CMapPlacementDataLayerRunawayPoint *) this)->func_020400f8(a1), a2);
 }
 
-void func_020403d0(CMapPlacementDataLayerRunawayPoint *a0, s32 a1, s32 a2) {
+void CMapPlacementDataLayerRunawayPoint::func_020403d0(s32 a1, s32 a2) {
     struct Unk020401acB *v1;
 
-    v1 = a0->mUnk_0c;
+    v1 = mUnk_0c;
     if (!v1) {
         return;
     }

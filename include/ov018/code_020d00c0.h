@@ -27,6 +27,16 @@ public:
     void func_ov018_020d21d4();
     void func_ov018_020d3128();
     void func_ov018_020d3ff0();
+    void func_ov018_020d0a68();
+    void func_ov018_020d0f68();
+    s32 func_ov018_020d1350(s32 a1);
+    s32 func_ov018_020d13b8(s32 a1);
+    void func_ov018_020d2b80();
+    void func_ov018_020d2fe8();
+    void func_ov018_020d34bc();
+    void func_ov018_020d3898();
+    s32 func_ov018_020d3f70(s32 a1);
+    void func_ov018_020d3fcc();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;

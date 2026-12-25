@@ -79,7 +79,7 @@ CWaterShotObjectManage::CWaterShotObjectManage() {
     mUnk_178 = 0;
 }
 
-s32 func_ov023_020d40b8(CWaterShotObjectManage *a0) {
+s32 CWaterShotObjectManage::func_ov023_020d40b8() {
     s32 v1 __attribute__((aligned(4)));
     u32 v2;
     u32 v3;
@@ -87,11 +87,11 @@ s32 func_ov023_020d40b8(CWaterShotObjectManage *a0) {
     CActorEffect *v7;
     u32 v8;
 
-    v1 = (s32) a0->mUnk_08;
+    v1 = (s32) mUnk_08;
     if (v1 == 0) {
         return v1;
     }
-    v2 = a0->mUnk_04;
+    v2 = mUnk_04;
     v3 = 0;
     if (v3 >= v2) {
         return v2;
@@ -108,10 +108,10 @@ s32 func_ov023_020d40b8(CWaterShotObjectManage *a0) {
         v7 = v5;
         v5->mUnk_130 = 0x200;
         v7->func_v7();
-        a0->mUnk_08[v3] = (s32) v5;
+        mUnk_08[v3] = (s32) v5;
         v3++;
-        a0->mUnk_0c = a0->mUnk_0c + 1;
-        v8 = a0->mUnk_04;
+        mUnk_0c = mUnk_0c + 1;
+        v8 = mUnk_04;
     } while (v3 < v8);
     return v8;
 }
@@ -685,12 +685,12 @@ void func_ov023_020d48bc(CWaterShotObject *a0) {
     sp0.mUnk_04 = v2;
     sp0.mUnk_04 = v2 + a0->mUnk_290;
     a0->func_v10(&sp0);
-    func_ov023_020d4bf4(a0);
+    ((CWaterShotObject *) a0)->func_ov023_020d4bf4();
     if (a0->func_ov023_020d4cf8() != 1) {
         return;
     }
     a0->mUnk_270 = a0->mUnk_270 & ~2;
-    func_ov023_020d6cc8((CWaterPlayer *) ((s32) data_ov023_020d9460 + 0x18), a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
+    ((CWaterPlayer *) (((s32) data_ov023_020d9460 + 0x18)))->func_ov023_020d6cc8(a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
     a0->mUnk_26c = 1;
     a0->func_v23(1);
 }
@@ -713,12 +713,12 @@ void func_ov023_020d4968(CWaterShotObject *a0) {
                   (s32) (((s64) a0->mUnk_2a0->mUnk_20 * FX_SinCosTable_[(a0->mUnk_280 >> 4) * 2] + 0x800) >> 12);
     sp0.mUnk_04 = sp0.mUnk_04 + a0->mUnk_290;
     a0->func_v10(&sp0);
-    func_ov023_020d4bf4(a0);
+    ((CWaterShotObject *) a0)->func_ov023_020d4bf4();
     if (a0->func_ov023_020d4cf8() != 1) {
         return;
     }
     a0->mUnk_270 = a0->mUnk_270 & ~2;
-    func_ov023_020d6cc8((CWaterPlayer *) ((s32) data_ov023_020d9460 + 0x18), a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
+    ((CWaterPlayer *) (((s32) data_ov023_020d9460 + 0x18)))->func_ov023_020d6cc8(a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
     a0->mUnk_26c = 1;
     a0->func_v23(1);
 }
@@ -739,7 +739,7 @@ void func_ov023_020d4a74(CWaterShotObject *a0) {
     sp0.mUnk_04 = v2;
     sp0.mUnk_04 = v2 + a0->mUnk_290;
     a0->func_v10(&sp0);
-    func_ov023_020d4bf4(a0);
+    ((CWaterShotObject *) a0)->func_ov023_020d4bf4();
     if ((a0->mUnk_270 & 0x10) != 0) {
         v3 = a0->mUnk_278;
         if (v3 < a0->mUnk_2a0->mUnk_24) {
@@ -764,7 +764,8 @@ void func_ov023_020d4a74(CWaterShotObject *a0) {
     v7 = v6 & ~2;
     if ((v6 & 0x10) != 0) {
         a0->mUnk_270 = v7;
-        func_ov023_020d6cc8((CWaterPlayer *) ((s32) data_ov023_020d9460 + 0x18), a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
+        ((CWaterPlayer *) (((s32) data_ov023_020d9460 + 0x18)))
+            ->func_ov023_020d6cc8(a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
         return;
     }
     a0->mUnk_270 = v7 | 0x10;
@@ -780,20 +781,20 @@ static inline s32 In4bf4(Unk020031ac *p, s32 t, s32 b) {
     }
     return 0;
 }
-void func_ov023_020d4bf4(CWaterShotObject *a0) {
-    s32 h = a0->mUnk_220;
+void CWaterShotObject::func_ov023_020d4bf4() {
+    s32 h = mUnk_220;
     s32 t, b;
     b = (h << 2) + 0x100000;
     t = -h;
-    if ((a0->mUnk_270 & 4) != 0) {
-        if (In4bf4(a0->func_v11(), t, b)) {
+    if ((mUnk_270 & 4) != 0) {
+        if (In4bf4(func_v11(), t, b)) {
             return;
         }
-        a0->func_v23(0);
+        func_v23(0);
         return;
     }
-    if (In4bf4(a0->func_v11(), t, b)) {
-        a0->mUnk_270 |= 4;
+    if (In4bf4(func_v11(), t, b)) {
+        mUnk_270 |= 4;
     }
 }
 

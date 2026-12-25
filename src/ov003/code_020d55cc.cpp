@@ -23,11 +23,12 @@
 #include "unk_virtuals.h"
 #include "ov003/code_020d9970.h"
 #include "ov003/code_020d4908_ov003.h"
+#include "main/code_02010000.h"
 
 UnkStruct_020d5304::~UnkStruct_020d5304() {}
 
-void func_ov003_020d5604(CActor *a0) {
-    *((u8 *) a0 + 0x980) = 0;
+void CActor::func_ov003_020d5604() {
+    *((u8 *) this + 0x980) = 0;
 }
 
 struct Unk0205b3b4_2 {

@@ -35,7 +35,7 @@ void func_ov003_02105720(u8 *a0) {
 }
 
 void func_ov003_0210576c(u8 *a0, s8 *a1) {
-    func_02065970((UnkStruct_02065970 *) (a0 + 0x30));
+    ((UnkStruct_02065970 *) ((a0 + 0x30)))->func_02065970();
     func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1);
 }
 

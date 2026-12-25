@@ -343,6 +343,6 @@ void CStylerCustomScene::func_ov018_020d2198() {
         return;
     }
     func_ov018_020d190c(this, 0, 0);
-    func_ov018_020d2b80(this);
+    func_ov018_020d2b80();
     mUnk_10 = 0;
 }

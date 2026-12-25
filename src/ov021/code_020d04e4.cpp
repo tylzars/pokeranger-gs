@@ -98,7 +98,7 @@ void CNameEntryUsScene::func_v10() {
         ((UnkStruct_02016094 *) &mUnk_14)->func_02016c84(0, 0, 1);
     }
     ((UnkStruct_02016094 *) &mUnk_14)->func_02016900(0, 0);
-    func_ov021_020d1eb4(this);
+    func_ov021_020d1eb4();
     func_ov021_020d1b14();
     func_ov021_020d1b78();
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 25, 26, 5);

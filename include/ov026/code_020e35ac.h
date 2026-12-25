@@ -35,4 +35,3 @@ void func_ov026_020e38c4(struct Unkov026_020e38c4 *a0, s32 a1);
 void func_ov026_020e3d54(s32 a0);
 void func_ov026_020e3ffc(struct Unkov026_020e3ffcY *a0);
 void func_ov026_020e4104(s32 a0);
-void func_ov026_020e4168(CMultiPlayTradeScene *a0);

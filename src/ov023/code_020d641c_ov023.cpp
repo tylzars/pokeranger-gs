@@ -65,7 +65,7 @@ void CWaterPlayer::func_v2(s32 a1) {
     v4 = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08;
     s32 ty = mUnk_1ec + func_v11()->mUnk_04;
     mUnk_1e0 = ty + v4;
-    func_ov023_020d7030(this);
+    func_ov023_020d7030();
     v1 = &mUnk_340;
     v1->func_v0(a1);
     if (mUnk_1d8 & 0x4000000) {
@@ -304,7 +304,7 @@ struct Unkov023_020d6758 {
 };
 
 // non-matching: regs, order
-s32 func_ov023_020d6a74(CWaterPlayer *a0) {
+s32 CWaterPlayer::func_ov023_020d6a74() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -321,47 +321,47 @@ s32 func_ov023_020d6a74(CWaterPlayer *a0) {
     s32 v15;
 
     v1 = 0;
-    v2 = a0->mUnk_724 - 1;
-    a0->mUnk_724 = v2;
+    v2 = mUnk_724 - 1;
+    mUnk_724 = v2;
     if (v2 <= 0) {
-        a0->mUnk_724 = v1;
-        a0->func_v5(1, v1);
-        v3 = a0->mUnk_728;
+        mUnk_724 = v1;
+        func_v5(1, v1);
+        v3 = mUnk_728;
         v4 = FX_SinCosTable_[v3 >> 4 << 1];
-        a0->mUnk_148.mUnk_22 = v3;
-        a0->mUnk_148.mUnk_24 = v4;
-        a0->mUnk_148.mUnk_28 = FX_SinCosTable_[(a0->mUnk_148.mUnk_22 >> 4 << 1) + 1];
-        v5 = a0->mUnk_738 + a0->mUnk_73c;
-        a0->mUnk_738 = v5;
+        mUnk_148.mUnk_22 = v3;
+        mUnk_148.mUnk_24 = v4;
+        mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
+        v5 = mUnk_738 + mUnk_73c;
+        mUnk_738 = v5;
         v6 = v5 - data_ov023_020da470.mUnk_ad4;
         if (data_ov023_020da470.mUnk_860 != 0) {
             v6 = -v6;
         }
         if (v6 >= 0) {
-            a0->mUnk_33c = 0;
+            mUnk_33c = 0;
             v1 = -1;
         } else {
-            a0->mUnk_73c = data_ov023_020d9470.mUnk_1ad4 - v5;
-            a0->mUnk_33c = 3;
+            mUnk_73c = data_ov023_020d9470.mUnk_1ad4 - v5;
+            mUnk_33c = 3;
             v1 = 1;
         }
-        a0->mUnk_718 = 0;
-        v7 = a0->mUnk_738;
-        v8 = a0->func_v11()->mUnk_00;
-        a0->mUnk_b0.mUnk_00 = 1;
-        a0->mUnk_b0.mUnk_14 = v8;
-        a0->mUnk_b0.mUnk_18 = v7;
+        mUnk_718 = 0;
+        v7 = mUnk_738;
+        v8 = func_v11()->mUnk_00;
+        mUnk_b0.mUnk_00 = 1;
+        mUnk_b0.mUnk_14 = v8;
+        mUnk_b0.mUnk_18 = v7;
     } else {
         v9 = v2 << 0xe;
         v10 = FX_SinCosTable_[((u16) (v9 / 0x14) >> 4 << 1) + 1];
-        v11 = a0->mUnk_73c;
+        v11 = mUnk_73c;
         v12 = (s64) v10 * v11;
-        a0->mUnk_718 = (s32) ((v12 + 0x800) >> 12);
-        v14 = a0->mUnk_738 + (a0->mUnk_718);
-        v15 = a0->func_v11()->mUnk_00;
-        a0->mUnk_b0.mUnk_00 = 1;
-        a0->mUnk_b0.mUnk_14 = v15;
-        a0->mUnk_b0.mUnk_18 = v14;
+        mUnk_718 = (s32) ((v12 + 0x800) >> 12);
+        v14 = mUnk_738 + (mUnk_718);
+        v15 = func_v11()->mUnk_00;
+        mUnk_b0.mUnk_00 = 1;
+        mUnk_b0.mUnk_14 = v15;
+        mUnk_b0.mUnk_18 = v14;
     }
     return v1;
 }
@@ -384,7 +384,7 @@ void CWaterPlayer::func_ov023_020d6c0c() {
     }
 }
 
-s32 func_ov023_020d6cc8(CWaterPlayer *a0, s32 a1, s32 a2) {
+s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
     CWaterContext *d;
     s32 v1;
     s32 v2;
@@ -395,51 +395,51 @@ s32 func_ov023_020d6cc8(CWaterPlayer *a0, s32 a1, s32 a2) {
     s32 v7;
     s32 v8;
 
-    if (a0->mUnk_33c == 0) {
-        v1 = a0->mUnk_1d8;
-        if ((v1 & 0x40000000) != 0 && a0->mUnk_72c > 0 && (v1 & 0x10000000) == 0) {
-            a0->mUnk_148.mUnk_22 = a0->mUnk_728 + 0x8000;
-            a0->mUnk_148.mUnk_24 = FX_SinCosTable_[a0->mUnk_148.mUnk_22 >> 4 << 1];
-            a0->mUnk_148.mUnk_28 = FX_SinCosTable_[(a0->mUnk_148.mUnk_22 >> 4 << 1) + 1];
-            a0->mUnk_33c = 2;
-            a0->mUnk_724 = 0x14;
-            a0->mUnk_718 = 0;
-            a0->mUnk_738 = a0->func_v11()->mUnk_04;
-            a0->mUnk_1d8 |= 0x11800000;
-            a0->mUnk_914 = 0x46;
-            func_ov023_020d70bc((struct Unkov023_020d9488_2 *) a0);
+    if (mUnk_33c == 0) {
+        v1 = mUnk_1d8;
+        if ((v1 & 0x40000000) != 0 && mUnk_72c > 0 && (v1 & 0x10000000) == 0) {
+            mUnk_148.mUnk_22 = mUnk_728 + 0x8000;
+            mUnk_148.mUnk_24 = FX_SinCosTable_[mUnk_148.mUnk_22 >> 4 << 1];
+            mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
+            mUnk_33c = 2;
+            mUnk_724 = 0x14;
+            mUnk_718 = 0;
+            mUnk_738 = func_v11()->mUnk_04;
+            mUnk_1d8 |= 0x11800000;
+            mUnk_914 = 0x46;
+            func_ov023_020d70bc((struct Unkov023_020d9488_2 *) this);
             if (a2 != 0) {
-                func_ov023_020d7144((struct Unkov023_020d7144Z *) a0, a2 + 0x64);
+                func_ov023_020d7144((struct Unkov023_020d7144Z *) this, a2 + 0x64);
             }
             d = &data_ov023_020d9470;
             if (data_ov023_020da470.mUnk_860 != 0) {
-                a0->mUnk_73c = a1;
-                a0->func_v5(2, 0);
+                mUnk_73c = a1;
+                func_v5(2, 0);
             } else {
-                a0->mUnk_73c = -a1;
-                a0->func_v5(4, 0);
+                mUnk_73c = -a1;
+                func_v5(4, 0);
             }
-            v2 = a0->mUnk_72c;
+            v2 = mUnk_72c;
             v3 = v2 - a2;
-            a0->mUnk_72c = v3;
+            mUnk_72c = v3;
             if (v3 <= 0) {
-                a0->mUnk_72c = 0;
+                mUnk_72c = 0;
                 d->mUnk_1854 |= 8;
                 data_020b617c.func_0202208c(0x1e);
             } else {
                 data_020b617c.func_0202208c(0x1d);
-                v4 = a0->mUnk_730;
+                v4 = mUnk_730;
                 v5 = v4 * 0x14;
                 v6 = v4 * 0x28;
                 v7 = v5 / 0x64;
                 v8 = v6 / 0x64;
-                if (v2 > v7 && a0->mUnk_72c <= v7) {
+                if (v2 > v7 && mUnk_72c <= v7) {
                     data_020b617c.func_0202208c(0x26);
-                } else if (v2 > v8 && a0->mUnk_72c <= v8) {
+                } else if (v2 > v8 && mUnk_72c <= v8) {
                     data_020b617c.func_0202208c(0x25);
                 }
             }
-            func_0205a2a8(d->mUnk_1870, a0->mUnk_72c, 1);
+            func_0205a2a8(d->mUnk_1870, mUnk_72c, 1);
             return 1;
         }
     }
@@ -449,53 +449,53 @@ s32 func_ov023_020d6cc8(CWaterPlayer *a0, s32 a1, s32 a2) {
 static inline CActor *Get_(CActor *p, s32 i) {
     return i < 2 ? &p[i] : 0;
 }
-void func_ov023_020d6eec(CWaterPlayer *a0, s32 a1, s32 a2) {
-    a0->func_v6();
-    a0->mUnk_33c = 0;
-    a0->func_v5(1, 0);
-    a0->func_02010968(0x2000);
-    a0->func_v9(a1, a2);
-    a0->mUnk_728 = 0;
-    a0->mUnk_72c = data_020bd32c.func_0205c3a4_inline4() & 0xff;
-    a0->mUnk_730 = func_0205d7a0((&data_020bd32c));
-    a0->mUnk_148.mUnk_8a = 1;
-    a0->mUnk_1e4 = 0x7000;
-    a0->mUnk_128 = 1;
-    a0->mUnk_130 = 0x100;
-    func_0204f230(&a0->mUnk_340, (s32) ((u8 *) &data_ov023_020d9470.mUnk_1814), (CActor *) a0, (s32) 0, (s32) 0,
+void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
+    func_v6();
+    mUnk_33c = 0;
+    func_v5(1, 0);
+    func_02010968(0x2000);
+    func_v9(a1, a2);
+    mUnk_728 = 0;
+    mUnk_72c = data_020bd32c.func_0205c3a4_inline4() & 0xff;
+    mUnk_730 = data_020bd32c.func_0205d7a0();
+    mUnk_148.mUnk_8a = 1;
+    mUnk_1e4 = 0x7000;
+    mUnk_128 = 1;
+    mUnk_130 = 0x100;
+    func_0204f230(&mUnk_340, (s32) ((u8 *) &data_ov023_020d9470.mUnk_1814), (CActor *) this, (s32) 0, (s32) 0,
                   (s32) 0x20000);
     for (s32 i = 0; i < 2; i++) {
-        CActor *p = Get_(a0->mUnk_340.mUnk_04, i);
+        CActor *p = Get_(mUnk_340.mUnk_04, i);
         p->mUnk_128 = 1;
         p->mUnk_130 = 0x102;
     }
-    a0->mUnk_740.mUnk_128 = 1;
-    a0->mUnk_740.mUnk_130 = 0x101;
-    func_ov023_020d765c((struct Unkov023_020d765c *) &a0->mUnk_918, (struct Unk0204f230 *) a0, 0x101);
+    mUnk_740.mUnk_128 = 1;
+    mUnk_740.mUnk_130 = 0x101;
+    func_ov023_020d765c((struct Unkov023_020d765c *) &mUnk_918, (struct Unk0204f230 *) this, 0x101);
 }
 
-void func_ov023_020d7030(CWaterPlayer *a0) {
+void CWaterPlayer::func_ov023_020d7030() {
     s32 v1;
 
-    if (a0->mUnk_914 == 0) {
+    if (mUnk_914 == 0) {
         return;
     }
-    func_02011558((struct Unk020114d4 *) &a0->mUnk_148);
-    v1 = a0->mUnk_914 - 1;
-    a0->mUnk_914 = v1;
+    func_02011558((struct Unk020114d4 *) &mUnk_148);
+    v1 = mUnk_914 - 1;
+    mUnk_914 = v1;
     if (v1 >= 0xa) {
         if (v1 % 4 < 2) {
-            a0->mUnk_13c = 6;
+            mUnk_13c = 6;
         } else {
-            a0->mUnk_13c = 0x10;
+            mUnk_13c = 0x10;
         }
     } else {
-        a0->mUnk_1d8 = a0->mUnk_1d8 & ~0x1000000;
-        if (a0->mUnk_914 != 0) {
+        mUnk_1d8 = mUnk_1d8 & ~0x1000000;
+        if (mUnk_914 != 0) {
             return;
         }
-        a0->mUnk_1d8 = a0->mUnk_1d8 & ~0x10000000;
-        func_ov023_020d71b0((struct Unkov023_020d71b0 *) a0);
-        a0->mUnk_13c = 0x1f;
+        mUnk_1d8 = mUnk_1d8 & ~0x10000000;
+        func_ov023_020d71b0((struct Unkov023_020d71b0 *) this);
+        mUnk_13c = 0x1f;
     }
 }

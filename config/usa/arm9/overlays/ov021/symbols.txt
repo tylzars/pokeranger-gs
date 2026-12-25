@@ -17,7 +17,7 @@ _Z19func_ov021_020d1934P17Unkov021_020d1934i kind:function(arm,size=0x1e0) addr:
 _ZN17CNameEntryUsScene19func_ov021_020d1b14Ev kind:function(arm,size=0x64) addr:0x020d1b14
 _Z19func_ov021_020d1b78P17Unkov021_020d1b78 kind:function(arm,size=0x220) addr:0x020d1b78
 _Z19func_ov021_020d1d98P17Unkov021_020d1d98iii kind:function(arm,size=0x11c) addr:0x020d1d98
-_Z19func_ov021_020d1eb4P17CNameEntryUsScene kind:function(arm,size=0x78) addr:0x020d1eb4
+_ZN17CNameEntryUsScene19func_ov021_020d1eb4Ev kind:function(arm,size=0x78) addr:0x020d1eb4
 _Z19func_ov021_020d1f2ci kind:function(arm,size=0x1cc) addr:0x020d1f2c
 _Z19func_ov021_020d20f8P18Unkov021_020d20f8Y kind:function(arm,size=0x290) addr:0x020d20f8
 data_ov021_020d2388 kind:data(any) addr:0x020d2388

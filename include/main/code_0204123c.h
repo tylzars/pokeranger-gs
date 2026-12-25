@@ -79,6 +79,12 @@ public:
     virtual ~CCaptureBG() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    s32 func_020419e8(s32 a1, s32 a2);
+    void func_02041adc();
+    void func_02041b64();
+    void func_02041d28();
+    void func_02041e98(s32 a1);
+    void func_02041eb4(s32 a1, s32 a2);
 
     /* 00c */ CNCGRFile mUnk_0c;
     /* 028 */ CNCLRFile mUnk_28;
@@ -105,10 +111,4 @@ void func_020418ac(struct Unk020418ac *a0);
 void func_020418d4(struct Unk020418d4Y *a0);
 void func_02041998(struct Unk02041998 *a0, s32 a1, s32 a2, s32 a3, u16 a4);
 void func_020419d0(void *a0, s32 a1, s32 a2);
-s32 func_020419e8(CCaptureBG *a0, s32 a1, s32 a2);
-void func_02041adc(CCaptureBG *a0);
-void func_02041b64(CCaptureBG *a0);
-void func_02041d28(CCaptureBG *a0);
-void func_02041e98(CCaptureBG *a0, s32 a1);
-void func_02041eb4(CCaptureBG *a0, s32 a1, s32 a2);
 void func_02041f08(s32 *a0);

@@ -34,11 +34,11 @@ void CStylerCustomScene::func_ov018_020d1420() {
         }
     }
     mUnk_30.func_02016750(0, 0x52, mUnk_23bc->func_0200918c(0x10000e7, 11), 2, 5, 11, 0, 0);
-    func_ov018_020d0a68(this);
+    func_ov018_020d0a68();
     func_ov018_020d0e5c((struct Unkov018_020d0e5cY *) this);
-    func_ov018_020d0f68(this);
+    func_ov018_020d0f68();
     func_ov018_020d190c(this, 0, 0);
-    func_ov018_020d2b80(this);
+    func_ov018_020d2b80();
     mUnk_30.func_02016c84(0, 0x43, 1);
     mUnk_30.func_02016c84(0, 0x44, 3);
     mUnk_30.func_02016d6c(0, 0x43, 0);

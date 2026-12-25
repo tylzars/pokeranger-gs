@@ -26,9 +26,9 @@ void CStylerCustomScene::func_ov018_020d3128() {
     mUnk_30.func_02016750(1, 0x30, (const char *) mUnk_23bc->func_0200918c(0x10000e7, 0x1a), 5, 1, 1, 0, 0);
     mUnk_30.func_02016750(1, 0x31, (const char *) mUnk_23bc->func_0200918c(0x10000e7, 0x1b), 5, 1, 1, 0, 0);
     mUnk_30.func_02016750(1, 0x32, (const char *) mUnk_23bc->func_0200918c(0x10000e7, 0x1c), 5, 1, 1, 0, 0);
-    func_ov018_020d3fcc(this);
-    func_ov018_020d3898(this);
-    func_ov018_020d34bc(this);
+    func_ov018_020d3fcc();
+    func_ov018_020d3898();
+    func_ov018_020d34bc();
 }
 
 struct Unkov018_020d34bcZ {
@@ -39,7 +39,7 @@ struct Unkov018_020d34bcY {
     /* 00 */ s32 mUnk_00[3];
 };
 
-void func_ov018_020d34bc(CStylerCustomScene *a0) {
+void CStylerCustomScene::func_ov018_020d34bc() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -49,27 +49,27 @@ void func_ov018_020d34bc(CStylerCustomScene *a0) {
     s32 v9;
     s32 v11;
 
-    v1 = func_0205d7a0(&data_020bd32c);
+    v1 = data_020bd32c.func_0205d7a0();
     if (v1 < 0x64) {
-        func_02016d6c((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0, 0);
+        func_02016d6c((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0, 0);
     } else {
-        func_02016d6c((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0, 1);
-        func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0, v1 / 0x64);
+        func_02016d6c((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0, 1);
+        func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0, v1 / 0x64);
     }
     v2 = v1 / 0xa;
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 1, v2 % 0xa);
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 2, v1 % 0xa);
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 1, v2 % 0xa);
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 2, v1 % 0xa);
     v3 = func_0205d804((s32) &data_020bd32c);
     if (v3 < 0x64) {
-        func_02016d6c((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 3, 0);
+        func_02016d6c((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 3, 0);
     } else {
-        func_02016d6c((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 3, 1);
-        func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 3, v3 / 0x64);
+        func_02016d6c((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 3, 1);
+        func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 3, v3 / 0x64);
     }
     v4 = v3 / 0xa;
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 4, v4 % 0xa);
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 5, v3 % 0xa);
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 7,
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 4, v4 % 0xa);
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 5, v3 % 0xa);
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 7,
                   *(u8 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
                            (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x42));
     struct Unkov018_020d34bcZ sp18 = {0, 20, 40, 50};
@@ -77,21 +77,21 @@ void func_ov018_020d34bc(CStylerCustomScene *a0) {
                                             (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x43)
                                    << 2));
     if (v6 < 0xa) {
-        func_02016d6c((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 8, 0);
+        func_02016d6c((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 8, 0);
     } else {
-        func_02016d6c((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 8, 1);
-        func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 8, v6 / 0xa);
+        func_02016d6c((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 8, 1);
+        func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 8, v6 / 0xa);
     }
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 9, v6 % 0xa);
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 9, v6 % 0xa);
     struct Unkov018_020d34bcY spc = {166, 133, 100};
     v8 = *(s32 *) ((u8 *) &spc + (*(u8 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
                                            (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x44)
                                   << 2));
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0xb, v8 / 0x64);
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0xb, v8 / 0x64);
     v9 = v8 / 0xa;
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0xd, v9 % 0xa + 0xe);
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0xe, v8 % 0xa + 0xe);
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0xf,
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0xd, v9 % 0xa + 0xe);
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0xe, v8 % 0xa + 0xe);
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0xf,
                   *(u8 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
                            (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x45));
     struct Unkov018_020d34bcY sp0 = {0, 20, 40};
@@ -99,10 +99,10 @@ void func_ov018_020d34bc(CStylerCustomScene *a0) {
                                             (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x46)
                                    << 2));
     if (v11 < 0xa) {
-        func_02016d6c((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0x10, 0);
+        func_02016d6c((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0x10, 0);
     } else {
-        func_02016d6c((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0x10, 1);
-        func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0x10, v11 / 0xa);
+        func_02016d6c((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0x10, 1);
+        func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0x10, v11 / 0xa);
     }
-    func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0x11, v11 % 0xa);
+    func_02016c84((struct Unk02016c84Y *) ((u8 *) this + 0x30), 1, 0x11, v11 % 0xa);
 }

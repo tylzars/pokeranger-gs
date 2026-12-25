@@ -19,7 +19,6 @@ struct Unkov026_020d31b8Z {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void func_ov026_020d289c(CMultiPlayQuestDictionaryScene *a0);
 void func_ov026_020d29ec(struct Unkov026_020d29ecY *a0);
 void func_ov026_020d2b34(struct Unkov026_020d29ec *a0);
 void func_ov026_020d2ba4(struct Unkov026_020d29ec *a0);

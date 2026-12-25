@@ -187,7 +187,7 @@ void CRangerNetScene::func_v23() {
     v16 = a0->mUnk_2424;
     if (v16 != 0) {
         if (v16 != 0) {
-            func_ov027_020d8068((UnkStruct_ov027_020d801c *) v16);
+            ((UnkStruct_ov027_020d801c *) v16)->func_ov027_020d8068();
             func_0200119c((void *) v16);
         }
         a0->mUnk_2424 = 0;
@@ -195,14 +195,14 @@ void CRangerNetScene::func_v23() {
     func_ov027_020d1654();
 }
 
-void func_ov027_020deae8(CMultiPlayMenuScene *a0) {
-    func_02016704((struct Unk02016704 *) &a0->mUnk_10, 0, 5, 0, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_10, 0, 6, 1, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_10, 0, 7, 2, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_10, 0, 8, 3, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_10, 0, 0x1a, 4, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_10, 0, 0x16, 0, 0x1000115, -1, -1);
-    func_02016704((struct Unk02016704 *) &a0->mUnk_10, 1, 0, 0, 0x1000115, -1, -1);
+void CMultiPlayMenuScene::func_ov027_020deae8() {
+    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 5, 0, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 6, 1, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 7, 2, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 8, 3, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x1a, 4, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x16, 0, 0x1000115, -1, -1);
+    func_02016704((struct Unk02016704 *) &mUnk_10, 1, 0, 0, 0x1000115, -1, -1);
 }
 
 void func_ov027_020dec10(void *a0) {

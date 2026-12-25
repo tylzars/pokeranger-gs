@@ -30,7 +30,7 @@ void func_ov030_020d5294(struct Unkov030_020d5294Y *a0, s32 a1, s32 a2, s32 a3) 
 
     v1 = func_ov030_020d0968(data_ov030_020d5ed0, a3);
     if (v1 == 0) {
-        v1 = func_0205e3b0(&data_020bd32c);
+        v1 = data_020bd32c.func_0205e3b0();
     }
     v2 = (struct Unkov003_020d6144W *) func_0205f25c(&data_020bd37c, v1);
     a0->mUnk_c3c = a3;
@@ -74,8 +74,7 @@ CSignRegisterScene::CSignRegisterScene() {}
 CSignRegisterScene::~CSignRegisterScene() {}
 
 void CSignRegisterScene::func_v10() {
-    func_02002960(data_020aa2d4, 0, (u8 *) data_ov030_020d5dfc, 0x2f,
-                  (u8 *) data_ov030_020d5d88);
+    func_02002960(data_020aa2d4, 0, (u8 *) data_ov030_020d5dfc, 0x2f, (u8 *) data_ov030_020d5d88);
     mUnk_14 = (struct Unkov030_020d06dc *) &data_ov030_020d5e30;
     mUnk_10 = (CSignMemoState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(4);
     mUnk_14->mUnk_50 = 4;

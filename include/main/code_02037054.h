@@ -124,6 +124,7 @@ public:
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();
+    void func_02036c80();
 
     /* 3d0 */ u8 pad_3d0[0x8];
     /* 3d8 */ u8 mUnk_3d8;

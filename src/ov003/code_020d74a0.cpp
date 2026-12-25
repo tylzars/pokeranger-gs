@@ -1075,7 +1075,7 @@ s32 CCaptureUpperResultScreen::func_v5() {
         case 2:
             if (func_0201849c((struct Unk0201849cZ *) a0->mUnk_08) != 0) {
                 func_ov003_020d7ff0((struct Unkov003_020d7ff0W *) a0);
-                func_ov003_020d8244((CCaptureUpperResultScreen *) a0);
+                ((CCaptureUpperResultScreen *) a0)->func_ov003_020d8244();
                 v5 = a0->mUnk_2414 * 0x4;
                 a0->mUnk_2390 = (s32) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_08, 1, v5 + 0xa45, v5 + 0xa46,
                                                     v5 + 0xa47, v5 + 0xa48, 3, 1);
@@ -1087,7 +1087,7 @@ s32 CCaptureUpperResultScreen::func_v5() {
                 a0->mUnk_239c = 4;
                 func_02016f68((struct Unk02016c84Y *) a0->mUnk_08, 1, 0x11, (void *) a0->mUnk_2390, 0);
                 func_ov003_020d8404((struct Unkov003_020d8404Y *) a0);
-                func_ov003_020d85b4((CCaptureUpperResultScreen *) a0);
+                ((CCaptureUpperResultScreen *) a0)->func_ov003_020d85b4();
             }
             return 0;
         case 4:
@@ -1285,7 +1285,7 @@ s32 CCaptureUpperResultScreen::func_v7() {
             if (v2->mUnk_f0 != 0) {
                 v2->mUnk_f0 = 0;
                 if (a0->mUnk_23ac < 2) {
-                    func_ov003_020d96ec((CCaptureUpperResultScreen *) a0);
+                    ((CCaptureUpperResultScreen *) a0)->func_ov003_020d96ec();
                 }
             }
             ::func_ov003_020d8628((struct Unkov003_020d8628 *) a0);
@@ -1313,7 +1313,7 @@ s32 CCaptureUpperResultScreen::func_v7() {
             break;
     }
     if ((a0->mUnk_23a4 & 1) != 0) {
-        func_ov003_020d8778((CCaptureUpperResultScreen *) a0);
+        ((CCaptureUpperResultScreen *) a0)->func_ov003_020d8778();
     }
     if ((a0->mUnk_23a4 & 4) != 0) {
         ::func_ov003_020d8ac0((struct Unkov003_020d8ac0 *) a0);

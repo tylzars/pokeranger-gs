@@ -42,7 +42,7 @@ int main(void) {
     func_0200dc5c((struct Unk0200dc5c *) data_020aa0a0.mUnk_00, (s32(*)(...)) func_0203d9bc);
     func_0205f0d0(data_020bd36c);
     func_0200113c(2);
-    func_0205bd10(&data_020bd32c);
+    data_020bd32c.func_0205bd10();
     for (;;) {
         func_0200dc70((s32) data_020aa0a0.mUnk_00);
     }
@@ -100,18 +100,18 @@ void *CHeap::func_v1(s32 a1, s32 a2) {
     return NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) v1, a1, a2);
 }
 
-s32 func_02000e38(CHeap *a0, void *a1) {
-    if (func_02000e68(a0, a1) == 0) {
+s32 CHeap::func_02000e38(void *a1) {
+    if (func_02000e68(a1) == 0) {
         return 0;
     }
-    NNS_FndFreeToExpHeap((NNSFndHeapHandle) a0->mUnk_04, a1);
+    NNS_FndFreeToExpHeap((NNSFndHeapHandle) mUnk_04, a1);
     return 1;
 }
 
-s32 func_02000e68(CHeap *a0, void *a1) {
+s32 CHeap::func_02000e68(void *a1) {
     NNSiFndHeapHead *v1;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (v1 && v1 <= a1 && a1 < v1->mHeapEnd) {
         return 1;
     }
@@ -133,7 +133,7 @@ s32 func_02000e94(struct Unk02000e94 *a0) {
     return (s32) NNS_FndGetTotalFreeSizeForExpHeap((NNSFndHeapHandle) v1);
 }
 
-s32 func_02000eb0(CHeap *a0) {
+s32 CHeap::func_02000eb0() {
     return 1;
 }
 
@@ -167,11 +167,11 @@ s32 func_02000ef8(struct Unk020aa0c8 *a0, void *a1) {
     } else {
         v2 = 0;
     }
-    if (v2 != 0 && func_02000e38(v1, a1) != 0) {
+    if (v2 != 0 && ((CHeap *) v1)->func_02000e38(a1) != 0) {
         return 1;
     }
     for (v3 = 0; v3 < 3; v3++) {
-        if (func_02000e38(a0->mUnk_00[v3], a1) != 0) {
+        if (((CHeap *) a0->mUnk_00[v3])->func_02000e38(a1) != 0) {
             return 1;
         }
     }
@@ -255,7 +255,7 @@ s32 func_02001068(struct Unk020aa0c8 *a0) {
     v1 = 1;
     v2 = 0;
     do {
-        v3 = func_02000eb0(a0->mUnk_00[v2]);
+        v3 = ((CHeap *) a0->mUnk_00[v2])->func_02000eb0();
         v2++;
         v1 &= v3;
     } while (v2 < 4);
@@ -330,7 +330,7 @@ void CPadKey::func_0200126c() {
     mUnk_0d = 4;
 }
 
-s16 *func_02001294(CPadKey *a0) {
+s16 *CPadKey::func_02001294() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -339,26 +339,26 @@ s16 *func_02001294(CPadKey *a0) {
     s32 v6;
     s16 v7;
 
-    v1 = a0->func_v3();
-    v2 = a0->mUnk_04;
+    v1 = func_v3();
+    v2 = mUnk_04;
     v3 = 0;
-    a0->mUnk_06 = v1 & (v1 ^ v2);
-    v4 = a0->mUnk_04;
-    a0->mUnk_08 = v4 & (v1 ^ v4);
-    a0->mUnk_04 = v1;
-    a0->mUnk_0a = v3;
-    v5 = (short *) (a0->mUnk_10);
+    mUnk_06 = v1 & (v1 ^ v2);
+    v4 = mUnk_04;
+    mUnk_08 = v4 & (v1 ^ v4);
+    mUnk_04 = v1;
+    mUnk_0a = v3;
+    v5 = (short *) (mUnk_10);
     while (v3 < 0x10) {
-        v6 = a0->mUnk_04 & (1 << v3);
+        v6 = mUnk_04 & (1 << v3);
         if (v6 != (v2 & (1 << v3))) {
-            a0->mUnk_0a = a0->mUnk_0a | v6;
-            a0->mUnk_10[v3] = a0->mUnk_0c;
+            mUnk_0a = mUnk_0a | v6;
+            mUnk_10[v3] = mUnk_0c;
         } else {
             v7 = v5[v3] - 1;
             v5[v3] = v7;
             if (v7 <= 0) {
-                a0->mUnk_0a = a0->mUnk_0a | (a0->mUnk_04 & (1 << v3));
-                a0->mUnk_10[v3] = a0->mUnk_0d;
+                mUnk_0a = mUnk_0a | (mUnk_04 & (1 << v3));
+                mUnk_10[v3] = mUnk_0d;
             }
         }
         v3++;
@@ -395,8 +395,8 @@ Unk02001420::Unk02001420() {
 Unk02001420::~Unk02001420() {}
 
 void func_02001474(struct Unk02001420 *a0) {
-    func_02001294(&a0->mUnk_00);
-    func_02001294(&a0->mUnk_30);
+    ((CPadKey *) &a0->mUnk_00)->func_02001294();
+    ((CPadKey *) &a0->mUnk_30)->func_02001294();
 }
 
 s32 func_0200148c(struct Unk02001420 *a0) {

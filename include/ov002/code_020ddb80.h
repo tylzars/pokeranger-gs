@@ -79,10 +79,8 @@ void func_ov002_020ddf20(CFieldToCaptureState *a0, s32 a1, s32 a2, s32 a3, s32 a
 s32 func_ov002_020ddf3c(struct Unkov002_020ddf3c *a0, s32 a1);
 s32 func_ov002_020ddfac(struct Unkov002_020ddf3c_m *a0);
 void func_ov002_020de2b0(struct Unkov002_020de2b0 *a0, s32 a1, s32 a2);
-void func_ov002_020de374(CFieldToCaptureState *a0, s32 a1, s32 a2);
 void func_ov002_020de38c(struct Unkov002_020de38cY *a0, s32 a1, s32 a2);
 s32 func_ov002_020de3a8(struct Unkov002_020de3a8 *a0);
-s32 func_ov002_020de3d4(CFieldToCaptureState *a0);
 void func_ov002_020de3e8(struct Unkov002_020de3e8_2 *a0);
 s32 func_ov002_020de4a0(u16 *a0, u16 *a1);
 s32 func_ov002_020de4b8(struct Unkov002_020de4b8Y *a0);

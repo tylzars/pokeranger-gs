@@ -54,6 +54,7 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
+    void func_ov028_020d97d0(struct Unkov028_020d8fd8Z *a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
@@ -122,5 +123,4 @@ public:
     /* 0 */ u8 pad_00[0x10];
 };
 
-void func_ov028_020d97d0(CDemoMenuState *a0, struct Unkov028_020d8fd8Z *a1);
 void func_ov028_020d9950(CDemoGameTitleState *a0, struct Unkov028_020d8fd8Z *a1);

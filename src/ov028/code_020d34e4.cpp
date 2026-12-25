@@ -259,7 +259,7 @@ s32 func_ov028_020d37cc(struct Unkov028_020d37ccZ *a0) {
     if (v2 != 0) {
         v3 = (s32) func_02021700((struct Unk02021700 *) ((*(s32 *) &data_ov028_020dd700) + 0x1e0));
         func_02065940((struct Unk02065940 *) (v2 + 0x22c), (u8 *) (v2 + 0x250), 0x80);
-        func_02065970((UnkStruct_02065970 *) (v2 + 0x22c));
+        ((UnkStruct_02065970 *) ((v2 + 0x22c)))->func_02065970();
         func_020667e0((void *) (v2 + 0x22c), (struct Unk02021700B *) v3, (void *) v1);
     }
     return 0;
@@ -641,31 +641,31 @@ s32 CDemoObjectManage::func_v8() {
     return (s32) new CDemoObject;
 }
 
-s32 func_ov028_020d3e2c(CDemoObjectManage *a0) {
+s32 CDemoObjectManage::func_ov028_020d3e2c() {
     s32 v1;
     u32 v2;
     u32 v3;
     CDemoObject *v4;
     u32 v5;
 
-    v1 = (s32) a0->mUnk_08;
+    v1 = (s32) mUnk_08;
     if (v1 == 0) {
         return v1;
     }
-    v2 = a0->mUnk_04;
+    v2 = mUnk_04;
     v3 = 0;
     if (v3 >= v2) {
         return v2;
     }
     do {
-        v4 = (CDemoObject *) func_02012934((struct Unk02012934B *) a0, 0, 1);
+        v4 = (CDemoObject *) func_02012934((struct Unk02012934B *) this, 0, 1);
         func_ov028_020d4788((struct Unkov028_020d4788 *) v4);
         v4->func_v7();
         v4->mUnk_08 = v3 | 0x10000000;
         v4->mUnk_49c.mUnk_20 = 1;
         v4->mUnk_148.mUnk_8a = 1;
         v4->mUnk_128 = 1;
-        v5 = a0->mUnk_04;
+        v5 = mUnk_04;
         v3++;
     } while (v3 < v5);
     return v5;

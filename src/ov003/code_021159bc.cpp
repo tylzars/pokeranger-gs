@@ -173,7 +173,7 @@ struct Unkov003_02115e80_2 {
 };
 
 void func_ov003_02115e80(struct Unkov003_02115bac_3 *a0, struct Unkov003_02115e80_2 *a1) {
-    func_02007228((COBJText *) &a0->mUnk_1d4, 0, (a1->mUnk_00 >> 0xc) + a0->mUnk_228, (a1->mUnk_04 >> 0xc) + 1);
+    ((COBJText *) &a0->mUnk_1d4)->func_02007228(0, (a1->mUnk_00 >> 0xc) + a0->mUnk_228, (a1->mUnk_04 >> 0xc) + 1);
 }
 
 void CSkyObjMessage::func_ov003_02115eac(struct Unkov003_02106bbc_108 *a1, s32 a2, s32 a3) {

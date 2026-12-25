@@ -300,11 +300,11 @@ s32 func_ov002_0211a830(s32 *a0) {
 }
 
 void func_ov002_0211a84c(void) {
-    func_0201df68(&data_020b4da4);
+    data_020b4da4.func_0201df68();
 }
 
 s32 func_ov002_0211a860(void) {
-    func_0201df70(&data_020b4da4);
+    data_020b4da4.func_0201df70();
     return 0;
 }
 
@@ -459,7 +459,7 @@ s32 func_ov002_0211ab24(void) {
             data_020b617c.func_02021900(0);
         }
         v1->func_v11(-1)->func_ov002_020f7724(0x1cc, 0x18);
-        func_ov002_020d3bc8(&v1->mUnk_b0);
+        ((UnkStruct_020d3894 *) &v1->mUnk_b0)->func_ov002_020d3bc8();
         v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
         v1->mUnk_2184->func_0205a4f4(0);
@@ -537,7 +537,7 @@ s32 func_ov002_0211ad20(void) {
             data_020b617c.func_02021900(0);
         }
         v1->func_v11(-1)->func_ov002_020f7724(0x1cc, 0x18);
-        func_ov002_020d3bc8(&v1->mUnk_b0);
+        ((UnkStruct_020d3894 *) &v1->mUnk_b0)->func_ov002_020d3bc8();
         *(volatile s32 *) &v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
         v1->mUnk_2184->func_0205a4f4(0);
@@ -603,11 +603,11 @@ s32 func_ov002_0211b18c(void) {
 }
 
 void func_ov002_0211b1b4(s32 *a0) {
-    func_0205d4d0(&data_020bd32c, *a0);
+    data_020bd32c.func_0205d4d0(*a0);
 }
 
 s32 func_ov002_0211b1cc(s32 *a0) {
-    func_0205d448(&data_020bd32c, *a0);
+    data_020bd32c.func_0205d448(*a0);
     return 0;
 }
 
@@ -671,7 +671,7 @@ s32 func_ov002_0211b32c(s32 *a0) {
     CFieldContext *v1;
     CFieldContext *v2;
 
-    func_0205c4d4(&data_020bd32c, (char *) *a0, 1);
+    ((Unk020bd32c *) &data_020bd32c)->func_0205c4d4((char *) *a0, 1);
     v1 = data_ov002_021260e0;
     func_0204efdc(&data_020bd2ac, v1->func_v20());
     v2 = data_ov002_021260e0;
@@ -685,7 +685,7 @@ s32 func_ov002_0211b390(s32 *a0) {
     CFieldContext *v1;
     CFieldContext *v2;
 
-    func_0205c4d4(&data_020bd32c, (char *) *a0, 0);
+    ((Unk020bd32c *) &data_020bd32c)->func_0205c4d4((char *) *a0, 0);
     v1 = data_ov002_021260e0;
     func_0204efdc(&data_020bd2ac, v1->func_v20());
     v2 = data_ov002_021260e0;

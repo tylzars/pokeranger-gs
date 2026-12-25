@@ -285,7 +285,7 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
             mUnk_04->func_0201734c(1, v4 + 4, v1, v2);
             func_02016fb8((struct Unk02016c84Y *) mUnk_04, 1, v4 + 0xc, 1);
             mUnk_04->func_0201734c(1, v4 + 0xc, v1 + 0x18, v2);
-            mUnk_04->func_02016d6c(1, v4 + 0x14, func_0205dff8(&data_020bd32c, v11) == 0);
+            mUnk_04->func_02016d6c(1, v4 + 0x14, data_020bd32c.func_0205dff8(v11) == 0);
             mUnk_04->func_0201734c(1, v4 + 0x14, v1 + 0x10, v2 + 4);
             if (v5 == a1) {
                 func_02017090((struct Unk02017090Y *) mUnk_04, 1, v4 + 4);

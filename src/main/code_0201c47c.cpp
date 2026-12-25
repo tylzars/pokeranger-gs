@@ -268,22 +268,23 @@ void func_0201cccc(void *a0, struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4, s3
     }
     v3 = (s32) func_0200918c(&data_020aa770, a1, a2);
     struct Unk0201ccccZ spc = {4, 4, 4, 156, 172, 156};
-    func_02007228((COBJText *) ((s32) a0 + 0x50), *(s32 *) ((u8 *) a0 + 0x3b0), 8,
-                  spc.mUnk_00[*(s32 *) ((u8 *) a0 + 0x3b4)][*(s32 *) ((u8 *) a0 + 0x3b0)]);
+    ((COBJText *) (((s32) a0 + 0x50)))
+        ->func_02007228(*(s32 *) ((u8 *) a0 + 0x3b0), 8,
+                        spc.mUnk_00[*(s32 *) ((u8 *) a0 + 0x3b4)][*(s32 *) ((u8 *) a0 + 0x3b0)]);
     if (*(s32 *) ((u8 *) a0 + 0x3c4) == 1) {
         ((UnkVirtuals *) a0)->func_v7(0, 0);
-        func_02007228((COBJText *) a0, 0, 8, 0x8a);
+        ((COBJText *) a0)->func_02007228(0, 8, 0x8a);
         v5 = (s32) func_0200918c(&data_020aa770, *(struct Unk02026704Y **) ((u8 *) a0 + 0x48),
                                  *(s32 *) ((u8 *) a0 + 0x4c));
         ((UnkVirtuals *) a0)->func_v3(0, 0x24, 0, 1, v5, 1);
     } else {
-        func_02007228((COBJText *) a0, 0, 8, 0xc0);
+        ((COBJText *) a0)->func_02007228(0, 8, 0xc0);
     }
     func_02007ba8((struct Unk02007b08 *) (*(s32 *) ((u8 *) a0 + 0x3b0) * 0x108 + ((s32) a0 + 0x98)), 2, 0, 1,
                   (void *) v3);
     v6 = *(s32 *) ((u8 *) a0 + 0x3b0);
     if (v6 == 2) {
-        func_0200724c((COBJText *) ((s32) a0 + 0x50), v6, 1);
+        ((COBJText *) (((s32) a0 + 0x50)))->func_0200724c(v6, 1);
     }
     func_0201dad8((s32) a0);
     *(s32 *) ((u8 *) a0 + 0x3c4) = 0;

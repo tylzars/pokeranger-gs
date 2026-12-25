@@ -1264,7 +1264,7 @@ s32 func_02063894(CTutorialManage *a0, u8 *a1) {
     MI_CpuFill8(&a0->mUnk_69c, 0, 0x20);
     ((struct Unkov004_022f2d06_2 * (*) (...)) MI_CpuCopy8)(a1, &a0->mUnk_69c, (s32) GetStringLength((const void *) a1));
     func_02065940((struct Unk02065940 *) a0->mUnk_474, (u8 *) a0->mUnk_498, 0x80);
-    func_02065970((UnkStruct_02065970 *) a0->mUnk_474);
+    ((UnkStruct_02065970 *) a0->mUnk_474)->func_02065970();
     v1 = a0->mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {
         func_020667e0(
@@ -1282,7 +1282,7 @@ void func_0206394c(s32 a0, s8 *a1) {
     CTutorialManage *v1 = (CTutorialManage *) a0;
 
     func_02065940((struct Unk02065940 *) v1->mUnk_474, v1->mUnk_498, 0x80);
-    func_02065970((UnkStruct_02065970 *) v1->mUnk_474);
+    ((UnkStruct_02065970 *) v1->mUnk_474)->func_02065970();
     func_02066e08(v1->mUnk_474, (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &v1->mUnk_45c), a1, 0);
 }
 

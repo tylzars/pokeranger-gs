@@ -107,6 +107,8 @@ public:
     virtual void func_v8();
     virtual void func_v9();
     virtual void func_v10();
+    void func_ov003_020d6a84();
+    void func_ov003_020d73f8(s32 a1);
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ Unk0200a910 mUnk_2390;
@@ -169,7 +171,6 @@ struct Unkov003_0211acbc {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-void func_ov003_020d5604(CActor *a0);
 void func_ov003_020d5c00(struct Unkov003_0211e524 *a0, s32 a1);
 s32 func_ov003_020d56f4(struct Unkov003_020d56f4X *a0, s32 a1);
 void func_ov003_020d5c54(struct Unkov003_020d5c54 *a0, s32 a1);

@@ -442,14 +442,14 @@ s32 func_ov018_020d0864(struct Unkov018_020d0864 *a0) {
         case 5:
             if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_15 *) &data_020b61b0), 0) == 0) {
                 if (a0->mUnk_2428 == 1) {
-                    func_0205d734((&data_020bd32c), 0, a0->mUnk_2438);
-                    func_0205d734((&data_020bd32c), 1, a0->mUnk_243c);
-                    func_0205d734((&data_020bd32c), 2, a0->mUnk_2440);
-                    func_0205d734((&data_020bd32c), 3, a0->mUnk_2444);
-                    func_0205d734((&data_020bd32c), 4, a0->mUnk_2448);
-                    func_0205d734((&data_020bd32c), 5, a0->mUnk_244c);
-                    func_0205d734((&data_020bd32c), 6, a0->mUnk_2450);
-                    func_0205d448((&data_020bd32c), a0->mUnk_2454);
+                    data_020bd32c.func_0205d734(0, a0->mUnk_2438);
+                    data_020bd32c.func_0205d734(1, a0->mUnk_243c);
+                    data_020bd32c.func_0205d734(2, a0->mUnk_2440);
+                    data_020bd32c.func_0205d734(3, a0->mUnk_2444);
+                    data_020bd32c.func_0205d734(4, a0->mUnk_2448);
+                    data_020bd32c.func_0205d734(5, a0->mUnk_244c);
+                    data_020bd32c.func_0205d734(6, a0->mUnk_2450);
+                    data_020bd32c.func_0205d448(a0->mUnk_2454);
                     return 1;
                 }
                 func_0205c4b0((&data_020bd32c), 0, 2);

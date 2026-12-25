@@ -100,4 +100,3 @@ struct Unkov002_020d94d0 {
 };
 
 s32 func_ov002_020d9ef4(void);
-s32 func_ov002_020da0e0(CFieldContext *a0);

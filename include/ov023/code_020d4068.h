@@ -29,6 +29,7 @@ class CWaterShotObjectManage : public CActorManage {
 public:
     CWaterShotObjectManage();
     virtual ~CWaterShotObjectManage();
+    s32 func_ov023_020d40b8();
 
     /* 014 */ u8 pad_14[0x4];
     /* 018 */ u8 mUnk_18[0x160];
@@ -114,6 +115,7 @@ public:
     s32 func_ov023_020d4cf8();
     virtual ~CWaterShotObject();
     virtual void func_v2(s32 a1);
+    void func_ov023_020d4bf4();
 
     /* 26c */ s32 mUnk_26c;
     /* 270 */ s32 mUnk_270;
@@ -161,7 +163,6 @@ struct Unkov023_020d45a4Z {
 
 extern struct Unkov023_020d0690V *data_ov023_020d9460;
 
-s32 func_ov023_020d40b8(CWaterShotObjectManage *a0);
 s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2);
 void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct Unkov023_020d4574Z *a3);
@@ -171,4 +172,3 @@ s32 func_ov023_020d45d8(struct Unkov023_020d45d8Y *a0, s32 a1);
 void func_ov023_020d48bc(CWaterShotObject *a0);
 void func_ov023_020d4968(CWaterShotObject *a0);
 void func_ov023_020d4a74(CWaterShotObject *a0);
-void func_ov023_020d4bf4(CWaterShotObject *a0);

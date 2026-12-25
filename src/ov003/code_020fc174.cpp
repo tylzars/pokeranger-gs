@@ -100,10 +100,10 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(struct Unkov003_020fc174B *a1
             }
             break;
         case 2:
-            if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0 && func_0201cfa4(&data_020b4da4) == 0) {
+            if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0 && data_020b4da4.func_0201cfa4() == 0) {
                 c = &data_020b7ad8;
                 b = FALSE;
-                if (func_0201d5ac(&data_020b4da4) == 1) {
+                if (data_020b4da4.func_0201d5ac() == 1) {
                     c->mUnk_04 = 1;
                 } else {
                     c->mUnk_04 = 0;
@@ -135,9 +135,9 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc174(struct Unkov003_020fc174B *a1
             }
             break;
         case 5:
-            if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0 && func_0201cfa4(&data_020b4da4) == 0) {
+            if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0 && data_020b4da4.func_0201cfa4() == 0) {
                 func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
-                if (func_0201d5ac(&data_020b4da4) == 1) {
+                if (data_020b4da4.func_0201d5ac() == 1) {
                     struct Unk0205a3a4Z *b = (struct Unk0205a3a4Z *) data_020bd31c;
 
                     if (b->mUnk_1614 == 2) {

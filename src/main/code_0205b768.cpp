@@ -11,6 +11,7 @@
 #include "mi_dma_itcm.h"
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
+#include "main/code_0205c3a4.h"
 
 s8 *data_020a8890[2] = {(s8 *) data_0209c530, (s8 *) data_0209c524};
 
@@ -141,14 +142,14 @@ s32 func_0205bcd4(void) {
     return v2;
 }
 
-void func_0205bd10(Unk020bd32c *a0) {
+void Unk020bd32c::func_0205bd10() {
     u32 n;
     s32 i;
     s32 j;
     s32 k;
 
-    MI_CpuFill8(a0->mUnk_00, 0, 0x8b9c);
-    a0->mUnk_04 = ~func_02003234(0x20) & 0x1f;
+    MI_CpuFill8(mUnk_00, 0, 0x8b9c);
+    mUnk_04 = ~func_02003234(0x20) & 0x1f;
     func_0205bd10_inline()->mUnk_2c = 0;
     struct Unk020bd320A *b = func_0205bd10_inline();
     b->mUnk_24 = 0x166000;
@@ -183,9 +184,9 @@ void func_0205bd10(Unk020bd32c *a0) {
     func_0205bd10_inline()->mUnk_1ce8 = 0;
     func_0205bd10_inline()->mUnk_1cec = 0;
     func_0205bd10_inline()->mUnk_1df0 = -1;
-    func_0205c2d8(a0);
-    func_0205c310(a0);
-    func_0205c348(a0);
+    func_0205c2d8();
+    func_0205c310();
+    func_0205c348();
     func_0205bd10_inline()->mUnk_1dfc = 0;
     func_0205bd10_inline()->mUnk_1e00 = 0;
     func_0205bd10_inline()->mUnk_1e04 = 0xb33;
@@ -195,14 +196,14 @@ void func_0205bd10(Unk020bd32c *a0) {
         func_0205bd10_inline()->mUnk_04[i] = 0x30;
     }
     func_0205bd10_inline()->mUnk_04[4] = 0;
-    a0->mUnk_08 |= 2;
+    mUnk_08 |= 2;
     for (i = 0; i < 7; i++) {
         func_0205bd10_inline()->mUnk_18bc[i] = 0xff;
     }
     func_0205bd10_inline()->mUnk_18c3 = 0;
-    func_0205df18(a0, 0, 1);
-    func_0205e2f0(a0, 0);
-    func_0205e164(a0, 1, 1, 0);
+    func_0205df18(0, 1);
+    func_0205e2f0(0);
+    func_0205e164(1, 1, 0);
     func_0205bd10_inline()->mUnk_1af0 = 0;
     func_0205bd10_inline()->mUnk_1dc0 = 0;
     func_0205bd10_inline()->mUnk_1af8 = 1;
@@ -216,12 +217,12 @@ void func_0205bd10(Unk020bd32c *a0) {
     for (n = 0; n < 0x1f; n++) {
         func_0205bd10_inline()->mUnk_5d0c[n] = 0;
     }
-    a0->mUnk_18 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_08 &= ~1;
-    a0->mUnk_0c = 0;
-    a0->mUnk_08 &= ~4;
-    a0->mUnk_08 &= ~8;
+    mUnk_18 = 0;
+    mUnk_14 = 0;
+    mUnk_08 &= ~1;
+    mUnk_0c = 0;
+    mUnk_08 &= ~4;
+    mUnk_08 &= ~8;
     func_0205bd10_inline()->mUnk_5d5d = 0;
     func_0205bd10_inline()->mUnk_5d60 = -1;
 }
@@ -243,7 +244,7 @@ void func_0205c260(s32 a0, s32 a1) {
     func_0205bd10_inline()->mUnk_0d = 0;
 }
 
-void func_0205c2d8(Unk020bd32c *a0) {
+void Unk020bd32c::func_0205c2d8() {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = 0;
@@ -253,7 +254,7 @@ void func_0205c2d8(Unk020bd32c *a0) {
     } while (v1 < 0x32);
 }
 
-void func_0205c310(Unk020bd32c *a0) {
+void Unk020bd32c::func_0205c310() {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = 0;
@@ -263,7 +264,7 @@ void func_0205c310(Unk020bd32c *a0) {
     } while (v1 < 0x28);
 }
 
-void func_0205c348(Unk020bd32c *a0) {
+void Unk020bd32c::func_0205c348() {
     s32 v1;
     s32 v2;
 
@@ -284,7 +285,7 @@ s32 func_0205c3c8(Unk020bd32c *a0, s32 a1) {
     return func_0205bd10_inline()->mUnk_1b36[a1];
 }
 
-s32 func_0205c3ec(Unk020bd32c *a0, s32 a1, s32 a2) {
+s32 Unk020bd32c::func_0205c3ec(s32 a1, s32 a2) {
     return func_0205bd10_inline()->mUnk_1b5e[a1][a2];
 }
 

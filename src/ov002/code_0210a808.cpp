@@ -46,7 +46,7 @@ void func_ov002_0210a808(CFieldUpperLobby *a0) {
     s32 v4;
     struct Unkov002_0210a808B *v5;
 
-    v2 = func_0205e3b0(&data_020bd32c);
+    v2 = data_020bd32c.func_0205e3b0();
     v3 = (struct Unkov002_0210a808E *) func_0205f25c(&data_020bd37c, v2);
     v4 = v3->mUnk_40;
     if (v4 == 0xffff) {
@@ -71,7 +71,7 @@ void func_ov002_0210a808(CFieldUpperLobby *a0) {
         v1->mUnk_23ec = 0;
     }
     v1->mUnk_23f0 = func_ov002_0210a808_inline_j()->mUnk_1af0 ^ func_ov002_0210a808_inline_j()->mUnk_1dc0;
-    v4 = func_0205e3d8(&data_020bd32c);
+    v4 = data_020bd32c.func_0205e3d8();
     v5 = func_ov002_0210a808_inline_j()->mUnk_18d0;
     v1->mUnk_23c4 = v5[v4].mUnk_00_4;
     v1->mUnk_23c8 = v5[v4].mUnk_00_8;

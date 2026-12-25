@@ -203,7 +203,5 @@ struct Unk020020a4_2 {
     /* 3c */ struct Unkov003_02113da0_2 mUnk_3c;
 };
 
-void func_ov002_020e2f54(CFieldAuthoringEventState *a0, struct Unk02026704Y *a1, s32 a2);
 void func_ov002_020e2fb0(struct Unkov002_020e2fb0 *a0);
-void func_ov002_020e2fbc(CFieldToCaptureState *a0, u8 *a1);
 void func_ov002_020e38b0(void);

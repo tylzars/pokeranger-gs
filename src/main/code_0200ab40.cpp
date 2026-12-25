@@ -325,7 +325,7 @@ CG2DCell::CG2DCell() {
     mUnk_04 = 0;
     mUnk_08 = 0;
     mUnk_6c = 0;
-    func_0200b908(this);
+    func_0200b908();
     mUnk_70 = 0x1000;
     mUnk_74 = 0x1000;
     mUnk_78 = 0;
@@ -386,7 +386,7 @@ struct At0_ {
     u32 c : 14;
     u32 size : 2;
 };
-s32 func_0200b300(struct CG2DCell *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5) {
+s32 CG2DCell::func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -401,29 +401,29 @@ s32 func_0200b300(struct CG2DCell *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, 
     s32 v12;
 
     v1 = 0;
-    func_0200b908(a0);
-    if (a0->mUnk_00 != 0) {
+    func_0200b908();
+    if (mUnk_00 != 0) {
         struct Unk0200b300V sp14 = *(struct Unk0200b300V *) a5;
-        v4 = a0->mUnk_04;
+        v4 = mUnk_04;
         switch (v4) {
             case 1:
-                v5 = a0->mUnk_08;
+                v5 = mUnk_08;
                 break;
             case 2:
-                v5 = *(*a0->mUnk_10);
-                if ((a0->mUnk_2c->mUnk_04 & 0xff) != 0) {
-                    sp14.mUnk_00 = sp14.mUnk_00 + (a0->mUnk_58 << 0xc);
-                    sp14.mUnk_04 = sp14.mUnk_04 + (a0->mUnk_5a << 0xc);
+                v5 = *(*mUnk_10);
+                if ((mUnk_2c->mUnk_04 & 0xff) != 0) {
+                    sp14.mUnk_00 = sp14.mUnk_00 + (mUnk_58 << 0xc);
+                    sp14.mUnk_04 = sp14.mUnk_04 + (mUnk_5a << 0xc);
                 }
                 break;
             default:
                 return v1;
         }
         v6 = &a2[a3];
-        v1 = func_0200ad34((struct Unk0200ad34 *) a0->mUnk_00, a1, v5, (struct Unk0200ad34_2 *) v6, a4 - a3,
-                           (struct Unk0200b300B *) &sp14, a0->mUnk_7c, a0->mUnk_80, a0->mUnk_84);
-        a0->mUnk_6b = 0;
-        a0->mUnk_6a = v1;
+        v1 = func_0200ad34((struct Unk0200ad34 *) mUnk_00, a1, v5, (struct Unk0200ad34_2 *) v6, a4 - a3,
+                           (struct Unk0200b300B *) &sp14, mUnk_7c, mUnk_80, mUnk_84);
+        mUnk_6b = 0;
+        mUnk_6a = v1;
         v7 = 0;
         v8 = 0;
         if (v1 > 0) {
@@ -468,7 +468,7 @@ s32 func_0200b300(struct CG2DCell *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, 
                 v6++;
             } while (v8 < v1);
         }
-        a0->mUnk_68 = v7;
+        mUnk_68 = v7;
     }
     return v1;
 }

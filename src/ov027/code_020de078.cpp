@@ -111,7 +111,7 @@ void CRangerNetScene::func_v22() {
     func_0200910c(mUnk_2398, 0x01000041);
     mUnk_10.func_02018354(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
     mUnk_10.func_02018354(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
-    func_ov027_020deae8((CMultiPlayMenuScene *) this);
+    func_ov027_020deae8();
     func_ov027_020dec10(this);
     for (s32 v1 = 0; v1 < 4; v1++) {
         mUnk_10.func_02016dfc(0, v1, 3);
@@ -191,7 +191,7 @@ void CRangerNetScene::func_v22() {
     mUnk_2420 = (UnkStruct_ov027_020d68c0 *) v14;
     UnkStruct_ov027_020d801c *v15 = (UnkStruct_ov027_020d801c *) operator new(0x408);
     if (v15 != 0) {
-        v15 = func_ov027_020d801c(v15, this, mUnk_2398);
+        v15 = ((UnkStruct_ov027_020d801c *) v15)->func_ov027_020d801c(this, mUnk_2398);
     }
     mUnk_2424 = v15;
     s32 v17 = 0;

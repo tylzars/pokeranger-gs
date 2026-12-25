@@ -44,32 +44,32 @@ s32 func_02057920(struct Unk02057784 *a0) {
 }
 
 s32 func_0205793c(void) {
-    func_0201d6f4(&data_020b4da4);
+    data_020b4da4.func_0201d6f4();
     return 0;
 }
 
 s32 func_02057954(void) {
-    func_0201d718(&data_020b4da4);
+    data_020b4da4.func_0201d718();
     return 0;
 }
 
 s32 func_0205796c(s32 *a0) {
-    func_0201d73c(&data_020b4da4, *a0);
+    data_020b4da4.func_0201d73c(*a0);
     return 0;
 }
 
 s32 func_02057988(void) {
-    func_0201d76c(&data_020b4da4);
+    data_020b4da4.func_0201d76c();
     return 0;
 }
 
 s32 func_020579a0(s32 *a0) {
-    func_0201d790(&data_020b4da4, *a0);
+    data_020b4da4.func_0201d790(*a0);
     return 0;
 }
 
 s32 func_020579bc(void) {
-    func_0201d7c0(&data_020b4da4);
+    data_020b4da4.func_0201d7c0();
     return 0;
 }
 
@@ -78,11 +78,11 @@ s32 func_020579d4(void) {
 }
 
 void func_020579dc(void) {
-    func_0201cfa4(&data_020b4da4);
+    data_020b4da4.func_0201cfa4();
 }
 
 void func_020579f0(void) {
-    func_0201d5ac(&data_020b4da4);
+    data_020b4da4.func_0201d5ac();
 }
 
 s32 func_02057a04(s32 a0) {

@@ -250,7 +250,7 @@ void func_02046b28(struct Unk02045bb4_2 *a0) {
 
     v1 = (*(struct Unk020b99f4_7 *) &data_020b99f4).mUnk_04;
     v2 = v1->mUnk_00->mUnk_74(v1);
-    if (func_020449d8((UnkStruct_020422a4 *) (*(struct Unk020b99f4_7 *) &data_020b99f4).mUnk_04) != 0) {
+    if (((UnkStruct_020422a4 *) ((*(struct Unk020b99f4_7 *) &data_020b99f4).mUnk_04))->func_020449d8() != 0) {
         (*(struct Unk020b974c_14 *) &data_020b974c).mUnk_194 = 4;
     }
     if (func_020462dc((struct Unk0204537c *) a0) != 0) {
@@ -331,10 +331,10 @@ void func_02046cc4(void) {
     s32 v5;
 
     v3 = &data_020b8878[(v2 = (*(v1 = (*(struct Unk02046cc4U *) &data_020b99f4).mUnk_04))->mUnk_74(v1))];
-    v3->mUnk_08 = func_0205e3b0(&data_020bd32c);
+    v3->mUnk_08 = data_020bd32c.func_0205e3b0();
     ((struct Unk02046cc4W *) data_020b97ec)[v2].mUnk_00 =
         *(u16 *) ((u8 *) (v4 = (struct Unk02046cc4X *) data_020bd32c.mUnk_00) + ((v5 = data_020bd32c.mUnk_04) << 2) +
-                  (func_0205e3d8(&data_020bd32c) << 1) + 0x18d0);
+                  (data_020bd32c.func_0205e3d8() << 1) + 0x18d0);
     data_020b97ee[v2].mUnk_00 = *(s32 *) ((u8 *) v4 + (v5 << 2) + 0x1af8) ^ *(s32 *) ((u8 *) v4 + (v5 << 2) + 0x1db8);
     v3->mUnk_0a = (u32) (v4->mUnk_00[v5] << 0x1f) >> 0x1f;
 }
@@ -395,7 +395,7 @@ void func_02046e7c(s32 a0, s32 a1) {
     if (a1 == 0) {
         return;
     }
-    func_ov026_020dfdc0((CMultiPlayQuestFailureScene *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20));
+    ((CMultiPlayQuestFailureScene *) a1)->func_ov026_020dfdc0(*(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20));
     func_ov026_020d201c((s32 *) sp4);
     v1 = 0;
     do {
@@ -405,5 +405,5 @@ void func_02046e7c(s32 a0, s32 a1) {
     } while (v1 < 4);
     ((s32(*)(...)) func_ov026_020dfe18)(a1, *(struct Unk02046e7cZ *) ((u8 *) ((s32) sp4)));
     func_ov026_020dfdd8((struct Unkov026_020dfdd8 *) a1, *(u8 *) ((u8 *) ((u8 *) &data_020b974c) + 0x198));
-    func_ov026_020dfe38((CMultiPlayQuestFailureScene *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b974c) + 0x190));
+    ((CMultiPlayQuestFailureScene *) a1)->func_ov026_020dfe38(*(s32 *) ((u8 *) ((u8 *) &data_020b974c) + 0x190));
 }

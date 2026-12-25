@@ -508,7 +508,7 @@ s32 func_02023648(UnkStruct_020287f4 *a0, s32 a1) {
                 a0->mUnk_00[v3]->func_v19();
                 return v3;
             }
-            return func_0202815c(a0, a1, 0x80, 0x80);
+            return ((UnkStruct_020287f4 *) a0)->func_0202815c(a1, 0x80, 0x80);
         }
         func_02025778(a0, a1);
         return func_02024bb0(a0, a1, -1);
@@ -586,7 +586,7 @@ s32 func_020237fc(struct Unk020b6468_11 *a0, UnkStruct_02023088 *a1) {
                 v6 = v8;
                 a0->mUnk_80[v8] = a1->mUnk_02;
             } else {
-                v6 = func_02024b2c((UnkStruct_020287f4 *) a0, a1->mUnk_02, (UnkStruct_02023088 *) a1, v4);
+                v6 = ((UnkStruct_020287f4 *) a0)->func_02024b2c(a1->mUnk_02, (UnkStruct_02023088 *) a1, v4);
             }
         }
         v4++;

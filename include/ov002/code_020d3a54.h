@@ -61,6 +61,8 @@ public:
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v3(CFieldContext *a1);
+    void func_ov002_020d3cf0();
+    void func_ov002_020d3f64();
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -127,12 +129,7 @@ struct Unkov002_021298b0 {
 
 extern struct Unkov002_021298b0 data_ov002_021298b0;
 
-void func_ov002_020d3bb0(struct UnkStruct_020d3894 *a0, const struct Unk020031ac &a1, s32 a2);
-void func_ov002_020d3bc8(struct UnkStruct_020d3894 *a0);
 void func_ov002_020d3be8(struct Unkov002_020d3be8Z *a0, s32 a1, s32 a2, s32 a3);
 void func_ov002_020d3c7c(CFieldTargetLineHandle *a0, struct Unk020031ac *a1);
-void func_ov002_020d3cf0(CFieldTargetLineHandle *a0);
 void func_ov002_020d3d10(s32 a0);
-void func_ov002_020d3f64(CFieldTargetLineHandle *a0);
-void func_ov002_020d3f9c(CFieldContext *a0);
 void func_ov002_020d3fac(void);

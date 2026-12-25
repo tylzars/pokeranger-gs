@@ -34,8 +34,3 @@ struct Unk02056878B {
 };
 
 extern struct Unk020b7c7c data_020bd2c4;
-
-void func_0205341c(CPokemonSkill *a0, struct Unk02053650 *a1, s32 a2);
-s32 func_02053768(CPokemonSkill *a0, s32 a1);
-
-void func_02053650(CPokemonSkill *a0, struct Unk02010668 *a1, s32 a2, s32 a3);

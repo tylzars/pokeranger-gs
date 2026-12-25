@@ -21,12 +21,12 @@ void func_01ff8050(s32 (***a0)(...)) {
     (*(*a0))(a0);
 }
 
-void func_01ff806c(CDLChainProcessor *a0, s32 a1) {
+void CDLChainProcessor::func_01ff806c(s32 a1) {
     struct Unk01ff806c *v2;
     struct Unk0200ce0c *v3;
     struct Unk01ff806cB *v4;
 
-    v2 = a0->mUnk_14;
+    v2 = mUnk_14;
     if (v2 == 0 || v2->mUnk_00 == 0) {
         return;
     }
@@ -37,35 +37,35 @@ void func_01ff806c(CDLChainProcessor *a0, s32 a1) {
     if (v3 == 0) {
         return;
     }
-    v4 = a0->mUnk_20;
+    v4 = mUnk_20;
     if (v4 != 0) {
         v4->mUnk_00[0](v4, v2->mUnk_0c);
     }
     if (a1 != 0) {
-        func_01ff8000(v3, (s32) a0, a0->mUnk_1c, 1);
+        func_01ff8000(v3, (s32) this, mUnk_1c, 1);
         return;
     }
     func_0200ce0c(v3, 0);
 }
 
-void func_01ff80ec(CDLChainProcessor *a0) {
+void CDLChainProcessor::func_01ff80ec() {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     if (v1 == 0) {
         return;
     }
     v2 = v1 - 1;
-    a0->mUnk_10 = v2;
+    mUnk_10 = v2;
     if (v2 == 0) {
-        a0->mUnk_18 = 0;
+        mUnk_18 = 0;
         return;
     }
-    a0->mUnk_14 = a0->mUnk_14 + 1;
-    func_01ff806c(a0, 1);
+    mUnk_14 = mUnk_14 + 1;
+    ((CDLChainProcessor *) this)->func_01ff806c(1);
 }
 
 void CDLChainProcessor::func_v0() {
-    func_01ff80ec(this);
+    func_01ff80ec();
 }

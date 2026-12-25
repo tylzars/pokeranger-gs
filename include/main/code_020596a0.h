@@ -99,6 +99,8 @@ struct CPlayerGauge {
     }
 
     virtual void func_v0(s32 a);
+    void func_02058740();
+    void func_0205a4dc(s32 a1, s32 a2);
 
     /* 0004 */ void *mUnk_04;
     /* 0008 */ s32 mUnk_08[3];

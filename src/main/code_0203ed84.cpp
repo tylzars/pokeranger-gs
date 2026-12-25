@@ -273,7 +273,7 @@ void CMapPlacementDataLayerActor::func_v4() {
     mUnk_04 = 0;
 }
 
-s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, u8 *a1, struct Unk0203f5b8X *a2, s32 a3) {
+s32 CMapPlacementDataLayerActor::func_0203f5b8(u8 *a1, struct Unk0203f5b8X *a2, s32 a3) {
     u8 *v1 = a1;
     s32 v2;
     s32 v4;
@@ -286,9 +286,9 @@ s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, u8 *a1, struct Unk0203f5b8X *
 
     MI_CpuCopy8(v1, &b12, 4);
     v1 += 4;
-    a0->mUnk_08 = (struct Unk020400f8B *) func_020010ec(b12 * sizeof(struct Unk020400f8B), 4);
-    a0->mUnk_04 = b12;
-    MIi_CpuClear16(0, a0->mUnk_08, b12 * sizeof(struct Unk020400f8B));
+    mUnk_08 = (struct Unk020400f8B *) func_020010ec(b12 * sizeof(struct Unk020400f8B), 4);
+    mUnk_04 = b12;
+    MIi_CpuClear16(0, mUnk_08, b12 * sizeof(struct Unk020400f8B));
     for (v2 = 0; v2 < b12; v2++) {
         for (v4 = 0; v4 < a3; v4++) {
             b8 = 0;
@@ -309,52 +309,52 @@ s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, u8 *a1, struct Unk0203f5b8X *
             v1 = v1 + a2[v4].mUnk_01;
             switch (v7) {
                 case 0:
-                    a0->mUnk_08[v2].mUnk_00 = b8;
+                    mUnk_08[v2].mUnk_00 = b8;
                     break;
                 case 1:
-                    a0->mUnk_08[v2].mUnk_02 = b8;
+                    mUnk_08[v2].mUnk_02 = b8;
                     break;
                 case 2:
-                    a0->mUnk_08[v2].mUnk_04 = b8;
+                    mUnk_08[v2].mUnk_04 = b8;
                     break;
                 case 3:
-                    a0->mUnk_08[v2].mUnk_05 = b8;
+                    mUnk_08[v2].mUnk_05 = b8;
                     break;
                 case 4:
-                    a0->mUnk_08[v2].mUnk_06 = b8;
+                    mUnk_08[v2].mUnk_06 = b8;
                     break;
                 case 5:
-                    a0->mUnk_08[v2].mUnk_08 = b8;
+                    mUnk_08[v2].mUnk_08 = b8;
                     break;
                 case 6:
-                    a0->mUnk_08[v2].mUnk_0a = b8;
+                    mUnk_08[v2].mUnk_0a = b8;
                     break;
                 case 7:
-                    a0->mUnk_08[v2].mUnk_0c = b8;
+                    mUnk_08[v2].mUnk_0c = b8;
                     break;
                 case 8:
-                    a0->mUnk_08[v2].mUnk_0e = b8;
+                    mUnk_08[v2].mUnk_0e = b8;
                     break;
                 case 9:
-                    a0->mUnk_08[v2].mUnk_10 = b8;
+                    mUnk_08[v2].mUnk_10 = b8;
                     break;
                 case 0xa:
-                    a0->mUnk_08[v2].mUnk_12 = b8;
+                    mUnk_08[v2].mUnk_12 = b8;
                     break;
                 case 0xb:
-                    a0->mUnk_08[v2].mUnk_14 = b8;
+                    mUnk_08[v2].mUnk_14 = b8;
                     break;
                 case 0xc:
-                    a0->mUnk_08[v2].mUnk_16 = b8;
+                    mUnk_08[v2].mUnk_16 = b8;
                     break;
                 case 0xd:
-                    a0->mUnk_08[v2].mUnk_18 = b8;
+                    mUnk_08[v2].mUnk_18 = b8;
                     break;
                 case 0xe:
-                    a0->mUnk_08[v2].mUnk_1a = b8;
+                    mUnk_08[v2].mUnk_1a = b8;
                     break;
                 case 0xf:
-                    a0->mUnk_08[v2].mUnk_1c = b8;
+                    mUnk_08[v2].mUnk_1c = b8;
                     break;
             }
         }

@@ -18,6 +18,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02003060.h"
 #include "ov002/code_020ed988.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unkov002_0211fb68B_28 {
     /* 00 */ struct Unkov002_02118414 *mUnk_00[8];
@@ -527,7 +528,7 @@ void func_ov002_020d9f5c(struct Unkov002_020d4140_6 *a0, s32 a1) {
                     ((UnkVirtuals *) v4)->func_v40();
                     break;
             }
-            if (func_0205d360(v1, a0->mUnk_1f30, v3) != 0) {
+            if (((Unk020bd32c *) v1)->func_0205d360(a0->mUnk_1f30, v3) != 0) {
                 ((UnkVirtuals *) v4)->func_v7();
             } else {
                 ((UnkVirtuals *) v4)->func_v6();
@@ -570,10 +571,10 @@ void CFieldTargetObject::func_v7() {
     a0->mUnk_850 = a0->mUnk_850 & ~2;
 }
 
-s32 func_ov002_020da0e0(CFieldContext *a0) {
+s32 CFieldContext::func_ov002_020da0e0() {
     CFieldActorManage *v1;
 
-    v1 = a0->mUnk_1f40;
+    v1 = mUnk_1f40;
     return !v1 ? 1 : v1->mUnk_0c;
 }
 

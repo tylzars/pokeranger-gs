@@ -1285,13 +1285,13 @@ CSkyPlayer::CSkyPlayer()
     mUnk_27c = 0;
     mUnk_148.mUnk_8a = 1;
     mUnk_1f4 = 0x7000;
-    mUnk_2b0 = func_0205d7a0(&data_020bd32c);
+    mUnk_2b0 = data_020bd32c.func_0205d7a0();
     mUnk_2ac = ((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline4();
     if (mUnk_2ac > mUnk_2b0) {
         mUnk_2ac = mUnk_2b0;
     }
     mUnk_2b4 = ((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_3e;
-    mUnk_2b8 = func_0205d7fc(&data_020bd32c);
+    mUnk_2b8 = data_020bd32c.func_0205d7fc();
     mUnk_128 = 1;
     mUnk_130 = 0xc00;
     mUnk_280 = 0;

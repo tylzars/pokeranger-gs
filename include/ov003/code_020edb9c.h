@@ -177,6 +177,8 @@ public:
         v1->mUnk_04 = mUnk_702;
         mUnk_298[1].func_020667e0(mUnk_294, data_ov003_0211bc7c);
     }
+    void func_ov003_020f12e0(s32 a1, s32 a2);
+    void func_ov003_020f1a0c();
 
     /* 01e4 */ u16 mUnk_1e4;
     /* 01e6 */ u16 mUnk_1e6;

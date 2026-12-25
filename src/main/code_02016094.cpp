@@ -133,7 +133,7 @@ void func_020163b0(struct Unk020163b0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     v1 = &a0->mUnk_27c[a1];
     v2 = new CBGText;
     v1->mUnk_04 = (struct Unk020064acA *) v2;
-    func_02006544(v2, a6 + (a1 << 2), a4, a5);
+    ((CBGText *) v2)->func_02006544(a6 + (a1 << 2), a4, a5);
     v3 = (CBGText *) v1->mUnk_04;
     v3->func_v2(a2);
     v1->mUnk_3d0 = a3;

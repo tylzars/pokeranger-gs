@@ -375,7 +375,7 @@ void func_ov028_020d6460(CDemoLargeBmpMap *a0, s32 a1, s32 a2) {
     }
     v7 = v4 / 0x20;
     for (v8 = 0; v8 < 0x10; v8++) {
-        func_ov028_020d6bec(a0, v6, v7 + v8, 1);
+        ((CDemoLargeBmpMap *) a0)->func_ov028_020d6bec(v6, v7 + v8, 1);
     }
     a0->mUnk_e1c8 = v6 << 5;
     a0->mUnk_e1cc = v7 << 5;
@@ -458,5 +458,5 @@ void func_ov028_020d65e0(CDemoLargeBmpMap *a0, s32 a1, s32 a2) {
         return;
     }
     v18 = a0->mUnk_e1c8;
-    func_ov028_020d6bec(a0, (s32) (v18 / 0x20), (s32) (v4 / 0x20), (s32) 0);
+    ((CDemoLargeBmpMap *) a0)->func_ov028_020d6bec((s32) (v18 / 0x20), (s32) (v4 / 0x20), (s32) 0);
 }

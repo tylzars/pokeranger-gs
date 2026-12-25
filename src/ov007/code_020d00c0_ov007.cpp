@@ -145,33 +145,33 @@ void CSignScene::func_ov007_020d053c() {
     }
     func_ov007_020d1ebc();
     func_0204efcc(&data_020bd2ac, mUnk_58f8);
-    func_020419e8((CCaptureBG *) &data_020b7b38, 0x1a04, 0x1a05);
+    data_020b7b38.func_020419e8(0x1a04, 0x1a05);
     switch (mUnk_591c) {
         case 0:
-            func_02041e98((CCaptureBG *) &data_020b7b38, func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
             break;
         case 1:
-            func_02041e98((CCaptureBG *) &data_020b7b38, 0x1d);
+            data_020b7b38.func_02041e98(0x1d);
             break;
         case 2:
-            func_02041e98((CCaptureBG *) &data_020b7b38, func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
             break;
         case 3:
-            func_02041e98((CCaptureBG *) &data_020b7b38, 0x1e);
+            data_020b7b38.func_02041e98(0x1e);
             break;
         case 4:
-            func_02041e98((CCaptureBG *) &data_020b7b38, func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
             break;
         case 5:
-            func_02041e98((CCaptureBG *) &data_020b7b38, func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
             break;
         case 6:
-            func_02041e98((CCaptureBG *) &data_020b7b38, func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
             break;
     }
     data_020b7b38.mUnk_132 = 0x4a52;
     if (data_020b7b38.mUnk_12e == 3) {
-        func_02041b64((CCaptureBG *) &data_020b7b38);
+        data_020b7b38.func_02041b64();
     }
     func_ov007_020d1ab4(0);
     mUnk_5928.mUnk_00 = 2;
@@ -243,10 +243,10 @@ void CSignScene::func_v12() {
         func_020091b0(v1, 0x100003f);
         func_020091b0(v1, 0x100010b);
     }
-    func_0201fd58((UnkStruct_0201fa34 *) a0->mUnk_10);
+    ((UnkStruct_0201fa34 *) a0->mUnk_10)->func_0201fd58();
     func_0201fcec((struct Unk0201fcec_2 *) a0->mUnk_10);
     func_02017d5c((struct Unk02017d5cU_2 *) a0->mUnk_3558);
-    func_02041adc((CCaptureBG *) ((u8 *) &data_020b7b38));
+    ((CCaptureBG *) (((u8 *) &data_020b7b38)))->func_02041adc();
     v2 = &a0->mUnk_5a24;
     ((UnkVirtuals *) v2)->func_v4();
     func_0200e588((struct Unk0200e724Z *) a0->mUnk_59e0);

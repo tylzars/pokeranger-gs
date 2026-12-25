@@ -209,8 +209,7 @@ void func_ov003_020dbfcc(struct Unkov003_020dbfccV *a0) {
         if (a0->mUnk_3d0[i].mUnk_0f != 0) {
             s32 n = a0->mUnk_3d0[i].mUnk_18c;
             for (s32 j = 0; j < n; j++) {
-                UnkStruct_02053858 *v8 =
-                    j < a0->mUnk_3d0[i].mUnk_18c ? &a0->mUnk_3d0[i].mUnk_198[j] : 0;
+                UnkStruct_02053858 *v8 = j < a0->mUnk_3d0[i].mUnk_18c ? &a0->mUnk_3d0[i].mUnk_198[j] : 0;
                 s32 v7 = 0;
                 s32 v9 = v8->mUnk_1e6;
                 if (v9 != 0 && v9 != 4) {
@@ -992,13 +991,13 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
                 mUnk_1d8 |= 2;
                 mUnk_1e0 = 0;
                 mUnk_1dc = 5;
-            } else if (!(data_ov003_0211e224.mUnk_00->mUnk_2d & 1) && func_ov003_020dca70(this) == 1) {
+            } else if (!(data_ov003_0211e224.mUnk_00->mUnk_2d & 1) && func_ov003_020dca70() == 1) {
                 func_ov003_020dc8ac(this);
                 mUnk_1dc = 0xa;
             }
             break;
         case 0xa:
-            if (func_v13() == 0 && func_ov003_020dca70(this) == 0) {
+            if (func_v13() == 0 && func_ov003_020dca70() == 0) {
                 func_ov003_020dc808((struct Unkov003_020dc3b0 *) this, 0xb0000);
                 mUnk_1dc = 0xb;
             }

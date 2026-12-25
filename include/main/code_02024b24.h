@@ -17,6 +17,5 @@ struct Unk02029a94Y {
     /* 244 */ struct Unk02029a94Z mUnk_244[1];
 };
 
-s32 func_02024b2c(UnkStruct_020287f4 *a0, s32 a1, UnkStruct_02023088 *a2, s32 a3);
 s32 func_02024bb0(void *a0, s32 a1, s32 a2);
 void *func_02024c78(s32 a0, s32 a1);

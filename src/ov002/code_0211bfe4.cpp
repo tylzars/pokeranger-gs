@@ -609,7 +609,7 @@ s32 func_ov002_0211c58c(void) {
 }
 
 s32 func_ov002_0211c5cc(struct Unkov002_02119644 *a0) {
-    func_02028b70(&data_020b6468, (s32) a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 0, -1);
+    data_020b6468.func_02028b70((s32) a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 0, -1);
     return 0;
 }
 
@@ -666,7 +666,7 @@ s32 func_ov002_0211c694(struct Unkov002_02119644 *a0) {
 }
 
 s32 func_ov002_0211c6cc(s32 *a0) {
-    func_02026ee0(&data_020b6468, *a0, 0);
+    data_020b6468.func_02026ee0(*a0, 0);
     return 0;
 }
 
@@ -875,12 +875,12 @@ s32 func_ov002_0211c870(struct Unkov002_0211c870 *a0) {
 }
 
 s32 func_ov002_0211c904(struct Unkov002_02119644 *a0) {
-    func_02028820(&data_020b6468, (s32) a0->mUnk_00, a0->mUnk_04);
+    data_020b6468.func_02028820((s32) a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211c920(struct Unkov002_02119644 *a0) {
-    func_020288e4(&data_020b6468, a0->mUnk_00, a0->mUnk_04);
+    data_020b6468.func_020288e4(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
@@ -917,7 +917,7 @@ s32 func_ov002_0211c998(s32 *a0) {
 }
 
 s32 func_ov002_0211c9c8(struct Unkov002_02119644 *a0) {
-    func_02028cec(&data_020b6468, (s32) a0->mUnk_00, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_04);
+    data_020b6468.func_02028cec((s32) a0->mUnk_00, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_04);
     return 0;
 }
 
@@ -961,7 +961,7 @@ s32 func_ov002_0211caa0(struct Unkov002_02119644 *a0) {
 }
 
 s32 func_ov002_0211cad8(s32 *a0) {
-    func_02026ee0(&data_020b6468, *a0, 1);
+    data_020b6468.func_02026ee0(*a0, 1);
     return 0;
 }
 
@@ -971,7 +971,7 @@ s32 func_ov002_0211caf8(s32 *a0) {
     s32 v3;
 
     v1 = 1;
-    v2 = func_02028e3c(&data_020b6468, *a0);
+    v2 = data_020b6468.func_02028e3c(*a0);
     if (func_02029d1c(&data_020b6468.mUnk_4e8, v2) == 1 && func_02029f84(&data_020b6468.mUnk_4e8, v2 + 1) == 1) {
         v3 = 1;
     } else {
@@ -984,11 +984,11 @@ s32 func_ov002_0211caf8(s32 *a0) {
 }
 
 void func_ov002_0211cb58(void) {
-    func_0205dd38(&data_020bd32c);
+    data_020bd32c.func_0205dd38();
 }
 
 s32 func_ov002_0211cb6c(struct Unkov002_02119644 *a0) {
-    func_ov002_020e2f54((CFieldAuthoringEventState *) (&data_ov002_02128c10), a0->mUnk_00, a0->mUnk_04);
+    ((CFieldAuthoringEventState *) ((&data_ov002_02128c10)))->func_ov002_020e2f54(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 

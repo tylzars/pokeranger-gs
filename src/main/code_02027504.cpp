@@ -879,7 +879,7 @@ void func_02027504(struct Unk02027504Y *a0, s32 a1) {
                     sp0.mUnk_24 = v17->mUnk_0c;
                     sp0.mUnk_00 = v5;
                     *(Unk02027504S3 *) &sp0.mUnk_30 = *(Unk02027504S3 *) &v17->mUnk_10;
-                    a0->mUnk_00[v14] = (s32) func_02026a44((UnkStruct_020287f4 *) a0, (struct Unk02026a44 *) &sp0);
+                    a0->mUnk_00[v14] = (s32) ((UnkStruct_020287f4 *) a0)->func_02026a44((struct Unk02026a44 *) &sp0);
                     a0->mUnk_80[v14] = sp0.mUnk_1c;
                 }
                 func_0202a190((struct Unk0202a34c *) a0->mUnk_e8.mUnk_400, sp0.mUnk_04);

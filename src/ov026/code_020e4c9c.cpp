@@ -88,7 +88,7 @@ s32 func_ov026_020e4c9c(struct Unkov026_020e4c9cY *a0) {
             }
         } else {
             if (a0->mUnk_2588 != 0) {
-                if (func_020449d8(v2) == 0) {
+                if (((UnkStruct_020422a4 *) v2)->func_020449d8() == 0) {
                     for (v9 = 1; v9 < 4; v9++) {
                         if (v2->vfunc_48(v9) != 0) {
                             v10 = v9;
@@ -279,7 +279,7 @@ void func_ov026_020e5458(CMultiPlayTradeScene *a0, s32 a1) {
     func_020624f8((struct Unk020624bcZ *) a0, 4);
     func_ov026_020d20a4((s32 *) ((u8 *) a0 + 0x2498), a1);
     a0->func_ov026_020e5660(a1 + 3);
-    func_ov026_020e4520(a0);
+    ((CMultiPlayTradeScene *) a0)->func_ov026_020e4520();
     a0->func_ov026_020e4600();
 }
 
@@ -409,7 +409,7 @@ void func_ov026_020e5570(struct Unkov026_020e5570Z *a0, s32 a1) {
         ((CMultiPlayTradeScene *) a0)->func_ov026_020e5660(0xc);
         return;
     }
-    if (func_ov026_020e5a38((CMultiPlayTradeScene *) a0) != 0) {
+    if (((CMultiPlayTradeScene *) a0)->func_ov026_020e5a38() != 0) {
         ((CMultiPlayTradeScene *) a0)
             ->func_ov026_020e5660(func_ov026_020e5758((struct Unkov026_020e5758 *) a0, a1, a0->mUnk_2590));
         return;
@@ -438,12 +438,12 @@ void CMultiPlayTradeScene::func_ov026_020e5660(s32 a1) {
 
     mUnk_2590 = a1;
     if (a1 >= 0 && a1 <= 2) {
-        func_ov026_020e5afc(this, 0);
+        func_ov026_020e5afc(0);
         func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0x29, a1 * 0x4f + 8, 0);
         return;
     }
     if (a1 >= 3 && a1 <= 0xa) {
-        func_ov026_020e5afc(this, 1);
+        func_ov026_020e5afc(1);
         v1 = a1 - 3;
         func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0x2a, v1 % 2 * 0x78 + 8, v1 / 2 * 0x18 + 0x17);
         return;
@@ -454,6 +454,6 @@ void CMultiPlayTradeScene::func_ov026_020e5660(s32 a1) {
     if (a1 > 0xc) {
         return;
     }
-    func_ov026_020e5afc(this, 2);
+    func_ov026_020e5afc(2);
     func_0201734c((struct Unk02016c84Y *) &mUnk_10, 0, 0x2b, (a1 - 0xb) * 0x78 + 0xa, 0x87);
 }

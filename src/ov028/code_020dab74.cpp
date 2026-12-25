@@ -419,10 +419,10 @@ void func_ov028_020db38c(s32 a0) {
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 1, 0xe, 0x1000117);
     v1 = new CBGText();
-    func_02006544(v1, 2, 2, 1);
+    ((CBGText *) v1)->func_02006544(2, 2, 1);
     v1->func_v2(1);
     v2 = new CBGText();
-    func_02006544(v2, 4, 0xf, 1);
+    ((CBGText *) v2)->func_02006544(4, 0xf, 1);
     v2->func_v2(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;
@@ -451,9 +451,9 @@ void func_ov028_020db38c(s32 a0) {
     func_0200a900(&b0);
     func_ov028_020d2854((struct Unkov028_020d2854 *) data_ov028_020dd700.mUnk_00, 0x10000e8);
     v4 = func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x10000e8, 9);
-    func_02006818(v1, 0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
+    ((CBGText *) v1)->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
     v1->func_v3(0, 0x80, 2, 1, v4, 1);
-    func_02006818(v2, 0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
+    ((CBGText *) v2)->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
     v2->func_v3(0, 0x80, 2, 1, v4, 1);
     delete v1;
     delete v2;

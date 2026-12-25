@@ -18,6 +18,7 @@ struct Unkov028_020da8ac;
 struct Unkov028_020da964;
 struct Unkov028_020daed0;
 
+struct Unkov028_020d8fd8Z;
 class CDemoErrorState : public CDemoState {
 public:
     CDemoErrorState();
@@ -27,6 +28,7 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
+    void func_ov028_020da254(struct Unkov028_020d8fd8Z *a1);
 
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -42,7 +44,6 @@ struct Unkov028_020daed0 {
     /* 10d0 */ s32 mUnk_10d0;
 };
 
-void func_ov028_020da254(CDemoErrorState *a0, struct Unkov028_020d8fd8Z *a1);
 s32 func_ov028_020da71c(struct Unkov028_020da71c_2 *a0, s32 a1);
 void func_ov028_020da7e0(s32 *a0);
 s32 func_ov028_020da81c(struct Unkov028_020da81c_2 *a0);

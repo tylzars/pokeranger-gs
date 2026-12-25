@@ -8,6 +8,3 @@ struct Unkov018_020d3f70Z;
 struct Unkov018_020d3f70Z {
     /* 0 */ s32 mUnk_00[7][11];
 };
-
-s32 func_ov018_020d3f70(CStylerCustomScene *a0, s32 a1);
-void func_ov018_020d3fcc(CStylerCustomScene *a0);

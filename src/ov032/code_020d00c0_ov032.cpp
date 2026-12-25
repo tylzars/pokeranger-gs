@@ -153,19 +153,19 @@ void CDownloadMissionStartScene::func_v10() {
     a0->mUnk_14 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
     data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
     for (s32 i = 0; i < 4; i++) {
-        func_0205cb44(player, i);
+        ((Unk020bd32c *) player)->func_0205cb44(i);
     }
     for (s32 i = 0; i < 2; i++) {
-        func_0205cde0(player, 0);
+        ((Unk020bd32c *) player)->func_0205cde0(0);
     }
-    func_0205d3ac(player, func_0205d7a0(player));
+    func_0205d3ac(player, ((Unk020bd32c *) player)->func_0205d7a0());
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
-    func_0205e8b0((&data_020bd32c));
+    data_020bd32c.func_0205e8b0();
     struct Unk0205f364_2 *info =
         (struct Unk0205f364_2 *) func_0205f364((void *) ((u8 *) &data_020bd3f4), a0->mUnk_14 + 0x2d);
     char name[32];
     OS_SPrintf(name, (const char *) data_ov032_020d150c, info->mUnk_08);
-    func_0205c4d4(player, name, 1);
+    ((Unk020bd32c *) player)->func_0205c4d4(name, 1);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2c = info->mUnk_00;
     setPosition(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, info->mUnk_04 << 0xc, info->mUnk_06 << 0xc);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
@@ -346,7 +346,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
             }
             break;
         case 2:
-            func_0205e8b0((&data_020bd32c));
+            data_020bd32c.func_0205e8b0();
             return 1;
         case 3:
             ((s32(*)(...)) func_02022a6c)(func_020227d8(), mUnk_14 + 2);
@@ -484,7 +484,7 @@ void CDownloadMissionEndScene::func_v10() {
         }
         a0->mUnk_420c[i] = data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[i];
     }
-    func_0205e93c((Unk020bd32c *) v2);
+    ((Unk020bd32c *) v2)->func_0205e93c();
     a0->mUnk_422c = data_020bd32c.func_0205c3a4_inline()->mUnk_18c8;
     a0->mUnk_4230[0] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[0];
     a0->mUnk_4230[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[1];

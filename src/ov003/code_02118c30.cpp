@@ -266,7 +266,7 @@ void CStaffrollContext::func_v8(s32 a1) {
     struct Unkov003_0211e4dc *v3;
     u32 v4;
 
-    func_02022f5c(&data_020b6468);
+    data_020b6468.func_02022f5c();
     func_ov003_0210bb3c((struct Unkov003_0210bb3c_2 *) &mUnk_d24);
     v3 = (struct Unkov003_0211e4dc *) &mUnk_e08;
     func_ov003_0210ec64((struct Unkov003_0210ec64 *) mUnk_e54, (struct Unkov003_0211e4dc *) v3);
@@ -492,13 +492,13 @@ void func_ov003_0211929c(struct Unkov003_0211929c *a0, struct Unk02009370 *a1) {
     a0->mUnk_a8 = func_02009370((struct Unk02009370 *) a1);
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xc, 0x1000117);
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 1, 0xc, 0x1000117);
-    func_02006544((CBGText *) a0, 3, 5, 1);
+    ((CBGText *) a0)->func_02006544(3, 5, 1);
     ((UnkVirtuals *) a0)->func_v2(1);
-    func_02006818((CBGText *) a0, 0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
-    func_02006544((CBGText *) &a0->mUnk_4c, 7, 5, 1);
+    ((CBGText *) a0)->func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    ((CBGText *) &a0->mUnk_4c)->func_02006544(7, 5, 1);
     v1 = &a0->mUnk_4c;
     ((UnkVirtuals *) v1)->func_v2(1);
-    func_02006818((CBGText *) &a0->mUnk_4c, 0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    ((CBGText *) &a0->mUnk_4c)->func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
 }
 
 void func_ov003_021193dc(s32 a0) {

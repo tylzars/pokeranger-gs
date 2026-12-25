@@ -170,6 +170,10 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(struct Unkov030_020d05e0 *a1);
+    void func_ov030_020d1564();
+    void func_ov030_020d17ac(struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4);
+    void func_ov030_020d17f8(struct Unk0200a910 *a1);
+    void func_ov030_020d1840(struct Unk0200a910 *a1);
 
     /* 00004 */ s32 mUnk_04;
     /* 00008 */ s32 mUnk_08;
@@ -268,7 +272,3 @@ struct Unkov030_020d5294Y {
 };
 
 extern u8 data_ov030_020d5ed0[];
-
-void func_ov030_020d1564(CSignMemoListState *a0);
-void func_ov030_020d17ac(CSignMemoListState *a0, struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4);
-void func_ov030_020d17f8(CSignMemoListState *a0, struct Unk0200a910 *a1);

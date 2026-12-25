@@ -83,7 +83,7 @@ s32 CMultiPlayTransmissionMenuScene::func_v2() {
 
     v1 = CMultiPlayMenuScene::func_v2();
     v2 = data_020b99f8;
-    if (v2 != 0 && func_020449d8(v2) != 0) {
+    if (v2 != 0 && ((UnkStruct_020422a4 *) v2)->func_020449d8() != 0) {
         data_020b974c.mUnk_194 = mUnk_23c4;
     }
     return v1;

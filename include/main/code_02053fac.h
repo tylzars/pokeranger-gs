@@ -37,6 +37,8 @@ class CSkyCapturePokemon;
 struct Unkov003_020dbfccX;
 struct Unkov003_02107494W;
 
+struct Unk02056f20B;
+struct Unk02056fa4;
 struct Unk02053facY {
     /* 000 */ u8 pad_00[0x16a];
     /* 16a */ u16 mUnk_16a;
@@ -180,6 +182,8 @@ public:
     virtual void func_v24();
     virtual void func_v26();
     virtual void func_v27();
+    void func_02056f20(struct Unk02056f20B *a1);
+    void func_02056fa4(struct Unk02056fa4 *a1);
 
     /* 26c */ struct Unk02056a44Y *mUnk_26c;
     /* 270 */ u8 mUnk_270;

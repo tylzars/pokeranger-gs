@@ -135,7 +135,7 @@ void func_ov026_020e38c4(struct Unkov026_020e38c4 *a0, s32 a1) {
         func_ov026_020e4214((struct Unkov026_020e4214 *) a0);
     }
     func_ov026_020e4424((struct Unkov026_020e4424Z *) a0);
-    func_ov026_020e4520((CMultiPlayTradeScene *) a0);
+    ((CMultiPlayTradeScene *) a0)->func_ov026_020e4520();
     ((CMultiPlayTradeScene *) a0)->func_ov026_020e4600();
     func_ov026_020e4974((s32) a0);
     a0->mUnk_2500 = 0;
@@ -279,7 +279,7 @@ void CMultiPlayTradeScene::func_v22() {
     func_ov026_020e3e88(a0);
     func_ov026_020e3ffc((struct Unkov026_020e3ffcY *) a0);
     func_ov026_020e4104((s32) a0);
-    func_ov026_020e4168((CMultiPlayTradeScene *) a0);
+    ((CMultiPlayTradeScene *) a0)->func_ov026_020e4168();
     func_ov026_020e2cb0((struct Unkov026_020e2cb0Y *) a0->mUnk_23c8, (s32) a0->mUnk_10, (s32 *) a0->mUnk_248c,
                         (s32) a0->mUnk_2484);
     func_02016dfc((struct Unk02016c84Y *) a0->mUnk_10, 0, 5, 1);
@@ -405,11 +405,11 @@ void func_ov026_020e4104(s32 a0) {
     } while (v1 < 8);
 }
 
-void func_ov026_020e4168(CMultiPlayTradeScene *a0) {
+void CMultiPlayTradeScene::func_ov026_020e4168() {
     s32 v1;
 
     for (v1 = 0; v1 < 8; v1++) {
-        func_02016e8c((struct Unk02016c84Y *) &a0->mUnk_10, 0, v1 + 0x2c);
+        func_02016e8c((struct Unk02016c84Y *) &mUnk_10, 0, v1 + 0x2c);
     }
 }
 

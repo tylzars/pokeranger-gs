@@ -95,6 +95,7 @@ public:
     virtual ~CPadKey();
     virtual void func_v2();
     virtual s32 func_v3();
+    s16 *func_02001294();
 
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
@@ -232,6 +233,9 @@ public:
     s32 func_02000dec();
     virtual s32 func_v0(u8 *a1, s32 a2);
     virtual void *func_v1(s32 a1, s32 a2);
+    s32 func_02000e38(void *a1);
+    s32 func_02000e68(void *a1);
+    s32 func_02000eb0();
 
     /* 4 */ NNSiFndHeapHead *mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -291,9 +295,6 @@ s32 func_02000b98(s32 a0);
 const void *func_02000b9c(const void *a0);
 void func_02000d1c(void);
 CHeap *func_02000d88(CHeap *a0);
-s32 func_02000e38(CHeap *a0, void *a1);
-s32 func_02000e68(CHeap *a0, void *a1);
-s32 func_02000eb0(CHeap *a0);
 s32 func_02000eb8(struct Unk02000eb8 *a0, s32 a1);
 void *func_02000edc(struct Unk020aa0c8 *a0, s32 a1, s32 a2);
 s32 func_02000ef8(struct Unk020aa0c8 *a0, void *a1);
@@ -315,7 +316,6 @@ void *func_02001180(s32 a0);
 void func_0200119c(void *a0);
 void func_020011b4(void *a0);
 s32 func_020011cc(s32 a0);
-s16 *func_02001294(CPadKey *a0);
 void func_02001474(struct Unk02001420 *a0);
 void func_02001854(struct Unk02001854 *a0, s32 a1);
 

@@ -83,7 +83,7 @@ s32 CRetryScene::func_v2() {
         case 5:
             if (data_020b61b0.func_02022664(0) == 0 && data_020b61b0.func_02022664(1) == 0) {
                 if (mUnk_14 == 1) {
-                    func_0205e8b0(&data_020bd32c);
+                    data_020bd32c.func_0205e8b0();
                 }
                 return mUnk_14;
             }
@@ -919,7 +919,7 @@ void CRetryScene::func_v10() {
     s32 v2;
 
     v1 = (u32) ((*(struct Unk020bd32c_6 *) &data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x19) >> 0x1f;
-    func_0205bd10((&data_020bd32c));
+    data_020bd32c.func_0205bd10();
     func_02021814((struct Unk02021814Z *) ((struct Unk020b617c_7 *) &data_020b617c));
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);

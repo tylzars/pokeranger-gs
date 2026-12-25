@@ -72,6 +72,7 @@ public:
     BOOL func_ov003_020dc3b0_inline() {
         return mUnk_1e8 != 0;
     }
+    s32 func_ov003_020dca70();
 
     /* 1d4 */ u8 pad_1d4[0x4];
     /* 1d8 */ s32 mUnk_1d8;

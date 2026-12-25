@@ -910,7 +910,7 @@ void func_ov023_020d57e8(struct Unk020108b8_5 *a0) {
     if (func_ov023_020d5a7c((struct Unk020108b8_6 *) a0, (struct Unkov023_020d5a7cY *) &g->mUnk_1dc) != 1) {
         return;
     }
-    func_ov023_020d6cc8((CWaterPlayer *) g, a0->mUnk_2d48->mUnk_28, a0->mUnk_2d4c);
+    ((CWaterPlayer *) g)->func_ov023_020d6cc8(a0->mUnk_2d48->mUnk_28, a0->mUnk_2d4c);
 }
 
 struct Unkov023_020d58a8C {

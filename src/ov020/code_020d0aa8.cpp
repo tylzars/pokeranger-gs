@@ -49,7 +49,7 @@ s32 CNameEntryScene::func_v2() {
             mUnk_23f4 = 4;
             if (mUnk_23a0 > 0) {
                 mUnk_23a0--;
-                func_ov020_020d2100(this);
+                func_ov020_020d2100();
                 v1->func_0202208c(0xe7);
             }
             func_ov020_020d1fe4((struct Unkov020_020d1fe4_2 *) this, mUnk_23a0, -1, -1);

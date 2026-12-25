@@ -223,7 +223,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1f38() {
             if (a) {
                 func_020624f8((struct Unk020624bcZ *) this, 0x16f);
                 if (func_ov026_020e2b70()) {
-                    if (data_020b99f8 != NULL && func_020449d8(data_020b99f8)) {
+                    if (data_020b99f8 != NULL && data_020b99f8->func_020449d8()) {
                         data_020b974c.mUnk_194 = 3;
                     }
                     func_v27(40);

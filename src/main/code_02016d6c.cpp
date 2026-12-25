@@ -293,7 +293,7 @@ void func_0201720c(struct Unk0201720c *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (v2->mUnk_40 != 1) {
         return;
     }
-    func_02007228(v1->mUnk_00, v2->mUnk_38, a3, a4);
+    ((COBJText *) v1->mUnk_00)->func_02007228(v2->mUnk_38, a3, a4);
 }
 
 s32 func_0201725c(struct Unk0201725cV *a0, s32 a1, s32 a2) {

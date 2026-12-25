@@ -14,7 +14,7 @@ void CEnvEffMassPrimBase::func_v5(s32 a1) {
     mUnk_7c = a1;
 }
 
-s32 func_02024b2c(UnkStruct_020287f4 *a0, s32 a1, UnkStruct_02023088 *a2, s32 a3) {
+s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
     s32 v1;
 
     v1 = a1;
@@ -30,7 +30,7 @@ s32 func_02024b2c(UnkStruct_020287f4 *a0, s32 a1, UnkStruct_02023088 *a2, s32 a3
             v1 = 0;
             break;
     }
-    return a0->func_0202730c(v1, a2, a3, 1);
+    return func_0202730c(v1, a2, a3, 1);
 }
 
 s32 func_02024bb0(void *a0, s32 a1, s32 a2) {

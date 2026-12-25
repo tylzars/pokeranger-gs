@@ -161,7 +161,7 @@ void func_02060e54(struct Unk02060e54Z *a0) {
     }
     v2 = func_02060aa8(a0, a0->mUnk_14);
     if (a0->mUnk_14 >= 0x1f4) {
-        v2 = func_0205e3d8(&data_020bd32c) + 1;
+        v2 = data_020bd32c.func_0205e3d8() + 1;
         if (v2 == 0xdf) {
             v2 = 1;
             func_02016750(a0->mUnk_00, v2, 7, func_0200918c(v1, (struct Unk02026704Y *) 0x10000e4, 0x10), 0xe, 0, 7, 0,

@@ -133,5 +133,3 @@ public:
 extern char data_ov003_0211cf2c[];
 extern char data_ov003_0211cf38[];
 extern char data_ov003_0211cf3c[];
-
-void func_ov003_020d351c(CCaptureContext *a, s32 b);

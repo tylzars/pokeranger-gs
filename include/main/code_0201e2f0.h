@@ -63,7 +63,6 @@ struct Unk0201e4f0 {
     /* af0 */ s32 mUnk_af0;
 };
 
-void func_0201e2f0(UnkStruct_0201c520 *a0);
 struct UnkStruct_0201e44c {
     UnkStruct_0201e44c();
     ~UnkStruct_0201e44c();

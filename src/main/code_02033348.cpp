@@ -67,8 +67,8 @@ void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     mUnk_a4 = v9;
     mUnk_80 = 8 << v1->mUnk_20;
     mUnk_84 = 8 << v1->mUnk_24;
-    v2 = func_02033c38(this, v1->mUnk_20);
-    v3 = func_02033c38(this, v1->mUnk_24);
+    v2 = func_02033c38(v1->mUnk_20);
+    v3 = func_02033c38(v1->mUnk_24);
     mUnk_a8.mUnk_00 = mUnk_a0;
     mUnk_a8.mUnk_04 = mUnk_a4;
     mUnk_a8.mUnk_14 = a1->mUnk_18;
@@ -303,8 +303,8 @@ void func_02033348(struct Unk02033348 *a0, struct Unk02033348B_2 *a1) {
     a0->mUnk_a4 = (int) (v9);
     a0->mUnk_80 = 8 << v8->mUnk_20;
     a0->mUnk_84 = 8 << v8->mUnk_24;
-    v10 = func_02033c38((CEnvEffectPrimTri *) a0, v8->mUnk_20);
-    v11 = func_02033c38((CEnvEffectPrimTri *) a0, v8->mUnk_24);
+    v10 = ((CEnvEffectPrimTri *) a0)->func_02033c38(v8->mUnk_20);
+    v11 = ((CEnvEffectPrimTri *) a0)->func_02033c38(v8->mUnk_24);
     a0->mUnk_a8.mUnk_00 = a0->mUnk_a0;
     a0->mUnk_a8.mUnk_04 = (Unk020292c4C_2 *) (a0->mUnk_a4);
     a0->mUnk_a8.mUnk_14 = a1->mUnk_18;
@@ -639,7 +639,7 @@ void CEnvEffectPrimTri::func_02033c28() {
     mUnk_146 = mUnk_144;
 }
 
-s32 func_02033c38(CEnvEffectPrimTri *a0, s32 a1) {
+s32 CEnvEffectPrimTri::func_02033c38(s32 a1) {
     return data_0209c0fa[a1];
 }
 
@@ -672,7 +672,7 @@ s32 CEnvEffectPrimTri::func_v2(s32 a1, struct Unk020291bcB *a2) {
 
 CEnvEffectFilterBase::CEnvEffectFilterBase() {
     CEnvEffectBase::func_v6();
-    func_02034048(this);
+    func_02034048();
 }
 
 struct Unk02033d00 {
@@ -735,7 +735,7 @@ void CEnvEffectFilterBase::func_v8(u32 a1) {
             break;
         }
         ((UnkVirtuals *) a0)->func_v27();
-        a0->mUnk_9e = func_02033ff8((CEnvEffectFilterBase *) a0);
+        a0->mUnk_9e = ((CEnvEffectFilterBase *) a0)->func_02033ff8();
         v1++;
     }
 }

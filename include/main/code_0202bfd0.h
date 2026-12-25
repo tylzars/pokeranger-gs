@@ -73,5 +73,4 @@ extern const struct Unk0202c210Z data_0209be58;
 extern const struct Unk0209bdb8 data_0209be7a;
 extern const struct Unk0209bdb8 data_0209be84;
 
-void func_0202ca60(CEnvEffectLenzFlare *a0);
 extern const u16 data_0209be98[6][3];

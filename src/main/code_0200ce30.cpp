@@ -493,7 +493,7 @@ void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     func_0204efcc(&data_020bd2ac, -1);
     func_02022848((struct Unk02022848Z *) func_020227d8());
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);
-    func_02022474((UnkStruct_020b61b0 *) &data_020b61b0);
+    data_020b61b0.func_02022474();
     data_020b61b0.func_020225d8(0);
     data_020b61b0.func_020225d8(1);
     func_02005f5c();

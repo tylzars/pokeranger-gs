@@ -7,16 +7,17 @@
 #include "main/code_0203ed84.h"
 #include "main/code_0205b768.h"
 #include "code_0208cf78.h"
+#include "main/code_0205c3a4.h"
 
 void func_0205c43c(Unk020bd32c *a0, s32 a1, s32 a2) {
     func_0205bd10_inline()->mUnk_1b04[a1] = a2;
 }
 
-void func_0205c460(Unk020bd32c *a0, s32 a1, s32 a2) {
+void Unk020bd32c::func_0205c460(s32 a1, s32 a2) {
     func_0205bd10_inline()->mUnk_1b36[a1] = a2;
 }
 
-void func_0205c484(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3) {
+void Unk020bd32c::func_0205c484(s32 a1, s32 a2, s32 a3) {
     func_0205bd10_inline()->mUnk_1b5e[a1][a2] = a3;
 }
 
@@ -24,7 +25,7 @@ void func_0205c4b0(Unk020bd32c *a0, s32 a1, s32 a2) {
     func_0205bd10_inline()->mUnk_1c8a[a1] = a2;
 }
 
-void func_0205c4d4(Unk020bd32c *a0, char *a1, s32 a2) {
+void Unk020bd32c::func_0205c4d4(char *a1, s32 a2) {
     struct Unk020bd320A *v1;
     u32 v3;
 
@@ -40,7 +41,7 @@ void func_0205c4d4(Unk020bd32c *a0, char *a1, s32 a2) {
         } while (v3 < 0x20);
         return;
     }
-    func_0205c5c8(a0);
+    ::func_0205c5c8(this);
 }
 
 void func_0205c588(Unk020bd32c *a0, char *a1) {
@@ -80,7 +81,7 @@ void func_0205c668(s32 a0) {
     func_0205bd10_inline()->mUnk_00_14 = 0;
 }
 
-// non-matching: regs, order: 10 words differ (first +0x80)
+// non-matching: regs, order
 s32 func_0205c790(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -179,7 +180,7 @@ s32 func_0205ca38(Unk020bd32c *a0, s32 a1) {
     return 0;
 }
 
-void func_0205cb44(Unk020bd32c *a0, s32 a1) {
+void Unk020bd32c::func_0205cb44(s32 a1) {
     s32 v1;
 
     if (a1 < 0) {
@@ -274,7 +275,7 @@ void func_0205cd84(s32 a0, s32 a1, s32 a2, s32 a3, const char *a4) {
     func_0208cf78((u8 *) func_0205bd10_inline()->mUnk_168[a1], (s8 *) a4, 0x20);
 }
 
-s32 func_0205cde0(Unk020bd32c *a0, s32 a1) {
+s32 Unk020bd32c::func_0205cde0(s32 a1) {
     if (a1 >= 0 && a1 < 2) {
         while (a1 < 2) {
             func_0205bd10_inline()->mUnk_15c[a1] = func_0205bd10_inline()->mUnk_15c[a1 + 1];
@@ -312,7 +313,7 @@ s32 func_0205ce7c(s32 a0, s32 a1) {
     return v1;
 }
 
-s32 func_0205cf8c(Unk020bd32c *a0) {
+s32 Unk020bd32c::func_0205cf8c() {
     s32 v1;
 
     v1 = 0;
@@ -333,19 +334,19 @@ struct Unk020bd320D *func_0205cffc(s32 a0, s32 a1) {
     return &func_0205bd10_inline()->mUnk_1e0c[a1];
 }
 
-void func_0205d020(Unk020bd32c *a0) {
+void Unk020bd32c::func_0205d020() {
     func_0205bd10_inline()->mUnk_1a8 = 0;
     func_0205bd10_inline()->mUnk_1ac = 0;
     func_0205bd10_inline()->mUnk_1b0 = 0;
 }
 
-void func_0205d060(Unk020bd32c *a0, s32 a1) {
+void Unk020bd32c::func_0205d060(s32 a1) {
     func_0205bd10_inline()->mUnk_1a8 = a1;
     func_0205bd10_inline()->mUnk_1ac = 1;
     func_0205bd10_inline()->mUnk_1b0 = a1;
 }
 
-void func_0205d0a0(Unk020bd32c *a0, s32 a1) {
+void Unk020bd32c::func_0205d0a0(s32 a1) {
     func_0205bd10_inline()->mUnk_1a8 = 0;
     func_0205bd10_inline()->mUnk_1ac = 2;
     func_0205bd10_inline()->mUnk_1b0 = a1;

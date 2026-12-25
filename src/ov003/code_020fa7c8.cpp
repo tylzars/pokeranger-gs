@@ -95,7 +95,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, struct
             if (func_ov003_020d40cc(a1) != 0) {
                 if (data_020b61b0.func_02022664(0) == 0) {
                     if (func_ov003_020d40cc(a1) == 0 && func_ov003_020d40fc(a1) != 0) {
-                        func_ov003_020d351c(a1, data_020b797c.mUnk_13c);
+                        ((CCaptureContext *) a1)->func_ov003_020d351c(data_020b797c.mUnk_13c);
                     }
                     func_ov003_020f3e94(v1, 1);
                     a1->mUnk_2b = 3;
@@ -106,7 +106,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, struct
             } else {
                 if (data_020b61b0.func_02022664(0) == 0) {
                     if (func_ov003_020d40cc(a1) == 0 && func_ov003_020d40fc(a1) != 0) {
-                        func_ov003_020d351c(a1, data_020b797c.mUnk_13c);
+                        ((CCaptureContext *) a1)->func_ov003_020d351c(data_020b797c.mUnk_13c);
                     }
                     func_ov003_020f3e94(v1, 1);
                     a1->mUnk_2b = 3;

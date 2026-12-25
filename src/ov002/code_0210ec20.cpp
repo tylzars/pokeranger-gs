@@ -73,7 +73,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
         s32 n = 0;
         for (s32 i = 0; i < 9; i++) {
             struct Unkov002_0210ec20B *t =
-                &((struct Unkov002_0210ec20B *) func_0204b7cc((UnkStruct_0204b7b4 *) &g->mUnk_fc, mUnk_1f30, -1))[i];
+                &((struct Unkov002_0210ec20B *) ((UnkStruct_0204b7b4 *) &g->mUnk_fc)->func_0204b7cc(mUnk_1f30, -1))[i];
             struct Unk02010668 *r;
             s32 type;
 
@@ -159,8 +159,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             p->mUnk_875 = 0;
             p->mUnk_875 |= d->mUnk_12;
             p->mUnk_920 = d;
-            func_ov002_020edf6c((CFieldTargetObject *) p, d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11,
-                                d->mUnk_0d);
+            func_ov002_020edf6c((CFieldTargetObject *) p, d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
             p->mUnk_870 = 0x10c;
             p->func_02010968(0);
             p->func_v48(26, 0, 0, 0, 0, 7);

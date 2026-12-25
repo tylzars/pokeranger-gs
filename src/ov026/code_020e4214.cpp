@@ -167,26 +167,26 @@ void func_ov026_020e4424(struct Unkov026_020e4424Z *a0) {
     }
 }
 
-void func_ov026_020e4520(CMultiPlayTradeScene *a0) {
+void CMultiPlayTradeScene::func_ov026_020e4520() {
     s32 v1;
     s32 t5;
 
     for (v1 = 0; v1 < 8; v1++) {
-        if (a0->mUnk_2504 == 3) {
-            if (v1 < func_ov026_020d1f34(&a0->mUnk_24b8)) {
-                func_02016900((struct Unk02016900 *) ((s32) a0 + 0x10), 0, v1);
+        if (mUnk_2504 == 3) {
+            if (v1 < func_ov026_020d1f34(&mUnk_24b8)) {
+                func_02016900((struct Unk02016900 *) ((s32) this + 0x10), 0, v1);
             } else {
-                func_02016900((struct Unk02016900 *) ((s32) a0 + 0x10), 0, v1 + 0x30);
+                func_02016900((struct Unk02016900 *) ((s32) this + 0x10), 0, v1 + 0x30);
             }
-        } else if (v1 < func_ov026_020d1f34(&a0->mUnk_24b8)) {
-            if (func_ov026_020d2088(a0->mUnk_2498, v1) != 0) {
-                t5 = a0->func_ov026_020e3934() << 3;
-                func_02016900((struct Unk02016900 *) ((s32) a0 + 0x10), 0, t5 + 0x10 + v1);
+        } else if (v1 < func_ov026_020d1f34(&mUnk_24b8)) {
+            if (func_ov026_020d2088(mUnk_2498, v1) != 0) {
+                t5 = func_ov026_020e3934() << 3;
+                func_02016900((struct Unk02016900 *) ((s32) this + 0x10), 0, t5 + 0x10 + v1);
             } else {
-                func_02016900((struct Unk02016900 *) ((s32) a0 + 0x10), 0, v1);
+                func_02016900((struct Unk02016900 *) ((s32) this + 0x10), 0, v1);
             }
         } else {
-            func_02016900((struct Unk02016900 *) ((s32) a0 + 0x10), 0, v1 + 0x30);
+            func_02016900((struct Unk02016900 *) ((s32) this + 0x10), 0, v1 + 0x30);
         }
     }
 }
@@ -198,8 +198,7 @@ void func_ov026_020e4974(s32 a0) {
     v1 = 0;
     if (func_ov026_020d1f34((struct Unkov026_020d1e50Z *) (a0 + 0x24b8)) > 0) {
         do {
-            v3 = func_0205dff8(
-                     (Unk020bd32c *) (&data_020bd32c),
+            v3 = data_020bd32c.func_0205dff8(
                      func_02062858(func_ov026_020d1f3c((struct Unkov026_020d1e50Z *) ((a0 + 0xb8) + 0x2400), v1))) == 0;
             func_02016d6c((struct Unk02016c84Y *) (a0 + 0x10), 0, v1 + 0x2c, v3);
             v1++;

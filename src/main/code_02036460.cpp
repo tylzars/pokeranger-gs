@@ -595,24 +595,24 @@ void CEnvEffMassEmitter::func_v6() {
     mUnk_9e = 0x1f;
 }
 
-void func_02036c80(CEnvEffMassEmitter *a0) {
+void CEnvEffMassEmitter::func_02036c80() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
 
     v1 = 0;
     do {
-        v2 = (int) (func_020010ec(a0->mUnk_3dc[v1] * 0xa4, 4));
-        a0->mUnk_41c = (struct Unk02037244X *) v2;
-        (&a0->mUnk_438)[v1] = (struct Unk02037244X *) v2;
-        v3 = (int) (func_020010ec(a0->mUnk_3dc[v1] << 7, 4));
-        a0->mUnk_418 = (struct Unk020398bcC *) v3;
-        (&a0->mUnk_428)[v1] = a0->mUnk_418;
+        v2 = (int) (func_020010ec(mUnk_3dc[v1] * 0xa4, 4));
+        mUnk_41c = (struct Unk02037244X *) v2;
+        (&mUnk_438)[v1] = (struct Unk02037244X *) v2;
+        v3 = (int) (func_020010ec(mUnk_3dc[v1] << 7, 4));
+        mUnk_418 = (struct Unk020398bcC *) v3;
+        (&mUnk_428)[v1] = mUnk_418;
         v1++;
     } while (v1 < 4);
-    a0->mUnk_418 = a0->mUnk_428;
-    a0->mUnk_41c = a0->mUnk_438;
-    a0->mUnk_58 = a0->mUnk_174;
+    mUnk_418 = mUnk_428;
+    mUnk_41c = mUnk_438;
+    mUnk_58 = mUnk_174;
 }
 
 struct Unk02036cfcZ_2 {
@@ -661,7 +661,7 @@ void CEnvEffMassEmitter::func_v7(struct Unk02033348B *a1) {
         mUnk_1b4[v1] = b1->mUnk_50[v1];
         v1++;
     }
-    func_02036c80(this);
+    func_02036c80();
     for (v4 = 0; v4 < 4; v4++) {
         if (mUnk_104[v4]) {
             func_02032ed8((CEnvEffectRain *) this, v4, mUnk_104[v4]->mUnk_0b, mUnk_104[v4]->mUnk_0c,

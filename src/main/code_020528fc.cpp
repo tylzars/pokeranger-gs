@@ -16,6 +16,7 @@
 #include "main/code_0200e724.h"
 #include "main/code_0200da64.h"
 #include "unk_virtuals.h"
+#include "main/code_02052d68.h"
 
 void (*data_020a8730[2])(void) = {(void (*)(void)) func_020570ec, (void (*)(void)) func_02057630};
 u16 data_020a833c[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f,
@@ -629,57 +630,57 @@ void func_02052f98(struct Unk02052da4_60 *a0) {
     a0->mUnk_198 = 0;
 }
 
-void func_02053038(CPokemonSkill *a0, s32 a1) {
+void CPokemonSkill::func_02053038(s32 a1) {
     if (a1 == 0xffff) {
         a1 = 1;
     }
-    a0->mUnk_42 = 0;
-    a0->mUnk_40 = 1;
-    a0->mUnk_44 = 0;
-    a0->mUnk_48 = 0;
-    a0->mUnk_4c = 0;
-    a0->mUnk_5c = 0;
-    a0->mUnk_60 = 0;
-    a0->mUnk_0c = a1;
-    a0->mUnk_180 = (Unk02053650 *) (((UnkVirtuals *) a0)->func_v14(a1));
-    a0->mUnk_85 = 0;
-    if (a0->mUnk_0c == 0) {
+    mUnk_42 = 0;
+    mUnk_40 = 1;
+    mUnk_44 = 0;
+    mUnk_48 = 0;
+    mUnk_4c = 0;
+    mUnk_5c = 0;
+    mUnk_60 = 0;
+    mUnk_0c = a1;
+    mUnk_180 = (Unk02053650 *) (func_v14(a1));
+    mUnk_85 = 0;
+    if (mUnk_0c == 0) {
         return;
     }
-    func_0205341c(a0, a0->mUnk_180, 1);
+    func_0205341c(mUnk_180, 1);
 }
 
-void func_020530b4(CPokemonSkill *a0, s32 a1) {
+void CPokemonSkill::func_020530b4(s32 a1) {
     if (a1 == 0xffff) {
         a1 = 1;
     }
-    a0->mUnk_42 = 0;
-    a0->mUnk_40 = 1;
-    a0->mUnk_44 = 0;
-    a0->mUnk_48 = 0;
-    a0->mUnk_4c = 0;
-    a0->mUnk_5c = 0;
-    a0->mUnk_60 = 0;
-    a0->mUnk_0c = a1;
-    a0->mUnk_180 = (Unk02053650 *) (((UnkVirtuals *) a0)->func_v14(a1));
-    if (a0->mUnk_0c == 0) {
+    mUnk_42 = 0;
+    mUnk_40 = 1;
+    mUnk_44 = 0;
+    mUnk_48 = 0;
+    mUnk_4c = 0;
+    mUnk_5c = 0;
+    mUnk_60 = 0;
+    mUnk_0c = a1;
+    mUnk_180 = (Unk02053650 *) (func_v14(a1));
+    if (mUnk_0c == 0) {
         return;
     }
-    func_0205341c(a0, a0->mUnk_180, 0);
+    func_0205341c(mUnk_180, 0);
 }
 
-void func_02053128(CPokemonSkill *a0) {
-    a0->mUnk_42 = 0;
-    a0->mUnk_40 = 1;
-    a0->mUnk_44 = 0;
-    a0->mUnk_48 = 0;
-    a0->mUnk_4c = 0;
-    a0->mUnk_5c = 0;
-    a0->mUnk_60 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_180 = 0;
-    a0->mUnk_184 = 0;
-    func_02052c50((struct Unk02052c50Y *) (&(*(struct Unk02052a1c *) ((u8 *) a0 + 0x88))));
+void CPokemonSkill::func_02053128() {
+    mUnk_42 = 0;
+    mUnk_40 = 1;
+    mUnk_44 = 0;
+    mUnk_48 = 0;
+    mUnk_4c = 0;
+    mUnk_5c = 0;
+    mUnk_60 = 0;
+    mUnk_0c = 0;
+    mUnk_180 = 0;
+    mUnk_184 = 0;
+    func_02052c50((struct Unk02052c50Y *) (&(*(struct Unk02052a1c *) ((u8 *) this + 0x88))));
 }
 
 struct Unkov002_0210b5bc_39 {

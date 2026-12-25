@@ -61,8 +61,8 @@ void CMultiPlayQuestResultScene::func_v22() {
     func_0200910c((void *) a0->mUnk_2398, 0x10000f6);
     func_02018354((struct Unk02018354Y_2 *) a0->mUnk_10, 0, func_02062760(a0->mUnk_23e4) + 0x138d, 0x4500, 0x4800, 0, 1,
                   0);
-    func_ov026_020ded98((CMultiPlayQuestExperience *) a0->mUnk_253c, (void *) a0, (UnkStruct_02016094 *) a0->mUnk_23c4,
-                        1);
+    ((CMultiPlayQuestExperience *) a0->mUnk_253c)
+        ->func_ov026_020ded98((void *) a0, (UnkStruct_02016094 *) a0->mUnk_23c4, 1);
     func_ov026_020e1730((struct Unkov026_020e1730 *) a0);
     func_ov026_020e1d1c((s32) a0);
     func_ov026_020e1dcc((void *) a0);

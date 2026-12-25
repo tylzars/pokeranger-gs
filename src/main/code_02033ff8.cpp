@@ -20,21 +20,21 @@ const u8 data_0209c112[10] = {1, 0, 0, 0, 1, 0, 0, 8, 0, 0x10};
 const u8 data_0209c11c[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xf8, 0, 0};
 const u8 data_0209c126[10] = {1, 0, 0, 0, 1, 0, 0x30, 0, 0, 0xc};
 
-s32 func_02033ff8(CEnvEffectFilterBase *a0) {
+s32 CEnvEffectFilterBase::func_02033ff8() {
     u32 v1;
 
-    func_02030e3c(&a0->mUnk_13c, 0);
-    v1 = a0->mUnk_13c.mUnk_04;
+    func_02030e3c(&mUnk_13c, 0);
+    v1 = mUnk_13c.mUnk_04;
     if (v1 > 1) {
-        a0->CEnvEffectBase::func_v18(1, -1);
+        CEnvEffectBase::func_v18(1, -1);
     } else {
-        a0->CEnvEffectBase::func_v18(0, -1);
+        CEnvEffectBase::func_v18(0, -1);
     }
     return v1;
 }
 
-void func_02034048(CEnvEffectFilterBase *a0) {
-    func_02030a88(0x1000, (struct Unk02030a88 *) &a0->mUnk_13c);
+void CEnvEffectFilterBase::func_02034048() {
+    func_02030a88(0x1000, (struct Unk02030a88 *) &mUnk_13c);
 }
 
 #pragma auto_inline on

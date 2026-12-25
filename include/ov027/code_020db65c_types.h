@@ -89,6 +89,9 @@ public:
     s32 func_ov027_020d8840(struct Unkov027_020d8090Z *a1);
     void func_ov027_020d8860(u8 *a1, u8 *a2);
     void func_ov027_020d8940();
+    UnkStruct_ov027_020d801c *func_ov027_020d801c(CRangerNetScene *a1, void *a2);
+    UnkStruct_ov027_020d801c *func_ov027_020d8068();
+    void func_ov027_020d8090();
 
     /* 000 */ struct Unkov027_020d8090Z *mUnk_00;
     /* 004 */ u8 mUnk_04[0x3a8];

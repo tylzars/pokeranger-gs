@@ -1011,10 +1011,10 @@ void func_0205a400(struct CPlayerGauge *a0, s32 a1) {
     }
 }
 
-void func_0205a4dc(struct CPlayerGauge *a0, s32 a1, s32 a2) {
-    a0->mUnk_1668.mUnk_00 = a1;
-    a0->mUnk_1668.mUnk_04 = a2;
-    a0->func_020596a0();
+void CPlayerGauge::func_0205a4dc(s32 a1, s32 a2) {
+    mUnk_1668.mUnk_00 = a1;
+    mUnk_1668.mUnk_04 = a2;
+    func_020596a0();
 }
 
 void func_0205a4f4(struct CPlayerGauge *a0, s32 a1) {
@@ -1189,33 +1189,33 @@ struct Unk0205aa00Z {
     /* 00 */ s32 mUnk_00[10];
 };
 
-void func_0205aa00(struct CPlayerGauge *a0) {
+void CPlayerGauge::func_0205aa00() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     u32 v3;
     s32 v5;
     CActor *v6;
 
-    v1 = a0->mUnk_2224;
+    v1 = mUnk_2224;
     if (v1 == 0) {
         return;
     }
     v2 = v1 - 1;
     v3 = v2 & 0xff;
-    a0->mUnk_2224 = v2;
+    mUnk_2224 = v2;
     if (v3 > 0x71) {
         struct Unk0205aa00Z t = {4, 2, 0, -1, -2, -2, -1, 0, 0, 0};
-        a0->mUnk_2220 = t.mUnk_00[0x78 - v3] << 0xc;
+        mUnk_2220 = t.mUnk_00[0x78 - v3] << 0xc;
         return;
     }
     if (v3 > 7) {
-        a0->mUnk_2220 = 0;
+        mUnk_2220 = 0;
         return;
     }
     v5 = v3 - 7;
-    a0->mUnk_2220 = v5 + (v5 << 2) << 0xc;
-    v6 = a0->mUnk_221c;
+    mUnk_2220 = v5 + (v5 << 2) << 0xc;
+    v6 = mUnk_221c;
     if (v6 != 0) {
-        v6->mUnk_13c = a0->mUnk_2224 << 2;
+        v6->mUnk_13c = mUnk_2224 << 2;
     }
 }

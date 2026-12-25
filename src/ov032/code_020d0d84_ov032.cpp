@@ -68,11 +68,11 @@ s32 CDownloadMissionEndScene::func_v2() {
             s32 v4;
             Unk020bd32c *v3 = &data_020bd32c;
 
-            func_0205eaa0(v3, mUnk_14);
-            func_0205d448(v3, mUnk_18);
-            func_0205eaf0(v3, mUnk_1a);
+            ((Unk020bd32c *) v3)->func_0205eaa0(mUnk_14);
+            ((Unk020bd32c *) v3)->func_0205d448(mUnk_18);
+            ((Unk020bd32c *) v3)->func_0205eaf0(mUnk_1a);
             for (v4 = 0; v4 < 7; v4++) {
-                func_0205d734(v3, v4, mUnk_1b[v4]);
+                ((Unk020bd32c *) v3)->func_0205d734(v4, mUnk_1b[v4]);
             }
             func_ov032_020d0d84_inline()->mUnk_47 = mUnk_22;
             func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;

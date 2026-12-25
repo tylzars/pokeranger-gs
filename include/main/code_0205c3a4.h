@@ -3,6 +3,8 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
+struct Unk0205e8b0Y;
+struct Unk020628b4;
 struct Unk0205d9b8 {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
@@ -165,6 +167,65 @@ public:
     Unk020031ac *func_0205cffc(s32 a1);
     void func_0205daf4(s32 a1, s32 a2, s32 a3);
     s32 func_0205dd58(s32 a1);
+    void func_0205bd10();
+    void func_0205c2d8();
+    void func_0205c310();
+    void func_0205c348();
+    s32 func_0205c3ec(s32 a1, s32 a2);
+    void func_0205c460(s32 a1, s32 a2);
+    void func_0205c484(s32 a1, s32 a2, s32 a3);
+    void func_0205c4d4(char *a1, s32 a2);
+    void func_0205cb44(s32 a1);
+    s32 func_0205cde0(s32 a1);
+    void func_0205d020();
+    void func_0205d060(s32 a1);
+    void func_0205d0a0(s32 a1);
+    void func_0205d0e8(s32 a1);
+    s32 func_0205d16c();
+    void func_0205d2ec(s32 a1, s32 a2, s32 a3);
+    s32 func_0205d360(s32 a1, s32 a2);
+    s32 func_0205d448(s32 a1);
+    void func_0205d4d0(s32 a1);
+    s32 func_0205d504(s32 a1);
+    void func_0205d58c(s32 a1, s32 a2);
+    s32 func_0205d614(s32 a1);
+    void func_0205d660(s32 a1, s32 a2);
+    s32 func_0205d6e8(s32 a1);
+    s32 func_0205d734(s32 a1, s32 a2);
+    s32 func_0205d7fc();
+    s32 func_0205d944();
+    s32 func_0205d980();
+    s32 func_0205da58(u32 a1, s32 a2);
+    s32 func_0205dac4(u32 a1);
+    void func_0205db34(s32 a1);
+    s32 func_0205db50(s32 a1);
+    s32 func_0205dc50(s32 a1);
+    s32 func_0205dd38();
+    s32 func_0205dd9c();
+    s32 func_0205de10(s32 a1);
+    void func_0205dec4();
+    void func_0205df18(s32 a1, s32 a2);
+    s32 func_0205dff8(s32 a1);
+    void func_0205e02c(s32 a1, s32 a2);
+    void func_0205e094(s32 a1, s32 a2);
+    void func_0205e0fc(s32 a1, s32 a2);
+    void func_0205e164(s32 a1, s32 a2, s32 a3);
+    s32 func_0205e1b0(s32 a1);
+    void func_0205e1d8(s32 a1, s32 a2);
+    s32 func_0205e234(s32 a1);
+    void func_0205e264(s32 a1, s32 a2);
+    s32 func_0205e2c0(s32 a1);
+    void func_0205e2f0(s32 a1);
+    s32 func_0205e3d8();
+    s32 func_0205e3f8();
+    void func_0205e43c(struct Vec3 *a1, struct Unk0205e8b0Y *a2);
+    void func_0205e8b0();
+    void func_0205e93c();
+    s32 func_0205e970();
+    struct Unk020628b4 *func_0205e9f4();
+    void func_0205eaa0(s32 a1);
+    void func_0205eaf0(s32 a1);
+    s32 func_0205eb40();
 
     /* 00 */ struct Unk02061940 *mUnk_00;
     /* 04 */ s32 mUnk_04;

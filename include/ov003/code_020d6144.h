@@ -26,6 +26,3 @@ struct Unkov003_020d6144Z {
     /* 24c0 */ u16 mUnk_24c0[4];
     /* 24c8 */ u16 mUnk_24c8[4];
 };
-
-void func_ov003_020d6a84(CCaptureUpperNormalScreen *a0);
-void func_ov003_020d73f8(CCaptureUpperNormalScreen *a0, s32 a1);

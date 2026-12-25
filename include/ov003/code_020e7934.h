@@ -15,6 +15,7 @@ struct Unkov003_020e7934G;
 struct Unkov003_020e7934Z;
 struct Unkov003_020e7fa8;
 
+struct Unk020031ac;
 struct Unkov003_020e8028Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 mUnk_04;
@@ -34,6 +35,11 @@ public:
     virtual ~CCaptureDeltaPolygon() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    void func_ov003_020e7bac(Unk020031ac *a1, s32 a2);
+    void func_ov003_020e8028();
+    void func_ov003_020e8154();
+    void func_ov003_020e82b0();
+    void func_ov003_020e8508();
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -76,9 +82,4 @@ struct Unkov003_020e7fa8 {
     virtual void func_v0();
 };
 
-s32 func_ov003_020e7b3c(CCaptureDeltaLine *a0, Unk020031ac *a1, Unk020031ac *a2);
-void func_ov003_020e7bac(CCaptureDeltaPolygon *a0, Unk020031ac *a1, s32 a2);
 void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0);
-void func_ov003_020e8028(CCaptureDeltaPolygon *a0);
-void func_ov003_020e8154(CCaptureDeltaPolygon *a0);
-void func_ov003_020e82b0(CCaptureDeltaPolygon *a0);

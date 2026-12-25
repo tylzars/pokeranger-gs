@@ -207,15 +207,15 @@ void CDoubleScreenScene::func_v12() {
 }
 
 s32 CDoubleScreenScene::func_v2() {
-    func_ov025_020d03bc(this, mUnk_14, 0);
+    func_ov025_020d03bc(mUnk_14, 0);
 }
 
-s32 func_ov025_020d03bc(CDoubleScreenScene *a0, CDoubleScreenContext *a1, s32 a2) {
+s32 CDoubleScreenScene::func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2) {
     s32 v1;
     s32 v2;
 
     v1 = -2;
-    func_ov025_020d0728(a1, 1);
+    ((CDoubleScreenContext *) a1)->func_ov025_020d0728(1);
     v2 = a1->mUnk_12c.mUnk_0c;
     if (v2 >= 0) {
         v1 = v2;
@@ -275,7 +275,7 @@ void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0) {
     G3X_Reset();
     func_0200ce88((struct Unk0200ce64 *) v1);
     func_0200cee4((struct Unk0200ce64 *) v1, (struct Unk0200d0a8 *) &v2->mUnk_04);
-    func_ov025_020d0788((CDoubleScreenContext *) v2);
+    ((CDoubleScreenContext *) v2)->func_ov025_020d0788();
     Unk020031ac old = *((Unk020031ac *) &v2->mUnk_04);
     Unk020031ac tmp = old;
     if (a0->mUnk_18 != 0) {
@@ -404,35 +404,35 @@ void func_ov025_020d06a0(struct Unkov025_020d06a0Y_2 *a0) {
     *(vu16 *) 0x4000050 = 0;
 }
 
-void func_ov025_020d0728(CDoubleScreenContext *a0, s32 a1) {
+void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
     CActorManage *v3;
     s32 v2;
     s32 v1;
 
-    if (func_ov025_020d25f8((struct Unkov025_020d25f8_2 *) &a0->mUnk_150) == 2) {
-        v1 = a0->mUnk_12c.mUnk_10;
-        v2 = a0->mUnk_12c.mUnk_0c;
+    if (func_ov025_020d25f8((struct Unkov025_020d25f8_2 *) &mUnk_150) == 2) {
+        v1 = mUnk_12c.mUnk_10;
+        v2 = mUnk_12c.mUnk_0c;
         if (v1 < 0) {
             v1 = 0x25;
         }
         if (v2 < 0) {
-            a0->mUnk_12c.mUnk_0c = v1;
+            mUnk_12c.mUnk_0c = v1;
         }
     }
-    v3 = a0->mUnk_12c.mUnk_1c;
+    v3 = mUnk_12c.mUnk_1c;
     v3->func_v6(a1);
-    func_ov025_020d2060((struct Unkov025_020d2060_2 *) &a0->mUnk_40);
-    func_ov025_020d0900(&a0->mUnk_18, a1);
+    func_ov025_020d2060((struct Unkov025_020d2060_2 *) &mUnk_40);
+    ((CDoubleScreenColorFilter *) &mUnk_18)->func_ov025_020d0900(a1);
 }
 
-void func_ov025_020d0788(CDoubleScreenContext *a0) {
+void CDoubleScreenContext::func_ov025_020d0788() {
     CActorManage *v1;
 
-    if ((a0->mUnk_12c.mUnk_20 & 0x20) != 0) {
-        v1 = a0->mUnk_12c.mUnk_1c;
+    if ((mUnk_12c.mUnk_20 & 0x20) != 0) {
+        v1 = mUnk_12c.mUnk_1c;
         v1->func_v3();
     }
-    func_ov025_020d0994(&a0->mUnk_18);
+    ((CDoubleScreenColorFilter *) &mUnk_18)->func_ov025_020d0994();
 }
 
 void func_ov025_020d07b8(void) {
@@ -475,38 +475,38 @@ void CDoubleScreenColorFilter::func_ov025_020d08c8(s32 a1, s32 a2, s32 a3, s32 a
     mUnk_0c = (mUnk_0c | 1) & ~2;
 }
 
-void func_ov025_020d0900(CDoubleScreenColorFilter *a0, s32 a1) {
+void CDoubleScreenColorFilter::func_ov025_020d0900(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    if ((a0->mUnk_0c & 1) == 0) {
+    if ((mUnk_0c & 1) == 0) {
         return;
     }
-    v1 = a0->mUnk_20;
+    v1 = mUnk_20;
     if (v1 != 0) {
-        v2 = a0->mUnk_18;
-        a0->mUnk_14 = v2 + a0->mUnk_24 * (a0->mUnk_1c - v2) / v1;
+        v2 = mUnk_18;
+        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
     }
-    v3 = a0->mUnk_24 + a1;
-    a0->mUnk_24 = v3;
-    if (v3 < a0->mUnk_20) {
+    v3 = mUnk_24 + a1;
+    mUnk_24 = v3;
+    if (v3 < mUnk_20) {
         return;
     }
-    a0->mUnk_24 = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_14 = a0->mUnk_1c;
-    a0->mUnk_0c = a0->mUnk_0c | 2;
-    if (a0->mUnk_14 <= 0) {
-        a0->mUnk_0c = a0->mUnk_0c & ~1;
+    mUnk_24 = 0;
+    mUnk_20 = 0;
+    mUnk_14 = mUnk_1c;
+    mUnk_0c = mUnk_0c | 2;
+    if (mUnk_14 <= 0) {
+        mUnk_0c = mUnk_0c & ~1;
     }
 }
 
-void func_ov025_020d0994(CDoubleScreenColorFilter *a0) {
-    if ((a0->mUnk_0c & 1) == 0) {
+void CDoubleScreenColorFilter::func_ov025_020d0994() {
+    if ((mUnk_0c & 1) == 0) {
         return;
     }
-    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
+    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
 }
 
 s32 CDoubleScreenColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {

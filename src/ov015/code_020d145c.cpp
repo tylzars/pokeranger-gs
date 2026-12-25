@@ -434,7 +434,7 @@ void func_ov015_020d1800(struct Unkov015_020d1800 *a0) {
     }
     v1 = &data_020aa770;
     v2 = (struct Unk020a88c0_2 *) func_0205f3e4(a0->mUnk_249c);
-    v3 = func_0205c3ec((Unk020bd32c *) (&data_020bd32c), a0->mUnk_249c, 0) - 2;
+    v3 = data_020bd32c.func_0205c3ec(a0->mUnk_249c, 0) - 2;
     if (v3 < 0) {
         return;
     }

@@ -37,6 +37,7 @@ struct Unkov028_020db7a4;
 struct Unkov028_020dd700;
 struct Unkov028_020ecde8;
 
+struct Unkov028_020d6cb0;
 struct Unkov028_020d7844 {
     Unkov028_020d7844();
     ~Unkov028_020d7844();
@@ -105,6 +106,8 @@ public:
     virtual ~CDemoLargeBmpMap();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    void func_ov028_020d6bec(s32 a1, s32 a2, s32 a3);
+    void func_ov028_020d6cb0(struct Unkov028_020d6cb0 *a1);
 
     /* 000c */ CBinaryFile mUnk_0c;
     /* 0024 */ CBinaryFile mUnk_24;
@@ -359,7 +362,6 @@ extern u8 data_ov028_020ecdcc[];
 extern u8 data_ov028_020ecde8[];
 
 s32 func_ov028_020d1b80(s32 (*a0)());
-s32 func_ov028_020d20b8(CDemoScene *a0, struct Unkov028_020d233c *a1, s32 a2);
 void func_ov028_020d21cc(struct Unkov028_020d21cc *a0);
 void func_ov028_020d22f0(void);
 void func_ov028_020d230c(s32 a0, s32 (*a1)(...));

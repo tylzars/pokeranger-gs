@@ -18,5 +18,3 @@ struct Unk01ff806cB {
 
 void func_01ff8000(struct Unk0200ce0c *a0, s32 a1, s32 a2, s32 a3);
 void func_01ff8050(s32 (***a0)(...));
-void func_01ff806c(CDLChainProcessor *a0, s32 a1);
-void func_01ff80ec(CDLChainProcessor *a0);

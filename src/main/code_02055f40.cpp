@@ -405,7 +405,7 @@ void func_020564c0(struct Unk020564c0Z *a0, struct Unkov002_020fe7dcV *a1) {
         if (v3 == 0) {
             return;
         }
-        func_02056f20(v3, (struct Unk02056f20B *) v2);
+        ((CActorEffectPokemonSkill *) v3)->func_02056f20((struct Unk02056f20B *) v2);
         v1++;
         v2 += 0x20;
     } while (v1 < 8);
@@ -451,7 +451,7 @@ void func_0205651c(struct Unk0205651cW *a0, s32 a1) {
         if (!v3) {
             return;
         }
-        func_02056fa4((CActorEffectPokemonSkill *) v3, (struct Unk02056fa4 *) v1);
+        ((CActorEffectPokemonSkill *) v3)->func_02056fa4((struct Unk02056fa4 *) v1);
         if ((u32) (v3->mUnk_04 << 0x1f) >> 0x1f != 0) {
             ((UnkVirtuals *) a0)->func_v13(v3);
             a0->mUnk_0f = 1;

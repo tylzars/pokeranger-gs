@@ -17,38 +17,38 @@ extern u8 data_020a2ed8[];
 
 u8 data_020a2ea4[16] = "LoadSaveButton";
 
-void func_0201e2f0(UnkStruct_0201c520 *a0) {
+void UnkStruct_0201c520::func_0201e2f0() {
     s32 v1 __attribute__((aligned(4)));
     struct UnkStruct_0200ab40 *v2;
     s32 v3;
     UnkStruct_0201c520 *v4;
 
-    func_0200abfc((s32) &a0->mUnk_438);
-    func_0200ac0c((s32) &a0->mUnk_438);
+    func_0200abfc((s32) &mUnk_438);
+    func_0200ac0c((s32) &mUnk_438);
     v1 = data_020aa2d4->mUnk_08;
     func_02002960(data_020aa2d4, 0, data_020a2ed8, 0x503, data_020a2ea4);
-    func_0200b0dc(&a0->mUnk_438, 0x1905);
-    func_0200b0dc(&a0->mUnk_438.mUnk_1c, 0x1906);
+    func_0200b0dc(&mUnk_438, 0x1905);
+    func_0200b0dc(&mUnk_438.mUnk_1c, 0x1906);
     DC_StoreAll();
-    func_0200ac1c((struct Unk0200ac1c *) &a0->mUnk_438, 0, 0, 0, 0);
-    func_0200aca8((struct Unk0200aca8Z *) &a0->mUnk_438, 0, 0, 0, 0x60);
-    func_0200abe0(&a0->mUnk_438);
-    func_0200abec((s32) &a0->mUnk_438);
-    func_0200b0dc(&a0->mUnk_438.mUnk_38, 0x1907);
-    func_0200b0dc(&a0->mUnk_438.mUnk_54, 0x1908);
-    v2 = &a0->mUnk_438;
-    a0->mUnk_4b0.mUnk_00 = (struct Unk0200ad34 *) v2;
+    func_0200ac1c((struct Unk0200ac1c *) &mUnk_438, 0, 0, 0, 0);
+    func_0200aca8((struct Unk0200aca8Z *) &mUnk_438, 0, 0, 0, 0x60);
+    func_0200abe0(&mUnk_438);
+    func_0200abec((s32) &mUnk_438);
+    func_0200b0dc(&mUnk_438.mUnk_38, 0x1907);
+    func_0200b0dc(&mUnk_438.mUnk_54, 0x1908);
+    v2 = &mUnk_438;
+    mUnk_4b0.mUnk_00 = (struct Unk0200ad34 *) v2;
     v3 = 0;
-    v4 = a0;
+    v4 = this;
     do {
         v3++;
         v4->mUnk_540[0].mUnk_00 = (struct Unk0200ad34 *) v2;
         v4 = (UnkStruct_0201c520 *) ((struct CG2DCell *) v4 + 1);
     } while (v3 < 4);
-    a0->mUnk_780[0].mUnk_00 = (struct Unk0200ad34 *) v2;
-    a0->mUnk_780[1].mUnk_00 = (struct Unk0200ad34 *) v2;
+    mUnk_780[0].mUnk_00 = (struct Unk0200ad34 *) v2;
+    mUnk_780[1].mUnk_00 = (struct Unk0200ad34 *) v2;
     func_02002960(data_020aa2d4, v1, data_020a2ed8, 0x520, data_020a2ea4);
-    *(s32 *) ((u8 *) a0 + 0x13b0) = 1;
+    *(s32 *) ((u8 *) this + 0x13b0) = 1;
 }
 
 UnkStruct_0201e44c::UnkStruct_0201e44c() {}

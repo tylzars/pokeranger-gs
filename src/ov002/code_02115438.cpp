@@ -390,9 +390,9 @@ s32 func_ov002_02115d40(CCommuWaitingRoomState *a0, void *a1, UnkStruct_020422a4
         func_0201cec8((struct Unk02006d08 *) ((u8 *) &data_020b4da4));
         return 0;
     }
-    if (func_0201ceac((struct Unk0201ceacY *) v2) == 0 && func_0201cfa4((UnkStruct_020b4da4 *) v2) == 0) {
+    if (func_0201ceac((struct Unk0201ceacY *) v2) == 0 && ((UnkStruct_020b4da4 *) v2)->func_0201cfa4() == 0) {
         func_0201cec8((struct Unk02006d08 *) v2);
-        if (func_0201d5ac((UnkStruct_020b4da4 *) v2) == 1) {
+        if (((UnkStruct_020b4da4 *) v2)->func_0201d5ac() == 1) {
             ((s32 *) &data_020b98cc)[v1] = 1;
             a0->mUnk_98 = 4;
             (*(struct Unk020b974c_4 *) &data_020b974c).mUnk_198 = a2->vfunc_44();
@@ -469,7 +469,7 @@ s32 func_ov002_02115ffc(CCommuWaitingRoomState *a0, struct Unkov002_02115ffc *a1
         return 0;
     }
     if (a0->mUnk_94 != 0x2d && a0->mUnk_94 != 0x2f) {
-        if (func_020449d8(a2)) {
+        if (((UnkStruct_020422a4 *) a2)->func_020449d8()) {
             data_020b974c.mUnk_194 = 1;
         } else if (!a2->vfunc_74() && func_02044e28(a2) <= 1) {
             goto l1;

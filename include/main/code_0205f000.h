@@ -78,6 +78,7 @@ class UnkStruct_020bd37c : public UnkStruct_0202272c {
 public:
     ~UnkStruct_020bd37c();
     Unk0205f25c *func_0205f25c(s32 a1);
+    void func_0205f228(s32 a1);
 };
 
 class UnkStruct_020bd3a4 : public UnkStruct_0202272c {
@@ -110,12 +111,15 @@ class UnkStruct_020bd4c0 : public UnkStruct_0202272c {
 public:
     ~UnkStruct_020bd4c0();
     void *func_0205f578(s32 a1);
+    void func_0205f544(s32 a1);
 };
 
 class UnkStruct_020bd494 {
 public:
     ~UnkStruct_020bd494();
     struct Unk0205f518 *func_0205f518(u16 a1);
+    void func_0205f4d0();
+    void func_0205f4e0();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CCsv2BinData mUnk_04;

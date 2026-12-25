@@ -18,6 +18,7 @@ struct Unk02033348B;
 struct Unk0209bf90;
 struct Unk0209bfb0;
 
+struct Unk0202ed8c;
 struct Unk0202e3fc {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -98,6 +99,9 @@ public:
     virtual void func_v9();
     virtual void func_v19();
     virtual void func_v20();
+    void func_0202dae4(struct Unk0202dae4Z *a1);
+    void func_0202e3fc(s32 a1, struct Unk0202e3fc *a2, s32 a3);
+    void func_0202e69c(s32 a1, struct Unk0202ed8c *a2);
 
     /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
@@ -120,9 +124,7 @@ public:
     /* 1f8 */ u8 pad_1f8[0x50];
 };
 
-void func_0202dae4(CEnvEffectStormSmoke *a0, struct Unk0202dae4Z *a1);
 s32 func_0202e204(struct Unk0202e204C **a0, struct Unk0202e204D **a1);
-void func_0202e3fc(CEnvEffectStormSmoke *a0, s32 a1, struct Unk0202e3fc *a2, s32 a3);
 
 #include "main/code_02023108.h"
 
@@ -206,6 +208,7 @@ public:
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();
+    s32 func_0202ede0(struct Unk0202ed8c *a1, s32 a2);
 
     /* 0a8 */ u8 pad_a8[0x40];
     /* 0e8 */ s32 mUnk_e8;
@@ -242,8 +245,6 @@ public:
 
 extern "C" s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
 
-void func_0202e69c(CEnvEffectStormSmoke *a0, s32 a1, struct Unk0202ed8c *a2);
 s32 func_0202e6f0(struct Unk020292c4 *a0, struct Unk0202ed8c *a1, s32 a2);
 void func_0202ea08(CEnvEffectStormEdge *a0);
 void func_0202ed8c(CEnvEffectStormEdge *a0, s32 a1, struct Unk0202ed8c *a2);
-s32 func_0202ede0(CEnvEffectStormEdge *a0, struct Unk0202ed8c *a1, s32 a2);

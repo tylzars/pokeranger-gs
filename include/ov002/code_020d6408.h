@@ -23,7 +23,6 @@ s32 func_02003234(s32 a);
 void func_0201461c(struct CLargeBmpMapBase *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 void func_02016020(struct CLargeBmpMapBase *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void func_020261c8(UnkStruct_020287f4 *a, s32 b, s32 c, s32 d);
-void func_0205a4dc(struct CPlayerGauge *a, s32 b, s32 c);
 CFieldTargetObject *func_ov002_020ed510(struct UnkStruct_020ed510B *a, s32 b);
 void func_ov002_020f7794(CFieldActor *a, s32 b, s32 c);
 void func_ov002_02105938(struct UnkStruct_02105938 *a, s32 b);

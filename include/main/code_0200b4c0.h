@@ -269,11 +269,9 @@ void DC_StoreRange(const void *, u32);
 }
 #endif
 
-s32 func_0200b4c0(struct CG2DCell *a0, s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk0200b300B *a5, s32 a6);
 s32 func_0200b874(struct Unk0200b874 *a0, s32 a1);
 s32 func_0200b888(struct Unk0200b888 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_0200b8f8(struct Unk0200b2c0 *a0);
-void func_0200b908(struct CG2DCell *a0);
 s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 s32 func_0200b95c(struct Unk0200b95c *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);

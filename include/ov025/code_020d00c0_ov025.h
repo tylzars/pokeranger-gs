@@ -28,6 +28,8 @@ public:
     virtual ~CDoubleScreenColorFilter() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    void func_ov025_020d0900(s32 a1);
+    void func_ov025_020d0994();
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u16 mUnk_10;
@@ -62,6 +64,8 @@ public:
     CDoubleScreenContext() : mUnk_3d8(0), mUnk_3dc(0) {}
     ~CDoubleScreenContext();
     virtual void func_v0();
+    void func_ov025_020d0728(s32 a1);
+    void func_ov025_020d0788();
 
     /* 004 */ struct Unk0200d080 mUnk_04;
     /* 018 */ CDoubleScreenColorFilter mUnk_18;
@@ -94,17 +98,12 @@ extern u8 data_ov025_020d2824[];
 extern Unk020c20cc data_ov025_020d28a8[54];
 extern CDoubleScreenContext data_ov025_020d2b10;
 
-s32 func_ov025_020d03bc(CDoubleScreenScene *a0, CDoubleScreenContext *a1, s32 a2);
 void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0);
 void func_ov025_020d0588(struct Unkov025_020d0588Y_2 *a0);
 void func_ov025_020d05e4(struct Unkov025_020d2b10_m *a0);
 void func_ov025_020d06a0(struct Unkov025_020d06a0Y_2 *a0);
-void func_ov025_020d0728(CDoubleScreenContext *a0, s32 a1);
-void func_ov025_020d0788(CDoubleScreenContext *a0);
 void func_ov025_020d07b8(void);
 void func_ov025_020d07c4(void);
-void func_ov025_020d0900(CDoubleScreenColorFilter *a0, s32 a1);
-void func_ov025_020d0994(CDoubleScreenColorFilter *a0);
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0);
 s32 func_ov025_020d0af0(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d0b0c(struct Unkov025_020d0b0c *a0);
