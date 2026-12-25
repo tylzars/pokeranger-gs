@@ -1238,14 +1238,34 @@ libs/NitroSDK/mb/src/code_02087454.c:
     .text       start:0x02087454 end:0x02087554
 
 // provisional: file name and boundaries
+libs/NitroSDK/mb/src/multiboot_parent_callback_and_block_info.c:
+    complete
+    .text       start:0x02087554 end:0x02087634
+
+// provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_02087634.c:
     complete
     .text       start:0x02087634 end:0x020876a8
 
 // provisional: file name and boundaries
+libs/NitroSDK/mb/src/code_020876a8.c:
+    complete
+    .text       start:0x020876a8 end:0x02087b48
+
+// provisional: file name and boundaries
+libs/NitroSDK/mb/src/multiboot_parent_state_machine_2.c:
+    complete
+    .text       start:0x0208802c end:0x020880d8
+
+// provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_020880d8.c:
     complete
     .text       start:0x020880d8 end:0x02088118
+
+// provisional: file name and boundaries
+libs/NitroSDK/mb/src/code_020885f0.c:
+    complete
+    .text       start:0x020885f0 end:0x020887ec
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_parent_state_machine.c:
@@ -1263,9 +1283,19 @@ libs/NitroSDK/mb/src/code_02088818.c:
     .text       start:0x02088818 end:0x02088830
 
 // provisional: file name and boundaries
+libs/NitroSDK/mb/src/code_02088830.c:
+    complete
+    .text       start:0x02088830 end:0x020888b0
+
+// provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_segment_read.c:
     complete
     .text       start:0x02088d28 end:0x02088da0
+
+// provisional: file name and boundaries
+libs/NitroSDK/mb/src/code_02089030.c:
+    complete
+    .text       start:0x02089030 end:0x020890a4
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_file_register.c:
@@ -1278,9 +1308,19 @@ libs/NitroSDK/mb/src/code_020892e8.c:
     .text       start:0x020892e8 end:0x0208939c
 
 // provisional: file name and boundaries
+libs/NitroSDK/mb/src/code_0208939c.c:
+    complete
+    .text       start:0x0208939c end:0x02089514
+
+// provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_02089514.c:
     complete
     .text       start:0x02089514 end:0x02089598
+
+// provisional: file name and boundaries
+libs/NitroSDK/mb/src/multiboot_beacon_and_game_info.c:
+    complete
+    .text       start:0x02089598 end:0x02089728
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_02089728.c:
@@ -1301,9 +1341,19 @@ src/main/code_0208a790.cpp:
     .text       start:0x0208a790 end:0x0208a800
 
 // provisional: file name and boundaries
+libs/NitroSDK/mb/src/code_0208b02c.c:
+    complete
+    .text       start:0x0208b02c end:0x0208b094
+
+// provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0208b278.c:
     complete
     .text       start:0x0208b278 end:0x0208b2e8
+
+// provisional: file name and boundaries
+libs/NitroSDK/mb/src/code_0208b90c.c:
+    complete
+    .text       start:0x0208b90c end:0x0208b958
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0208b958.c:
@@ -1316,9 +1366,19 @@ libs/NitroSDK/mb/src/code_0208bb18.c:
     .text       start:0x0208bb18 end:0x0208bb94
 
 // provisional: file name and boundaries
+libs/NitroSDK/mb/src/multiboot_task_thread_and_fake_parent.c:
+    complete
+    .text       start:0x0208bc2c end:0x0208bd44
+
+// provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0208bdf4.c:
     complete
     .text       start:0x0208bdf4 end:0x0208be0c
+
+// provisional: file name and boundaries
+libs/NitroSDK/mb/src/multiboot_cache_and_task_info.c:
+    complete
+    .text       start:0x0208bf70 end:0x0208bfb8
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_data_pieces.c:
