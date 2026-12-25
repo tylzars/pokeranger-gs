@@ -933,6 +933,11 @@ libs/NitroSDK/card/src/card_common.c:
     .text       start:0x020833e8 end:0x02083410
 
 // provisional: file name and boundaries
+libs/NitroSDK/card/src/card_rom_backup_access.c:
+    complete
+    .text       start:0x02083984 end:0x02083a6c
+
+// provisional: file name and boundaries
 libs/NitroSDK/card/src/code_02083a80.c:
     complete
     .text       start:0x02083a80 end:0x02083aa8
