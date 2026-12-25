@@ -8,7 +8,16 @@
 #define reg_G2_BG1CNT (*(vu16 *) 0x0400000a)
 #define reg_G2_BG2CNT (*(vu16 *) 0x0400000c)
 #define reg_G2_BG3CNT (*(vu16 *) 0x0400000e)
+#define reg_G2_BG2OFS (*(vu32 *) 0x04000018)
+#define reg_G2_WIN0H (*(vu16 *) 0x04000040)
+#define reg_G2_WIN1H (*(vu16 *) 0x04000042)
+#define reg_G2_WIN0V (*(vu16 *) 0x04000044)
+#define reg_G2_WIN1V (*(vu16 *) 0x04000046)
+#define reg_G2_WININ (*(vu16 *) 0x04000048)
+#define reg_G2_WINOUT (*(vu16 *) 0x0400004a)
+#define reg_G2_BLDCNT (*(vu16 *) 0x04000050)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
+#define reg_PAD_KEYINPUT (*(const vu16 *) 0x04000130)
 #define reg_MI_EXMEMCNT (*(vu16 *) 0x04000204)
 #define reg_OS_IF (*(vu32 *) 0x04000214)
 #define reg_GX_VRAMCNT_A (*(vu8 *) 0x04000240)
@@ -36,6 +45,14 @@
 #define reg_G2S_DB_BG1CNT (*(vu16 *) 0x0400100a)
 #define reg_G2S_DB_BG2CNT (*(vu16 *) 0x0400100c)
 #define reg_G2S_DB_BG3CNT (*(vu16 *) 0x0400100e)
+#define reg_G2S_DB_BG0OFS (*(vu32 *) 0x04001010)
+#define reg_G2S_DB_WIN0H (*(vu16 *) 0x04001040)
+#define reg_G2S_DB_WIN1H (*(vu16 *) 0x04001042)
+#define reg_G2S_DB_WIN0V (*(vu16 *) 0x04001044)
+#define reg_G2S_DB_WIN1V (*(vu16 *) 0x04001046)
+#define reg_G2S_DB_WININ (*(vu16 *) 0x04001048)
+#define reg_G2S_DB_WINOUT (*(vu16 *) 0x0400104a)
+#define reg_G2S_DB_BLDCNT (*(vu16 *) 0x04001050)
 #define HW_BG_PLTT 0x05000000
 #define HW_BG_VRAM 0x06000000
 #define HW_BUTTON_XY_BUF 0x027fffa8
@@ -44,8 +61,14 @@
 #define HW_DB_OAM 0x07000400
 #define HW_DB_OBJ_PLTT 0x05000600
 #define HW_DB_OBJ_VRAM 0x06600000
+#define HW_LCDC_VRAM_A 0x06800000
+#define HW_LCDC_VRAM_E 0x06880000
 #define HW_OAM 0x07000000
 #define HW_OBJ_PLTT 0x05000200
 #define HW_OBJ_VRAM 0x06400000
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
 #define REG_CP_SQRTCNT_BUSY_MASK 0x8000
+#define REG_G2S_DB_WININ_WIN1IN_MASK 0x3f00
+#define REG_G2S_DB_WINOUT_OBJWININ_MASK 0x3f00
+#define REG_G2_WININ_WIN1IN_MASK 0x3f00
+#define REG_G2_WINOUT_OBJWININ_MASK 0x3f00

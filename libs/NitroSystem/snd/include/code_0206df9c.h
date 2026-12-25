@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "sound_archive_open_and_lookup.h"
+#include "code_02068e10.h"
 
 typedef struct Unk0206e258 {
     /* 0 */ u32 mUnk_00;
@@ -57,3 +58,8 @@ NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
 #ifdef __cplusplus
 }
 #endif
+
+void *func_0206e12c(s32 a0);
+u32 func_0206e2bc(u32 a0);
+s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3);
+void func_0206e3d4(FSFileID *a0);

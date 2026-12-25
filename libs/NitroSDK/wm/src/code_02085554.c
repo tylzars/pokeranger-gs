@@ -2,7 +2,7 @@
 
 extern u32 tgid_bak;
 RTCResult func_02080988(RTCTime *a0);
-void func_02080800(void);
+void RTC_Init(void);
 
 WMOtherElements WM_GetOtherElements(const WMBssDesc *bssDesc) {
     WMOtherElements elements;
@@ -46,7 +46,7 @@ u16 WM_GetNextTgid(void) {
     RTCTime time;
 
     if (tgid_bak == 0x10000) {
-        func_02080800();
+        RTC_Init();
         if (func_02080988(&time) == 0) {
             tgid_bak = (u16) (time.mSecond + (time.mMinute << 8));
         }

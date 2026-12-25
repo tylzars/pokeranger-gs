@@ -10,7 +10,7 @@ void CARDi_PulledOutCallback(int tag, u32 data, BOOL err);
 void OS_SpinWait(u32 n);
 void MI_StopDma(u32 dmaNo);
 void func_020793c0(void);
-u32 func_0207ff84(void);
+u32 PM_ForceToPowerOff(void);
 
 void CARD_TerminateForPulledOut(void) {
     int doit = 1;
@@ -19,11 +19,11 @@ void CARD_TerminateForPulledOut(void) {
     MI_StopDma(2);
     MI_StopDma(3);
     if ((*(vu16 *) HW_BUTTON_XY_BUF & 0x8000) >> 15) {
-        int r = func_0207ff84();
+        int r = PM_ForceToPowerOff();
         if (r == 4) {
             do {
                 OS_SpinWait(0xa3a47);
-                r = func_0207ff84();
+                r = PM_ForceToPowerOff();
             } while (r == 4);
         }
         if (r == 0) {

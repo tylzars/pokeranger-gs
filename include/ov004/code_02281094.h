@@ -1,0 +1,16 @@
+#pragma once
+
+#include "ov004/code_0227d2d4.h"
+#include "types.h"
+
+struct Unkov004_022af892;
+
+struct Unkov004_022af892 {
+    /* 0 */ s8 mUnk_00[4];
+};
+
+extern const struct Unkov004_022af474 data_ov004_022af85a[14];
+extern const struct Unkov004_022af892 data_ov004_022af892[];
+
+void func_ov004_02281094(void);
+void func_ov004_02281120(s32 a0);

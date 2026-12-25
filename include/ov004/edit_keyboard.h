@@ -1,0 +1,30 @@
+#pragma once
+
+#include "ov004/edit_keyboard_create.h"
+
+// Keys after the grid: four extra keys, then the two bottom keys.
+enum {
+    EDIT_KEY_PAGE2_TOGGLE = EDIT_KEY_MAIN_COUNT,
+    EDIT_KEY_PAGE1_TOGGLE,
+    EDIT_KEY_SPACE,
+    EDIT_KEY_REMOVE,
+    EDIT_KEY_BOTTOM_LEFT,
+    EDIT_KEY_BOTTOM_RIGHT,
+};
+
+#define EDIT_KEYBOARD_PAGE0 0
+
+#define EDIT_KEYBOARD_PAGE1 1
+
+#define EDIT_KEYBOARD_INPUT_REMOVE_CHAR 0x80
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void ChangeEditKeyboardHighlight(int keyIndex);
+void UpdateEditKeyboardPad(void);
+
+#ifdef __cplusplus
+}
+#endif

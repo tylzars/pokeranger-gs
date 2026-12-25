@@ -1,0 +1,70 @@
+#pragma once
+
+#include "types.h"
+#include "tp.h"
+
+struct Unkov004_022971ac;
+struct Unkov004_02297854;
+struct Unkov004_02297854C;
+struct Unkov004_022f19ac;
+struct Unkov004_022f1acc;
+
+struct Unkov004_022971ac {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+};
+
+struct Unkov004_02297854C {
+    /* 0 */ u8 mUnk_00_0 : 1;
+    /* 0 */ u8 mUnk_00_1 : 1;
+    /* 0 */ u8 mUnk_00_2 : 1;
+    /* 0 */ u8 mUnk_00_3 : 1;
+};
+
+struct Unkov004_02297854 {
+    /* 00 */ TPData mUnk_00[5];
+    /* 28 */ struct Unkov004_022971ac mUnk_28;
+    /* 2c */ struct Unkov004_022971ac mUnk_2c;
+    /* 30 */ u16 mUnk_30;
+    /* 32 */ u16 mUnk_32;
+    /* 34 */ u16 mUnk_34;
+    /* 36 */ u16 mUnk_36;
+    /* 38 */ struct Unkov004_02297854C mUnk_38;
+};
+
+struct Unkov004_022f19ac {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 pad_02[0x2];
+    /* 04 */ void *mUnk_04;
+    union {
+        /* 08 */ u32 mUnk_08;
+        struct {
+            u32 mUnk_08_0 : 4;
+            u32 mUnk_08_4 : 28;
+        } mUnk_08Fields;
+    };
+    /* 0c */ void (*mUnk_0c)(void);
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+};
+
+struct Unkov004_022f1acc {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ u8 pad_02[0x2];
+    /* 4 */ struct Unkov004_02297854 *mUnk_04;
+};
+
+extern struct Unkov004_022f19ac data_ov004_022f19ac;
+#ifdef __cplusplus
+extern "C" {
+#endif
+#ifdef __cplusplus
+}
+#endif
+
+void func_ov004_022814c4(void);
+s32 func_ov004_02281624(void);

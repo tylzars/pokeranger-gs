@@ -1,0 +1,176 @@
+#include "wifi_settings_nvram_backup.h"
+#include "code_02274360.h"
+#include "code_022745c8.h"
+#include "ov004/code_02274d3c_2.h"
+#include "code_02274624.h"
+#include "code_02274654.h"
+#include "code_0227467c.h"
+#include "code_022746e0.h"
+#include "code_02273c50.h"
+#include "ov004/code_022752ec_ov004.h"
+#include "types.h"
+#include "code_0208cacc.h"
+#include "code_02079d64.h"
+#include "mi_memory.h"
+#include "code_0208e2f0.h"
+
+const u8 data_ov004_022acc18[4] = {0, 0, 0, 0};
+u8 data_ov004_022ef42e[6];
+
+u16 Callback_NVRAM(u32 tag, u32 data, u32 err) {
+    data_ov004_022ef41c.mUnk_00 = (u8) data;
+    data_ov004_022ef41c.mUnk_04 = 1;
+    if (err != 0) {
+        data_ov004_022ef41c.mUnk_00 = 0xff;
+    }
+    return data_ov004_022ef41c.mUnk_00;
+}
+
+u8 *func_ov004_02274d6c(const DWCWiFiInfo *a0) {
+    u64 b0;
+
+    b0 = a0->mNotAttestedId;
+    MI_CpuCopy8(a0, gPackedWiFiInfo, 5);
+    gPackedWiFiInfo[5] = ((a0->mAttestedUserId >> 40) & 7) | ((b0 & 0x1f) << 3);
+    b0 >>= 5;
+    MI_CpuCopy8(&b0, data_ov004_022ef42e, 4);
+    gPackedWiFiInfo[10] = ((b0 >> 32) & 0x3f) | ((a0->mPass & 3) << 6);
+    gPackedWiFiInfo[11] = a0->mPass >> 2;
+    MI_CpuCopy8(&a0->mRandomHistory, data_ov004_022ef434, 2);
+    return gPackedWiFiInfo;
+}
+
+u8 *func_ov004_02274e2c(void) {
+    return gPackedWiFiInfo;
+}
+
+s32 func_ov004_02274e38(void *a0) {
+    struct Unkov004_02274e38C *v1;
+    s32 i;
+    s32 v2;
+    u16 v3;
+    s32 b0[4];
+
+    v1 = (struct Unkov004_02274e38C *) a0;
+    MI_CpuFill8(v1, 0, 0x700);
+    if (func_ov004_0227443c(v1) == 0) {
+        return -0x2711;
+    }
+    MATHi_CRC16InitTableRev(v1->mUnk_500, 0xa001);
+    if (ReadNvramEntries(v1) == 0) {
+        return -0x2711;
+    }
+    MI_CpuFill8(b0, 0, 0x10);
+    for (i = 0; i < 3; i++) {
+        v3 = MATH_CalcCRC16(v1->mUnk_500, &v1->mUnk_00[i], 0xfe);
+        if (v3 == v1->mUnk_00[i].mUnk_fe && func_ov004_02275140(&((struct Unkov004_0227443c *) v1)[i]) != 0) {
+            b0[i] = 1;
+        }
+    }
+    v3 = MATH_CalcCRC16(v1->mUnk_500, &v1->mUnk_00[3], 0xfe);
+    if (v3 == v1->mUnk_00[3].mUnk_fe) {
+        b0[3] = 1;
+    }
+    if (b0[0] != 0 && b0[1] != 0 && b0[2] != 0 && b0[3] != 0) {
+        WritePackedWiFiInfo(v1->mUnk_00[0].mUnk_f0);
+        return 0;
+    }
+    if (b0[0] == 0 && b0[1] == 0 && b0[2] == 0 && b0[3] == 0) {
+        func_ov004_02275240(v1->mUnk_00);
+        return func_ov004_02274534((u8 *) v1) != 0 ? 0 : -0x2710;
+    }
+    if ((b0[0] == 0 || b0[1] == 0) && (b0[2] == 0 || b0[3] == 0)) {
+        func_ov004_02275240(v1->mUnk_00);
+        return func_ov004_02274534((u8 *) v1) != 0 ? 0 : -0x2710;
+    }
+    if (b0[0] == 0 && b0[1] == 0) {
+        func_ov004_02275240(v1->mUnk_00);
+        return func_ov004_02274534((u8 *) v1) != 0 ? -0x2713 : -0x2710;
+    }
+    if (b0[0] == 0) {
+        func_ov004_022752c0(v1->mUnk_00, 0);
+        MI_CpuCopy8(v1->mUnk_00[1].mUnk_f0, v1->mUnk_00[0].mUnk_f0, 0xe);
+        v1->mUnk_00[0].mUnk_ef = v1->mUnk_00[1].mUnk_ef;
+    } else if (b0[1] == 0) {
+        func_ov004_022752c0(v1->mUnk_00, 1);
+        MI_CpuCopy8(v1->mUnk_00[0].mUnk_f0, v1->mUnk_00[1].mUnk_f0, 0xe);
+        v1->mUnk_00[1].mUnk_ef = v1->mUnk_00[0].mUnk_ef;
+    }
+    WritePackedWiFiInfo(v1->mUnk_00[0].mUnk_f0);
+    if (b0[2] == 0) {
+        func_ov004_022752c0(v1->mUnk_00, 2);
+    }
+    if (b0[3] == 0) {
+        MIi_CpuClear16(0, &v1->mUnk_00[3], 0x100);
+    }
+    v2 = 0;
+    for (i = 0; i < 3; i++) {
+        if (b0[i] == 0 && (v1->mUnk_00[0].mUnk_ef & (1 << i)) != 0) {
+            v1->mUnk_00[1].mUnk_ef = v1->mUnk_00[0].mUnk_ef &= ~(1 << i);
+            v2 = 1;
+        }
+    }
+    if (func_ov004_02274534((u8 *) v1) == 0) {
+        return -0x2710;
+    }
+    return v2 != 0 ? -0x2712 : 0;
+}
+
+s32 func_ov004_02275140(struct Unkov004_0227443c *a0) {
+    u32 v1;
+    u32 v2;
+    u8 b0[4];
+
+    v1 = a0->mUnk_e7;
+    if (v1 == 0xff) {
+        return 1;
+    }
+    if (v1 > 2) {
+        return 0;
+    }
+    if (DWC_BACKUPlCheckSsid(&a0->mUnk_40) == 0) {
+        return 0;
+    }
+    if (memcmp(&a0->mUnk_c0, data_ov004_022acc18, 4)) {
+        if (DWC_BACKUPlCheckAddress(&a0->mUnk_c4) == 0) {
+            return 0;
+        }
+        v2 = a0->mUnk_d0;
+        if (v2 > 0x20) {
+            return 0;
+        }
+        func_ov004_02274624(v2, b0);
+        if (func_ov004_0227467c(&a0->mUnk_c0, b0) == 0) {
+            return 0;
+        }
+    }
+    if (memcmp(&a0->mUnk_c8, data_ov004_022acc18, 4) && DWC_BACKUPlCheckAddress(&a0->mUnk_c8) == 0 &&
+        DWC_BACKUPlCheckAddress(&a0->mUnk_cc) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+s32 func_ov004_02275240(struct Unkov004_0227443c *a0) {
+    s32 i;
+    u8 *v4;
+    DWCWiFiInfo b0;
+
+    MIi_CpuClear16(0, a0, 0x400);
+    for (i = 0; i < 3; i++) {
+        a0[i].mUnk_e7 = 0xff;
+    }
+    func_ov004_02275470(&b0);
+    v4 = func_ov004_02274d6c(&b0);
+    for (i = 0; i < 2; i++) {
+        MI_CpuCopy8(v4, a0[i].mUnk_f0, 0xe);
+    }
+    return 0;
+}
+
+void func_ov004_022752c0(struct Unkov004_0227443c *a0, s32 a1) {
+    MIi_CpuClear16(0, &a0[a1], 0x100);
+    a0[a1].mUnk_e7 = 0xff;
+}
+
+u8 data_ov004_022ef434[8];

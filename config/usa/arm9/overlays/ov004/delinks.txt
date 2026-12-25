@@ -4,3 +4,1124 @@
     .ctor       start:0x022b0148 end:0x022b014c kind:rodata align:4
     .data       start:0x022b0160 end:0x022b32a0 kind:data align:32
     .bss        start:0x022b32a0 end:0x022f46a0 kind:bss align:32
+
+// provisional: file name and boundaries
+src/ov004/code_02274d3c.cpp:
+    .text       start:0x02274d3c end:0x022752ec
+
+// provisional: file name and boundaries
+src/ov004/code_022752ec_ov004.cpp:
+    .text       start:0x022752ec end:0x0227564c
+
+// provisional: file name and boundaries
+src/ov004/nvram_new_wifi_info.c:
+    complete
+    .text       start:0x0227564c end:0x02275690
+
+// provisional: file name and boundaries
+src/ov004/code_02276b58.cpp:
+    .text       start:0x02276b58 end:0x02276b78
+
+// provisional: file name and boundaries
+src/ov004/code_02276b78.cpp:
+    .text       start:0x02276b78 end:0x02276c68
+
+// provisional: file name and boundaries
+src/ov004/code_02276c68.cpp:
+    .text       start:0x02276c68 end:0x02277680
+
+// provisional: file name and boundaries
+src/ov004/code_02277680.cpp:
+    .text       start:0x02277680 end:0x02278204
+
+// provisional: file name and boundaries
+src/ov004/code_02278204.cpp:
+    .text       start:0x02278204 end:0x02278e8c
+
+// provisional: file name and boundaries
+src/ov004/code_02278e8c.cpp:
+    .text       start:0x02278e8c end:0x022799e0
+
+// provisional: file name and boundaries
+src/ov004/code_022799e0.cpp:
+    .text       start:0x022799e0 end:0x0227a5a0
+
+// provisional: file name and boundaries
+src/ov004/code_0227a5a0.cpp:
+    .text       start:0x0227a5a0 end:0x0227b1ac
+
+// provisional: file name and boundaries
+src/ov004/code_0227b1ac.cpp:
+    .text       start:0x0227b1ac end:0x0227bdc8
+
+// provisional: file name and boundaries
+src/ov004/code_0227bdc8.cpp:
+    .text       start:0x0227bdc8 end:0x0227c634
+
+// provisional: file name and boundaries
+src/ov004/code_0227c634.cpp:
+    .text       start:0x0227c634 end:0x0227ce7c
+
+// provisional: file name and boundaries
+src/ov004/code_0227ce7c.cpp:
+    .text       start:0x0227ce7c end:0x0227d1c8
+
+// provisional: file name and boundaries
+src/ov004/code_0227d1c8.cpp:
+    .text       start:0x0227d1c8 end:0x0227d2d4
+
+// provisional: file name and boundaries
+src/ov004/code_0227d2d4.cpp:
+    .text       start:0x0227d2d4 end:0x0227dafc
+
+// provisional: file name and boundaries
+src/ov004/sub_screen_message.c:
+    complete
+    .text       start:0x0227dafc end:0x0227db34
+
+// provisional: file name and boundaries
+src/ov004/code_0227db34.cpp:
+    .text       start:0x0227db34 end:0x0227db94
+
+// provisional: file name and boundaries
+src/ov004/menu_pair_loading.c:
+    complete
+    .text       start:0x0227db94 end:0x0227dbd4
+
+// provisional: file name and boundaries
+src/ov004/code_0227dbd4.cpp:
+    .text       start:0x0227dbd4 end:0x0227dda4
+
+// provisional: file name and boundaries
+src/ov004/selection_objects.c:
+    complete
+    .text       start:0x0227dda4 end:0x0227ddc4
+
+// provisional: file name and boundaries
+src/ov004/code_0227e040.cpp:
+    .text       start:0x0227e040 end:0x0227e054
+
+// provisional: file name and boundaries
+src/ov004/hl_scr.c:
+    complete
+    .text       start:0x0227e054 end:0x0227e120
+
+// provisional: file name and boundaries
+src/ov004/edit_keyboard_create.c:
+    complete
+    .text       start:0x0227e628 end:0x0227e698
+
+// provisional: file name and boundaries
+src/ov004/code_0227e698.cpp:
+    .text       start:0x0227e698 end:0x0227eb90
+
+// provisional: file name and boundaries
+src/ov004/code_0227eb90.cpp:
+    .text       start:0x0227eb90 end:0x0227ee78
+
+// provisional: file name and boundaries
+src/ov004/edit_keyboard_touch.c:
+    complete
+    .text       start:0x0227ee78 end:0x0227eed8
+
+// provisional: file name and boundaries
+src/ov004/code_0227eed8.cpp:
+    .text       start:0x0227eed8 end:0x0227f0dc
+
+// provisional: file name and boundaries
+src/ov004/edit_keyboard.c:
+    complete
+    .text       start:0x0227f0dc end:0x0227f360
+
+// provisional: file name and boundaries
+src/ov004/code_0227f360.cpp:
+    .text       start:0x0227f360 end:0x0227f660
+
+// provisional: file name and boundaries
+src/ov004/code_0227f660.c:
+    complete
+    .text       start:0x0227f660 end:0x0227fe90
+
+// provisional: file name and boundaries
+src/ov004/code_0227fe90.cpp:
+    .text       start:0x0227fe90 end:0x022802ac
+
+// provisional: file name and boundaries
+src/ov004/edit_addr_keyboard.c:
+    complete
+    .text       start:0x022802ac end:0x02280330
+
+// provisional: file name and boundaries
+src/ov004/code_02280330.cpp:
+    .text       start:0x02280330 end:0x022803d0
+
+// provisional: file name and boundaries
+src/ov004/code_022803d0.cpp:
+    .text       start:0x022803d0 end:0x02280b84
+
+// provisional: file name and boundaries
+src/ov004/code_02280b84.c:
+    complete
+    .text       start:0x02280b84 end:0x02280bd0
+
+// provisional: file name and boundaries
+src/ov004/code_02280bd0.cpp:
+    .text       start:0x02280bd0 end:0x02281094
+
+// provisional: file name and boundaries
+src/ov004/code_02281094.cpp:
+    .text       start:0x02281094 end:0x022811cc
+
+// provisional: file name and boundaries
+src/ov004/code_022811cc.c:
+    complete
+    .text       start:0x022811cc end:0x02281404
+
+// provisional: file name and boundaries
+src/ov004/code_02281b5c.cpp:
+    .text       start:0x02281b5c end:0x02281c7c
+
+// provisional: file name and boundaries
+src/ov004/messages.c:
+    complete
+    .text       start:0x02281c7c end:0x02281cb8
+
+// provisional: file name and boundaries
+src/ov004/code_02281cb8.cpp:
+    .text       start:0x02281cb8 end:0x02281ccc
+
+// provisional: file name and boundaries
+src/ov004/code_02281ccc.c:
+    complete
+    .text       start:0x02281ccc end:0x02281d94
+
+// provisional: file name and boundaries
+src/ov004/code_02281d94_ov004.cpp:
+    .text       start:0x02281d94 end:0x02281e80
+
+// provisional: file name and boundaries
+src/ov004/child_wait_session_object.c:
+    complete
+    .text       start:0x02281e80 end:0x02281f10
+
+// provisional: file name and boundaries
+src/ov004/code_02281f10.cpp:
+    .text       start:0x02281f10 end:0x02281f1c
+
+// provisional: file name and boundaries
+src/ov004/code_02281f1c.c:
+    complete
+    .text       start:0x02281f1c end:0x02281f34
+
+// provisional: file name and boundaries
+src/ov004/code_02281f34.cpp:
+    .text       start:0x02281f34 end:0x022821d4
+
+// provisional: file name and boundaries
+src/ov004/exchange_status_record.c:
+    complete
+    .text       start:0x022821d4 end:0x02282364
+
+// provisional: file name and boundaries
+src/ov004/code_02282364.cpp:
+    .text       start:0x02282364 end:0x02282380
+
+// provisional: file name and boundaries
+src/ov004/main_menu.c:
+    complete
+    .text       start:0x02282380 end:0x022823bc
+
+// provisional: file name and boundaries
+src/ov004/code_022823bc.cpp:
+    .text       start:0x022823bc end:0x02282610
+
+// provisional: file name and boundaries
+src/ov004/code_02282610.c:
+    complete
+    .text       start:0x02282610 end:0x022826c0
+
+// provisional: file name and boundaries
+src/ov004/code_022826c0.cpp:
+    .text       start:0x022826c0 end:0x02282a24
+
+// provisional: file name and boundaries
+src/ov004/jb2_menu.c:
+    complete
+    .text       start:0x02282a24 end:0x02282a74
+
+// provisional: file name and boundaries
+src/ov004/code_02282a74.cpp:
+    .text       start:0x02282a74 end:0x02282e90
+
+// provisional: file name and boundaries
+src/ov004/code_02282e90.cpp:
+    .text       start:0x02282e90 end:0x02282fac
+
+// provisional: file name and boundaries
+src/ov004/yb5_multi.c:
+    complete
+    .text       start:0x02282fac end:0x02282ffc
+
+// provisional: file name and boundaries
+src/ov004/jb5_info.c:
+    complete
+    .text       start:0x02283554 end:0x02283590
+
+// provisional: file name and boundaries
+src/ov004/code_02283590.cpp:
+    .text       start:0x02283590 end:0x022835cc
+
+// provisional: file name and boundaries
+src/ov004/yb5_multi_next_setup.c:
+    complete
+    .text       start:0x022835cc end:0x022835ec
+
+// provisional: file name and boundaries
+src/ov004/code_022835ec.cpp:
+    .text       start:0x022835ec end:0x022835f0
+
+// provisional: file name and boundaries
+src/ov004/code_022835f0.c:
+    complete
+    .text       start:0x022835f0 end:0x02283618
+
+// provisional: file name and boundaries
+src/ov004/code_02283618.cpp:
+    .text       start:0x02283618 end:0x02283688
+
+// provisional: file name and boundaries
+src/ov004/code_02283688.c:
+    complete
+    .text       start:0x02283688 end:0x022836f8
+
+// provisional: file name and boundaries
+src/ov004/code_022836f8.cpp:
+    .text       start:0x022836f8 end:0x02283c48
+
+// provisional: file name and boundaries
+src/ov004/code_02283c48.cpp:
+    .text       start:0x02283c48 end:0x02283efc
+
+// provisional: file name and boundaries
+src/ov004/link_message_update.c:
+    complete
+    .text       start:0x02283efc end:0x02283f2c
+
+// provisional: file name and boundaries
+src/ov004/code_02283f2c.cpp:
+    .text       start:0x02283f2c end:0x02283f6c
+
+// provisional: file name and boundaries
+src/ov004/code_02283f6c.c:
+    complete
+    .text       start:0x02283f6c end:0x02284088
+
+// provisional: file name and boundaries
+src/ov004/code_02284088.cpp:
+    .text       start:0x02284088 end:0x02284438
+
+// provisional: file name and boundaries
+src/ov004/opt_menu_message_next.c:
+    complete
+    .text       start:0x02284438 end:0x022844c4
+
+// provisional: file name and boundaries
+src/ov004/code_022844c4.cpp:
+    .text       start:0x022844c4 end:0x022845e0
+
+// provisional: file name and boundaries
+src/ov004/opt_menu_message.c:
+    complete
+    .text       start:0x022845e0 end:0x0228460c
+
+// provisional: file name and boundaries
+src/ov004/code_0228460c.cpp:
+    .text       start:0x0228460c end:0x022848e0
+
+// provisional: file name and boundaries
+src/ov004/timed_message.c:
+    complete
+    .text       start:0x022848e0 end:0x02284910
+
+// provisional: file name and boundaries
+src/ov004/code_02284910.cpp:
+    .text       start:0x02284910 end:0x02284960
+
+// provisional: file name and boundaries
+src/ov004/code_02284960.c:
+    complete
+    .text       start:0x02284960 end:0x022849c4
+
+// provisional: file name and boundaries
+src/ov004/code_022849c4.cpp:
+    .text       start:0x022849c4 end:0x02284ab4
+
+// provisional: file name and boundaries
+src/ov004/child_wait_message.c:
+    complete
+    .text       start:0x02284ab4 end:0x02284b1c
+
+// provisional: file name and boundaries
+src/ov004/code_02284b1c.cpp:
+    .text       start:0x02284b1c end:0x02284b58
+
+// provisional: file name and boundaries
+src/ov004/code_02284b58.c:
+    complete
+    .text       start:0x02284b58 end:0x02284b8c
+
+// provisional: file name and boundaries
+src/ov004/code_02284b8c.cpp:
+    .text       start:0x02284b8c end:0x02284c54
+
+// provisional: file name and boundaries
+src/ov004/code_02284c54.cpp:
+    .text       start:0x02284c54 end:0x02285324
+
+// provisional: file name and boundaries
+src/ov004/child_wait.c:
+    complete
+    .text       start:0x02285324 end:0x02285530
+
+// provisional: file name and boundaries
+src/ov004/code_02285530.cpp:
+    .text       start:0x02285530 end:0x0228592c
+
+// provisional: file name and boundaries
+src/ov004/value_records.c:
+    complete
+    .text       start:0x0228592c end:0x02285a24
+
+// provisional: file name and boundaries
+src/ov004/code_02285a24.cpp:
+    .text       start:0x02285a24 end:0x02285abc
+
+// provisional: file name and boundaries
+src/ov004/code_02285abc.c:
+    complete
+    .text       start:0x02285abc end:0x02285aec
+
+// provisional: file name and boundaries
+src/ov004/code_02285aec.cpp:
+    .text       start:0x02285aec end:0x02285c3c
+
+// provisional: file name and boundaries
+src/ov004/code_02285c3c.cpp:
+    .text       start:0x02285c3c end:0x02286854
+
+// provisional: file name and boundaries
+src/ov004/code_02286854.cpp:
+    .text       start:0x02286854 end:0x02287254
+
+// provisional: file name and boundaries
+src/ov004/value_records_next.c:
+    complete
+    .text       start:0x02287254 end:0x0228727c
+
+// provisional: file name and boundaries
+src/ov004/code_0228727c.cpp:
+    .text       start:0x0228727c end:0x022874c0
+
+// provisional: file name and boundaries
+src/ov004/edit.c:
+    complete
+    .text       start:0x022874c0 end:0x0228755c
+
+// provisional: file name and boundaries
+src/ov004/code_0228755c.cpp:
+    .text       start:0x0228755c end:0x0228756c
+
+// provisional: file name and boundaries
+src/ov004/code_0228756c.c:
+    complete
+    .text       start:0x0228756c end:0x0228772c
+
+// provisional: file name and boundaries
+src/ov004/code_0228772c.cpp:
+    .text       start:0x0228772c end:0x0228777c
+
+// provisional: file name and boundaries
+src/ov004/code_0228777c.cpp:
+    .text       start:0x0228777c end:0x02287ab4
+
+// provisional: file name and boundaries
+src/ov004/code_02287ab4.c:
+    complete
+    .text       start:0x02287ab4 end:0x02287b10
+
+// provisional: file name and boundaries
+src/ov004/code_02287b10.cpp:
+    .text       start:0x02287b10 end:0x02288040
+
+// provisional: file name and boundaries
+src/ov004/edit_addr.c:
+    complete
+    .text       start:0x02288040 end:0x022880ec
+
+// provisional: file name and boundaries
+src/ov004/code_022880ec.cpp:
+    .text       start:0x022880ec end:0x0228840c
+
+// provisional: file name and boundaries
+src/ov004/code_0228840c.c:
+    complete
+    .text       start:0x0228840c end:0x022884a0
+
+// provisional: file name and boundaries
+src/ov004/code_022884a0.cpp:
+    .text       start:0x022884a0 end:0x0228857c
+
+// provisional: file name and boundaries
+src/ov004/code_0228857c.cpp:
+    .text       start:0x0228857c end:0x02288738
+
+// provisional: file name and boundaries
+src/ov004/code_02288738.c:
+    .text       start:0x02288738 end:0x02288848
+
+// provisional: file name and boundaries
+src/ov004/code_02288848.cpp:
+    .text       start:0x02288848 end:0x02288a84
+
+// provisional: file name and boundaries
+src/ov004/jb4_error.c:
+    complete
+    .text       start:0x02288a84 end:0x02288aa0
+
+// provisional: file name and boundaries
+src/ov004/code_02288ffc.c:
+    complete
+    .text       start:0x02288ffc end:0x022890b0
+
+// provisional: file name and boundaries
+src/ov004/code_022890b0.cpp:
+    .text       start:0x022890b0 end:0x022892bc
+
+// provisional: file name and boundaries
+src/ov004/jb3_list.c:
+    complete
+    .text       start:0x02289824 end:0x022898a8
+
+// provisional: file name and boundaries
+src/ov004/code_022898a8.cpp:
+    .text       start:0x022898a8 end:0x02289d48
+
+// provisional: file name and boundaries
+src/ov004/code_02289d48.c:
+    complete
+    .text       start:0x02289d48 end:0x02289d94
+
+// provisional: file name and boundaries
+src/ov004/code_02289d94.cpp:
+    .text       start:0x02289d94 end:0x0228a438
+
+// provisional: file name and boundaries
+src/ov004/code_0228a438.c:
+    complete
+    .text       start:0x0228a438 end:0x0228a4cc
+
+// provisional: file name and boundaries
+src/ov004/code_0228a9cc.cpp:
+    .text       start:0x0228a9cc end:0x0228b48c
+
+// provisional: file name and boundaries
+src/ov004/code_0228b48c.c:
+    complete
+    .text       start:0x0228b48c end:0x0228b52c
+
+// provisional: file name and boundaries
+src/ov004/code_0228b52c.cpp:
+    .text       start:0x0228b52c end:0x0228b59c
+
+// provisional: file name and boundaries
+src/ov004/record_saved.c:
+    complete
+    .text       start:0x0228b59c end:0x0228b5bc
+
+// provisional: file name and boundaries
+src/ov004/code_0228b5bc.cpp:
+    .text       start:0x0228b5bc end:0x0228b6f4
+
+// provisional: file name and boundaries
+src/ov004/code_0228b6f4.c:
+    complete
+    .text       start:0x0228b6f4 end:0x0228b71c
+
+// provisional: file name and boundaries
+src/ov004/code_0228b71c.cpp:
+    .text       start:0x0228b71c end:0x0228b724
+
+// provisional: file name and boundaries
+src/ov004/code_0228b724.c:
+    complete
+    .text       start:0x0228b724 end:0x0228b7bc
+
+// provisional: file name and boundaries
+src/ov004/code_0228b7bc.cpp:
+    .text       start:0x0228b7bc end:0x0228b818
+
+// provisional: file name and boundaries
+src/ov004/code_0228b818.cpp:
+    .text       start:0x0228b818 end:0x0228b9c8
+
+// provisional: file name and boundaries
+src/ov004/exchange_entry.c:
+    complete
+    .text       start:0x0228b9c8 end:0x0228ba3c
+
+// provisional: file name and boundaries
+src/ov004/code_0228ba3c.cpp:
+    .text       start:0x0228ba3c end:0x0228be44
+
+// provisional: file name and boundaries
+src/ov004/exchange_key.c:
+    complete
+    .text       start:0x0228be44 end:0x0228bf00
+
+// provisional: file name and boundaries
+src/ov004/code_0228bf00_ov004.cpp:
+    .text       start:0x0228bf00 end:0x0228c3a4
+
+// provisional: file name and boundaries
+src/ov004/exchange_search.c:
+    complete
+    .text       start:0x0228c3a4 end:0x0228c3e4
+
+// provisional: file name and boundaries
+src/ov004/code_0228c3e4.cpp:
+    .text       start:0x0228c3e4 end:0x0228c4b4
+
+// provisional: file name and boundaries
+src/ov004/code_0228c4b4.c:
+    complete
+    .text       start:0x0228c4b4 end:0x0228c528
+
+// provisional: file name and boundaries
+src/ov004/code_0228c528.cpp:
+    .text       start:0x0228c528 end:0x0228c6c0
+
+// provisional: file name and boundaries
+src/ov004/code_0228c6c0.cpp:
+    .text       start:0x0228c6c0 end:0x0228c9c8
+
+// provisional: file name and boundaries
+src/ov004/ap_scan_screen.c:
+    complete
+    .text       start:0x0228c9c8 end:0x0228c9ec
+
+// provisional: file name and boundaries
+src/ov004/code_0228c9ec.cpp:
+    .text       start:0x0228c9ec end:0x0228ca8c
+
+// provisional: file name and boundaries
+src/ov004/code_0228ca8c.c:
+    complete
+    .text       start:0x0228ca8c end:0x0228cb58
+
+// provisional: file name and boundaries
+src/ov004/code_0228cb58.cpp:
+    .text       start:0x0228cb58 end:0x0228ceac
+
+// provisional: file name and boundaries
+src/ov004/ap_screen.c:
+    complete
+    .text       start:0x0228ceac end:0x0228cee0
+
+// provisional: file name and boundaries
+src/ov004/code_0228cee0_ov004.cpp:
+    .text       start:0x0228cee0 end:0x0228d400
+
+// provisional: file name and boundaries
+src/ov004/code_0228d400.cpp:
+    .text       start:0x0228d400 end:0x0228e09c
+
+// provisional: file name and boundaries
+src/ov004/connect.c:
+    complete
+    .text       start:0x0228e270 end:0x0228e2dc
+
+// provisional: file name and boundaries
+src/ov004/code_0228e2dc.cpp:
+    .text       start:0x0228e2dc end:0x0228e37c
+
+// provisional: file name and boundaries
+src/ov004/code_0228e4d8.cpp:
+    .text       start:0x0228e4d8 end:0x0228e5f0
+
+// provisional: file name and boundaries
+src/ov004/connect_done.c:
+    complete
+    .text       start:0x0228e5f0 end:0x0228e75c
+
+// provisional: file name and boundaries
+src/ov004/code_0228e75c.cpp:
+    .text       start:0x0228e75c end:0x0228e874
+
+// provisional: file name and boundaries
+src/ov004/code_0228e874.c:
+    .text       start:0x0228e874 end:0x0228e938
+
+// provisional: file name and boundaries
+src/ov004/code_0228e938.cpp:
+    .text       start:0x0228e938 end:0x0228e940
+
+// provisional: file name and boundaries
+src/ov004/code_0228e940.c:
+    complete
+    .text       start:0x0228e940 end:0x0228e9b0
+
+// provisional: file name and boundaries
+src/ov004/code_0228e9b0.cpp:
+    .text       start:0x0228e9b0 end:0x0228eb18
+
+// provisional: file name and boundaries
+src/ov004/usb_next.c:
+    complete
+    .text       start:0x0228eb18 end:0x0228eb88
+
+// provisional: file name and boundaries
+src/ov004/code_0228eb88.cpp:
+    .text       start:0x0228eb88 end:0x0228ed08
+
+// provisional: file name and boundaries
+src/ov004/xb3_multi.c:
+    complete
+    .text       start:0x0228ed08 end:0x0228ed44
+
+// provisional: file name and boundaries
+src/ov004/code_0228ed44.cpp:
+    .text       start:0x0228ed44 end:0x0228ee90
+
+// provisional: file name and boundaries
+src/ov004/code_0228ee90.c:
+    complete
+    .text       start:0x0228ee90 end:0x0228ef48
+
+// provisional: file name and boundaries
+src/ov004/code_0228ef48.cpp:
+    .text       start:0x0228ef48 end:0x0228f0d8
+
+// provisional: file name and boundaries
+src/ov004/usb.c:
+    complete
+    .text       start:0x0228f0d8 end:0x0228f104
+
+// provisional: file name and boundaries
+src/ov004/code_0228f104.cpp:
+    .text       start:0x0228f104 end:0x0228f17c
+
+// provisional: file name and boundaries
+src/ov004/code_0228f17c.c:
+    complete
+    .text       start:0x0228f17c end:0x0228f1c8
+
+// provisional: file name and boundaries
+src/ov004/code_0228f1c8.cpp:
+    .text       start:0x0228f1c8 end:0x0228f1e8
+
+// provisional: file name and boundaries
+src/ov004/code_0228f1e8.c:
+    complete
+    .text       start:0x0228f1e8 end:0x0228f348
+
+// provisional: file name and boundaries
+src/ov004/code_0228f348.cpp:
+    .text       start:0x0228f348 end:0x0228f480
+
+// provisional: file name and boundaries
+src/ov004/code_0228f480.c:
+    complete
+    .text       start:0x0228f480 end:0x0228f5a4
+
+// provisional: file name and boundaries
+src/ov004/code_0228f5a4.cpp:
+    .text       start:0x0228f5a4 end:0x0228f5d0
+
+// provisional: file name and boundaries
+src/ov004/bg2_scr_buffer.c:
+    complete
+    .text       start:0x0228f5d0 end:0x0228f694
+
+// provisional: file name and boundaries
+src/ov004/code_0228f694.cpp:
+    .text       start:0x0228f694 end:0x0228f6fc
+
+// provisional: file name and boundaries
+src/ov004/code_0228f6fc.cpp:
+    .text       start:0x0228f6fc end:0x0228f86c
+
+// provisional: file name and boundaries
+src/ov004/scroll_bar.c:
+    complete
+    .text       start:0x0228f86c end:0x0228f894
+
+// provisional: file name and boundaries
+src/ov004/code_0228f894.cpp:
+    .text       start:0x0228f894 end:0x0228f8a0
+
+// provisional: file name and boundaries
+src/ov004/code_0228f8a0.c:
+    complete
+    .text       start:0x0228f8a0 end:0x0228fa54
+
+// provisional: file name and boundaries
+src/ov004/code_0228fa54.cpp:
+    .text       start:0x0228fa54 end:0x0228fb24
+
+// provisional: file name and boundaries
+src/ov004/code_0228fb24.c:
+    complete
+    .text       start:0x0228fb24 end:0x0228fbc8
+
+// provisional: file name and boundaries
+src/ov004/code_0228fbc8.cpp:
+    .text       start:0x0228fbc8 end:0x0228fc30
+
+// provisional: file name and boundaries
+src/ov004/code_0228fc30.c:
+    complete
+    .text       start:0x0228fc30 end:0x0228fd08
+
+// provisional: file name and boundaries
+src/ov004/code_0228fd08.cpp:
+    .text       start:0x0228fd08 end:0x0228fde0
+
+// provisional: file name and boundaries
+src/ov004/code_0228fde0.c:
+    complete
+    .text       start:0x0228fde0 end:0x0228fe50
+
+// provisional: file name and boundaries
+src/ov004/code_0228fe50.cpp:
+    .text       start:0x0228fe50 end:0x0228ff50
+
+// provisional: file name and boundaries
+src/ov004/ap_scan.c:
+    complete
+    .text       start:0x0228ff50 end:0x0228ff84
+
+// provisional: file name and boundaries
+src/ov004/ap_store.c:
+    complete
+    .text       start:0x022902b4 end:0x022902f8
+
+// provisional: file name and boundaries
+src/ov004/code_022902f8.cpp:
+    .text       start:0x022902f8 end:0x0229030c
+
+// provisional: file name and boundaries
+src/ov004/code_0229030c.c:
+    complete
+    .text       start:0x0229030c end:0x02290730
+
+// provisional: file name and boundaries
+src/ov004/code_02290730.cpp:
+    .text       start:0x02290730 end:0x02290810
+
+// provisional: file name and boundaries
+src/ov004/code_02290810.c:
+    complete
+    .text       start:0x02290810 end:0x022908ec
+
+// provisional: file name and boundaries
+src/ov004/code_022908ec.cpp:
+    .text       start:0x022908ec end:0x02290a00
+
+// provisional: file name and boundaries
+src/ov004/code_02290a00.c:
+    complete
+    .text       start:0x02290a00 end:0x02290b10
+
+// provisional: file name and boundaries
+src/ov004/code_02290b10.cpp:
+    .text       start:0x02290b10 end:0x02290b20
+
+// provisional: file name and boundaries
+src/ov004/code_02290b20.c:
+    complete
+    .text       start:0x02290b20 end:0x02290b5c
+
+// provisional: file name and boundaries
+src/ov004/code_02290b5c.cpp:
+    .text       start:0x02290b5c end:0x02290c0c
+
+// provisional: file name and boundaries
+src/ov004/code_02291188.cpp:
+    .text       start:0x02291188 end:0x02291a50
+
+// provisional: file name and boundaries
+src/ov004/menu_pair_objects.c:
+    complete
+    .text       start:0x02291a50 end:0x02291ae4
+
+// provisional: file name and boundaries
+src/ov004/code_02291ae4.cpp:
+    .text       start:0x02291ae4 end:0x02291e28
+
+// provisional: file name and boundaries
+src/ov004/code_02291e28.cpp:
+    .text       start:0x02291e28 end:0x022924f4
+
+// provisional: file name and boundaries
+src/ov004/code_022924f4.c:
+    complete
+    .text       start:0x022924f4 end:0x0229254c
+
+// provisional: file name and boundaries
+src/ov004/code_0229254c.cpp:
+    .text       start:0x0229254c end:0x02292568
+
+// provisional: file name and boundaries
+src/ov004/message_box.c:
+    complete
+    .text       start:0x02292568 end:0x022925c8
+
+// provisional: file name and boundaries
+src/ov004/code_022925c8.cpp:
+    .text       start:0x022925c8 end:0x022927f8
+
+// provisional: file name and boundaries
+src/ov004/code_022927f8.c:
+    complete
+    .text       start:0x022927f8 end:0x02292864
+
+// provisional: file name and boundaries
+src/ov004/code_02292864.cpp:
+    .text       start:0x02292864 end:0x02292a0c
+
+// provisional: file name and boundaries
+src/ov004/code_02292a0c.c:
+    complete
+    .text       start:0x02292a0c end:0x02292a98
+
+// provisional: file name and boundaries
+src/ov004/code_02292a98.cpp:
+    .text       start:0x02292a98 end:0x02292b58
+
+// provisional: file name and boundaries
+src/ov004/code_02292b58.c:
+    complete
+    .text       start:0x02292b58 end:0x02292c80
+
+// provisional: file name and boundaries
+src/ov004/code_02292c80.cpp:
+    .text       start:0x02292c80 end:0x02292d70
+
+// provisional: file name and boundaries
+src/ov004/multiboot_parent_download.c:
+    complete
+    .text       start:0x02292e90 end:0x02292ed8
+
+// provisional: file name and boundaries
+src/ov004/code_0229343c.c:
+    complete
+    .text       start:0x0229343c end:0x02293450
+
+// provisional: file name and boundaries
+src/ov004/code_02293450.cpp:
+    .text       start:0x02293450 end:0x02293aa0
+
+// provisional: file name and boundaries
+src/ov004/code_02293aa0.cpp:
+    .text       start:0x02293aa0 end:0x02294020
+
+// provisional: file name and boundaries
+src/ov004/wh.c:
+    complete
+    .text       start:0x02294020 end:0x02294074
+
+// provisional: file name and boundaries
+src/ov004/code_02294234.c:
+    complete
+    .text       start:0x02294234 end:0x0229425c
+
+// provisional: file name and boundaries
+src/ov004/code_0229425c.cpp:
+    .text       start:0x0229425c end:0x022946dc
+
+// provisional: file name and boundaries
+src/ov004/wh_session.c:
+    complete
+    .text       start:0x022946dc end:0x022946fc
+
+// provisional: file name and boundaries
+src/ov004/code_02294798.cpp:
+    .text       start:0x02294798 end:0x022949f4
+
+// provisional: file name and boundaries
+src/ov004/code_022949f4.c:
+    complete
+    .text       start:0x022949f4 end:0x02294a10
+
+// provisional: file name and boundaries
+src/ov004/code_02294a10.cpp:
+    .text       start:0x02294a10 end:0x02294b68
+
+// provisional: file name and boundaries
+src/ov004/child_wait_session.c:
+    complete
+    .text       start:0x02294b68 end:0x02294c58
+
+// provisional: file name and boundaries
+src/ov004/code_02294c58.cpp:
+    .text       start:0x02294c58 end:0x02294d34
+
+// provisional: file name and boundaries
+src/ov004/code_02294d34.c:
+    complete
+    .text       start:0x02294d34 end:0x022951f8
+
+// provisional: file name and boundaries
+src/ov004/code_022951f8.cpp:
+    .text       start:0x022951f8 end:0x02295208
+
+// provisional: file name and boundaries
+src/ov004/code_02295208.c:
+    complete
+    .text       start:0x02295208 end:0x022959c0
+
+// provisional: file name and boundaries
+src/ov004/code_022959c0.cpp:
+    .text       start:0x022959c0 end:0x02295c60
+
+// provisional: file name and boundaries
+src/ov004/wifi_utility_archive.c:
+    complete
+    .text       start:0x02295c60 end:0x02295ca0
+
+// provisional: file name and boundaries
+src/ov004/code_02295ca0.cpp:
+    .text       start:0x02295ca0 end:0x02295cb8
+
+// provisional: file name and boundaries
+src/ov004/code_02295cb8.c:
+    complete
+    .text       start:0x02295cb8 end:0x02295f0c
+
+// provisional: file name and boundaries
+src/ov004/code_02295f0c.cpp:
+    .text       start:0x02295f0c end:0x0229613c
+
+// provisional: file name and boundaries
+src/ov004/nce_oam.c:
+    complete
+    .text       start:0x0229613c end:0x02296148
+
+// provisional: file name and boundaries
+src/ov004/code_02296148.cpp:
+    .text       start:0x02296148 end:0x022963c4
+
+// provisional: file name and boundaries
+src/ov004/code_022963c4.c:
+    complete
+    .text       start:0x022963c4 end:0x0229644c
+
+// provisional: file name and boundaries
+src/ov004/code_0229644c.cpp:
+    .text       start:0x0229644c end:0x0229650c
+
+// provisional: file name and boundaries
+src/ov004/code_0229650c.c:
+    complete
+    .text       start:0x0229650c end:0x022965c8
+
+// provisional: file name and boundaries
+src/ov004/code_022965c8.cpp:
+    .text       start:0x022965c8 end:0x022965e4
+
+// provisional: file name and boundaries
+src/ov004/code_022965e4.c:
+    complete
+    .text       start:0x022965e4 end:0x022966dc
+
+// provisional: file name and boundaries
+src/ov004/code_022966dc.cpp:
+    .text       start:0x022966dc end:0x022966f0
+
+// provisional: file name and boundaries
+src/ov004/blend_brightness_fade.c:
+    complete
+    .text       start:0x022966f0 end:0x02296714
+
+// provisional: file name and boundaries
+src/ov004/code_02296714.cpp:
+    .text       start:0x02296714 end:0x02296914
+
+// provisional: file name and boundaries
+src/ov004/code_02296914.c:
+    complete
+    .text       start:0x02296914 end:0x022969a4
+
+// provisional: file name and boundaries
+src/ov004/code_022971ac.c:
+    complete
+    .text       start:0x022971ac end:0x0229759c
+
+// provisional: file name and boundaries
+src/ov004/code_0229759c.cpp:
+    .text       start:0x0229759c end:0x0229760c
+
+// provisional: file name and boundaries
+src/ov004/exp_heap.c:
+    complete
+    .text       start:0x0229760c end:0x0229768c
+
+// provisional: file name and boundaries
+src/ov004/code_0229768c.cpp:
+    .text       start:0x0229768c end:0x02297854
+
+// provisional: file name and boundaries
+src/ov004/code_02297f20.cpp:
+    .text       start:0x02297f20 end:0x02297f3c
+
+// provisional: file name and boundaries
+src/ov004/oam_buffers.c:
+    complete
+    .text       start:0x02297f3c end:0x02297fa4
+
+// provisional: file name and boundaries
+src/ov004/code_02297fa4.cpp:
+    .text       start:0x02297fa4 end:0x02298060
+
+// provisional: file name and boundaries
+src/ov004/obj_char_ranges.c:
+    complete
+    .text       start:0x02298060 end:0x022980a8
+
+// provisional: file name and boundaries
+src/ov004/code_022980a8.cpp:
+    .text       start:0x022980a8 end:0x022980f4
+
+// provisional: file name and boundaries
+src/ov004/code_022980f4.c:
+    complete
+    .text       start:0x022980f4 end:0x02298218
+
+// provisional: file name and boundaries
+src/ov004/code_02298218.cpp:
+    .text       start:0x02298218 end:0x02298390
+
+// provisional: file name and boundaries
+src/ov004/code_022985e8.cpp:
+    .text       start:0x022985e8 end:0x0229866c
+
+// provisional: file name and boundaries
+src/ov004/led_pattern_send.c:
+    complete
+    .text       start:0x0229866c end:0x02298698
+
+// provisional: file name and boundaries
+src/ov004/code_02298b10.cpp:
+    .text       start:0x02298b10 end:0x02299604
+
+// provisional: file name and boundaries
+src/ov004/code_02299604.cpp:
+    .text       start:0x02299604 end:0x0229a2b4
+
+// provisional: file name and boundaries
+src/ov004/code_0229a2b4.cpp:
+    .text       start:0x0229a2b4 end:0x0229a670
+
+// provisional: file name and boundaries
+src/ov004/code_022a885c.cpp:
+    .text       start:0x022a885c end:0x022a8ee4

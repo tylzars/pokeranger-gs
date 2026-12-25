@@ -73,6 +73,8 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # Sources under these paths (folders or single files; the longest matching prefix wins) compile with another
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
+    "src/ov004/code_022a885c.cpp": "2.0/sp2p2",
+    "src/main/code_02067d74.cpp": "1.2/sp2p3",
     "libs/": "2.0/sp1p5",
     "src/ov004/": "2.0/sp1p5",
     "src/ov004/code_0226": "2.0/sp2p2",
@@ -83,6 +85,8 @@ PATH_COMPILERS = {
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
+    "src/main/code_02067d74.cpp": ["-ipa file"],
+    "src/main/code_02093c98.cpp": ["-Cpp_exceptions off"],
     "libs/msl/": ["-Cpp_exceptions off"],
 }
 # Flags added for sources under these paths. A game with Thumb code: "src/": ["-thumb"], with an empty list for an
@@ -92,6 +96,7 @@ PATH_DROP_FLAGS = {
 # ("ec++"): its operator new/delete then take no throw() and get no exception-specification frame.
 PATH_CPP_DIALECT = {"libs/msl/": "ec++"}
 PATH_ADD_FLAGS = {
+    "src/main/code_02093c98.cpp": ["-Cpp_exceptions on"],
     "libs/msl/": ["-Cpp_exceptions on"],
 }
 # Sources compiled with a precompiled prefix header: path -> header. The build precompiles the header with the

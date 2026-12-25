@@ -1,0 +1,23 @@
+#include "ov004/code_0228f6fc.h"
+#include "ov004/code_0228fa54.h"
+#include "ov004/code_0228fbc8.h"
+#include "ov004/code_0228fde0.h"
+#include "ov004/code_02297d38.h"
+#include "types.h"
+
+void MoveScrollBarToTouch(void) {
+    u16 v1[2];
+    func_ov004_02297d38(v1);
+    s32 v2 = data_ov004_022afd4c[gScrollBar->mUnk_1b];
+    s32 v3 = v1[1] - gScrollBar->mUnk_10.mUnk_02 - ((u32) v2 >> 1);
+    if (v3 < 0) {
+        v3 = 0;
+    } else {
+        s32 v4 = gScrollBar->mUnk_19 - v2;
+        if (v3 >= v4) {
+            v3 = v4;
+        }
+    }
+    PlaceScrollBar(v3);
+    gScrollBar->mUnk_1d = 3;
+}

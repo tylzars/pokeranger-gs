@@ -1,0 +1,40 @@
+#pragma once
+
+#include "ov004/edit_keyboard_create.h"
+#include "types.h"
+
+// The on-screen keyboard that edits an address: mDigitKeys, mExtraKeys and mRow4Keys, the row texts, mCursor, mInput
+// and the pressed, highlighted and cursor key indexes.
+typedef struct EditAddrKeyboard {
+    /* 00 */ struct Unkov004_02296af4Y *mRowTexts[4];
+    /* 10 */ OamEntry *mDigitKeys[10];
+    /* 38 */ OamEntry *mExtraKeys[2];
+    /* 40 */ OamRange *mRow4Keys[2];
+    /* 48 */ OamRange *mRowTextRanges[4];
+    /* 58 */ struct OamRange *mCursor;
+    /* 5c */ TaskEntry *mStepTask;
+    /* 60 */ u8 mInput;
+    /* 61 */ s8 mPressedKeyIndex;
+    /* 62 */ s8 mHighlightedKeyIndex;
+    /* 63 */ s8 mCursorKeyIndex;
+    /* 64 */ s8 mPreviousKeyIndex;
+    /* 65 */ u8 mRepeatCalls;
+    /* 66 */ u8 mRemoveCharEnabled;
+    /* 67 */ u8 mAddCharEnabled;
+    /* 68 */ u8 mNextGroupEnabled;
+    /* 69 */ u8 mRemoveDisabledSoundPlayed;
+} EditAddrKeyboard;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void StartEditAddrKeyboardSlideOut(void);
+u8 GetEditAddrKeyboardInput(void);
+void SetEditAddrKeyboardRemoveCharEnabled(u8 canRemove);
+void SetEditAddrKeyboardAddCharEnabled(u8 canAdd);
+void SetEditAddrKeyboardNextGroupEnabled(u8 canNextGroup);
+
+#ifdef __cplusplus
+}
+#endif

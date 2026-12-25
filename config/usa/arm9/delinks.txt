@@ -18,9 +18,17 @@ src/main/backward_decompress_and_autoload.s:
     .text       start:0x02000970 end:0x02000aac
 
 // provisional: file name and boundaries
+src/main/code_02000aac.cpp:
+    .text       start:0x02000aac end:0x02000ab0
+
+// provisional: file name and boundaries
 src/main/cp15_init.s:
     complete
     .text       start:0x02000ab0 end:0x02000b98
+
+// provisional: file name and boundaries
+src/main/code_02067d74.cpp:
+    .text       start:0x02067d74 end:0x020680f0
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_020680f0.c:
@@ -256,6 +264,18 @@ libs/NitroSystem/snd/src/sound_archive_stream.c:
 libs/NitroSystem/snd/src/code_0206ffa0.c:
     complete
     .text       start:0x0206ffa0 end:0x0206ffcc
+
+// provisional: file name and boundaries
+src/main/code_0206ffcc.cpp:
+    .text       start:0x0206ffcc end:0x020702e4
+
+// provisional: file name and boundaries
+src/main/code_020702e4.cpp:
+    .text       start:0x020702e4 end:0x02070b0c
+
+// provisional: file name and boundaries
+src/main/code_02070b0c.cpp:
+    .text       start:0x02070b0c end:0x02070cf4
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_02070cf4.c:
@@ -1028,6 +1048,14 @@ libs/NitroSDK/mb/src/multiboot_communication.c:
     .text       start:0x02089dd4 end:0x02089e44
 
 // provisional: file name and boundaries
+src/main/code_02089e44.cpp:
+    .text       start:0x02089e44 end:0x02089f38
+
+// provisional: file name and boundaries
+src/main/code_0208a790.cpp:
+    .text       start:0x0208a790 end:0x0208a800
+
+// provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0208b278.c:
     complete
     .text       start:0x0208b278 end:0x0208b2e8
@@ -1249,6 +1277,10 @@ libs/msl/src/unwind_action_code_read.c:
     .text       start:0x02093c7c end:0x02093c98
 
 // provisional: file name and boundaries
+src/main/code_02093c98.cpp:
+    .text       start:0x02093c98 end:0x02094020
+
+// provisional: file name and boundaries
 libs/msl/src/code_02094e54.c:
     complete
     .text       start:0x02094e54 end:0x02094ec4
@@ -1263,3 +1295,7 @@ libs/msl/src/global_object_destructor_registration.c:
 libs/msl/src/exception_rethrow.s:
     complete
     .text       start:0x020955cc end:0x02095618
+
+// provisional: file name and boundaries
+src/main/code_02095618.cpp:
+    .text       start:0x02095618 end:0x02095624
