@@ -4096,12 +4096,12 @@ SND_GetWaveDataCount kind:function(arm,size=0x8) addr:0x0207b7b0
 SND_SetWaveDataAddress kind:function(arm,size=0x34) addr:0x0207b7b8
 SND_GetWaveDataAddress kind:function(arm,size=0x3c) addr:0x0207b7ec
 func_0207b828 kind:function(arm,size=0xc) addr:0x0207b828
-func_0207b834 kind:function(arm,size=0x100) addr:0x0207b834
+PxiFifoSetup kind:function(arm,size=0x100) addr:0x0207b834
 PXI_SetFifoRecvCallback kind:function(arm,size=0x4c) addr:0x0207b934
 PXI_IsCallbackReady kind:function(arm,size=0x24) addr:0x0207b980
 PXI_SendWordByFifo kind:function(arm,size=0x88) addr:0x0207b9a4
-func_0207ba2c kind:function(arm,size=0x118) addr:0x0207ba2c
-func_0207bb44 kind:function(arm,size=0x5c) addr:0x0207bb44
+PXIi_HandlerRecvFifoNotEmpty kind:function(arm,size=0x118) addr:0x0207ba2c
+FSi_ReleaseCommand kind:function(arm,size=0x5c) addr:0x0207bb44
 func_0207bba0 kind:function(arm,size=0x190) addr:0x0207bba0
 func_0207bd30 kind:function(arm,size=0x50) addr:0x0207bd30
 func_0207bd80 kind:function(arm,size=0xc0) addr:0x0207bd80
@@ -6161,8 +6161,8 @@ data_020c7920 kind:bss addr:0x020c7920
 data_020c83e8 kind:bss addr:0x020c83e8
 data_020c8400 kind:bss addr:0x020c8400
 data_020c8460 kind:bss addr:0x020c8460
-data_020c8464 kind:bss addr:0x020c8464
-data_020c8468 kind:bss addr:0x020c8468
+pxiInitialized kind:bss addr:0x020c8464
+pxiCallback kind:bss addr:0x020c8468
 data_020c84e8 kind:bss addr:0x020c84e8
 data_020c84ec kind:bss addr:0x020c84ec
 data_020c84f8 kind:bss addr:0x020c84f8
