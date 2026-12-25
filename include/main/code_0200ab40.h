@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020023ac.h"
+#include "main/code_02009e6c.h"
 #include "screen_data_unpack.h"
 
 struct Unk01ff8050B;
@@ -59,13 +60,6 @@ struct Unk0200b29cZ {
     /* 7a */ u8 pad_7a[0x2];
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;
-};
-
-struct UnkStruct_0200ab40 {
-    UnkStruct_0200ab40();
-    ~UnkStruct_0200ab40();
-
-    /* 00 */ u8 pad_00[0x78];
 };
 
 struct Unk0200b300 {
@@ -158,6 +152,7 @@ struct Unk02016fb8X {
 
 class UnkStruct_0200d41c : public UnkStruct_02002078 {
 public:
+    UnkStruct_0200d41c();
     s32 func_02069f08(struct Unk02069ed8 **a1);
     virtual ~UnkStruct_0200d41c();
     virtual s32 func_v2();
@@ -167,10 +162,23 @@ public:
 
 class UnkStruct_0200d554 : public UnkStruct_02002078 {
 public:
+    UnkStruct_0200d554();
     virtual ~UnkStruct_0200d554();
     virtual s32 func_v2();
 
     /* 18 */ s32 mUnk_18;
+};
+
+struct UnkStruct_0200ab40 {
+    UnkStruct_0200ab40();
+    ~UnkStruct_0200ab40();
+
+    /* 00 */ UnkStruct_0200d254 mUnk_00;
+    /* 1c */ UnkStruct_0200d358 mUnk_1c;
+    /* 38 */ UnkStruct_0200d41c mUnk_38;
+    /* 54 */ UnkStruct_0200d554 mUnk_54;
+    /* 70 */ s32 mUnk_70;
+    /* 74 */ s32 mUnk_74;
 };
 
 struct Unk02016704 *func_0200ab40(void *a0);

@@ -54,7 +54,10 @@ struct Unk0203e714Y {
 extern s32 data_020a4750;
 extern s32 data_020b6d10;
 
-// non-matching: size: 4 bytes smaller (0x1d8 vs 0x1dc); 22 words differ (first +0x128)
+extern "C" char SDK_OVERLAY_OV004_ID[];
+
+extern "C" char SDK_OVERLAY_OV004_ID[];
+
 s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
     s32 v1;
     s32 v3;
@@ -85,20 +88,20 @@ s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
     } else {
         v3 = (((s32(*)(...)) OS_GetArenaLo)(0) + 0xf) & ~0xf;
     }
+    u32 id = (u32) SDK_OVERLAY_OV004_ID;
     if (a3 != 0) {
-        switch (data_020b6d10) {
-            case 0:
-                ((s32(*)(...)) FS_LoadOverlay)(0, 4);
-                data_020b6d10 = 1;
-                break;
-            case 1:
-                break;
+        if (data_020b6d10 == 0) {
+            ((s32(*)(...)) FS_LoadOverlay)(0, id);
+            data_020b6d10 = 1;
         }
-        v4 = ((s32(*)(...)) FS_LoadOverlayInfo)(&sp0, 0, 4) != 0 ? sp0.mUnk_04 & ~0xf
-                                                                 : ((s32(*)(...)) OS_GetArenaHi)(0) & ~0xf;
+        if (((s32(*)(...)) FS_LoadOverlayInfo)(&sp0, 0, id) != 0) {
+            v4 = sp0.mUnk_04 & ~0xf;
+        } else {
+            v4 = ((s32(*)(...)) OS_GetArenaHi)(0) & ~0xf;
+        }
     } else {
         if (data_020b6d10 != 0) {
-            ((s32(*)(...)) FS_UnloadOverlay)(0, 4);
+            ((s32(*)(...)) FS_UnloadOverlay)(0, id);
             data_020b6d10 = 0;
         }
         v4 = ((s32(*)(...)) OS_GetArenaHi)(0) & ~0xf;

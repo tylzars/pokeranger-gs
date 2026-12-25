@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov002/code_020d6408_types.h"
 #include "main/code_0205c000.h"
 
 struct Unk02003dd8;
@@ -111,7 +112,10 @@ struct Unk0206297c {
 };
 
 struct Unk020b6208 {
-    /* 000 */ u8 pad_00[0x248];
+    Unk020b6208();
+    ~Unk020b6208();
+    /* 000 */ u8 pad_00[0x230];
+    /* 230 */ UnkStruct_02021698 mUnk_230;
     /* 248 */ s32 mUnk_248;
 };
 
@@ -135,8 +139,6 @@ public:
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
 };
 
 struct Unkov002_020d4140F {
@@ -232,7 +234,10 @@ struct Unkov026_020df464 {
     /* 1e08 */ s32 mUnk_1e08[1];
 };
 
-extern struct Unk02005054Z *data_020a1f24[];
+extern struct Unk02005054Z data_020a1f14[2];
+extern struct Unk02005054Z data_020a1f48[5];
+extern struct Unk02005054Z data_020a1f70[5];
+extern struct Unk02005054Z *data_020a1f24[9];
 extern struct Vec3 data_020aa6e0 __attribute__((aligned(32)));
 extern u8 data_020bd330[];
 extern struct Unk020bd358 data_020bd358;
@@ -247,8 +252,6 @@ struct Unk0205ec58 *func_020042cc(void);
 void *func_020042dc(void);
 struct Unkov026_020df464 *func_020042e8(void);
 struct Unk0206297c *func_020042f8(void);
-struct Unk02004304 *func_02004304(struct Unk02004304 *a0, s32 a1);
-struct Unk02004360 *func_02004360(struct Unk02004360 *a0);
 u32 func_02004398(void *a0, s32 a1);
 s32 func_020043c4(struct Unk02004304 *a0, s32 a1);
 s32 func_020043f8(struct Unk02004304 *a0, s32 a1);
@@ -256,9 +259,9 @@ s32 func_02004404(struct Unk02004304 *a0, u32 a1);
 s32 func_0200446c(struct Unk02004304 *a0, s32 a1);
 s32 func_020044a8(struct Unk02004304 *a0, s32 a1);
 void func_020044f8(struct Unk02004304 *a0, s32 a1);
-void func_02004560(struct Unk02004304 *a0, s32 a1);
+s32 func_02004560(struct Unk02004304 *a0, s32 a1);
 void func_020045e8(struct Unk02004304 *a0, s32 a1);
 s32 func_020045fc(struct Unk02004304 *a0, s32 a1);
-void func_0200468c(struct Unk02004304 *a0, s32 a1);
+s32 func_0200468c(struct Unk02004304 *a0, s32 a1);
 void func_02004718(struct Unk02004304 *a0, s32 a1);
 s32 func_0200472c(struct Unk02004304 *a0);

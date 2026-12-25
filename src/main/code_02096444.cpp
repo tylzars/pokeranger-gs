@@ -1,3 +1,3 @@
-#include "main/code_02096444.h"
+#include "main/code_0205f000.h"
 
-Unk0205f318 data_020bd3cc;
+UnkStruct_020bd3cc data_020bd3cc;

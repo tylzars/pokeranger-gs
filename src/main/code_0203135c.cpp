@@ -308,7 +308,6 @@ void UnkStruct_0203135c::func_v9() {
     mUnk_70 = 0;
 }
 
-// non-matching: size: 44 bytes larger (0x144 vs 0x118); 22 words differ (first +0xc)
 void UnkStruct_0203135c::func_v8(u32 a1) {
     s32 v1;
     s32 v2;
@@ -339,16 +338,13 @@ void UnkStruct_0203135c::func_v8(u32 a1) {
             break;
         case 4:
             mUnk_f8 = 5;
-            if (func_02030e3c(&mUnk_1cc, 0) == 1) {
-                UnkStruct_0202902c::func_v18(0, -1);
-                mUnk_f8 = 6;
-            }
-            break;
         case 5:
             if (func_02030e3c(&mUnk_1cc, 0) == 1) {
                 UnkStruct_0202902c::func_v18(0, -1);
                 mUnk_f8 = 6;
             }
+            break;
+        case 6:
             break;
     }
     v3 = mUnk_1e0;

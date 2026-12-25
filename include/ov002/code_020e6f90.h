@@ -31,3 +31,4 @@ struct Unkov002_020e6f94X {
     /* 0000 */ s32 pad_00[2001];
     /* 1f44 */ UnkStruct_020eb9ec *mUnk_1f44;
 };
+

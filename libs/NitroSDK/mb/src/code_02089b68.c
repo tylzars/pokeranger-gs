@@ -58,6 +58,8 @@ void MIi_CpuCopy16(const void *src, void *dest, u32 size);
 u16 MBi_calc_cksum(u16 *data, s32 length);
 void WM_SetGameInfo(void *callback, void *info, u16 size, u32 ggid, u16 tgid, u8 attribute);
 
+u8 data_020c9ab0[88];
+
 void func_02089b68(u32 a0, u16 a1, u8 a2) {
     s32 i;
     s32 v1;

@@ -29,3 +29,18 @@ s32 func_ov003_020fe698(void);
 struct Unk020b8780 *func_ov003_020fe6a8(s32 a0);
 void func_ov003_020fe888(UnkStruct_020fe4a4 *a0);
 UnkStruct_020422a4 *func_ov003_020feb84(void);
+
+/* script system calls */
+s32 func_ov003_020fe0e8(s32 *a0);
+s32 func_ov003_020fe188(s32 *a0);
+s32 func_ov003_020fe1a4(s32 *a0);
+s32 func_ov003_020fe1c0(s32 *a0);
+s32 func_ov003_020fe1dc(void);
+s32 func_ov003_020fe1f8(void);
+s32 func_ov003_020fe224(void);
+s32 func_ov003_020fe288(s32 *a0);
+s32 func_ov003_020fe2b8(s32 *a0);
+s32 func_ov003_020fe354(s32 *a0);
+s32 func_ov003_020fe370(void);
+s32 func_ov003_020fe42c(void);
+s32 func_ov003_020fe48c(void);

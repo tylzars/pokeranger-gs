@@ -1,5 +1,6 @@
 #include "ov002/code_020df450.h"
 #include "main/code_020023ac.h"
+#include "main/code_02023f64.h"
 #include "main/code_02022000.h"
 #include "main/code_0202b3ec.h"
 #include "main/code_0205c43c.h"
@@ -17,6 +18,9 @@
 #include "main/code_0204e55c.h"
 #include "main/code_0205d0e8.h"
 #include "ov002/code_020dbab8.h"
+#include "ov002/code_020db61c.h"
+
+inline UnkStruct_020a47b4::~UnkStruct_020a47b4() {}
 
 extern const u8 data_ov002_0211fa48[];
 s32 func_ov002_020df30c(...);
@@ -26,6 +30,9 @@ u8 data_ov002_0212104c[8] = "Proc";
 u8 data_ov002_02121098[24] = "FieldMapJumpState.cpp";
 
 // non-matching: size, frame: 28 bytes smaller (0x1c8 vs 0x1e4); 55 words differ (first +0x4)
+struct P450 {
+    s32 x, y;
+};
 void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -33,7 +40,6 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
     s32 v4;
     s32 v5;
     s32 v6;
-    void *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -46,27 +52,29 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
     s32 v17;
     s32 v18;
     s32 v19;
-    u8 sp18[8];
+    struct P450 pos;
+    struct P450 off;
 
     v1 = a0 + 0x350;
     v2 = a1;
     v3 = v1;
     if ((u32) * (u8 *) ((u8 *) v1 + a1 * 0x1c + 0xfc) < (u32) * (u8 *) ((u8 *) v1 + a1 * 0x1c + 0xfd)) {
         v4 = *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x7ac) + 0x920) + 0x13);
+        struct P450 *pp = &pos;
         v5 = 0;
         v6 = v3 + v2 * 0x28;
-        v7 = sp18;
         v8 = v3 + 0x214;
         while (v5 < 6) {
             if (v4 == *(u16 *) ((u8 *) data_ov002_0211fa48 + (v5 << 2))) {
-                v9 = v6;
-                v10 = *(s32 *) ((u8 *) v9 + 0x74);
-                *(s32 *) ((u8 *) v7) = *(s32 *) ((u8 *) v9 + 0x70);
-                *(s32 *) ((u8 *) v7 + 4) = v10;
+                {
+                    s32 ty = *(s32 *) (v6 + 0x74);
+                    pp->x = *(s32 *) (v6 + 0x70);
+                    pp->y = ty;
+                }
                 if (a2 == 0) {
+                    off.x = 0;
+                    off.y = 0;
                     v11 = *(s8 *) ((u8 *) v8 + 1);
-                    v12 = 0;
-                    v13 = 0;
                     if (v11 != 0 && *(u8 *) ((u8 *) v1 + a1 * 0x1c + 0xfc) == 0) {
                         v14 = ((s32(*)(...)) func_ov002_020df634)(a0, v11);
                         v15 = ((s32(*)(...)) func_ov002_020df634)(a0, *(s8 *) ((u8 *) v8 + 1));
@@ -79,18 +87,16 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
                             v15 = 0;
                             v14 = 0;
                         }
-                        v12 = v14 << 0xc;
-                        v13 = v15 << 0xc;
+                        off.x = v14 << 0xc;
+                        off.y = v15 << 0xc;
                     }
-                    v17 = *(s32 *) ((u8 *) sp18 + 4);
-                    *(s32 *) ((u8 *) sp18) += v12;
-                    *(s32 *) ((u8 *) sp18 + 4) = v17 + v13;
+                    pos.x += off.x;
+                    pos.y += off.y;
                 } else {
-                    *(s32 *) ((u8 *) sp18) = *(s32 *) ((u8 *) a2);
-                    *(s32 *) ((u8 *) sp18 + 4) = *(s32 *) ((u8 *) a2 + 4);
+                    pos = *(struct P450 *) a2;
                 }
-                func_ov002_020df30c(a0, *(u16 *) ((u8 *) data_ov002_0211fa48 + (v5 << 2) + 2), *(s32 *) ((u8 *) v7),
-                                    *(s32 *) ((u8 *) v7 + 4), 0);
+                ((void (*)(...)) func_ov002_020df30c)(a0, *(u16 *) ((u8 *) data_ov002_0211fa48 + (v5 << 2) + 2), pos,
+                                                      0);
             }
             v5++;
         }
@@ -106,129 +112,11 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
     *(u16 *) ((u8 *) v18 + v2 * 0x1c + 0xf8) = 0x3c;
 }
 
-// non-matching: size: 4 bytes smaller (0x48 vs 0x4c); 11 words differ (first +0xc)
 s32 func_ov002_020df634(UnkStruct_ov002_020df740 *a0, s32 a1) {
-    u16 v1;
-    u32 v2;
-    s32 v3;
-
-    v1 = a1;
-    v2 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v2;
-    v3 = v2 >> 0x10;
-    if (v1 != 0) {
-        v3 = (u32) (v3 * v1) >> 0x10;
-    }
-    return (s8) ((u16) v3 - a1 / 2);
+    return (s8) (MATH_Rand16_i(&data_020c20bc, a1) - a1 / 2);
 }
 
-struct Unk02012ae0_3 {
-    /* 00 */ struct Unk02029964 *mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unk02012ae0E ***mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-};
-
-struct Unkov002_02105abc_3 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18[0x24];
-    /* 3c */ u8 mUnk_3c[0x4];
-};
-
-struct Unkov003_0211e4dc_8 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0xc];
-    /* 28 */ struct Unkov002_020f6cf8 *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 pad_30[0x4];
-    /* 34 */ s32 mUnk_34;
-};
-
-struct Unk02029a00_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-};
-
-struct Unk02029a30_4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-};
-
-struct Unk02029a60B_4 {
-    /* 00 */ struct Unk02029a60C *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-};
-
-struct Unk0202a2e0_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02001fa4_4 {
-    /* 000 */ struct Unk020a1e78 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 mUnk_18[0x18];
-    /* 030 */ u8 mUnk_30[0xc];
-    /* 03c */ struct Unk02029a00_3 mUnk_3c[1];
-    /* 044 */ u8 pad_44[0x4];
-    /* 048 */ u8 mUnk_48[0x18];
-    /* 060 */ u8 mUnk_60[0x18];
-    /* 078 */ struct Unkov002_02105abc_3 mUnk_78;
-    /* 0b8 */ u8 pad_b8[0x4c];
-    /* 104 */ struct Unk02029a30_4 mUnk_104[22];
-    /* 1b4 */ struct Unk020b617c *mUnk_1b4;
-    /* 1b8 */ s32 mUnk_1b8;
-    /* 1bc */ u8 pad_1bc[0x8];
-    /* 1c4 */ struct Unk02029a60B_4 mUnk_1c4[4];
-    /* 1e4 */ u8 pad_1e4[0x4];
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ u8 pad_1ec[0x8];
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ u8 pad_1f8[0x48];
-    /* 240 */ struct Unk0202a2e0_3 mUnk_240;
-    /* 248 */ u8 pad_248[0x18];
-    /* 260 */ struct Unkov003_0211e4dc_8 mUnk_260;
-    /* 298 */ struct Unk02012ae0_3 mUnk_298;
-    /* 2ac */ u16 mUnk_2ac;
-    /* 2ae */ u16 mUnk_2ae;
-    /* 2b0 */ s32 mUnk_2b0[1];
-};
-
-struct Unk02009064_9 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_9 *mUnk_28;
-    /* 2c */ struct Unk02009064_9 *mUnk_2c;
-};
-
-s32 func_ov002_020df680(s32 a0) {
-    ((struct Unkov003_0211e4dc_8 * (*) (...)) func_0200e470)(a0 + 0x28bc);
-    ((s32(*)(...)) func_02095118)(a0 + 0x85c, 8, 0x40c, func_02056704);
-    ((s32(*)(...)) func_020216b8)(a0 + 0x2e4);
-    ((s32(*)(...)) func_02002150)(a0 + 0x14);
-    ((struct Unk02001fa4_4 * (*) (...)) func_020020d0)(a0 + 0x14);
-    ((struct Unk02009064_9 * (*) (...)) func_0200119c)(a0);
-    return a0;
-}
-
-UnkStruct_ov002_020dbab8::~UnkStruct_ov002_020dbab8() {
-    ((struct Unkov003_0211e4dc_8 * (*) (...)) func_0200e470)((s32) this + 0x28bc);
-    ((s32(*)(...)) func_02095118)((s32) this + 0x85c, 8, 0x40c, func_02056704);
-    ((s32(*)(...)) func_020216b8)((s32) this + 0x2e4);
-    ((s32(*)(...)) func_02002150)((s32) this + 0x14);
-    ((struct Unk02001fa4_4 * (*) (...)) func_020020d0)((s32) this + 0x14);
-}
+UnkStruct_020dbab8::~UnkStruct_020dbab8() {}
 
 extern u8 data_ov002_02121014[];
 
@@ -370,7 +258,7 @@ void UnkStruct_ov002_020df740::func_v0(Unkov002_020dfaa8Y *a1) {
 void UnkStruct_ov002_020df740::func_v4(UnkStruct_020d3fe4 *a1) {}
 
 void UnkStruct_ov002_020df740::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
-    if (((struct Unkov002_020dfa70 *) a1)->mUnk_1f2c <= -1) {
+    if (((struct Unkov002_020dfa70 *) a1)->mUnk_1f2c < 0) {
         ((struct Unkov002_020dfa70 *) a1)->mUnk_1f2c = 0x29;
     }
 }

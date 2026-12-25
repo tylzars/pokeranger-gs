@@ -862,38 +862,13 @@ struct Unk020c20bc_11 {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: regs, order: 34 words differ (first +0x10)
+static inline u16 rand02101a88(s32 a) {
+    return data_020c20bc_inline(a);
+}
 void func_ov003_02101a88(struct Unkov003_02100de4_3 *a0) {
-    struct Unk020c20bc_11 *v1;
-    u32 v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unk020c20bc_11 *v6;
-    u32 v7;
-    u16 v8;
-    s32 v9;
-
     if ((a0->mUnk_e48 & 0x40) != 0) {
-        v1 = (Unk020c20bc_11 *) (&data_020c20bc);
-        v2 = v1->mUnk_04 * v1->mUnk_00 + v1->mUnk_08;
-        v3 = a0->mUnk_2280 + 1 << 0x10;
-        v1->mUnk_00 = v2;
-        v4 = v3 >> 0x10;
-        v5 = v2 >> 0x10;
-        if (v4 != 0) {
-            v5 = (u32) (v5 * v4) >> 0x10;
-        }
-        a0->mUnk_227c = (u16) v5 - (a0->mUnk_2280 >> 1);
-        v6 = (Unk020c20bc_11 *) (&data_020c20bc);
-        v7 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
-        v8 = a0->mUnk_2280 + 1;
-        v9 = v7 >> 0x10;
-        if (v8 != 0) {
-            v9 = (u32) (v9 * v8) >> 0x10;
-        }
-        v6->mUnk_00 = v7;
-        a0->mUnk_227e = (u16) v9 - (a0->mUnk_2280 >> 1);
+        a0->mUnk_227c = rand02101a88(a0->mUnk_2280 + 1) - (a0->mUnk_2280 >> 1);
+        a0->mUnk_227e = rand02101a88(a0->mUnk_2280 + 1) - (a0->mUnk_2280 >> 1);
         return;
     }
     a0->mUnk_227c = 0;
@@ -1178,54 +1153,31 @@ struct Unkov003_02102004Y {
 
 s32 func_ov003_02102248(...);
 
-// non-matching: frame, regs, order: 77 words differ (first +0x0)
+// non-matching: size 0x18c vs 0x17c, 44 words apart
+struct Unk02102004Rgb {
+    u16 r : 5;
+    u16 g : 5;
+    u16 b : 5;
+    u16 a : 1;
+};
 void func_ov003_02102004(struct Unkov003_02102004Y *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    u32 v8;
-    s32 v9;
-    u32 v10;
-    s32 v11;
-    struct Unkov003_02102004Z *v12;
-    vu16 sp0;
-    u16 sp2;
-    u16 sp4;
-
     if ((*(s32 *) ((u8 *) a0) & 1) == 0) {
         return;
     }
-    v1 = a0->mUnk_50 + 1;
-    a0->mUnk_50 = v1;
-    if (v1 >= a0->mUnk_54) {
+    if (++a0->mUnk_50 >= a0->mUnk_54) {
         *(s32 *) ((u8 *) a0) &= ~1;
         MIi_CpuCopy16(a0->mUnk_08, a0->mUnk_10, 0x20);
     } else {
-        v2 = 0;
-        do {
-            v3 = a0->mUnk_08[v2];
-            v4 = *(u16 *) ((u8 *) a0 + (v2 << 1) + 0x30);
-            v5 = v4 << 0x1b;
-            v6 = a0->mUnk_50;
-            v7 = a0->mUnk_54;
-            sp2 = v3;
-            sp4 = v4;
-            v8 = sp4 << 0x16;
-            v9 = v6 * (((u32) (sp2 << 0x16) >> 0x1b) - (v8 >> 0x1b));
-            sp0 = (sp0 & ~0x1f) | (u16) (v6 * (((u32) (v3 << 0x1b) >> 0x1b) - (v5 >> 0x1b)) / v7 + (v5 >> 0x1b)) & 0x1f;
-            v10 = sp4 << 0x11;
-            v11 = v6 * (((u32) (sp2 << 0x11) >> 0x1b) - (v10 >> 0x1b));
-            sp0 = (sp0 & ~0x3e0) | (u32) ((u16) (v9 / v7 + (v8 >> 0x1b)) << 0x1b) >> 0x16;
-            v12 = &a0->mUnk_00[v2];
-            v2++;
-            sp0 = (sp0 & ~0x7c00) | (u32) ((u16) (v11 / v7 + (v10 >> 0x1b)) << 0x1b) >> 0x11;
-            sp0 = sp0 & 0x7fff;
-            *(u16 *) ((u8 *) v12 + 0x10) = sp0;
-        } while (v2 < 0x10);
+        for (s32 i = 0; i < 0x10; i++) {
+            struct Unk02102004Rgb c1 = *(struct Unk02102004Rgb *) &a0->mUnk_08[i];
+            struct Unk02102004Rgb c2 = *(struct Unk02102004Rgb *) ((u8 *) a0 + i * 2 + 0x30);
+            volatile struct Unk02102004Rgb out = *(struct Unk02102004Rgb *) &out;
+            out.r = a0->mUnk_50 * (c1.r - c2.r) / a0->mUnk_54 + c2.r;
+            out.g = a0->mUnk_50 * (c1.g - c2.g) / a0->mUnk_54 + c2.g;
+            out.b = a0->mUnk_50 * (c1.b - c2.b) / a0->mUnk_54 + c2.b;
+            out.a = 0;
+            *(struct Unk02102004Rgb *) (a0->mUnk_10 + i * 2) = *(struct Unk02102004Rgb *) &out;
+        }
     }
     func_ov003_02102248(a0);
 }
@@ -1406,13 +1358,12 @@ static inline void func_ov003_021023c8_inline_j(u16 a1, s32 a3, s32 a4, s32 a5) 
     p->mUnk_0c = a5;
 }
 
-// non-matching: size: ldm r0 {r1,ip,lr} vs ldr r1 then ldmib r0 {ip,lr}; lsr r0 before cmp vs lsr r1 after ldmiblt;
-// strh [r2] then strh [r2, #2] vs strh [r2, #2] then strh [r2]; 4 bytes smaller (0x5c vs 0x60)
+// non-matching: 8 words differ (first +0x1c)
 s32 func_ov003_021023c8(s32 *a0) {
     u16 v2 = a0[0];
+    s32 v5 = a0[3];
     s32 v3 = a0[1];
     s32 v4 = a0[2];
-    s32 v5 = a0[3];
     UnkStruct_0211c94c *v1 = data_ov003_02123148;
 
     v1->mUnk_e50 = 0x17;

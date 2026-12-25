@@ -126,7 +126,7 @@ struct Unk0200da64A {
     /* 0000 */ u8 mUnk_00[0x97ec];
 };
 
-struct Unk0200d5ecFlags {
+struct Unk0200d5ecB {
     /* 0:0 */ s32 mUnk_00_0 : 1;
     /* 0:1 */ s32 mUnk_00_1 : 1;
     /* 0:2 */ s32 mUnk_00_2 : 1;
@@ -144,7 +144,7 @@ public:
     /* 97f0 */ struct Unk0200de98B *mUnk_97f0;
     /* 97f4 */ s32 mUnk_97f4;
     /* 97f8 */ s32 mUnk_97f8;
-    /* 97fc */ struct Unk0200d5ecFlags mUnk_97fc;
+    /* 97fc */ struct Unk0200d5ecB mUnk_97fc;
 };
 
 class UnkStruct_020a2738 {

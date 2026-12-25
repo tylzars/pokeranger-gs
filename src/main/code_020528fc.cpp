@@ -1,4 +1,5 @@
 #include "main/code_020528fc.h"
+#include "main/code_02056bc8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02012fe8.h"
@@ -16,6 +17,9 @@
 #include "main/code_0200da64.h"
 #include "unk_virtuals.h"
 
+void (*data_020a8730[2])(void) = {
+    (void (*)(void)) func_020570ec,
+    (void (*)(void)) func_02057630};
 u16 data_020a833c[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f, 0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
 s32 data_020a8360[168] = {0x5e9, 0x5ea, 0x5eb, 0x5ec, 0x5ed, 0x5ee, 0x5ef, 0x5f0, 0x5f7, 0x5f1, 0x5f2, 0x5f3, 0x5f4, 0x5f5, 0x5f6, 0x5f8, 0x5f9, 0x5fa, 0x5fb, 0x5fc, 0x5fd, 0x5fe, 0x5ff, 0x600, 0x601, 0x602, 0x603, 0x604, 0x605, 0x606, 0x607, 0x608, 0x609, 0x60a, 0x60b, 0x60c, 0x60d, 0x60e, 0x60f, 0x610, 0x611, 0x612, 0x613, 0x614, 0x615, 0x616, 0x617, 0x618, 0x619, 0x61a, 0x61b, 0x61c, 0x61d, 0x61e, 0x61f, 0x620, 0x621, 0x622, 0x623, 0x624, 0x625, 0x626, 0x627, 0x628, 0x629, 0x62a, 0x62b, 0x62c, 0x62d, 0x62e, 0x62f, 0x630, 0x631, 0x632, 0x633, 0x634, 0x635, 0x636, 0x637, 0x638, 0x639, 0x63a, 0x63b, 0x63c, 0x63d, 0x63e, 0x63f, 0x640, 0x641, 0x642, 0x643, 0x644, 0x649, 0x645, 0x646, 0x647, 0x648, 0x64a, 0x64b, 0x64c, 0x64d, 0x652, 0x64e, 0x64f, 0x650, 0x651, 0x653, 0x654, 0x655, 0x657, 0x659, 0x65a, 0x65b, 0x65c, 0x658, 0x65d, 0x65e, 0x65f, 0x660, 0x661, 0x662, 0x663, 0x664, 0x667, 0x667, 0x668, 0x669, 0x66a, 0x66b, 0x66c, 0x66d, 0x66e, 0x66f, 0x670, 0x671, 0x672, 0x673, 0x674, 0x677, 0x678, 0x675, 0x679, 0x676, 0x67a, 0x67b, 0x67c, 0x67d, 0x67e, 0x67f, 0x680, 0x681, 0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689, 0x68a, 0x68b, 0x68c, 0x68d, 0x68e, 0x690, 0x691, 0x692, 0x693};
 
@@ -128,64 +132,52 @@ Unk02052a1cA::~Unk02052a1cA() {
     func_02052b14(this);
 }
 
-struct Unk02052b14_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0x14];
-    /* 18 */ s32 mUnk_18;
-};
-
 void func_02052a7c(struct Unk02052a1c_58 *a0) {
-    struct Unk02052b14_2 *v1;
-    struct Unk02052b14_2 *v2;
+    struct Unk02052b14 *v1;
+    struct Unk02052b14 *v2;
 
-    v1 = (Unk02052b14_2 *) (a0->mUnk_04);
+    v1 = a0->mUnk_04;
     if (v1) {
-        ((s32(*)(...)) __cxa_vec_delete)(v1, 0x1c, 8, func_02052ae4);
+        delete[] v1;
         a0->mUnk_04 = 0;
     }
-    v2 = ((struct Unk02052b14_2 * (*) (...)) func_02094f20)(1, 0x1c, 8, func_02052afc, func_02052ae4);
-    a0->mUnk_04 = (Unk02052b14 *) (v2);
+    v2 = new Unk02052b14[1];
+    a0->mUnk_04 = v2;
     v2->mUnk_00 = 0;
 }
 
-s32 func_02052ae4(s32 a0) {
-    func_020216b8((void *) (a0 + 4));
-    return a0;
-}
+Unk02052b14::~Unk02052b14() {}
 
-s32 func_02052afc(s32 a0) {
-    func_02021698((void **) (a0 + 4));
-    return a0;
-}
+Unk02052b14::Unk02052b14() {}
 
 s32 func_02052b14(struct Unk02052a1c_58 *a0) {
     s32 v1;
-    struct Unk02052b14_2 *v2;
+    struct Unk02052b14 *v2;
     s32 v3;
-    struct Unk02052b14_2 *v4;
+    struct Unk02052b14 *v4;
     s32 v5;
-    struct Unk02052b14_2 *v6;
+    struct Unk02052b14 *v6;
 
     if (a0->mUnk_04) {
         for (v1 = 0; v1 < 1; v1++) {
-            v2 = (Unk02052b14_2 *) (a0->mUnk_04);
+            v2 = a0->mUnk_04;
             if (v2[v1].mUnk_00 != 0) {
                 v2[v1].mUnk_00 = 0;
             }
-            v4 = (Unk02052b14_2 *) (&a0->mUnk_04[v1]);
+            v4 = &a0->mUnk_04[v1];
             v3 = 1;
-            v5 = v4->mUnk_18;
+            v5 = v4->mUnk_04.mUnk_14;
             if (v5 != 5 && v5 != 0) {
                 v3 = 0;
             }
             if (v3 == 0) {
                 return 0;
             }
-            func_02002150((struct Unk02002150Z *) v4->mUnk_04);
+            func_02002150((struct Unk02002150Z *) &v4->mUnk_04);
         }
-        v6 = (Unk02052b14_2 *) (a0->mUnk_04);
+        v6 = a0->mUnk_04;
         if (v6) {
-            ((s32(*)(...)) __cxa_vec_delete)(v6, 0x1c, 8, func_02052ae4);
+            delete[] v6;
             a0->mUnk_04 = 0;
         }
     }
@@ -303,7 +295,7 @@ struct Unk02021700B_6 *func_02052cc4(struct Unk02052cc4 *a0, s32 a1) {
 }
 
 void func_02052d50(void) {
-    func_02065930(9, data_020a8730);
+    func_02065930(9, (u8 *) data_020a8730);
 }
 
 struct Unk020507c0C_2 {

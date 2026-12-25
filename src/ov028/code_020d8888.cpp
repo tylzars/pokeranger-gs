@@ -1329,6 +1329,13 @@ extern u8 data_ov028_020dd43c[];
 s32 func_020225d8(...);
 
 // non-matching: regs, order: 13 words differ (first +0x50)
+static inline s32 GetVisiblePlane_inline() {
+    return (s32) (((*(volatile u32 *) 0x4000000) & 0x1f00) >> 8);
+}
+static inline void SetVisiblePlane_inline(s32 p) {
+    (*(volatile u32 *) 0x4000000) = (u32) (((*(volatile u32 *) 0x4000000) & ~0x1f00) | (p << 8));
+}
+// non-matching: regs, order: 5 words differ (first +0xac)
 void func_ov028_020d9020(struct Unkov028_020d9020 *a0, struct Unkov028_020d9020B_2 *a1) {
     struct Unkov028_020d2c7c_10 *v1;
 
@@ -1338,8 +1345,7 @@ void func_ov028_020d9020(struct Unkov028_020d9020 *a0, struct Unkov028_020d9020B
     ((s32(*)(...)) func_ov028_020da4c4)(a1->mUnk_178);
     a1->mUnk_16c = (a1->mUnk_16c | 5) & ~2;
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
-    *(volatile s32 *) 0x4000000 = (((u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8 | 3) & ~0x18) << 8 |
-                                  (*(volatile s32 *) 0x4000000 & ~0x1f00);
+    SetVisiblePlane_inline((GetVisiblePlane_inline() | 3) & ~0x18);
     func_020225d8(((struct Unk020b61b0_32 *) &data_020b61b0), 0);
     func_020225d8(((struct Unk020b61b0_32 *) &data_020b61b0), 1);
     v1 = &a1->mUnk_120;
@@ -1366,7 +1372,6 @@ struct Unkov028_020d9108B {
     /* 660 */ s32 mUnk_660;
 };
 
-// non-matching: regs: 2 words differ (first +0x3c)
 void func_ov028_020d9108(struct Unkov028_020d9108 *a0, struct Unkov028_020d9108B *a1) {
     s32 v1 __attribute__((aligned(4)));
 
@@ -1374,7 +1379,8 @@ void func_ov028_020d9108(struct Unkov028_020d9108 *a0, struct Unkov028_020d9108B
     switch (v1) {
         case 0:
             if (((s32(*)(...)) func_ov028_020d795c)(&a1->mUnk_1e0) == 2) {
-                a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x10 & ~0x20;
+                a1->mUnk_1c8 &= ~0x10;
+                a1->mUnk_1c8 &= ~0x20;
                 ((s32(*)(...)) func_ov028_020d91f4)(a0, a1);
                 a1->mUnk_1c4 = 2;
                 return;

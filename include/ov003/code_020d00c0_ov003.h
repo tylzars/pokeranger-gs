@@ -264,6 +264,11 @@ struct Unkov003_0211df3c {
 
 extern struct Unkov003_0211dde0B *data_ov003_0211dde0;
 extern struct Unk02012f04B *data_ov003_0211e22c;
+
+static inline struct Unk02012f04B *data_ov003_0211e22c_inline(void) {
+    return data_ov003_0211e22c;
+}
+
 extern struct Unkov003_0211df3c *data_ov003_0211e234;
 
 extern u8 data_ov003_0211ddf0[];

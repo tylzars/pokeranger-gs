@@ -495,6 +495,10 @@ s32 func_ov002_0211d054(s32 *a0) {
     return 0;
 }
 
+static inline u8 Bit0(s32 v) {
+    return (u32) (v << 31) >> 31;
+}
+
 struct Unkov002_0211d084Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -540,7 +544,7 @@ s32 func_ov002_0211d084(struct Unkov002_0211d084Z *a0) {
     v1 = a0->mUnk_04;
     v2 = (Unkov002_0211d084X *) (data_020bd32c.mUnk_00);
     v3 = data_020bd32c.mUnk_04;
-    v5 = v1 + (((u32) (v2->mUnk_00[v3] << 0x1f) >> 0x1f & 0xff) << 1);
+    v5 = v1 + Bit0(v2->mUnk_00[v3]) * 2;
     if (v1 == 0) {
         v2->mUnk_30[v3].mUnk_00 = 0;
     }
@@ -794,16 +798,17 @@ struct Unk020bd508_3 {
 };
 
 // non-matching: regs, order: 3 words differ (first +0x14)
+static inline s32 twice(u8 v) {
+    return v << 1;
+}
+// non-matching: regs: 2 words differ (first +0x38)
 s32 func_ov002_0211d34c(s32 *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v4 = *a0 +
-         (((u32) ((*(struct Unk020bd32c_29 *) &data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f &
-           0xff)
-          << 1);
+    v4 = Bit0((*(struct Unk020bd32c_29 *) &data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04]) * 2 + *a0;
     v1 = (*(struct Unk020bd508_3 *) &data_020bd508).mUnk_04;
     v2 = (*(struct Unk020bd508_3 *) &data_020bd508).mUnk_08;
     v3 = (*(struct Unk020bd508_3 *) &data_020bd508).mUnk_0c;

@@ -1192,19 +1192,36 @@ s32 func_ov003_021125a0(...);
 s32 func_0202208c(...);
 
 // non-matching: size, frame: 28 bytes smaller (0x21c vs 0x238); 97 words differ (first +0x4)
+struct Unkov003_02111e4cP {
+    s32 x, y, z;
+};
+static inline void set1dc_(struct Unkov003_02111e4cY *o, struct Unkov003_02111e4cP v) {
+    *(struct Unkov003_02111e4cP *) &o->mUnk_1dc = v;
+}
+static inline void set264_(struct Unkov003_02111e4cY *o, struct Unkov003_02111e4cP v) {
+    *(struct Unkov003_02111e4cP *) &o->mUnk_264 = v;
+}
+static inline void set284_(struct Unkov003_02111e4cY *o, struct Unkov003_02111e4cP v) {
+    *(struct Unkov003_02111e4cP *) &o->mUnk_284 = v;
+}
+static inline void set278_(struct Unkov003_02111e4cY *o, struct Unkov003_02111e4cP v) {
+    *(struct Unkov003_02111e4cP *) &o->mUnk_278 = v;
+}
+// non-matching: regs, sched: 14 words differ (first +0xc)
 struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Unk020031ac a1, Unk020031ac a2, s32 a3,
                                                s32 a4) {
-    struct Unkov003_02111e4cY **v1 __attribute__((aligned(4)));
-    s32 v2;
-    u32 v3;
-    u32 v4;
+    struct Unkov003_02111e4cY **v1;
     struct Unkov003_02111e4cY *v5;
+    u32 v4;
+    u32 v3;
+    s32 v2;
     struct Unkov003_02111e4cX *v6;
     struct Unkov003_02111e4cU *v7;
     s32 v8;
     s32 v9;
     struct Unkov003_02111e4cS *v10;
     struct Unkov003_02111e4cS sp58;
+    struct Unkov003_02111e4cP p;
     struct Unkov003_02111e4cU sp4c;
     u8 sp40[12];
     struct Unkov003_02111e4c_109 sp34;
@@ -1234,31 +1251,19 @@ struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Un
                 ((UnkVirtuals *) v5)->func_v6();
                 ((s32(*)(...)) func_ov003_021008d8)(((u8 *) &data_ov003_02122f10), &a1, a3, &sp4c);
                 v5->mUnk_22c = a3;
-                v7 = &sp4c;
-                v8 = 0x60000 - v2;
-                v9 = a2.mUnk_00 - 0x80000;
-                sp28.mUnk_00 = v7->mUnk_00;
-                v5->mUnk_1dc = sp28.mUnk_00.mUnk_00;
-                v5->mUnk_1e0 = sp28.mUnk_00.mUnk_04;
-                v10 = &sp58;
-                v5->mUnk_1e4 = sp28.mUnk_00.mUnk_08;
-                sp1c.mUnk_00 = v7->mUnk_00;
-                v5->mUnk_264 = sp1c.mUnk_00.mUnk_00;
-                v5->mUnk_268 = sp1c.mUnk_00.mUnk_04;
-                v5->mUnk_26c = sp1c.mUnk_00.mUnk_08;
-                sp58.mUnk_00.mUnk_00 = v9;
-                sp58.mUnk_00.mUnk_04 = v8;
-                sp58.mUnk_00.mUnk_08 = 0;
-                sp10.mUnk_00 = v10->mUnk_00;
-                v5->mUnk_284 = sp10.mUnk_00.mUnk_00;
-                v5->mUnk_288 = sp10.mUnk_00.mUnk_04;
-                v5->mUnk_28c = sp10.mUnk_00.mUnk_08;
-                ((s32(*)(...)) VEC_Subtract)(v10, v7, sp40);
-                ((s32(*)(...)) VEC_Normalize)(sp40, &sp34);
-                sp4.mUnk_00 = sp34.mUnk_00;
-                v5->mUnk_278 = sp4.mUnk_00.mUnk_00;
-                v5->mUnk_27c = sp4.mUnk_00.mUnk_04;
-                v5->mUnk_280 = sp4.mUnk_00.mUnk_08;
+                s32 v8 = 0x60000 - a2.mUnk_04;
+                s32 v9 = a2.mUnk_00 - 0x80000;
+                set1dc_(v5, *(struct Unkov003_02111e4cP *) &sp4c);
+                set264_(v5, *(struct Unkov003_02111e4cP *) &sp4c);
+                p.x = v9;
+                p.y = v8;
+                p.z = 0;
+                set284_(v5, p);
+                struct Unkov003_02111e4cP d;
+                ((s32(*)(...)) VEC_Subtract)(&p, &sp4c, &d);
+                struct Unkov003_02111e4cP n;
+                ((s32(*)(...)) VEC_Normalize)(&d, &n);
+                set278_(v5, n);
                 v5->mUnk_130 = 0xb80;
                 func_0202208c(((u8 *) &data_020b617c), 0x53);
                 return v5;

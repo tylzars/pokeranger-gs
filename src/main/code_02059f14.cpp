@@ -1214,17 +1214,14 @@ struct Unk0205aa00Z {
     /* 00 */ s32 mUnk_00[10];
 };
 
-extern u8 data_0209c4e4[];
+extern const struct Unk0205aa00Z data_0209c4e4;
 
-// non-matching: regs, order: 10 words differ (first +0x30)
 void func_0205aa00(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     u32 v3;
-    s32 v4;
     s32 v5;
     s32 v6;
-    u8 sp0[40];
 
     v1 = *(u8 *) ((u8 *) a0 + 0x2224);
     if (v1 == 0) {
@@ -1234,9 +1231,8 @@ void func_0205aa00(s32 a0) {
     v3 = v2 & 0xff;
     *(u8 *) ((u8 *) a0 + 0x2224) = v2;
     if (v3 > 0x71) {
-        v4 = (s32) sp0;
-        *(struct Unk0205aa00Z *) ((u8 *) v4) = *(struct Unk0205aa00Z *) ((u8 *) data_0209c4e4);
-        *(s32 *) ((u8 *) a0 + 0x2220) = *(s32 *) ((u8 *) v4 + (0x78 - v3 << 2)) << 0xc;
+        struct Unk0205aa00Z t = data_0209c4e4;
+        *(s32 *) ((u8 *) a0 + 0x2220) = t.mUnk_00[0x78 - v3] << 0xc;
         return;
     }
     if (v3 > 7) {

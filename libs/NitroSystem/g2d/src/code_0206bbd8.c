@@ -2,7 +2,7 @@
 #include "code_0206af0c.h"
 #include "count_leading_zeros.h"
 
-extern u8 data_0209ca08[];
+extern const struct Unk0206af0cD data_0209ca08;
 extern const struct Unk0206af0cD data_0209ca14;
 
 struct Unk0209ca20 {
@@ -12,10 +12,12 @@ struct Unk0209ca20 {
 
 extern const struct Unk0209ca20 data_0209ca20[4][4];
 
+const struct Unk0206af0cD data_0209ca08 = {func_0206b284, func_0206b62c, func_0206b6fc};
+
 const struct Unk0206af0cD data_0209ca14 = {func_0206b41c, func_0206b62c, func_0206b898};
 
 void func_0206bbd8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    func_0206ba8c((Unk0206af0cC *) a0, (u8 *) a1, a2, a3, a4, (const struct Unk0206af0cD *) data_0209ca08, a2);
+    func_0206ba8c((Unk0206af0cC *) a0, (u8 *) a1, a2, a3, a4, &data_0209ca08, a2);
 }
 
 void func_0206bc04(Unk0206af0cC *a0, s32 a1, s32 a2, s32 a3, s32 a4) {

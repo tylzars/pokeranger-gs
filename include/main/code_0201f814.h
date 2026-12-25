@@ -30,20 +30,35 @@ struct Unk02021350Z {
     /* 8 */ s32 (*mUnk_08)(...);
 };
 
-class UnkStruct_0201fa34 {
+class UnkStruct_02021334 {
 public:
+    UnkStruct_02021334();
+    ~UnkStruct_02021334();
+
+    /* 0000 */ UnkStruct_02002078 mUnk_00;
+    /* 0018 */ void *mUnk_18;
+    /* 001c */ u8 pad_1c[0x14];
+    /* 0030 */ UnkStruct_02002078 mUnk_30;
+    /* 0048 */ u8 pad_48[0x3428];
+    /* 3470 */ s32 mUnk_3470;
+    /* 3474 */ u8 pad_3474[0x10];
+    /* 3484 */ s32 mUnk_3484;
+    /* 3488 */ u8 pad_3488[0x1c];
+};
+
+class UnkStruct_0201fa34 : public UnkStruct_02021334 {
+public:
+    UnkStruct_0201fa34();
+    ~UnkStruct_0201fa34();
     void func_0201fad4(s32 a1, s32 a2);
     void func_0201fd40();
     s32 func_02021394(s32 a1);
     void func_020215a8(s32 a1);
 
-    /* 0000 */ u8 pad_00[0xc];
-    /* 000c */ struct Unk02021394Z *mUnk_0c;
-    /* 0010 */ u8 pad_10[0x3460];
-    /* 3470 */ s32 mUnk_3470;
-    /* 3474 */ u8 pad_3474[0x10];
-    /* 3484 */ s32 mUnk_3484;
-    /* 3488 */ u8 pad_3488[0xc0];
+    /* 34a4 */ UnkStruct_0200e470 mUnk_34a4;
+    /* 34dc */ u8 pad_34dc[0xc];
+    /* 34e8 */ UnkStruct_02012764 mUnk_34e8;
+    /* 34fc */ u8 pad_34fc[0x4c];
 };
 
 s32 func_0201f814(struct Unk0201e4f0 *a0);

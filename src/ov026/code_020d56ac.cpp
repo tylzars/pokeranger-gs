@@ -1062,19 +1062,15 @@ void func_ov026_020d5d28(UnkStruct_020d40f0 *a0, s32 a1) {
     func_ov026_020d5964(a0);
 }
 
-// non-matching: order: 1 word differs (first +0x14)
 void func_ov026_020d5f98(struct Unk02062400_2 *a0, s32 a1) {
     switch (a1) {
-        case 0:
-        case 4:
-            break;
         case 1:
             ((s32(*)(...)) func_ov026_020d63c0)(a0);
             ((s32(*)(...)) func_ov026_020d6390)(a0);
             ((s32(*)(...)) func_ov026_020d6220)(a0);
             ((s32(*)(...)) func_ov026_020d6080)(a0, a1);
             ((s32(*)(...)) func_ov026_020d60a4)(a0, a1);
-            return;
+            break;
         case 3:
             ((s32(*)(...)) func_ov026_020d62a8)(a0);
             ((s32(*)(...)) func_ov026_020d62d8)(a0);
@@ -1082,7 +1078,7 @@ void func_ov026_020d5f98(struct Unk02062400_2 *a0, s32 a1) {
             ((s32(*)(...)) func_ov026_020d630c)(a0);
             ((s32(*)(...)) func_ov026_020d6080)(a0, a1);
             ((s32(*)(...)) func_ov026_020d60a4)(a0, a1);
-            return;
+            break;
         case 2:
             ((s32(*)(...)) func_ov026_020d62a8)(a0);
             ((s32(*)(...)) func_ov026_020d62d8)(a0);
@@ -1090,13 +1086,14 @@ void func_ov026_020d5f98(struct Unk02062400_2 *a0, s32 a1) {
             ((s32(*)(...)) func_ov026_020d633c)(a0);
             ((s32(*)(...)) func_ov026_020d6080)(a0, a1);
             ((s32(*)(...)) func_ov026_020d60a4)(a0, a1);
-            return;
-        default:
-            return;
+            break;
+        case 0:
+        case 4:
+            ((s32(*)(...)) func_ov026_020d62a8)(a0);
+            ((s32(*)(...)) func_ov026_020d6390)(a0);
+            ((s32(*)(...)) func_ov026_020d6080)(a0, a1);
+            break;
     }
-    ((s32(*)(...)) func_ov026_020d62a8)(a0);
-    ((s32(*)(...)) func_ov026_020d6390)(a0);
-    ((s32(*)(...)) func_ov026_020d6080)(a0, a1);
 }
 
 void func_ov026_020d6080(UnkStruct_020d40f0 *a0, s32 a1) {

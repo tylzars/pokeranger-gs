@@ -10,6 +10,7 @@
 #include "main/code_0205c000.h"
 #include "code_0208cfc4.h"
 #include "code_02076ecc.h"
+#include "main/code_0205b768.h"
 
 struct Unkov021_020d1b78B {
     /* 00 */ s32 mUnk_00[60];
@@ -132,71 +133,65 @@ extern u8 data_ov021_020d2388[];
 extern u8 data_ov021_020d23c0[];
 
 // non-matching: size: 8 bytes larger (0x1d4 vs 0x1cc); 42 words differ (first +0x1c)
+struct P1f2c {
+    s32 id, arg;
+};
+struct A1f2c {
+    u8 pad[0x23a0];
+    s32 n;
+    u8 pad2[0xc];
+    struct P1f2c e[6];
+};
+#define A ((struct A1f2c *) a0)
 void func_ov021_020d1f2c(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
     s32 v2;
-    s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
     s32 v9;
+    struct Unkov021_020d1f2cZ x;
+    struct Unkov021_020d1f2cY y;
     u8 sp4[32];
-    u8 sp24[48];
-    u8 sp54[24];
 
-    if (*(s32 *) ((u8 *) a0 + 0x23b0) == -1) {
-        if (((u32) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
-                              (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2))
-                    << 0x1f) >>
-                 0x1f &
-             0xff) == 0) {
-            v1 = (s32) sp54;
-            *(struct Unkov021_020d1f2cZ *) ((u8 *) v1) = *(struct Unkov021_020d1f2cZ *) ((u8 *) data_ov021_020d2388);
+    if (A->e[0].id == -1) {
+        if ((u8) ((struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_00_0 ==
+            0) {
+            x = *(struct Unkov021_020d1f2cZ *) data_ov021_020d2388;
             for (v2 = 0; v2 < 3; v2++) {
-                ((s32(*)(...)) func_ov021_020d1d98)(a0, v2, *(s32 *) ((u8 *) v1 + (v2 << 2)),
-                                                    *(s32 *) ((u8 *) v1 + (v2 << 2) + 0xc));
+                ((s32(*)(...)) func_ov021_020d1d98)(a0, v2, ((s32 *) &x)[v2], ((s32 *) &x)[v2 + 3]);
             }
             *(s32 *) ((u8 *) a0 + 0x23a0) = 3;
             ((s32(*)(...)) func_ov021_020d1eb4)(a0);
         } else {
-            v3 = (s32) sp24;
-            *(struct Unkov021_020d1f2cY *) ((u8 *) v3) = *(struct Unkov021_020d1f2cY *) ((u8 *) data_ov021_020d23c0);
+            y = *(struct Unkov021_020d1f2cY *) data_ov021_020d23c0;
             for (v4 = 0; v4 < 6; v4++) {
-                ((s32(*)(...)) func_ov021_020d1d98)(a0, v4, *(s32 *) ((u8 *) v3 + (v4 << 2)),
-                                                    *(s32 *) ((u8 *) v3 + (v4 << 2) + 0x18));
+                ((s32(*)(...)) func_ov021_020d1d98)(a0, v4, ((s32 *) &y)[v4], ((s32 *) &y)[v4 + 6]);
             }
             *(s32 *) ((u8 *) a0 + 0x23a0) = 6;
             ((s32(*)(...)) func_ov021_020d1eb4)(a0);
         }
     }
-    v5 = 0;
-    if (*(s32 *) ((u8 *) a0 + 0x23a0) > 0) {
-        v6 = (s32) sp4;
-        do {
-            v7 = ((s32(*)(...)) func_02016808)(
-                (s32) a0 + 0x14, 0, 0x4e,
-                ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x10000ff, *(s32 *) ((u8 *) a0 + (v5 << 3) + 0x23b0) + 8),
-                *(s32 *) ((u8 *) a0 + (v5 << 3) + 0x23b4));
+    {
+        s8 *d = (s8 *) sp4;
+        for (v5 = 0; v5 < A->n; v5++) {
+            s8 *p = (s8 *) ((s32(*)(...)) func_02016808)(
+                (s32) a0 + 0x14, 0, 0x4e, ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x10000ff, A->e[v5].id + 8),
+                A->e[v5].arg);
             v8 = 0;
             while (TRUE) {
-                v9 = *(s8 *) ((u8 *) v7 + v8);
-                if (v9 != 0) {
-                    *(u8 *) ((u8 *) v6) = v9;
-                    v6++;
-                    v8++;
-                    continue;
+                v9 = p[v8];
+                if (v9 == 0) {
+                    break;
                 }
-                break;
+                *d++ = v9;
+                v8++;
             }
-            *(u8 *) ((u8 *) v6) = 0;
-            v5++;
-        } while (v5 < *(s32 *) ((u8 *) a0 + 0x23a0));
+            *d = 0;
+        }
     }
-    ((s32(*)(...)) func_0208cfc4)(*(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
-                                      (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 4,
-                                  (s32) sp4, 0x1f);
+    ((s32(*)(...)) func_0208cfc4)((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4, (s32) sp4, 0x1f);
 }
 
 struct Unkov021_020d20f8Z {

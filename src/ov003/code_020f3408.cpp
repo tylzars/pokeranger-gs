@@ -198,11 +198,16 @@ struct Unkov003_020f360cU {
 };
 
 typedef s32 (*FN)(...);
+extern void *data_ov003_0211e224;
 extern struct Unkov003_020f360cU data_ov003_02122160;
 s32 func_ov003_020f0fa4(...);
 s32 func_ov003_020f217c(...);
 
 // non-matching: size, frame: 8 bytes smaller (0x1a0 vs 0x1a8); 74 words differ (first +0x0)
+struct B360c {
+    s32 p;
+    u32 f : 1;
+};
 struct Unkov003_020f360cV *func_ov003_020f360c(UnkStruct_0211d438 *a0, struct Unkov003_020f360cZ *a1, FN **a2) {
     struct Unkov003_020f360cY *v1;
     s32 v2;
@@ -213,21 +218,13 @@ struct Unkov003_020f360cV *func_ov003_020f360c(UnkStruct_0211d438 *a0, struct Un
     struct Unkov003_020f360cV *v7;
     s32 v8;
 
-    v1 = 0;
-    v2 = data_ov003_02122160.mUnk_00;
     v3 = ((struct Unkov003_020f360cX * (*) (...)) func_02041f5c)(((u8 *) &data_020b7c78), a1->mUnk_04);
-    v4 = 0;
-    if (v2 > 0) {
-        v5 = data_ov003_02122160.mUnk_04;
-        v6 = v5;
-        do {
-            if ((u32) (v6->mUnk_04 << 0x1f) >> 0x1f == 0) {
-                v1 = &v5[v4];
-                break;
-            }
-            v4++;
-            v6++;
-        } while (v4 < v2);
+    v1 = 0;
+    for (v4 = 0; v4 < data_ov003_02122160.mUnk_00; v4++) {
+        if ((u32) (data_ov003_02122160.mUnk_04[v4].mUnk_04 << 0x1f) >> 0x1f == 0) {
+            v1 = &data_ov003_02122160.mUnk_04[v4];
+            break;
+        }
     }
     v7 = ((struct Unkov003_020f360cV * (*) (...)) func_02012934)(a0, v1, 0);
     ((UnkVirtuals *) v7)->func_v26();
@@ -235,20 +232,21 @@ struct Unkov003_020f360cV *func_ov003_020f360c(UnkStruct_0211d438 *a0, struct Un
     v7->mUnk_08 = a1->mUnk_00;
     func_ov003_020f0fa4(v7, a1->mUnk_04);
     ((s32(*)(...)) func_ov003_020f125c)(v7);
-    (*(*a2))(a2);
+    ((UnkVirtuals *) a2)->func_v0();
     ((s32(*)(...)) func_ov003_020f158c)(v7, a2);
     ((UnkVirtuals *) v7)->func_v9(a1->mUnk_08 << 0xc, a1->mUnk_0a << 0xc);
     ((s32(*)(...)) func_02010968)(v7, 0x6000);
     v7->mUnk_1ea = a1->mUnk_06;
     func_ov003_020f217c(v7, a1->mUnk_01, 0);
     ((UnkVirtuals *) v7)->func_v6();
-    v8 = v7->mUnk_1ea;
     if (v3->mUnk_48 == 3) {
+        v8 = v7->mUnk_1ea;
         ((s32(*)(...)) func_ov003_020f4504)(v7->mUnk_720, 3, v8, ((s32(*)(...)) func_ov003_020f1e60)(v7));
     } else {
+        v8 = v7->mUnk_1ea;
         ((s32(*)(...)) func_ov003_020f4504)(v7->mUnk_720, 4, v8, ((s32(*)(...)) func_ov003_020f1e60)(v7));
     }
-    if (((s32(*)(...)) func_ov003_020d40e0)() != 0) {
+    if (((s32(*)(...)) func_ov003_020d40e0)(data_ov003_0211e224) != 0) {
         v7->mUnk_212 = v7->mUnk_212 & ~1;
     }
     return v7;

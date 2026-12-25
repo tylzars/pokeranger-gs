@@ -246,11 +246,10 @@ struct Unkov002_0210f74cB *func_ov002_0210f74c(struct Unkov002_0210f74cC **a0, s
         return 0;
     }
     v2 = ((struct Unk020c15a8_5 *) &data_ov002_0212c838);
-    v3 = 0;
-    v4 = v2->mUnk_0c;
     if (v1 < 0) {
         v1 = 0;
     }
+    v3 = 0;
     v5 = 0;
     for (v6 = 0; v6 < v2->mUnk_0c; v6++) {
         v7 = ((struct Unkov002_0210f74cB * (*) (...)) func_02012dd0)(v2, v6);
@@ -340,7 +339,21 @@ struct Unkov002_0210f8fcT {
 
 extern struct Unkov002_0210f8fcU_2 data_020b96a4[];
 
-// non-matching: pool, regs, order: 50 words differ (first +0x4)
+#include "unk_virtuals.h"
+struct W2_ {
+    u8 pad_00[4];
+    u16 mUnk_04;
+    u16 mUnk_06;
+    u8 pad_08[6];
+};
+struct V2_ {
+    struct W2_ mUnk_00[3];
+    u8 pad_2a[0x16];
+};
+static inline BOOL Has_(u32 n) {
+    return (*(u64 *) ((u8 *) &data_020b974c + 0x1cc) & (1ULL << n)) != 0;
+}
+// non-matching: regs: 45 words differ
 void func_ov002_0210f8fc(struct Unkov002_0210f8fcZ *a0, s32 a1, s32 a2) {
     struct Unkov002_0210f8fcX *v1;
     s32 v2;
@@ -348,25 +361,20 @@ void func_ov002_0210f8fc(struct Unkov002_0210f8fcZ *a0, s32 a1, s32 a2) {
     struct Unkov002_0210f8fcW *v4;
     u32 v5;
 
-    v1 = ((struct Unkov002_0210f8fcX * (*) (...)) func_02012dd0)(a0->mUnk_1f3c, data_020b96a4[a1].mUnk_02);
-    v2 = data_020b96a4[a1].mUnk_01;
+    struct Unkov002_0210f8fcU_2 *e = &data_020b96a4[a1];
+    v1 = ((struct Unkov002_0210f8fcX * (*) (...)) func_02012dd0)(a0->mUnk_1f3c, e->mUnk_02);
+    v2 = e->mUnk_01;
     v3 = v1->mUnk_08 & 0xff;
-    v4 = &((struct Unkov002_0210f8fcV *) data_020b911c)[v2 / 3].mUnk_00[v2 % 3];
-    v1->mUnk_00->mUnk_24(v1, (u32) ((v4->mUnk_04 & 0x3fff) << 0x10) >> 4, (u32) ((v4->mUnk_06 & 0x3fff) << 0x10) >> 4);
-    v5 = 1;
-    v5 = (((0 << v3) | (v5 >> 0x20 - v3) | (v5 << v3 - 0x20)) &
-          (*(struct Unkov002_0210f8fcT *) &data_020b974c).mUnk_1d0) == 0 &&
-                 ((*(struct Unkov002_0210f8fcT *) &data_020b974c).mUnk_1cc & (v5 << (v1->mUnk_08 & 0xff))) == 0
-             ? 0
-             : v5;
-    if (v5 == 0) {
+    struct W2_ *w = &((struct V2_ *) data_020b911c)[v2 / 3].mUnk_00[v2 % 3];
+    ((UnkVirtuals *) v1)->func_v9((u16) (w->mUnk_04 & 0x3fff) << 12, (u16) (w->mUnk_06 & 0x3fff) << 12);
+    if (!Has_(v3)) {
         if (a2 == 0) {
             return;
         }
         ((UnkVirtuals *) v1)->func_v6();
         return;
     }
-    v1->mUnk_00->mUnk_1c(v1);
+    ((UnkVirtuals *) v1)->func_v7();
 }
 
 struct Unkov002_0210fa18Z {
@@ -432,22 +440,22 @@ s32 func_02044720(...);
 s32 func_0202208c(...);
 s32 func_02044694(...);
 
-// non-matching: size: 40 bytes smaller (0x1c8 vs 0x1f0); 56 words differ (first +0x18)
+static inline BOOL Has64_(u64 *p, u64 m) {
+    return (*p & m) != 0;
+}
+template <class T> static inline T *At_(T *p, s32 i) {
+    return &p[i];
+}
 void func_ov002_0210fa18(struct Unkov002_0210fa18Z *a0) {
-    struct Unkov002_0210fa18X *v1 __attribute__((aligned(4)));
     struct Unkov002_0210fa18W *v2;
     s32 v3;
+    struct Unkov002_0210fa18X *v1;
     s32 v4;
     s32 v5;
     struct Unkov002_0210fa18V *v6;
     s32 v7;
-    s32 v8;
     s32 v9;
-    s32 v10;
     struct Unkov002_0210fa18U **v11;
-    s32 v12;
-    struct Unkov002_0210fa18U *v13;
-
     v1 = (*(struct Unkov002_0210fa18X **) &data_020b99f8);
     v2 = func_0204b8b8(((u8 *) &data_020bcf34), (*(struct Unkov002_0210fa18T *) &data_020b874c).mUnk_20);
     v3 = func_020441bc(v1, v2->mUnk_08);
@@ -468,36 +476,25 @@ void func_ov002_0210fa18(struct Unkov002_0210fa18Z *a0) {
         }
     }
     v5 = ((UnkVirtuals *) v1)->func_v29();
-    if (v1->mUnk_ff != (data_020b8a92[v5].mUnk_01 & 0xf)) {
+    if (v1->mUnk_ff != (*((u8 *) &data_020b8a92[v5] + 1) & 0xf)) {
         return;
     }
     v6 = &((struct Unkov002_0210fa18V *) data_020b8838)[v5];
     v7 = a0->mUnk_237c;
-    v8 = 0;
-    if ((v6->mUnk_08 & 0x10000) != 0 || (v6->mUnk_04 & 0) != 0) {
-        v8 = 1;
-    }
-    if (v8 == 0) {
+    if (!Has64_((u64 *) &v6->mUnk_04, 1ULL << 48)) {
         v9 = v2->mUnk_0a;
         if (v4 >= v9) {
-            v10 = v6->mUnk_08;
-            v6->mUnk_04 = v6->mUnk_04 | 0;
-            v6->mUnk_08 = v10 | 0x10000;
+            *(u64 *) &v6->mUnk_04 |= 1ULL << 48;
         }
     }
     v11 = ((struct Unkov002_0210fa18U * *(*) (...)) func_02012dd0)(v7, v1->mUnk_100);
-    v12 = 0;
-    if ((v6->mUnk_08 & 0x10000) != 0 || (v6->mUnk_04 & 0) != 0) {
-        v12 = 1;
-    }
-    v13 = *v11;
-    if (v12 != 0) {
-        v13->mUnk_18(v11);
+    if (Has64_((u64 *) &v6->mUnk_04, 1ULL << 48)) {
+        ((UnkVirtuals *) v11)->func_v6();
         ((UnkVirtuals *) v11)->func_v5(4, 0);
-        return;
+    } else {
+        ((UnkVirtuals *) v11)->func_v6();
+        ((UnkVirtuals *) v11)->func_v5(1, 0);
     }
-    v13->mUnk_18(v11);
-    ((UnkVirtuals *) v11)->func_v5(1, 0);
 }
 
 static inline BOOL func_ov002_0210fc08_inline(s32 a, s32 b) {

@@ -1,13 +1,16 @@
 #pragma once
 
 #include "types.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unk02009354B;
 
 struct Unk02009064 {
+    Unk02009064();
+    ~Unk02009064();
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x8];
-    /* 0c */ u8 mUnk_0c[0x18];
+    /* 0c */ UnkStruct_02002078 mUnk_0c;
     /* 24 */ struct Unk02009354B *mUnk_24;
     /* 28 */ struct Unk02009064 *mUnk_28;
     /* 2c */ struct Unk02009064 *mUnk_2c;

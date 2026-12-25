@@ -1,3 +1,4 @@
+#include "main/code_02016000.h"
 #include "ov008/code_020d34b0.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -342,23 +343,22 @@ struct Unkov008_020d30ac {
     /* 2bd8 */ s32 mUnk_2bd8;
 };
 
-// non-matching: pool, sched: 18 words differ (first +0x18)
 void func_ov008_020d39b8(struct Unkov008_020d30ac *a0) {
     s32 v1;
 
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1a00;
-    ((s32(*)(...)) func_02016878)(&a0->mUnk_2c, 0, 0xd, 0);
-    ((s32(*)(...)) func_02016750)(&a0->mUnk_2c, 0, 0xd, ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000105, 3),
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016878(0, 0xd, 0);
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016750(0, 0xd, (const char *) ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000105, 3),
                                   0x28, 1, 3, 1, 0);
-    ((s32(*)(...)) func_02016878)(&a0->mUnk_2c, 0, 0x12, 0);
-    ((s32(*)(...)) func_02016878)(&a0->mUnk_2c, 0, 0x10, 0);
-    ((s32(*)(...)) func_02016750)(&a0->mUnk_2c, 0, 0x10,
-                                  ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000106, a0->mUnk_20 + 1), 0x28, 2, 1,
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016878(0, 0x12, 0);
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016878(0, 0x10, 0);
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016750(0, 0x10,
+                                  (const char *) ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000106, a0->mUnk_20 + 1), 0x28, 2, 1,
                                   1, 0);
-    ((s32(*)(...)) func_02016750)(&a0->mUnk_2c, 0, 0x11, ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000105, 7),
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016750(0, 0x11, (const char *) ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000105, 7),
                                   0x20, 3, 1, 1, 0);
     for (v1 = 0; v1 < 0xa; v1++) {
-        ((s32(*)(...)) func_02016878)(&a0->mUnk_2c, 0, v1 + 0x13, 0);
+        ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016878(0, v1 + 0x13, 0);
     }
 }
 
@@ -396,23 +396,22 @@ void func_ov008_020d3b20(s32 a0) {
                   func_020174a8((struct Unk02016c84Y *) (a0 + 0x2c), 0, 0x11) - 2);
 }
 
-// non-matching: pool, sched: 18 words differ (first +0x18)
 void func_ov008_020d3d0c(struct Unkov008_020d30ac *a0) {
     s32 v1;
 
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1a00;
-    ((s32(*)(...)) func_02016878)(&a0->mUnk_2c, 0, 0xd, 0);
-    ((s32(*)(...)) func_02016750)(&a0->mUnk_2c, 0, 0xd, ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000105, 4),
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016878(0, 0xd, 0);
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016750(0, 0xd, (const char *) ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000105, 4),
                                   0x28, 1, 3, 1, 0);
-    ((s32(*)(...)) func_02016878)(&a0->mUnk_2c, 0, 0x12, 0);
-    ((s32(*)(...)) func_02016878)(&a0->mUnk_2c, 0, 0x10, 0);
-    ((s32(*)(...)) func_02016750)(&a0->mUnk_2c, 0, 0x10,
-                                  ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000108, a0->mUnk_20 + 1), 0x28, 2, 1,
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016878(0, 0x12, 0);
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016878(0, 0x10, 0);
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016750(0, 0x10,
+                                  (const char *) ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000108, a0->mUnk_20 + 1), 0x28, 2, 1,
                                   1, 0);
-    ((s32(*)(...)) func_02016750)(&a0->mUnk_2c, 0, 0x11, ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000105, 7),
+    ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016750(0, 0x11, (const char *) ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000105, 7),
                                   0x20, 3, 1, 1, 0);
     for (v1 = 0; v1 < 0xa; v1++) {
-        ((s32(*)(...)) func_02016878)(&a0->mUnk_2c, 0, v1 + 0x13, 0);
+        ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016878(0, v1 + 0x13, 0);
     }
 }
 

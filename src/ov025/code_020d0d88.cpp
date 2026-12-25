@@ -1179,7 +1179,11 @@ struct Unkov025_020d18c8Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs: 27 words differ (first +0xd8)
+static inline s32 Unk020d18c8_Mul(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
+
+// non-matching: regs, sched: 20 words differ (first +0x10c)
 void func_ov025_020d18c8(struct Unkov025_020d18c8Z *a0) {
     s32 v1;
     s32 v2;
@@ -1215,13 +1219,9 @@ void func_ov025_020d18c8(struct Unkov025_020d18c8Z *a0) {
     v9 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
     v10 = FX_Atan2Idx(a0->mUnk_1fc - a0->mUnk_1f4, a0->mUnk_1f8 - a0->mUnk_1f0) >> 4 << 1;
     func_02070dfc(&sp0, data_0209cb44[v10], data_0209cb44[v10 + 1]);
-    v11 = sp0.mUnk_00;
-    v13 = sp0.mUnk_08;
-    v14 = a0->mUnk_1f0 + ((s32) (((s64) v11 * v8 + 0x800) >> 12) + (s32) (((s64) v13 * v9 + 0x800) >> 12));
-    v12 = sp0.mUnk_04;
-    v15 = a0->mUnk_1f4;
-    v16 = sp0.mUnk_0c;
+    v14 = a0->mUnk_1f0 + (Unk020d18c8_Mul(sp0.mUnk_00, v8) + Unk020d18c8_Mul(sp0.mUnk_08, v9));
+    v15 = a0->mUnk_1f4 + (Unk020d18c8_Mul(sp0.mUnk_04, v8) + Unk020d18c8_Mul(sp0.mUnk_0c, v9));
     a0->mUnk_b0 = 1;
     a0->mUnk_c4 = v14;
-    a0->mUnk_c8 = v15 + ((s32) (((s64) v12 * v8 + 0x800) >> 12) + (s32) (((s64) v16 * v9 + 0x800) >> 12));
+    a0->mUnk_c8 = v15;
 }

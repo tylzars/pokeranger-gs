@@ -19,12 +19,9 @@ u8 data_020a3270[20] = "EnvEffectManage.cpp";
 UnkStruct_0203329c *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1) {
     struct Unk02029a60 *v1;
     UnkStruct_0203329c *v2;
-    UnkStruct_0203329c *v3;
     UnkStruct_0203329c *v4;
     u32 v5;
-    UnkStruct_0203329c *v6;
     UnkStruct_0203329c *v7;
-    UnkStruct_0203329c *v8;
     UnkStruct_0203329c *v9;
     struct Unk02029a60 *v10;
     struct Unk02029a60 *v11;
@@ -54,21 +51,13 @@ UnkStruct_0203329c *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1
     b0.mUnk_44 = a1->mUnk_24;
     b0.mUnk_0c = v1->mUnk_08;
     if (a1->mUnk_26 == 0) {
-        v3 = (UnkStruct_0203329c *) func_02001164(0x154);
-        v2 = v3;
-        if (v2) {
-            v2 = func_020332cc(v3);
-        }
+        v2 = new UnkStruct_0203329c;
         v4 = v2;
         v4->func_v6();
     }
     v5 = a1->mUnk_26;
     if (v5 >= 3) {
-        v8 = (UnkStruct_0203329c *) func_02001164(0x1f4);
-        v2 = v8;
-        if (v2) {
-            v2 = func_0203c7f8((UnkStruct_0203c7f8 *) v8);
-        }
+        v2 = new UnkStruct_0203c7f8;
         v9 = v2;
         v9->func_v6();
         v10 = a0->mUnk_4e8.func_02029a60(a1->mUnk_08);
@@ -95,11 +84,7 @@ UnkStruct_0203329c *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1
             b0.mUnk_6c = 0;
         }
     } else if (v5 == 2) {
-        v6 = (UnkStruct_0203329c *) func_02001164(0x164);
-        v2 = v6;
-        if (v2) {
-            v2 = (UnkStruct_0203329c *) func_02036a40((void **) v6);
-        }
+        v2 = new UnkStruct_02036a40;
         v7 = v2;
         v7->func_v6();
     }
@@ -160,7 +145,6 @@ struct Unk02026cacZ {
 
 struct Unk02023088_5 *func_02023088(...);
 
-// non-matching: size: 4 bytes larger (0x238 vs 0x234); 29 words differ (first +0x1fc)
 void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3) {
     struct Unk02026cacZ sp0;
 
@@ -227,8 +211,7 @@ void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     if (a2 == 0) {
         sp0.mUnk_30 = 0x809;
-    }
-    if (a2 != 0) {
+    } else {
         sp0.mUnk_30 = a2;
     }
     ((s32(*)(...)) func_020237f0)(a0, &sp0);

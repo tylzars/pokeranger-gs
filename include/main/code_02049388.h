@@ -29,7 +29,7 @@ struct Unk020ba700 {
     /* 0 */ u8 mUnk_00[6];
 };
 
-extern s32 data_020a5600[];
+extern const char *data_020a5600[34];
 extern void *data_020a5688[];
 extern u8 data_020a56f4[];
 extern u8 data_020a56f8[];

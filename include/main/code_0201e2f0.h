@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200ab40.h"
 #include "main/code_02008470.h"
 
 struct Unk0200b2c0;
@@ -58,6 +59,16 @@ struct Unk0201e4f0 {
 };
 
 void func_0201e2f0(s32 a0);
+struct UnkStruct_0201e44c {
+    UnkStruct_0201e44c();
+    ~UnkStruct_0201e44c();
+
+    /* 000 */ s32 mUnk_00[4];
+    /* 010 */ struct UnkStruct_0200ab40 mUnk_10[4];
+    /* 1f0 */ struct Unk0200b300 mUnk_1f0[16];
+    /* a70 */ u8 pad_a70[0x84];
+};
+
 s32 func_0201e44c(struct Unk0201e4f0 *a0);
 s32 func_0201e4ac(struct Unk0201e4f0 *a0);
 void func_0201e4ec(s32 a0);

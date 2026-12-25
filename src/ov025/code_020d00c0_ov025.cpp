@@ -37,6 +37,63 @@
 #include "main/code_0206149c.h"
 #include "unk_virtuals.h"
 
+Unk020c20cc data_ov025_020d28a8[54] = {
+    (Unk020c20cc) func_ov025_020d0ab8,
+    (Unk020c20cc) func_ov025_020d0af0,
+    (Unk020c20cc) func_ov025_020d0b0c,
+    (Unk020c20cc) func_ov025_020d0b28,
+    (Unk020c20cc) func_ov025_020d0b50,
+    (Unk020c20cc) func_ov025_020d0b7c,
+    (Unk020c20cc) func_ov025_020d0ba8,
+    (Unk020c20cc) func_ov025_020d0bd0,
+    (Unk020c20cc) func_ov025_020d0bf4,
+    (Unk020c20cc) func_ov025_020d0c44,
+    (Unk020c20cc) func_ov025_020d0c84,
+    (Unk020c20cc) func_ov025_020d0cdc,
+    (Unk020c20cc) func_ov025_020d0d30,
+    (Unk020c20cc) func_ov025_020d0d88,
+    (Unk020c20cc) func_ov025_020d0dbc,
+    (Unk020c20cc) func_ov025_020d0de0,
+    (Unk020c20cc) func_ov025_020d0e10,
+    (Unk020c20cc) func_ov025_020d0e30,
+    (Unk020c20cc) func_ov025_020d0e70,
+    (Unk020c20cc) func_ov025_020d0eb8,
+    (Unk020c20cc) func_ov025_020d0f00,
+    (Unk020c20cc) func_ov025_020d0f34,
+    (Unk020c20cc) func_ov025_020d0f70,
+    (Unk020c20cc) func_ov025_020d0f9c,
+    (Unk020c20cc) func_ov025_020d0fb0,
+    (Unk020c20cc) func_ov025_020d1018,
+    (Unk020c20cc) func_ov025_020d103c,
+    (Unk020c20cc) func_ov025_020d1060,
+    (Unk020c20cc) func_ov025_020d1088,
+    (Unk020c20cc) func_ov025_020d10b0,
+    (Unk020c20cc) func_ov025_020d10e0,
+    (Unk020c20cc) func_ov025_020d1108,
+    (Unk020c20cc) func_ov025_020d111c,
+    (Unk020c20cc) func_ov025_020d1144,
+    (Unk020c20cc) func_ov025_020d117c,
+    (Unk020c20cc) func_ov025_020d11a4,
+    (Unk020c20cc) func_ov025_020d11dc,
+    (Unk020c20cc) func_ov025_020d1204,
+    (Unk020c20cc) func_ov025_020d1224,
+    (Unk020c20cc) func_ov025_020d124c,
+    (Unk020c20cc) func_ov025_020d1270,
+    (Unk020c20cc) func_ov025_020d1298,
+    (Unk020c20cc) func_ov025_020d12b4,
+    (Unk020c20cc) func_ov025_020d12d0,
+    (Unk020c20cc) func_ov025_020d12ec,
+    (Unk020c20cc) func_ov025_020d1304,
+    (Unk020c20cc) func_ov025_020d1320,
+    (Unk020c20cc) func_ov025_020d133c,
+    (Unk020c20cc) func_ov025_020d1358,
+    (Unk020c20cc) func_ov025_020d1374,
+    (Unk020c20cc) func_ov025_020d1390,
+    (Unk020c20cc) func_ov025_020d13ac,
+    (Unk020c20cc) func_ov025_020d13cc,
+    NULL,
+};
+
 extern u8 data_ov025_020d27ec[];
 
 u8 data_ov025_020d27ac[16] = "LoadResource";
@@ -177,7 +234,7 @@ void func_ov025_020d0290(struct Unkov025_020d0290 *a0) {
 }
 
 void UnkStruct_ov025_020d00c0::func_ov025_020d0310() {
-    func_02065930(0xc, data_ov025_020d28a8);
+    func_02065930(0xc, (u8 *) data_ov025_020d28a8);
     data_020b617c.func_02021c8c();
     func_ov025_020d0588(mUnk_14);
     func_ov025_020d05e4(mUnk_14);
@@ -252,7 +309,6 @@ struct Unk020ab4a0_15 {
     /* 14 */ void *mUnk_14;
 };
 
-// non-matching: size, frame: 44 bytes smaller (0x7c vs 0xa8); 27 words differ (first +0x0)
 void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0) {
     struct Unk020ab4a0_15 *v1;
     struct Unkov025_020d0788_2 *v2;
@@ -271,22 +327,14 @@ void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0) {
     ((struct Unk0200ce64_8 * (*) (...)) func_0200ce88)(v1);
     ((s32(*)(...)) func_0200cee4)(v1, &v2->mUnk_04);
     ((s32(*)(...)) func_ov025_020d0788)(v2);
-    v3 = v2->mUnk_04;
-    v4 = v2->mUnk_08;
-    v5 = v3;
-    v6 = a0->mUnk_18;
-    v7 = v4;
-    if (v6 != 0) {
-        v7 = v4 - 0xc0000;
+    Unk020031ac old = *((Unk020031ac *) &v2->mUnk_04);
+    Unk020031ac tmp = old;
+    if (a0->mUnk_18 != 0) {
+        tmp.mUnk_04 -= 0xc0000;
     }
-    v8 = v4;
-    v2->mUnk_04 = v5;
-    v9 = v3;
-    v2->mUnk_08 = v7;
+    *((Unk020031ac *) &v2->mUnk_04) = tmp;
     ((s32(*)(...)) func_0200cf88)(v1);
-    v10 = v8;
-    v2->mUnk_04 = v9;
-    v2->mUnk_08 = v10;
+    *((Unk020031ac *) &v2->mUnk_04) = old;
     ((s32(*)(...)) func_0200cef8)(v1);
     *(volatile s32 *) 0x4000540 = 1;
 }

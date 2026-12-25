@@ -202,6 +202,15 @@ struct Unk02032314B_2 {
 };
 
 // non-matching: frame, regs, order: 137 words differ (first +0x4)
+struct P20b8 {
+    s32 x, y;
+};
+static inline void add20b8(struct P20b8 *a, const struct P20b8 &b) {
+    s32 x = a->x + b.x;
+    s32 y = a->y + b.y;
+    a->x = x;
+    a->y = y;
+}
 void func_020320b8(struct Unk020317d4_2 *a0) {
     struct Unk020320b8B_2 *v1;
     struct Unk020320b8_2 *v2;
@@ -229,53 +238,35 @@ void func_020320b8(struct Unk020317d4_2 *a0) {
 
     v1 = a0->mUnk_1e4;
     v2 = a0->mUnk_1e0;
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 0x2a; v3++, v2++, v1++) {
         v4 = v2->mUnk_00;
         if (v4 != 0) {
             v2->mUnk_00 = v4 - 1;
         } else {
-            v5 = v1->mUnk_1c;
-            v6 = v1->mUnk_20;
-            v7 = v2->mUnk_10;
-            v8 = v5;
-            v9 = v6;
-            if (v7 < v2->mUnk_14) {
-                v10 = v2->mUnk_24;
-                v11 = v2->mUnk_20;
-                v2->mUnk_10 = v7 + v10;
-                v9 = v6 + v10;
-                v12 = v2->mUnk_24 + v2->mUnk_2c;
-                v8 = v5 + v11;
-                v2->mUnk_20 = v2->mUnk_20 + v2->mUnk_28;
-                v2->mUnk_24 = v12;
-                if (v12 >= 0x2800) {
+            struct P20b8 pos = *(struct P20b8 *) &v1->mUnk_1c;
+            if (v2->mUnk_10 < v2->mUnk_14) {
+                v2->mUnk_10 += v2->mUnk_24;
+                add20b8(&pos, *(struct P20b8 *) &v2->mUnk_20);
+                add20b8((struct P20b8 *) &v2->mUnk_20, *(struct P20b8 *) &v2->mUnk_28);
+                if (v2->mUnk_24 >= 0x2800) {
                     v2->mUnk_24 = 0x2800;
                 }
                 if (v3 < 8) {
-                    v13 = v2->mUnk_08;
-                    if (v13 % 0x20 == 0) {
+                    if (v2->mUnk_08 % 0x20 == 0) {
                         ((s32(*)(...)) func_02032314)(a0, v3, v1->mUnk_0c + 0x40, v1->mUnk_10 + 0x20);
                     }
                 } else {
-                    v14 = v2->mUnk_08;
-                    if (v14 % 0x60 == 0) {
+                    if (v2->mUnk_08 % 0x60 == 0) {
                         ((s32(*)(...)) func_02032314)(a0, v3, v1->mUnk_0c + 0x40, v1->mUnk_10 + 0x20);
                     }
                 }
-                v2->mUnk_08 = v2->mUnk_08 + 1;
+                v2->mUnk_08++;
             }
-            v15 = v8;
-            v16 = v9;
-            v1->mUnk_1c = v15;
-            v1->mUnk_20 = v16;
-            v1->mUnk_0c = v15 >> 0xc;
-            v1->mUnk_10 = v16 >> 0xc;
+            *(struct P20b8 *) &v1->mUnk_1c = pos;
+            v1->mUnk_0c = pos.x >> 0xc;
+            v1->mUnk_10 = pos.y >> 0xc;
         }
-        v3++;
-        v2++;
-        v1++;
-    } while (v3 < 0x2a);
+    }
     v17 = a0->mUnk_26c;
     v18 = a0->mUnk_268;
     v19 = 0;
@@ -291,19 +282,18 @@ void func_020320b8(struct Unk020317d4_2 *a0) {
         } else {
             v17->mUnk_08 = v18->mUnk_40.mUnk_04;
         }
-        v17->mUnk_1c = (v17->mUnk_1c + v18->mUnk_20);
-        v17->mUnk_20 = (v17->mUnk_20 + v18->mUnk_24);
-        v17->mUnk_0c = (v17->mUnk_1c + v18->mUnk_20) >> 0xc;
-        v17->mUnk_10 = (v17->mUnk_20 + v18->mUnk_24) >> 0xc;
+        struct P20b8 p;
+        p.x = v17->mUnk_1c + v18->mUnk_20;
+        p.y = v17->mUnk_20 + v18->mUnk_24;
+        *(struct P20b8 *) &v17->mUnk_1c = p;
+        v17->mUnk_0c = p.x >> 0xc;
+        v17->mUnk_10 = p.y >> 0xc;
         v23 = v18->mUnk_24;
-        v24 = v23 + v18->mUnk_2c;
-        v18->mUnk_20 = v18->mUnk_20 + v18->mUnk_28;
-        v18->mUnk_24 = v24;
-        if (v24 >= 0x2800) {
+        add20b8((struct P20b8 *) &v18->mUnk_20, *(struct P20b8 *) &v18->mUnk_28);
+        if (v18->mUnk_24 >= 0x2800) {
             v18->mUnk_24 = 0x2800;
         }
-        ((s32(*)(...)) func_020307c4)(&v18->mUnk_4c, 1, v24, v23, (v17->mUnk_1c + v18->mUnk_20),
-                                      (v17->mUnk_20 + v18->mUnk_24));
+        ((s32(*)(...)) func_020307c4)(&v18->mUnk_4c, 1, v18->mUnk_24, v23, p.x, p.y);
         v19++;
         v17->mUnk_14 = v18->mUnk_4c.mUnk_00.mUnk_0c;
         v25 = v18->mUnk_4c.mUnk_00.mUnk_10;

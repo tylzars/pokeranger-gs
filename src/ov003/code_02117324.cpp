@@ -107,7 +107,7 @@ struct Unkov003_02117438Y {
     /* 014 */ s32 mUnk_14;
     /* 018 */ s32 pad_18[29];
     /* 08c */ struct Unkov003_02117438Z mUnk_8c;
-    /* 0ad */ u8 pad_ad[0x2db];
+    /* 0ae */ u8 pad_ae[0x2da];
     /* 388 */ u8 mUnk_388[0x4];
 };
 
@@ -138,13 +138,11 @@ struct Unkov003_02117438U {
     /* 00 */ struct Unkov003_02117438X *mUnk_00;
     /* 04 */ s32 pad_04[37];
     /* 98 */ struct Unkov003_02117438V mUnk_98;
-    /* eb */ u8 pad_eb[0x1];
     /* ec */ s32 mUnk_ec;
 };
 
 s32 func_ov003_021176f8(...);
 
-// non-matching: size: 8 bytes larger (0xe8 vs 0xe0); 11 words differ (first +0xb8)
 void func_ov003_02117438(struct Unkov003_02117438Y *a0) {
     s32 v1 __attribute__((aligned(4)));
     u16 *v3;
@@ -233,8 +231,8 @@ s32 func_ov003_021176b4(...);
 s32 func_ov003_02117518(s32 a0) {
     ((struct Unk0200e470_12 * (*) (...)) func_0200e470)(a0 + 0x564);
     func_ov003_021176b4(a0 + 0x388);
-    func_0200d380((void *) (a0 + 0xf4));
-    func_0200d27c((void *) (a0 + 0xd8));
+    ((UnkStruct_0200d358 *) (a0 + 0xf4))->UnkStruct_0200d358::~UnkStruct_0200d358();
+    ((UnkStruct_0200d254 *) (a0 + 0xd8))->UnkStruct_0200d254::~UnkStruct_0200d254();
     return a0;
 }
 
@@ -1319,14 +1317,22 @@ extern u8 data_ov003_0211dc28[];
 extern struct Unkov003_02123158 data_ov003_02123158;
 s32 func_ov003_02117cb4(...);
 
-// non-matching: regs, order: 5 words differ (first +0x48)
+struct Unk02117bc4V {
+    virtual void m0();
+    virtual void m1();
+    virtual void m2();
+    virtual void m3();
+    virtual void m4();
+    virtual void m5();
+    virtual int **m6(s32 a);
+};
 void func_ov003_02117bc4(struct Unkov003_02117bc4 *a0) {
     ((s32(*)(...)) func_02002960)((*(struct Unk020aa2d4_15 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211dc98), 0x8f,
                                   data_ov003_0211dc28);
     a0->mUnk_14 = &data_ov003_02123158;
-    a0->mUnk_10 = (int **) (data_ov003_02123158.mUnk_00->mUnk_18(&data_ov003_02123158, 5));
+    a0->mUnk_10 = ((struct Unk02117bc4V *) a0->mUnk_14)->m6(5);
     a0->mUnk_14->mUnk_e40 = 5;
-    ((s32(*)(...)) func_0201c65c)(((u8 *) &data_020b4da4), 2, 0, 1);
+    func_0201c65c(&data_020b4da4, 2, 0, 1);
     ((s32(*)(...)) G2x_SetBlendAlpha_)(0x4000050, 5, 0xb, 0x1d, 2);
     func_ov003_02117cb4(a0);
     *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 2;

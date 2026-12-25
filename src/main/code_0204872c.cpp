@@ -366,39 +366,30 @@ struct Unk02048b3cW {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: size: 8 bytes larger (0xa4 vs 0x9c); 29 words differ (first +0x10)
 s32 func_02048b3c(struct Unk02048b3cZ *a0, u8 *a1) {
-    s32 v3 __attribute__((aligned(4)));
-    struct Unk02048b3cY *v2;
     s32 v1;
+    s32 i;
 
     ((s32(*)(...)) func_0204adb4)();
-    v1 = 0;
-    (*(struct Unk02048b3cX *) &data_020b974c).mUnk_194 = v1;
-    (*(struct Unk02048b3cX *) &data_020b974c).mUnk_26b = v1;
-    v2 = ((struct Unk02048b3cY *) &data_020b7ccc);
-    (*(struct Unk02048b3cW *) &data_020b9ac0).mUnk_0c = v1;
-    do {
-        v3 = 0;
-        while (v2->mUnk_04[v3] == a1[v3]) {
-            v3++;
-            if (v3 < 6) {
-                continue;
-            }
-            break;
-        }
-        if (v3 >= 6) {
-            if (v1 >= 0xe) {
+    (*(struct Unk02048b3cX *) &data_020b974c).mUnk_194 = 0;
+    (*(struct Unk02048b3cX *) &data_020b974c).mUnk_26b = 0;
+    (*(struct Unk02048b3cW *) &data_020b9ac0).mUnk_0c = 0;
+    for (v1 = 0; v1 < 0xe; v1++) {
+        for (i = 0; i < 6; i++) {
+            if (((struct Unk02048b3cY *) &data_020b7ccc)[v1].mUnk_04[i] != a1[i]) {
                 break;
             }
-            a0->mUnk_24c = v1;
-            ((s32(*)(...)) func_020487c8)(a0, 8);
-            return 1;
         }
-        v1++;
-        v2++;
-    } while (v1 < 0xe);
-    return 0;
+        if (i >= 6) {
+            break;
+        }
+    }
+    if (v1 >= 0xe) {
+        return 0;
+    }
+    a0->mUnk_24c = v1;
+    ((s32(*)(...)) func_020487c8)(a0, 8);
+    return 1;
 }
 
 struct Unk020b99b8 {
@@ -565,14 +556,15 @@ struct Unk02048ff4B {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-// non-matching: order: 9 words differ (first +0x28)
 s32 func_02048ff4(struct Unk02048ff4B **a0) {
     s32 v1;
 
     if (((UnkVirtuals *) a0)->func_v29() == 0) {
-        v1 = (*(struct Unk020b974c_8 *) &data_020b974c).mUnk_28 == 0 ? 1
-             : ((UnkVirtuals *) a0)->func_v2() != 0 ? (((s32(*)(...)) WM_GetConnectedAIDs)() & 0xff) | 1
-                                                    : 1;
+        if ((*(struct Unk020b974c_8 *) &data_020b974c).mUnk_28 == 0 || ((UnkVirtuals *) a0)->func_v2() == 0) {
+            v1 = 1;
+        } else {
+            v1 = (((s32(*)(...)) WM_GetConnectedAIDs)() & 0xff) | 1;
+        }
     } else {
         v1 = 1;
         if ((*(struct Unk020b974c_8 *) &data_020b974c).mUnk_28 != 0) {
@@ -596,22 +588,14 @@ s32 UnkStruct_0204851c::func_v12() {
     return v1;
 }
 
-// non-matching: size: 40 bytes larger (0x16c vs 0x144); 22 words differ (first +0x48)
 void func_020490b0(void) {
     s32 v1;
     s32 v2;
     s32 v3;
+    s32 t5;
 
     v1 = (*(s32 *) &data_020b99f0);
     switch (v1) {
-        case 6:
-            if (((s32(*)(...)) func_0204a9bc)() != 1) {
-                return;
-            }
-            ((s32(*)(...)) func_0204b3c0)();
-            ((s32(*)(...)) func_0204b1a4)(0);
-            (*(s32 *) &data_020b99f0) = 7;
-            break;
         default:
             break;
         case 0:
@@ -645,13 +629,15 @@ void func_020490b0(void) {
                     }
                     break;
             }
-            (*(s32 *) &data_020b99f0) = 0xa;
+            t5 = *(s32 *) &data_020b99f0;
+            t5 = 0xa;
             break;
         case 5:
             if (((s32(*)(...)) func_02042298)() != 0) {
                 return;
             }
             (*(s32 *) &data_020b99f0) = 6;
+        case 6:
             if (((s32(*)(...)) func_0204a9bc)() != 1) {
                 return;
             }
@@ -663,7 +649,8 @@ void func_020490b0(void) {
             v3 = ((s32(*)(...)) func_0204a9bc)();
             if (v3 != 0) {
                 if (v3 == 9) {
-                    (*(s32 *) &data_020b99f0) = 0xa;
+                    t5 = *(s32 *) &data_020b99f0;
+                    t5 = 0xa;
                 }
                 return;
             }

@@ -12,10 +12,10 @@
 
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
+const Unk020888b0 *data_020a9b5c = data_020a1954;
+
 u8 data_020a9b60[4] = "rom";
 
-// non-matching: regs: ldr of mMainRamRange[0] at +0x428: r0 vs r1; ldr of AutoloadCallback at +0x42c: r1 vs r2; ldr of
-// mPtr at +0x430: r2 vs r3; ldr of 0xe12fff1e at +0x434: r3 vs r0
 BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2) {
     BOOL r = FALSE;
 
@@ -142,7 +142,14 @@ BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2) {
                 for (; q->mUnk_04 != 0; q++) {
                     MBi_ReadSegmentHeader(h, q->mUnk_00, q->mUnk_00 + q->mUnk_04, 0);
                 }
-                *(u32 *) ((u32) t->mList[1].mPtr + ((u32) AutoloadCallback - a1->mMainRamRange[0])) = 0xe12fff1e;
+                {
+                    u32 v = a1->mMainRamRange[0];
+                    u32 w = (u32) AutoloadCallback;
+                    u8 *z = t->mList[1].mPtr;
+
+                    z += w - v;
+                    *(u32 *) z = 0xe12fff1e;
+                }
             }
         }
         if (r) {

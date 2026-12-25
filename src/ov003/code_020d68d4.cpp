@@ -307,34 +307,33 @@ struct Unkov003_020d6da4V_2 {
     /* 66a */ u16 mUnk_66a;
 };
 
-// non-matching: regs, order: 57 words differ (first +0x4)
-s32 func_ov003_020d6da4(struct Unkov003_020d6da4W *a0) {
-    struct Unkov003_020d6da4V_2 *v1;
+struct Unk020d6da4Obj {
+    u8 pad_00[8];
+    u8 mUnk_08[0x2438];
+    struct Unkov003_020d6da4Z *mUnk_2440[8];
+    u8 pad_2460[0x4c];
+    s32 mUnk_24ac;
+    s32 pad_24b0[4];
+    u16 mUnk_24c0[4];
+};
+static inline s32 isBusy020d6da4(struct Unkov003_020d6da4V_2 *v1) {
+    return v1->mUnk_668 != v1->mUnk_66a;
+}
+s32 func_ov003_020d6da4(struct Unkov003_020d6da4W *w) {
+    struct Unk020d6da4Obj *a0 = (struct Unk020d6da4Obj *) w;
     s32 v3;
-    struct Unkov003_020d6da4Z *v4;
-    struct Unkov003_020d6da4Z *v6;
-    struct Unkov003_020d6da4Z *v7;
-    struct Unkov003_020d6da4Z *v8;
-    struct Unkov003_020d6da4Y *v9;
 
     if (a0->mUnk_24ac == 1) {
-        v1 = (*(struct Unkov003_020d6da4V_2 **) &data_020aa2d4);
-        if ((v1->mUnk_668 != v1->mUnk_66a) == 0) {
+        if (!isBusy020d6da4(*(struct Unkov003_020d6da4V_2 **) &data_020aa2d4)) {
             for (v3 = 0; v3 < 4; v3++) {
                 if (a0->mUnk_24c0[v3] != 0xffff) {
-                    v4 = *(struct Unkov003_020d6da4Z **) ((u8 *) a0 + (v3 << 2) + 0x2440);
-                    ((s32(*)(...)) func_0200ac1c)(v4, 1, 0, v4->mUnk_70, 0);
-                    v6 = *(struct Unkov003_020d6da4Z **) ((u8 *) a0 + (v3 << 2) + 0x2440);
-                    ((s32(*)(...)) func_0200aca8)(v6, 1, 0, v6->mUnk_74, 0x20);
-                    v7 = *(struct Unkov003_020d6da4Z **) ((u8 *) a0 + (v3 << 2) + 0x2440);
-                    ((s32(*)(...)) func_0200aca8)(v7, 1, 0, v7->mUnk_74, 0x20);
-                    v8 = *(struct Unkov003_020d6da4Z **) ((u8 *) a0 + (v3 << 2) + 0x2440);
-                    ((s32(*)(...)) func_0200aca8)(v8, 1, 0, v8->mUnk_74, 0x20);
-                    v9 = *(struct Unkov003_020d6da4Y **) ((u8 *) (&a0->mUnk_00[v3 + 2320]) + 0x10);
-                    ((s32(*)(...)) func_0200ac1c)(v9, 1, 0, v9->mUnk_70, 0);
-                    ((s32(*)(...)) func_02016f68)(
-                        a0->mUnk_08, 1, v3 + 0x27,
-                        *(struct Unkov003_020d6da4Y **) ((u8 *) (&a0->mUnk_00[v3 + 2320]) + 0x10), 0);
+                    ((s32(*)(...)) func_0200ac1c)(a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_70, 0);
+                    ((s32(*)(...)) func_0200aca8)(a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_74, 0x20);
+                    ((s32(*)(...)) func_0200aca8)(a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_74, 0x20);
+                    ((s32(*)(...)) func_0200aca8)(a0->mUnk_2440[v3], 1, 0, a0->mUnk_2440[v3]->mUnk_74, 0x20);
+                    ((s32(*)(...)) func_0200ac1c)(a0->mUnk_2440[v3 + 4], 1, 0, a0->mUnk_2440[v3 + 4]->mUnk_70, 0);
+                    ((UnkStruct_02016094 *) a0->mUnk_08)
+                        ->func_02016f68(1, v3 + 0x27, (Unk02018cb0Z *) a0->mUnk_2440[v3 + 4], 0);
                 }
             }
             a0->mUnk_24ac = 0;

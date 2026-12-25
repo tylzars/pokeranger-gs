@@ -651,11 +651,11 @@ struct Unk020c1ca8_2 {
 };
 
 struct Unk020a957c {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-extern struct Unk020a957c data_020a957c;
+struct Unk020a957c data_020a957c = {0, 3};
 
 void func_0206502c(struct Unk020c1ca8_2 *a0) {
     s32 v2;

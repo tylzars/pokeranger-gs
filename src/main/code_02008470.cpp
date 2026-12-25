@@ -16,13 +16,6 @@
 #include "main/code_0200148c.h"
 #include "main/code_02009000.h"
 
-struct Unk02008470Script {
-    /* 00 */ u8 pad_00[0x74];
-    /* 74 */ u8 *mUnk_74;
-    /* 78 */ u8 *mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-};
-
 struct Unk02008470 {
     /* 00 */ u8 pad_00[0x74];
     /* 74 */ struct Unk02008470B *mUnk_74;
@@ -33,6 +26,14 @@ struct Unk02008470 {
 u8 data_020a2120[4] = "%d";
 u8 data_020a2124[16] = "LoadFontFile";
 u8 data_020a2134[16] = "TextFont.cpp";
+
+struct Unk02008470Script {
+    /* 00 */ u8 pad_00[0x74];
+    /* 74 */ u8 *mUnk_74;
+    /* 78 */ u8 *mUnk_78;
+    /* 7c */ s32 mUnk_7c;
+};
+
 
 s32 func_02008470(struct Unk02008470 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
@@ -537,15 +538,12 @@ s32 func_02008c90(struct Unk02008c84 *a0, s32 a1) {
     return a0->mUnk_e0[a1];
 }
 
-s32 func_02008c9c(s32 a0) {
-    func_020020a4((struct Unk020b7c7c *) (a0 + 4));
-    return a0;
-}
+Unk02008cdcZ::Unk02008cdcZ() {}
 
-struct Unk02008cb4Y *func_02008cb4(struct Unk02008cb4Y *a0) {
-    a0->mUnk_04.func_v2();
-    func_020020d0((void **) &a0->mUnk_04);
-    return a0;
+Unk02008cdcZ::~Unk02008cdcZ() {
+    UnkStruct_02002078 *v1 = &mUnk_04;
+
+    v1->func_v2();
 }
 
 void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1) {
@@ -556,19 +554,14 @@ void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1) {
     a0->mUnk_00 = a1;
     v2 = v1->mUnk_08;
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_020a2134, 0x31, data_020a2124);
-    v1->func_v0(a0->mUnk_04, a0->mUnk_00, 0, 0);
-    func_0206ab68((NNSG2dFont *) a0->mUnk_1c, a0->mUnk_10);
+    v1->func_v0(&a0->mUnk_04, a0->mUnk_00, 0, 0);
+    func_0206ab68((NNSG2dFont *) a0->mUnk_1c, a0->mUnk_04.mUnk_0c);
     func_02002960((struct Unk02002960Z *) data_020aa2d4, v2, data_020a2134, 0x3f, data_020a2124);
 }
 
-Unk02008d74::Unk02008d74() {
-    ((s32(*)(...)) func_02094fd8)(this, 2, 0x1c, func_0200d358, func_0200d380);
-    mUnk_38 = 0;
-}
+Unk020aa714::Unk020aa714() : mUnk_38(0) {}
 
-Unk02008d74::~Unk02008d74() {
-    func_02095118((void *) this, 2, 0x1c, (s32(*)(...)) func_0200d380);
-}
+Unk020aa714::~Unk020aa714() {}
 
 typedef s32 (*FN)(...);
 
@@ -630,23 +623,12 @@ void func_02008ea4(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     func_020098e8(a3, v3->mUnk_0c, a4 << 5, 0x20);
 }
 
-Unk02008f0c::Unk02008f0c() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-}
-
-struct Unk02008f1c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-};
+Unk02008f0c::Unk02008f0c() : mUnk_00(0), mUnk_04(0) {}
 
 Unk02008f0c::~Unk02008f0c() {
-    s32 v1;
-
-    v1 = ((struct Unk02008f1c *) this)->mUnk_04;
-    if (v1 != 0) {
-        ((s32(*)(...)) __cxa_vec_delete)(v1, 0x24, 8, func_02008cb4);
-        ((struct Unk02008f1c *) this)->mUnk_04 = 0;
+    if (mUnk_04) {
+        delete[] mUnk_04;
+        mUnk_04 = 0;
     }
 }
 
@@ -654,8 +636,7 @@ void func_02008f54(struct Unk02008f0c *a0, s32 a1) {
     if (a0->mUnk_04 != 0) {
         return;
     }
-    a0->mUnk_04 =
-        (struct Unk02008cdcZ *) func_02094f20(a1, 0x24, 8, (s32(*)(...)) func_02008c9c, (s32(*)(...)) func_02008cb4);
+    a0->mUnk_04 = new Unk02008cdcZ[a1];
     a0->mUnk_00 = a1;
 }
 
@@ -716,14 +697,12 @@ s32 func_02009008(struct Unk02009008_2 *a0, s32 a1) {
 }
 
 UnkStruct_020aa770::UnkStruct_020aa770() {
-    func_0200921c(this);
     mUnk_28 = 0;
     mUnk_2c = 0;
 }
 
 UnkStruct_020aa770::~UnkStruct_020aa770() {
     func_02009094(this);
-    func_0200923c((s32) this);
 }
 
 void func_02009080(struct Unk02009064 *a0) {
@@ -741,9 +720,8 @@ void func_02009094(struct Unk02009064 *a0) {
     while (v1 != a0) {
         v2 = v1;
         v1 = v1->mUnk_28;
-        if (v2 && v2) {
-            func_0200923c((s32) v2);
-            func_0200119c(v2);
+        if (v2) {
+            delete v2;
         }
     }
     a0->mUnk_28 = a0;

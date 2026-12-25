@@ -320,35 +320,31 @@ struct Unkov026_020d9468Z {
 
 struct Unkov026_020d9468Z *func_02001d9c(...);
 
-// non-matching: size, frame: 16 bytes larger (0xa8 vs 0x98); 13 words differ (first +0x0)
+struct Unk020d9468Rect {
+    s32 x, y, w, h;
+};
+struct Unk020d9468Obj {
+    u8 pad[0x2404];
+    struct Unk020d9468Rect r[3];
+};
+static inline s32 inRect(u16 x, u16 y, struct Unk020d9468Obj *o, s32 i) {
+    if (x >= o->r[i].x && x < o->r[i].x + o->r[i].w) {
+        if (y >= o->r[i].y && y < o->r[i].y + o->r[i].h) {
+            return 1;
+        }
+    }
+    return 0;
+}
 s32 func_ov026_020d9468(s32 a0) {
-    struct Unkov026_020d9468Z *v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
+    struct Unkov026_020d9468Z *v1;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
 
-    v1 = func_02001d9c(((u8 *) &data_020aa19c));
+    v1 = (struct Unkov026_020d9468Z *) data_020aa19c.func_02001d9c();
     if (v1->mUnk_0c != 0) {
-        v2 = v1->mUnk_04;
-        v3 = v1->mUnk_06;
+        s32 v2 = v1->mUnk_04;
+        s32 v3 = v1->mUnk_06;
         for (v4 = 0; v4 < 3; v4++) {
-            v5 = a0 + (v4 << 4);
-            v6 = *(s32 *) ((u8 *) v5 + 0x2404);
-            if (!(v2 >= v6 && v2 < v6 + *(s32 *) ((u8 *) v5 + 0x240c))) {
-                v8 = 0;
-            } else {
-                v7 = *(s32 *) ((u8 *) v5 + 0x2408);
-                if (v3 >= v7 && v3 < v7 + *(s32 *) ((u8 *) v5 + 0x2410)) {
-                    v8 = 1;
-                } else {
-                    v8 = 0;
-                }
-            }
-            if (v8 != 0) {
+            if (inRect(v2, v3, (struct Unk020d9468Obj *) a0, v4)) {
                 return v4;
             }
         }

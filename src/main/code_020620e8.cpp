@@ -24,6 +24,7 @@
 #include "main/code_02016094.h"
 #include "main/code_02041f14.h"
 #include "ov004/code_02275b70.h"
+#include "main/code_02005188.h"
 #include "code_02085380.h"
 
 struct Unk020620e8Z {
@@ -405,10 +406,7 @@ Unk020628b4::~Unk020628b4() {
 
     v1 = (struct Unk02004360 *) mUnk_4004;
     if (v1 != 0) {
-        if (v1 != 0) {
-            func_02004360(v1);
-            func_0200119c(v1);
-        }
+        delete (UnkStruct_02004304 *) v1;
         mUnk_4004 = 0;
     }
 }
@@ -420,16 +418,10 @@ void func_02062904(struct Unk02062904 *a0) {
     MI_CpuFill8(&data_020bd52c, 0, 0x4000);
     v1 = (struct Unk02004304 *) a0->mUnk_4004;
     if (v1) {
-        if (v1) {
-            func_02004360((struct Unk02004360 *) v1);
-            func_0200119c(v1);
-        }
+        delete (UnkStruct_02004304 *) v1;
         a0->mUnk_4004 = 0;
     }
-    v2 = (struct Unk02004304 *) func_02001164(0x78);
-    if (v2) {
-        v2 = func_02004304(v2, 1);
-    }
+    v2 = (struct Unk02004304 *) new UnkStruct_02004304(1);
     a0->mUnk_4004 = v2;
     func_020629b8(a0);
 }
@@ -441,10 +433,7 @@ void func_0206297c(struct Unk0206297c *a0) {
     if (v1 == 0) {
         return;
     }
-    if (v1 != 0) {
-        func_02004360(v1);
-        func_0200119c(v1);
-    }
+    delete (UnkStruct_02004304 *) v1;
     a0->mUnk_4004 = 0;
 }
 

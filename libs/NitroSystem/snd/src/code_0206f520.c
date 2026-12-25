@@ -99,7 +99,7 @@ struct Unk020c57e0 {
 
 extern struct Unk020c5630_2 data_020c5630;
 extern u8 data_020c5648[];
-extern struct Unk020c5660 data_020c5660[];
+extern struct Unk020c5660 data_020c5660[8];
 extern struct Unk020c57e0 data_020c57e0;
 extern struct Unk020c5ccc_2 data_020c5ccc[];
 extern u8 data_020c62a0[];
@@ -114,6 +114,7 @@ s32 func_0206fe40();
 
 #pragma optimization_level 2
 
+struct Unk020c5660 data_020c5660[8];
 u8 data_020c62a0[512];
 
 void func_0206f520(s32 a0, s32 a1) {

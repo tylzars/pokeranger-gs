@@ -485,7 +485,7 @@ struct Unk020aa714_9 {
 };
 
 struct Unk020064ac_6 *_Znwm(...);
-s32 func_ov023_020d871c(...);
+s32 func_ov023_020d871c(s32 *a0, UnkStruct_020064ac *a1, UnkStruct_020064ac *a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_ov023_020d83c8(s32 *a0) {
     struct {
@@ -544,12 +544,12 @@ void func_ov023_020d83c8(s32 *a0) {
     ((Unk0200a910 *) &st.spc)->func_0200a8f0();
     ((Unk0200a910 *) &st.spc)->func_0200a900();
     func_ov023_020d871c(
-        a0, v2, v4, 2, 1, 0xd,
+        a0, (UnkStruct_020064ac *) v2, (UnkStruct_020064ac *) v4, 2, 1, 0xd,
         func_ov023_020d871c(
-            a0, v2, v4, 4, 1, 0xc,
+            a0, (UnkStruct_020064ac *) v2, (UnkStruct_020064ac *) v4, 4, 1, 0xc,
             func_ov023_020d871c(
-                a0, v2, v4, 6, 1, 0xb,
-                func_ov023_020d871c(a0, v2, v4, 8, 1, 0xa, func_ov023_020d871c(a0, v2, v4, 0x19, 0xd, *a0, 0x80)))));
+                a0, (UnkStruct_020064ac *) v2, (UnkStruct_020064ac *) v4, 6, 1, 0xb,
+                func_ov023_020d871c(a0, (UnkStruct_020064ac *) v2, (UnkStruct_020064ac *) v4, 8, 1, 0xa, func_ov023_020d871c(a0, (UnkStruct_020064ac *) v2, (UnkStruct_020064ac *) v4, 0x19, 0xd, *a0, 0x80)))));
     if (v2) {
         ((UnkVirtuals *) v2)->func_v1();
     }
@@ -573,8 +573,7 @@ struct Unk020aa750_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs: 2 words differ (first +0x114)
-s32 func_ov023_020d871c(s32 a0, struct Unk020064ac_6 *a1, struct Unk020064ac_6 *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 func_ov023_020d871c(s32 *a0, UnkStruct_020064ac *a1, UnkStruct_020064ac *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unk02008fb8B_2 *v1;
     s32 v2;
     s32 v3;
@@ -583,9 +582,9 @@ s32 func_ov023_020d871c(s32 a0, struct Unk020064ac_6 *a1, struct Unk020064ac_6 *
     v1 = ((struct Unk02008fb8B_2 * (*) (...)) func_02008fb8)(((struct Unk020aa750_2 *) &data_020aa750), 0x1000114);
     v2 = ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x100010f, a5);
     v4 = 0x60 - ((v3 = ((s32(*)(...)) func_0206ac44)(v1, 0, v2, 0)) % 2 + v3 / 2);
-    ((s32(*)(...)) func_02006818)(a1, 0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
-    ((UnkVirtuals *) a1)->func_v3(0, 0xe, v4, a4, v2, 0);
-    ((s32(*)(...)) func_02006818)(a2, 0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
-    ((UnkVirtuals *) a2)->func_v3(0, 0xe, v4, a4, v2, 0);
+    func_02006818(a1, 0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    a1->func_v3(0, 0xe, v4, a4, (const void *) v2, 0);
+    func_02006818(a2, 0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    a2->func_v3(0, 0xe, v4, a4, (const void *) v2, 0);
     return a6 + 0x30;
 }

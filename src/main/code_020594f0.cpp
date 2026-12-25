@@ -702,9 +702,9 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_1000.mUnk_618 + 1;
     if (a0->mUnk_1000.mUnk_61c != 0) {
-        a0->mUnk_1000.mUnk_618 = v1;
+        a0->mUnk_1000.mUnk_618++;
+        v1 = a0->mUnk_1000.mUnk_618;
         if (v1 < 5) {
             v2 = a0->mUnk_165c + 0x8000;
             a0->mUnk_165c = v2;
@@ -729,7 +729,8 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
         _Z13func_0205a3a4P12Unk0205a3a4Zi(a0, 1);
         return;
     }
-    a0->mUnk_1000.mUnk_618 = v1;
+    a0->mUnk_1000.mUnk_618++;
+    v1 = a0->mUnk_1000.mUnk_618;
     if (v1 == 1) {
         a0->mUnk_165c = 0x20000;
         _Z13func_0205a828P13Unk0205a828_2i(a0, 0);

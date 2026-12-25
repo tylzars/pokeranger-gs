@@ -69,7 +69,7 @@ s32 func_ov028_020d7418(struct Unkov028_020d7418 *a0, s32 a1, struct Unkov028_02
     return 1;
 }
 
-// non-matching: regs, sched: 15 words differ (first +0x40)
+// non-matching: regs, sched: 10 words differ (first +0xb4)
 void func_ov028_020d7558(s32 a0, s32 a1) {
     s32 v2;
     s32 v3;
@@ -88,7 +88,7 @@ void func_ov028_020d7558(s32 a0, s32 a1) {
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000440 = 1;
-    *(volatile s32 *) 0x40004a4 = (*(u8 *) ((u8 *) a0 + 0x1c) << 0x18) | 0xc0 | (*(u8 *) ((u8 *) a0 + 0x1d) << 0x10);
+    *(volatile s32 *) 0x40004a4 = (*(u8 *) ((u8 *) a0 + 0x1d) << 0x10) | ((*(u8 *) ((u8 *) a0 + 0x1c) << 0x18) | 0xc0);
     v2 = *(s32 *) ((u8 *) a0 + 0xc);
     switch (v2) {
         case 0:

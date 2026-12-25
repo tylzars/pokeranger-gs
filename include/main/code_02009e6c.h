@@ -55,7 +55,38 @@ struct Unk0200d3f4 {
     /* 18 */ struct Unk0200d3f4B *mUnk_18;
 };
 
+class UnkStruct_0200d254 : public UnkStruct_02002078 {
+public:
+    UnkStruct_0200d254();
+    s32 func_0200d218(s32 *a1);
+    virtual ~UnkStruct_0200d254();
+    virtual s32 func_v2();
+
+    /* 18 */ s32 mUnk_18;
+};
+
+class UnkStruct_0200d358 : public UnkStruct_02002078 {
+public:
+    UnkStruct_0200d358();
+    s32 func_0200d31c(s32 *a1);
+    virtual ~UnkStruct_0200d358();
+    virtual s32 func_v2();
+
+    /* 18 */ s32 mUnk_18;
+};
+
+class UnkStruct_0200d49c : public UnkStruct_02002078 {
+public:
+    UnkStruct_0200d49c();
+    virtual ~UnkStruct_0200d49c();
+    virtual s32 func_v2();
+
+    /* 18 */ s32 mUnk_18;
+};
+
 struct Unk0200a910 {
+    Unk0200a910();
+    ~Unk0200a910();
     void func_0200a8b8(void *a1, s32 a2, u8 *a3);
     void func_0200a8e0();
     void func_0200a8f0();
@@ -65,13 +96,9 @@ struct Unk0200a910 {
     void func_0200aa00(s32 a1, s32 a2, s32 a3);
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0x14];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 pad_1c[1];
-    /* 20 */ u8 mUnk_20[0x14];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ struct Unkov003_0210bb3cB *mUnk_38;
-    /* 3c */ struct Unk0200d3f4 mUnk_3c;
+    /* 04 */ UnkStruct_0200d254 mUnk_04;
+    /* 20 */ UnkStruct_0200d49c mUnk_20;
+    /* 3c */ UnkStruct_0200d358 mUnk_3c;
 };
 
 struct Unk0200aa80 {
@@ -127,34 +154,6 @@ struct Unk0200d540 {
 struct Unk0200d540B {
     /* 0 */ u8 pad_00[0x8];
     /* 8 */ s32 mUnk_08;
-};
-
-class UnkStruct_0200d254 : public UnkStruct_02002078 {
-public:
-    UnkStruct_0200d254();
-    s32 func_0200d218(s32 *a1);
-    virtual ~UnkStruct_0200d254();
-    virtual s32 func_v2();
-
-    /* 18 */ s32 mUnk_18;
-};
-
-class UnkStruct_0200d358 : public UnkStruct_02002078 {
-public:
-    UnkStruct_0200d358();
-    s32 func_0200d31c(s32 *a1);
-    virtual ~UnkStruct_0200d358();
-    virtual s32 func_v2();
-
-    /* 18 */ s32 mUnk_18;
-};
-
-class UnkStruct_0200d49c : public UnkStruct_02002078 {
-public:
-    virtual ~UnkStruct_0200d49c();
-    virtual s32 func_v2();
-
-    /* 18 */ s32 mUnk_18;
 };
 
 struct Unkov003_0210bb3cB {

@@ -1435,7 +1435,6 @@ s32 func_ov003_020d382c(UnkStruct_ov003_0211aa30 *a0) {
     return 0;
 }
 
-// non-matching: sched: the add r6,r4,#32 at +0x88 after popls vs at +0x78 before mov r5,#0
 void func_ov003_020d38b8(UnkStruct_ov003_0211aa30 *a0) {
     struct Unkov003_020d3254C *r = (struct Unkov003_020d3254C *) a0->func_v20();
 
@@ -1450,9 +1449,11 @@ void func_ov003_020d38b8(UnkStruct_ov003_0211aa30 *a0) {
             e->mUnk_04 = ((UnkStruct_ov003_020d3254 *) p)->func_v2();
         }
     }
+    u32 i;
+    struct Unkov003_020d3254B *e;
     r->mUnk_1c = func_ov003_020d1660();
-    for (u32 i = 0; i < r->mUnk_1c; i++) {
-        struct Unkov003_020d3254B *e = &r->mUnk_20[i];
+    e = r->mUnk_20;
+    for (i = 0; i < r->mUnk_1c; ++i, ++e) {
         s32 v = func_ov003_020d1670(i);
         e->mUnk_00 = func_ov003_020d1670(i);
         e->mUnk_04 = func_ov003_020d16d8(v);

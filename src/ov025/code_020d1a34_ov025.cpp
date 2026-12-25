@@ -72,44 +72,23 @@ struct Unkov025_020d1ad0W {
 };
 
 // non-matching: size, frame: 4 bytes smaller (0x104 vs 0x108); 25 words differ (first +0x0)
+static inline s32 len_(const Unk020031ac v) {
+    return func_02003108(v.mUnk_00, v.mUnk_04);
+}
 void func_ov025_020d1ad0(struct Unkov025_020d1ad0Y *a0) {
-    struct Unkov025_020d1ad0X *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct Unkov025_020d1ad0W sp10;
-
-    v1 = (Unkov025_020d1ad0X *) (((UnkVirtuals *) a0)->func_v11());
-    v2 = v1->mUnk_00;
-    v3 = v1->mUnk_04;
-    sp10.mUnk_00 = v2;
-    sp10.mUnk_04 = v3;
-    v4 = a0->mUnk_1e4 - v2;
-    v5 = a0->mUnk_1e8 - v3;
-    v6 = v4;
-    v7 = v5;
-    if (((s32(*)(...)) func_02003108)(v4, v5, v3, v2, v4, v5) <= a0->mUnk_1dc) {
-        sp10.mUnk_00 = a0->mUnk_1e4;
-        sp10.mUnk_04 = a0->mUnk_1e8;
+    Unk020031ac pos = *(Unk020031ac *) (((UnkVirtuals *) a0)->func_v11());
+    Unk020031ac d;
+    d.mUnk_00 = a0->mUnk_1e4 - pos.mUnk_00;
+    d.mUnk_04 = a0->mUnk_1e8 - pos.mUnk_04;
+    if (len_(d) <= a0->mUnk_1dc) {
+        pos = *(Unk020031ac *) &a0->mUnk_1e4;
         a0->mUnk_1d4 = 1;
     } else {
-        v8 = ((s32(*)(...)) FX_Atan2Idx)(v7, v6) >> 4 << 1;
-        v9 = a0->mUnk_1dc;
-        v10 = ((s16 *) &data_0209cb44)[v8 + 1];
-        sp10.mUnk_00 = sp10.mUnk_00 + (s32) (((s64) v9 * v10 + 0x800) >> 12);
-        v11 = a0->mUnk_1dc;
-        v12 = ((s16 *) &data_0209cb44)[v8];
-        sp10.mUnk_04 = sp10.mUnk_04 + (s32) (((s64) v11 * v12 + 0x800) >> 12);
+        s32 v8 = FX_Atan2Idx(d.mUnk_04, d.mUnk_00) >> 4 << 1;
+        pos.mUnk_00 += (s32) (((s64) a0->mUnk_1dc * ((s16 *) &data_0209cb44)[v8 + 1] + 0x800) >> 12);
+        pos.mUnk_04 += (s32) (((s64) a0->mUnk_1dc * ((s16 *) &data_0209cb44)[v8] + 0x800) >> 12);
     }
-    ((UnkVirtuals *) a0)->func_v10(&sp10);
+    ((UnkVirtuals *) a0)->func_v10(&pos);
 }
 
 class UnkStruct_02065970;

@@ -930,7 +930,10 @@ struct Unkov003_020fb6d0Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: sched: 2 words differ (first +0x4c)
+static inline s32 GetObjCharVramMode(void) {
+    return (s32) (*(volatile s32 *) 0x4000000 & 0x300010);
+}
+
 void func_ov003_020fb6d0(struct Unkov003_020fb6d0 *a0) {
     struct Unkov003_020fb6d0Z sp0;
     struct Unk020aa7d4_3 *pD = (struct Unk020aa7d4_3 *) &data_020aa7d4;
@@ -943,7 +946,7 @@ void func_ov003_020fb6d0(struct Unkov003_020fb6d0 *a0) {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    ((s32(*)(...)) func_0200b95c)(&a0->mUnk_88, *(volatile s32 *) 0x4000000 & 0x300010, pD, &sp0);
+    ((s32(*)(...)) func_0200b95c)(&a0->mUnk_88, GetObjCharVramMode(), pD, &sp0);
 }
 
 UnkStruct_020fb070::~UnkStruct_020fb070() {}
@@ -1334,7 +1337,6 @@ struct Unkov003_020fbef0Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: sched: 2 words differ (first +0x4c)
 void func_ov003_020fbef0(struct Unkov003_020fbef0 *a0) {
     struct Unkov003_020fbef0Z sp0;
     struct Unk020aa7d4_3 *pD = (struct Unk020aa7d4_3 *) &data_020aa7d4;
@@ -1347,7 +1349,7 @@ void func_ov003_020fbef0(struct Unkov003_020fbef0 *a0) {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    ((s32(*)(...)) func_0200b95c)(&a0->mUnk_94, *(volatile s32 *) 0x4000000 & 0x300010, pD, &sp0);
+    ((s32(*)(...)) func_0200b95c)(&a0->mUnk_94, GetObjCharVramMode(), pD, &sp0);
 }
 
 Unkov003_020fb758::~Unkov003_020fb758() {

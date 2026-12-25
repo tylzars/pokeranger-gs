@@ -75,3 +75,13 @@ s32 func_ov025_020d13ac(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d13cc(struct Unkov025_020d0b0c *a0);
 UnkStruct_0211d980 *func_ov025_020d1520(UnkStruct_020eb9ec *a0, s32 a1, s32 a2);
 void func_ov025_020d17a8(UnkStruct_ov025_020d15fc *a0);
+
+struct Unkov025_020d0e30;
+struct Unkov025_020d0f00;
+
+/* script system calls */
+s32 func_ov025_020d0e30(struct Unkov025_020d0e30 *a0);
+s32 func_ov025_020d0e70(s32 *a0);
+s32 func_ov025_020d0eb8(s32 *a0);
+s32 func_ov025_020d0f00(struct Unkov025_020d0f00 *a0);
+s32 func_ov025_020d0f34(s32 *a0);

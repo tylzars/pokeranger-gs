@@ -812,8 +812,8 @@ struct Unk02009064_60 {
 };
 
 s32 func_ov003_020ffb68(s32 a0) {
-    func_0200d380((void *) (a0 + 0xf4));
-    func_0200d27c((void *) (a0 + 0xd8));
+    ((UnkStruct_0200d358 *) (a0 + 0xf4))->UnkStruct_0200d358::~UnkStruct_0200d358();
+    ((UnkStruct_0200d254 *) (a0 + 0xd8))->UnkStruct_0200d254::~UnkStruct_0200d254();
     func_0200119c((void *) a0);
     return a0;
 }
@@ -822,7 +822,11 @@ s32 UnkStruct_0211c720::func_v18() {
     return mUnk_214;
 }
 
-UnkStruct_0211c720::~UnkStruct_0211c720() {}
+s32 func_ov003_020ffb98(s32 a0) {
+    ((UnkStruct_0200d358 *) (a0 + 0xf4))->UnkStruct_0200d358::~UnkStruct_0200d358();
+    ((UnkStruct_0200d254 *) (a0 + 0xd8))->UnkStruct_0200d254::~UnkStruct_0200d254();
+    return a0;
+}
 
 struct Unkov003_020f4954_3 {
     /* 00 */ struct Unk020a1e78_30 *mUnk_00;

@@ -13,7 +13,7 @@ void UnkStruct_021210e0::func_v4(UnkStruct_020d3fe4 *a1) {}
 
 void UnkStruct_021210e0::func_v3() {}
 
-Unkov002_020e0900::~Unkov002_020e0900() {}
+UnkStruct_021210e0::~UnkStruct_021210e0() {}
 
 static inline BOOL func_ov002_020e0920_inline(UnkStruct_020d3fe4 *a0, Unk020031ac *a1) {
     UnkStruct_020ffee4 *v1 = a0->func_v11(-1);

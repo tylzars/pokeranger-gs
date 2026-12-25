@@ -349,7 +349,6 @@ s32 func_0204fac0(...);
 s32 func_0204fca8(...);
 s32 func_0204fda8(...);
 
-// non-matching: order: 1 word differs (first +0x13c)
 void func_0204f3a8(struct Unk0204f2c4_41 *a0, s32 a1) {
     struct Unk0204f3a8_2 *v1;
     struct Unk0204f3a8_2 *v2;
@@ -398,17 +397,11 @@ void func_0204f3a8(struct Unk0204f2c4_41 *a0, s32 a1) {
         default:
             if (a1 >= 0x64 && a1 < 0xc8) {
                 ((s32(*)(...)) func_020500b8)(a0, v4);
-                return;
+            } else if (a1 >= 0xc8 && a1 < 0x12c) {
+                ((s32(*)(...)) func_02050310)(a0, v4);
+            } else if (a1 >= 0x12c) {
+                ((s32(*)(...)) func_02050568)(a0, v4);
             }
-            if (a1 >= 0xc8) {
-                if (a1 < 0x12c) {
-                    ((s32(*)(...)) func_02050310)(a0, v4);
-                    return;
-                }
-            } else if (a1 < 0x12c) {
-                return;
-            }
-            ((s32(*)(...)) func_02050568)(a0, v4);
             break;
     }
 }

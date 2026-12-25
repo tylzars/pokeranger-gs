@@ -734,20 +734,34 @@ struct Unk0204d668E {
     s16 y;
     s16 type;
 };
-// non-matching: regs, order: 15 words differ (first +0x34)
+
+struct Unk0204d668C {
+    /* 00 */ u8 pad_00[0x4c];
+    /* 4c */ struct Unk0204d668Z *mUnk_4c[9];
+    /* 70 */ struct Unk0204d668E mUnk_70[17];
+    /* d8 */ s32 mUnk_d8;
+};
+
+static inline s32 func_0204d668_inline0(struct Unk0204d668X *a0) {
+    return a0->mUnk_218 << 0xc;
+}
+
+static inline s32 func_0204d668_inline1(struct Unk0204d668C *a0) {
+    return a0->mUnk_d8;
+}
+
 void func_0204d668(s32 a0, struct Unk0204d668Y **a1) {
     struct Unk0204d668X *v1 = (Unk0204d668X *) (&data_020b8878[((UnkVirtuals *) a1)->func_v29()]);
-    s32 v2 = v1->mUnk_218 << 0xc;
+    s32 v2 = func_0204d668_inline0(v1);
     s32 v3 = v1->mUnk_216 << 0xc;
     s32 v4 = ((s32(*)(...)) func_0204df20)(a0);
     s32 v5 = (v3 >> 0xc) / v4;
     s32 v7 = (v2 >> 0xc) / v4;
-    s32 n = *(s32 *) ((u8 *) a0 + 0xd8);
+    s32 n = func_0204d668_inline1((struct Unk0204d668C *) a0);
     s32 i;
     for (i = 0; i < n; i++) {
-        struct Unk0204d668E *e = &((struct Unk0204d668E *) ((u8 *) a0 + 0x70))[i];
-        s32 x = (*(struct Unk0204d668W *) &data_020a7ccc).mUnk_0c + (e->x / v4 - v5) - 4;
-        s32 y = (*(struct Unk0204d668W *) &data_020a7ccc).mUnk_00 + (e->y / v4 - v7) - 4;
+        s32 x = (*(struct Unk0204d668W *) &data_020a7ccc).mUnk_0c + (((struct Unk0204d668C *) a0)->mUnk_70[i].x / v4 - v5) - 4;
+        s32 y = (*(struct Unk0204d668W *) &data_020a7ccc).mUnk_00 + (((struct Unk0204d668C *) a0)->mUnk_70[i].y / v4 - v7) - 4;
         if (!(x > (*(struct Unk0204d668W *) &data_020a7ccc).mUnk_14 - 4 &&
               x < (*(struct Unk0204d668W *) &data_020a7ccc).mUnk_08 &&
               y > (*(struct Unk0204d668W *) &data_020a7ccc).mUnk_10 - 4 &&
@@ -759,7 +773,7 @@ void func_0204d668(s32 a0, struct Unk0204d668Y **a1) {
             p->mUnk_14 = x;
             p->mUnk_18 = y;
             s32 anim = 8;
-            switch (e->type) {
+            switch (((struct Unk0204d668C *) a0)->mUnk_70[i].type) {
                 case 1:
                 case 3:
                     anim = 9;

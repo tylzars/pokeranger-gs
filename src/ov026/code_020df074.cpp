@@ -183,7 +183,6 @@ struct Unkov026_020df464X {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched: 3 words differ (first +0xc)
 void func_ov026_020df464(struct Unkov026_020df464Z *a0) {
     struct Unkov026_020df464X *v1;
     void *v2;
@@ -205,8 +204,10 @@ void func_ov026_020df464(struct Unkov026_020df464Z *a0) {
 
     v1 = (Unkov026_020df464X *) (&data_020bd32c);
     v2 = data_020bd4e8;
-    v3 = v1->mUnk_00->mUnk_1af4[v1->mUnk_04] ^ v1->mUnk_00->mUnk_1dbc[v1->mUnk_04];
-    v4 = v1->mUnk_00->mUnk_1af8[v1->mUnk_04] ^ v1->mUnk_00->mUnk_1db8[v1->mUnk_04];
+    struct Unkov026_020df464Y *b =
+        (struct Unkov026_020df464Y *) ((s32) v1->mUnk_00 + (v1->mUnk_04 << 2));
+    v3 = b->mUnk_1af4[0] ^ b->mUnk_1dbc[0];
+    v4 = b->mUnk_1af8[0] ^ b->mUnk_1db8[0];
     v5 = func_0205f698(v2, v4);
     if (v3 >= v5) {
         v3 = v5 > 0 ? v5 - 1 : 0;

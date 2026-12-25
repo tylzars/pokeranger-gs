@@ -11,6 +11,8 @@
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
 
+s8 *data_020a8890[2] = {data_0209c530, data_0209c524};
+
 const struct Unk0209c50c data_0209c50c = {{0xe0, 0x7f, 0x1f, 0, 0xa3, 3, 0xbf, 0xb}, 0x7fe0, 0x1f, 0x3a3, 0xbbf};
 
 void UnkStruct_0205b578::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
@@ -70,12 +72,12 @@ void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     struct Unk0205ba6cZ *v9;
     s32 v11;
     s32 v12;
-    struct Unk0205ba6cY b12;
-    struct Unk0205ba6cX b20[1];
-    struct Unk0205ba6cW b24[1];
-    struct Unk0205ba6cZ b28;
-    struct Unk0205ba6cZ b36;
     struct Unk0205ba6cZ b44;
+    struct Unk0205ba6cZ b36;
+    struct Unk0205ba6cZ b28;
+    struct Unk0205ba6cW b24[1];
+    struct Unk0205ba6cX b20[1];
+    struct Unk0205ba6cY b12;
     __typeof__(data_0209c50c) *gp;
 
     u8 *v1 __attribute__((aligned(4))) = &a0->mUnk_518;

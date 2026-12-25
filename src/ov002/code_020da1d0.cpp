@@ -218,6 +218,35 @@ struct Unkov002_021260e0_21 {
 
 s32 func_ov002_020d8cf8(...);
 
+struct Unkov002_02120b84B data_ov002_02120b8c[10] = {
+    {0x2342, 5},
+    {0x2343, 5},
+    {0x2344, 5},
+    {0x2349, 5},
+    {0x234a, 5},
+    {0x234b, 5},
+    {0x18dc, 5},
+    {0x8a4, 5},
+    {0x8a5, 5},
+    {0x8a6, 5},
+};
+struct Unkov002_02120b84B data_ov002_02120bdc[13] = {
+    {0x2340, 5},
+    {0x2341, 5},
+    {0x2342, 5},
+    {0x2343, 5},
+    {0x2344, 5},
+    {0x2345, 5},
+    {0x1000170, 5},
+    {0x2347, 5},
+    {0x2348, 5},
+    {0x2349, 5},
+    {0x234a, 5},
+    {0x234b, 5},
+    {0x18dc, 5},
+};
+struct Unkov002_02120b84B *data_ov002_02120b84[2] = {data_ov002_02120bdc, data_ov002_02120b8c};
+
 const s32 data_ov002_0211fa30[2] = {0xd, 0xa};
 u8 data_ov002_02128ae8[8];
 
@@ -857,17 +886,11 @@ struct Unkov002_020dad98 {
     /* 38 */ s32 mUnk_38;
 };
 
-struct Unkov002_02120b84B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 extern const s32 data_ov002_0211fa30[];
-extern struct Unkov002_02120b84B *data_ov002_02120b84[];
 struct Unk02010668_9 *func_0200e724(...);
 
 void func_ov002_020dad98(struct Unkov002_020dad98 *a0, s32 a1) {
-    u32 v1 __attribute__((aligned(4)));
+    u32 v1;
     u32 v3;
     struct Unkov002_02120b84B *v4;
     struct Unk02010668_9 *v5;
@@ -882,20 +905,13 @@ void func_ov002_020dad98(struct Unkov002_020dad98 *a0, s32 a1) {
     }
     v1 = data_ov002_0211fa30[a1];
     ((s32(*)(...)) func_0200e4f0)(a0, v1 + 0x14);
-    u32 v2 = 0;
-    if (v2 >= v1) {
-        return;
-    }
-    v3 = data_ov002_0211fa30[a1];
-    do {
-        v4 = data_ov002_02120b84[a1];
-        v5 = func_0200e724(a0, v4[v2].mUnk_00, -1, v4[v2].mUnk_04, 0, 0, 0, 0, 0, 0);
-        v6 = data_ov002_02120b84[a1][v2].mUnk_00;
-        v2++;
-        if (v6 == 0x18dc) {
+    for (u32 v2 = 0; v2 < data_ov002_0211fa30[a1]; v2++) {
+        v5 = func_0200e724(a0, data_ov002_02120b84[a1][v2].mUnk_00, -1, data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0,
+                           0, 0);
+        if (data_ov002_02120b84[a1][v2].mUnk_00 == 0x18dc) {
             a0->mUnk_38 = (int) (v5);
         }
-    } while (v2 < v3);
+    }
 }
 
 UnkStruct_02120c58::~UnkStruct_02120c58() {}

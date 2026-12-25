@@ -29,9 +29,8 @@ s32 func_02029624(...);
 s32 func_02032e1c(...);
 
 void func_0202bfd0(s32 a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
     s32 v3;
-    s32 v4;
+    s32 v4 __attribute__((aligned(4)));
 
     *(s32 *)((u8 *)a0 + 0x48c) = 0x100000;
     *(s32 *)((u8 *)a0 + 0x494) = 0;
@@ -45,16 +44,14 @@ void func_0202bfd0(s32 a0, s32 a1) {
         *(s32 *)((u8 *)a0 + 0x3cc) = 1;
         *(s32 *)((u8 *)a0 + 0x3f4) = 1;
         *(s32 *)((u8 *)a0 + 0x438) = 0x33;
-        v1 = (s32)a0 + 0x300;
-        *(u16 *)((u8 *)v1 + 0xec) = 0x1f;
+        *(u16 *)((u8 *)a0 + 0x3ec) = 0x1f;
     } else {
         *(s32 *)((u8 *)a0 + 0x3cc) = 0;
         *(s32 *)((u8 *)a0 + 0x3f4) = 0xb;
         *(s32 *)((u8 *)a0 + 0x438) = 0x1000;
         *(s32 *)((u8 *)a0 + 0x43c) = 0x3000;
         *(s32 *)((u8 *)a0 + 0x3e8) = 0x28;
-        v1 = (s32)a0 + 0x300;
-        *(u16 *)((u8 *)v1 + 0xec) = 1;
+        *(u16 *)((u8 *)a0 + 0x3ec) = 1;
     }
     ((UnkVirtuals *) a0)->func_v5(0xeb);
     *(s32 *)((u8 *)a0 + 0x440) = 0xe66;
@@ -271,24 +268,24 @@ void UnkStruct_0202bd88::func_v8(u32 a1) {
 
 s32 func_02029424(...);
 
-// non-matching: regs, order: 51 words differ (first +0x18)
+static inline s32 func_0202c7e4_mul(s32 a0, s32 a1) {
+    return (s32) (((s64) a0 * a1 + 0x800LL) >> 12);
+}
+
+// non-matching: regs: 30 words differ (first +0x34): the a0 + 0x27c local and the 0x4000060 base swap r5 and r6
 void func_0202c7e4(s32 a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+    s32 v6;
+    s32 v5;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
     s32 v9;
+    s32 v7;
+    s32 v2;
     u32 v10;
     u32 v11;
-    s32 v12;
     s32 v13;
     s32 v14;
-    s64 v15;
-    s64 v16;
-    s32 v17;
     s32 v18;
     s32 v19;
 
@@ -324,19 +321,13 @@ void func_0202c7e4(s32 a0, s32 a1) {
                     ((s32(*)(...)) MI_SendGXCommand)(3, *(s32 *) ((u8 *) a0 + 0x1c), *(s32 *) ((u8 *) a0 + 0x24));
                     func_02029424(a0, v6 + v9 * 0x1c, 0);
                     *(volatile s32 *) 0x4000444 = 0;
-                    v12 = *(s32 *) ((u8 *) v7 + 0x34);
-                    v13 = *(s32 *) ((u8 *) a0 + (v9 << 2) + 0x254);
-                    v14 = *(s32 *) ((u8 *) a0 + (v9 << 2) + 0x268);
-                    v15 = (s64) v13 * v12;
-                    v16 = (s64) v14 * v12;
-                    v17 = *(s32 *) ((u8 *) v7 + 0x30);
+                    v13 = -func_0202c7e4_mul(*(s32 *) ((u8 *) a0 + (v9 << 2) + 0x254), *(s32 *) ((u8 *) v7 + 0x34));
+                    v14 = -func_0202c7e4_mul(*(s32 *) ((u8 *) a0 + (v9 << 2) + 0x268), *(s32 *) ((u8 *) v7 + 0x34));
                     *(volatile s32 *) 0x4000470 = *(s32 *) ((u8 *) v7 + 0x2c);
-                    *(volatile s32 *) 0x4000470 = v17;
+                    *(volatile s32 *) 0x4000470 = *(s32 *) ((u8 *) v7 + 0x30);
                     *(volatile s32 *) 0x4000470 = 0;
-                    *(volatile s32 *) 0x4000470 =
-                        -(((s32) ((v15 + 0x800) >> 32) << 0x14 | (u32) ((s32) v15 + 0x800) >> 0xc) >> 0xc);
-                    *(volatile s32 *) 0x4000470 =
-                        -(((u32) ((s32) v16 + 0x800) >> 0xc | (s32) ((v16 + 0x800) >> 32) << 0x14) >> 0xc);
+                    *(volatile s32 *) 0x4000470 = v13;
+                    *(volatile s32 *) 0x4000470 = v14;
                     *(volatile s32 *) 0x4000470 = 0;
                     v18 = *(s32 *) ((u8 *) v7 + 0x34);
                     *(volatile s32 *) 0x400046c = v18;
@@ -442,7 +433,6 @@ extern struct Unk0209be98 data_0209be98[];
 extern struct Unk0209be9a data_0209be9a[];
 extern struct Unk0209be9c data_0209be9c[];
 
-// non-matching: regs, order: 6 words differ (first +0x84)
 void func_0202cadc(struct Unk0202cadc *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v3;
@@ -461,7 +451,7 @@ void func_0202cadc(struct Unk0202cadc *a0, s32 a1, s32 a2) {
     a0->mUnk_420 = data_0209be9c[a0->mUnk_3e0].mUnk_00;
     v4 = &a0->mUnk_4c8->mUnk_08;
     for (; v3 < a0->mUnk_3f4; v3++) {
-        v4->mUnk_1a = (a0->mUnk_41c >> 4) | (a0->mUnk_420 >> 4 << 0xa) | (a0->mUnk_41e >> 4 << 5);
+        v4->mUnk_1a = (a0->mUnk_41c >> 4) | (a0->mUnk_41e >> 4 << 5) | (a0->mUnk_420 >> 4 << 0xa);
         v4++;
     }
 }

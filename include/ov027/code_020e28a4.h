@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200910c.h"
 
 struct Unk02016750;
 struct Unk02016c84Y;
@@ -150,7 +151,8 @@ struct Unkov027_020e34dcZ {
     /* 10 */ s32 mUnk_10;
 };
 
-extern struct Unk02026704Y *data_ov027_020ea004[];
+/* pairs of a message and the number that goes with it */
+extern const s32 data_ov027_020ea004[6];
 extern u8 data_ov027_020eabb8[];
 extern u8 data_ov027_020eabc8[];
 extern u8 data_ov027_020eabcc[];

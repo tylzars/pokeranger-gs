@@ -1,3 +1,4 @@
+#include "main/code_02016000.h"
 #include "ov018/code_020d2a0c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -141,20 +142,19 @@ struct Unkov018_020d2cd4Z {
     /* 2408 */ s32 mUnk_2408;
 };
 
-// non-matching: frame, order: 17 words differ (first +0x248)
 void func_ov018_020d2cd4(struct Unkov018_020d2cd4Z *a0) {
     s32 v2;
     s32 v3;
 
-    ((s32(*)(...)) func_02016878)(a0->mUnk_30, 0, 0x52, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016878(0, 0x52, 0);
     if (a0->mUnk_14 == 0) {
         ((s32(*)(...)) func_0202208c)(a0->mUnk_23b8, 0xe2);
-        ((s32(*)(...)) func_02016878)(a0->mUnk_30, 0, 0x4f, 0);
-        ((s32(*)(...)) func_02016750)(a0->mUnk_30, 0, 0x4f, ((s32(*)(...)) func_0200918c)(a0->mUnk_23bc, 0x10000e7, 9),
+        ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016878(0, 0x4f, 0);
+        ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016750(0, 0x4f, (const char *) ((s32(*)(...)) func_0200918c)(a0->mUnk_23bc, 0x10000e7, 9),
                                       0x28, 7, 1, 1, 0);
-        ((s32(*)(...)) func_02016900)(a0->mUnk_30, 0, 2);
-        v2 = ((s32(*)(...)) func_02017408)(a0->mUnk_30, 0, 0xf);
-        ((s32(*)(...)) func_0201734c)(a0->mUnk_30, 0, 0xf, v2, ((s32(*)(...)) func_020174a8)(a0->mUnk_30, 0, 0xf) + 1);
+        ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016900(0, 2);
+        v2 = ((UnkStruct_02016094 *) a0->mUnk_30)->func_02017408(0, 0xf);
+        ((UnkStruct_02016094 *) a0->mUnk_30)->func_0201734c(0, 0xf, v2, ((UnkStruct_02016094 *) a0->mUnk_30)->func_020174a8(0, 0xf) + 1);
         a0->mUnk_20 = 0;
         a0->mUnk_23dc = a0->mUnk_23c0;
         a0->mUnk_23e0 = a0->mUnk_23c4;
@@ -173,18 +173,18 @@ void func_ov018_020d2cd4(struct Unkov018_020d2cd4Z *a0) {
         return;
     }
     ((s32(*)(...)) func_0202208c)(a0->mUnk_23b8, 0xe5);
-    ((s32(*)(...)) func_02016878)(a0->mUnk_30, 0, 0x50, 0);
-    ((s32(*)(...)) func_02016750)(a0->mUnk_30, 0, 0x50, ((s32(*)(...)) func_0200918c)(a0->mUnk_23bc, 0x10000e7, 0xa),
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016878(0, 0x50, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016750(0, 0x50, (const char *) ((s32(*)(...)) func_0200918c)(a0->mUnk_23bc, 0x10000e7, 0xa),
                                   0x28, 7, 1, 1, 0);
-    ((s32(*)(...)) func_02016900)(a0->mUnk_30, 0, 5);
-    v3 = ((s32(*)(...)) func_02017408)(a0->mUnk_30, 0, 0xf);
-    ((s32(*)(...)) func_0201734c)(a0->mUnk_30, 0, 0xf, v3, ((s32(*)(...)) func_020174a8)(a0->mUnk_30, 0, 0xf) + 1);
-    ((s32(*)(...)) func_02016d6c)(a0->mUnk_30, 0, 0x43, 1);
-    ((s32(*)(...)) func_02016d6c)(a0->mUnk_30, 0, 0x44, 1);
-    ((s32(*)(...)) func_0201734c)(a0->mUnk_30, 0, 0x43, -0x68, 0x40);
-    ((s32(*)(...)) func_0201734c)(a0->mUnk_30, 0, 0x44, 0x100, 0x40);
-    ((s32(*)(...)) func_02016878)(a0->mUnk_30, 0, 0x52, 0);
-    ((s32(*)(...)) func_02016750)(a0->mUnk_30, 0, 0x52, ((s32(*)(...)) func_0200918c)(a0->mUnk_23bc, 0x10000e7, 0x14),
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016900(0, 5);
+    v3 = ((UnkStruct_02016094 *) a0->mUnk_30)->func_02017408(0, 0xf);
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_0201734c(0, 0xf, v3, ((UnkStruct_02016094 *) a0->mUnk_30)->func_020174a8(0, 0xf) + 1);
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016d6c(0, 0x43, 1);
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016d6c(0, 0x44, 1);
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_0201734c(0, 0x43, -0x68, 0x40);
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_0201734c(0, 0x44, 0x100, 0x40);
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016878(0, 0x52, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_30)->func_02016750(0, 0x52, (const char *) ((s32(*)(...)) func_0200918c)(a0->mUnk_23bc, 0x10000e7, 0x14),
                                   2, 5, 0xb, 0, 0);
     a0->mUnk_23f8 = 1;
     a0->mUnk_23fc = 0;

@@ -22,10 +22,8 @@ public:
     virtual u16 func_v3(UnkStruct_020d3fe4 *a1, u16 a2);
     virtual u16 func_v4(UnkStruct_020d3fe4 *a1, u16 a2);
 
-    /* 2dcc */ struct Unkov002_020ec880Z mUnk_2dcc;
-    /* 2ddc */ u8 pad_2ddc[0x4];
-    /* 2de0 */ struct Unkov002_020eccf0B mUnk_2de0;
-    /* 2df0 */ s32 mUnk_2df0;
+    /* 2dcc */ UnkStruct_02120d90 mUnk_2dcc;
+    /* 2de0 */ UnkStruct_02120d80 mUnk_2de0;
 };
 
 struct Unkov002_0211393cY {

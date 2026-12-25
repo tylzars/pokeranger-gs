@@ -271,7 +271,6 @@ void UnkStruct_0211dda0::func_v4() {
 
 void UnkStruct_0211dda0::func_v8(s32 a1) {
     s32 v1;
-    struct Unk0200a910 v2;
     struct Unkov003_0211e4dc *v3;
     u32 v4;
 
@@ -288,32 +287,33 @@ void UnkStruct_0211dda0::func_v8(s32 a1) {
     func_ov003_021056ac(&mUnk_1fd0, 0x536);
     func_ov003_02105720(mUnk_1fd0.mUnk_00);
     func_ov003_0210f150((UnkStruct_0211d438 *) mUnk_e54);
-    func_0200a82c(&v2);
-    v2.mUnk_00 = 4;
-    func_0200a8b8(&v2, v2.mUnk_04, 0x2535, 0);
-    func_0200a8b8(&v2, &v2.mUnk_3c, 0x2536, 0);
-    func_0200a8b8(&v2, v2.mUnk_20, 0x2537, 0);
-    DC_StoreAll();
-    func_0200a910(&v2, 0, 0, 0);
-    func_0200a988(&v2, 0, 0, 0);
-    func_0200aa00(&v2, 0, 0, 0);
-    func_0200a8e0(&v2);
-    func_0200a8f0(&v2);
-    func_0200a900(&v2);
-    v2.mUnk_00 = 5;
-    func_0200a8b8(&v2, v2.mUnk_04, 0x100011d, 0);
-    func_0200a8b8(&v2, &v2.mUnk_3c, 0x100011e, 0);
-    func_0200a8b8(&v2, v2.mUnk_20, 0x100011f, 0);
-    DC_StoreAll();
-    func_0200a910(&v2, 0, 0, 0xc000);
-    func_0200a988(&v2, 0, 0, 0);
-    func_0200aab8((struct Unk0200aa80 *) &v2, 0, 0);
-    func_0200a8e0(&v2);
-    func_0200a8f0(&v2);
-    func_0200a900(&v2);
-    v4 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((v4 | 1) << 8);
-    func_0200a854(&v2);
+    {
+        struct Unk0200a910 v2;
+        v2.mUnk_00 = 4;
+        func_0200a8b8(&v2, &v2.mUnk_04, 0x2535, 0);
+        func_0200a8b8(&v2, &v2.mUnk_3c, 0x2536, 0);
+        func_0200a8b8(&v2, &v2.mUnk_20, 0x2537, 0);
+        DC_StoreAll();
+        func_0200a910(&v2, 0, 0, 0);
+        func_0200a988(&v2, 0, 0, 0);
+        func_0200aa00(&v2, 0, 0, 0);
+        func_0200a8e0(&v2);
+        func_0200a8f0(&v2);
+        func_0200a900(&v2);
+        v2.mUnk_00 = 5;
+        func_0200a8b8(&v2, &v2.mUnk_04, 0x100011d, 0);
+        func_0200a8b8(&v2, &v2.mUnk_3c, 0x100011e, 0);
+        func_0200a8b8(&v2, &v2.mUnk_20, 0x100011f, 0);
+        DC_StoreAll();
+        func_0200a910(&v2, 0, 0, 0xc000);
+        func_0200a988(&v2, 0, 0, 0);
+        func_0200aab8((struct Unk0200aa80 *) &v2, 0, 0);
+        func_0200a8e0(&v2);
+        func_0200a8f0(&v2);
+        func_0200a900(&v2);
+        v4 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((v4 | 1) << 8);
+    }
     func_02023648(&data_020b6468, 7);
     func_02023648(&data_020b6468, 0xb);
     func_0200e724((struct Unk0200e724Z *) v3, 0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
@@ -487,7 +487,6 @@ s32 func_ov003_02111d68(...);
 s32 func_ov003_021056ac(...);
 s32 func_ov003_02105720(...);
 s32 func_ov003_0210f150(...);
-s32 func_0200a82c(...);
 s32 func_0200a8b8(...);
 s32 func_0200a910(...);
 s32 func_0200a988(...);
@@ -496,7 +495,6 @@ s32 func_0200a8e0(...);
 s32 func_0200a8f0(...);
 s32 func_0200a900(...);
 s32 func_0200aab8(...);
-s32 func_0200a854(...);
 s32 func_02023648(...);
 struct Unk02010668_6 *func_0200e724(...);
 s32 func_02002960(...);
@@ -603,7 +601,6 @@ void UnkStruct_0211dda0::func_v1(s32 a1) {
 extern u8 data_ov003_0211dd6c[];
 extern u8 data_ov003_0211ddc4[];
 
-// non-matching: regs: 9 words differ (first +0xc)
 void func_ov003_021193f4(struct Unkov003_021193f4_2 *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -619,12 +616,10 @@ void func_ov003_021193f4(struct Unkov003_021193f4_2 *a0, s32 a1) {
     s32 v13;
     struct Unkov003_021193f4D **v14;
 
-    v1 = a0->mUnk_a0;
-    v2 = v1 >> 0xc;
-    v3 = v1 + a0->mUnk_ac;
-    v4 = v3 >> 0xc;
-    a0->mUnk_a0 = v3;
-    if (v4 == v1 >> 0xc) {
+    v2 = a0->mUnk_a0 >> 0xc;
+    a0->mUnk_a0 += a0->mUnk_ac;
+    v4 = a0->mUnk_a0 >> 0xc;
+    if (v4 == v2) {
         return;
     }
     a0->mUnk_9c = v4 & 0xff;

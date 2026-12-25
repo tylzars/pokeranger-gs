@@ -51,7 +51,7 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
 }
 
 s32 func_02065930(s32 a0, u8 *a1) {
-    data_020c20cc[a0] = a1;
+    data_020c20cc[a0] = (Unk020c20cc *) a1;
     return a0;
 }
 

@@ -248,52 +248,21 @@ struct Unk0201a5f8_4 {
     /* e0 */ s32 mUnk_e0;
 };
 
-struct Unkov018_020d1350Z {
-    /* 00 */ s32 mUnk_00[4];
+struct Unkov018_020d0a68B {
+    /* 0 */ s32 mUnk_00[2][7][11];
 };
 
-struct Unkov018_020d1350Y {
-    /* 00 */ s32 mUnk_00[2];
-};
+extern Unkov018_020d0a68B data_ov018_020d5454;
+extern Unkov018_020d0a68B data_ov018_020d56bc;
 
-extern u8 data_ov018_020d5454[];
-
-// non-matching: size: 16 bytes larger (0x78 vs 0x68); 22 words differ (first +0xc)
 s32 func_ov018_020d1350(UnkStruct_ov018_020d00c0 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    u8 sp0[616];
+    Unkov018_020d0a68B t = data_ov018_020d5454;
 
-    v1 = (s32) sp0;
-    for (v2 = 0x26; v2 != 0; v2--) {
-        *(struct Unkov018_020d1350Z *) ((u8 *) v1) = *(struct Unkov018_020d1350Z *) ((u8 *) data_ov018_020d5454);
-    }
-    *(struct Unkov018_020d1350Y *) ((u8 *) v1) = *(struct Unkov018_020d1350Y *) ((u8 *) data_ov018_020d5454);
-    return *(s32 *) ((u8 *) sp0 + (s32) a1 * 0x2c + *(s32 *) ((u8 *) a0 + 0x24) * 0x134 +
-                     (*(s32 *) ((u8 *) a0 + ((s32) a1 << 2) + 0x23dc) << 2));
+    return t.mUnk_00[a0->mUnk_24][a1][(&a0->mUnk_23dc)[a1]];
 }
 
-struct Unkov018_020d13b8Z {
-    /* 00 */ s32 mUnk_00[4];
-};
-
-struct Unkov018_020d13b8Y {
-    /* 00 */ s32 mUnk_00[2];
-};
-
-extern u8 data_ov018_020d56bc[];
-
-// non-matching: size: 16 bytes larger (0x78 vs 0x68); 22 words differ (first +0xc)
 s32 func_ov018_020d13b8(UnkStruct_ov018_020d00c0 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    u8 sp0[616];
+    Unkov018_020d0a68B t = data_ov018_020d56bc;
 
-    v1 = (s32) sp0;
-    for (v2 = 0x26; v2 != 0; v2--) {
-        *(struct Unkov018_020d13b8Z *) ((u8 *) v1) = *(struct Unkov018_020d13b8Z *) ((u8 *) data_ov018_020d56bc);
-    }
-    *(struct Unkov018_020d13b8Y *) ((u8 *) v1) = *(struct Unkov018_020d13b8Y *) ((u8 *) data_ov018_020d56bc);
-    return *(s32 *) ((u8 *) sp0 + (s32) a1 * 0x2c + *(s32 *) ((u8 *) a0 + 0x24) * 0x134 +
-                     (*(s32 *) ((u8 *) a0 + ((s32) a1 << 2) + 0x23dc) << 2));
+    return t.mUnk_00[a0->mUnk_24][a1][(&a0->mUnk_23dc)[a1]];
 }

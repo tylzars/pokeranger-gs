@@ -7,6 +7,10 @@
 #include "ov004/code_0229bd28.h"
 #include "ov004/code_0229d6c8.h"
 #include "thread_sync_and_console_info.h"
+
+struct Unkov004_022b2e34 *data_ov004_022b2f30[1] = {&data_ov004_022b2e34};
+char data_ov004_022f2a5c[0xc];
+char data_ov004_022f2a68[0x18];
 #include "ov004/code_0229a2b4.h"
 
 s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 **a1, u8 *a2, u8 *a3, s32 a4, s8 *a5) {
@@ -14,7 +18,7 @@ s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 
     struct Unkov004_02298de8 *v2;
     s32 v3;
 
-    if (func_ov004_0229c5e8(&data_ov004_022f2a5c, &data_ov004_022f2a68) == 0) {
+    if (func_ov004_0229c5e8((struct Unkov004_022f29a8 *) data_ov004_022f2a5c, (struct Unkov004_022f29a8 *) data_ov004_022f2a68) == 0) {
         data_ov004_022f2990 = 8;
         return 0;
     }
@@ -39,13 +43,13 @@ s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 
     }
     *a0 = v1;
     *a1 = v2;
-    if (func_ov004_02298e5c(v2, data_ov004_022b2f30, 1) == 0 ||
+    if (func_ov004_02298e5c(v2, (u8 *) data_ov004_022b2f30, 1) == 0 ||
         func_ov004_02298dc4(v2, data_ov004_022b2f50, data_ov004_022f29fc) == 0 ||
         func_ov004_02298de8(v2, data_ov004_022b2f5c, data_ov004_022f29a8) == 0 ||
-        func_ov004_02298de8(v2, data_ov004_022b2f64, &data_ov004_022f2a5c) == 0 ||
+        func_ov004_02298de8(v2, data_ov004_022b2f64, data_ov004_022f2a5c) == 0 ||
         func_ov004_02298de8(v2, data_ov004_022b2f70, data_ov004_022f29e0) == 0 ||
         func_ov004_02298de8(v2, data_ov004_022b2f78, data_ov004_022f297c) == 0 ||
-        func_ov004_02298de8(v2, data_ov004_022b2f80, &data_ov004_022f2a68) == 0 ||
+        func_ov004_02298de8(v2, data_ov004_022b2f80, data_ov004_022f2a68) == 0 ||
         func_ov004_02298de8(v2, data_ov004_022b2f88, data_ov004_022f29b4) == 0 ||
         func_ov004_02298de8(v2, data_ov004_022b2f90, a2) == 0 ||
         (data_ov004_022f299c[0] != 0 && func_ov004_02298de8(v2, data_ov004_022b2f98, data_ov004_022f299c[0]) == 0) ||
@@ -74,7 +78,6 @@ fail:
     return 0;
 }
 
-extern u8 data_ov004_022b2f30[];
 extern s32 data_ov004_022f2978;
 extern u8 data_ov004_022f29b4[];
 extern u8 data_ov004_022f29c8[];
@@ -84,7 +87,6 @@ s32 func_ov004_0229c9c8(...);
 
 extern s32 data_ov004_022f2998;
 
-extern u8 data_ov004_022b2f30[];
 extern s32 data_ov004_022f2978;
 extern s32 (*data_ov004_022f298c)(...);
 extern u8 data_ov004_022f29b4[];

@@ -1,5 +1,10 @@
 #pragma once
 
+#include "main/code_02006cf8.h"
+#include "main/code_02007794.h"
+#include "main/code_02009e6c.h"
+#include "main/code_0200ab40.h"
+#include "main/code_0201e2f0.h"
 #include "types.h"
 
 struct Unk0201b7f8Y;
@@ -30,7 +35,44 @@ class UnkStruct_0201c520 {
 public:
     UnkStruct_0201c520();
     ~UnkStruct_0201c520();
-    /* 0 */ u8 pad_00[0x13b4];
+
+    /* 0000 */ UnkStruct_02006cf8 mUnk_00;
+    /* 0048 */ s32 mUnk_48;
+    /* 004c */ s32 mUnk_4c;
+    /* 0050 */ UnkStruct_02006cf8 mUnk_50;
+    /* 0098 */ struct Unk02007b08 mUnk_98[3];
+    /* 03b0 */ s32 mUnk_3b0;
+    /* 03b4 */ s32 mUnk_3b4;
+    /* 03b8 */ s32 mUnk_3b8;
+    /* 03bc */ s32 mUnk_3bc;
+    /* 03c0 */ s32 mUnk_3c0;
+    /* 03c4 */ s32 mUnk_3c4;
+    /* 03c8 */ s32 mUnk_3c8;
+    /* 03cc */ s32 mUnk_3cc;
+    /* 03d0 */ s32 mUnk_3d0;
+    /* 03d4 */ s32 mUnk_3d4;
+    /* 03d8 */ s32 mUnk_3d8;
+    /* 03dc */ struct Unk0200a910 mUnk_3dc;
+    /* 0434 */ s32 mUnk_434;
+    /* 0438 */ struct UnkStruct_0200ab40 mUnk_438;
+    /* 04b0 */ struct Unk0200b300 mUnk_4b0;
+    /* 0538 */ s32 mUnk_538;
+    /* 053c */ s32 mUnk_53c;
+    /* 0540 */ struct Unk0200b300 mUnk_540[4];
+    /* 0760 */ u8 pad_760[0x20];
+    /* 0780 */ struct Unk0200b300 mUnk_780[2];
+    /* 0890 */ s32 mUnk_890;
+    /* 0894 */ s32 mUnk_894;
+    /* 0898 */ s32 mUnk_898;
+    /* 089c */ s32 mUnk_89c;
+    /* 08a0 */ s32 mUnk_8a0;
+    /* 08a4 */ s32 mUnk_8a4;
+    /* 08a8 */ s32 mUnk_8a8;
+    /* 08ac */ s32 mUnk_8ac;
+    /* 08b0 */ s32 mUnk_8b0;
+    /* 08b4 */ s32 mUnk_8b4;
+    /* 08b8 */ s32 mUnk_8b8;
+    /* 08bc */ struct UnkStruct_0201e44c mUnk_8bc;
 };
 
 void func_0201c47c(struct Unk0201b7f8Y *a0, s32 a1, s32 a2);

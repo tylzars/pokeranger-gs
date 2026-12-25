@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020652dc.h"
 
 struct Unk01ff8050B;
 class UnkStruct_ov023_020d00c0;
@@ -33,3 +34,4 @@ s32 func_ov023_020d0434(UnkStruct_ov023_020d00c0 *a0, struct Unkov023_020d0b34U 
 void func_ov023_020d053c(UnkStruct_ov023_020d00c0 *a0);
 void func_ov023_020d09d8(s32 a0);
 void func_ov023_020d0d94(void);
+extern Unk020c20cc data_ov023_020d8c80[97];

@@ -11,28 +11,13 @@
 
 s32 func_0200ad34(...);
 
-UnkStruct_0200ab40::UnkStruct_0200ab40() {
-    struct Unk0200ac1c *v1;
-
-    v1 = (struct Unk0200ac1c *) this;
-    func_0200d254((UnkStruct_0200d254 *) v1);
-    func_0200d358((UnkStruct_0200d358 *) &v1->mUnk_1c);
-    func_0200d41c((UnkStruct_0200d41c *) v1->mUnk_38);
-    func_0200d554((UnkStruct_0200d554 *) v1->mUnk_54);
-}
+UnkStruct_0200ab40::UnkStruct_0200ab40() {}
 
 UnkStruct_0200ab40::~UnkStruct_0200ab40() {
-    struct Unk0200ac1c *v1;
-
-    v1 = (struct Unk0200ac1c *) this;
-    func_02002150((struct Unk02002150Z *) v1);
-    func_02002150((struct Unk02002150Z *) &v1->mUnk_1c);
-    func_02002150((struct Unk02002150Z *) v1->mUnk_38);
-    func_02002150((struct Unk02002150Z *) v1->mUnk_54);
-    func_0200d57c((void **) v1->mUnk_54);
-    func_0200d444((void **) v1->mUnk_38);
-    func_0200d380(&v1->mUnk_1c);
-    func_0200d27c(v1);
+    func_02002150((struct Unk02002150Z *) &mUnk_00);
+    func_02002150((struct Unk02002150Z *) &mUnk_1c);
+    func_02002150((struct Unk02002150Z *) &mUnk_38);
+    func_02002150((struct Unk02002150Z *) &mUnk_54);
 }
 
 void func_0200abb8(s32 a0) {
@@ -302,11 +287,15 @@ s32 func_0200b0dc(void *a0, s32 a1) {
     return ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
 }
 
-// non-matching: regs: 28 words differ (first +0x44)
+struct Bf0_ {
+    s32 m0;
+    u32 f : 10;
+    u32 rest : 22;
+};
 s32 func_0200b110(s32 a0, s32 a1, struct Unk0200ad34_2 *a2, s32 a3) {
     s32 v1;
-    s32 v2;
     s32 v3;
+    s32 v2;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -315,24 +304,14 @@ s32 func_0200b110(s32 a0, s32 a1, struct Unk0200ad34_2 *a2, s32 a3) {
     if ((a1 & 0x70) >> 4 == 1 && a0 >= 0 && a0 <= 3 && v1 >= 0 && v1 <= 3) {
         if (v1 != a0) {
             v2 = v1 - a0;
-            v3 = 0;
             if (v2 > 0) {
-                if (a3 > 0) {
-                    do {
-                        v6 = a2->mUnk_04;
-                        v3++;
-                        a2->mUnk_04 = (v6 & ~0x3ff) | (u32) ((u32) (v6 << 0x16) >> 0x16) >> v2 & (0xfffffc00 >> 0x16);
-                        a2++;
-                    } while (v3 < a3);
+                for (s32 i = 0; i < a3; i++) {
+                    ((struct Bf0_ *) a2)[i].f >>= v2;
                 }
-            } else if (a3 > 0) {
-                v4 = -v2;
-                do {
-                    v5 = a2->mUnk_04;
-                    v3++;
-                    a2->mUnk_04 = (v5 & ~0x3ff) | (u32) (v5 << 0x16) >> 0x16 << v4 & (0xfffffc00 >> 0x16);
-                    a2++;
-                } while (v3 < a3);
+            } else {
+                for (s32 i = 0; i < a3; i++) {
+                    ((struct Bf0_ *) a2)[i].f <<= -v2;
+                }
             }
         }
         return 1;
@@ -400,9 +379,15 @@ struct Unk0200b300V {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x1bc vs 0x1c0); 67 words differ (first +0x0)
+struct At0_ {
+    u32 a : 14;
+    u32 mode : 2;
+    u32 c : 14;
+    u32 size : 2;
+};
+// non-matching: sched: 2 words differ (first +0x34): the second ldr of the point copy and the first str are swapped
 s32 func_0200b300(struct Unk0200b300 *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -419,10 +404,7 @@ s32 func_0200b300(struct Unk0200b300 *a0, s32 a1, struct Unk0200b300X *a2, s32 a
     v1 = 0;
     ((s32(*)(...)) func_0200b908)(a0);
     if (a0->mUnk_00 != 0) {
-        v2 = a5->mUnk_00;
-        v3 = a5->mUnk_04;
-        sp14.mUnk_00 = v2;
-        sp14.mUnk_04 = v3;
+        sp14 = *(struct Unk0200b300V *) a5;
         v4 = a0->mUnk_04;
         switch (v4) {
             case 1:
@@ -431,28 +413,43 @@ s32 func_0200b300(struct Unk0200b300 *a0, s32 a1, struct Unk0200b300X *a2, s32 a
             case 2:
                 v5 = *(*a0->mUnk_10);
                 if ((a0->mUnk_2c->mUnk_04 & 0xff) != 0) {
-                    sp14.mUnk_00 = v2 + (a0->mUnk_58 << 0xc);
-                    sp14.mUnk_04 = v3 + (a0->mUnk_5a << 0xc);
+                    sp14.mUnk_00 = sp14.mUnk_00 + (a0->mUnk_58 << 0xc);
+                    sp14.mUnk_04 = sp14.mUnk_04 + (a0->mUnk_5a << 0xc);
                 }
                 break;
             default:
                 return v1;
         }
         v6 = &a2[a3];
-        v7 = 0;
         v1 = ((s32(*)(...)) func_0200ad34)(a0->mUnk_00, a1, v5, v6, a4 - a3, &sp14, a0->mUnk_7c, a0->mUnk_80,
                                            a0->mUnk_84);
-        a0->mUnk_6b = v7;
-        v8 = 0;
+        a0->mUnk_6b = 0;
         a0->mUnk_6a = v1;
+        v7 = 0;
+        v8 = 0;
         if (v1 > 0) {
             do {
                 v9 = v6->mUnk_00;
-                v10 = (u32) (v9 << 0x10) >> 0x1e;
-                if (v10 != 0) {
-                    if (v10 == 1 || v10 == 2) {
-                        v11 = v6->mUnk_00 >> 0x1e;
-                        switch (v11) {
+                switch (((struct At0_ *) v6)->mode) {
+                    case 0:
+                        switch (((struct At0_ *) v6)->size) {
+                            case 0:
+                                v7++;
+                                break;
+                            case 1:
+                                v7 += 4;
+                                break;
+                            case 2:
+                                v7 += 0x10;
+                                break;
+                            case 3:
+                                v7 += 0x40;
+                                break;
+                        }
+                        break;
+                    case 1:
+                    case 2:
+                        switch (((struct At0_ *) v6)->size) {
                             case 0:
                                 v7 += 2;
                                 break;
@@ -466,23 +463,7 @@ s32 func_0200b300(struct Unk0200b300 *a0, s32 a1, struct Unk0200b300X *a2, s32 a
                                 v7 += 0x20;
                                 break;
                         }
-                    }
-                } else {
-                    v12 = v9 >> 0x1e;
-                    switch (v12) {
-                        case 0:
-                            v7++;
-                            break;
-                        case 1:
-                            v7 += 4;
-                            break;
-                        case 2:
-                            v7 += 0x10;
-                            break;
-                        case 3:
-                            v7 += 0x40;
-                            break;
-                    }
+                        break;
                 }
                 v8++;
                 v6++;

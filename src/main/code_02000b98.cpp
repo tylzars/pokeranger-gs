@@ -16,6 +16,7 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205c000.h"
 
+const char *data_020a1c60[3] = {"data_game_us", "data_localize_us", NULL};
 u8 data_020a1c90[8] = "data";
 struct Unk0200d668 data_020aa0a8;
 u8 data_020bd36c[4];
@@ -456,10 +457,9 @@ s32 func_0200148c(s32 a0) {
     }
 }
 
-extern u8 data_020a1df4[];
-
-// non-matching: frame, regs, order: 26 words differ (first +0x10)
-void func_020014bc(s32 a0) {
+// non-matching: size, frame: 4 bytes larger (0xe4 vs 0xe0); 29 words differ (first +0x10)
+UnkStruct_020014bc::UnkStruct_020014bc() {
+    s32 a0 = (s32) this;
     void *v1 __attribute__((aligned(4)));
     void *v2;
     s32 v3;
@@ -473,7 +473,6 @@ void func_020014bc(s32 a0) {
     u8 sp8[4];
 
     v1 = sp8;
-    *(void **) ((u8 *) a0) = data_020a1df4;
     *(u16 *) ((u8 *) v1) = 0;
     *(u16 *) ((u8 *) v1 + 2) = 0;
     *(u16 *) ((u8 *) a0 + 4) = *(u16 *) ((u8 *) sp8);
@@ -568,8 +567,8 @@ void func_02001798(struct Unk02001798 *a0, s32 a1) {
     }
 }
 
-// non-matching: size, frame: 8 bytes larger (0x1e8 vs 0x1e0); 20 words differ (first +0x28)
-void func_020015b8(struct Unk020015b8 *a0) {
+void UnkStruct_020014bc::func_v2() {
+    struct Unk020015b8 *a0 = (struct Unk020015b8 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -694,15 +693,11 @@ struct Unk020aa18c {
     /* 124 */ s32 mUnk_124;
 };
 
-extern u8 data_020a1dc4[];
 extern struct Unk020aa18c *data_020aa18c;
 
-struct Unk020aa18c *func_020018e0(struct Unk020aa18c *a0) {
-    ((s32(*)(...)) func_020014bc)(a0);
-    a0->mUnk_00 = data_020a1dc4;
-    data_020aa18c = a0;
-    a0->mUnk_92 = 0;
-    a0->mUnk_90 = 0;
-    a0->mUnk_8c = 0;
-    return a0;
+UnkStruct_020018e0::UnkStruct_020018e0() {
+    data_020aa18c = (struct Unk020aa18c *) this;
+    mUnk_92 = 0;
+    mUnk_90 = 0;
+    mUnk_8c = 0;
 }

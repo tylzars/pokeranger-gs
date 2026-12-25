@@ -478,7 +478,7 @@ struct Unk020552acE {
 
 // non-matching: size: 12 bytes larger (0xd0 vs 0xc4); 22 words differ (first +0xc)
 void func_020552ac(struct Unk020552ac *a0, struct Unk02054900 *a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     struct Unk020552acE *v2;
     struct Unk02054710B *v3;
     struct Unk020552acE *v4;

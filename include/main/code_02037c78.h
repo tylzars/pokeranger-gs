@@ -3,6 +3,9 @@
 #include "types.h"
 #include "main/code_02025fc4.h"
 #include "main/code_0202bfd0.h"
+#include "main/code_02012fe8.h"
+#include "code_0207178c.h"
+#include "matrix_4x3_basic_2.h"
 
 struct Unk020305c4;
 struct Unk020305c4B;
@@ -137,3 +140,21 @@ void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
 s32 func_02037f34(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);
 void func_0203812c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020392e4X *a2);
 void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020382f0C *a2);
+
+// turns `a` by `b` degrees and adds the point of a1: the pair comes in by value (its copy is the dead 8 bytes on the stack)
+static inline void func_02037c78_inline(Unk020031ac *a0, struct Unk020382f0B *a1, Unk020031ac a, s32 b) {
+    struct Vec3 d;
+    struct Vec3 c;
+    MtxFx43 m;
+
+    d.x = a.mUnk_00;
+    d.y = 0;
+    d.z = a.mUnk_04;
+    MTX_Identity43_(&m);
+    b <<= 0xc;
+    MTX_RotX43_((u8 *) &m, data_0209cb44[DEG_TO_ANGLE(b) >> 4 << 1], data_0209cb44[(DEG_TO_ANGLE(b) >> 4 << 1) + 1]);
+    MTX_MultVec43(&d, &m, &c);
+    s32 y = a1->mUnk_04 + c.z;
+    a0->mUnk_00 = a1->mUnk_00 + c.x;
+    a0->mUnk_04 = y;
+}

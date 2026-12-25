@@ -25,7 +25,16 @@ extern u8 data_ov004_022b2fd0[];
 extern u8 data_ov004_022b2fd4[];
 
 extern u8 data_ov004_022b0020[];
-extern u8 data_ov004_022b2f30[];
+struct Unkov004_022b2e34 {
+    /* 00 */ const char *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ const u8 *mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ const u8 *mUnk_10;
+};
+
+extern struct Unkov004_022b2e34 data_ov004_022b2e34;
+extern struct Unkov004_022b2e34 *data_ov004_022b2f30[1];
 extern char data_ov004_022b2f50[];
 extern char data_ov004_022b2f5c[];
 extern char data_ov004_022b2f64[];
@@ -48,8 +57,8 @@ extern u8 data_ov004_022f29b4[];
 extern u8 data_ov004_022f29c8[];
 extern u8 data_ov004_022f29e0[];
 extern char data_ov004_022f29fc[];
-extern struct Unkov004_022f29a8 data_ov004_022f2a5c;
-extern struct Unkov004_022f29a8 data_ov004_022f2a68;
+extern char data_ov004_022f2a5c[0xc];
+extern char data_ov004_022f2a68[0x18];
 extern u8 data_ov004_022f2a80[];
 extern u8 data_ov004_022f2adc[];
 extern s32 data_ov004_022f2b5c;

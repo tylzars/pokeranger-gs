@@ -15,7 +15,6 @@
 #include "main/code_0204e55c.h"
 #include "unk_virtuals.h"
 
-// non-matching: regs: 6 words differ (first +0x198)
 void func_0205341c(UnkStruct_02052d68 *a0, struct Unk02053650 *a1, s32 a2) {
     s32 v1;
     s32 v3;
@@ -62,7 +61,8 @@ void func_0205341c(UnkStruct_02052d68 *a0, struct Unk02053650 *a1, s32 a2) {
     if (v6 == 0 || *(u16 *) ((u8 *) v6 + 0x12) == 0) {
         return;
     }
-    func_0200e9cc((void *) (*(s32 *) ((u8 *) a0 + 0x194)), v5 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    func_0200e9cc((void *) (*(s32 *) ((u8 *) a0 + 0x194)), *(u16 *) ((u8 *) v6 + 0x12) + 0x190d, 1, 0x65, 0, 0, 0, 0, 0,
+                  0);
 }
 
 struct Unk02053650Z {
@@ -97,7 +97,14 @@ struct Unk02053650W {
     /* 19c */ struct Unk02053650X *mUnk_19c;
 };
 
-// non-matching: size: 8 bytes larger (0x120 vs 0x118); 27 words differ (first +0x80)
+struct Unk02053650V {
+    virtual void m0();
+    virtual void m1();
+    virtual void m2();
+    virtual void m3();
+    virtual void m4();
+    virtual void m5(s32 a, s32 b);
+};
 void func_02053650(struct Unk02053650W *a0, struct Unk02010668 *a1, s32 a2, s32 a3) {
     struct Unk02053650Z *v1;
     s32 v2;
@@ -120,22 +127,13 @@ void func_02053650(struct Unk02053650W *a0, struct Unk02010668 *a1, s32 a2, s32 
     }
     v2 = a3 == 0 ? 0x40 : (s32) ((0x1000000 / (s64) a3));
     a0->mUnk_20 = v2;
-    v3 = 0;
-    if (a0->mUnk_18c <= 0) {
-        return;
-    }
-    v4 = a2;
-    do {
+    for (v3 = 0; v3 < a0->mUnk_18c; v3++) {
         ((s32(*)(...)) func_02010668)(&a0->mUnk_19c[v3], a1, 0);
-        v5 = a0->mUnk_19c;
-        v6 = &v5[v3];
-        v7 = v6->mUnk_00;
-        v7->mUnk_14(v6, 1, 0);
-        v3++;
+        ((struct Unk02053650V *) &a0->mUnk_19c[v3])->m5(1, 0);
         a0->mUnk_19c[v3].mUnk_13c = 0x10;
         a0->mUnk_19c[v3].mUnk_12c = -0x120;
-        a0->mUnk_19c[v3].mUnk_1d2 = v4;
-    } while (v3 < a0->mUnk_18c);
+        *(s8 *) &a0->mUnk_19c[v3].mUnk_1d2 = a2;
+    }
 }
 
 s32 func_02053768(struct Unk02053768X *a0, s32 a1) {

@@ -35,7 +35,6 @@ s32 func_02024b2c(UnkStruct_020287f4 *a0, s32 a1, UnkStruct_02023088 *a2, s32 a3
 
 s32 func_02024ca4(...);
 
-// non-matching: size: 4 bytes larger (0xcc vs 0xc8); 4 words differ (first +0xac)
 s32 func_02024bb0(s32 a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -67,7 +66,7 @@ s32 func_02024bb0(s32 a0, s32 a1, s32 a2) {
                 v5 = a1 == 0xf1 ? *(s32 *) ((u8 *) a0 + (v2 << 2)) : 0;
                 *(s32 *) ((u8 *) a0 + 0x7e8) = v5;
             }
-            return v1;
+            break;
         }
         v2++;
     } while (v2 < 0x20);

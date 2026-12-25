@@ -241,64 +241,39 @@ s32 UnkStruct_020422a4::func_020441a8() {
     return data_020b7cc0.mUnk_a8c.mUnk_ec[0].mUnk_00 & -0xff000001;
 }
 
-// non-matching: size: 96 bytes larger (0x1ac vs 0x14c); 62 words differ (first +0xc)
+static inline s32 bit441bc(s32 v, s32 i) {
+    return (v & (1 << i)) != 0;
+}
+static inline s32 has441bc(s32 i) {
+    return (data_020b7cc0.mUnk_a8c.mUnk_cc & (1 << i)) != 0;
+}
 s32 func_020441bc(struct Unk020441bcZ *a0, s32 a1) {
-    struct Unk0202272c *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
-    s32 v4;
     struct Unk020441bcY *v5;
     s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
 
-    v1 = a0->mUnk_1d4;
     v2 = 0;
-    v3 = v2 - 1;
-    if (v1 == 0) {
-        v4 = v3;
+    v3 = -1;
+    if (a0->mUnk_1d4 == 0) {
         data_020b8cc0.mUnk_ab0 = v2;
-        return v4;
+        return v3;
     }
-    v5 = (struct Unk020441bcY *) func_0204b8b8(v1, data_020b7cc0.mUnk_a8c.mUnk_20);
+    v5 = (struct Unk020441bcY *) func_0204b8b8(a0->mUnk_1d4, data_020b7cc0.mUnk_a8c.mUnk_20);
     for (v6 = 0; v6 < data_020b7cc0.mUnk_a8c.mUnk_18; v6++) {
-        v7 = (data_020b7cc0.mUnk_a8c.mUnk_cc & (1 << v6)) != 0;
-        if (v7 != 0) {
-            v8 = v5->mUnk_16;
-            if (v8 != 0) {
-                if (v8 ==
+        if (has441bc(v6)) {
+            if (v5->mUnk_16 == 0 ||
+                v5->mUnk_16 ==
                     (u16) ((((struct Unk020441bcT *) data_020b911c)[v6 / 3].mUnk_04[v6 % 3].mUnk_00 >> 0xe) & 3)) {
-                    if (a1 != 0) {
-                        if (a1 == data_020b9110[v6 / 3].mUnk_00[v6 % 3]) {
-                            if (func_02044758(a0, v6) == 0) {
-                                v3 = v6;
-                            }
-                            v2++;
-                        }
-                    } else {
-                        if (func_02044758(a0, v6) == 0) {
-                            v3 = v6;
-                        }
-                        v2++;
-                    }
-                }
-            } else if (a1 != 0) {
-                if (a1 == data_020b9110[v6 / 3].mUnk_00[v6 % 3]) {
+                if (a1 == 0 || a1 == data_020b9110[v6 / 3].mUnk_00[v6 % 3]) {
                     if (func_02044758(a0, v6) == 0) {
                         v3 = v6;
                     }
                     v2++;
                 }
-            } else {
-                if (func_02044758(a0, v6) == 0) {
-                    v3 = v6;
-                }
-                v2++;
             }
         }
     }
-    v9 = v3;
     data_020b8cc0.mUnk_ab0 = v2;
-    return v9;
+    return v3;
 }

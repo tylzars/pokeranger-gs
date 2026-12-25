@@ -11,6 +11,7 @@
 #include "unk_virtuals.h"
 #include "ov003/code_021113a4.h"
 #include "ov003/code_02103d64.h"
+#include "main/code_02023f64.h"
 
 s32 func_020126e4(...);
 
@@ -1131,7 +1132,6 @@ struct Unkov003_02110ad4Z {
 void func_ov003_02110ad4(struct Unkov003_02110ad4Z *a0) {
     s32 v1;
     s32 v2;
-    s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -1147,11 +1147,10 @@ void func_ov003_02110ad4(struct Unkov003_02110ad4Z *a0) {
     a0->mUnk_a08 = a0->mUnk_a08 + 1;
     v1 = a0->mUnk_1e8;
     v2 = a0->mUnk_a0c;
-    v3 = a0->mUnk_a08;
     if ((v1 & 0x40000) != 0) {
-        if (v3 >= v2) {
+        if (a0->mUnk_a08 >= v2) {
             if ((v1 & 0x80000) != 0) {
-                a0->mUnk_1e8 = a0->mUnk_1e8 & ~0x20000;
+                *(u32 *) &a0->mUnk_1e8 &= ~0x20000;
                 a0->mUnk_a08 = 0;
                 if (a0->mUnk_a14 == 0x8000) {
                     a0->mUnk_a0c = a0->mUnk_a1c;
@@ -1173,7 +1172,7 @@ void func_ov003_02110ad4(struct Unkov003_02110ad4Z *a0) {
         a0->mUnk_f4 = -(s32) (((s64) v5 * v6 + 0x800) >> 12);
         return;
     }
-    if (v3 >= v2) {
+    if (a0->mUnk_a08 >= v2) {
         a0->mUnk_a08 = v2;
     }
     v7 = a0->mUnk_a10;
@@ -1296,13 +1295,11 @@ void func_ov003_02110e2c(struct Unkov003_0210a16c *a0) {
         if (v2 != 0) {
             return;
         }
-        v3 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-        data_020c20bc.mUnk_00 = v3;
-        if ((u16) (u16) (v3 >> 0x10 >> 0xf) != 0) {
+        if (MATH_Rand16_i((struct Unk020c20bc *) &data_020c20bc, 2) != 0) {
             a0->mUnk_788 = -1;
-        } else {
-            a0->mUnk_788 = 1;
+            return;
         }
+        a0->mUnk_788 = 1;
         return;
     }
     v4 = a0->mUnk_788;
@@ -1311,10 +1308,8 @@ void func_ov003_02110e2c(struct Unkov003_0210a16c *a0) {
     }
     v5 = v4 + 1;
     if (v5 >= 0xf0) {
-        v9 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-        data_020c20bc.mUnk_00 = v9;
         v7 = 0;
-        a0->mUnk_78c = (u16) ((u32) ((v9 >> 0x10) * 0xf0) >> 0x10);
+        a0->mUnk_78c = MATH_Rand16_i((struct Unk020c20bc *) &data_020c20bc, 0xf0);
     } else if (v5 <= 0x78) {
         v6 = v5 * 0xe38;
         v7 = v6 / 0x78;
@@ -1377,7 +1372,7 @@ s32 func_02025ef8(...);
 s32 func_02025fc4(...);
 s32 func_020260d0(...);
 
-// non-matching: order: 5 words differ (first +0xd0)
+// non-matching: sched: 2 words differ (first +0x244)
 void func_ov003_02110f5c(struct Unkov003_02110f5cY *a0) {
     s32 v2;
     s32 v3;
@@ -1419,8 +1414,8 @@ void func_ov003_02110f5c(struct Unkov003_02110f5cY *a0) {
             if (v5 < 0) {
                 v5 = -v5;
             }
-            v6 = v5 + 0xffd12000;
-            if (v6 >= -0xffd12000) {
+            v6 = v5 - 0x2ee000;
+            if (v6 >= 0x2ee000) {
                 a0->mUnk_13c = 0;
             } else if (v6 <= 0) {
                 a0->mUnk_13c = 0x1f;

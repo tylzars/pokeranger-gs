@@ -379,13 +379,12 @@ struct Unk0201a4d0 {
     /* 04 */ struct Unk0201a4d0B mUnk_04;
 };
 
-
 #pragma opt_propagation off
 #pragma optimization_level 3
 void func_0201a4d0(struct Unk02019f44_2 *a0, struct Unk0201a4d0 *a1) {
     struct Unk0201a4d0B *v3 = (struct Unk0201a4d0B *) a1;
     u32 n = *((u32 *) v3)++;
-    a0->mUnk_68 = ((s32(*)(...)) func_02094f20)(n, 0x14, 8, func_0201b440, func_0201b46c);
+    a0->mUnk_68 = (s32) new Unk0201b440[n];
     for (s32 i = 0; i < n; i++) {
         u16 v5 = v3->mUnk_04;
         u16 v6 = v3->mUnk_06;
@@ -651,44 +650,13 @@ struct Unk02006cf8_2 {
     /* 148 */ struct Unkov026_020dcfac_3 mUnk_148;
 };
 
-struct Unk0201a700_2 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x1c];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk02006cf8_2 mUnk_34;
-};
-
-extern u8 data_020a2dbc[];
-s32 func_0201a700(...);
-
-struct Unk0201a700_2 *func_0201a78c(struct Unk0201a700_2 *a0) {
-    func_0201a700(a0);
-    a0->mUnk_00 = data_020a2dbc;
-    func_0200b248((struct Unk0200b248Z *) &a0->mUnk_34);
-    a0->mUnk_0c = 1;
-    func_0200b29c((struct Unk0200b29cZ *) &a0->mUnk_34);
-    a0->mUnk_34.mUnk_8c = 0;
-    return a0;
+UnkStruct_0201a78c::UnkStruct_0201a78c() {
+    mUnk_0c = 1;
+    func_0200b29c((struct Unk0200b29cZ *) &mUnk_34);
+    mUnk_c0 = 0;
 }
 
-s32 func_0201a738(...);
-
-s32 func_0201a7cc(s32 a0) {
-    func_0200b294((void *) (a0 + 0x34));
-    func_0201a738(a0);
-    return a0;
-}
-
-s32 func_0201a7ec(s32 a0) {
-    func_0200b294((void *) (a0 + 0x34));
-    ((s32(*)(...)) func_0201a738)(a0);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_0201a78c::~UnkStruct_0201a78c() {}
 
 struct Unk0201a814B {
     /* 00 */ u8 pad_00[0xc];
@@ -869,15 +837,10 @@ void func_0201a9c0(struct Unk0201a5f8 *a0, s32 a1, s32 a2, s32 a3) {
     ((UnkVirtuals *) a0)->func_v3();
 }
 
-extern u8 data_020a2e04[];
-
-struct Unk0201a700_2 *func_0201aa50(struct Unk0201a700_2 *a0) {
-    func_0201a700(a0);
-    a0->mUnk_00 = data_020a2e04;
-    a0->mUnk_0c = 2;
-    a0->mUnk_34.mUnk_00 = 0;
-    a0->mUnk_34.mUnk_14 = 0;
-    return a0;
+UnkStruct_0201aa50::UnkStruct_0201aa50() {
+    mUnk_0c = 2;
+    mUnk_34 = 0;
+    mUnk_48 = 0;
 }
 
 UnkStruct_0201aa50::~UnkStruct_0201aa50() {}

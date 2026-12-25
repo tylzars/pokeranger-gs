@@ -305,7 +305,6 @@ void func_020063c8(struct Unk02005fc4Z *a0, s32 a1) {
     func_020063f8(a0, 0);
 }
 
-// non-matching: regs, order: 9 words differ (first +0x0)
 void func_020063f8(struct Unk02005fc4Z *a0, s32 a1) {
     if (a1 >= 0x3ff) {
         a1 = 0x3ff;
@@ -313,7 +312,7 @@ void func_020063f8(struct Unk02005fc4Z *a0, s32 a1) {
         a1 = 0;
     }
     a0->mUnk_d4 = a1;
-    func_0206cd1c(&a0->mUnk_cc, (u32) 0xffff, a1);
+    func_0206cd1c(&a0->mUnk_cc, (u32) 0xffff, a0->mUnk_d4);
 }
 
 void func_02006434(struct Unk02005fc4Z *a0) {

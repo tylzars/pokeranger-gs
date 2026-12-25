@@ -198,9 +198,9 @@ s32 func_ov003_020f85e4(...);
 s32 func_0204f3a8(...);
 s32 func_ov003_020f1720(...);
 
-// non-matching: size: 16 bytes larger (0x394 vs 0x384); 106 words differ (first +0x8)
 s32 func_ov003_020f06f8(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
+    struct Unkov003_0211e4dc_4 *m;
     s32 v2;
     struct Unk02010668_3 *v3;
     s32 v4;
@@ -223,9 +223,9 @@ s32 func_ov003_020f06f8(s32 a0) {
     v1 = *(u8 *) ((u8 *) a0 + 0x369f);
     v2 = *(s32 *) ((u8 *) ((struct Unkov003_0211e224_7 *) &data_ov003_0211e224));
     switch (v1) {
-        case 0:
-            v3 = func_0200e61c(((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc),
-                               *(u16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x248) + 0xc) + 0x6b7, -1,
+        case 0: {
+            m = ((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc);
+            v3 = func_0200e61c(m, *(u16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x248) + 0xc) + 0x6b7, -1,
                                *(s32 *) ((u8 *) a0 + 0x230));
             if (!v3) {
                 return 0;
@@ -237,46 +237,38 @@ s32 func_ov003_020f06f8(s32 a0) {
             } else {
                 ((s32(*)(...)) func_02010668)(a0, v3, 0);
             }
-            (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) a0) + 0x14))(a0, 1, 0);
+            ((UnkVirtuals *) a0)->func_v5(1, 0);
             v5 = ((s32(*)(...)) func_ov003_020f7ca8)(a0 + 0x28c, *(s32 *) ((u8 *) a0 + 0x6e0));
             *(s32 *) ((u8 *) a0 + 0x294) = v5;
             if (v5 != 0) {
                 if (((struct Unkov003_020d1634 * (*) (...)) func_ov003_020d1634)()) {
-                    v6 = *(s32 *) ((u8 *) a0 + 0x29c) - 4;
-                    *(s32 *) ((u8 *) a0 + 0x29c) = v6;
-                    *(s32 *) ((u8 *) v6) = a0;
+                    *--*(s32 **) ((u8 *) a0 + 0x29c) = a0;
                     ((s32(*)(...)) func_020667e0)(a0 + 0x298, *(s32 *) ((u8 *) a0 + 0x294),
                                                   ((u8 *) data_ov003_0211bc74));
                 }
                 *(u8 *) ((u8 *) a0 + 0x369f) = 1;
-                v7 = func_0200e61c(((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc), 0x18e2, 0xff, 0x45);
+                v7 = func_0200e61c(m, 0x18e2, 0xff, 0x45);
                 ((s32(*)(...)) func_02010668)(a0 + 0x3c4c, v7, 0);
-                v8 = a0 + 0x3c4c;
-                (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v8) + 0x18))(v8);
+                ((UnkVirtuals *) (a0 + 0x3c4c))->func_v6();
                 ((s32(*)(...)) func_02010668)(a0 + 0x3a78, v7, 0);
-                v9 = a0 + 0x3a78;
-                (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v9) + 0x18))(v9);
+                ((UnkVirtuals *) (a0 + 0x3a78))->func_v6();
                 func_ov003_020f85e4(a0 + 0x2fe4, ((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc));
-                ((s32(*)(...)) func_02010668)(
-                    a0 + 0x2c3c,
-                    func_0200e61c(((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc), 0x18d9, 0xff, 0x45), 0);
-                v10 = ((s32(*)(...)) func_ov003_020d4088)(v2) != 0
-                          ? func_0200e61c(((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc), 0x18dd, 1, 0x45)
-                          : func_0200e61c(((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc), 0x18dc, 1, 0x45);
+                ((s32(*)(...)) func_02010668)(a0 + 0x2c3c, func_0200e61c(m, 0x18d9, 0xff, 0x45), 0);
+                v10 = ((s32(*)(...)) func_ov003_020d4088)(v2) != 0 ? func_0200e61c(m, 0x18dd, 1, 0x45)
+                                                                   : func_0200e61c(m, 0x18dc, 1, 0x45);
                 ((s32(*)(...)) func_02010668)(a0 + 0x2e10, v10, 0);
-                v11 = a0 + 0x2e10;
-                (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v11) + 0x18))(v11);
-                v12 = a0 + 0x2e10;
-                (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v12) + 0x14))(v12, 1, 1);
+                ((UnkVirtuals *) (a0 + 0x2e10))->func_v6();
+                ((UnkVirtuals *) (a0 + 0x2e10))->func_v5(1, 1);
                 *(s32 *) ((u8 *) a0 + 0x2f3c) = -0x100;
                 *(u8 *) ((u8 *) a0 + 0x2fe2) = 0xb;
                 *(s32 *) ((u8 *) a0 + 0x2f4c) = 0x10;
-                v13 = a0 + 0x2e10;
-                (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v13) + 0x24))(v13, -0x80000, -0x80000);
+                ((UnkVirtuals *) (a0 + 0x2e10))->func_v9(-0x80000, -0x80000);
                 ((s32(*)(...)) func_0204f230)(a0 + 0x36a0, ((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc), a0, 0,
                                               0, 0x20000);
                 v14 = *(u16 *) ((u8 *) a0 + 0x1e8);
                 switch (v14) {
+                    case 0:
+                        break;
                     case 1:
                         func_0204f3a8(a0 + 0x36a0, 2);
                         break;
@@ -286,26 +278,17 @@ s32 func_ov003_020f06f8(s32 a0) {
                 }
                 v15 = *(u8 *) ((u8 *) a0 + 0x213);
                 if (v15 != 0) {
-                    v16 = a0 + 0x3c4c;
-                    (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v16) + 0x14))(v16, v15, 1);
+                    ((UnkVirtuals *) (a0 + 0x3c4c))->func_v5(v15, 1);
                 }
-                v17 = a0 + 0x100;
-                v18 = *(u16 *) ((u8 *) v17 + 0xe6);
-                if (v18 != 0xb5) {
-                    v17 = 0x1a1;
-                }
-                if (v18 == 0xb5 || v18 == v17) {
+                v18 = *(u16 *) ((u8 *) a0 + 0x1e6);
+                if (v18 == 0xb5 || v18 == 0x1a1) {
                     func_ov003_020f1720(a0, 3, 0, 0);
-                } else {
-                    if (v18 != 0x54) {
-                        v19 = v17 - 6;
-                    }
-                    if (v18 == 0x54 || v18 == v19) {
-                        func_ov003_020f1720(a0, 2, 0, 0);
-                    }
+                } else if (v18 == 0x54 || v18 == 0x19b) {
+                    func_ov003_020f1720(a0, 2, 0, 0);
                 }
             }
             return 0;
+        }
         case 1:
             return 1;
         default:

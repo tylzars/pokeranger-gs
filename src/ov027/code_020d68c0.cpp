@@ -177,21 +177,25 @@ s32 _Z19func_ov027_020d7834P18Unkov027_020d7834Z(...);
 s32 _Z19func_ov027_020d79bcP17Unkov027_020d69c8(...);
 s32 _Z19func_ov027_020d7b78P17Unkov027_020d69c8(...);
 
-// non-matching: size: 12 bytes smaller (0x184 vs 0x190); 28 words differ (first +0x8)
+
 s32 func_ov027_020d69e0(struct Unkov027_020d7130_2 *a0) {
-    s32 v1;
     s32 v2;
 
     if (a0->mUnk_04 != 0) {
         a0->mUnk_04 = 0;
-        v1 = a0->mUnk_11c;
-        if (v1 == 2 || v1 == 3 || v1 == 4) {
-            func_ov027_020d07e8();
-            _Z19func_ov027_020d74e8P18Unkov027_020d74e8Zi(a0, 0x14);
-        } else {
-            if (a0->mUnk_38 != 0) {
+        switch (a0->mUnk_11c) {
+            case 2:
+            case 3:
+            case 4:
+                func_ov027_020d07e8();
+                _Z19func_ov027_020d74e8P18Unkov027_020d74e8Zi(a0, 0x14);
+                break;
+            default:
+                if (a0->mUnk_38 != 0) {
+                    func_ov027_020da458();
+                }
                 _Z19func_ov027_020d74e8P18Unkov027_020d74e8Zi(a0, 0x12);
-            }
+                break;
         }
         return a0->mUnk_11c;
     }
@@ -249,7 +253,6 @@ s32 _Z19func_ov027_020da270i(...);
 s32 _Z19func_ov027_020da324i(...);
 s32 _Z19func_ov027_020d750cP18Unkov027_020d74e8Z(...);
 
-// non-matching: size: 12 bytes larger (0x378 vs 0x36c); 31 words differ (first +0x88)
 void func_ov027_020d6b70(struct Unkov027_020d7130_2 *a0) {
     s32 v1;
     s32 v2;
@@ -278,10 +281,8 @@ void func_ov027_020d6b70(struct Unkov027_020d7130_2 *a0) {
             if (a0->mUnk_38 == 0) {
                 a0->mUnk_110 = 0xa;
                 a0->mUnk_11e = 6;
-                return;
+                break;
             }
-            a0->mUnk_11e = 5;
-            break;
         case 4:
             a0->mUnk_11e = 5;
             break;
@@ -304,14 +305,10 @@ void func_ov027_020d6b70(struct Unkov027_020d7130_2 *a0) {
         case 7:
             v2 = a0->mUnk_11f;
             switch (v2) {
-                default:
-                    return;
                 case 0:
-                    return;
                 case 2:
-                    return;
                 case 3:
-                    return;
+                    break;
                 case 1:
                     if (_Z19func_ov027_020da1c8v() != 0) {
                         a0->mUnk_11f = 2;
@@ -415,7 +412,7 @@ void func_ov027_020d6b70(struct Unkov027_020d7130_2 *a0) {
 s32 _Z19func_ov027_020da3b0v(...);
 s32 _Z19func_ov027_020d76a0PvPt(...);
 
-// non-matching: size: 20 bytes smaller (0x240 vs 0x254); 27 words differ (first +0x9c)
+
 void func_ov027_020d6edc(struct Unkov027_020d7130_2 *a0) {
     s32 v1;
 
@@ -452,15 +449,14 @@ void func_ov027_020d6edc(struct Unkov027_020d7130_2 *a0) {
             a0->mUnk_160 = 0;
             a0->mUnk_164 = 0;
             a0->mUnk_168 = 0;
-            if (_Z19func_ov027_020da440v() == 0) {
+            if (_Z19func_ov027_020da440v() != 0) {
+                if (_Z19func_ov027_020da3b0v() != 0) {
+                    a0->mUnk_110 = 0x1e;
+                    a0->mUnk_11e = 1;
+                }
+            } else {
                 a0->mUnk_11e = 0x14;
-                return;
             }
-            if (_Z19func_ov027_020da3b0v() == 0) {
-                return;
-            }
-            a0->mUnk_110 = 0x1e;
-            a0->mUnk_11e = 1;
             break;
         case 1:
             a0->mUnk_110 = a0->mUnk_110 - 1;
@@ -485,8 +481,9 @@ void func_ov027_020d6edc(struct Unkov027_020d7130_2 *a0) {
             break;
         case 0x14:
             if (a0->mUnk_38 != 0) {
-                a0->mUnk_11e = 0x15;
+                func_ov027_020da458();
             }
+            a0->mUnk_11e = 0x15;
             break;
         case 0x15:
             a0->mUnk_11e = 0x17;
@@ -522,8 +519,9 @@ void func_ov027_020d6edc(struct Unkov027_020d7130_2 *a0) {
             break;
         case 0xb:
             if (a0->mUnk_38 != 0) {
-                a0->mUnk_11e = 0xc;
+                func_ov027_020da458();
             }
+            a0->mUnk_11e = 0xc;
             break;
         case 0xc:
         case 0x19:

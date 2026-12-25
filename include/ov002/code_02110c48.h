@@ -50,6 +50,9 @@ public:
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(UnkStruct_020d3fe4 *a1);
+
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
 };
 
 struct Unkov002_02111648 {

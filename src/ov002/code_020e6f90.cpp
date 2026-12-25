@@ -41,10 +41,7 @@ void UnkStruct_020e5780::func_v4(UnkStruct_020d3fe4 *a1) {
     (*v5)->mUnk_18(v5);
 }
 
-Unkov002_020e5780::~Unkov002_020e5780() {
-    func_02002150((struct Unk02002150Z *) ((s32) this + 0x34));
-    func_020020d0((void **) ((s32) this + 0x34));
-}
+UnkStruct_020e5780::~UnkStruct_020e5780() {}
 
 struct Unk0200e688B_8 {
     /* 00 */ u8 pad_00[0xc];

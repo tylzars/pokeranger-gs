@@ -394,8 +394,6 @@ struct Unk020296f4 {
 };
 void func_020296f4(struct Unk020296f4 *a0, s32 a1, s32 a2, s32 a3);
 void func_020293ec(struct Unk02029290 *a0, struct Unk020293ecB *a1, s32 a2);
-void *func_02029760(void *a0);
-s32 func_020297d4(s32 a0);
 void func_02029808(UnkStruct_02029a00 *a0, s32 a1, s32 a2);
 void func_02029958(u8 *a0);
 void func_02029964(u8 *a0);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200910c.h"
 
 class UnkStruct_020dae58;
 struct Unk02016750;
@@ -94,7 +95,8 @@ public:
 };
 
 extern u8 data_ov004_022b32c4[];
-extern struct Unk02026704Y *data_ov027_020ea55c[];
+/* pairs of a message and the number that goes with it */
+extern const s32 data_ov027_020ea55c[14];
 extern u8 data_ov027_020eac14[];
 extern u8 data_ov027_020eac24[];
 extern u8 data_ov027_020eac28[];
@@ -108,3 +110,6 @@ s32 func_ov027_020e8a70(struct Unkov027_020e8a70Z *a0, s32 a1);
 void func_ov027_020e8b88(struct Unkov027_020e8b88Z *a0);
 void func_ov027_020e8c50(void *a0, s32 a1);
 s32 func_ov027_020e8d48(s32 a0, s32 a1);
+
+/* per row: the first and last value of a range, and what the range stands for */
+extern const s32 data_ov027_020ea5f8[147];

@@ -250,7 +250,7 @@ struct Unkov004_022f1ae4 {
     /* 04 */ s32 mUnk_04;
 };
 
-extern struct Unkov004_022f1ae4 data_ov004_022f1ae4;
+struct Unkov004_022f1ae4 data_ov004_022f1ae4;
 
 s32 func_ov004_02297e1c(void) {
     s32 v1;

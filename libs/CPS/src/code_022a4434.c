@@ -125,11 +125,22 @@ struct Unkov004_022a4600Y {
 extern u8 CPSMyMac[];
 s32 func_ov004_022a04fc();
 
-#define data_ov004_022f2c7c (*(struct Unkov004_022a4600Y *) &gSendFailed)
-#define SWAP16(a) ((u16) (((a) >> 8) | ((a) << 8)))
-#define SWAP32(a, b) ((u32) (SWAP16(a) << 16) | SWAP16(b))
-#define READ16(p) ((u16) (((p)[0] << 8) | (p)[1]))
-#define READ32(p) ((u32) (READ16(p) << 16) | READ16((p) + 2))
+static inline u16 func_ov004_022a4600_swap16(u16 a) {
+    return (u16) ((a >> 8) | (a << 8));
+}
+
+static inline u32 func_ov004_022a4600_swap32(u16 a, u16 b) {
+    return (u32) (func_ov004_022a4600_swap16(a) << 16) | func_ov004_022a4600_swap16(b);
+}
+
+static inline u16 func_ov004_022a4600_read16(const u8 *p) {
+    return (u16) ((p[0] << 8) | p[1]);
+}
+
+static inline u32 func_ov004_022a4600_read32(const u8 *p) {
+    return (u32) (func_ov004_022a4600_read16(p) << 16) | func_ov004_022a4600_read16(p + 2);
+}
+
 
 s32 func_ov004_022a4600(u32 a0, s32 a1) {
     s32 limit = (a1 + 1) * 15;
@@ -137,7 +148,7 @@ s32 func_ov004_022a4600(u32 a0, s32 a1) {
     s32 state = 0;
     u32 len;
 
-    while (data_ov004_022f2c7c.mUnk_48() != 0 && state == 0 && (s32) (OS_GetTick() >> 16) - start < limit) {
+    while (((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_48() != 0 && state == 0 && (s32) (OS_GetTick() >> 16) - start < limit) {
         struct Unkov004_022a4600Z *msg;
 
         if (func_ov004_022a3db4() == 0) {
@@ -145,10 +156,10 @@ s32 func_ov004_022a4600(u32 a0, s32 a1) {
             continue;
         }
         msg = (struct Unkov004_022a4600Z *) func_ov004_022a3814(&len);
-        if (len > 0xf0 && msg->mUnk_00 == 2 && a0 == SWAP32(msg->mUnk_04, msg->mUnk_06) &&
+        if (len > 0xf0 && msg->mUnk_00 == 2 && a0 == func_ov004_022a4600_swap32(msg->mUnk_04, msg->mUnk_06) &&
             maccmp(msg->mUnk_1c, CPSMyMac) == 0) {
             u8 *end;
-            u32 ip = READ32(msg->mUnk_10);
+            u32 ip = func_ov004_022a4600_read32(msg->mUnk_10);
             u8 *p = msg->mUnk_ec;
 
             end = (u8 *) msg + len;
@@ -163,36 +174,36 @@ s32 func_ov004_022a4600(u32 a0, s32 a1) {
                     }
                     switch (c) {
                         case 1:
-                            data_ov004_022f2c7c.mUnk_1c = READ32(p + 1);
+                            ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_1c = func_ov004_022a4600_read32(p + 1);
                             break;
                         case 3:
-                            data_ov004_022f2c7c.mUnk_2c = READ32(p + 1);
+                            ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_2c = func_ov004_022a4600_read32(p + 1);
                             break;
                         case 6:
                             if (p[0] < 8) {
-                                data_ov004_022f2c7c.mUnk_64 = 0;
+                                ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_64 = 0;
                             } else {
-                                data_ov004_022f2c7c.mUnk_64 = READ32(p + 5);
+                                ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_64 = func_ov004_022a4600_read32(p + 5);
                             }
-                            data_ov004_022f2c7c.mUnk_60 = READ32(p + 1);
+                            ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_60 = func_ov004_022a4600_read32(p + 1);
                             break;
                         case 0x33:
-                            data_ov004_022f2c7c.mUnk_4c = READ32(p + 1);
+                            ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_4c = func_ov004_022a4600_read32(p + 1);
                             break;
                         case 0x35:
                             switch (p[1]) {
                                 case 2:
                                     state = 1;
-                                    data_ov004_022f2c7c.mUnk_34 = ip;
+                                    ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_34 = ip;
                                     break;
                                 case 5:
                                     state = 2;
-                                    data_ov004_022f2c7c.mUnk_50 = ip;
+                                    ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_50 = ip;
                                     break;
                             }
                             break;
                         case 0x36:
-                            data_ov004_022f2c7c.mUnk_20 = READ32(p + 1);
+                            ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_20 = func_ov004_022a4600_read32(p + 1);
                             break;
                     }
                     p += p[0] + 1;

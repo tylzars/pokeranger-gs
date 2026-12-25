@@ -1188,35 +1188,16 @@ struct Unkov002_0211ca34 {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unkov002_0211ca34Z {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x6];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[6];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 pad_28[3];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 pad_3c[16];
-};
-
-// non-matching: size, frame: 16 bytes smaller (0x5c vs 0x6c); 22 words differ (first +0x0)
 s32 func_ov002_0211ca34(struct Unkov002_0211ca34 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unkov002_0211ca34Z sp8;
+    Unk020031ac p;
+    p.mUnk_00 = a0->mUnk_04 << 0xc;
+    p.mUnk_04 = a0->mUnk_08 << 0xc;
+    s32 v3 = a0->mUnk_00;
+    s32 v4 = a0->mUnk_0c;
+    UnkStruct_02023088 sp8;
 
-    v1 = a0->mUnk_04 << 0xc;
-    v2 = a0->mUnk_08 << 0xc;
-    v3 = a0->mUnk_00;
-    v4 = a0->mUnk_0c;
-    ((struct Unk02023088_8 * (*) (...)) func_02023088)(&sp8);
     sp8.mUnk_02 = v3;
-    sp8.mUnk_34 = v1;
-    sp8.mUnk_38 = v2;
+    sp8.mUnk_34 = *(Unk02023f64 *) &p;
     sp8.mUnk_0a = v4;
     sp8.mUnk_24 = 0x3400;
     ((s32(*)(...)) func_020237f0)(((struct Unk020b6468_16 *) &data_020b6468), &sp8);

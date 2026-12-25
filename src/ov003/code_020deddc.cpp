@@ -1069,9 +1069,7 @@ void func_ov003_020df11c(struct Unkov003_020de158_4 *a0) {
     s32 v2;
 
     if (a0->mUnk_33c8 == 1) {
-        a0->mUnk_2734 = 0;
-        a0->mUnk_2734 |= 0x3c;
-        if (0x3c != 0) {
+        if (a0->mUnk_2734 = 60) {
             v1 = (Unkov003_020de69cJ_2 **) (&a0->mUnk_33bc);
             ((UnkVirtuals *) v1)->func_v5(2, 1);
             a0->mUnk_2734 = 0;
@@ -1536,7 +1534,6 @@ s32 func_ov003_020d4cd4(...);
 typedef s32 (*FN)(...);
 s32 func_0205b16c(...);
 
-// non-matching: size: 4 bytes larger (0x7c vs 0x78); 12 words differ (first +0x2c)
 void func_ov003_020df718(struct Unkov003_020dd790 *a0) {
     u32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -1551,17 +1548,13 @@ void func_ov003_020df718(struct Unkov003_020dd790 *a0) {
     v2 = *(s32 *) ((u8 *) a0 + 0x44b0);
     if (v1 >= 0x10) {
         ((s32(*)(...)) func_0205b3bc)(v2, 0x1f);
-        v3 = (s32) a0 + 0x3000;
-        v4 = 0x1f;
+        *(s32 *) ((u8 *) a0 + 0x3e1c) = 0x1f;
     } else {
         ((s32(*)(...)) func_0205b3bc)(v2, v1 << 1);
-        v3 = (s32) a0 + 0x3000;
-        v4 = *(u8 *) ((u8 *) a0 + 0x44b8) << 1;
+        *(s32 *) ((u8 *) a0 + 0x3e1c) = *(u8 *) ((u8 *) a0 + 0x44b8) << 1;
     }
-    *(s32 *) ((u8 *) v3 + 0xe1c) = v4;
     func_0205b16c(*(s32 *) ((u8 *) a0 + 0x44b0));
-    v5 = (s32) a0 + 0x3ce0;
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v5) + 0xc))(v5);
+    ((UnkVirtuals *) ((u8 *) a0 + 0x3ce0))->func_v3();
 }
 
 void func_ov003_020df790(struct Unkov003_020df790Z *a0) {

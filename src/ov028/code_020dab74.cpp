@@ -256,18 +256,19 @@ struct Unk020a0744 {
 
 extern struct Unk020a0744 data_020a0744;
 
-// non-matching: size: 4 bytes larger (0x4c vs 0x48); 14 words differ (first +0x4)
+static inline void Tr7(s32 x, s32 y, s32 z) {
+    *(volatile s32 *) 0x4000470 = x;
+    *(volatile s32 *) 0x4000470 = y;
+    *(volatile s32 *) 0x4000470 = z;
+}
+// non-matching: order: 12 words differ (first +0x8)
 s32 func_ov028_020dafd4(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
 
     *(volatile s32 *) 0x4000450 = 0;
-    v2 = data_020a0744.mUnk_72;
-    *(volatile s32 *) 0x4000470 = 0x80;
-    v1 = data_020a0744.mUnk_70;
-    *(volatile s32 *) 0x4000470 = 0x50;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
-    G3_RotZ(v1, v2);
+    Tr7(0x80, 0x50, a1 + 1);
+    G3_RotZ(data_020a0744.mUnk_70, data_020a0744.mUnk_72);
     return 1;
 }
 
@@ -676,7 +677,6 @@ void func_ov028_020db37c(struct Unkov028_020db37c *a0) {
 }
 
 void func_ov028_020db38c(s32 a0) {
-    struct Unk0200a910 b0;
     UnkStruct_020064ac *v1;
     UnkStruct_020064ac *v2;
     u16 *v3;
@@ -685,31 +685,25 @@ void func_ov028_020db38c(s32 a0) {
 
     func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 1, 0xe, 0x1000117);
-    v1 = (UnkStruct_020064ac *) func_02001164(0x4c);
-    if (v1 != 0) {
-        v1 = func_020064ac(v1);
-    }
+    v1 = new UnkStruct_020064ac();
     func_02006544(v1, 2, 2, 1);
     v1->func_v2(1);
-    v2 = (UnkStruct_020064ac *) func_02001164(0x4c);
-    if (v2 != 0) {
-        v2 = func_020064ac(v2);
-    }
+    v2 = new UnkStruct_020064ac();
     func_02006544(v2, 4, 0xf, 1);
     v2->func_v2(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;
-    func_0200a82c(&b0);
+    struct Unk0200a910 b0;
     b0.mUnk_00 = 2;
-    func_0200a8b8(&b0, b0.mUnk_04, 0x256f, 0);
+    func_0200a8b8(&b0, &b0.mUnk_04, 0x256f, 0);
     func_0200a8b8(&b0, &b0.mUnk_3c, 0x2570, 0);
-    func_0200a8b8(&b0, b0.mUnk_20, 0x2571, 0);
+    func_0200a8b8(&b0, &b0.mUnk_20, 0x2571, 0);
     DC_StoreAll();
-    v3 = func_0200d52c((struct Unk0200d52c *) b0.mUnk_20);
+    v3 = func_0200d52c((struct Unk0200d52c *) &b0.mUnk_20);
     for (i = 0; i < 0x300; i++) {
         v3[i] += 0x9000;
     }
-    DC_FlushRange(v3, func_0200d540((struct Unk0200d540 *) b0.mUnk_20));
+    DC_FlushRange(v3, func_0200d540((struct Unk0200d540 *) &b0.mUnk_20));
     func_0200a910(&b0, 0, 0, 0);
     func_0200a988(&b0, 0, 0, 0);
     func_0200a988(&b0, 0, 0x800, 0);
@@ -730,7 +724,6 @@ void func_ov028_020db38c(s32 a0) {
     v2->func_v3(0, 0x80, 2, 1, v4, 1);
     delete v1;
     delete v2;
-    func_0200a854(&b0);
 }
 
 void func_ov028_020db740(s32 a0) {}

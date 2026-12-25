@@ -166,7 +166,6 @@ struct Unkov023_020d395cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size: 24 bytes smaller (0x50 vs 0x68); 10 words differ (first +0x4)
 void func_ov023_020d395c(struct Unkov023_020d395c *a0) {
     s32 v1;
     struct Unkov023_020d395cZ *v2;
@@ -181,14 +180,11 @@ void func_ov023_020d395c(struct Unkov023_020d395c *a0) {
         return;
     }
     a0->mUnk_1f4 = v1 - 1;
-    v2 = (Unkov023_020d395cZ *) (((UnkVirtuals *) a0)->func_v11());
-    v3 = v2->mUnk_04;
-    v4 = v2->mUnk_00 + a0->mUnk_1f0;
+    Unkov023_020d395cZ p = *(Unkov023_020d395cZ *) ((UnkVirtuals *) a0)->func_v11();
+    p.mUnk_00 += a0->mUnk_1f0;
     a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = v4;
-    v5 = v3;
-    v6 = v4;
-    a0->mUnk_c8 = v3;
+    a0->mUnk_c4 = p.mUnk_00;
+    a0->mUnk_c8 = p.mUnk_04;
 }
 
 struct Unkov023_020d39c4 {

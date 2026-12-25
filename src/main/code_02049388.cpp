@@ -13,6 +13,43 @@
 #include "main/code_02048510.h"
 #include "main/code_0204872c.h"
 #include "main/code_02049d20.h"
+
+const char *data_020a5600[34] = {
+    "WH_SYSSTATE_STOP",
+    "WH_SYSSTATE_IDLE",
+    "WH_SYSSTATE_SCANNING",
+    "WH_SYSSTATE_BUSY",
+    "WH_SYSSTATE_CONNECTED",
+    "WH_SYSSTATE_DATASHARING",
+    "WH_SYSSTATE_KEYSHARING",
+    "WH_SYSSTATE_MEASURECHANNEL",
+    "WH_SYSSTATE_CONNECT_FAIL",
+    "WH_SYSSTATE_ERROR",
+    "WH_SYSSTATE_FATAL",
+    "WM_ERRCODE_SUCCESS",
+    "WM_ERRCODE_FAILED",
+    "WM_ERRCODE_OPERATING",
+    "WM_ERRCODE_ILLEGAL_STATE",
+    "WM_ERRCODE_WM_DISABLE",
+    "WM_ERRCODE_NO_DATASET",
+    "WM_ERRCODE_INVALID_PARAM",
+    "WM_ERRCODE_NO_CHILD",
+    "WM_ERRCODE_FIFO_ERROR",
+    "WM_ERRCODE_TIMEOUT",
+    "WM_ERRCODE_SEND_QUEUE_FULL",
+    "WM_ERRCODE_NO_ENTRY",
+    "WM_ERRCODE_OVER_MAX_ENTRY",
+    "WM_ERRCODE_INVALID_POLLBITMAP",
+    "WM_ERRCODE_NO_DATA",
+    "WM_ERRCODE_SEND_FAILED",
+    "WM_ERRCODE_DCF_TEST",
+    "WM_ERRCODE_WL_INVALID_PARAM",
+    "WM_ERRCODE_WL_LENGTH_ERR",
+    "WM_ERRCODE_FLASH_ERROR",
+    "WH_ERRCODE_DISCONNECTED",
+    "WH_ERRCODE_PARENT_NOT_FOUND",
+    "WH_ERRCODE_NO_RADIO"
+};
 #include "main/code_0204a018.h"
 
 static inline s32 func_02049388_inline(const WMBssDesc *a0) {
@@ -291,7 +328,11 @@ s32 func_02049b5c(void) {
     return 0;
 }
 
-// non-matching: order: 13 words differ (first +0x38)
+static inline s32 WhStartDataSharing(void) {
+    u16 aidBitmap = 0xf;
+    return WM_StartDataSharing(&data_020baa20, 0xd, aidBitmap, 0x68, 1);
+}
+
 void func_02049bf0(WirelessMessage *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v3;
@@ -308,15 +349,11 @@ void func_02049bf0(WirelessMessage *a0) {
         return;
     }
     switch (a0->mState) {
-        case 0xb:
-            return;
-        case 0xc:
-            break;
-        case 0xd:
-            return;
         case 0xa:
             v3 = data_020ba620.mUnk_18;
             switch (v3) {
+                case 0:
+                    break;
                 case 2:
                     v4 = data_020ba620.mUnk_20;
                     if (v4 == 4) {
@@ -335,7 +372,7 @@ void func_02049bf0(WirelessMessage *a0) {
                     }
                     break;
                 case 4:
-                    v6 = WM_StartDataSharing(&data_020baa20, 0xd, 0xf, 0x68, 1);
+                    v6 = WhStartDataSharing();
                     if (v6 != 0) {
                         func_020497f0(v6);
                         func_0204978c(9);
@@ -343,15 +380,18 @@ void func_02049bf0(WirelessMessage *a0) {
                     }
                     func_0204978c(5);
                     return;
-                case 5:
-                    break;
             }
             func_0204978c(4);
             return;
+        case 0xc:
+        case 0xd:
+        default:
+            v7 = data_020ba620.mUnk_1c;
+            if (v7 != 0) {
+                v7(data_020a57a0, a0->mState);
+            }
+            break;
+        case 0xb:
+            return;
     }
-    v7 = data_020ba620.mUnk_1c;
-    if (v7 == 0) {
-        return;
-    }
-    v7(data_020a57a0, a0->mState);
 }

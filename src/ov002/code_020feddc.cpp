@@ -1336,8 +1336,9 @@ struct Unk020c15a8_17 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
+// non-matching: regs: 13 words differ (first +0xc)
 struct Unkov002_020f7d84_4 *func_ov002_020ff450(struct Unkov002_020f7d84_4 *a0) {
-    struct Unkov002_021260e0_15 *v1 __attribute__((aligned(4)));
+    struct Unkov002_021260e0_15 *v1;
     u32 v2;
     struct Unk020c15a8_17 *v3;
     u32 v5;
@@ -1346,15 +1347,10 @@ struct Unkov002_020f7d84_4 *func_ov002_020ff450(struct Unkov002_020f7d84_4 *a0) 
     s32 v8;
 
     v1 = (*(struct Unkov002_021260e0_15 **) &data_ov002_021260e0);
-    v2 = 0;
     v3 = v1->mUnk_2fc.mUnk_d04.mUnk_f38;
-    if (v3->mUnk_0c > 0) {
-        while (((struct Unkov002_020f7d84_4 * (*) (...)) func_02012dd0)(v3, v2) != a0) {
-            v2++;
-            if (v2 < v3->mUnk_0c) {
-                continue;
-            }
-            return 0;
+    for (v2 = 0; v2 < v3->mUnk_0c; v2++) {
+        if (((struct Unkov002_020f7d84_4 * (*) (...)) func_02012dd0)(v3, v2) == a0) {
+            break;
         }
     }
     if (v2 >= v3->mUnk_0c) {

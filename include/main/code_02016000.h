@@ -1,11 +1,40 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200ab40.h"
 
 struct Unk0200ac1c;
 struct Unk02018cb0Z;
 void *func_02001164(s32 a);
 void func_0200119c(void *a);
+
+struct UnkStruct_02016148B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0x8];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 pad_14[0x10];
+};
+
+struct UnkStruct_02016148 {
+    UnkStruct_02016148();
+    ~UnkStruct_02016148();
+
+    /* 0000 */ s32 mUnk_00;
+    /* 0004 */ s32 mUnk_04;
+    /* 0008 */ struct UnkStruct_0200ab40 mUnk_08[8];
+    /* 03c8 */ s32 mUnk_3c8;
+    /* 03cc */ s32 mUnk_3cc;
+    /* 03d0 */ s32 mUnk_3d0;
+    /* 03d4 */ s32 mUnk_3d4;
+    /* 03d8 */ struct UnkStruct_0200ab40 mUnk_3d8[24];
+    /* 0f18 */ s32 mUnk_f18[24];
+    /* 0f78 */ s32 mUnk_f78[24];
+    /* 0fd8 */ s32 mUnk_fd8;
+    /* 0fdc */ s32 mUnk_fdc;
+    /* 0fe0 */ s32 mUnk_fe0;
+    /* 0fe4 */ struct UnkStruct_02016148B mUnk_fe4[4];
+};
 
 class UnkStruct_02016094 {
 public:
@@ -64,5 +93,7 @@ public:
     /* 0000 */ u8 pad_00[0x274];
     /* 0274 */ s32 mUnk_274;
     /* 0278 */ u8 pad_278[0x4];
-    /* 027c */ u8 mUnk_27c[0x210c];
+    /* 027c */ struct UnkStruct_02016148 mUnk_27c[2];
+    /* 2364 */ s32 mUnk_2364;
+    /* 2368 */ u8 pad_2368[0x20];
 };

@@ -1335,7 +1335,6 @@ struct Unkov002_02117438_4 {
     /* 53 */ u8 mUnk_53;
 };
 
-// non-matching: size: 32 bytes smaller (0xf8 vs 0x118); 16 words differ (first +0x2c)
 void func_ov002_021010e4(struct Unk020b617c_7 *a0) {
     s32 v1;
     struct Unkov002_02117438_4 *v2;
@@ -1347,6 +1346,8 @@ void func_ov002_021010e4(struct Unk020b617c_7 *a0) {
     ((s32(*)(...)) func_02010668)(a0, a0->mUnk_820, a0->mUnk_88c);
     v1 = (int) (a0->mUnk_820->mUnk_00);
     switch (v1) {
+        case 0x6a3:
+        case 0x6ae:
         default:
             v2 = ((struct Unkov002_02117438_4 * (*) (...)) func_0205f25c)(((u8 *) &data_020bd37c), 0xb5);
             break;

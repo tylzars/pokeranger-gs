@@ -45,20 +45,19 @@ struct Unkov026_020de274_2 {
     /* b4 */ s32 mUnk_b4;
 };
 
-// non-matching: regs, order: 22 words differ (first +0x8)
 void func_ov026_020de3ec(struct Unkov026_020de274_2 *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
-    s32 v3;
 
-    ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, 1, 0, 0x1000115, -1, -1);
-    v1 = 2;
-    ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, 2, 1, 0x1000115, -1, -1);
+    v1 = 0;
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016704(1, 1, v1, 0x1000115, -1, -1);
+    v1 += 2;
+    ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016704(1, 2, 1, 0x1000115, -1, -1);
     for (v2 = 0; v2 < 9; v2++) {
-        ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, v2 + 3, v1, 0x1000115, -1, -1);
-        v3 = v1 + 1;
+        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016704(1, v2 + 3, v1, 0x1000115, -1, -1);
+        s32 v3 = v1 + 1;
         v1 += 2;
-        ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, v2 + 0xc, v3, 0x1000115, -1, -1);
+        ((UnkStruct_02016094 *) a0->mUnk_04)->func_02016704(1, v2 + 0xc, v3, 0x1000115, -1, -1);
     }
 }
 
@@ -205,7 +204,6 @@ struct Unkov002_02117438_9 {
 
 void *func_020445fc(...);
 
-// non-matching: sched: 5 words differ (first +0x218)
 void func_ov026_020de84c(struct Unkov026_020de274_2 *a0) {
     s32 v1;
     s32 v3;
@@ -254,11 +252,7 @@ void func_ov026_020de84c(struct Unkov026_020de274_2 *a0) {
                                               0, 0);
                 v12 = ((s32(*)(...)) func_0205dff8)((&data_020bd32c), v8);
                 ((s32(*)(...)) func_02016d6c)(a0->mUnk_04, 1, v3 + 0x27, v12 == 0);
-                v13 = v6 + (v6 << 3);
-                if (v6 == a0->mUnk_64) {
-                    v13 += 0x24;
-                }
-                ((s32(*)(...)) func_02016900)(a0->mUnk_04, 1, v3 + v13);
+                ((s32(*)(...)) func_02016900)(a0->mUnk_04, 1, v3 + (v6 == a0->mUnk_64 ? v6 * 9 + 0x24 : v6 * 9));
             } else {
                 ((s32(*)(...)) func_02016fb8)(a0->mUnk_04, 1, v3 + 0x15, 0);
                 ((s32(*)(...)) func_02016fb8)(a0->mUnk_04, 1, v3 + 0x1e, 0);

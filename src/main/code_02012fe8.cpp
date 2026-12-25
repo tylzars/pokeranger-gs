@@ -199,7 +199,7 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
     return 0;
 }
 
-// non-matching: size: 16 bytes smaller (0xf4 vs 0x104); 51 words differ (first +0x4)
+// non-matching: regs, sched: 25 words differ (first +0x4)
 void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3) {
     s32 v10;
     s32 v9;
@@ -219,27 +219,17 @@ void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk0
     v5 = a2->mUnk_04;
     v6 = 0;
     if (a3 != 0) {
-        if (v5 > 0) {
-            do {
-                *v1 = (*v1 & ~0xffff) | (u32) (v2 + (v4 >> 0xd)) >> 3;
-                v6++;
-                v9 = *v3;
-                v3++;
-                v2 += 1 << (v9 >> 0xc) + 5;
-                v10 = v6 == 0 ? 0xf : 0xe;
-                v1 += v10;
-            } while (v6 < v5);
-        }
-    } else if (v5 > 0) {
-        do {
+        for (; v6 < v5; v6++, v3++) {
             *v1 = (*v1 & ~0xffff) | (u32) (v2 + (v4 >> 0xd)) >> 3;
-            v6++;
-            v7 = *v3;
-            v3++;
-            v2 += 1 << (v7 >> 0xc) + 5;
-            v8 = v6 == 0 ? 0x10 : 0xf;
-            v1 += v8;
-        } while (v6 < v5);
+            v2 += 1 << ((*v3 >> 0xc) + 5);
+            v1 += v6 == 0 ? 0xf : 0xe;
+        }
+    } else {
+        for (; v6 < v5; v6++, v3++) {
+            *v1 = (*v1 & ~0xffff) | (u32) (v2 + (v4 >> 0xd)) >> 3;
+            v2 += 1 << ((*v3 >> 0xc) + 5);
+            v1 += v6 == 0 ? 0x10 : 0xf;
+        }
     }
     DC_StoreRange(a0->mUnk_14, a0->mUnk_18);
 }

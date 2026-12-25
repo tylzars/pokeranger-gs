@@ -457,17 +457,18 @@ struct UnkMethods_ov009_020d0b1c {
 };
 
 void func_ov009_020d0b1c(struct Unkov009_020d0b1cZ *a0, s32 a1, s32 a2) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
+    UnkStruct_020aa770 *pD = &data_020aa770;
     v1 = a0->mUnk_23ec[a2];
     a0->mUnk_23a8[a1] = a2;
     ((UnkMethods_ov009_020d0b1c *) a0->mUnk_20)->func_020168ac(0, 0xa, 0, 0, a1 * 0x10, 0xb0, 0x10);
-    UnkStruct_020aa770 *pD = &data_020aa770;
     if (a0->mUnk_252c <= a1) {
         return;
     }
-    ((UnkMethods_ov009_020d0b1c *) a0->mUnk_20)->func_02016750(0, 0xa, ((UnkMethods_ov009_020d0b1c *) (pD))->func_0200918c(0x10000e0, v1), 0,
-                                  (a1 << 4) + 1, 1, 0, 0);
+    ((UnkMethods_ov009_020d0b1c *) a0->mUnk_20)
+        ->func_02016750(0, 0xa, ((UnkMethods_ov009_020d0b1c *) (pD))->func_0200918c(0x10000e0, v1), 0, (a1 << 4) + 1, 1,
+                        0, 0);
 }
 
 struct Unkov009_020d0c64A {
@@ -493,13 +494,18 @@ struct Unkov009_020d0bdcY {
 };
 
 // non-matching: size: 4 bytes smaller (0x84 vs 0x88); 10 words differ (first +0x18)
+struct Q0bdc {
+    u8 pad[0x1c96];
+    u8 a[1];
+};
 s32 func_ov009_020d0bdc(struct Unkov009_020d0bdcZ *a0, s32 a1, s32 a2) {
     s32 v1;
 
     v1 = a0->mUnk_23ec[a2];
     if (a0->mUnk_252c > a1) {
-        if (*(u8 *) ((u8 *) (*(struct Unkov009_020d0bdcY *) &data_020bd32c).mUnk_00 +
-                     ((*(struct Unkov009_020d0bdcY *) &data_020bd32c).mUnk_04 << 2) + v1 + 0x1c95) == 1) {
+        if (((struct Q0bdc *) ((s32) (*(struct Unkov009_020d0bdcY *) &data_020bd32c).mUnk_00 +
+                               ((*(struct Unkov009_020d0bdcY *) &data_020bd32c).mUnk_04 << 2)))
+                ->a[v1 - 1] == 1) {
             return ((s32(*)(...)) func_02016900)(a0->mUnk_20, 0, a1 + 0x10);
         }
         return ((s32(*)(...)) func_02016900)(a0->mUnk_20, 0, a1);

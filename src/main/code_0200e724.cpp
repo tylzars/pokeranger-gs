@@ -52,12 +52,6 @@ struct Unk02010668 *func_0200e724(struct Unk0200e724Z *a0, s32 a1, s32 a2, s32 a
     return (struct Unk02010668 *) v1;
 }
 
-struct Unk0200e850Z {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[2];
-};
-
 typedef s32 (*FN)(...);
 extern u8 data_020a27a0[];
 extern u8 data_020a27d0[];
@@ -66,14 +60,12 @@ s32 func_0200feac(...);
 s32 func_0200e850(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
     FN **v1;
     s32 v2;
-    struct Unk0200e850Z sp18;
 
     v1 = (*(FN ***) &data_020aa2d4);
-    func_020020a4((struct Unk020b7c7c *) &sp18);
+    UnkStruct_02002078 sp18;
     func_02002960((*(FN ***) &data_020aa2d4), 0, data_020a27d0, 0xfb, data_020a27a0);
     ((UnkVirtuals *) v1)->func_v0(&sp18, a1, 0, 1);
-    v2 = func_0200feac(sp18.mUnk_0c, a1, a2, a3, a4, a5, a6, a7, a8, a9);
-    ((s32(*)(...)) func_020020d0)(&sp18);
+    v2 = func_0200feac((s32) sp18.mUnk_0c, a1, a2, a3, a4, a5, a6, a7, a8, a9);
     return v2;
 }
 

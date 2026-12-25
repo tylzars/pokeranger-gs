@@ -1,9 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "ov002/code_020d6408_types.h"
+#include "main/code_02009e6c.h"
 #include "screen_data_unpack.h"
 #include "code_0206abb0.h"
-#include "code_02009000.h"
+#include "main/code_02009000.h"
 
 struct Unk01ff8050B;
 struct Unk02007b08;
@@ -13,7 +15,6 @@ struct Unk02008230C;
 struct Unk020089f0;
 struct Unk02008a1c;
 struct Unk02008c84;
-struct Unk02008cb4Y;
 struct Unk02008cdcZ;
 struct Unk02008e30;
 struct Unk02008ea4;
@@ -69,23 +70,11 @@ struct Unk02008c84 {
     /* e0 */ s32 mUnk_e0[1];
 };
 
-class UnkStruct_02008cb4 {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-};
-
-struct Unk02008cb4Y {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ UnkStruct_02008cb4 mUnk_04;
-};
-
 struct Unk02008cdcZ {
+    Unk02008cdcZ();
+    ~Unk02008cdcZ();
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0xc];
-    /* 10 */ NNSG2dBinaryFileHeader *mUnk_10;
-    /* 14 */ s32 pad_14[2];
+    /* 04 */ UnkStruct_02002078 mUnk_04;
     /* 1c */ u8 mUnk_1c[0x8];
 };
 
@@ -174,7 +163,9 @@ struct Unk02041b64 {
 };
 
 struct Unk020aa714 {
-    /* 00 */ u8 pad_00[0x38];
+    Unk020aa714();
+    ~Unk020aa714();
+    /* 00 */ UnkStruct_0200d358 mUnk_00[2];
     /* 38 */ s32 mUnk_38;
 };
 
@@ -219,8 +210,6 @@ void func_02008a6c(struct Unk02007b08 *a0, s32 a1);
 s32 func_02008b64(struct Unk0201ceacZ *a0);
 void func_02008c84(struct Unk02008c84 *a0, s32 a1, s32 a2);
 s32 func_02008c90(struct Unk02008c84 *a0, s32 a1);
-s32 func_02008c9c(s32 a0);
-struct Unk02008cb4Y *func_02008cb4(struct Unk02008cb4Y *a0);
 void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1);
 void func_02008dd8(struct Unk020aa714 *a0, s32 a1, s32 a2);
 void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);

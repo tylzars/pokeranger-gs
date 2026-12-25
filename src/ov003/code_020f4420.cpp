@@ -1344,6 +1344,12 @@ s32 func_ov003_020f217c(...);
 s32 func_ov003_020f12e0(...);
 
 // non-matching: regs, order: 22 words differ (first +0x8c)
+struct Unkov003_020f4a14P {
+    u16 x, y;
+};
+struct Unkov003_020f4a14Q {
+    struct Unkov003_020f4a14P p, q;
+};
 void func_ov003_020f4a14(struct Unkov003_020f0fa4_5 *a0, struct Unkov003_020f4a14 *a1) {
     s32 v1;
     s32 v2;
@@ -1352,8 +1358,6 @@ void func_ov003_020f4a14(struct Unkov003_020f0fa4_5 *a0, struct Unkov003_020f4a1
     s32 v5;
     s32 v6;
     s32 v8;
-    s32 v9;
-    s32 v10;
     struct Unkov003_020f4a14Z sp0;
 
     if (a1->mUnk_06 != 0) {
@@ -1371,14 +1375,10 @@ void func_ov003_020f4a14(struct Unkov003_020f0fa4_5 *a0, struct Unkov003_020f4a1
         a0->mUnk_4c.mUnk_1f4 = v2;
         v3 = a1->mUnk_07;
         if ((v3 & 0x13) != 0) {
+            v4 = (v3 & 1) != 0 ? 1 : 2;
             sp0.mUnk_00 = a1->mUnk_00;
             sp0.mUnk_02 = a1->mUnk_08 & 0x3f;
             sp0.mUnk_03 = 0;
-            if ((v3 & 1) != 0) {
-                v4 = 1;
-            } else {
-                v4 = 2;
-            }
             if (((struct Unkov003_0211e230_16 * (*) (...))
                      func_ov003_020d40cc)((*(struct Unkov003_0211e224_13 *) &data_ov003_0211e224).mUnk_00)) {
                 sp0.mUnk_04 = a1->mUnk_0a;
@@ -1433,12 +1433,7 @@ void func_ov003_020f4a14(struct Unkov003_020f0fa4_5 *a0, struct Unkov003_020f4a1
     a0->mUnk_4c.mUnk_6c5 = a1->mUnk_09;
     a0->mUnk_4c.mUnk_6c6 = a1->mUnk_0a;
     a0->mUnk_4c.mUnk_6c7 = a1->mUnk_0b;
-    v9 = a1->mUnk_0e;
-    a0->mUnk_4c.mUnk_6c8 = a1->mUnk_0c;
-    a0->mUnk_4c.mUnk_6ca = v9;
-    v10 = a1->mUnk_12;
-    a0->mUnk_4c.mUnk_6cc = a1->mUnk_10;
-    a0->mUnk_4c.mUnk_6ce = v10;
+    *(struct Unkov003_020f4a14Q *) &a0->mUnk_4c.mUnk_6c8 = *(struct Unkov003_020f4a14Q *) &a1->mUnk_0c;
 }
 
 void func_ov003_020f4cc0(struct Unk020108b8 *a0) {
@@ -1497,6 +1492,19 @@ struct Unkov003_020f4d64V {
 };
 
 // non-matching: size, frame: 8 bytes smaller (0x320 vs 0x328); 35 words differ (first +0x50)
+static inline BOOL Unkov003_020f4d64InRect(s32 x, s32 y, s32 l, s32 t, s32 w, s32 h) {
+    if (x >= l && x < l + w && y >= t && y < t + h) {
+        return TRUE;
+    }
+    return FALSE;
+}
+static inline BOOL Unkov003_020f4d64InRectRef(const s32 &x, const s32 &y, s32 l, s32 t, s32 w, s32 h) {
+    if (x >= l && x < l + w && y >= t && y < t + h) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 s32 func_ov003_020f4d64(struct Unkov003_020f4d64Z *a0, struct Unkov003_020f4d64Y *a1, struct Unkov003_020f4d64X *a2,
                         s32 a3, s32 a4, s32 a5) {
     s32 v1;
@@ -1539,58 +1547,32 @@ s32 func_ov003_020f4d64(struct Unkov003_020f4d64Z *a0, struct Unkov003_020f4d64Y
         v4 = (s32) ((((s64) v4 * 0x1800) + 0x800) >> 12);
     }
     v5 = v4 << 1;
-    v6 = a1->mUnk_00;
-    if (v6 >= 0x40000 && v6 < 0xc0000 && (v7 = a1->mUnk_04) >= 0x40000 && v7 < 0x80000) {
-        v8 = 1;
-    } else {
-        v8 = 0;
-    }
-    if (v8 != 0) {
-        v9 = (0x100 - v5 << 0xc) + (v4 << 0xc);
-        v10 = (0xc0 - v5 << 0xc) + (v4 << 0xc);
+    s32 m = v4 << 0xc;
+    s32 w = (0x100 - v5) << 0xc;
+    s32 h = (0xc0 - v5) << 0xc;
+    if (Unkov003_020f4d64InRectRef(a1->mUnk_00, a1->mUnk_04, 0x40000, 0x40000, 0x80000, 0x40000)) {
         for (v11 = 0; v11 < 4; v11++) {
-            v12 = (*(struct Unkov003_020f4d64V *) &data_020c20bc).mUnk_04 *
-                      (*(struct Unkov003_020f4d64V *) &data_020c20bc).mUnk_00 +
-                  (*(struct Unkov003_020f4d64V *) &data_020c20bc).mUnk_08;
-            (*(struct Unkov003_020f4d64V *) &data_020c20bc).mUnk_00 = v12;
-            v13 = (u16) (v12 >> 0x10) >> 4 << 1;
+            v13 = MATH_Rand16_i(((struct Unk020c20bc *) &data_020c20bc), 0) >> 4 << 1;
             v14 = (*(struct Unkov003_020f4d64W *) &data_0209cb44).mUnk_02[v13];
             v15 = (*(struct Unkov003_020f4d64W *) &data_0209cb44).mUnk_00[v13];
             v16 = a1->mUnk_00 + (s32) (((s64) v14 * v1 + 0x800) >> 12);
             v17 = a1->mUnk_04 + (s32) (((s64) v15 * v1 + 0x800) >> 12);
-            if (v16 >= v4 << 0xc && v16 < v9 && v17 >= v4 << 0xc && v17 < v10) {
-                v18 = 1;
-            } else {
-                v18 = 0;
-            }
-            if (v18 != 0) {
+            if (Unkov003_020f4d64InRect(v16, v17, m, m, w, h)) {
                 v2->mUnk_00 = v16 >> 0xc;
                 v2->mUnk_04 = v3->mUnk_4a + (v17 >> 0xc);
                 return 1;
             }
         }
     } else {
-        v19 = (0x100 - v5 << 0xc) + (v4 << 0xc);
-        v20 = (0xc0 - v5 << 0xc) + (v4 << 0xc);
         for (v21 = 0; v21 < 4; v21++) {
-            v22 = (*(struct Unkov003_020f4d64V *) &data_020c20bc).mUnk_04;
-            v23 = (*(struct Unkov003_020f4d64V *) &data_020c20bc).mUnk_08;
-            v24 = v23 + v22 * (*(struct Unkov003_020f4d64V *) &data_020c20bc).mUnk_00;
-            v25 = v23 + v22 * v24;
-            (*(struct Unkov003_020f4d64V *) &data_020c20bc).mUnk_00 = v25;
-            v26 = ((s32(*)(...)) FX_Atan2Idx)(((u16) (u16) (v25 >> 0x10 >> 0xa) + 0x40 << 0xc) - a1->mUnk_04,
-                                              ((u16) (u16) (v24 >> 0x10 >> 9) + 0x40 << 0xc) - a1->mUnk_00) >>
-                  4 << 1;
+            s32 tx = MATH_Rand16_i(&data_020c20bc, 0x80) + 0x40;
+            s32 ty = MATH_Rand16_i(&data_020c20bc, 0x40) + 0x40;
+            v26 = ((s32(*)(...)) FX_Atan2Idx)((ty << 0xc) - a1->mUnk_04, (tx << 0xc) - a1->mUnk_00) >> 4 << 1;
             v27 = (*(struct Unkov003_020f4d64W *) &data_0209cb44).mUnk_02[v26];
             v28 = (*(struct Unkov003_020f4d64W *) &data_0209cb44).mUnk_00[v26];
             v29 = a1->mUnk_00 + (s32) (((s64) v27 * v1 + 0x800) >> 12);
             v30 = a1->mUnk_04 + (s32) (((s64) v28 * v1 + 0x800) >> 12);
-            if (v29 >= v4 << 0xc && v29 < v19 && v30 >= v4 << 0xc && v30 < v20) {
-                v31 = 1;
-            } else {
-                v31 = 0;
-            }
-            if (v31 != 0) {
+            if (Unkov003_020f4d64InRect(v29, v30, m, m, w, h)) {
                 v2->mUnk_00 = v29 >> 0xc;
                 v2->mUnk_04 = v3->mUnk_4a + (v30 >> 0xc);
                 return 1;

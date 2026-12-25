@@ -180,18 +180,17 @@ struct Unk0201071cZ {
 
 s32 func_02011598(...);
 
-// non-matching: regs, sched: 57 words differ (first +0x8)
+// non-matching: regs, sched: 30 words differ (first +0x2c): x/y load order and v3/v6 registers
 void func_0201071c(struct Unk0201071c_4 *a0) {
     struct Unk0200fe58_2 *v1;
     s32 v2;
     struct Unk0200fe58C_2 *v3;
+    s32 v10;
     s32 v4;
-    s32 *v5;
     struct Unk0201071cF_2 *v6;
     s32 v7;
     struct Unk0201071cZ *v8;
     s32 v9;
-    s32 v10;
     u32 v11;
     s32 v12;
     s32 v13;
@@ -208,16 +207,15 @@ void func_0201071c(struct Unk0201071c_4 *a0) {
     v2 = a0->mUnk_10;
     if (v2 != 0 && (v3 = ((struct Unk0200fe58C_2 * (*) (...)) func_0200fe58)(v1, v2))) {
         v4 = a0->mUnk_42;
-        v5 = v3->mUnk_0c;
         v6 = v3->mUnk_08[v4];
-        v7 = v5 ? v5[v4] : 0;
+        v7 = v3->mUnk_0c ? v3->mUnk_0c[v4] : 0;
         if (!v6) {
             return;
         }
         v8 = (Unk0201071cZ *) (((UnkVirtuals *) a0)->func_v11());
-        v9 = v8->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + a0->mUnk_4c);
         v10 = v8->mUnk_00 + a0->mUnk_44 >> 0xc;
-        func_02011598(&a0->mUnk_148, v10, v9 >> 0xc, ((UnkVirtuals *) a0)->func_v21(v9), v6, v7, a0->mUnk_144);
+        v9 = v8->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + a0->mUnk_4c);
+        func_02011598(&a0->mUnk_148, v10, v9 >> 0xc, ((UnkVirtuals *) a0)->func_v21(), v6, v7, a0->mUnk_144);
         v11 = a0->mUnk_13c;
         v12 = a0->mUnk_68;
         if (v11 < 0x1f) {
@@ -718,7 +716,6 @@ struct Unk0200fe6cB_3 {
 
 s32 func_02011884(...);
 
-// non-matching: regs: 1 word differs (first +0x34)
 void func_020108b8(struct Unk020108b8_8 *a0, s32 a1, s32 a2) {
     s32 *v1;
     struct Unk0200fe6cB_3 *v2;
@@ -728,8 +725,8 @@ void func_020108b8(struct Unk020108b8_8 *a0, s32 a1, s32 a2) {
     }
     v1 = a0->mUnk_1c;
     if (v1) {
-        v2 = ((struct Unk0200fe6cB_3 * (*) (...)) func_0200fe6c)(v1, a1);
-        a0->mUnk_10 = (int) (v2);
+        a0->mUnk_10 = (int) ((struct Unk0200fe6cB_3 * (*) (...)) func_0200fe6c)(v1, a1);
+        v2 = (struct Unk0200fe6cB_3 *) a0->mUnk_10;
         if (v2) {
             func_02011884(&a0->mUnk_20, v2);
             a0->mUnk_18 = -1;

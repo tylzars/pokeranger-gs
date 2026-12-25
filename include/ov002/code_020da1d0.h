@@ -61,3 +61,12 @@ void func_ov002_020da430(struct Unkov002_020db5b4Y *a0);
 void func_ov002_020da5d4(struct Unkov002_020da5d4 *a0);
 void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2);
 void func_ov002_020dad98(struct UnkStruct_020dad98 *a0, s32 a1);
+
+struct Unkov002_02120b84B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+extern struct Unkov002_02120b84B data_ov002_02120b8c[10];
+extern struct Unkov002_02120b84B data_ov002_02120bdc[13];
+extern struct Unkov002_02120b84B *data_ov002_02120b84[2];

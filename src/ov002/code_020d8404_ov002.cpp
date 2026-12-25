@@ -1,3 +1,4 @@
+#include "main/code_0205c3a4.h"
 #include "ov002/code_020d8404_ov002.h"
 #include "code_0208d024.h"
 #include "main/code_02000b98.h"
@@ -1340,14 +1341,8 @@ struct Unkov002_020d8b24X {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size: 8 bytes larger (0x34 vs 0x2c); 11 words differ (first +0x0)
 void func_ov002_020d8b24(s32 a0, s32 a1, s32 a2) {
-    (*(struct Unkov002_020d8b24X *) &data_020bd32c)
-        .mUnk_00->mUnk_1df8[(*(struct Unkov002_020d8b24X *) &data_020bd32c).mUnk_04]
-        .mUnk_00 = a1;
-    (*(struct Unkov002_020d8b24X *) &data_020bd32c)
-        .mUnk_00->mUnk_1df8[(*(struct Unkov002_020d8b24X *) &data_020bd32c).mUnk_04]
-        .mUnk_02 = a2;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.Set(a1, a2);
 }
 
 s32 func_ov002_020d8b50(s32 a0) {

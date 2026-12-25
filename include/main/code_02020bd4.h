@@ -37,16 +37,14 @@ public:
     /* 0 */ u8 pad_00[0x28];
 };
 
-extern u8 data_020a2f18[];
 
 struct Unk02010668 *func_020212f8(s32 a0, s32 a1, s32 a2);
-s32 func_02021334(s32 a0);
-struct Unk02021350Y *func_02021350(struct Unk02021350Y *a0);
 s32 func_02021658(void);
 s32 func_02021660(void);
 s32 func_02021668(void);
 s32 func_02021670(void);
 void func_02021678(s32 a0);
+extern s32 (*data_020a2f18[5])(void);
 void **func_02021698(void **a0);
 void *func_020216b8(void *a0);
 struct Unk02021700B *func_02021700(void *a0);

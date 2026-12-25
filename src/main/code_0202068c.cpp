@@ -266,7 +266,6 @@ s32 func_02020d10(...);
 s32 func_02020d30(...);
 s32 func_02020aa8(...);
 
-// non-matching: size: 4 bytes smaller (0xb0 vs 0xb4); 4 words differ (first +0x24)
 void func_02020abc(struct Unk0201fd68_3 *a0) {
     struct Unk0201fd68I *v1;
     struct Unk0201fd68I *v2;
@@ -275,7 +274,7 @@ void func_02020abc(struct Unk0201fd68_3 *a0) {
 
     a0->mUnk_3000.mUnk_500 = a0->mUnk_3000.mUnk_534 = 0;
     v1 = a0->mUnk_3000.mUnk_4fc;
-    ((UnkVirtuals *) v1)->func_v5(1, 0);
+    ((UnkVirtuals *) v1)->func_v5(1 << a0->mUnk_3000.mUnk_500, 0);
     func_02020d10(a0, 0);
     func_02020d30(a0, 0);
     v2 = a0->mUnk_3000.mUnk_4fc;

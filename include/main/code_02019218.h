@@ -45,14 +45,13 @@ struct Unk020a2ab8 {
     /* 134 */ s32 mUnk_134;
 };
 
-extern struct Unk020a2ab8 data_020a2ab8;
+extern s32 data_020a2ab8[];
 extern s32 data_020a2bec[];
 
 void func_02019218(struct Unk02019218 *a0, s32 a1, struct Unk0200ac1c *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 struct Unk0200ac1c *func_02019348(struct Unk0201973c *a0, s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 s32 func_0201973c(struct Unk0201973c *a0);
 s32 func_02019abc(s32 a0);
-struct Unk02019b54Z *func_02019b54(struct Unk02019b54Z *a0);
 void *func_02019b88(void *a0);
 void func_02019ba4(struct Unk02019ba4 *a0, u32 a1);
 void func_02019bec(struct Unk02019bec *a0);

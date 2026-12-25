@@ -10,6 +10,8 @@
 #include "main/code_0202b3ec.h"
 #include "main/code_0203ed84.h"
 #include "unk_virtuals.h"
+#include "main/code_02023f64.h"
+#include "fx_mtx44.h"
 
 u8 data_020a4954[4] = "MPK";
 u8 data_020a4958[4] = "MLY";
@@ -361,25 +363,11 @@ struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1) {
     return 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x44 vs 0x48); 9 words differ (first +0x8)
 struct Unk020400b0B *func_020400b0(struct Unk020400b0 *a0, s32 a1) {
-    struct Unk020400b0B *v4;
-    struct Unk020400b0B *v3;
-    s32 v2;
-    s32 v1;
-
-    v1 = a0->mUnk_04;
-    v2 = 0;
-    if (v1 > 0) {
-        v3 = a0->mUnk_08;
-        v4 = v3;
-        do {
-            if (a1 == v4->mUnk_0e) {
-                return &v3[v2];
-            }
-            v2++;
-            v4++;
-        } while (v2 < v1);
+    for (s32 i = 0; i < a0->mUnk_04; i++) {
+        if (a1 == a0->mUnk_08[i].mUnk_0e) {
+            return &a0->mUnk_08[i];
+        }
     }
     return 0;
 }
@@ -562,15 +550,9 @@ void func_020403d0(UnkStruct_02040268 *a0, s32 a1, s32 a2) {
     v1[a1].mUnk_00[a2] = 0;
 }
 
-// non-matching: size: 28 bytes larger (0x148 vs 0x12c); 30 words differ (first +0xbc)
 void func_020403f8(struct Unk020400b0 *a0, s32 a1, s32 a2, s16 *a3, s16 *a4) {
     struct Unk020400b0B *v1;
-    u32 v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
     struct Unk020403f8Y b0;
 
     v1 = func_020400b0(a0, a1);
@@ -582,26 +564,11 @@ void func_020403f8(struct Unk020400b0 *a0, s32 a1, s32 a2, s16 *a3, s16 *a4) {
     if (a2 == 0) {
         return;
     }
-    v2 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    v3 = (a2 - 1) * 0x2d + (u16) ((u32) ((v2 >> 0x10) * 0x28) >> 0x10);
-    v4 = data_0209cb44[(u16) ((v3 << 0x10) / 0x168) >> 4 << 1];
-    v5 = data_0209cb44[((u16) ((v3 << 0x10) / 0x168) >> 4 << 1) + 1];
-    data_020c20bc.mUnk_00 = v2;
-    func_02070dfc(&b0, v4, v5);
-    v6 = b0.mUnk_00;
-    *a3 = *a3 +
-          (((u32) ((v6 << 0x10) + 0x800) >> 0xc |
-            (s32) ((((s64) ((v6 >> 0x1f << 0x10) | (u32) v6 >> 0x10) << 32 | (u32) 0x800) + (u64) (u32) (v6 << 0x10)) >>
-                   32)
-                << 0x14) >>
-           0xc);
-    v7 = b0.mUnk_04;
-    *a4 = *a4 +
-          (((u32) ((v7 << 0x10) + 0x800) >> 0xc |
-            (s32) ((((s64) ((v7 >> 0x1f << 0x10) | (u32) v7 >> 0x10) << 32 | (u32) 0x800) + (u64) (u32) (v7 << 0x10)) >>
-                   32)
-                << 0x14) >>
-           0xc);
+    v3 = (a2 - 1) * 0x2d + MATH_Rand16_i(&data_020c20bc, 0x28);
+    u16 r = (v3 << 0x10) / 0x168;
+    func_02070dfc(&b0, data_0209cb44[(r >> 4) * 2], data_0209cb44[(r >> 4) * 2 + 1]);
+    *a3 += FX_Mul(b0.mUnk_00, 0x10000) >> 12;
+    *a4 += FX_Mul(b0.mUnk_04, 0x10000) >> 12;
 }
 
 s32 UnkStruct_02040268::func_v0() {

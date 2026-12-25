@@ -58,12 +58,8 @@ public:
 };
 
 struct Unk02040e90B : public Unk0200a910 {
-    Unk02040e90B() {
-        func_0200a82c(this);
-    }
-    ~Unk02040e90B() {
-        func_0200a854(this);
-    }
+    Unk02040e90B() {}
+    ~Unk02040e90B() {}
 };
 
 class UnkStruct_02040e90 {

@@ -17,6 +17,15 @@ struct Unk020bd32cB {
     /* 0 */ char mUnk_00[0x20];
 };
 
+struct Unk020bd32cPair {
+    u16 x;
+    u16 y;
+    void Set(s32 a, s32 b) {
+        x = a;
+        y = b;
+    }
+};
+
 struct Unk020bd32cA {
     BOOL func_ov002_020d1cec_inline(s32 a) {
         return (mUnk_1df0 & (1 << a)) != 0;
@@ -78,7 +87,9 @@ struct Unk020bd32cA {
     /* 1af0 */ s32 mUnk_1af0;
     /* 1af4 */ s32 mUnk_1af4;
     /* 1af8 */ s32 mUnk_1af8;
-    /* 1afc */ u8 pad_1afc[0x1ec];
+    /* 1afc */ u8 pad_1afc[0x19a];
+    /* 1c96 */ u8 mUnk_1c96[0x20];
+    /* 1cb6 */ u8 pad_1cb6[0x32];
     /* 1ce8 */ u32 mUnk_1ce8;
     /* 1cec */ u32 mUnk_1cec;
     /* 1cf0 */ u8 pad_1cf0[0xc8];
@@ -93,7 +104,7 @@ struct Unk020bd32cA {
     /* 1def */ u8 mUnk_1def;
     /* 1df0 */ u32 mUnk_1df0;
     /* 1df4 */ s32 mUnk_1df4;
-    /* 1df8 */ u8 pad_1df8[0x4];
+    /* 1df8 */ Unk020bd32cPair mUnk_1df8;
     /* 1dfc */ u16 mUnk_1dfc;
     /* 1dfe */ u8 pad_1dfe[0x2];
     /* 1e00 */ s32 mUnk_1e00;

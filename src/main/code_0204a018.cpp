@@ -307,15 +307,14 @@ s32 func_0204a5ec(void) {
     return 0;
 }
 
-// non-matching: regs, order: 58 words differ (first +0x4)
+static inline s32 WhStartDataSharing(void) {
+    u16 aidBitmap = 0xf;
+    return WM_StartDataSharing(&data_020baa20, 0xd, aidBitmap, 0x68, 1);
+}
+
 void func_0204a658(WirelessMessage *a0) {
-    s32 v1;
-    s32 v3;
+    s32 v1 __attribute__((aligned(4)));
     s32 v4;
-    s32 (*v5)(...);
-    s32 v6;
-    s32 (*v7)(...);
-    s32 (*v8)(...);
 
     v1 = a0->mResultCode;
     if (v1 != 0) {
@@ -327,52 +326,46 @@ void func_0204a658(WirelessMessage *a0) {
         return;
     }
     switch (a0->mState) {
-        case 0xb:
-            return;
-        case 0xc:
-            return;
-        case 0xd:
-            return;
         case 0xa:
-            v3 = data_020ba620.mUnk_18;
-            if (v3 == 3) {
-                v6 = data_020ba620.mUnk_20;
-                if (v6 == 6) {
+            if (data_020ba620.mUnk_18 == 3) {
+                if (data_020ba620.mUnk_20 == 6) {
                     return;
                 }
-                if (v6 == 4) {
+                if (data_020ba620.mUnk_20 == 4) {
                     if (func_0204a79c() != 0) {
                         return;
                     }
-                    v7 = data_020ba620.mUnk_1c;
-                    if (v7 != 0) {
-                        v7(data_020a59b8);
+                    if (data_020ba620.mUnk_1c != 0) {
+                        data_020ba620.mUnk_1c(data_020a59b8);
                     }
                     func_0204b27c();
                     return;
                 }
-            } else if (v3 == 5) {
-                v4 = WM_StartDataSharing(&data_020baa20, 0xd, 0xf, 0x68, 1);
+            } else if (data_020ba620.mUnk_18 == 5) {
+                v4 = WhStartDataSharing();
                 if (v4 != 0) {
                     func_020497f0(v4);
                     func_0204b27c();
                     return;
                 }
-                v5 = data_020ba620.mUnk_1c;
-                if (v5 != 0) {
-                    v5(data_020a59e0);
+                if (data_020ba620.mUnk_1c != 0) {
+                    data_020ba620.mUnk_1c(data_020a59e0);
                 }
                 func_0204978c(5);
                 return;
             }
             func_0204978c(4);
             return;
+        case 0xb:
+        default:
+            if (data_020ba620.mUnk_1c != 0) {
+                data_020ba620.mUnk_1c(data_020a57a0, a0->mState);
+            }
+            break;
+        case 0xc:
+        case 0xd:
+            return;
     }
-    v8 = data_020ba620.mUnk_1c;
-    if (v8 == 0) {
-        return;
-    }
-    v8(data_020a57a0, a0->mState);
 }
 
 s32 func_0204a79c(void) {
@@ -510,13 +503,16 @@ s32 func_0204a9cc(void) {
 
 void func_0204a9dc(void *a0) {}
 
-// non-matching: regs: 6 words differ (first +0x18)
+static inline u32 OS_GetVBlankCount(void) {
+    return *(volatile u32 *) 0x27ffc3c;
+}
+
 s32 func_0204a9e0(void) {
     s32 v1;
     struct Unk0204a9e0Z b0;
 
     OS_GetMacAddress(&b0);
-    data_020ba620.mUnk_38 = (b0.mUnk_04 + (b0.mUnk_02 + (*(volatile s32 *) 0x27ffc3c + b0.mUnk_00))) * 0x10dcd + 0x3039;
+    data_020ba620.mUnk_38 = (b0.mUnk_00 + OS_GetVBlankCount() + b0.mUnk_02 + b0.mUnk_04) * 0x10dcd + 0x3039;
     data_020ba620.mUnk_06 = 0;
     data_020ba620.mUnk_0e = 0x65;
     func_0204978c(3);

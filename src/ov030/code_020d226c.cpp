@@ -244,7 +244,9 @@ s32 func_ov030_020d226c(UnkStruct_ov030_020d0a8c *a0, struct Unkov030_020d226cX 
     return v3;
 }
 
-// non-matching: size, frame: 29 words differ (first +0x1cc)
+struct Unkov030_020d27dcV {
+    s32 x, y;
+};
 void func_ov030_020d27dc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -264,8 +266,8 @@ void func_ov030_020d27dc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v16;
     s32 v17;
     s32 v18;
-    u8 b0[8];
     u8 b8[8];
+    u8 b0[8];
 
     v1 = *(s32 *) ((u8 *) a0 + 0x1b1ac);
     v2 = 0;
@@ -344,18 +346,20 @@ void func_ov030_020d27dc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         func_020139a0((struct Unk020139a0 *) ((s32) a0 + 0x1b1ac), (struct Unk020139a0B *) ((s32) b8), a4);
         func_ov030_020d1ecc((struct Unkov030_020d1ecc *) a0, *(s32 *) ((u8 *) a0 + 0x1b1fc) << 2);
         if (*(s32 *) ((u8 *) a0 + 0x1b200) != 0) {
-            *(s32 *) ((u8 *) b8) = *(s32 *) ((u8 *) a0 + 0x1afd8);
-            *(s32 *) ((u8 *) b8 + 4) = *(s32 *) ((u8 *) a0 + 0x1afdc);
-            v15 = *(s32 *) ((u8 *) a0 + 0x1b1fc) << 0x12;
-            v16 = *(s32 *) ((u8 *) a0 + 0x1b200) << 0xc;
-            *(s32 *) ((u8 *) b8 + 4) = (s32) ((((s64) v15 << 0xc) / (s64) v16)) + 0x38000;
+            struct Unkov030_020d27dcV *p = ((struct Unkov030_020d27dcV *) ((u8 *) a0 + 0x1afd8));
+            *(s32 *) b8 = *(s32 *) ((u8 *) a0 + 0x1afd8);
+            *(s32 *) (b8 + 4) = p->y;
+            *(s32 *) ((u8 *) b8 + 4) = (s32) (((s64) (*(s32 *) ((u8 *) a0 + 0x1b1fc) << 0x12) << 0xc) /
+                                              (s64) (*(s32 *) ((u8 *) a0 + 0x1b200) << 0xc)) +
+                                       0x38000;
             func_020139a0((struct Unk020139a0 *) ((s32) a0 + 0x1afd4), (struct Unk020139a0B *) ((s32) b8), a4);
         }
         data_020b617c.func_0202208c(0xf2);
     }
     v17 = *(s32 *) ((u8 *) a0 + 0x1b1f8);
     v18 = *(s32 *) ((u8 *) a0 + 0x1b1f4);
-    if (v18 + (v17 << 2) == v8) {
+    s32 sum = v18 + (v17 << 2);
+    if (sum == v8) {
         return;
     }
     *(s32 *) ((u8 *) b0) = (v18 + (v18 << 1) << 0x10) + 0x17000;
@@ -384,25 +388,14 @@ void func_ov030_020d2ad0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
     } while (v3 < a7);
 }
 
-// non-matching: regs, sched: 22 words differ (first +0x4)
 s32 func_ov030_020d2b4c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    v1 = ((s32(*)(...)) func_0200d52c)(a1 + 0x20);
-    v2 = 0;
-    if (a7 <= 0) {
-        return v1;
+    s32 v1 = ((s32(*)(...)) func_0200d52c)(a1 + 0x20);
+    u16 *s = (u16 *) v1 + (a2 + (a3 << 5));
+    u16 *d = (u16 *) v1 + ((a5 << 5) + a4);
+    for (s32 i = 0; i < a7; i++) {
+        v1 = ((s32(*)(...)) MIi_CpuCopy16)(s + i * 0x20, d + i * 0x20, a6 << 1);
     }
-    v3 = a6 << 1;
-    do {
-        v4 = ((s32(*)(...)) MIi_CpuCopy16)(v1 + (a2 + (a3 << 5) << 1) + (v2 * 0x20 << 1),
-                                           v1 + (a4 + (a5 << 5) << 1) + (v2 * 0x20 << 1), v3);
-        v2++;
-    } while (v2 < a7);
-    return v4;
+    return v1;
 }
 
 UnkStruct_020d0a8c::~UnkStruct_020d0a8c() {

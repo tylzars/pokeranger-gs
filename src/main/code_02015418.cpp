@@ -582,31 +582,13 @@ void UnkStruct_0201461c::func_02016020(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 }
 
 void func_02016040(void) {
-    UnkStruct_0201a78c *v1;
-
-    v1 = (UnkStruct_0201a78c *) func_02001164(0xe4);
-    if (v1 == 0) {
-        return;
-    }
-    func_0201a78c(v1);
+    new UnkStruct_0201a78c;
 }
 
 void func_0201605c(void) {
-    UnkStruct_0201aa50 *v1;
-
-    v1 = (UnkStruct_0201aa50 *) func_02001164(0x6c);
-    if (v1 == 0) {
-        return;
-    }
-    func_0201aa50(v1);
+    new UnkStruct_0201aa50;
 }
 
 void func_02016078(void) {
-    UnkStruct_0201ae68 *v1;
-
-    v1 = (UnkStruct_0201ae68 *) func_02001164(0xe0);
-    if (v1 == 0) {
-        return;
-    }
-    func_0201ae68(v1);
+    new UnkStruct_0201ae68;
 }

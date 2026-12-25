@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020652dc.h"
 #include "main/code_02012314.h"
 #include "ov025/code_020d1a34_ov025.h"
 
@@ -74,7 +75,7 @@ struct Unkov025_020d0c84Z {
 
 extern u8 data_ov025_020d27bc[];
 extern u8 data_ov025_020d2824[];
-extern u8 data_ov025_020d28a8[];
+extern Unk020c20cc data_ov025_020d28a8[54];
 extern struct Unkov025_020d2b10 data_ov025_020d2b10;
 extern UnkStruct_020d0890 data_ov025_020d2b28;
 extern struct Unk0200e724Z data_ov025_020d2c04;
@@ -99,3 +100,14 @@ s32 func_ov025_020d0b50(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d0bf4(s32 *a0);
 s32 func_ov025_020d0c44(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d0c84(struct Unkov025_020d0b0c *a0);
+
+struct Unkov025_020d0cdc;
+struct Unkov025_020d0d30;
+
+/* script system calls */
+s32 func_ov025_020d0ab8(s32 *a0);
+s32 func_ov025_020d0b7c(void);
+s32 func_ov025_020d0ba8(s32 *a0);
+s32 func_ov025_020d0bd0(void);
+s32 func_ov025_020d0cdc(struct Unkov025_020d0cdc *a0);
+s32 func_ov025_020d0d30(struct Unkov025_020d0d30 *a0);

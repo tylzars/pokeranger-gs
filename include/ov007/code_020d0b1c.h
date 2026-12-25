@@ -17,9 +17,7 @@ struct Unk020b7920 {
 };
 
 struct UnkStruct_ov007_020d00c0A : public UnkStruct_0201fa34 {
-    UnkStruct_ov007_020d00c0A() {
-        func_0201fa34(this);
-    }
+    UnkStruct_ov007_020d00c0A() {}
 };
 
 struct UnkStruct_ov007_020d00c0B {
@@ -31,9 +29,7 @@ struct UnkStruct_ov007_020d00c0B {
 };
 
 struct UnkStruct_ov007_020d00c0C : public Unk0200a910 {
-    UnkStruct_ov007_020d00c0C() {
-        func_0200a82c(this);
-    }
+    UnkStruct_ov007_020d00c0C() {}
 };
 
 class UnkStruct_ov007_020d00c0 : public UnkStruct_020a2738 {

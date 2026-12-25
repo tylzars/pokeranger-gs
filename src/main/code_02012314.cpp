@@ -33,7 +33,6 @@ s32 func_02012314(struct Unk02012214 *a0, u32 a1) {
     return (a0->mUnk_18 + 2)[v2];
 }
 
-// non-matching: order: 3 words differ (first +0xac)
 s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
     s32 v1;
     s32 v2;
@@ -72,8 +71,6 @@ s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
             break;
         case 3:
             switch (v4) {
-                case 1:
-                    break;
                 case 0xa:
                     v5 = (u32) (a1 + 1) >> 1 & 3;
                     switch (v5) {
@@ -111,6 +108,9 @@ s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
                         v3 = 1;
                     }
                     break;
+                case 1:
+                    v2 = 0;
+                    break;
                 case 4:
                     v2 = (u32) (a1 + 1) >> 1 & 1;
                     break;
@@ -129,8 +129,6 @@ s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
             break;
         case 4:
             switch (v4) {
-                case 1:
-                    break;
                 case 0xa:
                     if ((a1 & 4) != 0) {
                         v3 = 1;
@@ -145,6 +143,9 @@ s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
                     if ((a1 & 2) != 0) {
                         v3 = 1;
                     }
+                    break;
+                case 1:
+                    v2 = 0;
                     break;
                 case 2:
                     v2 = a1 >> 2;
@@ -168,8 +169,6 @@ s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
             break;
         case 7:
             switch (v4) {
-                case 1:
-                    break;
                 case 0xa:
                     switch (a1) {
                         case 0:
@@ -206,6 +205,9 @@ s32 func_0201238c(struct Unk02012214 *a0, u32 a1, s16 *a2) {
                         v2 = 1;
                         v3 = 1;
                     }
+                    break;
+                case 1:
+                    v2 = 0;
                     break;
                 case 2:
                     switch (a1) {
@@ -899,41 +901,23 @@ struct Unk02012f04_2 *func_02012f04(struct Unk02012f04_2 *a0, struct Unk02012f04
     return a0;
 }
 
-// non-matching: size: 20 bytes larger (0x8c vs 0x78); 5 words differ (first +0x60)
 s32 func_02012f54(struct Unk02012f04_2 *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    u32 v3;
-    struct Unk02012f04B_2 *v4;
+    s32 v1 = a0->mUnk_04;
+    s32 v2 = 0;
 
-    v1 = a0->mUnk_04;
-    v2 = 0;
     if (v1 >= 0) {
-        v3 = v1 + 1;
+        u32 v3 = v1 + 1;
         v2 = a0->mUnk_00->mUnk_08[v1];
         a0->mUnk_04 = v3;
-        v4 = a0->mUnk_00;
-        if (v3 < v4->mUnk_04) {
-            for (;;) {
-                switch (v4->mUnk_08[v3]) {
-                    case 0:
-                        v3 = a0->mUnk_04 + 1;
-                        a0->mUnk_04 = v3;
-                        v4 = a0->mUnk_00;
-                        if (v3 < v4->mUnk_04) {
-                            continue;
-                        }
-                        a0->mUnk_04 = -1;
-                        break;
-                        break;
-                }
-                if (v3 < v4->mUnk_04) {
-                    break;
-                }
-                a0->mUnk_04 = -1;
+        struct Unk02012f04B_2 *v4;
+        for (v4 = a0->mUnk_00; v3 < v4->mUnk_04; v4 = a0->mUnk_00) {
+            if (v4->mUnk_08[v3] != 0) {
                 break;
             }
-        } else {
+            v3 = a0->mUnk_04 + 1;
+            a0->mUnk_04 = v3;
+        }
+        if (v3 >= *(const u32 *) &v4->mUnk_04) {
             a0->mUnk_04 = -1;
         }
     }

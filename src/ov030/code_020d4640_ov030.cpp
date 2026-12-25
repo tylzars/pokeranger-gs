@@ -506,24 +506,15 @@ s32 UnkStruct_020d5cb4::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return mUnk_c08 + 1;
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x48 vs 0x50); 13 words differ (first +0x0)
+// non-matching: regs: 8 words differ (first +0x18); r2 and r3 swapped in the loop
 void func_ov030_020d5038(struct Unkov030_020d5038 *a0, struct Unkov030_020d5038B *a1, s32 a2) {
-    s32 v1;
-    u32 v2;
-    s32 v3;
-
-    v1 = a2 + 1;
-    a0->mUnk_c08 = v1;
-    v2 = 0;
-    if (v1 == 0) {
-        return;
+    a0->mUnk_c08 = a2 + 1;
+    for (u32 i = 0; i < a0->mUnk_c08; i++) {
+        s32 x = ((u8 *) a1)[i * 2];
+        s32 y = ((u8 *) a1)[i * 2 + 1];
+        a0->mUnk_0c[i].mUnk_00 = x << 0xc;
+        a0->mUnk_0c[i].mUnk_04 = y << 0xc;
     }
-    do {
-        v3 = a1[v2].mUnk_01;
-        a0->mUnk_0c[v2].mUnk_00 = a1[v2].mUnk_00 << 0xc;
-        a0->mUnk_0c[v2].mUnk_04 = v3 << 0xc;
-        v2++;
-    } while (v2 < a0->mUnk_c08);
 }
 
 struct Unkov030_020d5088B {
@@ -640,7 +631,13 @@ struct Unkov030_020d51f0Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched: 10 words differ (first +0x64)
+static inline void set020d51f0(struct Unkov030_020d51f0Z *p, s32 x, s32 y) {
+    p->mUnk_00 = x;
+    p->mUnk_04 = y;
+}
+static inline s32 mode020d51f0() {
+    return *(volatile s32 *) 0x4000000 & 0x300010;
+}
 void func_ov030_020d51f0(struct Unkov030_020d51f0 *a0, struct Unkov030_020d51f0B *a1) {
     s32 v1;
     s32 v2;
@@ -661,8 +658,6 @@ void func_ov030_020d51f0(struct Unkov030_020d51f0 *a0, struct Unkov030_020d51f0B
     a0->mUnk_c2c = v3;
     a0->mUnk_c30 = sp0.mUnk_04;
     ((s32(*)(...)) func_0203ed2c)(a0);
-    sp0.mUnk_04 = v1 + 0x3000;
-    sp0.mUnk_00 = v2 + 0xc000;
-    ((s32(*)(...)) func_0200b91c)(a0->mUnk_c40, *(volatile s32 *) 0x4000000 & 0x300010,
-                                  ((struct Unk020aa7d4_4 *) &data_020aa7d4), &sp0);
+    set020d51f0(&sp0, v2 + 0xc000, v1 + 0x3000);
+    ((s32(*)(...)) func_0200b91c)(a0->mUnk_c40, mode020d51f0(), ((struct Unk020aa7d4_4 *) &data_020aa7d4), &sp0);
 }

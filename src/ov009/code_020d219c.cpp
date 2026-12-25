@@ -1,4 +1,6 @@
 #include "ov009/code_020d219c.h"
+#include "main/code_02016000.h"
+#include "main/code_0205c3a4.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0200910c.h"
 #include "main/code_02009e6c.h"
@@ -95,15 +97,15 @@ struct Unkov009_020d2580Y {
 extern s32 data_ov009_020d33c0[];
 extern s32 data_ov009_020d3fd4[];
 
-// non-matching: size, frame: 4 bytes smaller (0x14c vs 0x150); 36 words differ (first +0x0)
+#include "main/code_02016000.h"
+#include "main/code_0205c3a4.h"
 void func_ov009_020d2580(struct Unkov009_020d2580Z *a0) {
     s32 v1;
 
     ((s32(*)(...)) func_02017c64)(a0->mUnk_20, 0);
     v1 = a0->mUnk_23ec[((s32(*)(...)) func_02017cc0)(a0->mUnk_20)];
     a0->mUnk_2530 = v1;
-    *(u8 *) ((u8 *) (*(struct Unkov009_020d2580Y *) &data_020bd32c).mUnk_00 +
-             ((*(struct Unkov009_020d2580Y *) &data_020bd32c).mUnk_04 << 2) + v1 + 0x1c95) = 2;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[a0->mUnk_2530 - 1] = 2;
     a0->mUnk_2534 = data_ov009_020d33c0[a0->mUnk_2530 << 1];
     ((s32(*)(...)) func_02016d6c)(a0->mUnk_20, 0, 1, 0);
     ((s32(*)(...)) func_02016d6c)(a0->mUnk_20, 0, 2, 0);
@@ -178,7 +180,7 @@ void func_ov009_020d29cc(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
         return;
     }
     a0->mUnk_253c.mUnk_00 = 7;
-    a0->mUnk_253c.func_0200a8b8(a0->mUnk_253c.mUnk_04, a1, 0);
+    a0->mUnk_253c.func_0200a8b8(&a0->mUnk_253c.mUnk_04, a1, 0);
     DC_StoreAll();
     a0->mUnk_253c.func_0200a910(0, 0x6200000, 0);
     a0->mUnk_253c.func_0200a8e0();

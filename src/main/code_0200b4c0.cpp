@@ -372,41 +372,29 @@ struct Unk0200bcd8 {
     /* 1c */ s32 mUnk_1c;
 };
 
-// non-matching: size: 76 bytes larger (0x104 vs 0xb8); 38 words differ (first +0x20)
 void func_0200bcd8(struct Unk0200bcd8 *a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-
-    v1 = a3;
     if (a0->mUnk_0c != 0) {
         return;
     }
-    if (v1 != 0) {
+    if (a3 != 0) {
         a0->mUnk_1c = 0;
+    } else {
+        a3 = (*(s32(**)(...)) & data_020a9800)(a0->mUnk_14, 0, 0);
+        a0->mUnk_1c = 1;
+    }
+    if (a3 != 0) {
         ((s32(*)(...)) DC_StoreRange)(a0->mUnk_10, a0->mUnk_14);
         if (a2 != 0) {
-            ((s32(*)(...)) NNS_GfdRegisterNewVramTransferTask)(0, (u16) v1 << 3, a0->mUnk_10, a0->mUnk_14);
+            ((s32(*)(...)) NNS_GfdRegisterNewVramTransferTask)(0, (u16) a3 << 3, a0->mUnk_10, a0->mUnk_14);
         } else {
             ((s32(*)(...)) func_02076170)();
-            ((s32(*)(...)) func_020761cc)(a0->mUnk_10, (u16) v1 << 3, a0->mUnk_14);
+            ((s32(*)(...)) func_020761cc)(a0->mUnk_10, (u16) a3 << 3, a0->mUnk_14);
             ((s32(*)(...)) func_0207630c)();
         }
     } else {
-        v1 = (*(s32(**)(...)) & data_020a9800)(a0->mUnk_14, 0, 0);
-        a0->mUnk_1c = 1;
-        if (v1 != 0) {
-            ((s32(*)(...)) DC_StoreRange)(a0->mUnk_10, a0->mUnk_14);
-            if (a2 != 0) {
-                ((s32(*)(...)) NNS_GfdRegisterNewVramTransferTask)(0, (u16) v1 << 3, a0->mUnk_10, a0->mUnk_14);
-            } else {
-                ((s32(*)(...)) func_02076170)();
-                ((s32(*)(...)) func_020761cc)(a0->mUnk_10, (u16) v1 << 3, a0->mUnk_14);
-                ((s32(*)(...)) func_0207630c)();
-            }
-        } else {
-            ((s32(*)(...)) func_020793c0)();
-        }
+        ((s32(*)(...)) func_020793c0)();
     }
-    a0->mUnk_0c = v1;
+    a0->mUnk_0c = a3;
 }
 
 void func_0200bd90(void *a0, struct Unk0200bb78Y *a1, s32 a2) {

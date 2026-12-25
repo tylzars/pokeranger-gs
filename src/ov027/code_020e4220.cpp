@@ -44,6 +44,8 @@ struct Unkov027_020e3a00 {
 
 extern s32 data_ov027_020ea2ec[];
 
+const s32 data_ov027_020ea35c[66] = {0x10000f9, 0, 0x10000f9, 0, 0x10000f9, 2, 0x10000f9, 3, 0x10000f9, 4, 0x10000f9, 5, 0x10000f9, 6, 0x10000f9, 7, 0x10000f9, 0x24, 0x10000f9, 0x25, 0x10000f9, 0x28, 0x10000f9, 0x29, 0x10000f9, 0x2a, 0x10000f9, 0x4d, 0x10000f1, 1, 0x10000f1, 2, 0x10000f1, 3, 0x10000f1, 4, 0x10000f1, 5, 0x10000f1, 0, 0x10000f1, 6, 0x10000f1, 7, 0x10000f1, 8, 0x10000f1, 0, 0x10000f1, 0, 0x10000f1, 0, 0x10000f1, 1, 0x10000f1, 2, 0x10000f1, 3, 0x10000f1, 4, 0x10000f1, 5, 0x10000f1, 6, 0x10000f1, 6};
+
 // non-matching: size: 4 bytes smaller (0x9c vs 0xa0); 17 words differ (first +0xc)
 void func_ov027_020e4220(struct Unkov027_020e3a00 *a0, s32 a1, s32 a2) {
     s32 v1;
@@ -66,8 +68,8 @@ void func_ov027_020e42c0(struct Unkov027_020e42c0Z *a0, s32 a1) {
         return;
     }
     func_02016750((struct Unk02016750 *) a0->mUnk_04, 0, a0->mUnk_10,
-                  func_0200918c(a0->mUnk_08, (struct Unk02026704Y *) ((s32 *) data_ov027_020ea35c)[a1 << 1],
-                                ((s32 *) data_ov027_020ea35c)[(a1 << 1) + 1]),
+                  func_0200918c(a0->mUnk_08, (struct Unk02026704Y *) data_ov027_020ea35c[a1 << 1],
+                                data_ov027_020ea35c[(a1 << 1) + 1]),
                   0, 0, 1, 0, 0);
 }
 

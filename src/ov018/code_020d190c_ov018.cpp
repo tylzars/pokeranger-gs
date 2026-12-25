@@ -16,20 +16,20 @@ s32 _Z13func_0200918cPvP12Unk02026704Yi(...);
 s32 _Z13func_0201734cP12Unk02016c84Yiiii(...);
 s32 _Z13func_02016878P11Unk02016750iii(...);
 
-// non-matching: size, frame: 76 bytes larger (0x320 vs 0x2d4); 63 words differ (first +0x10)
+struct E190c {
+    s32 a;
+    s32 b;
+};
+struct T190c {
+    E190c m[8][2];
+};
+// non-matching: size, frame: 72 bytes larger (0x31c vs 0x2d4); 57 words differ (first +0xfc)
 void func_ov018_020d190c(void *a0, s32 a1, s32 a2) {
     s32 v1;
-    s32 v2;
-    s32 v3;
     s32 v4;
-    u8 sp14[4];
-    u8 sp18[124];
 
     v1 = *(s32 *) ((u8 *) a0 + 0x18);
-    v2 = (s32) sp14;
-    for (v3 = 8; v3 != 0; v3--) {
-        *(struct Unkov018_020d190cZ *) ((u8 *) v2) = *(struct Unkov018_020d190cZ *) ((u8 *) data_ov018_020d51a0);
-    }
+    T190c t = *(T190c *) data_ov018_020d51a0;
     if (v1 != a2) {
         if (v1 >= 0 && v1 < 7) {
             _Z13func_02016900P11Unk02016900ii((s32) a0 + 0x30, 0, v1 + 0xd);
@@ -64,9 +64,7 @@ void func_ov018_020d190c(void *a0, s32 a1, s32 a2) {
     } else {
         _Z13func_02016c84P12Unk02016c84Yiii((s32) a0 + 0x30, 0, 0xf, 1);
     }
-    _Z13func_0201734cP12Unk02016c84Yiiii((s32) a0 + 0x30, 0, 0xf,
-                                         *(s32 *) ((u8 *) sp14 + ((s32) a2 << 4) + ((s32) a1 << 3)),
-                                         *(s32 *) ((u8 *) sp18 + ((s32) a2 << 4) + ((s32) a1 << 3)));
+    _Z13func_0201734cP12Unk02016c84Yiiii((s32) a0 + 0x30, 0, 0xf, t.m[a2][a1].a, t.m[a2][a1].b);
     *(s32 *) ((u8 *) a0 + 0x14) = a1;
     *(s32 *) ((u8 *) a0 + 0x18) = a2;
     _Z13func_02016878P11Unk02016750iii((s32) a0 + 0x30, 0, 0x52, 0);
@@ -115,15 +113,13 @@ static inline BOOL func_ov018_020d1be0_inline(const struct Unkov018_020d1be0A *a
     return FALSE;
 }
 
-// non-matching: regs, sched: r5 vs r6 and r6 vs r5 from +0x8; cmp r1, #0 before the two ldrh vs after them at +0x190
+// non-matching: regs, order: 29 words differ (first +0x1c)
 s32 func_ov018_020d1be0(struct Unkov018_020d1be0 *a0) {
-    s32 v1;
-    s32 v2;
     UnkStruct_020aa0f4 *k = &data_020aa0f4;
     struct Unk02001d9c *t = (struct Unk02001d9c *) func_02001d9c((s32) &data_020aa19c);
 
-    v1 = -1;
-    v2 = -1;
+    s32 v1 = -1;
+    s32 v2 = -1;
 
     if (k->func_ov016_020d0b0c_inline(0x40) || k->func_ov016_020d0b0c_inline2(0x40)) {
         if (a0->mUnk_18 > 0) {

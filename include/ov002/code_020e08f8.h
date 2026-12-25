@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d2f50.h"
 
 struct Unkov002_020d8568Z;
@@ -9,6 +10,7 @@ struct Unkov002_020dfaa8Y;
 
 class UnkStruct_021210e0 : public UnkStruct_02120e4c {
 public:
+    ~UnkStruct_021210e0();
     virtual void func_v0(UnkStruct_020d3fe4 *a1);
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
@@ -28,8 +30,3 @@ public:
     /* 6f */ u8 pad_6f[0x1];
 };
 
-struct Unkov002_020e0900 {
-    ~Unkov002_020e0900();
-
-    /* 0 */ UnkStruct_021210e0 mUnk_00;
-};

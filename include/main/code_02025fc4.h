@@ -163,6 +163,7 @@ struct Unk02031304 {
 
 class UnkStruct_0202f6d4 : public UnkStruct_0202902c {
 public:
+    UnkStruct_0202f6d4();
     void func_020300d0(UnkStruct_02023088 *a1);
     virtual ~UnkStruct_0202f6d4();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);

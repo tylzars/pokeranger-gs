@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02009e6c.h"
 
 struct Unk01ff8050B;
 struct Unk02016538;
@@ -176,8 +177,7 @@ public:
     /* 180 */ struct Unk02016704 *mUnk_180;
     /* 184 */ u8 mUnk_184[0x118];
     /* 29c */ struct Unk02016704 *mUnk_29c;
-    /* 2a0 */ u8 mUnk_2a0[0x4];
-    /* 2a4 */ u8 pad_2a4[0x54];
+    /* 2a0 */ struct Unk0200a910 mUnk_2a0;
     /* 2f8 */ UnkStruct_0204e524 *mUnk_2f8;
     /* 2fc */ s32 mUnk_2fc;
     /* 300 */ s32 mUnk_300;
@@ -185,12 +185,11 @@ public:
     /* 308 */ u8 pad_308[0x4];
     /* 30c */ s32 mUnk_30c;
     /* 310 */ s32 mUnk_310;
+    /* 314 */ u8 pad_314[0x8];
 };
 
-void **func_0204b960(void **a0);
 struct Unk0204b9a8 *func_0204b9a8(struct Unk0202272c *a0, s32 a1);
 s32 func_0204b9b4(u8 *a0, s32 a1);
-void **func_0204ba44(void **a0);
 UnkStruct_0204ba58 *func_0204ba88(UnkStruct_0204ba58 *a0);
 void func_0204baec(struct Unk0204baecZ *a0, s32 a1);
 void func_0204bb00(struct Unk0204bb00 *a0, s32 a1, s32 a2);
@@ -204,4 +203,3 @@ void func_0204c210(struct Unk0204c210 *a0, s32 a1);
 struct Unk0204c220B *func_0204c220(struct Unk0204c220Z *a0, s32 a1);
 void func_0204c234(struct Unk02046a30 *a0, s32 a1);
 void func_0204c244(struct Unk0204c244 *a0);
-UnkStruct_0204c264 *func_0204c264(UnkStruct_0204c264 *a0);

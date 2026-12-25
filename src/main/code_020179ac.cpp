@@ -91,7 +91,8 @@ struct Unk0201adb4 {
     /* 68 */ s32 mUnk_68;
 };
 
-// non-matching: regs, order: 7 words differ (first +0x4c)
+// non-matching: regs, order: 7 words differ (first +0x4c); 0 words when the values of v4, v5 and v7 each pass through
+// an inline `s32 f(s32 x) { return x; }` and the loop guard is `v6 < v5`; no real getter found that does the same
 s32 func_02017a6c(s32 a0, s32 a1) {
     s32 v3;
     u32 v5;
@@ -301,10 +302,7 @@ void func_02017d5c(struct Unk02017d5cU_2 *a0) {
             for (v3 = 0; v3 < v1->mUnk_fd8; v3++) {
                 v4 = v1->mUnk_fdc[v3];
                 if (v4 != 0) {
-                    if (v4 != 0) {
-                        ((s32(*)(...)) func_02019b88)(v4);
-                        ((s32(*)(...)) func_0200119c)(v4);
-                    }
+                    delete (struct Unk02019b54Z *) v4;
                     v1->mUnk_fdc[v3] = 0;
                 }
             }
@@ -704,16 +702,10 @@ struct Unk02018574Z *func_02018574(struct Unk02018574X *a0, s32 a1, s32 a2) {
     if (v2) {
         v3 = v2[a2];
         if (v3) {
-            if (v3) {
-                func_02019b88(v3);
-                func_0200119c(v3);
-            }
+            delete (struct Unk02019b54Z *) v3;
             v1->mUnk_fdc[a2] = 0;
         }
-        v4 = (struct Unk02018574Z *) func_02001164(0x6c);
-        if (v4) {
-            v4 = (struct Unk02018574Z *) func_02019b54((struct Unk02019b54Z *) v4);
-        }
+        v4 = (struct Unk02018574Z *) new Unk02019b54Z;
         v1->mUnk_fdc[a2] = v4;
         v1->mUnk_fdc[a2]->mUnk_28 = a2;
         v1->mUnk_fdc[a2]->mUnk_2c = a1;

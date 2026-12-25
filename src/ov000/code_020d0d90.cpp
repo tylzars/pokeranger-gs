@@ -163,27 +163,52 @@ static inline u32 func_ov000_020d11c4_inline(u32 a0) {
 s32 func_ov000_020d1258(...);
 s32 func_ov000_020d1294(...);
 
-#define CRC32_STEP(x)                  \
-    if ((x) & 1) {                     \
-        (x) >>= 1;                     \
-    } else {                           \
-        (x) = ((x) >> 1) ^ 0xedb88320; \
-    }
-
 u32 func_ov000_020d11c4(u8 *a0, s32 a1) {
     u32 v;
 
     v = 0xffffffff;
     while (a1--) {
         v ^= *a0++;
-        CRC32_STEP(v)
-        CRC32_STEP(v)
-        CRC32_STEP(v)
-        CRC32_STEP(v)
-        CRC32_STEP(v)
-        CRC32_STEP(v)
-        CRC32_STEP(v)
-        CRC32_STEP(v)
+        if (v & 1) {
+            v >>= 1;
+        } else {
+            v = (v >> 1) ^ 0xedb88320;
+        }
+        if (v & 1) {
+            v >>= 1;
+        } else {
+            v = (v >> 1) ^ 0xedb88320;
+        }
+        if (v & 1) {
+            v >>= 1;
+        } else {
+            v = (v >> 1) ^ 0xedb88320;
+        }
+        if (v & 1) {
+            v >>= 1;
+        } else {
+            v = (v >> 1) ^ 0xedb88320;
+        }
+        if (v & 1) {
+            v >>= 1;
+        } else {
+            v = (v >> 1) ^ 0xedb88320;
+        }
+        if (v & 1) {
+            v >>= 1;
+        } else {
+            v = (v >> 1) ^ 0xedb88320;
+        }
+        if (v & 1) {
+            v >>= 1;
+        } else {
+            v = (v >> 1) ^ 0xedb88320;
+        }
+        if (v & 1) {
+            v >>= 1;
+        } else {
+            v = (v >> 1) ^ 0xedb88320;
+        }
     }
     return ~v;
 }

@@ -23,4 +23,12 @@ public:
     /* 4 */ s32 mUnk_04;
 };
 
-extern u8 *data_020a2904[];
+extern u8 data_020a2878[4];
+extern u8 data_020a287c[4];
+extern u8 data_020a2880[4];
+extern u8 data_020a2884[4];
+extern u8 data_020a2888[8];
+extern u8 data_020a2890[8];
+extern u8 data_020a2898[24];
+extern u8 data_020a28b0[8];
+extern u8 *data_020a2904[8];

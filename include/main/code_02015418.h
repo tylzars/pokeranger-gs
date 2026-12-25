@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200ab40.h"
 #include "main/code_0200910c.h"
 #include "code_02079c48.h"
 
@@ -115,13 +116,14 @@ public:
 
 class UnkStruct_0201a78c : public UnkStruct_0201a700 {
 public:
+    UnkStruct_0201a78c();
     virtual ~UnkStruct_0201a78c();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v8();
 
-    /* 34 */ struct Unk02006cf8A mUnk_34;
+    /* 34 */ struct Unk0200b300 mUnk_34;
     /* bc */ s32 mUnk_bc;
     /* c0 */ s32 mUnk_c0;
     /* c4 */ s32 mUnk_c4;
@@ -136,6 +138,7 @@ public:
 
 class UnkStruct_0201aa50 : public UnkStruct_0201a700 {
 public:
+    UnkStruct_0201aa50();
     virtual ~UnkStruct_0201aa50();
     virtual void func_v2();
     virtual void func_v3();
@@ -160,13 +163,14 @@ public:
 
 class UnkStruct_0201ae68 : public UnkStruct_0201a700 {
 public:
+    UnkStruct_0201ae68();
     virtual ~UnkStruct_0201ae68();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v8();
 
-    /* 34 */ struct Unk02006cf8A mUnk_34;
+    /* 34 */ struct Unk0200b300 mUnk_34;
     /* bc */ s32 mUnk_bc;
     /* c0 */ s32 mUnk_c0;
     /* c4 */ s32 mUnk_c4;

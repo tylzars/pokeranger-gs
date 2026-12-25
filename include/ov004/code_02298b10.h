@@ -72,7 +72,12 @@ extern s32 data_ov004_022f1b40;
 extern volatile s32 data_ov004_022f1b48;
 extern struct Unkov004_02298cacB *data_ov004_022f1b4c;
 extern OSMutex data_ov004_022f2414;
-extern OSThread data_ov004_022f1b50;
+struct Unkov004_022f1b50 {
+    /* 000 */ OSThread mUnk_000;
+    /* 0c0 */ u64 mUnk_0c0[0x100];
+};
+
+extern struct Unkov004_022f1b50 data_ov004_022f1b50;
 extern void *data_ov004_022f2410[];
 extern OSMessageQueue data_ov004_022f242c;
 extern OSThread data_ov004_022f244c;

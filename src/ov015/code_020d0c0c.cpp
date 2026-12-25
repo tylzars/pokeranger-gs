@@ -181,14 +181,12 @@ struct Unkov015_020d0fc8Z {
 s32 func_ov015_020d1198(...);
 s32 func_ov015_020d102c(...);
 
-// non-matching: size: 4 bytes larger (0x68 vs 0x64); 7 words differ (first +0x28)
 void func_ov015_020d0fc8(struct Unkov015_020d0fc8Z *a0) {
-    u8 *g617c = ((u8 *) &data_020b617c);
-    s32 v1 __attribute__((aligned(4)));
+    u8 *g617c = (u8 *) &data_020b617c;
 
     func_ov015_020d1198(a0, a0->mUnk_14);
     ((s32(*)(...)) func_02017c1c)(a0->mUnk_18, a0->mUnk_2490);
-    for (v1 = 0; v1 < 7; v1++) {
+    for (s32 v1 = 0; v1 < 7; v1++) {
         func_ov015_020d102c(a0, v1, v1);
     }
     ((s32(*)(...)) func_ov015_020d145c)(a0, a0->mUnk_14);

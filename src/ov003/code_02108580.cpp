@@ -48,10 +48,10 @@ s32 func_ov003_02108580(UnkStruct_021082c8 *a0) {
     s32 b;
     s32 c;
 
-    if (!func_ov003_02108580_inline(a0->mUnk_300.mUnk_18)) {
+    if (!func_ov003_02108580_inline(a0->mUnk_300.mUnk_04.mUnk_14)) {
         return 0;
     }
-    if (!func_ov003_02108580_inline(a0->mUnk_300.mUnk_34)) {
+    if (!func_ov003_02108580_inline(a0->mUnk_300.mUnk_20.mUnk_14)) {
         return 0;
     }
     if (!func_ov003_02108580_inline(a0->mUnk_300.mUnk_3c.mUnk_14)) {
@@ -932,6 +932,10 @@ struct Unkov003_02108dc0 {
     /* 970 */ s32 mUnk_970;
 };
 
+static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
+    *(vu16 *) 0x4000040 = (u16) (((x1 << 8) & 0xff00) | (x2 & 0xff));
+    *(vu16 *) 0x4000044 = (u16) (((y1 << 8) & 0xff00) | (y2 & 0xff));
+}
 void func_ov003_02108dc0(struct Unkov003_02108dc0 *a0) {
     s32 v1;
     s32 v2;
@@ -939,29 +943,26 @@ void func_ov003_02108dc0(struct Unkov003_02108dc0 *a0) {
     u32 pl0;
     u32 pl1;
 
-    ((s32 (*)(...)) MI_StopDma)(2);
+    ((s32(*)(...)) MI_StopDma)(2);
     if ((a0->mUnk_08 & 4) != 0) {
-        *(vu16 *)0x4000048 = (*(vu16 *)0x4000048 & ~0x3f) | 0x3f;
-        *(vu16 *)0x4000040 = 0xff;
-        *(vu16 *)0x400004a = (*(vu16 *)0x400004a & ~0x3f) | 0x37;
-        v1 = (a0->mUnk_96c * 0x100) & 0xff00;
-        v2 = a0->mUnk_970 & 0xff;
-        *(vu16 *)0x4000044 = v2 | v1;
-        *(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000 & ~0xe000) | 0x2000;
+        *(vu16 *) 0x4000048 = (*(vu16 *) 0x4000048 & ~0x3f) | 0x3f;
+        *(vu16 *) 0x400004a = (*(vu16 *) 0x400004a & ~0x3f) | 0x37;
+        SetMainWnd0Position(0, a0->mUnk_96c, 0xff, a0->mUnk_970);
+        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
         v3 = a0->mUnk_360;
-        ((s32 (*)(...)) WaitAndStartDmaTransfer)(2, &a0->mUnk_364[v3 + (v3 << 1)], 0x400001c, 4);
+        ((s32(*)(...)) WaitAndStartDmaTransfer)(2, &a0->mUnk_364[v3 + (v3 << 1)], 0x400001c, 4);
         a0->mUnk_360 = a0->mUnk_360 ^ 1;
     } else {
-        *(volatile s32 *)0x4000000 = *(volatile s32 *)0x4000000 & ~0xe000;
-        *(volatile s32 *)0x4000018 = 0;
-        *(volatile s32 *)0x400001c = 0;
+        *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
+        *(volatile s32 *) 0x4000018 = 0;
+        *(volatile s32 *) 0x400001c = 0;
     }
     if (!((a0->mUnk_08 & 2) == 0)) {
-        pl1 = (u32) (*(volatile s32 *)0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000 & ~0x1f00) | (pl1 | 8) << 8;
+        pl1 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl1 | 8) << 8;
     } else {
-        pl0 = (u32) (*(volatile s32 *)0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000 & ~0x1f00) | (pl0 & ~8) << 8;
+        pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 & ~8) << 8;
     }
 }
 

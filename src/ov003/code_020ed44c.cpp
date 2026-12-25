@@ -24,7 +24,7 @@ static inline void func_ov003_020ed44c_inline2(struct Unk0200ac1c *a0) {
     DC_FlushRange((void *) func_0200d2e4(a0), func_0200d2f8(a0));
 }
 
-// non-matching: regs, order: 24 words differ (first +0x98)
+// non-matching: regs, order: 22 words differ (first +0x98)
 s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0) {
     s32 a;
     s32 b;
@@ -42,16 +42,16 @@ s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0) {
         }
     }
     if ((data_ov003_0211e224->mUnk_2d & 1) == 0) {
+        c = 0xa80;
         a = 0;
         b = 0x540;
-        c = 0xa80;
         d = 0;
         e = 2;
         f = 9;
     } else {
+        c = 0x1ec0;
         a = 0x1680;
         b = 0x1980;
-        c = 0x1ec0;
         d = 3;
         e = 5;
         f = 9;

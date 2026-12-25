@@ -544,72 +544,41 @@ struct Unkov026_020d1544Z {
 };
 
 // non-matching: size, frame: 28 bytes larger (0x144 vs 0x128); 54 words differ (first +0x0)
+static inline void Unkov026_020d1544SetScale(struct Unkov026_020d1544Z *a0, s32 x, s32 y) {
+    if (a0->mUnk_30 != 0) {
+        ((s32(*)(...)) func_02016ffc)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
+    } else {
+        ((s32(*)(...)) func_02016d1c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
+    }
+}
+static inline void Unkov026_020d1544SetMode(struct Unkov026_020d1544Z *a0, s32 m) {
+    if (a0->mUnk_30 != 0) {
+        ((s32(*)(...)) func_02016fb8)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, m);
+    } else {
+        ((s32(*)(...)) func_02016d6c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, m);
+    }
+}
 void func_ov026_020d1544(struct Unkov026_020d1544Z *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-
     if (a0->mUnk_18 != 0) {
         return;
     }
-    v1 = a0->mUnk_10;
-    if (v1 >= a0->mUnk_14) {
-        v2 = a0->mUnk_30;
-        v3 = 0x1000;
-        if (v2 != 0) {
-            ((s32(*)(...)) func_02016ffc)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 0x1000, v3);
-        } else {
-            ((s32(*)(...)) func_02016d1c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 0x1000, v4);
-        }
+    if (a0->mUnk_10 >= a0->mUnk_14) {
+        Unkov026_020d1544SetScale(a0, 0x1000, 0x1000);
         ((struct Unk0201a5f8_17 * (*) (...)) func_0201734c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c,
                                                             a0->mUnk_20);
         a0->mUnk_18 = 1;
         return;
     }
-    if (v1 == 0) {
-        v5 = a0->mUnk_04;
-        v6 = a0->mUnk_08;
-        v7 = a0->mUnk_0c;
-        if (a0->mUnk_30 != 0) {
-            ((s32(*)(...)) func_02016fb8)(v5, v6, v7, 1);
-        } else {
-            ((s32(*)(...)) func_02016d6c)(v5, v6, v7, 1);
-        }
+    if (a0->mUnk_10 == 0) {
+        Unkov026_020d1544SetMode(a0, 1);
     }
-    v8 = a0->mUnk_24;
-    v9 = (v8 - (v8 - 0x1000) * a0->mUnk_10 / a0->mUnk_14) & ~0xff;
-    v10 = v9;
-    v11 = a0->mUnk_04;
-    v12 = a0->mUnk_08;
-    v13 = a0->mUnk_0c;
-    if (a0->mUnk_30 != 0) {
-        ((s32(*)(...)) func_02016ffc)(v11, v12, v13, v9, v10);
-    } else {
-        ((s32(*)(...)) func_02016d1c)(v11, v12, v13, v9, v4);
-    }
-    v14 = a0->mUnk_2c;
-    v15 = a0->mUnk_28;
-    v16 = (v9 * v14 >> 0xc) - v14;
-    v17 = a0->mUnk_20 - v16 / 2;
-    v18 = (v9 * v15 >> 0xc) - v15;
-    ((struct Unk0201a5f8_17 * (*) (...)) func_0201734c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c - v18 / 2,
-                                                        v17);
-    a0->mUnk_10 = a0->mUnk_10 + 1;
+    s32 s = a0->mUnk_24;
+    s32 v = (s - (s - 0x1000) * a0->mUnk_10 / a0->mUnk_14) & ~0xff;
+    Unkov026_020d1544SetScale(a0, v, v);
+    s32 x = a0->mUnk_1c - (((v * a0->mUnk_28) >> 0xc) - a0->mUnk_28) / 2;
+    s32 y = a0->mUnk_20 - (((v * a0->mUnk_2c) >> 0xc) - a0->mUnk_2c) / 2;
+    ((struct Unk0201a5f8_17 * (*) (...)) func_0201734c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
+    a0->mUnk_10++;
 }
 
 s32 UnkStruct_020d14a8::func_ov026_020d166c() {

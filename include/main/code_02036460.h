@@ -22,6 +22,7 @@ struct Unk020366d0Z {
 
 class UnkStruct_02036490 : public UnkStruct_02033cd0 {
 public:
+    UnkStruct_02036490();
     virtual ~UnkStruct_02036490();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
@@ -37,6 +38,7 @@ public:
 
 class UnkStruct_020366b0 : public UnkStruct_02033cd0 {
 public:
+    UnkStruct_020366b0();
     virtual ~UnkStruct_020366b0();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
@@ -60,6 +62,7 @@ public:
 
 class UnkStruct_02036a40 : public UnkStruct_0203329c {
 public:
+    UnkStruct_02036a40();
     virtual ~UnkStruct_02036a40();
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();
@@ -69,6 +72,6 @@ public:
     virtual void func_v19();
 
     /* 154 */ s32 mUnk_154;
+    /* 158 */ u8 pad_158[0xc];
 };
 
-void **func_02036a40(void **a0);

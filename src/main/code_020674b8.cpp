@@ -261,13 +261,12 @@ struct Unk02067818B_2 {
     /* 08 */ u8 pad_08[0x8];
 };
 
-// non-matching: regs: 6 words differ (first +0x1c)
 struct Unk02067818B_2 *func_02067818(struct Unk02067818_2 *a0, s32 a1) {
     s32 v1;
-    struct Unk02067818B_2 *v3;
-    s32 v5;
     s32 v2;
+    s32 v5;
     struct Unk02067818B_2 *v4;
+    struct Unk02067818B_2 *v3;
     s32 v6;
     struct Unk02067818B_2 *v7 __attribute__((aligned(4)));
 
@@ -299,17 +298,15 @@ struct Unk02067818B_2 *func_02067818(struct Unk02067818_2 *a0, s32 a1) {
     return 0;
 }
 
-// non-matching: regs: r8, r6, r7, r9 vs r7, r9, r8, r6 for the four values held across the loop from +0x18
 struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1) {
     s32 n;
-    s32 base;
     s32 i;
-    struct Unk020678a4 *t;
-    struct Unk020678a4 *p;
     s32 h;
+    s32 base;
+    struct Unk020678a4 *p;
+    struct Unk020678a4 *t;
     s32 r;
-    struct Unk020678a4 *q;
-
+    struct Unk020678a4 *q __attribute__((aligned(4)));
     base = func_02067818((struct Unk02067818_2 *) a0, (s32) data_020a97f4)->mUnk_00;
     n = a0->mUnk_14;
     if (n != 0) {

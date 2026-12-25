@@ -1231,7 +1231,7 @@ struct Unkov003_0210bcb4B_2 {
     /* 5c */ s32 mUnk_5c;
 };
 
-// non-matching: regs, order: 18 words differ (first +0x2c)
+// non-matching: regs: 7 words differ (first +0x50)
 void func_ov003_0210bcb4(struct Unkov003_0210bcb4_2 *a0) {
     struct Unkov003_0210bcb4B_2 *v1;
     s32 v2;
@@ -1246,15 +1246,14 @@ void func_ov003_0210bcb4(struct Unkov003_0210bcb4_2 *a0) {
     v1 = a0->mUnk_00;
     if (v1) {
         v2 = (u16) v1->mUnk_5c * 0x600;
-        v3 = v2 + ((u32) (v2 >> 0xf) >> 0x10);
-        v4 = v1->mUnk_58 + 0xaaa;
-        v5 = (v4 << 0x10) >> 0x10;
-        if (0x3555 < (v4 << 0x10) >> 0x10) {
-            v5 = 0;
+        v3 = v2 / 0x10000;
+        s32 w = (u16) (v1->mUnk_58 + 0xaaa);
+        if (w > 0x3555) {
+            w = 0;
         }
-        v6 = v5 * 0x80;
+        v6 = w * 0x80;
         v7 = (*(struct Unkov003_02123148_5 *) &data_ov003_02123148).mUnk_00;
-        v8 = v7->mUnk_227c + (v3 >> 0x10);
+        v8 = v7->mUnk_227c + v3;
         v9 = v6 / 0x3555 + v7->mUnk_227e;
         if (v9 < 0) {
             v9 = 0;
@@ -1415,7 +1414,7 @@ struct Unkov003_0210c22cY {
 
 struct Unkov003_0210c22cX {
     /* 000 */ s32 pad_00[122];
-    /* 1e8 */ s32 mUnk_1e8;
+    /* 1e8 */ volatile s32 mUnk_1e8; // volatile: read again behind the test
     /* 1ec */ s32 pad_1ec[53];
     /* 2c0 */ FN *mUnk_2c0;
     /* 2c4 */ s32 pad_2c4[253];
@@ -1429,7 +1428,6 @@ struct Unkov003_0210c22cX {
 
 s32 func_ov003_0210c2e8(...);
 
-// non-matching: order: 3 words differ (first +0x2c)
 void func_ov003_0210c22c(struct Unkov003_0210c22cX *a0, s32 a1) {
     FN **v1;
     struct Unkov003_0210c22cZ **v2;
@@ -1441,9 +1439,8 @@ void func_ov003_0210c22c(struct Unkov003_0210c22cX *a0, s32 a1) {
     v1 = &a0->mUnk_2c0;
     ((UnkVirtuals *) v1)->func_v0(a1);
     if ((a0->mUnk_1e8 & 0x2000000) != 0) {
-        a0->mUnk_1e8 &= ~0x2000000;
+        a0->mUnk_1e8 = (a0->mUnk_1e8 & ~0x2000000) | 0x40000000;
     }
-    a0->mUnk_1e8 |= 0x40000000;
     if ((u32) (a0->mUnk_6bc << 0x1f) >> 0x1f != 0) {
         v2 = &a0->mUnk_6b8;
         ((UnkVirtuals *) v2)->func_v2(a1);

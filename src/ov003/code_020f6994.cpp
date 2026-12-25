@@ -722,7 +722,6 @@ struct Unkov003_020efebc {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-// non-matching: order: 54 words differ (first +0x2c)
 void func_ov003_020f6d54(struct Unkov003_020ef63c *a0) {
     s32 v1;
     s32 v2;
@@ -798,8 +797,13 @@ void func_ov003_020f6d54(struct Unkov003_020ef63c *a0) {
             if (a0->mUnk_6e4 != 0) {
                 return;
             }
-            if (a0->mUnk_700 != 0) {
-                return;
+            switch (a0->mUnk_700) {
+                case 0:
+                    break;
+                case 1:
+                    return;
+                default:
+                    return;
             }
             v5 = 1;
             a0->mUnk_6e4 = v5;
@@ -807,11 +811,8 @@ void func_ov003_020f6d54(struct Unkov003_020ef63c *a0) {
                 if (a0->mUnk_24 != 0) {
                     v5 = 0;
                 }
-                switch (v5) {
-                    case 0:
-                        return;
-                    case 1:
-                        break;
+                if (v5 == 0) {
+                    return;
                 }
             }
             a0->mUnk_21b = (unsigned char) (a0->mUnk_6e8);
@@ -857,9 +858,7 @@ void func_ov003_020f6d54(struct Unkov003_020ef63c *a0) {
                     a0->mUnk_6e4 = 0xa;
                     return;
                 case 2:
-                case 3:
-                case 4:
-                    break;
+                    return;
             }
             break;
     }
@@ -872,7 +871,6 @@ struct Unk0202208c_8 {
 
 struct Unk0202208c_8 *func_0202208c(...);
 
-// non-matching: order: 9 words differ (first +0x17c)
 void func_ov003_020f708c(struct Unkov003_020ef63c *a0) {
     s32 v1;
     s32 v2;
@@ -916,17 +914,13 @@ void func_ov003_020f708c(struct Unkov003_020ef63c *a0) {
             if (a0->mUnk_6e4 >= 0x1e) {
                 return;
             }
-            if (a0->mUnk_ac == 0) {
-                if (a0->mUnk_24 == 0) {
-                    v1 = 1;
-                }
-                if (v1 == 0) {
-                    a0->mUnk_6e4 = a0->mUnk_6e4 + 1;
-                    return;
-                }
+            if (a0->mUnk_ac != 0 || (a0->mUnk_24 == 0 ? 1 : 0)) {
+                a0->mUnk_6e4 = 0;
+                a0->mUnk_1e0 = 1;
+            } else {
+                a0->mUnk_6e4 = a0->mUnk_6e4 + 1;
+                return;
             }
-            a0->mUnk_1e0 = 1;
-            a0->mUnk_6e4 = 0;
             break;
     }
 }

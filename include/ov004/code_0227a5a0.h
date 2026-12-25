@@ -43,6 +43,8 @@ struct Unkov004_0227b024C {
 
 struct Unkov004_0227b024D {
     /* 00 */ u32 mUnk_00[16];
+    /* 40 */ u32 mUnk_40[2];
+    /* 48 */ u8 pad_48[0x10];
 };
 
 struct Unkov004_0227ad9c {
@@ -65,7 +67,7 @@ struct Unkov004_022f0664 {
     /* 1fc */ u8 pad_1fc[0x58];
 };
 
-extern struct Unkov004_0227aca0 data_ov004_022b1920;
+extern char data_ov004_022b1920[5];
 extern ExchangeResult data_ov004_022f057c;
 extern struct Unkov004_022f0590 data_ov004_022f0590;
 extern u8 data_ov004_022f05a4[4][0x20];

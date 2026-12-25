@@ -127,10 +127,9 @@ s32 MI_CpuFill8(...);
 s32 func_020421d0(...);
 s32 func_020497f0(...);
 
-// non-matching: regs, order: 25 words differ (first +0x18)
+// non-matching: order: 2 words differ (first +0xfc)
 void func_0204856c(struct Unk0204856cY *a0) {
     s32 v1 __attribute__((aligned(4)));
-    s32 v2;
 
     func_020487c8(a0, 0);
     v1 = 0;
@@ -138,7 +137,7 @@ void func_0204856c(struct Unk0204856cY *a0) {
     a0->mUnk_244 = v1;
     (*(struct Unk0204856cX *) &data_020b874c).mUnk_01 = v1;
     while (v1 < 0xe) {
-        MI_CpuFill8(&data_020b7ccc[(*(struct Unk0204856cX *) &data_020b874c).mUnk_01], 0, 0xc0);
+        MI_CpuFill8(((u8(*)[0xc0]) data_020b7ccc)[v1], 0, 0xc0);
         data_020b99b8[v1] = 0;
         v1++;
     }
@@ -148,15 +147,15 @@ void func_0204856c(struct Unk0204856cY *a0) {
     MI_CpuFill8(data_020ba260, 0, 0x3c0);
     ((UnkVirtuals *) a0)->func_v24(0);
     ((UnkVirtuals *) a0)->func_v27(0);
-    v2 = 0;
-    data_020b9ac0.mUnk_04 = v2;
-    data_020b9ac0.mUnk_02 = v2;
-    while (v2 < 4) {
-        data_020b9ad0[v2] = 0;
-        v2++;
+    v1 = 0;
+    data_020b9ac0.mUnk_04 = v1;
+    data_020b9ac0.mUnk_02 = v1;
+    while (v1 < 4) {
+        data_020b9ad0[v1] = 0;
+        v1++;
     }
-    data_020b9ac0.mUnk_08 = 0;
     data_020b9ac0.mUnk_00 = 0;
+    data_020b9ac0.mUnk_08 = 0;
     data_020b7cc4 = 0;
     func_020421d0(a0);
     ((s32(*)(...)) func_0204b1a4)(0);

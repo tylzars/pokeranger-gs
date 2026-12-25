@@ -40,11 +40,9 @@ struct Unkov003_020e34f8X {
 s32 _Z19func_ov003_020d40ccP24UnkStruct_ov003_0211aa30(...);
 s32 _Z19func_ov003_020ec94cP17Unkov003_020ec94c(...);
 
-// non-matching: size: 4 bytes larger (0x11c vs 0x118); 14 words differ (first +0x24)
 s32 func_ov003_020e34f8(struct Unkov003_020e34f8Z *a0) {
     struct Unkov003_020e34f8X *v1;
     s32 v2;
-    s32 v3;
     s32 v4;
     struct Unkov003_020e34f8Y *v5;
     s32 v6;
@@ -53,17 +51,14 @@ s32 func_ov003_020e34f8(struct Unkov003_020e34f8Z *a0) {
 
     v1 = (Unkov003_020e34f8X *) (data_ov003_0211e234);
     v2 = _Z19func_ov003_020d40ccP24UnkStruct_ov003_0211aa30(a0->mUnk_44c8);
-    if (v2 == 0) {
-        v2 = a0->mUnk_159;
-    }
-    if (v2 != 0 || v2 != 1) {
+    if (v2 != 0 || (v2 = a0->mUnk_159) != 1) {
         return v2;
     }
-    v3 = a0->mUnk_158;
+    v5 = &v1->mUnk_08[a0->mUnk_158];
     a0->mUnk_23d = a0->mUnk_23c;
     a0->mUnk_23c = 0;
     v4 = a0->mUnk_94;
-    v5 = &v1->mUnk_08[v3];
+
     if ((v4 & 1) != 0) {
         a0->mUnk_23c = 1;
         if (a0->mUnk_1b8 == 1) {

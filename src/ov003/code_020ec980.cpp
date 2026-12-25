@@ -15,6 +15,7 @@
 #include "ov003/code_020d3f24.h"
 #include "main/code_0205ea50.h"
 #include "unk_virtuals.h"
+#include "main/code_02010000.h"
 #include "ov003/code_020eb170.h"
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020ebd18.h"
@@ -68,59 +69,35 @@ struct Unkov003_020ec980Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size, frame: 20 bytes smaller (0xd4 vs 0xe8); 32 words differ (first +0x4)
+static inline s32 InArea980(const Unk020031ac &p) {
+    return p.mUnk_00 >= -0x40000 && p.mUnk_00 < 0x140000 && p.mUnk_04 >= -0x40000 && p.mUnk_04 < 0x140000;
+}
 struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, struct Unkov003_020ead48_3 *a1) {
+    struct Unkov003_020ec980B **v3;
     struct Unkov003_020ec980B **v1;
     s32 v2;
-    struct Unkov003_020ec980B **v3;
-    void *v4;
-    struct Unkov003_020ec980B **v5;
-    struct Unkov003_020ec980Z *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
     u8 sp8[8];
 
     ((s32(*)(...)) func_02012f04)(sp8, (*(struct Unkov003_0211e22c_14 **) &data_ov003_0211e22c));
     v1 = 0;
     v2 = 0x400000;
-    v3 = ((struct Unkov003_020ec980B * *(*) (...)) func_02012f54)(sp8);
-    if (v3) {
-        v4 = sp8;
-        do {
-            v5 = v3;
-            v6 = (Unkov003_020ec980Z *) (((UnkVirtuals *) v5)->func_v11());
-            v7 = v6->mUnk_00;
-            v8 = v6->mUnk_04;
-            v9 = v7;
-            v10 = v8;
-            if (v7 >= -0x40000 && v7 < 0x140000 && v8 >= -0x40000 && v8 < 0x140000) {
-                v11 = 1;
-            } else {
-                v11 = 0;
+    for (v3 = ((struct Unkov003_020ec980B * *(*) (...)) func_02012f54)(sp8); v3;
+         v3 = ((struct Unkov003_020ec980B * *(*) (...)) func_02012f54)(sp8)) {
+        Unk020031ac p = *(Unk020031ac *) ((UnkVirtuals *) v3)->func_v11();
+        if (InArea980(p)) {
+            s32 dy = p.mUnk_04 - a1->mUnk_04;
+            if (dy < 0) {
+                dy = -dy;
             }
-            if (v11 != 0) {
-                v12 = v10 - a1->mUnk_04;
-                if (v12 < 0) {
-                    v12 = -v12;
-                }
-                v13 = v9 - a1->mUnk_00;
-                if (v13 < 0) {
-                    v13 = -v13;
-                }
-                v14 = v13 + v12;
-                if (v14 < v2) {
-                    v2 = v14;
-                    v1 = v3;
-                }
+            s32 dx = p.mUnk_00 - a1->mUnk_00;
+            if (dx < 0) {
+                dx = -dx;
             }
-            v3 = ((struct Unkov003_020ec980B * *(*) (...)) func_02012f54)(v4);
-        } while (v3);
+            if (dx + dy < v2) {
+                v2 = dx + dy;
+                v1 = v3;
+            }
+        }
     }
     return v1;
 }

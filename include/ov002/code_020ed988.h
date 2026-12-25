@@ -4,6 +4,7 @@
 #include "main/code_02011414.h"
 #include "ov002/code_020d3a54.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020db61c.h"
 
 struct Unk01ff8050B;
 struct Unk0200327cB;
@@ -64,11 +65,17 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
 
     /* 7f4 */ struct Unk0200327cB mUnk_7f4;
-    /* 804 */ u8 mUnk_804[0x14];
-    /* 818 */ u8 pad_818[0x8];
+    /* 804 */ UnkStruct_02120d90 mUnk_804;
+    /* 818 */ s32 mUnk_818;
+    /* 81c */ UnkStruct_0212404c *mUnk_81c;
     /* 820 */ struct Unk0200327cB mUnk_820;
     /* 830 */ s32 mUnk_830;
-    /* 834 */ u8 pad_834[0x24];
+    /* 834 */ s32 mUnk_834;
+    /* 838 */ s32 mUnk_838;
+    /* 83c */ UnkStruct_0212404c *mUnk_83c;
+    /* 840 */ struct Unk0200327cB mUnk_840;
+    /* 850 */ s32 mUnk_850;
+    /* 854 */ s32 mUnk_854;
     /* 858 */ s32 mUnk_858;
     /* 85c */ s32 mUnk_85c;
     /* 860 */ u32 mUnk_860;
@@ -76,14 +83,16 @@ public:
     /* 868 */ s32 mUnk_868;
     /* 86c */ s32 mUnk_86c;
     /* 870 */ s32 mUnk_870;
-    /* 874 */ u8 pad_874[0x1];
+    /* 874 */ u8 mUnk_874_0 : 1;
+    /* 874 */ u8 mUnk_874_1 : 1;
     /* 875 */ u8 mUnk_875;
     /* 876 */ u16 mUnk_876;
     /* 878 */ u16 mUnk_878;
     /* 87a */ u8 pad_87a[0x2];
     /* 87c */ u8 mUnk_87c[0x4];
     /* 880 */ s32 *mUnk_880;
-    /* 884 */ u8 pad_884[0x9c];
+    /* 884 */ u8 pad_884[0x1c];
+    /* 8a0 */ u8 mUnk_8a0[0x80];
     /* 920 */ struct Unk0205f2b4 *mUnk_920;
 };
 

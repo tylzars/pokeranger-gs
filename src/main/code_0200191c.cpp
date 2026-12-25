@@ -21,31 +21,25 @@
 #include "fs_file_seek.h"
 #include "unk_virtuals.h"
 
-struct Unk0200191c {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x8e];
-    /* 92 */ u8 mUnk_92;
+struct Unk020aa18c_2 {
+    /* 000 */ void *mUnk_00;
+    /* 004 */ u8 pad_04[0x88];
+    /* 08c */ s32 mUnk_8c;
+    /* 090 */ u16 mUnk_90;
+    /* 092 */ u8 mUnk_92;
+    /* 093 */ u8 pad_93[0x1];
+    /* 094 */ void *mUnk_94;
+    /* 098 */ u8 pad_98[0x48];
+    /* 0e0 */ void *mUnk_e0;
+    /* 0e4 */ u8 pad_e4[0x40];
+    /* 124 */ s32 mUnk_124;
 };
 
-extern u8 data_020a1dc4[];
 extern struct Unk020aa18c_2 *data_020aa18c;
-s32 func_020015b4(...);
 
-struct Unk0200191c *func_0200191c(struct Unk0200191c *a0) {
-    a0->mUnk_00 = data_020a1dc4;
-    ((UnkStruct_020018e0 *) a0)->func_02001afc();
+UnkStruct_020018e0::~UnkStruct_020018e0() {
+    func_02001afc();
     data_020aa18c = 0;
-    func_020015b4(a0);
-    return a0;
-}
-
-struct Unk0200191c *func_02001954(struct Unk0200191c *a0) {
-    a0->mUnk_00 = data_020a1dc4;
-    ((UnkStruct_020018e0 *) a0)->func_02001afc();
-    data_020aa18c = 0;
-    func_020015b4(a0);
-    func_0200119c(a0);
-    return a0;
 }
 
 struct Unk02001994C {
@@ -79,7 +73,9 @@ struct Unk02001994Z_2 {
     /* 06 */ u16 mUnk_06;
 };
 
-s32 func_02001994(struct Unk02001994 *a0, struct Unk02001994B *a1) {
+s32 UnkStruct_020018e0::func_v3(struct Unk02001994X *a1) {
+    struct Unk02001994 *a0 = (struct Unk02001994 *) this;
+    struct Unk02001994B *b1 = (struct Unk02001994B *) a1;
     struct Unk02001994Z_2 *v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk02001994Z_2 sp0;
@@ -94,29 +90,29 @@ s32 func_02001994(struct Unk02001994 *a0, struct Unk02001994B *a1) {
             do {
                 TP_RequestSamplingAsync();
             } while (func_0207f3d4((TPData *) v1) != 0);
-            TP_GetCalibratedPoint((TPData *) a1, (const TPData *) &sp0);
+            TP_GetCalibratedPoint((TPData *) b1, (const TPData *) &sp0);
         } else {
-            a1->mUnk_00 = 0;
-            a1->mUnk_02 = 0;
-            a1->mUnk_04 = 0;
-            a1->mUnk_06 = 3;
+            b1->mUnk_00 = 0;
+            b1->mUnk_02 = 0;
+            b1->mUnk_04 = 0;
+            b1->mUnk_06 = 3;
         }
     } else {
-        a1->mUnk_00 = 0;
-        a1->mUnk_02 = 0;
-        a1->mUnk_06 = 0;
-        a1->mUnk_04 = 0;
+        b1->mUnk_00 = 0;
+        b1->mUnk_02 = 0;
+        b1->mUnk_06 = 0;
+        b1->mUnk_04 = 0;
         a0->mUnk_40 = a0->mUnk_40 ^ 1;
         if (a0->mUnk_8c != 0 && PM_GetLCDPower() == 1) {
             v2 = a0->mUnk_40;
             if (a0->mUnk_38[v2] != 0) {
-                a1->mUnk_00 = a0->mUnk_18[v2].mUnk_00;
-                a1->mUnk_02 = a0->mUnk_18[a0->mUnk_40].mUnk_02;
-                a1->mUnk_06 = 0;
-                a1->mUnk_04 = 1;
+                b1->mUnk_00 = a0->mUnk_18[v2].mUnk_00;
+                b1->mUnk_02 = a0->mUnk_18[a0->mUnk_40].mUnk_02;
+                b1->mUnk_06 = 0;
+                b1->mUnk_04 = 1;
             }
         } else {
-            a1->mUnk_06 = 3;
+            b1->mUnk_06 = 3;
             a0->mUnk_38[a0->mUnk_40] = 0;
         }
         a0->mUnk_8c = 0;
@@ -145,14 +141,13 @@ s32 UnkStruct_020018e0::func_02001afc() {
 
 s32 func_02001798(...);
 
-// non-matching: regs: 13 words differ (first +0x38)
 void func_02001b34(void) {
     s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
     s32 v6;
+    s32 v3;
+    s32 v5;
+    s32 v4;
+    s32 v2;
     s32 v7;
     s16 v9;
     s32 v10;
@@ -170,8 +165,8 @@ void func_02001b34(void) {
         func_02001798(v1, v2);
     }
     v4 = ((s32(*)(...)) func_0207f5bc)();
-    v5 = 0;
     v3 = 0;
+    v5 = 0;
     v6 = v1 + 0x18 + (v2 << 4);
     v7 = v1 + 0x42;
     do {
@@ -193,20 +188,9 @@ void func_02001b34(void) {
     *(s32 *) ((u8 *) v1 + 0x8c) = 1;
 }
 
-extern u8 data_020a1e0c[];
-s32 func_020014bc(...);
+UnkStruct_02001c1c::UnkStruct_02001c1c() {}
 
-void **func_02001c1c(void **a0) {
-    func_020014bc(a0);
-    *a0 = data_020a1e0c;
-    return a0;
-}
-
-s32 func_02001c50(s32 a0) {
-    ((s32(*)(...)) func_020015b4)();
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_02001c1c::~UnkStruct_02001c1c() {}
 
 struct Unk02001c6c {
     /* 00 */ u8 pad_00[0x42];
@@ -223,11 +207,13 @@ struct Unk02001c6cB {
     /* 06 */ u16 mUnk_06;
 };
 
-s32 func_02001c6c(struct Unk02001c6c *a0, struct Unk02001c6cB *a1) {
-    a1->mUnk_00 = a0->mUnk_42;
-    a1->mUnk_02 = a0->mUnk_44;
-    a1->mUnk_04 = a0->mUnk_46;
-    a1->mUnk_06 = a0->mUnk_48;
+s32 UnkStruct_02001c1c::func_v3(struct Unk02001994X *a1) {
+    struct Unk02001c6c *a0 = (struct Unk02001c6c *) this;
+    struct Unk02001c6cB *b1 = (struct Unk02001c6cB *) a1;
+    b1->mUnk_00 = a0->mUnk_42;
+    b1->mUnk_02 = a0->mUnk_44;
+    b1->mUnk_04 = a0->mUnk_46;
+    b1->mUnk_06 = a0->mUnk_48;
     return 1;
 }
 
@@ -235,26 +221,9 @@ s32 UnkStruct_020a1ddc::func_v3(struct Unk02001994X *a1) {
     return 0;
 }
 
-UnkStruct_020a1ddc::~UnkStruct_020a1ddc() {}
+UnkStruct_02001c9c::UnkStruct_02001c9c() : mUnk_124(0) {}
 
-extern u8 data_020a1ddc[];
-s32 func_020018e0(...);
-
-Unk020aa18c_2::Unk020aa18c_2() {
-    func_020018e0(this);
-    func_02001c1c(&mUnk_94);
-    func_020014bc(&mUnk_e0);
-    mUnk_e0 = data_020a1ddc;
-    mUnk_124 = 0;
-}
-
-s32 func_02001c3c(...);
-
-Unk020aa18c_2::~Unk020aa18c_2() {
-    ((s32(*)(...)) func_020015b4)((s32) this + 0xe0);
-    func_02001c3c((s32) this + 0x94);
-    ((struct Unk0200191c * (*) (...)) func_0200191c)((s32) this);
-}
+UnkStruct_02001c9c::~UnkStruct_02001c9c() {}
 
 void func_02001d10(struct Unk02001854 *a0, s32 a1) {
     TPCalibrateParam b0;
@@ -647,26 +616,36 @@ void func_02002150(struct Unk02002150Z *a0) {
 
 extern u8 data_020a1eb0[];
 
-// non-matching: regs, sched: 6 words differ (first +0x20)
+struct E02002190 {
+    s32 mUnk_00;
+    s32 mUnk_04;
+    u8 pad_08[0x58];
+};
+struct O02002190 {
+    u8 *mUnk_00;
+    s32 mUnk_04;
+    s32 mUnk_08;
+    s32 mUnk_0c;
+    u8 pad_10[0x658];
+    u16 mUnk_668;
+    u16 mUnk_66a;
+    E02002190 mUnk_66c[256];
+};
 void func_02002190(s32 a0) {
-    s32 v1;
-    u32 v2;
-    u32 v3;
+    O02002190 *o = (O02002190 *) a0;
 
-    *(s32 *) ((u8 *) a0) = (s32) data_020a1eb0;
-    *(s32 *) ((u8 *) a0 + 4) = 0;
-    *(s32 *) ((u8 *) a0 + 8) = 0;
-    *(s32 *) ((u8 *) a0 + 0xc) = 0;
-    *(u16 *) ((u8 *) a0 + 0x668) = 0;
-    v1 = (s32) a0 + 0x26c;
-    *(u16 *) ((u8 *) a0 + 0x66a) = 0;
-    v2 = v1 + 0x400;
-    v3 = v1 + 0x6400;
+    o->mUnk_00 = data_020a1eb0;
+    o->mUnk_04 = 0;
+    o->mUnk_08 = 0;
+    o->mUnk_0c = 0;
+    o->mUnk_668 = 0;
+    o->mUnk_66a = 0;
+    E02002190 *p = o->mUnk_66c;
     do {
-        *(s32 *) ((u8 *) v2 + 4) = 0;
-        v2 += 0x60;
-    } while (v2 < v3);
-    *(s32 *) ((u8 *) ((u8 *) &data_020aa2d4)) = a0;
+        p->mUnk_04 = 0;
+        p++;
+    } while (p < &o->mUnk_66c[256]);
+    *(s32 *) ((u8 *) &data_020aa2d4) = a0;
 }
 
 void **func_020021e8(void **a0) {

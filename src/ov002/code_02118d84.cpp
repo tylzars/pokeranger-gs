@@ -419,23 +419,19 @@ s32 func_ov002_02119284(s32 *a0) {
     return 0;
 }
 
-// non-matching: order: 4 words differ (first +0x28)
+static inline s32 func_ov002_021192b8_inline(struct Unk0201046c_4 *p) {
+    return p->mUnk_7e0 != 0;
+}
+
 s32 func_ov002_021192b8(s32 *a0) {
     struct Unk0201046c_4 *v1;
-    s32 v2 __attribute__((aligned(4)));
-    s32 result;
 
     v1 = (Unk0201046c_4 *) (func_ov002_02118414(*a0, 1));
     if (v1) {
-        if (((UnkVirtuals *) v1)->func_v13() == 0) {
-            v2 = v1->mUnk_7e0 != 0;
-            result = 0;
-            if (v2 != 0) {
-                result = 1;
-            }
-            return result;
+        if (((UnkVirtuals *) v1)->func_v13() != 0 || func_ov002_021192b8_inline(v1)) {
+            return 1;
         }
-        return 1;
+        return 0;
     }
     return 0;
 }

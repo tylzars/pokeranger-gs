@@ -1077,8 +1077,8 @@ void func_ov028_020d59a0(struct Unkov028_020d59fcZ *a0, struct Unkov028_020d59a0
     if (!a1) {
         return;
     }
-    func_0200d380(a1->mUnk_20);
-    func_0200d27c(a1->mUnk_04);
+    ((UnkStruct_0200d358 *) a1->mUnk_20)->UnkStruct_0200d358::~UnkStruct_0200d358();
+    ((UnkStruct_0200d254 *) a1->mUnk_04)->UnkStruct_0200d254::~UnkStruct_0200d254();
     func_0200119c(a1);
 }
 

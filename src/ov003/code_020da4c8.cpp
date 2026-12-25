@@ -1094,22 +1094,19 @@ struct Unk020c20bc_3 {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: size: 4 bytes smaller (0x158 vs 0x15c); 34 words differ (first +0x8)
+// non-matching: regs: 15 words differ (first +0xa4)
 s32 func_ov003_020da8bc(struct Unkov003_020da4c8 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
     s32 v5;
+    s32 v4;
     s32 v6;
     s32 v7;
     s32 v8;
     s32 v9;
     s32 v10;
     s32 v11;
-    u16 v12;
-    u32 v13;
-    s32 v14;
 
     if (((*(struct Unkov003_0211e224_14 *) &data_ov003_0211e224).mUnk_00->mUnk_2d & 1) == 1) {
         v1 = (a0->mUnk_17fc & 4) != 0;
@@ -1148,15 +1145,7 @@ s32 func_ov003_020da8bc(struct Unkov003_020da4c8 *a0) {
         if (v11 < 1) {
             v11 = 1;
         }
-        v12 = v11;
-        v13 = (*(struct Unk020c20bc_3 *) &data_020c20bc).mUnk_04 * (*(struct Unk020c20bc_3 *) &data_020c20bc).mUnk_00 +
-              (*(struct Unk020c20bc_3 *) &data_020c20bc).mUnk_08;
-        (*(struct Unk020c20bc_3 *) &data_020c20bc).mUnk_00 = v13;
-        v14 = v13 >> 0x10;
-        if (v12 != 0) {
-            v14 = (u32) (v14 * v12) >> 0x10;
-        }
-        if ((u16) v14 < v3) {
+        if (MATH_Rand16_i(&data_020c20bc, v11) < v3) {
             a0->mUnk_1804 = a0->mUnk_1800;
             return 1;
         }

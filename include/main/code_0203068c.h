@@ -80,6 +80,7 @@ struct Unk0209c03a {
 
 class UnkStruct_0203b518 : public UnkStruct_0202902c {
 public:
+    UnkStruct_0203b518();
     void func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3);
     virtual ~UnkStruct_0203b518();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
@@ -112,6 +113,7 @@ public:
     /* 1c8 */ s32 mUnk_1c8;
     /* 1cc */ u8 pad_1cc[0x14];
     /* 1e0 */ s32 mUnk_1e0;
+    /* 1e4 */ u8 pad_1e4[0x20];
 };
 
 extern struct Unk0209bdb8 data_0209c01c;

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "main/code_02022000.h"
+#include "unk_virtuals.h"
 
 struct Unk02056300_62 {
     /* 000 */ struct Unkov002_020fb5a0B *mUnk_00;
@@ -1027,7 +1028,17 @@ s32 _Z13func_02040d1cP18UnkStruct_02040e30i(...);
 s32 _Z13func_02040df8P18UnkStruct_02040e30P11Unk02040860(...);
 s32 _Z19func_ov002_02105cacP14Unk020c15a8_25(...);
 
-// non-matching: size, frame: 4 bytes larger (0x4f8 vs 0x4f4); 58 words differ (first +0x38)
+static inline s32 conv020d5f14(s32 v) {
+    switch (v) {
+        case 1:
+            return 1;
+        case 7:
+            return 2;
+        case 0xa:
+            return 3;
+    }
+    return 0;
+}
 void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14T *a1) {
     struct Unkov002_020d5f14U *v1;
     s32 v2;
@@ -1071,67 +1082,39 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
     data_ov002_02129914 = v2;
     data_ov002_0212991c = v2;
     v3 = a0->mUnk_22b8;
-    switch (v3) {
-        default:
-            if (v3 == 0xa) {
-                v2 = 3;
-            }
-        l28:;
-            v4 = a1->mUnk_72;
-            switch (v4) {
+    if (v3 == 0xffff || !(conv020d5f14(v3) == conv020d5f14(a1->mUnk_72) && a0->mUnk_21b8 == 0)) {
+        if (*(s8 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11(-1) + 0x83c) < 0) {
+            func_ov002_020d8bd0(a0);
+            v7 = a1->mUnk_72;
+            v8 = -1;
+            switch (v7) {
                 case 1:
-                    v5 = 1;
-                    break;
-                case 7:
-                    v5 = 2;
                     break;
                 case 0xa:
-                    v5 = 3;
+                    v8 = _Z13func_0205e3b0P11Unk0205db34(&data_020bd32c);
                     break;
                 default:
-                    v5 = 0;
+                    v8 = 0x6b;
                     break;
             }
-            if (v2 == v5) {
-                v6 = a0->mUnk_21b8;
+            v9 = a1->mUnk_72;
+            switch (v9) {
+                case 1:
+                    v10 = 1;
+                    break;
+                case 7:
+                    v10 = 2;
+                    break;
+                case 0xa:
+                    v10 = 3;
+                    break;
+                default:
+                    v10 = 0;
+                    break;
             }
-            if (v2 != v5 || v6 != 0) {
-            l49:;
-                if (*(s8 *) ((u8 *) a0->mUnk_00->mUnk_2c(a0, -1) + 0x83c) < 0) {
-                    func_ov002_020d8bd0(a0);
-                    v7 = a1->mUnk_72;
-                    v8 = -1;
-                    if (v7 != 1) {
-                        v8 = v7 == 0xa ? _Z13func_0205e3b0P11Unk0205db34(&data_020bd32c) : 0x6b;
-                    }
-                    v9 = a1->mUnk_72;
-                    switch (v9) {
-                        case 1:
-                            v10 = 1;
-                            break;
-                        case 7:
-                            v10 = 2;
-                            break;
-                        case 0xa:
-                            v10 = 3;
-                            break;
-                        default:
-                            v10 = 0;
-                            break;
-                    }
-                    _ZN18UnkStruct_020d3fe419func_ov002_020d8cf8Eii(a0, v10, v8);
-                    a0->mUnk_21b8 = 0;
-                }
-            }
-            break;
-        case 1:
-            v2 = 1;
-            goto l28;
-        case 7:
-            v2 = 2;
-            goto l28;
-        case 0xffff:
-            goto l49;
+            _ZN18UnkStruct_020d3fe419func_ov002_020d8cf8Eii(a0, v10, v8);
+            a0->mUnk_21b8 = 0;
+        }
     }
     v11 = a1->mUnk_72 != 1 ? ((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0
                                  ? 0x6ac
@@ -1151,26 +1134,23 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
             _Z13func_0200e724P12Unk0200e724Ziiiiiiiii(a0->mUnk_1dfc, v11, 0x40b9b, 0xc, 0, 0, 0, 0, 0, 0);
         _Z19func_ov002_0210107cP13Unk020b617c_7(a0->mUnk_128);
         v14 = a0->mUnk_128;
-        v14->mUnk_00->mUnk_14(v14, 1, 0);
-        v15 = a0->mUnk_128;
+        ((UnkVirtuals *) v14)->func_v5(1, 0);
         if (a1->mUnk_72 == 1) {
-            _Z19func_ov002_020f7724P18UnkStruct_020f63c8ii(v15, 0x1cc, 0x40);
+            _Z19func_ov002_020f7724P18UnkStruct_020f63c8ii(a0->mUnk_128, 0x1cc, 0x40);
             v16 = a0->mUnk_128;
             v16->mUnk_7b4 = 0;
             v16->mUnk_7b5 = -0x18;
         } else {
-            _Z19func_ov002_020f7724P18UnkStruct_020f63c8ii(v15, 0x1cc, 0x18);
+            _Z19func_ov002_020f7724P18UnkStruct_020f63c8ii(a0->mUnk_128, 0x1cc, 0x18);
             v17 = a0->mUnk_128;
             v17->mUnk_7b4 = 0;
             v17->mUnk_7b5 = 0;
         }
     }
-    v18 = a0->mUnk_128;
     if (a1->mUnk_72 == 1) {
-        v19 = &v18->mUnk_5e0;
-        (*v19)->mUnk_1c(v19);
+        ((UnkVirtuals *) &a0->mUnk_128->mUnk_5e0)->func_v7();
     } else {
-        _Z19func_ov002_020f6cf8P18Unkov002_020f6cf8X(v18);
+        _Z19func_ov002_020f6cf8P18Unkov002_020f6cf8X(a0->mUnk_128);
     }
     _Z13func_02022d24P14Unk02022d24Z_2P14Unk02022d24Y_2(&data_020b6468, a1);
     v20 = v1->mUnk_26;
@@ -1196,7 +1176,7 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
     _ZN18UnkStruct_020d3fe419func_ov002_020d6408EP12Unk020d6408Gii(a0, a1, 0, 0);
     _ZN18UnkStruct_020b617c13func_02021d00Ev(&data_020b617c);
     _ZN18UnkStruct_020b617c13func_02021d0cEi(&data_020b617c, -1);
-    v24 = *(s8 *) ((u8 *) a0->mUnk_00->mUnk_2c(a0, -1) + 0x83c);
+    v24 = *(s8 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11(-1) + 0x83c);
     switch (v24) {
         case 0:
             _ZN18UnkStruct_020b617c13func_02021d3cEi(&data_020b617c, 0xe7);

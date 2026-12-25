@@ -132,7 +132,6 @@ static inline void func_0203c2fc_inline2(s32 a0, s32 a1, s32 a2) {
     reg_G3_MTX_SCALE = a2;
 }
 
-// non-matching: size: 8 bytes larger (0x328 vs 0x320); 43 words differ (first +0xc8)
 void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
     s32 (***v3)(...) __attribute__((aligned(4)));
     struct Unk0203c2fcB *v1;
@@ -153,8 +152,12 @@ void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
                 MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
                 ((UnkStruct_0202902c *) a0)->func_02029424(&a0->mUnk_330[0], 0);
                 func_0203c2fc_inline(v1->mUnk_0c, v1->mUnk_10, 0);
-                a0->mUnk_240[0] = MUL_FIXED12_ROUNDED(a0->mUnk_254[0], v1->mUnk_5c) >> 0xc;
-                a0->mUnk_24a[0] = MUL_FIXED12_ROUNDED(a0->mUnk_268[0], v1->mUnk_60) >> 0xc;
+                {
+                    s32 p0 = a0->mUnk_254[0];
+                    s32 q = a0->mUnk_268[0];
+                    a0->mUnk_240[0] = MUL_FIXED12_ROUNDED(p0, v1->mUnk_5c) >> 0xc;
+                    a0->mUnk_24a[0] = MUL_FIXED12_ROUNDED(q, v1->mUnk_60) >> 0xc;
+                }
                 func_0203c2fc_inline(-a0->mUnk_240[0], -a0->mUnk_24a[0], 0);
                 func_0203c2fc_inline2(v1->mUnk_5c, v1->mUnk_60, 0x1000);
                 MI_SendGXCommand(3, a0->mUnk_28, a0->mUnk_3c);
@@ -173,8 +176,12 @@ void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
                 v1->mUnk_2c += v1->mUnk_24;
                 v1->mUnk_30 += v1->mUnk_28;
                 func_0203c2fc_inline(v1->mUnk_0c + (v1->mUnk_2c >> 0xc), v1->mUnk_10 + (v1->mUnk_30 >> 0xc), 0);
-                a0->mUnk_240[1] = MUL_FIXED12_ROUNDED(a0->mUnk_254[1], v1->mUnk_5c) >> 0xc;
-                a0->mUnk_24a[1] = MUL_FIXED12_ROUNDED(a0->mUnk_268[1], v1->mUnk_60) >> 0xc;
+                {
+                    s32 p1 = a0->mUnk_254[1];
+                    s32 q = a0->mUnk_268[1];
+                    a0->mUnk_240[1] = MUL_FIXED12_ROUNDED(p1, v1->mUnk_5c) >> 0xc;
+                    a0->mUnk_24a[1] = MUL_FIXED12_ROUNDED(q, v1->mUnk_60) >> 0xc;
+                }
                 func_0203c2fc_inline(-a0->mUnk_240[1], -a0->mUnk_24a[1], 0);
                 G3_RotZ(v1->mUnk_1c, v1->mUnk_20);
                 func_0203c2fc_inline2(v1->mUnk_5c, v1->mUnk_60, 0x1000);
@@ -191,11 +198,10 @@ void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
     }
 }
 
-// non-matching: regs: 11 words differ (first +0xc)
 s32 UnkStruct_0203bfec::func_0203c61c(s32 a1, s32 a2, s32 a3) {
-    struct Unk0203c61c *v1;
     UnkStruct_0203bfec *v2;
     u16 *v3;
+    struct Unk0203c61c *v1;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -309,34 +315,10 @@ struct Unk020a1e78_6 **func_02029100(...);
 
 UnkStruct_0203bfec::~UnkStruct_0203bfec() {}
 
-struct Unk0203329c {
-    /* 00 */ struct Unk020a3adc *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x68];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0xc];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-};
-
-struct Unk020a3adc {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x28];
-    /* 48 */ s32 (*mUnk_48)(...);
-};
-
-extern struct Unk020a3adc data_020a4668;
-s32 func_0203329c(...);
-
-struct Unk0203329c *func_0203c7f8(struct Unk0203329c *a0) {
-    func_0203329c(a0);
-    a0->mUnk_00 = &data_020a4668;
-    a0->mUnk_70 = 0;
-    a0->mUnk_80 = 0;
-    a0->mUnk_84 = 0;
-    return a0;
+UnkStruct_0203c7f8::UnkStruct_0203c7f8() {
+    mUnk_70 = 0;
+    mUnk_80 = 0;
+    mUnk_84 = 0;
 }
 
 static inline s16 func_0203c828_inline(s32 a0) {

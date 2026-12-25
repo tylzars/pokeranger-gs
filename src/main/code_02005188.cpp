@@ -199,45 +199,12 @@ s32 func_020056e4(struct Unk02004304 *a0) {
     return 1;
 }
 
-struct Unk02003fec {
-    /* 00 */ struct Unk020a1ef4 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk020a1ef4 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-extern struct Unk020a1ef4 data_020a1fc4;
-s32 func_02003fec(...);
-
-struct Unk02003fec *func_0200570c(struct Unk02003fec *a0) {
-    func_02003fec(a0);
-    a0->mUnk_00 = &data_020a1fc4;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    return a0;
+UnkStruct_0200570c::UnkStruct_0200570c() {
+    mUnk_10 = 0;
+    mUnk_14 = 0;
 }
 
-struct Unk020a1ef4 **func_02004068(...);
-
-void *func_02005738(void *a0) {
-    func_02004068(a0);
-    return a0;
-}
-
-s32 func_0200574c(s32 a0) {
-    ((struct Unk020a1ef4 * *(*) (...)) func_02004068)(a0);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_0200570c::~UnkStruct_0200570c() {}
 
 struct Unk02005768 {
     /* 00 */ struct Unk02005768B *mUnk_00;
@@ -363,28 +330,14 @@ void func_020059fc(struct Unk020059fc *a0) {
     v1(0);
 }
 
-extern struct Unk020a1ef4 data_020a2004;
-
-struct Unk02003fec *func_02005a40(struct Unk02003fec *a0) {
-    func_02003fec(a0);
-    a0->mUnk_00 = &data_020a2004;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-    return a0;
+UnkStruct_02005a40::UnkStruct_02005a40() {
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
 }
 
-void *func_02005a74(void *a0) {
-    func_02004068(a0);
-    return a0;
-}
-
-s32 func_02005a88(s32 a0) {
-    ((struct Unk020a1ef4 * *(*) (...)) func_02004068)(a0);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_02005a40::~UnkStruct_02005a40() {}
 
 s32 UnkStruct_02005a40::func_v2() {
     mUnk_14 = 0;

@@ -822,8 +822,6 @@ void *func_0200918c(void *a0, struct Unk02026704Y *a1, s32 a2);
 void func_020091b0(void *a0, s32 a1);
 void func_020091ec(struct Unk02009064 *a0, struct Unk02009064 *a1);
 s32 func_02009200(struct Unk02009064 *a0, s32 a1);
-struct Unk02009064 *func_0200921c(struct Unk02009064 *a0);
-s32 func_0200923c(s32 a0);
 void func_0200925c(struct Unk020bd31c *a0, s32 a1, struct Unk0200bb78 **a2);
 void func_02009338(struct Unk02009064 *a0);
 void *func_02009354(struct Unk02009354 *a0, u32 a1);

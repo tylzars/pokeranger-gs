@@ -110,8 +110,10 @@ struct Unkov004_022f2d7c {
 };
 
 extern struct Unkov004_022f2d7c data_ov004_022f2d7c;
-extern struct Unkov004_022f2dc0_2 data_ov004_022f2dc0;
+extern CPSSoc data_ov004_022f2dc0;
 extern struct Unkov004_022f2c7c_7 gSendFailed;
+
+CPSSoc data_ov004_022f2dc0;
 
 void func_ov004_022a2244(struct Unkov004_022a24f4_3 *a0, struct Unkov004_022a24f4B *a1, s32 a2, s32 a3) {
     struct Unkov004_022f2dc0_2 *v1;
@@ -126,7 +128,7 @@ void func_ov004_022a2244(struct Unkov004_022a24f4_3 *a0, struct Unkov004_022a24f
     s32 v10;
     s32 v11;
 
-    v1 = &data_ov004_022f2dc0;
+    v1 = (struct Unkov004_022f2dc0_2 *) &data_ov004_022f2dc0;
     ((s32(*)()) MI_CpuFill8)(v1, 0, 0x64);
     v2 = a1->mUnk_02;
     v3 = &data_ov004_022f2d7c;

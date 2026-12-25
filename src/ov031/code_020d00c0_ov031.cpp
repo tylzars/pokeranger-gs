@@ -734,7 +734,19 @@ s32 func_020225a0(...);
 
 u8 data_ov031_020d0648[24] = {0x63, 0x25, 0x30, 0x33, 0x64, 0x5f, 0x73, 0x74, 0x61, 0x72, 0x74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-// non-matching: size, frame: 8 bytes larger (0x29c vs 0x294); 86 words differ (first +0x0)
+struct Ob31_ {
+    s32 m0;
+    u8 m4[28];
+    u8 m20[28];
+    u8 m3c[28];
+};
+struct Xy31_ {
+    s32 x, y;
+};
+static inline void Set31_(struct Xy31_ *p, s32 a, s32 b) {
+    p->x = a;
+    p->y = b;
+}
 void func_ov031_020d00c0(s32 a0) {
     s32 v1;
     struct Unk0205f364_3 *v2;
@@ -743,10 +755,7 @@ void func_ov031_020d00c0(s32 a0) {
     s32 v5;
     s32 v6;
     u8 sp0[32];
-    u8 sp20[4];
-    u8 sp24[28];
-    u8 sp40[28];
-    u8 sp5c[28];
+    struct Ob31_ ob;
 
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     ((struct Unk020b617c_31 * (*) (...)) func_0200910c)(&data_020aa770, 0x100010e);
@@ -754,29 +763,28 @@ void func_ov031_020d00c0(s32 a0) {
     func_02021c8c(((struct Unk020b617c_31 *) &data_020b617c));
     ((s32(*)(...)) func_02009db0)(((s32 *) &data_020aa7a0));
     ((s32(*)(...)) func_0205e43c)(&data_020bd32c, 0, 0);
-    ((s32(*)(...)) func_0200a82c)(sp20);
-    ((s32(*)(...)) func_0200a894)(sp20);
-    *(s32 *) ((u8 *) sp20) = 4;
-    ((s32(*)(...)) func_0200a8b8)(sp20, sp24, 0xb72, 0);
-    ((s32(*)(...)) func_0200a8b8)(sp20, sp40, 0xb71, 0);
-    ((s32(*)(...)) func_0200a8b8)(sp20, sp5c, 0xb73, 0);
+    ((s32(*)(...)) func_0200a82c)(&ob);
+    ((s32(*)(...)) func_0200a894)(&ob);
+    ob.m0 = 4;
+    ((s32(*)(...)) func_0200a8b8)(&ob, ob.m4, 0xb72, 0);
+    ((s32(*)(...)) func_0200a8b8)(&ob, ob.m20, 0xb71, 0);
+    ((s32(*)(...)) func_0200a8b8)(&ob, ob.m3c, 0xb73, 0);
     DC_StoreAll();
-    ((s32(*)(...)) func_0200a910)(sp20, 0, 0, 0);
-    ((s32(*)(...)) func_0200a988)(sp20, 0, 0, 0);
-    ((s32(*)(...)) func_0200aa00)(sp20, 0, 0, 0);
-    ((s32(*)(...)) func_0200a8e0)(sp20);
-    ((s32(*)(...)) func_0200a8f0)(sp20);
-    ((s32(*)(...)) func_0200a900)(sp20);
+    ((s32(*)(...)) func_0200a910)(&ob, 0, 0, 0);
+    ((s32(*)(...)) func_0200a988)(&ob, 0, 0, 0);
+    ((s32(*)(...)) func_0200aa00)(&ob, 0, 0, 0);
+    ((s32(*)(...)) func_0200a8e0)(&ob);
+    ((s32(*)(...)) func_0200a8f0)(&ob);
+    ((s32(*)(...)) func_0200a900)(&ob);
     v1 = *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x32);
     v2 = func_0205f364(data_020bd3f4, v1);
     ((s32(*)(...)) func_0205c310)(&data_020bd32c);
     ((s32(*)(...)) func_0205c668)(&data_020bd32c);
     *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x2c) =
         *(u16 *) ((u8 *) v2);
-    v3 = *(s16 *) ((u8 *) v2 + 6) << 0xc;
-    *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x24) =
-        *(s16 *) ((u8 *) v2 + 4) << 0xc;
-    *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x28) = v3;
+    Set31_(
+        (struct Xy31_ *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x24),
+        *(s16 *) ((u8 *) v2 + 4) << 0xc, *(s16 *) ((u8 *) v2 + 6) << 0xc);
     *(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x2f) = 0;
     OS_SPrintf(sp0, data_ov031_020d0648, *(u8 *) ((u8 *) v2 + 8));
     ((s32(*)(...)) func_0205c4d4)(&data_020bd32c, sp0, 1);
@@ -798,7 +806,7 @@ void func_ov031_020d00c0(s32 a0) {
     } else {
         *(s32 *) ((u8 *) a0 + 0x14) = 1;
     }
-    ((s32(*)(...)) func_0200a854)(sp20);
+    ((s32(*)(...)) func_0200a854)(&ob);
 }
 
 struct Unkov031_020d0354Z {
@@ -811,10 +819,10 @@ struct Unkov031_020d0354Z {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: size, frame: 20 bytes smaller (0x164 vs 0x178); 29 words differ (first +0xf8)
+// non-matching: order, sched: 7 words differ (first +0xf4): where the constants 2 and 7 are loaded between the two inits
 void func_ov031_020d0354(void) {
     u8 sp20[32];
-    struct Unkov031_020d0354Z sp4;
+    volatile struct Unkov031_020d0354Z sp4;
 
     ((s32(*)(...)) func_02009aa0)(((s32 *) &data_020aa7a0));
     ((s32(*)(...)) GX_SetGraphicsMode)(1, 0, 1);
@@ -840,9 +848,9 @@ void func_ov031_020d0354(void) {
     sp4.mUnk_08 = 0;
     sp4.mUnk_14 = 0;
     sp4.mUnk_18 = 0;
-    sp4.mUnk_00 = 2;
-    sp4.mUnk_04 = 2;
     sp4.mUnk_08 = 7;
+    sp4.mUnk_04 = 2;
+    sp4.mUnk_00 = 2;
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
     ((s32(*)(...)) func_02009e6c)(sp20, &sp4);

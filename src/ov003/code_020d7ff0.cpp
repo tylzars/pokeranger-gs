@@ -39,7 +39,14 @@ extern s32 data_ov003_0211ae74[];
 s32 data_ov003_0211ae74[31] = {0, 1, 2, 3, 4, 5, 5, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e};
 struct Unkov003_0211aef0 data_ov003_0211aef0[8] = {{{7, 0xf, 0x1b, 0x23}}, {{6, 0xe, 0x1a, 0x22}}, {{5, 0xd, 0x19, 0x21}}, {{4, 0xc, 0x18, 0x20}}, {{3, 0xb, 0x17, 0x1f}}, {{2, 0xa, 0x16, 0x1e}}, {{1, 9, 0x15, 0x1d}}, {{0, 8, 0x14, 0x1c}}};
 
-// non-matching: regs: 29 words differ (first +0x1c)
+static inline struct Unkov003_020d7ff0Y *func_ov003_020d7ff0_inline0(struct Unkov003_020d7ff0W *a0) {
+    return &a0->mUnk_2438->mUnk_60;
+}
+
+static inline s32 func_ov003_020d7ff0_inline1(struct Unkov003_020d7ff0Y *a0, s32 a1) {
+    return a0->mUnk_00[a1];
+}
+
 void func_ov003_020d7ff0(struct Unkov003_020d7ff0W *a0) {
     s32 v1;
     s32 v2;
@@ -56,7 +63,7 @@ void func_ov003_020d7ff0(struct Unkov003_020d7ff0W *a0) {
 
     v1 = 0;
     v2 = 0;
-    v3 = &a0->mUnk_2438->mUnk_60;
+    v3 = func_ov003_020d7ff0_inline0(a0);
     while (v2 < 8) {
         v4 = v3->mUnk_00[v2];
         v2++;
@@ -66,7 +73,7 @@ void func_ov003_020d7ff0(struct Unkov003_020d7ff0W *a0) {
     }
     v6 = (8 - v1);
     for (v7 = 0; v7 < 8; v7++) {
-        v8 = v3->mUnk_00[v7];
+        v8 = func_ov003_020d7ff0_inline1(v3, v7);
         if (v8 != 0) {
             ((s32(*)(...)) func_02016dfc)(&a0->mUnk_08, 1, v6, 1);
             ((s32(*)(...)) func_02016704)(&a0->mUnk_08, 1, v6 + 8, v6, 0x1000115, -1, -1);

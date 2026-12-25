@@ -141,26 +141,16 @@ struct Unkov002_0211de84C {
     /* 48 */ u16 mUnk_48;
 };
 
-// non-matching: regs, order: 14 words differ (first +0xc)
 s32 func_ov002_0211dab4(struct Unkov002_0211de84 **a0) {
     struct Unkov002_0211de84C *v1;
-    u16 v2;
     s32 v3;
-    u16 v4;
-    s32 v6;
+    s32 v2;
 
     v1 = (*a0)->mUnk_838;
     v2 = v1->mUnk_48;
     v3 = v1->mUnk_46;
     if (v2 != 0) {
-        v4 = v2;
-        data_020c20bc.mUnk_00 = (data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08);
-        v6 = (data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08) >> 0x10;
-        if (v4 == 0) {
-            v2 = v6;
-        } else {
-            v2 = (u32) (v4 * v6) >> 0x10;
-        }
+        v2 = MATH_Rand16_i(&data_020c20bc, v2);
     }
     return v3 + v2;
 }
@@ -949,55 +939,24 @@ struct Unkov002_0211de84Y {
     /* 04 */ s32 mUnk_04;
 };
 
+// non-matching: frame, regs, order: 47 words differ (first +0x0)
 s32 func_ov002_0211de84(struct Unkov002_0211de84 **a0) {
-    s32 v15;
     struct Unkov002_0211de84Z *v14;
-    s32 v13;
-    u16 v12;
-    u32 v11;
-    s32 v10;
-    u16 v9;
-    s32 v8;
-    u32 v7;
-    s32 v6;
+    u16 v15;
     s32 v5;
-    u32 v4;
-    s32 v3;
-    s32 v2;
     struct Unkov002_0211de84 *v1;
-    struct Unkov002_0211de84Y sp0;
+    Unk020031ac sp0;
 
     v1 = *a0;
-    v2 = data_020c20bc.mUnk_04;
-    v3 = data_020c20bc.mUnk_08;
-    v4 = v3 + v2 * data_020c20bc.mUnk_00;
-    data_020c20bc.mUnk_00 = v4;
-    if ((u16) (u16) (v4 >> 0x10 >> 0xf) == 1) {
+    if (MATH_Rand16_i(&data_020c20bc, 2) == 1) {
         ((UnkVirtuals *) v1)->func_v50(func_ov002_0211dab4(a0));
         return 0;
     }
     v5 = v1->mUnk_838->mUnk_14;
-    v6 = v1->mUnk_7f8;
-    sp0.mUnk_00 = v1->mUnk_7f4;
-    sp0.mUnk_04 = v6;
+    sp0 = *(Unk020031ac *) &v1->mUnk_7f4;
     if (v5 != 0) {
-        v7 = v3 + v2 * v4;
-        v8 = v5 << 1;
-        data_020c20bc.mUnk_00 = v7;
-        v9 = v8;
-        v10 = v7 >> 0x10;
-        if (v9 != 0) {
-            v10 = (u32) (v10 * v9) >> 0x10;
-        }
-        sp0.mUnk_00 = sp0.mUnk_00 + ((u16) v10 - v5 << 0xc);
-        v11 = data_020c20bc.mUnk_04 * v7 + data_020c20bc.mUnk_08;
-        data_020c20bc.mUnk_00 = v11;
-        v12 = v8;
-        v13 = v11 >> 0x10;
-        if (v12 != 0) {
-            v13 = (u32) (v13 * v12) >> 0x10;
-        }
-        sp0.mUnk_04 = sp0.mUnk_04 + ((u16) v13 - v5 << 0xc);
+        sp0.mUnk_00 += (MATH_Rand16_i(&data_020c20bc, v5 << 1) - v5) << 0xc;
+        sp0.mUnk_04 += (MATH_Rand16_i(&data_020c20bc, v5 << 1) - v5) << 0xc;
     }
     v14 = (Unkov002_0211de84Z *) (((UnkVirtuals *) v1)->func_v11());
     v15 = FX_Atan2Idx(sp0.mUnk_04 - v14->mUnk_04, sp0.mUnk_00 - v14->mUnk_00);

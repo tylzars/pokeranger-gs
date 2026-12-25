@@ -1034,7 +1034,7 @@ s32 func_0202208c(...);
 s32 func_02021c70(...);
 s32 func_02021c40(...);
 
-// non-matching: regs, order: 60 words differ (first +0x58)
+// non-matching: size 0x188 vs 0x184, 21 words apart
 s32 func_ov023_020d2464(struct Unkov023_020d2464Z *a0, struct Unkov023_020d2464Y *a1) {
     s32 v1;
     struct Unkov023_020d2464X *v2;
@@ -1063,13 +1063,12 @@ s32 func_ov023_020d2464(struct Unkov023_020d2464Z *a0, struct Unkov023_020d2464Y
         if (v3 <= a1->mUnk_1ad8) {
             a0->mUnk_28 = a0->mUnk_28 | 2;
             ((s32(*)(...)) func_ov023_020d3d70)(v2);
-            v6 = a0->mUnk_34 + 1;
+            a0->mUnk_34++;
         } else {
             a0->mUnk_28 = a0->mUnk_28 & ~2;
             func_ov023_020d3de0(v2);
-            v6 = a0->mUnk_34 - 1;
+            a0->mUnk_34--;
         }
-        a0->mUnk_34 = v6;
         func_ov023_020d25e8(a0);
         if (((s32(*)(...)) func_ov023_020d5a7c)(a1->mUnk_18, v2->mUnk_1dc) == 1) {
             ((s32(*)(...)) func_ov023_020d5a44)(v2, 2);
@@ -1089,7 +1088,8 @@ s32 func_ov023_020d2464(struct Unkov023_020d2464Z *a0, struct Unkov023_020d2464Y
         } else {
             a0->mUnk_2c = 0;
         }
-        if ((v8 = a0->mUnk_30) != func_02021c70(((u8 *) &data_020b617c))) {
+        v8 = a0->mUnk_30;
+        if (v8 != func_02021c70(((u8 *) &data_020b617c))) {
             func_02021c40(((u8 *) &data_020b617c), v8);
         }
     }

@@ -20,23 +20,22 @@ struct Unk0204058c {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: regs: 14 words differ (first +0x4)
+// non-matching: 2 words differ (first +0xe0)
 s32 func_0204058c(struct Unk0204058c *a0, s32 a1) {
     s32 v2;
     s32 sp0;
 
     ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1, &sp0, 4);
-    s32 v1 = a1 + 4;
+    a1 += 4;
     a0->mUnk_08 = ((s32(*)(...)) func_020010ec)(sp0 * 0xa, 4);
     v2 = 0;
     a0->mUnk_04 = sp0;
-    for (; v2 < sp0; v1 += 0xa) {
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(v1, a0->mUnk_08 + v2 * 0xa, 2);
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(v1 + 2, a0->mUnk_08 + v2 * 0xa + 2, 2);
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(v1 + 4, a0->mUnk_08 + v2 * 0xa + 4, 2);
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(v1 + 6, a0->mUnk_08 + v2 * 0xa + 6, 2);
-        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(v1 + 8, a0->mUnk_08 + v2 * 0xa + 8, 2);
-        v2++;
+    for (; v2 < sp0; v2++, a1 += 0xa) {
+        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1, a0->mUnk_08 + v2 * 0xa, 2);
+        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 2, a0->mUnk_08 + v2 * 0xa + 2, 2);
+        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 4, a0->mUnk_08 + v2 * 0xa + 4, 2);
+        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 6, a0->mUnk_08 + v2 * 0xa + 6, 2);
+        ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 8, a0->mUnk_08 + v2 * 0xa + 8, 2);
     }
     return 1;
 }
@@ -518,59 +517,48 @@ struct Unk02040ff8 {
 
 s32 func_020417fc(...);
 
-// non-matching: size: 64 bytes larger (0x154 vs 0x114); 33 words differ (first +0x48)
+static inline s32 isDone02040ff8(s32 x) {
+    return x == 5;
+}
 s32 func_02040ff8(struct Unk02040ff8 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    s32 v2;
 
     v1 = a0->mUnk_a4;
     switch (v1) {
-        case 2:
-            break;
         case 0:
             a0->mUnk_04 = a2 | (a1 * 0x4);
             ((s32(*)(...)) func_0200a8b8)(&a0->mUnk_04, a0->mUnk_08, 0x234d, 0);
             a0->mUnk_a4 = 1;
-            v2 = a0->mUnk_1c == 5;
-            if (v2 == 0) {
-                return 0;
-            }
-            ((s32(*)(...)) func_0200a8b8)(&a0->mUnk_04, a0->mUnk_40, 0x234c, 0);
-            a0->mUnk_a4 = 2;
-            break;
         case 1:
-            v2 = a0->mUnk_1c == 5;
-            if (v2 == 0) {
-                return 0;
+            if (!isDone02040ff8(a0->mUnk_1c)) {
+                break;
             }
             ((s32(*)(...)) func_0200a8b8)(&a0->mUnk_04, a0->mUnk_40, 0x234c, 0);
             a0->mUnk_a4 = 2;
-            break;
+        case 2:
+            if (!isDone02040ff8(a0->mUnk_54)) {
+                break;
+            }
+            ((s32(*)(...)) DC_StoreAll)();
+            a0->mUnk_94 = a3;
+            ((s32(*)(...)) func_0200a910)(&a0->mUnk_04, 0, 0, 0);
+            ((s32(*)(...)) func_0200aa00)(&a0->mUnk_04, 0, a3 * 0x20, 0x80);
+            ((s32(*)(...)) func_0200a8e0)(&a0->mUnk_04);
+            ((s32(*)(...)) func_0200a900)(&a0->mUnk_04);
+            a0->mUnk_a4 = 3;
+            func_020417fc(a0, a0->mUnk_a8, a0->mUnk_ac);
+            a0->mUnk_a0 = -1;
         case 3:
             return 1;
-        default:
-            return 0;
     }
-    if ((a0->mUnk_54 == 5) == 0) {
-        return 0;
-    }
-    ((s32(*)(...)) DC_StoreAll)();
-    a0->mUnk_94 = a3;
-    ((s32(*)(...)) func_0200a910)(&a0->mUnk_04, 0, 0, 0);
-    ((s32(*)(...)) func_0200aa00)(&a0->mUnk_04, 0, a3 * 0x20, 0x80);
-    ((s32(*)(...)) func_0200a8e0)(&a0->mUnk_04);
-    ((s32(*)(...)) func_0200a900)(&a0->mUnk_04);
-    a0->mUnk_a4 = 3;
-    func_020417fc(a0, a0->mUnk_a8, a0->mUnk_ac);
-    a0->mUnk_a0 = -1;
-    return 1;
+    return 0;
 }
 
 void UnkStruct_02040e90::func_v8(s32 a1) {
     if (a1 == mUnk_a0) {
         return;
     }
-    mUnk_04.func_0200a8b8(mUnk_04.mUnk_20, a1, mUnk_cc);
+    mUnk_04.func_0200a8b8(&mUnk_04.mUnk_20, a1, mUnk_cc);
     mUnk_a0 = a1;
 }
 

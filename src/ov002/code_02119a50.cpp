@@ -1019,27 +1019,29 @@ struct Unkov002_0211a198Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: frame, sched: 5 words differ (first +0x34)
+static inline s32 len(Unk020031ac v) {
+    return func_02003108(v.mUnk_00, v.mUnk_04);
+}
+static inline Unk020031ac sub(const Unk020031ac &a, const Unk020031ac &b) {
+    Unk020031ac c;
+    c.mUnk_00 = a.mUnk_00 - b.mUnk_00;
+    c.mUnk_04 = a.mUnk_04 - b.mUnk_04;
+    return c;
+}
 s32 func_ov002_0211a198(struct Unkov002_0211a198 *a0) {
     s32 v1;
     s32 v2;
-    s32 v3;
     s32 v5;
-    s32 v6;
-    s32 v7;
     struct Unkov002_0211a198Z sp10;
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
-    v3 = v1 << 0xc;
     struct Unkov002_021260e0_31 *v4 = (*(struct Unkov002_021260e0_31 **) &data_ov002_021260e0);
     v5 = a0->mUnk_08;
-    sp10.mUnk_00 = v3;
+    sp10.mUnk_00 = v1 << 0xc;
     sp10.mUnk_04 = v2 << 0xc;
-    v6 = (v1 << 0xc) - v4->mUnk_b0.mUnk_70.mUnk_00;
-    v7 = (v2 << 0xc) - v4->mUnk_b0.mUnk_70.mUnk_04;
     ((s32(*)(...)) func_ov002_020d3800)(&v4->mUnk_b0, &sp10,
-                                        ((s32(*)(...)) func_02003108)(v6, v7, v1, v3, v6, v7, v6, v7) / v5);
+                                        len(sub(*(Unk020031ac *) &sp10, *(Unk020031ac *) &v4->mUnk_b0.mUnk_70)) / v5);
     return 0;
 }
 
@@ -1123,7 +1125,7 @@ s32 func_ov002_0211a378(s32 *a0) {
 }
 
 s32 func_ov002_0211a398(void) {
-    union { s8 v; u8 pad[16]; } sp0;
+    union { s8 v; u8 pad[32]; } sp0;
 
     ((s32 (*)(...)) func_0205c588)((&data_020bd32c), &sp0.v);
     return sp0.v != 0;

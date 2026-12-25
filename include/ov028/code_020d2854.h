@@ -143,7 +143,7 @@ struct Unkov028_020d3438Z {
 };
 
 s32 func_ov028_020d2854(struct Unkov028_020d233c *a0, s32 a1);
-s32 func_ov028_020d29d4(struct Unkov028_020d29d4Z *a0);
+void func_ov028_020d29d4(struct Unkov028_020d29d4Z *a0);
 void func_ov028_020d2a8c(struct Unkov028_020d29d4Z *a0);
 void func_ov028_020d2b9c(void);
 extern u8 data_020a29a4[];

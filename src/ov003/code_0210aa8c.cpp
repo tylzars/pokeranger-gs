@@ -530,23 +530,12 @@ s32 func_ov003_0210b0e4(...);
 s32 func_ov003_0210b238(...);
 s32 func_ov003_0210b2c8(...);
 
-// non-matching: frame, regs, order: 39 words differ (first +0x0)
 void func_ov003_0210ad20(struct Unkov003_0210ad20T *a0, s32 a1) {
     s32 v1;
     s32 v2;
     struct Unkov003_0210ad20Y *v3;
     struct Unkov003_0210ad20X **v4;
-    struct Unkov003_0210ad20U *v5;
-    struct Unkov003_0210ad20U *v6;
-    struct Unkov003_0210ad20T *v7;
-    struct Unkov003_0210ad20U *v8;
-    struct Unkov003_0210ad20Y *v9;
-    s32 v10;
-    struct Unkov003_0210ad20S *v11;
-    s32 v12;
-    struct Unkov003_0210ad20Y *v13;
     s32 v14;
-    struct Unkov003_0210ad20S sp0;
 
     v1 = a0->mUnk_4bc;
     if (v1 == -1) {
@@ -560,31 +549,20 @@ void func_ov003_0210ad20(struct Unkov003_0210ad20T *a0, s32 a1) {
         v4 = &a0->mUnk_25c;
         ((UnkVirtuals *) v4)->func_v5(1, 0);
     }
-    v5 = a0->mUnk_4b4;
-    a0->mUnk_4cc = *(s32 *) ((u8 *) ((UnkVirtuals *) v5)->func_v11());
-    v6 = a0->mUnk_4b4;
-    v7 = a0;
-    a0->mUnk_4d0 = *(s32 *) ((u8 *) ((UnkVirtuals *) v6)->func_v11() + 4);
-    v8 = a0->mUnk_4b4;
-    v9 = &a0->mUnk_04;
-    v10 = 0;
-    a0->mUnk_4d4 = v8->mUnk_f4 + v8->mUnk_f8;
-    v11 = &sp0;
-    v12 = a0->mUnk_4b4->mUnk_1e8 & 9;
-    do {
-        v11->mUnk_00 = a0->mUnk_4b4->mUnk_1dc;
-        v13 = v9;
-        v7->mUnk_04.mUnk_1dc = sp0.mUnk_00.mUnk_00;
-        v7->mUnk_04.mUnk_1e0 = sp0.mUnk_00.mUnk_04;
-        v7->mUnk_04.mUnk_1e4 = sp0.mUnk_00.mUnk_08;
-        ((UnkVirtuals *) v13)->func_v8(a0->mUnk_4cc, a0->mUnk_4d0, a0->mUnk_4d4);
-        v10++;
-        v7->mUnk_04.mUnk_214 = a0->mUnk_4b4->mUnk_214;
-        v9++;
-        v7->mUnk_04.mUnk_20c = a0->mUnk_4b4->mUnk_20c;
-        v7->mUnk_04.mUnk_1e8 = v7->mUnk_04.mUnk_1e8 | v12;
-        v7 += 0;
-    } while (v10 < 2);
+    a0->mUnk_4cc = *(s32 *) ((u8 *) ((UnkVirtuals *) a0->mUnk_4b4)->func_v11());
+    a0->mUnk_4d0 = *(s32 *) ((u8 *) ((UnkVirtuals *) a0->mUnk_4b4)->func_v11() + 4);
+    a0->mUnk_4d4 = a0->mUnk_4b4->mUnk_f4 + a0->mUnk_4b4->mUnk_f8;
+    s32 flags = a0->mUnk_4b4->mUnk_1e8 & 9;
+    for (s32 i = 0; i < 2; i++) {
+        struct Vec3 pos = *(struct Vec3 *) &a0->mUnk_4b4->mUnk_1dc;
+        (&a0->mUnk_04)[i].mUnk_1dc = pos.x;
+        (&a0->mUnk_04)[i].mUnk_1e0 = pos.y;
+        (&a0->mUnk_04)[i].mUnk_1e4 = pos.z;
+        ((UnkVirtuals *) &(&a0->mUnk_04)[i])->func_v8(a0->mUnk_4cc, a0->mUnk_4d0, a0->mUnk_4d4);
+        (&a0->mUnk_04)[i].mUnk_214 = a0->mUnk_4b4->mUnk_214;
+        (&a0->mUnk_04)[i].mUnk_20c = a0->mUnk_4b4->mUnk_20c;
+        (&a0->mUnk_04)[i].mUnk_1e8 |= flags;
+    }
     v14 = a0->mUnk_4bc;
     switch (v14) {
         case 0:

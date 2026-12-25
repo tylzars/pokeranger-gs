@@ -12,13 +12,12 @@ class UnkStruct_0203329c;
 class UnkStruct_02033cd0 : public UnkStruct_0202902c {
 public:
     UnkStruct_02033cd0();
-    virtual ~UnkStruct_02033cd0();
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v8(u32 a1);
     virtual void func_v23(s32 a1);
     virtual void func_v24(s32 a1);
     virtual void func_v27();
-    virtual void func_v28();
+    virtual void func_v28(struct Unk02033348B *a1);
 
     /* 0a8 */ u8 pad_a8[0x40];
     /* 0e8 */ s32 mUnk_e8;

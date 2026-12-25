@@ -4,6 +4,8 @@
 #include "code_0208e2f0.h"
 #include "string.h"
 
+const u8 *data_ov004_022b3074[6] = {data_ov004_022b3068, data_ov004_022b3094, data_ov004_022b308c, data_ov004_022b30a0, data_ov004_022b30ac, data_ov004_022b3064};
+
 BOOL func_ov004_022a5554(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4) {
     u8 *p;
     s32 n;
@@ -78,7 +80,7 @@ BOOL func_ov004_022a5554(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4) {
         case ITEM_TAG_PREFIX_LOOKUP:
             e = p;
             for (i = 0; i < 6; i++) {
-                s = data_ov004_022b3074[i];
+                s = (const char *) data_ov004_022b3074[i];
                 if (memcmp(e, s, strlen(s)) == 0) {
                     switch (i) {
                         case 1:

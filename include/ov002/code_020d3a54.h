@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0203ed84.h"
 
 class UnkStruct_020103f4;
 class UnkStruct_020d3fe4;
@@ -31,8 +32,30 @@ public:
     virtual u16 func_v4(UnkStruct_020d3fe4 *a1, u16 a2);
 };
 
+class UnkStruct_02120d90 {
+public:
+    UnkStruct_02120d90() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    virtual ~UnkStruct_02120d90();
+
+    /* 04 */ UnkStruct_02120e2c *mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+};
+
 class UnkStruct_021209c0 : public UnkStruct_02120e2c {
 public:
+    UnkStruct_021209c0() {
+        mUnk_94.mUnk_0c = 0x80000000;
+        mUnk_94.mUnk_04 = this;
+        mUnk_20 = 0;
+        mUnk_24 = 0;
+        mUnk_28 = 0;
+        mUnk_a8 = 0;
+        for (s32 i = 0; i < 17; i++) {
+            mUnk_2c[i] = 0;
+        }
+    }
     void func_ov002_020d3d10();
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
@@ -43,16 +66,13 @@ public:
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x14];
+    /* 14 */ u8 pad_14[0xc];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
     /* 28 */ UnkStruct_020103f4 *mUnk_28;
     /* 2c */ UnkStruct_020103f4 *mUnk_2c[17];
-    /* 70 */ u8 pad_70[0xc];
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ u8 pad_90[0x18];
+    /* 70 */ UnkStruct_020a47b4 mUnk_70;
+    /* 94 */ UnkStruct_02120d90 mUnk_94;
     /* a8 */ s32 mUnk_a8;
 };
 

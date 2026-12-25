@@ -37,7 +37,7 @@ void UnkStruct_020d3fe4::func_v2(struct Unk020d6408G *a) {
     }
     mUnk_2370 = func_020010ec(0xf000, 4);
     mUnk_2374 = func_020010ec(0x9000, 4);
-    mUnk_2378 = new UnkStruct_0200921c();
+    mUnk_2378 = new Unk02009064();
     {
         s32 e = data_020bd32c.func_0205c3a4_inline()->mUnk_32;
 

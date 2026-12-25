@@ -23,9 +23,18 @@ struct Unkov004_022a4b40Y {
 extern struct Unkov004_022a4b40Y gSendFailed;
 s32 func_ov004_022a04fc();
 
-#define SWAP16(a) ((u16) (((a) >> 8) | ((a) << 8)))
-#define READ16(p) ((u16) (((p)[0] << 8) | (p)[1]))
-#define READ32(p) ((u32) (READ16(p) << 16) | READ16((p) + 2))
+static inline u16 func_ov004_022a4b40_swap16(u16 a) {
+    return (u16) ((a >> 8) | (a << 8));
+}
+
+static inline u16 func_ov004_022a4b40_read16(const u8 *p) {
+    return (u16) ((p[0] << 8) | p[1]);
+}
+
+static inline u32 func_ov004_022a4b40_read32(const u8 *p) {
+    return (u32) (func_ov004_022a4b40_read16(p) << 16) | func_ov004_022a4b40_read16(p + 2);
+}
+
 
 s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
     struct Unkov004_022a4b40Z packet;
@@ -37,7 +46,7 @@ s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
     s32 state;
     s32 start;
 
-    packet.mUnk_00 = SWAP16(a2);
+    packet.mUnk_00 = func_ov004_022a4b40_swap16(a2);
     if (a1 != 0x20) {
         packet.mUnk_02 = 1;
     } else {
@@ -80,7 +89,7 @@ s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
             continue;
         }
         msg = func_ov004_022a3814(&len);
-        if (len > 12 && a2 == SWAP16(*(u16 *) msg)) {
+        if (len > 12 && a2 == func_ov004_022a4b40_swap16(*(u16 *) msg)) {
             s32 code = msg[3] & 0xf;
 
             if (code == 3) {
@@ -97,13 +106,13 @@ s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
                     u32 size;
 
                     q = dns_skipname(q);
-                    size = READ16(q + 8);
-                    if (a1 == READ16(q)) {
+                    size = func_ov004_022a4b40_read16(q + 8);
+                    if (a1 == func_ov004_022a4b40_read16(q)) {
                         if (a1 != 12) {
                             const u8 *hi = q + 6;
                             const u8 *lo = q + 8;
 
-                            state = (u32) (READ16(hi + size) << 16) | READ16(lo + size);
+                            state = (u32) (func_ov004_022a4b40_read16(hi + size) << 16) | func_ov004_022a4b40_read16(lo + size);
                         } else if (size > a4) {
                             state = 2;
                         } else {

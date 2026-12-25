@@ -329,6 +329,15 @@ struct Unkov002_020fb1d8B {
     /* 04 */ s32 (*mUnk_04)(...);
 };
 
+char data_ov002_021242f8[8] = "actNone";
+char data_ov002_02124300[12] = "actNormal";
+char data_ov002_0212430c[12] = "actAttack";
+char data_ov002_02124318[12] = "actEscape";
+char data_ov002_02124324[12] = "actChase";
+char data_ov002_02124330[8] = "actFear";
+char data_ov002_02124338[8] = "actHide";
+char data_ov002_02124340[12] = "actAppear";
+
 UnkStruct_020fb120::~UnkStruct_020fb120() {
     if (mUnk_c04) {
         delete (UnkStruct_020a2738 *) mUnk_c04;
@@ -397,36 +406,19 @@ struct Unkov002_020fb42cZ {
     /* 3f */ u8 mUnk_3f;
 };
 
-struct Unkov002_020fb42cY {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-struct Unkov002_020fb42cX {
-    /* 00 */ struct Unkov002_020fb42cY *mUnk_00;
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unkov002_020fb42cW {
     /* 000 */ s32 pad_00[526];
     /* 838 */ struct Unkov002_020fb42cZ *mUnk_838;
     /* 83c */ s32 pad_83c[242];
-    /* c04 */ struct Unkov002_020fb42cX *mUnk_c04;
+    /* c04 */ UnkStruct_02052d68 *mUnk_c04;
 };
 
-struct Unkov002_020fb42cX *_Znwm(...);
-struct Unkov002_020fb42cX *func_02052da4(...);
 s32 func_02052e78(...);
 s32 func_02053038(...);
 
 void func_ov002_020fb42c(struct Unkov002_020fb42cW *a0) {
-    struct Unkov002_020fb42cX *v1;
+    UnkStruct_02052d68 *v1;
     s32 v2;
-    struct Unkov002_020fb42cX *v3;
-    struct Unkov002_020fb42cX *v4;
 
     if (a0->mUnk_838->mUnk_3f != 1) {
         return;
@@ -434,20 +426,13 @@ void func_ov002_020fb42c(struct Unkov002_020fb42cW *a0) {
     v1 = a0->mUnk_c04;
     v2 = (*(s32 *) &data_ov002_021260e0);
     if (v1) {
-        if (v1) {
-            v1->mUnk_00->mUnk_04(v1);
-        }
+        delete v1;
         a0->mUnk_c04 = 0;
     }
-    v3 = _Znwm(0x40c);
-    if (v3) {
-        v3 = func_02052da4(v3);
-    }
-    a0->mUnk_c04 = v3;
+    a0->mUnk_c04 = new UnkStruct_02052d68;
     func_02052e78(a0->mUnk_c04, 8, v2 + 0x1edc);
     func_02053038(a0->mUnk_c04, 0x5c);
-    v4 = a0->mUnk_c04;
-    v4->mUnk_00->mUnk_0c(v4, a0, 0);
+    a0->mUnk_c04->func_v3((UnkStruct_0211d980 *) a0, 0);
     a0->mUnk_c04->mUnk_08 = -0x12c;
 }
 
@@ -1425,19 +1410,19 @@ struct Unk020b617c_11 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-extern s8 data_ov002_021242f8;
-extern s8 data_ov002_02124300;
-extern s8 data_ov002_0212430c;
-extern s8 data_ov002_02124318;
-extern s8 data_ov002_02124324;
-extern s8 data_ov002_02124330;
-extern s8 data_ov002_02124338;
-extern s8 data_ov002_02124340;
+extern char data_ov002_021242f8[];
+extern char data_ov002_02124300[];
+extern char data_ov002_0212430c[];
+extern char data_ov002_02124318[];
+extern char data_ov002_02124324[];
+extern char data_ov002_02124330[];
+extern char data_ov002_02124338[];
+extern char data_ov002_02124340[];
 
 void func_ov002_020fb938(struct Unk020b617c_11 *a0) {
     s32 v1;
     s32 v2;
-    s8 *v3;
+    char *v3;
 
     if (a0->mUnk_864 == 0) {
         return;
@@ -1450,30 +1435,30 @@ void func_ov002_020fb938(struct Unk020b617c_11 *a0) {
     switch (v1) {
         case 0:
         default:
-            v3 = &data_ov002_021242f8;
+            v3 = data_ov002_021242f8;
             break;
         case 1:
-            v3 = &data_ov002_02124300;
+            v3 = data_ov002_02124300;
             break;
         case 2:
-            v3 = &data_ov002_0212430c;
+            v3 = data_ov002_0212430c;
             break;
         case 3:
-            v3 = &data_ov002_02124318;
+            v3 = data_ov002_02124318;
             break;
         case 4:
-            v3 = &data_ov002_02124324;
+            v3 = data_ov002_02124324;
             break;
         case 5:
-            v3 = &data_ov002_02124330;
+            v3 = data_ov002_02124330;
             break;
         case 6:
             v2 = a0->mUnk_868;
-            v3 = &data_ov002_02124338;
+            v3 = data_ov002_02124338;
             break;
         case 7:
             v2 = a0->mUnk_868;
-            v3 = &data_ov002_02124340;
+            v3 = data_ov002_02124340;
             break;
     }
     *--a0->mUnk_870 = a0;

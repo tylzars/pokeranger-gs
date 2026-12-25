@@ -1,4 +1,6 @@
 #include "ov004/code_0228e09c.h"
+#include "ov004/code_0228e4c4.h"
+#include "ov004/code_0228e4d8.h"
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "ov004/menu_pair_loading.h"
@@ -69,7 +71,13 @@ struct Unkov004_0228e1d0Y {
     /* 0b */ u8 pad_0b[0x1];
 };
 
-extern u8 data_ov004_022afd30[];
+struct Unkov004_022afd30 {
+    /* 0 */ u32 (*mUnk_00)(u32 unused, u32 size);
+    /* 4 */ void (*mUnk_04)(s32 a0, void *a1);
+    /* 8 */ u32 mUnk_08;
+};
+
+extern "C" const struct Unkov004_022afd30 data_ov004_022afd30 = {ConnectAllocExpHeapBlockWrapper, func_ov004_0228e4d8, 0x103};
 
 void func_ov004_0228e1d0(void) {
     ApWorkCopy *v1;
@@ -78,7 +86,7 @@ void func_ov004_0228e1d0(void) {
     struct Unkov004_0228e1d0Y sp4;
 
     v1 = GetApWorkCopy();
-    MIi_CpuCopy32(data_ov004_022afd30, &sp4, 0xc);
+    MIi_CpuCopy32(&data_ov004_022afd30, &sp4, 0xc);
     func_ov004_02281bbc(0, &sp0);
     if (sp0 == 2) {
         sp4.mUnk_0a = 4;

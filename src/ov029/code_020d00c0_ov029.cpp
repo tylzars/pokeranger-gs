@@ -19,6 +19,48 @@
 #include "main/code_0205ea50.h"
 #include "main/code_020646d4.h"
 
+s32 data_ov029_020d0a60[2] = {4, -1};
+s32 data_ov029_020d0a68[2] = {1, -1};
+s32 data_ov029_020d0a70[2] = {5, -1};
+s32 data_ov029_020d0a78[2] = {6, -1};
+s32 data_ov029_020d0a80[2] = {3, -1};
+s32 data_ov029_020d0a88[2] = {0xe, -1};
+s32 data_ov029_020d0a90[2] = {0x16, -1};
+s32 data_ov029_020d0a98[2] = {0xa, -1};
+s32 data_ov029_020d0aa0[2] = {0x12, -1};
+s32 data_ov029_020d0aa8[2] = {2, -1};
+s32 data_ov029_020d0ab0[4] = {7, 8, 9, -1};
+s32 data_ov029_020d0ac0[4] = {0xb, 0xc, 0xd, -1};
+s32 data_ov029_020d0ad0[4] = {0xf, 0x10, 0x11, -1};
+s32 data_ov029_020d0ae0[4] = {0x13, 0x14, 0x15, -1};
+struct Unkov029_020d0af0 data_ov029_020d0af0[25] = {{0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}};
+struct Unkov029_020d0af0 data_ov029_020d0ce4[25] = {{0x161, 0x12c, 0x14a, NULL, NULL}, {0x166, 0x12c, 0x14a, data_ov029_020d1054, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0fd4, data_ov029_020d0a68}, {0x161, 0x12c, 0x14a, data_ov029_020d0fc4, data_ov029_020d0aa8}, {0x166, 0x12c, 0x14a, data_ov029_020d0fb4, data_ov029_020d0a80}, {0x161, 0x12c, 0x14a, data_ov029_020d0fa4, data_ov029_020d0a60}, {0x166, 0x12c, 0x14a, data_ov029_020d0f94, data_ov029_020d0a70}, {0x167, 0x12c, 0x14a, data_ov029_020d0f84, data_ov029_020d0a78}, {0x161, 0x12c, 0x14a, data_ov029_020d0f24, data_ov029_020d0a78}, {0x161, 0x12c, 0x14a, data_ov029_020d0f34, data_ov029_020d0a78}, {0x167, 0x12c, 0x14a, data_ov029_020d0f54, data_ov029_020d0ab0}, {0x168, 0x12c, 0x14a, data_ov029_020d0f64, data_ov029_020d0a98}, {0x161, 0x12c, 0x14a, data_ov029_020d0fe4, data_ov029_020d0a98}, {0x168, 0x12c, 0x14a, data_ov029_020d0ff4, data_ov029_020d0a98}, {0x168, 0x12c, 0x14a, data_ov029_020d1014, data_ov029_020d0ac0}, {0x169, 0x12c, 0x14a, data_ov029_020d1024, data_ov029_020d0a88}, {0x161, 0x12c, 0x14a, data_ov029_020d1044, data_ov029_020d0a88}, {0x161, 0x12c, 0x14a, data_ov029_020d1064, data_ov029_020d0a88}, {0x169, 0x12c, 0x14a, data_ov029_020d0ee4, data_ov029_020d0ad0}, {0x163, 0x12c, 0x14a, data_ov029_020d0ef4, data_ov029_020d0aa0}, {0x161, 0x12c, 0x14a, data_ov029_020d0f14, data_ov029_020d0aa0}, {0x163, 0x12c, 0x14a, data_ov029_020d0f44, data_ov029_020d0aa0}, {0x163, 0x12c, 0x14a, data_ov029_020d0f74, data_ov029_020d0ae0}, {0x164, 0x12c, 0x14a, data_ov029_020d1004, data_ov029_020d0a90}, {0x161, 0x12c, 0x14a, data_ov029_020d1034, NULL}};
+char data_ov029_020d0ee4[16] = "m36_q18_af01";
+char data_ov029_020d0ef4[16] = "m36_q19_af01";
+char data_ov029_020d0f04[16] = "m36_q02_re01";
+char data_ov029_020d0f14[16] = "m36_q20_af01";
+char data_ov029_020d0f24[16] = "m36_q08_af01";
+char data_ov029_020d0f34[16] = "m36_q09_af01";
+char data_ov029_020d0f44[16] = "m36_q21_af01";
+char data_ov029_020d0f54[16] = "m36_q10_af01";
+char data_ov029_020d0f64[16] = "m36_q11_af01";
+char data_ov029_020d0f74[16] = "m36_q22_af01";
+char data_ov029_020d0f84[16] = "m36_q07_af01";
+char data_ov029_020d0f94[16] = "m36_q06_af01";
+char data_ov029_020d0fa4[16] = "m36_q05_af01";
+char data_ov029_020d0fb4[16] = "m36_q04_af01";
+char data_ov029_020d0fc4[16] = "m36_q03_af01";
+char data_ov029_020d0fd4[16] = "m36_q02_af01";
+char data_ov029_020d0fe4[16] = "m36_q12_af01";
+char data_ov029_020d0ff4[16] = "m36_q13_af01";
+char data_ov029_020d1004[16] = "m36_q23_af01";
+char data_ov029_020d1014[16] = "m36_q14_af01";
+char data_ov029_020d1024[16] = "m36_q15_af01";
+char data_ov029_020d1034[16] = "m36_q24_af01";
+char data_ov029_020d1044[16] = "m36_q16_af01";
+char data_ov029_020d1054[16] = "m36_q01_af01";
+char data_ov029_020d1064[16] = "m36_q17_af01";
+
 static inline Unk020bd32cA *func_ov029_020d00c0_inline3() {
     return data_020bd32c.func_0205c3a4_inline();
 }
@@ -150,8 +192,8 @@ void UnkStruct_ov029_020d1098::func_v10() {
     }
     func_0200a894((s32) &mUnk_10);
     mUnk_10.mUnk_00 = 4;
-    mUnk_10.func_0200a8b8(mUnk_10.mUnk_04, 0xb72, NULL);
-    mUnk_10.func_0200a8b8(mUnk_10.mUnk_20, 0xb71, NULL);
+    mUnk_10.func_0200a8b8(&mUnk_10.mUnk_04, 0xb72, NULL);
+    mUnk_10.func_0200a8b8(&mUnk_10.mUnk_20, 0xb71, NULL);
     mUnk_10.func_0200a8b8(&mUnk_10.mUnk_3c, 0xb73, NULL);
     DC_StoreAll();
     mUnk_10.func_0200a910(0, 0, 0);

@@ -544,32 +544,12 @@ void UnkStruct_0202902c::func_v5(s32 a1) {
     mUnk_7c = a1;
 }
 
-void *func_02029760(void *a0) {
-    func_0200d254((UnkStruct_0200d254 *) a0);
-    func_0200d358((UnkStruct_0200d358 *) ((s32) a0 + 0x1c));
-    *(s32 *) ((u8 *) a0 + 0x260) = (s32) &data_020a27b4;
-    *(s32 *) ((u8 *) a0 + 0x264) = 0;
-    *(s32 *) ((u8 *) a0 + 0x268) = 0;
-    *(s32 *) ((u8 *) a0 + 0x26c) = 0;
-    *(s32 *) ((u8 *) a0 + 0x278) = 0;
-    func_020020a4((struct Unk020b7c7c *) ((s32) a0 + 0x27c));
-    *(s32 *) ((u8 *) a0 + 0x294) = 0;
-    *(s32 *) ((u8 *) a0 + 0x298) = (s32) &data_020a29bc;
-    *(s32 *) ((u8 *) a0 + 0x29c) = 0;
-    *(s32 *) ((u8 *) a0 + 0x2a0) = 0;
-    *(s32 *) ((u8 *) a0 + 0x2a4) = 0;
-    *(s32 *) ((u8 *) a0 + 0x2a8) = 0;
-    func_02029808((UnkStruct_02029a00 *) a0, 0, 0);
-    return a0;
+UnkStruct_02029a00::UnkStruct_02029a00() {
+    func_02029808(this, 0, 0);
 }
 
-s32 func_020297d4(s32 a0) {
-    func_02029958((u8 *) a0);
-    func_02012764((struct Unk02012764Z **) (a0 + 0x298));
-    func_0200e470((void **) (a0 + 0x260));
-    func_0200d380((void *) (a0 + 0x1c));
-    func_0200d27c((void *) a0);
-    return a0;
+UnkStruct_02029a00::~UnkStruct_02029a00() {
+    func_02029958((u8 *) this);
 }
 
 struct Unk02029808Z {

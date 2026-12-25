@@ -363,7 +363,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
     }
     if (v2 == 1) {
         v3->func_0202208c(0xe3);
-        u16 *p = func_0200d52c((struct Unk0200d52c *) mUnk_234.mUnk_20);
+        u16 *p = func_0200d52c((struct Unk0200d52c *) &mUnk_234.mUnk_20);
         struct Unkov028_020dbef0C *r = mUnk_21c[mUnk_28c].mUnk_04;
         p += (r->mUnk_00 >> 3) + r->mUnk_02 * 4;
         for (s32 i = 0; i < mUnk_21c[mUnk_28c].mUnk_04->mUnk_06 >> 3; i++) {
@@ -372,9 +372,9 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
             }
             p += 0x20;
         }
-        s32 n = func_0200d540((struct Unk0200d540 *) mUnk_234.mUnk_20);
-        DC_FlushRange(func_0200d52c((struct Unk0200d52c *) mUnk_234.mUnk_20), n);
-        NNS_GfdRegisterNewVramTransferTask(0xb, 0x800, func_0200d52c((struct Unk0200d52c *) mUnk_234.mUnk_20), 0x600);
+        s32 n = func_0200d540((struct Unk0200d540 *) &mUnk_234.mUnk_20);
+        DC_FlushRange(func_0200d52c((struct Unk0200d52c *) &mUnk_234.mUnk_20), n);
+        NNS_GfdRegisterNewVramTransferTask(0xb, 0x800, func_0200d52c((struct Unk0200d52c *) &mUnk_234.mUnk_20), 0x600);
     }
     return v2;
 }

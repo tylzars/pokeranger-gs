@@ -67,7 +67,17 @@ extern s32 data_ov004_022f0494[];
 extern OSMutex data_ov004_022f04a4;
 extern u8 data_ov004_022f08c8[];
 extern u8 data_ov004_022f0900[];
-extern u8 data_ov004_022b1874[];
+struct Unkov004_022b1874 {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ void *(*mUnk_04)(s32 a0, s32 a1);
+    /* 08 */ void (*mUnk_08)(s32 a0, void *a1, s32 a2);
+    /* 0c */ u32 mUnk_0c[15];
+    /* 48 */ char *mUnk_48;
+    /* 4c */ u32 mUnk_4c[3];
+};
+
+extern char data_ov004_022b18d4[];
+extern struct Unkov004_022b1874 data_ov004_022b1874;
 extern char data_ov004_022b18cc[];
 
 void func_ov004_022799e0(WCMNotice *a0);

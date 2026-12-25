@@ -6,6 +6,7 @@
 #include "main/code_0200da64.h"
 #include "main/code_02016000.h"
 #include "ov027/code_020df994.h"
+#include "main/code_0201ab68.h"
 
 struct Unk01ff8050B;
 struct Unk0200ac1c;
@@ -358,7 +359,10 @@ struct Unk020188bc {
 };
 
 struct Unk02019b54Z {
-    /* 00 */ s32 pad_00[12];
+    Unk02019b54Z();
+    ~Unk02019b54Z();
+    /* 00 */ UnkStruct_02002078 mUnk_00;
+    /* 18 */ u8 pad_18[0x18];
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
@@ -403,17 +407,6 @@ struct Unk02019f44B {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 mUnk_04[0x4];
     /* 8 */ u8 mUnk_08[0x4];
-};
-
-struct Unk0201b440 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
 };
 
 struct Unk0201c428B {
@@ -661,3 +654,11 @@ void func_02018354(struct Unk02018354Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s3
 s32 func_0201849c(struct Unk0201849cZ *a0);
 struct Unk02018574Z *func_02018574(struct Unk02018574X *a0, s32 a1, s32 a2);
 struct Unk02018624B *func_02018624(struct Unk02018624 *a0, s32 a1, s32 a2);
+
+struct UnkStruct_0201b0f0 {
+    UnkStruct_0201b0f0();
+    ~UnkStruct_0201b0f0();
+
+    /* 000 */ struct Unk0200a910 mUnk_00[4];
+    /* 160 */ u8 pad_160[0x20];
+};

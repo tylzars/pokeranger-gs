@@ -1087,10 +1087,7 @@ void func_ov002_020d4f3c(struct Unkov002_020d4140_5 *a0) {
         ((UnkStruct_0205a4dc *) v6)->func_02058584();
         v7 = a0->mUnk_1fd0.mUnk_1b4;
         if (v7) {
-            if (v7) {
-                func_0205825c((void **) v7);
-                func_0200119c(v7);
-            }
+            delete (UnkStruct_0205a4dc *) v7;
             a0->mUnk_1fd0.mUnk_1b4 = 0;
         }
     }

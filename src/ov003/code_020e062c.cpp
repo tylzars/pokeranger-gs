@@ -80,7 +80,6 @@ static inline void func_ov003_020e062c_inline5(struct Unkov003_020dd790 *a0, s32
     a0->mUnk_20[a0->mUnk_1f].mUnk_02 = a0->mUnk_20[a0->mUnk_1f].mUnk_04;
 }
 
-// non-matching: regs: i-th entry and v1: r8, r9, r7 vs r7, r8, r9
 s32 func_ov003_020e062c(struct Unkov003_020dd790 *a0, s32 a1) {
     s32 i;
     s32 v2;
@@ -91,7 +90,7 @@ s32 func_ov003_020e062c(struct Unkov003_020dd790 *a0, s32 a1) {
     struct Unkov003_020ead48 *v7;
     struct Unkov003_020e062cE *v8;
 
-    v1 = data_ov003_0211e22c;
+    v1 = data_ov003_0211e22c_inline();
     if (func_ov003_020e062c_inline(a0)) {
         for (i = 0; i < a0->mUnk_1e; i++) {
             v2 = 0x1000;

@@ -60,6 +60,9 @@ s32 func_ov027_020dafc0(...);
 s32 func_ov027_020db10c(...);
 s32 func_ov027_020db30c(...);
 
+const s32 data_ov027_020ea474[8] = {0x10000f9, 0x4b, 0x10000f9, 0x30, 0x10000f9, 0x30, 0x10000f9, 0x30};
+const s32 data_ov027_020ea524[14] = {0x10000f9, 0x2c, 0x10000f9, 0x2d, 0x10000f9, 0x2e, 0x10000f9, 0x51, 0x10000f9, 0x50, 0x10000f9, 0x4f, 0x10000f9, 0x4e};
+
 const s32 data_ov027_020ea464[4] = {0x10000f9, 0x2f, 0x10000f9, 0xf};
 const s32 data_ov027_020ea494[12] = {0x100010b, 0x5e, 0x100010b, 0x59, 0x100010b, 0x11, 0x100010b, 0x12, 0x100010b, 0x4d, 0x100010b, 0x38};
 const s32 data_ov027_020ea4c4[12] = {0x10000f1, 1, 0x10000f1, 2, 0x10000f1, 3, 0x10000f1, 4, 0x10000f1, 5, 0x10000f1, 6};
@@ -489,8 +492,8 @@ void func_ov027_020e86f4(struct Unkov027_020e86f4Z *a0, s32 a1) {
     func_ov027_020e8c50(a0, 1);
     func_02016878((struct Unk02016750 *) a0->mUnk_00, 1, 0, 0);
     func_02016750((struct Unk02016750 *) a0->mUnk_00, 1, 0,
-                  func_0200918c(a0->mUnk_04, (struct Unk02026704Y *) ((s32 *) data_ov027_020ea524)[a1 << 1],
-                                ((s32 *) data_ov027_020ea524)[(a1 << 1) + 1]),
+                  func_0200918c(a0->mUnk_04, (struct Unk02026704Y *) data_ov027_020ea524[a1 << 1],
+                                data_ov027_020ea524[(a1 << 1) + 1]),
                   8, 0x10, 1, 0, 0);
 }
 
@@ -500,7 +503,7 @@ void func_ov027_020e8778(struct Unkov027_020e8778Z *a0, s32 a1) {
     func_02016750((struct Unk02016750 *) a0->mUnk_00, 1, 0,
                   func_0200918c(a0->mUnk_04, (struct Unk02026704Y *) 0x10000f9, 0xc), 8, 4, 3, 0, 0);
     func_02016750((struct Unk02016750 *) a0->mUnk_00, 1, 0,
-                  func_0200918c(a0->mUnk_04, (struct Unk02026704Y *) ((s32 *) data_ov027_020ea474)[a1 << 1],
-                                ((s32 *) data_ov027_020ea474)[(a1 << 1) + 1]),
+                  func_0200918c(a0->mUnk_04, (struct Unk02026704Y *) data_ov027_020ea474[a1 << 1],
+                                data_ov027_020ea474[(a1 << 1) + 1]),
                   8, 0x14, 1, 0, 0);
 }

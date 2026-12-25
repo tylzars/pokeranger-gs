@@ -27,6 +27,8 @@ struct Unk020078c8Z {
 };
 
 struct Unk02007b08 {
+    Unk02007b08();
+    ~Unk02007b08();
     /* 00 */ struct Unk02007b08B *mUnk_00;
     /* 04 */ struct Unk02007b08B *mUnk_04;
     /* 08 */ struct Unk02007ba8 *mUnk_08;
@@ -153,8 +155,6 @@ void func_020078c8(struct Unk020078c8Z *a0);
 void func_020078f0(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_02007ae8(struct Unk02007ae8 *a0, s32 a1, s32 a2);
 s32 func_02007af4(struct Unk02007af4 *a0, s32 a1);
-void func_02007b00(void);
-void func_02007b04(void);
 void func_02007b08(struct Unk02007b08 *a0, struct Unk02007b08B *a1, s32 a2, s32 a3);
 void func_02007b9c(struct Unk02007b9c *a0, s32 a1, s32 a2);
 s32 func_02007c64(s32 a0);

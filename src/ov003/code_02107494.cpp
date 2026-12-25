@@ -13,6 +13,7 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_02041f14.h"
 #include "unk_virtuals.h"
+#include "main/code_02010000.h"
 #include "main/code_0201071c.h"
 
 struct Unkov003_02107494Z {
@@ -333,36 +334,19 @@ struct Unkov003_02107998W {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size, frame: 12 bytes smaller (0x7c vs 0x88); 22 words differ (first +0x0)
 s32 func_ov003_02107998(struct Unkov003_02107998Y *a0) {
-    s32 v1;
-    struct Unkov003_02107998X **v2;
-    struct Unkov003_02107998W *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unkov003_02107998Z *v8;
-    struct Unkov003_02107998X **v9;
-
-    v1 = 1;
-    v2 = ((struct Unkov003_02107998X * *(*) (...)) func_02012dd0)(&a0->mUnk_04, 2);
-    v3 = (Unkov003_02107998W *) (((UnkVirtuals *) v2)->func_v11());
-    v4 = a0->mUnk_27c;
-    v5 = v3->mUnk_04 - v4;
-    v6 = v3->mUnk_00;
-    a0->mUnk_27c = v4 - 0x2e1;
-    v7 = v5;
-    if (v5 <= 0x40000) {
-        v7 = 0x40000;
+    s32 r = 1;
+    Unk020031ac *src = (Unk020031ac *) ((UnkVirtuals *) ((void *(*) (...)) func_02012dd0)(&a0->mUnk_04, 2))->func_v11();
+    Unk020031ac p;
+    p.mUnk_00 = src->mUnk_00;
+    p.mUnk_04 = src->mUnk_04 - a0->mUnk_27c;
+    a0->mUnk_27c -= 0x2e1;
+    if (p.mUnk_04 <= 0x40000) {
+        p.mUnk_04 = 0x40000;
+        r = 0;
     }
-    v8 = &a0->mUnk_04;
-    if (v5 <= 0x40000) {
-        v1 = 0;
-    }
-    v9 = ((struct Unkov003_02107998X * *(*) (...)) func_02012dd0)(v8, 2);
-    ((UnkVirtuals *) v9)->func_v9(v6, v7);
-    return v1;
+    ((UnkVirtuals *) ((void *(*) (...)) func_02012dd0)(&a0->mUnk_04, 2))->func_v9(*(volatile s32 *) &p.mUnk_00, p.mUnk_04);
+    return r;
 }
 
 void UnkStruct_021066e4::func_v5() {

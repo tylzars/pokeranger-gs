@@ -419,5 +419,9 @@ extern struct Unk020b7cc0 data_020b7cc0;
 extern struct Unk020b874c data_020b874c;
 extern class UnkStruct_020422a4 *data_020b99f8;
 
+static inline UnkStruct_020422a4 *data_020b99f8_inline() {
+    return data_020b99f8;
+}
+
 void func_02043f14(s32 a, u8 b, s32 c);
 void func_02043f58(s32 a, u16 b, s32 c);

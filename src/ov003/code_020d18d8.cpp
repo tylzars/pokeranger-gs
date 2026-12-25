@@ -43,6 +43,38 @@
 #include "main/code_02022580.h"
 #include "main/code_02023108.h"
 #include "main/code_02025fc4.h"
+#include "ov003/code_020fde3c.h"
+#include "ov003/code_020fe0e8.h"
+
+Unk020c20cc data_ov003_0211c610[27] = {
+    (Unk020c20cc) func_ov003_020fe01c,
+    (Unk020c20cc) func_ov003_020fe038,
+    (Unk020c20cc) func_ov003_020fe064,
+    (Unk020c20cc) func_ov003_020fe094,
+    (Unk020c20cc) func_ov003_020fe0c4,
+    (Unk020c20cc) func_ov003_020fe0e8,
+    (Unk020c20cc) func_ov003_020fe188,
+    (Unk020c20cc) func_ov003_020fe1a4,
+    (Unk020c20cc) func_ov003_020fe1c0,
+    (Unk020c20cc) func_ov003_020fe1dc,
+    (Unk020c20cc) func_ov003_020fe1f8,
+    (Unk020c20cc) func_ov003_020fe224,
+    (Unk020c20cc) func_ov003_020fe250,
+    (Unk020c20cc) func_ov003_020fe268,
+    (Unk020c20cc) func_ov003_020fe288,
+    (Unk020c20cc) func_ov003_020fe2a4,
+    (Unk020c20cc) func_ov003_020fe2b8,
+    (Unk020c20cc) func_ov003_020fe310,
+    (Unk020c20cc) func_ov003_020fe354,
+    (Unk020c20cc) func_ov003_020fe370,
+    (Unk020c20cc) func_ov003_020fe3bc,
+    (Unk020c20cc) func_ov003_020fe3d8,
+    (Unk020c20cc) func_ov003_020fe3f4,
+    (Unk020c20cc) func_ov003_020fe410,
+    (Unk020c20cc) func_ov003_020fe42c,
+    (Unk020c20cc) func_ov003_020fe48c,
+    NULL,
+};
 
 u8 data_ov003_0211a870[8] = "Init";
 u8 data_ov003_0211a89c[48] = {0x60, 1, 0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0, 0x6f, 1, 0, 1, 7, 0, 0, 0, 0x45, 0, 0, 0, 0xae, 0x1a, 0, 0, 0xff, 0, 0, 0, 0x4c, 0, 0, 0, 0x1a, 7, 0, 0, 0x9b, 4, 0, 0, 0x4c, 0, 0, 0};
@@ -364,7 +396,7 @@ void UnkStruct_ov003_0211aa30::func_ov003_020d1d38() {
 
     func_02065930(8, data_ov003_0211c608);
     func_02065930(7, data_ov003_0211c9c8);
-    func_02065930(0xf, data_ov003_0211c610);
+    func_02065930(0xf, (u8 *) data_ov003_0211c610);
     func_02065930(0xd, data_020a9498);
     func_02052d50();
     if (!::func_ov003_020d4088((struct Unkov003_020d4088Y *) this)) {

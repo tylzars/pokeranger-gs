@@ -8,6 +8,7 @@ struct Unk02033348B;
 
 class UnkStruct_02035fd0 : public UnkStruct_02033cd0 {
 public:
+    UnkStruct_02035fd0();
     virtual ~UnkStruct_02035fd0();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
@@ -21,6 +22,7 @@ public:
 
 class UnkStruct_02036274 : public UnkStruct_02033cd0 {
 public:
+    UnkStruct_02036274();
     virtual ~UnkStruct_02036274();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);

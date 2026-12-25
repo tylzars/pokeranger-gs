@@ -624,18 +624,17 @@ s32 _Z13func_02046f1cii(...);
 s32 _Z13func_02047264ii(...);
 s32 _Z13func_020462dcP11Unk0204537c(...);
 
-// non-matching: order: 73 words differ (first +0x70)
 s32 func_020456b4(struct Unk02045bb4 *a0) {
     struct Unk02047264 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     struct Unk02047264 *v5;
-    struct Unk020b99f8_11 *v6;
-    struct Unk020b99f8_11 *v7;
+    UnkStruct_020422a4 *v6;
+    UnkStruct_020422a4 *v7;
     struct Unk02047264 *v8;
     s32 v9;
-    struct Unk020b99f8_11 *v10;
+    UnkStruct_020422a4 *v10;
 
     v1 = a0->mUnk_334.mUnk_04;
     if (v1 && v1->mUnk_08 == 0) {
@@ -670,8 +669,8 @@ s32 func_020456b4(struct Unk02045bb4 *a0) {
                     break;
                 case 0x2f:
                     func_02046e7c(a0, v5);
-                    v6 = (Unk020b99f8_11 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04);
-                    v6->mUnk_00->mUnk_2c(v6);
+                    v6 = (UnkStruct_020422a4 *) (*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04;
+                    v6->vfunc_2c();
                     break;
                 case 0x27:
                     _Z13func_02046f1cii(a0, v5);
@@ -683,16 +682,12 @@ s32 func_020456b4(struct Unk02045bb4 *a0) {
                     }
                     break;
                 case 0x2d:
-                    v7 = (Unk020b99f8_11 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04);
-                    if (((s32(*)(...)) func_020449d8)(v7) != 0) {
-                        if (v7->mUnk_00->mUnk_74(v7) != 0) {
-                            (*(struct Unk020b974c_15 *) &data_020b974c).mUnk_194 = 4;
-                            ((s32(*)(...)) _Z13func_0200e218P11Unk0200e018)(&a0->mUnk_334);
-                            _Z13func_020462dcP11Unk0204537c(a0);
-                            a0->mUnk_340 = 0;
-                        } else {
-                            a0->mUnk_340 = v5;
-                        }
+                    v7 = (UnkStruct_020422a4 *) (*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04;
+                    if (((s32(*)(...)) func_020449d8)(v7) != 0 && v7->vfunc_74() != 0) {
+                        (*(struct Unk020b974c_15 *) &data_020b974c).mUnk_194 = 4;
+                        ((s32(*)(...)) _Z13func_0200e218P11Unk0200e018)(&a0->mUnk_334);
+                        _Z13func_020462dcP11Unk0204537c(a0);
+                        a0->mUnk_340 = 0;
                     } else {
                         a0->mUnk_340 = v5;
                     }
@@ -700,8 +695,7 @@ s32 func_020456b4(struct Unk02045bb4 *a0) {
             }
             _Z13func_0200e270P11Unk0200e018(&a0->mUnk_334);
             a0->mUnk_88c = 1;
-            a0->mUnk_330 = -2;
-            return -2;
+            goto done;
         }
         v8 = a0->mUnk_334.mUnk_04;
         v9 = v8->mUnk_00->mUnk_34(v8);
@@ -711,16 +705,20 @@ s32 func_020456b4(struct Unk02045bb4 *a0) {
             case 0x2d:
             case 0x2f:
             case 0x38:
-                if (data_020b9774 == 0) {
-                    data_020b9774 = 1;
+                s32 *v11 = &data_020b9774;
+                if (*v11 == 0) {
+                    *v11 = 1;
                 } else {
-                    v10 = (Unk020b99f8_11 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04);
-                    v10->mUnk_00->mUnk_2c(v10);
+                    v10 = (UnkStruct_020422a4 *) (*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04;
+                    v10->vfunc_2c();
                 }
                 ((s32(*)(...)) _Z13func_0200e218P11Unk0200e018)(&a0->mUnk_334);
                 a0->mUnk_330 = -4;
                 break;
         }
+        return -2;
+    done:
+        a0->mUnk_330 = -2;
         return -2;
     }
     return -2;
@@ -815,7 +813,6 @@ struct Unk020459d8V {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: order: 2 words differ (first +0x44)
 void func_020459d8(void) {
     struct Unk020459d8Z **v1;
 
@@ -823,7 +820,7 @@ void func_020459d8(void) {
     (*v1)->mUnk_4c(v1);
     data_020b874c.mUnk_0a = 1;
     data_020b974c.mUnk_26b = 0;
-    _Z13func_0204463ciPa(data_020b99f4.mUnk_04, data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4);
+    _Z13func_0204463ciPa(data_020b99f4.mUnk_04, (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4);
 }
 
 extern u8 data_020a4eac[];

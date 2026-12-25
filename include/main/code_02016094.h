@@ -327,8 +327,6 @@ struct Unk0201adb4C {
 
 extern struct Unk020aa714 data_020aa714;
 
-s32 func_02016148(s32 a0);
-struct Unk02017d5cV *func_020161a0(struct Unk02017d5cV *a0);
 s32 func_02016094(s32 a0);
 s32 func_020161dc(s32 a0);
 void func_0201620c(struct Unk0201620cY *a0, u32 a1, s32 a2);

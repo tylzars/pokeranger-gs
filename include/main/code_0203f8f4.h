@@ -79,7 +79,7 @@ struct Unk020400b0B {
     /* 12 */ u16 mUnk_12;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
-    /* 18 */ s32 pad_18[2];
+    /* 18 */ u16 pad_18[3];
 };
 
 struct Unk020403f8Y {

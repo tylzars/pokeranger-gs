@@ -15,14 +15,16 @@
 #include "code_02084924.h"
 #include "code_02068e10.h"
 
+struct Unkov004_022f1b50 data_ov004_022f1b50;
+
 void *data_ov004_022f2410[1];
 OSMutex data_ov004_022f2414;
 OSMessageQueue data_ov004_022f242c;
 OSThread data_ov004_022f244c;
 
 void func_ov004_02298b10(void *a0) {
-    OS_CreateThread(&data_ov004_022f1b50, (void (*)(void *)) func_ov004_02298b58, a0, data_ov004_022f2410, 0x800, 0x10);
-    OS_WakeupThreadDirect(&data_ov004_022f1b50);
+    OS_CreateThread(&data_ov004_022f1b50.mUnk_000, (void (*)(void *)) func_ov004_02298b58, a0, data_ov004_022f2410, 0x800, 0x10);
+    OS_WakeupThreadDirect(&data_ov004_022f1b50.mUnk_000);
 }
 
 void func_ov004_02298b58(s32 (*a0)(...)) {

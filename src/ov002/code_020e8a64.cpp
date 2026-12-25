@@ -36,7 +36,7 @@ void UnkStruct_02121510::func_v4(UnkStruct_020d3fe4 *a1) {
 
 void UnkStruct_02121510::func_v3() {}
 
-Unkov002_020e8ad0::~Unkov002_020e8ad0() {}
+UnkStruct_02121510::~UnkStruct_02121510() {}
 
 extern u8 data_ov002_02121580[];
 

@@ -502,6 +502,18 @@ struct Unk02014fb0 {
 
 // non-matching: size, frame: sub sp #16 vs #24; 16 bytes smaller (0x298 vs 0x2a8); mla of v4 after vs before the return
 // test
+static inline s32 func_02014fb0_find(const u32 *f) {
+    for (s32 j = 0; j < 0xa0; j++) {
+        if (!(f[j >> 5] & (1 << (j & 31)))) {
+            return j;
+        }
+    }
+    return -1;
+}
+static inline void func_02014fb0_set(u32 *f, s32 j) {
+    f[j >> 5] |= 1 << (j & 31);
+}
+// non-matching: frame, regs, order: 128 words differ (first +0xc)
 void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct UnkStruct_0201461c *v1 = (struct UnkStruct_0201461c *) a0;
     s32 v2;
@@ -518,13 +530,15 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 
     v2 = a1 % v1->mUnk_48;
     v3 = a2 % v1->mUnk_4c;
-    if (!v1->mUnk_116c) {
+    s32 en = (s32) v1->mUnk_116c;
+    v4 = a2 * v1->mUnk_1118 + a1 + 2;
+    if (!en) {
         return;
     }
-    v4 = a2 * v1->mUnk_1118 + a1 + 2;
     func_02015f6c((struct Unk02015f6cZ *) v1, (v4 + 0x2000000) & 0xffffff, *(void **) a3);
     v5 = *(struct Unk02014fb0 **) a3;
     v6 = v5->mUnk_00;
+    u8 *idx = (u8 *) v5->mUnk_04;
     v7 = (u8 *) v5 + 0x10;
     v8 = ((struct Unk0201489cB *) v1->mUnk_3c)->mUnk_08[0] == 3 ? 0x80 : 0x100;
     for (i = 0; i < 4; i++) {
@@ -534,16 +548,11 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     for (i = 0; i < 4; i++) {
         if (v6 & (1 << (i + 4))) {
-            s32 v10 = -1;
+            
 
             u32 v17 = v1->mUnk_1140 + v1->mUnk_1148 - 0x14000;
 
-            for (j = 0; j < 0xa0; j++) {
-                if (!(v1->mUnk_10fc[j >> 5] & (1 << (j & 31)))) {
-                    v10 = j;
-                    break;
-                }
-            }
+            s32 v10 = func_02014fb0_find((u32 *) v1->mUnk_10fc);
             if (v10 >= 0) {
                 u32 v11 = v17 + (v10 << 9);
 
@@ -552,9 +561,9 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                 } else {
                     NNS_GfdRegisterNewVramTransferTask(0, v11, v7, 0x200);
                 }
-                v1->mUnk_10fc[v10 >> 5] |= 1 << (v10 & 31);
+                func_02014fb0_set((u32 *) v1->mUnk_10fc, v10);
                 v1->mUnk_1f8[v10].mUnk_00 = v11;
-                v1->mUnk_1f8[v10].mUnk_04 = v5->mUnk_04[i + 4];
+                v1->mUnk_1f8[v10].mUnk_04 = idx[i + 4];
                 v1->mUnk_1f8[v10].mUnk_08 = a1 << 5;
                 v1->mUnk_1f8[v10].mUnk_0a = a2 << 5;
                 v1->mUnk_1f8[v10].mUnk_14 = i;
@@ -576,7 +585,7 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                 NNS_GfdRegisterNewVramTransferTask(0, v1->mUnk_1140 + v14, v16, v1->mUnk_1134 << 4);
             }
             func_02015ef4((struct Unk02015ef4 *) &v1->mUnk_58, v12 * v1->mUnk_56 + v13,
-                          v1->mUnk_1144 + (v5->mUnk_04[k * 2 + i] << 5),
+                          v1->mUnk_1144 + (idx[k * 2 + i] << 5),
                           ((struct Unk0201489cB *) v1->mUnk_3c)->mUnk_08[0]);
         }
     }

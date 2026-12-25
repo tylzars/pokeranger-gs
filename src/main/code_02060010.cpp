@@ -22,6 +22,7 @@
 #include "code_02073ec4.h"
 #include "code_02073f6c.h"
 #include "main/code_02009488.h"
+#include "main/code_02060000.h"
 
 void func_02060010(u8 *a0) {
     func_020091b0(&data_020aa770, 0x10000e4);
@@ -282,9 +283,9 @@ void func_02060148(struct Unk02060148 *a0, s32 a1, s32 a2) {
     func_02016c84((struct Unk02016c84Y *) a0->mUnk_e4, 1, 0x2d, 3);
 }
 
-void func_020601cc(void *a0) {}
+UnkStruct_020601cc::UnkStruct_020601cc() {}
 
-void func_020601d0(s32 a0) {}
+UnkStruct_020601cc::~UnkStruct_020601cc() {}
 
 void func_020601d4(s32 *a0, void *a1) {
     *a0 = (s32) a1;
@@ -475,21 +476,20 @@ void func_02060640(struct Unk0206084cZ *a0) {
     func_02060d7c((s32 *) a0);
 }
 
-// non-matching: sched: 2 words differ (first +0x5c)
 void func_02060750(struct Unk020601d4_2 *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
 
     a0->mUnk_14 = a1;
-    ((s32(*)(...)) func_02016d6c)(a0->mUnk_00, 1, 0xb, 0);
-    ((s32(*)(...)) func_02016fb8)(a0->mUnk_00, 1, 0xe, 0);
-    ((s32(*)(...)) func_02016fb8)(a0->mUnk_00, 1, 0xd, 0);
-    ((s32(*)(...)) func_02016fb8)(a0->mUnk_00, 1, 0xc, 0);
-    ((s32(*)(...)) func_02016878)(a0->mUnk_00, 1, 1, 0);
-    ((s32(*)(...)) func_02016878)(a0->mUnk_00, 1, 3, 0);
-    ((s32(*)(...)) func_02016878)(a0->mUnk_00, 1, 5, 0);
-    ((s32(*)(...)) func_02016878)(a0->mUnk_00, 1, 6, 0);
-    ((s32(*)(...)) func_02016878)(a0->mUnk_00, 1, 7, 0);
-    ((s32(*)(...)) func_02016878)(a0->mUnk_00, 1, 0xa, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016d6c(1, 0xb, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016fb8(1, 0xe, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016fb8(1, 0xd, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016fb8(1, 0xc, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016878(1, 1, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016878(1, 3, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016878(1, 5, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016878(1, 6, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016878(1, 7, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_00)->func_02016878(1, 0xa, 0);
     ((s32(*)(...)) func_02060980)(a0, 0);
     v1 = a0->mUnk_14 == -1 ? 0 : 1;
     a0->mUnk_34 = v1;

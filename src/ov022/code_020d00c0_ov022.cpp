@@ -93,6 +93,16 @@ struct Unkov022_020d0140Z {
 extern u8 data_ov022_020d0bec[];
 extern u8 data_ov022_020d0c50[];
 
+static inline void init0140(struct Unkov022_020d0140Z *p) {
+    p->mUnk_00 = 0;
+    p->mUnk_04 = 2;
+    p->mUnk_08 = 0;
+    p->mUnk_0c = 0;
+    p->mUnk_10 = 0;
+    p->mUnk_14 = 0;
+    p->mUnk_18 = 0;
+}
+
 // non-matching: size, frame: 12 bytes smaller (0x29c vs 0x2a8); 60 words differ (first +0xd0)
 void func_ov022_020d0140(void) {
     u8 sp20[32];
@@ -118,12 +128,7 @@ void func_ov022_020d0140(void) {
     sp4.mUnk_10 = 1;
     ((s32(*)(...)) func_02009e6c)(sp20, &sp4);
     ((s32(*)(...)) func_02009e64)(sp20, 2);
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 0;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 0;
-    sp4.mUnk_14 = 0;
-    sp4.mUnk_18 = 0;
+    init0140(&sp4);
     sp4.mUnk_00 = 4;
     sp4.mUnk_08 = 0x1d;
     sp4.mUnk_0c = 0;
@@ -152,11 +157,11 @@ void func_ov022_020d0140(void) {
     sp4.mUnk_00 = 0;
     sp4.mUnk_14 = 0;
     sp4.mUnk_18 = 0;
+    sp4.mUnk_10 = 0;
     sp4.mUnk_00 = 2;
     sp4.mUnk_04 = 2;
     sp4.mUnk_08 = 3;
     sp4.mUnk_0c = 1;
-    sp4.mUnk_10 = 0;
     ((s32(*)(...)) func_02009e6c)(sp20, &sp4);
     ((s32(*)(...)) func_020094f8)(4, 0);
     ((s32(*)(...)) func_020094f8)(5, 1);

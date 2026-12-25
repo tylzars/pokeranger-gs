@@ -1106,7 +1106,6 @@ struct Unkov003_020df8bc_2 {
 
 s32 func_ov003_020e3164(...);
 
-// non-matching: size: 4 bytes larger (0x188 vs 0x184); 21 words differ (first +0xc8)
 void func_ov003_020d9744(struct Unkov003_020d9744 *a0, s32 a1) {
     struct Unkov003_020df8bc_2 *v1;
     s32 v2;
@@ -1127,11 +1126,9 @@ void func_ov003_020d9744(struct Unkov003_020d9744 *a0, s32 a1) {
         ((struct Unk0202208c_14 * (*) (...)) func_0202208c)(((struct Unk020b617c_20 *) &data_020b617c), 0x172);
     }
     ((struct Unkov003_020d8ee0B * (*) (...)) func_ov003_020d8ee0)(a0);
-    if (v3 != 1) {
-        if (v3 == 1 || a0->mUnk_2434 == 1) {
-            ((s32(*)(...)) func_ov003_020d9518)(a0);
-            ((s32(*)(...)) func_ov003_020d9594)(a0);
-        }
+    if (v3 == 1 || a0->mUnk_2434 == 1) {
+        ((s32(*)(...)) func_ov003_020d9518)(a0);
+        ((s32(*)(...)) func_ov003_020d9594)(a0);
     }
     a0->mUnk_23ac = 3;
     a0->mUnk_23b0 = 0;

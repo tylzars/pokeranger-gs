@@ -83,7 +83,7 @@ extern u8 data_ov002_02126138[];
 s32 func_0205a6a4(...);
 s32 func_ov002_02106860(...);
 
-// non-matching: size: 20 bytes larger (0x1f8 vs 0x1e4); 54 words differ (first +0x10)
+#include "main/code_0205c3a4.h"
 void func_ov002_020e2cd0(struct Unkov002_020e2cd0Y *a0, struct Unkov002_020e2cd0W *a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unkov002_020e2cd0Z *v2;
@@ -101,59 +101,45 @@ void func_ov002_020e2cd0(struct Unkov002_020e2cd0Y *a0, struct Unkov002_020e2cd0
 
     v1 = 0;
     do {
-        v2 = &a0->mUnk_00[v1];
-        *(s32 *) ((u8 *) v2 + 0x48) = -1;
+        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x48) = -1;
+        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x88) = 0;
         v1++;
-        *(s32 *) ((u8 *) v2 + 0x88) = 0;
     } while (v1 < 0x10);
     ((s32(*)(...)) func_02012ae0)(data_ov002_02126138);
     ((s32(*)(...)) func_0200e978)(a1->mUnk_1ea4);
     ((s32(*)(...)) func_02010a04)(((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
     ((s32(*)(...)) func_ov002_02105cac)(a1->mUnk_1f44);
-    if (((s32(*)(...)) func_0205c3a4)(&data_020bd32c, 0xb) == 0 &&
-        ((s32(*)(...)) func_0205c3a4)(&data_020bd32c, 0x12) == 0 &&
-        ((s32(*)(...)) func_0205c3a4)(&data_020bd32c, 0x13) == 0) {
-        func_0205a6a4(a1->mUnk_2184, 1, 0);
+    if ((((s32(*)(...)) func_0205c3a4)(&data_020bd32c, 0xb) != 0 ||
+         ((s32(*)(...)) func_0205c3a4)(&data_020bd32c, 0x12) != 0 ||
+         ((s32(*)(...)) func_0205c3a4)(&data_020bd32c, 0x13) != 0) &&
+        !((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_00_5 && *(u16 *) &a1->mUnk_22b8 == 0 &&
+        !((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_00_7) {
+        func_0205a6a4(a1->mUnk_2184, 1, 1);
     } else {
-        v3 = &data_020bd32c;
-        v4 = v3->mUnk_00[v3->mUnk_04];
-        if ((u32) (v4 << 0x1a) >> 0x1f == 0) {
-            if ((u32) (v4 << 0x1a) >> 0x1f == 0 && a1->mUnk_22b8 == 0 && (u32) (v4 << 0x18) >> 0x1f == 0) {
-                func_0205a6a4(a1->mUnk_2184, 1, 1);
-            } else {
-                func_0205a6a4(a1->mUnk_2184, 1, 0);
-            }
-        }
+        func_0205a6a4(a1->mUnk_2184, 1, 0);
     }
     if ((u32) (a0->mUnk_3a0 << 0x1f) >> 0x1f != 0) {
-        v6 = &data_020bd32c;
-        v8 = v6->mUnk_04;
-        v6->mUnk_00[v8] = v6->mUnk_00[v8] | 0x200;
+        ((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_00_9 = 1;
     }
     if ((u32) (a0->mUnk_3a0 << 0x1e) >> 0x1f != 0) {
-        v9 = &data_020bd32c;
-        v11 = v9->mUnk_04;
-        v9->mUnk_00[v11] = v9->mUnk_00[v11] | 0x8000;
+        ((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_00_15 = 1;
     }
     if ((u32) (a0->mUnk_3a0 << 0x1d) >> 0x1f != 0) {
-        v12 = &data_020bd32c;
-        v14 = v12->mUnk_04;
-        v12->mUnk_00[v14] = v12->mUnk_00[v14] | 0x10000;
+        ((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_00_16 = 1;
     }
-    func_ov002_02106860((((struct Unkov002_020e2cd0U *) &data_ov002_02129980)));
-    v16 = &data_020bd32c;
-    v17 = v16->mUnk_08;
-    if (v17 << 0x1e >> 0x1f != 0) {
+    UnkStruct_02106564 *p = (UnkStruct_02106564 *) &data_ov002_02129980;
+    p->func_ov002_02106860();
+    if (data_020bd32c.mUnk_08 << 0x1e >> 0x1f != 0) {
         return;
     }
-    v16->mUnk_08 = v17 | 2;
-    if (!(((struct Unkov002_020e2cd0U *) &data_ov002_02129980))) {
+    data_020bd32c.mUnk_08 |= 2;
+    if (!p) {
         return;
     }
-    if ((((struct Unkov002_020e2cd0U *) &data_ov002_02129980))->mUnk_04 != 1) {
+    if (((struct Unkov002_020e2cd0U *) p)->mUnk_04 != 1) {
         return;
     }
-    v18 = (((struct Unkov002_020e2cd0U *) &data_ov002_02129980))->mUnk_0c;
+    v18 = ((struct Unkov002_020e2cd0U *) p)->mUnk_0c;
     if (v18 == 0) {
         return;
     }
@@ -185,11 +171,10 @@ struct Unkov002_020e2ef0Y_2 {
     /* 118 */ s32 mUnk_118[1];
 };
 
-// non-matching: order: 1 word differs (first +0x14)
 void func_ov002_020e2ef0(struct Unkov002_020e2ef0Y_2 *a0, s32 a1, s32 a2, s8 *a3) {
-    u16 v1;
+    s32 v1;
 
-    v1 = a1;
+    v1 = (u16) a1;
     if (v1 >= 2) {
         return;
     }

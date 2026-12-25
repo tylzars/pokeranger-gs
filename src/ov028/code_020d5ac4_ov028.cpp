@@ -29,10 +29,9 @@ u8 data_ov028_020dd280[12] = "%c%03d_%02d";
 void func_ov028_020d5ac4(u8 *a0) {
     struct Unk0200a910 b0;
 
-    func_0200a82c(&b0);
-    b0.func_0200a8b8(b0.mUnk_04, 0x256c, 0);
+    b0.func_0200a8b8(&b0.mUnk_04, 0x256c, 0);
     b0.func_0200a8b8(&b0.mUnk_3c, 0x256d, 0);
-    b0.func_0200a8b8(b0.mUnk_20, 0x256e, 0);
+    b0.func_0200a8b8(&b0.mUnk_20, 0x256e, 0);
     DC_StoreAll();
     b0.mUnk_00 = 1;
     b0.func_0200a910(0, 0, 0);
@@ -41,7 +40,6 @@ void func_ov028_020d5ac4(u8 *a0) {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    func_0200a854(&b0);
 }
 
 struct Unkov028_020d6dac_2 {

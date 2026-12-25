@@ -59,6 +59,8 @@ struct Unkov002_021125c8W {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
+const u8 data_ov002_0211fbc4[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
+
 char data_ov002_021254fc[12] = "sToCapture";
 s32 data_ov002_0212cc64[2];
 
@@ -439,7 +441,7 @@ struct Unk020aa750_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-extern u8 data_ov002_0211fbc4;
+extern const u8 data_ov002_0211fbc4[5];
 s32 func_ov002_02113408(...);
 s32 func_ov002_02113460(...);
 s32 func_ov002_02113628(...);
@@ -457,7 +459,7 @@ void func_ov002_02112ca0(struct Unkov002_02112ca0 *a0) {
     a0->mUnk_2c = 0x40;
     a0->mUnk_2e = 8;
     a0->mUnk_34 = 0x1000;
-    v1 = data_ov002_0211fbc4;
+    v1 = data_ov002_0211fbc4[0];
     a0->mUnk_30 = 0x1000;
     ((u8 * (*)(...)) func_0208cf44)(a0->mUnk_78, ((s32 (*)(...)) func_0200918c)(&data_020aa770, 0x1000112, v1));
     a0->mUnk_d0 = (int) (((struct Unk02008fb8B_2 * (*)(...)) func_02008fb8)(((struct Unk020aa750_2 *) &data_020aa750), 0x1000115));
@@ -586,7 +588,7 @@ void func_ov002_02112ea8(struct Unkov002_02112ea8 *a0) {
                         v4 = &a0->mUnk_78;
                     }
                 } else {
-                    v5 = *(u8 *) (v3 - 4 + (u8 *) ((u8 *) &data_ov002_0211fbc4));
+                    v5 = data_ov002_0211fbc4[v3 - 4];
                     v1->mUnk_16 = (short) ((struct Unkov002_02112ea8B_2 *) 0x3c);
                     v4 = (struct Unkov002_02112ea8B_2 *) func_0200918c((void *) &data_020aa770,
                                                                        (struct Unk02026704Y *) 0x1000112, v5);
@@ -652,6 +654,9 @@ struct Unkov002_02113038 {
 };
 
 // non-matching: regs: 19 words differ (first +0x68)
+static inline s32 mul3038(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
 void func_ov002_02113038(struct Unkov002_02113038 *a0, FN **a1) {
     s32 v1;
     s32 v2;
@@ -670,16 +675,13 @@ void func_ov002_02113038(struct Unkov002_02113038 *a0, FN **a1) {
             *(volatile s32 *) 0x4000440 = 3;
             *(volatile s32 *) 0x4000454 = 0;
             *(volatile s32 *) 0x4000440 = 1;
-            v2 = a0->mUnk_2c << 0xc;
-            v3 = a0->mUnk_30;
-            v4 = a0->mUnk_28;
-            v6 = a0->mUnk_2e << 0xc;
-            v5 = a0->mUnk_34;
+            v2 = mul3038(a0->mUnk_2c << 0xc, a0->mUnk_30);
+            v6 = mul3038(a0->mUnk_2e << 0xc, a0->mUnk_34);
             *(volatile s32 *) 0x4000470 = a0->mUnk_24;
-            *(volatile s32 *) 0x4000470 = v4 - 0x26;
+            *(volatile s32 *) 0x4000470 = a0->mUnk_28 - 0x26;
             *(volatile s32 *) 0x4000470 = 0;
-            *(volatile s32 *) 0x4000470 = -((s32) (((s64) v2 * v3 + 0x800) >> 12) >> 0xc);
-            *(volatile s32 *) 0x4000470 = -((s32) (((s64) v6 * v5 + 0x800) >> 12) >> 0xc);
+            *(volatile s32 *) 0x4000470 = -(v2 >> 0xc);
+            *(volatile s32 *) 0x4000470 = -(v6 >> 0xc);
             *(volatile s32 *) 0x4000470 = 0;
             v7 = a0->mUnk_34;
             *(volatile s32 *) 0x400046c = a0->mUnk_30;

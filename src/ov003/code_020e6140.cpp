@@ -150,278 +150,206 @@ void UnkStruct_020e5298::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     }
 }
 
-// non-matching: size: 12 bytes larger (0x35c vs 0x350); 128 words differ (first +0x8)
+struct Quad6550 {
+    s32 x0;
+    s32 y0;
+    s32 x1;
+    s32 y1;
+};
+struct Half6550 {
+    s32 x;
+    s32 y;
+};
+struct Trail6550 {
+    u8 pad_00[4];
+    u32 mUnk_04;
+    s32 mUnk_08;
+    u32 mUnk_0c;
+    u8 pad_10[0x10];
+    Quad6550 *mUnk_20;
+    Half6550 *mUnk_24;
+    u8 pad_28[0x21];
+    u8 mUnk_49;
+    u8 pad_4a[2];
+    s32 mUnk_4c;
+    u8 pad_50[8];
+    s32 mUnk_58;
+};
+static inline void Vtx16_6550(s16 x, s16 y, s16 z) {
+    *(volatile u32 *) 0x400048c = (u16) x | (u16) y << 16;
+    *(volatile u32 *) 0x400048c = (u16) z;
+}
+static inline void VtxXY_6550(s16 x, s16 y) {
+    *(volatile u32 *) 0x4000494 = (u16) x | (u16) y << 16;
+}
+struct Img6200 { u8 pad_00[4]; s32 mUnk_04; u8 pad_08[4]; s32 mUnk_0c; };
+struct Pltt6200 { s32 mUnk_00; s32 mUnk_04; };
+struct Tex6200 { u8 pad_00[0xc]; u32 mUnk_0c; u8 pad_10[8]; Pltt6200 *mUnk_18; u8 pad_1c[4]; Img6200 **mUnk_20; };
+struct Ref6200 { u8 pad_00[0x4c]; s32 mUnk_4c; };
+struct Trail6200 { u8 pad_00[4]; u32 mUnk_04; s32 mUnk_08; u32 mUnk_0c; u8 pad_10[0x10]; Quad6550 *mUnk_20; Half6550 *mUnk_24; u8 pad_28[0x24]; s32 mUnk_4c; u8 pad_50[4]; u16 mUnk_54; u16 pad_56; s32 mUnk_58; Tex6200 *mUnk_5c; Ref6200 *mUnk_60; };
+static inline void TexCoord_6200(s32 s, s32 t) {
+    *(volatile u32 *) 0x4000488 = (u16) (s >> 8) | (u16) (t >> 8) << 16;
+}
+static inline Img6200 *GetImg_6200(Tex6200 *t, u32 i = 0) {
+    if (t->mUnk_20 != 0 && t->mUnk_0c > i) {
+        return t->mUnk_20[i];
+    }
+    return 0;
+}
+static inline u32 PlttAddr_6200(Pltt6200 *p) {
+    return (u16) p->mUnk_04 << 3;
+}
+static inline void PlttBase_6200(u32 addr, s32 fmt) {
+    *(volatile u32 *) 0x40004ac = addr >> (4 - (fmt == 2));
+}
+// non-matching: size: 4 bytes smaller (0x34c vs 0x350); 47 words differ (first +0x128)
 void func_ov003_020e6200(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u32 v9;
-    u32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    u32 v17;
-    s32 v18;
-    u32 v19;
-    u32 v20;
-    u32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v29;
-    u16 v30;
-
-    if (*(s32 *) ((u8 *) a0 + 8) < 2) {
+    Trail6200 *p = (Trail6200 *) a0;
+    if (p->mUnk_08 < 2) {
         return;
     }
-    if ((*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x5c) + 0x20) != 0 &&
-         (u32) * (s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x5c) + 0xc) > 0)) {
-        v1 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x5c) + 0x20));
-    } else {
-        v1 = 0;
-    }
-    v2 = *(s32 *) ((u8 *) v3 + 0x18);
-    *(volatile s32 *) 0x40004a8 =
-        (u16) * (s32 *) ((u8 *) v1 + 0xc) & -0xe0000001 | (*(s32 *) ((u8 *) v1 + 4) << 0x1a) | 0x230000 | 0x61000000;
-    *(volatile s32 *) 0x40004ac = (u32) (((u16) * (s32 *) ((u8 *) v2 + 4) << 3) + (*(s32 *) ((u8 *) a0 + 0x58) << 5)) >>
-                                  4 - (*(s32 *) ((u8 *) v2) == 2);
-    if (*(s32 *) ((u8 *) a0 + 0x4c) == 0) {
-        v4 = *(s32 *) ((u8 *) a0 + 0x60);
-        if (v4 != 0) {
-            v5 = *(s32 *) ((u8 *) v4 + 0x4c);
-        }
-        if (v4 != 0 && v5 != 0) {
-            *(volatile s32 *) 0x40004a4 = 0x1f00c0;
-        } else {
-            *(volatile s32 *) 0x40004a4 = 0x1000c0 | (*(s32 *) ((u8 *) a0 + 0x58) + 1 << 0x18);
-        }
-    } else {
+    Tex6200 *tex = p->mUnk_5c;
+    Img6200 *img = GetImg_6200(tex);
+    Pltt6200 *pltt = p->mUnk_5c->mUnk_18;
+    *(volatile u32 *) 0x40004a8 = (u16) img->mUnk_0c & ~0xe0000000 | (img->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
+    PlttBase_6200(PlttAddr_6200(pltt) + (p->mUnk_58 << 5), pltt->mUnk_00);
+    if (p->mUnk_4c != 0 || (p->mUnk_60 != 0 && p->mUnk_60->mUnk_4c != 0)) {
         *(volatile s32 *) 0x40004a4 = 0x1f00c0;
+    } else {
+        *(volatile s32 *) 0x40004a4 = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
     }
-    v6 = *(s32 *) ((u8 *) a0 + 0x60);
-    v7 = *(s32 *) ((u8 *) a0 + 0x4c) != 0 ? 4 : 2;
-    if (v6 != 0) {
-        v8 = *(s32 *) ((u8 *) v6 + 0x4c);
+    s32 w = p->mUnk_4c != 0 ? 4 : 2;
+    if (p->mUnk_60 != 0 && p->mUnk_60->mUnk_4c != 0) {
+        w = 4;
     }
-    *(volatile s32 *) 0x4000480 = *(u16 *) ((u8 *) a0 + 0x54);
+    *(volatile s32 *) 0x4000480 = p->mUnk_54;
     *(volatile s32 *) 0x4000500 = 3;
-    v9 = *(s32 *) ((u8 *) a0 + 0xc);
-    v10 = *(s32 *) ((u8 *) a0 + 4);
-    if (v6 != 0 && v8 != 0) {
-        v7 = 4;
+    u32 n = p->mUnk_0c;
+    if (n >= p->mUnk_04) {
+        n -= p->mUnk_04;
     }
-    if (v9 >= v10) {
-        v9 -= v10;
-    }
-    v11 = *(s32 *) ((u8 *) a0 + 0x24);
-    v12 = *(s32 *) ((u8 *) a0 + 0x20);
-    v13 = *(s32 *) ((u8 *) v11 + (v9 << 3) + 4) * v7;
-    v14 = *(s32 *) ((u8 *) v11 + (v9 << 3));
-    *(volatile s32 *) 0x4000488 = 0x200;
-    v15 = v14 * v7;
-    v16 = v12 + (v9 << 4);
-    *(volatile s32 *) 0x400048c = (u16) (*(s32 *) ((u8 *) v16 + 4) - v13 << 4 >> 0x10) << 0x10 |
-                                  (u16) (*(s32 *) ((u8 *) v12 + (v9 << 4)) + v15 << 4 >> 0x10);
-    v17 = 0;
-    *(volatile s32 *) 0x400048c = v17;
-    *(volatile s32 *) 0x4000488 = v17;
-    *(volatile s32 *) 0x400048c = (u16) (*(s32 *) ((u8 *) v16 + 4) + v13 << 4 >> 0x10) << 0x10 |
-                                  (u16) (*(s32 *) ((u8 *) v12 + (v9 << 4)) - v15 << 4 >> 0x10);
-    *(volatile s32 *) 0x400048c = v17;
-    switch (*(s32 *) ((u8 *) a0 + 8) - 1) {
-        case 0:
-            break;
-        default:
-            do {
-                v18 = *(s32 *) ((u8 *) a0 + 0xc);
-                v19 = *(s32 *) ((u8 *) a0 + 4);
-                v20 = v17 + v18;
-                v21 = v17 + 1 + v18;
-                if (v20 >= v19) {
-                    v20 -= v19;
-                }
-                v22 = *(s32 *) ((u8 *) a0 + 0x24);
-                if (v21 >= v19) {
-                    v21 -= v19;
-                }
-                v23 = *(s32 *) ((u8 *) a0 + 0x20) + (v20 << 4);
-                v24 = FX_Atan2Idx(*(s32 *) ((u8 *) v22 + (v20 << 3) + 4) + *(s32 *) ((u8 *) v22 + (v21 << 3) + 4),
-                                  *(s32 *) ((u8 *) v22 + (v20 << 3)) + *(s32 *) ((u8 *) v22 + (v21 << 3))) >>
-                      4 << 1;
-                v25 = (u16) ((u32) (v17 << 0x1b) >> 0xf << 8 >> 0x10) << 0x10;
-                v26 = *(s16 *) ((u8 *) data_0209cb44 + (v24 << 1));
-                v27 = *(s16 *) ((u8 *) data_0209cb44 + (v24 << 1) + 2);
-                *(volatile s32 *) 0x4000488 = v25 | 0x200;
-                v29 = v7 * v27;
-                *(volatile s32 *) 0x400048c = (u16) (*(s32 *) ((u8 *) v23 + 0xc) - (v7 * v26) << 4 >> 0x10) << 0x10 |
-                                              (u16) (*(s32 *) ((u8 *) v23 + 8) + v29 << 4 >> 0x10);
-                v30 = (s16) v17;
-                *(volatile s32 *) 0x400048c = v30;
-                *(volatile s32 *) 0x4000488 = v25;
-                *(volatile s32 *) 0x400048c = (u16) (*(s32 *) ((u8 *) v23 + 0xc) + (v7 * v26) << 4 >> 0x10) << 0x10 |
-                                              (u16) (*(s32 *) ((u8 *) v23 + 8) - v29 << 4 >> 0x10);
-                *(volatile s32 *) 0x400048c = v30;
-                v17++;
-            } while (v17 < (u32) (*(s32 *) ((u8 *) a0 + 8) - 1));
-            break;
+    Half6550 *h = &p->mUnk_24[n];
+    s32 sy = h->y * w;
+    s32 sx = h->x * w;
+    Quad6550 *q = &p->mUnk_20[n];
+    TexCoord_6200(0x20000, 0);
+    Vtx16_6550((q->x0 + sx) >> 12, (q->y0 - sy) >> 12, 0);
+    TexCoord_6200(0, 0);
+    Vtx16_6550((q->x0 - sx) >> 12, (q->y0 + sy) >> 12, 0);
+    for (u32 i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
+        u32 a = i + p->mUnk_0c;
+        u32 b = i + 1 + p->mUnk_0c;
+        if (a >= p->mUnk_04) {
+            a -= p->mUnk_04;
+        }
+        if (b >= p->mUnk_04) {
+            b -= p->mUnk_04;
+        }
+        Quad6550 *qa = &p->mUnk_20[a];
+        u16 idx = FX_Atan2Idx(p->mUnk_24[a].y + p->mUnk_24[b].y, p->mUnk_24[a].x + p->mUnk_24[b].x) >> 4;
+        s32 sn = data_0209cb44[idx << 1];
+        s32 cs = data_0209cb44[(idx << 1) + 1];
+        s32 t = (i & 0x1f) << 12;
+        TexCoord_6200(0x20000, t);
+        Vtx16_6550((qa->x1 + w * cs) >> 12, (qa->y1 - w * sn) >> 12, i);
+        TexCoord_6200(0, t);
+        Vtx16_6550((qa->x1 - w * cs) >> 12, (qa->y1 + w * sn) >> 12, i);
     }
     *(volatile s32 *) 0x4000504 = 0;
 }
 
 extern const u8 data_ov003_02119654[];
 
-// non-matching: regs, order: 83 words differ (first +0x64)
+// non-matching: regs: 4 words differ (first +0x154)
 void func_ov003_020e6550(s32 a0) {
-    u32 v1 __attribute__((aligned(4)));
-    u32 v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u32 v9;
-    u32 v11;
-    u32 v10;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-
-    v1 = *(u8 *) ((u8 *) a0 + 0x49);
-    if (*(s32 *) ((u8 *) a0 + 0x4c) != 0) {
+    Trail6550 *p = (Trail6550 *) a0;
+    u32 col = p->mUnk_49;
+    u32 i;
+    if (p->mUnk_4c != 0) {
         *(volatile s32 *) 0x40004a4 = 0x1f00c0;
     } else {
-        *(volatile s32 *) 0x40004a4 = 0x1000c0 | (*(s32 *) ((u8 *) a0 + 0x58) + 1 << 0x18);
+        *(volatile s32 *) 0x40004a4 = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
     }
     *(volatile s32 *) 0x40004a8 = 0x41230000;
     *(volatile s32 *) 0x40004ac = 0;
-    if (*(s32 *) ((u8 *) a0 + 8) < 2) {
+    if (p->mUnk_08 < 2) {
         return;
     }
     *(volatile s32 *) 0x4000500 = 3;
-    v2 = *(s32 *) ((u8 *) a0 + 0xc);
-    v3 = *(s32 *) ((u8 *) a0 + 4);
-    v4 = *(s32 *) ((u8 *) a0 + 0x24);
-    if (v2 >= v3) {
-        v2 -= v3;
+    u32 n = p->mUnk_0c;
+    if (n >= p->mUnk_04) {
+        n -= p->mUnk_04;
     }
-    v5 = *(s32 *) ((u8 *) a0 + 0x20);
-    v6 = *(s32 *) ((u8 *) v4 + (v2 << 3));
-    v7 = *(s32 *) ((u8 *) v4 + (v2 << 3) + 4);
-    v8 = v5 + (v2 << 4);
-    *(volatile s32 *) 0x4000480 = *(u16 *) ((u8 *) data_ov003_02119654 + (v1 << 1));
-    *(volatile s32 *) 0x400048c = (u16) (*(s32 *) ((u8 *) v5 + (v2 << 4)) + (v6 << 1) << 4 >> 0x10) |
-                                  (u16) (*(s32 *) ((u8 *) v8 + 4) - (v7 << 1) << 4 >> 0x10) << 0x10;
-    v9 = 0;
-    *(volatile s32 *) 0x400048c = v9;
-    *(volatile s32 *) 0x4000494 = (u16) (*(s32 *) ((u8 *) v5 + (v2 << 4)) - (v6 << 1) << 4 >> 0x10) |
-                                  (u16) (*(s32 *) ((u8 *) v8 + 4) + (v7 << 1) << 4 >> 0x10) << 0x10;
-    if (*(s32 *) ((u8 *) a0 + 8) - 1 != 0) {
-        do {
-            v1 = (v1 + 1) & 0xff;
-            v10 = v9 + *(s32 *) ((u8 *) a0 + 0xc);
-            v11 = *(s32 *) ((u8 *) a0 + 4);
-            if (v1 >= 0xc) {
-                v1 = 0;
-            }
-            if (v10 >= v11) {
-                v10 -= v11;
-            }
-            v12 = *(s32 *) ((u8 *) a0 + 0x24);
-            v13 = *(s32 *) ((u8 *) v12 + (v10 << 3));
-            v14 = *(s32 *) ((u8 *) v12 + (v10 << 3) + 4);
-            v15 = *(s32 *) ((u8 *) a0 + 0x20) + (v10 << 4);
-            *(volatile s32 *) 0x4000480 = *(u16 *) ((u8 *) data_ov003_02119654 + (v1 << 1));
-            *(volatile s32 *) 0x4000494 = (u16) (*(s32 *) ((u8 *) v15 + 8) + (v13 << 1) << 4 >> 0x10) |
-                                          (u16) (*(s32 *) ((u8 *) v15 + 0xc) - (v14 << 1) << 4 >> 0x10) << 0x10;
-            *(volatile s32 *) 0x4000494 = (u16) (*(s32 *) ((u8 *) v15 + 0xc) + (v14 << 1) << 4 >> 0x10) << 0x10 |
-                                          (u16) (*(s32 *) ((u8 *) v15 + 8) - (v13 << 1) << 4 >> 0x10);
-            v9++;
-        } while (v9 < (u32) (*(s32 *) ((u8 *) a0 + 8) - 1));
+    Half6550 *h = &p->mUnk_24[n];
+    Quad6550 *q = &p->mUnk_20[n];
+    s32 hx = h->x;
+    s32 hy = h->y;
+    *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
+    Vtx16_6550((q->x0 + (hx << 1)) >> 12, (q->y0 - (hy << 1)) >> 12, 0);
+    VtxXY_6550((q->x0 - (hx << 1)) >> 12, (q->y0 + (hy << 1)) >> 12);
+    for (i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
+        col = (col + 1) & 0xff;
+        if (col >= 0xc) {
+            col = 0;
+        }
+        u32 m = i + p->mUnk_0c;
+        if (m >= p->mUnk_04) {
+            m -= p->mUnk_04;
+        }
+        Half6550 *h2 = &p->mUnk_24[m];
+        Quad6550 *q2 = &p->mUnk_20[m];
+        s32 ax = h2->x;
+        s32 ay = h2->y;
+        *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
+        VtxXY_6550((q2->x1 + (ax << 1)) >> 12, (q2->y1 - (ay << 1)) >> 12);
+        VtxXY_6550((q2->x1 - (ax << 1)) >> 12, (q2->y1 + (ay << 1)) >> 12);
     }
     *(volatile s32 *) 0x4000504 = 0;
 }
 
+// non-matching: regs: 4 words differ (first +0x154)
 void func_ov003_020e6774(s32 a0) {
-    u32 v1 __attribute__((aligned(4)));
-    u32 v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u32 v9;
-    u32 v11;
-    u32 v10;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-
-    v1 = *(u8 *) ((u8 *) a0 + 0x49);
-    if (*(s32 *) ((u8 *) a0 + 0x4c) != 0) {
+    Trail6550 *p = (Trail6550 *) a0;
+    u32 col = p->mUnk_49;
+    u32 i;
+    if (p->mUnk_4c != 0) {
         *(volatile s32 *) 0x40004a4 = 0x1f00c0;
     } else {
-        *(volatile s32 *) 0x40004a4 = 0x1000c0 | (*(s32 *) ((u8 *) a0 + 0x58) + 1 << 0x18);
+        *(volatile s32 *) 0x40004a4 = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
     }
     *(volatile s32 *) 0x40004a8 = 0x41230000;
     *(volatile s32 *) 0x40004ac = 0;
-    if (*(s32 *) ((u8 *) a0 + 8) < 2) {
+    if (p->mUnk_08 < 2) {
         return;
     }
     *(volatile s32 *) 0x4000500 = 3;
-    v2 = *(s32 *) ((u8 *) a0 + 0xc);
-    v3 = *(s32 *) ((u8 *) a0 + 4);
-    v4 = *(s32 *) ((u8 *) a0 + 0x24);
-    if (v2 >= v3) {
-        v2 -= v3;
+    u32 n = p->mUnk_0c;
+    if (n >= p->mUnk_04) {
+        n -= p->mUnk_04;
     }
-    v5 = *(s32 *) ((u8 *) a0 + 0x20);
-    v6 = *(s32 *) ((u8 *) v4 + (v2 << 3));
-    v7 = *(s32 *) ((u8 *) v4 + (v2 << 3) + 4);
-    v8 = v5 + (v2 << 4);
-    *(volatile s32 *) 0x4000480 = *(u16 *) ((u8 *) data_ov003_02119654 + (v1 << 1));
-    *(volatile s32 *) 0x400048c = (u16) (*(s32 *) ((u8 *) v5 + (v2 << 4)) + (v6 << 2) << 4 >> 0x10) |
-                                  (u16) (*(s32 *) ((u8 *) v8 + 4) - (v7 << 2) << 4 >> 0x10) << 0x10;
-    v9 = 0;
-    *(volatile s32 *) 0x400048c = v9;
-    *(volatile s32 *) 0x4000494 = (u16) (*(s32 *) ((u8 *) v8 + 4) + (v7 << 2) << 4 >> 0x10) << 0x10 |
-                                  (u16) (*(s32 *) ((u8 *) v5 + (v2 << 4)) - (v6 << 2) << 4 >> 0x10);
-    if (*(s32 *) ((u8 *) a0 + 8) - 1 != 0) {
-        do {
-            v1 = (v1 + 1) & 0xff;
-            v10 = v9 + *(s32 *) ((u8 *) a0 + 0xc);
-            v11 = *(s32 *) ((u8 *) a0 + 4);
-            if (v1 >= 0xc) {
-                v1 = 0;
-            }
-            if (v10 >= v11) {
-                v10 -= v11;
-            }
-            v12 = *(s32 *) ((u8 *) a0 + 0x24);
-            v13 = *(s32 *) ((u8 *) v12 + (v10 << 3));
-            v14 = *(s32 *) ((u8 *) v12 + (v10 << 3) + 4);
-            v15 = *(s32 *) ((u8 *) a0 + 0x20) + (v10 << 4);
-            *(volatile s32 *) 0x4000480 = *(u16 *) ((u8 *) data_ov003_02119654 + (v1 << 1));
-            *(volatile s32 *) 0x4000494 = (u16) (*(s32 *) ((u8 *) v15 + 8) + (v13 << 2) << 4 >> 0x10) |
-                                          (u16) (*(s32 *) ((u8 *) v15 + 0xc) - (v14 << 2) << 4 >> 0x10) << 0x10;
-            *(volatile s32 *) 0x4000494 = (u16) (*(s32 *) ((u8 *) v15 + 0xc) + (v14 << 2) << 4 >> 0x10) << 0x10 |
-                                          (u16) (*(s32 *) ((u8 *) v15 + 8) - (v13 << 2) << 4 >> 0x10);
-            v9++;
-        } while (v9 < (u32) (*(s32 *) ((u8 *) a0 + 8) - 1));
+    Half6550 *h = &p->mUnk_24[n];
+    Quad6550 *q = &p->mUnk_20[n];
+    s32 hx = h->x;
+    s32 hy = h->y;
+    *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
+    Vtx16_6550((q->x0 + (hx << 2)) >> 12, (q->y0 - (hy << 2)) >> 12, 0);
+    VtxXY_6550((q->x0 - (hx << 2)) >> 12, (q->y0 + (hy << 2)) >> 12);
+    for (i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
+        col = (col + 1) & 0xff;
+        if (col >= 0xc) {
+            col = 0;
+        }
+        u32 m = i + p->mUnk_0c;
+        if (m >= p->mUnk_04) {
+            m -= p->mUnk_04;
+        }
+        Half6550 *h2 = &p->mUnk_24[m];
+        Quad6550 *q2 = &p->mUnk_20[m];
+        s32 ax = h2->x;
+        s32 ay = h2->y;
+        *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
+        VtxXY_6550((q2->x1 + (ax << 2)) >> 12, (q2->y1 - (ay << 2)) >> 12);
+        VtxXY_6550((q2->x1 - (ax << 2)) >> 12, (q2->y1 + (ay << 2)) >> 12);
     }
     *(volatile s32 *) 0x4000504 = 0;
 }

@@ -843,7 +843,14 @@ void UnkStruct_020d98c8::func_v10() {
 }
 
 struct Unkov003_020d9b80Z {
-    /* 000 */ s32 mUnk_00[82];
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ s32 mUnk_04[8];
+    /* 024 */ s32 mUnk_24[8];
+    /* 044 */ s32 mUnk_44[8];
+    /* 064 */ s32 mUnk_64[8];
+    /* 084 */ s32 mUnk_84[8];
+    /* 0a4 */ s32 mUnk_a4[8];
+    /* 0c4 */ u8 pad_c4[0x84];
     /* 148 */ u8 mUnk_148;
     /* 149 */ u8 pad_149[0x3];
     /* 14c */ s32 mUnk_14c;
@@ -873,53 +880,38 @@ struct Unkov003_020d9b80W {
 
 extern struct Unkov003_020d9b80X data_020b7988;
 
-// non-matching: size: 8 bytes larger (0x180 vs 0x178); 49 words differ (first +0x4)
+// non-matching: regs: 8 words differ (first +0x10); r6 and r7 swapped
 void func_ov003_020d9b80(struct Unkov003_020d9b80Z *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 *v2;
-    s32 v3;
-    s32 v4;
-    struct Unkov003_020d9b80Y *v5;
-    s32 *v6;
-    s32 v7;
-    struct Unkov003_020d9b80Y *v8;
-
-    v1 = 0;
-    a0->mUnk_00[0] = v1;
-    do {
-        v2 = &a0->mUnk_00[v1];
-        v1++;
-        *(s32 *) ((u8 *) v2 + 4) = -1;
-    } while (v1 < 8);
-    v3 = 0;
-    if ((*(struct Unkov003_020d9b80W *) &data_020b79e8).mUnk_1e > 0) {
-        do {
-            v4 = (*(struct Unkov003_020d9b80W *) &data_020b79e8).mUnk_20[v3];
-            *(s32 *) ((u8 *) a0 + (v3 << 2) + 0x24) = v4;
-            if (v4 < 0) {
-                break;
-            }
-            v5 = ((struct Unkov003_020d9b80Y * (*) (...)) func_0205f25c)(((u8 *) &data_020bd37c), v4);
-            v6 = &a0->mUnk_00[v3];
-            v3++;
-            *(s32 *) ((u8 *) v6 + 4) = v5->mUnk_2e;
-            *(s32 *) ((u8 *) v6 + 0x44) = v5->mUnk_3c;
-            *(s32 *) ((u8 *) v6 + 0x64) = v5->mUnk_30;
-            *(s32 *) ((u8 *) v6 + 0x84) = v5->mUnk_31;
-            *(s32 *) ((u8 *) v6 + 0xa4) = v5->mUnk_32;
-            a0->mUnk_00[0] = a0->mUnk_00[0] + 1;
-        } while (v3 < (*(struct Unkov003_020d9b80W *) &data_020b79e8).mUnk_1e);
+    struct Unkov003_020d9b80W *w = (struct Unkov003_020d9b80W *) &data_020b79e8;
+    struct Unkov003_020d9b80X *x = &data_020b7988;
+    a0->mUnk_00 = 0;
+    for (s32 i = 0; i < 8; i++) {
+        a0->mUnk_04[i] = -1;
     }
-    *(s32 *) ((u8 *) a0 + (a0->mUnk_00[0] << 2) + 0x24) = data_020b7988.mUnk_04;
-    v7 = *(s32 *) ((u8 *) a0 + (a0->mUnk_00[0] << 2) + 0x24);
-    if (v7 >= 0) {
-        v8 = ((struct Unkov003_020d9b80Y * (*) (...)) func_0205f25c)(((u8 *) &data_020bd37c), v7);
-        *(s32 *) ((u8 *) a0 + (a0->mUnk_00[0] << 2) + 4) = v8->mUnk_2e;
-        *(s32 *) ((u8 *) a0 + (a0->mUnk_00[0] << 2) + 0x44) = v8->mUnk_3c;
-        *(s32 *) ((u8 *) a0 + (a0->mUnk_00[0] << 2) + 0x64) = v8->mUnk_30;
-        *(s32 *) ((u8 *) a0 + (a0->mUnk_00[0] << 2) + 0x84) = v8->mUnk_31;
-        *(s32 *) ((u8 *) a0 + (a0->mUnk_00[0] << 2) + 0xa4) = v8->mUnk_32;
-        a0->mUnk_00[0] = a0->mUnk_00[0] + 1;
+    for (s32 i = 0; i < w->mUnk_1e; i++) {
+        a0->mUnk_24[i] = w->mUnk_20[i];
+        if (a0->mUnk_24[i] < 0) {
+            break;
+        }
+        struct Unkov003_020d9b80Y *v5 =
+            ((struct Unkov003_020d9b80Y * (*) (...)) func_0205f25c)(((u8 *) &data_020bd37c), a0->mUnk_24[i]);
+        a0->mUnk_04[i] = v5->mUnk_2e;
+        a0->mUnk_44[i] = v5->mUnk_3c;
+        a0->mUnk_64[i] = v5->mUnk_30;
+        a0->mUnk_84[i] = v5->mUnk_31;
+        a0->mUnk_a4[i] = v5->mUnk_32;
+        a0->mUnk_00++;
+    }
+    a0->mUnk_24[a0->mUnk_00] = x->mUnk_04;
+    if (a0->mUnk_24[a0->mUnk_00] >= 0) {
+        struct Unkov003_020d9b80Y *v8 =
+            ((struct Unkov003_020d9b80Y * (*) (...)) func_0205f25c)(((u8 *) &data_020bd37c), a0->mUnk_24[a0->mUnk_00]);
+        a0->mUnk_04[a0->mUnk_00] = v8->mUnk_2e;
+        a0->mUnk_44[a0->mUnk_00] = v8->mUnk_3c;
+        a0->mUnk_64[a0->mUnk_00] = v8->mUnk_30;
+        a0->mUnk_84[a0->mUnk_00] = v8->mUnk_31;
+        a0->mUnk_a4[a0->mUnk_00] = v8->mUnk_32;
+        a0->mUnk_00++;
     }
     a0->mUnk_14c = ((s32(*)(...)) func_0200910c)(&data_020aa770, 0x10000e4);
     a0->mUnk_150 = ((s32(*)(...)) func_0200910c)(&data_020aa770, 0x100010c);

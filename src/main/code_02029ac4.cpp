@@ -18,7 +18,6 @@ const u8 data_0209bca8[8] = {1, 0, 4, 0, 8, 0, 0xc, 0};
 const s32 data_0209bcb0[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
 u8 data_020ab240[516];
 
-// non-matching: order: 5 words differ (first +0x44)
 s32 func_02029ac4(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -30,8 +29,7 @@ s32 func_02029ac4(s32 a0, s32 a1) {
     v1 = 1;
     if (((s32(*)(...)) func_0202a34c)(a0, 0, a1) == -1) {
         if ((v2 = ((s32(*)(...)) func_0202a34c)(a0, 0, -1)) != -1) {
-            (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) (*(s32 *) ((u8 *) ((u8 *) &data_020aa2d4))))))(
-                (*(s32 *) ((u8 *) ((u8 *) &data_020aa2d4))), a0, a1, 0, 0);
+            data_020aa2d4->func_v0((void *) a0, a1, 0, 0);
             ((s32(*)(...)) DC_FlushAll)();
             v4 = a0 + 0x38;
             *(s32 *) ((u8 *) v4 + (v2 << 3)) = a1;
@@ -300,7 +298,6 @@ s32 func_02029ff4(struct Unk02029ff4Y *a0, s32 a1) {
     s32 v2;
     struct Unk02029ff4Z *v3;
     struct Unk02029ff4Z *v4;
-    s32 v5;
     FN **v6;
 
     v1 = 1;
@@ -310,11 +307,7 @@ s32 func_02029ff4(struct Unk02029ff4Y *a0, s32 a1) {
             v3 = &a0->mUnk_1c0;
             v3[v2].mUnk_00 = a1;
             v4 = &v3[v2];
-            v5 = ((s32(*)(...)) _Znwm)(0x18);
-            if (v5 != 0) {
-                v5 = (s32) func_020020a4((struct Unk020b7c7c *) v5);
-            }
-            v4->mUnk_04 = v5;
+            v4->mUnk_04 = (s32) new UnkStruct_02002078;
             v6 = (*(FN ***) &data_020aa2d4);
             ((UnkVirtuals *) v6)->func_v0(v4->mUnk_04, a1, 0, 0);
             DC_FlushAll();
@@ -535,7 +528,7 @@ s32 func_0202a97c(...);
 s32 func_02029298(...);
 s32 func_02029290(...);
 
-// non-matching: regs, order: 37 words differ (first +0xc)
+// non-matching: regs: 19 words differ (first +0xc)
 void func_0202a400(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -554,8 +547,8 @@ void func_0202a400(s32 a0) {
     *(s32 *) ((u8 *) a0 + 0x58) = 0x30;
     *(s32 *) ((u8 *) a0 + 0x104) = ((s32(*)(...)) func_020010ec)(*(s32 *) ((u8 *) a0 + 0xec) << 4, 4);
     *(s32 *) ((u8 *) a0 + 0x108) = ((s32(*)(...)) func_020010ec)(*(s32 *) ((u8 *) a0 + 0xec) * 0x12, 4);
-    v1 = 0;
     *(s32 *) ((u8 *) a0 + 0x100) = 0xffff / *(s32 *) ((u8 *) a0 + 0xec);
+    v1 = 0;
     while (v1 < *(s32 *) ((u8 *) a0 + 0xec)) {
         *(u8 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x104) + (v1 << 4)) = 0;
         *(u8 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x104) + (v1 << 4) + 1) = 0;

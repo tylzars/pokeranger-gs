@@ -214,9 +214,9 @@ s32 func_02007af4(struct Unk02007af4 *a0, s32 a1) {
     return a0->mUnk_24[a1];
 }
 
-void func_02007b00(void) {}
+Unk02007b08::Unk02007b08() {}
 
-void func_02007b04(void) {}
+Unk02007b08::~Unk02007b08() {}
 
 void func_02007b08(struct Unk02007b08 *a0, struct Unk02007b08B *a1, s32 a2, s32 a3) {
     a0->mUnk_00 = a1;

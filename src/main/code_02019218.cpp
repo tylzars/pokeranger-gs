@@ -55,6 +55,7 @@ struct Unk02019218_2 {
     /* 27c */ struct Unk02019218B_2 mUnk_27c[1];
 };
 
+s32 data_020a2ab8[77] = {0xa86, 0xa85, 0xa87, 0xa88, 0xa76, 0xa75, 0xa77, 0xa78, 0xa2e, 0xa2d, 0xa2f, 0xa30, 0xa1e, 0xa1d, 0xa1f, 0xa20, 0xa22, 0xa21, 0xa23, 0xa24, 0xace, 0xacd, 0xacf, 0xad0, 0xad6, 0xad5, 0xad7, 0xad8, 0xada, 0xad9, 0xadb, 0xadc, 0xafa, 0xaf9, 0xafb, 0xafc, 0xa96, 0xa95, 0xa97, 0xa98, 0xb0e, 0xb0d, 0xb0f, 0xb10, 0xae5, 0xae6, 0xae7, 0xae8, 0xa3e, 0xa3d, 0xa3f, 0xa40, 0xac2, 0xac1, 0xac3, 0xac4, 0xb16, 0xb15, 0xb17, 0xb18, 0x9fa, 0x9f9, 0x9fb, 0x9fc, 0xa5e, 0xa5d, 0xa5f, 0xa60, 0x9ea, 0x9e9, 0x9eb, 0x9ec, 0xafa, 0xaf9, 0xafb, 0xafc, 0x0};
 s32 data_020a2bec[89] = {0xb8d, 0xb8e, 0xb8c, 0xb8f, 0xb92, 0xb6f, 0xb70, 0xb6e, 0xc05, 0xc06, 0xc04, 0xc07, 0xc13, 0xc11, 0xc12, 0xc10, 0xc16, 0xd54, 0xc35, 0xc36, 0xc34, 0xc37, 0xc3e, 0xc3f, 0xc3d, 0xc40, 0xc43, 0xc47, 0xc48, 0xc46, 0xc49, 0xc4c, 0xc50, 0xc51, 0xc4f, 0xc52, 0xc55, 0xc59, 0xc5a, 0xc58, 0xc5b, 0xc5e, 0xc62, 0xc63, 0xc61, 0xc64, 0xc67, 0xc6b, 0xc6c, 0xc6a, 0xc6d, 0xc70, 0xd49, 0xd4a, 0xd48, 0xd4b, 0xc1d, 0xc1e, 0xc1c, 0xc1f, 0xb75, 0xb76, 0xb74, 0xb7f, 0xb7e, 0xb7d, 0xb80, 0xb9f, 0xba0, 0xb9e, 0xba1, 0xba4, 0xd3b, 0xd3a, 0xd39, 0xd3c, 0xbfa, 0xbf9, 0xbf8, 0xbfb, 0xbc7, 0xbc6, 0xbc5, 0xbc8, 0xd35, 0xd34, 0xd33, 0xd36, 0};
 
 // non-matching: regs: 10 words differ (first +0x14)
@@ -266,7 +267,7 @@ s32 func_02019abc(s32 a0) {
     s32 v1;
 
     v1 = 0;
-    if (data_020a2ab8.mUnk_134 == 0) {
+    if (data_020a2ab8[77] == 0) {
         return a0;
     }
     do {
@@ -278,43 +279,29 @@ s32 func_02019abc(s32 a0) {
     return a0;
 }
 
-// non-matching: size: 4 bytes smaller (0x48 vs 0x4c); 5 words differ (first +0x0)
 s32 func_02019b08(s32 a0) {
-    __typeof__(data_020a2ab8) *gp;
+    s32 v1;
 
-    gp = &data_020a2ab8;
-    s32 v1 = 0;
-    switch (gp->mUnk_00[0]) {
-        case 0:
-            return a0;
-        case 1:
-            break;
-    }
-    do {
-        if (a0 == gp->mUnk_00[v1]) {
+    for (v1 = 0; data_020a2ab8[v1] != 0; v1++) {
+        if (a0 == data_020a2ab8[v1]) {
             return v1 + 0x10001e7;
         }
-        v1++;
-    } while (gp->mUnk_00[v1] != 0);
+    }
     return a0;
 }
 
-struct Unk02019b54Z *func_02019b54(struct Unk02019b54Z *a0) {
-    func_020020a4((struct Unk020b7c7c *) a0);
-    a0->mUnk_5c = 0;
-    a0->mUnk_60 = 0;
-    a0->mUnk_38 = 0;
-    a0->mUnk_64 = 0;
-    a0->mUnk_68 = 0;
-    a0->mUnk_30 = 0;
-    a0->mUnk_34 = 0;
-    return a0;
+Unk02019b54Z::Unk02019b54Z() {
+    mUnk_5c = 0;
+    mUnk_60 = 0;
+    mUnk_38 = 0;
+    mUnk_64 = 0;
+    mUnk_68 = 0;
+    mUnk_30 = 0;
+    mUnk_34 = 0;
 }
 
-void *func_02019b88(void *a0) {
-    func_02019c38(a0);
-    func_020020d0((void **) a0);
-    return a0;
+Unk02019b54Z::~Unk02019b54Z() {
+    func_02019c38((struct Unk02019c38 *) this);
 }
 
 void func_02019ba4(struct Unk02019ba4 *a0, u32 a1) {
@@ -332,21 +319,13 @@ void func_02019ba4(struct Unk02019ba4 *a0, u32 a1) {
 
 void func_02019bec(struct Unk02019bec *a0) {
     void *v1;
-    void *v2;
 
     v1 = a0->mUnk_64;
     if (v1 != 0) {
-        if (v1 != 0) {
-            func_0201b130(v1);
-            func_0200119c(v1);
-        }
+        delete (UnkStruct_0201b0f0 *) v1;
         a0->mUnk_64 = 0;
     }
-    v2 = func_02001164(0x180);
-    if (v2 != 0) {
-        v2 = func_0201b0f0(v2);
-    }
-    a0->mUnk_64 = v2;
+    a0->mUnk_64 = new UnkStruct_0201b0f0;
 }
 
 struct Unk02019c38 {
@@ -389,15 +368,12 @@ void func_02019c38(struct Unk02019c38 *a0) {
     a0->mUnk_5c = 0;
     v4 = a0->mUnk_64;
     if (v4 != 0) {
-        if (v4 != 0) {
-            func_0201b130((void *) v4);
-            func_0200119c((void *) v4);
-        }
+        delete (UnkStruct_0201b0f0 *) v4;
         a0->mUnk_64 = 0;
     }
     v5 = a0->mUnk_68;
     if (v5 != 0) {
-        ((s32(*)(...)) __cxa_vec_delete)(v5, 0x14, 8, func_0201b46c);
+        delete[] (Unk0201b440 *) v5;
         a0->mUnk_68 = 0;
     }
     ((s32(*)(...)) MIi_CpuClearFast)(0, a0->mUnk_3c, 0x20);

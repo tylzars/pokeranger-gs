@@ -109,7 +109,6 @@ void func_0204b814(struct Unk02002150Z *a0);
 void func_0204b820(void *a0, s32 a1);
 void *func_0204b854(struct Unk0202272c *a0, s32 a1);
 s32 func_0204b860(struct Unk0202272c *a0);
-void **func_0204b86c(void **a0);
 void func_0204b880(struct Unk0202272c *a0);
 void func_0204b884(void *a0, s32 a1);
 void *func_0204b8b8(struct Unk0202272c *a0, s32 a1);

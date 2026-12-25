@@ -20,6 +20,8 @@
 #include "code_0208e2f0.h"
 #include "string.h"
 
+char data_ov004_022b1920[5] = "WARP";
+
 u8 data_ov004_022f05a4[4][0x20];
 struct Unkov004_0227b024D data_ov004_022f0624;
 struct Unkov004_022f0664 data_ov004_022f0664;

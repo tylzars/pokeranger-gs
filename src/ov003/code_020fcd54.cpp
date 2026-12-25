@@ -893,15 +893,10 @@ struct Unkov003_020fd1ec {
 void func_ov003_020fd1ec(struct Unkov003_020fd1ec *a0) {
     s32 v1;
 
-    ((s32(*)(...)) func_ov003_020f91dc)();
-    v1 = 0;
-    if (a0->mUnk_20 <= 0) {
-        return;
+    ((s32(*)(...)) func_ov003_020f91dc)((*(UnkStruct_ov003_0211aa30 **) &data_ov003_0211e224)->mUnk_54);
+    for (s32 i = 0; i < a0->mUnk_20; i++) {
+        ((s32(*)(...)) func_ov003_020fd454)(a0->mUnk_1c + i * 0x30);
     }
-    do {
-        ((s32(*)(...)) func_ov003_020fd454)(a0->mUnk_1c + v1 * 0x30);
-        v1++;
-    } while (v1 < a0->mUnk_20);
 }
 
 void func_ov003_020fd240(struct Unkov003_020fd240 *a0) {

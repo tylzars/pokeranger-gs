@@ -140,7 +140,6 @@ void func_0200998c(s32 *a0) {
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
 }
 
-// non-matching: regs: 1 word differs (first +0xdc)
 s32 func_02009aa0(s32 *a0) {
     s32 v1;
     s32 v2;
@@ -176,14 +175,13 @@ s32 func_02009aa0(s32 *a0) {
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
     do {
         for (v2 = 0; v2 < 4; v2++) {
-            v3 = ((s32(*)(...)) func_020097c4)((v1 * 4) | v2, 0, 0);
+            v3 = ((s32(*)(...)) func_020097c4)((v1 << 2) | v2, 0, 0);
         }
         v1++;
     } while (v1 < 2);
     return v3;
 }
 
-// non-matching: size: 40 bytes larger (0x228 vs 0x200); 50 words differ (first +0x144)
 void func_02009bb0(s32 *a0, s32 a1) {
     s32 *v1;
     s32 v2;
@@ -232,14 +230,8 @@ void func_02009bb0(s32 *a0, s32 a1) {
         func_020743e8();
         MIi_CpuClearFast(0xc0, (void *) HW_OAM, 0x400);
         MIi_CpuClearFast(0, (void *) HW_BG_PLTT, 0x400);
-        reg_G2S_DB_WIN0H = 0;
-        reg_G2S_DB_WIN0V = 0xc0;
-        reg_G2S_DB_WIN1H = 0;
-        reg_G2S_DB_WIN1V = 0xc0;
-        v1 = (s32 *) 0x4001000;
-        v2 = *v1;
-        *v1 = v2 & ~0xe000;
-    } else if (a1 != 0) {
+    }
+    if (a1 != 0) {
         reg_G2S_DB_WIN0H = 0;
         reg_G2S_DB_WIN0V = 0xc0;
         reg_G2S_DB_WIN1H = 0;
@@ -261,7 +253,7 @@ void func_02009bb0(s32 *a0, s32 a1) {
     }
     do {
         for (v6 = 0; v6 < 4; v6++) {
-            func_020097c4((v5 * 4) | v6, 0, 0);
+            func_020097c4((v5 << 2) | v6, 0, 0);
         }
         v5++;
     } while (v5 < v4);

@@ -94,7 +94,10 @@ struct Unk02065998Z {
 
 extern u8 data_020a95b0[];
 extern u8 data_020a95cc[];
-extern u8 *data_020c20cc[];
+/* one page of script system calls */
+typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
+
+extern Unk020c20cc *data_020c20cc[];
 
 s32 func_020652dc(struct Unk02065228 *a0, const s8 *a1);
 void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3);

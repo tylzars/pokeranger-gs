@@ -11,7 +11,10 @@
 #include "main/code_0200da64.h"
 #include "main/code_020179ac.h"
 
-// non-matching: size: 8 bytes larger (0x274 vs 0x26c); 51 words differ (first +0x24)
+static inline BOOL used02018650(struct Unk0200ac1c *p) {
+    return p->mUnk_4c == 5;
+}
+// non-matching: regs, order: 49 words differ (first +0x24); v2 in r4 and the entry pointer in r5 swapped
 struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     u32 v16 __attribute__((aligned(4)));
     struct Unk0200ac1c *v15;
@@ -36,8 +39,7 @@ struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a
         v3 = 0;
         v4 = v2->mUnk_08;
         do {
-            v5 = v4->mUnk_4c == 5;
-            if (v5 != 0 && a2 == v4->mUnk_48) {
+            if (used02018650(v4) && a2 == v4->mUnk_48) {
                 return v4;
             }
             v3++;
@@ -46,8 +48,7 @@ struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a
         v6 = 0;
         v7 = v2->mUnk_08;
         do {
-            v8 = v7->mUnk_4c == 5;
-            if (v8 == 0) {
+            if (!used02018650(v7)) {
                 func_0200b0dc(v7->mUnk_38, a2);
                 func_0200b0dc(v7->mUnk_54, a3);
                 func_0200b0dc(v7, a4);
@@ -70,32 +71,26 @@ struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a
         v12 = 0;
         v13 = v11->mUnk_08;
         do {
-            v14 = v13->mUnk_4c == 5;
-            if (v14 != 0 && a2 == v13->mUnk_48) {
+            if (used02018650(v13) && a2 == v13->mUnk_48) {
                 return v13;
             }
             v12++;
             v13++;
         } while (v12 < 8);
         v15 = v11->mUnk_08;
-        v16 = 0;
-        while (v15->mUnk_4c != 0) {
-            v16++;
-            v15++;
-            if (v16 < 8) {
-                continue;
+        for (v16 = 0; v16 < 8; v16++, v15++) {
+            if (v15->mUnk_4c == 0) {
+                func_0200b0dc(v15->mUnk_38, a2);
+                func_0200b0dc(v15->mUnk_54, a3);
+                func_0200b0dc(v15, a4);
+                func_0200b0dc(&v15->mUnk_1c, a5);
+                a0->mUnk_08[a0->mUnk_04] = v16;
+                a0->mUnk_04 = a0->mUnk_04 + 1;
+                a0->mUnk_28[v16] = a1;
+                a0->mUnk_48[v16] = a6;
+                return v15;
             }
-            return 0;
         }
-        func_0200b0dc(v15->mUnk_38, a2);
-        func_0200b0dc(v15->mUnk_54, a3);
-        func_0200b0dc(v15, a4);
-        func_0200b0dc(&v15->mUnk_1c, a5);
-        a0->mUnk_08[a0->mUnk_04] = v16;
-        a0->mUnk_04 = a0->mUnk_04 + 1;
-        a0->mUnk_28[v16] = a1;
-        a0->mUnk_48[v16] = a6;
-        return v15;
     }
     return 0;
 }

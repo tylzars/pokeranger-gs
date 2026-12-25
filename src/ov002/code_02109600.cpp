@@ -60,37 +60,9 @@ void UnkStruct_02108b04::func_ov002_02109704(s32 a1, s32 a2) {
     mUnk_08.func_02016d6c(1, a1 + 0x1e, a2);
 }
 
-struct Unkov002_02109720Z {
-    /* 0000 */ void *mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ u8 mUnk_08[0x2388];
-    /* 2390 */ u8 mUnk_2390[0x4];
-};
+UnkStruct_02109720::UnkStruct_02109720() {}
 
-extern u8 data_ov002_02124a90[];
-extern u8 data_ov002_02124c6c[];
-
-struct Unkov002_02109720Z *func_ov002_02109720(struct Unkov002_02109720Z *a0) {
-    a0->mUnk_00 = data_ov002_02124a90;
-    a0->mUnk_04 = 0;
-    a0->mUnk_00 = data_ov002_02124c6c;
-    func_02016094((s32) a0->mUnk_08);
-    func_0201b440((struct Unk0201b440 *) a0->mUnk_2390);
-    return a0;
-}
-
-s32 func_ov002_02109764(s32 a0) {
-    func_0201b46c(a0 + 0x2390);
-    func_020161dc(a0 + 8);
-    return a0;
-}
-
-s32 func_ov002_02109788(s32 a0) {
-    func_0201b46c(a0 + 0x2390);
-    func_020161dc(a0 + 8);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_02109720::~UnkStruct_02109720() {}
 
 void UnkStruct_02109720::func_v2() {}
 

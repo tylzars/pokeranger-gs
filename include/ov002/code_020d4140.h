@@ -12,15 +12,6 @@ void *operator new(unsigned long a);
 
 struct UnkStruct_0200c14c;
 
-class UnkStruct_0200921c {
-public:
-    UnkStruct_0200921c();
-
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x8];
-};
-
 extern struct UnkStruct_0200c14c data_020ab014;
 extern const struct Unk020d4140B data_ov002_0211fa00;
 extern struct UnkStruct_020dad98 data_ov002_021260f0;

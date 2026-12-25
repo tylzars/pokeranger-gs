@@ -40,26 +40,14 @@ u8 data_ov003_0211a7e4[20] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x53, 0x
 u8 data_ov003_0211ddf0[20];
 u8 data_ov003_0211de34[252];
 
+struct T6 {
+    struct Unkov003_020d00c0Z p[6];
+};
+// non-matching: sched: 4 words differ (first +0x34)
 void func_ov003_020d00c0(void) {
-    s32 v5 __attribute__((aligned(4)));
-    s32 v4;
-    s32 v3;
-    struct Unkov003_020d00c0Z *v2;
-    struct Unkov003_021195b8 *v1;
-    struct Unkov003_020d00c0Z sp0;
-
     func_ov003_020d0838(&data_ov003_0211de30);
-    v1 = &data_ov003_021195b8;
-    v2 = &sp0;
     data_ov003_0211de30.mUnk_00 = 1;
-    for (v3 = 6; v3 != 0; v3--) {
-        v4 = v1->mUnk_00;
-        v5 = v1->mUnk_02;
-        v1++;
-        v2->mUnk_00 = v4;
-        v2->mUnk_02 = v5;
-        v2++;
-    }
+    T6 sp0 = *(T6 *) &data_ov003_021195b8;
     MIi_CpuCopyFast(&sp0, data_ov003_0211de34, 0x18);
 }
 
@@ -1032,6 +1020,7 @@ void func_ov003_020d05c4(struct Unkov003_020d0520 *a0) {
     struct Unkov003_02122498B **v7;
 
     v1 = (*(struct Unkov003_0211dde0B_2 **) &data_ov003_0211dde0);
+    Unk020b7ab8_2 *g = (Unk020b7ab8_2 *) &data_020b7ab8;
     s32 v2 = v1->mUnk_14;
     if (v2 == 0) {
         return;
@@ -1071,12 +1060,13 @@ void func_ov003_020d05c4(struct Unkov003_020d0520 *a0) {
         case 0xc:
             v3 = &data_ov003_02122810;
             break;
-        case 7:
-            v4 = (*(struct Unk020b7ab8_2 *) &data_020b7ab8).mUnk_08;
-            if (v1->mUnk_18 < 0) {
-                v1->mUnk_18 = v4;
+        case 7: {
+            s32 cur = v1->mUnk_18;
+            s32 nv = g->mUnk_08;
+            if (cur < 0) {
+                v1->mUnk_18 = nv;
             }
-            break;
+        } break;
     }
     v5 = a0->mUnk_14;
     if (v3 != v5) {

@@ -29,16 +29,7 @@ struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0) {
     return v1;
 }
 
-extern u8 data_ov002_0212142c[];
-
-Unkov002_020e4298::Unkov002_020e4298() {
-    mUnk_00 = data_ov002_0212142c;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    ((struct Unk020020a4_9 * (*) (...)) func_020020a4)(&mUnk_18);
-    mUnk_18.mUnk_18 = 0;
-}
+UnkStruct_020e4298::UnkStruct_020e4298() {}
 
 struct Unkov002_020e4224Z data_ov002_02121444[9] = {{5, {0x19, 0, 0, 0}}, {0xb, {0x45, 0, 1, 0}}, {0xf, {0x64, 0, 2, 0}}, {0x11, {0x73, 0, 1, 0}}, {0x17, {0xb2, 0, 1, 0}}, {0x1a, {0xec, 0, 1, 0}}, {0x1e, {0xfb, 0, 1, 0}}, {0x1f, {0x1f, 1, 0, 0}}, {0x21, {0x56, 1, 1, 0}}};
 struct Unkov002_020e4224Z data_ov002_0212147a[1] = {{0x21, {0x52, 1, 0, 0}}};

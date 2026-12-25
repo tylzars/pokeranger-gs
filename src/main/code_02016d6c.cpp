@@ -519,34 +519,47 @@ void func_02017708(struct Unk02017708Y *a0, s32 a1, s32 a2, s32 a3) {
     func_0201b060(v3, v5, v6, a3);
 }
 
-// non-matching: regs, order: 13 words differ (first +0x4)
+struct Unk020177e0Bg {
+    s32 mUnk_00, mUnk_04;
+    u8 pad[0x1c];
+};
+struct Unk020177e0Screen {
+    u8 pad[0xff0];
+    struct Unk020177e0Bg mUnk_ff0[3];
+    u8 pad2[0x1074 - 0xff0 - 3 * 0x24];
+};
+struct Unk020177e0Obj {
+    u8 pad[0x27c];
+    struct Unk020177e0Screen mUnk_27c[2];
+};
 void func_020177e0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    *(s32 *) ((u8 *) a0 + (s32) a2 * 0x24 + (s32) a1 * 0x1074 + 0x126c) = (s32) a3 * 0x1000;
-    *(s32 *) ((u8 *) a0 + (s32) a2 * 0x24 + (s32) a1 * 0x1074 + 0x1270) = (s32) a4 * 0x1000;
-    switch (((s32) a2 + ((s32) a1 * 0x4))) {
+    struct Unk020177e0Screen *sc = &((struct Unk020177e0Obj *) a0)->mUnk_27c[a1];
+    sc->mUnk_ff0[a2].mUnk_00 = a3 * 0x1000;
+    sc->mUnk_ff0[a2].mUnk_04 = a4 * 0x1000;
+    switch (a2 + a1 * 4) {
         case 0:
-            *(volatile s32 *) 0x4000010 = (s32) a3 & 0x1ff | (0x1ff0000 & (s32) a4 << 0x10);
+            *(volatile s32 *) 0x4000010 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 1:
-            *(volatile s32 *) 0x4000014 = (s32) a3 & 0x1ff | (0x1ff0000 & (s32) a4 << 0x10);
+            *(volatile s32 *) 0x4000014 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 2:
-            *(volatile s32 *) 0x4000018 = (s32) a3 & 0x1ff | (0x1ff0000 & (s32) a4 << 0x10);
+            *(volatile s32 *) 0x4000018 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 3:
-            *(volatile s32 *) 0x400001c = (s32) a3 & 0x1ff | (0x1ff0000 & (s32) a4 << 0x10);
+            *(volatile s32 *) 0x400001c = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 4:
-            *(volatile s32 *) 0x4001010 = (s32) a3 & 0x1ff | (0x1ff0000 & (s32) a4 << 0x10);
+            *(volatile s32 *) 0x4001010 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 5:
-            *(volatile s32 *) 0x4001014 = (s32) a3 & 0x1ff | (0x1ff0000 & (s32) a4 << 0x10);
+            *(volatile s32 *) 0x4001014 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 6:
-            *(volatile s32 *) 0x4001018 = (s32) a3 & 0x1ff | (0x1ff0000 & (s32) a4 << 0x10);
+            *(volatile s32 *) 0x4001018 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 7:
-            *(volatile s32 *) 0x400101c = (s32) a3 & 0x1ff | (0x1ff0000 & (s32) a4 << 0x10);
+            *(volatile s32 *) 0x400101c = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
     }
 }

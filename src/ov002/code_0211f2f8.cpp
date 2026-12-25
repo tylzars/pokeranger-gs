@@ -264,29 +264,20 @@ struct Unkov002_0211f340Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs: 7 words differ (first +0x20)
+struct Unk0211f340P {
+    s32 x, y;
+};
 s32 func_ov002_0211f340(struct Unkov002_0211f340 *a0) {
-    s32 v7;
-    s32 v6;
-    struct Unkov002_0211f340Z *v5;
-    struct Unkov002_0211ec84 *v4;
-    s32 v2;
-    s32 v3;
-    s32 v1;
-    struct Unkov002_0211f340Y sp0;
+    s32 v1 = a0->mUnk_00;
+    s32 v2 = a0->mUnk_04;
+    s32 v3 = a0->mUnk_08;
+    struct Unkov002_0211ec84 *v4 = (Unkov002_0211ec84 *) (func_ov002_0211ec84());
+    struct Unk0211f340P pos = *(struct Unk0211f340P *) (((UnkVirtuals *) v4)->func_v11());
+    struct Unk0211f340P out;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = (Unkov002_0211ec84 *) (func_ov002_0211ec84());
-    v5 = (Unkov002_0211f340Z *) (((UnkVirtuals *) v4)->func_v11());
-    v6 = v5->mUnk_00;
-    v7 = v5->mUnk_04;
-    sp0.mUnk_08 = v6;
-    sp0.mUnk_0c = v7;
-    sp0.mUnk_00 = v6 + (v1 << 0xc);
-    sp0.mUnk_04 = v7 + (v2 << 0xc);
-    func_ov002_020d3800(&data_ov002_021260e0->mUnk_b0, &sp0, v3);
+    out.x = pos.x + (v1 << 0xc);
+    out.y = pos.y + (v2 << 0xc);
+    func_ov002_020d3800(&data_ov002_021260e0->mUnk_b0, (struct Unkov002_0211f340Y *) &out, v3);
     return 0;
 }
 

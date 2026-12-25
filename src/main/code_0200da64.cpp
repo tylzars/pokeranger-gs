@@ -49,6 +49,7 @@ s32 func_02000d58(...);
 
 s32 data_020b4d84;
 
+// non-matching: 2 words differ (first +0xbc)
 void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -64,12 +65,12 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     struct Unk02000d58_2 *v13;
     s32 v14;
     s32 v15;
-    union { u8 v; u8 pad[8]; } sp4;
+    u8 sp4[0x20];
 
     v1 = a2;
-    ((s32(*)(...)) func_020792f0)(&sp4.v);
+    ((s32(*)(...)) func_020792f0)(sp4);
     v2 = 0;
-    u8 *v3 = &sp4.v;
+    u8 *v3 = sp4;
     v4 = 0;
     for (; v4 < 0x20; v3++) {
         v5 = *v3;
@@ -213,7 +214,7 @@ extern u8 data_020ab4c8[];
 extern s32 data_020b4d84;
 
 void func_0200de38(void) {
-    s32 *v1;
+    s32 *v1 __attribute__((aligned(4)));
 
     data_020aa2d4->func_02002ea4();
     v1 = &data_020b4d84;
@@ -221,8 +222,7 @@ void func_0200de38(void) {
         ((s32(*)(...)) OS_WakeupThreadDirect)(data_020ab4c8);
         *v1 = *v1 & ~4;
     }
-    (*(struct Unk027e0000_2 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 =
-        (*(struct Unk027e0000_2 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 | 1;
+    (*(struct Unk027e0000_2 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 |= 1;
 }
 
 s32 UnkStruct_0200d5ec::func_0200de98() {

@@ -29,7 +29,6 @@
 #include "ov002/code_02114a78.h"
 #include "ov002/code_021160d8.h"
 
-// non-matching: regs: r9 vs r0 at +0x2f0, +0x300 and +0x324; ip vs r9 at +0x304 to +0x30c
 s32 UnkStruct_021256d0::func_ov002_02115438(s32 a1) {
     s32 b;
     s32 c;
@@ -121,6 +120,7 @@ s32 UnkStruct_021256d0::func_ov002_02115438(s32 a1) {
     w->func_ov002_020d8cf8_inline((((u32) h->mUnk_4c >> 1) + 1) << 12, (((u32) h->mUnk_4d >> 1) + 1) << 12);
     w->func_ov002_020d8cf8_inline2(-((((u32) h->mUnk_4c >> 1) + 10) << 12), -((((u32) h->mUnk_4d >> 1) + 5) << 12));
     w->mUnk_140 = (u32) h->mUnk_19 >> 1 << 12;
+    return 1;
 }
 
 static inline s32 func_ov002_021157f8_inline(UnkStruct_021256d0 *a0, s32 a1) {
@@ -173,50 +173,47 @@ struct Unk020ba700_2 {
 
 typedef s32 (*FN)(...);
 
-// non-matching: regs, order: 53 words differ (first +0x4)
+struct E02115970 {
+    u8 pad_00[0x34];
+    u8 mUnk_34;
+    u8 pad_35[0xb];
+};
+struct E02115970b {
+    u8 mUnk_00[0x34];
+    u8 x[0xc];
+};
+struct D02115970 {
+    u8 mUnk_00[0xc];
+};
+struct O02115970 {
+    u8 pad_0000[0x57b4];
+    u8 mUnk_57b4;
+    u8 pad_57b5[0x17];
+    u8 mUnk_57cc[4][6];
+};
 s32 func_ov002_02115970(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-
-    v1 = *(s32 *) ((u8 *) ((u8 *) &data_020b99f8));
-    v2 = ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1) + 0x44))(v1);
-    v3 = 0;
-    v4 = (s32) ((u8 *) &data_020b874c);
-    v5 = ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1) + 0x74))(v1);
-    v6 = 0;
-    v7 = a0;
-    do {
-        v8 = *(u8 *) ((u8 *) v4 + 0x34);
+    O02115970 *o = (O02115970 *) a0;
+    UnkVirtuals *v1 = *(UnkVirtuals **) ((u8 *) &data_020b99f8);
+    s32 v2 = v1->func_v17();
+    s32 v5 = v1->func_v29();
+    u8 v3 = 0;
+    for (s32 v6 = 0; v6 < 4; v6++) {
+        u8 v8 = ((D02115970 *) &data_020b874c)[v6].mUnk_00[0x34];
         if ((v2 & (1 << v6)) != 0 && v8 == 0x12) {
-            v3 = (v3 | (1 << v6)) & 0xff;
+            v3 |= 1 << v6;
             if (v5 != v6) {
-                v9 = 0;
-                v10 = v6 & 0xff;
-                while (*(u8 *) ((u8 *) v7 + v9 + 0x57cc) ==
-                       *(u8 *) ((u8 *) ((s32(*)(...))((struct Unk020ba700_2 * (*) (...)) func_0204b42c))(v10) + v9)) {
-                    v9++;
-                    if (v9 < 6) {
-                        continue;
+                s32 v9;
+                for (v9 = 0; v9 < 6; v9++) {
+                    if (o->mUnk_57cc[v6][v9] != ((u8 * (*) (u8)) func_0204b42c)(v6)[v9]) {
+                        break;
                     }
-                    break;
                 }
                 if (v9 < 6) {
-                    *(u8 *) ((u8 *) a0 + 0x57b4) &= ~(1 << v6);
+                    o->mUnk_57b4 = o->mUnk_57b4 & ~(1 << v6);
                 }
             }
         }
-        v6++;
-        v4 += 0xc;
-        v7 += 6;
-    } while (v6 < 4);
+    }
     return v3;
 }
 

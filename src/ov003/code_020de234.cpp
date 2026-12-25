@@ -43,7 +43,12 @@ struct Unkov003_020de234W {
 
 s32 func_0205a6a4(...);
 
-// non-matching: size: 92 bytes larger (0x228 vs 0x1cc); 37 words differ (first +0xa8)
+static inline BOOL IsZero234(u8 x) {
+    return x == 0;
+}
+static inline BOOL Ge2_234(u8 x) {
+    return x >= 2;
+}
 void func_ov003_020de234(s32 a0) {
     s32 v2;
     s32 v3;
@@ -71,22 +76,13 @@ void func_ov003_020de234(s32 a0) {
         } while (v3 < v1);
     }
     if (*(u8 *) ((u8 *) a0 + 0x159) == 1) {
-        if (v2 != 0) {
-            v6 = (*(struct Unkov003_020de234Z **) ((u8 *) a0 + 0x33ac))->mUnk_ed9 == 0;
-            if (v6 != 0) {
-                v7 = ((struct Unkov003_020de234W * (*) (...)) func_ov003_020e0518)(a0)->mUnk_04 >= 2;
-                if (v7 == 0) {
-                    if (((s32(*)(...)) func_0205a7c0)((*(s32 *) &data_020bd31c), 2) != 0) {
-                        func_0205a6a4((*(s32 *) &data_020bd31c), 2, 0);
-                    }
-                } else if (((s32(*)(...)) func_0205a7c0)((*(s32 *) &data_020bd31c), 2) == 0) {
-                    func_0205a6a4((*(s32 *) &data_020bd31c), 2, 1);
-                }
-            } else if (((s32(*)(...)) func_0205a7c0)((*(s32 *) &data_020bd31c), 2) != 0) {
+        if (v2 == 0 || !IsZero234((*(struct Unkov003_020de234Z **) ((u8 *) a0 + 0x33ac))->mUnk_ed9) ||
+            !Ge2_234(((struct Unkov003_020de234W * (*) (...)) func_ov003_020e0518)(a0)->mUnk_04)) {
+            if (((s32(*)(...)) func_0205a7c0)((*(s32 *) &data_020bd31c), 2) != 0) {
                 func_0205a6a4((*(s32 *) &data_020bd31c), 2, 0);
             }
-        } else if (((s32(*)(...)) func_0205a7c0)((*(s32 *) &data_020bd31c), 2) != 0) {
-            func_0205a6a4((*(s32 *) &data_020bd31c), 2, 0);
+        } else if (((s32(*)(...)) func_0205a7c0)((*(s32 *) &data_020bd31c), 2) == 0) {
+            func_0205a6a4((*(s32 *) &data_020bd31c), 2, 1);
         }
     }
     if (((s32(*)(...)) func_ov003_020d40cc)(*(s32 *) ((u8 *) a0 + 0x44c8)) == 0) {

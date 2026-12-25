@@ -67,8 +67,9 @@ extern struct Unkov002_0210ea5cZ data_ov002_0212c268;
 void *operator new(unsigned long a);
 void func_020226a8(void);
 
-
-// non-matching: sched: str [r6, #8] before add r0, r6, #12 vs behind it (+0x254)
+// non-matching: sched: str [r6, #8] before add r0, r6, #12 vs behind it (+0x254, constructor of mUnk_21e0)
+// (0 words with mUnk_08 and mUnk_0c of UnkStruct_020f6224 in a struct with its own constructor, but then
+// UnkStruct_ov002_021208d0::func_v10 of code_020d1cec.cpp, the same inlined constructor, loses its match)
 void UnkStruct_0210aac8::func_v10() {
     UnkStruct_020d3fe4 *d = new UnkStruct_0210cd90();
     d->func_ov002_020d3f9c();
@@ -100,9 +101,10 @@ void UnkStruct_0210aac8::func_v10() {
     b.mUnk_70 = 0xffff;
     b.mUnk_72 = 0;
     b.mUnk_74 = 0;
+    s32 tV32 = t->mUnk_08;
     b.mUnk_4c = 0x30000000;
     t = &data_020b8a92[mUnk_20->vfunc_74()];
-    b.mUnk_5e = t->mUnk_08;
+    b.mUnk_5e = tV32;
     b.mUnk_80 = mUnk_20->vfunc_74();
     struct Unk020b8a92 *p1 = data_020b8a92;
     struct Unk020b8878 *p2 = data_020b8878;

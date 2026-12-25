@@ -47,7 +47,7 @@ s32 func_020177e0(...);
 
 // non-matching: size: 8 bytes smaller (0x1b8 vs 0x1c0); 30 words differ (first +0x70)
 void func_0201b7f8(struct Unk0201b7f8Y_2 *a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;

@@ -351,7 +351,7 @@ struct Unkov002_0211050cX {
 struct Unkov002_0211050cW {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 pad_04[136];
+    /* 04 */ u16 pad_04[272];
 };
 
 struct Unkov002_0211050cV {
@@ -368,44 +368,38 @@ struct Unkov002_0211050cU {
 
 s32 func_02043d20(...);
 
-// non-matching: regs, order: 23 words differ (first +0xc)
-s32 func_ov002_0211050c(s32 a0, struct Unkov002_0211050cU a1) {
-    s32 v1;
-    s32 v3;
+// non-matching: regs: 7 words differ (first +0xc)
+s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
     struct Unkov002_0211050cX *v6;
-    s32 v7;
     s32 v8;
+    s32 v7;
     s32 v9;
     u32 v10;
     s32 v11;
 
-    v1 = a1.mUnk_08;
     struct Unkov002_0211050cZ **v2 = (*(struct Unkov002_0211050cZ ***) &data_020b99f8);
-    v3 = a1.mUnk_0c;
     v4 = a1.mUnk_04;
     v5 = ((UnkVirtuals *) v2)->func_v29();
     v6 = ((struct Unkov002_0211050cX *) &data_020b8a92);
-    v7 = 0;
     v8 = v6->mUnk_01[v5].mUnk_00 & 0xf;
-    for (; v7 < 4; v7++) {
+    for (v7 = 0; v7 < 4; v7++) {
         if (v7 != v5 && ((UnkVirtuals *) v2)->func_v18(v7) != 0 &&
-            (func_02043d20(v2, v7 & 0xff) == 2 || v8 != (v6->mUnk_01[0].mUnk_00 & 0xf))) {
-            if (v7 < 4) {
-                return 0;
-            }
+            (func_02043d20(v2, v7 & 0xff) == 2 || v8 != (v6->mUnk_01[v7].mUnk_00 & 0xf))) {
             break;
         }
-        v6 += 0;
+    }
+    if (v7 < 4) {
+        return 0;
     }
     v9 = a1.mUnk_00;
     for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
         if (((UnkVirtuals *) v2)->func_v18(v10) != 0) {
             v11 = ((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_02 * 0x1000) - v4;
             if (((s32(*)(...)) func_02003228)(
-                    ((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_00 * 0x1000) - v9) > v1 ||
-                ((s32(*)(...)) func_02003228)(v11) > v3) {
+                    ((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_00 * 0x1000) - v9) > a2 ||
+                ((s32(*)(...)) func_02003228)(v11) > a3) {
                 return 0;
             }
         }

@@ -2,6 +2,8 @@
 
 #include "fixed_arctangent.h"
 
+s32 data_ov002_021241c4[2] = {0x34, 1};
+
 static inline u32 func_ov002_020fd5d4_inline(struct Unk020c20bc *a, u32 b) {
     u16 d = b;
     a->mUnk_00 = a->mUnk_04 * a->mUnk_00 + a->mUnk_08;
@@ -61,7 +63,7 @@ s32 UnkStruct_020fb120::func_ov002_020fd5d4(s32 a) {
                 s32 n = m->mUnk_00 - l->mUnk_00;
                 s32 o = m->mUnk_04 - l->mUnk_04;
                 if (func_02003108(n, o) > mUnk_838->mUnk_0c << 12) {
-                    if (data_ov002_021241c4 != 0) {
+                    if (data_ov002_021241c4[0] != 0) {
                         func_ov002_020fd5d4_inline3(this, 6);
                     }
                     func_v51(FX_Atan2Idx(o, n));

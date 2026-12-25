@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020652dc.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200b4c0.h"
@@ -653,11 +654,11 @@ extern u8 data_ov002_0211f9e0[];
 extern u8 data_ov002_02120880[];
 extern u8 data_ov002_021208b8[];
 extern char data_ov002_02120908[];
-extern u8 data_ov002_02125860[];
-extern u8 data_ov002_02125d3c[];
-extern u8 data_ov002_02125e74[];
-extern u8 data_ov002_02125fdc[];
-extern u8 data_ov002_021260c0[];
+extern Unk020c20cc data_ov002_02125860[296];
+extern Unk020c20cc data_ov002_02125d3c[78];
+extern Unk020c20cc data_ov002_02125e74[90];
+extern Unk020c20cc data_ov002_02125fdc[57];
+extern Unk020c20cc data_ov002_021260c0[8];
 extern UnkStruct_020d3fe4 *data_ov002_021260e0;
 
 void func_ov002_020d3758(void);

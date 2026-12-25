@@ -433,7 +433,6 @@ static inline u32 func_02052688_inline(UnkStruct_020524c8 *a0, s32 a1) {
     return v1;
 }
 
-// non-matching: regs: the ldr of mUnk_20 at +0x130 vs after the ldr of mUnk_18[].mUnk_00
 void UnkStruct_020524c8::func_v4(s32 a1, s32 a2) {
     Unk02052688A v1;
     Unk02052688A *p1;
@@ -484,8 +483,8 @@ void UnkStruct_020524c8::func_v4(s32 a1, s32 a2) {
     }
     mUnk_08++;
     v5 = func_02052688_inline(this, mUnk_08 - 2);
-    p1 = &mUnk_18[v5];
     p2 = &mUnk_20[v5];
+    p1 = &mUnk_18[v5];
     p2->mUnk_00 = p1->mUnk_00;
     p2->mUnk_04 = p1->mUnk_04;
     p2->mUnk_08 = a1;

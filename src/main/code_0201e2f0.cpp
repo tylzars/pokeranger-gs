@@ -55,17 +55,9 @@ void func_0201e2f0(s32 a0) {
     *(s32 *) ((u8 *) a0 + 0x13b0) = 1;
 }
 
-s32 func_0201e44c(struct Unk0201e4f0 *a0) {
-    func_02094fd8(&a0->mUnk_10, 4, 0x78, (s32(*)(...))((s32) func_0200ab40), (s32(*)(...))((s32) func_0200ab6c));
-    func_02094fd8(&a0->mUnk_1f0, 0x10, 0x88, (s32(*)(...))((s32) func_0200b248), (s32(*)(...))((s32) func_0200b294));
-    return (s32) a0;
-}
+UnkStruct_0201e44c::UnkStruct_0201e44c() {}
 
-s32 func_0201e4ac(struct Unk0201e4f0 *a0) {
-    func_02095118(&a0->mUnk_1f0, 0x10, 0x88, (s32(*)(...)) func_0200b294);
-    func_02095118(&a0->mUnk_10, 4, 0x78, (s32(*)(...)) func_0200ab6c);
-    return (s32) a0;
-}
+UnkStruct_0201e44c::~UnkStruct_0201e44c() {}
 
 void func_0201e4ec(s32 a0) {}
 

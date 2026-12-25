@@ -4,6 +4,7 @@
 #include "fixed_arctangent.h"
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
+#include "main/code_02010000.h"
 #include "main/code_02055f40.h"
 #include "main/code_02022580.h"
 #include "code_02070df0.h"
@@ -109,7 +110,13 @@ s32 _Z19func_ov002_020fe7b8P18Unkov002_020fe7b8Z(...);
 s32 _Z13func_02013d90P14Unk02013d90_24iii(...);
 s32 _Z13func_020139a0P11Unk020139a0P12Unk020139a0Bi(...);
 
-// non-matching: size, frame: 16 bytes smaller (0x310 vs 0x320); 121 words differ (first +0x0)
+static inline Unk020031ac Sub2bd(const Unk020031ac &a, const Unk020031ac &b) {
+    Unk020031ac r;
+    r.mUnk_00 = a.mUnk_00 - b.mUnk_00;
+    r.mUnk_04 = a.mUnk_04 - b.mUnk_04;
+    return r;
+}
+// non-matching: size, frame: 16 bytes smaller (0x310 vs 0x320); 97 words differ (first +0x4)
 void func_ov002_020fbddc(struct Unkov002_020fbddcX *a0, s32 a1) {
     struct Unkov002_020fbddcW **v1;
     s32 v2;
@@ -139,96 +146,78 @@ void func_ov002_020fbddc(struct Unkov002_020fbddcX *a0, s32 a1) {
     struct Unkov002_020fbddc_110 sp10;
     struct Unkov002_020fbddc_111 sp20;
 
-    v1 = (*(struct Unkov002_020fbddcW ***) &data_ov002_021260e0);
-    v2 = a0->mUnk_bc8;
-    v3 = (Unkov002_020fbddcV **) ((*v1)->mUnk_2c(v1, a0->mUnk_bc4, a0->mUnk_b00));
-    if (v2 > 0) {
-        v4 = v2 - a1;
-        a0->mUnk_bc8 = v4;
-        if (v4 <= 0) {
+    UnkVirtuals *mgr = *(UnkVirtuals **) &data_ov002_021260e0;
+    UnkVirtuals *ent = (UnkVirtuals *) mgr->func_v11(a0->mUnk_bc4, a0->mUnk_b00);
+    if (a0->mUnk_bc8 > 0) {
+        a0->mUnk_bc8 -= a1;
+        if (a0->mUnk_bc8 <= 0) {
             a0->mUnk_bc8 = 0;
         }
     }
     switch (a0->mUnk_bc5) {
-        case 0:
+        case 0: {
             a0->mUnk_b0 = 6;
             a0->mUnk_ec = 0;
             a0->mUnk_e8 = 0;
             a0->mUnk_bc5 = 1;
             a0->mUnk_bc8 = a0->mUnk_838->mUnk_26;
             if (a0->mUnk_838->mUnk_1a == 5) {
-                _ZN18UnkStruct_0202308813func_02023088Ev(&sp20);
+                UnkStruct_02023088 sp20;
                 sp20.mUnk_02 = 0xf;
-                v5 = (Unkov002_020fbddcU *) (a0->mUnk_00->mUnk_2c(a0));
-                sp20.mUnk_34 = v5->mUnk_00;
-                sp20.mUnk_38 = v5->mUnk_04;
-                _Z13func_020237f0P18UnkStruct_020287f4P18UnkStruct_02023088(((u8 *) &data_020b6468), &sp20);
+                Unk020031ac *p = (Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
+                *(s32 *) ((u8 *) &sp20 + 0x34) = p->mUnk_00;
+                *(s32 *) ((u8 *) &sp20 + 0x38) = p->mUnk_04;
+                func_020237f0((UnkStruct_020287f4 *) &data_020b6468, &sp20);
                 _Z19func_ov002_020f6cf8P18Unkov002_020f6cf8X(a0);
             }
-            v6 = a0->mUnk_838->mUnk_23;
-            v7 = a0->mUnk_00;
-            if (v6 >= 0) {
-                v7->mUnk_14(a0, 8 << v6, 0);
+            s32 k = a0->mUnk_838->mUnk_23;
+            if (k >= 0) {
+                ((UnkVirtuals *) a0)->func_v5(8 << k, 0);
             } else {
-                v7->mUnk_14(a0, 2, 0);
+                ((UnkVirtuals *) a0)->func_v5(2, 0);
             }
-            v8 = a0->mUnk_00;
+            Unk020031ac d;
             if (a0->mUnk_bc4 < 0) {
-                v9 = (Unkov002_020fbddcT *) (v8->mUnk_2c(a0));
-                v10 = a0->mUnk_bac;
-                v11 = v10 - v9->mUnk_00;
-                v12 = v11;
-                v13 = a0->mUnk_bb0 - v9->mUnk_04;
-                v14 = v13;
-                sp10.mUnk_08 = v11;
-                sp10.mUnk_0c = v13;
+                Unk020031ac *me = (Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
+                d = Sub2bd(*(Unk020031ac *) &a0->mUnk_bac, *me);
             } else {
-                v15 = (Unkov002_020fbddcS *) (v8->mUnk_2c(a0));
-                v16 = (Unkov002_020fbddc_108 *) ((*v3)->mUnk_2c(v3));
-                v10 = v16->mUnk_00;
-                v11 = v10 - v15->mUnk_00;
-                v17 = v11;
-                v18 = v16->mUnk_04 - v15->mUnk_04;
-                v19 = v18;
-                sp10.mUnk_08 = v11;
-                sp10.mUnk_0c = v18;
+                Unk020031ac *me = (Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
+                Unk020031ac *to = (Unk020031ac *) ent->func_v11();
+                d = Sub2bd(*to, *me);
             }
-            v20 = ((s32(*)(...)) FX_Atan2Idx)(sp10.mUnk_0c, sp10.mUnk_08, v11, v10, v17, v19);
+            s32 ang = ((s32(*)(...)) FX_Atan2Idx)(d.mUnk_04, d.mUnk_00);
             _Z13func_02010a04P13Unk020108b8_8ii(a0, 1, 0);
-            _Z13func_02010968Pvi(a0, v20);
+            _Z13func_02010968Pvi(a0, ang);
             break;
-        case 1:
-            v21 = a0->mUnk_bc8;
-            if (v21 < 0) {
+        }
+        case 1: {
+            if (a0->mUnk_bc8 < 0 || a0->mUnk_bc8 != 0 || _Z19func_ov002_020fe7b8P18Unkov002_020fe7b8Z(a0) == 0) {
                 return;
             }
-            if (v21 != 0) {
-                return;
-            }
-            if (_Z19func_ov002_020fe7b8P18Unkov002_020fe7b8Z(a0) == 0) {
-                return;
-            }
+            Unk020031ac to;
             if (a0->mUnk_bc4 < 0) {
-                sp10.mUnk_00 = a0->mUnk_bac;
-                sp10.mUnk_04 = a0->mUnk_bb0;
+                to.mUnk_00 = a0->mUnk_bac;
+                to.mUnk_04 = a0->mUnk_bb0;
             } else {
-                v22 = (Unkov002_020fbddc_109 *) ((*v3)->mUnk_2c(v3));
-                sp10.mUnk_00 = v22->mUnk_00;
-                sp10.mUnk_04 = v22->mUnk_04;
+                Unk020031ac *p = (Unk020031ac *) ent->func_v11();
+                to.mUnk_00 = p->mUnk_00;
+                to.mUnk_04 = p->mUnk_04;
             }
             a0->mUnk_bc8 = a0->mUnk_838->mUnk_28;
             a0->mUnk_bc5 = 7;
-            v23 = a0->mUnk_bc8;
             _Z13func_02013d90P14Unk02013d90_24iii(
-                a0->mUnk_f0, (s32) ((((s64) (v23 / 2 * (v23 / 2) << 0xc) * 0x199) + 0x800) >> 12), v23, 0);
-            _Z13func_020139a0P11Unk020139a0P12Unk020139a0Bi(&a0->mUnk_b0, &sp10, a0->mUnk_bc8);
-            v24 = a0->mUnk_838->mUnk_24;
-            v25 = a0->mUnk_00;
-            if (v24 >= 0) {
-                v25->mUnk_14(a0, 8 << v24, 0);
+                a0->mUnk_f0, (s32) ((((s64) (a0->mUnk_bc8 / 2 * (a0->mUnk_bc8 / 2) << 0xc) * 0x199) + 0x800) >> 12),
+                a0->mUnk_bc8, 0);
+            _Z13func_020139a0P11Unk020139a0P12Unk020139a0Bi(&a0->mUnk_b0, &to, a0->mUnk_bc8);
+            s32 k = a0->mUnk_838->mUnk_24;
+            if (k >= 0) {
+                ((UnkVirtuals *) a0)->func_v5(8 << k, 0);
                 return;
             }
-            v25->mUnk_14(a0, 2, 0);
+            ((UnkVirtuals *) a0)->func_v5(2, 0);
+            break;
+        }
+        case 7:
             break;
     }
 }

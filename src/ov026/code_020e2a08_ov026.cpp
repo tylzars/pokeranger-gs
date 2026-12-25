@@ -440,31 +440,25 @@ struct Unkov026_020e2cb0 {
     /* b0 */ s32 mUnk_b0;
 };
 
-// non-matching: order: 3 words differ (first +0x14)
 void func_ov026_020e3294(struct Unkov026_020e2cb0 *a0) {
-    s32 v4;
+    s32 v1;
     s32 v2;
     s32 v3;
-    s32 v1;
-
-    ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, 0, 0, 0x1000115, -1, -1);
-    v2 = 0;
-    for (v1 = 1; v2 < 3; v1++) {
-        ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, v2 + 0x1d, v1, 0x1000115, -1, -1);
-        v2++;
+    s32 v4;
+    v1 = 0;
+    ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, v1++, 0, 0x1000115, -1, -1);
+    for (v2 = 0; v2 < 3; v2++) {
+        ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
     }
     v3 = 0;
-    v4 = 0;
-    for (; v4 < 3; v4++) {
-        ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, v4 + 1, v3, 0x1000115, -1, -1);
-        v3++;
+    for (v4 = 0; v4 < 3; v4++) {
+        ((s32(*)(...)) func_02016704)(a0->mUnk_04, 1, v4 + 1, v3++, 0x1000115, -1, -1);
     }
 }
 
-// non-matching: regs: r9 vs r8 for one counter from +0xa4; r8 vs r9 for the other counter
 void UnkStruct_ov026_020e2c5c::func_ov026_020e335c() {
     s32 i;
-    s32 j = 0;
+    s32 j;
 
     for (i = 0, j = 0; i < 8; i++) {
         mUnk_70[i] = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, j + 0xe7a, j + 0xe79, j + 0xe7b,

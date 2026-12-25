@@ -182,58 +182,65 @@ s32 func_ov003_020e5c58(...);
 s32 func_ov003_020e1af8(...);
 s32 func_ov003_020e5cec(...);
 
-// non-matching: regs, order: 50 words differ (first +0xc)
+// non-matching: size 0x10c vs 0x108, 9 words apart
+struct Unk020e20c0Pos {
+    s32 x, y;
+};
+struct Unk020e20c0Ent {
+    struct Unk020e20c0Pos pos;
+    s32 pad[2];
+};
+struct Unk020e20c0Obj {
+    virtual void m0();
+    virtual void m1();
+    virtual void m2();
+    virtual void m3();
+    virtual void m4();
+    virtual void m5();
+    virtual void m6();
+    virtual void m7();
+    virtual void m8();
+    virtual void m9(s32 x, s32 y);
+    virtual void m10();
+    virtual struct Unk020e20c0Pos *m11();
+    u8 pad04[0xac];
+    u8 mUnk_b0[0xb0];
+    s32 mUnk_160;
+    s32 mUnk_164;
+    u8 pad168[0x1d8 - 0x168];
+};
+struct Unk020e20c0This {
+    u8 pad[0x1e4];
+    struct Unk020e20c0Ent *mUnk_1e4;
+    s32 pad1e8;
+    s32 mUnk_1ec;
+    u8 pad1f0[0x23e - 0x1f0];
+    u8 mUnk_23e;
+    u8 mUnk_23f;
+    struct Unk020e20c0Obj mUnk_240[20];
+};
 void func_ov003_020e20c0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    u32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
+    struct Unk020e20c0This *t = (struct Unk020e20c0This *) a0;
 
-    v1 = a0;
-    *(u8 *) ((u8 *) a0 + 0x23e) = a5;
-    v2 = *(s32 *) ((u8 *) a0 + 0x1e4);
-    v3 = *(s32 *) ((u8 *) a0 + 0x1ec);
-    v4 = a0;
-    v5 = (s32) a3 << 0xc;
-    v6 = (s32) a0 + 0x240;
-    v7 = 0;
-    do {
-        *(s32 *) ((u8 *) v4 + 0x3a0) = v5;
-        *(s32 *) ((u8 *) v4 + 0x3a4) = v5;
-        v8 = v7 * v3;
-        v9 = v6;
-        v10 = v2 + (v8 / 0x14 << 4);
-        ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v9) + 0x24))(v9, *(s32 *) ((u8 *) v10), *(s32 *) ((u8 *) v10 + 4));
-        v11 = *(s32 *) ((u8 *) a1 + 4);
-        v12 = v6;
-        v13 = *(s32 *) ((u8 *) a1);
-        v14 = ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v12) + 0x2c))(v12);
-        v15 = v13 - *(s32 *) ((u8 *) v14);
-        v16 = v11 - *(s32 *) ((u8 *) v14 + 4);
-        v13 = v15;
-        v11 = v16;
-        v17 = ((s32(*)(...)) FX_Atan2Idx)(v16, v15);
-        v18 = ((s32(*)(...)) func_02003108)(v13, v16);
-        ((s32(*)(...)) func_02013a88)(v6 + 0xb0, v17, v18 / 0xf);
-        v7++;
-        v4 += 0x1d8;
-        v6 += 0x1d8;
-    } while (v7 < 0x14);
-    *(u8 *) ((u8 *) v1 + 0x23f) = 0xf;
+    t->mUnk_23e = a5;
+    struct Unk020e20c0Ent *ents = t->mUnk_1e4;
+    u32 n = t->mUnk_1ec;
+    s32 v5 = a3 << 0xc;
+    for (s32 i = 0; i < 0x14; i++) {
+        t->mUnk_240[i].mUnk_160 = v5;
+        t->mUnk_240[i].mUnk_164 = v5;
+        struct Unk020e20c0Obj *o = &t->mUnk_240[i];
+        struct Unk020e20c0Pos *src = &ents[i * n / 0x14].pos;
+        o->m9(src->x, src->y);
+        struct Unk020e20c0Pos pos = *(struct Unk020e20c0Pos *) a1;
+        struct Unk020e20c0Pos *cur = o->m11();
+        pos.x -= cur->x;
+        pos.y -= cur->y;
+        s32 ang = ((s32(*)(...)) FX_Atan2Idx)(pos.y, pos.x);
+        s32 len = ((s32(*)(...)) func_02003108)(pos.x, pos.y);
+        ((s32(*)(...)) func_02013a88)(o->mUnk_b0, ang, len / 0xf);
+    }
+    t->mUnk_23f = 0xf;
 }
 
 struct Unkov003_020e21c8E {

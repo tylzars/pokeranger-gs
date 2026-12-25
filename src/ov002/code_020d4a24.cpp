@@ -1390,8 +1390,7 @@ void func_ov002_020d4ce4(struct Unkov002_020d4140_2 *a0) {
     v3 = a0->mUnk_2378;
     if (v3) {
         if (v3) {
-            func_0200923c((s32) v3);
-            func_0200119c(v3);
+            delete (struct Unk02009064 *) v3;
         }
         a0->mUnk_2378 = 0;
     }
@@ -1422,7 +1421,7 @@ void func_ov002_020d4ce4(struct Unkov002_020d4140_2 *a0) {
     }
     v9 = a0->mUnk_2368;
     if (v9) {
-        __cxa_vec_delete(v9, 0x24, 8, func_0200befc);
+        delete[] (UnkStruct_020a2310 *) v9;
         a0->mUnk_2368 = 0;
     }
     func_0200c37c(&data_020ab014, (u32) a0->mUnk_2364);

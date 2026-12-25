@@ -1003,7 +1003,6 @@ extern u8 data_ov003_0211ce70[];
 extern struct Unkov003_02126564 data_ov003_02126564[];
 s32 func_0205a6a4(...);
 
-// non-matching: regs: 2 words differ (first +0x100)
 void func_ov003_02105a68(struct Unkov003_02105a68 *a0, struct Unkov003_02105a68B *a1) {
     struct Unk020b617c_46 *v1 __attribute__((aligned(4)));
     struct Unk020b617c_46 *v2;
@@ -1028,7 +1027,8 @@ void func_ov003_02105a68(struct Unkov003_02105a68 *a0, struct Unkov003_02105a68B
     func_0205a6a4((*(struct Unk020b617c_46 **) &data_020bd31c), 2, 0);
     a1->mUnk_23b0->mUnk_4e = 1;
     if ((a1->mUnk_e48 & 0x800) != 0) {
-        *(u32 *) &a1->mUnk_e48 = *(u32 *) &a1->mUnk_e48 & ~0x400 & ~0x800;
+        *(u32 *) &a1->mUnk_e48 &= ~0x400;
+        *(u32 *) &a1->mUnk_e48 &= ~0x800;
         ((s32(*)(...)) func_02063894)(((struct Unk020c15a8_9 *) &data_020c15a8), data_ov003_0211ce70);
     }
     ((struct Unkov003_020d0b9c_2 * (*) (...)) func_ov003_020d0b9c)();

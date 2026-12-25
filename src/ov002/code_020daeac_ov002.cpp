@@ -655,9 +655,8 @@ struct Unkov002_020db768 {
 
 s32 func_ov002_020db5b4(...);
 
-// non-matching: sched: 2 words differ (first +0x18): movne #0 before moveq #1
 void func_ov002_020db768(s32 a0, struct Unkov002_020da430_2 *a1) {
-    s32 v1;
+    s32 v1 __attribute__((aligned(4)));
     struct Unkov002_020db768 *v2;
 
     v1 = (a1->mUnk_1f24 & 2) ? 0 : 1;

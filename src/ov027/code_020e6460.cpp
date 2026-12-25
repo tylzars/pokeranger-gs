@@ -267,17 +267,16 @@ void func_ov027_020e6c10(s32 *a0) {
     func_ov027_020e3e24(v4);
 }
 
-// non-matching: regs: 9 words differ (first +0xa8)
 void func_ov027_020e6cf8(struct Unkov027_020e6cf8Y *a0, s32 *a1, s32 a2) {
     s32 *v1;
     struct Unkov027_020e6cf8Z *v2;
     s32 v3;
     s32 v4;
     struct Unkov027_020e6cf8Z *v5;
-    s32 v8;
+    s32 v9;
     s32 v7;
     s32 v10;
-    s32 v9;
+    s32 v8;
     s32 v11;
     struct Unkov027_020e6cf8Z *v12;
     s32 v13;

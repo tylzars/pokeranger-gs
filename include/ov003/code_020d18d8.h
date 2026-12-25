@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020652dc.h"
 
 struct Unk01ff8050B;
 struct Unkov003_020d188c;
@@ -53,7 +54,7 @@ extern u8 data_ov003_0211a914[];
 extern s8 data_ov003_0211aa9c[];
 extern u8 data_ov003_0211aaa4[];
 extern u8 data_ov003_0211c608[];
-extern u8 data_ov003_0211c610[];
+extern Unk020c20cc data_ov003_0211c610[27];
 extern u8 data_ov003_0211c9c8[];
 extern u8 data_ov003_0211e4a4[];
 extern struct Unk01ff8050B *data_ov003_0211e524;

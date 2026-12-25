@@ -101,6 +101,7 @@ public:
 
 class UnkStruct_0202f104 : public UnkStruct_0202ee94 {
 public:
+    UnkStruct_0202f104();
     void func_0202f5f4(struct Unk0202f5f4 *a1, UnkStruct_02023088 *a2);
     virtual ~UnkStruct_0202f104();
     virtual s32 func_v2();
@@ -126,4 +127,3 @@ void func_0202e69c(UnkStruct_0202d9c8 *a0, s32 a1, u8 *a2);
 s32 func_0202e6f0(struct Unk020292c4 *a0, struct Unk0202ed8c *a1, s32 a2);
 s32 func_0202ede0(UnkStruct_0202e7b0 *a0, struct Unk0202ed8c *a1, s32 a2);
 void func_0202ef24(UnkStruct_0202ee94 *a0, struct Unk0202ef24V *a1);
-void **func_0202f104(void **a0);

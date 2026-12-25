@@ -120,3 +120,29 @@ s32 func_ov002_0211a658(s32 *a0);
 s32 func_ov002_0211a670(s32 *a0);
 s32 func_ov002_0211a688(void);
 s32 func_ov002_0211a6a4(s32 *a0);
+
+struct Unkov002_0211a018;
+struct Unkov002_0211a198;
+struct Unkov002_0211a2fc;
+
+/* script system calls */
+s32 func_ov002_02119b58(s32 *a0);
+s32 func_ov002_02119bec(s32 *a0);
+s32 func_ov002_02119ce4(s32 *a0);
+s32 func_ov002_02119ec0(s32 *a0);
+s32 func_ov002_02119f00(s32 *a0);
+s32 func_ov002_0211a018(struct Unkov002_0211a018 *a0);
+s32 func_ov002_0211a060(void);
+s32 func_ov002_0211a114(void);
+s32 func_ov002_0211a198(struct Unkov002_0211a198 *a0);
+s32 func_ov002_0211a268(void);
+s32 func_ov002_0211a2fc(struct Unkov002_0211a2fc *a0);
+s32 func_ov002_0211a398(void);
+s32 func_ov002_0211a3c8(void);
+s32 func_ov002_0211a450(void);
+s32 func_ov002_0211a468(s32 *a0);
+s32 func_ov002_0211a494(s32 *a0);
+s32 func_ov002_0211a4e0(s32 a0);
+s32 func_ov002_0211a510(void);
+s32 func_ov002_0211a528(void);
+s32 func_ov002_0211a6bc(void);

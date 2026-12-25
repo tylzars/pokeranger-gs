@@ -10,7 +10,7 @@ struct Unk0206bab4Z;
 extern "C" {
 #endif
 
-extern u8 data_0209ca08[];
+extern const struct Unk0206af0cD data_0209ca08;
 
 void func_0206bbd8(void *a0, u8 *a1, s32 a2, s32 a3, s32 a4);
 

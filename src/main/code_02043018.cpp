@@ -14,7 +14,6 @@ s32 UnkStruct_02042108::func_v29() {
     return 0;
 }
 
-// non-matching: regs: 4 words differ (first +0x1a0)
 void UnkStruct_020422a4::func_02043030() {
     s32 v1;
     u32 v3;
@@ -73,8 +72,10 @@ void UnkStruct_020422a4::func_02043030() {
             }
         }
     }
-    data_020b7cc0.mUnk_a8c.mUnk_c4 = ~v2 & (v3 | data_020b7cc0.mUnk_a8c.mUnk_c4);
+    v3 |= data_020b7cc0.mUnk_a8c.mUnk_c4;
+    data_020b7cc0.mUnk_a8c.mUnk_c4 = v3 & ~v2;
     data_020b7cc0.mUnk_a8c.mUnk_cc = v5 | data_020b7cc0.mUnk_a8c.mUnk_cc;
-    data_020b7cc0.mUnk_a8c.mUnk_c8 = (v4 | data_020b7cc0.mUnk_a8c.mUnk_c8) & ~v7 & data_020b7cc0.mUnk_a8c.mUnk_c4;
+    v4 = (v4 | data_020b7cc0.mUnk_a8c.mUnk_c8) & ~v7;
+    data_020b7cc0.mUnk_a8c.mUnk_c8 = v4 & data_020b7cc0.mUnk_a8c.mUnk_c4;
     data_020b7cc0.mUnk_a8c.mUnk_d0 = v6 | data_020b7cc0.mUnk_a8c.mUnk_d0;
 }

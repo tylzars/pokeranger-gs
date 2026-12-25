@@ -273,7 +273,7 @@ struct Unk020011cc {
     /* 1c */ s32 mUnk_1c;
 };
 
-extern u8 data_020a1c60[];
+extern const char *data_020a1c60[3];
 extern u8 data_020a1c90[];
 extern struct Unk020aa0a0 data_020aa0a0;
 extern struct Unk020aa0bc data_020aa0bc;

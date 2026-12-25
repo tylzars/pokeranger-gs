@@ -192,23 +192,18 @@ struct Unk0209cb44_12 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-// non-matching: size: 8 bytes smaller (0xac vs 0xb4); 10 words differ (first +0x70)
+static inline void setAngle020517e8(struct Unk020517e8_2 *a0, u16 ang) {
+    a0->mUnk_16a = ang;
+    a0->mUnk_16c = ((s16 *) data_0209cb44)[(a0->mUnk_16a >> 4) * 2];
+    a0->mUnk_170 = ((s16 *) data_0209cb44)[(a0->mUnk_16a >> 4) * 2 + 1];
+}
 void func_020517e8(struct Unk020517e8_2 *a0, s32 a1) {
-    s32 v1;
-
     func_02010968(a0, a1);
-    if (*(u16 *) ((u8 *) a0 + 0x240) != 0 && *(s32 *) ((u8 *) a0 + 0x28) == 0) {
-        *(u16 *) ((u8 *) a0 + 0x16a) = a1 - 0x4000;
-        *(s32 *) ((u8 *) a0 + 0x16c) = *(s16 *) ((u8 *) data_0209cb44 + (*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 2));
-        *(s32 *) ((u8 *) a0 + 0x170) =
-            *(s16 *) ((u8 *) data_0209cb44 + ((*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1 << 1));
+    if (a0->mUnk_240 != 0 && a0->mUnk_28 == 0) {
+        setAngle020517e8(a0, a1 - 0x4000);
         return;
     }
-    v1 = *(s16 *) ((u8 *) data_0209cb44 + (0 >> 4 << 2));
-    *(u16 *) ((u8 *) a0 + 0x16a) = 0;
-    *(s32 *) ((u8 *) a0 + 0x16c) = v1;
-    *(s32 *) ((u8 *) a0 + 0x170) =
-        *(s16 *) ((u8 *) data_0209cb44 + ((*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1 << 1));
+    setAngle020517e8(a0, 0);
 }
 
 struct Unk020519a0 {

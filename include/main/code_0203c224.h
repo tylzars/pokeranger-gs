@@ -41,4 +41,3 @@ extern struct Unk0209bdd8 data_0209c2f4;
 extern struct Unk0209bdd8 data_0209c31c;
 extern struct Unk0209bdb8 data_0209c344;
 
-UnkStruct_0203c7f8 *func_0203c7f8(UnkStruct_0203c7f8 *a0);

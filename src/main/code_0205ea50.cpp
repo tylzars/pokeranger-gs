@@ -13,16 +13,6 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205c43c.h"
 #include "main/code_0205d0e8.h"
-#include "main/code_020963b4.h"
-#include "main/code_020963fc.h"
-#include "main/code_02096444.h"
-#include "main/code_0209648c.h"
-#include "main/code_020964d4.h"
-#include "main/code_0209651c.h"
-#include "main/code_02096564.h"
-#include "main/code_020965ac.h"
-#include "main/code_020965f4.h"
-#include "main/code_0209663c.h"
 
 u8 data_020a8898[8] = "Init";
 u8 data_020a88a0[32] = "StationedParamDataManage.cpp";
@@ -30,6 +20,8 @@ struct Unk020a88c0 data_020a88c0[60] = {{0xe, 0x11, 0x30110002, 0xf}, {0x24, 0xc
 u8 data_020a8c80[8] = {0, 0xa, 0x14, 0x1e, 0x28, 0x32, 0, 0};
 u8 data_020bd3f4[28];
 u8 data_020bd4e8[28];
+
+inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
 
 void func_0205eaa0(Unk020bd32c *a0, s32 a1) {
     func_0205bd10_inline()->mUnk_1dc8 = func_02003234(-1);
@@ -253,7 +245,7 @@ void *func_0205f25c(void *a0, s32 a1) {
     return func_02022754((struct Unk0202272c *) a0, a1);
 }
 
-Unk0205f268::~Unk0205f268() {}
+UnkStruct_020bd37c::~UnkStruct_020bd37c() {}
 
 void func_0205f27c(void *a0) {}
 
@@ -265,7 +257,7 @@ struct Unk0205f2b4 *func_0205f2b4(void *a0, s32 a1) {
     return (struct Unk0205f2b4 *) func_02022754((struct Unk0202272c *) a0, a1);
 }
 
-Unk0205f2c0::~Unk0205f2c0() {}
+UnkStruct_020bd3a4::~UnkStruct_020bd3a4() {}
 
 void func_0205f2d4(void *a0) {}
 
@@ -277,7 +269,7 @@ s32 *func_0205f30c(void *a0, s32 a1) {
     return (s32 *) func_02022754((struct Unk0202272c *) a0, a1);
 }
 
-Unk0205f318::~Unk0205f318() {}
+UnkStruct_020bd3cc::~UnkStruct_020bd3cc() {}
 
 void func_0205f32c(u8 *a0) {}
 
@@ -289,7 +281,7 @@ struct Unk0205f364 *func_0205f364(void *a0, s32 a1) {
     return (struct Unk0205f364 *) func_02022754((struct Unk0202272c *) a0, a1);
 }
 
-Unk0205f370::~Unk0205f370() {}
+UnkStruct_020bd3f4::~UnkStruct_020bd3f4() {}
 
 void func_0205f384(void *a0) {
     func_02002150((struct Unk02002150Z *) a0);
@@ -303,7 +295,7 @@ struct Unkov003_020e2fa4X *func_0205f3c4(void *a0, s32 a1) {
     return (struct Unkov003_020e2fa4X *) func_02022754((struct Unk0202272c *) a0, a1);
 }
 
-Unk0205f3d0::~Unk0205f3d0() {}
+UnkStruct_020bd41c::~UnkStruct_020bd41c() {}
 
 struct Unk020a88c0 *func_0205f3e4(u32 a0) {
     return a0 < 0x3c ? &data_020a88c0[a0] : 0;
@@ -327,7 +319,7 @@ void *func_0205f450(void *a0, s32 a1) {
     return func_02022754((struct Unk0202272c *) a0, a1);
 }
 
-Unk0205f45c::~Unk0205f45c() {}
+UnkStruct_020bd444::~UnkStruct_020bd444() {}
 
 void func_0205f470(void *a0) {
     func_02002150((struct Unk02002150Z *) a0);
@@ -341,7 +333,7 @@ struct Unk0205f4b0 *func_0205f4b0(void *a0, s32 a1) {
     return (struct Unk0205f4b0 *) func_02022754((struct Unk0202272c *) a0, a1);
 }
 
-Unk0205f4bc::~Unk0205f4bc() {}
+UnkStruct_020bd46c::~UnkStruct_020bd46c() {}
 
 void func_0205f4d0(s32 a0) {
     func_02002150((struct Unk02002150Z *) (a0 + 4));
@@ -355,7 +347,7 @@ void *func_0205f518(s32 a0, s32 a1) {
     return func_02022754((struct Unk0202272c *) (a0 + 4), a1);
 }
 
-Unk0205f528::~Unk0205f528() {}
+UnkStruct_020bd494::~UnkStruct_020bd494() {}
 
 void func_0205f540(UnkStruct_020bd4c0 *a0) {}
 
@@ -381,7 +373,7 @@ s32 func_0205f584(void *a0, s32 a1) {
     return v1;
 }
 
-Unk0205f5dc::~Unk0205f5dc() {}
+UnkStruct_020bd4c0::~UnkStruct_020bd4c0() {}
 
 void func_0205f5f0(u8 *a0) {}
 
@@ -438,7 +430,7 @@ s32 func_0205f698(void *a0, s32 a1) {
     return v1 ? v1->mUnk_00 : -1;
 }
 
-Unk0205f6b0::~Unk0205f6b0() {}
+UnkStruct_020bd4e8::~UnkStruct_020bd4e8() {}
 
 void func_0205f6c4(u8 *a0) {}
 

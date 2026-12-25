@@ -42,6 +42,7 @@ struct UnkStruct_0205aec4 {
 
 struct UnkStruct_0205a4dc {
     UnkStruct_0205a4dc();
+    ~UnkStruct_0205a4dc();
     void func_02058584();
     void func_020596a0();
     void func_020594f0(s32 a);

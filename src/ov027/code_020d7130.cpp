@@ -17,7 +17,6 @@
 u8 data_ov027_020ea9f4[12] = {0x82, 0xa9, 0x82, 0xab, 0x82, 0xad, 0x82, 0xaf, 0x82, 0xb1, 0, 0};
 u8 data_ov027_020eaa00[28] = "chapter_archive_%02d.fsa";
 
-// non-matching: regs: 9 words differ (first +0xcc)
 void func_ov027_020d7130(struct Unkov027_020d7130 *a0) {
     s32 v1;
     s32 i;
@@ -30,14 +29,17 @@ void func_ov027_020d7130(struct Unkov027_020d7130 *a0) {
             a0->mUnk_00->func_ov027_020db608(0xce, 0);
             func_ov027_020d69c8((struct Unkov027_020d69c8Z *) a0);
             break;
-        case 1:
+        case 1: {
+            const u16 *v3;
+
             if (a0->mUnk_0c != 0) {
                 return;
             }
             MIi_CpuClear16(0, a0->mUnk_30, 4);
             v2 = 0x457;
-            for (i = 0; data_ov027_020ea9e8[i] != 0; i++) {
-                a0->mUnk_30->mUnk_00[i] = data_ov027_020ea9e8[i];
+            v3 = data_ov027_020ea9e8;
+            for (i = 0; v3[i] != 0; i++) {
+                a0->mUnk_30->mUnk_00[i] = v3[i];
             }
             for (i = 0; i < 8; i++) {
                 a0->mUnk_30->mUnk_18[7 - i] = v2 % 10 + 0xa2;
@@ -49,6 +51,7 @@ void func_ov027_020d7130(struct Unkov027_020d7130 *a0) {
             a0->mUnk_00->func_ov027_020de0ac();
             a0->mUnk_00->func_ov027_020db608(0xd0, 0);
             break;
+        }
         case 4:
             if ((a0->mUnk_00->func_ov027_020de128() & 0x80) != 0) {
                 a0->mUnk_11e = 0x16;

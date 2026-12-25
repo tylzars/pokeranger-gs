@@ -5,7 +5,4 @@
 
 void UnkStruct_020e3978::func_v3() {}
 
-Unkov002_020e3978::~Unkov002_020e3978() {
-    func_02002150((struct Unk02002150Z *) ((s32) this + 0x20));
-    func_020020d0((void **) ((s32) this + 0x20));
-}
+UnkStruct_020e3978::~UnkStruct_020e3978() {}

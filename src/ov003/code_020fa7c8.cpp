@@ -982,20 +982,18 @@ struct Unkov003_020fac58 {
 
 s32 func_ov003_020d5860(...);
 
-// non-matching: size: 4 bytes smaller (0xcc vs 0xd0); 19 words differ (first +0x4)
 s32 func_ov003_020fac58(struct Unkov003_020fac58 *a0, struct Unkov003_020d2a30_7 *a1) {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_08 + 1;
     if (a1->mUnk_4f == 0) {
-        a0->mUnk_08 = v1;
-        if (v1 == 0x96 && func_ov003_020d1634()) {
+        a0->mUnk_08++;
+        if (a0->mUnk_08 == 0x96 && func_ov003_020d1634()) {
             func_ov003_020d3d80(a1, 9);
         }
     } else {
-        a0->mUnk_08 = v1;
-        if (v1 == 0x96 && func_ov003_020d1634()) {
+        a0->mUnk_08++;
+        if (a0->mUnk_08 == 0x96 && func_ov003_020d1634()) {
             func_ov003_020d3d80(a1, 5);
         }
         if (a0->mUnk_08 == 0xa && (v2 = a1->mUnk_b0) != 0 &&

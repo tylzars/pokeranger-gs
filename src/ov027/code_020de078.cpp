@@ -120,10 +120,7 @@ void UnkStruct_020dae58::func_v22() {
     }
     mUnk_10.func_02016d6c(0, 25, 0);
     func_ov027_020df73c(0);
-    struct Unk02004304 *v2 = (struct Unk02004304 *) func_02001164(0x78);
-    if (v2 != 0) {
-        v2 = func_02004304(v2, 1);
-    }
+    struct Unk02004304 *v2 = (struct Unk02004304 *) new UnkStruct_02004304(1);
     mUnk_23c4 = (struct Unk02004360 *) v2;
     struct Unkov027_020e2978 *v3 = (struct Unkov027_020e2978 *) func_02001164(0xc);
     if (v3 != 0) {

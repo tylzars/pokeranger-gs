@@ -82,8 +82,8 @@ struct Unkov004_022f1ac4B {
     /* 67d */ u8 mUnk_67d;
 };
 
-extern s32 data_ov004_022b2cbc[];
-extern s32 data_ov004_022b2cc4[];
+const char *data_ov004_022b2cbc[2] = {"msg/kc_m.NFTR.l", "msg/lc_s.NFTR.l"};
+const char *data_ov004_022b2cc4[2] = {"msg/lc_m.NFTR.l", "msg/lc_s.NFTR.l"};
 
 const u16 data_ov004_022aff04[2] = {0, 0x180};
 const u16 data_ov004_022aff08[1] = {0x20};

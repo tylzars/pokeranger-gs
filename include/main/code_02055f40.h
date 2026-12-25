@@ -190,6 +190,5 @@ struct Unk02053768V *func_020567c0(s32 a0, s32 a1);
 void func_020567d0(struct Unk020b7c7c *a0);
 void func_02056808(s32 a0);
 void func_02056818(s32 a0);
-s32 func_02056850(s32 a0);
 void func_02056878(struct Unk02056878B *a0, struct Unk02056878 *a1);
 void func_02056a44(struct Unk02056a44X *a0);

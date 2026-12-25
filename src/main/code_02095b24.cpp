@@ -1,3 +1,3 @@
 #include "main/code_02008470.h"
 
-Unk02008d74 data_020aa714;
+Unk020aa714 data_020aa714;

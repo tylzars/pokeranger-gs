@@ -845,58 +845,48 @@ void func_ov028_020d2924(struct Unkov028_020d2924_4 *a0, s32 a1, s32 a2, s32 a3)
     func_02022bc4((struct Unk020228b8 *) v1);
 }
 
-// non-matching: size: 4 bytes larger (0xbc vs 0xb8); 11 words differ (first +0x78)
-s32 func_ov028_020d29d4(struct Unkov028_020d29d4Z *a0) {
-    s32 v1;
+static inline s32 Unk020d29d4_Pending(struct Unkov028_020d29d4Z *a0) {
+    return (a0->mUnk_1c8 & 8) != 0;
+}
+
+void func_ov028_020d29d4(struct Unkov028_020d29d4Z *a0) {
     struct Unk020b6208_6 *v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
 
-    v1 = (a0->mUnk_1c8 & 8) != 0;
-    if (v1 == 0) {
-        return v1;
+    if (!Unk020d29d4_Pending(a0)) {
+        return;
     }
     v2 = ((struct Unk020b6208_6 * (*) (...)) func_020227d8)();
     v3 = ((s32(*)(...)) func_02022b3c)(v2);
     if (v3 == 0) {
-        return v3;
+        return;
     }
     ((s32(*)(...)) func_02022b84)(v2);
     a0->mUnk_1c8 = a0->mUnk_1c8 & ~8;
     a0->mUnk_670 = 0;
     if ((v3 & 0x80) != 0) {
         a0->mUnk_664 = v3 & ~0x80;
-        v4 = a0->mUnk_66c;
-        if (v4 != 0) {
-            return v4;
+        if (a0->mUnk_66c != 0) {
+            return;
         }
-        v5 = a0->mUnk_664;
-        switch (v5) {
+        switch (a0->mUnk_664) {
             case 1:
             case 2:
             case 3:
             case 8:
             case 9:
+                a0->mUnk_670 = 1;
                 break;
-            default:
-                return v5;
             case 0:
-                return v5;
             case 4:
-                return v5;
             case 5:
-                return v5;
             case 6:
-                return v5;
             case 7:
-                return v5;
+                break;
         }
-        a0->mUnk_670 = 1;
-        return 1;
+    } else {
+        a0->mUnk_664 = 0;
     }
-    a0->mUnk_664 = 0;
-    return 0;
 }
 
 void func_ov028_020d2a8c(struct Unkov028_020d29d4Z *a0) {

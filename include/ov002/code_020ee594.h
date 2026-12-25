@@ -14,6 +14,7 @@ struct Unkov002_020ef070Z;
 class UnkStruct_020eef28 : public UnkStruct_020ed9e8 {
 public:
     UnkStruct_020eef28();
+    virtual ~UnkStruct_020eef28();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v33(s32 a1);
@@ -78,4 +79,3 @@ s32 func_ov002_020ef070(struct Unkov002_020ef070Z *a0);
 void func_ov002_020ef144(s32 a0, s32 a1);
 
 struct Unkov002_020eef28_4;
-struct Unkov002_020eef28_4 *func_ov002_020eef28(struct Unkov002_020eef28_4 *a0);

@@ -73,21 +73,25 @@ struct Unk0205f450 {
 
 class UnkStruct_020bd37c : public UnkStruct_0202272c {
 public:
+    ~UnkStruct_020bd37c();
     Unk0205f25c *func_0205f25c(s32 a1);
 };
 
 class UnkStruct_020bd3a4 : public UnkStruct_0202272c {
 public:
+    ~UnkStruct_020bd3a4();
     Unk0205f2b4 *func_0205f2b4(s32 a1);
 };
 
 class UnkStruct_020bd3cc : public UnkStruct_0202272c {
 public:
+    ~UnkStruct_020bd3cc();
     Unk0205f30c *func_0205f30c(s32 a1);
 };
 
 class UnkStruct_020bd444 : public UnkStruct_0202272c {
 public:
+    ~UnkStruct_020bd444();
     void func_0205f40c();
     void func_0205f41c(u32 a1);
     Unk0205f450 *func_0205f450(s32 a1);
@@ -95,17 +99,75 @@ public:
 
 class UnkStruct_020bd46c : public UnkStruct_0202272c {
 public:
+    ~UnkStruct_020bd46c();
     void func_0205f47c(u32 a1);
 };
 
 class UnkStruct_020bd4c0 : public UnkStruct_0202272c {
 public:
+    ~UnkStruct_020bd4c0();
     void *func_0205f578(s32 a1);
 };
 
-class UnkStruct_020bd494 : public UnkStruct_0202272c {
+class UnkStruct_020bd494 {
 public:
+    ~UnkStruct_020bd494();
     struct Unk0205f518 *func_0205f518(u16 a1);
+
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ UnkStruct_020a3014 mUnk_04;
+};
+
+class UnkStruct_020bd3f4 : public UnkStruct_0202272c {
+public:
+    ~UnkStruct_020bd3f4();
+};
+
+class UnkStruct_020bd41c : public UnkStruct_0202272c {
+public:
+    ~UnkStruct_020bd41c();
+};
+
+class UnkStruct_020bd4e8 : public UnkStruct_0202272c {
+public:
+    ~UnkStruct_020bd4e8();
+};
+
+class UnkStruct_020b7ca4 : public UnkStruct_0202272c {
+public:
+    ~UnkStruct_020b7ca4();
+};
+
+class UnkStruct_020bcf0c : public UnkStruct_0202272c {
+public:
+    ~UnkStruct_020bcf0c();
+};
+
+class UnkStruct_020bcf34 : public UnkStruct_0202272c {
+public:
+    ~UnkStruct_020bcf34();
+};
+
+class UnkStruct_020bcf5c : public UnkStruct_0202272c {
+public:
+    ~UnkStruct_020bcf5c();
+};
+
+class UnkStruct_020b7c78 {
+public:
+    ~UnkStruct_020b7c78();
+
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ UnkStruct_020a3014 mUnk_04;
+};
+
+class UnkStruct_020bd2c4 {
+public:
+    ~UnkStruct_020bd2c4();
+
+    /* 00 */ UnkStruct_020a3014 mUnk_00;
+    /* 1c */ UnkStruct_020a3014 mUnk_1c;
+    /* 38 */ UnkStruct_020a3014 mUnk_38;
 };
 
 extern UnkStruct_020bd37c data_020bd37c;

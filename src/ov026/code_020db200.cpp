@@ -165,17 +165,16 @@ struct Unkov026_020db858X {
     /* 0c */ u8 mUnk_0c;
 };
 
-// non-matching: size: add r0, r5, #972 at +0x10 vs no add; str r0, [r4] vs str r1, [r0, #0x3cc] after the blx; 4 bytes larger (0x118 vs 0x114)
 void UnkStruct_020db0ec::func_v24() {
     struct Unkov026_020db744A *p;
 
-    if (((UnkStruct_020dc1ec *) this)->mUnk_23cc != 0 || mUnk_23c8 != func_02017cc0((struct Unk02017cc0 *) &mUnk_10)) {
+    if (mUnk_23cc != 0 || mUnk_23c8 != func_02017cc0((struct Unk02017cc0 *) &mUnk_10)) {
         mUnk_23c8 = func_02017cc0((struct Unk02017cc0 *) &mUnk_10);
         if (mUnk_23c8 < 0) {
             mUnk_23c8 = 0;
         }
         func_v33();
-        ((UnkStruct_020dc1ec *) this)->mUnk_23cc = 0;
+        mUnk_23cc = 0;
     }
     while ((p = (struct Unkov026_020db744A *) func_02017ca0((struct Unk02017ca0Z *) &mUnk_10)) != 0) {
         func_v32(p->mUnk_00, p->mUnk_04);

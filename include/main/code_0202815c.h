@@ -87,7 +87,7 @@ struct Unk02096e1c {
     /* 1a */ u16 mUnk_1a;
 };
 
-extern struct Unk02096e1c data_02096e1c;
+extern const struct Unk02096e1c data_02096e1c[20];
 
 s32 func_0202815c(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3);
 struct Unk02096e1c *func_02028700(UnkStruct_020287f4 *a0, s32 a1, struct Unk02028700 *a2);
