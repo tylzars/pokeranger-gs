@@ -22,7 +22,13 @@ struct Unkov027_020d1a78Z {
     /* d9d */ u8 mUnk_d9d;
     /* d9e */ u8 mUnk_d9e;
     /* d9f */ u8 pad_d9f[0x2];
-    /* da1 */ u8 mUnk_da1;
+    /* da1 */ u8 mUnk_da1_0 : 1;
+    u8 mUnk_da1_1 : 1;
+    u8 mUnk_da1_2 : 1;
+    u8 mUnk_da1_3 : 1;
+    u8 mUnk_da1_4 : 1;
+    u8 mUnk_da1_5 : 1;
+    u8 mUnk_da1_6 : 2;
 };
 
 struct Unkov027_020d1a78Y {
@@ -31,14 +37,12 @@ struct Unkov027_020d1a78Y {
     /* 08 */ struct Unkov027_020d1a78Z *mUnk_08;
 };
 
-// non-matching: size
+// non-matching: order
 void func_ov027_020d1a78(u32 a0) {
     s32 v1;
     struct Unkov027_020d1a78Z *v2;
-    s32 v3;
     struct Unkov027_020d1a78Z *v4;
     struct Unkov027_020d1a78Z *v5;
-    s32 v6;
     struct Unkov027_020d1a78Z *v7;
     s32 v8;
     s32 v9;
@@ -54,9 +58,8 @@ void func_ov027_020d1a78(u32 a0) {
     func_ov027_020d1a14();
     if (func_ov027_020d6778() == 0 && func_ov027_020d1da4() == 0) {
         v2 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
-        v3 = v2->mUnk_da1;
-        if ((u32) (v3 << 0x1d) >> 0x1f != 0) {
-            v2->mUnk_da1 = (v3 & ~1) | 1;
+        if (v2->mUnk_da1_2) {
+            v2->mUnk_da1_0 = 1;
         }
     }
     v4 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
@@ -64,17 +67,13 @@ void func_ov027_020d1a78(u32 a0) {
         v4->mUnk_d9a = a0;
     }
     v5 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
-    v6 = v5->mUnk_da1;
-    if ((u32) (v6 << 0x1e) >> 0x1f != 0 && v5->mUnk_d9a > a0) {
-        v5->mUnk_da1 = (v6 & ~1) | 1;
+    if (v5->mUnk_da1_1 && v5->mUnk_d9a > a0) {
+        v5->mUnk_da1_0 = 1;
     }
     if (func_ov027_020d5f68() == 0x19) {
         func_ov027_020d2ce4(0);
     }
     switch (v1) {
-        case 8:
-        case 9:
-            break;
         case 0:
             v7 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
             v8 = v7->mUnk_d9e;
@@ -91,9 +90,18 @@ void func_ov027_020d1a78(u32 a0) {
                 func_ov027_020d6744() != 0) {
                 return;
             }
-            if ((*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_d9e != 2) {
+            if ((*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_d9e == 2 &&
+                func_ov027_020d6744() != 0) {
                 return;
             }
+            return;
+        case 8:
+        case 9:
+            v15 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
+            if (!v15) {
+                return;
+            }
+            v15->mUnk_da1_0 = 1;
             return;
         case 7:
             v9 = func_ov027_020d61e4();
@@ -107,15 +115,14 @@ void func_ov027_020d1a78(u32 a0) {
             }
             v12 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
             v13 = v12->mUnk_d98;
-            if ((u32) (v12->mUnk_da1 << 0x1c) >> 0x1f != 0) {
+            if (v12->mUnk_da1_3) {
                 (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_00 = WM_GetNextTgid();
             }
             func_ov027_020d1960();
             v14 = func_ov027_020d14e8((u16) func_ov027_020d2cac());
-            func_ov027_020d64b4(
-                0, (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_00, v13, v14,
-                func_ov027_020d1dd4((u16) func_ov027_020d2cac()),
-                (u32) ((*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_da1 << 0x1a) >> 0x1f);
+            func_ov027_020d64b4(0, (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_00, v13, v14,
+                                func_ov027_020d1dd4((u16) func_ov027_020d2cac()),
+                                (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_da1_5);
             (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_d9c = v13;
             return;
         case 2:
@@ -126,9 +133,4 @@ void func_ov027_020d1a78(u32 a0) {
         default:
             return;
     }
-    v15 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
-    if (!v15) {
-        return;
-    }
-    v15->mUnk_da1 = (v15->mUnk_da1 & ~1) | 1;
 }

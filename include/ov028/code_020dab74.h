@@ -46,7 +46,8 @@ public:
     virtual void func_v4();
     virtual void func_v5();
 
-    /* 000c */ u8 pad_0c[0x598];
+    /* 000c */ u8 pad_0c[0x4];
+    /* 0010 */ s32 mUnk_10[17][21];
     /* 05a4 */ s32 mUnk_5a4[17][21];
     /* 0b38 */ s32 mUnk_b38[17][21];
     /* 10cc */ u8 pad_10cc[0x4];

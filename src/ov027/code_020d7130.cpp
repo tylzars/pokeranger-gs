@@ -207,27 +207,12 @@ extern const struct Unkov027_020d7534V data_ov027_020e9fcc;
 const struct Unkov027_020d7534V data_ov027_020e9fcc = {1376534, 0, 0};
 extern u8 data_ov027_020ea9f4[];
 
-static inline void func_ov027_020d7534_inline(u16 *p) {
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
-    p[4] = 0;
-    p[5] = 0;
-    p[6] = 0;
-    p[7] = 0;
-    p[8] = 0;
-    p[9] = 0;
-}
-
-// non-matching: size, frame
 void func_ov027_020d7534(UnkStruct_ov027_020d68c0 *a0) {
-    u16 digits[10];
+    u16 digits[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
     u32 low;
     u32 high;
     s32 i;
 
-    func_ov027_020d7534_inline(digits);
     u8 *name = data_ov027_020ea9f4;
     func_ov027_020d7658(0x458, (s32 *) &low, (s32 *) &high);
     for (i = 3; i >= 0; i--) {

@@ -182,37 +182,20 @@ struct Unkov023_020d5ca0V {
     /* 11c */ s32 mUnk_11c;
 };
 
-// non-matching: order
 void func_ov023_020d5ca0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
     struct Unkov023_020d5ca0V *p = (struct Unkov023_020d5ca0V *) a0;
 
-    v1 = p->mUnk_114 + 1;
-    p->mUnk_114 = v1;
-    if (v1 >= p->mUnk_110) {
+    p->mUnk_114++;
+    if (p->mUnk_114 >= p->mUnk_110) {
         p->mUnk_114 = 0;
-        v2 = p->mUnk_118;
-        if (v2 < p->mUnk_11c) {
-            p->mUnk_118 = v2 + 1;
+        if (p->mUnk_118 < p->mUnk_11c) {
+            p->mUnk_118++;
         }
-        v3 = p->mUnk_118 - 1;
-        for (;;) {
-            if (v3 <= 0) {
-                break;
-            }
-            v4 = (s32) a0 + (v3 << 4);
-            ((struct Unkov023_020d5ca0E *) v4)[1].mUnk_00 = p->mUnk_00[v3].mUnk_00;
-            v3--;
-            ((struct Unkov023_020d5ca0E *) v4)[1].mUnk_04 = ((struct Unkov023_020d5ca0E *) v4)->mUnk_04;
-            ((struct Unkov023_020d5ca0E *) v4)[1].mUnk_08 = ((struct Unkov023_020d5ca0E *) v4)->mUnk_08;
-            v5 = p->mUnk_00[v3].mUnk_0c - 2;
-            ((struct Unkov023_020d5ca0E *) v4)[1].mUnk_0c = v5;
-            if (v5 < 0) {
-                ((struct Unkov023_020d5ca0E *) v4)[1].mUnk_0c = 0;
+        for (s32 i = p->mUnk_118 - 1; i > 0; i--) {
+            p->mUnk_00[i + 1] = p->mUnk_00[i];
+            p->mUnk_00[i + 1].mUnk_0c -= 2;
+            if (p->mUnk_00[i + 1].mUnk_0c < 0) {
+                p->mUnk_00[i + 1].mUnk_0c = 0;
             }
         }
     }

@@ -23,11 +23,6 @@ struct Unk02046a30Z {
     /* 334 */ u8 mUnk_334[0x4];
 };
 
-struct Unk02046a30Y {
-    /* 00 */ s32 pad_00[17];
-    /* 44 */ s32 (*mUnk_44)(...);
-};
-
 struct Unk02046a30X {
     /* 00 */ s32 pad_00[2];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -46,7 +41,7 @@ struct Unk02046a30V {
 
 struct Unk02046a30U {
     /* 00 */ struct Unk02046a30X **mUnk_00;
-    /* 04 */ struct Unk02046a30Y **mUnk_04;
+    /* 04 */ UnkStruct_020422a4 *mUnk_04;
 };
 
 extern struct Unk02046a30V data_020b974c;
@@ -58,7 +53,7 @@ s32 data_020a4e28 = -1;
 // non-matching: order
 void func_02046a30(struct Unk02046a30Z *a0) {
     s32 v1;
-    struct Unk02046a30Y **v2;
+    UnkStruct_020422a4 *v2;
     struct Unk02046a30X **v3;
     struct Unk02046a30X **v4;
     struct Unk02046a30X **v5;
@@ -72,7 +67,7 @@ void func_02046a30(struct Unk02046a30Z *a0) {
     data_020b974c.mUnk_28 = 0;
     v2 = data_020b99f4.mUnk_04;
     data_020b874c.mUnk_20 = v1;
-    data_020b974c.mUnk_198 = (*v2)->mUnk_44(v2);
+    data_020b974c.mUnk_198 = v2->vfunc_44();
     a0->mUnk_330 = 6;
     func_0200e018((struct Unk0200e018 *) a0->mUnk_334, 6);
     func_0200e270((struct Unk0200e018 *) a0->mUnk_334);

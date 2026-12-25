@@ -145,62 +145,29 @@ void func_ov028_020daed0(struct Unkov028_020daed0 *a0) {
     a0->mUnk_10d0 = 0;
 }
 
-struct Unkov028_020daee0Z {
-    /* 00 */ s32 pad_00[1];
-};
-
-struct Unkov028_020daee0Y {
-    /* 0000 */ struct Unkov028_020daee0Z mUnk_00[1077];
-    /* 10d4 */ s32 mUnk_10d4;
-};
-
-struct Unkov028_020daee0X {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-};
-
-// non-matching: regs
-struct Unkov028_020daee0Y *func_ov028_020daee0(struct Unkov028_020daee0Y *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v6;
-    s32 v8;
-    s32 v4;
-    struct Unkov028_020daee0Z *v7;
-    u16 v9;
-    s32 t5;
-
-    t5 = 0x333;
-    v1 = a0->mUnk_10d4 - t5;
-    a0->mUnk_10d4 = v1 % 0x100000;
-    v2 = -0xa0000;
-    v3 = 0;
-    v4 = 0x40000;
-    s32 v5 = 0x8000;
-    do {
-        v6 = -v4;
-        v7 = &a0->mUnk_00[v3];
-        v8 = 0;
-        do {
-            v8++;
-            v9 = *(s32 *) ((u8 *) v7 + 0x10) + 0x12;
-            *(s32 *) ((u8 *) v7 + 0x10) = v9;
-            *(s32 *) ((u8 *) v7 + 0x5a4) =
-                v2 + (((struct Unkov028_020daee0X *) &FX_SinCosTable_)[v9 >> 4].mUnk_00 * 0x2) >> 0xc;
-            *(s32 *) ((u8 *) v7 + 0xb38) =
-                v6 + (((struct Unkov028_020daee0X *) &FX_SinCosTable_)[*(s32 *) ((u8 *) v7 + 0x10) >> 4].mUnk_02 *
-                      0x2) >>
-                0xc;
-            v6 += v5;
-            v7 += 0x15;
-        } while (v8 <= 0x10);
-        v3++;
-        v2 += 0x10000;
-        v4 += 0x3000;
-        v5 += 0x600;
-    } while (v3 <= 0x14);
-    return a0;
+CDemoCloud *func_ov028_020daee0(CDemoCloud *cloud) {
+    cloud->mUnk_10d4 -= 0x333;
+    cloud->mUnk_10d4 %= 0x100000;
+    s32 y = -0xa0000;
+    s32 i = 0;
+    s32 x;
+    s32 j;
+    s32 amp = 0x40000;
+    s32 step = 0x8000;
+    for (; i <= 0x14; i++) {
+        x = -amp;
+        for (j = 0; j <= 0x10; j++) {
+            u16 angle = cloud->mUnk_10[j][i] + 0x12;
+            cloud->mUnk_10[j][i] = angle;
+            cloud->mUnk_5a4[j][i] = y + FX_SinCosTable_[(angle >> 4) * 2] * 2 >> 0xc;
+            cloud->mUnk_b38[j][i] = x + FX_SinCosTable_[(cloud->mUnk_10[j][i] >> 4) * 2 + 1] * 2 >> 0xc;
+            x += step;
+        }
+        y += 0x10000;
+        amp += 0x3000;
+        step += 0x600;
+    }
+    return cloud;
 }
 
 void CDemoCloud::func_v5() {

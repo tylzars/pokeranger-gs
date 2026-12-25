@@ -225,7 +225,11 @@ static inline Unk020031ac Add41e0(const Unk020031ac &a, const Unk020031ac &b) {
 static inline void SetSpeed41e0(CWaterShotObject *o, Unk020031ac v) {
     o->mUnk_298 = v;
 }
-// non-matching: frame
+static inline void Place41e0(CWaterShotObject *v, Unk020031ac p) {
+    v->mUnk_284 = p;
+    v->func_v10(&p);
+}
+
 s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2) {
     struct Unkov023_020d5214 *v1;
     CWaterLaser *v2;
@@ -273,9 +277,7 @@ s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2) {
                 v4->mUnk_290 = v1->mUnk_0c;
                 v4->mUnk_27c = v1->mUnk_14;
                 Unk020031ac pos = Add41e0(*a1->func_v11(), *(Unk020031ac *) &a2);
-                v4->mUnk_284 = pos;
-                Unk020031ac p2 = pos;
-                v4->func_v10(&pos);
+                Place41e0(v4, pos);
                 SetSpeed41e0(v4, *(Unk020031ac *) &a2.w);
                 v4->mUnk_26c = 3;
                 v4->mUnk_294 = a2.mUnk_10;
