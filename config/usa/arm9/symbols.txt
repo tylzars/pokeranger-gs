@@ -4042,7 +4042,7 @@ SND_StartPreparedSeq kind:function(arm,size=0x20) addr:0x0207a73c
 SND_SetPlayerTempoRatio kind:function(arm,size=0x18) addr:0x0207a75c
 SND_SetPlayerVolume kind:function(arm,size=0x18) addr:0x0207a774
 SND_SetPlayerChannelPriority kind:function(arm,size=0x18) addr:0x0207a78c
-func_0207a7a4 kind:function(arm,size=0x1c) addr:0x0207a7a4
+SND_SetTrackVolume kind:function(arm,size=0x1c) addr:0x0207a7a4
 SND_SetTrackPitch kind:function(arm,size=0x1c) addr:0x0207a7c0
 SND_SetTrackAllocatableChannel kind:function(arm,size=0x28) addr:0x0207a7dc
 SND_StartTimer kind:function(arm,size=0x28) addr:0x0207a804
@@ -4954,7 +4954,7 @@ data_020a0d5c kind:data(any) addr:0x020a0d5c
 data_020a0d5e kind:data(any) addr:0x020a0d5e
 data_020a0d60 kind:data(any) addr:0x020a0d60
 data_020a0ebc kind:data(any) addr:0x020a0ebc
-data_020a15bc kind:data(any) addr:0x020a15bc
+VolumeTable kind:data(any) addr:0x020a15bc
 data_020a1890 kind:data(any) addr:0x020a1890
 data_020a18b4 kind:data(any) addr:0x020a18b4
 data_020a18f4 kind:data(any) addr:0x020a18f4
