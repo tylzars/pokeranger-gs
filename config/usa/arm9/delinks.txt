@@ -490,6 +490,16 @@ libs/NitroSDK/fx/src/matrix_4x4_basic.s:
     .text       start:0x02071934 end:0x02071960
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_02060078.s:
+    complete
+    .text       start:0x02071960 end:0x02071984
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_02071984.c:
+    complete
+    .text       start:0x02071984 end:0x02071fe8
+
+// provisional: file name and boundaries
 libs/NitroSDK/fx/src/fx_mtx44.c:
     complete
     .text       start:0x02071fe8 end:0x0207233c
@@ -535,9 +545,19 @@ libs/NitroSDK/fx/src/code_020727d4.c:
     .text       start:0x020727d4 end:0x020728ac
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_020728ac.c:
+    complete
+    .text       start:0x020728ac end:0x02072b8c
+
+// provisional: file name and boundaries
 libs/NitroSDK/fx/src/fixed_arctangent.c:
     complete
     .text       start:0x02072e14 end:0x02072fbc
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_02073038.c:
+    complete
+    .text       start:0x02073038 end:0x02073184
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/vertical_and_horizontal_blank_interrupts.c:
