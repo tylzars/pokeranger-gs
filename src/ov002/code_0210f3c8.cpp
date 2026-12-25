@@ -267,8 +267,8 @@ struct Unkov002_0210f74cB *func_ov002_0210f74c(struct Unkov002_0210f74cC **a0, s
     return v5;
 }
 
-UnkStruct_0210b420 *CCommuContext::func_v39(s32 a1) {
-    return (UnkStruct_0210b420 *) (func_ov002_0210f358(a1) * 0x2c + (((s32) this) + 0x50b8));
+CFieldPartyManage *CCommuContext::func_v39(s32 a1) {
+    return (CFieldPartyManage *) (func_ov002_0210f358(a1) * 0x2c + (((s32) this) + 0x50b8));
 }
 
 struct UnkStruct_020ea39c *CCommuContext::func_v13(s32 a1) {

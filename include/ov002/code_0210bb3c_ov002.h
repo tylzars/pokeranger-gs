@@ -16,7 +16,7 @@ struct Unk01ff8050B;
 struct Unk020031ac;
 struct Unk02022d24Y;
 class UnkStruct_020422a4;
-class UnkStruct_0210b420;
+class CFieldPartyManage;
 class CFieldTargetObjectManage;
 class CFieldWildPokemon;
 struct Unkov002_020d8568Z;
@@ -116,7 +116,7 @@ public:
     virtual void func_v36(s32 a1);
     virtual s32 func_v37();
     virtual void func_v38(s32 a1);
-    virtual UnkStruct_0210b420 *func_v39(s32 a1);
+    virtual CFieldPartyManage *func_v39(s32 a1);
     virtual void func_v40(s32 a1, s32 a2);
     virtual s32 func_v41(s32 a1);
     virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);

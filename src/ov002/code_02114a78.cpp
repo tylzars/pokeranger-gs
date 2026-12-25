@@ -180,7 +180,7 @@ void func_ov002_02114a78(struct Unkov002_02114a78U *a0, s32 a1, struct Unkov002_
                        << 0x1f) >>
                     0x1f !=
                 0) {
-                func_ov002_020eab1c((UnkStruct_0210b420 *) ((UnkVirtuals *) a0)->func_v39(v13), a1);
+                func_ov002_020eab1c((CFieldPartyManage *) ((UnkVirtuals *) a0)->func_v39(v13), a1);
             }
         }
         v14 = a0->mUnk_237c;

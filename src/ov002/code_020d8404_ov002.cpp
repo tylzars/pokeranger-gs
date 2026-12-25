@@ -1365,8 +1365,6 @@ CFieldWildPokemon *CFieldContext::func_v34() {
     return new CFieldWildPokemon();
 }
 
-inline CFieldPartyManage::~CFieldPartyManage() {}
-
 inline CFieldPartyNpcManage::~CFieldPartyNpcManage() {}
 
 void func_ov002_020d8bd0(CFieldContext *a0) {

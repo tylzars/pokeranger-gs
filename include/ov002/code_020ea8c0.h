@@ -7,7 +7,7 @@ struct CFieldActorManage;
 struct Unkov002_020eb1e8Z;
 struct Unkov002_020eb058Z;
 struct Unk02012f04B;
-class UnkStruct_0210b420;
+class CFieldPartyManage;
 struct UnkStruct_020eb058;
 
 struct Unkov002_020eab28Y {
@@ -29,7 +29,7 @@ extern const struct Unkov002_020eab28Z data_ov002_0211faa4[7];
 
 s32 func_ov002_020ea8c0(s32 a0, s32 a1, s32 a2);
 void func_ov002_020eb058(struct Unkov002_020eb058Z *a0, s32 a1, s32 a2);
-void func_ov002_020eab1c(UnkStruct_0210b420 *a0, s32 a1);
+void func_ov002_020eab1c(CFieldPartyManage *a0, s32 a1);
 s32 func_ov002_020eb1e8(struct Unkov002_020eb1e8Z *a0);
 
 struct Unkov002_020eaec8Y;

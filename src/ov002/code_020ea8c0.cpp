@@ -61,7 +61,7 @@ s32 func_ov002_020ea8c0(s32 a0, s32 a1, s32 a2) {
     return v2;
 }
 
-void UnkStruct_0210b420::func_v6(s32 a1) {
+void CFieldPartyManage::func_v6(s32 a1) {
     func_ov002_020ea974();
     func_ov002_020eaa3c(a1);
 }
@@ -109,7 +109,7 @@ void func_ov002_020ea974(struct Unkov002_020ea974Z *a0) {
     }
     if (v2->mUnk_134 == 0 && v2->mUnk_138 == 0) {
         if (a0->mUnk_14 == 0) {
-            ((UnkStruct_0210b420 *) a0)->func_ov002_020eab28((struct Unk020031ac *) v3);
+            ((CFieldPartyManage *) a0)->func_ov002_020eab28((struct Unk020031ac *) v3);
             a0->mUnk_14 = 1;
         } else {
             if (v3->mUnk_00 == a0->mUnk_20) {
@@ -186,12 +186,12 @@ s32 func_ov002_020eaa3c(struct Unkov002_020eaa3cW *a0, s32 a1) {
     return v7;
 }
 
-void func_ov002_020eab1c(UnkStruct_0210b420 *a0, s32 a1) {
+void func_ov002_020eab1c(CFieldPartyManage *a0, s32 a1) {
     a0->func_ov002_020eaa3c(a1);
 }
 
 // non-matching: regs, sched
-void UnkStruct_0210b420::func_ov002_020eab28(struct Unk020031ac *a1) {
+void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
     s32 s;
     s32 z;
     s32 l;
@@ -632,7 +632,7 @@ s32 func_ov002_020eb1e8(struct Unkov002_020eb1e8Z *a0) {
     return 0;
 }
 
-void UnkStruct_0210b420::func_v5(struct Unk01ff8050B **a1) {
+void CFieldPartyManage::func_v5(struct Unk01ff8050B **a1) {
     func_ov002_020da370((s32) data_ov002_021260e0, a1);
     CActorManage::func_v5(a1);
 }
@@ -644,12 +644,6 @@ struct Unk020127bc_6 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
-
-struct Unk020127bc_6 *func_ov002_020eb418(struct Unk020127bc_6 *a0) {
-    func_020127bc((struct Unk020127bc_4 *) a0);
-    func_0200119c(a0);
-    return a0;
-}
 
 s32 CFieldPartyNpcManage::func_v8() {
     new CFieldPartyNpc;

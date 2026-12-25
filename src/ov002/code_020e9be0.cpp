@@ -430,7 +430,7 @@ s32 func_ov002_020ea714(struct Unkov002_020ea354 *a0, struct Unkov002_020ea670 *
     return 0;
 }
 
-s32 UnkStruct_0210b420::func_v8() {
+s32 CFieldPartyManage::func_v8() {
     void *v1;
 
     mUnk_28 = 0;
@@ -496,7 +496,7 @@ s32 func_ov002_020ea78c(struct Unkov002_020ea78c *a0, struct Unk020031ac *a1) {
     struct Unkov002_020ea78cY sp8;
     struct Unkov002_020ea78cZ sp0;
 
-    ((UnkStruct_0210b420 *) a0)->func_ov002_020eab28((struct Unk020031ac *) a1);
+    ((CFieldPartyManage *) a0)->func_ov002_020eab28((struct Unk020031ac *) a1);
     a0->mUnk_14 = 1;
     a0->mUnk_28 = 1;
     func_02012f04((struct Unk02012f04_2 *) &sp8, (struct Unk02012f04B_2 *) a0);

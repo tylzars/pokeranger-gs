@@ -673,7 +673,8 @@ void func_ov002_020dd59c(struct Unkov002_020dc6d4_2 *a0, struct Unkov002_020dbcd
             v4 = v3->mUnk_1c;
             func_ov002_020ea54c((s32) ((UnkVirtuals *) a1)->func_v13(-1), (s32) v3);
             func_0205ca38(&data_020bd32c, a0->mUnk_78[v1]->mUnk_08);
-            data_ov002_0212981c.func_v5((struct Unk01ff8050B **) a0->mUnk_78[v1]);
+            CActorManage *manage = &data_ov002_0212981c;
+            manage->func_v5((struct Unk01ff8050B **) a0->mUnk_78[v1]);
             func_0200e920((struct Unk0200e724Z *) &(&a1->mUnk_234)->mUnk_1c00, (struct Unk0200e61cZ *) v4);
         }
         v1++;

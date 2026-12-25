@@ -45,9 +45,20 @@ extern struct Unk020a1e78_40 data_ov002_02121764;
 class CFieldPartyManage : public CActorManage {
 public:
     CFieldPartyManage() {}
-    virtual ~CFieldPartyManage();
+    void func_ov002_020ea78c(struct Unk020031ac *a);
+    void func_ov002_020ea974();
+    void func_ov002_020eab1c(s32 a);
+    s32 func_ov002_020eaa3c(s32 a1);
+    void func_ov002_020eab28(struct Unk020031ac *a1);
+    s32 func_ov002_020eaec8(struct Unk020031ac *a1, struct Unk020031ac *a2, s32 a3, struct Unk020031ac *a4, s32 a5);
+    virtual ~CFieldPartyManage() {}
+    virtual void func_v5(struct Unk01ff8050B **a1);
+    virtual void func_v6(s32 a1);
+    virtual s32 func_v8();
 
-    /* 14 */ u8 pad_14[0x18];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0x10];
+    /* 28 */ s32 mUnk_28;
 };
 
 class CFieldPartyNpcManage : public CActorManage {
