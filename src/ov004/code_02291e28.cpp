@@ -33,6 +33,123 @@ const u16 data_ov004_022afe74[6][2] = {{0xd8, 0x50}, {0xd8, 0x50}, {0xe6, 0x4f},
                                        {0xe6, 0x4f}, {0xe6, 0x48}, {0xda, 0x5c}};
 const u8 data_ov004_022afee4[6] = {0, 0, 0x46, 0x46, 0x4f, 0x2f};
 
+void func_ov004_02291e28(struct Unkov004_02291d98Z *a0) {
+    Unkov004_02291c9cZ *v1;
+    WMBssDesc *v2;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < a0->mUnk_0e; i++) {
+        v2 = a0->mUnk_10[i];
+        DC_InvalidateRange(v2, 0xc0);
+        if (memcmp(v2->mSsid, data_ov004_022afde0, 8) == 0) {
+            v1 = data_ov004_022f1a98;
+            for (j = 0; j < 16; j++) {
+                if (memcmp(v2->mBssid, v1->mUnk_1300[j].mUnk_00, 6) == 0) {
+                    if (v1->mUnk_1300[j].mUnk_06 == 0 && (v2->mSsid[9] & 1)) {
+                        if (v1->mUnk_1370) {
+                            v1->mUnk_1370(1);
+                        }
+                        return;
+                    }
+                    goto next;
+                }
+            }
+            for (j = 0; j < 16; j++) {
+                if (memcmp(v1->mUnk_1300[j].mUnk_00, data_ov004_022afdd8, 6) == 0) {
+                    MI_CpuCopy8(v2->mBssid, v1->mUnk_1300[j].mUnk_00, 6);
+                    data_ov004_022f1a98->mUnk_1300[j].mUnk_06 = (v2->mSsid[9] & 1) ? 1 : 0;
+                    break;
+                }
+            }
+        }
+    next:;
+    }
+}
+
+void func_ov004_02291f80(struct Unkov004_02291d98Z *a0) {
+    Unkov004_02291c9cZ *v1;
+    WMBssDesc *v2;
+    s32 i;
+    s32 v3;
+    s32 j;
+    Unkov004_02291c9cZ *v4;
+
+    v1 = data_ov004_022f1a98;
+    if (v1->mUnk_1b95 != 0) {
+        if (v1->mUnk_1370) {
+            v1->mUnk_1370(v1->mUnk_1b95);
+        }
+        return;
+    }
+    DC_InvalidateRange(v1->mUnk_f00, 0x400);
+    v3 = a0->mUnk_0e;
+    i = 0;
+    if (v3 > 0) {
+        v4 = v1 = data_ov004_022f1a98;
+        do {
+            v2 = a0->mUnk_10[i];
+            if (memcmp(v2->mSsid, data_ov004_022afde0, 8) == 0 && (v2->mSsid[9] & 1)) {
+                for (j = 0; j < 16; j++) {
+                    if (memcmp(v2->mBssid, v4->mUnk_1300[j].mUnk_00, 6) == 0) {
+                        if (v4->mUnk_1300[j].mUnk_06 != 0) {
+                            break;
+                        }
+                        if (!v4->mUnk_1370) {
+                            v4->mUnk_1b95 = 1;
+                            return;
+                        }
+                        v4->mUnk_1370(1);
+                        return;
+                    }
+                }
+            }
+            i++;
+        } while (i < v3);
+    }
+}
+
+void func_ov004_0229208c(TaskEntry *a0, void *a1) {
+    Unkov004_02291c9cZ *v1;
+    OSTick v2;
+    s32 i;
+    s32 v3;
+    s32 v4;
+
+    v2 = OS_GetTick();
+    v1 = data_ov004_022f1a98;
+    if (v2 < v1->mUnk_1b88 + 0x17f898) {
+        return;
+    }
+    v4 = 0;
+    v3 = 0;
+    for (i = 0; i < 16; i++) {
+        if (memcmp(v1->mUnk_1300[i].mUnk_00, data_ov004_022afdd8, 6) != 0) {
+            if (v1->mUnk_1300[i].mUnk_06 != 0) {
+                v3 = 1;
+            } else {
+                v4 = 1;
+            }
+        }
+    }
+    if (v3 && v4) {
+        if (v1->mUnk_1370) {
+            v1->mUnk_1370(2);
+        }
+    } else if (v3) {
+        if (v1->mUnk_1370) {
+            v1->mUnk_1370(1);
+        }
+    } else if (!v4) {
+        if (v1->mUnk_1370) {
+            v1->mUnk_1370(0);
+        }
+    }
+    data_ov004_022f1a98->mUnk_1b90 = 0;
+    data_ov004_022f1a98->mUnk_1b96 = 1;
+    func_ov004_0229895c(0, a0);
+}
+
 void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4) {
     s32 v1;
     s32 v2;
@@ -105,123 +222,6 @@ void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4) {
         return;
     }
     gMessageBox->mTask = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceMessageBoxSlideIn, 0, (u32) 0x78);
-}
-
-void func_ov004_0229208c(TaskEntry *a0, void *a1) {
-    Unkov004_02291c9cZ *v1;
-    OSTick v2;
-    s32 i;
-    s32 v3;
-    s32 v4;
-
-    v2 = OS_GetTick();
-    v1 = data_ov004_022f1a98;
-    if (v2 < v1->mUnk_1b88 + 0x17f898) {
-        return;
-    }
-    v4 = 0;
-    v3 = 0;
-    for (i = 0; i < 16; i++) {
-        if (memcmp(v1->mUnk_1300[i].mUnk_00, data_ov004_022afdd8, 6) != 0) {
-            if (v1->mUnk_1300[i].mUnk_06 != 0) {
-                v3 = 1;
-            } else {
-                v4 = 1;
-            }
-        }
-    }
-    if (v3 && v4) {
-        if (v1->mUnk_1370) {
-            v1->mUnk_1370(2);
-        }
-    } else if (v3) {
-        if (v1->mUnk_1370) {
-            v1->mUnk_1370(1);
-        }
-    } else if (!v4) {
-        if (v1->mUnk_1370) {
-            v1->mUnk_1370(0);
-        }
-    }
-    data_ov004_022f1a98->mUnk_1b90 = 0;
-    data_ov004_022f1a98->mUnk_1b96 = 1;
-    func_ov004_0229895c(0, a0);
-}
-
-void func_ov004_02291f80(struct Unkov004_02291d98Z *a0) {
-    Unkov004_02291c9cZ *v1;
-    WMBssDesc *v2;
-    s32 i;
-    s32 v3;
-    s32 j;
-    Unkov004_02291c9cZ *v4;
-
-    v1 = data_ov004_022f1a98;
-    if (v1->mUnk_1b95 != 0) {
-        if (v1->mUnk_1370) {
-            v1->mUnk_1370(v1->mUnk_1b95);
-        }
-        return;
-    }
-    DC_InvalidateRange(v1->mUnk_f00, 0x400);
-    v3 = a0->mUnk_0e;
-    i = 0;
-    if (v3 > 0) {
-        v4 = v1 = data_ov004_022f1a98;
-        do {
-            v2 = a0->mUnk_10[i];
-            if (memcmp(v2->mSsid, data_ov004_022afde0, 8) == 0 && (v2->mSsid[9] & 1)) {
-                for (j = 0; j < 16; j++) {
-                    if (memcmp(v2->mBssid, v4->mUnk_1300[j].mUnk_00, 6) == 0) {
-                        if (v4->mUnk_1300[j].mUnk_06 != 0) {
-                            break;
-                        }
-                        if (!v4->mUnk_1370) {
-                            v4->mUnk_1b95 = 1;
-                            return;
-                        }
-                        v4->mUnk_1370(1);
-                        return;
-                    }
-                }
-            }
-            i++;
-        } while (i < v3);
-    }
-}
-
-void func_ov004_02291e28(struct Unkov004_02291d98Z *a0) {
-    Unkov004_02291c9cZ *v1;
-    WMBssDesc *v2;
-    s32 i;
-    s32 j;
-
-    for (i = 0; i < a0->mUnk_0e; i++) {
-        v2 = a0->mUnk_10[i];
-        DC_InvalidateRange(v2, 0xc0);
-        if (memcmp(v2->mSsid, data_ov004_022afde0, 8) == 0) {
-            v1 = data_ov004_022f1a98;
-            for (j = 0; j < 16; j++) {
-                if (memcmp(v2->mBssid, v1->mUnk_1300[j].mUnk_00, 6) == 0) {
-                    if (v1->mUnk_1300[j].mUnk_06 == 0 && (v2->mSsid[9] & 1)) {
-                        if (v1->mUnk_1370) {
-                            v1->mUnk_1370(1);
-                        }
-                        return;
-                    }
-                    goto next;
-                }
-            }
-            for (j = 0; j < 16; j++) {
-                if (memcmp(v1->mUnk_1300[j].mUnk_00, data_ov004_022afdd8, 6) == 0) {
-                    MI_CpuCopy8(v2->mBssid, v1->mUnk_1300[j].mUnk_00, 6);
-                    data_ov004_022f1a98->mUnk_1300[j].mUnk_06 = (v2->mSsid[9] & 1) ? 1 : 0;
-                    break;
-                }
-            }
-        }
-    next:;
-    }
 }
 
 const char data_ov004_022afde0[] = "NWCUSBAP";

@@ -13,6 +13,30 @@
 
 u8 data_ov004_022f1ad4[0xe];
 
+void func_ov004_0229768c(void) {
+    TPCalibrateParam b0;
+
+    data_ov004_022f1acc.mUnk_04 = (struct Unkov004_02297854 *) func_ov004_022975e8(sizeof(struct Unkov004_02297854), 4);
+    if (!TP_GetUserInfo(&b0)) {
+        func_020793c0();
+    }
+    TP_SetCalibrateParam(&b0);
+    func_0207f424(0, 4, data_ov004_022f1acc.mUnk_04, 5);
+    TP_WaitBusy(2);
+    if (func_0207f8f4(2)) {
+        func_020793c0();
+    }
+    func_ov004_02297740();
+}
+
+void ReleaseKeyTouchInput(void) {
+    do {
+        func_0207f524();
+        TP_WaitBusy(4);
+    } while (func_0207f8f4(4));
+    FreeExpHeapBlockAndClearPointer(&data_ov004_022f1acc.mUnk_04);
+}
+
 void func_ov004_02297740(void) {
     func_ov004_02297750();
     func_ov004_02297854();
@@ -44,30 +68,6 @@ void func_ov004_02297750(void) {
             }
         }
     }
-}
-
-void ReleaseKeyTouchInput(void) {
-    do {
-        func_0207f524();
-        TP_WaitBusy(4);
-    } while (func_0207f8f4(4));
-    FreeExpHeapBlockAndClearPointer(&data_ov004_022f1acc.mUnk_04);
-}
-
-void func_ov004_0229768c(void) {
-    TPCalibrateParam b0;
-
-    data_ov004_022f1acc.mUnk_04 = (struct Unkov004_02297854 *) func_ov004_022975e8(sizeof(struct Unkov004_02297854), 4);
-    if (!TP_GetUserInfo(&b0)) {
-        func_020793c0();
-    }
-    TP_SetCalibrateParam(&b0);
-    func_0207f424(0, 4, data_ov004_022f1acc.mUnk_04, 5);
-    TP_WaitBusy(2);
-    if (func_0207f8f4(2)) {
-        func_020793c0();
-    }
-    func_ov004_02297740();
 }
 
 struct Unkov004_022f1acc data_ov004_022f1acc;

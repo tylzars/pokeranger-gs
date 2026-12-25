@@ -13,6 +13,32 @@ BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
 
 const struct Unkov004_022afef8 data_ov004_022afef8 = {{{0, -16, 0, 0x10}}, {{0x11, 0x10, 1, 0}}, {{-16, 0, 0x10, 0}}};
 
+u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3) {
+    Unkov004_022afef8B b0 = data_ov004_022afef8.mUnk_08;
+    BlendBrightnessFadeSlot *v1;
+
+    if (a1 == 1) {
+        v1 = gBlendBrightnessFadeSlots;
+    } else {
+        v1 = gBlendBrightnessFadeSlots + 1;
+    }
+    if (v1->mEnabled) {
+        return 0;
+    }
+    if (a1 == 1) {
+        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, a2, b0.mUnk_00[a0]);
+    } else {
+        G2x_SetBlendBrightness_(&reg_G2_BLDCNT, a2, b0.mUnk_00[a0]);
+    }
+    v1->mTask =
+        (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) (TaskCallback) func_ov004_022967ec, (void *) v1, (u32) 0xc8);
+    v1->mFrames = 0;
+    v1->mKind = a0;
+    v1->mFrameCount = a3;
+    v1->mEnabled = 1;
+    return 1;
+}
+
 void func_ov004_022967ec(TaskEntry *a0, BlendBrightnessFadeSlot *a1) {
     s32 v11;
     s32 v12;
@@ -45,28 +71,3 @@ void func_ov004_022967ec(TaskEntry *a0, BlendBrightnessFadeSlot *a1) {
     func_ov004_0229895c(1, a0);
 }
 
-u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3) {
-    Unkov004_022afef8B b0 = data_ov004_022afef8.mUnk_08;
-    BlendBrightnessFadeSlot *v1;
-
-    if (a1 == 1) {
-        v1 = gBlendBrightnessFadeSlots;
-    } else {
-        v1 = gBlendBrightnessFadeSlots + 1;
-    }
-    if (v1->mEnabled) {
-        return 0;
-    }
-    if (a1 == 1) {
-        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, a2, b0.mUnk_00[a0]);
-    } else {
-        G2x_SetBlendBrightness_(&reg_G2_BLDCNT, a2, b0.mUnk_00[a0]);
-    }
-    v1->mTask =
-        (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) (TaskCallback) func_ov004_022967ec, (void *) v1, (u32) 0xc8);
-    v1->mFrames = 0;
-    v1->mKind = a0;
-    v1->mFrameCount = a3;
-    v1->mEnabled = 1;
-    return 1;
-}

@@ -100,6 +100,45 @@ void CSkyGamePlayerControl::func_v0(Unkov003_0211806cB *a1) {
     func_ov003_021181a0(a1, v1);
 }
 
+void func_ov003_021180d4(CSkyGamePlayerControl *a0, s32 a1, s32 a2) {
+    s32 v1;
+    class CSkyPlayer *v2;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+
+    if (a0->mUnk_04->mUnk_890 != 0) {
+        v1 = a0->mUnk_24 + 1;
+        a0->mUnk_24 = v1;
+        if (v1 >= 0xb4) {
+            a0->mUnk_24 = 0;
+        }
+        v2 = a0->mUnk_04;
+        if (a0->mUnk_24 >= 0x90) {
+            if (v2->mUnk_8a0 != 0) {
+                v2->mUnk_8a4 = 0;
+            }
+        } else if (v2->mUnk_8a0 != 1) {
+            v2->mUnk_8a4 = 1;
+        }
+    }
+    ((CSkyGamePlayerControl *) a0)->func_ov003_021181a0((Unkov003_0211806cB *) a1, 1);
+    if (a2 != 0) {
+        a0->mUnk_30 += 0x333;
+        if (a0->mUnk_30 > a0->mUnk_34) {
+            a0->mUnk_30 = a0->mUnk_34;
+        }
+        a0->mUnk_04->mUnk_260 = a0->mUnk_28;
+    } else {
+        a0->mUnk_30 -= 0x333;
+        if (a0->mUnk_30 < 0) {
+            a0->mUnk_30 = 0;
+        }
+    }
+    func_ov003_0210cf10((Unkov003_0210cf10Y *) a0->mUnk_04, a0->mUnk_30);
+}
+
 void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) {
     struct Unkov003_02122cd8 *p = data_ov003_02122cd8;
     s32 v1 = p->mUnk_58;
@@ -168,45 +207,6 @@ void CSkyGamePlayerControl::func_ov003_021181a0(Unkov003_0211806cB *a1, s32 a2) 
     p->mUnk_58 = v1;
     p->mUnk_5c = v2;
     p->mUnk_60 = v3;
-}
-
-void func_ov003_021180d4(CSkyGamePlayerControl *a0, s32 a1, s32 a2) {
-    s32 v1;
-    class CSkyPlayer *v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-
-    if (a0->mUnk_04->mUnk_890 != 0) {
-        v1 = a0->mUnk_24 + 1;
-        a0->mUnk_24 = v1;
-        if (v1 >= 0xb4) {
-            a0->mUnk_24 = 0;
-        }
-        v2 = a0->mUnk_04;
-        if (a0->mUnk_24 >= 0x90) {
-            if (v2->mUnk_8a0 != 0) {
-                v2->mUnk_8a4 = 0;
-            }
-        } else if (v2->mUnk_8a0 != 1) {
-            v2->mUnk_8a4 = 1;
-        }
-    }
-    ((CSkyGamePlayerControl *) a0)->func_ov003_021181a0((Unkov003_0211806cB *) a1, 1);
-    if (a2 != 0) {
-        a0->mUnk_30 += 0x333;
-        if (a0->mUnk_30 > a0->mUnk_34) {
-            a0->mUnk_30 = a0->mUnk_34;
-        }
-        a0->mUnk_04->mUnk_260 = a0->mUnk_28;
-    } else {
-        a0->mUnk_30 -= 0x333;
-        if (a0->mUnk_30 < 0) {
-            a0->mUnk_30 = 0;
-        }
-    }
-    func_ov003_0210cf10((Unkov003_0210cf10Y *) a0->mUnk_04, a0->mUnk_30);
 }
 
 struct Unkov003_02118410Y {

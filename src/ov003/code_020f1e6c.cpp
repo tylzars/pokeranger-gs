@@ -494,21 +494,6 @@ public:
     virtual void func_v29();
     virtual void func_v30(s32 a1, void *a2);
 };
-s32 func_ov003_020f2690(struct Unkov003_020f2690Y *a0, s32 a1, s32 a2, struct Unkov003_020f2690X *a3) {
-    switch (a1) {
-        case 1:
-        case 2:
-            func_ov003_020f4890(a0->mUnk_720, a3->mUnk_00, a3->mUnk_03);
-            break;
-        case 3:
-            break;
-    }
-    if (a0->mUnk_21a != 0) {
-        return 0;
-    }
-    ((CC *) a0)->func_v30(a1, a3);
-    return 0;
-}
 
 s32 func_ov003_020f24fc(struct Unkov003_020f0fa4_8 *a0) {
     s32 v1;
@@ -570,5 +555,21 @@ u16 func_ov003_020f2674(struct Unkov003_020f0fa4Z *a0, s32 a1) {
         case 0:
             return a0->mUnk_24c->mUnk_2e;
     }
+    return 0;
+}
+
+s32 func_ov003_020f2690(struct Unkov003_020f2690Y *a0, s32 a1, s32 a2, struct Unkov003_020f2690X *a3) {
+    switch (a1) {
+        case 1:
+        case 2:
+            func_ov003_020f4890(a0->mUnk_720, a3->mUnk_00, a3->mUnk_03);
+            break;
+        case 3:
+            break;
+    }
+    if (a0->mUnk_21a != 0) {
+        return 0;
+    }
+    ((CC *) a0)->func_v30(a1, a3);
     return 0;
 }

@@ -211,69 +211,6 @@ void func_ov003_020d9b80(Unkov003_020d9b80Z *a0) {
     a0->mUnk_148 = 0;
 }
 
-s32 func_02060044(...);
-
-CCaptureUpperPartyScreen::CCaptureUpperPartyScreen() {
-    mUnk_24e4 = 0;
-}
-
-CCaptureUpperPartyScreen::~CCaptureUpperPartyScreen() {}
-
-void CCaptureUpperPartyScreen::func_v2() {}
-
-void CCaptureUpperPartyScreen::func_v3() {
-    func_0205f6dc((s32) &mUnk_08);
-}
-
-void CCaptureUpperPartyScreen::func_v4() {
-    func_0201620c((Unk020161dc_5 *) &mUnk_15c, 1,
-                  ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088());
-    mUnk_24e4 = 0;
-}
-
-struct Unkov003_020da29c {
-    /* 0000 */ u8 pad_00[0x8];
-    /* 0008 */ Unk0205f6d4 mUnk_08;
-    /* 015c */ u8 mUnk_15c[0x2388];
-    /* 24e4 */ s32 mUnk_24e4;
-};
-
-s32 CCaptureUpperPartyScreen::func_v5() {
-    struct Unkov003_020da29c *a0 = (Unkov003_020da29c *) this;
-    Unk0205f6d4 *v1;
-
-    v1 = &a0->mUnk_08;
-    if (a0->mUnk_24e4 == 0) {
-        func_0205f6d4(v1, (UnkStruct_02016094 *) a0->mUnk_15c);
-        ((s32(*)(...)) func_ov003_020d9b80)(&a0->mUnk_08);
-        a0->mUnk_24e4 = 1;
-        return 0;
-    }
-    return v1->func_ov003_020d9cf8();
-}
-
-void CCaptureUpperPartyScreen::func_v6() {
-    func_02060010((u8 *) &mUnk_08);
-    ((UnkStruct_02016094 *) &mUnk_15c)->func_02017d5c();
-}
-
-s32 CCaptureUpperPartyScreen::func_v7() {
-    func_02017f4c((Unk02017f7cY *) &mUnk_15c, 0x1000);
-    return -2;
-}
-
-void CCaptureUpperPartyScreen::func_v8() {
-    func_020182e8((u8 *) &mUnk_15c);
-}
-
-void CCaptureUpperPartyScreen::func_v9() {
-    func_0201831c((s32) &mUnk_15c);
-}
-
-void CCaptureUpperPartyScreen::func_v10() {
-    func_02018320((Unk02018320_2 *) &mUnk_15c);
-}
-
 s32 Unk0205f6d4::func_ov003_020d9cf8() {
     s32 v1;
 
@@ -351,6 +288,69 @@ s32 Unk0205f6d4::func_ov003_020d9cf8() {
             return 1;
     }
     return 0;
+}
+
+s32 func_02060044(...);
+
+CCaptureUpperPartyScreen::CCaptureUpperPartyScreen() {
+    mUnk_24e4 = 0;
+}
+
+CCaptureUpperPartyScreen::~CCaptureUpperPartyScreen() {}
+
+void CCaptureUpperPartyScreen::func_v2() {}
+
+void CCaptureUpperPartyScreen::func_v3() {
+    func_0205f6dc((s32) &mUnk_08);
+}
+
+void CCaptureUpperPartyScreen::func_v4() {
+    func_0201620c((Unk020161dc_5 *) &mUnk_15c, 1,
+                  ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088());
+    mUnk_24e4 = 0;
+}
+
+struct Unkov003_020da29c {
+    /* 0000 */ u8 pad_00[0x8];
+    /* 0008 */ Unk0205f6d4 mUnk_08;
+    /* 015c */ u8 mUnk_15c[0x2388];
+    /* 24e4 */ s32 mUnk_24e4;
+};
+
+s32 CCaptureUpperPartyScreen::func_v5() {
+    struct Unkov003_020da29c *a0 = (Unkov003_020da29c *) this;
+    Unk0205f6d4 *v1;
+
+    v1 = &a0->mUnk_08;
+    if (a0->mUnk_24e4 == 0) {
+        func_0205f6d4(v1, (UnkStruct_02016094 *) a0->mUnk_15c);
+        ((s32(*)(...)) func_ov003_020d9b80)(&a0->mUnk_08);
+        a0->mUnk_24e4 = 1;
+        return 0;
+    }
+    return v1->func_ov003_020d9cf8();
+}
+
+void CCaptureUpperPartyScreen::func_v6() {
+    func_02060010((u8 *) &mUnk_08);
+    ((UnkStruct_02016094 *) &mUnk_15c)->func_02017d5c();
+}
+
+s32 CCaptureUpperPartyScreen::func_v7() {
+    func_02017f4c((Unk02017f7cY *) &mUnk_15c, 0x1000);
+    return -2;
+}
+
+void CCaptureUpperPartyScreen::func_v8() {
+    func_020182e8((u8 *) &mUnk_15c);
+}
+
+void CCaptureUpperPartyScreen::func_v9() {
+    func_0201831c((s32) &mUnk_15c);
+}
+
+void CCaptureUpperPartyScreen::func_v10() {
+    func_02018320((Unk02018320_2 *) &mUnk_15c);
 }
 
 Unkov003_020da348::Unkov003_020da348() {

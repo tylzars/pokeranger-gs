@@ -260,10 +260,6 @@ void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
     a0->mUnk_04 = 0;
 }
 
-void CSkyNormalState::func_v5() {}
-
-void CSkyNormalState::func_v3() {}
-
 void CSkyNormalState::func_v1(Unkov003_021062b0X *param_1, s32 a2) {
     struct Unkov003_02105954A *a0 = (Unkov003_02105954A *) this;
     CSkyContext *a1 = (CSkyContext *) param_1;
@@ -285,6 +281,10 @@ void CSkyNormalState::func_v1(Unkov003_021062b0X *param_1, s32 a2) {
     data_020b6468.func_02026428(5, (u16) b0.y, -1);
     func_02026448(&data_020b6468, 5, (u16) b0.z, -1);
 }
+
+void CSkyNormalState::func_v5() {}
+
+void CSkyNormalState::func_v3() {}
 
 CSkyNormalState::~CSkyNormalState() {}
 

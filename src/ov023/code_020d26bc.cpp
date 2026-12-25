@@ -61,6 +61,8 @@ void CWaterEventState::func_v4(Unkov023_020d2654 *a1) {}
 
 void CWaterEventState::func_v3() {}
 
+CWaterInfoState::CWaterInfoState() {}
+
 CWaterEventState::~CWaterEventState() {}
 
 void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
@@ -111,8 +113,6 @@ void CWaterInfoState::func_v0(Unkov023_020d2654 *a1) {
     data_020b61b0.func_020224f0(1, 0x1e, 0);
     mUnk_04 = 1;
 }
-
-CWaterInfoState::CWaterInfoState() {}
 
 struct Unkov023_020d10d0 {
     /* 00 */ struct Unk020a1e78 *mUnk_00;

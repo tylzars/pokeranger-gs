@@ -5,68 +5,14 @@
 #include "code_02095268.h"
 #include "main/code_02000b98.h"
 
-void func_02095118(void *a0, s32 a1, s32 a2, s32 (*a3)(...)) {
-    u8 *p;
-
-    if (a3 != 0) {
-        p = (u8 *) a0 + a1 * a2;
-        try {
-            for (; a1 != 0; a1--) {
-                p -= a2;
-                a3(p);
-            }
-        } catch (...) {
-            func_02095268();
+void func_02094ec4(void *a0, u8 *a1, s32 a2, s32 (*a3)(...)) {
+    try {
+        while (a1 > (u8 *) a0) {
+            a1 -= a2;
+            a3(a1);
         }
-    }
-}
-
-void func_02095088(void *a0, u32 a1, u32 a2, void (*a3)(void *)) {
-    u8 *p;
-
-    if (a3 != 0) {
-        p = (u8 *) a0 + a1 * a2;
-        try {
-            for (; a1 != 0; a1--) {
-                p -= a2;
-                a3(p);
-            }
-        } catch (...) {
-            try {
-                while (--a1 != 0) {
-                    p -= a2;
-                    a3(p);
-                }
-            } catch (...) {
-                func_02095268();
-            }
-            throw;
-        }
-    }
-}
-
-void func_02094fd8(void *a0, s32 a1, s32 a2, s32 (*a3)(...), s32 (*a4)(...)) {
-    u8 *p;
-
-    if (a3 == 0) {
-        return;
-    }
-    if (a4 != 0) {
-        p = (u8 *) a0;
-        try {
-            for (; a1 != 0; a1--) {
-                a3(p);
-                p += a2;
-            }
-        } catch (...) {
-            func_02094ec4(a0, p, a2, a4);
-            throw;
-        }
-    } else {
-        for (; a1 != 0; a1--) {
-            a3(a0);
-            a0 = (u8 *) a0 + a2;
-        }
+    } catch (...) {
+        func_02095268();
     }
 }
 
@@ -104,13 +50,68 @@ void *func_02094f20(s32 a0, s32 a1, s32 a2, s32 (*a3)(...), s32 (*a4)(...)) {
     return v1 + a2;
 }
 
-void func_02094ec4(void *a0, u8 *a1, s32 a2, s32 (*a3)(...)) {
-    try {
-        while (a1 > (u8 *) a0) {
-            a1 -= a2;
-            a3(a1);
+void func_02094fd8(void *a0, s32 a1, s32 a2, s32 (*a3)(...), s32 (*a4)(...)) {
+    u8 *p;
+
+    if (a3 == 0) {
+        return;
+    }
+    if (a4 != 0) {
+        p = (u8 *) a0;
+        try {
+            for (; a1 != 0; a1--) {
+                a3(p);
+                p += a2;
+            }
+        } catch (...) {
+            func_02094ec4(a0, p, a2, a4);
+            throw;
         }
-    } catch (...) {
-        func_02095268();
+    } else {
+        for (; a1 != 0; a1--) {
+            a3(a0);
+            a0 = (u8 *) a0 + a2;
+        }
     }
 }
+
+void func_02095088(void *a0, u32 a1, u32 a2, void (*a3)(void *)) {
+    u8 *p;
+
+    if (a3 != 0) {
+        p = (u8 *) a0 + a1 * a2;
+        try {
+            for (; a1 != 0; a1--) {
+                p -= a2;
+                a3(p);
+            }
+        } catch (...) {
+            try {
+                while (--a1 != 0) {
+                    p -= a2;
+                    a3(p);
+                }
+            } catch (...) {
+                func_02095268();
+            }
+            throw;
+        }
+    }
+}
+
+void func_02095118(void *a0, s32 a1, s32 a2, s32 (*a3)(...)) {
+    u8 *p;
+
+    if (a3 != 0) {
+        p = (u8 *) a0 + a1 * a2;
+        try {
+            for (; a1 != 0; a1--) {
+                p -= a2;
+                a3(p);
+            }
+        } catch (...) {
+            func_02095268();
+        }
+    }
+}
+

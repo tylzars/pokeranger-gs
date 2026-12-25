@@ -195,16 +195,6 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5d18() {
     mUnk_2400 = 6;
 }
 
-void CMultiPlayPartnerSelectScene::func_ov026_020d5f54(s32 a1) {
-    s32 v1;
-    s32 v2;
-
-    v1 = a1 == 0;
-    func_02016d6c((Unk02016c84Y *) &mUnk_10, 0, 0xe, v1);
-    v2 = a1 == 1;
-    func_02016d6c((Unk02016c84Y *) &mUnk_10, 0, 0xf, v2);
-}
-
 void CMultiPlayPartnerSelectScene::func_ov026_020d5d28(s32 a1) {
     s32 v1;
     s32 v2;
@@ -242,6 +232,16 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5d28(s32 a1) {
         GX_SetVisiblePlane(0x1a);
     }
     ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d5964();
+}
+
+void CMultiPlayPartnerSelectScene::func_ov026_020d5f54(s32 a1) {
+    s32 v1;
+    s32 v2;
+
+    v1 = a1 == 0;
+    func_02016d6c((Unk02016c84Y *) &mUnk_10, 0, 0xe, v1);
+    v2 = a1 == 1;
+    func_02016d6c((Unk02016c84Y *) &mUnk_10, 0, 0xf, v2);
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d5f98(s32 a1) {

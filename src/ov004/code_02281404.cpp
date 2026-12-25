@@ -96,19 +96,6 @@ void ReleaseEditAddrKeyboard(TaskEntry *a0) {
     FreeExpHeapBlockAndClearPointer(&gEditAddrKeyboard);
 }
 
-void ReleaseValueRecordsRequest(s32 a0) {
-    struct Unkov004_022814c4_2 *v1;
-
-    func_ov004_02278f50();
-    if (a0 != 0) {
-        v1 = data_ov004_022f19a4.mUnk_04;
-        if (v1->mUnk_116 == 0 && data_ov004_022f19a4.mUnk_00 == 1) {
-            WriteApWorkFromAossResult(v1->mUnk_117);
-        }
-    }
-    FreeExpHeapBlockAndClearPointer(&data_ov004_022f19a4.mUnk_04);
-}
-
 void func_ov004_022814c4(void) {
     s32 v3;
     s32 v5;
@@ -148,6 +135,19 @@ void func_ov004_022814c4(void) {
         return;
     }
     func_020793c0();
+}
+
+void ReleaseValueRecordsRequest(s32 a0) {
+    struct Unkov004_022814c4_2 *v1;
+
+    func_ov004_02278f50();
+    if (a0 != 0) {
+        v1 = data_ov004_022f19a4.mUnk_04;
+        if (v1->mUnk_116 == 0 && data_ov004_022f19a4.mUnk_00 == 1) {
+            WriteApWorkFromAossResult(v1->mUnk_117);
+        }
+    }
+    FreeExpHeapBlockAndClearPointer(&data_ov004_022f19a4.mUnk_04);
 }
 
 s32 func_ov004_02281624(void) {

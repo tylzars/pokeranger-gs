@@ -14,6 +14,44 @@
 
 #include "code_0206e12c.h"
 
+void func_02070068(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
+    NNSSndStrmPlayer *v2 = (NNSSndStrmPlayer *) a5;
+    struct Unk020702e4 *v1;
+    s32 i;
+    Unk0206fe40 *v3;
+
+    if (v2->mCommandCount >= 2) {
+        v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&data_020c5cc0, 0);
+        while (v1) {
+            if ((void *) v1->mUnk_08 == v2) {
+                break;
+            }
+            v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&data_020c5cc0, v1);
+        }
+        for (i = 0; i < v1->mUnk_10; i++) {
+            MI_CpuFill8(v1->mUnk_14[i], 0, v1->mUnk_2c);
+        }
+        NNS_FndRemoveListObject(&data_020c5cc0, v1);
+        v2->mCommandCount--;
+        FreeCommandBuffer((LoadCommand *) v1);
+    }
+    v1 = (struct Unk020702e4 *) AllocLoadCommand();
+    v1->mUnk_08 = (struct Unk020702e4B *) v2;
+    v1->mUnk_0c = a0;
+    v1->mUnk_10 = a1;
+    for (i = 0; i < a1; i++) {
+        v1->mUnk_14[i] = (u8 *) a2[i];
+    }
+    v1->mUnk_2c = a3;
+    v3 = &data_020c57e0;
+    if (a0 == 0 && data_020c5630.mUnk_04) {
+        v3 = data_020c5630.mUnk_04;
+    }
+    v2->mCommandCount++;
+    NNS_FndAppendListObject(&v3->mUnk_4e0, v1);
+    OS_WakeupThread(&v3->mUnk_4c0);
+}
+
 void func_020701a0(NNSSndStrmPlayer *a0) {
     struct Unk020701a0Z b8;
     struct Unk020701a0Z b0;
@@ -56,44 +94,6 @@ void func_020701a0(NNSSndStrmPlayer *a0) {
         a0->mUnk_110_4 = FALSE;
     }
     a0->mUnk_110_5 = FALSE;
-}
-
-void func_02070068(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
-    NNSSndStrmPlayer *v2 = (NNSSndStrmPlayer *) a5;
-    struct Unk020702e4 *v1;
-    s32 i;
-    Unk0206fe40 *v3;
-
-    if (v2->mCommandCount >= 2) {
-        v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&data_020c5cc0, 0);
-        while (v1) {
-            if ((void *) v1->mUnk_08 == v2) {
-                break;
-            }
-            v1 = (struct Unk020702e4 *) NNS_FndGetNextListObject(&data_020c5cc0, v1);
-        }
-        for (i = 0; i < v1->mUnk_10; i++) {
-            MI_CpuFill8(v1->mUnk_14[i], 0, v1->mUnk_2c);
-        }
-        NNS_FndRemoveListObject(&data_020c5cc0, v1);
-        v2->mCommandCount--;
-        FreeCommandBuffer((LoadCommand *) v1);
-    }
-    v1 = (struct Unk020702e4 *) AllocLoadCommand();
-    v1->mUnk_08 = (struct Unk020702e4B *) v2;
-    v1->mUnk_0c = a0;
-    v1->mUnk_10 = a1;
-    for (i = 0; i < a1; i++) {
-        v1->mUnk_14[i] = (u8 *) a2[i];
-    }
-    v1->mUnk_2c = a3;
-    v3 = &data_020c57e0;
-    if (a0 == 0 && data_020c5630.mUnk_04) {
-        v3 = data_020c5630.mUnk_04;
-    }
-    v2->mCommandCount++;
-    NNS_FndAppendListObject(&v3->mUnk_4e0, v1);
-    OS_WakeupThread(&v3->mUnk_4c0);
 }
 
 static inline void func_0206ffcc_inline(void) {

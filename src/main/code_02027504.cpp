@@ -1024,10 +1024,6 @@ void func_02027848(UnkStruct_020287f4 *a0, struct Unk02027a38B *a1, struct Unk02
     a0->mUnk_80[v3] = 3;
 }
 
-void CEnvEffectEmitterBase::func_v16(s32 a1) {
-    mUnk_1c = a1;
-}
-
 void func_02027a38(struct Unk02027a38 *a0, struct Unk02027a38B *a1, struct Unk02027a38C *a2) {
     s32 i;
     u16 v1;
@@ -1100,6 +1096,10 @@ void func_02027a38(struct Unk02027a38 *a0, struct Unk02027a38B *a1, struct Unk02
     }
     a0->mUnk_3a0[i] = v3;
     a0->mUnk_3f0++;
+}
+
+void CEnvEffectEmitterBase::func_v16(s32 a1) {
+    mUnk_1c = a1;
 }
 
 void func_02027cac(struct Unk02022d24Z *a0, s32 a1) {

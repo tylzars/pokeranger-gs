@@ -26,6 +26,48 @@
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
 
+void CRetryScene::func_v10() {
+    CRetryScene *a0 = this;
+    s32 v1;
+    s32 v2;
+
+    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_6;
+    data_020bd32c.func_0205bd10();
+    data_020b617c.func_02021814();
+    data_020b4da4.func_0201c65c(1, 0, 1);
+    func_0200910c(&data_020aa770, 0x100010e);
+    func_0200910c(&data_020aa770, 0x10000eb);
+    func_0200910c(&data_020aa770, 0x10000e8);
+    data_020b617c.func_02021c8c();
+    data_020aa7a0.func_02009db0();
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
+    struct Unk0200a910 b0;
+    func_0200a894((struct Unk0200a910 *) &b0);
+    b0.mUnk_00 = 4;
+    b0.func_0200a8b8(&b0.mUnk_04, 0xb72, 0);
+    b0.func_0200a8b8(&b0.mUnk_20, 0xb71, 0);
+    b0.func_0200a8b8(&b0.mUnk_3c, 0xb73, 0);
+    DC_StoreAll();
+    b0.func_0200a910(0, 0, 0);
+    b0.func_0200a988(0, 0, 0);
+    b0.func_0200aa00(0, 0, 0);
+    b0.func_0200a8e0();
+    b0.func_0200a8f0();
+    b0.func_0200a900();
+    v2 = v1 != 0 ? 5 : 0;
+    a0->mUnk_10 = v2;
+    a0->mUnk_14 = 0x25;
+    a0->mUnk_18 = 0;
+}
+
+void CRetryScene::func_v12() {
+    func_0201da34((s32) &data_020b4da4);
+    func_02009094(&data_020aa770);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
+}
+
 s32 CRetryScene::func_v2() {
     UnkStruct_020b4da4 *v1 = &data_020b4da4;
     s32 v2;
@@ -127,48 +169,6 @@ s32 CRetryScene::func_v2() {
             break;
     }
     return -2;
-}
-
-void CRetryScene::func_v10() {
-    CRetryScene *a0 = this;
-    s32 v1;
-    s32 v2;
-
-    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_6;
-    data_020bd32c.func_0205bd10();
-    data_020b617c.func_02021814();
-    data_020b4da4.func_0201c65c(1, 0, 1);
-    func_0200910c(&data_020aa770, 0x100010e);
-    func_0200910c(&data_020aa770, 0x10000eb);
-    func_0200910c(&data_020aa770, 0x10000e8);
-    data_020b617c.func_02021c8c();
-    data_020aa7a0.func_02009db0();
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    struct Unk0200a910 b0;
-    func_0200a894((struct Unk0200a910 *) &b0);
-    b0.mUnk_00 = 4;
-    b0.func_0200a8b8(&b0.mUnk_04, 0xb72, 0);
-    b0.func_0200a8b8(&b0.mUnk_20, 0xb71, 0);
-    b0.func_0200a8b8(&b0.mUnk_3c, 0xb73, 0);
-    DC_StoreAll();
-    b0.func_0200a910(0, 0, 0);
-    b0.func_0200a988(0, 0, 0);
-    b0.func_0200aa00(0, 0, 0);
-    b0.func_0200a8e0();
-    b0.func_0200a8f0();
-    b0.func_0200a900();
-    v2 = v1 != 0 ? 5 : 0;
-    a0->mUnk_10 = v2;
-    a0->mUnk_14 = 0x25;
-    a0->mUnk_18 = 0;
-}
-
-void CRetryScene::func_v12() {
-    func_0201da34((s32) &data_020b4da4);
-    func_02009094(&data_020aa770);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
 }
 
 void CRetryScene::func_v3() {

@@ -38,6 +38,30 @@
 #include "ov018/code_020d00c0.h"
 
 u8 data_ov018_020d594c[16] = "InitGraphics";
+CStylerCustomScene::CStylerCustomScene() {
+    mUnk_23b8 = &data_020b617c;
+    mUnk_23bc = &data_020aa770;
+    mUnk_23b8->func_02021d7c();
+    if (data_020bd32c.func_0205c3a4(0x21) == 0) {
+        mUnk_2428 = 0;
+        mUnk_242c = 0;
+        mUnk_2430 = 0;
+        mUnk_2458 = 0;
+        mUnk_245c = 0;
+        mUnk_2460 = 0;
+    } else {
+        mUnk_23b8->func_02021968(0x31);
+        mUnk_23b8->func_02021b1c(0x30, 0x1e);
+        mUnk_2428 = 1;
+        mUnk_242c = 0;
+        mUnk_2430 = 0;
+        mUnk_2434 = 0;
+        mUnk_2458 = 0;
+        mUnk_245c = 0;
+        mUnk_2460 = 0;
+    }
+}
+
 void CStylerCustomScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
@@ -143,30 +167,6 @@ void CStylerCustomScene::func_v9() {
 s32 func_02021d7c(...);
 s32 func_02021968(...);
 s32 func_02021b1c(...);
-
-CStylerCustomScene::CStylerCustomScene() {
-    mUnk_23b8 = &data_020b617c;
-    mUnk_23bc = &data_020aa770;
-    mUnk_23b8->func_02021d7c();
-    if (data_020bd32c.func_0205c3a4(0x21) == 0) {
-        mUnk_2428 = 0;
-        mUnk_242c = 0;
-        mUnk_2430 = 0;
-        mUnk_2458 = 0;
-        mUnk_245c = 0;
-        mUnk_2460 = 0;
-    } else {
-        mUnk_23b8->func_02021968(0x31);
-        mUnk_23b8->func_02021b1c(0x30, 0x1e);
-        mUnk_2428 = 1;
-        mUnk_242c = 0;
-        mUnk_2430 = 0;
-        mUnk_2434 = 0;
-        mUnk_2458 = 0;
-        mUnk_245c = 0;
-        mUnk_2460 = 0;
-    }
-}
 
 CStylerCustomScene::~CStylerCustomScene() {}
 

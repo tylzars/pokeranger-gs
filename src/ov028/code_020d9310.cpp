@@ -316,17 +316,6 @@ void CDemoContinueState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     mUnk_04 = 0;
 }
 
-void CDemoContinueState::func_v5(struct Unkov028_020d8fd8Z *a1) {
-    func_ov028_020d9e38(a1);
-}
-
-void CDemoContinueState::func_v3() {
-    if (mUnk_10 == 0) {
-        return;
-    }
-    data_020b4da4.func_0201dd18();
-}
-
 void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
     Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     s32 v1 __attribute__((aligned(4)));
@@ -412,6 +401,17 @@ void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             break;
     }
     data_020b4da4.func_0201d5b4();
+}
+
+void CDemoContinueState::func_v5(struct Unkov028_020d8fd8Z *a1) {
+    func_ov028_020d9e38(a1);
+}
+
+void CDemoContinueState::func_v3() {
+    if (mUnk_10 == 0) {
+        return;
+    }
+    data_020b4da4.func_0201dd18();
 }
 
 void CDemoContinueState::func_v4() {

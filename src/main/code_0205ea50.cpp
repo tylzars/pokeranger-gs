@@ -45,6 +45,11 @@ u8 data_020bd4e8[28];
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
+void func_0205ea50(s32 a0, s32 a1) {
+    func_0205bd10_inline()->mUnk_1dbc = func_02003234(-1);
+    func_0205bd10_inline()->mUnk_1af4 = a1 ^ func_0205bd10_inline()->mUnk_1dbc;
+}
+
 void Unk020bd32c::func_0205eaa0(s32 a1) {
     func_0205bd10_inline()->mUnk_1dc8 = func_02003234(-1);
     func_0205bd10_inline()->mUnk_34 = a1 ^ func_0205bd10_inline()->mUnk_1dc8;
@@ -75,11 +80,6 @@ static inline void func_0205ee54_inline(void) {
     v1->mUnk_02 = v2 & ~0x180;
     v2 = (((v2 >> 7) & 3) + 1) & 3;
     func_0205ec58_inline(v2);
-}
-
-void func_0205ea50(s32 a0, s32 a1) {
-    func_0205bd10_inline()->mUnk_1dbc = func_02003234(-1);
-    func_0205bd10_inline()->mUnk_1af4 = a1 ^ func_0205bd10_inline()->mUnk_1dbc;
 }
 
 s32 Unk020bd32c::func_0205eb40() {

@@ -16,13 +16,6 @@
 
 MessageBox *gMessageBox;
 
-void InitMultiBootParent(u8 *a0) {
-    data_ov004_022f1aa0 = (struct Unkov004_022f1aa0 *) a0;
-    func_ov004_022939c8(&data_ov004_022f1aa0->mUnk_1b160);
-    data_ov004_022f1aa0->mUnk_1b140 = 0;
-    data_ov004_022f1aa0->mUnk_1b144 = 0;
-}
-
 void AdvanceMessageBoxRelease(TaskEntry *task, void *arg) {
     s32 i;
 
@@ -38,3 +31,11 @@ void AdvanceMessageBoxRelease(TaskEntry *task, void *arg) {
     func_ov004_0229895c(1, task);
     FreeExpHeapBlockAndClearPointer(&gMessageBox);
 }
+
+void InitMultiBootParent(u8 *a0) {
+    data_ov004_022f1aa0 = (struct Unkov004_022f1aa0 *) a0;
+    func_ov004_022939c8(&data_ov004_022f1aa0->mUnk_1b160);
+    data_ov004_022f1aa0->mUnk_1b140 = 0;
+    data_ov004_022f1aa0->mUnk_1b144 = 0;
+}
+
