@@ -1069,9 +1069,19 @@ libs/NitroSDK/fs/src/code_0207c77c.c:
     .text       start:0x0207c77c end:0x0207cd2c
 
 // provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207cd2c.c:
+    complete
+    .text       start:0x0207cd2c end:0x0207cdb0
+
+// provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207cdb0.c:
     complete
     .text       start:0x0207cdb0 end:0x0207cee0
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207cee0.c:
+    complete
+    .text       start:0x0207cee0 end:0x0207d12c
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/archive_load_and_table_reading.c:
@@ -1084,9 +1094,19 @@ libs/NitroSDK/fs/src/code_0207d19c.c:
     .text       start:0x0207d19c end:0x0207d490
 
 // provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207d490.c:
+    complete
+    .text       start:0x0207d490 end:0x0207d4d8
+
+// provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207d4d8.c:
     complete
     .text       start:0x0207d4d8 end:0x0207d68c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207d68c.c:
+    complete
+    .text       start:0x0207d68c end:0x0207d6d4
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/file_archive_access_7.c:
@@ -1119,6 +1139,11 @@ libs/NitroSDK/fs/src/code_0207d8a8.c:
     .text       start:0x0207d8a8 end:0x0207d9f0
 
 // provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207d9f0.c:
+    complete
+    .text       start:0x0207d9f0 end:0x0207da0c
+
+// provisional: file name and boundaries
 libs/NitroSDK/fs/src/overlay_rom_loader.c:
     complete
     .text       start:0x0207da0c end:0x0207da70
@@ -1132,6 +1157,11 @@ libs/NitroSDK/fs/src/code_0207da70.c:
 libs/NitroSDK/fs/src/code_0207db68.c:
     complete
     .text       start:0x0207db68 end:0x0207dcf4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207dcf4.c:
+    complete
+    .text       start:0x0207dcf4 end:0x0207de7c
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207de7c.c:
