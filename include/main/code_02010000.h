@@ -114,7 +114,8 @@ struct UnkStruct_020126e4 {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ u8 pad_30[0x18];
     /* 48 */ s32 mUnk_48;
-    /* 4c */ u8 pad_4c[0x3c];
+    /* 4c */ u8 pad_4c[0x38];
+    /* 84 */ s32 mUnk_84;
     /* 88 */ s32 mUnk_88;
     /* 8c */ s32 mUnk_8c;
 };

@@ -57,13 +57,18 @@ struct Unkov003_020f37b8V {
 
 struct Unkov003_020f37b8T data_ov003_02122194[1];
 
-// non-matching: size, frame
+static inline struct Unkov003_020f360cY *func_ov003_020f37b8_inline() {
+    for (s32 i = 0; i < data_ov003_02122160; i++) {
+        if ((u32) (data_ov003_02122164[i].mUnk_04 << 0x1f) >> 0x1f == 0) {
+            return &data_ov003_02122164[i];
+        }
+    }
+    return 0;
+}
+
+// non-matching: size
 struct Unkov003_020f37b8V *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, struct Unkov003_020f37b8Z *a3, FN **a4) {
-    s32 v1;
     struct Unkov003_020f360cY *v2;
-    s32 v3;
-    struct Unkov003_020f360cY *v4;
-    struct Unkov003_020f360cY *v5;
     struct Unkov003_020f37b8V *v6;
     struct Unkov003_020f37b8W *v7;
     s32 v8;
@@ -74,21 +79,7 @@ struct Unkov003_020f37b8V *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, struct Un
     s32 v13;
     s32 v14;
 
-    v1 = data_ov003_02122160;
-    v2 = 0;
-    v3 = 0;
-    if (v1 > 0) {
-        v4 = data_ov003_02122164;
-        v5 = v4;
-        do {
-            if ((u32) (v5->mUnk_04 << 0x1f) >> 0x1f == 0) {
-                v2 = &v4[v3];
-                break;
-            }
-            v3++;
-            v5++;
-        } while (v3 < v1);
-    }
+    v2 = func_ov003_020f37b8_inline();
     v6 = (struct Unkov003_020f37b8V *) func_02012934((struct Unk02012934B *) a0, (struct Unk02012934_2 *) v2, 0);
     ((UnkVirtuals *) v6)->func_v26();
     v6->mUnk_1e6 = a3->mUnk_04;

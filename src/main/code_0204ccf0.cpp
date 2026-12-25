@@ -1,3 +1,4 @@
+#include "main/code_0205ea50.h"
 #include "main/code_0204ccf0.h"
 #include "main/code_02000b98.h"
 #include "main/code_02008470.h"
@@ -273,102 +274,82 @@ extern u8 data_020a7cfc[];
 extern u8 data_020a7d68[];
 extern u8 data_020a7dbc[];
 
-// non-matching: size
+// non-matching: size, frame
 void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-
-    v1 = *(s32 *) ((u8 *) a0 + 0x29c);
-    v2 = *(s32 *) ((u8 *) v1 + 0x22d0);
-    if (v2 == 0) {
+    CCommuFieldUpperNormal *self = (CCommuFieldUpperNormal *) a0;
+    struct Unk0201a6e0 *object = *(struct Unk0201a6e0 **) ((u8 *) self->mUnk_29c + 0x22d0);
+    if (object == 0) {
         return;
     }
     if (a2 < 0) {
         if (a1 > 0) {
-            func_02016878((struct Unk02016750 *) v1, 1, data_020a7d38[(s32) a1], 0);
-            func_0201a6e0((struct Unk0201a6e0 *) v2, *(s32 *) ((u8 *) data_020a7cf0 + (a1 - 1 << 2)));
-            v3 = 0;
-            v4 = data_020a7d48[(s32) a1];
-            do {
-                func_02016d6c((struct Unk02016c84Y *) *(s32 *) ((u8 *) a0 + 0x29c), 1, v4 + v3, 0);
-                v3++;
-            } while (v3 < 3);
-            v5 = 0;
-            v6 = *(s32 *) ((u8 *) data_020a7d68 + ((s32) a1 << 2));
-            do {
-                func_02016d6c((struct Unk02016c84Y *) *(s32 *) ((u8 *) a0 + 0x29c), 1, v6 + v5, 0);
-                v5++;
-            } while (v5 < 3);
+            func_02016878((struct Unk02016750 *) self->mUnk_29c, 1, data_020a7d38[a1], 0);
+            func_0201a6e0(object, ((s32 *) data_020a7cf0)[a1 - 1]);
+            s32 base = data_020a7d48[a1];
+            for (s32 i = 0; i < 3; i++) {
+                func_02016d6c((struct Unk02016c84Y *) self->mUnk_29c, 1, base + i, 0);
+            }
+            s32 base2 = ((s32 *) data_020a7d68)[a1];
+            for (s32 j = 0; j < 3; j++) {
+                func_02016d6c((struct Unk02016c84Y *) self->mUnk_29c, 1, base2 + j, 0);
+            }
             return;
         }
     } else if (a1 > 0) {
-        func_0201a6e0((struct Unk0201a6e0 *) v2, *(s32 *) ((u8 *) data_020a7cfc + (a1 - 1 << 2)));
-        ((CCommuFieldUpperNormal *) a0)->func_0204e110(a2, *(s32 *) ((u8 *) data_020a7d68 + ((s32) a1 << 2)), 0x1e);
+        func_0201a6e0(object, ((s32 *) data_020a7cfc)[a1 - 1]);
+        self->func_0204e110(a2, ((s32 *) data_020a7d68)[a1], 0x1e);
     } else {
-        ((CCommuFieldUpperNormal *) a0)->func_0204e110(a2, 0x27, 0xf);
+        self->func_0204e110(a2, 0x27, 0xf);
     }
-    func_0204e1cc((struct Unk0204e1ccY *) a0, a2, data_020a7d48[(s32) a1]);
-    v7 = *(s32 *) ((u8 *) a0 + 4);
-    v8 = ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v7) + 0x74))(v7);
-    v9 = -1;
-    v10 = -1;
+    self->func_0204e1cc(a2, data_020a7d48[a1]);
+    s32 result = ((UnkVirtuals *) self->mUnk_04)->func_v29();
+    s32 message = -1;
+    s32 index = -1;
     switch (a1) {
         case 0:
-            v9 = v8;
-            v10 = v8;
+            index = result;
+            message = result;
             break;
         case 1:
         case 2:
         case 3:
-            v10 = a2;
-            v9 = (s32) a2 + ((s32) a1 << 2);
+            index = a2;
+            message = a2 + a1 * 4;
             break;
     }
-    if (v9 >= 0) {
-        v9 = *(s32 *) ((u8 *) data_020a7dbc + (v9 << 2));
+    if (message >= 0) {
+        message = ((s32 *) data_020a7dbc)[message];
     }
-    if (v9 >= 0 && v9 >= 0) {
-        func_0201a6e0((struct Unk0201a6e0 *) v2, v9);
+    if (message >= 0 && message >= 0) {
+        func_0201a6e0(object, message);
     }
-    if (a1 > 0) {
-        if (v10 < 0) {
-            return;
-        }
-        v11 = (s32) a0 + ((s32) a1 << 2);
-        *(s32 *) ((u8 *) *(s32 *) ((u8 *) v11 + 0xc) + 0xb0) = v10;
-        v12 = *(u8 *) ((u8 *) ((u8 *) &data_020b8878) + ((s32) a2 & 0xff) * 0x224 + 0xa);
-        if (v12 != *(s32 *) ((u8 *) v11 + 0x170)) {
-            *(s32 *) ((u8 *) v11 + 0x170) = v12;
-            v11 = v12 == 0 ? v10 : v10 + 4;
-            NNS_GfdRegisterNewVramTransferTask(0x1e, v10 + 2 << 5, (void *) ((s32) a0 + 0x184 + (v11 << 5)), 0x20);
+    if (a1 > 0 && index >= 0) {
+        struct Unk020b8878 *info = &data_020b8878[(u8) a2];
+        *(s32 *) ((u8 *) self->mUnk_0c[a1] + 0xb0) = index;
+        s32 kind = info->mUnk_0a;
+        if (kind != self->mUnk_170[a1]) {
+            self->mUnk_170[a1] = kind;
+            NNS_GfdRegisterNewVramTransferTask(0x1e, (index + 2) << 5,
+                                               self->mUnk_184 + ((kind == 0 ? index : index + 4) << 5), 0x20);
         }
     }
-    if (v10 < 0) {
+    if (index < 0) {
         return;
     }
-    v13 = *(s32 *) ((u8 *) a0 + 4);
-    v14 = 3;
-    if (a1 == 0) {
-        v14 = 2;
+    s32 palette = 0;
+    switch (func_0205eb40(&data_020bd32c)) {
+        case 1:
+            palette = 0;
+            break;
     }
-    func_02016878((struct Unk02016750 *) *(s32 *) ((u8 *) a0 + 0x29c), 1, data_020a7d38[(s32) a1], 0);
-    v15 = a1 == 0 ? (s32) func_02044630((struct Unk0204856c *) v13)
-                  : (s32) ((UnkStruct_020422a4 *) v13)->func_020445fc(v10);
-    func_02016750((struct Unk02016750 *) *(s32 *) ((u8 *) a0 + 0x29c), 1, data_020a7d38[(s32) a1], (void *) v15, 0, v14,
-                  0xb, 0, 0);
+    UnkStruct_020422a4 *owner = self->mUnk_04;
+    s32 count = 3;
+    if (a1 == 0) {
+        count = 2;
+    }
+    func_02016878((struct Unk02016750 *) self->mUnk_29c, 1, data_020a7d38[a1], 0);
+    char *text = a1 == 0 ? (char *) func_02044630((struct Unk0204856c *) owner) : owner->func_020445fc(index);
+    func_02016750((struct Unk02016750 *) self->mUnk_29c, 1, data_020a7d38[a1], text, palette, count, 0xb, 0, 0);
 }
 
 struct Unk0200b8f8 {

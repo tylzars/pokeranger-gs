@@ -2040,7 +2040,7 @@ static inline s32 func_ov002_02104334_inline(struct Unk020031ac a) {
     return func_02003108(a.mUnk_00, a.mUnk_04);
 }
 
-// non-matching: size, frame
+// non-matching: frame, regs, order
 void UnkStruct_0210132c::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5, s32 a6,
                                              s32 a7, s32 a8, s32 a9) {
     CFieldContext *g = a2;
@@ -2055,10 +2055,10 @@ void UnkStruct_0210132c::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk0200
             s64 m = func_ov002_02104334_inline(mUnk_4c);
             s32 x = MUL_FIXED12_ROUNDED(mUnk_4c.mUnk_00, h);
             s32 y = MUL_FIXED12_ROUNDED(mUnk_4c.mUnk_04, h);
-            s64 n = func_ov002_02104334_inline(*p);
-            s32 k = a5 * d;
+            s32 n = func_ov002_02104334_inline(*p);
             s32 z = p->mUnk_00;
             s32 w = p->mUnk_04;
+            s32 k = a5 * d;
             z = MUL_FIXED12_ROUNDED(z, k);
             w = MUL_FIXED12_ROUNDED(w, k);
 
@@ -3196,32 +3196,27 @@ struct Unkov002_02104cdcB {
 
 // non-matching: size, frame
 void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
-    struct Unkov002_02104cdc *v6 = (struct Unkov002_02104cdc *) mUnk_08;
-    s32 v5 = v6->mUnk_870;
     s32 v1 = ((struct Unkov002_02104cdcB *) a1)->mUnk_21bc;
-    s32 v7;
 
-    switch (v5) {
+    switch (mUnk_08->mUnk_870) {
         case 5:
-            ((s32(*)(...)) func_02010968)((void *) mUnk_08,
-                                          (u16) (((v6->mUnk_124 + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
-            ((UnkVirtuals *) mUnk_08)->func_v5(0x200000, 0);
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_870 = 6;
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_878 = 0x14;
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874 = 0;
+            mUnk_08->func_02010968((u16) (((mUnk_08->mUnk_124 + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
+            mUnk_08->func_v5(0x200000, 0);
+            mUnk_08->mUnk_870 = 6;
+            mUnk_08->mUnk_878 = 0x14;
+            mUnk_08->mUnk_874 = 0;
         case 6:
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874 = v1 + ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874;
-            v7 = ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_878;
-            if (((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874 < v7) {
+            mUnk_08->mUnk_874 += v1;
+            if (mUnk_08->mUnk_874 < mUnk_08->mUnk_878) {
                 return;
             }
-            ((UnkVirtuals *) mUnk_08)->func_v5(0x400000, 0);
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_870 = 7;
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_878 = 0x28;
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874 = 0;
+            mUnk_08->func_v5(0x400000, 0);
+            mUnk_08->mUnk_870 = 7;
+            mUnk_08->mUnk_878 = 0x28;
+            mUnk_08->mUnk_874 = 0;
         case 7:
-            if (((struct Unkov002_02104cdc *) mUnk_08)->mUnk_a4 & 2) {
-                switch (((struct Unkov002_02104cdc *) mUnk_08)->mUnk_83c) {
+            if (mUnk_08->mUnk_20.mUnk_84 & 2) {
+                switch (mUnk_08->mUnk_83c) {
                     case 0:
                         data_020b617c.func_020220cc(0xf3, 0x40);
                         break;
@@ -3236,14 +3231,11 @@ void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
                         break;
                 }
                 UnkStruct_02023088 v2;
-                s32 *v3;
                 s16 *v4;
 
                 v2.mUnk_02 = 0xe;
-                v3 = (s32 *) ((UnkVirtuals *) mUnk_08)->func_v11();
-                v2.mUnk_34.mUnk_00 = v3[0];
-                v2.mUnk_34.mUnk_04 = v3[1];
-                v4 = (s16 *) func_020126e4((struct Unk02012214 *) ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_20, 1);
+                *(Unk020031ac *) &v2.mUnk_34 = *mUnk_08->func_v11();
+                v4 = (s16 *) func_020126e4((struct Unk02012214 *) &mUnk_08->mUnk_20, 1);
                 if (v4) {
                     v2.mUnk_34.mUnk_00 += v4[0] << 4;
                     v2.mUnk_34.mUnk_04 += (v4[1] - v4[2]) << 4;
@@ -3252,37 +3244,34 @@ void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
                 ((struct Unkov002_02104cdcB *) a1)->mUnk_10c = 1;
                 ((struct Unkov002_02104cdcB *) a1)->mUnk_110 = 2;
                 ((UnkVirtuals *) mUnk_08)->func_v36();
-                ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_848 = -1;
-                ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_870 = 8;
+                mUnk_08->mUnk_848 = -1;
+                mUnk_08->mUnk_870 = 8;
             }
         case 8:
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874 = v1 + ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874;
-            v7 = ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_878;
-            if (((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874 < v7) {
+            mUnk_08->mUnk_874 += v1;
+            if (mUnk_08->mUnk_874 < mUnk_08->mUnk_878) {
                 return;
             }
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_878 = 0x14;
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874 = 0;
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_870 = 9;
+            mUnk_08->mUnk_878 = 0x14;
+            mUnk_08->mUnk_874 = 0;
+            mUnk_08->mUnk_870 = 9;
         case 9:
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874 = v1 + ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874;
-            v7 = ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_878;
-            if (((struct Unkov002_02104cdc *) mUnk_08)->mUnk_874 < v7) {
+            mUnk_08->mUnk_874 += v1;
+            if (mUnk_08->mUnk_874 < mUnk_08->mUnk_878) {
                 return;
             }
             ((struct Unkov002_02104cdcB *) a1)->mUnk_10c = 0;
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_848 = 0;
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_870 = 0xa;
-            func_ov002_021005e0(mUnk_08);
+            mUnk_08->mUnk_848 = 0;
+            mUnk_08->mUnk_870 = 0xa;
+            mUnk_08->func_ov002_021005e0();
         case 10:
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_870 = 0;
+            mUnk_08->mUnk_870 = 0;
             return;
         default:
-            ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_870 = 0;
+            mUnk_08->mUnk_870 = 0;
             break;
     }
 }
-
 struct Unkov002_0210496cZ {
     /* 00 */ s32 pad_00[5];
     /* 14 */ s32 (*mUnk_14)(...);

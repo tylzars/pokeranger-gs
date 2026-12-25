@@ -28,10 +28,6 @@ static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
 
 // non-matching: size, frame
 void CFieldActor::func_v2(s32 a1) {
-    Unk020031ac v2;
-    Unk020031ac v3;
-    Unk020031ac v4;
-    Unk020031ac v5;
     Unk020031ac v1;
     CFieldContext *v6;
     struct UnkStruct_020126e4B *v7;
@@ -78,6 +74,7 @@ void CFieldActor::func_v2(s32 a1) {
     func_0201046c(a1);
     mUnk_7dc &= ~0x10;
     if (func_ov002_020e9be0_inline(2) && v6->mUnk_1df4 != 0) {
+        Unk020031ac v2;
         if (((UnkStruct_020f8854 *) v6->mUnk_1df4)
                 ->func_ov002_020f88ac(&v1, &mUnk_b0.mUnk_04, 0x7000, 0, &v2, 0, 0, 1)) {
             func_v10(&v2);
@@ -102,8 +99,7 @@ void CFieldActor::func_v2(s32 a1) {
     }
     ((UnkVirtuals *) &mUnk_1d8)->func_v0(a1);
     if (mUnk_5e0.mUnk_04_0) {
-        v3 = func_v2_inline(*func_v11(), *(Unk020031ac *) ((u8 *) this + 0x44));
-        v4 = func_v2_inline(v3, mUnk_7cc);
+        Unk020031ac v4 = func_v2_inline(func_v2_inline(*func_v11(), *(Unk020031ac *) ((u8 *) this + 0x44)), mUnk_7cc);
         mUnk_5e0.func_v10(&v4);
         mUnk_5e0.func_v2(a1);
     }
@@ -148,7 +144,7 @@ void CFieldActor::func_v2(s32 a1) {
         if (mUnk_5b0[i] == 0) {
             continue;
         }
-        v5 = *func_v11();
+        Unk020031ac v5 = *func_v11();
         if (mUnk_5c0[i] >= 0) {
             v7 = func_020126e4((struct Unk02012214 *) &mUnk_20, mUnk_5c0[i]);
             if (v7) {

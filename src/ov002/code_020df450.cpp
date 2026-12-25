@@ -99,7 +99,7 @@ void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
                 } else {
                     pos = *(struct Unk020031ac *) a2;
                 }
-                ((void (*)(...)) func_ov002_020df30c)(a0, data_ov002_0211fa48[i].mUnk_02, *pp, 0);
+                func_ov002_020df30c((struct Unkov002_02126158_4 *) a0, data_ov002_0211fa48[i].mUnk_02, pos, 0);
             }
         }
         sub->mUnk_1b3 = 2;
@@ -164,24 +164,12 @@ static inline BOOL func_ov002_020df760_inline2(u16 a0, s32 a1) {
     return a0 != a1;
 }
 
-static inline s32 func_ov002_020df760_inline(u16 a0) {
-    switch (a0) {
-        case 1:
-            return 1;
-        case 7:
-            return 2;
-        case 10:
-            return 3;
-    }
-    return 0;
-}
-
-// non-matching: pool, regs, order
+// non-matching: regs
 void CFieldToCaptureState::func_v0(Unkov002_020dfaa8Y *a1) {
     CFieldContext *v1;
     Unk020bd32c *v10;
-    struct Unk020df450A *v3;
     Unk020bd32c *v4;
+    s32 j;
     s32 v5;
     struct Unk020b797c *v6;
     u32 v8;
@@ -191,6 +179,7 @@ void CFieldToCaptureState::func_v0(Unkov002_020dfaa8Y *a1) {
     u16 m;
     struct Unkov003_020d1d38W *v2;
     s32 v11;
+    struct Unk020df450A *v3;
 
     v1 = (CFieldContext *) a1;
     v1->mUnk_1f64 = 0xcbaff;
@@ -234,18 +223,29 @@ void CFieldToCaptureState::func_v0(Unkov002_020dfaa8Y *a1) {
     v3->mUnk_1b = 0xff;
     v3->mUnk_1c = 0xff;
     v3->mUnk_1d = 0;
-    v5 = func_ov002_020df760_inline(v1->mUnk_22b8);
     v10 = &data_020bd32c;
-    for (i = 0; i < v10->func_0205cbb4(v5); i++) {
-        v3->mUnk_20[i] = v10->func_0205cc5c(i, v5);
-        v8 = v10->func_0205ccf0(i, v5);
+    v5 = 0;
+    switch (v1->mUnk_22b8) {
+        case 1:
+            v5 = 1;
+            break;
+        case 7:
+            v5 = 2;
+            break;
+        case 10:
+            v5 = 3;
+            break;
+    }
+    for (j = 0; j < v10->func_0205cbb4(v5); j++) {
+        v3->mUnk_20[j] = v10->func_0205cc5c(j, v5);
+        v8 = v10->func_0205ccf0(j, v5);
         v11 = 0;
         if (v8 == 0x58010fff) {
             v11 = 1;
-            v3->mUnk_1b = i;
+            v3->mUnk_1b = j;
         } else if (((v8 >> 16) & 0xfff) == 0x803) {
             v11 = 1;
-            v3->mUnk_1c = i;
+            v3->mUnk_1c = j;
         }
         if (v11) {
             v3->mUnk_1d = data_020bd32c.func_0205c3a4_inline()->mUnk_00_12;

@@ -13,6 +13,7 @@
 #include "main/code_0204f230.h"
 #include "ov003/code_020f12e0.h"
 #include "unk_virtuals.h"
+#include "fx_mtx44.h"
 #include "main/code_02022580.h"
 #include "ov003/code_020f81fc.h"
 #include "ov003/code_020f6994.h"
@@ -871,77 +872,49 @@ void func_ov003_020ef63c(struct Unkov003_020ef63c_2 *a0, u32 a1) {
     func_ov003_020ef740((s32) a0, (s32) a1);
 }
 
+static inline void func_ov003_020ef740_inline(s32 a0, Vec3 a1) {
+    Unk020031ac p;
+    p.mUnk_00 = a1.x;
+    p.mUnk_04 = a1.y;
+    ((UnkVirtuals *) a0)->func_v9(p.mUnk_00, p.mUnk_04);
+}
+
+static inline void func_ov003_020ef740_inline2(s32 a0, const Vec3 &a1) {
+    Vec3 v;
+    v.x = a1.x;
+    v.y = a1.y;
+    v.z = a1.z;
+    func_ov003_020ef740_inline(a0, v);
+}
+
 // non-matching: frame, regs, order
 void func_ov003_020ef740(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s64 v13;
-    s32 v14;
-    u32 v15;
-    s32 v17;
-    u32 v18;
-    s32 v19;
-    s32 v20;
-    s64 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-
     func_ov003_020efbd8((struct Unkov003_020efbd8 *) a0);
     func_ov003_020ef970((struct Unkov003_020ef970_2 *) a0, a1);
     ((s32(*)(...)) func_ov003_020efaf4)(a0, a1);
     ((CCapturePokemon *) a0)->func_ov003_020ef91c(a1);
     ((s32(*)(...)) func_ov003_020f724c)(a0, a1);
     if ((u32) (*(s32 *) ((u8 *) a0 + 0x2c40) << 0x1f) >> 0x1f != 0) {
-        v1 = (s32) a0 + 0x2c3c;
-        ((UnkVirtuals *) v1)->func_v10(((UnkVirtuals *) a0)->func_v11());
-        v2 = (s32) a0 + 0x2c3c;
-        ((UnkVirtuals *) v2)->func_v2(a1);
+        ((UnkVirtuals *) ((u8 *) a0 + 0x2c3c))->func_v10(((UnkVirtuals *) a0)->func_v11());
+        ((UnkVirtuals *) ((u8 *) a0 + 0x2c3c))->func_v2(a1);
     }
-    v3 = (s32) a0 + 0x3e20;
-    v4 = *(s32 *) ((u8 *) a0 + 0x1d4);
-    v5 = *(s32 *) ((u8 *) a0 + 0x1d8);
-    v6 = *(s32 *) ((u8 *) a0 + 0x1dc);
-    ((UnkVirtuals *) v3)->func_v9(v4, v5, v7, v4, v5, v4, v5, v6, v4, v5, v6);
-    v8 = (s32) func_020126e4((struct Unk02012214 *) ((s32) a0 + 0x20), 0);
+    func_ov003_020ef740_inline2(a0 + 0x3e20, *(Vec3 *) ((u8 *) a0 + 0x1d4));
+    s16 *v8 = (s16 *) func_020126e4((struct Unk02012214 *) ((s32) a0 + 0x20), 0);
     if (v8 != 0) {
-        v9 = *(s32 *) ((u8 *) a0 + 0x228);
-        v10 = *(s16 *) ((u8 *) v8) << 4;
-        v11 = *(s16 *) ((u8 *) v8 + 4) << 4;
-        v12 = *(s16 *) ((u8 *) v8 + 2) << 4;
-        v13 = (s64) v10 * v9;
-        v14 = (s32) a0 + 0x6a0;
-        v15 = (s32) v13 + 0x800;
-        v11 = (s64) v11 * v9;
-        v17 = (s32) ((v13 + 0x800) >> 32);
-        v18 = (s32) v11 + 0x800;
-        v19 = (s32) ((v11 + 0x800) >> 32);
-        v20 = v15 >> 0xc;
-        v21 = (s64) v12 * v9;
-        func_0204f2c4((struct Unk0204f2c4X *) (v14 + 0x3000), v20 | (v17 << 0x14), 0,
-                      ((v18 >> 0xc) | (v19 << 0x14)) -
-                          ((u32) ((s32) v21 + 0x800) >> 0xc | (s32) ((v21 + 0x800) >> 32) << 0x14));
+        fx32 scale = *(s32 *) ((u8 *) a0 + 0x228);
+        fx32 x = v8[0] << 4;
+        fx32 z = v8[2] << 4;
+        fx32 y = v8[1] << 4;
+        x = FX_Mul(x, scale);
+        y = FX_Mul(y, scale);
+        z = FX_Mul(z, scale);
+        func_0204f2c4((struct Unk0204f2c4X *) (a0 + 0x36a0), x, 0, y - z);
     }
-    v22 = (s32) a0 + 0x36a0;
-    ((UnkVirtuals *) v22)->func_v0(a1);
-    v23 = (s32) a0 + 0x3a78;
-    ((UnkVirtuals *) v23)->func_v2(a1);
+    ((UnkVirtuals *) ((u8 *) a0 + 0x36a0))->func_v0(a1);
+    ((UnkVirtuals *) ((u8 *) a0 + 0x3a78))->func_v2(a1);
     func_ov003_020f4698((struct Unkov003_020f4698 *) ((s32) a0 + 0x720), a1);
-    v24 = (s32) a0 + 0x3c4c;
-    ((UnkVirtuals *) v24)->func_v2(a1);
-    v25 = (s32) a0 + 0x3e20;
-    ((UnkVirtuals *) v25)->func_v2(a1);
+    ((UnkVirtuals *) ((u8 *) a0 + 0x3c4c))->func_v2(a1);
+    ((UnkVirtuals *) ((u8 *) a0 + 0x3e20))->func_v2(a1);
     func_ov003_020f8668((struct Unkov003_020f8668 *) ((s32) a0 + 0x2fe4), a1);
 }
 

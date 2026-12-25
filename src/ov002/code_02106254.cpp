@@ -1933,53 +1933,58 @@ struct Unkov002_02107f5cZ {
 
 typedef s32 (*FN)(...);
 
-// non-matching: regs, order
+struct Unkov002_02107f5cA {
+    /* 0000 */ u8 pad_00[0x22d8];
+    /* 22d8 */ s32 mUnk_22d8;
+    /* 22dc */ u8 pad_22dc[0x110];
+    /* 23ec */ s32 mUnk_23ec;
+    /* 23f0 */ s32 mUnk_23f0;
+};
+
+struct Unkov002_02107f5cB {
+    /* 00 */ u8 pad_00[0x14];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};
+
+// non-matching: regs, sched
 void func_ov002_02107f5c(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
+    struct Unkov002_02107f5cA *self = (struct Unkov002_02107f5cA *) a0;
+    s32 v1;
     s32 v3;
     s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
     s32 v7;
-    s32 v8;
-    s32 v9;
-    u32 v10;
-    s32 v11;
     s32 v12;
     s32 v13;
     s32 v14;
+    s32 v5;
     s32 v15;
-    s32 v16;
     s32 v17;
     s32 v18;
-    s32 v19;
     s32 v20;
+    u32 v10;
+    s32 count;
+    s32 i;
 
     s32 sp10[8] = {36, 37, 38, 39, 40, 41, 42, 43};
-    v1 = (s32) sp10;
-    v2 = *(s32 *) ((u8 *) a0 + 0x22d8);
+    v2 = self->mUnk_22d8;
     if (v2 == 0) {
         return;
     }
     v3 = (s32) func_0201a5f8((struct Unk0201a5f8Y *) v2, 0xa);
-    v1 = v3 != 0 ? *(s32 *) ((u8 *) ((u8 *) &data_ov002_021260e0)) : 0;
-    if (v1 == 0) {
+    if (v3 == 0 || (v1 = *(s32 *) &data_ov002_021260e0) == 0) {
         return;
     }
-    v4 = *(s32 *) ((u8 *) v1 + 0x1f44);
-    v5 = v4;
-    if (v4 == 0) {
+    v5 = *(s32 *) ((u8 *) v1 + 0x1f44);
+    if (v5 == 0) {
         return;
     }
-    v6 = *(s32 *) ((u8 *) v5 + 0xc);
+    count = *(s32 *) ((u8 *) v5 + 0xc);
     v7 = func_ov002_02108184((CFieldUpperNormal *) a0);
-    v8 = v1;
-    v9 = ((UnkVirtuals *) v8)->func_v11(-1);
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v9) + 0x2c))(v9);
+    ((UnkVirtuals *) ((UnkVirtuals *) v1)->func_v11(-1))->func_v11();
     v10 = 0;
-    for (v11 = 0; v11 < v6; v11++) {
-        v12 = func_02012dd0((struct Unk02012dd0Z *) v5, v11);
+    for (i = 0; i < count; i++) {
+        v12 = func_02012dd0((struct Unk02012dd0Z *) v5, i);
         if (v12 != 0 && (u32) (*(s32 *) ((u8 *) v12 + 4) << 0x1f) >> 0x1f != 0) {
             v13 = *(s32 *) ((u8 *) v12 + 0x58c);
             switch (v13) {
@@ -1992,11 +1997,11 @@ void func_ov002_02107f5c(s32 a0) {
                 default:
                     continue;
             }
-            v15 = (s32) func_0201a5f8((struct Unk0201a5f8Y *) v2, *(s32 *) ((u8 *) sp10 + (v10 << 2)));
-            v16 = *(s32 *) ((u8 *) ((UnkVirtuals *) v12)->func_v11());
-            v17 = (v16 >> 0xc) / v7 + 8 - *(s32 *) ((u8 *) a0 + 0x23ec) + *(s32 *) ((u8 *) v3 + 0x14);
-            v18 = (*(s32 *) ((u8 *) ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v12) + 0x2c))(v12) + 4) >> 0xc) / v7 + 8 -
-                  *(s32 *) ((u8 *) a0 + 0x23f0) + *(s32 *) ((u8 *) v3 + 0x18);
+            v15 = (s32) func_0201a5f8((struct Unk0201a5f8Y *) v2, sp10[v10]);
+            s32 x = *(s32 *) ((u8 *) ((UnkVirtuals *) v12)->func_v11());
+            s32 y = *(s32 *) ((u8 *) ((UnkVirtuals *) v12)->func_v11() + 4);
+            v17 = (x >> 0xc) / v7 + 8 - self->mUnk_23ec + ((struct Unkov002_02107f5cB *) v3)->mUnk_14;
+            v18 = (y >> 0xc) / v7 + 8 - self->mUnk_23f0 + ((struct Unkov002_02107f5cB *) v3)->mUnk_18;
             if (v17 >= 0x69 && v18 >= 4 && v17 <= 0xfd && v18 <= 0x8d) {
                 *(s32 *) ((u8 *) v15 + 4) = 1;
                 func_0201a96c((struct Unk02016fb8X *) v15, v14);
@@ -2005,20 +2010,15 @@ void func_ov002_02107f5c(s32 a0) {
                 v10++;
                 *(s32 *) ((u8 *) v15 + 0x18) = v18;
                 if (v10 >= 8) {
-                    return;
+                    break;
                 }
             }
         }
     }
-    if (v10 >= 8) {
-        return;
-    }
-    v19 = (s32) sp10;
-    do {
-        v20 = (s32) func_0201a5f8((struct Unk0201a5f8Y *) v2, *(s32 *) ((u8 *) v19 + (v10 << 2)));
-        v10++;
+    for (; v10 < 8; v10++) {
+        v20 = (s32) func_0201a5f8((struct Unk0201a5f8Y *) v2, sp10[v10]);
         *(s32 *) ((u8 *) v20 + 4) = 0;
-    } while (v10 < 8);
+    }
 }
 
 s32 func_ov002_02108184(CFieldUpperNormal *a0) {

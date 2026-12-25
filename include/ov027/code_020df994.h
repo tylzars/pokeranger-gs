@@ -3,7 +3,6 @@
 #include "types.h"
 #include "code_0208e290.h"
 
-struct Unkov027_020e00fc;
 class CRangerNetScene;
 
 struct Unkov027_020dfe50C {};
@@ -278,6 +277,6 @@ static inline s32 **func_ov027_020e0b54_inline(s32 *const *a, s32 *const *b, s32
 void func_ov027_020df994(struct Unkov027_020dfe50 *a0, u32 a1);
 void func_ov027_020dff90(u8 *a0);
 void func_ov027_020dffa0(struct Unkov027_020dec64 *a0, u32 a1);
-void func_ov027_020e00fc(struct Unkov027_020e00fc *a0, s32 *a1);
+void func_ov027_020e00fc(struct Unkov027_020dec64 *a0, s32 *const &a1);
 u32 func_ov027_020e02bc(struct Unkov027_020dec64 *a0, u32 a1);
 void func_ov027_020e03cc(void);

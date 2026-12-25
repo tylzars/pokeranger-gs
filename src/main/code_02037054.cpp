@@ -20,80 +20,70 @@ const struct Unk0209bdb8 data_0209c1fc = {2, {0, 0}, 0x1000, -64, 0};
 const struct Unk0209bdd8 data_0209c210 = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
 const struct Unk0209bdd8 data_0209c238 = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
 
+struct Unk02037054A {
+    /* 000 */ u8 pad_00[0x27c];
+    /* 27c */ struct Unk02029298B mUnk_27c[5];
+    /* 330 */ struct Unk020293ecB mUnk_330[1];
+};
+
+static inline void func_02037054_inline2(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
+}
+
+static inline void func_02037054_inline3(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_SCALE = x;
+    reg_G3_MTX_SCALE = y;
+    reg_G3_MTX_SCALE = z;
+}
+
+static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
+    Unk02037054A *draw = (Unk02037054A *) self;
+    u8 *particle = (u8 *) (&self->mUnk_438)[group];
+
+    self->mUnk_41c = (struct Unk02037244X *) particle;
+    for (s32 i = 0; i < (&self->mUnk_3ec)[group]; i++, particle += 0xa4) {
+        reg_G3_MTX_PUSH = 0;
+        u32 life = *(u16 *) particle;
+        if (life != 0) {
+            u32 limit = self->mUnk_9e;
+            if (limit < life) {
+                draw->mUnk_27c[*(u16 *) (particle + 6)].mUnk_18 = limit;
+            } else {
+                draw->mUnk_27c[*(u16 *) (particle + 6)].mUnk_18 = life;
+            }
+            func_020292c4((struct Unk020292c4 *) self,
+                          (struct Unk02029298B_15 *) &draw->mUnk_27c[*(u16 *) (particle + 6)]);
+            MI_SendGXCommand(3, (const void *) self->mUnk_1c, self->mUnk_24);
+            draw->mUnk_330[group].mUnk_0a = *(u16 *) (particle + 0x50);
+            draw->mUnk_330[group].mUnk_08 = *(u16 *) (particle + 0x52);
+            func_02029424((struct Unk02029424 *) self, (struct Unk020293ecB_11 *) &draw->mUnk_330[group], 0);
+            func_02037054_inline2(*(s32 *) (particle + 8), *(s32 *) (particle + 0xc), 0);
+            G3_RotZ(*(s32 *) (particle + 0x30), *(s32 *) (particle + 0x34));
+            func_02037054_inline2(*(s32 *) (particle + 0x10), *(s32 *) (particle + 0x14), 0);
+            func_02037054_inline3(*(s32 *) (particle + 0x64), *(s32 *) (particle + 0x68), 0x1000);
+            MI_SendGXCommand(3, (const void *) self->mUnk_28[group], self->mUnk_3c[group]);
+        }
+        reg_G3_MTX_POP = 1;
+    }
+}
+
 // non-matching: size
 void CEnvEffMassEmitter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    s32 a0 = (s32) this;
-    s32 b1 = (s32) a1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u32 v6;
-    u32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-
-    v1 = b1;
-    if (*(s32 *) ((u8 *) a0 + 0x3c) != 0 && *(s32 *) ((u8 *) a0 + 0x10) == 1) {
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
-        v2 = *(s32 *) ((u8 *) a0 + 0x438);
-        v3 = 0;
-        *(s32 *) ((u8 *) a0 + 0x41c) = v2;
-        v4 = (s32) a0 + 0x27c;
-        v5 = (s32) a0 + 0x330;
-        while (v3 < *(s32 *) ((u8 *) a0 + 0x3ec)) {
-            *(volatile s32 *) 0x4000444 = 0;
-            v6 = *(u16 *) ((u8 *) v2);
-            if (v6 != 0) {
-                v7 = *(u16 *) ((u8 *) a0 + 0x9e);
-                v8 = *(u16 *) ((u8 *) v2 + 6);
-                if (v7 < v6) {
-                    *(s32 *) ((u8 *) a0 + v8 * 0x24 + 0x294) = v7;
-                } else {
-                    *(s32 *) ((u8 *) a0 + v8 * 0x24 + 0x294) = v6;
-                }
-                func_020292c4((struct Unk020292c4 *) a0,
-                              (struct Unk02029298B_15 *) (v4 + *(u16 *) ((u8 *) v2 + 6) * 0x24));
-                MI_SendGXCommand(3, (const void *) *(s32 *) ((u8 *) a0 + 0x1c), *(s32 *) ((u8 *) a0 + 0x24));
-                v9 = v5;
-                *(u16 *) ((u8 *) a0 + 0x1c * 0 + 0x33a) = *(u16 *) ((u8 *) v2 + 0x50);
-                *(u16 *) ((u8 *) a0 + 0x1c * 0 + 0x338) = *(u16 *) ((u8 *) v2 + 0x52);
-                func_02029424((struct Unk020293ecB *) (v9 + 0x1c * 0), 0);
-                v10 = *(s32 *) ((u8 *) v2 + 0xc);
-                *(volatile s32 *) 0x4000470 = *(s32 *) ((u8 *) v2 + 8);
-                *(volatile s32 *) 0x4000470 = v10;
-                *(volatile s32 *) 0x4000470 = 0;
-                G3_RotZ(*(s32 *) ((u8 *) v2 + 0x30), *(s32 *) ((u8 *) v2 + 0x34));
-                v11 = *(s32 *) ((u8 *) v2 + 0x14);
-                *(volatile s32 *) 0x4000470 = *(s32 *) ((u8 *) v2 + 0x10);
-                *(volatile s32 *) 0x4000470 = v11;
-                *(volatile s32 *) 0x4000470 = 0;
-                v12 = *(s32 *) ((u8 *) v2 + 0x68);
-                *(volatile s32 *) 0x400046c = *(s32 *) ((u8 *) v2 + 0x64);
-                *(volatile s32 *) 0x400046c = v12;
-                *(volatile s32 *) 0x400046c = 0x1000;
-                MI_SendGXCommand(3, (const void *) *(s32 *) ((u8 *) a0 + 0x28), *(s32 *) ((u8 *) a0 + 0x3c));
-            }
-            *(volatile s32 *) 0x4000448 = 1;
-            v2 += 0xa4;
-            v3++;
-        }
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+    if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
+        reg_G3_MTX_MODE = 3;
+        reg_G3_MTX_IDENTITY = 0;
+        reg_G3_MTX_MODE = 1;
+        s32 group = 0;
+        func_02037054_inline(this, group);
+        reg_G3_MTX_MODE = 3;
+        reg_G3_MTX_IDENTITY = 0;
+        reg_G3_MTX_MODE = 1;
     }
-    v13 = v1;
-    if (v13 == 0) {
-        return;
+    if (a1 != 0) {
+        (**a1)(a1);
     }
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v13)))(v13);
 }
 
 void CEnvEffMassEmitter::func_v19() {

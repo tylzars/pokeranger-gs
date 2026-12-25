@@ -187,93 +187,83 @@ void func_ov023_020d5194(struct Unkov023_020d5194 *a0) {
 
 typedef s32 (*FN)(...);
 
-// non-matching: size, frame
-void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, u8 a3[]) {
-    s32 v1 __attribute__((aligned(4)));
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+struct Unkov023_020d5214D {
+    /* 0 */ void *mUnk_00;
+    /* 4 */ u8 pad_04[0x8];
+    /* c */ s32 mUnk_0c;
+};
 
-    *(s32 *) ((u8 *) a0 + 0x2d5c) = a1;
-    *(s32 *) ((u8 *) a0 + 0x2d48) = a2;
-    *(s32 *) ((u8 *) a0 + 0x204) = *(s32 *) ((u8 *) a3);
-    *(s32 *) ((u8 *) a0 + 0x208) = *(s32 *) ((u8 *) a3 + 4);
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) a0) + 0x28))(a0, (s32) a3);
-    *(s32 *) ((u8 *) a0 + 0x2d60) = 0;
-    *(s32 *) ((u8 *) a0 + 0x1d8) = 0;
-    *(s32 *) ((u8 *) a0 + 0x200) = 0;
-    if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x2d48) + 0xc) >= 0) {
-        *(s32 *) ((u8 *) a0 + 0x2d64) = 0x10000;
-        v1 = 0x4000;
+struct Unkov023_020d5214S : public CActor {
+    /* 01d4 */ s32 mUnk_1d4;
+    /* 01d8 */ u32 mUnk_1d8;
+    /* 01dc */ u8 pad_1dc[0x24];
+    /* 0200 */ s32 mUnk_200;
+    /* 0204 */ Unk020031ac mUnk_204;
+    /* 020c */ u8 pad_20c[0x130];
+    /* 033c */ CActor mUnk_33c[22];
+    /* 2b74 */ CActor mUnk_2b74;
+    /* 2d48 */ struct Unkov023_020d5214D *mUnk_2d48;
+    /* 2d4c */ u8 pad_2d4c[0x4];
+    /* 2d50 */ s32 mUnk_2d50;
+    /* 2d54 */ u8 pad_2d54[0x8];
+    /* 2d5c */ CActor *mUnk_2d5c;
+    /* 2d60 */ s32 mUnk_2d60;
+    /* 2d64 */ s32 mUnk_2d64;
+    /* 2d68 */ s32 mUnk_2d68;
+    /* 2d6c */ s32 mUnk_2d6c;
+    /* 2d70 */ s32 mUnk_2d70;
+};
+
+void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3) {
+    Unkov023_020d5214S *self = (Unkov023_020d5214S *) a0;
+    u16 angle;
+
+    self->mUnk_2d5c = (CActor *) a1;
+    self->mUnk_2d48 = (struct Unkov023_020d5214D *) a2;
+    self->mUnk_204 = a3;
+    self->func_v10(&a3);
+    self->mUnk_2d60 = 0;
+    self->mUnk_1d8 = 0;
+    self->mUnk_200 = 0;
+    if (self->mUnk_2d48->mUnk_0c < 0) {
+        angle = 0xc000;
+        self->mUnk_2d64 = angle - 0x1c000;
     } else {
-        v1 = 0xc000;
-        *(s32 *) ((u8 *) a0 + 0x2d64) = v1 - 0x1c000;
+        self->mUnk_2d64 = 0x10000;
+        angle = 0x4000;
     }
-    func_02010668((void *) a0, (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x2d48))), 0);
-    *(u16 *) ((u8 *) a0 + 0x16a) = v1;
-    *(s32 *) ((u8 *) a0 + 0x16c) =
-        *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + (*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 2));
-    *(s32 *) ((u8 *) a0 + 0x170) =
-        *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + ((*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1 << 1));
-    *(s32 *) ((u8 *) a0 + 0x128) = 1;
-    *(s32 *) ((u8 *) a0 + 0x130) = -0xff;
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) a0) + 0x14))(a0, 1, 0);
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) a0) + 0x18))(a0);
-    *(s32 *) ((u8 *) a0 + 0x1d8) |= 2;
-    v2 = 0;
-    v3 = a0;
-    *(s32 *) ((u8 *) a0 + 0x2d50) = v2;
-    v4 = (s32) a0 + 0x33c;
-    do {
-        func_02010668((void *) v4, (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x2d48))), 0);
-        *(u16 *) ((u8 *) v3 + 0x4a6) = v1;
-        v5 = v4;
-        *(s32 *) ((u8 *) v3 + 0x4a8) =
-            *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + (*(u16 *) ((u8 *) v3 + 0x4a6) >> 4 << 2));
-        *(s32 *) ((u8 *) v3 + 0x4ac) =
-            *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + (*(u16 *) ((u8 *) v3 + 0x4a6) >> 4 << 2) + 2);
-        *(s32 *) ((u8 *) v3 + 0x464) = 1;
-        *(s32 *) ((u8 *) v3 + 0x46c) = -0x100;
-        ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v5) + 0x14))(v5, 2, 0);
-        v6 = v4;
-        ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v6) + 0x1c))(v6);
-        v2++;
-        v4 += 0x1d4;
-        v3 += 0x1d4;
-    } while (v2 < 0x16);
-    func_02010668((void *) ((s32) a0 + 0x2b74), (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x2d48))), 0);
-    *(u16 *) ((u8 *) a0 + 0x2cde) = v1;
-    *(s32 *) ((u8 *) a0 + 0x2ce0) =
-        *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + (*(u16 *) ((u8 *) a0 + 0x2cde) >> 4 << 2));
-    v7 = (s32) a0 + 0x2b74;
-    *(s32 *) ((u8 *) a0 + 0x2ce4) =
-        *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + ((*(u16 *) ((u8 *) a0 + 0x2cde) >> 4 << 1) + 1 << 1));
-    *(s32 *) ((u8 *) a0 + 0x2c9c) = 1;
-    *(s32 *) ((u8 *) a0 + 0x2ca4) = -0x100;
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v7) + 0x14))(v7, 4, 0);
-    v8 = (s32) a0 + 0x2b74;
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v8) + 0x18))(v8);
-    v9 = *(s32 *) ((u8 *) a0 + 0x2d5c);
-    v10 = *(s32 *) ((u8 *) v9 + 0x44);
-    *(s32 *) ((u8 *) a0 + 0x2d68) = *(s32 *) ((u8 *) ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v9) + 0x2c))(v9)) + v10;
-    v11 = *(s32 *) ((u8 *) a0 + 0x2d5c);
-    v12 = *(s32 *) ((u8 *) v11 + 0x48);
-    *(s32 *) ((u8 *) a0 + 0x2d6c) =
-        *(s32 *) ((u8 *) ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v11) + 0x2c))(v11) + 4) + v12;
-    v13 = *(s32 *) ((u8 *) a0 + 0x2d5c);
-    *(s32 *) ((u8 *) a0 + 0x2d70) =
-        *(s32 *) ((u8 *) v13 + 0xf4) + *(s32 *) ((u8 *) v13 + 0xf8) + *(s32 *) ((u8 *) v13 + 0x4c);
-    func_ov023_020d58a8((struct Unkov023_020d58a8 *) a0);
-    *(s32 *) ((u8 *) a0 + 0x1d4) = 2;
+    func_02010668((void *) self, self->mUnk_2d48->mUnk_00, 0);
+    self->func_02053858_inline2(angle);
+    self->mUnk_128 = 1;
+    self->mUnk_130 = -0xff;
+    self->func_v5(1, 0);
+    self->func_v6();
+    self->mUnk_1d8 |= 2;
+    self->mUnk_2d50 = 0;
+    for (u32 i = 0; i < 22; i++) {
+        func_02010668((void *) &self->mUnk_33c[i], self->mUnk_2d48->mUnk_00, 0);
+        self->mUnk_33c[i].func_02053858_inline2(angle);
+        self->mUnk_33c[i].mUnk_128 = 1;
+        self->mUnk_33c[i].mUnk_130 = -0x100;
+        self->mUnk_33c[i].func_v5(2, 0);
+        self->mUnk_33c[i].func_v7();
+    }
+    func_02010668((void *) &self->mUnk_2b74, self->mUnk_2d48->mUnk_00, 0);
+    self->mUnk_2b74.func_02053858_inline2(angle);
+    self->mUnk_2b74.mUnk_128 = 1;
+    self->mUnk_2b74.mUnk_130 = -0x100;
+    self->mUnk_2b74.func_v5(4, 0);
+    self->mUnk_2b74.func_v6();
+    s32 x = *(s32 *) ((u8 *) self->mUnk_2d5c + 0x44);
+    s32 px = self->mUnk_2d5c->func_v11()->mUnk_00;
+    self->mUnk_2d68 = px + x;
+    s32 y = *(s32 *) ((u8 *) self->mUnk_2d5c + 0x48);
+    s32 py = self->mUnk_2d5c->func_v11()->mUnk_04;
+    self->mUnk_2d6c = py + y;
+    s32 z = *(s32 *) ((u8 *) self->mUnk_2d5c + 0xf4) + *(s32 *) ((u8 *) self->mUnk_2d5c + 0xf8);
+    self->mUnk_2d70 = z + *(s32 *) ((u8 *) self->mUnk_2d5c + 0x4c);
+    func_ov023_020d58a8((struct Unkov023_020d58a8 *) self);
+    self->mUnk_1d4 = 2;
 }
 
 void func_ov023_020d54e8(struct Unkov023_020d54e8T *a0) {

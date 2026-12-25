@@ -346,7 +346,11 @@ struct V2_ {
     u8 pad_2a[0x16];
 };
 static inline BOOL Has_(u32 n) {
-    return (*(u64 *) ((u8 *) &data_020b974c + 0x1cc) & (1ULL << n)) != 0;
+    u64 bit = (u64) 1 << n;
+    if (bit & data_020b974c.mUnk_1cc) {
+        return TRUE;
+    }
+    return FALSE;
 }
 // non-matching: frame, regs, order
 void func_ov002_0210f8fc(struct Unkov002_0210f8fcZ *a0, s32 a1, s32 a2) {
@@ -359,8 +363,8 @@ void func_ov002_0210f8fc(struct Unkov002_0210f8fcZ *a0, s32 a1, s32 a2) {
     struct Unkov002_0210f8fcU_2 *e = &data_020b96a4[a1];
     v1 = ((struct Unkov002_0210f8fcX * (*) (...)) func_02012dd0)(a0->mUnk_1f3c, e->mUnk_02);
     v2 = e->mUnk_01;
-    v3 = v1->mUnk_08 & 0xff;
     struct W2_ *w = &((struct V2_ *) data_020b911c)[v2 / 3].mUnk_00[v2 % 3];
+    v3 = v1->mUnk_08 & 0xff;
     ((UnkVirtuals *) v1)->func_v9((u16) (w->mUnk_04 & 0x3fff) << 12, (u16) (w->mUnk_06 & 0x3fff) << 12);
     if (!Has_(v3)) {
         if (a2 == 0) {

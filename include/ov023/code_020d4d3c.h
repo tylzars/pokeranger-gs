@@ -69,7 +69,7 @@ struct Unkov023_020d54e8_108 {
     /* 1e0 */ s32 mUnk_1e0;
 };
 
-void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, u8 a3[]);
+void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3);
 void func_ov023_020d54e8(struct Unkov023_020d54e8T *a0);
 void func_ov023_020d5680(struct Unkov023_020d5680U *a0);
 void func_ov023_020d57e8(struct Unk020108b8_5 *a0);

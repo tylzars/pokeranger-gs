@@ -63,6 +63,10 @@ static inline void func_0203ed84_inline3(s16 a0, s16 a1, s16 a2) {
     reg_G3_VTX_16 = (u16) a2;
 }
 
+static inline void func_0203ed84_inline5(s16 a0, s16 a1) {
+    reg_G3_VTX_XY = (u16) a0 | ((u16) a1 << 0x10);
+}
+
 // non-matching: regs, order
 void CFieldCaptureLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unk0203f0bcC v1[256];
@@ -183,29 +187,20 @@ s32 CFieldTargetLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-// non-matching: regs, order
+// non-matching: regs, sched
 void CFieldTargetLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    *(volatile s32 *) 0x40004a8 = 0;
-    *(volatile s32 *) 0x40004a4 = 0x1f00c0;
-    v1 = FX_Atan2Idx(mUnk_1c - mUnk_14, mUnk_18 - mUnk_10) >> 4 << 1;
-    v2 = FX_SinCosTable_[v1 + 1];
-    v3 = FX_SinCosTable_[v1];
-    *(volatile s32 *) 0x4000480 = mUnk_20;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x400048c =
-        (u16) (mUnk_14 + (v2 + (v2 << 1)) << 4 >> 0x10) << 0x10 | (u16) (mUnk_10 - (v3 + (v3 << 1)) << 4 >> 0x10);
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x4000494 =
-        (u16) (mUnk_1c + (v2 + (v2 << 1)) << 4 >> 0x10) << 0x10 | (u16) (mUnk_18 - (v3 + (v3 << 1)) << 4 >> 0x10);
-    *(volatile s32 *) 0x4000494 =
-        (u16) (mUnk_1c - (v2 + (v2 << 1)) << 4 >> 0x10) << 0x10 | (u16) (mUnk_18 + (v3 + (v3 << 1)) << 4 >> 0x10);
-    *(volatile s32 *) 0x4000494 =
-        (u16) (mUnk_14 - (v2 + (v2 << 1)) << 4 >> 0x10) << 0x10 | (u16) (mUnk_10 + (v3 + (v3 << 1)) << 4 >> 0x10);
-    *(volatile s32 *) 0x4000504 = 0;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_POLYGON_ATTR = 0x1f00c0;
+    u16 angle = FX_Atan2Idx(mUnk_1c - mUnk_14, mUnk_18 - mUnk_10);
+    fx32 cos = FX_SinCosTable_[(angle >> 4) * 2 + 1];
+    fx32 sin = FX_SinCosTable_[(angle >> 4) * 2];
+    reg_G3_COLOR = mUnk_20;
+    reg_G3_BEGIN_VTXS = 1;
+    func_0203ed84_inline3((mUnk_10 - sin * 3) >> 12, (mUnk_14 + cos * 3) >> 12, 0);
+    func_0203ed84_inline5((mUnk_18 - sin * 3) >> 12, (mUnk_1c + cos * 3) >> 12);
+    func_0203ed84_inline5((mUnk_18 + sin * 3) >> 12, (mUnk_1c - cos * 3) >> 12);
+    func_0203ed84_inline5((mUnk_10 + sin * 3) >> 12, (mUnk_14 - cos * 3) >> 12);
+    reg_G3_END_VTXS = 0;
     if (a1 != 0) {
         ((UnkStruct_020a29a4B *) a1)->func_v0();
     }

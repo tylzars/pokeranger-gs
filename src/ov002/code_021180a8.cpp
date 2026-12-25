@@ -26,7 +26,11 @@
 #include "main/code_0200ce30.h"
 #include "ov002/code_0211bfe4.h"
 
-// non-matching: size, frame
+static inline void func_ov002_021180a8_inline(UnkStruct_02013d90 *a0) {
+    a0->mUnk_08 = 0;
+    a0->mUnk_00 &= ~0x80000000;
+}
+
 void CReleaseScene::func_ov002_021180a8() {
     s32 i;
     struct Unk020031ac pos = *(struct Unk020031ac *) data_020ab4a0.mUnk_14;
@@ -71,11 +75,11 @@ void CReleaseScene::func_ov002_021180a8() {
         } else {
             switch (mUnk_2534[i]) {
                 case 1: {
-                    CActor **p = &mUnk_25fc[i].mUnk_00;
-
-                    if (((*p)->mUnk_134 > 0 && (*p)->func_v11()->mUnk_00 - mUnk_2574.mUnk_00 >= 0x60000) ||
-                        ((*p)->mUnk_134 < 0 && mUnk_2574.mUnk_00 - (*p)->func_v11()->mUnk_00 >= 0x60000)) {
-                        func_02013d90((struct Unk02013d90_24 *) &(*p)->mUnk_f0, 0x40000, 0x20, 0x40000);
+                    if ((mUnk_25fc[i].mUnk_00->mUnk_134 > 0 &&
+                         mUnk_25fc[i].mUnk_00->func_v11()->mUnk_00 - mUnk_2574.mUnk_00 >= 0x60000) ||
+                        (mUnk_25fc[i].mUnk_00->mUnk_134 < 0 &&
+                         mUnk_2574.mUnk_00 - mUnk_25fc[i].mUnk_00->func_v11()->mUnk_00 >= 0x60000)) {
+                        func_02013d90((struct Unk02013d90_24 *) &mUnk_25fc[i].mUnk_00->mUnk_f0, 0x40000, 0x20, 0x40000);
                         mUnk_2534[i] = 2;
                     }
                     break;
@@ -83,8 +87,7 @@ void CReleaseScene::func_ov002_021180a8() {
                 case 2:
                     if (mUnk_25fc[i].mUnk_00->func_v13() == 0) {
                         func_02011514((struct Unk020114d4 *) &mUnk_25fc[i].mUnk_00->mUnk_148, 1);
-                        mUnk_25fc[i].mUnk_00->mUnk_f0.mUnk_08 = 0;
-                        mUnk_25fc[i].mUnk_00->mUnk_f0.mUnk_00 &= ~0x80000000;
+                        func_ov002_021180a8_inline(&mUnk_25fc[i].mUnk_00->mUnk_f0);
                         mUnk_25fc[i].mUnk_00->mUnk_130 = 0;
                         mUnk_25fc[i].mUnk_00->mUnk_128 = 0;
                         mUnk_2534[i] = 0;

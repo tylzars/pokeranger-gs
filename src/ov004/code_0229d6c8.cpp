@@ -188,56 +188,51 @@ struct Unkov004_022b2ff0B {
 s32 func_ov004_0229d970(void) {
     CPSConfig *v1;
     struct Unkov004_022b2ff0B *v2;
-    struct Unkov004_022f2b90_2 *v3;
     s32 v4;
-    s32 v5;
     s32 v6;
     s32 v7;
-    s32 v8;
     struct Unkov004_022b3010 *v9;
-    struct Unkov004_022f2b90_2 *v10;
     s32 v11;
 
     v1 = &SOCLiCPSConfig;
     v2 = (*(struct Unkov004_022b2ff0B **) &SOCLiConfigPtr);
-    ((s32(*)(...)) MI_CpuFill8)(v1, 0, 0x30);
-    v3 = ((struct Unkov004_022f2b90_2 *) &SOCLiYieldWait);
-    v3->mUnk_14 = v2->mUnk_18;
-    v3->mUnk_18 = (int) (v2->mUnk_1c);
-    v3->mUnk_20 = (int (*)(...))(func_ov004_0229db50);
-    v3->mUnk_24 = 0;
-    v3->mUnk_28 = 0;
-    v3->mUnk_3c = v3->mUnk_00;
+    MI_CpuFill8(v1, 0, 0x30);
+    (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_14 = v2->mUnk_18;
+    (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_18 = (int) (v2->mUnk_1c);
+    (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_20 = (int (*)(...))(func_ov004_0229db50);
+    (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_24 = 0;
+    (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_28 = 0;
+    (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_3c =
+        (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_00;
     v4 = v2->mUnk_24;
     if (v4 == 0) {
         v4 = 0x4000;
     }
     v1->mLanBufLen = v4;
-    v5 = v2->mUnk_28;
-    if (v5 == 0) {
-        v5 = (*(struct Unkov004_022b2ff0B **) &SOCLiConfigPtr)->mUnk_18(v1->mLanBufLen);
+    void *buf = (void *) v2->mUnk_28;
+    if (buf == 0) {
+        buf = (void *) (*(struct Unkov004_022b2ff0B **) &SOCLiConfigPtr)->mUnk_18(v1->mLanBufLen);
     }
-    v1->mLanBuf = (void *) v5;
+    v1->mLanBuf = buf;
     v6 = v2->mUnk_30;
-    v7 = v2->mUnk_34;
     if (v6 == 0) {
         v6 = 0x240;
     }
-    v8 = v6 - 0x28;
+    s32 mss = v6 - 0x28;
+    v7 = v2->mUnk_34;
     if (v7 == 0) {
         v7 = 0x10c0;
     }
     v9 = (struct Unkov004_022b3010 *) &SOCLSocketParamTCP;
     v9->mUnk_02 = v7;
     v9->mUnk_04 = v7 / 2;
-    v1->mMyMss = v8;
+    v1->mMyMss = mss;
     (*(s32 *) &CPSMyIp) = 0;
     if (v2->mUnk_00 != 0) {
-        v10 = ((struct Unkov004_022f2b90_2 *) &SOCLiYieldWait);
         v1->mMode = 0;
         v1->mDhcpCallback = (void (*)(void))(func_ov004_0229db38);
-        v10->mUnk_08 = 1;
-        v1->mRequestedIp = v10->mUnk_04;
+        (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_08 = 1;
+        v1->mRequestedIp = (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_04;
     } else {
         (*(struct Unkov004_022f2b90_2 *) &SOCLiYieldWait).mUnk_08 = 0;
         v1->mMode = 1;

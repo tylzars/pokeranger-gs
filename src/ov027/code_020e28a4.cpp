@@ -229,16 +229,9 @@ struct Unkov027_020e2c8c_2 {
     /* 2c */ s32 mUnk_2c;
 };
 
-// non-matching: order
 struct Unkov027_020e2c8c_2 *func_ov027_020e2c8c(struct Unkov027_020e2c8c_2 *a0, s32 a1) {
     a0->mUnk_0c = a1;
     switch (a1) {
-        case 0x3a:
-        case 0x3b:
-        case 0x3c:
-            return ((struct Unkov027_020e2c8c_2 * (*) (...)) func_ov027_020e2f2c)(a0, 3);
-        default:
-            return a0;
         case 0:
         case 6:
         case 8:
@@ -320,6 +313,12 @@ struct Unkov027_020e2c8c_2 *func_ov027_020e2c8c(struct Unkov027_020e2c8c_2 *a0, 
         case 0x4e:
         case 0x50:
             return ((struct Unkov027_020e2c8c_2 * (*) (...)) func_ov027_020e2f2c)(a0, 2);
+        case 0x3a:
+        case 0x3b:
+        case 0x3c:
+            return ((struct Unkov027_020e2c8c_2 * (*) (...)) func_ov027_020e2f2c)(a0, 3);
+        default:
+            return a0;
     }
 }
 

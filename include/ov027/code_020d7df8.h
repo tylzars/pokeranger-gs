@@ -15,7 +15,7 @@ struct Unkov027_020d7df8 {
 
 struct Unkov027_020d8940Y {
     /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
+    /* 2 */ u16 mUnk_02;
 };
 
 extern s32 data_ov027_020eaa1c[];

@@ -482,7 +482,8 @@ UnkStruct_02029a00::~UnkStruct_02029a00() {
 }
 
 struct Unk02029808Z {
-    /* 00 */ s32 pad_00[2];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
 };
 
 struct Unk02029808Y {
@@ -500,39 +501,24 @@ struct Unk02029808X {
     /* 2b0 */ s32 mUnk_2b0[1];
 };
 
+static inline void Unk02029808E_init(struct Unk02029808Z *p, s32 n) {
+    s32 i __attribute__((aligned(4)));
+
+    for (i = 0; i < n; i++) {
+        p[i].mUnk_00 = -1;
+        p[i].mUnk_04 = 0;
+    }
+}
+
 // non-matching: regs, sched
 void func_02029808(struct Unk02029808X *a0, s32 a1, s32 a2) {
-    s32 v1 __attribute__((aligned(4)));
-    struct Unk02029808Z *v2;
-    s32 v3;
-    struct Unk02029808Z *v4;
-    s32 v5;
-    struct Unk02029808Z *v6;
-    s32 v7;
-    struct Unk02029808Z *v8;
     struct Unk02029808Y **v9;
     u16 *v11;
 
-    for (v1 = 0; v1 < 0x18; v1++) {
-        v2 = &a0->mUnk_00[v1];
-        *(s32 *) ((u8 *) v2 + 0x38) = -1;
-        *(s32 *) ((u8 *) v2 + 0x3c) = 0;
-    }
-    for (v3 = 0; v3 < 0x18; v3++) {
-        v4 = &a0->mUnk_00[v3];
-        *(s32 *) ((u8 *) v4 + 0x100) = -1;
-        *(s32 *) ((u8 *) v4 + 0x104) = 0;
-    }
-    for (v5 = 0; v5 < 0x10; v5++) {
-        v6 = &a0->mUnk_00[v5];
-        *(s32 *) ((u8 *) v6 + 0x1c0) = -1;
-        *(s32 *) ((u8 *) v6 + 0x1c4) = 0;
-    }
-    for (v7 = 0; v7 < 4; v7++) {
-        v8 = &a0->mUnk_00[v7];
-        *(s32 *) ((u8 *) v8 + 0x240) = -1;
-        *(s32 *) ((u8 *) v8 + 0x244) = 0;
-    }
+    Unk02029808E_init(&a0->mUnk_00[7], 0x18);
+    Unk02029808E_init(&a0->mUnk_00[32], 0x18);
+    Unk02029808E_init(&a0->mUnk_00[56], 0x10);
+    Unk02029808E_init(&a0->mUnk_00[72], 4);
     a0->mUnk_2ae = 0;
     a0->mUnk_2ac = 0;
     if (a1 != 1) {

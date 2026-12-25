@@ -260,78 +260,45 @@ struct Unkov028_020db01cX {
     /* 40 */ struct Unkov028_020db01cY *mUnk_40;
 };
 
-// non-matching: size, frame
-void CDemoCloud::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    s32 a0 = (s32) this;
-    s32 v1;
-    struct Unkov028_020db01cX *v2;
-    struct Unkov028_020db01cY *v3;
-    s32 v4;
-    s32 v5;
-    struct Unkov028_020db01cZ *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u16 v10;
-    u16 v11;
-    u16 v12;
-    s32 v13;
+static inline void func_ov028_020db01c_st(s16 s, s16 t) {
+    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+}
 
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    v1 = 1;
-    *(volatile s32 *) 0x4000470 = *(s32 *) ((u8 *) a0 + 0x10d4) << 4;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000440 = v1;
-    v2 = *(struct Unkov028_020db01cX **) ((u8 *) a0 + 0x10d0);
+// non-matching: sched
+void CDemoCloud::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    reg_G3_MTX_MODE = 3;
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_TRANS = mUnk_10d4 << 4;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_MODE = 1;
+    struct Unkov028_020db01cX *v2 = (struct Unkov028_020db01cX *) mUnk_10d0;
     if (v2) {
-        v3 = v2->mUnk_40;
-        v4 = 0;
-        v5 = v3->mUnk_04;
-        if (v3->mUnk_00 != 2) {
-            v1 = 0;
+        struct Unkov028_020db01cY *v3 = v2->mUnk_40;
+        reg_G3_TEXPLTT_BASE = (u32) ((u16) v3->mUnk_04 << 3) >> (4 - (v3->mUnk_00 == 2));
+        struct Unkov028_020db01cZ *v6 = ((struct Unkov028_020db01cX *) mUnk_10d0)->mUnk_3c;
+        reg_G3_TEXIMAGE_PARAM = (u16) v6->mUnk_0c & ~0xe0000000 | (v6->mUnk_04 << 0x1a) | 0x40000000 |
+                                (v6->mUnk_20 << 0x14) | (v6->mUnk_24 << 0x17) | 0x30000 | 0x20000000;
+        reg_G3_POLYGON_ATTR = 0x21f00c0;
+        reg_G3_COLOR = 0x7fff;
+        s32 u = 0;
+        for (s32 i = 0; i < 16; i++, u += 0x8000) {
+            reg_G3_BEGIN_VTXS = 3;
+            for (s32 j = 0; j <= 20; j++) {
+                func_ov028_020db01c_st(j * 0x100, i * 0x80);
+                func_ov028_020dabd8_vtx(mUnk_5a4[i][j], mUnk_b38[i][j], 0);
+                func_ov028_020db01c_st(j * 0x100, (u + 0x8000) >> 8);
+                func_ov028_020dabd8_vtx(mUnk_5a4[i + 1][j], mUnk_b38[i + 1][j], 0);
+            }
+            reg_G3_END_VTXS = 0;
         }
-        *(volatile s32 *) 0x40004ac = (u32) ((u16) v5 << 3) >> 4 - v1;
-        v6 = (*(struct Unkov028_020db01cX **) ((u8 *) a0 + 0x10d0))->mUnk_3c;
-        v7 = 0;
-        *(volatile s32 *) 0x40004a8 = (u16) v6->mUnk_0c & -0xe0000001 | (v6->mUnk_04 << 0x1a) | 0x40000000 |
-                                      (v6->mUnk_20 << 0x14) | (v6->mUnk_24 << 0x17) | 0x30000 | 0x20000000;
-        *(volatile s32 *) 0x40004a4 = 0x21f00c0;
-        v8 = 0;
-        *(volatile s32 *) 0x4000480 = 0x7fff;
-        do {
-            v9 = 0;
-            *(volatile s32 *) 0x4000500 = 3;
-            v10 = v4 + 0x8000 << 8 >> 0x10;
-            v11 = (s16) v8;
-            do {
-                v12 = (s16) (v9 * 0x100);
-                *(volatile s32 *) 0x4000488 = v12 | (v11 << 0x10);
-                *(volatile s32 *) 0x400048c = (u16) (s16) * (s32 *) ((u8 *) a0 + (v9 << 2) + 0xb38) << 0x10 |
-                                              (u16) (s16) * (s32 *) ((u8 *) a0 + (v9 << 2) + 0x5a4);
-                *(volatile s32 *) 0x400048c = 0;
-                *(volatile s32 *) 0x4000488 = v12 | (v10 << 0x10);
-                *(volatile s32 *) 0x400048c = (u16) (s16) * (s32 *) ((u8 *) a0 + (v9 << 2) + 0xb8c) << 0x10 |
-                                              (u16) (s16) * (s32 *) ((u8 *) a0 + (v9 << 2) + 0x5f8);
-                v9++;
-                *(volatile s32 *) 0x400048c = 0;
-            } while (v9 <= 0x14);
-            v13 = v7 + 1;
-            v7 = v13;
-            *(volatile s32 *) 0x4000504 = 0;
-            v8 += 0x80;
-            v4 += 0x8000;
-            a0 += 0x54;
-        } while (v13 < 0x10);
     }
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
-    if (!a1) {
-        return;
+    reg_G3_MTX_MODE = 3;
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_MODE = 1;
+    if (a1) {
+        ((UnkVirtuals *) a1)->func_v0();
     }
-    (*(*a1))(a1);
 }
 
 void func_ov028_020db270(struct Unkov028_020db270 *a0) {

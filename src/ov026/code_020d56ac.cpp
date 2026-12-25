@@ -733,12 +733,10 @@ extern u8 data_ov026_020e652c[];
 
 u8 data_ov026_020e652c[8] = "%s%03d";
 
-// non-matching: size
 void func_ov026_020d56ac(struct Unkov026_020d56ac *a0, s32 a1, s32 a2) {
     Unk020bd32c *v1;
     s32 v2;
     s32 v3;
-    struct Unk020b617c_30 *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -757,12 +755,11 @@ void func_ov026_020d56ac(struct Unkov026_020d56ac *a0, s32 a1, s32 a2) {
         v1 = &data_020bd32c;
         v2 = a0->mUnk_23e0[a2];
         v3 = func_02062858(v2);
-        v4 = a0->mUnk_2398;
         if (v2 == 0x301) {
-            v5 = (s32) func_0200918c((void *) v4, (struct Unk02026704Y *) 0x10000fe, 0x26);
+            v5 = (s32) func_0200918c(a0->mUnk_2398, (struct Unk02026704Y *) 0x10000fe, 0x26);
             v6 = 1;
         } else {
-            v5 = (s32) func_0200918c((void *) v4, (struct Unk02026704Y *) 0x10000fe, 7);
+            v5 = (s32) func_0200918c(a0->mUnk_2398, (struct Unk02026704Y *) 0x10000fe, 7);
             v6 = v3 + 1;
         }
         OS_SPrintf((char *) sp14, (const char *) data_ov026_020e652c, v5, v6);
@@ -785,8 +782,7 @@ void func_ov026_020d56ac(struct Unkov026_020d56ac *a0, s32 a1, s32 a2) {
         v10 = func_0205e138((Unk020bd32c *) v1, v3);
         v12 = a1 << 1;
         for (v11 = 0; v11 < 5; v11++) {
-            func_ov026_020d6584((s32) a0, (s32) (u16) (v11 + 0x16), (s32) (u16) v12, (s32) (v8 > 0), (s32) (v9 > 0),
-                                (s32) (v10 > 0));
+            func_ov026_020d6584((s32) a0, v11 + 0x16, v12, (s32) (v8 > 0), (s32) (v9 > 0), (s32) (v10 > 0));
             v8--;
             v9--;
             v10--;
@@ -795,7 +791,7 @@ void func_ov026_020d56ac(struct Unkov026_020d56ac *a0, s32 a1, s32 a2) {
     }
     v17 = a1 << 1;
     for (v16 = 0; v16 < 5; v16++) {
-        func_ov026_020d6584((s32) a0, (s32) (u16) (v16 + 0x16), (s32) (u16) v17, (s32) 0, (s32) 0, (s32) 0);
+        func_ov026_020d6584((s32) a0, v16 + 0x16, v17, (s32) 0, (s32) 0, (s32) 0);
     }
 }
 
