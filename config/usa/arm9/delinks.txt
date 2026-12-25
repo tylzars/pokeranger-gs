@@ -60,9 +60,19 @@ libs/NitroSystem/fnd/src/code_020680f0.c:
     .text       start:0x020680f0 end:0x02068510
 
 // provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_02068510.c:
+    complete
+    .text       start:0x02068510 end:0x02068690
+
+// provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_02068690.c:
     complete
     .text       start:0x02068690 end:0x02068744
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_02068744.c:
+    complete
+    .text       start:0x02068744 end:0x020687f4
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_020687f4.c:
