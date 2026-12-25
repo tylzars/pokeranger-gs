@@ -1,13 +1,12 @@
 # Compiler
 
 ## Result
-Not identified yet. `tools/project.py` starts from settings common to DS games; a setting counts as known once a probe
-below proves it.
-
 | Code | Compiler | Flags | Proof |
 | --- | --- | --- | --- |
-| Game code (`src/`) | open | open | |
-| Libraries (`libs/`) | open | open | |
+| Game code (`src/`) | 2.0/sp2p2 | `-O4,p -ipa file -inline on,noauto -str reuse -RTTI on` | 6,276 of 6,278 overlay functions have the habits of a 2.0 build, 132 of 134 64-bit products the short form that starts with 2.0/sp2p2 |
+| NitroSDK | 2.0/sp1p5 | `-O4,p -inline on,noauto` | 131 of 132 functions that tell builds apart (2.0/base 125, no 1.2 build) |
+| NitroSystem | 2.0/sp1p5 | `-O4,p -inline on,noauto` | 52 of 52 with every 2.0 build (1.2/sp3 21) |
+| C runtime (`libs/msl/`) | 2.0/sp1p5 | `-O4,p -inline on,noauto`, exceptions on | 39 of 39 (2.0/sp1p2 38) |
 
 ## Method
 - Library code that other finished decompilations have in source is compiled with every installed build; the build whose functions are
@@ -20,5 +19,17 @@ below proves it.
 - To settle for each: compiler version and service pack, `-O4,p` or `-O4,s`, inlining, ARM or Thumb, exceptions and
   RTTI, and whether equal strings share one copy (`-str`).
 
+## What Tells Them Apart
+- A 64-bit product with a constant whose high word is 0: 2.0/base to sp2 also multiply by that 0, sp2p2 to sp2p4 do not.
+- The word before a vtable's first function points to a type record: `-RTTI on`. 3 of 464 type records stand directly behind their vtable;
+  without `-ipa file` all would.
+- `func_ov004_022937d0` loads the address of a 116-byte object from two pool words: 2.0/sp2p2 or earlier for overlay 4. sp2p3 and sp2p4 use one
+  word for an object of 64 bytes or more defined in the same file.
+- `-str noreuse` gives every use of a string its own copy. In the ROM `func_0201c65c`, `func_0201c9b0` and `func_0201d7e4` load one copy of
+  the same string: `-str reuse`.
+
 ## Not Separated
-Builds and flags that give the same bytes for every function probed so far go here, with the one in use.
+- Game code: 2.0/sp2p2, sp2p3 and sp2p4; sp2p2 is in use. No function of this game's own code is proven yet.
+- NitroSDK: 2.0/sp1 to sp2p4; sp1p5 is in use.
+- NitroSystem: every 2.0 build; sp1p5 is in use.
+- C runtime: 2.0/sp1p5 to sp2p4; sp1p5 is in use.

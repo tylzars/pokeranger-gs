@@ -60,7 +60,7 @@ DSD_INIT_FLAGS = []
 # ---- compilers ---------------------------------------------------------------------------------------------------
 # Pin each code family by evidence (tools/probe_compilers.py) and record the evidence in docs/compiler.md.
 # Game code and each library are often built with different CodeWarrior versions.
-MWCC_VERSION = "1.2/base"           # game code: NOT IDENTIFIED YET, the build only needs one that runs (docs/compiler.md)
+MWCC_VERSION = "2.0/sp2p2"           # game code (docs/compiler.md)
 # decomp.me's compiler id for each installed build (from decomp.me's compiler list), for objdiff's scratch button.
 DECOMP_ME_IDS = {
     "1.2/b56": "mwcc_20_56", "1.2/base": "mwcc_20_72", "1.2/sp2": "mwcc_20_79", "1.2/sp2p3": "mwcc_20_82",
@@ -73,20 +73,20 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # Sources under these paths (folders or single files; the longest matching prefix wins) compile with another
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
-    # "libs/nds/": "2.0/sp1p5",
+    "libs/": "2.0/sp1p5",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
-    # "libs/nds/": ["-inline on,noauto"],
+    "libs/msl/": ["-Cpp_exceptions off"],
 }
 # Flags added for sources under these paths. A game with Thumb code: "src/": ["-thumb"], with an empty list for an
 # ARM-only folder or file. An ARM function inside a Thumb file can be written between `#pragma thumb off` and
 # `#pragma thumb on` instead (same code as compiling it in an ARM file).
 # C++ dialect (-lang) for .cpp sources under these paths; others use c++. A prebuilt C++ runtime can be Embedded C++
 # ("ec++"): its operator new/delete then take no throw() and get no exception-specification frame.
-PATH_CPP_DIALECT = {}
+PATH_CPP_DIALECT = {"libs/msl/": "ec++"}
 PATH_ADD_FLAGS = {
-    # "src/": ["-thumb"],
+    "libs/msl/": ["-Cpp_exceptions on"],
 }
 # Sources compiled with a precompiled prefix header: path -> header. The build precompiles the header with the
 # source's own flags into build/<ver>/pch/<header stem>.mch and compiles the source with -prefix on it. Objects the
@@ -103,21 +103,19 @@ def path_setting(table: dict, path, default=None):
     return table[max(keys, key=len)] if keys else default
 
 
-# Compiler flags for game code: a common starting point for DS CodeWarrior games, not evidence for this game.
-# Check each against the original's codegen (tools/probe_compilers.py), note the evidence beside it as "verified: ...",
-# and record it in docs/compiler.md. Library folders drop flags through PATH_DROP_FLAGS.
+# Compiler flags for game code. The evidence for each is in docs/compiler.md. Library folders drop flags through PATH_DROP_FLAGS.
 CC_FLAGS = [
     "-O4,p",              # optimization level: -O4,s / -O3,p / -O2 differ in inlining and register allocation
-    # "-ipa file",        # 2.0 builds usually have it; 1.2 stops with "Unknown option 'ipa'"
+    "-ipa file",          # type records are objects of their own, not behind their vtable
     "-inline on,noauto",  # auto would inline same-unit calls that games usually keep out of line
     "-enum int",
     "-char signed",       # plain-char loads: ldrsb when signed
-    "-str noreuse",       # identical literals in one file stay separate copies; games differ (check: docs/compiler.md)
+    "-str reuse",         # identical literals in one file share one copy
     "-proc arm946e",
     "-gccext,on",
     "-fp soft",
     "-Cpp_exceptions off",
-    "-RTTI off",          # vtables without a typeinfo pointer
+    "-RTTI on",           # vtables have a typeinfo pointer
     "-interworking",      # leaf returns are bx lr
     "-w off",
     "-sym on",
