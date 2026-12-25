@@ -21,6 +21,7 @@
 #include "ov002/code_020fa5ac.h"
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d6408.h"
+#include "main/code_02010000.h"
 
 struct Unkov003_020f8770_5 {
     /* 000 */ struct Unkov003_020f8770B *mUnk_00;
@@ -495,7 +496,6 @@ struct Unkov002_020f99b4Z_2 {
 
 struct Unkov002_020f99b4Z;
 struct Unkov002_020f9f84;
-struct Unkov002_020f9ff8_2;
 struct Unkov002_020fa0f4Z;
 
 void func_ov002_020f99b4(struct Unkov002_020f99b4Z *p0) {
@@ -546,11 +546,6 @@ struct Unkov002_020d3894B_14 {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov002_020e3c00C_14 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk0200d1d4_14 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -581,7 +576,7 @@ struct Unk0200d1d4_14 {
     /* 66 */ u16 mUnk_66;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ struct Unkov002_020e3c00C_14 mUnk_70;
+    /* 70 */ struct Unkov002_020d3894B_14 mUnk_70;
 };
 
 struct Unkov002_0211fb68B_11 {
@@ -923,25 +918,13 @@ struct Unk02056300_17 {
     /* 198 */ struct Unk02056c28 *mUnk_198;
 };
 
-struct Unk02057ec8B_17 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk02013730_20 mUnk_10;
-    /* 50 */ u8 pad_50[0x8];
-    /* 58 */ u8 mUnk_58[0x4];
-};
-
 struct Unk02058a20G_16 {
     /* 00 */ struct Unk02058a20R *mUnk_00;
     /* 04 */ u8 pad_04[0x1d0];
 };
 
-struct Unkov002_020ec5d8_17 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov002_020ec2b4_17 {
-    /* 000 */ struct Unkov002_020ec5d8_17 mUnk_00[4];
+    /* 000 */ struct Unkov002_020d3894B_14 mUnk_00[4];
     /* 020 */ u8 pad_20[0x4];
     /* 024 */ s32 mUnk_24;
     /* 028 */ s32 mUnk_28;
@@ -954,13 +937,6 @@ struct Unkov002_020ec2b4_17 {
     /* 10c */ struct Unk020b617c_16 *mUnk_10c;
     /* 110 */ s32 mUnk_110;
     /* 114 */ s32 mUnk_114;
-};
-
-struct Unkov002_020e98a4_18 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
 };
 
 struct Unkov002_020ec880B_17 {
@@ -1004,7 +980,7 @@ struct Unk020b617c_16 {
     /* 00a8 */ s32 mUnk_a8;
     /* 00ac */ u8 pad_ac[0x4];
     /* 00b0 */ s32 mUnk_b0;
-    /* 00b4 */ struct Unkov002_020e98a4_18 mUnk_b4;
+    /* 00b4 */ struct Unkov002_020f99b4Z_2 mUnk_b4;
     /* 00c4 */ s32 mUnk_c4;
     /* 00c8 */ s32 mUnk_c8;
     /* 00cc */ u8 pad_cc[0x1c];
@@ -1121,7 +1097,7 @@ struct Unk020b617c_16 {
     /* 166c */ s32 mUnk_166c;
     /* 1670 */ struct Unk02057ec8_17 mUnk_1670;
     /* 16cc */ u8 pad_16cc[0x578];
-    /* 1c44 */ struct Unk02057ec8B_17 mUnk_1c44;
+    /* 1c44 */ struct Unk02057ec8_17 mUnk_1c44;
     /* 1ca0 */ u8 pad_1ca0[0x578];
     /* 2218 */ struct Unkov003_020feb94B *mUnk_2218;
     /* 221c */ struct Unk02058a20F *mUnk_221c;
@@ -1214,11 +1190,6 @@ struct Unkov002_020f9a9cB {
     /* 04 */ s32 (*mUnk_04)(...);
 };
 
-struct Unkov002_020f9a9cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov002_020f6cf8_2 {
     /* 00 */ u8 pad_00[0x28];
     /* 28 */ s32 (*mUnk_28)(...);
@@ -1241,7 +1212,7 @@ void CFieldPokemon::func_v2(s32 a1) {
     struct Unk0205f25c *v2;
     s32 v4;
     struct Unkov002_021260e0_11 *v5;
-    struct Unkov002_020f9a9cZ *v8;
+    struct Unkov002_020d3894B_14 *v8;
     s32 v9;
     s32 v10;
     s32 v11;
@@ -1304,7 +1275,7 @@ void CFieldPokemon::func_v2(s32 a1) {
     if (mUnk_5e0.mUnk_04_0 == 0) {
         return;
     }
-    v8 = (struct Unkov002_020f9a9cZ *) func_v11();
+    v8 = (struct Unkov002_020d3894B_14 *) func_v11();
     v9 = v8->mUnk_00;
     v10 = v8->mUnk_04;
     v9 += mUnk_20.mUnk_24.mUnk_00;
@@ -1325,14 +1296,7 @@ void func_ov002_020f9d0c(CFieldPokemon *a, s32 b, s32 c, s32 d, s32 e) {
     a->mUnk_814.mUnk_0c = e << 12;
 }
 
-struct Unkov002_020f9d40C_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-static inline BOOL func_ov002_020f9d40_inline(const struct Unkov002_020f9d40C_2 &a, const struct Unk020031ac &b) {
+static inline BOOL func_ov002_020f9d40_inline(const struct Unkov002_020f99b4Z_2 &a, const struct Unk020031ac &b) {
     if (b.mUnk_00 >= a.mUnk_00 && b.mUnk_00 < a.mUnk_00 + a.mUnk_08 && b.mUnk_04 >= a.mUnk_04 &&
         b.mUnk_04 < a.mUnk_04 + a.mUnk_0c) {
         return TRUE;
@@ -1341,7 +1305,7 @@ static inline BOOL func_ov002_020f9d40_inline(const struct Unkov002_020f9d40C_2 
 }
 
 s32 CFieldPokemon::func_v0(s32 a1, s32 a2) {
-    struct Unkov002_020f9d40C_2 v1 = *(struct Unkov002_020f9d40C_2 *) &mUnk_814;
+    struct Unkov002_020f99b4Z_2 v1 = *(struct Unkov002_020f99b4Z_2 *) &mUnk_814;
     s32 v2;
 
     v1.mUnk_00 += func_v11()->mUnk_00;
@@ -1390,29 +1354,14 @@ void CFieldPokemon::func_v0(CFieldActor *a1, s32 a2) {
     (*v1)->mUnk_18(v1, a1, a2);
 }
 
-struct Unk02010668_4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk02010668_4 *mUnk_2c;
-};
-
-struct Unkov002_020f9e9cZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 extern u8 data_ov002_02129248[];
 
 extern u8 data_ov002_02129248[];
 
 void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7) {
-    struct Unk02010668_4 *p6 = (struct Unk02010668_4 *) a6;
+    Unk02010668 *p6 = (Unk02010668 *) a6;
     CFieldPokemon *a0 = (CFieldPokemon *) this;
-    struct Unkov002_020f9e9cZ sp0;
+    struct Unkov002_020d3894B_14 sp0;
 
     a0->func_v9(a1, a2);
     a0->func_02010668(p6, 0);
@@ -1480,30 +1429,7 @@ s32 func_ov002_020f9f84(struct Unkov002_020f9f84 *p0) {
     return 0;
 }
 
-struct Unkov002_020f9ff8_2 {
-    /* 000 */ struct Unkov002_020f9ff8B *mUnk_00;
-    /* 004 */ u8 pad_04[0xac];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ u8 pad_b4[0x34];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ u8 pad_f0[0x714];
-    /* 804 */ struct Unkov002_020f9ff8D **mUnk_804;
-    /* 808 */ u8 pad_808[0x56];
-    /* 85e */ u8 mUnk_85e;
-};
-
-struct Unkov002_020f9ff8B {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-};
-
-struct Unkov002_020f9ff8D {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 (*mUnk_20)(...);
-};
-
-s32 func_ov002_020f9ff8(struct Unkov002_020f9ff8_2 *p0) {
+s32 func_ov002_020f9ff8(struct Unkov002_020f9f84 *p0) {
     CFieldPokemon *a0 = (CFieldPokemon *) p0;
     s32 v1;
     struct UnkStruct_020ea134 *v2;
@@ -1592,21 +1518,16 @@ struct Unkov002_020fa160Z {
     /* 848 */ s32 mUnk_848;
 };
 
-struct Unkov002_020fa160P {
-    s32 mUnk_00;
-    s32 mUnk_04;
-};
-
-static inline void func_ov002_020fa160_dist(const struct Unkov002_020fa160P &a, struct Unkov002_020fa160P b) {
+static inline void func_ov002_020fa160_dist(const Unk020031ac &a, Unk020031ac b) {
     func_02003108(a.mUnk_00 - b.mUnk_00, a.mUnk_04 - b.mUnk_04);
 }
 
 void func_ov002_020fa160(struct Unkov002_020fa160Z *p0, s32 a1) {
     CFieldPokemon *a0 = (CFieldPokemon *) p0;
-    struct Unkov002_020fa160P cur = *(struct Unkov002_020fa160P *) &a0->mUnk_83c;
-    struct Unkov002_020fa160P target = *(struct Unkov002_020fa160P *) &a0->mUnk_b0.mUnk_04;
+    Unk020031ac cur = *(Unk020031ac *) &a0->mUnk_83c;
+    Unk020031ac target = *(Unk020031ac *) &a0->mUnk_b0.mUnk_04;
     CFieldPlayer *v6 = data_ov002_021260e0->func_v11(0);
-    func_ov002_020fa160_dist(target, *(struct Unkov002_020fa160P *) v6->func_v11());
+    func_ov002_020fa160_dist(target, *(Unk020031ac *) v6->func_v11());
     switch (a0->mUnk_844) {
         default:
             a0->mUnk_13c = 0x1f;
@@ -1669,10 +1590,10 @@ struct Unkov002_020fa338Z {
 
 void func_ov002_020fa338(struct Unkov002_020fa338Z *p0, s32 a1) {
     CFieldPokemon *a0 = (CFieldPokemon *) p0;
-    struct Unkov002_020fa160P cur = *(struct Unkov002_020fa160P *) &a0->mUnk_83c;
-    struct Unkov002_020fa160P target = *(struct Unkov002_020fa160P *) &a0->mUnk_b0.mUnk_04;
+    Unk020031ac cur = *(Unk020031ac *) &a0->mUnk_83c;
+    Unk020031ac target = *(Unk020031ac *) &a0->mUnk_b0.mUnk_04;
     CFieldPlayer *v6 = data_ov002_021260e0->func_v11(0);
-    func_ov002_020fa160_dist(target, *(struct Unkov002_020fa160P *) v6->func_v11());
+    func_ov002_020fa160_dist(target, *(Unk020031ac *) v6->func_v11());
     switch (a0->mUnk_844) {
         default:
             a0->mUnk_148.mUnk_18 = 0x1000;

@@ -73,7 +73,7 @@ struct Unk0200e9ccZ {
 };
 
 struct Unk0200e724Z {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ void *mUnk_00;
     /* 04 */ struct Unk0200ed34 **mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ struct Unk0200e9ccZ *mUnk_0c;

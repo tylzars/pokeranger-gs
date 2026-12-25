@@ -3,6 +3,10 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
+struct Unkov003_02110478_11;
+
+struct Unkov002_020e98a4_58;
+
 struct Unkov003_02105838;
 struct Unk01ff8050B;
 struct Unkov003_02102e28;
@@ -92,8 +96,6 @@ struct Unkov003_0210566c {
 void func_ov003_021056ac(void *a0, s32 a1);
 void func_ov003_02105708(s32 a0);
 struct Unkov003_02105384;
-struct Unkov003_0210553c;
-struct Unkov003_02105588;
 s32 func_ov003_02104b60(s32 *a0);
 s32 func_ov003_02104ba8(s32 *a0);
 s32 func_ov003_02104bf0(s32 a0);
@@ -109,5 +111,5 @@ s32 func_ov003_021053b0(s32 *a0);
 s32 func_ov003_021053d0(void);
 s32 func_ov003_02105448(void);
 s32 func_ov003_021054a8(void);
-s32 func_ov003_0210553c(struct Unkov003_0210553c *a0);
-s32 func_ov003_02105588(struct Unkov003_02105588 *a0);
+s32 func_ov003_0210553c(struct Unkov002_020e98a4_58 *a0);
+s32 func_ov003_02105588(struct Unkov003_02110478_11 *a0);

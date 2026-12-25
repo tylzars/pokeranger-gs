@@ -34,7 +34,7 @@ public:
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
-    /* 08 */ u8 pad_08[0x4];
+    /* 08 */ s32 mUnk_08;
 };
 
 class CCaptureLoseState : public CCaptureState {
@@ -71,7 +71,8 @@ public:
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
-    /* 08 */ u8 pad_08[0x8];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
 };
 
 class CCaptureResultState : public CCaptureState {

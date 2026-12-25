@@ -5,7 +5,6 @@
 #include "main/code_0204f230.h"
 
 struct Unkov002_020eed90;
-struct Unkov002_020f7f40;
 struct Unkov002_020eec50;
 struct Unkov002_020eeb10;
 struct Unk02010b3c_2;

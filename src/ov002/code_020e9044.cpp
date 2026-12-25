@@ -896,7 +896,7 @@ void CFieldEnemyPokemonState::func_v5(s32 a1, s32 a2) {
 }
 
 void CFieldEnemyPokemonState::func_v7(s32 a1, struct Unkov002_020f9ff8 *a2) {
-    func_ov002_020f9ff8((struct Unkov002_020f9ff8_2 *) a2);
+    func_ov002_020f9ff8((struct Unkov002_020f9f84 *) a2);
 }
 
 void CFieldEnemyPokemonState::func_v8() {

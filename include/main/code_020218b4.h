@@ -78,7 +78,11 @@ public:
     virtual void func_v2();
     virtual void func_v3(s32 a1);
 
-    /* 04 */ u8 pad_04[0x18];
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ u8 pad_10[0x8];
+    /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u8 pad_20[0x4];
 };
