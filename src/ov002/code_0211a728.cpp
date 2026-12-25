@@ -710,7 +710,7 @@ s32 func_ov002_0211ab24(void) {
         func_ov002_020d3bc8((struct UnkStruct_020d3894 *) v1->mUnk_b0);
         v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
-        func_0205a4f4((struct Unk020b617c_3 *) v1->mUnk_2184, 0);
+        func_0205a4f4((CPlayerGauge *) v1->mUnk_2184, 0);
     }
     return 0;
 }
@@ -858,7 +858,7 @@ s32 func_ov002_0211ad20(void) {
         func_ov002_020d3bc8((struct UnkStruct_020d3894 *) v1->mUnk_b0);
         *(volatile s32 *) &v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
-        func_0205a4f4((struct Unk020b617c_3 *) v1->mUnk_2184, 0);
+        func_0205a4f4((CPlayerGauge *) v1->mUnk_2184, 0);
     }
     return 0;
 }

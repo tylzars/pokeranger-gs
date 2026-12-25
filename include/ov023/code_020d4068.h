@@ -5,6 +5,8 @@
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
 
+class CActor;
+
 struct Unkov023_020d4688;
 struct Unkov023_020d4a74X;
 struct Unkov023_020d4968X;
@@ -87,6 +89,20 @@ struct Unkov023_020d4d58B {
     /* 148 */ struct Unkov023_020d4d58D mUnk_148;
 };
 
+struct Unkov023_020d5214 {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10[0x4];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+};
+
 class CWaterShotObject : public CActorEffect {
 public:
     CWaterShotObject();
@@ -105,7 +121,14 @@ public:
     /* 278 */ s32 mUnk_278;
     /* 27c */ s32 mUnk_27c;
     /* 280 */ u16 mUnk_280;
-    /* 282 */ u8 pad_282[0x26];
+    /* 282 */ u8 pad_282[0x2];
+    /* 284 */ Unk020031ac mUnk_284;
+    /* 28c */ u8 pad_28c[0x4];
+    /* 290 */ s32 mUnk_290;
+    /* 294 */ s32 mUnk_294;
+    /* 298 */ Unk020031ac mUnk_298;
+    /* 2a0 */ struct Unkov023_020d5214 *mUnk_2a0;
+    /* 2a4 */ u8 pad_2a4[0x4];
     /* 2a8 */ s32 mUnk_2a8;
 };
 
@@ -138,14 +161,14 @@ struct Unkov023_020d45a4Z {
 
 extern struct Unkov023_020d0690V *data_ov023_020d9460;
 
-s32 func_ov023_020d40b8(struct Unkov023_020d40b8X *a0);
-s32 func_ov023_020d41e0(s32 a0, struct Unkov023_020d41e0 *a1, struct Unkov023_020d41e0B a2);
+s32 func_ov023_020d40b8(CWaterShotObjectManage *a0);
+s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2);
 void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct Unkov023_020d4574Z *a3);
 void func_ov023_020d45a4(s32 a0, s32 a1, s32 a2);
 void *func_ov023_020d45bc(s32 a0, s32 a1);
 s32 func_ov023_020d45d8(struct Unkov023_020d45d8Y *a0, s32 a1);
-void func_ov023_020d48bc(struct Unkov023_020d48bcX *a0);
-void func_ov023_020d4968(struct Unkov023_020d4968X *a0);
-void func_ov023_020d4a74(struct Unkov023_020d4a74X *a0);
-void func_ov023_020d4bf4(struct Unkov023_020d4688 *a0);
+void func_ov023_020d48bc(CWaterShotObject *a0);
+void func_ov023_020d4968(CWaterShotObject *a0);
+void func_ov023_020d4a74(CWaterShotObject *a0);
+void func_ov023_020d4bf4(CWaterShotObject *a0);

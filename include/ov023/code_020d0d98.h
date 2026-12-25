@@ -105,7 +105,7 @@ public:
     /* 1864 */ class CFieldPartyNpc *mUnk_1864;
     /* 1868 */ struct Unk020c15a8_11 *mUnk_1868;
     /* 186c */ struct Unkov023_020d2220Z *mUnk_186c;
-    /* 1870 */ u8 pad_1870[0x4];
+    /* 1870 */ void *mUnk_1870;
     /* 1874 */ s32 mUnk_1874;
     /* 1878 */ struct Unkov023_020d7dfc mUnk_1878;
     /* 1acc */ u8 pad_1acc[0x4];
@@ -291,6 +291,10 @@ struct Unkov023_020d1a10Z {
 struct Unkov023_020d37d4X {
     /* 000 */ s32 pad_00[533];
     /* 854 */ s32 mUnk_854;
+    /* 858 */ u8 pad_858[0x8];
+    /* 860 */ s32 mUnk_860;
+    /* 864 */ u8 pad_864[0x270];
+    /* ad4 */ s32 mUnk_ad4;
 };
 
 struct Unkov023_020d3ed0Y {

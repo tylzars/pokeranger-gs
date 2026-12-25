@@ -1116,7 +1116,7 @@ void CSignScene::func_v3() {
     func_02020b80(&a0->mUnk_10);
     func_020182e8(a0->mUnk_3558);
     func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
-    func_02041d28((struct Unk02041b64X *) ((struct Unk020b7b38_5 *) &data_020b7b38));
+    func_02041d28((CCaptureBG *) ((struct Unk020b7b38_5 *) &data_020b7b38));
     func_0200cf7c((struct Unk0200ce64 *) ((struct Unk020ab4a0_9 *) &data_020ab4a0));
     func_0200d018((struct Unk0200ce64 *) ((struct Unk020ab4a0_9 *) &data_020ab4a0));
     *(volatile s32 *) 0x4000448 = 1;

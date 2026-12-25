@@ -1227,7 +1227,7 @@ struct Unkov002_02111658G {
     /* 2394 */ s32 mUnk_2394;
 };
 
-void func_ov002_02111950(struct Unkov002_02111658 *a0);
+void func_ov002_02111950(CCommuFieldToCaptureState *a0);
 
 void CCommuFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
     UnkStruct_020b61b0 *v0 = &data_020b61b0;
@@ -1246,7 +1246,7 @@ void CCommuFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
             struct Unk020b8838 *q = &data_020b8838[v5];
             q->mUnk_00 = q->mUnk_00 & ~0xff000000 | 0x7000000;
             q->mUnk_0c = v3;
-            func_ov002_02111950((struct Unkov002_02111658 *) this);
+            func_ov002_02111950((CCommuFieldToCaptureState *) this);
             break;
         case 1:
             if (v0->func_02022664(0) != 0) {

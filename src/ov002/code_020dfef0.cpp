@@ -394,7 +394,7 @@ void CFieldRidePokemonState::func_v1(CFieldContext *param_1, s32 a2) {
             ((UnkVirtuals *) v25)->func_v5(1, 1);
             *(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0xf4) = 0;
             func_02010968((void *) ((UnkVirtuals *) a1)->func_v11(-1), 0x2000);
-            func_0205a4f4((struct Unk020b617c_3 *) a1->mUnk_2184, 1);
+            func_0205a4f4((CPlayerGauge *) a1->mUnk_2184, 1);
             mUnk_68 = 0x10;
             break;
         case 0x10:

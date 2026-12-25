@@ -131,7 +131,7 @@ public:
     /* 1c */ CActorDataManage mUnk_1c;
     /* 54 */ CActor *mUnk_54;
     /* 58 */ s32 mUnk_58;
-    /* 5c */ u8 mUnk_5c[0x1c];
+    /* 5c */ CActor *mUnk_5c[7];
     /* 78 */ CActor *mUnk_78;
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;

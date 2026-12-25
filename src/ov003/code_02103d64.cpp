@@ -425,31 +425,24 @@ struct Unkov003_02104418A {
 
 static inline void func_ov003_02104418_inline(struct Unkov003_02104418A *a0, struct Unkov003_02104418B a1,
                                               struct Unkov003_02104418B a2, s32 a3) {
-    ((void (*)(struct Unkov003_0210cff4 *, struct Unkov003_02104418B, struct Unkov003_02104418B,
-               s32)) func_ov003_0210cff4)((struct Unkov003_0210cff4 *) ((u8 *) a0 + 0x18), a1, a2, a3);
+    func_ov003_0210cff4((CSkyPlayer *) ((u8 *) a0 + 0x18), *(Unk020031ac *) &a1, *(Unk020031ac *) &a2, a3);
 }
-
-struct Unkov003_02104418B_j {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unkov003_02104418A_j {
     /* 000 */ u8 pad_00[0x6b0];
-    /* 6b0 */ struct Unkov003_02104418B_j mUnk_6b0;
-    /* 6b8 */ struct Unkov003_02104418B_j mUnk_6b8;
+    /* 6b0 */ Unk020031ac mUnk_6b0;
+    /* 6b8 */ Unk020031ac mUnk_6b8;
 };
 
-static inline void func_ov003_02104418_inline_j(struct Unkov003_02104418A_j *a0, struct Unkov003_02104418B_j a1,
-                                                struct Unkov003_02104418B_j a2, s32 a3) {
-    ((void (*)(struct Unkov003_0210cff4 *, struct Unkov003_02104418B_j, struct Unkov003_02104418B_j,
-               s32)) func_ov003_0210cff4)((struct Unkov003_0210cff4 *) ((u8 *) a0 + 0x18), a1, a2, a3);
+static inline void func_ov003_02104418_inline_j(struct Unkov003_02104418A_j *a0, Unk020031ac a1, Unk020031ac a2,
+                                                s32 a3) {
+    func_ov003_0210cff4((CSkyPlayer *) ((u8 *) a0 + 0x18), a1, a2, a3);
 }
 
 s32 func_ov003_02104418(void) {
     struct Unkov003_02104418A_j *v1 = (struct Unkov003_02104418A_j *) data_ov003_02123148;
-    struct Unkov003_02104418B_j b0 __attribute__((aligned(4))) = v1->mUnk_6b0;
-    struct Unkov003_02104418B_j b1 __attribute__((aligned(4))) = v1->mUnk_6b8;
+    Unk020031ac b0 __attribute__((aligned(4))) = v1->mUnk_6b0;
+    Unk020031ac b1 __attribute__((aligned(4))) = v1->mUnk_6b8;
 
     func_ov003_02104418_inline_j(v1, b0, b1, -0x3c);
     return 0;
@@ -724,7 +717,7 @@ s32 func_ov003_021045a0(struct Unkov003_021045a0 *a0) {
     sp0.mUnk_04 = a0->mUnk_04 << 0xc;
     v2 = (*(struct Unkov003_02123148_15 *) &data_ov003_02123148).mUnk_00;
     sp0.mUnk_08 = v2->mUnk_18.mUnk_22c;
-    func_ov003_0210d198((struct Unkov003_0210d198Z *) &v2->mUnk_18, (struct Unkov003_0210d198Y *) &sp0, v1);
+    func_ov003_0210d198((CSkyPlayer *) &v2->mUnk_18, (struct Unkov003_0210d198Y *) &sp0, v1);
     return 0;
 }
 
@@ -734,8 +727,8 @@ s32 func_ov003_021045f0(s32 a0) {
     *(s32 *) ((u8 *) b0) = *(s32 *) ((u8 *) a0) << 0xc;
     *(s32 *) ((u8 *) b0 + 4) = *(s32 *) ((u8 *) a0 + 4) << 0xc;
     *(s32 *) ((u8 *) b0 + 8) = (*(s32 *) ((u8 *) a0 + 8) << 0xc) + 0xa646e;
-    func_ov003_0210d198((struct Unkov003_0210d198Z *) (*(s32 *) ((u8 *) &data_ov003_02123148) + 0x18),
-                        (struct Unkov003_0210d198Y *) ((s32) b0), *(s32 *) ((u8 *) a0 + 0xc));
+    func_ov003_0210d198(&data_ov003_02123148->mUnk_18, (struct Unkov003_0210d198Y *) ((s32) b0),
+                        *(s32 *) ((u8 *) a0 + 0xc));
     return 0;
 }
 
@@ -753,8 +746,7 @@ s32 func_ov003_0210464c(s32 *a0) {
     struct Unkov003_02104418B b0;
 
     func_ov003_0210464c_inline_k(&b0, a0[0] << 0xc, a0[1] << 0xc);
-    func_ov003_0210d288((struct Unkov003_0210d288 *) ((u8 *) data_ov003_02123148 + 0x18),
-                        (struct Unkov003_0210d288B *) &b0, a0[2] << 0xc, a0[3]);
+    func_ov003_0210d288(&data_ov003_02123148->mUnk_18, (struct Unkov003_0210d288B *) &b0, a0[2] << 0xc, a0[3]);
     return 0;
 }
 

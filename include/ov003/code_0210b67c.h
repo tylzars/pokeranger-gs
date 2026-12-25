@@ -82,7 +82,9 @@ public:
     /* 262 */ u16 mUnk_262;
     /* 264 */ s32 mUnk_264;
     /* 268 */ s32 mUnk_268;
-    /* 26c */ u8 pad_26c[0x10];
+    /* 26c */ u8 pad_26c[0x4];
+    /* 270 */ s32 mUnk_270;
+    /* 274 */ u8 pad_274[0x8];
     /* 27c */ s32 mUnk_27c;
     /* 280 */ s32 mUnk_280;
     /* 284 */ s32 mUnk_284;
@@ -115,7 +117,15 @@ public:
     /* 8ac */ s32 mUnk_8ac;
     /* 8b0 */ s32 mUnk_8b0;
     /* 8b4 */ CSkyShadow mUnk_8b4;
-    /* b14 */ u8 pad_b14[0x28];
+    /* b14 */ s32 mUnk_b14;
+    /* b18 */ s32 mUnk_b18;
+    /* b1c */ s32 mUnk_b1c;
+    /* b20 */ s32 mUnk_b20;
+    /* b24 */ s32 mUnk_b24;
+    /* b28 */ s32 mUnk_b28;
+    /* b2c */ s32 mUnk_b2c;
+    /* b30 */ s32 mUnk_b30;
+    /* b34 */ u8 pad_b34[0x8];
     /* b3c */ CDrawBlur mUnk_b3c;
 };
 

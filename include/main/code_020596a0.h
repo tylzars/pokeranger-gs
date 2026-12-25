@@ -9,7 +9,8 @@ class UnkStruct_020596a0B {
 public:
     virtual ~UnkStruct_020596a0B();
 
-    /* 004 */ u8 pad_04[0x50c];
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ u8 pad_08[0x508];
     /* 510 */ s32 mUnk_510;
     /* 514 */ s32 mUnk_514;
     /* 518 */ u8 mUnk_518[4];

@@ -190,56 +190,28 @@ s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1) {
     return 1;
 }
 
-struct Unkov002_020d3c7c {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unkov002_020d3c7cE **mUnk_28;
-    /* 2c */ struct Unkov002_020d3c7cD *mUnk_2c[21];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-};
-
-struct Unkov002_020d3c7cB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020d3c7cD {
-    /* 00 */ struct Unkov002_020d3c7cF *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020d3c7cE {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-struct Unkov002_020d3c7cF {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-void func_ov002_020d3c7c(struct Unkov002_020d3c7c *a0, struct Unkov002_020d3c7cB *a1) {
-    struct Unkov002_020d3c7cE **v1;
+void func_ov002_020d3c7c(CFieldTargetLineHandle *a0, Unk020031ac *a1) {
+    CActor *v1;
     s32 v2;
-    struct Unkov002_020d3c7cD *v3;
+    CActor *v3;
 
-    a0->mUnk_80 = a1->mUnk_00;
-    a0->mUnk_84 = a1->mUnk_04;
+    a0->mUnk_70.mUnk_10 = a1->mUnk_00;
+    a0->mUnk_70.mUnk_14 = a1->mUnk_04;
     v1 = a0->mUnk_28;
     if (v1) {
-        ((UnkVirtuals *) v1)->func_v3();
+        v1->func_v3();
     }
     for (v2 = 0; v2 < 0x11; v2++) {
         v3 = a0->mUnk_2c[v2];
-        if (v3 && (u32) (v3->mUnk_04 << 0x1f) >> 0x1f == 1) {
-            ((UnkVirtuals *) v3)->func_v3();
+        if (v3 && v3->mUnk_04_0 == 1) {
+            v3->func_v3();
         }
     }
 }
 
-void func_ov002_020d3cf0(s32 a0) {
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) (&data_ov002_021298b0), (struct Unkov002_020ec880Z *) (a0 + 0x94),
-                        1);
+void func_ov002_020d3cf0(CFieldTargetLineHandle *a0) {
+    func_ov002_020ec880((struct Unkov002_020ec880Y *) (&data_ov002_021298b0),
+                        (struct Unkov002_020ec880Z *) &a0->mUnk_94, 1);
 }
 
 struct Unk0209cb44_5 {
@@ -293,24 +265,15 @@ struct Unkov002_020d3f64Z_2 {
     /* 00 */ s32 pad_00[1];
 };
 
-struct Unkov002_020d3f64Y_2 {
-    /* 00 */ struct Unkov002_020d3f64Z_2 mUnk_00[8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 pad_2c[31];
-    /* a8 */ s32 mUnk_a8;
-};
-
-void func_ov002_020d3f64(struct Unkov002_020d3f64Y_2 *a0) {
+void func_ov002_020d3f64(CFieldTargetLineHandle *a0) {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = 0;
     a0->mUnk_20 = v1;
     a0->mUnk_24 = v1;
-    a0->mUnk_28 = v1;
+    a0->mUnk_28 = (CActor *) v1;
     do {
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 0x2c) = 0;
+        a0->mUnk_2c[v1] = 0;
         v1++;
     } while (v1 < 0x11);
     a0->mUnk_a8 = 0;
@@ -320,21 +283,19 @@ void IFieldTouchInputListener::func_v5(CFieldContext *a1) {}
 
 void IFieldTouchInputListener::func_v4(CFieldContext *a1) {}
 
-void func_ov002_020d3f9c(s32 a0) {
-    *(s32 *) ((u8 *) &data_ov002_021260e0) = a0;
+void func_ov002_020d3f9c(CFieldContext *a0) {
+    data_ov002_021260e0 = a0;
 }
 
 void func_ov002_020d3fac(void) {
-    s32 v1;
+    CFieldContext *v1;
 
-    v1 = *(s32 *) ((u8 *) &data_ov002_021260e0);
+    v1 = data_ov002_021260e0;
     if (v1 == 0) {
         return;
     }
-    if (v1 != 0) {
-        ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1) + 4))(v1);
-    }
-    *(s32 *) ((u8 *) &data_ov002_021260e0) = 0;
+    delete v1;
+    data_ov002_021260e0 = 0;
 }
 
 CFieldContext *data_ov002_021260e0;

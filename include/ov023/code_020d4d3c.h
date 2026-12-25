@@ -15,7 +15,9 @@ public:
 
     /* 033c */ CActor mUnk_33c[22];
     /* 2b74 */ CActor mUnk_2b74;
-    /* 2d48 */ u8 pad_2d48[0x2c];
+    /* 2d48 */ u8 pad_2d48[0x4];
+    /* 2d4c */ s32 mUnk_2d4c;
+    /* 2d50 */ u8 pad_2d50[0x24];
 };
 
 struct Unkov023_020d54e8S {

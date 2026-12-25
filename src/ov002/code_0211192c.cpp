@@ -25,6 +25,7 @@
 #include "ov002/code_020e9044.h"
 #include "ov002/code_0210f3c8.h"
 #include "ov002/code_02110c48.h"
+#include "ov002/code_0210bb3c_ov002.h"
 #include "main/code_020218b4.h"
 #include "main/code_02043bdc.h"
 #include "main/code_0204e55c.h"
@@ -720,11 +721,6 @@ struct Unk020b617c_17 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unkov002_02111658 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unk020b61b0_8 {
     /* 00 */ struct Unk0200da20 *mUnk_00;
     /* 04 */ void *mUnk_04;
@@ -739,10 +735,10 @@ struct Unk020b61b0_8 {
     /* 40 */ s32 mUnk_40;
 };
 
-void func_ov002_02111950(struct Unkov002_02111658 *a0) {
-    ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_8 *) &data_020b61b0), 0, 0xf, 1);
-    ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_8 *) &data_020b61b0), 1, 0xf, 1);
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_17 *) &data_020b617c))->func_0202208c(0x1f9);
+void func_ov002_02111950(CCommuFieldToCaptureState *a0) {
+    ((s32(*)(...)) func_02022538)(&data_020b61b0, 0, 0xf, 1);
+    ((s32(*)(...)) func_02022538)(&data_020b61b0, 1, 0xf, 1);
+    data_020b617c.func_0202208c(0x1f9);
     a0->mUnk_10 = 1;
 }
 
@@ -840,14 +836,13 @@ struct Unk020a4cdc_9 {
 };
 
 void CCommuFieldAreaChangeState::func_v1(CFieldContext *a1, s32 a2) {
-    struct Unkov002_02111a20B *p1 = (struct Unkov002_02111a20B *) a1;
-    struct Unk020b99f8_7 *v1 = (*(struct Unk020b99f8_7 **) &data_020b99f8);
+    UnkStruct_020422a4 *v1 = data_020b99f8;
     struct Unk020b61b0_8 *p = (struct Unk020b61b0_8 *) &data_020b61b0;
-    s32 v3 = ((UnkVirtuals *) v1)->func_v29();
+    s32 v3 = v1->vfunc_74();
 
     switch (mUnk_04) {
         case 0:
-            ((s32(*)(...)) func_02022538)(p, 0, 0xf, 1);
+            func_02022538((s32) p, 0, 0xf, 1);
             func_02022538((s32) p, (s32) 1, (s32) 0xf, (s32) 1);
             mUnk_04 = 1;
             break;
@@ -857,15 +852,15 @@ void CCommuFieldAreaChangeState::func_v1(CFieldContext *a1, s32 a2) {
             }
             break;
         case 7:
-            if (((UnkStruct_020422a4 *) (*(struct Unk020b99f8_7 **) &data_020b99f8))->func_02043d20(v3) != 7) {
+            if (data_020b99f8->func_02043d20(v3) != 7) {
                 func_02043c74(7, 0);
                 func_02047798(1);
                 break;
             }
             mUnk_04 = 8;
         case 8:
-            if (p1->mUnk_1f2c < 0) {
-                p1->mUnk_1f2c = 6;
+            if (a1->mUnk_1f2c < 0) {
+                a1->mUnk_1f2c = 6;
             }
             break;
     }
@@ -959,93 +954,11 @@ struct Unk02001fa4_24 {
 CCommuFieldTargetClearState::CCommuFieldTargetClearState() {}
 
 void CCommuFieldTargetClearState::func_v0(CFieldContext *a1) {
-    CCommuFieldTargetClearState *v1;
-
     func_ov002_021123ac();
-    v1 = this;
-    *(s32 *) ((u8 *) this + 8) = *(s32 *) ((u8 *) ((s32) a1) + 0x1f20);
-    if (this != 0) {
-        v1 = (CCommuFieldTargetClearState *) ((s32) this + 4);
-    }
-    *(s32 *) ((u8 *) ((s32) a1) + 0x1df8) = (s32) v1;
+    mUnk_08 = (CFieldPokemon *) a1->mUnk_1f20;
+    *(IFieldSystemEventListener **) &a1->mUnk_1df8 = this;
     func_ov002_021123dc();
 }
-
-struct Unkov002_02111d28Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_02111d28Y {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 pad_1c[2];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov002_02111d28X {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 pad_1c[2];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov002_02111d28W {
-    /* 000 */ s32 pad_00[2];
-    /* 008 */ struct Unkov002_02111d28Z **mUnk_08;
-    /* 00c */ s32 pad_0c[1];
-    /* 010 */ u8 mUnk_10[0x4];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ s32 pad_24[5];
-    /* 038 */ struct Unkov002_02111d28Y **mUnk_38;
-    /* 03c */ struct Unkov002_02111d28X **mUnk_3c[20];
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ s32 mUnk_94;
-    /* 098 */ s32 mUnk_98;
-    /* 09c */ s32 mUnk_9c;
-    /* 0a0 */ s32 pad_a0[6];
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ s32 mUnk_bc;
-    /* 0c0 */ s32 pad_c0[134];
-    /* 2d8 */ s32 mUnk_2d8;
-};
-
-struct Unkov002_02111d28V {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_02111d28U {
-    /* 0000 */ struct Unkov002_02111d28V *mUnk_00;
-    /* 0004 */ s32 pad_04[1989];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-};
-
-struct Unkov002_02111d28T {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_02111d28S {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_02111d28_108 {
-    /* 00 */ s32 pad_00[29];
-    /* 74 */ s32 (*mUnk_74)(...);
-};
-
-struct Unkov002_02111d28_109 {
-    /* 000 */ struct Unkov002_02111d28_108 *mUnk_00;
-    /* 004 */ u8 pad_04[0xfd];
-    /* 101 */ u8 mUnk_101;
-};
 
 struct Unkov002_02111d28_110 {
     /* 00 */ u8 pad_00[0x1];
@@ -1055,28 +968,28 @@ struct Unkov002_02111d28_110 {
 
 s32 func_ov002_02111fec(...);
 
-void func_ov002_02111d28(struct Unkov002_02111d28W *a0, struct Unkov002_02111d28U *a1, s32 a2) {
+void func_ov002_02111d28(CCommuFieldTargetClearState *a0, CCommuContext *a1, s32 a2) {
     s32 v1;
     s32 v2;
-    struct Unkov002_02111d28Z **v3;
-    struct Unkov002_02111d28T *v4;
-    struct Unkov002_02111d28Y **v5;
-    struct Unkov002_02111d28Y **v6;
+    CFieldPokemon *v3;
+    Unk020031ac *v4;
+    CActor *v5;
+    CActor *v6;
     s32 v7;
-    struct Unkov002_02111d28X **v8;
-    struct Unkov002_02111d28X **v9;
-    struct Unkov002_02111d28Z **v10;
-    struct Unkov002_02111d28S *v11;
-    struct Unkov002_02111d28_109 *v12;
+    CActor *v8;
+    CActor *v9;
+    CFieldPokemon *v10;
+    Unk020031ac *v11;
+    UnkStruct_020422a4 *v12;
     s32 v13;
 
-    func_ov002_020d3cf0((s32) a0->mUnk_10);
-    func_ov002_020d3d10((s32) a0->mUnk_10);
+    func_ov002_020d3cf0(&a0->mUnk_10);
+    func_ov002_020d3d10((s32) &a0->mUnk_10);
     v1 = a0->mUnk_bc;
     switch (v1) {
         case 0:
-            if (a0->mUnk_b8 == 1) {
-                ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(4);
+            if (a0->mUnk_10.mUnk_a8 == 1) {
+                data_020b617c.func_0202208c(4);
                 func_ov002_020f7764((struct Unkov002_020f7764Z *) a0->mUnk_08, 0x7fca, -1);
                 a0->mUnk_bc = 1;
                 a0->mUnk_2d8 = 0;
@@ -1090,29 +1003,29 @@ void func_ov002_02111d28(struct Unkov002_02111d28W *a0, struct Unkov002_02111d28
             }
             v3 = a0->mUnk_08;
             if (v3) {
-                v4 = (Unkov002_02111d28T *) (((UnkVirtuals *) v3)->func_v11());
-                a0->mUnk_1c = v4->mUnk_00;
-                a0->mUnk_20 = v4->mUnk_04;
-                a0->mUnk_14 = v4->mUnk_00;
-                a0->mUnk_18 = v4->mUnk_04;
-                a0->mUnk_14 = a0->mUnk_14 + 0x1000;
-                a0->mUnk_90 = v4->mUnk_00;
-                a0->mUnk_94 = v4->mUnk_04;
-                a0->mUnk_98 = v4->mUnk_00;
-                a0->mUnk_9c = v4->mUnk_04;
-                a0->mUnk_8c = 1;
-                v5 = a0->mUnk_38;
+                v4 = v3->func_v11();
+                a0->mUnk_10.mUnk_0c = v4->mUnk_00;
+                a0->mUnk_10.mUnk_10 = v4->mUnk_04;
+                a0->mUnk_10.mUnk_04 = v4->mUnk_00;
+                a0->mUnk_10.mUnk_08 = v4->mUnk_04;
+                a0->mUnk_10.mUnk_04 = a0->mUnk_10.mUnk_04 + 0x1000;
+                a0->mUnk_10.mUnk_70.mUnk_10 = v4->mUnk_00;
+                a0->mUnk_10.mUnk_70.mUnk_14 = v4->mUnk_04;
+                a0->mUnk_10.mUnk_70.mUnk_18 = v4->mUnk_00;
+                a0->mUnk_10.mUnk_70.mUnk_1c = v4->mUnk_04;
+                a0->mUnk_10.mUnk_70.mUnk_0c = 1;
+                v5 = a0->mUnk_10.mUnk_28;
                 if (v5) {
-                    ((UnkVirtuals *) v5)->func_v6();
-                    v6 = a0->mUnk_38;
-                    ((UnkVirtuals *) v6)->func_v9(v4->mUnk_00, v4->mUnk_04);
+                    v5->func_v6();
+                    v6 = a0->mUnk_10.mUnk_28;
+                    v6->func_v9(v4->mUnk_00, v4->mUnk_04);
                 }
                 for (v7 = 0; v7 < 0x11; v7++) {
-                    v8 = a0->mUnk_3c[v7];
+                    v8 = a0->mUnk_10.mUnk_2c[v7];
                     if (v8) {
-                        ((UnkVirtuals *) v8)->func_v6();
-                        v9 = a0->mUnk_3c[v7];
-                        ((UnkVirtuals *) v9)->func_v9(v4->mUnk_00, v4->mUnk_04);
+                        v8->func_v6();
+                        v9 = a0->mUnk_10.mUnk_2c[v7];
+                        v9->func_v9(v4->mUnk_00, v4->mUnk_04);
                     }
                 }
             }
@@ -1120,47 +1033,46 @@ void func_ov002_02111d28(struct Unkov002_02111d28W *a0, struct Unkov002_02111d28
         case 1:
             v10 = a0->mUnk_08;
             if (v10) {
-                v11 = (Unkov002_02111d28S *) (((UnkVirtuals *) v10)->func_v11());
-                a0->mUnk_14 = v11->mUnk_00;
-                a0->mUnk_18 = v11->mUnk_04;
+                v11 = v10->func_v11();
+                a0->mUnk_10.mUnk_04 = v11->mUnk_00;
+                a0->mUnk_10.mUnk_08 = v11->mUnk_04;
             }
-            ((CCommuFieldTargetClearState *) a0)->func_ov002_0211234c();
+            a0->func_ov002_0211234c();
             break;
         case 6:
-            if (func_ov002_021120fc((struct Unkov002_02111d28 *) a0, (struct Unkov002_0210bdc4B *) a1) == 1) {
+            if (func_ov002_021120fc(a0, a1) == 1) {
                 a0->mUnk_bc = 0xb;
             }
             break;
         case 0xb:
             func_ov002_02111fec(a0, a1);
-            func_ov002_021005e0((void *) ((UnkVirtuals *) a1)->func_v11(-1));
+            func_ov002_021005e0((void *) a1->func_v11(-1));
             a1->mUnk_1f18 = 1;
             a1->mUnk_1f1c = 0;
             break;
     }
-    v12 = (*(struct Unkov002_02111d28_109 **) &data_020b99f8);
-    v13 = ((UnkVirtuals *) v12)->func_v29();
+    v12 = data_020b99f8;
+    v13 = v12->vfunc_74();
     if (v13 != 0) {
         return;
     }
-    if (v12->mUnk_101 != (((struct Unkov002_02111d28_110 *) &data_020b8a92)[v13].mUnk_01 & 0xf)) {
+    if (v12->mUnk_fc.mUnk_05 != (((struct Unkov002_02111d28_110 *) &data_020b8a92)[v13].mUnk_01 & 0xf)) {
         return;
     }
-    ((CCommuContext *) a1)->func_ov002_021100d8(a2);
+    a1->func_ov002_021100d8(a2);
 }
 
 void CCommuFieldTargetClearState::func_v3() {
-    s32 v1;
+    CFieldPokemon *v1;
 
-    if (*(s32 *) ((u8 *) this + 0xbc) != 1) {
+    if (mUnk_bc != 1) {
         return;
     }
-    v1 = *(s32 *) ((u8 *) this + 8);
+    v1 = mUnk_08;
     if (v1 == 0) {
         return;
     }
-    ((CFieldTargetClearState *) ((s32) this + 0x10))
-        ->func_ov002_020d3c7c(((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1) + 0x2c))(v1));
+    func_ov002_020d3c7c(&mUnk_10, v1->func_v11());
 }
 
 void CCommuFieldTargetClearState::func_v2(CFieldContext *a1) {
@@ -1169,26 +1081,26 @@ void CCommuFieldTargetClearState::func_v2(CFieldContext *a1) {
 
 void CCommuFieldTargetClearState::func_v4(CFieldContext *a1) {
     func_ov002_02112024();
-    ((struct Unkov002_02111fecY *) a1)->mUnk_1df8 = 0;
-    (*(s32 *) ((u8 *) this + 0xc)) = 0;
+    a1->mUnk_1df8 = 0;
+    mUnk_0c = 0;
     data_020b6468.mUnk_4e8.mUnk_2ac = 0;
-    func_ov002_020d3f64((struct Unkov002_020d3f64Y_2 *) &mUnk_10);
+    func_ov002_020d3f64(&mUnk_10);
 }
 
 void CCommuFieldTargetClearState::func_ov002_02112024() {
-    s32 v1;
-    s32 v2;
+    CFieldPokemon *v1;
+    CFieldPokemon *v2;
     s32 v3;
 
-    v1 = (*(s32 *) ((u8 *) this + 0x8));
+    v1 = mUnk_08;
     if (v1 != 0) {
-        *(s32 *) ((u8 *) v1 + 0x860) &= ~1;
-        v2 = (*(s32 *) ((u8 *) this + 0x8));
-        (*(struct Unk01ff8050B **) ((u8 *) v2))->mUnk_14(v2, 1, 0);
+        v1->mUnk_860_0 = 0;
+        v2 = mUnk_08;
+        v2->func_v5(1, 0);
     }
     func_ov002_021120a0();
     v3 = 0;
-    (*(s32 *) ((u8 *) this + 0x8)) = v3;
+    mUnk_08 = (CFieldPokemon *) v3;
     if (mUnk_c0 > 0) {
         do {
             mUnk_c4[v3] = 0;
@@ -1199,207 +1111,74 @@ void CCommuFieldTargetClearState::func_ov002_02112024() {
 }
 
 void CCommuFieldTargetClearState::func_ov002_021120a0() {
-    s32 v1;
-    s32 v2;
+    CFieldPokemon *v1;
+    CActor *v2;
 
-    v1 = (*(s32 *) ((u8 *) this + 0x8));
+    v1 = mUnk_08;
     if (v1 != 0) {
-        func_02011558((struct Unk020114d4 *) (v1 + 0x148));
-        func_0204f508((struct Unk0204f2c4_41 *) ((struct Unk0204f508X *) ((*(s32 *) ((u8 *) this + 0x8)) + 0x1d8)));
+        func_02011558((struct Unk020114d4 *) &v1->mUnk_148);
+        func_0204f508((struct Unk0204f2c4_41 *) ((struct Unk0204f508X *) &mUnk_08->mUnk_1d8));
     }
-    v2 = (*(s32 *) ((u8 *) this + 0xc));
+    v2 = mUnk_0c;
     if (v2 == 0) {
         return;
     }
-    func_02011558((struct Unk020114d4 *) (v2 + 0x148));
+    func_02011558((struct Unk020114d4 *) &v2->mUnk_148);
 }
 
-void func_ov002_021120e0(struct Unkov002_02112024 *a0) {
+void func_ov002_021120e0(CCommuFieldTargetClearState *a0) {
     a0->mUnk_2cc = 1;
     a0->mUnk_bc = 6;
-    ((CCommuFieldTargetClearState *) a0)->func_ov002_021120a0();
+    a0->func_ov002_021120a0();
 }
 
-struct Unkov002_020ee594B_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov002_020dd0dc_3 *mUnk_08;
-    /* 0c */ struct Unkov002_020dd0dc_3 *mUnk_0c;
-};
-
-struct Unkov002_020dd0dc_3 {
-    /* 000 */ struct Unkov002_020ee594_3 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x13c];
-    /* 148 */ struct Unk020114d4_22 mUnk_148;
-    /* 1d0 */ u8 pad_1d0[0x8];
-    /* 1d8 */ struct Unk0204f2c4_21 mUnk_1d8;
-    /* 7dc */ u8 pad_7dc[0x18];
-    /* 7f4 */ struct Unkov002_020ee594B_3 mUnk_7f4;
-    /* 804 */ s32 mUnk_804;
-    /* 808 */ u8 pad_808[0x1c];
-    /* 824 */ u8 mUnk_824[0x14];
-    /* 838 */ struct Unkov002_020dd0dcC *mUnk_838;
-    /* 83c */ u16 mUnk_83c;
-    /* 83e */ u8 pad_83e[0x2];
-    /* 840 */ u8 mUnk_840[0x4];
-    /* 844 */ s32 *mUnk_844;
-    /* 848 */ u8 pad_848[0x10];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s16 mUnk_85c;
-    /* 85e */ u8 pad_85e[0x2];
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ u8 pad_864[0xc];
-    /* 870 */ s32 mUnk_870;
-    /* 874 */ u8 pad_874[0x4];
-    /* 878 */ u16 mUnk_878;
-    /* 87a */ u8 pad_87a[0x2];
-    /* 87c */ u8 mUnk_87c[0x4];
-    /* 880 */ s32 *mUnk_880;
-    /* 884 */ u8 pad_884[0x9c];
-    /* 920 */ struct Unkov002_020dd0dcD *mUnk_920;
-};
-
-struct Unkov002_021100d8 {
-    /* 000 */ u8 pad_00[0x184];
-    /* 184 */ struct Unk020b617c *mUnk_184;
-    /* 188 */ u8 pad_188[0x1f4];
-    /* 37c */ s32 mUnk_37c;
-};
-
-struct Unkov002_0210bdc4B {
-    /* 0000 */ struct Unkov002_0210bdc4D *mUnk_00;
-    /* 0004 */ u8 pad_04[0xc0];
-    /* 00c4 */ s32 mUnk_c4;
-    /* 00c8 */ u8 pad_c8[0x1c];
-    /* 00e4 */ s32 mUnk_e4;
-    /* 00e8 */ u8 pad_e8[0x1d10];
-    /* 1df8 */ s32 mUnk_1df8;
-    /* 1dfc */ u8 pad_1dfc[0x11c];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ u8 pad_1f20[0x44];
-    /* 1f64 */ s32 mUnk_1f64;
-    /* 1f68 */ u8 pad_1f68[0x98];
-    /* 2000 */ struct Unkov002_021100d8 mUnk_2000;
-    /* 2380 */ u8 pad_2380[0x20];
-    /* 23a0 */ s32 mUnk_23a0;
-    /* 23a4 */ u8 pad_23a4[0x4];
-    /* 23a8 */ s32 mUnk_23a8;
-};
-
-struct Unkov002_02111d28 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ struct Unkov002_020dd0dc_3 *mUnk_08;
-    /* 00c */ struct Unkov002_021120fc *mUnk_0c;
-    /* 010 */ u8 mUnk_10[0x4];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x14];
-    /* 038 */ struct Unkov002_02111d28D **mUnk_38;
-    /* 03c */ struct Unkov002_02111d28E **mUnk_3c[20];
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ s32 mUnk_90;
-    /* 094 */ s32 mUnk_94;
-    /* 098 */ s32 mUnk_98;
-    /* 09c */ s32 mUnk_9c;
-    /* 0a0 */ u8 pad_a0[0x18];
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ s32 mUnk_bc;
-    /* 0c0 */ u8 pad_c0[0x20c];
-    /* 2cc */ s32 mUnk_2cc;
-    /* 2d0 */ s32 mUnk_2d0;
-    /* 2d4 */ u8 pad_2d4[0x4];
-    /* 2d8 */ s32 mUnk_2d8;
-};
-
-struct Unkov002_020ee594_3 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ u8 pad_18[0x14];
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ u8 pad_30[0x68];
-    /* 98 */ s32 (*mUnk_98)(...);
-};
-
-struct Unkov002_0210bdc4D {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_021120fc {
-    /* 00 */ struct Unkov002_021120fcB *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov002_021120fcB {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ u8 pad_30[0x64];
-    /* 94 */ s32 (*mUnk_94)(...);
-};
-
-struct Unkov002_021120fcZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_021120fcY_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-s32 func_ov002_021120fc(struct Unkov002_02111d28 *a0, struct Unkov002_0210bdc4B *a1) {
+s32 func_ov002_021120fc(CCommuFieldTargetClearState *a0, CCommuContext *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
-    struct Unkov002_020dd0dc_3 *v3;
+    CFieldPokemon *v3;
     s32 v4;
-    struct Unkov002_020dd0dc_3 *v5;
-    struct Unkov002_021120fcZ *v6;
-    struct Unkov002_021120fc *v7;
-    struct Unkov002_021120fcY_2 *v8;
-    struct Unkov002_020dd0dc_3 *v9;
+    CFieldPokemon *v5;
+    Unk020031ac *v6;
+    CActor *v7;
+    Unk020031ac *v8;
+    CFieldPokemon *v9;
     s32 v10;
-    struct Unkov002_021120fc *v11;
-    struct Unkov002_020dd0dc_3 *v12;
-    struct Unkov002_020dd0dc_3 *v13;
+    CActor *v11;
+    CFieldPokemon *v12;
+    CFieldPokemon *v13;
 
     v1 = a0->mUnk_2cc;
     v2 = 0;
     switch (v1) {
         case 1:
             v3 = a0->mUnk_08;
-            v4 = (u32) (v3->mUnk_860 << 0x1f) >> 0x1f == 0;
+            v4 = v3->mUnk_860_0 == 0;
             if (v4 == 1) {
-                v3->mUnk_860 = (v3->mUnk_860 & ~1) | 1;
+                v3->mUnk_860_0 = 1;
             }
             v5 = a0->mUnk_08;
-            v6 = (Unkov002_021120fcZ *) (v5->mUnk_00->mUnk_2c(v5));
+            v6 = v5->func_v11();
             v7 = a0->mUnk_0c;
-            v8 = (Unkov002_021120fcY_2 *) (v7->mUnk_00->mUnk_2c(v7));
+            v8 = v7->func_v11();
             s32 y1 = v8->mUnk_04;
             s32 x1 = v8->mUnk_00;
             s32 dy = y1 - v6->mUnk_04;
             s32 dx = x1 - v6->mUnk_00;
             v10 = FX_Atan2Idx(dy, dx);
-            a0->mUnk_08->mUnk_00->mUnk_14(a0->mUnk_08, 0x10, 0);
+            a0->mUnk_08->func_v5(0x10, 0);
             func_02010968(a0->mUnk_08, v10);
-            func_ov002_0210b774((struct Unkov002_0210b774 *) ((UnkVirtuals *) a1)->func_v11(-1), a0->mUnk_0c->mUnk_08);
+            func_ov002_0210b774((struct Unkov002_0210b774 *) a1->func_v11(-1), a0->mUnk_0c->mUnk_08);
             a0->mUnk_2cc = 2;
             break;
         case 2:
-            ((s32(*)(...)) func_ov002_0210b774)(((UnkVirtuals *) a1)->func_v11(v2 - 1), a0->mUnk_0c->mUnk_08);
+            func_ov002_0210b774((struct Unkov002_0210b774 *) a1->func_v11(v2 - 1), a0->mUnk_0c->mUnk_08);
             v11 = a0->mUnk_0c;
-            if (v11->mUnk_00->mUnk_94(v11) != 0 || (u32) (a0->mUnk_0c->mUnk_04 << 0x1f) >> 0x1f == 0) {
+            if (((UnkVirtuals *) v11)->func_v37() != 0 || a0->mUnk_0c->mUnk_04_0 == 0) {
                 a0->mUnk_2cc = 5;
                 v12 = a0->mUnk_08;
-                v12->mUnk_860 = v12->mUnk_860 & ~1;
+                v12->mUnk_860_0 = 0;
                 v13 = a0->mUnk_08;
-                v13->mUnk_00->mUnk_14(v13, 1, 0);
+                v13->func_v5(1, 0);
             }
             break;
         case 5:
@@ -1412,9 +1191,9 @@ s32 func_ov002_021120fc(struct Unkov002_02111d28 *a0, struct Unkov002_0210bdc4B 
 }
 
 void CCommuFieldTargetClearState::func_v0(s32 a1, s32 a2) {
-    struct Unk01ff8050B **v1;
+    CActor *v1;
     s32 v2;
-    struct Unk01ff8050B **v3;
+    CActor *v3;
 
     switch (a1) {
         case 2:
@@ -1431,19 +1210,19 @@ void CCommuFieldTargetClearState::func_v0(s32 a1, s32 a2) {
             if (!mUnk_08) {
                 return;
             }
-            mUnk_0c = (struct Unkov002_021120fcW *) a2;
+            mUnk_0c = (CActor *) a2;
             mUnk_2d4 = 0x801;
-            func_ov002_021120e0((struct Unkov002_02112024 *) this);
+            func_ov002_021120e0(this);
             func_ov002_020f7764((struct Unkov002_020f7764Z *) mUnk_08, 0x21f, -1);
             mUnk_10.mUnk_70.mUnk_0c = 0;
-            v1 = (struct Unk01ff8050B **) mUnk_10.mUnk_28;
+            v1 = mUnk_10.mUnk_28;
             if (v1) {
-                ((UnkVirtuals *) v1)->func_v7();
+                v1->func_v7();
             }
             for (v2 = 0; v2 < 0x11; v2++) {
                 if (mUnk_10.mUnk_2c[v2] != 0) {
-                    v3 = (struct Unk01ff8050B **) mUnk_10.mUnk_28;
-                    ((UnkVirtuals *) v3)->func_v7();
+                    v3 = mUnk_10.mUnk_28;
+                    v3->func_v7();
                 }
             }
             break;
@@ -1451,7 +1230,7 @@ void CCommuFieldTargetClearState::func_v0(s32 a1, s32 a2) {
 }
 
 void CCommuFieldTargetClearState::func_ov002_0211234c() {
-    s32 v1;
+    CFieldPokemon *v1;
 
     if (mUnk_bc != 1) {
         return;
@@ -1459,10 +1238,10 @@ void CCommuFieldTargetClearState::func_ov002_0211234c() {
     if (data_020aa19c.func_02001d9c()->mUnk_0d == 1) {
         return;
     }
-    v1 = (*(s32 *) ((u8 *) this + 0x8));
+    v1 = mUnk_08;
     if (v1 != 0) {
-        func_02011558((struct Unk020114d4 *) (v1 + 0x148));
-        func_0204f508((struct Unk0204f2c4_41 *) ((struct Unk0204f508X *) ((*(s32 *) ((u8 *) this + 0x8)) + 0x1d8)));
+        func_02011558((struct Unk020114d4 *) &v1->mUnk_148);
+        func_0204f508((struct Unk0204f2c4_41 *) ((struct Unk0204f508X *) &mUnk_08->mUnk_1d8));
     }
     func_ov002_021124c8();
     mUnk_bc = 0xb;
@@ -1470,8 +1249,8 @@ void CCommuFieldTargetClearState::func_ov002_0211234c() {
 
 void CCommuFieldTargetClearState::func_ov002_021123ac() {
     mUnk_2c8 = 0;
-    (*(s32 *) ((u8 *) this + 0xc4)) = 0;
-    (*(s32 *) ((u8 *) this + 0xc)) = 0;
+    mUnk_c4[0] = 0;
+    mUnk_0c = 0;
     mUnk_2d0 = 0;
     mUnk_2d4 = 0;
     mUnk_2c4 = 0;
@@ -1481,88 +1260,35 @@ void CCommuFieldTargetClearState::func_ov002_021123ac() {
     mUnk_2d8 = 0;
 }
 
-struct Unk0202815c_13 {
-    /* 000 */ u8 pad_00[0x18];
-    /* 018 */ struct Unk020260d0 *mUnk_18[84];
-    /* 168 */ s32 mUnk_168[84];
-    /* 2b8 */ struct Unk02026468 **mUnk_2b8[21];
-    /* 30c */ struct Unk02026468B **mUnk_30c[20];
-    /* 35c */ s32 mUnk_35c[41];
-    /* 400 */ struct Unk02001fa4_24 mUnk_400;
-};
-
-struct Unk020b6468_13 {
-    /* 000 */ struct Unk02025d04 *mUnk_00[32];
-    /* 080 */ s32 mUnk_80[26];
-    /* 0e8 */ struct Unk0202815c_13 mUnk_e8;
-    /* 79c */ u8 pad_79c[0x4c];
-    /* 7e8 */ struct Unk02025d04C **mUnk_7e8;
-    /* 7ec */ u8 mUnk_7ec;
-    /* 7ed */ u8 mUnk_7ed;
-    /* 7ee */ u8 mUnk_7ee;
-    /* 7ef */ u8 mUnk_7ef;
-    /* 7f0 */ struct Unkov003_020f2674 *mUnk_7f0;
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ u8 pad_7f8[0x7c];
-    /* 874 */ struct Unk0202815cB *mUnk_874;
-    /* 878 */ s32 mUnk_878;
-    /* 87c */ s32 mUnk_87c;
-    /* 880 */ s32 mUnk_880;
-    /* 884 */ s32 mUnk_884;
-};
-
-struct Unk0202a30c {
-    /* 000 */ struct Unkov002_020de528B *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x11c];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-};
-
-struct Unkov002_021123dc {
-    /* 00 */ u8 pad_00[0x34];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ struct Unk0202a30c *mUnk_38[1];
-};
-
-struct Unkov002_020de528B {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-void func_ov002_021123dc(struct Unkov002_021123dc *a0) {
-    struct Unk020b6468_13 *v1;
+void func_ov002_021123dc(CCommuFieldTargetClearState *a0) {
+    UnkStruct_020287f4 *v1;
     s32 v3;
     s32 v4;
     s32 v2;
-    struct Unk0202a30c *v6;
+    CActor *v6;
 
-    v1 = ((struct Unk020b6468_13 *) &data_020b6468);
+    v1 = &data_020b6468;
     v3 = (s32) func_02024c78((s32) v1, (s32) 0x10d);
     v4 = 0xf00;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = (struct Unk0202a30c *) func_0202a30c((struct Unk0202a30cZ *) &(&v1->mUnk_e8)->mUnk_400);
+        v6 = (CActor *) func_0202a30c((struct Unk0202a30cZ *) &v1->mUnk_4e8);
         func_02010668((void *) v6, (void *) v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
-            ((UnkVirtuals *) v6)->func_v5(1, 0);
+            v6->func_v5(1, 0);
             v4 += 0x60;
         } else {
-            ((UnkVirtuals *) v6)->func_v5(2, 0);
+            v6->func_v5(2, 0);
         }
         v6->mUnk_128 = 1;
         v6->mUnk_130 = v4;
-        ((UnkVirtuals *) v6)->func_v7();
-        if (a0->mUnk_34 == 0) {
-            a0->mUnk_38[0] = v6;
+        v6->func_v7();
+        if (a0->mUnk_10.mUnk_24 == 0) {
+            (&a0->mUnk_10.mUnk_28)[0] = v6;
         } else {
-            a0->mUnk_38[a0->mUnk_34] = v6;
+            (&a0->mUnk_10.mUnk_28)[a0->mUnk_10.mUnk_24] = v6;
         }
-        a0->mUnk_34 = a0->mUnk_34 + 1;
+        a0->mUnk_10.mUnk_24 = a0->mUnk_10.mUnk_24 + 1;
     }
 }
 
@@ -1579,20 +1305,20 @@ s32 func_ov002_021124b0(struct Unkov002_02112280 *a0) {
 }
 
 void CCommuFieldTargetClearState::func_ov002_021124c8() {
-    struct Unk01ff8050B **v1;
+    CActor *v1;
     s32 v2;
-    struct Unk01ff8050B **v3;
+    CActor *v3;
 
     mUnk_08 = 0;
     mUnk_10.mUnk_70.mUnk_0c = 0;
-    v1 = (struct Unk01ff8050B **) mUnk_10.mUnk_28;
+    v1 = mUnk_10.mUnk_28;
     if (v1) {
-        (*v1)->mUnk_1c(v1);
+        v1->func_v7();
     }
     for (v2 = 0; v2 < 0x11; v2++) {
         if (mUnk_10.mUnk_2c[v2]) {
-            v3 = (struct Unk01ff8050B **) mUnk_10.mUnk_28;
-            (*v3)->mUnk_1c(v3);
+            v3 = mUnk_10.mUnk_28;
+            v3->func_v7();
         }
     }
     mUnk_2d0 = 0;
@@ -1600,40 +1326,15 @@ void CCommuFieldTargetClearState::func_ov002_021124c8() {
 
 CCommuFieldTargetClearState::~CCommuFieldTargetClearState() {}
 
-struct Unkov002_02112558 {
-    /* 000 */ u8 pad_00[0x148];
-    /* 148 */ s32 mUnk_148;
-};
-
-struct Unkov002_02112558B {
-    /* 0000 */ struct Unkov002_02112558C *mUnk_00;
-    /* 0004 */ u8 pad_04[0x1f10];
-    /* 1f14 */ s32 mUnk_1f14;
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ s32 mUnk_1f20;
-};
-
-struct Unkov002_02112558C {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_02112558Z {
-    /* 000 */ s32 pad_00[509];
-    /* 7f4 */ s32 mUnk_7f4;
-};
-
 void CCommuFieldPartnerPokemonState::func_v3(struct Unkov002_020db5b4Y *param_1, struct Unkov002_020f7764Z *param_2) {
-    struct Unkov002_02112558 *a0 = (struct Unkov002_02112558 *) this;
-    struct Unkov002_02112558B *a1 = (struct Unkov002_02112558B *) param_1;
-    s32 a2 = (s32) param_2;
-    struct Unkov002_02112558Z *v1;
+    CFieldContext *a1 = (CFieldContext *) param_1;
+    CActor *a2 = (CActor *) param_2;
+    CFieldPlayer *v1;
 
-    if (a0->mUnk_148 == 0) {
+    if (mUnk_148 == 0) {
         return;
     }
-    v1 = (Unkov002_02112558Z *) (((UnkVirtuals *) a1)->func_v11(-1));
+    v1 = a1->func_v11(-1);
     if (v1 && v1->mUnk_7f4 == 3) {
         return;
     }

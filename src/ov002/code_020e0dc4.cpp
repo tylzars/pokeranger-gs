@@ -99,7 +99,7 @@ void CFieldGetoffPokemonState::func_v1(CFieldContext *a, s32 b) {
             if (c != NULL) {
                 c->func_v10(a->func_v11(-1)->func_v11());
             }
-            func_0205a4f4((struct Unk020b617c_3 *) a->mUnk_2184, 0);
+            func_0205a4f4((CPlayerGauge *) a->mUnk_2184, 0);
             a->func_v11(-1)->mUnk_148.func_02011524();
             a->func_v11(-1)->mUnk_148.func_02011558();
             a->func_v11(-1)->mUnk_f0.func_02013e78(0x1a000, 0, -0x3000, 0x333);

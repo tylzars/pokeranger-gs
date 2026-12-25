@@ -145,6 +145,12 @@ public:
     /* 8 */ s32 mUnk_08;
 };
 
+struct Unk0204df28 {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ s16 mUnk_04;
+};
+
 class CCommuFieldUpperNormal {
 public:
     CCommuFieldUpperNormal();
@@ -183,7 +189,12 @@ public:
     /* 00c */ struct Unk02016fb8X *mUnk_0c[4];
     /* 01c */ struct Unk02016fb8X *mUnk_1c[4];
     /* 02c */ struct Unk02016fb8X *mUnk_2c[4];
-    /* 03c */ struct Unk02016fb8X *mUnk_3c[41];
+    /* 03c */ struct Unk02016fb8X *mUnk_3c[13];
+    /* 070 */ struct Unk0204df28 mUnk_70[9];
+    /* 0a6 */ struct Unk0204df28 mUnk_a6[8];
+    /* 0d6 */ u8 pad_d6[0x2];
+    /* 0d8 */ s32 mUnk_d8;
+    /* 0dc */ s32 mUnk_dc;
     /* 0e0 */ void *mUnk_e0[4];
     /* 0f0 */ void *mUnk_f0[10];
     /* 118 */ s32 mUnk_118[4];

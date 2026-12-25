@@ -36,7 +36,10 @@ public:
     virtual s32 func_v21();
 
     /* 258 */ CSkyActorIcon mUnk_258;
-    /* 734 */ u8 pad_734[0x18];
+    /* 734 */ u8 pad_734[0xc];
+    /* 740 */ s32 mUnk_740;
+    /* 744 */ s32 mUnk_744;
+    /* 748 */ s32 mUnk_748;
     /* 74c */ struct Vec3 mUnk_74c;
     /* 758 */ struct Vec3 mUnk_758;
     /* 764 */ s32 mUnk_764;
@@ -47,7 +50,9 @@ public:
     /* 798 */ s32 mUnk_798;
     /* 79c */ u8 pad_79c[0x22a];
     /* 9c6 */ u16 mUnk_9c6;
-    /* 9c8 */ u8 pad_9c8[0x68];
+    /* 9c8 */ u8 pad_9c8[0x38];
+    /* a00 */ s32 mUnk_a00;
+    /* a04 */ u8 pad_a04[0x2c];
     /* a30 */ CSkyShadow mUnk_a30;
     /* c90 */ s32 mUnk_c90;
     /* c94 */ u8 mUnk_c94[0x4];

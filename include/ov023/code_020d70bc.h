@@ -87,12 +87,15 @@ public:
     /* 71c */ s32 mUnk_71c;
     /* 720 */ s32 mUnk_720;
     /* 724 */ s32 mUnk_724;
-    /* 728 */ u8 pad_728[0xc];
+    /* 728 */ u16 mUnk_728;
+    /* 72a */ u8 pad_72a[0x2];
+    /* 72c */ s32 mUnk_72c;
+    /* 730 */ s32 mUnk_730;
     /* 734 */ s32 mUnk_734;
     /* 738 */ s32 mUnk_738;
     /* 73c */ s32 mUnk_73c;
     /* 740 */ CActor mUnk_740;
-    /* 914 */ u8 pad_914[0x4];
+    /* 914 */ s32 mUnk_914;
     /* 918 */ CWaterGauge mUnk_918;
     /* 950 */ s32 mUnk_950;
 };

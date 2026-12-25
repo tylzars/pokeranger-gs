@@ -28,6 +28,20 @@ struct Unk0200e470A {
     /* 1c */ struct Unk02001fa4 mUnk_1c;
 };
 
+struct Unkov002_020dbab8A {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10[0x10];
+};
+
+struct Unkov002_020dbab8B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0x10];
+};
+
 class CFieldTargetClearState : public CFieldState, public IFieldSystemEventListener {
 public:
     CFieldTargetClearState();
@@ -92,7 +106,8 @@ public:
     /* 0060 */ s32 mUnk_60;
     /* 0064 */ s32 mUnk_64;
     /* 0068 */ s32 mUnk_68;
-    /* 006c */ u8 pad_6c[0x8];
+    /* 006c */ s32 mUnk_6c;
+    /* 0070 */ u8 pad_70[0x4];
     /* 0074 */ s32 mUnk_74;
     /* 0078 */ CFieldPokemon *mUnk_78[8];
     /* 0098 */ s32 mUnk_98[128];
@@ -107,15 +122,20 @@ public:
     /* 02d4 */ s32 mUnk_2d4;
     /* 02d8 */ s32 mUnk_2d8;
     /* 02dc */ s32 mUnk_2dc;
-    /* 02e0 */ u8 pad_2e0[0x4];
+    /* 02e0 */ s32 mUnk_2e0;
     /* 02e4 */ CScriptData mUnk_2e4;
-    /* 02fc */ u8 pad_2fc[0x54];
+    /* 02fc */ u8 mUnk_2fc[0x54];
     /* 0350 */ s32 mUnk_350;
     /* 0354 */ u8 pad_354[0x8];
     /* 035c */ s32 mUnk_35c;
     /* 0360 */ s32 mUnk_360;
     /* 0364 */ s32 mUnk_364;
-    /* 0368 */ u8 pad_368[0x20c];
+    /* 0368 */ u8 pad_368[0x148];
+    /* 04b0 */ struct Unkov002_020dbab8B mUnk_4b0[4];
+    /* 0500 */ u8 pad_500[0x3];
+    /* 0503 */ u8 mUnk_503;
+    /* 0504 */ struct Unkov002_020dbab8A mUnk_504[3];
+    /* 0564 */ u8 pad_564[0x10];
     /* 0574 */ s32 mUnk_574;
     /* 0578 */ s32 mUnk_578;
     /* 057c */ s32 mUnk_57c;

@@ -190,7 +190,7 @@ void CGameTitleScene::func_v14() {
 
     func_02065930(0xe, (u8 *) ((s32) data_ov028_020dceb4));
     data_020b617c.func_02021d6c(0xfb);
-    func_ov028_020d233c((struct Unkov028_020d233c *) (*(s32 *) ((u8 *) this + 0x14)));
+    func_ov028_020d233c(mUnk_14);
     v1 = *(s32 *) ((u8 *) this + 0x10);
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1)))(v1, *(s32 *) ((u8 *) this + 0x14));
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x14) + 0x1c4) = 0;

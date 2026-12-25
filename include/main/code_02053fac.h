@@ -155,7 +155,10 @@ struct Unk02056a44Y {
     /* 00 */ s32 pad_00[5];
     /* 14 */ u8 mUnk_14;
     /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 pad_16[0x4];
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
+    /* 18 */ u8 mUnk_18;
+    /* 19 */ u8 pad_19[0x1];
     /* 1a */ s8 mUnk_1a;
     /* 1b */ s8 mUnk_1b;
     /* 1c */ s8 mUnk_1c;
@@ -177,6 +180,10 @@ public:
     virtual void func_v24();
     virtual void func_v26();
     virtual void func_v27();
+
+    /* 26c */ struct Unk02056a44Y *mUnk_26c;
+    /* 270 */ u8 mUnk_270;
+    /* 271 */ u8 mUnk_271;
 };
 
 struct Unkov003_02107494W {

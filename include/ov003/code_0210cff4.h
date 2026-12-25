@@ -3,19 +3,16 @@
 #include "types.h"
 #include "ov003/code_021030cc.h"
 
+class CSkyPlayer;
+struct Unk020031ac;
+
 struct Unkov003_0210d198_5;
 struct Unkov003_0210a16c_7;
-struct Unkov003_0210d338Y_2;
-struct Unkov003_0210d1f0Y_2;
-struct Unkov003_0210d054Y;
 struct Unkov003_02122cd8;
 struct Unkov003_0211e4dc;
 struct Unk020126e4B;
-struct Unkov003_0210cff4;
-struct Unkov003_0210cff4Z;
 struct Unkov003_0210d198X;
 struct Unkov003_0210d198Y;
-struct Unkov003_0210d198Z;
 struct Unkov003_0210d1f0Y;
 struct Unkov003_0210d338Y;
 struct Unkov003_0210d4b4Z;
@@ -35,31 +32,6 @@ struct Unk020126e4B {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
     /* 4 */ s16 mUnk_04;
-};
-
-struct Unkov003_0210cff4 {
-    /* 000 */ u8 pad_00[0x214];
-    /* 214 */ s32 mUnk_214;
-    /* 218 */ u8 pad_218[0x40];
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ u8 pad_25c[0x14];
-    /* 270 */ s32 mUnk_270;
-    /* 274 */ u8 pad_274[0x30];
-    /* 2a4 */ s32 mUnk_2a4;
-    /* 2a8 */ s32 mUnk_2a8;
-    /* 2ac */ u8 pad_2ac[0x3ec];
-    /* 698 */ s32 mUnk_698;
-    /* 69c */ s32 mUnk_69c;
-    /* 6a0 */ s32 mUnk_6a0;
-    /* 6a4 */ s32 mUnk_6a4;
-};
-
-struct Unkov003_0210cff4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
 };
 
 struct Unkov003_0210d198X {
@@ -152,16 +124,15 @@ struct Unkov003_0210daacZ {
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-void func_ov003_0210cff4(struct Unkov003_0210cff4 *a0, struct Unkov003_0210cff4Z a1, s32 a2, u8 *a3);
-s32 func_ov003_0210d054(struct Unkov003_0210d054Y *a0);
-void func_ov003_0210d198(struct Unkov003_0210d198Z *a0, struct Unkov003_0210d198Y *a1, s32 a2);
-void func_ov003_0210d1f0(struct Unkov003_0210d1f0Y_2 *a0);
-struct Unkov003_0210d288;
+void func_ov003_0210cff4(CSkyPlayer *a0, Unk020031ac a1, Unk020031ac a2, s32 a3);
+s32 func_ov003_0210d054(CSkyPlayer *a0);
+void func_ov003_0210d198(CSkyPlayer *a0, struct Unkov003_0210d198Y *a1, s32 a2);
+void func_ov003_0210d1f0(CSkyPlayer *a0);
 struct Unkov003_0210d288B;
-void func_ov003_0210d288(struct Unkov003_0210d288 *a0, struct Unkov003_0210d288B *a1, s32 a2, s32 a3);
-void func_ov003_0210d338(struct Unkov003_0210d338Y_2 *a0);
+void func_ov003_0210d288(CSkyPlayer *a0, struct Unkov003_0210d288B *a1, s32 a2, s32 a3);
+void func_ov003_0210d338(CSkyPlayer *a0);
 s32 func_ov003_0210d4b4(struct Unkov003_0210d4b4Z *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov003_0210d69c(struct Unkov003_0210a16c_7 *a0);
+void func_ov003_0210d69c(CSkyPlayer *a0);
 void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003_0211e4dc *a2);
 s32 func_ov003_0210d938(struct Unkov003_0210d938Y *a0, struct Unkov003_0210d938Z *a1, s32 a2);
 struct Unkov003_0210d198_5 *func_ov003_0210d978(struct Unkov003_0210d198_5 *a0, struct Unkov003_0210a16c_7 *a1);

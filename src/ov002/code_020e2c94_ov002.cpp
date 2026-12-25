@@ -104,9 +104,9 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
          func_0205c3a4(&data_020bd32c, 0x13) != 0) &&
         !(&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_5 && *(u16 *) &a1->mUnk_22b8 == 0 &&
         !(&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_7) {
-        func_0205a6a4((struct Unk020b617c_3 *) a1->mUnk_2184, 1, 1);
+        func_0205a6a4((CPlayerGauge *) a1->mUnk_2184, 1, 1);
     } else {
-        func_0205a6a4((struct Unk020b617c_3 *) a1->mUnk_2184, 1, 0);
+        func_0205a6a4((CPlayerGauge *) a1->mUnk_2184, 1, 0);
     }
     if ((u32) (mUnk_3a0 << 0x1f) >> 0x1f != 0) {
         (&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_9 = 1;

@@ -74,8 +74,7 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     func_020785c8(0, func_02003234(0x20) << 4, 0x10);
     if (a1 != 0) {
-        func_02000f64((struct Unk020aa0c8_3 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), 0, func_020785c8(0, a1, 0x10),
-                      a1);
+        func_02000f64((struct Unk020aa0c8 *) &data_020aa0c8, 0, func_020785c8(0, a1, 0x10), a1);
         func_0200113c(0);
         v7 = 1;
         v8 = a3 != 0;
@@ -96,11 +95,10 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     v14 = v1;
     if (v14 != 0) {
-        func_02000f64((struct Unk020aa0c8_3 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), 1,
-                      func_020785c8(0, v14, 0x10), v1);
+        func_02000f64((struct Unk020aa0c8 *) &data_020aa0c8, 1, func_020785c8(0, v14, 0x10), v1);
     }
     v15 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
-    func_02000f64((struct Unk020aa0c8_3 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), (s32) 2, (s32) v15,
+    func_02000f64((struct Unk020aa0c8 *) &data_020aa0c8, (s32) 2, (s32) v15,
                   (s32) (((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15));
 }
 
@@ -296,7 +294,7 @@ CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1) {
         lo = (void *) (((u32) OS_GetArenaLo((OSArenaId) 0) + 15) & ~15);
         hi = (void *) ((u32) OS_GetArenaHi((OSArenaId) 0) & ~15);
     }
-    func_02000f64((struct Unk020aa0c8_3 *) &data_020aa0c8, 2, (s32) lo, (u8 *) hi - (u8 *) lo);
+    func_02000f64((struct Unk020aa0c8 *) &data_020aa0c8, 2, (s32) lo, (u8 *) hi - (u8 *) lo);
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);
     func_02009e14(&data_020aa7b0);
     v2 = (*data_020b4d88.mUnk_0c)(a1);

@@ -54,7 +54,7 @@ s32 func_02088da0(MBGameRegistry *a0, SegmentBuffer *a1) {
     }
     MBi_MakeGameInfo((GameInfoEntry *) &mbc->mUnk_1788[v1].mUnk_0e4, a0, &mbc->mUser);
     mbc->mUnk_1788[v1].mUnk_0e4.mUnk_4b5 = v1;
-    func_020897c0((s32) &mbc->mUnk_1788[v1].mUnk_0e4);
+    func_020897c0((struct Unk020897c0 *) &mbc->mUnk_1788[v1].mUnk_0e4);
     v4 = data_020c9a44;
     v6 = v4 + 1;
     mbc->mUnk_1788[v1].mUnk_0e4.mUnk_4b3 = v4;

@@ -27,7 +27,7 @@ void func_0201d5b4(u8 *a0) {
         return;
     }
     v0->mUnk_3d0 = v0->mUnk_3cc;
-    v1 = func_02007c64((s32) &v0->mUnk_98[v0->mUnk_3b0 * 0x108]);
+    v1 = func_02007c64((struct Unk02007b08 *) &v0->mUnk_98[v0->mUnk_3b0 * 0x108]);
     v0->mUnk_3cc = v1;
     if (v1 == 6 && v0->mUnk_3d0 != 6) {
         v0->mUnk_8a8 = 1;

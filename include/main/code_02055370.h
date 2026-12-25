@@ -77,7 +77,10 @@ struct Unk02055da8B {
 
 struct Unk02055da8C {
     /* 00 */ s16 mUnk_00;
-    /* 02 */ u8 pad_02[0x10];
+    /* 02 */ u8 pad_02[0xa];
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u8 pad_14[0xa];
     /* 1e */ u8 mUnk_1e[2];
@@ -86,7 +89,8 @@ struct Unk02055da8C {
 };
 
 struct Unk02055e38B {
-    /* 00 */ u8 pad_00[0x17];
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0x15];
     /* 17 */ u8 mUnk_17;
 };
 

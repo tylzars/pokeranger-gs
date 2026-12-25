@@ -10,7 +10,6 @@
 #include "main/code_02012fcc.h"
 #include "main/code_0203e6e4.h"
 
-struct Unkov030_020d1564Z;
 struct Unk0200a910;
 struct Unk0200d3f4;
 struct Unk0200e470A;
@@ -54,7 +53,9 @@ public:
     CSignMemoWindow();
     virtual ~CSignMemoWindow();
 
-    /* cc8 */ u8 pad_cc8[0xc];
+    /* cc8 */ s32 mUnk_cc8;
+    /* ccc */ s32 mUnk_ccc;
+    /* cd0 */ s32 mUnk_cd0;
     /* cd4 */ UnkStruct_0200ab40 mUnk_cd4;
     /* d4c */ u8 pad_d4c[0x4];
 };
@@ -63,7 +64,8 @@ struct Unkov030_020d05e0 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x48];
+    /* 0c */ u8 pad_0c[0xc];
+    /* 18 */ u8 mUnk_18[0x3c];
     /* 54 */ s32 mUnk_54;
     /* 58 */ s32 mUnk_58;
     /* 5c */ u8 pad_5c[0x4];
@@ -169,7 +171,7 @@ public:
     virtual void func_v5(struct Unkov030_020d05e0 *a1);
 
     /* 00004 */ s32 mUnk_04;
-    /* 00008 */ u8 pad_08[0x4];
+    /* 00008 */ s32 mUnk_08;
     /* 0000c */ s32 mUnk_0c;
     /* 00010 */ CSignMemoObject mUnk_10;
     /* 00c50 */ CSignMemoWindow mUnk_c50[31];
@@ -266,6 +268,6 @@ struct Unkov030_020d5294Y {
 
 extern u8 data_ov030_020d5ed0[];
 
-void func_ov030_020d1564(struct Unkov030_020d1564Z *a0);
+void func_ov030_020d1564(CSignMemoListState *a0);
 void func_ov030_020d17ac(CSignMemoListState *a0, struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4);
 void func_ov030_020d17f8(CSignMemoListState *a0, struct Unk0200a910 *a1);

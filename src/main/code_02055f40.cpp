@@ -395,13 +395,13 @@ void func_0205646c(struct Unk0205646c_4 *a0, s32 a1) {
 void func_020564c0(struct Unk020564c0Z *a0, struct Unkov002_020fe7dcV *a1) {
     s32 v1;
     s32 v2;
-    struct Unk02056f20 *v3;
+    CActorEffectPokemonSkill *v3;
 
     v1 = 0;
     v2 = (s32) a1;
     *(u8 *) ((u8 *) v2 + 0x100) = a0->mUnk_190;
     do {
-        v3 = (struct Unk02056f20 *) (v1 < a0->mUnk_18c ? a0->mUnk_198 + v1 * 0x274 : 0);
+        v3 = (CActorEffectPokemonSkill *) (v1 < a0->mUnk_18c ? a0->mUnk_198 + v1 * 0x274 : 0);
         if (v3 == 0) {
             return;
         }
@@ -451,7 +451,7 @@ void func_0205651c(struct Unk0205651cW *a0, s32 a1) {
         if (!v3) {
             return;
         }
-        func_02056fa4((struct Unk02050bd8 *) v3, (struct Unk02056fa4 *) v1);
+        func_02056fa4((CActorEffectPokemonSkill *) v3, (struct Unk02056fa4 *) v1);
         if ((u32) (v3->mUnk_04 << 0x1f) >> 0x1f != 0) {
             ((UnkVirtuals *) a0)->func_v13(v3);
             a0->mUnk_0f = 1;

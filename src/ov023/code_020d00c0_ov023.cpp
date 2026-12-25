@@ -45,7 +45,7 @@ struct Unkov023_020d40b8X;
 void func_020225a0(struct Unk02022414 *a0, s32 a1);
 void func_02022d24(struct Unk02022d24Z_2 *a0, struct Unk02022d24Y_2 *a1);
 void func_02022ffc(UnkStruct_020287f4 *a0);
-s32 func_ov023_020d40b8(struct Unkov023_020d40b8X *a0);
+s32 func_ov023_020d40b8(CWaterShotObjectManage *a0);
 
 Unk020c20cc data_ov023_020d8c80[97] = {
     (Unk020c20cc) func_ov023_020d12f8,
@@ -731,7 +731,7 @@ void func_ov023_020d0690(struct Unkov023_020d0690V *a0) {
     func_02010668((void *) a0->mUnk_18,
                   (void *) (s32) func_0200e724((struct Unk0200e724Z *) a0->mUnk_1814, v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
     a0->mUnk_20 = 0;
-    func_ov023_020d6eec((s32) a0->mUnk_18, (s32) 0, (s32) 0);
+    func_ov023_020d6eec((CWaterPlayer *) a0->mUnk_18, (s32) 0, (s32) 0);
     v5 = (__typeof__(v5)) new CPlayerGauge();
     a0->mUnk_1870 = v5;
     ((CPlayerGauge *) a0->mUnk_1870)->func_02058300(1, (struct UnkStruct_020dad98 *) a0->mUnk_1814, 0);
@@ -747,7 +747,7 @@ void func_ov023_020d0690(struct Unkov023_020d0690V *a0) {
     v8 = a0->mUnk_1870;
     v8->mUnk_1618 = 0;
     func_0205a3a4((struct Unk0205a3a4Z *) v8, 1);
-    func_0205a828((struct Unk0205a828_2 *) v8, 1);
+    func_0205a828((CPlayerGauge *) v8, 1);
     func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, 0);
     func_02022ffc((UnkStruct_020287f4 *) &data_020b6468);
 }
@@ -769,7 +769,7 @@ void func_ov023_020d08c0(struct Unkov023_020d9470_3 *a0) {
     } while (v1 <= 0xa);
     func_0200e724((struct Unk0200e724Z *) &v2->mUnk_1800, 0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     func_ov023_020d33a0((struct Unkov023_020d33a0Z *) a0->mUnk_1864);
-    func_ov023_020d40b8((struct Unkov023_020d40b8X *) a0->mUnk_1868);
+    func_ov023_020d40b8((CWaterShotObjectManage *) a0->mUnk_1868);
     func_ov023_020d7a78((struct Unkov023_020d7a78X *) a0->mUnk_186c, (s32) &v2->mUnk_1800);
     v3 = data_020bd504.mUnk_00;
     func_ov023_020d7e3c((s32) a0->mUnk_1878, (s32) (v3 + 0x508));

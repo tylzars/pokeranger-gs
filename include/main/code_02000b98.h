@@ -5,7 +5,7 @@
 #include "code_020d0ddc.h"
 #include "code_02079c48.h"
 
-struct Unk020aa0c8_3;
+struct Unk02000e94;
 struct Unk02000eb8;
 struct Unk01ff8050B;
 struct Unk02000e68;
@@ -297,11 +297,12 @@ s32 func_02000eb0(CHeap *a0);
 s32 func_02000eb8(struct Unk02000eb8 *a0, s32 a1);
 void *func_02000edc(struct Unk020aa0c8 *a0, s32 a1, s32 a2);
 s32 func_02000ef8(struct Unk020aa0c8 *a0, void *a1);
-s32 func_02000f64(struct Unk020aa0c8_3 *a0, s32 a1, s32 a2, s32 a3);
+s32 func_02000f64(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_02000f98(struct Unk020aa0c8 *a0, s32 a1);
-s32 func_02000fb4(struct Unk020aa0c8_3 *a0, s32 a1, s32 a2, s32 a3);
+s32 func_02000fb4(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_02000ff0(struct Unk020aa0c8 *a0, s32 a1);
-s32 func_02001018(struct Unk020aa0c8_3 *a0, s32 a1);
+s32 func_02000e94(struct Unk02000e94 *a0);
+s32 func_02001018(struct Unk020aa0c8 *a0, s32 a1);
 void func_02001034(s32 a0, s32 a1);
 void func_02001038(struct Unk020aa0c8 *a0, s32 a1, void *a2);
 CHeap *func_0200104c(struct Unk020aa0c8 *a0, s32 a1);

@@ -1474,7 +1474,7 @@ void func_ov003_020d273c(struct Unkov003_020d273c *a0) {
     struct Unkov003_0211e22c_8 *v4;
     s32 v5;
 
-    func_02041adc((struct Unk02041adcZ *) &a0->mUnk_cc);
+    func_02041adc((CCaptureBG *) &a0->mUnk_cc);
     ((UnkStruct_020b617c *) ((struct Unk020b617c_18 *) &data_020b617c))->func_0202215c();
     ((UnkStruct_020b617c *) ((struct Unk020b617c_18 *) &data_020b617c))->func_02022058();
     if ((struct Unkov003_0211e230_14 *) func_ov003_020d40cc((CCaptureContext *) a0)) {
@@ -1506,7 +1506,7 @@ void func_ov003_020d273c(struct Unkov003_020d273c *a0) {
         func_02056808((s32) ((struct Unk020b7c7c_5Y *) &data_020bd2c4));
     }
     func_02023108((struct Unk020b6468_11 *) ((struct Unk020b6468_5 *) &data_020b6468));
-    func_02041adc((struct Unk02041adcZ *) ((struct Unk020b7b38_4 *) &data_020b7b38));
+    func_02041adc((CCaptureBG *) ((struct Unk020b7b38_4 *) &data_020b7b38));
     func_ov003_020e472c((struct Unkov003_020e472cY *) (*(struct Unkov003_0211e224_12 *) &data_ov003_0211e224).mUnk_0c);
     v4 = (Unkov003_0211e22c_8 *) ((*(struct Unkov003_0211e224_12 *) &data_ov003_0211e224).mUnk_08);
     v4->mUnk_00->mUnk_10(v4);

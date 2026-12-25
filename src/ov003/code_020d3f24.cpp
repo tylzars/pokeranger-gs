@@ -803,9 +803,9 @@ void func_ov003_020d3ff8(s32 a0, struct Unkov003_0211da34 *a1, s32 a2) {
         return;
     }
     do {
-        func_02001018((struct Unk020aa0c8_3 *) &data_020aa0c8, 2);
+        func_02001018((struct Unk020aa0c8 *) &data_020aa0c8, 2);
         func_0200e9cc(ge4dc, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, 0, 0, 0, 0, 0, 0);
-        func_02001018((struct Unk020aa0c8_3 *) &data_020aa0c8, 2);
+        func_02001018((struct Unk020aa0c8 *) &data_020aa0c8, 2);
         v1++;
         v2++;
     } while (v2 < a2);

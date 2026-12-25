@@ -131,7 +131,7 @@ s32 CCommuFieldUpperNormal::func_v7() {
         func_020411ac();
     }
     ::func_0204d668((s32) a0, (struct Unk0204d668Y **) a0->mUnk_04);
-    ::func_0204e2d8((s32) a0, (struct Unk0204e2d8Z **) a0->mUnk_04);
+    ::func_0204e2d8((CCommuFieldUpperNormal *) a0, (UnkStruct_020422a4 *) a0->mUnk_04);
     ((CCommuFieldUpperNormal *) a0)->func_0204e45c((UnkStruct_020422a4 *) a0->mUnk_04);
     if (a0->mUnk_16c != 0) {
         func_0204e620((struct Unk0204e9e8Y *) a0->mUnk_16c);

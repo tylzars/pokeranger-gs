@@ -12,7 +12,6 @@ class CPokemonSkill;
 class CCapturePokemon;
 struct Unkov003_020f0fa4_9;
 struct Unkov003_020f752c_3;
-struct Unkov003_020f7904Y;
 struct Unkov003_020f7d28Y;
 struct Unkov003_020f7d28Z;
 struct Unkov003_020f7d70;
@@ -181,7 +180,7 @@ extern s32 data_ov003_0211be40[];
 
 void func_ov003_020f752c(struct Unkov003_020f0fa4_9 *a0, struct Unkov003_020f752c_3 *a1);
 void func_ov003_020f7694(s32 a0);
-void func_ov003_020f7904(struct Unkov003_020f7904Y *a0);
+void func_ov003_020f7904(CCapturePokemon *a0);
 s32 func_ov003_020f79d8(s32 a0);
 void func_ov003_020f7a48(struct Unkov003_020f7a48 *a0);
 s32 func_ov003_020f7ae0(CCapturePokemonScriptManage *a0);

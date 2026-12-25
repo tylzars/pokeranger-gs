@@ -493,7 +493,7 @@ void func_0204c1c8(struct Unk0204c1c8 *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0204de5c((struct Unk0204de5c *) v1, -1);
+    func_0204de5c((CCommuFieldUpperNormal *) v1, -1);
 }
 
 void func_0204c1e4(struct Unk0204c1e4 *a0) {
@@ -503,7 +503,7 @@ void func_0204c1e4(struct Unk0204c1e4 *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0204df28(v1);
+    func_0204df28((CCommuFieldUpperNormal *) v1);
 }
 
 s32 func_0204c1fc(struct Unk0204c1fcZ *a0, s32 a1) {

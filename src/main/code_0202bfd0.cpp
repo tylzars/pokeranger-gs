@@ -20,71 +20,63 @@
 extern const struct Unk0202c210Z data_0209be58;
 const struct Unk0202c210Z data_0209be58 = {{0, 0, -4096}};
 
-typedef s32 (*FN)(...);
-
-typedef s32 (*FN)(...);
-
 const u8 data_0209be50[8] = {0xb, 0xb, 4, 3, 0, 0, 0, 0};
 const struct Unk0209bdb8 data_0209be7a = {2, {0, 0}, 0x1000, -128, 0};
 const struct Unk0209bdb8 data_0209be84 = {1, {0, 0}, 0, 0x80, 0x1000};
 
-void func_0202bfd0(s32 a0, s32 a1) {
+void func_0202bfd0(CEnvEffectLenzFlare *a0, struct Unk0202bfd0B *a1) {
     s32 v3;
-    s32 v4 __attribute__((aligned(4)));
+    struct Unk0202cd98C *v4 __attribute__((aligned(4)));
 
-    *(s32 *) ((u8 *) a0 + 0x48c) = 0x100000;
-    *(s32 *) ((u8 *) a0 + 0x494) = 0;
-    *(s32 *) ((u8 *) a0 + 0x490) = 0;
-    *(s32 *) ((u8 *) a0 + 0x414) = 0;
-    *(s32 *) ((u8 *) a0 + 0x410) = 0;
-    *(s32 *) ((u8 *) a0 + 0x408) = 0;
-    *(s32 *) ((u8 *) a0 + 0x404) = 0;
-    *(s32 *) ((u8 *) a0 + 0x4c8) = (s32) func_020010ec(0x6c8, 4);
-    if (*(s32 *) ((u8 *) a1 + 0x74) == 0xea) {
-        *(s32 *) ((u8 *) a0 + 0x3cc) = 1;
-        *(s32 *) ((u8 *) a0 + 0x3f4) = 1;
-        *(s32 *) ((u8 *) a0 + 0x438) = 0x33;
-        *(u16 *) ((u8 *) a0 + 0x3ec) = 0x1f;
+    a0->mUnk_48c.x = 0x100000;
+    a0->mUnk_48c.z = 0;
+    a0->mUnk_48c.y = 0;
+    a0->mUnk_414 = 0;
+    a0->mUnk_410 = 0;
+    a0->mUnk_408 = 0;
+    a0->mUnk_404 = 0;
+    a0->mUnk_4c8 = (struct Unk0202cadcB *) func_020010ec(0x6c8, 4);
+    if (a1->mUnk_74 == 0xea) {
+        a0->mUnk_3cc = 1;
+        a0->mUnk_3f4 = 1;
+        a0->mUnk_438 = 0x33;
+        a0->mUnk_3ec = 0x1f;
     } else {
-        *(s32 *) ((u8 *) a0 + 0x3cc) = 0;
-        *(s32 *) ((u8 *) a0 + 0x3f4) = 0xb;
-        *(s32 *) ((u8 *) a0 + 0x438) = 0x1000;
-        *(s32 *) ((u8 *) a0 + 0x43c) = 0x3000;
-        *(s32 *) ((u8 *) a0 + 0x3e8) = 0x28;
-        *(u16 *) ((u8 *) a0 + 0x3ec) = 1;
+        a0->mUnk_3cc = 0;
+        a0->mUnk_3f4 = 0xb;
+        a0->mUnk_438 = 0x1000;
+        a0->mUnk_43c = 0x3000;
+        a0->mUnk_3e8 = 0x28;
+        a0->mUnk_3ec = 1;
     }
-    ((UnkVirtuals *) a0)->func_v5(0xeb);
-    *(s32 *) ((u8 *) a0 + 0x440) = 0xe66;
-    *(s32 *) ((u8 *) a0 + 0x444) = 0xe66;
-    *(s32 *) ((u8 *) a0 + 0xf8) = *(s32 *) ((u8 *) a1 + 0x10);
-    *(s32 *) ((u8 *) a0 + 0xfc) = *(s32 *) ((u8 *) a1 + 0x14);
-    func_02029678((struct Unk02029678 *) a0, *(s32 *) ((u8 *) a1 + 8), *(s32 *) ((u8 *) a1 + 0xc),
-                  *(u8 *) ((u8 *) *(s32 *) ((u8 *) a1 + 0x10) + 0xb),
-                  *(u8 *) ((u8 *) *(s32 *) ((u8 *) a1 + 0x10) + 0xc), 0);
-    func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) *(s32 *) ((u8 *) a1), *(s32 *) ((u8 *) a1 + 4));
-    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) *(s32 *) ((u8 *) a1 + 0x10));
+    a0->func_v5(0xeb);
+    a0->mUnk_440 = 0xe66;
+    a0->mUnk_444 = 0xe66;
+    a0->mUnk_f8 = a1->mUnk_10;
+    a0->mUnk_fc = a1->mUnk_14;
+    a0->func_02029678(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10->mUnk_0b, a1->mUnk_10->mUnk_0c, 0);
+    a0->func_02029624(a1->mUnk_00, a1->mUnk_04);
+    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) a1->mUnk_10);
     for (v3 = 0; v3 < 4; v3++) {
-        v4 = *(s32 *) ((u8 *) a1 + (v3 << 2) + 0x2c);
+        v4 = a1->mUnk_2c[v3];
         if (v4 != 0) {
-            *(s32 *) ((u8 *) a0 + (v3 << 2) + 0x104) = v4;
-            *(s32 *) ((u8 *) a0 + (v3 << 2) + 0x114) = *(s32 *) ((u8 *) a1 + (v3 << 2) + 0x3c);
-            *(s32 *) ((u8 *) a0 + (v3 << 2) + 0x1a0) = *(s32 *) ((u8 *) a1 + (v3 << 2) + 0x50);
-            *(s32 *) ((u8 *) a0 + (v3 << 2) + 0x1b4) = *(s32 *) ((u8 *) a1 + (v3 << 2) + 0x60);
-            func_02032ed8((CEnvEffectRain *) a0, v3, *(u8 *) ((u8 *) (*(s32 *) ((u8 *) a0 + (v3 << 2) + 0x104)) + 0xb),
-                          *(u8 *) ((u8 *) (*(s32 *) ((u8 *) a0 + (v3 << 2) + 0x104)) + 0xc),
-                          (*(u8 *) ((u8 *) *(s32 *) ((u8 *) a0 + (v3 << 2) + 0x104) + 0x12)));
-            func_02032f8c((CEnvEffectRain *) a0, v3, (struct Unk02032f8cB *) (*(s32 *) ((u8 *) a0 + (v3 << 2) + 0x1a0)),
-                          *(s32 *) ((u8 *) a0 + (v3 << 2) + 0x1b4));
-            func_02032fe8((CEnvEffMassPrimBase *) a0, v3, *(struct Unk0202cd98C **) ((u8 *) a0 + (v3 << 2) + 0x104));
+            a0->mUnk_104[v3] = v4;
+            a0->mUnk_114[v3] = a1->mUnk_3c[v3];
+            a0->mUnk_1a0[v3] = a1->mUnk_50[v3];
+            a0->mUnk_1b4[v3] = a1->mUnk_60[v3];
+            func_02032ed8((CEnvEffectRain *) a0, v3, a0->mUnk_104[v3]->mUnk_0b, a0->mUnk_104[v3]->mUnk_0c,
+                          a0->mUnk_104[v3]->mUnk_12);
+            func_02032f8c((CEnvEffectRain *) a0, v3, a0->mUnk_1a0[v3], a0->mUnk_1b4[v3]);
+            func_02032fe8(a0, v3, a0->mUnk_104[v3]);
         }
     }
-    ((UnkVirtuals *) a0)->func_v27(0);
-    *(s32 *) ((u8 *) a0 + 0x3c8) = 0;
-    *(s32 *) ((u8 *) a0 + 0x70) = 0;
-    *(u16 *) ((u8 *) a0 + 0x9e) = 0x1e;
-    func_02033214(a0);
-    ((UnkVirtuals *) a0)->func_v17(1);
-    ((UnkVirtuals *) a0)->func_v18(0, -1);
+    a0->func_v27(0);
+    a0->mUnk_3c8 = 0;
+    a0->mUnk_70 = 0;
+    a0->mUnk_9e = 0x1e;
+    func_02033214((s32) a0);
+    a0->func_v17(1);
+    a0->func_v18(0, -1);
 }
 
 void CEnvEffectLenzFlare::func_v9() {
@@ -276,69 +268,68 @@ static inline s32 func_0202c7e4_mul(s32 a0, s32 a1) {
 }
 
 // non-matching: regs, order
-void func_0202c7e4(s32 a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v6;
-    s32 v5;
+void func_0202c7e4(CEnvEffectLenzFlare *a0, s32 (***a1)(...)) {
+    s32 (***v1)(...) __attribute__((aligned(4)));
+    struct Unk020293ecB *v6;
+    struct Unk02029298B *v5;
     s32 v3;
     s32 v4;
     s32 v9;
-    s32 v7;
+    struct Unk0202cadcE *v7;
     s32 v2;
     u32 v10;
     u32 v11;
     s32 v13;
     s32 v14;
     s32 v18;
-    s32 v19;
+    s32 (***v19)(...);
 
     v1 = a1;
     v2 = 0;
-    if (*(s32 *) ((u8 *) a0 + 0x3c) != 0) {
-        v3 = *(s32 *) ((u8 *) a0 + 0x10);
+    if (a0->mUnk_3c[0] != 0) {
+        v3 = a0->mUnk_10;
         if (v3 == 1) {
-            v4 = *(s32 *) ((u8 *) a0 + 0x14);
+            v4 = a0->mUnk_14;
             if (v4 == 1) {
-                v5 = (s32) a0 + 0x27c;
+                v5 = (struct Unk02029298B *) a0->pad_27c;
                 *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 4;
                 *(vu16 *) 0x4000340 = 1;
-                v6 = (s32) a0 + 0x330;
-                v7 = *(s32 *) ((u8 *) a0 + 0x4c8) + 8;
-                while (v2 < *(s32 *) ((u8 *) a0 + 0x3f4)) {
+                v6 = (struct Unk020293ecB *) (a0->pad_294 + 0x9c);
+                v7 = a0->mUnk_4c8->mUnk_08;
+                while (v2 < a0->mUnk_3f4) {
                     *(volatile s32 *) 0x4000440 = 3;
                     *(volatile s32 *) 0x4000454 = 0;
                     *(volatile s32 *) 0x4000440 = 1;
-                    v9 = *(s32 *) ((u8 *) v7 + 0x24);
-                    v10 = *(s32 *) ((u8 *) a0 + 0x3cc) == 0 ? *(u16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x4c8) + 0x6c2)
-                                                            : *(u16 *) ((u8 *) a0 + 0x9e);
-                    v11 = *(u16 *) ((u8 *) v7 + 0x18);
+                    v9 = v7->mUnk_24;
+                    v10 = a0->mUnk_3cc == 0 ? a0->mUnk_4c8->mUnk_6c2 : a0->mUnk_9e;
+                    v11 = v7->mUnk_18;
                     if (v11 > v10) {
-                        *(s32 *) ((u8 *) a0 + v9 * 0x24 + 0x294) = v10;
+                        ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_18 = v10;
                     } else {
-                        *(s32 *) ((u8 *) a0 + v9 * 0x24 + 0x294) = v11;
+                        ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_18 = v11;
                     }
-                    *(u16 *) ((u8 *) a0 + v9 * 0x24 + 0x29c) = *(u16 *) ((u8 *) v7 + 0x1a);
-                    *(s32 *) ((u8 *) a0 + v9 * 0x24 + 0x290) = *(s32 *) ((u8 *) v7 + 0x28);
-                    *(s32 *) ((u8 *) a0 + v9 * 0x24 + 0x298) = 0x800;
-                    func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) (v5 + v9 * 0x24));
-                    MI_SendGXCommand(3, (const void *) *(s32 *) ((u8 *) a0 + 0x1c), *(s32 *) ((u8 *) a0 + 0x24));
-                    func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) (v6 + v9 * 0x1c), 0);
+                    ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_20 = v7->mUnk_1a;
+                    ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_14 = v7->mUnk_28;
+                    ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_1c = 0x800;
+                    func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &v5[v9]);
+                    MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
+                    func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &v6[v9], 0);
                     *(volatile s32 *) 0x4000444 = 0;
-                    v13 = -func_0202c7e4_mul(*(s32 *) ((u8 *) a0 + (v9 << 2) + 0x254), *(s32 *) ((u8 *) v7 + 0x34));
-                    v14 = -func_0202c7e4_mul(*(s32 *) ((u8 *) a0 + (v9 << 2) + 0x268), *(s32 *) ((u8 *) v7 + 0x34));
-                    *(volatile s32 *) 0x4000470 = *(s32 *) ((u8 *) v7 + 0x2c);
-                    *(volatile s32 *) 0x4000470 = *(s32 *) ((u8 *) v7 + 0x30);
+                    v13 = -func_0202c7e4_mul(a0->mUnk_254[v9], v7->mUnk_34);
+                    v14 = -func_0202c7e4_mul(a0->mUnk_268[v9], v7->mUnk_34);
+                    *(volatile s32 *) 0x4000470 = v7->mUnk_2c;
+                    *(volatile s32 *) 0x4000470 = v7->mUnk_30;
                     *(volatile s32 *) 0x4000470 = 0;
                     *(volatile s32 *) 0x4000470 = v13;
                     *(volatile s32 *) 0x4000470 = v14;
                     *(volatile s32 *) 0x4000470 = 0;
-                    v18 = *(s32 *) ((u8 *) v7 + 0x34);
+                    v18 = v7->mUnk_34;
                     *(volatile s32 *) 0x400046c = v18;
                     *(volatile s32 *) 0x400046c = v18;
                     *(volatile s32 *) 0x400046c = 0x1000;
-                    MI_SendGXCommand(3, (const void *) *(s32 *) ((u8 *) a0 + 0x28), *(s32 *) ((u8 *) a0 + 0x3c));
-                    *(s32 *) ((u8 *) 0x4000448) = 1;
-                    v7 += 0x9c;
+                    MI_SendGXCommand(3, a0->mUnk_28[0], a0->mUnk_3c[0]);
+                    *(volatile s32 *) 0x4000448 = 1;
+                    v7++;
                     v2++;
                 }
                 *(vu16 *) 0x4000060 = *(vu16 *) 0x4000060 & 0xcffb;
@@ -349,7 +340,7 @@ void func_0202c7e4(s32 a0, s32 a1) {
     if (v19 == 0) {
         return;
     }
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v19)))(v19);
+    (**v19)(v19);
 }
 
 void CEnvEffectLenzFlare::func_0202ca08() {

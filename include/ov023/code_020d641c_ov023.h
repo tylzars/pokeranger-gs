@@ -20,6 +20,6 @@ struct Unkov023_020d7144Z {
 };
 
 void func_ov023_020d69ec(struct Unkov023_020d69ec *a0, struct Unkov023_020d7374Y *a1);
-s32 func_ov023_020d6cc8(void *a0, s32 a1, s32 a2);
-void func_ov023_020d6eec(s32 a0, s32 a1, s32 a2);
-void func_ov023_020d7030(struct Unkov023_020d6758 *a0);
+s32 func_ov023_020d6cc8(CWaterPlayer *a0, s32 a1, s32 a2);
+void func_ov023_020d6eec(CWaterPlayer *a0, s32 a1, s32 a2);
+void func_ov023_020d7030(CWaterPlayer *a0);

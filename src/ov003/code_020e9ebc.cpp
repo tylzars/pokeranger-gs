@@ -28,7 +28,6 @@
 #include "ov003/code_020d3f24.h"
 #include "ov003/code_020f26f4.h"
 
-
 void func_ov003_020e9ebc(struct Unkov003_020ea56cV *a0) {
     CPokemonSkill *v1;
 
@@ -119,7 +118,7 @@ void func_ov003_020ea0b8(struct Unkov003_020ea56cV *a0) {
     if (!v6) {
         return;
     }
-    if (func_02053768((struct Unk02053768X *) a0->mUnk_f4, v6->mUnk_00) != 0) {
+    if (func_02053768(a0->mUnk_f4, v6->mUnk_00) != 0) {
         a0->mUnk_02 = v5;
         a0->mUnk_4f8 = v6;
         func_02053128(a0->mUnk_f4);
@@ -153,7 +152,7 @@ void func_ov003_020ea1c8(struct Unkov003_020ea56cV *a0) {
             func_ov003_020d1a14((struct Unkov003_020d18d8 *) data_ov003_0211e134.mUnk_6c,
                                 (struct Unkov003_020d1a14 *) a0->mUnk_f4);
             a0->mUnk_f4->mUnk_17 |= 0x10;
-            func_02053650((struct Unk02053650W *) a0->mUnk_f4, (struct Unk02010668 *) v1, 0xb, 0);
+            func_02053650(a0->mUnk_f4, (struct Unk02010668 *) v1, 0xb, 0);
         }
     } else {
         func_0200e9cc(&a0->mUnk_4b4, a0->mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
@@ -161,7 +160,7 @@ void func_ov003_020ea1c8(struct Unkov003_020ea56cV *a0) {
         if (v2) {
             func_02053038(a0->mUnk_f4, *v2);
             a0->mUnk_f4->mUnk_17 |= 0x10;
-            func_02053650((struct Unk02053650W *) a0->mUnk_f4, (struct Unk02010668 *) v1, 0xb, 0);
+            func_02053650(a0->mUnk_f4, (struct Unk02010668 *) v1, 0xb, 0);
         }
     }
     a0->mUnk_d4 = 0x5e0;

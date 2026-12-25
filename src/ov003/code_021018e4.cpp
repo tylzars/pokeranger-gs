@@ -919,7 +919,7 @@ void func_ov003_02101c74(CStaffrollContext *a0) {
     if (v1->mUnk_1614 == 2) {
         v1->mUnk_1658.mUnk_04 = 0x20000;
         v1->mUnk_1618 = 0xa;
-        func_0205a828((struct Unk0205a828_2 *) v1, 1);
+        func_0205a828((CPlayerGauge *) v1, 1);
         v1->func_0205a3a4(5);
         v1->mUnk_161c = 1;
     }

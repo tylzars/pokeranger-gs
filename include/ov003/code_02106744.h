@@ -25,7 +25,7 @@ struct Unkov003_02106744 {
     /* 2230 */ u8 pad_2230[0x20];
     /* 2250 */ s32 mUnk_2250;
     /* 2254 */ u8 pad_2254[0x15c];
-    /* 23b0 */ void *mUnk_23b0;
+    /* 23b0 */ CSkyCaptureContext *mUnk_23b0;
 };
 
 struct Unk020b79e8 {
@@ -50,5 +50,5 @@ struct Unkov003_02106744C {
     /* 48 */ u8 mUnk_48;
 };
 
-void func_ov003_02117258(void *a0);
-void func_ov003_02117388(void *a0, s32 a1, s32 a2);
+void func_ov003_02117258(CSkyCaptureContext *a0);
+void func_ov003_02117388(CSkyCaptureContext *a0, s32 a1, s32 a2);

@@ -276,7 +276,7 @@ void CStaffrollContext::func_v8(s32 a1) {
     func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
     struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
     v5->mUnk_00 |= 0xa;
-    func_ov003_0210f6e0((struct Unkov003_0210f6e0Z *) mUnk_e58, v5);
+    func_ov003_0210f6e0((CSkyEnemyObjectManage *) mUnk_e58, v5);
     func_ov003_02111d68((struct Unkov003_02111d68Z *) mUnk_e5c);
     mUnk_2330 = 0;
     func_ov003_021056ac(&mUnk_1fd0, 0x536);

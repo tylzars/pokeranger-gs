@@ -1185,7 +1185,7 @@ void func_ov003_020efc34(struct Unkov003_020ef63c_2 *a0, s32 a1) {
             }
             func_020266dc(&data_020b6468, 0xa4, -1);
             func_ov003_020f88b0((struct Unkov003_020f8770 *) &a0->mUnk_2fe4);
-            func_ov003_020f1c34((struct Unkov003_020f1c34Y *) a0);
+            func_ov003_020f1c34((CCapturePokemon *) a0);
             v3 = &a0->mUnk_2e10;
             a0->mUnk_f4 = 0x190000;
             ((UnkVirtuals *) v3)->func_v7();

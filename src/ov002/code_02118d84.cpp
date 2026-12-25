@@ -105,7 +105,7 @@ void func_ov002_02118f18(void) {
 }
 
 s32 func_ov002_02118f2c(void) {
-    func_0201e2f0((s32) &data_020b4da4);
+    func_0201e2f0((UnkStruct_0201c520 *) &data_020b4da4);
     return 0;
 }
 

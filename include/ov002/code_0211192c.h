@@ -8,6 +8,8 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020e9044.h"
 
+class CCommuContext;
+
 struct Unkov002_0210bdc4B;
 struct Unkov002_02111d28;
 struct Unk01ff8050B;
@@ -86,8 +88,8 @@ public:
     virtual void func_v0(s32 a1, s32 a2);
     virtual ~CCommuFieldTargetClearState();
 
-    /* 008 */ struct Unkov002_021120fcY *mUnk_08;
-    /* 00c */ struct Unkov002_021120fcW *mUnk_0c;
+    /* 008 */ class CFieldPokemon *mUnk_08;
+    /* 00c */ class CActor *mUnk_0c;
     /* 010 */ CFieldTargetLineHandle mUnk_10;
     /* 0bc */ s32 mUnk_bc;
     /* 0c0 */ s32 mUnk_c0;
@@ -217,6 +219,6 @@ struct Unkov002_02112280 {
 };
 
 void func_ov002_021119a8(void);
-void func_ov002_021120e0(struct Unkov002_02112024 *a0);
-s32 func_ov002_021120fc(struct Unkov002_02111d28 *a0, struct Unkov002_0210bdc4B *a1);
+void func_ov002_021120e0(CCommuFieldTargetClearState *a0);
+s32 func_ov002_021120fc(CCommuFieldTargetClearState *a0, CCommuContext *a1);
 s32 func_ov002_021124b0(struct Unkov002_02112280 *a0);

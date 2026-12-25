@@ -56,14 +56,14 @@ void func_ov003_020d3254(s32 a0) {
 
     v1 = *(u16 *) ((u8 *) a0 + 0x5c);
     if (v1 == 0) {
-        func_02041eb4((struct Unk02041eb4 *) (s32) ((u8 *) &data_020b7b38), 0, 0);
+        func_02041eb4((CCaptureBG *) (s32) ((u8 *) &data_020b7b38), 0, 0);
         return;
     }
     s32 sp0[4] = {-4096, 0, 4096, 0};
     v2 = (s32) sp0;
     v3 = *(s32 *) ((u8 *) v2 + ((v1 & 3) << 2));
     v4 = *(s32 *) ((u8 *) a0 + 0x58);
-    func_02041eb4((struct Unk02041eb4 *) (s32) ((u8 *) &data_020b7b38), 0, (s32) (((s64) v3 * v4 + 0x800) >> 12));
+    func_02041eb4((CCaptureBG *) (s32) ((u8 *) &data_020b7b38), 0, (s32) (((s64) v3 * v4 + 0x800) >> 12));
     (*(u16 *) ((u8 *) a0 + 0x5c))--;
 }
 
@@ -1233,9 +1233,9 @@ void func_ov003_020d3394(struct Unkov003_020d3394_2 *a0) {
         v2 = a0->mUnk_48;
         if (v2 == 0 && (a0->mUnk_28 & 4) != 0) {
             func_0202359c((struct Unk0202359cZ *) ((struct Unk020b6468_11 *) &data_020b6468));
-            func_02041d28((struct Unk02041b64X *) ((struct Unk020b7b38_7 *) &data_020b7b38));
+            func_02041d28((CCaptureBG *) ((struct Unk020b7b38_7 *) &data_020b7b38));
             if (a0->mUnk_200 != 0) {
-                func_02041d28((struct Unk02041b64X *) &a0->mUnk_cc);
+                func_02041d28((CCaptureBG *) &a0->mUnk_cc);
             }
             func_ov003_020e4948(
                 (struct Unkov003_0211e230_32 *) (*(struct Unkov003_0211e224_19 *) &data_ov003_0211e224).mUnk_0c);
@@ -1378,7 +1378,7 @@ void func_ov003_020d37a4(struct Unkov003_020d2284 *a0, s32 a1, void *a2) {
     if (v1->mUnk_1ea != 0) {
         return;
     }
-    func_ov003_020f1a0c((struct Unkov003_020f1a0cX *) v1);
+    func_ov003_020f1a0c((CCapturePokemon *) v1);
 }
 
 void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0) {
@@ -1389,7 +1389,7 @@ void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0) {
     data_020b7b38.mUnk_04 = 0;
     a0->mUnk_1fe = 0x7fff;
     if (a0->mUnk_1fa == 3) {
-        func_02041b64((struct Unk02041b64X *) a0->mUnk_cc);
+        func_02041b64((CCaptureBG *) a0->mUnk_cc);
     }
     a0->mUnk_200 = 1;
 }

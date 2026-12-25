@@ -554,8 +554,8 @@ void func_ov003_020d1be4(struct Unkov003_020d1b94 *a0, s32 a1) {
     }
     a0->mUnk_e4 = a0->mUnk_e4 | 1;
     a0->mUnk_e8 = (s32) func_020010ec(a0->mUnk_ec, 4);
-    func_02000f64(((struct Unk020aa0c8_3 *) &data_020aa0c8), 3, (a0->mUnk_e8 + 0xf) & ~0xf, a0->mUnk_ec - 0x10);
-    func_02001068((struct Unk020aa0c8 *) ((struct Unk020aa0c8_3 *) &data_020aa0c8));
+    func_02000f64(((struct Unk020aa0c8 *) &data_020aa0c8), 3, (a0->mUnk_e8 + 0xf) & ~0xf, a0->mUnk_ec - 0x10);
+    func_02001068((struct Unk020aa0c8 *) &data_020aa0c8);
     func_ov003_020d18d8((struct Unkov003_020d18d8Z *) &a0->mUnk_6c, 3);
     if (a1 == 0) {
         return;
@@ -867,14 +867,14 @@ void CCaptureContext::func_ov003_020d2320() {
     func_020586c8((struct Unk020586c8Z *) data_020bd31c);
     func_0205a4dc(data_020bd31c, 0, 0);
     if (p->mUnk_06 & 2) {
-        func_0205a6a4((struct Unk020b617c_3 *) data_020bd31c, 1, 0);
+        func_0205a6a4((CPlayerGauge *) data_020bd31c, 1, 0);
     }
     {
         struct CPlayerGauge *v1 = data_020bd31c;
 
         v1->mUnk_1618 = 0;
         func_0205a3a4((struct Unk0205a3a4Z *) v1, 1);
-        func_0205a828((struct Unk0205a828_2 *) v1, 0);
+        func_0205a828((CPlayerGauge *) v1, 0);
     }
     if (::func_ov003_020d40cc(this) == 0) {
         data_020bd31c->mUnk_2228 = 1;
@@ -882,7 +882,7 @@ void CCaptureContext::func_ov003_020d2320() {
     {
         struct Unkov003_020d2320 *v6 = (struct Unkov003_020d2320 *) &data_020b7b38;
 
-        func_02041e98((struct Unk020419e8Z *) v6, p->mUnk_02);
+        func_02041e98((CCaptureBG *) v6, p->mUnk_02);
         v6->mUnk_04 = -0x200;
     }
     if (p->mUnk_04 != 0) {
@@ -908,7 +908,7 @@ void CCaptureContext::func_ov003_020d2320() {
     if (::func_ov003_020d40cc(this) != 0) {
         func_ov003_020d3ff8((s32) this, (struct Unkov003_0211da34 *) data_ov003_0211a89c, 4);
         func_0200e9cc(data_ov003_0211e46c, 0x2538, 1, 0x45, 0, 0, 0, 0, 0, 0);
-        func_020419e8((struct Unk020419e8Z *) ((u8 *) this + 0xcc), 0x1aac, 0x1aad);
+        func_020419e8((CCaptureBG *) ((u8 *) this + 0xcc), 0x1aac, 0x1aad);
         return;
     }
     func_ov003_020d3ff8((s32) this, (struct Unkov003_0211da34 *) data_ov003_0211a8cc, 6);

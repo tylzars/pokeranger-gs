@@ -4,9 +4,8 @@
 #include "ov003/code_020d3f24.h"
 #include "main/code_0200910c.h"
 #include "main/code_0205167c.h"
+#include "ov003/code_020edb9c.h"
 
-struct Unkov003_020f1c34Y;
-struct Unkov003_020f1a0cX;
 struct Unk020108b8_10;
 struct Unkov003_020f0fa4_7;
 struct Unk01ff8050B;
@@ -87,14 +86,14 @@ struct Unkov003_020f158cZ {
     /* 71c */ CCapturePokemon *mUnk_71c;
 };
 
-void func_ov003_020f12e0(struct Unkov003_020f0fa4_7 *a0, s32 a1, s32 a2);
+void func_ov003_020f12e0(CCapturePokemon *a0, s32 a1, s32 a2);
 void func_ov003_020f147c(struct Unkov003_020f147c *a0, s32 a1);
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1);
 void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, CCapturePokemon *a1);
-void func_ov003_020f1720(struct Unk020108b8_10 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_020f1904(struct Unk020108b8_10 *a0, s32 a1);
-void func_ov003_020f1a0c(struct Unkov003_020f1a0cX *a0);
-void func_ov003_020f1c34(struct Unkov003_020f1c34Y *a0);
+void func_ov003_020f1720(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3);
+void func_ov003_020f1904(CCapturePokemon *a0, s32 a1);
+void func_ov003_020f1a0c(CCapturePokemon *a0);
+void func_ov003_020f1c34(CCapturePokemon *a0);
 void func_ov003_020f1d14(struct Unkov003_020f0fa4Z *a0);
 s32 func_ov003_020f1d94(struct Unkov003_020f0fa4_7 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov003_020f1e60(struct Unkov003_020f0b38 *a0);

@@ -52,8 +52,8 @@ void CSkyContext::func_v8(s32 a1) {
     data_020bd31c->func_02058300(1, (struct UnkStruct_020dad98 *) &mUnk_e08, 0);
     func_020586c8((struct Unk020586c8Z *) data_020bd31c);
     func_0205a4dc((CPlayerGauge *) data_020bd31c, 0, 0);
-    func_0205a6a4((struct Unk020b617c_3 *) data_020bd31c, 1, 0);
-    func_0205a6a4((struct Unk020b617c_3 *) data_020bd31c, 2, 0);
+    func_0205a6a4((CPlayerGauge *) data_020bd31c, 1, 0);
+    func_0205a6a4((CPlayerGauge *) data_020bd31c, 2, 0);
     struct Unk020bd31c *v2 = (struct Unk020bd31c *) data_020bd31c;
     s32 v4 = mUnk_18.mUnk_2b0;
     v2->mUnk_1000.mUnk_638 = v4;
@@ -65,7 +65,7 @@ void CSkyContext::func_v8(s32 a1) {
     struct Unk020bd31c *v3 = (struct Unk020bd31c *) data_020bd31c;
     v3->mUnk_1000.mUnk_618 = 0;
     func_0205a3a4((struct Unk0205a3a4Z *) v3, 1);
-    func_0205a828((struct Unk0205a828_2 *) v3, 1);
+    func_0205a828((CPlayerGauge *) v3, 1);
     func_0205a400(data_020bd31c, 0x2000);
     func_ov003_02101bc8(this);
     func_ov003_02101c00(this);
@@ -75,8 +75,7 @@ void CSkyContext::func_v8(s32 a1) {
     }
     if (mUnk_2250 == 0) {
         func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[0], (struct Unkov003_0211e4dc *) &mUnk_e08);
-        func_ov003_0210f6e0((struct Unkov003_0210f6e0Z *) mUnk_e58,
-                            (struct Unkov003_02122cd8 *) &data_ov003_02122cd8[0]);
+        func_ov003_0210f6e0((CSkyEnemyObjectManage *) mUnk_e58, (struct Unkov003_02122cd8 *) &data_ov003_02122cd8[0]);
         func_ov003_02113f38((struct Unkov003_02113f38 *) &mUnk_e60);
         func_ov003_02113f84((struct Unkov003_02113f94 *) &mUnk_e60, (struct Unkov003_0211e4dc *) &mUnk_e08);
         func_ov003_02114a88((struct Unkov003_02114a88 *) &mUnk_128c);
@@ -102,7 +101,7 @@ void CSkyContext::func_v8(s32 a1) {
         func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
         struct Unkov003_02122cd8 *v2 = &data_ov003_02122cd8[3];
         v2->mUnk_00 |= 0xa;
-        func_ov003_0210f6e0((struct Unkov003_0210f6e0Z *) mUnk_e58, (struct Unkov003_02122cd8 *) v2);
+        func_ov003_0210f6e0((CSkyEnemyObjectManage *) mUnk_e58, (struct Unkov003_02122cd8 *) v2);
         func_ov003_02111d68((struct Unkov003_02111d68Z *) mUnk_e5c);
         func_ov003_021156e8((struct Unkov003_021156e8 *) &mUnk_1f70);
         mUnk_2330 = 0;

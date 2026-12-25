@@ -967,23 +967,23 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     struct Unk020b617c_46 *v2;
 
     if (a1->mUnk_2250 == 0) {
-        func_0205a6a4((struct Unk020b617c_3 *) (*(struct Unk020b617c_46 **) &data_020bd31c), 1, 1);
+        func_0205a6a4((CPlayerGauge *) (*(struct Unk020b617c_46 **) &data_020bd31c), 1, 1);
     }
     if (((*(struct Unk020bd508_2 *) &data_020bd508).mUnk_02 & 1) == 0) {
-        func_0205a6a4((struct Unk020b617c_3 *) (*(struct Unk020b617c_46 **) &data_020bd31c), 2, 1);
+        func_0205a6a4((CPlayerGauge *) (*(struct Unk020b617c_46 **) &data_020bd31c), 2, 1);
     }
     v1 = (*(struct Unk020b617c_46 **) &data_020bd31c);
     v1->mUnk_1000.mUnk_618 = 0;
     func_0205a3a4((struct Unk0205a3a4Z *) v1, 1);
-    func_0205a828((struct Unk0205a828_2 *) v1, 0);
+    func_0205a828((CPlayerGauge *) v1, 0);
     func_0205a3a4((struct Unk0205a3a4Z *) (*(struct Unk020b617c_46 **) &data_020bd31c), 2);
     v2 = (*(struct Unk020b617c_46 **) &data_020bd31c);
     if (v2->mUnk_1000.mUnk_614 == 2) {
         v2->mUnk_1000.mUnk_618 = 0;
         func_0205a3a4((struct Unk0205a3a4Z *) v2, 4);
     }
-    func_0205a68c((*(struct Unk020b617c_46 **) &data_020bd31c), 2);
-    func_0205a6a4((struct Unk020b617c_3 *) (*(struct Unk020b617c_46 **) &data_020bd31c), 2, 0);
+    func_0205a68c((CPlayerGauge *) (*(struct Unk020b617c_46 **) &data_020bd31c), 2);
+    func_0205a6a4((CPlayerGauge *) (*(struct Unk020b617c_46 **) &data_020bd31c), 2, 0);
     a1->mUnk_23b0->mUnk_4e = 1;
     if ((a1->mUnk_e48 & 0x800) != 0) {
         *(u32 *) &a1->mUnk_e48 &= ~0x400;

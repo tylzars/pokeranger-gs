@@ -66,9 +66,9 @@ struct Unkov003_020feaf8Z;
 struct Unkov003_02100078Z;
 struct Unkov003_02100174W;
 struct Unkov003_02100174Z;
-struct Unkov003_02117cb4Z;
-struct Unkov003_02117db0W;
-struct Unkov003_02117db0Z;
+class CSkyState;
+class CSkyContext;
+class CStaffrollContext;
 struct Unkov003_02118a6cW;
 class COBJText;
 struct Unkov021_020d1eb4Z;
@@ -83,7 +83,8 @@ struct Unkov026_020d201c;
 struct Unkov026_020d2810Z;
 struct Unkov027_020e2aa8Z;
 struct Unkov028_020d22b8Z;
-struct Unkov028_020d29d4Z;
+struct Unkov028_020d233c;
+class CDemoState;
 struct Unkov030_020d05acZ;
 class CSignMemoInputState;
 struct Unkov030_020d06dc;
@@ -357,7 +358,18 @@ public:
     /* 23cc */ struct CMultiPlayPartnerInfo mUnk_23cc;
     /* 2404 */ u8 pad_2404[0x30];
     /* 2434 */ s32 mUnk_2434;
-    /* 2438 */ u8 pad_2438[0x30];
+    /* 2438 */ s32 mUnk_2438;
+    /* 243c */ s32 mUnk_243c;
+    /* 2440 */ s32 mUnk_2440;
+    /* 2444 */ s32 mUnk_2444;
+    /* 2448 */ s32 mUnk_2448;
+    /* 244c */ s32 mUnk_244c;
+    /* 2450 */ s32 mUnk_2450;
+    /* 2454 */ s32 mUnk_2454;
+    /* 2458 */ s32 mUnk_2458;
+    /* 245c */ s32 mUnk_245c;
+    /* 2460 */ s32 mUnk_2460;
+    /* 2464 */ s32 mUnk_2464;
     /* 2468 */ s32 mUnk_2468;
     /* 246c */ struct Unk01ff8050B **mUnk_246c;
     /* 2470 */ struct Unk01ff8050B **mUnk_2470;
@@ -476,8 +488,8 @@ public:
     virtual s32 func_v13();
     virtual void func_v14();
 
-    /* 10 */ struct Unkov028_020d22b8Z **mUnk_10;
-    /* 14 */ struct Unkov028_020d29d4Z *mUnk_14;
+    /* 10 */ CDemoState *mUnk_10;
+    /* 14 */ struct Unkov028_020d233c *mUnk_14;
 };
 
 class CGameTitleScene : public CDemoScene {
@@ -1008,7 +1020,7 @@ class CSkyGameScene : public CScene {
 public:
     CSkyGameScene();
     void func_ov003_02117cb4();
-    s32 func_ov003_02117db0(struct Unkov003_02117db0W *a1, s32 a2);
+    s32 func_ov003_02117db0(CSkyContext *a1, s32 a2);
     void func_ov003_02117ed0();
     virtual ~CSkyGameScene();
     virtual s32 func_v2();
@@ -1020,8 +1032,8 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
 
-    /* 10 */ struct Unkov003_02117db0Z **mUnk_10;
-    /* 14 */ struct Unkov003_02117cb4Z *mUnk_14;
+    /* 10 */ CSkyState *mUnk_10;
+    /* 14 */ CSkyContext *mUnk_14;
 };
 
 class CStaffrollScene : public CScene {
@@ -1038,8 +1050,8 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
 
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ struct Unkov003_02118a6cW *mUnk_14;
+    /* 10 */ CSkyState *mUnk_10;
+    /* 14 */ CStaffrollContext *mUnk_14;
 };
 
 class CStartScene : public CScene {

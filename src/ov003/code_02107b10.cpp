@@ -40,11 +40,11 @@ u8 data_ov003_0211d00c[12] = "gameover";
 void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     s32 a1 = (s32) param_1;
     func_ov003_02114a94((struct Unkov003_02114a88 *) (a1 + 0x128c));
-    func_0205a6a4((struct Unk020b617c_3 *) *(s32 *) &data_020bd31c, 1, 0);
-    func_0205a6a4((struct Unk020b617c_3 *) *(s32 *) &data_020bd31c, 2, 0);
+    func_0205a6a4((CPlayerGauge *) *(s32 *) &data_020bd31c, 1, 0);
+    func_0205a6a4((CPlayerGauge *) *(s32 *) &data_020bd31c, 2, 0);
     func_ov003_020f3e28((struct Unkov003_0211e22c_17 *) *(s32 *) &data_ov003_0211e22c);
-    func_ov003_02117324(*(s32 *) (a1 + 0x23b0));
-    func_ov003_021173fc(*(s32 *) (a1 + 0x23b0));
+    func_ov003_02117324(((CSkyContext *) a1)->mUnk_23b0);
+    func_ov003_021173fc(((CSkyContext *) a1)->mUnk_23b0);
     s32 sub = a1 + 0xe60;
     *(s32 *) (a1 + 0x224) = 0;
     CActor *actor = (CActor *) (sub + 0x1d4);
@@ -112,7 +112,7 @@ void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) 
             v2 = *(s32 *) ((u8 *) ((u8 *) &data_020bd31c));
             *(s32 *) ((u8 *) v2 + 0x1618) = 0;
             func_0205a3a4((struct Unk0205a3a4Z *) v2, 1);
-            func_0205a828((struct Unk0205a828_2 *) v2, 1);
+            func_0205a828((CPlayerGauge *) v2, 1);
             func_0205a3a4((struct Unk0205a3a4Z *) *(s32 *) ((u8 *) ((u8 *) &data_020bd31c)), 2);
             *(s32 *) ((u8 *) a1 + 0x222c) = 0xf3;
         case 1: {
@@ -131,7 +131,7 @@ void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) 
                     func_ov003_02112b74(upper, 2);
                 }
             }
-            ((void (*)(...)) func_ov003_0210cff4)((s32) a1 + 0x18, pos, vel, -0x3c);
+            func_ov003_0210cff4(&((CSkyContext *) a1)->mUnk_18, *(Unk020031ac *) &pos, *(Unk020031ac *) &vel, -0x3c);
             func_ov003_021009ec((struct Unkov003_02122cd8 *) (s32) ((u8 *) &data_ov003_02122cd8), 0x38e, 0x3c);
             *(s32 *) ((u8 *) a0 + 4) = 2;
             break;

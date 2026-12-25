@@ -93,7 +93,7 @@ void func_020586c8(struct Unk020586c8Z *a0) {
             func_02058928((struct Unk02058928Z *) a0);
             break;
     }
-    func_0205a400(a0, 0x1000);
+    func_0205a400((struct CPlayerGauge *) a0, 0x1000);
     a0->mUnk_1614 = 1;
     a0->mUnk_1620 = 1;
     func_02058ddc((struct Unk02058ddc *) a0);

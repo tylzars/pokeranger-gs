@@ -9,7 +9,7 @@ class CRangerNetScene;
 struct Unkov027_020e2aa8Z;
 
 struct Unkov027_020e2aa8Z {
-    /* 0 */ s32 pad_00[1];
+    /* 0 */ struct Unk02016c84Y *mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };

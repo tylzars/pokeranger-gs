@@ -4,6 +4,8 @@
 #include "main/code_0200ab40.h"
 #include "main/code_02008470.h"
 
+class UnkStruct_0201c520;
+
 struct Unk0201e4f0_2;
 struct Unk0201eb90W;
 struct Unk0201e56c_2;
@@ -61,7 +63,7 @@ struct Unk0201e4f0 {
     /* af0 */ s32 mUnk_af0;
 };
 
-void func_0201e2f0(s32 a0);
+void func_0201e2f0(UnkStruct_0201c520 *a0);
 struct UnkStruct_0201e44c {
     UnkStruct_0201e44c();
     ~UnkStruct_0201e44c();

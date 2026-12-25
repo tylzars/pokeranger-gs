@@ -7,8 +7,6 @@
 #include "ov003/code_020ff7fc.h"
 #include "main/code_02012fcc.h"
 
-struct Unkov003_0210f6e0Z;
-struct Unkov003_0210f248X;
 struct Unkov003_0210eda8;
 struct Unkov003_02122cd8;
 struct Unk01ff8050B;
@@ -23,10 +21,8 @@ class CSkyEnvEffectManage;
 class CSkyEnvEffect;
 struct Unkov003_021007a8;
 struct Unkov003_0210f194;
-struct Unkov003_0210f230;
 struct Unkov003_0210f5f0;
 struct Unkov003_0210f614B;
-struct Unkov003_0210f664B;
 struct Unkov003_0210f784C;
 
 struct Unk020106e8 {
@@ -54,12 +50,12 @@ class CSkyEnvEffect : public CActor {
 public:
     class CDrawPers : public CDrawable {
     public:
-        CDrawPers(CActor *a1) : mUnk_0c((struct Unkov003_0210f664B *) a1) {}
+        CDrawPers(CActor *a1) : mUnk_0c(a1) {}
         virtual ~CDrawPers() {}
         virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
         virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
-        /* 0c */ struct Unkov003_0210f664B *mUnk_0c;
+        /* 0c */ CActor *mUnk_0c;
         /* 10 */ s32 mUnk_10;
         /* 14 */ s32 mUnk_14;
         /* 18 */ struct Unkov003_0210f614B *mUnk_18;
@@ -71,9 +67,13 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
-    /* 1d4 */ u8 pad_1d4[0xc];
+    /* 1d4 */ s32 mUnk_1d4;
+    /* 1d8 */ s32 mUnk_1d8;
+    /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ u8 pad_1e4[0xc];
+    /* 1e4 */ s32 mUnk_1e4;
+    /* 1e8 */ s32 mUnk_1e8;
+    /* 1ec */ s32 mUnk_1ec;
     /* 1f0 */ s32 mUnk_1f0;
     /* 1f4 */ CDrawPers mUnk_1f4;
     /* 214 */ u8 pad_214[0x4];
@@ -87,21 +87,6 @@ public:
     virtual s32 func_v8();
 
     /* 14 */ s32 mUnk_14;
-};
-
-struct Unkov003_0210f230 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x134];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x94];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 pad_1e0[0x4];
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 mUnk_1ec;
 };
 
 struct Unkov003_0210f5f0 {
@@ -129,9 +114,9 @@ void func_ov003_0210ef20(struct Unkov003_0210eda8 *a0);
 void func_ov003_0210f150(struct Unkov003_0210eda8 *a0);
 void func_ov003_0210f194(struct Unkov003_0210f194 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_0210f1c0(CSkyEnvEffectManage *a0);
-void func_ov003_0210f230(struct Unkov003_0210f230 *a0);
-void func_ov003_0210f248(struct Unkov003_0210f248X *a0);
+void func_ov003_0210f230(CSkyEnvEffect *a0);
+void func_ov003_0210f248(CSkyEnvEffect *a0);
 s32 func_ov003_0210f5c8(struct Unk020106e8 *a0, struct Unk0207178c *a1);
 void func_ov003_0210f5f0(struct Unkov003_0210f5f0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6);
-void func_ov003_0210f6e0(struct Unkov003_0210f6e0Z *a0, struct Unkov003_02122cd8 *a1);
+void func_ov003_0210f6e0(CSkyEnemyObjectManage *a0, struct Unkov003_02122cd8 *a1);
 void *func_ov003_0210f810(struct Unk02012dd0Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);

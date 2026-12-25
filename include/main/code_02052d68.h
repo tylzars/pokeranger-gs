@@ -35,7 +35,8 @@ struct Unk02053650 {
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;
-    /* 16 */ u8 pad_16[0x2];
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
     /* 18 */ u8 mUnk_18;
 };
 
@@ -115,7 +116,8 @@ public:
     /* 094 */ u8 mUnk_94[0x4];
     /* 098 */ CPokemonSkill **mUnk_98;
     /* 09c */ u8 pad_9c[0x1c];
-    /* 0b8 */ u8 mUnk_b8[0xc4];
+    /* 0b8 */ u8 mUnk_b8[0xc0];
+    /* 178 */ s32 mUnk_178;
     /* 17c */ s32 mUnk_17c;
     /* 180 */ struct Unk02053650 *mUnk_180;
     /* 184 */ struct Unk02055da8C *mUnk_184;

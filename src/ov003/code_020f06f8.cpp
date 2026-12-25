@@ -285,9 +285,9 @@ s32 func_ov003_020f06f8(s32 a0) {
                 }
                 v18 = *(u16 *) ((u8 *) a0 + 0x1e6);
                 if (v18 == 0xb5 || v18 == 0x1a1) {
-                    func_ov003_020f1720((struct Unk020108b8_10 *) a0, 3, 0, 0);
+                    func_ov003_020f1720((CCapturePokemon *) a0, 3, 0, 0);
                 } else if (v18 == 0x54 || v18 == 0x19b) {
-                    func_ov003_020f1720((struct Unk020108b8_10 *) a0, 2, 0, 0);
+                    func_ov003_020f1720((CCapturePokemon *) a0, 2, 0, 0);
                 }
             }
             return 0;

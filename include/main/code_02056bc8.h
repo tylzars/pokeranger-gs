@@ -3,21 +3,19 @@
 #include "types.h"
 #include "main/code_0201c000.h"
 
-struct Unk02050bd8;
+class CActorEffectPokemonSkill;
 struct Unk02056fa4;
 struct Unk01ff8050B;
 struct Unk02021700B;
 struct Unk020228ec;
 struct Unk02026704Y;
 struct Unk02056c28;
-struct Unk02056f20;
 struct Unk02056f20B;
 struct Unk020570ecA;
 struct Unk020570ecU;
 struct Unk020570ecV;
 struct Unk020570ecW;
-struct Unk020570ecX;
-struct Unk020570ecY;
+class CActor;
 struct Unk020570ecZ;
 struct Unk02057630;
 struct Unk02057768Z;
@@ -88,24 +86,10 @@ struct Unk020570ecW {
     /* 07c */ s32 pad_7c[65];
     /* 180 */ struct Unk020570ecZ *mUnk_180;
     /* 184 */ s32 pad_184[1];
-    /* 188 */ struct Unk020570ecX *mUnk_188;
+    /* 188 */ CActor *mUnk_188;
     /* 18c */ s32 mUnk_18c;
     /* 190 */ s32 pad_190[2];
     /* 198 */ struct Unk020570ecA *mUnk_198;
-};
-
-struct Unk020570ecX {
-    /* 000 */ struct Unk020570ecY *mUnk_00;
-    /* 004 */ s32 pad_04[60];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 pad_fc[10];
-    /* 124 */ u16 mUnk_124;
-};
-
-struct Unk020570ecY {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
 };
 
 struct Unk020570ecZ {
@@ -136,8 +120,8 @@ struct Unk02057784 {
 
 s32 func_02056c28(struct Unk02056c28 *a0, s32 a1);
 s32 func_02056c70(struct Unk02056c28 *a0);
-void func_02056f20(struct Unk02056f20 *a0, struct Unk02056f20B *a1);
-void func_02056fa4(struct Unk02050bd8 *a0, struct Unk02056fa4 *a1);
+void func_02056f20(CActorEffectPokemonSkill *a0, struct Unk02056f20B *a1);
+void func_02056fa4(CActorEffectPokemonSkill *a0, struct Unk02056fa4 *a1);
 s32 func_020570ec(struct Unk020570ecV *a0);
 s32 func_02057630(struct Unk02057630 *a0);
 void func_02057684(s32 *a0);

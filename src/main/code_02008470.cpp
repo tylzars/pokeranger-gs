@@ -294,7 +294,7 @@ void func_02008998(struct Unk02007b08 *a0, s32 a1) {
     v1 = a0->mUnk_04;
     v1->mUnk_14->mUnk_04(v1, a1);
     for (v2 = 0; v2 < 4; v2++) {
-        func_0200b8f8((struct Unk0200b2c0 *) (a0->mUnk_1c + v2 * 0x88));
+        func_0200b8f8(&a0->mUnk_1c[v2]);
     }
 }
 

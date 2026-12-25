@@ -128,7 +128,8 @@ public:
     /* 3d0 */ u8 pad_3d0[0x8];
     /* 3d8 */ u8 mUnk_3d8;
     /* 3d9 */ u8 mUnk_3d9;
-    /* 3da */ u8 pad_3da[0x12];
+    /* 3da */ u8 pad_3da[0x2];
+    /* 3dc */ s32 mUnk_3dc[4];
     /* 3ec */ s32 mUnk_3ec;
     /* 3f0 */ u8 pad_3f0[0x10];
     /* 400 */ s32 mUnk_400;
