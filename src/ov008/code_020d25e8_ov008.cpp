@@ -38,18 +38,18 @@ struct Unkov008_020d260cY {
     /* 2e */ u16 mUnk_2e;
 };
 
-// non-matching: regs
 s32 func_ov008_020d260c(struct Unkov008_020d260cZ *a0, s32 a1, s32 a2) {
+    void *v2;
     s32 v9;
     struct Unkov008_020d260cY *v7;
-    s32 v6;
     s32 v4;
     s32 v1;
     s32 v5;
+    s32 v6;
     u8 sp14[4];
 
     v1 = a0->mUnk_23b4[a2];
-    void *v2 = &data_020aa770;
+    v2 = &data_020aa770;
     func_020168ac((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1d, 0, 0, a1 * 0x10, 0x40, 0x10);
     func_020168ac((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1e, 0, 0, a1 * 0x10, 0x40, 0x10);
     func_02016900((struct Unk02016900 *) a0->mUnk_2c, 0, (a1 * 5 + 0x4a));

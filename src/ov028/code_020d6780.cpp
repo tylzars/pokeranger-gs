@@ -85,19 +85,20 @@ void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
 
 void func_ov028_020d692c(CDemoLargeBmpMap *a0) {}
 
-// non-matching: frame, regs, order
-s32 CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4) {
+void CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4) {
     s32 v1 = a2 * mUnk_e1b8 + a1;
+    s32 v18 = v1 + 2;
     s32 v3 = a1 % 10;
     s32 v2 = a2 % 16;
-    s32 v18 = v1 + 2;
+    s32 addr = v18 + 0x2000000;
 
     if (!mUnk_e20c) {
         return;
     }
-    func_ov028_020d776c((v18 + 0x2000000) & 0xffffff, a3->mUnk_00);
-
     struct Unkov028_020d6becD *v4 = a3->mUnk_00;
+    func_ov028_020d776c(addr & 0xffffff, v4);
+
+    v4 = a3->mUnk_00;
     u32 v5 = v4->mUnk_00;
     u8 *v6 = v4->mUnk_10;
     s32 v7 = mUnk_3c->mUnk_08[0] == 3 ? 0x80 : 0x100;
@@ -144,18 +145,17 @@ s32 CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6b
     for (s32 m = 0; m < 2; m++) {
         for (s32 k = 0; k < 2; k++) {
             s32 v12 = k + v3 * 2;
-            s32 v13 = m * 2 + k;
-            s32 v14 = mUnk_e1d4 * 16;
-            s32 v19 = v14 * v13;
-            s32 v15 = v12 * mUnk_e1d4 * 0x200 + (v2 * 2 + m) * mUnk_e1d4 * 16;
+            s32 v20 = v2 * 2 + m;
+            s32 v19 = mUnk_e1d4 * 16 * ((m << 1) + k);
+            s32 v15 = v12 * mUnk_e1d4 * 0x200 + v20 * mUnk_e1d4 * 16;
 
             if (a4) {
-                func_020761cc(v4->mUnk_10 + v19, mUnk_e1e0 + v15, v14);
+                func_020761cc(v4->mUnk_10 + v19, mUnk_e1e0 + v15, mUnk_e1d4 * 16);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0, mUnk_e1e0 + v15, v4->mUnk_10 + v19, v14);
+                NNS_GfdRegisterNewVramTransferTask(0, mUnk_e1e0 + v15, v4->mUnk_10 + v19, mUnk_e1d4 * 16);
             }
-            func_ov028_020d76f0((struct Unkov028_020d76f0 *) &mUnk_a8, v2 * 2 + m + v12 * 32,
-                                mUnk_e1e4 + ((u8 *) v4)[v13 + 4] * 32, mUnk_3c->mUnk_08[0]);
+            func_ov028_020d76f0((struct Unkov028_020d76f0 *) &mUnk_a8, v20 + v12 * 32,
+                                mUnk_e1e4 + ((u8 *) v4)[(u32) ((m << 1) + k + 4)] * 32, mUnk_3c->mUnk_08[0]);
         }
     }
 }

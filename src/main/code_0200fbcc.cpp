@@ -67,116 +67,63 @@ struct Unk0200fbccG {
     /* 0c */ u8 pad_0c[0x4];
 };
 
-// non-matching: frame, regs, order
+static inline void func_0200fbcc_inline(struct Unk0200fbccF *f, s32 value, s32 count, s32 addr, BOOL half) {
+    f->mUnk_00 = value;
+    f->mUnk_04 = count;
+    f->mUnk_08 = addr;
+    f->mUnk_0c = half ? f->mUnk_08 + (count << 2) : 0;
+}
+
+// non-matching: regs, sched
 s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5, s32 *a6, s32 *a7,
                   struct Unk0200fbccE *a8, s32 a9) {
-    struct Unk0200fbcc *v1;
-    struct Unk0200fbccB *v2;
-    s32 v3;
-    struct Unk0200fbccB *v4;
-    s32 v5;
-    struct Unk0200fbccG *v6;
-    s32 v7;
-    u32 v8;
-    u32 v9;
-    s32 v10;
-    struct Unk0200fbcc *v12;
-    s32 v13;
-    u32 v14;
-    struct Unk0200fbccE *v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    struct Unk0200fbccE *v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    struct Unk0200fbccF *v23;
-    struct Unk0200fbccF *v24;
-    s32 v25;
-    u16 *v26;
-    u32 v27;
-    u32 v28;
-    struct Unk02069f44 *v29;
-    u16 *sp18;
-
-    v1 = a0;
-    v2 = a2;
-    a4 = a4;
-    a6 = a6;
-    v3 = 0;
-    a7 = a7;
-    v4 = v2;
-    v5 = a1;
-    v6 = v4->mUnk_1c;
-    v7 = a3;
-    v8 = 0;
-    v9 = a2->mUnk_0a;
-    v10 = v4->mUnk_18;
-    if (v8 < v9) {
-        do {
-            if ((a4 & v6[v8].mUnk_00) != 0) {
-                v3 += v6[v8].mUnk_08 * 0x14;
-                v3 += func_02003094((struct Unk0201025c **) v5, v10 + v8);
-            }
-            v8++;
-        } while (v8 < v2->mUnk_0a);
+    struct Unk0200fbccG *entries = a2->mUnk_1c;
+    s32 base = a2->mUnk_18;
+    s32 size = 0;
+    for (unsigned long i = 0; i < a2->mUnk_0a; i++) {
+        if (a4 & entries[i].mUnk_00) {
+            size += entries[i].mUnk_08 * sizeof(struct Unk0200fbccE);
+            size += func_02003094((struct Unk0201025c **) a1, base + (s32) i);
+        }
     }
     if (a8) {
-        v1->mUnk_38 = a8;
+        a0->mUnk_38 = a8;
     } else {
-        v12 = v1;
-        v12->mUnk_38 = (struct Unk0200fbccE *) func_020010ec(v3, 4);
-        v1->mUnk_30 = v12->mUnk_30 | 1;
+        a0->mUnk_38 = (struct Unk0200fbccE *) func_020010ec(size, 4);
+        a0->mUnk_30 |= 1;
     }
-    v13 = 0;
-    v14 = 0;
-    v15 = v1->mUnk_38;
-    if (v14 < v2->mUnk_0a) {
-        v16 = a5 & 0x40;
-        v17 = v16;
-        v18 = v16 != 0;
-        do {
-            a7[v14] = -1;
-            if ((a4 & v6[v14].mUnk_00) != 0) {
-                v19 = v15;
-                v15 = (struct Unk0200fbccE *) ((u8 *) v15 + v6[v14].mUnk_08 * 0x14);
-                v20 = (s32) func_0201025c((struct Unk02003040B **) v5, v10 + v14);
-                if (v20 != 0) {
-                    func_0200edb8((struct Unk0200ed34 *) v1, (s32 *) v20, (struct Unk0200bb78 **) v15);
-                    func_02069f08((void *) v15, (NNSG2dCellDataBank **) &sp18);
-                    v21 = v18;
-                    v22 = *sp18;
-                    v23 = v1->mUnk_24;
-                    v24 = &v23[v13];
-                    v23[v13].mUnk_00 = a6[v6[v13].mUnk_04];
-                    v24->mUnk_04 = v22;
-                    v24->mUnk_08 = v7;
-                    v25 = v21 != 0 ? v24->mUnk_08 + (v22 << 2) : 0;
-                    v24->mUnk_0c = v25;
-                    if (v17 != 0) {
-                        v26 = sp18;
-                        v27 = *v26;
-                        v7 += v27 << 2;
-                    } else {
-                        v26 = sp18;
-                        v27 = *v26;
-                        v7 += v27 << 3;
-                    }
-                    for (v28 = 0; v28 < *sp18; v28++) {
-                        v29 = (struct Unk02069f44 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) sp18, (u16) v28);
-                        new (v19) CActorG2dCell(v29);
-                        v19++;
-                    }
-                    v15 = (struct Unk0200fbccE *) ((u8 *) v15 + func_02003094((struct Unk0201025c **) v5, v10 + v14));
-                    a7[v14] = v13;
-                    v13++;
+    s32 n = 0;
+    struct Unk0200fbccE *cells = a0->mUnk_38;
+    for (unsigned long i = 0; i < a2->mUnk_0a; i++) {
+        a7[i] = -1;
+        if (a4 & entries[i].mUnk_00) {
+            struct Unk0200fbccE *cell = cells;
+            cells = cells + entries[i].mUnk_08;
+            s32 data = (s32) func_0201025c((struct Unk02003040B **) a1, base + (s32) i);
+            if (data != 0) {
+                u16 *bank;
+                func_0200edb8((struct Unk0200ed34 *) a0, (s32 *) data, (struct Unk0200bb78 **) cells);
+                func_02069f08((void *) cells, (NNSG2dCellDataBank **) &bank);
+                func_0200fbcc_inline(&a0->mUnk_24[n], a6[entries[n].mUnk_04], *bank, a3, (a5 & 0x40) != 0);
+                if (a5 & 0x40) {
+                    a3 += *bank << 2;
+                } else {
+                    a3 += *bank << 3;
                 }
+                for (u32 j = 0; j < *bank; j++) {
+                    struct Unk02069f44 *data =
+                        (struct Unk02069f44 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) bank, (u16) j);
+                    new (cell) CActorG2dCell(data);
+                    cell++;
+                }
+                cells =
+                    (struct Unk0200fbccE *) ((u8 *) cells + func_02003094((struct Unk0201025c **) a1, base + (s32) i));
+                a7[i] = n;
+                n++;
             }
-            v14++;
-        } while (v14 < v2->mUnk_0a);
+        }
     }
-    return v7;
+    return a3;
 }
 
 struct Unk0200fe58C *func_0200fe58(struct Unk0200fe58 *a0, struct Unk0200fe58Y *a1) {

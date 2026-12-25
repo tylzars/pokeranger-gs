@@ -18,6 +18,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200c14c.h"
 #include "main/code_02010000.h"
+#include "main/code_02010d78.h"
 #include "gx_inlines.h"
 #include "g3_inlines.h"
 #include "ov023/code_020d0d98.h"
@@ -218,10 +219,6 @@ public:
     /* 04 */ s32 mUnk_04;
 };
 
-static inline void func_ov023_020d5d88_inline(s32 a0, s32 a1, s32 a2) {
-    G3_Translate(a0, a1, a2);
-}
-
 struct Unkov023_020d5d88 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -236,18 +233,21 @@ struct Unkov023_020d5d88C {
     /* 118 */ s32 mUnk_118;
 };
 
-static inline void func_ov023_020d5d88_inline2(u32 a0, s32 a1) {
-    reg_G3_TEXPLTT_BASE = a0 >> (4 - (a1 == 2));
+static inline u32 func_ov023_020d5d88_inline(struct Unk02010d78 *a0) {
+    return (a0->mUnk_04 & 0xffff) << 3;
 }
 
-static inline void func_ov023_020d5d88_inline3(s32 a0, s32 a1) {
-    reg_G3_POLYGON_ATTR = a0 << 0x18 | 0xc0 | a1 << 0x10;
+static inline s32 func_ov023_020d5d88_inline2(struct Unk02010d78 *a0) {
+    return a0->mUnk_00 == 2;
 }
 
-// non-matching: regs, order
+static inline void func_ov023_020d5d88_inline3(struct Unk02010d78 *a0) {
+    reg_G3_TEXPLTT_BASE = func_ov023_020d5d88_inline(a0) >> (4 - func_ov023_020d5d88_inline2(a0));
+}
+
 void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
-    struct Unkov023_020d5d88C *a0 = (Unkov023_020d5d88C *) this;
-    Unk020031ac *v2;
+    struct Unkov023_020d5d88C *a0 = (struct Unkov023_020d5d88C *) this;
+    struct Unk02010d78 *v2;
     s32 i;
 
     if (a0->mUnk_118 <= 1) {
@@ -256,14 +256,14 @@ void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
     for (i = 1; i < a0->mUnk_118; i++) {
         if (a0->mUnk_10[i].mUnk_0c != 0) {
             G3_RestoreMtx(0);
-            func_ov023_020d5d88_inline(a0->mUnk_10[i].mUnk_00, a0->mUnk_10[i].mUnk_04,
-                                       -i * a0->mUnk_10[i].mUnk_08->mUnk_04);
-            v2 = (Unk020031ac *) data_020ab224;
+            s32 v1 = a0->mUnk_10[i].mUnk_08->mUnk_04;
+            G3_Translate(a0->mUnk_10[i].mUnk_00, a0->mUnk_10[i].mUnk_04, -i * v1);
+            v2 = (struct Unk02010d78 *) data_020ab224;
             if (v2 != NULL) {
-                func_ov023_020d5d88_inline2((u32) (u16) v2->mUnk_04 << 3, v2->mUnk_00);
+                func_ov023_020d5d88_inline3(v2);
             }
-            func_ov023_020d5d88_inline3(i + 4, a0->mUnk_10[i].mUnk_0c);
-            reg_G3_COLOR = 0x774c;
+            G3_PolygonAttr(0, 0, 3, i + 4, a0->mUnk_10[i].mUnk_0c, 0);
+            G3_Color(0x774c);
             a0->mUnk_10[i].mUnk_08->func_v2(a1, 1);
         }
     }
@@ -333,8 +333,13 @@ struct Unkov023_020d5fcc_2 {
     /* 98 */ u16 mUnk_98[2][0xc0][4];
 };
 
-// non-matching: regs, sched
-void func_ov023_020d5fcc(Unkov023_020d5fcc_2 *a0) {
+static inline s32 func_ov023_020d5fcc_inline(long x, s32 sine, s32 amplitude) {
+    return x + (s32) (((s64) sine * amplitude + 0x800) >> 12);
+}
+
+void func_ov023_020d5fcc(struct Unkov023_020d5fcc_2 *a0) {
+    u16 angle;
+    s32 line;
     struct Unkov023_020d5fccB_2 *wave = &a0->mUnk_24;
     for (s32 i = 1; i < 4; i++, wave++) {
         if (wave->mUnk_10 != 1) {
@@ -351,13 +356,13 @@ void func_ov023_020d5fcc(Unkov023_020d5fcc_2 *a0) {
                 wave->mUnk_1c = wave->mUnk_18;
             }
         }
-        u16 angle = wave->mUnk_20;
+        angle = wave->mUnk_20;
         s32 amplitude = wave->mUnk_1c;
         wave->mUnk_20 += wave->mUnk_22;
         s32 column = (i - 2) * 2;
-        for (s32 line = 0; line < 0xc0; line++) {
+        for (line = 0; line < 0xc0; line++) {
             a0->mUnk_98[a0->mUnk_94][line][column] =
-                (x + (s32) (((s64) FX_SinCosTable_[(angle >> 4) * 2] * amplitude + 0x800) >> 12)) >> 12;
+                func_ov023_020d5fcc_inline(x, FX_SinCosTable_[(angle >> 4) * 2], amplitude) >> 12;
             angle += wave->mUnk_22;
         }
     }

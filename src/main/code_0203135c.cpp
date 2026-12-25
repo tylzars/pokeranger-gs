@@ -14,6 +14,7 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 const struct Unk0209bdb8 data_0209c0bc = {2, {0, 0}, 0xf00, -64, 0};
 
@@ -184,8 +185,6 @@ static inline s32 func_02031444_size(s32 count) {
     return ((count * 2 + 3) & ~3) + count * 8 + 0x20;
 }
 
-#pragma opt_propagation off
-// non-matching: size
 void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     struct Unk02031444X *a0 = (struct Unk02031444X *) this;
     struct Unk02031444W *p1 = (struct Unk02031444W *) a1;
@@ -204,13 +203,14 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     func_02031054((struct Unk02030fe4 *) a0->mUnk_18c, 0x100);
     ::func_02029624((CEnvEffectBase *) a0, (struct Unk020292c4B *) p1->mUnk_00[0], p1->mUnk_04);
     a0->mUnk_58 = 4;
-    u16 count = 0x10;
+    s32 count __attribute__((aligned(4))) = 0x10;
     a0->mUnk_a8 = a0->mUnk_a0;
     a0->mUnk_ac = a0->mUnk_a4;
     a0->mUnk_bc = 0x30;
-    a0->mUnk_b0 = 0;
-    a0->mUnk_b4 = 0;
-    a0->mUnk_b8 = 0;
+    s32 v1 = 0;
+    a0->mUnk_b0 = v1;
+    a0->mUnk_b4 = v1;
+    a0->mUnk_b8 = v1;
     a0->mUnk_c0 = 0x1e;
     a0->mUnk_c4 = 0;
     a0->mUnk_c8 = 0x7fff;
@@ -250,9 +250,8 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_224 = 0;
     a0->mUnk_218 = 0x100;
     a0->mUnk_21a = 0xc0;
-    u16 edge = count;
-    a0->mUnk_21c = edge;
-    a0->mUnk_21e = edge;
+    a0->mUnk_21c = 0x10;
+    a0->mUnk_21e = 0x10;
     ((CEnvEffectBase *) a0)->func_020293ec((struct Unk020293ecB *) &a0->mUnk_20c, 1);
     a0->mUnk_228 = a0->mUnk_a8;
     a0->mUnk_22c = a0->mUnk_ac;
@@ -284,7 +283,6 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_fc = 0;
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
 }
-#pragma opt_propagation reset
 
 void CEnvEffectAvalanche::func_v9() {
     void *v1;
@@ -474,45 +472,33 @@ struct Unk020319ac_2 {
     /* 1c */ u8 pad_1c[0x10];
 };
 
-// non-matching: size
 void func_020319ac(struct Unk020318ec *a0) {
-    struct Unk020319ac_2 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    struct Unk020319ac_2 *v1 = (Unk020319ac_2 *) a0->mUnk_26c;
+    s32 i __attribute__((aligned(4)));
 
-    v1 = (Unk020319ac_2 *) (a0->mUnk_26c);
     func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB *) &a0->mUnk_24c, 2);
-    for (v2 = 0; v2 < a0->mUnk_1dc; v2++) {
+    for (i = 0; i < a0->mUnk_1dc; i++) {
         a0->mUnk_228.mUnk_18 = v1->mUnk_08;
         a0->mUnk_228.mUnk_14 = v1->mUnk_04;
         ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_228);
-        *(volatile s32 *) 0x4000444 = 0;
+        G3_PushMtx();
         if (v1->mUnk_00 == 1) {
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
-            v3 = v1->mUnk_14;
-            v4 = v1->mUnk_18;
-            v5 = v1->mUnk_10;
-            *(volatile s32 *) 0x4000470 = v1->mUnk_0c;
-            *(volatile s32 *) 0x4000470 = v5;
-            *(volatile s32 *) 0x4000470 = 0;
-            *(volatile s32 *) 0x4000470 = -((s32) (((s64) v3 * 0x80000 + 0x800) >> 12) >> 0xc);
-            *(volatile s32 *) 0x4000470 = -((s32) (((s64) v4 * 0x20000 + 0x800) >> 12) >> 0xc);
-            *(volatile s32 *) 0x4000470 = 0;
-            v6 = v1->mUnk_18;
-            *(volatile s32 *) 0x400046c = v1->mUnk_14;
-            *(volatile s32 *) 0x400046c = v6;
-            *(volatile s32 *) 0x400046c = 0x1000;
+            s32 w = 0x80000;
+            s32 h = 0x20000;
+            s32 x = MUL_FIXED12_ROUNDED(w, v1->mUnk_14) >> 0xc;
+            s32 y = MUL_FIXED12_ROUNDED(h, v1->mUnk_18) >> 0xc;
+            G3_Translate(v1->mUnk_0c, v1->mUnk_10, 0);
+            G3_Translate(-x, -y, 0);
+            G3_Scale(v1->mUnk_14, v1->mUnk_18, 0x1000);
             MI_SendGXCommand(3, (const void *) a0->mUnk_30, a0->mUnk_44);
         }
-        *(volatile s32 *) 0x4000448 = 1;
+        G3_PopMtx(1);
         v1++;
     }
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_MtxMode(1);
 }
 
 struct Unk02031afcB_2 {

@@ -85,9 +85,8 @@ static inline s32 func_ov003_020dbd2c_inline(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-// non-matching: sched
-s32 func_ov003_020dbd2c(Unkov003_020dbd2cW *a0) {
-    struct Unk020dbd2cSelf *self = (Unk020dbd2cSelf *) a0;
+s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
+    struct Unk020dbd2cSelf *self = (struct Unk020dbd2cSelf *) a0;
     struct Unk02012f04B *v2 = data_ov003_0211e22c_inline();
     s32 v4 = (*(s32 *) &data_ov003_0211e234);
     for (s32 i = 0; i < 4; i++) {
@@ -104,8 +103,9 @@ s32 func_ov003_020dbd2c(Unkov003_020dbd2cW *a0) {
                 if (v8 != 0 && func_02056c28(v9, 0) != 0 && v9->mUnk_270 == 0) {
                     struct Unkov003_020dbd2cS sp18;
                     s32 y = v9->mUnk_21c;
-                    sp18.mUnk_00 = v9->mUnk_218;
+                    s32 x = v9->mUnk_218;
                     sp18.mUnk_04 = y;
+                    sp18.mUnk_00 = x;
                     sp18.mUnk_08 = v9->mUnk_220;
                     if (i == 3) {
                         sp18.mUnk_04 -= 0x56000;

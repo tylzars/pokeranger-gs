@@ -17,16 +17,16 @@
 
 void CCaptureDeltaPolygon::func_ov003_020e8508() {
     struct Unkov003_021196a4 b0 = {1, 2, 3, 0, 0, 1, 2, 3};
-    s32 v2;
-    s32 i;
+    s32 v2 = (mUnk_44 & 2) ? 0 : 1;
 
-    v2 = (mUnk_44 & 2) ? 0 : 1;
-    for (i = 0; i < 5; i++) {
+    for (s32 i = 0; i < 5; i++) {
         if (mUnk_48[i].mUnk_04 == 1) {
+            s32 scale;
+
             G3_PolygonAttr(0, 0, 3, i + 0xa, mUnk_3f, 0);
             G3_PushMtx();
-            s32 v5 = mUnk_48[i].mUnk_00;
-            G3_Scale(v5, v5, 0x1000);
+            scale = mUnk_48[i].mUnk_00;
+            G3_Scale(scale, scale, 0x1000);
             G3_Begin(0);
             G3_Color(0x3ff);
             G3_Vtx(mUnk_14.mUnk_00 >> 0xc, mUnk_14.mUnk_04 >> 0xc, 1);

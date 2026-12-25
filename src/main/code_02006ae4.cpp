@@ -259,7 +259,6 @@ static inline void SetCanvas(struct Unk0200696cB *line, NNSG2dFont *font, s32 x,
     line->mUnk_18.mUnk_0c = y;
 }
 
-// non-matching: regs, sched
 void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
                    s32 a12, s32 a13, s32 a14) {
     COBJText *v17 = (COBJText *) a0;
@@ -312,14 +311,13 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
         text->mUnk_2c = a7;
     }
     v17->mUnk_0c[a1].mUnk_10 = a8;
+    s32 base = v17->mUnk_0c[a1].mUnk_08 == 0 ? 0x6400000 : 0x6600000;
     v17->mUnk_0c[a1].mUnk_04 = a14;
-    func_0206bc04(&v17->mUnk_08[a1].mUnk_00,
-                  (v17->mUnk_0c[a1].mUnk_08 == 0 ? 0x6400000 : 0x6600000) +
-                      (v17->mUnk_0c[a1].mUnk_10 << v17->mUnk_0c[a1].mUnk_04 << 5),
+    func_0206bc04(&v17->mUnk_08[a1].mUnk_00, base + (v17->mUnk_0c[a1].mUnk_10 << v17->mUnk_0c[a1].mUnk_04 << 5),
                   v17->mUnk_08[a1].mUnk_30, v17->mUnk_08[a1].mUnk_34, 4);
-    v17->mUnk_0c[a1].mUnk_0c = func_0206bdf4(
-        v17->mUnk_0c[a1].mUnk_00, v17->mUnk_08[a1].mUnk_30, v17->mUnk_08[a1].mUnk_34, v17->mUnk_08[a1].mUnk_28,
-        v17->mUnk_08[a1].mUnk_2c, 0, v17->mUnk_0c[a1].mUnk_10, v17->mUnk_0c[a1].mUnk_04);
+    struct Unk0200696cB *line = &v17->mUnk_08[a1];
+    v17->mUnk_0c[a1].mUnk_0c = func_0206bdf4(v17->mUnk_0c[a1].mUnk_00, line->mUnk_30, line->mUnk_34, line->mUnk_28,
+                                             line->mUnk_2c, 0, v17->mUnk_0c[a1].mUnk_10, v17->mUnk_0c[a1].mUnk_04);
     func_02006c4c(v17->mUnk_0c[a1].mUnk_00, v17->mUnk_0c[a1].mUnk_0c, 0, 0, 0, 0, v17->mUnk_0c[a1].mUnk_1c, 0);
     SetCanvas(&v17->mUnk_08[a1], v17->mUnk_04, a9, a10);
     v17->func_v7(a1, v17->mUnk_0c[a1].mUnk_18);

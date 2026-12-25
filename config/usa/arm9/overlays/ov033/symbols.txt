@@ -9,4 +9,3 @@ _ZN11CRetrySceneD1Ev kind:function(arm,size=0x4) addr:0x020d0804
 _ZTI11CRetryScene kind:data(any) addr:0x020d0820
 _ZTS11CRetryScene kind:data(any) addr:0x020d082c
 _ZTV11CRetryScene kind:data(word[16]) addr:0x020d083c
-data_ov033_020d087c kind:data(any) addr:0x020d087c

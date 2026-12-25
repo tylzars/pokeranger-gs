@@ -25,7 +25,6 @@ static inline s32 func_ov002_020ebfe0_cos(u16 a0) {
     return FX_SinCosTable_[(a0 >> 4) * 2 + 1];
 }
 
-// non-matching: regs, order
 void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov002_020ebfe0Y *a2,
                          struct Unkov002_020ebfe0X *a3, s32 a4, s32 a5, s32 a6) {
     struct Unkov002_020ebfe0W b8;
@@ -65,12 +64,11 @@ void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov00
         u16 inv = -angle;
         s32 sin = func_ov002_020ebfe0_sin(inv);
         s32 cos = func_ov002_020ebfe0_cos(inv);
-        s32 dy = a2->mUnk_04 - a1->mUnk_04;
-        s32 dx = a2->mUnk_00;
-        dx -= a1->mUnk_00;
-        s32 py = func_ov002_020ebfe0_mul(sin, dx) + func_ov002_020ebfe0_mul(cos, dy);
+        Unk020031acB d(a2->mUnk_00 - a1->mUnk_00, a2->mUnk_04 - a1->mUnk_04);
+        s32 px = func_ov002_020ebfe0_mul(cos, d.mUnk_00) - func_ov002_020ebfe0_mul(sin, d.mUnk_04);
+        s32 py = func_ov002_020ebfe0_mul(sin, d.mUnk_00) + func_ov002_020ebfe0_mul(cos, d.mUnk_04);
         s32 h = FX_Sqrt(func_ov002_020ebfe0_mul(a4, a4) - func_ov002_020ebfe0_mul(py, py));
-        s32 r = func_ov002_020ebfe0_mul(cos, dx) - func_ov002_020ebfe0_mul(sin, dy) - h;
+        s32 r = px - h;
         b8.mUnk_00 = a1->mUnk_00 + func_ov002_020ebfe0_mul(r, func_ov002_020ebfe0_cos(angle));
         b8.mUnk_04 = a1->mUnk_04 + func_ov002_020ebfe0_mul(r, func_ov002_020ebfe0_sin(angle));
     }

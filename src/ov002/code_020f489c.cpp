@@ -338,7 +338,16 @@ static inline BOOL func_ov002_020f51d0_inline(u64 a, u64 b) {
     return FALSE;
 }
 
-// non-matching: regs, sched
+static inline u8 func_ov002_020f51d0_inline1(s32 a1) {
+    return data_020b8a94[a1].mUnk_00;
+}
+
+static inline u8 func_ov002_020f51d0_inline2(s32 a1) {
+    struct Unk020b8a94 *v1 = &data_020b8a94[a1];
+
+    return v1->mUnk_01;
+}
+
 void UnkStruct_020f51d0::func_ov002_020f51d0() {
     u32 a;
     CCommuContext *c;
@@ -381,14 +390,12 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 6: {
             s32 f = (e - 3) * 20;
             ((CActorIcon *) &d->mUnk_1d8)->func_0204f3a8(f + 200);
-            struct Unk020b8a94 *g = &data_020b8a94[b->vfunc_74()];
-            u8 i = g->mUnk_00;
-            u8 h = g->mUnk_01;
-            if (i < h) {
-                if (f + i > h) {
-                    g->mUnk_00 = h;
+            s32 g = b->vfunc_74();
+            if (func_ov002_020f51d0_inline1(g) < func_ov002_020f51d0_inline2(g)) {
+                if (f + func_ov002_020f51d0_inline1(g) > func_ov002_020f51d0_inline2(g)) {
+                    data_020b8a94[g].mUnk_00 = func_ov002_020f51d0_inline2(g);
                 } else {
-                    g->mUnk_00 = f + i;
+                    data_020b8a94[g].mUnk_00 = f + func_ov002_020f51d0_inline1(g);
                 }
             }
             if (c->mUnk_2434 != NULL) {

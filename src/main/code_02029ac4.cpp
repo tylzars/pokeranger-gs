@@ -791,37 +791,30 @@ struct Unk0202ac50B {
     /* 30 */ struct Unk020292c4C *mUnk_30;
 };
 
-// non-matching: size, frame
+static inline s32 func_0202ac50_size(s32 count) {
+    return ((count * 2 + 3) & ~3) + count * 8 + 0x20;
+}
+
 void CEnvEffectStorm::func_v7(struct Unk02033348B *a1) {
     struct Unk0202ac50B *p1 = (struct Unk0202ac50B *) a1;
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+    s32 v1;
     struct Unk020292c4B *v3;
     struct Unk020292c4C *v4;
-    struct Unk0202ac50D *v5;
     struct Unk0202ac50D *v6;
     s32 v7;
     s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    struct Unk0202ab18 *v12;
-    u16 v13;
-    s32 v14;
-    s32 v15;
-    struct Unk0202ab18 *v16;
     struct Unk020293ecB spc;
 
     v1 = p1->mUnk_18;
     func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_14, v1, 0);
-    v2 = p1->mUnk_1c != 0;
-    mUnk_f8 = v2;
+    mUnk_f8 = p1->mUnk_1c == 0 ? 0 : 1;
+    s32 count __attribute__((aligned(4))) = 8;
     v3 = p1->mUnk_2c;
     v4 = p1->mUnk_30;
     mUnk_a0 = v3;
     mUnk_a4 = v4;
-    mUnk_80 = 8 << v3->mUnk_20;
-    mUnk_84 = 8 << v3->mUnk_24;
+    mUnk_80 = count << v3->mUnk_20;
+    mUnk_84 = count << v3->mUnk_24;
     mUnk_58 = 2;
     mUnk_a8.mUnk_00 = mUnk_a0;
     mUnk_a8.mUnk_04 = mUnk_a4;
@@ -839,7 +832,7 @@ void CEnvEffectStorm::func_v7(struct Unk02033348B *a1) {
     spc.mUnk_08 = 0;
     spc.mUnk_14 = 0;
     spc.mUnk_18 = 0;
-    spc.mUnk_04 = 0x70;
+    spc.mUnk_04 = func_0202ac50_size(count);
     spc.mUnk_0c = mUnk_90;
     spc.mUnk_0e = mUnk_90;
     spc.mUnk_10 = mUnk_80;
@@ -847,32 +840,21 @@ void CEnvEffectStorm::func_v7(struct Unk02033348B *a1) {
     func_020293ec(&spc, 0);
     mUnk_108 = 4;
     mUnk_10c = 8;
-    v5 = (struct Unk0202ac50D *) func_020010ec(mUnk_108 * 0x4c8, 4);
-    v6 = v5;
-    mUnk_110 = v5;
+    mUnk_110 = (struct Unk0202ac50D *) func_020010ec(mUnk_108 * 0x4c8, 4);
+    v6 = mUnk_110;
     for (v7 = 0; v7 < mUnk_108; v7++) {
-        v8 = 0;
-        v6->mUnk_00 = v8;
-        v9 = v7;
+        v6->mUnk_00 = 0;
         v6->mUnk_06 = mUnk_10c;
-        v6->mUnk_02 = v9 << 2;
-        v10 = v7;
-        v11 = v10 % 2;
-        v12 = v6->mUnk_08;
-        v13 = v10 + 1 << 7;
-        v14 = v10 * 0xc + 0x20 << 0xc;
-        v15 = v7 & 1;
-        while (v8 < mUnk_10c) {
-            func_0202ab18((struct Unk02029298 *) this, &v12[v8]);
-            v16 = &v6->mUnk_08[v8];
-            v16->mUnk_14 = 0xffff / mUnk_10c * v8 + (v11 << 0xa);
-            v16->mUnk_16 = v13;
-            v16->mUnk_18 = v14;
-            if (v15 != 0) {
-                v16->mUnk_16 = ~v16->mUnk_16;
+        v6->mUnk_02 = v7 << 2;
+        for (v8 = 0; v8 < mUnk_10c; v8++) {
+            func_0202ab18((struct Unk02029298 *) this, &v6->mUnk_08[v8]);
+            v6->mUnk_08[v8].mUnk_14 = 0xffff / mUnk_10c * v8 + (v7 % 2 << 0xa);
+            v6->mUnk_08[v8].mUnk_16 = v7 + 1 << 7;
+            v6->mUnk_08[v8].mUnk_18 = v7 * 0xc + 0x20 << 0xc;
+            if (v7 & 1) {
+                v6->mUnk_08[v8].mUnk_16 = ~v6->mUnk_08[v8].mUnk_16;
             }
-            func_0202ab78(&v12[v8]);
-            v8++;
+            func_0202ab78(&v6->mUnk_08[v8]);
         }
         v6++;
     }

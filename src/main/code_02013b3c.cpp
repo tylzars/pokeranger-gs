@@ -973,51 +973,48 @@ void CLargeBmpMapBase::func_v3(IDrawableListener *a1) {
 void func_02014fac(struct CLargeBmpMapBase *a0) {}
 
 struct Unk02014fb0 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 mUnk_04[0xc];
+    union {
+        struct {
+            /* 00 */ u32 mUnk_00;
+            /* 04 */ u8 mUnk_04[0xc];
+        };
+        /* 00 */ u8 bytes[0x10];
+    };
     /* 10 */ u8 mUnk_10[1];
 };
 
-static inline s32 func_02014fb0_find(const u32 *f) {
-    for (s32 j = 0; j < 0xa0; j++) {
-        if (!(f[j >> 5] & (1 << (j & 31)))) {
-            return j;
-        }
-    }
-    return -1;
-}
-static inline void func_02014fb0_set(u32 *f, s32 j) {
-    f[j >> 5] |= 1 << (j & 31);
-}
-// non-matching: size, frame
 void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     CLargeBmpMapBase *v1 = (CLargeBmpMapBase *) a0;
     struct Unk02014fb0 **chunk = (struct Unk02014fb0 **) a3;
     s32 col = a1 % v1->mUnk_48;
     s32 row = a2 % v1->mUnk_4c;
-    s32 i;
-    s32 k;
 
-    void *enabled = v1->mUnk_116c;
-    s32 id = a2 * v1->mUnk_1118 + a1 + 2;
-    if (!enabled) {
+    u32 id = a2 * v1->mUnk_1118 + a1 + 2 + 0x2000000;
+    if (!v1->mUnk_116c) {
         return;
     }
-    func_02015f6c((struct Unk02015f6cZ *) v1, (id + 0x2000000) & 0xffffff, *chunk);
+    func_02015f6c((struct Unk02015f6cZ *) v1, id & 0xffffff, *chunk);
+    u32 flags = (*chunk)->mUnk_00;
+    u8 *data = (*chunk)->mUnk_10;
     struct Unk02014fb0 *head = *chunk;
-    u32 flags = head->mUnk_00;
-    u8 *data = head->mUnk_10;
     s32 size = v1->mUnk_3c->mUnk_08 == 3 ? 0x80 : 0x100;
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         if (flags & (1 << i)) {
             data += size;
         }
     }
     u8 *index = head->mUnk_04;
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         if (flags & (1 << (i + 4))) {
+            s32 slot = -1;
+            u32 *bits = v1->mUnk_10fc;
             u32 base = v1->mUnk_1140 + v1->mUnk_1148 - 0x14000;
-            s32 slot = func_02014fb0_find(v1->mUnk_10fc);
+            for (s32 j = 0; j < 160; j++) {
+                if (!(bits[j >> 5] & (1 << (j & 0x1f)))) {
+                    slot = j;
+                    break;
+                }
+            }
             if (slot >= 0) {
                 u32 dest = base + (slot << 9);
 
@@ -1026,30 +1023,33 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                 } else {
                     NNS_GfdRegisterNewVramTransferTask(0, dest, data, 0x200);
                 }
-                func_02014fb0_set(v1->mUnk_10fc, slot);
-                v1->mUnk_1f8[slot].mUnk_00 = dest;
-                v1->mUnk_1f8[slot].mUnk_04 = index[i + 4];
-                v1->mUnk_1f8[slot].mUnk_08 = a1 << 5;
-                v1->mUnk_1f8[slot].mUnk_0a = a2 << 5;
-                v1->mUnk_1f8[slot].mUnk_14 = i;
+                bits[slot >> 5] |= 1 << (slot & 0x1f);
+                Unk02015be8B *entry = &v1->mUnk_1f8[slot];
+                entry->mUnk_00 = dest;
+                entry->mUnk_04 = index[i + 4];
+                entry->mUnk_08 = a1 << 5;
+                entry->mUnk_0a = a2 << 5;
+                entry->mUnk_14 = i;
             }
             data += 0x200;
         }
     }
-    for (k = 0; k < 2; k++) {
-        for (i = 0; i < 2; i++) {
+    for (s32 k = 0; k < 2; k++) {
+        for (s32 i = 0; i < 2; i++) {
             s32 x = i + (col << 1);
             s32 y = (row << 1) + k;
-            u32 dest = v1->mUnk_52 * (x * v1->mUnk_1134) + ((y * v1->mUnk_1134) << 4);
-            u32 src = (v1->mUnk_1134 << 4) * (k * 2 + i);
+            u32 bytes = v1->mUnk_1134 << 4;
+            u32 dest = v1->mUnk_52 * (x * v1->mUnk_1134) + (y * v1->mUnk_1134) * 16;
+            u32 src = bytes * ((k << 1) + i);
 
             if (a4) {
-                func_020761cc(head->mUnk_10 + src, v1->mUnk_1140 + dest, v1->mUnk_1134 << 4);
+                func_020761cc(head->mUnk_10 + src, v1->mUnk_1140 + dest, bytes);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0, v1->mUnk_1140 + dest, head->mUnk_10 + src, v1->mUnk_1134 << 4);
+                NNS_GfdRegisterNewVramTransferTask(0, v1->mUnk_1140 + dest, head->mUnk_10 + src, bytes);
             }
+            u32 n = k * 2 + i + 4;
             func_02015ef4((struct Unk02015ef4 *) &v1->mUnk_58, x * v1->mUnk_56 + y,
-                          v1->mUnk_1144 + (head->mUnk_04[k * 2 + i] << 5), v1->mUnk_3c->mUnk_08);
+                          v1->mUnk_1144 + (head->bytes[n] << 5), v1->mUnk_3c->mUnk_08);
         }
     }
 }

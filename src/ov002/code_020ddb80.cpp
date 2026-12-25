@@ -282,7 +282,6 @@ s32 func_ov002_020ddfac(struct Unkov002_020ddf3c_m *a0) {
     return v1;
 }
 
-// non-matching: regs
 void CFieldTargetClearState::func_ov002_020de014() {
     struct Unkov002_020ddd6c *v0 = (struct Unkov002_020ddd6c *) this;
     s32 i;
@@ -340,13 +339,11 @@ void CFieldTargetClearState::func_ov002_020de014() {
             func_ov002_020ddd6c((CFieldToCaptureState *) this, i, 1);
             v1->mUnk_10 = 0;
         } else if (v1->mUnk_0d > 1 && v1->mUnk_0a % 4 == 3) {
-            s32 v7 = data_020c20bc_inline(0x14) - 10;
-            struct Unk020c20bc *rnd = &data_020c20bc;
-            s32 v8 = MATH_Rand16_i(rnd, 0x14) - 10;
             Unk020031ac v9 __attribute__((aligned(4)));
-
-            v9.mUnk_00 = v0->mUnk_350.mUnk_70[i].mUnk_00.mUnk_00 + (v7 << 0xc);
-            v9.mUnk_04 = v0->mUnk_350.mUnk_70[i].mUnk_00.mUnk_04 + (v8 << 0xc);
+            v9.mUnk_00 = (data_020c20bc_inline(0x14) - 10) << 0xc;
+            v9.mUnk_04 = (data_020c20bc_inline(0x14) - 10) << 0xc;
+            v9.mUnk_00 += v0->mUnk_350.mUnk_70[i].mUnk_00.mUnk_00;
+            v9.mUnk_04 += v0->mUnk_350.mUnk_70[i].mUnk_00.mUnk_04;
             v0->mUnk_85c[i].mUnk_74.mUnk_00 = v9.mUnk_00;
             v0->mUnk_85c[i].mUnk_74.mUnk_04 = v9.mUnk_04;
             v0->mUnk_85c[i].mUnk_7c = 1;

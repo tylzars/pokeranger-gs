@@ -739,8 +739,7 @@ void func_ov003_020e3164(Unkov003_020df8bc_4 *a0) {
     }
 }
 
-// non-matching: regs, sched
-s32 func_ov003_020e3298(Unkov003_020df8bc_4 *a0) {
+s32 func_ov003_020e3298(struct Unkov003_020df8bc_4 *a0) {
     s32 v1;
     s32 v2;
     struct Unk0205f3c4_3 *v3;
@@ -761,8 +760,6 @@ s32 func_ov003_020e3298(Unkov003_020df8bc_4 *a0) {
     s32 v18;
     s32 v19;
     s32 v20;
-    s32 v21;
-    s32 v22;
 
     v1 = a0->mUnk_08;
     if (v1 == 0x63) {
@@ -820,11 +817,10 @@ s32 func_ov003_020e3298(Unkov003_020df8bc_4 *a0) {
         v20 = a0->mUnk_114 << 0xc;
         a0->mUnk_11c = (s32) ((((s64) v19 << 0xc) / (s64) v20));
     }
-    v21 = a0->mUnk_ec;
-    v22 = a0->mUnk_fc;
-    if (v21 != 0) {
-        v22 = v22 - v21 + (a0->mUnk_124 >> 0xc);
+    if (a0->mUnk_ec == 0) {
+        a0->mUnk_110 = a0->mUnk_fc;
+    } else {
+        a0->mUnk_110 = a0->mUnk_fc - a0->mUnk_ec + (a0->mUnk_124 >> 0xc);
     }
-    a0->mUnk_110 = v22;
     return v2 != 0;
 }

@@ -552,8 +552,7 @@ void CFieldCompanionState::func_v0() {
 
 struct Unkov002_020e946cZ {
     /* 000 */ s32 pad_00[77];
-    /* 134 */ s32 mUnk_134;
-    /* 138 */ s32 mUnk_138;
+    /* 134 */ struct Unk020031ac mUnk_134;
 };
 
 struct Unkov002_020e946cY {
@@ -668,37 +667,24 @@ struct Unkov002_020e946cV {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-struct Unkov002_020e946cU {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-static inline void Rotate(struct Unkov002_020e946cU *out, s32 x, s32 y, s32 cosine, s32 sine) {
-    out->mUnk_08 = cosine;
-    out->mUnk_0c = sine;
-    out->mUnk_00 = FX_Mul(x, cosine) - FX_Mul(y, sine);
-    out->mUnk_04 = FX_Mul(y, cosine) + FX_Mul(x, sine);
-}
-
-// non-matching: frame, regs, order
 void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946cX *a1, s32 a2) {
     s32 v4;
     Unkov002_020ec2b4X *v3;
     struct Unkov002_020e946cZ *v5;
     s32 v13;
     s32 v15;
-    struct Unkov002_020e946cU sp10;
 
     v3 = (Unkov002_020ec2b4X *) func_ov002_020ec5a4((s32) a0->mUnk_14, (struct Unkov002_020ec5a4X *) a0->mUnk_120);
     func_ov002_020ec2b4((struct Unkov002_020ec2b4Y *) a0->mUnk_14, v3);
     v4 = func_02003108(a0->mUnk_08, a0->mUnk_0c);
     if (func_02003108(v3->mUnk_00 - a1->mUnk_b4, v3->mUnk_04 - a1->mUnk_b8) > v4) {
         v5 = a0->mUnk_120;
-        Rotate(&sp10, a0->mUnk_08, a0->mUnk_0c, v5->mUnk_134, v5->mUnk_138);
-        sp10.mUnk_00 = v3->mUnk_00 + sp10.mUnk_00;
-        sp10.mUnk_04 = v3->mUnk_04 + sp10.mUnk_04;
+        Unk020031ac dir = v5->mUnk_134;
+        Unk020031ac sp10;
+        s32 x = FX_Mul(a0->mUnk_08, dir.mUnk_00) - FX_Mul(a0->mUnk_0c, dir.mUnk_04);
+        s32 y = FX_Mul(a0->mUnk_0c, dir.mUnk_00) + FX_Mul(a0->mUnk_08, dir.mUnk_04);
+        sp10.mUnk_00 = v3->mUnk_00 + x;
+        sp10.mUnk_04 = v3->mUnk_04 + y;
         v13 = 1;
         if (func_ov002_020eaec8((s32) &data_ov002_0212981c, (struct Unkov002_020eaec8Z *) &a1->mUnk_b4,
                                 (struct Unkov002_020eaec8Y *) &sp10, 0x7000, 0, v13) == 0 &&
@@ -718,9 +704,9 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
         s32 dx = (sp10.mUnk_00 >> 0xc) - (a1->mUnk_b4 >> 0xc);
         s32 dy = (sp10.mUnk_04 >> 0xc) - (a1->mUnk_b8 >> 0xc);
         if (dx != 0 || dy != 0) {
-            s32 y = sp10.mUnk_04;
-            s32 x = sp10.mUnk_00;
-
+            const Unk020031ac &to = sp10;
+            s32 y = to.mUnk_04;
+            s32 x = to.mUnk_00;
             a1->mUnk_b0 = 1;
             a1->mUnk_c4 = x;
             a1->mUnk_c8 = y;

@@ -75,7 +75,6 @@ static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) z;
 }
 
-// non-matching: size, frame
 void CDemoWave::func_v3(IDrawableListener *a1) {
     struct Unkov028_020dabd8X *v1 = mUnk_8dc;
     if (!v1) {
@@ -88,19 +87,22 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
                             (v4->mUnk_20 << 0x14) | (v4->mUnk_24 << 0x17) | 0x30000;
     reg_G3_POLYGON_ATTR = 0x21f00c0;
     reg_G3_COLOR = 0x7fff;
-    s32 t = mUnk_8e8;
-    for (s32 i = 0; i < 16; i++) {
+    s32 s, t, x, z, i, j;
+    z = 0;
+    t = mUnk_8e8;
+    for (i = 0; i < 16; i++, z += 16, t += 0x10000) {
+        s = mUnk_8e4;
+        x = 0;
         G3_Begin(2);
-        s32 s = mUnk_8e4;
-        for (s32 j = 0; j <= 32; j++) {
+        for (j = 0; j <= 32; j++) {
             func_ov028_020dabd8_st(s, t);
-            func_ov028_020dabd8_vtx(j * 16, mUnk_18[i][j], i * 16);
+            func_ov028_020dabd8_vtx(x, mUnk_18[i][j], z);
             func_ov028_020dabd8_st(s, t + 0x10000);
-            func_ov028_020dabd8_vtx(j * 16, mUnk_18[i + 1][j], i * 16 + 16);
+            func_ov028_020dabd8_vtx(x, mUnk_18[i + 1][j], z + 16);
+            x += 16;
             s += 0x10000;
         }
         G3_End();
-        t += 0x10000;
     }
     if (a1) {
         a1->func_v0();
@@ -194,7 +196,6 @@ static inline void func_ov028_020db01c_st(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
 }
 
-// non-matching: sched
 void CDemoCloud::func_v3(IDrawableListener *a1) {
     G3_MtxMode(3);
     G3_Identity();
@@ -210,15 +211,16 @@ void CDemoCloud::func_v3(IDrawableListener *a1) {
         reg_G3_POLYGON_ATTR = 0x21f00c0;
         reg_G3_COLOR = 0x7fff;
         s32 u = 0;
-        for (s32 i = 0; i < 16; i++, u += 0x8000) {
+        for (s32 i = 0; i < 16; i++) {
             G3_Begin(3);
             for (s32 j = 0; j <= 20; j++) {
-                func_ov028_020db01c_st(j * 0x100, i * 0x80);
+                func_ov028_020db01c_st(j * 0x100, u >> 8);
                 func_ov028_020dabd8_vtx(mUnk_5a4[i][j], mUnk_b38[i][j], 0);
                 func_ov028_020db01c_st(j * 0x100, (u + 0x8000) >> 8);
                 func_ov028_020dabd8_vtx(mUnk_5a4[i + 1][j], mUnk_b38[i + 1][j], 0);
             }
             G3_End();
+            u += 0x8000;
         }
     }
     G3_MtxMode(3);

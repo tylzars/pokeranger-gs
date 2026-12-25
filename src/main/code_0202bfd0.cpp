@@ -270,11 +270,8 @@ static inline s32 func_0202c7e4_mul(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800LL) >> 12);
 }
 
-// non-matching: regs, order
 void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
     IDrawableListener *v1 __attribute__((aligned(4)));
-    struct Unk020293ecB *v6;
-    struct Unk02029298B *v5;
     s32 v3;
     s32 v4;
     s32 v9;
@@ -294,10 +291,8 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
         if (v3 == 1) {
             v4 = mUnk_14;
             if (v4 == 1) {
-                v5 = (struct Unk02029298B *) pad_27c;
-                *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 4;
+                reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 4;
                 *(vu16 *) 0x4000340 = 1;
-                v6 = (struct Unk020293ecB *) (pad_294 + 0x9c);
                 v7 = mUnk_4c8->mUnk_08;
                 while (v2 < mUnk_3f4) {
                     G3_MtxMode(3);
@@ -314,16 +309,17 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     ((struct Unk02029298B *) pad_27c)[v9].mUnk_20 = v7->mUnk_1a;
                     ((struct Unk02029298B *) pad_27c)[v9].mUnk_14 = v7->mUnk_28;
                     ((struct Unk02029298B *) pad_27c)[v9].mUnk_1c = 0x800;
-                    func_020292c4((struct Unk02029298B_15 *) &v5[v9]);
+                    func_020292c4((struct Unk02029298B_15 *) &((struct Unk02029298B *) pad_27c)[v9]);
                     MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-                    ::func_02029424((struct Unk02029424 *) this, &v6[v9], 0);
+                    ::func_02029424((struct Unk02029424 *) this,
+                                    (struct Unk020293ecB *) &((struct Unk020293ecB *) (pad_294 + 0x9c))[v9], 0);
                     G3_PushMtx();
-                    v13 = -func_0202c7e4_mul(mUnk_254[v9], v7->mUnk_34);
-                    v14 = -func_0202c7e4_mul(mUnk_268[v9], v7->mUnk_34);
-                    reg_G3_MTX_TRANS = v7->mUnk_2c;
-                    reg_G3_MTX_TRANS = v7->mUnk_30;
-                    reg_G3_MTX_TRANS = 0;
-                    G3_Translate(v13, v14, 0);
+                    v13 = func_0202c7e4_mul(mUnk_254[v9], v7->mUnk_34);
+                    v14 = func_0202c7e4_mul(mUnk_268[v9], v7->mUnk_34);
+                    G3_Translate(v7->mUnk_2c, v7->mUnk_30, 0);
+                    s32 v20 = v13 >> 0xc;
+                    s32 v21 = v14 >> 0xc;
+                    G3_Translate(-v20, -v21, 0);
                     v18 = v7->mUnk_34;
                     G3_Scale(v18, v18, 0x1000);
                     MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
@@ -331,7 +327,7 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     v7++;
                     v2++;
                 }
-                *(vu16 *) 0x4000060 = *(vu16 *) 0x4000060 & 0xcffb;
+                reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcffb;
             }
         }
     }

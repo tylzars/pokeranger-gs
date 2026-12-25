@@ -102,7 +102,7 @@ public:
     CDemoLargeBmpMap();
     void func_ov028_020d62ac();
     void func_ov028_020d63b4(s32 a1, s32 a2);
-    s32 func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4);
+    void func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4);
     void func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     virtual ~CDemoLargeBmpMap();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);

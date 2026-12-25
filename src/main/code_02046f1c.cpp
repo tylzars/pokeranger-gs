@@ -49,8 +49,8 @@ static inline u8 func_02046f1c_inline(Unk020b874c *a0, u8 a1) {
     return a0->mUnk_12c[a1].mUnk_0a;
 }
 
-// non-matching: regs
 void func_02046f1c(s32 a0, CMultiPlayQuestResultScene *a1) {
+    s32 n;
     s32 v1;
     s32 v2;
     UnkStruct_020422a4 *v3;
@@ -58,6 +58,9 @@ void func_02046f1c(s32 a0, CMultiPlayQuestResultScene *a1) {
     s32 v5;
     s32 v6;
     s32 v7;
+
+    s32 i;
+    s32 k;
 
     if (a1 == 0) {
         return;
@@ -104,21 +107,21 @@ void func_02046f1c(s32 a0, CMultiPlayQuestResultScene *a1) {
     a1->func_ov026_020e10a4(v6 + v7);
     UnkStruct_020dfbb0B names;
     Unk02046f1cScores scores;
-    s32 n = 0;
+    n = 0;
     if (data_020b974c.mUnk_194 == 2) {
-        for (s32 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             ((s32 *) &names)[i] = func_02046f1c_inline(&data_020b874c, i);
         }
         s32 id = v3->vfunc_74();
-        for (s32 k = 0; k < data_020b874c.mUnk_fb4[id].mUnk_18; k++) {
+        for (k = 0; k < data_020b874c.mUnk_fb4[id].mUnk_18; k++) {
             scores.mUnk_00[n].mUnk_00 = id;
             scores.mUnk_00[n].mUnk_04 = data_020b874c.mUnk_f98[k];
             n++;
         }
     } else {
-        for (s32 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             ((s32 *) &names)[i] = func_02046f1c_inline(&data_020b874c, i);
-            for (s32 k = 0; k < data_020b874c.mUnk_fb4[i].mUnk_18; k++) {
+            for (k = 0; k < data_020b874c.mUnk_fb4[i].mUnk_18; k++) {
                 scores.mUnk_00[n].mUnk_00 = i;
                 scores.mUnk_00[n].mUnk_04 = data_020b874c.mUnk_fb4[i].mUnk_00[k];
                 n++;

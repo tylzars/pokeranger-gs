@@ -26,7 +26,6 @@ static inline s32 func_0203271c_inline(void) {
     return MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff;
 }
 
-// non-matching: frame, regs, order
 s32 CEnvEffectGimickStorm::func_0203271c() {
     s32 res = 0;
     s32 n = 0;
@@ -43,14 +42,14 @@ s32 CEnvEffectGimickStorm::func_0203271c() {
             v10++;
             continue;
         }
+        s32 out = 0;
         Unk020031ac p __attribute__((aligned(4)));
-        p.mUnk_04 = v9->mUnk_20 + v9->mUnk_18;
         p.mUnk_00 = v9->mUnk_14 + v9->mUnk_1c;
+        p.mUnk_04 = v9->mUnk_18 + v9->mUnk_20;
         v9->mUnk_14 = p.mUnk_00;
         v9->mUnk_18 = p.mUnk_04;
         v9->mUnk_04 = (v9->mUnk_14 >> 0xc) - v7;
         v9->mUnk_08 = (v9->mUnk_18 >> 0xc) - v8;
-        s32 out = 0;
         if (i % 8 == phase) {
             if (v9->mUnk_08 < -0x60) {
                 v9->mUnk_18 = v8 + (func_0203271c_inline() % 16 + 0xf0) << 0xc;
