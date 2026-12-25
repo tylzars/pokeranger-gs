@@ -242,18 +242,13 @@ void CFieldContext::func_ov002_020da31c() {
 }
 
 s32 func_ov002_020da32c(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-
-    v1 = ((CFieldContext *) a0)->mUnk_2358;
-    v2 = 0;
-    do {
-        if (!((v1 & (1 << v2)) != 0)) {
-            ((CFieldContext *) a0)->mUnk_2358 |= 1 << v2;
-            return v2;
+    CFieldContext *c = (CFieldContext *) a0;
+    for (s32 i = 0; i < 7; i++) {
+        if ((c->mUnk_2358 & (1 << i)) == 0) {
+            c->mUnk_2358 |= 1 << i;
+            return i;
         }
-        v2++;
-    } while (v2 < 7);
+    }
     return -1;
 }
 

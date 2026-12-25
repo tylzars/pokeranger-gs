@@ -23,7 +23,8 @@ struct Unkov003_020d18d8Z {
 };
 
 struct Unkov003_020d19c8Z {
-    /* 0 */ s32 mUnk_00[1];
+    /* 00 */ s32 mUnk_00[3];
+    /* 0c */ s32 mUnk_0c[3];
 };
 
 struct Unkov003_020d1a44 {

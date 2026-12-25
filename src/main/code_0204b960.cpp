@@ -122,18 +122,9 @@ struct Unk0204bb14B {
 };
 
 void func_0204bb14(struct Unk0204bb00_2 *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    struct Unk0204bb14B **v3;
-
-    v1 = 0;
-    v2 = 0x10;
-    do {
-        v3 = a0->mUnk_08[v1];
-        ((CActor *) v3)->func_v9(a0->mUnk_28 + (v2 << 0xc), a0->mUnk_2c + 0x10000);
-        v1++;
-        v2 += 0x10;
-    } while (v1 < 4);
+    for (s32 i = 0; i < 4; i++) {
+        ((CActor *) a0->mUnk_08[i])->func_v9(a0->mUnk_28 + ((i * 0x10 + 0x10) << 0xc), a0->mUnk_2c + 0x10000);
+    }
 }
 
 struct Unk0204bb5cY {

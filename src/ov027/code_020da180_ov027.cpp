@@ -133,25 +133,35 @@ void func_ov027_020da324(s32 a0) {
 }
 
 s32 func_ov027_020da370(void) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-
-    v1 = func_ov027_020da524();
-    if ((v1 == 1 || v1 == 2) && ((v2 = func_ov027_020da4dc()) == 0xa || v2 == 0xb) &&
-        func_ov027_020da658()->mUnk_19 == 2) {
-        return 1;
+    switch (func_ov027_020da524()) {
+        case 1:
+        case 2:
+            switch (func_ov027_020da4dc()) {
+                case 10:
+                case 11:
+                    if (func_ov027_020da658()->mUnk_19 == 2) {
+                        return 1;
+                    }
+                    break;
+            }
+            break;
     }
     return 0;
 }
 
 s32 func_ov027_020da3b0(void) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-
-    v1 = func_ov027_020da524();
-    if ((v1 == 1 || v1 == 2) && ((v2 = func_ov027_020da4dc()) == 0xa || v2 == 0xb) &&
-        func_ov027_020da658()->mUnk_19 == 2) {
-        return 1;
+    switch (func_ov027_020da524()) {
+        case 1:
+        case 2:
+            switch (func_ov027_020da4dc()) {
+                case 10:
+                case 11:
+                    if (func_ov027_020da658()->mUnk_19 == 2) {
+                        return 1;
+                    }
+                    break;
+            }
+            break;
     }
     return 0;
 }

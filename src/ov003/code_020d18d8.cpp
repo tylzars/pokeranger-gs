@@ -381,21 +381,13 @@ void func_ov003_020d18d8(struct Unkov003_020d18d8Z *a0, s32 a1) {
 }
 
 void func_ov003_020d19c8(struct Unkov003_020d19c8Z *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 *v3;
-
-    v1 = 0;
-    do {
-        v2 = a0->mUnk_00[v1];
-        if (v2 != 0) {
-            data_020ab014.func_0200c37c(v2);
-            a0->mUnk_00[v1] = 0;
+    for (s32 i = 0; i < 3; i++) {
+        if (a0->mUnk_00[i] != 0) {
+            data_020ab014.func_0200c37c(a0->mUnk_00[i]);
+            a0->mUnk_00[i] = 0;
         }
-        v3 = &a0->mUnk_00[v1];
-        v1++;
-        *(s32 *) ((u8 *) v3 + 0xc) = 0;
-    } while (v1 < 3);
+        a0->mUnk_0c[i] = 0;
+    }
 }
 
 struct Unkov003_020d18d8 {

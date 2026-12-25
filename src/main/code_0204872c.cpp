@@ -240,16 +240,20 @@ void func_020489f4(struct Unk0204856c *a0) {
 }
 
 void func_02048a0c(void) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-
-    v1 = func_0204a9bc();
-    if (v1 != 8 && v1 != 9 && v1 != 0xa) {
-        return;
+    switch (func_0204a9bc()) {
+        case 8:
+        case 9:
+        case 10:
+            break;
+        default:
+            return;
     }
-    v2 = func_0204a9cc();
-    if (v2 == 1 || v2 == 0xb || v2 == 0xc) {
-        data_020b974c.mUnk_194 = 4;
+    switch (func_0204a9cc()) {
+        case 1:
+        case 11:
+        case 12:
+            data_020b974c.mUnk_194 = 4;
+            break;
     }
 }
 
