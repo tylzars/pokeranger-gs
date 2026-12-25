@@ -69,6 +69,6 @@ public:
 };
 
 s32 func_02005188(struct Unk02004304 *a0);
-void func_0200565c(struct Unk02004304 *a0, s32 a1);
+s32 func_0200565c(struct Unk02004304 *a0, s32 a1);
 s32 func_020056e4(struct Unk02004304 *a0);
 void func_020059fc(struct Unk020059fc *a0);

@@ -1281,24 +1281,7 @@ struct Unk020a8608_2 {
 extern struct Unk020a8608_2 data_020a8608;
 struct Unk02052d68 *func_02052d68(...);
 
-s32 func_ov003_020f8bcc(...);
-
-s32 func_ov003_020dae68(s32 a0) {
-    func_020103f4((void **) (a0 + 0x1434));
-    ((s32(*)(...)) func_02095118)(a0 + 0x3d0, 4, 0x40c, func_02056704);
-    func_020103f4((void **) (a0 + 0x1fc));
-    func_ov003_020f8bcc(a0);
-    return a0;
-}
-
-s32 func_ov003_020daeac(s32 a0) {
-    func_020103f4((void **) (a0 + 0x1434));
-    ((s32(*)(...)) func_02095118)(a0 + 0x3d0, 4, 0x40c, func_02056704);
-    func_020103f4((void **) (a0 + 0x1fc));
-    ((s32(*)(...)) func_ov003_020f8bcc)(a0);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_ov003_020dab64::~UnkStruct_ov003_020dab64() {}
 
 struct Unkov003_020daef8Z {
     /* 00 */ u8 pad_00[0x4a];

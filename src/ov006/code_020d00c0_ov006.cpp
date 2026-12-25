@@ -23,32 +23,12 @@
 #include "main/code_02022580.h"
 #include "unk_virtuals.h"
 
-struct Unkov006_020d00c0 {
-    /* 00 */ struct Unkov006_020d0610 *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14[0x4];
-};
-
-struct Unkov006_020d0610 {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s32 (*mUnk_30)(...);
-};
-
-extern struct Unkov006_020d0610 data_ov006_020d0610;
-
-struct Unkov006_020d00c0 *func_ov006_020d00c0(struct Unkov006_020d00c0 *a0) {
-    a0->mUnk_00 = &data_ov006_020d0610;
-    func_0200a82c(a0->mUnk_14);
-    a0->mUnk_10 = 0;
-    return a0;
+UnkStruct_ov006_020d00c0::UnkStruct_ov006_020d00c0() {
+    mUnk_10 = 0;
 }
 
-struct Unkov006_020d0610 **func_ov006_020d00ec(struct Unkov006_020d0610 **a0) {
-    *a0 = ((struct Unkov006_020d0610 *) &data_ov006_020d0610);
-    ((UnkStruct_ov006_020d00c0 *) a0)->func_ov006_020d0448();
-    func_0200a854(a0 + 5);
-    return a0;
+UnkStruct_ov006_020d00c0::~UnkStruct_ov006_020d00c0() {
+    func_ov006_020d0448();
 }
 
 struct Unk02009064_62 {
@@ -56,14 +36,6 @@ struct Unk02009064_62 {
     /* 28 */ struct Unk02009064_62 *mUnk_28;
     /* 2c */ struct Unk02009064_62 *mUnk_2c;
 };
-
-struct Unkov006_020d0610 **func_ov006_020d0114(struct Unkov006_020d0610 **a0) {
-    *a0 = ((struct Unkov006_020d0610 *) &data_ov006_020d0610);
-    ((UnkStruct_ov006_020d00c0 *) a0)->func_ov006_020d0448();
-    func_0200a854(a0 + 5);
-    func_0200119c(a0);
-    return a0;
-}
 
 struct Unkov006_020d0144Z {
     /* 00 */ s32 mUnk_00;

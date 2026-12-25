@@ -23,30 +23,14 @@
 #include "main/code_02022000.h"
 #include "ov017/code_020d00c0.h"
 
-extern u8 data_ov017_020d1ebc[];
 u8 data_ov017_020d1e8c[16] = "InitGraphics";
 u8 data_ov017_020d2554[44] = {0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-void **func_ov017_020d00c0(void **a0) {
-    *a0 = data_ov017_020d1ebc;
-    func_02016094((s32) (a0 + 5));
-    func_0201b440((struct Unk0201b440 *) (a0 + 2279));
+UnkStruct_ov017_020d00c0::UnkStruct_ov017_020d00c0() {
     data_020b617c.func_02021d7c();
-    return a0;
 }
 
-UnkStruct_ov017_020d00c0 *func_ov017_020d00fc(UnkStruct_ov017_020d00c0 *a0) {
-    func_0201b46c((s32) a0->mUnk_239c);
-    func_020161dc((s32) &a0->mUnk_14);
-    return a0;
-}
-
-UnkStruct_ov017_020d00c0 *func_ov017_020d0120(UnkStruct_ov017_020d00c0 *a0) {
-    func_0201b46c((s32) a0->mUnk_239c);
-    func_020161dc((s32) &a0->mUnk_14);
-    func_0200119c(a0);
-    return a0;
-}
+UnkStruct_ov017_020d00c0::~UnkStruct_ov017_020d00c0() {}
 
 void UnkStruct_ov017_020d00c0::func_v9() {
     s32 v1;

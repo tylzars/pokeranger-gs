@@ -8,7 +8,7 @@ struct Unkov004_022afa94 {
 };
 
 extern const u8 data_ov004_022afa84[];
-extern const struct Unkov004_022afa94 data_ov004_022afa94[];
+extern const struct Unkov004_022afa94 data_ov004_022afa94[7];
 extern char data_ov004_022b2240[];
 extern u8 data_ov004_022b2254[];
 

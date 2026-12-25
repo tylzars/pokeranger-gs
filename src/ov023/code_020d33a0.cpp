@@ -276,7 +276,15 @@ struct Unkov023_020d3a60Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs: 27 words differ (first +0xd8)
+static inline void s3a60(struct Unkov023_020d3a60Z *a0, s32 x, s32 y) {
+    a0->mUnk_b0 = 1;
+    a0->mUnk_c4 = x;
+    a0->mUnk_c8 = y;
+}
+static inline s32 m3a60(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
+
 void func_ov023_020d3a60(struct Unkov023_020d3a60Z *a0) {
     s32 v1;
     s32 v2;
@@ -312,18 +320,17 @@ void func_ov023_020d3a60(struct Unkov023_020d3a60Z *a0) {
     v9 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
     v10 = FX_Atan2Idx(a0->mUnk_210 - a0->mUnk_208, a0->mUnk_20c - a0->mUnk_204) >> 4 << 1;
     func_02070dfc(&sp0, data_0209cb44[v10], data_0209cb44[v10 + 1]);
-    v11 = sp0.mUnk_00;
-    v13 = sp0.mUnk_08;
-    v14 = a0->mUnk_204 + ((s32) (((s64) v11 * v8 + 0x800) >> 12) + (s32) (((s64) v13 * v9 + 0x800) >> 12));
-    v12 = sp0.mUnk_04;
+    v14 = a0->mUnk_204;
     v15 = a0->mUnk_208;
-    v16 = sp0.mUnk_0c;
-    a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = v14;
-    a0->mUnk_c8 = v15 + ((s32) (((s64) v12 * v8 + 0x800) >> 12) + (s32) (((s64) v16 * v9 + 0x800) >> 12));
+    v14 += (m3a60(sp0.mUnk_00, v8) + m3a60(sp0.mUnk_08, v9));
+    v15 += (m3a60(sp0.mUnk_04, v8) + m3a60(sp0.mUnk_0c, v9));
+    s3a60(a0, v14, v15);
 }
 
-// non-matching: regs: the add at +0x160: add r1, r4, r1 vs add r1, r1, r4
+static inline s32 func_ov023_020d37d4_inline2(s32 a, s32 b) {
+    return a + b;
+}
+
 void UnkStruct_020d35ac::func_v2(s32 a1) {
     UnkStruct_0204f158 *v1;
     s32 v2;
@@ -366,9 +373,7 @@ void UnkStruct_020d35ac::func_v2(s32 a1) {
     v1 = (UnkStruct_0204f158 *) ((u8 *) this + 0x33c);
     v1->func_v0(a1);
     mUnk_1dc = mUnk_1e8 + func_v11()->mUnk_00;
-    v4 = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08;
-    v4 += mUnk_1ec + func_v11()->mUnk_04;
-    mUnk_1e0 = v4;
+    mUnk_1e0 = func_ov023_020d37d4_inline2(mUnk_1ec + func_v11()->mUnk_04, mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
     func_ov023_020d3c90();
     func_ov023_020d3f3c();
     func_ov023_020d3fbc();
@@ -1162,15 +1167,5 @@ void func_ov023_020d3fbc(struct Unk020108b8_7 *a0) {
     a0->mUnk_13c = v3;
 }
 
-s32 func_ov023_020d4020(s32 a0) {
-    ((s32(*)(...)) func_0204f1f8)(a0 + 0x33c);
-    ((s32(*)(...)) func_02010448)(a0);
-    return a0;
-}
+UnkStruct_020d35ac::~UnkStruct_020d35ac() {}
 
-s32 func_ov023_020d4040(s32 a0) {
-    ((s32(*)(...)) func_0204f1f8)(a0 + 0x33c);
-    ((s32(*)(...)) func_02010448)(a0);
-    ((s32(*)(...)) func_0200119c)(a0);
-    return a0;
-}

@@ -5,9 +5,9 @@
 #include "ov026/code_020d00c0_ov026.h"
 
 struct Unk01ff8050B;
+struct Unk02016c84Y;
 struct Unkov026_020d0498Z;
 class UnkStruct_ov026_020d0448;
-struct Unkov026_020d0754A;
 struct Unkov026_020d0840Z;
 struct Unkov026_020d0d84Z;
 struct Unkov026_020d0840;
@@ -86,12 +86,6 @@ public:
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
-};
-
-struct Unkov026_020d0754A {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unkov026_020d0d84Z {
@@ -264,6 +258,6 @@ void func_ov026_020d0e24(struct Unkov026_020d0e24Z *a0, s32 a1, s32 a2);
 void func_ov026_020d0ee4(struct Unkov026_020d0ee4Z *a0, s32 a1);
 struct Unkov026_020d1728Z *func_ov026_020d1728(struct Unkov026_020d1728Z *a0);
 void func_ov026_020d178c(void *a0);
-void func_ov026_020d1790(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, struct Unk02016c84Y *a2, s32 a3, s32 a4, s32 a5);
 void func_ov026_020d1804(struct Unkov026_020d1cd4Z *a0);
 s32 func_ov026_020d1884(struct Unkov026_020d1884 *a0);

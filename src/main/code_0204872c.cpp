@@ -592,7 +592,6 @@ void func_020490b0(void) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 t5;
 
     v1 = (*(s32 *) &data_020b99f0);
     switch (v1) {
@@ -629,8 +628,7 @@ void func_020490b0(void) {
                     }
                     break;
             }
-            t5 = *(s32 *) &data_020b99f0;
-            t5 = 0xa;
+            (*(s32 *) &data_020b99f0) = 0xa;
             break;
         case 5:
             if (((s32(*)(...)) func_02042298)() != 0) {
@@ -649,8 +647,7 @@ void func_020490b0(void) {
             v3 = ((s32(*)(...)) func_0204a9bc)();
             if (v3 != 0) {
                 if (v3 == 9) {
-                    t5 = *(s32 *) &data_020b99f0;
-                    t5 = 0xa;
+                    (*(s32 *) &data_020b99f0) = 0xa;
                 }
                 return;
             }

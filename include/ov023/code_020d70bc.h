@@ -72,7 +72,7 @@ public:
     UnkStruct_ov023_020d641c();
     s32 func_ov023_020d6a74();
     void func_ov023_020d6c0c();
-    virtual ~UnkStruct_ov023_020d641c();
+    virtual ~UnkStruct_ov023_020d641c() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
@@ -168,7 +168,6 @@ void func_ov023_020d7280(struct Unkov023_020d7280 *a0);
 void func_ov023_020d72f4(struct Unkov023_020d7254 *a0);
 s32 func_ov023_020d7408(UnkStruct_020d929c *a0);
 s32 func_ov023_020d74a4(UnkStruct_020d929c *a0, struct Unkov023_020d7374B *a1);
-struct Unk020a1e78 **func_ov023_020d75a8(struct Unk020a1e78 **a0);
 void func_ov023_020d765c(struct Unkov023_020d765c *a0, struct Unk0204f230 *a1, s32 a2);
 void func_ov023_020d7668(struct Unkov023_020d7668 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d76e4(void *a0);

@@ -283,9 +283,8 @@ void UnkStruct_0203fe58::func_v4() {
     mUnk_04 = 0;
 }
 
-// non-matching: regs, order: 44 words differ (first +0x8)
 s32 func_0203f5b8(UnkStruct_0203fe58 *a0, struct Unk0203f5b8Y *a1, struct Unk0203f5b8X *a2, s32 a3) {
-    u8 *v1;
+    u8 *v1 = (u8 *) a1;
     s32 v2;
     s32 v4;
     u16 *v5;
@@ -295,8 +294,8 @@ s32 func_0203f5b8(UnkStruct_0203fe58 *a0, struct Unk0203f5b8Y *a1, struct Unk020
     s32 b12;
     s32 b8;
 
-    MI_CpuCopy8(a1, &b12, 4);
-    v1 = &a1->mUnk_04;
+    MI_CpuCopy8(v1, &b12, 4);
+    v1 += 4;
     a0->mUnk_08 = (struct Unk020400f8B *) func_020010ec(b12 * sizeof(struct Unk020400f8B), 4);
     a0->mUnk_04 = b12;
     MIi_CpuClear16(0, a0->mUnk_08, b12 * sizeof(struct Unk020400f8B));

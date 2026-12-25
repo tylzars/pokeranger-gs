@@ -104,18 +104,9 @@ struct Unkov027_020e4408Y Unkov027_020dfe50::func_ov027_020e52d0(u32 a1) {
     return Unkov027_020e4408Y(v2, v3 + a1 % 0x33);
 }
 
-struct Unkov027_020e537c *func_ov027_020e537c(struct Unkov027_020e537c *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    func_02094fd8(a0->mUnk_0c, 4, 0x54, (s32(*)(...)) func_ov027_020e3984, (s32(*)(...)) func_ov027_020e39e8);
-    return a0;
-}
+UnkStruct_ov027_020e537c::UnkStruct_ov027_020e537c() : mUnk_00(0), mUnk_04(0), mUnk_08(0) {}
 
-s32 func_ov027_020e53c8(s32 a0) {
-    func_02095118((void *) (a0 + 0xc), 4, 0x54, (s32(*)(...)) func_ov027_020e39e8);
-    return a0;
-}
+UnkStruct_ov027_020e537c::~UnkStruct_ov027_020e537c() {}
 
 void func_ov027_020e53f0(struct Unkov027_020e537c *a0, UnkStruct_020dae58 *a1, s32 a2, s32 a3) {
     s32 v2;

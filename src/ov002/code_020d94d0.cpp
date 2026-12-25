@@ -22,7 +22,8 @@ s32 UnkStruct_020d3fe4::func_ov002_020d94d0() {
                 if (mUnk_21d4 == 107) {
                     b |= 0x1c0000;
                     c = func_ov002_020da124();
-                    d = 0xb400;
+                    d = 0;
+                    d |= 0xb400;
                 } else {
                     if (a->mUnk_23 >= 0) {
                         b |= 8 << a->mUnk_23;

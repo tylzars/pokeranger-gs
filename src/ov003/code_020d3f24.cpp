@@ -1013,12 +1013,7 @@ extern u8 data_020a29a4[];
 
 UnkStruct_020d4908::UnkStruct_020d4908() {}
 
-s32 func_ov003_020d4730(s32 a0) {
-    func_020103f4((void **) (a0 + 0x1350));
-    func_020103f4((void **) (a0 + 0x117c));
-    func_02095118((void *) a0, 3, 0x5d4, (s32(*)(...)) func_02057ea0);
-    return a0;
-}
+UnkStruct_020d4908::~UnkStruct_020d4908() {}
 
 typedef s32 (*FN)(...);
 extern u8 data_ov003_0211e514[];

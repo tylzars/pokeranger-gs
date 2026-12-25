@@ -13,112 +13,48 @@
 #include "ov002/code_020ea8c0.h"
 #include "ov002/code_020e457c.h"
 
-// non-matching: size, frame: 36 bytes larger (0x2f8 vs 0x2d4); 140 words differ (first +0x0)
+// non-matching: size: 12 bytes larger (0x2e0 vs 0x2d4)
 void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov002_020ebfe0Y *a2,
                          struct Unkov002_020ebfe0X *a3, s32 a4, s32 a5, s32 a6) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s64 v8;
-    u32 v9;
-    s32 v10;
-    s64 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s64 v20;
-    u32 v21;
-    s32 v22;
-    s64 v23;
-    s32 v24;
-    s64 v25;
-    u32 v26;
-    s64 v27;
-    s32 v28;
-    s64 v29;
-    u32 v30;
-    s32 v31;
-    s32 v32;
-    s64 v33;
-    s32 v34;
-    s32 v35;
-    s32 v36;
-    s64 v37;
-    u32 v38;
-    s64 v39;
     struct Unkov002_020ebfe0W b8;
-    struct Unkov002_020ebfe0W b0;
 
     func_ov002_020ec3c4(a0, a1, a2, &b8);
-    v1 = b8.mUnk_00 - a1->mUnk_00;
-    v2 = b8.mUnk_04 - a1->mUnk_04;
-    v3 = func_02003108(v1, v2);
+    s32 v1 = b8.mUnk_00 - a1->mUnk_00;
+    s32 v2 = b8.mUnk_04 - a1->mUnk_04;
+    s32 v3 = func_02003108(v1, v2);
     if (a6 == 1 && v3 < a5) {
-        v4 = b8.mUnk_04;
-        b0.mUnk_00 = b8.mUnk_00;
-        b0.mUnk_04 = v4;
+        struct Unkov002_020ebfe0W b0 = b8;
         func_ov002_020ec3c4(a0, &b0, a2, &b8);
         v1 = b8.mUnk_00 - a1->mUnk_00;
         v2 = b8.mUnk_04 - a1->mUnk_04;
         v3 = func_02003108(v1, v2);
     }
     if (v3 > a5) {
-        v5 = FX_Atan2Idx(v2, v1) >> 4 << 1;
-        v6 = data_0209cb44[v5];
-        v7 = data_0209cb44[v5 + 1];
-        v8 = (s64) v6 * a5;
-        v9 = (s32) v8 + 0x800;
-        v10 = (s32) ((v8 + 0x800) >> 32);
-        v11 = (s64) v7 * a5;
-        v12 = (v9 >> 0xc) | (v10 << 0x14);
-        v13 = (u32) ((s32) v11 + 0x800) >> 0xc | (s32) ((v11 + 0x800) >> 32) << 0x14;
-        if (v13 == 0 && v1 != 0) {
-            v13 = v1;
+        u16 angle = FX_Atan2Idx(v2, v1);
+        s32 y = MUL_FIXED12_ROUNDED(data_0209cb44[(angle >> 4) * 2], a5);
+        s32 x = MUL_FIXED12_ROUNDED(data_0209cb44[(angle >> 4) * 2 + 1], a5);
+        if (x == 0 && v1 != 0) {
+            x = v1;
         }
-        if (v12 == 0 && v2 != 0) {
-            v12 = v2;
+        if (y == 0 && v2 != 0) {
+            y = v2;
         }
-        v14 = a1->mUnk_04 + v12;
-        b8.mUnk_00 = a1->mUnk_00 + v13;
-        b8.mUnk_04 = v14;
+        b8 = *(struct Unkov002_020ebfe0W *) a1;
+        b8.mUnk_00 += x;
+        b8.mUnk_04 += y;
     }
     if (a6 == 1 && func_02003108(b8.mUnk_00 - a2->mUnk_00, b8.mUnk_04 - a2->mUnk_04) < a4) {
-        v15 = FX_Atan2Idx(b8.mUnk_04 - a1->mUnk_04, b8.mUnk_00 - a1->mUnk_00);
-        v17 = a2->mUnk_00 - a1->mUnk_00;
-        v18 = data_0209cb44[((u16) -v15 >> 4 << 1) + 1];
-        v19 = a2->mUnk_04 - a1->mUnk_04;
-        v20 = (s64) (data_0209cb44[(u16) -v15 >> 4 << 1]) * v17;
-        v21 = (s32) v20 + 0x800;
-        v22 = (s32) ((v20 + 0x800) >> 32);
-        v23 = (s64) v18 * v19;
-        v24 = ((v21 >> 0xc) | (v22 << 0x14)) + ((u32) ((s32) v23 + 0x800) >> 0xc | (s32) ((v23 + 0x800) >> 32) << 0x14);
-        v25 = (s64) a4 * a4;
-        v26 = (s32) v25 + 0x800;
-        v27 = (s64) v24 * v24;
-        v28 = FX_Sqrt(((v26 >> 0xc) | (s32) ((v25 + 0x800) >> 32) << 0x14) -
-                      ((u32) ((s32) v27 + 0x800) >> 0xc | (s32) ((v27 + 0x800) >> 32) << 0x14));
-        v29 = (s64) v18 * v17;
-        v30 = (s32) v29 + 0x800;
-        v31 = (s32) ((v29 + 0x800) >> 32);
-        v32 = (v15 >> 4 << 1) + 1;
-        v33 = (s64) (data_0209cb44[(u16) -v15 >> 4 << 1]) * v19;
-        v34 = ((v30 >> 0xc) | (v31 << 0x14)) -
-              ((u32) ((s32) v33 + 0x800) >> 0xc | (s32) ((v33 + 0x800) >> 32) << 0x14) - v28;
-        v35 = data_0209cb44[v32];
-        v36 = data_0209cb44[v15 >> 4 << 1];
-        v37 = (s64) v34 * v35;
-        v38 = (s32) v37 + 0x800;
-        v39 = (s64) v34 * v36;
-        b8.mUnk_00 = a1->mUnk_00 + ((v38 >> 0xc) | (s32) ((v37 + 0x800) >> 32) << 0x14);
-        b8.mUnk_04 = a1->mUnk_04 + ((u32) ((s32) v39 + 0x800) >> 0xc | (s32) ((v39 + 0x800) >> 32) << 0x14);
+        u16 angle = FX_Atan2Idx(b8.mUnk_04 - a1->mUnk_04, b8.mUnk_00 - a1->mUnk_00);
+        u16 inv = -angle;
+        s32 dx = a2->mUnk_00 - a1->mUnk_00;
+        s32 dy = a2->mUnk_04 - a1->mUnk_04;
+        s32 sin = data_0209cb44[(inv >> 4) * 2];
+        s32 cos = data_0209cb44[(inv >> 4) * 2 + 1];
+        s32 py = MUL_FIXED12_ROUNDED(sin, dx) + MUL_FIXED12_ROUNDED(cos, dy);
+        s32 h = FX_Sqrt(MUL_FIXED12_ROUNDED(a4, a4) - MUL_FIXED12_ROUNDED(py, py));
+        s32 r = MUL_FIXED12_ROUNDED(cos, dx) - MUL_FIXED12_ROUNDED(sin, dy) - h;
+        b8.mUnk_00 = a1->mUnk_00 + MUL_FIXED12_ROUNDED(r, data_0209cb44[(angle >> 4) * 2 + 1]);
+        b8.mUnk_04 = a1->mUnk_04 + MUL_FIXED12_ROUNDED(r, data_0209cb44[(angle >> 4) * 2]);
     }
     a3->mUnk_00 = b8.mUnk_00;
     a3->mUnk_04 = b8.mUnk_04;

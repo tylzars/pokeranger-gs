@@ -137,29 +137,30 @@ struct Unkov003_02104bf0Z {
 
 s32 func_ov003_021162cc(...);
 
-// non-matching: size, frame: 12 bytes larger (0x84 vs 0x78); 24 words differ (first +0x0)
-s32 func_ov003_02104bf0(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u8 sp10[16];
-    u8 x1[64];
+struct R02104bf0 {
+    s32 x, y, w, h;
+};
+struct X02104bf0 {
+    R02104bf0 r;
+    s32 a, b;
+};
+struct S02104bf0 {
+    s32 mUnk_00, mUnk_04, mUnk_08, mUnk_0c, mUnk_10, mUnk_14, mUnk_18;
+};
 
-    v1 = *(s32 *) ((u8 *) a0 + 0xc);
-    v2 = *(s32 *) ((u8 *) a0 + 0x10);
-    *(s32 *) ((u8 *) x1 + 0x10) = *(s32 *) ((u8 *) a0 + 0x14);
-    v3 = *(s32 *) ((u8 *) a0 + 4) - (v1 >> 1);
-    v4 = *(s32 *) ((u8 *) a0 + 0x18);
-    v5 = *(s32 *) ((u8 *) a0 + 8) - (v2 >> 1);
-    *(s32 *) ((u8 *) sp10 + 8) = v1;
-    *(s32 *) ((u8 *) sp10 + 0xc) = v2;
-    *(s32 *) ((u8 *) x1 + 0x14) = v4;
-    *(s32 *) ((u8 *) sp10) = v3;
-    *(s32 *) ((u8 *) sp10 + 4) = v5;
-    *(struct Unkov003_02104bf0Z *) ((u8 *) x1) = *(struct Unkov003_02104bf0Z *) ((u8 *) sp10);
-    func_ov003_021162cc(*(s32 *) ((u8 *) *(s32 *) ((u8 *) data_ov003_02123148) + 0x2228), *(s32 *) ((u8 *) a0), x1);
+static inline void func_ov003_02104bf0_inline(R02104bf0 *r, s32 x, s32 y, s32 w, s32 h) {
+    r->x = x - (w >> 1);
+    r->y = y - (h >> 1);
+    r->w = w;
+    r->h = h;
+}
+
+s32 func_ov003_02104bf0(s32 a0) {
+    struct S02104bf0 *t = (struct S02104bf0 *) a0;
+    R02104bf0 r;
+    func_ov003_02104bf0_inline(&r, t->mUnk_04, t->mUnk_08, t->mUnk_0c, t->mUnk_10);
+    ((s32(*)(s32, s32, R02104bf0, s32, s32)) func_ov003_021162cc)((s32) data_ov003_02123148->mUnk_2228, t->mUnk_00, r,
+                                                                  t->mUnk_14, t->mUnk_18);
     return 0;
 }
 
@@ -1905,17 +1906,10 @@ s32 func_ov003_02105644(struct Unkov003_02102e28 *a0) {
     return 0;
 }
 
-s32 func_ov003_0210566c(s32 a0) {
-    func_02021698((void **) a0);
-    func_02021698((void **) (a0 + 0x18));
-    return a0;
-}
+Unkov003_0210566c::Unkov003_0210566c() {}
 
-s32 func_ov003_02105688(s32 a0) {
-    func_ov003_02105708(a0);
-    func_020216b8((void *) (a0 + 0x18));
-    func_020216b8((void *) a0);
-    return a0;
+Unkov003_0210566c::~Unkov003_0210566c() {
+    func_ov003_02105708((s32) this);
 }
 
 typedef s32 (*FN)(...);

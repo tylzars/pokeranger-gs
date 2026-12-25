@@ -37,7 +37,7 @@ public:
         mUnk_1e0 = 0;
         mUnk_1e4 = 0;
     }
-    virtual ~UnkStruct_020d91b8();
+    virtual ~UnkStruct_020d91b8() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 

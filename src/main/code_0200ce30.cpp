@@ -36,6 +36,13 @@
 #include "unk_virtuals.h"
 #include "main/code_0200ab40.h"
 
+char data_020a26d8[12] = "InitSystem";
+char data_020a2704[12] = "%s/%s.acf";
+char data_020a2710[16] = "GameSystem.cpp";
+struct Unk0200d07c data_020ab48c;
+void *data_020ab4b8;
+s32 data_020b6160[1];
+
 UnkStruct_0200ce30::~UnkStruct_0200ce30() {
     void *v1;
 
@@ -146,12 +153,12 @@ Unk0200d078::~Unk0200d078() {}
 
 Unk0200d07c::~Unk0200d07c() {}
 
-Unk0200d07c::Unk0200d07c() {
-    mUnk_00.mUnk_00 = 0x80000;
-    mUnk_00.mUnk_04 = 0x60000;
-    mUnk_00.mUnk_08 = 0;
-    mUnk_00.mUnk_0c = 0x1000;
-    mUnk_00.mUnk_10 = 0;
+Unk0200d080::Unk0200d080() {
+    mUnk_00 = 0x80000;
+    mUnk_04 = 0x60000;
+    mUnk_08 = 0;
+    mUnk_0c = 0x1000;
+    mUnk_10 = 0;
 }
 
 void func_0200d0a8(struct Unk0200d0a8 *a0) {

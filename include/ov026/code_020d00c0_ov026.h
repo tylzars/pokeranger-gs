@@ -11,7 +11,6 @@ struct Unkov026_020d036cZ;
 struct Unkov026_020d0390Z;
 struct Unkov026_020d0498Z;
 class UnkStruct_ov026_020d0448;
-struct Unkov026_020d0754A;
 struct Unkov026_020d0840;
 struct Unkov026_020d0840Z;
 struct Unkov026_020d0b08Z;
@@ -19,6 +18,7 @@ struct Unkov026_020d0c74Z;
 
 class UnkStruct_020d0324 {
 public:
+    UnkStruct_020d0324();
     virtual ~UnkStruct_020d0324();
 
     /* 04 */ s32 mUnk_04;
@@ -42,6 +42,24 @@ public:
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
+};
+
+class UnkStruct_020d0754 {
+public:
+    UnkStruct_020d0754();
+    virtual ~UnkStruct_020d0754();
+
+    /* 04 */ UnkStruct_020d0324 *mUnk_04;
+    /* 08 */ UnkStruct_ov026_020d0448 *mUnk_08;
+};
+
+class UnkStruct_020d0c98 {
+public:
+    UnkStruct_020d0c98();
+    virtual ~UnkStruct_020d0c98();
+
+    /* 04 */ UnkStruct_020d0754 *mUnk_04;
+    /* 08 */ UnkStruct_ov026_020d0448 *mUnk_08;
 };
 
 class UnkStruct_020d099c {
@@ -102,7 +120,6 @@ struct Unkov026_020d0c74Z {
 
 void func_ov026_020d0204(s32 a0);
 s32 func_ov026_020d023c(s32 a0);
-UnkStruct_020d0324 *func_ov026_020d0324(UnkStruct_020d0324 *a0);
 void func_ov026_020d036c(struct Unkov026_020d036cZ *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov026_020d0390(struct Unkov026_020d0390Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_ov026_020d03c8(struct Unkov026_020d036c *a0, s32 a1);
@@ -110,10 +127,8 @@ void func_ov026_020d040c(struct Unkov026_020d036c *a0, s32 a1);
 void func_ov026_020d0424(struct Unkov026_020d036c *a0, s32 a1);
 void func_ov026_020d0498(struct Unkov026_020d0498Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_ov026_020d0730(s32 a0, s32 a1);
-struct Unkov026_020d0754A *func_ov026_020d0754(struct Unkov026_020d0754A *a0);
 void func_ov026_020d0840(struct Unkov026_020d0840Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_ov026_020d08d0(struct Unkov026_020d0840 *a0, s32 a1, s32 a2);
 void func_ov026_020d0978(struct Unkov026_020d0840 *a0, s32 a1);
 void func_ov026_020d0b08(struct Unkov026_020d0b08Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_ov026_020d0c74(struct Unkov026_020d0c74Z *a0, s32 a1);
-void *func_ov026_020d0c98(void *a0);

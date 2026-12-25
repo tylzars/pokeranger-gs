@@ -28,6 +28,7 @@
 #include "main/code_0200148c.h"
 #include "main/code_02065000.h"
 #include "main/code_0200e724.h"
+#include "main/code_020646d4.h"
 
 struct Unkov004_02281cccC_2 {
     /* 00 */ u8 pad_00[0x1];
@@ -161,7 +162,7 @@ struct Unk0206305cY {
     /* 430 */ s32 mUnk_430;
 };
 
-extern u8 data_020a9498[];
+extern void (*data_020a9498[57])(void);
 s32 func_02063264(...);
 s32 func_020127e4(...);
 s32 func_020639d0(...);
@@ -171,7 +172,7 @@ void func_0206305c(struct Unk0206305cY *a0) {
     struct Unk0206305cZ *v2;
     struct Unk0206305cZ *v3;
 
-    func_02065930(0xd, data_020a9498);
+    func_02065930(0xd, (u8 *) data_020a9498);
     ((UnkStruct_02062ee0 *) a0)->func_020639b0(1);
     func_02063264(a0);
     func_020127e4(a0, 8);
@@ -1323,3 +1324,62 @@ void UnkStruct_02062ee0::func_020639e8() {
     v1 = mUnk_14;
     v1->mUnk_260 = v1->mUnk_260 | 0x80000000;
 }
+
+void (*data_020a9498[57])(void) = {
+    (void (*)(void)) func_020645e0,
+    (void (*)(void)) func_020645f8,
+    (void (*)(void)) func_02064610,
+    (void (*)(void)) func_02064628,
+    (void (*)(void)) func_02064640,
+    (void (*)(void)) func_02064684,
+    (void (*)(void)) func_020646d4,
+    (void (*)(void)) func_02064728,
+    (void (*)(void)) func_02064774,
+    (void (*)(void)) func_020647a4,
+    (void (*)(void)) func_020647c0,
+    (void (*)(void)) func_0206482c,
+    (void (*)(void)) func_0206486c,
+    (void (*)(void)) func_02064890,
+    (void (*)(void)) func_020648b4,
+    (void (*)(void)) func_020648e8,
+    (void (*)(void)) func_02064910,
+    (void (*)(void)) func_02064954,
+    (void (*)(void)) func_020649ac,
+    (void (*)(void)) func_02064a08,
+    (void (*)(void)) func_02064a60,
+    (void (*)(void)) func_02064a98,
+    (void (*)(void)) func_02064ac0,
+    (void (*)(void)) func_02064af0,
+    (void (*)(void)) func_02064b6c,
+    (void (*)(void)) func_02064bac,
+    (void (*)(void)) func_02064bd0,
+    (void (*)(void)) func_02064bf4,
+    (void (*)(void)) func_02064c20,
+    (void (*)(void)) func_02064c2c,
+    (void (*)(void)) func_02064c38,
+    (void (*)(void)) func_02064c44,
+    (void (*)(void)) func_02064c50,
+    (void (*)(void)) func_02064c5c,
+    (void (*)(void)) func_02064c68,
+    (void (*)(void)) func_02064c80,
+    (void (*)(void)) func_02064c98,
+    (void (*)(void)) func_02064ca4,
+    (void (*)(void)) func_02064cc0,
+    (void (*)(void)) func_02064cfc,
+    (void (*)(void)) func_02064d3c,
+    (void (*)(void)) func_02064d7c,
+    (void (*)(void)) func_02064d90,
+    (void (*)(void)) func_02064da8,
+    (void (*)(void)) func_02064dc4,
+    (void (*)(void)) func_02064ddc,
+    (void (*)(void)) func_02064df4,
+    (void (*)(void)) func_02064e10,
+    (void (*)(void)) func_02064e28,
+    (void (*)(void)) func_02064e44,
+    (void (*)(void)) func_02064e5c,
+    (void (*)(void)) func_02064e64,
+    (void (*)(void)) func_02064e78,
+    (void (*)(void)) func_02064e8c,
+    (void (*)(void)) func_02064ea8,
+    (void (*)(void)) func_02064ec4,
+    0};

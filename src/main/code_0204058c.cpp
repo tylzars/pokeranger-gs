@@ -20,7 +20,6 @@ struct Unk0204058c {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: 2 words differ (first +0xe0)
 s32 func_0204058c(struct Unk0204058c *a0, s32 a1) {
     s32 v2;
     s32 sp0;
@@ -30,7 +29,7 @@ s32 func_0204058c(struct Unk0204058c *a0, s32 a1) {
     a0->mUnk_08 = ((s32(*)(...)) func_020010ec)(sp0 * 0xa, 4);
     v2 = 0;
     a0->mUnk_04 = sp0;
-    for (; v2 < sp0; v2++, a1 += 0xa) {
+    for (; v2 < sp0; a1 += 0xa, v2++) {
         ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1, a0->mUnk_08 + v2 * 0xa, 2);
         ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 2, a0->mUnk_08 + v2 * 0xa + 2, 2);
         ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1 + 4, a0->mUnk_08 + v2 * 0xa + 4, 2);
@@ -241,72 +240,42 @@ struct Unk020409c4W {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: size, frame: 12 bytes larger (0x1e0 vs 0x1d4); 57 words differ (first +0xc)
+// non-matching: size, regs: 8 bytes smaller (0x1cc vs 0x1d4): a1 x and y are not reloaded for the right and bottom tests
 s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
     struct Unk020409c4Z sp10;
     struct Unk020409c4Y spc;
     struct Unk020409c4X sp8;
 
-    v1 = a1.mUnk_08;
-    v2 = a1.mUnk_00 - v1;
-    v3 = a1.mUnk_04 - v1;
-    sp10.mUnk_00 = v2;
-    sp10.mUnk_04 = v3;
-    if (v2 >= 0) {
-        v4 = a0->mUnk_10;
-        if (a1.mUnk_00 + v1 > (s32) a0->mUnk_08 * v4 << 0xc || v3 < 0 || a1.mUnk_04 + v1 > a0->mUnk_0c * v4 << 0xc) {
-            return 1;
-        }
-        v5 = (v2 + (v1 << 1) >> 0xc) / v4 - (v2 >> 0xc) / v4 + 1;
-        v6 = (v3 + (v1 << 1) >> 0xc) / v4 - (v3 >> 0xc) / v4 + 1;
-        ((s32(*)(...)) func_02040860)(a0, &sp10, &spc);
-        v7 = 0;
-        if (v6 > 0) {
-            v8 = a1.mUnk_0c;
-            v9 = v8 & 1;
-            v10 = v8 & 2;
-            v11 = v8 & 4;
-            do {
-                for (v12 = 0; v12 < v5; v12++) {
-                    v13 = spc.mUnk_02;
-                    sp8.mUnk_00 = spc.mUnk_00 + v12;
-                    sp8.mUnk_02 = v13 + v7;
-                    v14 = ((s32(*)(...)) func_02040834)(a0, ((s32(*)(...)) func_020408e0)(a0, &sp8));
-                    v15 = 0;
-                    if (v9 != 0) {
-                        v15 |= ((s32(*)(...)) func_02040948)(v14);
-                    }
-                    if (v10 != 0) {
-                        v15 |= ((s32(*)(...)) func_02040964)(v14);
-                    }
-                    if (v11 != 0) {
-                        v15 |= ((s32(*)(...)) func_0204099c)(v14);
-                    }
-                    if (v15 != 0) {
-                        return 1;
-                    }
-                }
-                v7++;
-            } while (v7 < v6);
-        }
-        return 0;
+    sp10.mUnk_00 = a1.mUnk_00 - a1.mUnk_08;
+    sp10.mUnk_04 = a1.mUnk_04 - a1.mUnk_08;
+    if (sp10.mUnk_00 < 0 || a1.mUnk_00 + a1.mUnk_08 > (s32) a0->mUnk_08 * a0->mUnk_10 << 0xc || sp10.mUnk_04 < 0 ||
+        a1.mUnk_04 + a1.mUnk_08 > a0->mUnk_0c * a0->mUnk_10 << 0xc) {
+        return 1;
     }
-    return 1;
+    s32 w = (sp10.mUnk_00 + (a1.mUnk_08 << 1) >> 0xc) / a0->mUnk_10 - (sp10.mUnk_00 >> 0xc) / a0->mUnk_10 + 1;
+    s32 h = (sp10.mUnk_04 + (a1.mUnk_08 << 1) >> 0xc) / a0->mUnk_10 - (sp10.mUnk_04 >> 0xc) / a0->mUnk_10 + 1;
+    ((s32(*)(...)) func_02040860)(a0, &sp10, &spc);
+    for (s32 y = 0; y < h; y++) {
+        for (s32 x = 0; x < w; x++) {
+            sp8.mUnk_00 = spc.mUnk_00 + x;
+            sp8.mUnk_02 = spc.mUnk_02 + y;
+            s32 tile = ((s32(*)(...)) func_02040834)(a0, ((s32(*)(...)) func_020408e0)(a0, &sp8));
+            s32 hit = 0;
+            if (a1.mUnk_0c & 1) {
+                hit |= ((s32(*)(...)) func_02040948)(tile);
+            }
+            if (a1.mUnk_0c & 2) {
+                hit |= ((s32(*)(...)) func_02040964)(tile);
+            }
+            if (a1.mUnk_0c & 4) {
+                hit |= ((s32(*)(...)) func_0204099c)(tile);
+            }
+            if (hit != 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 struct Unk020a483c **func_02040b98(struct Unk020a483c **a0) {

@@ -517,7 +517,8 @@ void func_ov025_020d1404(struct Unkov025_020d1404Z_2 *a0) {
         v3 = ((struct Unkov025_020d1404X * (*) (...)) func_02012934)(a0, 0, 1);
         ((s32(*)(...)) func_ov025_020d17a8)(v3);
         ((UnkVirtuals *) v3)->func_v7();
-        v3->mUnk_08 = v2 | 0x10000000;
+        v3->mUnk_08 = 0;
+        v3->mUnk_08 |= v2 | 0x10000000;
         v3->mUnk_1d2 = v1;
         v3->mUnk_128 = 1;
         v1++;
@@ -1111,7 +1112,7 @@ s32 func_0204f158(...);
 UnkStruct_ov025_020d15fc::UnkStruct_ov025_020d15fc() : mUnk_5e0(0), mUnk_5e2(0), mUnk_81c(0), mUnk_82a(0) {}
 
 void func_ov025_020d17a8(UnkStruct_ov025_020d15fc *a0) {
-    func_0204f230(&a0->mUnk_200, (s32) data_ov025_020d2b00->mUnk_f4, (struct Unk0204f230 *) a0, 0, 0, 0x20000);
+    func_0204f230(&a0->mUnk_200, (s32) &data_ov025_020d2b00->mUnk_f4, (struct Unk0204f230 *) a0, 0, 0, 0x20000);
 }
 
 void UnkStruct_ov025_020d15fc::func_v2(s32 a1) {

@@ -2193,7 +2193,8 @@ void UnkStruct_020fb120::func_ov002_020fd168(s32 a1) {
             mUnk_b0.func_02013a88(mUnk_124, mUnk_838->mUnk_1c);
             v2 = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 - 0x2000;
             if (v2 < 0x1000) {
-                v2 = 0x1000;
+                v2 = 0;
+                v2 |= 0x1000;
             }
             mUnk_f0.mUnk_04 = v2;
             func_ov002_020ff110(0, mUnk_838->mUnk_44);

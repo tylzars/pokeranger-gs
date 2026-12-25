@@ -96,6 +96,7 @@ public:
 
 class UnkStruct_020dcc70 {
 public:
+    UnkStruct_020dcc70();
     virtual ~UnkStruct_020dcc70();
     virtual s32 func_v2();
     virtual void func_v3(s32 a1);

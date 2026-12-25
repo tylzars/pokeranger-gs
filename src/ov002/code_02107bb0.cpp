@@ -209,11 +209,10 @@ struct Unkov002_02107f5cZ {
 typedef s32 (*FN)(...);
 extern u8 data_ov002_0211fb68[];
 
-// non-matching: regs, order: 110 words differ (first +0x8)
 void func_ov002_02107f5c(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
-    s32 v2;
     s32 v3;
+    s32 v2;
     s32 v4;
     s32 v5;
     s32 v6;

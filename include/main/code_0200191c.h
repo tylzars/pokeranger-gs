@@ -215,7 +215,7 @@ class UnkStruct_02002190 {
 public:
     void func_0200236c();
     void func_02002ea4();
-    virtual void func_v0(void *a1, s32 a2, s32 a3, s32 a4);
+    virtual s32 func_v0(void *a1, s32 a2, s32 a3, s32 a4);
     virtual s32 func_v1();
     virtual void func_v2();
 

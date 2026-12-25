@@ -56,8 +56,6 @@ void func_ov027_020e4ac4(struct Unkov027_020dec64 *a0, struct Unkov027_020e1298 
 struct Unkov027_020e1298 func_ov027_020e5064(struct Unkov027_020e12dc a1, struct Unkov027_020e12dc a2,
                                              struct Unkov027_020e1298 a3);
 struct Unkov027_020dfe50 *func_ov027_020e5234(struct Unkov027_020dfe50 *a0);
-struct Unkov027_020e537c *func_ov027_020e537c(struct Unkov027_020e537c *a0);
-s32 func_ov027_020e53c8(s32 a0);
 void func_ov027_020e53f0(struct Unkov027_020e537c *a0, UnkStruct_020dae58 *a1, s32 a2, s32 a3);
 void func_ov027_020e5430(s32 a0);
 s32 func_ov027_020e549c(struct Unkov027_020e537c *a0, s32 a1);

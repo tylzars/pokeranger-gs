@@ -669,20 +669,10 @@ void func_0204c338(struct Unk0204c338X *a0) {
     a0->mUnk_04 = (s32) data_020b99f8;
 }
 
-struct Unk0204c3c4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-// non-matching: size, frame: 16 bytes smaller (0x1a8 vs 0x1b8); 35 words differ (first +0xd0)
+// non-matching: 4 bytes smaller: not all dead stores of the reset before the third call are kept
 void func_0204c3c4(void) {
     u8 sp1c[32];
-    struct Unk0204c3c4Z sp0;
+    struct Unk02009e6c sp0;
 
     ((s32(*)(...)) GXS_SetGraphicsMode)(0);
     ((s32(*)(...)) GX_SetBankForSubBG)(0x80);
@@ -708,10 +698,7 @@ void func_0204c3c4(void) {
     sp0.mUnk_08 = 0xc;
     ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 6);
-    sp0.mUnk_00 = 0;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_04 = 2;
+    sp0.func_02009e6c_inline();
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;

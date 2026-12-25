@@ -24,11 +24,6 @@ public:
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v2(UnkStruct_020d3fe4 *a1);
 
-    /* 08 */ struct Unkov002_02115a64B mUnk_08;
-    /* 09 */ u8 pad_09[0x7f];
-    /* 88 */ u8 mUnk_88;
-    /* 89 */ u8 pad_89[0x3];
-    /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;

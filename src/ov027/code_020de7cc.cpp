@@ -15,6 +15,7 @@
 #include "ov027/code_020e7c50.h"
 #include "main/code_02005188.h"
 #include "ov027/code_020d7df8.h"
+#include "ov027/code_020db65c_types.h"
 
 struct Unkov027_020de7cc {
     /* 0000 */ u8 pad_00[0x23c4];
@@ -111,10 +112,7 @@ void func_ov027_020de7cc(struct Unkov027_020de7cc *a0) {
     }
     v4 = a0->mUnk_23f0;
     if (v4 != 0) {
-        if (v4 != 0) {
-            func_ov027_020e53c8(v4);
-            func_0200119c((void *) v4);
-        }
+        delete (UnkStruct_ov027_020e537c *) v4;
         a0->mUnk_23f0 = 0;
     }
     v5 = a0->mUnk_23f4;
@@ -151,10 +149,7 @@ void func_ov027_020de7cc(struct Unkov027_020de7cc *a0) {
     }
     v9 = a0->mUnk_2404;
     if (v9 != 0) {
-        if (v9 != 0) {
-            func_ov027_020e17d0(v9);
-            func_0200119c((void *) v9);
-        }
+        delete (UnkStruct_ov027_020e1754 *) v9;
         a0->mUnk_2404 = 0;
     }
     v10 = a0->mUnk_2408;

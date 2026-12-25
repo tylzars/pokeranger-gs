@@ -1835,15 +1835,11 @@ void func_ov003_02117150(UnkStruct_0211db2c *a0) {
 }
 
 void UnkStruct_0211db2c::func_v10() {
-    struct Unkov003_020dcb58A *v1;
+    UnkStruct_0211d910 *v1;
 
     *(s32 *) ((u8 *) &data_ov003_0211e230) = (s32) data_ov003_0211e558;
-    v1 = (struct Unkov003_020dcb58A *) func_02001164(0x44cc);
-    if (v1 != 0) {
-        func_ov003_020dcb58(v1);
-        *(s32 *) ((u8 *) v1) = (s32) data_ov003_0211d910;
-    }
-    func_ov003_020e4614((struct Unkov003_0211e230 *) data_ov003_0211e230, 0, v1);
+    v1 = new UnkStruct_0211d910;
+    func_ov003_020e4614((struct Unkov003_0211e230 *) data_ov003_0211e230, 0, (struct Unkov003_020dcb58A *) v1);
     *(s32 *) ((u8 *) &data_ov003_0211e22c) = (s32) &data_ov003_02122174;
     *(s32 *) ((u8 *) &data_ov003_0211e228) = (s32) &data_ov003_021222c0;
     *(s32 *) ((u8 *) &data_ov003_0211e234) = (s32) data_ov003_0211df3c;

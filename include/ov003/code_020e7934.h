@@ -38,7 +38,7 @@ struct Unkov003_020e82b0B {
 
 class UnkStruct_0211b5fc : public UnkStruct_020a29a4 {
 public:
-    virtual ~UnkStruct_0211b5fc();
+    virtual ~UnkStruct_0211b5fc() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -55,7 +55,7 @@ public:
     /* 42 */ u16 mUnk_42;
     /* 44 */ u8 mUnk_44;
     /* 45 */ u8 pad_45[0x3];
-    /* 48 */ struct Unkov003_020e8028Z mUnk_48[5];
+    /* 48 */ struct Unkov003_020e8028Z mUnk_48[9];
 };
 
 struct Unkov003_020e7934C {

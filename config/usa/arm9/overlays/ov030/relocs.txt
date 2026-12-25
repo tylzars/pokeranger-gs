@@ -72,11 +72,11 @@ from:0x020d09a4 kind:load to:0x020d55c4 module:overlay(30)
 from:0x020d09a8 kind:load to:0x020bd32c module:main
 from:0x020d09f4 kind:load to:0x020d55c4 module:overlay(30)
 from:0x020d09f8 kind:load to:0x020bd32c module:main
-from:0x020d09fc kind:load to:0x020d55c8 module:overlay(30)
+from:0x020d09fc kind:load to:0x020d55c4 add:0x4 module:overlay(30)
 from:0x020d0a48 kind:load to:0x020d55c4 module:overlay(30)
 from:0x020d0a4c kind:load to:0x020bd32c module:main
-from:0x020d0a54 kind:load to:0x020d55ce module:overlay(30)
-from:0x020d0a6c kind:load to:0x020d55cc module:overlay(30)
+from:0x020d0a54 kind:load to:0x020d55c4 add:0xa module:overlay(30)
+from:0x020d0a6c kind:load to:0x020d55c4 add:0x8 module:overlay(30)
 from:0x020d0a80 kind:arm_call to:0x0200b294 module:main
 from:0x020d0aa4 kind:arm_call to:0x020d4f1c module:overlay(30)
 from:0x020d0ac0 kind:arm_call to:0x02094fd8 module:main

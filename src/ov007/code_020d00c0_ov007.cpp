@@ -50,28 +50,7 @@ UnkStruct_ov007_020d00c0::UnkStruct_ov007_020d00c0() {
 
 extern u8 data_ov007_020d2514[];
 
-s32 func_ov007_020d0194(s32 a0) {
-    func_02012764((struct Unk02012764Z **) (a0 + 0x5a24));
-    func_0200e470((void **) (a0 + 0x59e0));
-    func_0200a854((void *) (a0 + 0x5980));
-    func_0200a854((void *) (a0 + 0x5928));
-    func_0201b46c(a0 + 0x58e0);
-    func_020161dc(a0 + 0x3558);
-    func_0201faa4(a0 + 0x10);
-    return a0;
-}
-
-s32 func_ov007_020d01f4(s32 a0) {
-    func_02012764((struct Unk02012764Z **) (a0 + 0x5a24));
-    func_0200e470((void **) (a0 + 0x59e0));
-    func_0200a854((void *) (a0 + 0x5980));
-    func_0200a854((void *) (a0 + 0x5928));
-    func_0201b46c(a0 + 0x58e0);
-    func_020161dc(a0 + 0x3558);
-    func_0201faa4(a0 + 0x10);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_ov007_020d00c0::~UnkStruct_ov007_020d00c0() {}
 
 void UnkStruct_ov007_020d00c0::func_v9() {
     u8 b32[32];

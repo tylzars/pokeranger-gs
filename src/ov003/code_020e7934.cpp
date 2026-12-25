@@ -80,26 +80,18 @@ void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-struct Unkov003_020e7f40Z {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x2e];
-    /* 42 */ u16 mUnk_42;
-};
-
-s32 func_ov003_020e7f40(struct Unkov003_020e7f40Z *a0, s32 a1) {
+s32 UnkStruct_0211b5fc::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = a0->mUnk_42 >> 4;
+    v1 = mUnk_42 >> 4;
     *(volatile s32 *) 0x4000450 = 0;
-    v2 = a0->mUnk_10;
+    v2 = mUnk_10;
     v3 = data_0209cb44[v1 << 1];
     v4 = data_0209cb44[(v1 << 1) + 1];
-    *(volatile s32 *) 0x4000470 = a0->mUnk_0c >> 0xc;
+    *(volatile s32 *) 0x4000470 = mUnk_0c >> 0xc;
     *(volatile s32 *) 0x4000470 = v2 >> 0xc;
     *(volatile s32 *) 0x4000470 = a1 + 1;
     G3_RotZ(v3, v4);
@@ -327,19 +319,19 @@ void func_ov003_020e8154(UnkStruct_0211b5fc *a0) {
 }
 
 static inline void func_ov003_020e82b0_inline(s32 a0, s32 a1, s32 a2) {
-    reg_G3_VTX_16 = (u16) a1 << 0x10 | (u16) a0;
+    reg_G3_VTX_16 = (u16) a0 | (u16) a1 << 0x10;
     reg_G3_VTX_16 = (u16) a2;
 }
 
 static inline void func_ov003_020e82b0_inline2(s32 a0, s32 a1) {
-    reg_G3_VTX_XY = (u16) a1 << 0x10 | (u16) a0;
+    reg_G3_VTX_XY = (u16) a0 | (u16) a1 << 0x10;
 }
 
 static inline void func_ov003_020e82b0_inline3(struct Unkov003_020e82b0B *a0, s32 a1) {
     func_ov003_020e82b0_inline2(a0->mUnk_1c[a1].mUnk_00 << 4 >> 0x10, a0->mUnk_1c[a1].mUnk_04 << 4 >> 0x10);
 }
 
-// non-matching: regs, order: i sl vs r2; base r6 vs r9; ldr r9 vs ldm r6 at +0x28
+// non-matching: regs, order: i sl vs r2; base r6 vs r9; the pool ldr r9 comes before the ldm of the table copy (+0x28)
 void func_ov003_020e82b0(UnkStruct_0211b5fc *a0) {
     struct Unkov003_021196c4 b0 = data_ov003_021196c4;
     s32 v1;

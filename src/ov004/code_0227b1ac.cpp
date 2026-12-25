@@ -74,7 +74,8 @@ s32 func_ov004_0227b1ac(void) {
                 __builtin__clear(&b0, 8);
                 b0.mLen = 8;
                 b0.mFamily = 2;
-                b0.mPort = 0x1e6;
+                b0.mPort = 0;
+                b0.mPort |= 0x1e6;
                 b0.mAddr = 0;
                 v2 = SOC_Bind(v1, &b0);
                 if (v2 < 0) {

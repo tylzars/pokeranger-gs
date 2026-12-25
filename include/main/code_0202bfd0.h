@@ -56,3 +56,4 @@ extern struct Unk0209bdb8 data_0209be7a;
 extern struct Unk0209bdb8 data_0209be84;
 
 void func_0202ca60(UnkStruct_0202bd88 *a0);
+extern const u16 data_0209be98[6][3];

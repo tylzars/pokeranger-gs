@@ -20,7 +20,7 @@ struct Unkov004_022afab4B {
 extern const u8 data_ov004_022afab0[];
 extern const Rect data_ov004_022afb42[];
 extern const u8 data_ov004_022afbac[];
-extern const struct Unkov004_022afb5a data_ov004_022afb5a[];
+extern const struct Unkov004_022afb5a data_ov004_022afb5a[6];
 extern const u8 data_ov004_022afb94[];
 extern const u8 data_ov004_022afba0[];
 

@@ -680,7 +680,7 @@ void func_ov003_020f4150(struct Unkov003_020f4150 *a0, FN **a1) {
     }
 }
 
-extern struct Unkov003_020f4274 data_ov003_0211bce4[];
+extern struct Unkov003_020f4274 data_ov003_0211bce4[5];
 
 struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0) {
     return &data_ov003_0211bce4[a0];
@@ -764,3 +764,6 @@ void func_ov003_020f4404(struct Unkov003_020f4404 *a0, s32 a1) {
         a0++;
     } while (v1 < 4);
 }
+
+struct Unkov003_020f4274 data_ov003_0211bce4[5] = {
+    {0x18, 0xc, 1}, {0x28, 0x14, 9}, {0x38, 0x1c, 0x13}, {0x92, 0x3d, 0x4d}, {0x92, 0x49, 0x4d}};

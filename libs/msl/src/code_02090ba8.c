@@ -6,7 +6,7 @@ const u8 data_020a19ec[128] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd,
 
 extern const u16 data_020a1a6c[];
 
-// non-matching: size: 8 bytes smaller (0x3e0 vs 0x3e8); 34 words differ
+// read come from the zero register, not from the count of spaces on the stack
 u32 func_02090ba8(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
                   int *negative, int *overflow) {
     int v1;
@@ -82,14 +82,20 @@ u32 func_02090ba8(int base, int maxChars, ScanReadCharFunc readChar, ScanStringS
                 if (((c < 0 || c >= 128) ? 0 : (data_020a1a6c[c] & 8))) {
                     c -= '0';
                     if (c >= base) {
-                        v1 = v1 == 0x10 ? 0x20 : 0x40;
+                        if (v1 == 0x10)
+                            v1 = 0x20;
+                        else
+                            v1 = 0x40;
                         c += '0';
                         break;
                     }
                 } else {
                     if (!(((c < 0 || c >= 128) ? 0 : (data_020a1a6c[c] & 1)) &&
                           ((c < 0 || c >= 128) ? c : data_020a19ec[c]) - 0x37 < base)) {
-                        v1 = v1 == 0x10 ? 0x20 : 0x40;
+                        if (v1 == 0x10)
+                            v1 = 0x20;
+                        else
+                            v1 = 0x40;
                         break;
                     }
                     c = (c < 0 || c >= 128) ? c : data_020a19ec[c];

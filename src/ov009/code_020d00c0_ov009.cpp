@@ -25,31 +25,14 @@
 #include "main/code_020218b4.h"
 #include "main/code_0205c43c.h"
 
-extern u8 data_ov009_020d2db8[];
-
 u8 data_ov009_020d2d8c[16] = "InitGraphics";
 u8 data_ov009_020d4920[20] = "DictionaryScene.cpp";
 
-void **func_ov009_020d00c0(void **a0) {
-    *a0 = data_ov009_020d2db8;
-    func_02016094((s32) (a0 + 8));
-    func_0200a82c(a0 + 2383);
+UnkStruct_ov009_020d00c0::UnkStruct_ov009_020d00c0() {
     data_020b617c.func_02021d7c();
-    return a0;
 }
 
-s32 func_ov009_020d00fc(s32 a0) {
-    func_0200a854((void *) (a0 + 0x253c));
-    func_020161dc(a0 + 0x20);
-    return a0;
-}
-
-s32 func_ov009_020d0120(s32 a0) {
-    func_0200a854((void *) (a0 + 0x253c));
-    func_020161dc(a0 + 0x20);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_ov009_020d00c0::~UnkStruct_ov009_020d00c0() {}
 
 struct Unk02002330_2 {
     /* 00 */ u8 pad_00[0x70];
@@ -110,73 +93,64 @@ struct Unkov009_020d014cY {
 extern u8 data_ov009_020d2d8c[];
 extern u8 data_ov009_020d4920[];
 
-// non-matching: size, frame: 4 bytes larger (0x308 vs 0x304); 59 words differ (first +0x74)
 void func_ov009_020d014c(void) {
     u8 sp34[32];
-    struct Unkov009_020d014cZ sp18;
+    struct Unk02009e6c sp18;
     struct Unkov009_020d014cY sp8;
 
-    ((s32(*)(...)) func_02002960)((*(struct Unk020aa2d4 **) &data_020aa2d4), 0, data_ov009_020d4920, 0x48,
-                                  data_ov009_020d2d8c);
-    ((s32(*)(...)) func_02009aa0)(((s32 *) &data_020aa7a0));
-    ((s32(*)(...)) GX_SetGraphicsMode)(1, 0, 0);
-    ((s32(*)(...)) GX_SetBankForTex)(0);
-    ((s32(*)(...)) func_02073bdc)(0);
-    ((s32(*)(...)) GX_SetBankForBG)(3);
-    ((s32(*)(...)) func_02073708)(0x10);
-    *(volatile s32 *) 0x4000000 &= 0xffcfffef;
-    *(volatile s32 *) 0x4000000 |= 0x10;
-    ((s32(*)(...)) func_02009e34)(sp34);
-    ((s32(*)(...)) func_02009e64)(sp34, 0);
-    sp18.mUnk_14 = 0;
-    sp18.mUnk_18 = 0;
-    sp18.mUnk_08 = 0;
-    sp18.mUnk_10 = 0;
+    func_02002960((void *) ((*(struct Unk020aa2d4 **) &data_020aa2d4)), 0, (void *) (data_ov009_020d4920), 0x48,
+                  (void *) (data_ov009_020d2d8c));
+    func_02009aa0((s32 *) (((s32 *) &data_020aa7a0)));
+    GX_SetGraphicsMode(1, 0, 0);
+    GX_SetBankForTex(0);
+    func_02073bdc(0);
+    GX_SetBankForBG(3);
+    func_02073708(0x10);
+    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    func_02009e34((struct Unk02009e34 *) (sp34));
+    func_02009e64((struct Unk02009e34 *) (sp34), 0);
+    sp18.func_02009e6c_inline();
     sp18.mUnk_00 = 2;
     sp18.mUnk_04 = 2;
-    sp18.mUnk_0c = 3;
-    ((s32(*)(...)) func_02009e6c)(sp34, &sp18);
-    ((s32(*)(...)) func_02009e64)(sp34, 1);
     sp18.mUnk_08 = 0;
-    sp18.mUnk_0c = 0;
+    sp18.mUnk_0c = 3;
     sp18.mUnk_10 = 0;
-    sp18.mUnk_14 = 0;
-    sp18.mUnk_18 = 0;
+    func_02009e6c((struct Unk02009e34 *) (sp34), &sp18);
+    func_02009e64((struct Unk02009e34 *) (sp34), 1);
+    sp18.func_02009e6c_inline();
     sp18.mUnk_00 = 2;
     sp18.mUnk_04 = 2;
     sp18.mUnk_08 = 1;
     sp18.mUnk_0c = 1;
     sp18.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp34, &sp18);
-    ((s32(*)(...)) func_02009e64)(sp34, 2);
-    sp18.mUnk_14 = 0;
-    sp18.mUnk_18 = 0;
+    func_02009e6c((struct Unk02009e34 *) (sp34), &sp18);
+    func_02009e64((struct Unk02009e34 *) (sp34), 2);
+    sp18.func_02009e6c_inline();
     sp18.mUnk_00 = 2;
     sp18.mUnk_04 = 2;
     sp18.mUnk_08 = 2;
     sp18.mUnk_0c = 1;
     sp18.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp34, &sp18);
-    ((s32(*)(...)) func_02009e64)(sp34, 3);
-    sp18.mUnk_08 = 3;
-    sp18.mUnk_14 = 0;
-    sp18.mUnk_18 = 0;
+    func_02009e6c((struct Unk02009e34 *) (sp34), &sp18);
+    func_02009e64((struct Unk02009e34 *) (sp34), 3);
+    sp18.func_02009e6c_inline();
     sp18.mUnk_00 = 2;
     sp18.mUnk_04 = 2;
+    sp18.mUnk_08 = 3;
     sp18.mUnk_0c = 1;
     sp18.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp34, &sp18);
-    ((s32(*)(...)) func_020094f8)(1, 1);
-    ((s32(*)(...)) func_020094f8)(0, 2);
-    ((s32(*)(...)) func_020094f8)(2, 3);
-    ((s32(*)(...)) func_020094f8)(3, 3);
+    func_02009e6c((struct Unk02009e34 *) (sp34), &sp18);
+    func_020094f8(1, 1);
+    func_020094f8(0, 2);
+    func_020094f8(2, 3);
+    func_020094f8(3, 3);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
-    ((s32(*)(...)) GXS_SetGraphicsMode)(3);
-    ((s32(*)(...)) GX_SetBankForSubBG)(4);
-    ((s32(*)(...)) func_02073f6c)(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
-    ((s32(*)(...)) func_02009e64)(sp34, 7);
+    GXS_SetGraphicsMode(3);
+    GX_SetBankForSubBG(4);
+    func_02073f6c(0x100);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    func_02009e64((struct Unk02009e34 *) (sp34), 7);
     sp18.mUnk_10 = 0;
     sp18.mUnk_14 = 0;
     sp18.mUnk_18 = 0;
@@ -184,21 +158,21 @@ void func_ov009_020d014c(void) {
     sp18.mUnk_0c = 0;
     sp18.mUnk_04 = 2;
     sp18.mUnk_00 = 6;
-    ((s32(*)(...)) func_02009e6c)(sp34, &sp18);
-    ((s32(*)(...)) func_020094f8)(4, 0);
-    ((s32(*)(...)) func_020094f8)(5, 1);
-    ((s32(*)(...)) func_020094f8)(6, 2);
-    ((s32(*)(...)) func_020094f8)(7, 3);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
+    func_02009e6c((struct Unk02009e34 *) (sp34), &sp18);
+    func_020094f8(4, 0);
+    func_020094f8(5, 1);
+    func_020094f8(6, 2);
+    func_020094f8(7, 3);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
     *(volatile s32 *) 0x400101c = 0;
     sp8.mUnk_00 = 0x1000;
     sp8.mUnk_0c = 0x1000;
     sp8.mUnk_04 = 0;
     sp8.mUnk_08 = 0;
-    ((struct Unk02074914 * (*) (...)) G2x_SetBGyAffine_)(0x4001030, &sp8, 0x80, 0x60, 0, 0);
-    ((s32(*)(...)) OS_WaitVBlankIntr)();
-    ((s32(*)(...)) func_02009db0)(((s32 *) &data_020aa7a0));
-    ((s32(*)(...)) func_02009e60)(sp34);
+    G2x_SetBGyAffine_((vu16 *) (0x4001030), (const s32 *) (&sp8), 0x80, 0x60, 0, 0);
+    OS_WaitVBlankIntr();
+    func_02009db0((s32 *) (((s32 *) &data_020aa7a0)));
+    func_02009e60((u8 *) (sp34));
 }
 
 void UnkStruct_ov009_020d00c0::func_ov009_020d0450() {

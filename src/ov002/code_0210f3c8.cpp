@@ -24,6 +24,9 @@
 #include "ov002/code_0210bb3c_ov002.h"
 #include "unk_virtuals.h"
 
+char data_ov002_02125088[12] = "endquest";
+char data_ov002_02125094[8] = "main";
+
 struct Unkov002_0210f3c8Q {
     /* 000 */ u8 pad_00[0x148];
     /* 148 */ s32 mUnk_148;
@@ -31,9 +34,6 @@ struct Unkov002_0210f3c8Q {
 
 void UnkStruct_0210cd90::func_v40(s32 a1, s32 a2) {
     UnkStruct_020422a4 *v1 = data_020b99f8;
-
-char data_ov002_02125088[12] = "endquest";
-char data_ov002_02125094[8] = "main";
 
     if (v1 == NULL) {
         return;

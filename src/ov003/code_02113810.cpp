@@ -50,37 +50,7 @@ void func_ov003_02113810(s32 a0) {
     }
 }
 
-struct Unkov003_02112d98 {
-    /* 000 */ struct Unkov003_0211acbc_2 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ struct Unkov003_02122cd8 *mUnk_08;
-    /* 00c */ u8 mUnk_0c[0x168];
-    /* 174 */ u8 mUnk_174[0x40c];
-    /* 580 */ u8 mUnk_580[0x4];
-};
-
-struct Unkov003_0211acbc_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x10];
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
-};
-
-extern struct Unkov003_0211acbc_2 data_ov003_0211d78c;
-s32 func_ov003_02112d98(...);
-
-struct Unkov003_02112d98 *func_ov003_02113920(struct Unkov003_02112d98 *a0) {
-    func_ov003_02112d98(a0);
-    a0->mUnk_00 = &data_ov003_0211d78c;
-    return a0;
-}
+UnkStruct_02113920::UnkStruct_02113920() {}
 
 struct Unkov003_02123148_9 {
     /* 00 */ struct Unkov003_02100a38 *mUnk_00;
@@ -167,28 +137,11 @@ s32 func_ov003_02113a7c(s32 a0) {
 
 UnkStruct_02113920::~UnkStruct_02113920() {}
 
-extern u8 data_ov003_0211acbc[];
-extern u8 data_ov003_0211d7ec[];
-
-UnkStruct_02113aec *func_ov003_02113aec(UnkStruct_02113aec *a0) {
-    *(void **) a0 = data_ov003_0211acbc;
-    a0->mUnk_04 = 0;
-    *(void **) a0 = data_ov003_0211d7ec;
-    func_0200a82c(a0->mUnk_08);
-    a0->mUnk_64 = data_ov003_02123148->mUnk_2330;
-    return a0;
+UnkStruct_02113aec::UnkStruct_02113aec() {
+    mUnk_64 = data_ov003_02123148->mUnk_2330;
 }
 
-s32 func_ov003_02113b3c(s32 a0) {
-    func_0200a854((void *) (a0 + 8));
-    return a0;
-}
-
-s32 func_ov003_02113b54(s32 a0) {
-    func_0200a854((void *) (a0 + 8));
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_02113aec::~UnkStruct_02113aec() {}
 
 void UnkStruct_02113aec::func_v3() {
     GXS_SetGraphicsMode(0);
@@ -292,11 +245,7 @@ extern u8 data_020a29a4[];
 
 UnkStruct_02113da0::UnkStruct_02113da0() : mUnk_420(0), mUnk_424(-1), mUnk_428(-1) {}
 
-struct Unk020a1e78 **func_ov003_02113f18(struct Unk020a1e78 **a0) {
-    func_ov003_02115b64((s32) (a0 + 117));
-    func_020103f4((void **) a0);
-    return a0;
-}
+UnkStruct_02113da0::~UnkStruct_02113da0() {}
 
 struct Unkov003_02115bac_4 {
     /* 000 */ struct Unkov003_02115d64 *mUnk_00;

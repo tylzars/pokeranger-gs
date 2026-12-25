@@ -35,10 +35,10 @@ struct Unkov026_020db200Z {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x124 vs 0x128); 59 words differ (first +0x8)
+// non-matching: size, frame
 void func_ov026_020db200(void) {
-    struct Unkov026_020db200Z sp0;
     u8 sp1c[32];
+    struct Unkov026_020db200Z sp0;
 
     ((s32(*)(...)) func_02009e34)(sp1c);
     ((s32(*)(...)) func_02009e64)(sp1c, 0);

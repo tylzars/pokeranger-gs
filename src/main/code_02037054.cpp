@@ -99,23 +99,18 @@ void UnkStruct_02036bb8::func_v19() {
     mUnk_14 = 1;
 }
 
-// non-matching: size: 16 bytes smaller (0x294 vs 0x2a4); 38 words differ (first +0xc)
 void UnkStruct_02036bb8::func_v20() {
     struct Unk020398bcC *v1;
-    s32 v2;
     struct Unk02037244X *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 v2;
 
     v1 = mUnk_428;
     v2 = 0;
     mUnk_418 = v1;
     v3 = mUnk_438;
     mUnk_41c = v3;
-    do {
-        v4 = v1->mUnk_41;
-        switch (v4) {
+    for (; v2 < mUnk_3ec; v1++, v3++, v2++) {
+        switch (v1->mUnk_41) {
             case 0:
                 v1->mUnk_64 = v1->mUnk_64 << 1;
                 v1->mUnk_41 = 9;
@@ -136,13 +131,10 @@ void UnkStruct_02036bb8::func_v20() {
             case 0xb:
                 v1->mUnk_41 = 0xc;
                 v1->mUnk_68 = 0x64;
-                s32 tV30 = v1->mUnk_38;
                 v1->mUnk_28 = data_0209cb44[(v1->mUnk_38 >> 4) * 2];
-                v1->mUnk_2c = data_0209cb44[(tV30 >> 4) * 2 + 1];
-                v5 = v1->mUnk_28;
-                v1->mUnk_28 = (s32) ((((s64) v5 * 0x1400) + 0x800) >> 12);
-                v6 = v1->mUnk_2c;
-                v1->mUnk_2c = (s32) ((((s64) v6 * 0x1400) + 0x800) >> 12);
+                v1->mUnk_2c = data_0209cb44[(v1->mUnk_38 >> 4) * 2 + 1];
+                v1->mUnk_28 = MUL_FIXED12_ROUNDED_S64(v1->mUnk_28, 0x1400);
+                v1->mUnk_2c = MUL_FIXED12_ROUNDED_S64(v1->mUnk_2c, 0x1400);
                 v1->mUnk_20 = 0;
                 v1->mUnk_24 = 0;
                 func_02030dc8(&data_0209c1c0, &v3->mUnk_98);
@@ -174,10 +166,7 @@ void UnkStruct_02036bb8::func_v20() {
                 mUnk_0c = 1;
                 break;
         }
-        v1++;
-        v3++;
-        v2++;
-    } while (v2 < mUnk_3ec);
+    }
     if (func_v4() != 0x84) {
         if (func_v4() != 6) {
             return;
@@ -409,13 +398,22 @@ struct Unk020379e0W {
     /* 02 */ s16 mUnk_02[1];
 };
 
+struct Unk020379e0P {
+    s32 x, y;
+};
+
+static inline void func_020379e0_inline(struct Unk020379e0Y *v3, Unk020379e0P p) {
+    v3->mUnk_08 = p.x >> 0xc;
+    v3->mUnk_0c = p.y >> 0xc;
+}
+
 void UnkStruct_02036bb8::func_v27(s32 a1) {
     struct Unk020379e0X *a0 = (struct Unk020379e0X *) this;
+    struct Unk020379e0Y *v3;
+    struct Unk020379e0Z *v5;
+    s32 v4;
     s32 v1;
     s32 v2;
-    struct Unk020379e0Y *v3;
-    s32 v4;
-    struct Unk020379e0Z *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -445,14 +443,12 @@ void UnkStruct_02036bb8::func_v27(s32 a1) {
         v10 = (*(struct Unk020379e0W *) &data_0209cb44).mUnk_02[v6];
         v11 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
         v5->mUnk_14 = v11;
-        v12 = v5->mUnk_04 + v11;
-        v3->mUnk_38 = v5->mUnk_00 + v5->mUnk_10;
-        v3->mUnk_3c = v12;
-        v13 = v3->mUnk_38;
-        v14 = v13 >> 0xc;
-        v3->mUnk_08 = v14;
-        v3->mUnk_0c = v12 >> 0xc;
-        ((s32(*)(...)) func_02030fe4)(a0->mUnk_104, v3->mUnk_48, v14, v12, v13, v12);
+        Unk020379e0P p;
+        p.x = v5->mUnk_00 + v5->mUnk_10;
+        p.y = v5->mUnk_04 + v5->mUnk_14;
+        *(Unk020379e0P *) &v3->mUnk_38 = p;
+        func_020379e0_inline(v3, *(Unk020379e0P *) &v3->mUnk_38);
+        ((s32(*)(...)) func_02030fe4)(a0->mUnk_104, v3->mUnk_48);
         ((s32(*)(...)) func_02031054)(v3->mUnk_48, 0x10);
         ((s32(*)(...)) func_020305c4)(a0->mUnk_114, &v3->mUnk_58);
         ((s32(*)(...)) func_0203068c)(&v3->mUnk_58, 0x100);
@@ -489,7 +485,8 @@ struct Unk02037b38 {
     /* 330 */ struct Unk020293ecB mUnk_330[5];
 };
 
-// non-matching: regs, order: 17 words differ (first +0xcc)
+
+// non-matching: 7 words differ
 void UnkStruct_02036bb8::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     struct Unk02037b38 *v3;
     struct Unk02037b38 *v1 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x24);
@@ -519,5 +516,5 @@ void UnkStruct_02036bb8::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     v3->mUnk_330[0].mUnk_0e = mUnk_22c[a1];
     v3->mUnk_330[0].mUnk_10 = mUnk_1c8[a1];
     v3->mUnk_330[0].mUnk_12 = mUnk_1dc[a1];
-    func_020293ec((struct Unk02029290 *) this, (struct Unk020293ecB *) ((u8 *) this + 0x330 + a1 * 0x1c), a1 + 1);
+    func_020293ec((struct Unk02029290 *) this, (struct Unk020293ecB *) ((u8 *) this + 0x330 + a1 * 0x1c), a1);
 }

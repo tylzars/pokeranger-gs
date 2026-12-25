@@ -405,7 +405,7 @@ struct Unk02019f44 {
 
 struct Unk02019f44B {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 mUnk_04[0x4];
+    /* 4 */ s32 mUnk_04;
     /* 8 */ u8 mUnk_08[0x4];
 };
 
@@ -507,10 +507,11 @@ public:
 struct Unk02018cb0Z;
 
 struct Unkov026_020d67a0 {
+    Unkov026_020d67a0();
+    virtual ~Unkov026_020d67a0();
     void func_ov026_020d70c8(s32 a1, s32 a2);
     void func_ov026_020d7cb0(s32 a1, s32 a2, s32 a3);
 
-    /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ class UnkStruct_020aa770 *mUnk_08;
     /* 0c */ struct Unk02018cb0Z *mUnk_0c;

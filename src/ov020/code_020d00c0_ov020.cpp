@@ -30,30 +30,16 @@
 #include "main/code_02016d6c.h"
 #include "main/code_020218b4.h"
 
-extern u8 data_ov020_020d2b78[];
-
 u8 data_ov020_020d2b4c[16] = "InitGraphics";
 u8 data_ov020_020d2bb0[20] = "NameEntryScene.cpp";
 
-void **func_ov020_020d00c0(void **a0) {
-    *a0 = data_ov020_020d2b78;
-    func_02016094((s32) (a0 + 5));
+UnkStruct_ov020_020d00c0::UnkStruct_ov020_020d00c0() {
     data_020b617c.func_02021d7c();
     data_020b617c.func_02021968(0x31);
     data_020b617c.func_02021b1c(0x30, 0x1e);
-    return a0;
 }
 
-UnkStruct_ov020_020d00c0 *func_ov020_020d010c(UnkStruct_ov020_020d00c0 *a0) {
-    func_020161dc((s32) &a0->mUnk_14);
-    return a0;
-}
-
-UnkStruct_ov020_020d00c0 *func_ov020_020d0124(UnkStruct_ov020_020d00c0 *a0) {
-    func_020161dc((s32) &a0->mUnk_14);
-    func_0200119c(a0);
-    return a0;
-}
+UnkStruct_ov020_020d00c0::~UnkStruct_ov020_020d00c0() {}
 
 void func_ov020_020d0144(void) {
     struct Unk02009e34 b32;

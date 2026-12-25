@@ -8,6 +8,16 @@ public:
     void func_02060044(s32 a1, s32 a2);
 };
 
+class UnkStruct_0205f6c8 : public UnkStruct_0206003c {
+public:
+    UnkStruct_0205f6c8();
+    ~UnkStruct_0205f6c8();
+
+    /* 00 */ u8 mUnk_00[0xe4];
+    /* e4 */ class UnkStruct_02016094 *mUnk_e4;
+    /* e8 */ u8 pad_e8[0x60];
+};
+
 class UnkStruct_020601cc {
 public:
     UnkStruct_020601cc();
@@ -25,6 +35,8 @@ public:
 
 class UnkStruct_0206149c {
 public:
+    UnkStruct_0206149c();
+    ~UnkStruct_0206149c();
     void func_0206149c(s32 a1);
 
     /* 00 */ UnkStruct_02016094 *mUnk_00;

@@ -10,9 +10,7 @@
 u8 data_ov004_022b181c[12] = "ESSID-AOSS";
 u8 data_ov004_022ef4a4[28];
 u8 data_ov004_022ef4c0[640];
-struct Unkov004_02277fc8 data_ov004_022efb48;
-struct Unkov004_02277fc8 data_ov004_022efc78;
-struct Unkov004_0227811cY data_ov004_022efda8;
+struct Unkov004_02278204 data_ov004_022efb40[2];
 
 s32 func_ov004_02277680(s32 a0, s32 a1) {
     s32 v1;
@@ -66,11 +64,11 @@ s32 func_ov004_02277728(void) {
 }
 
 s32 func_ov004_02277734(struct Unkov004_022814c4 *a0) {
-    struct Unkov004_0227811cY *v1 = &data_ov004_022efda8;
+    struct Unkov004_0227811cY *v1 = &data_ov004_022efb40[0].mUnk_268;
     struct Unkov004_02277734 *v2 = &a0->mUnk_117;
-    struct Unkov004_02277fc8 *v4 = &data_ov004_022efb48;
-    struct Unkov004_02277fc8 *v5 = &data_ov004_022efc78;
-    struct Unkov004_0227811cY *v3 = &data_ov004_022efe18;
+    struct Unkov004_02277fc8 *v4 = &data_ov004_022efb40[0].mUnk_008;
+    struct Unkov004_02277fc8 *v5 = &data_ov004_022efb40[0].mUnk_138;
+    struct Unkov004_0227811cY *v3 = &data_ov004_022efb40[0].mUnk_2d8;
 
     if (v2 == 0) {
         return -1;

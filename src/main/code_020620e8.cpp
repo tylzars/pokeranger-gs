@@ -1,3 +1,4 @@
+#include "main/code_02009e6c.h"
 #include "main/code_020620e8.h"
 #include "code_02068cc8.h"
 #include "code_02068e10.h"
@@ -27,24 +28,14 @@
 #include "main/code_02005188.h"
 #include "code_02085380.h"
 
-struct Unk020620e8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 u8 data_020a9304[4] = "PRS";
 u8 data_020a9308[20] = "chapterex05%d.fsz";
 u8 data_020a931c[8] = "PRS:%s";
 
-// non-matching: size, frame: 4 bytes smaller (0x124 vs 0x128); 31 words differ (first +0x9c)
+// non-matching: 19 words: store order of the Unk02009e6c fields before each call, 4 bytes smaller
 void func_020620e8(void) {
     u8 sp1c[32];
-    struct Unk020620e8Z sp0;
+    struct Unk02009e6c sp0;
 
     ((s32(*)(...)) func_02009e34)(sp1c);
     ((s32(*)(...)) func_02009e64)(sp1c, 4);
@@ -66,11 +57,11 @@ void func_020620e8(void) {
     sp0.mUnk_10 = 0;
     ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 6);
-    sp0.mUnk_10 = 0;
-    sp0.mUnk_0c = 1;
+    sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 2;
+    sp0.mUnk_0c = 1;
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_10 = 0;

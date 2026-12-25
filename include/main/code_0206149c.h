@@ -150,7 +150,14 @@ struct Unkov003_020d1d38T {
     /* 4 */ s32 mUnk_04;
 };
 
-extern u8 data_0209c53c[];
+struct Unk0209c53c {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ const char *mUnk_0c;
+};
+
+extern const struct Unk0209c53c data_0209c53c[59];
 extern s32 data_020a8c90[];
 extern u8 data_020a9250[];
 extern u8 data_020a92f0[];

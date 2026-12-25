@@ -185,33 +185,32 @@ s32 func_ov027_020e393c(s32 a0) {
     return 0;
 }
 
-void func_ov027_020e3984(struct Unkov027_020e3984 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_20 = 0xd9;
-    a0->mUnk_24 = 0;
-    a0->mUnk_28 = 0;
-    a0->mUnk_2c = 0;
-    a0->mUnk_30 = 0;
-    a0->mUnk_34 = 0;
-    a0->mUnk_38 = 0;
-    a0->mUnk_3c = 9;
-    a0->mUnk_40 = 0;
-    a0->mUnk_44 = 0;
-    a0->mUnk_48 = 0;
-    a0->mUnk_4c = 0;
-    a0->mUnk_50 = 0;
+UnkStruct_ov027_020e3984::UnkStruct_ov027_020e3984() {
+    mUnk_00 = 0;
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_0c = 0;
+    mUnk_10 = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
+    mUnk_20 = 0xd9;
+    mUnk_24 = 0;
+    mUnk_28 = 0;
+    mUnk_2c = 0;
+    mUnk_30 = 0;
+    mUnk_34 = 0;
+    mUnk_38 = 0;
+    mUnk_3c = 9;
+    mUnk_40 = 0;
+    mUnk_44 = 0;
+    mUnk_48 = 0;
+    mUnk_4c = 0;
+    mUnk_50 = 0;
 }
 
-s32 func_ov027_020e39e8(s32 a0) {
-    func_ov027_020e4a28((struct Unkov027_020dfe50 *) (a0 + 0x24));
-    return a0;
+UnkStruct_ov027_020e3984::~UnkStruct_ov027_020e3984() {
+    func_ov027_020e4a28((struct Unkov027_020dfe50 *) &mUnk_24);
 }
 
 struct Unkov002_0210b5bc_55 {

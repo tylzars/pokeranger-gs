@@ -1035,30 +1035,26 @@ struct Unkov002_020d7ed8Y {
 s32 func_ov002_02105b6c(...);
 
 void func_ov002_020d7ed8(struct Unkov002_020d7ed8Z **a0, s32 a1) {
-    struct Unkov002_020d7ed8Y *v1;
+    u32 v4;
+    Unk020bd32c *v1;
     s32 v2;
     s32 v3;
-    u32 v4;
-    s32 v5;
-    struct Unkov002_020d7ed8Y *v6;
 
-    ((s32 (*)(...)) func_ov002_020ec858)(((u8 *) &data_ov002_021298b0));
-    ((s32 (*)(...)) func_ov002_020eccd4)(((u8 *) &data_ov002_021298dc));
+    ((s32(*)(...)) func_ov002_020ec858)(((u8 *) &data_ov002_021298b0));
+    ((s32(*)(...)) func_ov002_020eccd4)(((u8 *) &data_ov002_021298dc));
     func_ov002_02105b6c(a0 + 2066);
     ((UnkVirtuals *) a0)->func_v10();
-    v1 = ((struct Unkov002_020d7ed8Y *) &data_020bd32c);
-    ((s32 (*)(...)) func_0205c668)(v1);
+    v1 = &data_020bd32c;
+    v1->func_0205c668();
     for (v2 = 0; v2 < 4; v2++) {
-        for (v3 = 0; v3 < ((s32 (*)(...)) func_0205cbb4)((((struct Unkov002_020d7ed8Y *) &data_020bd32c)), v2); v3++) {
-            v4 = ((s32 (*)(...)) func_0205ccf0)(v1, v3, v2);
+        for (v3 = 0; v3 < v1->func_0205cbb4(v2); v3++) {
+            v4 = v1->func_0205ccf0(v3, v2);
             if (a1 == (0xfff & (v4 >> 0x10))) {
-                v5 = v1->mUnk_00 + (v1->mUnk_04 << 2);
-                *(s32 *)((u8 *)v5 + 0x1ce8) |= 1 << (u16)v4;
+                data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 |= 1 << (u16) v4;
             }
         }
     }
-    v6 = ((struct Unkov002_020d7ed8Y *) &data_020bd32c);
-    *(u16 *)((u8 *)v6->mUnk_00 + (v6->mUnk_04 << 2) + 0x2c) = a1;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = a1;
 }
 
 struct Unkov002_020ea670_8 {
@@ -1239,15 +1235,14 @@ struct Unkov002_020d828cZ {
     /* 5e */ u16 mUnk_5e;
 };
 
-// non-matching: regs: 18 words differ (first +0x4)
 void func_ov002_020d828c(struct Unkov002_020d4140_4 *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     struct Unkov002_020d828cZ *v1;
     s32 v2;
 
-    ((s32(*)(...)) func_ov002_020d7ed8)(a0, a1);
+    func_ov002_020d7ed8((struct Unkov002_020d7ed8Z **) a0, a1);
     v1 = (Unkov002_020d828cZ *) (((UnkVirtuals *) a0)->func_v31());
-    ((s32(*)(...)) MIi_CpuClearFast)(0, v1, 0xac);
-    (*(*(FN **) &data_020b7954))(((FN **) &data_020b7954), a1, -1, v1);
+    MIi_CpuClearFast(0, v1, 0xac);
+    ((UnkVirtuals *) &data_020b7954)->func_v0(a1, -1, (struct Unk0203f4a8 *) v1);
     v1->mUnk_5a = a2;
     v1->mUnk_5c = a3;
     v2 = a1 << 0x10;

@@ -80,7 +80,7 @@ public:
     virtual void func_v8(s32 a1);
     virtual s32 func_v9();
 
-    /* 0004 */ struct Unk02040e90B mUnk_04;
+    /* 0004 */ struct Unk0200a910 mUnk_04;
     /* 005c */ struct Unk020417a4Z *mUnk_5c;
     /* 0060 */ void *mUnk_60;
     /* 0064 */ u8 pad_64[0x8];

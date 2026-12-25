@@ -42,6 +42,7 @@ struct Unk020523b8Z {
 
 class UnkStruct_020524c8 {
 public:
+    UnkStruct_020524c8();
     virtual ~UnkStruct_020524c8();
     virtual void func_v2(s32 a1);
     virtual void func_v3();

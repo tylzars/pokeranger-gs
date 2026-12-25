@@ -360,11 +360,6 @@ void func_ov003_0210e190(struct Unkov003_0210e190W *a0, s32 a1) {
     }
 }
 
-s32 func_ov003_0210e2bc(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
-
 struct Unkov003_0210e2d0Z {
     /* 000 */ s32 pad_00[548];
     /* 890 */ s32 mUnk_890;

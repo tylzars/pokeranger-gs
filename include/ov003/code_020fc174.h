@@ -30,6 +30,8 @@ public:
 
 class UnkStruct_020fbf78 : public UnkStruct_0211c1f8 {
 public:
+    UnkStruct_020fbf78();
+    ~UnkStruct_020fbf78();
     s32 func_ov003_020fc174(struct Unkov003_020fc174B *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
     s32 func_ov003_020fc6b8(struct Unkov003_020fc174B *a1);
     s32 func_ov003_020fc9fc();
@@ -139,5 +141,4 @@ extern u8 data_ov003_0211c504[];
 extern u8 data_ov003_0211c558[];
 extern u8 data_ov003_0211c5a8[];
 
-void func_ov003_020fcbac(UnkStruct_020fbf78 *a0);
-void func_ov003_020fcbc0(UnkStruct_020fbf78 *a0);
+void func_ov003_020fcbec(UnkStruct_020fcbec *a0);

@@ -21,28 +21,14 @@
 #include "main/code_02016094.h"
 #include "main/code_02000b98.h"
 
-extern u8 data_ov015_020d1b14[];
-
 u8 data_ov015_020d1aec[16] = "InitGraphics";
 u8 data_ov015_020d1d3c[16] = "QuestScene.cpp";
 
-void **func_ov015_020d00c0(void **a0) {
-    *a0 = data_ov015_020d1b14;
-    func_02016094((s32) (a0 + 6));
+UnkStruct_ov015_020d00c0::UnkStruct_ov015_020d00c0() {
     data_020b617c.func_02021d7c();
-    return a0;
 }
 
-s32 func_ov015_020d00f0(s32 a0) {
-    func_020161dc(a0 + 0x18);
-    return a0;
-}
-
-s32 func_ov015_020d0108(s32 a0) {
-    func_020161dc(a0 + 0x18);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_ov015_020d00c0::~UnkStruct_ov015_020d00c0() {}
 
 void UnkStruct_ov015_020d00c0::func_v9() {
     struct Unk02009e34 b32;

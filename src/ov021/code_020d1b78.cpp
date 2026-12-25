@@ -132,7 +132,6 @@ struct Unkov021_020d1f2cY {
 extern u8 data_ov021_020d2388[];
 extern u8 data_ov021_020d23c0[];
 
-// non-matching: size: 8 bytes larger (0x1d4 vs 0x1cc); 42 words differ (first +0x1c)
 struct P1f2c {
     s32 id, arg;
 };
@@ -143,10 +142,10 @@ struct A1f2c {
     struct P1f2c e[6];
 };
 #define A ((struct A1f2c *) a0)
+// non-matching: order: 3 words differ (first +0x110); add r9, sp, #4 before the ble vs after ldr r6 past it
 void func_ov021_020d1f2c(s32 a0) {
     s32 v2;
     s32 v4;
-    s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -155,7 +154,9 @@ void func_ov021_020d1f2c(s32 a0) {
     struct Unkov021_020d1f2cY y;
     u8 sp4[32];
 
-    if (A->e[0].id == -1) {
+    struct A1f2c *self = (struct A1f2c *) a0;
+    void *m = &data_020aa770;
+    if (self->e[0].id == -1) {
         if ((u8) ((struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_00_0 ==
             0) {
             x = *(struct Unkov021_020d1f2cZ *) data_ov021_020d2388;
@@ -174,11 +175,12 @@ void func_ov021_020d1f2c(s32 a0) {
         }
     }
     {
-        s8 *d = (s8 *) sp4;
-        for (v5 = 0; v5 < A->n; v5++) {
-            s8 *p = (s8 *) ((s32(*)(...)) func_02016808)(
-                (s32) a0 + 0x14, 0, 0x4e, ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x10000ff, A->e[v5].id + 8),
-                A->e[v5].arg);
+        s32 i;
+        s8 *d;
+        for (i = 0, d = (s8 *) sp4; i < self->n; i++) {
+            s8 *p = (s8 *) ((s32(*)(...)) func_02016808)((s32) a0 + 0x14, 0, 0x4e,
+                                                         ((s32(*)(...)) func_0200918c)(m, 0x10000ff, self->e[i].id + 8),
+                                                         self->e[i].arg);
             v8 = 0;
             while (TRUE) {
                 v9 = p[v8];

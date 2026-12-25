@@ -36,8 +36,8 @@ TaskEntry *_Z19func_ov004_022988b4jiij(u32 a0, s32 a1, void *a2, u32 a3);
 void _Z19func_ov004_0229897ciPv(s32 a0, void *a1);
 void func_ov004_0227e21c(void);
 
-const u8 data_ov004_022af50c = 0x3c;
-const u8 data_ov004_022af514 = 0x3a;
+const u8 data_ov004_022af50c[2] = {0x3c, 0x3d};
+const u8 data_ov004_022af514[4] = {0x3a, 0x3b, 0x35, 0x39};
 
 void _Z19func_ov004_0227e120i(s32 a0) {
     struct Unkov004_022980f4 *v1;

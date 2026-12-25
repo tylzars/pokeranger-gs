@@ -356,7 +356,6 @@ struct Unk0201009cW {
     /* 24 */ struct Unk0201009cX *mUnk_24;
 };
 
-// non-matching: size: 16 bytes smaller (0x1b0 vs 0x1c0); 58 words differ (first +0x3c)
 s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct Unk0201009cW *v1 __attribute__((aligned(4)));
     s32 v2;
@@ -366,38 +365,42 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v6;
     s32 v7;
     u32 v8;
-    u32 v9;
     struct Unk0201009cZ *v10;
     u32 v11;
     s32 v12;
     u32 v13;
-    s32 v14;
     s32 v15;
-    u32 v16;
 
     v1 = ((struct Unk0201009cW * (*) (...)) func_02003060)(a0, 0);
     v2 = (a1 << 3) + 0x3c + (a3 << 2);
     v3 = a5 & 0x40;
     v4 = v3;
-    v5 = v3 != 0 ? v2 + (a2 << 2) : v2 + (a2 << 3);
+    if (v3 != 0)
+        v5 = v2 + (a2 << 2);
+    else
+        v5 = v2 + (a2 << 3);
     v6 = v1->mUnk_0c;
     if ((a5 & 2) != 0 && ((s32(*)(...)) func_0201025c)(a0, v6) != 0) {
         v5 += ((s32(*)(...)) func_02003094)(a0, v6);
     }
     v7 = v1->mUnk_10;
     if ((a5 & 0xa) != 0) {
-        for (v8 = 0; v8 < v1->mUnk_09; v8++) {
-            if ((a4 & v1->mUnk_14[v8]) != 0 && ((s32(*)(...)) func_0201025c)(a0, v7 + v8) != 0) {
-                v5 += ((s32(*)(...)) func_02003094)(a0, v7 + v8);
-            }
+        v8 = 0;
+        if (v8 < v1->mUnk_09) {
+            do {
+                if ((a4 & v1->mUnk_14[v8]) != 0 && ((s32(*)(...)) func_0201025c)(a0, v7 + v8) != 0) {
+                    v5 += ((s32(*)(...)) func_02003094)(a0, v7 + v8);
+                }
+                v8++;
+            } while (v8 < v1->mUnk_09);
         }
     }
-    v9 = 0;
+    u32 v9 = 0;
     v10 = v1->mUnk_1c;
     if (v4 != 0) {
         v11 = v1->mUnk_0a;
         v12 = v5 + a2 * 0x14;
-        if (v11 > 0) {
+        if (v9 < v11) {
             do {
                 if ((a4 & v10[v9].mUnk_00) != 0) {
                     v12 += v10[v9].mUnk_08 << 2;
@@ -408,7 +411,7 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     } else {
         v13 = v1->mUnk_0a;
         v12 = v5 + a2 * 0x28;
-        if (v13 > 0) {
+        if (v9 < v13) {
             do {
                 if ((a4 & v10[v9].mUnk_00) != 0) {
                     v12 += v10[v9].mUnk_08 << 3;
@@ -417,14 +420,18 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
             } while (v9 < v13);
         }
     }
-    v14 = v12 + (a3 << 4);
+    v12 = v12 + (a3 << 4);
     v15 = v1->mUnk_20;
-    for (v16 = 0; v16 < v1->mUnk_0b; v16++) {
-        if ((a4 & v1->mUnk_24->mUnk_00[v16].mUnk_00) != 0 && ((s32(*)(...)) func_0201025c)(a0, v15 + v16) != 0) {
-            v14 += ((s32(*)(...)) func_02003094)(a0, v15 + v16);
-        }
+    u32 v16 = 0;
+    if (v16 < v1->mUnk_0b) {
+        do {
+            if ((a4 & v1->mUnk_24->mUnk_00[v16].mUnk_00) != 0 && ((s32(*)(...)) func_0201025c)(a0, v15 + v16) != 0) {
+                v12 += ((s32(*)(...)) func_02003094)(a0, v15 + v16);
+            }
+            v16++;
+        } while (v16 < v1->mUnk_0b);
     }
-    return v14;
+    return v12;
 }
 
 void *func_0201025c(struct Unk02003040B **a0, u32 a1) {

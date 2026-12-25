@@ -478,27 +478,12 @@ void *func_ov026_020da454(void *a0, s32 a1) {
     return func_02022754((struct Unk0202272c *) a0, a1);
 }
 
-Unkov026_020da460::~Unkov026_020da460() {}
+UnkStruct_ov026_020e6d70::~UnkStruct_ov026_020e6d70() {}
 
-UnkStruct_020da474::UnkStruct_020da474() : UnkStruct_02061d18(0) {
-    mUnk_23c4 = 0xc;
-    func_0200a82c(mUnk_23c8);
+UnkStruct_020da474::UnkStruct_020da474() : UnkStruct_02061d18(0), mUnk_23c4(0xc) {
 }
 
-s32 func_02061dc8(...);
-
-s32 func_ov026_020da4b0(s32 a0) {
-    func_0200a854((void *) (a0 + 0x23c8));
-    func_02061dc8(a0);
-    return a0;
-}
-
-s32 func_ov026_020da4d4(s32 a0) {
-    func_0200a854((void *) (a0 + 0x23c8));
-    ((s32(*)(...)) func_02061dc8)(a0);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_020da474::~UnkStruct_020da474() {}
 
 void UnkStruct_020da474::func_v21() {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1200;

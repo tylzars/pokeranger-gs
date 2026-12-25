@@ -90,7 +90,7 @@ public:
 
     /* 008 */ struct Unkov003_020fb218C *mUnk_08;
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ Unkov003_020fa7c8A mUnk_10;
+    /* 010 */ UnkStruct_0200ab40 mUnk_10;
     /* 088 */ Unk0200b300 mUnk_88;
     /* 110 */ struct Unk01ff8050B **mUnk_110;
 };

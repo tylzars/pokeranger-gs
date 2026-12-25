@@ -480,16 +480,7 @@ void func_ov032_020d0840(void) {
     ((s32(*)(...)) func_02009e60)(sp20);
 }
 
-s32 func_ov032_020d09bc(s32 a0) {
-    func_0200a854((void *) (a0 + 0x18));
-    func_0200119c((void *) a0);
-    return a0;
-}
-
-s32 func_ov032_020d09dc(s32 a0) {
-    func_0200a854((void *) (a0 + 0x18));
-    return a0;
-}
+UnkStruct_020d154c::~UnkStruct_020d154c() {}
 
 // non-matching: regs: add r2, r0, r2 vs add r2, r2, r0 at +0x80; add r1, r3, r1 vs add r1, r1, r3 at +0x148
 void func_ov032_020d09f4(struct Unkov032_020d09f4 *a0) {

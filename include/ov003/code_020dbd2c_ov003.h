@@ -6,8 +6,6 @@ struct Unk020031ac;
 class UnkStruct_020dc1b4;
 
 s32 func_ov003_020dbd2c(u8 *a0);
-void func_ov003_020dc1b4(UnkStruct_020dc1b4 *a0);
-void **func_ov003_020dc31c(void **a0);
 void func_ov003_020dc34c(UnkStruct_020dc1b4 *a0);
 void func_ov003_020dc360(u8 *a0);
 void func_ov003_020dc364(UnkStruct_020dc1b4 *a0);

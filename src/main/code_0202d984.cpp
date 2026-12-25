@@ -543,32 +543,21 @@ struct Unk0202e22cX {
 
 typedef s32 (*FN)(...);
 
-// non-matching: size: 8 bytes larger (0x1c0 vs 0x1b8); registers and order of the two multiplies
-void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
-    FN **v1 __attribute__((aligned(4)));
-    s32 v2;
-    s16 *v3;
-    struct Unk0202e22cY_2 *v4;
-    struct Unk0202e22cZ *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    FN **v14;
+// non-matching: regs, sched: 8 words differ, the G3 scale values in r1/r0 vs r2/r1 with the next command id loaded first
+static inline void func_0202e22c_inline0(u32 reg, s32 x, s32 y, s32 z) {
+    *(volatile s32 *) reg = x;
+    *(volatile s32 *) reg = y;
+    *(volatile s32 *) reg = z;
+}
 
-    v1 = a1;
+void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
-        v2 = 0;
-        while (v2 < a0->mUnk_118) {
-            v4 = a0->mUnk_11c[v2];
+        s32 i __attribute__((aligned(4)));
+        for (i = 0; i < a0->mUnk_118; i++) {
+            struct Unk0202e22cY_2 *v4 = a0->mUnk_11c[i];
             if (v4) {
-                v5 = v4->mUnk_0c;
-                v6 = v5->mUnk_0c;
-                if (v6 != 0) {
+                struct Unk0202e22cZ *v5 = v4->mUnk_0c;
+                if (v5->mUnk_0c != 0) {
                     *(volatile s32 *) 0x4000440 = 3;
                     *(volatile s32 *) 0x4000454 = 0;
                     *(volatile s32 *) 0x4000440 = 1;
@@ -577,33 +566,25 @@ void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
                     ((s32(*)(...)) func_020292c4)(a0, a0->mUnk_a8);
                     ((s32(*)(...)) MI_SendGXCommand)(3, a0->mUnk_1c, a0->mUnk_24);
                     *(volatile s32 *) 0x4000444 = 0;
-                    s32 w = MUL_FIXED12_ROUNDED(a0->mUnk_98 << 0xc, v5->mUnk_4c) >> 0xc;
-                    s32 h = MUL_FIXED12_ROUNDED(a0->mUnk_9a << 0xc, v5->mUnk_50) >> 0xc;
-                    v11 = v5->mUnk_24 + (v5->mUnk_30 >> 0xc);
-                    *(volatile s32 *) 0x4000470 = v5->mUnk_20 + (v5->mUnk_2c >> 0xc);
-                    *(volatile s32 *) 0x4000470 = v11;
-                    *(volatile s32 *) 0x4000470 = 0;
-                    v12 = (u16) a0->mUnk_70 >> 4;
-                    ((s32(*)(...)) G3_RotZ)(((s16 *) &data_0209cb44)[v12 * 2], ((s16 *) &data_0209cb44)[v12 * 2 + 1]);
-                    *(volatile s32 *) 0x4000470 = -w;
-                    *(volatile s32 *) 0x4000470 = -h;
-                    *(volatile s32 *) 0x4000470 = 0;
-                    v13 = v5->mUnk_50;
-                    *(volatile s32 *) 0x400046c = v5->mUnk_4c;
-                    *(volatile s32 *) 0x400046c = v13;
-                    *(volatile s32 *) 0x400046c = 0x1000;
+                    s32 w = a0->mUnk_98 << 0xc;
+                    s32 h = a0->mUnk_9a << 0xc;
+                    w = MUL_FIXED12_ROUNDED(w, v5->mUnk_4c) >> 0xc;
+                    h = MUL_FIXED12_ROUNDED(h, v5->mUnk_50) >> 0xc;
+                    func_0202e22c_inline0(0x4000470, v5->mUnk_20 + (v5->mUnk_2c >> 0xc),
+                                          v5->mUnk_24 + (v5->mUnk_30 >> 0xc), 0);
+                    s32 angle = (u16) a0->mUnk_70 >> 4;
+                    ((s32(*)(...)) G3_RotZ)(((s16 *) &data_0209cb44)[angle * 2], ((s16 *) &data_0209cb44)[angle * 2 + 1]);
+                    func_0202e22c_inline0(0x4000470, -w, -h, 0);
+                    func_0202e22c_inline0(0x400046c, v5->mUnk_4c, v5->mUnk_50, 0x1000);
                     ((s32(*)(...)) MI_SendGXCommand)(3, a0->mUnk_28, a0->mUnk_3c);
                     *(volatile s32 *) 0x4000448 = 1;
                 }
             }
-            v2++;
         }
     }
-    v14 = v1;
-    if (!v14) {
-        return;
+    if (a1) {
+        (*(*a1))(a1);
     }
-    (*(*v14))(v14);
 }
 
 void UnkStruct_0202d9c8::func_v19() {}

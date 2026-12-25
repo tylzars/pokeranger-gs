@@ -339,7 +339,7 @@ static inline BOOL i_(u64 f, u64 m) {
     }
     return FALSE;
 }
-// non-matching: size: 12 bytes smaller (0x220 vs 0x22c); 40 words differ (first +0x78)
+// non-matching: size: 0x220 vs 0x22c, 37 words differ (first +0x78)
 void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     struct Unk020b99f8_2 *v1;
     s32 v2;
@@ -372,7 +372,7 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     v4 = &data_020b8838[v2];
     a0->mUnk_00 = a0->mUnk_00 & ~0x80;
     v5 = 0;
-    v6 = (*(u64 *) &v4->mUnk_04.mUnk_00 & 0x10000) != 0;
+    v6 = (*(u64 *) &v4->mUnk_04.mUnk_00 & 0x1000000000000ULL) != 0;
     v7 = -1;
     if (v6 == 0) {
         v8 = func_0204b8b8(&data_020bcf34, data_020b874c[0].mUnk_20);
@@ -389,7 +389,7 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
             }
         }
     } else {
-        v10 = (*(u64 *) &data_020b874c[0].mUnk_f0 & 0x20000) != 0;
+        v10 = (*(u64 *) &data_020b874c[0].mUnk_f0 & 0x2000000000000ULL) != 0;
         if (v10 != 0) {
             if (a0->mUnk_0c != 0) {
                 a0->mUnk_00 = (a0->mUnk_00 | 0x21) & ~0x52;
@@ -474,7 +474,6 @@ void func_0204ec14(struct Unk0204ec14 *a0) {
 extern u8 data_020b9960[];
 s32 func_0204ef24(...);
 
-// non-matching: regs: 2 words differ (first +0x124)
 void func_0204ed38(struct Unk0204ef24Z *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -486,7 +485,6 @@ void func_0204ed38(struct Unk0204ef24Z *a0) {
     s32 v8;
     s32 v9;
     s32 v10;
-    s32 v11;
     s32 v12;
 
     v1 = *(s32 *) ((u8 *) a0);
@@ -519,11 +517,11 @@ void func_0204ed38(struct Unk0204ef24Z *a0) {
     v9 = *(s32 *) ((u8 *) a0 + 4);
     if (v8 != 0) {
         v10 = ((s32(*)(...)) func_02017408)(v9, 1, 0x36);
-        v11 = *(s32 *) ((u8 *) a0 + 0x60);
+        v10 = *(s32 *) ((u8 *) a0 + 0x60) + v10;
         v12 = ((s32(*)(...)) func_0201716c)(*(s32 *) ((u8 *) a0 + 4), 1, 0x3a);
-        ((s32(*)(...)) func_020170d4)(*(s32 *) ((u8 *) a0 + 4), 1, 0x3a, v10 + v11, v12);
+        ((s32(*)(...)) func_020170d4)(*(s32 *) ((u8 *) a0 + 4), 1, 0x3a, v10, v12);
         ((s32(*)(...)) func_02016fb8)(*(s32 *) ((u8 *) a0 + 4), 1, 0x3a, 1);
-        ((s32(*)(...)) func_0201734c)(*(s32 *) ((u8 *) a0 + 4), 1, 0x39, v10 + v11, v12);
+        ((s32(*)(...)) func_0201734c)(*(s32 *) ((u8 *) a0 + 4), 1, 0x39, v10, v12);
         ((s32(*)(...)) func_02016d6c)(*(s32 *) ((u8 *) a0 + 4), 1, 0x39, 1);
         return;
     }

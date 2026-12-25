@@ -243,7 +243,7 @@ struct Unk02064f0cZ {
 
 extern u8 data_020a9584[];
 extern s8 data_020a9588[];
-extern u8 data_020a96b0[];
+extern void (*data_020a96b0[80])(void);
 extern struct Unk02064f7cZ data_020c1ca8;
 extern u8 data_020c1cbc[];
 extern struct Unk020c20c8 data_020c20c8;
@@ -308,3 +308,10 @@ struct Unk02065228B *func_02065228(struct Unk02065228 *a0, struct Unk020652dcB *
 
 struct Unk02065228B_2 *func_02065288(struct Unk020651c8 *a0, struct Unk02065228_2 **a1);
 void func_020651c8(s32 *a0, s32 a1);
+s32 func_020646d4(struct Unk020646d4 *a0);
+s32 func_02064728(struct Unk02064728 *a0);
+s32 func_020647c0(struct Unk02064728 *a0);
+s32 func_020648b4(struct Unk020648b4 *a0);
+s32 func_02064c68(s32 *a0);
+s32 func_02064c80(s32 *a0);
+s32 func_02064ea8(void);

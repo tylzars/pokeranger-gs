@@ -9,6 +9,8 @@ extern u8 data_ov004_022ef440[32];
 
 void WaitByLoop(u32 count);
 
+u8 data_ov004_022ef440[32];
+
 static inline BOOL func_ov004_0227470c_inline(u32 a0, u16 a1, u8 *a2) {
     u32 w;
 

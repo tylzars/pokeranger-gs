@@ -17,14 +17,6 @@ union Unkov003_020f26f4 {
 
 struct Unk020108b8;
 
-struct Unkov003_020f26f4B {
-    /* 00 */ struct Unk020108b8 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x41];
-    /* 49 */ s8 mUnk_49;
-    /* 4a */ u8 pad_4a[0x2];
-};
-
 struct Unkov003_020f26f4C {
     /* 00 */ u8 pad_00[0x2e];
     /* 2e */ u16 mUnk_2e;

@@ -25,6 +25,7 @@ struct Unkov003_0210aaecB {
 class UnkStruct_0210aaec {
 public:
     UnkStruct_0210aaec();
+    ~UnkStruct_0210aaec();
     void func_ov003_0210af2c(s32 a1);
     void func_ov003_0210afcc(s32 a1);
     void func_ov003_0210b02c(s32 a1);

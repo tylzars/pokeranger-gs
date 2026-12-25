@@ -934,7 +934,6 @@ s32 func_ov002_020d3894(...);
 s32 func_ov002_020dac24(...);
 s32 func_020153b8(...);
 
-// non-matching: order: 15 words differ (first +0xc4)
 void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
     struct Unkov002_020d5920C **v1;
     struct Unk020b617c_22 *v2;
@@ -964,15 +963,18 @@ void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
     }
     v3 = a0->mUnk_2320;
     switch (v3) {
+        case 0:
+        case 2:
+            break;
         case 1:
             v4 = a0->mUnk_2324 + 1;
             a0->mUnk_2324 = v4;
             v5 = a0->mUnk_2328;
-            if (v4 >= v5) {
-                a0->mUnk_2320 = 2;
-                v6 = -0x10;
+            if (v4 < v5) {
+                v6 = -(v4 << 4) / v5;
             } else {
-                v6 = -(v4 * 0x10) / v5;
+                v6 = -16;
+                a0->mUnk_2320 = 2;
             }
             ((s32(*)(...)) G2x_SetBlendBrightness_)(0x4000050, 1, v6);
             break;
@@ -987,8 +989,6 @@ void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
                 v9 = -(v8 - v7 << 4) / v8;
             }
             ((s32(*)(...)) G2x_SetBlendBrightness_)(0x4000050, 1, v9);
-            break;
-        case 4:
             break;
     }
     func_020153b8(&a0->mUnk_c50, a1, a0->mUnk_b0.mUnk_70.mUnk_00 >> 0xc, a0->mUnk_b0.mUnk_70.mUnk_04 >> 0xc);

@@ -35,6 +35,7 @@ public:
 
 struct UnkStruct_020d4908 {
     UnkStruct_020d4908();
+    ~UnkStruct_020d4908();
 
     /* 0000 */ struct UnkStruct_0205aec4 mUnk_00[3];
     /* 117c */ UnkStruct_020103f4 mUnk_117c;
@@ -48,6 +49,7 @@ struct UnkStruct_020d4908 {
 
 struct UnkStruct_020d5304 {
     UnkStruct_020d5304();
+    ~UnkStruct_020d5304();
 
     /* 000 */ UnkStruct_020103f4 mUnk_00;
     /* 1d4 */ UnkStruct_020103f4 mUnk_1d4;

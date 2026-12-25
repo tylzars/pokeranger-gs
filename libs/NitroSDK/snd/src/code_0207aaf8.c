@@ -6,7 +6,8 @@
 #include "sound_main_init_and_channel_locks.h"
 #include "thread_sync_and_console_info.h"
 
-struct Unk020c6944 data_020c83e8[1];
+
+SNDCommand data_020c6c00[256];
 
 void func_0207aaf8(void) {
     OS_LockMutex((OSMutex *) sSndMutex);
@@ -21,12 +22,12 @@ void SND_CommandInit(void) {
     struct Unk0207ad8c *v2;
 
     InitPXI();
-    sCommandFreeList.mUnk_00 = data_020c6c00;
+    sCommandFreeList.mUnk_00 = (struct Unk020c6944 *) data_020c6c00;
     for (v1 = 0; v1 < 0xff; v1++) {
-        *(struct Unk020c6944 **) &data_020c6c00[v1] = &data_020c6c00[v1 + 1];
+        *(SNDCommand **) &data_020c6c00[v1] = &data_020c6c00[v1 + 1];
     }
     data_020c7920.mUnk_ac8 = 0;
-    sCommandFreeList.mUnk_10 = data_020c83e8;
+    sCommandFreeList.mUnk_10 = (struct Unk020c6944 *) &data_020c6c00[255];
     sCommandFreeList.mUnk_08 = 0;
     sCommandFreeList.mUnk_0c = 0;
     sCommandFreeList.mUnk_1c = 0;

@@ -402,21 +402,6 @@ struct Unk0202cadc {
     /* 4d8 */ s32 mUnk_4d8;
 };
 
-struct Unk0209be98 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x4];
-};
-
-struct Unk0209be9a {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x4];
-};
-
-struct Unk0209be9c {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x4];
-};
-
 struct Unk0202cadcC {
     /* 00 */ u8 pad_00[0x1a];
     /* 1a */ u16 mUnk_1a;
@@ -429,9 +414,12 @@ struct Unk0202cadcB_2 {
 };
 
 extern u8 data_0209be50[];
-extern struct Unk0209be98 data_0209be98[];
-extern struct Unk0209be9a data_0209be9a[];
-extern struct Unk0209be9c data_0209be9c[];
+const u16 data_0209be98[6][3] = {{0x1f0, 0x1f0, 0x1f0},
+                                 {0x1f0, 0x1a0, 0x180},
+                                 {0x160, 0x160, 0x1e0},
+                                 {0x100, 0x100, 0x140},
+                                 {0x1f0, 0x1f0, 0x1f0},
+                                 {0x1f0, 0x1f0, 0x1f0}};
 
 void func_0202cadc(struct Unk0202cadc *a0, s32 a1, s32 a2) {
     s32 v1;
@@ -445,10 +433,10 @@ void func_0202cadc(struct Unk0202cadc *a0, s32 a1, s32 a2) {
         a0->mUnk_3f4 = data_0209be50[a1];
     }
     a0->mUnk_4d8 = 1;
-    a0->mUnk_41c = data_0209be98[a0->mUnk_3e0].mUnk_00;
+    a0->mUnk_41c = data_0209be98[a0->mUnk_3e0][0];
     v3 = 0;
-    a0->mUnk_41e = data_0209be9a[a0->mUnk_3e0].mUnk_00;
-    a0->mUnk_420 = data_0209be9c[a0->mUnk_3e0].mUnk_00;
+    a0->mUnk_41e = data_0209be98[a0->mUnk_3e0][1];
+    a0->mUnk_420 = data_0209be98[a0->mUnk_3e0][2];
     v4 = &a0->mUnk_4c8->mUnk_08;
     for (; v3 < a0->mUnk_3f4; v3++) {
         v4->mUnk_1a = (a0->mUnk_41c >> 4) | (a0->mUnk_41e >> 4 << 5) | (a0->mUnk_420 >> 4 << 0xa);

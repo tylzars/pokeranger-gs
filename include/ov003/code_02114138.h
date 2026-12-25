@@ -6,6 +6,7 @@
 class UnkStruct_ov003_02114138 {
 public:
     UnkStruct_ov003_02114138();
+    ~UnkStruct_ov003_02114138();
     void func_ov003_02115198();
 
     /* 000 */ UnkStruct_020103f4 mUnk_00;

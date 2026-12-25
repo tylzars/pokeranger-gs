@@ -66,7 +66,8 @@ void UnkStruct_02067d74::func_02067e9c(u8 *a, u32 b, u8 *c) {
     v1 = mUnk_00;
     v2 = mUnk_04;
     v6 = mUnk_08;
-    v8 = 0x1000000;
+    v8 = 0;
+    v8 |= 0x1000000;
     v1 += v8;
     v3 = *OFFSET_PTR(u32, v6, (v1 >> 22));
     for (v5 = b - 8; v5 >= 0; v5 -= 8) {

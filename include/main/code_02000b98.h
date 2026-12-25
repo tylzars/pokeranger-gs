@@ -158,14 +158,20 @@ struct Unk020a1e78 {
     /* 100 */ s32 (*mUnk_100)(...);
 };
 
+struct Unk020aa0a8 {
+    Unk020aa0a8() : mUnk_00(0x20000), mUnk_04(0x20000), mUnk_08(0), mUnk_0c(0) {}
+
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ const char **mUnk_0c;
+    /* 10 */ u8 *mUnk_10;
+};
+
 struct Unk020aa0a0 {
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ void *mUnk_18;
+    /* 08 */ struct Unk020aa0a8 mUnk_08;
 };
 
 struct Unk020aa0bc {
@@ -327,7 +333,6 @@ struct Unk02001798 {
     /* 40 */ u8 mUnk_40;
 };
 
-extern struct Unk0200d668 data_020aa0a8;
 extern u8 data_020bd36c[];
 void func_02001798(struct Unk02001798 *a0, s32 a1);
 

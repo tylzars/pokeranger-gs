@@ -38,7 +38,7 @@ public:
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 pad_70[0x4];
+    /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
     /* 78 */ s32 mUnk_78;
     /* 7c */ s32 mUnk_7c;

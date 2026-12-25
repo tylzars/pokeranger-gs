@@ -86,6 +86,7 @@ public:
     void func_ov003_020e6200();
     void func_ov003_020e6550();
     void func_ov003_020e6774();
+    UnkStruct_020e5298();
     virtual ~UnkStruct_020e5298();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
@@ -101,9 +102,11 @@ public:
     /* 48 */ u8 mUnk_48;
     /* 49 */ u8 mUnk_49;
     /* 4a */ u16 mUnk_4a;
-    /* 4c */ u8 pad_4c[0x4];
+    /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
-    /* 54 */ u8 pad_54[0x8];
+    /* 54 */ u16 mUnk_54;
+    /* 56 */ u8 pad_56[0x2];
+    /* 58 */ s32 mUnk_58;
     /* 5c */ struct Unk02010668 *mUnk_5c;
     /* 60 */ struct Unkov003_020e54b8 *mUnk_60;
 };

@@ -21,6 +21,9 @@
 #include "ov002/code_0210e584.h"
 #include "ov005/code_020d0f4c_ov005.h"
 
+u8 data_ov005_020d0fa0[12] = "FieldInit";
+u8 data_ov005_020d1010[48] = {0x43, 0x6f, 0x6d, 0x6d, 0x75, 0x41, 0x72, 0x65, 0x61, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 static struct Unkov005_020d1040 data_ov005_020d1040[32];
 static s8 data_ov005_020d11c0[10][48];
 static struct Unkov005_020d13a0 data_ov005_020d13a0;

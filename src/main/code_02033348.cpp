@@ -21,6 +21,7 @@ const u8 data_0209c0f0[10] = {2, 0, 0, 0, 0, 0x10, 0xf0, 0xff, 0, 0};
 const u16 data_0209c0fa[7] = {3, 4, 5, 6, 7, 8, 0};
 
 // it
+// non-matching: order: 5 words differ (first +0x244)
 void UnkStruct_0203329c::func_v7(struct Unk02033348B *a1) {
     struct Unk020292c4B *v1;
     s32 v2;
@@ -64,10 +65,9 @@ void UnkStruct_0203329c::func_v7(struct Unk02033348B *a1) {
     v9 = a1->mUnk_04;
     mUnk_a0 = v1;
     mUnk_a4 = v9;
-    s32 tV33 = v1->mUnk_20;
     mUnk_80 = 8 << v1->mUnk_20;
     mUnk_84 = 8 << v1->mUnk_24;
-    v2 = func_02033c38(this, tV33);
+    v2 = func_02033c38(this, v1->mUnk_20);
     v3 = func_02033c38(this, v1->mUnk_24);
     mUnk_a8.mUnk_00 = mUnk_a0;
     mUnk_a8.mUnk_04 = mUnk_a4;
@@ -382,23 +382,16 @@ void UnkStruct_0203329c::func_v9() {
 
 void UnkStruct_0203329c::func_v8(u32 a1) {
     struct Unk020336f0 *a0 = (struct Unk020336f0 *) this;
-    s32 b1 = (s32) a1;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
-    u16 *v4;
 
     v1 = a0->mUnk_e8;
     switch (v1) {
         case 0:
-            if (((UnkVirtuals *) a0)->func_v4() >= 0xa7) {
-                if (((UnkVirtuals *) a0)->func_v4() <= 0xad) {
-                    func_02029288(a0, 0, -1);
-                    a0->mUnk_e8 = 2;
-                } else {
-                    func_02029288(a0, 1, -1);
-                    a0->mUnk_e8 = 1;
-                }
+            if (((UnkVirtuals *) a0)->func_v4() >= 0xa7 && ((UnkVirtuals *) a0)->func_v4() <= 0xad) {
+                func_02029288(a0, 0, -1);
+                a0->mUnk_e8 = 2;
             } else {
                 func_02029288(a0, 1, -1);
                 a0->mUnk_e8 = 1;
@@ -411,17 +404,6 @@ void UnkStruct_0203329c::func_v8(u32 a1) {
         case 3:
             ((s32(*)(...)) func_02030d34)(data_0209c0f0, &a0->mUnk_148, a0->mUnk_a8.mUnk_18);
             a0->mUnk_e8 = 4;
-            if (((s32(*)(...)) func_02030e3c)(&a0->mUnk_148, 0) == 1) {
-                a0->mUnk_e8 = 2;
-            } else {
-                a0->mUnk_a8.mUnk_18 = a0->mUnk_148.mUnk_04;
-                ((s32(*)(...)) func_020292c4)(a0, &a0->mUnk_a8);
-            }
-            v2 = a0->mUnk_138;
-            a0->mUnk_13c = v2 / 0x10 + 1;
-            a0->mUnk_140 = a0->mUnk_140 + 1;
-            a0->mUnk_138 = a0->mUnk_138 + 1;
-            break;
         case 4:
             if (((s32(*)(...)) func_02030e3c)(&a0->mUnk_148, 0) == 1) {
                 a0->mUnk_e8 = 2;
@@ -455,15 +437,15 @@ void UnkStruct_0203329c::func_v8(u32 a1) {
             }
             break;
     }
-    v3 = 0;
-    v4 = &a0->mUnk_146;
-    while (b1 != v3) {
+    for (v3 = 0;; v3++) {
+        if (a1 == v3) {
+            break;
+        }
         if (a0->mUnk_146 != 0) {
-            *v4 = *v4 - 1;
+            a0->mUnk_146--;
         } else {
             ((UnkVirtuals *) a0)->func_v27();
         }
-        v3++;
     }
 }
 

@@ -18,36 +18,18 @@
 #include "registers.h"
 #include "main/code_02022000.h"
 
-extern u8 data_ov016_020d20b8[];
+UnkStruct_ov016_020d00c0::UnkStruct_ov016_020d00c0() {
+    UnkStruct_020b617c *v1 = &data_020b617c;
 
-void **func_ov016_020d00c0(void **a0) {
-    UnkStruct_020b617c *v1;
-
-    *a0 = data_ov016_020d20b8;
-    func_02016094((s32) (a0 + 5));
-    func_0205f6c8(a0 + 2279);
-    v1 = &data_020b617c;
     v1->func_02021d7c();
     if (v1->func_02021c7c(0x30) == 0) {
         v1->func_02021968(0x31);
         v1->func_02021b1c(0x30, 0);
     }
-    func_0205f6d4((struct Unk0205f6d4 *) (a0 + 2279), (UnkStruct_02016094 *) (a0 + 5));
-    return a0;
+    func_0205f6d4((struct Unk0205f6d4 *) &mUnk_239c, &mUnk_14);
 }
 
-UnkStruct_ov016_020d00c0 *UnkStruct_ov016_020d00c0::func_v0() {
-    func_0205f6cc(((s32) this) + 0x239c);
-    ((UnkStruct_02016094 *) (((s32) this) + 0x14))->~UnkStruct_02016094();
-    return this;
-}
-
-s32 func_ov016_020d0164(s32 a0) {
-    func_0205f6cc(a0 + 0x239c);
-    ((UnkStruct_02016094 *) (a0 + 0x14))->~UnkStruct_02016094();
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_ov016_020d00c0::~UnkStruct_ov016_020d00c0() {}
 
 void func_ov016_020d0190(s32 a0) {
     u8 b28[32];

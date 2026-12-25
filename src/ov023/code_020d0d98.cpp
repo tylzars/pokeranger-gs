@@ -84,7 +84,7 @@ void *UnkStruct_020d8c1c::func_v1(s32 a1) {
         case 1:
             mUnk_185c = 1;
             (*(s32 *) ((u8 *) this + 0xa24)) = (*(s32 *) ((u8 *) this + 0xa24)) | 1;
-            mUnk_1f0 = mUnk_1f0 | 0x40000000;
+            mUnk_18.mUnk_1d8 = mUnk_18.mUnk_1d8 | 0x40000000;
             return data_ov023_020daf94;
         case 2:
             (*(s32 *) ((u8 *) this + 0xa24)) = (*(s32 *) ((u8 *) this + 0xa24)) & ~1;
@@ -963,92 +963,10 @@ void func_ov023_020d0ff8(struct Unkov023_020d0ff8 *a0) {
     func_0205d3ac(&data_020bd32c, v1 & 0xff);
 }
 
-s32 func_ov023_020d101c(s32 a0) {
-    ((s32(*)(...)) func_ov023_020d75a8)(a0 + 0x918);
-    func_020103f4((void **) (a0 + 0x740));
-    ((s32(*)(...)) func_0204f1f8)(a0 + 0x340);
-    func_02010448((void **) a0);
-    return a0;
-}
+UnkStruct_020d8c1c::~UnkStruct_020d8c1c() {}
 
-void func_ov023_020d1050(void) {}
-
-Unkov023_020d1054::~Unkov023_020d1054() {
-    func_ov023_020d7e18((struct Unkov023_020d7dfc *) ((s32) this + 0x1878));
-    func_0200e470((void **) ((s32) this + 0x1814));
-    func_ov023_020d83c4((s32) this + 0x1810);
-    func_ov023_020d828c((void **) ((s32) this + 0x1638));
-    func_ov023_020d8008((s32) this + 0x1634);
-    func_ov023_020d5eec((s32) this + 0x994);
-    func_ov023_020d75a8((struct Unk020a1e78 **) ((s32) this + 0x930));
-    func_020103f4((void **) ((s32) this + 0x758));
-    func_0204f1f8((UnkStruct_0204f158 *) ((s32) this + 0x358));
-    func_02010448((void **) ((s32) this + 0x18));
-}
-
-struct Unk020a1e78_39 {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
-    /* 38 */ s32 (*mUnk_38)(...);
-    /* 3c */ s32 (*mUnk_3c)(...);
-    /* 40 */ s32 (*mUnk_40)(...);
-    /* 44 */ s32 (*mUnk_44)(...);
-    /* 48 */ u8 pad_48[0x4];
-    /* 4c */ s32 (*mUnk_4c)(...);
-    /* 50 */ s32 (*mUnk_50)(...);
-    /* 54 */ u8 pad_54[0x4];
-    /* 58 */ s32 (*mUnk_58)(...);
-    /* 5c */ s32 (*mUnk_5c)(...);
-    /* 60 */ s32 (*mUnk_60)(...);
-    /* 64 */ s32 (*mUnk_64)(...);
-    /* 68 */ s32 (*mUnk_68)(...);
-    /* 6c */ s32 (*mUnk_6c)(...);
-    /* 70 */ u8 pad_70[0x8];
-    /* 78 */ s32 (*mUnk_78)(...);
-    /* 7c */ u8 pad_7c[0x10];
-    /* 8c */ s32 (*mUnk_8c)(...);
-    /* 90 */ s32 (*mUnk_90)(...);
-    /* 94 */ u8 pad_94[0xc];
-    /* a0 */ struct Unk0206e778 *mUnk_a0;
-    /* a4 */ struct Unk0206e778 *mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ struct Unk020c5ccc *mUnk_ac;
-    /* b0 */ struct Unk020c4664 *mUnk_b0;
-    /* b4 */ struct Unk020c4664 *mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ struct Unk020c4664 *mUnk_cc;
-    /* d0 */ u8 pad_d0[0x4];
-    /* d4 */ s32 (*mUnk_d4)(...);
-};
-
-extern struct Unk020a1e78_39 data_020a29a4;
-extern struct Unk020a1e78_39 data_ov023_020d8c70;
-
-void func_ov023_020d10d0(struct Unkov023_020d10d0_5 *a0) {
-    a0->mUnk_00 = (Unk020a1e78 *) (&data_020a29a4);
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_00 = (Unk020a1e78 *) (&data_ov023_020d8c70);
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_04 = -0x80000001;
+UnkStruct_ov023_020d10d0::UnkStruct_ov023_020d10d0() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+    mUnk_04 = 0x7fffffff;
 }
 
 void func_ov023_020d1108(struct Unkov023_020d1108 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -1133,11 +1051,6 @@ void func_ov023_020d1234(struct Unkov023_020d1234 *a0, FN **a1) {
         return;
     }
     ((UnkVirtuals *) a1)->func_v0();
-}
-
-s32 func_ov023_020d12c4(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
 }
 
 void *func_ov023_020d12d8(s32 a0) {

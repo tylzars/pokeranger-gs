@@ -7,6 +7,7 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020ff7fc.h"
+#include "main/code_0200ab40.h"
 
 struct Unk01ff8050B;
 struct Unk020a1e78;
@@ -63,6 +64,8 @@ struct Unkov003_0210884cC {
 
 class UnkStruct_021082c8 : public UnkStruct_0211cde4 {
 public:
+    UnkStruct_021082c8();
+    ~UnkStruct_021082c8();
     void func_ov003_02108ee0();
     virtual void func_v0(UnkStruct_0211dda0 *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
@@ -76,8 +79,8 @@ public:
     /* 010 */ struct Unkov003_0210884cC mUnk_10[10];
     /* 0b0 */ UnkStruct_020064ac mUnk_b0;
     /* 0fc */ s32 mUnk_fc;
-    /* 100 */ struct Unk0200ac1c mUnk_100[2];
-    /* 1f0 */ struct Unk0200b888 mUnk_1f0[2];
+    /* 100 */ UnkStruct_0200ab40 mUnk_100[2];
+    /* 1f0 */ Unk0200b300 mUnk_1f0[2];
     /* 300 */ struct Unk0200a910 mUnk_300;
     /* 358 */ Unk020031ac mUnk_358;
     /* 360 */ s32 mUnk_360;

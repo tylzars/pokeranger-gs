@@ -55,7 +55,6 @@ struct Unkov003_02114a88 {
     /* ce0 */ s32 mUnk_ce0;
 };
 
-struct Unk020a1e78 **func_ov003_02114a34(struct Unk020a1e78 **a0);
 void func_ov003_02114a88(struct Unkov003_02114a88 *a0);
 void func_ov003_02114a94(struct Unkov003_02114a88 *a0);
 void func_ov003_02114aac(u8 *a0);

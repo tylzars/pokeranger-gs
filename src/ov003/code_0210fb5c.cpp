@@ -1535,31 +1535,29 @@ struct Unkov003_021105c4Y {
 
 extern s16 data_0209db44;
 
-// non-matching: regs, order: 42 words differ (first +0xc)
+// non-matching: regs, order: push {r3, r4, r5, lr} vs {r4, r5, r6, lr}; data_0209cb44 pool word at +0x118 vs +0x114
 void func_ov003_021105c4(struct Unkov003_021105c4Z *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    s64 v5;
-    s64 v6;
 
     a0->mUnk_74c = a0->mUnk_1dc;
     a0->mUnk_750 = a0->mUnk_1e0;
     a0->mUnk_754 = a0->mUnk_1e4;
     v1 = a0->mUnk_76c * 0x1e;
     v2 = (*(struct Unkov003_021105c4Y **) &data_ov003_02123148)->mUnk_27a >> 4 << 1;
-    v3 = ((s16 *) &data_0209cb44)[v2];
-    v4 = ((s16 *) &data_0209cb44)[v2 + 1];
-    v5 = (s64) v1 * v4;
-    a0->mUnk_75c = a0->mUnk_1e0 - 0x80000;
+    s16 *tb = (s16 *) &data_0209cb44;
+    v3 = tb[v2];
+    v4 = tb[v2 + 1];
     a0->mUnk_758 = a0->mUnk_1dc - (s32) ((v3 * (s64) v1 + 0x800) >> 12);
-    v6 = (v5 + 0x800);
-    a0->mUnk_760 = a0->mUnk_1e4 - (s32) (v6 >> 12);
+    a0->mUnk_75c = a0->mUnk_1e0 - 0x80000;
+    a0->mUnk_760 = a0->mUnk_1e4 - (s32) (((s64) v1 * v4 + 0x800) >> 12);
     a0->mUnk_750 = a0->mUnk_1e0 - (data_0209db44 << 6);
     a0->mUnk_764 = 0x3c;
     a0->mUnk_768 = 0;
-    a0->mUnk_1e8 = a0->mUnk_1e8 & ~0x30400000 & ~0xc0000;
+    a0->mUnk_1e8 &= ~0x30400000;
+    a0->mUnk_1e8 &= ~0xc0000;
     ((s32(*)(...)) func_ov003_02111b78)(a0, 0, 0x3c);
     a0->mUnk_c90 = -1;
     a0->mUnk_c94 = a0->mUnk_1dc;

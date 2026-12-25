@@ -661,6 +661,10 @@ struct Unkov003_020d11d4B {
     /* 08 */ u8 mUnk_08;
 };
 
+static inline u8 Unkov003_020d11d4_flags(u32 count, u32 flags) {
+    return count | flags;
+}
+
 struct Unkov003_0211e230_11 {
     /* 00 */ struct Unkov003_020de054 *mUnk_00[4];
     /* 10 */ s32 mUnk_10;
@@ -682,76 +686,51 @@ struct Unkov003_020d11d4Y {
     /* 04 */ u8 mUnk_04;
 };
 
-// non-matching: size, frame: 12 bytes smaller (0x140 vs 0x14c); 42 words differ (first +0x0)
+// non-matching: 16 bytes smaller
 void func_ov003_020d11d4(struct Unkov003_020d11d4 *a0, struct Unkov003_020d11d4B *a1) {
-    u32 v1 __attribute__((aligned(4)));
     struct Unkov003_020d11d4D_2 *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Unkov003_020d11d4Z *v7;
     struct Unkov003_020d11d4C_2 *v8;
     struct Unkov003_0211e230_11 *v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    struct Unkov003_020d11d4Y *v15;
-    s32 v16;
 
-    v1 = a1->mUnk_01;
-    if (v1 < 0x80) {
+    if (a1->mUnk_01 < 0x80) {
         v2 = &a0->mUnk_38[a1->mUnk_00];
-        v3 = 0;
         v4 = (v2->mUnk_0b & 7) + 1;
-        v5 = v2->mUnk_0b;
         if (v4 == 8) {
             v4 = 1;
         }
-        v2->mUnk_0b = (v5 & ~7 & 0xff) | v4;
+        v2->mUnk_0b = (u8) (v2->mUnk_0b & ~7) | v4;
         v2->mUnk_06 = a1->mUnk_01;
-        do {
-            v6 = a1->mUnk_04[v3];
-            v7 = (struct Unkov003_020d11d4Z *) ((u8 *) v2 + v3);
-            v3++;
-            v7->mUnk_0c = v6;
-        } while (v3 < 8);
+        for (v3 = 0; v3 < 8; v3++) {
+            v2->pad_0c[v3] = a1->mUnk_04[v3];
+        }
         return;
     }
-    if (v1 < 0xc0) {
+    if (a1->mUnk_01 < 0xc0) {
         v8 = &a0->mUnk_08[a1->mUnk_00];
         v9 = ((struct Unkov003_0211e230_11 * (*) (...)) func_ov003_020d40cc)(a0->mUnk_dc);
-        if (!v9) {
-            v10 = a1->mUnk_01;
-        }
-        if (v9 || v10 != 0x8d) {
-            v11 = 0;
-            v12 = (v8->mUnk_02 & 7) + 1;
-            v13 = v8->mUnk_02;
-            if (v12 == 8) {
-                v12 = 1;
+        if (v9 || a1->mUnk_01 != 0x8d) {
+            v4 = (v8->mUnk_02 & 7) + 1;
+            if (v4 == 8) {
+                v4 = 1;
             }
-            v8->mUnk_02 = (v13 & ~7 & 0xff) | v12;
+            v8->mUnk_02 = (u8) (v8->mUnk_02 & ~7) | v4;
             v8->mUnk_00 = a1->mUnk_01;
-            do {
-                v14 = a1->mUnk_04[v11];
-                v15 = (struct Unkov003_020d11d4Y *) ((u8 *) v8 + v11);
-                v11++;
-                v15->mUnk_04 = v14;
-            } while (v11 < 8);
+            for (v3 = 0; v3 < 8; v3++) {
+                v8->pad_04[v3] = a1->mUnk_04[v3];
+            }
             return;
         }
-        v16 = (v8->mUnk_03 & 3) + 1;
-        if (v16 == 4) {
-            v16 = 1;
+        v4 = (v8->mUnk_03 & 3) + 1;
+        if (v4 == 4) {
+            v4 = 1;
         }
-        v8->mUnk_03 = v16 | 0;
+        v8->mUnk_03 = Unkov003_020d11d4_flags(v4, 0);
         if (a1->mUnk_08 == 0) {
             return;
         }
-        v8->mUnk_03 = v8->mUnk_03 | 4;
+        v8->mUnk_03 |= 4;
         return;
     }
     a0->mUnk_04 = a1->mUnk_00;

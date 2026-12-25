@@ -1,4 +1,4 @@
-_Z19func_ov024_020d00c0P24UnkStruct_ov024_020d00c0 kind:function(arm,size=0x8c) addr:0x020d00c0
+_ZN24UnkStruct_ov024_020d00c0C1Ev kind:function(arm,size=0x8c) addr:0x020d00c0
 _ZN24UnkStruct_ov024_020d00c0D1Ev kind:function(arm,size=0x20) addr:0x020d014c
 _ZN24UnkStruct_ov024_020d00c0D0Ev kind:function(arm,size=0x28) addr:0x020d016c
 _Z19func_ov024_020d0194v kind:function(arm,size=0x1ac) addr:0x020d0194

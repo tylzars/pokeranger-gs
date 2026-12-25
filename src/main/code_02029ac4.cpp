@@ -191,7 +191,7 @@ s32 func_02029d8c(struct Unk0202a34c *a0, s32 a1) {
             }
             v5->mUnk_04 = v6;
             func_0200c710(v6, a0->mUnk_34);
-            func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, data_020ab240, 0, 0, 0);
+            func_0200c738((struct Unkov002_02113460Y *) v5->mUnk_04, (u8 *) &data_020ab240, 0, 0, 0);
             func_02002150(&a0->mUnk_1c);
             if (((struct Unkov002_02113460Y *) a0->mUnk_100[v2].mUnk_04)->mUnk_04 == 0) {
                 func_0202a23c(a0, v2);

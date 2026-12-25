@@ -755,7 +755,6 @@ void func_ov031_020d00c0(s32 a0) {
     s32 v5;
     s32 v6;
     u8 sp0[32];
-    struct Ob31_ ob;
 
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     ((struct Unk020b617c_31 * (*) (...)) func_0200910c)(&data_020aa770, 0x100010e);
@@ -763,19 +762,19 @@ void func_ov031_020d00c0(s32 a0) {
     func_02021c8c(((struct Unk020b617c_31 *) &data_020b617c));
     ((s32(*)(...)) func_02009db0)(((s32 *) &data_020aa7a0));
     ((s32(*)(...)) func_0205e43c)(&data_020bd32c, 0, 0);
-    ((s32(*)(...)) func_0200a82c)(&ob);
-    ((s32(*)(...)) func_0200a894)(&ob);
-    ob.m0 = 4;
-    ((s32(*)(...)) func_0200a8b8)(&ob, ob.m4, 0xb72, 0);
-    ((s32(*)(...)) func_0200a8b8)(&ob, ob.m20, 0xb71, 0);
-    ((s32(*)(...)) func_0200a8b8)(&ob, ob.m3c, 0xb73, 0);
+    struct Unk0200a910 b0;
+    func_0200a894((s32) &b0);
+    b0.mUnk_00 = 4;
+    b0.func_0200a8b8(&b0.mUnk_04, 0xb72, 0);
+    b0.func_0200a8b8(&b0.mUnk_20, 0xb71, 0);
+    b0.func_0200a8b8(&b0.mUnk_3c, 0xb73, 0);
     DC_StoreAll();
-    ((s32(*)(...)) func_0200a910)(&ob, 0, 0, 0);
-    ((s32(*)(...)) func_0200a988)(&ob, 0, 0, 0);
-    ((s32(*)(...)) func_0200aa00)(&ob, 0, 0, 0);
-    ((s32(*)(...)) func_0200a8e0)(&ob);
-    ((s32(*)(...)) func_0200a8f0)(&ob);
-    ((s32(*)(...)) func_0200a900)(&ob);
+    b0.func_0200a910(0, 0, 0);
+    b0.func_0200a988(0, 0, 0);
+    b0.func_0200aa00(0, 0, 0);
+    b0.func_0200a8e0();
+    b0.func_0200a8f0();
+    b0.func_0200a900();
     v1 = *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x32);
     v2 = func_0205f364(data_020bd3f4, v1);
     ((s32(*)(...)) func_0205c310)(&data_020bd32c);
@@ -806,7 +805,6 @@ void func_ov031_020d00c0(s32 a0) {
     } else {
         *(s32 *) ((u8 *) a0 + 0x14) = 1;
     }
-    ((s32(*)(...)) func_0200a854)(&ob);
 }
 
 struct Unkov031_020d0354Z {

@@ -211,22 +211,27 @@ s32 func_ov002_020eb56c(s32 a0, struct Unkov002_020e98a4_20 *a1) {
         v1->mUnk_28 = -0x11000;
         v4 = &data_ov002_02129884;
         v5 = &data_ov002_02129874;
-        v1->mUnk_00 = v3 | 1;
+        v1->mUnk_00 = 0;
+        v1->mUnk_00 |= v3 | 1;
         v6 = &data_ov002_0212988c;
         v7 = &data_ov002_0212987c;
         v8 = &data_ov002_02129894;
         v4->mUnk_04 = -0x16000;
         v5->mUnk_04 = -0x11000;
-        v5->mUnk_00 = 0x10000;
+        v5->mUnk_00 = 0;
+        v5->mUnk_00 |= 0x10000;
         v9 = &data_ov002_0212989c;
         v7->mUnk_00 = -0x10000;
-        v7->mUnk_04 = 0x11000;
+        v7->mUnk_04 = 0;
+        v7->mUnk_04 |= 0x11000;
         v4->mUnk_00 = 0;
         v6->mUnk_00 = 0;
-        v6->mUnk_04 = 0x16000;
+        v6->mUnk_04 = 0;
+        v6->mUnk_04 |= 0x16000;
         v8->mUnk_00 = -0x14000;
         v8->mUnk_04 = 0;
-        v9->mUnk_00 = 0x14000;
+        v9->mUnk_00 = 0;
+        v9->mUnk_00 |= 0x14000;
         v9->mUnk_04 = 0;
     }
     v10 = 0;
@@ -236,7 +241,7 @@ s32 func_ov002_020eb56c(s32 a0, struct Unkov002_020e98a4_20 *a1) {
         sp14.mUnk_04 = a1->mUnk_04 + v11[v12].mUnk_04;
         if (((s32(*)(...)) func_ov002_020eaec8)(((struct Unk020c15a8_13 *) &data_ov002_0212981c), a1, &sp14, 0x7000, 0,
                                                 1) == 0) {
-            v10 |= 1 << v12;
+            v10 = v10 | (1 << v12);
         }
     }
     ((s32(*)(...)) func_02012f04)(&spc, v2);
@@ -253,7 +258,7 @@ s32 func_ov002_020eb56c(s32 a0, struct Unkov002_020e98a4_20 *a1) {
         v17 = v14 - 1;
         do {
             if ((v10 & (1 << v14)) != 0) {
-                v18 = (Unkov002_020eb56cX *) (v15->mUnk_00->mUnk_2c(v15));
+                v18 = (Unkov002_020eb56cX *) (((UnkVirtuals *) v15)->func_v11());
                 v19 = ((s32(*)(...)) func_02003108)(a1->mUnk_00 + v16[v14].mUnk_00 - v18->mUnk_00,
                                                     a1->mUnk_04 + v16[v14].mUnk_04 - v18->mUnk_04);
                 if (v17 < 0 || v19 < v19) {
@@ -267,7 +272,7 @@ s32 func_ov002_020eb56c(s32 a0, struct Unkov002_020e98a4_20 *a1) {
             v21 = v20[v17].mUnk_04;
             v15->mUnk_a14 = v20[v17].mUnk_00;
             v15->mUnk_a18 = v21;
-            v10 &= ~(1 << v17);
+            v10 = v10 & (~(1 << v17));
         }
         v22 = spc.mUnk_04 >= 0;
     } while (v22 != 0);
@@ -745,7 +750,8 @@ void UnkStruct_020eb9ec::func_v2(s32 a1) {
                     v13 = (*(struct Unkov002_020eba48W **) &data_ov002_021260e0);
                     v14 = *(s32 *) ((u8 *) ((UnkVirtuals *) v13)->func_v11(-1) + 0x7f8);
                     if (v14 == 0) {
-                        v14 = 0x1ccc;
+                        v14 = 0;
+                        v14 |= 0x1ccc;
                     }
                     ((s32(*)(...)) ::func_ov002_020ebfe0)(a0->mUnk_904, &sp14, v12, &spc, 0x20000, (v14 + 0x800) * a1, 1);
                     if ((spc.mUnk_00 >> 0xc) - (sp14.mUnk_00 >> 0xc) != 0 ||

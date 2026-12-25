@@ -397,24 +397,27 @@ struct Unk02034400Z {
 s32 func_0203435c(...);
 s32 func_02029298(...);
 
-// non-matching: size, frame: 16 bytes smaller (0x130 vs 0x140); 53 words differ (first +0x8)
+// non-matching: order: movne r0, #1 then moveq r0, #0 at +0x34 vs moveq then movne
+#pragma opt_propagation off
 void func_02034400(struct Unk02034310 *a0, struct Unk02034400 *a1) {
     s32 v1;
     struct Unk020292c4B_4 *v2;
     struct Unk020292c4C_4 *v3;
     struct Unk02034400Z sp4;
+    s32 n;
 
     func_0203435c(a0, a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10, a1->mUnk_14);
     v1 = a1->mUnk_18 != 0;
     a0->mUnk_f0 = v1;
+    n = 8;
     v2 = a1->mUnk_00;
     v3 = (Unk020292c4C_4 *) (a1->mUnk_04);
     a0->mUnk_fc = v2;
     a0->mUnk_104 = (int) (v3);
     a0->mUnk_f8 = a1->mUnk_24;
     a0->mUnk_100 = a1->mUnk_28;
-    a0->mUnk_80 = 8 << v2->mUnk_20;
-    a0->mUnk_84 = 8 << v2->mUnk_24;
+    a0->mUnk_80 = n << v2->mUnk_20;
+    a0->mUnk_84 = n << v2->mUnk_24;
     a0->mUnk_ec = 0x1000;
     a0->mUnk_e8 = 0x800;
     a0->mUnk_f4 = 0x3f;
@@ -434,13 +437,14 @@ void func_02034400(struct Unk02034310 *a0, struct Unk02034400 *a1) {
     sp4.mUnk_08 = 0;
     sp4.mUnk_14 = 0;
     sp4.mUnk_18 = 0;
-    sp4.mUnk_04 = 0x70;
+    sp4.mUnk_04 = ((n * 2 + 3) & ~3) + n * 8 + 32;
     sp4.mUnk_0c = a0->mUnk_90;
     sp4.mUnk_0e = a0->mUnk_90;
     sp4.mUnk_10 = a0->mUnk_80;
     sp4.mUnk_12 = a0->mUnk_84;
     ((s32(*)(...)) func_020293ec)(a0, &sp4, 0);
 }
+#pragma opt_propagation reset
 
 void UnkStruct_020342e0::func_v9() {
     func_02029150(this);

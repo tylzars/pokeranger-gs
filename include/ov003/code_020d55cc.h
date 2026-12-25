@@ -1,6 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02016000.h"
+#include "main/code_02009e6c.h"
+#include "main/code_02060000.h"
 
 struct Unk02012f04B;
 struct Unk020a1e78;
@@ -37,6 +40,7 @@ public:
 
 class UnkStruct_02112d98 {
 public:
+    UnkStruct_02112d98() : mUnk_04(0) {}
     virtual ~UnkStruct_02112d98() {}
     virtual void func_v2();
     virtual void func_v3();
@@ -50,6 +54,8 @@ public:
     virtual void func_v11();
     virtual void func_v12();
     virtual s32 func_v13();
+
+    /* 04 */ s32 mUnk_04;
 };
 
 class UnkStruct_0211acfc : public UnkStruct_02112d98 {
@@ -77,6 +83,7 @@ struct Unkov003_020d5eb8B {
 
 class UnkStruct_ov003_020d5eb8 : public UnkStruct_02112d98 {
 public:
+    UnkStruct_ov003_020d5eb8();
     void func_ov003_020d6fdc();
     virtual ~UnkStruct_ov003_020d5eb8();
     virtual void func_v2();
@@ -89,8 +96,9 @@ public:
     virtual void func_v9();
     virtual void func_v10();
 
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ u8 mUnk_08[0x2438];
+    /* 0008 */ UnkStruct_02016094 mUnk_08;
+    /* 2390 */ Unk0200a910 mUnk_2390;
+    /* 23e8 */ Unk0200a910 mUnk_23e8;
     /* 2440 */ struct Unk0200ac1c *mUnk_2440[8];
     /* 2460 */ u8 pad_2460[0x48];
     /* 24a8 */ s32 mUnk_24a8;
@@ -149,12 +157,10 @@ struct Unkov003_0211acbc {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-struct Unk020a1e78 **func_ov003_020d55cc(struct Unk020a1e78 **a0);
 void func_ov003_020d5604(UnkStruct_020103f4 *a0);
 void func_ov003_020d5c00(void *a0, s32 a1);
 void func_ov003_020d56f4(UnkStruct_020103f4 *a0, s32 a1);
 void func_ov003_020d5c54(struct Unkov003_020d5c54 *a0, s32 a1);
 u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3);
-UnkStruct_ov003_020d5eb8 *func_ov003_020d5eb8(UnkStruct_ov003_020d5eb8 *a0);
 struct Unkov003_020d5610;
 void func_ov003_020d5610(struct Unkov003_020d5610 *a0);

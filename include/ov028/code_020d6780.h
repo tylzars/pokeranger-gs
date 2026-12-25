@@ -3,10 +3,10 @@
 #include "types.h"
 #include "code_0207638c.h"
 #include "main/code_02012314.h"
+#include "main/code_02012fcc.h"
 
 struct Unk020291bcB;
 class UnkStruct_020d5b8c;
-class UnkStruct_ov028_020d8c10;
 struct Unkov028_020d65e0Y;
 struct Unkov028_020d6becB;
 struct Unkov028_020d6cb0;
@@ -16,6 +16,7 @@ struct Unkov028_020d7404B;
 class UnkStruct_020d6dac : public UnkStruct_020a29a4 {
 public:
     void func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    UnkStruct_020d6dac();
     virtual ~UnkStruct_020d6dac();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
@@ -59,6 +60,20 @@ struct Unkov028_020d7404B {
     /* 14 */ s32 mUnk_14;
 };
 
+class UnkStruct_020d73b8 : public UnkStruct_020a29a4 {
+public:
+    UnkStruct_020d73b8();
+    virtual ~UnkStruct_020d73b8();
+    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+
+    /* 0c */ struct Unkov028_020d7404B *mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u16 mUnk_16;
+    /* 18 */ u8 pad_18[0xc];
+};
+
 struct Unkov028_020d6780 {
     /* 0000 */ u8 pad_00[0xa8];
     /* 00a8 */ u8 mUnk_a8[0x2c];
@@ -74,7 +89,7 @@ struct Unkov028_020d6780 {
 
 s32 func_ov028_020d6780(struct Unkov028_020d6780 *a0, s32 a1, struct Unk020291bcB *a2);
 void func_ov028_020d692c(UnkStruct_020d5b8c *a0);
-void func_ov028_020d6bec(UnkStruct_ov028_020d8c10 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov028_020d6bec(UnkStruct_020d5b8c *a0, s32 a1, s32 a2, s32 a3);
 void func_ov028_020d6c9c(struct Unkov028_020d65e0Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_ov028_020d6cb0(UnkStruct_020d5b8c *a0, struct Unkov028_020d6cb0 *a1);
 void func_ov028_020d6ce4(UnkStruct_020d5b8c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);

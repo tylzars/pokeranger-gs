@@ -32,8 +32,8 @@ struct Unkov029_020d07c8Z {
 
 // non-matching: size, frame: 20 bytes smaller (0x164 vs 0x178); 29 words differ (first +0xf8)
 void func_ov029_020d07c8(void) {
-    u8 sp20[32];
-    struct Unkov029_020d07c8Z sp4;
+    struct Unk02009e34 sp20;
+    Unk02009e6c sp4;
 
     ((s32(*)(...)) func_02009aa0)(((s32 *) &data_020aa7a0));
     ((s32(*)(...)) GX_SetGraphicsMode)(1, 0, 1);
@@ -50,23 +50,17 @@ void func_ov029_020d07c8(void) {
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     ((s32(*)(...)) func_02009db0)(((s32 *) &data_020aa7a0));
     ((s32(*)(...)) func_020094f8)(1, 1);
-    ((s32(*)(...)) func_02009e34)(sp20);
-    ((s32(*)(...)) func_02009e64)(sp20, 4);
-    sp4.mUnk_00 = 0;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 0;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 0;
-    sp4.mUnk_14 = 0;
-    sp4.mUnk_18 = 0;
+    func_02009e34(&sp20);
+    func_02009e64(&sp20, 4);
+    sp4.func_02009e6c_inline();
     sp4.mUnk_00 = 2;
     sp4.mUnk_04 = 2;
     sp4.mUnk_08 = 7;
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp20, &sp4);
+    func_02009e6c(&sp20, &sp4);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
-    ((s32(*)(...)) func_02009e60)(sp20);
+    ((s32(*)(...)) func_02009e60)(&sp20);
 }
 
 void UnkStruct_ov029_020d1098::func_v12() {
@@ -134,13 +128,4 @@ struct Unk02009064_68 {
     /* 2c */ struct Unk02009064_68 *mUnk_2c;
 };
 
-s32 func_ov029_020d0a1c(s32 a0) {
-    func_0200a854((void *) (a0 + 0x10));
-    func_0200119c((void *) a0);
-    return a0;
-}
-
-s32 func_ov029_020d0a3c(s32 a0) {
-    func_0200a854((void *) (a0 + 0x10));
-    return a0;
-}
+UnkStruct_ov029_020d1098::~UnkStruct_ov029_020d1098() {}

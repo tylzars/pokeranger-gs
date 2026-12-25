@@ -387,7 +387,7 @@ public:
     s32 func_02043d20(s32 a);
     s32 func_02043da0(u8 a);
     s32 func_02043e1c(u32 a);
-    s32 func_02043ec8(s32 a, s32 b);
+    void func_02043ec8(s32 a, s32 b);
     void func_02044308(s32 a);
     void func_02044408(s32 a, struct Unk020422a4H *b, s32 c);
     char *func_020445fc(s32 a);

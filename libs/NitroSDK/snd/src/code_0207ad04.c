@@ -12,7 +12,6 @@ BOOL PXI_IsCallbackReady(int fifotag, int proc);
 const SNDCommand *SND_RecvCommandReply(u32 flags);
 void DC_FlushRange(const void *addr, u32 size);
 extern SNDCommand *data_020c6944[9];
-extern SNDCommand data_020c6c00[256];
 
 // Returns a record from the free list. When there is none and flags bit 0 is set, it flushes or collects replies until
 // one is free; without the bit it returns 0.

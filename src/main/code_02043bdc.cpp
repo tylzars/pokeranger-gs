@@ -5,6 +5,14 @@
 #include "main/code_0204ac88.h"
 #include "unk_virtuals.h"
 
+s32 data_020a4bcc[9] = {0, 1, 2, 3, 4, 5, 6, 7, 1};
+s32 data_020a4bf0[9] = {0, 1, 3, 5, 6, 7, 8, 9, 0xa};
+s32 data_020a4c14[11] = {0, 1, 3, 4, 0xa, 0xf, 0x12, 0x13, 0x14, 0x15, 0x16};
+s32 data_020a4c40[11] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa};
+s32 data_020a4c6c[13] = {0, 1, 3, 4, 6, 0xa, 0xb, 0xf, 0x12, 0x13, 0x14, 0x15, 0x16};
+s32 data_020a4ca0[13] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc};
+s32 data_020b8770[4];
+
 s32 UnkStruct_02044d90::func_v17() {
     return 0;
 }
@@ -20,18 +28,6 @@ struct Unk020b87b0 {
     /* 10 */ u16 mUnk_10[4];
 };
 
-struct Unk020b8784 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0xa];
-};
-
-struct Unk020b8786 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0xa];
-};
-
-extern struct Unk020b8784 data_020b8784[];
-extern struct Unk020b8786 data_020b8786[];
 extern struct Unk020b87b0 data_020b87b0[];
 
 static inline struct Unk020b87b0 *Unk020b87b0_Get(s32 n) {
@@ -42,8 +38,8 @@ void UnkStruct_020422a4::func_02043be8(u8 a1, s32 a2, u16 a3) {
     Unk020b87b0_Get(vfunc_74())->mUnk_0c[a1] = a2;
     Unk020b87b0_Get(vfunc_74())->mUnk_10[a1] = a3;
     mUnk_0c[a1] = 1;
-    data_020b8784[a1].mUnk_00 = a2;
-    data_020b8786[a1].mUnk_00 = a3;
+    data_020b8780[a1].mUnk_04 = a2;
+    data_020b8780[a1].mUnk_06 = a3;
 }
 
 void func_02043c74(u8 a0, u16 a1) {
@@ -131,19 +127,21 @@ void func_02043e30(UnkStruct_020422a4 *a0) {
     }
 }
 
-// non-matching: sched: 3 words differ (first +0x0)
-s32 func_02043e98(s32 a0, s32 a1) {
-    return (data_020b93c8[a1 / 4] >> (a1 % 4 << 1)) & 3;
+static inline u8 func_02043e98_inline(u8 *p, s32 i) {
+    return (p[i / 4] >> (i % 4 << 1)) & 3;
 }
 
-s32 UnkStruct_020422a4::func_02043ec8(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+s32 func_02043e98(s32 a0, s32 a1) {
+    return func_02043e98_inline(data_020b93c8, a1);
+}
 
-    v1 = a1 % 4 << 1;
-    v2 += ((u32) (a1 >> 1) >> 0x1e);
-    data_020b93c8[v2 >> 2] = (a2 << v1) & 0xff | (~(3 << v1) & 0xff & data_020b93c8[v2 >> 2]);
-    return v2;
+static inline void func_02043ec8_inline(u8 *p, s32 i, s32 v) {
+    s32 sh = i % 4 << 1;
+    p[i / 4] = (v << sh) & 0xff | (~(3 << sh) & 0xff & p[i / 4]);
+}
+
+void UnkStruct_020422a4::func_02043ec8(s32 a1, s32 a2) {
+    func_02043ec8_inline(data_020b93c8, a1, a2);
 }
 
 void func_02043f14(s32 a0, u8 a1, s32 a2) {
@@ -161,7 +159,7 @@ void func_02043f58(s32 a0, u16 a1, s32 a2) {
     if (a2 == 0 && data_020b8770[a0] != 0) {
         return;
     }
-    data_020b8782[a0].mUnk_00 = a1;
+    data_020b8780[a0].mUnk_02 = a1;
 }
 
 void func_02043f8c(void) {

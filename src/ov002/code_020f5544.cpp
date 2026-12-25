@@ -1210,7 +1210,10 @@ static inline void sub020f5834(P020f5834 &p, UnkVirtuals *a) {
     p.x -= q->x;
     p.y -= q->y;
 }
-// non-matching: regs: 5 words differ (first +0x20): pD in r5 and v2 in r6 swapped
+static inline s32 func_ov002_020f5834_inline(struct Unkov002_020f5834F *f) {
+    return f->mUnk_1bc;
+}
+
 void func_ov002_020f5834(struct Unkov002_020f5834 *a0, struct Unkov002_020f5834B *a1) {
     struct Unkov002_020f5834Z **v20;
     s32 v19;
@@ -1234,7 +1237,7 @@ void func_ov002_020f5834(struct Unkov002_020f5834 *a0, struct Unkov002_020f5834B
     struct Unkov002_020f5834_108 sp14;
 
     v1 = &a1->mUnk_2000;
-    v2 = v1->mUnk_1bc;
+    v2 = func_ov002_020f5834_inline(v1);
     v3 = ((UnkVirtuals *) a1)->func_v30(v1);
     UnkStruct_020b617c *pD = &data_020b617c;
     if (a0->mUnk_928 == 0) {
@@ -1255,9 +1258,9 @@ void func_ov002_020f5834(struct Unkov002_020f5834 *a0, struct Unkov002_020f5834B
                 }
             }
         }
-        if (a0->mUnk_928 == 0) {
-            return;
-        }
+    }
+    if (a0->mUnk_928 == 0) {
+        return;
     }
     if (((UnkVirtuals *) a0)->func_v38() != 0) {
         return;

@@ -21,7 +21,7 @@ struct Unkov002_020eab28Z {
 };
 
 extern const s32 data_ov002_0211fa88[];
-extern const struct Unkov002_020eab28Z data_ov002_0211faa4[];
+extern const struct Unkov002_020eab28Z data_ov002_0211faa4[7];
 
 void func_ov002_020eb058(struct UnkStruct_020eb058 *a0, s32 a1, s32 a2);
 void func_ov002_020eab1c(UnkStruct_0210b420 *a0, s32 a1);

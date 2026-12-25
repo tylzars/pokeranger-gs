@@ -456,7 +456,11 @@ void func_02045f5c(struct Unk0204537c *a0) {
 s32 func_ov003_020dc3b0(...);
 s32 func_020462dc(...);
 
-// non-matching: frame, regs: 4 words differ (first +0x24)
+struct Unk0204601cEntry {
+    /* 00 */ u8 mUnk_00[0x21];
+    /* 21 */ u8 mUnk_21[6];
+};
+
 void func_0204601c(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     u32 v3;
@@ -478,10 +482,8 @@ void func_0204601c(s32 a0) {
     s32 v19;
     s32 v20;
     s32 v21;
-    u8 sp0[33];
-    u8 sp21[6];
-    u8 sp200[76];
-    u8 sp27[473];
+    Unk0204601cEntry sp0;
+    Unk0204601cEntry sp27[14];
 
     v1 = *(s32 *) ((u8 *) a0 + 0x338);
     if (v1 == 0) {
@@ -489,7 +491,7 @@ void func_0204601c(s32 a0) {
         return;
     }
     u32 v2 = (s32) sp27;
-    v3 = (s32) sp200 + 0x49;
+    v3 = (s32) (sp27 + 14);
     do {
         ((s32(*)(...)) func_ov023_020d20cc)(v2);
         v2 += 0x27;
@@ -534,7 +536,7 @@ void func_0204601c(s32 a0) {
                 ((s32(*)(...)) func_02046a30)(a0);
                 return;
             }
-            ((s32(*)(...)) func_ov026_020dc368)((s32) sp0, v16);
+            ((s32(*)(...)) func_ov026_020dc368)((s32) &sp0, v16);
             v17 = *(s32 *) ((u8 *) ((u8 *) &data_020b99f4) + 4);
             v18 = ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v17) + 0x84))(v17);
             ((s32(*)(...)) MIi_CpuClearFast)(0, v18, 0x68);
@@ -545,7 +547,7 @@ void func_0204601c(s32 a0) {
             ((s32(*)(...)) DC_FlushRange)(v20, 0x68);
             ((s32(*)(...)) func_0204b450)();
             v21 = *(s32 *) ((u8 *) ((u8 *) &data_020b99f4) + 4);
-            if (((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v21) + 0x20))(v21, (s32) sp21) != 0) {
+            if (((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v21) + 0x20))(v21, (s32) sp0.mUnk_21) != 0) {
                 ((s32(*)(...)) func_0200e218)((s32) a0 + 0x334);
                 ((s32(*)(...)) func_02046b28)(a0);
                 return;
@@ -595,39 +597,35 @@ struct Unk020b61b0_9 {
     /* 40 */ s32 mUnk_40;
 };
 
-// non-matching: order: 3 words differ (first +0x14)
 s32 func_020462dc(struct Unk0204537c *a0) {
     s32 v1;
 
     switch ((*(struct Unk020b974c_9 *) &data_020b974c).mUnk_178) {
-
         case 3:
-            if ((*(struct Unk020b974c_9 *) &data_020b974c).mUnk_178 == 3) {
-                return 0;
-            }
-            v1 = (*(struct Unk020b974c_9 *) &data_020b974c).mUnk_194;
-            switch (v1) {
-                case 1:
-                    ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_9 *) &data_020b61b0), 0, 0x1e, 1);
-                    ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_9 *) &data_020b61b0), 1, 0x1e, 1);
-                    ((s32(*)(...)) func_02045a3c)(a0, 9);
-                    return 1;
-                case 2:
-                    if (((s32(*)(...)) func_020463cc)() != 0) {
-                        return 1;
-                    }
-                    break;
-                case 3:
-                    ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_9 *) &data_020b61b0), 0, 0x1e, 1);
-                    ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_9 *) &data_020b61b0), 1, 0x1e, 1);
-                    ((s32(*)(...)) func_02045a3c)(a0, 0xa);
-                    return 1;
-                case 4:
-                    ((s32(*)(...)) func_02045a3c)(a0, 0xb);
-                    return 1;
-            }
             return 0;
     }
+    v1 = (*(struct Unk020b974c_9 *) &data_020b974c).mUnk_194;
+    switch (v1) {
+        case 1:
+            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_9 *) &data_020b61b0), 0, 0x1e, 1);
+            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_9 *) &data_020b61b0), 1, 0x1e, 1);
+            ((s32(*)(...)) func_02045a3c)(a0, 9);
+            return 1;
+        case 2:
+            if (((s32(*)(...)) func_020463cc)() != 0) {
+                return 1;
+            }
+            break;
+        case 3:
+            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_9 *) &data_020b61b0), 0, 0x1e, 1);
+            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_9 *) &data_020b61b0), 1, 0x1e, 1);
+            ((s32(*)(...)) func_02045a3c)(a0, 0xa);
+            return 1;
+        case 4:
+            ((s32(*)(...)) func_02045a3c)(a0, 0xb);
+            return 1;
+    }
+    return 0;
 }
 
 s32 func_020463cc(void) {

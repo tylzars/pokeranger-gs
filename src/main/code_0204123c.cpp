@@ -147,29 +147,28 @@ void func_0204123c(struct Unk020411c4_2 *a0, s32 a1, s32 a2) {
 
 u16 *func_02041734(...);
 
-// non-matching: regs: 34 words differ (first +0x10)
 void func_02041454(struct Unk020411c4_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
-    s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v11;
+    u16 *v12;
+    s32 v2;
     s32 v9;
     s32 v10;
-    u16 *v12;
+    s32 v11;
     s32 v13;
     s32 v14;
     s32 v15;
     s32 v16;
     s32 v17;
-    s32 v18;
     s32 v19;
     s32 v20;
     s32 v21;
+    s32 v18;
     s32 v22;
     u16 *v23;
     u16 *v24;
@@ -177,12 +176,12 @@ void func_02041454(struct Unk020411c4_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 
     v1 = a0->mUnk_6c / 8;
     v2 = a0->mUnk_70 / 8;
-    v3 = a0->mUnk_80 / 8;
     v4 = a1;
     v5 = a2;
     v6 = a3;
     a4 = a4;
     v7 = a0->mUnk_7c / 8;
+    v3 = a0->mUnk_80 / 8;
     if (a0->mUnk_5c == 0) {
         return;
     }
@@ -258,7 +257,6 @@ void UnkStruct_02040e90::func_020416f8(s32 *a1, s32 *a2, s32 *a3, s32 *a4) {
     *a4 = v2 >> 3;
 }
 
-// non-matching: size: 4 bytes smaller (0x6c vs 0x70); 19 words differ (first +0x4)
 u16 *func_02041734(s32 a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     s32 v2;
@@ -271,7 +269,9 @@ u16 *func_02041734(s32 a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     if (v2 < 0) {
         v2 = a5 - -v2 % a5;
     }
-    return &a1[v2 % a5 * a4 + v1 % a4];
+    v1 = v1 % a4;
+    v2 = v2 % a5;
+    return &a1[v2 * a4 + v1];
 }
 
 u16 *func_020417a4(struct Unk020411c4 *a0, struct Unk020417a4Z *a1, s32 a2, s32 a3, s32 a4, s32 a5) {

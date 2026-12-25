@@ -2,10 +2,12 @@
 
 #include "types.h"
 #include "ov003/code_020e7934.h"
+#include "ov003/code_020d3254.h"
 
 struct Unkov003_020de9c0;
 struct Unkov003_020e88ec;
 struct Unkov003_020e8750Y;
+struct Unkov003_020e461c;
 struct Unkov003_020e884c;
 struct Unkov003_020e884cB;
 struct Unkov003_020e90e8;
@@ -31,6 +33,17 @@ struct Unkov003_020e884c {
 void func_ov003_020e8508(UnkStruct_0211b5fc *a0);
 void func_ov003_020e8744(struct Unkov003_020e8750Y *a0);
 struct Unkov003_020e8750Y *func_ov003_020e8750(struct Unkov003_020e8750Y *a0);
+
+struct Unkov003_020e461c {
+    ~Unkov003_020e461c() {
+        func_ov003_020e8750((struct Unkov003_020e8750Y *) this);
+    }
+
+    /* 00 */ u8 pad_00[0x1c];
+    /* 1c */ UnkStruct_ov003_020dcc84 mUnk_1c[4];
+    /* cc */ UnkStruct_0211b5fc mUnk_cc;
+};
+
 void func_ov003_020e884c(struct Unkov003_020e884c *a0);
 void func_ov003_020e88dc(s32 a0);
 void func_ov003_020e88e0(struct Unkov003_020e8750Y *a0);

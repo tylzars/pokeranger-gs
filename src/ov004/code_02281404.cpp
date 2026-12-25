@@ -75,11 +75,13 @@ struct Unkov004_022814c4Z {
     /* 02 */ u16 mUnk_02;
 };
 
-extern u8 data_ov004_022af8d8[];
+extern const u8 data_ov004_022af8d8[];
 extern struct Unkov004_022f19a4 data_ov004_022f19a4;
 
+const u8 data_ov004_022af8d8[12] = "NINTENDO-DS";
+u8 data_ov004_022b1d54[32] = "https://nas.nintendowifi.net/ac";
+
 EditAddrKeyboard *gEditAddrKeyboard;
-extern void *data_ov004_022f19a8;
 
 void ReleaseEditAddrKeyboard(TaskEntry *a0) {
     s32 i;
@@ -111,7 +113,7 @@ void ReleaseValueRecordsRequest(s32 a0) {
             WriteApWorkFromAossResult(v1->mUnk_117);
         }
     }
-    FreeExpHeapBlockAndClearPointer(&data_ov004_022f19a8);
+    FreeExpHeapBlockAndClearPointer(&data_ov004_022f19a4.mUnk_04);
 }
 
 void func_ov004_022814c4(void) {
@@ -159,11 +161,11 @@ s32 func_ov004_02281624(void) {
     s32 v1;
 
     if (func_ov004_02276b78(
-            (struct Unkov004_022814c4 *) (*(struct Unkov004_022f19a4 *) &data_ov004_022f19a4).mUnk_04) == 0) {
-        (*(struct Unkov004_022f19a4 *) &data_ov004_022f19a4).mUnk_00 = 1;
+            (struct Unkov004_022814c4 *) data_ov004_022f19a4.mUnk_04) == 0) {
+        data_ov004_022f19a4.mUnk_00 = 1;
         return 1;
     }
-    v1 = (*(struct Unkov004_022f19a4 *) &data_ov004_022f19a4).mUnk_04->mUnk_116;
+    v1 = data_ov004_022f19a4.mUnk_04->mUnk_116;
     if (v1 == 1 || (u32) ((v1 + 0xfd) & 0xff) <= 2) {
         return 0;
     }

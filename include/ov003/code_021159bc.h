@@ -93,7 +93,6 @@ struct Unkov003_021166b8 {
     /* 260 */ s32 mUnk_260;
 };
 
-s32 func_ov003_02115b64(s32 a0);
 void func_ov003_02115c50(s32 a0);
 void func_ov003_02115d3c(struct Unkov003_02115d3c *a0);
 void func_ov003_02115e28(struct Unkov003_02115bac *a0, s32 a1, s32 a2, s32 a3);

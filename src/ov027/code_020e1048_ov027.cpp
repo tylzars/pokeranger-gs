@@ -277,31 +277,13 @@ s32 Unkov027_020e16e0::func_ov027_020e16e0(const Unkov027_020e16e0 &a) const {
     return v2;
 }
 
-struct Unkov027_020e1754Z *func_ov027_020e1754(struct Unkov027_020e1754Z *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    func_0200d080((struct Unk0200d080 *) a0->mUnk_08);
-    a0->mUnk_1c = &data_020a27b4;
-    a0->mUnk_20 = 0;
-    a0->mUnk_24 = 0;
-    a0->mUnk_28 = 0;
-    a0->mUnk_34 = 0;
-    func_020020a4((struct Unk020b7c7c *) a0->mUnk_38);
-    a0->mUnk_50 = 0;
-    a0->mUnk_54 = 0;
-    a0->mUnk_58 = 0;
-    a0->mUnk_78 = 0;
-    a0->mUnk_80 = 1;
-    a0->mUnk_84 = 0;
-    a0->mUnk_88 = 0;
-    MI_CpuFill8(a0->mUnk_5c, 0, 0x1c);
-    return a0;
+UnkStruct_ov027_020e1754::UnkStruct_ov027_020e1754() :
+    mUnk_00(0), mUnk_04(0), mUnk_54(0), mUnk_58(0), mUnk_78(0), mUnk_80(1), mUnk_84(0), mUnk_88(0) {
+    MI_CpuFill8(mUnk_5c, 0, 0x1c);
 }
 
-s32 func_ov027_020e17d0(s32 a0) {
-    func_ov027_020e1bd4((struct Unkov027_020e1bd4X *) a0);
-    func_0200e470((void **) (a0 + 0x1c));
-    return a0;
+UnkStruct_ov027_020e1754::~UnkStruct_ov027_020e1754() {
+    func_ov027_020e1bd4((struct Unkov027_020e1bd4X *) this);
 }
 
 // non-matching: frame, regs, order: 12 words differ (first +0x1f4)

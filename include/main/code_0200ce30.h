@@ -87,6 +87,8 @@ struct Unk0200d30c {
 };
 
 struct Unk0200d080 {
+    Unk0200d080();
+
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -96,7 +98,7 @@ struct Unk0200d080 {
 };
 
 struct Unk0200d07c {
-    Unk0200d07c();
+    Unk0200d07c() {}
     ~Unk0200d07c();
 
     /* 00 */ Unk0200d080 mUnk_00;
@@ -208,9 +210,9 @@ struct Unk0200d5ec {
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
-extern const char data_020a26d8[];
-extern const char data_020a2704[];
-extern const char data_020a2710[];
+extern char data_020a26d8[];
+extern char data_020a2704[];
+extern char data_020a2710[];
 extern struct Unk0200d07c data_020ab48c;
 extern void *data_020ab4b8;
 extern OSThread data_020ab4c8;

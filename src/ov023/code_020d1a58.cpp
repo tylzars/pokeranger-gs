@@ -1114,11 +1114,7 @@ void UnkStruct_ov023_020d2390::func_ov023_020d25e8() {
 
 void UnkStruct_ov023_020d2390::func_v3() {}
 
-extern u8 data_ov023_020d8e88[];
-
-UnkStruct_020d2644::UnkStruct_020d2644() {
-    *(void **) this = data_ov023_020d8e88;
-}
+UnkStruct_ov023_020d2644::UnkStruct_ov023_020d2644() {}
 
 void UnkStruct_ov023_020d2644::func_v0(struct Unkov023_020d2654 *a1) {
     struct Unkov023_020d5ed8 *v1;

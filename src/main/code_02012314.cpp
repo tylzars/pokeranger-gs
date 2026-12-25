@@ -341,17 +341,8 @@ struct Unk020a1e78_11 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-struct Unk020a1e78_11 **func_02012764(struct Unk020a1e78_11 **a0) {
-    *a0 = (Unk020a1e78_11 *) (&data_020a29bc);
-    ((UnkVirtuals *) a0)->func_v4();
-    return a0;
-}
-
-struct Unk020a1e78_11 **func_0201278c(struct Unk020a1e78_11 **a0) {
-    *a0 = (Unk020a1e78_11 *) (&data_020a29bc);
-    ((UnkVirtuals *) a0)->func_v4();
-    func_0200119c(a0);
-    return a0;
+UnkStruct_02012764::~UnkStruct_02012764() {
+    ((UnkVirtuals *) this)->func_v4();
 }
 
 struct Unk020127bc_4 {

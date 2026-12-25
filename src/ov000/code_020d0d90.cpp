@@ -10,8 +10,7 @@
 #pragma opt_propagation off
 const u8 data_ov000_020d1b2c[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
 
-// non-matching: size, frame: push of r4-r8 vs r3-r7; a new register for the changed a0 vs r7 kept; 4 bytes smaller
-// (0x8c vs 0x90)
+// non-matching: 26 words differ
 s32 func_ov000_020d0d90(s32 a0, s32 a1, s32 a2) {
     u32 b[4];
     struct Unkov000_020d1b60 *p;
@@ -19,14 +18,16 @@ s32 func_ov000_020d0d90(s32 a0, s32 a1, s32 a2) {
 
     p = &DSProt_BSS;
     base = (u32) p->mUnk_1600;
-    a0 = a0 - base + ((u32) a1 >> 20);
+    a0 -= base;
+    a0 += (u32) a1 >> 20;
     a2 -= base;
     b[0] = a0 ^ a2;
     b[1] = a2 ^ (((u32) a0 << 8) | ((u32) a0 >> 24));
     b[2] = a2 ^ (((u32) a0 << 16) | ((u32) a0 >> 16));
     b[3] = a2 ^ (((u32) a0 << 24) | ((u32) a0 >> 8));
-    ((s32(*)(...)) func_ov000_020d1a18)((u8 *) b, a1 - 0x1600, a1 - 0x1600, a2);
-    func_ov000_020d0ba4(a1 - 0x1600, a2);
+    a1 -= 0x1600;
+    ((s32(*)(...)) func_ov000_020d1a18)((u8 *) b, a1, a1, a2);
+    func_ov000_020d0ba4(a1, a2);
     return a0 + base;
 }
 #pragma opt_propagation reset
@@ -213,124 +214,76 @@ u32 func_ov000_020d11c4(u8 *a0, s32 a1) {
     return ~v;
 }
 
-// non-matching: size, frame: 16 bytes larger (0x128 vs 0x118); 33 words differ (first +0x24)
 s32 func_ov000_020d12d0(s32 a0) {
-    u16 v2;
-    s32 v3;
-    s32 v6;
-    s32 v7;
-    s32 v9;
-    s32 v10;
-    s32 v12;
-    s32 v14;
-    s32 v15;
-    u8 sp10[28];
-    u8 sp2c[512];
-
-    s32 v1 __attribute__((aligned(4))) = 0x1000;
-    v2 = ((s32(*)(...)) OS_GetLockID)();
-    v3 = v2;
-    ((s32(*)(...)) CARD_LockRom)(v2);
-    s32 v4 = 0;
-    v6 = (s32) sp10;
-    v7 = v4;
-    do {
-        func_ov000_020d1258(((s32) sp2c), v1, 0x200);
-        *(s32 *) ((u8 *) v6 + (v4 << 2)) = func_ov000_020d1294(((s32) sp2c), 0x200);
-        ((s32(*)(...)) CARDi_ReadRom)(-1, v1 + 0x7000, ((s32) sp2c), 0x200, v7, v7, v7);
-        v4++;
-        *(s32 *) ((u8 *) (v6 + (v4 << 2)) + 0xc) = func_ov000_020d1294(((s32) sp2c), 0x200);
-        v1 += 0x200;
-    } while (v4 < 3);
-    ((s32(*)(...)) CARD_UnlockRom)(v3);
-    ((s32(*)(...)) func_02076e84)(v3);
-    v9 = *(s32 *) ((u8 *) sp10 + 0xc);
-    v10 = 0;
-    while (v9 == *(s32 *) ((u8 *) ((s32) sp10) + (v10 * 0x4))) {
-        v10++;
-        if (v10 < 3) {
-            continue;
-        }
-        v12 = *(s32 *) ((u8 *) sp10 + 0x10);
-        if (v9 == v12) {
-            goto l59;
-        }
-    l59:;
-        if (v9 == v12 && v9 == (*(s32 *) ((u8 *) sp10 + 0x14))) {
-            v14 = 0xfb;
-            goto l64;
-        }
-        v14 = 0xf1;
-    l64:;
-        v15 = 0;
-        do {
-            *(s32 *) ((u8 *) ((s32) sp2c) + (v15 * 0x4)) = v15;
-            v15++;
-        } while (v15 < 0x80);
-        return v14 * 0xbf;
+    s32 off = 0x1000;
+    u32 crc[7];
+    u32 buf[0x80];
+    u16 lock = ((s32(*)(...)) OS_GetLockID)();
+    ((s32(*)(...)) CARD_LockRom)(lock);
+    for (s32 i = 0; i < 3; i++) {
+        func_ov000_020d1258(buf, off, 0x200);
+        crc[i] = func_ov000_020d1294(buf, 0x200);
+        ((s32(*)(...)) CARDi_ReadRom)(-1, off + 0x7000, buf, 0x200, 0, 0, 0);
+        crc[i + 3] = func_ov000_020d1294(buf, 0x200);
+        off += 0x200;
     }
-    v14 = 0xfb;
-    goto l64;
+    ((s32(*)(...)) CARD_UnlockRom)(lock);
+    ((s32(*)(...)) func_02076e84)(lock);
+    s32 v;
+    u32 x = crc[3];
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        if (x != crc[i]) {
+            v = 0xfb;
+            goto done;
+        }
+    }
+    if (x == crc[4] && x == crc[5]) {
+        v = 0xfb;
+    } else {
+        v = 0xf1;
+    }
+done:
+    for (s32 j = 0; j < 0x80; j++) {
+        buf[j] = j;
+    }
+    return v * 0xbf;
 }
 
-// non-matching: size, frame: 16 bytes larger (0x128 vs 0x118); 33 words differ (first +0x24)
 s32 func_ov000_020d13e8(s32 a0) {
-    u16 v2;
-    s32 v3;
-    s32 v6;
-    s32 v7;
-    s32 v9;
-    s32 v10;
-    s32 v12;
-    s32 v14;
-    s32 v15;
-    u8 sp10[28];
-    u8 sp2c[512];
-
-    s32 v1 __attribute__((aligned(4))) = 0x1000;
-    v2 = ((s32(*)(...)) OS_GetLockID)();
-    v3 = v2;
-    ((s32(*)(...)) CARD_LockRom)(v2);
-    s32 v4 = 0;
-    v6 = (s32) sp10;
-    v7 = v4;
-    do {
-        ((s32(*)(...)) func_ov000_020d1258)(((s32) sp2c), v1, 0x200);
-        *(s32 *) ((u8 *) v6 + (v4 << 2)) = ((s32(*)(...)) func_ov000_020d1294)(((s32) sp2c), 0x200);
-        ((s32(*)(...)) CARDi_ReadRom)(-1, v1 + 0x7000, ((s32) sp2c), 0x200, v7, v7, v7);
-        v4++;
-        *(s32 *) ((u8 *) (v6 + (v4 << 2)) + 0xc) = ((s32(*)(...)) func_ov000_020d1294)(((s32) sp2c), 0x200);
-        v1 += 0x200;
-    } while (v4 < 3);
-    ((s32(*)(...)) CARD_UnlockRom)(v3);
-    ((s32(*)(...)) func_02076e84)(v3);
-    v9 = *(s32 *) ((u8 *) sp10 + 0xc);
-    v10 = 0;
-    while (v9 == *(s32 *) ((u8 *) ((s32) sp10) + (v10 * 0x4))) {
-        v10++;
-        if (v10 < 3) {
-            continue;
-        }
-        v12 = *(s32 *) ((u8 *) sp10 + 0x10);
-        if (v9 == v12) {
-            goto l59;
-        }
-    l59:;
-        if (v9 == v12 && v9 == (*(s32 *) ((u8 *) sp10 + 0x14))) {
-            v14 = 0xf1;
-            goto l64;
-        }
-        v14 = 0xfb;
-    l64:;
-        v15 = 0;
-        do {
-            *(s32 *) ((u8 *) ((s32) sp2c) + (v15 << 2)) = v15;
-            v15++;
-        } while (v15 < 0x80);
-        return v14 * 0xb5;
+    s32 off = 0x1000;
+    u32 crc[7];
+    u32 buf[0x80];
+    u16 lock = ((s32(*)(...)) OS_GetLockID)();
+    ((s32(*)(...)) CARD_LockRom)(lock);
+    for (s32 i = 0; i < 3; i++) {
+        func_ov000_020d1258(buf, off, 0x200);
+        crc[i] = func_ov000_020d1294(buf, 0x200);
+        ((s32(*)(...)) CARDi_ReadRom)(-1, off + 0x7000, buf, 0x200, 0, 0, 0);
+        crc[i + 3] = func_ov000_020d1294(buf, 0x200);
+        off += 0x200;
     }
-    v14 = 0xf1;
-    goto l64;
+    ((s32(*)(...)) CARD_UnlockRom)(lock);
+    ((s32(*)(...)) func_02076e84)(lock);
+    s32 v;
+    u32 x = crc[3];
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        if (x != crc[i]) {
+            v = 0xf1;
+            goto done;
+        }
+    }
+    if (x == crc[4] && x == crc[5]) {
+        v = 0xf1;
+    } else {
+        v = 0xfb;
+    }
+done:
+    for (s32 j = 0; j < 0x80; j++) {
+        buf[j] = j;
+    }
+    return v * 0xb5;
 }
 
 s32 func_ov000_020d1578(void) {

@@ -205,7 +205,6 @@ struct Unk020023acY {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: size 0x260 vs 0x264, 20 words apart
 s32 func_020023ac(struct Unk020023ac *a0, struct Unk02001fa4_11 *a1, u32 a2, s32 a3, s32 a4) {
     s32 v1;
     u32 v3;
@@ -222,9 +221,9 @@ s32 func_020023ac(struct Unk020023ac *a0, struct Unk02001fa4_11 *a1, u32 a2, s32
     v1 = a2 >> 0x18;
     v2 = &a0->mUnk_60[v1];
     v3 = a2 & -0xff000001;
-    v4 = v2->mUnk_60 & 1;
     v5 = a3;
     v6 = v5 != 0;
+    v4 = v2->mUnk_60 & 1;
     v8 = ((s32(*)(...)) func_020029a0)(a0, v1);
     if (a0->mUnk_04 == 0) {
         return 0;
@@ -267,9 +266,13 @@ s32 func_020023ac(struct Unk020023ac *a0, struct Unk02001fa4_11 *a1, u32 a2, s32
                 break;
         }
     } else {
-        v5 = v5 == 0 ? (a4 & 1) != 0 ? ((s32(*)(...)) func_020010ec)(sp4.mUnk_04, -4)
-                                     : ((s32(*)(...)) func_020010ec)(sp4.mUnk_04, 4)
-                     : v5;
+        if (v5 == 0) {
+            if ((a4 & 1) != 0) {
+                v5 = ((s32(*)(...)) func_020010ec)(sp4.mUnk_04, -4);
+            } else {
+                v5 = ((s32(*)(...)) func_020010ec)(sp4.mUnk_04, 4);
+            }
+        }
         ((s32(*)(...)) FS_SeekFile)(&v2->mUnk_08, v2->mUnk_58 + sp4.mUnk_00, 0);
         ((s32(*)(...)) func_0207d6e4)(&v2->mUnk_08, v5, sp4.mUnk_04);
     }

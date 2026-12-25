@@ -987,39 +987,24 @@ void func_ov020_020d1918(struct Unkov020_020d1918_2 *a0, s32 a1) {
     ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
 }
 
-struct Unkov020_020d1c00Z {
-    /* 00 */ s32 mUnk_00[4];
+struct Unkov020_020d1c00A {
+    s32 mUnk_00[61];
 };
 
-struct Unkov020_020d1c00Y {
-    /* 00 */ s32 mUnk_00[2];
+struct Unkov020_020d1c00B {
+    s32 mUnk_00[26];
 };
 
 extern u8 data_ov020_020d2610[];
 extern u8 data_ov020_020d2678[];
 
-// non-matching: size, frame: 24 bytes larger (0x164 vs 0x14c); 36 words differ (first +0xc)
 s32 func_ov020_020d1c00(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
-    u8 sp0[104];
-    u8 sp68[244];
+    struct Unkov020_020d1c00A sp68 = *(struct Unkov020_020d1c00A *) data_ov020_020d2678;
+    struct Unkov020_020d1c00B sp0 = *(struct Unkov020_020d1c00B *) data_ov020_020d2610;
 
-    v1 = (s32) sp68;
-    for (v2 = 0xf; v2 != 0; v2--) {
-        *(struct Unkov020_020d1c00Z *) ((u8 *) v1) = *(struct Unkov020_020d1c00Z *) ((u8 *) data_ov020_020d2678);
-    }
-    v3 = (s32) sp0;
-    *(s32 *) ((u8 *) v1) = *(s32 *) ((u8 *) data_ov020_020d2678);
-    for (v4 = 6; v4 != 0; v4--) {
-        *(struct Unkov020_020d1c00Z *) ((u8 *) v3) = *(struct Unkov020_020d1c00Z *) ((u8 *) data_ov020_020d2610);
-    }
-    *(struct Unkov020_020d1c00Y *) ((u8 *) v3) = *(struct Unkov020_020d1c00Y *) ((u8 *) data_ov020_020d2610);
     v5 = *(s32 *) ((u8 *) a0 + 0x23a4);
     if (v5 == -1) {
         return 0;
@@ -1036,13 +1021,13 @@ s32 func_ov020_020d1c00(s32 a0, s32 a1) {
             return v6 + 5;
         }
         if (a1 == 1 && v6 > 0x50) {
-            return *(s32 *) ((u8 *) sp0 + (v6 - 0x3c << 2));
+            return sp0.mUnk_00[v6 - 0x3c];
         }
         if (a1 == 0) {
-            return *(s32 *) ((u8 *) sp0 + (v6 - 0x3c << 2));
+            return sp0.mUnk_00[v6 - 0x3c];
         }
     } else {
-        v7 = *(s32 *) ((u8 *) sp68 + (v6 << 2));
+        v7 = sp68.mUnk_00[v6];
         if (a1 == 0) {
             return v7;
         }

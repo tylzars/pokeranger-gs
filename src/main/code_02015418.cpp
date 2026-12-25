@@ -419,13 +419,6 @@ static inline void func_02015bfc_inline(s32 a0, s32 a1, s32 a2) {
     reg_G3_MTX_TRANS = a2;
 }
 
-static inline void func_02015bfc_inline2(struct Unk020153d4B *a0, s32 a1, s32 a2) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = a2;
-}
-
-// non-matching: size: ldm r4 {r0, r1} vs ldr r1 and ldr r0; r3 vs ip and ip vs r3 in the two subs; 4 bytes smaller
-// (0x15c vs 0x160)
 s32 UnkStruct_02015b48::func_v2(s32 a1, struct Unk020291bcB *p2) {
     struct Unk02015bfc *a0 = (struct Unk02015bfc *) this;
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
@@ -435,7 +428,9 @@ s32 UnkStruct_02015b48::func_v2(s32 a1, struct Unk020291bcB *p2) {
     struct Unk02015bfcC *v4;
 
     a0->mUnk_10 = a1 + 1;
-    func_02015bfc_inline2(&v1, a2->mUnk_00 - 0x80000, a2->mUnk_04 - 0x60000);
+    v1 = *(struct Unk020153d4B *) a2;
+    v1.mUnk_00 -= 0x80000;
+    v1.mUnk_04 -= 0x60000;
     a0->mUnk_14 = v1.mUnk_00 >> 12;
     a0->mUnk_16 = v1.mUnk_04 >> 12;
     reg_G3_MTX_MODE = 1;

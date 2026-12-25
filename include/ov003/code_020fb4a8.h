@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02009e6c.h"
+#include "main/code_0200ab40.h"
 #include "main/code_0200b4c0.h"
 #include "ov003/code_020d00c0_ov003.h"
 
@@ -17,6 +18,8 @@ struct Unkov003_0211df3c;
 
 class UnkStruct_020fb758 : public UnkStruct_0211c1f8 {
 public:
+    UnkStruct_020fb758();
+    ~UnkStruct_020fb758();
     void func_ov003_020fb8a8_inline(u8 a1) {
         mUnk_04 = a1;
         mUnk_06 = 0;
@@ -33,8 +36,8 @@ public:
     /* 011 */ u8 pad_11[0x3];
     /* 014 */ s32 mUnk_14;
     /* 018 */ s32 mUnk_18;
-    /* 01c */ struct Unk0200ac1c mUnk_1c;
-    /* 094 */ struct Unk0200b888 mUnk_94;
+    /* 01c */ UnkStruct_0200ab40 mUnk_1c;
+    /* 094 */ Unk0200b300 mUnk_94;
     /* 11c */ UnkStruct_02006cf8 *mUnk_11c;
 };
 

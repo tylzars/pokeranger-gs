@@ -66,72 +66,53 @@ UnkStruct_02109720::~UnkStruct_02109720() {}
 
 void UnkStruct_02109720::func_v2() {}
 
-struct Unkov002_021097b8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-// non-matching: size, frame: 16 bytes smaller (0x1a0 vs 0x1b0); 33 words differ (first +0xcc)
 void func_ov002_021097b8(void) {
     u8 sp1c[32];
-    struct Unkov002_021097b8Z sp0;
+    struct Unk02009e6c sp0;
 
-    ((s32(*)(...)) func_02009e34)(sp1c);
-    ((s32(*)(...)) GXS_SetGraphicsMode)(0);
-    ((s32(*)(...)) GX_SetBankForSubBG)(0x80);
-    ((s32(*)(...)) func_02073f6c)(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
-    ((s32(*)(...)) func_02009e64)(sp1c, 4);
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
+    func_02009e34((struct Unk02009e34 *) (sp1c));
+    GXS_SetGraphicsMode(0);
+    GX_SetBankForSubBG(0x80);
+    func_02073f6c(0x100);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    func_02009e64((struct Unk02009e34 *) (sp1c), 4);
+    sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0;
+    sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
-    ((s32(*)(...)) func_02009e64)(sp1c, 5);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
-    sp0.mUnk_10 = 0;
+    func_02009e6c((struct Unk02009e34 *) (sp1c), &sp0);
+    func_02009e64((struct Unk02009e34 *) (sp1c), 5);
+    sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 1;
     sp0.mUnk_0c = 1;
-    ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
-    ((s32(*)(...)) func_02009e64)(sp1c, 6);
-    sp0.mUnk_00 = 0;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
+    sp0.mUnk_10 = 0;
+    func_02009e6c((struct Unk02009e34 *) (sp1c), &sp0);
+    func_02009e64((struct Unk02009e34 *) (sp1c), 6);
+    sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 2;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
-    ((s32(*)(...)) func_02009e64)(sp1c, 7);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
+    func_02009e6c((struct Unk02009e34 *) (sp1c), &sp0);
+    func_02009e64((struct Unk02009e34 *) (sp1c), 7);
+    sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 3;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
-    ((s32(*)(...)) func_020094f8)(4, 0);
-    ((s32(*)(...)) func_020094f8)(5, 1);
-    ((s32(*)(...)) func_020094f8)(6, 2);
-    ((s32(*)(...)) func_020094f8)(7, 3);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1d00;
-    ((s32(*)(...)) func_02009e60)(sp1c);
+    func_02009e6c((struct Unk02009e34 *) (sp1c), &sp0);
+    func_020094f8(4, 0);
+    func_020094f8(5, 1);
+    func_020094f8(6, 2);
+    func_020094f8(7, 3);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
+    func_02009e60((u8 *) (sp1c));
 }
 
 void UnkStruct_02109720::func_v4() {

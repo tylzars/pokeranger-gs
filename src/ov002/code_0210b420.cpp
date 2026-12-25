@@ -971,14 +971,16 @@ struct Unkov002_0210b784U {
 };
 
 s32 func_ov002_02100890(...);
+static inline BOOL func_ov002_0210b784_inline() {
+    return ((*(struct Unkov002_0210b784V *) &data_020b974c).mUnk_58 & 2) != 0;
+}
 
-// non-matching: size: 4 bytes larger (0x19c vs 0x198); 21 words differ (first +0x80)
+// non-matching: 21 words differ (first +0xa0)
 s32 func_ov002_0210b784(struct Unkov002_0210b784Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    struct Unkov002_0210b784Y **v1 __attribute__((aligned(4)));
+    struct Unkov002_0210b784Y **v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -999,15 +1001,14 @@ s32 func_ov002_0210b784(struct Unkov002_0210b784Z *a0, s32 a1, s32 a2, s32 a3, s
             return 0;
     }
     v4 = a4;
-    v5 = ((*(struct Unkov002_0210b784V *) &data_020b974c).mUnk_58 & 2) != 0;
-    if (v5 != 0) {
+    if (func_ov002_0210b784_inline()) {
         v6 = v4 * 0x19;
         v7 = v6 / 0xa;
         v8 = v7 % 0xa;
         if (v8 > 0) {
             v7 = v7 - v8 + 0xa;
         }
-        v4 = a4 - v7 / 0xa;
+        v4 -= v7 / 0xa;
         if (v4 < 1) {
             v4 = 1;
         }

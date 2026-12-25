@@ -106,7 +106,7 @@ extern u8 data_ov004_022b17b8[];
 extern struct Unkov004_022b17c4 data_ov004_022b17c4;
 extern struct Unkov004_022b1830 data_ov004_022b1830[12];
 extern s32 data_ov004_022ef740[];
-extern struct Unkov004_02278204 data_ov004_022efb40[];
+extern struct Unkov004_02278204 data_ov004_022efb40[2];
 extern u8 data_ov004_022f01e8[];
 extern u8 data_ov004_022f01ea[];
 extern OSMessageQueue data_ov004_022f0280;

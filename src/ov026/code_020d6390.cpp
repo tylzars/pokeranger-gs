@@ -18,6 +18,7 @@
 #include "ov026/code_020d00c0_ov026.h"
 #include "code_020744a4.h"
 #include "registers.h"
+#include "unk_virtuals.h"
 
 void func_ov026_020d6390(UnkStruct_020d40f0 *a0) {
     s32 v1;
@@ -105,86 +106,24 @@ void func_ov026_020d664c(UnkStruct_020d40f0 *a0) {
         func_ov026_020d7c08(&a0->mUnk_25f4);
 }
 
-struct Unkov026_020d667c {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ UnkStruct_020aa770 *mUnk_08;
-    /* 0c */ u8 mUnk_0c[0x18];
-    /* 24 */ u8 mUnk_24[0xc];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-};
-
-extern u8 data_ov026_020e6544[];
-
-struct Unkov026_020d667c *func_ov026_020d667c(struct Unkov026_020d667c *a0) {
-    a0->mUnk_00 = data_ov026_020e6544;
-    a0->mUnk_04 = 0;
-    a0->mUnk_30 = 0;
-    a0->mUnk_34 = 0;
-    MI_CpuFill8(a0->mUnk_0c, 0, 0x18);
-    MI_CpuFill8(a0->mUnk_24, 0, 0xc);
-    a0->mUnk_08 = &data_020aa770;
-    return a0;
+Unkov026_020d67a0::Unkov026_020d67a0() {
+    mUnk_04 = 0;
+    mUnk_30 = 0;
+    mUnk_34 = 0;
+    MI_CpuFill8(&mUnk_0c, 0, 0x18);
+    MI_CpuFill8(mUnk_24, 0, 0xc);
+    mUnk_08 = &data_020aa770;
 }
 
-struct Unkov026_020d66d0_3 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x2c];
-    /* 30 */ struct Unk01ff8050B **mUnk_30;
-    /* 34 */ struct Unk01ff8050B **mUnk_34;
-};
-
-struct Unkov026_020d66d0_3 *func_ov026_020d66d0(struct Unkov026_020d66d0_3 *a0) {
-    struct Unk01ff8050B **v1;
-    struct Unk01ff8050B **v2;
-
-    a0->mUnk_00 = data_ov026_020e6544;
-    v1 = a0->mUnk_30;
-    if (v1) {
-        if (v1) {
-            (*v1)->mUnk_04(v1);
-        }
-        a0->mUnk_30 = 0;
+Unkov026_020d67a0::~Unkov026_020d67a0() {
+    if (mUnk_30) {
+        delete (UnkStruct_020d0754 *) mUnk_30;
+        mUnk_30 = 0;
     }
-    v2 = a0->mUnk_34;
-    if (v2) {
-        if (v2) {
-            (*v2)->mUnk_04(v2);
-        }
-        a0->mUnk_34 = 0;
+    if (mUnk_34) {
+        delete (UnkStruct_020d0754 *) mUnk_34;
+        mUnk_34 = 0;
     }
-    return a0;
-}
-
-struct Unkov026_020d6734 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x2c];
-    /* 30 */ struct Unk01ff8050B **mUnk_30;
-    /* 34 */ struct Unk01ff8050B **mUnk_34;
-};
-
-struct Unkov026_020d6734 *func_ov026_020d6734(struct Unkov026_020d6734 *a0) {
-    struct Unk01ff8050B **v1;
-    struct Unk01ff8050B **v2;
-
-    a0->mUnk_00 = data_ov026_020e6544;
-    v1 = a0->mUnk_30;
-    if (v1) {
-        if (v1) {
-            (*v1)->mUnk_04(v1);
-        }
-        a0->mUnk_30 = 0;
-    }
-    v2 = a0->mUnk_34;
-    if (v2) {
-        if (v2) {
-            (*v2)->mUnk_04(v2);
-        }
-        a0->mUnk_34 = 0;
-    }
-    func_0200119c(a0);
-    return a0;
 }
 
 void func_ov026_020d67a0(struct Unkov026_020d67a0 *a0, void *a1, s32 a2) {
@@ -207,24 +146,15 @@ void func_ov026_020d67a0(struct Unkov026_020d67a0 *a0, void *a1, s32 a2) {
     func_ov026_020d6ab8(a0);
     func_ov026_020d6cb0(a0);
     func_ov026_020d6ee4((struct Unkov026_020d6ee4Z *) a0);
-    v1 = (s32) operator new(0xc);
-    if (v1 != 0) {
-        v1 = (s32) func_ov026_020d0754((struct Unkov026_020d0754A *) v1);
-    }
+    v1 = (s32) new UnkStruct_020d0754();
     a0->mUnk_30 = (struct Unkov026_020d0840 *) v1;
     func_ov026_020d0840((struct Unkov026_020d0840Z *) a0->mUnk_30, (s32) a0->mUnk_04, 1, 0x18, 0x19, 0x1a, 0xe);
-    v2 = (s32) operator new(0xc);
-    if (v2 != 0) {
-        v2 = (s32) func_ov026_020d0754((struct Unkov026_020d0754A *) v2);
-    }
+    v2 = (s32) new UnkStruct_020d0754();
     a0->mUnk_34 = (struct Unkov026_020d0840 *) v2;
     func_ov026_020d0840((struct Unkov026_020d0840Z *) a0->mUnk_34, (s32) a0->mUnk_04, 1, 0x1c, 0x1e, 0x1f, 0xe);
     v3 = 0;
     do {
-        v4 = (s32) operator new(0x20);
-        if (v4 != 0) {
-            v4 = (s32) func_ov026_020d0324((UnkStruct_020d0324 *) v4);
-        }
+        v4 = (s32) new UnkStruct_020d0324();
         a0->mUnk_24[v3] = (struct Unkov026_020d036c *) v4;
         v3++;
     } while (v3 < 3);

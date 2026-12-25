@@ -32,7 +32,6 @@ static inline s32 func_ov002_020f162c_in(struct Unkov002_020f162cY *r, struct Un
     return 0;
 }
 
-// non-matching: size
 void func_ov002_020f162c(struct Unkov002_020f162cY *a0, struct Unkov002_020f162cV *a1) {
     s32 v2;
     struct Unkov002_020f162cT *v3;
@@ -79,7 +78,11 @@ void func_ov002_020f162c(struct Unkov002_020f162cY *a0, struct Unkov002_020f162c
                 a0->mUnk_14 = 0x1000;
                 return;
             }
-            a0->mUnk_14 = v11 > (u32) (v12 - 0x3c) ? 0x1000 : 0;
+            if (v11 > (u32) (v12 - 0x3c)) {
+                a0->mUnk_14 = 0x1000;
+                return;
+            }
+            a0->mUnk_14 = 0;
             return;
         }
     }
@@ -436,17 +439,13 @@ struct Unkov002_020f1e74Y {
 
 s32 func_ov002_020edde4(...);
 
-// non-matching: regs: 5 words differ (first +0x8)
-s32 func_ov002_020f1e74(s32 a0) {
+void func_ov002_020f1e74(s32 a0) {
     struct Unkov002_020f1e74Y *v1;
-    s32 v2;
 
     v1 = (Unkov002_020f1e74Y *) (data_ov002_021260e0);
-    v2 = *(s8 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11(-1) + 0x83c);
-    if (v2 != 0 || (v2 = v1->mUnk_1f14) != 1) {
-        return v2;
+    if (*(s8 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11(-1) + 0x83c) == 0 && v1->mUnk_1f14 == 1) {
+        func_ov002_020edde4(a0);
     }
-    return func_ov002_020edde4(a0);
 }
 
 void func_ov002_020f1ec4(struct Unkov002_020f1ec4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
@@ -465,17 +464,13 @@ struct Unkov002_020f1ef8Y {
     /* 1f14 */ s32 mUnk_1f14;
 };
 
-// non-matching: regs: 5 words differ (first +0x8)
-s32 func_ov002_020f1ef8(s32 a0) {
+void func_ov002_020f1ef8(s32 a0) {
     struct Unkov002_020f1ef8Y *v1;
-    s32 v2;
 
     v1 = (Unkov002_020f1ef8Y *) (data_ov002_021260e0);
-    v2 = *(s8 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11(-1) + 0x83c);
-    if (v2 != 2 || (v2 = v1->mUnk_1f14) != 1) {
-        return v2;
+    if (*(s8 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11(-1) + 0x83c) == 2 && v1->mUnk_1f14 == 1) {
+        func_ov002_020edde4(a0);
     }
-    return func_ov002_020edde4(a0);
 }
 
 void func_ov002_020f1f48(struct Unkov002_020f1f48Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {

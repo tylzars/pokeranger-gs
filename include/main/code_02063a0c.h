@@ -60,3 +60,4 @@ s32 func_020645f8(void);
 s32 func_02064610(void);
 s32 func_02064628(void);
 s32 func_02064684(struct Unk02064684Z *a0);
+s32 func_02064640(struct Unk02064640_2 *a0);

@@ -39,10 +39,7 @@ void func_ov003_020f9aec(UnkStruct_020f9344 *a0, UnkStruct_ov003_0211aa30 *a1) {
     data_020aa770.func_0200910c(0x1000000);
     data_020aa770.func_0200910c(0x100010c);
     func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000117);
-    a = (UnkStruct_020064ac *) func_02001164(0x4c);
-    if (a != NULL) {
-        a = func_020064ac(a);
-    }
+    a = new UnkStruct_020064ac;
     func_02006544(a, 2, 1, 3);
     a->func_v2(1);
     func_02006818(a, 0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);

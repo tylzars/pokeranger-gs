@@ -155,39 +155,23 @@ s32 func_02005188(struct Unk02004304 *a0) {
 
 extern s32 data_020aa6e4;
 
-// non-matching: size: 36 bytes larger (0xac vs 0x88); 37 words differ (first +0xc)
-void func_0200565c(struct Unk02004304 *a0, s32 a1) {
-    s32 v1;
-
+s32 func_0200565c(struct Unk02004304 *a0, s32 a1) {
     ((s32(*)(...)) func_020044f8)(a0, a1);
-    v1 = a0->mUnk_58;
-    switch (v1) {
+    switch (a0->mUnk_58) {
         case 0:
-        case 0x14:
-            break;
         case 0xb:
-        case 0xc:
         case 0xd:
-            if (v1 != 0xb && v1 != 0xd) {
-                return;
-            }
-            break;
+        case 0x14:
         case 0x15:
-        case 0x16:
-        case 0x17:
         case 0x18:
         case 0x19:
-            if (v1 != 0x15 && v1 != 0x18 && v1 != 0x19) {
-                return;
-            }
-            break;
-        default:
-            return;
+            a0->mUnk_69 = 1;
+            a0->mUnk_68 = 0;
+            a0->mUnk_58 = 1;
+            a0->mUnk_68 = 0;
+            return 1;
     }
-    a0->mUnk_69 = 1;
-    a0->mUnk_68 = 0;
-    a0->mUnk_58 = 1;
-    a0->mUnk_68 = 0;
+    return 0;
 }
 
 s32 func_020056e4(struct Unk02004304 *a0) {

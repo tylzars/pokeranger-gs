@@ -770,8 +770,6 @@ extern "C" s32 _ZN18UnkStruct_0206597013func_02065a80Ei(void *a0, s32 a1);
 
 UnkStruct_020dcfe4::~UnkStruct_020dcfe4() {}
 
-void func_ov028_020d45b8(void) {}
-
 extern u8 data_020a28f4[];
 extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
@@ -781,8 +779,6 @@ extern u8 data_ov028_020dd108[];
 extern u8 data_ov028_020dd120[];
 
 UnkStruct_ov028_020d45bc::UnkStruct_ov028_020d45bc() : mUnk_49c(this) {}
-
-void func_ov028_020d4784(void) {}
 
 struct Unkov028_020d4788 {
     /* 000 */ u8 pad_00[0x13c];
@@ -955,19 +951,21 @@ struct Unkov028_020d4a50X {
     /* 04 */ s32 mUnk_04;
 };
 
-static inline s32 Len4a50(const Unk020031ac &v) {
-    return ((s32(*)(...)) func_02003108)(v.mUnk_00, v.mUnk_04);
-}
-static inline Unk020031acB Sub4a50(const Unk020031ac &a, const Unk020031ac &b) {
+static inline Unk020031acB func_ov028_020d4a50_inline(const Unk020031ac &a, const Unk020031ac &b) {
     s32 x = a.mUnk_00 - b.mUnk_00;
     s32 y = a.mUnk_04 - b.mUnk_04;
     return Unk020031acB(x, y);
 }
-// non-matching: frame, order: 6 words differ (first +0x30)
+
+static inline s32 func_ov028_020d4a50_inline2(Unk020031ac v) {
+    return ((s32(*)(...)) func_02003108)(v.mUnk_00, v.mUnk_04);
+}
+
 void func_ov028_020d4a50(struct Unkov028_020d4a50Y *a0) {
     Unk020031ac pos = *(Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
-    Unk020031ac d = Sub4a50(*(Unk020031ac *) &a0->mUnk_1e4, pos);
-    if (Len4a50(d) <= a0->mUnk_1dc) {
+    Unk020031ac d;
+    d = func_ov028_020d4a50_inline(*(Unk020031ac *) &a0->mUnk_1e4, pos);
+    if (func_ov028_020d4a50_inline2(d) <= a0->mUnk_1dc) {
         pos = *(Unk020031ac *) &a0->mUnk_1e4;
         a0->mUnk_1d4 = 1;
     } else {

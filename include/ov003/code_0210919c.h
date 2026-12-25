@@ -6,6 +6,7 @@
 #include "main/code_0200b4c0.h"
 #include "ov003/code_020ff7fc.h"
 #include "ov003/code_02112084.h"
+#include "main/code_0200ab40.h"
 
 struct Unkov003_020d2284;
 class UnkStruct_021082c8;
@@ -17,6 +18,8 @@ struct Unkov003_02109744Z;
 
 class UnkStruct_02109598 : public UnkStruct_0211cde4 {
 public:
+    UnkStruct_02109598();
+    ~UnkStruct_02109598();
     void func_ov003_02109744_inline(u8 a1) {
         mUnk_17 = a1;
         mUnk_14 = 0;
@@ -34,8 +37,8 @@ public:
     /* 14 */ u16 mUnk_14;
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
-    /* 18 */ struct Unk0200ac1c mUnk_18;
-    /* 90 */ struct Unk0200b888 *mUnk_90;
+    /* 18 */ UnkStruct_0200ab40 mUnk_18;
+    /* 90 */ Unk0200b300 *mUnk_90;
     /* 94 */ UnkStruct_02006cf8 *mUnk_94;
 };
 

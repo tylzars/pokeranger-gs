@@ -339,7 +339,10 @@ void func_0205e93c(Unk020bd32c *a0) {
     a0->mUnk_08 = a0->mUnk_08 & ~4;
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x7c vs 0x84); 17 words differ (first +0x0)
+static inline struct Unk020bd320A *func_0205e970_inline(void) {
+    return (struct Unk020bd320A *) ((u8 *) data_020bd320.mUnk_0c + data_020bd320.mUnk_10 * 4);
+}
+
 s32 func_0205e970(Unk020bd32c *a0) {
     s32 v3;
     u32 v4;
@@ -349,7 +352,7 @@ s32 func_0205e970(Unk020bd32c *a0) {
         v4 = func_0205bd10_inline()->mUnk_bc[0][v3];
         if (v4 != 0 && func_0205bd10_inline()->mUnk_6a[0][v3] >= 0 &&
             ((v5 = 0xfff & (v4 >> 0x10)) == 0x801 || v5 == 0x803)) {
-            return func_0205bd10_inline()->mUnk_bc[0][v3];
+            return func_0205e970_inline()->mUnk_bc[0][v3];
         }
     }
     return 0;

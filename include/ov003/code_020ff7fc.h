@@ -60,6 +60,7 @@ public:
 
 class UnkStruct_020ffca0 : public UnkStruct_020dcb58 {
 public:
+    UnkStruct_020ffca0();
     virtual ~UnkStruct_020ffca0();
     virtual s32 func_v2();
     virtual void func_v3(s32 a1);
@@ -143,16 +144,16 @@ struct Unkov003_0210041c {
     Unkov003_0210041c();
     ~Unkov003_0210041c();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0200d080 mUnk_04;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x100];
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ struct Unk0200d080 mUnk_04;
+    /* 018 */ s32 mUnk_18;
+    /* 01c */ u8 pad_1c[0x100];
 };
 
 struct Unkov003_02100448 {
     ~Unkov003_02100448();
 
-    /* 000 */ Unkov003_0210041c mUnk_00[4];
+    /* 000 */ struct Unkov003_0210041c mUnk_00[4];
 };
 
 extern char data_ov003_0211c784[];
@@ -162,8 +163,5 @@ extern u8 data_ov003_0211c910[];
 void *func_ov003_020ffa44(struct Unkov003_020d2284 *a0);
 void func_ov003_02100378(struct Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3);
 void func_ov003_02100394(struct Unkov003_02100394_2 *a0, s32 a1);
-struct Unkov003_0210041c *func_ov003_0210041c(struct Unkov003_0210041c *a0);
-void func_ov003_02100444(void);
-void *func_ov003_02100448(void *a0);
 struct Unkov003_02100394_2;
 void func_ov003_02100394(struct Unkov003_02100394_2 *a0, s32 a1);

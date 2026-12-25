@@ -107,10 +107,6 @@ extern u8 data_ov004_022b1828[];
 extern struct Unkov004_022ef4a0 data_ov004_022ef4a0;
 extern u8 data_ov004_022ef4a4[];
 extern u8 data_ov004_022ef4c0[];
-extern struct Unkov004_02277fc8 data_ov004_022efb48;
-extern struct Unkov004_02277fc8 data_ov004_022efc78;
-extern struct Unkov004_0227811cY data_ov004_022efda8;
-extern struct Unkov004_0227811cY data_ov004_022efe18;
 extern struct Unkov004_02277e9c data_ov004_022f01e0;
 
 s32 func_ov004_02277680(s32 a0, s32 a1);

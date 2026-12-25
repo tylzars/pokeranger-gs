@@ -146,9 +146,9 @@ public:
     /* 10 */ s32 mUnk_10;
 };
 
-extern struct Unk0203f5b8X data_0209c358;
-extern struct Unk0203f5b8X data_0209c370;
-extern struct Unk0203f5b8X data_0209c38c;
+extern const struct Unk0203f5b8X data_0209c358[12];
+extern const struct Unk0203f5b8X data_0209c370[14];
+extern const struct Unk0203f5b8X data_0209c38c[11];
 extern struct Unk0203fb18Z data_020a483c;
 extern struct Unk0203fb18Z data_020a4858;
 extern struct Unk0203fb18Z data_020a4874;

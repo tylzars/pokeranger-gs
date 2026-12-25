@@ -1403,9 +1403,12 @@ s32 func_ov002_021120fc(struct Unkov002_02111d28 *a0, struct Unkov002_0210bdc4B 
             v6 = (Unkov002_021120fcZ *) (v5->mUnk_00->mUnk_2c(v5));
             v7 = a0->mUnk_0c;
             v8 = (Unkov002_021120fcY_2 *) (v7->mUnk_00->mUnk_2c(v7));
-            v9 = a0->mUnk_08;
-            v10 = ((s32(*)(...)) FX_Atan2Idx)(v8->mUnk_04 - v6->mUnk_04, v8->mUnk_00 - v6->mUnk_00);
-            v9->mUnk_00->mUnk_14(a0->mUnk_08, 0x10, 0);
+            s32 y1 = v8->mUnk_04;
+            s32 x1 = v8->mUnk_00;
+            s32 dy = y1 - v6->mUnk_04;
+            s32 dx = x1 - v6->mUnk_00;
+            v10 = ((s32(*)(...)) FX_Atan2Idx)(dy, dx);
+            a0->mUnk_08->mUnk_00->mUnk_14(a0->mUnk_08, 0x10, 0);
             ((s32(*)(...)) func_02010968)(a0->mUnk_08, v10);
             ((s32(*)(...)) func_ov002_0210b774)(((UnkVirtuals *) a1)->func_v11(-1), a0->mUnk_0c->mUnk_08);
             a0->mUnk_2cc = 2;

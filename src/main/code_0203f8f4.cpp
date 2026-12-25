@@ -296,7 +296,7 @@ struct Unk020a483c_2 **func_0203ff30(struct Unk020a483c_2 **a0) {
 }
 
 s32 UnkStruct_0203ff80::func_v3(struct Unk0203f5b8Y *a1) {
-    func_0203f5b8(this, a1, &data_0209c358, 0xc);
+    func_0203f5b8(this, a1, (struct Unk0203f5b8X *) data_0209c358, 0xc);
 }
 
 s32 UnkStruct_0203ff80::func_v0() {
@@ -317,7 +317,7 @@ struct Unk020a483c_2 **func_0203ffa8(struct Unk020a483c_2 **a0) {
 }
 
 s32 UnkStruct_0203fff8::func_v3(struct Unk0203f5b8Y *a1) {
-    func_0203f5b8(this, a1, &data_0209c370, 0xe);
+    func_0203f5b8(this, a1, (struct Unk0203f5b8X *) data_0209c370, 0xe);
 }
 
 s32 UnkStruct_0203fff8::func_v0() {
@@ -338,7 +338,7 @@ struct Unk020a483c_2 **func_02040020(struct Unk020a483c_2 **a0) {
 }
 
 s32 UnkStruct_02040534::func_v3(struct Unk0203f5b8Y *a1) {
-    return func_0203f5b8(this, a1, &data_0209c38c, 0xb);
+    return func_0203f5b8(this, a1, (struct Unk0203f5b8X *) data_0209c38c, 0xb);
 }
 
 struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1) {
@@ -591,3 +591,46 @@ struct Unk020a483c_2 **func_0204055c(struct Unk020a483c_2 **a0) {
     func_0200119c(a0);
     return a0;
 }
+
+const struct Unk0203f5b8X data_0209c358[12] = {
+    {0, 2},
+    {1, 2},
+    {2, 1},
+    {3, 1},
+    {4, 2},
+    {5, 2},
+    {8, 2},
+    {9, 2},
+    {10, 2},
+    {11, 2},
+    {12, 2},
+    {7, 1}};
+
+const struct Unk0203f5b8X data_0209c370[14] = {
+    {0, 2},
+    {1, 2},
+    {2, 1},
+    {3, 1},
+    {4, 2},
+    {5, 2},
+    {8, 2},
+    {9, 2},
+    {10, 2},
+    {11, 2},
+    {12, 2},
+    {13, 2},
+    {14, 2},
+    {15, 2}};
+
+const struct Unk0203f5b8X data_0209c38c[11] = {
+    {0, 2},
+    {1, 2},
+    {3, 2},
+    {4, 2},
+    {5, 2},
+    {6, 2},
+    {8, 2},
+    {9, 2},
+    {10, 2},
+    {11, 2},
+    {12, 2}};

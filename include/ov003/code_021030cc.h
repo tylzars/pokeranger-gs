@@ -30,7 +30,7 @@ struct Unkov003_0210a974 : public UnkStruct_020a29a4 {
 class UnkStruct_02109db8 : public UnkStruct_020103f4 {
 public:
     UnkStruct_02109db8();
-    virtual ~UnkStruct_02109db8();
+    virtual ~UnkStruct_02109db8() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);

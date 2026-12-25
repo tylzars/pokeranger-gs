@@ -657,6 +657,16 @@ struct Unkov002_02113038 {
 static inline s32 mul3038(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
+static inline void func_ov002_02113038_inline1(s32 x, s32 y, s32 z) {
+    *(volatile s32 *) 0x4000470 = x;
+    *(volatile s32 *) 0x4000470 = y;
+    *(volatile s32 *) 0x4000470 = z;
+}
+static inline void func_ov002_02113038_inline2(s32 x, s32 y, s32 z) {
+    *(volatile s32 *) 0x400046c = x;
+    *(volatile s32 *) 0x400046c = y;
+    *(volatile s32 *) 0x400046c = z;
+}
 void func_ov002_02113038(struct Unkov002_02113038 *a0, FN **a1) {
     s32 v1;
     s32 v2;
@@ -664,7 +674,6 @@ void func_ov002_02113038(struct Unkov002_02113038 *a0, FN **a1) {
     s32 v4;
     s32 v5;
     s32 v6;
-    s32 v7;
 
     if (a0->mUnk_0c == 1) {
         v1 = a0->mUnk_10;
@@ -675,18 +684,11 @@ void func_ov002_02113038(struct Unkov002_02113038 *a0, FN **a1) {
             *(volatile s32 *) 0x4000440 = 3;
             *(volatile s32 *) 0x4000454 = 0;
             *(volatile s32 *) 0x4000440 = 1;
-            v2 = mul3038(a0->mUnk_2c << 0xc, a0->mUnk_30);
-            v6 = mul3038(a0->mUnk_2e << 0xc, a0->mUnk_34);
-            *(volatile s32 *) 0x4000470 = a0->mUnk_24;
-            *(volatile s32 *) 0x4000470 = a0->mUnk_28 - 0x26;
-            *(volatile s32 *) 0x4000470 = 0;
-            *(volatile s32 *) 0x4000470 = -(v2 >> 0xc);
-            *(volatile s32 *) 0x4000470 = -(v6 >> 0xc);
-            *(volatile s32 *) 0x4000470 = 0;
-            v7 = a0->mUnk_34;
-            *(volatile s32 *) 0x400046c = a0->mUnk_30;
-            *(volatile s32 *) 0x400046c = v7;
-            *(volatile s32 *) 0x400046c = 0x1000;
+            v2 = mul3038(a0->mUnk_2c << 0xc, a0->mUnk_30) >> 0xc;
+            v6 = mul3038(a0->mUnk_2e << 0xc, a0->mUnk_34) >> 0xc;
+            func_ov002_02113038_inline1(a0->mUnk_24, a0->mUnk_28 - 0x26, 0);
+            func_ov002_02113038_inline1(-v2, -v6, 0);
+            func_ov002_02113038_inline2(a0->mUnk_30, a0->mUnk_34, 0x1000);
             ((s32(*)(...)) MI_SendGXCommand)(3, a0->mUnk_18, a0->mUnk_1c);
         }
     }

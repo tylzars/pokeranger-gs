@@ -156,7 +156,7 @@ struct Unkov003_020f5114Y {
 
 s32 _Z19func_ov003_020f4d64P18Unkov003_020f4d64ZP18Unkov003_020f4d64YP18Unkov003_020f4d64Xiii(...);
 
-// non-matching: 23 words differ (first +0x8)
+// non-matching: regs: and r3, r2, #128 and str r3 vs and r2, r2, #128 and str r2 (+0x88)
 void func_ov003_020f5114(struct Unkov003_020f508c *a0, s32 a1, s32 a2, s32 a3) {
     s32 v2;
     struct Unkov003_0211df3c_6 *v3;
@@ -165,7 +165,6 @@ void func_ov003_020f5114(struct Unkov003_020f508c *a0, s32 a1, s32 a2, s32 a3) {
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unkov003_020f5114Z *v8;
     s32 v9;
     struct Unkov003_020f5114Z sp8;
     struct Unkov003_020f5114Y sp10;
@@ -186,7 +185,6 @@ void func_ov003_020f5114(struct Unkov003_020f508c *a0, s32 a1, s32 a2, s32 a3) {
     v7 = v4 >> v6;
     if (_Z19func_ov003_020f4d64P18Unkov003_020f4d64ZP18Unkov003_020f4d64YP18Unkov003_020f4d64Xiii(
             &sp8, ((UnkVirtuals *) a0)->func_v11(), v1, v2, v7, a0->mUnk_213 & 0x80) == 0) {
-        v8 = &sp8;
         do {
             v2 >>= 1;
             if (v2 < 4) {
@@ -195,7 +193,7 @@ void func_ov003_020f5114(struct Unkov003_020f508c *a0, s32 a1, s32 a2, s32 a3) {
                 break;
             }
         } while (_Z19func_ov003_020f4d64P18Unkov003_020f4d64ZP18Unkov003_020f4d64YP18Unkov003_020f4d64Xiii(
-                     v8, ((UnkVirtuals *) a0)->func_v11(), v1, v2, v7, a0->mUnk_213 & 0x80) == 0);
+                     &sp8, ((UnkVirtuals *) a0)->func_v11(), v1, v2, v7, a0->mUnk_213 & 0x80) == 0);
     }
     v9 = sp8.mUnk_04;
     sp10.mUnk_04 = sp8.mUnk_00;

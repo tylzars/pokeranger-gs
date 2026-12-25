@@ -717,6 +717,10 @@ struct Unkov002_020dece0 {
 struct Unk02012de8 *func_02012de8(...);
 
 // non-matching: order: 1 word differs (first +0x58), the operands of the id compare are swapped
+static inline s32 func_ov002_020dece0_inline(struct Unk02012de8 *item) {
+    return item->mUnk_08;
+}
+
 void func_ov002_020dece0(struct Unkov002_020dc6d4_3 *a0, s32 a1) {
     s32 count = (*(struct Unk020c15a8_15 *) &data_ov002_0212981c).mUnk_04;
     s32 i;
@@ -726,7 +730,7 @@ void func_ov002_020dece0(struct Unkov002_020dc6d4_3 *a0, s32 a1) {
         if (item) {
             s32 j;
             for (j = 0; j < a0->mUnk_74; j++) {
-                if (item->mUnk_08 == a0->mUnk_78[j]->mUnk_08) {
+                if (func_ov002_020dece0_inline(item) == a0->mUnk_78[j]->mUnk_08) {
                     break;
                 }
             }

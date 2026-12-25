@@ -24,54 +24,20 @@
 #include "main/code_02000b98.h"
 #include "main/code_02022000.h"
 
-struct Unkov011_020d00c0Z {
-    /* 0000 */ void *mUnk_00;
-    /* 0004 */ s32 pad_04[4];
-    /* 0014 */ u8 mUnk_14[0x2388];
-    /* 239c */ u8 mUnk_239c[0xb8];
-    /* 2454 */ s32 mUnk_2454;
-    /* 2458 */ s32 pad_2458[15];
-    /* 2494 */ u8 mUnk_2494[0xa0];
-    /* 2534 */ u8 mUnk_2534[0x4];
-};
-
-extern u8 data_ov011_020d1658[];
-
-struct Unkov011_020d00c0Z *func_ov011_020d00c0(struct Unkov011_020d00c0Z *a0) {
-    a0->mUnk_00 = data_ov011_020d1658;
-    func_02016094((s32) a0->mUnk_14);
-    func_0201b440((struct Unk0201b440 *) a0->mUnk_239c);
-    func_020612d8(a0->mUnk_2494);
-    func_020601cc(a0->mUnk_2534);
+UnkStruct_ov011_020d00c0::UnkStruct_ov011_020d00c0() {
     data_020b617c.func_02021d7c();
-    a0->mUnk_2454 = func_0205c418(&data_020bd32c, 0);
-    if (a0->mUnk_2454 == 0) {
-        func_020612e0((s32 *) a0->mUnk_2494, (u8 *) a0->mUnk_14);
+    mUnk_2454 = func_0205c418(&data_020bd32c, 0);
+    if (mUnk_2454 == 0) {
+        func_020612e0((s32 *) &mUnk_2494, (u8 *) &mUnk_14);
     } else {
-        func_020601d4((s32 *) a0->mUnk_2534, a0->mUnk_14);
+        func_020601d4((s32 *) &mUnk_2534, &mUnk_14);
     }
-    return a0;
 }
 
 u8 data_ov011_020d162c[16] = "InitGraphics";
 u8 data_ov011_020d1690[48] = {0x53, 0x75, 0x62, 0x4d, 0x61, 0x70, 0x30, 0x30, 0x31, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-s32 func_ov011_020d0158(s32 a0) {
-    func_020601d0(a0 + 0x2534);
-    func_020612dc(a0 + 0x2494);
-    func_0201b46c(a0 + 0x239c);
-    func_020161dc(a0 + 0x14);
-    return a0;
-}
-
-s32 func_ov011_020d0194(s32 a0) {
-    func_020601d0(a0 + 0x2534);
-    func_020612dc(a0 + 0x2494);
-    func_0201b46c(a0 + 0x239c);
-    func_020161dc(a0 + 0x14);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_ov011_020d00c0::~UnkStruct_ov011_020d00c0() {}
 
 void UnkStruct_ov011_020d00c0::func_v9() {
     s32 v1;

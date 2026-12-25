@@ -1234,9 +1234,9 @@ struct Unkov002_020f9a9cY {
 };
 
 s32 func_ov002_020f6de4(...);
-s32 func_ov002_020fa160(...);
+void func_ov002_020fa160(...);
 s32 func_ov002_020fa5ac(...);
-s32 func_ov002_020fa338(...);
+void func_ov002_020fa338(...);
 s32 func_ov002_020fa76c(...);
 s32 func_ov002_020fa14c(...);
 s32 func_ov002_020fa138(...);
@@ -1632,95 +1632,64 @@ struct Unkov002_020fa160W {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size, frame: 24 bytes smaller (0x1c0 vs 0x1d8); 83 words differ (first +0x0)
-s32 func_ov002_020fa160(struct Unkov002_020fa160Z *a0, s32 a1) {
-    struct Unkov002_020fa160Y **v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unkov002_020fa160X **v6;
-    struct Unkov002_020fa160W *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
+struct Unkov002_020fa160P {
+    s32 mUnk_00;
+    s32 mUnk_04;
+};
 
-    v1 = (*(struct Unkov002_020fa160Y ***) &data_ov002_021260e0);
-    v2 = a0->mUnk_83c;
-    v3 = a0->mUnk_840;
-    v4 = a0->mUnk_b4;
-    v5 = a0->mUnk_b8;
-    v6 = (Unkov002_020fa160X **) ((*v1)->mUnk_2c(v1, 0));
-    v7 = (Unkov002_020fa160W *) ((*v6)->mUnk_2c(v6));
-    v8 = v7->mUnk_00;
-    v9 = v7->mUnk_04;
-    ((s32(*)(...)) func_02003108)(v4 - v8, v5 - v9, v9, v8, v8, v9);
-    v10 = a0->mUnk_844;
-    switch (v10) {
+static inline void func_ov002_020fa160_dist(const struct Unkov002_020fa160P &a, struct Unkov002_020fa160P b) {
+    ((s32(*)(...)) func_02003108)(a.mUnk_00 - b.mUnk_00, a.mUnk_04 - b.mUnk_04);
+}
+
+void func_ov002_020fa160(struct Unkov002_020fa160Z *a0, s32 a1) {
+    struct Unkov002_020fa160Y **v1 = (*(struct Unkov002_020fa160Y ***) &data_ov002_021260e0);
+    struct Unkov002_020fa160P cur = *(struct Unkov002_020fa160P *) &a0->mUnk_83c;
+    struct Unkov002_020fa160P target = *(struct Unkov002_020fa160P *) &a0->mUnk_b4;
+    struct Unkov002_020fa160X **v6 = (Unkov002_020fa160X **) ((*v1)->mUnk_2c(v1, 0));
+
+    func_ov002_020fa160_dist(target, *(struct Unkov002_020fa160P *) ((*v6)->mUnk_2c(v6)));
+    switch (a0->mUnk_844) {
+        default:
+            a0->mUnk_13c = 0x1f;
+            if (cur.mUnk_00 != target.mUnk_00 || cur.mUnk_04 != target.mUnk_04) {
+                a0->mUnk_848 = 0;
+                a0->mUnk_844 = 1;
+                return;
+            }
+            break;
         case 1:
-            v11 = a0->mUnk_848 + a1;
-            a0->mUnk_848 = v11;
-            if (v11 >= 0x1e) {
+            a0->mUnk_848 += a1;
+            if (a0->mUnk_848 >= 0x1e) {
                 a0->mUnk_13c = 0;
                 a0->mUnk_848 = 0;
                 a0->mUnk_844 = 2;
-                return 2;
+                return;
             }
-            v12 = 0x1e - v11;
-            v13 = (v12 << 5) - v12;
-            v14 = (u32) v13 >> 0x1f;
-            a0->mUnk_13c = v13 / 0x1e;
-            return v14;
+            a0->mUnk_13c = (0x1e - a0->mUnk_848) * 31 / 0x1e;
+            break;
         case 2:
             a0->mUnk_83c = a0->mUnk_b4;
             a0->mUnk_840 = a0->mUnk_b8;
             a0->mUnk_848 = 0;
             a0->mUnk_844 = 3;
-            return 3;
+            return;
         case 3:
-            v15 = a0->mUnk_848 + a1;
-            a0->mUnk_848 = v15;
-            if (v15 >= 0x1e) {
+            a0->mUnk_848 += a1;
+            if (a0->mUnk_848 >= 0x1e) {
                 a0->mUnk_13c = 0x1f;
                 a0->mUnk_848 = 0;
                 a0->mUnk_844 = 4;
-                return 4;
+                return;
             }
-            v16 = (v15 << 5) - v15;
-            v17 = (u32) v16 >> 0x1f;
-            a0->mUnk_13c = v16 / 0x1e;
-            return v17;
+            a0->mUnk_13c = a0->mUnk_848 * 31 / 0x1e;
+            break;
         case 4:
             a0->mUnk_13c = 0x1f;
-            v10 = 0;
-            a0->mUnk_844 = v10;
-            return v10;
+            a0->mUnk_844 = 0;
+            return;
         case 5:
-            return v10;
+            break;
     }
-    v18 = v4;
-    v19 = v2;
-    if (v19 == v18) {
-        v20 = v3;
-        v18 = v5;
-    }
-    a0->mUnk_13c = 0x1f;
-    if (v19 == v18 && v20 == v18) {
-        return v18;
-    }
-    a0->mUnk_848 = 0;
-    a0->mUnk_844 = 1;
-    return 1;
 }
 
 struct Unkov002_020fa338Z {
@@ -1754,103 +1723,67 @@ struct Unkov002_020fa338W {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size, frame: 20 bytes smaller (0x260 vs 0x274); 109 words differ (first +0x0)
-s32 func_ov002_020fa338(struct Unkov002_020fa338Z *a0, s32 a1) {
-    struct Unkov002_020fa338Y **v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unkov002_020fa338X **v6;
-    struct Unkov002_020fa338W *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
+void func_ov002_020fa338(struct Unkov002_020fa338Z *a0, s32 a1) {
+    struct Unkov002_020fa338Y **v1 = (*(struct Unkov002_020fa338Y ***) &data_ov002_021260e0);
+    struct Unkov002_020fa160P cur = *(struct Unkov002_020fa160P *) &a0->mUnk_83c;
+    struct Unkov002_020fa160P target = *(struct Unkov002_020fa160P *) &a0->mUnk_b4;
+    struct Unkov002_020fa338X **v6 = (Unkov002_020fa338X **) ((*v1)->mUnk_2c(v1, 0));
 
-    v1 = (*(struct Unkov002_020fa338Y ***) &data_ov002_021260e0);
-    v2 = a0->mUnk_83c;
-    v3 = a0->mUnk_840;
-    v4 = a0->mUnk_b4;
-    v5 = a0->mUnk_b8;
-    v6 = (Unkov002_020fa338X **) ((*v1)->mUnk_2c(v1, 0));
-    v7 = (Unkov002_020fa338W *) ((*v6)->mUnk_2c(v6));
-    v8 = v7->mUnk_00;
-    v9 = v7->mUnk_04;
-    ((s32(*)(...)) func_02003108)(v4 - v8, v5 - v9, v9, v8, v8, v9);
-    v10 = a0->mUnk_844;
-    switch (v10) {
+    func_ov002_020fa160_dist(target, *(struct Unkov002_020fa160P *) ((*v6)->mUnk_2c(v6)));
+    switch (a0->mUnk_844) {
+        default:
+            a0->mUnk_160 = 0x1000;
+            a0->mUnk_164 = 0x1000;
+            if (cur.mUnk_00 != target.mUnk_00 || cur.mUnk_04 != target.mUnk_04) {
+                a0->mUnk_848 = 0;
+                a0->mUnk_844 = 1;
+                return;
+            }
+            break;
         case 1:
-            v11 = a0->mUnk_848 + a1;
-            a0->mUnk_848 = v11;
-            if (v11 >= 0x14) {
+            a0->mUnk_848 += a1;
+            if (a0->mUnk_848 >= 0x14) {
                 a0->mUnk_13c = 0;
                 a0->mUnk_848 = 0;
                 a0->mUnk_844 = 2;
-                return 2;
+                return;
             }
-            v12 = ((s32(*)(...)) _ffix)(((s32(*)(...)) _fmul)(
-                0x45800000,
-                ((s32(*)(...)) _fadd)(0x3f800000, ((s32(*)(...)) _fmul)(0x3d4ccccd, ((s32(*)(...)) _fflt)(v11)))));
-            v13 = ((s32(*)(...)) _ffix)(((s32(*)(...)) _fmul)(
-                0x45800000, ((s32(*)(...)) _fmul)(0x3d4ccccd, ((s32(*)(...)) _fflt)(0x14 - v11))));
-            a0->mUnk_160 = v13;
-            a0->mUnk_164 = v12;
-            return v13;
+            {
+                s32 y = (s32) (4096.0f * (1.0f + 0.05f * (float) a0->mUnk_848));
+                s32 x = (s32) (4096.0f * (0.05f * (float) (0x14 - a0->mUnk_848)));
+                a0->mUnk_160 = x;
+                a0->mUnk_164 = y;
+            }
+            break;
         case 2:
             a0->mUnk_83c = a0->mUnk_b4;
             a0->mUnk_840 = a0->mUnk_b8;
             a0->mUnk_848 = 0;
             a0->mUnk_844 = 3;
             a0->mUnk_13c = 0x1f;
-            return 0x1f;
+            return;
         case 3:
-            v14 = a0->mUnk_848 + a1;
-            a0->mUnk_848 = v14;
-            if (v14 >= 0x14) {
+            a0->mUnk_848 += a1;
+            if (a0->mUnk_848 >= 0x14) {
                 a0->mUnk_160 = 0x1000;
                 a0->mUnk_164 = 0x1000;
                 a0->mUnk_848 = 0;
                 a0->mUnk_844 = 4;
-                return 4;
+                return;
             }
-            v15 = ((s32(*)(...)) _ffix)(((s32(*)(...)) _fmul)(
-                0x45800000, ((s32(*)(...)) _fadd)(
-                                0x3f800000, ((s32(*)(...)) _fmul)(0x3d4ccccd, ((s32(*)(...)) _fflt)(0x14 - v14)))));
-            v16 = ((s32(*)(...)) _ffix)(
-                ((s32(*)(...)) _fmul)(0x45800000, ((s32(*)(...)) _fmul)(0x3d4ccccd, ((s32(*)(...)) _fflt)(v14))));
-            a0->mUnk_160 = v16;
-            a0->mUnk_164 = v15;
-            return v16;
+            {
+                s32 y = (s32) (4096.0f * (1.0f + 0.05f * (float) (0x14 - a0->mUnk_848)));
+                s32 x = (s32) (4096.0f * (0.05f * (float) a0->mUnk_848));
+                a0->mUnk_160 = x;
+                a0->mUnk_164 = y;
+            }
+            break;
         case 4:
             a0->mUnk_160 = 0x1000;
             a0->mUnk_164 = 0x1000;
-            v10 = 0;
-            a0->mUnk_844 = v10;
-            return v10;
+            a0->mUnk_844 = 0;
+            return;
         case 5:
-            return v10;
+            break;
     }
-    v17 = v4;
-    v18 = v2;
-    a0->mUnk_160 = 0x1000;
-    if (v18 == v17) {
-        v19 = v3;
-        v17 = v5;
-    }
-    a0->mUnk_164 = 0x1000;
-    if (v18 == v17 && v19 == v17) {
-        return v17;
-    }
-    a0->mUnk_848 = 0;
-    a0->mUnk_844 = 1;
-    return 1;
 }

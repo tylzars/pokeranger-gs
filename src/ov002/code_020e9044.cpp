@@ -1113,7 +1113,8 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
         v15 = *(s32 *) ((u8 *) (*v14)->mUnk_2c(v14, -1) + 0x7f8);
         v16 = &sp10;
         if (v15 == 0) {
-            v15 = 0x1ccc;
+            v15 = 0;
+            v15 |= 0x1ccc;
         }
         ((s32(*)(...)) func_ov002_020ebfe0)(a0->mUnk_14, &a1->mUnk_b4, v3, v16, v4, (v15 + 0x800) * v2, v13);
         if ((sp10.mUnk_00 >> 0xc) - (a1->mUnk_b4 >> 0xc) != 0 || (sp10.mUnk_04 >> 0xc) - (a1->mUnk_b8 >> 0xc) != 0) {

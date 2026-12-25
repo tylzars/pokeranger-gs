@@ -520,20 +520,7 @@ UnkStruct_020d23ec::UnkStruct_020d23ec() : UnkStruct_ov026_020d00c0(0), mUnk_23c
     MI_CpuFill8(&mUnk_2404, 0, 8);
 }
 
-s32 func_ov026_020d0120(...);
-
-s32 func_ov026_020d24c0(s32 a0) {
-    func_0200a854((void *) (a0 + 0x2418));
-    func_ov026_020d0120(a0);
-    return a0;
-}
-
-s32 func_ov026_020d24e4(s32 a0) {
-    func_0200a854((void *) (a0 + 0x2418));
-    ((s32(*)(...)) func_ov026_020d0120)(a0);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_020d23ec::~UnkStruct_020d23ec() {}
 
 void UnkStruct_020d23ec::func_v15() {
     GX_SetGraphicsMode(1, 0, 0);

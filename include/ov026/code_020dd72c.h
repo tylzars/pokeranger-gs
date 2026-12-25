@@ -7,6 +7,7 @@ struct Unkov026_020de35cY;
 struct Unkov026_020de35cZ;
 struct Unkov026_020de398;
 struct Unkov026_020de3ac;
+class UnkStruct_020de1a8;
 
 struct Unkov026_020de35cZ {
     /* 0 */ s32 pad_00[16];
@@ -41,8 +42,7 @@ extern char data_ov026_020e6aac[];
 extern char data_ov026_020e6ab8[];
 extern char data_ov026_020e6abc[];
 
-void **func_ov026_020de22c(void **a0);
-void func_ov026_020de358(void);
+void func_ov026_020de358(UnkStruct_020de1a8 *a0);
 void func_ov026_020de35c(struct Unkov026_020de35cY *a0, struct Unkov026_020de35cX a1);
 void func_ov026_020de398(struct Unkov026_020de398 *a0, s32 a1);
 void func_ov026_020de3ac(struct Unkov026_020de3ac *a0, s32 a1);

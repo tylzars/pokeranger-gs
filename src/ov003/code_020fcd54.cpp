@@ -1096,7 +1096,6 @@ s32 func_ov003_020f3f4c(...);
 s32 func_02021e10(...);
 s32 func_ov003_020e4abc(...);
 
-// non-matching: size: 4 bytes smaller (0x20c vs 0x210); 46 words differ (first +0x4)
 s32 func_ov003_020fd550(UnkStruct_020fd504 *a0, UnkStruct_ov003_0211aa30 *a1) {
     s32 v1;
     struct Unkov003_020fd550X *v2;
@@ -1168,6 +1167,8 @@ s32 func_ov003_020fd550(UnkStruct_020fd504 *a0, UnkStruct_ov003_0211aa30 *a1) {
                     return 1;
                 }
             }
+            break;
+        case 2:
             break;
     }
     return 0;

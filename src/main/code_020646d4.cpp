@@ -20,6 +20,8 @@
 #include "stream_write_and_wide_string_conversion.h"
 #include "code_0208dc20.h"
 #include "unk_virtuals.h"
+#include "main/code_020667e0.h"
+#include "main/code_020674b8.h"
 
 struct Unk020645c8 {
     /* 000 */ struct Unk020646d4B *mUnk_00;
@@ -735,7 +737,7 @@ void func_020651c8(s32 *a0, s32 a1) {
 
 void func_02065204(void) {
     data_020c20c8.mUnk_00 = 0;
-    func_02065930(0, data_020a96b0);
+    func_02065930(0, (u8 *) data_020a96b0);
 }
 
 struct Unk020651c8 {
@@ -787,3 +789,85 @@ struct Unk02065228B_2 *func_02065288(struct Unk020651c8 *a0, struct Unk02065228_
     }
     return 0;
 }
+
+void (*data_020a96b0[80])(void) = {
+    (void (*)(void)) func_020673e0,
+    (void (*)(void)) func_020673e8,
+    (void (*)(void)) func_02067404,
+    (void (*)(void)) func_0206741c,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (void (*)(void)) func_02067748,
+    (void (*)(void)) func_02067768,
+    (void (*)(void)) func_02067780,
+    (void (*)(void)) func_020677a8,
+    (void (*)(void)) func_020677c0,
+    (void (*)(void)) func_020677d8,
+    (void (*)(void)) func_02067800,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (void (*)(void)) func_02067434,
+    (void (*)(void)) func_02067454,
+    (void (*)(void)) func_020674b8,
+    (void (*)(void)) func_020674d0,
+    (void (*)(void)) func_020674e8,
+    (void (*)(void)) func_020675bc,
+    (void (*)(void)) func_020675cc,
+    (void (*)(void)) func_020675dc,
+    (void (*)(void)) func_02067468,
+    (void (*)(void)) func_0206748c,
+    (void (*)(void)) func_02067520,
+    (void (*)(void)) func_0206756c,
+    (void (*)(void)) func_020675ec,
+    (void (*)(void)) func_02067608,
+    (void (*)(void)) func_02067634,
+    (void (*)(void)) func_0206764c,
+    (void (*)(void)) func_02067654,
+    (void (*)(void)) func_0206765c,
+    (void (*)(void)) func_02067664,
+    (void (*)(void)) func_0206766c,
+    (void (*)(void)) func_02067674,
+    (void (*)(void)) func_02067684,
+    (void (*)(void)) func_02067698,
+    (void (*)(void)) func_020676a0,
+    (void (*)(void)) func_020676a8,
+    (void (*)(void)) func_020676b0,
+    (void (*)(void)) func_020676c4,
+    (void (*)(void)) func_020676d4,
+    (void (*)(void)) func_020676e0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    (void (*)(void)) func_020676ec,
+    (void (*)(void)) func_02067708,
+    (void (*)(void)) func_0206771c,
+    (void (*)(void)) func_02067730,
+    0,
+    0,
+    0,
+    0};

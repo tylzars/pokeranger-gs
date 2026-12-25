@@ -15,6 +15,8 @@ struct Unkov028_020daed0;
 
 class UnkStruct_020d9e80 {
 public:
+    UnkStruct_020d9e80();
+    ~UnkStruct_020d9e80();
     virtual void func_v0(struct Unkov028_020d233c *a1);
     virtual void func_v1(void *a1);
     virtual void func_v2();

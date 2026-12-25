@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02022580.h"
 
 class UnkStruct_020d7e0c;
 struct Unkov026_020d9b04Y;
@@ -57,6 +58,13 @@ struct Unkov026_020da128Z {
     /* 2498 */ s32 mUnk_2498;
 };
 
+class UnkStruct_ov026_020e6d70 {
+public:
+    ~UnkStruct_ov026_020e6d70();
+
+    /* 00 */ UnkStruct_020a3014 mUnk_00;
+};
+
 s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0);
 s32 func_ov026_020d9bbc(void *a0);
 s32 func_ov026_020d9d1c(s32 a0);
@@ -71,4 +79,3 @@ void func_ov026_020da410(u8 *a0);
 void func_ov026_020da420(u8 *a0, s32 a1);
 void func_ov026_020da414(void *a0);
 void *func_ov026_020da454(void *a0, s32 a1);
-void **func_ov026_020da460(void **a0);

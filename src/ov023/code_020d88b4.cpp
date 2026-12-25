@@ -1,3 +1,3 @@
 #include "ov023/code_020d0d98.h"
 
-Unkov023_020d1054 data_ov023_020d9470;
+UnkStruct_020d8c1c data_ov023_020d9470;

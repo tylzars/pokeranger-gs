@@ -4,6 +4,7 @@
 #include "main/code_02016000.h"
 #include "main/code_02060000.h"
 #include "types.h"
+#include "main/code_0201ab68.h"
 
 class UnkStruct_ov010_020d00c0 : public UnkStruct_020a2738 {
 public:
@@ -21,7 +22,7 @@ public:
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ UnkStruct_02016094 mUnk_14;
-    /* 239c */ u8 pad_239c[0x14];
+    /* 239c */ struct Unk0201b440 mUnk_239c;
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;

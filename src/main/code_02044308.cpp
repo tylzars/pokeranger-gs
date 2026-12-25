@@ -107,85 +107,55 @@ s32 func_020443e8(UnkStruct_020422a4 *a0, s32 a1) {
 
 extern u8 data_020b9700[];
 
-// non-matching: size: 12 bytes smaller (0x194 vs 0x1a0); 67 words differ (first +0x14)
-s32 func_02044408(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
+struct Unk02044408List {
+    s16 mUnk_00[12];
+    s16 mUnk_18;
+};
 
-    v1 = (s32) a1 * 0x1a + (s32) data_020b9700;
-    v2 = (s32) a3 * 0x1a + (s32) data_020b9700;
-    v3 = *(s16 *) ((u8 *) a2 + 0x18);
-    v4 = *(s16 *) ((u8 *) v1 + 0x18);
-    v5 = *(s16 *) ((u8 *) v2 + 0x18);
-    for (s32 v6 = 0; v6 < v3; v6++) {
-        v7 = 0;
-        v8 = *(s16 *) ((u8 *) a2 + (v6 << 1));
-        if (v4 > 0) {
-            do {
-                if (v8 == *(s16 *) ((u8 *) v1 + (v7 << 1))) {
-                    *(u16 *) ((u8 *) v2 + (v6 << 1) + (v5 << 1)) = v8;
-                    *(s16 *) ((u8 *) v1 + (v7 << 1)) = -1;
+static inline void func_02044408_pack(struct Unk02044408List *a0) {
+    s16 i = 0;
+
+    do {
+        if (a0->mUnk_00[i] < 0) {
+            s16 j;
+            for (j = i + 1; j < 8; j++) {
+                if (a0->mUnk_00[j] >= 0) {
+                    a0->mUnk_00[i] = a0->mUnk_00[j];
+                    a0->mUnk_00[j] = -1;
+                    i++;
                     break;
                 }
-                v7++;
-            } while (v7 < v4);
+            }
+            if (j >= 8) {
+                break;
+            }
+        } else {
+            i++;
+        }
+    } while (i < 8);
+    a0->mUnk_18 = i;
+}
+
+s32 func_02044408(s32 a0, s32 a1, s32 a2, s32 a3) {
+    struct Unk02044408List *v1 = &((struct Unk02044408List *) data_020b9700)[a1];
+    struct Unk02044408List *v2 = &((struct Unk02044408List *) data_020b9700)[a3];
+    struct Unk02044408List *src = (struct Unk02044408List *) a2;
+    s32 v4 = v1->mUnk_18;
+    s32 v3 = src->mUnk_18;
+    s32 v5 = v2->mUnk_18;
+
+    for (s32 i = 0; i < v3; i++) {
+        s32 v8 = src->mUnk_00[i];
+        for (s32 j = 0; j < v4; j++) {
+            if (v8 == v1->mUnk_00[j]) {
+                v2->mUnk_00[i + v5] = v8;
+                v1->mUnk_00[j] = -1;
+                break;
+            }
         }
     }
-    v9 = 0;
-    do {
-        v10 = v9 + 1 << 0x10;
-        if (*(s16 *) ((u8 *) v1 + (v9 << 1)) < 0) {
-            for (v11 = v10 >> 0x10; v11 < 8; v11 = (s16) (v11 + 1)) {
-                v12 = *(s16 *) ((u8 *) v1 + (v11 << 1));
-                if (v12 >= 0) {
-                    *(u16 *) ((u8 *) v1 + (v9 << 1)) = v12;
-                    *(s16 *) ((u8 *) v1 + (v11 << 1)) = -1;
-                    v9 = (s16) (v9 + 1);
-                    break;
-                }
-            }
-            if (v11 >= 8) {
-                break;
-            }
-        } else {
-            v9 = v10 >> 0x10;
-        }
-    } while (v9 < 8);
-    *(u16 *) ((u8 *) v1 + 0x18) = v9;
-    v13 = 0;
-    do {
-        v14 = v13 + 1 << 0x10;
-        if (*(s16 *) ((u8 *) v2 + (v13 << 1)) < 0) {
-            for (v15 = v14 >> 0x10; v15 < 8; v15 = (s16) (v15 + 1)) {
-                v16 = *(s16 *) ((u8 *) v2 + (v15 << 1));
-                if (v16 >= 0) {
-                    *(u16 *) ((u8 *) v2 + (v13 << 1)) = v16;
-                    *(s16 *) ((u8 *) v2 + (v15 << 1)) = -1;
-                    v13 = (s16) (v13 + 1);
-                    break;
-                }
-            }
-            if (v15 >= 8) {
-                break;
-            }
-        } else {
-            v13 = v14 >> 0x10;
-        }
-    } while (v13 < 8);
-    *(u16 *) ((u8 *) v2 + 0x18) = v13;
+    func_02044408_pack(v1);
+    func_02044408_pack(v2);
     return 1;
 }
 

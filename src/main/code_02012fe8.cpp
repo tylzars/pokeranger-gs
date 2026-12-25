@@ -280,15 +280,14 @@ s32 func_020136c4(struct Unk020136c4 *a0, struct Unk020136c4B *a1, struct Unk020
     return 1;
 }
 
-struct Unk02013730 *func_02013730(struct Unk02013730 *a0) {
-    a0->mUnk_24 = 0;
-    a0->mUnk_28 = 0;
-    a0->mUnk_2c = 0;
-    a0->mUnk_30 = 0;
-    a0->mUnk_34 = 0;
-    a0->mUnk_36 = 0;
-    func_02013760(a0);
-    return a0;
+Unk02013730::Unk02013730() {
+    mUnk_24 = 0;
+    mUnk_28 = 0;
+    mUnk_2c = 0;
+    mUnk_30 = 0;
+    mUnk_34 = 0;
+    mUnk_36 = 0;
+    func_02013760(this);
 }
 
 void func_02013760(struct Unk02013730 *a0) {

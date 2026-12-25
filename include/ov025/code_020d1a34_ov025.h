@@ -4,13 +4,14 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_02062d28.h"
 #include "main/code_0204f000.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unk020031ac;
 
 class UnkStruct_ov025_020d2a84 : public UnkStruct_020103f4 {
 public:
     UnkStruct_ov025_020d2a84() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0) {}
-    virtual ~UnkStruct_ov025_020d2a84();
+    virtual ~UnkStruct_ov025_020d2a84() {}
     virtual void func_v2(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
@@ -75,13 +76,19 @@ struct Unkov025_020d2454 {
 };
 
 struct Unkov025_020d1fc8 {
+    Unkov025_020d1fc8();
+    ~Unkov025_020d1fc8();
+
     /* 00 */ struct Unkov025_020d2454 mUnk_00[4];
     /* b0 */ s32 mUnk_b0;
 };
 
 struct Unkov025_020d25f8 {
-    /* 000 */ void *mUnk_00[6];
-    /* 018 */ void *mUnk_18[6];
+    Unkov025_020d25f8();
+    ~Unkov025_020d25f8();
+
+    /* 000 */ UnkStruct_02021698 mUnk_00;
+    /* 018 */ UnkStruct_02021698 mUnk_18;
     /* 030 */ struct Unk02065940 mUnk_30;
     /* 054 */ u8 mUnk_54[0x200];
     /* 254 */ s32 mUnk_254;
@@ -96,8 +103,6 @@ void func_ov025_020d1d50(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
 void func_ov025_020d1dd4(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
 void func_ov025_020d1e60(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
 void func_ov025_020d1f4c(UnkStruct_ov025_020d15fc *a0, s32 a1);
-struct Unkov025_020d1fc8 *func_ov025_020d1fc8(struct Unkov025_020d1fc8 *a0);
-struct Unkov025_020d1fc8 *func_ov025_020d1fdc(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d1ff0(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d2028(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d205c(struct Unkov025_020d1fc8 *a0);
@@ -106,8 +111,6 @@ void func_ov025_020d2168(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov025_020d2454(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov025_020d2470(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-struct Unkov025_020d25f8 *func_ov025_020d24fc(struct Unkov025_020d25f8 *a0);
-struct Unkov025_020d25f8 *func_ov025_020d2518(struct Unkov025_020d25f8 *a0);
 void func_ov025_020d2570(struct Unkov025_020d25f8 *a0);
 void func_ov025_020d257c(struct Unkov025_020d25f8 *a0);
 void func_ov025_020d25c8(struct Unkov025_020d25f8 *a0, s8 *a1);

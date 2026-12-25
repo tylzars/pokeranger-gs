@@ -342,7 +342,7 @@ void func_ov026_020e10a4(UnkStruct_020e0d54 *a0, s32 a1) {
     if (a1 < 0 || a1 >= 0x2710) {
         a0->mUnk_23f0 = 0;
     }
-    func_ov026_020df85c((struct Unkov026_020df85c *) &a0->mUnk_253c, a0->mUnk_23f0);
+    func_ov026_020df85c(&a0->mUnk_253c, a0->mUnk_23f0);
 }
 
 // non-matching: size, frame: 12 bytes smaller (0x124 vs 0x130); 46 words differ

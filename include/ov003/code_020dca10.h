@@ -6,7 +6,6 @@
 
 class UnkStruct_020dc1b4;
 struct Unkov003_020dcb38;
-struct Unkov003_020dcb58A;
 
 struct Unkov003_020dcb38 {
     Unkov003_020dcb38();
@@ -18,7 +17,7 @@ struct Unkov003_020dcb38 {
 class UnkStruct_ov003_020dccac : public UnkStruct_020103f4 {
 public:
     UnkStruct_ov003_020dccac();
-    virtual ~UnkStruct_ov003_020dccac();
+    virtual ~UnkStruct_ov003_020dccac() {}
 
     /* 1d4 */ s32 mUnk_1d4;
 };
@@ -37,7 +36,5 @@ extern u8 data_ov003_021195e0[];
 extern u8 data_ov003_021195e8[];
 
 s32 func_ov003_020dca70(UnkStruct_020dc1b4 *a0);
-struct Unkov003_020dcb58A *func_ov003_020dcb58(struct Unkov003_020dcb58A *a0);
-void func_ov003_020dcc80(u8 *a0);
-void func_ov003_020dcca8(void);
-struct Unkov003_020dcb58A *func_ov003_020dcfec(struct Unkov003_020dcb58A *a0);
+void func_ov003_020dcb38(struct Unkov003_020dcb38 *a0);
+void func_ov003_020dcb54(void);

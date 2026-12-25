@@ -23,36 +23,18 @@
 #include "main/code_020218b4.h"
 #include "main/code_0205c43c.h"
 
-extern u8 data_ov022_020d0c18[];
+UnkStruct_ov022_020d00c0::UnkStruct_ov022_020d00c0() {}
 
 u8 data_ov022_020d0bec[16] = "InitGraphics";
 u8 data_ov022_020d0c50[48] = {0x42, 0x6f, 0x73, 0x73, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x65, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-void **func_ov022_020d00c0(void **a0) {
-    *a0 = data_ov022_020d0c18;
-    func_02016094((s32) (a0 + 10));
-    func_0200a82c(a0 + 2284);
-    return a0;
-}
-
-s32 func_ov022_020d00f0(s32 a0) {
-    func_0200a854((void *) (a0 + 0x23b0));
-    func_020161dc(a0 + 0x28);
-    return a0;
-}
+UnkStruct_ov022_020d00c0::~UnkStruct_ov022_020d00c0() {}
 
 struct Unk02009064_8 {
     /* 00 */ u8 pad_00[0x28];
     /* 28 */ struct Unk02009064_8 *mUnk_28;
     /* 2c */ struct Unk02009064_8 *mUnk_2c;
 };
-
-s32 func_ov022_020d0114(s32 a0) {
-    func_0200a854((void *) (a0 + 0x23b0));
-    func_020161dc(a0 + 0x28);
-    func_0200119c((void *) a0);
-    return a0;
-}
 
 struct Unk02002d14_2 {
     /* 00 */ u8 pad_00[0x4];

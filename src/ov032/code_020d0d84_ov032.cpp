@@ -252,13 +252,4 @@ struct Unk02009064_10 {
     /* 2c */ struct Unk02009064_10 *mUnk_2c;
 };
 
-s32 func_ov032_020d1448(s32 a0) {
-    func_0200a854((void *) (a0 + 0x4238));
-    func_0200119c((void *) a0);
-    return a0;
-}
-
-s32 func_ov032_020d146c(s32 a0) {
-    func_0200a854((void *) (a0 + 0x4238));
-    return a0;
-}
+UnkStruct_ov032_020d15b4::~UnkStruct_ov032_020d15b4() {}

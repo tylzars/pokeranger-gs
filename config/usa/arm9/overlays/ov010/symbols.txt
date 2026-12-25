@@ -1,6 +1,6 @@
-_Z19func_ov010_020d00c0P18Unkov010_020d00c0Z kind:function(arm,size=0x80) addr:0x020d00c0
-_Z19func_ov010_020d0140i kind:function(arm,size=0x30) addr:0x020d0140
-_Z19func_ov010_020d0170i kind:function(arm,size=0x38) addr:0x020d0170
+_ZN24UnkStruct_ov010_020d00c0C1Ev kind:function(arm,size=0x80) addr:0x020d00c0
+_ZN24UnkStruct_ov010_020d00c0D1Ev kind:function(arm,size=0x30) addr:0x020d0140
+_ZN24UnkStruct_ov010_020d00c0D0Ev kind:function(arm,size=0x38) addr:0x020d0170
 _ZN24UnkStruct_ov010_020d00c07func_v9Ev kind:function(arm,size=0x3c8) addr:0x020d01a8
 _ZN24UnkStruct_ov010_020d00c08func_v10Ev kind:function(arm,size=0xb24) addr:0x020d0570
 _Z19func_ov010_020d1094P17Unkov010_020d1094 kind:function(arm,size=0x3c) addr:0x020d1094

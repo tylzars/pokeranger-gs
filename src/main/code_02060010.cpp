@@ -301,6 +301,7 @@ struct Unk020601dcZ {
     /* 18 */ s32 mUnk_18;
 };
 
+// non-matching: size: 4 bytes smaller (0x1ac vs 0x1b0), the third screen setup drops the first store of mUnk_00 = 0
 void func_020601dc(u8 *a0) {
     u8 sp1c[32];
     struct Unk020601dcZ sp0;
@@ -329,10 +330,7 @@ void func_020601dc(u8 *a0) {
     sp0.mUnk_0c = 1;
     ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 6);
-    sp0.mUnk_00 = 0;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_04 = 2;
+    ((struct Unk02009e6c *) &sp0)->func_02009e6c_inline();
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;

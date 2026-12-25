@@ -1,10 +1,21 @@
 #include "types.h"
 #include "ov027/code_020d0d58.h"
+#include "ov027/code_020d0e0c.h"
 #include "code_02079d64.h"
 #include "code_020d11a0.h"
 
+s32 func_ov027_020d0fec();
+s32 func_ov027_020d209c();
+s32 func_ov027_020d20bc();
+s32 func_ov027_020d20c4();
+s32 func_ov027_020d20d8();
+
+struct Unkov027_020e9e80 data_ov027_020e9f7c[2] = {
+    {func_ov027_020d209c, func_ov027_020d20bc, func_ov027_020d20c4},
+    {func_ov027_020d20d8, func_ov027_020d0fec, 0}};
+
 void func_ov027_020d10f0(s32 a0) {
-    ((s32(*)()) func_ov027_020d0d58)(((u8 *) &data_ov027_020e9f7c), 2, a0);
+    ((s32(*)()) func_ov027_020d0d58)(((u8 *) data_ov027_020e9f7c), 2, a0);
 }
 
 s32 _Z13func_020010ecii(s32 a0, s32 a1);

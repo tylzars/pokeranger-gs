@@ -17,7 +17,7 @@ struct Unkov003_02115d3c;
 class UnkStruct_0211d858 : public UnkStruct_020a29a4 {
 public:
     UnkStruct_0211d858(UnkStruct_020103f4 *a1) : mUnk_0c(a1) {}
-    virtual ~UnkStruct_0211d858();
+    virtual ~UnkStruct_0211d858() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -48,6 +48,7 @@ public:
 class UnkStruct_02113da0 {
 public:
     UnkStruct_02113da0();
+    ~UnkStruct_02113da0();
 
     /* 000 */ UnkStruct_020103f4 mUnk_00;
     /* 1d4 */ UnkStruct_021159bc mUnk_1d4;

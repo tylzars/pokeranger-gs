@@ -32,7 +32,7 @@ public:
 class UnkStruct_020dd120 : public UnkStruct_020103f4 {
 public:
     UnkStruct_020dd120() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0), mUnk_200(this) {}
-    virtual ~UnkStruct_020dd120();
+    virtual ~UnkStruct_020dd120() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
@@ -48,7 +48,7 @@ public:
 class UnkStruct_020dd06c : public UnkStruct_020a29a4 {
 public:
     UnkStruct_020dd06c(UnkStruct_020103f4 *a1) : mUnk_0c(a1) {}
-    virtual ~UnkStruct_020dd06c();
+    virtual ~UnkStruct_020dd06c() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -204,3 +204,11 @@ s32 func_ov028_020d3db8(s32 a0);
 s32 func_ov028_020d3dd4(s32 a0);
 s32 func_ov028_020d3df4(s32 a0);
 void func_ov028_020d3e2c(UnkStruct_0211d438 *a0);
+s32 func_ov028_020d34e4(struct Unkov028_020d34e4 *a0);
+s32 func_ov028_020d35e4(struct Unkov028_020d35e4 *a0);
+s32 func_ov028_020d3624(s32 *a0);
+s32 func_ov028_020d366c(s32 *a0);
+s32 func_ov028_020d36b4(struct Unkov028_020d36b4 *a0);
+s32 func_ov028_020d36e8(s32 *a0);
+s32 func_ov028_020d37cc(struct Unkov028_020d37ccZ *a0);
+s32 func_ov028_020d3c24(struct Unkov028_020d3c24 *a0);

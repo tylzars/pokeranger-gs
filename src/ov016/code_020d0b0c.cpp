@@ -2,7 +2,6 @@
 #include "types.h"
 #include "main/code_0200148c.h"
 
-// non-matching: size, frame: 16 bytes smaller (0xe94 vs 0xea4); 220 words differ (first +0x0)
 s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
     struct Unk02001d9c *p = data_020aa19c.func_02001d9c();
     UnkStruct_020aa770 *r = &data_020aa770;
@@ -195,6 +194,10 @@ s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
                 t->func_0202208c(0xe7);
                 mUnk_14.func_02016c84(0, 0, 1);
                 mUnk_24e4 = 1;
+                break;
+            case 10:
+                break;
+            case 13:
                 break;
         }
         if (mUnk_24e4 != -2) {

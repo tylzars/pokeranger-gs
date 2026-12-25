@@ -1483,7 +1483,7 @@ struct Unkov003_02111214C {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-s32 func_ov003_0210b358(...);
+void func_ov003_0210b358(...);
 s32 func_ov003_0210a200(...);
 
 void func_ov003_02111214(struct Unkov003_02111214 *a0) {

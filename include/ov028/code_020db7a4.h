@@ -25,9 +25,6 @@ extern struct Unkov028_020dbef0C data_ov028_020dc980[];
 extern char data_ov028_020dd63c[];
 
 void func_ov028_020db7a4(struct Unkov028_020db7a4 *a0);
-struct Unkov028_020db960 *func_ov028_020db960(struct Unkov028_020db960 *a0);
-struct Unkov028_020db960 *func_ov028_020db978(struct Unkov028_020db960 *a0);
-struct Unkov028_020db9d8 *func_ov028_020db990(struct Unkov028_020db9d8 *a0);
 void func_ov028_020db9e4(struct Unkov028_020db9d8 *a0);
 void func_ov028_020dba64(struct Unkov028_020db9d8 *a0);
 s32 func_ov028_020dbc7c(struct Unkov028_020db9d8 *a0);

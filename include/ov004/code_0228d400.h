@@ -15,10 +15,7 @@ struct Unkov004_022f1a54 {
 
 extern const s8 data_ov004_022afc86[][4][4];
 extern const Rect data_ov004_022afcb0[][4];
-extern const u16 data_ov004_022afcf0[][4][4];
-extern const u16 data_ov004_022afcf2[][4][4];
-extern const u16 data_ov004_022afcf4[][4][4];
-extern const u16 data_ov004_022afcf6[][4][4];
+extern const u16 data_ov004_022afcf0[2][4][4];
 extern const s8 data_ov004_022afca8[];
 extern struct Unkov004_022f1a54 data_ov004_022f1a54;
 

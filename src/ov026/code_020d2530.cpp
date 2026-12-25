@@ -108,7 +108,6 @@ struct Unkov026_020d2660Y {
 };
 
 s32 func_020624e4(...);
-struct Unkov026_020d2660Z **_Znwm(...);
 s32 func_ov026_020d29ec(...);
 s32 func_ov026_020d3668(...);
 
@@ -124,10 +123,7 @@ void func_ov026_020d2660(struct Unkov026_020d2660Y *a0) {
     ((s32(*)(...)) func_0200910c)(a0->mUnk_2398, 0x10000ee);
     ((s32(*)(...)) func_0200910c)(a0->mUnk_2398, 0x10000f4);
     ((s32(*)(...)) func_02018354)(a0->mUnk_10, 0, 0x1389, 0x3000, 0x800, 0, 1, 0);
-    v1 = _Znwm(0x48);
-    if (v1) {
-        v1 = ((struct Unkov026_020d2660Z * *(*) (...)) func_02006cf8)(v1);
-    }
+    v1 = (struct Unkov026_020d2660Z **) new UnkStruct_02006cf8();
     a0->mUnk_2474 = v1;
     ((UnkVirtuals *) a0->mUnk_2474)->func_v2(0xa);
     ((s32(*)(...)) func_02008e30)(((u8 *) &data_020aa714), 1, 1, 0xe, 0x1000117);

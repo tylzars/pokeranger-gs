@@ -54,9 +54,7 @@ struct Unk020c8460B {
 extern struct Unk020c8460B *SNDi_SharedWork;
 extern struct Unk020c6944 *data_020c6944[];
 extern struct Unk020c8460B data_020c6980 __attribute__((aligned(32)));
-extern struct Unk020c6944 data_020c6c00[];
 extern struct Unk020c7920 data_020c7920;
-extern struct Unk020c6944 data_020c83e8[];
 extern struct Unk020c6920 sCommandFreeList;
 extern u8 sSndMutex[];
 

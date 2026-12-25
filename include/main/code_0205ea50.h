@@ -183,7 +183,7 @@ s32 func_0205f688(s32 a0, s32 a1);
 s32 func_0205f690(s32 a0, s32 a1);
 s32 func_0205f698(void *a0, s32 a1);
 void func_0205f6c4(u8 *a0);
+void **func_0205f6b0(void **a0);
 void func_0205f6c8(void *a0);
 void func_0205f6cc(s32 a0);
-void func_0205f6d0(s32 a0);
 void func_0205f6d4(struct Unk0205f6d4 *a0, UnkStruct_02016094 *a1);

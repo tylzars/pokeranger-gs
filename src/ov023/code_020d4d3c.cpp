@@ -93,7 +93,6 @@ struct Unkov023_020d5098F {
 s32 func_ov023_020d58a8(...);
 s32 func_ov023_020d57e8(...);
 
-// non-matching: regs: 6 words differ (first +0x74)
 void func_ov023_020d5098(struct Unkov023_020d5098 *a0, s32 a1) {
     s32 v1;
     struct Unkov023_020d5098D *v2;
@@ -125,8 +124,11 @@ void func_ov023_020d5098(struct Unkov023_020d5098 *a0, s32 a1) {
                 q += v6;
                 a0->mUnk_2000.mUnk_d6c = q;
             }
-            a0->mUnk_2000.mUnk_d70 =
-                a0->mUnk_2000.mUnk_d5c->mUnk_f4 + a0->mUnk_2000.mUnk_d5c->mUnk_f8 + a0->mUnk_2000.mUnk_d5c->mUnk_4c;
+            {
+                struct Unkov023_020d5098D *o = a0->mUnk_2000.mUnk_d5c;
+                s32 s = o->mUnk_f4 + o->mUnk_f8;
+                a0->mUnk_2000.mUnk_d70 = s + o->mUnk_4c;
+            }
             break;
         case 7:
             ((s32(*)(...)) func_ov023_020d5680)(a0);
@@ -331,7 +333,7 @@ void func_ov023_020d54e8(struct Unkov023_020d54e8T *a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x164 vs 0x168); 14 words differ
+// non-matching: regs: 5 words differ
 void func_ov023_020d5680(struct Unkov023_020d5680U *a0) {
     s32 i;
 
@@ -353,13 +355,15 @@ void func_ov023_020d5680(struct Unkov023_020d5680U *a0) {
     if ((a0->mUnk_1d8 & 0x80000000) == 0) {
         return;
     }
+    s32 y = a0->mUnk_2d54.mUnk_04;
+    s32 lim = ((struct Unkov023_020d54e8_108 *) data_ov023_020d9488)->mUnk_1e0;
     if (a0->mUnk_2d48->mUnk_0c < 0) {
-        if (a0->mUnk_2d54.mUnk_04 < ((struct Unkov023_020d54e8_108 *) data_ov023_020d9488)->mUnk_1e0) {
-            a0->mUnk_1d8 &= ~0x80000000;
+        if (y < lim) {
+            *(volatile s32 *) &a0->mUnk_1d8 &= ~0x80000000;
         }
     } else {
-        if (a0->mUnk_2d54.mUnk_04 > ((struct Unkov023_020d54e8_108 *) data_ov023_020d9488)->mUnk_1e0) {
-            a0->mUnk_1d8 &= ~0x80000000;
+        if (y > lim) {
+            *(volatile s32 *) &a0->mUnk_1d8 &= ~0x80000000;
         }
     }
 }
@@ -1019,9 +1023,4 @@ void func_ov023_020d58a8(struct Unkov023_020d58a8 *a0) {
     ((UnkVirtuals *) v13)->func_v8(v5 + v3, v7, v2);
 }
 
-s32 func_ov023_020d59b8(s32 a0) {
-    func_020103f4((void **) (a0 + 0x2b74));
-    ((s32(*)(...)) func_02095118)(a0 + 0x33c, 0x16, 0x1d4, func_020103f4);
-    func_02010448((void **) a0);
-    return a0;
-}
+UnkStruct_020d4d58::~UnkStruct_020d4d58() {}

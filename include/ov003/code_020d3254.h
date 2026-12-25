@@ -63,6 +63,7 @@ struct Unk020a82a8 {
 
 class UnkStruct_020dcfc4 : public UnkStruct_020a29a4 {
 public:
+    UnkStruct_020dcfc4();
     virtual ~UnkStruct_020dcfc4() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
@@ -77,6 +78,7 @@ public:
 class UnkStruct_020e71e0 : public UnkStruct_020a29a4 {
 public:
     s32 func_ov003_020e7380(struct Unkov003_020e16d0Y *a1);
+    UnkStruct_020e71e0();
     virtual ~UnkStruct_020e71e0();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
@@ -96,7 +98,8 @@ public:
 
 class UnkStruct_ov003_020dcc84 : public UnkStruct_020a29a4 {
 public:
-    virtual ~UnkStruct_ov003_020dcc84();
+    UnkStruct_ov003_020dcc84();
+    virtual ~UnkStruct_ov003_020dcc84() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 

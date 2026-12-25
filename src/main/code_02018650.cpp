@@ -14,9 +14,8 @@
 static inline BOOL used02018650(struct Unk0200ac1c *p) {
     return p->mUnk_4c == 5;
 }
-// non-matching: regs, order: 49 words differ (first +0x24); v2 in r4 and the entry pointer in r5 swapped
 struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    u32 v16 __attribute__((aligned(4)));
+    u32 v16;
     struct Unk0200ac1c *v15;
     s32 v14;
     struct Unk0200ac1c *v13;
@@ -31,23 +30,17 @@ struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a
     struct Unk0200ac1c *v4;
     u32 v3;
     struct Unk02018650Y *v2;
-    struct Unk02018650Y *v1;
 
-    v1 = a0->mUnk_27c;
     if (data_020aa2d4->mUnk_08 == 0) {
-        v2 = &v1[a1];
-        v3 = 0;
-        v4 = v2->mUnk_08;
-        do {
+        v2 = &a0->mUnk_27c[a1];
+        for (v3 = 0; v3 < 8; v3++) {
+            v4 = &v2->mUnk_08[v3];
             if (used02018650(v4) && a2 == v4->mUnk_48) {
                 return v4;
             }
-            v3++;
-            v4++;
-        } while (v3 < 8);
-        v6 = 0;
-        v7 = v2->mUnk_08;
-        do {
+        }
+        for (v6 = 0; v6 < 8; v6++) {
+            v7 = &v2->mUnk_08[v6];
             if (!used02018650(v7)) {
                 func_0200b0dc(v7->mUnk_38, a2);
                 func_0200b0dc(v7->mUnk_54, a3);
@@ -63,20 +56,15 @@ struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a
                 func_0200abec((s32) v7);
                 return v7;
             }
-            v6++;
-            v7++;
-        } while (v6 < 8);
+        }
     } else {
-        v11 = &v1[a1];
-        v12 = 0;
-        v13 = v11->mUnk_08;
-        do {
+        v11 = &a0->mUnk_27c[a1];
+        for (v12 = 0; v12 < 8; v12++) {
+            v13 = &v11->mUnk_08[v12];
             if (used02018650(v13) && a2 == v13->mUnk_48) {
                 return v13;
             }
-            v12++;
-            v13++;
-        } while (v12 < 8);
+        }
         v15 = v11->mUnk_08;
         for (v16 = 0; v16 < 8; v16++, v15++) {
             if (v15->mUnk_4c == 0) {

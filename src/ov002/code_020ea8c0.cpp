@@ -715,3 +715,12 @@ void UnkStruct_021217b4::func_v6(s32 a1) {
     }
     UnkStruct_02012764::func_v6(a1);
 }
+
+const struct Unkov002_020eab28Z data_ov002_0211faa4[7] = {
+    {0x0, 0x1000},
+    {0x2000, 0x4000},
+    {0x0, 0x2aaa},
+    {0x0, 0x2000},
+    {0x0, 0x1999},
+    {0x0, 0x1555},
+    {0x0, 0x1249}};

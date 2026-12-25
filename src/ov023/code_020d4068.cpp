@@ -21,17 +21,6 @@
 #include "unk_virtuals.h"
 #include "main/code_0205167c.h"
 
-struct Unkov023_020d4068 {
-    /* 000 */ struct Unk020a1e78_15 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x4];
-    /* 018 */ u8 mUnk_18[0x160];
-    /* 178 */ s32 mUnk_178;
-};
-
 struct Unk020a1e78_15 {
     /* 00 */ s32 (*mUnk_00)(...);
     /* 04 */ s32 (*mUnk_04)(...);
@@ -82,8 +71,6 @@ struct Unk020a1e78_15 {
     /* d0 */ u8 pad_d0[0x4];
     /* d4 */ s32 (*mUnk_d4)(...);
 };
-
-extern struct Unk020a1e78_15 data_ov023_020d9038;
 
 UnkStruct_020d4068::UnkStruct_020d4068() {
     func_02079c2c(0, mUnk_18, 0x160);

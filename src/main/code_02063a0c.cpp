@@ -372,6 +372,10 @@ struct Unk02063e78Y {
 };
 
 // non-matching: regs, sched: 5 words differ (first +0x5c)
+static inline s32 GetObjCharVramMode(void) {
+    return (s32) (*(volatile u32 *) 0x4000000 & 0x300010);
+}
+
 void func_02063e78(struct Unk0201071c_5 *a0) {
     s32 v1;
     struct Unk02063e78Z *v2;
@@ -388,8 +392,8 @@ void func_02063e78(struct Unk0201071c_5 *a0) {
     }
     v2 = (Unk02063e78Z *) (((UnkVirtuals *) a0)->func_v11());
     struct Unk02063e78Y sp0 = *(struct Unk02063e78Y *) &v2->mUnk_00;
-    ((s32(*)(...)) func_0200b91c)(&a0->mUnk_1d4, *(volatile s32 *) 0x4000000 & 0x300010,
-                                  ((struct Unk020aa7d4_5 *) &data_020aa7d4), &sp0);
+    ((s32(*)(...)) func_0200b91c)(&a0->mUnk_1d4, GetObjCharVramMode(), ((struct Unk020aa7d4_5 *) &data_020aa7d4),
+                                  &sp0);
 }
 
 struct Unk02063f00Z {

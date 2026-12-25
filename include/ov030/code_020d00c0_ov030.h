@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unkov030_020d08a8Z;
 
@@ -12,14 +13,15 @@ struct Unkov030_020d06dc;
 struct Unkov030_020d0790;
 struct Unkov030_020d1564Y;
 struct Unkov030_020d55c4;
-struct Unkov030_020d55c8;
-struct Unkov030_020d55cc;
-struct Unkov030_020d55ce;
 struct Unkov030_020d5e30;
 
 class UnkStruct_ov030_020d5a50 {
 public:
+    ~UnkStruct_ov030_020d5a50();
     virtual void *func_v0(s32 a1);
+
+    /* 04 */ u8 pad_04[0x14];
+    /* 18 */ UnkStruct_0200e470 mUnk_18;
 };
 
 struct Unkov030_020d0940 {
@@ -80,22 +82,9 @@ struct Unkov030_020d1564Y {
 
 struct Unkov030_020d55c4 {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x8];
-};
-
-struct Unkov030_020d55c8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x8];
-};
-
-struct Unkov030_020d55cc {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0xb];
-};
-
-struct Unkov030_020d55ce {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0xa];
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ u8 mUnk_08;
+    /* a */ s16 mUnk_0a;
 };
 
 struct Unkov030_020d5e30 {
@@ -129,10 +118,7 @@ public:
     /* 0 */ u8 pad_00[0x1b1ac];
 };
 
-extern struct Unkov030_020d55c4 data_ov030_020d55c4[];
-extern struct Unkov030_020d55c8 data_ov030_020d55c8[];
-extern struct Unkov030_020d55cc data_ov030_020d55cc[];
-extern struct Unkov030_020d55ce data_ov030_020d55ce[];
+extern const struct Unkov030_020d55c4 data_ov030_020d55c4[31];
 extern u8 data_ov030_020d59ac[];
 extern u8 data_ov030_020d59bc[];
 extern u8 data_ov030_020d5a2c[];
@@ -152,9 +138,9 @@ struct Unkov030_020d06dc *func_ov030_020d06dc(struct Unkov030_020d06dc *a0);
 void func_ov030_020d0700(void);
 void func_ov030_020d0790(struct Unkov030_020d0790 *a0);
 s32 func_ov030_020d08a8(struct Unkov030_020d08a8Z *a0, s32 a1);
+void func_ov030_020d0958(struct Unkov030_020d55c4 **a0);
 s32 func_ov030_020d0968(u8 *a0, s32 a1);
 s32 func_ov030_020d09ac(u8 *a0, s32 a1);
 s32 func_ov030_020d0a00(u8 *a0, s32 a1);
 s32 func_ov030_020d0a58(s32 a0, s32 a1);
-s32 func_ov030_020d0a74(s32 a0);
-s32 func_ov030_020d0b5c(s32 a0);
+void func_ov030_020d0a70(void);

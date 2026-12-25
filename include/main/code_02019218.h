@@ -13,7 +13,6 @@ struct Unk02019d1c;
 struct Unk02019d7c;
 struct Unk02019dd4;
 struct Unk02019dd4C;
-struct Unk020a2ab8;
 
 struct Unk02019ba4 {
     /* 00 */ u8 pad_00[0x5c];
@@ -40,10 +39,6 @@ struct Unk02019dd4C {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk020a2ab8 {
-    /* 000 */ s32 mUnk_00[77];
-    /* 134 */ s32 mUnk_134;
-};
 
 extern s32 data_020a2ab8[];
 extern s32 data_020a2bec[];

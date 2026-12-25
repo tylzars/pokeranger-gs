@@ -25,6 +25,7 @@
 #include "code_020da4ec.h"
 #include "ov027/code_020da180.h"
 #include "code_020da500.h"
+#include "unk_virtuals.h"
 
 struct Unkov027_020d7df8 *func_ov027_020d7df8(struct Unkov027_020d7df8 *a0) {
     void *v1;
@@ -446,58 +447,26 @@ s32 func_ov027_020de128(...);
 s32 func_ov027_020de13c(...);
 
 struct Unkov027_020d876cZ {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-};
-
-struct Unkov027_020d876cY {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-};
-
-struct Unkov027_020d876cX {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[2];
+    /* 00 */ u8 mUnk_00[0x10];
 };
 
 typedef s32 (*FN)(...);
-extern struct Unkov027_020d876cY data_ov027_020e9fd8;
+extern struct Unkov027_020d876cZ data_ov027_020e9fd8;
 s32 func_02067d74(...);
 s32 func_02067e9c(...);
 
-// non-matching: size, frame: 4 bytes larger (0xd8 vs 0xd4); 25 words differ (first +0x0)
 s32 func_ov027_020d876c(s32 a0, s32 a1) {
     s32 v7;
-    s32 v6;
-    s32 v5;
-    s32 v4;
-    struct Unkov027_020d876cZ *v3;
-    struct Unkov027_020d876cY *v2;
-    FN **v1;
-    struct Unkov027_020d876cZ sp4;
-    struct Unkov027_020d876cX sp14;
     u8 sp2c[1032];
 
     ((s32(*)(...)) MI_CpuFill8)(a0 + 4, 0, 0x3a8);
-    ((s32(*)(...)) func_020020a4)(&sp14);
-    v1 = (*(FN ***) &data_020aa2d4);
-    (*(*v1))(v1, &sp14, a1, 0, 1);
+    UnkStruct_02002078 sp14;
+    ((UnkVirtuals *) data_020aa2d4)->func_v0(&sp14, a1, 0, 1);
     ((s32(*)(...)) memcpy)(a0 + 4, sp14.mUnk_0c, 0x3a8);
-    v2 = &data_ov027_020e9fd8;
-    v3 = &sp4;
-    for (v4 = 8; v4 != 0; v4--) {
-        v5 = v2->mUnk_00;
-        v6 = v2->mUnk_01;
-        v2++;
-        v3->mUnk_00 = v5;
-        v3->mUnk_01 = v6;
-        v3++;
-    }
+    struct Unkov027_020d876cZ sp4 = data_ov027_020e9fd8;
     func_02067d74(sp2c, &sp4, 0x10);
     v7 = a0 + 4;
     func_02067e9c(sp2c, v7, 0x3a8, v7);
-    ((s32(*)(...)) func_020020d0)(&sp14);
     return a0 + 4;
 }
 

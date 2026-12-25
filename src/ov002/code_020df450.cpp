@@ -22,94 +22,93 @@
 
 inline UnkStruct_020a47b4::~UnkStruct_020a47b4() {}
 
-extern const u8 data_ov002_0211fa48[];
+struct func_ov002_020df450_pair {
+    u16 mUnk_00;
+    u16 mUnk_02;
+};
+extern const struct func_ov002_020df450_pair data_ov002_0211fa48[];
 s32 func_ov002_020df30c(...);
 
-const u8 data_ov002_0211fa48[24] = {2, 0, 0xd4, 0, 4, 0, 0xd3, 0, 6, 0, 0xcf, 0, 5, 0, 0xd0, 0, 3, 0, 0xd1, 0, 7, 0, 0xce, 0};
+const struct func_ov002_020df450_pair data_ov002_0211fa48[6] = {{2, 0xd4}, {4, 0xd3}, {6, 0xcf}, {5, 0xd0}, {3, 0xd1}, {7, 0xce}};
 u8 data_ov002_0212104c[8] = "Proc";
 u8 data_ov002_02121098[24] = "FieldMapJumpState.cpp";
 
-// non-matching: size, frame: 28 bytes smaller (0x1c8 vs 0x1e4); 55 words differ (first +0x4)
-struct P450 {
-    s32 x, y;
+struct func_ov002_020df450_entry {
+    /* 00 */ u8 pad_00[0x2];
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u8 pad_0a[0x2];
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 pad_0e[0xe];
 };
-void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s8 v14;
-    s8 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    struct P450 pos;
-    struct P450 off;
 
-    v1 = a0 + 0x350;
-    v2 = a1;
-    v3 = v1;
-    if ((u32) * (u8 *) ((u8 *) v1 + a1 * 0x1c + 0xfc) < (u32) * (u8 *) ((u8 *) v1 + a1 * 0x1c + 0xfd)) {
-        v4 = *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x7ac) + 0x920) + 0x13);
-        struct P450 *pp = &pos;
-        v5 = 0;
-        v6 = v3 + v2 * 0x28;
-        v8 = v3 + 0x214;
-        while (v5 < 6) {
-            if (v4 == *(u16 *) ((u8 *) data_ov002_0211fa48 + (v5 << 2))) {
-                {
-                    s32 ty = *(s32 *) (v6 + 0x74);
-                    pp->x = *(s32 *) (v6 + 0x70);
-                    pp->y = ty;
-                }
+struct func_ov002_020df450_range {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ s8 mUnk_01;
+};
+
+struct func_ov002_020df450_sub {
+    /* 000 */ u8 pad_000[0x70];
+    /* 070 */ struct Unk020031ac mUnk_70[3][5];
+    /* 0e8 */ u8 pad_0e8[0x8];
+    /* 0f0 */ struct func_ov002_020df450_entry mUnk_f0[6];
+    /* 198 */ u8 pad_198[0x1b];
+    /* 1b3 */ u8 mUnk_1b3;
+    /* 1b4 */ u8 pad_1b4[0x60];
+    /* 214 */ struct func_ov002_020df450_range mUnk_214;
+};
+
+// non-matching: regs: pos table pointer in r4 vs on the stack, id spilled vs in fp; 38 words differ
+void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
+    struct func_ov002_020df450_sub *sub = (struct func_ov002_020df450_sub *) (a0 + 0x350);
+
+    if (sub->mUnk_f0[a1].mUnk_0c < sub->mUnk_f0[a1].mUnk_0d) {
+        u8 id = *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x7ac) + 0x920) + 0x13);
+        s32 i;
+        struct func_ov002_020df450_range *r = &sub->mUnk_214;
+
+        for (i = 0; i < 6; i++) {
+            if (id == data_ov002_0211fa48[i].mUnk_00) {
+                struct Unk020031ac pos;
+                struct Unk020031ac *pp = &pos;
+                *pp = sub->mUnk_70[a1][0];
+
                 if (a2 == 0) {
-                    off.x = 0;
-                    off.y = 0;
-                    v11 = *(s8 *) ((u8 *) v8 + 1);
-                    if (v11 != 0 && *(u8 *) ((u8 *) v1 + a1 * 0x1c + 0xfc) == 0) {
-                        v14 = ((s32(*)(...)) func_ov002_020df634)(a0, v11);
-                        v15 = ((s32(*)(...)) func_ov002_020df634)(a0, *(s8 *) ((u8 *) v8 + 1));
-                        v16 = *(u8 *) ((u8 *) v8);
-                        if (v16 == 3) {
-                            v14 = 0;
-                        } else if (v16 == 2) {
-                            v15 = 0;
-                        } else if (v16 == 0) {
-                            v15 = 0;
-                            v14 = 0;
+                    struct Unk020031ac off __attribute__((aligned(4)));
+                    off.mUnk_00 = 0;
+                    off.mUnk_04 = 0;
+                    if (r->mUnk_01 != 0 && sub->mUnk_f0[a1].mUnk_0c == 0) {
+                        s8 dx = func_ov002_020df634((UnkStruct_ov002_020df740 *) a0, r->mUnk_01);
+                        s8 dy = func_ov002_020df634((UnkStruct_ov002_020df740 *) a0, r->mUnk_01);
+                        if (r->mUnk_00 == 3) {
+                            dx = 0;
+                        } else if (r->mUnk_00 == 2) {
+                            dy = 0;
+                        } else if (r->mUnk_00 == 0) {
+                            dx = dy = 0;
                         }
-                        off.x = v14 << 0xc;
-                        off.y = v15 << 0xc;
+                        off.mUnk_00 = dx << 0xc;
+                        off.mUnk_04 = dy << 0xc;
                     }
-                    pos.x += off.x;
-                    pos.y += off.y;
+                    pos.mUnk_00 += off.mUnk_00;
+                    pos.mUnk_04 += off.mUnk_04;
                 } else {
-                    pos = *(struct P450 *) a2;
+                    pos = *(struct Unk020031ac *) a2;
                 }
-                ((void (*)(...)) func_ov002_020df30c)(a0, *(u16 *) ((u8 *) data_ov002_0211fa48 + (v5 << 2) + 2), pos,
-                                                      0);
+                ((void (*)(...)) func_ov002_020df30c)(a0, data_ov002_0211fa48[i].mUnk_02, *pp, 0);
             }
-            v5++;
         }
-        *(u8 *) ((u8 *) v3 + 0x1b3) = 2;
+        sub->mUnk_1b3 = 2;
         *(u8 *) ((u8 *) a0 + 0x502) = 1;
-    } else if (*(u16 *) ((u8 *) v1 + a1 * 0x1c + 0xf4) != 0x10) {
-        *(u16 *) ((u8 *) v1 + a1 * 0x1c + 0xf2) = 0;
-        *(u16 *) ((u8 *) v1 + a1 * 0x1c + 0xf4) = 0x10;
+    } else if (sub->mUnk_f0[a1].mUnk_04 != 0x10) {
+        sub->mUnk_f0[a1].mUnk_02 = 0;
+        sub->mUnk_f0[a1].mUnk_04 = 0x10;
     }
-    v18 = v3;
-    v19 = v18 + 0xfc;
-    (*(u8 *) ((u8 *) v19 + v2 * 0x1c))++;
-    *(u16 *) ((u8 *) v18 + v2 * 0x1c + 0xf8) = 0x3c;
+    sub->mUnk_f0[a1].mUnk_0c++;
+    sub->mUnk_f0[a1].mUnk_08 = 0x3c;
 }
 
 s32 func_ov002_020df634(UnkStruct_ov002_020df740 *a0, s32 a1) {
@@ -258,8 +257,8 @@ void UnkStruct_ov002_020df740::func_v0(Unkov002_020dfaa8Y *a1) {
 void UnkStruct_ov002_020df740::func_v4(UnkStruct_020d3fe4 *a1) {}
 
 void UnkStruct_ov002_020df740::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
-    if (((struct Unkov002_020dfa70 *) a1)->mUnk_1f2c < 0) {
-        ((struct Unkov002_020dfa70 *) a1)->mUnk_1f2c = 0x29;
+    if (a1->mUnk_1f2c < 0) {
+        a1->mUnk_1f2c = 0x29;
     }
 }
 

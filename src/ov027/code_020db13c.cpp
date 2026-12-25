@@ -93,7 +93,6 @@ s32 UnkStruct_020dae58::func_ov027_020db43c() {
     return v1;
 }
 
-// non-matching: sched: 2 words differ (first +0x4c)
 void UnkStruct_020dae58::func_ov027_020db490(s32 *a1, s32 a2) {
     s32 v4;
     s32 v1;
@@ -106,11 +105,11 @@ void UnkStruct_020dae58::func_ov027_020db490(s32 *a1, s32 a2) {
     v4 = a2 + (a2 << 1);
     while (v3 < 7 && v2 < 3) {
         if ((v3 < 3 || v3 > 5) && func_ov027_020db0a8(v3) != 0) {
-            if (v1 >= v4) {
+            if (v1 < v4) {
+                v1++;
+            } else {
                 a1[v2] = v3;
                 v2++;
-            } else {
-                v1++;
             }
         }
         v3++;
@@ -136,7 +135,6 @@ s32 UnkStruct_020dae58::func_ov027_020db514() {
     return v1;
 }
 
-// non-matching: sched: 2 words differ (first +0x3c)
 void UnkStruct_020dae58::func_ov027_020db55c(s32 *a1, s32 a2) {
     s32 v4;
     s32 v1;
@@ -149,11 +147,11 @@ void UnkStruct_020dae58::func_ov027_020db55c(s32 *a1, s32 a2) {
     v4 = a2 + (a2 << 1);
     while (v3 < 4 && v2 < 3) {
         if (func_ov027_020db290(v3) != 0) {
-            if (v1 >= v4) {
+            if (v1 < v4) {
+                v1++;
+            } else {
                 a1[v2] = v3;
                 v2++;
-            } else {
-                v1++;
             }
         }
         v3++;

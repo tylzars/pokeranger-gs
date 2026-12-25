@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02012314.h"
 #include "ov028/code_020d34e4.h"
+#include "main/code_02012fcc.h"
 
 struct Unk01ff8050B;
 struct Unk020291bcB;
@@ -39,15 +40,15 @@ public:
 
 class UnkStruct_020dd5e4 : public UnkStruct_020dd120 {
 public:
-    virtual ~UnkStruct_020dd5e4();
+    virtual ~UnkStruct_020dd5e4() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 };
 
 class UnkStruct_020da2ac {
 public:
-    ~UnkStruct_020da2ac();
     UnkStruct_020da2ac();
+    ~UnkStruct_020da2ac();
 
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ UnkStruct_020dd570 mUnk_04;
@@ -56,6 +57,13 @@ public:
     /* 08e4 */ u8 pad_8e4[0xc];
     /* 08f0 */ UnkStruct_020dd5ac mUnk_8f0;
     /* 19c8 */ UnkStruct_020dd5e4 mUnk_19c8;
+};
+
+struct Unkov028_020db374 {
+    Unkov028_020db374();
+    ~Unkov028_020db374();
+
+    /* 0 */ s32 mUnk_00[4];
 };
 
 struct Unkov028_020db270 {
@@ -69,8 +77,6 @@ struct Unkov028_020db270 {
 void func_ov028_020daed0(struct Unkov028_020daed0 *a0);
 void func_ov028_020db270(struct Unkov028_020db270 *a0);
 void func_ov028_020db288(s32 *a0);
-void func_ov028_020db374(void);
-void func_ov028_020db378(s32 a0);
 void func_ov028_020db37c(struct Unkov028_020db37c *a0);
 void func_ov028_020db38c(s32 a0);
 void func_ov028_020db740(s32 a0);

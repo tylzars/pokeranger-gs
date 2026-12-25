@@ -773,6 +773,9 @@ struct Unkov003_0211e224 {
 };
 
 struct Unkov003_0211e228 {
+    Unkov003_0211e228();
+    ~Unkov003_0211e228();
+
     /* 000 */ struct Unkov003_020f7d70 mUnk_00[8];
     /* 1c0 */ s32 mUnk_1c0;
     /* 1c4 */ s32 mUnk_1c4;

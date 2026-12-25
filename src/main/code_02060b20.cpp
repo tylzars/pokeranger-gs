@@ -19,6 +19,7 @@
 #include "code_02073ec4.h"
 #include "code_02073f6c.h"
 #include "main/code_02009488.h"
+#include "main/code_02060000.h"
 
 struct Unk020601d4_3 {
     /* 00 */ struct Unk02016900 *mUnk_00;
@@ -207,28 +208,18 @@ void func_02061200(void *a0) {
     func_02016fb8((struct Unk02016c84Y *) v1->mUnk_00, 1, 0xe, 1);
 }
 
-void func_020612d8(u8 *a0) {}
+UnkStruct_0206149c::UnkStruct_0206149c() {}
 
-void func_020612dc(s32 a0) {}
+UnkStruct_0206149c::~UnkStruct_0206149c() {}
 
 void func_020612e0(s32 *a0, u8 *a1) {
     *a0 = (s32) a1;
 }
 
-struct Unk020612e8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-// non-matching: size, frame: 16 bytes smaller (0x1a4 vs 0x1b4); 34 words differ (first +0xcc)
+// non-matching: 4 bytes smaller: not all dead stores of the reset before the third call are kept
 void func_020612e8(u8 *a0) {
     u8 sp1c[32];
-    struct Unk020612e8Z sp0;
+    struct Unk02009e6c sp0;
 
     ((s32(*)(...)) func_02009e34)(sp1c);
     ((s32(*)(...)) GXS_SetGraphicsMode)(0);
@@ -254,10 +245,7 @@ void func_020612e8(u8 *a0) {
     sp0.mUnk_0c = 1;
     ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 6);
-    sp0.mUnk_00 = 0;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 0;
-    sp0.mUnk_04 = 2;
+    sp0.func_02009e6c_inline();
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;

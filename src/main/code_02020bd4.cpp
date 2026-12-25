@@ -156,8 +156,9 @@ s32 *func_02020c60(struct Unk0201fd68_2 *a0, struct Unk02020c60C **a1, s32 *a2) 
     if (*a1) {
         v1 = 0;
         while (v1 < 1) {
-            if (!a1[v1])
-                return (int *) (-1);
+            if (!a1[v1]) {
+                break;
+            }
             a0->mUnk_3000.mUnk_478 = (a2[v1] & 0xfff) * 0x3e8 / 0x1000;
             if (a2[v1] >> 0xc == 1 || a0->mUnk_3000.mUnk_478 >= 0x352) {
                 a2 = (int *) (a1[v1] ? a1[v1]->mUnk_08 : -1);
@@ -650,7 +651,6 @@ struct Unk020215a8Z {
 
 extern u8 data_020a2eec[];
 
-// non-matching: regs, sched: 5 words differ (first +0x60)
 void func_020215a8(struct Unk020215a8Z *a0, s32 a1) {
     s8 *v4;
     s32 v2;
@@ -661,16 +661,11 @@ void func_020215a8(struct Unk020215a8Z *a0, s32 a1) {
     ((s32(*)(...)) func_02002960)(v1, 0, ((u8 *) &data_020a2f08), 0x73, data_020a2eec);
     ((UnkVirtuals *) v1)->func_v0(a0->mUnk_30, a1, 0, 0);
     v2 = 0;
-    v3 = 0;
     v4 = a0->mUnk_3c;
-    if (a0->mUnk_20 <= 0) {
-        return;
-    }
-    do {
+    for (v3 = 0; v3 < a0->mUnk_20; v3++) {
         a0->mUnk_48[v3] = &v4[v2 + 1];
-        v3++;
         v2 = v2 + v4[v2] + 2;
-    } while (v3 < a0->mUnk_20);
+    }
 }
 
 s32 func_02021658(void) {

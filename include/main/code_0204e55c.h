@@ -71,7 +71,7 @@ public:
     virtual void func_v7(s32 a1, s32 a2);
     virtual void func_v8(s32 a1);
 
-    /* 28cc */ struct Unk02040e90B mUnk_28cc;
+    /* 28cc */ struct Unk0200a910 mUnk_28cc;
     /* 2924 */ s32 mUnk_2924;
 };
 

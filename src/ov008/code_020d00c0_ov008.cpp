@@ -23,32 +23,15 @@
 #include "main/code_02016094.h"
 #include "main/code_02022000.h"
 
-extern u8 data_ov008_020d43f4[];
-
 u8 data_ov008_020d43cc[16] = "InitGraphics";
 u8 data_ov008_020d442c[20] = "BrowserScene.cpp";
 
-void **func_ov008_020d00c0(void **a0) {
-    *a0 = data_ov008_020d43f4;
-    func_02016094((s32) (a0 + 11));
-    func_020601cc(a0 + 2790);
+UnkStruct_ov008_020d00c0::UnkStruct_ov008_020d00c0() {
     data_020b617c.func_02021d7c();
-    func_020601d4((s32 *) (a0 + 2790), a0 + 11);
-    return a0;
+    func_020601d4((s32 *) &mUnk_2b98, &mUnk_2c);
 }
 
-s32 func_ov008_020d010c(s32 a0) {
-    func_020601d0(a0 + 0x2b98);
-    func_020161dc(a0 + 0x2c);
-    return a0;
-}
-
-s32 func_ov008_020d0130(s32 a0) {
-    func_020601d0(a0 + 0x2b98);
-    func_020161dc(a0 + 0x2c);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_ov008_020d00c0::~UnkStruct_ov008_020d00c0() {}
 
 void UnkStruct_ov008_020d00c0::func_v9() {
     struct Unk02009e34 b32;

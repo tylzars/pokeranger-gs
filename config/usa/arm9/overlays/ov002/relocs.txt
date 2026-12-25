@@ -2426,7 +2426,7 @@ from:0x020eae78 kind:arm_call to:0x02093540 module:main
 from:0x020eaeb8 kind:load to:0x0211fa88 module:overlay(2)
 from:0x020eaebc kind:load to:0x0209cb44 module:main
 from:0x020eaec0 kind:load to:0x0211faa4 module:overlay(2)
-from:0x020eaec4 kind:load to:0x0211faa8 module:overlay(2)
+from:0x020eaec4 kind:load to:0x0211faa4 add:0x4 module:overlay(2)
 from:0x020eaf0c kind:arm_call to:0x02072e14 module:main
 from:0x020eaf3c kind:arm_call to:0x02003228 module:main
 from:0x020eaf48 kind:arm_call to:0x02003228 module:main

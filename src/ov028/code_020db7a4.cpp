@@ -121,30 +121,13 @@ s32 func_ov028_020db7a4(struct Unkov028_020db7a4_2 *a0) {
     return v9;
 }
 
-s32 *func_ov028_020db8f0(s32 *a0) {
-    *a0 = 0;
-    ((s32(*)(...)) func_02094fd8)(a0 + 1, 2, 0x78, func_0200ab40, func_0200ab6c);
-    ((s32(*)(...)) func_02094fd8)(a0 + 61, 2, 0x94, func_ov028_020db960, func_ov028_020db978);
-    ((s32(*)(...)) func_0200a82c)(a0 + 141);
-    return a0;
-}
+Unkov028_020db9d8::Unkov028_020db9d8() : mUnk_00(0) {}
 
-struct Unkov028_020db960 *func_ov028_020db960(struct Unkov028_020db960 *a0) {
-    func_0200b248((struct Unk0200b248Z *) &a0->mUnk_04);
-    return a0;
-}
+Unkov028_020db960::Unkov028_020db960() {}
 
-struct Unkov028_020db960 *func_ov028_020db978(struct Unkov028_020db960 *a0) {
-    func_0200b294(&a0->mUnk_04);
-    return a0;
-}
+Unkov028_020db960::~Unkov028_020db960() {}
 
-struct Unkov028_020db9d8 *func_ov028_020db990(struct Unkov028_020db9d8 *a0) {
-    func_0200a854(&a0->mUnk_234);
-    func_02095118(a0->mUnk_f4, 2, 0x94, (s32(*)(...)) func_ov028_020db978);
-    func_02095118(a0->mUnk_04, 2, 0x78, (s32(*)(...)) func_0200ab6c);
-    return a0;
-}
+Unkov028_020db9d8::~Unkov028_020db9d8() {}
 
 void Unkov028_020db9d8::func_ov028_020db9d8() {
     mUnk_28c = -1;
@@ -382,7 +365,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
 void Unkov028_020db9d8::func_ov028_020dbef0() {
     mUnk_f4[0].mUnk_8c = mUnk_21c[mUnk_28c].mUnk_04->mUnk_00 << 0xc;
     mUnk_f4[0].mUnk_90 = mUnk_21c[mUnk_28c].mUnk_04->mUnk_02 << 0xc;
-    func_0200b888(&mUnk_f4[0].mUnk_04, mUnk_28c, 0x1000, 0);
+    func_0200b888((struct Unk0200b888 *) &mUnk_f4[0].mUnk_04, mUnk_28c, 0x1000, 0);
 }
 
 void func_ov028_020dbf40(struct Unkov028_020db9d8 *a0, char *a1) {
@@ -404,17 +387,17 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
     s32 v2;
     s32 i;
 
-    func_0200b0dc(mUnk_04[0].mUnk_38, 0x2578);
-    func_0200b0dc(mUnk_04[0].mUnk_54, 0x2577);
+    func_0200b0dc(&mUnk_04[0].mUnk_38, 0x2578);
+    func_0200b0dc(&mUnk_04[0].mUnk_54, 0x2577);
     func_0200b0dc(&mUnk_04[0], 0x2579);
     func_0200b0dc(&mUnk_04[0].mUnk_1c, 0x257a);
     DC_StoreAll();
-    v1 = func_0200ac1c(&mUnk_04[0], 0, 0, 0x1800, 0);
-    v2 = func_0200aca8(&mUnk_04[0], 0, 0, 0x60, 0x20);
+    v1 = func_0200ac1c((struct Unk0200ac1c *) &mUnk_04[0], 0, 0, 0x1800, 0);
+    v2 = func_0200aca8((struct Unk0200ac1c *) &mUnk_04[0], 0, 0, 0x60, 0x20);
     func_0200abe0(&mUnk_04[0]);
     func_0200abec((s32) &mUnk_04[0]);
-    mUnk_f4[0].mUnk_04.mUnk_00 = (struct Unk0200b888B *) &mUnk_04[0];
-    func_0200b888(&mUnk_f4[0].mUnk_04, 0, 0x1000, 0);
+    mUnk_f4[0].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) &mUnk_04[0];
+    func_0200b888((struct Unk0200b888 *) &mUnk_f4[0].mUnk_04, 0, 0x1000, 0);
     mUnk_f4[0].mUnk_00 = 1;
     mUnk_f4[0].mUnk_8c = 0x130000;
     mUnk_f4[0].mUnk_90 = 0;
@@ -423,18 +406,18 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
             mUnk_21c[i].mUnk_00 = 1;
             mUnk_21c[i].mUnk_04 = &data_ov028_020dc980[i];
         }
-        func_0200b0dc(mUnk_04[1].mUnk_38, 0x9fd);
-        func_0200b0dc(mUnk_04[1].mUnk_54, 0x9fe);
+        func_0200b0dc(&mUnk_04[1].mUnk_38, 0x9fd);
+        func_0200b0dc(&mUnk_04[1].mUnk_54, 0x9fe);
         func_0200b0dc(&mUnk_04[1], 0x9ff);
         func_0200b0dc(&mUnk_04[1].mUnk_1c, 0xa00);
         DC_StoreAll();
-        func_0200ac1c(&mUnk_04[1], 0, 0, v1 + 0x1800, 0x3c0);
-        func_0200aca8(&mUnk_04[1], 0, 0, v2 + 0x60, 0x140);
+        func_0200ac1c((struct Unk0200ac1c *) &mUnk_04[1], 0, 0, v1 + 0x1800, 0x3c0);
+        func_0200aca8((struct Unk0200ac1c *) &mUnk_04[1], 0, 0, v2 + 0x60, 0x140);
         func_0200abe0(&mUnk_04[1]);
         func_0200abec((s32) &mUnk_04[1]);
-        mUnk_f4[1].mUnk_04.mUnk_00 = (struct Unk0200b888B *) &mUnk_04[1];
+        mUnk_f4[1].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) &mUnk_04[1];
         func_0200b888(
-            &mUnk_f4[1].mUnk_04,
+            (struct Unk0200b888 *) &mUnk_f4[1].mUnk_04,
             (u8) ((u32) (((struct Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04] << 31) >>
                   31),
             0x1000, 0);

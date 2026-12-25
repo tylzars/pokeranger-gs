@@ -237,8 +237,8 @@ void func_ov003_020e20c0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
         pos.x -= cur->x;
         pos.y -= cur->y;
         s32 ang = ((s32(*)(...)) FX_Atan2Idx)(pos.y, pos.x);
-        s32 len = ((s32(*)(...)) func_02003108)(pos.x, pos.y);
-        ((s32(*)(...)) func_02013a88)(o->mUnk_b0, ang, len / 0xf);
+        s32 len = ((s32(*)(...)) func_02003108)(pos.x, pos.y) / 0xf;
+        ((s32(*)(...)) func_02013a88)(o->mUnk_b0, ang, len);
     }
     t->mUnk_23f = 0xf;
 }
@@ -1443,31 +1443,26 @@ struct Unkov003_020e27f8Z {
 extern u8 data_ov003_02119638[];
 
 s32 func_ov003_020e27f8(s32 a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    s32 v6;
-    u32 v7;
-    u32 v9;
+    u16 v7;
     s32 v10;
     u8 sp0[28];
     s32 t5;
 
-    v1 = ((s32 (*)(...)) func_02042074)((s32)((u8 *) &data_020b7ca4), *(u16 *)((u8 *)a1));
+    s32 v1 __attribute__((aligned(4))) = ((s32 (*)(...)) func_02042074)((s32)((u8 *) &data_020b7ca4), *(u16 *)((u8 *)a1));
     v3 = ((s32 (*)(...)) func_ov003_020df8ec)(a0);
     v4 = (s32)sp0;
-    v2 = *(u8 *)((u8 *)v1 + 7);
+    s32 v2 = *(u8 *)((u8 *)v1 + 7);
     v5 = ((s32 (*)(...)) func_02042080)((s32)((u8 *) &data_020b7ca4), *(u8 *)((u8 *)v1 + 6), v2 / 0xa * 0xa + 1);
     *(struct Unkov003_020e27f8Z *)((u8 *)v4) = *(struct Unkov003_020e27f8Z *)((u8 *)data_ov003_02119638);
-    v6 = *(u16 *)((u8 *)a1 + 2);
+    s32 v6 = *(u16 *)((u8 *)a1 + 2);
     v7 = (u16)(*(s32 *)((u8 *)v4 + (v6 << 2)) + ((s16)*(s16 *)((u8 *)a0 + 0xe) * 0xccd >> 0xc));
     v1 = *(u16 *)((u8 *)v1 + 4);
-    v9 = *(u16 *)((u8 *)v5 + 4);
+    u32 v9 = *(u16 *)((u8 *)v5 + 4);
     if (*(u8 *)((u8 *)v3 + 0x1d) != 0) {
-        v7 = v7 + 0x14 << 0x10;
-        v7 = v7 >> 0x10;
+        v7 = v7 + 0x14;
     }
     if (v1 <= v9) {
         v10 = v1 * v6 / 3;

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u8 data_ov028_020dceb4[];
+extern void (*data_ov028_020dceb4[66])(void);

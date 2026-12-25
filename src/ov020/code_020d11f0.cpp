@@ -36,16 +36,13 @@ struct Unkov020_020d1214Y {
 s32 func_ov020_020d1dc4(...);
 s32 func_0202208c(...);
 
-// non-matching: size: 8 bytes larger (0x1e0 vs 0x1d8); 34 words differ (first +0x48)
 void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
     void *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    s32 v6;
     s32 v7;
-    s32 v8;
     s32 v9;
 
     v1 = ((u8 *) &data_020b617c);
@@ -56,8 +53,10 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
     v4 = data_020aa0f4.func_0200148c()->mUnk_06;
     if ((u16) (v4 & 0x200) != 0) {
         v5 = a0->mUnk_23ac;
-        v6 = v5 == 0 ? 3 : v5 - 1;
-        a0->mUnk_23ac = v6;
+        if (v5 == 0)
+            a0->mUnk_23ac = 3;
+        else
+            a0->mUnk_23ac = v5 - 1;
         ((s32(*)(...)) func_ov020_020d1d4c)(a0);
         func_ov020_020d1dc4(a0);
         func_0202208c(v1, 0xf1);
@@ -65,8 +64,10 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
     }
     if ((u16) (v4 & 0x100) != 0) {
         v7 = a0->mUnk_23ac;
-        v8 = v7 == 3 ? 0 : v7 + 1;
-        a0->mUnk_23ac = v8;
+        if (v7 == 3)
+            a0->mUnk_23ac = 0;
+        else
+            a0->mUnk_23ac = v7 + 1;
         ((s32(*)(...)) func_ov020_020d1d4c)(a0);
         func_ov020_020d1dc4(a0);
         func_0202208c(v1, 0xf1);

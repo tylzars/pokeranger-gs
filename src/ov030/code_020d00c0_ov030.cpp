@@ -32,6 +32,13 @@
 #include "ov030/code_020d4640_ov030.h"
 #include "unk_virtuals.h"
 
+u8 data_ov030_020d59ac[16] = "LoadResource";
+u8 data_ov030_020d59bc[16] = "ReleaseResource";
+u8 data_ov030_020d5a2c[20] = {0x53, 0x69, 0x67, 0x6e, 0x4d, 0x65, 0x6d, 0x6f, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0};
+u8 data_ov030_020f1100[3216];
+u8 data_ov030_020f1d9c[6352];
+u8 data_ov030_020f3678[3240];
+
 UnkStruct_ov030_020d00c0::UnkStruct_ov030_020d00c0() {}
 
 UnkStruct_ov030_020d00c0::~UnkStruct_ov030_020d00c0() {}
@@ -305,12 +312,10 @@ s32 func_ov030_020d08a8(struct Unkov030_020d08a8Z *a0, s32 a1) {
     return 0;
 }
 
-Unkov030_020d0940::~Unkov030_020d0940() {
-    func_0200e470((void **) ((s32) this + 0x18));
-}
+UnkStruct_ov030_020d5a50::~UnkStruct_ov030_020d5a50() {}
 
 UnkStruct_020d0958::UnkStruct_020d0958() {
-    *(struct Unkov030_020d55c4 **) this = data_ov030_020d55c4;
+    *(const struct Unkov030_020d55c4 **) this = data_ov030_020d55c4;
 }
 
 static inline u8 func_ov030_020d0968_inline(void) {
@@ -334,43 +339,57 @@ s32 func_ov030_020d09ac(u8 *a0, s32 a1) {
     if (data_ov030_020d55c4[a1].mUnk_00 == 0xfd && func_ov030_020d0968_inline() != 0) {
         return 5;
     }
-    return data_ov030_020d55c8[a1].mUnk_00;
+    return data_ov030_020d55c4[a1].mUnk_04;
 }
 
 s32 func_ov030_020d0a00(u8 *a0, s32 a1) {
     if (data_ov030_020d55c4[a1].mUnk_00 == 0xfd && func_ov030_020d0968_inline() != 0) {
         return 0x25ab;
     }
-    return data_ov030_020d55ce[a1].mUnk_00;
+    return data_ov030_020d55c4[a1].mUnk_0a;
 }
 
 s32 func_ov030_020d0a58(s32 a0, s32 a1) {
-    return data_ov030_020d55cc[a1].mUnk_00;
+    return data_ov030_020d55c4[a1].mUnk_08;
 }
 
 UnkStruct_020d0958::~UnkStruct_020d0958() {}
 
-s32 func_ov030_020d0a74(s32 a0) {
-    func_0200b294((void *) (a0 + 4));
-    return a0;
-}
+Unkov030_020d0f5c::~Unkov030_020d0f5c() {}
 
-extern u8 data_ov030_020d5ab0[];
+UnkStruct_ov030_020d0a8c::UnkStruct_ov030_020d0a8c() {}
 
-UnkStruct_020d0a8c::UnkStruct_020d0a8c() {
-    *(void **) this = data_ov030_020d5ab0;
-    func_ov030_020d4f1c((struct Unkov030_020d4f1c_2 *) ((void **) this + 4));
-    ((s32(*)(...)) func_02094fd8)((void **) this + 788, 0x1f, 0xd50, func_ov030_020d5114, func_ov030_020d5148);
-    ((s32(*)(...)) func_02094fd8)((void **) this + 27200, 8, 0x78, func_0200ab40, func_0200ab6c);
-    func_020064ac((UnkStruct_020064ac *) ((void **) this + 27440));
-    func_020064ac((UnkStruct_020064ac *) ((void **) this + 27459));
-    func_0200a82c((void **) this + 27478);
-    ((s32(*)(...)) func_02094fd8)((void **) this + 27500, 5, 0xcc, func_ov030_020d0b5c, func_ov030_020d0a74);
-    func_02013730((struct Unk02013730 *) ((void **) this + 27755));
-}
+const struct Unkov030_020d55c4 data_ov030_020d55c4[31] = {
+    {0xb5, 1, 0, 0x25a2},
+    {0xba, 2, 0, 0x25a5},
+    {0xbb, 3, 0, 0x25a8},
+    {0xfd, 4, 0, 0x25ae},
+    {-1, 6, 0, -1},
+    {0xc0, 7, 2, 0x25b1},
+    {0x51, 8, 4, 0x25b4},
+    {0x4e, 9, 4, 0x25b7},
+    {0x4b, 0xa, 4, 0x25ba},
+    {0xbf, 0xb, 4, 0x25bd},
+    {0x28, 0xc, 0, 0x25c0},
+    {0x7e, 0xd, 0, 0x25c3},
+    {0xb0, 0xe, 0, 0x25c6},
+    {0x110, 0xf, 0, 0x25c9},
+    {0x5c, 0x10, 0, -1},
+    {0x5f, 0x11, 0, -1},
+    {0x59, 0x12, 0, -1},
+    {0xfa, 0x13, 0, -1},
+    {0x145, 0x14, 0, -1},
+    {0x54, 0x15, 0, -1},
+    {0x106, 0x16, 0, -1},
+    {0x44, 0x17, 0, -1},
+    {2, 0x18, 0, -1},
+    {0x122, 0x19, 0, -1},
+    {0, 0x1a, 0, 0x25cc},
+    {0x12f, 0x1b, 0, 0x25d5},
+    {0x16, 0x1c, 0, 0x25d2},
+    {0x21, 0x1d, 0, 0x25cf},
+    {0x7f, 0x1e, 0, -1},
+    {0xd9, 0x1f, 0, -1},
+    {0x14f, 0x20, 0, -1}};
 
-s32 func_ov030_020d0b5c(s32 a0) {
-    func_0200b248((struct Unk0200b248Z *) (a0 + 4));
-    func_02013730((struct Unk02013730 *) (a0 + 0x8c));
-    return a0;
-}
+Unkov030_020d0f5c::Unkov030_020d0f5c() {}

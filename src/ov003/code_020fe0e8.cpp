@@ -2209,7 +2209,6 @@ extern u8 data_ov003_0211c6e4[];
 extern struct Unkov003_020fe91c_110 data_ov003_0212281c;
 s32 func_ov003_020d0544(...);
 
-// non-matching: regs: 23 words differ (first +0x4)
 s32 func_ov003_020fe91c(struct Unkov003_020fe91cY *a0) {
     s32 v1;
     struct Unkov003_020fe91cX **v2;
@@ -2244,7 +2243,7 @@ s32 func_ov003_020fe91c(struct Unkov003_020fe91cY *a0) {
     v5 = (*v4)->mUnk_74(v4);
     ((struct Unkov003_020fe91cX * *(*) (...)) func_ov003_020feb84)();
     ((struct Unkov003_020fe91cT *) &data_020b9414)[v5].mUnk_02 = v3;
-    data_ov003_0212281c.mUnk_12 = v3;
+    data_ov003_0212281c.mUnk_12 = ((struct Unkov003_020fe91cT *) &data_020b9414)[v5].mUnk_02;
     v6 = ((struct Unkov003_020fe91cX * *(*) (...)) func_ov003_020feb84)();
     v7 = ((struct Unkov003_020fe91cX * *(*) (...)) func_ov003_020feb84)();
     if (((s32(*)(...)) func_02043d20)(v6, (*v7)->mUnk_74(v7)) == 1) {

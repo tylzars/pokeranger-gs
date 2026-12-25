@@ -16,9 +16,10 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205c000.h"
 
+struct Unk020aa0a0 data_020aa0a0;
+
 const char *data_020a1c60[3] = {"data_game_us", "data_localize_us", NULL};
 u8 data_020a1c90[8] = "data";
-struct Unk0200d668 data_020aa0a8;
 u8 data_020bd36c[4];
 
 s32 func_02000b98(s32 a0) {
@@ -35,7 +36,7 @@ int main(void) {
         data_020aa0a0.mUnk_04 |= 1;
     }
     func_02000d1c();
-    ((UnkStruct_0200d5ec *) data_020aa0a0.mUnk_00)->func_0200d668(&data_020aa0a8);
+    ((UnkStruct_0200d5ec *) data_020aa0a0.mUnk_00)->func_0200d668((struct Unk0200d668 *) &data_020aa0a0.mUnk_08);
     func_0200113c(0);
     func_0200dc38((struct Unk0200dc38 *) data_020aa0a0.mUnk_00, (s32 (*)(...)) func_0203dee0, 0);
     func_0200dc5c((struct Unk0200dc5c *) data_020aa0a0.mUnk_00, (s32 (*)(...)) func_0203d9bc);
@@ -48,11 +49,11 @@ int main(void) {
 }
 
 void func_02000d1c(void) {
-    data_020aa0a0.mUnk_08 = 0xb9000;
-    data_020aa0a0.mUnk_0c = 0x18000;
-    data_020aa0a0.mUnk_10 = 3;
-    data_020aa0a0.mUnk_14 = data_020a1c60;
-    data_020aa0a0.mUnk_18 = data_020a1c90;
+    data_020aa0a0.mUnk_08.mUnk_00 = 0xb9000;
+    data_020aa0a0.mUnk_08.mUnk_04 = 0x18000;
+    data_020aa0a0.mUnk_08.mUnk_08 = 3;
+    data_020aa0a0.mUnk_08.mUnk_0c = data_020a1c60;
+    data_020aa0a0.mUnk_08.mUnk_10 = data_020a1c90;
 }
 
 extern u8 data_020a1cd4[];
@@ -457,51 +458,31 @@ s32 func_0200148c(s32 a0) {
     }
 }
 
-// non-matching: size, frame: 4 bytes larger (0xe4 vs 0xe0); 29 words differ (first +0x10)
+static inline void func_02001798_inline(Unk02001798A *d) {
+    Unk02001798A t __attribute__((aligned(4)));
+    Unk02001798A *p = &t;
+    p->mUnk_00 = 0;
+    p->mUnk_02 = 0;
+    *d = t;
+}
+
 UnkStruct_020014bc::UnkStruct_020014bc() {
     s32 a0 = (s32) this;
-    void *v1 __attribute__((aligned(4)));
-    void *v2;
-    s32 v3;
-    void *v4;
-    s32 v6;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    u8 sp0[4];
-    u8 sp4[4];
-    u8 sp8[4];
-
-    v1 = sp8;
-    *(u16 *) ((u8 *) v1) = 0;
-    *(u16 *) ((u8 *) v1 + 2) = 0;
-    *(u16 *) ((u8 *) a0 + 4) = *(u16 *) ((u8 *) sp8);
-    v2 = sp4;
-    *(u16 *) ((u8 *) a0 + 6) = *(u16 *) ((u8 *) sp8 + 2);
-    *(u16 *) ((u8 *) v2) = 0;
-    *(u16 *) ((u8 *) v2 + 2) = 0;
-    *(u16 *) ((u8 *) a0 + 8) = *(u16 *) ((u8 *) sp4);
-    *(u16 *) ((u8 *) a0 + 0xa) = *(u16 *) ((u8 *) sp4 + 2);
+    func_02001798_inline((Unk02001798A *) (a0 + 4));
+    func_02001798_inline((Unk02001798A *) (a0 + 8));
     *(u16 *) ((u8 *) a0 + 0x12) = 0x18;
     *(u16 *) ((u8 *) a0 + 0x14) = 4;
-    func_02001798((struct Unk02001798 *) a0, -1);
-    v3 = 0;
-    *(u8 *) ((u8 *) a0 + 0x40) = v3;
-    v4 = sp0;
-    for (; v3 < 2; v3++) {
-        v5 = 0;
-        *(s32 *) ((u8 *) a0 + (v3 << 2) + 0x38) = 0;
-        v6 = a0 + (v3 << 4);
+    struct Unk02001798 *t = (struct Unk02001798 *) a0;
+    func_02001798(t, -1);
+    t->mUnk_40 = 0;
+    s32 j = 0;
+    do {
+        t->mUnk_38[j] = 0;
+        s32 i = 0;
         do {
-            *(u16 *) ((u8 *) v4) = 0;
-            v7 = v6 + (v5 << 2);
-            v8 = *(u16 *) ((u8 *) sp0);
-            *(u16 *) ((u8 *) v4 + 2) = 0;
-            *(u16 *) ((u8 *) v7 + 0x18) = v8;
-            v5++;
-            *(u16 *) ((u8 *) v7 + 0x1a) = *(u16 *) ((u8 *) sp0 + 2);
-        } while (v5 < 4);
-    }
+            func_02001798_inline(&t->mUnk_18[j][i]);
+        } while (++i < 4);
+    } while (++j < 2);
     *(u8 *) ((u8 *) a0 + 0x16) &= ~1;
     *(u8 *) ((u8 *) a0 + 0x17) = 0;
 }
@@ -537,43 +518,39 @@ struct Unk020015b8Z {
     /* 06 */ u16 mUnk_06;
 };
 
-// non-matching: size, frame: sub sp #4 vs #8; a b to the loop test vs no b; 4 bytes larger (0xc0 vs 0xbc)
 void func_02001798(struct Unk02001798 *a0, s32 a1) {
-    s32 i;
-    s32 j;
-    Unk02001798A t __attribute__((aligned(4)));
-
     switch (a1) {
         case 0:
         case 1:
             a0->mUnk_38[a1] = 0;
-            for (i = 0; i < 4; i++) {
-                t.mUnk_00 = 0;
-                t.mUnk_02 = 0;
-                a0->mUnk_18[a1][i] = t;
-            }
+            s32 i = 0;
+            do {
+                func_02001798_inline(&a0->mUnk_18[a1][i]);
+            } while (++i < 4);
             break;
         default:
             a0->mUnk_40 = 0;
-            for (j = 0; j < 2; j++) {
+            s32 j = 0;
+            do {
                 a0->mUnk_38[j] = 0;
-                for (i = 0; i < 4; i++) {
-                    t.mUnk_00 = 0;
-                    t.mUnk_02 = 0;
-                    a0->mUnk_18[j][i] = t;
-                }
-            }
+                s32 i = 0;
+                do {
+                    func_02001798_inline(&a0->mUnk_18[j][i]);
+                } while (++i < 4);
+            } while (++j < 2);
             break;
     }
 }
 
+struct Unk020015b8F {
+    u8 b0 : 1;
+    u8 b1 : 1;
+};
+
 void UnkStruct_020014bc::func_v2() {
     struct Unk020015b8 *a0 = (struct Unk020015b8 *) this;
-    s32 v1;
     s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    s32 v1;
     s32 v6;
     s32 v7;
     struct Unk020015b8Z sp0;
@@ -583,24 +560,19 @@ void UnkStruct_020014bc::func_v2() {
     }
     v1 = a0->mUnk_0d;
     v2 = sp0.mUnk_04 & 0xff;
-    v3 = (u32) (a0->mUnk_16 << 0x1f) >> 0x1f;
-    if (v3 != 0) {
-        if (v2 != 0) {
-            v3 = a0->mUnk_17;
-            if (v3 != 0) {
-                if (v2 != 0 && v3 > 0) {
-                    a0->mUnk_17 = v3 - 1;
-                }
-                return;
+    Unk020015b8F *f = (Unk020015b8F *) &a0->mUnk_16;
+    if (f->b0) {
+        if (v2 != 0 && a0->mUnk_17 != 0) {
+            if (a0->mUnk_17 > 0) {
+                a0->mUnk_17 = a0->mUnk_17 - 1;
             }
+            return;
         }
-        a0->mUnk_16 = a0->mUnk_16 & ~1;
+        f->b0 = 0;
         a0->mUnk_17 = 0;
     }
-    if ((u32) (a0->mUnk_16 << 0x1e) >> 0x1f != 0) {
-        v4 = a0->mUnk_16;
-        v5 = v2 != 0;
-        a0->mUnk_16 = (v4 & ~2) | (u32) (v5 << 0x1f) >> 0x1e;
+    if (f->b1) {
+        f->b1 = v2 != 0;
     }
     v6 = v2 ^ v1;
     a0->mUnk_0d = v2;

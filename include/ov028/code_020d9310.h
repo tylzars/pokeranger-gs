@@ -5,6 +5,7 @@
 #include "main/code_02009e6c.h"
 #include "main/code_0200b4c0.h"
 #include "ov028/code_020db7a4.h"
+#include "main/code_0200ab40.h"
 
 struct Unk0200a910;
 class UnkStruct_020d982c;
@@ -15,13 +16,18 @@ struct Unkov028_020d9968B;
 struct Unkov028_020db9d8;
 
 struct Unkov028_020db960 {
+    Unkov028_020db960();
+    ~Unkov028_020db960();
+
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0200b888 mUnk_04;
+    /* 04 */ struct Unk0200b300 mUnk_04;
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
 };
 
 struct Unkov028_020db9d8 {
+    Unkov028_020db9d8();
+    ~Unkov028_020db9d8();
     void func_ov028_020db9d8();
     void func_ov028_020dbaa8(s32 a1);
     void func_ov028_020dbaf0();
@@ -31,7 +37,7 @@ struct Unkov028_020db9d8 {
     void func_ov028_020dbfbc();
 
     /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unk0200ac1c mUnk_04[2];
+    /* 004 */ UnkStruct_0200ab40 mUnk_04[2];
     /* 0f4 */ struct Unkov028_020db960 mUnk_f4[2];
     /* 21c */ struct Unkov028_020dbef0B mUnk_21c[3];
     /* 234 */ struct Unk0200a910 mUnk_234;
@@ -40,6 +46,8 @@ struct Unkov028_020db9d8 {
 
 class UnkStruct_020d9224 {
 public:
+    UnkStruct_020d9224();
+    ~UnkStruct_020d9224();
     virtual void func_v0();
     virtual void func_v1(struct Unkov028_020d98e8B *a1, s32 a2);
     virtual void func_v2();
@@ -57,6 +65,8 @@ public:
 
 class UnkStruct_020d982c {
 public:
+    UnkStruct_020d982c();
+    ~UnkStruct_020d982c();
     virtual void func_v0(s32 a1);
     virtual void func_v1(struct Unkov028_020d98e8B *a1);
     virtual void func_v2();
@@ -69,6 +79,8 @@ public:
 
 class UnkStruct_020d9958 {
 public:
+    UnkStruct_020d9958();
+    ~UnkStruct_020d9958();
     void func_ov028_020d9e38(struct Unkov028_020d8fd8Z *a1);
     virtual void func_v0(struct Unkov028_020d9968B *a1);
     virtual void func_v1(struct Unkov028_020d8fd8Z *a1);

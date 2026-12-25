@@ -66,12 +66,8 @@ struct Unkov003_02102248 {
 };
 
 struct Unkov003_02102004 {
-    Unkov003_02102004() {
-        func_ov003_02101ffc((u8 *) this);
-    }
-    ~Unkov003_02102004() {
-        func_ov003_02102000((s32) this);
-    }
+    Unkov003_02102004();
+    ~Unkov003_02102004();
 
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;

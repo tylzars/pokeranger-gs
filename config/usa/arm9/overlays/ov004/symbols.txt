@@ -1946,7 +1946,6 @@ data_ov004_022afa64 kind:data(any) addr:0x022afa64
 data_ov004_022afa78 kind:data(any) addr:0x022afa78
 data_ov004_022afa84 kind:data(any) addr:0x022afa84
 data_ov004_022afa94 kind:data(any) addr:0x022afa94
-data_ov004_022afa96 kind:data(any) addr:0x022afa96
 data_ov004_022afab0 kind:data(any) addr:0x022afab0
 data_ov004_022afab4 kind:data(any) addr:0x022afab4
 data_ov004_022afab8 kind:data(any) addr:0x022afab8
@@ -1960,8 +1959,6 @@ data_ov004_022afb15 kind:data(any) addr:0x022afb15
 data_ov004_022afb2b kind:data(any) addr:0x022afb2b
 data_ov004_022afb42 kind:data(any) addr:0x022afb42
 data_ov004_022afb5a kind:data(any) addr:0x022afb5a
-data_ov004_022afb5c kind:data(any) addr:0x022afb5c
-data_ov004_022afb5e kind:data(any) addr:0x022afb5e
 data_ov004_022afb8c kind:data(any) addr:0x022afb8c
 data_ov004_022afb94 kind:data(any) addr:0x022afb94
 data_ov004_022afba0 kind:data(any) addr:0x022afba0
@@ -1983,9 +1980,6 @@ data_ov004_022afc86 kind:data(any) addr:0x022afc86
 data_ov004_022afca8 kind:data(any) addr:0x022afca8
 data_ov004_022afcb0 kind:data(any) addr:0x022afcb0
 data_ov004_022afcf0 kind:data(any) addr:0x022afcf0
-data_ov004_022afcf2 kind:data(any) addr:0x022afcf2
-data_ov004_022afcf4 kind:data(any) addr:0x022afcf4
-data_ov004_022afcf6 kind:data(any) addr:0x022afcf6
 data_ov004_022afd30 kind:data(any) addr:0x022afd30
 data_ov004_022afd3c kind:data(any) addr:0x022afd3c
 data_ov004_022afd48 kind:data(any) addr:0x022afd48
@@ -2569,10 +2563,6 @@ data_ov004_022ef4a4 kind:bss addr:0x022ef4a4
 data_ov004_022ef4c0 kind:bss addr:0x022ef4c0
 data_ov004_022ef740 kind:bss addr:0x022ef740
 data_ov004_022efb40 kind:bss addr:0x022efb40
-data_ov004_022efb48 kind:bss addr:0x022efb48
-data_ov004_022efc78 kind:bss addr:0x022efc78
-data_ov004_022efda8 kind:bss addr:0x022efda8
-data_ov004_022efe18 kind:bss addr:0x022efe18
 data_ov004_022f01e0 kind:bss addr:0x022f01e0
 data_ov004_022f01e8 kind:bss addr:0x022f01e8
 data_ov004_022f01ea kind:bss addr:0x022f01ea
@@ -2622,7 +2612,6 @@ data_ov004_022f1998 kind:bss addr:0x022f1998
 gEditKeyboard kind:bss addr:0x022f199c
 gEditAddrKeyboard kind:bss addr:0x022f19a0
 data_ov004_022f19a4 kind:bss addr:0x022f19a4
-data_ov004_022f19a8 kind:bss addr:0x022f19a8
 data_ov004_022f19ac kind:bss addr:0x022f19ac
 gMessagesPool kind:bss addr:0x022f19cc
 gChildWaitSession kind:bss addr:0x022f19d0

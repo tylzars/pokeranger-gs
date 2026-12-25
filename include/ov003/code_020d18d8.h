@@ -47,7 +47,7 @@ struct Unkov003_020d1b94Y {
     /* 18 */ struct Unkov003_020d1b94Z mUnk_18;
 };
 
-extern u8 data_020a9498[];
+extern void (*data_020a9498[57])(void);
 extern u8 data_ov003_0211a89c[];
 extern u8 data_ov003_0211a8cc[];
 extern u8 data_ov003_0211a914[];

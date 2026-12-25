@@ -40,6 +40,7 @@
 #include "ov003/code_020d18d8.h"
 #include "main/code_02001000.h"
 #include "unk_virtuals.h"
+#include "ov003/code_020d4908_ov003.h"
 
 struct Unk020b7c7c_5Y {
     /* 00 */ struct Unk020a1e78 *mUnk_00;
@@ -1654,10 +1655,7 @@ void func_ov003_020d273c(struct Unkov003_020d273c *a0) {
     } else {
         v2 = a0->mUnk_54;
         if (v2 != 0) {
-            if (v2 != 0) {
-                func_ov003_020f8e74((struct Unkov003_020f8eacT *) v2);
-                func_0200119c((void *) v2);
-            }
+            delete (struct Unkov003_020f8eacT *) v2;
             a0->mUnk_54 = 0;
         }
     }
@@ -1667,10 +1665,7 @@ void func_ov003_020d273c(struct Unkov003_020d273c *a0) {
     func_020091b0(&data_020aa770, 0x10000e4);
     v3 = a0->mUnk_b0;
     if (v3 != 0) {
-        if (v3 != 0) {
-            func_ov003_020d55cc((struct Unk020a1e78 **) v3);
-            func_0200119c((void *) v3);
-        }
+        delete (UnkStruct_020d5304 *) v3;
         a0->mUnk_b0 = 0;
     }
     func_02042034(((u8 *) &data_020b7ca4));

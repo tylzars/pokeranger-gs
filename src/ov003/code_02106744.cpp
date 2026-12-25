@@ -59,10 +59,7 @@ void UnkStruct_021066e4::func_v0(UnkStruct_0211dda0 *a1) {
     struct Unk0200e61cY *o = (struct Unk0200e61cY *) a->mUnk_e08;
     void *b = func_0200e61c(o, 0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
-        UnkStruct_0210b67c *c = (UnkStruct_0210b67c *) operator new(0x1ec);
-        if (c != 0) {
-            c = func_ov003_0210b67c(c);
-        }
+        UnkStruct_0210b67c *c = new UnkStruct_0210b67c;
         func_02012934((UnkStruct_0211d438 *) &(UnkStruct_02012764 &) *this, (struct Unk01ff8050B **) c, 1);
         func_02010668(c, b, 0);
         c->func_v5(1, 0);
