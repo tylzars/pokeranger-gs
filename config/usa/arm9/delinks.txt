@@ -293,6 +293,11 @@ libs/NitroSDK/os/src/code_02077fb4.c:
     .text       start:0x02077fb4 end:0x02077ff0
 
 // provisional: file name and boundaries
+libs/NitroSDK/dc/src/cache_flush_and_invalidate.s:
+    complete
+    .text       start:0x020780ac end:0x020781a8
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020781a8.c:
     complete
     .text       start:0x020781a8 end:0x020783a8
