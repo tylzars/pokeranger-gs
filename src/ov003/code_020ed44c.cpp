@@ -210,24 +210,8 @@ void func_ov003_020ed968(s32 a0) {
 }
 
 void func_ov003_020ed9f4(Unkov003_020ed9f4 *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v4;
-    Unkov003_020ed9f4B *v3;
-    s32 v2;
-    s32 v5;
-
-    v1 = 0;
-    v2 = a0->mUnk_3a70;
-    if (v2 > 0) {
-        v3 = &a0->mUnk_190;
-        v4 = 0xb;
-        do {
-            func_ov003_020ece40((struct Unkov003_020ece40 *) v3, v4 << 0xc, 0xd0000);
-            v1++;
-            v4 += 0x22;
-            v5 = a0->mUnk_3a70;
-            v3++;
-        } while (v1 < v5);
+    for (s32 i = 0; i < a0->mUnk_3a70; i++) {
+        func_ov003_020ece40((struct Unkov003_020ece40 *) &(&a0->mUnk_190)[i], (i * 0x22 + 0xb) << 0xc, 0xd0000);
     }
     a0->mUnk_04 = 2;
 }

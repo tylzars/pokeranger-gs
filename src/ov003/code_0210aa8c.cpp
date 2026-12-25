@@ -75,24 +75,17 @@ void CSkyActorIcon::func_ov003_0210ac00() {
 }
 
 void CSkyActorIcon::func_ov003_0210ac68(s32 a1) {
-    s32 v2 __attribute__((aligned(4)));
-    CSkyActor *v1;
-    CSkyActor *v3;
-    CSkyActor *v4;
-
     mUnk_4bc = a1;
-    if (a1 == 2 || a1 == 3) {
-        v1 = mUnk_04;
-        v2 = 0;
-        do {
-            v3 = v1;
-            v3->func_v6();
-            v2++;
-            v1++;
-        } while (v2 < 2);
-    } else {
-        v4 = mUnk_04;
-        v4->func_v6();
+    switch (a1) {
+        case 2:
+        case 3:
+            for (s32 i = 0; i < 2; i++) {
+                mUnk_04[i].func_v6();
+            }
+            break;
+        default:
+            mUnk_04->func_v6();
+            break;
     }
     mUnk_4d8 = 0;
 }
