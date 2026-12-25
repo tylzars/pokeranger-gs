@@ -643,6 +643,36 @@ libs/NitroSDK/mb/src/code_0208c2cc.c:
     .text       start:0x0208c2cc end:0x0208c304
 
 // provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_0208c304.c:
+    complete
+    .text       start:0x0208c304 end:0x0208c54c
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/ctrdg_init.c:
+    complete
+    .text       start:0x0208c54c end:0x0208c59c
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_0208c59c.c:
+    complete
+    .text       start:0x0208c59c end:0x0208c5e4
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_0208c88c.c:
+    complete
+    .text       start:0x0208c88c end:0x0208c8b8
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_0208c8b8.c:
+    complete
+    .text       start:0x0208c8b8 end:0x0208c928
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_0208c93c.c:
+    complete
+    .text       start:0x0208c93c end:0x0208cacc
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_0208d024.c:
     complete
     .text       start:0x0208d024 end:0x0208d04c

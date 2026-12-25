@@ -1,0 +1,93 @@
+#include "code_0208c304.h"
+
+void OS_UnLockCartridge(u16 lockID);
+OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
+OSIntrMode OS_DisableInterrupts(void);
+s32 func_02076d5c(u16 a0);
+void WaitByLoop(u32 count);
+u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
+extern struct Unk0208c304B data_020cf558;
+
+int CTRDG_IsOptionCartridge(void) {
+    if (CTRDG_IsExisting() != 0) {
+        if (CTRDGi_IsAgbCartridgeAtInit() == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+BOOL CTRDGi_IsAgbCartridgeAtInit(void) {
+    CTRDGModuleInfo *moduleInfo;
+
+    moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
+    return moduleInfo->mIsAgbCartridge;
+}
+
+int CTRDG_IsExisting(void) {
+    CTRDGLockByProc v1;
+    CTRDGLockByProc v2;
+    s32 v3;
+    struct Unk0208c304 *v4;
+    CTRDGModuleInfo *v5;
+
+    v3 = 1;
+    v5 = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
+    if (v5->mIdHalfword == 0xffff) {
+        return 0;
+    }
+    if (v5->mDetectPullOut == 1) {
+        return 0;
+    }
+    CTRDGi_LockByProcessor(data_020cf558.mUnk_06, &v1);
+    CTRDGi_ChangeLatestAccessCycle(&v2);
+    v4 = (struct Unk0208c304 *) 0x08000000;
+    if (v4->pad_b2[0] == 0x96 && v5->mIdHalfword != v4->mUnk_be) {
+        goto bad;
+    }
+    if (v4->pad_b2[0] != 0x96 && v5->mIdHalfword != *(u16 *) 0x0801fffe) {
+        goto bad;
+    }
+    if (v5->mIdWord != v4->mUnk_ac && v5->mIsAgbCartridge != 0) {
+    bad:
+        v3 = 0;
+        v5->mDetectPullOut = 1;
+    }
+    CTRDGi_RestoreAccessCycle(&v2);
+    CTRDGi_UnlockByProcessor(data_020cf558.mUnk_06, &v1);
+    return v3;
+}
+
+void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle) {
+    savedCycle->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;
+    savedCycle->mUnk_04 = (reg_MI_EXMEMCNT & 16) >> 4;
+    reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~12) | 12;
+    reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~16;
+}
+
+void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle) {
+    reg_MI_EXMEMCNT = (savedCycle->mUnk_00 << 2) | (reg_MI_EXMEMCNT & ~12);
+    reg_MI_EXMEMCNT = (savedCycle->mUnk_04 << 4) | (reg_MI_EXMEMCNT & ~16);
+}
+
+void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
+    for (;;) {
+        info->mUnk_04 = OS_DisableInterrupts();
+        info->mUnk_00 = OS_ReadOwnerOfLockWord(OS_CARTRIDGE_LOCK) & 0x40;
+        if (info->mUnk_00) {
+            return;
+        }
+        if (func_02076d5c(lockID) == 0) {
+            return;
+        }
+        OS_RestoreInterrupts(info->mUnk_04);
+        WaitByLoop(1);
+    }
+}
+
+void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info) {
+    if (info->mUnk_00 == 0) {
+        OS_UnLockCartridge(lockID);
+    }
+    OS_RestoreInterrupts(info->mUnk_04);
+}
