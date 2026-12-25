@@ -4907,7 +4907,6 @@ data_0209c2e8 kind:data(any) addr:0x0209c2e8
 data_0209c2f4 kind:data(any) addr:0x0209c2f4
 data_0209c31c kind:data(any) addr:0x0209c31c
 data_0209c344 kind:data(any) addr:0x0209c344
-data_0209c34e kind:data(any) addr:0x0209c34e
 data_0209c358 kind:data(any) addr:0x0209c358
 data_0209c370 kind:data(any) addr:0x0209c370
 data_0209c38c kind:data(any) addr:0x0209c38c
@@ -5937,7 +5936,6 @@ data_020aa084 kind:data(any) addr:0x020aa084
 data_020aa0a0 kind:bss addr:0x020aa0a0
 @135 kind:bss addr:0x020aa0bc
 data_020aa0c8 kind:bss addr:0x020aa0c8
-data_020aa0d8 kind:bss addr:0x020aa0d8
 @135 kind:bss addr:0x020aa0e8 local
 data_020aa0f4 kind:bss addr:0x020aa0f4
 data_020aa18c kind:bss addr:0x020aa18c
@@ -6136,7 +6134,6 @@ data_020bcf84 kind:bss addr:0x020bcf84
 data_020bd2ac kind:bss addr:0x020bd2ac
 @949 kind:bss addr:0x020bd2b8 local
 data_020bd2c4 kind:bss addr:0x020bd2c4
-data_020bd2e0 kind:bss addr:0x020bd2e0
 data_020bd318 kind:bss addr:0x020bd318
 data_020bd31c kind:bss addr:0x020bd31c
 data_020bd320 kind:bss addr:0x020bd320
@@ -6162,7 +6159,6 @@ data_020bd444 kind:bss addr:0x020bd444
 data_020bd46c kind:bss addr:0x020bd46c
 @949 kind:bss addr:0x020bd488 local
 data_020bd494 kind:bss addr:0x020bd494
-data_020bd498 kind:bss addr:0x020bd498
 @949 kind:bss addr:0x020bd4b4 local
 data_020bd4c0 kind:bss addr:0x020bd4c0
 @949 kind:bss addr:0x020bd4dc local
@@ -6189,8 +6185,6 @@ gHeapListInitialized kind:bss addr:0x020c21dc
 sRootList kind:bss addr:0x020c21e0
 s_VramTransferManager kind:bss addr:0x020c21ec
 gTexVramManager kind:bss addr:0x020c2200
-data_020c2204 kind:bss addr:0x020c2204
-data_020c2208 kind:bss addr:0x020c2208
 gPlttVramManager kind:bss addr:0x020c221c
 data_020c2220 kind:bss addr:0x020c2220
 data_020c2230 kind:bss addr:0x020c2230

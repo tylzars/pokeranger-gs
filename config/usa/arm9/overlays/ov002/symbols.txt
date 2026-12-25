@@ -2052,7 +2052,6 @@ data_ov002_0211fa38 kind:data(any) addr:0x0211fa38
 data_ov002_0211fa40 kind:data(any) addr:0x0211fa40
 data_ov002_0211fa48 kind:data(any) addr:0x0211fa48
 data_ov002_0211fa60 kind:data(any) addr:0x0211fa60
-data_ov002_0211fa62 kind:data(any) addr:0x0211fa62
 data_ov002_0211fa88 kind:data(any) addr:0x0211fa88
 data_ov002_0211faa4 kind:data(any) addr:0x0211faa4
 data_ov002_0211fadc kind:data(any) addr:0x0211fadc
@@ -2325,7 +2324,6 @@ _ZTS19CFieldTeleportState kind:data(any) addr:0x0212140c weak
 _ZTV19CFieldTeleportState kind:data(any) addr:0x02121424
 data_ov002_0212142c kind:data(any) addr:0x0212142c
 data_ov002_02121444 kind:data(any) addr:0x02121444
-data_ov002_0212147a kind:data(any) addr:0x0212147a
 data_ov002_02121480 kind:data(any) addr:0x02121480
 data_ov002_02121498 kind:data(any) addr:0x02121498
 data_ov002_021214a0 kind:data(any) addr:0x021214a0
@@ -2811,7 +2809,6 @@ data_ov002_021260c0 kind:data(any) addr:0x021260c0
 data_ov002_021260e0 kind:bss addr:0x021260e0
 @1447 kind:bss addr:0x021260e4 local
 data_ov002_021260f0 kind:bss addr:0x021260f0
-data_ov002_0212610c kind:bss addr:0x0212610c
 data_ov002_02126128 kind:bss addr:0x02126128
 @1447 kind:bss addr:0x0212612c local
 data_ov002_02126138 kind:bss addr:0x02126138
@@ -2838,7 +2835,6 @@ data_ov002_02128ba8 kind:bss addr:0x02128ba8
 data_ov002_02128bfc kind:bss addr:0x02128bfc
 @1022 kind:bss addr:0x02128c04 local
 data_ov002_02128c10 kind:bss addr:0x02128c10
-data_ov002_02128c14 kind:bss addr:0x02128c14
 @3740 kind:bss addr:0x02128fb4 local
 data_ov002_02128fc0 kind:bss addr:0x02128fc0
 data_ov002_02129018 kind:bss addr:0x02129018

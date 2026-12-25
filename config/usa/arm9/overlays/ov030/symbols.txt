@@ -189,17 +189,10 @@ data_ov030_020d5dfc kind:data(any) addr:0x020d5dfc
 data_ov030_020d5e20 kind:bss addr:0x020d5e20
 @871 kind:bss addr:0x020d5e24 local
 data_ov030_020d5e30 kind:bss addr:0x020d5e30
-data_ov030_020d5e34 kind:bss addr:0x020d5e34
-data_ov030_020d5e48 kind:bss addr:0x020d5e48
-data_ov030_020d5e80 kind:bss addr:0x020d5e80
 data_ov030_020d5ed0 kind:bss addr:0x020d5ed0
 @871 kind:bss addr:0x020d5ed4 local
 @871 kind:bss addr:0x020d5ee0 local
 data_ov030_020d5eec kind:bss addr:0x020d5eec
-data_ov030_020e0fde kind:bss addr:0x020e0fde ambiguous
-data_ov030_020ef022 kind:bss addr:0x020ef022
-data_ov030_020f020e kind:bss addr:0x020f020e
-data_ov030_020f0c09 kind:bss addr:0x020f0c09
 data_ov030_020f1098 kind:bss addr:0x020f1098
 @3 kind:bss addr:0x020f10f4 local
 data_ov030_020f1100 kind:bss addr:0x020f1100

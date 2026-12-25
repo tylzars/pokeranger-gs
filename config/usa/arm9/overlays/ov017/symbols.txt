@@ -22,9 +22,5 @@ _ZTS18CPlayerStatusScene kind:data(any) addr:0x020d1e9c
 _ZTV18CPlayerStatusScene kind:data(any) addr:0x020d1eb4
 data_ov017_020d1ebc kind:data(any) addr:0x020d1ebc
 data_ov017_020d1ef4 kind:data(any) addr:0x020d1ef4
-data_ov017_020d2080 kind:data(any) addr:0x020d2080 ambiguous
-data_ov017_020d20bc kind:data(any) addr:0x020d20bc ambiguous
-data_ov017_020d20f8 kind:data(any) addr:0x020d20f8 ambiguous
-data_ov017_020d2134 kind:data(any) addr:0x020d2134 ambiguous
 data_ov017_020d2224 kind:data(any) addr:0x020d2224
 data_ov017_020d2554 kind:data(any) addr:0x020d2554

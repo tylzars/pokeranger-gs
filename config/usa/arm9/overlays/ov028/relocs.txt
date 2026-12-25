@@ -1197,11 +1197,11 @@ from:0x020dcac4 kind:arm_call to:0x020db374 module:overlay(28)
 from:0x020dcae8 kind:arm_call to:0x020020a4 module:main
 from:0x020dcb2c kind:arm_call to:0x020d7844 module:overlay(28)
 from:0x020dcb48 kind:arm_call to:0x02095280 module:main
-from:0x020dcb50 kind:load to:0x020dd714 module:overlay(28)
+from:0x020dcb50 kind:load to:0x020dd710 add:0x4 module:overlay(28)
 from:0x020dcb54 kind:load to:0x020dce60 module:overlay(28)
 from:0x020dcb58 kind:load to:0x020dd700 module:overlay(28)
 from:0x020dcb5c kind:load to:0x020dd710 module:overlay(28)
-from:0x020dcb60 kind:load to:0x020dd830 module:overlay(28)
+from:0x020dcb60 kind:load to:0x020dd710 add:0x120 module:overlay(28)
 from:0x020dcb64 kind:load to:0x020a27b4 module:main
 from:0x020dcb68 kind:load to:0x020dd188 module:overlay(28)
 from:0x020dcb6c kind:load to:0x020d2ba0 module:overlay(28)
