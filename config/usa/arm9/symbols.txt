@@ -4568,13 +4568,13 @@ func_0209106c kind:function(arm,size=0x74) addr:0x0209106c
 wcslen kind:function(arm,size=0x1c) addr:0x020910e0
 copysign kind:function(arm,size=0x28) addr:0x020910fc
 fabs kind:function(arm,size=0x20) addr:0x02091124
-func_02091144 kind:function(arm,size=0xbc) addr:0x02091144
-func_02091200 kind:function(arm,size=0x24c) addr:0x02091200
+frexp kind:function(arm,size=0xbc) addr:0x02091144
+scalbn kind:function(arm,size=0x24c) addr:0x02091200
 GetRoundDirection kind:function(arm,size=0x6c) addr:0x0209144c
 func_020914b8 kind:function(arm,size=0x4c) addr:0x020914b8
 func_02091504 kind:function(arm,size=0x4) addr:0x02091504
 RoundDigits kind:function(arm,size=0x40) addr:0x02091508
-func_02091548 kind:function(arm,size=0xcc) addr:0x02091548
+SetDigitsFromU64 kind:function(arm,size=0xcc) addr:0x02091548
 MultiplyDigits kind:function(arm,size=0x184) addr:0x02091614
 SetDigitsFromString kind:function(arm,size=0x9c) addr:0x02091798
 SetDigitsPow2 kind:function(arm,size=0x384) addr:0x02091834
@@ -4599,9 +4599,9 @@ _fflt kind:function(arm,size=0x48) addr:0x02092e6c
 _fmul kind:function(arm,size=0x1e0) addr:0x02092eb4
 _fsub kind:function(arm,size=0x278) addr:0x020930a0
 _ll_mod kind:function(arm,size=0x1c0) addr:0x02093318
-.L_02093328 kind:label(arm) addr:0x02093328
+_ll_sdiv kind:label(arm) addr:0x02093328
 _ll_udiv kind:function(arm,size=0x48) addr:0x020934d8
-.L_020934e4 kind:label(arm) addr:0x020934e4
+_ull_mod kind:label(arm) addr:0x020934e4
 _ll_mul kind:function(arm,size=0x20) addr:0x02093520
 _ull_mul kind:label(arm) addr:0x02093520
 _s32_div_f kind:function(arm,size=0x20c) addr:0x02093540
@@ -4697,7 +4697,7 @@ _Z13func_02095618i kind:function(arm,size=0xc) addr:0x02095618
 @EX@02090f90 kind:data(word[3]) addr:0x020957e8
 @EX@02091058 kind:data(word[3]) addr:0x020957f4 local
 @EX@02091144 kind:data(word[3]) addr:0x02095800
-@EX@02091200 kind:data(word[3]) addr:0x0209580c
+@EX@02091200 kind:data(word[3]) addr:0x0209580c local
 @EX@02091508 kind:data(word[3]) addr:0x02095818
 @EX@02091548 kind:data(word[3]) addr:0x02095824
 @EX@02091614 kind:data(word[3]) addr:0x02095830

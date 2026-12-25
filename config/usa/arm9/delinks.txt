@@ -1169,6 +1169,18 @@ libs/msl/src/code_0208e2f0.c:
     .text       start:0x0208e2f0 end:0x0208e438
 
 // provisional: file name and boundaries
+libs/msl/src/printf.c:
+    complete
+    .text       start:0x0208e9c8 end:0x0208ec14
+    .exceptix   start:0x02095758 end:0x02095764
+
+// provisional: file name and boundaries
+libs/msl/src/printf_wide.c:
+    complete
+    .text       start:0x0208ef10 end:0x0208f3ec
+    .exceptix   start:0x02095770 end:0x0209577c
+
+// provisional: file name and boundaries
 libs/msl/src/code_0208fc74.c:
     complete
     .text       start:0x0208fc74 end:0x02090508
@@ -1203,6 +1215,12 @@ libs/msl/src/code_020910e0.c:
     .text       start:0x020910e0 end:0x02091144
 
 // provisional: file name and boundaries
+libs/msl/src/code_02091144.c:
+    complete
+    .text       start:0x02091144 end:0x0209144c
+    .exceptix   start:0x02095800 end:0x02095818
+
+// provisional: file name and boundaries
 libs/msl/src/float_digits.c:
     complete
     .text       start:0x0209144c end:0x020914b8
@@ -1218,6 +1236,12 @@ libs/msl/src/code_02091614.c:
     complete
     .text       start:0x02091614 end:0x02091bb8
     .exceptix   start:0x02095830 end:0x02095854
+
+// provisional: file name and boundaries
+libs/msl/src/code_02091bb8.c:
+    complete
+    .text       start:0x02091bb8 end:0x02091d38
+    .exceptix   start:0x02095854 end:0x02095860
 
 // provisional: file name and boundaries
 libs/msl/src/code_02091d38.c:
@@ -1269,6 +1293,11 @@ libs/msl/src/asm_02081184.s:
 libs/msl/src/float_subtract.s:
     complete
     .text       start:0x02093094 end:0x02093318
+
+// provisional: file name and boundaries
+libs/msl/src/long_long_divide.s:
+    complete
+    .text       start:0x02093318 end:0x02093520
 
 // provisional: file name and boundaries
 libs/msl/src/integer_multiply_and_divide.s:
