@@ -1226,6 +1226,11 @@ libs/NitroSDK/math/src/code_0208cacc.c:
     .text       start:0x0208cacc end:0x0208cbbc
 
 // provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/hash_digest_and_scan_match.c:
+    complete
+    .text       start:0x0208ceac end:0x0208cf44
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_0208d024.c:
     complete
     .text       start:0x0208d024 end:0x0208d04c
