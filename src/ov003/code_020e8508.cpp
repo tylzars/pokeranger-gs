@@ -449,7 +449,6 @@ struct Unkov003_020e88ecZ {
 };
 
 #pragma opt_propagation off
-// non-matching: size
 s32 func_ov003_020e88ec(struct Unkov003_020e88ec_3 *a0, u32 a1, s32 a2) {
     u8 *v1 = a0->mUnk_0d;
     u32 v2 = v1[a2];
@@ -476,10 +475,11 @@ s32 func_ov003_020e88ec(struct Unkov003_020e88ec_3 *a0, u32 a1, s32 a2) {
                 return v3;
             }
             s32 v5 = func_ov003_020e8a68(a0, a2);
-            v1[a2] = a1;
             if (a1 != v5) {
+                v1[a2] = a1;
                 a0->mUnk_11[a1] = a2;
             } else {
+                v1[a2] = a1;
                 a0->mUnk_11[a1] = a2;
                 v3 = 1;
             }

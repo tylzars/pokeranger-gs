@@ -79,6 +79,9 @@ public:
         mUnk_569c = NULL;
         mUnk_237c = NULL;
     }
+    struct UnkStruct_020ed510B *func_v9_inline() {
+        return mUnk_1f3c;
+    }
     s32 func_ov002_0210f358(s32 a1);
     void func_ov002_0210f8fc(s32 a1, s32 a2);
     void func_ov002_0210fa18();

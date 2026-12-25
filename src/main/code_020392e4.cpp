@@ -1,5 +1,6 @@
 #include "main/code_020392e4.h"
 #include "code_0207178c.h"
+#include "fx_mtx44.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fe8.h"
 #include "main/code_02022580.h"
@@ -177,67 +178,56 @@ extern const u8 data_0209c1d4[];
 extern const u8 data_0209c1e8[];
 s32 func_02023088(...);
 
-// non-matching: size, frame
-static inline void func_02039924_inline(Unk020031ac &e, Unk020031ac a, s32 b) {
+static inline s16 func_02039924_sin(s32 a) {
+    return FX_SinCosTable_[a >> 4 << 1];
+}
+
+static inline s16 func_02039924_cos(s32 a) {
+    return FX_SinCosTable_[(a >> 4 << 1) + 1];
+}
+
+static inline void func_02039924_set(struct Vec3 *a, s32 b, s32 c, s32 d) {
+    a->x = b;
+    a->y = c;
+    a->z = d;
+}
+
+static inline Unk020031acB func_02039924_rotate(Unk020031ac a, s32 b) {
     struct Vec3 d;
+
+    func_02039924_set(&d, a.mUnk_00, 0, a.mUnk_04);
     struct Vec3 c;
     MtxFx43 m;
 
-    d.x = a.mUnk_00;
-    d.y = 0;
-    d.z = a.mUnk_04;
     MTX_Identity43_(&m);
     b <<= 0xc;
-    MTX_RotX43_((u8 *) &m, FX_SinCosTable_[DEG_TO_ANGLE(b) >> 4 << 1],
-                FX_SinCosTable_[(DEG_TO_ANGLE(b) >> 4 << 1) + 1]);
+    u16 v1 = DEG_TO_ANGLE(b);
+    s32 sn = func_02039924_sin(v1);
+    u16 v2 = DEG_TO_ANGLE(b);
+    s32 cs = func_02039924_cos(v2);
+    MTX_RotX43_((u8 *) &m, sn, cs);
     MTX_MultVec43(&d, &m, &c);
-    e.mUnk_00 = c.x;
-    e.mUnk_04 = c.z;
+    s32 x = c.x;
+    s32 z = c.z;
+    return Unk020031acB(x, z);
 }
 
-// non-matching: regs
+static inline Unk020031acB func_02039924_add(const Unk020031ac &a, const Unk020031ac &b) {
+    s32 x = a.mUnk_00 + b.mUnk_00;
+    s32 y = a.mUnk_04 + b.mUnk_04;
+    return Unk020031acB(x, y);
+}
+
 void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020392e4X *a2) {
     u16 ia = a1->mUnk_46;
-    s32 idx = ia >> 4;
-    s32 sin = FX_SinCosTable_[idx * 2];
-    s32 cos = FX_SinCosTable_[idx * 2 + 1];
-    s32 w = a1->mUnk_54;
-    a1->mUnk_10 = MUL_FIXED12_ROUNDED(w, sin);
-    w = a1->mUnk_54;
-    a1->mUnk_14 = MUL_FIXED12_ROUNDED(w, cos);
+    s32 sin = func_02039924_sin(ia);
+    s32 cos = func_02039924_cos(ia);
+    a1->mUnk_10 = FX_Mul(a1->mUnk_54, sin);
+    a1->mUnk_14 = FX_Mul(a1->mUnk_54, cos);
 
-    struct Unk020031ac rot;
-    struct Unk020031ac at __attribute__((aligned(4)));
-    struct Unk020031ac pos = *(struct Unk020031ac *) &a1->mUnk_10;
-    u8 mtx[48];
-    struct Vec3 dst;
-    struct Vec3 src;
-    s32 angle = a1->mUnk_3c;
-    s32 px = pos.mUnk_00;
-    src.x = px;
-    s32 zero = 0;
-    src.y = zero;
-    s32 pz = pos.mUnk_04;
-    src.z = pz;
-    MTX_Identity43_(mtx);
-    angle <<= 0xc;
-    MTX_RotX43_(mtx, FX_SinCosTable_[DEG_TO_ANGLE(angle) >> 4 << 1],
-                FX_SinCosTable_[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
-    struct Vec3 *ps = &src;
-    MTX_MultVec43(ps, (MtxFx43 *) mtx, &dst);
-    s32 x, z, bx, by, ax, ay;
-    x = dst.x;
-    z = dst.z;
-    bx = a1->mUnk_00;
-    by = a1->mUnk_04;
-    ay = by + z;
-    ax = bx + x;
-    a2->mUnk_38 = ax;
-    a2->mUnk_3c = ay;
-    rot.mUnk_00 = x;
-    rot.mUnk_04 = z;
-    at.mUnk_00 = ax;
-    at.mUnk_04 = ay;
+    Unk020031acB rot __attribute__((aligned(4))) = func_02039924_rotate(*(Unk020031ac *) &a1->mUnk_10, a1->mUnk_3c);
+    Unk020031acB at = func_02039924_add(*(Unk020031ac *) a1, rot);
+    *(Unk020031ac *) &a2->mUnk_38 = at;
     if (a1->mUnk_3a == 0) {
         a1->mUnk_46 += a1->mUnk_64;
         u16 end = a1->mUnk_48 + a1->mUnk_64;

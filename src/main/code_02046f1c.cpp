@@ -35,37 +35,29 @@ u8 data_020b96f8[8];
 
 u8 data_020b95cc[216];
 
-// non-matching: regs, order
-void func_02046f1c(s32 a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+struct Unk02046f1cScore : public Unkov026_020d1f9c {
+    Unk02046f1cScore() {
+        func_ov026_020d1f9c(this);
+    }
+};
+
+struct Unk02046f1cScores {
+    /* 00 */ Unk02046f1cScore mUnk_00[8];
+};
+
+static inline u8 func_02046f1c_inline(Unk020b874c *a0, u8 a1) {
+    return a0->mUnk_12c[a1].mUnk_0a;
+}
+
+// non-matching: regs
+void func_02046f1c(s32 a0, CMultiPlayQuestResultScene *a1) {
+    s32 v1;
     s32 v2;
     UnkStruct_020422a4 *v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
-    u32 v8;
-    u32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    u8 sp74[16];
-    u8 sp34[64];
 
     if (a1 == 0) {
         return;
@@ -82,14 +74,12 @@ void func_02046f1c(s32 a0, s32 a1) {
     }
     v4 = data_020b974c.mUnk_198;
     func_ov026_020e0f3c((struct Unkov026_020e0f3c *) a1, v4, v3->vfunc_74());
-    ((CMultiPlayQuestResultScene *) a1)->func_ov026_020e0fac(v1 / 0x3c);
-    ((CMultiPlayQuestResultScene *) a1)->func_ov026_020e0fc4(data_020b874c.mUnk_f94);
-    ((CMultiPlayQuestResultScene *) a1)->func_ov026_020e0fdc(data_020b874c.mUnk_20);
-    ((CMultiPlayQuestResultScene *) a1)->func_ov026_020e1034(((s16 *) data_020b96f8)[v2]);
-    ((CMultiPlayQuestResultScene *) a1)
-        ->func_ov026_020e101c(
-            ((struct Unk020472ecS *) func_0204b8b8((struct Unk0202272c *) &data_020bcf34, data_020b874c.mUnk_20))
-                ->mUnk_04);
+    a1->func_ov026_020e0fac(v1 / 0x3c);
+    a1->func_ov026_020e0fc4(data_020b874c.mUnk_f94);
+    a1->func_ov026_020e0fdc(data_020b874c.mUnk_20);
+    a1->func_ov026_020e1034(((s16 *) data_020b96f8)[v2]);
+    a1->func_ov026_020e101c(
+        ((struct Unk020472ecS *) func_0204b8b8((struct Unk0202272c *) &data_020bcf34, data_020b874c.mUnk_20))->mUnk_04);
     v5 = 3;
     switch (v2) {
         case 0:
@@ -104,76 +94,43 @@ void func_02046f1c(s32 a0, s32 a1) {
         case 3:
             break;
     }
-    ((CMultiPlayQuestResultScene *) a1)->func_ov026_020e0ff4(v5);
+    a1->func_ov026_020e0ff4(v5);
     v6 = ((struct Unk020472ecS *) func_0204b8b8((struct Unk0202272c *) &data_020bcf34, data_020b874c.mUnk_20))
              ->mUnk_0e[v2];
-    v7 = data_020b974c.mUnk_190;
     if (v1 <= 0) {
         v6 = 0;
     }
-    ((CMultiPlayQuestResultScene *) a1)->func_ov026_020e10a4(v6 + v7);
-    func_ov026_020d201c((s32 *) sp74);
-    v8 = (s32) sp34;
-    v9 = (s32) sp74;
-    do {
-        func_ov026_020d1f9c((struct Unkov026_020d1f9c *) v8);
-        v8 += 8;
-    } while (v8 < v9);
-    v10 = 0;
+    v7 = data_020b974c.mUnk_190;
+    a1->func_ov026_020e10a4(v6 + v7);
+    UnkStruct_020dfbb0B names;
+    Unk02046f1cScores scores;
+    s32 n = 0;
     if (data_020b974c.mUnk_194 == 2) {
-        v11 = 0;
-        v12 = (s32) sp74;
-        do {
-            ((s32 *) v12)[v11] = *(u8 *) ((u8 *) ((u8 *) &data_020b874c) + (v11 & 0xff) * 0x224 + 0x136);
-            v11++;
-        } while (v11 < 4);
-        v13 = v3->vfunc_74();
-        v14 = 0;
-        if (((struct Unk020422a4H *) data_020b9718)[v13].mUnk_00[0] > 0) {
-            v15 = (s32) sp34;
-            v16 = *(s16 *) ((u8 *) ((u8 *) &data_020b874c) + v13 * 0x1a + 0xfcc);
-            do {
-                v17 = *(s16 *) ((u8 *) ((u8 *) &data_020b874c) + (v14 << 1) + 0xf98);
-                v14++;
-                ((struct Unkov026_020d1f9c *) v15)[v10].mUnk_00 = v13;
-                ((struct Unkov026_020d1f9c *) v15)[v10].mUnk_04 = v17;
-                v10++;
-            } while (v14 < v16);
+        for (s32 i = 0; i < 4; i++) {
+            ((s32 *) &names)[i] = func_02046f1c_inline(&data_020b874c, i);
+        }
+        s32 id = v3->vfunc_74();
+        for (s32 k = 0; k < data_020b874c.mUnk_fb4[id].mUnk_18; k++) {
+            scores.mUnk_00[n].mUnk_00 = id;
+            scores.mUnk_00[n].mUnk_04 = data_020b874c.mUnk_f98[k];
+            n++;
         }
     } else {
-        v18 = (s32) ((u8 *) &data_020b874c);
-        v19 = 0;
-        v20 = v18;
-        v21 = (s32) sp34;
-        v22 = (s32) sp74;
-        do {
-            v23 = *(s16 *) ((u8 *) v18 + 0xfcc);
-            v24 = 0;
-            ((s32 *) v22)[v19] = *(u8 *) ((u8 *) v20 + (v19 & 0xff) * 0x224 + 0x136);
-            if (v23 > 0) {
-                do {
-                    v25 = *(s16 *) ((u8 *) v18 + (v24 << 1) + 0xfb4);
-                    v24++;
-                    ((struct Unkov026_020d1f9c *) v21)[v10].mUnk_00 = v19;
-                    ((struct Unkov026_020d1f9c *) v21)[v10].mUnk_04 = v25;
-                    v10++;
-                } while (v24 < v23);
+        for (s32 i = 0; i < 4; i++) {
+            ((s32 *) &names)[i] = func_02046f1c_inline(&data_020b874c, i);
+            for (s32 k = 0; k < data_020b874c.mUnk_fb4[i].mUnk_18; k++) {
+                scores.mUnk_00[n].mUnk_00 = i;
+                scores.mUnk_00[n].mUnk_04 = data_020b874c.mUnk_fb4[i].mUnk_00[k];
+                n++;
             }
-            v19++;
-            v18 += 0x1a;
-        } while (v19 < 4);
+        }
     }
-    func_ov026_020e0f8c((CMultiPlayQuestResultScene *) a1, *(struct Unkov026_020d201c *) sp74);
-    if (v10 < 8) {
-        v26 = (s32) sp34;
-        do {
-            ((struct Unkov026_020d1f9c *) v26)[v10].mUnk_00 = -1;
-            v27 = v26 + (v10 << 3);
-            v10++;
-            ((struct Unkov026_020d1f9c *) v27)->mUnk_04 = 0;
-        } while (v10 < 8);
+    func_ov026_020e0f8c(a1, names);
+    for (; n < 8; n++) {
+        scores.mUnk_00[n].mUnk_00 = -1;
+        scores.mUnk_00[n].mUnk_04 = 0;
     }
-    ((s32(*)(...)) func_ov026_020e1048)(a1, *(struct Unk02046f1cY *) ((u8 *) sp34));
+    ((s32(*)(...)) func_ov026_020e1048)(a1, *(struct Unk02046f1cY *) &scores);
 }
 
 s32 func_02047264(s32 a0, s32 a1) {

@@ -38,11 +38,12 @@ static inline void func_02037054_inline3(s32 x, s32 y, s32 z) {
 
 static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
     Unk02037054A *draw = (Unk02037054A *) self;
+    s32 i;
     u8 *particle = (u8 *) (&self->mUnk_438)[group];
 
     self->mUnk_41c = (struct Unk02037244X *) particle;
-    for (s32 i = 0; i < (&self->mUnk_3ec)[group]; i++, particle += 0xa4) {
-        G3_PushMtx();
+    for (i = 0; i < (&self->mUnk_3ec)[group]; particle += 0xa4, i++) {
+        reg_G3_MTX_PUSH = 0;
         u32 life = *(u16 *) particle;
         if (life != 0) {
             u32 limit = self->mUnk_9e;
@@ -66,15 +67,13 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
     }
 }
 
-#pragma opt_propagation off
-#pragma opt_loop_invariants off
-// non-matching: regs, order
+// non-matching: size
 void CEnvEffMassEmitter::func_v3(IDrawableListener *a1) {
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
-        G3_MtxMode(3);
-        G3_Identity();
-        G3_MtxMode(1);
-        s32 group = 0;
+        reg_G3_MTX_MODE = 3;
+        reg_G3_MTX_IDENTITY = 0;
+        reg_G3_MTX_MODE = 1;
+        s32 group __attribute__((aligned(4))) = 0;
         func_02037054_inline(this, group);
         G3_MtxMode(3);
         G3_Identity();
@@ -84,9 +83,6 @@ void CEnvEffMassEmitter::func_v3(IDrawableListener *a1) {
         a1->func_v0();
     }
 }
-
-#pragma opt_propagation reset
-#pragma opt_loop_invariants reset
 
 void CEnvEffMassEmitter::func_v19() {
     if ((u32) (func_v4() - 0xa2) > 2) {

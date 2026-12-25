@@ -208,260 +208,176 @@ s32 func_02082730(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a7, s32 
     return *a1 > 0;
 }
 
-struct Unk02081844_2 {
-    /* 00 */ struct Unk02082c54B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02082678_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02[1];
-};
-
-struct Unk02082964Z {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
-// non-matching: size, frame
-s32 func_020827bc(u16 *a8, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a7, s32 a5, struct Unk02081844C *a6) {
-    struct Unk02082678_2 *a0 = (struct Unk02082678_2 *) a8;
-    struct Unk02081844_2 *a4 = (struct Unk02081844_2 *) a7;
-    s32 v1;
-    s32 *v2;
-    struct Unk02081844_2 *v3;
-    s32 v4;
-    struct Unk02082964Z *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    u8 sp8[2];
-    u8 spa[2];
-
-    v1 = 0;
-    a4 = a4;
-    v2 = a1;
-    v3 = a4;
-    v4 = 0;
-    v5 = (struct Unk02082964Z *) v3->mUnk_00;
-    v6 = v3->mUnk_04;
-    v7 = 0;
-    v8 = 1;
-    v9 = -1;
-    while (v7 < v6 && v1 < a2) {
-        if (v5->mUnk_00 != v9) {
-            if (v8 != 0) {
-                v11 = 0;
-                *(u16 *) ((u8 *) a0 + (v1 << 1)) = v7;
-                v1++;
-                v8 = 0;
-            } else {
-                v12 = (s16) v5->mUnk_02 - *(s16 *) ((u8 *) spa);
-                v13 = v5->mUnk_00;
-                v14 = *(s16 *) ((u8 *) sp8);
-                if (v12 < 0) {
-                    v12 = -v12;
-                }
-                v15 = v13 - v14;
-                if (v15 < 0) {
-                    v15 = -v15;
-                }
-                v11 += v15 + v12;
-                if (v11 >= a5) {
-                    *(u16 *) ((u8 *) a0 + (v1 << 1)) = v7;
-                    v1++;
-                    v11 = 0;
-                }
-            }
-            *(u16 *) ((u8 *) sp8) = (u16) v5->mUnk_00;
-            *(u16 *) ((u8 *) spa) = v5->mUnk_02;
-        } else if (v8 == 0) {
-            v10 = v7 - 1;
-            if (v10 != *(u16 *) ((u8 *) a0 + (v1 << 1) - 2)) {
-                *(u16 *) ((u8 *) a0 + (v1 << 1)) = v10;
-                v1++;
-                if (v1 >= a2) {
-                    break;
-                }
-            }
-            v4++;
-            *(u16 *) ((u8 *) a0 + (v1 << 1)) = v7;
-            v1++;
-            v8 = 1;
-            if (v4 >= a3) {
-                v7++;
-                break;
-            }
-        }
-        v7++;
-        v5++;
-    }
-    *v2 = v1;
-    if (v8 == 0) {
-        if (v1 > 0 && (v16 = v7 - 1) != ((u16 *) a0)[v1 - 1] && v1 < a2) {
-            *(u16 *) ((u8 *) a0 + (*(s32 *) ((u8 *) v2) << 1)) = v16;
-            (*v2)++;
-        }
-        func_02082678((u16 *) a0, (s32 *) v2, a2, (struct Unk02082678Z **) a4);
-    }
-    return *v2 > 0;
+static inline BOOL func_020827bc_inline(const struct Unk02082c54B *a0) {
+    return a0->mUnk_00 == -1;
 }
 
-struct Unk02082964Y {
-    /* 00 */ struct Unk02082964Z *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
+static inline s32 func_020827bc_inline2(s32 v) {
+    if (v < 0) {
+        v = -v;
+    }
+    return v;
+}
 
-// non-matching: size, frame
-s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a7, s32 a5, struct Unk02081844C *a6) {
-    struct Unk02082964Y *a4 = (struct Unk02082964Y *) a7;
-    struct Unk02082964Y *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk02082964Z *v4;
-    s32 *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    s16 sp1c;
-    s16 sp1e;
+s32 func_020827bc(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a4, s32 a5, struct Unk02081844C *a6) {
+    s32 n;
+    s32 penUps;
+    s32 i;
+    struct Unk02082c54B *point;
+    BOOL isNew;
+    s32 length;
+    s32 count;
+    struct Unk02082c54B prev;
 
-    a4 = a4;
-    a5 = a5;
-    v1 = a4;
-    v2 = 0;
-    v3 = v1->mUnk_04;
-    v4 = v1->mUnk_00;
-    v5 = a1;
-    v6 = a3;
-    v7 = 0;
-    v8 = 0;
-    v9 = 1;
-    v10 = -1;
-    while (v8 < v3 && v2 < a2) {
-        if (v4->mUnk_00 != v10) {
-            if (v9 != 0) {
-                a0[v2] = v8;
-                v2++;
-                sp1e = v4->mUnk_02;
-                v14 = 1;
-                v9 = 0;
-                sp1c = (u16) v4->mUnk_00;
-                if (v8 + 1 < v3) {
-                    v15 =
-                        FX_Atan2Idx((s16) v4[1].mUnk_02 - (s16) v4->mUnk_02 << 0xc, v4[1].mUnk_00 - v4->mUnk_00 << 0xc);
-                }
+    n = 0;
+    penUps = 0;
+    point = a4->mUnk_00;
+    count = a4->mUnk_04;
+    i = 0;
+    isNew = 1;
+    while (i < count && n < a2) {
+        if (!func_020827bc_inline(point)) {
+            if (isNew) {
+                a0[n] = i;
+                n++;
+                length = 0;
+                isNew = 0;
             } else {
-                v16 = sp1e;
-                v17 = (s16) v4->mUnk_02;
-                v18 = sp1c;
-                v19 = v16;
-                v20 = v17 - v16;
-                if (v20 >= 0) {
-                    a3 = v20;
-                }
-                v21 = v4->mUnk_00;
-                v22 = v18;
-                if (v20 < 0) {
-                    a3 = -v20;
-                }
-                v23 = v21 - v22;
-                v24 = v23 >= 0 ? v23 : -v23;
-                a3 = v24 + a3;
-                if (a3 >= 6) {
-                    a3 = v14;
-                    if (a3 != 0) {
-                        if (v8 + 1 < v3 && v4[1].mUnk_00 != v10) {
-                            v25 =
-                                (s16) (v15 - FX_Atan2Idx((s16) v4[1].mUnk_02 - v17 << 0xc, v4[1].mUnk_00 - v21 << 0xc));
-                            v26 = a5;
-                            if (v25 < 0) {
-                                v25 = -v25;
-                            }
-                            if (v25 >= v26) {
-                                v15 = FX_Atan2Idx((s16) v4->mUnk_02 - v19 << 0xc, v4->mUnk_00 - v18 << 0xc);
-                                a0[v2] = v8;
-                                v2++;
-                            }
-                        }
-                        v14 = 0;
-                    } else {
-                        v27 = FX_Atan2Idx(v20 << 0xc, v23 << 0xc);
-                        v28 = (s16) (v15 - v27);
-                        v29 = a5;
-                        if (v28 < 0) {
-                            v28 = -v28;
-                        }
-                        if (v28 >= v29) {
-                            v15 = v27;
-                            a0[v2] = v8;
-                            v2++;
-                        }
-                    }
-                    sp1c = (u16) v4->mUnk_00;
-                    sp1e = v4->mUnk_02;
+                s32 dy = func_020827bc_inline2(point->mUnk_02 - prev.mUnk_02);
+                s32 dx = func_020827bc_inline2(point->mUnk_00 - prev.mUnk_00);
+
+                length += dx + dy;
+                if (length >= a5) {
+                    a0[n] = i;
+                    n++;
+                    length = 0;
                 }
             }
-        } else if (v9 == 0) {
-            v11 = v8 - 1;
-            if (v11 != a0[v2 - 1]) {
-                a0[v2] = v11;
-                v2++;
-                if (v2 >= a2) {
+            prev = *point;
+        } else if (!isNew) {
+            if (i - 1 != a0[n - 1]) {
+                a0[n] = i - 1;
+                n++;
+                if (n >= a2) {
                     break;
                 }
             }
-            a0[v2] = v8;
-            v2++;
-            v12 = v7 + 1;
-            v9 = 1;
-            v13 = v6;
-            v7 = v12;
-            if (v12 >= v13) {
-                v8++;
+            a0[n] = i;
+            n++;
+            isNew = 1;
+            penUps++;
+            if (penUps >= a3) {
+                i++;
                 break;
             }
         }
-        v8++;
-        v4++;
+        i++;
+        point++;
     }
-    *v5 = v2;
-    if (v9 == 0) {
-        if (v2 > 0 && (v30 = v8 - 1) != a0[v2 - 1] && v2 < a2) {
-            a0[*v5] = v30;
-            *v5 = *v5 + 1;
+    *a1 = n;
+    if (!isNew) {
+        if (n > 0 && i - 1 != a0[n - 1] && n < a2) {
+            a0[*a1] = i - 1;
+            (*a1)++;
         }
-        func_02082678((u16 *) a0, (s32 *) v5, a2, (struct Unk02082678Z **) a4);
+        func_02082678(a0, a1, a2, (struct Unk02082678Z **) a4);
     }
-    return *v5 > 0;
+    return *a1 > 0;
+}
+
+static inline s32 func_02082964_inline(s32 v) {
+    return v >= 0 ? v : -v;
+}
+
+static inline s32 func_02082964_inline2(s32 x0, s32 y0, s32 x1, s32 y1) {
+    return func_02082964_inline(x1 - x0) + func_02082964_inline(y1 - y0);
+}
+
+// non-matching: frame, regs, order
+s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a4, s32 a5, struct Unk02081844C *a6) {
+    s32 n;
+    s32 i;
+    s32 count;
+    struct Unk02082c54B *point;
+    BOOL isNew;
+    s32 angle;
+    s32 penUps;
+    BOOL isFirst;
+    struct Unk02082c54B prev;
+
+    n = 0;
+    count = a4->mUnk_04;
+    point = a4->mUnk_00;
+    penUps = 0;
+    i = 0;
+    isNew = 1;
+    while (i < count && n < a2) {
+        if (!func_020827bc_inline(point)) {
+            if (isNew) {
+                a0[n] = i;
+                n++;
+                prev = *point;
+                isNew = 0;
+                isFirst = 1;
+                if (i + 1 < count) {
+                    angle =
+                        FX_Atan2Idx(point[1].mUnk_02 - point->mUnk_02 << 0xc, point[1].mUnk_00 - point->mUnk_00 << 0xc);
+                }
+            } else {
+                s16 x0 = prev.mUnk_00;
+                s32 y0 = prev.mUnk_02;
+
+                if (func_02082964_inline2(x0, y0, point->mUnk_00, point->mUnk_02) >= 6) {
+                    if (isFirst) {
+                        if (i + 1 < count && !func_020827bc_inline(&point[1])) {
+                            s16 turn = angle - FX_Atan2Idx(point[1].mUnk_02 - point->mUnk_02 << 0xc,
+                                                           point[1].mUnk_00 - point->mUnk_00 << 0xc);
+                            if (func_020827bc_inline2(turn) >= a5) {
+                                angle = FX_Atan2Idx(point->mUnk_02 - y0 << 0xc, point->mUnk_00 - x0 << 0xc);
+                                a0[n] = i;
+                                n++;
+                            }
+                        }
+                        isFirst = 0;
+                    } else {
+                        s32 next = FX_Atan2Idx(point->mUnk_02 - y0 << 0xc, point->mUnk_00 - x0 << 0xc);
+                        s16 turn = angle - next;
+                        if (func_020827bc_inline2(turn) >= a5) {
+                            angle = next;
+                            a0[n] = i;
+                            n++;
+                        }
+                    }
+                    prev = *point;
+                }
+            }
+        } else if (!isNew) {
+            if (i - 1 != a0[n - 1]) {
+                a0[n] = i - 1;
+                n++;
+                if (n >= a2) {
+                    break;
+                }
+            }
+            a0[n] = i;
+            n++;
+            isNew = 1;
+            penUps++;
+            if (penUps >= a3) {
+                i++;
+                break;
+            }
+        }
+        i++;
+        point++;
+    }
+    *a1 = n;
+    if (!isNew) {
+        if (n > 0 && i - 1 != a0[n - 1] && n < a2) {
+            a0[*a1] = i - 1;
+            (*a1)++;
+        }
+        func_02082678(a0, a1, a2, (struct Unk02082678Z **) a4);
+    }
+    return *a1 > 0;
 }

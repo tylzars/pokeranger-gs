@@ -207,8 +207,8 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     u16 count = 0x10;
     a0->mUnk_a8 = a0->mUnk_a0;
     a0->mUnk_ac = a0->mUnk_a4;
-    a0->mUnk_b0 = 0;
     a0->mUnk_bc = 0x30;
+    a0->mUnk_b0 = 0;
     a0->mUnk_b4 = 0;
     a0->mUnk_b8 = 0;
     a0->mUnk_c0 = 0x1e;
@@ -249,9 +249,9 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_220 = 0;
     a0->mUnk_224 = 0;
     a0->mUnk_218 = 0x100;
+    a0->mUnk_21a = 0xc0;
     u16 edge = count;
     a0->mUnk_21c = edge;
-    a0->mUnk_21a = 0xc0;
     a0->mUnk_21e = edge;
     func_020293ec((CEnvEffectBase *) a0, (struct Unk020293ecB *) &a0->mUnk_20c, 1);
     a0->mUnk_228 = a0->mUnk_a8;
@@ -262,8 +262,8 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_23c = a0->mUnk_bc;
     a0->mUnk_240 = a0->mUnk_c0;
     a0->mUnk_244 = a0->mUnk_c4;
-    a0->mUnk_228 = a0->mUnk_12c[1];
     a0->mUnk_248 = a0->mUnk_c8;
+    a0->mUnk_228 = a0->mUnk_12c[1];
     a0->mUnk_22c = a0->mUnk_13c[1];
     a0->mUnk_23c = 0x1f;
     a0->mUnk_248 = 0x7fff;
@@ -273,8 +273,8 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_256 = 0;
     a0->mUnk_254 = 0;
     a0->mUnk_260 = 0;
-    a0->mUnk_258 = 0x100;
     a0->mUnk_264 = 0;
+    a0->mUnk_258 = 0x100;
     a0->mUnk_25a = 0x40;
     a0->mUnk_25c = 0x100;
     a0->mUnk_25e = 0x40;

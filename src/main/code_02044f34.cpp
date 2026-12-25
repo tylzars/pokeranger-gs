@@ -598,7 +598,7 @@ s32 func_020456b4(struct Unk02045bb4 *a0) {
                     v6->vfunc_2c();
                     break;
                 case 0x27:
-                    func_02046f1c((s32) a0, (s32) v5);
+                    func_02046f1c((s32) a0, (CMultiPlayQuestResultScene *) v5);
                     break;
                 case 0x28:
                     if (func_02047264((s32) a0, (s32) v5) == 0) {

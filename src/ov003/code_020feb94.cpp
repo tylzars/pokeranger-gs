@@ -474,7 +474,6 @@ struct Unkov003_020ff4b8V {
 
 extern u8 data_020b94e4[0x2c];
 
-// non-matching: order
 s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *p0) {
     CCommuCaptureContext *a0 = (CCommuCaptureContext *) p0;
     UnkStruct_020422a4 *v1;
@@ -484,7 +483,7 @@ s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *p0) {
     s32 v6;
     s32 v7;
     s32 v3;
-    s32 v8;
+    u8 v8;
     struct Unk020b8780 *v9;
     UnkStruct_020422a4 *v10;
     s32 v11;
@@ -499,12 +498,12 @@ s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *p0) {
     v1 = (UnkStruct_020422a4 *) func_ov003_020ffa44((struct Unkov003_020d2284 *) a0);
     v2 = v1;
     v3 = v1->vfunc_74();
+    v9 = &data_020b8780[v3];
     v4 = 0;
     v5 = 1 << v3;
     v6 = 0;
     v7 = 0;
-    v8 = ((struct Unk020b8780 *) &data_020b8780)[v3].mUnk_00;
-    v9 = &data_020b8780[v3];
+    v8 = v9->mUnk_00;
     do {
         if (v7 != v3) {
             v10 = v2;

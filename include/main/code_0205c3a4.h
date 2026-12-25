@@ -28,6 +28,14 @@ struct Unk020bd32cP {
     }
 };
 
+template <s32 N> struct Unk020bd32cC {
+    /* 00 */ u8 mUnk_00[N];
+
+    u8 &operator[](s32 i) {
+        return mUnk_00[i];
+    }
+};
+
 struct Unk020bd32cA {
     BOOL func_ov002_020d1cec_inline(s32 a) {
         return (mUnk_1df0 & (1 << a)) != 0;
@@ -73,7 +81,7 @@ struct Unk020bd32cA {
     /* 003d */ u8 mUnk_3d;
     /* 003e */ u8 mUnk_3e;
     /* 003f */ u8 mUnk_3f;
-    /* 0040 */ u8 mUnk_40[0x7];
+    /* 0040 */ Unk020bd32cC<7> mUnk_40;
     /* 0047 */ u8 mUnk_47;
     /* 0048 */ u8 mUnk_48;
     /* 0049 */ u8 pad_49[0x113];
@@ -118,7 +126,7 @@ struct Unk020bd32cA {
     /* 1e08 */ s32 mUnk_1e08;
     /* 1e0c */ u8 pad_1e0c[0x100];
     /* 1f0c */ u8 mUnk_1f0c[31][0x200];
-    /* 5d0c */ u8 mUnk_5d0c[31];
+    /* 5d0c */ Unk020bd32cC<31> mUnk_5d0c;
 };
 
 class Unk020bd32c {

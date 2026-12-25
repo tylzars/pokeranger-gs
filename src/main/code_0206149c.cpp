@@ -172,39 +172,37 @@ static inline void Set48(u8 v) {
 static inline void Set3e(u8 v) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_3e = v;
 }
-// non-matching: size
-s32 CCaptureToFieldScene::func_v2() {
-    u32 v10;
-    s32 v8;
-    s32 v7;
-    struct Unkov003_02106bbc_112 *v6;
-    u32 v4;
-    s32 v2;
-    s32 v1;
 
-    struct Unk02061940Z *e;
+static inline struct Unk02061940B *func_02061940_inline2(struct Unk020b797c *a0, u32 a1) {
+    struct Unk02061940B *v1 = a0->mUnk_0c;
+    return &v1[a1];
+}
+
+s32 CCaptureToFieldScene::func_v2() {
+    struct Unk02061940W *w = (struct Unk02061940W *) &data_020b7ad8;
     Unk020bd32c *d = &data_020bd32c;
-    struct Unk02061940S *s = (struct Unk02061940S *) ((u8 *) &data_020b7ad8 + 0x28);
     struct Unk020b797c *g = &data_020b797c;
-    if ((*(struct Unk02061940W *) &data_020b7ad8).mUnk_00 != 4) {
-        e = (struct Unk02061940Z *) &g->mUnk_0c;
-        v1 = g->mUnk_14c;
-        for (v2 = 6; v2 >= 0; v2--) {
+    struct Unk02061940S *s = (struct Unk02061940S *) ((u8 *) &data_020b7ad8 + 0x28);
+    if (w->mUnk_00 != 4) {
+        u8 v1 = g->mUnk_14c;
+        for (s32 v2 = 6; v2 >= 0; v2--) {
             if (s->m38[v2] != 0) {
                 func_0205c90c(d, v2, func_02061940_inline(v1));
             }
         }
-        Set48((*(struct Unk02061940W *) &data_020b7ad8).mUnk_33);
-        if ((*(struct Unk02061940W *) &data_020b7ad8).mUnk_00 == 1) {
-            for (v4 = 0; v4 < g->mUnk_00; v4++) {
-                v6 = (struct Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c, e[v4].mUnk_04);
-                v7 = e[v4].mUnk_00;
+        Set48(w->mUnk_33);
+        if (w->mUnk_00 == 1) {
+            for (u32 v4 = 0; v4 < g->mUnk_00; v4++) {
+                struct Unkov003_02106bbc_112 *v6 = (struct Unkov003_02106bbc_112 *) func_0205f25c(
+                    &data_020bd37c, func_02061940_inline2(g, v4)->mUnk_04);
+                s32 v7 = func_02061940_inline2(g, v4)->mUnk_00;
                 if (v7 != 0) {
                     data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 |= 1 << (u16) v7;
                     if (v1 != 0xff) {
-                        v8 = data_020b7ad8.mUnk_04;
+                        s32 v8 = data_020b7ad8.mUnk_04;
                         if (v8 != 0) {
-                            func_0205c790(d, e[v4].mUnk_04, e[v4].mUnk_00, func_02061940_inline(v1));
+                            func_0205c790(d, func_02061940_inline2(g, v4)->mUnk_04,
+                                          func_02061940_inline2(g, v4)->mUnk_00, func_02061940_inline(v1));
                         }
                     }
                 }
@@ -218,11 +216,14 @@ s32 CCaptureToFieldScene::func_v2() {
             ((Unk020bd32c *) d)->func_0205eaa0(s->m28);
             ((Unk020bd32c *) d)->func_0205db34(s->m32);
         } else {
-            data_020bd32c.mUnk_08 = (data_020bd32c.mUnk_08 & ~1) | 1;
+            d->mUnk_08 = (d->mUnk_08 & ~1) | 1;
             ((Unk020bd32c *) d)->func_0205db34(0);
-            for (v10 = 0; v10 < g->mUnk_00; v10++) {
-                func_0205daf4(
-                    d, ((struct Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c, e[v10].mUnk_04))->mUnk_2e, 2, 0);
+            for (u32 v10 = 0; v10 < g->mUnk_00; v10++) {
+                func_0205daf4(d,
+                              ((struct Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c,
+                                                                              func_02061940_inline2(g, v10)->mUnk_04))
+                                  ->mUnk_2e,
+                              2, 0);
             }
         }
         func_0205d3ac(d, s->m2d);

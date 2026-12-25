@@ -279,14 +279,13 @@ void func_02007c28(struct Unk02007b08 *a0) {
 
 typedef s32 (*FN)(...);
 
-// non-matching: size
 s32 func_02007c64(struct Unk02007b08 *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     struct Unk02007b08D *v6;
-    s32 v7;
+    u32 v7;
     s32(*v8)[4];
     u8 *v9;
     s32 v10;
@@ -295,11 +294,12 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
     struct Unk02007b08B *v13;
     s32 v14;
     struct Unk02007ba8 *v15;
-    NNSG2dFont *v16;
     SplitCharFunc *v17;
+    NNSG2dFont *v16;
     s32 v18;
     s32 v20;
     s32 v21;
+    BOOL again;
 
     v1 = a0->mUnk_9c;
     if (v1 == 0) {
@@ -321,13 +321,15 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
             if (v3 < 3) {
                 for (v4 = 0; v4 < 4; v4++) {
                     if (a0->mUnk_1c[v4].mUnk_04 != 0) {
-                        v6 = a0->mUnk_20;
-                        v7 = ((s32 *) v6)[v4 * 2 + 1];
+                        v7 = a0->mUnk_20[v4].mUnk_04;
                         if (v7 == a0->mUnk_cc + a0->mUnk_00->mUnk_2c << 0xc) {
                             func_0200b8f8(&a0->mUnk_1c[v4]);
                         } else {
-                            v6[v4].mUnk_00 = v6[v4].mUnk_00;
-                            v6[v4].mUnk_04 = v7 - 0x8000;
+                            v7 = (s32) v7 - 0x8000;
+                            v3 = a0->mUnk_20[v4].mUnk_00;
+                            v6 = &a0->mUnk_20[v4];
+                            v6->mUnk_00 = v3;
+                            v6->mUnk_04 = v7;
                         }
                     }
                 }
@@ -372,16 +374,14 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
         v18 = v17(&a0->mUnk_74);
         switch (v18) {
             case 0x5b:
-                if (func_02007f78(a0, v17(&a0->mUnk_74)) != 0) {
-                    continue;
-                }
-                break;
+                again = func_02007f78(a0, v17(&a0->mUnk_74));
+                goto check;
             default:
                 v20 =
                     a0->mUnk_d0 + func_0206bab4(a0->mUnk_08->mUnk_00, v16, a0->mUnk_d0, a0->mUnk_d4, a0->mUnk_d8, v18);
                 a0->mUnk_d0 = v20;
                 a0->mUnk_d0 = v20 + a0->mUnk_08->mUnk_08;
-                break;
+                goto next;
             case 0:
             case 0xa:
                 if (a0->mUnk_7c != 0) {
@@ -393,8 +393,13 @@ s32 func_02007c64(struct Unk02007b08 *a0) {
                         a0->mUnk_b8 = a0->mUnk_b4;
                     }
                 }
-                break;
+                goto next;
         }
+    check:
+        if (again) {
+            continue;
+        }
+    next:
         if (a0->mUnk_c0 == 0 && ((v21 = a0->mUnk_9c) == 1 || v21 == 2)) {
             continue;
         }

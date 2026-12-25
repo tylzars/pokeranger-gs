@@ -257,7 +257,6 @@ struct Unkov003_02118410X {
     /* 0d */ u8 mUnk_0d;
 };
 
-// non-matching: order
 s32 func_ov003_02118410(struct Unkov003_02118410Y *a0) {
     struct Unkov003_02118410X *v1;
     CActor *v2;
@@ -269,7 +268,7 @@ s32 func_ov003_02118410(struct Unkov003_02118410Y *a0) {
     v1 = (struct Unkov003_02118410X *) data_020aa19c.func_02001d9c();
     if (v1->mUnk_0d != 0) {
         v2 = a0->mUnk_04;
-        Unk020031ac pos = *v2->func_v11();
+        Unk020031ac pos __attribute__((aligned(4))) = *v2->func_v11();
         y = v1->mUnk_06 << 0xc;
         x = v1->mUnk_04 << 0xc;
         dx = x - pos.mUnk_00;
@@ -283,7 +282,6 @@ s32 func_ov003_02118410(struct Unkov003_02118410Y *a0) {
         a0->mUnk_0c = pos.mUnk_00;
         a0->mUnk_10 = pos.mUnk_04;
         a0->mUnk_30 = 0;
-        return 0;
     }
     return 0;
 }

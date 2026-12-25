@@ -833,7 +833,6 @@ static inline s32 func_02014adc_clamp(s32 v, s32 max) {
     return v;
 }
 
-// non-matching: sched
 void func_02014adc(CLargeBmpMapBase *a0, s32 a1, s32 a2) {
     a0->mUnk_1120 = func_02014adc_clamp(a1, a0->mUnk_3c->mUnk_00);
     a0->mUnk_1124 = func_02014adc_clamp(a2, a0->mUnk_3c->mUnk_02);
@@ -848,8 +847,9 @@ void func_02014adc(CLargeBmpMapBase *a0, s32 a1, s32 a2) {
         func_02003228(d);
         edge = -1;
         if (d >= 0x20) {
+            d = d / 0x20 << 5;
             edge = a0->mUnk_1128 + a0->mUnk_50;
-            a0->mUnk_1128 += d / 0x20 << 5;
+            a0->mUnk_1128 += d;
             for (i = 0; (u32) i < 0xa0; i++) {
                 if ((a0->mUnk_10fc[i >> 5] & (1 << (i & 31))) && a0->mUnk_1f8[i].mUnk_08 < a0->mUnk_1128) {
                     a0->mUnk_10fc[i >> 5] &= ~(1 << (i & 31));

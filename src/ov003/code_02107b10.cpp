@@ -42,7 +42,11 @@ typedef s32 (*FN)(...);
 
 u8 data_ov003_0211d00c[12] = "gameover";
 
-// non-matching: size, frame
+static inline Unkov003_02107494 *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
+    Unkov003_02107494 *v1 = a0->mUnk_14[a1].mUnk_08;
+    return &v1[a2];
+}
+
 void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     func_ov003_02114a94((struct Unkov003_02114a88 *) &param_1->mUnk_128c);
     data_020bd31c->func_0205a6a4(1, 0);
@@ -55,14 +59,16 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     CActor *actor = &sub->mUnk_1d4;
     sub->mUnk_1d4.func_v9(actor->func_v11()->mUnk_00, -0x12000);
     sub->mUnk_424 = -1;
-    param_1->mUnk_e48 = (param_1->mUnk_e48 | 0x400) & ~0x2000;
+    param_1->mUnk_e48 |= 0x400;
+    param_1->mUnk_e48 &= ~0x2000;
     u8 *save = (u8 *) &data_020b7ad8;
     Unk020bd32c *player = (Unk020bd32c *) &data_020bd32c;
+    Unkov003_02126550 *table = &data_ov003_02126550;
     if (*(s32 *) save == 1) {
         for (s32 i = 0; i < 10; i++) {
-            struct Unkov003_02107494 *entry = data_ov003_02126550.mUnk_14[i].mUnk_08;
-            for (s32 j = 0; j < data_ov003_02126550.mUnk_14[i].mUnk_00; j++) {
-                Unk0205f25c *pokemon = data_020bd37c.func_0205f25c(entry[j].mUnk_04);
+            for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
+                Unk0205f25c *pokemon =
+                    data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mUnk_04);
                 ((Unk020bd32c *) player)->func_0205da58(pokemon->mUnk_2e, 1);
                 if (save[0x31] == 6 && ((Unk020bd32c *) player)->func_0205dac4(pokemon->mUnk_2e) != 6) {
                     ((Unk020bd32c *) player)->func_0205d4d0(1);
@@ -81,9 +87,11 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     } else {
         ((Unk020bd32c *) player)->func_0205db34(0);
         for (s32 i = 0; i < 10; i++) {
-            struct Unkov003_02107494 *entry = data_ov003_02126550.mUnk_14[i].mUnk_08;
-            for (s32 j = 0; j < data_ov003_02126550.mUnk_14[i].mUnk_00; j++) {
-                func_0205daf4(player, data_020bd37c.func_0205f25c(entry[j].mUnk_04)->mUnk_2e, 2, 0);
+            for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
+                func_0205daf4(
+                    player,
+                    data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mUnk_04)->mUnk_2e, 2,
+                    0);
             }
         }
     }

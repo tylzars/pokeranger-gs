@@ -54,7 +54,13 @@ static inline void func_ov003_02106744_inline(struct Unk020b7ab8 *p) {
     p->mUnk_14 = 0;
     p->mUnk_18 = 1;
 }
-// non-matching: regs, order
+#pragma push
+#pragma opt_loop_invariants off
+static inline Unkov003_02107494 *CSkyCaptureBeforeState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
+    Unkov003_02107494 *v1 = a0->mUnk_14[a1].mUnk_08;
+    return &v1[a2];
+}
+
 void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     struct Unkov003_02106744 *a = (struct Unkov003_02106744 *) a1;
     a->mUnk_222c &= ~0x80000000;
@@ -99,16 +105,19 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     }
     e->mUnk_18 = h->mUnk_0c;
 
+    Unkov003_02126550 *table = &data_ov003_02126550;
     for (s32 k = 0; k < 10; k++) {
-        struct Unkov003_02107494 *r = data_ov003_02126550.mUnk_14[k].mUnk_08;
-        for (s32 l = 0; l < data_ov003_02126550.mUnk_14[k].mUnk_00; l++, r++) {
-            func_ov003_02117388(
-                a->mUnk_23b0,
-                ((struct Unkov003_02106744C *) func_02041f5c((s32) data_020b7c78, r->mUnk_04))->mUnk_0c + 0x6b7, 0x4c);
+        for (s32 l = 0; l < table->mUnk_14[k].mUnk_00; l++) {
+            func_ov003_02117388(a->mUnk_23b0,
+                                ((struct Unkov003_02106744C *) func_02041f5c(
+                                     (s32) data_020b7c78, CSkyCaptureBeforeState_func_v0_entry(table, k, l)->mUnk_04))
+                                        ->mUnk_0c +
+                                    0x6b7,
+                                0x4c);
         }
     }
-    struct Unkov003_02106744C *f = (struct Unkov003_02106744C *) func_02041f5c(
-        (s32) data_020b7c78, data_ov003_02126550.mUnk_14[0].mUnk_08[0].mUnk_04);
+    struct Unkov003_02106744C *f =
+        (struct Unkov003_02106744C *) func_02041f5c((s32) data_020b7c78, table->mUnk_14[0].mUnk_08[0].mUnk_04);
     mUnk_278 = 0;
     a->mUnk_e48 &= ~0x1000;
     struct Unk020b7ab8 *q = (struct Unk020b7ab8 *) &data_020b797c.mUnk_13c;
@@ -117,10 +126,10 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
         q->mUnk_06 |= 1;
         a->mUnk_e48 |= 0x1000;
         mUnk_278 = 1;
-        func_ov003_02117388(a->mUnk_23b0, data_ov003_02126550.mUnk_10, 5);
+        func_ov003_02117388(a->mUnk_23b0, table->mUnk_10, 5);
         if (a->mUnk_2250 == 0) {
-            data_ov003_02126550.mUnk_08 = 10;
-            data_ov003_02126550.mUnk_0c = 6;
+            table->mUnk_08 = 10;
+            table->mUnk_0c = 6;
         }
     }
     func_ov003_02117258(a->mUnk_23b0);

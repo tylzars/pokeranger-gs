@@ -3193,7 +3193,6 @@ struct Unkov002_02104cdcB {
     /* 21bc */ s32 mUnk_21bc;
 };
 
-// non-matching: size, frame
 void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
     s32 v1 = ((struct Unkov002_02104cdcB *) a1)->mUnk_21bc;
 
@@ -3201,18 +3200,18 @@ void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
         case 5:
             mUnk_08->func_02010968((u16) (((mUnk_08->mUnk_124 + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
             mUnk_08->func_v5(0x200000, 0);
-            mUnk_08->mUnk_870 = 6;
-            mUnk_08->mUnk_878 = 0x14;
-            mUnk_08->mUnk_874 = 0;
+            mUnk_08->set_870_inline(6);
+            mUnk_08->set_878_inline(0x14);
+            mUnk_08->set_874_inline(0);
         case 6:
-            mUnk_08->mUnk_874 += v1;
-            if (mUnk_08->mUnk_874 < mUnk_08->mUnk_878) {
+            mUnk_08->set_874_inline(v1 + mUnk_08->get_874_inline());
+            if (mUnk_08->get_874_inline() < mUnk_08->get_878_inline()) {
                 return;
             }
             mUnk_08->func_v5(0x400000, 0);
-            mUnk_08->mUnk_870 = 7;
-            mUnk_08->mUnk_878 = 0x28;
-            mUnk_08->mUnk_874 = 0;
+            mUnk_08->set_870_inline(7);
+            mUnk_08->set_878_inline(0x28);
+            mUnk_08->set_874_inline(0);
         case 7:
             if (mUnk_08->mUnk_20.mUnk_84 & 2) {
                 switch (mUnk_08->mUnk_83c) {
@@ -3229,7 +3228,7 @@ void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
                         data_020b617c.func_020220cc(0x17c, 0x40);
                         break;
                 }
-                UnkStruct_02023088 v2;
+                UnkStruct_02023088 v2 __attribute__((aligned(4)));
                 s16 *v4;
 
                 v2.mUnk_02 = 0xe;
@@ -3243,31 +3242,31 @@ void CFieldPlayerControl::func_ov002_02104cdc(void *a1) {
                 ((struct Unkov002_02104cdcB *) a1)->mUnk_10c = 1;
                 ((struct Unkov002_02104cdcB *) a1)->mUnk_110 = 2;
                 ((UnkVirtuals *) mUnk_08)->func_v36();
-                mUnk_08->mUnk_848 = -1;
-                mUnk_08->mUnk_870 = 8;
+                mUnk_08->set_848_inline(-1);
+                mUnk_08->set_870_inline(8);
             }
         case 8:
-            mUnk_08->mUnk_874 += v1;
-            if (mUnk_08->mUnk_874 < mUnk_08->mUnk_878) {
+            mUnk_08->set_874_inline(v1 + mUnk_08->get_874_inline());
+            if (mUnk_08->get_874_inline() < mUnk_08->get_878_inline()) {
                 return;
             }
-            mUnk_08->mUnk_878 = 0x14;
-            mUnk_08->mUnk_874 = 0;
-            mUnk_08->mUnk_870 = 9;
+            mUnk_08->set_878_inline(0x14);
+            mUnk_08->set_874_inline(0);
+            mUnk_08->set_870_inline(9);
         case 9:
-            mUnk_08->mUnk_874 += v1;
-            if (mUnk_08->mUnk_874 < mUnk_08->mUnk_878) {
+            mUnk_08->set_874_inline(v1 + mUnk_08->get_874_inline());
+            if (mUnk_08->get_874_inline() < mUnk_08->get_878_inline()) {
                 return;
             }
             ((struct Unkov002_02104cdcB *) a1)->mUnk_10c = 0;
-            mUnk_08->mUnk_848 = 0;
-            mUnk_08->mUnk_870 = 0xa;
+            mUnk_08->set_848_inline(0);
+            mUnk_08->set_870_inline(0xa);
             mUnk_08->func_ov002_021005e0();
         case 10:
-            mUnk_08->mUnk_870 = 0;
+            mUnk_08->set_870_inline(0);
             return;
         default:
-            mUnk_08->mUnk_870 = 0;
+            mUnk_08->set_870_inline(0);
             break;
     }
 }

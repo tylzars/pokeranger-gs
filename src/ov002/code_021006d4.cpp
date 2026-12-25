@@ -1105,15 +1105,10 @@ struct Unkov002_02100c6cW {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: frame, regs, order
 s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov002_020e9214B_2 *a3, s32 a4, s32 a5,
                         s32 a6, s32 a7, s32 a8, s32 a9) {
-    s32 v1 __attribute__((aligned(4)));
-    struct Unkov002_021260e0_8 *v2;
-    s32 v3;
+    s32 v1;
     struct Unkov002_021260e0_8 *v4;
-    struct Unkov002_020e9214B_2 *v5;
-    s32 v6;
     s32 v7;
     struct Unk020400b0_4 *v8;
     struct Unk020400b0_4 *v9;
@@ -1127,29 +1122,24 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
     s32 v17;
     s32 v18;
     struct Unkov002_02100c6cW *v19;
-    struct Unkov002_02100c6cW sp14;
     struct Unkov002_02100c6cW sp1c;
+    struct Unkov002_02100c6cW sp14;
 
     v1 = a1;
-    v2 = (*(struct Unkov002_021260e0_8 **) &data_ov002_021260e0);
-    v3 = a6;
-    v4 = v2;
-    v5 = a3;
-    v6 = a7;
-    v7 = a2 >= 0 ? v3 : -v3;
-    v8 = (struct Unk020400b0_4 *) func_0203fdd8((struct Unk0203f8f4Z *) &v2->mUnk_2fc.mUnk_1c78, 9);
+    v7 = a2 >= 0 ? a6 : -a6;
+    v4 = (struct Unkov002_021260e0_8 *) data_ov002_021260e0;
+    v8 = (struct Unk020400b0_4 *) func_0203fdd8((struct Unk0203f8f4Z *) &v4->mUnk_2fc.mUnk_1c78, 9);
     v9 = (struct Unk020400b0_4 *) func_0203fdd8((struct Unk0203f8f4Z *) &v4->mUnk_2fc.mUnk_1c78, 8);
     if (v8) {
         v10 = v8->mUnk_10;
         if (a2 != 0) {
-            v11 = (int *) ((CActor *) a0)->func_v11();
+            v11 = (s32 *) ((CActor *) a0)->func_v11();
             v7 = (v10 * ((v7 + *v11 >> 0xc) / v10) + v10 / 2 << 0xc) - ((CActor *) a0)->func_v11()->mUnk_00;
-            v3 = v7 >= 0 ? v7 : -v7;
+            a6 = v7 >= 0 ? v7 : -v7;
         }
-        v12 = (Unkov002_02100c6cZ *) (((CActor *) a0)->func_v11());
-        s32 tV19 = v12->mUnk_04;
-        v13 = (Unkov002_02100c6cY *) (((CActor *) a0)->func_v11());
-        v6 = (v10 * ((v6 + tV19 >> 0xc) / v10) + v10 / 2 << 0xc) - v13->mUnk_04;
+        v12 = (struct Unkov002_02100c6cZ *) ((CActor *) a0)->func_v11();
+        v13 = (struct Unkov002_02100c6cY *) ((CActor *) a0)->func_v11();
+        a7 = (v10 * ((a7 + v12->mUnk_04 >> 0xc) / v10) + v10 / 2 << 0xc) - v13->mUnk_04;
     }
     a0->mUnk_850 = v1;
     a0->mUnk_7f4 = 6;
@@ -1165,16 +1155,16 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
         data_020b617c.func_0202208c(8);
     }
     a0->mUnk_834 = a2;
-    a0->mUnk_838 = v5;
-    a0->mUnk_860 = v3;
-    a0->mUnk_858 = v6;
+    a0->mUnk_838 = a3;
+    a0->mUnk_860 = a6;
+    a0->mUnk_858 = a7;
     a0->mUnk_864 = a4;
     a0->mUnk_868 = a5;
     a0->mUnk_86c = a8;
     a0->mUnk_85c = 0;
     v14 = (Unkov002_02100c6cX *) (((CActor *) a0)->func_v11());
     v15 = v14->mUnk_00 + v7;
-    sp1c.mUnk_04 = v14->mUnk_04 + v6;
+    sp1c.mUnk_04 = v14->mUnk_04 + a7;
     sp1c.mUnk_00 = v15;
     v16 = &sp1c;
     if (a9 != 0 && v8) {
@@ -1191,7 +1181,7 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
         while (func_02040980(v17) != 0 || v17 == 0x3d || v18 == 0xe || v18 == 0x1f || func_02040980(v17) != 0) {
             sp1c.mUnk_04 = sp1c.mUnk_04 + 0x10000;
             a0->mUnk_858 = a0->mUnk_858 + 0x10000;
-            v6 += 0x10000;
+            a7 += 0x10000;
             v17 = ((CMapPlacementDataLayerWallAttribute *) v8)
                       ->func_02040834(
                           ((CMapPlacementDataLayerWallAttribute *) v8)->func_02040910((struct Unk02040860 *) v19));
@@ -1203,9 +1193,9 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
         }
     }
     ((CActor *) a0)->func_v9(((CActor *) a0)->func_v11()->mUnk_00, sp1c.mUnk_04);
-    a0->mUnk_f0.mUnk_04 = v6;
+    a0->mUnk_f0.mUnk_04 = a7;
     sp14.mUnk_00 = 0;
-    sp14.mUnk_04 = -v6;
+    sp14.mUnk_04 = -a7;
     ((UnkStruct_020d3894 *) &v4->mUnk_b0)->func_ov002_020d3bb0(*(const struct Unk020031ac *) &sp14, (s32) 0x200000);
     return 1;
 }

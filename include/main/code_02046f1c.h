@@ -7,7 +7,8 @@ struct Unk020477a8 {
     /* 08 */ u8 mUnk_08[1];
 };
 
-void func_02046f1c(s32 a0, s32 a1);
+class CMultiPlayQuestResultScene;
+void func_02046f1c(s32 a0, CMultiPlayQuestResultScene *a1);
 s32 func_02047264(s32 a0, s32 a1);
 void func_020472ec(class CCommuScene *a0);
 void func_020477a8(struct Unk020477a8 *a0, s32 a1);

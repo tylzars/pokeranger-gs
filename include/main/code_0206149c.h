@@ -109,8 +109,7 @@ struct Unk020b797c {
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 mUnk_08;
     /* 009 */ u8 pad_09[0x3];
-    /* 00c */ struct Unk02061940B mUnk_0c;
-    /* 018 */ u8 pad_18[0x54];
+    /* 00c */ struct Unk02061940B mUnk_0c[8];
     /* 06c */ s32 mUnk_6c;
     /* 070 */ u16 mUnk_70;
     /* 072 */ u16 mUnk_72;

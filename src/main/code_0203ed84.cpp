@@ -51,24 +51,27 @@ static inline struct Unk0203ed84B *func_0203ed84_inline(struct Unk0203ed84 *a0, 
     return 0;
 }
 
-static inline void func_0203ed84_inline4(u16 a0, s32 a1, s32 a2) {
-    reg_G3_TEXPLTT_BASE = (u32) ((a0 << 3) + (a1 << 5)) >> (4 - (a2 == 2));
-}
-
-static inline void func_0203ed84_inline2(s32 a0, s32 a1) {
-    reg_G3_TEXCOORD = (u16) (s16) (a0 >> 8) | ((u16) (s16) (a1 >> 8) << 0x10);
-}
-
 static inline void func_0203ed84_inline3(s16 a0, s16 a1, s16 a2) {
     reg_G3_VTX_16 = (u16) a0 | ((u16) a1 << 0x10);
     reg_G3_VTX_16 = (u16) a2;
 }
 
-static inline void func_0203ed84_inline5(s16 a0, s16 a1) {
+static inline void func_0203ed84_inline4(s16 a0, s16 a1) {
     reg_G3_VTX_XY = (u16) a0 | ((u16) a1 << 0x10);
 }
 
-// non-matching: regs, order
+static inline u32 func_0203ed84_inline2(struct Unk0203ed84C *a0) {
+    return (u16) a0->mUnk_04 << 3;
+}
+
+static inline void func_0203ed84_inline5(u32 a0, s32 a1) {
+    reg_G3_TEXPLTT_BASE = a0 >> (4 - (a1 == 2));
+}
+
+static inline void func_0203ed84_inline6(s16 a0, s16 a1) {
+    reg_G3_TEXCOORD = (u16) a0 | ((u16) a1 << 0x10);
+}
+
 void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
     struct Unk0203f0bcC v1[256];
     struct Unk0203ed84B *v3;
@@ -91,34 +94,33 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
         v1[mUnk_c08 - 1] = v1[mUnk_c08 - 2];
         v7 = (struct Unk0203ed84 *) mUnk_c20;
         v3 = func_0203ed84_inline(v7, 0);
+        struct Unk0203ed84C *palette = v7->mUnk_18;
         reg_G3_TEXIMAGE_PARAM = ((u16) v3->mUnk_0c & ~0xe0000000) | (v3->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
-        func_0203ed84_inline4(v7->mUnk_18->mUnk_04, mUnk_c24, v7->mUnk_18->mUnk_00);
+        func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mUnk_c24 << 5), palette->mUnk_00);
         reg_G3_POLYGON_ATTR = 0x1f00c0;
         reg_G3_COLOR = mUnk_c14;
         reg_G3_BEGIN_VTXS = 3;
         v8 = v1[0].mUnk_00;
         v9 = v1[0].mUnk_04;
-        func_0203ed84_inline2(0x20000, 0);
+        func_0203ed84_inline6(0x20000 >> 8, 0);
         func_0203ed84_inline3((((struct Unk0203f0bc *) this)->mUnk_0c[0].mUnk_00 + (v8 << 2)) >> 0xc,
                               (((struct Unk0203f0bc *) this)->mUnk_0c[0].mUnk_04 - (v9 << 2)) >> 0xc, 0);
-        func_0203ed84_inline2(0, 0);
+        func_0203ed84_inline6(0, 0);
         func_0203ed84_inline3((((struct Unk0203f0bc *) this)->mUnk_0c[0].mUnk_00 - (v8 << 2)) >> 0xc,
                               (((struct Unk0203f0bc *) this)->mUnk_0c[0].mUnk_04 + (v9 << 2)) >> 0xc, 0);
         for (v4 = 0; v4 < mUnk_c08 - 1; v4++) {
-            v5 = FX_Atan2Idx(v1[v4].mUnk_04 + v1[v4 + 1].mUnk_04, v1[v4].mUnk_00 + v1[v4 + 1].mUnk_00);
-            v6 = (s32) (v4 % 32) << 0xc;
-            func_0203ed84_inline2(0x20000, v6);
-            func_0203ed84_inline3(
-                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_00 + (FX_SinCosTable_[(v5 >> 4) * 2 + 1] << 2)) >>
-                    0xc,
-                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_04 - (FX_SinCosTable_[(v5 >> 4) * 2] << 2)) >> 0xc,
-                v4);
-            func_0203ed84_inline2(0, v6);
-            func_0203ed84_inline3(
-                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_00 - (FX_SinCosTable_[(v5 >> 4) * 2 + 1] << 2)) >>
-                    0xc,
-                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_04 + (FX_SinCosTable_[(v5 >> 4) * 2] << 2)) >> 0xc,
-                v4);
+            s32 idx = FX_Atan2Idx(v1[v4].mUnk_04 + v1[v4 + 1].mUnk_04, v1[v4].mUnk_00 + v1[v4 + 1].mUnk_00) >> 4;
+            s32 sin = FX_SinCosTable_[idx * 2];
+            s32 cos = FX_SinCosTable_[idx * 2 + 1];
+            s32 dx = cos * 4;
+            s32 dy = sin * 4;
+            v6 = (v4 & 0x1f) << 12;
+            func_0203ed84_inline6(0x20000 >> 8, v6 >> 8);
+            func_0203ed84_inline3((((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_00 + dx) >> 0xc,
+                                  (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_04 - dy) >> 0xc, v4);
+            func_0203ed84_inline6(0, v6 >> 8);
+            func_0203ed84_inline3((((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_00 - dx) >> 0xc,
+                                  (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_04 + dy) >> 0xc, v4);
         }
         reg_G3_END_VTXS = 0;
     }
@@ -190,19 +192,24 @@ s32 CFieldTargetLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-// non-matching: regs, sched
 void CFieldTargetLine::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = 0x1f00c0;
-    u16 angle = FX_Atan2Idx(mUnk_1c - mUnk_14, mUnk_18 - mUnk_10);
-    fx32 cos = FX_SinCosTable_[(angle >> 4) * 2 + 1];
-    fx32 sin = FX_SinCosTable_[(angle >> 4) * 2];
+    s32 ex = mUnk_18;
+    ex -= mUnk_10;
+    s32 ey = mUnk_1c;
+    ey -= mUnk_14;
+    s32 idx = FX_Atan2Idx(ey, ex) >> 4;
+    s32 sin = FX_SinCosTable_[idx * 2];
+    s32 cos = FX_SinCosTable_[idx * 2 + 1];
+    s32 dy = cos * 3;
+    s32 dx = sin * 3;
     reg_G3_COLOR = mUnk_20;
     reg_G3_BEGIN_VTXS = 1;
-    func_0203ed84_inline3((mUnk_10 - sin * 3) >> 12, (mUnk_14 + cos * 3) >> 12, 0);
-    func_0203ed84_inline5((mUnk_18 - sin * 3) >> 12, (mUnk_1c + cos * 3) >> 12);
-    func_0203ed84_inline5((mUnk_18 + sin * 3) >> 12, (mUnk_1c - cos * 3) >> 12);
-    func_0203ed84_inline5((mUnk_10 + sin * 3) >> 12, (mUnk_14 - cos * 3) >> 12);
+    func_0203ed84_inline3((mUnk_10 - dx) >> 12, (mUnk_14 + dy) >> 12, 0);
+    func_0203ed84_inline4((mUnk_18 - dx) >> 12, (mUnk_1c + dy) >> 12);
+    func_0203ed84_inline4((mUnk_18 + dx) >> 12, (mUnk_1c - dy) >> 12);
+    func_0203ed84_inline4((mUnk_10 + dx) >> 12, (mUnk_14 - dy) >> 12);
     reg_G3_END_VTXS = 0;
     if (a1 != 0) {
         a1->func_v0();

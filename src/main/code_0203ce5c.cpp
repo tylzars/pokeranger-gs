@@ -234,12 +234,9 @@ struct Unk0203d128K {
     /* 00 */ struct Unk0203d030D mUnk_00[8];
 };
 
-// non-matching: regs
 void CEnvEffectMorpthPrimTri::func_0203d128() {
     struct Unk0203d128B *v1 __attribute__((aligned(4)));
     s32 v2;
-    s32 i;
-    s32 j;
 
     v1 = &mUnk_154;
     switch (v1->mUnk_28) {
@@ -310,12 +307,14 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
     struct Unk0203d128K *v3 = (struct Unk0203d128K *) v1->mUnk_4c;
     struct Unk0203d128K *v4 = (struct Unk0203d128K *) v1->mUnk_48;
     struct Unk0203d128K *v5 = (struct Unk0203d128K *) v1->mUnk_50;
-    for (i = 0; i < v1->mUnk_04; i++) {
-        for (j = 0; j < 3; j++) {
-            s16 v6 = func_0203d128_inline2(v4->mUnk_00[j].mUnk_00, v1->mUnk_30);
-            s16 v7 = func_0203d128_inline2(v4->mUnk_00[j].mUnk_02, v1->mUnk_30);
-            v5->mUnk_00[j].mUnk_00 = v3->mUnk_00[j].mUnk_00 + v6;
-            v5->mUnk_00[j].mUnk_02 = v3->mUnk_00[j].mUnk_02 + v7;
+    for (s32 i = 0; i < v1->mUnk_04; i++) {
+        for (s32 j = 0; j < 3; j++) {
+            s32 x = v4->mUnk_00[j].mUnk_00;
+            s32 y = v4->mUnk_00[j].mUnk_02;
+            s32 dx = func_0203d128_inline2(x, v1->mUnk_30);
+            s32 dy = func_0203d128_inline2(y, v1->mUnk_30);
+            v5->mUnk_00[j].mUnk_00 = v3->mUnk_00[j].mUnk_00 + (s16) dx;
+            v5->mUnk_00[j].mUnk_02 = v3->mUnk_00[j].mUnk_02 + (s16) dy;
         }
         v5++;
         v4++;

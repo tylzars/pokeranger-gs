@@ -1340,7 +1340,7 @@ void CCaptureCheckReleaseState::func_v0(CCaptureContext *p1) {
     struct Unkov003_020fc174E *v2;
     CActorManage *v1;
 
-    mUnk_14 = data_020b797c.mUnk_0c.mUnk_04;
+    mUnk_14 = data_020b797c.mUnk_0c[0].mUnk_04;
     data_020bd32c.func_0205c4b0(0, mUnk_14);
     data_020bd32c.func_0205c4b0(1, -0x100);
     data_020bd32c.func_0205c4b0(2, 3);

@@ -215,7 +215,6 @@ void CFieldTargetLineHandle::func_ov002_020d3cf0() {
                         1);
 }
 
-// non-matching: size, frame
 void func_ov002_020d3d10(s32 a0) {
     CFieldTargetLineHandle *line = (CFieldTargetLineHandle *) a0;
 
@@ -232,18 +231,26 @@ void func_ov002_020d3d10(s32 a0) {
     if (line->mUnk_1c >= 0x10) {
         line->mUnk_1c = 0x10;
     }
-    u16 angle = FX_Atan2Idx(line->mUnk_10 - line->mUnk_08, line->mUnk_0c - line->mUnk_04);
+    s32 dx = line->mUnk_0c;
+    dx -= line->mUnk_04;
+    s32 dy = line->mUnk_10;
+    dy -= line->mUnk_08;
+    u16 angle = FX_Atan2Idx(dy, dx);
     s32 radius = line->mUnk_20;
-    for (s32 i = 0; i < line->mUnk_1c; i++, radius += 0x10000) {
+    s32 i = 0;
+    if (i < line->mUnk_1c) {
         s32 cs = FX_SinCosTable_[(angle >> 4) * 2 + 1];
         s32 sn = FX_SinCosTable_[(angle >> 4) * 2];
-        line->mUnk_14 = (s32) (((s64) radius * cs + 0x800) >> 12);
-        line->mUnk_18 = (s32) (((s64) radius * sn + 0x800) >> 12);
-        line->mUnk_14 += line->mUnk_04;
-        line->mUnk_18 += line->mUnk_08;
-        if (line->mUnk_2c[i]) {
-            line->mUnk_2c[i]->func_v9(line->mUnk_14, line->mUnk_18);
-            line->mUnk_2c[i]->func_v6();
+        for (; i < line->mUnk_1c; i++) {
+            line->mUnk_14 = (s32) (((s64) radius * cs + 0x800) >> 12);
+            line->mUnk_18 = (s32) (((s64) radius * sn + 0x800) >> 12);
+            line->mUnk_14 += line->mUnk_04;
+            line->mUnk_18 += line->mUnk_08;
+            radius += 0x10000;
+            if (line->mUnk_2c[i]) {
+                line->mUnk_2c[i]->func_v9(line->mUnk_14, line->mUnk_18);
+                line->mUnk_2c[i]->func_v6();
+            }
         }
     }
     if (line->mUnk_28) {

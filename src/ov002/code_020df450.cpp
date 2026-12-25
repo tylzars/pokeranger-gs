@@ -163,7 +163,6 @@ static inline BOOL func_ov002_020df760_inline2(u16 a0, s32 a1) {
     return a0 != a1;
 }
 
-// non-matching: regs
 void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     CFieldContext *v1;
     Unk020bd32c *v10;

@@ -223,6 +223,25 @@ public:
     virtual void func_v35();
     virtual void func_v36();
 
+    void set_848_inline(s32 a0) {
+        mUnk_848 = a0;
+    }
+    void set_870_inline(s32 a0) {
+        mUnk_870 = a0;
+    }
+    void set_874_inline(s32 a0) {
+        mUnk_874 = a0;
+    }
+    void set_878_inline(s32 a0) {
+        mUnk_878 = a0;
+    }
+    s32 get_874_inline() {
+        return mUnk_874;
+    }
+    s32 get_878_inline() {
+        return mUnk_878;
+    }
+
     /* 7f4 */ s32 mUnk_7f4;
     /* 7f8 */ s32 mUnk_7f8;
     /* 7fc */ s32 mUnk_7fc;

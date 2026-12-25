@@ -108,13 +108,13 @@ struct Unkov004_0226f1b0F {
     /* 10 */ struct Unkov004_0226f1b0E *mUnk_10[1];
 };
 
-static inline BOOL func_ov004_0226f1b0_inline(u16 a0) {
+static inline BOOL func_ov004_0226f1b0_inline(struct Unkov004_0226f1b0E *entry) {
+    volatile struct Unkov004_022ef354_2 *work = *(struct Unkov004_022ef354_2 *volatile *) data_ov004_022ef354;
     BOOL found = 0;
-    struct Unkov004_022ef354_2 *work = *(struct Unkov004_022ef354_2 **) data_ov004_022ef354;
     u32 i;
 
     for (i = 0; i < (u32) work->mUnk_1a88; i++) {
-        if (work->mUnk_1a68[i] == a0) {
+        if (work->mUnk_1a68[i] == entry->mUnk_48) {
             found = 1;
             break;
         }
@@ -124,7 +124,7 @@ static inline BOOL func_ov004_0226f1b0_inline(u16 a0) {
 
 #define WORK (*(struct Unkov004_022ef354_2 **) data_ov004_022ef354)
 
-// non-matching: size
+// non-matching: regs
 void func_ov004_0226f1b0(struct Unkov004_0226f1b0F *a0) {
     u32 i;
 
@@ -133,10 +133,10 @@ void func_ov004_0226f1b0(struct Unkov004_0226f1b0F *a0) {
         for (i = 0; i < a0->mUnk_0e; i++) {
             struct Unkov004_0226f1b0E *entry = a0->mUnk_10[i];
 
-            if (entry->mUnk_40 == 1 && entry->mUnk_44 == 0x857 && func_ov004_0226f1b0_inline(entry->mUnk_48) != 1) {
-                u8 key[4];
+            if (entry->mUnk_40 == 1 && entry->mUnk_44 == 0x857 && func_ov004_0226f1b0_inline(entry) != 1) {
                 u8 mac[4];
-                struct Unkov004_022ef354_2 *work;
+                u8 key[4];
+                u16 *data;
                 u16 crc;
 
                 MI_CpuCopy8(entry->mUnk_50, &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c], 0x70);
@@ -145,15 +145,14 @@ void func_ov004_0226f1b0(struct Unkov004_0226f1b0F *a0) {
                 _Z13func_02067e0cP12Unk02067e0cZPhj(&WORK->mUnk_1c96, key, 8);
                 func_02068078(&WORK->mUnk_1c96, &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c], 0x70,
                               &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c]);
-                MATHi_CRC16UpdateRev(&WORK->mUnk_1a96, &WORK->mUnk_1a94, &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c],
-                                     0x6e);
-                work = WORK;
-                crc = work->mUnk_1348.mUnk_00[work->mUnk_1a8c].mUnk_6e;
-                if (MATH_CalcCRC16(&WORK->mUnk_1a96, &work->mUnk_1348.mUnk_00[work->mUnk_1a8c], 0x6e) != crc &&
-                    crc != 0) {
-                    MI_CpuFill8(&work->mUnk_1348.mUnk_00[work->mUnk_1a8c], 0, 0x70);
+                data = (u16 *) &WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c];
+                MATHi_CRC16UpdateRev(&WORK->mUnk_1a96, &WORK->mUnk_1a94, data, 0x6e);
+                crc = MATH_CalcCRC16(&WORK->mUnk_1a96, data, 0x6e);
+                if (crc != WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c].mUnk_6e &&
+                    WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c].mUnk_6e != 0) {
+                    MI_CpuFill8(&WORK->mUnk_1348.mUnk_00[WORK->mUnk_1a8c], 0, 0x70);
                 } else {
-                    work->mUnk_1a48[work->mUnk_1a8c] = func_ov004_0226f19c(a0->mUnk_10[i]->mUnk_02 & 0xff);
+                    WORK->mUnk_1a48[WORK->mUnk_1a8c] = func_ov004_0226f19c(a0->mUnk_10[i]->mUnk_02 & 0xff);
                     WORK->mUnk_1a68[WORK->mUnk_1a8c] = a0->mUnk_10[i]->mUnk_48;
                     WORK->mUnk_1a8c = (WORK->mUnk_1a8c + 1) % 0x10;
                     WORK->mUnk_1a88++;

@@ -338,7 +338,7 @@ static inline BOOL func_ov002_020f51d0_inline(u64 a, u64 b) {
     return FALSE;
 }
 
-// non-matching: regs, order
+// non-matching: regs, sched
 void UnkStruct_020f51d0::func_ov002_020f51d0() {
     u32 a;
     CCommuContext *c;
@@ -429,8 +429,9 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             data_020b974c.mUnk_58 |= (u8) k;
             if (func_v52() == 3) {
                 s32 l = b->vfunc_74();
-                struct Unk020b8a92 *m = &data_020b8a92[l];
-                s32 n = m->mUnk_01[0] & 0xf;
+                struct Unk020b8a92 *m = data_020b8a92;
+                m += l;
+                u8 n = m->mUnk_01[0] & 0xf;
                 data_020b974c.mUnk_59[l] |= (u8) k;
                 data_020b974c.mUnk_60[l][e - 10] = n;
             }

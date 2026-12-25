@@ -141,7 +141,6 @@ void func_ov002_020eab1c(CFieldPartyManage *a0, s32 a1) {
     a0->func_ov002_020eaa3c(a1);
 }
 
-// non-matching: regs, sched
 void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
     s32 s;
     s32 z;
@@ -239,7 +238,8 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
                 if (f[m] == 0) {
                     b = TRUE;
                     f[m] = 1;
-                    const struct Unk020031ac *h = &v[m];
+                    const struct Unk020031ac *h = v;
+                    h += m;
                     s32 y = h->mUnk_04;
                     s32 x = h->mUnk_00;
 
@@ -254,7 +254,8 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
 
                     if (f[m] == 0) {
                         f[m] = 1;
-                        const struct Unk020031ac *h = &v[m];
+                        const struct Unk020031ac *h = v;
+                        h += m;
                         s32 y = h->mUnk_04;
                         s32 x = h->mUnk_00;
 
@@ -268,7 +269,8 @@ void CFieldPartyManage::func_ov002_020eab28(struct Unk020031ac *a1) {
             s32 m = d[w];
 
             w = (w + 1) % n;
-            const struct Unk020031ac *h = &v[m];
+            const struct Unk020031ac *h = v;
+            h += m;
             s32 y = h->mUnk_04;
             s32 x = h->mUnk_00;
 

@@ -511,9 +511,8 @@ struct Unk02012ae0E {
     virtual void func_v4();
 };
 
-// non-matching: regs
 void func_02012ae0(struct Unk02012ae0_8 *a0) {
-    u32 v1;
+    unsigned long v1;
     s32 v2;
     s32 v3;
 

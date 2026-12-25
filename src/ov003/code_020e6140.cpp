@@ -219,8 +219,8 @@ struct Trail6200 {
     Tex6200 *mUnk_5c;
     Ref6200 *mUnk_60;
 };
-static inline void TexCoord_6200(s32 s, s32 t) {
-    reg_G3_TEXCOORD = (u16) (s >> 8) | (u16) (t >> 8) << 16;
+static inline void TexCoord_6200(s16 s, s16 t) {
+    reg_G3_TEXCOORD = (u16) s | (u16) t << 16;
 }
 static inline Img6200 *GetImg_6200(Tex6200 *t, u32 i = 0) {
     if (t->mUnk_20 != 0 && t->mUnk_0c > i) {
@@ -234,7 +234,6 @@ static inline u32 PlttAddr_6200(Pltt6200 *p) {
 static inline void PlttBase_6200(u32 addr, s32 fmt) {
     reg_G3_TEXPLTT_BASE = addr >> (4 - (fmt == 2));
 }
-// non-matching: size
 void func_ov003_020e6200(s32 a0) {
     Trail6200 *p = (Trail6200 *) a0;
     if (p->mUnk_08 < 2) {
@@ -261,10 +260,10 @@ void func_ov003_020e6200(s32 a0) {
         n -= p->mUnk_04;
     }
     Half6550 *h = &p->mUnk_24[n];
-    s32 sy = h->y * w;
-    s32 sx = h->x * w;
     Quad6550 *q = &p->mUnk_20[n];
-    TexCoord_6200(0x20000, 0);
+    s32 sx = h->x * w;
+    s32 sy = h->y * w;
+    TexCoord_6200(0x20000 >> 8, 0);
     Vtx16_6550((q->x0 + sx) >> 12, (q->y0 - sy) >> 12, 0);
     TexCoord_6200(0, 0);
     Vtx16_6550((q->x0 - sx) >> 12, (q->y0 + sy) >> 12, 0);
@@ -278,14 +277,16 @@ void func_ov003_020e6200(s32 a0) {
             b -= p->mUnk_04;
         }
         Quad6550 *qa = &p->mUnk_20[a];
-        u16 idx = FX_Atan2Idx(p->mUnk_24[a].y + p->mUnk_24[b].y, p->mUnk_24[a].x + p->mUnk_24[b].x) >> 4;
-        s32 sn = FX_SinCosTable_[idx << 1];
-        s32 cs = FX_SinCosTable_[(idx << 1) + 1];
+        s32 idx = FX_Atan2Idx(p->mUnk_24[a].y + p->mUnk_24[b].y, p->mUnk_24[a].x + p->mUnk_24[b].x) >> 4;
+        s32 sn = FX_SinCosTable_[idx * 2];
+        s32 cs = FX_SinCosTable_[idx * 2 + 1];
+        s32 dx = w * cs;
+        s32 dy = w * sn;
         s32 t = (i & 0x1f) << 12;
-        TexCoord_6200(0x20000, t);
-        Vtx16_6550((qa->x1 + w * cs) >> 12, (qa->y1 - w * sn) >> 12, i);
-        TexCoord_6200(0, t);
-        Vtx16_6550((qa->x1 - w * cs) >> 12, (qa->y1 + w * sn) >> 12, i);
+        TexCoord_6200(0x20000 >> 8, t >> 8);
+        Vtx16_6550((qa->x1 + dx) >> 12, (qa->y1 - dy) >> 12, i);
+        TexCoord_6200(0, t >> 8);
+        Vtx16_6550((qa->x1 - dx) >> 12, (qa->y1 + dy) >> 12, i);
     }
     G3_End();
 }
@@ -418,12 +419,16 @@ struct Unkov003_020e69f0X {
 
 extern u8 data_ov003_0211e5d8[];
 
-// non-matching: frame, regs, order
+static inline void func_ov003_020e69f0_inline(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                                              u32 a8) {
+    func_02074e1c(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+}
+
 void func_ov003_020e69f0(void) {
     struct Unkov003_020e69f0Z *v2;
     struct Unkov003_020e69f0Y *v3;
     s32 v4;
-    u8 sp14[20];
+    u8 sp14[20] __attribute__((aligned(4)));
 
     func_ov003_020e6be4();
     CBinaryFileLoadManage *v1 = data_020aa2d4;
@@ -437,7 +442,8 @@ void func_ov003_020e69f0(void) {
              func_0200c9e4)(&data_020ab234, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
     func_020765e4((struct Unk0207638cB *) sp14, (void *) data_ov003_0211e5d8, 0x80);
     v2 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04;
-    func_02074e1c(sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08, (u16) v2->mUnk_0c * 0x8);
+    func_ov003_020e69f0_inline(sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,
+                               (u16) v2->mUnk_0c * 0x8);
     v3 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08;
     func_02074e70(sp14, (u16) v3->mUnk_04 * 0x8, v3->mUnk_00);
     func_02074ea8(sp14, 1);

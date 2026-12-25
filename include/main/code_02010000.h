@@ -52,6 +52,12 @@ public:
         mUnk_18 = a1->mUnk_04;
     }
 
+    void CFieldPartyNpc_func_v2_inline(s32 a1, s32 a2) {
+        mUnk_00 = 1;
+        mUnk_14 = a1;
+        mUnk_18 = a2;
+    }
+
     /* 00 */ s32 mUnk_00;
     /* 04 */ Unk020031ac mUnk_04;
     /* 0c */ s32 mUnk_0c;

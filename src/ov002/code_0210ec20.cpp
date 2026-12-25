@@ -43,7 +43,6 @@ static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
     return (a & (1 << b)) != 0;
 }
 
-// non-matching: regs
 void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     struct Unk020d6408G *a = (struct Unk020d6408G *) a1;
 
@@ -134,7 +133,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 
     s32 m;
     s32 x;
-    UnkStruct_020ed510B *o = mUnk_1f3c;
+    UnkStruct_020ed510B *o = func_v9_inline();
     struct Unk02010668 *r = func_0200e724((struct Unk0200e724Z *) &mUnk_1e6c, 0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     m = data_020b874c.mUnk_f88;
     x = a->mUnk_48 + o->mUnk_0c;
@@ -143,7 +142,8 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     for (s32 i = 0; i < m; i++) {
         if (a->mUnk_54 == data_020b874c.mUnk_f58[i].mUnk_00) {
             CFieldTargetObject *p = func_ov002_020ed510(o, 26);
-            p->mUnk_08 = x++;
+            p->mUnk_08 = x;
+            x++;
             p->func_02010668(r, 0);
             p->func_v9(0, 0);
             p->func_v6();

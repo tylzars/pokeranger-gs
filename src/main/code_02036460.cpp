@@ -308,7 +308,10 @@ struct Unk02036874 {
     /* 198 */ struct Unk02036874D mUnk_198[1];
 };
 
-// non-matching: regs, order
+static inline s32 CEnvEvRecollection_func_v3_mul(s32 a0, s32 a1) {
+    return MUL_FIXED12_ROUNDED(a0, a1);
+}
+
 void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
     struct Unk02036874 *a0 = (struct Unk02036874 *) this;
     s32 v1;
@@ -326,16 +329,25 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
         a0->mUnk_a8.mUnk_14 = v1 + 0x32;
         a0->mUnk_a8.mUnk_18 = a0->mUnk_178[v1].mUnk_00;
         func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
+        reg_G3_MTX_MODE = 3;
+        reg_G3_MTX_IDENTITY = 0;
         v3 = a0->mUnk_160;
-        G3_Scale(a0->mUnk_15c, v3, 0);
-        G3_MtxMode(1);
-        v4 = a0->mUnk_198[v1].mUnk_00;
-        v4 *= 524288;
-        v5 = a0->mUnk_198[v1].mUnk_04 * 393216;
-        G3_Translate(0x80, 0x60, 0);
-        G3_Translate(-((s32) (((s64) v4 + 0x800) >> 12) >> 0xc), -((s32) (((s64) v5 + 0x800) >> 12) >> 0xc), 0);
+        reg_G3_MTX_SCALE = a0->mUnk_15c;
+        reg_G3_MTX_SCALE = v3;
+        reg_G3_MTX_SCALE = 0;
+        reg_G3_MTX_MODE = 1;
+        s32 w __attribute__((aligned(4))) = 0x80000;
+        s32 h = 0x60000;
+        v4 = CEnvEvRecollection_func_v3_mul(w, a0->mUnk_198[v1].mUnk_00);
+        s32 dx = -(v4 >> 0xc);
+        v5 = CEnvEvRecollection_func_v3_mul(h, a0->mUnk_198[v1].mUnk_04);
+        s32 dy = -(v5 >> 0xc);
+        reg_G3_MTX_TRANS = 0x80;
+        reg_G3_MTX_TRANS = 0x60;
+        reg_G3_MTX_TRANS = 0;
+        reg_G3_MTX_TRANS = dx;
+        reg_G3_MTX_TRANS = dy;
+        reg_G3_MTX_TRANS = 0;
         v6 = a0->mUnk_198[v1].mUnk_04;
         G3_Scale(a0->mUnk_198[v1].mUnk_00, v6, 0x1000);
         MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);

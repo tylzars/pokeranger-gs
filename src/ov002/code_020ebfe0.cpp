@@ -13,7 +13,19 @@
 #include "ov002/code_020ea8c0.h"
 #include "ov002/code_020e457c.h"
 
-// non-matching: size
+static inline s32 func_ov002_020ebfe0_mul(s32 a0, s32 a1) {
+    return MUL_FIXED12_ROUNDED(a0, a1);
+}
+
+static inline s32 func_ov002_020ebfe0_sin(u16 a0) {
+    return FX_SinCosTable_[(a0 >> 4) * 2];
+}
+
+static inline s32 func_ov002_020ebfe0_cos(u16 a0) {
+    return FX_SinCosTable_[(a0 >> 4) * 2 + 1];
+}
+
+// non-matching: regs, order
 void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov002_020ebfe0Y *a2,
                          struct Unkov002_020ebfe0X *a3, s32 a4, s32 a5, s32 a6) {
     struct Unkov002_020ebfe0W b8;
@@ -34,8 +46,8 @@ void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov00
     }
     if (v3 > a5) {
         u16 angle = FX_Atan2Idx(v2, v1);
-        s32 y = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2], a5);
-        s32 x = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2 + 1], a5);
+        s32 y = func_ov002_020ebfe0_mul(func_ov002_020ebfe0_sin(angle), a5);
+        s32 x = func_ov002_020ebfe0_mul(func_ov002_020ebfe0_cos(angle), a5);
         if (x == 0 && v1 != 0) {
             x = v1;
         }
@@ -45,17 +57,22 @@ void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov00
         *(Unk020031ac *) &b8 = Unk020031acB(a1->mUnk_00 + x, a1->mUnk_04 + y);
     }
     if (a6 == 1 && func_02003108(b8.mUnk_00 - a2->mUnk_00, b8.mUnk_04 - a2->mUnk_04) < a4) {
-        u16 angle = FX_Atan2Idx(b8.mUnk_04 - a1->mUnk_04, b8.mUnk_00 - a1->mUnk_00);
+        s32 distX = b8.mUnk_00;
+        distX -= a1->mUnk_00;
+        s32 distY = b8.mUnk_04;
+        distY -= a1->mUnk_04;
+        u16 angle = FX_Atan2Idx(distY, distX);
         u16 inv = -angle;
-        s32 dx = a2->mUnk_00 - a1->mUnk_00;
+        s32 sin = func_ov002_020ebfe0_sin(inv);
+        s32 cos = func_ov002_020ebfe0_cos(inv);
         s32 dy = a2->mUnk_04 - a1->mUnk_04;
-        s32 sin = FX_SinCosTable_[(inv >> 4) * 2];
-        s32 cos = FX_SinCosTable_[(inv >> 4) * 2 + 1];
-        s32 py = MUL_FIXED12_ROUNDED(sin, dx) + MUL_FIXED12_ROUNDED(cos, dy);
-        s32 h = FX_Sqrt(MUL_FIXED12_ROUNDED(a4, a4) - MUL_FIXED12_ROUNDED(py, py));
-        s32 r = MUL_FIXED12_ROUNDED(cos, dx) - MUL_FIXED12_ROUNDED(sin, dy) - h;
-        b8.mUnk_00 = a1->mUnk_00 + MUL_FIXED12_ROUNDED(r, FX_SinCosTable_[(angle >> 4) * 2 + 1]);
-        b8.mUnk_04 = a1->mUnk_04 + MUL_FIXED12_ROUNDED(r, FX_SinCosTable_[(angle >> 4) * 2]);
+        s32 dx = a2->mUnk_00;
+        dx -= a1->mUnk_00;
+        s32 py = func_ov002_020ebfe0_mul(sin, dx) + func_ov002_020ebfe0_mul(cos, dy);
+        s32 h = FX_Sqrt(func_ov002_020ebfe0_mul(a4, a4) - func_ov002_020ebfe0_mul(py, py));
+        s32 r = func_ov002_020ebfe0_mul(cos, dx) - func_ov002_020ebfe0_mul(sin, dy) - h;
+        b8.mUnk_00 = a1->mUnk_00 + func_ov002_020ebfe0_mul(r, func_ov002_020ebfe0_cos(angle));
+        b8.mUnk_04 = a1->mUnk_04 + func_ov002_020ebfe0_mul(r, func_ov002_020ebfe0_sin(angle));
     }
     a3->mUnk_00 = b8.mUnk_00;
     a3->mUnk_04 = b8.mUnk_04;
@@ -116,13 +133,8 @@ struct Unkov002_020e98a4_10 {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unkov002_020ec5d8_9 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov002_020ec2b4_9 {
-    /* 000 */ struct Unkov002_020ec5d8_9 mUnk_00[4];
+    /* 000 */ Unk020031ac mUnk_00[4];
     /* 020 */ u8 pad_20[0x4];
     /* 024 */ s32 mUnk_24;
     /* 028 */ s32 mUnk_28;
@@ -137,44 +149,28 @@ struct Unkov002_020ec2b4_9 {
     /* 114 */ s32 mUnk_114;
 };
 
-struct Unkov002_020ec3c4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-// non-matching: regs, order
 void func_ov002_020ec3c4(struct Unkov002_020ec2b4_9 *a0, struct Unkov002_020e98a4_10 *a1, struct Unkov002_020ebfe0Y *a2,
                          struct Unkov002_020ebfe0W *a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
     s32 v8;
     s32 v9;
     s32 v10;
     s32 v11;
     s32 v12;
     s32 v13;
-    s32 v14;
-    struct Unkov002_020ec3c4Z sp10;
-    u8 sp8[8];
 
-    v1 = a0->mUnk_104;
-    v2 = a0->mUnk_00[v1].mUnk_00;
-    if ((v3 = a1->mUnk_00 >> 0xc) == v2 >> 0xc) {
-        v4 = a0->mUnk_00[v1].mUnk_04;
-    }
-    if (v3 == v2 >> 0xc && a1->mUnk_04 >> 0xc == v4 >> 0xc && a0->mUnk_100 > 1) {
-        a0->mUnk_104 = (v1 + 1) & 0x1f;
+    s32 x = a1->mUnk_00 >> 0xc;
+    s32 y = a1->mUnk_04 >> 0xc;
+    if (x == a0->mUnk_00[a0->mUnk_104].mUnk_00 >> 0xc && y == a0->mUnk_00[a0->mUnk_104].mUnk_04 >> 0xc &&
+        a0->mUnk_100 > 1) {
+        a0->mUnk_104 = (a0->mUnk_104 + 1) & 0x1f;
         a0->mUnk_100 = a0->mUnk_100 - 1;
     }
     a3->mUnk_00 = a0->mUnk_00[a0->mUnk_104].mUnk_00;
     a3->mUnk_04 = a0->mUnk_00[a0->mUnk_104].mUnk_04;
-    v5 = a0->mUnk_104;
-    s32 v6 = a0->mUnk_00[v5].mUnk_00 - a1->mUnk_00;
-    s32 v7 = a0->mUnk_00[v5].mUnk_04 - a1->mUnk_04;
     v8 = FX_Atan2Idx(a2->mUnk_04 - a1->mUnk_04, a2->mUnk_00 - a1->mUnk_00) << 0x10;
+    Unk020031ac *next = &a0->mUnk_00[a0->mUnk_104];
+    s32 v6 = next->mUnk_00 - a1->mUnk_00;
+    s32 v7 = next->mUnk_04 - a1->mUnk_04;
     v9 = (s16) ((v8 >> 0x10) - (s16) FX_Atan2Idx(v7, v6));
     if (v9 < 0) {
         v9 = -v9;
@@ -191,9 +187,8 @@ void func_ov002_020ec3c4(struct Unkov002_020ec2b4_9 *a0, struct Unkov002_020e98a
             v13 = -v13;
         }
         if (v13 > 0x4000) {
-            v14 = a0->mUnk_00[v11].mUnk_04;
-            sp10.mUnk_00 = a0->mUnk_00[v11].mUnk_00;
-            sp10.mUnk_04 = v14;
+            Unk020031acB sp10 = a0->mUnk_00[v11];
+            u8 sp8[8];
             if (func_ov002_020eaec8((s32) &data_ov002_0212981c, (struct Unkov002_020eaec8Z *) a1,
                                     (struct Unkov002_020eaec8Y *) &sp10, (s32) 0x7000, (s32) sp8, (s32) 1) == 0) {
                 a0->mUnk_100 = a0->mUnk_100 - ((v11 - a0->mUnk_104 + 0x20) & 0x1f);

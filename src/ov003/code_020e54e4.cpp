@@ -37,7 +37,6 @@ struct Unkov003_020e54e4R {
     /* 44 */ s32 mUnk_44;
 };
 
-// non-matching: regs, sched
 s32 func_ov003_020e54e4(s32 a0, s32 a1) {
     struct Unkov003_020e54e4R *line = (struct Unkov003_020e54e4R *) a0;
     s32 v1;
@@ -50,7 +49,7 @@ s32 func_ov003_020e54e4(s32 a0, s32 a1) {
         }
         if (func_ov003_020e5194(*(struct Sg5_ *) a1, line->mUnk_20[v4]) != 0) {
             line->mUnk_40 = v1;
-            line->mUnk_44 = line->mUnk_08 - v1 - 1;
+            line->mUnk_44 = line->mUnk_08 - line->mUnk_40 - 1;
             return 1;
         }
     }
@@ -183,7 +182,6 @@ void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
     ((CLineBase *) this)->func_v5(mUnk_44);
 }
 
-// non-matching: size
 s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
     struct Unk020139a0B b0;
     struct Unkov003_020de9c0 b1;
@@ -222,16 +220,21 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         v1 = (s32) (((s64) (a1 - b1.mUnk_00) << 12) / v3);
         v2 = (s32) (((s64) (a2 - b1.mUnk_04) << 12) / v3);
         v6 = (s32) (((s64) v3 << 12) / 0x8000) >> 12;
-        for (s32 i = 0; i < v6; i++) {
-            while (mUnk_10 + 0x8000 > mUnk_50) {
-                ((CLineBase *) this)->func_v5(1);
-                if (mUnk_60 != 0) {
-                    ((CCaptureStylerLine *) mUnk_60)->mUnk_60 = 0;
-                    mUnk_60 = 0;
+        s32 i = 0;
+        if (i < v6) {
+            s32 stepY = MUL_FIXED12_ROUNDED(v2, 0x8000);
+            s32 stepX = MUL_FIXED12_ROUNDED(v1, 0x8000);
+            for (; i < v6; i++) {
+                while (mUnk_10 + 0x8000 > mUnk_50) {
+                    ((CLineBase *) this)->func_v5(1);
+                    if (mUnk_60 != 0) {
+                        ((CCaptureStylerLine *) mUnk_60)->mUnk_60 = 0;
+                        mUnk_60 = 0;
+                    }
                 }
+                func_02052988((struct Unk020139a0B *) &b1);
+                func_v4(b1.mUnk_00 + stepX, b1.mUnk_04 + stepY);
             }
-            func_02052988((struct Unk020139a0B *) &b1);
-            func_v4(b1.mUnk_00 + MUL_FIXED12_ROUNDED(v1, 0x8000), b1.mUnk_04 + MUL_FIXED12_ROUNDED(v2, 0x8000));
         }
         return v6;
     }

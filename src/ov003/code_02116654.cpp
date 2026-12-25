@@ -1559,18 +1559,11 @@ struct Unkov003_0211e228 *data_ov003_0211e228;
 static inline s32 Mul12_(s32 a) {
     return (s32) ((((s64) a << 12) + 0x800) >> 12);
 }
-// non-matching: regs, order
 void CSkyCapturePokemon::func_v2(s32 a1) {
     s32 *v2;
     s32 v3;
     s32 v4;
     s32 v7;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
     s32 v1 __attribute__((aligned(4))) = mUnk_4000;
     if ((v1 & 4) != 0) {
         v2 = mUnk_1c;
@@ -1588,13 +1581,12 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
         if (mUnk_3ffc == 0) {
             v4 = data_020b6468.func_02023648(0xf2);
             Unk020031ac *pos = func_v11();
-            const s32 px = pos->mUnk_00, py = pos->mUnk_04;
-            Unk020031ac from;
-            from.mUnk_00 = px - 0x100000;
-            from.mUnk_04 = py + 0x18000;
+            Unk020031ac from = *pos;
+            from.mUnk_00 -= 0x100000;
+            from.mUnk_04 += 0x18000;
             ((UnkStruct_020287f4 *) (((struct Unk020b6468_4 *) &data_020b6468)))
                 ->func_02025dfc(0xf2, v4, (void *) &from);
-            data_020b6468.func_02025e2c(0xf2, v4, 0x800);
+            ((UnkStruct_020287f4 *) (((struct Unk020b6468_4 *) &data_020b6468)))->func_02025e2c(0xf2, v4, 0x800);
         }
         v7 = mUnk_3ffc + 1;
         mUnk_3ffc = v7;
@@ -1627,31 +1619,30 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     Unk020031ac *pos = func_v11();
     s32 v11 = pos->mUnk_00;
     s32 v12 = pos->mUnk_04;
-    u8 sp8[8];
-    *(s32 *) ((u8 *) sp8) = v11;
-    *(s32 *) ((u8 *) sp8 + 4) = v12;
-    u8 sp0[8];
-    *(s32 *) ((u8 *) sp0) = 0x80000 - v11;
-    *(s32 *) ((u8 *) sp0 + 4) = 0x60000 - v12;
-    if (func_020031ac((struct Unk020031ac *) sp0) <= 0x1000) {
-        *(s32 *) ((u8 *) sp8) = 0x80000;
-        *(s32 *) ((u8 *) sp8 + 4) = 0x60000;
+    Unk020031ac to;
+    to.mUnk_00 = v11;
+    to.mUnk_04 = v12;
+    Unk020031ac delta;
+    delta.mUnk_00 = 0x80000 - v11;
+    delta.mUnk_04 = 0x60000 - v12;
+    if (func_020031ac(&delta) <= 0x1000) {
+        to.mUnk_00 = 0x80000;
+        to.mUnk_04 = 0x60000;
     } else {
-        v13 = FX_Atan2Idx(*(s32 *) ((u8 *) sp0 + 4), *(s32 *) ((u8 *) sp0)) >> 4 << 1;
-        v14 = *(s16 *) ((u8 *) ((struct Unk0209cb44_4 *) &FX_SinCosTable_) + (v13 + 1 << 1));
-        v15 = (*(s16 *) ((u8 *) ((struct Unk0209cb44_4 *) &FX_SinCosTable_) + (v13 << 1))) * 4096;
-        v16 = *(s32 *) ((u8 *) sp8 + 4) + ((s32) (((s64) v15 + 0x800) >> 12));
-        *(s32 *) ((u8 *) sp8) += (s32) (((s64) v14 * 0x1000 + 0x800) >> 12);
-        *(s32 *) ((u8 *) sp8 + 4) = v16;
+        s32 idx = FX_Atan2Idx(delta.mUnk_04, delta.mUnk_00) >> 4 << 1;
+        s32 x = to.mUnk_00 + (s32) ((((s64) FX_SinCosTable_[idx + 1] << 12) + 0x800) >> 12);
+        s32 y = to.mUnk_04 + (s32) ((((s64) FX_SinCosTable_[idx] << 12) + 0x800) >> 12);
+        to.mUnk_00 = x;
+        to.mUnk_04 = y;
     }
     if (func_v14() == 0) {
-        v17 = *(s32 *) ((u8 *) sp8 + 4);
-        v18 = *(s32 *) ((u8 *) sp8);
+        s32 y = to.mUnk_04;
+        s32 x = to.mUnk_00;
         mUnk_b0.mUnk_00 = 1;
-        mUnk_b0.mUnk_14 = v18;
-        mUnk_b0.mUnk_18 = v17;
+        mUnk_b0.mUnk_14 = x;
+        mUnk_b0.mUnk_18 = y;
     } else {
-        func_v10((Unk020031ac *) sp8);
+        func_v10(&to);
     }
     ::func_02010a04(this, 0, 0);
 }
