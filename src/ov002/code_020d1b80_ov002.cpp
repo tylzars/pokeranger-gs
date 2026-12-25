@@ -11,7 +11,7 @@
 #include "main/code_0200da64.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_020646d4.h"
-#include "registers.h"
+#include "gx_inlines.h"
 
 s32 func_ov002_020d1b80(s32 a0) {
     if (a0 != 0) {
@@ -34,10 +34,10 @@ void CFieldScene::func_v9() {
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     func_02073f6c(0x100);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
+    GX_SetVisiblePlane(0x3);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_02009db0((s32 *) (&data_020aa7a0));
     func_020094f8(0, 3);

@@ -30,6 +30,7 @@
 #include "ov007/code_020d1ebc.h"
 #include "main/code_0200148c.h"
 #include "main/code_0202068c.h"
+#include "g3_inlines.h"
 
 struct Unkov007_020d12a4Z {
     /* 00 */ s32 pad_00[5];
@@ -213,7 +214,7 @@ void CSignScene::func_v3() {
     func_0200ce88((struct Unk0200ce64 *) (&data_020ab4a0));
     G3X_Reset();
     func_0200cf88((struct Unk0200ce64 *) (&data_020ab4a0));
-    *(volatile s32 *) 0x4000444 = 0;
+    G3_PushMtx();
     v1 = &mUnk_5a24;
     v1->func_v3();
     func_02020b80((struct Unk02020b80_2 *) &mUnk_10);
@@ -222,8 +223,8 @@ void CSignScene::func_v3() {
     data_020b7b38.func_02041d28();
     func_0200cf7c((struct Unk0200ce64 *) (&data_020ab4a0));
     func_0200d018((struct Unk0200ce64 *) (&data_020ab4a0));
-    *(volatile s32 *) 0x4000448 = 1;
-    *(volatile s32 *) 0x4000540 = 1;
+    G3_PopMtx(1);
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CSignScene::func_v5() {}

@@ -16,6 +16,7 @@
 #include "main/code_0205d0e8.h"
 #include "main/code_0205ea50.h"
 #include "ov008/code_020d00c0.h"
+#include "gx_inlines.h"
 
 void CBrowserScene::func_ov008_020d34b0() {
     s32 v1;
@@ -56,7 +57,7 @@ void func_ov008_020d369c(s32 a0) {
     s32 v2;
 
     v1 = &data_020aa770;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1a00;
+    GX_SetVisiblePlane(0x1a);
     func_02016878((struct Unk02016750 *) (a0 + 0x2c), 0, 0xd, 0);
     func_02016750((struct Unk02016750 *) (a0 + 0x2c), 0, 0xd,
                   (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x1000105, 2), 0x28, 1, 3, 1, 0);
@@ -104,7 +105,7 @@ void func_ov008_020d37f0(s32 a0) {
 void func_ov008_020d39b8(CBrowserScene *a0) {
     s32 v1;
 
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1a00;
+    GX_SetVisiblePlane(0x1a);
     ((UnkStruct_02016094 *) &a0->mUnk_2c)->func_02016878(0, 0xd, 0);
     ((UnkStruct_02016094 *) &a0->mUnk_2c)
         ->func_02016750(
@@ -163,7 +164,7 @@ void func_ov008_020d3b20(s32 a0) {
 void CBrowserScene::func_ov008_020d3d0c() {
     s32 v1;
 
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1a00;
+    GX_SetVisiblePlane(0x1a);
     ((UnkStruct_02016094 *) &mUnk_2c)->func_02016878(0, 0xd, 0);
     ((UnkStruct_02016094 *) &mUnk_2c)
         ->func_02016750(

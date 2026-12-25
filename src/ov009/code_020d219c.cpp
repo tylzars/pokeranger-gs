@@ -13,7 +13,6 @@
 #include "main/code_0201ab68.h"
 #include "main/code_0203e6e4.h"
 #include "ov009/code_020d00c0_ov009.h"
-#include "registers.h"
 #include "main/code_0205c000.h"
 #include "code_02076ecc.h"
 #include "unk_virtuals.h"
@@ -136,6 +135,7 @@ extern s32 data_ov009_020d33c0[];
 extern s32 data_ov009_020d3fd4[];
 
 #include "main/code_0205c3a4.h"
+#include "gx_inlines.h"
 void func_ov009_020d2580(struct Unkov009_020d2580Z *a0) {
     s32 v1;
 
@@ -179,7 +179,7 @@ void func_ov009_020d26d0(struct Unkov009_020d26d0 *a0) {
     v1 = &data_020aa770;
     a0->mUnk_23e8 = func_02017988((struct Unk02016c84Y *) a0->mUnk_20, 0, 0);
     func_020177e0(a0->mUnk_20, 0, 0, 0, 0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+    GX_SetVisiblePlane(0x19);
     func_02016878((struct Unk02016750 *) a0->mUnk_20, 0, 0xa, 0);
     func_02016878((struct Unk02016750 *) a0->mUnk_20, 0, 0xb, 0);
     func_02016878((struct Unk02016750 *) a0->mUnk_20, 0, 0xc, 0);

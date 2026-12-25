@@ -22,6 +22,7 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 #include "main/code_0205c000.h"
+#include "gx_inlines.h"
 
 struct Unk02022610;
 s32 func_02022664(struct Unk02022610 *a0, s32 a1);
@@ -170,7 +171,7 @@ void CFieldUpperTarget::func_v3() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     func_02009e64((struct Unk02009e34 *) sp1c, 4);
     sp0.func_02009e6c_inline();
     sp0.mUnk_00 = 2;
@@ -207,7 +208,7 @@ void CFieldUpperTarget::func_v3() {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1b00;
+    GXS_SetVisiblePlane(0x1b);
     func_02009e60(sp1c);
 }
 

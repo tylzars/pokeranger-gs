@@ -23,8 +23,8 @@
 #include "main/code_02020bd4.h"
 #include "unk_virtuals.h"
 #include "main/code_02010000.h"
-#include "registers.h"
 #include "ov003/code_02113810.h"
+#include "g3_inlines.h"
 
 const s16 data_ov003_0211983c[4] = {7, 7, 6, 4};
 
@@ -196,12 +196,10 @@ s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CActor *v1;
     s32 v3;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_0c;
     v3 = v1->func_v11()->mUnk_04 >> 0xc;
-    reg_G3_MTX_TRANS = (mUnk_0c->func_v11()->mUnk_00 >> 0xc) + 4;
-    reg_G3_MTX_TRANS = v3 + 8;
-    reg_G3_MTX_TRANS = a1 + 1;
+    G3_Translate((mUnk_0c->func_v11()->mUnk_00 >> 0xc) + 4, v3 + 8, a1 + 1);
     return 1;
 }
 
@@ -227,29 +225,27 @@ void CSkyObjMessage::CDrawWindow::func_v3(IDrawableListener *a1) {
     reg_G3_COLOR = 0;
     s16 w = ((struct Unkov003_02115bac *) mUnk_0c)->mUnk_22c - 8;
 
-    reg_G3_BEGIN_VTXS = 1;
+    G3_Begin(1);
     func_ov003_02115f94_inline2(0, -8, 0);
     func_ov003_02115f94_inline(w, -8);
     func_ov003_02115f94_inline(w, 8);
     func_ov003_02115f94_inline(0, 8);
-    reg_G3_END_VTXS = 0;
-    reg_G3_BEGIN_VTXS = 1;
+    G3_End();
+    G3_Begin(1);
     for (s32 i = 0; i < 4; i++) {
         s16 t = data_ov003_0211983c[i];
 
         func_ov003_02115f94_inline3(-i, -t, -(i + 1), t);
     }
-    reg_G3_END_VTXS = 0;
-    reg_G3_MTX_TRANS = w;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_BEGIN_VTXS = 1;
+    G3_End();
+    G3_Translate(w, 0, 0);
+    G3_Begin(1);
     for (s32 i = 0; i < 4; i++) {
         s16 t = data_ov003_0211983c[i];
 
         func_ov003_02115f94_inline3(i, -t, i + 1, t);
     }
-    reg_G3_END_VTXS = 0;
+    G3_End();
 }
 
 void CSkyObjMessage::func_v7() {

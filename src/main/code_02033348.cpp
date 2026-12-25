@@ -16,6 +16,7 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 const u8 data_0209c0dc[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
 const u8 data_0209c0e6[10] = {1, 0, 0, 0, 0, 0, 0, 4, 0, 0x10};
@@ -477,19 +478,15 @@ void CEnvEffectPrimTri::func_v3(IDrawableListener *a1) {
     if (a0->mUnk_10 != 1) {
         return;
     }
-    *(volatile s32 *) 0x4000440 = 1;
+    G3_MtxMode(1);
     MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
+    G3_MtxMode(3);
+    G3_Identity();
     v1 = a0->mUnk_f8;
-    *(volatile s32 *) 0x400046c = a0->mUnk_f4;
-    *(volatile s32 *) 0x400046c = v1;
-    *(volatile s32 *) 0x400046c = 0;
+    G3_Scale(a0->mUnk_f4, v1, 0);
     v2 = a0->mUnk_100;
-    *(volatile s32 *) 0x4000470 = a0->mUnk_fc;
-    *(volatile s32 *) 0x4000470 = v2;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    G3_Translate(a0->mUnk_fc, v2, 0);
+    G3_MtxMode(1);
     MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
     if (!a1) {
         return;
@@ -653,17 +650,15 @@ void CEnvEffectFilterBase::func_v3(IDrawableListener *a1) {
     s32 v1;
 
     MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_MtxMode(1);
     v1 = a0->mUnk_8c;
-    *(volatile s32 *) 0x4000470 = a0->mUnk_88;
-    *(volatile s32 *) 0x4000470 = v1;
-    *(volatile s32 *) 0x4000470 = 0;
+    G3_Translate(a0->mUnk_88, v1, 0);
     MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_MtxMode(1);
     if (!a1) {
         return;
     }

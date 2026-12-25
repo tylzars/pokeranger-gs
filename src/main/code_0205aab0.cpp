@@ -16,6 +16,7 @@
 #include "main/code_0205b768.h"
 #include "code_02074bf8.h"
 #include "main/code_020596a0.h"
+#include "g3_inlines.h"
 
 struct Unk020a20ec_23 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -1232,10 +1233,8 @@ void func_0205b624(struct Unk0205b624 *a0) {
 }
 
 s32 CPlayerMapLocation::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    *(volatile s32 *) 0x4000450 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    G3_RestoreMtx(0);
+    G3_Translate(0, 0, a1 + 1);
     return mUnk_51c;
 }
 

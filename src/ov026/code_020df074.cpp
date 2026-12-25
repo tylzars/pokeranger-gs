@@ -15,6 +15,7 @@
 #include "main/code_0205ea50.h"
 #include "main/code_0205c000.h"
 #include "code_02079d64.h"
+#include "gx_inlines.h"
 
 s32 CMultiPlayQuestExperience::func_ov026_020df074() {
     s32 v1;
@@ -99,10 +100,10 @@ void CMultiPlayQuestExperience::func_ov026_020df284() {
 
 void CMultiPlayQuestExperience::func_ov026_020df2a4() {
     if (mUnk_10 == 0) {
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1800;
+        GX_SetVisiblePlane(0x18);
         return;
     }
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1800;
+    GXS_SetVisiblePlane(0x18);
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df2e4() {

@@ -23,7 +23,7 @@
 s32 CCaptureDeltaChargePoint::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_10;
     G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
     G3_Scale(0x1000, 0x800, 0x1000);
@@ -342,7 +342,7 @@ void func_ov003_020e7448(struct Unk0200cef8 *a0) {
 }
 
 s32 CCaptureCircle::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return 1;
 }
@@ -497,7 +497,7 @@ void func_ov003_020e78f4(void *a0) {
 }
 
 s32 CCaptureDeltaLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
     return 1;
 }

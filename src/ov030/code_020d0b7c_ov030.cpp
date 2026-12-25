@@ -27,8 +27,8 @@
 #include "ov030/code_020d226c.h"
 #include "ov030/code_020d4640_ov030.h"
 #include "ov030/code_020d5294_ov030.h"
-#include "registers.h"
 #include "main/code_020218b4.h"
+#include "gx_inlines.h"
 
 struct Unkov030_020d1564Y *data_ov030_020d5e20;
 
@@ -70,7 +70,7 @@ void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
+    GX_SetVisiblePlane(0x3);
     func_ov030_020d08a8((Unkov030_020d05e0 *) data_ov030_020d5e20, 0x100010c);
     mUnk_08 = 0;
     mUnk_1b1f0 = a1->mUnk_94;
@@ -240,8 +240,8 @@ void CSignMemoListState::func_v5(struct Unkov030_020d05e0 *a1) {
     func_0200650c((struct Unk020064c4_2 *) ((struct Unk0200650cZ *) &mUnk_1acc0));
     func_0200650c((struct Unk020064c4_2 *) ((struct Unk0200650cZ *) &mUnk_1ad0c));
     func_ov030_020d1840(&mUnk_1ad58);
-    *(volatile s32 *) 0x4000014 = 0;
-    *(volatile s32 *) 0x4000018 = 0;
+    reg_G2_BG1OFS = 0;
+    reg_G2_BG2OFS = 0;
 }
 
 struct Unk020d1480Pos {
@@ -270,7 +270,7 @@ void CSignMemoListState::func_v3() {
         if (mUnk_1adb0[v7].mUnk_00 == 1) {
             struct Unk02013730 *v5 = &mUnk_1adb0[v7].mUnk_8c;
             Unk020d1480Pos pos = *(Unk020d1480Pos *) &v5->mUnk_04;
-            func_0200b91c(&mUnk_1adb0[v7].mUnk_04, *(volatile s32 *) 0x4000000 & 0x300010, h, &pos);
+            func_0200b91c(&mUnk_1adb0[v7].mUnk_04, reg_GX_DISPCNT & 0x300010, h, &pos);
         }
     }
 }
@@ -278,24 +278,24 @@ void CSignMemoListState::func_v3() {
 void CSignMemoListState::func_v4() {
     s32 v1;
 
-    v1 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+    v1 = GX_GetVisiblePlane();
     if (((struct Unkov030_020d5e30 *) &data_ov030_020d5e30)->mUnk_90 != 0) {
         v1 &= ~0x18;
         reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208 | 0x8000;
         if (mUnk_1b1f0 < mUnk_1b1ec) {
-            *(volatile s32 *) 0x4000014 = 0;
+            reg_G2_BG1OFS = 0;
         } else {
-            *(volatile s32 *) 0x4000014 = 0x1000000;
+            reg_G2_BG1OFS = 0x1000000;
         }
-        *(volatile s32 *) 0x4000018 = 0;
+        reg_G2_BG2OFS = 0;
     } else {
         reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4 | 0x8000;
         struct Unk020d1480Pos pos = *(struct Unk020d1480Pos *) &mUnk_1b1ac.mUnk_04;
-        *(volatile s32 *) 0x4000014 = 0x1ff0000 & (-pos.y >> 0xc) - 0x28 << 0x10;
-        *(volatile s32 *) 0x4000018 = 0x100;
+        reg_G2_BG1OFS = 0x1ff0000 & (-pos.y >> 0xc) - 0x28 << 0x10;
+        reg_G2_BG2OFS = 0x100;
         v1 |= 0x18;
     }
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (v1 << 8);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v1 << 8);
 }
 
 struct Unkov030_020d1564Y_2 {

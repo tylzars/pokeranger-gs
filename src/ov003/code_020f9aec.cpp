@@ -24,6 +24,7 @@
 #include "ov003/code_020f8eac.h"
 #include "main/code_0206149c.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 char data_ov003_0211c2c4[12] = "%s%s%s%s%s";
 char data_ov003_0211c2d0[4] = " ";
@@ -218,31 +219,29 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
 }
 
 s32 CCaptureBeforeState::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    *(volatile s32 *) 0x4000450 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    G3_RestoreMtx(0);
+    G3_Translate(0, 0, a1 + 1);
     return 1;
 }
 
 void CCaptureBeforeState::func_v3(IDrawableListener *a1) {
-    *(volatile s32 *) 0x40004a8 = 0;
-    *(volatile s32 *) 0x40004a4 = 0x1f00c0;
-    *(volatile s32 *) 0x4000480 = 0;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x4000494 = (u16) (s16) mUnk_70 << 0x10;
-    *(volatile s32 *) 0x4000494 = (u16) (s16) mUnk_70 << 0x10 | 0x100;
-    *(volatile s32 *) 0x4000494 = 0x100;
-    *(volatile s32 *) 0x4000504 = 0;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x400048c = (u16) (s16) (0xc0 - mUnk_70) << 0x10;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x4000494 = 0xc00000;
-    *(volatile s32 *) 0x4000494 = 0xc00100;
-    *(volatile s32 *) 0x4000494 = (u16) (s16) (0xc0 - mUnk_70) << 0x10 | 0x100;
-    *(volatile s32 *) 0x4000504 = 0;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_POLYGON_ATTR = 0x1f00c0;
+    reg_G3_COLOR = 0;
+    G3_Begin(1);
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = (u16) (s16) mUnk_70 << 0x10;
+    reg_G3_VTX_XY = (u16) (s16) mUnk_70 << 0x10 | 0x100;
+    reg_G3_VTX_XY = 0x100;
+    G3_End();
+    G3_Begin(1);
+    reg_G3_VTX_16 = (u16) (s16) (0xc0 - mUnk_70) << 0x10;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = 0xc00000;
+    reg_G3_VTX_XY = 0xc00100;
+    reg_G3_VTX_XY = (u16) (s16) (0xc0 - mUnk_70) << 0x10 | 0x100;
+    G3_End();
     if (a1 != 0) {
         ((UnkStruct_020a29a4B *) a1)->func_v0();
     }

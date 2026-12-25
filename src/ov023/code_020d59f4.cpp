@@ -17,8 +17,9 @@
 #include "code_02074484.h"
 #include "unk_virtuals.h"
 #include "main/code_0200c14c.h"
-#include "registers.h"
 #include "main/code_02010000.h"
+#include "gx_inlines.h"
+#include "g3_inlines.h"
 
 const u8 data_ov023_020d8884[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 const u8 data_ov023_020d889c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};
@@ -241,14 +242,12 @@ s32 CWaterActor::CDrawBlur::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v2;
     s32 v3;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v2 = a0->mUnk_18->mUnk_04;
     v1 = v2;
     v1 += v2 * a0->mUnk_118;
     v3 = a0->mUnk_14;
-    reg_G3_MTX_TRANS = a0->mUnk_10;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = a1 + v1;
+    G3_Translate(a0->mUnk_10, v3, a1 + v1);
     return v1;
 }
 
@@ -262,9 +261,7 @@ public:
 };
 
 static inline void func_ov023_020d5d88_inline(s32 a0, s32 a1, s32 a2) {
-    reg_G3_MTX_TRANS = a0;
-    reg_G3_MTX_TRANS = a1;
-    reg_G3_MTX_TRANS = a2;
+    G3_Translate(a0, a1, a2);
 }
 
 struct Unkov023_020d5d88 {
@@ -300,7 +297,7 @@ void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
     }
     for (i = 1; i < a0->mUnk_118; i++) {
         if (a0->mUnk_10[i].mUnk_0c != 0) {
-            reg_G3_MTX_RESTORE = 0;
+            G3_RestoreMtx(0);
             func_ov023_020d5d88_inline(a0->mUnk_10[i].mUnk_00, a0->mUnk_10[i].mUnk_04,
                                        -i * a0->mUnk_10[i].mUnk_08->mUnk_04);
             v2 = (Unk020031ac *) data_020ab224;
@@ -491,8 +488,8 @@ void func_ov023_020d6160(struct Unkov023_020d6160 *a0, s32 a1, s32 a2, s32 a3) {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    t5 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8 | (1 << a1);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | t5 << 8;
+    t5 = GX_GetVisiblePlane() | (1 << a1);
+    GX_SetVisiblePlane(t5);
 }
 
 void func_ov023_020d63bc(struct Unkov023_020d63bc *a0, s32 a1, s32 a2) {

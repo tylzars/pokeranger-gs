@@ -22,14 +22,13 @@
 #include "main/code_0205ea50.h"
 #include "ov026/code_020de3ec.h"
 #include "ov026/code_020df074.h"
-#include "registers.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02011414.h"
 #include "main/code_02012fe8.h"
+#include "gx_inlines.h"
 
 char data_ov026_020e6bd0[8] = "%s%s%s";
 char data_ov026_020e6bd8[4] = " ";
@@ -103,14 +102,14 @@ void CMultiPlayQuestFailureScene::func_v16() {
     GX_SetBankForBG(2);
     func_02073708(0x10);
     GX_SetBankForLCDC(0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     GX_SetBankForSubBG(0x180);
     func_02073f6c(8);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
 }
 
 void CMultiPlayQuestFailureScene::func_v21() {
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
+    GXS_SetVisiblePlane(0x18);
 }
 
 static inline BOOL func_ov026_020dff28_inline(u32 a) {
@@ -208,7 +207,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
     s32 v1;
     s32 *v2;
 
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+    GX_SetVisiblePlane(0x19);
     if (mUnk_23c4 != NULL) {
         delete mUnk_23c4;
         mUnk_23c4 = NULL;

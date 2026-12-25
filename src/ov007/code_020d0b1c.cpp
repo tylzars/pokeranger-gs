@@ -5,12 +5,12 @@
 #include "main/code_0205c000.h"
 #include "main/code_0205f000.h"
 #include "ov016/code_020d0b0c.h"
-#include "registers.h"
 #include "main/code_0201c47c.h"
 #include "main/code_02022580.h"
 #include "main/code_0205dd9c.h"
 #include "main/code_0205ea50.h"
 #include "main/code_0203e000.h"
+#include "gx_inlines.h"
 
 s32 CSignScene::func_v2() {
     struct Unk02001d9c *p = data_020aa19c.func_02001d9c();
@@ -119,9 +119,9 @@ s32 CSignScene::func_v2() {
         }
         if (mUnk_5904 == 110) {
             if (func_ov007_020d1898(mUnk_58f8) != -1) {
-                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x900;
+                GX_SetVisiblePlane(0x9);
             } else {
-                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
+                GX_SetVisiblePlane(0x1);
             }
             data_020b61b0.func_020224f0(0, 10, 2);
             mUnk_5a58 = 0;

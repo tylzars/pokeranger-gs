@@ -19,8 +19,8 @@
 #include "unk_virtuals.h"
 #include "ov003/code_020d0c58.h"
 #include "code_02079d64.h"
-#include "registers.h"
 #include "main/code_0206149c.h"
+#include "gx_inlines.h"
 
 class CCaptureContext *data_ov003_0211dde0;
 
@@ -83,7 +83,7 @@ void func_ov003_020d01a4(void *a0) {
 
     GX_SetGraphicsMode(1, 0, 1);
     ((s32(*)(...)) func_02073708)(0x10);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     ((s32(*)(...)) GX_SetBankForBG)(0x20);
     ((s32(*)(...)) func_02009e34)(sp20);
     ((s32(*)(...)) func_02009e64)(sp20, 1);
@@ -97,14 +97,14 @@ void func_ov003_020d01a4(void *a0) {
     sp4.mUnk_04 = 2;
     sp4.mUnk_08 = 6;
     func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1300;
+    GX_SetVisiblePlane(0x13);
     ((s32(*)(...)) func_020094f8)(0, 3);
     ((s32(*)(...)) func_020094f8)(1, 2);
     ((s32(*)(...)) func_020094f8)(2, 1);
     ((s32(*)(...)) func_020094f8)(3, 0);
     reg_G2_BLDCNT = 0;
     ((s32(*)(...)) G3X_SetClearColor)(0, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_02009db0(((s32 *) &data_020aa7a0));
     func_02009e60(sp20);

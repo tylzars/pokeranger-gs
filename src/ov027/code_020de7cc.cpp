@@ -196,5 +196,5 @@ void CMultiPlayMenuScene::func_ov027_020deae8() {
 void CRangerNetScene::func_ov027_020dec10() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
 }

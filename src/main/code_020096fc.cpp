@@ -9,7 +9,6 @@
 #include "main/code_02000b98.h"
 #include "main/code_0200c14c.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 #include "code_02073038.h"
 #include "code_02074f54.h"
 #include "memory_arena_bounds_and_init.h"
@@ -21,6 +20,7 @@
 #include "main/code_020096d4.h"
 #include "main/code_0200956c.h"
 #include "main/code_02009488.h"
+#include "gx_inlines.h"
 
 void func_020096fc(s32 a0, s32 a1) {
     reg_G2S_DB_BG0OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
@@ -122,8 +122,8 @@ void func_0200998c(s32 *a0) {
     GXx_SetMasterBrightness_((vu16 *) 0x400106c, 0x10);
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 | 0x800000;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x800000;
+    reg_GX_DISPCNT = reg_GX_DISPCNT | 0x800000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
     *a0 = (s32) OS_AllocFromArenaLo((OSArenaId) 4, (u32) 0xc00, (u32) 4);
     func_02069250((void *) (*a0), 0xc0);
     func_0200bf90((struct Unk020ab014 *) ((Unk020ab014 *) &data_020ab014), 0xf);
@@ -161,12 +161,12 @@ s32 func_02009aa0(s32 *a0) {
     *(vu16 *) 0x4001044 = 0xc0;
     *(vu16 *) 0x4001042 = v1;
     *(vu16 *) 0x4001046 = 0xc0;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
+    GXS_SetVisibleWnd(0);
     *(vu16 *) 0x4000040 = v1;
     *(vu16 *) 0x4000044 = 0xc0;
     *(vu16 *) 0x4000042 = v1;
     *(vu16 *) 0x4000046 = 0xc0;
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
+    GX_SetVisibleWnd(0);
     do {
         for (v2 = 0; v2 < 4; v2++) {
             v3 = ((s32(*)(...)) func_020097c4)((v1 << 2) | v2, 0, 0);

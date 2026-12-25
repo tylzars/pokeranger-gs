@@ -14,6 +14,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
 #include "main/code_02013b3c.h"
+#include "g3_inlines.h"
 
 struct Unk0203b5f8 {
     /* 000 */ u8 pad_000[0x1c];
@@ -505,15 +506,11 @@ static inline s32 FX_Mul_inline(s32 x, s32 y) {
 }
 
 static inline void TranslateMtx_inline(s32 x, s32 y, s32 z) {
-    *(volatile s32 *) 0x4000470 = x;
-    *(volatile s32 *) 0x4000470 = y;
-    *(volatile s32 *) 0x4000470 = z;
+    G3_Translate(x, y, z);
 }
 
 static inline void ScaleMtx_inline(s32 x, s32 y, s32 z) {
-    *(volatile s32 *) 0x400046c = x;
-    *(volatile s32 *) 0x400046c = y;
-    *(volatile s32 *) 0x400046c = z;
+    G3_Scale(x, y, z);
 }
 
 void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
@@ -527,9 +524,9 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
         *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
         v7 = FX_Mul_inline(a0->mUnk_98 * 0x1000, a0->mUnk_1c4) >> 12;
         v8 = FX_Mul_inline(a0->mUnk_9a * 0x1000, a0->mUnk_1c8) >> 12;
         TranslateMtx_inline(a0->mUnk_88, a0->mUnk_8c, 0);
@@ -544,9 +541,9 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
         TranslateMtx_inline(-v7, -v8, 0);
         ScaleMtx_inline(a0->mUnk_1c4, a0->mUnk_1c8, 0x1000);
         MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
         *(vu16 *) 0x4000060 = *(vu16 *) 0x4000060 & 0xcfef;
     }
     if (!a1) {

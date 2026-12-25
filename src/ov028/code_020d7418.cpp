@@ -363,7 +363,7 @@ void CDemoLine::func_ov028_020d7c40() {
 s32 CDemoLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     G3_Translate(0x80, 0x60, a1 + 1);
     v1 = mUnk_a18;
     G3_Scale(v1, v1, 0x1000);

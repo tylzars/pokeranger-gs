@@ -25,6 +25,7 @@
 #include "ov003/code_020d8cc8_ov003.h"
 #include "main/code_02019218.h"
 #include "ov003/code_020d68d4.h"
+#include "gx_inlines.h"
 
 struct Unkov003_020d74a0B {
     /* 00 */ s32 mUnk_00;
@@ -296,9 +297,9 @@ void CCaptureUpperResultScreen::func_v3() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     func_02073708(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     func_02009e64((struct Unk02009e34 *) sp1c, 5);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
@@ -310,7 +311,7 @@ void CCaptureUpperResultScreen::func_v3() {
     func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
     func_020094f8(4, 0);
     func_020094f8(5, 3);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1200;
+    GXS_SetVisiblePlane(0x12);
     func_02009e60((u8 *) sp1c);
 }
 

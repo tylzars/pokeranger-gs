@@ -7,7 +7,6 @@
 #include "main/code_02022580.h"
 #include "main/code_02045bb4.h"
 #include "main/code_0204d88c.h"
-#include "registers.h"
 #include "main/code_020422a4.h"
 #include "main/code_0201071c.h"
 #include "main/code_0200e724.h"
@@ -21,6 +20,7 @@
 #include "main/code_02009488.h"
 #include "os_reset.h"
 #include "main/code_0205f000.h"
+#include "gx_inlines.h"
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
@@ -595,7 +595,7 @@ void CCommuFieldUpperNormal::func_v1() {
     GXS_SetGraphicsMode(0);
     ((s32(*)(...)) GX_SetBankForSubBG)(0x80);
     ((s32(*)(...)) func_02073f6c)(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     ((s32(*)(...)) func_02009e34)(sp1c);
     ((s32(*)(...)) func_02009e64)(sp1c, 4);
     sp0.mUnk_08 = 7;
@@ -638,7 +638,7 @@ void CCommuFieldUpperNormal::func_v1() {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1f00;
+    GXS_SetVisiblePlane(0x1f);
     OS_WaitVBlankIntr();
     func_02009e60(sp1c);
 }
@@ -651,7 +651,7 @@ void CCommuFieldUpperNormal::func_v11() {
     reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x3f;
     reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f00) | 0x3b00;
     reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x3b;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x6000;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
 s32 data_020b9794[4];

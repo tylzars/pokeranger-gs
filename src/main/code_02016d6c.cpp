@@ -7,6 +7,7 @@
 #include "main/code_02016094.h"
 #include "main/code_02019e94.h"
 #include "main/code_0201ab68.h"
+#include "registers.h"
 
 void func_02016d6c(struct Unk02016c84Y *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk02016fb8X *v1;
@@ -538,28 +539,28 @@ void func_020177e0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     sc->mUnk_ff0[a2].mUnk_04 = a4 * 0x1000;
     switch (a2 + a1 * 4) {
         case 0:
-            *(volatile s32 *) 0x4000010 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2_BG0OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 1:
-            *(volatile s32 *) 0x4000014 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2_BG1OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 2:
-            *(volatile s32 *) 0x4000018 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2_BG2OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 3:
-            *(volatile s32 *) 0x400001c = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2_BG3OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 4:
-            *(volatile s32 *) 0x4001010 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2S_DB_BG0OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 5:
-            *(volatile s32 *) 0x4001014 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2S_DB_BG1OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 6:
-            *(volatile s32 *) 0x4001018 = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2S_DB_BG2OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
         case 7:
-            *(volatile s32 *) 0x400101c = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
+            reg_G2S_DB_BG3OFS = (a3 & 0x1ff) | ((a4 << 0x10) & 0x1ff0000);
             break;
     }
 }

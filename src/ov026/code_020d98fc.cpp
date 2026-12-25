@@ -17,6 +17,7 @@
 #include "ov026/code_020d787c.h"
 #include "unk_virtuals.h"
 #include "ov026/code_020e606c.h"
+#include "gx_inlines.h"
 inline CCsv2BinData::~CCsv2BinData() {}
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d98fc(s32 a1) {
@@ -269,7 +270,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d9e00() {
     UnkStruct_02016094 *v9;
 
     if (func_ov026_020d9dc4() != 0) {
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1c00;
+        GX_SetVisiblePlane(0x1c);
         if (mUnk_2468 != 0 || mUnk_2458 != mUnk_2460) {
             func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x27, 0);
             v4 = 0;
@@ -303,7 +304,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d9e00() {
         mUnk_2468 = 0;
         return;
     }
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1800;
+    GX_SetVisiblePlane(0x18);
     func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x27, 0);
     func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x28, 0);
     func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 6, 1);
@@ -465,6 +466,6 @@ CMultiPlayDeokisisCheckScene::CMultiPlayDeokisisCheckScene() : CMultiPlayMenuSce
 CMultiPlayDeokisisCheckScene::~CMultiPlayDeokisisCheckScene() {}
 
 void CMultiPlayDeokisisCheckScene::func_v21() {
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1200;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
+    GX_SetVisiblePlane(0x12);
+    GXS_SetVisiblePlane(0x1);
 }

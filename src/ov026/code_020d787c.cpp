@@ -1,4 +1,3 @@
-#include "registers.h"
 #include "ov026/code_020d787c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -26,6 +25,7 @@
 #include "main/code_0205c000.h"
 #include "main/code_0205b768.h"
 #include "main/code_0200148c.h"
+#include "gx_inlines.h"
 
 struct Unk02042074_3 {
     /* 00 */ u16 mUnk_00;
@@ -260,7 +260,7 @@ void CMultiPlayLevelUpScene::func_v14(s32 a1) {
 }
 
 void CMultiPlayLevelUpScene::func_v21() {
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1800;
+    GX_SetVisiblePlane(0x18);
 }
 
 extern s32 data_ov026_020e6d60;

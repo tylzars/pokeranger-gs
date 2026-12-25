@@ -2,6 +2,7 @@
 #include "main/code_0203e6e4.h"
 #include "code_02074f54.h"
 #include "unk_virtuals.h"
+#include "registers.h"
 
 struct Unkov026_020e296c {
     /* 0000 */ u8 pad_00[0x23c4];
@@ -47,5 +48,5 @@ void CMultiPlayQuestResultScene::func_v3() {
         }
     }
     func_0200cef8(v1);
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }

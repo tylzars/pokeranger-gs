@@ -1,5 +1,4 @@
 #include "ov003/code_02108580.h"
-#include "registers.h"
 #include "code_02074f54.h"
 #include "code_020793dc.h"
 #include "main/code_02000b98.h"
@@ -35,6 +34,7 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205c000.h"
 #include "main/code_0200148c.h"
+#include "gx_inlines.h"
 
 s8 data_ov003_0211d098[8] = "descent";
 
@@ -215,22 +215,22 @@ void CSkyMenuState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
 }
 
 static inline s32 func_ov003_02108c90_inline() {
-    return (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+    return GX_GetVisiblePlane();
 }
 
 static inline void func_ov003_02108c90_inline2(s32 a0) {
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | a0 << 8;
+    GX_SetVisiblePlane(a0);
 }
 
 static inline s32 func_ov003_02108d38_inline() {
-    return *(volatile s32 *) 0x4000000 & 0x300010;
+    return reg_GX_DISPCNT & 0x300010;
 }
 
 void CSkyMenuState::func_v5() {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     MI_StopDma(2);
-    *(volatile s32 *) 0x400001c = 0;
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
+    reg_G2_BG3OFS = 0;
+    GX_SetVisibleWnd(0);
     func_ov003_02108c90_inline2(func_ov003_02108c90_inline() & ~8);
     func_0200650c((struct Unk020064c4_2 *) &mUnk_b0);
     ((struct Unk0200a910 *) &mUnk_300)->func_0200a8f0();
@@ -943,21 +943,21 @@ void CSkyMenuState::func_v4() {
         *(vu16 *) 0x4000048 = (*(vu16 *) 0x4000048 & ~0x3f) | 0x3f;
         *(vu16 *) 0x400004a = (*(vu16 *) 0x400004a & ~0x3f) | 0x37;
         SetMainWnd0Position(0, a0->mUnk_96c, 0xff, a0->mUnk_970);
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
         v3 = a0->mUnk_360;
         WaitAndStartDmaTransfer(2, (const void *) &a0->mUnk_364[v3 + (v3 << 1)], (void *) 0x400001c, 4);
         a0->mUnk_360 = a0->mUnk_360 ^ 1;
     } else {
-        *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
-        *(volatile s32 *) 0x4000018 = 0;
-        *(volatile s32 *) 0x400001c = 0;
+        GX_SetVisibleWnd(0);
+        reg_G2_BG2OFS = 0;
+        reg_G2_BG3OFS = 0;
     }
     if (!((a0->mUnk_08 & 2) == 0)) {
-        pl1 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl1 | 8) << 8;
+        pl1 = GX_GetVisiblePlane();
+        GX_SetVisiblePlane(pl1 | 8);
     } else {
-        pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 & ~8) << 8;
+        pl0 = GX_GetVisiblePlane();
+        GX_SetVisiblePlane(pl0 & ~8);
     }
 }
 

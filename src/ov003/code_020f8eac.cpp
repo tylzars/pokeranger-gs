@@ -30,7 +30,6 @@
 #include "ov003/code_020d3f24.h"
 #include "ov003/code_020f81fc.h"
 #include "ov003/code_020f9aec.h"
-#include "registers.h"
 #include "main/code_02016094.h"
 #include "main/code_020422a4.h"
 #include "main/code_0201ab68.h"
@@ -41,6 +40,7 @@
 #include "ov003/code_020d3254.h"
 #include "main/code_02006cf8.h"
 #include "unk_virtuals.h"
+#include "gx_inlines.h"
 
 struct Unkov003_020f8eacZ_2 {
     /* 00 */ void *mUnk_00;
@@ -311,7 +311,7 @@ void CCaptureBeforeState::func_v0(CCaptureContext *a1) {
     if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
         func_0201da34((s32) &data_020b4da4);
     }
-    mUnk_68 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+    mUnk_68 = GX_GetVisiblePlane();
     mUnk_60 = func_02074474();
     mUnk_64 = func_02074484();
     func_02074110();
@@ -325,7 +325,7 @@ void CCaptureBeforeState::func_v0(CCaptureContext *a1) {
     G2x_SetBlendAlpha_((vu16 *) &reg_G2_BLDCNT, 1, 3, 0x1d, 2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x700;
+    GX_SetVisiblePlane(0x7);
     CDrawable::mUnk_04 = -0x80000001;
     mUnk_06 = 0;
     CCaptureState::mUnk_04 = 0;

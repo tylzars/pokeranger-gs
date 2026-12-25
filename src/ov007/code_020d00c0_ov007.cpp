@@ -24,7 +24,6 @@
 #include "main/code_020646d4.h"
 #include "ov002/code_0211a728.h"
 #include "ov003/code_020d3254.h"
-#include "registers.h"
 #include "main/code_02016094.h"
 #include "main/code_020179ac.h"
 #include "main/code_0201d73c.h"
@@ -33,6 +32,7 @@
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
 #include "main/code_0205b768.h"
+#include "gx_inlines.h"
 
 u8 data_ov007_020d24fc[16] = "LoadResource";
 u8 data_ov007_020d254c[20] = {0x53, 0x69, 0x67, 0x6e, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e,
@@ -62,10 +62,10 @@ void CSignScene::func_v9() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x204 | 0xc00;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x600;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x308 | 0x4400;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
+    GX_SetVisiblePlane(0x1f);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
@@ -74,7 +74,7 @@ void CSignScene::func_v9() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     func_02009e64((struct Unk02009e34 *) b32, 4);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
@@ -111,7 +111,7 @@ void CSignScene::func_v9() {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1800;
+    GXS_SetVisiblePlane(0x18);
     func_02009db0((s32 *) (&data_020aa7a0));
     func_02009e60(b32);
 }

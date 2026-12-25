@@ -24,7 +24,6 @@
 #include "main/code_0203e6e4.h"
 #include "main/code_0203f8f4.h"
 #include "main/code_0204058c.h"
-#include "registers.h"
 #include "code_020731b8.h"
 #include "code_02073ec4.h"
 #include "code_02073f6c.h"
@@ -43,6 +42,7 @@
 #include "main/code_02013b3c.h"
 #include "main/code_0205b768.h"
 #include "main/code_02009000.h"
+#include "gx_inlines.h"
 
 inline CUpperScreenBaseReload::~CUpperScreenBaseReload() {}
 
@@ -681,7 +681,7 @@ void CFieldUpperNormal::func_v14() {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
+    GXS_SetVisiblePlane(0x1f);
     func_v15();
     OS_WaitVBlankIntr();
     func_02009e60((u8 *) (sp1c));
@@ -1398,7 +1398,7 @@ void CFieldUpperSingle::func_v3() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     func_02009e64(&b28, 7);
     b0.mUnk_08 = 0xc;
     b0.mUnk_14 = 0;
@@ -1413,7 +1413,7 @@ void CFieldUpperSingle::func_v3() {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
+    GXS_SetVisiblePlane(0x18);
     func_02009e60((u8 *) &b28);
 }
 

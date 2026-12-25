@@ -19,7 +19,6 @@
 #include "main/code_02022580.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0204ccf0.h"
-#include "registers.h"
 #include "main/code_020096fc.h"
 #include "main/code_0205ea50.h"
 #include "main/code_02016094.h"
@@ -27,6 +26,7 @@
 #include "ov004/code_02275b70.h"
 #include "main/code_02005188.h"
 #include "code_02085380.h"
+#include "gx_inlines.h"
 
 u8 data_020a9304[4] = "PRS";
 u8 data_020a9308[20] = "chapterex05%d.fsz";
@@ -137,8 +137,8 @@ void CMultiPlayMenuScene::func_v20() {
 }
 
 void CMultiPlayMenuScene::func_v21() {
-    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
+    GX_SetVisiblePlane(0);
+    GXS_SetVisiblePlane(0);
 }
 
 void CMultiPlayMenuScene::func_v22() {}
@@ -304,8 +304,8 @@ void CMultiPlayMenuScene::func_020626e8(s32 a1) {
     b0 = v1;
     MIi_CpuCopy16(&b0, (void *) HW_BG_PLTT, 2);
     MIi_CpuCopy16(&b0, (void *) HW_DB_BG_PLTT, 2);
-    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
+    GX_SetVisiblePlane(0);
+    GXS_SetVisiblePlane(0);
     func_02005f88(0);
     func_02079010(0);
 }

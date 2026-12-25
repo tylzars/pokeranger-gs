@@ -17,6 +17,7 @@
 #include "ov008/code_020d0ef4.h"
 #include "main/code_02016d6c.h"
 #include "ov008/code_020d00c0.h"
+#include "gx_inlines.h"
 
 void CBrowserScene::func_ov008_020d28a4(s32 a1) {
     u8 b20[4];
@@ -296,7 +297,7 @@ void CBrowserScene::func_ov008_020d3370() {
 
     v1 = &data_020aa770;
     func_02017c64((struct Unk02017c64Y *) (&mUnk_2c), 1);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1700;
+    GX_SetVisiblePlane(0x17);
     func_02016878((struct Unk02016750 *) (&mUnk_2c), 0, 0xd, 0);
     func_02016750((struct Unk02016750 *) (&mUnk_2c), 0, 0xd,
                   func_0200918c((&data_020aa770), (struct Unk02026704Y *) 0x1000105, mUnk_14 + 1), 0x28, 1, 3, 1, 0);

@@ -23,6 +23,7 @@
 #include "ov003/code_020d9970.h"
 #include "ov003/code_020d4908_ov003.h"
 #include "main/code_02010000.h"
+#include "gx_inlines.h"
 
 UnkStruct_020d5304::~UnkStruct_020d5304() {}
 
@@ -487,7 +488,7 @@ void CCaptureUpperNormalScreen::func_v3() {
     GXS_SetGraphicsMode(1);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     func_02009e64((struct Unk02009e34 *) b28, 5);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
@@ -506,7 +507,7 @@ void CCaptureUpperNormalScreen::func_v3() {
     func_020094f8(4, 0);
     func_020094f8(5, 3);
     func_020094f8(7, 1);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1a00;
+    GXS_SetVisiblePlane(0x1a);
     func_02009e60(b28);
 }
 

@@ -21,6 +21,7 @@
 #include "main/code_02037054.h"
 #include "main/code_0203577c.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
 
@@ -199,24 +200,20 @@ void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
         }
         func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
         MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
+        G3_MtxMode(3);
+        G3_Identity();
         v3 = a0->mUnk_150;
-        *(volatile s32 *) 0x400046c = a0->mUnk_14c;
-        *(volatile s32 *) 0x400046c = v3;
-        *(volatile s32 *) 0x400046c = 0;
+        G3_Scale(a0->mUnk_14c, v3, 0);
         v4 = a0->mUnk_148;
         v5 = v4 / 0x10;
         t1 = -(v5 % 0x800) * 0x1000;
         t0 = (v5 % 0x800) * 0x1000;
-        *(volatile s32 *) 0x4000470 = t0;
-        *(volatile s32 *) 0x4000470 = t1;
-        *(volatile s32 *) 0x4000470 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_Translate(t0, t1, 0);
+        G3_MtxMode(1);
         MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     if (!a1) {
         return;
@@ -399,40 +396,32 @@ void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
 
     v1 = 0;
     while (v1 < 2) {
-        *(volatile s32 *) 0x4000444 = 0;
+        G3_PushMtx();
         MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
         a0->mUnk_a8.mUnk_00 = (Unk020292c4B *) (a0->mUnk_164[v1]);
         a0->mUnk_a8.mUnk_04 = (Unk020292c4C *) (a0->mUnk_16c[v1]);
         a0->mUnk_a8.mUnk_14 = v1 + 0x32;
         a0->mUnk_a8.mUnk_18 = a0->mUnk_178[v1].mUnk_00;
         func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
+        G3_MtxMode(3);
+        G3_Identity();
         v3 = a0->mUnk_160;
-        *(volatile s32 *) 0x400046c = a0->mUnk_15c;
-        *(volatile s32 *) 0x400046c = v3;
-        *(volatile s32 *) 0x400046c = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_Scale(a0->mUnk_15c, v3, 0);
+        G3_MtxMode(1);
         v4 = a0->mUnk_198[v1].mUnk_00;
         v4 *= 524288;
         v5 = a0->mUnk_198[v1].mUnk_04 * 393216;
-        *(volatile s32 *) 0x4000470 = 0x80;
-        *(volatile s32 *) 0x4000470 = 0x60;
-        *(volatile s32 *) 0x4000470 = 0;
-        *(volatile s32 *) 0x4000470 = -((s32) (((s64) v4 + 0x800) >> 12) >> 0xc);
-        *(volatile s32 *) 0x4000470 = -((s32) (((s64) v5 + 0x800) >> 12) >> 0xc);
-        *(volatile s32 *) 0x4000470 = 0;
+        G3_Translate(0x80, 0x60, 0);
+        G3_Translate(-((s32) (((s64) v4 + 0x800) >> 12) >> 0xc), -((s32) (((s64) v5 + 0x800) >> 12) >> 0xc), 0);
         v6 = a0->mUnk_198[v1].mUnk_04;
-        *(volatile s32 *) 0x400046c = a0->mUnk_198[v1].mUnk_00;
-        *(volatile s32 *) 0x400046c = v6;
-        *(volatile s32 *) 0x400046c = 0x1000;
+        G3_Scale(a0->mUnk_198[v1].mUnk_00, v6, 0x1000);
         MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-        *(volatile s32 *) 0x4000448 = 1;
+        G3_PopMtx(1);
         v1++;
     }
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_MtxMode(1);
     if (!a1) {
         return;
     }

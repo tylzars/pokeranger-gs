@@ -36,6 +36,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200ab40.h"
 #include "code_020778d4.h"
+#include "g3_inlines.h"
 
 char data_020a26d8[12] = "InitSystem";
 char data_020a2704[12] = "%s/%s.acf";
@@ -107,14 +108,14 @@ void func_0200cef8(struct Unk0200ce64 *a0) {
         return;
     }
     s32 v1 = 0;
-    *(volatile s32 *) 0x4000444 = v1;
+    reg_G3_MTX_PUSH = v1;
     for (v2 = a0->mUnk_04; v2; v2 = v2->mUnk_08) {
         v3 = v2;
         v1 += ((UnkVirtuals *) v3)->func_v2(v1, a0->mUnk_14);
         v4 = v2;
         ((UnkVirtuals *) v4)->func_v3(0);
     }
-    *(volatile s32 *) 0x4000448 = 1;
+    G3_PopMtx(1);
 }
 
 void func_0200cf7c(struct Unk0200ce64 *a0) {
@@ -123,13 +124,11 @@ void func_0200cf7c(struct Unk0200ce64 *a0) {
 
 void func_0200cf88(struct Unk0200ce64 *a0) {
     G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
-    *(volatile s32 *) 0x400044c = 0;
-    *(volatile s32 *) 0x4000440 = 1;
-    *(volatile s32 *) 0x400046c = 0x1000000;
-    *(volatile s32 *) 0x400046c = 0x1000000;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    reg_G3_MTX_STORE = 0;
+    G3_MtxMode(1);
+    G3_Scale(0x1000000, 0x1000000, 0x1000);
     func_0200d0a8(a0->mUnk_14);
-    *(volatile s32 *) 0x400044c = 0;
+    reg_G3_MTX_STORE = 0;
 }
 
 void func_0200d018(struct Unk0200ce64 *a0) {}
@@ -164,16 +163,12 @@ Unk0200d080::Unk0200d080() {
 void func_0200d0a8(struct Unk0200d0a8 *a0) {
     s32 v1;
 
-    *(volatile s32 *) 0x4000470 = 0x80;
-    *(volatile s32 *) 0x4000470 = 0x60;
-    *(volatile s32 *) 0x4000470 = 0;
+    G3_Translate(0x80, 0x60, 0);
     if (a0->mUnk_10 != 0) {
         G3_RotZ(a0->mUnk_08, a0->mUnk_0c);
     }
     v1 = a0->mUnk_04 >> 0xc;
-    *(volatile s32 *) 0x4000470 = -(a0->mUnk_00 >> 0xc);
-    *(volatile s32 *) 0x4000470 = -v1;
-    *(volatile s32 *) 0x4000470 = 0;
+    G3_Translate(-(a0->mUnk_00 >> 0xc), -v1, 0);
 }
 
 struct Unk0200d114 {

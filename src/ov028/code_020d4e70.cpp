@@ -21,6 +21,7 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020d6408.h"
 #include "main/code_02010000.h"
+#include "g3_inlines.h"
 
 void CDemoObject::func_ov028_020d4e70(s32 a1, s32 a2) {
     if (a2 == 0) {
@@ -185,15 +186,13 @@ void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4)
 }
 
 static inline void func_ov028_020d5250_inline(s32 x, s32 y, s32 z) {
-    *(volatile s32 *) 0x4000470 = x;
-    *(volatile s32 *) 0x4000470 = y;
-    *(volatile s32 *) 0x4000470 = z;
+    G3_Translate(x, y, z);
 }
 
 s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_1c;
     a1++;
     if (v1 < 0) {
@@ -225,7 +224,7 @@ struct Unkov028_020d5294G {
 };
 
 static inline void func_ov028_020d5294_inline(s32 light, s32 mode, s32 cull, s32 id, s32 alpha, s32 misc) {
-    *(volatile s32 *) 0x40004a4 = light | (mode << 4) | (cull << 6) | (id << 0x18) | (alpha << 0x10) | misc;
+    reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (id << 0x18) | (alpha << 0x10) | misc;
 }
 
 // non-matching: regs, sched
@@ -253,33 +252,33 @@ void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     v2 = v1->mUnk_40;
     v3 = v2->mUnk_04;
     v4 = v2->mUnk_00 == 2;
-    *(volatile s32 *) 0x40004ac = (u32) ((u16) v3 << 3) >> 4 - v4;
+    reg_G3_TEXPLTT_BASE = (u32) ((u16) v3 << 3) >> 4 - v4;
     v5 = mUnk_18->mUnk_3c;
-    *(volatile s32 *) 0x40004a8 = (u16) v5->mUnk_0c & -0xe0000001 | (v5->mUnk_04 << 0x1a) | 0x40000000 |
-                                  (v5->mUnk_20 << 0x14) | (v5->mUnk_24 << 0x17) | 0x30000;
+    reg_G3_TEXIMAGE_PARAM = (u16) v5->mUnk_0c & -0xe0000001 | (v5->mUnk_04 << 0x1a) | 0x40000000 |
+                            (v5->mUnk_20 << 0x14) | (v5->mUnk_24 << 0x17) | 0x30000;
     func_ov028_020d5294_inline(0, 0, 3, mUnk_20, mUnk_0c->mUnk_13c, 0);
-    *(volatile s32 *) 0x4000480 = 0x7fff;
+    reg_G3_COLOR = 0x7fff;
     v6 = mUnk_18->mUnk_3c;
     v7 = 8 << v6->mUnk_20;
     v9 = 8 << v6->mUnk_24;
     v10 = v9 >> 1;
     v11 = v7 << 0x14 >> 0x10;
     v12 = (s16) -v10;
-    *(volatile s32 *) 0x4000500 = 1;
+    G3_Begin(1);
     v13 = (s16) - (v7 >> 1);
     v14 = (s16) (v7 >> 1);
-    *(volatile s32 *) 0x4000488 = 0;
-    *(volatile s32 *) 0x400048c = v13 | (v12 << 0x10);
-    *(volatile s32 *) 0x400048c = 0;
+    reg_G3_TEXCOORD = 0;
+    reg_G3_VTX_16 = v13 | (v12 << 0x10);
+    reg_G3_VTX_16 = 0;
     v15 = v9 << 0x14 >> 0x10;
-    *(volatile s32 *) 0x4000488 = v11;
-    *(volatile s32 *) 0x4000494 = v14 | (v12 << 0x10);
-    *(volatile s32 *) 0x4000488 = v11 | (v15 << 0x10);
+    reg_G3_TEXCOORD = v11;
+    reg_G3_VTX_XY = v14 | (v12 << 0x10);
+    reg_G3_TEXCOORD = v11 | (v15 << 0x10);
     v16 = (s16) v10;
-    *(volatile s32 *) 0x4000494 = v14 | (v16 << 0x10);
-    *(volatile s32 *) 0x4000488 = v15 << 0x10;
-    *(volatile s32 *) 0x4000494 = v13 | (v16 << 0x10);
-    *(volatile s32 *) 0x4000504 = 0;
+    reg_G3_VTX_XY = v14 | (v16 << 0x10);
+    reg_G3_TEXCOORD = v15 << 0x10;
+    reg_G3_VTX_XY = v13 | (v16 << 0x10);
+    G3_End();
     if (!a1) {
         return;
     }
@@ -391,12 +390,10 @@ s32 CDemoActor::CDraw::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v3;
 
     v1 = mUnk_18->mUnk_04;
-    *(volatile s32 *) 0x4000450 = 0;
+    G3_RestoreMtx(0);
     v2 = mUnk_1c + v1;
     v3 = mUnk_14;
-    *(volatile s32 *) 0x4000470 = mUnk_10;
-    *(volatile s32 *) 0x4000470 = v3;
-    *(volatile s32 *) 0x4000470 = v2;
+    G3_Translate(mUnk_10, v3, v2);
     return 0;
 }
 
@@ -532,7 +529,7 @@ void func_ov028_020d5a64(u8 *a0) {}
 
 void func_ov028_020d5a68(s32 a0) {
     func_ov028_020d5a84();
-    *(volatile s32 *) 0x4000014 = 0;
+    reg_G2_BG1OFS = 0;
 }
 
 void func_ov028_020d5a84(void) {}
@@ -546,5 +543,5 @@ void func_ov028_020d5a8c(u8 *a0) {
     if (((CDemoContext *) data_ov028_020dd700.mUnk_00)->mUnk_65c == 0) {
         v1 += 0xc0;
     }
-    *(volatile s32 *) 0x4000014 = 0x1ff0000 & (v1 << 0x10);
+    reg_G2_BG1OFS = 0x1ff0000 & (v1 << 0x10);
 }

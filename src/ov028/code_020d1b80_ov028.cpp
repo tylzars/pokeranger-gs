@@ -28,7 +28,6 @@
 #include "ov028/code_020dab74.h"
 #include "ov028/code_020db7a4.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 #include "main/code_020096fc.h"
 #include "code_020731b8.h"
 #include "code_02073478.h"
@@ -44,6 +43,7 @@
 #include "code_0207df7c.h"
 #include "ov002/code_020d1cec.h"
 #include "main/code_0200ce30.h"
+#include "gx_inlines.h"
 
 u8 data_ov028_020dcddc[16] = "LoadResource";
 u8 data_ov028_020dcdec[16] = "ReleaseResource";
@@ -78,7 +78,7 @@ void CDemoScene::func_v9() {
     func_02009de4(((s32 *) &data_020aa7a0), 0x20);
     GX_SetBankForBG(0x10);
     func_02073708(0x40);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0xc | 0xa000;
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x204 | 0xc000;
     *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | 0x208 | 0x4400;
@@ -86,11 +86,11 @@ void CDemoScene::func_v9() {
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 3;
     *(vu16 *) 0x400000c = *(vu16 *) 0x400000c & ~3;
     *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 1;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x100;
+    GX_SetVisiblePlane(0x1);
     GXS_SetGraphicsMode(5);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & 0x43) | 0x84 | 0x4000;
     *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & 0x43) | 0x4e04;
     *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & 0x43) | 0x700;
@@ -98,10 +98,10 @@ void CDemoScene::func_v9() {
     *(vu16 *) 0x400100a = *(vu16 *) 0x400100a & ~3;
     *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & ~3) | 2;
     *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & ~3) | 3;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1f00;
+    GXS_SetVisiblePlane(0);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 9, 0x2f, 0x1a, 6);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     if (func_0207331c((vu16 *) 0x400006c) > 0) {
         func_020225d8((struct Unk02022414 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0);
@@ -254,7 +254,7 @@ void CDemoScene::func_ov028_020d21cc() {
     }
     func_0200cef8(v1);
     *(Unkov028_020d21ccP *) &v2->mUnk_08 = saved;
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CDemoScene::func_v4() {
@@ -415,7 +415,7 @@ void func_ov028_020d2674(struct Unkov028_020d2674 *a0) {
         func_02073f6c(8);
         GX_SetBankForLCDC(4);
         *(volatile s32 *) 0x4000064 = 0x80320010;
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
+        GXS_SetVisiblePlane(0x10);
         return;
     }
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -423,7 +423,7 @@ void func_ov028_020d2674(struct Unkov028_020d2674 *a0) {
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);
     *(volatile s32 *) 0x4000064 = 0x80330010;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x400;
+    GXS_SetVisiblePlane(0x4);
 }
 
 void *CDemoContext::func_v0(s32 a1) {

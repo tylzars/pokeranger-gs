@@ -348,7 +348,7 @@ void CDemoColorFilter::CDraw::func_v3(IDrawableListener *a1) {
     reg_G3_VTX_XY = 0xc00100;
     reg_G3_VTX_XY = 0x100;
     G3_End();
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     if (!a1) {
         return;
     }

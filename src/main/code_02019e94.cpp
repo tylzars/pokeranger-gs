@@ -15,6 +15,7 @@
 #include "code_02094ec4.h"
 #include "unk_virtuals.h"
 #include "main/code_0200191c.h"
+#include "registers.h"
 
 struct Unk02019e94 {
     /* 0 */ u32 mUnk_00;
@@ -683,7 +684,7 @@ void CMenuButton::func_v4() {
     }
     Unk0200b91c *d = a0->mUnk_2c->mUnk_2c == 0 ? (Unk0200b91c *) &data_020aa7d4 : (Unk0200b91c *) &data_020aa7d4[1];
     Unk020031acB sp0(a0->mUnk_14 << 0xc, a0->mUnk_18 << 0xc);
-    s32 m = *(volatile s32 *) 0x4000000 & 0x300010;
+    s32 m = reg_GX_DISPCNT & 0x300010;
     func_0200b95c((struct Unk0200b95c *) &a0->mUnk_34, m, d, (void *) &sp0);
 }
 

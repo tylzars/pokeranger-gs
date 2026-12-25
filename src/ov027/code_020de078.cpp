@@ -25,6 +25,7 @@
 #include "vram_bank_assign_reset_and_disable.h"
 #include "ov027/code_020d68c0.h"
 #include "main/code_02016d6c.h"
+#include "gx_inlines.h"
 
 s32 CRangerNetScene::func_ov027_020de078() {
     return mUnk_2418;
@@ -82,15 +83,15 @@ void CRangerNetScene::func_v16() {
     GX_SetBankForBG(2);
     func_02073708(0x10);
     GX_SetBankForLCDC(0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     GX_SetBankForSubBG(0x180);
     func_02073f6c(8);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
 }
 
 void CRangerNetScene::func_v21() {
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
+    GX_SetVisiblePlane(0x1f);
+    GXS_SetVisiblePlane(0x8);
 }
 
 void CRangerNetScene::func_v22() {

@@ -12,7 +12,6 @@
 #include "ov027/code_020e28a4.h"
 #include "ov027/code_020e3550_ov027.h"
 #include "ov027/code_020e57a4.h"
-#include "registers.h"
 #include "main/code_02019218.h"
 #include "code_02076ecc.h"
 #include "ov004/code_0226c000.h"
@@ -21,6 +20,7 @@
 #include "main/code_0205c000.h"
 #include "code_0226c0a4.h"
 #include "ov004/code_02276410.h"
+#include "gx_inlines.h"
 
 struct Unkov027_020e7c50Z {
     /* 00 */ UnkStruct_ov027_020e3984 *mUnk_00[1];
@@ -556,21 +556,21 @@ void func_ov027_020e8b88(UnkStruct_ov027_020e84e0 *a0) {
 void func_ov027_020e8c50(void *a0, s32 a1) {
     switch (a1) {
         case 0:
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
+            GXS_SetVisiblePlane(0x8);
             func_02016fb8((struct Unk02016c84Y *) ((UnkStruct_ov027_020e84e0 *) a0)->mUnk_00, 1, 1, 0);
             break;
         case 1:
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
+            GXS_SetVisiblePlane(0x1c);
             func_02016900((struct Unk02016900 *) ((UnkStruct_ov027_020e84e0 *) a0)->mUnk_00, 1, 1);
             func_02016fb8((struct Unk02016c84Y *) ((UnkStruct_ov027_020e84e0 *) a0)->mUnk_00, 1, 1, 0);
             break;
         case 2:
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
+            GXS_SetVisiblePlane(0x1c);
             func_02016900((struct Unk02016900 *) ((UnkStruct_ov027_020e84e0 *) a0)->mUnk_00, 1, 0);
             func_02016fb8((struct Unk02016c84Y *) ((UnkStruct_ov027_020e84e0 *) a0)->mUnk_00, 1, 1, 0);
             break;
         case 3:
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1a00;
+            GXS_SetVisiblePlane(0x1a);
             func_02016fb8((struct Unk02016c84Y *) ((UnkStruct_ov027_020e84e0 *) a0)->mUnk_00, 1, 1, 1);
             break;
     }

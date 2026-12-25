@@ -34,6 +34,7 @@
 #include "ov003/code_020d18d8.h"
 #include "main/code_02022580.h"
 #include "main/code_020096fc.h"
+#include "registers.h"
 
 const s32 data_ov003_021196f4[7][4] = {
     {0, 0, 1, 10}, {0, 0, 0, 0},        {5242930, 150, 1, 15}, {20, 0, 1, 15},
@@ -455,7 +456,7 @@ struct Unkov003_020e9924Z {
 extern struct Unkov003_0211e65c data_ov003_0211e65c[];
 
 static inline s32 func_ov003_020e9924_inline2() {
-    return *(volatile s32 *) 0x4000000 & 0x300010;
+    return reg_GX_DISPCNT & 0x300010;
 }
 static inline void func_ov003_020e9924_inline(void *p, void *o, void *t) {
     func_0200b95c((struct Unk0200b95c *) o, func_ov003_020e9924_inline2(), (struct Unk0200b91c *) t, p);

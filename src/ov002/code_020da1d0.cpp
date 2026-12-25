@@ -30,6 +30,7 @@
 #include "main/code_0200e724.h"
 #include "ov002/code_0211feac.h"
 #include "ov002/code_020d6408_types.h"
+#include "g3_inlines.h"
 
 struct Unkov002_0211fb68B_21 {
     /* 00 */ struct Unkov002_02118414 *mUnk_00[8];
@@ -620,13 +621,9 @@ void CFieldColorFilter::func_ov002_020daca0() {
 }
 
 s32 CFieldColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x400046c = 0x1000000;
-    *(volatile s32 *) 0x400046c = 0x1000000;
-    *(volatile s32 *) 0x400046c = 0x1000;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    G3_Identity();
+    G3_Scale(0x1000000, 0x1000000, 0x1000);
+    G3_Translate(0, 0, a1 + 1);
     return 1;
 }
 
@@ -634,17 +631,17 @@ typedef s32 (*FN)(...);
 
 void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
     CFieldColorFilter *a0 = this;
-    *(volatile s32 *) 0x40004a8 = 0;
-    *(volatile s32 *) 0x40004a4 = (a0->mUnk_14 >> 0xc << 0x10) | 0xc0;
-    *(volatile s32 *) 0x4000480 = a0->mUnk_10;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x4000494 = 0xc00000;
-    *(volatile s32 *) 0x4000494 = 0xc00100;
-    *(volatile s32 *) 0x4000494 = 0x100;
-    *(volatile s32 *) 0x4000504 = 0;
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_POLYGON_ATTR = (a0->mUnk_14 >> 0xc << 0x10) | 0xc0;
+    reg_G3_COLOR = a0->mUnk_10;
+    G3_Begin(1);
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = 0xc00000;
+    reg_G3_VTX_XY = 0xc00100;
+    reg_G3_VTX_XY = 0x100;
+    G3_End();
+    G3_RestoreMtx(0);
     if (!param_1) {
         return;
     }

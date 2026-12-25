@@ -34,6 +34,7 @@
 #include "main/code_0205aab0.h"
 #include "main/code_02059f14.h"
 #include "main/code_02025778.h"
+#include "gx_inlines.h"
 
 struct Unkov003_02104a44A {
     /* 000 */ u8 pad_00[0x1f4];
@@ -233,16 +234,16 @@ s32 func_ov003_02104dd4(void) {
 s32 func_ov003_02104dec(s32 *a0) {
     u32 pl0;
 
-    pl0 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl0 | (1 << *a0)) << 8;
+    pl0 = GXS_GetVisiblePlane();
+    GXS_SetVisiblePlane(pl0 | (1 << *a0));
     return 0;
 }
 
 s32 func_ov003_02104e24(s32 *a0) {
     u32 pl0;
 
-    pl0 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl0 & ~(1 << *a0)) << 8;
+    pl0 = GXS_GetVisiblePlane();
+    GXS_SetVisiblePlane(pl0 & ~(1 << *a0));
     return 0;
 }
 

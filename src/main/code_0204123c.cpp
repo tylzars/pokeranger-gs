@@ -22,6 +22,7 @@
 #include "unk_virtuals.h"
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
+#include "g3_inlines.h"
 
 void CFieldUpperMap::func_v7(s32 a1, s32 a2) {
     s32 v2;
@@ -537,21 +538,19 @@ void CCaptureBG::func_02041d28() {
 s32 CCaptureBG::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
-    *(volatile s32 *) 0x4000440 = 1;
-    *(volatile s32 *) 0x4000454 = 0;
+    reg_G3_VIEWPORT = 0xbfff0000;
+    G3_MtxMode(1);
+    G3_Identity();
     v1 = mUnk_50;
-    *(volatile s32 *) 0x4000470 = mUnk_4c;
-    *(volatile s32 *) 0x4000470 = v1 - 0x4000;
-    *(volatile s32 *) 0x4000470 = a1;
+    G3_Translate(mUnk_4c, v1 - 0x4000, a1);
     return 1;
 }
 
 void CCaptureBG::func_v3(IDrawableListener *a1) {
-    *(volatile s32 *) 0x4000444 = 0;
+    G3_PushMtx();
     MI_SendGXCommand(3, mUnk_54, mUnk_124);
     MI_SendGXCommand(3, mUnk_a4, mUnk_128);
-    *(volatile s32 *) 0x4000448 = 1;
+    G3_PopMtx(1);
     if (!a1) {
         return;
     }

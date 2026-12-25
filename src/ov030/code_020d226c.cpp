@@ -28,12 +28,12 @@
 #include "ov030/code_020d0b7c_ov030.h"
 #include "ov030/code_020d1840.h"
 #include "ov030/code_020d4640_ov030.h"
-#include "registers.h"
 #include "mi_memory.h"
 #include "main/code_02028e3c.h"
 #include "main/code_0201d5ac.h"
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
+#include "gx_inlines.h"
 
 const struct Unkov030_020d226cU data_ov030_020d5738[12] = {
     {230, 2, 24, 24},  {236, 40, 16, 16}, {236, 136, 16, 16}, {80, 166, 96, 18}, {24, 40, 40, 48},  {72, 40, 40, 56},
@@ -377,7 +377,7 @@ void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+    GX_SetVisiblePlane(0x19);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 2;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;

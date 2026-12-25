@@ -16,13 +16,13 @@
 #include "main/code_02060b20.h"
 #include "os_reset.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 #include "main/code_0205c000.h"
 #include "main/code_0201ab68.h"
 #include "main/code_0205b768.h"
 #include "main/code_02016094.h"
 #include "main/code_02000b98.h"
 #include "main/code_02022000.h"
+#include "gx_inlines.h"
 
 CSubMap001Scene::CSubMap001Scene() {
     data_020b617c.func_02021d7c();
@@ -56,7 +56,7 @@ void CSubMap001Scene::func_v9() {
     GX_SetBankForBG(3);
     func_02073708(0x10);
     GX_SetBankForLCDC(8);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     func_02009e34((struct Unk02009e34 *) b32);
     func_02009e64((struct Unk02009e34 *) b32, 0);
     b4.func_02009e6c_inline();
@@ -94,7 +94,7 @@ void CSubMap001Scene::func_v9() {
     func_020094f8(1, 1);
     func_020094f8(2, 2);
     func_020094f8(3, 3);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
+    GX_SetVisiblePlane(0x1f);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     if (mUnk_2454 == 0) {
         func_020612e8((u8 *) &mUnk_2494);

@@ -12,8 +12,8 @@
 #include "unk_virtuals.h"
 #include "main/code_02023f64.h"
 #include "main/code_02010000.h"
-#include "registers.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 const struct Unk0209bdb8 data_0209bf68 = {2, {0, 0}, 0x800, -256, 0};
 
@@ -375,9 +375,9 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
 
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
         v2 = a0->mUnk_3dc;
         v4 = v2->mUnk_00;
         if (v4 > a0->mUnk_9e) {
@@ -390,23 +390,19 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
         func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
         MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
         for (v5 = 0; v5 < a0->mUnk_174; v5++) {
-            *(volatile s32 *) 0x4000444 = 0;
+            G3_PushMtx();
             v6 = v2->mUnk_0c;
-            *(volatile s32 *) 0x4000470 = v2->mUnk_08;
-            *(volatile s32 *) 0x4000470 = v6;
-            *(volatile s32 *) 0x4000470 = 0;
+            G3_Translate(v2->mUnk_08, v6, 0);
             G3_RotZ(v2->mUnk_18, v2->mUnk_1c);
             v7 = v2->mUnk_14;
-            *(volatile s32 *) 0x400046c = v2->mUnk_10;
-            *(volatile s32 *) 0x400046c = v7;
-            *(volatile s32 *) 0x400046c = 0x1000;
+            G3_Scale(v2->mUnk_10, v7, 0x1000);
             MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-            *(volatile s32 *) 0x4000448 = 1;
+            G3_PopMtx(1);
             v2++;
         }
         v8 = a0->mUnk_3e4;
         for (v9 = 0; v9 < a0->mUnk_3d8; v9++) {
-            *(volatile s32 *) 0x4000444 = 0;
+            G3_PushMtx();
             if (v8->mUnk_04 != 0) {
                 v10 = v8->mUnk_00;
                 v11 = a0->mUnk_9e;
@@ -421,21 +417,17 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
                 a0->mUnk_34c.mUnk_08 = v8->mUnk_3a;
                 ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_34c, 1);
                 v12 = v8->mUnk_0c;
-                *(volatile s32 *) 0x4000470 = v8->mUnk_08;
-                *(volatile s32 *) 0x4000470 = v12;
-                *(volatile s32 *) 0x4000470 = 0;
+                G3_Translate(v8->mUnk_08, v12, 0);
                 v13 = v8->mUnk_14;
-                *(volatile s32 *) 0x400046c = v8->mUnk_10;
-                *(volatile s32 *) 0x400046c = v13;
-                *(volatile s32 *) 0x400046c = 0x1000;
+                G3_Scale(v8->mUnk_10, v13, 0x1000);
                 MI_SendGXCommand(3, (const void *) a0->mUnk_2c, a0->mUnk_40);
             }
-            *(volatile s32 *) 0x4000448 = 1;
+            G3_PopMtx(1);
             v8++;
         }
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     v14 = v1;
     if (!v14) {
@@ -573,9 +565,7 @@ void CEnvEffectRain::func_v27(s32 a1) {
 }
 
 static inline void func_0202d824_inline(s32 a, s32 b, s32 c) {
-    reg_G3_MTX_TRANS = a;
-    reg_G3_MTX_TRANS = b;
-    reg_G3_MTX_TRANS = c;
+    G3_Translate(a, b, c);
 }
 
 s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020291bcB *a2) {
@@ -584,7 +574,7 @@ s32 CEnvEffectRain::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 x;
     s32 y;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v.mUnk_00 = a->mUnk_00 >> 12;
     v.mUnk_04 = a->mUnk_04 >> 12;
     x = v.mUnk_00 - 128;

@@ -12,7 +12,6 @@
 #include "main/code_02027504.h"
 #include "main/code_0205b768.h"
 #include "ov003/code_020d55cc.h"
-#include "registers.h"
 #include "main/code_02022580.h"
 #include "ov003/code_02112084.h"
 #include "main/code_020218b4.h"
@@ -22,6 +21,7 @@
 #include "ov003/code_02113810.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_0210b67c.h"
+#include "gx_inlines.h"
 
 struct Unkov003_02112c34Z {
     /* 00 */ s32 pad_00[2];
@@ -121,14 +121,14 @@ void CSkyUpperFreeFlight::func_v3() {
     GXS_SetGraphicsMode(0);
     func_02073f6c(0x100);
     GX_SetBankForSubBG(0x80);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xe00;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0xf00;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1300;
+    GXS_SetVisiblePlane(0x13);
 }
 
 void CSkyUpperFreeFlight::func_v4() {
@@ -314,7 +314,7 @@ void CSkyUpperFreeFlight::func_v8() {
     struct Unk0200b91c *anim = &data_020aa7d4[1];
     for (s32 i = 0; i < 7; i++) {
         if (mUnk_174[i].mUnk_00 == 1) {
-            func_0200b91c(&mUnk_174[i].mUnk_04, *(volatile u32 *) 0x4000000 & 0x300010, anim, &mUnk_174[i].mUnk_8c);
+            func_0200b91c(&mUnk_174[i].mUnk_04, reg_GX_DISPCNT & 0x300010, anim, &mUnk_174[i].mUnk_8c);
         }
     }
 }

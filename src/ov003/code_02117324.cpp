@@ -1,4 +1,3 @@
-#include "registers.h"
 #include "g3_inlines.h"
 #include "ov003/code_02117324.h"
 #include "main/code_02000b98.h"
@@ -44,6 +43,7 @@
 #include "ov003/code_021018e4.h"
 #include "ov003/code_020ff7fc.h"
 #include "main/code_02010000.h"
+#include "gx_inlines.h"
 
 u8 data_ov003_0211dc28[16] = "LoadResource";
 u8 data_ov003_0211dc38[16] = "ReleaseResource";
@@ -416,22 +416,22 @@ void CSkyGameScene::func_v9() {
     GX_SetBankForBG(8);
     func_02073858(0x40);
     func_02073708(0x10);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x400;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x500;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1500;
+    GX_SetVisiblePlane(0x15);
     func_02073f6c(0x100);
     GX_SetBankForSubBG(0x80);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~3;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
+    GXS_SetVisiblePlane(0);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;

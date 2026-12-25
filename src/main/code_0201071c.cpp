@@ -9,6 +9,7 @@
 #include "main/code_02012214.h"
 #include "main/code_02010000.h"
 #include "ov002/code_02118d84.h"
+#include "g3_inlines.h"
 
 struct Unkov023_020d5ca0_4 {
     /* 000 */ u8 mUnk_00[0x10];
@@ -801,11 +802,9 @@ s32 CActor::CDrawImp::func_v2(s32 a1, struct Unk020291bcB *a2) {
     if ((v1 & 2) != 0) {
         v3 += v2 << 3;
     }
-    *(volatile s32 *) 0x4000450 = 0;
+    G3_RestoreMtx(0);
     v4 = a0->mUnk_14;
-    *(volatile s32 *) 0x4000470 = a0->mUnk_10;
-    *(volatile s32 *) 0x4000470 = v4;
-    *(volatile s32 *) 0x4000470 = a1 + v3;
+    G3_Translate(a0->mUnk_10, v4, a1 + v3);
     v5 = a0->mUnk_34;
     if (v5 != 0) {
         v6 = a0->mUnk_30;

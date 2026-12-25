@@ -18,7 +18,6 @@
 #include "ov002/code_020ef150.h"
 #include "ov025/code_020d00c0_ov025.h"
 #include "ov025/code_020d0d88.h"
-#include "registers.h"
 #include "main/code_02012fe8.h"
 #include "main/code_0204e55c.h"
 #include "main/code_02009e6c.h"
@@ -29,6 +28,7 @@
 #include "main/code_02003060.h"
 #include "fixed_arctangent.h"
 #include "main/code_02010000.h"
+#include "gx_inlines.h"
 
 const u8 data_ov025_020d2634[4] = {0, 1, 0, 1};
 const u8 data_ov025_020d264c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};
@@ -371,8 +371,8 @@ void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    t5 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8 | (1 << a1);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | t5 << 8;
+    t5 = GX_GetVisiblePlane() | (1 << a1);
+    GX_SetVisiblePlane(t5);
 }
 
 void func_ov025_020d2454(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {

@@ -22,7 +22,6 @@
 #include "ov030/code_020d0b7c_ov030.h"
 #include "main/code_020646d4.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 #include "main/code_020096fc.h"
 #include "code_020731b8.h"
 #include "code_02073478.h"
@@ -31,6 +30,7 @@
 #include "code_02094ec4.h"
 #include "ov030/code_020d4640_ov030.h"
 #include "unk_virtuals.h"
+#include "gx_inlines.h"
 
 u8 data_ov030_020d59ac[16] = "LoadResource";
 u8 data_ov030_020d59bc[16] = "ReleaseResource";
@@ -51,25 +51,25 @@ void CSignMemoScene::func_v9() {
     GX_SetBankForBG(2);
     func_02073708(0x10);
     GX_SetBankForLCDC(8);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | 0x318 | 0x400;
     *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 2;
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 3;
     *(vu16 *) 0x400000c = *(vu16 *) 0x400000c & ~3;
     *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 1;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x100;
+    GX_SetVisiblePlane(0x1);
     GXS_SetGraphicsMode(5);
     GX_SetBankForSubBG(4);
     func_02073f6c(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & 0x43) | 0x84 | 0x4000;
     *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 1;
     *(vu16 *) 0x400100a = *(vu16 *) 0x400100a & ~3;
     *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & ~3) | 2;
     *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & ~3) | 3;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x400;
+    GXS_SetVisiblePlane(0x4);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
@@ -158,7 +158,7 @@ void CSignMemoScene::func_v16() {
     }
     func_0200cf88(v1);
     func_0200cef8(v1);
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CSignMemoScene::func_v4() {
@@ -254,7 +254,7 @@ void func_ov030_020d0790(struct Unkov030_020d0790 *a0) {
         func_02073f6c(8);
         GX_SetBankForLCDC(4);
         *(volatile s32 *) 0x4000064 = 0x80320010;
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
+        GXS_SetVisiblePlane(0x10);
         return;
     }
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -262,7 +262,7 @@ void func_ov030_020d0790(struct Unkov030_020d0790 *a0) {
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);
     *(volatile s32 *) 0x4000064 = 0x80330010;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x400;
+    GXS_SetVisiblePlane(0x4);
 }
 
 void *CSignMemoContext::func_v0(s32 a1) {

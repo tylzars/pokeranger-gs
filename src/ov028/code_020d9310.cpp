@@ -1,5 +1,4 @@
 #include "ov028/code_020d9310.h"
-#include "registers.h"
 #include "code_020744a4.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -31,6 +30,7 @@
 #include "main/code_02022580.h"
 #include "main/code_0201cfa4.h"
 #include "main/code_020218b4.h"
+#include "gx_inlines.h"
 
 s32 func_ov028_020d9e38(...);
 
@@ -136,7 +136,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
                 } else {
                     a1->mUnk_16c &= ~3;
                     a1->mUnk_16c &= ~4;
-                    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
+                    GX_SetVisiblePlane(0);
                     mUnk_2dc = 0;
                     func_ov028_020d97d0((struct Unkov028_020d8fd8Z *) a1);
                     mUnk_08 = 0;
@@ -250,8 +250,8 @@ void CDemoGameTitleState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     v1->mUnk_00 = v1->mUnk_00 | 8;
     func_ov028_020da4c4((s32 *) a1->mUnk_178);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1f00;
+    GX_SetVisiblePlane(0x3);
+    GXS_SetVisiblePlane(0);
     data_020b617c.func_02021968(0x32);
     data_020b617c.func_02021b1c(0x31, 0);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x20;
@@ -452,7 +452,7 @@ void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
                     func_ov028_020d2924((struct Unkov028_020d2924_4 *) a1, 1, 1, 1);
                 }
                 a1->mUnk_16c = a1->mUnk_16c & ~3 & ~4;
-                *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
+                GX_SetVisiblePlane(0);
                 (this)->func_ov028_020d9e38((struct Unkov028_020d8fd8Z *) a1);
                 mUnk_0c = 0;
                 mUnk_04 = 6;
@@ -485,15 +485,15 @@ void CDemoContinueState::func_v4() {
         return;
     }
     data_020b4da4.func_0201d6b4();
-    *(volatile s32 *) 0x4000018 = 0x100;
-    *(volatile s32 *) 0x400001c = 0;
+    reg_G2_BG2OFS = 0x100;
+    reg_G2_BG3OFS = 0;
     if (data_ov028_020dd700.mUnk_00->mUnk_65c != 0) {
-        v1 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (v1 & ~0x18 | 4) << 8;
+        v1 = GX_GetVisiblePlane();
+        GX_SetVisiblePlane(v1 & ~0x18 | 4);
         return;
     }
-    v2 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (v2 & ~4 | 0x18) << 8;
+    v2 = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(v2 & ~4 | 0x18);
 }
 
 void CDemoContinueState::func_ov028_020d9e38(struct Unkov028_020d8fd8Z *a1) {

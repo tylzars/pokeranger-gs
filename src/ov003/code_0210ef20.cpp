@@ -19,6 +19,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02023f64.h"
 #include "ov003/code_0210eac0.h"
+#include "g3_inlines.h"
 
 struct Unkov003_02102f1cB_3 {
     /* 00 */ s32 mUnk_00;
@@ -529,16 +530,12 @@ s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v2;
     s32 v3;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_18->mUnk_04;
     v2 = mUnk_14;
-    *(volatile s32 *) 0x4000470 = mUnk_10;
-    *(volatile s32 *) 0x4000470 = v2;
-    *(volatile s32 *) 0x4000470 = a1 + v1;
+    G3_Translate(mUnk_10, v2, a1 + v1);
     v3 = mUnk_1c;
-    *(volatile s32 *) 0x400046c = v3;
-    *(volatile s32 *) 0x400046c = v3;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    G3_Scale(v3, v3, 0x1000);
     return v1;
 }
 

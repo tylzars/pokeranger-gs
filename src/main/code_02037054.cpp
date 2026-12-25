@@ -13,6 +13,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_0203271c.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 typedef s32 (*FN)(...);
 
@@ -28,15 +29,11 @@ struct Unk02037054A {
 };
 
 static inline void func_02037054_inline2(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
+    G3_Translate(x, y, z);
 }
 
 static inline void func_02037054_inline3(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_SCALE = x;
-    reg_G3_MTX_SCALE = y;
-    reg_G3_MTX_SCALE = z;
+    G3_Scale(x, y, z);
 }
 
 static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
@@ -45,7 +42,7 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
 
     self->mUnk_41c = (struct Unk02037244X *) particle;
     for (s32 i = 0; i < (&self->mUnk_3ec)[group]; i++, particle += 0xa4) {
-        reg_G3_MTX_PUSH = 0;
+        G3_PushMtx();
         u32 life = *(u16 *) particle;
         if (life != 0) {
             u32 limit = self->mUnk_9e;
@@ -66,21 +63,21 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
             func_02037054_inline3(*(s32 *) (particle + 0x64), *(s32 *) (particle + 0x68), 0x1000);
             MI_SendGXCommand(3, (const void *) self->mUnk_28[group], self->mUnk_3c[group]);
         }
-        reg_G3_MTX_POP = 1;
+        G3_PopMtx(1);
     }
 }
 
 // non-matching: size
 void CEnvEffMassEmitter::func_v3(IDrawableListener *a1) {
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
         s32 group = 0;
         func_02037054_inline(this, group);
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     if (a1 != 0) {
         a1->func_v0();

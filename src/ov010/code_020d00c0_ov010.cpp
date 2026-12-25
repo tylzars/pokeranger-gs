@@ -17,7 +17,6 @@
 #include "main/code_02060010.h"
 #include "os_reset.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 #include "main/code_0205c000.h"
 #include "main/code_0201ab68.h"
 #include "main/code_0205b768.h"
@@ -33,6 +32,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_020179ac.h"
 #include "main/code_02022580.h"
+#include "gx_inlines.h"
 
 CMapScene::CMapScene() {
     data_020b617c.func_02021d7c();
@@ -66,7 +66,7 @@ void CMapScene::func_v9() {
     GX_SetBankForBG(3);
     func_02073708(0x10);
     GX_SetBankForLCDC(8);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     func_02009e34((struct Unk02009e34 *) b32);
     func_02009e64((struct Unk02009e34 *) b32, 0);
     b4.func_02009e6c_inline();
@@ -104,13 +104,13 @@ void CMapScene::func_v9() {
     func_020094f8(1, 1);
     func_020094f8(2, 2);
     func_020094f8(3, 3);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
+    GX_SetVisiblePlane(0x1d);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     if (mUnk_2458 == 0) {
         GXS_SetGraphicsMode(0);
         GX_SetBankForSubBG(0x80);
         func_02073f6c(0x100);
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+        GXS_SetOBJVRamModeChar(0x10);
         func_02009e64((struct Unk02009e34 *) b32, 4);
         b4.func_02009e6c_inline();
         b4.mUnk_00 = 2;
@@ -139,7 +139,7 @@ void CMapScene::func_v9() {
         func_020094f8(5, 1);
         func_020094f8(6, 2);
         func_020094f8(7, 3);
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1800;
+        GXS_SetVisiblePlane(0x18);
     } else {
         func_020601dc((u8 *) &mUnk_2460);
     }
@@ -331,7 +331,7 @@ void CMapScene::func_v10() {
             mUnk_245c++;
         }
         if (mUnk_245c == 0) {
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
+            GX_SetVisiblePlane(0x1f);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 2, 12, 26, 5);
         }
     }

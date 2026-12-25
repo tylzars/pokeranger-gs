@@ -386,7 +386,7 @@ void CEnvEffectVolcano::func_v23(s32 a1) {
 s32 CEnvEffectVolcano::func_v2(s32 a1, struct Unk020291bcB *a2) {
     Unk020031ac v1 __attribute__((aligned(4)));
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v1.mUnk_00 = a2->mUnk_00 >> 12;
     v1.mUnk_04 = a2->mUnk_04 >> 12;
     mUnk_190 = v1.mUnk_00 - 0x80;

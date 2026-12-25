@@ -1,9 +1,9 @@
 #include "ov026/code_020e1f38.h"
 
 #include "code_020744a4.h"
-#include "registers.h"
 #include "main/code_0200148c.h"
 #include "main/code_02016d6c.h"
+#include "gx_inlines.h"
 
 static inline u16 func_ov026_020e1f38_inline(UnkStruct_020aa0f4 *a, u16 b) {
     return a->mUnk_06 & b;
@@ -45,7 +45,7 @@ void CMultiPlayQuestResultScene::func_v24() {
             mUnk_25d0->func_ov026_020d1478(0);
             func_ov026_020e1f38_inline2(this)->func_02016dfc(0, 0, 1);
             func_ov026_020e1f38_inline2(this)->func_02016d6c(0, 0, 0);
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
+            GX_SetVisiblePlane(0x1d);
             mUnk_253c.func_ov026_020df794(0, 1);
             mUnk_25d4->func_ov026_020d1674();
             func_ov026_020e1cc4(4, 0, 0);
@@ -54,7 +54,7 @@ void CMultiPlayQuestResultScene::func_v24() {
             func_ov026_020e1f38_inline2(this)->func_02016d6c(0, 0, 1);
             func_ov026_020e1f38_inline2(this)->func_02016e8c(0, 0);
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 2, 0, 16);
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
+            GX_SetVisiblePlane(0x1f);
             func_ov026_020e1cc4(2, 0, 0);
             break;
         case 2:

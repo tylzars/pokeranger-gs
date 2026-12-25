@@ -220,7 +220,7 @@ s32 CDemoCloud::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     func_ov028_020dafd4_inline(0x80, 0x50, a1 + 1);
     G3_RotZ(SIN_OF_ANGLE(DEG_TO_ANGLE(340 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(340 << 12)));
     return 1;

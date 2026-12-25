@@ -37,6 +37,7 @@
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020f4420.h"
 #include "ov003/code_020d68d4.h"
+#include "gx_inlines.h"
 
 struct Unkov003_020f4288B_6 {
     /* 000 */ struct Unkov003_020f4288C *mUnk_00;
@@ -1282,7 +1283,7 @@ void CCommuCaptureScene::func_v9() {
     func_02009dd0((s32 *) (&data_020aa7a0), 0xb);
     func_02009de4((s32 *) (&data_020aa7a0), 0x40);
     func_ov003_020d01a4(this);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1100;
+    GX_SetVisiblePlane(0x11);
 }
 
 void CCommuCaptureScene::func_v10() {

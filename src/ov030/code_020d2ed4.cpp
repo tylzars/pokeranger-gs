@@ -33,6 +33,7 @@
 #include "ov007/code_020d0b1c.h"
 #include "ov002/code_021160d8.h"
 #include "main/code_0203e000.h"
+#include "gx_inlines.h"
 
 struct Unkov030_020d3334X {
     /* 00 */ s32 pad_00[1];
@@ -500,7 +501,7 @@ void CSignMemoNewState::func_v0(struct Unkov030_020d05e0 *param_1) {
     func_020741d0();
     func_020741e4();
     func_02073f6c(8);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
+    GXS_SetVisiblePlane(0x10);
     ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v0((struct Unkov030_020d05e0 *) a1);
     data_020bd32c.func_0205c43c(0xf, 0);
     func_020224f0(&data_020b61b0, 0, 0xf, 1);

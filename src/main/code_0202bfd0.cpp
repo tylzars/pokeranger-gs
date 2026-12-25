@@ -17,6 +17,7 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 extern const struct Unk0202c210Z data_0209be58;
 const struct Unk0202c210Z data_0209be58 = {{0, 0, -4096}};
@@ -299,9 +300,9 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                 v6 = (struct Unk020293ecB *) (pad_294 + 0x9c);
                 v7 = mUnk_4c8->mUnk_08;
                 while (v2 < mUnk_3f4) {
-                    *(volatile s32 *) 0x4000440 = 3;
-                    *(volatile s32 *) 0x4000454 = 0;
-                    *(volatile s32 *) 0x4000440 = 1;
+                    G3_MtxMode(3);
+                    G3_Identity();
+                    G3_MtxMode(1);
                     v9 = v7->mUnk_24;
                     v10 = mUnk_3cc == 0 ? mUnk_4c8->mUnk_6c2 : mUnk_9e;
                     v11 = v7->mUnk_18;
@@ -316,21 +317,17 @@ void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
                     func_020292c4((struct Unk020292c4 *) this, (struct Unk02029298B_15 *) &v5[v9]);
                     MI_SendGXCommand(3, mUnk_1c, mUnk_24);
                     ::func_02029424((struct Unk02029424 *) this, (struct Unk020293ecB_11 *) &v6[v9], 0);
-                    *(volatile s32 *) 0x4000444 = 0;
+                    G3_PushMtx();
                     v13 = -func_0202c7e4_mul(mUnk_254[v9], v7->mUnk_34);
                     v14 = -func_0202c7e4_mul(mUnk_268[v9], v7->mUnk_34);
-                    *(volatile s32 *) 0x4000470 = v7->mUnk_2c;
-                    *(volatile s32 *) 0x4000470 = v7->mUnk_30;
-                    *(volatile s32 *) 0x4000470 = 0;
-                    *(volatile s32 *) 0x4000470 = v13;
-                    *(volatile s32 *) 0x4000470 = v14;
-                    *(volatile s32 *) 0x4000470 = 0;
+                    reg_G3_MTX_TRANS = v7->mUnk_2c;
+                    reg_G3_MTX_TRANS = v7->mUnk_30;
+                    reg_G3_MTX_TRANS = 0;
+                    G3_Translate(v13, v14, 0);
                     v18 = v7->mUnk_34;
-                    *(volatile s32 *) 0x400046c = v18;
-                    *(volatile s32 *) 0x400046c = v18;
-                    *(volatile s32 *) 0x400046c = 0x1000;
+                    G3_Scale(v18, v18, 0x1000);
                     MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
-                    *(volatile s32 *) 0x4000448 = 1;
+                    G3_PopMtx(1);
                     v7++;
                     v2++;
                 }

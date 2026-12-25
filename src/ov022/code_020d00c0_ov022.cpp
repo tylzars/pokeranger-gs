@@ -8,7 +8,6 @@
 #include "main/code_0203e6e4.h"
 #include "main/code_0204ccf0.h"
 #include "main/code_0205c000.h"
-#include "registers.h"
 #include "main/code_020096fc.h"
 #include "code_020731b8.h"
 #include "code_02073958.h"
@@ -23,6 +22,7 @@
 #include "main/code_020218b4.h"
 #include "main/code_0205c43c.h"
 #include "main/code_02022580.h"
+#include "gx_inlines.h"
 
 CBossProduceScene::CBossProduceScene() {}
 
@@ -48,7 +48,7 @@ void CBossProduceScene::func_v9() {
     func_02073bdc(0);
     GX_SetBankForBG(3);
     func_02073708(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     func_02009e34(&sp20);
     func_02009e64(&sp20, 1);
     screen.func_02009e6c_inline();
@@ -78,12 +78,12 @@ void CBossProduceScene::func_v9() {
     func_020094f8(3, 1);
     func_020094f8(1, 2);
     func_020094f8(0, 3);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x600;
+    GX_SetVisiblePlane(0x6);
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     func_02009e64(&sp20, 7);
     screen.mUnk_00 = 0;
     screen.func_02009e6c_inline();
@@ -97,8 +97,8 @@ void CBossProduceScene::func_v9() {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
-    *(volatile s32 *) 0x400101c = 0;
+    GXS_SetVisiblePlane(0x8);
+    reg_G2S_DB_BG3OFS = 0;
     OS_WaitVBlankIntr();
     func_02009db0(((s32 *) &data_020aa7a0));
     func_02009e60((u8 *) &sp20);
@@ -141,7 +141,7 @@ void CBossProduceScene::func_v10() {
         data_020b617c.func_0202208c(0x75);
         return;
     }
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0xc00;
+    GX_SetVisiblePlane(0xc);
     func_02018354((struct Unk02018354Y_2 *) &a0->mUnk_28, 0, 0x13af, 0, 0, 0, 0, 0);
     func_02018354((struct Unk02018354Y_2 *) &a0->mUnk_28, 1, 0x1365, 0, 0, 0, 1, 0);
     a0->mUnk_14 = 0;
@@ -151,7 +151,7 @@ void CBossProduceScene::func_v10() {
     sp10.mUnk_08 = 0;
     sp10.mUnk_0c = a0->mUnk_1c;
     G2x_SetBGyAffine_((vu16 *) 0x4000020, (const s32 *) &sp10, 0x80, 0x60, 0, 0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0xc00;
+    GX_SetVisiblePlane(0xc);
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
     func_020224f0(&data_020b61b0, 0, 1, 1);
@@ -179,7 +179,7 @@ s32 CBossProduceScene::func_v2() {
                 if (mUnk_14 == 0x40) {
                     mUnk_10 = 1;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 0xa, 6, 0x19);
-                    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0xe00;
+                    GX_SetVisiblePlane(0xe);
                     data_020b61b0.func_020225d8(0);
                     data_020b61b0.func_020225d8(1);
                     data_020b61b0.func_020224f0(0, 0x1e, 2);
@@ -202,7 +202,7 @@ s32 CBossProduceScene::func_v2() {
                 }
                 if (mUnk_18 == 0x1e) {
                     mUnk_10 = 2;
-                    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0xa00;
+                    GX_SetVisiblePlane(0xa);
                     mUnk_18 = 0;
                 }
                 break;

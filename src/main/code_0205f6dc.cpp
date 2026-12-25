@@ -5,7 +5,7 @@
 #include "main/code_02009488.h"
 #include "main/code_020096fc.h"
 #include "main/code_02009e6c.h"
-#include "registers.h"
+#include "gx_inlines.h"
 
 void func_0205f6dc(s32 a0) {
     struct Unk02009e34 b28;
@@ -15,7 +15,7 @@ void func_0205f6dc(s32 a0) {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     func_02009e64(&b28, 4);
     b0.func_02009e6c_inline();
     b0.mUnk_00 = 2;
@@ -52,6 +52,6 @@ void func_0205f6dc(s32 a0) {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1900;
+    GXS_SetVisiblePlane(0x19);
     func_02009e60((u8 *) &b28);
 }

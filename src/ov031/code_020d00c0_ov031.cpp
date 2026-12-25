@@ -1,4 +1,3 @@
-#include "registers.h"
 #include "ov031/code_020d00c0_ov031.h"
 #include "g3_inlines.h"
 #include "main/code_02000b98.h"
@@ -28,6 +27,7 @@
 #include "main/code_0205ea50.h"
 #include "code_02076ecc.h"
 #include "main/code_0205c000.h"
+#include "gx_inlines.h"
 
 struct Unk02022414;
 struct Unk02022610;
@@ -137,10 +137,10 @@ void CSaveBetweenChaptersScene::func_v9() {
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
+    GX_SetVisiblePlane(0x12);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_02009db0(((s32 *) &data_020aa7a0));
     func_020094f8(1, 1);
@@ -153,7 +153,7 @@ void CSaveBetweenChaptersScene::func_v9() {
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
     func_02009e6c((struct Unk02009e34 *) sp20, &sp4);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
+    GXS_SetVisiblePlane(0x1);
     func_02009e60(sp20);
 }
 

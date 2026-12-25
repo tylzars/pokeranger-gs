@@ -1,6 +1,5 @@
 #include "ov026/code_020d56ac.h"
 #include "main/code_02000b98.h"
-#include "registers.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200ab40.h"
@@ -15,6 +14,7 @@
 #include "main/code_0205ea50.h"
 #include "ov026/code_020d787c.h"
 #include "ov026/code_020d6390.h"
+#include "gx_inlines.h"
 
 extern u8 data_ov026_020e652c[];
 
@@ -239,7 +239,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5d28(s32 a1) {
         func_02016750((struct Unk02016750 *) (&mUnk_10), 0, 0x13,
                       (void *) (func_0200918c((void *) mUnk_2398, (struct Unk02026704Y *) 0x10000fe, 0xc)), 0x38, 0, 1,
                       1, 0);
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1a00;
+        GX_SetVisiblePlane(0x1a);
     }
     ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d5964();
 }

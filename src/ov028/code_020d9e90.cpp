@@ -1,4 +1,3 @@
-#include "registers.h"
 #include "ov028/code_020d9e90.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -33,6 +32,7 @@
 #include "main/code_02025778.h"
 #include "main/code_02025fc4.h"
 #include "ov028/code_020d9310.h"
+#include "gx_inlines.h"
 
 struct Unkov003_0211e4dc_17 {
     /* 00 */ u8 pad_00[0x4];
@@ -122,8 +122,8 @@ void CDemoErrorState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     *(vu16 *) 0x5000000 = v1;
     *(vu16 *) 0x5000400 = v1;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1800;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
+    GX_SetVisiblePlane(0x18);
+    GXS_SetVisiblePlane(0);
     p = (u8 *) &data_020b4da4;
     if (a1->mUnk_66c == 1) {
         v1 = 1;

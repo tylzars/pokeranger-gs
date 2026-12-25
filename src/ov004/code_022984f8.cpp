@@ -32,12 +32,12 @@ void func_ov004_022984f8(void) {
     GX_SetBankForLCDC(gSavedBankSettings[12]);
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
-    *(volatile s32 *) 0x4000010 = 0;
-    *(volatile s32 *) 0x4000014 = 0;
-    *(volatile s32 *) 0x4000018 = 0;
-    *(volatile s32 *) 0x400001c = 0;
-    *(volatile s32 *) 0x4001010 = 0;
-    *(volatile s32 *) 0x4001014 = 0;
-    *(volatile s32 *) 0x4001018 = 0;
-    *(volatile s32 *) 0x400101c = 0;
+    reg_G2_BG0OFS = 0;
+    reg_G2_BG1OFS = 0;
+    reg_G2_BG2OFS = 0;
+    reg_G2_BG3OFS = 0;
+    reg_G2S_DB_BG0OFS = 0;
+    reg_G2S_DB_BG1OFS = 0;
+    reg_G2S_DB_BG2OFS = 0;
+    reg_G2S_DB_BG3OFS = 0;
 }

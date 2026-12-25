@@ -18,6 +18,7 @@
 #include "main/code_02011414.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0205f000.h"
+#include "registers.h"
 
 void *func_0205f25c(void *a0, s32 a1);
 
@@ -110,7 +111,7 @@ void CMultiPlayQuestResultScene::func_v23() {
 void func_ov026_020e1730(CMultiPlayQuestResultScene *a0) {
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     a0->mUnk_2470.mUnk_00 = 0;
     a0->mUnk_2470.mUnk_04 = 0;
     func_0200cee4((struct Unk0200ce64 *) &data_020ab4a0, (struct Unk0200d0a8 *) &a0->mUnk_2470);

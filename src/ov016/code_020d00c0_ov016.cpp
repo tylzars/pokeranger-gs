@@ -15,8 +15,8 @@
 #include "main/code_0205f6dc.h"
 #include "os_reset.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 #include "main/code_02022000.h"
+#include "gx_inlines.h"
 
 CFieldMenuScene::CFieldMenuScene() {
     UnkStruct_020b617c *v1 = &data_020b617c;
@@ -42,7 +42,7 @@ void CFieldMenuScene::func_v9() {
     GX_SetBankForBG(3);
     func_02073708(0x10);
     GX_SetBankForLCDC(8);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     func_02009e34((struct Unk02009e34 *) b28);
     func_02009e64((struct Unk02009e34 *) b28, 0);
     b0.func_02009e6c_inline();
@@ -72,7 +72,7 @@ void CFieldMenuScene::func_v9() {
     func_020094f8(1, 1);
     func_020094f8(2, 2);
     func_020094f8(3, 3);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
+    GX_SetVisiblePlane(0x1d);
     func_0205f6dc((s32) this + 0x239c);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();

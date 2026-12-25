@@ -19,12 +19,12 @@
 #include "ov028/code_020d6780.h"
 #include "ov028/code_020d7418.h"
 #include "ov028/code_020d9e90.h"
-#include "registers.h"
 #include "ov028/code_020d2854.h"
 #include "main/code_02022580.h"
 #include "main/code_020218b4.h"
 #include "ov028/code_020d9310.h"
 #include "ov028/code_020d7cac.h"
+#include "gx_inlines.h"
 
 struct Unk020c15a8_13 {
     /* 000 */ struct Unkov002_0210d3ecD_6 *mUnk_00;
@@ -956,8 +956,8 @@ void CDemoSignState::func_v4() {
     func_020741e4();
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1100;
+    GX_SetVisiblePlane(0x1);
+    GXS_SetVisiblePlane(0x11);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_G2_BG2OFS = 0;
     ((vu16 *) HW_BG_PLTT)[0] = 0;
@@ -1019,8 +1019,8 @@ void CDemoWaterState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6184(0, 1, 0, 0x100, 0x2f0);
     mUnk_0c.func_ov028_020d7820(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
-    pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 2) << 8;
+    pl0 = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(pl0 | 2);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x40;
     func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd3a0);
     mUnk_04 = 0;
@@ -1140,8 +1140,8 @@ void CDemoSkyState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     v1->mUnk_00 = v1->mUnk_00 | 8;
     func_ov028_020da4c4((s32 *) a1->mUnk_178);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
-    pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 2) << 8;
+    pl0 = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(pl0 | 2);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x20;
     func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd3e8);
     mUnk_04 = 0;

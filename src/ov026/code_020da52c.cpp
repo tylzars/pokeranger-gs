@@ -1,4 +1,3 @@
-#include "registers.h"
 #include "ov026/code_020da52c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -27,6 +26,7 @@
 #include "ov026/code_020d00c0_ov026.h"
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
+#include "gx_inlines.h"
 
 s32 func_ov026_020daad0(...);
 
@@ -281,8 +281,8 @@ CMultiPlayModeSelectScene::CMultiPlayModeSelectScene() : CMultiPlayMenuScene(1) 
 CMultiPlayModeSelectScene::~CMultiPlayModeSelectScene() {}
 
 void CMultiPlayModeSelectScene::func_v21() {
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
+    GX_SetVisiblePlane(0x19);
+    GXS_SetVisiblePlane(0x8);
 }
 
 void CMultiPlayModeSelectScene::func_v22() {

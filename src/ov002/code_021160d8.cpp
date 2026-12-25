@@ -41,6 +41,7 @@
 #include "main/code_0205787c.h"
 #include "main/code_020596a0.h"
 #include "main/code_0203e6e4.h"
+#include "gx_inlines.h"
 
 void func_02057a94(s32 a0);
 void func_02057ad0(void);
@@ -310,11 +311,11 @@ void CReleaseScene::func_v9() {
     GX_SetBankForBG(8);
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x600;
     func_02073708(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
+    GX_SetOBJVRamModeChar(0x10);
+    GX_SetVisiblePlane(0x3);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 1;
     *(vu16 *) 0x400000a = *(vu16 *) 0x400000a & ~3;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;

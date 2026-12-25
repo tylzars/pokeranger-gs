@@ -13,6 +13,7 @@
 #include "ov027/code_020de078.h"
 #include "main/code_0201071c.h"
 #include "unk_virtuals.h"
+#include "registers.h"
 
 s32 func_ov027_020e2488(...);
 
@@ -124,7 +125,7 @@ void func_ov027_020e2194(s32 a0) {
     func_0200ce88(&data_020ab4a0);
     func_0200cf88(&data_020ab4a0);
     func_0200cef8(&data_020ab4a0);
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void UnkStruct_ov027_020e1754::func_ov027_020e21cc() {
@@ -141,7 +142,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e21cc() {
         mUnk_78->func_v3();
     }
     func_0200cef8((struct Unk0200ce64 *) ((s32) &data_020ab4a0));
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void UnkStruct_ov027_020e1754::func_ov027_020e2260() {

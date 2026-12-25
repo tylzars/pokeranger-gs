@@ -16,10 +16,10 @@
 #include "main/code_0205ea50.h"
 #include "os_reset.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 #include "main/code_02022000.h"
 #include "main/code_02016094.h"
 #include "main/code_02000b98.h"
+#include "gx_inlines.h"
 
 u8 data_ov015_020d1aec[16] = "InitGraphics";
 u8 data_ov015_020d1d3c[16] = "QuestScene.cpp";
@@ -42,7 +42,7 @@ void CQuestScene::func_v9() {
     GX_SetBankForBG(3);
     func_02073708(0x10);
     GX_SetBankForLCDC(8);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     func_02009e34(&b32);
     func_02009e64(&b32, 0);
     b4.func_02009e6c_inline();
@@ -80,12 +80,12 @@ void CQuestScene::func_v9() {
     func_020094f8(2, 1);
     func_020094f8(0, 2);
     func_020094f8(3, 3);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
+    GX_SetVisiblePlane(0x1f);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     func_02009e64(&b32, 4);
     b4.func_02009e6c_inline();
     b4.mUnk_00 = 2;
@@ -122,7 +122,7 @@ void CQuestScene::func_v9() {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
+    GXS_SetVisiblePlane(0x1f);
     OS_WaitVBlankIntr();
     func_02009db0((s32 *) (&data_020aa7a0));
     func_02009e60((u8 *) &b32);

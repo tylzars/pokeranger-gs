@@ -9,7 +9,6 @@
 #include "main/code_02016d6c.h"
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
-#include "registers.h"
 #include "vram_bank_assign_reset_and_disable.h"
 #include "os_reset.h"
 #include "main/code_020218b4.h"
@@ -50,6 +49,7 @@
 #include "main/code_02060010.h"
 #include "main/code_02041f14.h"
 #include "main/code_02006ae4.h"
+#include "gx_inlines.h"
 
 void CMultiPlayQuestSelectMemberScene::func_ov026_020dc6d0(s32 a1) {
     if (a1 == mUnk_241c) {
@@ -60,7 +60,7 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc6d0(s32 a1) {
     func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0xb, 0);
     switch (mUnk_241c) {
         case 1:
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
+            GX_SetVisiblePlane(0x1d);
             func_02017c64((struct Unk02017c64Y *) &mUnk_10, 1);
             func_02016750((struct Unk02016750 *) &mUnk_10, 0, 4,
                           func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f3, 7), 0x34, 0, 3, 1, 0);
@@ -74,7 +74,7 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc6d0(s32 a1) {
             func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 6, 1);
             break;
         case 0:
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1400;
+            GX_SetVisiblePlane(0x14);
             func_02017c64((struct Unk02017c64Y *) &mUnk_10, 0);
             func_02016750((struct Unk02016750 *) &mUnk_10, 0, 4,
                           func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f3, 9), 0x34, 0, 3, 1, 0);
@@ -89,7 +89,7 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc6d0(s32 a1) {
             func_02016d6c((struct Unk02016c84Y *) &mUnk_10, 0, 6, 0);
             break;
         case 2:
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1400;
+            GX_SetVisiblePlane(0x14);
             func_02017c64((struct Unk02017c64Y *) &mUnk_10, 0);
             func_02016750((struct Unk02016750 *) &mUnk_10, 0, 4,
                           func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f3, 0xc), 0x34, 0, 3, 1, 0);
@@ -235,11 +235,11 @@ void CMultiPlayQuestStartScene::func_v16() {
     GX_SetBankForBG(2);
     func_02073708(0x10);
     GX_SetBankForLCDC(0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
 }
 
 void CMultiPlayQuestStartScene::func_v21() {
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+    GX_SetVisiblePlane(0x19);
 }
 
 void CMultiPlayQuestStartScene::func_v22() {
@@ -274,7 +274,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     mUnk_10.func_02016dfc(0, 4, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     mUnk_242c.mUnk_00 = 0;
     mUnk_242c.mUnk_04 = 0;
     func_0200cee4(&data_020ab4a0, (struct Unk0200d0a8 *) &mUnk_242c);
@@ -468,7 +468,7 @@ void CMultiPlayQuestStartScene::func_v3() {
         }
     }
     func_0200cef8((struct Unk0200ce64 *) v1);
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CMultiPlayQuestStartScene::func_ov026_020ddc28(s32 a1) {
@@ -641,5 +641,5 @@ s32 func_ov026_020de3b4(s32 a0) {
 }
 
 void func_ov026_020de3d0(void *a0) {
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1700;
+    GXS_SetVisiblePlane(0x17);
 }

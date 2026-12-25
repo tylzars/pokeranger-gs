@@ -1,4 +1,3 @@
-#include "registers.h"
 #include "ov002/code_021131dc.h"
 #include "code_02069274.h"
 #include "main/code_02000b98.h"
@@ -42,6 +41,7 @@
 #include "code_0206c308.h"
 #include "main/code_02022580.h"
 #include "ov002/code_020d6408.h"
+#include "gx_inlines.h"
 
 struct Unk020a2368_4 {
     /* 00 */ u8 pad_00[0x1];
@@ -1200,7 +1200,7 @@ void CCommuWaitingRoom::func_v9() {
     GX_SetBankForBG(0x20);
     func_02073708(0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
+    GX_SetVisiblePlane(0x1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -1209,7 +1209,7 @@ void CCommuWaitingRoom::func_v9() {
     func_020094f8(1, 2);
     func_020094f8(2, 1);
     func_020094f8(3, 0);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
+    GX_SetVisiblePlane(0x3);
     func_02009db0((s32 *) &data_020aa7a0);
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);

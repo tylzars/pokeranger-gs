@@ -16,7 +16,6 @@
 #include "ov030/code_020d0b7c_ov030.h"
 #include "ov030/code_020d226c.h"
 #include "ov030/code_020d2ed4.h"
-#include "registers.h"
 #include "ov030/code_020d4640_ov030.h"
 #include "main/code_0201ab68.h"
 #include "main/code_0200148c.h"
@@ -31,6 +30,7 @@
 #include "main/code_0205f000.h"
 #include "main/code_02001000.h"
 #include "main/code_02016094.h"
+#include "gx_inlines.h"
 
 void *func_0205f25c(void *a0, s32 a1);
 s32 func_ov030_020d0968(u8 *a0, s32 a1);
@@ -82,7 +82,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             func_ov030_020d5088((struct Unkov030_020d5088 *) &a0->mUnk_40);
             a0->func_v16();
             a0->func_v17();
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x700;
+            GX_SetVisiblePlane(0x7);
             func_020741e4();
             GX_SetBankForLCDC(8);
             a0->mUnk_08 |= 1;
@@ -98,8 +98,8 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             v7->func_v7();
             ((CSignMemoInputState *) a0)->func_v14();
             func_02020abc((struct Unk0201fd68_3 *) a0->mUnk_0c);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
+            GX_SetVisiblePlane(0x19);
+            GXS_SetVisiblePlane(0x10);
             func_020224f0((void *) v1, 0, 0xf, 2);
             func_020224f0((void *) v1, 1, 0xf, 2);
             a0->mUnk_04 = 8;
@@ -221,7 +221,7 @@ void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
     func_020741d0();
     func_020741e4();
     func_02073f6c(8);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
+    GXS_SetVisiblePlane(0x10);
     CSignMemoInputState::func_v0(a1);
     mUnk_c84 = 2;
     data_020bd32c.func_0205c43c(0xf, func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
@@ -253,7 +253,7 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
             func_ov030_020d5088((struct Unkov030_020d5088 *) &mUnk_40);
             func_v16();
             func_v17();
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x700;
+            GX_SetVisiblePlane(0x7);
             func_020741d0();
             GX_SetBankForLCDC(4);
             mUnk_08 |= 1;
@@ -266,8 +266,8 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
             }
             GX_SetBankForSubBG(4);
             ((CActor *) func_02012dd0((struct Unk02012dd0Z *) &mUnk_10, 1))->func_v7();
-            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
-            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x400;
+            GX_SetVisiblePlane(0x19);
+            GXS_SetVisiblePlane(0x4);
             data_020b6d20.mUnk_c14 = 0x7fff;
             v1->func_020224f0(0, 0xf, 1);
             v1->func_020224f0(1, 0xf, 1);
@@ -308,7 +308,7 @@ void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
             if (v1->func_02022664(0) != 0) {
                 return;
             }
-            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
+            GXS_SetVisiblePlane(0x10);
             mUnk_0c->func_02020abc();
             ((CActor *) func_02012dd0((struct Unk02012dd0Z *) &mUnk_10, 1))->func_v6();
             v1->func_020224f0(0, 0xf, 1);

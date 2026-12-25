@@ -21,6 +21,7 @@
 #include "ov026/code_020dc6d0.h"
 #include "code_02076ecc.h"
 #include "unk_virtuals.h"
+#include "gx_inlines.h"
 
 u8 data_ov026_020e69b4[4] = "%s";
 
@@ -126,8 +127,8 @@ CMultiPlayQuestSelectMemberScene::CMultiPlayQuestSelectMemberScene() : mUnk_2414
 CMultiPlayQuestSelectMemberScene::~CMultiPlayQuestSelectMemberScene() {}
 
 void CMultiPlayQuestSelectMemberScene::func_v21() {
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1400;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
+    GX_SetVisiblePlane(0x14);
+    GXS_SetVisiblePlane(0x1c);
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v22() {

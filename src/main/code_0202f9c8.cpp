@@ -14,6 +14,7 @@
 #include "main/code_0203068c.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 const struct Unk02029424B data_0209c00c[1] = {{0x38, 0, 0, 0xffc8}};
 
@@ -197,32 +198,24 @@ void CEnvEfParamPrim::func_v3(IDrawableListener *a1) {
 
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
+        G3_MtxMode(3);
+        G3_Identity();
         v1 = mUnk_120;
-        *(volatile s32 *) 0x4000470 = 0;
-        *(volatile s32 *) 0x4000470 = v1;
-        *(volatile s32 *) 0x4000470 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_Translate(0, v1, 0);
+        G3_MtxMode(1);
         v2 = FX_Mul(mUnk_98 << 0xc, mUnk_16c);
         v3 = FX_Mul(mUnk_9a << 0xc, mUnk_170);
         v7 = mUnk_8c;
-        *(volatile s32 *) 0x4000470 = mUnk_88;
-        *(volatile s32 *) 0x4000470 = v7;
-        *(volatile s32 *) 0x4000470 = 0;
+        G3_Translate(mUnk_88, v7, 0);
         v8 = v2 >> 0xc;
         v9 = v3 >> 0xc;
         if (mUnk_f8 == 1) {
             v10 = mUnk_104 >> 4 << 1;
             G3_RotZ(FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
         }
-        *(volatile s32 *) 0x4000470 = -v8;
-        *(volatile s32 *) 0x4000470 = -v9;
-        *(volatile s32 *) 0x4000470 = 0;
+        G3_Translate(-v8, -v9, 0);
         v11 = mUnk_170;
-        *(volatile s32 *) 0x400046c = mUnk_16c;
-        *(volatile s32 *) 0x400046c = v11;
-        *(volatile s32 *) 0x400046c = 0x1000;
+        G3_Scale(mUnk_16c, v11, 0x1000);
         MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
     }
     if (a1 != 0) {

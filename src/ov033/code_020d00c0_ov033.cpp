@@ -24,6 +24,7 @@
 #include "code_020744a4.h"
 #include "code_02074f54.h"
 #include "main/code_02009488.h"
+#include "gx_inlines.h"
 
 s32 CRetryScene::func_v2() {
     UnkStruct_020b4da4 *v1 = &data_020b4da4;
@@ -200,10 +201,10 @@ void CRetryScene::func_v9() {
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x400;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1200;
+    GX_SetVisiblePlane(0x12);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     func_02009db0(((s32 *) &data_020aa7a0));
     func_020094f8(1, 1);
@@ -222,6 +223,6 @@ void CRetryScene::func_v9() {
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
     func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
+    GXS_SetVisiblePlane(0x1);
     func_02009e60(sp20);
 }

@@ -19,9 +19,9 @@
 #include "main/code_02060010.h"
 #include "os_reset.h"
 #include "vram_bank_assign_reset_and_disable.h"
-#include "registers.h"
 #include "main/code_02016094.h"
 #include "main/code_02022000.h"
+#include "gx_inlines.h"
 
 u8 data_ov008_020d43cc[16] = "InitGraphics";
 u8 data_ov008_020d442c[20] = "BrowserScene.cpp";
@@ -45,7 +45,7 @@ void CBrowserScene::func_v9() {
     GX_SetBankForBG(3);
     func_02073708(0x10);
     GX_SetBankForLCDC(8);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     func_02009e34(&b32);
     func_02009e64(&b32, 0);
     b4.func_02009e6c_inline();
@@ -83,7 +83,7 @@ void CBrowserScene::func_v9() {
     func_020094f8(0, 1);
     func_020094f8(2, 2);
     func_020094f8(3, 3);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1700;
+    GX_SetVisiblePlane(0x17);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020601dc((u8 *) &mUnk_2b98);
     OS_WaitVBlankIntr();

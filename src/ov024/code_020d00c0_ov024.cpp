@@ -14,7 +14,6 @@
 #include "main/code_020646d4.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_0211ccb8.h"
-#include "registers.h"
 #include "main/code_020096fc.h"
 #include "code_020731b8.h"
 #include "code_02073478.h"
@@ -38,6 +37,7 @@
 #include "main/code_02012314.h"
 #include "main/code_02016094.h"
 #include "main/code_0200148c.h"
+#include "gx_inlines.h"
 
 extern u8 data_ov024_020d1230[];
 
@@ -63,22 +63,22 @@ void CPlayerSelectScene::func_v9() {
     func_02009de4(((s32 *) &data_020aa7a0), 0x20);
     GX_SetBankForBG(8);
     func_02073708(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x400;
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x204 | 0x400;
     *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 1;
     *(vu16 *) 0x400000a = *(vu16 *) 0x400000a & ~3;
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 2;
     *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 3;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x700;
+    GX_SetVisiblePlane(0x7);
     func_0201c65c(((u8 *) &data_020b4da4), 1, 1, 1);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 3, 0xd, 0x1d, 2);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x200;
+    GXS_SetVisiblePlane(0x2);
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
     *(vu16 *) 0x5000000 = 0;
@@ -324,7 +324,7 @@ void CPlayerSelectScene::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
     func_0200cf88((struct Unk0200ce64 *) &data_020ab4a0);
     func_0200cef8((struct Unk0200ce64 *) &data_020ab4a0);
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CPlayerSelectScene::func_v4() {}

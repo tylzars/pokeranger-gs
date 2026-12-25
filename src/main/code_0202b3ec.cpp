@@ -14,6 +14,7 @@
 #include "main/code_0202f9c8.h"
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 struct Unk02029298B_10 {
     /* 00 */ struct Unk020292c4B_3 *mUnk_00;
@@ -390,31 +391,26 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
                             v5->mUnk_0c = v8;
                         }
                         if (v5->mUnk_0c != 0) {
-                            *(volatile s32 *) 0x4000440 = 3;
-                            *(volatile s32 *) 0x4000454 = 0;
-                            *(volatile s32 *) 0x4000440 = 1;
+                            G3_MtxMode(3);
+                            G3_Identity();
+                            G3_MtxMode(1);
                             a0->mUnk_a8.mUnk_14 = (0x20 - v3);
                             a0->mUnk_a8.mUnk_18 = v5->mUnk_0c;
                             func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
                             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
-                            *(volatile s32 *) 0x4000444 = 0;
+                            G3_PushMtx();
                             v9 = a0->mUnk_98 * 0x1000;
                             v11 = a0->mUnk_9a * 0x1000;
                             v10 = v5->mUnk_48;
                             v12 = v5->mUnk_4c;
                             v13 = v5->mUnk_1c + (v5->mUnk_2c >> 0xc);
-                            *(volatile s32 *) 0x4000470 = (v5->mUnk_28 >> 0xc) + v5->mUnk_18;
-                            *(volatile s32 *) 0x4000470 = v13;
-                            *(volatile s32 *) 0x4000470 = v3;
-                            *(volatile s32 *) 0x4000470 = -((s32) (((s64) v9 * v10 + 0x800) >> 12) >> 0xc);
-                            *(volatile s32 *) 0x4000470 = -((s32) (((s64) v11 * v12 + 0x800) >> 12) >> 0xc);
-                            *(volatile s32 *) 0x4000470 = 0;
+                            G3_Translate((v5->mUnk_28 >> 0xc) + v5->mUnk_18, v13, v3);
+                            G3_Translate(-((s32) (((s64) v9 * v10 + 0x800) >> 12) >> 0xc),
+                                         -((s32) (((s64) v11 * v12 + 0x800) >> 12) >> 0xc), 0);
                             v14 = v5->mUnk_4c;
-                            *(volatile s32 *) 0x400046c = v5->mUnk_48;
-                            *(volatile s32 *) 0x400046c = v14;
-                            *(volatile s32 *) 0x400046c = 0x1000;
+                            G3_Scale(v5->mUnk_48, v14, 0x1000);
                             MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-                            *(volatile s32 *) 0x4000448 = 1;
+                            G3_PopMtx(1);
                             v5++;
                         }
                     }
@@ -424,9 +420,9 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
             }
         }
     }
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_MtxMode(1);
     v15 = v1;
     if (!v15) {
         return;

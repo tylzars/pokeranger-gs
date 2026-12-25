@@ -3,13 +3,13 @@
 #include "main/code_02013b3c.h"
 #include "main/code_02022000.h"
 #include "ov020/code_020d14cc.h"
-#include "registers.h"
 #include "types.h"
 #include "main/code_0200148c.h"
 #include "main/code_0200910c.h"
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
 #include "main/code_02022580.h"
+#include "gx_inlines.h"
 
 s32 CNameEntryScene::func_v2() {
     UnkStruct_020b617c *v1 = &data_020b617c;
@@ -137,7 +137,7 @@ s32 CNameEntryScene::func_v2() {
                     mUnk_14.func_02017548(0, 0x53);
                     mUnk_14.func_02017548(0, 0x54);
                     mUnk_14.func_02016d6c(0, 0x55, 0);
-                    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+                    GX_SetVisiblePlane(0x19);
                     mUnk_14.func_0201734c(0, 0x4d, mUnk_14.func_02017408(0, 0x4d), mUnk_14.func_020174a8(0, 0x4d) - 1);
                     mUnk_14.func_02016c84(0, 0x4c, 20);
                     mUnk_14.func_02016878(0, 0x51, 0);

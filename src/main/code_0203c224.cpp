@@ -16,10 +16,10 @@
 #include "main/code_0203068c.h"
 #include "main/code_02033348.h"
 #include "main/code_0203b5f8.h"
-#include "registers.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 const struct Unk0209bdb8 data_0209c2de = {1, {0, 0}, 4, 0x100, 0x1000};
 const struct Unk0209bdb8 data_0209c2e8 = {1, {0, 0}, 4, 0x100, 0x1000};
@@ -103,9 +103,7 @@ struct Unk0203c2fcB {
 };
 
 static inline void func_0203c2fc_inline(s32 a0, s32 a1, s32 a2) {
-    reg_G3_MTX_TRANS = a0;
-    reg_G3_MTX_TRANS = a1;
-    reg_G3_MTX_TRANS = a2;
+    G3_Translate(a0, a1, a2);
 }
 
 struct Unk0203c2fc {
@@ -133,9 +131,7 @@ struct Unk0203c2fc {
 };
 
 static inline void func_0203c2fc_inline2(s32 a0, s32 a1, s32 a2) {
-    reg_G3_MTX_SCALE = a0;
-    reg_G3_MTX_SCALE = a1;
-    reg_G3_MTX_SCALE = a2;
+    G3_Scale(a0, a1, a2);
 }
 
 void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
@@ -146,12 +142,12 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
 
     v3 = a1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
         v1 = a0->mUnk_3c8;
         for (v2 = 0; v2 < 3; v1++, v2++) {
-            reg_G3_MTX_PUSH = 0;
+            G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
                 a0->mUnk_27c[0].mUnk_18 = v1->mUnk_48;
                 a0->mUnk_27c[0].mUnk_14 = v1->mUnk_08;
@@ -169,11 +165,11 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
                 func_0203c2fc_inline2(v1->mUnk_5c, v1->mUnk_60, 0x1000);
                 MI_SendGXCommand(3, a0->mUnk_28, a0->mUnk_3c);
             }
-            reg_G3_MTX_POP = 1;
+            G3_PopMtx(1);
         }
         v1 = a0->mUnk_3cc;
         for (v2 = 0; v2 < 8; v1++, v2++) {
-            reg_G3_MTX_PUSH = 0;
+            G3_PushMtx();
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
                 a0->mUnk_27c[1].mUnk_18 = v1->mUnk_48;
                 a0->mUnk_27c[1].mUnk_14 = v1->mUnk_08;
@@ -194,11 +190,11 @@ void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
                 func_0203c2fc_inline2(v1->mUnk_5c, v1->mUnk_60, 0x1000);
                 MI_SendGXCommand(3, a0->mUnk_2c, a0->mUnk_40);
             }
-            reg_G3_MTX_POP = 1;
+            G3_PopMtx(1);
         }
-        reg_G3_MTX_MODE = 3;
-        reg_G3_MTX_IDENTITY = 0;
-        reg_G3_MTX_MODE = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     if (v3) {
         v3->func_v0();

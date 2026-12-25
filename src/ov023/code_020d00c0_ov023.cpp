@@ -37,6 +37,8 @@
 #include "main/code_0205c000.h"
 #include "main/code_02022580.h"
 #include "ov023/code_020d4068.h"
+#include "g3_inlines.h"
+#include "gx_inlines.h"
 
 struct Unk02022414;
 struct Unk02022d24Y_2;
@@ -162,24 +164,24 @@ void CWaterScene::func_v9() {
     GX_SetBankForBG(0xc);
     func_02073858(0x40);
     func_02073708(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    GX_SetOBJVRamModeChar(0x10);
     *(vu16 *) 0x4000008 = *(vu16 *) 0x4000008 & ~3;
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 1;
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 2;
     *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 3;
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
+    GX_SetVisiblePlane(0);
     GXS_SetGraphicsMode(0);
     func_02073f6c(0x100);
     GX_SetBankForSubBG(0x80);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    GXS_SetOBJVRamModeChar(0x10);
     *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 1;
     *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & ~3) | 2;
     *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & ~3) | 3;
     *(vu16 *) 0x400100e = *(vu16 *) 0x400100e & ~3;
-    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
+    GXS_SetVisiblePlane(0);
     G2x_SetBlendAlpha_((vu16 *) (0x4000050), 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     func_020225a0((struct Unk02022414 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0);
     func_020225a0((struct Unk02022414 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 1);
@@ -296,17 +298,15 @@ void CWaterScene::func_ov023_020d053c() {
     func_02071960(sp10, -0x1000, 0);
     v4 = sp50;
     func_02071984((const MtxFx44 *) v4, (const MtxFx44 *) sp10, (MtxFx44 *) v4);
-    *(volatile s32 *) 0x4000440 = 0;
+    G3_MtxMode(0);
     G3_LoadMtx44(sp50);
-    *(volatile s32 *) 0x400044c = 0;
-    *(volatile s32 *) 0x4000440 = 1;
-    *(volatile s32 *) 0x400046c = 0x1000000;
-    *(volatile s32 *) 0x400046c = 0x1000000;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    reg_G3_MTX_STORE = 0;
+    G3_MtxMode(1);
+    G3_Scale(0x1000000, 0x1000000, 0x1000);
     func_0200d0a8((struct Unk0200d0a8 *) &v2->mUnk_04);
-    *(volatile s32 *) 0x400044c = 0;
+    reg_G3_MTX_STORE = 0;
     func_0200cef8(v1);
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CWaterScene::func_v4() {

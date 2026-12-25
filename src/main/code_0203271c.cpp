@@ -215,12 +215,12 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         v2 = 0;
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = v2;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        reg_G3_MTX_IDENTITY = v2;
+        G3_MtxMode(1);
         v3 = a0->mUnk_19c;
         while (v2 < a0->mUnk_17c) {
-            *(volatile s32 *) 0x4000444 = 0;
+            G3_PushMtx();
             v4 = v3->mUnk_00;
             v5 = a0->mUnk_9e;
             if (v4 > v5) {
@@ -231,21 +231,17 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
             func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
             v6 = v3->mUnk_08;
-            *(volatile s32 *) 0x4000470 = v3->mUnk_04;
-            *(volatile s32 *) 0x4000470 = v6;
-            *(volatile s32 *) 0x4000470 = 0;
+            G3_Translate(v3->mUnk_04, v6, 0);
             v7 = v3->mUnk_10;
-            *(volatile s32 *) 0x400046c = v3->mUnk_0c;
-            *(volatile s32 *) 0x400046c = v7;
-            *(volatile s32 *) 0x400046c = 0x1000;
+            G3_Scale(v3->mUnk_0c, v7, 0x1000);
             MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-            *(volatile s32 *) 0x4000448 = 1;
+            G3_PopMtx(1);
             v3++;
             v2++;
         }
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     v8 = v1;
     if (!v8) {
@@ -458,7 +454,7 @@ struct Unk02032cb8P : public Unk020031ac {
 s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct Unk020291bcB *a2) {
     Unk02032cb8P v1;
 
-    reg_G3_MTX_RESTORE = 0;
+    G3_RestoreMtx(0);
     v1.mUnk_00 = a2->mUnk_00 >> 0xc;
     v1.mUnk_04 = a2->mUnk_04 >> 0xc;
     mUnk_190 = v1.mUnk_00 - 0x80;

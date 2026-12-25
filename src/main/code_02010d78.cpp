@@ -2,8 +2,8 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_02010000.h"
 #include "main/code_0200c14c.h"
-#include "registers.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
 
 u8 data_020a2898[8] = {0x1a, 0x18, 0x12, 0x10, 0x0c, 0x08, 0x04, 0x00};
 u8 data_020a28b0[8] = {0x1c, 0x1a, 0x12, 0x11, 0x0f, 0x0a, 0x06, 0x02};
@@ -35,15 +35,11 @@ static inline void func_v3_inline6(struct Unk02010d78 *a, s32 b) {
 }
 
 static inline void func_v3_inline2(s32 a, s32 b, s32 c) {
-    reg_G3_MTX_TRANS = a;
-    reg_G3_MTX_TRANS = b;
-    reg_G3_MTX_TRANS = c;
+    G3_Translate(a, b, c);
 }
 
 static inline void func_v3_inline3(s32 a, s32 b, s32 c) {
-    reg_G3_MTX_SCALE = a;
-    reg_G3_MTX_SCALE = b;
-    reg_G3_MTX_SCALE = c;
+    G3_Scale(a, b, c);
 }
 
 static inline void func_v3_inline4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
@@ -60,7 +56,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     BOOL b1 = (mUnk_3c & 1) != 0;
     s32 v2 = v1 + 1;
     s32 v3 = v1 + 1 + b1;
-    reg_G3_MTX_PUSH = 0;
+    G3_PushMtx();
     if ((mUnk_3c & 0x10) && mUnk_30 != 0) {
         struct Unk02010d78 *p1 = (struct Unk02010d78 *) data_020ab224;
         if (p1 != 0) {
@@ -89,14 +85,14 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     } else {
         ((UnkStruct_02010d78 *) mUnk_2c)->func_v2(a1, v4);
     }
-    reg_G3_MTX_POP = 1;
+    G3_PopMtx(1);
     if ((mUnk_3c & 1) && mUnk_30 != 0) {
         struct Unk02010d78 *p3 = (struct Unk02010d78 *) data_020ab224;
         if (p3 != 0) {
             func_v3_inline(p3);
         }
         for (i = 0; i < 4; i++) {
-            reg_G3_MTX_PUSH = 0;
+            G3_PushMtx();
             switch (i) {
                 case 0:
                     func_v3_inline2(-2, 0, -(v2 * func_v3_inline8((UnkStruct_02010d78 *) mUnk_2c)));
@@ -116,7 +112,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_20, 0);
             reg_G3_COLOR = mUnk_3a;
             ((UnkStruct_02010d78 *) mUnk_30)->func_v2(a1, 1);
-            reg_G3_MTX_POP = 1;
+            G3_PopMtx(1);
         }
     }
     if (mUnk_3c & 4) {
@@ -134,7 +130,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             }
         }
         for (i = 0; i < (s8) mUnk_82; i++) {
-            reg_G3_MTX_PUSH = 0;
+            G3_PushMtx();
             struct Unk02010d78 *p6 = (struct Unk02010d78 *) data_020ab224;
             if (p6 != 0) {
                 func_v3_inline(p6);
@@ -150,11 +146,11 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
             } else {
                 ((UnkStruct_02010d78 *) mUnk_2c)->func_v2(a1, 1);
             }
-            reg_G3_MTX_POP = 1;
+            G3_PopMtx(1);
         }
     }
     if ((mUnk_3c & 2) && mUnk_30 != 0) {
-        reg_G3_MTX_PUSH = 0;
+        G3_PushMtx();
         struct Unk02010d78 *p7 = (struct Unk02010d78 *) data_020ab224;
         if (p7 != 0) {
             func_v3_inline(p7);
@@ -164,7 +160,7 @@ void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
         func_v3_inline4(0, 0, 3, (s8) mUnk_8a, mUnk_88, 0);
         reg_G3_COLOR = mUnk_86;
         ((UnkStruct_02010d78 *) mUnk_30)->func_v2(a1, 1);
-        reg_G3_MTX_POP = 1;
+        G3_PopMtx(1);
     }
 }
 

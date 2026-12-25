@@ -40,6 +40,7 @@
 #include "code_0206dc58.h"
 #include "code_0206cd3c.h"
 #include "code_0206cccc.h"
+#include "gx_inlines.h"
 
 extern "C" void func_0206f7f8(u8 *a0);
 
@@ -395,43 +396,43 @@ void CBGText::func_02006544(s32 a1, s32 a2, s32 a3) {
     switch (a1) {
         case 0:
             *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & 0x43) | (a2 << 8) | (a3 << 2);
-            pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 | 1) << 8;
+            pl0 = GX_GetVisiblePlane();
+            GX_SetVisiblePlane(pl0 | 1);
             break;
         case 1:
             *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | (a2 << 8) | (a3 << 2);
-            pl1 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl1 | 2) << 8;
+            pl1 = GX_GetVisiblePlane();
+            GX_SetVisiblePlane(pl1 | 2);
             break;
         case 2:
             *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | (a2 << 8) | (a3 << 2);
-            pl2 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl2 | 4) << 8;
+            pl2 = GX_GetVisiblePlane();
+            GX_SetVisiblePlane(pl2 | 4);
             break;
         case 3:
             *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | (a2 << 8) | (a3 << 2);
-            pl3 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl3 | 8) << 8;
+            pl3 = GX_GetVisiblePlane();
+            GX_SetVisiblePlane(pl3 | 8);
             break;
         case 4:
             *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & 0x43) | (a2 << 8) | (a3 << 2);
-            pl4 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl4 | 1) << 8;
+            pl4 = GXS_GetVisiblePlane();
+            GXS_SetVisiblePlane(pl4 | 1);
             break;
         case 5:
             *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & 0x43) | (a2 << 8) | (a3 << 2);
-            pl5 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl5 | 2) << 8;
+            pl5 = GXS_GetVisiblePlane();
+            GXS_SetVisiblePlane(pl5 | 2);
             break;
         case 6:
             *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & 0x43) | (a2 << 8) | (a3 << 2);
-            pl6 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl6 | 4) << 8;
+            pl6 = GXS_GetVisiblePlane();
+            GXS_SetVisiblePlane(pl6 | 4);
             break;
         case 7:
             *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & 0x43) | (a2 << 8) | (a3 << 2);
-            pl7 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl7 | 8) << 8;
+            pl7 = GXS_GetVisiblePlane();
+            GXS_SetVisiblePlane(pl7 | 8);
             break;
     }
     v1 = (s32) func_02006b38(mUnk_08);

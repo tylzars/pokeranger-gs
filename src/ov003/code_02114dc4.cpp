@@ -9,13 +9,13 @@
 #include "ov003/code_02102428.h"
 #include "ov003/code_02108580.h"
 #include "ov003/code_02114138.h"
-#include "registers.h"
 #include "main/code_02012fe8.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02114138.h"
 #include "main/code_02008470.h"
 #include "main/code_02010000.h"
 #include "main/code_02016094.h"
+#include "gx_inlines.h"
 
 void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
     s32 v1;
@@ -323,11 +323,11 @@ void func_ov003_021157ac(struct Unkov003_021157ac *a0) {
 }
 
 static inline s32 func_ov003_02115828_inline() {
-    return (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+    return GX_GetVisiblePlane();
 }
 
 static inline void func_ov003_02115828_inline2(s32 a0) {
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | a0 << 8;
+    GX_SetVisiblePlane(a0);
 }
 
 void func_ov003_02115828(struct Unkov003_02115828Y *a0, struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4) {
@@ -354,8 +354,8 @@ void func_ov003_02115914(void) {
 
     v1 = data_ov003_02123148;
     v1->mUnk_222c = v1->mUnk_222c | 0x10000;
-    v3 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (v3 | 8) << 8;
+    v3 = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(v3 | 8);
 }
 
 void func_ov003_02115958(void) {
@@ -364,7 +364,7 @@ void func_ov003_02115958(void) {
 
     v1 = data_ov003_02123148;
     v1->mUnk_222c = v1->mUnk_222c & ~0x10000;
-    v3 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (v3 & ~8) << 8;
+    v3 = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(v3 & ~8);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
 }

@@ -19,6 +19,7 @@
 #include "main/code_0205d0e8.h"
 #include "main/code_0204e55c.h"
 #include "main/code_02010000.h"
+#include "gx_inlines.h"
 
 const u8 data_ov003_02119798[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 
@@ -1122,8 +1123,8 @@ void func_ov003_0210bb3c(struct Unkov003_0210bb3c_2 *a0) {
     ((Unk0200a910 *) &a0->mUnk_04)->func_0200a8f0();
     func_ov003_021021f4((struct Unkov003_021021f4 *) &a0->mUnk_5c,
                         func_0200d3f4((struct Unk0200d3f4 *) &a0->mUnk_04.mUnk_30.mUnk_0c), 0);
-    pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 | 2) << 8;
+    pl0 = GX_GetVisiblePlane();
+    GX_SetVisiblePlane(pl0 | 2);
 }
 
 void func_ov003_0210bc7c(u8 *a0) {
@@ -1178,10 +1179,10 @@ void func_ov003_0210bcb4(struct Unkov003_0210bcb4_2 *a0) {
         } else if (v9 > 0x80) {
             v9 = 0x80;
         }
-        *(volatile s32 *) 0x4000014 = (-v8 & 0x1ff) | (0x1ff0000 & (v9 << 0x10));
+        reg_G2_BG1OFS = (-v8 & 0x1ff) | (0x1ff0000 & (v9 << 0x10));
         return;
     }
-    *(volatile s32 *) 0x4000014 = a0->mUnk_cc & 0x1ff;
+    reg_G2_BG1OFS = a0->mUnk_cc & 0x1ff;
 }
 
 struct Unkov003_0210bd90Z {

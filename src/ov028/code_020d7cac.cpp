@@ -13,15 +13,17 @@
 #include "ov028/code_020d5ac4_ov028.h"
 #include "main/code_02001000.h"
 #include "main/code_0200ce30.h"
+#include "g3_inlines.h"
+#include "gx_inlines.h"
 
 static inline void func_ov028_020d7cac_inline(s16 a0, s16 a1, s16 a2) {
-    *(volatile s32 *) 0x400048c = (u16) a0 | (u16) a1 << 0x10;
-    *(volatile s32 *) 0x400048c = (u16) a2;
+    reg_G3_VTX_16 = (u16) a0 | (u16) a1 << 0x10;
+    reg_G3_VTX_16 = (u16) a2;
 }
 
 static inline void func_ov028_020d7cac_inline2(s16 a0, s16 a1) {
     s32 v1 = (u16) a0 | (u16) a1 << 0x10;
-    *(volatile s32 *) 0x4000494 = v1;
+    reg_G3_VTX_XY = v1;
 }
 
 static inline s32 func_ov028_020d7cac_inline3(s32 a0, s32 a1) {
@@ -34,19 +36,19 @@ static inline s32 func_ov028_020d7cac_inline4(s32 a0, s32 a1) {
 
 static inline void func_ov028_020d7cac_inline5(u32 a0, int a1) {
     u32 v1 = 4 - (a1 == 2);
-    *(volatile u32 *) 0x40004ac = a0 >> v1;
+    reg_G3_TEXPLTT_BASE = a0 >> v1;
 }
 
 static inline void func_ov028_020d7cac_inline6(s32 a0, s32 a1) {
     for (s32 v1 = 0; v1 <= 0x10; v1++) {
         long v2 = ((u16) ((v1 << 0x10) / 0x10) >> 4) * 2;
 
-        *(volatile s32 *) 0x4000488 = 0x200;
+        reg_G3_TEXCOORD = 0x200;
         func_ov028_020d7cac_inline(a0 + (FX_SinCosTable_[v2] * 4 >> 0xc), a1 + (FX_SinCosTable_[v2 + 1] * 4 >> 0xc), 0);
-        *(volatile s32 *) 0x4000488 = 0x100;
+        reg_G3_TEXCOORD = 0x100;
         func_ov028_020d7cac_inline2(a0, a1);
     }
-    *(volatile s32 *) 0x4000504 = 0;
+    G3_End();
 }
 
 static inline struct Unkov028_020d7cacZ *func_ov028_020d7cac_inline7(struct Unkov028_020d7cacX *a0, u32 a1) {
@@ -61,23 +63,23 @@ void CDemoLine::func_v3(IDrawableListener *a1) {
         struct Unkov028_020d7cacZ *v2 = func_ov028_020d7cac_inline7(mUnk_a38, 0);
         struct Unkov028_020d7cacY *v3 = mUnk_a38->mUnk_18;
 
-        *(volatile s32 *) 0x40004a8 = (u16) v2->mUnk_0c & -0xe0000001 | (v2->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
+        reg_G3_TEXIMAGE_PARAM = (u16) v2->mUnk_0c & -0xe0000001 | (v2->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
         func_ov028_020d7cac_inline5((u16) v3->mUnk_04 << 3, v3->mUnk_00);
-        *(volatile s32 *) 0x40004a4 = mUnk_a1c << 0x10 | 0xc0;
-        *(volatile s32 *) 0x4000480 = mUnk_a14;
-        *(volatile s32 *) 0x4000500 = 2;
+        reg_G3_POLYGON_ATTR = mUnk_a1c << 0x10 | 0xc0;
+        reg_G3_COLOR = mUnk_a14;
+        G3_Begin(2);
         {
             s32 x = mUnk_10[0].mUnk_00 >> 0xc;
             s32 y = mUnk_10[0].mUnk_04 >> 0xc;
             func_ov028_020d7cac_inline6(x, y);
         }
-        *(volatile s32 *) 0x4000500 = 2;
+        G3_Begin(2);
         {
             s32 x = (&mUnk_10[mUnk_a10])[-1].mUnk_00 >> 0xc;
             s32 y = (&mUnk_10[mUnk_a10])[-1].mUnk_04 >> 0xc;
             func_ov028_020d7cac_inline6(x, y);
         }
-        *(volatile s32 *) 0x4000500 = 3;
+        G3_Begin(3);
 
         s32 v4;
         s32 v5;
@@ -107,16 +109,16 @@ void CDemoLine::func_v3(IDrawableListener *a1) {
                 v14 += (s32) (((v21 << 32 >> 32) * v11 + 0x800) >> 0xc);
                 v15 += (s32) ((v21 * v10 + 0x800) >> 0xc);
             }
-            *(volatile s32 *) 0x4000488 = 0x200;
+            reg_G3_TEXCOORD = 0x200;
             func_ov028_020d7cac_inline(v12 >> 0xc, v13 >> 0xc, v8);
-            *(volatile s32 *) 0x4000488 = 0;
+            reg_G3_TEXCOORD = 0;
             func_ov028_020d7cac_inline2(v14 >> 0xc, v15 >> 0xc);
             v4 = v12;
             v5 = v13;
             v6 = v14;
             v7 = v15;
         }
-        *(volatile s32 *) 0x4000504 = 0;
+        G3_End();
     }
     if (!a1) {
         return;
@@ -201,9 +203,9 @@ void CDemoLogoState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     *(vu16 *) 0x5000000 = 0x7fff;
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x200;
+    GXS_SetVisiblePlane(0x2);
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
+    GX_SetVisiblePlane(0x3);
     func_ov028_020d2924((struct Unkov028_020d2924_4 *) a1, 1, 0, 1);
     v1 = func_0207331c((vu16 *) 0x400006c) > 0 ? 2 : 1;
     func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 0, 0x1e, v1);
@@ -277,7 +279,7 @@ void CDemoLogoState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 0, 0x1e, 0);
             func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 1, 0x1e, 0);
             func_ov028_020d8798(1, 0x2569, 1);
-            *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
+            GX_SetVisiblePlane(0);
             mUnk_08 = 0;
             mUnk_04 = 4;
             break;

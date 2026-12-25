@@ -14,6 +14,7 @@
 #include "main/code_020096fc.h"
 #include "ov003/code_020d74a0.h"
 #include "ov003/code_020d68d4.h"
+#include "gx_inlines.h"
 
 void CCaptureUpperNormalScreen::func_v6() {
     func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_08);
@@ -22,7 +23,7 @@ void CCaptureUpperNormalScreen::func_v6() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
+    GXS_SetVisiblePlane(0x1);
 }
 
 struct Unk02017708B_2 {

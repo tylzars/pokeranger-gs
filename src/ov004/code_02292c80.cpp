@@ -10,9 +10,9 @@
 #include "ov004/code_022969a4.h"
 #include "ov004/code_02298698.h"
 #include "ov004/exp_heap.h"
-#include "registers.h"
 #include "types.h"
 #include "ov004/code_022924f4.h"
+#include "gx_inlines.h"
 
 MessageBox *gMessageBox;
 
@@ -26,7 +26,7 @@ void InitMultiBootParent(u8 *a0) {
 void AdvanceMessageBoxRelease(TaskEntry *task, void *arg) {
     s32 i;
 
-    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
+    GX_SetVisibleWnd(0);
     func_ov004_022960bc(gMessageBox->mBox);
     func_ov004_022960bc(gMessageBox->mText);
     for (i = 0; i < data_ov004_022afeec[gMessageBox->mKind]; i++) {

@@ -24,6 +24,7 @@
 #include "main/code_02047974.h"
 #include "ov016/code_020d00c0_ov016.h"
 #include "ov020/code_020d11f0.h"
+#include "g3_inlines.h"
 
 s32 data_020a4750 = -1;
 s32 data_020b6d10;
@@ -435,10 +436,8 @@ void func_0203ed2c(struct Unk0200cef8 *a0) {
 s32 CFieldCaptureLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     u32 v1;
 
-    *(volatile s32 *) 0x4000450 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    G3_RestoreMtx(0);
+    G3_Translate(0, 0, a1 + 1);
     v1 = mUnk_c08 - 1;
     if (v1 <= 1) {
         v1 = 1;

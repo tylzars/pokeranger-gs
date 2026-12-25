@@ -12,6 +12,7 @@
 #include "main/code_0201ab68.h"
 #include "main/code_02022000.h"
 #include "main/code_020096fc.h"
+#include "registers.h"
 
 extern u8 data_020a2ea4[];
 extern u8 data_020a2ed8[];
@@ -118,7 +119,7 @@ void func_0201e56c(struct Unk0201e56c_2 *a0) {
     v3 = 0;
     gp = (Unk0200b91c *) &data_020aa7d4;
     for (; v3 < 0x10; v3++) {
-        func_0200b95c(v2, *(volatile s32 *) 0x4000000 & 0x300010, gp, (void *) v1);
+        func_0200b95c(v2, reg_GX_DISPCNT & 0x300010, gp, (void *) v1);
         v1++;
         v2++;
     }

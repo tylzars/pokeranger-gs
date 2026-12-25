@@ -248,7 +248,7 @@ struct Unkov004_022f1ae4 data_ov004_022f1ae4;
 s32 func_ov004_02297e1c(void) {
     s32 v1;
 
-    data_ov004_022f1ae4.mUnk_04 = *(volatile s32 *) 0x4000210;
+    data_ov004_022f1ae4.mUnk_04 = reg_OS_IE;
     OS_SetIrqMask(0x40018);
     OS_EnableIrqMask(1);
     data_ov004_022f1ae4.mUnk_00 = (int) (OS_GetIrqFunction(1));

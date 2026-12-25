@@ -22,6 +22,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
 #include "main/code_020596a0.h"
+#include "g3_inlines.h"
 
 struct Unkov002_0210b5bc_41 {
     /* 000 */ void *mUnk_00;
@@ -714,15 +715,15 @@ void CReleaseScene::func_v3() {
     func_0200ce88(&data_020ab4a0);
     G3X_Reset();
     func_0200cf88(&data_020ab4a0);
-    *(volatile s32 *) 0x4000444 = 0;
+    G3_PushMtx();
     v1 = &a0->mUnk_25e8;
     ((UnkVirtuals *) v1)->func_v7();
     data_020bd31c->func_02059f14();
     data_020b7b38.func_02041d28();
     func_0200cf7c(&data_020ab4a0);
     func_0200d018(&data_020ab4a0);
-    *(volatile s32 *) 0x4000448 = 1;
-    *(volatile s32 *) 0x4000540 = 1;
+    G3_PopMtx(1);
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CReleaseScene::func_v5() {
