@@ -398,6 +398,21 @@ libs/NitroSDK/os/src/asm_02067870.s:
     .text       start:0x020793d0 end:0x020793dc
 
 // provisional: file name and boundaries
+libs/NitroSDK/dgt/src/code_0207e01c.c:
+    complete
+    .text       start:0x0207e01c end:0x0207e124
+
+// provisional: file name and boundaries
+libs/NitroSDK/dgt/src/code_0207e1dc.c:
+    complete
+    .text       start:0x0207e1dc end:0x0207e5e0
+
+// provisional: file name and boundaries
+libs/NitroSDK/dgt/src/digest_hash_block.s:
+    complete
+    .text       start:0x0207eb7c end:0x0207ee10
+
+// provisional: file name and boundaries
 libs/NitroSDK/cp/src/divider_context.s:
     complete
     .text       start:0x0207ee10 end:0x0207ee8c
