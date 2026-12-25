@@ -820,6 +820,11 @@ libs/NitroSDK/os/src/lock_id_allocate.s:
     .text       start:0x02076e1c end:0x02076e84
 
 // provisional: file name and boundaries
+libs/NitroSDK/os/src/code_02064ee0.s:
+    complete
+    .text       start:0x02076e84 end:0x02076ecc
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02076ecc.c:
     complete
     .text       start:0x02076ecc end:0x02076ef4
@@ -840,14 +845,34 @@ libs/NitroSDK/os/src/code_02077350.c:
     .text       start:0x02077350 end:0x0207755c
 
 // provisional: file name and boundaries
+libs/NitroSDK/os/src/code_0207755c.c:
+    complete
+    .text       start:0x0207755c end:0x020775d8
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/code_0207769c.c:
+    complete
+    .text       start:0x0207769c end:0x020776b4
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020776b4.c:
     complete
     .text       start:0x020776b4 end:0x0207781c
 
 // provisional: file name and boundaries
+libs/NitroSDK/os/src/code_0207781c.c:
+    complete
+    .text       start:0x0207781c end:0x020778d4
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020778f0.c:
     complete
     .text       start:0x020778f0 end:0x020779a0
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/code_020779a0.c:
+    complete
+    .text       start:0x020779a0 end:0x02077a68
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02077a68.c:
@@ -878,6 +903,11 @@ libs/NitroSDK/os/src/code_02077c2c.c:
 libs/NitroSDK/os/src/code_02077c6c.c:
     complete
     .text       start:0x02077c6c end:0x02077e40
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/code_02077e40.c:
+    complete
+    .text       start:0x02077e40 end:0x02077ebc
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02077ebc.c:
@@ -1832,9 +1862,19 @@ libs/NitroSDK/os/src/code_0208d024.c:
     .text       start:0x0208d024 end:0x0208d04c
 
 // provisional: file name and boundaries
+libs/NitroSDK/os/src/code_0208d04c.c:
+    complete
+    .text       start:0x0208d04c end:0x0208d0b8
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_0208d0b8.c:
     complete
     .text       start:0x0208d0b8 end:0x0208d194
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/code_0208da10.c:
+    complete
+    .text       start:0x0208da10 end:0x0208da80
 
 // provisional: file name and boundaries
 libs/msl/src/print_memory_multibyte_write.c:
