@@ -4,7 +4,7 @@ void func_0206cd80(NNSSndHandle *handle, s32 archive, s32 index);
 void func_0206cc8c(NNSSndHandle *handle, s32 volume);
 void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, void *data, u32 offset, SNDBankData *bank);
 void func_0206d05c(NNSSndSeqPlayer *seq);
-NNSSndSeqPlayer *func_0206cfc4(NNSSndHandle *handle, s32 index, s32 priority);
+NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority);
 void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq);
 void func_0206cccc(NNSSndHandle *handle, s32 priority);
 NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, SNDBankData **pData);
@@ -161,7 +161,7 @@ BOOL StartSeq(void *handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndArcS
     SNDBankData *bank;
     NNSSndHeap *heap;
 
-    seqPlayer = func_0206cfc4(handle, playerNo, playerPrio);
+    seqPlayer = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, playerPrio);
     if (seqPlayer == 0) {
         return 0;
     }
@@ -186,7 +186,7 @@ s32 StartSeqArc(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, NNSSndSe
     void *p;
     SNDBankData *r;
 
-    p = func_0206cfc4(handle, playerNo, playerPrio);
+    p = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, playerPrio);
     if (p == 0) {
         return 0;
     }

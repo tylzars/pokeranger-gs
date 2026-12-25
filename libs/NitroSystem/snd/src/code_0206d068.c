@@ -4,7 +4,7 @@ extern NNSFndList sFreeList;
 extern NNSFndList sPrioList;
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
-void func_0206d2e4(NNSSndSeqPlayer *seq);
+void ShutdownPlayer(NNSSndSeqPlayer *seq);
 void SND_StopSeq(int playerNo);
 void SND_SetPlayerVolume(int playerNo, int volume);
 void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);
@@ -106,7 +106,7 @@ void ForceStopSeq(NNSSndSeqPlayer *seq) {
         SND_SetPlayerVolume(seq->mPlayerNo, -723);
     }
     SND_StopSeq(seq->mPlayerNo);
-    func_0206d2e4(seq);
+    ShutdownPlayer(seq);
 }
 
 // Takes the first free sequence player, or stops the lowest priority busy one when priority is not lower than its

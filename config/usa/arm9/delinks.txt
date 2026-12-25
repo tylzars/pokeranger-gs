@@ -216,9 +216,19 @@ libs/NitroSystem/snd/src/sound_channel_alarm_and_capture_locks.c:
     .text       start:0x0206c9a0 end:0x0206c9bc
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206ca40.c:
+    complete
+    .text       start:0x0206ca40 end:0x0206ca58
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206ca58.c:
     complete
     .text       start:0x0206ca58 end:0x0206cb24
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_player_control.c:
+    complete
+    .text       start:0x0206cb34 end:0x0206cb98
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206cdac.c:
@@ -226,9 +236,19 @@ libs/NitroSystem/snd/src/code_0206cdac.c:
     .text       start:0x0206cdac end:0x0206ce60
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206cfc4.c:
+    complete
+    .text       start:0x0206cfc4 end:0x0206d05c
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206d068.c:
     complete
     .text       start:0x0206d068 end:0x0206d2e4
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206d2e4.c:
+    complete
+    .text       start:0x0206d2e4 end:0x0206d368
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206d368.c:
@@ -236,9 +256,19 @@ libs/NitroSystem/snd/src/code_0206d368.c:
     .text       start:0x0206d368 end:0x0206d418
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_stream_channels_and_buffers.c:
+    complete
+    .text       start:0x0206d418 end:0x0206d4f0
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_stream_control.c:
     complete
     .text       start:0x0206d4f0 end:0x0206d518
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206d518.c:
+    complete
+    .text       start:0x0206d518 end:0x0206d6b8
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206d6b8.c:
@@ -246,9 +276,24 @@ libs/NitroSystem/snd/src/code_0206d6b8.c:
     .text       start:0x0206d6b8 end:0x0206d794
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206d794.c:
+    complete
+    .text       start:0x0206d794 end:0x0206d7c4
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206d7c4.c:
     complete
     .text       start:0x0206d7c4 end:0x0206d868
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206d878.c:
+    complete
+    .text       start:0x0206d878 end:0x0206d9e4
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_archive_load.c:
+    complete
+    .text       start:0x0206dcd8 end:0x0206deb0
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_archive_open_and_lookup.c:
@@ -271,9 +316,19 @@ libs/NitroSystem/snd/src/code_0206e258.c:
     .text       start:0x0206e258 end:0x0206e2bc
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206e2e4.c:
+    complete
+    .text       start:0x0206e2e4 end:0x0206e30c
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206e3f4.c:
     complete
     .text       start:0x0206e3f4 end:0x0206e438
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206e438.c:
+    complete
+    .text       start:0x0206e438 end:0x0206e444
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206e444.c:
@@ -286,14 +341,29 @@ libs/NitroSystem/snd/src/code_0206e5a0.c:
     .text       start:0x0206e5a0 end:0x0206e654
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206e728.c:
+    complete
+    .text       start:0x0206e728 end:0x0206e734
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206e778.c:
     complete
     .text       start:0x0206e778 end:0x0206e808
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_archive_data_loading.c:
+    complete
+    .text       start:0x0206e808 end:0x0206e820
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206e820.c:
     complete
     .text       start:0x0206e820 end:0x0206ebd4
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206ebd4.c:
+    complete
+    .text       start:0x0206ebd4 end:0x0206ec74
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206ef2c.c:
@@ -306,9 +376,34 @@ libs/NitroSystem/snd/src/code_0206f00c.c:
     .text       start:0x0206f00c end:0x0206f520
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_archive_stream_player.c:
+    complete
+    .text       start:0x0206f6ec end:0x0206f764
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206f784.c:
+    complete
+    .text       start:0x0206f784 end:0x0206f7c0
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206f9f4.c:
+    complete
+    .text       start:0x0206f9f4 end:0x0206fa20
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/sound_archive_item_loading.c:
+    complete
+    .text       start:0x0206fe1c end:0x0206fe40
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_archive_stream.c:
     complete
     .text       start:0x0206fea0 end:0x0206ff10
+
+// provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_0206ff60.c:
+    complete
+    .text       start:0x0206ff60 end:0x0206ffa0
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206ffa0.c:
