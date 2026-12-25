@@ -1086,3 +1086,165 @@ libs/NitroSDK/os/src/code_0208d024.c:
 libs/NitroSDK/os/src/code_0208d0b8.c:
     complete
     .text       start:0x0208d0b8 end:0x0208d194
+
+// provisional: file name and boundaries
+libs/msl/src/print_memory_multibyte_write.c:
+    complete
+    .text       start:0x0208dba8 end:0x0208dc10
+    .exceptix   start:0x020956f8 end:0x02095704
+
+// provisional: file name and boundaries
+libs/msl/src/code_0208dc20.c:
+    complete
+    .text       start:0x0208dc20 end:0x0208dcd8
+    .exceptix   start:0x02095704 end:0x02095710
+
+// provisional: file name and boundaries
+libs/msl/src/code_0208e190.c:
+    complete
+    .text       start:0x0208e190 end:0x0208e290
+    .exceptix   start:0x02095734 end:0x0209574c
+
+// provisional: file name and boundaries
+libs/msl/src/code_0208e2f0.c:
+    complete
+    .text       start:0x0208e2f0 end:0x0208e438
+
+// provisional: file name and boundaries
+libs/msl/src/code_0208fc74.c:
+    complete
+    .text       start:0x0208fc74 end:0x02090508
+    .exception  start:0x02095624 end:0x0209562c
+    .exceptix   start:0x02095788 end:0x020957ac
+
+// provisional: file name and boundaries
+libs/msl/src/code_02090620.c:
+    complete
+    .text       start:0x02090620 end:0x020906a0
+    .exceptix   start:0x020957b8 end:0x020957d0
+
+// provisional: file name and boundaries
+libs/msl/src/string.c:
+    complete
+    .text       start:0x02090854 end:0x02090988
+
+// provisional: file name and boundaries
+libs/msl/src/code_02090b00.c:
+    complete
+    .text       start:0x02090b00 end:0x02090b3c
+
+// provisional: file name and boundaries
+libs/msl/src/code_02090f90.c:
+    complete
+    .text       start:0x02090f90 end:0x0209106c
+    .exceptix   start:0x020957e8 end:0x02095800
+
+// provisional: file name and boundaries
+libs/msl/src/code_020910e0.c:
+    complete
+    .text       start:0x020910e0 end:0x02091144
+
+// provisional: file name and boundaries
+libs/msl/src/float_digits.c:
+    complete
+    .text       start:0x0209144c end:0x020914b8
+
+// provisional: file name and boundaries
+libs/msl/src/code_02091508.c:
+    complete
+    .text       start:0x02091508 end:0x02091548
+    .exceptix   start:0x02095818 end:0x02095824
+
+// provisional: file name and boundaries
+libs/msl/src/code_02091614.c:
+    complete
+    .text       start:0x02091614 end:0x02091bb8
+    .exceptix   start:0x02095830 end:0x02095854
+
+// provisional: file name and boundaries
+libs/msl/src/code_02091d38.c:
+    complete
+    .text       start:0x02091d38 end:0x02091de0
+    .exceptix   start:0x02095860 end:0x0209586c
+
+// provisional: file name and boundaries
+libs/msl/src/code_02091de0.c:
+    complete
+    .text       start:0x02091de0 end:0x02091ef8
+
+// provisional: file name and boundaries
+libs/msl/src/soft_double_arithmetic_and_float_add.s:
+    complete
+    .text       start:0x02091f60 end:0x02092c50
+
+// provisional: file name and boundaries
+libs/msl/src/float_not_a_number_result.c:
+    complete
+    .text       start:0x02092c50 end:0x02092c58
+
+// provisional: file name and boundaries
+libs/msl/src/double_compare.s:
+    complete
+    .text       start:0x02092c58 end:0x02092d80
+
+// provisional: file name and boundaries
+libs/msl/src/float_greater_compare.s:
+    complete
+    .text       start:0x02092d80 end:0x02092ddc
+
+// provisional: file name and boundaries
+libs/msl/src/float_divide_and_to_int.s:
+    complete
+    .text       start:0x02092e38 end:0x02092e6c
+
+// provisional: file name and boundaries
+libs/msl/src/float_int_convert_multiply.s:
+    complete
+    .text       start:0x02092e6c end:0x02092eb4
+
+// provisional: file name and boundaries
+libs/msl/src/asm_02081184.s:
+    complete
+    .text       start:0x02092eb4 end:0x02093094
+
+// provisional: file name and boundaries
+libs/msl/src/float_subtract.s:
+    complete
+    .text       start:0x02093094 end:0x02093318
+
+// provisional: file name and boundaries
+libs/msl/src/integer_multiply_and_divide.s:
+    complete
+    .text       start:0x02093520 end:0x02093930
+
+// provisional: file name and boundaries
+libs/msl/src/debugger_semihosting_calls.s:
+    complete
+    .text       start:0x02093934 end:0x0209396c
+
+// provisional: file name and boundaries
+libs/msl/src/swi_runtime_support.c:
+    complete
+    .text       start:0x020939bc end:0x020939f0
+    .exceptix   start:0x02095878 end:0x02095884
+
+// provisional: file name and boundaries
+libs/msl/src/unwind_action_code_read.c:
+    complete
+    .text       start:0x02093c7c end:0x02093c98
+
+// provisional: file name and boundaries
+libs/msl/src/code_02094e54.c:
+    complete
+    .text       start:0x02094e54 end:0x02094ec4
+    .exceptix   start:0x020958f0 end:0x02095908
+
+// provisional: file name and boundaries
+libs/msl/src/global_object_destructor_registration.c:
+    complete
+    .text       start:0x02095280 end:0x020952a0
+
+// provisional: file name and boundaries
+libs/msl/src/exception_rethrow.s:
+    complete
+    .text       start:0x020955cc end:0x02095618

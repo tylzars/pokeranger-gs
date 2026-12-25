@@ -1,0 +1,33 @@
+#pragma once
+
+#include "formatted_text_to_buffer.h"
+
+// Multibyte conversion functions of the active locale.
+typedef struct {
+    /* 00 */ int (*mbtowc)(unsigned short *, const char *, size_t);
+    /* 04 */ int (*wctomb)(char *, unsigned short);
+} CharConv;
+
+typedef struct {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ CharConv *conv;
+} Locale;
+
+#ifndef __cplusplus
+typedef unsigned short wchar_t;
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int mbtowc(wchar_t *dst, const char *src, size_t n);
+int wctomb(char *dst, wchar_t wc);
+int WcToMbLocale(char *s, wchar_t wc);
+size_t wcstombs(char *dst, const wchar_t *src, size_t count);
+void *memcpy(void *dst, const void *s, size_t count);
+
+#ifdef __cplusplus
+}
+#endif
