@@ -83,12 +83,12 @@ struct Unkov023_020d5b18Z {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov023_020d5b18(struct Unkov023_020d5b18_2 *a0, s32 a1) {
+s32 func_ov023_020d5b18(CWaterActor *a0, s32 a1) {
     s32 v1;
-    Unk020031ac *v2;
+    struct Unkov023_020d5b18Z *v2;
 
     v1 = 0;
-    v2 = ((CActor *) a0)->func_v11();
+    v2 = (Unkov023_020d5b18Z *) (a0->func_v11());
     struct Unk020031ac w = *(struct Unk020031ac *) v2;
     if (a0->mUnk_1f0 > 0) {
         if (w.mUnk_04 - a0->mUnk_1e4 > a1 + 0x100000) {
