@@ -484,7 +484,6 @@ src/ov027/code_020e03e4.cpp:
 src/ov027/code_020e1048_ov027.cpp:
     .text       start:0x020e1048 end:0x020e1c48
     .rodata     start:0x020e9fe8 end:0x020ea004
-    .data       start:0x020eaaa0 end:0x020eaaa4
 
 // provisional: file name and boundaries
 src/ov027/code_020e1c48.cpp:

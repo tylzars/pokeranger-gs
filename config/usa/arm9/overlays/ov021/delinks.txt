@@ -11,7 +11,6 @@ src/ov021/code_020d00c0_ov021.cpp:
 // provisional: file name and boundaries
 src/ov021/code_020d04e4.cpp:
     .text       start:0x020d04e4 end:0x020d0bc8
-    .rodata     start:0x020d23f0 end:0x020d26c0
 
 // provisional: file name and boundaries
 src/ov021/code_020d0bc8.cpp:
