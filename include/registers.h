@@ -4,6 +4,7 @@
 #include "types.h"
 
 #define reg_GX_DISPCNT (*(vu32 *) 0x04000000)
+#define reg_GX_DISPSTAT (*(vu16 *) 0x04000004)
 #define reg_G2_BG0CNT (*(vu16 *) 0x04000008)
 #define reg_G2_BG1CNT (*(vu16 *) 0x0400000a)
 #define reg_G2_BG2CNT (*(vu16 *) 0x0400000c)
@@ -16,6 +17,7 @@
 #define reg_G2_WININ (*(vu16 *) 0x04000048)
 #define reg_G2_WINOUT (*(vu16 *) 0x0400004a)
 #define reg_G2_BLDCNT (*(vu16 *) 0x04000050)
+#define reg_G3X_DISP3DCNT (*(vu16 *) 0x04000060)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
 #define reg_PAD_KEYINPUT (*(const vu16 *) 0x04000130)
 #define reg_MI_EXMEMCNT (*(vu16 *) 0x04000204)
@@ -40,6 +42,7 @@
 #define reg_G3X_EDGE_COLOR_0 (*(vu32 *) 0x04000330)
 #define reg_G3X_FOG_TABLE_0 (*(vu32 *) 0x04000360)
 #define reg_G3X_GXFIFO (*(vu32 *) 0x04000400)
+#define reg_G3_MTX_MULT_3x3 (*(vu32 *) 0x04000468)
 #define reg_GXS_DB_DISPCNT (*(vu32 *) 0x04001000)
 #define reg_G2S_DB_BG0CNT (*(vu16 *) 0x04001008)
 #define reg_G2S_DB_BG1CNT (*(vu16 *) 0x0400100a)
@@ -73,3 +76,4 @@
 #define REG_G2S_DB_WINOUT_OBJWININ_MASK 0x3f00
 #define REG_G2_WININ_WIN1IN_MASK 0x3f00
 #define REG_G2_WINOUT_OBJWININ_MASK 0x3f00
+#define REG_G3X_DISP3DCNT_PRI_MASK 0x4000

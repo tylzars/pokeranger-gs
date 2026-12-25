@@ -1,0 +1,13 @@
+#include "vertical_and_horizontal_blank_interrupts.h"
+
+u32 GX_HBlankIntr(s32 enable) {
+    u32 prevEnable;
+
+    prevEnable = reg_GX_DISPSTAT & 0x10;
+    if (enable != 0) {
+        reg_GX_DISPSTAT |= 0x10;
+    } else {
+        reg_GX_DISPSTAT &= ~0x10;
+    }
+    return prevEnable;
+}
