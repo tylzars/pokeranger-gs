@@ -357,20 +357,19 @@ void CSkyEnvEffect::func_ov003_0210f248() {
     u16 angle = v1->mUnk_e54->mUnk_34;
 
     if (angle != 0) {
-        s32 &x = pos.mUnk_00;
         s32 z;
         s32 limit;
 
-        x += MUL_FIXED12_ROUNDED(-(pos.mUnk_08 + 0x40000), FX_SinCosTable_[angle >> 4 << 1]);
+        pos.mUnk_00 += MUL_FIXED12_ROUNDED(-(pos.mUnk_08 + 0x40000), FX_SinCosTable_[angle >> 4 << 1]);
         z = pos.mUnk_08;
         if (z < 0) {
             z = -z;
         }
         limit = (((z >> 0xc) << 7) / 0x200 + 0x180) << 0xc;
-        if (x > limit) {
-            x -= limit * 2;
-        } else if (x < -limit) {
-            x += limit * 2;
+        if (pos.mUnk_00 > limit) {
+            pos.mUnk_00 -= limit * 2;
+        } else if (pos.mUnk_00 < -limit) {
+            pos.mUnk_00 += limit * 2;
         }
     }
     struct Unkov003_0210f248W *v2 = v1->mUnk_e54;
