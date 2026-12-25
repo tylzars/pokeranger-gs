@@ -53,6 +53,56 @@ libs/NitroSystem/fnd/src/code_02068e10.c:
     .text       start:0x02068e10 end:0x02068e38
 
 // provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_02069ec0.c:
+    complete
+    .text       start:0x02069ec0 end:0x02069ef8
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_02069f44.c:
+    complete
+    .text       start:0x02069f44 end:0x02069f6c
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/screen_data_unpack.c:
+    complete
+    .text       start:0x0206a0a0 end:0x0206a11c
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/sprite_animation_control.c:
+    complete
+    .text       start:0x0206a478 end:0x0206a490
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_0206a500.c:
+    complete
+    .text       start:0x0206a500 end:0x0206a564
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_0206aa7c.c:
+    complete
+    .text       start:0x0206aa7c end:0x0206ab68
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_0206abb0.c:
+    complete
+    .text       start:0x0206abb0 end:0x0206abf8
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_0206acf0.c:
+    complete
+    .text       start:0x0206acf0 end:0x0206adf8
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_0206bc8c.c:
+    complete
+    .text       start:0x0206bc8c end:0x0206bdf4
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_0206c660.c:
+    complete
+    .text       start:0x0206c660 end:0x0206c82c
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_main_init_and_channel_locks.c:
     complete
     .text       start:0x0206c8b4 end:0x0206c91c
