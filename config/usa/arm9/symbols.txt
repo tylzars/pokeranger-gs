@@ -4238,7 +4238,7 @@ func_02080914 kind:function(arm,size=0x74) addr:0x02080914
 func_02080988 kind:function(arm,size=0x38) addr:0x02080988
 func_020809c0 kind:function(arm,size=0x7c) addr:0x020809c0
 func_02080a3c kind:function(arm,size=0x38) addr:0x02080a3c
-func_02080a74 kind:function(arm,size=0x550) addr:0x02080a74
+RtcCommonCallback kind:function(arm,size=0x550) addr:0x02080a74
 RtcBCD2HEX kind:function(arm,size=0x70) addr:0x02080fc4
 func_02081034 kind:function(arm,size=0x10) addr:0x02081034
 MicWaitBusy kind:function(arm,size=0x18) addr:0x02081044
@@ -6177,7 +6177,7 @@ data_020c85ac kind:bss addr:0x020c85ac
 data_020c85c0 kind:bss addr:0x020c85c0
 data_020c85c4 kind:bss addr:0x020c85c4
 data_020c85c8 kind:bss addr:0x020c85c8
-data_020c85d8 kind:bss addr:0x020c85d8
+gClockRequest kind:bss addr:0x020c85d8
 gMicrophoneCommand kind:bss addr:0x020c85e0
 data_020c85e4 kind:bss addr:0x020c85e4
 data_020c8608 kind:bss addr:0x020c8608
