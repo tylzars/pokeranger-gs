@@ -53,6 +53,36 @@ libs/NitroSystem/fnd/src/code_02068e10.c:
     .text       start:0x02068e10 end:0x02068e38
 
 // provisional: file name and boundaries
+libs/NitroSystem/gfd/src/vram_transfer_queue.c:
+    complete
+    .text       start:0x02068ea4 end:0x02068ed0
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_020691a0.c:
+    complete
+    .text       start:0x020691a0 end:0x02069250
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_02069274.c:
+    complete
+    .text       start:0x02069274 end:0x0206933c
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/linked_vram_block_pool.c:
+    complete
+    .text       start:0x020694ec end:0x02069548
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/linked_texture_vram_alloc.c:
+    complete
+    .text       start:0x020697ec end:0x02069948
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/linked_palette_vram_alloc.c:
+    complete
+    .text       start:0x02069b68 end:0x02069ccc
+
+// provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_02069ec0.c:
     complete
     .text       start:0x02069ec0 end:0x02069ef8
