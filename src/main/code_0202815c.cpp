@@ -406,7 +406,7 @@ struct Unk020289b8B {
     /* f8 */ s32 mUnk_f8;
 };
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 5 words differ (first +0x4)
+// non-matching: size
 void func_02028980(struct Unk020232c8 *a0, struct Unk020289b8B *a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk02028980 *v2;
@@ -708,22 +708,17 @@ struct Unk020a1e78_13 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-// non-matching: regs, sched: 11 words differ (first +0xc)
+// non-matching: regs, sched
 s32 func_02028af4(UnkStruct_020287f4 *a0, s32 a1, s32 a2) {
     u32 v2;
-    s32 v3;
-    u16 v4;
     struct Unk02025d04_2 *v5;
 
     s32 v1 __attribute__((aligned(4))) = 0;
-    v2 = a1 << 0x10;
-    v3 = v2 >> 0x10;
-    v4 = a2;
     while (v1 < 2) {
         v2 = func_020267c4(a0, 0xeb, v1, 0);
         if (v2 != -1) {
             v5 = (Unk02025d04_2 *) (a0->mUnk_00[v2]);
-            v2 = v5->mUnk_00->mUnk_64(v5, v3, v4);
+            v2 = v5->mUnk_00->mUnk_64(v5, (u16) a1, (u16) a2);
         }
         v1++;
     }

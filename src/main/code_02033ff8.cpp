@@ -397,8 +397,15 @@ struct Unk02034400Z {
 
 s32 func_0203435c(...);
 
+static inline void SetUnkF0_02034400(struct Unk02034310 *a0, s32 x) {
+    if (!x) {
+        a0->mUnk_f0 = 0;
+    } else {
+        a0->mUnk_f0 = 1;
+    }
+}
+
 #pragma opt_propagation off
-// non-matching: order: movne r0, #1 then moveq r0, #0 at +0x34 vs moveq then movne
 void func_02034400(struct Unk02034310 *a0, struct Unk02034400 *a1) {
     s32 v1;
     struct Unk020292c4B_4 *v2;
@@ -407,8 +414,7 @@ void func_02034400(struct Unk02034310 *a0, struct Unk02034400 *a1) {
     s32 n;
 
     ((CEnvEffectSpot *) a0)->func_0203435c(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10, a1->mUnk_14);
-    v1 = a1->mUnk_18 != 0;
-    a0->mUnk_f0 = v1;
+    SetUnkF0_02034400(a0, a1->mUnk_18);
     n = 8;
     v2 = a1->mUnk_00;
     v3 = (Unk020292c4C_4 *) (a1->mUnk_04);

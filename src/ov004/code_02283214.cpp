@@ -87,7 +87,7 @@ extern u8 data_ov004_022b202c[];
 s32 _ull_mod(...);
 s64 _ll_udiv(...);
 
-// non-matching: frame, regs, order: 24 words differ (first +0x28)
+// non-matching: frame, regs, order
 void func_ov004_022832fc(void) {
     struct Unkov004_02296dfc_3 *v1;
     s32 v2;
@@ -99,10 +99,10 @@ void func_ov004_022832fc(void) {
     s32 v8;
     s64 v10;
     struct Unkov004_022832fcY sp14;
-    u8 sp1a[20];
+    struct Unkov004_022832fcX sp68;
     struct Unkov004_022832fcZ sp58;
     u8 sp2e[42];
-    struct Unkov004_022832fcX sp68;
+    u8 sp1a[20];
 
     v1 = (struct Unkov004_02296dfc_3 *) func_ov004_02296bfc(0, 0);
     OS_GetMacAddress(&sp14);

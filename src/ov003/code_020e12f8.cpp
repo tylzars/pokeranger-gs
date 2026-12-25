@@ -195,11 +195,11 @@ struct Unkov003_020e13e4W {
     /* 07 */ u8 pad_07[0x5];
 };
 
-// non-matching: frame, regs, order: 6 words differ (first +0x288)
+// non-matching: frame, regs, order
 s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0) {
     struct Unkov003_020e13e4Y *v6;
     s32 v7;
-    s32 v8;
+    u32 v8;
     u32 v9;
     s32 v10;
     struct Unkov003_020e13e4B *v11;
@@ -208,15 +208,15 @@ s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0) {
     u32 v14;
     u32 v15;
     s32 v16;
-    struct Unkov003_020e13e4C_2 *v17;
     s32 v18;
+    struct Unkov003_020e13e4C_2 *v17;
     struct Unkov003_020e13e4C_2 *v19;
     struct Unkov003_020e13e4Y spc;
     struct Unkov003_020e13e4W sp28;
     s32 v1 __attribute__((aligned(4))) = 0;
     s32 v2 = 0;
     struct Unkov003_0211df3c_7 *v3 = (*(struct Unkov003_0211df3c_7 **) &data_ov003_0211e234);
-    s32 v4 = 1;
+    u32 v4 = 1;
     struct Unkov003_020e13e4X sp14;
     func_02012f04((struct Unk02012f04_2 *) &sp14,
                   (struct Unk02012f04B_2 *) (*(struct Unkov003_0211e22c_5 **) &data_ov003_0211e22c));
@@ -228,10 +228,10 @@ s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0) {
                 if (v5->mUnk_1e0 != 0) {
                     v7 = v5->mUnk_1d4;
                     v8 = v5->mUnk_1d8;
-                    sp14.mUnk_08 = v7;
-                    sp14.mUnk_0c = v8;
                     sp14.mUnk_10 = v5->mUnk_1dc;
                     spc.mUnk_00 = v7;
+                    sp14.mUnk_08 = v7;
+                    sp14.mUnk_0c = v8;
                     spc.mUnk_04 = v8;
                     if (func_ov003_020e7380((s32) &a0->mUnk_1d4, (s32) v6) != 0) {
                         if (v5->mUnk_1e8 != 1) {
@@ -314,7 +314,7 @@ s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0) {
     return v1;
 }
 
-// non-matching: frame, order: str to sp+0x20 at +0xac vs +0xa0; str to sp+0x24 at +0xb4 vs +0xa4
+// non-matching: frame, order
 s32 func_ov003_020e16d0(struct Unkov003_020dd790 *a0) {
     struct Unk02012f04B *v1 = data_ov003_0211e22c;
     struct Unkov003_0211df3c *v2 = data_ov003_0211e234;
@@ -544,7 +544,7 @@ struct Unkov003_020e1b34X {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-// non-matching: regs, sched: 4 words differ (first +0x80)
+// non-matching: regs, sched
 s32 func_ov003_020e1b34(struct Unkov003_020e1a78 *a0) {
     s32 v2;
     struct Unkov003_0211df3c_7 *v1;

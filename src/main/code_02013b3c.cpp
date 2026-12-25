@@ -39,11 +39,10 @@ struct Unk0209cb44_7 {
 char data_020a2a98[20] = "data/mapz/%s.acz";
 char data_020a2aac[12] = "%c%03d_%02d";
 
-// non-matching: regs: 5 words differ (first +0x1c0)
+// non-matching: sched
 void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
     s32 v1;
     s32 v2;
-    s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -73,7 +72,7 @@ void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
             a0->mUnk_10 = v2;
         }
     }
-    v3 = a0->mUnk_00;
+    s32 v3 = a0->mUnk_00;
     v4 = v3 & 0xf;
     switch (v4) {
         case 0:
@@ -144,8 +143,8 @@ void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
             } else {
                 v19 = a0->mUnk_0c;
                 if (v17 >= v19) {
-                    v20 = a0->mUnk_1c << 0x10;
                     a0->mUnk_00 = v3 & -0x80000001;
+                    v20 = a0->mUnk_1c << 0x10;
                     v18 = v20 >> 0x10;
                 } else {
                     v18 = (u16) ((u32) (a0->mUnk_1c * v17) / (u32) v19);
@@ -271,7 +270,7 @@ CLargeBmpMapBase::~CLargeBmpMapBase() {
     func_02014748((struct Unk02013fc4_2 *) this);
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x138 vs 0x13c); 39 words differ (first +0x38)
+// non-matching: size, frame
 void func_0201406c(struct Unk020141a8Y *a0, char *a1, s32 a2) {
     struct Unk020141a8Y *v1;
     s32 v2;

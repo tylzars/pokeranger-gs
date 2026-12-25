@@ -414,7 +414,7 @@ struct Unkov003_020f752cP {
     s32 mUnk_04;
 };
 
-// non-matching: size: 4 bytes smaller (0x164 vs 0x168)
+// non-matching: size
 void func_ov003_020f752c(struct Unkov003_020f0fa4_9 *a0, struct Unkov003_020f752c_3 *a1) {
     a0->mUnk_4c.mUnk_1fc = a1;
     if (!a1) {
@@ -633,7 +633,7 @@ void func_ov003_020f7744(struct Unkov003_020ef63c_3 *a0) {
 typedef s32 (*FN)(...);
 extern struct Unkov003_020f7744 data_ov003_0211bda8[];
 
-// non-matching: size: 8 bytes smaller (0xf8 vs 0x100)
+// non-matching: size
 void func_ov003_020f7804(s32 a0, s32 a1) {
     CCapturePokemon *t = (CCapturePokemon *) a0;
     t->mUnk_242 = a1;

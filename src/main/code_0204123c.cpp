@@ -49,7 +49,6 @@ struct Unk020411c4_2 {
     /* c4 */ s32 mUnk_c4;
 };
 
-// non-matching: regs, sched: 14 words differ (first +0x10)
 void func_0204123c(struct Unk020411c4_2 *a0, s32 a1, s32 a2) {
     s32 v2;
     s32 v1;

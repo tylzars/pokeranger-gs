@@ -62,7 +62,7 @@ void func_0205b924(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     func_0205b4f0(a1, (s16) (v3 + 9), v1, 1, 7);
 }
 
-// non-matching: frame, regs, order: 55 words differ (first +0x4)
+// non-matching: frame, regs, order
 void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     s32 v2;
     s32 v3;
@@ -72,10 +72,10 @@ void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     struct Unk0205ba6cZ *v9;
     s32 v11;
     s32 v12;
-    struct Unk0205ba6cZ b44;
     struct Unk0205ba6cZ b36;
     struct Unk0205ba6cZ b28;
     struct Unk0205ba6cW b24[1];
+    struct Unk0205ba6cZ b44;
     struct Unk0205ba6cX b20[1];
     struct Unk0205ba6cY b12;
     __typeof__(data_0209c50c) *gp;
@@ -225,7 +225,7 @@ void func_0205bd10(Unk020bd32c *a0) {
     func_0205bd10_inline()->mUnk_5d60 = -1;
 }
 
-// non-matching: regs, sched: 9 words differ (first +0x8)
+// non-matching: regs, sched
 void func_0205c260(s32 a0, s32 a1) {
     struct Unk020bd320A *v1;
     s8 *v3;

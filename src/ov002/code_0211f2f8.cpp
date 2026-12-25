@@ -468,24 +468,23 @@ s32 func_ov002_0211f5ac(s32 *a0) {
     return 0;
 }
 
-// non-matching: regs: 5 words differ (first +0x8)
 s32 func_ov002_0211f5cc(void) {
+    s32 r;
     s32 v1;
-    s32 v3;
-
+    struct Unkov002_020ddf3c *d;
+    s32 i;
     v1 = 0;
-    s32 v2 = 0;
-    v3 = 1;
-    do {
-        if (func_ov002_020ddf3c((struct Unkov002_020ddf3c *) &data_ov002_021261ec, v2) == 1) {
+    r = 1;
+    d = (struct Unkov002_020ddf3c *) &data_ov002_021261ec;
+    for (i = 0; i < 7; i++) {
+        if (func_ov002_020ddf3c(d, i) == 1) {
             v1++;
         }
-        v2++;
-    } while (v2 < 7);
-    if (v1 == 7) {
-        v3 = 0;
     }
-    return v3;
+    if (v1 == 7) {
+        r = 0;
+    }
+    return r;
 }
 
 s32 func_ov002_0211f614(s32 a0, s32 a1, s32 a2) {

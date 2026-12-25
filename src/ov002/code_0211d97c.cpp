@@ -935,21 +935,18 @@ struct Unkov002_0211de84Y {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: frame, regs, order: 47 words differ (first +0x0)
+// non-matching: regs, order
 s32 func_ov002_0211de84(struct Unkov002_0211de84 **a0) {
     struct Unkov002_0211de84Z *v14;
     u16 v15;
-    s32 v5;
-    struct Unkov002_0211de84 *v1;
-    Unk020031ac sp0;
 
-    v1 = *a0;
+    struct Unkov002_0211de84 *v1 = *a0;
     if (MATH_Rand16_i(&data_020c20bc, 2) == 1) {
         ((UnkVirtuals *) v1)->func_v50(func_ov002_0211dab4(a0));
         return 0;
     }
-    v5 = v1->mUnk_838->mUnk_14;
-    sp0 = *(Unk020031ac *) &v1->mUnk_7f4;
+    s32 v5 = v1->mUnk_838->mUnk_14;
+    Unk020031acB sp0(*(Unk020031ac *) &v1->mUnk_7f4);
     if (v5 != 0) {
         sp0.mUnk_00 += (MATH_Rand16_i(&data_020c20bc, v5 << 1) - v5) << 0xc;
         sp0.mUnk_04 += (MATH_Rand16_i(&data_020c20bc, v5 << 1) - v5) << 0xc;

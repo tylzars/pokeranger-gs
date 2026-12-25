@@ -44,8 +44,6 @@ static inline struct Unkov003_020d6144Y *func_ov003_02105c30_inline() {
     return 0;
 }
 
-// non-matching: order: ldr r0 (data_020bd31c), strb, ldr r0, mov r1 at +0x358 vs strb, ldr r0 (data_020bd31c), mov r1,
-// ldr r0
 void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
     struct Unkov003_020d2284 *v1;
 
@@ -118,14 +116,14 @@ void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
                         v2->mUnk_f0 = 1;
                     } else {
                         s32 v5 = a1->mUnk_23b0->mUnk_89;
-                        if (v5 <= 0) {
-                            mUnk_04 = 10;
-                        } else {
+                        if (v5 > 0) {
                             data_020b617c.func_0202208c(0x16f);
                             a1->mUnk_23b0->mUnk_88 = 1;
                             func_0205a3a4((struct Unk0205a3a4Z *) data_020bd31c, 2);
                             mUnk_1c = 0;
                             mUnk_04 = 11;
+                        } else {
+                            mUnk_04 = 10;
                         }
                     }
                 }

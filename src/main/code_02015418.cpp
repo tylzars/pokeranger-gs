@@ -257,7 +257,6 @@ struct Unk0201582cZ {
 
 s32 MTX_Identity44_(...);
 
-// non-matching: regs, order: 16 words differ (first +0xc)
 void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v1;
     s32 v2;
@@ -270,10 +269,10 @@ void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     u8 sp1c[64];
 
     v1 = a2;
-    a0->mUnk_74 = 0;
-    v2 = a1;
     v3 = a6 != 0;
-    a0->mUnk_78 = a0->mUnk_7c = 0;
+    v2 = a1;
+    a0->mUnk_74 = 0;
+    a0->mUnk_7c = a0->mUnk_78 = 0;
     a0->mUnk_80 = v1;
     func_020765e4((struct Unk0207638cB *) &sp5c, (void *) a0->mUnk_0c, 0x60);
     func_02074eec(&sp5c, 0, 0, 0xff, 0xbf);
@@ -408,7 +407,7 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *p2) {
     return 1;
 }
 
-// non-matching: regs, sched: 15 words differ (first +0x40)
+// non-matching: regs, sched
 void func_02015d5c(s32 a0, s32 a1) {
     s32 v2;
     s32 v3;

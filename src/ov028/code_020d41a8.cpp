@@ -800,7 +800,7 @@ struct Unkov028_020d4788 {
 };
 
 #pragma opt_propagation off
-// non-matching: order: 5 words differ (first +0x24)
+// non-matching: order
 void func_ov028_020d4788(struct Unkov028_020d4788 *a0) {
 
     *(s32 *) ((u8 *) a0 + 0x454) = 0;
@@ -887,9 +887,8 @@ struct Unkov028_020d48e4Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs, sched: 24 words differ (first +0x5c)
+// non-matching: regs, sched
 void func_ov028_020d48e4(struct Unkov028_020d48e4Z *a0) {
-    s32 v1;
     s32 v2;
     s32 v3;
     s32 v8;
@@ -899,7 +898,7 @@ void func_ov028_020d48e4(struct Unkov028_020d48e4Z *a0) {
     s32 v15;
     struct Unkov028_020d48e4Y sp0;
 
-    v1 = a0->mUnk_1ec + 1;
+    s32 v1 = a0->mUnk_1ec + 1;
     a0->mUnk_1ec = v1;
     v2 = a0->mUnk_1e0;
     if (v1 >= v2) {
@@ -914,8 +913,8 @@ void func_ov028_020d48e4(struct Unkov028_020d48e4Z *a0) {
     v14 = a0->mUnk_1f0 + (MUL_FIXED12_ROUNDED(sp0.mUnk_00, v8) + MUL_FIXED12_ROUNDED(sp0.mUnk_08, v9));
     v15 = a0->mUnk_1f4 + (MUL_FIXED12_ROUNDED(sp0.mUnk_04, v8) + MUL_FIXED12_ROUNDED(sp0.mUnk_0c, v9));
     a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = v14;
     a0->mUnk_c8 = v15;
+    a0->mUnk_c4 = v14;
 }
 
 struct Unkov028_020d4a50Z {

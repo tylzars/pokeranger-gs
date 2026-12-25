@@ -48,7 +48,6 @@ struct Unkov002_021247b4 data_ov002_021247b4 = {0x42, 0xad};
 s32 data_ov002_021247bc[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
 s32 data_ov002_021247d8[7] = {0xb, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
 
-// non-matching: frame, order: 6 words differ (first +0xe0)
 void func_ov002_02106f1c(struct Unkov002_02106f1cB **a0) {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
@@ -56,7 +55,8 @@ void func_ov002_02106f1c(struct Unkov002_02106f1cB **a0) {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    u32 dispcnt = reg_GXS_DB_DISPCNT & 0xffcfffef;
+    reg_GXS_DB_DISPCNT = dispcnt | 0x10;
     func_02009e34((struct Unk02009e34 *) (sp1c));
     func_02009e64((struct Unk02009e34 *) (sp1c), 4);
     sp0.func_02009e6c_inline();
@@ -743,7 +743,7 @@ void CFieldUpperNormal::func_ov002_021077b8() {
     func_ov002_02107a0c((s32) this);
 }
 
-// non-matching: order: 6 words differ (first +0x98)
+// non-matching: order
 s32 func_ov002_0210783c(struct Unkov002_0210783c *a0) {
     s32 v2;
     Unk020bd32c *v1;

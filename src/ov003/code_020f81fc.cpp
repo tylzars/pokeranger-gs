@@ -434,7 +434,7 @@ static inline struct Unk020031ac func_ov003_020f8770_xy(Vec3 v) {
 static inline Vec3 func_ov003_020f8770_pos(struct Unkov003_020f8770V *a) {
     return *(Vec3 *) &a->mUnk_1d4;
 }
-// non-matching: size, frame: 4 bytes smaller (0x13c vs 0x140)
+// non-matching: size, frame
 void func_ov003_020f8770(struct Unkov003_020f8770X *a0, struct Unkov003_020f8770V *a1, s32 a2) {
     a0->mUnk_534 = 1;
     a0->mUnk_530 = a2;
@@ -591,7 +591,6 @@ struct Unkov003_020f8d80Z {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: size: 4 bytes smaller (0x50 vs 0x54); 10 words differ (first +0x0)
 s32 func_ov003_020f8d80(struct Unkov003_020f8d80 *a0, s32 a1, s32 a2, s32 a3) {
     if (a0->mUnk_1e0 == 0) {
         return 0;

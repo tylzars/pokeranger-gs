@@ -1569,8 +1569,7 @@ static inline void Set9_(struct V9_ *d, s32 x, s32 y) {
 static inline s32 Mul12_(s32 a) {
     return (s32) ((((s64) a << 12) + 0x800) >> 12);
 }
-// non-matching: regs, sched: 22 words differ (first +0x9c): the point fetched from func_v11 and the order of the two
-// Q12 products non-matching: frame, regs, order: 56 words differ (first +0x88)
+// non-matching: frame, regs, order
 void func_ov003_02116ad0(s32 a0, s32 a1) {
     s32 v2;
     s32 v3;
@@ -1586,8 +1585,8 @@ void func_ov003_02116ad0(s32 a0, s32 a1) {
     s32 v16;
     s32 v17;
     s32 v18;
-    u8 sp10[8];
     u8 sp18[8];
+    u8 sp10[8];
     s32 v1 __attribute__((aligned(4))) = *(s32 *) ((u8 *) a0 + 0x4000);
     if ((v1 & 4) != 0) {
         v2 = *(s32 *) ((u8 *) a0 + 0x1c);

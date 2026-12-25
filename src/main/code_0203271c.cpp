@@ -21,8 +21,7 @@ static inline s32 func_0203271c_inline(void) {
     return MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff;
 }
 
-// non-matching: regs, sched: 20 words from +0x84, the add of the pair (tried: the pair as a local, by value, by
-// reference, member order)
+// non-matching: frame, regs, order
 s32 func_0203271c(UnkStruct_02032458 *a0) {
     s32 res = 0;
     s32 n = 0;
@@ -40,8 +39,8 @@ s32 func_0203271c(UnkStruct_02032458 *a0) {
             continue;
         }
         Unk020031ac p __attribute__((aligned(4)));
+        p.mUnk_04 = v9->mUnk_20 + v9->mUnk_18;
         p.mUnk_00 = v9->mUnk_14 + v9->mUnk_1c;
-        p.mUnk_04 = v9->mUnk_18 + v9->mUnk_20;
         v9->mUnk_14 = p.mUnk_00;
         v9->mUnk_18 = p.mUnk_04;
         v9->mUnk_04 = (v9->mUnk_14 >> 0xc) - v7;
@@ -447,7 +446,7 @@ void func_02032f8c(UnkStruct_0202cce0 *a0, s32 a1, struct Unk02032f8cB *a2, s32 
 struct Unk02032cb8P : public Unk020031ac {
     ~Unk02032cb8P() {}
 };
-// non-matching: size: 4 bytes smaller (0x8c vs 0x90); one dead stack store of v1.y missing
+// non-matching: size
 s32 UnkStruct_02032458::func_v2(s32 a1, struct Unk020291bcB *a2) {
     Unk02032cb8P v1;
 
@@ -474,9 +473,8 @@ struct Unk02032fe8 {
     /* 330 */ struct Unk020293ecB mUnk_330[5];
 };
 
-// non-matching: regs, sched: 42 words differ
+// non-matching: regs, sched
 void func_02032fe8(CEnvEffMassPrimBase *a0, s32 a1, struct Unk0202cd98C *a2) {
-    struct Unk02032fe8 *v3;
     s32 v2;
 
     struct Unk02032fe8 *v1 = (struct Unk02032fe8 *) ((u8 *) a0 + a1 * 0x24);
@@ -490,15 +488,15 @@ void func_02032fe8(CEnvEffMassPrimBase *a0, s32 a1, struct Unk0202cd98C *a2) {
     v1->mUnk_27c[0].mUnk_18 = a2->mUnk_0e;
     v1->mUnk_27c[0].mUnk_1c = 0;
     v1->mUnk_27c[0].mUnk_20 = a2->mUnk_14 | (a2->mUnk_15 << 5) | (a2->mUnk_16 << 0xa);
-    v3 = (struct Unk02032fe8 *) ((u8 *) a0 + a1 * 0x1c);
+    struct Unk02032fe8 *v3 = (struct Unk02032fe8 *) ((u8 *) a0 + a1 * 0x1c);
     v3->mUnk_330[0].mUnk_00 = 0;
     v3->mUnk_330[0].mUnk_02 = 0;
     v3->mUnk_330[0].mUnk_04 = 0x38;
     v3->mUnk_330[0].mUnk_14 = 0;
     v3->mUnk_330[0].mUnk_18 = 0;
-    v3->mUnk_330[0].mUnk_0a = a2->mUnk_09;
-    v3->mUnk_330[0].mUnk_08 = a2->mUnk_0a;
     v3->mUnk_330[0].mUnk_0c = a0->mUnk_218[a1];
+    v3->mUnk_330[0].mUnk_08 = a2->mUnk_0a;
+    v3->mUnk_330[0].mUnk_0a = a2->mUnk_09;
     v3->mUnk_330[0].mUnk_0e = a0->mUnk_22c[a1];
     v3->mUnk_330[0].mUnk_10 = a0->mUnk_1c8[a1];
     v3->mUnk_330[0].mUnk_12 = a0->mUnk_1dc[a1];

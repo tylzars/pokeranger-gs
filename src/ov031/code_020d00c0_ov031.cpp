@@ -824,8 +824,7 @@ struct Unkov031_020d0354Z {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: frame, order: 7 words differ (first +0xf4): where the constants 2 and 7 are loaded between the two
-// inits
+// non-matching: frame, sched
 void func_ov031_020d0354(void) {
     u8 sp20[32];
     volatile struct Unkov031_020d0354Z sp4;
@@ -847,8 +846,8 @@ void func_ov031_020d0354(void) {
     func_020094f8(1, 1);
     func_02009e34((struct Unk02009e34 *) sp20);
     func_02009e64((struct Unk02009e34 *) sp20, 4);
-    sp4.mUnk_00 = 0;
     sp4.mUnk_0c = 0;
+    sp4.mUnk_00 = 0;
     sp4.mUnk_10 = 0;
     sp4.mUnk_04 = 2;
     sp4.mUnk_08 = 0;

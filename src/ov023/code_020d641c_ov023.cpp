@@ -151,15 +151,14 @@ void func_ov023_020d6990(struct Unkov023_020d6990 *a0) {
     func_ov023_020d76e4(a0->mUnk_918);
 }
 
-// non-matching: regs, sched: the flag at data_ov023_020da470+0x860 is read and compared after
-// the subtraction instead of before, so the v6 >= 0 arm is not predicated
+// non-matching: regs, sched
 void func_ov023_020d69ec(struct Unkov023_020d69ec *a0, struct Unkov023_020d7374Y *a1) {
     Unk020031ac *v1;
     s32 v3;
     s32 v4;
-    s32 v2;
     s32 v5;
     s32 v7;
+    s32 v2;
     s32 v6;
 
     v1 = ((CActor *) a0)->func_v11();
@@ -439,7 +438,7 @@ struct Unkov023_020da470 {
     /* ad8 */ s32 mUnk_ad8;
 };
 
-// non-matching: regs, order: 29 words differ (first +0x60)
+// non-matching: regs, order
 s32 func_ov023_020d6a74(struct Unkov023_020d6758 *a0) {
     s32 v1;
     s32 v2;

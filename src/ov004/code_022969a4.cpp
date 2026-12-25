@@ -228,7 +228,6 @@ struct Unkov004_02296e84D {
     /* 01 */ s8 mUnk_01;
 };
 
-// non-matching: size: 8 bytes smaller (0xa8 vs 0xb0); 7 words differ (first +0x6c)
 void func_ov004_02296e84(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 *a5) {
     s32 v2 = *(s32 *) ((u8 *) a0 + 0x1c);
     Unkov004_02296e84D d = {0, 0};

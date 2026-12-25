@@ -199,7 +199,7 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
     return 0;
 }
 
-// non-matching: regs, sched: 25 words differ (first +0x4)
+// non-matching: regs, sched
 void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3) {
     s32 v10;
     s32 v9;
@@ -208,9 +208,9 @@ void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk0
     u32 v5;
     u32 v4;
     u16 *v3;
-    s32 v2;
-    u32 *v1;
     u32 v6;
+    u32 *v1;
+    s32 v2;
 
     v1 = a0->mUnk_14 + 4;
     v2 = 0;
@@ -304,7 +304,7 @@ void func_02013760(struct Unk02013730 *a0) {
     a0->mUnk_3c = 0;
 }
 
-// non-matching: sched: 4 words differ (first +0x10c)
+// non-matching: sched
 s32 func_02013794(struct Unk02013730 *a0, s32 a1) {
     s32 v1;
     s32 v2;

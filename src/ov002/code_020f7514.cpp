@@ -348,88 +348,66 @@ struct Unkov002_020f7514B {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-// non-matching: frame, regs, sched: 32 words differ (first +0x0)
-void func_ov002_020f7514(struct Unk0201071c_2 *a0) {
-    struct Unkov002_021260e0_5 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk020400b0_3 *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    struct Unkov002_020f7514B **v18;
-    s32 v19;
-    struct Unkov002_020f6de4_4 *v20;
-    s32 v21;
+static inline struct Unkov002_021260e0_5 *GetData_020f7514() {
+    return (*(struct Unkov002_021260e0_5 **) &data_ov002_021260e0);
+}
 
-    v1 = (*(struct Unkov002_021260e0_5 **) &data_ov002_021260e0);
-    v2 = (a0->mUnk_7dc & 0x100) != 0;
-    if (v2 != 0) {
-        v3 = a0->mUnk_7da;
-        v4 = ((v3 & 0x3e0) >> 5) * 0x1a;
-        v5 = ((v3 & 0x7c00) >> 0xa) * 0x1a;
-        v6 = (s16) (v3 & 0x1f) * 0x1a;
-        a0->mUnk_148.mUnk_38 = (v6 / 0x20) | (v4 / 0x20 << 5) | (v5 / 0x20 << 0xa);
+static inline s32 GetUnk4c_020f7514(struct Unk0201071c_2 *a0) {
+    return a0->mUnk_4c;
+}
+
+void func_ov002_020f7514(struct Unk0201071c_2 *a0) {
+    struct Unkov002_021260e0_5 *v1 = GetData_020f7514();
+
+    s32 f = (a0->mUnk_7dc & 0x100) != 0;
+    if (f) {
+        s32 c = a0->mUnk_7da;
+        s32 g = ((c & 0x3e0) >> 5) * 0x1a;
+        s32 b = ((c & 0x7c00) >> 0xa) * 0x1a;
+        s32 r = (s16) (c & 0x1f) * 0x1a;
+        a0->mUnk_148.mUnk_38 = (r / 0x20) | (g / 0x20 << 5) | (b / 0x20 << 0xa);
     } else {
         a0->mUnk_148.mUnk_38 = a0->mUnk_7da;
     }
     func_0201071c((struct Unk0201071c_4 *) a0);
     func_0204f71c((struct Unk0204f71c_5 *) &a0->mUnk_1d8);
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f != 0) {
-        v7 = 1;
-        v8 = (struct Unk020400b0_3 *) func_0203fdd8((struct Unk0203f8f4Z *) &v1->mUnk_2fc.mUnk_1c78, 8);
+        s32 show = 1;
+        struct Unk020400b0_3 *v8 =
+            (struct Unk020400b0_3 *) func_0203fdd8((struct Unk0203f8f4Z *) &v1->mUnk_2fc.mUnk_1c78, 8);
         if (v8) {
-            v9 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v8,
-                               func_02040df8((CMapPlacementDataLayerFloorAttribute *) v8,
-                                             (struct Unk02040860 *) ((UnkVirtuals *) a0)->func_v11()));
+            s32 v9 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v8,
+                                   func_02040df8((CMapPlacementDataLayerFloorAttribute *) v8,
+                                                 (struct Unk02040860 *) ((UnkVirtuals *) a0)->func_v11()));
             if (v9 == 0xe || v9 == 0x1f) {
-                v7 = 0;
+                show = 0;
             }
         }
-        if (v7 != 0) {
-            v10 = a0->mUnk_f4 + a0->mUnk_f8 + a0->mUnk_4c;
-            if (!(v10 <= 0x100000 && v10 >= 0)) {
-                v11 = 0;
-                v12 = 0;
+        if (show) {
+            s32 x;
+            s32 y;
+            s32 h = a0->mUnk_f4 + a0->mUnk_f8 + GetUnk4c_020f7514(a0);
+            if (h > 0x100000 || h < 0) {
+                x = 0;
+                y = 0;
+            } else if (h <= 0x20000) {
+                x = a0->mUnk_7c4;
+                y = a0->mUnk_7c8;
             } else {
-                if (v10 <= 0x20000) {
-                    v11 = a0->mUnk_7c4;
-                    v12 = a0->mUnk_7c8;
-                } else {
-                    v13 = 0x100000 - v10;
-                    v14 = a0->mUnk_7c4;
-                    v15 = (s32) (((s64) v14 * v13 + 0x800) >> 12);
-                    v11 = (s32) ((((s64) v15 << 0xc) / 0xe0000));
-                    v16 = a0->mUnk_7c8;
-                    v17 = (s32) (((s64) v16 * v13 + 0x800) >> 12);
-                    v12 = (s32) ((((s64) v17 << 0xc) / 0xe0000));
-                }
+                s32 d = 0x100000 - h;
+                x = (s32) (((s64) (s32) (((s64) a0->mUnk_7c4 * d + 0x800) >> 12) << 0xc) / 0xe0000);
+                y = (s32) (((s64) (s32) (((s64) a0->mUnk_7c8 * d + 0x800) >> 12) << 0xc) / 0xe0000);
             }
-            a0->mUnk_740 = v11;
-            a0->mUnk_744 = v12;
-            v18 = &a0->mUnk_5e0;
-            ((UnkVirtuals *) v18)->func_v3();
+            a0->mUnk_740 = x;
+            a0->mUnk_744 = y;
+            ((UnkVirtuals *) &a0->mUnk_5e0)->func_v3();
         }
     }
-    v19 = 0;
-    v20 = &v1->mUnk_2fc;
-    do {
-        v21 = a0->mUnk_5b0[v19];
-        if (v21 != 0) {
-            func_ov002_020db374((struct Unk02012e70_13 *) &v20->mUnk_2000, v21, 1);
+    for (s32 i = 0; i < 4; i++) {
+        if (a0->mUnk_5b0[i]) {
+            func_ov002_020db374((struct Unk02012e70_13 *) &v1->mUnk_2fc.mUnk_2000, a0->mUnk_5b0[i], 1);
         }
-        v19++;
-    } while (v19 < 4);
+    }
 }
 
 void func_ov002_020f7724(CFieldActor *a0, s32 a1, s32 a2) {
@@ -1049,7 +1027,7 @@ struct Unkov002_020f7d84Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: frame, order: 11 words differ (first +0x48)
+// non-matching: frame, order
 void func_ov002_020f7d84(struct Unkov002_020f7d84_2 *a0, struct Unk02010b3c_2 *a1) {
     struct Unkov002_020f7d84Z *v1;
     s32 v2;
@@ -1145,7 +1123,7 @@ struct Unkov002_020f7e0cY {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: frame, order: 11 words differ (first +0x5c)
+// non-matching: frame, order
 void func_ov002_020f7e0c(struct Unkov002_020eeb10 *a0, s32 a1, s32 a2, s32 a3) {
     struct Unkov002_020f7e0cZ *v1;
     s32 v2;
@@ -1244,7 +1222,7 @@ struct Unkov002_020f7ea8Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: frame, order: 11 words differ (first +0x58)
+// non-matching: frame, order
 void func_ov002_020f7ea8(struct Unkov002_020eec50 *a0, s32 a1, s32 a2) {
     struct Unkov002_020f7ea8Z *v1;
     s32 v2;
@@ -1347,7 +1325,7 @@ struct Unkov002_020f7f40Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: frame, order: 11 words differ (first +0x5c)
+// non-matching: frame, order
 void func_ov002_020f7f40(struct Unkov002_020eed90 *a0, struct Unkov002_020f7f40 *a1) {
     s32 v1;
     s32 v2;

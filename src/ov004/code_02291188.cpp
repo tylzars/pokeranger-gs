@@ -71,7 +71,7 @@ void func_ov004_02291350(TaskEntry *a0, void *a1) {
     func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_02291434);
 }
 
-// non-matching: order: 6 words differ (first +0x64)
+// non-matching: sched
 void func_ov004_02291434(TaskEntry *a0, void *a1) {
     s32 v1;
     s32 b0;
@@ -83,8 +83,8 @@ void func_ov004_02291434(TaskEntry *a0, void *a1) {
         return;
     }
     {
-        v1 = 0xb0;
         OamRange *v2 = gMenuPairScreenMap.mUnk_04->mUnk_00[4];
+        v1 = 0xb0;
         func_ov004_02296274(v2, -1, v1, 0x21);
     }
     func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_022914d4);
@@ -119,7 +119,7 @@ BOOL IsMenuPairObjectsSliding(void) {
     return gMenuPairScreenMap.mUnk_04->mUnk_14 != 0;
 }
 
-// non-matching: sched: str of v1 after sub of the -1 argument vs before it (+0x68)
+// non-matching: sched
 void func_ov004_02291624(TaskEntry *a0, void *a1) {
     s32 v1;
     s32 b0;

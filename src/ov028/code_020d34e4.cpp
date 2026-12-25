@@ -850,7 +850,6 @@ struct Unkov028_020d3eacZ {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-// non-matching: regs, sched: 53 words differ (first +0x8)
 void func_ov028_020d3eac(struct Unk020c15a8_10 *a0, s32 a1) {
     if (a0->mUnk_08) {
         for (u32 v2 = 0; v2 < 0x20; v2++) {
@@ -862,25 +861,26 @@ void func_ov028_020d3eac(struct Unk020c15a8_10 *a0, s32 a1) {
         }
         struct Unkov028_020d233c_7 *v6 = (*(struct Unkov028_020dd700_7 *) &data_ov028_020dd700).mUnk_00;
         Unk020031ac pos = *(Unk020031ac *) &v6->mUnk_08;
+        s32 limit = pos.mUnk_04 - 0x60000;
         for (u32 v5 = 0x20; v5 < 0x44; v5 += 6) {
             struct Unk0200e470_13 *v11 = a0->mUnk_08[v5];
             if (v11 && (u32) (v11->mUnk_04 << 0x1f) >> 0x1f != 0) {
                 struct Unkov028_020d3eacZ **v12 = ((struct Unkov028_020d3eacZ * *(*) (...)) func_02012dd0)(a0, v5 + 5);
-                if (*(s32 *) ((u8 *) ((UnkVirtuals *) v12)->func_v11() + 4) < pos.mUnk_04 - 0x60000) {
+                if (*(s32 *) ((u8 *) ((UnkVirtuals *) v12)->func_v11() + 4) < limit) {
                     s32 r = MATH_Rand16_i(&data_020c20bc, 0x100) - 0x80;
                     s32 x = pos.mUnk_00 + (r << 0xc);
                     func_ov028_020d4300((struct Unk020c15a8_6 *) a0, x, pos.mUnk_04 + 0x120000,
-                                        ((UnkVirtuals *) v12)->func_v21(r), v5);
+                                        ((UnkVirtuals *) v12)->func_v21(), v5);
                 } else {
                     for (s32 v17 = 0; v17 < 6; v17++) {
                         struct Unkov028_020d3eacZ **v18 =
                             ((struct Unkov028_020d3eacZ * *(*) (...)) func_02012dd0)(a0, v5 + v17);
                         ((UnkVirtuals *) v18)->func_v2(a1);
-                        if (*(s32 *) ((u8 *) ((UnkVirtuals *) v18)->func_v11() + 4) < pos.mUnk_04 - 0x60000) {
+                        if (*(s32 *) ((u8 *) ((UnkVirtuals *) v18)->func_v11() + 4) < limit) {
                             s32 r = MATH_Rand16_i(&data_020c20bc, 0x100) - 0x80;
                             s32 x = pos.mUnk_00 + (r << 0xc);
                             func_ov028_020d4300((struct Unk020c15a8_6 *) a0, x, pos.mUnk_04 + 0x120000,
-                                                ((UnkVirtuals *) v18)->func_v21(r), -1);
+                                                ((UnkVirtuals *) v18)->func_v21(), -1);
                         }
                     }
                 }

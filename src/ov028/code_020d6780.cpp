@@ -24,12 +24,12 @@
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
 
-// non-matching: regs: mov r8, sl vs mov r9, sl at +0x28; add r9, r3 vs add r8, r3 at +0x2c
 s32 func_ov028_020d6780(struct Unkov028_020d6780 *a0, s32 a1, struct Unk020291bcB *a2) {
     a0->mUnk_e1f4 = a1 + (a0->mUnk_e1f0 = 5);
     for (s32 i = 0; (u32) i < 160; i++) {
         if (a0->mUnk_e19c[i >> 5] & (1 << (i & 0x1f))) {
-            struct Unkov028_020d7404B *v1 = &a0->mUnk_d298[i];
+            struct Unkov028_020d7404B *e = &a0->mUnk_d298[i];
+            struct Unkov028_020d7404B *v1 = e;
 
             func_ov028_020d7404(&a0->mUnk_d208[a0->mUnk_d298[i].mUnk_14], v1, a0->mUnk_d298[i].mUnk_14);
         }
@@ -90,8 +90,7 @@ void func_ov028_020d68bc(struct Unkov028_020d68bc *a0, FN **a1) {
 
 void func_ov028_020d692c(CDemoLargeBmpMap *a0) {}
 
-// non-matching: frame, regs, order: mla r8 vs mla r4 and add r2, r8, #2 vs add r5, r4, #2; str r0, [sp, #12] vs str r0,
-// [sp] at +0x98 (spill slots); lsl r9 vs lsl r7 at +0x1ec (second loop registers)
+// non-matching: frame, regs, order
 s32 CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4) {
     s32 v1 = a2 * mUnk_e1b8 + a1;
     s32 v3 = a1 % 10;

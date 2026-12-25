@@ -54,7 +54,6 @@ const u8 data_0209bffc[2] = {0, 0};
 const u8 data_0209bffe[2] = {0x80, 0};
 const u8 data_0209c000[12] = {0, 0x10, 2, 0, 0, 0, 0, 0x10, 0xc0, 0xff, 0, 0};
 
-// non-matching: size: 12 bytes smaller (0x1c0 vs 0x1cc); 16 words differ
 s32 func_0202e4d0(s32 a0, struct Unk0202e4d0 *a1) {
     s32 v1;
     s32 v2;
@@ -653,7 +652,7 @@ struct Unk0202ef24V_2 {
     /* 54 */ struct Unk0202ef24Y *mUnk_54[4];
 };
 
-// non-matching: regs: 12 words differ (first +0x1c)
+// non-matching: regs
 void func_0202ef24(struct Unk0202ef24X *a0, struct Unk0202ef24V_2 *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -664,8 +663,8 @@ void func_0202ef24(struct Unk0202ef24X *a0, struct Unk0202ef24V_2 *a1) {
     ((UnkVirtuals *) a0)->func_v6(a1);
     a0->mUnk_1c = a1->mUnk_2c;
     a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0x3c;
     a0->mUnk_10 = 1;
+    a0->mUnk_18 = 0x3c;
     a0->mUnk_08 = 1;
     a0->mUnk_04 = 0;
     a0->mUnk_b8 = 0;

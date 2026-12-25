@@ -335,9 +335,9 @@ static inline BOOL func_ov002_020f51d0_inline(u64 a, u64 b) {
     return FALSE;
 }
 
-// non-matching: regs, order: r2, r3 vs r3, r2 for the data_020b8a94 offset and pointer; mUnk_59 address in lr vs in r4
+// non-matching: regs, order
 void UnkStruct_020f51d0::func_ov002_020f51d0() {
-    s32 a;
+    u32 a;
     CCommuContext *c;
     u64 y;
     u64 z;
@@ -379,8 +379,8 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
             s32 f = (e - 3) * 20;
             func_0204f3a8((struct Unk0204f2c4_41 *) &d->mUnk_1d8, f + 200);
             struct Unk020b8a94 *g = &data_020b8a94[b->vfunc_74()];
-            u8 h = g->mUnk_01;
             u8 i = g->mUnk_00;
+            u8 h = g->mUnk_01;
             if (i < h) {
                 if (f + i > h) {
                     g->mUnk_00 = h;

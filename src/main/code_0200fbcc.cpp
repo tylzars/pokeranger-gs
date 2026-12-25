@@ -67,7 +67,7 @@ struct Unk0200fbccG {
     /* 0c */ u8 pad_0c[0x4];
 };
 
-// non-matching: frame, regs, order: 95 words differ (first +0x68)
+// non-matching: frame, regs, order
 s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5, s32 *a6, s32 *a7,
                   struct Unk0200fbccE *a8, s32 a9) {
     struct Unk0200fbcc *v1 __attribute__((aligned(4)));
@@ -348,15 +348,13 @@ struct Unk0201009cW {
     /* 24 */ struct Unk0201009cX *mUnk_24;
 };
 
-// non-matching: regs, order: 36 words differ (first +0x7c)
+// non-matching: regs, order
 s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct Unk0201009cW *v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
+    u32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    s32 v7;
     u32 v8;
     struct Unk0201009cZ *v10;
     u32 v11;
@@ -365,7 +363,7 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v15;
 
     v1 = (struct Unk0201009cW *) func_02003060((s32 *) a0, 0);
-    v2 = (a1 << 3) + 0x3c + (a3 << 2);
+    s32 v2 = (a1 << 3) + 0x3c + (a3 << 2);
     v3 = a5 & 0x40;
     v4 = v3;
     if (v3 != 0) {
@@ -377,7 +375,7 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     if ((a5 & 2) != 0 && (s32) func_0201025c((struct Unk02003040B **) a0, v6) != 0) {
         v5 += func_02003094((struct Unk0201025c **) a0, v6);
     }
-    v7 = v1->mUnk_10;
+    s32 v7 = v1->mUnk_10;
     if ((a5 & 0xa) != 0) {
         v8 = 0;
         if (v8 < v1->mUnk_09) {
@@ -394,7 +392,7 @@ s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     if (v4 != 0) {
         v11 = v1->mUnk_0a;
         v12 = v5 + a2 * 0x14;
-        if (v9 < v11) {
+        if (v11 > v9) {
             do {
                 if ((a4 & v10[v9].mUnk_00) != 0) {
                     v12 += v10[v9].mUnk_08 << 2;

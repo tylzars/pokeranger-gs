@@ -62,7 +62,7 @@ struct Unkov003_020e29a8Z {
 
 extern u8 data_ov003_02119628[];
 
-// non-matching: size: 4 bytes smaller (0x120 vs 0x124); 22 words differ (first +0x48)
+// non-matching: size
 s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -1236,7 +1236,7 @@ struct Unkov003_020e2ec4U {
     /* 24c */ struct Unkov003_020e2ec4V *mUnk_24c;
 };
 
-// non-matching: order: 8 words differ (first +0x34)
+// non-matching: order
 void func_ov003_020e2ec4(struct Unkov003_020e2ec4X *a0, struct Unkov003_020e2ec4U *a1) {
     u32 v1 __attribute__((aligned(4)));
     s32 v3;
@@ -1636,7 +1636,6 @@ struct Unkov003_020e2ec4B_2 {
     /* 14 */ s32 (*mUnk_14)(...);
 };
 
-// non-matching: size, frame: 8 bytes larger (0x13c vs 0x134); 18 words differ (first +0x0)
 void func_ov003_020e3164(struct Unkov003_020df8bc_4 *a0) {
     struct Unk0205f3c4_3 *v1;
     struct Unk020b617c_38 *v2;
@@ -1671,7 +1670,7 @@ void func_ov003_020e3164(struct Unkov003_020df8bc_4 *a0) {
     }
 }
 
-// non-matching: regs, sched: 8 words differ (first +0x230)
+// non-matching: regs, sched
 s32 func_ov003_020e3298(struct Unkov003_020df8bc_4 *a0) {
     s32 v1;
     s32 v2;

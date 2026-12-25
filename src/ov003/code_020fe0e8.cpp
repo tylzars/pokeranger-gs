@@ -2084,8 +2084,7 @@ struct Unkov003_020fe76cS {
     /* 02 */ u16 mUnk_02;
 };
 
-// non-matching: regs, sched: 6 words differ (first +0x8): the &data_020b9414 pointer and the i * 12 offset swap r5 and
-// r6
+// non-matching: regs, sched
 void func_ov003_020fe76c(void) {
     struct Unkov003_020fe76cY *v3;
     struct Unkov003_020fe76cW **v5;
@@ -2200,11 +2199,11 @@ struct Unkov003_020fe91c_110 {
 extern u8 data_ov003_0211c6e4[];
 extern struct Unkov003_020fe91c_110 data_ov003_0212281c;
 
-// non-matching: regs, order: 12 words differ (first +0x70)
+// non-matching: regs, order
 s32 func_ov003_020fe91c(struct Unkov003_020fe91cY *a0) {
     struct Unkov003_020fe91cX **v2;
-    s32 v3;
     s32 v1;
+    s32 v3;
     struct Unkov003_020fe91cX **v4;
     s32 v5;
     struct Unkov003_020fe91cX **v6;

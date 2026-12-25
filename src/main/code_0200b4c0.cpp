@@ -414,7 +414,6 @@ struct Unk0200bd9c {
     /* 1c */ s32 mUnk_1c;
 };
 
-// non-matching: sched: 2 words differ (first +0x34)
 void CTexture1D::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
     struct Unk0200bd9c *a0 = (struct Unk0200bd9c *) this;
     s32 v1;
@@ -423,11 +422,11 @@ void CTexture1D::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) 
     if (a0->mUnk_0c != 0) {
         return;
     }
-    if (v1 == 0) {
+    if (v1 != 0) {
+        a0->mUnk_1c = 0;
+    } else {
         v1 = data_020a9800(a0->mUnk_14, 0, 0);
         a0->mUnk_1c = 1;
-    } else {
-        a0->mUnk_1c = 0;
     }
     if (v1 != 0) {
         DC_StoreRange((const void *) a0->mUnk_10, a0->mUnk_14);

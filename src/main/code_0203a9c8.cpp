@@ -212,8 +212,6 @@ struct Unk0203a9c8X {
     /* 60 */ s32 pad_60[7];
 };
 
-// non-matching: regs, sched: 21 words differ (first +0x18): counter and pointer registers in the first loop, r1/r2 of
-// the two point copies
 void func_0203a9c8(struct Unk0203a9c8 *a0) {
     struct Unk0203a9c8C *v2;
     s32 v1 __attribute__((aligned(4)));

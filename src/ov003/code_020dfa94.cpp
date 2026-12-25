@@ -870,7 +870,6 @@ struct Unkov003_020dfb58E {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-// non-matching: order: 14 words differ (first +0xb4)
 void func_ov003_020dfb58(struct Unkov003_020dfb58 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -1032,7 +1031,7 @@ extern u8 data_020bd32c[];
 extern u8 data_020bd37c[];
 extern u8 data_020bd4c0[];
 
-// non-matching: size: 48 bytes larger (0x304 vs 0x2d4); 72 words differ (first +0x24)
+// non-matching: size
 struct Unkov003_020dfe24E {
     u16 mUnk_00;
     u16 mUnk_02;
@@ -1054,7 +1053,7 @@ struct Unkov003_020dfe24A {
     u8 pad_33b0[0x44c8 - 0x33b0];
     s32 mUnk_44c8;
 };
-// non-matching: size, frame: 4 bytes smaller (0x2d0 vs 0x2d4); 63 words differ (first +0x0)
+// non-matching: size, frame
 s32 func_ov003_020dfe24(s32 a0, s32 a1, s32 a2) {
     struct Unkov003_020dfe24A *p = (struct Unkov003_020dfe24A *) a0;
     if (p->mUnk_44c8 == 0) {
@@ -1348,7 +1347,7 @@ struct Unkov003_020e00f8Z {
     /* 4b */ u8 mUnk_4b;
 };
 
-// non-matching: size: 4 bytes larger (0x1b4 vs 0x1b0); 43 words differ (first +0x7c)
+// non-matching: size
 s32 func_ov003_020e00f8(struct Unkov003_020dd790_3 *a0, s32 a1) {
     struct Unkov003_020e00f8 *v13;
     s32 v12;
@@ -1503,7 +1502,7 @@ struct Unkov003_020e02a8S {
     /* 10 */ s32 mUnk_10;
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x26c vs 0x270); 67 words differ (first +0x10)
+// non-matching: size, frame
 s32 func_ov003_020e02a8(s32 a0) {
     struct Unkov003_020e02a8W **v1 __attribute__((aligned(4)));
     s32 v2;

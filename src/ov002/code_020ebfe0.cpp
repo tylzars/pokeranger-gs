@@ -13,15 +13,16 @@
 #include "ov002/code_020ea8c0.h"
 #include "ov002/code_020e457c.h"
 
-// non-matching: size: 12 bytes larger (0x2e0 vs 0x2d4)
+// non-matching: size
 void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov002_020ebfe0Y *a2,
                          struct Unkov002_020ebfe0X *a3, s32 a4, s32 a5, s32 a6) {
     struct Unkov002_020ebfe0W b8;
 
     func_ov002_020ec3c4((struct Unkov002_020ec2b4_9 *) a0, (struct Unkov002_020e98a4_10 *) a1,
                         (struct Unkov002_020ebfe0Y *) a2, (struct Unkov002_020ebfe0W *) &b8);
-    s32 v1 = b8.mUnk_00 - a1->mUnk_00;
-    s32 v2 = b8.mUnk_04 - a1->mUnk_04;
+    s32 v2, v1;
+    v1 = b8.mUnk_00 - a1->mUnk_00;
+    v2 = b8.mUnk_04 - a1->mUnk_04;
     s32 v3 = func_02003108(v1, v2);
     if (a6 == 1 && v3 < a5) {
         struct Unkov002_020ebfe0W b0 = b8;
@@ -41,9 +42,7 @@ void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov00
         if (y == 0 && v2 != 0) {
             y = v2;
         }
-        b8 = *(struct Unkov002_020ebfe0W *) a1;
-        b8.mUnk_00 += x;
-        b8.mUnk_04 += y;
+        *(Unk020031ac *) &b8 = Unk020031acB(a1->mUnk_00 + x, a1->mUnk_04 + y);
     }
     if (a6 == 1 && func_02003108(b8.mUnk_00 - a2->mUnk_00, b8.mUnk_04 - a2->mUnk_04) < a4) {
         u16 angle = FX_Atan2Idx(b8.mUnk_04 - a1->mUnk_04, b8.mUnk_00 - a1->mUnk_00);
@@ -67,7 +66,7 @@ static inline void func_ov002_020ec2b4_inline(struct Unkov002_020ec2b4Y *a0, str
     a0->mUnk_00[i].mUnk_04 = p->mUnk_04;
     a0->mUnk_100++;
 }
-// non-matching: regs: 3 words differ (first +0xf4)
+// non-matching: regs
 void func_ov002_020ec2b4(struct Unkov002_020ec2b4Y *a0, struct Unkov002_020ec2b4X *a1) {
     s32 v5;
     s32 v6;
@@ -143,7 +142,7 @@ struct Unkov002_020ec3c4Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order: 42 words differ (first +0x18)
+// non-matching: regs, order
 void func_ov002_020ec3c4(struct Unkov002_020ec2b4_9 *a0, struct Unkov002_020e98a4_10 *a1, struct Unkov002_020ebfe0Y *a2,
                          struct Unkov002_020ebfe0W *a3) {
     s32 v1;

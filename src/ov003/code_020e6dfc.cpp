@@ -359,30 +359,30 @@ struct Unkov003_020e7300 {
     /* 00 */ struct Unkov003_020e5580E mUnk_00[1];
 };
 
-// non-matching: regs: 7 words differ (first +0x4)
 void func_ov003_020e7300(struct Unkov003_020e5580B_2 *a0) {
+    struct Unkov003_020e5580B_2 *obj = a0;
     s32 x0;
     s32 x1;
     s32 y0;
     s32 y1;
-    x0 = x1 = a0->mUnk_10->mUnk_00[0].mUnk_00;
-    y0 = y1 = a0->mUnk_10->mUnk_00[0].mUnk_04;
-    for (u32 i = 1; i < a0->mUnk_18; i++) {
-        if (x0 > a0->mUnk_10->mUnk_00[i].mUnk_00) {
-            x0 = a0->mUnk_10->mUnk_00[i].mUnk_00;
-        } else if (x1 < a0->mUnk_10->mUnk_00[i].mUnk_00) {
-            x1 = a0->mUnk_10->mUnk_00[i].mUnk_00;
+    x0 = x1 = obj->mUnk_10->mUnk_00[0].mUnk_00;
+    y0 = y1 = obj->mUnk_10->mUnk_00[0].mUnk_04;
+    for (u32 i = 1; i < obj->mUnk_18; i++) {
+        if (x0 > obj->mUnk_10->mUnk_00[i].mUnk_00) {
+            x0 = obj->mUnk_10->mUnk_00[i].mUnk_00;
+        } else if (x1 < obj->mUnk_10->mUnk_00[i].mUnk_00) {
+            x1 = obj->mUnk_10->mUnk_00[i].mUnk_00;
         }
-        if (y0 > a0->mUnk_10->mUnk_00[i].mUnk_04) {
-            y0 = a0->mUnk_10->mUnk_00[i].mUnk_04;
-        } else if (y1 < a0->mUnk_10->mUnk_00[i].mUnk_04) {
-            y1 = a0->mUnk_10->mUnk_00[i].mUnk_04;
+        if (y0 > obj->mUnk_10->mUnk_00[i].mUnk_04) {
+            y0 = obj->mUnk_10->mUnk_00[i].mUnk_04;
+        } else if (y1 < obj->mUnk_10->mUnk_00[i].mUnk_04) {
+            y1 = obj->mUnk_10->mUnk_00[i].mUnk_04;
         }
     }
-    a0->mUnk_28 = x0;
-    a0->mUnk_2c = y0;
-    a0->mUnk_30 = x1 - x0;
-    a0->mUnk_34 = y1 - y0;
+    obj->mUnk_28 = x0;
+    obj->mUnk_2c = y0;
+    obj->mUnk_30 = x1 - x0;
+    obj->mUnk_34 = y1 - y0;
 }
 
 static inline BOOL func_ov003_020e7380_inline(s32 *a0, s32 *a1) {
@@ -450,13 +450,12 @@ static inline void func_ov003_020e7488_vtxXY(s16 x, s16 y) {
     *(volatile s32 *) 0x4000494 = (u16) x | ((u16) y << 16);
 }
 
-// non-matching: regs, sched: 21 words differ (first +0x40), r2/r3 swapped for the two offsets and x of the second
-// vertex computed before the shift of y ends
+// non-matching: regs, sched
 static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s32 id, s32 alpha, s32 misc) {
     *(volatile s32 *) 0x40004a4 = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }
 
-// non-matching: regs: 21 words differ (first +0x40)
+// non-matching: regs
 void func_ov003_020e7488(struct Unkov003_020e7488 *a0, FN **a1) {
     *(volatile s32 *) 0x40004a8 = 0;
     func_ov003_020e7488_inline0(0, 0, 3, a0->mUnk_20, a0->mUnk_24, 0);

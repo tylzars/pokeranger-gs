@@ -1087,7 +1087,6 @@ struct Unkov003_0211e224_14 {
     /* e8 */ s32 mUnk_e8;
 };
 
-// non-matching: regs, order: 15 words differ (first +0xa4)
 s32 func_ov003_020da8bc(struct Unkov003_020da4c8 *a0) {
     s32 v1;
     s32 v2;

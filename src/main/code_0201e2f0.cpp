@@ -275,7 +275,6 @@ void func_0201e9a8(struct Unk0201e4f0 *a0) {
     a0->mUnk_af0 = 1;
 }
 
-// non-matching: regs: 6 words differ (first +0x98)
 void func_0201ea34(struct Unk0201e4f0 *a1) {
     s32 a0 = (s32) a1;
     s32 v9;

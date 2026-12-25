@@ -137,7 +137,7 @@ static inline s32 func_ov003_0210b824_inline(struct Unkov003_0210b824 *a0) {
     return a0->mUnk_4c;
 }
 
-// non-matching: frame, regs, sched: 16 words differ (first +0xb8)
+// non-matching: regs
 void func_ov003_0210b824(struct Unkov003_0210b824 *a0, s32 a1) {
     struct Unk0200fe58C_4 *v1;
     s32 v2;
@@ -183,7 +183,7 @@ void func_ov003_0210b824(struct Unkov003_0210b824 *a0, s32 a1) {
     SetScaleMatrix2x2(&spc, a0->mUnk_148.mUnk_18, a0->mUnk_148.mUnk_1c);
     v12 = v11 - 0x60;
     v13 = v10 - 0x80;
-    v14 = spc.mUnk_08 * v12 + spc.mUnk_00 * v13 >> 0xc;
+    v14 = spc.mUnk_00 * v13 + spc.mUnk_08 * v12 >> 0xc;
     v15 = spc.mUnk_04 * v13 + spc.mUnk_0c * v12 >> 0xc;
     func_02011598((struct Unk02011598Y *) &a0->mUnk_148, (s32) (v14 + 0x80), (s32) (v15 + 0x60),
                   (s32) ((UnkVirtuals *) a0)->func_v21(), (s32) v4, (s32) v5, (s32) a0->mUnk_144);
@@ -1168,7 +1168,7 @@ struct Unkov003_0210bb3cB_2 {
 
 extern const u8 data_ov003_02119798[];
 
-// non-matching: sched: 2 words differ (first +0x74)
+// non-matching: sched
 void func_ov003_0210bb3c(struct Unkov003_0210bb3c_2 *a0) {
     s32 v1;
     struct Unkov003_0210bb3cB_2 *v2;

@@ -505,7 +505,7 @@ struct Unkov025_020d1404X {
     /* 1d2 */ u8 mUnk_1d2;
 };
 
-// non-matching: size: 4 bytes larger (0x94 vs 0x90); 18 words differ (first +0x18)
+// non-matching: size
 void func_ov025_020d1404(struct Unkov025_020d1404Z_2 *a0) {
     u32 v2;
     struct Unkov025_020d1404X *v3;
@@ -1183,11 +1183,11 @@ static inline s32 Unk020d18c8_Mul(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-// non-matching: regs, sched: 20 words differ (first +0x10c)
+// non-matching: sched
 void func_ov025_020d18c8(struct Unkov025_020d18c8Z *a0) {
     s32 v1;
     s32 v2;
-    s32 v3;
+    u32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -1221,7 +1221,7 @@ void func_ov025_020d18c8(struct Unkov025_020d18c8Z *a0) {
     func_02070dfc(&sp0, data_0209cb44[v10], data_0209cb44[v10 + 1]);
     v14 = a0->mUnk_1f0 + (Unk020d18c8_Mul(sp0.mUnk_00, v8) + Unk020d18c8_Mul(sp0.mUnk_08, v9));
     v15 = a0->mUnk_1f4 + (Unk020d18c8_Mul(sp0.mUnk_04, v8) + Unk020d18c8_Mul(sp0.mUnk_0c, v9));
-    a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = v14;
     a0->mUnk_c8 = v15;
+    a0->mUnk_c4 = v14;
+    a0->mUnk_b0 = 1;
 }

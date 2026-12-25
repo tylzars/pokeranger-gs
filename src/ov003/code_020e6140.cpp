@@ -234,7 +234,7 @@ static inline u32 PlttAddr_6200(Pltt6200 *p) {
 static inline void PlttBase_6200(u32 addr, s32 fmt) {
     *(volatile u32 *) 0x40004ac = addr >> (4 - (fmt == 2));
 }
-// non-matching: size: 4 bytes smaller (0x34c vs 0x350); 47 words differ (first +0x128)
+// non-matching: size
 void func_ov003_020e6200(s32 a0) {
     Trail6200 *p = (Trail6200 *) a0;
     if (p->mUnk_08 < 2) {
@@ -292,7 +292,6 @@ void func_ov003_020e6200(s32 a0) {
 
 extern const u8 data_ov003_02119654[];
 
-// non-matching: regs: 4 words differ (first +0x154)
 void func_ov003_020e6550(s32 a0) {
     Trail6550 *p = (Trail6550 *) a0;
     u32 col = p->mUnk_49;
@@ -328,8 +327,8 @@ void func_ov003_020e6550(s32 a0) {
         if (m >= p->mUnk_04) {
             m -= p->mUnk_04;
         }
-        Half6550 *h2 = &p->mUnk_24[m];
         Quad6550 *q2 = &p->mUnk_20[m];
+        Half6550 *h2 = &p->mUnk_24[m];
         s32 ax = h2->x;
         s32 ay = h2->y;
         *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
@@ -339,7 +338,6 @@ void func_ov003_020e6550(s32 a0) {
     *(volatile s32 *) 0x4000504 = 0;
 }
 
-// non-matching: regs: 4 words differ (first +0x154)
 void func_ov003_020e6774(s32 a0) {
     Trail6550 *p = (Trail6550 *) a0;
     u32 col = p->mUnk_49;
@@ -375,8 +373,8 @@ void func_ov003_020e6774(s32 a0) {
         if (m >= p->mUnk_04) {
             m -= p->mUnk_04;
         }
-        Half6550 *h2 = &p->mUnk_24[m];
         Quad6550 *q2 = &p->mUnk_20[m];
+        Half6550 *h2 = &p->mUnk_24[m];
         s32 ax = h2->x;
         s32 ay = h2->y;
         *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
@@ -420,7 +418,7 @@ struct Unkov003_020e69f0X {
 
 extern u8 data_ov003_0211e5d8[];
 
-// non-matching: frame, regs, order: 26 words differ (first +0x0)
+// non-matching: frame, regs, order
 void func_ov003_020e69f0(void) {
     FN **v1;
     struct Unkov003_020e69f0Z *v2;

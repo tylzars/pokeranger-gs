@@ -41,7 +41,7 @@ struct Unkov003_020e54e4R {
     /* 44 */ s32 mUnk_44;
 };
 
-// non-matching: regs, sched: 5 words differ (first +0x60): store and return value
+// non-matching: regs, sched
 s32 func_ov003_020e54e4(s32 a0, s32 a1) {
     s32 v1;
     u32 v4;
@@ -143,13 +143,13 @@ void func_ov003_020e5580(struct Unkov003_020e5580Y *a0, struct Unkov003_020e5580
     ((UnkVirtuals *) a0)->func_v5(-a0->mUnk_44);
 }
 
-// non-matching: regs: r6, r4, r5, r7 vs r7, r5, r6, r4
+// non-matching: regs
 void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
     struct Unkov003_020e5758B b0[0x200];
     s32 v1;
     s32 v4;
-    struct Unkov003_020e5758B *v2;
     struct Unkov003_020de9c0 *v3;
+    struct Unkov003_020e5758B *v2;
 
     v1 = mUnk_44;
     v2 = (struct Unkov003_020e5758B *) a1->mUnk_10;
@@ -190,7 +190,7 @@ void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
     ((UnkVirtuals *) this)->func_v5(mUnk_44);
 }
 
-// non-matching: size: v3 / 0x8000 ahead of the two other divides vs after them; 12 bytes smaller (0x2c8 vs 0x2d4)
+// non-matching: size
 s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
     struct Unk020139a0B b0;
     struct Unkov003_020de9c0 b1;

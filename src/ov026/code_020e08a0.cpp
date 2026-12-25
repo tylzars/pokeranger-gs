@@ -191,7 +191,6 @@ struct Unkov026_020e0c98Q {
     struct Unkov026_020e0c98Z *m[4];
 };
 
-// non-matching: size: 4 bytes larger (0xac vs 0xa8); 16 words differ (first +0x48)
 void func_ov026_020e0c98(struct Unkov026_020e0c98X *a0) {
     ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v3();
     ((s32(*)(...)) func_020182e8)(a0->mUnk_23c4);
@@ -218,7 +217,7 @@ void UnkStruct_020dfbb0::func_ov026_020e0d40(s32 a1) {
     mUnk_2450 = 0;
 }
 
-// non-matching: sched: 2 words differ (first +0x12c)
+// non-matching: sched
 UnkStruct_020e0d54::UnkStruct_020e0d54()
     : CMultiPlayMenuScene(1), mUnk_23c4(0), mUnk_23c8(0), mUnk_23dc(0), mUnk_23e0(0), mUnk_23e4(0), mUnk_23e8(1),
       mUnk_23ec(6), mUnk_23f0(0), mUnk_242c(0) {
@@ -325,7 +324,7 @@ void func_ov026_020e10a4(UnkStruct_020e0d54 *a0, s32 a1) {
     func_ov026_020df85c(&a0->mUnk_253c, a0->mUnk_23f0);
 }
 
-// non-matching: size, frame: 12 bytes smaller (0x124 vs 0x130); 46 words differ
+// non-matching: size, frame
 void UnkStruct_020e0d54::func_v18() {
     struct Unk02009e34 b28;
     struct Unk02009e6c b0;

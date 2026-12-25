@@ -869,7 +869,7 @@ void func_ov003_020ef63c(struct Unkov003_020ef63c_2 *a0, u32 a1) {
     func_ov003_020ef740((s32) a0, (s32) a1);
 }
 
-// non-matching: frame, regs, order: 81 words differ (first +0x0)
+// non-matching: frame, regs, order
 void func_ov003_020ef740(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -1015,7 +1015,6 @@ static inline s32 func_ov003_020ef970_inline(struct Unkov003_020ef970_2 *a0) {
     return a0->mUnk_4c;
 }
 
-// non-matching: regs: 10 words differ (first +0x44)
 void func_ov003_020ef970(struct Unkov003_020ef970_2 *a0, s32 a1) {
     struct Unkov003_020ef970Z *v2;
     s32 v3;
@@ -1077,7 +1076,7 @@ struct Unkov003_020efaf4 {
     /* 3ff4 */ s32 mUnk_3ff4;
 };
 
-// non-matching: size: 8 bytes larger (0xec vs 0xe4); 12 words differ (first +0x80)
+// non-matching: size
 void func_ov003_020efaf4(struct Unkov003_020efaf4 *a0) {
     s32 v10;
     s32 v9;

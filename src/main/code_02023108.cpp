@@ -403,10 +403,9 @@ struct Unk020232c8I {
     /* 44 */ s32 (*mUnk_44)(...);
 };
 
-// non-matching: regs: 16 words differ (first +0xf4)
+// non-matching: regs
 void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
-    s32 v2;
     struct Unk020232c8C **v3;
     struct Unk020232c8C **v4;
     struct Unk020232c8C **v5;
@@ -420,7 +419,6 @@ void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
     struct Unk020232c8I **v13;
     struct Unk020232c8I **v14;
     struct Unk020232c8H **v15;
-    s32 *v16;
     s32 v17;
     s32 v18;
     struct Unk020232c8D *v19;
@@ -430,7 +428,7 @@ void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
     s32 v23;
 
     v1 = 0;
-    v2 = a1;
+    s32 v2 = a1;
     data_020b6d0c = 1;
     while (v1 < 0x20) {
         if (a0->mUnk_00[v1]) {
@@ -470,7 +468,7 @@ void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
             (*v15)->mUnk_1c(v15, v2);
         }
     }
-    v16 = a0->mUnk_98.mUnk_1b8;
+    s32 *v16 = a0->mUnk_98.mUnk_1b8;
     for (v17 = 0; v17 < 0x54; v17++) {
         v18 = *v16;
         if (v18 != 0) {

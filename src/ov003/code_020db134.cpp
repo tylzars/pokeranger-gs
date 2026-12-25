@@ -1134,18 +1134,18 @@ struct Unkov003_020db71c_108 {
 
 s32 func_0202208c(...);
 
-// non-matching: frame, regs, order: 22 words differ
+// non-matching: frame, regs, order
 void func_ov003_020db71c(struct Unkov003_020db71cW *a0) {
     s32 v1;
     struct Unkov003_020db71cX *v2;
     s32 v3;
     s32 v4;
     struct Unkov003_020db71cV *v5;
-    struct Unkov003_020db71cU *v6;
     struct Unkov003_020db71cT *v7;
     s32 v8;
     s32 v9;
     s32 v10;
+    struct Unkov003_020db71cU *v6;
     s32 v11;
     s32 v12;
     s32 v13;
