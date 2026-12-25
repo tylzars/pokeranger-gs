@@ -288,6 +288,11 @@ libs/NitroSystem/snd/src/code_02070cf4.c:
     .text       start:0x02070cf4 end:0x02070d74
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02070d74.c:
+    complete
+    .text       start:0x02070d74 end:0x02070da8
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_fader.c:
     complete
     .text       start:0x02070da8 end:0x02070dd8
