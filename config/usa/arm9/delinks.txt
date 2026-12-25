@@ -403,6 +403,76 @@ libs/NitroSDK/pxi/src/code_0207b834.c:
     .text       start:0x0207b834 end:0x0207bba0
 
 // provisional: file name and boundaries
+libs/NitroSDK/fs/src/fs_command.c:
+    complete
+    .text       start:0x0207bd30 end:0x0207c6c8
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/fs_archive.c:
+    complete
+    .text       start:0x0207c6d0 end:0x0207c764
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207c77c.c:
+    complete
+    .text       start:0x0207c77c end:0x0207cd2c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207cdb0.c:
+    complete
+    .text       start:0x0207cdb0 end:0x0207cee0
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207d19c.c:
+    complete
+    .text       start:0x0207d19c end:0x0207d490
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207d4d8.c:
+    complete
+    .text       start:0x0207d4d8 end:0x0207d68c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/fs_file_seek.c:
+    complete
+    .text       start:0x0207d6f4 end:0x0207d760
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/fs_rom.c:
+    complete
+    .text       start:0x0207d7b8 end:0x0207d824
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207d82c.c:
+    complete
+    .text       start:0x0207d82c end:0x0207d898
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207d8a8.c:
+    complete
+    .text       start:0x0207d8a8 end:0x0207d9f0
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/overlay_rom_loader.c:
+    complete
+    .text       start:0x0207da0c end:0x0207da70
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207db68.c:
+    complete
+    .text       start:0x0207db68 end:0x0207dcf4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207de7c.c:
+    complete
+    .text       start:0x0207de7c end:0x0207df6c
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207df7c.c:
+    complete
+    .text       start:0x0207df7c end:0x0207e01c
+
+// provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_0207e01c.c:
     complete
     .text       start:0x0207e01c end:0x0207e124

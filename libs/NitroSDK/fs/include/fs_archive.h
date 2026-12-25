@@ -1,0 +1,18 @@
+#pragma once
+
+#include "types.h"
+#include "code_02068e10.h"
+
+#define ARCHIVE_RESULT_SUCCESS 0
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u32 FSi_GetPackedName(const u8 *name, int nameLen);
+FSResult FSi_ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
+FSResult FSi_WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
+
+#ifdef __cplusplus
+}
+#endif
