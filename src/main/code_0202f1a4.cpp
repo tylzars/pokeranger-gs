@@ -252,7 +252,6 @@ struct Unk0202f5f4B {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-
 static inline u16 func_0202f304_inline(u16 a0) {
     u32 v1;
 
@@ -264,7 +263,8 @@ static inline u16 func_0202f304_inline(u16 a0) {
     return ((v1 >> 0x10) * a0) >> 0x10;
 }
 
-// non-matching: size: 4 bytes smaller (0x2ec vs 0x2f0); str r1 of mUnk_68 to mUnk_3c vs a second ldr of mUnk_68; strh fp, [sp, #2] after vs before asr r0, r0, #12
+// non-matching: size: 4 bytes smaller (0x2ec vs 0x2f0); str r1 of mUnk_68 to mUnk_3c vs a second ldr of mUnk_68; strh
+// fp, [sp, #2] after vs before asr r0, r0, #12
 static inline void CopyPt_i(Unk020031ac *d, const Unk020031ac *s) {
     d->mUnk_00 = s->mUnk_00;
     d->mUnk_04 = s->mUnk_04;
@@ -456,7 +456,6 @@ struct Unk0202f70cY {
     /* 168 */ s32 mUnk_168;
 };
 
-
 void UnkStruct_0202f6d4::func_v6() {
     struct Unk0202f70cY *a0 = (struct Unk0202f70cY *) this;
     s32 v1 __attribute__((aligned(4)));
@@ -494,7 +493,7 @@ void UnkStruct_0202f6d4::func_v6() {
     do {
         v2 = &a0->mUnk_00[v1];
         v1++;
-        *(s32 *)((u8 *)v2 + 0x134) = 0;
+        *(s32 *) ((u8 *) v2 + 0x134) = 0;
     } while (v1 < 4);
     a0->mUnk_130 = 0;
     func_02029678(0x40, 0x40, 0x80, 0x80, 0);
@@ -672,6 +671,7 @@ struct Unk020292c4B_6 {
 
 s32 func_02029298(...);
 
+// non-matching: regs, order: 11 words differ (first +0x64)
 void UnkStruct_0202f6d4::func_v7(struct Unk02033348B *a1) {
     struct Unk0202f7dc *a0 = (struct Unk0202f7dc *) this;
     struct Unk0202f7dcB *b1 = (struct Unk0202f7dcB *) a1;

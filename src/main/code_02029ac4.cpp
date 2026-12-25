@@ -11,6 +11,7 @@
 #include "main/code_02028e3c.h"
 #include "unk_virtuals.h"
 #include "main/code_0202a70c.h"
+#include "main/code_0200b4c0.h"
 
 extern u8 data_020ab020[];
 s32 _Znwm(...);
@@ -35,21 +36,7 @@ s32 func_02029ac4(void *a0, s32 a1) {
             v4 = (s32) a0 + 0x38;
             *(s32 *) ((u8 *) v4 + (v2 << 3)) = a1;
             v5 = v4 + (v2 << 3);
-            v6 = _Znwm(0x28);
-            if (v6 != 0) {
-                *(void **) ((u8 *) v6) = ((u8 *) &data_020a2358);
-                *(s32 *) ((u8 *) v6 + 4) = 0;
-                *(s32 *) ((u8 *) v6 + 8) = v1;
-                *(s32 *) ((u8 *) v6 + 0xc) = 0;
-                *(s32 *) ((u8 *) v6 + 0x10) = 0;
-                *(s32 *) ((u8 *) v6 + 0x14) = 0;
-                *(u16 *) ((u8 *) v6 + 0x18) = 0;
-                *(u16 *) ((u8 *) v6 + 0x1a) = 0;
-                *(s32 *) ((u8 *) v6 + 0x1c) = 0;
-                *(void **) ((u8 *) v6) = ((u8 *) &data_020a2328);
-                *(s32 *) ((u8 *) v6 + 0x20) = 0;
-                *(s32 *) ((u8 *) v6 + 0x24) = 0;
-            }
+            v6 = (s32)::new UnkStruct_020a2328;
             *(s32 *) ((u8 *) v5 + 4) = v6;
             func_0200bbbc((struct Unk0200bbbcZ *) v6, (struct Unk0200bbbcY *) *(s32 *) ((u8 *) a0 + 0x18), 0);
             v7 = *(s32 *) ((u8 *) v5 + 4);
@@ -109,28 +96,15 @@ s32 func_02029c04(struct Unk02029c04W *a0, s32 a1) {
     struct Unk02029c04Y *v7;
 
     v1 = -1;
-    if (func_0202a34c((struct Unk0202a34c_2 *) a0, 0, a1) == -1 && (v2 = func_0202a34c((struct Unk0202a34c_2 *) a0, 0, -1)) != v1) {
+    if (func_0202a34c((struct Unk0202a34c_2 *) a0, 0, a1) == -1 &&
+        (v2 = func_0202a34c((struct Unk0202a34c_2 *) a0, 0, -1)) != v1) {
         v3 = (*(FN ***) &data_020aa2d4);
         v4 = &a0->mUnk_38;
         v5 = &v4[v2];
         ((UnkVirtuals *) v3)->func_v0(a0, a1, 0, 0);
         DC_FlushAll();
         v4[v2].mUnk_00 = a1;
-        v6 = ((struct Unk02029c04Y * (*) (...)) _Znwm)(0x28);
-        if (v6) {
-            v6->mUnk_00 = ((struct Unk02029c04Z *) &data_020a2358);
-            v6->mUnk_04 = 0;
-            v6->mUnk_08 = 1;
-            v6->mUnk_0c = 0;
-            v6->mUnk_10 = 0;
-            v6->mUnk_14 = 0;
-            v6->mUnk_18 = 0;
-            v6->mUnk_1a = 0;
-            v6->mUnk_1c = 0;
-            v6->mUnk_00 = ((struct Unk02029c04Z *) &data_020a2328);
-            v6->mUnk_20 = 0;
-            v6->mUnk_24 = 0;
-        }
+        v6 = (struct Unk02029c04Y *) ::new UnkStruct_020a2328;
         v5->mUnk_04 = v6;
         func_0200bbbc((struct Unk0200bbbcZ *) v6, (struct Unk0200bbbcY *) a0->mUnk_18, 0);
         v7 = v5->mUnk_04;
@@ -180,7 +154,7 @@ s32 func_02029d8c(struct Unk0202a34c *a0, s32 a1) {
             v4 = a0->mUnk_100;
             v4[v2].mUnk_00 = a1;
             v5 = &v4[v2];
-            v6 = (struct Unkov002_02113460Y *) func_02001164(0x18);
+            v6 = (struct Unkov002_02113460Y *) operator new(0x18);
             if (v6 != 0) {
                 v6->mUnk_00 = 0;
                 v6->mUnk_04 = 0;
@@ -237,7 +211,8 @@ s32 func_02029e9c(struct Unk02029e9cX *a0, s32 a1) {
     struct Unk02029e9cZ *v6;
 
     v1 = -1;
-    if (func_0202a34c((struct Unk0202a34c_2 *) a0, 1, a1) == -1 && (v2 = func_0202a34c((struct Unk0202a34c_2 *) a0, 1, -1)) != v1) {
+    if (func_0202a34c((struct Unk0202a34c_2 *) a0, 1, a1) == -1 &&
+        (v2 = func_0202a34c((struct Unk0202a34c_2 *) a0, 1, -1)) != v1) {
         v3 = &a0->mUnk_100;
         v4 = (*(FN * *volatile *) &data_020aa2d4);
         v5 = &v3[v2];
@@ -709,7 +684,8 @@ void func_0202a634(struct Unk0202a634 *a0) {
                     }
                 } else {
                     v2->mUnk_04 = v2->mUnk_04 + data_0209bcb0[v4];
-                    func_0202a830((struct Unk0202a830Z *) a0, (struct Unk0202a830Y *) v2, (struct Unk0202a830W *) (a0->mUnk_f0 * 0x12 + a0->mUnk_108));
+                    func_0202a830((struct Unk0202a830Z *) a0, (struct Unk0202a830Y *) v2,
+                                  (struct Unk0202a830W *) (a0->mUnk_f0 * 0x12 + a0->mUnk_108));
                     v2->mUnk_00 = v2->mUnk_00 + 1;
                 }
             }

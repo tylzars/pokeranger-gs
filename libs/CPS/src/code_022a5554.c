@@ -4,7 +4,8 @@
 #include "code_0208e2f0.h"
 #include "string.h"
 
-const u8 *data_ov004_022b3074[6] = {data_ov004_022b3068, data_ov004_022b3094, data_ov004_022b308c, data_ov004_022b30a0, data_ov004_022b30ac, data_ov004_022b3064};
+const u8 *data_ov004_022b3074[6] = {data_ov004_022b3068, data_ov004_022b3094, data_ov004_022b308c,
+                                    data_ov004_022b30a0, data_ov004_022b30ac, data_ov004_022b3064};
 
 BOOL func_ov004_022a5554(HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4) {
     u8 *p;

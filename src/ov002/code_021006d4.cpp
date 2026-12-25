@@ -1178,20 +1178,23 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
     sp1c.mUnk_00 = v15;
     v16 = &sp1c;
     if (a9 != 0 && v8) {
-        v17 = func_02040834((UnkStruct_02040b98 *) v8, func_02040910((UnkStruct_02040b98 *) v8, (struct Unk02040860 *) v16));
+        v17 = func_02040834((UnkStruct_02040b98 *) v8,
+                            func_02040910((UnkStruct_02040b98 *) v8, (struct Unk02040860 *) v16));
         v18 = 0;
         if (v9) {
-            v18 = func_02040d1c((UnkStruct_02040e30 *) v9, func_02040df8((UnkStruct_02040e30 *) v9, (struct Unk02040860 *) &sp1c));
+            v18 = func_02040d1c((UnkStruct_02040e30 *) v9,
+                                func_02040df8((UnkStruct_02040e30 *) v9, (struct Unk02040860 *) &sp1c));
         }
         v19 = &sp1c;
-        while (func_02040980(v17) != 0 || v17 == 0x3d || v18 == 0xe || v18 == 0x1f ||
-               func_02040980(v17) != 0) {
+        while (func_02040980(v17) != 0 || v17 == 0x3d || v18 == 0xe || v18 == 0x1f || func_02040980(v17) != 0) {
             sp1c.mUnk_04 = sp1c.mUnk_04 + 0x10000;
             a0->mUnk_858 = a0->mUnk_858 + 0x10000;
             v6 += 0x10000;
-            v17 = func_02040834((UnkStruct_02040b98 *) v8, func_02040910((UnkStruct_02040b98 *) v8, (struct Unk02040860 *) v19));
+            v17 = func_02040834((UnkStruct_02040b98 *) v8,
+                                func_02040910((UnkStruct_02040b98 *) v8, (struct Unk02040860 *) v19));
             if (v9) {
-                v18 = func_02040d1c((UnkStruct_02040e30 *) v9, func_02040df8((UnkStruct_02040e30 *) v9, (struct Unk02040860 *) v19));
+                v18 = func_02040d1c((UnkStruct_02040e30 *) v9,
+                                    func_02040df8((UnkStruct_02040e30 *) v9, (struct Unk02040860 *) v19));
             }
         }
     }
@@ -1199,7 +1202,8 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
     a0->mUnk_f0.mUnk_04 = v6;
     sp14.mUnk_00 = 0;
     sp14.mUnk_04 = -v6;
-    func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &v4->mUnk_b0, *(const struct Unk020031ac *) &sp14, (s32) 0x200000);
+    func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &v4->mUnk_b0, *(const struct Unk020031ac *) &sp14,
+                        (s32) 0x200000);
     return 1;
 }
 

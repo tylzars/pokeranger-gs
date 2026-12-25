@@ -27,11 +27,6 @@
 #include "main/code_02020bd4.h"
 #include "main/code_0200fbcc.h"
 
-struct Unk02000d58_2 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk020aa0c8_4 {
     /* 00 */ s32 mUnk_00[7];
     /* 1c */ s32 mUnk_1c;
@@ -43,12 +38,8 @@ struct Unk020c20bc_16 {
     /* 08 */ s32 mUnk_08;
 };
 
-extern u8 data_020a1cc4[];
-struct Unk02000d58_2 *func_02000d70(...);
-
 s32 data_020b4d84;
 
-// non-matching: 2 words differ (first +0xbc)
 void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -59,9 +50,7 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v8;
     s32 v9;
     s32 v10;
-    struct Unk02000d58_2 *v11;
-    struct Unk02000d58_2 *v12;
-    struct Unk02000d58_2 *v13;
+    UnkStruct_02000d58 *v12;
     s32 v14;
     s32 v15;
     u8 sp4[0x20];
@@ -85,7 +74,8 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     func_020785c8(0, func_02003234(0x20) << 4, 0x10);
     if (a1 != 0) {
-        func_02000f64((struct Unk020aa0c8_3 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), 0, func_020785c8(0, a1, 0x10), a1);
+        func_02000f64((struct Unk020aa0c8_3 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), 0, func_020785c8(0, a1, 0x10),
+                      a1);
         func_0200113c(0);
         v7 = 1;
         v8 = a3 != 0;
@@ -96,18 +86,9 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
                 v10 = v9;
             }
             if (v10 != 0) {
-                v11 = (struct Unk02000d58_2 *) operator new(0xc);
-                v12 = v11;
-                if (v12) {
-                    v12 = func_02000d70(v11);
-                }
+                v12 = new UnkStruct_02000d58;
             } else {
-                v13 = (struct Unk02000d58_2 *) operator new(0xc);
-                v12 = v13;
-                if (v12) {
-                    func_02000d58((struct Unk02000d58 *) v13);
-                    v12->mUnk_00 = data_020a1cc4;
-                }
+                v12 = new UnkStruct_020a1cc4;
             }
             func_02001038((struct Unk020aa0c8 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), v7, (void *) v12);
             v7++;
@@ -115,10 +96,12 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     v14 = v1;
     if (v14 != 0) {
-        func_02000f64((struct Unk020aa0c8_3 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), 1, func_020785c8(0, v14, 0x10), v1);
+        func_02000f64((struct Unk020aa0c8_3 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), 1,
+                      func_020785c8(0, v14, 0x10), v1);
     }
     v15 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
-    func_02000f64((struct Unk020aa0c8_3 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), (s32) 2, (s32) v15, (s32) (((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15));
+    func_02000f64((struct Unk020aa0c8_3 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), (s32) 2, (s32) v15,
+                  (s32) (((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15));
 }
 
 void func_0200dc38(struct Unk0200dc38 *a0, s32 (*a1)(...), s32 a2) {
@@ -721,7 +704,6 @@ struct Unk0200e688_2 {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
 };
-
 
 s32 func_0200e688(struct Unk0200e688_2 *a0, struct Unk0200e688B_6 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                   s32 a8, s32 a9) {

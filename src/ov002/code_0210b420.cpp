@@ -170,10 +170,8 @@ struct Unkov002_0210b588B {
     /* 20 */ s32 mUnk_20;
 };
 
-s32 func_ov002_020d36ec(...);
-
-void func_ov002_0210b588(struct Unkov002_020d36ec *a0) {
-    func_ov002_020d36ec(a0);
+void func_ov002_0210b588(struct Unkov002_020d36ec *a0, s32 a1) {
+    ((UnkStruct_ov002_020d1b98 *) a0)->UnkStruct_ov002_020d1b98::func_v7(a1);
     a0->mUnk_14->mUnk_21bc = a0->mUnk_20->mUnk_20;
     a0->mUnk_20->mUnk_20 = 0;
 }
@@ -872,7 +870,6 @@ struct Unkov002_0210b698Z {
     /* 04 */ s32 mUnk_04;
 };
 
-
 void UnkStruct_0210b5bc::func_v2(s32 a1) {
     struct V2 {
         s32 x, y;
@@ -952,7 +949,7 @@ static inline BOOL func_ov002_0210b784_inline() {
     return ((*(struct Unkov002_0210b784V *) &data_020b974c).mUnk_58 & 2) != 0;
 }
 
-// non-matching: 21 words differ (first +0xa0)
+// non-matching: regs, order: 21 words differ (first +0xa0)
 s32 func_ov002_0210b784(struct Unkov002_0210b784Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unkov002_0210b784Y **v1;
     s32 v2;
@@ -1168,5 +1165,3 @@ void func_ov002_0210ba74(struct Unkov002_0210ba74 *a0) {
 s32 UnkStruct_0210b5bc::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     return 1;
 }
-
-

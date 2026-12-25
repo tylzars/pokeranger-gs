@@ -28,9 +28,13 @@ public:
 
 class UnkStruct_0211bd50 {
 public:
+    UnkStruct_0211bd50() : mUnk_04(0), mUnk_08(0) {}
     virtual void func_v0();
     virtual void func_v1(s32 a1, struct Unkov003_020f49f0Z **a2) = 0;
     virtual void func_v2();
+
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
 };
 
 struct Unkov003_020f3464Y {

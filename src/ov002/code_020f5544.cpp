@@ -1197,7 +1197,6 @@ struct Unkov002_020f5834_108 {
     /* 00 */ struct Unkov002_020f5834D mUnk_00;
 };
 
-
 struct P020f5834 {
     s32 x, y;
 };
@@ -1630,4 +1629,3 @@ s32 func_ov002_020f61b8(struct Unkov002_020f61b8Z *a0, s32 a1) {
 }
 
 UnkStruct_020f5c98::~UnkStruct_020f5c98() {}
-

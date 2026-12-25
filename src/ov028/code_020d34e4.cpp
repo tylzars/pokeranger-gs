@@ -54,7 +54,6 @@ struct Unkov028_020d34e4Z {
     /* 04 */ s32 mUnk_04;
 };
 
-
 struct Unkov028_020d82a0 data_ov028_020dddf8;
 
 s32 func_ov028_020d34e4(struct Unkov028_020d34e4 *a0) {
@@ -232,7 +231,8 @@ s32 func_ov028_020d3724(s32 a0) {
     void *v2;
 
     v1 = *(s32 *) ((u8 *) a0 + 8);
-    v2 = func_ov028_020d41a8((struct Unk020c15a8_6 *) ((struct Unk02012dd0Z *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
+    v2 = func_ov028_020d41a8((struct Unk020c15a8_6 *) ((struct Unk02012dd0Z *) (*(
+                                 s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
                              *(s32 *) ((u8 *) a0), *(s32 *) ((u8 *) a0 + 4), -1, 5);
     if (v2 != 0) {
         *(s32 *) ((u8 *) v2 + 0x130) = v1;
@@ -245,7 +245,8 @@ s32 func_ov028_020d376c(s32 a0) {
     void *v2;
 
     v1 = *(s32 *) ((u8 *) a0 + 8);
-    v2 = func_ov028_020d41a8((struct Unk020c15a8_6 *) ((struct Unk02012dd0Z *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
+    v2 = func_ov028_020d41a8((struct Unk020c15a8_6 *) ((struct Unk02012dd0Z *) (*(
+                                 s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
                              *(s32 *) ((u8 *) a0), *(s32 *) ((u8 *) a0 + 4), *(s32 *) ((u8 *) a0 + 0xc), 0xc);
     if (v2 != 0) {
         *(s32 *) ((u8 *) v2 + 0x130) = v1;
@@ -468,8 +469,9 @@ s32 func_ov028_020d3b04(s32 a0) {
     UnkStruct_0211d980 *v2;
 
     v1 = *(s32 *) ((u8 *) a0 + 8);
-    v2 = (UnkStruct_0211d980 *) func_ov028_020d44ec((s32) ((struct Unk02012dd0Z *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
-                             (s32) *(s32 *) ((u8 *) a0), (s32) *(s32 *) ((u8 *) a0 + 4));
+    v2 = (UnkStruct_0211d980 *) func_ov028_020d44ec(
+        (s32) ((struct Unk02012dd0Z *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
+        (s32) * (s32 *) ((u8 *) a0), (s32) * (s32 *) ((u8 *) a0 + 4));
     if (v2 != 0) {
         *(s32 *) ((u8 *) v2 + 0x130) = v1;
     }
@@ -681,7 +683,6 @@ struct Unkov028_020d3e2cX {
     /* 4bc */ s32 mUnk_4bc;
 };
 
-
 s32 func_ov028_020d3e2c(struct Unkov028_020d3e2cZ *a0) {
     s32 v1;
     u32 v2;
@@ -864,13 +865,12 @@ void func_ov028_020d3eac(struct Unk020c15a8_10 *a0, s32 a1) {
         for (u32 v5 = 0x20; v5 < 0x44; v5 += 6) {
             struct Unk0200e470_13 *v11 = a0->mUnk_08[v5];
             if (v11 && (u32) (v11->mUnk_04 << 0x1f) >> 0x1f != 0) {
-                struct Unkov028_020d3eacZ **v12 =
-                    ((struct Unkov028_020d3eacZ * *(*) (...)) func_02012dd0)(a0, v5 + 5);
+                struct Unkov028_020d3eacZ **v12 = ((struct Unkov028_020d3eacZ * *(*) (...)) func_02012dd0)(a0, v5 + 5);
                 if (*(s32 *) ((u8 *) ((UnkVirtuals *) v12)->func_v11() + 4) < pos.mUnk_04 - 0x60000) {
                     s32 r = MATH_Rand16_i(&data_020c20bc, 0x100) - 0x80;
                     s32 x = pos.mUnk_00 + (r << 0xc);
                     func_ov028_020d4300((struct Unk020c15a8_6 *) a0, x, pos.mUnk_04 + 0x120000,
-                                                        ((UnkVirtuals *) v12)->func_v21(r), v5);
+                                        ((UnkVirtuals *) v12)->func_v21(r), v5);
                 } else {
                     for (s32 v17 = 0; v17 < 6; v17++) {
                         struct Unkov028_020d3eacZ **v18 =
@@ -878,9 +878,9 @@ void func_ov028_020d3eac(struct Unk020c15a8_10 *a0, s32 a1) {
                         ((UnkVirtuals *) v18)->func_v2(a1);
                         if (*(s32 *) ((u8 *) ((UnkVirtuals *) v18)->func_v11() + 4) < pos.mUnk_04 - 0x60000) {
                             s32 r = MATH_Rand16_i(&data_020c20bc, 0x100) - 0x80;
-                    s32 x = pos.mUnk_00 + (r << 0xc);
+                            s32 x = pos.mUnk_00 + (r << 0xc);
                             func_ov028_020d4300((struct Unk020c15a8_6 *) a0, x, pos.mUnk_04 + 0x120000,
-                                                                ((UnkVirtuals *) v18)->func_v21(r), -1);
+                                                ((UnkVirtuals *) v18)->func_v21(r), -1);
                         }
                     }
                 }

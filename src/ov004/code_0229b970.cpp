@@ -1,19 +1,17 @@
 #include "ov004/code_0229b970.h"
 
-// non-matching: regs, order: 15 words differ (first +0x0)
-s32 func_ov004_0229b970(struct Unkov004_0229b970 *a0) {
-    s32 v1;
-    s8 *v2;
-    s32 v3;
+s32 func_ov004_0229b970(s8 *a0) {
+    s32 n = 0;
+    s32 c;
 
-    v2 = (s8 *) a0;
-    v3 = 0;
-    for (; (v1 = *v2) != 0; v2++) {
-        v3 = (v1 >= 0x30 && v1 <= 0x39) || (v1 >= 0x41 && v1 <= 0x5a) || (v1 >= 0x61 && v1 <= 0x7a) || v1 == 0x20
-                 ? v3 + 1
-                 : v3 + 3;
+    while ((c = *a0++) != 0) {
+        if ((c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) || c == 0x20) {
+            n += 1;
+        } else {
+            n += 3;
+        }
     }
-    return v3;
+    return n;
 }
 
 s32 func_ov004_0229b9d8(struct Unkov004_0229b9d8 *a0, s32 a1) {

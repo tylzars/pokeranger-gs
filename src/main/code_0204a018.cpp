@@ -388,7 +388,6 @@ s32 func_0204a79c(void) {
     return 0;
 }
 
-// non-matching: sched: 2 words differ (first +0x44)
 s32 func_0204a7f4(void) {
     s32 v1;
 
@@ -401,7 +400,7 @@ s32 func_0204a7f4(void) {
         func_020497f0(v1);
         return 0;
     }
-    return func_0204a84c() ? 1 : 0;
+    return func_0204a84c() == 0 ? 0 : 1;
 }
 
 s32 func_0204a84c(void) {

@@ -11,7 +11,7 @@ void func_01ff8000(struct Unk0200ce0c *a0, s32 a1, s32 a2, s32 a3) {
                                   (void (*)(u32)) func_01ff8050, a1);
         return;
     }
-    func_020798e8(3, a0->mUnk_14, a0->mUnk_1c - (a2 << 2), (s32 (*)()) (void (*)(...)) func_01ff8050, a1);
+    func_020798e8(3, a0->mUnk_14, a0->mUnk_1c - (a2 << 2), (s32(*)())(void (*)(...)) func_01ff8050, a1);
 }
 
 void func_01ff8050(s32 (***a0)(...)) {

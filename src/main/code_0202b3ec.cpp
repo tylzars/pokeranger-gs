@@ -121,7 +121,6 @@ struct Unk0202b3ecY {
     /* 18 */ s32 mUnk_18;
 };
 
-
 void func_0202b3ec(struct Unk0202b3ec *a0, struct Unk0202b3ecB *a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk020292c4B_3 *v2;
@@ -436,7 +435,6 @@ void UnkStruct_0202b244::func_v19() {
 
 void UnkStruct_0202b244::func_v20() {}
 
-// non-matching: regs, order: 133 words differ (first +0x14)
 void UnkStruct_0202b244::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     struct Unk0202b684Y *row = mUnk_104;
 

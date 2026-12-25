@@ -59,22 +59,25 @@ s32 func_ov008_020d260c(struct Unkov008_020d260cZ *a0, s32 a1, s32 a2) {
     v5 = func_ov008_020d2fcc((struct Unkov008_020d2fccZ *) a0, v1);
     if (v5 <= 0x12d) {
         v6 = (a1 << 4) + 1;
-        func_02016750((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1d, (void *) (s32) func_0200918c((void *) v2, (struct Unk02026704Y *) 0x10000e4, 5), 6, v6, 1,
-                                      0, 0);
+        func_02016750((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1d,
+                      (void *) (s32) func_0200918c((void *) v2, (struct Unk02026704Y *) 0x10000e4, 5), 6, v6, 1, 0, 0);
     } else {
         v5 -= 0x12d;
         v6 = (a1 << 4) + 1;
-        func_02016750((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1d, (void *) (s32) func_0200918c((void *) v2, (struct Unk02026704Y *) 0x10000e4, 7), 6, v6, 1,
-                                      0, 0);
+        func_02016750((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1d,
+                      (void *) (s32) func_0200918c((void *) v2, (struct Unk02026704Y *) 0x10000e4, 7), 6, v6, 1, 0, 0);
     }
     OS_SPrintf((char *) sp14, (const char *) ((u8 *) &data_ov008_020d4440), v5);
     func_02016750((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1d, (void *) sp14, 0x13, v6, 1, 0, 0);
     v7 = (struct Unkov008_020d260cY *) func_0205f25c((void *) ((u8 *) &data_020bd37c), v1);
     s32 v8 = *(u8 *) func_0205d9b8((Unk020bd32c *) ((u8 *) &data_020bd32c), v7->mUnk_2e);
-    v9 = v8 > 0 ? func_02016750(
-                      (struct Unk02016750 *) a0->mUnk_2c, 0, 0x1e, (void *) (s32) func_0200918c((void *) v2, (struct Unk02026704Y *) 0x100010c, v7->mUnk_2e), 3, v6, 1, 0, 1)
-                : func_02016750((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1e, (void *) (s32) func_0200918c((void *) v2, (struct Unk02026704Y *) 0x100010c, 0),
-                                                3, v6, 1, 0, 0);
+    v9 = v8 > 0
+             ? func_02016750((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1e,
+                             (void *) (s32) func_0200918c((void *) v2, (struct Unk02026704Y *) 0x100010c, v7->mUnk_2e),
+                             3, v6, 1, 0, 1)
+             : func_02016750((struct Unk02016750 *) a0->mUnk_2c, 0, 0x1e,
+                             (void *) (s32) func_0200918c((void *) v2, (struct Unk02026704Y *) 0x100010c, 0), 3, v6, 1,
+                             0, 0);
     if (v8 <= 2) {
         return v9;
     }

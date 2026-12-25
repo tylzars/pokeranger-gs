@@ -243,7 +243,7 @@ void UnkStruct_0202f6d4::func_v11(struct Unk0202bd34B *a1) {
     mUnk_168 = a1->mUnk_04;
 }
 
-// non-matching: size: 91 words differ (first +0x0)
+// non-matching: frame, regs, order: 91 words differ (first +0x0)
 void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
     s32 v1;
     s32 v2;
@@ -256,17 +256,17 @@ void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
     func_v10((struct Unk0202ba6cW *) &a1->mUnk_34, -1);
     v1 = a1->mUnk_30;
     switch (mUnk_110) {
-    case 1:
-        v1 = mUnk_8c;
-        if (mUnk_7c == 0x2e) {
-            v1 += 31;
-        }
-        if (mUnk_7c == 0x2f) {
-            v1 += 29;
-        }
-        break;
-    case 2:
-        break;
+        case 1:
+            v1 = mUnk_8c;
+            if (mUnk_7c == 0x2e) {
+                v1 += 31;
+            }
+            if (mUnk_7c == 0x2f) {
+                v1 += 29;
+            }
+            break;
+        case 2:
+            break;
     }
     mUnk_04 = v1;
     mUnk_11c = a1->mUnk_0a;
@@ -350,16 +350,16 @@ void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
         mUnk_184.mUnk_28 = a1->mUnk_20;
     }
     switch (mUnk_f4) {
-    case 1:
-        if (a1->mUnk_34.mUnk_00 != 0xffff) {
-            mUnk_154 = a1->mUnk_34.mUnk_00;
-        }
-        if (a1->mUnk_34.mUnk_04 != 0xffff) {
-            mUnk_158 = a1->mUnk_34.mUnk_04;
-        }
-        break;
-    case 2:
-        break;
+        case 1:
+            if (a1->mUnk_34.mUnk_00 != 0xffff) {
+                mUnk_154 = a1->mUnk_34.mUnk_00;
+            }
+            if (a1->mUnk_34.mUnk_04 != 0xffff) {
+                mUnk_158 = a1->mUnk_34.mUnk_04;
+            }
+            break;
+        case 2:
+            break;
     }
 }
 

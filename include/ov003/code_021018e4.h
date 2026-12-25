@@ -290,3 +290,5 @@ s32 func_ov003_0210230c(s32 *a0);
 s32 func_ov003_02102334(struct Unkov003_02102e28 *a0);
 s32 func_ov003_02102370(void);
 s32 func_ov003_021023a4(struct Unkov003_02102e28 *a0);
+s32 func_ov003_0210229c(s32 *a0);
+s32 func_ov003_021023c8(s32 *a0);

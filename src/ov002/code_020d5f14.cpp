@@ -1120,8 +1120,8 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
         }
     }
     if (!v12) {
-        a0->mUnk_128->mUnk_81c =
-            (struct Unk02010668_28 *) func_0200e724((struct Unk0200e724Z *) a0->mUnk_1dfc, v11, 0x40b9b, 0xc, 0, 0, 0, 0, 0, 0);
+        a0->mUnk_128->mUnk_81c = (struct Unk02010668_28 *) func_0200e724((struct Unk0200e724Z *) a0->mUnk_1dfc, v11,
+                                                                         0x40b9b, 0xc, 0, 0, 0, 0, 0, 0);
         func_ov002_0210107c((struct Unk020b617c_7 *) a0->mUnk_128);
         v14 = a0->mUnk_128;
         ((UnkVirtuals *) v14)->func_v5(1, 0);
@@ -1179,11 +1179,13 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
             break;
         default:
             func_02021d3c(&data_020b617c, -1);
-            v25 = (struct Unk020400b0_5 *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_2fc.mUnk_1c78, 8);
+            v25 = (struct Unk020400b0_5 *) func_0203fdd8(
+                (struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_2fc.mUnk_1c78, 8);
             if (v25) {
                 v26 = a0->mUnk_128;
                 v27 = func_02040d1c(
-                    (UnkStruct_02040e30 *) v25, func_02040df8((UnkStruct_02040e30 *) v25, (struct Unk02040860 *) v26->mUnk_00->mUnk_2c(v26)));
+                    (UnkStruct_02040e30 *) v25,
+                    func_02040df8((UnkStruct_02040e30 *) v25, (struct Unk02040860 *) v26->mUnk_00->mUnk_2c(v26)));
                 if (v27 == 0xe || v27 == 0x1f) {
                     v28 = a0->mUnk_128;
                     v28->mUnk_00->mUnk_14(v28, 0x40000, 0);

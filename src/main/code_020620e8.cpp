@@ -32,7 +32,8 @@ u8 data_020a9304[4] = "PRS";
 u8 data_020a9308[20] = "chapterex05%d.fsz";
 u8 data_020a931c[8] = "PRS:%s";
 
-// non-matching: 19 words: store order of the Unk02009e6c fields before each call, 4 bytes smaller
+// non-matching: size, frame: 19 words: store order of the Unk02009e6c fields before each call, 4 bytes smaller (0x124
+// vs 0x128)
 void func_020620e8(void) {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
@@ -254,7 +255,6 @@ struct Unk020b61b0_12 {
     /* 24 */ u8 pad_24[0x1c];
     /* 40 */ s32 mUnk_40;
 };
-
 
 void func_020625b0(struct Unk02061de0 *a0) {
     struct Unk020b61b0_12 *v1;

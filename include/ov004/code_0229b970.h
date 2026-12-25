@@ -29,7 +29,7 @@ struct Unkov004_0229c4e8Z {
 
 extern struct Unkov004_0229bbe8Z data_ov004_022affa8;
 
-s32 func_ov004_0229b970(struct Unkov004_0229b970 *a0);
+s32 func_ov004_0229b970(s8 *a0);
 s32 func_ov004_0229b9d8(struct Unkov004_0229b9d8 *a0, s32 a1);
 s32 func_ov004_0229bb50(s8 *a0, s32 a1);
 s32 func_ov004_0229bbe8(struct Unkov004_0229c4e8Z *a0, s32 a1);

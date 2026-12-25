@@ -739,7 +739,6 @@ struct Unk020b7ad8_2 {
     /* 38 */ s32 mUnk_38[1];
 };
 
-
 u8 data_ov003_0211e514[4];
 
 s32 func_ov003_020d3f24(struct Unkov003_020d3f24 *a0, struct Unkov003_020d1578B_2 *a1) {
@@ -922,7 +921,6 @@ struct Unkov003_0211e224_16 {
     /* e8 */ s32 mUnk_e8;
 };
 
-
 s32 func_ov003_020d4160(UnkStruct_ov003_0211aa30 *a0) {
     struct Unkov003_0211e22c_10 *v1;
     struct Unkov003_0211e230_20 *v2;
@@ -1007,8 +1005,6 @@ void func_ov003_020d43e4(struct Unkov003_020d43e4 *a0, s32 a1, s32 a2, s32 a3) {
     a0[a3].mUnk_04 = a2;
 }
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 
 UnkStruct_020d4908::UnkStruct_020d4908() {}

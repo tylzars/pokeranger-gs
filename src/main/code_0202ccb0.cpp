@@ -64,8 +64,6 @@ struct Unk020a1e78_25 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-s32 func_02029100(...);
-
 UnkStruct_0202bd88::~UnkStruct_0202bd88() {}
 
 struct Unk02009064_43 {
@@ -98,7 +96,6 @@ struct Unk0202cd0cY {
     /* 3e2 */ u16 mUnk_3e2;
     /* 3e4 */ s32 mUnk_3e4;
 };
-
 
 void func_0202cd0c(struct Unk0202cd0cY *a0) {
     s32 v1 __attribute__((aligned(4)));
@@ -192,7 +189,6 @@ struct Unk0202cd98C_2 {
     /* 0d */ u8 pad_0d[0x5];
     /* 12 */ u8 mUnk_12;
 };
-
 
 void func_0202cd98(struct Unk0202cd98 *a0, struct Unk0202cd98B *a1) {
     s32 v1 __attribute__((aligned(4)));
@@ -311,8 +307,9 @@ void func_0202cf38(struct Unk0202cf38B **a0, s32 a1) {
 
     v1 = 0;
     for (;;) {
-        if (v1 == a1)
+        if (v1 == a1) {
             break;
+        }
         ((UnkVirtuals *) a0)->func_v29();
         v1++;
     }

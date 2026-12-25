@@ -51,7 +51,7 @@ s32 UnkStruct_02124524::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     struct Unkov002_020d3fe4E *v7;
     struct Unkov002_020d3fe4E *v8;
 
-    func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, (s32) mUnk_10);
+    func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, (s32) &mUnk_10);
     if (a1->func_v11(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
         if (a1->func_v11(-1)->mUnk_7f4 != 0) {
             v3 = a2 - mUnk_08->func_v11()->mUnk_00;
@@ -90,14 +90,14 @@ s32 UnkStruct_02124524::func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
             s32 i = FX_Atan2Idx(dy, dx) >> 4;
             mUnk_38 = FX_Mul(data_0209cb44[i * 2 + 1], 0xa000);
             mUnk_3c = FX_Mul(data_0209cb44[i * 2], 0xa000);
-            mUnk_34 = 1;
+            mUnk_24.mUnk_10 = 1;
         }
     }
     return 1;
 }
 
 s32 UnkStruct_02124524::func_v3(UnkStruct_020d3fe4 *a1) {
-    mUnk_34 = 0;
+    mUnk_24.mUnk_10 = 0;
     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, 0);
     mUnk_60 = 0;
     if (mUnk_5c >= 0x14) {

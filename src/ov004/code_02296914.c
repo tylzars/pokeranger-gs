@@ -15,7 +15,8 @@ u32 StartBlendBrightnessFadeWait(u16 frameCount) {
     if (slot->mEnabled != 0) {
         return 0;
     }
-    slot->mTask = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceBlendBrightnessFadeWait, (void *) slot, (u32) 200);
+    slot->mTask =
+        (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceBlendBrightnessFadeWait, (void *) slot, (u32) 200);
     slot->mFrames = 0;
     slot->mFrameCount = frameCount;
     slot->mEnabled = 1;

@@ -441,47 +441,32 @@ struct Unk02012934D {
 };
 
 struct Unk02012934_2 *func_02012934(struct Unk02012934B *a0, struct Unk02012934_2 *a1, s32 a2) {
-    struct Unk02012934_2 **v1;
-    u32 v2;
-    u32 v3;
-    s32 *v4;
-    s32 v5;
-    s32 *v6;
-    s32 v7;
-    struct Unk02012934_2 *v8;
-
-    v1 = a0->mUnk_08;
+    struct Unk02012934_2 *r;
+    struct Unk02012934_2 **v1 = a0->mUnk_08;
+    r = 0;
     if (!v1) {
-        return 0;
+        return r;
     }
-    v2 = a0->mUnk_04;
-    v3 = 0;
-    for (;;) {
-        if (v3 >= v2)
-            break;
-        if (!v1[v3]) {
+    u32 n = a0->mUnk_04;
+    for (u32 i = 0; i < n; i++) {
+        if (!v1[i]) {
             if (!a1) {
-                a0->mUnk_08[v3] = (Unk02012934_2 *) (((UnkVirtuals *) a0)->func_v8());
+                a0->mUnk_08[i] = (Unk02012934_2 *) (((UnkVirtuals *) a0)->func_v8());
             } else {
-                v1[v3] = a1;
+                v1[i] = a1;
                 ((UnkVirtuals *) a1)->func_v4();
             }
             if (a2 != 0) {
-                v4 = a0->mUnk_10;
-                v5 = v3 >> 5;
-                v4[v5] = v4[v5] & ~(1 << (v3 & 0x1f));
+                a0->mUnk_10[i >> 5] &= ~(1 << (i & 0x1f));
             } else {
-                v6 = a0->mUnk_10;
-                v7 = v3 >> 5;
-                v6[v7] = v6[v7] | (1 << (v3 & 0x1f));
+                a0->mUnk_10[i >> 5] |= 1 << (i & 0x1f);
             }
-            v8 = a0->mUnk_08[v3];
+            r = a0->mUnk_08[i];
             a0->mUnk_0c = a0->mUnk_0c + 1;
-            return v8;
+            break;
         }
-        v3++;
     }
-    return 0;
+    return r;
 }
 
 // non-matching: regs: the counter r7 and the word index r8 vs r8 and r7
@@ -527,6 +512,7 @@ struct Unk02012ae0E {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
+// non-matching: regs: 13 words differ (first +0x18)
 void func_02012ae0(struct Unk02012ae0_8 *a0) {
     u32 v1;
     s32 v2;
@@ -552,8 +538,6 @@ void func_02012ae0(struct Unk02012ae0_8 *a0) {
     a0->mUnk_0c = 0;
 }
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 
 void UnkStruct_02012764::func_v6(s32 a1) {

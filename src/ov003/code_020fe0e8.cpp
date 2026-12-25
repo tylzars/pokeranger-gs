@@ -977,11 +977,9 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     v1 = data_ov003_0211e22c_inline();
     func_02041998((struct Unk02041998 *) ((struct Unk020b797c_4 *) &data_020b797c), (u16) *a0, 0, 0, 0);
     struct Unk020b7988_2 *pD = &data_020b7988;
-    v2 = (struct Unkov003_020edb9c_3 *) operator new(0x3c);
-    if (v2) {
-        v2 = (struct Unkov003_020edb9c_3 *) func_ov003_020f4980((struct Unkov003_020edb9c_2 *) v2);
-    }
-    v3 = (struct Unkov003_020f0fa4_6 *) func_ov003_020f37b8((s32) v1, (s32) 0, (s32) 1, (struct Unkov003_020f37b8Z *) pD, (FN **) v2);
+    v2 = (struct Unkov003_020edb9c_3 *) new UnkStruct_020f4954;
+    v3 = (struct Unkov003_020f0fa4_6 *) func_ov003_020f37b8((s32) v1, (s32) 0, (s32) 1,
+                                                            (struct Unkov003_020f37b8Z *) pD, (FN **) v2);
     v3->mUnk_4c.mUnk_1c6 = v3->mUnk_4c.mUnk_1c6 | 4;
     v4 = (*(struct Unkov003_0211e224_20 *) &data_ov003_0211e224).mUnk_00->mUnk_08->mUnk_0c;
     func_ov003_020d6958((UnkStruct_ov003_020d5eb8 *) v4);
@@ -1833,7 +1831,6 @@ void UnkStruct_020fe4a4::func_v10() {
     UnkStruct_020d012c::func_v10();
 }
 
-
 void func_ov003_020fe56c(void) {
     func_ov003_020d0478();
 }
@@ -1884,7 +1881,7 @@ void func_ov003_020fe590(void) {
     for (v7 = 0; v7 < 4; v7++) {
         if (v7 != func_ov003_020fe590_v29() && ((1 << v7) & 0xff & v3) != 0) {
             func_ov003_020feb84();
-            v1->mUnk_d8[v7] = ((u8 (*)[0x38]) data_020b9414)[v7][2];
+            v1->mUnk_d8[v7] = ((u8(*)[0x38]) data_020b9414)[v7][2];
         }
     }
 }
@@ -2015,7 +2012,6 @@ struct Unk020a4cdc_2 {
     /* 88 */ s32 (*mUnk_88)(...);
 };
 
-
 void func_ov003_020fe6bc(void) {
     s32 v1;
     struct Unk020b9414 *v2;
@@ -2088,7 +2084,8 @@ struct Unkov003_020fe76cS {
     /* 02 */ u16 mUnk_02;
 };
 
-// non-matching: regs: 6 words differ (first +0x8): the &data_020b9414 pointer and the i * 12 offset swap r5 and r6
+// non-matching: regs, sched: 6 words differ (first +0x8): the &data_020b9414 pointer and the i * 12 offset swap r5 and
+// r6
 void func_ov003_020fe76c(void) {
     struct Unkov003_020fe76cY *v3;
     struct Unkov003_020fe76cW **v5;
@@ -2203,10 +2200,11 @@ struct Unkov003_020fe91c_110 {
 extern u8 data_ov003_0211c6e4[];
 extern struct Unkov003_020fe91c_110 data_ov003_0212281c;
 
+// non-matching: regs, order: 12 words differ (first +0x70)
 s32 func_ov003_020fe91c(struct Unkov003_020fe91cY *a0) {
-    s32 v1;
     struct Unkov003_020fe91cX **v2;
     s32 v3;
+    s32 v1;
     struct Unkov003_020fe91cX **v4;
     s32 v5;
     struct Unkov003_020fe91cX **v6;
@@ -2279,7 +2277,6 @@ struct Unkov003_020feaf8B {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-
 void func_ov003_020feaf8(struct Unkov003_020d0734 *a0) {
     struct Unkov003_020feaf8B **v1;
 
@@ -2292,10 +2289,8 @@ void func_ov003_020feaf8(struct Unkov003_020d0734 *a0) {
     (*v1)->mUnk_18(v1);
 }
 
-s32 func_ov003_020d07bc(...);
-
-void func_ov003_020feb24(void) {
-    func_ov003_020d07bc();
+void func_ov003_020feb24(UnkStruct_020d012c *a0) {
+    a0->UnkStruct_020d012c::func_v4();
 }
 
 void UnkStruct_020fe4a4::func_v7(s32 a1) {

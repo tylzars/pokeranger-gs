@@ -174,8 +174,8 @@ void UnkStruct_02044f34::func_v10() {
     (*(struct Unk0204537cW *) &data_020b874c).mUnk_0a = 1;
     (*(struct Unk0204537cV *) &data_020b974c).mUnk_26b = 0;
     func_0204463c((s32) (*(struct Unk0204537cU *) &data_020b99f4).mUnk_04,
-                         (s8 *) ((*(struct Unk0204537cT *) &data_020bd32c).mUnk_00 +
-                             ((*(struct Unk0204537cT *) &data_020bd32c).mUnk_04 << 2) + 4));
+                  (s8 *) ((*(struct Unk0204537cT *) &data_020bd32c).mUnk_00 +
+                          ((*(struct Unk0204537cT *) &data_020bd32c).mUnk_04 << 2) + 4));
     v4 = func_02001154();
     func_0200113c(1);
     func_0204b820(((u8 *) &data_020bcf0c), 0x24e6);
@@ -184,8 +184,7 @@ void UnkStruct_02044f34::func_v10() {
     func_02046a30((struct Unk02046a30Z *) a0);
     func_0200113c(v4);
     func_0204b810((s32) ((u8 *) &data_020bcf0c));
-    func_02002960((*(struct Unk0204537cY **) &data_020aa2d4), v2, data_020a4e9c, 0x113,
-                                          data_020a4e38);
+    func_02002960((*(struct Unk0204537cY **) &data_020aa2d4), v2, data_020a4e9c, 0x113, data_020a4e38);
 }
 
 struct Unk020b99f4_6 {
@@ -217,7 +216,7 @@ struct Unk02046a30B {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-extern struct Unk020b9a00 data_020b9a00;
+struct Unk020b9a00 data_020b9a00;
 
 void UnkStruct_02044f34::func_v12() {
     struct Unk02046a30_4 *v1;
@@ -815,7 +814,8 @@ void func_02045b08(struct Unk02045bb4 *a0) {
     }
     v1 = (Unk020b99f8_11 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04);
     ((struct Unk020b874c_3 *) &data_020b874c)[0].mUnk_04 = 1;
-    if (((UnkStruct_020422a4 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04))->func_02043d20(v1->mUnk_00->mUnk_74(v1)) != 1 ||
+    if (((UnkStruct_020422a4 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04))
+                ->func_02043d20(v1->mUnk_00->mUnk_74(v1)) != 1 ||
         ((UnkStruct_020422a4 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04))->func_02043d20(0) != 1) {
         func_02043c74(1, 0);
         ((struct Unk020b874c_3 *) &data_020b874c)[0].mUnk_0e = 0;

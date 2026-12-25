@@ -5,8 +5,7 @@
 #include "main/code_02000b98.h"
 
 struct Unk02023f64 {
-    Unk02023f64() {
-    }
+    Unk02023f64() {}
     Unk02023f64(const Unk02023f64 &a) {
         Unk02023f64 *p = this;
         s32 x = a.mUnk_00;
@@ -92,8 +91,8 @@ static inline u16 MATH_Rand16_i(struct Unk020c20bc *c, u16 max) {
     }
 }
 
-// the same with an s32 maximum, narrowed once more (lsl #16, lsrs #16), and an s32 result (a cast to u16 shows as a shift
-// pair, a comparison is signed)
+// the same with an s32 maximum, narrowed once more (lsl #16, lsrs #16), and an s32 result (a cast to u16 shows as a
+// shift pair, a comparison is signed)
 static inline s32 MATH_Rand16_i2(struct Unk020c20bc *c, s32 max) {
     return MATH_Rand16_i(c, max);
 }

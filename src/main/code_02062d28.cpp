@@ -113,7 +113,9 @@ s32 func_02062d28(struct Unk02062904 *a0, void **a1) {
     return 0;
 }
 
-UnkStruct_02062ee0::UnkStruct_02062ee0() : mUnk_14(0), mUnk_20(0), mUnk_24(-1), mUnk_28(0), mUnk_42c(0), mUnk_430(0), mUnk_454(0), mUnk_458(0), mUnk_698(0x10) {}
+UnkStruct_02062ee0::UnkStruct_02062ee0()
+    : mUnk_14(0), mUnk_20(0), mUnk_24(-1), mUnk_28(0), mUnk_42c(0), mUnk_430(0), mUnk_454(0), mUnk_458(0),
+      mUnk_698(0x10) {}
 
 class UnkStruct_02065970;
 
@@ -153,7 +155,6 @@ struct Unk0206305cY {
 };
 
 extern void (*data_020a9498[57])(void);
-s32 func_020127e4(...);
 s32 func_020639d0(...);
 
 void func_0206305c(struct Unk0206305cY *a0) {
@@ -164,7 +165,7 @@ void func_0206305c(struct Unk0206305cY *a0) {
     func_02065930(0xd, (u8 *) data_020a9498);
     ((UnkStruct_02062ee0 *) a0)->func_020639b0(1);
     func_02063264((s32) a0);
-    func_020127e4(a0, 8);
+    ((UnkStruct_02012764 *) a0)->UnkStruct_02012764::func_v3(8);
     for (v1 = 0; v1 < a0->mUnk_04; v1++) {
         if (!a0->mUnk_08[v1]) {
             if (v1 == 0) {
@@ -226,7 +227,8 @@ s32 func_020631c4(struct Unk02063180 *a0) {
         if (v2 == 0) {
             return v2;
         }
-        func_020667e0(a0->mUnk_474, (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0->mUnk_45c), &a0->mUnk_69c);
+        func_020667e0(a0->mUnk_474, (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0->mUnk_45c),
+                      &a0->mUnk_69c);
         v3 = a0->mUnk_20 & ~8;
         a0->mUnk_20 = v3;
         return v3;
@@ -416,7 +418,6 @@ struct Unk02063434Y {
     /* 130 */ s32 mUnk_130;
 };
 
-
 void func_02063434(struct Unk020c15a8_26 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct Unk02063434Y *v1;
 
@@ -451,7 +452,6 @@ struct Unk020634f4Y {
     /* 258 */ s32 pad_258[2];
     /* 260 */ s32 mUnk_260;
 };
-
 
 void func_020634f4(UnkStruct_02062ee0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct Unk020634f4Y *v1;
@@ -1273,9 +1273,10 @@ s32 func_02063894(UnkStruct_02062ee0 *a0, u8 *a1) {
     func_02065970((UnkStruct_02065970 *) a0->mUnk_474);
     v1 = a0->mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {
-        func_020667e0((void *) a0->mUnk_474,
-                      (struct Unk02021700B *) ((struct Unk02021700B_5 *) func_02021700((struct Unk02021700 *) &a0->mUnk_45c)),
-                      (void *) &a0->mUnk_69c);
+        func_020667e0(
+            (void *) a0->mUnk_474,
+            (struct Unk02021700B *) ((struct Unk02021700B_5 *) func_02021700((struct Unk02021700 *) &a0->mUnk_45c)),
+            (void *) &a0->mUnk_69c);
         a0->mUnk_20 = a0->mUnk_20 & ~8;
     }
     v2 = a0->mUnk_20 | 4;
@@ -1313,60 +1314,22 @@ void UnkStruct_02062ee0::func_020639e8() {
 }
 
 void (*data_020a9498[57])(void) = {
-    (void (*)(void)) func_020645e0,
-    (void (*)(void)) func_020645f8,
-    (void (*)(void)) func_02064610,
-    (void (*)(void)) func_02064628,
-    (void (*)(void)) func_02064640,
-    (void (*)(void)) func_02064684,
-    (void (*)(void)) func_020646d4,
-    (void (*)(void)) func_02064728,
-    (void (*)(void)) func_02064774,
-    (void (*)(void)) func_020647a4,
-    (void (*)(void)) func_020647c0,
-    (void (*)(void)) func_0206482c,
-    (void (*)(void)) func_0206486c,
-    (void (*)(void)) func_02064890,
-    (void (*)(void)) func_020648b4,
-    (void (*)(void)) func_020648e8,
-    (void (*)(void)) func_02064910,
-    (void (*)(void)) func_02064954,
-    (void (*)(void)) func_020649ac,
-    (void (*)(void)) func_02064a08,
-    (void (*)(void)) func_02064a60,
-    (void (*)(void)) func_02064a98,
-    (void (*)(void)) func_02064ac0,
-    (void (*)(void)) func_02064af0,
-    (void (*)(void)) func_02064b6c,
-    (void (*)(void)) func_02064bac,
-    (void (*)(void)) func_02064bd0,
-    (void (*)(void)) func_02064bf4,
-    (void (*)(void)) func_02064c20,
-    (void (*)(void)) func_02064c2c,
-    (void (*)(void)) func_02064c38,
-    (void (*)(void)) func_02064c44,
-    (void (*)(void)) func_02064c50,
-    (void (*)(void)) func_02064c5c,
-    (void (*)(void)) func_02064c68,
-    (void (*)(void)) func_02064c80,
-    (void (*)(void)) func_02064c98,
-    (void (*)(void)) func_02064ca4,
-    (void (*)(void)) func_02064cc0,
-    (void (*)(void)) func_02064cfc,
-    (void (*)(void)) func_02064d3c,
-    (void (*)(void)) func_02064d7c,
-    (void (*)(void)) func_02064d90,
-    (void (*)(void)) func_02064da8,
-    (void (*)(void)) func_02064dc4,
-    (void (*)(void)) func_02064ddc,
-    (void (*)(void)) func_02064df4,
-    (void (*)(void)) func_02064e10,
-    (void (*)(void)) func_02064e28,
-    (void (*)(void)) func_02064e44,
-    (void (*)(void)) func_02064e5c,
-    (void (*)(void)) func_02064e64,
-    (void (*)(void)) func_02064e78,
-    (void (*)(void)) func_02064e8c,
-    (void (*)(void)) func_02064ea8,
-    (void (*)(void)) func_02064ec4,
-    0};
+    (void (*)(void)) func_020645e0, (void (*)(void)) func_020645f8, (void (*)(void)) func_02064610,
+    (void (*)(void)) func_02064628, (void (*)(void)) func_02064640, (void (*)(void)) func_02064684,
+    (void (*)(void)) func_020646d4, (void (*)(void)) func_02064728, (void (*)(void)) func_02064774,
+    (void (*)(void)) func_020647a4, (void (*)(void)) func_020647c0, (void (*)(void)) func_0206482c,
+    (void (*)(void)) func_0206486c, (void (*)(void)) func_02064890, (void (*)(void)) func_020648b4,
+    (void (*)(void)) func_020648e8, (void (*)(void)) func_02064910, (void (*)(void)) func_02064954,
+    (void (*)(void)) func_020649ac, (void (*)(void)) func_02064a08, (void (*)(void)) func_02064a60,
+    (void (*)(void)) func_02064a98, (void (*)(void)) func_02064ac0, (void (*)(void)) func_02064af0,
+    (void (*)(void)) func_02064b6c, (void (*)(void)) func_02064bac, (void (*)(void)) func_02064bd0,
+    (void (*)(void)) func_02064bf4, (void (*)(void)) func_02064c20, (void (*)(void)) func_02064c2c,
+    (void (*)(void)) func_02064c38, (void (*)(void)) func_02064c44, (void (*)(void)) func_02064c50,
+    (void (*)(void)) func_02064c5c, (void (*)(void)) func_02064c68, (void (*)(void)) func_02064c80,
+    (void (*)(void)) func_02064c98, (void (*)(void)) func_02064ca4, (void (*)(void)) func_02064cc0,
+    (void (*)(void)) func_02064cfc, (void (*)(void)) func_02064d3c, (void (*)(void)) func_02064d7c,
+    (void (*)(void)) func_02064d90, (void (*)(void)) func_02064da8, (void (*)(void)) func_02064dc4,
+    (void (*)(void)) func_02064ddc, (void (*)(void)) func_02064df4, (void (*)(void)) func_02064e10,
+    (void (*)(void)) func_02064e28, (void (*)(void)) func_02064e44, (void (*)(void)) func_02064e5c,
+    (void (*)(void)) func_02064e64, (void (*)(void)) func_02064e78, (void (*)(void)) func_02064e8c,
+    (void (*)(void)) func_02064ea8, (void (*)(void)) func_02064ec4, 0};

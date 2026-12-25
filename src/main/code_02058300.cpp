@@ -10,8 +10,6 @@
 #include "main/code_020594f0.h"
 
 typedef s32 (*FN)(...);
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 s32 func_0205b578(...);
 

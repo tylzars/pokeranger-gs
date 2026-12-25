@@ -186,33 +186,30 @@ struct Unkov026_020e0c98X {
     /* 2508 */ s32 mUnk_2508;
 };
 
+struct Unkov026_020e0c98Q {
+    u8 pad[0x24f0];
+    struct Unkov026_020e0c98Z *m[4];
+};
+
 // non-matching: size: 4 bytes larger (0xac vs 0xa8); 16 words differ (first +0x48)
 void func_ov026_020e0c98(struct Unkov026_020e0c98X *a0) {
-    void *v1 __attribute__((aligned(4)));
-    s32 v2;
-    struct Unkov026_020e0c98Z *v3;
-    struct Unkov026_020e0c98Y ***v4;
-    struct Unkov026_020e0c98Y **v5;
-
     ((UnkStruct_02061d18 *) a0)->UnkStruct_02061d18::func_v3();
-    func_020182e8((u8 *) a0->mUnk_23c4);
+    ((s32(*)(...)) func_020182e8)(a0->mUnk_23c4);
     if (a0->mUnk_2508 == 0) {
         return;
     }
-    G3X_Reset();
-    v1 = ((u8 *) &data_020ab4a0);
-    func_0200ce88((struct Unk0200ce64 *) v1);
-    func_0200cf88((struct Unk0200ce64 *) v1);
-    for (v2 = 0; v2 < 4; v2++) {
-        v3 = *(struct Unkov026_020e0c98Z **) ((u8 *) a0 + (v2 << 2) + 0x24f0);
-        v4 = &a0->mUnk_00[v2 + 2364];
-        if (v3) {
-            v3->mUnk_13c = a0->mUnk_2500;
-            v5 = *v4;
-            (*v5)->mUnk_0c(v5);
+    ((s32(*)(...)) G3X_Reset)();
+    void *v1 = ((u8 *) &data_020ab4a0);
+    ((s32(*)(...)) func_0200ce88)(v1);
+    ((s32(*)(...)) func_0200cf88)(v1);
+    for (s32 i = 0; i < 4; i++) {
+        Unkov026_020e0c98Q *q = (Unkov026_020e0c98Q *) a0;
+        if (q->m[i]) {
+            q->m[i]->mUnk_13c = a0->mUnk_2500;
+            ((UnkVirtuals *) q->m[i])->func_v3();
         }
     }
-    func_0200cef8((struct Unk0200ce64 *) v1);
+    ((s32(*)(...)) func_0200cef8)(v1);
     *(volatile s32 *) 0x4000540 = 1;
 }
 

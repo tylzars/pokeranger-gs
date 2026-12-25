@@ -225,7 +225,7 @@ s32 func_020487d8(struct Unk0204856c_2 *a0) {
                         return ((s32(*)(...)) func_020487c8)(a0, 1);
                     }
                     (*(struct Unk020b9ac0_2 *) &data_020b9ac0).mUnk_02 = WM_GetNextTgid();
-                    func_0204b1a4((s32 (*)(...)) func_0204970c);
+                    func_0204b1a4((s32(*)(...)) func_0204970c);
                     (*(s32 *) &data_020b7cc8) = 1;
                     func_02044650((struct Unk0204856c *) a0, (s8 *) func_02044630((struct Unk0204856c *) a0));
                     (*(struct Unk020b974c_8 *) &data_020b974c).mUnk_cf = v4;
@@ -252,7 +252,7 @@ void func_020488ec(struct Unk0204856c *a0) {
     v1 = a0->mUnk_248;
     switch (v1) {
         case 0:
-            func_02049e84((s32 (*)(...)) func_02049388, (struct Unk02049e84 *) data_0209c3a4, 0);
+            func_02049e84((s32(*)(...)) func_02049388, (struct Unk02049e84 *) data_0209c3a4, 0);
             a0->mUnk_248 = 1;
             break;
         case 1:
@@ -622,7 +622,8 @@ void func_020490b0(void) {
                     return;
                 case 1:
                     ((s32(*)(...)) func_0204a998)(func_02049728());
-                    if ((s32) WM_SetLifeTime((WirelessMessageCallback) func_02049360, (u32) 0xffff, (u32) 0x14, (u32) 5, (u16) 0x14) == 2) {
+                    if ((s32) WM_SetLifeTime((WirelessMessageCallback) func_02049360, (u32) 0xffff, (u32) 0x14, (u32) 5,
+                                             (u16) 0x14) == 2) {
                         (*(s32 *) &data_020b99f0) = 2;
                         return;
                     }
@@ -651,7 +652,7 @@ void func_020490b0(void) {
                 }
                 return;
             }
-            func_02067bb8((s32 (*)()) func_02049374, 0);
+            func_02067bb8((s32(*)()) func_02049374, 0);
             (*(s32 *) &data_020b99f0) = 8;
             break;
     }

@@ -48,7 +48,6 @@ struct Unk020da68c {
     u32 mUnk_00_0 : 8;
 };
 
-
 s32 func_ov027_020da67c(void) {
     return func_ov027_020da4d0()->mUnk_04;
 }

@@ -101,10 +101,12 @@ s32 func_ov004_022708c4(struct Unkov004_02270170 *a0, char *a1, u16 *a2) {
             return 8;
         }
     }
-    if (func_ov004_02270ad4((struct Unkov004_02270aac *) &b0, (struct Unkov004_02274288 *) &data_ov004_022ef364.mUnk_0c) == 0) {
+    if (func_ov004_02270ad4((struct Unkov004_02270aac *) &b0,
+                            (struct Unkov004_02274288 *) &data_ov004_022ef364.mUnk_0c) == 0) {
         return 5;
     }
-    if (func_ov004_02270d84((struct Unkov004_022708c4 *) a0, (struct Unkov004_022705fcB *) &b0, data_ov004_022ef38c) == 0) {
+    if (func_ov004_02270d84((struct Unkov004_022708c4 *) a0, (struct Unkov004_022705fcB *) &b0, data_ov004_022ef38c) ==
+        0) {
         return 8;
     }
     if (data_ov004_022ef364.mUnk_04 == 1) {

@@ -27,7 +27,6 @@ struct Unkov004_022ac32cY {
     /* 2274 */ s32 mUnk_2274;
 };
 
-
 #pragma push
 #pragma opt_strength_reduction off
 struct Unkov004_022ac4e4 *func_ov004_022ac32c(void) {

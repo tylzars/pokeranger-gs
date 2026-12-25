@@ -5,6 +5,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "fs_command.h"
 #include "code_0207d82c.h"
+#include "code_0207c6c8.h"
 
 FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command) {
     FSResult result;
@@ -61,3 +62,8 @@ FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command) {
     }
     return result;
 }
+
+FSResult (*const data_020a1890[9])(FSFile *) = {
+    FSi_ReadFileCommand,     FSi_WriteFileCommand,      FSi_SeekDirCommand,
+    FSi_ReadDirCommand,      FSi_FindPathCommand,       FSi_GetPathCommand,
+    FSi_OpenFileFastCommand, FSi_OpenFileDirectCommand, (FSResult(*)(FSFile *)) func_0207c6c8};

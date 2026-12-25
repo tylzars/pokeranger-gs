@@ -1420,7 +1420,7 @@ _Z19func_ov004_0229a534P18Unkov004_0229a0acB kind:function(arm,size=0x3c) addr:0
 _Z19func_ov004_0229a570iPP18Unkov004_0229a0acB kind:function(arm,size=0xa0) addr:0x0229a570
 _Z19func_ov004_0229a610v kind:function(arm,size=0x60) addr:0x0229a610
 _Z19func_ov004_0229a670Pv kind:function(arm,size=0x1300) addr:0x0229a670
-_Z19func_ov004_0229b970P17Unkov004_0229b970 kind:function(arm,size=0x68) addr:0x0229b970
+_Z19func_ov004_0229b970Pa kind:function(arm,size=0x68) addr:0x0229b970
 _Z19func_ov004_0229b9d8P17Unkov004_0229b9d8i kind:function(arm,size=0x90) addr:0x0229b9d8
 _Z19func_ov004_0229ba68Pci kind:function(arm,size=0xe8) addr:0x0229ba68
 _Z19func_ov004_0229bb50Pai kind:function(arm,size=0x98) addr:0x0229bb50
@@ -2589,7 +2589,6 @@ data_ov004_022f0664 kind:bss addr:0x022f0664
 data_ov004_022f0750 kind:bss addr:0x022f0750
 data_ov004_022f0764 kind:bss addr:0x022f0764
 data_ov004_022f0790 kind:bss addr:0x022f0790
-data_ov004_022f07c8 kind:bss addr:0x022f07c8
 data_ov004_022f0860 kind:bss addr:0x022f0860
 data_ov004_022f08b8 kind:bss addr:0x022f08b8
 data_ov004_022f08c0 kind:bss addr:0x022f08c0

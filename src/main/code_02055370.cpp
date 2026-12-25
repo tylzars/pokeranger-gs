@@ -271,7 +271,8 @@ struct Unk020555d0T {
     u16 mUnk_00[4];
 };
 
-// non-matching: regs: 42 words differ (first +0x8), the scaled index and the data pointer are loaded in another order
+// non-matching: regs, order: 42 words differ (first +0x8), the scaled index and the data pointer are loaded in another
+// order
 struct Unk020555d0D *func_020555d0(struct Unk020555d0 *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     s32 v1;
     void *v2;
@@ -667,7 +668,7 @@ struct Unk02055becT {
     u16 mUnk_00[4];
 };
 
-// non-matching: frame
+// non-matching: frame, order
 void func_02055bec(struct Unk020570ecW *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     s32 v1 = *(s32 *) ((u8 *) a0 + 0x190) * 0x274;
     UnkVirtuals *v2 = *(UnkVirtuals **) ((u8 *) a0 + 0x188);
@@ -807,16 +808,20 @@ struct Unk02055e5cV {
     u8 pad_00[0x270];
 };
 
-// non-matching: regs, order: 2 words differ (first +0x80): the compare of the point's y with the rect's top
+static inline BOOL func_02055e5c_inline(struct Unk02055e5cB *a, struct Unk02055e5cZ_2 *p) {
+    if (p->mUnk_00 >= a->mUnk_00 && p->mUnk_00 < a->mUnk_00 + a->mUnk_08 && p->mUnk_04 >= a->mUnk_04 &&
+        p->mUnk_04 < a->mUnk_04 + a->mUnk_0c) {
+        return 1;
+    }
+    return 0;
+}
+
 void func_02055e5c(struct Unk02055e5c *a0, struct Unk02055e5cB *a1) {
     for (s32 i = 0; i < a0->mUnk_18c; i++) {
         struct Unk02055e5cD *v2 = &a0->mUnk_198->mUnk_00[i];
         if ((u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0 && v2->mUnk_1e6 != 1) {
             struct Unk02055e5cZ_2 *v4 = ((struct Unk02055e5cV *) v2)->func_v11();
-            s32 v5 = a1->mUnk_00;
-            s32 v6 = v4->mUnk_00;
-            s32 v9 = v6 >= v5 && v6 < v5 + a1->mUnk_08 && a1->mUnk_04 <= v4->mUnk_04 &&
-                     v4->mUnk_04 < a1->mUnk_04 + a1->mUnk_0c;
+            s32 v9 = func_02055e5c_inline(a1, v4);
             if (v9 == 0) {
                 ((struct Unk02055e5cV *) a0->mUnk_198)[i].func_v23(0);
                 ((struct Unk02055e5cV *) a0->mUnk_198)[i].func_v7();

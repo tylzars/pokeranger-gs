@@ -311,8 +311,6 @@ struct Unk020a1e78_6 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-s32 func_02029100(...);
-
 UnkStruct_0203bfec::~UnkStruct_0203bfec() {}
 
 UnkStruct_0203c7f8::UnkStruct_0203c7f8() {

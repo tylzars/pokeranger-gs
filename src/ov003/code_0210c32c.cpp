@@ -120,7 +120,6 @@ struct Unkov003_0210c3ecW {
     /* e54 */ struct Unkov003_0210c3ecX *mUnk_e54;
 };
 
-
 void func_ov003_0210c3ec(struct Unkov003_0210c3ecY *a0) {
     s32 v1;
     struct Unkov003_0210c3ecW *v2;
@@ -1043,8 +1042,6 @@ s32 func_ov003_0210cbb4(struct Unkov003_0210cbb4W *a0) {
     return a0->mUnk_2a4 >= a0->mUnk_2a8 + 0x14;
 }
 
-// non-matching: size: 4 bytes smaller (0x1ac vs 0x1b0); strge and movge at +0xac vs blt over a mov, str and mov without
-// condition
 void UnkStruct_0210bee0::func_ov003_0210ccd8() {
     s32 v1 = mUnk_8a0;
 

@@ -34,12 +34,12 @@
 #include "main/code_0200e724.h"
 #include "main/code_02022580.h"
 
-extern u8 data_020a2738[];
 extern u8 data_ov024_020d1230[];
-extern struct Unk020a1e78_4 data_ov024_020d1270;
 
 u8 data_ov024_020d11e0[16] = "LoadResource";
-u8 data_ov024_020d1294[44] = {0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x53, 0x65, 0x6c, 0x65, 0x63, 0x74, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov024_020d1294[44] = {0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x53, 0x65, 0x6c, 0x65, 0x63, 0x74, 0x53, 0x63, 0x65,
+                              0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
 UnkStruct_ov024_020d00c0::UnkStruct_ov024_020d00c0() {
     mUnk_68 = -1;
@@ -115,9 +115,7 @@ struct Unk020a1e78_4 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-extern u8 data_020a2738[];
 extern u8 data_ov024_020d1230[];
-extern struct Unk020a1e78_4 data_ov024_020d1270;
 
 struct Unk020127bc {
     /* 00 */ struct Unk020a1e78 *mUnk_00;
@@ -163,7 +161,6 @@ struct Unk020b61b0_11 {
     /* 24 */ u8 pad_24[0x1c];
     /* 40 */ s32 mUnk_40;
 };
-
 
 void func_ov024_020d0194(void) {
     func_0206512c();
@@ -896,11 +893,9 @@ struct Unk020ab4a0_4 {
 extern u8 data_ov024_020d11e0[];
 extern u8 data_ov024_020d1294[];
 
-// non-matching: sched: 2 words differ (first +0x1ec)
 void func_ov024_020d0340(s32 a0) {
     struct Unk0200a910 b0;
-    func_02002960((*(struct Unk020aa2d4_5 **) &data_020aa2d4), 0, data_ov024_020d1294, 0x8f,
-                                  data_ov024_020d11e0);
+    func_02002960((*(struct Unk020aa2d4_5 **) &data_020aa2d4), 0, data_ov024_020d1294, 0x8f, data_ov024_020d11e0);
     b0.mUnk_00 = 2;
     b0.func_0200a8b8(&b0.mUnk_04, 0x253c, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x253e, 0);
@@ -965,8 +960,6 @@ struct Unkov024_020d05a4V {
     /* 13c */ s32 mUnk_13c;
 };
 
-s32 func_020127e4(...);
-
 void func_ov024_020d05a4(s32 a0) {
     s32 v1;
     const struct Unkov024_020d05a4Z *v2;
@@ -979,7 +972,7 @@ void func_ov024_020d05a4(s32 a0) {
     struct Unkov024_020d05a4V *v9;
 
     func_0200e4f0((struct Unk0200e724Z *) (a0 + 0x24), 8);
-    func_020127e4(a0 + 0x10, 9);
+    ((UnkStruct_02012764 *) (a0 + 0x10))->UnkStruct_02012764::func_v3(9);
     v1 = 0;
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
@@ -1009,16 +1002,11 @@ void func_ov024_020d05a4(s32 a0) {
 }
 
 const struct Unkov024_020d05a4Z data_ov024_020d1118[10] = {
-    {0x253f, 0x54000, 0x54000, 0x1000, 1},
-    {0x253f, 0xac000, 0x54000, 0x1000, 2},
-    {0x253f, 0x80000, 0x54000, 0x2000, 1},
-    {0x253f, 0x7e000, 0x54000, 0, 1},
-    {0x253f, 0x82000, 0x54000, 0, 1},
-    {0x253f, 0x80000, 0x52000, 0, 1},
-    {0x253f, 0x80000, 0x56000, 0, 1},
-    {0x6a1, 0x80000, 0x64000, 0, 1},
-    {0x6ac, 0x80000, 0x64000, 0, 1},
-    {0, 0, 0, 0, 0},
+    {0x253f, 0x54000, 0x54000, 0x1000, 1}, {0x253f, 0xac000, 0x54000, 0x1000, 2},
+    {0x253f, 0x80000, 0x54000, 0x2000, 1}, {0x253f, 0x7e000, 0x54000, 0, 1},
+    {0x253f, 0x82000, 0x54000, 0, 1},      {0x253f, 0x80000, 0x52000, 0, 1},
+    {0x253f, 0x80000, 0x56000, 0, 1},      {0x6a1, 0x80000, 0x64000, 0, 1},
+    {0x6ac, 0x80000, 0x64000, 0, 1},       {0, 0, 0, 0, 0},
 };
 
 void UnkStruct_ov024_020d00c0::func_v12() {
@@ -1216,7 +1204,6 @@ struct Unkov024_020d077cT {
 
 s32 func_0202208c(...);
 s32 func_02021c30(...);
-s32 func_02012d00(...);
 
 struct Unk0200ce64_4 {
     /* 00 */ u8 pad_00[0x4];

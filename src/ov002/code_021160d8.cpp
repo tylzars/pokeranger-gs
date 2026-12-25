@@ -1,4 +1,5 @@
 #include "ov002/code_021160d8.h"
+#include "ov002/code_020db61c.h"
 #include "main/code_02003060.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02010000.h"
@@ -193,7 +194,9 @@ s32 func_ov002_0211635c(s32 a0, struct Unkov002_02115b1c_3 *a1) {
     return 0;
 }
 
-Unkov002_02115a64::~Unkov002_02115a64() {}
+inline UnkStruct_0210bba4::~UnkStruct_0210bba4() {}
+
+UnkStruct_02115a64::~UnkStruct_02115a64() {}
 
 struct Unkov003_0211e4dc_27 {
     /* 00 */ struct Unk020a1e78_15 *mUnk_00;
@@ -318,10 +321,8 @@ struct Unk020ab4a0 {
 extern u8 data_ov002_021257d0[];
 extern u8 data_ov002_02125830[];
 
-// non-matching: regs, order: 15 words differ (first +0xdc)
 void func_ov002_02116580(s32 a0) {
-    func_02002960((*(struct Unk020aa2d4_7 **) &data_020aa2d4), 0, data_ov002_02125830, 0x63,
-                                  data_ov002_021257d0);
+    func_02002960((*(struct Unk020aa2d4_7 **) &data_020aa2d4), 0, data_ov002_02125830, 0x63, data_ov002_021257d0);
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 3, 1);
     func_02009dd0(((s32 *) &data_020aa7a0), 7);
@@ -1221,7 +1222,6 @@ struct Unkov002_021169c8C {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 (*mUnk_10)(...);
 };
-
 
 void func_ov002_021169c8(struct Unkov002_021169c8 *a0) {
     struct Unkov002_021169c8C **v1;

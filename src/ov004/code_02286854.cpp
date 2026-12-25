@@ -306,7 +306,8 @@ void func_ov004_02286fb4(s32 a0) {
                     data_ov004_022f1a18.mUnk_00 = 4;
                 } else {
                     StartSoundSeq(0x13);
-                    data_ov004_022f1a18.mUnk_04->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286db8, 0, (u32) 0x78);
+                    data_ov004_022f1a18.mUnk_04->mUnk_38 =
+                        (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286db8, 0, (u32) 0x78);
                     return;
                 }
             } else if (data_ov004_022f1a18.mUnk_04->mUnk_51 > 1) {
@@ -365,7 +366,8 @@ void func_ov004_02287100(void) {
         return;
     }
     StartSoundSeq(0x13);
-    data_ov004_022f1a18.mUnk_04->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286db8, 0, (u32) 0x78);
+    data_ov004_022f1a18.mUnk_04->mUnk_38 =
+        (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286db8, 0, (u32) 0x78);
 }
 
 void func_ov004_02287174(void) {
@@ -381,7 +383,8 @@ void func_ov004_02287174(void) {
         return;
     }
     StartSoundSeq(0x13);
-    data_ov004_022f1a18.mUnk_04->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286e74, 0, (u32) 0x78);
+    data_ov004_022f1a18.mUnk_04->mUnk_38 =
+        (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286e74, 0, (u32) 0x78);
 }
 
 void func_ov004_022871f8(void) {

@@ -46,7 +46,6 @@ struct Unkov003_020e34f8X {
     /* 08 */ struct Unkov003_020e34f8Y mUnk_08[1];
 };
 
-
 s32 func_ov003_020e34f8(struct Unkov003_020e34f8Z *a0) {
     struct Unkov003_020e34f8X *v1;
     s32 v2;
@@ -246,7 +245,6 @@ struct Unkov003_020e3610Z {
     /* 05 */ u8 mUnk_05;
     /* 06 */ u8 pad_06[0x2];
 };
-
 
 void func_ov003_020e3610(struct Unkov003_020de9c0_5 *a0, struct Unkov003_020e3610 *a1) {
     s32 v1;

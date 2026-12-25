@@ -3,7 +3,6 @@
 #include "code_022a1f1c.h"
 #include "code_022a2244.h"
 
-
 void func_ov004_022a2380(IpHeader *a0, TcpHeader *a1, CPSSoc *a2) {
     a2->mState = SOCKET_STATE_SYN_RECEIVED;
     a2->mHandshakeStartTime = OS_GetTick() >> 16;
@@ -30,7 +29,8 @@ BOOL func_ov004_022a246c(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) {
             v1->mSeqNo--;
             func_ov004_022a2380(ipHeader, tcpHeader, v1);
         } else {
-            func_ov004_022a2244((struct Unkov004_022a24f4_3 *) ipHeader, (struct Unkov004_022a24f4B *) tcpHeader, length, 0);
+            func_ov004_022a2244((struct Unkov004_022a24f4_3 *) ipHeader, (struct Unkov004_022a24f4B *) tcpHeader,
+                                length, 0);
         }
         return 1;
     }

@@ -44,7 +44,7 @@ void CTRDG_Init(void) {
 extern struct Unk0208c304 data_020cf580 __attribute__((aligned(32)));
 extern CTRDGState gCartridgeWork;
 
-// non-matching: sched: 3 words differ (first +0x24)
+// non-matching: regs, sched: 3 words differ (first +0x24)
 void func_0208c698(void) {
     CTRDGLockByProc v1;
     CTRDGLockByProc v2;

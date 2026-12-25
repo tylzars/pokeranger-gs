@@ -30,7 +30,7 @@
 #include "registers.h"
 #include "main/code_020218b4.h"
 
-// non-matching: size 0x3d8 vs 0x3e0, 72 words apart
+// non-matching: size, frame: 0x3d8 vs 0x3e0, 72 words differ
 void UnkStruct_ov030_020d0a8c::func_v0(s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -253,7 +253,6 @@ void UnkStruct_ov030_020d0a8c::func_v5() {
     *(volatile s32 *) 0x4000018 = 0;
 }
 
-
 // non-matching: pool, regs, order: 32 words differ (first +0x18)
 void func_ov030_020d1378(s32 a0) {
     s32 v1;
@@ -293,8 +292,8 @@ void func_ov030_020d1378(s32 a0) {
             v9 = *(s32 *) ((u8 *) v5 + 8);
             *(s32 *) ((u8 *) sp0) = *(s32 *) ((u8 *) v5 + 4);
             *(s32 *) ((u8 *) sp0 + 4) = v9;
-            func_0200b91c((void *) v6, *(volatile s32 *) 0x4000000 & 0x300010, (struct Unk0200b91c *) (s32) ((u8 *) &data_020aa7d4),
-                                          (void *) v8);
+            func_0200b91c((void *) v6, *(volatile s32 *) 0x4000000 & 0x300010,
+                          (struct Unk0200b91c *) (s32) ((u8 *) &data_020aa7d4), (void *) v8);
         }
         v1 += 0xcc;
         v5 += 0xcc;
@@ -341,7 +340,6 @@ struct Unkov030_020d1564Y_2 {
     /* 58 */ s32 mUnk_58;
 };
 
-
 void func_ov030_020d1564(struct Unkov030_020d1564Z *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -356,7 +354,8 @@ void func_ov030_020d1564(struct Unkov030_020d1564Z *a0) {
     t0 = (*(vu16 *) 0x400000e & 0x43) | 0x204 | 0x400;
     *(vu16 *) 0x400000e = t0;
     a0->mUnk_1ad58 = t1;
-    func_ov030_020d17ac((UnkStruct_ov030_020d0a8c *) a0, (struct Unk0200a910 *) &a0->mUnk_1ad58, 0x2595, 0x2596, 0x2597);
+    func_ov030_020d17ac((UnkStruct_ov030_020d0a8c *) a0, (struct Unk0200a910 *) &a0->mUnk_1ad58, 0x2595, 0x2596,
+                        0x2597);
     func_ov030_020d17f8((UnkStruct_ov030_020d0a8c *) a0, (struct Unk0200a910 *) &a0->mUnk_1ad58);
     v1 = ((*(struct Unkov030_020d1564Y_2 **) &data_ov030_020d5e20)->mUnk_58 & 8) != 0;
     if (v1 == 0) {

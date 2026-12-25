@@ -21,8 +21,6 @@ struct Unk02012314 {
     /* 40 */ s32 mUnk_40;
 };
 
-
-// non-matching: size: 4 bytes smaller (0xfc vs 0x100); 12 words differ (first +0xc)
 void func_02012214(struct Unk02012314 *a0, u32 a1) {
     s32 v1;
 

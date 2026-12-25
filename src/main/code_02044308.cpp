@@ -608,7 +608,6 @@ struct Unk02044c24W {
     /* 0c */ u8 mUnk_0c;
 };
 
-
 s32 UnkStruct_02044be0::func_v2() {
     struct Unk02044c24Y *a0 = (struct Unk02044c24Y *) this;
     UnkStruct_020aa0f4 *v1;
@@ -690,7 +689,7 @@ void UnkStruct_02044d90::func_v3() {
     u8 b0[84];
 
     OS_GetOwnerInfo((OSOwnerInfo *) b0);
-    func_0206797c(4, (s32 (*)()) (s32(*)(...)) func_02044ec8, 0);
+    func_0206797c(4, (s32(*)())(s32(*)(...)) func_02044ec8, 0);
     func_0204b440((s32(*)(...)) func_02044efc);
 }
 

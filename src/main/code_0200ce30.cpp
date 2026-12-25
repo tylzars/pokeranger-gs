@@ -424,8 +424,6 @@ s32 func_0200d5d4(s32 a0) {
     return ~a0;
 }
 
-extern u8 data_020a26fc[];
-
 UnkStruct_0200d5ec::UnkStruct_0200d5ec() {
     mUnk_97f4 = -1;
     *(s32 *) &mUnk_97fc = ((*(s32 *) &mUnk_97fc & ~1) | 3) & ~4;
@@ -434,7 +432,7 @@ UnkStruct_0200d5ec::UnkStruct_0200d5ec() {
 UnkStruct_0200d5ec::~UnkStruct_0200d5ec() {}
 
 s32 func_0200d648(s32 a0) {
-    func_020021e8((void **) (a0 + 4));
+    ((UnkStruct_02002190 *) (a0 + 4))->~UnkStruct_02002190();
     func_0200119c((void *) a0);
     return a0;
 }
@@ -474,7 +472,7 @@ void UnkStruct_0200d5ec::func_0200d668(struct Unk0200d668 *a1) {
     func_02001d10((struct Unk02001854 *) &data_020aa19c, 1);
     func_02021678((s32) data_020b6160);
     mUnk_97f8 = 0;
-    func_02002218((UnkStruct_02002190 *) &mUnk_04);
+    func_02002218(&mUnk_04);
     for (v2 = 0; v2 < a1->mUnk_08; v2++) {
         if (a1->mUnk_0c[v2] != 0) {
             OS_SPrintf(v1, data_020a2704, a1->mUnk_10, a1->mUnk_0c[v2]);
@@ -516,5 +514,5 @@ void func_0200da20(void) {
     ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_00->mUnk_0c(&data_020b61b0, v1);
     v2 = ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_40;
     ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_40 = v2;
-    data_020b61d4->mUnk_0c(&data_020b61d4, v2);
+    data_020b61d4.mUnk_00->mUnk_0c(&data_020b61d4, v2);
 }

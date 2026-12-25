@@ -37,7 +37,6 @@ struct Unkov030_020d2ed4X {
     /* 0c */ u8 mUnk_0c;
 };
 
-
 struct Unkov030_020d3088 {
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ struct Unk0201fcec *mUnk_0c;
@@ -222,7 +221,6 @@ struct Unkov030_020d313cC {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ s32 (*mUnk_1c)(...);
 };
-
 
 void func_ov030_020d313c(struct Unkov030_020d313c_3 *a0) {
     s32 v1 __attribute__((aligned(4)));
@@ -930,7 +928,6 @@ struct Unkov030_020d31f8B {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-
 s32 func_ov030_020d31f8(struct Unkov030_020d31f8 *a0, s32 a1) {
     struct Unk020b617c_44 *v1;
     s32 v2;
@@ -1365,8 +1362,8 @@ void func_ov030_020d3814(struct Unkov030_020d3814 *a0) {
     if (!v4) {
         return;
     }
-    v5 = (struct Unk02010668_19 *) func_0200e724((struct Unk0200e724Z *) v1->mUnk_18, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0,
-                                                             0);
+    v5 = (struct Unk02010668_19 *) func_0200e724((struct Unk0200e724Z *) v1->mUnk_18, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0,
+                                                 0, 0, 0, 0, 0);
     a0->mUnk_c80 = (int) (v5);
     func_02010668((void *) v4, (void *) a0->mUnk_c80, 0);
     ((UnkVirtuals *) v4)->func_v5(1, 0);
@@ -1464,7 +1461,6 @@ struct Unk020b61b0_27 {
     /* 24 */ u8 pad_24[0x1c];
     /* 40 */ s32 mUnk_40;
 };
-
 
 void func_ov030_020d39ac(struct Unkov030_020d2c88_2 *a0, struct Unkov030_020d05e0_3 *a1) {
     func_020741d0();

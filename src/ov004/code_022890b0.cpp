@@ -70,8 +70,10 @@ void func_ov004_022890c0(void) {
             v9->mAttr2 = (v9->mAttr2 & ~0xc00) | 0xc00;
             break;
     }
-    data_ov004_022f1a2c.mUnk_08->mUnk_3c = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) (TaskCallback) func_ov004_0228ae14, 0, (u32) 0x6e);
-    data_ov004_022f1a2c.mUnk_08->mUnk_00 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) (TaskCallback) func_ov004_0228b374, 0, (u32) 0x78);
+    data_ov004_022f1a2c.mUnk_08->mUnk_3c =
+        (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) (TaskCallback) func_ov004_0228ae14, 0, (u32) 0x6e);
+    data_ov004_022f1a2c.mUnk_08->mUnk_00 =
+        (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) (TaskCallback) func_ov004_0228b374, 0, (u32) 0x78);
     func_ov004_0228a088();
     func_ov004_0228ae98();
     func_ov004_02281b5c(func_ov004_0228950c);

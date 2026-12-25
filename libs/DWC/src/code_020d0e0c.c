@@ -44,28 +44,27 @@ s32 func_ov027_020d0fec(void);
 s32 func_ov027_020d0ff4(void);
 s32 func_ov027_020d0ffc(void);
 
-struct Unkov027_020e9e80 data_ov027_020e9e80[21] = {
-    {0, func_ov027_020d0fec, 0},
-    {0, func_ov027_020d0fec, 0},
-    {func_ov027_020d5388, func_ov027_020d0fec, 0},
-    {func_ov027_020d1310, func_ov027_020d1240, 0},
-    {func_ov027_020d1264, func_ov027_020d1240, 0},
-    {func_ov027_020d1248, func_ov027_020d0fec, 0},
-    {func_ov027_020d2a94, func_ov027_020d2bfc, 0},
-    {func_ov027_020d2b30, func_ov027_020d2bfc, 0},
-    {0, 0, 0},
-    {0, 0, 0},
-    {func_ov027_020d5238, func_ov027_020d0ff4, 0},
-    {func_ov027_020d5270, func_ov027_020d0ff4, 0},
-    {func_ov027_020d52a8, func_ov027_020d0ff4, 0},
-    {func_ov027_020d1004, func_ov027_020d0fec, 0},
-    {func_ov027_020d107c, func_ov027_020d0fec, 0},
-    {func_ov027_020d10c0, func_ov027_020d0fec, 0},
-    {func_ov027_020d5550, func_ov027_020d0ff4, 0},
-    {func_ov027_020d561c, func_ov027_020d0ff4, 0},
-    {func_ov027_020d55fc, func_ov027_020d0ffc, 0},
-    {func_ov027_020d56cc, func_ov027_020d56f4, 0},
-    {func_ov027_020d56fc, func_ov027_020d5738, 0}};
+struct Unkov027_020e9e80 data_ov027_020e9e80[21] = {{0, func_ov027_020d0fec, 0},
+                                                    {0, func_ov027_020d0fec, 0},
+                                                    {func_ov027_020d5388, func_ov027_020d0fec, 0},
+                                                    {func_ov027_020d1310, func_ov027_020d1240, 0},
+                                                    {func_ov027_020d1264, func_ov027_020d1240, 0},
+                                                    {func_ov027_020d1248, func_ov027_020d0fec, 0},
+                                                    {func_ov027_020d2a94, func_ov027_020d2bfc, 0},
+                                                    {func_ov027_020d2b30, func_ov027_020d2bfc, 0},
+                                                    {0, 0, 0},
+                                                    {0, 0, 0},
+                                                    {func_ov027_020d5238, func_ov027_020d0ff4, 0},
+                                                    {func_ov027_020d5270, func_ov027_020d0ff4, 0},
+                                                    {func_ov027_020d52a8, func_ov027_020d0ff4, 0},
+                                                    {func_ov027_020d1004, func_ov027_020d0fec, 0},
+                                                    {func_ov027_020d107c, func_ov027_020d0fec, 0},
+                                                    {func_ov027_020d10c0, func_ov027_020d0fec, 0},
+                                                    {func_ov027_020d5550, func_ov027_020d0ff4, 0},
+                                                    {func_ov027_020d561c, func_ov027_020d0ff4, 0},
+                                                    {func_ov027_020d55fc, func_ov027_020d0ffc, 0},
+                                                    {func_ov027_020d56cc, func_ov027_020d56f4, 0},
+                                                    {func_ov027_020d56fc, func_ov027_020d5738, 0}};
 
 void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3) {
     s32 (*v1)();

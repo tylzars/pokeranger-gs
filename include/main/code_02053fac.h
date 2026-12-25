@@ -187,6 +187,11 @@ struct Unkov003_02107494W {
 
 class UnkStruct_0211d980 : public UnkStruct_020edb9c {
 public:
+    UnkStruct_0211d980() {
+        mUnk_3ff8 = 0;
+        mUnk_3ffc = 0;
+        mUnk_4000 = 0;
+    }
     void func_ov003_020ef63c(u32 a1);
     void func_ov003_020efd88();
     void func_ov003_020efe80(s32 a1);
@@ -197,6 +202,10 @@ public:
     void func_ov003_020f7744(s32 a1);
     virtual ~UnkStruct_0211d980();
     virtual void func_v2(s32 a1);
+
+    /* 3ff8 */ s32 mUnk_3ff8;
+    /* 3ffc */ s32 mUnk_3ffc;
+    /* 4000 */ s32 mUnk_4000;
 };
 
 struct Unkov003_020dbfccX {

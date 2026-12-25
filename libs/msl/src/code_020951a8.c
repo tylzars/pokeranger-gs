@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_0208da10.h"
 #include "code_02095268.h"
+#include "code_020951a8.h"
 
 void func_020951a8(void) {}
 
@@ -57,3 +58,5 @@ void func_02095250(void) {
 void func_0209525c(void) {
     func_02095268();
 }
+
+struct Unk02095268 data_020aa07c = {(s32(*)(...)) func_02095250, (s32(*)(...)) func_0209525c};

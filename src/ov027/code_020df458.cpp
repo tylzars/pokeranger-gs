@@ -98,7 +98,8 @@ s32 func_ov027_020df480(struct Unkov027_020df480Z *a0) {
 s32 UnkStruct_020dae58::func_ov027_020df6ac(s32 a1) {
     if (func_ov027_020e3898((struct Unkov027_020e3898 *) (*(s32 *) ((u8 *) this + 0x23ec)), a1) != 0 ||
         func_ov027_020e549c((struct Unkov027_020e537c *) mUnk_23f0, a1) != 0 ||
-        func_ov027_020e28a4((struct Unkov027_020e2664_3 *) mUnk_23fc, a1) != 0 || func_ov027_020e3654((struct Unkov027_020e348c_2 *) mUnk_2400, a1) != 0 ||
+        func_ov027_020e28a4((struct Unkov027_020e2664_3 *) mUnk_23fc, a1) != 0 ||
+        func_ov027_020e3654((struct Unkov027_020e348c_2 *) mUnk_2400, a1) != 0 ||
         func_ov027_020e8414((struct Unkov027_020e8294_2 *) mUnk_240c, a1) != 0) {
         return 1;
     }

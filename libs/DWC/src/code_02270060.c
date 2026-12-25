@@ -92,20 +92,20 @@ extern struct Unkov004_022ef370 data_ov004_022ef370;
 
 u8 data_ov004_022b025c[32] = "https://nas.nintendowifi.net/ac";
 
-// non-matching: size: 8 bytes smaller (0x108 vs 0x110); 20 words differ (first +0x2c)
+struct Unkov004_022710d0B data_ov004_022b01f8 = {"https://nas.test.nintendowifi.net/ac", 0, 0x1000, 0, 0, 0, 0x4e20};
+
 s32 func_ov004_02270060(s32 a0) {
     struct Unkov004_022705fcB_2 *v1;
     struct Unkov004_022705fcB_2 *v2;
     struct Unkov004_022705fcB_2 *v3;
 
-    if (((s32(*)()) func_020909b8)((*(struct Unkov004_022b01f8_2 *) &data_ov004_022b01f8).mUnk_00.mUnk_00,
-                                   data_ov004_022b025c) != 0) {
-        (*(struct Unkov004_022b01f8_2 *) &data_ov004_022b01f8).mUnk_00.mUnk_14 = 1;
+    if (((s32(*)()) func_020909b8)(data_ov004_022b01f8.mUnk_00, data_ov004_022b025c) != 0) {
+        data_ov004_022b01f8.mUnk_14 = 1;
     }
     v1 = data_ov004_022ef364.mUnk_08;
-    (*(struct Unkov004_022b01f8_2 *) &data_ov004_022b01f8).mUnk_00.mUnk_0c = v1->mUnk_120c;
-    (*(struct Unkov004_022b01f8_2 *) &data_ov004_022b01f8).mUnk_00.mUnk_10 = v1->mUnk_1210;
-    if (((s32(*)()) func_ov004_022710d0)(v1->mUnk_1314, ((struct Unkov004_022b01f8_2 *) &data_ov004_022b01f8)) != 0) {
+    data_ov004_022b01f8.mUnk_0c = (void *(*) (char *, s32)) v1->mUnk_120c;
+    data_ov004_022b01f8.mUnk_10 = (void (*)(char *, void *, s32)) v1->mUnk_1210;
+    if (((s32(*)()) func_ov004_022710d0)(v1->mUnk_1314, &data_ov004_022b01f8) != 0) {
         return 4;
     }
     if (a0 == 1) {

@@ -97,17 +97,20 @@ s32 func_02053fac(struct Unk02053facW_2 *a0) {
         case 1:
             v2 = 0;
             v3 = a0->mUnk_184->mUnk_0e;
-            if (v3 != 0 && (v2 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_194, v3 + 0x190d, 1, 0x65)) == 0) {
+            if (v3 != 0 &&
+                (v2 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_194, v3 + 0x190d, 1, 0x65)) == 0) {
                 return 0;
             }
             v4 = 0;
             v5 = a0->mUnk_184->mUnk_0c;
-            if (v5 != 0 && (v4 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_194, v5 + 0x190d, 1, 0x65)) == 0) {
+            if (v5 != 0 &&
+                (v4 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_194, v5 + 0x190d, 1, 0x65)) == 0) {
                 return 0;
             }
             v6 = 0;
             v7 = a0->mUnk_184->mUnk_10;
-            if (v7 != 0 && (v6 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_194, v7 + 0x190d, 1, 0x65)) == 0) {
+            if (v7 != 0 &&
+                (v6 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_194, v7 + 0x190d, 1, 0x65)) == 0) {
                 return 0;
             }
             v8 = a0->mUnk_184;

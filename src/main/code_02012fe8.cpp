@@ -205,12 +205,12 @@ void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk0
     s32 v9;
     s32 v8;
     s32 v7;
-    u32 v6;
     u32 v5;
     u32 v4;
     u16 *v3;
     s32 v2;
     u32 *v1;
+    u32 v6;
 
     v1 = a0->mUnk_14 + 4;
     v2 = 0;

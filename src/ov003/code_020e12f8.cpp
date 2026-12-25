@@ -195,7 +195,7 @@ struct Unkov003_020e13e4W {
     /* 07 */ u8 pad_07[0x5];
 };
 
-// non-matching: regs, order: 6 words differ (first +0x288)
+// non-matching: frame, regs, order: 6 words differ (first +0x288)
 s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0) {
     struct Unkov003_020e13e4Y *v6;
     s32 v7;
@@ -218,7 +218,8 @@ s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0) {
     struct Unkov003_0211df3c_7 *v3 = (*(struct Unkov003_0211df3c_7 **) &data_ov003_0211e234);
     s32 v4 = 1;
     struct Unkov003_020e13e4X sp14;
-    func_02012f04((struct Unk02012f04_2 *) &sp14, (struct Unk02012f04B_2 *) (*(struct Unkov003_0211e22c_5 **) &data_ov003_0211e22c));
+    func_02012f04((struct Unk02012f04_2 *) &sp14,
+                  (struct Unk02012f04B_2 *) (*(struct Unkov003_0211e22c_5 **) &data_ov003_0211e22c));
     struct Unkov003_020e13e4Z_m *v5 = (struct Unkov003_020e13e4Z_m *) func_02012f54((struct Unk02012f04_2 *) &sp14);
     if (v5) {
         v6 = &spc;
@@ -543,7 +544,7 @@ struct Unkov003_020e1b34X {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-// non-matching: 4 words differ (first +0x80)
+// non-matching: regs, sched: 4 words differ (first +0x80)
 s32 func_ov003_020e1b34(struct Unkov003_020e1a78 *a0) {
     s32 v2;
     struct Unkov003_0211df3c_7 *v1;
@@ -574,7 +575,8 @@ s32 func_ov003_020e1b34(struct Unkov003_020e1a78 *a0) {
                 sp8.mUnk_04 = v4->mUnk_1d8;
                 sp8.mUnk_08 = v4->mUnk_1dc;
                 if (func_ov003_020e1a78((struct Unkov003_020e1a78 *) a0, (struct Unk02003a90_2 *) &sp8) != 0 ||
-                    (a0->mUnk_160 == 0 && ((struct Unkov003_020e5c58B *(*)(...)) func_ov003_020e5c58)(&a0->mUnk_170, &sp8))) {
+                    (a0->mUnk_160 == 0 &&
+                     ((struct Unkov003_020e5c58B * (*) (...)) func_ov003_020e5c58)(&a0->mUnk_170, &sp8))) {
                     v8 = a0->mUnk_158;
                     v9 = sp8.mUnk_04 >> 0xc;
                     sp14.mUnk_00 = v8;

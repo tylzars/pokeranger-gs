@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov003/code_020f4420.h"
 #include "main/code_0200ce30.h"
 #include "matrix_4x3_basic_2.h"
 #include "g3_util.h"
@@ -73,6 +74,12 @@ public:
     virtual s32 func_v8();
     virtual void func_v9(s32 a1);
     virtual void func_v14();
+};
+
+class UnkStruct_020ffbb8 : public UnkStruct_020f4954 {
+public:
+    UnkStruct_020ffbb8();
+    virtual void func_v1(s32 a1, struct Unkov003_020f49f0Z **a2);
 };
 
 class UnkStruct_0211cde4 {
@@ -163,7 +170,6 @@ extern u8 data_ov003_0211c8c0[];
 extern u8 data_ov003_0211c910[];
 
 void *func_ov003_020ffa44(struct Unkov003_020d2284 *a0);
-struct Unkov003_020f4954_3 *func_ov003_020ffbb8(struct Unkov003_020f4954_3 *a0);
 void func_ov003_02100378(struct Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3);
 void func_ov003_02100394(struct Unkov003_02100394_2 *a0, s32 a1);
 struct Unkov003_02100394_2;

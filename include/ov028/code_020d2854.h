@@ -119,7 +119,6 @@ void func_ov028_020d29d4(struct Unkov028_020d29d4Z *a0);
 void func_ov028_020d2a8c(struct Unkov028_020d29d4Z *a0);
 s32 func_ov028_020d2b2c(struct Unkov028_020d2b2c_2 *a0);
 extern u8 data_020a29a4[];
-extern u8 data_ov028_020dce88[];
 
 void func_ov028_020d2c7c(struct Unkov028_020d2c7c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov028_020d2cb4(struct Unkov028_020d2c7c *a0, s32 a1);

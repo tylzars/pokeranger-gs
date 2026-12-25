@@ -8,4 +8,3 @@
 #include "ov002/code_020d6408_types.h"
 
 void func_ov002_020f6248(struct UnkStruct_020f6224 *a);
-

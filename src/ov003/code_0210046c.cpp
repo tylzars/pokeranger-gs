@@ -129,7 +129,6 @@ struct Unkov003_021005ccW {
     /* 00 */ struct Unkov003_021005ccZ_2 mUnk_00;
 };
 
-
 // non-matching: size, frame: 24 bytes smaller (0x1c4 vs 0x1dc); 85 words differ (first +0x0)
 void func_ov003_021005cc(struct Unkov003_021005ccX_2 *a0) {
     s32 v1;
@@ -174,7 +173,8 @@ void func_ov003_021005cc(struct Unkov003_021005ccX_2 *a0) {
     a0->mUnk_3c = (s32) (v14 >> 12);
     a0->mUnk_40 = v15;
     a0->mUnk_44 = -(s32) (((s64) v11 * v9 + 0x800) >> 12);
-    func_0207182c((struct Unk0207182cZ *) &a0->mUnk_24, (void *) &a0->mUnk_3c, (struct Unk0207182cY *) a0->mUnk_104, (struct Unk0207182cX *) a0->mUnk_a4);
+    func_0207182c((struct Unk0207182cZ *) &a0->mUnk_24, (void *) &a0->mUnk_3c, (struct Unk0207182cY *) a0->mUnk_104,
+                  (struct Unk0207182cX *) a0->mUnk_a4);
     func_0207112c((const MtxFx43 *) a0->mUnk_a4, (MtxFx43 *) a0->mUnk_d4);
     VEC_Subtract((const Vec3 *) a0->mUnk_104, (const Vec3 *) &a0->mUnk_24, (Vec3 *) a0->mUnk_48);
     VEC_Normalize((const Vec3 *) a0->mUnk_48, (Vec3 *) a0->mUnk_108);
@@ -253,6 +253,7 @@ struct Unkov003_021007a8Z {
     /* 08 */ s32 mUnk_08;
 };
 
+// non-matching: regs, sched: 13 words differ (first +0x30)
 s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, s32 *a2, s32 *a3) {
     s32 v1;
     s32 v2;
@@ -285,7 +286,7 @@ s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, 
     v4 = a0->mUnk_70;
     v5 = sp0.mUnk_08;
     v6 = a0->mUnk_90;
-    FX_InvAsync((s32)((((s64)v3 * v4 + (s64)v1 * v2) + (s64)v5 * v6) >> 12) + a0->mUnk_a0);
+    FX_InvAsync((s32) ((((s64) v3 * v4 + (s64) v1 * v2) + (s64) v5 * v6) >> 12) + a0->mUnk_a0);
     v7 = sp0.mUnk_04;
     v8 = a0->mUnk_74;
     v9 = sp0.mUnk_00;
@@ -293,19 +294,19 @@ s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, 
     v11 = sp0.mUnk_08;
     v12 = a0->mUnk_64;
     v13 = a0->mUnk_84;
-    q5 = (s32)((((s64)v9 * v12 + (s64)v7 * v8) + (s64)v11 * v13) >> 12);
+    q5 = (s32) ((((s64) v9 * v12 + (s64) v7 * v8) + (s64) v11 * v13) >> 12);
     v14 = q5 + a0->mUnk_94;
     v15 = a0->mUnk_68;
     v16 = a0->mUnk_88;
-    q5 = (s32)((((s64)v9 * v15 + (s64)v7 * v10) + (s64)v11 * v16) >> 12);
+    q5 = (s32) ((((s64) v9 * v15 + (s64) v7 * v10) + (s64) v11 * v16) >> 12);
     v17 = q5 + a0->mUnk_98;
     v19 = ((v18 = FX_GetDivResultFx64c()) * v14 + 0x80000000);
-    q5 = (s32)(v19 >> 32);
+    q5 = (s32) (v19 >> 32);
     v20 = q5 + 0x1000 >> 1;
     *a2 = (v20 << 8) - v20 + 0x800 >> 0xc;
     v21 = (v18 * v17 + 0x80000000);
     q5 = 0xbf;
-    *a3 = q5 - (((s32)(v21 >> 32) + 0x1000 >> 1) * 0xbf + 0x800 >> 0xc);
+    *a3 = q5 - (((s32) (v21 >> 32) + 0x1000 >> 1) * 0xbf + 0x800 >> 0xc);
     return 1;
 }
 
@@ -435,7 +436,7 @@ void func_ov003_02100a38(struct Unkov003_02100a38U *a0, s32 a1) {
     u32 v4;
     struct Unkov003_02100a38Y *v5;
 
-    func_02065930(7, data_ov003_0211c9c8);
+    func_02065930(7, (u8 *) data_ov003_0211c9c8);
     ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c8c();
     ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c30(0);
     a0->mUnk_e54 = &data_ov003_02126334;
@@ -1264,7 +1265,6 @@ struct Unkov003_02100bfcZ {
     /* 00 */ s32 pad_00[5];
     /* 14 */ s32 (*mUnk_14)(...);
 };
-
 
 void func_ov003_02100bfc(struct Unkov003_02100bfc *a0) {
     struct Unkov003_02100bfcZ **v1;

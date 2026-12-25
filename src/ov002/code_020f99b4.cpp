@@ -1234,11 +1234,11 @@ struct Unkov002_020f9a9cY {
     /* 10 */ Unk020031ac mUnk_10;
 };
 
-s32 func_ov002_020f6de4(...);
 s32 func_ov002_020fa14c(...);
 s32 func_ov002_020fa138(...);
 
-// non-matching: size, order: 0x26c vs 0x270; open: the load registers of the position copy and the rect built at the end (as func_ov002_020f7e0c)
+// non-matching: size, frame: 0x26c vs 0x270; open: the load registers of the position copy and the rect built at the
+// end (as func_ov002_020f7e0c)
 void UnkStruct_020f97d4::func_v2(s32 a1) {
     struct Unk020b617c_16 *a0 = (struct Unk020b617c_16 *) this;
     struct Unkov002_020f9a9cB **v1 __attribute__((aligned(4)));
@@ -1263,49 +1263,51 @@ void UnkStruct_020f97d4::func_v2(s32 a1) {
     ((UnkStruct_020f63c8 *) a0)->UnkStruct_020f63c8::func_v2(a1);
     v2 = a0->mUnk_838;
     if (v2 && (a0->mUnk_7e0 != 0) == 0) {
-            v4 = v2->mUnk_3f;
-            if ((u32) (a0->mUnk_860 << 0x1e) >> 0x1f != 0 || (u32) (a0->mUnk_860 << 0x1c) >> 0x1f != 0) {
-                switch (v4) {
-                    case 1:
-                    case 3:
-                    case 4:
-                    case 5:
-                        v4 = 0;
-                        break;
-                }
-            }
+        v4 = v2->mUnk_3f;
+        if ((u32) (a0->mUnk_860 << 0x1e) >> 0x1f != 0 || (u32) (a0->mUnk_860 << 0x1c) >> 0x1f != 0) {
             switch (v4) {
-                case 3:
-                    ((s32(*)(...)) ::func_ov002_020fa160)(a0, a1);
-                    break;
-                case 5:
-                    ((s32(*)(...)) ::func_ov002_020fa5ac)(a0, a1);
-                    break;
-                case 4:
-                    ((s32(*)(...)) ::func_ov002_020fa338)(a0, a1);
-                    break;
-                case 2:
-                    ((s32(*)(...)) ::func_ov002_020fa76c)(a0, a1);
-                    break;
                 case 1:
-                    ::func_ov002_020fa14c(a0, a1);
-                    break;
-                case 0:
-                case 6:
-                default:
-                    ::func_ov002_020fa138(a0, a1);
+                case 3:
+                case 4:
+                case 5:
+                    v4 = 0;
                     break;
             }
+        }
+        switch (v4) {
+            case 3:
+                ((s32(*)(...))::func_ov002_020fa160)(a0, a1);
+                break;
+            case 5:
+                ((s32(*)(...))::func_ov002_020fa5ac)(a0, a1);
+                break;
+            case 4:
+                ((s32(*)(...))::func_ov002_020fa338)(a0, a1);
+                break;
+            case 2:
+                ((s32(*)(...))::func_ov002_020fa76c)(a0, a1);
+                break;
+            case 1:
+                ::func_ov002_020fa14c(a0, a1);
+                break;
+            case 0:
+            case 6:
+            default:
+                ::func_ov002_020fa138(a0, a1);
+                break;
+        }
     } else {
         ((UnkStruct_020f97d4 *) a0)->func_ov002_020fa138(a1);
     }
     if ((u32) (a0->mUnk_860 << 0x1d) >> 0x1f != 0) {
         v5 = (*(struct Unkov002_021260e0_11 **) &data_ov002_021260e0);
         sp0.mUnk_10 = *(Unk020031ac *) &v5->mUnk_b0.mUnk_70;
-        if (func_02003228(sp0.mUnk_10.mUnk_00 - ((Unk020031ac *) ((UnkVirtuals *) a0)->func_v11())->mUnk_00) < 0xc0000 &&
-            func_02003228(sp0.mUnk_10.mUnk_04 - ((Unk020031ac *) ((UnkVirtuals *) a0)->func_v11())->mUnk_04) < 0xa0000) {
-            ((s32(*)(...)) ::func_ov002_020ec880)(((struct Unkov002_021298b0_4 *) &data_ov002_021298b0), &a0->mUnk_824,
-                                                1);
+        if (func_02003228(sp0.mUnk_10.mUnk_00 - ((Unk020031ac *) ((UnkVirtuals *) a0)->func_v11())->mUnk_00) <
+                0xc0000 &&
+            func_02003228(sp0.mUnk_10.mUnk_04 - ((Unk020031ac *) ((UnkVirtuals *) a0)->func_v11())->mUnk_04) <
+                0xa0000) {
+            ((s32(*)(...))::func_ov002_020ec880)(((struct Unkov002_021298b0_4 *) &data_ov002_021298b0), &a0->mUnk_824,
+                                                 1);
         }
     }
     if ((u32) (a0->mUnk_1d8.mUnk_1f8.mUnk_1e8.mUnk_2c << 0x1f) >> 0x1f == 0) {

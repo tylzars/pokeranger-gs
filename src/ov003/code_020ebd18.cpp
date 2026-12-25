@@ -74,7 +74,6 @@ struct Unkov003_020ebd18U {
     /* eda */ u16 mUnk_eda;
 };
 
-
 void func_ov003_020ebd18(struct Unkov003_020ebd18U *a0, s32 a1) {
     s32 v1;
     s32 v3;
@@ -286,6 +285,10 @@ struct Unkov003_020ebe90Y {
     /* 04 */ s32 mUnk_04;
 };
 
+static inline s32 func_ov003_020ebe90_inline(struct Unkov003_020ec630_5 *a0) {
+    return a0->mUnk_4c;
+}
+
 void func_ov003_020ebe90(struct Unkov003_020ead48_4 *a0, s32 a1) {
     struct Unkov003_020ea02c_5 *v1;
     struct Unkov003_020ebe90_2 *v2;
@@ -326,7 +329,7 @@ void func_ov003_020ebe90(struct Unkov003_020ead48_4 *a0, s32 a1) {
     }
     v5 = v4;
     ((UnkVirtuals *) v5)->func_v11();
-    if (v4->mUnk_f4 + v4->mUnk_f8 + v4->mUnk_4c < 0x60000) {
+    if (v4->mUnk_f4 + v4->mUnk_f8 + func_ov003_020ebe90_inline(v4) < 0x60000) {
         v6 = v4;
         v7 = (Unkov003_020ebe90Z *) (((UnkVirtuals *) v6)->func_v11());
         v8 = v7->mUnk_00;
@@ -337,14 +340,14 @@ void func_ov003_020ebe90(struct Unkov003_020ead48_4 *a0, s32 a1) {
         sp0.mUnk_04 = v9 + v4->mUnk_48;
         v10 = a0->mUnk_ec4;
         v10->mUnk_00->mUnk_28(v10, &sp0);
-        v11 = 0x60000 - (v4->mUnk_f4 + v4->mUnk_f8 + v4->mUnk_4c);
-        v12 = a0->mUnk_ec4;
+        v11 = 0x60000 - (v4->mUnk_f4 + v4->mUnk_f8 + func_ov003_020ebe90_inline(v4));
         v13 = a0->mUnk_ed0->mUnk_4f0->mUnk_4e * 0x1000 >> 6;
         v14 = (s32) ((((s64) v11 * 0x1000) / 0x60000));
         v15 = (s32) (((s64) v13 * v14 + 0x800) >> 12);
+        v12 = a0->mUnk_ec4;
         v12->mUnk_160 = v15;
+        v12->mUnk_164 = v15;
         v16 = a0->mUnk_ec4;
-        a0->mUnk_ec4->mUnk_164 = v15;
         v16->mUnk_00->mUnk_08(v16, a1);
         return;
     }
@@ -361,7 +364,6 @@ struct Unkov003_020ec010Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
 
 void func_ov003_020ec010(struct Unkov003_020ead48_4 *a0, s32 a1, s32 a2) {
     s32 v1;
@@ -448,7 +450,6 @@ struct Unkov003_020ec190G {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 (*mUnk_0c)(...);
 };
-
 
 void func_ov003_020ec190(struct Unkov003_020ec190 *a0) {
     s32 v2;

@@ -107,16 +107,34 @@ struct Unk02010a20Y {
 
 class UnkStruct_020a2800 {
 public:
+    UnkStruct_020a2800() {
+        mUnk_04 = 0;
+        mUnk_08 = 0;
+        mUnk_0c = 0;
+    }
     virtual ~UnkStruct_020a2800();
-    virtual void func_v2() = 0;
-    virtual void func_v3() = 0;
+    virtual void func_v2(s32 a1, s32 a2) = 0;
+    virtual void func_v3(s32 a1) = 0;
+
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u16 *mUnk_08;
+    /* 0c */ s32 mUnk_0c;
 };
 
 class UnkStruct_020a2868 : public UnkStruct_020a2800 {
 public:
-    virtual ~UnkStruct_020a2868();
-    virtual void func_v2();
-    virtual void func_v3();
+    UnkStruct_020a2868(struct Unk02069f44 *a1) : mUnk_10(a1) {
+        mUnk_04 = *(u16 *) a1;
+    }
+    virtual ~UnkStruct_020a2868() {}
+    virtual void func_v2(s32 a1, s32 a2);
+    virtual void func_v3(s32 a1);
+
+    void *operator new(unsigned long a, void *b) {
+        return b;
+    }
+
+    /* 10 */ struct Unk02069f44 *mUnk_10;
 };
 
 class UnkStruct_0201032c : public UnkStruct_020a2800 {
@@ -126,13 +144,10 @@ public:
     }
 
     UnkStruct_0201032c(void *a1, s32 a2, u16 a3);
-    virtual ~UnkStruct_0201032c();
-    virtual void func_v2();
-    virtual void func_v3();
+    virtual ~UnkStruct_0201032c() {}
+    virtual void func_v2(s32 a1, s32 a2);
+    virtual void func_v3(s32 a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
     /* 10 */ struct Unk0200ce0c mUnk_10;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;

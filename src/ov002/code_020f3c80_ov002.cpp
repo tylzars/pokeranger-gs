@@ -646,6 +646,7 @@ static inline s32 width020f4380(struct Unkov002_020f4380C *c) {
 static inline s32 height020f4380(struct Unkov002_020f4380C *c) {
     return c->mUnk_11 << 0xc;
 }
+// non-matching: size: 4 bytes smaller (0x254 vs 0x258); 31 words differ (first +0xc4)
 s32 func_ov002_020f4380(struct Unkov002_020f4380 *a0) {
     s32 v1;
     s32 v2;
@@ -701,8 +702,8 @@ s32 func_ov002_020f4380(struct Unkov002_020f4380 *a0) {
     struct Unk020f4380Pos pos = *(struct Unk020f4380Pos *) &data_ov002_021260e0->mUnk_b0.mUnk_70;
     if (func_02003228(pos.x - *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11())) < 0xc0000) {
         if (func_02003228(pos.y - *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4)) < 0xa0000) {
-            func_ov002_020ec880((struct Unkov002_020ec880Y *) ((struct Unkov002_021298b0_5 *) &data_ov002_021298b0), (struct Unkov002_020ec880Z *) &a0->mUnk_804,
-                                                1);
+            func_ov002_020ec880((struct Unkov002_020ec880Y *) ((struct Unkov002_021298b0_5 *) &data_ov002_021298b0),
+                                (struct Unkov002_020ec880Z *) &a0->mUnk_804, 1);
         }
     }
     if (v1 != a0->mUnk_858) {

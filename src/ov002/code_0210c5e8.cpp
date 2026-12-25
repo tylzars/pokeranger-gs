@@ -61,7 +61,8 @@ void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, UnkStru
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a = a2->mUnk_bb0 >> 0xc;
             break;
         case 0xf:
-            (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c = ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
+            (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c =
+                ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_08 =
                 a2->func_v11()->mUnk_00 >> 0xc;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a =
@@ -72,14 +73,16 @@ void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, UnkStru
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a = a2->mUnk_bb0 >> 0xc;
             break;
         case 8:
-            (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c = ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
+            (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c =
+                ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_08 =
                 a2->func_v11()->mUnk_00 >> 0xc;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a =
                 a2->func_v11()->mUnk_04 >> 0xc;
             break;
         case 0x10:
-            (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c = ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
+            (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c =
+                ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_08 =
                 a2->func_v11()->mUnk_00 >> 0xc;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a =
@@ -102,7 +105,8 @@ void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, UnkStru
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a = a2->mUnk_bb0 >> 0xc;
             break;
         case 0x11:
-            (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c = ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
+            (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c =
+                ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_08 =
                 a2->func_v11()->mUnk_00 >> 0xc;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a =

@@ -356,7 +356,7 @@ struct V2_ {
 static inline BOOL Has_(u32 n) {
     return (*(u64 *) ((u8 *) &data_020b974c + 0x1cc) & (1ULL << n)) != 0;
 }
-// non-matching: regs: 45 words differ
+// non-matching: frame, regs, order: 45 words differ
 void func_ov002_0210f8fc(struct Unkov002_0210f8fcZ *a0, s32 a1, s32 a2) {
     struct Unkov002_0210f8fcX *v1;
     s32 v2;
@@ -455,7 +455,8 @@ void func_ov002_0210fa18(struct Unkov002_0210fa18Z *a0) {
     s32 v9;
     struct Unkov002_0210fa18U **v11;
     v1 = (*(struct Unkov002_0210fa18X **) &data_020b99f8);
-    v2 = (struct Unkov002_0210fa18W *) func_0204b8b8((struct Unk0202272c *) ((u8 *) &data_020bcf34), (*(struct Unkov002_0210fa18T *) &data_020b874c).mUnk_20);
+    v2 = (struct Unkov002_0210fa18W *) func_0204b8b8((struct Unk0202272c *) ((u8 *) &data_020bcf34),
+                                                     (*(struct Unkov002_0210fa18T *) &data_020b874c).mUnk_20);
     v3 = func_020441bc((struct Unk020441bcZ *) v1, v2->mUnk_08);
     v4 = (*(struct Unkov002_0210fa18_108 *) ((struct Unkov002_0210f8fcT *) &data_020b974c)).mUnk_24;
     if (func_02022664((struct Unk02022610 *) ((u8 *) &data_020b61b0), 0) == 0) {
@@ -565,8 +566,10 @@ void func_ov002_0210fc08(UnkStruct_0210cd90 *a0) {
         v6 = &data_020b8878[v2];
         if (!(v6->mUnk_210 & 1)) {
             v6->mUnk_210 |= 1;
-            a0->func_ov002_0210ff64(
-                ((struct Unk020441bcY *) ((struct Unkov002_0210fa18W * (*)(...)) func_0204b8b8)(&data_020bcf34, data_020b874c.mUnk_20))->mUnk_04, 0, 1);
+            a0->func_ov002_0210ff64(((struct Unk020441bcY *) ((struct Unkov002_0210fa18W * (*) (...))
+                                                                  func_0204b8b8)(&data_020bcf34, data_020b874c.mUnk_20))
+                                        ->mUnk_04,
+                                    0, 1);
             a0->mUnk_2384 = 1;
             return;
         }

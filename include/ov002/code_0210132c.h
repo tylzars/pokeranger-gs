@@ -10,6 +10,24 @@ struct Unkov002_021244c8;
 
 class UnkStruct_02124524 : public UnkStruct_02120e2c, public UnkStruct_02120df4 {
 public:
+    UnkStruct_02124524() : mUnk_08(0) {
+        mUnk_40 = 0;
+        mUnk_4c.mUnk_00 = 0;
+        mUnk_4c.mUnk_04 = 0;
+        mUnk_5c = 0;
+        mUnk_60 = 0;
+        mUnk_64 = 0;
+        mUnk_68 = 0;
+        mUnk_70 = 0;
+        mUnk_74 = 0;
+        mUnk_78 = 0;
+        mUnk_7c = 0;
+        mUnk_10.mUnk_0c = 0x80000000;
+        mUnk_10.mUnk_04 = this;
+        mUnk_10.mUnk_10 = 1;
+        mUnk_24.mUnk_0c = 0x80000000;
+        mUnk_24.mUnk_04 = this;
+    }
     void func_ov002_021036ac(s32 a1, struct Unkov002_02104704Z *a2, s32 a3, s32 a4);
     void func_ov002_0210496c(s32 a1);
     void func_ov002_02104cdc(void *a1);
@@ -24,8 +42,8 @@ public:
 
     /* 08 */ UnkStruct_020ffee4 *mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ u8 mUnk_10[0x24];
-    /* 34 */ s32 mUnk_34;
+    /* 10 */ UnkStruct_02120d90 mUnk_10;
+    /* 24 */ UnkStruct_02120d80 mUnk_24;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;

@@ -20,7 +20,6 @@
 
 u8 data_ov002_02120b40[12] = "sToCapture";
 
-
 static inline BOOL func_ov002_020d51ac_inline(UnkStruct_020d3fe4 *a) {
     BOOL ret = TRUE;
     if (a->func_v11(-1)->mUnk_7f4 != 6 && a->func_v11(-1)->mUnk_7f4 != 3) {
@@ -111,7 +110,8 @@ void UnkStruct_020d3fe4::func_v4(s32 a, UnkStruct_020422a4 *b) {
     func_ov002_020d5920(a);
     if (mUnk_22ba == 1) {
         Unk020031ac d = *mUnk_128->func_v11();
-        Unk020031acB e(((s32(*)(...)) func_ov002_020d9ef4)(this) << 12, ((s32(*)(...)) func_ov002_020d9ef4)(this) << 12);
+        Unk020031acB e(((s32(*)(...)) func_ov002_020d9ef4)(this) << 12, ((s32(*)(...)) func_ov002_020d9ef4)(this)
+                                                                            << 12);
 
         d.mUnk_04 -= 0xc000;
         func_02025d04((struct Unk02025d04W *) &data_020b6468, (struct Unk02025d04Y *) 0xe8, (s32) &d, (s32) 0);

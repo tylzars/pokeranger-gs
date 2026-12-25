@@ -170,7 +170,6 @@ struct Unkov026_020dcd8cB {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-
 void func_ov026_020dcd8c(struct Unkov026_020dcd8cB **a0) {
     func_02009bb0(((s32 *) &data_020aa7a0), 0);
     ((UnkVirtuals *) a0)->func_v15();

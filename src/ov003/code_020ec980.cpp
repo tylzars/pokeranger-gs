@@ -73,7 +73,8 @@ struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, struct Unkov003_020ead48
     s32 v2;
     u8 sp8[8];
 
-    func_02012f04((struct Unk02012f04_2 *) sp8, (struct Unk02012f04B_2 *) (*(struct Unkov003_0211e22c_14 **) &data_ov003_0211e22c));
+    func_02012f04((struct Unk02012f04_2 *) sp8,
+                  (struct Unk02012f04B_2 *) (*(struct Unkov003_0211e22c_14 **) &data_ov003_0211e22c));
     v1 = 0;
     v2 = 0x400000;
     for (v3 = ((struct Unkov003_020ec980B * *(*) (...)) func_02012f54)(sp8); v3;
@@ -303,17 +304,21 @@ void func_ov003_020ecd08(struct Unkov003_020ecd08_2 *a0) {
     sp10.mUnk_04 = v2;
     v3 = a0->mUnk_28c;
     if (v3 != 0) {
-        func_0200b95c((struct Unk0200b95c *) v3, *(volatile s32 *) 0x4000000 & 0x300010, (struct Unk0200b91c *) v1, (void *) &sp10);
+        func_0200b95c((struct Unk0200b95c *) v3, *(volatile s32 *) 0x4000000 & 0x300010, (struct Unk0200b91c *) v1,
+                      (void *) &sp10);
     }
     v4 = a0->mUnk_294 + 0x3000;
     sp8.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp8.mUnk_04 = v4;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_7c, *(volatile s32 *) 0x4000000 & 0x300010, (struct Unk0200b91c *) v1, (void *) &sp8);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_7c, *(volatile s32 *) 0x4000000 & 0x300010,
+                  (struct Unk0200b91c *) v1, (void *) &sp8);
     v5 = a0->mUnk_294 + 0x16000;
     sp0.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp0.mUnk_04 = v5;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_17c, *(volatile s32 *) 0x4000000 & 0x300010, (struct Unk0200b91c *) v1, (void *) &sp0);
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_204, *(volatile s32 *) 0x4000000 & 0x300010, (struct Unk0200b91c *) v1, (void *) &sp10);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_17c, *(volatile s32 *) 0x4000000 & 0x300010,
+                  (struct Unk0200b91c *) v1, (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_204, *(volatile s32 *) 0x4000000 & 0x300010,
+                  (struct Unk0200b91c *) v1, (void *) &sp10);
     if ((a0->mUnk_2a1 & 1) != 0) {
         v6 = &a0->mUnk_2a4;
         ((UnkVirtuals *) v6)->func_v3();
@@ -368,8 +373,6 @@ void func_ov003_020ece40(struct Unkov003_020ece40 *a0, s32 a1, s32 a2) {
     ((UnkVirtuals *) v3)->func_v9(a1, a2 - 0x7000);
 }
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 
 Unkov003_020ecb40::Unkov003_020ecb40() {

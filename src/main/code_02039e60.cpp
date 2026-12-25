@@ -20,6 +20,8 @@
 #include "unk_virtuals.h"
 #include "main/code_0203271c.h"
 
+inline UnkStruct_02033cd0::~UnkStruct_02033cd0() {}
+
 // non-matching: size, frame: 39 words differ (first +0xe4)
 static inline s32 func_02039e60_inline(s32 x, s32 y) {
     return FX_Atan2Idx(x, y);
@@ -61,8 +63,7 @@ void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     src.z = pos.mUnk_04;
     MTX_Identity43_(mtx);
     angle <<= 0xc;
-    MTX_RotX43_(mtx, data_0209cb44[DEG_TO_ANGLE(angle) >> 4 << 1],
-                data_0209cb44[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
+    MTX_RotX43_(mtx, data_0209cb44[DEG_TO_ANGLE(angle) >> 4 << 1], data_0209cb44[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
     MTX_MultVec43(&src, (MtxFx43 *) mtx, &dst);
     s32 y = a1->mUnk_04 + dst.z;
     a2->mUnk_38 = a1->mUnk_00 + dst.x;
@@ -125,8 +126,7 @@ void func_0203a14c(struct Unk0203a14cZ *a0, struct Unk020382f0B *a1, struct Unk0
     src.z = pos.mUnk_04;
     MTX_Identity43_(mtx);
     angle <<= 0xc;
-    MTX_RotX43_(mtx, data_0209cb44[DEG_TO_ANGLE(angle) >> 4 << 1],
-                data_0209cb44[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
+    MTX_RotX43_(mtx, data_0209cb44[DEG_TO_ANGLE(angle) >> 4 << 1], data_0209cb44[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
     MTX_MultVec43(&src, (MtxFx43 *) mtx, &dst);
     s32 y = a1->mUnk_04 + dst.z;
     a2->mUnk_38 = a1->mUnk_00 + dst.x;
@@ -284,7 +284,6 @@ struct Unk02033dd8B_5 {
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
 };
-
 
 void UnkStruct_0203a4d8::func_v7(struct Unk02033348B *a1) {
     struct Unk02033dd8_5 *a0 = (struct Unk02033dd8_5 *) this;
@@ -456,7 +455,6 @@ struct Unk0203a810Y {
     /* 19c */ s32 mUnk_19c;
 };
 
-
 void func_0203a810(struct Unk0203a810Y *a0) {
     s32 v1 __attribute__((aligned(4)));
 
@@ -518,7 +516,6 @@ struct Unk0203a884W {
     /* 2c */ s32 pad_2c[18];
     /* 74 */ s32 mUnk_74;
 };
-
 
 void func_0203a884(struct Unk0203a884X *a0, struct Unk0203a884W *a1) {
     s32 v1 __attribute__((aligned(4)));

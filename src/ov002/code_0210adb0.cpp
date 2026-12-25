@@ -63,13 +63,13 @@ struct Unkov002_0210adb0R {
 
 extern UnkStruct_020d3fe4 *data_ov002_021260e0;
 extern s32 data_ov002_0212c264;
-extern struct Unkov002_0210ea5cZ data_ov002_0212c268;
+struct Unkov002_0210ea5cZ data_ov002_0212c268[32];
 void *operator new(unsigned long a);
 void func_020226a8(void);
 
 s32 data_ov002_0212c264;
 
-// non-matching: sched: str [r6, #8] before add r0, r6, #12 vs behind it (+0x254, constructor of mUnk_21e0)
+// non-matching: size, frame: str [r6, #8] before add r0, r6, #12 vs behind it (+0x254, constructor of mUnk_21e0)
 // (0 words with mUnk_08 and mUnk_0c of UnkStruct_020f6224 in a struct with its own constructor, but then
 // UnkStruct_ov002_021208d0::func_v10 of code_020d1cec.cpp, the same inlined constructor, loses its match)
 void UnkStruct_0210aac8::func_v10() {
@@ -118,14 +118,13 @@ void UnkStruct_0210aac8::func_v10() {
     if ((data_ov002_0212c264 & 1) == 0) {
         data_ov002_0212c264 |= 1;
     }
-    b.mUnk_44 = func_ov002_0210ea5c((UnkStruct_0210cd90 *) data_ov002_021260e0, b.mUnk_54, &data_ov002_0212c268,
-                                    (s32) mUnk_20);
-    b.mUnk_40 = &data_ov002_0212c268;
+    b.mUnk_44 =
+        func_ov002_0210ea5c((UnkStruct_0210cd90 *) data_ov002_021260e0, b.mUnk_54, data_ov002_0212c268, (s32) mUnk_20);
+    b.mUnk_40 = data_ov002_0212c268;
     b.mUnk_48 = q->mUnk_02 + 0x20000000;
     func_ov002_020d2f70((s32) &b, 1);
 
-    struct Unkov002_0210adb0R *r =
-        (struct Unkov002_0210adb0R *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
+    struct Unkov002_0210adb0R *r = (struct Unkov002_0210adb0R *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
     data_020b617c.func_02021968(r->mUnk_00);
     data_020b617c.func_02021b1c(r->mUnk_02, 0);
     mUnk_1c = ((UnkStruct_020d3fe4 *) mUnk_14)->func_v11(-1);

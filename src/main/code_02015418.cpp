@@ -144,7 +144,6 @@ struct Unk02015614B {
     /* 10 */ u16 mUnk_10;
 };
 
-
 struct R6Pair_360 {
     s32 x;
     s32 y;
@@ -258,6 +257,7 @@ struct Unk0201582cZ {
 
 s32 MTX_Identity44_(...);
 
+// non-matching: regs, order: 16 words differ (first +0xc)
 void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v1;
     s32 v2;
@@ -284,7 +284,7 @@ void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     a0->mUnk_8c = sp5c.mUnk_08;
     a0->mUnk_90 = sp5c.mUnk_0c;
     a0->mUnk_94 = sp5c.mUnk_10;
-    ((s32 (*)(...)) MTX_Identity43_)(a0->mUnk_b8);
+    ((s32(*)(...)) MTX_Identity43_)(a0->mUnk_b8);
     func_02074c3c((struct Unk02074b2c_2 *) &sp5c, (const void *) a0->mUnk_b8);
     func_02074cc8(&sp5c, 0x7fff);
     MTX_Identity44_(sp1c);

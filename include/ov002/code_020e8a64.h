@@ -17,7 +17,6 @@ struct Unkov002_020f6224;
 struct Unkov002_020f7764Z;
 struct Unkov002_020f9ff8;
 struct Unkov002_020e8ef8;
-struct Unkov002_020e8ff8;
 struct Unk020bd31c;
 
 struct Unk02028fb4B {
@@ -34,14 +33,18 @@ struct Unk02028fb4 {
 
 class UnkStruct_020e8af0 : public UnkStruct_02120e4c {
 public:
+    UnkStruct_020e8af0();
     virtual void func_v0(UnkStruct_020d3fe4 *a1);
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(UnkStruct_020d3fe4 *a1);
+
+    /* 04 */ u8 pad_04[0xc];
 };
 
 class UnkStruct_020e8c68 : public UnkStruct_02120e4c {
 public:
+    UnkStruct_020e8c68();
     virtual void func_v0(UnkStruct_020d3fe4 *a1);
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
@@ -75,6 +78,7 @@ public:
 
 class UnkStruct_02121648 : public UnkStruct_020e8ff8 {
 public:
+    UnkStruct_02121648();
     virtual void func_v0();
     virtual void func_v1(s32 a1, void *a2);
     virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
@@ -84,36 +88,12 @@ public:
     virtual void func_v8();
 };
 
-class UnkStruct_ov002_020e8af0 {
-public:
-    UnkStruct_ov002_020e8af0();
-    /* 0 */ u8 pad_00[0x10];
-};
-
-class UnkStruct_ov002_020e8c68 {
-public:
-    UnkStruct_ov002_020e8c68();
-    /* 0 */ s32 mUnk_00;
-};
-
-struct Unkov002_020e8ff8 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x14];
-};
-
 struct Unkov002_020e8ef8 {
     Unkov002_020e8ef8();
     /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unkov002_020e8ff8 mUnk_04;
-    /* 030 */ u8 pad_30[0x554];
-    /* 584 */ struct Unkov002_020e8ff8 mUnk_584;
+    /* 004 */ UnkStruct_02121648 mUnk_04[0x20];
 };
 
 void func_ov002_020e8f30(struct Unkov002_020e8f30 *a0);
 void func_ov002_020e8f80(struct Unkov002_020e8ef8 *a0, struct Unk020bd31c *a1);
-struct Unkov002_020e8ff8 *func_ov002_020e8fa8(struct Unkov002_020e8ef8 *a0);
-void func_ov002_020e8ff8(struct Unkov002_020e8ff8 *a0);
+UnkStruct_02121648 *func_ov002_020e8fa8(struct Unkov002_020e8ef8 *a0);

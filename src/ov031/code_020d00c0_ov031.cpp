@@ -738,7 +738,8 @@ extern struct Unk020bd32c_19 data_020bd32c;
 extern u8 data_020bd3f4[];
 extern u8 data_ov031_020d0648[];
 
-u8 data_ov031_020d0648[24] = {0x63, 0x25, 0x30, 0x33, 0x64, 0x5f, 0x73, 0x74, 0x61, 0x72, 0x74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov031_020d0648[24] = {0x63, 0x25, 0x30, 0x33, 0x64, 0x5f, 0x73, 0x74, 0x61, 0x72, 0x74, 0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
 struct Ob31_ {
     s32 m0;
@@ -823,7 +824,8 @@ struct Unkov031_020d0354Z {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: order, sched: 7 words differ (first +0xf4): where the constants 2 and 7 are loaded between the two inits
+// non-matching: frame, order: 7 words differ (first +0xf4): where the constants 2 and 7 are loaded between the two
+// inits
 void func_ov031_020d0354(void) {
     u8 sp20[32];
     volatile struct Unkov031_020d0354Z sp4;
@@ -872,7 +874,6 @@ struct Unkov031_020d04ec {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
 };
-
 
 s32 func_ov031_020d04ec(struct Unkov031_020d04ec *a0) {
     s32 v1;

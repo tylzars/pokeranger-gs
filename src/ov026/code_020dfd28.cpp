@@ -55,7 +55,6 @@ struct Unkov026_020dfd88Z {
     /* 23c4 */ s32 mUnk_23c4;
 };
 
-
 void func_ov026_020dfd88(struct Unkov026_020dfd88Z *a0) {
     ((UnkStruct_02061d18 *) a0)->UnkStruct_02061d18::func_v5();
     func_0201831c(a0->mUnk_23c4);
@@ -66,10 +65,8 @@ struct Unkov026_020dfda4 {
     /* 23c4 */ struct Unk02018320 *mUnk_23c4;
 };
 
-s32 func_0206256c(...);
-
-void func_ov026_020dfda4(struct Unkov026_020dfda4 *a0) {
-    func_0206256c(a0);
+void func_ov026_020dfda4(struct Unkov026_020dfda4 *a0, s32 a1) {
+    ((UnkStruct_02061d18 *) a0)->UnkStruct_02061d18::func_v7(a1);
     func_02018320((struct Unk02018320_2 *) a0->mUnk_23c4);
 }
 
@@ -295,8 +292,6 @@ s32 func_020445fc(...);
 s32 func_ov026_020e0d40(...);
 
 typedef s32 (*FN)(...);
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 
 void UnkStruct_020dfbb0::func_v23() {

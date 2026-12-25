@@ -40,24 +40,6 @@ struct Unkov002_020d8794 {
 
 struct Unk020a1e78_40;
 extern struct Unk020a1e78_40 data_ov002_02121764;
-extern u8 data_ov002_021217b4[];
-
-struct Unkov002_020d8bd0B {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov002_020d8bd0C {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x18];
-};
 
 class UnkStruct_02121764 : public UnkStruct_02012764 {
 public:
@@ -73,8 +55,6 @@ public:
     virtual ~UnkStruct_021217b4();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
-
-    /* 14 */ u8 pad_14[0x18];
 };
 
 struct Unkov002_020ddf20B {

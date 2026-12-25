@@ -26,7 +26,7 @@ struct Unk0202f5f4 {
 struct Unk0202f070;
 struct Unk0202f5f4_2;
 struct Unk02023088_12;
-void func_0202e4d0(s32 a0, struct Unk0202e4d0 *a1);
+s32 func_0202e4d0(s32 a0, struct Unk0202e4d0 *a1);
 void func_0202f5f4(struct Unk0202f070 *a0, struct Unk0202f5f4_2 *a1, struct Unk02023088_12 *a2);
 struct Unk0202e8fcW;
 struct Unk0202ea08C;

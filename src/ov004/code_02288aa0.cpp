@@ -21,14 +21,8 @@ const u8 data_ov004_022afa84[16] = {0, 1, 1, 1, 1, 1, 0, 0, 0xd, 0, 0x3c, 0, 0xe
 char data_ov004_022b2240[20] = "char/jb4Error.nsc.l";
 u8 data_ov004_022b2254[4] = "%d";
 
-const struct Unkov004_022afa94 data_ov004_022afa94[7] = {
-    {0x62, 0x22},
-    {0x62, 0x22},
-    {0x3d, 0x22},
-    {0x65, 0x22},
-    {0x6c, 0x22},
-    {0x34, 0x22},
-    {0x4e, 0x22}};
+const struct Unkov004_022afa94 data_ov004_022afa94[7] = {{0x62, 0x22}, {0x62, 0x22}, {0x3d, 0x22}, {0x65, 0x22},
+                                                         {0x6c, 0x22}, {0x34, 0x22}, {0x4e, 0x22}};
 
 void func_ov004_02288aa0(void) {
     LoadFileToVram(data_ov004_022b2240, (void *) func_02075928);

@@ -380,8 +380,7 @@ void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     src.z = pz;
     MTX_Identity43_(mtx);
     angle <<= 0xc;
-    MTX_RotX43_(mtx, data_0209cb44[DEG_TO_ANGLE(angle) >> 4 << 1],
-                data_0209cb44[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
+    MTX_RotX43_(mtx, data_0209cb44[DEG_TO_ANGLE(angle) >> 4 << 1], data_0209cb44[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
     struct Vec3 *ps = &src;
     MTX_MultVec43(ps, (MtxFx43 *) mtx, &dst);
     s32 x, z, bx, by, ax, ay;

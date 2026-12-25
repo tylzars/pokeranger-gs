@@ -287,8 +287,6 @@ struct Unk020522c0 {
     /* 20 */ s32 mUnk_20;
 };
 
-extern struct Unk020a1e78_4 data_020a8264;
-
 UnkStruct_020522c0::UnkStruct_020522c0() {}
 
 UnkStruct_020522c0::~UnkStruct_020522c0() {}
@@ -349,10 +347,10 @@ void UnkStruct_020524c8::func_v2(s32 a1) {
     mUnk_04 = a1;
     mUnk_10 = 0;
     mUnk_14 = 0;
-    mUnk_18 = (struct Unk02052688A *) func_02094f20(a1, 8, 0, (s32 (*)(...)) func_020525fc, 0);
+    mUnk_18 = (struct Unk02052688A *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
     mUnk_1c = (s32 *) func_02001180(a1 << 2);
-    mUnk_20 = (struct Unk02052688B *) func_02094f20(a1, 0x10, 0, (s32 (*)(...)) func_02052600, 0);
-    mUnk_24 = (struct Unk02052688A *) func_02094f20(a1, 8, 0, (s32 (*)(...)) func_020525fc, 0);
+    mUnk_20 = (struct Unk02052688B *) func_02094f20(a1, 0x10, 0, (s32(*)(...)) func_02052600, 0);
+    mUnk_24 = (struct Unk02052688A *) func_02094f20(a1, 8, 0, (s32(*)(...)) func_020525fc, 0);
 }
 
 void func_020525fc(void) {}

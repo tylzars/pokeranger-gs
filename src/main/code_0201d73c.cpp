@@ -456,7 +456,6 @@ struct Unk020aa7d4_3 {
     /* 06 */ u8 pad_06[0x2];
 };
 
-
 static inline s32 GetObjCharVramMode() {
     return (s32) (*(volatile u32 *) 0x4000000 & 0x300010);
 }
@@ -503,7 +502,6 @@ void func_0201dd18(struct Unk0201dd18 *a0) {
                   (void *) a0->mUnk_538);
 }
 
-// non-matching: regs: 7 words differ (first +0x14)
 void func_0201de40(struct Unk02006d08_2 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     s32 type;
     s32 base;
@@ -532,7 +530,7 @@ void func_0201de40(struct Unk02006d08_2 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16
     }
     for (i = 0; i < h; i++) {
         NNS_GfdRegisterNewVramTransferTask(type, (y + i << 6) + (x << 1),
-                                                           (void *) (base + ((a2 + i << 6) + (a1 * 0x2))), a3 * 2);
+                                           (void *) (base + ((a2 + i << 6) + (a1 * 0x2))), a3 * 2);
     }
 }
 

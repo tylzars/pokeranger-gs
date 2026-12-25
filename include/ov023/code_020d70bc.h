@@ -48,6 +48,8 @@ public:
 
 class UnkStruct_020d929c {
 public:
+    UnkStruct_020d929c() : mUnk_04(0), mUnk_20(0) {}
+    void func_ov023_020d734c(struct Unkov023_020d734cB *a1);
     virtual void func_v0(struct Unkov023_020d7374B *a1);
 
     /* 04 */ struct Unkov023_020d69ec *mUnk_04;

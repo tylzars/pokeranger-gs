@@ -399,8 +399,6 @@ struct Unk0203d128E {
     /* 00 */ struct Unk0203d128I mUnk_00[8];
 };
 
-s32 func_02029288(...);
-
 UnkStruct_0203c7f8::~UnkStruct_0203c7f8() {}
 
 struct Unk02009064_14 {
@@ -608,7 +606,8 @@ s32 UnkStruct_0203d4c0::func_v2() {
     return mUnk_1c;
 }
 
-// non-matching: size: 8 bytes smaller (0x260 vs 0x268); str r1 of mUnk_68 to mUnk_3c vs a second ldr of mUnk_68; mulne r0, r2, r0 vs mulne r1, r0, r2 at the end
+// non-matching: size: 8 bytes smaller (0x260 vs 0x268); str r1 of mUnk_68 to mUnk_3c vs a second ldr of mUnk_68; mulne
+// r0, r2, r0 vs mulne r1, r0, r2 at the end
 static inline void CopyPt_i(Unk020031ac *d, const Unk020031ac *s) {
     d->mUnk_00 = s->mUnk_00;
     d->mUnk_04 = s->mUnk_04;

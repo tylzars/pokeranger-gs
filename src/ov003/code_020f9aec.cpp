@@ -1,4 +1,5 @@
 #include "ov003/code_020f9aec.h"
+#include "ov003/code_020fa7c8.h"
 #include "main/code_0200da64.h"
 #include "main/code_0200e724.h"
 #include "main/code_0200fbcc.h"
@@ -184,7 +185,8 @@ void func_ov003_020f9fd4(UnkStruct_020f9344 *a0, struct Unkov003_020f93e4Y *a1) 
             UnkStruct_020103f4 *k;
             s32 h;
 
-            b2 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
+            b2 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc,
+                                                       f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
             func_02010668(func_ov003_020f9fd4_inline(a0, i + 4), b2, 0);
             func_ov003_020f9fd4_inline(a0, i + 4)->func_v5(1, 1);
             func_ov003_020f9fd4_inline(a0, i + 4)->func_v9((0xd0 - i * 24) << 12, (0x54 - i) << 12);
@@ -194,7 +196,8 @@ void func_ov003_020f9fd4(UnkStruct_020f9344 *a0, struct Unkov003_020f93e4Y *a1) 
             if (e->mUnk_1e6 == 0x68) {
                 func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(a0, i + 4), 0x2000);
             }
-            b2 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18dc, 1, 0x45);
+            b2 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18dc, 1,
+                                                       0x45);
             func_02010668(func_ov003_020f9fd4_inline(a0, i + 12), b2, 0);
             func_ov003_020f9fd4_inline(a0, i + 12)->func_v5(1, 1);
             k = func_ov003_020f9fd4_inline(a0, i + 12);
@@ -248,8 +251,4 @@ s32 UnkStruct_0211c1f8::func_v5() {
 
 UnkStruct_020f9344::~UnkStruct_020f9344() {}
 
-extern u8 data_ov003_0211c304[];
-
-UnkStruct_ov003_020fa7b8::UnkStruct_ov003_020fa7b8() {
-    *(void **) this = data_ov003_0211c304;
-}
+UnkStruct_020fa7b8::UnkStruct_020fa7b8() {}

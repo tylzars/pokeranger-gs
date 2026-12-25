@@ -37,7 +37,6 @@ s32 MI_CpuFill8();
 void func_ov004_0226f1b0(s32 a0) {
     s32 v1;
     s32 v2;
-    u32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -54,6 +53,7 @@ void func_ov004_0226f1b0(s32 a0) {
     s32 v17;
     s32 v18;
     s32 v19;
+    u32 v3;
     s32 v20;
     s32 v21;
     s32 v22;
@@ -291,8 +291,8 @@ s32 func_ov004_0226f680(s32 a0, struct Unkov004_0226f680 *a1) {
 // non-matching: size: 4 bytes larger (0xa8 vs 0xa4); 10 words differ (first +0x30)
 s32 func_ov004_0226f71c(struct Unkov004_0226f680 *a0) {
     struct Unkov004_0226f680 *v1;
-    s32 v2;
     struct Unkov004_0226f680 *v3;
+    s32 v2;
     s32 v4;
 
     v1 = a0;

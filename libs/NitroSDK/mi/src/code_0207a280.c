@@ -257,7 +257,8 @@ l8:;
     return v2;
 }
 
-// non-matching: size, frame: 8 bytes larger (0x174 vs 0x16c); sub sp vs no sub sp; ldr r3 from [r0, #20] at +0x4 vs ldr r3 from [r0]; beq at +0x34 vs at +0x2c
+// non-matching: size, frame: 8 bytes larger (0x174 vs 0x16c); sub sp vs no sub sp; ldr r3 from [r0, #20] at +0x4 vs ldr
+// r3 from [r0]; beq at +0x34 vs at +0x2c
 s32 func_0207a570(u8 *a0, void *param_2, s32 a2) {
     struct Unk0207a2f0_3 *q = (struct Unk0207a2f0_3 *) a0;
     u8 *a1 = (u8 *) param_2;
@@ -351,4 +352,3 @@ end:
     q->mUnk_18 = w;
     return n;
 }
-

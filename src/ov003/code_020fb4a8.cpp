@@ -948,7 +948,8 @@ void func_ov003_020fb6d0(struct Unkov003_020fb6d0 *a0) {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_88, GetObjCharVramMode(), (struct Unk0200b91c *) pD, (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_88, GetObjCharVramMode(), (struct Unk0200b91c *) pD,
+                  (void *) &sp0);
 }
 
 UnkStruct_020fb070::~UnkStruct_020fb070() {}
@@ -1027,7 +1028,8 @@ s32 func_ov003_020fb8a8(UnkStruct_020fb758 *a0, struct Unkov003_020d2284 *a1, s3
     data_020aa19c.func_02001d9c();
     switch (a0->mUnk_04) {
         case 0:
-            if (func_ov003_020fb8a8_inline((struct Unk0200ac1c *) &a0->mUnk_1c) && func_ov003_020fb8a8_inline2((struct Unk0200ac1c *) &a0->mUnk_1c)) {
+            if (func_ov003_020fb8a8_inline((struct Unk0200ac1c *) &a0->mUnk_1c) &&
+                func_ov003_020fb8a8_inline2((struct Unk0200ac1c *) &a0->mUnk_1c)) {
                 a0->func_ov003_020fb8a8_inline(1);
             }
         case 1:
@@ -1330,7 +1332,8 @@ void func_ov003_020fbef0(struct Unkov003_020fbef0 *a0) {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_94, GetObjCharVramMode(), (struct Unk0200b91c *) pD, (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_94, GetObjCharVramMode(), (struct Unk0200b91c *) pD,
+                  (void *) &sp0);
 }
 
 UnkStruct_020fb758::~UnkStruct_020fb758() {}

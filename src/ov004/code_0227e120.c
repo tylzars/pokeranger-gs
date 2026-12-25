@@ -165,8 +165,8 @@ static inline void func_ov004_0227e2c4_inline(struct Unkov004_0227e2c4Z_2 *a0) {
     a0->mUnk_06 = 0x12;
 }
 
-// non-matching: sched: mov r3, #17 and the strh of 0 to b28.mUnk_06 and b28.mUnk_00 come in another order around the two
-// mov of the call arguments; 5 words differ (first +0x14). The twin func_ov011_02143664 has the same note
+// non-matching: sched: mov r3, #17 and the strh of 0 to b28.mUnk_06 and b28.mUnk_00 come in another order around the
+// two mov of the call arguments; 5 words differ (first +0x14).
 void func_ov004_0227e2c4(void) {
     struct Unkov004_022f199c_2 *v2;
     s32 v3;
@@ -226,8 +226,10 @@ void func_ov004_0227e2c4(void) {
     do {
         v16 = *v13;
         v13++;
-        (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_fc[v17] = ((s32(*)()) CreateOamRangeFromNceImage)(v14, v16, 1);
-        _Z19func_ov004_02296150P8OamRangeijj((*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_fc[v17], -1, 0x200, v15);
+        (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_fc[v17] =
+            ((s32(*)()) CreateOamRangeFromNceImage)(v14, v16, 1);
+        _Z19func_ov004_02296150P8OamRangeijj((*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_fc[v17], -1, 0x200,
+                                             v15);
         _Z19func_ov004_02296364P8OamRangeij((*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_fc[v17], -1, 3);
         v17++;
     } while (v17 < 2);
@@ -237,20 +239,23 @@ void func_ov004_0227e2c4(void) {
         v18 = 0;
         v19 = 0;
         do {
-            (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_00[v17].mUnk_00[v18] = _Z19func_ov004_02296af4iiiiPii(0, 0x1c, 2, 0, &b24, 0);
+            (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_00[v17].mUnk_00[v18] =
+                _Z19func_ov004_02296af4iiiiPii(0, 0x1c, 2, 0, &b24, 0);
             v20 = v19;
             b28.mUnk_00 = 0;
             v21 = 0;
             do {
                 b20.mUnk_00 = data_ov004_022b1b7c[v17][v20];
-                _Z19func_ov004_0229701ciiiiiiii((*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_00[v17].mUnk_00[v18], b28.mUnk_00,
-                                    b28.mUnk_02, b28.mUnk_04, b28.mUnk_06, 2, 0x480, &b20);
+                _Z19func_ov004_0229701ciiiiiiii(
+                    (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_00[v17].mUnk_00[v18], b28.mUnk_00,
+                    b28.mUnk_02, b28.mUnk_04, b28.mUnk_06, 2, 0x480, &b20);
                 v21++;
                 v20++;
                 b28.mUnk_00 = b28.mUnk_00 + 0x12;
             } while (v21 < 0xc);
             if (v17 == 0) {
-                (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_104[v18] = (_Z19func_ov004_02295f60jii(0, b24, 1));
+                (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_104[v18] =
+                    (_Z19func_ov004_02295f60jii(0, b24, 1));
             }
             v19 += 0xc;
             v18++;
@@ -260,6 +265,7 @@ void func_ov004_0227e2c4(void) {
     (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_114 = ((s32(*)()) CreateOamRangeFromNceImage)(0, 0x40, 1);
     _Z19func_ov004_02296150P8OamRangeijj((*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_114, -1, 0x200, 0);
     _Z19func_ov004_02296364P8OamRangeij((*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_114, -1, 2);
-    (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_118 = _Z19func_ov004_022988b4iiii(0, _Z19func_ov004_0227e6b4P9TaskEntryPv, 0, 0x78);
+    (*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_118 =
+        _Z19func_ov004_022988b4iiii(0, _Z19func_ov004_0227e6b4P9TaskEntryPv, 0, 0x78);
     _Z19func_ov004_0227f360jij((*(struct Unkov004_022f199c_2 **) &gEditKeyboard)->mUnk_11d, 0, 0xc0);
 }

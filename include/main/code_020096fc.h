@@ -67,13 +67,13 @@ public:
     /* 0 */ s32 mUnk_00;
 };
 
-extern s32 (*data_020a2144[])(...);
-extern s32 (*data_020a2154[])(...);
-extern s32 (*data_020a216c[])(...);
-extern s32 (*data_020a2174[])(...);
-extern s32 (*data_020a217c[])(...);
-extern s32 (*data_020a21bc[])(...);
-extern s32 (*data_020a21dc[])(...);
+extern s32 (*data_020a2144[4])(...);
+extern s32 (*data_020a2154[6])(...);
+extern s32 (*data_020a216c[2])(...);
+extern s32 (*data_020a2174[2])(...);
+extern s32 (*data_020a217c[16])(...);
+extern s32 (*data_020a21bc[8])(...);
+extern s32 (*data_020a21dc[24])(...);
 extern struct Unk020ab014 data_020ab014;
 extern struct Unk020ab234 data_020ab234;
 

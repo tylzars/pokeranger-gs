@@ -7,7 +7,7 @@ void func_ov027_020d15c8(s32 a0, s32 a1);
 
 void func_ov027_020d1600(void) {
     data_ov027_020eac94.mUnk_04 = 1;
-    if (func_0206797c(4, (s32 (*)()) func_ov027_020d15c8, 0) != 1) {
+    if (func_0206797c(4, (s32(*)()) func_ov027_020d15c8, 0) != 1) {
         func_020793c0();
     }
 }

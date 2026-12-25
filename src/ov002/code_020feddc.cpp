@@ -70,8 +70,10 @@ struct Unkov002_020feddc_109 {
     /* 18 */ s32 mUnk_18;
 };
 
-const s32 data_ov002_0211fae8[18] = {0x41f, 0x422, 0x411, 0x423, 0x412, 0x418, 0x424, 0x424, 0x424, 0x414, 0x41c, 0x41d, 0x41e, 0x419, 0x415, 0x421, 0x413, 0x420};
+const s32 data_ov002_0211fae8[18] = {0x41f, 0x422, 0x411, 0x423, 0x412, 0x418, 0x424, 0x424, 0x424,
+                                     0x414, 0x41c, 0x41d, 0x41e, 0x419, 0x415, 0x421, 0x413, 0x420};
 
+// non-matching: frame, regs, order: 61 words differ (first +0x10)
 s32 func_ov002_020feddc(s32 a0, struct Unkov002_020feddc_109 a1) {
     struct Unkov002_020feddcX *v1;
     s32 v2;
@@ -110,7 +112,7 @@ s32 func_ov002_020feddc(s32 a0, struct Unkov002_020feddc_109 a1) {
     for (v12 = 0; v12 < v11; v12++) {
         v19 = v4;
         v20 = (Unkov002_020feddcU *) (((UnkVirtuals *) v19)->func_v11(v12));
-        if ((u32)(v20->mUnk_04 << 0x1f) >> 0x1f != 0 && (v11 <= 1 || (&v4->mUnk_1000)->mUnk_f30 == v20->mUnk_884)) {
+        if ((u32) (v20->mUnk_04 << 0x1f) >> 0x1f != 0 && (v11 <= 1 || (&v4->mUnk_1000)->mUnk_f30 == v20->mUnk_884)) {
             v21 = (Unkov002_020feddcT *) (((UnkVirtuals *) v20)->func_v11());
             if (v8 <= 0 || func_02003108(v21->mUnk_00 - a1.mUnk_14->mUnk_00, v21->mUnk_04 - v7->mUnk_04) <= v8) {
                 v22 = (Unkov002_020feddcS *) (((UnkVirtuals *) v20)->func_v11());
@@ -131,7 +133,10 @@ s32 func_ov002_020feddc(s32 a0, struct Unkov002_020feddc_109 a1) {
                     sp20.mUnk_00 = (((s16 *) &data_0209cb44)[(v3 >> 4 << 1) + 1]);
                     sp20.mUnk_04 = (((s16 *) &data_0209cb44)[v3 >> 4 << 1]);
                     v26 = func_0200316c((struct Unk0200316cB *) &sp20, (struct Unk0200316cB *) &sp28);
-                    if (v26 != 0 && (s32)((((s64)v26 << 0xc) / (s64)v25)) > (((s16 *) &data_0209cb44)[((u16)(((a1.mUnk_10 >> 1) << 0x10) / 0x168) >> 4 << 1) + 1]) && v25 < v9) {
+                    if (v26 != 0 &&
+                        (s32) ((((s64) v26 << 0xc) / (s64) v25)) >
+                            (((s16 *) &data_0209cb44)[((u16) (((a1.mUnk_10 >> 1) << 0x10) / 0x168) >> 4 << 1) + 1]) &&
+                        v25 < v9) {
                         v9 = v25;
                         v10 = v12;
                     }
@@ -650,10 +655,13 @@ struct Unkov002_020ff014Z {
 s32 func_ov002_020ff014(struct Unk020108b8_6 *a0, s32 a1, s32 a2, u8 *a3, s32 a4) {
     struct Unkov002_020ff014Z *v1 __attribute__((aligned(4)));
 
-    struct R6Pair { s32 x; s32 y; };
+    struct R6Pair {
+        s32 x;
+        s32 y;
+    };
     v1 = (Unkov002_020ff014Z *) (((UnkVirtuals *) a0)->func_v11());
     R6Pair sp10 = *(R6Pair *) &v1->mUnk_00;
-    return ((s32 (*)(...)) func_ov002_020feddc)(a0, sp10, a0->mUnk_124, a1, a2, a3, a4);
+    return ((s32(*)(...)) func_ov002_020feddc)(a0, sp10, a0->mUnk_124, a1, a2, a3, a4);
 }
 
 struct Unkov002_020ff078 {

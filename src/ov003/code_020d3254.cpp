@@ -1222,7 +1222,6 @@ struct Unkov003_020feb94B_5 {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-
 void func_ov003_020d3394(struct Unkov003_020d3394_2 *a0) {
     s32 v1;
     s32 v2;
@@ -1378,7 +1377,8 @@ void UnkStruct_ov003_0211aa30::func_ov003_020d3754(s32 a1) {
 void func_ov003_020d37a4(struct Unkov003_020d2284 *a0, s32 a1, void *a2) {
     struct Unkov003_020f0b38 *v1;
 
-    v1 = (struct Unkov003_020f0b38 *) func_ov003_020f360c((UnkStruct_0211d438 *) data_ov003_0211e224.mUnk_08, (struct Unkov003_020f360cZ *) a1, (UnkStruct_020edb9c *) a2);
+    v1 = (struct Unkov003_020f0b38 *) func_ov003_020f360c((UnkStruct_0211d438 *) data_ov003_0211e224.mUnk_08,
+                                                          (struct Unkov003_020f360cZ *) a1, (UnkStruct_020edb9c *) a2);
     if (v1->mUnk_1ea != 0) {
         return;
     }
@@ -1652,6 +1652,7 @@ struct Unkov003_020d3ca4X {
 };
 
 s32 func_ov003_020d3ca4(struct Unkov003_020d2284 *a0) {
+    struct Unkov003_020d3ca4Z *k;
     s32 v5;
     s32 *v2;
     s32 v3;
@@ -1659,9 +1660,11 @@ s32 func_ov003_020d3ca4(struct Unkov003_020d2284 *a0) {
     s32 v1;
     s32 v6;
 
-    if (func_ov003_020d4088((struct Unkov003_020d4088Y *) a0) != 0 || (s32) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0) == 0) {
+    if (func_ov003_020d4088((struct Unkov003_020d4088Y *) a0) != 0 ||
+        (s32) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0) == 0) {
         return 0;
     }
+    k = (struct Unkov003_020d3ca4Z *) &data_020b797c;
     if (((*(struct Unkov003_020d3ca4Y *) &data_020b7a7c).mUnk_42 & 3) != 0) {
         return 0;
     }
@@ -1679,7 +1682,7 @@ s32 func_ov003_020d3ca4(struct Unkov003_020d2284 *a0) {
         v3 = 0;
         break;
     }
-    v4 = (*(struct Unkov003_020d3ca4Z *) &data_020b797c).mUnk_8a;
+    v4 = k->mUnk_8a;
     if ((u32) v4 < 7) {
         return 0;
     }
@@ -1789,7 +1792,6 @@ struct Unk020b7ad8_3 {
     /* 36 */ u8 pad_36[0x2];
     /* 38 */ s32 mUnk_38[1];
 };
-
 
 s32 func_ov003_020d3d80(struct Unkov003_020d2a30_22 *a0, s32 a1) {
     s32 v1;

@@ -130,7 +130,6 @@ struct Unkov002_020e9fd8Z {
     /* 04 */ s32 mUnk_04;
 };
 
-
 struct Unkov002_020e9fd8Dir {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -165,8 +164,8 @@ void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct Unkov002_020e98a4_
         v17 = (s32) (((s64) v15 * v16 + 0x800) >> 12);
         sp8.mUnk_00 = a1->mUnk_00 + v14;
         sp8.mUnk_04 = a1->mUnk_04 + v17;
-        if (func_ov002_020eaec8((s32) &data_ov002_0212981c, (struct Unkov002_020eaec8Z *) a1, (struct Unkov002_020eaec8Y *) &sp8,
-                                                (s32) a0->mUnk_140, (s32) 0, (s32) 1) == 0) {
+        if (func_ov002_020eaec8((s32) &data_ov002_0212981c, (struct Unkov002_020eaec8Z *) a1,
+                                (struct Unkov002_020eaec8Y *) &sp8, (s32) a0->mUnk_140, (s32) 0, (s32) 1) == 0) {
             a0->mUnk_124 = v14;
             a0->mUnk_128 = v17;
             return;
@@ -335,7 +334,10 @@ struct Own54c {
     u8 pad_2c[8];
     struct Slot54c mUnk_34[8];
 };
-// non-matching: regs: 6 words differ (first +0xd0)
+static inline struct Obj54c *func_ov002_020ea54c_inline(struct Snd54c *a0) {
+    return a0->mUnk_804;
+}
+
 void func_ov002_020ea54c(s32 a0, s32 a1) {
     struct Own54c *o = (struct Own54c *) a0;
     struct Snd54c *s = (struct Snd54c *) a1;
@@ -345,7 +347,7 @@ void func_ov002_020ea54c(s32 a0, s32 a1) {
             break;
         }
     }
-    struct Obj54c *p = s->mUnk_804;
+    struct Obj54c *p = func_ov002_020ea54c_inline(s);
     if (p != 0) {
         ((UnkVirtuals *) p)->func_v2();
         s->mUnk_804 = 0;
@@ -433,7 +435,7 @@ s32 UnkStruct_0210b420::func_v8() {
 
     mUnk_28 = 0;
     mUnk_14 = 0;
-    v1 = func_02001164(0x864);
+    v1 = operator new(0x864);
     if (v1 == 0) {
         return;
     }

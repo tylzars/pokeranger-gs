@@ -17,7 +17,6 @@
 
 inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
 
-
 struct Unk020126e4B_4 {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
@@ -436,7 +435,6 @@ struct Unk0205651cW {
     /* 198 */ struct Unk0205651cX *mUnk_198;
 };
 
-
 void func_0205651c(struct Unk0205651cW *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -523,7 +521,8 @@ void func_020565c4(s32 a0, struct Unkov003_0211e4dc_54 *a1) {
 
     v1 = (struct Unk02056878_2 *) func_020567c0(
         (s32) ((struct Unk020b7c7c_4 *) &data_020bd2c4),
-        (s32) (((struct Unk020567a0 * (*) (...)) func_020567a0)(((struct Unk020b7c7c_4 *) &data_020bd2c4), a0, 1)->mUnk_06));
+        (s32) (((struct Unk020567a0 * (*) (...)) func_020567a0)(((struct Unk020b7c7c_4 *) &data_020bd2c4), a0, 1)
+                   ->mUnk_06));
     v2 = v1;
     if (v2) {
         v1 = (Unk02056878_2 *) (v2->mUnk_12);

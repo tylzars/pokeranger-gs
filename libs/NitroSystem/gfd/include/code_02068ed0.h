@@ -16,7 +16,7 @@ struct Unk02069170 {
     /* c */ s32 mUnk_0c;
 };
 
-extern s32 (*data_0209c900[])(...);
+extern s32 (*data_0209c900[36])(...);
 
 void func_02068ed0(void *a0, s32 a1, s32 a2);
 void func_02068efc(void *a0, s32 a1, s32 a2);

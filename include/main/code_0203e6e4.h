@@ -137,7 +137,7 @@ public:
 
 class UnkStruct_020a91cc : public UnkStruct_020a2738 {
 public:
-    virtual ~UnkStruct_020a91cc();
+    virtual ~UnkStruct_020a91cc() {}
     virtual s32 func_v2();
     virtual s32 func_v13();
 };
@@ -1420,7 +1420,6 @@ struct Unkov002_02117a58Z {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-extern u8 data_020a920c[];
 extern struct Unk0200ce64 data_020ab4a0;
 
 void func_0203e6e4(s32 a0);

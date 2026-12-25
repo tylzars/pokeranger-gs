@@ -282,7 +282,6 @@ struct Unkov003_021041f8W {
     /* e5c */ s32 mUnk_e5c;
 };
 
-
 s32 func_ov003_021041f8(struct Unkov003_021041f8Z *a0) {
     u16 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -297,7 +296,7 @@ s32 func_ov003_021041f8(struct Unkov003_021041f8Z *a0) {
     if (v3) {
         v2 = (*v3)->mUnk_54(v3) + 1;
     }
-    ((void(*)(...)) func_ov003_021120fc)((s32) data_ov003_02123148->mUnk_e5c, sp4, v1, v2);
+    ((void (*)(...)) func_ov003_021120fc)((s32) data_ov003_02123148->mUnk_e5c, sp4, v1, v2);
     return 0;
 }
 
@@ -405,7 +404,7 @@ s32 func_ov003_02104340(struct Unkov003_02104340Z *a0) {
         v7 = (*v8)->mUnk_54(v8) + 1;
     }
     v10 = (s32) data_ov003_02123148->mUnk_e5c;
-    ((void(*)(...)) func_ov003_021120fc)(v10, sp20, v6, v7);
+    ((void (*)(...)) func_ov003_021120fc)(v10, sp20, v6, v7);
     func_ov003_02112160(v10, v1, sp20, sp18, v5, v2, v7, v6);
     return 0;
 }

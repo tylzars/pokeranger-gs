@@ -18,13 +18,7 @@
 #include "main/code_0204f000.h"
 #include "main/code_02022580.h"
 
-
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
-extern u8 data_ov023_020d9184[];
-extern u8 data_ov023_020d91b8[];
-extern u8 data_ov023_020d9234[];
 s32 func_0204f158(...);
 s32 func_ov023_020d7564(...);
 
@@ -140,7 +134,6 @@ struct Unkov023_020d6990C {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-
 void func_ov023_020d6990(struct Unkov023_020d6990 *a0) {
     struct Unkov023_020d6990C **v1;
 
@@ -158,7 +151,7 @@ void func_ov023_020d6990(struct Unkov023_020d6990 *a0) {
     func_ov023_020d76e4(a0->mUnk_918);
 }
 
-// non-matching: size: 4 bytes larger (0x19c vs 0x198); the flag at data_ov023_020da470+0x860 is read and compared after
+// non-matching: regs, sched: the flag at data_ov023_020da470+0x860 is read and compared after
 // the subtraction instead of before, so the v6 >= 0 arm is not predicated
 void func_ov023_020d69ec(struct Unkov023_020d69ec *a0, struct Unkov023_020d7374Y *a1) {
     Unk020031ac *v1;
@@ -620,7 +613,8 @@ void func_ov023_020d6eec(s32 a0, s32 a1, s32 a2) {
     *(s32 *) ((u8 *) a0 + 0x1e4) = 0x7000;
     *(s32 *) ((u8 *) a0 + 0x128) = 1;
     *(s32 *) ((u8 *) a0 + 0x130) = 0x100;
-    func_0204f230((UnkStruct_0204f158 *) (a0 + 0x340), (s32) ((u8 *) &data_ov023_020dac84), (struct Unk0204f230 *) a0, (s32) 0, (s32) 0, (s32) 0x20000);
+    func_0204f230((UnkStruct_0204f158 *) (a0 + 0x340), (s32) ((u8 *) &data_ov023_020dac84), (struct Unk0204f230 *) a0,
+                  (s32) 0, (s32) 0, (s32) 0x20000);
     for (s32 i = 0; i < 2; i++) {
         struct El1d4_ *p = Get_((struct El1d4_ *) (a0 + 0x344), i);
         p->mUnk_128 = 1;
@@ -630,7 +624,6 @@ void func_ov023_020d6eec(s32 a0, s32 a1, s32 a2) {
     *(s32 *) ((u8 *) a0 + 0x870) = 0x101;
     func_ov023_020d765c((struct Unkov023_020d765c *) (a0 + 0x918), (struct Unk0204f230 *) a0, 0x101);
 }
-
 
 void func_ov023_020d7030(struct Unkov023_020d6758 *a0) {
     s32 v1;

@@ -18,7 +18,8 @@ s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 
     struct Unkov004_02298de8 *v2;
     s32 v3;
 
-    if (func_ov004_0229c5e8((struct Unkov004_022f29a8 *) data_ov004_022f2a5c, (struct Unkov004_022f29a8 *) data_ov004_022f2a68) == 0) {
+    if (func_ov004_0229c5e8((struct Unkov004_022f29a8 *) data_ov004_022f2a5c,
+                            (struct Unkov004_022f29a8 *) data_ov004_022f2a68) == 0) {
         data_ov004_022f2990 = 8;
         return 0;
     }
@@ -150,7 +151,8 @@ s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2) {
         return 0;
     }
     v8[func_ov004_0229c068((struct Unkov004_022f29a8 *) v8, v3, v6)] = 0;
-    if (func_ov004_0229c9f4((struct Unkov004_0229cd9c **) &v1, (struct Unkov004_02298de8 **) &v2, (u8 *) data_ov004_022b002c, (u8 *) v5, v4, 0) == 0) {
+    if (func_ov004_0229c9f4((struct Unkov004_0229cd9c **) &v1, (struct Unkov004_02298de8 **) &v2,
+                            (u8 *) data_ov004_022b002c, (u8 *) v5, v4, 0) == 0) {
         data_ov004_022f2994(v8);
         data_ov004_022f2994(v7);
         data_ov004_022f2994(v5);
@@ -340,8 +342,7 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
                                 if (v14 == 0xa) {
                                     if (v8 == 5) {
                                         v22 = v5 - 1 - v9;
-                                        if (v22 <= 8 &&
-                                            (v23 = func_ov004_0229d7ac(&v13[v9], v22)) >= 0) {
+                                        if (v22 <= 8 && (v23 = func_ov004_0229d7ac(&v13[v9], v22)) >= 0) {
                                             v11->mUnk_ac = v23;
                                             goto l79;
                                         }
@@ -411,8 +412,7 @@ s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
                                         break;
                                     case 5:
                                         v20 = v5 - v9;
-                                        if (v20 <= 8 &&
-                                            (v21 = func_ov004_0229d7ac(&v13[v9], v20)) >= 0) {
+                                        if (v20 <= 8 && (v21 = func_ov004_0229d7ac(&v13[v9], v20)) >= 0) {
                                             v11->mUnk_ac = v21;
                                         } else {
                                             return v2;

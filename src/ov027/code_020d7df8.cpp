@@ -61,9 +61,10 @@ struct Unkov027_020eacbc_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-
 s32 data_ov027_020eaa1c[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
-struct Unkov027_020d8940Y data_ov027_020eaa34[11] = {{1, {0x51, 0}}, {0x52, {0xa1, 0}}, {0xa2, {0xdf, 0}}, {0xe1, {0x11, 1}}, {0x121, {0x5e, 1}}, {0x15f, {0x9e, 1}}, {0x1a9, {0xdd, 1}}, {0, {0, 0}}, {0, {0, 0}}, {0, {0, 0}}, {0, {0, 0}}};
+struct Unkov027_020d8940Y data_ov027_020eaa34[11] = {
+    {1, {0x51, 0}},     {0x52, {0xa1, 0}}, {0xa2, {0xdf, 0}}, {0xe1, {0x11, 1}}, {0x121, {0x5e, 1}}, {0x15f, {0x9e, 1}},
+    {0x1a9, {0xdd, 1}}, {0, {0, 0}},       {0, {0, 0}},       {0, {0, 0}},       {0, {0, 0}}};
 
 // non-matching: size: 64 bytes larger (0x1a0 vs 0x160); 36 words differ (first +0x98)
 s32 func_ov027_020d7e38(struct Unkov027_020d7e38 *a0) {

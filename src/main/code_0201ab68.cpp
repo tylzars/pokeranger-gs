@@ -40,9 +40,13 @@ void func_0201ab94(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         *(s32 *) ((u8 *) v1 + 0x18) = a0;
     }
     if (*(s32 *) ((u8 *) v1 + 0x40) == 0) {
-        *(s32 *) ((u8 *) v1 + 0x34) = (s32) func_02018bdc(*(struct Unk02018650X **) ((u8 *) v1 + 0x30), *(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x2c) + 0x2c), a1, (struct Unk02018a3c *) (v1 + 0x14), a2);
+        *(s32 *) ((u8 *) v1 + 0x34) = (s32) func_02018bdc(*(struct Unk02018650X **) ((u8 *) v1 + 0x30),
+                                                          *(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x2c) + 0x2c), a1,
+                                                          (struct Unk02018a3c *) (v1 + 0x14), a2);
     } else {
-        *(s32 *) ((u8 *) v1 + 0x34) = (s32) func_02018a3c(*(struct Unk02018650X **) ((u8 *) v1 + 0x30), *(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x2c) + 0x2c), a1, (struct Unk02018a3c *) (v1 + 0x14), a2);
+        *(s32 *) ((u8 *) v1 + 0x34) = (s32) func_02018a3c(*(struct Unk02018650X **) ((u8 *) v1 + 0x30),
+                                                          *(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x2c) + 0x2c), a1,
+                                                          (struct Unk02018a3c *) (v1 + 0x14), a2);
     }
 }
 
@@ -313,6 +317,7 @@ struct Unk0201af9cZ {
     /* 04 */ s32 mUnk_04;
 };
 
+// non-matching: regs, order: 9 words differ (first +0x18)
 void func_0201af9c(struct Unk0201af9c *a0, s32 a1, struct Unk020aa7d4_4 *a2) {
     s32 v1;
     s32 v2;
@@ -662,7 +667,8 @@ struct Unk0201b624Y {
     /* fc */ s32 mUnk_fc;
 };
 
-void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13) {
+void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                   s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13) {
     s32 v1 __attribute__((aligned(4)));
     s32 v3;
     s32 v4;

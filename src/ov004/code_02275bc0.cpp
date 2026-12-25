@@ -233,8 +233,7 @@ s32 func_ov004_02275e44(void) {
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_00 = v4;
             func_ov004_02276018();
             func_ov004_02275af4((struct Unkov004_02275b58_3 *) v5, v6, 1, (u16) v7);
-            func_ov004_0226f7c0((*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_14,
-                                                1);
+            func_ov004_0226f7c0((*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_14, 1);
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_10 = 1;
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_00 = 0;
             return 2;
@@ -416,7 +415,8 @@ s32 func_ov004_02276300(void) {
 s32 func_ov004_02276378(char *a0, s32 a1) {
     s32 v1;
 
-    if (func_ov004_02273904((void *(*)(char *, s32)) func_ov004_02275a74, (void (*)(char *, void *, s32)) func_ov004_02275ab8) == 0) {
+    if (func_ov004_02273904((void *(*) (char *, s32)) func_ov004_02275a74,
+                            (void (*)(char *, void *, s32)) func_ov004_02275ab8) == 0) {
         return 0;
     }
     v1 = (s32) strlen((const char *) a0) == 0

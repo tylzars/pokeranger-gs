@@ -24,7 +24,6 @@ struct Unkov004_0226c210B_4 {
     /* 18 */ u8 mUnk_18[0x4];
 };
 
-
 s32 func_ov004_0226c4f4(void) {
     s32 v1;
     u32 v2;

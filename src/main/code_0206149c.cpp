@@ -34,7 +34,14 @@
 #include "main/code_02009000.h"
 #include "unk_virtuals.h"
 
-s32 data_020a8c90[124] = {0, 0, 0, 0, 0, 0, 0, 0, 0x56, 0xb3, 0x53, 0xae, 0x5a, 0xaf, 0x60, 0x9d, 0x57, 0x9d, 0x57, 0x96, 0x6e, 0xa3, 0x6b, 0xab, 0x6b, 0xab, 0, 0, 0x76, 0x9b, 0x76, 0x95, 0x6d, 0x95, 0x61, 0x93, 0x6d, 0x8f, 0x78, 0x8b, 0x82, 0x8b, 0x8b, 0x8b, 0x92, 0x7e, 0x90, 0x79, 0x9f, 0x79, 0x93, 0x84, 0xa8, 0x7c, 0xa3, 0x87, 0xac, 0x92, 0xac, 0x92, 0x99, 0x48, 0x99, 0x3f, 0x90, 0x44, 0x92, 0x30, 0x7b, 0x37, 0x80, 0x49, 0x7d, 0x42, 0x7d, 0x42, 0xbe, 0xa9, 0x46, 0x62, 0x47, 0x44, 0x1e, 0x92, 0x1e, 0x92, 0x5f, 0xaa, 0xce, 0x3f, 0xce, 0x3f, 0x83, 0x66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+s32 data_020a8c90[124] = {
+    0,    0,    0,    0,    0,    0,    0,    0,    0x56, 0xb3, 0x53, 0xae, 0x5a, 0xaf, 0x60, 0x9d, 0x57, 0x9d,
+    0x57, 0x96, 0x6e, 0xa3, 0x6b, 0xab, 0x6b, 0xab, 0,    0,    0x76, 0x9b, 0x76, 0x95, 0x6d, 0x95, 0x61, 0x93,
+    0x6d, 0x8f, 0x78, 0x8b, 0x82, 0x8b, 0x8b, 0x8b, 0x92, 0x7e, 0x90, 0x79, 0x9f, 0x79, 0x93, 0x84, 0xa8, 0x7c,
+    0xa3, 0x87, 0xac, 0x92, 0xac, 0x92, 0x99, 0x48, 0x99, 0x3f, 0x90, 0x44, 0x92, 0x30, 0x7b, 0x37, 0x80, 0x49,
+    0x7d, 0x42, 0x7d, 0x42, 0xbe, 0xa9, 0x46, 0x62, 0x47, 0x44, 0x1e, 0x92, 0x1e, 0x92, 0x5f, 0xaa, 0xce, 0x3f,
+    0xce, 0x3f, 0x83, 0x66, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 u8 data_020a9250[16] = "LoadResource";
 u8 data_020a92f0[20] = "MultiPlayMenu.cpp";
 s32 data_020bd518;
@@ -164,10 +171,26 @@ static inline s32 func_02061940_inline(s32 a) {
             return 0;
     }
 }
-struct Unk02061940S { s32 m28; u8 m2c; u8 m2d; u8 pad2e; u8 m2f; u8 pad30; u8 m31; u8 m32; u8 m33; s32 pad34; s32 m38[7]; };
-static inline void Set48(u8 v) { data_020bd32c.func_0205c3a4_inline()->mUnk_48 = v; }
-static inline void Set3e(u8 v) { data_020bd32c.func_0205c3a4_inline()->mUnk_3e = v; }
-// non-matching: size, regs: 4 bytes smaller (0x2f4 vs 0x2f8)
+struct Unk02061940S {
+    s32 m28;
+    u8 m2c;
+    u8 m2d;
+    u8 pad2e;
+    u8 m2f;
+    u8 pad30;
+    u8 m31;
+    u8 m32;
+    u8 m33;
+    s32 pad34;
+    s32 m38[7];
+};
+static inline void Set48(u8 v) {
+    data_020bd32c.func_0205c3a4_inline()->mUnk_48 = v;
+}
+static inline void Set3e(u8 v) {
+    data_020bd32c.func_0205c3a4_inline()->mUnk_3e = v;
+}
+// non-matching: size: 4 bytes smaller (0x2f4 vs 0x2f8)
 s32 UnkStruct_020a91cc::func_v2() {
     u32 v10;
     s32 v8;
@@ -204,8 +227,7 @@ s32 UnkStruct_020a91cc::func_v2() {
                     }
                 }
                 func_0205da58(d, v6->mUnk_2e, 1);
-                if (s->m31 == 6 &&
-                    func_0205dac4(d, v6->mUnk_2e) != 6) {
+                if (s->m31 == 6 && func_0205dac4(d, v6->mUnk_2e) != 6) {
                     func_0205d4d0(d, 1);
                 }
                 func_0205daf4(d, v6->mUnk_2e, s->m31, 0);
@@ -218,8 +240,7 @@ s32 UnkStruct_020a91cc::func_v2() {
             func_0205db34(d, 0);
             for (v10 = 0; v10 < g->mUnk_00; v10++) {
                 func_0205daf4(
-                    d,
-                    ((struct Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c, e[v10].mUnk_04))->mUnk_2e, 2, 0);
+                    d, ((struct Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c, e[v10].mUnk_04))->mUnk_2e, 2, 0);
             }
         }
         func_0205d3ac(d, s->m2d);
@@ -267,14 +288,7 @@ s32 UnkStruct_020a920c::func_v2() {
     return 1;
 }
 
-UnkStruct_020a91cc::~UnkStruct_020a91cc() {}
-
-void func_02061d00(void) {}
-
-s32 func_02061d04(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_020a920c::~UnkStruct_020a920c() {}
 
 UnkStruct_02061d18::UnkStruct_02061d18(s32 a1) {
     mUnk_23a0 = -1;
@@ -430,63 +444,62 @@ void UnkStruct_02061d18::func_v17() {
     func_02009e60(b28);
 }
 
-const struct Unk0209c53c data_0209c53c[59] = {
-    {8, 0x280, 0xc0, "sGetOffFly"},
-    {0xc, 0x180, 0x1c0, "sGetOffFly"},
-    {0x36, 0x1a4, 0x12a, "sGetOffFly"},
-    {0x4e, 0x270, 0x140, "sGetOffFly"},
-    {0xb2, 0x1c0, 0x150, "sGetOffFly"},
-    {0xd1, 0xf9, 0xdf, "sGetOffFly"},
-    {0x11f, 0xd0, 0xc6, "sGetOffFly"},
-    {0x12c, 0x1a0, 0xc8, "sGetOffFly"},
-    {0x12b, 0xd0, 0x128, "sGetOffFly"},
-    {0x12d, 0xa0, 0x170, "sGetOffFly"},
-    {0x152, 0xb0, 0x1b8, "sGetOffFly"},
-    {0xe, 0x180, 0x1c0, "sGetOffFly"},
-    {0x127, 0, 0, "c001_skyend"},
-    {0xa3, 0x130, 0x94, "c024_skyend"},
-    {0xd1, 0xf9, 0xdf, "c025_skyend"},
-    {0xdc, 0x1b0, 0xc0, "c028_skyend"},
-    {0x12c, 0x19a, 0xc3, "c033_skyend"},
-    {0x11f, 0xd0, 0xc6, "c034_skyend"},
-    {0xd6, 0x1cc, 0xe6, "c034_skyend2"},
-    {8, 0x280, 0x80, "c036_skyend"},
-    {0x14f, 0x140, 0xb0, "c038_skyend3"},
-    {0x127, 0, 0, "c041_skyend"},
-    {0x11f, 0xd0, 0xc6, "sGetOffFly"},
-    {0x12d, 0xa0, 0x160, "sGetOffFly"},
-    {0x36, 0x232, 0xf6, "c038_skyend"},
-    {0x14f, 0x140, 0xb0, "c038_skyend2"},
-    {0x24, 0x80, 0x80, "mq44_skyend"},
-    {0x4a, 0x157, 0x120, "mq56_ev003"},
-    {0x127, 0x17e, 0xb4, "mq56_ev010"},
-    {0x3a, 0x146, 0xd5, "c042_skyend"},
-    {0x140, 0x120, 0xc0, "c039_skyend"},
-    {0x3b, 0x1ac, 0xcc, "c053_skyend"},
-    {0xeb, 0x130, 0xd0, "c042_skyend2"},
-    {0x126, 0x130, 0xd0, "c042_skyend3"},
-    {0xc9, 0x130, 0xd0, "c042_skyend4"},
-    {0xb2, 0x1c0, 0x150, "mq57_skyend"},
-    {0x12b, 0xd0, 0x120, "c038_skyend4"},
-    {0x12c, 0x19a, 0xc3, "mq12_skyend"},
-    {0x16b, 0x270, 0x110, "af006_skyend"},
-    {0x16c, 0x27f, 0x263, "af381_skyend"},
-    {0x16c, 0x2d5, 0x2b0, "af380_skyend"},
-    {6, 0xb3, 0x174, "af169_skyend"},
-    {3, 0x100, 0x2de, "c001_waterend"},
-    {0x32, 0xe0, 0xc0, "c007_waterend"},
-    {0xf8, 0x190, 0x58, "c026_waterend"},
-    {0xaa, 0x150, 0x28, "c033_waterend"},
-    {0x32, 0xfe, 0xbc, "mp19_waterend"},
-    {0xaa, 0x14b, 0x52, "mp39_waterend"},
-    {0xf6, 0x104, 0x113, "mp46_waterend"},
-    {0xad, 0x100, 0x100, "c044_waterend"},
-    {0x33, 0x100, -0x20, "c051_waterend"},
-    {3, 0x100, -0x10, "c001_ds3dend"},
-    {0xd6, 0x1a0, 0xa0, "c036_ds3dend"},
-    {0x14f, 0x140, 0x108, "c040_ds3dend"},
-    {0x152, 0x88, 0x1b8, "c041_ds3dend"},
-    {0x150, 0x140, 0x112, "c055_ds3dend"},
-    {0x127, 0x80, 0x80, "c041_staffrollend"},
-    {0x10, 0xe4, 0xc0, "m3_2_staffrollend"},
-    {0x23, 0x224, 0x1a0, "c003_last"}};
+const struct Unk0209c53c data_0209c53c[59] = {{8, 0x280, 0xc0, "sGetOffFly"},
+                                              {0xc, 0x180, 0x1c0, "sGetOffFly"},
+                                              {0x36, 0x1a4, 0x12a, "sGetOffFly"},
+                                              {0x4e, 0x270, 0x140, "sGetOffFly"},
+                                              {0xb2, 0x1c0, 0x150, "sGetOffFly"},
+                                              {0xd1, 0xf9, 0xdf, "sGetOffFly"},
+                                              {0x11f, 0xd0, 0xc6, "sGetOffFly"},
+                                              {0x12c, 0x1a0, 0xc8, "sGetOffFly"},
+                                              {0x12b, 0xd0, 0x128, "sGetOffFly"},
+                                              {0x12d, 0xa0, 0x170, "sGetOffFly"},
+                                              {0x152, 0xb0, 0x1b8, "sGetOffFly"},
+                                              {0xe, 0x180, 0x1c0, "sGetOffFly"},
+                                              {0x127, 0, 0, "c001_skyend"},
+                                              {0xa3, 0x130, 0x94, "c024_skyend"},
+                                              {0xd1, 0xf9, 0xdf, "c025_skyend"},
+                                              {0xdc, 0x1b0, 0xc0, "c028_skyend"},
+                                              {0x12c, 0x19a, 0xc3, "c033_skyend"},
+                                              {0x11f, 0xd0, 0xc6, "c034_skyend"},
+                                              {0xd6, 0x1cc, 0xe6, "c034_skyend2"},
+                                              {8, 0x280, 0x80, "c036_skyend"},
+                                              {0x14f, 0x140, 0xb0, "c038_skyend3"},
+                                              {0x127, 0, 0, "c041_skyend"},
+                                              {0x11f, 0xd0, 0xc6, "sGetOffFly"},
+                                              {0x12d, 0xa0, 0x160, "sGetOffFly"},
+                                              {0x36, 0x232, 0xf6, "c038_skyend"},
+                                              {0x14f, 0x140, 0xb0, "c038_skyend2"},
+                                              {0x24, 0x80, 0x80, "mq44_skyend"},
+                                              {0x4a, 0x157, 0x120, "mq56_ev003"},
+                                              {0x127, 0x17e, 0xb4, "mq56_ev010"},
+                                              {0x3a, 0x146, 0xd5, "c042_skyend"},
+                                              {0x140, 0x120, 0xc0, "c039_skyend"},
+                                              {0x3b, 0x1ac, 0xcc, "c053_skyend"},
+                                              {0xeb, 0x130, 0xd0, "c042_skyend2"},
+                                              {0x126, 0x130, 0xd0, "c042_skyend3"},
+                                              {0xc9, 0x130, 0xd0, "c042_skyend4"},
+                                              {0xb2, 0x1c0, 0x150, "mq57_skyend"},
+                                              {0x12b, 0xd0, 0x120, "c038_skyend4"},
+                                              {0x12c, 0x19a, 0xc3, "mq12_skyend"},
+                                              {0x16b, 0x270, 0x110, "af006_skyend"},
+                                              {0x16c, 0x27f, 0x263, "af381_skyend"},
+                                              {0x16c, 0x2d5, 0x2b0, "af380_skyend"},
+                                              {6, 0xb3, 0x174, "af169_skyend"},
+                                              {3, 0x100, 0x2de, "c001_waterend"},
+                                              {0x32, 0xe0, 0xc0, "c007_waterend"},
+                                              {0xf8, 0x190, 0x58, "c026_waterend"},
+                                              {0xaa, 0x150, 0x28, "c033_waterend"},
+                                              {0x32, 0xfe, 0xbc, "mp19_waterend"},
+                                              {0xaa, 0x14b, 0x52, "mp39_waterend"},
+                                              {0xf6, 0x104, 0x113, "mp46_waterend"},
+                                              {0xad, 0x100, 0x100, "c044_waterend"},
+                                              {0x33, 0x100, -0x20, "c051_waterend"},
+                                              {3, 0x100, -0x10, "c001_ds3dend"},
+                                              {0xd6, 0x1a0, 0xa0, "c036_ds3dend"},
+                                              {0x14f, 0x140, 0x108, "c040_ds3dend"},
+                                              {0x152, 0x88, 0x1b8, "c041_ds3dend"},
+                                              {0x150, 0x140, 0x112, "c055_ds3dend"},
+                                              {0x127, 0x80, 0x80, "c041_staffrollend"},
+                                              {0x10, 0xe4, 0xc0, "m3_2_staffrollend"},
+                                              {0x23, 0x224, 0x1a0, "c003_last"}};

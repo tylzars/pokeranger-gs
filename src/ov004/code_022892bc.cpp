@@ -22,7 +22,6 @@
 #include "ov004/code_02298698.h"
 #include "ov004/code_0228a9cc.h"
 
-
 struct Unkov004_022892bc {
     /* 00 */ u8 mUnk_00[23];
 };
@@ -55,8 +54,7 @@ void func_ov004_022892bc(void) {
     LoadFileToVram(data_ov004_022b2284, func_02075c28);
     LoadFileToVram((const char *) s2.mUnk_00, GX_LoadBGPltt);
     LoadFileToVram(data_ov004_022b229c, func_020759e8);
-    data_ov004_022f1a2c.mUnk_08->mUnk_08 =
-        (u8 *) LoadFile(BuildFilePathWithLanguage((const char *) s1.mUnk_00), 0, 4);
+    data_ov004_022f1a2c.mUnk_08->mUnk_08 = (u8 *) LoadFile(BuildFilePathWithLanguage((const char *) s1.mUnk_00), 0, 4);
     CreateBg2ScrBuffer(data_ov004_022f1a2c.mUnk_08->mUnk_08);
     RequestBg2ScrUpload();
     data_ov004_022f1a2c.mUnk_08->mUnk_0c = LoadFile(BuildFilePathWithLanguage((const char *) s2.mUnk_00), 0, 4);
@@ -164,7 +162,6 @@ struct Unkov004_02297a70_4 {
     /* 59 */ u8 mUnk_59;
 };
 
-
 struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
     struct Unkov004_02297a30_2 *v1;
     struct Unkov004_02297a30_2 *v2;
@@ -191,7 +188,8 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         return v3;
     }
     if (((s32(*)(...)) AreKeysPressed)(1) != 0) {
-        return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_022898a8)((*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_00);
+        return ((struct Unkov004_02297a30_2 * (*) (...))
+                    func_ov004_022898a8)((*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_00);
     }
     if (((s32(*)(...)) AreKeysPressed)(2) != 0) {
         StartSoundSeq(7);
@@ -241,7 +239,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         return v11;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x40)) {
-        return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_0228b050)(1);
+        return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(1);
     }
     if (((struct Unkov004_02297a70_4 * (*) (...)) AreKeysReleased)(0x40)) {
         v12 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
@@ -249,7 +247,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         return v12;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x80)) {
-        return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_0228b050)(3);
+        return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(3);
     }
     if (((struct Unkov004_02297a70_4 * (*) (...)) AreKeysReleased)(0x80)) {
         v13 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
@@ -257,11 +255,11 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         return v13;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x20)) {
-        return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_0228b050)(0);
+        return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(0);
     }
     v14 = ((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x10);
     if (!v14) {
         return v14;
     }
-    return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_0228b050)(2);
+    return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_0228b050)(2);
 }

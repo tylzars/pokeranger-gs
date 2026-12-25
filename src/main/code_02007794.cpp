@@ -97,8 +97,8 @@ void func_020077f4(struct Unk0200747c_3 *a0, struct Unk0200747cB_3 *a1, s32 a2, 
             }
         } else {
             {
-                s32 x = a0->mUnk_1c +
-                        func_0206bab4((Unk0206af0cC *) a1->mUnk_00, (NNSG2dFont *) v2, a0->mUnk_18, a0->mUnk_1c, a0->mUnk_20, v4);
+                s32 x = a0->mUnk_1c + func_0206bab4((Unk0206af0cC *) a1->mUnk_00, (NNSG2dFont *) v2, a0->mUnk_18,
+                                                    a0->mUnk_1c, a0->mUnk_20, v4);
                 x += v1;
                 a0->mUnk_1c = x;
             }
@@ -389,8 +389,8 @@ s32 func_02007c64(s32 a0) {
             } else {
                 v20 = *(s32 *) ((u8 *) a0 + 0xd0) +
                       func_0206bab4((Unk0206af0cC *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 8))), (NNSG2dFont *) v16,
-                                                    *(s32 *) ((u8 *) a0 + 0xd0), *(s32 *) ((u8 *) a0 + 0xd4),
-                                                    *(s32 *) ((u8 *) a0 + 0xd8), v18);
+                                    *(s32 *) ((u8 *) a0 + 0xd0), *(s32 *) ((u8 *) a0 + 0xd4),
+                                    *(s32 *) ((u8 *) a0 + 0xd8), v18);
                 *(s32 *) ((u8 *) a0 + 0xd0) = v20;
                 *(s32 *) ((u8 *) a0 + 0xd0) = v20 + *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 8) + 8);
             }
@@ -410,7 +410,6 @@ s32 func_02007c64(s32 a0) {
     }
     return *(s32 *) ((u8 *) a0 + 0x9c);
 }
-
 
 s32 func_02007f78(s32 a0, s32 a1) {
     switch (a1) {

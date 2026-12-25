@@ -54,7 +54,7 @@ static inline void func_02067e9c_inline(s32 *v6, u32 &v1, u32 &v2, u32 &v3, u8 *
 }
 
 // non-matching: size, frame: ldrb with offsets 0 to 7 vs ldrb with post-increment; cmp before bgt vs bgt on the flags
-// of subs; add of a constant vs add of lr; bx lr at the end vs pop into pc; 44 bytes larger (0x208 vs 0x1dc)
+// of subs; add of a constant vs add of lr; bx lr at the end vs pop into pc; 28 bytes larger (0x1f8 vs 0x1dc)
 void UnkStruct_02067d74::func_02067e9c(u8 *a, u32 b, u8 *c) {
     u32 v1;
     u32 v2;

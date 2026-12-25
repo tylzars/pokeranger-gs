@@ -91,7 +91,7 @@ struct Unkov004_022a2e10Z {
 extern struct Unkov004_022f2fa4 data_ov004_022f2fa4[];
 extern struct Unkov004_022f2c7c gSendFailed;
 
-// non-matching: sched: the address of gSendFailed is loaded before the slot count is cleared (3 words, first +0x190)
+// non-matching: order: the address of gSendFailed is loaded before the slot count is cleared (3 words, first +0x190)
 IpHeader *func_ov004_022a2e10(IpHeader *a0, u32 *a1) {
     u16 v11;
     u32 v5;

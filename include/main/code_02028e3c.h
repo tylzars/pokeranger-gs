@@ -394,7 +394,6 @@ struct Unk0203ab90C {
     /* 50 */ u8 pad_50[0x10];
 };
 
-extern struct Unk020a1e78 data_020a27b4;
 extern struct Unk020a1e78 data_020a29bc;
 
 s32 func_02028e3c(UnkStruct_020287f4 *a0, s32 a1);

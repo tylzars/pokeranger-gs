@@ -168,6 +168,7 @@ struct Unk020570ecB {
     /* 124 */ u16 mUnk_124;
 };
 
+// non-matching: regs, order: 8 words differ (first +0x4c)
 void func_02054cbc(struct Unk02054cbcV *a0, s32 a1) {
     s32 v1;
     void *v2;
@@ -393,7 +394,6 @@ void func_02055154(struct Unk02055154V *a0, struct Unk02055154U *a1) {
     func_02054710((struct Unk02054710 *) a0, (void *) ((u8 *) v2 + v1), 0);
 }
 
-// non-matching: order: 15 words differ (first +0x8)
 void func_020551f0(struct Unk020551f0U *a0, struct Unk020551f0T *a1, s32 a2, s32 a3) {
     s32 v1;
     struct Unk020551f0V *v2;
@@ -404,24 +404,26 @@ void func_020551f0(struct Unk020551f0U *a0, struct Unk020551f0T *a1, s32 a2, s32
     struct Unk020551f0W *v7;
 
     v1 = a0->mUnk_190;
+    s32 o = v1 * 0x274;
     v2 = a0->mUnk_19c;
     v3 = a0->mUnk_198;
+    struct Unk020551f0W *q = (struct Unk020551f0W *) ((u8 *) v3 + o);
     if (v2) {
         v4 = &v2[v1];
         v4->mUnk_160 = 0;
         v4->mUnk_164 = 0;
     }
-    v5 = &v3[v1];
+    v5 = q;
     ((UnkVirtuals *) v5)->func_v9(a1->mUnk_00, a1->mUnk_04);
     a0->mUnk_42 = 6;
     a0->mUnk_24 = a2;
     a0->mUnk_28 = a3;
-    func_02054830(a0, &v3[v1]);
+    func_02054830(a0, q);
     v6 = a0->mUnk_180;
-    v7 = &v3[v1];
+    v7 = q;
     ((UnkVirtuals *) v7)->func_v22(v6->mUnk_10, v6->mUnk_12, v6->mUnk_14);
-    ((UnkVirtuals *) a0)->func_v13(&v3[v1]);
-    func_02054710((struct Unk02054710 *) a0, (void *) &v3[v1], 0);
+    ((UnkVirtuals *) a0)->func_v13(q);
+    func_02054710((Unk02054710 *) a0, (void *) q, (void *) 0);
 }
 
 struct Unk02054710B {
@@ -476,7 +478,7 @@ struct Unk020552acE {
     /* 168 */ u8 pad_168[0x6c];
 };
 
-// non-matching: size: 12 bytes larger (0xd0 vs 0xc4); 22 words differ (first +0xc)
+// non-matching: regs, order: 33 words differ (first +0xc)
 void func_020552ac(struct Unk020552ac *a0, struct Unk02054900 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     struct Unk020552acE *v2;

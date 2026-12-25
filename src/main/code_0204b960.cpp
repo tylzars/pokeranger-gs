@@ -212,8 +212,6 @@ void func_0204bb5c(struct Unk0204bb5cY *a0) {
     }
 }
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 extern const s32 data_020a7c74[];
 
@@ -657,7 +655,8 @@ void func_0204c338(struct Unk0204c338X *a0) {
     a0->mUnk_04 = (s32) data_020b99f8;
 }
 
-// non-matching: 4 bytes smaller: not all dead stores of the reset before the third call are kept
+// non-matching: size, frame: 4 bytes smaller (0x1b4 vs 0x1b8): not all dead stores of the reset before the third call
+// are kept
 void func_0204c3c4(void) {
     u8 sp1c[32];
     struct Unk02009e6c sp0;

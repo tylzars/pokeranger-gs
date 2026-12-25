@@ -128,7 +128,6 @@ struct Unkov003_0210de04X {
     /* 6b8 */ u8 mUnk_6b8[0x1d4];
 };
 
-
 void func_ov003_0210de04(struct Unkov003_0210de04X *a0) {
     s32 v1;
 
@@ -304,7 +303,6 @@ struct Unkov003_0210e190W {
     /* 1a4 */ s32 mUnk_1a4;
 };
 
-
 static inline void Unk0210e190_Vec(volatile u32 *reg, s32 x, s32 y, s32 z) {
     *reg = x;
     *reg = y;
@@ -326,12 +324,13 @@ void func_ov003_0210e190(struct Unkov003_0210e190W *a0, s32 a1) {
     for (i = p->mUnk_198 - 1; i >= 1; i--) {
         if (p->mUnk_10[i].mUnk_04 != 0) {
             *(volatile s32 *) 0x4000450 = 0;
-            func_ov003_021007a8((struct Unkov003_021007a8 *) *(struct Unkov003_021007a8 **) (p->mUnk_0c + 0x1d8), (struct Unk0207178c_4 *) &p->mUnk_10[i].mUnk_08, (s32 *) &sp4,
-                                (s32 *) &sp0);
+            func_ov003_021007a8((struct Unkov003_021007a8 *) *(struct Unkov003_021007a8 **) (p->mUnk_0c + 0x1d8),
+                                (struct Unk0207178c_4 *) &p->mUnk_10[i].mUnk_08, (s32 *) &sp4, (s32 *) &sp0);
             Unk0210e190_Vec((volatile u32 *) 0x4000470, sp4, sp0, a0->mUnk_1a4);
             v8 = (u16) p->mUnk_10[i].mUnk_14 >> 4;
             G3_RotZ(((s16 *) &data_0209cb44)[v8 << 1], ((s16 *) &data_0209cb44)[(v8 << 1) + 1]);
-            v9 = func_ov003_0210a634((struct Unkov003_0210a634 *) ((Unkov003_0210dfd4A *) a0)->mUnk_0c, (struct Unk0207178c *) &((Unkov003_0210dfd4A *) a0)->mUnk_10[i].mUnk_08);
+            v9 = func_ov003_0210a634((struct Unkov003_0210a634 *) ((Unkov003_0210dfd4A *) a0)->mUnk_0c,
+                                     (struct Unk0207178c *) &((Unkov003_0210dfd4A *) a0)->mUnk_10[i].mUnk_08);
             Unk0210e190_Vec((volatile u32 *) 0x400046c, v9, v9, 0x1000);
             *(volatile s32 *) 0x40004a4 = 0x10000c0 | (p->mUnk_10[i].mUnk_04 << 0x10);
             v10 = (struct Unkov003_0210e190Y **) p->mUnk_10[i].mUnk_00;

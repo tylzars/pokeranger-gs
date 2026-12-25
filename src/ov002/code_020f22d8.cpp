@@ -279,7 +279,6 @@ struct Unkov002_020f246cW {
     /* 04 */ s32 mUnk_04;
 };
 
-
 void func_ov002_020f246c(struct Unkov002_020f246cY *a0, struct Unkov002_020f2584X **a1) {
     s32 v1;
     u32 v2;
@@ -1089,7 +1088,6 @@ struct Unkov002_020f28bcY_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-
 void func_ov002_020f28bc(struct Unk020b617c_29 *a0, struct Unkov002_020f28bcX **a1) {
     s32 v1;
     s32 v2;
@@ -1213,8 +1211,7 @@ s32 func_ov002_020f2a98(struct Unk020b617c_29 *a0, struct Unkov002_020f2898 *a1)
     s32 v9;
 
     v1 = (Unkov002_020f2a98Z *) (((UnkVirtuals *) a0)->func_v11(a1));
-    if (func_02003108(a0->mUnk_904.mUnk_24 - v1->mUnk_00, a0->mUnk_904.mUnk_28 - v1->mUnk_04) >
-        a0->mUnk_85c << 0xc) {
+    if (func_02003108(a0->mUnk_904.mUnk_24 - v1->mUnk_00, a0->mUnk_904.mUnk_28 - v1->mUnk_04) > a0->mUnk_85c << 0xc) {
         return 1;
     }
     v2 = (Unkov002_020f2a98X *) (((UnkVirtuals *) a1)->func_v11(-1));
@@ -1350,7 +1347,6 @@ struct Unkov002_020f2cf8_108 {
     /* 00 */ struct Unkov002_020f2cf8S *mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
 
 struct RPoint_175 {
     s32 x, y;

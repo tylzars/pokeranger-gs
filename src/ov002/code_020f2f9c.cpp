@@ -92,7 +92,8 @@ void func_ov002_020f2fdc(struct Unkov002_020f2fdcY *a0, struct Unkov002_020f3188
             break;
         case 2:
             if (((u32(*)(...)) func_ov002_020f3160)(a0) < a0->mUnk_928) {
-                func_ov002_020f3188((struct Unkov002_020f2fdc *) a0, (struct Unkov002_020f3188 *) a1, a0->mUnk_928 - ((u32(*)(...)) func_ov002_020f3160)(a0));
+                func_ov002_020f3188((struct Unkov002_020f2fdc *) a0, (struct Unkov002_020f3188 *) a1,
+                                    a0->mUnk_928 - ((u32(*)(...)) func_ov002_020f3160)(a0));
                 return;
             }
             if (a0->mUnk_930 == 1) {

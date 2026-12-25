@@ -8,6 +8,8 @@
 #include "code_022a0224.h"
 #include "types.h"
 
+struct Unkov004_02278e54 *data_ov004_022ef484;
+
 #pragma thumb on
 
 static inline s32 func_ov004_02276c68_inline1(s32 a) {

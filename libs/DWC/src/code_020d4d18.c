@@ -203,8 +203,9 @@ void func_ov027_020d5170(void) {
         default:
             return;
         case 1:
-            v3 = func_ov027_020d37dc() == 1 ? (s32) func_ov027_020d5334(0xb, (u8 *) &data_ov027_020eaca8.mUnk_04->mUnk_678)
-                                            : func_ov027_020d4c34(0xb, &data_ov027_020eaca8.mUnk_04->mUnk_678, 1);
+            v3 = func_ov027_020d37dc() == 1
+                     ? (s32) func_ov027_020d5334(0xb, (u8 *) &data_ov027_020eaca8.mUnk_04->mUnk_678)
+                     : func_ov027_020d4c34(0xb, &data_ov027_020eaca8.mUnk_04->mUnk_678, 1);
             if (!v3) {
                 return;
             }

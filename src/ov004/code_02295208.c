@@ -131,7 +131,7 @@ void AdvanceChildWaitDataSharing(void) {
     switch (GetWhState()) {
         case WH_STATE_IDLE:
             func_ov004_02294798(WIRELESS_CONNECT_MODE_DATA_SHARING, gChildWaitSessionView->mTgid + 1,
-                                 gChildWaitSessionView->mChannel);
+                                gChildWaitSessionView->mChannel);
             break;
         case WH_STATE_CONNECTED:
         case WH_STATE_DATA_SHARING:

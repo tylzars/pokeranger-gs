@@ -114,7 +114,10 @@ void func_ov026_020d3e60(struct Unkov026_020d3e60T *a0, s32 a1, s32 a2, s32 a3, 
     ((UnkVirtuals *) v15)->func_v8(v6, 1, 2, 2, v14, 0x10);
 }
 
-UnkStruct_020d40f0::UnkStruct_020d40f0() : UnkStruct_ov026_020d00c0(0), mUnk_23dc(0), mUnk_23e0(0), mUnk_23e4(0), mUnk_23e8(0), mUnk_23ec(0), mUnk_23f0(-1), mUnk_23f4(6), mUnk_23f8(0), mUnk_23fc(0), mUnk_2400(6), mUnk_25e4(0x1f), mUnk_25e8(0), mUnk_25ec(0), mUnk_25f0(0) {
+UnkStruct_020d40f0::UnkStruct_020d40f0()
+    : UnkStruct_ov026_020d00c0(0), mUnk_23dc(0), mUnk_23e0(0), mUnk_23e4(0), mUnk_23e8(0), mUnk_23ec(0), mUnk_23f0(-1),
+      mUnk_23f4(6), mUnk_23f8(0), mUnk_23fc(0), mUnk_2400(6), mUnk_25e4(0x1f), mUnk_25e8(0), mUnk_25ec(0),
+      mUnk_25f0(0) {
     mUnk_262c = 0;
     mUnk_2630 = 0;
     mUnk_2634 = 1;
@@ -145,8 +148,6 @@ struct Unkov026_020d4214Z {
     /* 2630 */ s32 mUnk_2630;
 };
 
-
-// non-matching: regs: 2 words differ (first +0x154)
 void func_ov026_020d4214(struct Unkov026_020d4214Z *a0) {
     s32 v1;
     s32 v2;
@@ -246,7 +247,6 @@ struct Unkov026_020d453cX {
     /* 08 */ s32 pad_08[1];
     /* 0c */ u8 mUnk_0c;
 };
-
 
 s32 func_ov026_020d453c(struct Unkov026_020d453cY *a0) {
     s32 v1;
@@ -363,7 +363,6 @@ struct Unkov026_020d494cZ {
     /* 2638 */ s32 mUnk_2638;
 };
 
-
 s32 func_ov026_020d494c(struct Unkov026_020d494cZ *a0) {
     s32 v1;
 
@@ -393,7 +392,6 @@ struct Unkov026_020d49c0Z {
     /* 25ec */ s32 pad_25ec[16];
     /* 262c */ s32 mUnk_262c;
 };
-
 
 void func_ov026_020d49c0(struct Unkov026_020d49c0Z *a0) {
     s32 v1;

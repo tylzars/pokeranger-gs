@@ -79,10 +79,8 @@ struct Unkov002_020ecd9cW {
 
 extern u8 data_ov002_02122884[];
 extern u8 data_ov002_021228f4[];
-extern u8 data_ov002_02122964[];
 extern u8 data_ov002_02122c18[];
 extern u8 data_ov002_02122c88[];
-extern u8 data_ov002_02122cf8[];
 extern u8 data_ov002_02122ff8[];
 extern u8 data_ov002_02123068[];
 extern u8 data_ov002_021230d8[];
@@ -91,7 +89,6 @@ extern u8 data_ov002_02123168[];
 extern u8 data_ov002_021231d8[];
 extern u8 data_ov002_021231f8[];
 extern u8 data_ov002_02123268[];
-extern u8 data_ov002_021232d8[];
 extern u8 data_ov002_02121c88[];
 extern u8 data_ov002_02121cf8[];
 extern u8 data_ov002_02121d68[];
@@ -105,7 +102,6 @@ extern u8 data_ov002_02122b18[];
 extern u8 data_ov002_02122b88[];
 extern u8 data_ov002_02122bf8[];
 extern u8 data_ov002_02122784[];
-extern u8 data_ov002_021227f4[];
 extern u8 data_ov002_02122864[];
 
 void func_ov002_020eccb0(void **a0);

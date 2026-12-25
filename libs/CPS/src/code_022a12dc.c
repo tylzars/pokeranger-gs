@@ -294,7 +294,6 @@ void func_ov004_022a16ac(void *a0, s32 a1, struct Unkov004_022a16acX *a2) {
     func_ov004_022a1404(v3, 8, a0, a1, a2->mUnk_1c, 0x11);
 }
 
-
 // non-matching: size, frame: 4 bytes larger (0xac vs 0xa8); 25 words differ (first +0x0)
 static inline u16 func_ov004_022a17e8_inline(u16 a0) {
     return (a0 >> 8) | (a0 << 8);
@@ -401,16 +400,15 @@ void func_ov004_022a1b04(struct Unkov004_022a1a5c *a0, u32 a1) {
     if (v1 != 1 && v1 != 2) {
         return;
     }
-    v5 = ((u16) ((a0->mUnk_0e >> 8) | (a0->mUnk_0e << 8)) << 16) |
-         (u16) ((a0->mUnk_10 >> 8) | (a0->mUnk_10 << 8));
+    v5 = ((u16) ((a0->mUnk_0e >> 8) | (a0->mUnk_0e << 8)) << 16) | (u16) ((a0->mUnk_10 >> 8) | (a0->mUnk_10 << 8));
     v4 = *(u32 *) &gSendFailed.mUnk_50;
     if (v5 == v4) {
         v2 = 1;
     } else {
         v2 = 0;
     }
-    if (v4 == (((u16) ((a0->mUnk_18 >> 8) | (a0->mUnk_18 << 8)) << 16) |
-               (u16) ((a0->mUnk_1a >> 8) | (a0->mUnk_1a << 8)))) {
+    if (v4 ==
+        (((u16) ((a0->mUnk_18 >> 8) | (a0->mUnk_18 << 8)) << 16) | (u16) ((a0->mUnk_1a >> 8) | (a0->mUnk_1a << 8)))) {
         v3 = 1;
     } else {
         v3 = 0;

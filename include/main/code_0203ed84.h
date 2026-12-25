@@ -173,8 +173,11 @@ struct Unk0203f5b8Y {
 
 class UnkStruct_0203fe58 {
 public:
+    UnkStruct_0203fe58() : mUnk_04(0), mUnk_08(0) {}
     virtual s32 func_v0() = 0;
-    virtual ~UnkStruct_0203fe58();
+    virtual ~UnkStruct_0203fe58() {
+        func_v4();
+    }
     virtual s32 func_v3(struct Unk0203f5b8Y *a1) = 0;
     virtual void func_v4();
 

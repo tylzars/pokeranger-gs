@@ -9,7 +9,7 @@
 #include "code_0208bd44.h"
 #include "code_0208bdc4.h"
 
-extern u8 data_020c9a44;
+u8 data_020c9a44;
 s32 func_0208bdc4(void);
 
 s32 func_02088da0(MBGameRegistry *a0, SegmentBuffer *a1) {

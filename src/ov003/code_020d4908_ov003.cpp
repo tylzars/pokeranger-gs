@@ -15,7 +15,8 @@
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_02105c30.h"
 
-s32 data_ov003_0211abac[31] = {0, 1, 3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xa, 1, 3, 5, 3, 1, 2, 3, 1, 3, 1, 0xa, 1, 1};
+s32 data_ov003_0211abac[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8, 9,
+                               0xa, 0xa, 1, 3, 5, 3, 1, 2, 3, 1, 3, 1, 0xa, 1, 1};
 
 void func_ov003_020d4908(struct Unk0205b1f8 *a0, s32 a1) {
     struct UnkStruct_020d4908 *p = (struct UnkStruct_020d4908 *) a0;
@@ -91,7 +92,6 @@ void func_ov003_020d4908(struct Unk0205b1f8 *a0, s32 a1) {
 
 typedef s32 (*FN)(...);
 
-
 void func_ov003_020d4cd4(struct Unk0205b1f8 *a0) {
     s32 v2;
     s32 v3;
@@ -141,7 +141,6 @@ struct Unkov003_020d4d38Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
 
 struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s32 a1, s32 a2) {
     struct Unkov003_020d4d38D **v1;
@@ -373,8 +372,6 @@ s32 func_ov003_020d52bc(struct Unkov003_020d52bc *a0) {
     }
 }
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 
 UnkStruct_020d5304::UnkStruct_020d5304() {}

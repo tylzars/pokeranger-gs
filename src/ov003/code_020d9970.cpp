@@ -758,8 +758,9 @@ void func_ov003_020d9970(struct Unkov003_020d9970 *a0) {
     a0->mUnk_18 = (int) (func_0200910c((void *) &data_020aa770, 0x100003d));
     func_0201620c(
         (struct Unk020161dc_5 *) a0->mUnk_54, 1,
-        func_ov003_020d4088(
-            (struct Unkov003_020d4088Y *) (struct Unkov003_020d4088Y *) (*(struct Unkov003_0211e224_6 *) &data_ov003_0211e224).mUnk_00));
+        func_ov003_020d4088((struct Unkov003_020d4088Y *) (struct Unkov003_020d4088Y
+                                                               *) (*(struct Unkov003_0211e224_6 *) &data_ov003_0211e224)
+                                .mUnk_00));
     a0->mUnk_23e0 = 0;
 }
 
@@ -794,8 +795,10 @@ struct Unkov003_020d9a10 {
 
 s32 func_ov003_020d9a10(struct Unkov003_020d9a10 *a0) {
     if (a0->mUnk_23e0 == 0) {
-        if (func_0200937c((struct Unk02009370 *) a0->mUnk_08) != 0 && func_0200937c((struct Unk02009370 *) a0->mUnk_0c) != 0 &&
-            func_0200937c((struct Unk02009370 *) a0->mUnk_10) != 0 && func_0200937c((struct Unk02009370 *) a0->mUnk_14) != 0 &&
+        if (func_0200937c((struct Unk02009370 *) a0->mUnk_08) != 0 &&
+            func_0200937c((struct Unk02009370 *) a0->mUnk_0c) != 0 &&
+            func_0200937c((struct Unk02009370 *) a0->mUnk_10) != 0 &&
+            func_0200937c((struct Unk02009370 *) a0->mUnk_14) != 0 &&
             func_0200937c((struct Unk02009370 *) a0->mUnk_18) != 0) {
             func_020601d4((s32 *) &a0->mUnk_1c, (void *) a0->mUnk_54);
             func_0206038c((struct Unk0206038cZ *) &a0->mUnk_1c);
@@ -1425,7 +1428,6 @@ struct Unk020b797c_2 {
     /* 154 */ u8 pad_154[0x8];
     /* 15c */ s32 mUnk_15c;
 };
-
 
 void func_ov003_020da43c(struct Unkov003_020da43c *a0) {
     if (func_ov003_020d40e0(

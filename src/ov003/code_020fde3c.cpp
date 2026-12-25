@@ -289,7 +289,6 @@ struct Unkov003_020fde3cC {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-
 s32 func_ov003_020fde3c(struct Unkov003_020fde3c *a0) {
     s32 v10;
     s32 v1;
@@ -357,7 +356,9 @@ s32 func_ov003_020fde3c(struct Unkov003_020fde3c *a0) {
             if (!(struct Unkov003_020eb7a8 *) func_ov003_020e0978((struct Unkov003_020e0978Y *) v3)) {
                 return -0xff;
             }
-            return (s32) func_ov003_020eb7a8((struct Unkov003_020ea02c *) (struct Unkov003_020ea02c *) func_ov003_020e0978((struct Unkov003_020e0978Y *) v3), v10);
+            return (s32) func_ov003_020eb7a8((struct Unkov003_020ea02c *) (struct Unkov003_020ea02c *)
+                                                 func_ov003_020e0978((struct Unkov003_020e0978Y *) v3),
+                                             v10);
     }
     return 0;
 }

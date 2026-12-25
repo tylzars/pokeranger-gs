@@ -108,11 +108,11 @@ u8 data_ov004_022b0418[16] = "HTTP_X_GAMECD";
 
 // non-matching: frame, regs, order: 40 words differ (first +0x0)
 s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1) {
+    s32 v5;
     s32 v1;
     s32 v2;
     u8 *v3;
     struct Unkov004_02270ad4 *v4;
-    s32 v5;
     s32 v6;
     s32 v7;
     u8 *v8;
@@ -122,8 +122,8 @@ s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *
     void *v12;
     u8 sp14[2];
     u8 sp16;
-    struct Unkov004_02270ad4Z sp1c;
     struct Unkov004_02270ad4Y sp28;
+    struct Unkov004_02270ad4Z sp1c;
     struct Unkov004_02270ad4X sp38;
     u8 sp3c[80];
 
@@ -166,8 +166,8 @@ s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *
     if (func_02080a3c((struct Unk020811d4 *) &sp28, (struct Unk02080a74 *) &sp1c) != 0) {
         return 0;
     }
-    func_02076f0c(a0->mUnk_34, 0xd, data_ov004_022b034c, sp28.mUnk_00, sp28.mUnk_04, sp28.mUnk_08,
-                               sp1c.mUnk_00, sp1c.mUnk_04, sp1c.mUnk_08);
+    func_02076f0c(a0->mUnk_34, 0xd, data_ov004_022b034c, sp28.mUnk_00, sp28.mUnk_04, sp28.mUnk_08, sp1c.mUnk_00,
+                  sp1c.mUnk_04, sp1c.mUnk_08);
     v7 = OS_DisableInterrupts();
     v8 = WCM_GetApMacAddress();
     DC_InvalidateRange(v8, 6);

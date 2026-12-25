@@ -62,7 +62,7 @@ void func_0205b924(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     func_0205b4f0(a1, (s16) (v3 + 9), v1, 1, 7);
 }
 
-// non-matching: frame, regs, order: 56 words differ (first +0x4)
+// non-matching: frame, regs, order: 55 words differ (first +0x4)
 void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     s32 v2;
     s32 v3;

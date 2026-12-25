@@ -403,8 +403,7 @@ struct Unk020232c8I {
     /* 44 */ s32 (*mUnk_44)(...);
 };
 
-
-// non-matching: size: 12 bytes smaller (0x298 vs 0x2a4); 25 words differ (first +0xf4)
+// non-matching: regs: 16 words differ (first +0xf4)
 void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -772,9 +771,9 @@ struct Unk020a304c {
     /* 02 */ u16 mUnk_02;
 };
 
-struct Unk020a304c data_020a304c[17] = {{1, 0x27}, {2, 0x28}, {3, 0x2a}, {4, 0x2c}, {5, 0x2d}, {6, 0x8a}, {7, 0x92}, {8, 0x93}, {9, 0x94},
-                                        {0xa, 0x193}, {0xd, 0x8e}, {0xd, 0x95}, {0xc, 0x29}, {0xb, 0x8b}, {0xb, 0x9c}, {0xb, 0x8b},
-                                        {0xb, 0x9c}};
+struct Unk020a304c data_020a304c[17] = {{1, 0x27},   {2, 0x28},   {3, 0x2a},   {4, 0x2c},    {5, 0x2d},   {6, 0x8a},
+                                        {7, 0x92},   {8, 0x93},   {9, 0x94},   {0xa, 0x193}, {0xd, 0x8e}, {0xd, 0x95},
+                                        {0xc, 0x29}, {0xb, 0x8b}, {0xb, 0x9c}, {0xb, 0x8b},  {0xb, 0x9c}};
 
 s32 func_02023a98(struct Unk02023a98 *a0, struct Unk02023088_7 *a1) {
     s32 v1 __attribute__((aligned(4)));

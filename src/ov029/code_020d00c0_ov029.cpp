@@ -33,8 +33,45 @@ s32 data_ov029_020d0ab0[4] = {7, 8, 9, -1};
 s32 data_ov029_020d0ac0[4] = {0xb, 0xc, 0xd, -1};
 s32 data_ov029_020d0ad0[4] = {0xf, 0x10, 0x11, -1};
 s32 data_ov029_020d0ae0[4] = {0x13, 0x14, 0x15, -1};
-struct Unkov029_020d0af0 data_ov029_020d0af0[25] = {{0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}};
-struct Unkov029_020d0af0 data_ov029_020d0ce4[25] = {{0x161, 0x12c, 0x14a, NULL, NULL}, {0x166, 0x12c, 0x14a, data_ov029_020d1054, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0fd4, data_ov029_020d0a68}, {0x161, 0x12c, 0x14a, data_ov029_020d0fc4, data_ov029_020d0aa8}, {0x166, 0x12c, 0x14a, data_ov029_020d0fb4, data_ov029_020d0a80}, {0x161, 0x12c, 0x14a, data_ov029_020d0fa4, data_ov029_020d0a60}, {0x166, 0x12c, 0x14a, data_ov029_020d0f94, data_ov029_020d0a70}, {0x167, 0x12c, 0x14a, data_ov029_020d0f84, data_ov029_020d0a78}, {0x161, 0x12c, 0x14a, data_ov029_020d0f24, data_ov029_020d0a78}, {0x161, 0x12c, 0x14a, data_ov029_020d0f34, data_ov029_020d0a78}, {0x167, 0x12c, 0x14a, data_ov029_020d0f54, data_ov029_020d0ab0}, {0x168, 0x12c, 0x14a, data_ov029_020d0f64, data_ov029_020d0a98}, {0x161, 0x12c, 0x14a, data_ov029_020d0fe4, data_ov029_020d0a98}, {0x168, 0x12c, 0x14a, data_ov029_020d0ff4, data_ov029_020d0a98}, {0x168, 0x12c, 0x14a, data_ov029_020d1014, data_ov029_020d0ac0}, {0x169, 0x12c, 0x14a, data_ov029_020d1024, data_ov029_020d0a88}, {0x161, 0x12c, 0x14a, data_ov029_020d1044, data_ov029_020d0a88}, {0x161, 0x12c, 0x14a, data_ov029_020d1064, data_ov029_020d0a88}, {0x169, 0x12c, 0x14a, data_ov029_020d0ee4, data_ov029_020d0ad0}, {0x163, 0x12c, 0x14a, data_ov029_020d0ef4, data_ov029_020d0aa0}, {0x161, 0x12c, 0x14a, data_ov029_020d0f14, data_ov029_020d0aa0}, {0x163, 0x12c, 0x14a, data_ov029_020d0f44, data_ov029_020d0aa0}, {0x163, 0x12c, 0x14a, data_ov029_020d0f74, data_ov029_020d0ae0}, {0x164, 0x12c, 0x14a, data_ov029_020d1004, data_ov029_020d0a90}, {0x161, 0x12c, 0x14a, data_ov029_020d1034, NULL}};
+struct Unkov029_020d0af0 data_ov029_020d0af0[25] = {
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}, {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL},
+    {0x161, 0x12c, 0x14a, data_ov029_020d0f04, NULL}};
+struct Unkov029_020d0af0 data_ov029_020d0ce4[25] = {{0x161, 0x12c, 0x14a, NULL, NULL},
+                                                    {0x166, 0x12c, 0x14a, data_ov029_020d1054, NULL},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d0fd4, data_ov029_020d0a68},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d0fc4, data_ov029_020d0aa8},
+                                                    {0x166, 0x12c, 0x14a, data_ov029_020d0fb4, data_ov029_020d0a80},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d0fa4, data_ov029_020d0a60},
+                                                    {0x166, 0x12c, 0x14a, data_ov029_020d0f94, data_ov029_020d0a70},
+                                                    {0x167, 0x12c, 0x14a, data_ov029_020d0f84, data_ov029_020d0a78},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d0f24, data_ov029_020d0a78},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d0f34, data_ov029_020d0a78},
+                                                    {0x167, 0x12c, 0x14a, data_ov029_020d0f54, data_ov029_020d0ab0},
+                                                    {0x168, 0x12c, 0x14a, data_ov029_020d0f64, data_ov029_020d0a98},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d0fe4, data_ov029_020d0a98},
+                                                    {0x168, 0x12c, 0x14a, data_ov029_020d0ff4, data_ov029_020d0a98},
+                                                    {0x168, 0x12c, 0x14a, data_ov029_020d1014, data_ov029_020d0ac0},
+                                                    {0x169, 0x12c, 0x14a, data_ov029_020d1024, data_ov029_020d0a88},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d1044, data_ov029_020d0a88},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d1064, data_ov029_020d0a88},
+                                                    {0x169, 0x12c, 0x14a, data_ov029_020d0ee4, data_ov029_020d0ad0},
+                                                    {0x163, 0x12c, 0x14a, data_ov029_020d0ef4, data_ov029_020d0aa0},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d0f14, data_ov029_020d0aa0},
+                                                    {0x163, 0x12c, 0x14a, data_ov029_020d0f44, data_ov029_020d0aa0},
+                                                    {0x163, 0x12c, 0x14a, data_ov029_020d0f74, data_ov029_020d0ae0},
+                                                    {0x164, 0x12c, 0x14a, data_ov029_020d1004, data_ov029_020d0a90},
+                                                    {0x161, 0x12c, 0x14a, data_ov029_020d1034, NULL}};
 char data_ov029_020d0ee4[16] = "m36_q18_af01";
 char data_ov029_020d0ef4[16] = "m36_q19_af01";
 char data_ov029_020d0f04[16] = "m36_q02_re01";

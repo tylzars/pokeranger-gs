@@ -100,7 +100,6 @@ struct Unkov002_020f6224_3 {
     /* 40 */ struct Unk0200e688 *mUnk_40;
 };
 
-
 s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
     s32 v1;
     s32 v2;
@@ -111,8 +110,9 @@ s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
         case 1:
             v2 = a0->mUnk_20 == 5;
             if (v2 != 0) {
-                a0->mUnk_24 = func_0200e688((struct Unk0200e688_2 *) a0->mUnk_40, (struct Unk0200e688B_6 *) &a0->mUnk_0c, a0->mUnk_04, a0->mUnk_08 | 0x10, a0->mUnk_28,
-                                            a0->mUnk_2c, a0->mUnk_30, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
+                a0->mUnk_24 = func_0200e688(
+                    (struct Unk0200e688_2 *) a0->mUnk_40, (struct Unk0200e688B_6 *) &a0->mUnk_0c, a0->mUnk_04,
+                    a0->mUnk_08 | 0x10, a0->mUnk_28, a0->mUnk_2c, a0->mUnk_30, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
                 func_02002150((struct Unk02002150Z *) &a0->mUnk_0c);
                 a0->mUnk_00 = 2;
             }
@@ -131,8 +131,6 @@ s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
 }
 
 typedef s32 (*FN)(...);
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 extern u8 data_ov002_0212404c[];
 extern u8 data_ov002_02124058[];
@@ -190,7 +188,6 @@ struct Unkov002_020f6bd8W {
     /* 00 */ s32 pad_00[14];
     /* 38 */ s32 mUnk_38;
 };
-
 
 void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0) {
     s32 v1 __attribute__((aligned(4)));

@@ -15,8 +15,6 @@
 #include "unk_virtuals.h"
 #include "main/code_0200191c.h"
 
-
-
 struct Unk02019e94 {
     /* 0 */ u32 mUnk_00;
     /* 4 */ u32 mUnk_04;
@@ -127,7 +125,6 @@ s32 func_02019f44(struct Unk02019f44 *a0) {
     }
 }
 
-
 void func_0201a0e0(struct Unk02019f44 *a0, u32 a1, s32 a2) {
     switch (a1) {
         case 0x5245434e:
@@ -172,7 +169,6 @@ struct Unk0201a190W {
     /* 04 */ struct Unk0201a190X mUnk_04;
 };
 
-
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 void func_0201a190(struct Unk0201a190Y *a0, struct Unk0201a190W *a1) {
@@ -189,8 +185,8 @@ void func_0201a190(struct Unk0201a190Y *a0, struct Unk0201a190W *a1) {
         s32 v9 = func_02019b08((v4 << 2) + 0x9e2);
         s32 v10 = func_02019b08((v5 << 2) + 0x9e3);
         s32 v11 = func_02019b08((v6 << 2) + 0x9e4);
-        a0->mUnk_3c[i] =
-            (struct Unk0201a190Y *) func_02018650((struct Unk02018650X *) a0->mUnk_38, a0->mUnk_2c, v8, v9, v10, v11, v7);
+        a0->mUnk_3c[i] = (struct Unk0201a190Y *) func_02018650((struct Unk02018650X *) a0->mUnk_38, a0->mUnk_2c, v8, v9,
+                                                               v10, v11, v7);
     }
 }
 #pragma opt_propagation reset

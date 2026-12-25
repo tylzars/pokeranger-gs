@@ -156,7 +156,8 @@ void func_ov002_020e57bc(struct Unkov002_020e57bcY *a0, struct Unkov002_020e57bc
     struct Unkov002_020e57bcV **v3;
 
     a0->mUnk_0c = func_0205dd38(&data_020bd32c);
-    v1 = (struct Unkov002_020e57bcZ **) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) a1->mUnk_1f44, (s32 (*)()) 0x30d10002);
+    v1 = (struct Unkov002_020e57bcZ **) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) a1->mUnk_1f44,
+                                                                              (s32(*)()) 0x30d10002);
     a0->mUnk_70 = v1;
     a0->mUnk_6c = v1;
     if (a0->mUnk_0c != 0) {

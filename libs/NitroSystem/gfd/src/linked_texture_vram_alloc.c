@@ -35,9 +35,11 @@ u32 NNS_GfdAllocLnkTexVram(u32 szByte, s32 is4x4comp, u32 opt) {
         return 0;
     }
     if (is4x4comp != 0) {
-        result = func_02069548((struct Unk020c221c_5 *) &gTexVramManager.mMgr4x4, (struct Unk020694ecB_4 **) &gTexVramManager.mBlockList, (s32 *) &addr, size);
+        result = func_02069548((struct Unk020c221c_5 *) &gTexVramManager.mMgr4x4,
+                               (struct Unk020694ecB_4 **) &gTexVramManager.mBlockList, (s32 *) &addr, size);
     } else {
-        result = func_02069548((struct Unk020c221c_5 *) &gTexVramManager.mMgrNrm, (struct Unk020694ecB_4 **) &gTexVramManager.mBlockList, (s32 *) &addr, size);
+        result = func_02069548((struct Unk020c221c_5 *) &gTexVramManager.mMgrNrm,
+                               (struct Unk020694ecB_4 **) &gTexVramManager.mBlockList, (s32 *) &addr, size);
     }
     if (result == 0) {
         return 0;
@@ -56,9 +58,11 @@ s32 NNS_GfdFreeLnkTexVram(u32 texKey) {
     is4x4 = (texKey & 0x80000000) >> 31;
     if (size != 0) {
         if (is4x4 != 0) {
-            result = func_02069720((struct Unk020c221c_3 *) &gTexVramManager.mMgr4x4, (struct Unk020694ecB_3 **) &gTexVramManager.mBlockList, addr, size);
+            result = func_02069720((struct Unk020c221c_3 *) &gTexVramManager.mMgr4x4,
+                                   (struct Unk020694ecB_3 **) &gTexVramManager.mBlockList, addr, size);
         } else {
-            result = func_02069720((struct Unk020c221c_3 *) &gTexVramManager.mMgrNrm, (struct Unk020694ecB_3 **) &gTexVramManager.mBlockList, addr, size);
+            result = func_02069720((struct Unk020c221c_3 *) &gTexVramManager.mMgrNrm,
+                                   (struct Unk020694ecB_3 **) &gTexVramManager.mBlockList, addr, size);
         }
         if (result != 0) {
             return 0;

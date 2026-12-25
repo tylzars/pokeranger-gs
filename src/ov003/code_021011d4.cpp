@@ -76,7 +76,8 @@ void UnkStruct_0211c94c::func_v8(s32 a1) {
     }
     if (mUnk_2250 == 0) {
         func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[0], (struct Unkov003_0211e4dc *) &mUnk_e08);
-        func_ov003_0210f6e0((struct Unkov003_0210f6e0Z *) mUnk_e58, (struct Unkov003_02122cd8 *) &data_ov003_02122cd8[0]);
+        func_ov003_0210f6e0((struct Unkov003_0210f6e0Z *) mUnk_e58,
+                            (struct Unkov003_02122cd8 *) &data_ov003_02122cd8[0]);
         func_ov003_02113f38((struct Unkov003_02113f38 *) &mUnk_e60);
         func_ov003_02113f84((struct Unkov003_02113f94 *) &mUnk_e60, (struct Unkov003_0211e4dc *) &mUnk_e08);
         func_ov003_02114a88((struct Unkov003_02114a88 *) &mUnk_128c);

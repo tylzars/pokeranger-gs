@@ -55,7 +55,16 @@
 #include "main/code_0204123c.h"
 
 u8 data_ov003_0211da08[20] = "LoadCapturePokemon";
-u8 data_ov003_0211da4c[216] = {0xe2, 0x18, 0, 0, 0xff, 0, 0, 0, 0x45, 0, 0, 0, 0xdf, 0x18, 0, 0, 0xff, 0, 0, 0, 0x45, 0, 0, 0, 0xd9, 0x18, 0, 0, 0xff, 0, 0, 0, 0x45, 0, 0, 0, 0xdc, 0x18, 0, 0, 1, 0, 0, 0, 0x45, 0, 0, 0, 0xdd, 0x18, 0, 0, 1, 0, 0, 0, 0x45, 0, 0, 0, 0xfb, 0x18, 0, 0, 0x1f, 0, 0, 0, 0x45, 0, 0, 0, 0xfd, 0x18, 0, 0, 0xf, 0, 0, 0, 0x45, 0, 0, 0, 0xff, 0x18, 0, 0, 0xff, 0, 0, 0, 0x65, 0, 0, 0, 0xe0, 0x18, 0, 0, 1, 0, 0, 0, 0x45, 0, 0, 0, 0xd5, 0x18, 0, 0, 1, 0, 0, 0, 0x45, 0, 0, 0, 0xd6, 0x18, 0, 0, 1, 0, 0, 0, 0x45, 0, 0, 0, 0xd8, 0x18, 0, 0, 1, 0, 0, 0, 0x45, 0, 0, 0, 0x6f, 1, 0, 1, 7, 0, 0, 0, 0x45, 0, 0, 0, 0xf3, 0x18, 0, 0, 7, 0, 0, 0, 0x45, 0, 0, 0, 0x6d, 1, 0, 1, 3, 0, 0, 0, 0x45, 0, 0, 0, 0x61, 1, 0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0, 0xf9, 0x18, 0, 0, 0xff, 0xff, 0xff, 0xff, 0x65, 0, 0, 0, 0x60, 1, 0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0};
+u8 data_ov003_0211da4c[216] = {
+    0xe2, 0x18, 0, 0, 0xff, 0,    0,    0,    0x45, 0, 0, 0, 0xdf, 0x18, 0, 0, 0xff, 0,    0,    0,    0x45, 0, 0, 0,
+    0xd9, 0x18, 0, 0, 0xff, 0,    0,    0,    0x45, 0, 0, 0, 0xdc, 0x18, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0,
+    0xdd, 0x18, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0, 0xfb, 0x18, 0, 0, 0x1f, 0,    0,    0,    0x45, 0, 0, 0,
+    0xfd, 0x18, 0, 0, 0xf,  0,    0,    0,    0x45, 0, 0, 0, 0xff, 0x18, 0, 0, 0xff, 0,    0,    0,    0x65, 0, 0, 0,
+    0xe0, 0x18, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0, 0xd5, 0x18, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0,
+    0xd6, 0x18, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0, 0xd8, 0x18, 0, 0, 1,    0,    0,    0,    0x45, 0, 0, 0,
+    0x6f, 1,    0, 1, 7,    0,    0,    0,    0x45, 0, 0, 0, 0xf3, 0x18, 0, 0, 7,    0,    0,    0,    0x45, 0, 0, 0,
+    0x6d, 1,    0, 1, 3,    0,    0,    0,    0x45, 0, 0, 0, 0x61, 1,    0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0,
+    0xf9, 0x18, 0, 0, 0xff, 0xff, 0xff, 0xff, 0x65, 0, 0, 0, 0x60, 1,    0, 1, 0xff, 0xff, 0xff, 0xff, 0x45, 0, 0, 0};
 u8 data_ov003_0211db84[24] = "SkyCaptureContext.cpp";
 
 void func_ov003_02116654(struct Unkov003_02116654 *a0, s32 a1, struct Unkov003_02116654Z a2) {
@@ -285,7 +294,8 @@ void func_ov003_021167e0(struct Unkov003_020dd790_2 *a0) {
 s32 UnkStruct_0211d910::func_v13(s32 a1, s32 a2) {
     s32 v1;
 
-    if ((struct Unkov003_020e94d4Y *) func_ov003_020e94d4((struct Unkov003_020e94d4X_2 *) ((struct Unkov003_020e94d4X *) (((s32) this) + 0x273c)), a1, 1)) {
+    if ((struct Unkov003_020e94d4Y *) func_ov003_020e94d4(
+            (struct Unkov003_020e94d4X_2 *) ((struct Unkov003_020e94d4X *) (((s32) this) + 0x273c)), a1, 1)) {
         v1 = 1;
     } else {
         v1 = 0;
@@ -1559,7 +1569,8 @@ static inline void Set9_(struct V9_ *d, s32 x, s32 y) {
 static inline s32 Mul12_(s32 a) {
     return (s32) ((((s64) a << 12) + 0x800) >> 12);
 }
-// non-matching: regs, sched: 22 words differ (first +0x9c)
+// non-matching: regs, sched: 22 words differ (first +0x9c): the point fetched from func_v11 and the order of the two
+// Q12 products non-matching: frame, regs, order: 56 words differ (first +0x88)
 void func_ov003_02116ad0(s32 a0, s32 a1) {
     s32 v2;
     s32 v3;
@@ -1661,7 +1672,7 @@ void func_ov003_02116ad0(s32 a0, s32 a1) {
 UnkStruct_0211d980::~UnkStruct_0211d980() {}
 
 void func_ov003_02116e04(UnkStruct_0211db2c *a0, s32 a1) {
-    func_02065930(8, data_ov003_0211c608);
+    func_02065930(8, (u8 *) data_ov003_0211c608);
     func_02052d50();
     a0->mUnk_50 = a1;
     a0->func_v10();
@@ -1856,11 +1867,11 @@ void func_ov003_02117258(void *a0) {
         v4 = (s32) a0;
         do {
             func_0200e9cc(ge4dc, *(s32 *) ((u8 *) v4 + 0x208), *(s32 *) ((u8 *) v4 + 0x20c),
-                                          *(s32 *) ((u8 *) v4 + 0x210), 0, 0, 0, 0, 0, 0);
+                          *(s32 *) ((u8 *) v4 + 0x210), 0, 0, 0, 0, 0, 0);
             v3++;
             v4 += 0xc;
         } while (v3 < *(s32 *) ((u8 *) a0 + 0x204));
     }
     func_02002960((*(struct Unkov003_02117258Z **) &data_020aa2d4), v2, data_ov003_0211db84, 0x123,
-                                  data_ov003_0211da08);
+                  data_ov003_0211da08);
 }

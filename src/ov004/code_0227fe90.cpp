@@ -89,8 +89,8 @@ void func_ov004_0227ff70(void) {
         k = i * 3;
         for (j = 0; j < 3; j++, k++) {
             b20[0] = data_ov004_022af818[k];
-            func_ov004_0229701c((struct Unkov004_02296dfc *) gEditAddrKeyboard->mRowTexts[i], r.mX,
-                                r.mY, r.mWidth, r.mHeight, 2, 0x480, b20);
+            func_ov004_0229701c((struct Unkov004_02296dfc *) gEditAddrKeyboard->mRowTexts[i], r.mX, r.mY, r.mWidth,
+                                r.mHeight, 2, 0x480, b20);
             r.mX += 0x20;
         }
         gEditAddrKeyboard->mRowTextRanges[i] = func_ov004_02295f60(0, bg, 0);

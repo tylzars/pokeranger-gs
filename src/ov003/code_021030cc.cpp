@@ -762,8 +762,6 @@ struct Unkov003_0210360cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-
-// non-matching: size, frame: 8 bytes larger (0x90 vs 0x88); 8 words differ (first +0x4)
 s32 func_ov003_0210360c(struct Unkov003_0210360c *a0) {
     s32 v1;
     u16 v2;
@@ -779,7 +777,7 @@ s32 func_ov003_0210360c(struct Unkov003_0210360c *a0) {
         v4->mUnk_1e8 = v4->mUnk_1e8 | 0x8000000;
         v5 = (Unkov003_0210360cZ *) (v4->mUnk_00->mUnk_2c(v4));
         struct Unk020031ac w = *(struct Unk020031ac *) v5;
-        ((s32 (*)(...)) func_ov003_02116774)(data_ov003_02126550, v2, v1, v3, 0, w.mUnk_00, w.mUnk_04);
+        ((s32(*)(...)) func_ov003_02116774)(data_ov003_02126550, v2, v1, v3, 0, w.mUnk_00, w.mUnk_04);
     }
     return 0;
 }
@@ -1171,7 +1169,8 @@ s32 func_ov003_02103c38(struct Unkov003_02103c38 *a0) {
     v3 = a0->mUnk_0c;
     v4 = (struct Unkov003_0210a16c_10 *) func_ov003_0210227c(v1);
     if (v4) {
-        func_ov003_021008d8((struct Unkov003_02100394 *) v4->mUnk_1d8, (struct Unkov003_021008d8 *) &sp0, v3, (struct Unk0207178c *) &sp14);
+        func_ov003_021008d8((struct Unkov003_02100394 *) v4->mUnk_1d8, (struct Unkov003_021008d8 *) &sp0, v3,
+                            (struct Unk0207178c *) &sp14);
         func_ov003_021031a8_setPos(v4, sp14);
     }
     return 0;

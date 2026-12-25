@@ -19,7 +19,9 @@
 #include "ov030/code_020d0b7c_ov030.h"
 
 u8 data_ov030_020d5d88[16] = "LoadResource";
-u8 data_ov030_020d5dfc[36] = {0x53, 0x69, 0x67, 0x6e, 0x52, 0x65, 0x67, 0x69, 0x73, 0x74, 0x65, 0x72, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov030_020d5dfc[36] = {0x53, 0x69, 0x67, 0x6e, 0x52, 0x65, 0x67, 0x69, 0x73, 0x74, 0x65, 0x72,
+                              0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
 void func_ov030_020d5294(struct Unkov030_020d5294Y *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
@@ -78,8 +80,8 @@ void UnkStruct_020d5468::func_v10() {
     func_02002960((struct Unk02002960Z *) (*(s32 *) ((u8 *) &data_020aa2d4)), 0, (u8 *) data_ov030_020d5dfc, 0x2f,
                   (u8 *) data_ov030_020d5d88);
     *(s32 *) ((u8 *) this + 0x14) = (s32) (struct Unkov030_020d5e30 *) &data_ov030_020d5e30;
-    *(s32 *) ((u8 *) this + 0x10) =
-        ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov030_020d5e30)))((s32) (struct Unkov030_020d5e30 *) &data_ov030_020d5e30, 4);
+    *(s32 *) ((u8 *) this + 0x10) = ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov030_020d5e30)))(
+        (s32) (struct Unkov030_020d5e30 *) &data_ov030_020d5e30, 4);
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x14) + 0x50) = 4;
     func_v15();
 }

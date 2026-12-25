@@ -14,6 +14,8 @@
 #include "unk_virtuals.h"
 #include "registers.h"
 
+inline UnkStruct_02033cd0::~UnkStruct_02033cd0() {}
+
 struct Unk0203577cB {
     /* 00 */ u8 pad_00[0x74];
     /* 74 */ s32 (*mUnk_74)(...);
@@ -28,8 +30,9 @@ void func_0203577c(struct Unk0203577cB **a0, s32 a1) {
 
     v1 = 0;
     for (;;) {
-        if (v1 == a1)
+        if (v1 == a1) {
             break;
+        }
         ((UnkVirtuals *) a0)->func_v29();
         v1++;
     }
@@ -68,7 +71,6 @@ struct Unk020357b0W {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
-
 
 // non-matching: regs: 39 words differ (first +0x34)
 void func_020357b0(struct Unk020357b0X *a0) {
@@ -475,7 +477,8 @@ void UnkStruct_0203550c::func_v23(s32 a1) {
     func_020330b8((struct Unk020292c4 *) this, 1, a1);
 }
 
-// non-matching: size: 4 bytes smaller (0xc8 vs 0xcc)
+// non-matching: size: no str of v1.mUnk_04 before the second reg write vs str r6,[sp,#4]; 4 bytes smaller (0xc8 vs
+// 0xcc) non-matching: size: 4 bytes smaller (0xc8 vs 0xcc); one dead stack store of the second coordinate is missing
 s32 UnkStruct_0203550c::func_v2(s32 a1, struct Unk020291bcB *a2) {
     Unk020031ac v1 __attribute__((aligned(4)));
     s32 v2;
@@ -708,7 +711,6 @@ void UnkStruct_02035fd0::func_v19() {
 s32 UnkStruct_02035fd0::func_v2(s32 a1, struct Unk020291bcB *a2) {
     UnkStruct_0202902c::func_v2(a1, a2);
 }
-
 
 void UnkStruct_02035fd0::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 a0 = (s32) this;

@@ -7,8 +7,6 @@
 #include "ov003/code_020f12e0.h"
 #include "main/code_0204f230.h"
 
-
-
 struct Unkov003_020f1e6cZ {
     /* 00 */ s32 pad_00[5];
     /* 14 */ s32 (*mUnk_14)(...);
@@ -518,7 +516,6 @@ void func_ov003_020f217c(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2) {
         a0->mUnk_4c.mUnk_1c8 = a2;
     }
 }
-
 
 // non-matching: regs: 3 words differ (first +0xc8)
 s32 func_ov003_020f2200(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2, s32 a3) {

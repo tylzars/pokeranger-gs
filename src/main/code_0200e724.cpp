@@ -48,7 +48,8 @@ struct Unk02010668 *func_0200e724(struct Unk0200e724Z *a0, s32 a1, s32 a2, s32 a
         }
     }
     if (v1 == 0) {
-        v1 = (struct Unk0200ed34 *) func_0200e850((s32) a0, (s32) a1, (s32) a2, (s32) a3, (s32) a4, (s32) a5, (s32) a6, (s32) a7, (s32) a8, (s32) a9);
+        v1 = (struct Unk0200ed34 *) func_0200e850((s32) a0, (s32) a1, (s32) a2, (s32) a3, (s32) a4, (s32) a5, (s32) a6,
+                                                  (s32) a7, (s32) a8, (s32) a9);
         a0->mUnk_04[v2] = v1;
     }
     return (struct Unk02010668 *) v1;
@@ -171,7 +172,6 @@ struct Unk0200eb58X {
     /* 34 */ s32 mUnk_34;
 };
 
-
 s32 func_0200eb58(struct Unk0200eb58X *a0) {
     s32 v1;
     s32 v2;
@@ -200,8 +200,9 @@ s32 func_0200eb58(struct Unk0200eb58X *a0) {
         case 1:
             v5 = a0->mUnk_30 == 5;
             if (v5 != 0) {
-                a0->mUnk_34 = func_0200e688((struct Unk0200e688_2 *) a0, (struct Unk0200e688B_6 *) a0->mUnk_1c, v3->mUnk_04, v3->mUnk_08 | 0x10, v3->mUnk_10, v3->mUnk_14,
-                                            v3->mUnk_18, v3->mUnk_1c, v3->mUnk_20, v3->mUnk_24);
+                a0->mUnk_34 = func_0200e688((struct Unk0200e688_2 *) a0, (struct Unk0200e688B_6 *) a0->mUnk_1c,
+                                            v3->mUnk_04, v3->mUnk_08 | 0x10, v3->mUnk_10, v3->mUnk_14, v3->mUnk_18,
+                                            v3->mUnk_1c, v3->mUnk_20, v3->mUnk_24);
                 func_02002150((struct Unk02002150Z *) a0->mUnk_1c);
                 a0->mUnk_18 = 2;
                 v6 = a0->mUnk_10 + 1;
@@ -386,7 +387,8 @@ s32 func_0200ee10(struct Unk0200ed34 *a0, struct Unk02003040B **a1, s32 a2, s32 
     if (a4 & 4) {
         b = ((s32(*)(...)) func_0200f4a8)(a0, a1, c, b, a3, a4, h, p, a5, a6);
     } else {
-        b = func_0200fbcc((struct Unk0200fbcc *) a0, (s32) a1, (struct Unk0200fbccB *) c, (s32) b, (s32) a3, (s32) a4, (s32 *) h, (s32 *) p, (struct Unk0200fbccE *) a5, (s32) a6);
+        b = func_0200fbcc((struct Unk0200fbcc *) a0, (s32) a1, (struct Unk0200fbccB *) c, (s32) b, (s32) a3, (s32) a4,
+                          (s32 *) h, (s32 *) p, (struct Unk0200fbccE *) a5, (s32) a6);
     }
     struct Unk0200ee10B *q = c->mUnk_24;
     a0->mUnk_28 = (struct Unk0200da64C *) b;

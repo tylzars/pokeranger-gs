@@ -11,12 +11,7 @@
 #include "ov023/code_020d641c_ov023.h"
 #include "unk_virtuals.h"
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
-extern u8 data_ov023_020d9118[];
-extern u8 data_ov023_020d9184[];
-extern u8 data_ov023_020d91b8[];
 
 UnkStruct_020d4d58::UnkStruct_020d4d58() {}
 
@@ -89,7 +84,6 @@ struct Unkov023_020d5098F {
     /* 00 */ u8 pad_00[0x2c];
     /* 2c */ s32 (*mUnk_2c)(...);
 };
-
 
 void func_ov023_020d5098(struct Unkov023_020d5098 *a0, s32 a1) {
     s32 v1;
@@ -166,7 +160,6 @@ struct Unkov023_020d5194E {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 (*mUnk_0c)(...);
 };
-
 
 void func_ov023_020d5194(struct Unkov023_020d5194 *a0) {
     u32 v2;

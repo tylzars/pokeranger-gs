@@ -692,7 +692,6 @@ void func_ov028_020d42a8(struct Unkov028_020d42a8 *a0) {
     }
 }
 
-// non-matching: regs: lsr ip vs lsr sl at +0x158; smull r1, sl, r3, lr vs smull r1, lr, r3, ip at +0x17c
 void func_ov028_020d4300(struct Unk020c15a8_6 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (a4 < 0) {
         for (u32 i = 0x20; i < 0x44; i += 6) {
@@ -742,7 +741,6 @@ struct Unkov028_020d44ecY {
     /* 4bc */ s32 mUnk_4bc;
 };
 
-
 struct Unkov028_020d44ecY *func_ov028_020d44ec(s32 a0, s32 a1, s32 a2) {
     struct Unkov028_020d44ecY *v1;
     s32 v2;
@@ -769,13 +767,9 @@ extern "C" s32 func_02065a80(void *a0, s32 a1);
 
 UnkStruct_020dcfe4::~UnkStruct_020dcfe4() {}
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 extern u8 data_ov028_020dd06c[];
-extern u8 data_ov028_020dd084[];
 extern u8 data_ov028_020dd108[];
-extern u8 data_ov028_020dd120[];
 
 UnkStruct_ov028_020d45bc::UnkStruct_ov028_020d45bc() : mUnk_49c(this) {}
 

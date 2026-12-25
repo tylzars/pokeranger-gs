@@ -118,13 +118,15 @@ struct Unkov003_02106360_110 {
     /* 80 */ s32 pad_80[2];
 };
 
-extern struct Unkov003_02106360U data_ov003_0211d980;
 extern struct Unkov003_02106360_110 data_ov003_0212656c[];
-s32 func_ov003_020edb9c(...);
 
 struct V02106360 {
     s32 x, y;
 };
+extern struct Unkov003_02106360U data_ov003_0211d980;
+
+s32 func_ov003_020edb9c(...);
+
 void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360Y *a1) {
     s32 v2;
     struct Unkov003_02106360V *v3;
@@ -186,11 +188,9 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
     if (v9 >= 8) {
         return;
     }
-    v10 = (struct Unkov003_02106360T *) operator new(0x3c);
-    if (v10) {
-        v10 = (struct Unkov003_02106360T *) func_ov003_020f4980((struct Unkov003_020edb9c_2 *) v10);
-    }
-    func_ov003_020f3968((s32) v5, (s32) v9, (s32) a0->mUnk_18, (struct Unkov003_020f3968Z *) &sp1c, (FN **) v10, (s32) v4);
+    v10 = (struct Unkov003_02106360T *) new UnkStruct_020f4954;
+    func_ov003_020f3968((s32) v5, (s32) v9, (s32) a0->mUnk_18, (struct Unkov003_020f3968Z *) &sp1c, (FN **) v10,
+                        (s32) v4);
     V02106360 pos = *(V02106360 *) &v1->mUnk_08;
     if (pos.x < 0) {
         pos.y >>= 0xc;

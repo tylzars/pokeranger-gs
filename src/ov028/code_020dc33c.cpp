@@ -26,11 +26,14 @@
 typedef s32 (*FN)(...);
 
 const u8 data_ov028_020dc998[24] = {0, 0, 0x42, 0, 4, 0, 1, 0, 0, 0, 0x66, 0, 6, 0, 1, 0, 0, 0, 0xaa, 0, 8, 0, 1, 0};
-const u8 data_ov028_020dc9b0[48] = {0, 0, 0xe, 0, 5, 0, 1, 0, 0x3c, 0, 0x4b, 0, 7, 0, 1, 0, 0, 0, 0x69, 0, 4, 0, 1, 0, 0, 0, 0x8d, 0, 6, 0, 1, 0, 0, 0, 0xa9, 0, 8, 0, 1, 0, 0x80, 0, 0x2d, 0, 0xff, 0xff, 0xd, 0};
+const u8 data_ov028_020dc9b0[48] = {0, 0, 0xe,  0, 5, 0, 1, 0, 0x3c, 0, 0x4b, 0, 7,    0,    1,   0,
+                                    0, 0, 0x69, 0, 4, 0, 1, 0, 0,    0, 0x8d, 0, 6,    0,    1,   0,
+                                    0, 0, 0xa9, 0, 8, 0, 1, 0, 0x80, 0, 0x2d, 0, 0xff, 0xff, 0xd, 0};
 u8 data_ov028_020dd654[16] = "LoadResource";
 u8 data_ov028_020dd6bc[20] = "GameTitleScene.cpp";
 u8 data_ov028_020dd6d0[12] = "title_init";
-u8 data_ov028_020dd6dc[36] = {0x74, 0x69, 0x74, 0x6c, 0x65, 0x5f, 0x6d, 0x61, 0x69, 0x6e, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov028_020dd6dc[36] = {0x74, 0x69, 0x74, 0x6c, 0x65, 0x5f, 0x6d, 0x61, 0x69, 0x6e, 0, 0, 0, 0, 0, 0, 0, 0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0};
 
 void func_ov028_020dc33c(s32 a0) {
     UnkStruct_020064ac *v2 __attribute__((aligned(4)));
@@ -92,37 +95,43 @@ s32 func_ov028_020dc530(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     for (s32 v8 = 0; v8 < a3; v8++) {
         v9 = e[v8].mUnk_04;
         if (v9 == -1) {
-            v10 = *(s32 *)((u8 *)((u8 *) &data_020bd32c)) + (*(s32 *)((u8 *)((u8 *) &data_020bd32c) + 4) << 2);
+            v10 = *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) + (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2);
             v11 = v10 + 4;
-            if (*(u16 *)((u8 *)v10 + 0x32) == 2) {
-                switch (func_0205eb40((Unk020bd32c *) (s32)((u8 *) &data_020bd32c))) {
-                case 1:
-                    v11 = (s32)names.m[0];
-                    break;
-                case 2:
-                    v11 = (s32)names.m[1];
-                    break;
-                case 3:
-                    v11 = (s32)names.m[2];
-                    break;
-                case 4:
-                    v11 = (s32)names.m[3];
-                    break;
-                case 5:
-                    v11 = (s32)names.m[4];
-                    break;
+            if (*(u16 *) ((u8 *) v10 + 0x32) == 2) {
+                switch (func_0205eb40((Unk020bd32c *) (s32) ((u8 *) &data_020bd32c))) {
+                    case 1:
+                        v11 = (s32) names.m[0];
+                        break;
+                    case 2:
+                        v11 = (s32) names.m[1];
+                        break;
+                    case 3:
+                        v11 = (s32) names.m[2];
+                        break;
+                    case 4:
+                        v11 = (s32) names.m[3];
+                        break;
+                    case 5:
+                        v11 = (s32) names.m[4];
+                        break;
                 }
             }
         } else {
             v11 = (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x10000e8, v9);
         }
-        v12 = (func_0206ac44((NNSG2dFont *) func_02008fb8((s32)((u8 *) &data_020aa750), 0x1000115), 0, (const u8 *) v11, 0) + 0xf) / 0x10 << 1;
+        v12 = (func_0206ac44((NNSG2dFont *) func_02008fb8((s32) ((u8 *) &data_020aa750), 0x1000115), 0,
+                             (const u8 *) v11, 0) +
+               0xf) /
+                  0x10
+              << 1;
         v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;
         if (e[v8].mUnk_00 == 0) {
-            func_02006818((UnkStruct_020064ac *) a1, 0, v12, v15, 0x10 - (v12 >> 1), e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
+            func_02006818((UnkStruct_020064ac *) a1, 0, v12, v15, 0x10 - (v12 >> 1), e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe,
+                          0x1000115, 0);
             ((UnkVirtuals *) a1)->func_v3(0, v12 << 2, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 1);
         } else {
-            func_02006818((UnkStruct_020064ac *) a1, 0, v12, v15, e[v8].mUnk_00 >> 3, e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
+            func_02006818((UnkStruct_020064ac *) a1, 0, v12, v15, e[v8].mUnk_00 >> 3, e[v8].mUnk_02 >> 3, a4, -1, 0,
+                          0xe, 0x1000115, 0);
             ((UnkVirtuals *) a1)->func_v3(0, e[v8].mUnk_00 & 7, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 0);
         }
         a4 += v12 + (v12 << 1);
@@ -189,69 +198,25 @@ void UnkStruct_020dc7a4::func_v14() {
 }
 
 void (*data_ov028_020dceb4[66])(void) = {
-    (void (*)(void)) func_ov028_020d3248,
-    (void (*)(void)) func_ov028_020d3280,
-    (void (*)(void)) func_ov028_020d329c,
-    (void (*)(void)) func_ov028_020d32b8,
-    (void (*)(void)) func_ov028_020d32e0,
-    (void (*)(void)) func_ov028_020d3324,
-    (void (*)(void)) func_ov028_020d3354,
-    (void (*)(void)) func_ov028_020d3380,
-    (void (*)(void)) func_ov028_020d33b0,
-    (void (*)(void)) func_ov028_020d33d4,
-    (void (*)(void)) func_ov028_020d33f8,
-    (void (*)(void)) func_ov028_020d3438,
-    (void (*)(void)) func_ov028_020d3490,
-    (void (*)(void)) func_ov028_020d34e4,
-    (void (*)(void)) func_ov028_020d353c,
-    (void (*)(void)) func_ov028_020d3570,
-    (void (*)(void)) func_ov028_020d3594,
-    (void (*)(void)) func_ov028_020d35c4,
-    (void (*)(void)) func_ov028_020d35e4,
-    (void (*)(void)) func_ov028_020d3624,
-    (void (*)(void)) func_ov028_020d366c,
-    (void (*)(void)) func_ov028_020d36b4,
-    (void (*)(void)) func_ov028_020d36e8,
-    (void (*)(void)) func_ov028_020d3724,
-    (void (*)(void)) func_ov028_020d376c,
-    (void (*)(void)) func_ov028_020d37b4,
-    (void (*)(void)) func_ov028_020d37cc,
-    (void (*)(void)) func_ov028_020d382c,
-    (void (*)(void)) func_ov028_020d3850,
-    (void (*)(void)) func_ov028_020d3874,
-    (void (*)(void)) func_ov028_020d389c,
-    (void (*)(void)) func_ov028_020d38c4,
-    (void (*)(void)) func_ov028_020d38f4,
-    (void (*)(void)) func_ov028_020d391c,
-    (void (*)(void)) func_ov028_020d3930,
-    (void (*)(void)) func_ov028_020d3958,
-    (void (*)(void)) func_ov028_020d3990,
-    (void (*)(void)) func_ov028_020d39b8,
-    (void (*)(void)) func_ov028_020d39f0,
-    (void (*)(void)) func_ov028_020d3a18,
-    (void (*)(void)) func_ov028_020d3a38,
-    (void (*)(void)) func_ov028_020d3a64,
-    (void (*)(void)) func_ov028_020d3a80,
-    (void (*)(void)) func_ov028_020d3acc,
-    (void (*)(void)) func_ov028_020d3b04,
-    (void (*)(void)) func_ov028_020d3b34,
-    (void (*)(void)) func_ov028_020d3bb0,
-    (void (*)(void)) func_ov028_020d3bcc,
-    (void (*)(void)) func_ov028_020d3bfc,
-    (void (*)(void)) func_ov028_020d3c10,
-    (void (*)(void)) func_ov028_020d3c24,
-    (void (*)(void)) func_ov028_020d3c44,
-    (void (*)(void)) func_ov028_020d3c80,
-    (void (*)(void)) func_ov028_020d3cc0,
-    (void (*)(void)) func_ov028_020d3cdc,
-    (void (*)(void)) func_ov028_020d3cf8,
-    (void (*)(void)) func_ov028_020d3d14,
-    (void (*)(void)) func_ov028_020d3d2c,
-    (void (*)(void)) func_ov028_020d3d48,
-    (void (*)(void)) func_ov028_020d3d64,
-    (void (*)(void)) func_ov028_020d3d80,
-    (void (*)(void)) func_ov028_020d3d9c,
-    (void (*)(void)) func_ov028_020d3db8,
-    (void (*)(void)) func_ov028_020d3dd4,
-    (void (*)(void)) func_ov028_020d3df4,
-    0};
+    (void (*)(void)) func_ov028_020d3248, (void (*)(void)) func_ov028_020d3280, (void (*)(void)) func_ov028_020d329c,
+    (void (*)(void)) func_ov028_020d32b8, (void (*)(void)) func_ov028_020d32e0, (void (*)(void)) func_ov028_020d3324,
+    (void (*)(void)) func_ov028_020d3354, (void (*)(void)) func_ov028_020d3380, (void (*)(void)) func_ov028_020d33b0,
+    (void (*)(void)) func_ov028_020d33d4, (void (*)(void)) func_ov028_020d33f8, (void (*)(void)) func_ov028_020d3438,
+    (void (*)(void)) func_ov028_020d3490, (void (*)(void)) func_ov028_020d34e4, (void (*)(void)) func_ov028_020d353c,
+    (void (*)(void)) func_ov028_020d3570, (void (*)(void)) func_ov028_020d3594, (void (*)(void)) func_ov028_020d35c4,
+    (void (*)(void)) func_ov028_020d35e4, (void (*)(void)) func_ov028_020d3624, (void (*)(void)) func_ov028_020d366c,
+    (void (*)(void)) func_ov028_020d36b4, (void (*)(void)) func_ov028_020d36e8, (void (*)(void)) func_ov028_020d3724,
+    (void (*)(void)) func_ov028_020d376c, (void (*)(void)) func_ov028_020d37b4, (void (*)(void)) func_ov028_020d37cc,
+    (void (*)(void)) func_ov028_020d382c, (void (*)(void)) func_ov028_020d3850, (void (*)(void)) func_ov028_020d3874,
+    (void (*)(void)) func_ov028_020d389c, (void (*)(void)) func_ov028_020d38c4, (void (*)(void)) func_ov028_020d38f4,
+    (void (*)(void)) func_ov028_020d391c, (void (*)(void)) func_ov028_020d3930, (void (*)(void)) func_ov028_020d3958,
+    (void (*)(void)) func_ov028_020d3990, (void (*)(void)) func_ov028_020d39b8, (void (*)(void)) func_ov028_020d39f0,
+    (void (*)(void)) func_ov028_020d3a18, (void (*)(void)) func_ov028_020d3a38, (void (*)(void)) func_ov028_020d3a64,
+    (void (*)(void)) func_ov028_020d3a80, (void (*)(void)) func_ov028_020d3acc, (void (*)(void)) func_ov028_020d3b04,
+    (void (*)(void)) func_ov028_020d3b34, (void (*)(void)) func_ov028_020d3bb0, (void (*)(void)) func_ov028_020d3bcc,
+    (void (*)(void)) func_ov028_020d3bfc, (void (*)(void)) func_ov028_020d3c10, (void (*)(void)) func_ov028_020d3c24,
+    (void (*)(void)) func_ov028_020d3c44, (void (*)(void)) func_ov028_020d3c80, (void (*)(void)) func_ov028_020d3cc0,
+    (void (*)(void)) func_ov028_020d3cdc, (void (*)(void)) func_ov028_020d3cf8, (void (*)(void)) func_ov028_020d3d14,
+    (void (*)(void)) func_ov028_020d3d2c, (void (*)(void)) func_ov028_020d3d48, (void (*)(void)) func_ov028_020d3d64,
+    (void (*)(void)) func_ov028_020d3d80, (void (*)(void)) func_ov028_020d3d9c, (void (*)(void)) func_ov028_020d3db8,
+    (void (*)(void)) func_ov028_020d3dd4, (void (*)(void)) func_ov028_020d3df4, 0};

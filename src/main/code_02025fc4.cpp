@@ -668,7 +668,6 @@ void func_02026850(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-
 s32 func_020268d4(s32 a0, struct Unk020268d4 *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v4;

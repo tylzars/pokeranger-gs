@@ -41,8 +41,7 @@ struct Unkov003_020e54e4R {
     /* 44 */ s32 mUnk_44;
 };
 
-
-// non-matching: order: 5 words differ (first +0x60): store and return value
+// non-matching: regs, sched: 5 words differ (first +0x60): store and return value
 s32 func_ov003_020e54e4(s32 a0, s32 a1) {
     s32 v1;
     u32 v4;
@@ -52,7 +51,9 @@ s32 func_ov003_020e54e4(s32 a0, s32 a1) {
         if (v4 >= (*(s32 *) ((u8 *) a0 + 4))) {
             v4 -= (*(s32 *) ((u8 *) a0 + 4));
         }
-        if (((s32(*)(struct Unkov003_020e54e4Z, struct Unkov003_020e54e4Z)) func_ov003_020e5194)(*(struct Unkov003_020e54e4Z *) a1, *(struct Unkov003_020e54e4Z *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x20) + (v4 * 0x10))) != 0) {
+        if (((s32(*)(struct Unkov003_020e54e4Z, struct Unkov003_020e54e4Z)) func_ov003_020e5194)(
+                *(struct Unkov003_020e54e4Z *) a1,
+                *(struct Unkov003_020e54e4Z *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x20) + (v4 * 0x10))) != 0) {
             *(s32 *) ((u8 *) a0 + 0x40) = v1;
             *(s32 *) ((u8 *) a0 + 0x44) = *(s32 *) ((u8 *) a0 + 8) - v1 - 1;
             return 1;
@@ -131,8 +132,7 @@ void func_ov003_020e5580(struct Unkov003_020e5580Y *a0, struct Unkov003_020e5580
     v5[a0->mUnk_44].mUnk_08 = v5[0].mUnk_00;
     u16 angle = FX_Atan2Idx(v5[a0->mUnk_44].mUnk_08.mUnk_04 - v5[a0->mUnk_44].mUnk_00.mUnk_04,
                             v5[a0->mUnk_44].mUnk_08.mUnk_00 - v5[a0->mUnk_44].mUnk_00.mUnk_00);
-    func_ov003_020e5580_set(&v6[a0->mUnk_44], data_0209cb44[(angle >> 4) * 2],
-                            data_0209cb44[(angle >> 4) * 2 + 1]);
+    func_ov003_020e5580_set(&v6[a0->mUnk_44], data_0209cb44[(angle >> 4) * 2], data_0209cb44[(angle >> 4) * 2 + 1]);
     a1->mUnk_18 = a0->mUnk_44 + 1;
     if (a0->mUnk_60 != 0) {
         a1->mUnk_1c = 1;
@@ -413,7 +413,9 @@ s32 func_ov003_020e5ee8(s32 a0, s32 a1, s32 a2) {
         if (v5 >= (*(s32 *) ((u8 *) a0 + 4))) {
             v5 -= (*(s32 *) ((u8 *) a0 + 4));
         }
-        if (((s32(*)(struct Unkov003_020e5ee8Z, struct Unkov003_020e5ee8Z)) func_ov003_020e5194)(*(struct Unkov003_020e5ee8Z *) a1, *(struct Unkov003_020e5ee8Z *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x20) + (v5 * 0x10))) != 0) {
+        if (((s32(*)(struct Unkov003_020e5ee8Z, struct Unkov003_020e5ee8Z)) func_ov003_020e5194)(
+                *(struct Unkov003_020e5ee8Z *) a1,
+                *(struct Unkov003_020e5ee8Z *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x20) + (v5 * 0x10))) != 0) {
             *(s32 *) ((u8 *) a0 + 0x40) = v2;
             *(s32 *) ((u8 *) a0 + 0x44) = v2 + 1;
             return 1;

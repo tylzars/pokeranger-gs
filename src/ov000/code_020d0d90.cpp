@@ -10,7 +10,7 @@
 #pragma opt_propagation off
 const u8 data_ov000_020d1b2c[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
 
-// non-matching: 26 words differ
+// non-matching: regs, order: 26 words differ
 s32 func_ov000_020d0d90(s32 a0, s32 a1, s32 a2) {
     u32 b[4];
     struct Unkov000_020d1b60 *p;

@@ -328,4 +328,3 @@ UnkStruct_020d0c98::~UnkStruct_020d0c98() {
         mUnk_08 = NULL;
     }
 }
-

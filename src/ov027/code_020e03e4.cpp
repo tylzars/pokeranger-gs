@@ -157,7 +157,7 @@ void func_ov027_020e0fc8(struct Unkov027_020dec64 *a0, u32 a1, struct Unkov027_0
     if (a1 > data_ov027_020eaaa4) {
         func_ov027_020e03cc();
     }
-    v2 = (s32 **) func_02001164(a1 + 1 << 2);
+    v2 = (s32 **) operator new(a1 + 1 << 2);
     if (!v2) {
         printf((const char *) data_ov027_020eaae8);
         func_0208da10();

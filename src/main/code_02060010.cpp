@@ -301,7 +301,8 @@ struct Unk020601dcZ {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: size: 4 bytes smaller (0x1ac vs 0x1b0), the third screen setup drops the first store of mUnk_00 = 0
+// non-matching: size, frame: 4 bytes smaller (0x1ac vs 0x1b0), the third screen setup drops the first store of mUnk_00
+// = 0
 void func_020601dc(u8 *a0) {
     u8 sp1c[32];
     struct Unk020601dcZ sp0;
@@ -504,11 +505,14 @@ void func_0206084c(struct Unk0206084cZ *a0) {
     }
     func_02060b20((struct Unk020601d4_3 *) a0);
     v1 = a0->mUnk_1c << 1;
-    func_02019218((struct Unk02019218_2 *) a0->mUnk_00, 1, (struct Unk0200ac1c_2 *) a0->mUnk_08, 0x143a, 0x1439, v1 + 0x143b, v1 + 0x143c, 1);
+    func_02019218((struct Unk02019218_2 *) a0->mUnk_00, 1, (struct Unk0200ac1c_2 *) a0->mUnk_08, 0x143a, 0x1439,
+                  v1 + 0x143b, v1 + 0x143c, 1);
     v2 = a0->mUnk_28 << 2;
-    func_02019218((struct Unk02019218_2 *) a0->mUnk_00, 1, (struct Unk0200ac1c_2 *) a0->mUnk_0c, v2 + 0xe02, v2 + 0xe01, v2 + 0xe03, v2 + 0xe04, 2);
+    func_02019218((struct Unk02019218_2 *) a0->mUnk_00, 1, (struct Unk0200ac1c_2 *) a0->mUnk_0c, v2 + 0xe02, v2 + 0xe01,
+                  v2 + 0xe03, v2 + 0xe04, 2);
     v3 = a0->mUnk_20 << 2;
-    func_02019218((struct Unk02019218_2 *) a0->mUnk_00, 1, (struct Unk0200ac1c_2 *) a0->mUnk_10, v3 + 0xe4a, v3 + 0xe49, v3 + 0xe4b, v3 + 0xe4c, 2);
+    func_02019218((struct Unk02019218_2 *) a0->mUnk_00, 1, (struct Unk0200ac1c_2 *) a0->mUnk_10, v3 + 0xe4a, v3 + 0xe49,
+                  v3 + 0xe4b, v3 + 0xe4c, 2);
     func_02061200(a0);
     func_02060e54((struct Unk02060e54Z *) a0);
     func_02060980(a0, a0->mUnk_30);

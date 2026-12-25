@@ -27,4 +27,4 @@ struct Unkov002_020df420 {
 
 void func_ov002_020df30c(struct Unkov002_02126158_4 *a0, s32 a1, struct Unk020031ac a2, s32 a3);
 s32 func_ov002_020df3ac(struct Unkov002_02126158_4 *a0);
-void func_ov002_020df420(struct Unkov002_020df420 *a0, struct Unkov002_02126158_4 *a1);
+struct Unk020031ac func_ov002_020df420(struct Unkov002_02126158_4 *a0);

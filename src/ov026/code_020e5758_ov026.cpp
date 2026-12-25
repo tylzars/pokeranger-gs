@@ -178,11 +178,11 @@ typedef s32 (*FN)(...);
 
 // non-matching: frame, regs, order: 29 words differ (first +0x0)
 void func_ov026_020e5b24(s32 a0) {
+    s32 v7;
     u32 v1 __attribute__((aligned(4)));
-    s32 v3;
     s32 v4;
     s32 v6;
-    s32 v7;
+    s32 v3;
     s32 v8;
     s32 v9;
     s32 v10;

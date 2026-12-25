@@ -42,7 +42,7 @@ void func_0203068c(struct Unk020305c4B *a0, s32 a1) {
     a0->mUnk_3c = b0.mUnk_3c;
 }
 
-// non-matching: regs, order: 43 words differ (first +0xc)
+// non-matching: regs: 25 words differ (first +0x20)
 s32 func_020307c4(struct Unk020305c4B *a0, s32 a1) {
     s32 v2;
     s32 v3;
@@ -54,8 +54,9 @@ s32 func_020307c4(struct Unk020305c4B *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4))) = 0;
     v2 = 0;
     for (;;) {
-        if (v2 == data_020b6d0c)
+        if (v2 == data_020b6d0c) {
             break;
+        }
         v1 = 0;
         v3 = a0->mUnk_00.mUnk_0c + a0->mUnk_00.mUnk_1c;
         a0->mUnk_00.mUnk_0c = v3;
@@ -273,7 +274,7 @@ void func_02030ad0(struct Unk02030ad0 *a0, struct Unk02030ad0B *a1, s32 a2) {
     }
 }
 
-// non-matching: size: 12 bytes larger (0xf4 vs 0xe8); 34 words differ (first +0x4)
+// non-matching: size: 12 bytes larger (0xf4 vs 0xe8); 33 words differ (first +0x4)
 void UnkStruct_0203b518::func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -467,8 +468,9 @@ s32 func_02031148(struct Unk02030fe4 *a0) {
     v1 = 0;
     v2 = 0;
     for (;;) {
-        if (v2 == data_020b6d0c)
+        if (v2 == data_020b6d0c) {
             break;
+        }
         if (a0->mUnk_05 == 1) {
             v1 = 1;
         } else {

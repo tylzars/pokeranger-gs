@@ -80,6 +80,7 @@ void func_0205c668(s32 a0) {
     func_0205bd10_inline()->mUnk_00_14 = 0;
 }
 
+// non-matching: regs, order: 10 words differ (first +0x80)
 s32 func_0205c790(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;

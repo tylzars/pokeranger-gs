@@ -41,11 +41,10 @@
 #include "ov003/code_020e2908.h"
 #include "ov003/code_020fb4a8.h"
 
-
-
 u8 data_ov003_0211c424[8] = "Init";
 u8 data_ov003_0211c42c[12] = "ProcMain";
-u8 data_ov003_0211c47c[24] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0};
+u8 data_ov003_0211c47c[24] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x52, 0x65, 0x73, 0x75, 0x6c,
+                              0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0};
 
 void UnkStruct_020fa7b8::func_v0(UnkStruct_ov003_0211aa30 *a1) {
     if (func_ov003_020d40cc(a1) != 0) {
@@ -61,7 +60,7 @@ void UnkStruct_020fa7b8::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
 }
 
 s32 UnkStruct_020fa7b8::func_ov003_020fa820(UnkStruct_ov003_0211aa30 *a1, s32 a2, struct Unkov003_0211df3c *a3,
-                                             s32 *a4) {
+                                            s32 *a4) {
     struct Unk02012f04B *v1 = data_ov003_0211e22c;
     struct Unkov003_020e4eccZ **v2 = (struct Unkov003_020e4eccZ **) data_ov003_0211e230;
     struct Unk02012f04 v3;
@@ -270,12 +269,7 @@ struct Unk020b61b0_10 {
     /* 40 */ s32 mUnk_40;
 };
 
-
-extern u8 data_ov003_0211c344[];
-
-UnkStruct_ov003_020fab88::UnkStruct_ov003_020fab88() {
-    *(void **) this = data_ov003_0211c344;
-}
+UnkStruct_020fab88::UnkStruct_020fab88() {}
 
 struct Unkov002_0210b5bc_12 {
     /* 000 */ void *mUnk_00;
@@ -950,7 +944,6 @@ struct Unkov003_020fab98C {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-
 void func_ov003_020fab98(struct Unkov003_020fab98 *a0, struct Unkov003_020fab98B *a1) {
     if (!(struct Unkov003_0211e230_12 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a1)) {
         ((UnkStruct_020b617c *) ((struct Unk020b617c_12 *) &data_020b617c))->func_02021e1c();
@@ -975,7 +968,6 @@ struct Unkov003_020fac58 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 mUnk_08;
 };
-
 
 s32 func_ov003_020fac58(struct Unkov003_020fac58 *a0, struct Unkov003_020d2a30_7 *a1) {
     s32 v1;
@@ -1006,11 +998,7 @@ void UnkStruct_020fab88::func_v3() {}
 
 void UnkStruct_020fab88::func_v4(struct Unkov003_020f953cY *a1) {}
 
-extern u8 data_ov003_0211c384[];
-
-UnkStruct_ov003_020fad30::UnkStruct_ov003_020fad30() {
-    *(void **) this = data_ov003_0211c384;
-}
+UnkStruct_020fad30::UnkStruct_020fad30() {}
 
 void UnkStruct_020fad30::func_v0(UnkStruct_ov003_0211aa30 *a1) {
     s32 *v1;
@@ -1120,11 +1108,7 @@ void UnkStruct_020fad30::func_v4(struct Unkov003_020f953cY *a1) {
 
 void UnkStruct_020fad30::func_v3() {}
 
-extern u8 data_ov003_0211c3c8[];
-
-UnkStruct_ov003_020fae7c::UnkStruct_ov003_020fae7c() {
-    *(void **) this = data_ov003_0211c3c8;
-}
+UnkStruct_020fae7c::UnkStruct_020fae7c() {}
 
 void UnkStruct_020fae7c::func_v0(UnkStruct_ov003_0211aa30 *a1) {
     s32 *v1;
@@ -1175,11 +1159,7 @@ void UnkStruct_020fae7c::func_v4(struct Unkov003_020f953cY *a1) {}
 
 void UnkStruct_020fae7c::func_v3() {}
 
-extern u8 data_ov003_0211c40c[];
-
-UnkStruct_ov003_020faf6c::UnkStruct_ov003_020faf6c() {
-    *(void **) this = data_ov003_0211c40c;
-}
+UnkStruct_020faf6c::UnkStruct_020faf6c() {}
 
 struct Unkov003_020faf7c {
     /* 00 */ u8 pad_00[0x8];
@@ -1738,7 +1718,8 @@ void UnkStruct_020fb070::func_v4(struct Unkov003_020f953cY *a1) {
 void UnkStruct_020fb070::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
     u8 b4[12];
 
-    func_ov003_020fb218((struct Unkov003_020fb218_2 *) this, (struct Unkov003_020d2284 *) a1, a2, (struct Unkov003_0211df3c *) data_ov003_0211e234, (struct Unkov003_020fb218B *) b4);
+    func_ov003_020fb218((struct Unkov003_020fb218_2 *) this, (struct Unkov003_020d2284 *) a1, a2,
+                        (struct Unkov003_0211df3c *) data_ov003_0211e234, (struct Unkov003_020fb218B *) b4);
 }
 
 struct Unkov003_020fb4a8_2 {
@@ -1777,7 +1758,8 @@ struct Unkov003_020fb218E_2 {
 
 extern u8 data_ov003_0211c42c[];
 
-s32 func_ov003_020fb218(struct Unkov003_020fb218_2 *a0, struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, struct Unkov003_020fb218B *a4) {
+s32 func_ov003_020fb218(struct Unkov003_020fb218_2 *a0, struct Unkov003_020d2284 *a1, s32 a2,
+                        struct Unkov003_0211df3c *a3, struct Unkov003_020fb218B *a4) {
     s32 v1;
     u32 v2;
     struct Unkov003_020fb218C_2 *v3;

@@ -36,6 +36,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
 #include "main/code_02029ac4.h"
+#include "main/code_0200b4c0.h"
 #include "code_020697b0.h"
 #include "code_0206c308.h"
 #include "main/code_02022580.h"
@@ -148,10 +149,9 @@ void func_ov002_021131dc(struct Unkov002_02112ca0_2 *a0, struct Unkov002_021131d
     v1 = a1->mUnk_00;
     if (v1) {
         func_02074e1c(sp14, v1->mUnk_04, 1, v1->mUnk_20, v1->mUnk_24, a1->mUnk_08, a1->mUnk_0c, 1,
-                                      (u16) v1->mUnk_0c * 0x8);
+                      (u16) v1->mUnk_0c * 0x8);
         v2 = a1->mUnk_04;
-        func_02074e70(sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3),
-                                      v2->mUnk_00);
+        func_02074e70(sp14, (a1->mUnk_10 * 0x10) + (((u32) (v2->mUnk_04 << 0x10) >> 0x10) << 3), v2->mUnk_00);
     } else {
         func_02074e1c(sp14, 0, 0, 0, 0, 0, 0, 0, 0);
     }
@@ -272,21 +272,7 @@ void func_ov002_02113460(struct Unkov002_02113460W *a0) {
     struct Unkov002_02113460V sp14;
     struct Unkov002_02113460U_2 sp4;
 
-    v1 = (struct Unkov002_02113460Y_2 *) operator new(0x28);
-    if (v1) {
-        v1->mUnk_00 = ((struct Unkov002_02113460Z *) &data_020a2358);
-        v1->mUnk_04 = 0;
-        v1->mUnk_08 = 1;
-        v1->mUnk_0c = 0;
-        v1->mUnk_10 = 0;
-        v1->mUnk_14 = 0;
-        v1->mUnk_18 = 0;
-        v1->mUnk_1a = 0;
-        v1->mUnk_1c = 0;
-        v1->mUnk_00 = ((struct Unkov002_02113460Z *) &data_020a2328);
-        v1->mUnk_20 = 0;
-        v1->mUnk_24 = 0;
-    }
+    v1 = (struct Unkov002_02113460Y_2 *) ::new UnkStruct_020a2328;
     sp14.mUnk_02 = 0x10;
     sp14.mUnk_00 = 2;
     sp14.mUnk_04 = 3;
@@ -328,7 +314,6 @@ void func_ov002_02113460(struct Unkov002_02113460W *a0) {
     func_020697b0();
 }
 
-
 struct Unk02113628 {
     s8 mUnk_00;
     s8 mUnk_01;
@@ -336,9 +321,9 @@ struct Unk02113628 {
 
 // non-matching: regs: 18 words differ (first +0xd0)
 void func_ov002_02113628(s32 a0, s32 a1) {
+    s32 v7;
     s32 v5;
     s32 v6;
-    s32 v7;
     s32 v8;
     s32 v9;
 
@@ -1219,7 +1204,6 @@ struct Unkov002_02113b58X {
 
 s32 func_02044610(...);
 
-// non-matching: sched: 4 words differ (first +0x144)
 void func_ov002_02113b58(void) {
     UnkStruct_020422a4 *v1;
 
@@ -1245,9 +1229,8 @@ void func_ov002_02113b58(void) {
     func_020225a0((struct Unk02022414 *) ((u8 *) &data_020b61b0), 0);
     func_020225a0((struct Unk02022414 *) ((u8 *) &data_020b61b0), 1);
     v1 = data_020b99f8;
-    v1->func_02044610(v1->vfunc_74(),
-                      (void *) ((*(struct Unkov002_02113b58X *) &data_020bd32c).mUnk_00 +
-                                ((*(struct Unkov002_02113b58X *) &data_020bd32c).mUnk_04 << 2) + 4));
+    v1->func_02044610(v1->vfunc_74(), (void *) ((*(struct Unkov002_02113b58X *) &data_020bd32c).mUnk_00 +
+                                                ((*(struct Unkov002_02113b58X *) &data_020bd32c).mUnk_04 << 2) + 4));
     (*(struct Unkov002_02113b58Y *) &data_020b974c).mUnk_20 = -1;
 }
 

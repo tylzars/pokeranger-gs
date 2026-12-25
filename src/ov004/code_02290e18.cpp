@@ -160,7 +160,6 @@ struct Unkov004_02290fa8X {
     /* 04 */ struct Unkov004_02290fa8Y *mUnk_04;
 };
 
-
 void func_ov004_02290fa8(s32 a0) {
     s32 i;
 
@@ -169,12 +168,12 @@ void func_ov004_02290fa8(s32 a0) {
     for (i = 0; i < 5; i++) {
         (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i] =
             (s32) CreateOamRangeFromNceImage(1, ((u8(*)[5]) data_ov004_022afda4)[a0][i], 1);
-        func_ov004_02296364((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
-                                            -1, 0);
-        func_ov004_02296274((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
-                                            -1, -0x2a, ((struct Unkov004_02290fa8Z *) &data_ov004_022afdc2)[i].mUnk_02);
-        func_ov004_022961f4((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
-                                            -1, 0, ((u8(*)[5]) data_ov004_022afdb3)[a0][i]);
+        func_ov004_02296364((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i], -1,
+                            0);
+        func_ov004_02296274((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i], -1,
+                            -0x2a, ((struct Unkov004_02290fa8Z *) &data_ov004_022afdc2)[i].mUnk_02);
+        func_ov004_022961f4((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i], -1,
+                            0, ((u8(*)[5]) data_ov004_022afdb3)[a0][i]);
     }
     (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_14 =
         (s32) func_ov004_022988b4((u32) 0, (s32) func_ov004_022910a4, 0, (u32) 0x78);

@@ -4,7 +4,6 @@
 #include "code_022a3454.h"
 #include "code_022a4b40.h"
 
-
 s32 func_ov004_022a4eb8(const u8 *a0, s32 a1, s32 a2) {
     s32 v1;
 

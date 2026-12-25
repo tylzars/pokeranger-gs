@@ -34,12 +34,9 @@
 #include "main/code_02012314.h"
 #include "main/code_0205b768.h"
 
-extern struct Unk020a1e78 data_020a29bc;
-
-extern u8 data_ov007_020d2514[];
-
 u8 data_ov007_020d24fc[16] = "LoadResource";
-u8 data_ov007_020d254c[20] = {0x53, 0x69, 0x67, 0x6e, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov007_020d254c[20] = {0x53, 0x69, 0x67, 0x6e, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e,
+                              0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0};
 
 UnkStruct_ov007_020d00c0::UnkStruct_ov007_020d00c0() {
     UnkStruct_020b617c *a = &data_020b617c;
@@ -47,8 +44,6 @@ UnkStruct_ov007_020d00c0::UnkStruct_ov007_020d00c0() {
     a->func_02021d6c(0x1fc);
     a->func_02021d6c(0xe5);
 }
-
-extern u8 data_ov007_020d2514[];
 
 UnkStruct_ov007_020d00c0::~UnkStruct_ov007_020d00c0() {}
 

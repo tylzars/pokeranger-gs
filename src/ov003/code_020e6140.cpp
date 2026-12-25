@@ -103,7 +103,8 @@ struct Unkov003_0211e224_10 {
 
 typedef s32 (*FN)(...);
 
-const u8 data_ov003_02119654[24] = {0x1f, 0x42, 0x1f, 0x43, 0xff, 0x43, 0xf8, 0x43, 0xf0, 0x43, 0xf0, 0x63, 0xf0, 0x7f, 0x10, 0x7f, 0x10, 0x7e, 0x18, 0x7e, 0x1f, 0x7e, 0x1f, 0x62};
+const u8 data_ov003_02119654[24] = {0x1f, 0x42, 0x1f, 0x43, 0xff, 0x43, 0xf8, 0x43, 0xf0, 0x43, 0xf0, 0x63,
+                                    0xf0, 0x7f, 0x10, 0x7f, 0x10, 0x7e, 0x18, 0x7e, 0x1f, 0x7e, 0x1f, 0x62};
 const s32 data_ov003_0211966c[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, 0x1000};
 const s32 data_ov003_02119688[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
 u8 data_ov003_0211e57c[12];
@@ -179,11 +180,45 @@ static inline void Vtx16_6550(s16 x, s16 y, s16 z) {
 static inline void VtxXY_6550(s16 x, s16 y) {
     *(volatile u32 *) 0x4000494 = (u16) x | (u16) y << 16;
 }
-struct Img6200 { u8 pad_00[4]; s32 mUnk_04; u8 pad_08[4]; s32 mUnk_0c; };
-struct Pltt6200 { s32 mUnk_00; s32 mUnk_04; };
-struct Tex6200 { u8 pad_00[0xc]; u32 mUnk_0c; u8 pad_10[8]; Pltt6200 *mUnk_18; u8 pad_1c[4]; Img6200 **mUnk_20; };
-struct Ref6200 { u8 pad_00[0x4c]; s32 mUnk_4c; };
-struct Trail6200 { u8 pad_00[4]; u32 mUnk_04; s32 mUnk_08; u32 mUnk_0c; u8 pad_10[0x10]; Quad6550 *mUnk_20; Half6550 *mUnk_24; u8 pad_28[0x24]; s32 mUnk_4c; u8 pad_50[4]; u16 mUnk_54; u16 pad_56; s32 mUnk_58; Tex6200 *mUnk_5c; Ref6200 *mUnk_60; };
+struct Img6200 {
+    u8 pad_00[4];
+    s32 mUnk_04;
+    u8 pad_08[4];
+    s32 mUnk_0c;
+};
+struct Pltt6200 {
+    s32 mUnk_00;
+    s32 mUnk_04;
+};
+struct Tex6200 {
+    u8 pad_00[0xc];
+    u32 mUnk_0c;
+    u8 pad_10[8];
+    Pltt6200 *mUnk_18;
+    u8 pad_1c[4];
+    Img6200 **mUnk_20;
+};
+struct Ref6200 {
+    u8 pad_00[0x4c];
+    s32 mUnk_4c;
+};
+struct Trail6200 {
+    u8 pad_00[4];
+    u32 mUnk_04;
+    s32 mUnk_08;
+    u32 mUnk_0c;
+    u8 pad_10[0x10];
+    Quad6550 *mUnk_20;
+    Half6550 *mUnk_24;
+    u8 pad_28[0x24];
+    s32 mUnk_4c;
+    u8 pad_50[4];
+    u16 mUnk_54;
+    u16 pad_56;
+    s32 mUnk_58;
+    Tex6200 *mUnk_5c;
+    Ref6200 *mUnk_60;
+};
 static inline void TexCoord_6200(s32 s, s32 t) {
     *(volatile u32 *) 0x4000488 = (u16) (s >> 8) | (u16) (t >> 8) << 16;
 }
@@ -397,16 +432,15 @@ void func_ov003_020e69f0(void) {
     v1 = (*(FN ***) &data_020aa2d4);
     ((UnkVirtuals *) v1)->func_v0(((u8 *) &data_ov003_0211e5bc), 0x1ab1, 0, 0);
     ((UnkVirtuals *) v1)->func_v0(((u8 *) &data_ov003_0211e5a0), 0x1ab2, 0, 0);
-    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 =
-        (struct Unkov003_020e69f0Z *) func_0200bff4(
-            (struct Unk020ab014 *) ((u8 *) &data_020ab014), (struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0, 1);
+    (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 = (struct Unkov003_020e69f0Z *) func_0200bff4(
+        (struct Unk020ab014 *) ((u8 *) &data_020ab014),
+        (struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0, 1);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
         ((struct Unkov003_020e69f0Y * (*) (...))
              func_0200c9e4)(((u8 *) &data_020ab234), (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
     func_020765e4((struct Unk0207638cB *) sp14, (void *) data_ov003_0211e5d8, 0x80);
     v2 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04;
-    func_02074e1c(sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08,
-                                  (u16) v2->mUnk_0c * 0x8);
+    func_02074e1c(sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08, (u16) v2->mUnk_0c * 0x8);
     v3 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08;
     func_02074e70(sp14, (u16) v3->mUnk_04 * 0x8, v3->mUnk_00);
     func_02074ea8(sp14, 1);
@@ -504,10 +538,10 @@ void func_ov003_020e6d40(s32 a0, FN **a1) {
 void func_ov003_020e6d94(u8 *a0) {
     s32 v1;
 
-    *(s32 *)((u8 *)a0 + 4) = 0x801;
-    *(u16 *)((u8 *)a0 + 0x1c) += 0x800;
-    *(s32 *)((u8 *)a0 + 0x14) = *(s16 *)((u8 *)((u8 *) &data_0209cb44) + (*(u16 *)((u8 *)a0 + 0x1c) >> 4 << 2));
-    v1 = *(s16 *)((u8 *)((u8 *) &data_0209cb44) + (((*(u16 *)((u8 *)a0 + 0x1c) >> 4) * 0x2) + 1 << 1));
-    *(s32 *)((u8 *)a0 + 0x18) = v1;
-    ((s32 (*)(...)) func_0200ce9c)((s32)((u8 *) &data_020ab4a0), a0, v1, (s32)((u8 *) &data_0209cb44));
+    *(s32 *) ((u8 *) a0 + 4) = 0x801;
+    *(u16 *) ((u8 *) a0 + 0x1c) += 0x800;
+    *(s32 *) ((u8 *) a0 + 0x14) = *(s16 *) ((u8 *) ((u8 *) &data_0209cb44) + (*(u16 *) ((u8 *) a0 + 0x1c) >> 4 << 2));
+    v1 = *(s16 *) ((u8 *) ((u8 *) &data_0209cb44) + (((*(u16 *) ((u8 *) a0 + 0x1c) >> 4) * 0x2) + 1 << 1));
+    *(s32 *) ((u8 *) a0 + 0x18) = v1;
+    ((s32(*)(...)) func_0200ce9c)((s32) ((u8 *) &data_020ab4a0), a0, v1, (s32) ((u8 *) &data_0209cb44));
 }

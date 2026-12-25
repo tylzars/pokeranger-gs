@@ -48,9 +48,9 @@ struct Unkov006_020d0144Z {
 };
 
 u8 data_ov006_020d0648[24] = "BinaryFileLoadManage.h";
-u8 data_ov006_020d0660[32] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov006_020d0660[32] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                              0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-// non-matching: size, frame: 20 bytes smaller (0x164 vs 0x178); 29 words differ (first +0xf8)
 void func_ov006_020d0144(void) {
     u8 sp20[32];
     struct Unkov006_020d0144Z sp4;
@@ -112,7 +112,7 @@ struct Unkov006_020d02bcX {
 extern u8 data_ov006_020d0648[];
 extern u8 data_ov006_020d0660[];
 
-// non-matching: pool, regs, order: 9 words differ (first +0x20)
+// non-matching: regs: 5 words differ (first +0x20)
 void func_ov006_020d02bc(struct Unkov006_020d02bcY *a0) {
     s32 v2;
 

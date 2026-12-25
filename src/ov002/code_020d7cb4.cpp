@@ -1004,7 +1004,6 @@ struct Unkov002_020d7ed8Z {
     /* 28 */ s32 (*mUnk_28)(...);
 };
 
-
 void func_ov002_020d7ed8(struct Unkov002_020d7ed8Z **a0, s32 a1) {
     u32 v4;
     Unk020bd32c *v1;
@@ -1163,7 +1162,8 @@ void func_ov002_020d7fd4(UnkStruct_020d3fe4 *a0) {
     if (a0->mUnk_12c) {
         a0->mUnk_12c->func_v10(a0->func_v11(-1)->func_v11());
     }
-    func_ov002_020ea78c((struct Unkov002_020ea78c *) &data_ov002_0212981c, (struct Unk020031ac *) a0->func_v11(-1)->func_v11());
+    func_ov002_020ea78c((struct Unkov002_020ea78c *) &data_ov002_0212981c,
+                        (struct Unk020031ac *) a0->func_v11(-1)->func_v11());
     func_ov002_020eb454((struct UnkStruct_020eb454 *) &data_ov002_02129858, a0->func_v11(-1)->func_v11());
     if (!data_020b617c.func_02021c0c() && !data_020b617c.func_02021af8()) {
         func_02021850((struct Unk020b617c_24 *) &data_020b617c);

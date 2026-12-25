@@ -154,7 +154,7 @@ void func_ov004_022814c4(void) {
     data_ov004_022f19a4.mUnk_04->mUnk_10c = -1;
     data_ov004_022f19a4.mUnk_04->mUnk_10e = -1;
     OS_GetMacAddress(data_ov004_022f19a4.mUnk_04->mUnk_110);
-    if (func_ov004_02278e8c((s32 (*)(...)) func_ov004_02281684, (s32 (*)(...)) func_ov004_02281694) == 0) {
+    if (func_ov004_02278e8c((s32(*)(...)) func_ov004_02281684, (s32(*)(...)) func_ov004_02281694) == 0) {
         return;
     }
     func_020793c0();
@@ -163,8 +163,7 @@ void func_ov004_022814c4(void) {
 s32 func_ov004_02281624(void) {
     s32 v1;
 
-    if (func_ov004_02276b78(
-            (struct Unkov004_022814c4 *) data_ov004_022f19a4.mUnk_04) == 0) {
+    if (func_ov004_02276b78((struct Unkov004_022814c4 *) data_ov004_022f19a4.mUnk_04) == 0) {
         data_ov004_022f19a4.mUnk_00 = 1;
         return 1;
     }
@@ -289,7 +288,6 @@ struct Unkov004_022f1998 *func_ov004_022817c4(void) {
     return ((struct Unkov004_022f1998 * (*) (...)) FreeExpHeapBlockAndClearPointer)(&sp0);
 }
 
-// non-matching: regs, sched: 14 words differ (first +0xe4)
 s32 func_ov004_0228188c(void) {
     GX_VBlankIntr(0);
     GX_SetBankForBG(1);

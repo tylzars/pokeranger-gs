@@ -46,7 +46,8 @@ void func_ov002_020dc424(s32 a0) {
     v1 = a0;
     v2 = *(s32 *) ((u8 *) v1 + 0x4c);
     if ((v2 == 0 || v2 == 1) && (v3 = *(s32 *) ((u8 *) v1 + 0x7a8)) != 0) {
-        func_ov002_020d3c7c((struct Unkov002_020d3c7c *) (v1 + 0x7b0), (struct Unkov002_020d3c7cB *) ((UnkVirtuals *) v3)->func_v11());
+        func_ov002_020d3c7c((struct Unkov002_020d3c7c *) (v1 + 0x7b0),
+                            (struct Unkov002_020d3c7cB *) ((UnkVirtuals *) v3)->func_v11());
     }
     v4 = *(s32 *) ((u8 *) v1 + 0x2c4);
     if (v4 != 6 && v4 != 0x12) {
@@ -305,7 +306,6 @@ struct Unkov002_020dc604B {
     /* 00 */ u8 pad_00[0x55];
     /* 55 */ u8 mUnk_55;
 };
-
 
 // non-matching: regs, sched: 6 words differ (first +0x4)
 void func_ov002_020dc604(struct Unkov002_020dc53c *a0, s32 a1) {
@@ -592,8 +592,7 @@ s32 func_ov002_020dce98(UnkStruct_020dbab8 *a0) {
     s32 v1;
 
     v1 = -1;
-    if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0 &&
-        func_0201cfa4(&data_020b4da4) == 0) {
+    if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0 && func_0201cfa4(&data_020b4da4) == 0) {
         func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
         v1 = func_0201d5ac(&data_020b4da4);
     }

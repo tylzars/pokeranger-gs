@@ -171,7 +171,6 @@ struct Unkov002_020ffd74B {
     /* 30 */ s32 (*mUnk_30)(...);
 };
 
-
 void func_ov002_020ffd74(struct Unkov002_020f77c0 *a0) {
     u32 v1;
     struct Unkov002_020f77c0C *v2;
@@ -259,7 +258,7 @@ void UnkStruct_020ffee4::func_v2(s32 a1) {
     }
     if (data_ov002_021260e0->mUnk_1f14 == 1) {
         ::func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
-                            (struct Unkov002_020ec880Z *) a0->mUnk_808, 1);
+                              (struct Unkov002_020ec880Z *) a0->mUnk_808, 1);
     }
     if (a0->mUnk_880 > 0) {
         a0->mUnk_880 -= a1;
@@ -279,7 +278,7 @@ void UnkStruct_020ffee4::func_v2(s32 a1) {
     } else {
         if (a0->mUnk_5fc != data_ov002_021260f0.mUnk_38) {
             ::func_02010668((struct Unk02010668B *) a0->mUnk_5e0, (struct Unk02010668_5 *) data_ov002_021260f0.mUnk_38,
-                          0);
+                            0);
             ((UnkVirtuals *) a0->mUnk_5e0)->func_v5(1, 1);
         }
     }
@@ -297,7 +296,6 @@ UnkStruct_020ffee4::UnkStruct_020ffee4()
     mUnk_880 = 0;
     mUnk_824 = 0;
 }
-
 
 struct Unkov002_020fffb4 {
     /* 000 */ u8 pad_00[0xc];
@@ -342,7 +340,6 @@ struct Unkov002_02100188Y {
     /* 830 */ s32 pad_830[6];
     /* 848 */ s32 mUnk_848;
 };
-
 
 void func_ov002_02100188(struct Unkov002_02100188Y *a0, s32 a1) {
     s32 v1;
@@ -399,6 +396,7 @@ static inline s32 abs0210026c(s32 a) {
 static inline s32 mul0210026c(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
+// non-matching: size, frame: 4 bytes larger (0x378 vs 0x374); 70 words differ (first +0x4)
 void func_ov002_0210026c(struct Unkov002_0210026cY *a0, s32 a1, struct Unkov002_0210026cX *a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     struct Unkov002_0210026cW *v2;
@@ -478,8 +476,7 @@ void func_ov002_0210026c(struct Unkov002_0210026cY *a0, s32 a1, struct Unkov002_
         b28.mUnk_08 = v23;
     } else {
         if (a1 != 0) {
-            if (func_ov002_020f88ac(
-                    a1, v2, &b40, a0->mUnk_828 != 0 ? 0xe000 : 0x7000, 2, &b48, &b28, 0, 2) != 0) {
+            if (func_ov002_020f88ac(a1, v2, &b40, a0->mUnk_828 != 0 ? 0xe000 : 0x7000, 2, &b48, &b28, 0, 2) != 0) {
                 b40.mUnk_00 = b48.mUnk_00;
                 b40.mUnk_04 = b48.mUnk_04;
                 v1 = 1;

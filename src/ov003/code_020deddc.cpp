@@ -1153,7 +1153,8 @@ void func_ov003_020df1a8(struct Unkov003_020dd790 *a0) {
     if (!func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_44c8)) {
         if (a0->mUnk_94 & 4) {
             if (a0->mUnk_44c0->mUnk_20 != 0) {
-                v5 = (struct Unkov003_020de9c0 *) func_ov003_020e91c0((struct Unkov003_020e88ec *) a0->mUnk_44c0->mUnk_20, a0->mUnk_158);
+                v5 = (struct Unkov003_020de9c0 *) func_ov003_020e91c0(
+                    (struct Unkov003_020e88ec *) a0->mUnk_44c0->mUnk_20, a0->mUnk_158);
                 if (v5 != 0) {
                     func_ov003_020e6fa8(&a0->mUnk_4088, v5->mUnk_00, v5->mUnk_04);
                     func_ov003_020e6fc4((struct Unkov003_020e6f5c_14 *) &a0->mUnk_4088, 2);

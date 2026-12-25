@@ -193,7 +193,6 @@ struct Unk020b61b0_7 {
     /* 40 */ s32 mUnk_40;
 };
 
-
 struct Unkov032_020d12d0Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -204,7 +203,6 @@ struct Unkov032_020d12d0Z {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: size, frame: 20 bytes smaller (0x164 vs 0x178); 29 words differ (first +0xf8)
 void func_ov032_020d12d0(void) {
     u8 sp20[32];
     struct Unkov032_020d12d0Z sp4;

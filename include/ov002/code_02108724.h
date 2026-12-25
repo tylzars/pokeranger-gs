@@ -132,4 +132,3 @@ struct Unkov027_020e8de0 {
     /* 8f0 */ struct Unk02062474 *mUnk_8f0;
     /* 8f4 */ s32 mUnk_8f4;
 };
-

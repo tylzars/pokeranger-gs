@@ -282,7 +282,6 @@ struct Unk020bd4c0_3 {
     /* 01 */ u8 mUnk_01[0x4];
 };
 
-
 void func_ov026_020d787c(struct Unkov026_020d70c8 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     Unk020bd32c *v1;
     s32 v2;

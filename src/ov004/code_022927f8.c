@@ -15,6 +15,7 @@ void AdvanceMessageBoxTimed(TaskEntry *task, void *arg) {
     gMessageBox->mTimedFrames++;
     if (gMessageBox->mTimedFrames >= MESSAGE_BOX_TIMED_FRAMES) {
         func_ov004_0229895c(0, task);
-        gMessageBox->mTask = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceMessageBoxCloseWait, NULL, (u32) 0x78);
+        gMessageBox->mTask =
+            (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceMessageBoxCloseWait, NULL, (u32) 0x78);
     }
 }

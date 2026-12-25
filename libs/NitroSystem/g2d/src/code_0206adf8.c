@@ -91,7 +91,6 @@ s32 func_0206adf8(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     }
 }
 
-
 s32 func_0206aef0(struct Unk0206aef0 *a0) {
     return data_0209ca40[a0->mUnk_01].mUnk_00[a0->mUnk_00];
 }

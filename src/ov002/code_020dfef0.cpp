@@ -319,7 +319,7 @@ void func_ov002_020e01b4(struct Unkov002_020e01b4X *a0, struct Unkov002_020e01b4
             break;
         case 1:
             if (func_ov002_020f6258((struct Unkov002_020f6258Z *) a0->mUnk_14, (u8 *) a1->mUnk_1ea4, a0->mUnk_58, 3, 5,
-                                                                        0, 0, 0, 0, 0, 0) != 0) {
+                                    0, 0, 0, 0, 0, 0) != 0) {
                 a0->mUnk_68 = 2;
             }
             break;
@@ -330,7 +330,8 @@ void func_ov002_020e01b4(struct Unkov002_020e01b4X *a0, struct Unkov002_020e01b4
             }
             break;
         case 3:
-            a0->mUnk_0c = (struct Unkov002_020e01b4Y *) func_02012934((struct Unk02012934B *) &data_ov002_02126138, 0, 1);
+            a0->mUnk_0c =
+                (struct Unkov002_020e01b4Y *) func_02012934((struct Unk02012934B *) &data_ov002_02126138, 0, 1);
             v3 = (Unkov002_020e01b4T **) (((UnkVirtuals *) a1)->func_v11(-1));
             v4 = (int *) (((UnkVirtuals *) v3)->func_v11());
             v5 = (Unkov002_020e01b4S **) (((UnkVirtuals *) a1)->func_v11(-1));
@@ -347,7 +348,7 @@ void func_ov002_020e01b4(struct Unkov002_020e01b4X *a0, struct Unkov002_020e01b4
             break;
         case 4:
             if (func_ov002_020f6258((struct Unkov002_020f6258Z *) a0->mUnk_14, (u8 *) a1->mUnk_1ea4, a0->mUnk_60, 1, 5,
-                                                                        0, 0, 0, 0, 0, 0) != 0) {
+                                    0, 0, 0, 0, 0, 0) != 0) {
                 a0->mUnk_68 = 5;
             }
             break;
@@ -358,7 +359,8 @@ void func_ov002_020e01b4(struct Unkov002_020e01b4X *a0, struct Unkov002_020e01b4
             }
             break;
         case 6:
-            a0->mUnk_10 = (struct Unkov002_020e01b4Y *) func_02012934((struct Unk02012934B *) &data_ov002_02126138, 0, 1);
+            a0->mUnk_10 =
+                (struct Unkov002_020e01b4Y *) func_02012934((struct Unk02012934B *) &data_ov002_02126138, 0, 1);
             v10 = (Unkov002_020e01b4_108 **) (((UnkVirtuals *) a1)->func_v11(-1));
             v11 = (int *) (((UnkVirtuals *) v10)->func_v11());
             v12 = (Unkov002_020e01b4_109 **) (((UnkVirtuals *) a1)->func_v11(-1));

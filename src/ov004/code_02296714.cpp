@@ -60,7 +60,8 @@ u32 StartBlendBrightnessFade(s32 a0, s32 a1, u32 a2, u16 a3) {
     } else {
         G2x_SetBlendBrightness_(&reg_G2_BLDCNT, a2, b0.mUnk_00[a0]);
     }
-    v1->mTask = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) (TaskCallback) func_ov004_022967ec, (void *) v1, (u32) 0xc8);
+    v1->mTask =
+        (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) (TaskCallback) func_ov004_022967ec, (void *) v1, (u32) 0xc8);
     v1->mFrames = 0;
     v1->mKind = a0;
     v1->mFrameCount = a3;

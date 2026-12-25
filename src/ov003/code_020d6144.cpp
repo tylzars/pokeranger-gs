@@ -35,7 +35,8 @@ s32 UnkStruct_ov003_020d5eb8::func_v5() {
 
     switch (a->mUnk_24a8) {
         case 0:
-            if (func_0200937c((struct Unk02009370 *) a->mUnk_24a0) != 0 && func_0200937c((struct Unk02009370 *) a->mUnk_24a4) != 0) {
+            if (func_0200937c((struct Unk02009370 *) a->mUnk_24a0) != 0 &&
+                func_0200937c((struct Unk02009370 *) a->mUnk_24a4) != 0) {
                 mUnk_2530 = data_ov003_0211e224.mUnk_00;
                 mUnk_2534 = data_ov003_0211e22c;
                 mUnk_2538 = func_ov003_020d6144_inline();

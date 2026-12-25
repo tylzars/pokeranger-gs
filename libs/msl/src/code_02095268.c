@@ -1,6 +1,5 @@
 #include "code_02095268.h"
-
-extern struct Unk02095268 data_020aa07c;
+#include "code_020951a8.h"
 
 s32 func_02095268(void) {
     return data_020aa07c.mUnk_00();

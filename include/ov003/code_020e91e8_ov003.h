@@ -25,6 +25,13 @@ struct Unkov003_020e99d0Z;
 
 class UnkStruct_0211b634 {
 public:
+    UnkStruct_0211b634() : mUnk_0c(0) {
+        s32 i = 0;
+        do {
+            mUnk_14[i] = 0;
+            i++;
+        } while (i < 0x10);
+    }
     virtual ~UnkStruct_0211b634();
     virtual void func_v2() = 0;
     virtual void func_v3() = 0;
@@ -35,10 +42,18 @@ public:
     virtual void func_v8() = 0;
     virtual s32 func_v9() = 0;
     virtual s32 func_v10();
+
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x4];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14[0x10];
+    /* 54 */ u8 pad_54[0x4];
 };
 
 class UnkStruct_0211b694 : public UnkStruct_0211b634 {
 public:
+    UnkStruct_0211b694() {}
     virtual ~UnkStruct_0211b694();
     virtual void func_v2();
     virtual void func_v3();

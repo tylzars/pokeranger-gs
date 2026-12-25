@@ -18,13 +18,16 @@ struct Unk020c221c_4 {
     /* 18 */ u32 mUnk_18;
 };
 
-// non-matching: size: 8 bytes smaller (0x54 vs 0x5c); 13 words differ (first +0x20)
+struct Unk020c221c gPlttVramManager;
+
 void func_02069ccc(void) {
     (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_04 =
         func_020694a0((*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_0c,
-                                   (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_10 >> 4);
+                      (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_10 >> 4);
     func_02069494((struct Unk020c221c_6 *) ((struct Unk020c221c_4 *) &gPlttVramManager));
-    NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk020c221c_4 *) &gPlttVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2220), 0,
-                                         (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_08);
-    func_0206969c((struct Unk020c221c_3 *) ((struct Unk020c221c_4 *) &gPlttVramManager), (struct Unk020694ecB_3 **) ((u8 *) &data_020c2220));
+    NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk020c221c_4 *) &gPlttVramManager),
+                            (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2220), 0,
+                            (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_08);
+    func_0206969c((struct Unk020c221c_3 *) ((struct Unk020c221c_4 *) &gPlttVramManager),
+                  (struct Unk020694ecB_3 **) ((u8 *) &data_020c2220));
 }

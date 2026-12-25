@@ -415,10 +415,10 @@ extern u8 data_ov027_020eaa00[];
 
 // non-matching: size: 4 bytes larger (0x18c vs 0x188); 27 words differ (first +0x14)
 s32 func_ov027_020d7834(struct Unkov027_020d7834Z *a0) {
-    s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
     s32 v4;
+    s32 v1 __attribute__((aligned(4)));
     void *v5;
     s32 v6;
     s32 *v7;
@@ -492,6 +492,7 @@ struct Unkov027_020eacbc_3 {
 
 // non-matching: size, frame: 12 bytes smaller (0x1b0 vs 0x1bc); 85 words differ (first +0x0)
 void func_ov027_020d79bc(struct Unkov027_020d69c8 *a0) {
+    s32 v9;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -500,7 +501,6 @@ void func_ov027_020d79bc(struct Unkov027_020d69c8 *a0) {
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
 
     v1 = a0->mUnk_14;
     if (v1 != 0) {

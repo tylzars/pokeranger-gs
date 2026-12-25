@@ -2,7 +2,6 @@
 #include "code_0206abb0.h"
 #include "code_0206abf8.h"
 
-
 s32 func_0206ac44(NNSG2dFont *a0, s32 a1, const u8 *a2, const u8 **a3) {
     const u8 *v1 = a2;
     s32 v2;

@@ -11,7 +11,8 @@ void func_ov004_022960bc(OamRange *range);
 
 void StartEditAddrKeyboardSlideOut(void) {
     func_ov004_022960bc(gEditAddrKeyboard->mCursor);
-    func_ov004_02298954((struct Unkov004_02298954 *) gEditAddrKeyboard->mStepTask, (s32) AdvanceEditAddrKeyboardSlideOutRow4);
+    func_ov004_02298954((struct Unkov004_02298954 *) gEditAddrKeyboard->mStepTask,
+                        (s32) AdvanceEditAddrKeyboardSlideOutRow4);
 }
 
 u8 GetEditAddrKeyboardInput(void) {

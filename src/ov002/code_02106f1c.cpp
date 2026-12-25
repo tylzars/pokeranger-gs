@@ -321,7 +321,6 @@ struct Unk02040ec4 {
     /* a4 */ s32 mUnk_a4;
 };
 
-
 s32 func_ov002_02107170(s32 a0) {
     switch (*(s32 *) (a0 + 0x23f4)) {
         case 0: {
@@ -351,7 +350,8 @@ s32 func_ov002_02107170(s32 a0) {
                 break;
             }
             ((UnkStruct_02106cc4 *) a0)->func_ov002_02107c98();
-            ((UnkStruct_02106cc4 *) a0)->func_ov002_02107e00(*(u16 *) (((UnkVirtuals *) *(s32 *) &data_ov002_021260e0)->func_v31() + 0x76));
+            ((UnkStruct_02106cc4 *) a0)
+                ->func_ov002_02107e00(*(u16 *) (((UnkVirtuals *) *(s32 *) &data_ov002_021260e0)->func_v31() + 0x76));
             {
                 UnkVirtuals *q = *(UnkVirtuals **) (a0 + 0x23e8);
                 if (q != 0) {
@@ -360,7 +360,7 @@ s32 func_ov002_02107170(s32 a0) {
                     }
                     *(UnkVirtuals **) (a0 + 0x23e8) = 0;
                 }
-                struct Unk02040ec4 *n = (struct Unk02040ec4 *) ((struct Unk02040ec4 * (*)(...)) _Znwm)(0x28cc);
+                struct Unk02040ec4 *n = (struct Unk02040ec4 *) ((struct Unk02040ec4 * (*) (...)) _Znwm)(0x28cc);
                 if (n) {
                     n = (struct Unk02040ec4 *) ((s32(*)(...)) func_02040ec4)(n);
                 }
@@ -373,7 +373,8 @@ s32 func_ov002_02107170(s32 a0) {
             func_02016704((struct Unk02016704 *) (a0 + 8), 1, 1, 1, 0x1000115, -1, -1);
             func_ov002_02107cd8(a0);
             *(s32 *) (a0 + 0x23f4) = 2;
-            func_ov002_0210779c((struct Unkov002_02106884B *) a0, *(s32 *) ((u8 *) (&data_020bd32c) + 8) << 0x1e >> 0x1f);
+            func_ov002_0210779c((struct Unkov002_02106884B *) a0,
+                                *(s32 *) ((u8 *) (&data_020bd32c) + 8) << 0x1e >> 0x1f);
         case 2:
             if ((*(UnkVirtuals **) (a0 + 0x23e8))->func_v3(1, 2, 8) == 0) {
                 break;
@@ -756,10 +757,11 @@ s32 func_ov002_0210783c(struct Unkov002_0210783c *a0) {
         v1 = &data_020bd32c;
         v2 = 0;
         for (; v2 < func_0205cbb4(v1, -1); v2++) {
-            v3 = (struct Unkov002_02117438_3 *) func_0205f25c(((u8 *) &data_020bd37c),
-                                                                          func_0205cc5c(v1, v2, -1));
-            func_02016f68((struct Unk02016c84Y *) a0->mUnk_08, 1, data_ov002_021247d8[v2], (void *) a0->mUnk_287c[v2], 0);
-            func_02016f68((struct Unk02016c84Y *) a0->mUnk_08, 1, data_ov002_021247bc[v2], (void *) a0->mUnk_2898[v2], 0);
+            v3 = (struct Unkov002_02117438_3 *) func_0205f25c(((u8 *) &data_020bd37c), func_0205cc5c(v1, v2, -1));
+            func_02016f68((struct Unk02016c84Y *) a0->mUnk_08, 1, data_ov002_021247d8[v2], (void *) a0->mUnk_287c[v2],
+                          0);
+            func_02016f68((struct Unk02016c84Y *) a0->mUnk_08, 1, data_ov002_021247bc[v2], (void *) a0->mUnk_2898[v2],
+                          0);
             v4 = v3->mUnk_31;
             v5 = (u32) func_0205ccf0(v1, v2, -1) == 0x58010fff ||
                  (0xfff & ((u32) func_0205ccf0(v1, v2, -1) >> 0x10)) == 0x801 ||
@@ -798,14 +800,16 @@ void func_ov002_02107a0c(s32 a0) {
         struct Unkov002_02107a0cZ *v2 = ((struct Unkov002_02107a0cZ *) d->func_0205f25c(g->func_0205cc5c(i, -1)));
         if (v2) {
             s32 v3 = v2->mUnk_3c * 0x4;
-            t->mUnk_287c[i] = (s32) func_02018cb0((struct Unk02018cb0X *) (a0 + 8), 1, v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1, 1);
+            t->mUnk_287c[i] = (s32) func_02018cb0((struct Unk02018cb0X *) (a0 + 8), 1, v3 + 0xe7a, v3 + 0xe79,
+                                                  v3 + 0xe7b, v3 + 0xe7c, 1, 1);
         }
     }
     s32 v5 = 3;
     s32 j;
     for (j = 0; j < g->func_0205cbb4(-1); j++) {
         s32 v6 = ((struct Unkov002_02107a0cZ *) d->func_0205f25c(g->func_0205cc5c(j, -1)))->mUnk_30 * 0x4;
-        t->mUnk_2898[j] = (s32) func_02018cb0((struct Unk02018cb0X *) (a0 + 8), 1, v6 + 0xe4a, v6 + 0xe49, v6 + 0xe4b, v6 + 0xe4c, v5, 1);
+        t->mUnk_2898[j] = (s32) func_02018cb0((struct Unk02018cb0X *) (a0 + 8), 1, v6 + 0xe4a, v6 + 0xe49, v6 + 0xe4b,
+                                              v6 + 0xe4c, v5, 1);
         v5 = -3;
     }
     for (; j < 7; j++) {

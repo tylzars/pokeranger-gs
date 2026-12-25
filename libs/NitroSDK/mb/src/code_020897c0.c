@@ -191,7 +191,8 @@ void func_020899d4(u32 a0, u16 a1, s32 a2) {
             MIi_CpuClear16(0, data_020c9aae + n, 0x62 - n);
         }
     }
-    MIi_CpuCopy16((*(struct Unk020c9a60 *) &data_020c9a60).mUnk_20, data_020c9aae, (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_4c_b);
+    MIi_CpuCopy16((*(struct Unk020c9a60 *) &data_020c9a60).mUnk_20, data_020c9aae,
+                  (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_4c_b);
     (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_4a = (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_27;
     (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_4b = (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_28;
     v2 = (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_1c;

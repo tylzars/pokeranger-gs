@@ -16,7 +16,6 @@ struct Unk02074b2c_2 {
     /* 10 */ s32 mUnk_10;
 };
 
-
 void func_02074c3c(struct Unk02074b2c_2 *a0, const void *a1) {
     func_02074b2c((struct Unk02074b2c_3 *) a0, a1);
     func_02074b58((struct Unk02074ddc *) a0, 0xc);

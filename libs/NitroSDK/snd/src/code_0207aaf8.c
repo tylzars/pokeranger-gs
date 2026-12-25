@@ -6,7 +6,6 @@
 #include "sound_main_init_and_channel_locks.h"
 #include "thread_sync_and_console_info.h"
 
-
 SNDCommand data_020c6c00[256];
 
 void func_0207aaf8(void) {

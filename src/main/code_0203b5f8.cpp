@@ -69,7 +69,6 @@ struct Unk0203b5f8B {
     /* 80 */ u16 mUnk_80;
 };
 
-
 s32 data_020a44ec[7] = {0, 1, 1, 2, 2, 3, 3};
 
 s32 data_020a4508[7] = {0, 0, 3, 0, 3, 0, 3};
@@ -143,7 +142,8 @@ void UnkStruct_0203b518::func_v7(struct Unk02033348B *a1) {
     }
     if (a0->mUnk_17c->mUnk_26 != 0) {
         // r0 is mUnk_26: func_02030be0 is a free function (index, value, ...) under a member name
-        ((UnkStruct_0203b518 *) (s32) a0->mUnk_17c->mUnk_26)->func_02030be0(a0->mUnk_17c->mUnk_10, (struct Unk02030ad0B *) a0->mUnk_1f8, 0);
+        ((UnkStruct_0203b518 *) (s32) a0->mUnk_17c->mUnk_26)
+            ->func_02030be0(a0->mUnk_17c->mUnk_10, (struct Unk02030ad0B *) a0->mUnk_1f8, 0);
         if (a0->mUnk_17c->mUnk_27 != 0) {
             a0->mUnk_168 = 1;
         }
@@ -356,7 +356,6 @@ struct Unk0203b964Z {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
-
 
 void UnkStruct_0203b518::func_v8(u32 a1) {
     struct Unk0203b964 *a0 = (struct Unk0203b964 *) this;
@@ -587,13 +586,16 @@ struct Unk020291bcB_2 {
 };
 
 void func_0203be68(struct Unk020291bc *a0, s32 a1, struct Unk020291bcB_2 *a2) {
-    struct R6Pair { s32 x; s32 y; };
+    struct R6Pair {
+        s32 x;
+        s32 y;
+    };
     R6Pair rp = *(R6Pair *) &a2->mUnk_00;
     a0->mUnk_100.mUnk_78 = rp.x >> 0xc;
     a0->mUnk_100.mUnk_7a = rp.y >> 0xc;
     a0->mUnk_100.mUnk_78 = a0->mUnk_100.mUnk_78 - 0x80;
     a0->mUnk_100.mUnk_7a = a0->mUnk_100.mUnk_7a - 0x60;
-    ((s32 (*)(...)) func_020291bc)(a0, a1, a2, &a0->mUnk_100);
+    ((s32(*)(...)) func_020291bc)(a0, a1, a2, &a0->mUnk_100);
 }
 
 void UnkStruct_0203b518::func_v19() {
@@ -705,7 +707,6 @@ struct Unk0203c058C {
     /* 12 */ u8 mUnk_12;
 };
 
-
 void func_0203c058(struct Unk0203c058 *a0, struct Unk0203c058B *a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk0203c058C *v2;
@@ -780,8 +781,9 @@ void func_0203c1f0(struct Unk0203c1f0B **a0, s32 a1) {
 
     v1 = 0;
     for (;;) {
-        if (v1 == a1)
+        if (v1 == a1) {
             break;
+        }
         ((UnkVirtuals *) a0)->func_v29();
         v1++;
     }

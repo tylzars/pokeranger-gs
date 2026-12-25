@@ -271,6 +271,7 @@ struct Unk02014adcY {
     /* 00 */ s32 mUnk_00[6];
 };
 
+// non-matching: regs, order: 60 words differ (first +0x84)
 void func_02014adc(struct Unk02014adcY *a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -545,7 +546,6 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     for (i = 0; i < 4; i++) {
         if (v6 & (1 << (i + 4))) {
-            
 
             u32 v17 = v1->mUnk_1140 + v1->mUnk_1148 - 0x14000;
 
@@ -582,8 +582,7 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
                 NNS_GfdRegisterNewVramTransferTask(0, v1->mUnk_1140 + v14, v16, v1->mUnk_1134 << 4);
             }
             func_02015ef4((struct Unk02015ef4 *) &v1->mUnk_58, v12 * v1->mUnk_56 + v13,
-                          v1->mUnk_1144 + (idx[k * 2 + i] << 5),
-                          ((struct Unk0201489cB *) v1->mUnk_3c)->mUnk_08[0]);
+                          v1->mUnk_1144 + (idx[k * 2 + i] << 5), ((struct Unk0201489cB *) v1->mUnk_3c)->mUnk_08[0]);
         }
     }
 }
@@ -653,9 +652,12 @@ void UnkStruct_0201461c::func_020153b8(s32 a1, s32 a2, s32 a3) {
 }
 
 void func_020153d4(struct Unk020153d4 *a0, struct Unk020153d4B *a1) {
-    struct R6Pair { s32 x; s32 y; };
+    struct R6Pair {
+        s32 x;
+        s32 y;
+    };
     R6Pair rp = *(R6Pair *) &a1->mUnk_00;
     rp.x -= ((u32) a0->mUnk_50 >> 1 << 0xc);
     rp.y -= ((u32) a0->mUnk_52 >> 1 << 0xc);
-    ((s32 (*)(...)) func_02015418)(a0, rp.x >> 0xc, rp.y >> 0xc, rp.y);
+    ((s32(*)(...)) func_02015418)(a0, rp.x >> 0xc, rp.y >> 0xc, rp.y);
 }

@@ -199,7 +199,8 @@ s32 func_ov025_020d0f70(struct Unkov025_020d0b0c *a0) {
     UnkStruct_0211d980 *v2;
 
     v1 = a0->mUnk_08;
-    v2 = (UnkStruct_0211d980 *) func_ov025_020d1520((struct Unk020c15a8_12 *) data_ov025_020d2b10.mUnk_148, (s32) a0->mUnk_00, (s32) a0->mUnk_04);
+    v2 = (UnkStruct_0211d980 *) func_ov025_020d1520((struct Unk020c15a8_12 *) data_ov025_020d2b10.mUnk_148,
+                                                    (s32) a0->mUnk_00, (s32) a0->mUnk_04);
     if (v2 != 0) {
         v2->mUnk_130 = v1;
     }
@@ -504,7 +505,7 @@ struct Unkov025_020d1404X {
     /* 1d2 */ u8 mUnk_1d2;
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x8c vs 0x90); 21 words differ (first +0x0)
+// non-matching: size: 4 bytes larger (0x94 vs 0x90); 18 words differ (first +0x18)
 void func_ov025_020d1404(struct Unkov025_020d1404Z_2 *a0) {
     u32 v2;
     struct Unkov025_020d1404X *v3;
@@ -1103,11 +1104,8 @@ struct Unk020108b8_11 *func_ov025_020d1520(struct Unk020c15a8_12 *a0, s32 a1, s3
 
 UnkStruct_020d29b0::~UnkStruct_020d29b0() {}
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 extern u8 data_ov025_020d2a24[];
-extern u8 data_ov025_020d2a84[];
 s32 func_0204f158(...);
 
 UnkStruct_ov025_020d15fc::UnkStruct_ov025_020d15fc() : mUnk_5e0(0), mUnk_5e2(0), mUnk_81c(0), mUnk_82a(0) {}

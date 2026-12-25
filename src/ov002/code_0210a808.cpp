@@ -108,8 +108,6 @@ struct Unkov002_020d1b98 {
     /* 1c */ s32 mUnk_1c;
 };
 
-extern u8 data_ov002_02124cd8[];
-
 UnkStruct_0210aac8::UnkStruct_0210aac8() : mUnk_1c(0) {}
 
 UnkStruct_0210aac8::~UnkStruct_0210aac8() {}

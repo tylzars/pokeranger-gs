@@ -163,7 +163,7 @@ struct Unkov003_0210bb3cB {
 };
 
 extern u16 data_02096c0c[];
-extern s32 (*data_020a227c[])(...);
+extern s32 (*data_020a227c[8])(...);
 
 s32 func_02009e6c(struct Unk02009e34 *a0, struct Unk02009e6c *a1);
 s32 func_02009ec8(s32 a0, s32 a1);

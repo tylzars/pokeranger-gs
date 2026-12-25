@@ -47,7 +47,7 @@ struct Unk0200cdd8 {
 struct Unk0200ce0c {
     /* 00 */ s32 pad_00[5];
     /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 pad_18[1];
+    /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
 };
 
@@ -76,7 +76,6 @@ struct Unkov002_02113460Y {
     /* 14 */ s32 mUnk_14;
 };
 
-extern struct Unk020a2310 data_020a2310;
 extern s32 data_020ab224;
 
 s32 func_0200c14c(struct Unk020ab014 *a0, s32 a1, s32 a2, s32 a3);

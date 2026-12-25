@@ -77,7 +77,8 @@ struct Unkov004_022afd30 {
     /* 8 */ u32 mUnk_08;
 };
 
-extern "C" const struct Unkov004_022afd30 data_ov004_022afd30 = {ConnectAllocExpHeapBlockWrapper, func_ov004_0228e4d8, 0x103};
+extern "C" const struct Unkov004_022afd30 data_ov004_022afd30 = {ConnectAllocExpHeapBlockWrapper, func_ov004_0228e4d8,
+                                                                 0x103};
 
 void func_ov004_0228e1d0(void) {
     ApWorkCopy *v1;

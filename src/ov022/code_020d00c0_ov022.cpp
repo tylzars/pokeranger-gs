@@ -27,7 +27,10 @@
 UnkStruct_ov022_020d00c0::UnkStruct_ov022_020d00c0() {}
 
 u8 data_ov022_020d0bec[16] = "InitGraphics";
-u8 data_ov022_020d0c50[48] = {0x42, 0x6f, 0x73, 0x73, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x65, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov022_020d0c50[48] = {0x42, 0x6f, 0x73, 0x73, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x65, 0x53,
+                              0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
 UnkStruct_ov022_020d00c0::~UnkStruct_ov022_020d00c0() {}
 
@@ -86,13 +89,12 @@ static inline void init0140(struct Unkov022_020d0140Z *p) {
     p->mUnk_18 = 0;
 }
 
-// non-matching: size, frame: 12 bytes smaller (0x29c vs 0x2a8); 60 words differ (first +0xd0)
+// non-matching: size, frame: 4 bytes smaller (0x2a4 vs 0x2a8); 53 words differ (first +0xd0)
 void func_ov022_020d0140(void) {
     u8 sp20[32];
     struct Unkov022_020d0140Z sp4;
 
-    func_02002960((*(struct Unk020aa2d4_2Y **) &data_020aa2d4), 0, data_ov022_020d0c50, 0x34,
-                                  data_ov022_020d0bec);
+    func_02002960((*(struct Unk020aa2d4_2Y **) &data_020aa2d4), 0, data_ov022_020d0c50, 0x34, data_ov022_020d0bec);
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 5, 0);
     ((s32(*)(...)) GX_SetBankForTex)(0);

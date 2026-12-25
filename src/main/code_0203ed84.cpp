@@ -163,8 +163,8 @@ void func_0203f0f0(struct Unk0203f0bc *a0, s32 a1, s32 a2) {
     for (; v3 < (u32) a0->mUnk_c08; v3++) {
         ((struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_1f0c[a1][v3 * 2] =
             a0->mUnk_0c[v3].mUnk_00 >> 0xc;
-        ((struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_1f0c[a1][v3 * 2 + 1] =
-            a0->mUnk_0c[v3].mUnk_04 >> 0xc;
+        ((struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))
+            ->mUnk_1f0c[a1][v3 * 2 + 1] = a0->mUnk_0c[v3].mUnk_04 >> 0xc;
     }
 }
 
@@ -183,6 +183,7 @@ s32 UnkStruct_020a47b4::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
+// non-matching: regs, order: 76 words differ (first +0x1c)
 void UnkStruct_020a47b4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v1;
     s32 v2;

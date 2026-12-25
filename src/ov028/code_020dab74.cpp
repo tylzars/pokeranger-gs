@@ -84,7 +84,7 @@ static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
     *(volatile s32 *) 0x400048c = (u16) z;
 }
 
-// non-matching: size: 8 bytes larger (0x268 vs 0x260)
+// non-matching: size, frame: 8 bytes larger (0x268 vs 0x260)
 void func_ov028_020dabd8(s32 a0, FN **a1) {
     struct Unkov028_020dabd8W *p = (struct Unkov028_020dabd8W *) a0;
     struct Unkov028_020dabd8X *v1 = p->mUnk_8dc;
@@ -143,7 +143,7 @@ void func_ov028_020dae4c(struct Unkov028_020dae4cY *a0) {
             v5 = &v2->mUnk_00[v3];
             v3++;
             data_020c20bc.mUnk_00 = v4;
-            *(s32 *)((u8 *)v5 + 0x10) = (u16)(v4 >> 0x10);
+            *(s32 *) ((u8 *) v5 + 0x10) = (u16) (v4 >> 0x10);
         } while (v3 <= 0x14);
         v1++;
         v2++;
@@ -176,9 +176,9 @@ struct Unkov028_020daee0Y *func_ov028_020daee0(struct Unkov028_020daee0Y *a0) {
     s32 v2;
     s32 v3;
     s32 v6;
+    s32 v8;
     s32 v4;
     struct Unkov028_020daee0Z *v7;
-    s32 v8;
     u16 v9;
     s32 t5;
 

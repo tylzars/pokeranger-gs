@@ -66,7 +66,6 @@ struct Unkov003_021010acI {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-
 void func_ov003_021010ac(struct Unkov003_021010ac *a0) {
     struct Unkov003_021010acF **v1;
     struct Unkov003_021010acG **v2;
@@ -134,7 +133,6 @@ struct Unkov003_02101190C {
     /* 00 */ u8 pad_00[0x20];
     /* 20 */ s32 (*mUnk_20)(...);
 };
-
 
 void func_ov003_02101190(struct Unkov003_02101190 *a0) {
     struct Unkov003_02101190C **v1;

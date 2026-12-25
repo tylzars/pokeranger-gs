@@ -466,7 +466,6 @@ struct Unkov008_020d3024 {
     /* 2bd8 */ s32 mUnk_2bd8;
 };
 
-
 void func_ov008_020d3024(struct Unkov008_020d3024 *a0) {
     s32 v1;
 
@@ -511,7 +510,6 @@ void UnkStruct_ov008_020d00c0::func_ov008_020d30ac() {
             break;
     }
 }
-
 
 void func_ov008_020d30fc(struct Unkov008_020d3024 *a0) {
     s32 v1;
@@ -570,7 +568,8 @@ void func_ov008_020d3370(struct Unkov008_020d3370Z *a0) {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1700;
     func_02016878((struct Unk02016750 *) (&a0->mUnk_2c), 0, 0xd, 0);
     func_02016750((struct Unk02016750 *) (&a0->mUnk_2c), 0, 0xd,
-                  func_0200918c((&data_020aa770), (struct Unk02026704Y *) 0x1000105, a0->mUnk_14 + 1), 0x28, 1, 3, 1, 0);
+                  func_0200918c((&data_020aa770), (struct Unk02026704Y *) 0x1000105, a0->mUnk_14 + 1), 0x28, 1, 3, 1,
+                  0);
     if (a0->mUnk_2bd0 == 1) {
         func_02016750((struct Unk02016750 *) (&a0->mUnk_2c), 0, 0x12,
                       func_0200918c(v1, (struct Unk02026704Y *) 0x1000105, 5), 0x21, 2, 1, 1, 0);

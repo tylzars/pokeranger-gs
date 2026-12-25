@@ -170,7 +170,7 @@ s32 func_ov004_0229c04c(s32 a0) {
     return v1 / 3 << 2;
 }
 
-// non-matching: regs, order: 39 words differ (first +0x4)
+// non-matching: regs, order: 38 words differ (first +0x4)
 s32 func_ov004_0229c068(struct Unkov004_022f29a8 *a0, void *a1, s32 a2) {
     s32 v1;
     s8 *v2;
@@ -341,7 +341,7 @@ s32 func_ov004_0229c2d4(s32 a0, s32 (*a1)(), s32 a2, s32 a3, s32 a4, s32 a5, s32
             data_ov004_022f29e0[func_ov004_0229c068((struct Unkov004_022f29a8 *) data_ov004_022f29e0, (void *) a5,
                                                     0x10)] = 0;
             if (func_ov004_0229d654() != 0 && func_ov004_0229d610() != 0) {
-                v3 = func_ov004_02298a48((s32 (*)()) a0, (s32 (*)()) a1, 0xa);
+                v3 = func_ov004_02298a48((s32(*)()) a0, (s32(*)()) a1, 0xa);
                 if (v3 != 0) {
                     (*(struct Unkov004_0229c2d4Z *) &data_ov004_022f2974).mUnk_04 =
                         func_ov004_0229c4e8((struct Unkov004_022f29a8 *) data_ov004_022f29c8);
@@ -473,7 +473,8 @@ void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0
     v4 = -1;
     switch (a0) {
         case 0:
-            if (func_ov004_02299f58((struct Unkov004_0229946c *) a1, (char *) data_ov004_022b2f34, (char **) &v13) != 3) {
+            if (func_ov004_02299f58((struct Unkov004_0229946c *) a1, (char *) data_ov004_022b2f34, (char **) &v13) !=
+                3) {
                 v5 = 3;
                 break;
             }

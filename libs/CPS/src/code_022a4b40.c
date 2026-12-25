@@ -36,7 +36,6 @@ static inline u32 func_ov004_022a4b40_read32(const u8 *p) {
     return (u32) (func_ov004_022a4b40_read16(p) << 16) | func_ov004_022a4b40_read16(p + 2);
 }
 
-
 s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
     struct Unkov004_022a4b40Z packet;
     u32 len;
@@ -113,7 +112,8 @@ s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
                             const u8 *hi = q + 6;
                             const u8 *lo = q + 8;
 
-                            state = (u32) (func_ov004_022a4b40_read16(hi + size) << 16) | func_ov004_022a4b40_read16(lo + size);
+                            state = (u32) (func_ov004_022a4b40_read16(hi + size) << 16) |
+                                    func_ov004_022a4b40_read16(lo + size);
                         } else if (size > a4) {
                             state = 2;
                         } else {

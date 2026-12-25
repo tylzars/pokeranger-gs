@@ -55,10 +55,16 @@ struct Unk0202a70cZ {
 
 typedef s32 (*FN)(...);
 
-const struct Unk0202a830V data_0209bcf0[12] = {{{0, -288, 0x120}}, {{0, -256, 0x100}}, {{0, -224, 0xe0}}, {{0, -192, 0xc0}}, {{0, -224, 0xe0}}, {{0, -192, 0xc0}}, {{0, -160, 0xa0}}, {{0, -128, 0x80}}, {{0, -512, 0x200}}, {{0, -480, 0x1e0}}, {{0, -384, 0x180}}, {{0, -352, 0x160}}};
+const struct Unk0202a830V data_0209bcf0[12] = {{{0, -288, 0x120}}, {{0, -256, 0x100}}, {{0, -224, 0xe0}},
+                                               {{0, -192, 0xc0}},  {{0, -224, 0xe0}},  {{0, -192, 0xc0}},
+                                               {{0, -160, 0xa0}},  {{0, -128, 0x80}},  {{0, -512, 0x200}},
+                                               {{0, -480, 0x1e0}}, {{0, -384, 0x180}}, {{0, -352, 0x160}}};
 
-const struct Unk0209bdb8 data_0209bdb8[3] = {{2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};
-const struct Unk0209bdd8 data_0209bdd8[3] = {{0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa}, {0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa}, {0x33, 0x33, 0x14, 0xcc, 0x1200, 0, 0x1400, 0, 0x14, 0xcc}};
+const struct Unk0209bdb8 data_0209bdb8[3] = {
+    {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}, {2, {0, 0}, 0x1000, -256, 0}};
+const struct Unk0209bdd8 data_0209bdd8[3] = {{0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
+                                             {0x33, 0x33, 0x33, 0xa, 0x1200, 0, 0x1600, 0, 0x33, 0xa},
+                                             {0x33, 0x33, 0x14, 0xcc, 0x1200, 0, 0x1400, 0, 0x14, 0xcc}};
 
 const u8 data_0209bd80[1] = {2};
 const u8 data_0209bd81[1] = {0x18};
@@ -84,7 +90,9 @@ struct Unk0202a70cV {
     /* 10 */ u16 mUnk_10;
 };
 
-#define PACK16(x, y) ((((u32) ((y) << 16) >> 16) << 16) | ((u32) ((x) << 16) >> 16))
+static inline u32 func_0202a70c_pack_inline(s32 x, s32 y) {
+    return ((u32) (y << 16) >> 16 << 16) | ((u32) (x << 16) >> 16);
+}
 
 // non-matching: regs, order: 15 words differ (first +0x8c), the orr operand order of the packed pairs
 void func_0202a70c(struct Unk0202a70c *a0, FN **a1) {
@@ -102,10 +110,10 @@ void func_0202a70c(struct Unk0202a70c *a0, FN **a1) {
             DC_FlushRange((const void *) a0->mUnk_1c, a0->mUnk_24);
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
             *(volatile s32 *) 0x4000500 = 0;
-            *(volatile s32 *) 0x400048c = PACK16(v8->mUnk_00, v8->mUnk_02);
+            *(volatile s32 *) 0x400048c = func_0202a70c_pack_inline(v8->mUnk_00, v8->mUnk_02);
             *(volatile s32 *) 0x400048c = 0;
-            *(volatile s32 *) 0x4000494 = PACK16(v8->mUnk_04, v8->mUnk_06);
-            *(volatile s32 *) 0x4000494 = PACK16(v8->mUnk_08, v8->mUnk_0a);
+            *(volatile s32 *) 0x4000494 = func_0202a70c_pack_inline(v8->mUnk_04, v8->mUnk_06);
+            *(volatile s32 *) 0x4000494 = func_0202a70c_pack_inline(v8->mUnk_08, v8->mUnk_0a);
             *(volatile s32 *) 0x4000504 = 0;
         }
     }
@@ -276,7 +284,6 @@ struct Unk0202aad8Y {
     /* 114 */ s32 mUnk_114;
 };
 
-
 void func_0202aad8(struct Unk0202aad8Y *a0) {
     s32 v1 __attribute__((aligned(4)));
 
@@ -392,7 +399,6 @@ struct Unk0202ac50B {
     /* 30 */ s32 mUnk_30;
 };
 
-
 // non-matching: size, frame: 12 bytes smaller (0x264 vs 0x270); 89 words differ (first +0x0)
 void func_0202ac50(struct Unk0202ac50 *a0, struct Unk0202ac50B *a1) {
     s32 v1 __attribute__((aligned(4)));
@@ -414,7 +420,8 @@ void func_0202ac50(struct Unk0202ac50 *a0, struct Unk0202ac50B *a1) {
     u8 spc[28];
 
     v1 = *(s32 *) ((u8 *) a1 + 0x18);
-    func_02029678((struct Unk02029678 *) a0, *(s32 *) ((u8 *) a1 + 8), *(s32 *) ((u8 *) a1 + 0xc), *(s32 *) ((u8 *) a1 + 0x14), v1, 0);
+    func_02029678((struct Unk02029678 *) a0, *(s32 *) ((u8 *) a1 + 8), *(s32 *) ((u8 *) a1 + 0xc),
+                  *(s32 *) ((u8 *) a1 + 0x14), v1, 0);
     v2 = *(s32 *) ((u8 *) a1 + 0x1c) != 0;
     *(s32 *) ((u8 *) a0 + 0xf8) = v2;
     v3 = *(s32 *) ((u8 *) a1 + 0x2c);
@@ -528,7 +535,6 @@ struct Unk02029150_4 {
     /* 3e8 */ u8 pad_3e8[0xe0];
     /* 4c8 */ s32 mUnk_4c8;
 };
-
 
 void func_0202aec0(struct Unk02029150_4 *a0) {
     s32 v1;
@@ -774,8 +780,10 @@ void func_0202b27c(struct Unk0202b27cZ *a0, struct Unk0202b27cY *a1) {
     if (v3 == 0xf2 || (u32) (v3 - 0xf5) <= 1) {
         v1 = 2;
     }
-    func_02030620((struct Unk0209bdd8 *) &((struct Unk0202b27cA *) data_0209bdd8)[v1], (struct Unk02030620 *) a1->mUnk_88);
-    func_02030dc8((struct Unk0209bdb8 *) &((struct Unk0202b27cB *) data_0209bdb8)[v1], (struct Unk02030ad0B *) a1->mUnk_c8);
+    func_02030620((struct Unk0209bdd8 *) &((struct Unk0202b27cA *) data_0209bdd8)[v1],
+                  (struct Unk02030620 *) a1->mUnk_88);
+    func_02030dc8((struct Unk0209bdb8 *) &((struct Unk0202b27cB *) data_0209bdb8)[v1],
+                  (struct Unk02030ad0B *) a1->mUnk_c8);
     v4 = a0->mUnk_ec;
     if (v4 == 0xf7) {
         a1->mUnk_c4 = 0x800;

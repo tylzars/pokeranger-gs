@@ -29,6 +29,7 @@ public:
 
 class UnkStruct_020e34d4 : public UnkStruct_02120e4c {
 public:
+    UnkStruct_020e34d4();
     virtual void func_v0(UnkStruct_020d3fe4 *a1);
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
@@ -37,6 +38,7 @@ public:
 
 class UnkStruct_020e35e4 : public UnkStruct_02120e4c {
 public:
+    UnkStruct_020e35e4();
     virtual void func_v0(UnkStruct_020d3fe4 *a1);
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
@@ -45,6 +47,7 @@ public:
 
 class UnkStruct_020e36e8 : public UnkStruct_02120e4c {
 public:
+    UnkStruct_020e36e8();
     virtual void func_v0(UnkStruct_020d3fe4 *a1);
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
@@ -53,6 +56,7 @@ public:
 
 class UnkStruct_020e3788 : public UnkStruct_02120e4c {
 public:
+    UnkStruct_020e3788();
     virtual void func_v0(UnkStruct_020d3fe4 *a1);
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
@@ -61,6 +65,7 @@ public:
 
 class UnkStruct_020e38b4 : public UnkStruct_02120e4c {
 public:
+    UnkStruct_020e38b4();
     virtual void func_v0(UnkStruct_020d3fe4 *a1);
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
@@ -196,36 +201,6 @@ struct Unk020020a4_2 {
     /* 34 */ s32 mUnk_34;
     /* 38 */ struct Unk02018574 *mUnk_38;
     /* 3c */ struct Unkov003_02113da0_2 mUnk_3c;
-};
-
-class UnkStruct_ov002_020e34d4 {
-public:
-    UnkStruct_ov002_020e34d4();
-    /* 0 */ s32 mUnk_00;
-};
-
-class UnkStruct_ov002_020e35e4 {
-public:
-    UnkStruct_ov002_020e35e4();
-    /* 0 */ s32 mUnk_00;
-};
-
-class UnkStruct_ov002_020e36e8 {
-public:
-    UnkStruct_ov002_020e36e8();
-    /* 0 */ s32 mUnk_00;
-};
-
-class UnkStruct_ov002_020e3788 {
-public:
-    UnkStruct_ov002_020e3788();
-    /* 0 */ s32 mUnk_00;
-};
-
-class UnkStruct_ov002_020e38b4 {
-public:
-    UnkStruct_ov002_020e38b4();
-    /* 0 */ s32 mUnk_00;
 };
 
 void func_ov002_020e2f54(UnkStruct_02121170 *a0, struct Unk02026704Y *a1, s32 a2);

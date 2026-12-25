@@ -696,7 +696,6 @@ struct Unk020b617c_21 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-
 void func_0201f838(struct Unk0201e4f0 *a0) {
     s32 v1;
     s32 v2;
@@ -794,10 +793,12 @@ void func_0201f838(struct Unk0201e4f0 *a0) {
     }
 }
 
-
 void func_0201fa20(s32 *a0) {
-    struct R6Pair { s32 x; s32 y; };
-    ((s32 (*)(...)) func_02020f70)(((R6Pair *) a0)->x, ((R6Pair *) a0)->y);
+    struct R6Pair {
+        s32 x;
+        s32 y;
+    };
+    ((s32(*)(...)) func_02020f70)(((R6Pair *) a0)->x, ((R6Pair *) a0)->y);
 }
 
 UnkStruct_0201fa34::UnkStruct_0201fa34() {}
@@ -983,7 +984,6 @@ struct Unk0201fcecC {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 (*mUnk_10)(...);
 };
-
 
 void func_0201fcec(struct Unk0201fcec_2 *a0) {
     struct Unk0201fcecC **v1;

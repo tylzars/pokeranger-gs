@@ -37,7 +37,9 @@
 #include "ov018/code_020d1e54.h"
 
 u8 data_ov018_020d594c[16] = "InitGraphics";
-u8 data_ov018_020d59b4[44] = {0x53, 0x74, 0x79, 0x6c, 0x65, 0x72, 0x43, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov018_020d59b4[44] = {0x53, 0x74, 0x79, 0x6c, 0x65, 0x72, 0x43, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x53, 0x63, 0x65,
+                              0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0,    0,
+                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
 void UnkStruct_ov018_020d00c0::func_v9() {
     struct Unk02009e34 b32;
@@ -264,7 +266,6 @@ struct Unkov018_020d05a0Y {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
 
 void func_ov018_020d05a0(struct Unkov018_020d05a0Z *a0) {
     func_0200910c((void *) a0->mUnk_23bc, 0x10000e7);

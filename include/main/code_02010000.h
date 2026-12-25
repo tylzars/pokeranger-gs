@@ -19,6 +19,7 @@ struct Unk020031ac {
 };
 
 struct Unk020031acB : public Unk020031ac {
+    Unk020031acB(const Unk020031ac &a1) : Unk020031ac(a1) {}
     Unk020031acB(const Unk020031ac *a1) {
         mUnk_00 = a1->mUnk_00;
         mUnk_04 = a1->mUnk_04;

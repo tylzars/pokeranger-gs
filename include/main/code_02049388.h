@@ -42,7 +42,7 @@ extern u8 data_020a57c0[];
 extern s32 data_020b7cc4;
 extern WMBssDesc data_020b7ccc[];
 extern s32 data_020b99b8[];
-extern struct Unk020ba620 data_020ba620;
+extern struct Unk020ba620 data_020ba620 __attribute__((aligned(32)));
 extern u8 data_020ba680[];
 extern ParentParameter data_020ba6c0;
 extern struct Unk020ba700 data_020ba700[] __attribute__((aligned(32)));

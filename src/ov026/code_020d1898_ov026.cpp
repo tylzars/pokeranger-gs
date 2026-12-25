@@ -497,7 +497,9 @@ void func_ov026_020d2390(s32 a0, s32 a1) {
     func_ov026_020d20e0((struct Unkov026_020d20e0Z *) &v1[0xd]);
 }
 
-UnkStruct_020d23ec::UnkStruct_020d23ec() : UnkStruct_ov026_020d00c0(0), mUnk_23c8(3), mUnk_23cc(3), mUnk_23d8(0), mUnk_23ec(0), mUnk_23f0(0), mUnk_23f4(0), mUnk_23f8(0), mUnk_23fc(0), mUnk_2400(0), mUnk_240c(0), mUnk_2410(0) {
+UnkStruct_020d23ec::UnkStruct_020d23ec()
+    : UnkStruct_ov026_020d00c0(0), mUnk_23c8(3), mUnk_23cc(3), mUnk_23d8(0), mUnk_23ec(0), mUnk_23f0(0), mUnk_23f4(0),
+      mUnk_23f8(0), mUnk_23fc(0), mUnk_2400(0), mUnk_240c(0), mUnk_2410(0) {
     mUnk_2470 = -1;
     mUnk_2474 = 0;
     mUnk_2478 = 0;

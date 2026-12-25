@@ -262,7 +262,6 @@ struct Unk0201fd68O {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-
 void func_02020abc(struct Unk0201fd68_3 *a0) {
     struct Unk0201fd68I *v1;
     struct Unk0201fd68I *v2;

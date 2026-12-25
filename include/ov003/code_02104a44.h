@@ -91,3 +91,23 @@ struct Unkov003_0210566c {
 
 void func_ov003_021056ac(void *a0, s32 a1);
 void func_ov003_02105708(s32 a0);
+struct Unkov003_02105384;
+struct Unkov003_0210553c;
+struct Unkov003_02105588;
+s32 func_ov003_02104b60(s32 *a0);
+s32 func_ov003_02104ba8(s32 *a0);
+s32 func_ov003_02104bf0(s32 a0);
+s32 func_ov003_02104c68(s32 *a0);
+s32 func_ov003_02104cc8(s32 *a0);
+s32 func_ov003_02104dd4(void);
+s32 func_ov003_02104dec(s32 *a0);
+s32 func_ov003_02104e24(s32 *a0);
+s32 func_ov003_02105298(void);
+s32 func_ov003_0210535c(s32 *a0);
+s32 func_ov003_02105384(struct Unkov003_02105384 *a0);
+s32 func_ov003_021053b0(s32 *a0);
+s32 func_ov003_021053d0(void);
+s32 func_ov003_02105448(void);
+s32 func_ov003_021054a8(void);
+s32 func_ov003_0210553c(struct Unkov003_0210553c *a0);
+s32 func_ov003_02105588(struct Unkov003_02105588 *a0);

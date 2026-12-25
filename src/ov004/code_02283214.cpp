@@ -33,7 +33,6 @@ void func_ov004_02283214(void) {
     PM_ForceToPowerOff();
 }
 
-
 void func_ov004_02283248(void) {
     func_ov004_0228327c();
     LoadHlScr(0x11);
@@ -107,8 +106,8 @@ void func_ov004_022832fc(void) {
 
     v1 = (struct Unkov004_02296dfc_3 *) func_ov004_02296bfc(0, 0);
     OS_GetMacAddress(&sp14);
-    func_02076f0c(sp1a, 0x14, data_ov004_022b1ff8, sp14.mUnk_00, sp14.mUnk_01, sp14.mUnk_02,
-                                  sp14.mUnk_03, *(u8 *) ((u8 *) &sp14 + 4), *(u8 *) ((u8 *) &sp14 + 5));
+    func_02076f0c(sp1a, 0x14, data_ov004_022b1ff8, sp14.mUnk_00, sp14.mUnk_01, sp14.mUnk_02, sp14.mUnk_03,
+                  *(u8 *) ((u8 *) &sp14 + 4), *(u8 *) ((u8 *) &sp14 + 5));
     func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     func_ov004_0229701c((struct Unkov004_02296dfc *) v1, 8, 0x40, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
     DWCi_BM_GetWiFiInfo((DWCWiFiInfo *) &sp68);
@@ -127,8 +126,7 @@ void func_ov004_022832fc(void) {
             v7 = (s32) v10;
             v8 = (s32) (v10 >> 32);
         }
-        func_02076f0c(sp1a, 0x14, data_ov004_022b2018, sp58.mUnk_00[0], sp58.mUnk_04, sp58.mUnk_08,
-                                      sp58.mUnk_0c);
+        func_02076f0c(sp1a, 0x14, data_ov004_022b2018, sp58.mUnk_00[0], sp58.mUnk_04, sp58.mUnk_08, sp58.mUnk_0c);
         func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     } else {
         func_02076f0c(sp1a, 0x14, data_ov004_022b202c, 0);

@@ -7,27 +7,17 @@
 #include "code_02069494.h"
 #include "code_0206969c.h"
 
-struct Unk02069948Z_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 pad_2c[1];
+struct Unk02069948Size {
+    /* 0 */ u32 mSzByte;
+    /* 4 */ u32 mSzByteNrm;
+    /* 8 */ u32 mSzByte4x4;
 };
 
-struct Unk02069948Y_2 {
-    /* 00 */ struct Unk02069948Z_2 mUnk_00;
+struct Unk02069948Table {
+    /* 0 */ struct Unk02069948Size mUnk_00[4];
 };
 
-struct Unk02069948X_2 {
-    /* 00 */ struct Unk02069948Z_2 mUnk_00;
-};
+struct Unk020c221c gTexVramManager;
 
 struct Unk02069948W {
     /* 00 */ s32 pad_00[2];
@@ -39,96 +29,59 @@ struct Unk02069948W {
 };
 
 // non-matching: size, frame: 16 bytes smaller (0x1ec vs 0x1fc); 70 words differ (first +0x0)
-void func_02069948(void) {
-    struct Unk02069948Y_2 *v1;
-    struct Unk02069948Y_2 *v2;
-    u32 v3;
-    u32 v4;
-    s32 v5;
-    u32 v6;
-    u32 v7;
-    struct Unk02069948Y_2 *v8;
-    u32 v9;
-    u32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    struct Unk02069948Y_2 sp0;
+static inline void func_02069948_inline(void *mgr, void *list, u32 offset, u32 szByte) {
+    if (szByte != 0) {
+        ((s32(*)()) NNSi_GfdAddNewFreeBlock)(mgr, list, offset, szByte);
+    }
+}
 
-    v1 = &sp0;
-    v2 = v1;
-    v1->mUnk_00 = (*(struct Unk02069948X_2 *) &data_0209c990).mUnk_00;
-    v3 = 0;
-    v4 = (*(struct Unk02069948W *) &gTexVramManager).mUnk_10;
-    v5 = v4 >> 1;
-    v6 = (*(struct Unk02069948W *) &gTexVramManager).mUnk_0c - (v4 + (v4 >> 1));
-    do {
-        if ((v3 == 0 || v3 == 2) && (v7 = v2->mUnk_00.mUnk_00) != 0 && v4 != 0) {
-            if (v7 > v4) {
-                v7 = v4;
+void func_02069948(void) {
+    u32 h;
+    u32 n;
+    u32 z;
+    u32 i;
+    struct Unk02069948Table t = *(struct Unk02069948Table *) &data_0209c990;
+    z = gTexVramManager.mUnk_10;
+    h = z >> 1;
+    n = gTexVramManager.mUnk_0c - (z + (z >> 1));
+    {
+        struct Unk02069948Size *p = t.mUnk_00;
+        for (i = 0; i < 4; i++) {
+            if ((i == 0 || i == 2) && p->mSzByte != 0 && z != 0) {
+                u32 v = p->mSzByte > z ? z : p->mSzByte;
+                p->mSzByte4x4 += v;
+                z -= v;
+                p->mSzByte -= v;
             }
-            v2->mUnk_00.mUnk_08 = v2->mUnk_00.mUnk_08 + v7;
-            v4 -= v7;
-            v2->mUnk_00.mUnk_00 = v2->mUnk_00.mUnk_00 - v7;
+            p++;
         }
-        v3++;
-        v2 += 0;
-    } while (v3 < 4);
-    v8 = &sp0;
-    *(s32 *) ((u8 *) &sp0 + 0xc) -= v5;
-    v9 = 0;
-    do {
-        v10 = v8->mUnk_00.mUnk_00;
-        if (v10 != 0 && v6 != 0) {
-            if (v10 > v6) {
-                v10 = v6;
+    }
+    t.mUnk_00[1].mSzByte -= h;
+    {
+        struct Unk02069948Size *p = t.mUnk_00;
+        u32 j;
+        for (j = 0; j < 4; j++) {
+            if (p->mSzByte != 0 && n != 0) {
+                u32 v = p->mSzByte > n ? n : p->mSzByte;
+                p->mSzByteNrm += v;
+                n -= v;
+                p->mSzByte -= v;
             }
-            v8->mUnk_00.mUnk_04 = v8->mUnk_00.mUnk_04 + v10;
-            v6 -= v10;
-            v8->mUnk_00.mUnk_00 = v8->mUnk_00.mUnk_00 - v10;
+            p++;
         }
-        v9++;
-        v8 += 0;
-    } while (v9 < 4);
-    func_02069494((struct Unk020c221c_6 *) ((struct Unk02069948W *) &gTexVramManager));
-    func_02069494((struct Unk020c221c_6 *) ((u8 *) &data_020c2204));
-    v11 = sp0.mUnk_00.mUnk_08;
-    (*(struct Unk02069948W *) &gTexVramManager).mUnk_08 = func_020694a0(
-        (*(struct Unk02069948W *) &gTexVramManager).mUnk_14, (*(struct Unk02069948W *) &gTexVramManager).mUnk_18 >> 4);
-    if (v11 != 0) {
-        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2204), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208), 0, v11);
     }
-    v12 = sp0.mUnk_00.mUnk_04;
-    v13 = sp0.mUnk_00.mUnk_08;
-    if (v12 != 0) {
-        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk02069948W *) &gTexVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208), v13,
-                                             v12);
-    }
-    v14 = sp0.mUnk_00.mUnk_20;
-    if (v14 != 0) {
-        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2204), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208), 0x40000, v14);
-    }
-    v15 = sp0.mUnk_00.mUnk_1c;
-    v16 = sp0.mUnk_00.mUnk_20;
-    if (v15 != 0) {
-        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk02069948W *) &gTexVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208),
-                                             v16 + 0x40000, v15);
-    }
-    v17 = sp0.mUnk_00.mUnk_28;
-    if (v17 != 0) {
-        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk02069948W *) &gTexVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208),
-                                             0x60000, v17);
-    }
-    v18 = sp0.mUnk_00.mUnk_10;
-    if (v18 != 0) {
-        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk02069948W *) &gTexVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208),
-                                             v5 + 0x20000, v18);
-    }
-    func_0206969c((struct Unk020c221c_3 *) ((struct Unk02069948W *) &gTexVramManager), (struct Unk020694ecB_3 **) ((u8 *) &data_020c2208));
-    func_0206969c((struct Unk020c221c_3 *) ((u8 *) &data_020c2204), (struct Unk020694ecB_3 **) ((u8 *) &data_020c2208));
+    ((s32(*)()) func_02069494)(&gTexVramManager.mUnk_00);
+    ((s32(*)()) func_02069494)(&gTexVramManager.mUnk_04);
+    gTexVramManager.mUnk_08 =
+        (void *) ((s32(*)()) func_020694a0)(gTexVramManager.mUnk_14, gTexVramManager.mUnk_18 >> 4);
+    func_02069948_inline(&gTexVramManager.mUnk_04, &gTexVramManager.mUnk_08, 0, t.mUnk_00[0].mSzByte4x4);
+    func_02069948_inline(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08, t.mUnk_00[0].mSzByte4x4,
+                         t.mUnk_00[0].mSzByteNrm);
+    func_02069948_inline(&gTexVramManager.mUnk_04, &gTexVramManager.mUnk_08, 0x40000, t.mUnk_00[2].mSzByte4x4);
+    func_02069948_inline(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08, t.mUnk_00[2].mSzByte4x4 + 0x40000,
+                         t.mUnk_00[2].mSzByteNrm);
+    func_02069948_inline(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08, 0x60000, t.mUnk_00[3].mSzByteNrm);
+    func_02069948_inline(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08, h + 0x20000, t.mUnk_00[1].mSzByteNrm);
+    ((s32(*)()) func_0206969c)(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08);
+    ((s32(*)()) func_0206969c)(&gTexVramManager.mUnk_04, &gTexVramManager.mUnk_08);
 }

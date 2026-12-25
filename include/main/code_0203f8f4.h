@@ -92,20 +92,23 @@ struct Unk020403f8Y {
 class UnkStruct_02040534 : public UnkStruct_0203fe58 {
 public:
     virtual s32 func_v0();
-    virtual ~UnkStruct_02040534();
+    virtual ~UnkStruct_02040534() {}
     virtual s32 func_v3(struct Unk0203f5b8Y *a1);
 };
 
 class UnkStruct_0203feb0 : public UnkStruct_02040534 {
 public:
     virtual s32 func_v0();
-    virtual ~UnkStruct_0203feb0();
+    virtual ~UnkStruct_0203feb0() {}
 };
 
 class UnkStruct_02040b98 {
 public:
+    UnkStruct_02040b98() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
     virtual s32 func_v0();
-    virtual ~UnkStruct_02040b98();
+    virtual ~UnkStruct_02040b98() {
+        func_v4();
+    }
     virtual s32 func_v3(s32 a1);
     virtual void func_v4();
 
@@ -119,59 +122,50 @@ public:
 class UnkStruct_0203ff08 : public UnkStruct_02040b98 {
 public:
     virtual s32 func_v0();
-    virtual ~UnkStruct_0203ff08();
+    virtual ~UnkStruct_0203ff08() {}
 };
 
 class UnkStruct_0203ff80 : public UnkStruct_0203fe58 {
 public:
     virtual s32 func_v0();
-    virtual ~UnkStruct_0203ff80();
+    virtual ~UnkStruct_0203ff80() {}
     virtual s32 func_v3(struct Unk0203f5b8Y *a1);
 };
 
 class UnkStruct_0203fff8 : public UnkStruct_0203fe58 {
 public:
     virtual s32 func_v0();
-    virtual ~UnkStruct_0203fff8();
+    virtual ~UnkStruct_0203fff8() {}
     virtual s32 func_v3(struct Unk0203f5b8Y *a1);
 };
 
 class UnkStruct_02040268 : public UnkStruct_02040534 {
 public:
+    UnkStruct_02040268();
     void func_02040360(s32 a1);
     virtual s32 func_v0();
     virtual ~UnkStruct_02040268();
     virtual s32 func_v3(struct Unk0203f5b8Y *a1);
 
     /* 0c */ struct Unk020401acB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
 };
 
 extern const struct Unk0203f5b8X data_0209c358[12];
 extern const struct Unk0203f5b8X data_0209c370[14];
 extern const struct Unk0203f5b8X data_0209c38c[11];
-extern struct Unk0203fb18Z data_020a483c;
-extern struct Unk0203fb18Z data_020a4858;
-extern struct Unk0203fb18Z data_020a4874;
 extern u8 data_020a4954[];
 extern u8 data_020a4958[];
 extern u8 data_020a495c[];
-extern struct Unk0203fb18Z data_020a4990;
-extern struct Unk0203fb18Z data_020a49b8;
-extern struct Unk0203fb18Z data_020a4a1c;
-extern struct Unk0203fb18Z data_020a4a6c;
-extern struct Unk0203fb18Z data_020a4aac;
-extern struct Unk0203fb18Z data_020a4ad4;
 
 s32 func_0203f8f4(struct Unk0203f8f4Z *a0);
 void func_0203fa74(struct Unk0203f8f4Z *a0);
+struct Unk020a483c_2 **func_0203fe58(struct Unk020a483c_2 **a0);
 struct Unk0203fb18Y *func_0203fb18(struct Unk0203f8f4Z *a0, s32 a1);
 void *func_0203fdd8(struct Unk0203f8f4Z *a0, s32 a1);
 struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1);
 struct Unk020400b0B *func_020400b0(struct Unk020400b0 *a0, s32 a1);
 s32 func_020400f8(UnkStruct_02040268 *a0, s32 a1);
 s32 func_020401ac(UnkStruct_02040268 *a0, s32 a1);
-struct Unk02040268 *func_02040268(struct Unk02040268 *a0);
 void func_02040338(UnkStruct_02040268 *a0, s32 a1);
 void func_020403a0(UnkStruct_02040268 *a0, s32 a1, s32 a2);
 void func_020403d0(UnkStruct_02040268 *a0, s32 a1, s32 a2);

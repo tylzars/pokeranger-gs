@@ -29,8 +29,6 @@ struct Unk02010668_10 {
     /* 2c */ struct Unk02010668_10 *mUnk_2c;
 };
 
-
-// non-matching: regs, order: 35 words differ (first +0xe4)
 void func_ov003_02114ab0(struct Unkov003_02114a88 *a0, s32 a1, struct Unkov003_0211e4dc *a2) {
     s32 v1;
     struct Unk02010668_10 *v2;
@@ -76,7 +74,10 @@ void func_ov003_02114ab0(struct Unkov003_02114a88 *a0, s32 a1, struct Unkov003_0
     if ((a0->mUnk_cd4 & 0x10) == 0) {
         return;
     }
-    func_02010668((void *) &a0->mUnk_af8, (void *) (struct Unk02010668_10 *) func_0200e724((struct Unk0200e724Z *) a2, 0x2514, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+    func_02010668(
+        (void *) &a0->mUnk_af8,
+        (void *) (struct Unk02010668_10 *) func_0200e724((struct Unk0200e724Z *) a2, 0x2514, -1, 5, 0, 0, 0, 0, 0, 0),
+        0);
     a0->mUnk_c20 = 1;
     a0->mUnk_c28 = 0x2000;
     ((UnkVirtuals *) &a0->mUnk_af8)->func_v9(0xde000, 0xc0000);

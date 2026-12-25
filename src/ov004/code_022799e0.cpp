@@ -23,8 +23,10 @@
 #include "code_0208e2f0.h"
 #include "string.h"
 
-struct Unkov004_022b1874 data_ov004_022b1874 = {0x01000000, func_ov004_0227a05c, func_ov004_0227a08c,
-    {0, 0xb000a8c0, 0x00ffffff, 0xc800a8c0, 0x2000a8c0, 0, 0x1000, 0x1000}, data_ov004_022b18d4, {4, 0, 0}};
+struct Unkov004_022b1874 data_ov004_022b1874 = {
+    0x01000000,          func_ov004_0227a05c,
+    func_ov004_0227a08c, {0, 0xb000a8c0, 0x00ffffff, 0xc800a8c0, 0x2000a8c0, 0, 0x1000, 0x1000},
+    data_ov004_022b18d4, {4, 0, 0}};
 #include "code_022a9fb4.h"
 
 #pragma thumb on

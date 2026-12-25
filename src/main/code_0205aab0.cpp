@@ -1179,7 +1179,9 @@ void func_0205b1f8(struct Unk0205b1f8_2 *a0, s32 a1, s32 a2, s32 a3) {
     } while (v1 < v2);
 }
 
-struct R6Part_2 { s32 m[2]; };
+struct R6Part_2 {
+    s32 m[2];
+};
 void func_0205b270(s32 a0, R6Part_2 a1, s32 a2) {
     func_020139a0((struct Unk020139a0 *) (a0 + 0x10), (struct Unk020139a0B *) &a1, a2);
 }
@@ -1434,23 +1436,15 @@ struct Unk020a1e78_47 {
 };
 
 extern struct Unk020a1e78_47 data_020a29a4;
-extern struct Unk020a1e78_47 data_020a8880;
 
 UnkStruct_0205b578::UnkStruct_0205b578() {
     func_0205b5f8();
 }
 
-struct Unk020a1e78_47 **func_0205b5b0(struct Unk020a1e78_47 **a0) {
-    *a0 = &data_020a8880;
-    func_0205b61c();
-    return a0;
-}
+inline UnkStruct_020a29a4::~UnkStruct_020a29a4() {}
 
-struct Unk020a1e78_47 **func_0205b5d0(struct Unk020a1e78_47 **a0) {
-    *a0 = &data_020a8880;
+UnkStruct_0205b578::~UnkStruct_0205b578() {
     func_0205b61c();
-    func_0200119c(a0);
-    return a0;
 }
 
 void UnkStruct_0205b578::func_0205b5f8() {

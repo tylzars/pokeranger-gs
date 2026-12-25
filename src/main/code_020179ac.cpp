@@ -91,8 +91,6 @@ struct Unk0201adb4 {
     /* 68 */ s32 mUnk_68;
 };
 
-// non-matching: regs, order: 7 words differ (first +0x4c); 0 words when the values of v4, v5 and v7 each pass through
-// an inline `s32 f(s32 x) { return x; }` and the loop guard is `v6 < v5`; no real getter found that does the same
 s32 func_02017a6c(s32 a0, s32 a1) {
     s32 v3;
     u32 v6;
@@ -127,7 +125,8 @@ s32 func_02017a6c(s32 a0, s32 a1) {
                     return 1;
                 }
             } else if (v10 == 2) {
-                v11 = (struct Unk0201adb4 *) func_0201a694((struct Unk0201a694_2 *) **(s32 **) (a0 + a1 * 0x1074 + 0x1258), v8);
+                v11 = (struct Unk0201adb4 *) func_0201a694(
+                    (struct Unk0201a694_2 *) **(s32 **) (a0 + a1 * 0x1074 + 0x1258), v8);
                 if (*(s32 *) ((u8 *) v11 + 0x40) == 1 && *(s32 *) ((u8 *) v11 + 0x48) != 0) {
                     return 1;
                 }
@@ -143,12 +142,13 @@ void func_02017b80(struct Unk02017b80 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
                    s32 a10, s32 a11, s32 a12) {
     struct Unk0201b7f8Y *v1;
 
-    v1 = (struct Unk0201b7f8Y *) func_02001164(0x100);
+    v1 = (struct Unk0201b7f8Y *) operator new(0x100);
     if (v1) {
         v1 = func_0201b614(v1);
     }
     a0->mUnk_2364 = v1;
-    func_0201b624((struct Unk0201b624Y *) a0->mUnk_2364, (struct Unk02017b80 *) a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+    func_0201b624((struct Unk0201b624Y *) a0->mUnk_2364, (struct Unk02017b80 *) a0, a1, a2, a3, a4, a5, a6, a7, a8, a9,
+                  a10, a11, a12);
 }
 
 void func_02017c1c(struct Unk02017c1cZ *a0, s32 a1) {
@@ -403,10 +403,10 @@ void func_02017fe0(struct Unk02017fe0Y *a0) {
 
 // non-matching: size: 8 bytes larger (0x214 vs 0x20c); 22 words differ (first +0x8)
 void func_0201803c(s32 a0) {
-    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
+    s32 v1;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -544,7 +544,6 @@ struct Unk02018320_2 {
     /* 27c */ struct Unk02018320B_2 mUnk_27c;
 };
 
-
 void func_02018320(struct Unk02018320_2 *a0) {
     s32 v2;
     s32 v3;
@@ -589,7 +588,6 @@ struct Unk02018354X {
     /* 00 */ s32 pad_00[2];
     /* 08 */ s32 mUnk_08;
 };
-
 
 void func_02018354(struct Unk02018354Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 v1;

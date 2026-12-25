@@ -11,10 +11,11 @@ BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *a0);
 void WCMi_CpsifSendNullPacket(void) {
     WCMWork *work;
 
-    work = ((WCMWork *(*)()) func_ov004_022aac50)();
+    work = ((WCMWork * (*) ()) func_ov004_022aac50)();
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED && work->mResetting != 1) {
         if (WcmCpsifTryLockMutexInIRQ(&gWcmCpsifWork.mSendMutex) != 0) {
-            if (WM_SetDCFData((void(*)(WirelessMessage *)) func_ov004_022ac910, work->mBssDesc.mBssid, work->mSendBuf, 0) != 2) {
+            if (WM_SetDCFData((void (*)(WirelessMessage *)) func_ov004_022ac910, work->mBssDesc.mBssid, work->mSendBuf,
+                              0) != 2) {
                 WcmCpsifUnlockMutexInIRQ(&gWcmCpsifWork.mSendMutex);
             }
         }

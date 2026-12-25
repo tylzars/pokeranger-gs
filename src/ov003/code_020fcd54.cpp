@@ -29,8 +29,9 @@
 #include "ov003/code_020e4864.h"
 
 s32 UnkStruct_020fcbec::func_v2() {
-    func_ov003_020f91e0(
-        (struct Unkov003_020f91e0_2 *) (struct Unkov003_020f91e0 *) ((UnkStruct_ov003_0211aa30 *) data_ov003_0211e224.mUnk_00)->mUnk_54);
+    func_ov003_020f91e0((struct Unkov003_020f91e0_2 *) (struct Unkov003_020f91e0 *) ((UnkStruct_ov003_0211aa30 *)
+                                                                                         data_ov003_0211e224.mUnk_00)
+                            ->mUnk_54);
 }
 
 s32 UnkStruct_020fcbec::func_ov003_020fcd54(UnkStruct_ov003_0211aa30 *a1, s32 a2, struct Unkov003_0211df3c *a3,
@@ -889,7 +890,6 @@ struct Unkov003_020fd1ec {
     /* 20 */ s32 mUnk_20;
 };
 
-// non-matching: size: 16 bytes smaller (0x44 vs 0x54); 16 words differ (first +0x4)
 void func_ov003_020fd1ec(struct Unkov003_020fd1ec *a0) {
     s32 v1;
 
@@ -998,7 +998,6 @@ void func_ov003_020fd2c8(struct Unkov003_020fd260_2 *a0, s32 a1) {
     func_ov003_020fd494((struct Unkov003_020fd260 *) a0, 1);
 }
 
-
 // non-matching: regs: 6 words differ (first +0x58)
 void func_ov003_020fd36c(struct Unkov003_020fd260_2 *a0) {
     s32 v1 __attribute__((aligned(4)));
@@ -1058,11 +1057,7 @@ s32 func_ov003_020fd4e0(UnkStruct_020fcbec *a0, struct Unkov003_020fd4e0Z *a1) {
     return a1->mUnk_34 == 0;
 }
 
-extern u8 data_ov003_0211c5f0[];
-
-UnkStruct_ov003_020fd504::UnkStruct_ov003_020fd504() {
-    *(void **) this = data_ov003_0211c5f0;
-}
+UnkStruct_020fd504::UnkStruct_020fd504() {}
 
 void UnkStruct_020fd504::func_v0(UnkStruct_ov003_0211aa30 *a1) {
     func_02022538((s32) &data_020b61b0, 0, 5, 2);
@@ -1085,7 +1080,7 @@ struct Unkov003_020fd550W {
     /* 33b0 */ s32 mUnk_33b0;
 };
 
-
+// non-matching: regs, order: 25 words differ (first +0x4)
 s32 func_ov003_020fd550(UnkStruct_020fd504 *a0, UnkStruct_ov003_0211aa30 *a1) {
     s32 v1;
     struct Unkov003_020fd550X *v2;

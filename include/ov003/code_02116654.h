@@ -124,7 +124,6 @@ struct Unkov003_0211671c {
     /* 1c */ u8 pad_1c[0x6c];
 };
 
-extern u8 data_ov003_0211d910[];
 extern u8 data_ov003_02126308[];
 
 void func_ov003_02117150(UnkStruct_0211db2c *a0);

@@ -916,8 +916,6 @@ struct Unk02059f14B {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-
-
 void func_0205a2a8(void *p, s32 a1, s32 a2) {
     struct Unk020b617c_3 *a0 = (struct Unk020b617c_3 *) p;
     s32 v4;

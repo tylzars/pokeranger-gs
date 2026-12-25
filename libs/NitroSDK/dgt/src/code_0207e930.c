@@ -5,7 +5,9 @@
 
 extern const struct Unk0207e9c4 data_020a18f4[3];
 
-const struct Unk0207e9c4 data_020a18f4[3] = {{0x14, 0x40, NULL, NULL, NULL, NULL, NULL}, {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}, {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
+const struct Unk0207e9c4 data_020a18f4[3] = {{0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
+                                             {0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
+                                             {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
 
 void func_0207e930(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unk0207e9c4B *v1;

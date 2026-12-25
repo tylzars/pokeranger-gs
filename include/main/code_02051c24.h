@@ -116,11 +116,6 @@ public:
     virtual s32 func_v23(s32 a1);
 };
 
-extern u8 data_020a7fec[];
-extern u8 data_020a808c[];
-extern u8 data_020a812c[];
-extern u8 data_020a81c8[];
-
 void func_02051c24(s32 a0);
 void func_0205209c(struct Unk0205209cZ *a0);
 struct Unk020523b8Z *func_020523b8(s32 a0);

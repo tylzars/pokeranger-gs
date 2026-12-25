@@ -865,7 +865,6 @@ struct Unkov002_020fab50Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-
 // non-matching: frame, order: 11 words differ (first +0x9c)
 void func_ov002_020fab50(struct Unkov002_020f7d84_3 *a0, struct Unkov002_020fab50 *a1) {
     struct Unkov002_020fab50Z *v1;
@@ -927,7 +926,6 @@ struct Unkov002_020fac2cZ {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
 
 struct Unkov002_020f78bcY {
     s32 mUnk_00;
@@ -1076,7 +1074,6 @@ struct Unk020fae70Flags {
     u32 b3 : 1;
 };
 
-
 void func_ov002_020fae70(struct Unkov002_020eeb10_2 *a0, s32 a1, s32 a2, s32 a3) {
     struct Unkov002_020fae70 *v1;
 
@@ -1146,7 +1143,6 @@ struct Unkov002_020faf1c {
     /* 3f */ u8 mUnk_3f;
 };
 
-
 void func_ov002_020faf1c(struct Unkov002_020eec50_2 *a0, s32 a1, s32 a2) {
     struct Unkov002_020faf1c *v1;
 
@@ -1215,7 +1211,6 @@ struct Unkov002_020fafc8 {
     /* 00 */ u8 pad_00[0x3f];
     /* 3f */ u8 mUnk_3f;
 };
-
 
 void func_ov002_020fafc8(struct Unkov002_020eed90_2 *a0, s32 a1) {
     struct Unkov002_020fafc8 *v1;
@@ -1446,6 +1441,3 @@ struct Unkov002_020fb1d8B_2 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 (*mUnk_04)(...);
 };
-
-s32 func_02052de0(...);
-

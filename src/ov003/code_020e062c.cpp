@@ -29,7 +29,6 @@
 #include "ov003/code_020ebd18.h"
 #include "ov003/code_020ec980.h"
 
-
 struct Unkov003_020e062cE {
     /* 000 */ u8 pad_00[0x190];
     /* 190 */ s32 mUnk_190;

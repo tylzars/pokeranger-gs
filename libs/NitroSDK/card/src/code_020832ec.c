@@ -6,6 +6,8 @@
 #include "code_020830cc.h"
 #include "processor_interrupt_flags_and_halt.h"
 
+s32 data_020c8620;
+
 s32 func_020832ec(void) {
     return data_020c8620;
 }

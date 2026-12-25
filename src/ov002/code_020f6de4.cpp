@@ -28,13 +28,13 @@ static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
     return (a0 & a1) != 0;
 }
 
-// non-matching: size, frame: 0x734 vs 0x730 bytes; 129 words differ
+// non-matching: size, frame: 0x734 vs 0x730 bytes; 116 words differ
 void UnkStruct_020f63c8::func_v2(s32 a1) {
-    Unk020031ac v1;
     Unk020031ac v2;
     Unk020031ac v3;
     Unk020031ac v4;
     Unk020031ac v5;
+    Unk020031ac v1;
     UnkStruct_020d3fe4 *v6;
     struct UnkStruct_020126e4B *v7;
     void *v8;

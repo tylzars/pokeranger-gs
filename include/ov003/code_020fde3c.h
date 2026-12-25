@@ -9,3 +9,5 @@ s32 func_ov003_020fe0c4(s32 *a0);
 
 /* script system calls */
 s32 func_ov003_020fe064(s32 *a0);
+struct Unkov003_020fde3c;
+s32 func_ov003_020fde3c(struct Unkov003_020fde3c *a0);

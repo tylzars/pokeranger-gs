@@ -14,7 +14,7 @@ s32 func_ov000_020d00c0(s32 a0, s32 a1) {
     table[1] = (s32) &func_ov000_020d0af8[0x1600] + 0x320;
     p = table;
     do {
-        sum += ((s32(*)(void)) (*p - 0x1920))();
+        sum += ((s32(*)(void))(*p - 0x1920))();
     } while (*++p != 0);
     if (sum % 0xf1 != 0) {
         sum = ((s32(*)(s32)) a0)(a1);
@@ -36,7 +36,7 @@ s32 func_ov000_020d0160(s32 a0, s32 a1) {
     table[1] = (s32) &func_ov000_020d0b34[0x1600] + 0x320;
     p = table;
     do {
-        sum += ((s32(*)(void)) (*p - 0x1920))();
+        sum += ((s32(*)(void))(*p - 0x1920))();
     } while (*++p != 0);
     if (sum % 0xfb == 0) {
         sum = ((s32(*)(s32)) a0)(a1);
@@ -58,7 +58,7 @@ s32 func_ov000_020d0200(s32 a0, s32 a1) {
     table[1] = (s32) &func_ov000_020d0a80[0x1600] + 0x320;
     p = table;
     do {
-        sum += ((s32(*)(void)) (*p - 0x1920))();
+        sum += ((s32(*)(void))(*p - 0x1920))();
     } while (*++p != 0);
     if (sum % 0xf1 != 0) {
         sum = ((s32(*)(s32)) a0)(a1);
@@ -80,7 +80,7 @@ s32 func_ov000_020d02a0(s32 a0, s32 a1) {
     table[1] = (s32) &func_ov000_020d0abc[0x1600] + 0x320;
     p = table;
     do {
-        sum += ((s32(*)(void)) (*p - 0x1920))();
+        sum += ((s32(*)(void))(*p - 0x1920))();
     } while (*++p != 0);
     if (sum % 0xfb == 0) {
         sum = ((s32(*)(s32)) a0)(a1);
@@ -100,7 +100,7 @@ s32 func_ov000_020d0340(s32 a0, s32 a1) {
     table[1] = 0;
     p = table;
     do {
-        sum += ((s32(*)(void)) (*p - 0x1920))();
+        sum += ((s32(*)(void))(*p - 0x1920))();
     } while (*++p != 0);
     if (sum % 0xf1 != 0) {
         sum = ((s32(*)(s32)) a0)(a1);
@@ -120,7 +120,7 @@ s32 func_ov000_020d03d0(s32 a0, s32 a1) {
     table[1] = 0;
     p = table;
     do {
-        sum += ((s32(*)(void)) (*p - 0x1920))();
+        sum += ((s32(*)(void))(*p - 0x1920))();
     } while (*++p != 0);
     if (sum % 0xfb == 0) {
         sum = ((s32(*)(s32)) a0)(a1);

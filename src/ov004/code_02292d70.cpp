@@ -64,8 +64,7 @@ void func_ov004_02292d70(s32 a0, s32 a1) {
     struct Unkov004_02292d70Zero v3 = {0};
     *(struct Unkov004_02292d70Zero *) data_ov004_022f1aa0 = v3;
     *(u8 **) ((u8 *) data_ov004_022f1aa0 + 0x1b140) = (u8 *) data_ov004_022f1aa0 + 0x10040;
-    if (func_0208b094((u8 *) *(s32 *) ((u8 *) data_ov004_022f1aa0 + 0x1b140), (MBUserInfo *) &v2, a0, a1, 2) !=
-        0) {
+    if (func_0208b094((u8 *) *(s32 *) ((u8 *) data_ov004_022f1aa0 + 0x1b140), (MBUserInfo *) &v2, a0, a1, 2) != 0) {
         ((void (*)(void)) func_020793c0)();
     }
     func_0208b2e8(0x100, 1);

@@ -8,7 +8,7 @@
 #include "code_0208b958.h"
 #include "code_0208b094.h"
 
-// non-matching: sched: 3 words differ (first +0x10c)
+// non-matching: order: 3 words differ (first +0x10c)
 s32 func_0208b094(u8 *a0, MBUserInfo *a1, s32 a2, s32 a3, s32 a4) {
     struct Unk0208b958B *v1;
     MB_CommPWork *v2;

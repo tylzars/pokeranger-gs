@@ -99,11 +99,11 @@ src/ov026/code_020de3ec.cpp:
 
 // provisional: file name and boundaries
 src/ov026/code_020df074.cpp:
-    .text       start:0x020df074 end:0x020dfd28
+    .text       start:0x020df074 end:0x020dfcf8
 
 // provisional: file name and boundaries
 src/ov026/code_020dfd28.cpp:
-    .text       start:0x020dfd28 end:0x020e08a0
+    .text       start:0x020dfcf8 end:0x020e08a0
 
 // provisional: file name and boundaries
 src/ov026/code_020e08a0.cpp:

@@ -211,6 +211,7 @@ static inline void add20b8(struct P20b8 *a, const struct P20b8 &b) {
     a->x = x;
     a->y = y;
 }
+// non-matching: regs, order: 106 words differ (first +0x8)
 void func_020320b8(struct Unk020317d4_2 *a0) {
     struct Unk020320b8B_2 *v1;
     struct Unk020320b8_2 *v2;
@@ -378,7 +379,6 @@ struct Unk02032498Y {
     /* 19c */ s32 mUnk_19c;
 };
 
-
 void func_02032498(struct Unk02032498Y *a0) {
     s32 v1 __attribute__((aligned(4)));
 
@@ -479,7 +479,6 @@ struct Unk02032514V {
     /* 18 */ s32 pad_18[4];
     /* 28 */ s32 mUnk_28;
 };
-
 
 // non-matching: regs, order: 11 words differ (first +0x84)
 void func_02032514(struct Unk02032514W *a0, struct Unk02032514V *a1) {

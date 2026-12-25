@@ -37,6 +37,10 @@ void func_02034048(UnkStruct_02033cd0 *a0) {
     func_02030a88(0x1000, (struct Unk02030a88 *) &a0->mUnk_13c);
 }
 
+#pragma auto_inline on
+UnkStruct_02033cd0::~UnkStruct_02033cd0() {}
+#pragma auto_inline reset
+
 UnkStruct_0203408c::UnkStruct_0203408c() {}
 
 struct Unk02030ad0B_10 {
@@ -218,7 +222,6 @@ struct Unk020341cc {
     /* 130 */ struct Unk02030ad0B_10 mUnk_130;
 };
 
-
 void UnkStruct_0203408c::func_v27() {
     struct Unk020341cc *a0 = (struct Unk020341cc *) this;
     s32 v1;
@@ -262,7 +265,6 @@ void UnkStruct_0203408c::func_v23(s32 a1) {
 s32 UnkStruct_0203408c::func_v2(s32 a1, struct Unk020291bcB *a2) {
     UnkStruct_0202902c::func_v2(a1, a2);
 }
-
 
 void UnkStruct_0203408c::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 a0 = (s32) this;
@@ -645,7 +647,6 @@ struct Unk0203489cW {
     /* 18 */ s32 pad_18[4];
     /* 28 */ s32 mUnk_28;
 };
-
 
 void func_0203489c(struct Unk0203489cX *a0, struct Unk0203489cW *a1) {
     s32 v1 __attribute__((aligned(4)));

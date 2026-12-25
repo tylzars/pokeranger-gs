@@ -14,7 +14,6 @@
 #include "main/code_02010000.h"
 #include "main/code_020528fc.h"
 
-
 static inline void func_ov003_020e8508_inline(s32 a0, s32 a1, s32 a2) {
     reg_G3_VTX_16 = (u16) a1 << 0x10 | (u16) a0;
     reg_G3_VTX_16 = (u16) a2;
@@ -118,7 +117,6 @@ struct Unkov003_020e877cV {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
 
 void func_ov003_020e877c(struct Unkov003_020e877cX *a0) {
     s32 v1;
@@ -463,8 +461,7 @@ struct Unkov003_020e88ecZ {
     /* 04 */ s32 mUnk_04;
 };
 
-
-// non-matching: size: 4 bytes smaller (0x164 vs 0x168); the early returns and the a1 * 0x2c reuse
+// non-matching: size, frame: 4 bytes smaller (0x164 vs 0x168); the early returns and the a1 * 0x2c reuse
 s32 func_ov003_020e88ec(struct Unkov003_020e88ec_3 *a0, u32 a1, s32 a2) {
     u8 *v1 __attribute__((aligned(4)));
     u32 v2;
@@ -684,7 +681,7 @@ void func_ov003_020e8c3c(s32 a0, s32 a1) {
         func_ov003_020e78a0(e);
         *(s32 *) ((u8 *) a0 + v12 * 0x2c + 0x40) = 1;
         func_ov003_020e7b3c((UnkStruct_ov003_020dcc84 *) e, (Unk020031ac *) ((P020e8c3c *) ((u8 *) a0 + 0x13c) + v12),
-                                            (Unk020031ac *) ((P020e8c3c *) ((u8 *) a0 + 0x13c) + v13));
+                            (Unk020031ac *) ((P020e8c3c *) ((u8 *) a0 + 0x13c) + v13));
         P020e8c3c *q = sp8;
         q[v10] = ((P020e8c3c *) ((u8 *) a0 + 0x13c))[v12];
         v9 += *(s16 *) ((u8 *) v15 + 0xe);
@@ -786,12 +783,12 @@ s32 func_ov003_020e8f80(struct Unkov003_020e88ec *a0, s32 a1, struct Unkov003_02
                         b0.mUnk_00 = v3->mUnk_134 << 0xc;
                         b0.mUnk_04 = v3->mUnk_138 << 0xc;
                         if (func_ov003_020e6070((struct Unkov003_020e605c_2 *) &v2->mUnk_170,
-                                                                (struct Unkov003_020e6070 *) &b0) != 0) {
+                                                (struct Unkov003_020e6070 *) &b0) != 0) {
                             continue;
                         }
                     }
                     if (func_ov003_020e6070((struct Unkov003_020e605c_2 *) &v3->mUnk_170,
-                                                            (struct Unkov003_020e6070 *) a2) != 0) {
+                                            (struct Unkov003_020e6070 *) a2) != 0) {
                         return i;
                     }
                 }

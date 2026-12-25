@@ -72,7 +72,6 @@ struct Unkov028_020dd700_4 {
     /* 10 */ void *mUnk_10;
 };
 
-// non-matching: regs, sched: 8 words differ (first +0x58)
 s32 func_ov028_020db7a4(struct Unkov028_020db7a4_2 *a0) {
     s32 v1;
     struct Unkov028_020d233c_4 *v2;
@@ -94,8 +93,8 @@ s32 func_ov028_020db7a4(struct Unkov028_020db7a4_2 *a0) {
         v4 = (v2->mUnk_1c8 & 4) != 0;
         if (v4 == 1) {
             if (v2->mUnk_65c != 0) {
-                v5 = ((u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8 & ~4) << 8 |
-                     (*(volatile s32 *) 0x4000000 & ~0x1f00);
+                pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+                v5 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 & ~4) << 8;
                 *(volatile s32 *) 0x4000000 = v5;
                 return v5;
             }
@@ -117,7 +116,8 @@ s32 func_ov028_020db7a4(struct Unkov028_020db7a4_2 *a0) {
     }
     pl2 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl2 & ~4) << 8;
-    v9 = ((u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8 & ~1) << 8 | (*(volatile s32 *) 0x4001000 & ~0x1f00);
+    pl2 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
+    v9 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl2 & ~1) << 8;
     *(volatile s32 *) 0x4001000 = v9;
     return v9;
 }
@@ -183,9 +183,9 @@ struct Unkov028_020db9d8_3 {
     /* 28c */ s32 mUnk_28c;
 };
 
-
 void func_ov028_020db9e4(struct Unkov028_020db9d8 *a0) {
-    func_ov028_020d2854((struct Unkov028_020d2854 *) (*(struct Unkov028_020dd700_4 *) &data_ov028_020dd700).mUnk_00, 0x10000e8);
+    func_ov028_020d2854((struct Unkov028_020d2854 *) (*(struct Unkov028_020dd700_4 *) &data_ov028_020dd700).mUnk_00,
+                        0x10000e8);
     if ((*(struct Unkov028_020dd700_4 *) &data_ov028_020dd700).mUnk_00->mUnk_660 == 4) {
         a0->mUnk_00 = a0->mUnk_00 | 4;
     }
@@ -231,17 +231,17 @@ void func_ov028_020dbaa8(s32 a0) {
     } while (v3 < 2);
 }
 
-// non-matching: regs, order: 8 words differ (first +0xc)
+// non-matching: regs: 5 words differ (first +0x18)
 void func_ov028_020dbaf0(s32 a0) {
     s32 v1;
     s32 v3;
     u32 v4;
-    u8 *pD = (u8 *) &data_020aa7d4;
 
     v1 = a0;
     if ((*(s32 *) ((u8 *) v1) & 1) == 0) {
         return;
     }
+    u8 *pD = (u8 *) &data_020aa7d4;
     if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_ov028_020dd700)) + 0x65c) != 0) {
         return;
     }
@@ -298,21 +298,27 @@ static inline BOOL func_ov028_020dbc7c_inline(struct Unkov028_020dbef0C *a0, s16
     return FALSE;
 }
 
-// non-matching: regs, order: ldrb r2, [r0, #12] vs ldrb r1 at +0x10; ldr r1, [r4, #652] vs ldr ip at +0x14; the loop
-// counter ip vs r1
+static inline s32 func_ov028_020dbc7c_inline2(Unkov028_020db9d8 *a0) {
+    return a0->mUnk_28c;
+}
+
+static inline s32 func_ov028_020dbc7c_inline3(struct Unkov028_020dbef0C *a0) {
+    return a0->mUnk_00;
+}
+
 s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
     struct Unk02001d9c *t = data_020aa19c.func_02001d9c();
-    s32 v1;
+    s32 v1 = func_ov028_020dbc7c_inline2(this);
     UnkStruct_020b617c *v3 = &data_020b617c;
     UnkStruct_020aa0f4 *v4 = &data_020aa0f4;
     s32 v2 = 0;
 
-    v1 = mUnk_28c;
     if (t->mUnk_0c) {
+        s32 i;
         s16 x = t->mUnk_04;
         s16 y = t->mUnk_06;
 
-        for (s32 i = 0; i < 3; i++) {
+        for (i = 0; i < 3; i++) {
             if (mUnk_21c[i].mUnk_00 == 1) {
                 if (func_ov028_020dbc7c_inline(mUnk_21c[i].mUnk_04, x, y) == TRUE) {
                     mUnk_28c = i;
@@ -346,7 +352,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
         v3->func_0202208c(0xe3);
         u16 *p = func_0200d52c((struct Unk0200d52c *) &mUnk_234.mUnk_20);
         struct Unkov028_020dbef0C *r = mUnk_21c[mUnk_28c].mUnk_04;
-        p += (r->mUnk_00 >> 3) + r->mUnk_02 * 4;
+        p += (func_ov028_020dbc7c_inline3(r) >> 3) + r->mUnk_02 * 4;
         for (s32 i = 0; i < mUnk_21c[mUnk_28c].mUnk_04->mUnk_06 >> 3; i++) {
             for (s32 j = 0; j < mUnk_21c[mUnk_28c].mUnk_04->mUnk_04 >> 3; j++) {
                 p[j] = (p[j] & 0xfff) + 0xb000;

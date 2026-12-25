@@ -32,7 +32,6 @@ struct Unkov026_020dbe04 {
     /* 241c */ s32 mUnk_241c;
 };
 
-
 u8 data_ov026_020e69b4[4] = "%s";
 
 void func_ov026_020dbe04(struct Unkov026_020dbe04 *a0) {
@@ -170,6 +169,7 @@ struct Unk020bd52c_6 {
 
 extern s8 data_020b99b6;
 
+// non-matching: regs: 6 words differ (first +0x24)
 void func_ov026_020dc144(struct Unkov026_020dbe04 *a0) {
     u8 *gd32c = (u8 *) &data_020bd32c;
     s32 v1;

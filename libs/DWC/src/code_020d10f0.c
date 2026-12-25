@@ -11,9 +11,8 @@ s32 func_ov027_020d20bc();
 s32 func_ov027_020d20c4();
 s32 func_ov027_020d20d8();
 
-struct Unkov027_020e9e80 data_ov027_020e9f7c[2] = {
-    {func_ov027_020d209c, func_ov027_020d20bc, func_ov027_020d20c4},
-    {func_ov027_020d20d8, func_ov027_020d0fec, 0}};
+struct Unkov027_020e9e80 data_ov027_020e9f7c[2] = {{func_ov027_020d209c, func_ov027_020d20bc, func_ov027_020d20c4},
+                                                   {func_ov027_020d20d8, func_ov027_020d0fec, 0}};
 
 void func_ov027_020d10f0(s32 a0) {
     func_ov027_020d0d58((struct Unkov027_020d0e0c_2 *) ((u8 *) data_ov027_020e9f7c), 2, a0);

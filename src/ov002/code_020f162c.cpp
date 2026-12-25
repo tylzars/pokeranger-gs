@@ -382,14 +382,12 @@ struct Unkov002_020f1e74Y {
     /* 1f14 */ s32 mUnk_1f14;
 };
 
-s32 func_ov002_020edde4(...);
-
 void func_ov002_020f1e74(s32 a0) {
     struct Unkov002_020f1e74Y *v1;
 
     v1 = (Unkov002_020f1e74Y *) (data_ov002_021260e0);
     if (*(s8 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11(-1) + 0x83c) == 0 && v1->mUnk_1f14 == 1) {
-        func_ov002_020edde4(a0);
+        ((UnkStruct_020ed9e8 *) a0)->UnkStruct_020ed9e8::func_v3();
     }
 }
 
@@ -414,7 +412,7 @@ void func_ov002_020f1ef8(s32 a0) {
 
     v1 = (Unkov002_020f1ef8Y *) (data_ov002_021260e0);
     if (*(s8 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11(-1) + 0x83c) == 2 && v1->mUnk_1f14 == 1) {
-        func_ov002_020edde4(a0);
+        ((UnkStruct_020ed9e8 *) a0)->UnkStruct_020ed9e8::func_v3();
     }
 }
 

@@ -391,8 +391,9 @@ s32 func_ov027_020dac78(void) {
     s32 v1;
 
     v1 = func_ov027_020da6e8();
-    if ((s32) WM_StartConnectEx((WMCallback) _Z19func_ov027_020d93ccP17Unkov027_020d93cc, (u16 *) (struct Unkov027_020da5a8_3 *) func_ov027_020da5a8(), (void *) v1, (BOOL) 1, (u16) 0) ==
-        2) {
+    if ((s32) WM_StartConnectEx((WMCallback) _Z19func_ov027_020d93ccP17Unkov027_020d93cc,
+                                (u16 *) (struct Unkov027_020da5a8_3 *) func_ov027_020da5a8(), (void *) v1, (BOOL) 1,
+                                (u16) 0) == 2) {
         return 1;
     }
     ((s32(*)()) _Z19func_ov027_020daa80i)();
@@ -431,7 +432,7 @@ s32 func_ov027_020dacf8(void) {
     v3 = func_ov027_020da578();
     v4 = func_ov027_020da588();
     if ((s32) WM_StartMP((WMCallback) _Z19func_ov027_020d9568P15WirelessMessage, (u32) v2, (u32) (u16) v3, (u32) v4,
-                                (u16) (u16) func_ov027_020da568(), (u16) (u16) v1) == 2) {
+                         (u16) (u16) func_ov027_020da568(), (u16) (u16) v1) == 2) {
         return 1;
     }
     ((s32(*)()) _Z19func_ov027_020daa80i)();

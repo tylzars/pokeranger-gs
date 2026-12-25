@@ -54,7 +54,7 @@ static inline struct Unkov028_020d7cacZ *func_ov028_020d7cac_inline7(struct Unko
     return 0;
 }
 
-// non-matching: frame, regs, order: 294 words differ (first +0x44)
+// non-matching: frame, regs, order: 295 words differ (first +0x18)
 void UnkStruct_020d7998::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (mUnk_a10 >= 2) {
         struct Unkov028_020d7cacX *v1 = mUnk_a38;
@@ -256,7 +256,6 @@ struct Unk020b61b0_20 {
     /* 24 */ u8 pad_24[0x1c];
     /* 40 */ s32 mUnk_40;
 };
-
 
 void func_ov028_020d83d0(struct Unkov028_020d83d0 *a0, struct Unkov028_020d2924_2 *a1) {
     s32 v1;

@@ -107,7 +107,8 @@ static inline void func_0206a700_set_effect(struct Unk0206a700Y *a0, s32 a1, s32
     }
 }
 
-static inline void func_0206a700_rotate(s32 a, s32 b, s32 c, s32 d, s32 w, s32 h, s32 wx, s32 hy, struct Unk0206a700U *q) {
+static inline void func_0206a700_rotate(s32 a, s32 b, s32 c, s32 d, s32 w, s32 h, s32 wx, s32 hy,
+                                        struct Unk0206a700U *q) {
     s32 r = -wx;
     r += a * w;
     r += c * h;
@@ -144,8 +145,8 @@ static inline void func_0206a700_copy(const struct Unk0206a700W *a0, u16 a1, str
     a2->mUnk_04 = p->mUnk_04;
 }
 
-// non-matching: frame, regs, order: the four members of a3 read before the first store to t vs a3->mUnk_04 and mUnk_0c behind
-// it (+0x214); p r9 and a4 sl vs r8 and r9
+// non-matching: frame, regs, order: the four members of a3 read before the first store to t vs a3->mUnk_04 and mUnk_0c
+// behind it (+0x214); p r9 and a4 sl vs r8 and r9
 u16 func_0206a700(struct Unk0206a700Y *a0, u16 a1, const struct Unk0206a700W *a2, const struct Unk0206a700V *a3,
                   const struct Unk0206a700U *a4, u16 a5, BOOL a6) {
     u16 i;

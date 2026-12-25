@@ -367,7 +367,6 @@ struct Unkov002_0211050cU {
     /* 0c */ s32 mUnk_0c;
 };
 
-
 // non-matching: regs: 7 words differ (first +0xc)
 s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     s32 v4;
@@ -397,8 +396,8 @@ s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
         if (((UnkVirtuals *) v2)->func_v18(v10) != 0) {
             v11 = ((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_02 * 0x1000) - v4;
-            if (func_02003228(
-                    ((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_00 * 0x1000) - v9) > a2 ||
+            if (func_02003228(((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_00 * 0x1000) - v9) >
+                    a2 ||
                 func_02003228(v11) > a3) {
                 return 0;
             }

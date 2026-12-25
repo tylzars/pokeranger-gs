@@ -89,7 +89,8 @@ void func_ov004_02285ce0(void) {
     func_ov004_02285f0c();
     func_ov004_02285fb4();
     data_ov004_022f1a18.mUnk_04->mUnk_0c = func_ov004_02296bfc(0, 0);
-    data_ov004_022f1a18.mUnk_04->mUnk_3c = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) (TaskCallback) func_ov004_02286f0c, 0, (u32) 0x6e);
+    data_ov004_022f1a18.mUnk_04->mUnk_3c =
+        (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) (TaskCallback) func_ov004_02286f0c, 0, (u32) 0x6e);
     func_ov004_02286a50();
     func_ov004_02286f68();
     func_ov004_02281b5c(func_ov004_02286128);
@@ -295,10 +296,12 @@ void func_ov004_02286448(void) {
                 return;
             }
             if (v1 < 0xe) {
-                data_ov004_022f1a18.mUnk_04->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286db8, 0, (u32) 0x78);
+                data_ov004_022f1a18.mUnk_04->mUnk_38 =
+                    (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286db8, 0, (u32) 0x78);
                 return;
             }
-            data_ov004_022f1a18.mUnk_04->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286e74, 0, (u32) 0x78);
+            data_ov004_022f1a18.mUnk_04->mUnk_38 =
+                (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286e74, 0, (u32) 0x78);
             return;
         case 4:
             if (data_ov004_022f1a18.mUnk_02 == 0) {
@@ -310,7 +313,8 @@ void func_ov004_02286448(void) {
                 return;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a18.mUnk_04->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286db8, 0, (u32) 0x78);
+            data_ov004_022f1a18.mUnk_04->mUnk_38 =
+                (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286db8, 0, (u32) 0x78);
             return;
         case 6:
             if (data_ov004_022f1a18.mUnk_04->mUnk_51 <= 4 ||
@@ -323,7 +327,8 @@ void func_ov004_02286448(void) {
                 return;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a18.mUnk_04->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286e74, 0, (u32) 0x78);
+            data_ov004_022f1a18.mUnk_04->mUnk_38 =
+                (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02286e74, 0, (u32) 0x78);
             return;
         case 5:
         case 7:

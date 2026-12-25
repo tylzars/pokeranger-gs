@@ -38,8 +38,8 @@ int main(void) {
     func_02000d1c();
     ((UnkStruct_0200d5ec *) data_020aa0a0.mUnk_00)->func_0200d668((struct Unk0200d668 *) &data_020aa0a0.mUnk_08);
     func_0200113c(0);
-    func_0200dc38((struct Unk0200dc38 *) data_020aa0a0.mUnk_00, (s32 (*)(...)) func_0203dee0, 0);
-    func_0200dc5c((struct Unk0200dc5c *) data_020aa0a0.mUnk_00, (s32 (*)(...)) func_0203d9bc);
+    func_0200dc38((struct Unk0200dc38 *) data_020aa0a0.mUnk_00, (s32(*)(...)) func_0203dee0, 0);
+    func_0200dc5c((struct Unk0200dc5c *) data_020aa0a0.mUnk_00, (s32(*)(...)) func_0203d9bc);
     func_0205f0d0(data_020bd36c);
     func_0200113c(2);
     func_0205bd10(&data_020bd32c);
@@ -56,29 +56,12 @@ void func_02000d1c(void) {
     data_020aa0a0.mUnk_08.mUnk_10 = data_020a1c90;
 }
 
-extern u8 data_020a1cd4[];
-
-void func_02000d58(struct Unk02000d58 *a0) {
-    a0->mUnk_00 = data_020a1cd4;
-    a0->mUnk_04 = 0;
-}
-
-Unk02000d58::Unk02000d58() {
-    mUnk_00 = data_020a1cd4;
-    mUnk_04 = 0;
-}
-
-struct Unk02000d88 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
+UnkStruct_02000d58::UnkStruct_02000d58() : mUnk_04(0) {}
 
 s32 func_02000dec(...);
 
-Unk02000d58::~Unk02000d58() {
-    ((struct Unk02000d88 *) this)->mUnk_00 = data_020a1cd4;
-    ((UnkStruct_02000d58 *) (struct Unk02000d88 *) this)->func_02000dec();
+UnkStruct_02000d58::~UnkStruct_02000d58() {
+    func_02000dec();
 }
 
 s32 UnkStruct_02000d58::func_v0(u8 *a1, s32 a2) {
@@ -319,7 +302,7 @@ s32 func_02001154(void) {
     return data_020aa0bc.mUnk_28;
 }
 
-void *func_02001164(s32 a0) {
+void *operator new(unsigned long a0) {
     return func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8, a0, 4);
 }
 
@@ -336,7 +319,6 @@ void func_020011b4(void *a0) {
 }
 
 Unk020011cc::~Unk020011cc() {}
-
 
 UnkStruct_020011e4::UnkStruct_020011e4() {
     func_0200126c();

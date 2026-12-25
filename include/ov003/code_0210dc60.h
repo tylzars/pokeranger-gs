@@ -45,6 +45,7 @@ public:
 
 class UnkStruct_0211d3ec {
 public:
+    UnkStruct_0211d3ec() : mUnk_04(0), mUnk_0c(0), mUnk_10(0) {}
     void func_ov003_0210e3a4(struct Unkov003_0210e384 *a1);
     virtual void func_v0(struct Unkov003_0210e384 *a1);
 

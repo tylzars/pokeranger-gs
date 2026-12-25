@@ -4,7 +4,8 @@
 #include "main/code_0200c14c.h"
 #include "registers.h"
 
-u8 *data_020a2904[8] = {data_020a2878, data_020a287c, data_020a2880, data_020a2884, data_020a2888, data_020a2890, data_020a2898, data_020a28b0};
+u8 *data_020a2904[8] = {data_020a2878, data_020a287c, data_020a2880, data_020a2884,
+                        data_020a2888, data_020a2890, data_020a2898, data_020a28b0};
 
 static inline u32 func_v3_inline5(struct Unk02010d78 *a) {
     return (u32) (a->mUnk_04 & 0xffff) << 3;

@@ -23,6 +23,7 @@ struct Unkov003_020fd4e0Z;
 
 class UnkStruct_020fd504 : public UnkStruct_0211c1f8 {
 public:
+    UnkStruct_020fd504();
     virtual void func_v0(UnkStruct_ov003_0211aa30 *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual void func_v3();
@@ -63,12 +64,6 @@ struct Unkov003_020fd4e0Z {
     /* 00 */ u8 pad_00[0x33];
     /* 33 */ u8 mUnk_33;
     /* 34 */ u8 mUnk_34;
-};
-
-class UnkStruct_ov003_020fd504 {
-public:
-    UnkStruct_ov003_020fd504();
-    /* 0 */ u8 pad_00[0xc];
 };
 
 void func_ov003_020fd240(struct Unkov003_020fd240 *a0);

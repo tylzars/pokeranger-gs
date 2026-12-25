@@ -360,7 +360,6 @@ struct Unkov002_02116a40 {
     /* 2730 */ s32 mUnk_2730;
 };
 
-
 void func_ov002_02117d90(struct Unkov002_02116a40 *a0) {
     s32 v1;
     s32 v4;
@@ -388,6 +387,7 @@ struct Unkov002_02117e00 {
 };
 
 // registers r8, fp, r7, r6, r9, r8 vs r6, r5, r4, lr, r6, r5
+// non-matching: frame, regs, order: 46 words differ (first +0x8)
 s32 func_ov002_02117e00(void *a0, s32 a1) {
     if (((struct Unkov002_02117e00 *) a0)->mUnk_18 == 0) {
         return 0;
@@ -407,6 +407,7 @@ s32 func_ov002_02117e00(void *a0, s32 a1) {
 }
 
 // registers r8, fp, r7, r6, r9, r8 vs r6, r5, r4, lr, r6, r5
+// non-matching: frame, regs, order: 51 words differ (first +0x8)
 s32 func_ov002_02117f20(void *a0, s32 a1) {
     if (((struct Unkov002_02117e00 *) a0)->mUnk_18 == 0) {
         return 0;

@@ -10,7 +10,6 @@ UnkStruct_020edb9c::~UnkStruct_020edb9c() {
     func_v27();
 }
 
-
 struct Unkov003_020f7a48_2 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 *mUnk_04;
@@ -732,7 +731,6 @@ struct Unkov003_020f83d0_2 {
     /* 34 */ s32 mUnk_34;
 };
 
-
 void func_ov003_020ef2cc(struct Unkov003_020ef2cc *a0) {
     s32 v2;
     struct Unkov003_020ef2ccB *v1;
@@ -788,7 +786,6 @@ struct Unkov003_020ef3d0 {
     /* 0720 */ u8 pad_720[0x2518];
     /* 2c38 */ s32 mUnk_2c38;
 };
-
 
 void func_ov003_020ef3d0(struct Unkov003_020ef3d0 *a0) {
     s32 v1;

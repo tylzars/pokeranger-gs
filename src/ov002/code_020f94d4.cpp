@@ -93,8 +93,8 @@ static inline struct Unkov002_020f97d4Z func_ov002_020f97d4_inline() {
 }
 
 UnkStruct_020f97d4::UnkStruct_020f97d4()
-    : mUnk_804(0), mUnk_808(1), mUnk_80c(1), mUnk_810(0x1ccc), mUnk_814(func_ov002_020f97d4_inline()), mUnk_85c(0), mUnk_85f(0),
-      mUnk_860_0(0), mUnk_860_1(0), mUnk_860_2(1) {
+    : mUnk_804(0), mUnk_808(1), mUnk_80c(1), mUnk_810(0x1ccc), mUnk_814(func_ov002_020f97d4_inline()), mUnk_85c(0),
+      mUnk_85f(0), mUnk_860_0(0), mUnk_860_1(0), mUnk_860_2(1) {
     mUnk_824.mUnk_04 = this;
     mUnk_824.mUnk_0c = 0x2000;
     mUnk_7dc |= 0x80;

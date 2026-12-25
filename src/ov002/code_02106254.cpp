@@ -28,7 +28,6 @@ struct Unkov002_02106254U {
     /* 0c */ s32 mUnk_0c;
 };
 
-
 char data_ov002_02124744[12] = "Touch%03d";
 u8 data_ov002_02124798[24] = "BinaryFileLoadManage.h";
 u8 data_ov002_021247b0[4] = {0, 0, 0, 0};
@@ -396,8 +395,6 @@ struct Unkov002_02106564 {
     /* 1c */ s32 mUnk_1c;
 };
 
-extern u8 data_ov002_02124770[];
-
 UnkStruct_02106564::UnkStruct_02106564() {
     mUnk_0c = 0;
     mUnk_04 = 0;
@@ -642,7 +639,6 @@ struct Unk020b61b0_10 {
     /* 24 */ u8 pad_24[0x1c];
     /* 40 */ s32 mUnk_40;
 };
-
 
 // non-matching: regs, order: 12 words differ (first +0x8)
 void func_ov002_021068a8(UnkStruct_02106564 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {

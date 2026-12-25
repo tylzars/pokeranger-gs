@@ -184,7 +184,12 @@ extern void *data_020ab4b8;
 extern OSThread data_020ab4c8;
 extern UnkStruct_0200d5ec data_020ab588;
 extern s32 data_020b6160[];
-extern struct Unk01ff8050B *data_020b61d4;
+struct Unk020b61d4 {
+    /* 00 */ struct Unk01ff8050B *mUnk_00;
+    /* 04 */ u8 pad_04[0x24];
+};
+
+extern struct Unk020b61d4 data_020b61d4;
 
 void func_0200ce64(struct Unk0200ce64 *a0);
 void func_0200ce84(s32 a0);

@@ -45,7 +45,6 @@ struct Unkov003_020de234W {
     /* 04 */ u8 mUnk_04;
 };
 
-
 static inline BOOL IsZero234(u8 x) {
     return x == 0;
 }

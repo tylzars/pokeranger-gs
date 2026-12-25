@@ -5,7 +5,7 @@
 
 struct Unk0200ac1c;
 struct Unk02018cb0Z;
-void *func_02001164(s32 a);
+void *operator new(unsigned long a);
 void func_0200119c(void *a);
 
 struct UnkStruct_02016148B {
@@ -82,7 +82,7 @@ public:
         func_0201734c(a, b, e + c, f);
     }
     static void *operator new(unsigned long a1) {
-        return func_02001164(a1);
+        return ::operator new(a1);
     }
     static void operator delete(void *a1) {
         func_0200119c(a1);

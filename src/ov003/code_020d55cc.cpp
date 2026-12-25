@@ -82,24 +82,24 @@ struct Unkov003_020d5610B {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-
 void func_ov003_020d5610(struct Unkov003_020d5610 *a0) {
     struct Unk02010668_26 *v1;
     struct Unk02010668_26 *v2;
 
     func_0205b3b4((struct Unk0205b3b4 *) &a0->mUnk_3a8, 3);
-    func_0205afe4((struct Unk0205afe4X *) &a0->mUnk_3a8, (s32) 0x18f9, (s32) ((struct Unkov003_0211e4dc_25 *) &data_ov003_0211e4dc), (s32) 0x65);
+    func_0205afe4((struct Unk0205afe4X *) &a0->mUnk_3a8, (s32) 0x18f9,
+                  (s32) ((struct Unkov003_0211e4dc_25 *) &data_ov003_0211e4dc), (s32) 0x65);
     func_0205b4b8(&a0->mUnk_3a8, 1);
     func_0205b294((struct Unk0205b294 *) &a0->mUnk_3a8, 0x1001);
-    v1 = (struct Unk02010668_26 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) ((struct Unkov003_0211e4dc_25 *) &data_ov003_0211e4dc),
-                                                             0x1000163, 1, 0x45);
+    v1 = (struct Unk02010668_26 *) func_0200e61c(
+        (struct Unkov003_0211e4dc_70 *) ((struct Unkov003_0211e4dc_25 *) &data_ov003_0211e4dc), 0x1000163, 1, 0x45);
     if (v1) {
         func_02010668(a0, v1, 0);
         a0->mUnk_128 = 1;
         a0->mUnk_130 = 0x1000;
     }
-    v2 = (struct Unk02010668_26 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) ((struct Unkov003_0211e4dc_25 *) &data_ov003_0211e4dc),
-                                                             0x18f9, -1, 0x65);
+    v2 = (struct Unk02010668_26 *) func_0200e61c(
+        (struct Unkov003_0211e4dc_70 *) ((struct Unkov003_0211e4dc_25 *) &data_ov003_0211e4dc), 0x18f9, -1, 0x65);
     if (v2) {
         func_02010668(a0->mUnk_1d4, v2, 0);
         a0->mUnk_33d = 1;
@@ -200,7 +200,6 @@ struct Unkov003_020d5830D {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-
 void func_ov003_020d5830(struct Unkov003_020d5830_2 *a0) {
     struct Unkov003_020d5830D **v1;
 
@@ -236,7 +235,6 @@ struct Unkov003_020d5860D {
     /* 18 */ u8 pad_18[0xc];
     /* 24 */ s32 (*mUnk_24)(...);
 };
-
 
 void func_ov003_020d5860(struct Unkov003_020d5860 *a0, s32 a1) {
     u32 v1;

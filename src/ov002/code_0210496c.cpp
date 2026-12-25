@@ -24,8 +24,6 @@
 #include "ov002/code_020ea8c0.h"
 #include "main/code_02023108.h"
 
-
-
 static inline s32 func_ov002_0210496c_inline(const UnkStruct_02013d90 &a) {
     return a.mUnk_04 + a.mUnk_08;
 }
@@ -59,7 +57,8 @@ void UnkStruct_0210132c::func_ov002_0210496c(UnkStruct_020d3fe4 *a) {
             }
             Unk020031ac d;
             func_ov002_0210496c_inline2(d, 0, -func_ov002_0210496c_inline(mUnk_08->mUnk_f0));
-            func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &a->mUnk_b0, *(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &d), (s32) 0x200000);
+            func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &a->mUnk_b0,
+                                *(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &d), (s32) 0x200000);
             return;
         }
         case 3:
@@ -87,8 +86,8 @@ void UnkStruct_0210132c::func_ov002_0210496c(UnkStruct_020d3fe4 *a) {
                 }
                 Unk020031ac e;
                 func_ov002_0210496c_inline2(e, 0, -func_ov002_0210496c_inline(mUnk_08->mUnk_f0));
-                func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &a->mUnk_b0, *(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &e),
-                                    (s32) 0x200000);
+                func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &a->mUnk_b0,
+                                    *(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &e), (s32) 0x200000);
                 return;
             }
         }
@@ -143,7 +142,8 @@ void UnkStruct_02124524::func_ov002_02104cdc(void *a1) {
 
     switch (v5) {
         case 5:
-            ((s32(*)(...)) func_02010968)((void *) mUnk_08, (u16) (((v6->mUnk_124 + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
+            ((s32(*)(...)) func_02010968)((void *) mUnk_08,
+                                          (u16) (((v6->mUnk_124 + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
             ((UnkVirtuals *) mUnk_08)->func_v5(0x200000, 0);
             ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_870 = 6;
             ((struct Unkov002_02104cdc *) mUnk_08)->mUnk_878 = 0x14;

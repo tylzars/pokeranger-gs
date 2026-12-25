@@ -389,7 +389,6 @@ struct Unk020141a8 {
     /* 1178 */ s32 mUnk_1178;
 };
 
-
 void func_020141a8(struct Unk020141a8 *a0, void *a1, s32 a2) {
     u32 v2;
 

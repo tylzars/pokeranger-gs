@@ -119,15 +119,16 @@ struct Unkov018_020d0e5cY {
 // non-matching: regs, order: 37 words differ (first +0xc)
 void func_ov018_020d0e5c(struct Unkov018_020d0e5cY *a0) {
     s32 v1;
-    s32 v2;
     s32 v3;
+    s32 v2;
     s32 v4;
     struct Unkov018_020d0e5cZ *v5;
 
     v1 = 0;
     v2 = a0->mUnk_1c - a0->mUnk_20;
     do {
-        if (func_ov018_020d1350((UnkStruct_ov018_020d00c0 *) a0, v1) != -1 && func_ov018_020d1350((UnkStruct_ov018_020d00c0 *) a0, v1) <= v2) {
+        if (func_ov018_020d1350((UnkStruct_ov018_020d00c0 *) a0, v1) != -1 &&
+            func_ov018_020d1350((UnkStruct_ov018_020d00c0 *) a0, v1) <= v2) {
             v3 = v1 + 1;
             func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v3, 1);
         } else {

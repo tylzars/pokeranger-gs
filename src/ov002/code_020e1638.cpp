@@ -83,7 +83,6 @@ struct Unkov002_020e16a4T {
     /* 0c */ s32 mUnk_0c;
 };
 
-
 struct P020e16a4 {
     s32 x, y;
 };
@@ -110,7 +109,8 @@ void func_ov002_020e16a4(struct Unkov002_020e16a4Y *a0, struct Unkov002_020e16a4
             P020e16a4 z;
             z.x = 0;
             z.y = 0;
-            func_ov002_020d3bb0((struct UnkStruct_020d3894 *) a1->mUnk_b0, *(const struct Unk020031ac *) &z, (s32) 0x3000);
+            func_ov002_020d3bb0((struct UnkStruct_020d3894 *) a1->mUnk_b0, *(const struct Unk020031ac *) &z,
+                                (s32) 0x3000);
             a0->mUnk_cc = 1;
         }
         if (a0->mUnk_174 != 0) {
@@ -131,7 +131,8 @@ void func_ov002_020e16a4(struct Unkov002_020e16a4Y *a0, struct Unkov002_020e16a4
             P020e16a4 z;
             z.x = 0;
             z.y = 0;
-            func_ov002_020d3bb0((struct UnkStruct_020d3894 *) a1->mUnk_b0, *(const struct Unk020031ac *) &z, (s32) 0x3000);
+            func_ov002_020d3bb0((struct UnkStruct_020d3894 *) a1->mUnk_b0, *(const struct Unk020031ac *) &z,
+                                (s32) 0x3000);
         }
     }
     func_02065940((struct Unk02065940 *) a0->mUnk_17c, (u8 *) a0->mUnk_1a0, 0x80);

@@ -21,7 +21,7 @@ static inline s32 func_0203271c_inline(void) {
     return MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff;
 }
 
-// non-matching: regs, order: 20 words from +0x84, the add of the pair (tried: the pair as a local, by value, by
+// non-matching: regs, sched: 20 words from +0x84, the add of the pair (tried: the pair as a local, by value, by
 // reference, member order)
 s32 func_0203271c(UnkStruct_02032458 *a0) {
     s32 res = 0;
@@ -382,7 +382,6 @@ struct Unk02032e1c {
     /* cc */ struct Unk020293ecB_14 mUnk_cc;
 };
 
-
 void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0_6 *a1) {
     a0->mUnk_a8.mUnk_00 = (Unk020292c4B *) (a0->mUnk_a0);
     a0->mUnk_a8.mUnk_04 = (Unk020292c4C *) (a0->mUnk_a4);
@@ -475,7 +474,6 @@ struct Unk02032fe8 {
     /* 330 */ struct Unk020293ecB mUnk_330[5];
 };
 
-
 // non-matching: regs, sched: 42 words differ
 void func_02032fe8(UnkStruct_02032de4 *a0, s32 a1, struct Unk0202cd98C *a2) {
     struct Unk02032fe8 *v3;
@@ -515,7 +513,6 @@ struct Unk020330b8Y {
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 pad_0a[0x2];
 };
-
 
 void func_020330b8(struct Unk020292c4 *a0, s32 a1, s32 a2) {
     s32 v1;
@@ -599,6 +596,8 @@ void UnkStruct_02032de4::func_v9() {
 }
 
 void UnkStruct_02032de4::func_v27(s32 a1) {}
+
+UnkStruct_02032de4::~UnkStruct_02032de4() {}
 
 UnkStruct_0203329c::UnkStruct_0203329c() {
     mUnk_70 = 0;

@@ -216,7 +216,6 @@ struct Unkov002_0211f2f8Z {
     /* 04 */ s32 mUnk_04;
 };
 
-
 s32 func_ov002_0211f2f8(struct Unkov002_0211f2f8 *a0) {
     s32 v1;
     s32 v2;
@@ -276,7 +275,8 @@ s32 func_ov002_0211f340(struct Unkov002_0211f340 *a0) {
 
     out.x = pos.x + (v1 << 0xc);
     out.y = pos.y + (v2 << 0xc);
-    func_ov002_020d3800((struct Unk0200d1d4_26 *) &data_ov002_021260e0->mUnk_b0, *(const struct Unk020031ac *) ((struct Unkov002_0211f340Y *) &out), v3);
+    func_ov002_020d3800((struct Unk0200d1d4_26 *) &data_ov002_021260e0->mUnk_b0,
+                        *(const struct Unk020031ac *) ((struct Unkov002_0211f340Y *) &out), v3);
     return 0;
 }
 
@@ -306,7 +306,6 @@ struct Unkov002_0211f3d8Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
 
 s32 func_ov002_0211f3d8(void) {
     struct Unk0200d1d4_35 *v1;
@@ -368,7 +367,8 @@ s32 func_ov002_0211f45c(struct Unkov002_0211f45c *a0) {
 
     v6.mUnk_00 = v5.mUnk_00 + (v1 << 0xc);
     v6.mUnk_04 = v5.mUnk_04 + (v2 << 0xc);
-    func_ov002_020d3800((struct Unk0200d1d4_26 *) &data_ov002_021260e0->mUnk_b0, *(const struct Unk020031ac *) &v6, (s32) v3);
+    func_ov002_020d3800((struct Unk0200d1d4_26 *) &data_ov002_021260e0->mUnk_b0, *(const struct Unk020031ac *) &v6,
+                        (s32) v3);
     return 0;
 }
 
@@ -468,7 +468,7 @@ s32 func_ov002_0211f5ac(s32 *a0) {
     return 0;
 }
 
-
+// non-matching: regs: 5 words differ (first +0x8)
 s32 func_ov002_0211f5cc(void) {
     s32 v1;
     s32 v3;

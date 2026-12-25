@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_0200191c.h"
 #include "types.h"
 
 #include "main/code_0200b4c0.h"
@@ -120,17 +121,6 @@ struct Unk0200d668 {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk0200da64A {
-    Unk0200da64A() {
-        func_02002190((s32) this);
-    }
-    ~Unk0200da64A() {
-        func_020021e8((void **) this);
-    }
-
-    /* 0000 */ u8 mUnk_00[0x97ec];
-};
-
 struct Unk0200d5ecB {
     /* 0:0 */ s32 mUnk_00_0 : 1;
     /* 0:1 */ s32 mUnk_00_1 : 1;
@@ -145,7 +135,7 @@ public:
     s32 func_0200de98();
     virtual ~UnkStruct_0200d5ec();
 
-    /* 0004 */ Unk0200da64A mUnk_04;
+    /* 0004 */ UnkStruct_02002190 mUnk_04;
     /* 97f0 */ struct Unk0200de98B *mUnk_97f0;
     /* 97f4 */ s32 mUnk_97f4;
     /* 97f8 */ s32 mUnk_97f8;
@@ -191,7 +181,6 @@ struct Unkov026_020dc350 {
     /* 2418 */ s32 mUnk_2418;
 };
 
-extern struct Unk020a1e78 data_020a27b4;
 extern void *data_020aa7a0;
 extern struct Unk020aa7d4 data_020aabec[];
 extern struct Unk0200e3c0Z data_020b4d88;

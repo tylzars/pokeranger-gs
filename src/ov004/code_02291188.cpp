@@ -97,7 +97,8 @@ void func_ov004_022914d4(TaskEntry *a0, void *a1) {
 
 void StartMenuPairObjectsSlideOut(void) {
     gMenuPairScreenMap.mUnk_04->mUnk_18 = 1;
-    gMenuPairScreenMap.mUnk_04->mUnk_14 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02291624, 0, (u32) 0x78);
+    gMenuPairScreenMap.mUnk_04->mUnk_14 =
+        (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02291624, 0, (u32) 0x78);
 }
 
 void func_ov004_0229153c(s32 a0) {

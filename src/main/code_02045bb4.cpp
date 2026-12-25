@@ -361,7 +361,6 @@ struct Unk020a4cdc_10 {
     /* 88 */ s32 (*mUnk_88)(...);
 };
 
-
 void func_02045ea8(struct Unk0204537c *a0, s32 a1) {
     struct Unk020b99f8_8 *v1;
     struct Unk020b99f8_8 *v2;
@@ -417,7 +416,6 @@ struct Unk0200e218 {
     /* 70 */ s32 (*mUnk_70)(...);
 };
 
-
 void func_02045f5c(struct Unk0204537c *a0) {
     s32 v1;
     struct Unkov026_020dc350_2 *v2;
@@ -451,7 +449,6 @@ void func_02045f5c(struct Unk0204537c *a0) {
             break;
     }
 }
-
 
 struct Unk0204601cEntry {
     /* 00 */ u8 mUnk_00[0x21];
@@ -555,7 +552,6 @@ void func_0204601c(s32 a0) {
     }
 }
 
-
 s32 func_0204625c(struct Unk0204537c *a0) {
     s32 v1;
 
@@ -640,7 +636,6 @@ s32 func_020463cc(void) {
     }
     return 0;
 }
-
 
 s32 func_02046444(struct Unk0204537c *a0, s32 a1) {
     s32 v2;

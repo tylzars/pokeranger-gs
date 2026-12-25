@@ -556,7 +556,7 @@ s32 func_ov023_020d0434(struct Unkov023_020d0420 *a0, struct Unkov023_020d0434 *
     return v2;
 }
 
-void func_ov023_020d052c(void) {}
+void UnkStruct_ov023_020d2390::func_v2() {}
 
 void UnkStruct_ov023_020d00c0::func_v3() {
     func_ov023_020d053c((struct Unkov023_020d053c *) this);
@@ -620,7 +620,7 @@ void func_ov023_020d053c(struct Unkov023_020d053c *a0) {
 }
 
 void func_ov023_020d0660(s32 a0) {
-    ((s32 (*)(...)) func_ov023_020d0d94)(*(s32 *) ((u8 *) a0 + 0x14));
+    ((s32(*)(...)) func_ov023_020d0d94)(*(s32 *) ((u8 *) a0 + 0x14));
 }
 
 void UnkStruct_ov023_020d00c0::func_v7(s32 a1) {
@@ -731,7 +731,8 @@ void func_ov023_020d0690(struct Unkov023_020d0690V *a0) {
     if (((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0) {
         v4 += 0xb;
     }
-    func_02010668((void *) a0->mUnk_18, (void *) (s32) func_0200e724((struct Unk0200e724Z *) a0->mUnk_1814, v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
+    func_02010668((void *) a0->mUnk_18,
+                  (void *) (s32) func_0200e724((struct Unk0200e724Z *) a0->mUnk_1814, v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
     a0->mUnk_20 = 0;
     func_ov023_020d6eec((s32) a0->mUnk_18, (s32) 0, (s32) 0);
     v5 = (__typeof__(v5)) new UnkStruct_0205a4dc();

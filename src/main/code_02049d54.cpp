@@ -93,9 +93,7 @@ void func_02049e60(WirelessMessage *a0) {
 
 // non-matching: size: 4 bytes smaller (0x80 vs 0x84)
 s32 func_02049e84(s32 (*a0)(...), struct Unk02049e84 *a1, s32 a2) {
-    if (data_020ba620.mUnk_20 != 1) {
-        func_020793c0();
-    }
+    data_020ba620.mUnk_20 == 1 || (func_020793c0(), 0);
     func_0204978c(2);
     data_020ba620.mUnk_14 = a0;
     data_020ba620.mUnk_04 = a2;
@@ -111,6 +109,7 @@ s32 func_02049e84(s32 (*a0)(...), struct Unk02049e84 *a1, s32 a2) {
     return 0;
 }
 
+// non-matching: pool, regs, order: 11 words differ (first +0x98)
 s32 func_02049f08(void) {
     s32 v1;
     s32 v2;

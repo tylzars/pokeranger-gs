@@ -662,7 +662,6 @@ struct Unk020400b0_2 {
     /* 14 */ u16 *mUnk_14;
 };
 
-
 static inline s32 func_ov002_020fe1ec_inline(s32 a, s32 b) {
     return (s32) (((s64) a << 12) / b);
 }
@@ -1394,7 +1393,6 @@ struct Unkov002_020fe7dcU {
     /* 210 */ u8 mUnk_210;
 };
 
-
 void func_ov002_020fe7dc(struct Unkov002_020fe7dcW *a0, struct Unkov002_020fe7dcU *a1) {
     s32 v7 __attribute__((aligned(4)));
     s32 v6;
@@ -1540,7 +1538,6 @@ struct Unkov002_020fe91cT {
     /* 1e8 */ struct Unkov002_020fe91cW mUnk_1e8;
     /* 210 */ s8 mUnk_210;
 };
-
 
 void func_ov002_020fe91c(struct Unkov002_020fe91cV *a0, struct Unkov002_020fe91cT *a1) {
     s32 v8 __attribute__((aligned(4)));

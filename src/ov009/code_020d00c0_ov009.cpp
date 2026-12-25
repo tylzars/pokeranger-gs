@@ -220,7 +220,6 @@ void UnkStruct_ov009_020d00c0::func_ov009_020d0450() {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-
 struct Unk02017d5cD_2 {
     /* 00 */ u8 pad_00[0x78];
 };

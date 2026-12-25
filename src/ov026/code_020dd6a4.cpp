@@ -13,7 +13,6 @@ struct Unkov026_020dd6a4X {
     /* 2478 */ Unkov026_020dd6a4O *mUnk_2478[4];
 };
 
-
 void func_ov026_020dd6a4(struct Unkov026_020dd6a4X *a0) {
     s32 i;
 

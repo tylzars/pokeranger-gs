@@ -134,8 +134,6 @@ void func_02057ad0(void) {
 
 UnkStruct_0205a4dc::UnkStruct_0205a4dc() : mUnk_160c(0), mUnk_160d(3), mUnk_2218(NULL), mUnk_221c(NULL) {}
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 
 s32 func_02058584(...);

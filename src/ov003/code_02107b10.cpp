@@ -35,6 +35,7 @@ typedef s32 (*FN)(...);
 
 u8 data_ov003_0211d00c[12] = "gameover";
 
+// non-matching: frame, regs, order: 99 words differ (first +0x18)
 void func_ov003_02107b10(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -91,12 +92,10 @@ void func_ov003_02107b10(s32 a0, s32 a1) {
                     v12 = (s32) func_0205f25c((void *) (s32) ((u8 *) &data_020bd37c), *(u16 *) ((u8 *) v11 + 4));
                     func_0205da58((Unk020bd32c *) pD, *(u16 *) ((u8 *) v12 + 0x2e), 1);
                     if (*(u8 *) ((u8 *) gp + 0x31) == 6 &&
-                        func_0205dac4((Unk020bd32c *) pD, *(u16 *) ((u8 *) v12 + 0x2e)) !=
-                            6) {
+                        func_0205dac4((Unk020bd32c *) pD, *(u16 *) ((u8 *) v12 + 0x2e)) != 6) {
                         func_0205d4d0((Unk020bd32c *) pD, 1);
                     }
-                    func_0205daf4((Unk020bd32c *) pD, *(u16 *) ((u8 *) v12 + 0x2e),
-                                                  *(u8 *) ((u8 *) gp + 0x31), 0);
+                    func_0205daf4((Unk020bd32c *) pD, *(u16 *) ((u8 *) v12 + 0x2e), *(u8 *) ((u8 *) gp + 0x31), 0);
                     v10++;
                     v11 += 0x10;
                 } while (v10 < *(s32 *) ((u8 *) v7 + 0x14));
@@ -123,12 +122,11 @@ void func_ov003_02107b10(s32 a0, s32 a1) {
             if (*(s32 *) ((u8 *) v7 + 0x14) > 0) {
                 v18 = v15;
                 do {
-                    func_0205daf4(
-                        (Unk020bd32c *) pD,
-                        *(u16 *) ((u8 *) (s32) func_0205f25c((void *) (s32) ((u8 *) &data_020bd37c),
+                    func_0205daf4((Unk020bd32c *) pD,
+                                  *(u16 *) ((u8 *) (s32) func_0205f25c((void *) (s32) ((u8 *) &data_020bd37c),
                                                                        *(u16 *) ((u8 *) v18 + 4)) +
-                                  0x2e),
-                        2, 0);
+                                            0x2e),
+                                  2, 0);
                     v17++;
                     v18 += 0x10;
                 } while (v17 < *(s32 *) ((u8 *) v7 + 0x14));
@@ -154,11 +152,11 @@ struct Unkov003_0211e228 *func_ov003_02107e10(void) {
     return data_ov003_0211e228;
 }
 
-
 // non-matching: size, frame: 20 bytes smaller (0x1ac vs 0x1c0); 82 words differ (first +0x0)
 struct P7e20 {
     s32 x, y;
 };
+// non-matching: regs, sched: 12 words differ (first +0x8c)
 void func_ov003_02107e20(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -214,7 +212,7 @@ void UnkStruct_02107af8::func_v5() {}
 
 void UnkStruct_02107af8::func_v3() {}
 
-Unkov003_02107af8::~Unkov003_02107af8() {}
+UnkStruct_02107af8::~UnkStruct_02107af8() {}
 
 struct Unk020a1e78_9 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -270,7 +268,6 @@ struct Unk020a1e78_9 {
 extern struct Unk020a1e78_9 data_020a29a4;
 extern u8 data_ov003_0211cde4[];
 extern u8 data_ov003_0211cfc8[];
-extern struct Unk020a1e78_9 data_ov003_0211cffc;
 extern u8 data_ov003_0211dcbc[];
 
 UnkStruct_02107fec::UnkStruct_02107fec() : mUnk_14((s32(**)(...)) data_ov003_0211dcbc), mUnk_18(0) {}
@@ -1299,11 +1296,7 @@ void UnkStruct_02107fec::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {}
 
 UnkStruct_02107fec::~UnkStruct_02107fec() {}
 
-extern u8 data_ov003_0211d03c[];
-
-UnkStruct_ov003_02108258::UnkStruct_ov003_02108258() {
-    *(void **) this = data_ov003_0211d03c;
-}
+UnkStruct_02108258::UnkStruct_02108258() {}
 
 void UnkStruct_02108258::func_v0(UnkStruct_0211dda0 *a1) {
     ((struct Unkov003_02108268 *) a1)->mUnk_e48 = ((struct Unkov003_02108268 *) a1)->mUnk_e48 & ~1;
@@ -1329,7 +1322,7 @@ void UnkStruct_02108258::func_v5() {}
 
 void UnkStruct_02108258::func_v3() {}
 
-UnkStruct_ov003_02108258::~UnkStruct_ov003_02108258() {}
+UnkStruct_02108258::~UnkStruct_02108258() {}
 
 UnkStruct_021082c8::UnkStruct_021082c8() {}
 
@@ -1392,7 +1385,6 @@ struct Unkov003_02108424B {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
 };
-
 
 void func_ov003_02108424(struct Unkov003_02108344 *a0) {
     struct Unkov003_02108424B **v1;

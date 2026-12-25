@@ -92,7 +92,7 @@ s32 func_ov003_0210919c(struct Unkov003_0210919cX *a0, s32 a1, s32 a2, s32 a3) {
     return v2;
 }
 
-// non-matching: 28 words differ (first +0xac): register choice around the clamp of the second value
+// non-matching: regs, sched: 28 words differ (first +0xac): register choice around the clamp of the second value
 s32 func_ov003_021092d0(UnkStruct_021082c8 *a0, s32 a1, s32 a2, s32 a3) {
     struct Unkov003_0210919cX *t = (struct Unkov003_0210919cX *) a0;
     s32 v1;
@@ -135,14 +135,14 @@ s32 func_ov003_021092d0(UnkStruct_021082c8 *a0, s32 a1, s32 a2, s32 a3) {
     return v2;
 }
 
-// non-matching: 35 words differ (first +0x10)
+// non-matching: regs, order: 35 words differ (first +0x10)
 void func_ov003_0210945c(s32 a0) {
-    u16 (*v2)[32];
+    u16(*v2)[32];
     u16 *v6;
     s32 i;
     u16 *dst;
 
-    v2 = (u16 (*)[32]) func_0200d52c((struct Unk0200d52c *) (a0 + 0x320));
+    v2 = (u16(*)[32]) func_0200d52c((struct Unk0200d52c *) (a0 + 0x320));
     for (i = 0; i < *(s32 *) ((u8 *) a0 + 0xc); i++) {
         v6 = *(s32 *) ((u8 *) a0 + (i << 4) + 0x1c) == 0 ? &v2[24][0] : &v2[24][2];
         dst = &v2[i * 2 + 2][9];
@@ -395,7 +395,8 @@ s32 func_ov003_02109744(UnkStruct_02109598 *a0, struct Unkov003_02109744V *a1, s
     b = &data_020aa0f4;
     switch (a0->mUnk_17) {
         case 0:
-            if (func_ov003_02109744_inline((struct Unk0200ac1c *) &a0->mUnk_18) && func_ov003_02109744_inline2((struct Unk0200ac1c *) &a0->mUnk_18)) {
+            if (func_ov003_02109744_inline((struct Unk0200ac1c *) &a0->mUnk_18) &&
+                func_ov003_02109744_inline2((struct Unk0200ac1c *) &a0->mUnk_18)) {
                 a0->func_ov003_02109744_inline(1);
             }
         case 1:

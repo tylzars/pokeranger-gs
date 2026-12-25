@@ -28,4 +28,3 @@ public:
     /* 60 */ s32 mUnk_60;
     /* 64 */ UnkStruct_020f97d4 *mUnk_64;
 };
-

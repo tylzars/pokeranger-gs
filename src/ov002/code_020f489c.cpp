@@ -63,28 +63,29 @@ void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0
 
     v1 = a0->mUnk_858;
     switch (v1) {
-    case 0:
-        if (a1->mUnk_1f40 == 0) {
-            return;
-        }
-        v2 = func_ov002_020f5544((struct Unkov002_020f489c *) a0);
-        if (v2 == -1) {
-            return;
-        }
-        v3 = a0->mUnk_868;
-        if (v3 == -1) {
-            v3 = 0;
-        }
-        if (v3 != 0 && v3 == func_020443e8(data_020b99f8, ((struct Unkov002_020f49a0W *) data_020b8878)[v2].mUnk_08)) {
-            ((UnkVirtuals *) a0)->func_v62(v2);
-            return;
-        }
-        ((UnkVirtuals *) a0)->func_v33(v2);
-        break;
-    case 2:
-    case 6:
-        ((UnkStruct_020f4290 *) a0)->func_ov002_020f4d20();
-        break;
+        case 0:
+            if (a1->mUnk_1f40 == 0) {
+                return;
+            }
+            v2 = func_ov002_020f5544((struct Unkov002_020f489c *) a0);
+            if (v2 == -1) {
+                return;
+            }
+            v3 = a0->mUnk_868;
+            if (v3 == -1) {
+                v3 = 0;
+            }
+            if (v3 != 0 &&
+                v3 == func_020443e8(data_020b99f8, ((struct Unkov002_020f49a0W *) data_020b8878)[v2].mUnk_08)) {
+                ((UnkVirtuals *) a0)->func_v62(v2);
+                return;
+            }
+            ((UnkVirtuals *) a0)->func_v33(v2);
+            break;
+        case 2:
+        case 6:
+            ((UnkStruct_020f4290 *) a0)->func_ov002_020f4d20();
+            break;
     }
 }
 

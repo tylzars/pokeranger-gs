@@ -402,6 +402,7 @@ public:
 class UnkStruct_02032de4 : public UnkStruct_0202902c {
 public:
     UnkStruct_02032de4();
+    virtual ~UnkStruct_02032de4();
     virtual void func_v5(s32 a1);
     virtual void func_v9();
     virtual void func_v23(s32 a1);

@@ -49,7 +49,8 @@ s32 UnkStruct_020ed9e8::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
                     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, (s32) &mUnk_804);
                 }
             } else {
-                struct Unk02021700B *v5 = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &data_ov002_021260e0->mUnk_2030);
+                struct Unk02021700B *v5 =
+                    (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &data_ov002_021260e0->mUnk_2030);
                 if (v5 != 0) {
                     char v4[32];
 
@@ -577,7 +578,6 @@ struct Unkov002_020eeb10Z {
     /* 00 */ struct Unkov002_020eeb10B_3 mUnk_00;
 };
 
-
 struct func_ov002_020eeb10_R {
     s32 v[4];
 };
@@ -693,7 +693,6 @@ struct Unkov002_020eec50Z {
     /* 00 */ struct Unkov002_020eec50B_3 mUnk_00;
 };
 
-
 void func_ov002_020eec50(struct Unkov002_020eec50_3 *a0, s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
@@ -778,7 +777,6 @@ struct Unkov002_020eed90C {
 struct Unkov002_020eed90Z {
     /* 00 */ struct Unkov002_020eed90B_3 mUnk_00;
 };
-
 
 void func_ov002_020eed90(struct Unkov002_020eed90_3 *a0, s32 a1) {
     s32 v2;

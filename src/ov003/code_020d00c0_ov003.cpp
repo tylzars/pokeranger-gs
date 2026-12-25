@@ -36,7 +36,8 @@ extern u8 data_ov003_0211de34[];
 
 u8 data_ov003_0211a77c[16] = "ReleaseResource";
 u8 data_ov003_0211a78c[20] = "LoadResourceBase";
-u8 data_ov003_0211a7e4[20] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
+u8 data_ov003_0211a7e4[20] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x53, 0x63, 0x65,
+                              0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0};
 u8 data_ov003_0211ddf0[20];
 u8 data_ov003_0211de34[252];
 
@@ -119,7 +120,6 @@ struct Unkov003_020d02dcB {
     /* 00 */ u8 pad_00[0x38];
     /* 38 */ s32 (*mUnk_38)(...);
 };
-
 
 void func_ov003_020d02dc(struct Unkov003_020d02dc *a0) {
     func_ov003_020d00c0();
@@ -962,7 +962,6 @@ struct Unkov003_0211df3c_21 {
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-
 s32 func_ov003_020d0544(struct Unkov003_020d0520 *a0) {
     struct Unkov003_02122498B **v1;
     s32 v2;
@@ -1008,7 +1007,6 @@ extern struct Unkov003_02122498B *data_ov003_021227ac;
 extern struct Unkov003_02122498B *data_ov003_021227ec;
 extern struct Unkov003_02122498B *data_ov003_02122810;
 
-// non-matching: regs, order: 46 words differ (first +0x10)
 void func_ov003_020d05c4(struct Unkov003_020d0520 *a0) {
     struct Unkov003_0211dde0B_2 *v1;
     struct Unkov003_02122498B **v3;

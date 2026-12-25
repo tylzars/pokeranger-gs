@@ -162,8 +162,9 @@ struct Unk020a1e78_35 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-// non-matching: pool: UnkStruct_020dae48 C1 at 0x020dae48 vs 0x020dbc54 (first +0x194)
-UnkStruct_020dbab8::UnkStruct_020dbab8() : mUnk_54(0), mUnk_58(0), mUnk_5c(0), mUnk_60(0), mUnk_74(0), mUnk_298(0), mUnk_2c0(0), mUnk_2c4(0), mUnk_2dc(1), mUnk_7a8(0), mUnk_7ac(0) {}
+UnkStruct_020dbab8::UnkStruct_020dbab8()
+    : mUnk_54(0), mUnk_58(0), mUnk_5c(0), mUnk_60(0), mUnk_74(0), mUnk_298(0), mUnk_2c0(0), mUnk_2c4(0), mUnk_2dc(1),
+      mUnk_7a8(0), mUnk_7ac(0) {}
 
 void UnkStruct_020dbab8::func_v0(UnkStruct_020d3fe4 *a1) {
     UnkStruct_020dbab8 *v1;

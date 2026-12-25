@@ -220,7 +220,6 @@ struct Unkov002_020d9e58Y {
     /* 04 */ s32 mUnk_04;
 };
 
-
 // non-matching: regs, sched: 11 words differ (first +0xc)
 s32 func_ov002_020d9e58(struct Unkov002_021260e0_28 *a0, struct Unkov002_020d9e58Y a1) {
     s32 v1;

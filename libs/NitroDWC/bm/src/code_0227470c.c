@@ -110,7 +110,8 @@ static inline u64 func_ov004_0227470c_inline4(u64 a0) {
     return v0 / 0x82ea;
 }
 
-// non-matching: size, frame, order: the words made before the loop in another order; tick difference * 64 with the factors swapped
+// non-matching: size, frame: the words made before the loop in another order; tick difference * 64 with the factors
+// swapped
 BOOL func_ov004_0227470c(u32 a0, u32 a1, u16 a2, u8 *a3) {
     BOOL v1 = FALSE;
     u64 v2;

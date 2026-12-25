@@ -196,7 +196,6 @@ struct Unkov026_020e2cb0Y {
     /* b0 */ s32 mUnk_b0;
 };
 
-
 void func_ov026_020e2cb0(struct Unkov026_020e2cb0Y *a0, s32 a1, s32 *a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -458,15 +457,15 @@ void UnkStruct_ov026_020e2c5c::func_ov026_020e335c() {
     s32 j;
 
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_70[i] = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, j + 0xe7a, j + 0xe79, j + 0xe7b,
-                                   j + 0xe7c, 1, 1);
+        mUnk_70[i] =
+            func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, j + 0xe7a, j + 0xe79, j + 0xe7b, j + 0xe7c, 1, 1);
         func_02016f68((struct Unk02016c84Y *) mUnk_04, 1, i + 4, mUnk_70[i], 0);
         func_02016fb8((struct Unk02016c84Y *) mUnk_04, 1, i + 4, 0);
         j += 4;
     }
     for (i = 0, j = 0; i < 8; i++) {
-        mUnk_90[i] = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, j + 0xe02, j + 0xe01, j + 0xe03,
-                                   j + 0xe04, i == 0 ? 2 : -2, 1);
+        mUnk_90[i] = func_02018cb0((struct Unk02018cb0X *) mUnk_04, 1, j + 0xe02, j + 0xe01, j + 0xe03, j + 0xe04,
+                                   i == 0 ? 2 : -2, 1);
         func_02016f68((struct Unk02016c84Y *) mUnk_04, 1, i + 0xc, mUnk_90[i], 0);
         func_02016fb8((struct Unk02016c84Y *) mUnk_04, 1, i + 0xc, 0);
         j += 4;

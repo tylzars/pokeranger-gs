@@ -122,16 +122,17 @@ struct Unkov002_020ddbd0_108 {
     /* 04 */ s32 mUnk_04;
 };
 
+// non-matching: size, frame: 12 bytes larger (0x1a8 vs 0x19c); 21 words differ (first +0x38)
 void func_ov002_020ddbd0(struct Unkov002_020ddbd0U_2 *a0, s32 a1, s32 a2) {
     struct Unkov002_020ddbd0X_2 *v1;
     struct Unkov002_020ddbd0X_2 *v2;
     struct Unkov002_020ddbd0T *v3;
     s32 v4;
-    s32 v5;
     struct Unkov002_020ddbd0V_2 *v7;
-    s32 v8;
     s32 v9;
+    s32 v8;
     struct Unkov002_020ddbd0V_2 *v10;
+    s32 v5;
     s32 v11;
     s32 v13;
     s32 v14;
@@ -256,9 +257,8 @@ void func_ov002_020ddd6c(UnkStruct_ov002_020df740 *a0, s32 a1, s32 a2) {
                 v4->mUnk_f0[a1].mUnk_06 = 0;
                 v4->mUnk_f0[a1].mUnk_04 = data_ov002_0211fa38[(&v4->mUnk_f0[a1])->mUnk_00];
             } else if (a2 == 0x10) {
-                s32 tV24 = v0->mUnk_2cc;
-                Unk020031ac v3 = v0->mUnk_350.mUnk_70[a1].mUnk_00;
-                v0->mUnk_85c[a1].mUnk_08 = tV24;
+                Unk020031acB v3(v0->mUnk_350.mUnk_70[a1].mUnk_00);
+                v0->mUnk_85c[a1].mUnk_08 = v0->mUnk_2cc;
                 ((UnkVirtuals *) &v0->mUnk_85c[a1])->func_v5(v2, &v3);
             }
             v0->mUnk_350.mUnk_f0[a1].mUnk_10 = 1;
@@ -338,6 +338,7 @@ s32 func_ov002_020ddfac(struct Unkov002_020ddf3c_m *a0) {
 }
 
 // mla vs between them; 8 bytes smaller (0x294 vs 0x29c)
+// non-matching: regs, order: 32 words differ (first +0x168)
 void UnkStruct_020dbab8::func_ov002_020de014() {
     struct Unkov002_020ddd6c *v0 = (struct Unkov002_020ddd6c *) this;
     s32 i;
@@ -390,11 +391,11 @@ void UnkStruct_020dbab8::func_ov002_020de014() {
         }
         if (v4 == 1) {
             switch (func_02055e38((struct Unkov003_020f8084B *) &v0->mUnk_85c[i])) {
-            case 1:
-                ((UnkVirtuals *) &v0->mUnk_85c[i])->func_v9();
-                break;
-            case 2:
-                break;
+                case 1:
+                    ((UnkVirtuals *) &v0->mUnk_85c[i])->func_v9();
+                    break;
+                case 2:
+                    break;
             }
             func_ov002_020ddd6c((UnkStruct_ov002_020df740 *) this, i, 1);
             v1->mUnk_10 = 0;
@@ -1047,7 +1048,7 @@ void func_ov002_020de3e8(struct Unkov002_020de3e8_2 *a0) {
         }
     }
     a0->mUnk_2fc.mUnk_00 = v1;
-    func_0208cbbc((u16 *) v3, v1, 2, (s32 (*)(...)) func_ov002_020de4a0, 0);
+    func_0208cbbc((u16 *) v3, v1, 2, (s32(*)(...)) func_ov002_020de4a0, 0);
     a0->mUnk_2fc.mUnk_02 = 0;
 }
 
@@ -1301,6 +1302,7 @@ static inline void run020de5fc(struct Unk020de5fcThis *t, struct Unk020de5fcSub 
     s->mUnk_38 = 0;
     t->mUnk_56c = pos;
 }
+// non-matching: sched: 5 words differ (first +0x10)
 void func_ov002_020de5fc(s32 a0) {
     struct Unk020de5fcThis *t = (struct Unk020de5fcThis *) a0;
     run020de5fc(t, (struct Unk020de5fcSub *) ((u8 *) t + 0x350));

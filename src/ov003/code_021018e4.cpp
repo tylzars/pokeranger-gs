@@ -1056,7 +1056,6 @@ struct Unkov003_02102004Y {
     /* 54 */ s32 mUnk_54;
 };
 
-
 // non-matching: size 0x18c vs 0x17c, 44 words apart
 struct Unk02102004Rgb {
     u16 r : 5;
@@ -1064,6 +1063,7 @@ struct Unk02102004Rgb {
     u16 b : 5;
     u16 a : 1;
 };
+// non-matching: size, frame: 16 bytes larger (0x18c vs 0x17c); 44 words differ (first +0x0)
 void func_ov003_02102004(struct Unkov003_02102004Y *a0) {
     if ((*(s32 *) ((u8 *) a0) & 1) == 0) {
         return;
@@ -1165,8 +1165,8 @@ void func_ov003_02102248(struct Unkov003_02102004_4 *a0) {
 }
 
 struct Unkov003_0210a16c *func_ov003_0210227c(s32 a0) {
-    return (struct Unkov003_0210a16c *) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) data_ov003_02123148->mUnk_e58,
-                                                      (s32 (*)()) (a0 | 0x10000000));
+    return (struct Unkov003_0210a16c *) (struct Unk02012e2cZ *) func_02012e2c(
+        (struct Unk020c15a8_4 *) data_ov003_02123148->mUnk_e58, (s32(*)())(a0 | 0x10000000));
 }
 
 s32 func_ov003_0210229c(s32 *a0) {
@@ -1262,7 +1262,7 @@ static inline void func_ov003_021023c8_inline_j(u16 a1, s32 a3, s32 a4, s32 a5) 
     p->mUnk_0c = a5;
 }
 
-// non-matching: 8 words differ (first +0x1c)
+// non-matching: order: 8 words differ (first +0x1c)
 s32 func_ov003_021023c8(s32 *a0) {
     u16 v2 = a0[0];
     s32 v5 = a0[3];

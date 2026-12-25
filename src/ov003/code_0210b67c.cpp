@@ -20,10 +20,7 @@
 #include "main/code_0204e55c.h"
 #include "unk_virtuals.h"
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
-extern u8 data_ov003_0211d270[];
 
 const u8 data_ov003_02119798[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 
@@ -136,6 +133,10 @@ struct Unkov003_0210b824Y {
 
 s32 SetScaleMatrix2x2(...);
 
+static inline s32 func_ov003_0210b824_inline(struct Unkov003_0210b824 *a0) {
+    return a0->mUnk_4c;
+}
+
 // non-matching: frame, regs, sched: 16 words differ (first +0xb8)
 void func_ov003_0210b824(struct Unkov003_0210b824 *a0, s32 a1) {
     struct Unk0200fe58C_4 *v1;
@@ -178,14 +179,16 @@ void func_ov003_0210b824(struct Unkov003_0210b824 *a0, s32 a1) {
     a0->mUnk_148.mUnk_20 = v7 >> 0xc;
     v9 = (Unkov003_0210b824Z *) (((UnkVirtuals *) a0)->func_v11());
     v10 = v9->mUnk_00 + a0->mUnk_44 >> 0xc;
-    v11 = v9->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + a0->mUnk_4c) >> 0xc;
+    v11 = v9->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + func_ov003_0210b824_inline(a0)) >> 0xc;
     SetScaleMatrix2x2(&spc, a0->mUnk_148.mUnk_18, a0->mUnk_148.mUnk_1c);
     v12 = v11 - 0x60;
     v13 = v10 - 0x80;
     v14 = spc.mUnk_08 * v12 + spc.mUnk_00 * v13 >> 0xc;
     v15 = spc.mUnk_04 * v13 + spc.mUnk_0c * v12 >> 0xc;
-    func_02011598((struct Unk02011598Y *) &a0->mUnk_148, (s32) (v14 + 0x80), (s32) (v15 + 0x60), (s32) ((UnkVirtuals *) a0)->func_v21(), (s32) v4, (s32) v5, (s32) a0->mUnk_144);
-    func_0200ce9c((struct Unk0200ce64 *) ((struct Unk020ab4a0_7 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148);
+    func_02011598((struct Unk02011598Y *) &a0->mUnk_148, (s32) (v14 + 0x80), (s32) (v15 + 0x60),
+                  (s32) ((UnkVirtuals *) a0)->func_v21(), (s32) v4, (s32) v5, (s32) a0->mUnk_144);
+    func_0200ce9c((struct Unk0200ce64 *) ((struct Unk020ab4a0_7 *) &data_020ab4a0),
+                  (struct Unk0200cef8 *) &a0->mUnk_148);
 }
 
 void func_ov003_0210b998(struct Unkov003_0210b998 *a0, s32 a1, s32 a2) {
@@ -1183,14 +1186,17 @@ void func_ov003_0210bb3c(struct Unkov003_0210bb3c_2 *a0) {
     v3 = v2->mUnk_00;
     v4 = v2->mUnk_02;
     v1 = v2->mUnk_04 != 0;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | (func_ov003_0210bd90((s32) a0, (struct Unkov003_0210bd90Y *) data_ov003_02119798, (s32) v3, (s32) v4) << 0xe) |
-                          (v1 * 0x80) | 0xc10 | 0x1000;
+    *(vu16 *) 0x400000a =
+        (*(vu16 *) 0x400000a & 0x43) |
+        (func_ov003_0210bd90((s32) a0, (struct Unkov003_0210bd90Y *) data_ov003_02119798, (s32) v3, (s32) v4) << 0xe) |
+        (v1 * 0x80) | 0xc10 | 0x1000;
     ((Unk0200a910 *) &a0->mUnk_04)->func_0200a910(0, 0, 0);
     ((Unk0200a910 *) &a0->mUnk_04)->func_0200a988(0, 0, 0);
     ((Unk0200a910 *) &a0->mUnk_04)->func_0200aa00(0, 0, 0);
     ((Unk0200a910 *) &a0->mUnk_04)->func_0200a8e0();
     ((Unk0200a910 *) &a0->mUnk_04)->func_0200a8f0();
-    func_ov003_021021f4((struct Unkov003_021021f4 *) &a0->mUnk_5c, func_0200d3f4((struct Unk0200d3f4 *) &a0->mUnk_04.mUnk_30.mUnk_0c), 0);
+    func_ov003_021021f4((struct Unkov003_021021f4 *) &a0->mUnk_5c,
+                        func_0200d3f4((struct Unk0200d3f4 *) &a0->mUnk_04.mUnk_30.mUnk_0c), 0);
     pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 | 2) << 8;
 }
@@ -1202,7 +1208,6 @@ void func_ov003_0210bc7c(u8 *a0) {
 void func_ov003_0210bc88(s32 a0) {
     ((struct Unk0200a910 *) (a0 + 4))->func_0200a900();
 }
-
 
 void func_ov003_0210bc98(s32 a0, s32 a1) {
     func_ov003_02102004((struct Unkov003_02102004Y *) (a0 + 0x5c));
@@ -1271,7 +1276,9 @@ s32 func_ov003_0210bd90(s32 a0, struct Unkov003_0210bd90Y *a1, s32 a2, s32 a3) {
     s32 v3;
     s32 v4;
 
-    struct R6Row { u16 m[3]; };
+    struct R6Row {
+        u16 m[3];
+    };
     v2 = 0;
     for (; v2 < 4; v2++) {
         v3 = ((R6Row *) a1)[v2].m[0];
@@ -1338,8 +1345,6 @@ inline UnkStruct_020a3014::~UnkStruct_020a3014() {}
 
 Unkov003_0210bec8::~Unkov003_0210bec8() {}
 
-extern u8 data_ov003_0211d2f8[];
-extern u8 data_ov003_0211d384[];
 s32 func_0204f158(...);
 
 UnkStruct_0210bee0::UnkStruct_0210bee0()
@@ -1393,7 +1398,6 @@ struct Unkov003_0210c22cX {
     /* 6e0 */ s32 pad_6e0[117];
     /* 8b4 */ struct Unkov003_0210c22cY *mUnk_8b4;
 };
-
 
 void func_ov003_0210c22c(struct Unkov003_0210c22cX *a0, s32 a1) {
     FN **v1;

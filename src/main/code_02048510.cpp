@@ -83,7 +83,6 @@ struct Unk020a4cdc_16 {
     /* 88 */ s32 (*mUnk_88)(...);
 };
 
-extern struct Unk020a4cdc_16 data_020a4f98;
 UnkStruct_0204851c::UnkStruct_0204851c() {}
 
 UnkStruct_0204851c::~UnkStruct_0204851c() {}
@@ -129,7 +128,7 @@ extern u8 data_020b9ce0[];
 extern u8 data_020b9ea0[];
 extern u8 data_020ba260[];
 
-// non-matching: order: 2 words differ (first +0xfc)
+// non-matching: sched: 2 words differ (first +0xfc)
 void func_0204856c(struct Unk0204856cY *a0) {
     s32 v1 __attribute__((aligned(4)));
 
@@ -139,14 +138,14 @@ void func_0204856c(struct Unk0204856cY *a0) {
     a0->mUnk_244 = v1;
     (*(struct Unk0204856cX *) &data_020b874c).mUnk_01 = v1;
     while (v1 < 0xe) {
-        ((s32 (*)(...)) MI_CpuFill8)(((u8(*)[0xc0]) data_020b7ccc)[v1], 0, 0xc0);
+        ((s32(*)(...)) MI_CpuFill8)(((u8(*)[0xc0]) data_020b7ccc)[v1], 0, 0xc0);
         data_020b99b8[v1] = 0;
         v1++;
     }
-    ((s32 (*)(...)) MI_CpuFill8)(data_020b9b20, 0, 0x1c0);
-    ((s32 (*)(...)) MI_CpuFill8)(data_020b9ce0, 0, 0x1c0);
-    ((s32 (*)(...)) MI_CpuFill8)(data_020b9ea0, 0, 0x3c0);
-    ((s32 (*)(...)) MI_CpuFill8)(data_020ba260, 0, 0x3c0);
+    ((s32(*)(...)) MI_CpuFill8)(data_020b9b20, 0, 0x1c0);
+    ((s32(*)(...)) MI_CpuFill8)(data_020b9ce0, 0, 0x1c0);
+    ((s32(*)(...)) MI_CpuFill8)(data_020b9ea0, 0, 0x3c0);
+    ((s32(*)(...)) MI_CpuFill8)(data_020ba260, 0, 0x3c0);
     ((UnkVirtuals *) a0)->func_v24(0);
     ((UnkVirtuals *) a0)->func_v27(0);
     v1 = 0;
@@ -248,7 +247,6 @@ struct Unk0204856cB_2 {
     /* 64 */ u8 pad_64[0x8];
     /* 6c */ s32 (*mUnk_6c)(...);
 };
-
 
 void func_020486e4(struct Unk0204856c_3 *a0) {
     ((UnkVirtuals *) a0)->func_v4();

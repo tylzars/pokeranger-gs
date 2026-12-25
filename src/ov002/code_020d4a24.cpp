@@ -3,6 +3,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_0200910c.h"
+#include "main/code_0200b4c0.h"
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
 #include "ov002/code_020d2f50.h"
@@ -21,37 +22,7 @@
 #include "ov002/code_020ebfe0.h"
 #include "ov002/code_020ffa8c.h"
 
-struct Unkov002_020d4a74 {
-    /* 00 */ struct Unk020a2310_2 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
-struct Unk020a2310_2 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
-void func_ov002_020d4a74(struct Unkov002_020d4a74 *a0) {
-    a0->mUnk_00 = (Unk020a2310_2 *) (&data_020a2358);
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 1;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1a = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_00 = (Unk020a2310_2 *) (&data_020a2310);
-    a0->mUnk_20 = 0;
-}
+UnkStruct_020a2310::UnkStruct_020a2310() : mUnk_20(0) {}
 
 struct Unk020a20ec_6 {
     /* 00 */ s32 (*mUnk_00)(...);

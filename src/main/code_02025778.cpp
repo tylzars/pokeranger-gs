@@ -97,7 +97,6 @@ s32 func_02025778(UnkStruct_020287f4 *a0, s32 a1) {
     return 1;
 }
 
-
 struct Unk02025d04Z {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 (*mUnk_10)(...);

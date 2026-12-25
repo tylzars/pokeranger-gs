@@ -8,11 +8,7 @@
 #include "main/code_0200e724.h"
 #include "ov003/code_021018e4.h"
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
-extern u8 data_ov003_0211d48c[];
-extern u8 data_ov003_0211d4c0[];
 
 s32 UnkStruct_0211d438::func_v8() {
     return (s32) new UnkStruct_0211d4c0;
@@ -177,7 +173,6 @@ struct Unkov003_0210eda8_2 {
     /* b8 */ s32 mUnk_b8;
 };
 
-
 void func_ov003_0210eda8(struct Unkov003_0210eda8_2 *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -194,7 +189,7 @@ void func_ov003_0210eda8(struct Unkov003_0210eda8_2 *a0, s32 a1) {
             a0->mUnk_1c = v2;
         } while (v2 < 0x200000);
     }
-    ((UnkStruct_02012934 *) a0)->func_02012d00(a1);
+    ((UnkStruct_02012934 *) a0)->UnkStruct_02012764::func_v6(a1);
     a0->mUnk_34 = 0;
     ((s32(*)(...)) func_ov003_02102004)(&a0->mUnk_4c, a1);
 }

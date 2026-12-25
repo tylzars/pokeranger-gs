@@ -109,8 +109,7 @@ void func_ov002_020e2cd0(struct Unkov002_020e2cd0Y *a0, struct Unkov002_020e2cd0
     func_0200e978((struct Unk0200e724Z *) a1->mUnk_1ea4);
     func_02010a04((UnkStruct_0211d980 *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
     func_ov002_02105cac((struct Unk020c15a8_25 *) a1->mUnk_1f44);
-    if ((func_0205c3a4(&data_020bd32c, 0xb) != 0 ||
-         func_0205c3a4(&data_020bd32c, 0x12) != 0 ||
+    if ((func_0205c3a4(&data_020bd32c, 0xb) != 0 || func_0205c3a4(&data_020bd32c, 0x12) != 0 ||
          func_0205c3a4(&data_020bd32c, 0x13) != 0) &&
         !((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_00_5 && *(u16 *) &a1->mUnk_22b8 == 0 &&
         !((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_00_7) {

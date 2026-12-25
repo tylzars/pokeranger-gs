@@ -15,13 +15,15 @@
 #include "mi_dma_itcm.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-
 const u8 data_0209bf74[1] = {0};
 const u8 data_0209bf75[1] = {0x50};
 const u8 data_0209bf76[1] = {0};
 const u8 data_0209bf77[5] = {0, 0, 0x28, 1, 1};
-const u8 data_0209bf90[32] = {0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff, 0xff, 0xfb, 0xff, 0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xfb, 0xff, 0xff, 0xff};
-const u8 data_0209bfb0[32] = {0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0x99, 3, 0, 0, 0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x99, 3, 0, 0};
+const u8 data_0209bf90[32] = {0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff,
+                              0xff, 0xfb, 0xff, 0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xe5, 0xff,
+                              0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xfb, 0xff, 0xff, 0xff};
+const u8 data_0209bfb0[32] = {0,    2, 0, 0, 0,    2, 0, 0, 0,    2, 0, 0, 0x99, 3, 0, 0,
+                              0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x99, 3, 0, 0};
 const u8 data_0209bfd0[4] = {0, 0xa, 0, 0};
 const u8 data_0209bfd4[4] = {0, 0xa, 0, 0};
 const u8 data_0209bfd8[4] = {0, 0xa, 0, 0};
@@ -82,8 +84,6 @@ struct Unk020a1e78_7 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-s32 func_02029100(...);
-
 UnkStruct_0202cce0::~UnkStruct_0202cce0() {}
 
 // non-matching: sched: 2 words differ (first +0x24)
@@ -113,7 +113,6 @@ struct Unk0202da2cY {
     /* 100 */ s32 pad_100[6];
     /* 118 */ s32 mUnk_118;
 };
-
 
 void func_0202da2c(struct Unk0202da2cY *a0) {
     s32 v1 __attribute__((aligned(4)));
@@ -334,7 +333,6 @@ struct Unk02029150 {
     /* 4c8 */ s32 mUnk_4c8;
 };
 
-
 void func_0202df38(struct Unk02029150 *a0) {
     s32 v1;
 
@@ -370,7 +368,6 @@ struct Unk0202df80 {
     /* 118 */ s32 mUnk_118;
     /* 11c */ struct Unk0202df80D *mUnk_11c[1];
 };
-
 
 struct Unk0202df80E {
     /* 00 */ u8 pad_00[0x4];
@@ -469,7 +466,7 @@ void func_0202df80(struct Unk0202df80 *a0) {
             n++;
         }
     }
-    func_0208cbbc((u16 *) a0->mUnk_11c, n, 4, (s32 (*)(...)) func_0202e204, 0);
+    func_0208cbbc((u16 *) a0->mUnk_11c, n, 4, (s32(*)(...)) func_0202e204, 0);
     *(s32 *) ((u8 *) a0 + 0x118) = n;
     *(s32 *) ((u8 *) a0 + 0x58) = n;
     *(s32 *) ((u8 *) a0 + 0x70) += 0x800;
@@ -538,13 +535,15 @@ struct Unk0202e22cX {
 
 typedef s32 (*FN)(...);
 
-// non-matching: regs, sched: 8 words differ, the G3 scale values in r1/r0 vs r2/r1 with the next command id loaded first
+// non-matching: regs, sched: 8 words differ, the G3 scale values in r1/r0 vs r2/r1 with the next command id loaded
+// first
 static inline void func_0202e22c_inline0(u32 reg, s32 x, s32 y, s32 z) {
     *(volatile s32 *) reg = x;
     *(volatile s32 *) reg = y;
     *(volatile s32 *) reg = z;
 }
 
+// non-matching: regs, sched: 8 words differ (first +0x154)
 void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         s32 i __attribute__((aligned(4)));

@@ -15,6 +15,7 @@
 
 typedef s32 (*FN)(...);
 
+// non-matching: size: 40 bytes smaller (0x190 vs 0x1b8); 62 words differ (first +0x4)
 void UnkStruct_02036bb8::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 a0 = (s32) this;
     s32 b1 = (s32) a1;
@@ -53,7 +54,8 @@ void UnkStruct_02036bb8::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                 } else {
                     *(s32 *) ((u8 *) a0 + v8 * 0x24 + 0x294) = v6;
                 }
-                func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) (v4 + *(u16 *) ((u8 *) v2 + 6) * 0x24));
+                func_020292c4((struct Unk020292c4 *) a0,
+                              (struct Unk02029298B_15 *) (v4 + *(u16 *) ((u8 *) v2 + 6) * 0x24));
                 MI_SendGXCommand(3, (const void *) *(s32 *) ((u8 *) a0 + 0x1c), *(s32 *) ((u8 *) a0 + 0x24));
                 v9 = v5;
                 *(u16 *) ((u8 *) a0 + 0x1c * 0 + 0x33a) = *(u16 *) ((u8 *) v2 + 0x50);
@@ -484,8 +486,7 @@ struct Unk02037b38 {
     /* 330 */ struct Unk020293ecB mUnk_330[5];
 };
 
-
-// non-matching: 7 words differ
+// non-matching: regs: 7 words differ
 void UnkStruct_02036bb8::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     struct Unk02037b38 *v3;
     struct Unk02037b38 *v1 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x24);

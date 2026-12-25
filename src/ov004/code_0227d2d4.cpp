@@ -203,7 +203,8 @@ void func_ov004_0227d6bc(TaskEntry *a0, void *a1) {
                     func_ov004_02296274(v7->mUnk_00[v3], -1, data_ov004_022af474[v8].mUnk_00,
                                         data_ov004_022af474[v8].mUnk_02);
                     func_ov004_02296364(data_ov004_022f1948->mUnk_00[v3], -1, 1);
-                    data_ov004_022f1948->mUnk_10 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0227d924, 0, (u32) 0x6e);
+                    data_ov004_022f1948->mUnk_10 =
+                        (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0227d924, 0, (u32) 0x6e);
                     v9 = data_ov004_022f1948;
                     v9->mUnk_16 = v3;
                     return;

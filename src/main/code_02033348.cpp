@@ -371,7 +371,6 @@ struct Unk020336f0B {
 
 extern const u8 data_0209c0dc[];
 extern const u8 data_0209c0f0[];
-s32 func_02029288(...);
 
 void UnkStruct_0203329c::func_v9() {
     func_02029150((struct Unk02029150Y *) this);
@@ -398,7 +397,7 @@ void UnkStruct_0203329c::func_v8(u32 a1) {
             }
             break;
         case 2:
-            func_02029288(a0, 0, -1);
+            ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(0, -1);
             a0->mUnk_e8 = 2;
             break;
         case 3:
@@ -732,8 +731,9 @@ void UnkStruct_02033cd0::func_v8(u32 a1) {
 
     v1 = 0;
     for (;;) {
-        if (v1 == b1)
+        if (v1 == b1) {
             break;
+        }
         ((UnkVirtuals *) a0)->func_v27();
         a0->mUnk_9e = func_02033ff8((UnkStruct_02033cd0 *) a0);
         v1++;
@@ -838,7 +838,6 @@ struct Unk02033dd8B {
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
 };
-
 
 void UnkStruct_02033cd0::func_v28(struct Unk02033348B *a1) {
     struct Unk02033dd8 *a0 = (struct Unk02033dd8 *) this;

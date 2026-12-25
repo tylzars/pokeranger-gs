@@ -515,7 +515,6 @@ struct Unkov003_020f0fa4_3 {
     /* 3f89 */ u8 mUnk_3f89;
 };
 
-
 // non-matching: size, frame: 4 bytes smaller (0x5c vs 0x60); 17 words differ (first +0x0)
 struct Unkov003_020d1038Z {
     u8 mUnk_00[0x14];
@@ -675,7 +674,7 @@ struct Unkov003_0211e230_11 {
     /* 20 */ struct Unkov003_020e461c *mUnk_20;
 };
 
-// non-matching: 16 bytes smaller
+// non-matching: size: 16 bytes smaller
 void func_ov003_020d11d4(struct Unkov003_020d11d4 *a0, struct Unkov003_020d11d4B *a1) {
     struct Unkov003_020d11d4D_2 *v2;
     s32 v3;
@@ -744,7 +743,6 @@ struct Unkov003_020d1320 {
     /* 100 */ u8 mUnk_100[1];
 };
 
-
 void func_ov003_020d1320(struct Unkov003_020d1320 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5, u8 a6) {
     struct Unkov003_020d0b9c *v1;
     struct Unkov003_020d1320B *v2;
@@ -797,7 +795,6 @@ struct Unkov003_020d140c {
     /* 100 */ u8 mUnk_100[1];
 };
 
-
 void func_ov003_020d140c(struct Unkov003_020d140c *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     struct Unkov003_020f0fa4_3 *v1;
     s32 v2;
@@ -840,7 +837,6 @@ void func_ov003_020d14b4(struct Unkov003_0211df3c *a0, s32 a1, s32 a2) {
     func_ov003_020f24c0((struct Unkov003_020f24c0 *) v1, a2);
 }
 
-
 void func_ov003_020d14ec(struct Unkov003_0211df3c_4 *a0, s32 a1) {
     struct Unkov003_020f0fa4_3 *v1;
     s32 v2;
@@ -882,7 +878,8 @@ void UnkStruct_020d08f0::func_v3(void *a1, s32 a2) {
         func_ov003_020e498c((struct Unkov003_020e498cB **) func_ov003_020d0fc4(), (struct Unkov003_020e498cY *) a1, a2);
         return;
     }
-    func_ov003_020d3f24((struct Unkov003_020d3f24 *) (*(s32 *) ((u8 *) this + 0xdc)), (struct Unkov003_020d1578B_2 *) a1);
+    func_ov003_020d3f24((struct Unkov003_020d3f24 *) (*(s32 *) ((u8 *) this + 0xdc)),
+                        (struct Unkov003_020d1578B_2 *) a1);
 }
 
 typedef s32 (*FN)(...);

@@ -152,8 +152,9 @@ void func_ov004_02276738(void) {
                 func_ov004_022765fc(0, 8, -1);
                 return;
             }
-            if (func_ov004_0229c2d4((s32) func_ov004_022765cc, (s32 (*)()) func_ov004_022765e4, (s32) b1, (s32) b2, (s32) data_ov004_022ef47c->mUnk_08,
-                                    (s32) data_ov004_022ef47c->mUnk_28, (s32) func_ov004_022765fc) == 0) {
+            if (func_ov004_0229c2d4((s32) func_ov004_022765cc, (s32(*)()) func_ov004_022765e4, (s32) b1, (s32) b2,
+                                    (s32) data_ov004_022ef47c->mUnk_08, (s32) data_ov004_022ef47c->mUnk_28,
+                                    (s32) func_ov004_022765fc) == 0) {
                 func_ov004_022765fc(0, 8, -1);
                 return;
             }
@@ -209,7 +210,8 @@ s32 func_ov004_022768f0(s32 (*a0)(), s32 a1, s32 a2) {
         return 0;
     }
     v2 = (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c);
-    OS_CreateThread((OSThread *) v2->mUnk_9c0, (void (*)(void *)) func_ov004_02276738, 0, (void *) v2->mUnk_9c0, 0x800, 0x10);
+    OS_CreateThread((OSThread *) v2->mUnk_9c0, (void (*)(void *)) func_ov004_02276738, 0, (void *) v2->mUnk_9c0, 0x800,
+                    0x10);
     OS_WakeupThreadDirect((OSThread *) (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c)->mUnk_9c0);
     return 1;
 }
@@ -225,7 +227,7 @@ s32 func_ov004_02276a08(s32 (*a0)(...)) {
     if (data_ov004_022ef47c->mUnk_48 == 0) {
         func_ov004_022766f4();
     } else {
-        func_ov004_0229c4c0((s32 (*)()) func_ov004_022766f4);
+        func_ov004_0229c4c0((s32(*)()) func_ov004_022766f4);
     }
     return 1;
 }

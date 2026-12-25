@@ -656,7 +656,6 @@ struct Unk020b617c_63 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-
 void func_020594f0(struct Unk020b617c_63 *a0) {
     s32 v1;
     s32 v2;
@@ -696,7 +695,6 @@ void func_020594f0(struct Unk020b617c_63 *a0) {
     func_0205a3a4((struct Unk0205a3a4Z *) a0, 3);
 }
 
-// non-matching: size: 4 bytes smaller (0xfc vs 0x100); 15 words differ (first +0x8)
 void func_020595a0(struct Unk020b617c_63 *a0) {
     s32 v1;
     s32 v2;

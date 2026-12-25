@@ -24,10 +24,7 @@ void UnkStruct_02062ee0::func_02063a0c() {
     v1->mUnk_260 = v1->mUnk_260 & -0x80000001;
 }
 
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
-extern u8 data_020a93c0[];
 
 UnkStruct_02063a30::UnkStruct_02063a30() {
     mUnk_25c = 0;
@@ -170,7 +167,6 @@ struct Unk02063d28B {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-
 void UnkStruct_02063a30::func_v2(s32 a1) {
     struct Unk02063d28_2 *a0 = (struct Unk02063d28_2 *) this;
     s32 b1 = (s32) a1;
@@ -186,7 +182,9 @@ void UnkStruct_02063a30::func_v2(s32 a1) {
         v2 = v1->mUnk_14;
         v4 = v2 != 0 || (v3 = v1->mUnk_34) != 0;
         if (v4 == 0) {
-            func_02010668((void *) ((struct Unk02010668_8 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) v1, a0->mUnk_29c, a0->mUnk_2a0, a0->mUnk_2a4)), 0);
+            func_02010668((void *) ((struct Unk02010668_8 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) v1,
+                                                                           a0->mUnk_29c, a0->mUnk_2a0, a0->mUnk_2a4)),
+                          0);
             ((UnkVirtuals *) a0)->func_v5(a0->mUnk_264, 1);
             a0->mUnk_260 = a0->mUnk_260 & ~2;
         }
@@ -390,8 +388,8 @@ void func_02063e78(struct Unk0201071c_5 *a0) {
     }
     v2 = (Unk02063e78Z *) (((UnkVirtuals *) a0)->func_v11());
     struct Unk02063e78Y sp0 = *(struct Unk02063e78Y *) &v2->mUnk_00;
-    func_0200b91c((void *) &a0->mUnk_1d4, GetObjCharVramMode(), (struct Unk0200b91c *) ((struct Unk020aa7d4_5 *) &data_020aa7d4),
-                                  (void *) &sp0);
+    func_0200b91c((void *) &a0->mUnk_1d4, GetObjCharVramMode(),
+                  (struct Unk0200b91c *) ((struct Unk020aa7d4_5 *) &data_020aa7d4), (void *) &sp0);
 }
 
 struct Unk02063f00Z {
@@ -609,6 +607,7 @@ struct Unk02064210W {
     /* 04 */ s32 mUnk_04;
 };
 
+// non-matching: size: 8 bytes larger (0xd8 vs 0xd0); 22 words differ (first +0x30)
 void func_02064210(struct Unk02064210Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
@@ -911,8 +910,6 @@ struct Unk02063a30 {
     /* 148 */ struct Unk02063a30B mUnk_148;
     /* 1d4 */ struct Unk02006cf8_3 mUnk_1d4;
 };
-
-extern struct Unk020a20ec_24 data_020a9440;
 
 UnkStruct_020a9440::UnkStruct_020a9440() {}
 

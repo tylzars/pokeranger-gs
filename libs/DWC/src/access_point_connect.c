@@ -31,8 +31,7 @@ u8 GetConnectType(ACWORK *work) {
         }
         for (searchIndex = 0; searchIndex < work->mSearchListNum; searchIndex++) {
             if (bssDesc->mSsidLength == work->mSearchList[searchIndex].mSsidLength &&
-                func_02090acc(bssDesc->mSsid, work->mSearchList[searchIndex].mSsid,
-                        bssDesc->mSsidLength) == 0) {
+                func_02090acc(bssDesc->mSsid, work->mSearchList[searchIndex].mSsid, bssDesc->mSsidLength) == 0) {
                 if (matchCount == 0) {
                     apType = work->mSearchList[searchIndex].mApType;
                 } else {

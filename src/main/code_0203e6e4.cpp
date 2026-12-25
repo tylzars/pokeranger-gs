@@ -20,18 +20,14 @@
 #include "code_0207db68.h"
 #include "main/code_0203e000.h"
 #include "main/code_0203ed84.h"
+#include "main/code_0206149c.h"
 
 s32 data_020a4750 = -1;
 s32 data_020b6d10;
 
 void func_0203e6e4(s32 a0) {
-    void **v1;
-
     if (a0 == 0x1b) {
-        v1 = (void **) func_02001164(0x10);
-        if (v1) {
-            *v1 = data_020a920c;
-        }
+        new UnkStruct_020a920c;
         return;
     }
     func_0203dee0(a0);

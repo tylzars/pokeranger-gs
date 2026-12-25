@@ -98,16 +98,16 @@ void _Z19func_ov004_0229007cP15WirelessMessage(WirelessMessage *a0) {
         return;
     }
     switch (a0->mUnk_08_h[0]) {
-    case 5:
-        func_ov004_022900e0((struct Unkov004_022900e0Msg *) a0);
-        StartApScan();
-        break;
-    case 4:
-        StartApScan();
-        break;
-    default:
-        func_020793c0();
-        break;
+        case 5:
+            func_ov004_022900e0((struct Unkov004_022900e0Msg *) a0);
+            StartApScan();
+            break;
+        case 4:
+            StartApScan();
+            break;
+        default:
+            func_020793c0();
+            break;
     }
 }
 

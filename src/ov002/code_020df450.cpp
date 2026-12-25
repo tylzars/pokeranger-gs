@@ -29,7 +29,8 @@ struct func_ov002_020df450_pair {
 };
 extern const struct func_ov002_020df450_pair data_ov002_0211fa48[];
 
-const struct func_ov002_020df450_pair data_ov002_0211fa48[6] = {{2, 0xd4}, {4, 0xd3}, {6, 0xcf}, {5, 0xd0}, {3, 0xd1}, {7, 0xce}};
+const struct func_ov002_020df450_pair data_ov002_0211fa48[6] = {{2, 0xd4}, {4, 0xd3}, {6, 0xcf},
+                                                                {5, 0xd0}, {3, 0xd1}, {7, 0xce}};
 u8 data_ov002_0212104c[8] = "Proc";
 u8 data_ov002_02121098[24] = "FieldMapJumpState.cpp";
 
@@ -61,7 +62,7 @@ struct func_ov002_020df450_sub {
     /* 214 */ struct func_ov002_020df450_range mUnk_214;
 };
 
-// non-matching: regs: pos table pointer in r4 vs on the stack, id spilled vs in fp; 38 words differ
+// non-matching: frame, regs, sched: pos table pointer in r4 vs on the stack, id spilled vs in fp; 38 words differ
 void func_ov002_020df450(s32 a0, s32 a1, s32 a2) {
     struct func_ov002_020df450_sub *sub = (struct func_ov002_020df450_sub *) (a0 + 0x350);
 
@@ -175,7 +176,8 @@ static inline s32 func_ov002_020df760_inline(u16 a0) {
     return 0;
 }
 
-// non-matching: pool, regs, order: mov #27 and str at +0x18 vs after str r0, [sp]; r8 vs sl; r2 vs r3 at +0x154; ldr r7 before the switch vs inside its compare; 47 words differ
+// non-matching: pool, regs, order: mov #27 and str at +0x18 vs after str r0, [sp]; r8 vs sl; r2 vs r3 at +0x154; ldr r7
+// before the switch vs inside its compare; 47 words differ
 void UnkStruct_ov002_020df740::func_v0(Unkov002_020dfaa8Y *a1) {
     UnkStruct_020d3fe4 *v1;
     Unk020bd32c *v10;

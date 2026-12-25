@@ -8,11 +8,12 @@
 
 void _Z19func_ov004_0229644cjjP8OamEntry(u32 a0, u32 a1, OamEntry *a2);
 s32 _Z19func_ov004_0228ac84i(s32 a0);
-const u8 data_ov004_022afade[5][3] = {{0, 0x29, 0x2c}, {0x52, 0x53, 0x30}, {0, 0x2a, 0x30}, {0x54, 0x55, 0}, {0, 0x2b, 0}};
+const u8 data_ov004_022afade[5][3] = {
+    {0, 0x29, 0x2c}, {0x52, 0x53, 0x30}, {0, 0x2a, 0x30}, {0x54, 0x55, 0}, {0, 0x2b, 0}};
 u8 data_ov004_022b22c8[16] = "%3d.%3d.%3d.%3d";
 
 void _Z19func_ov004_02296f70P17Unkov004_02296dfciiiiPti(struct Unkov004_02296dfc *a0, s32 a1, s32 a2, s32 a3, s32 a4,
-                                                       u16 *a5, s32 a6);
+                                                        u16 *a5, s32 a6);
 void _Z19func_ov004_022983fcPtPhi(u16 *a0, u8 *a1, s32 a2);
 
 extern const u8 data_ov004_022afade[][3];

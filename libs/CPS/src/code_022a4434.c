@@ -142,14 +142,14 @@ static inline u32 func_ov004_022a4600_read32(const u8 *p) {
     return (u32) (func_ov004_022a4600_read16(p) << 16) | func_ov004_022a4600_read16(p + 2);
 }
 
-
 s32 func_ov004_022a4600(u32 a0, s32 a1) {
     s32 limit = (a1 + 1) * 15;
     s32 start = OS_GetTick() >> 16;
     s32 state = 0;
     u32 len;
 
-    while (((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_48() != 0 && state == 0 && (s32) (OS_GetTick() >> 16) - start < limit) {
+    while (((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_48() != 0 && state == 0 &&
+           (s32) (OS_GetTick() >> 16) - start < limit) {
         struct Unkov004_022a4600Z *msg;
 
         if (func_ov004_022a3db4() == 0) {
@@ -184,7 +184,8 @@ s32 func_ov004_022a4600(u32 a0, s32 a1) {
                             if (p[0] < 8) {
                                 ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_64 = 0;
                             } else {
-                                ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_64 = func_ov004_022a4600_read32(p + 5);
+                                ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_64 =
+                                    func_ov004_022a4600_read32(p + 5);
                             }
                             ((struct Unkov004_022a4600Y *) &gSendFailed)->mUnk_60 = func_ov004_022a4600_read32(p + 1);
                             break;

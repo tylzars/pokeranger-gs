@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-extern FSResult (*const data_020a1890[])(FSFile *);
+extern FSResult (*const data_020a1890[9])(FSFile *);
 
 FSResult FSi_TranslateCommand(FSFile *a0, FSCommandType a1);
 

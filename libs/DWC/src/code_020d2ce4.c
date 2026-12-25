@@ -105,7 +105,8 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
     if (v1 == 0) {
         func_ov027_020d2f00();
     }
-    func_ov027_020d53b8((struct Unkov027_020d1f44B *) (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_5f4);
+    func_ov027_020d53b8(
+        (struct Unkov027_020d1f44B *) (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_5f4);
     (*(struct Unkov027_020d2ce8X *) &data_ov027_020eaca8).mUnk_04->mUnk_683 = 0;
     return 1;
 }

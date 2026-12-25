@@ -41,7 +41,6 @@ struct Unk02031390Y {
     /* 26c */ s32 mUnk_26c;
 };
 
-
 void func_02031390(struct Unk02031390Y *a0) {
     s32 v1;
 
@@ -173,7 +172,7 @@ struct Unk02031444W {
 
 s32 func_02031c6c(...);
 
-// non-matching: size, frame: 56 bytes smaller (0x2e0 vs 0x318); 100 words differ (first +0x0)
+// non-matching: size: 32 bytes smaller (0x2f8 vs 0x318); 93 words differ (first +0xa8)
 void func_02031444(struct Unk02031444X *a0, struct Unk02031444W *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 *v2;
@@ -466,7 +465,6 @@ struct Unk020319ac_2 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ u8 pad_1c[0x10];
 };
-
 
 // non-matching: size: 20 bytes larger (0x164 vs 0x150); 36 words differ (first +0x18)
 void func_020319ac(struct Unk020318ec *a0) {

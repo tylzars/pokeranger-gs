@@ -393,51 +393,51 @@ void func_02006544(UnkStruct_020064ac *a0, s32 a1, s32 a2, s32 a3) {
 
     a0->mUnk_08 = a1;
     switch (a1) {
-    case 0:
-        *(vu16 *)0x4000008 = (*(vu16 *)0x4000008 & 0x43) | (a2 << 8) | (a3 << 2);
-        pl0 = (u32) (*(volatile s32 *)0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000 & ~0x1f00) | (pl0 | 1) << 8;
-        break;
-    case 1:
-        *(vu16 *)0x400000a = (*(vu16 *)0x400000a & 0x43) | (a2 << 8) | (a3 << 2);
-        pl1 = (u32) (*(volatile s32 *)0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000 & ~0x1f00) | (pl1 | 2) << 8;
-        break;
-    case 2:
-        *(vu16 *)0x400000c = (*(vu16 *)0x400000c & 0x43) | (a2 << 8) | (a3 << 2);
-        pl2 = (u32) (*(volatile s32 *)0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000 & ~0x1f00) | (pl2 | 4) << 8;
-        break;
-    case 3:
-        *(vu16 *)0x400000e = (*(vu16 *)0x400000e & 0x43) | (a2 << 8) | (a3 << 2);
-        pl3 = (u32) (*(volatile s32 *)0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000 & ~0x1f00) | (pl3 | 8) << 8;
-        break;
-    case 4:
-        *(vu16 *)0x4001008 = (*(vu16 *)0x4001008 & 0x43) | (a2 << 8) | (a3 << 2);
-        pl4 = (u32) (*(volatile s32 *)0x4001000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4001000 = (*(volatile s32 *)0x4001000 & ~0x1f00) | (pl4 | 1) << 8;
-        break;
-    case 5:
-        *(vu16 *)0x400100a = (*(vu16 *)0x400100a & 0x43) | (a2 << 8) | (a3 << 2);
-        pl5 = (u32) (*(volatile s32 *)0x4001000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4001000 = (*(volatile s32 *)0x4001000 & ~0x1f00) | (pl5 | 2) << 8;
-        break;
-    case 6:
-        *(vu16 *)0x400100c = (*(vu16 *)0x400100c & 0x43) | (a2 << 8) | (a3 << 2);
-        pl6 = (u32) (*(volatile s32 *)0x4001000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4001000 = (*(volatile s32 *)0x4001000 & ~0x1f00) | (pl6 | 4) << 8;
-        break;
-    case 7:
-        *(vu16 *)0x400100e = (*(vu16 *)0x400100e & 0x43) | (a2 << 8) | (a3 << 2);
-        pl7 = (u32) (*(volatile s32 *)0x4001000 & 0x1f00) >> 8;
-        *(volatile s32 *)0x4001000 = (*(volatile s32 *)0x4001000 & ~0x1f00) | (pl7 | 8) << 8;
-        break;
+        case 0:
+            *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & 0x43) | (a2 << 8) | (a3 << 2);
+            pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 | 1) << 8;
+            break;
+        case 1:
+            *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | (a2 << 8) | (a3 << 2);
+            pl1 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl1 | 2) << 8;
+            break;
+        case 2:
+            *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | (a2 << 8) | (a3 << 2);
+            pl2 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl2 | 4) << 8;
+            break;
+        case 3:
+            *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | (a2 << 8) | (a3 << 2);
+            pl3 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
+            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl3 | 8) << 8;
+            break;
+        case 4:
+            *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & 0x43) | (a2 << 8) | (a3 << 2);
+            pl4 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
+            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl4 | 1) << 8;
+            break;
+        case 5:
+            *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & 0x43) | (a2 << 8) | (a3 << 2);
+            pl5 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
+            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl5 | 2) << 8;
+            break;
+        case 6:
+            *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & 0x43) | (a2 << 8) | (a3 << 2);
+            pl6 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
+            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl6 | 4) << 8;
+            break;
+        case 7:
+            *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & 0x43) | (a2 << 8) | (a3 << 2);
+            pl7 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
+            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl7 | 8) << 8;
+            break;
     }
     v1 = (s32) func_02006b38((void *) a0, a0->mUnk_08);
     v2 = (s32) func_02006bac((void *) a0, a0->mUnk_08);
-    ((s32 (*)(...)) MIi_CpuClearFast)(0, v1, 0x20);
-    ((s32 (*)(...)) MIi_CpuClearFast)(0, v2, 0x800);
+    ((s32(*)(...)) MIi_CpuClearFast)(0, v1, 0x20);
+    ((s32(*)(...)) MIi_CpuClearFast)(0, v2, 0x800);
 }
 
 void UnkStruct_020064ac::func_v2(s32 a1) {
@@ -523,7 +523,6 @@ struct Unk0200696cB_2 {
     /* 38 */ s32 mUnk_38;
 };
 
-
 void func_0200696c(struct Unk0200696c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unk0200696cB_2 *v1;
 
@@ -553,9 +552,9 @@ struct Unk02006a6c {
     /* 18 */ u8 mUnk_18[0x4];
 };
 
-
 void func_02006a6c(struct Unk02006a6c *a0, s32 a1, s32 a2, s32 a3) {
-    func_02007a30((s32) a0->mUnk_18, (struct Unk02007a30 *) (a1 * 0x3c + a0->mUnk_04 + 0x18), (const s8 *) a2, (s32) a3);
+    func_02007a30((s32) a0->mUnk_18, (struct Unk02007a30 *) (a1 * 0x3c + a0->mUnk_04 + 0x18), (const s8 *) a2,
+                  (s32) a3);
 }
 
 void UnkStruct_020064ac::func_v6(s32 a1, void *a2) {

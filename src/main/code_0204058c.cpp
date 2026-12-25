@@ -20,7 +20,8 @@ struct Unk0204058c {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 func_0204058c(struct Unk0204058c *a0, s32 a1) {
+s32 UnkStruct_020406b0::func_v3(s32 a1) {
+    struct Unk0204058c *a0 = (struct Unk0204058c *) this;
     s32 v2;
     s32 sp0;
 
@@ -56,25 +57,6 @@ struct Unk02009064_63 {
     /* 2c */ struct Unk02009064_63 *mUnk_2c;
 };
 
-struct Unk020a483c {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
-struct Unk020a483c **func_020406b0(struct Unk020a483c **a0) {
-    *a0 = (Unk020a483c *) (&data_020a4a6c);
-    ((UnkVirtuals *) a0)->func_v4();
-    func_0200119c(a0);
-    return a0;
-}
-
-struct Unk020a483c **func_020406e0(struct Unk020a483c **a0) {
-    *a0 = (Unk020a483c *) (&data_020a4a6c);
-    ((UnkVirtuals *) a0)->func_v4();
-    return a0;
-}
-
 s32 UnkStruct_020406b0::func_v0() {
     return 4;
 }
@@ -88,7 +70,8 @@ struct Unk02040710 {
     /* 14 */ u16 *mUnk_14;
 };
 
-s32 func_02040710(struct Unk02040710 *a0, s32 a1) {
+s32 UnkStruct_02040b98::func_v3(s32 a1) {
+    struct Unk02040710 *a0 = (struct Unk02040710 *) this;
     s32 v2;
     s32 v4;
     s32 sp10;
@@ -240,7 +223,8 @@ struct Unk020409c4W {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: size, regs: 8 bytes smaller (0x1cc vs 0x1d4): a1 x and y are not reloaded for the right and bottom tests
+// non-matching: size, frame: 8 bytes smaller (0x1cc vs 0x1d4): a1 x and y are not reloaded for the right and bottom
+// tests
 s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1) {
     struct Unk020409c4Z sp10;
     struct Unk020409c4Y spc;
@@ -259,7 +243,8 @@ s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1) {
         for (s32 x = 0; x < w; x++) {
             sp8.mUnk_00 = spc.mUnk_00 + x;
             sp8.mUnk_02 = spc.mUnk_02 + y;
-            s32 tile = func_02040834((UnkStruct_02040b98 *) a0, func_020408e0((UnkStruct_02040b98 *) a0, (struct Unk02040d48C *) &sp8));
+            s32 tile = func_02040834((UnkStruct_02040b98 *) a0,
+                                     func_020408e0((UnkStruct_02040b98 *) a0, (struct Unk02040d48C *) &sp8));
             s32 hit = 0;
             if (a1.mUnk_0c & 1) {
                 hit |= func_02040948(tile);
@@ -278,19 +263,6 @@ s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1) {
     return 0;
 }
 
-struct Unk020a483c **func_02040b98(struct Unk020a483c **a0) {
-    *a0 = (Unk020a483c *) (&data_020a4aac);
-    ((UnkVirtuals *) a0)->func_v4();
-    func_0200119c(a0);
-    return a0;
-}
-
-struct Unk020a483c **func_02040bc8(struct Unk020a483c **a0) {
-    *a0 = (Unk020a483c *) (&data_020a4aac);
-    ((UnkVirtuals *) a0)->func_v4();
-    return a0;
-}
-
 s32 UnkStruct_02040b98::func_v0() {
     return 9;
 }
@@ -304,7 +276,8 @@ struct Unk02040bf8 {
     /* 14 */ u16 *mUnk_14;
 };
 
-s32 func_02040bf8(struct Unk02040bf8 *a0, s32 a1) {
+s32 UnkStruct_02040e30::func_v3(s32 a1) {
+    struct Unk02040bf8 *a0 = (struct Unk02040bf8 *) this;
     s32 v2;
     s32 v4;
     s32 sp10;
@@ -397,19 +370,6 @@ s32 func_02040df8(UnkStruct_02040e30 *a0, struct Unk02040860 *a1) {
     return func_02040dc8(a0, &b0);
 }
 
-struct Unk020a483c **func_02040e30(struct Unk020a483c **a0) {
-    *a0 = (Unk020a483c *) (&data_020a4ad4);
-    ((UnkVirtuals *) a0)->func_v4();
-    func_0200119c(a0);
-    return a0;
-}
-
-struct Unk020a483c **func_02040e60(struct Unk020a483c **a0) {
-    *a0 = (Unk020a483c *) (&data_020a4ad4);
-    ((UnkVirtuals *) a0)->func_v4();
-    return a0;
-}
-
 s32 UnkStruct_02040e30::func_v0() {
     return 8;
 }
@@ -483,7 +443,6 @@ struct Unk02040ff8 {
     /* a8 */ s32 mUnk_a8;
     /* ac */ s32 mUnk_ac;
 };
-
 
 static inline s32 isDone02040ff8(s32 x) {
     return x == 5;

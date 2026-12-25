@@ -98,8 +98,6 @@ struct Unkov002_02113de0_116 {
 };
 
 extern u8 data_ov002_02120a18[];
-extern u8 data_ov002_02124fdc[];
-extern u8 data_ov002_021256d0[];
 s32 func_ov002_020ea1a0(...);
 s32 func_02013ee8(...);
 s32 func_ov002_020dabec(...);
@@ -356,8 +354,7 @@ void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
     v5->mUnk_06 = v4 + 0x14a;
     v5->mUnk_08 = 0x4000;
     func_02044308((s32) v1, (s32) v2);
-    v6 = func_0205f640(((u8 *) &data_020bd4e8),
-                                       ((struct Unkov002_02114490V *) &data_020b97ee)[v2].mUnk_00);
+    v6 = func_0205f640(((u8 *) &data_020bd4e8), ((struct Unkov002_02114490V *) &data_020b97ee)[v2].mUnk_00);
     ((struct Unkov002_02114490W *) &data_020b8a94)[v2].mUnk_01 = v6;
     ((struct Unkov002_02114490W *) &data_020b8a94)[v2].mUnk_00 = v6 & 0xff;
     data_020b8824[v2] = -1;

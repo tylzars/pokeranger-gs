@@ -322,7 +322,7 @@ void func_ov027_020d9a78(WirelessMessage *a0) {
 }
 
 s32 func_ov027_020d9ab0(void) {
-    if (WM_SetIndCallback((void(*)(WirelessMessage *)) func_ov027_020d8c7c) == 0) {
+    if (WM_SetIndCallback((void (*)(WirelessMessage *)) func_ov027_020d8c7c) == 0) {
         return 1;
     }
     func_ov027_020da4ec(4);

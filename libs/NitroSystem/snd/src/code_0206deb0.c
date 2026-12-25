@@ -71,7 +71,6 @@ struct Unk0206e12c_2 {
     /* 24 */ s32 mUnk_24;
 };
 
-// non-matching: order: 1 word differs (first +0x7c)
 void func_0206deb0(struct Unkov004_022f1a8c_3 *a0, void *a1) {
     s32 v1;
     u32 v2;
@@ -112,8 +111,8 @@ void func_0206deb0(struct Unkov004_022f1a8c_3 *a0, void *a1) {
     v8 = a0->mUnk_84;
     for (v2 = 0; v2 < v8->mUnk_08; v2++) {
         v9 = &v8->mUnk_0c;
-        v10 = v9[v2].mUnk_00;
         v11 = &v9[v2];
+        v10 = v11->mUnk_00;
         if (v10 == 0) {
             v12 = 0;
         } else {

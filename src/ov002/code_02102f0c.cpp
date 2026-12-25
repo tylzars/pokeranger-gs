@@ -894,7 +894,6 @@ s32 func_ov002_02104334(...);
 s32 func_0202208c(...);
 s32 func_ov002_02104cdc(...);
 
-
 static inline BOOL func_ov002_02102f0c_inline(UnkStruct_0210026c *a) {
     return a->mUnk_20.mUnk_04 == 0;
 }
@@ -1173,9 +1172,8 @@ void UnkStruct_0210132c::func_ov002_021036ac(BOOL a1, UnkStruct_020d3fe4 *a2, Un
 static inline s32 func_ov002_02103b98_inline2(s32 a, s32 t, s32 n) {
     s32 now = t * 0x2ccc;
     s32 end = n * 0x2ccc;
-    return func_ov002_02102f0c_inline2(
-        func_ov002_02102f0c_inline3(func_ov002_02102f0c_inline2(a * 4, now), end),
-        0x1000 - func_ov002_02102f0c_inline3(now, end));
+    return func_ov002_02102f0c_inline2(func_ov002_02102f0c_inline3(func_ov002_02102f0c_inline2(a * 4, now), end),
+                                       0x1000 - func_ov002_02102f0c_inline3(now, end));
 }
 
 // non-matching: regs, sched: 11 words differ

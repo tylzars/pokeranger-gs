@@ -3,7 +3,6 @@
 #include "code_02069f44.h"
 #include "code_02069ef8.h"
 
-
 void func_02069f6c(NNSG2dCellDataBank *a0) {
     s32 v1;
     u16 v2;

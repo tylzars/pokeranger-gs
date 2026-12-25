@@ -313,8 +313,6 @@ s32 func_0208b6a0(void) {
     return r;
 }
 
-// non-matching: regs, sched: ldr r3 at +0x7c vs ldr ip; from +0x98 registers r6, r7, r2, ip vs r3, r2, r7, lr; sub for
-// -1 at +0xec vs at +0xdc
 void MB_EndToIdle(void) {
     u32 v1;
 

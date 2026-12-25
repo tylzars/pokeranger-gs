@@ -168,7 +168,8 @@ s32 func_ov004_022739e8(const char *a0, void *a1) {
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;
     }
-    if (func_ov004_02270aac(&v2) == 0 || func_ov004_02270d84((struct Unkov004_022708c4 *) &data_ov004_022ef418->mUnk_08, (struct Unkov004_022705fcB *) &v2, 0) == 0) {
+    if (func_ov004_02270aac(&v2) == 0 || func_ov004_02270d84((struct Unkov004_022708c4 *) &data_ov004_022ef418->mUnk_08,
+                                                             (struct Unkov004_022705fcB *) &v2, 0) == 0) {
         func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;

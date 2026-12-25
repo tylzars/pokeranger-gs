@@ -33,7 +33,6 @@ s32 func_02024b2c(UnkStruct_020287f4 *a0, s32 a1, UnkStruct_02023088 *a2, s32 a3
     return a0->func_0202730c(v1, a2, a3, 1);
 }
 
-
 s32 func_02024bb0(void *a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;

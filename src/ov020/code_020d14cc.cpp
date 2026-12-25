@@ -1111,13 +1111,16 @@ void func_ov020_020d1fe4(struct Unkov020_020d1fe4_2 *a0, s32 a1, s32 a2, s32 a3)
     v1 = &a0->mUnk_14;
     v2 = a1 + 1;
     if (a3 <= 0) {
-        func_020168ac((struct Unk02016750 *) &a0->mUnk_14, 0, 0x4e, 0, func_02017408((struct Unk02016c84Y *) v1, 0, v2) - 0x55, 0, 0x10, 0x10);
+        func_020168ac((struct Unk02016750 *) &a0->mUnk_14, 0, 0x4e, 0,
+                      func_02017408((struct Unk02016c84Y *) v1, 0, v2) - 0x55, 0, 0x10, 0x10);
         return;
     }
-    func_020168ac((struct Unk02016750 *) &a0->mUnk_14, 0, 0x4e, 0, func_02017408((struct Unk02016c84Y *) v1, 0, v2) - 0x55, 0, 0x10, 0x10);
+    func_020168ac((struct Unk02016750 *) &a0->mUnk_14, 0, 0x4e, 0,
+                  func_02017408((struct Unk02016c84Y *) v1, 0, v2) - 0x55, 0, 0x10, 0x10);
     v3 = (s32) func_0200918c((void *) gp, (struct Unk02026704Y *) 0x10000ff, a2 + 8);
     v4 = func_02017408((struct Unk02016c84Y *) &a0->mUnk_14, 0, a1 + 1);
-    func_020167ac((struct Unk020167ac *) &a0->mUnk_14, 0, 0x4e, (void *) v3, v4 - 0x4f, func_020174a8((struct Unk02016c84Y *) &a0->mUnk_14, 0, a1 + 1) - 0xd, 1, a3, 1);
+    func_020167ac((struct Unk020167ac *) &a0->mUnk_14, 0, 0x4e, (void *) v3, v4 - 0x4f,
+                  func_020174a8((struct Unk02016c84Y *) &a0->mUnk_14, 0, a1 + 1) - 0xd, 1, a3, 1);
 }
 
 void func_ov020_020d2100(UnkStruct_ov020_020d00c0 *a0) {

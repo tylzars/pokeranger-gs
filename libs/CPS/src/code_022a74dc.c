@@ -124,7 +124,8 @@ void func_ov004_022a74dc(struct Unkov004_022a74dc *a0) {
     func_ov004_022a6878((HttpsState *) v1, (u8 *) v2->mUnk_1f, 0);
     ((struct Unkov004_022f2d06_4 * (*) ()) MI_CpuCopy8)(&v1->mUnk_348, v1->mUnk_2ec, 0x5c);
     func_ov004_022a6ef0((HttpsState *) v1, (u8 *) &v2->mUnk_0b, 0x28);
-    func_ov004_022a3a40((const u8 *) v2, func_ov004_022a6c80((HttpsState *) v1, (u8 *) &v2->mUnk_06) + 6, 0, 0, (CPSSoc *) a0);
+    func_ov004_022a3a40((const u8 *) v2, func_ov004_022a6c80((HttpsState *) v1, (u8 *) &v2->mUnk_06) + 6, 0, 0,
+                        (CPSSoc *) a0);
     (*(s32(**)()) & data_ov004_022f2cbc)(v2);
 }
 

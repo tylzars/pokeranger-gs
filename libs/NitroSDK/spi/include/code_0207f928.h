@@ -24,7 +24,6 @@ struct Unk020c85ac {
 };
 
 s32 OS_GetCpsrIrqBits(void);
-extern s32 data_020c85c8;
 extern struct Unk020c85ac gPowerCommand;
 u32 OS_GetProcMode(void);
 

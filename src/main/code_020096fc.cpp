@@ -15,6 +15,11 @@
 #include "code_02069250.h"
 #include "main/code_0200b4c0.h"
 #include "code_020744a4.h"
+#include "vram_load_2d_graphics.h"
+#include "main/code_020095c4.h"
+#include "main/code_020096d4.h"
+#include "main/code_0200956c.h"
+#include "main/code_02009488.h"
 
 void func_020096fc(s32 a0, s32 a1) {
     reg_G2S_DB_BG0OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
@@ -304,3 +309,36 @@ void func_02009e60(u8 *a0) {}
 void func_02009e64(struct Unk02009e34 *a0, s32 a1) {
     a0->mUnk_00 = a1;
 }
+
+s32 (*data_020a2144[4])(...) = {(s32(*)(...)) GX_LoadBGPltt, (s32(*)(...)) GXS_LoadBGPltt, (s32(*)(...)) func_020097f8,
+                                (s32(*)(...)) func_020097e4};
+
+s32 (*data_020a2154[6])(...) = {(s32(*)(...)) GX_LoadOBJPltt, (s32(*)(...)) GXS_LoadOBJPltt,
+                                (s32(*)(...)) func_02009820,  (s32(*)(...)) func_0200980c,
+                                (s32(*)(...)) func_0200967c,  (s32(*)(...)) func_02009674};
+
+s32 (*data_020a216c[2])(...) = {(s32(*)(...)) GX_LoadOBJ, (s32(*)(...)) GXS_LoadOBJ};
+
+s32 (*data_020a2174[2])(...) = {(s32(*)(...)) GX_LoadOAM, (s32(*)(...)) GXS_LoadOAM};
+
+s32 (*data_020a217c[16])(...) = {
+    (s32(*)(...)) func_02075aa8,     (s32(*)(...)) func_02075b68,     (s32(*)(...)) func_02075c28,
+    (s32(*)(...)) func_02075ce8,     (s32(*)(...)) func_02075b08,     (s32(*)(...)) func_02075bc8,
+    (s32(*)(...)) func_02075c88,     (s32(*)(...)) func_02075d48,     (s32(*)(...)) G2_GetBG0CharPtr,
+    (s32(*)(...)) G2_GetBG1CharPtr,  (s32(*)(...)) G2_GetBG2CharPtr,  (s32(*)(...)) G2_GetBG3CharPtr,
+    (s32(*)(...)) G2S_GetBG0CharPtr, (s32(*)(...)) G2S_GetBG1CharPtr, (s32(*)(...)) G2S_GetBG2CharPtr,
+    (s32(*)(...)) G2S_GetBG3CharPtr};
+
+s32 (*data_020a21bc[8])(...) = {(s32(*)(...)) func_020757a8, (s32(*)(...)) func_02075868, (s32(*)(...)) func_02075928,
+                                (s32(*)(...)) func_020759e8, (s32(*)(...)) func_02075808, (s32(*)(...)) func_020758c8,
+                                (s32(*)(...)) func_02075988, (s32(*)(...)) func_02075a48};
+
+s32 (*data_020a21dc[24])(...) = {
+    (s32(*)(...)) func_0200979c,        (s32(*)(...)) func_02009774,    (s32(*)(...)) func_0200974c,
+    (s32(*)(...)) func_02009724,        (s32(*)(...)) func_020096fc,    (s32(*)(...)) WriteSubBg1Offset,
+    (s32(*)(...)) func_020096ac,        (s32(*)(...)) func_02009684,    (s32(*)(...)) G2_GetBG0ScrPtr,
+    (s32(*)(...)) G2_GetBG1ScrPtr,      (s32(*)(...)) G2_GetBG2ScrPtr,  (s32(*)(...)) G2_GetBG3ScrPtr,
+    (s32(*)(...)) G2S_GetBG0ScrPtr,     (s32(*)(...)) G2S_GetBG1ScrPtr, (s32(*)(...)) G2S_GetBG2ScrPtr,
+    (s32(*)(...)) G2S_GetBG3ScrPtr,     (s32(*)(...)) func_02009648,    (s32(*)(...)) func_0200961c,
+    (s32(*)(...)) func_020095f0,        (s32(*)(...)) func_020095c4,    (s32(*)(...)) WriteSubBg0CntMosaic,
+    (s32(*)(...)) WriteSubBg1CntMosaic, (s32(*)(...)) func_02009540,    (s32(*)(...)) func_02009514};

@@ -6,6 +6,7 @@
 #include "main/code_02022580.h"
 #include "main/code_0205c43c.h"
 
+// non-matching: size, frame: 12 bytes larger (0xeb0 vs 0xea4); 265 words differ (first +0x0)
 s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
     struct Unk02001d9c *p = data_020aa19c.func_02001d9c();
     UnkStruct_020aa770 *r = &data_020aa770;
@@ -206,13 +207,13 @@ s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
         }
         if (mUnk_24e4 != -2) {
             switch (mUnk_24e4) {
-            case 1:
-                t->func_02021c30(30);
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
+                case 1:
+                    t->func_02021c30(30);
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    break;
             }
             data_020b61b0.func_02022538(0, 30, 1);
             data_020b61b0.func_02022538(1, 30, 1);

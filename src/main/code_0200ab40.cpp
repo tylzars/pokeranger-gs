@@ -10,7 +10,6 @@
 #include "unk_virtuals.h"
 #include "code_0206a700.h"
 
-
 UnkStruct_0200ab40::UnkStruct_0200ab40() {}
 
 UnkStruct_0200ab40::~UnkStruct_0200ab40() {
@@ -97,8 +96,8 @@ struct Unk0200ad34_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-
-s32 func_0200ad34(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct Unk0200b300B *a5, s32 a6, s32 a7, s32 a8) {
+s32 func_0200ad34(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct Unk0200b300B *a5,
+                  s32 a6, s32 a7, s32 a8) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0200ad34_2 *v3;
@@ -124,7 +123,9 @@ s32 func_0200ad34(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *
         v2 = 0;
     }
     v3 = a3;
-    if (v2 != 0 && (v1 = (s32) func_0206a700((struct Unk0206a700Y *) v3, (u16) a4, (const struct Unk0206a700W *) (a0->mUnk_50->mUnk_04 + (a2 << 3)), 0, (const struct Unk0206a700U *) a5, 0, 0)) != 0) {
+    if (v2 != 0 && (v1 = (s32) func_0206a700((struct Unk0206a700Y *) v3, (u16) a4,
+                                             (const struct Unk0206a700W *) (a0->mUnk_50->mUnk_04 + (a2 << 3)), 0,
+                                             (const struct Unk0206a700U *) a5, 0, 0)) != 0) {
         func_0200b110(a0->mUnk_50->mUnk_08, a1, v3, v1);
         v4 = a0->mUnk_70;
         if (v4 > 0) {
@@ -186,7 +187,8 @@ s32 func_0200ad34(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *
     return v1;
 }
 
-s32 func_0200af00(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct Unk0200b300B *a5, struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
+s32 func_0200af00(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct Unk0200b300B *a5,
+                  struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0200ad34_2 *v3;
@@ -212,7 +214,10 @@ s32 func_0200af00(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *
         v2 = 0;
     }
     v3 = a3;
-    if (v2 != 0 && (v1 = (s32) func_0206a700((struct Unk0206a700Y *) v3, (u16) a4, (const struct Unk0206a700W *) (a0->mUnk_50->mUnk_04 + (a2 << 3)), (const struct Unk0206a700V *) a6, (const struct Unk0206a700U *) a5, (u16) a7, a8)) != 0) {
+    if (v2 != 0 && (v1 = (s32) func_0206a700((struct Unk0206a700Y *) v3, (u16) a4,
+                                             (const struct Unk0206a700W *) (a0->mUnk_50->mUnk_04 + (a2 << 3)),
+                                             (const struct Unk0206a700V *) a6, (const struct Unk0206a700U *) a5,
+                                             (u16) a7, a8)) != 0) {
         func_0200b110(a0->mUnk_50->mUnk_08, a1, v3, v1);
         v4 = a0->mUnk_70;
         if (v4 > 0) {
@@ -417,8 +422,8 @@ s32 func_0200b300(struct Unk0200b300 *a0, s32 a1, struct Unk0200b300X *a2, s32 a
                 return v1;
         }
         v6 = &a2[a3];
-        v1 = func_0200ad34((struct Unk0200ad34 *) a0->mUnk_00, a1, v5, (struct Unk0200ad34_2 *) v6, a4 - a3, (struct Unk0200b300B *) &sp14, a0->mUnk_7c, a0->mUnk_80,
-                                           a0->mUnk_84);
+        v1 = func_0200ad34((struct Unk0200ad34 *) a0->mUnk_00, a1, v5, (struct Unk0200ad34_2 *) v6, a4 - a3,
+                           (struct Unk0200b300B *) &sp14, a0->mUnk_7c, a0->mUnk_80, a0->mUnk_84);
         a0->mUnk_6b = 0;
         a0->mUnk_6a = v1;
         v7 = 0;

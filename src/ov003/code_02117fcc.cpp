@@ -47,7 +47,8 @@
 
 u8 data_ov003_0211dce4[16] = "LoadResource";
 u8 data_ov003_0211dcf4[16] = "ReleaseResource";
-u8 data_ov003_0211dd58[20] = {0x53, 0x74, 0x61, 0x66, 0x66, 0x72, 0x6f, 0x6c, 0x6c, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0};
+u8 data_ov003_0211dd58[20] = {0x53, 0x74, 0x61, 0x66, 0x66, 0x72, 0x6f, 0x6c, 0x6c, 0x53,
+                              0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0};
 
 void UnkStruct_021179f0::func_v7(s32 a1) {
     s32 v1;
@@ -200,7 +201,6 @@ struct Unkov003_0210cf10_2 {
     /* 8a4 */ s32 mUnk_8a4;
 };
 
-
 void func_ov003_021180d4(struct Unkov003_0211806c *a0, s32 a1, s32 a2) {
     s32 v1;
     struct Unkov003_0210cf10_2 *v2;
@@ -264,7 +264,6 @@ struct Unkov003_02118410X {
     /* 08 */ u8 pad_08[0x5];
     /* 0d */ u8 mUnk_0d;
 };
-
 
 // non-matching: order: 29 words differ (first +0x34)
 s32 func_ov003_02118410(struct Unkov003_02118410Y *a0) {
@@ -336,7 +335,6 @@ UnkStruct_021185b8::UnkStruct_021185b8() {}
 
 UnkStruct_021185b8::~UnkStruct_021185b8() {}
 
-// non-matching: regs, sched: 17 words differ (first +0xf4)
 void func_ov003_021185e0(void) {
     func_0206512c();
     func_02009aa0(((s32 *) &data_020aa7a0));

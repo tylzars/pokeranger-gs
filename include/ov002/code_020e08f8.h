@@ -29,4 +29,3 @@ public:
     /* 6e */ u8 mUnk_6e;
     /* 6f */ u8 pad_6f[0x1];
 };
-

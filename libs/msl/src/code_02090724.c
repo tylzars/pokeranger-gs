@@ -8,7 +8,6 @@ typedef s32 (*FN)();
 extern u8 data_020cfd50[];
 extern u8 data_020d0084[];
 
-
 struct Unk02090724 {
     /* 00 */ u8 pad_00[0x6c];
     /* 6c */ s32 mUnk_6c;

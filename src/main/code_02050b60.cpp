@@ -110,7 +110,6 @@ struct Unk02050bd8_2 {
     /* 272 */ u8 pad_272[0x2];
 };
 
-
 void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
     s32 v1;
     s32 v2;

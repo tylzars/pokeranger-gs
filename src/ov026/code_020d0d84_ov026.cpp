@@ -291,7 +291,6 @@ void UnkStruct_020d105c::func_ov026_020d11a4() {
     func_ov026_020d1110();
 }
 
-
 UnkStruct_020d11c0::UnkStruct_020d11c0(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                                        s32 a10) {
     mUnk_04 = a9;
@@ -491,8 +490,7 @@ void func_ov026_020d1544(struct Unkov026_020d1544Z *a0) {
     }
     if (a0->mUnk_10 >= a0->mUnk_14) {
         Unkov026_020d1544SetScale(a0, 0x1000, 0x1000);
-        func_0201734c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c,
-                                                            a0->mUnk_20);
+        func_0201734c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c, a0->mUnk_20);
         a0->mUnk_18 = 1;
         return;
     }

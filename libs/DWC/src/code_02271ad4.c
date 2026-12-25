@@ -121,7 +121,7 @@ s32 func_ov004_02271ad4(struct Unkov004_02270170 *object, char *a1, const void *
     }
     v1->mUnk_04 += ((s32(*)(char *, s32, const char *, ...)) func_02076f0c)(v1->mUnk_04, v4, v3, a1);
     if (((s32(*)(const u8 *, u32, char *, u32)) func_ov004_02273f6c)((const u8 *) a2, a3, v1->mUnk_04,
-                                                                    v1->mUnk_08 - v1->mUnk_04 - 1) < 0) {
+                                                                     v1->mUnk_08 - v1->mUnk_04 - 1) < 0) {
         return 1;
     }
     v1->mUnk_04 += v2;

@@ -741,7 +741,6 @@ struct UnkStruct_020f6224 {
 };
 
 struct UnkStruct_02012934 : public UnkStruct_02012764 {
-    void func_02012d00(s32 a);
     UnkStruct_020103f4 *func_02012dd0(u32 a);
     UnkStruct_020103f4 *func_02012de8(u32 a);
 };

@@ -1141,7 +1141,6 @@ struct Unkov028_020d2fd4W {
     /* 00 */ struct Unkov028_020d2fd4Z_2 mUnk_00;
 };
 
-
 // non-matching: size, frame: 24 bytes smaller (0x1c4 vs 0x1dc); 85 words differ (first +0x0)
 void func_ov028_020d2fd4(struct Unkov028_020d2fd4X_2 *a0) {
     s32 v1;
@@ -1186,7 +1185,8 @@ void func_ov028_020d2fd4(struct Unkov028_020d2fd4X_2 *a0) {
     a0->mUnk_3c = (s32) (v14 >> 12);
     a0->mUnk_40 = v15;
     a0->mUnk_44 = -(s32) (((s64) v11 * v9 + 0x800) >> 12);
-    func_0207182c((struct Unk0207182cZ *) &a0->mUnk_24, (void *) &a0->mUnk_3c, (struct Unk0207182cY *) a0->mUnk_104, (struct Unk0207182cX *) a0->mUnk_a4);
+    func_0207182c((struct Unk0207182cZ *) &a0->mUnk_24, (void *) &a0->mUnk_3c, (struct Unk0207182cY *) a0->mUnk_104,
+                  (struct Unk0207182cX *) a0->mUnk_a4);
     func_0207112c((const MtxFx43 *) a0->mUnk_a4, (MtxFx43 *) a0->mUnk_d4);
     VEC_Subtract((const Vec3 *) a0->mUnk_104, (const Vec3 *) &a0->mUnk_24, (Vec3 *) a0->mUnk_48);
     VEC_Normalize((const Vec3 *) a0->mUnk_48, (Vec3 *) a0->mUnk_108);
@@ -1210,8 +1210,9 @@ void func_ov028_020d31b0(s32 a0) {
 }
 
 void *func_ov028_020d3228(s32 a0) {
-    return (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) ((UnkStruct_020eb9ec *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
-                         (s32 (*)()) (a0 | 0x10000000));
+    return (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) ((UnkStruct_020eb9ec *) (*(
+                                                     s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
+                                                 (s32(*)())(a0 | 0x10000000));
 }
 
 s32 func_ov028_020d3248(s32 *a0) {

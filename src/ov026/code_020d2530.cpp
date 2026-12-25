@@ -108,7 +108,6 @@ struct Unkov026_020d2660Y {
     /* 2474 */ struct Unkov026_020d2660Z **mUnk_2474;
 };
 
-
 void func_ov026_020d2660(struct Unkov026_020d2660Y *a0) {
     struct Unkov026_020d2660Z **v1;
 
@@ -191,7 +190,6 @@ struct Unkov026_020d29ecY {
     /* 23e4 */ s32 pad_23e4[1];
     /* 23e8 */ s32 mUnk_23e8;
 };
-
 
 void func_ov026_020d29ec(struct Unkov026_020d29ecY *a0) {
     s32 v1;

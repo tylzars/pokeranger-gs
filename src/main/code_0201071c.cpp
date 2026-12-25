@@ -179,18 +179,22 @@ struct Unk0201071cZ {
     /* 04 */ s32 mUnk_04;
 };
 
+// non-matching: regs, order: 30 words differ (first +0x2c): x/y load order and v3/v6 registers
+static inline s32 func_0201071c_inline(struct Unk0201071c_4 *a0) {
+    return a0->mUnk_4c;
+}
 
-// non-matching: regs, sched: 30 words differ (first +0x2c): x/y load order and v3/v6 registers
+// non-matching: regs, order: 25 words differ (first +0x2c)
 void func_0201071c(struct Unk0201071c_4 *a0) {
-    struct Unk0200fe58_2 *v1;
-    s32 v2;
     struct Unk0200fe58C_2 *v3;
+    struct Unk0201071cZ *v8;
     s32 v10;
     s32 v4;
     struct Unk0201071cF_2 *v6;
-    s32 v7;
-    struct Unk0201071cZ *v8;
+    struct Unk0200fe58_2 *v1;
     s32 v9;
+    s32 v2;
+    s32 v7;
     u32 v11;
     s32 v12;
     s32 v13;
@@ -214,8 +218,9 @@ void func_0201071c(struct Unk0201071c_4 *a0) {
         }
         v8 = (Unk0201071cZ *) (((UnkVirtuals *) a0)->func_v11());
         v10 = v8->mUnk_00 + a0->mUnk_44 >> 0xc;
-        v9 = v8->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + a0->mUnk_4c);
-        func_02011598((struct Unk02011598Y *) &a0->mUnk_148, (s32) v10, (s32) (v9 >> 0xc), (s32) ((UnkVirtuals *) a0)->func_v21(), (s32) v6, (s32) v7, (s32) a0->mUnk_144);
+        v9 = v8->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + func_0201071c_inline(a0));
+        func_02011598((Unk02011598Y *) &a0->mUnk_148, (s32) v10, (s32) (v9 >> 0xc),
+                      (s32) (((UnkVirtuals *) a0)->func_v21()), (s32) v6, (s32) v7, (s32) a0->mUnk_144);
         v11 = a0->mUnk_13c;
         v12 = a0->mUnk_68;
         if (v11 < 0x1f) {
@@ -226,7 +231,7 @@ void func_0201071c(struct Unk0201071c_4 *a0) {
         if (v12 < 0x1000) {
             return;
         }
-        func_0200ce9c((struct Unk0200ce64 *) ((struct Unk020ab4a0_4 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148);
+        ((s32(*)(...)) func_0200ce9c)(((struct Unk020ab4a0_4 *) &data_020ab4a0), &a0->mUnk_148);
         if (v4 != a0->mUnk_18) {
             v14 = v6->mUnk_08 != 0;
             if (v14 != 0) {
@@ -234,7 +239,7 @@ void func_0201071c(struct Unk0201071c_4 *a0) {
                 v16 = v3->mUnk_00;
                 v17 = v15->mUnk_20;
                 v18 = (v17 && v16 < v15->mUnk_0c) ? v17[v16].mUnk_00 : 0;
-                if (func_020114b8((struct Unk020114b8 *) &a0->mUnk_148, (void *) v6, (struct Unk020136c4B *) v18) != 0) {
+                if (((s32(*)(...)) func_020114b8)(&a0->mUnk_148, v6, v18) != 0) {
                     a0->mUnk_18 = v4;
                 }
             } else {
@@ -714,7 +719,6 @@ struct Unk0200fe6cB_3 {
     /* 04 */ u8 pad_04[0xc];
 };
 
-
 void func_020108b8(struct Unk020108b8_8 *a0, s32 a1, s32 a2) {
     s32 *v1;
     struct Unk0200fe6cB_3 *v2;
@@ -775,7 +779,6 @@ struct Unk02010980Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
 
 void func_02010980(UnkStruct_020103f4 *a0, struct Unk02010980_2 *a1) {
     struct Unk02010980Z *v1;

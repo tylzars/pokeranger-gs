@@ -77,11 +77,3 @@ public:
     /* 278 */ s32 mUnk_278;
     /* 27c */ s32 mUnk_27c;
 };
-
-struct Unkov003_02107af8 {
-    Unkov003_02107af8();
-    ~Unkov003_02107af8();
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-};

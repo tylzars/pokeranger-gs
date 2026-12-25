@@ -34,7 +34,6 @@ struct Unk02008470Script {
     /* 7c */ s32 mUnk_7c;
 };
 
-
 s32 func_02008470(struct Unk02008470 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     s32 v4;
@@ -378,7 +377,6 @@ struct Unk02007c64 {
     /* d8 */ s32 mUnk_d8;
     /* dc */ s32 mUnk_dc;
 };
-
 
 void func_02008a74(struct Unk02007c64 *a0) {
     s32 v1;

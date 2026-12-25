@@ -40,7 +40,7 @@ void SetEditKeyboardKeyHighlight(int keyIndex, int highlight) {
         return;
     }
     func_ov004_022961f4(gEditKeyboard->mRow4Keys[keyIndex - EDIT_KEY_BOTTOM_LEFT], -1, 0,
-                    gEditKeyboardRow4HighlightValues[highlight]);
+                        gEditKeyboardRow4HighlightValues[highlight]);
 }
 
 void PlaceEditKeyboardCursor(void) {

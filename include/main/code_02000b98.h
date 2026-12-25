@@ -227,6 +227,8 @@ struct Unk020aa0c8 {
 
 class UnkStruct_02000d58 {
 public:
+    UnkStruct_02000d58();
+    ~UnkStruct_02000d58();
     s32 func_02000dec();
     virtual s32 func_v0(u8 *a1, s32 a2);
     virtual void *func_v1(s32 a1, s32 a2);
@@ -261,23 +263,15 @@ public:
     virtual void *func_v1(s32 a1, s32 a2);
 };
 
-struct Unk02000d58 {
-    Unk02000d58();
-    ~Unk02000d58();
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk020011cc {
     Unk020011cc() : mUnk_1c(-1) {
         mUnk_00 = &mUnk_10;
     }
     ~Unk020011cc();
 
-    /* 00 */ Unk02000d58 *mUnk_00;
+    /* 00 */ UnkStruct_02000d58 *mUnk_00;
     /* 04 */ u8 pad_04[0xc];
-    /* 10 */ Unk02000d58 mUnk_10;
-    /* 18 */ u8 pad_18[0x4];
+    /* 10 */ UnkStruct_02000d58 mUnk_10;
     /* 1c */ s32 mUnk_1c;
 };
 
@@ -296,7 +290,6 @@ extern "C" {
 s32 func_02000b98(s32 a0);
 const void *func_02000b9c(const void *a0);
 void func_02000d1c(void);
-void func_02000d58(struct Unk02000d58 *a0);
 UnkStruct_02000d58 *func_02000d88(UnkStruct_02000d58 *a0);
 s32 func_02000e38(UnkStruct_02000d58 *a0, void *a1);
 s32 func_02000e68(UnkStruct_02000d58 *a0, void *a1);
@@ -316,7 +309,7 @@ s32 func_02001068(struct Unk020aa0c8 *a0);
 void *func_020010ec(s32 a0, s32 a1);
 void func_0200113c(s32 a0);
 s32 func_02001154(void);
-void *func_02001164(s32 a0);
+void *operator new(unsigned long a0);
 void *func_02001180(s32 a0);
 void func_0200119c(void *a0);
 void func_020011b4(void *a0);

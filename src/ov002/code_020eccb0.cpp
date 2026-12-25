@@ -79,7 +79,6 @@ s32 func_ov002_020eccf0(struct Unkov002_020eccf0 *a0, struct Unkov002_020eccf0B 
     return 0;
 }
 
-// non-matching: regs, sched: 11 words differ (first +0x24)
 void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, struct Unkov002_020d5d8cZ *a1) {
     struct Unkov002_020ecd9cX *v1 __attribute__((aligned(4)));
     struct Unkov002_020ecd9cW *v2;
@@ -266,7 +265,6 @@ struct Unkov002_020ed57cB {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-
 void func_ov002_020ed57c(struct Unkov002_020ed510_2 *a0, struct Unk01ff8050B **a1) {
     s32 v1;
     u32 v2;
@@ -405,4 +403,3 @@ struct Unkov002_020ed510_2 *func_ov002_020ed7fc(struct Unkov002_020ed510_2 *a0, 
 void func_ov002_020ed83c(void) {}
 
 UnkStruct_02121a5c::~UnkStruct_02121a5c() {}
-

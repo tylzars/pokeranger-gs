@@ -719,8 +719,9 @@ s32 func_ov003_020dca70(UnkStruct_020dc1b4 *a0) {
 
     v1 = *((struct Unkov003_020dca70Z * *(*) (...)) func_ov003_020d0fc4)();
     v2 = v1->mUnk_178 != 0;
-    if (v2 != 0 || (v1->mUnk_272c == 0) == 0 || (*(struct Unk020b617c_23 **) &data_020bd31c)->mUnk_1000.mUnk_614 != 1)
+    if (v2 != 0 || (v1->mUnk_272c == 0) == 0 || (*(struct Unk020b617c_23 **) &data_020bd31c)->mUnk_1000.mUnk_614 != 1) {
         return 1;
+    }
     return 0;
 }
 
@@ -880,10 +881,6 @@ inline UnkStruct_020dcc70::UnkStruct_020dcc70() {}
 inline Unkov003_020dcc80::Unkov003_020dcc80() {}
 
 inline UnkStruct_ov003_020dcc84::UnkStruct_ov003_020dcc84() {}
-
-extern u8 data_020a28f4[];
-extern u8 data_020a292c[];
-extern u8 data_ov003_0211b270[];
 
 inline UnkStruct_ov003_020dccac::UnkStruct_ov003_020dccac() : mUnk_1d4(2) {}
 
@@ -1055,11 +1052,11 @@ struct Unkov003_020dd34cX {
     /* 44c8 */ s32 mUnk_44c8;
 };
 
-
 struct func_ov003_020dd34c_pair {
     s32 x, y;
 };
 
+// non-matching: size: 8 bytes smaller (0x2ec vs 0x2f4); 36 words differ (first +0x1dc)
 void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1) {
     struct Unkov003_020dd34cY **v1;
     s32 v2;

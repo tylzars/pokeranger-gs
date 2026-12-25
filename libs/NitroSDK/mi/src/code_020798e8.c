@@ -8,7 +8,7 @@
 #include "code_020798e8.h"
 
 struct Unk020c68e0 {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ volatile s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -20,7 +20,6 @@ struct Unk020c68e0 {
 
 extern struct Unk020c68e0 MIi_GXDmaParams;
 
-// non-matching: size: 4 bytes smaller (0xf4 vs 0xf8); 15 words differ (first +0x28)
 void func_020798e8(s32 a0, s32 a1, s32 a2, s32 (*a3)(), s32 a4) {
     s32 v1;
 

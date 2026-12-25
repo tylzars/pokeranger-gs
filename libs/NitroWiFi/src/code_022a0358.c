@@ -261,9 +261,9 @@ void func_ov004_022a0530(struct Unk022a0530 *a0) {
         gSendFailed.mUnk_18 = func_ov004_022a0524;
     }
     if (a0->mUnk_10 != 0) {
-        gSendFailed.mUnk_48 = (u32 (*)(void)) a0->mUnk_10;
+        gSendFailed.mUnk_48 = (u32(*)(void)) a0->mUnk_10;
     } else {
-        gSendFailed.mUnk_48 = (u32 (*)(void)) func_ov004_022a0528;
+        gSendFailed.mUnk_48 = (u32(*)(void)) func_ov004_022a0528;
     }
     gSendFailed.mUnk_58 = (u8 *) a0->mUnk_1c;
     gSendFailed.mUnk_5c = a0->mUnk_20;

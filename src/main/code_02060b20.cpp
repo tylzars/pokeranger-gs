@@ -216,7 +216,8 @@ void func_020612e0(s32 *a0, u8 *a1) {
     *a0 = (s32) a1;
 }
 
-// non-matching: 4 bytes smaller: not all dead stores of the reset before the third call are kept
+// non-matching: size, frame: 8 bytes smaller (0x1ac vs 0x1b4): not all dead stores of the reset before the third call
+// are kept
 void func_020612e8(u8 *a0) {
     u8 sp1c[32];
     struct Unk02009e6c sp0;

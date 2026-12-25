@@ -913,7 +913,6 @@ struct Unkov026_020df464_2 {
     /* 1e08 */ s32 mUnk_1e08[1];
 };
 
-
 void func_ov033_020d00c0(struct Unkov033_020d00c0 *a0) {
     s32 v1;
     s32 v2;
@@ -973,7 +972,6 @@ struct Unkov033_020d0298Z {
     /* 18 */ s32 mUnk_18;
 };
 
-
 void UnkStruct_020d0844::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
@@ -992,7 +990,6 @@ struct Unkov033_020d0678Z {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: size, frame: 20 bytes smaller (0x164 vs 0x178); 29 words differ (first +0xf8)
 void func_ov033_020d0678(void) {
     u8 sp20[32];
     struct Unkov033_020d0678Z sp4;

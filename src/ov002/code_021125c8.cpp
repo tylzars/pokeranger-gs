@@ -105,7 +105,8 @@ void UnkStruct_021254c0::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                 Unk020031ac d;
                 d.mUnk_00 = 0;
                 d.mUnk_04 = 0;
-                func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &b->mUnk_b0, *(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &d), (s32) 0x4000);
+                func_ov002_020d3bb0((struct UnkStruct_020d3894 *) &b->mUnk_b0,
+                                    *(const struct Unk020031ac *) ((struct Unkov002_020d3bb0B *) &d), (s32) 0x4000);
                 return;
             }
             if (data_020b61b0.func_02022664(0)) {
@@ -457,16 +458,19 @@ void func_ov002_02112ca0(struct Unkov002_02112ca0 *a0) {
     a0->mUnk_34 = 0x1000;
     v1 = data_ov002_0211fbc4[0];
     a0->mUnk_30 = 0x1000;
-    func_0208cf44((void *) a0->mUnk_78, (const void *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000112, v1));
-    a0->mUnk_d0 = (int) ((struct Unk02008fb8B_2 *) func_02008fb8((s32) ((struct Unk020aa750_2 *) &data_020aa750), (s32) 0x1000115));
+    func_0208cf44((void *) a0->mUnk_78,
+                  (const void *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000112, v1));
+    a0->mUnk_d0 = (int) ((struct Unk02008fb8B_2 *) func_02008fb8((s32) ((struct Unk020aa750_2 *) &data_020aa750),
+                                                                 (s32) 0x1000115));
     func_ov002_02113408((struct Unkov002_02112ca0_2 *) a0);
     func_ov002_02113460((struct Unkov002_02113460W *) a0);
     func_ov002_02113628((s32) a0, (s32) 0);
     a0->mUnk_3c = (int) (a0->mUnk_fc);
     a0->mUnk_40 = (int) (a0->mUnk_100);
-    v2 = (*(struct Unk020c20bc_2 *) &data_020c20bc).mUnk_04 * (*(struct Unk020c20bc_2 *) &data_020c20bc).mUnk_00 + (*(struct Unk020c20bc_2 *) &data_020c20bc).mUnk_08;
+    v2 = (*(struct Unk020c20bc_2 *) &data_020c20bc).mUnk_04 * (*(struct Unk020c20bc_2 *) &data_020c20bc).mUnk_00 +
+         (*(struct Unk020c20bc_2 *) &data_020c20bc).mUnk_08;
     (*(struct Unk020c20bc_2 *) &data_020c20bc).mUnk_00 = v2;
-    a0->mUnk_50 = (u16)(u16)((v2 >> 0x10) * 0x8 >> 0x10) + 0x30;
+    a0->mUnk_50 = (u16) (u16) ((v2 >> 0x10) * 0x8 >> 0x10) + 0x30;
     a0->mUnk_44 = 0;
     a0->mUnk_48 = 0;
     a0->mUnk_4c = 0;

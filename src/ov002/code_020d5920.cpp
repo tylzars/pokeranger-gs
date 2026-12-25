@@ -931,7 +931,6 @@ struct Unkov002_020d5920C {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-
 void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
     struct Unkov002_020d5920C **v1;
     struct Unk020b617c_22 *v2;
@@ -951,7 +950,8 @@ void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
             func_020232c8((struct Unk020232c8_2 *) ((struct Unk020b6468_15 *) &data_020b6468), a1);
         }
         if (a0->mUnk_22b8 != 0xa) {
-            func_0205a4dc((struct UnkStruct_0205a4dc *) a0->mUnk_2184, a0->mUnk_b0.mUnk_00 - 0x80000, a0->mUnk_b0.mUnk_04 - 0x60000);
+            func_0205a4dc((struct UnkStruct_0205a4dc *) a0->mUnk_2184, a0->mUnk_b0.mUnk_00 - 0x80000,
+                          a0->mUnk_b0.mUnk_04 - 0x60000);
             v2 = a0->mUnk_2184;
             ((UnkVirtuals *) v2)->func_v0(a1);
         }
@@ -989,7 +989,8 @@ void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
             G2x_SetBlendBrightness_((vu16 *) 0x4000050, 1, v9);
             break;
     }
-    ((UnkStruct_0201461c *) &a0->mUnk_c50)->func_020153b8(a1, a0->mUnk_b0.mUnk_70.mUnk_00 >> 0xc, a0->mUnk_b0.mUnk_70.mUnk_04 >> 0xc);
+    ((UnkStruct_0201461c *) &a0->mUnk_c50)
+        ->func_020153b8(a1, a0->mUnk_b0.mUnk_70.mUnk_00 >> 0xc, a0->mUnk_b0.mUnk_70.mUnk_04 >> 0xc);
 }
 
 struct Unkov002_020daca0_2 {
@@ -1277,7 +1278,6 @@ struct Unkov002_020d5b44J {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ s32 (*mUnk_1c)(...);
 };
-
 
 void func_ov002_020d5aac(struct Unkov002_020d5aac_2 *a0) {
     struct Unkov002_020d5aacB *v1;

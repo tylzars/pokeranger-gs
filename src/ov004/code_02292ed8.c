@@ -267,7 +267,6 @@ BOOL AreMultiBootChildrenBootable(void) {
     return TRUE;
 }
 
-
 static inline void func_ov004_02293344_inline(s32 a1) {
     u16 a0;
     u32 v1;

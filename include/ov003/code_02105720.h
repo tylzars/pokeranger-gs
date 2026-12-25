@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov003/code_0210dc60.h"
 #include "ov003/code_020ff7fc.h"
 
 class UnkStruct_0211dda0;
@@ -12,6 +13,8 @@ struct Unkov003_021062b0X;
 
 class UnkStruct_02105874 : public UnkStruct_0211cde4 {
 public:
+    UnkStruct_02105874();
+    ~UnkStruct_02105874();
     void func_ov003_0210e2d0(struct Unkov003_021058a0B *a1);
     virtual void func_v0(UnkStruct_0211dda0 *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
@@ -19,11 +22,7 @@ public:
     virtual void func_v5();
 
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 (**mUnk_08)(...);
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 08 */ UnkStruct_0211d3ec mUnk_08;
 };
 
 struct Unkov003_02105838 {
@@ -34,12 +33,6 @@ struct Unkov003_02105838 {
     /* 254 */ s32 mUnk_254;
 };
 
-class UnkStruct_ov003_02105a58 {
-public:
-    UnkStruct_ov003_02105a58();
-    /* 0 */ u8 pad_00[0x5c];
-};
-
 extern u8 data_ov003_0211cd98[];
 extern u8 data_ov003_0211cda0[];
 extern struct Vec3 data_ov003_02122d30;
@@ -48,18 +41,6 @@ struct Unkov003_02105954A {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_02105874 {
-    Unkov003_02105874();
-    ~Unkov003_02105874();
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
 };
 
 void func_ov003_02105720(u8 *a0);

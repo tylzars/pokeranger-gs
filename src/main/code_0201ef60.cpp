@@ -737,8 +737,6 @@ struct Unk0201e4f0_8 {
     /* af0 */ s32 mUnk_af0;
 };
 
-
-// non-matching: size: 4 bytes larger (0x24c vs 0x248); 5 words differ (first +0x94)
 void func_0201ef60(struct Unk0201e4f0_8 *a0) {
     s32 v1;
     s32 v2;

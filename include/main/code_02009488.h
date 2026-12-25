@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern s32 (*data_020a223c[])(...);
+extern s32 (*data_020a223c[16])(...);
 
 void func_02009488(s32 a0);
 void func_020094a4(s32 a0);

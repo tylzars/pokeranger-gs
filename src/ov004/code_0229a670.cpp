@@ -321,9 +321,9 @@ void func_ov004_0229a670(void *a0) {
                 }
             } else {
                 while (v18) {
-                    v11 += func_ov004_0229b970((struct Unkov004_0229b970 *) v18->mUnk_08);
+                    v11 += func_ov004_0229b970((s8 *) v18->mUnk_08);
                     v11++;
-                    v11 += func_ov004_0229b970((struct Unkov004_0229b970 *) v18->mUnk_0c);
+                    v11 += func_ov004_0229b970((s8 *) v18->mUnk_0c);
                     if (v18 == v15->mUnk_38->mUnk_00) {
                         break;
                     }
