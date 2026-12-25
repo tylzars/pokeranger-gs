@@ -6,6 +6,106 @@
     .bss        start:0x022b32a0 end:0x022f46a0 kind:bss align:32
 
 // provisional: file name and boundaries
+libs/DWC/src/access_point_manager.c:
+    complete
+    .text       start:0x0226c3b8 end:0x0226c4f4
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226c57c.c:
+    complete
+    .text       start:0x0226c57c end:0x0226c5b8
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226c6d4.c:
+    complete
+    .text       start:0x0226c6d4 end:0x0226c740
+
+// provisional: file name and boundaries
+libs/DWC/src/access_point_state.c:
+    complete
+    .text       start:0x0226c920 end:0x0226c980
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226c99c.c:
+    complete
+    .text       start:0x0226c99c end:0x0226c9c0
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226ca7c.c:
+    complete
+    .text       start:0x0226ca7c end:0x0226ca8c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226ccd0.c:
+    complete
+    .text       start:0x0226ccd0 end:0x0226cde0
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226d0e0.c:
+    complete
+    .text       start:0x0226d0e0 end:0x0226d2a8
+
+// provisional: file name and boundaries
+libs/DWC/src/access_point_connect.c:
+    complete
+    .text       start:0x0226d3e4 end:0x0226d580
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226d6a4.c:
+    complete
+    .text       start:0x0226d6a4 end:0x0226d7bc
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226d804.c:
+    complete
+    .text       start:0x0226d804 end:0x0226d8e0
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226ddf8.c:
+    complete
+    .text       start:0x0226ddf8 end:0x0226e034
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226e114.c:
+    complete
+    .text       start:0x0226e114 end:0x0226e250
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226e498.c:
+    complete
+    .text       start:0x0226e498 end:0x0226e680
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226e72c.c:
+    complete
+    .text       start:0x0226e72c end:0x0226e88c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226e88c.c:
+    complete
+    .text       start:0x0226e88c end:0x0226e9c8
+
+// provisional: file name and boundaries
+libs/DWC/src/address_convert.c:
+    complete
+    .text       start:0x0226eab8 end:0x0226eb0c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226ebe8.c:
+    complete
+    .text       start:0x0226ebe8 end:0x0226ecb8
+
+// provisional: file name and boundaries
+libs/DWC/src/ssid_wep_decode.c:
+    complete
+    .text       start:0x0226edcc end:0x0226ee18
+
+// provisional: file name and boundaries
+libs/DWC/src/code_0226efc4.c:
+    complete
+    .text       start:0x0226efc4 end:0x0226f034
+
+// provisional: file name and boundaries
 src/ov004/code_02274d3c.cpp:
     .text       start:0x02274d3c end:0x022752ec
 
@@ -17,6 +117,11 @@ src/ov004/code_022752ec_ov004.cpp:
 src/ov004/nvram_new_wifi_info.c:
     complete
     .text       start:0x0227564c end:0x02275690
+
+// provisional: file name and boundaries
+libs/DWC/src/internet_connection.c:
+    complete
+    .text       start:0x02275b58 end:0x02275b70
 
 // provisional: file name and boundaries
 src/ov004/code_02276b58.cpp:
