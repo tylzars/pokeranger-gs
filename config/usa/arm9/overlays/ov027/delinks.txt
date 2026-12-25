@@ -5,8 +5,233 @@
     .bss        start:0x020eac80 end:0x020eae00 kind:bss align:32
 
 // provisional: file name and boundaries
+libs/DWC/src/code_020d00c0.c:
+    complete
+    .text       start:0x020d00c0 end:0x020d0164
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d0164.c:
+    complete
+    .text       start:0x020d0164 end:0x020d0234
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d05fc.c:
+    complete
+    .text       start:0x020d05fc end:0x020d06c0
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d070c.c:
+    complete
+    .text       start:0x020d070c end:0x020d0818
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d0848.c:
+    complete
+    .text       start:0x020d0848 end:0x020d0c74
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d0c84.c:
+    complete
+    .text       start:0x020d0c84 end:0x020d0d4c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d0ddc.c:
+    complete
+    .text       start:0x020d0ddc end:0x020d0e0c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d1004.c:
+    complete
+    .text       start:0x020d1004 end:0x020d10f0
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d11a0.c:
+    complete
+    .text       start:0x020d11a0 end:0x020d1484
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d14c8.c:
+    complete
+    .text       start:0x020d14c8 end:0x020d14e8
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d1530.c:
+    complete
+    .text       start:0x020d1530 end:0x020d15ec
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d1600.c:
+    complete
+    .text       start:0x020d1600 end:0x020d1654
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d166c.c:
+    complete
+    .text       start:0x020d166c end:0x020d17f0
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d17f0.c:
+    complete
+    .text       start:0x020d17f0 end:0x020d190c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d190c.c:
+    complete
+    .text       start:0x020d190c end:0x020d1960
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d1a14.c:
+    complete
+    .text       start:0x020d1a14 end:0x020d1a78
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d1ce0.c:
+    complete
+    .text       start:0x020d1ce0 end:0x020d1e04
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d1e18.c:
+    complete
+    .text       start:0x020d1e18 end:0x020d1edc
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d1f44.c:
+    complete
+    .text       start:0x020d1f44 end:0x020d2124
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d215c.c:
+    complete
+    .text       start:0x020d2124 end:0x020d24e0
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d2510.c:
+    complete
+    .text       start:0x020d24e0 end:0x020d261c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d2664.c:
+    complete
+    .text       start:0x020d2664 end:0x020d2884
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d2934.c:
+    complete
+    .text       start:0x020d2934 end:0x020d2a24
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d2a3c.c:
+    complete
+    .text       start:0x020d2a3c end:0x020d2bfc
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d2c04.c:
+    complete
+    .text       start:0x020d2c04 end:0x020d2ce4
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d2f00.c:
+    complete
+    .text       start:0x020d2f00 end:0x020d37cc
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d37dc.c:
+    complete
+    .text       start:0x020d37dc end:0x020d4848
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d4a3c.c:
+    complete
+    .text       start:0x020d4a3c end:0x020d4d08
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d4d18.c:
+    complete
+    .text       start:0x020d4d18 end:0x020d5334
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d5344.c:
+    complete
+    .text       start:0x020d5344 end:0x020d5498
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d5524.c:
+    complete
+    .text       start:0x020d5524 end:0x020d56f4
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d56fc.c:
+    complete
+    .text       start:0x020d56fc end:0x020d57c4
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d5894.c:
+    complete
+    .text       start:0x020d5894 end:0x020d5a2c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d5a2c.c:
+    complete
+    .text       start:0x020d5a2c end:0x020d5b48
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d5b78.c:
+    complete
+    .text       start:0x020d5b78 end:0x020d5ba8
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d5bf4.c:
+    complete
+    .text       start:0x020d5bf4 end:0x020d5c28
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d5d4c.c:
+    complete
+    .text       start:0x020d5d4c end:0x020d6068
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d6104.c:
+    complete
+    .text       start:0x020d6104 end:0x020d61c4
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d61e4.c:
+    complete
+    .text       start:0x020d61e4 end:0x020d63ec
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d63ec.c:
+    complete
+    .text       start:0x020d63ec end:0x020d63f8
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d63f8.c:
+    complete
+    .text       start:0x020d63f8 end:0x020d641c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d64b4.c:
+    complete
+    .text       start:0x020d64b4 end:0x020d665c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020d6668.c:
+    complete
+    .text       start:0x020d6668 end:0x020d68c0
+
+// provisional: file name and boundaries
 src/ov027/code_020d949c.cpp:
     .text       start:0x020d949c end:0x020da180
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020da6f8.c:
+    complete
+    .text       start:0x020da6f8 end:0x020da76c
+
+// provisional: file name and boundaries
+libs/DWC/src/code_020da7bc.c:
+    complete
+    .text       start:0x020da7bc end:0x020da840
 
 // provisional: file name and boundaries
 libs/NitroSDK/tp/src/code_020daf90.c:

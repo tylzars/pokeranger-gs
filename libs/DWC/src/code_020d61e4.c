@@ -1,0 +1,62 @@
+#include "code_020d61e4.h"
+
+s32 func_ov027_020d641c(void);
+extern struct Unkov027_020d63ec *data_ov027_020eacb4;
+void *func_020010ec(u32 a0, s32 a1);
+s32 func_ov027_020d5740(s32 a0);
+
+s32 func_ov027_020d61e4(void) {
+    func_ov027_020d5740(1);
+    data_ov027_020eacb4->mUnk_1358 = func_ov027_020d6228(data_ov027_020eacb4->mUnk_135c);
+    return data_ov027_020eacb4->mUnk_1358;
+}
+
+s32 func_ov027_020d6228(u16 a0) {
+    s16 v1;
+    s16 v3;
+    u16 v2;
+    u16 v6;
+    s16 v4;
+
+    v1 = 0;
+    v2 = 0;
+    for (v3 = 0; v3 < 0x10; v3++) {
+        if ((a0 & (1 << v3)) != 0) {
+            v1 = v3 + 1;
+            v2++;
+        }
+    }
+    if (v2 <= 1) {
+        return v1;
+    }
+    data_ov027_020eacb4->mUnk_1354 = data_ov027_020eacb4->mUnk_1354 * 0x10dcd + 0x3039;
+    v6 = v2 * (data_ov027_020eacb4->mUnk_1354 & 0xff) >> 8;
+    for (v4 = 0; v4 < 0x10; v4++) {
+        if ((a0 & 1) != 0) {
+            if (v6 == 0) {
+                return (s16) (v4 + 1);
+            }
+            v6--;
+        }
+        a0 = a0 >> 1;
+    }
+    return 0;
+}
+
+s32 func_ov027_020d6318(void) {
+    data_ov027_020eacb4 = func_020010ec(sizeof(struct Unkov027_020d63ec), 0x20);
+    data_ov027_020eacb4->mUnk_1328 = 0;
+    data_ov027_020eacb4->mUnk_1324 = 0;
+    data_ov027_020eacb4->mUnk_1338 = 0;
+    data_ov027_020eacb4->mUnk_1348 = 0;
+    data_ov027_020eacb4->mUnk_134a = 1;
+    data_ov027_020eacb4->mUnk_134c = 0;
+    data_ov027_020eacb4->mUnk_1330 = 0;
+    data_ov027_020eacb4->mUnk_f20.mUserGameInfo = 0;
+    data_ov027_020eacb4->mUnk_f20.mUserGameInfoLength = 0;
+    data_ov027_020eacb4->mUnk_133c = 0;
+    data_ov027_020eacb4->mUnk_1350 = 8;
+    data_ov027_020eacb4->mUnk_1351 = 0;
+    data_ov027_020eacb4->mUnk_135e = 0;
+    return func_ov027_020d641c() != 0;
+}
