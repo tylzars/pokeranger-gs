@@ -1211,7 +1211,8 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
     return 1;
 }
 
-void func_ov002_02100fc0(struct Unk020b617c_7 *a0) {
+void CFieldPlayer::func_v35() {
+    struct Unk020b617c_7 *a0 = (struct Unk020b617c_7 *) this;
     a0->mUnk_824.mUnk_08 = 0;
     a0->mUnk_840 = 0;
     a0->mUnk_848 = 0;
@@ -1220,7 +1221,7 @@ void func_ov002_02100fc0(struct Unk020b617c_7 *a0) {
     a0->mUnk_13c = 0x1f;
     func_0204f508((struct Unk0204f2c4_41 *) &a0->mUnk_1d8);
     ((UnkVirtuals *) a0)->func_v16();
-    func_ov002_021005e0(a0);
+    func_ov002_021005e0();
 }
 
 struct Unkov002_0210101c {
@@ -1241,7 +1242,8 @@ struct Unkov002_0210101cB {
     /* 44 */ s32 (*mUnk_44)(...);
 };
 
-void func_ov002_0210101c(struct Unkov002_0210101c *a0) {
+void CFieldPlayer::func_v36() {
+    struct Unkov002_0210101c *a0 = (struct Unkov002_0210101c *) this;
     a0->mUnk_82c = 0;
     a0->mUnk_848 = 0;
     ((UnkVirtuals *) a0)->func_v17(0x7fff);

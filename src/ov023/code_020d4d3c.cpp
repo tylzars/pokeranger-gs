@@ -161,7 +161,7 @@ struct Unkov023_020d5194E {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void CWaterActor::func_v3() {
+void CWaterLaser::func_v3() {
     struct Unkov023_020d5194 *a0 = (struct Unkov023_020d5194 *) this;
     u32 v2;
     struct Unkov023_020d5194B *v3;

@@ -172,6 +172,8 @@ public:
     virtual ~CCommuPokemon();
     virtual void func_v2(s32 a1);
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);
+    virtual void func_v50(s32 a1);
+    virtual void func_v51(s32 a1);
 
     /* 1024 */ u8 mUnk_1024;
     /* 1025 */ u8 pad_1025[0x1];

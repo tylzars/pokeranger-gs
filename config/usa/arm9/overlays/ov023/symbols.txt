@@ -10,7 +10,7 @@ _Z19func_ov023_020d0434P17Unkov023_020d0420P17Unkov023_020d0434i kind:function(a
 _ZN11CWaterState7func_v2Ev kind:function(arm,size=0x4) addr:0x020d052c
 _ZN11CWaterScene7func_v3Ev kind:function(arm,size=0xc) addr:0x020d0530
 _Z19func_ov023_020d053cP17Unkov023_020d053c kind:function(arm,size=0x124) addr:0x020d053c
-_Z19func_ov023_020d0660i kind:function(arm,size=0x10) addr:0x020d0660
+_ZN11CWaterScene7func_v4Ev kind:function(arm,size=0x10) addr:0x020d0660
 _ZN11CWaterScene7func_v7Ei kind:function(arm,size=0x20) addr:0x020d0670
 _Z19func_ov023_020d0690P18Unkov023_020d0690V kind:function(arm,size=0x230) addr:0x020d0690
 _Z19func_ov023_020d08c0P19Unkov023_020d9470_3 kind:function(arm,size=0x118) addr:0x020d08c0
@@ -212,7 +212,7 @@ _ZN16CWaterShotObjectD1Ev kind:function(arm,size=0x14) addr:0x020d4d28
 _ZN16CWaterShotObjectD0Ev kind:function(arm,size=0x1c) addr:0x020d4d3c
 _ZN11CWaterLaserC1Ev kind:function(arm,size=0x340) addr:0x020d4d58
 _Z19func_ov023_020d5098P17Unkov023_020d5098i kind:function(arm,size=0xfc) addr:0x020d5098
-_ZN11CWaterActor7func_v3Ev kind:function(arm,size=0x80) addr:0x020d5194
+_ZN11CWaterLaser7func_v3Ev kind:function(arm,size=0x80) addr:0x020d5194
 _Z19func_ov023_020d5214iii11Unk020031ac kind:function(arm,size=0x2d4) addr:0x020d5214
 _Z19func_ov023_020d54e8P18Unkov023_020d54e8T kind:function(arm,size=0x198) addr:0x020d54e8
 _Z19func_ov023_020d5680P18Unkov023_020d5680U kind:function(arm,size=0x168) addr:0x020d5680

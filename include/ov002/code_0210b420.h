@@ -37,6 +37,8 @@ public:
     virtual void func_v3();
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void func_v35();
 
     /* 890 */ u8 pad_890[0x4];
     /* 894 */ Unk020031ac mUnk_894;

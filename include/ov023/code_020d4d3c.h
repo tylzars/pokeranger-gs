@@ -11,6 +11,7 @@ public:
     CWaterLaser();
     virtual ~CWaterLaser();
     virtual void func_v2(s32 a1);
+    virtual void func_v3();
 
     /* 033c */ CActor mUnk_33c[22];
     /* 2b74 */ CActor mUnk_2b74;

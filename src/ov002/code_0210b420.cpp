@@ -951,7 +951,8 @@ static inline BOOL func_ov002_0210b784_inline() {
 }
 
 // non-matching: regs, order
-s32 func_ov002_0210b784(struct Unkov002_0210b784Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    struct Unkov002_0210b784Z *a0 = (struct Unkov002_0210b784Z *) this;
     struct Unkov002_0210b784Y **v1;
     s32 v2;
     s32 v3;
@@ -1150,7 +1151,8 @@ struct Unkov002_0210ba74B {
     /* 44 */ s32 (*mUnk_44)(...);
 };
 
-void func_ov002_0210ba74(struct Unkov002_0210ba74 *a0) {
+void CCommuPlayer::func_v35() {
+    struct Unkov002_0210ba74 *a0 = (struct Unkov002_0210ba74 *) this;
     s32 v1;
 
     a0->mUnk_82c = 0;
