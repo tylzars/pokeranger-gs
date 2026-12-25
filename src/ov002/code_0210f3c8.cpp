@@ -336,38 +336,38 @@ struct Unkov002_0210f8fcT {
 
 #include "unk_virtuals.h"
 #include "ov002/code_0210e584.h"
-struct W2_ {
+struct Unkov002_0210f8fcCell {
     u8 pad_00[4];
     u16 mUnk_04;
     u16 mUnk_06;
     u8 pad_08[6];
 };
-struct V2_ {
-    struct W2_ mUnk_00[3];
+struct Unkov002_0210f8fcRow {
+    struct Unkov002_0210f8fcCell mUnk_00[3];
     u8 pad_2a[0x16];
 };
-static inline BOOL Has_(u32 n) {
+static inline BOOL func_ov002_0210f8fc_inline(u32 n) {
     u64 bit = (u64) 1 << n;
     if (bit & data_020b974c.mUnk_1cc) {
         return TRUE;
     }
     return FALSE;
 }
-// non-matching: frame, regs, order
 void func_ov002_0210f8fc(struct Unkov002_0210f8fcZ *a0, s32 a1, s32 a2) {
     struct Unkov002_0210f8fcX *v1;
     s32 v2;
     s32 v3;
-    struct Unkov002_0210f8fcW *v4;
-    u32 v5;
-
+    u32 v4;
     struct Unkov002_0210f8fcU_2 *e = &data_020b96a4[a1];
     v1 = ((struct Unkov002_0210f8fcX * (*) (...)) func_02012dd0)(a0->mUnk_1f3c, e->mUnk_02);
     v2 = e->mUnk_01;
-    struct W2_ *w = &((struct V2_ *) data_020b911c)[v2 / 3].mUnk_00[v2 % 3];
     v3 = v1->mUnk_08 & 0xff;
-    ((UnkVirtuals *) v1)->func_v9((u16) (w->mUnk_04 & 0x3fff) << 12, (u16) (w->mUnk_06 & 0x3fff) << 12);
-    if (!Has_(v3)) {
+    v4 = v2 / 3;
+    ((UnkVirtuals *) v1)
+        ->func_v9((u16) (((struct Unkov002_0210f8fcRow *) data_020b911c)[v2 / 3].mUnk_00[v2 % 3].mUnk_04 & 0x3fff)
+                      << 12,
+                  (u16) (((struct Unkov002_0210f8fcRow *) data_020b911c)[v4].mUnk_00[v2 % 3].mUnk_06 & 0x3fff) << 12);
+    if (!func_ov002_0210f8fc_inline(v3)) {
         if (a2 == 0) {
             return;
         }

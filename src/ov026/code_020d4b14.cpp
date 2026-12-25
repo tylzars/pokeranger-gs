@@ -368,12 +368,10 @@ struct Unkov026_020d54d0X {
     /* 32 */ u8 mUnk_32;
 };
 
-// non-matching: regs
 void func_ov026_020d54d0(struct Unkov026_020d54d0Z *a0, s32 a1) {
     struct Unkov026_020d54d0Z *v1;
     s32 v2;
     s32 v3;
-    struct Unkov026_020d54d0Y *v7;
     s32 v4;
     s32 v8;
     s32 v9;
@@ -388,17 +386,16 @@ void func_ov026_020d54d0(struct Unkov026_020d54d0Z *a0, s32 a1) {
     v3 = 0;
     v1->mUnk_23e8 = 0;
     for (v4 = 0; v4 < v1->mUnk_23e4; v4++) {
-        v7 = (struct Unkov026_020d54d0Y *) func_ov026_020da454((void *) ((u8 *) &data_ov026_020e6d70), v4);
+        struct Unkov026_020d54d0Y *v7 =
+            (struct Unkov026_020d54d0Y *) func_ov026_020da454((void *) ((u8 *) &data_ov026_020e6d70), v4);
         v8 = (a1 != -1 && v1->mUnk_2400 == 1) ? v7->mUnk_02 : v7->mUnk_00;
         v9 = func_02062858(v8);
         v10 = (struct Unkov026_020d54d0X *) func_0205f25c(&data_020bd37c, v8);
-        if (a1 == -1 || (v1->mUnk_2400 == 1 && a1 == v7->mUnk_04) ||
-            (*(volatile s32 *) &v1->mUnk_2400 == 3 && a1 == v10->mUnk_32) ||
-            (*(volatile s32 *) &v1->mUnk_2400 == 2 && a1 + 1 == v10->mUnk_30)) {
-            v18 = 1;
-        } else {
-            v18 = 0;
-        }
+        v18 = (a1 == -1 || (v1->mUnk_2400 == 1 && a1 == v7->mUnk_04) ||
+               (*(volatile s32 *) &v1->mUnk_2400 == 3 && a1 == v10->mUnk_32) ||
+               (*(volatile s32 *) &v1->mUnk_2400 == 2 && a1 + 1 == v10->mUnk_30))
+                  ? 1
+                  : 0;
         if (func_0205dff8((Unk020bd32c *) ((u8 *) &data_020bd32c), v9) != 0) {
             if (v18) {
                 v3 = v1->mUnk_23e8 + 1;

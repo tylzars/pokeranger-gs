@@ -104,10 +104,7 @@ s32 func_02003dd8(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1) {
     return (s8) v8;
 }
 
-// non-matching: regs
 s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk02003e50 *a2) {
-    s32 v17 __attribute__((aligned(4)));
-    s32 v15;
     s32 v14;
     s32 v13;
     s32 v12;
@@ -133,24 +130,23 @@ s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk0200
     if (a2) {
         v3 = a1->mUnk_00;
         v4 = a1->mUnk_04;
-        v5 = a1->mUnk_0c - v4;
+        v5 = a1->mUnk_0c;
+        v5 -= v4;
         v7 = a1->mUnk_08 - v3;
         v8 = a0->mUnk_04 - v4;
         v9 = a0->mUnk_08 - v3;
         v10 = a0->mUnk_0c - v4;
         v11 = func_02003228((s32) (((s64) v5 * (a0->mUnk_00 - v3) + 0x800) >> 12) -
                             (s32) (((s64) v7 * v8 + 0x800) >> 12));
-        v12 = v11 + func_02003228((s32) ((v9 * (s64) v5 + 0x800) >> 12) - (s32) (((s64) v7 * v10 + 0x800) >> 12));
+        v12 = v11 + func_02003228((s32) (((s64) v5 * v9 + 0x800) >> 12) - (s32) (((s64) v7 * v10 + 0x800) >> 12));
         if (v12 == 0) {
             a2->mUnk_00 = a0->mUnk_00;
             a2->mUnk_04 = a0->mUnk_04;
         } else {
             v13 = a0->mUnk_00;
             v14 = a0->mUnk_0c - a0->mUnk_04;
-            v15 = (s32) ((((s64) v11 << 0xc) / (s64) v12));
-            v17 = a0->mUnk_08 - v13;
-            a2->mUnk_00 = v13 + (s32) (((s64) v17 * v15 + 0x800) >> 12);
-            a2->mUnk_04 = a0->mUnk_04 + (s32) ((((s64) v14 * v15) + 0x800) >> 12);
+            a2->mUnk_00 = v13 + (s32) (((s64) (a0->mUnk_08 - v13) * (s32) (((s64) v11 << 0xc) / v12) + 0x800) >> 12);
+            a2->mUnk_04 = a0->mUnk_04 + (s32) (((s64) v14 * (s32) (((s64) v11 << 0xc) / v12) + 0x800) >> 12);
         }
     }
     return 1;
