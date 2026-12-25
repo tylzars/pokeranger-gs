@@ -57,7 +57,7 @@ public:
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v6();
-    virtual void func_v7();
+    virtual void func_v7(s32 a1);
     virtual void func_v8(s32 a1, s32 a2);
     virtual void func_v9(struct Unkov002_02113180Y a1);
     virtual void func_v10(u8 a1[]);

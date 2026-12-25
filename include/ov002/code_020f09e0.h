@@ -11,7 +11,7 @@ class CFieldTargetObjectFallRock : public CFieldTargetObject {
 public:
     CFieldTargetObjectFallRock();
     virtual void func_v3();
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
@@ -38,7 +38,7 @@ public:
 class CFieldTargetObjectStayRock : public CFieldTargetObject {
 public:
     CFieldTargetObjectStayRock();
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
@@ -60,7 +60,7 @@ class CFieldTargetObjectClumbleFloor : public CFieldTargetObject {
 public:
     CFieldTargetObjectClumbleFloor();
     virtual ~CFieldTargetObjectClumbleFloor();
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
@@ -91,7 +91,7 @@ void func_ov002_020f0db4(struct Unkov002_020f0db4Z *a0, s32 a1, s32 a2, s32 a3, 
 void func_ov002_020f0e54(struct Unkov002_020f0e54Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 void func_ov002_020f0f04(struct Unkov002_020f0f04Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 void func_ov002_020f10c0(void);
-void func_ov002_020f161c(void *a0);
+void func_ov002_020f161c(void *a0, s32 a1);
 void func_ov002_020f1628(void);
 
 struct Unkov002_020eef28;

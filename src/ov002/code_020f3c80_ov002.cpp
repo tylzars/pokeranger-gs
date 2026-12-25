@@ -646,7 +646,7 @@ static inline s32 height020f4380(struct Unkov002_020f4380C *c) {
     return c->mUnk_11 << 0xc;
 }
 // non-matching: size
-s32 CFieldTargetObjectTreasureBox::func_v30() {
+s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     struct Unkov002_020f4380 *a0 = (struct Unkov002_020f4380 *) this;
     s32 v1;
     s32 v2;

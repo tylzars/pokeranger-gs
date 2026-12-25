@@ -290,7 +290,7 @@ public:
     virtual s32 func_v22();
     virtual void func_v23(s32 a1);
     virtual void func_v24(s32 a1);
-    virtual s32 func_v25();
+    virtual s32 func_v25(s32 a1, s32 a2);
     virtual void func_v26(s32 a1, s32 a2, s32 a3);
 
     /* 0c */ s32 mUnk_0c;

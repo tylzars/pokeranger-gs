@@ -16,7 +16,7 @@ public:
     CFieldTargetObjectSwitchOnce();
     virtual ~CFieldTargetObjectSwitchOnce();
     virtual void func_v2(s32 a1);
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual s32 func_v33(s32 a1);
     virtual s32 func_v34(s32 a1);
     virtual s32 func_v35(s32 a1);

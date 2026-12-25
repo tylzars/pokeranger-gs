@@ -29,7 +29,7 @@ public:
     CFieldTargetObjectThunderBar();
     virtual ~CFieldTargetObjectThunderBar();
     virtual void func_v2(s32 a1);
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual s32 func_v33(s32 a1);
     virtual s32 func_v34(s32 a1);
     virtual s32 func_v35(s32 a1);
@@ -46,7 +46,7 @@ public:
     virtual ~CFieldTargetObjectMine();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual void func_v31(s32 a1, s32 a2, s32 a3);
     virtual void func_v32(s32 a1, s32 a2, s32 a3, s32 a4);
     virtual s32 func_v33(s32 a1);

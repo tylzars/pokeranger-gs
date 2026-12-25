@@ -8,6 +8,7 @@
 #include "ov003/code_020dca10.h"
 #include "ov003/code_020e91e8_ov003.h"
 
+struct Unkov003_020e2ec4U;
 struct Unkov003_020de054_7;
 struct Unkov003_020dd790_4;
 struct Unkov003_020dd104;
@@ -101,7 +102,7 @@ public:
     virtual void func_v11(s32 a1);
     virtual void func_v12(s32 a1, s32 a2);
     virtual s32 func_v13(s32 a1, s32 a2);
-    virtual void func_v14();
+    virtual void func_v14(struct Unkov003_020e2ec4U *a1);
     virtual s32 func_v15();
     virtual s32 func_v16();
 

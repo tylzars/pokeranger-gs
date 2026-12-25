@@ -725,7 +725,7 @@ s32 func_02028af4(UnkStruct_020287f4 *a0, s32 a1, s32 a2) {
     return v2;
 }
 
-s32 CEnvEffectBase::func_v25() {}
+s32 CEnvEffectBase::func_v25(s32 a1, s32 a2) {}
 
 void func_02028b70(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3, struct Unkov003_0210a16c *a4, s32 a5) {
     s32 v2;

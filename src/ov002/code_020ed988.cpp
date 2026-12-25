@@ -999,7 +999,7 @@ struct Unkov002_020edc20C {
     /* 11 */ u8 mUnk_11;
 };
 
-s32 CFieldTargetObject::func_v30() {
+s32 CFieldTargetObject::func_v30(s32 a1) {
     struct Unkov002_020edc20_4 *a0 = (struct Unkov002_020edc20_4 *) this;
     s32 v1;
     s32 v2;

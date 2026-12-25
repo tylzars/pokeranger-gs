@@ -486,7 +486,7 @@ void CFieldTargetObjectThrowRock::func_v2(s32 a1) {
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) this) + 0x78))(this, a1);
 }
 
-s32 CFieldTargetObjectThrowRock::func_v30() {
+s32 CFieldTargetObjectThrowRock::func_v30(s32 a1) {
     return 0;
 }
 

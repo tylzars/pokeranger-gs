@@ -560,10 +560,10 @@ CFieldTargetObjectMine::~CFieldTargetObjectMine() {}
 
 CFieldTargetObjectFallRock::CFieldTargetObjectFallRock() : mUnk_924(0) {}
 
-s32 CFieldTargetObjectFallRock::func_v30() {
+s32 CFieldTargetObjectFallRock::func_v30(s32 a1) {
     s32 v1;
 
-    v1 = CFieldTargetObject::func_v30();
+    v1 = CFieldTargetObject::func_v30(a1);
     if (v1 == 0) {
         return v1;
     }

@@ -268,9 +268,9 @@ void func_ov002_020ef408(struct Unkov002_020ef408B **a0, s32 a1) {
     ((UnkVirtuals *) a0)->func_v30(a1);
 }
 
-s32 CFieldTargetObjectSwitchPress::func_v30() {
+s32 CFieldTargetObjectSwitchPress::func_v30(s32 a1) {
     struct Unkov002_020ef430Z *a0 = (struct Unkov002_020ef430Z *) this;
-    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30() != 0) {
+    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1) != 0) {
         if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
             a0->mUnk_830 = a0->mUnk_830 & ~2;
         }
@@ -998,8 +998,8 @@ void func_ov002_020ef8c0(struct Unk020b617c_26 *a0, s32 a1) {
     ((UnkVirtuals *) a0)->func_v30(a1);
 }
 
-s32 func_ov002_020ef8e8(struct Unkov002_020ef8e8Z *a0) {
-    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30() != 0) {
+s32 func_ov002_020ef8e8(struct Unkov002_020ef8e8Z *a0, s32 a1) {
+    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1) != 0) {
         if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
             a0->mUnk_850 = a0->mUnk_850 & ~2;
         }

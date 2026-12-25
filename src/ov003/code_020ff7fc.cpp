@@ -904,7 +904,7 @@ void CCommuCapturePlayer::func_v7(s32 a1) {}
 
 void CCommuCapturePlayer::func_v9(s32 a1) {}
 
-void CCommuCapturePlayer::func_v14() {}
+void CCommuCapturePlayer::func_v14(struct Unkov003_020e2ec4U *a1) {}
 
 CSkyScene::CSkyScene() {}
 

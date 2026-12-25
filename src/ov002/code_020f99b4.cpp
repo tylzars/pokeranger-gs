@@ -1460,7 +1460,7 @@ void CFieldPokemon::func_v37(struct Unkov002_020f9f3cB *a1, s32 a2) {
     a0->mUnk_800 = (s32) (v1 >> 12);
 }
 
-void CFieldPokemon::func_v35() {
+void CFieldPokemon::func_v35(s32 a1) {
     func_v6();
 }
 

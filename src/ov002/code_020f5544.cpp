@@ -492,7 +492,7 @@ s32 func_ov002_020f5670(struct Unkov002_020f5670 *a0, s32 a1) {
     return ((UnkVirtuals *) a0)->func_v7();
 }
 
-s32 CFieldTargetObjectTreasureEffect::func_v30() {
+s32 CFieldTargetObjectTreasureEffect::func_v30(s32 a1) {
     return 0;
 }
 
@@ -1078,10 +1078,10 @@ CFieldTargetObjectTreasureEffect::~CFieldTargetObjectTreasureEffect() {}
 
 CFieldTargetObjectFallIcicle::CFieldTargetObjectFallIcicle() : mUnk_924(0) {}
 
-s32 func_ov002_020f5808(struct Unkov002_020f5808Z *a0) {
+s32 func_ov002_020f5808(struct Unkov002_020f5808Z *a0, s32 a1) {
     s32 v1;
 
-    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30();
+    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1);
     if (v1 == 0) {
         return v1;
     }
@@ -1430,10 +1430,10 @@ CFieldTargetObjectFallIcicle::~CFieldTargetObjectFallIcicle() {}
 
 CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mUnk_924(0), mUnk_928(0) {}
 
-s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0) {
+s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0, s32 a1) {
     s32 v1;
 
-    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30();
+    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1);
     if (v1 == 0) {
         return v1;
     }

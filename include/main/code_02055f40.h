@@ -110,8 +110,8 @@ public:
     virtual void func_v20(struct Unk02010a20T *a1);
     virtual void func_v36(s32 a1);
     virtual s32 func_v38();
-    virtual void func_v48();
-    virtual void func_v49();
+    virtual void func_v48(s32 a1);
+    virtual void func_v49(s32 a1, s32 a2);
     virtual void func_v50(s32 a);
     virtual void func_v51(s32 a);
 

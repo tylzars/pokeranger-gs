@@ -185,7 +185,7 @@ struct Unkov002_020edc20_3 {
 
 s32 func_ov002_020f1914(struct Unkov002_020edc20_3 *a0, s32 a1) {
     func_ov002_020f1cb8((struct Unkov002_020ee290Y *) a0);
-    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30() != 0) {
+    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1) != 0) {
         func_ov002_020ee218(a0, 0);
         if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
             a0->mUnk_830 = a0->mUnk_830 & ~2;

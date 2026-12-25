@@ -106,7 +106,7 @@ public:
     virtual void func_v5(s32 a1, s32 a2, s32 a3);
     virtual void func_v6(s32 a1, void *a2);
     virtual void func_v7(s32 a1, s32 a2);
-    virtual void func_v8();
+    virtual void func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual s32 func_v9();
     virtual void func_v10();
     virtual void func_v11(s32 a1, s32 a2);

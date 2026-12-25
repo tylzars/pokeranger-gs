@@ -387,7 +387,7 @@ public:
     virtual void func_v5(CFieldContext *a1);
     virtual void func_v0(CFieldActor *a1, s32 a2);
     virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7);
-    virtual void func_v35();
+    virtual void func_v35(s32 a1);
     virtual void func_v36(s32 a1);
     virtual void func_v37(struct Unkov002_020f9f3cB *a1, s32 a2);
     virtual s32 func_v38();

@@ -5,6 +5,7 @@
 #include "ov002/code_0211b408.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+struct Unkov003_020d11d4B;
 struct Unkov003_0211df3c_4;
 struct Unk01ff8050B;
 struct Unk02012f04;
@@ -73,9 +74,9 @@ class CCaptureCommandManage : public CCaptureCommandManageData {
 public:
     CCaptureCommandManage();
     virtual ~CCaptureCommandManage();
-    virtual void func_v2();
+    virtual void func_v2(struct Unkov003_020d11d4B *a1);
     virtual void func_v3(void *a1, s32 a2);
-    virtual void func_v4();
+    virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5, u8 a6);
     virtual void func_v5(s32 a1, s32 a2, s32 a3, u16 a4);
 
     void func_ov003_020d0c58();

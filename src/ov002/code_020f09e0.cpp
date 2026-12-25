@@ -889,9 +889,9 @@ CFieldTargetObjectFallRockPlayer::~CFieldTargetObjectFallRockPlayer() {}
 
 CFieldTargetObjectStayRock::CFieldTargetObjectStayRock() {}
 
-s32 CFieldTargetObjectStayRock::func_v30() {
+s32 CFieldTargetObjectStayRock::func_v30(s32 a1) {
     void *a0 = (void *) this;
-    ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30();
+    ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1);
 }
 
 void func_ov002_020f10c0(void) {}
@@ -1185,8 +1185,8 @@ CFieldTargetObjectStayRockExplosion::~CFieldTargetObjectStayRockExplosion() {}
 
 CFieldTargetObjectClumbleFloor::CFieldTargetObjectClumbleFloor() : mUnk_924(0) {}
 
-void func_ov002_020f161c(void *a0) {
-    ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30();
+void func_ov002_020f161c(void *a0, s32 a1) {
+    ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1);
 }
 
 void func_ov002_020f1628(void) {}

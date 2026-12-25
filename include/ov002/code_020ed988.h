@@ -42,7 +42,7 @@ public:
     virtual void func_v9(s32 a1, s32 a2);
     virtual void func_v10(struct Unk020031ac *a1);
     virtual void func_v29(s32 a1);
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual void func_v31(s32 a1, s32 a2, s32 a3);
     virtual void func_v32(s32 a1, s32 a2, s32 a3, s32 a4);
     virtual s32 func_v33(s32 a1);

@@ -13,7 +13,7 @@ public:
     CFieldTargetObjectTreasureEffect();
     virtual ~CFieldTargetObjectTreasureEffect();
     virtual void func_v2(s32 a1);
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual s32 func_v33(s32 a1);
     virtual s32 func_v34(s32 a1);
     virtual s32 func_v35(s32 a1);
@@ -27,7 +27,7 @@ public:
     CFieldTargetObjectFallIcicle();
     virtual ~CFieldTargetObjectFallIcicle();
     virtual void func_v3();
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
@@ -42,7 +42,7 @@ public:
     CFieldTargetObjectFallVertical();
     virtual ~CFieldTargetObjectFallVertical();
     virtual void func_v3();
-    virtual s32 func_v30();
+    virtual s32 func_v30(s32 a1);
     virtual void func_v39();
     virtual void func_v40();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -80,8 +80,8 @@ struct Unkov002_020f61b8Z {
 s32 func_ov002_020f5544(struct Unkov002_020f489c *a0);
 void func_ov002_020f5760(void);
 void func_ov002_020f5764(void);
-s32 func_ov002_020f5808(struct Unkov002_020f5808Z *a0);
+s32 func_ov002_020f5808(struct Unkov002_020f5808Z *a0, s32 a1);
 void func_ov002_020f5830(void);
-s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0);
+s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0, s32 a1);
 void func_ov002_020f5d04(void);
 s32 func_ov002_020f61b8(struct Unkov002_020f61b8Z *a0, s32 a1);
