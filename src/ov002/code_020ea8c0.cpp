@@ -224,8 +224,8 @@ void UnkStruct_0210b420::func_ov002_020eab28(struct Unk020031ac *a1) {
 
         for (j = 0; j < 8; j++) {
             k = (i << 3) + j;
-            s32 y = r * data_0209cb44[(a >> 4) * 2];
-            s32 x = r * data_0209cb44[(a >> 4) * 2 + 1];
+            s32 y = r * FX_SinCosTable_[(a >> 4) * 2];
+            s32 x = r * FX_SinCosTable_[(a >> 4) * 2 + 1];
 
             v[k].mUnk_00 = x;
             v[k].mUnk_04 = y;
@@ -362,8 +362,8 @@ s32 func_ov002_020eaec8(s32 a0, struct Unkov002_020eaec8Z *a1, struct Unkov002_0
         dx = a2->mUnk_00 - cur.mUnk_00;
         dy = a2->mUnk_04 - cur.mUnk_04;
         s32 i = FX_Atan2Idx(dy, dx) >> 4 << 1;
-        sx = (*(struct Unkov002_020eaec8V *) &data_0209cb44).mUnk_02[i] << 4;
-        sy = (*(struct Unkov002_020eaec8V *) &data_0209cb44).mUnk_00[i] << 4;
+        sx = (*(struct Unkov002_020eaec8V *) &FX_SinCosTable_).mUnk_02[i] << 4;
+        sy = (*(struct Unkov002_020eaec8V *) &FX_SinCosTable_).mUnk_00[i] << 4;
         if (func_02003228(sx) > func_02003228(dx)) {
             sx = dx;
         }

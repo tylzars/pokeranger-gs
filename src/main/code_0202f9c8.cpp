@@ -213,7 +213,7 @@ void CEnvEfParamPrim::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         v9 = v3 >> 0xc;
         if (mUnk_f8 == 1) {
             v10 = mUnk_104 >> 4 << 1;
-            G3_RotZ(data_0209cb44[v10], data_0209cb44[v10 + 1]);
+            G3_RotZ(FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
         }
         *(volatile s32 *) 0x4000470 = -v8;
         *(volatile s32 *) 0x4000470 = -v9;
@@ -277,8 +277,8 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
     }
     mUnk_a8.mUnk_14 = v2;
     v1 = a1->mUnk_18;
-    v4 = data_0209cb44[(mUnk_11c >> 4) * 2 + 1];
-    v5 = data_0209cb44[(mUnk_11c >> 4) * 2];
+    v4 = FX_SinCosTable_[(mUnk_11c >> 4) * 2 + 1];
+    v5 = FX_SinCosTable_[(mUnk_11c >> 4) * 2];
     mUnk_144 = MUL_FIXED12_ROUNDED(v1, v4);
     mUnk_148 = MUL_FIXED12_ROUNDED(v1, v5);
     CEnvEffectBase::func_v18(1, -1);

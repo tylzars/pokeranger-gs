@@ -9,7 +9,7 @@
 #include "main/code_02012fe8.h"
 #include "ov002/code_020ed988.h"
 
-// non-matching: regs: 15 words (first +0xb0): the call result and the first quotient swap r5 and r6
+// non-matching: regs
 s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0Y *a1, s32 a2, s32 a3,
                         struct Unkov002_020f80d0X *a4, struct Unk0200327cD *a5, s32 *a6) {
     struct Unkov002_020f83c4D *v1;
@@ -242,8 +242,8 @@ struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, stru
                 s32 dx = q1->mUnk_00 - q0->mUnk_00;
                 s32 dy = q1->mUnk_02 - q0->mUnk_02;
                 s32 idx = FX_Atan2Idx(dy, dx) >> 4;
-                s32 sn = data_0209cb44[idx * 2];
-                s32 c = -data_0209cb44[idx * 2 + 1];
+                s32 sn = FX_SinCosTable_[idx * 2];
+                s32 c = -FX_SinCosTable_[idx * 2 + 1];
                 s32 dot = q0->mUnk_00 * sn + q0->mUnk_02 * c;
                 s32 len = FX_Sqrt(dx * dx + dy * dy << 0xc);
                 struct Unkov002_020f8694V *e = &a0->mUnk_0c[i];

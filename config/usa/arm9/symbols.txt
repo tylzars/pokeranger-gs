@@ -4936,14 +4936,7 @@ data_0209ca20 kind:data(any) addr:0x0209ca20
 data_0209ca40 kind:data(any) addr:0x0209ca40
 data_0209ca80 kind:data(any) addr:0x0209ca80
 data_0209ca90 kind:data(any) addr:0x0209ca90
-data_0209cb44 kind:data(any) addr:0x0209cb44
-data_0209cc44 kind:data(any) addr:0x0209cc44
-data_0209d544 kind:data(any) addr:0x0209d544
-data_0209db44 kind:data(any) addr:0x0209db44
-data_0209dc44 kind:data(any) addr:0x0209dc44
-data_0209df44 kind:data(any) addr:0x0209df44
-data_020a0344 kind:data(any) addr:0x020a0344
-data_020a0744 kind:data(any) addr:0x020a0744
+FX_SinCosTable_ kind:data(any) addr:0x0209cb44
 data_020a0b44 kind:data(any) addr:0x020a0b44
 FX_AtanIdxTable_ kind:data(any) addr:0x020a0c48
 data_020a0d4c kind:data(any) addr:0x020a0d4c

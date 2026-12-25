@@ -19,8 +19,8 @@
 static inline void func_02051c24_inline(CActorEffect *a0, const u16 &a1) {
     if (a0->mUnk_240 != 0) {
         a0->mUnk_148.mUnk_22 = a1 - 0x4000;
-        a0->mUnk_148.mUnk_24 = data_0209cb44[(a0->mUnk_148.mUnk_22 >> 4) * 2];
-        a0->mUnk_148.mUnk_28 = data_0209cb44[(a0->mUnk_148.mUnk_22 >> 4) * 2 + 1];
+        a0->mUnk_148.mUnk_24 = FX_SinCosTable_[(a0->mUnk_148.mUnk_22 >> 4) * 2];
+        a0->mUnk_148.mUnk_28 = FX_SinCosTable_[(a0->mUnk_148.mUnk_22 >> 4) * 2 + 1];
     } else {
         func_02010968(a0, a1);
     }
@@ -457,8 +457,8 @@ void CLineBase::func_v4(s32 a1, s32 a2) {
     p2->mUnk_0c = a2;
     v7 = FX_Atan2Idx(a2 - p2->mUnk_04, p2->mUnk_08 - p2->mUnk_00) >> 4;
     p1 = &mUnk_24[v5];
-    p1->mUnk_00 = data_0209cb44[v7 << 1];
-    p1->mUnk_04 = data_0209cb44[(v7 << 1) + 1];
+    p1->mUnk_00 = FX_SinCosTable_[v7 << 1];
+    p1->mUnk_04 = FX_SinCosTable_[(v7 << 1) + 1];
 }
 
 void func_0205282c(CLineBase *a0, s32 a1) {

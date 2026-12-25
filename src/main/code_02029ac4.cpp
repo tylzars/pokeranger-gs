@@ -861,10 +861,10 @@ void func_0202a830(struct Unk0202a830Z *a0, struct Unk0202a830Y *a1, struct Unk0
     v2 = 0;
     do {
         v3 = (u16) (a1->mUnk_06 + data_0209bcf0[(u32) a1->mUnk_00 >> 1].mUnk_00[v2]) >> 4 << 1;
-        v4 = (*(struct Unk0202a830U *) &data_0209cb44).mUnk_02[v3];
+        v4 = (*(struct Unk0202a830U *) &FX_SinCosTable_).mUnk_02[v3];
         v5 = v1 << 0xc;
         a2->mUnk_00[v2].mUnk_00 = ((s32) (((s64) v4 * v5 + 0x800) >> 12) >> 0xc) + 0x80;
-        v6 = (*(struct Unk0202a830U *) &data_0209cb44).mUnk_00[v3];
+        v6 = (*(struct Unk0202a830U *) &FX_SinCosTable_).mUnk_00[v3];
         v7 = v1 - 0x18 << 0xc;
         a2->mUnk_00[v2].mUnk_02 = ((s32) (((s64) v6 * v7 + 0x800) >> 12) >> 0xc) + 0x60;
         a2->mUnk_10 = a1->mUnk_0e;
@@ -1024,11 +1024,6 @@ struct Unk0202ab78X {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk0202ab78W {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-};
-
 void func_0202ab78(s32 a0, struct Unk0202ab78Z *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -1039,13 +1034,12 @@ void func_0202ab78(s32 a0, struct Unk0202ab78Z *a1) {
 
     v1 = a1->mUnk_18;
     v2 = a1->mUnk_14 >> 4 << 1;
-    v3 = ((s16 *) &data_0209cb44)[v2];
+    v3 = ((s16 *) &FX_SinCosTable_)[v2];
     sp30.mUnk_00 = (s32) (((s64) v1 * v3 + 0x800) >> 12) + 0x80000;
     sp30.mUnk_04 = 0;
-    sp30.mUnk_08 = (s32) (((s64) v1 * (((s16 *) &data_0209cb44)[v2 + 1]) + 0x800) >> 12) + 0x58000;
+    sp30.mUnk_08 = (s32) (((s64) v1 * (((s16 *) &FX_SinCosTable_)[v2 + 1]) + 0x800) >> 12) + 0x58000;
     ((s32(*)(...)) MTX_Identity43_)(sp0);
-    ((s32(*)(...)) MTX_RotX43_)(sp0, (*(struct Unk0202ab78W *) &data_020a0344).mUnk_00,
-                                (*(struct Unk0202ab78W *) &data_020a0344).mUnk_02);
+    ((s32(*)(...)) MTX_RotX43_)(sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
     MTX_MultVec43((const Vec3 *) &sp30, (const MtxFx43 *) sp0, (Vec3 *) &sp3c);
     a1->mUnk_1c = sp3c.mUnk_00 >> 0xc;
     a1->mUnk_20 = sp3c.mUnk_08 >> 0xc;
@@ -1306,8 +1300,8 @@ void func_0202b048(struct Unk0202b048 *a0) {
     v2 = 0x80000;
     v3 = 0x40000;
     for (; i < 48; i++) {
-        s32 v6 = data_0209cb44[v1 * 2];
-        s32 v7 = data_0209cb44[v1 * 2 + 1];
+        s32 v6 = FX_SinCosTable_[v1 * 2];
+        s32 v7 = FX_SinCosTable_[v1 * 2 + 1];
         s32 v4;
         s32 v5;
         if (i % 2 == 0) {

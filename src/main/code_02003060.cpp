@@ -125,9 +125,9 @@ s32 func_020031e4(struct Unk020031e4Z *a0) {
     s32 v1;
 
     v1 = FX_Atan2Idx(a0->mUnk_04, a0->mUnk_00) >> 4 << 1;
-    a0->mUnk_00 = data_0209cb44[v1 + 1];
-    a0->mUnk_04 = data_0209cb44[v1];
-    return data_0209cb44[v1];
+    a0->mUnk_00 = FX_SinCosTable_[v1 + 1];
+    a0->mUnk_04 = FX_SinCosTable_[v1];
+    return FX_SinCosTable_[v1];
 }
 
 s32 func_02003228(s32 a0) {
@@ -333,9 +333,9 @@ s32 func_020034b0(struct Unk020034b0Z *a0, struct Unk020034b0Y *a1, struct Unk02
     v4 = a1->mUnk_08;
     v5 = a1->mUnk_0c;
     v6 = v4 / 2;
-    v7 = data_0209cb44[v3 + 1];
+    v7 = FX_SinCosTable_[v3 + 1];
     v8 = v5 / 2;
-    v9 = data_0209cb44[v3];
+    v9 = FX_SinCosTable_[v3];
     v10 = (s64) v8 * v9;
     v11 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
     v12 = (s32) ((v10 + 0x800) >> 12);
@@ -589,7 +589,7 @@ struct Unk02003be4Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: order: 2 words differ (first +0xa0)
+// non-matching: order
 s32 func_02003be4(void *a0, struct Unk02003a90_2 *a1) {
     s32 v2;
     s32 v3;

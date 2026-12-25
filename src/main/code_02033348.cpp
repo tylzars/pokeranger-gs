@@ -594,8 +594,8 @@ void CEnvEffectPrimTri::func_v27() {
     }
     v3 = a0->mUnk_118;
     v4 = a0->mUnk_114 >> 4 << 1;
-    v5 = data_0209cb44[v4 + 1];
-    v6 = data_0209cb44[v4];
+    v5 = FX_SinCosTable_[v4 + 1];
+    v6 = FX_SinCosTable_[v4];
     v7 = &a0->mUnk_124;
     v8 = (s32) (((s64) v3 * v5 + 0x800) >> 12);
     v9 = (s32) (((s64) v3 * v6 + 0x800) >> 12);

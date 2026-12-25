@@ -39,7 +39,7 @@ void CDoubleScreenObject::func_ov025_020d1a34() {
     Unk020031ac v1 = *func_v11();
 
     mUnk_5e0 += mUnk_5e2;
-    v1.mUnk_00 = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_5d8, data_0209cb44[(mUnk_5e0 >> 4) * 2]);
+    v1.mUnk_00 = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_5d8, FX_SinCosTable_[(mUnk_5e0 >> 4) * 2]);
     v1.mUnk_04 += mUnk_1dc;
     mUnk_b0.func_ov025_020d1a34_inline(&v1);
 }
@@ -75,8 +75,8 @@ void func_ov025_020d1ad0(struct Unkov025_020d1ad0Y *a0) {
         a0->mUnk_1d4 = 1;
     } else {
         s32 v8 = FX_Atan2Idx(d.mUnk_04, d.mUnk_00) >> 4 << 1;
-        pos.mUnk_00 += (s32) (((s64) a0->mUnk_1dc * ((s16 *) &data_0209cb44)[v8 + 1] + 0x800) >> 12);
-        pos.mUnk_04 += (s32) (((s64) a0->mUnk_1dc * ((s16 *) &data_0209cb44)[v8] + 0x800) >> 12);
+        pos.mUnk_00 += (s32) (((s64) a0->mUnk_1dc * ((s16 *) &FX_SinCosTable_)[v8 + 1] + 0x800) >> 12);
+        pos.mUnk_04 += (s32) (((s64) a0->mUnk_1dc * ((s16 *) &FX_SinCosTable_)[v8] + 0x800) >> 12);
     }
     ((UnkVirtuals *) a0)->func_v10(&pos);
 }

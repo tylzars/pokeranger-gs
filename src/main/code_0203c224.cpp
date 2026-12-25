@@ -239,10 +239,10 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v7->mUnk_06 = 0x3c;
         v10 = data_020c20bc_inline(15);
         v7->mUnk_04 = v10;
-        v7->mUnk_1c = (data_0209cb44[(v6 >> 4 << 1)]);
-        v7->mUnk_20 = (data_0209cb44[(v6 >> 4 << 1) + 1]);
-        v7->mUnk_24 = -((data_0209cb44[(v6 >> 4 << 1)]) << 3);
-        v7->mUnk_28 = (data_0209cb44[(v6 >> 4 << 1) + 1]) << 3;
+        v7->mUnk_1c = (FX_SinCosTable_[(v6 >> 4 << 1)]);
+        v7->mUnk_20 = (FX_SinCosTable_[(v6 >> 4 << 1) + 1]);
+        v7->mUnk_24 = -((FX_SinCosTable_[(v6 >> 4 << 1)]) << 3);
+        v7->mUnk_28 = (FX_SinCosTable_[(v6 >> 4 << 1) + 1]) << 3;
         v7->mUnk_2c = 0;
         v7->mUnk_30 = 0;
         v7->mUnk_08 = a3 + v8 % 8;

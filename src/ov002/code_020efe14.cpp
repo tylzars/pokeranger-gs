@@ -75,9 +75,9 @@ void func_ov002_020eff08(struct Unkov002_020f0024Y *a0, struct Unkov002_020f0024
     v5 = *(u16 *) ((u8 *) a0 + 0x924);
     v6 = v5 * 65535;
     *(u16 *) ((u8 *) a0 + 0x16a) = v6 / 0x168;
-    *(s32 *) ((u8 *) a0 + 0x16c) = *(s16 *) ((u8 *) data_0209cb44 + (*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 2));
+    *(s32 *) ((u8 *) a0 + 0x16c) = *(s16 *) ((u8 *) FX_SinCosTable_ + (*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 2));
     *(s32 *) ((u8 *) a0 + 0x170) =
-        *(s16 *) ((u8 *) data_0209cb44 + ((*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1 << 1));
+        *(s16 *) ((u8 *) FX_SinCosTable_ + ((*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1 << 1));
     if (func_ov002_020f0024((struct Unkov002_020f0024Y_2 *) a0, (struct Unkov002_020f0024X_2 **) a1) == 0) {
         return;
     }
@@ -185,8 +185,8 @@ s32 func_ov002_020f0024(struct Unkov002_020f0024Y_2 *a0, struct Unkov002_020f002
     sp24.mUnk_04 = v9;
     v7->mUnk_08 = 0;
     sp24.mUnk_00 = v8;
-    MTX_RotZ33_(sp30, ((s16 *) &data_0209cb44)[(u16) (((v3 << 0x10) - v3) / 0x168) >> 4 << 1],
-                ((s16 *) &data_0209cb44)[((u16) (((v3 << 0x10) - v3) / 0x168) >> 4 << 1) + 1]);
+    MTX_RotZ33_(sp30, ((s16 *) &FX_SinCosTable_)[(u16) (((v3 << 0x10) - v3) / 0x168) >> 4 << 1],
+                ((s16 *) &FX_SinCosTable_)[((u16) (((v3 << 0x10) - v3) / 0x168) >> 4 << 1) + 1]);
     MTX_MultVec33((const Vec3 *) &sp24, (const MtxFx33 *) sp30, (Vec3 *) &sp18);
     v10 = sp18.mUnk_00;
     v11 = 0;
@@ -224,7 +224,7 @@ s32 func_ov002_020f0024(struct Unkov002_020f0024Y_2 *a0, struct Unkov002_020f002
         spc.mUnk_08 = 0;
     }
     v17 = a0->mUnk_16a >> 4 << 1;
-    MTX_RotZ33_(sp30, ((s16 *) &data_0209cb44)[v17], ((s16 *) &data_0209cb44)[v17 + 1]);
+    MTX_RotZ33_(sp30, ((s16 *) &FX_SinCosTable_)[v17], ((s16 *) &FX_SinCosTable_)[v17 + 1]);
     MTX_MultVec33((const Vec3 *) &spc, (const MtxFx33 *) sp30, (Vec3 *) &sp18);
     if (((UnkVirtuals *) v1)->func_v34(sp18.mUnk_00, sp18.mUnk_04, 0x14, 3, 0x1e, 0x10) != 0) {
         func_ov002_020ee218(a0, 0x1d);

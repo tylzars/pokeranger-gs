@@ -45,10 +45,10 @@ void CCaptureDeltaChargePoint::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     *(volatile s32 *) 0x40004a4 = 0x1f1f00c0;
     v1 = a1;
     v2 = mUnk_1c >> 4 << 1;
-    G3_RotZ(data_0209cb44[v2], data_0209cb44[v2 + 1]);
+    G3_RotZ(FX_SinCosTable_[v2], FX_SinCosTable_[v2 + 1]);
     v3 = 0;
-    v4 = data_0209df44.mUnk_c0;
-    v5 = data_0209df44.mUnk_c2;
+    v4 = SIN_OF_ANGLE(0x5300);
+    v5 = COS_OF_ANGLE(0x5300);
     do {
         *(volatile s32 *) 0x4000500 = 0;
         *(volatile s32 *) 0x4000480 = 0x7fff;

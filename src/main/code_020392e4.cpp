@@ -63,10 +63,10 @@ void func_020392e4(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_04 = a1->mUnk_0c;
         v18 = a1->mUnk_46 >> 4 << 1;
         v19 = a1->mUnk_54;
-        v20 = data_0209cb44[v18];
+        v20 = FX_SinCosTable_[v18];
         a1->mUnk_10 = (s32) (((s64) v19 * v20 + 0x800) >> 12);
         v21 = a1->mUnk_54;
-        v22 = data_0209cb44[v18 + 1];
+        v22 = FX_SinCosTable_[v18 + 1];
         a1->mUnk_14 = (s32) (((s64) v21 * v22 + 0x800) >> 12);
         func_02037c78_inline((Unk020031ac *) &a2->mUnk_38, a1, *(Unk020031ac *) &a1->mUnk_10, a1->mUnk_3c);
         v30 = a1->mUnk_10;
@@ -128,10 +128,10 @@ void func_0203966c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_00 = a1->mUnk_08;
         a1->mUnk_04 = a1->mUnk_0c;
         v11 = a1->mUnk_46 >> 4 << 1;
-        v12 = data_0209cb44[v11];
+        v12 = FX_SinCosTable_[v11];
         v13 = a1->mUnk_54;
         a1->mUnk_10 = (s32) (((s64) v13 * v12 + 0x800) >> 12);
-        v14 = data_0209cb44[v11 + 1];
+        v14 = FX_SinCosTable_[v11 + 1];
         v15 = a1->mUnk_54;
         a1->mUnk_14 = (s32) (((s64) v15 * v14 + 0x800) >> 12);
         v16 = a1->mUnk_60;
@@ -139,8 +139,8 @@ void func_0203966c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         v17 = a1->mUnk_60;
         a1->mUnk_1c = (s32) (((s64) v17 * v14 + 0x800) >> 12);
         v18 = (u16) -a1->mUnk_46 >> 4 << 1;
-        v19 = data_0209cb44[v18 + 1];
-        a2->mUnk_30 = data_0209cb44[v18];
+        v19 = FX_SinCosTable_[v18 + 1];
+        a2->mUnk_30 = FX_SinCosTable_[v18];
         a2->mUnk_34 = v19;
         func_02030ad0(a0->mUnk_104, (struct Unk02030ad0B *) a2->mUnk_98, 0);
         func_020305c4(a0->mUnk_114, (struct Unk020305c4B *) a2->mUnk_58);
@@ -348,7 +348,8 @@ static inline void func_02039924_inline(Unk020031ac &e, Unk020031ac a, s32 b) {
     d.z = a.mUnk_04;
     MTX_Identity43_(&m);
     b <<= 0xc;
-    MTX_RotX43_((u8 *) &m, data_0209cb44[DEG_TO_ANGLE(b) >> 4 << 1], data_0209cb44[(DEG_TO_ANGLE(b) >> 4 << 1) + 1]);
+    MTX_RotX43_((u8 *) &m, FX_SinCosTable_[DEG_TO_ANGLE(b) >> 4 << 1],
+                FX_SinCosTable_[(DEG_TO_ANGLE(b) >> 4 << 1) + 1]);
     MTX_MultVec43(&d, &m, &c);
     e.mUnk_00 = c.x;
     e.mUnk_04 = c.z;
@@ -358,8 +359,8 @@ static inline void func_02039924_inline(Unk020031ac &e, Unk020031ac a, s32 b) {
 void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020392e4X *a2) {
     u16 ia = a1->mUnk_46;
     s32 idx = ia >> 4;
-    s32 sin = data_0209cb44[idx * 2];
-    s32 cos = data_0209cb44[idx * 2 + 1];
+    s32 sin = FX_SinCosTable_[idx * 2];
+    s32 cos = FX_SinCosTable_[idx * 2 + 1];
     s32 w = a1->mUnk_54;
     a1->mUnk_10 = MUL_FIXED12_ROUNDED(w, sin);
     w = a1->mUnk_54;
@@ -380,7 +381,8 @@ void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     src.z = pz;
     MTX_Identity43_(mtx);
     angle <<= 0xc;
-    MTX_RotX43_(mtx, data_0209cb44[DEG_TO_ANGLE(angle) >> 4 << 1], data_0209cb44[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
+    MTX_RotX43_(mtx, FX_SinCosTable_[DEG_TO_ANGLE(angle) >> 4 << 1],
+                FX_SinCosTable_[(DEG_TO_ANGLE(angle) >> 4 << 1) + 1]);
     struct Vec3 *ps = &src;
     MTX_MultVec43(ps, (MtxFx43 *) mtx, &dst);
     s32 x, z, bx, by, ax, ay;
@@ -445,8 +447,8 @@ void func_02039c6c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
 
     v1 = a1->mUnk_46 >> 4 << 1;
     v2 = a1->mUnk_54;
-    v3 = data_0209cb44[v1];
-    v4 = data_0209cb44[v1 + 1];
+    v3 = FX_SinCosTable_[v1];
+    v4 = FX_SinCosTable_[v1 + 1];
     a1->mUnk_10 = (s32) (((s64) v2 * v3 + 0x800) >> 12);
     v5 = a1->mUnk_54;
     a1->mUnk_14 = MUL_FIXED12_ROUNDED(v5, v4);

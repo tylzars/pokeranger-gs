@@ -157,7 +157,7 @@ struct Unkov003_020f5114Y {
     /* 0a */ u16 mUnk_0a;
 };
 
-// non-matching: regs: and r3, r2, #128 and str r3 vs and r2, r2, #128 and str r2 (+0x88)
+// non-matching: regs
 void func_ov003_020f5114(struct Unkov003_020f508c *a0, s32 a1, s32 a2, s32 a3) {
     s32 v2;
     struct Unkov003_0211df3c_6 *v3;
@@ -319,10 +319,10 @@ void func_ov003_020f53b8(struct Unkov003_020f53b8X *a0, s32 a1, s32 a2) {
     s32 idx = a2 >> 4 << 1;
     sp0.mUnk_00 = a0->mUnk_08;
     sp0.mUnk_01 = 6;
-    v5 = data_0209cb44[idx + 1];
+    v5 = FX_SinCosTable_[idx + 1];
     v6 = MUL_FIXED12_ROUNDED(v5, t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11()) >> 0xc;
-    v7 =
-        MUL_FIXED12_ROUNDED(data_0209cb44[idx], t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) >> 0xc;
+    v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[idx], t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) >>
+         0xc;
     sp0.mUnk_04 = v6;
     sp0.mUnk_0a = a1;
     sp0.mUnk_06 = v7;
@@ -631,10 +631,10 @@ void func_ov003_020f59f0(struct Unkov003_020f59f0X *a0, s32 a1, s32 a2, s32 a3) 
     s32 idx = a2 >> 4 << 1;
     sp0.mUnk_00 = a0->mUnk_08;
     sp0.mUnk_01 = 7;
-    v5 = data_0209cb44[idx + 1];
+    v5 = FX_SinCosTable_[idx + 1];
     v6 = MUL_FIXED12_ROUNDED(v5, t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11()) >> 0xc;
-    v7 =
-        MUL_FIXED12_ROUNDED(data_0209cb44[idx], t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) >> 0xc;
+    v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[idx], t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) >>
+         0xc;
     sp0.mUnk_04 = v6;
     sp0.mUnk_0a = a1;
     sp0.mUnk_06 = v7;
@@ -682,10 +682,10 @@ void func_ov003_020f5b08(struct Unkov003_020f5b08Y *a0, s32 a1, s32 a2, s32 a3, 
     s32 idx = a2 >> 4 << 1;
     sp0.mUnk_00 = a0->mUnk_08;
     sp0.mUnk_01 = 7;
-    v5 = data_0209cb44[idx + 1];
+    v5 = FX_SinCosTable_[idx + 1];
     v6 = MUL_FIXED12_ROUNDED(v5, t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11()) >> 0xc;
-    v7 =
-        MUL_FIXED12_ROUNDED(data_0209cb44[idx], t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) >> 0xc;
+    v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[idx], t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) >>
+         0xc;
     sp0.mUnk_04 = v6;
     sp0.mUnk_0a = a1;
     sp0.mUnk_06 = v7;
@@ -911,10 +911,10 @@ void func_ov003_020f5fa4(struct Unkov003_020f5fa4X *a0, s32 a1, s32 a2, s32 a3) 
     s32 idx = a2 >> 4 << 1;
     sp0.mUnk_00 = a0->mUnk_08;
     sp0.mUnk_01 = 0xa;
-    v5 = data_0209cb44[idx + 1];
+    v5 = FX_SinCosTable_[idx + 1];
     v6 = MUL_FIXED12_ROUNDED(v5, t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11()) >> 0xc;
-    v7 =
-        MUL_FIXED12_ROUNDED(data_0209cb44[idx], t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) >> 0xc;
+    v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[idx], t * a1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) >>
+         0xc;
     sp0.mUnk_04 = v6;
     sp0.mUnk_0a = a1;
     sp0.mUnk_06 = v7;
@@ -1316,10 +1316,10 @@ void func_ov003_020f660c(struct Unkov003_020f660cX *a0, s32 a1, s32 a2, s32 a3) 
         v1 = v3->mUnk_20;
     }
     v5 = a3 * v1;
-    v7 = MUL_FIXED12_ROUNDED(data_0209cb44[(v4 << 1) + 1], a3 * v1) +
+    v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(v4 << 1) + 1], a3 * v1) +
              ((Unk020031ac *) ((UnkVirtuals *) a0)->func_v11())->mUnk_00 >>
          0xc;
-    s32 sin = data_0209cb44[v4 * 0x2];
+    s32 sin = FX_SinCosTable_[v4 * 0x2];
     v8 = MUL_FIXED12_ROUNDED(sin, a3 * v1) + *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) >> 0xc;
     sp0.mUnk_04 = v7;
     sp0.mUnk_0a = v1;

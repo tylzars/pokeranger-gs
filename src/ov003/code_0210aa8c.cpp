@@ -319,7 +319,6 @@ struct Unkov003_0210ad20T {
     /* 4d8 */ s32 mUnk_4d8;
 };
 
-
 void CSkyActorIcon::func_v0(s32 a1) {
     struct Unkov003_0210ad20T *a0 = (struct Unkov003_0210ad20T *) this;
     s32 v1;
@@ -358,16 +357,16 @@ void CSkyActorIcon::func_v0(s32 a1) {
     v14 = a0->mUnk_4bc;
     switch (v14) {
         case 0:
-            ((s32(*)(...)) ::func_ov003_0210af2c)(a0, a1);
+            ((s32(*)(...))::func_ov003_0210af2c)(a0, a1);
             break;
         case 1:
-            ((s32(*)(...)) ::func_ov003_0210afcc)(a0, a1);
+            ((s32(*)(...))::func_ov003_0210afcc)(a0, a1);
             break;
         case 2:
-            ((s32(*)(...)) ::func_ov003_0210b02c)(a0, a1);
+            ((s32(*)(...))::func_ov003_0210b02c)(a0, a1);
             break;
         case 3:
-            ((s32(*)(...)) ::func_ov003_0210b0e4)(a0, a1);
+            ((s32(*)(...))::func_ov003_0210b0e4)(a0, a1);
             break;
         case 4:
             func_ov003_0210b238(a1);
@@ -416,7 +415,7 @@ void func_ov003_0210af2c(struct Unkov003_0210af2c *a0) {
 
     v1 = a0->mUnk_4d8;
     v2 = v1 % 0x78;
-    s32 w = ((struct Unk0209cb44_10 *) &data_0209cb44)[(u16) (v2 << 0xa) >> 4].mUnk_00 << 1;
+    s32 w = ((struct Unk0209cb44_10 *) &FX_SinCosTable_)[(u16) (v2 << 0xa) >> 4].mUnk_00 << 1;
     v4 = a0->mUnk_4c4 - (u16) (v2 >> 3 << 0xc);
     s32 z = a0->mUnk_4c8;
     a0->mUnk_204 = a0->mUnk_4c0 + w;
@@ -462,7 +461,7 @@ void func_ov003_0210afcc(struct Unkov003_0210afcc *a0) {
     v1 = a0->mUnk_4d8;
     v2 = a0->mUnk_4c8;
     v3 = a0->mUnk_4c4 - (u16) (v1 >> 1 << 0xc);
-    a0->mUnk_204 = a0->mUnk_4c0 + (((struct Unk0209cb44_10 *) &data_0209cb44)[(u16) (v1 << 0xa) >> 4].mUnk_00 << 2);
+    a0->mUnk_204 = a0->mUnk_4c0 + (((struct Unk0209cb44_10 *) &FX_SinCosTable_)[(u16) (v1 << 0xa) >> 4].mUnk_00 << 2);
     a0->mUnk_208 = v3 - v2;
     v4 = a0->mUnk_4b4->mUnk_214;
     a0->mUnk_164 = v4;

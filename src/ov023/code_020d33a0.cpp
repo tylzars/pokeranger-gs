@@ -311,14 +311,14 @@ void func_ov023_020d3a60(struct Unkov023_020d3a60Z *a0) {
         a0->mUnk_1d4 = 1;
     }
     v3 = (u16) ((a0->mUnk_200 << 0xf) / a0->mUnk_1f4) >> 4 << 1;
-    v4 = data_0209cb44[v3 + 1];
+    v4 = FX_SinCosTable_[v3 + 1];
     v5 = a0->mUnk_714;
-    v6 = data_0209cb44[v3];
+    v6 = FX_SinCosTable_[v3];
     v7 = a0->mUnk_718;
     v8 = (s32) (((s64) v4 * v5 + 0x800) >> 12);
     v9 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
     v10 = FX_Atan2Idx(a0->mUnk_210 - a0->mUnk_208, a0->mUnk_20c - a0->mUnk_204) >> 4 << 1;
-    func_02070dfc(&sp0, data_0209cb44[v10], data_0209cb44[v10 + 1]);
+    func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
     v14 = a0->mUnk_204;
     v15 = a0->mUnk_208;
     v14 += (m3a60(sp0.mUnk_00, v8) + m3a60(sp0.mUnk_08, v9));
@@ -382,7 +382,7 @@ void CWaterEnemyObject::func_ov023_020d3bcc() {
     Unk020031ac v1 = *func_v11();
 
     mUnk_71c += mUnk_71e;
-    v1.mUnk_00 = mUnk_204 + MUL_FIXED12_ROUNDED(mUnk_714, data_0209cb44[(mUnk_71c >> 4) * 2]);
+    v1.mUnk_00 = mUnk_204 + MUL_FIXED12_ROUNDED(mUnk_714, FX_SinCosTable_[(mUnk_71c >> 4) * 2]);
     v1.mUnk_04 += mUnk_1f0;
     mUnk_b0.func_ov025_020d1a34_inline(&v1);
 }

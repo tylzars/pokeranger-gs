@@ -3655,7 +3655,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
 
             v3 = data_020bd32c.func_0205c3a4_inline()->mUnk_2e == -1 ? 0x64000 : 0x96000;
             v4 = v1->mUnk_124;
-            func_02070dfc((void *) &v5, data_0209cb44[(v4 >> 4) * 2], data_0209cb44[(v4 >> 4) * 2 + 1]);
+            func_02070dfc((void *) &v5, FX_SinCosTable_[(v4 >> 4) * 2], FX_SinCosTable_[(v4 >> 4) * 2 + 1]);
             v6.mUnk_00 = 0;
             v6.mUnk_04 = func_ov002_020fd168_inline2(&v5, v6.mUnk_00, v3);
             v7 = v1->func_v11();

@@ -87,9 +87,9 @@ void func_02067454(struct Unk02067730 *a0) {
 }
 
 s32 func_02067468(s32 *a0) {
-    return data_0209cb44[((u16) *a0 >> 4) * 2];
+    return FX_SinCosTable_[((u16) *a0 >> 4) * 2];
 }
 
 s32 func_0206748c(s32 *a0) {
-    return data_0209cb44[((u16) *a0 >> 4 << 1) + 1];
+    return FX_SinCosTable_[((u16) *a0 >> 4 << 1) + 1];
 }

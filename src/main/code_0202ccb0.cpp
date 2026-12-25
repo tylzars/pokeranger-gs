@@ -588,10 +588,10 @@ void CEnvEffectRain::func_v27(s32 a1) {
     p = mUnk_3dc;
     i = 0;
     if (i < mUnk_174) {
-        s16 c0 = data_0209cb44[(0x471c >> 4) * 2 + 1];
-        s16 s0 = data_0209cb44[(0x471c >> 4) * 2];
-        s16 s1 = data_0209cb44[(0x71c >> 4) * 2];
-        s16 c1 = data_0209cb44[(0x71c >> 4) * 2 + 1];
+        s16 c0 = FX_SinCosTable_[(0x471c >> 4) * 2 + 1];
+        s16 s0 = FX_SinCosTable_[(0x471c >> 4) * 2];
+        s16 s1 = FX_SinCosTable_[(0x71c >> 4) * 2];
+        s16 c1 = FX_SinCosTable_[(0x71c >> 4) * 2 + 1];
         for (; i < mUnk_174; i++, p++) {
             s32 r;
             p->mUnk_00 = data_020c20bc_inline(4) + 8;

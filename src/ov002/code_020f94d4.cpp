@@ -19,8 +19,8 @@ s32 func_ov002_020f94d4(s32 a0, struct Unkov002_020f94d4Z *a1, struct Unkov002_0
     b12.mUnk_04 = v1;
     if (func_ov002_020f95cc(a0, a1, &b12, a2, a3, a5, 0) != 0) {
         v2 = FX_Atan2Idx(a2->mUnk_04 - a1->mUnk_04, a2->mUnk_00 - a1->mUnk_00) >> 4 << 1;
-        v3 = data_0209cb44[v2 + 1];
-        v4 = data_0209cb44[v2];
+        v3 = FX_SinCosTable_[v2 + 1];
+        v4 = FX_SinCosTable_[v2];
         v5 = a4->mUnk_00;
         v6 = a4->mUnk_04;
         if ((s32) (((s64) v3 * v5 + 0x800) >> 12) + (s32) (((s64) v4 * v6 + 0x800) >> 12) < -4) {
@@ -34,8 +34,7 @@ s32 func_ov002_020f94d4(s32 a0, struct Unkov002_020f94d4Z *a1, struct Unkov002_0
     return 0;
 }
 
-// non-matching: size, frame: sub sp #20 vs #12; the ldr of a6 at +0x10 vs +0xe4; the ldr of a1 and a3 members before
-// the first smull vs after it; 32 bytes larger (0x1f8 vs 0x1d8)
+// non-matching: size, frame
 s32 func_ov002_020f95cc(s32 a0, struct Unkov002_020f94d4Z *a1, struct Unkov002_020f94d4V *a2,
                         struct Unkov002_020f94d4Y *a3, s32 a4, s32 a5, struct Unkov002_020f94d4W *a6) {
     s32 v1 = a2->mUnk_00;

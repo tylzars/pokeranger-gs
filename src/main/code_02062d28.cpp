@@ -70,7 +70,6 @@ struct Unk0209c8f0 {
     u8 mUnk_00[0x10];
 };
 
-
 s32 func_02062d28(struct Unk02062904 *a0, void **a1) {
     if (a1) {
         *a1 = 0;
@@ -87,7 +86,8 @@ s32 func_02062d28(struct Unk02062904 *a0, void **a1) {
             return 2;
         }
     } while (v1 != 1);
-    struct Unk0209c8f0 key = {0xa0, 0x24, 0x13, 0x96, 0xb1, 0xc9, 0x56, 0x74, 0xa2, 0x9b, 0x6d, 0x3f, 0x43, 0x87, 0x54, 0x20};
+    struct Unk0209c8f0 key = {0xa0, 0x24, 0x13, 0x96, 0xb1, 0xc9, 0x56, 0x74,
+                              0xa2, 0x9b, 0x6d, 0x3f, 0x43, 0x87, 0x54, 0x20};
     u8 work[1032];
     ((UnkStruct_02067d74 *) work)->func_02067d74((const u8 *) &key, 0x10);
     ((UnkStruct_02067d74 *) work)->func_02067e9c((u8 *) a0, 0x4000, (u8 *) a0);
@@ -1761,14 +1761,14 @@ void func_02063f00(struct Unk02063f00Z *a0) {
     v1 = a0->mUnk_280 + 1;
     a0->mUnk_280 = v1;
     v2 = (u16) ((v1 << 0xf) / a0->mUnk_284) >> 4 << 1;
-    v3 = data_0209cb44[v2 + 1];
+    v3 = FX_SinCosTable_[v2 + 1];
     v4 = a0->mUnk_278;
-    v5 = data_0209cb44[v2];
+    v5 = FX_SinCosTable_[v2];
     v6 = a0->mUnk_27c;
     v7 = (s32) (((s64) v3 * v4 + 0x800) >> 12);
     v8 = (s32) (((s64) v5 * v6 + 0x800) >> 12);
     v9 = FX_Atan2Idx(a0->mUnk_274 - a0->mUnk_26c, a0->mUnk_270 - a0->mUnk_268) >> 4 << 1;
-    func_02070dfc(&sp0, data_0209cb44[v9], data_0209cb44[v9 + 1]);
+    func_02070dfc(&sp0, FX_SinCosTable_[v9], FX_SinCosTable_[v9 + 1]);
     v10 = sp0.mUnk_00;
     v11 = sp0.mUnk_08;
     v12 = sp0.mUnk_04;
@@ -1880,8 +1880,8 @@ void func_02064154(struct Unk02064154Z *a0) {
     v2 = a0->mUnk_284;
     v3 = (u16) ((a0->mUnk_2b0 * (v2 - v1) + a0->mUnk_2b4 * v1) / v2) >> 4 << 1;
     v4 = a0->mUnk_278;
-    v5 = ((s16 *) &data_0209cb44)[v3];
-    v6 = ((s16 *) &data_0209cb44)[v3 + 1];
+    v5 = ((s16 *) &FX_SinCosTable_)[v3];
+    v6 = ((s16 *) &FX_SinCosTable_)[v3 + 1];
     a0->mUnk_b0 = 1;
     a0->mUnk_c4 = a0->mUnk_268 + (s32) (((s64) v6 * v4 + 0x800) >> 12);
     a0->mUnk_c8 = a0->mUnk_26c + (s32) ((v4 * (s64) v5 + 0x800) >> 12);
@@ -1946,9 +1946,9 @@ void func_02064210(struct Unk02064210Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     v1 = (u16) a2 >> 4;
     v2 = a0->mUnk_278;
     v3 = (Unk02064210X *) (((UnkVirtuals *) a0)->func_v11(v1));
-    v4 = ((s16 *) &data_0209cb44)[v1 << 1];
+    v4 = ((s16 *) &FX_SinCosTable_)[v1 << 1];
     v5 = v3->mUnk_04;
-    a0->mUnk_268 = v3->mUnk_00 - (s32) (((s64) ((s16 *) &data_0209cb44)[(v1 << 1) + 1] * v2 + 0x800) >> 12);
+    a0->mUnk_268 = v3->mUnk_00 - (s32) (((s64) ((s16 *) &FX_SinCosTable_)[(v1 << 1) + 1] * v2 + 0x800) >> 12);
     a0->mUnk_26c = v5 - (s32) (((s64) v4 * v2 + 0x800) >> 12);
     a0->mUnk_25c = 4;
     v6 = (Unk02064210W *) (((UnkVirtuals *) a0)->func_v11());

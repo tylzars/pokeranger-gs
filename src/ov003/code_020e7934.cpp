@@ -89,8 +89,8 @@ s32 CCaptureDeltaPolygon::func_v2(s32 a1, struct Unk020291bcB *a2) {
     v1 = mUnk_42 >> 4;
     *(volatile s32 *) 0x4000450 = 0;
     v2 = mUnk_10;
-    v3 = data_0209cb44[v1 << 1];
-    v4 = data_0209cb44[(v1 << 1) + 1];
+    v3 = FX_SinCosTable_[v1 << 1];
+    v4 = FX_SinCosTable_[(v1 << 1) + 1];
     *(volatile s32 *) 0x4000470 = mUnk_0c >> 0xc;
     *(volatile s32 *) 0x4000470 = v2 >> 0xc;
     *(volatile s32 *) 0x4000470 = a1 + 1;
@@ -169,8 +169,8 @@ s32 func_ov003_020e7b3c(CCaptureDeltaLine *a0, Unk020031ac *a1, Unk020031ac *a2)
     v1 = a2->mUnk_04;
     a0->mUnk_18 = v1;
     v2 = FX_Atan2Idx(v1 - a0->mUnk_10, a0->mUnk_14 - a0->mUnk_0c) >> 4 << 1;
-    a0->mUnk_1c = data_0209cb44[v2];
-    a0->mUnk_20 = v3 = data_0209cb44[v2 + 1];
+    a0->mUnk_1c = FX_SinCosTable_[v2];
+    a0->mUnk_20 = v3 = FX_SinCosTable_[v2 + 1];
     return v3;
 }
 

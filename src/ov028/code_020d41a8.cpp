@@ -812,8 +812,8 @@ void func_ov028_020d4788(struct Unkov028_020d4788 *a0) {
     s32 angle = 0;
     *(s32 *) ((u8 *) a0 + 0x478) = 0;
     *(u16 *) ((u8 *) a0 + 0x16a) = angle;
-    *(s32 *) ((u8 *) a0 + 0x16c) = data_0209cb44[angle >> 4 << 1];
-    *(s32 *) ((u8 *) a0 + 0x170) = data_0209cb44[(*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1];
+    *(s32 *) ((u8 *) a0 + 0x16c) = FX_SinCosTable_[angle >> 4 << 1];
+    *(s32 *) ((u8 *) a0 + 0x170) = FX_SinCosTable_[(*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1];
     *(s32 *) ((u8 *) a0 + 0x1d8) = 0;
     *(s32 *) ((u8 *) a0 + 0x4b4) = 0;
 }
@@ -905,10 +905,10 @@ void func_ov028_020d48e4(struct Unkov028_020d48e4Z *a0) {
         a0->mUnk_1d4 = 1;
     }
     v3 = (u16) ((a0->mUnk_1ec << 0xf) / a0->mUnk_1e0) >> 4 << 1;
-    v8 = (s32) (((s64) data_0209cb44[v3 + 1] * a0->mUnk_220 + 0x800) >> 12);
-    v9 = (s32) (((s64) data_0209cb44[v3] * a0->mUnk_224 + 0x800) >> 12);
+    v8 = (s32) (((s64) FX_SinCosTable_[v3 + 1] * a0->mUnk_220 + 0x800) >> 12);
+    v9 = (s32) (((s64) FX_SinCosTable_[v3] * a0->mUnk_224 + 0x800) >> 12);
     v10 = FX_Atan2Idx(a0->mUnk_1fc - a0->mUnk_1f4, a0->mUnk_1f8 - a0->mUnk_1f0) >> 4 << 1;
-    func_02070dfc(&sp0, data_0209cb44[v10], data_0209cb44[v10 + 1]);
+    func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
     v14 = a0->mUnk_1f0 + (MUL_FIXED12_ROUNDED(sp0.mUnk_00, v8) + MUL_FIXED12_ROUNDED(sp0.mUnk_08, v9));
     v15 = a0->mUnk_1f4 + (MUL_FIXED12_ROUNDED(sp0.mUnk_04, v8) + MUL_FIXED12_ROUNDED(sp0.mUnk_0c, v9));
     a0->mUnk_b0 = 1;
@@ -956,8 +956,8 @@ void func_ov028_020d4a50(struct Unkov028_020d4a50Y *a0) {
         a0->mUnk_1d4 = 1;
     } else {
         s32 idx = FX_Atan2Idx(d.mUnk_04, d.mUnk_00) >> 4 << 1;
-        pos.mUnk_00 += MUL_FIXED12_ROUNDED(a0->mUnk_1dc, data_0209cb44[idx + 1]);
-        pos.mUnk_04 += MUL_FIXED12_ROUNDED(a0->mUnk_1dc, data_0209cb44[idx]);
+        pos.mUnk_00 += MUL_FIXED12_ROUNDED(a0->mUnk_1dc, FX_SinCosTable_[idx + 1]);
+        pos.mUnk_04 += MUL_FIXED12_ROUNDED(a0->mUnk_1dc, FX_SinCosTable_[idx]);
     }
     a0->mUnk_b0 = 1;
     a0->mUnk_c4 = pos.mUnk_00;
@@ -968,7 +968,7 @@ void CDemoObject::func_ov028_020d4b58() {
     Unk020031ac v = *func_v11();
 
     mUnk_228 += mUnk_22a;
-    v.mUnk_00 = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_220, data_0209cb44[(mUnk_228 >> 4) << 1]);
+    v.mUnk_00 = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_220, FX_SinCosTable_[(mUnk_228 >> 4) << 1]);
     v.mUnk_04 += mUnk_1dc;
     mUnk_b0.mUnk_00 = 1;
     mUnk_b0.mUnk_14 = v.mUnk_00;

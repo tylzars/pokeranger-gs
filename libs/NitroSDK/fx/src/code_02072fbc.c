@@ -7,7 +7,7 @@ struct Unk0209cb44_13 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-extern struct Unk0209cb44_13 data_0209cb44[];
+extern struct Unk0209cb44_13 FX_SinCosTable_[];
 
 s32 func_02072fc0(s32 a0, s32 a1) {
     s32 v1;
@@ -26,7 +26,7 @@ s32 func_02072fc0(s32 a0, s32 a1) {
     v3 = a0 << 0x10 >> 0x10;
     while (v1 <= v2) {
         v4 = (v1 + v2) / 2;
-        v5 = data_0209cb44[v4].mUnk_00;
+        v5 = FX_SinCosTable_[v4].mUnk_00;
         if ((a0 << 0x10 >> 0x10) != v5) {
             if (v5 < v3) {
                 v1 = v4 + 1;

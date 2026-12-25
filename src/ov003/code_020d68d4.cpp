@@ -23,8 +23,8 @@ void CCaptureUpperNormalScreen::func_v10() {
     struct Unkov003_020d68d4Y b8;
 
     v1 = mUnk_2528 >> 4 << 1;
-    v2 = data_0209cb44[v1];
-    v3 = data_0209cb44[v1 + 1];
+    v2 = FX_SinCosTable_[v1];
+    v3 = FX_SinCosTable_[v1 + 1];
     b8.mUnk_08 = -v2;
     b8.mUnk_00 = v3;
     b8.mUnk_0c = v3;
@@ -104,7 +104,7 @@ struct Unkov003_0211ad9c_m {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: regs, order: 11 words differ (first +0xc)
+// non-matching: regs, order
 void func_ov003_020d6a84(CCaptureUpperNormalScreen *a0) {
     s32 v1;
     s32 v3;
@@ -170,8 +170,7 @@ struct Unkov002_02117438_2 {
     /* 53 */ u8 mUnk_53;
 };
 
-// non-matching: size, frame: 533 words differ (first +0x4): the data_020aa770 pointer and the counter in swapped
-// registers
+// non-matching: size, frame
 void func_ov003_020d6b74(CCaptureUpperNormalScreen *a0) {
     s32 v2;
     s32 v3;
@@ -227,7 +226,7 @@ struct Unkov003_020d6c44V {
     /* 3c */ u16 mUnk_3c;
 };
 
-// non-matching: regs: 8 words differ (first +0x8c)
+// non-matching: regs
 void func_ov003_020d6c44(struct Unkov003_020d6c44W *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;

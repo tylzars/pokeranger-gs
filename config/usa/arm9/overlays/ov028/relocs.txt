@@ -1010,7 +1010,7 @@ from:0x020dafc4 kind:arm_call to:0x0200ce9c module:main
 from:0x020dafcc kind:load to:0x020dd700 module:overlay(28)
 from:0x020dafd0 kind:load to:0x020ab4a0 module:main
 from:0x020db008 kind:arm_call to:0x020754b4 module:main
-from:0x020db014 kind:load to:0x020a0744 module:main
+from:0x020db014 kind:load to:0x0209cb44 add:0x3c00 module:main
 from:0x020db264 kind:arm_call to:0x0200119c module:main
 from:0x020db2d0 kind:arm_call to:0x0200e724 module:main
 from:0x020db2e0 kind:arm_call to:0x02010668 module:main

@@ -1308,9 +1308,9 @@ s32 func_ov024_020d0eb8(CPlayerSelectScene *a0) {
     for (s32 i = 0; i <= 1; i++) {
         CActor *v3 = a0->func_02012dd0(i);
         u16 v5 = v2 + a0->mUnk_5c;
-        v6 = MUL_FIXED12_ROUNDED(data_0209cb44[(v5 >> 4) * 2], 0x2c000);
+        v6 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(v5 >> 4) * 2], 0x2c000);
         s32 v4 = 0x1000;
-        s32 v7 = MUL_FIXED12_ROUNDED(data_0209cb44[(v5 >> 4) * 2 + 1], 0x2c000);
+        s32 v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(v5 >> 4) * 2 + 1], 0x2c000);
         v2 += 0x8000;
         s32 v8 = 0x1f;
         if (v7 > 0) {

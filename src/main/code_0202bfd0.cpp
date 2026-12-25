@@ -143,14 +143,14 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
     }
     MTX_Identity43_(&b124);
     v1 = mUnk_424 >> 4 << 1;
-    MTX_RotZ43_(&b124, ((s16 *) data_0209cb44)[v1], ((s16 *) data_0209cb44)[v1 + 1]);
+    MTX_RotZ43_(&b124, ((s16 *) FX_SinCosTable_)[v1], ((s16 *) FX_SinCosTable_)[v1 + 1]);
     MTX_Identity43_(&mUnk_45c);
     v2 = mUnk_428 >> 4 << 1;
-    MTX_RotY43_(&mUnk_45c, ((s16 *) data_0209cb44)[v2], ((s16 *) data_0209cb44)[v2 + 1]);
+    MTX_RotY43_(&mUnk_45c, ((s16 *) FX_SinCosTable_)[v2], ((s16 *) FX_SinCosTable_)[v2 + 1]);
     func_020714b8(&b124, &mUnk_45c, &mUnk_45c);
     MTX_Identity43_(&b124);
     v4 = mUnk_42c >> 4 << 1;
-    MTX_RotX43_(&b124, ((s16 *) data_0209cb44)[v4], ((s16 *) data_0209cb44)[v4 + 1]);
+    MTX_RotX43_(&b124, ((s16 *) FX_SinCosTable_)[v4], ((s16 *) FX_SinCosTable_)[v4 + 1]);
     func_020714b8(&b124, &mUnk_45c, &mUnk_45c);
     v6 = 0;
     if (mUnk_3f4 > 0) {
@@ -161,13 +161,13 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
             MTX_MultVec43(&v14->mUnk_00, &mUnk_45c, &b100);
             MTX_Identity43_(&mUnk_498);
             v15 = mUnk_408 >> 4 << 1;
-            MTX_RotY43_(&mUnk_498, ((s16 *) data_0209cb44)[v15], ((s16 *) data_0209cb44)[v15 + 1]);
+            MTX_RotY43_(&mUnk_498, ((s16 *) FX_SinCosTable_)[v15], ((s16 *) FX_SinCosTable_)[v15 + 1]);
             MTX_MultVec43(&mUnk_48c, &mUnk_498, &b112);
             v16 = &b112;
             VEC_Add(&b100, v16, v16);
             MTX_Identity43_(&b52);
             v17 = mUnk_404 >> 4 << 1;
-            MTX_RotZ43_(&b52, ((s16 *) data_0209cb44)[v17], ((s16 *) data_0209cb44)[v17 + 1]);
+            MTX_RotZ43_(&b52, ((s16 *) FX_SinCosTable_)[v17], ((s16 *) FX_SinCosTable_)[v17 + 1]);
             v18 = &b112;
             MTX_MultVec43(v18, &b52, v18);
             v14->mUnk_2c = (b112.x >> 0xc) + 0x80;

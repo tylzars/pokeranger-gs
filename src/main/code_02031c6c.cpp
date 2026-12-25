@@ -31,7 +31,7 @@ void CEnvEffectAvalanche::func_02031c6c() {
         c->mUnk_00 = 0;
         if (i < 8) {
             b->mUnk_0c = i % 8 * 0x20 - 0x20;
-            b->mUnk_10 = (MUL_FIXED12_ROUNDED(data_0209cb44[angle >> 4 << 1], 0x10000) >> 12) - 0x80;
+            b->mUnk_10 = (MUL_FIXED12_ROUNDED(FX_SinCosTable_[angle >> 4 << 1], 0x10000) >> 12) - 0x80;
             angle += 0x2800;
             c->mUnk_14 = 0x280000;
             c->mUnk_10 = 0;
@@ -56,8 +56,8 @@ void CEnvEffectAvalanche::func_02031c6c() {
             c->mUnk_10 = 0;
             c->mUnk_0c = 0;
             u16 dir = data_020c20bc_inline(0x20) * 0x40 + 0x3c00;
-            s64 cos = data_0209cb44[(dir >> 4 << 1) + 1];
-            s64 sin = data_0209cb44[dir >> 4 << 1];
+            s64 cos = FX_SinCosTable_[(dir >> 4 << 1) + 1];
+            s64 sin = FX_SinCosTable_[dir >> 4 << 1];
             c->mUnk_20 = MUL_FIXED12_ROUNDED(cos, 0x1400);
             c->mUnk_24 = MUL_FIXED12_ROUNDED(sin, 0x1400);
             s32 speed = MUL_FIXED12_ROUNDED((data_020c20bc_inline(0) & 0x7fff) >> 3, 0x200) + 0x40;

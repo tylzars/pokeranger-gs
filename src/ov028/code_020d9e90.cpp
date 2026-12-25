@@ -566,7 +566,7 @@ void func_ov028_020da970(s32 a0) {
     t->mUnk_10 -= mul020da970(t->mUnk_8e0, 0x5b);
     t->mUnk_10 = (u16) (t->mUnk_10 + 0x5b);
     t->mUnk_8e8 -= t->mUnk_8e0;
-    s32 c = *(s16 *) ((u8 *) data_0209cb44 + (((u16) (t->mUnk_14 - 0x2000) >> 4 << 1) + 1 << 1)) >> 2;
+    s32 c = *(s16 *) ((u8 *) FX_SinCosTable_ + (((u16) (t->mUnk_14 - 0x2000) >> 4 << 1) + 1 << 1)) >> 2;
     if (c < 0) {
         t->mUnk_8e8 += c;
     }
@@ -574,7 +574,7 @@ void func_ov028_020da970(s32 a0) {
     for (s32 i = 0; i <= 0x10; i++) {
         s32 d = (i << 0x14) / 0x168;
         s32 r =
-            mul020da970(*(s16 *) ((u8 *) data_0209cb44 + ((u16) (t->mUnk_14 + d) >> 4 << 2)), (i * 0x1c000) / 0x10) >>
+            mul020da970(*(s16 *) ((u8 *) FX_SinCosTable_ + ((u16) (t->mUnk_14 + d) >> 4 << 2)), (i * 0x1c000) / 0x10) >>
             0xc;
         if (r < 0) {
             r = 0;
@@ -582,7 +582,7 @@ void func_ov028_020da970(s32 a0) {
         s32 ang = (u16) (t->mUnk_10 + d);
         for (s32 j = 0; j <= 0x20; j++) {
             t->mUnk_18[i][j] =
-                r + (mul020da970(*(s16 *) ((u8 *) data_0209cb44 + ((u16) ang >> 4 << 2)), 0x3000) >> 0xc);
+                r + (mul020da970(*(s16 *) ((u8 *) FX_SinCosTable_ + ((u16) ang >> 4 << 2)), 0x3000) >> 0xc);
             ang += 0x16c1;
         }
     }

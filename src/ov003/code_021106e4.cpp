@@ -80,10 +80,10 @@ void func_ov003_021106e4(struct Unkov003_021106e4Z *a0) {
         a0->mUnk_1dc = v3 + v1 * (a0->mUnk_758 - v3) / v2;
         v4 = a0->mUnk_754;
         a0->mUnk_1e4 = v4 + a0->mUnk_768 * (a0->mUnk_760 - v4) / a0->mUnk_764;
-        v5 = a0->mUnk_750 +
-             (((struct Unkov003_021106e4X *) &data_0209cb44)[(u16) ((a0->mUnk_768 << 0xf) / a0->mUnk_764 + 0x4000) >> 4]
-                  .mUnk_00
-              << 6);
+        v5 = a0->mUnk_750 + (((struct Unkov003_021106e4X
+                                   *) &FX_SinCosTable_)[(u16) ((a0->mUnk_768 << 0xf) / a0->mUnk_764 + 0x4000) >> 4]
+                                 .mUnk_00
+                             << 6);
         a0->mUnk_1e0 = v5;
         if (v5 < -0x20000) {
             if (a0->mUnk_c90 < 0) {
@@ -1158,7 +1158,7 @@ void func_ov003_02110ad4(struct Unkov003_02110ad4Z *a0) {
             }
         }
         v4 = a0->mUnk_a10;
-        v5 = data_0209cb44[((u16) (v4 + a0->mUnk_a08 * (a0->mUnk_a14 - v4) / a0->mUnk_a0c) >> 4 << 1) + 1] - 0x1000;
+        v5 = FX_SinCosTable_[((u16) (v4 + a0->mUnk_a08 * (a0->mUnk_a14 - v4) / a0->mUnk_a0c) >> 4 << 1) + 1] - 0x1000;
         v6 = a0->mUnk_a04;
         a0->mUnk_f4 = -(s32) (((s64) v5 * v6 + 0x800) >> 12);
         return;

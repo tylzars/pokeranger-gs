@@ -9,7 +9,7 @@ struct Unk01ff8050B;
 struct Unk02010a20T;
 class CActor;
 
-extern const s16 data_0209cb44[];
+#include "fx_sincos.h"
 
 struct Unk020031ac {
     s32 func_020031ac();
@@ -123,11 +123,11 @@ public:
     class CDrawImp : public CDrawable {
     public:
         CDrawImp(CActor *a1)
-            : mUnk_0c(a1), mUnk_10(0), mUnk_14(0), mUnk_18(0x1000), mUnk_1c(0x1000), mUnk_20(0x1f), mUnk_21(-1), mUnk_2c(0),
-              mUnk_30(0), mUnk_34(0), mUnk_38(0x7fff), mUnk_3a(0x7fff), mUnk_3c(0), mUnk_89(0), mUnk_8a(0) {
+            : mUnk_0c(a1), mUnk_10(0), mUnk_14(0), mUnk_18(0x1000), mUnk_1c(0x1000), mUnk_20(0x1f), mUnk_21(-1),
+              mUnk_2c(0), mUnk_30(0), mUnk_34(0), mUnk_38(0x7fff), mUnk_3a(0x7fff), mUnk_3c(0), mUnk_89(0), mUnk_8a(0) {
             mUnk_22 = 0;
-            mUnk_24 = data_0209cb44[(mUnk_22 >> 4) * 2];
-            mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
+            mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];
+            mUnk_28 = FX_SinCosTable_[(mUnk_22 >> 4) * 2 + 1];
             for (s32 i = 0; i < 8; i++) {
                 mUnk_40[i] = 0;
                 mUnk_60[i] = 0;
@@ -139,8 +139,8 @@ public:
         virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
         void func_ov003_0210a200_inline(u16 a1) {
             mUnk_22 = a1;
-            mUnk_24 = data_0209cb44[(mUnk_22 >> 4) * 2];
-            mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
+            mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];
+            mUnk_28 = FX_SinCosTable_[(mUnk_22 >> 4) * 2 + 1];
         }
         void func_02011524();
         void func_02011544(s32 a1);
@@ -151,8 +151,8 @@ public:
 
         inline void func_02011524_inline(s32 a1) {
             mUnk_22 = a1;
-            mUnk_24 = data_0209cb44[(mUnk_22 >> 4) * 2];
-            mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
+            mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];
+            mUnk_28 = FX_SinCosTable_[(mUnk_22 >> 4) * 2 + 1];
         }
 
         /* 0c */ CActor *mUnk_0c;
@@ -215,8 +215,8 @@ public:
     void func_02010968(u16 a1);
     void func_02053858_inline2(u16 a1) {
         mUnk_148.mUnk_22 = a1;
-        mUnk_148.mUnk_24 = data_0209cb44[(mUnk_148.mUnk_22 >> 4) * 2];
-        mUnk_148.mUnk_28 = data_0209cb44[(mUnk_148.mUnk_22 >> 4) * 2 + 1];
+        mUnk_148.mUnk_24 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4) * 2];
+        mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4) * 2 + 1];
     }
     void func_02053858_inline5(s32 a1, s32 a2) {
         mUnk_b0.mUnk_24 = a1;

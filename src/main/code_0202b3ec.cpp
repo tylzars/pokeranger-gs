@@ -282,7 +282,7 @@ void CEnvEffectEncounter::func_v8(u32 a1) {
                             v8->mUnk_30 = v8->mUnk_30 + v8->mUnk_38;
                             v8->mUnk_38 = v8->mUnk_38 + v8->mUnk_34;
                             if (mUnk_ec != 0xf7) {
-                                v16 = data_0209cb44[(v8->mUnk_14 >> 4) * 2];
+                                v16 = FX_SinCosTable_[(v8->mUnk_14 >> 4) * 2];
                                 v17 = v8->mUnk_24;
                                 v8->mUnk_28 = v8->mUnk_28 + (s32) (((s64) v16 * v17 + 0x800) >> 12);
                             }

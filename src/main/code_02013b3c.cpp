@@ -126,7 +126,7 @@ void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
                     v6 = (u16) ((u32) (a0->mUnk_1c * v5) / (u32) v7);
                 }
             }
-            v9 = ((struct Unk0209cb44_7 *) &data_0209cb44)[v6 >> 4].mUnk_00;
+            v9 = ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[v6 >> 4].mUnk_00;
             v10 = a0->mUnk_14;
             a0->mUnk_08 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
             if ((a0->mUnk_00 & 0x80000000) != 0) {
@@ -179,7 +179,7 @@ void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
             }
             v21 = a0->mUnk_18;
             s32 tV86 = a0->mUnk_14;
-            v22 = 0x1000 - ((struct Unk0209cb44_7 *) &data_0209cb44)[v18 >> 4].mUnk_00;
+            v22 = 0x1000 - ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[v18 >> 4].mUnk_00;
             v23 = tV86 - v21;
             a0->mUnk_08 = v21 + (s32) (((s64) v22 * v23 + 0x800) >> 12);
             if ((a0->mUnk_00 & 0x80000000) != 0) {

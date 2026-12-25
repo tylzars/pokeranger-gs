@@ -314,8 +314,8 @@ void func_02011668(struct Unk02011668 *a0) {
     p->mUnk_148.mUnk_3a = 0x7fff;
     p->mUnk_148.mUnk_89 = 0;
     p->mUnk_148.mUnk_22 = 0;
-    p->mUnk_148.mUnk_24 = data_0209cb44[(p->mUnk_148.mUnk_22 >> 4) * 2];
-    p->mUnk_148.mUnk_28 = data_0209cb44[(p->mUnk_148.mUnk_22 >> 4) * 2 + 1];
+    p->mUnk_148.mUnk_24 = FX_SinCosTable_[(p->mUnk_148.mUnk_22 >> 4) * 2];
+    p->mUnk_148.mUnk_28 = FX_SinCosTable_[(p->mUnk_148.mUnk_22 >> 4) * 2 + 1];
     for (s32 i = 0; i < 8; i++) {
         p->mUnk_148.mUnk_40[i] = 0;
         p->mUnk_148.mUnk_60[i] = 0;

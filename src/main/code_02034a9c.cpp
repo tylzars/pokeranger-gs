@@ -93,8 +93,8 @@ void CEnvEffectSnow::func_v27(s32 a1) {
                 d = 0x4000;
                 break;
         }
-        b->mUnk_20 = FX_Mul(c, data_0209cb44[(d >> 4) * 2 + 1]);
-        b->mUnk_24 = FX_Mul(c, data_0209cb44[(d >> 4) * 2]);
+        b->mUnk_20 = FX_Mul(c, FX_SinCosTable_[(d >> 4) * 2 + 1]);
+        b->mUnk_24 = FX_Mul(c, FX_SinCosTable_[(d >> 4) * 2]);
         switch (mUnk_7c) {
             case 0x14:
                 d = 0x6aab;
@@ -112,8 +112,8 @@ void CEnvEffectSnow::func_v27(s32 a1) {
                 d = 0;
                 break;
         }
-        b->mUnk_10 = data_0209cb44[(d >> 4) * 2];
-        b->mUnk_14 = data_0209cb44[(d >> 4) * 2 + 1];
+        b->mUnk_10 = FX_SinCosTable_[(d >> 4) * 2];
+        b->mUnk_14 = FX_SinCosTable_[(d >> 4) * 2 + 1];
     }
     struct Unk02034e8cB *e = mUnk_3d0;
     for (s32 i = 0; i < mUnk_3cc; i++, e++) {
@@ -188,9 +188,9 @@ void func_02034a9c(struct Unk02034a9c *a0) {
         w->mUnk_00 = w->mUnk_00 + w->mUnk_02;
         s32 v3 = a0->mUnk_7c;
         if (!(v3 != 0x14 && (u32) (v3 - 0x1a) > 2)) {
-            w->mUnk_04 = ((struct Unk0209cb44_2 *) &data_0209cb44)[w->mUnk_00 >> 4].mUnk_00;
+            w->mUnk_04 = ((struct Unk0209cb44_2 *) &FX_SinCosTable_)[w->mUnk_00 >> 4].mUnk_00;
         } else if (v3 == 0x13) {
-            w->mUnk_04 = (s32) (((s64) ((struct Unk0209cb44_2 *) &data_0209cb44)[w->mUnk_00 >> 4].mUnk_00 << 0xc) /
+            w->mUnk_04 = (s32) (((s64) ((struct Unk0209cb44_2 *) &FX_SinCosTable_)[w->mUnk_00 >> 4].mUnk_00 << 0xc) /
                                 (s64) (k + 2 << 0xc));
         }
     }

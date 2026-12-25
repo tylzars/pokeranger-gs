@@ -787,8 +787,8 @@ void func_ov023_020d7a78(struct Unkov023_020d7a78X *a0, s32 a1) {
         a0->mUnk_08[v2]->mUnk_00->mUnk_14(a0->mUnk_08[v2], 1, 0);
         v4 = a0->mUnk_08[v2];
         v4->mUnk_16a = 0xc000;
-        v4->mUnk_16c = ((struct Unkov023_020d7a78W *) &data_0209cb44)[v4->mUnk_16a >> 4].mUnk_00;
-        v4->mUnk_170 = ((struct Unkov023_020d7a78W *) &data_0209cb44)[v4->mUnk_16a >> 4].mUnk_02;
+        v4->mUnk_16c = ((struct Unkov023_020d7a78W *) &FX_SinCosTable_)[v4->mUnk_16a >> 4].mUnk_00;
+        v4->mUnk_170 = ((struct Unkov023_020d7a78W *) &FX_SinCosTable_)[v4->mUnk_16a >> 4].mUnk_02;
         a0->mUnk_08[v2]->mUnk_1d2 = 2;
         a0->mUnk_08[v2]->mUnk_00->mUnk_1c(a0->mUnk_08[v2]);
         v6 = v2 | 0x30000000;

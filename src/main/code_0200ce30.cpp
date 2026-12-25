@@ -216,8 +216,8 @@ void func_0200d1d4(struct Unk0200d080 *a0, u16 a1) {
 
     a0->mUnk_10 = a1;
     v1 = a1 >> 4;
-    a0->mUnk_08 = data_0209cb44[v1 << 1];
-    a0->mUnk_0c = data_0209cb44[(v1 << 1) + 1];
+    a0->mUnk_08 = FX_SinCosTable_[v1 << 1];
+    a0->mUnk_0c = FX_SinCosTable_[(v1 << 1) + 1];
 }
 
 void func_0200d208(struct Unk0200d208 *a0) {

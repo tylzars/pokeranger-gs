@@ -116,8 +116,8 @@ s32 CFieldPlayerControl::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
         s32 dy = a3 - p.mUnk_04;
         if ((dx < 0 ? -dx : dx) >= 0x8000 || (dy < 0 ? -dy : dy) >= 0x8000) {
             s32 i = FX_Atan2Idx(dy, dx) >> 4;
-            mUnk_38 = FX_Mul(data_0209cb44[i * 2 + 1], 0xa000);
-            mUnk_3c = FX_Mul(data_0209cb44[i * 2], 0xa000);
+            mUnk_38 = FX_Mul(FX_SinCosTable_[i * 2 + 1], 0xa000);
+            mUnk_3c = FX_Mul(FX_SinCosTable_[i * 2], 0xa000);
             mUnk_24.mUnk_10 = 1;
         }
     }
@@ -598,8 +598,8 @@ s32 UnkStruct_0210132c::func_ov002_02101bac(CFieldContext *a) {
             s32 t = y->mUnk_1e00;
             if (t != 0) {
                 s32 u = y->mUnk_1dfc >> 4;
-                k.mUnk_00 += MUL_FIXED12_ROUNDED(t, data_0209cb44[u * 2 + 1]);
-                k.mUnk_04 += MUL_FIXED12_ROUNDED(t, data_0209cb44[u * 2]);
+                k.mUnk_00 += MUL_FIXED12_ROUNDED(t, FX_SinCosTable_[u * 2 + 1]);
+                k.mUnk_04 += MUL_FIXED12_ROUNDED(t, FX_SinCosTable_[u * 2]);
                 j = TRUE;
             }
             if (j) {

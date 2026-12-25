@@ -39,8 +39,8 @@ static inline void func_ov028_020d7cac_inline6(s32 v1, s32 v2) {
         s32 v4 = (u16) ((v3 << 0x10) / 0x10) >> 4;
 
         *(volatile s32 *) 0x4000488 = 0x200;
-        func_ov028_020d7cac_inline((s16) (v1 + (data_0209cb44[v4 * 2] * 4 >> 0xc)),
-                                   (s16) (v2 + (data_0209cb44[v4 * 2 + 1] * 4 >> 0xc)), 0);
+        func_ov028_020d7cac_inline((s16) (v1 + (FX_SinCosTable_[v4 * 2] * 4 >> 0xc)),
+                                   (s16) (v2 + (FX_SinCosTable_[v4 * 2 + 1] * 4 >> 0xc)), 0);
         *(volatile s32 *) 0x4000488 = 0x100;
         func_ov028_020d7cac_inline2(v1, v2);
     }
@@ -75,8 +75,8 @@ void CDemoLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         s32 v7;
         for (s32 v8 = 0; v8 < mUnk_a10; v8++) {
             s32 v9 = mUnk_810[v8] >> 4;
-            s32 v10 = data_0209cb44[v9 * 2];
-            s32 v11 = data_0209cb44[v9 * 2 + 1];
+            s32 v10 = FX_SinCosTable_[v9 * 2];
+            s32 v11 = FX_SinCosTable_[v9 * 2 + 1];
             s32 v12 = mUnk_10[v8].mUnk_00 + v10 * 4;
             s32 v13 = mUnk_10[v8].mUnk_04 - v11 * 4;
             s32 v14 = mUnk_10[v8].mUnk_00 - v10 * 4;
@@ -84,8 +84,8 @@ void CDemoLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
 
             if (v8 > 0 && v8 < mUnk_a10 - 1) {
                 s32 v16 = mUnk_810[v8 - 1] >> 4;
-                s32 v17 = data_0209cb44[v16 * 2];
-                s32 v18 = data_0209cb44[v16 * 2 + 1];
+                s32 v17 = FX_SinCosTable_[v16 * 2];
+                s32 v18 = FX_SinCosTable_[v16 * 2 + 1];
                 s32 v19 = func_ov028_020d7cac_inline3(v18, v10) - func_ov028_020d7cac_inline3(v17, v11);
                 s32 v20 = func_ov028_020d7cac_inline4(
                     func_ov028_020d7cac_inline3(v12 - v4, v17) - func_ov028_020d7cac_inline3(v13 - v5, v18), v19);

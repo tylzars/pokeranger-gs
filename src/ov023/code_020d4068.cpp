@@ -417,10 +417,10 @@ static inline Unk020031ac Add41e0(const Unk020031ac &a, const Unk020031ac &b) {
 }
 static inline void SetAng41e0(u8 *o, u16 ang) {
     *(u16 *) (o + 0x16a) = ang;
-    *(s32 *) (o + 0x16c) = data_0209cb44[(*(u16 *) (o + 0x16a) >> 4) * 2];
-    *(s32 *) (o + 0x170) = data_0209cb44[(*(u16 *) (o + 0x16a) >> 4) * 2 + 1];
+    *(s32 *) (o + 0x16c) = FX_SinCosTable_[(*(u16 *) (o + 0x16a) >> 4) * 2];
+    *(s32 *) (o + 0x170) = FX_SinCosTable_[(*(u16 *) (o + 0x16a) >> 4) * 2 + 1];
 }
-// non-matching: size, frame: 4 bytes smaller (0x2b8 vs 0x2bc); 28 words differ (first +0xfc)
+// non-matching: size, frame
 s32 func_ov023_020d41e0(s32 a0, struct Unkov023_020d41e0 *a1, struct Unkov023_020d41e0B a2) {
     struct Unkov023_020d5214 *v1;
     struct Unkov023_020d4660 *v2;
@@ -790,7 +790,7 @@ void CWaterShotObject::func_ov023_020d4798() {
         v4 = (*(s32 *) ((u8 *) this + 0x29c)) - (*(s32 *) ((u8 *) this + 0x288));
         v5 = (*(s32 *) ((u8 *) this + 0x298)) - (*(s32 *) ((u8 *) this + 0x284));
         v6 = FX_Sqrt((s32) (((s64) v5 * v5 + 0x800) >> 12) + (s32) (((s64) v4 * v4 + 0x800) >> 12));
-        v7 = data_0209cb44
+        v7 = FX_SinCosTable_
             [((u16) (((*(s32 *) ((u8 *) this + 0x278)) << 0xf) / ((*(s32 *) ((u8 *) this + 0x294)) << 1)) >> 4) * 2];
         v8 = (s32) (((s64) v7 * v6 + 0x800) >> 12);
         v9 = (s64) v5 * v8;
@@ -920,10 +920,11 @@ void func_ov023_020d4968(struct Unkov023_020d4968X *a0) {
     sp0.mUnk_04 = t1;
     sp0.mUnk_00 = t0;
     a0->mUnk_280 = a0->mUnk_280 + a0->mUnk_2a0->mUnk_24;
-    sp0.mUnk_00 = a0->mUnk_284 + (s32) (((s64) a0->mUnk_2a0->mUnk_20 *
-                                             ((struct Unkov023_020d4968U *) &data_0209cb44)[a0->mUnk_280 >> 4].mUnk_00 +
-                                         0x800) >>
-                                        12);
+    sp0.mUnk_00 =
+        a0->mUnk_284 + (s32) (((s64) a0->mUnk_2a0->mUnk_20 *
+                                   ((struct Unkov023_020d4968U *) &FX_SinCosTable_)[a0->mUnk_280 >> 4].mUnk_00 +
+                               0x800) >>
+                              12);
     sp0.mUnk_04 = sp0.mUnk_04 + a0->mUnk_290;
     ((UnkVirtuals *) a0)->func_v10(&sp0);
     func_ov023_020d4bf4((struct Unkov023_020d4688 *) a0);

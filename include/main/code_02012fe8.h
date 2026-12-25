@@ -113,7 +113,7 @@ struct Unk02013af8B {
 
 extern struct Unk02013018U data_0209c9c0[];
 extern struct Unk02013018T data_0209c9d8[];
-extern const s16 data_0209cb44[];
+#include "fx_sincos.h"
 
 s32 func_02012fe8(s32 a0, s32 a1, s32 a2);
 s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct Unk02013018V *a3,

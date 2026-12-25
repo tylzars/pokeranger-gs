@@ -1050,7 +1050,7 @@ void func_ov023_020d5fcc(struct Unkov023_020d5fcc_2 *a0) {
                 v1->mUnk_20 = v7 + v1->mUnk_22;
                 v10 = 0;
                 for (; v10 < 0xc0; v10++) {
-                    v11 = ((struct Unk0209cb44_8 *) &data_0209cb44)[v7 >> 4].mUnk_00;
+                    v11 = ((struct Unk0209cb44_8 *) &FX_SinCosTable_)[v7 >> 4].mUnk_00;
                     *(u16 *) ((u8 *) a0 + (v9 << 1) + a0->mUnk_94 * 0x600 + (v10 << 3) + 0x98) =
                         v3 + (s32) (((s64) v11 * v8 + 0x800) >> 12) >> 0xc;
                     v7 += v1->mUnk_22;

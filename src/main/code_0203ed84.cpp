@@ -80,8 +80,8 @@ void CFieldCaptureLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                                  ((struct Unk0203f0bc *) this)->mUnk_0c[v4].mUnk_04,
                              ((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_00 -
                                  ((struct Unk0203f0bc *) this)->mUnk_0c[v4].mUnk_00);
-            v1[v4].mUnk_00 = data_0209cb44[(v5 >> 4) * 2];
-            v1[v4].mUnk_04 = data_0209cb44[(v5 >> 4) * 2 + 1];
+            v1[v4].mUnk_00 = FX_SinCosTable_[(v5 >> 4) * 2];
+            v1[v4].mUnk_04 = FX_SinCosTable_[(v5 >> 4) * 2 + 1];
         }
         v1[mUnk_c08 - 1] = v1[mUnk_c08 - 2];
         v7 = (struct Unk0203ed84 *) mUnk_c20;
@@ -104,15 +104,15 @@ void CFieldCaptureLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
             v6 = (s32) (v4 % 32) << 0xc;
             func_0203ed84_inline2(0x20000, v6);
             func_0203ed84_inline3(
-                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_00 + (data_0209cb44[(v5 >> 4) * 2 + 1] << 2)) >>
+                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_00 + (FX_SinCosTable_[(v5 >> 4) * 2 + 1] << 2)) >>
                     0xc,
-                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_04 - (data_0209cb44[(v5 >> 4) * 2] << 2)) >> 0xc,
+                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_04 - (FX_SinCosTable_[(v5 >> 4) * 2] << 2)) >> 0xc,
                 v4);
             func_0203ed84_inline2(0, v6);
             func_0203ed84_inline3(
-                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_00 - (data_0209cb44[(v5 >> 4) * 2 + 1] << 2)) >>
+                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_00 - (FX_SinCosTable_[(v5 >> 4) * 2 + 1] << 2)) >>
                     0xc,
-                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_04 + (data_0209cb44[(v5 >> 4) * 2] << 2)) >> 0xc,
+                (((struct Unk0203f0bc *) this)->mUnk_0c[v4 + 1].mUnk_04 + (FX_SinCosTable_[(v5 >> 4) * 2] << 2)) >> 0xc,
                 v4);
         }
         reg_G3_END_VTXS = 0;
@@ -192,8 +192,8 @@ void CFieldTargetLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     *(volatile s32 *) 0x40004a8 = 0;
     *(volatile s32 *) 0x40004a4 = 0x1f00c0;
     v1 = FX_Atan2Idx(mUnk_1c - mUnk_14, mUnk_18 - mUnk_10) >> 4 << 1;
-    v2 = data_0209cb44[v1 + 1];
-    v3 = data_0209cb44[v1];
+    v2 = FX_SinCosTable_[v1 + 1];
+    v3 = FX_SinCosTable_[v1];
     *(volatile s32 *) 0x4000480 = mUnk_20;
     *(volatile s32 *) 0x4000500 = 1;
     *(volatile s32 *) 0x400048c =

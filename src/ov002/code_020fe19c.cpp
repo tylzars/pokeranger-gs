@@ -687,7 +687,7 @@ static inline void func_ov002_020fe1ec_inline5(Unk020031ac &c, s32 x, s32 y, s32
     e.x = x;
     e.y = y;
     b = (u16) ((b << 16) / 360);
-    func_02070dfc(d, data_0209cb44[(b >> 4) * 2], data_0209cb44[(b >> 4) * 2 + 1]);
+    func_02070dfc(d, FX_SinCosTable_[(b >> 4) * 2], FX_SinCosTable_[(b >> 4) * 2 + 1]);
     c.mUnk_00 = MUL_FIXED12_ROUNDED(x, d[0]) + MUL_FIXED12_ROUNDED(y, d[2]);
     c.mUnk_04 = MUL_FIXED12_ROUNDED(x, d[1]) + MUL_FIXED12_ROUNDED(y, d[3]);
 }

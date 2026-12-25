@@ -1315,7 +1315,7 @@ struct Unkov003_020f4a14Z {
     /* 05 */ u8 pad_05[0x3];
 };
 
-// non-matching: regs, order: 22 words differ (first +0x8c)
+// non-matching: regs, order
 struct Unkov003_020f4a14P {
     u16 x, y;
 };
@@ -1457,7 +1457,7 @@ struct Unkov003_020f4d64W {
     /* 02 */ s16 mUnk_02[1];
 };
 
-// non-matching: size, frame: 8 bytes smaller (0x320 vs 0x328); 35 words differ (first +0x50)
+// non-matching: size, frame
 static inline BOOL Unkov003_020f4d64InRect(s32 x, s32 y, s32 l, s32 t, s32 w, s32 h) {
     if (x >= l && x < l + w && y >= t && y < t + h) {
         return TRUE;
@@ -1519,8 +1519,8 @@ s32 func_ov003_020f4d64(struct Unkov003_020f4d64Z *a0, struct Unkov003_020f4d64Y
     if (Unkov003_020f4d64InRectRef(a1->mUnk_00, a1->mUnk_04, 0x40000, 0x40000, 0x80000, 0x40000)) {
         for (v11 = 0; v11 < 4; v11++) {
             v13 = MATH_Rand16_i(((struct Unk020c20bc *) &data_020c20bc), 0) >> 4 << 1;
-            v14 = (*(struct Unkov003_020f4d64W *) &data_0209cb44).mUnk_02[v13];
-            v15 = (*(struct Unkov003_020f4d64W *) &data_0209cb44).mUnk_00[v13];
+            v14 = (*(struct Unkov003_020f4d64W *) &FX_SinCosTable_).mUnk_02[v13];
+            v15 = (*(struct Unkov003_020f4d64W *) &FX_SinCosTable_).mUnk_00[v13];
             v16 = a1->mUnk_00 + (s32) (((s64) v14 * v1 + 0x800) >> 12);
             v17 = a1->mUnk_04 + (s32) (((s64) v15 * v1 + 0x800) >> 12);
             if (Unkov003_020f4d64InRect(v16, v17, m, m, w, h)) {
@@ -1534,8 +1534,8 @@ s32 func_ov003_020f4d64(struct Unkov003_020f4d64Z *a0, struct Unkov003_020f4d64Y
             s32 tx = MATH_Rand16_i(&data_020c20bc, 0x80) + 0x40;
             s32 ty = MATH_Rand16_i(&data_020c20bc, 0x40) + 0x40;
             v26 = FX_Atan2Idx((ty << 0xc) - a1->mUnk_04, (tx << 0xc) - a1->mUnk_00) >> 4 << 1;
-            v27 = (*(struct Unkov003_020f4d64W *) &data_0209cb44).mUnk_02[v26];
-            v28 = (*(struct Unkov003_020f4d64W *) &data_0209cb44).mUnk_00[v26];
+            v27 = (*(struct Unkov003_020f4d64W *) &FX_SinCosTable_).mUnk_02[v26];
+            v28 = (*(struct Unkov003_020f4d64W *) &FX_SinCosTable_).mUnk_00[v26];
             v29 = a1->mUnk_00 + (s32) (((s64) v27 * v1 + 0x800) >> 12);
             v30 = a1->mUnk_04 + (s32) (((s64) v28 * v1 + 0x800) >> 12);
             if (Unkov003_020f4d64InRect(v29, v30, m, m, w, h)) {

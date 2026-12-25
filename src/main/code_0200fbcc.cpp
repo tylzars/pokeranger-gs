@@ -559,8 +559,8 @@ void func_0201046c(struct Unk0201046cY *a0, s32 a1) {
     v3 = a0->mUnk_b8 - w.mUnk_04;
     if (v4 != 0 || v3 != 0) {
         v5 = FX_Atan2Idx(v3, v4);
-        a0->mUnk_134 = ((s16 *) &data_0209cb44)[(v5 >> 4 << 1) + 1];
-        v6 = ((s16 *) &data_0209cb44)[v5 >> 4 << 1];
+        a0->mUnk_134 = ((s16 *) &FX_SinCosTable_)[(v5 >> 4 << 1) + 1];
+        v6 = ((s16 *) &FX_SinCosTable_)[v5 >> 4 << 1];
         a0->mUnk_138 = v6;
         if (a0->mUnk_120 == 1) {
             v7 = a0->mUnk_124;

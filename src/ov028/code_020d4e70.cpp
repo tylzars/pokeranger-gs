@@ -98,8 +98,8 @@ void func_ov028_020d4f94(struct Unkov028_020d3228 *a0, s32 a1, s32 a2) {
     }
     *(s32 *) ((u8 *) a0 + 0x478) = a1;
     *(u16 *) ((u8 *) a0 + 0x16a) = a1;
-    *(s32 *) ((u8 *) a0 + 0x16c) = data_0209cb44[*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1];
-    *(s32 *) ((u8 *) a0 + 0x170) = data_0209cb44[(*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1];
+    *(s32 *) ((u8 *) a0 + 0x16c) = FX_SinCosTable_[*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1];
+    *(s32 *) ((u8 *) a0 + 0x170) = FX_SinCosTable_[(*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1];
 }
 
 void CDemoObject::func_ov028_020d5000() {
@@ -123,8 +123,8 @@ void CDemoObject::func_ov028_020d5000() {
     }
     *(s32 *) ((u8 *) this + 0x478) = v3;
     *(u16 *) ((u8 *) this + 0x16a) = v3;
-    *(s32 *) ((u8 *) this + 0x16c) = data_0209cb44[*(u16 *) ((u8 *) this + 0x16a) >> 4 << 1];
-    *(s32 *) ((u8 *) this + 0x170) = data_0209cb44[(*(u16 *) ((u8 *) this + 0x16a) >> 4 << 1) + 1];
+    *(s32 *) ((u8 *) this + 0x16c) = FX_SinCosTable_[*(u16 *) ((u8 *) this + 0x16a) >> 4 << 1];
+    *(s32 *) ((u8 *) this + 0x170) = FX_SinCosTable_[(*(u16 *) ((u8 *) this + 0x16a) >> 4 << 1) + 1];
 }
 
 struct Unkov028_020d50acZ {
@@ -168,10 +168,10 @@ static inline void Unk_SetPos(void *a0, s32 x, s32 y) {
     o->mUnk_c4.y = y;
 }
 static inline s32 Unk_Sin(u16 a) {
-    return ((s16 *) data_0209cb44)[(a >> 4) * 2];
+    return ((s16 *) FX_SinCosTable_)[(a >> 4) * 2];
 }
 static inline s32 Unk_Cos(u16 a) {
-    return ((s16 *) data_0209cb44)[(a >> 4) * 2 + 1];
+    return ((s16 *) FX_SinCosTable_)[(a >> 4) * 2 + 1];
 }
 void func_ov028_020d50ac(struct Unkov028_020d50acZ *a0) {
     a0->mUnk_48c++;
@@ -204,8 +204,8 @@ void func_ov028_020d5168(struct Unkov028_020d5168Y *a0, s32 a1, s32 a2, s32 a3, 
     s32 i = idx * 2;
     s32 r = a0->mUnk_220;
     struct Unkov028_020d5168X *v3 = (Unkov028_020d5168X *) (((UnkVirtuals *) a0)->func_v11(idx));
-    s32 sin = ((s16 *) data_0209cb44)[i];
-    s32 cos = ((s16 *) data_0209cb44)[i + 1];
+    s32 sin = ((s16 *) FX_SinCosTable_)[i];
+    s32 cos = ((s16 *) FX_SinCosTable_)[i + 1];
     Unk_Set1f0(a0, v3->mUnk_00 - Unk_Mul(cos, r), v3->mUnk_04 - Unk_Mul(sin, r));
     a0->mUnk_1d4 = 0xa;
     struct Unkov028_pos2 *p = (struct Unkov028_pos2 *) (((UnkVirtuals *) a0)->func_v11());

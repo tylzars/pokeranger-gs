@@ -262,11 +262,6 @@ struct Unk0202dae4X {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk0202dae4W {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-};
-
 void func_0202dae4(CEnvEffectStormSmoke *a0, struct Unk0202dae4Z *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -277,13 +272,12 @@ void func_0202dae4(CEnvEffectStormSmoke *a0, struct Unk0202dae4Z *a1) {
 
     v1 = a1->mUnk_18;
     v2 = a1->mUnk_14 >> 4 << 1;
-    v3 = ((s16 *) &data_0209cb44)[v2];
+    v3 = ((s16 *) &FX_SinCosTable_)[v2];
     sp30.mUnk_00 = (s32) (((s64) v1 * v3 + 0x800) >> 12) + 0x80000;
     sp30.mUnk_04 = 0;
-    sp30.mUnk_08 = (s32) (((s64) v1 * (((s16 *) &data_0209cb44)[v2 + 1]) + 0x800) >> 12) + 0x80000;
+    sp30.mUnk_08 = (s32) (((s64) v1 * (((s16 *) &FX_SinCosTable_)[v2 + 1]) + 0x800) >> 12) + 0x80000;
     ((s32(*)(...)) MTX_Identity43_)(sp0);
-    ((s32(*)(...)) MTX_RotX43_)(sp0, (*(struct Unk0202dae4W *) &data_020a0344).mUnk_00,
-                                (*(struct Unk0202dae4W *) &data_020a0344).mUnk_02);
+    ((s32(*)(...)) MTX_RotX43_)(sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
     MTX_MultVec43((const Vec3 *) &sp30, (const MtxFx43 *) sp0, (Vec3 *) &sp3c);
     a1->mUnk_20 = sp3c.mUnk_00 >> 0xc;
     a1->mUnk_24 = sp3c.mUnk_08 >> 0xc;
@@ -579,7 +573,7 @@ void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
                     func_0202e22c_inline0(0x4000470, v5->mUnk_20 + (v5->mUnk_2c >> 0xc),
                                           v5->mUnk_24 + (v5->mUnk_30 >> 0xc), 0);
                     s32 angle = (u16) a0->mUnk_70 >> 4;
-                    G3_RotZ(((s16 *) &data_0209cb44)[angle * 2], ((s16 *) &data_0209cb44)[angle * 2 + 1]);
+                    G3_RotZ(((s16 *) &FX_SinCosTable_)[angle * 2], ((s16 *) &FX_SinCosTable_)[angle * 2 + 1]);
                     func_0202e22c_inline0(0x4000470, -w, -h, 0);
                     func_0202e22c_inline1(0x400046c, &v5->mUnk_4c, 0x1000);
                     MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
@@ -979,11 +973,11 @@ void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4) {
     b48.y = a2 - 0x60 << 0xc;
     b48.z = 0;
     MTX_Identity43_(&b0);
-    MTX_RotZ43_(&b0, data_0209cb44[v1 >> 4 << 1], data_0209cb44[(v1 >> 4 << 1) + 1]);
+    MTX_RotZ43_(&b0, FX_SinCosTable_[v1 >> 4 << 1], FX_SinCosTable_[(v1 >> 4 << 1) + 1]);
     v2 = &b48;
     MTX_MultVec43(v2, &b0, v2);
     MTX_Identity43_(&b0);
-    MTX_RotX43_(&b0, data_020a0344.mUnk_00, data_020a0344.mUnk_02);
+    MTX_RotX43_(&b0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
     v3 = &b48;
     MTX_MultVec43(v3, &b0, v3);
     MTX_Identity43_(&b0);

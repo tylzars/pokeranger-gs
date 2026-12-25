@@ -1664,6 +1664,10 @@ libs/NitroSDK/fx/src/code_020728ac.c:
     complete
     .text       start:0x020728ac end:0x02072b8c
 
+libs/NitroSDK/fx/src/fx_sincos.c:
+    complete
+    .rodata     start:0x0209cb44 end:0x020a0b44
+
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/code_02072b8c.c:
     .text       start:0x02072b8c end:0x02072e14

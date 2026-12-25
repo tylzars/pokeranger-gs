@@ -68,7 +68,7 @@ s32 func_0200b4c0(struct CG2DCell *a0, s32 a1, struct Unk0200b91c *a2, s32 a3, s
         }
         if (v7 != 0x1000 || v8 != 0x1000 || v9 != 0) {
             v5 = 1;
-            func_02070dfc(&v1, data_0209cb44[(v9 >> 4) * 2], data_0209cb44[(v9 >> 4) * 2 + 1]);
+            func_02070dfc(&v1, FX_SinCosTable_[(v9 >> 4) * 2], FX_SinCosTable_[(v9 >> 4) * 2 + 1]);
             v2.mUnk_00 = v1.mUnk_00;
             func_02070e08(&v1, &v1, (s32) (0x1000000LL / v7), (s32) (0x1000000LL / v8));
             func_02070e08(&v2, &v2, v7, v8);

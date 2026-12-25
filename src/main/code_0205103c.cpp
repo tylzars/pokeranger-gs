@@ -4,11 +4,11 @@
 #include "main/code_02012fe8.h"
 
 static inline s32 func_0205103c_inline5(u16 a) {
-    return ((const s16 *) data_0209cb44)[(a >> 4) * 2];
+    return ((const s16 *) FX_SinCosTable_)[(a >> 4) * 2];
 }
 
 static inline s32 func_0205103c_inline6(u16 a) {
-    return ((const s16 *) data_0209cb44)[(a >> 4) * 2 + 1];
+    return ((const s16 *) FX_SinCosTable_)[(a >> 4) * 2 + 1];
 }
 
 static inline void func_0205103c_inline(struct Unk0205103c *a, u16 b) {

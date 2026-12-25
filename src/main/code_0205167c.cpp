@@ -194,8 +194,8 @@ struct Unk0209cb44_12 {
 
 static inline void setAngle020517e8(struct Unk020517e8_2 *a0, u16 ang) {
     a0->mUnk_16a = ang;
-    a0->mUnk_16c = ((s16 *) data_0209cb44)[(a0->mUnk_16a >> 4) * 2];
-    a0->mUnk_170 = ((s16 *) data_0209cb44)[(a0->mUnk_16a >> 4) * 2 + 1];
+    a0->mUnk_16c = ((s16 *) FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2];
+    a0->mUnk_170 = ((s16 *) FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2 + 1];
 }
 void func_020517e8(struct Unk020517e8_2 *a0, s32 a1) {
     func_02010968(a0, a1);

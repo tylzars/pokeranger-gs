@@ -279,8 +279,8 @@ void func_ov003_020e6200(s32 a0) {
         }
         Quad6550 *qa = &p->mUnk_20[a];
         u16 idx = FX_Atan2Idx(p->mUnk_24[a].y + p->mUnk_24[b].y, p->mUnk_24[a].x + p->mUnk_24[b].x) >> 4;
-        s32 sn = data_0209cb44[idx << 1];
-        s32 cs = data_0209cb44[(idx << 1) + 1];
+        s32 sn = FX_SinCosTable_[idx << 1];
+        s32 cs = FX_SinCosTable_[(idx << 1) + 1];
         s32 t = (i & 0x1f) << 12;
         TexCoord_6200(0x20000, t);
         Vtx16_6550((qa->x1 + w * cs) >> 12, (qa->y1 - w * sn) >> 12, i);
@@ -538,8 +538,8 @@ void func_ov003_020e6d94(u8 *a0) {
 
     *(s32 *) ((u8 *) a0 + 4) = 0x801;
     *(u16 *) ((u8 *) a0 + 0x1c) += 0x800;
-    *(s32 *) ((u8 *) a0 + 0x14) = *(s16 *) ((u8 *) ((u8 *) &data_0209cb44) + (*(u16 *) ((u8 *) a0 + 0x1c) >> 4 << 2));
-    v1 = *(s16 *) ((u8 *) ((u8 *) &data_0209cb44) + (((*(u16 *) ((u8 *) a0 + 0x1c) >> 4) * 0x2) + 1 << 1));
+    *(s32 *) ((u8 *) a0 + 0x14) = *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + (*(u16 *) ((u8 *) a0 + 0x1c) >> 4 << 2));
+    v1 = *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + (((*(u16 *) ((u8 *) a0 + 0x1c) >> 4) * 0x2) + 1 << 1));
     *(s32 *) ((u8 *) a0 + 0x18) = v1;
-    ((s32(*)(...)) func_0200ce9c)((s32) ((u8 *) &data_020ab4a0), a0, v1, (s32) ((u8 *) &data_0209cb44));
+    ((s32(*)(...)) func_0200ce9c)((s32) ((u8 *) &data_020ab4a0), a0, v1, (s32) ((u8 *) &FX_SinCosTable_));
 }

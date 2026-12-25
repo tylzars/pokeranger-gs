@@ -240,7 +240,7 @@ void func_ov002_020f3fb0(struct Unkov002_020f3fb0Z *a0, s32 a1, s32 a2, s32 a3, 
     v2 = v1 << 0x10;
     a0->mUnk_92c = v2 / 0x168;
     v3 = (u16) -a0->mUnk_92c >> 4 << 1;
-    func_02070dfc(a0->mUnk_934, data_0209cb44[v3], data_0209cb44[v3 + 1]);
+    func_02070dfc(a0->mUnk_934, FX_SinCosTable_[v3], FX_SinCosTable_[v3 + 1]);
     a0->mUnk_948 = data_ov002_0211fadc[a0->mUnk_868];
     a0->mUnk_94c = data_ov002_0211fae2[a0->mUnk_868];
 }

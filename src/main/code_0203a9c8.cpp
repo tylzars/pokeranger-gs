@@ -841,7 +841,7 @@ void func_0203b1ac(struct Unk0203b1acX *a0, FN **a1) {
             *(volatile s32 *) 0x4000470 = 0;
             if (v3->mUnk_0c == 1) {
                 v12 = v3->mUnk_10 >> 4 << 1;
-                G3_RotZ(((s16 *) &data_0209cb44)[v12], ((s16 *) &data_0209cb44)[v12 + 1]);
+                G3_RotZ(((s16 *) &FX_SinCosTable_)[v12], ((s16 *) &FX_SinCosTable_)[v12 + 1]);
             }
             *(volatile s32 *) 0x4000470 = -v7;
             *(volatile s32 *) 0x4000470 = -v10;

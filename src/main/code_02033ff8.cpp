@@ -542,7 +542,7 @@ void func_02034578(struct Unk02034578 *a0, FN **a1) {
                 v5 = a0->mUnk_9a << 0xc;
                 if (v2 == 0) {
                     v11 = v3 + a0->mUnk_e8;
-                    v6 = data_0209cb44[((u16) (a0->mUnk_70 << 8) >> 4) * 2];
+                    v6 = FX_SinCosTable_[((u16) (a0->mUnk_70 << 8) >> 4) * 2];
                     v3 = v11 + (MUL_FIXED12_ROUNDED(v6, 0x114) + 0x114);
                 }
                 v7 = MUL_FIXED12_ROUNDED(v4, v3);

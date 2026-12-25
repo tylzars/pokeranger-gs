@@ -947,8 +947,8 @@ void func_ov003_020f15b8(s32 a0, s32 a1, s32 a2, s32 a3) {
     u16 n = ((Unk020f1798O *) a0)->mUnk_256[a1].mUnk_00;
     Unk020031ac pos = *(Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
     s32 r = m * n;
-    pos.mUnk_00 += func_020f12e0_mul(((s16 *) &data_0209cb44)[(*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1) + 1], r);
-    pos.mUnk_04 += func_020f12e0_mul(((s16 *) &data_0209cb44)[*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1], r);
+    pos.mUnk_00 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[(*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1) + 1], r);
+    pos.mUnk_04 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1], r);
     func_020139a0((struct Unk020139a0 *) (a0 + 0xb0), (struct Unk020139a0B *) &pos, n);
 }
 
@@ -1281,9 +1281,9 @@ void func_ov003_020f1798(s32 a0, s32 a1, s32 a2, s32 a3) {
     *(Unk020031ac *) a2 = *(Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
     s32 r = m * n;
     ((Unk020031ac *) a2)->mUnk_00 +=
-        (s32) (((s64) r * ((s16 *) &data_0209cb44)[(*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1) + 1] + 0x800) >> 12);
+        (s32) (((s64) r * ((s16 *) &FX_SinCosTable_)[(*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1) + 1] + 0x800) >> 12);
     ((Unk020031ac *) a2)->mUnk_04 +=
-        (s32) (((s64) r * ((s16 *) &data_0209cb44)[*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1] + 0x800) >> 12);
+        (s32) (((s64) r * ((s16 *) &FX_SinCosTable_)[*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1] + 0x800) >> 12);
     func_020139a0((struct Unk020139a0 *) (a0 + 0xb0), (struct Unk020139a0B *) a2, n);
 }
 

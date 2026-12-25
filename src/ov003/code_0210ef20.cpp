@@ -433,7 +433,7 @@ void func_ov003_0210f248(struct Unkov003_0210f248X *a0) {
         s32 z;
         s32 limit;
 
-        pos.mUnk_00 += MUL_FIXED12_ROUNDED(-(pos.mUnk_08 + 0x40000), data_0209cb44[angle >> 4 << 1]);
+        pos.mUnk_00 += MUL_FIXED12_ROUNDED(-(pos.mUnk_08 + 0x40000), FX_SinCosTable_[angle >> 4 << 1]);
         z = pos.mUnk_08;
         if (z < 0) {
             z = -z;
@@ -603,8 +603,8 @@ void func_ov003_0210f474(struct Unkov003_0210f474 *a0) {
     }
     *(u16 *) ((u8 *) a0 + 0x16a) = -*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x1e0) + 0x60);
     *(s32 *) ((u8 *) a0 + 0x16c) =
-        *(s16 *) ((u8 *) ((struct Unk0209cb44_3 *) &data_0209cb44) + (*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 2));
-    *(s32 *) ((u8 *) a0 + 0x170) = *(s16 *) ((u8 *) ((struct Unk0209cb44_3 *) &data_0209cb44) +
+        *(s16 *) ((u8 *) ((struct Unk0209cb44_3 *) &FX_SinCosTable_) + (*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 2));
+    *(s32 *) ((u8 *) a0 + 0x170) = *(s16 *) ((u8 *) ((struct Unk0209cb44_3 *) &FX_SinCosTable_) +
                                              ((*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1 << 1));
     func_ov003_021007a8((struct Unkov003_021007a8 *) *(s32 *) ((u8 *) a0 + 0x1e0),
                         (struct Unk0207178c_4 *) &a0->mUnk_1e4, (s32 *) sp10, (s32 *) spc);

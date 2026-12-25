@@ -73,7 +73,7 @@ struct Unkov002_020feddc_109 {
 const s32 data_ov002_0211fae8[18] = {0x41f, 0x422, 0x411, 0x423, 0x412, 0x418, 0x424, 0x424, 0x424,
                                      0x414, 0x41c, 0x41d, 0x41e, 0x419, 0x415, 0x421, 0x413, 0x420};
 
-// non-matching: frame, regs, order: 61 words differ (first +0x10)
+// non-matching: frame, regs, order
 s32 func_ov002_020feddc(s32 a0, struct Unkov002_020feddc_109 a1) {
     struct Unkov002_020feddcX *v1;
     s32 v2;
@@ -130,12 +130,12 @@ s32 func_ov002_020feddc(s32 a0, struct Unkov002_020feddc_109 a1) {
                         v10 = v12;
                         break;
                     }
-                    sp20.mUnk_00 = (((s16 *) &data_0209cb44)[(v3 >> 4 << 1) + 1]);
-                    sp20.mUnk_04 = (((s16 *) &data_0209cb44)[v3 >> 4 << 1]);
+                    sp20.mUnk_00 = (((s16 *) &FX_SinCosTable_)[(v3 >> 4 << 1) + 1]);
+                    sp20.mUnk_04 = (((s16 *) &FX_SinCosTable_)[v3 >> 4 << 1]);
                     v26 = func_0200316c((struct Unk0200316cB *) &sp20, (struct Unk0200316cB *) &sp28);
                     if (v26 != 0 &&
                         (s32) ((((s64) v26 << 0xc) / (s64) v25)) >
-                            (((s16 *) &data_0209cb44)[((u16) (((a1.mUnk_10 >> 1) << 0x10) / 0x168) >> 4 << 1) + 1]) &&
+                            (((s16 *) &FX_SinCosTable_)[((u16) (((a1.mUnk_10 >> 1) << 0x10) / 0x168) >> 4 << 1) + 1]) &&
                         v25 < v9) {
                         v9 = v25;
                         v10 = v12;
@@ -1339,7 +1339,7 @@ struct Unk020c15a8_17 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
-// non-matching: regs: 13 words differ (first +0xc)
+// non-matching: regs
 struct Unkov002_020f7d84_4 *func_ov002_020ff450(struct Unkov002_020f7d84_4 *a0) {
     struct Unkov002_021260e0_15 *v1;
     u32 v2;

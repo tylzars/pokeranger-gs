@@ -635,8 +635,8 @@ void func_ov003_0210c91c(struct Unkov003_0210c91cZ *a0) {
 
     v1 = a0->mUnk_262 >> 4 << 1;
     v2 = a0->mUnk_25c;
-    v3 = data_0209cb44[v1];
-    v4 = data_0209cb44[v1 + 1];
+    v3 = FX_SinCosTable_[v1];
+    v4 = FX_SinCosTable_[v1 + 1];
     v5 = (s64) v2 * v4;
     a0->mUnk_280 = a0->mUnk_280 - (s32) (((s64) v2 * v3 + 0x800) >> 12);
     a0->mUnk_288 = a0->mUnk_288 - (s32) ((v5 + 0x800) >> 12);
@@ -689,8 +689,8 @@ s32 func_ov003_0210c9dc(struct Unkov003_0210c9dcZ *a0) {
     v1 = 0;
     v2 = a0->mUnk_262 >> 4 << 1;
     v3 = a0->mUnk_25c;
-    a0->mUnk_280 = a0->mUnk_280 - (s32) (((s64) v3 * (((s16 *) &data_0209cb44)[v2]) + 0x800) >> 12);
-    a0->mUnk_288 = a0->mUnk_288 - (s32) ((((s64) v3 * (((s16 *) &data_0209cb44)[v2 + 1])) + 0x800) >> 12);
+    a0->mUnk_280 = a0->mUnk_280 - (s32) (((s64) v3 * (((s16 *) &FX_SinCosTable_)[v2]) + 0x800) >> 12);
+    a0->mUnk_288 = a0->mUnk_288 - (s32) ((((s64) v3 * (((s16 *) &FX_SinCosTable_)[v2 + 1])) + 0x800) >> 12);
     v7 = a0->mUnk_280;
     v8 = v1 - 0x1100000;
     if (v7 < v8) {
@@ -1088,7 +1088,7 @@ void CSkyPlayer::func_ov003_0210ccd8() {
     }
     u16 v2 = (mUnk_8ac << 0x10) / 0x1b0;
     mUnk_264 = v2;
-    mUnk_f0.mUnk_04 = MUL_FIXED12_ROUNDED(mUnk_268, data_0209cb44[(v2 >> 4) * 2 + 1]);
+    mUnk_f0.mUnk_04 = MUL_FIXED12_ROUNDED(mUnk_268, FX_SinCosTable_[(v2 >> 4) * 2 + 1]);
     if (mUnk_898 != 0 || mUnk_89c != 0) {
         return;
     }
@@ -1140,8 +1140,8 @@ void func_ov003_0210cf10(struct Unkov003_0210cf10Y *a0, s32 a1) {
     s32 idx = (a0->mUnk_260 >> 4) << 1;
     s32 x = v1->mUnk_00;
     s32 y = v1->mUnk_04;
-    x += MUL_FIXED12_ROUNDED(a1, data_0209cb44[idx + 1]);
-    y += MUL_FIXED12_ROUNDED(a1, data_0209cb44[idx]);
+    x += MUL_FIXED12_ROUNDED(a1, FX_SinCosTable_[idx + 1]);
+    y += MUL_FIXED12_ROUNDED(a1, FX_SinCosTable_[idx]);
     pos.mUnk_00 = x;
     pos.mUnk_04 = y;
     if (pos.mUnk_00 > 0xf0000) {

@@ -247,7 +247,7 @@ s32 func_ov003_02102598(struct Unkov003_02102e28 *a0) {
     s32 v3;
 
     v1 = a0->mUnk_08;
-    v2 = data_0209cb44[((u16) ((v1 << 0x10) / 0x168) >> 4) * 2];
+    v2 = FX_SinCosTable_[((u16) ((v1 << 0x10) / 0x168) >> 4) * 2];
     v3 = a0->mUnk_04;
     return a0->mUnk_00 + (s32) (((s64) v2 * v3 + 0x800) >> 12);
 }
@@ -258,7 +258,7 @@ s32 func_ov003_021025fc(struct Unkov003_02102e28 *a0) {
     s32 v3;
 
     v1 = a0->mUnk_08;
-    v2 = data_0209cb44[((u16) ((v1 << 0x10) / 0x168) >> 4 << 1) + 1];
+    v2 = FX_SinCosTable_[((u16) ((v1 << 0x10) / 0x168) >> 4 << 1) + 1];
     v3 = a0->mUnk_04;
     return a0->mUnk_00 + (s32) (((s64) v2 * v3 + 0x800) >> 12);
 }

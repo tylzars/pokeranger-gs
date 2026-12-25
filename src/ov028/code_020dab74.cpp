@@ -198,9 +198,10 @@ struct Unkov028_020daee0Y *func_ov028_020daee0(struct Unkov028_020daee0Y *a0) {
             v9 = *(s32 *) ((u8 *) v7 + 0x10) + 0x12;
             *(s32 *) ((u8 *) v7 + 0x10) = v9;
             *(s32 *) ((u8 *) v7 + 0x5a4) =
-                v2 + (((struct Unkov028_020daee0X *) &data_0209cb44)[v9 >> 4].mUnk_00 * 0x2) >> 0xc;
+                v2 + (((struct Unkov028_020daee0X *) &FX_SinCosTable_)[v9 >> 4].mUnk_00 * 0x2) >> 0xc;
             *(s32 *) ((u8 *) v7 + 0xb38) =
-                v6 + (((struct Unkov028_020daee0X *) &data_0209cb44)[*(s32 *) ((u8 *) v7 + 0x10) >> 4].mUnk_02 * 0x2) >>
+                v6 + (((struct Unkov028_020daee0X *) &FX_SinCosTable_)[*(s32 *) ((u8 *) v7 + 0x10) >> 4].mUnk_02 *
+                      0x2) >>
                 0xc;
             v6 += v5;
             v7 += 0x15;
@@ -220,14 +221,6 @@ void CDemoCloud::func_v5() {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
 }
 
-struct Unk020a0744 {
-    /* 00 */ u8 pad_00[0x70];
-    /* 70 */ s16 mUnk_70;
-    /* 72 */ s16 mUnk_72;
-};
-
-extern struct Unk020a0744 data_020a0744;
-
 static inline void func_ov028_020dafd4_inline(s32 x, s32 y, s32 z) {
     *(volatile s32 *) 0x4000470 = x;
     *(volatile s32 *) 0x4000470 = y;
@@ -242,7 +235,7 @@ s32 CDemoCloud::func_v2(s32 a1, struct Unk020291bcB *a2) {
 
     *(volatile s32 *) 0x4000450 = 0;
     func_ov028_020dafd4_inline(0x80, 0x50, a1 + 1);
-    G3_RotZ(data_020a0744.mUnk_70, data_020a0744.mUnk_72);
+    G3_RotZ(SIN_OF_ANGLE(DEG_TO_ANGLE(340 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(340 << 12)));
     return 1;
 }
 

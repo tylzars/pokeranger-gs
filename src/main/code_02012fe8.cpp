@@ -389,10 +389,10 @@ s32 func_02013794(struct Unk02013730 *a0, s32 a1) {
             break;
         case 4:
             a0->mUnk_34 = a0->mUnk_34 + a0->mUnk_36;
-            v20 = data_0209cb44[(a0->mUnk_34 >> 4 << 1) + 1];
+            v20 = FX_SinCosTable_[(a0->mUnk_34 >> 4 << 1) + 1];
             v21 = a0->mUnk_2c;
             a0->mUnk_04 = a0->mUnk_24 + MUL_FIXED12_ROUNDED(v20, v21);
-            v22 = data_0209cb44[a0->mUnk_34 >> 4 << 1];
+            v22 = FX_SinCosTable_[a0->mUnk_34 >> 4 << 1];
             v23 = a0->mUnk_30;
             v3 = a0->mUnk_28 + MUL_FIXED12_ROUNDED(v22, v23);
             a0->mUnk_08 = v3;
@@ -449,8 +449,8 @@ void func_020139d8(struct Unk020139d8 *a0, struct Unk020031ac *a1, s32 a2) {
 void func_02013a88(void *a0, s32 a1, s32 a2) {
     struct Unk020139d8 *v1 = (struct Unk020139d8 *) a0;
     s32 v2 = a1 >> 4;
-    s32 v3 = data_0209cb44[v2 << 1];
-    s32 v4 = data_0209cb44[(v2 << 1) + 1];
+    s32 v3 = FX_SinCosTable_[v2 << 1];
+    s32 v4 = FX_SinCosTable_[(v2 << 1) + 1];
 
     v1->mUnk_00 = 3;
     v1->mUnk_1c = MUL_FIXED12_ROUNDED(v4, a2);

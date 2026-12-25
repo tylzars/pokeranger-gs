@@ -408,7 +408,7 @@ void func_020403f8(struct Unk020400b0 *a0, s32 a1, s32 a2, s16 *a3, s16 *a4) {
     }
     v3 = (a2 - 1) * 0x2d + MATH_Rand16_i(&data_020c20bc, 0x28);
     u16 r = (v3 << 0x10) / 0x168;
-    func_02070dfc(&b0, data_0209cb44[(r >> 4) * 2], data_0209cb44[(r >> 4) * 2 + 1]);
+    func_02070dfc(&b0, FX_SinCosTable_[(r >> 4) * 2], FX_SinCosTable_[(r >> 4) * 2 + 1]);
     *a3 += FX_Mul(b0.mUnk_00, 0x10000) >> 12;
     *a4 += FX_Mul(b0.mUnk_04, 0x10000) >> 12;
 }

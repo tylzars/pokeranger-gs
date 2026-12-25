@@ -295,8 +295,8 @@ void func_ov002_020d3d10(s32 a0) {
     v7 = *(s32 *) ((u8 *) a0 + 0x20);
     v8 = 0;
     if (v6 > 0) {
-        v9 = *(s16 *) ((u8 *) ((struct Unk0209cb44_5 *) &data_0209cb44) + ((v5 >> 4 * 0x2) + 1 * 0x2));
-        v10 = *(s16 *) ((u8 *) ((struct Unk0209cb44_5 *) &data_0209cb44) + (v5 >> 4 * 0x2 << 1));
+        v9 = *(s16 *) ((u8 *) ((struct Unk0209cb44_5 *) &FX_SinCosTable_) + ((v5 >> 4 * 0x2) + 1 * 0x2));
+        v10 = *(s16 *) ((u8 *) ((struct Unk0209cb44_5 *) &FX_SinCosTable_) + (v5 >> 4 * 0x2 << 1));
         if (v6 > 0) {
             v11 = v9 >> 0x1f << 0x10;
             v12 = v10 >> 0x1f << 0x10;

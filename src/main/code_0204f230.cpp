@@ -643,7 +643,7 @@ void func_0204f7d4(struct Unk0204f550_2 *a0) {
     v2 = v1 % 0x78;
     v3 = &a0->mUnk_04;
     ((UnkVirtuals *) v3)
-        ->func_v8(a0->mUnk_3c4 + (((struct Unk0209cb44_10 *) &data_0209cb44)[(u16) (v2 << 0xa) >> 4].mUnk_00 << 1),
+        ->func_v8(a0->mUnk_3c4 + (((struct Unk0209cb44_10 *) &FX_SinCosTable_)[(u16) (v2 << 0xa) >> 4].mUnk_00 << 1),
                   a0->mUnk_3c8, a0->mUnk_3cc + (u16) (v2 >> 3 << 0xc));
     v4 = 0x1000;
     if (v2 < 0x1e) {
@@ -682,7 +682,7 @@ void func_0204f8f8(struct Unk0204f550_2 *a0) {
     v1 = a0->mUnk_3d4;
     v2 = &a0->mUnk_04;
     ((UnkVirtuals *) v2)
-        ->func_v8(a0->mUnk_3c4 + (((struct Unk0209cb44_10 *) &data_0209cb44)[(u16) (v1 << 0xa) >> 4].mUnk_00 << 2),
+        ->func_v8(a0->mUnk_3c4 + (((struct Unk0209cb44_10 *) &FX_SinCosTable_)[(u16) (v1 << 0xa) >> 4].mUnk_00 << 2),
                   a0->mUnk_3c8, a0->mUnk_3cc + (u16) (v1 >> 1 << 0xc));
     a0->mUnk_04.mUnk_160 = 0x1000;
     a0->mUnk_04.mUnk_164 = 0x1000;

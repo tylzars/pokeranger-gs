@@ -137,8 +137,8 @@ s32 func_02053fac(struct Unk02053facW_2 *a0) {
                     v13 = &a0->mUnk_198->mUnk_00[v12];
                     v12++;
                     v13->mUnk_16a = 0;
-                    v13->mUnk_16c = ((struct Unk02053facV *) &data_0209cb44)[v13->mUnk_16a >> 4].mUnk_00;
-                    v13->mUnk_170 = ((struct Unk02053facV *) &data_0209cb44)[v13->mUnk_16a >> 4].mUnk_02;
+                    v13->mUnk_16c = ((struct Unk02053facV *) &FX_SinCosTable_)[v13->mUnk_16a >> 4].mUnk_00;
+                    v13->mUnk_170 = ((struct Unk02053facV *) &FX_SinCosTable_)[v13->mUnk_16a >> 4].mUnk_02;
                 } while (v12 < a0->mUnk_18c);
             }
             v14 = a0->mUnk_184;

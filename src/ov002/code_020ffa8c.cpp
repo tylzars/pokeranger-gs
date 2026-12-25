@@ -440,8 +440,8 @@ void func_ov002_0210026c(struct Unkov002_0210026cY *a0, s32 a1, struct Unkov002_
     b28.mUnk_08 = v4;
     v5 = FX_Atan2Idx(v4, v3);
     v6 = a0->mUnk_7f8 * a4;
-    b40.mUnk_00 = v2->mUnk_00 + mul0210026c(v6, data_0209cb44[(v5 >> 4 << 1) + 1]);
-    b40.mUnk_04 = v2->mUnk_04 + mul0210026c(v6, data_0209cb44[v5 >> 4 << 1]);
+    b40.mUnk_00 = v2->mUnk_00 + mul0210026c(v6, FX_SinCosTable_[(v5 >> 4 << 1) + 1]);
+    b40.mUnk_04 = v2->mUnk_04 + mul0210026c(v6, FX_SinCosTable_[v5 >> 4 << 1]);
     v9 = a0->mUnk_828 != 0 ? 0xe000 : 0x7000;
     v10 = 0;
     if (func_ov002_020f83c4((struct Unkov002_020f83c4D **) (&data_ov002_02129914), (struct Unkov002_020f83c4B *) v2, v9,

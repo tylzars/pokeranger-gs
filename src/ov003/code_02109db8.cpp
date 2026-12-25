@@ -86,7 +86,7 @@ void CSkyActor::func_v3() {
     s32 m[4];
     s32 g = mUnk_200 + mUnk_20.mUnk_24.mUnk_00;
     s32 h = mUnk_204 + mUnk_20.mUnk_24.mUnk_04 - mUnk_20.mUnk_2c - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
-    func_02070dfc(m, data_0209cb44[((u16) f >> 4) * 2], data_0209cb44[((u16) f >> 4) * 2 + 1]);
+    func_02070dfc(m, FX_SinCosTable_[((u16) f >> 4) * 2], FX_SinCosTable_[((u16) f >> 4) * 2 + 1]);
     s32 i;
     s32 j;
     if (mUnk_214 == 0x1000) {
@@ -545,8 +545,8 @@ void func_ov003_0210a74c(struct Unkov003_0210a74cY *a0, struct Unkov003_0210a74c
     if (v1 && ((s32) a0->mUnk_1e8 & 8) != 0) {
         v2 -= v1->mUnk_60;
     }
-    func_02070dfc(&sp8, ((s16 *) &data_0209cb44)[(u16) v2 >> 4 << 1],
-                  ((s16 *) &data_0209cb44)[((u16) v2 >> 4 << 1) + 1]);
+    func_02070dfc(&sp8, ((s16 *) &FX_SinCosTable_)[(u16) v2 >> 4 << 1],
+                  ((s16 *) &FX_SinCosTable_)[((u16) v2 >> 4 << 1) + 1]);
     v6 = a0->mUnk_200 + a0->mUnk_44;
     v7 = a0->mUnk_204 + a0->mUnk_48 - a0->mUnk_4c - (a0->mUnk_f4 + a0->mUnk_f8);
     v6 += a1->mUnk_00;
@@ -659,7 +659,7 @@ s32 func_ov003_0210a998(struct Unkov003_0210a998W *a0, s32 a1) {
     *(volatile s32 *) 0x400046c = 0x1000;
     v9 = a0->mUnk_0c;
     if ((v9->mUnk_1e8 & 0x40) != 0 && (v10 = (u16) (0x2aaa - v9->mUnk_1d8->mUnk_58)) != 0) {
-        MultRotationX(data_0209cb44[v10 >> 4 << 1], data_0209cb44[(v10 >> 4 << 1) + 1]);
+        MultRotationX(FX_SinCosTable_[v10 >> 4 << 1], FX_SinCosTable_[(v10 >> 4 << 1) + 1]);
     }
     return v4;
 }

@@ -1207,14 +1207,14 @@ void func_ov025_020d18c8(struct Unkov025_020d18c8Z *a0) {
         a0->mUnk_1d4 = 1;
     }
     v3 = (u16) ((a0->mUnk_1ec << 0xf) / a0->mUnk_1e0) >> 4 << 1;
-    v4 = data_0209cb44[v3 + 1];
+    v4 = FX_SinCosTable_[v3 + 1];
     v5 = a0->mUnk_5d8;
-    v6 = data_0209cb44[v3];
+    v6 = FX_SinCosTable_[v3];
     v7 = a0->mUnk_5dc;
     v8 = (s32) (((s64) v4 * v5 + 0x800) >> 12);
     v9 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
     v10 = FX_Atan2Idx(a0->mUnk_1fc - a0->mUnk_1f4, a0->mUnk_1f8 - a0->mUnk_1f0) >> 4 << 1;
-    func_02070dfc(&sp0, data_0209cb44[v10], data_0209cb44[v10 + 1]);
+    func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
     v14 = a0->mUnk_1f0 + (Unk020d18c8_Mul(sp0.mUnk_00, v8) + Unk020d18c8_Mul(sp0.mUnk_08, v9));
     v15 = a0->mUnk_1f4 + (Unk020d18c8_Mul(sp0.mUnk_04, v8) + Unk020d18c8_Mul(sp0.mUnk_0c, v9));
     a0->mUnk_c8 = v15;

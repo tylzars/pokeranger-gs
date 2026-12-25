@@ -196,7 +196,7 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
         pos.y >>= 0xc;
         v22 = data_020c20bc_inline(pos.y + 1);
         v24 = (u16) (0x7fff & data_020c20bc_inline(0));
-        v23 = ((s16 *) &data_0209cb44);
+        v23 = ((s16 *) &FX_SinCosTable_);
         pos.x = v22 * v23[v24 >> 4 << 1] + 0x80000;
         pos.y = v22 * v23[(v24 >> 4 << 1) + 1] + 0x60000;
     }

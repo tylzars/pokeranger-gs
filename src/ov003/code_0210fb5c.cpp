@@ -679,10 +679,10 @@ void func_ov003_0211019c(struct Unkov003_0211019cY *a0) {
         a0->mUnk_164 = v6;
     }
     v7 = (u16) ((a0->mUnk_768 << 0xf) / a0->mUnk_764) >> 4 << 1;
-    v8 = -(s32) (((s64) ((s16 *) &data_0209cb44)[v7 + 1] * a0->mUnk_794 + 0x800) >> 12);
-    v9 = (s32) (((s64) ((s16 *) &data_0209cb44)[v7] * a0->mUnk_798 + 0x800) >> 12);
+    v8 = -(s32) (((s64) ((s16 *) &FX_SinCosTable_)[v7 + 1] * a0->mUnk_794 + 0x800) >> 12);
+    v9 = (s32) (((s64) ((s16 *) &FX_SinCosTable_)[v7] * a0->mUnk_798 + 0x800) >> 12);
     v10 = FX_Atan2Idx(a0->mUnk_75c - a0->mUnk_750, a0->mUnk_758 - a0->mUnk_74c) >> 4 << 1;
-    func_02070dfc(&sp8, ((s16 *) &data_0209cb44)[v10], ((s16 *) &data_0209cb44)[v10 + 1]);
+    func_02070dfc(&sp8, ((s16 *) &FX_SinCosTable_)[v10], ((s16 *) &FX_SinCosTable_)[v10 + 1]);
     sp0.mUnk_00 = a0->mUnk_74c +
                   ((s32) (((s64) sp8.mUnk_00 * v8 + 0x800) >> 12) + (s32) (((s64) sp8.mUnk_08 * v9 + 0x800) >> 12));
     sp0.mUnk_04 = a0->mUnk_750 +
@@ -1529,9 +1529,7 @@ struct Unkov003_021105c4Y {
     /* 27a */ u16 mUnk_27a;
 };
 
-extern s16 data_0209db44;
-
-// non-matching: frame, regs, order
+// non-matching: regs
 void func_ov003_021105c4(struct Unkov003_021105c4Z *a0) {
     s32 v1;
     s32 v2;
@@ -1543,13 +1541,13 @@ void func_ov003_021105c4(struct Unkov003_021105c4Z *a0) {
     a0->mUnk_754 = a0->mUnk_1e4;
     v1 = a0->mUnk_76c * 0x1e;
     v2 = (*(struct Unkov003_021105c4Y **) &data_ov003_02123148)->mUnk_27a >> 4 << 1;
-    s16 *tb = (s16 *) &data_0209cb44;
+    s16 *tb = (s16 *) &FX_SinCosTable_;
     v3 = tb[v2];
     v4 = tb[v2 + 1];
     a0->mUnk_758 = a0->mUnk_1dc - (s32) ((v3 * (s64) v1 + 0x800) >> 12);
     a0->mUnk_75c = a0->mUnk_1e0 - 0x80000;
     a0->mUnk_760 = a0->mUnk_1e4 - (s32) (((s64) v1 * v4 + 0x800) >> 12);
-    a0->mUnk_750 = a0->mUnk_1e0 - (data_0209db44 << 6);
+    a0->mUnk_750 = a0->mUnk_1e0 - (SIN_OF_ANGLE(DEG_TO_ANGLE(90 << 12)) << 6);
     a0->mUnk_764 = 0x3c;
     a0->mUnk_768 = 0;
     a0->mUnk_1e8 &= ~0x30400000;

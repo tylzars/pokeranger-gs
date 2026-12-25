@@ -34,8 +34,8 @@ void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov00
     }
     if (v3 > a5) {
         u16 angle = FX_Atan2Idx(v2, v1);
-        s32 y = MUL_FIXED12_ROUNDED(data_0209cb44[(angle >> 4) * 2], a5);
-        s32 x = MUL_FIXED12_ROUNDED(data_0209cb44[(angle >> 4) * 2 + 1], a5);
+        s32 y = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2], a5);
+        s32 x = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(angle >> 4) * 2 + 1], a5);
         if (x == 0 && v1 != 0) {
             x = v1;
         }
@@ -49,13 +49,13 @@ void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov00
         u16 inv = -angle;
         s32 dx = a2->mUnk_00 - a1->mUnk_00;
         s32 dy = a2->mUnk_04 - a1->mUnk_04;
-        s32 sin = data_0209cb44[(inv >> 4) * 2];
-        s32 cos = data_0209cb44[(inv >> 4) * 2 + 1];
+        s32 sin = FX_SinCosTable_[(inv >> 4) * 2];
+        s32 cos = FX_SinCosTable_[(inv >> 4) * 2 + 1];
         s32 py = MUL_FIXED12_ROUNDED(sin, dx) + MUL_FIXED12_ROUNDED(cos, dy);
         s32 h = FX_Sqrt(MUL_FIXED12_ROUNDED(a4, a4) - MUL_FIXED12_ROUNDED(py, py));
         s32 r = MUL_FIXED12_ROUNDED(cos, dx) - MUL_FIXED12_ROUNDED(sin, dy) - h;
-        b8.mUnk_00 = a1->mUnk_00 + MUL_FIXED12_ROUNDED(r, data_0209cb44[(angle >> 4) * 2 + 1]);
-        b8.mUnk_04 = a1->mUnk_04 + MUL_FIXED12_ROUNDED(r, data_0209cb44[(angle >> 4) * 2]);
+        b8.mUnk_00 = a1->mUnk_00 + MUL_FIXED12_ROUNDED(r, FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+        b8.mUnk_04 = a1->mUnk_04 + MUL_FIXED12_ROUNDED(r, FX_SinCosTable_[(angle >> 4) * 2]);
     }
     a3->mUnk_00 = b8.mUnk_00;
     a3->mUnk_04 = b8.mUnk_04;

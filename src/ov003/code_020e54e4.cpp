@@ -95,7 +95,7 @@ struct Unkov003_020e5580U {
     /* 1c */ u8 mUnk_1c;
 };
 
-extern const s16 data_0209cb44[];
+#include "fx_sincos.h"
 
 static inline u32 func_ov003_020e5580_wrap(struct Unkov003_020e5580Y *a0) {
     u32 i = a0->mUnk_40 + a0->mUnk_0c;
@@ -132,7 +132,7 @@ void func_ov003_020e5580(struct Unkov003_020e5580Y *a0, struct Unkov003_020e5580
     v5[a0->mUnk_44].mUnk_08 = v5[0].mUnk_00;
     u16 angle = FX_Atan2Idx(v5[a0->mUnk_44].mUnk_08.mUnk_04 - v5[a0->mUnk_44].mUnk_00.mUnk_04,
                             v5[a0->mUnk_44].mUnk_08.mUnk_00 - v5[a0->mUnk_44].mUnk_00.mUnk_00);
-    func_ov003_020e5580_set(&v6[a0->mUnk_44], data_0209cb44[(angle >> 4) * 2], data_0209cb44[(angle >> 4) * 2 + 1]);
+    func_ov003_020e5580_set(&v6[a0->mUnk_44], FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
     a1->mUnk_18 = a0->mUnk_44 + 1;
     if (a0->mUnk_60 != 0) {
         a1->mUnk_1c = 1;
@@ -181,8 +181,8 @@ void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
         s32 v7 = FX_Atan2Idx(v2[v1].mUnk_08.mUnk_04 - v2[v1].mUnk_00.mUnk_04,
                              v2[v1].mUnk_08.mUnk_00 - v2[v1].mUnk_00.mUnk_00) >>
                  4;
-        v3[v1].mUnk_00 = data_0209cb44[v7 * 2];
-        v3[v1].mUnk_04 = data_0209cb44[v7 * 2 + 1];
+        v3[v1].mUnk_00 = FX_SinCosTable_[v7 * 2];
+        v3[v1].mUnk_04 = FX_SinCosTable_[v7 * 2 + 1];
     }
     a1->mUnk_18 = mUnk_44 + v4 + 1;
     a1->mUnk_1c = 2;
