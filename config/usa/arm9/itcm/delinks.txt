@@ -7,6 +7,16 @@ libs/itcm/src/interrupt_handler.s:
     .text       start:0x01ff8134 end:0x01ff8318
 
 // provisional: file name and boundaries
+libs/itcm/src/dma_transfer_start_and_card_reboot.c:
+    complete
+    .text       start:0x01ff8318 end:0x01ff834c
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01ff8434.c:
+    complete
+    .text       start:0x01ff8434 end:0x01ff85b4
+
+// provisional: file name and boundaries
 libs/itcm/src/mi_dma_itcm.c:
     complete
     .text       start:0x01ff85b4 end:0x01ff8780

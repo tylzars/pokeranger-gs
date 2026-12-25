@@ -20,7 +20,18 @@
 #define reg_G3X_DISP3DCNT (*(vu16 *) 0x04000060)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
 #define reg_PAD_KEYINPUT (*(const vu16 *) 0x04000130)
+#define reg_MI_MCCNT0_B1 (*(vu8 *) 0x040001a1)
+#define reg_MI_MCCNT1 (*(vu32 *) 0x040001a4)
+#define reg_MI_MCCMD0_B0 (*(vu8 *) 0x040001a8)
+#define reg_MI_MCCMD0_B1 (*(vu8 *) 0x040001a9)
+#define reg_MI_MCCMD0_B2 (*(vu8 *) 0x040001aa)
+#define reg_MI_MCCMD0_B3 (*(vu8 *) 0x040001ab)
+#define reg_MI_MCCMD1_B0 (*(vu8 *) 0x040001ac)
+#define reg_MI_MCCMD1_B1 (*(vu8 *) 0x040001ad)
+#define reg_MI_MCCMD1_B2 (*(vu8 *) 0x040001ae)
+#define reg_MI_MCCMD1_B3 (*(vu8 *) 0x040001af)
 #define reg_MI_EXMEMCNT (*(vu16 *) 0x04000204)
+#define reg_OS_IME (*(vu16 *) 0x04000208)
 #define reg_OS_IF (*(vu32 *) 0x04000214)
 #define reg_GX_VRAMCNT_A (*(vu8 *) 0x04000240)
 #define reg_GX_VRAMCNT_B (*(vu8 *) 0x04000241)
@@ -57,6 +68,7 @@
 #define reg_G2S_DB_WININ (*(vu16 *) 0x04001048)
 #define reg_G2S_DB_WINOUT (*(vu16 *) 0x0400104a)
 #define reg_G2S_DB_BLDCNT (*(vu16 *) 0x04001050)
+#define reg_MI_MCD1 (*(vu32 *) 0x04100010)
 #define HW_BG_PLTT 0x05000000
 #define HW_BG_VRAM 0x06000000
 #define HW_BUTTON_XY_BUF 0x027fffa8
