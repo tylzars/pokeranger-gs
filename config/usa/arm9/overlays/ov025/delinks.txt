@@ -8,6 +8,7 @@
 // provisional: file name and boundaries
 src/ov025/code_020d00c0_ov025.cpp:
     .text       start:0x020d00c0 end:0x020d0d88
+    .bss        start:0x020d2b00 end:0x020d2b04
 
 // provisional: file name and boundaries
 src/ov025/code_020d0d88.cpp:

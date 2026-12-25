@@ -5983,6 +5983,7 @@ data_020ab4a0 kind:bss addr:0x020ab4a0
 data_020ab4b8 kind:bss addr:0x020ab4b8
 data_020ab4bc kind:bss addr:0x020ab4bc
 data_020ab4c8 kind:bss addr:0x020ab4c8
+@1125 kind:bss addr:0x020ab57c local
 data_020ab588 kind:bss addr:0x020ab588
 data_020b020a kind:bss addr:0x020b020a
 data_020b4588 kind:bss addr:0x020b4588

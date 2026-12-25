@@ -13367,10 +13367,6 @@ from:0x0209ca10 kind:load to:0x0206b6fc module:main
 from:0x0209ca14 kind:load to:0x0206b41c module:main
 from:0x0209ca18 kind:load to:0x0206b62c module:main
 from:0x0209ca1c kind:load to:0x0206b898 module:main
-from:0x0209d9e0 kind:load to:0x022d0fda module:overlay(4)
-from:0x0209d9f4 kind:load to:0x020de848 add:0x2796 module:overlays(28,30)
-from:0x0209fc94 kind:load to:0x020d5eec add:0x19136 module:overlay(30)
-from:0x0209fca8 kind:load to:0x022df026 module:overlay(4)
 from:0x020a1890 kind:load to:0x0207be74 module:main
 from:0x020a1894 kind:load to:0x0207bea0 module:main
 from:0x020a1898 kind:load to:0x0207becc module:main

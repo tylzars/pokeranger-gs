@@ -78,6 +78,7 @@ src/ov002/code_020d9e58.cpp:
 // provisional: file name and boundaries
 src/ov002/code_020da1d0.cpp:
     .text       start:0x020da1d0 end:0x020daeac
+    .rodata     start:0x0211fa30 end:0x0211fa38
 
 // provisional: file name and boundaries
 src/ov002/code_020daeac_ov002.cpp:
@@ -112,6 +113,7 @@ src/ov002/code_020de7f0.cpp:
 // provisional: file name and boundaries
 src/ov002/code_020df450.cpp:
     .text       start:0x020df450 end:0x020dfef0
+    .rodata     start:0x0211fa48 end:0x0211fa60
 
 // provisional: file name and boundaries
 src/ov002/code_020dfef0.cpp:
@@ -451,7 +453,7 @@ src/ov002/code_02117208.cpp:
 // provisional: file name and boundaries
 src/ov002/code_02117438_ov002.cpp:
     .text       start:0x02117438 end:0x021180a8
-    .rodata     start:0x0211fbfc end:0x0211fc24
+    .rodata     start:0x0211fbfc end:0x0211fc84
 
 // provisional: file name and boundaries
 src/ov002/code_021180a8.cpp:
@@ -468,6 +470,7 @@ src/ov002/code_02119a50.cpp:
 // provisional: file name and boundaries
 src/ov002/code_0211a728.cpp:
     .text       start:0x0211a728 end:0x0211b408
+    .data       start:0x02125d00 end:0x02125d18
 
 // provisional: file name and boundaries
 src/ov002/code_0211b408.cpp:

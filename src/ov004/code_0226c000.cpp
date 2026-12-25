@@ -17,7 +17,7 @@ Unkov004_0226c034::~Unkov004_0226c034() {
     }
 }
 
-u8 data_ov004_022b3340[122010];
+u8 data_ov004_022b3340[0x3c000];
 
 void func_ov004_0226c034(struct Unkov004_0226c034 *a0) {
     a0->mUnk_68 = 0;
