@@ -2520,6 +2520,7 @@ data_ov004_022ef370 kind:bss addr:0x022ef370
 data_ov004_022ef384 kind:bss addr:0x022ef384
 data_ov004_022ef388 kind:bss addr:0x022ef388
 data_ov004_022ef38c kind:bss addr:0x022ef38c
+data_ov004_022ef390 kind:bss addr:0x022ef390
 data_ov004_022ef3a0 kind:bss addr:0x022ef3a0
 data_ov004_022ef3bc kind:bss addr:0x022ef3bc
 data_ov004_022ef404 kind:bss addr:0x022ef404
@@ -2701,10 +2702,13 @@ SOCLiSocketListTrash kind:bss addr:0x022f2c00
 data_ov004_022f2c04 kind:bss addr:0x022f2c04
 gSendFailed kind:bss addr:0x022f2c7c
 data_ov004_022f2c90 kind:bss addr:0x022f2c90
+data_ov004_022f2c94 kind:bss addr:0x022f2c94
 data_ov004_022f2c98 kind:bss addr:0x022f2c98
 data_ov004_022f2ca8 kind:bss addr:0x022f2ca8
 data_ov004_022f2cbc kind:bss addr:0x022f2cbc
+data_ov004_022f2cc0 kind:bss addr:0x022f2cc0
 CPSMyIp kind:bss addr:0x022f2ccc
+data_ov004_022f2cd0 kind:bss addr:0x022f2cd0
 CPSDnsIp kind:bss addr:0x022f2cdc
 data_ov004_022f2ce4 kind:bss addr:0x022f2ce4
 data_ov004_022f2cfc kind:bss addr:0x022f2cfc

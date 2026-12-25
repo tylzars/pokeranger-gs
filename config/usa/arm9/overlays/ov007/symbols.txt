@@ -19,8 +19,8 @@ _ZN10CSignScene19func_ov007_020d238cEiiittttt kind:function(arm,size=0x54) addr:
 data_ov007_020d23e0 kind:data(any) addr:0x020d23e0
 @2819 kind:data(any) addr:0x020d23f0 local
 @2845 kind:data(any) addr:0x020d2450 local
-_ZTI10CSignScene kind:data(any) addr:0x020d24e0
-_ZTS10CSignScene kind:data(any) addr:0x020d24ec
+_ZTI10CSignScene kind:data(any) addr:0x020d24e0 weak
+_ZTS10CSignScene kind:data(any) addr:0x020d24ec weak
 data_ov007_020d24fc kind:data(any) addr:0x020d24fc
 _ZTV10CSignScene kind:data(any) addr:0x020d250c
 data_ov007_020d2514 kind:data(any) addr:0x020d2514

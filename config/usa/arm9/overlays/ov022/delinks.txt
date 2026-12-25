@@ -9,4 +9,4 @@ src/ov022/code_020d00c0_ov022.cpp:
     complete
     .text       start:0x020d00c0 end:0x020d0b60
     .rodata     start:0x020d0b60 end:0x020d0bc4
-    .data       start:0x020d0bec end:0x020d0c80
+    .data       start:0x020d0be0 end:0x020d0c80

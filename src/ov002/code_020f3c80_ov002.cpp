@@ -271,7 +271,7 @@ static inline s32 width020f4380(struct Unk0205f2b4 *c) {
 static inline s32 height020f4380(struct Unk0205f2b4 *c) {
     return c->mUnk_11 << 0xc;
 }
-// non-matching: size
+// non-matching: regs, order
 s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     s32 v1;
     s32 v2;
@@ -314,9 +314,10 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
             break;
     }
     struct Unk020f4380Box box;
-    box.h = height020f4380(mUnk_920);
-    box.w = width020f4380(mUnk_920);
-    s32 y = func_v11()->mUnk_04 + (mUnk_920->mUnk_0f << 0xc) - height020f4380(mUnk_920) / 2;
+    struct Unk0205f2b4 *size = mUnk_920;
+    box.h = height020f4380(size);
+    box.w = width020f4380(size);
+    s32 y = func_v11()->mUnk_04 + (size->mUnk_0f << 0xc) - height020f4380(size) / 2;
     s32 x = func_v11()->mUnk_00 + (mUnk_920->mUnk_0e << 0xc) - width020f4380(mUnk_920) / 2;
     box.y = y;
     box.x = x;

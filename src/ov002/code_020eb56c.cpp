@@ -102,7 +102,11 @@ struct Unkov002_020eb56cV {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: order
+static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
+    npc->mUnk_a14 = x;
+    npc->mUnk_a18 = y;
+}
+// non-matching: regs
 s32 func_ov002_020eb56c(void *a0, struct Unkov002_020e98a4_20 *a1) {
     static Unk020031acB offsets[7] = {
         Unk020031acB(-0x10000, -0x11000), Unk020031acB(0x10000, -0x11000), Unk020031acB(-0x10000, 0x11000),
@@ -155,9 +159,8 @@ s32 func_ov002_020eb56c(void *a0, struct Unkov002_020e98a4_20 *a1) {
             v14++;
         } while (v14 < 7);
         if (v17 >= 0) {
-            v15->mUnk_a14 = offsets[v17].mUnk_00;
-            v15->mUnk_a18 = offsets[v17].mUnk_04;
             v10 = v10 & (~(1 << v17));
+            setOffset020eb56c(v15, offsets[v17].mUnk_00, offsets[v17].mUnk_04);
         }
         v22 = spc.mUnk_04 >= 0;
     } while (v22 != 0);

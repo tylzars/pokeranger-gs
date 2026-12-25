@@ -189,7 +189,6 @@ struct Unkov002_0210e89cY {
 extern s32 data_ov002_0212c5a8;
 struct Unkov002_0212c268 data_ov002_0212c5ac[32];
 
-// non-matching: size, frame
 void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     UnkStruct_020422a4 *a3 = (UnkStruct_020422a4 *) param_3;
     CFieldPlayer *v7;
@@ -212,9 +211,6 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     sp0.mUnk_56 = 1;
     sp0.mUnk_57 = v1->mUnk_00;
     sp0.mUnk_58 = v1->mUnk_01;
-    if ((data_ov002_0212c5a8 & 1) == 0) {
-        data_ov002_0212c5a8 |= 1;
-    }
     sp0.mUnk_60 = v1->mUnk_08;
     sp0.mUnk_62 = v1->mUnk_0c;
     sp0.mUnk_64 = 0xffff;
@@ -222,15 +218,18 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     sp0.mUnk_68 = 0xffff;
     sp0.mUnk_6a = 0xffff;
     sp0.mUnk_59 = a2;
-    sp0.mUnk_4c = 0x30000000;
+    sp0.mUnk_50 = v1->mUnk_04;
     sp0.mUnk_72 = 0;
     sp0.mUnk_74 = 0;
     sp0.mUnk_5a = 0;
     sp0.mUnk_5c = 0;
-    sp0.mUnk_50 = v1->mUnk_04;
+    sp0.mUnk_4c = 0x30000000;
     sp0.mUnk_6c = 0xffff;
     sp0.mUnk_6e = 0xffff;
     sp0.mUnk_70 = 0xffff;
+    if ((data_ov002_0212c5a8 & 1) == 0) {
+        data_ov002_0212c5a8 |= 1;
+    }
     sp0.mUnk_44 = func_ov002_0210ea5c((s32) sp0.mUnk_54, (struct Unkov002_0210ea5cZ *) data_ov002_0212c5ac, (s32) a3);
     sp0.mUnk_40 = data_ov002_0212c5ac;
     sp0.mUnk_48 = v1->mUnk_02 + 0x20000000;

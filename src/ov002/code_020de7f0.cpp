@@ -80,7 +80,7 @@ struct Unk020de7f0This {
 static inline s32 busy020de7f0(struct Unk020de7f0This *t) {
     return t->mUnk_28d0 != 0 || t->mUnk_28f0 != 0;
 }
-// non-matching: frame, regs, order
+// non-matching: size, frame
 void func_ov002_020de7f0(s32 a0) {
     struct Unk020de7f0This *t = (struct Unk020de7f0This *) a0;
     s32 i;
@@ -91,16 +91,15 @@ void func_ov002_020de7f0(s32 a0) {
     }
     for (i = 0; i < 8; i++) {
         if (t->mUnk_78[i] != 0) {
-            struct Unk020de7f0Small *s = t->mUnk_440;
-            if (s[i].mUnk_00 >= 1) {
+            struct Unk020de7f0Small &state = t->mUnk_440[i];
+            if (state.mUnk_00 >= 1) {
                 struct Unk020de7f0Big *b = &t->mUnk_85c[i];
                 b->v10(1);
                 s32 found = 0;
                 for (s32 j = 0; j < b->mUnk_84; j++) {
                     if (b->mUnk_80[j]) {
                         found = 1;
-                        struct Unk020de7f0Pos pos __attribute__((aligned(4)));
-                        pos = *b->mUnk_80[j]->v11();
+                        struct Unk020de7f0Pos pos __attribute__((aligned(4))) = *b->mUnk_80[j]->v11();
                         func_ov002_020df450((s32) a0, (s32) i, (s32) &pos);
                     }
                 }
@@ -108,7 +107,7 @@ void func_ov002_020de7f0(s32 a0) {
                     if (t->mUnk_440[i].mUnk_0c == 0 && (t->mUnk_85c[i].mUnk_19 & 2) != 0) {
                         func_ov002_020df450(a0, i, 0);
                     }
-                    if (t->mUnk_440[i].mUnk_00 == 1) {
+                    if (state.mUnk_00 == 1) {
                         CFieldPokemon *f = t->mUnk_29c[i];
                         struct Unk020de7f0Pos p;
                         p.x = 0;
@@ -975,13 +974,14 @@ struct Unkov002_020df30cZ {
     /* 3c */ s32 pad_3c[16];
 };
 
-// non-matching: size, frame
+// non-matching: regs, order
 void func_ov002_020df30c(struct Unkov002_02126158_4 *a0, s32 a1, struct Unk020031ac a2, s32 a3) {
     struct Unkov002_020df30cZ sp0;
 
     ((UnkStruct_02023088B *) &sp0)->func_02023088();
     sp0.mUnk_02 = a1;
-    sp0.mUnk_34 = a2;
+    Unk020031ac &pos = sp0.mUnk_34;
+    pos = a2;
     sp0.mUnk_2c = 0;
     sp0.mUnk_30 = (sp0.mUnk_34.mUnk_04 >> 0xc) + 0x80 + a0->mUnk_2cc;
     sp0.mUnk_0e = a3;

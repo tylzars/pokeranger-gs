@@ -8,8 +8,8 @@ _ZN23CCommuErrorMessageScene8func_v12Ev kind:function(arm,size=0x20) addr:0x020d
 _ZN23CCommuErrorMessageScene7func_v2Ev kind:function(arm,size=0x128) addr:0x020d047c
 _ZN23CCommuErrorMessageScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d05a4
 _ZN23CCommuErrorMessageScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d05b8
-_ZTI23CCommuErrorMessageScene kind:data(any) addr:0x020d05e0
-_ZTS23CCommuErrorMessageScene kind:data(any) addr:0x020d05ec
+_ZTI23CCommuErrorMessageScene kind:data(any) addr:0x020d05e0 weak
+_ZTS23CCommuErrorMessageScene kind:data(any) addr:0x020d05ec weak
 _ZTV23CCommuErrorMessageScene kind:data(any) addr:0x020d0608
 data_ov006_020d0610 kind:data(any) addr:0x020d0610
 @4831 kind:data(any) addr:0x020d0648 local

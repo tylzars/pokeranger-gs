@@ -5949,6 +5949,7 @@ data_020aa2c4 kind:bss addr:0x020aa2c4
 @906 kind:bss addr:0x020aa2c8 local
 data_020aa2d4 kind:bss addr:0x020aa2d4
 data_020aa2e0 kind:bss addr:0x020aa2e0
+data_020aa4e4 kind:bss addr:0x020aa4e4
 data_020aa6e0 kind:bss addr:0x020aa6e0
 data_020aa6e4 kind:bss addr:0x020aa6e4
 data_020aa6e8 kind:bss addr:0x020aa6e8
@@ -6293,12 +6294,14 @@ data_020c9ab0 kind:bss addr:0x020c9ab0
 data_020c9b08 kind:bss addr:0x020c9b08
 data_020cf500 kind:bss addr:0x020cf500
 mbc kind:bss addr:0x020cf50c
+data_020cf510 kind:bss addr:0x020cf510
 data_020cf520 kind:bss addr:0x020cf520
 mbi_task_work kind:bss addr:0x020cf540
 data_020cf544 kind:bss addr:0x020cf544
 data_020cf558 kind:bss addr:0x020cf558
 gCartridgeWork kind:bss addr:0x020cf55c
 data_020cf560 kind:bss addr:0x020cf560
+data_020cf57c kind:bss addr:0x020cf57c
 data_020cf580 kind:bss addr:0x020cf580
 data_020cf584 kind:bss addr:0x020cf584
 data_020cf640 kind:bss addr:0x020cf640

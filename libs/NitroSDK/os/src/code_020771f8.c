@@ -8,6 +8,8 @@
 #include "code_02076810.h"
 #include "code_020781a8.h"
 
+extern char SDK_SYS_STACKSIZE[];
+extern char SDK_IRQ_STACKSIZE[];
 extern u8 data_020c6588[];
 extern u8 data_020c6594[];
 extern u8 data_020c6654[];
@@ -16,7 +18,7 @@ u8 data_020c656c[24];
 u8 data_020c6588[12];
 u8 data_020c6654[392];
 
-// non-matching: size
+// non-matching: pool, regs, order
 void func_020771f8(void) {
     s32 v1;
 
@@ -32,12 +34,12 @@ void func_020771f8(void) {
     data_020c6560.mMainThread.mProfiler = 0;
     data_020c6560.ti.mListHead = (OSThread *) data_020c6654;
     data_020c6560.ti.mCurrentThread = (OSThread *) data_020c6654;
-    v1 = 0xfffff000 <= 0 ? 0x27e0080 : (s32) ((u8 *) &SDK_AUTOLOAD_DTCM_START) + 0x3780;
-    data_020c6560.mMainThread.mStackTop = (u32 *) ((u8 *) &SDK_AUTOLOAD_DTCM_START + 0x3780);
-    data_020c6560.mMainThread.mStackBottom = (u32 *) (v1 - 0xfffff000);
+    v1 = ((s32) SDK_SYS_STACKSIZE <= 0 ? 0x27e0080 : IRQ_STACK_BOTTOM) - (s32) SDK_SYS_STACKSIZE;
+    data_020c6560.mMainThread.mStackTop = (u32 *) IRQ_STACK_BOTTOM;
+    data_020c6560.mMainThread.mStackBottom = (u32 *) v1;
     data_020c6560.mMainThread.mStackWarningOffset = 0;
-    *(s32 *) ((u8 *) ((u8 *) &SDK_AUTOLOAD_DTCM_START) + 0x377c) = 0xfddb597d;
-    *(s32 *) ((u8 *) data_020c6560.mMainThread.mStackBottom) = 0x7bf9dd5b;
+    *(u32 *) (IRQ_STACK_BOTTOM - sizeof(u32)) = 0xfddb597d;
+    *(data_020c6560.mMainThread.mStackBottom) = 0x7bf9dd5b;
     data_020c6560.mMainThread.mExitQueue.mTail = 0;
     data_020c6560.mMainThread.mExitQueue.mHead = 0;
     data_020c6560.ti.mIsNeedRescheduling = 0;

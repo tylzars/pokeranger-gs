@@ -530,6 +530,7 @@ data_ov028_020eca6c kind:bss addr:0x020eca6c
 @1291 kind:bss addr:0x020eca74 local
 data_ov028_020eca80 kind:bss addr:0x020eca80
 data_ov028_020eca8c kind:bss addr:0x020eca8c
+data_ov028_020eca94 kind:bss addr:0x020eca94
 @1378 kind:bss addr:0x020eca98 local
 data_ov028_020ecaa4 kind:bss addr:0x020ecaa4
 @1378 kind:bss addr:0x020ecd88 local

@@ -1108,8 +1108,8 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
     s32 v14;
     struct CFieldActorManage *v5;
     struct Unk0201a5f8Z *v15;
-    s32 v17;
     s32 v18;
+    s32 v17;
     struct Unk0201a5f8Z *v20;
     u32 v10;
     s32 count;
