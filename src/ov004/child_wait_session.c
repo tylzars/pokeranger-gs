@@ -5,6 +5,8 @@
 #include "ov004/code_02292c80.h"
 #include "code_02078944.h"
 
+ChildWaitSessionView *gChildWaitSessionView;
+
 struct ApStore *func_ov004_02290b10(void);
 void ClearChildWaitSharedEntries(void);
 

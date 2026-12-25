@@ -7,7 +7,7 @@
 #include "code_020680f0.h"
 #include "code_020687f4.h"
 
-extern NNSiFndHeapHead *gExpHeap;
+NNSiFndHeapHead *gExpHeap;
 
 void SetPosition(u16 positionX, u16 positionY, u16 *output) {
     *output = positionX;

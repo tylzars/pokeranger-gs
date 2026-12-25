@@ -3,6 +3,8 @@
 #include "code_02275ab8.h"
 #include "code_02275b70.h"
 
+struct Unkov004_022ef470_3 data_ov004_022ef470;
+
 struct Unkov004_02275a40 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;

@@ -16,6 +16,8 @@
 #include "code_022a0224.h"
 #include "types.h"
 
+s32 (*data_ov004_022f1b38)(...);
+
 const char data_ov004_022aff1c[] = "--t9Sf4yfjf1RtvDu3AA";
 u8 data_ov004_022f250c[0x20];
 

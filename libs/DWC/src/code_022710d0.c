@@ -16,17 +16,15 @@
 #include "code_022a3454.h"
 #include "code_022a4f1c.h"
 
-extern char data_ov004_022b049c[];
+u32 CPSMyIp;
+
+char data_ov004_022b049c[] = "\r\n\r\n";
 char *func_02090b3c(const char *a0, const char *a1);
-extern char data_ov004_022b0574[12];
+char data_ov004_022b0574[] = "%s: %s\r\n";
 void *func_0208e290(void *dst, const void *src, u32 count);
 s32 func_ov004_02271d0c(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B *a1, s32 a2);
 u32 func_ov004_02271c74(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B *a1, s32 a2);
-extern char data_ov004_022b0500[84];
-extern char data_ov004_022b0554[32];
-extern char data_ov004_022b04e8[24];
 void func_ov004_02271ccc(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B *a1);
-extern char data_ov004_022b04d0[24];
 void func_ov004_022723e8(struct Unkov004_02270170 *a0, struct Unkov004_022710d0D *a1, s32 a2);
 s32 func_ov004_022a35f0(void);
 void CPS_SocConsume(u32 length);
@@ -34,23 +32,34 @@ void func_ov004_022a3680(void);
 s32 func_ov004_022a3d1c(const void *a0, s32 a1);
 void func_ov004_022a53a4(CPSCaInfo **a0, s32 a1);
 void func_ov004_022a80ac(s32 a0);
-extern struct CPSCaInfo *data_ov004_022b0428[];
+extern struct CPSCaInfo data_ov004_022b09cc;
+extern struct CPSCaInfo data_ov004_022b0b18;
+extern struct CPSCaInfo data_ov004_022b0c68;
+extern struct CPSCaInfo data_ov004_022b0d50;
+extern struct CPSCaInfo data_ov004_022b0e14;
+extern struct CPSCaInfo data_ov004_022b0efc;
+extern struct CPSCaInfo data_ov004_022b101c;
+extern struct CPSCaInfo data_ov004_022b1134;
+extern struct CPSCaInfo data_ov004_022b1260;
+extern struct CPSCaInfo data_ov004_022b1414;
+extern struct CPSCaInfo data_ov004_022b14f0;
+extern struct CPSCaInfo data_ov004_022b15cc;
+
+struct CPSCaInfo *data_ov004_022b0428[12] = {
+    &data_ov004_022b1260, &data_ov004_022b1134, &data_ov004_022b1414, &data_ov004_022b14f0,
+    &data_ov004_022b09cc, &data_ov004_022b0c68, &data_ov004_022b0d50, &data_ov004_022b0b18,
+    &data_ov004_022b101c, &data_ov004_022b0efc, &data_ov004_022b15cc, &data_ov004_022b0e14,
+};
 void func_ov004_022a36bc(void);
 s32 func_ov004_02271c68(s32 a0);
 void func_ov004_022a3e24(void);
 const u8 *func_ov004_022a3814(s32 *a0);
 s32 func_ov004_022a3db4(void);
-extern char data_ov004_022b04cc[];
-extern char data_ov004_022b04b8[20];
+char data_ov004_022b04cc[] = "\r\n";
+char data_ov004_022b04b8[] = "Content-Length: ";
 u32 func_ov004_022a4f1c(const char *name);
 extern s32 data_ov004_022ef384;
-extern char data_ov004_022b0494[8];
-extern char data_ov004_022b04a4[4];
-extern char data_ov004_022b04a8[16];
-extern char data_ov004_022b0488[12];
 s32 func_ov004_02271db4(struct Unkov004_02270170 *a0, const char *a1);
-extern char data_ov004_022b0458[24];
-extern char data_ov004_022b0470[24];
 
 s32 func_ov004_022710d0(struct Unkov004_02270170 *a0, struct Unkov004_022710d0B *a1) {
     void *(*v1)(char *, s32) = a1->mUnk_0c;
@@ -59,12 +68,12 @@ s32 func_ov004_022710d0(struct Unkov004_02270170 *a0, struct Unkov004_022710d0B 
     a0->mUnk_1a30 = -1;
     a0->mUnk_1a34 = -1;
     a0->mUnk_1004 = *a1;
-    a0->mUnk_19cc = v1(data_ov004_022b0458, 0xb68);
+    a0->mUnk_19cc = v1("ALLOC http->lowrecvbuf", 0xb68);
     if (!a0->mUnk_19cc) {
         a0->mUnk_1020 = 1;
         return 1;
     }
-    a0->mUnk_19d0 = v1(data_ov004_022b0470, 0x5ea);
+    a0->mUnk_19d0 = v1("ALLOC http->lowsendbuf", 0x5ea);
     if (!a0->mUnk_19d0) {
         a0->mUnk_1020 = 1;
         return 1;
@@ -88,13 +97,13 @@ s32 func_ov004_022711ec(struct Unkov004_02270170 *a0) {
     char b[7];
     s32 n;
 
-    if (func_ov004_022719f8(a0, data_ov004_022b0488, data_ov004_022b0494) != 0) {
+    if (func_ov004_022719f8(a0, "Connection", "close") != 0) {
         return 1;
     }
     n = strlen(func_02090b3c(a0->mUnk_19f8.mUnk_00, data_ov004_022b049c) + 4);
     if (n != 0) {
-        func_02076f0c(b, 7, data_ov004_022b04a4, n);
-        if (func_ov004_022719f8(a0, data_ov004_022b04a8, b) != 0) {
+        func_02076f0c(b, 7, "%d", n);
+        if (func_ov004_022719f8(a0, "Content-Length", b) != 0) {
             return 1;
         }
     }
@@ -311,11 +320,11 @@ void func_ov004_02271884(struct Unkov004_02270170 *a0) {
     func_ov004_02271ccc(a0, &a0->mUnk_1a08);
     func_ov004_02271ccc(a0, &a0->mUnk_19f8);
     if (a0->mUnk_19cc != NULL) {
-        v1(data_ov004_022b04d0, a0->mUnk_19cc, 0);
+        v1("FREE http->lowrecvbuf", a0->mUnk_19cc, 0);
         a0->mUnk_19cc = NULL;
     }
     if (a0->mUnk_19d0 != NULL) {
-        v1(data_ov004_022b04e8, a0->mUnk_19d0, 0);
+        v1("FREE http->lowsendbuf", a0->mUnk_19d0, 0);
         a0->mUnk_19d0 = NULL;
     }
     MI_CpuFill8(a0, 0, 0x1c14);
@@ -329,9 +338,9 @@ s32 func_ov004_02271938(struct Unkov004_02270170 *a0) {
     s32 v5;
 
     if (a0->mUnk_1004.mUnk_04 == 0) {
-        v2 = data_ov004_022b0500;
+        v2 = "POST /%s HTTP/1.0\r\nContent-type: application/x-www-form-urlencoded\r\nHost: %s\r\n\r\n";
     } else {
-        v2 = data_ov004_022b0554;
+        v2 = "GET /%s HTTP/1.0\r\nHost: %s\r\n\r\n";
     }
     v3 = strlen(a0->mUnk_1124);
     v4 = strlen(v2);

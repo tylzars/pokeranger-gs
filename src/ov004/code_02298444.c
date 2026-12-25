@@ -2,6 +2,8 @@
 #include "code_02074328.h"
 #include "ov004/code_022984f8.h"
 
+u32 gSavedBankSettings[13];
+
 void _Z19func_ov004_022985e8v(void);
 void GX_SetBankForARM7(s32 arm7);
 

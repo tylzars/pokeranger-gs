@@ -6,9 +6,9 @@
 #include "wifi_id_and_backup_check.h"
 #include "code_0226fc98.h"
 
-extern char data_ov004_022b028c[12];
+char data_ov004_022b028c[] = "FREE bmwork";
 s32 func_ov004_022705fc(void);
-extern char data_ov004_022b027c[];
+char data_ov004_022b027c[] = "ALLOC bmwork";
 BOOL func_ov004_022756e0(DWCWiFiInfo *a0);
 s32 func_ov004_0227205c(struct Unkov004_02270170 *a0, s32 a1);
 void func_ov004_02270a68(s32 a0);

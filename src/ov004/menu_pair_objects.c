@@ -11,7 +11,9 @@ void func_ov004_0229895c(u32 a0, TaskEntry *a1);
 
 void DeleteLoadedFile(void *block, ...);
 u8 *BuildFilePathWithLanguage(const char *path);
-extern char *gMenuPairScreenMapPaths[5];
+char *gMenuPairScreenMapPaths[5] = {
+    "char/jtStep1.nsc.l", "char/jtStep2.nsc.l", "char/jtStep3.nsc.l", "char/jtOption.nsc.l", "char/jtTop.nsc.l",
+};
 void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
 
 void LoadMenuPairScreenMap(u32 pathIndex) {

@@ -4,6 +4,8 @@
 #include "code_022a0358.h"
 #include "code_022a4f1c.h"
 
+SOCLSocket *SOCLiSocketListTrash;
+
 extern struct SOCLSocket *SOCLiUDPSendSocket;
 s32 func_ov004_0229f438(SOCLSocket *a0);
 extern u32 SOCLiRequestedIP;

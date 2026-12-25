@@ -3,6 +3,8 @@
 #include "code_02076f40.h"
 #include "code_0229f740.h"
 
+CPSConfig SOCLiCPSConfig;
+
 s32 func_ov004_0229f1ec(s32 a0) {
     CPSSoc *v1 = OSi_ThreadInfo.mCurrentThread->mUnk_a4[0];
     u32 v2;

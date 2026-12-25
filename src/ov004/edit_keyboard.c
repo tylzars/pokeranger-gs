@@ -8,7 +8,7 @@ void MoveEditKeyboardCursor(int direction);
 void ToggleEditKeyboardPage1(void);
 void ToggleEditKeyboardPage2(void);
 BOOL AreKeysPressedOrRepeated(u32 keys);
-extern const u8 gEditKeyboardRow4Inputs[2];
+const u8 gEditKeyboardRow4Inputs[2] = {0x82, 0x83};
 extern char *gEditKeyboardPageInputs[3];
 extern const u8 gEditKeyboardExtraKeyInputs[5];
 void StartSoundSeq(u32 index);

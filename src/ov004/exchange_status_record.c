@@ -3,7 +3,7 @@
 #include "ov004/code_02282364.h"
 #include "types.h"
 
-extern ExchangeStatus *gExchangeStatusRecord;
+ExchangeStatus *gExchangeStatusRecord;
 void func_ov004_022908ec(const ExchangeResult *exchangeResult);
 void func_020793c0(void);
 void FreeExpHeapBlockAndClearPointer(void *storage);

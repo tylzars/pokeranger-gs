@@ -5,7 +5,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 
 extern struct SOCLConfig *SOCLiConfigPtr;
-extern u32 data_ov004_022f2bf4[2];
+u32 data_ov004_022f2bf4[2];
 
 s32 func_ov004_0229ea30(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5) {
     SOCLiSocketRecvCommandPipe *v2 = a0->mReceiveBlock;

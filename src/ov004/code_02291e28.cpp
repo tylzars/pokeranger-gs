@@ -25,6 +25,8 @@
 #include "code_0208e2f0.h"
 #include "ov004/code_022924f4.h"
 
+u8 data_ov004_022afe30[10] = {8, 0, 8, 0, 1, 1, 0, 0, 1, 1};
+
 const u8 data_ov004_022afdd8[6] = {0};
 const u16 data_ov004_022afe3a[4] = {4, 0x1d, 0xfc, 0x44};
 const u16 data_ov004_022afe74[6][2] = {{0xd8, 0x50}, {0xd8, 0x50}, {0xe6, 0x4f},

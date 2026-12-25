@@ -118,7 +118,7 @@ void func_ov004_0227e9a8(void) {
     const struct Unkov004_022af474 *v2;
     s32 v3;
     EditKeyboard *v5;
-    struct Unkov004_022af54c *v6;
+    const struct Unkov004_022af54c *v6;
     BOOL v14;
     Rect b0;
 

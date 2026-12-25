@@ -12,25 +12,22 @@
 #include "code_02076f40.h"
 #include "code_022705fc.h"
 
+struct Unkov004_022736a4D *data_ov004_022ef418;
+
 void func_ov004_02271884(struct Unkov004_02270170 *a0);
 void func_ov004_02275a28(s32 a0, s32 a1);
 s32 func_ov004_02273d24(void);
 s32 func_ov004_02270aac(struct Unkov004_022705fcB *a0);
 s32 func_ov004_02271ad4(struct Unkov004_02270170 *a0, char *a1, const void *a2, s32 a3);
-extern char data_ov004_022b0928[];
 s32 func_ov004_022710d0(struct Unkov004_02270170 *a0, struct Unkov004_022710d0B *a1);
 s32 func_020909b8(const char *a0, const char *a1);
-extern char data_ov004_022b0930[8];
 s32 func_ov004_022711ec(struct Unkov004_02270170 *a0);
-extern char data_ov004_022b0938[4];
-extern char data_ov004_022b0908[32];
 void func_ov004_02271284(struct Unkov004_02270170 *a0, s32 a1);
 extern struct Unkov004_022710d0B data_ov004_022b01f8;
-extern char data_ov004_022b08f8[16];
-extern char data_ov004_022b08e8[16];
-extern char data_ov004_022b08c8[32];
 extern struct Unkov004_022736a4B data_ov004_022ef404;
-extern char *data_ov004_022b0898[12];
+char *data_ov004_022b0898[12] = {
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+};
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 
 void func_ov004_022736a4(s32 a0) {
@@ -48,8 +45,8 @@ s32 func_ov004_022736e8(char *a0) {
     char **t;
     s32 i;
 
-    if (strlen(a0) != strlen(data_ov004_022b08c8) || a0[7] != ' ' || a0[11] != ' ' || a0[16] != ' ' || a0[19] != ':' ||
-        a0[22] != ':' || a0[25] != ' ') {
+    if (strlen(a0) != strlen("Fri, 03 Mar 2006 01:28:13 GMT") || a0[7] != ' ' || a0[11] != ' ' || a0[16] != ' ' ||
+        a0[19] != ':' || a0[22] != ':' || a0[25] != ' ') {
         goto fail;
     }
     if ((RTCResult) func_02080a3c((struct Unk020811d4 *) &v3, (struct Unk02080a74 *) &v2) != 0) {
@@ -120,7 +117,7 @@ s32 func_ov004_02273904(void *(*a0)(char *, s32), void (*a1)(char *, void *, s32
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;
     }
-    data_ov004_022ef418 = a0(data_ov004_022b08e8, 0x1c20);
+    data_ov004_022ef418 = a0("ALLOC intwork", 0x1c20);
     if (data_ov004_022ef418 == NULL) {
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;
@@ -136,7 +133,7 @@ void func_ov004_0227399c(void) {
         return;
     }
     func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
-    data_ov004_022ef418->mUnk_04(data_ov004_022b08f8, data_ov004_022ef418, 0);
+    data_ov004_022ef418->mUnk_04("FREE intwork", data_ov004_022ef418, 0);
     data_ov004_022ef418 = NULL;
 }
 
@@ -157,7 +154,7 @@ s32 func_ov004_022739e8(const char *a0, void *a1) {
     v1.mUnk_08 = 0x1000;
     v1.mUnk_0c = v3->mUnk_00;
     v1.mUnk_10 = v3->mUnk_04;
-    if (func_020909b8(data_ov004_022b01f8.mUnk_00, data_ov004_022b0908) != 0) {
+    if (func_020909b8(data_ov004_022b01f8.mUnk_00, "https://nas.nintendowifi.net/ac") != 0) {
         v1.mUnk_14 = 1;
     } else {
         v1.mUnk_14 = 0;
@@ -173,8 +170,8 @@ s32 func_ov004_022739e8(const char *a0, void *a1) {
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;
     }
-    if (func_ov004_02271ad4(&data_ov004_022ef418->mUnk_08, data_ov004_022b0928, data_ov004_022b0930, 6) != 0 ||
-        func_ov004_02271ad4(&data_ov004_022ef418->mUnk_08, data_ov004_022b0938, a0, 4) != 0) {
+    if (func_ov004_02271ad4(&data_ov004_022ef418->mUnk_08, "action", "SVCLOC", 6) != 0 ||
+        func_ov004_02271ad4(&data_ov004_022ef418->mUnk_08, "svc", a0, 4) != 0) {
         func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;

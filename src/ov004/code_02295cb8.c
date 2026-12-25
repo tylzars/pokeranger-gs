@@ -22,7 +22,6 @@ extern OamRanges *gOamRanges;
 void PushPointerStack(PointerStack *stack, void *pointer);
 extern DwcArchive *gDwcArchive;
 void FreeExpHeapBlockAndClearPointer(void *storage);
-extern char gLzFileSuffix[3];
 void *PopPointerStack(PointerStack *stack);
 void *func_ov004_022975e8(u32 size, s32 alignment);
 
@@ -41,7 +40,7 @@ void *LoadFile(const u8 *path, u32 *outSize, s32 alignment) {
     if (outSize != NULL) {
         *outSize = size;
     }
-    if (AreStringEndsEqual(path, gLzFileSuffix, 2) != 0) {
+    if (AreStringEndsEqual(path, ".l", 2) != 0) {
         readAlignment = -4;
     } else {
         readAlignment = alignment;

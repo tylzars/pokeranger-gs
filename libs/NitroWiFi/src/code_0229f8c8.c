@@ -9,7 +9,7 @@ u32 func_ov004_022a4f1c(const char *name);
 extern struct SOCLConfig *SOCLiConfigPtr;
 s32 func_ov004_022a076c(void);
 s32 func_ov004_0229f438(SOCLSocket *a0);
-extern SOCLSocket *SOCLiUDPSendSocket;
+SOCLSocket *SOCLiUDPSendSocket;
 
 s32 func_ov004_0229f8c8(void) {
     s32 v1;

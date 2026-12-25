@@ -2,6 +2,8 @@
 #include "code_02077ebc.h"
 #include "code_022aac50.h"
 
+WCMCpsifWork gWcmCpsifWork;
+
 BOOL WCM_CompareBssID(const u8 *bssidLeft, const u8 *bssidRight);
 
 WCMApList *WcmGetOldestApList(void) {

@@ -4,7 +4,7 @@ s32 SOCLi_ExecCommandPacketInRecvPipe(SOCLSocket *socket, SOCLiCommandPacket *pa
 s32 func_ov004_0229e3a4(SOCLiCommandPacket *packet);
 SOCLiCommandPacket *func_ov004_0229dc6c(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
-extern u32 SOCLiResultCodeInConnecting;
+u32 SOCLiResultCodeInConnecting = -26;
 
 s32 SOCL_Bind(SOCLSocket *socket, u16 ownPort) {
     BOOL isCreated;

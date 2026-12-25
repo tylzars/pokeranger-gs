@@ -7,6 +7,8 @@
 #include "code_022a9720.h"
 #include "code_022a6258.h"
 
+u8 *(*data_ov004_022f2c90)(u32 size);
+
 struct Unkov004_022a6258 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

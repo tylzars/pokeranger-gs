@@ -8,7 +8,7 @@ void func_ov004_02290b5c(void);
 void SetChildWaitCallback(void *callback);
 void func_ov004_02283f44(void);
 void StartChildWaitStop(void);
-extern u8 gLinkMessageResult;
+u8 gLinkMessageResult;
 void ClearDispcntBits(int screen, u32 bits);
 void ReleaseAnimatedIcon(void);
 void func_ov004_022849f8(void);

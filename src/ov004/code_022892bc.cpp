@@ -22,6 +22,8 @@
 #include "ov004/code_02298698.h"
 #include "ov004/code_0228a9cc.h"
 
+struct Unkov004_022f1a2c data_ov004_022f1a2c;
+
 char data_ov004_022b2258[20] = "char/ybObjKb.ncl.l";
 char data_ov004_022b226c[24] = "char/jbBgStep2.ncg.l";
 char data_ov004_022b2284[24] = "char/jbBgStep21.ncg.l";

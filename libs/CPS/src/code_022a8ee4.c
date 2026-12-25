@@ -2,7 +2,7 @@
 #include "code_02079d64.h"
 
 void func_ov004_022a87d0(u8 *bytes, u32 *words, u32 byteCount);
-extern u8 gSha1PaddingBytes[0x40];
+u8 gSha1PaddingBytes[0x40] = {0x80};
 void _Z13func_022a885cP13Hash20ContextPKh(Hash20Context *context, const u8 *block);
 
 void CPSi_sha1_init(Hash20Context *context) {

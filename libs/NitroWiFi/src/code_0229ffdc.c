@@ -1,6 +1,6 @@
 #include "code_0229ffdc.h"
 
-extern struct Unk0229ffdc data_ov004_022f2c04;
+struct Unk0229ffdc data_ov004_022f2c04;
 s32 func_ov004_0229d8f4(SOCLConfig *a0);
 
 void *func_ov004_0229ffdc(u32 v3) {

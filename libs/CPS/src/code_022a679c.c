@@ -4,8 +4,8 @@
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
 
-extern u8 data_ov004_022b30cc[8];
-extern u8 data_ov004_022b30c4[8];
+char data_ov004_022b30cc[] = "CLNT";
+char data_ov004_022b30c4[] = "SRVR";
 
 void func_ov004_022a679c(HttpsState *a0, u8 *a1, u32 a2) {
     u8 b0[0x30];

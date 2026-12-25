@@ -10,6 +10,8 @@
 #include "code_022a4f1c.h"
 #include "code_022a12dc.h"
 
+struct Unkov004_022b304c data_ov004_022b304c = {0xaa, 0xaa, 0x03, {0, 0, 0, 8, 0}};
+
 s32 func_ov004_022a0988(s32 a0);
 
 struct Unkov004_022f2d06_10 {

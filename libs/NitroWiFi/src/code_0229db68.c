@@ -2,8 +2,8 @@
 #include "code_02077c2c.h"
 #include "code_02077c6c.h"
 
-extern OSMessageQueue SOCLiCommandPacketQueue;
-extern void *SOCLiCommandPackets;
+OSMessageQueue SOCLiCommandPacketQueue;
+void *SOCLiCommandPackets;
 extern struct SOCLConfig *SOCLiConfigPtr;
 void SOCLi_FreeCommandPacket(SOCLiCommandPacket *packet);
 

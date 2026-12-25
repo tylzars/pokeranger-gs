@@ -17,6 +17,8 @@
 #include "code_022ab284.h"
 #include "code_022aad80.h"
 
+WCMWork *gWcmWork;
+
 void WcmSetPhase(u32 phase);
 s32 func_020848b4(void);
 void func_ov004_022ab284(WirelessMessage *a0);

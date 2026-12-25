@@ -13,37 +13,15 @@ void func_ov004_0226fe70(void);
 void func_ov004_02271340(struct Unkov004_02270170 *a0);
 void func_ov004_0226fefc(void);
 void func_ov004_02271884(struct Unkov004_02270170 *a0);
-extern char data_ov004_022b0700[16];
-extern char data_ov004_022b072c[];
-extern char data_ov004_022b0710[];
-extern char data_ov004_022b074c[20];
-extern char data_ov004_022b06dc[20];
-extern char data_ov004_022b06f0[16];
-extern char data_ov004_022b067c[28];
-extern char data_ov004_022b0698[28];
+char data_ov004_022b072c[] = "FREE DWCnetcheck->body_wayport";
+char data_ov004_022b0710[] = "FREE DWCnetcheck->body_302";
 s32 func_ov004_022740f4(const s8 *a0, u32 a1, char *a2, u32 a3);
 s32 func_020909b8(const char *a0, const char *a1);
-extern char data_ov004_022b0678[4];
 int func_02090acc(const char *left, const char *right, u32 count);
 extern char data_ov004_022b049c[];
-extern char data_ov004_022b065c[4];
-extern char data_ov004_022b066c[4];
 extern char data_ov004_022b04cc[];
-extern char data_ov004_022b0674[4];
 char *func_02090b3c(const char *a0, const char *a1);
-extern char data_ov004_022b0660[12];
-extern char data_ov004_022b0670[4];
-extern char data_ov004_022b0640[28];
-extern char data_ov004_022b05e4[32];
-extern char data_ov004_022b0604[32];
-extern char data_ov004_022b0624[28];
-extern char data_ov004_022b05e0[4];
-extern char data_ov004_022b05d0[];
-extern char data_ov004_022b05c8[8];
-extern char data_ov004_022b05dc[];
-extern char data_ov004_022b05a4[20];
-extern char data_ov004_022b05b8[16];
-extern char data_ov004_022b0590[20];
+char data_ov004_022b05a4[] = "FREE buf->buffer";
 
 u32 func_ov004_02271c74(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B *a1, s32 a2) {
     void *(*v1)(char *, s32) = a0->mUnk_1004.mUnk_0c;
@@ -51,7 +29,7 @@ u32 func_ov004_02271c74(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B 
     if (a2 == 0) {
         return 0;
     }
-    a1->mUnk_00 = v1(data_ov004_022b0590, a2);
+    a1->mUnk_00 = v1("ALLOC buf->buffer", a2);
     if (a1->mUnk_00 == NULL) {
         return 0;
     }
@@ -78,7 +56,7 @@ s32 func_ov004_02271d0c(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B 
     if (a2 <= 0) {
         return 0;
     }
-    v3 = v2(data_ov004_022b05b8, a1->mUnk_0c + a2);
+    v3 = v2("ALLOC newptr", a1->mUnk_0c + a2);
     if (v3 == NULL) {
         return 0;
     }
@@ -105,13 +83,13 @@ s32 func_ov004_02271db4(struct Unkov004_02270170 *a0, const char *a1) {
     if (strlen(a1) != strlen(a0->mUnk_1024)) {
         return 0;
     }
-    v1 = func_02090b3c(a0->mUnk_1024, data_ov004_022b05c8);
+    v1 = func_02090b3c(a0->mUnk_1024, "http://");
     if (v1 != NULL) {
         a0->mUnk_1124 = a0->mUnk_1024 + 7;
         a0->mUnk_1130 = 0;
         a0->mUnk_1134 = 0x50;
     } else {
-        v1 = func_02090b3c(a0->mUnk_1024, data_ov004_022b05d0);
+        v1 = func_02090b3c(a0->mUnk_1024, "https://");
         if (v1 == NULL) {
             return 0;
         }
@@ -119,12 +97,12 @@ s32 func_ov004_02271db4(struct Unkov004_02270170 *a0, const char *a1) {
         a0->mUnk_1130 = 1;
         a0->mUnk_1134 = 0x1bb;
     }
-    v1 = func_02090b3c(a0->mUnk_1124, data_ov004_022b05dc);
+    v1 = func_02090b3c(a0->mUnk_1124, ":");
     if (v1 != NULL) {
         *v1 = 0;
         v2 = v1 + 1;
     }
-    v1 = func_02090b3c(a0->mUnk_1124, data_ov004_022b05e0);
+    v1 = func_02090b3c(a0->mUnk_1124, "/");
     if (v1 == NULL) {
         a0->mUnk_1128 = NULL;
     } else {
@@ -144,9 +122,9 @@ s32 func_ov004_02271f08(struct Unkov004_02270170 *a0, struct Unkov004_02271c74D 
     if (a1->mUnk_08 > a1->mUnk_04) {
         return 0;
     }
-    a1->mUnk_00[a1->mUnk_08].mUnk_00 = v1(data_ov004_022b05e4, strlen(a2) + 1);
+    a1->mUnk_00[a1->mUnk_08].mUnk_00 = v1("ALLOC result->entry[i].label", strlen(a2) + 1);
     if (a1->mUnk_00[a1->mUnk_08].mUnk_00 != NULL) {
-        a1->mUnk_00[a1->mUnk_08].mUnk_04 = v1(data_ov004_022b0604, strlen(a3) + 1);
+        a1->mUnk_00[a1->mUnk_08].mUnk_04 = v1("ALLOC result->entry[i].value", strlen(a3) + 1);
         if (a1->mUnk_00[a1->mUnk_08].mUnk_04 != NULL) {
             strcpy(a1->mUnk_00[a1->mUnk_08].mUnk_00, a2);
             strcpy(a1->mUnk_00[a1->mUnk_08].mUnk_04, a3);
@@ -155,11 +133,11 @@ s32 func_ov004_02271f08(struct Unkov004_02270170 *a0, struct Unkov004_02271c74D 
         }
     }
     if (a1->mUnk_00[a1->mUnk_08].mUnk_00 != NULL) {
-        v2(data_ov004_022b0624, a1->mUnk_00[a1->mUnk_08].mUnk_00, 0);
+        v2("FREE result->entry[i].label", a1->mUnk_00[a1->mUnk_08].mUnk_00, 0);
         a1->mUnk_00[a1->mUnk_08].mUnk_00 = NULL;
     }
     if (a1->mUnk_00[a1->mUnk_08].mUnk_04 != NULL) {
-        v2(data_ov004_022b0640, a1->mUnk_00[a1->mUnk_08].mUnk_04, 0);
+        v2("FREE result->entry[i].value", a1->mUnk_00[a1->mUnk_08].mUnk_04, 0);
         a1->mUnk_00[a1->mUnk_08].mUnk_04 = NULL;
     }
     return 0;
@@ -193,18 +171,18 @@ s32 func_ov004_0227205c(struct Unkov004_02270170 *a0, s32 a1) {
         return 0;
     }
     v8 = v2 + 4 + strlen(v2 + 4);
-    v3 = func_02090b3c(v1, data_ov004_022b065c);
+    v3 = func_02090b3c(v1, " ");
     if (v3 == NULL) {
         return 0;
     }
     c1 = v3[4];
     v3[4] = 0;
-    if (func_ov004_02271f08(a0, &v9, data_ov004_022b0660, v3 + 1) != 1) {
+    if (func_ov004_02271f08(a0, &v9, "httpresult", v3 + 1) != 1) {
         v3[4] = c1;
         return 0;
     }
     v3[4] = c1;
-    if (a1 == 1 || func_02090acc(v3 + 1, data_ov004_022b066c, 3) != 0) {
+    if (a1 == 1 || func_02090acc(v3 + 1, "200", 3) != 0) {
         return 1;
     }
     v4 = func_02090b3c(v3 + 5, data_ov004_022b04cc);
@@ -213,7 +191,7 @@ s32 func_ov004_0227205c(struct Unkov004_02270170 *a0, s32 a1) {
     }
     v4 += 2;
     while (v4[0] != '\r' && v4[1] != '\n') {
-        v5 = func_02090b3c(v4, data_ov004_022b0670);
+        v5 = func_02090b3c(v4, ": ");
         if (v5 == NULL) {
             break;
         }
@@ -238,14 +216,14 @@ s32 func_ov004_0227205c(struct Unkov004_02270170 *a0, s32 a1) {
         v4 += 2;
     }
     for (v12 = v2 + 4; v12 < v8;) {
-        v10 = func_02090b3c(v12, data_ov004_022b0674);
+        v10 = func_02090b3c(v12, "=");
         if (v10 == NULL) {
             break;
         }
         c4 = *v10;
         *v10 = 0;
         v11 = v10 + 1;
-        v7 = func_02090b3c(v11, data_ov004_022b0678);
+        v7 = func_02090b3c(v11, "&");
         if (v7 == NULL) {
             v7 = func_02090b3c(v11, data_ov004_022b04cc);
         }
@@ -322,8 +300,8 @@ void func_ov004_022723e8(struct Unkov004_02270170 *a0, struct Unkov004_022710d0D
 
     i = 0;
     if (i < a2) {
-        n0 = data_ov004_022b067c;
-        n1 = data_ov004_022b0698;
+        n0 = "FREE array_entry[i].label";
+        n1 = "FREE array_entry[i].value";
         do {
             if (a1[i].mUnk_00 != NULL) {
                 v1(n0, a1[i].mUnk_00, 0);
@@ -344,7 +322,7 @@ u32 func_ov004_02272470(DWCNetcheckParam *a0) {
     if (data_ov004_022ef388.mUnk_00 != NULL) {
         return 4;
     }
-    data_ov004_022ef388.mUnk_00 = v1(data_ov004_022b06dc, sizeof(struct Unkov004_02271c74E));
+    data_ov004_022ef388.mUnk_00 = v1("ALLOC DWCnetcheck", sizeof(struct Unkov004_02271c74E));
     if (data_ov004_022ef388.mUnk_00 == NULL) {
         return 4;
     }
@@ -354,7 +332,7 @@ u32 func_ov004_02272470(DWCNetcheckParam *a0) {
     if (data_ov004_022ef388.mUnk_14 != NULL) {
         return 4;
     }
-    data_ov004_022ef388.mUnk_14 = v1(data_ov004_022b06f0, 0x1c14);
+    data_ov004_022ef388.mUnk_14 = v1("ALLOC DWChttp", 0x1c14);
     if (data_ov004_022ef388.mUnk_14 == NULL) {
         return 4;
     }
@@ -369,7 +347,7 @@ void func_ov004_02272550(void) {
 
     if (data_ov004_022ef388.mUnk_14 != NULL) {
         func_ov004_02271884(data_ov004_022ef388.mUnk_14);
-        v1(data_ov004_022b0700, data_ov004_022ef388.mUnk_14, 0);
+        v1("FREE DWChttp", data_ov004_022ef388.mUnk_14, 0);
         data_ov004_022ef388.mUnk_14 = NULL;
     }
     func_ov004_0226fefc();
@@ -384,7 +362,7 @@ void func_ov004_02272550(void) {
         v1(data_ov004_022b072c, data_ov004_022ef388.mUnk_00->mUnk_1118, 0);
         data_ov004_022ef388.mUnk_00->mUnk_1118 = NULL;
     }
-    v1(data_ov004_022b074c, data_ov004_022ef388.mUnk_00, 0);
+    v1("FREE DWCnetcheck", data_ov004_022ef388.mUnk_00, 0);
     data_ov004_022ef388.mUnk_00 = NULL;
 }
 

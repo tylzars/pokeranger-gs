@@ -8,6 +8,8 @@
 #include "code_022a4eb8.h"
 #include "https_session_upkeep.h"
 
+u32 CPSDnsIp[2];
+
 struct Unkov004_022f2d06_18 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x6];

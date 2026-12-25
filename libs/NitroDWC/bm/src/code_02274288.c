@@ -1,7 +1,7 @@
 #include "code_02274288.h"
 #include "code_02079d64.h"
 
-extern u8 gPackedWiFiInfo[32];
+u8 gPackedWiFiInfo[32];
 
 void DWCi_BM_GetWiFiInfo(DWCWiFiInfo *buf) {
     MI_CpuCopy8(gPackedWiFiInfo, buf, 6);

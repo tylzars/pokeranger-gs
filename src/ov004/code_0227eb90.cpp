@@ -82,6 +82,7 @@ void func_ov004_0227eb90(void) {
 }
 
 const struct Unkov004_022af474 data_ov004_022af53c[1] = {{0x4, 0x67}};
+const struct Unkov004_022af54c data_ov004_022af54c[2] = {{0x1b, 0x12}, {0x20, 0x12}};
 
 const u8 gEditKeyboardExtraKeyInputs[5] = {0xff, 0xff, 0x20, 0x80, 0x0};
 

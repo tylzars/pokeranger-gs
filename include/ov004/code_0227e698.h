@@ -17,7 +17,7 @@ extern const u16 data_ov004_022af51c[];
 extern const u16 data_ov004_022af520[];
 extern const struct Unkov004_022af474 data_ov004_022af534[];
 extern const struct Unkov004_022af474 data_ov004_022af53c[];
-extern struct Unkov004_022af54c data_ov004_022af54c[];
+extern const struct Unkov004_022af54c data_ov004_022af54c[];
 extern const struct Unkov004_022af474 data_ov004_022af564[];
 extern Rect data_ov004_022aff10;
 extern s32 data_ov004_022b1b88[];

@@ -8,38 +8,27 @@
 #include "code_0226fc98.h"
 
 s32 func_ov004_02271ad4(struct Unkov004_02270170 *a0, char *a1, const void *a2, s32 a3);
-extern s32 data_ov004_022ef38c;
-extern char data_ov004_022b0314[8];
-extern char data_ov004_022b0308[8];
-extern char data_ov004_022b0300[8];
-extern char data_ov004_022b0310[4];
-extern char data_ov004_022b02f8[8];
-extern char data_ov004_022b031c[12];
-extern char data_ov004_022b02ec[12];
-extern char data_ov004_022b0298[8];
-extern char data_ov004_022b02c0[8];
-extern char data_ov004_022b02ac[12];
+s32 data_ov004_022ef38c;
+char data_ov004_022b0300[] = "login";
+char data_ov004_022b0310[] = "Y";
+char data_ov004_022b02f8[] = "action";
+char data_ov004_022b02ec[] = "acctcreate";
 s32 func_ov004_022736e8(char *a0);
-extern char data_ov004_022b02b8[8];
 s32 func_ov004_02272354(struct Unkov004_02270170 *a0, const char *a1, char *a2, u32 a3);
 char *func_ov004_022722fc(struct Unkov004_02270170 *a0, const char *a1);
-extern char data_ov004_022b02a0[12];
-extern char data_ov004_022b02e0[12];
 s32 func_ov004_022723a8(struct Unkov004_02270170 *a0, const char *a1, char *a2, s32 a3);
-extern char data_ov004_022b02c8[12];
-extern char data_ov004_022b02d4[12];
 
 s32 func_ov004_022705fc(void) {
     char *s = NULL;
     s32 v;
 
-    s = func_ov004_022722fc(data_ov004_022ef364.mUnk_08->mUnk_1314, data_ov004_022b0298);
+    s = func_ov004_022722fc(data_ov004_022ef364.mUnk_08->mUnk_1314, "Date");
     if (s != NULL) {
         func_ov004_022736e8(s);
     }
     s = NULL;
     gLibErrorCode = 0;
-    v = StrtolBase10(func_ov004_022722fc(data_ov004_022ef364.mUnk_08->mUnk_1314, data_ov004_022b02a0));
+    v = StrtolBase10(func_ov004_022722fc(data_ov004_022ef364.mUnk_08->mUnk_1314, "httpresult"));
     if (gLibErrorCode == 0x22) {
         data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e85;
         return 12;
@@ -48,8 +37,8 @@ s32 func_ov004_022705fc(void) {
         data_ov004_022ef364.mUnk_08->mUnk_1008 = v + 23000;
         return 18;
     }
-    if (func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, data_ov004_022b02ac,
-                            data_ov004_022ef364.mUnk_08->mUnk_100c, 4) <= 0) {
+    if (func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, "returncd", data_ov004_022ef364.mUnk_08->mUnk_100c,
+                            4) <= 0) {
         data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e85;
         return 14;
     }
@@ -65,15 +54,15 @@ s32 func_ov004_022705fc(void) {
         data_ov004_022ef364.mUnk_08->mUnk_117f[0] = 0;
         data_ov004_022ef364.mUnk_08->mUnk_1010[0] = 0;
         data_ov004_022ef364.mUnk_08->mUnk_1188[0] = 0;
-        func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, data_ov004_022b02b8,
-                            data_ov004_022ef364.mUnk_08->mUnk_1052, 0x12d);
-        func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, data_ov004_022b02c0,
-                            data_ov004_022ef364.mUnk_08->mUnk_101f, 0x33);
-        func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, data_ov004_022b02c8,
-                            data_ov004_022ef364.mUnk_08->mUnk_117f, 9);
-        func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, data_ov004_022b02d4,
-                            data_ov004_022ef364.mUnk_08->mUnk_1010, 0xf);
-        func_ov004_022723a8(data_ov004_022ef364.mUnk_08->mUnk_1314, data_ov004_022b02e0,
+        func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, "token", data_ov004_022ef364.mUnk_08->mUnk_1052,
+                            0x12d);
+        func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, "locator", data_ov004_022ef364.mUnk_08->mUnk_101f,
+                            0x33);
+        func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, "challenge", data_ov004_022ef364.mUnk_08->mUnk_117f,
+                            9);
+        func_ov004_02272354(data_ov004_022ef364.mUnk_08->mUnk_1314, "datetime", data_ov004_022ef364.mUnk_08->mUnk_1010,
+                            0xf);
+        func_ov004_022723a8(data_ov004_022ef364.mUnk_08->mUnk_1314, "Set-Cookie",
                             data_ov004_022ef364.mUnk_08->mUnk_1188, 0x41);
         data_ov004_022ef364.mUnk_08->mUnk_1188[0x2b] = 0;
         if (v != 40) {
@@ -96,7 +85,7 @@ s32 func_ov004_022708c4(struct Unkov004_02270170 *a0, char *a1, u16 *a2) {
         if (func_ov004_02271ad4(a0, data_ov004_022b02f8, data_ov004_022b0300, strlen(data_ov004_022b0300)) != 0) {
             return 8;
         }
-        if (func_ov004_02271ad4(a0, data_ov004_022b0308, a1, strlen(a1)) != 0) {
+        if (func_ov004_02271ad4(a0, "gsbrcd", a1, strlen(a1)) != 0) {
             return 8;
         }
     }
@@ -109,12 +98,12 @@ s32 func_ov004_022708c4(struct Unkov004_02270170 *a0, char *a1, u16 *a2) {
         return 8;
     }
     if (data_ov004_022ef364.mUnk_04 == 1) {
-        if (func_ov004_02271ad4(a0, data_ov004_022b0314, data_ov004_022b0310, strlen(data_ov004_022b0310)) != 0) {
+        if (func_ov004_02271ad4(a0, "iswfc", data_ov004_022b0310, strlen(data_ov004_022b0310)) != 0) {
             return 8;
         }
     }
     if (wcslen(a2) != 0) {
-        if (func_ov004_02271ad4(a0, data_ov004_022b031c, a2, wcslen(a2) * 2) != 0) {
+        if (func_ov004_02271ad4(a0, "ingamesn", a2, wcslen(a2) * 2) != 0) {
             return 8;
         }
     }

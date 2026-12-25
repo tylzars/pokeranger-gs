@@ -264,7 +264,6 @@ extern s32 data_ov009_020d4238[];
 extern u8 data_ov009_020d4934[];
 u8 data_ov009_020d4934[0xc] = "%d";
 
-// non-matching: regs, order
 void func_ov009_020d1a44(struct Unkov009_020d0450_2 *a0) {
     UnkStruct_020aa770 *v1;
     s32 v2;

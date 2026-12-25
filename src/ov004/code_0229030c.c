@@ -9,7 +9,7 @@
 
 extern struct ApStore *gApStore;
 int OS_SPrintf(char *dst, const char *fmt, ...);
-extern char gAddressTextFormat[13];
+char gAddressTextFormat[] = "%3d%3d%3d%3d";
 void ParseAddressText(const char *input, u8 *output);
 s32 GetStringLengthWithLimit(const u8 *bytes, s32 limit);
 s32 ParseHexDigit(u32 value);

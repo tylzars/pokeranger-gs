@@ -4,7 +4,7 @@
 #include "types.h"
 #include "code_0208cacc.h"
 
-extern struct ApStore *gApStore;
+ApStore *gApStore;
 void *func_ov004_022975e8(u32 size, s32 alignment);
 
 void CreateApStore(void) {

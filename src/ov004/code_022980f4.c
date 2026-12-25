@@ -7,7 +7,7 @@
 #include "types.h"
 
 void *func_ov004_022975e8(u32 size, s32 alignment);
-extern struct ObjCharRanges *gObjCharRanges;
+ObjCharRanges *gObjCharRanges;
 PointerStack *CreateFilledPointerStack(s32 count, void *buffer, s32 stride);
 extern struct OamBuffers *gOamBuffers;
 void PushPointerStack(PointerStack *stack, void *pointer);

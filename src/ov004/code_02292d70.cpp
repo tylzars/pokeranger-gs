@@ -8,6 +8,8 @@
 #include "code_0208b094.h"
 #include "code_0208b2e8.h"
 
+struct Unkov004_022f1aa0 *data_ov004_022f1aa0;
+
 struct Unkov004_02292d70Z {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

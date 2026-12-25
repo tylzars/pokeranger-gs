@@ -4,7 +4,12 @@
 
 s32 SOCL_Connect(SOCLSocket *socket, u16 remotePort, u32 peerAddr);
 s32 SOCL_Bind(SOCLSocket *socket, u16 ownPort);
-extern SOCLSocketParam SOCLSocketParamUDP;
+SOCLSocketParam SOCLSocketParamTCP = {
+    SOCKET_MODE_STREAM, 1, 0, 0, 0x466, 0, 0, 0x861, 0, {0x800, 0xc, 0x20}, {0x800, 0xd, 0x20},
+};
+SOCLSocketParam SOCLSocketParamUDP = {
+    SOCKET_MODE_DATAGRAM_RECEIVE, 1, 0x5c0, 1, 0, 0, 0, 0, 0x800, {0x800, 0xc, 0x20}, {0, 0, 0},
+};
 s32 SOCL_CreateSocket(SOCLSocketParam *param);
 SOCLSocket **SOCLi_SocketGetNextPtr(SOCLSocket **head, SOCLSocket *node);
 

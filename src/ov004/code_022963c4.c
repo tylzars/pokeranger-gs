@@ -3,6 +3,8 @@
 #include "ov004/code_022963c4.h"
 #include "types.h"
 
+NceImage *gNceFiles[2];
+
 void DeleteLoadedFile(void *block, ...);
 void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
 

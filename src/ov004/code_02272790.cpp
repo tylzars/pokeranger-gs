@@ -446,3 +446,5 @@ end:
         v5(data_ov004_022b085c, v3, 0);
     }
 }
+
+struct Unkov004_022710d0B data_ov004_022ef3a0;

@@ -3,8 +3,8 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022aac50.h"
 
-extern u8 gWcmRssiIndex;
-extern u8 gWcmRssi[16];
+u8 gWcmRssiIndex;
+u8 gWcmRssi[16];
 void OS_IrqHandler(void);
 
 BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *a0) {

@@ -6,10 +6,6 @@
 #include "code_022a6258.h"
 #include "code_022a4f1c.h"
 
-extern u8 data_ov004_022b30b8[4];
-extern char data_ov004_022b30bc[4];
-extern char data_ov004_022b30c0[4];
-
 void func_ov004_022a6498(u8 *a0, u8 *a1, HttpsState *a2) {
     u8 b0[20];
 
@@ -29,9 +25,9 @@ void func_ov004_022a6534(HttpsState *a0) {
     u8 b1[0x10];
     u8 b0[0x10];
 
-    func_ov004_022a6498(b0, data_ov004_022b30b8, a0);
-    func_ov004_022a6498(b1, data_ov004_022b30bc, a0);
-    func_ov004_022a6498(b2, data_ov004_022b30c0, a0);
+    func_ov004_022a6498(b0, (u8 *) "A", a0);
+    func_ov004_022a6498(b1, "BB", a0);
+    func_ov004_022a6498(b2, "CCC", a0);
     MI_CpuCopy8(b0, a0->mMasterSecret, 0x30);
 }
 

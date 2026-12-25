@@ -5,6 +5,8 @@
 #include "code_022a9900.h"
 #include "code_0208e2f0.h"
 
+void (*data_ov004_022f2cbc)(void *block);
+
 struct Unkov004_02291f80_6 {
     /* 00 */ u8 pad_00[0x6];
     /* 06 */ u8 mUnk_06[1];

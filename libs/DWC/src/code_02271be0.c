@@ -2,7 +2,6 @@
 #include "string.h"
 #include "code_02076f0c.h"
 
-extern char data_ov004_022b058c[4];
 s32 func_ov004_02271d0c(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B *a1, s32 a2);
 
 s32 func_ov004_02271be0(struct Unkov004_02270170 *a0, char *a1) {
@@ -20,7 +19,7 @@ s32 func_ov004_02271be0(struct Unkov004_02270170 *a0, char *a1) {
         }
         v3 = v1->mUnk_08 - v1->mUnk_04;
     }
-    v4 = func_02076f0c(v1->mUnk_04, v3, data_ov004_022b058c, a1);
+    v4 = func_02076f0c(v1->mUnk_04, v3, "%s", a1);
     if (v4 != v2) {
         return 1;
     }

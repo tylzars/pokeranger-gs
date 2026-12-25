@@ -5,7 +5,7 @@
 void StopSoundSeq(void);
 void StartSoundSeq(u32 index);
 void SetChildWaitCallback(void *callback);
-extern u8 gChildWaitResult;
+u8 gChildWaitResult;
 void ClearDispcntBits(int screen, u32 bits);
 void ReleaseAnimatedIcon(void);
 void func_ov004_022849f8(void);

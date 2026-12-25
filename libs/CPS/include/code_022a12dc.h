@@ -24,6 +24,7 @@ struct Unkov004_022b304c {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03[5];
 };
 
 #ifdef __cplusplus
