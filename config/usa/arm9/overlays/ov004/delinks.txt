@@ -106,6 +106,36 @@ libs/DWC/src/code_0226efc4.c:
     .text       start:0x0226efc4 end:0x0226f034
 
 // provisional: file name and boundaries
+libs/NitroDWC/bm/src/code_02274288.c:
+    complete
+    .text       start:0x02274288 end:0x02274360
+
+// provisional: file name and boundaries
+libs/NitroDWC/bm/src/code_02274480.c:
+    complete
+    .text       start:0x02274480 end:0x022744ac
+
+// provisional: file name and boundaries
+libs/NitroDWC/bm/src/code_022745c8.c:
+    complete
+    .text       start:0x022745c8 end:0x02274624
+
+// provisional: file name and boundaries
+libs/NitroDWC/bm/src/code_02274654.c:
+    complete
+    .text       start:0x02274654 end:0x0227467c
+
+// provisional: file name and boundaries
+libs/NitroDWC/bm/src/code_022746e0.c:
+    complete
+    .text       start:0x022746e0 end:0x0227470c
+
+// provisional: file name and boundaries
+libs/NitroDWC/bm/src/code_02274b78.c:
+    complete
+    .text       start:0x02274b78 end:0x02274d3c
+
+// provisional: file name and boundaries
 src/ov004/code_02274d3c.cpp:
     .text       start:0x02274d3c end:0x022752ec
 
@@ -117,6 +147,16 @@ src/ov004/code_022752ec_ov004.cpp:
 src/ov004/nvram_new_wifi_info.c:
     complete
     .text       start:0x0227564c end:0x02275690
+
+// provisional: file name and boundaries
+libs/NitroDWC/bm/src/wifi_id_and_backup_check.c:
+    complete
+    .text       start:0x02275690 end:0x022756e0
+
+// provisional: file name and boundaries
+libs/NitroDWC/bm/src/code_02275880.c:
+    complete
+    .text       start:0x02275880 end:0x022758d0
 
 // provisional: file name and boundaries
 libs/DWC/src/internet_connection.c:
