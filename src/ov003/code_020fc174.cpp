@@ -1080,7 +1080,6 @@ struct Unkov003_020fc9fcZ {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size
 s32 func_ov003_020fc9fc(struct Unkov003_020fc130 *a0) {
     s32 v1;
     struct Unkov003_020fc9fc *v2;
@@ -1117,7 +1116,7 @@ s32 func_ov003_020fc9fc(struct Unkov003_020fc130 *a0) {
                     func_02013d90((struct Unk02013d90_24 *) &a0->mUnk_30->mUnk_f0, 0x40000, 0x20, 0x40000);
                     a0->mUnk_18 = 2;
                 }
-                return 1;
+                break;
             case 2:
                 v7 = a0->mUnk_30;
                 if (((UnkVirtuals *) v7)->func_v13() == 0) {
@@ -1130,11 +1129,9 @@ s32 func_ov003_020fc9fc(struct Unkov003_020fc130 *a0) {
                     a0->mUnk_18 = 3;
                     return 0;
                 }
-                return 1;
+                break;
             case 3:
                 return 0;
-            default:
-                return 1;
         }
     }
     return 1;

@@ -420,16 +420,15 @@ extern u8 data_ov003_0211e5d8[];
 
 // non-matching: frame, regs, order
 void func_ov003_020e69f0(void) {
-    FN **v1;
     struct Unkov003_020e69f0Z *v2;
     struct Unkov003_020e69f0Y *v3;
     s32 v4;
     u8 sp14[20];
 
     func_ov003_020e6be4();
-    v1 = (*(FN ***) &data_020aa2d4);
-    ((UnkVirtuals *) v1)->func_v0(((u8 *) &data_ov003_0211e5bc), 0x1ab1, 0, 0);
-    ((UnkVirtuals *) v1)->func_v0(((u8 *) &data_ov003_0211e5a0), 0x1ab2, 0, 0);
+    CBinaryFileLoadManage *v1 = data_020aa2d4;
+    v1->func_v0(((u8 *) &data_ov003_0211e5bc), 0x1ab1, 0, 0);
+    v1->func_v0(((u8 *) &data_ov003_0211e5a0), 0x1ab2, 0, 0);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 = (struct Unkov003_020e69f0Z *) func_0200bff4(
         (struct Unk020ab014 *) &data_020ab014,
         (struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0, 1);

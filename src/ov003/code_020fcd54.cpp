@@ -1079,14 +1079,11 @@ struct Unkov003_020fd550W {
     /* 33b0 */ s32 mUnk_33b0;
 };
 
-// non-matching: regs, order
 s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
     s32 v1;
     struct Unkov003_020fd550X *v2;
     s32 v3;
-    struct Unkov003_020fd550W **v4;
     void *v5;
-    struct Unkov003_020fd550W **v6;
     s32 v7;
     struct Unkov003_020fd550X *v8;
     s32 v9;
@@ -1101,12 +1098,10 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
                 v3 = v2->mUnk_668 != v2->mUnk_66a;
                 if (v3 == 0) {
                     ((UnkVirtuals *) a1)->func_v4();
-                    v4 = ((struct Unkov003_020fd550W * *(*) (...)) func_ov003_020d40cc)(a1);
-                    if (v4) {
-                        v4 = (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230);
-                    }
-                    if (v4 && v4) {
-                        func_ov003_020e2e68((struct Unkov003_020e26e8Z *) *v4);
+                    if (((struct Unkov003_020fd550W * *(*) (...)) func_ov003_020d40cc)(a1) &&
+                        (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230)) {
+                        func_ov003_020e2e68(
+                            (struct Unkov003_020e26e8Z *) *(*(struct Unkov003_020fd550W ***) &data_ov003_0211e230));
                         func_ov003_020e4a8c((s32 *) (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230));
                     }
                     v5 = ((u8 *) &data_020b617c);
@@ -1115,11 +1110,9 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
                     ((UnkStruct_020b617c *) v5)->func_02021d6c(0x7f);
                     ((UnkStruct_020b617c *) v5)->func_02021d6c(0x73);
                     ((UnkStruct_020b617c *) v5)->func_02021d6c(0x8f);
-                    v6 = ((struct Unkov003_020fd550W * *(*) (...)) func_ov003_020d40cc)(a1);
-                    if (v6) {
-                        v6 = (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230);
-                    }
-                    if (v6 && v6 && (*v6)->mUnk_33b0 != 0) {
+                    if (((struct Unkov003_020fd550W * *(*) (...)) func_ov003_020d40cc)(a1) &&
+                        (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230) &&
+                        (*(*(struct Unkov003_020fd550W ***) &data_ov003_0211e230))->mUnk_33b0 != 0) {
                         ((UnkStruct_020b617c *) v5)->func_02021d6c(0xd2);
                         ((UnkStruct_020b617c *) v5)->func_02021d6c(0xbc);
                     }

@@ -1,3 +1,4 @@
+#include "registers.h"
 #include "ov003/code_020ec980.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -284,7 +285,6 @@ struct Unkov003_020ecd08Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched
 void func_ov003_020ecd08(struct Unkov003_020ecd08_2 *a0) {
     struct Unk020aa7d4_5 *v1;
     s32 v2;
@@ -304,21 +304,20 @@ void func_ov003_020ecd08(struct Unkov003_020ecd08_2 *a0) {
     sp10.mUnk_04 = v2;
     v3 = a0->mUnk_28c;
     if (v3 != 0) {
-        func_0200b95c((struct Unk0200b95c *) v3, *(volatile s32 *) 0x4000000 & 0x300010, (struct Unk0200b91c *) v1,
-                      (void *) &sp10);
+        func_0200b95c((struct Unk0200b95c *) v3, GX_GetOBJVRamModeChar(), (struct Unk0200b91c *) v1, (void *) &sp10);
     }
     v4 = a0->mUnk_294 + 0x3000;
     sp8.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp8.mUnk_04 = v4;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_7c, *(volatile s32 *) 0x4000000 & 0x300010,
-                  (struct Unk0200b91c *) v1, (void *) &sp8);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_7c, GX_GetOBJVRamModeChar(), (struct Unk0200b91c *) v1,
+                  (void *) &sp8);
     v5 = a0->mUnk_294 + 0x16000;
     sp0.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp0.mUnk_04 = v5;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_17c, *(volatile s32 *) 0x4000000 & 0x300010,
-                  (struct Unk0200b91c *) v1, (void *) &sp0);
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_204, *(volatile s32 *) 0x4000000 & 0x300010,
-                  (struct Unk0200b91c *) v1, (void *) &sp10);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_17c, GX_GetOBJVRamModeChar(), (struct Unk0200b91c *) v1,
+                  (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_204, GX_GetOBJVRamModeChar(), (struct Unk0200b91c *) v1,
+                  (void *) &sp10);
     if ((a0->mUnk_2a1 & 1) != 0) {
         v6 = &a0->mUnk_2a4;
         ((UnkVirtuals *) v6)->func_v3();

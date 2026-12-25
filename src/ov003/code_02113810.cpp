@@ -52,13 +52,16 @@ void func_ov003_02113810(s32 a0) {
 
 CSkyUpperEventFlight::CSkyUpperEventFlight() {}
 
-// non-matching: size
 struct Unk02113940Pos {
     s32 x, y;
 };
+struct Unk02113940Sub {
+    void *mUnk_00;
+    u8 mUnk_04[0x84];
+};
 struct Unk02113940Elem {
     s32 mUnk_00;
-    u8 mUnk_04[0x88];
+    struct Unk02113940Sub mUnk_04;
     struct Unk02113940Pos mUnk_8c;
 };
 struct Unk02113940Data {
@@ -72,12 +75,15 @@ struct Unk02113940This {
     u8 mUnk_fc[0x78];
     struct Unk02113940Elem mUnk_174[7];
 };
+static inline void setup02113940(struct Unk02113940Sub *e, void *p) {
+    e->mUnk_00 = p;
+    func_0200b888((struct Unk0200b888 *) e, 0, 0x1000, 0);
+}
 static inline void set02113940(struct Unk02113940Elem *e, void *p) {
     e->mUnk_00 = 1;
-    *(void **) e->mUnk_04 = p;
-    func_0200b888((struct Unk0200b888 *) e->mUnk_04, 0, 0x1000, 0);
+    setup02113940(&e->mUnk_04, p);
 }
-// non-matching: size
+// non-matching: regs
 s32 func_ov003_02113940(s32 a0) {
     struct Unk02113940This *t = (struct Unk02113940This *) a0;
 
@@ -92,12 +98,12 @@ s32 func_ov003_02113940(s32 a0) {
             func_ov003_02113688(a0);
             func_ov003_02113810(a0);
             set02113940(&t->mUnk_174[0], t->mUnk_0c);
+            s32 i;
             struct Unk02113940Data *d = *(struct Unk02113940Data **) &data_ov003_02123148;
             struct Unk02113940Pos p = d->mUnk_2308;
             t->mUnk_174[0].mUnk_8c = p;
-            for (s32 i = 0; i < 4; i++) {
-                *(void **) t->mUnk_174[i + 3].mUnk_04 = t->mUnk_fc;
-                func_0200b888((struct Unk0200b888 *) t->mUnk_174[i + 3].mUnk_04, 0, 0x1000, 0);
+            for (i = 0; i < 4; i++) {
+                setup02113940(&t->mUnk_174[i + 3].mUnk_04, t->mUnk_fc);
                 struct Unk02113940Pos q = d->mUnk_2310[i];
                 t->mUnk_174[i + 3].mUnk_8c = q;
                 if (t->mUnk_174[i + 3].mUnk_8c.x > 0) {

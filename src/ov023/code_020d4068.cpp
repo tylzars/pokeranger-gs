@@ -422,7 +422,10 @@ static inline void SetAng41e0(u8 *o, u16 ang) {
     *(s32 *) (o + 0x16c) = FX_SinCosTable_[(*(u16 *) (o + 0x16a) >> 4) * 2];
     *(s32 *) (o + 0x170) = FX_SinCosTable_[(*(u16 *) (o + 0x16a) >> 4) * 2 + 1];
 }
-// non-matching: size, frame
+static inline void SetSpeed41e0(u8 *o, Unk020031ac v) {
+    *(Unk020031ac *) (o + 0x298) = v;
+}
+// non-matching: frame, regs
 s32 func_ov023_020d41e0(s32 a0, struct Unkov023_020d41e0 *a1, struct Unkov023_020d41e0B a2) {
     struct Unkov023_020d5214 *v1;
     struct Unkov023_020d4660 *v2;
@@ -471,10 +474,10 @@ s32 func_ov023_020d41e0(s32 a0, struct Unkov023_020d41e0 *a1, struct Unkov023_02
                 *(s32 *) ((u8 *) v4 + 0x27c) = *(s32 *) ((u8 *) v1 + 0x14);
                 Unk020031ac pos = Add41e0(*(Unk020031ac *) ((*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) a1) + 0x2c))(a1)),
                                           *(Unk020031ac *) &a2);
+                *(Unk020031ac *) ((u8 *) v4 + 0x284) = pos;
                 Unk020031ac p2 = pos;
-                *(Unk020031ac *) ((u8 *) v4 + 0x284) = p2;
-                (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v4) + 0x28))(v4, &pos);
-                *(Unk020031ac *) ((u8 *) v4 + 0x298) = *(Unk020031ac *) &a2.w;
+                ((UnkVirtuals *) v4)->func_v10(&pos);
+                SetSpeed41e0((u8 *) v4, *(Unk020031ac *) &a2.w);
                 *(s32 *) ((u8 *) v4 + 0x26c) = 3;
                 *(s32 *) ((u8 *) v4 + 0x294) = a2.mUnk_10;
                 v16 = *(s32 *) ((u8 *) v1 + 0x1c);

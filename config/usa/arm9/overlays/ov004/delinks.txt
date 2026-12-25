@@ -471,6 +471,7 @@ libs/NitroDWC/bm/src/code_02275a0c.c:
 libs/NitroDWC/bm/src/code_02275a28.c:
     complete
     complete
+    complete
     .text       start:0x02275a28 end:0x02275ab8
     .bss        start:0x022ef468 end:0x022ef470
 
@@ -568,6 +569,7 @@ src/ov004/code_0227d2d4.cpp:
 src/ov004/sub_screen_message.c:
     complete
     complete
+    complete
     .text       start:0x0227dafc end:0x0227db34
     .bss        start:0x022f194c end:0x022f1950
 
@@ -638,6 +640,7 @@ src/ov004/code_0227eed8.cpp:
 
 // provisional: file name and boundaries
 src/ov004/edit_keyboard.c:
+    complete
     complete
     complete
     .text       start:0x0227f0dc end:0x0227f360
@@ -740,6 +743,7 @@ src/ov004/code_02281f34.cpp:
 
 // provisional: file name and boundaries
 src/ov004/exchange_status_record.c:
+    complete
     complete
     complete
     .text       start:0x022821d4 end:0x02282364
@@ -856,6 +860,7 @@ src/ov004/code_02283f2c.cpp:
 src/ov004/code_02283f6c.c:
     complete
     complete
+    complete
     .text       start:0x02283f6c end:0x02284088
     .bss        start:0x022f19f4 end:0x022f19f8
 
@@ -931,6 +936,7 @@ src/ov004/code_02284c54.cpp:
 
 // provisional: file name and boundaries
 src/ov004/child_wait.c:
+    complete
     complete
     complete
     .text       start:0x02285324 end:0x02285530
@@ -1427,6 +1433,7 @@ src/ov004/code_0228ff84.c:
 src/ov004/ap_store.c:
     complete
     complete
+    complete
     .text       start:0x022902b4 end:0x022902f8
     .bss        start:0x022f1a88 end:0x022f1a8c
 
@@ -1436,6 +1443,7 @@ src/ov004/code_022902f8.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_0229030c.c:
+    complete
     complete
     complete
     .text       start:0x0229030c end:0x02290730
@@ -1629,6 +1637,7 @@ src/ov004/code_02294a10.cpp:
 src/ov004/child_wait_session.c:
     complete
     complete
+    complete
     .text       start:0x02294b68 end:0x02294c58
     .bss        start:0x022f1aac end:0x022f1ab0
 
@@ -1687,6 +1696,7 @@ src/ov004/code_02296148.cpp:
 src/ov004/code_022963c4.c:
     complete
     complete
+    complete
     .text       start:0x022963c4 end:0x0229644c
     .bss        start:0x022f1ab8 end:0x022f1ac0
 
@@ -1737,6 +1747,7 @@ src/ov004/code_022969a4.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_022971ac.c:
+    complete
     complete
     complete
     .text       start:0x022971ac end:0x0229759c
@@ -1793,6 +1804,7 @@ src/ov004/code_022980a8.cpp:
 src/ov004/code_022980f4.c:
     complete
     complete
+    complete
     .text       start:0x022980f4 end:0x02298218
     .bss        start:0x022f1af0 end:0x022f1af4
 
@@ -1811,6 +1823,7 @@ src/ov004/code_022983fc.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_02298444.c:
+    complete
     complete
     complete
     .text       start:0x02298444 end:0x022984f8
@@ -1881,6 +1894,7 @@ src/ov004/code_0229d6c8.cpp:
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229db68.c:
+    complete
     complete
     complete
     .text       start:0x0229db68 end:0x0229dc6c
@@ -1996,6 +2010,7 @@ libs/NitroWiFi/src/code_0229e9f4.c:
 libs/NitroWiFi/src/code_0229ea30.c:
     complete
     complete
+    complete
     .text       start:0x0229ea30 end:0x0229ec88
     .bss        start:0x022f2bf4 end:0x022f2bfc
 
@@ -2063,6 +2078,7 @@ libs/NitroWiFi/src/code_0229f6a0.c:
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229f740.c:
+    complete
     complete
     complete
     .text       start:0x0229f740 end:0x0229f8c8
@@ -2141,6 +2157,7 @@ libs/NitroWiFi/src/code_0229ff38.c:
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229ffdc.c:
+    complete
     complete
     complete
     .text       start:0x0229ffdc end:0x022a01a8
@@ -2542,6 +2559,7 @@ libs/CPS/src/code_022a8208.c:
 libs/CPS/src/code_022a8624.c:
     complete
     complete
+    complete
     .text       start:0x022a8624 end:0x022a87d0
     .data       start:0x022b3114 end:0x022b3154
 
@@ -2615,6 +2633,7 @@ libs/CPS/src/code_022a9f14.c:
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022a9fb4.c:
+    complete
     complete
     complete
     .text       start:0x022a9fb4 end:0x022aac50

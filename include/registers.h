@@ -129,3 +129,7 @@
 #define REG_G2_WININ_WIN1IN_MASK 0x3f00
 #define REG_G2_WINOUT_OBJWININ_MASK 0x3f00
 #define REG_G3X_DISP3DCNT_PRI_MASK 0x4000
+
+static inline u32 GX_GetOBJVRamModeChar(void) {
+    return reg_GX_DISPCNT & 0x300010;
+}

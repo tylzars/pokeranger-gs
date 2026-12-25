@@ -53,14 +53,13 @@ struct Unkov003_02107494T {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-// non-matching: size, frame
+// non-matching: regs
 struct Unkov003_02107494W_2 *func_ov003_02107494(s32 a0, struct Unkov003_02107494Z *a1) {
     struct Unkov003_02126550 *v1;
     struct Unkov003_02107494W_2 *v2;
     s32 v3;
-    s32 v4;
     struct Unkov003_02107494 *v5;
-    s32 v6;
+    s32 v4;
     struct Unkov003_02107494U *v7;
     struct Unkov003_02107494U *v8;
     struct Unkov003_02107494W_2 *v9;
@@ -68,16 +67,15 @@ struct Unkov003_02107494W_2 *func_ov003_02107494(s32 a0, struct Unkov003_0210749
 
     v1 = &data_ov003_02126550;
     v2 = (struct Unkov003_02107494W_2 *) func_ov003_020d0b9c();
-    v3 = v1->mUnk_14[0].mUnk_00;
+    v3 = data_ov003_02126550.mUnk_14[0].mUnk_00;
     v4 = 0;
     if (v3 <= 0) {
         return v2;
     }
     v5 = v1->mUnk_14[0].mUnk_08;
     do {
-        v6 = v5->mUnk_06;
         sp8.mUnk_04 = v5->mUnk_04;
-        sp8.mUnk_06 = v6;
+        sp8.mUnk_06 = v5->mUnk_06;
         sp8.mUnk_08 = 0;
         v7 = (struct Unkov003_02107494U *) new CSkyCapturePokemon;
         v8 = (struct Unkov003_02107494U *) new CCapturePokemonNormalState;

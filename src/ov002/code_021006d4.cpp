@@ -20,6 +20,7 @@
 #include "main/code_0203f8f4.h"
 #include "main/code_02059f14.h"
 #include "ov002/code_020d4140.h"
+#include "ov002/code_020db61c.h"
 
 s32 CFieldPlayer::func_v0(s32 a1, s32 a2) {
     s32 x;

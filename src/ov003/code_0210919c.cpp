@@ -137,25 +137,22 @@ s32 func_ov003_021092d0(CSkyMenuState *a0, s32 a1, s32 a2, s32 a3) {
 
 // non-matching: regs, order
 void func_ov003_0210945c(s32 a0) {
-    u16(*v2)[32];
-    u16 *v6;
+    u16 *screen = (u16 *) func_0200d52c((struct Unk0200d52c *) (a0 + 0x320));
     s32 i;
-    u16 *dst;
 
-    v2 = (u16(*)[32]) func_0200d52c((struct Unk0200d52c *) (a0 + 0x320));
     for (i = 0; i < *(s32 *) ((u8 *) a0 + 0xc); i++) {
-        v6 = *(s32 *) ((u8 *) a0 + (i << 4) + 0x1c) == 0 ? &v2[24][0] : &v2[24][2];
-        dst = &v2[i * 2 + 2][9];
-        dst[0] = v6[0];
-        dst[1] = v6[1];
-        dst[32] = v6[32];
-        dst[33] = v6[33];
+        u16 *src = *(s32 *) ((u8 *) a0 + (i << 4) + 0x1c) == 0 ? &screen[24 * 32] : &screen[24 * 32 + 2];
+        u16 *dst = screen + (i * 2 + 2) * 32 + 9;
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[32] = src[32];
+        dst[33] = src[33];
     }
-    ((s32(*)(...)) MIi_CpuCopy16)(v2[22], v2[*(s32 *) ((u8 *) a0 + 0xc) * 2 + 2], 0x40);
+    MIi_CpuCopy16(&screen[22 * 32], &screen[(*(s32 *) ((u8 *) a0 + 0xc) * 2 + 2) * 32], 0x40);
     for (i = *(s32 *) ((u8 *) a0 + 0xc) * 2 + 3; i < 0x18; i++) {
-        ((s32(*)(...)) MIi_CpuCopy16)(v2, v2[i], 0x40);
+        MIi_CpuCopy16(screen, &screen[i * 32], 0x40);
     }
-    DC_FlushRange((const void *) v2, func_0200d540((struct Unk0200d540 *) (a0 + 0x320)));
+    DC_FlushRange((const void *) screen, func_0200d540((struct Unk0200d540 *) (a0 + 0x320)));
 }
 
 CSkyMenuState::~CSkyMenuState() {}

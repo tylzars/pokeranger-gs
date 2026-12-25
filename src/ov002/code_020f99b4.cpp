@@ -1237,8 +1237,7 @@ struct Unkov002_020f9a9cY {
 s32 func_ov002_020fa14c(...);
 s32 func_ov002_020fa138(...);
 
-// non-matching: size, frame: 0x26c vs 0x270; open: the load registers of the position copy and the rect built at the
-// end (as func_ov002_020f7e0c)
+// non-matching: regs, order
 void CFieldPokemon::func_v2(s32 a1) {
     struct Unk020b617c_16 *a0 = (struct Unk020b617c_16 *) this;
     struct Unkov002_020f9a9cB **v1 __attribute__((aligned(4)));
@@ -1314,8 +1313,9 @@ void CFieldPokemon::func_v2(s32 a1) {
         return;
     }
     v8 = (Unkov002_020f9a9cZ *) (((UnkVirtuals *) a0)->func_v11());
+    v9 = v8->mUnk_00;
     v10 = v8->mUnk_04;
-    v9 = v8->mUnk_00 + a0->mUnk_20.mUnk_24;
+    v9 += a0->mUnk_20.mUnk_24;
     sp0.mUnk_00 = v9 + a0->mUnk_1d8.mUnk_1f8.mUnk_3fc;
     v11 = v10 + a0->mUnk_20.mUnk_28;
     v12 = (Unkov002_020f6cf8_2 **) (&a0->mUnk_1d8.mUnk_1f8.mUnk_1e8.mUnk_28);

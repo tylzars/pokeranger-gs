@@ -228,12 +228,12 @@ s32 func_0205f06c(void *a0, s32 a1) {
     return 0;
 }
 
-// non-matching: frame, pool, regs, order
 void func_0205f0d0(u8 *a0) {
     s32 v2;
 
-    v2 = data_020aa2d4->mUnk_08;
-    func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_020a88a0, 0x23, data_020a8898);
+    CBinaryFileLoadManage *d = data_020aa2d4;
+    v2 = d->mUnk_08;
+    func_02002960((struct Unk02002960Z *) d, 0, data_020a88a0, 0x23, data_020a8898);
     func_0205f224(&data_020bd37c);
     func_0205f228(&data_020bd37c, 0x9b0);
     func_0205f27c(&data_020bd3a4);
@@ -246,8 +246,8 @@ void func_0205f0d0(u8 *a0) {
     func_0205f390(data_020bd41c, 0x9b4);
     func_02056734(&data_020bd2c4);
     func_02056738(&data_020bd2c4);
-    func_0205f4d0((s32) &data_020bd494);
-    func_0205f4e0((s32) &data_020bd494);
+    func_0205f4d0(&data_020bd494);
+    func_0205f4e0(&data_020bd494);
     func_0205f540(&data_020bd4c0);
     func_0205f544(&data_020bd4c0, 0x9b8);
     func_0205f5f0(data_020bd4e8);
@@ -356,12 +356,12 @@ struct Unk0205f4b0 *func_0205f4b0(void *a0, s32 a1) {
 
 UnkStruct_020bd46c::~UnkStruct_020bd46c() {}
 
-void func_0205f4d0(s32 a0) {
-    func_02002150((struct Unk02002150Z *) (a0 + 4));
+void func_0205f4d0(UnkStruct_020bd494 *a0) {
+    func_02002150((struct Unk02002150Z *) ((u8 *) a0 + 4));
 }
 
-void func_0205f4e0(s32 a0) {
-    data_020aa2d4->func_v0((void *) (a0 + 4), 0x2539, 0, 0);
+void func_0205f4e0(UnkStruct_020bd494 *a0) {
+    data_020aa2d4->func_v0((void *) ((u8 *) a0 + 4), 0x2539, 0, 0);
 }
 
 void *func_0205f518(s32 a0, s32 a1) {

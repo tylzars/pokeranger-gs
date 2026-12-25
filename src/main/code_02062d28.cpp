@@ -1855,25 +1855,18 @@ struct Unk02064154Z {
     /* 2b4 */ s32 mUnk_2b4;
 };
 
-// non-matching: regs, sched
+// non-matching: regs, order
 void func_02064154(struct Unk02064154Z *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-
-    v1 = a0->mUnk_280 + 1;
-    a0->mUnk_280 = v1;
-    v2 = a0->mUnk_284;
-    v3 = (u16) ((a0->mUnk_2b0 * (v2 - v1) + a0->mUnk_2b4 * v1) / v2) >> 4 << 1;
-    v4 = a0->mUnk_278;
-    v5 = ((s16 *) &FX_SinCosTable_)[v3];
-    v6 = ((s16 *) &FX_SinCosTable_)[v3 + 1];
+    a0->mUnk_280++;
+    u16 angle = (a0->mUnk_2b0 * (a0->mUnk_284 - a0->mUnk_280) + a0->mUnk_2b4 * a0->mUnk_280) / a0->mUnk_284;
+    s32 v4 = a0->mUnk_278;
+    s32 v5 = SIN_OF_ANGLE(angle);
+    s32 v6 = COS_OF_ANGLE(angle);
+    s32 x = a0->mUnk_268 + MUL_FIXED12_ROUNDED(v4, v6);
+    s32 y = a0->mUnk_26c + MUL_FIXED12_ROUNDED(v4, v5);
     a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = a0->mUnk_268 + (s32) (((s64) v6 * v4 + 0x800) >> 12);
-    a0->mUnk_c8 = a0->mUnk_26c + (s32) ((v4 * (s64) v5 + 0x800) >> 12);
+    a0->mUnk_c4 = x;
+    a0->mUnk_c8 = y;
     if (a0->mUnk_280 >= a0->mUnk_284) {
         a0->mUnk_25c = 1;
     }

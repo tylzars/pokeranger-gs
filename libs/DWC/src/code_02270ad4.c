@@ -46,10 +46,8 @@ struct Unkov004_02270aac {
 };
 
 struct Unkov004_02274288 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ u64 mUnk_00;
+    /* 08 */ u64 mUnk_08;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u8 mUnk_12[0x4];
 };
@@ -65,13 +63,6 @@ struct Unkov004_02270ad4Y {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 pad_0c[1];
-};
-
-struct Unkov004_02270ad4X {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
 };
 
 extern u8 data_ov004_022b0328[];
@@ -106,11 +97,8 @@ u8 data_ov004_022b03f4[24] = "Nitro WiFi SDK/%d.%d";
 u8 data_ov004_022b040c[12] = "User-Agent";
 u8 data_ov004_022b0418[16] = "HTTP_X_GAMECD";
 
-// non-matching: frame, regs, order: 40 words differ (first +0x0)
 s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1) {
     s32 v5;
-    s32 v1;
-    s32 v2;
     u8 *v3;
     struct Unkov004_02270ad4 *v4;
     s32 v6;
@@ -120,20 +108,17 @@ s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *
     s32 v10;
     u32 v11;
     void *v12;
-    u8 sp14[2];
-    u8 sp16;
+    u16 sp14;
+    u8 sp16[6];
     struct Unkov004_02270ad4Y sp28;
     struct Unkov004_02270ad4Z sp1c;
-    struct Unkov004_02270ad4X sp38;
-    u8 sp3c[80];
+    OSOwnerInfo sp38;
 
     ((s32(*)()) MI_CpuFill8)(a0, 0, 0x94);
-    v1 = a1->mUnk_00;
-    v2 = a1->mUnk_04;
-    if (v2 != 0 || v1 != 0) {
-        func_02076f0c((u8 *) a0, 0xe, (u8 *) data_ov004_022b0328, v1, v2);
+    if (a1->mUnk_00 != 0) {
+        func_02076f0c((u8 *) a0, 0xe, (u8 *) data_ov004_022b0328, a1->mUnk_00);
     } else {
-        func_02076f0c((u8 *) a0, 0xe, (u8 *) data_ov004_022b0328, a1->mUnk_08, a1->mUnk_0c);
+        func_02076f0c((u8 *) a0, 0xe, (u8 *) data_ov004_022b0328, a1->mUnk_08);
     }
     func_02076f0c(a0->mUnk_0e, 7, data_ov004_022b0330, a1->mUnk_10);
     if (*(vu8 *) 0x27ffe0c == 0) {
@@ -145,8 +130,8 @@ s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *
     }
     ((struct Unkov004_022f2d06_5 * (*) ()) MI_CpuCopy8)(0x27ffe10, a0->mUnk_1a, 2);
     a0->mUnk_1d = 0x30;
-    OS_GetMacAddress(&sp16);
-    v3 = &sp16;
+    OS_GetMacAddress(sp16);
+    v3 = sp16;
     v4 = &a0->mUnk_1f;
     v5 = 0;
     do {
@@ -156,13 +141,13 @@ s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *
         v5++;
         v4++;
     } while (v5 < 6);
-    OS_GetOwnerInfo((OSOwnerInfo *) &sp38);
-    if (sp38.mUnk_00 >= 8) {
-        sp38.mUnk_00 = 1;
+    OS_GetOwnerInfo(&sp38);
+    if (sp38.language >= 8) {
+        sp38.language = 1;
     }
-    func_02076f0c(a0->mUnk_2c, 3, data_ov004_022b0338, sp38.mUnk_00);
-    ((struct Unkov004_022f2d06_5 * (*) ()) MI_CpuCopy8)(sp3c, a0->mUnk_7e, 0x14);
-    func_02076f0c(a0->mUnk_2f, 5, data_ov004_022b0340, sp38.mUnk_02, sp38.mUnk_03);
+    func_02076f0c(a0->mUnk_2c, 3, data_ov004_022b0338, sp38.language);
+    ((struct Unkov004_022f2d06_5 * (*) ()) MI_CpuCopy8)(sp38.nickName, a0->mUnk_7e, 0x14);
+    func_02076f0c(a0->mUnk_2f, 5, data_ov004_022b0340, sp38.birthMonth, sp38.birthDay);
     if (func_02080a3c((struct Unk020811d4 *) &sp28, (struct Unk02080a74 *) &sp1c) != 0) {
         return 0;
     }
@@ -187,7 +172,7 @@ s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *
         v11 = 0x63;
     }
     func_02076f0c(a0->mUnk_6f, 0xe, data_ov004_022b0368, v11);
-    v12 = WCM_GetApEssid(sp14);
+    v12 = WCM_GetApEssid((u8 *) &sp14);
     DC_InvalidateRange(v12, 0x20);
     if (!v12) {
         OS_RestoreInterrupts(v7);

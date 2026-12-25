@@ -480,7 +480,6 @@ struct Unk02032514V {
     /* 28 */ s32 mUnk_28;
 };
 
-// non-matching: regs, order
 void func_02032514(struct Unk02032514W *a0, struct Unk02032514V *a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk02032514Y_2 **v2;
@@ -504,14 +503,14 @@ void func_02032514(struct Unk02032514W *a0, struct Unk02032514V *a1) {
     a0->mUnk_74 = v4->mUnk_06;
     a0->mUnk_f8 = a1->mUnk_14;
     v5 = a1->mUnk_00[0];
-    if (!v5) {
-        a0->mUnk_84 = 0x10;
-        a0->mUnk_80 = 0x10;
-    } else {
-        a0->mUnk_a4 = a1->mUnk_04;
+    if (v5) {
         a0->mUnk_a0 = v5;
+        a0->mUnk_a4 = a1->mUnk_04;
         a0->mUnk_80 = 8 << a0->mUnk_a0->mUnk_20;
         a0->mUnk_84 = 8 << a0->mUnk_a0->mUnk_24;
+    } else {
+        a0->mUnk_84 = 0x10;
+        a0->mUnk_80 = 0x10;
     }
     v6 = a1->mUnk_10;
     a0->mUnk_a8 = a0->mUnk_a0;

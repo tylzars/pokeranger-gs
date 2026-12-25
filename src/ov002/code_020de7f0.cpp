@@ -19,7 +19,6 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020df450.h"
 
-// non-matching: size
 struct Unk020de7f0Pos {
     s32 x, y;
 };
@@ -83,7 +82,7 @@ struct Unk020de7f0This {
 static inline s32 busy020de7f0(struct Unk020de7f0This *t) {
     return t->mUnk_28d0 != 0 || t->mUnk_28f0 != 0;
 }
-// non-matching: size, frame
+// non-matching: frame, regs, order
 void func_ov002_020de7f0(s32 a0) {
     struct Unk020de7f0This *t = (struct Unk020de7f0This *) a0;
     s32 i;
@@ -94,7 +93,8 @@ void func_ov002_020de7f0(s32 a0) {
     }
     for (i = 0; i < 8; i++) {
         if (t->mUnk_78[i] != 0) {
-            if (t->mUnk_440[i].mUnk_00 >= 1) {
+            struct Unk020de7f0Small *s = t->mUnk_440;
+            if (s[i].mUnk_00 >= 1) {
                 struct Unk020de7f0Big *b = &t->mUnk_85c[i];
                 b->v10(1);
                 s32 found = 0;
@@ -112,7 +112,9 @@ void func_ov002_020de7f0(s32 a0) {
                     }
                     if (t->mUnk_440[i].mUnk_00 == 1) {
                         struct Unk020de7f0Flags *f = t->mUnk_29c[i];
-                        struct Unk020de7f0Pos p = {0, 0};
+                        struct Unk020de7f0Pos p;
+                        p.x = 0;
+                        p.y = 0;
                         if ((f->mUnk_a4 & 8) != 0 &&
                             (s32) func_020126e4((struct Unk02012214 *) ((u8 *) f + 0x20), 3) != 0) {
                             func_ov002_020df450(a0, i, 0);
@@ -942,7 +944,7 @@ struct Unkov002_020df0e4V {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order
+// non-matching: regs, sched
 s32 func_ov002_020df0e4(struct Unkov002_020df0e4Y *a0, struct Unkov002_020df0e4X *a1) {
     s32 v1;
     s32 v2;
@@ -1006,29 +1008,30 @@ s32 func_ov002_020df0e4(struct Unkov002_020df0e4Y *a0, struct Unkov002_020df0e4X
                     v10 = v9 % 2;
                     v11 = v8 << 0xc;
                     if (v7 % 3 == 0) {
-                        if (v10 == 0) {
-                            v12 = a1->mUnk_0c;
-                            switch (v12) {
-                                case 4:
-                                    a1->mUnk_18 = v11;
-                                    a1->mUnk_1c = -v11;
-                                    break;
-                                case 2:
-                                    a1->mUnk_18 = -v11;
-                                    a1->mUnk_1c = v11;
-                                    break;
-                                case 0:
-                                    a1->mUnk_18 = v11;
-                                    break;
-                                case 1:
-                                    a1->mUnk_1c = v11;
-                                    break;
-                            }
-                        } else {
-                            if (v10 == 1) {
+                        switch (v10) {
+                            case 0:
+                                v12 = a1->mUnk_0c;
+                                switch (v12) {
+                                    case 4:
+                                        a1->mUnk_18 = v11;
+                                        a1->mUnk_1c = -v11;
+                                        break;
+                                    case 2:
+                                        a1->mUnk_18 = -v11;
+                                        a1->mUnk_1c = v11;
+                                        break;
+                                    case 0:
+                                        a1->mUnk_18 = v11;
+                                        break;
+                                    case 1:
+                                        a1->mUnk_1c = v11;
+                                        break;
+                                }
+                                break;
+                            case 1:
                                 a1->mUnk_18 = 0;
                                 a1->mUnk_1c = 0;
-                            }
+                                break;
                         }
                         a1->mUnk_0a = a1->mUnk_0a + 1;
                     }

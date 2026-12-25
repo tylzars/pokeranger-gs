@@ -1065,7 +1065,6 @@ struct func_ov003_020dd34c_pair {
     s32 x, y;
 };
 
-// non-matching: size
 void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1) {
     struct Unkov003_020dd34cY **v1;
     s32 v2;
@@ -1133,7 +1132,7 @@ void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1) {
     if (func_ov003_020d4088((struct Unkov003_020d4088Y *) a0->mUnk_44c8) == 0) {
         if ((s32) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) != 0) {
             func_ov003_020ed18c((struct Unkov003_020ed18c *) (s32) func_ov003_020e0518((void *) a0));
-            v4 = ((s32(*)(...)) func_ov003_020d40e0)() == 0;
+            v4 = func_ov003_020d40e0((struct Unkov003_020f93e4Y *) a0->mUnk_44c8) == 0;
             v5 = (s32) new Unkov003_020eb7c4();
             a0->mUnk_33ac = v5;
             func_ov003_020eb850((struct Unkov003_020eb850 *) a0->mUnk_33ac, (s32) 7, (s32) a0, (s32) v4);

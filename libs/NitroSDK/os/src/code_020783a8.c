@@ -4,37 +4,38 @@
 #include "ov004/code_02297bc0.h"
 #include "code_02076810.h"
 
-// non-matching: size
-s32 func_020783a8(s32 a0) {
-    u32 v1;
-    s32 v2;
+extern char SDK_IRQ_STACKSIZE[];
+extern char SDK_SYS_STACKSIZE[];
 
+s32 func_020783a8(s32 a0) {
     switch (a0) {
         case 0:
-            return 0x23e0000;
+            return (s32) (0x23e0000);
         case 2:
-            if (*(s32 *) ((u8 *) ((u8 *) &sArenaState) + 4) == 0 || (OS_GetConsoleType() & 3) == 1) {
-                return 0;
+            if (sArenaState.exArena == 0 || (OS_GetConsoleType() & 3) == 1) {
+                return (s32) (0);
             }
-            return 0x2700000;
+            return (s32) (0x2700000);
         case 3:
-            return 0x2000000;
-        case 4:
-            v1 = (s32) ((u8 *) &SDK_AUTOLOAD_DTCM_START);
-            v2 = v1 + 0x3780;
-            if (0xfffff000 == 0) {
-                if (v1 < 0x27e0080) {
-                    v1 = 0x27e0080;
-                }
-                return v1;
+            return (s32) (0x2000000);
+        case 4: {
+            u32 dtcmStart = HW_DTCM;
+            u32 irqStackBottom = dtcmStart + 0x3f80 - (u32) SDK_IRQ_STACKSIZE;
+            s32 sysSize = (s32) SDK_SYS_STACKSIZE;
+            if (sysSize == 0) {
+                return (s32) (dtcmStart < 0x27e0080 ? 0x27e0080 : dtcmStart);
             }
-            return 0xfffff000 < 0 ? -0xfd81ef80 : v2 - 0xfffff000;
+            if (sysSize < 0) {
+                return (s32) (0x27e0080 - sysSize);
+            }
+            return (s32) (irqStackBottom - sysSize);
+        }
         case 5:
-            return 0x27ff680;
+            return (s32) (0x27ff680);
         case 6:
-            return 0x37f8000;
+            return (s32) (0x37f8000);
     }
-    return 0;
+    return (s32) (0);
 }
 
 void *OS_GetInitArenaLo(OSArenaId a0) {

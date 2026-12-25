@@ -238,90 +238,52 @@ struct Unkov027_020d7534Z {
     /* 28 */ s32 mUnk_28;
 };
 
-struct Unkov027_020d7534Y {
-    /* 00 */ u16 mUnk_00[1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a[1];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
-struct Unkov027_020d7534X {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unkov027_020d7534Y *mUnk_04;
-    /* 08 */ void *mUnk_08;
-};
-
-struct Unkov027_020d7534W {
-    /* 00 */ struct Unkov027_020d7534X mUnk_00;
-};
-
 struct Unkov027_020d7534V {
-    /* 00 */ struct Unkov027_020d7534X mUnk_00;
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u16 *mUnk_04;
+    /* 08 */ void *mUnk_08;
 };
 
 extern const struct Unkov027_020d7534V data_ov027_020e9fcc;
 const struct Unkov027_020d7534V data_ov027_020e9fcc = {1376534, 0, 0};
 extern u8 data_ov027_020ea9f4[];
 
-// non-matching: size
-s32 func_ov027_020d7534(struct Unkov027_020d7534Z *a0) {
-    struct Unkov027_020d7534W *v10 __attribute__((aligned(4)));
-    u32 v9;
-    s32 v7;
-    u32 v5;
-    s32 v3;
-    u32 v2;
-    struct Unkov027_020d7534Y *v1;
-    struct Unkov027_020d7534Y sp14;
-    struct Unkov027_020d7534W sp8;
-    s32 sp4;
-    s32 sp0;
-    const struct Unkov027_020d7534V *gp;
+static inline void func_ov027_020d7534_inline(u16 *p) {
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    p[4] = 0;
+    p[5] = 0;
+    p[6] = 0;
+    p[7] = 0;
+    p[8] = 0;
+    p[9] = 0;
+}
 
-    gp = &data_ov027_020e9fcc;
+// non-matching: size, frame
+void func_ov027_020d7534(struct Unkov027_020d7534Z *a0) {
+    u16 digits[10];
+    u32 low;
+    u32 high;
+    s32 i;
 
-    v1 = &sp14;
-    v1->mUnk_00[0] = 0;
-    v1->mUnk_02 = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_06 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0a[0] = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_0e = 0;
-    v1->mUnk_10 = 0;
-    v1->mUnk_12 = 0;
-    func_ov027_020d7658(0x458, &sp4, &sp0);
-    v2 = sp4;
-    v3 = 3;
-    for (; v3 >= 0; v3--) {
-        v5 = v2;
-        (&sp14)->mUnk_00[v3] = v2 % 0xa + 0xa2;
-        v2 = v5 / 0xa;
+    func_ov027_020d7534_inline(digits);
+    u8 *name = data_ov027_020ea9f4;
+    func_ov027_020d7658(0x458, (s32 *) &low, (s32 *) &high);
+    for (i = 3; i >= 0; i--) {
+        digits[i] = low % 10 + 0xa2;
+        low /= 10;
     }
-    sp14.mUnk_08 = 0xf1;
-    u32 v6 = sp0;
-    sp4 = v2;
-    v7 = 3;
-    struct Unkov027_020d7534Y *v8 = &sp14;
-    do {
-        v9 = v6;
-        v8->mUnk_0a[v7] = v6 % 0xa + 0xa2;
-        v7--;
-        v6 = v9 / 0xa;
-    } while (v7 >= 0);
-    v10 = &sp8;
-    v10->mUnk_00 = gp->mUnk_00;
-    sp0 = v6;
-    sp8.mUnk_00.mUnk_04 = v8;
-    sp8.mUnk_00.mUnk_08 = data_ov027_020ea9f4;
-    return ((s32(*)(...)) func_ov027_020d9b6c)(v10, a0->mUnk_28);
+    digits[4] = 0xf1;
+    for (i = 3; i >= 0; i--) {
+        digits[i + 5] = high % 10 + 0xa2;
+        high /= 10;
+    }
+    struct Unkov027_020d7534V params = data_ov027_020e9fcc;
+    params.mUnk_04 = digits;
+    params.mUnk_08 = name;
+    func_ov027_020d9b6c((struct Unkov027_020d9b6cZ *) &params, (void *) a0->mUnk_28);
 }
 
 void func_ov027_020d7658(u32 a0, s32 *a1, s32 *a2) {
@@ -411,82 +373,58 @@ struct Unkov027_020d7834Z {
     /* 000 */ s32 mUnk_00[71];
     /* 11c */ u8 pad_11c[0x2];
     /* 11e */ u8 mUnk_11e;
-    /* 11f */ u8 pad_11f[0x39];
+    /* 11f */ u8 pad_11f[0x9];
+    /* 128 */ s32 mUnk_128[12];
     /* 158 */ s32 mUnk_158;
 };
 
 extern u8 data_ov027_020eaa00[];
 
-// non-matching: size
-s32 func_ov027_020d7834(struct Unkov027_020d7834Z *a0) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v1 __attribute__((aligned(4)));
-    void *v5;
-    s32 v6;
-    s32 *v7;
-    u8 sp0[100];
+void func_ov027_020d7834(struct Unkov027_020d7834Z *a0) {
+    const char *chapter = (const char *) func_ov027_020d0c50();
+    char name[100];
+    s32 i;
 
-    v1 = (s32) func_ov027_020d0c50();
-    v2 = a0->mUnk_11e;
-    v3 = v1;
-    if (v2 <= 0x14) {
-        if (v2 < 0x14) {
-            switch (v2) {
-                case 0:
-                    a0->mUnk_11e = 4;
-                    return 4;
-                case 3:
-                    a0->mUnk_11e = 4;
-                    return 4;
-                case 4:
-                    a0->mUnk_158 = -1;
-                    v4 = 0;
-                    v5 = sp0;
-                    do {
-                        OS_SPrintf((char *) v5, (const char *) data_ov027_020eaa00, v4 + 1);
-                        if (func_020909b8((const char *) v5, (const char *) v3) == 0) {
-                            a0->mUnk_158 = v4;
-                            break;
-                        }
-                        v4++;
-                    } while (v4 < 0xc);
-                    v6 = 0;
-                    do {
-                        v7 = &a0->mUnk_00[v6];
-                        v6++;
-                        *(s32 *) ((u8 *) v7 + 0x128) = -1;
-                    } while (v6 < 0xc);
-                    if (a0->mUnk_158 < 0) {
-                        a0->mUnk_158 = 0xb;
-                    }
-                    *(s32 *) ((u8 *) a0 + (a0->mUnk_158 << 2) + 0x128) = 1;
-                    ((CRangerNetScene *) a0->mUnk_00[0])->func_ov027_020db608(0x52, 0);
-                    ((CRangerNetScene *) a0->mUnk_00[0])->func_ov027_020db608(1, 1);
-                    a0->mUnk_11e = 5;
-                    return 5;
-                case 5:
-                    a0->mUnk_11e = 0xa;
-                    return 0xa;
-                case 0xa:
-                    ((s32(*)(...)) func_ov027_020db608)(a0->mUnk_00[0], 0x61, 0);
-                    return ((s32(*)(...)) func_ov027_020d74e8)(a0, 4);
-                case 1:
-                case 2:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                default:
-                    return v1;
+    switch (a0->mUnk_11e) {
+        case 0:
+            a0->mUnk_11e = 4;
+            break;
+        case 3:
+            a0->mUnk_11e = 4;
+            break;
+        case 4:
+            a0->mUnk_158 = -1;
+            for (i = 0; i < 0xc; i++) {
+                OS_SPrintf(name, (const char *) data_ov027_020eaa00, i + 1);
+                if (func_020909b8(name, chapter) == 0) {
+                    a0->mUnk_158 = i;
+                    break;
+                }
             }
-        } else {
-            v1 = ((s32(*)(...)) func_ov027_020d74e8)(a0, 8);
-        }
-        return v1;
+            for (s32 j = 0; j < 0xc; j++) {
+                a0->mUnk_128[j] = -1;
+            }
+            if (a0->mUnk_158 < 0) {
+                a0->mUnk_158 = 0xb;
+            }
+            a0->mUnk_128[a0->mUnk_158] = 1;
+            ((CRangerNetScene *) a0->mUnk_00[0])->func_ov027_020db608(0x52, 0);
+            ((CRangerNetScene *) a0->mUnk_00[0])->func_ov027_020db608(1, 1);
+            a0->mUnk_11e = 5;
+            break;
+        case 5:
+            a0->mUnk_11e = 0xa;
+            break;
+        case 0xa:
+            ((s32(*)(...)) func_ov027_020db608)(a0->mUnk_00[0], 0x61, 0);
+            func_ov027_020d74e8((struct Unkov027_020d74e8Z *) a0, 4);
+            break;
+        case 0x14:
+            func_ov027_020d74e8((struct Unkov027_020d74e8Z *) a0, 8);
+            break;
+        case 0x19:
+            break;
     }
-    return v1;
 }
 
 struct Unkov027_020eacbc_3 {

@@ -178,8 +178,12 @@ void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3) {
     func_020237f0((UnkStruct_020287f4 *) a0, (UnkStruct_02023088 *) &sp0);
 }
 
-// non-matching: pool, regs, order
-s32 func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2) {
+static inline BOOL func_02026ee0_inline(const CBinaryFileLoadManage *d) {
+    return d->mUnk_668 != d->mUnk_66a;
+}
+
+// non-matching: pool, order
+void func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2) {
     CBinaryFileLoadManage *d __attribute__((aligned(4)));
     struct Unk0209745cA *e;
     s32 i;
@@ -188,7 +192,7 @@ s32 func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2) {
 
     d = data_020aa2d4;
     v = d->mUnk_08;
-    u = d->mUnk_668 != d->mUnk_66a;
+    u = func_02026ee0_inline(d);
     if (v == 1 && u == 1) {
         return;
     }

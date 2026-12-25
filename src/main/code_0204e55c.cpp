@@ -264,9 +264,9 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     s32 v2;
     s32 v3;
     struct Unk020b8838 *v4;
+    s32 v7;
     s32 v5;
     s32 v6;
-    s32 v7;
     struct Unk0204e9e8Z_2 *v8;
     s32 v9;
     s32 v10;
@@ -322,8 +322,11 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
         return;
     }
     v11 = a0->mUnk_50;
-    if (v7 == v11 && a0->mUnk_54 == v5) {
-        return;
+    switch (v7 == v11) {
+        case 1:
+            if (a0->mUnk_54 == v5) {
+                return;
+            }
     }
     a0->mUnk_00 = a0->mUnk_00 | 0x21;
     a0->mUnk_50 = v7;

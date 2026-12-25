@@ -51,7 +51,6 @@ struct Unk02005054Z *data_020a1f24[9] = {data_020a1f70, data_020a1f48, data_020a
 u8 data_020bd330[40];
 u8 data_020bd35c[4];
 
-// non-matching: size
 s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90_3 *a3) {
     s32 v1;
     s32 v2;
@@ -65,19 +64,17 @@ s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90_3
     func_02003a90((struct Unk02003a90 *) &sp0, (struct Unk02003a90B *) a1, (struct Vec3 *) a3);
     v2 = sp0.mUnk_00 - a3->mUnk_00;
     v3 = sp0.mUnk_04 - a3->mUnk_04;
-    if (v1 >= func_02003228(v2) && v1 >= func_02003228(v3)) {
-        if ((s32) (((s64) v1 * v1 + 0x800) >> 12) <
+    if (v1 < func_02003228(v2) || v1 < func_02003228(v3) ||
+        (s32) (((s64) v1 * v1 + 0x800) >> 12) <
             (s32) (((s64) v2 * v3 + 0x800) >> 12) + (s32) (((s64) v3 * v3 + 0x800) >> 12)) {
-            return 0;
-        }
-        v4 = a3->mUnk_08;
-        v5 = (s32) ((((s64) v4 << 0xc) / (s64) v1));
-        v6 = (s64) v3 * v5;
-        a0->mUnk_00 = a3->mUnk_00 + (s32) (((s64) v2 * v5 + 0x800) >> 12);
-        a0->mUnk_04 = a3->mUnk_04 + (s32) ((v6 + 0x800) >> 12);
-        return 1;
+        return 0;
     }
-    return 0;
+    v4 = a3->mUnk_08;
+    v5 = (s32) ((((s64) v4 << 0xc) / (s64) v1));
+    v6 = (s64) v3 * v5;
+    a0->mUnk_00 = a3->mUnk_00 + (s32) (((s64) v2 * v5 + 0x800) >> 12);
+    a0->mUnk_04 = a3->mUnk_04 + (s32) ((v6 + 0x800) >> 12);
+    return 1;
 }
 
 s32 func_02003dd8(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1) {

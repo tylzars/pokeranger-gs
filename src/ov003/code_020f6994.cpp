@@ -1511,7 +1511,6 @@ struct Unkov003_020f752cP {
     s32 mUnk_04;
 };
 
-// non-matching: size
 void func_ov003_020f752c(struct Unkov003_020f0fa4_9 *a0, struct Unkov003_020f752c_3 *a1) {
     a0->mUnk_4c.mUnk_1fc = a1;
     if (!a1) {
@@ -1533,11 +1532,11 @@ void func_ov003_020f752c(struct Unkov003_020f0fa4_9 *a0, struct Unkov003_020f752
             v7->mUnk_06 = a0->mUnk_4c.mUnk_1fc->mUnk_28[i];
             u32 v9 = a0->mUnk_4c.mUnk_1fc->mUnk_40[i];
             v7->mUnk_08 = v9;
-            if (v9 < 0xf) {
-                v7->mUnk_09 = 0;
-            } else {
+            if (v9 >= 0xf) {
                 v7->mUnk_08 = v9 - 0xf;
                 v7->mUnk_09 = 1;
+            } else {
+                v7->mUnk_09 = 0;
             }
             if (a0->mUnk_4c.mUnk_2bec) {
                 func_ov003_020f7efc((struct Unkov003_020f8084 *) a0->mUnk_4c.mUnk_2bec, i, v7->mUnk_00, 0);

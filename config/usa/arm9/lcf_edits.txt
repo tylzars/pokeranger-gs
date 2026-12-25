@@ -1915,8 +1915,8 @@ alias func_0205f470 _Z13func_0205f470Pv 0
 alias func_0205f47c _Z13func_0205f47cPhi 0
 alias func_0205f4b0 _Z13func_0205f4b0Pvi 0
 alias func_0205f4bc _ZN18UnkStruct_020bd46cD1Ev 0
-alias func_0205f4d0 _Z13func_0205f4d0i 0
-alias func_0205f4e0 _Z13func_0205f4e0i 0
+alias func_0205f4d0 _Z13func_0205f4d0P18UnkStruct_020bd494 0
+alias func_0205f4e0 _Z13func_0205f4e0P18UnkStruct_020bd494 0
 alias func_0205f518 _Z13func_0205f518ii 0
 alias func_0205f528 _ZN18UnkStruct_020bd494D1Ev 0
 alias func_0205f540 _Z13func_0205f540P18UnkStruct_020bd4c0 0
@@ -11326,3 +11326,7 @@ alias data_ov030_020d5af4 _ZTV19CSignMemoInputState 8
 alias data_ov030_020d5bd4 _ZTV23CSignMemoOverwriteState 8
 alias data_ov032_020d154c _ZTV28CDownloadMissionRestartScene 8
 alias data_ov032_020d15b4 _ZTV24CDownloadMissionEndScene 8
+
+alias _ZN13CFieldPokemon8func_v34EiiiiiP11Unk02010668i _Z19func_ov002_020f9e9cP17Unkov002_020e8f80iiiiiP13Unk02010668_4i 0
+alias _ZN13CFieldPokemon8func_v35Ev _Z19func_ov002_020f9f70PP12Unk01ff8050B 0
+alias _ZN13CFieldPokemon8func_v39Ev _Z19func_ov002_020fac80Pv 0

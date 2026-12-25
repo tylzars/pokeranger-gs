@@ -137,39 +137,35 @@ struct Unk02009064_3 {
     /* 2c */ struct Unk02009064_3 *mUnk_2c;
 };
 
-// non-matching: size, frame
-Unkov027_020dfef4::~Unkov027_020dfef4() {
-    s32 v1 __attribute__((aligned(4)));
-    u32 v2;
-    s32 *v3;
-    s32 *v4;
-    s32 *v5;
-    s32 *v6;
-    s32 v7;
-    u8 sp0;
+struct Unkov027_020dfef4Tag {};
 
-    v1 = 0;
-    mUnk_04 = sp0 = v1;
-    if (mUnk_08.mUnk_08 != 0) {
-        v2 = mUnk_08.mUnk_0c;
-        if (v2 != 0) {
-            v1 = (u32) (mUnk_08.mUnk_04 + mUnk_08.mUnk_08) % v2;
-        }
-        v3 = (s32 *) mUnk_08.mUnk_00;
-        v4 = &v3[v1];
-        v5 = &v3[mUnk_08.mUnk_04];
-        v6 = &v3[mUnk_08.mUnk_0c];
-        while (v5 != v4) {
-            v7 = *v5;
-            if (v7 != 0) {
-                func_0200119c((void *) v7);
+static inline void func_ov027_020dfef4_inline(struct Unkov027_020dfef4 *self, Unkov027_020dfef4Tag tag) {
+    self->mUnk_04 = 0;
+    struct Unkov027_020dec64 *q = &self->mUnk_08;
+    if (q->mUnk_08 != 0) {
+        u32 tail = q->func_ov027_020dec64_inline2();
+        s32 **limit;
+        s32 **base;
+        s32 **p;
+        s32 **end;
+        base = q->mUnk_00;
+        end = &base[tail];
+        limit = &base[q->mUnk_0c];
+        p = &base[q->mUnk_04];
+        while (p != end) {
+            if (*p != 0) {
+                func_0200119c(*p);
             }
-            v5++;
-            if (v5 == v6) {
-                v5 = v3;
+            p++;
+            if (p == limit) {
+                p = base;
             }
         }
     }
+}
+
+Unkov027_020dfef4::~Unkov027_020dfef4() {
+    func_ov027_020dfef4_inline(this, Unkov027_020dfef4Tag());
     func_ov027_020e1254(&mUnk_08);
 }
 

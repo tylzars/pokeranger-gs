@@ -579,7 +579,7 @@ CFieldPartyNpc::CFieldPartyNpc() {
     mUnk_a24 = 0;
 }
 
-// non-matching: size, frame
+// non-matching: frame, regs, order
 void CFieldPartyNpc::func_v2(s32 a1) {
     struct Unkov002_020eba48Y *a0 = (struct Unkov002_020eba48Y *) this;
     struct Unkov002_020eba48W *v1;
@@ -598,8 +598,8 @@ void CFieldPartyNpc::func_v2(s32 a1) {
     s32 v14;
     s32 v15;
     s32 v16;
-    struct Unkov002_020eba48_108 spc;
     struct Unkov002_020eba48_108 sp14;
+    struct Unkov002_020eba48_108 spc;
 
     v1 = (*(struct Unkov002_020eba48W **) &data_ov002_021260e0);
     a0->mUnk_a20 = a0->mUnk_a20 & ~3;
@@ -644,9 +644,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
             } else {
                 a0->mUnk_a20 = a0->mUnk_a20 & ~4;
                 v10 = (Unkov002_020eba48S *) (((UnkVirtuals *) a0)->func_v11());
-                v11 = v10->mUnk_04;
-                sp14.mUnk_00 = v10->mUnk_00;
-                sp14.mUnk_04 = v11;
+                sp14 = *(struct Unkov002_020eba48_108 *) v10;
                 v12 = (struct Unkov002_020eba48U *) ::func_ov002_020ec5a4((s32) a0->mUnk_904,
                                                                           (struct Unkov002_020ec5a4X *) a0->mUnk_a10);
                 ((s32(*)(...))::func_ov002_020ec2b4)(a0->mUnk_904, v12);
@@ -655,15 +653,14 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                     v13 = (*(struct Unkov002_020eba48W **) &data_ov002_021260e0);
                     v14 = *(s32 *) ((u8 *) ((UnkVirtuals *) v13)->func_v11(-1) + 0x7f8);
                     if (v14 == 0) {
-                        v14 = 0;
-                        v14 |= 0x1ccc;
+                        v14 = 0x1ccc;
                     }
                     ((s32(*)(...))::func_ov002_020ebfe0)(a0->mUnk_904, &sp14, v12, &spc, 0x20000, (v14 + 0x800) * a1,
                                                          1);
-                    if ((spc.mUnk_00 >> 0xc) - (sp14.mUnk_00 >> 0xc) != 0 ||
-                        (spc.mUnk_04 >> 0xc) - (sp14.mUnk_04 >> 0xc) != 0) {
-                        v15 = spc.mUnk_04;
+                    if ((spc.mUnk_00 >> 0xc) != (sp14.mUnk_00 >> 0xc) ||
+                        (spc.mUnk_04 >> 0xc) != (sp14.mUnk_04 >> 0xc)) {
                         v16 = spc.mUnk_00;
+                        v15 = spc.mUnk_04;
                         a0->mUnk_b0 = 1;
                         a0->mUnk_c4 = v16;
                         a0->mUnk_c8 = v15;

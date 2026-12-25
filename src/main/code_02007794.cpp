@@ -19,6 +19,9 @@ struct Unk02007794 {
 void func_02007794(void *a0) {
     struct Unk02007794 *v0 = (struct Unk02007794 *) a0;
     s32 v4;
+    s32 v7;
+    s32 v6;
+    s32 v5;
 
     v0->mUnk_00++;
     v4 = func_02007af4((struct Unk02007af4 *) a0, *(u8 *) v0->mUnk_00 & 0xf);
@@ -300,7 +303,6 @@ s32 func_02007c64(s32 a0) {
     s32 v16;
     s32 v17;
     s32 v18;
-    s32 v19;
     s32 v20;
     s32 v21;
 
@@ -378,28 +380,32 @@ s32 func_02007c64(s32 a0) {
     *(s32 *) ((u8 *) a0 + 0x98) = *(s32 *) ((u8 *) v15 + 0xc) + *(s8 *) ((u8 *) *(s32 *) ((u8 *) v16) + 1) - 2;
     while (TRUE) {
         v18 = ((FN) v17)((s32) a0 + 0x74);
-        if (v18 != 0 && v18 != 0xa) {
-            if (v18 == 0x5b) {
-                v19 = func_02007f78(a0, ((FN) v17)((s32) a0 + 0x74));
-                if (v19 != 0) {
+        switch (v18) {
+            case 0x5b:
+                if (func_02007f78(a0, ((FN) v17)((s32) a0 + 0x74)) != 0) {
                     continue;
                 }
-            } else {
+                break;
+            default:
                 v20 = *(s32 *) ((u8 *) a0 + 0xd0) +
                       func_0206bab4((Unk0206af0cC *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 8))), (NNSG2dFont *) v16,
                                     *(s32 *) ((u8 *) a0 + 0xd0), *(s32 *) ((u8 *) a0 + 0xd4),
                                     *(s32 *) ((u8 *) a0 + 0xd8), v18);
                 *(s32 *) ((u8 *) a0 + 0xd0) = v20;
                 *(s32 *) ((u8 *) a0 + 0xd0) = v20 + *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 8) + 8);
-            }
-        } else if (*(s32 *) ((u8 *) a0 + 0x7c) != 0) {
-            *(s32 *) ((u8 *) a0 + 0x7c) = 0;
-            *(s32 *) ((u8 *) a0 + 0x74) = *(s32 *) ((u8 *) a0 + 0x78);
-        } else {
-            *(s32 *) ((u8 *) a0 + 0x9c) = 5;
-            if (*(s32 *) ((u8 *) a0 + 0xb0) == 1) {
-                *(s32 *) ((u8 *) a0 + 0xb8) = *(s32 *) ((u8 *) a0 + 0xb4);
-            }
+                break;
+            case 0:
+            case 0xa:
+                if (*(s32 *) ((u8 *) a0 + 0x7c) != 0) {
+                    *(s32 *) ((u8 *) a0 + 0x7c) = 0;
+                    *(s32 *) ((u8 *) a0 + 0x74) = *(s32 *) ((u8 *) a0 + 0x78);
+                } else {
+                    *(s32 *) ((u8 *) a0 + 0x9c) = 5;
+                    if (*(s32 *) ((u8 *) a0 + 0xb0) == 1) {
+                        *(s32 *) ((u8 *) a0 + 0xb8) = *(s32 *) ((u8 *) a0 + 0xb4);
+                    }
+                }
+                break;
         }
         if (*(s32 *) ((u8 *) a0 + 0xc0) == 0 && ((v21 = *(s32 *) ((u8 *) a0 + 0x9c)) == 1 || v21 == 2)) {
             continue;
@@ -509,7 +515,6 @@ struct Unk02096b64 {
 struct Unk020081c8Z {
     /* 00 */ struct Unk02096b64B mUnk_00;
 };
-
 
 s32 func_020081c8(struct Unk020081c8 *a0) {
     a0->mUnk_74++;
