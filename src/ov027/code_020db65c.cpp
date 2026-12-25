@@ -1033,8 +1033,8 @@ void UnkStruct_020dae58::func_ov027_020db65c(s32 a) {
         case 213:
             func_ov027_020db608(1, 0);
             func_020624d0(25);
-            func_02022538(&data_020b61b0, 0, 10, 2);
-            func_02022538(&data_020b61b0, 1, 10, 2);
+            data_020b61b0.func_02022538(0, 10, 2);
+            data_020b61b0.func_02022538(1, 10, 2);
             func_ov027_020df474(7);
             return;
         case 214:

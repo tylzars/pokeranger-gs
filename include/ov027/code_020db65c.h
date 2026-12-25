@@ -1,51 +1,20 @@
 #pragma once
 
+#include "main/code_0200d000.h"
+#include "main/code_02022000.h"
+#include "main/code_0205c000.h"
 #include "types.h"
 
 class UnkStruct_020dae58;
 
-struct Unk020b61b0;
 struct Unk020bd52c;
 
-struct Unk020bd32cA {
-    /* 00 */ u8 pad_00[0x32];
-    /* 32 */ u16 mUnk_32;
-};
-
-struct Unk020bd32c {
-    /* 0 */ u32 *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 void *func_02001164(u32 a);
-void func_02022538(Unk020b61b0 *a, s32 b, s32 c, s32 d);
 void func_020629b8(Unk020bd52c *a);
 void func_ov027_020d1600();
 void func_ov027_020d1654();
 
-extern Unk020b61b0 data_020b61b0;
-extern Unk020bd32c data_020bd32c;
 extern Unk020bd52c data_020bd52c;
-
-class UnkStruct_020a2738 {
-public:
-    virtual ~UnkStruct_020a2738();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13() = 0;
-
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
-};
 
 class UnkStruct_02061d18 : public UnkStruct_020a2738 {
 public:

@@ -29,7 +29,7 @@ func_ov018_020d34bc kind:function(arm,size=0x3dc) addr:0x020d34bc
 func_ov018_020d3898 kind:function(arm,size=0x6d8) addr:0x020d3898
 func_ov018_020d3f70 kind:function(arm,size=0x5c) addr:0x020d3f70
 func_ov018_020d3fcc kind:function(arm,size=0x24) addr:0x020d3fcc
-func_ov018_020d3ff0 kind:function(arm,size=0x1118) addr:0x020d3ff0
+_ZN24UnkStruct_ov018_020d00c019func_ov018_020d3ff0Ev kind:function(arm,size=0x1118) addr:0x020d3ff0
 data_ov018_020d5108 kind:data(any) addr:0x020d5108
 data_ov018_020d5114 kind:data(any) addr:0x020d5114
 data_ov018_020d5120 kind:data(any) addr:0x020d5120
