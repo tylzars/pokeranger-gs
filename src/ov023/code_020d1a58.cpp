@@ -114,7 +114,7 @@ s32 func_ov023_020d1b8c(Unkov023_020d1b8cZ *a0) {
     v3 = a0->mUnk_0c;
     v4 = (CWaterEnemyObject *) func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != 0) {
-        func_ov023_020d3f14(v4, v1, v2, v3);
+        ((CWaterEnemyObject *) v4)->func_ov023_020d3f14(v1, v2, v3);
     }
     return 0;
 }
@@ -130,7 +130,7 @@ s32 func_ov023_020d1bb8(Unkov023_020d1bb8Z *a0) {
     v3 = a0->mUnk_0c;
     v4 = (CWaterEnemyObject *) func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != 0) {
-        func_ov023_020d3f94(v4, v1, v2, v3);
+        ((CWaterEnemyObject *) v4)->func_ov023_020d3f94(v1, v2, v3);
     }
     return 0;
 }
@@ -649,16 +649,16 @@ s32 func_ov023_020d2464(CWaterNormalState *a0, Unkov023_020d2464Y *a1) {
         a1->mUnk_738 = v4;
         if (v3 <= a1->mUnk_1ad8) {
             a0->mUnk_28 = a0->mUnk_28 | 2;
-            func_ov023_020d3d70((CWaterEnemyObject *) v2);
+            ((CWaterEnemyObject *) v2)->func_ov023_020d3d70();
             a0->mUnk_34++;
         } else {
             a0->mUnk_28 = a0->mUnk_28 & ~2;
-            func_ov023_020d3de0((CWaterEnemyObject *) v2);
+            ((CWaterEnemyObject *) v2)->func_ov023_020d3de0();
             a0->mUnk_34--;
         }
         a0->func_ov023_020d25e8();
-        if (func_ov023_020d5a7c((CWaterActor *) a1->mUnk_18, (Unkov023_020d5a7cY *) v2->mUnk_1dc) == 1) {
-            func_ov023_020d5a44((CWaterEnemyObject *) v2, 2);
+        if (((CWaterActor *) a1->mUnk_18)->func_ov023_020d5a7c((Unkov023_020d5a7cY *) v2->mUnk_1dc) == 1) {
+            ((CWaterEnemyObject *) v2)->func_ov023_020d5a44(2);
             func_ov023_020d0e9c((Unkov023_020d0e9cZ *) a1);
             return 1;
         }

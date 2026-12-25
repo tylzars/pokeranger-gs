@@ -137,7 +137,7 @@ void CStylerCustomScene::func_v9() {
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
-    func_0201c65c(&data_020b4da4, 0, 1, 1);
+    data_020b4da4.func_0201c65c(0, 1, 1);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
     data_020aa2d4->func_02002960(v1, (void *) data_ov018_020d59b4, 0xf5, (void *) data_ov018_020d594c);
@@ -227,7 +227,7 @@ void CStylerCustomScene::func_v10() {
 struct Unk020161dc_5;
 
 void CStylerCustomScene::func_v12() {
-    func_02017d5c(&mUnk_30);
+    ((UnkStruct_02016094 *) &mUnk_30)->func_02017d5c();
     func_02009094((Unk02009064 *) mUnk_23bc);
     func_0201da34((s32) ((u8 *) &data_020b4da4));
 }
@@ -272,7 +272,7 @@ s32 func_ov018_020d0864(Unkov018_020d0864 *a0) {
             func_ov018_020d1e54((s32) a0);
             return -2;
         case 1:
-            func_ov018_020d2130((CStylerCustomScene *) a0);
+            ((CStylerCustomScene *) a0)->func_ov018_020d2130();
             break;
         case 2:
             func_ov018_020d2198(a0);
@@ -303,7 +303,7 @@ s32 func_ov018_020d0864(Unkov018_020d0864 *a0) {
 
 void CStylerCustomScene::func_v3() {
     func_020182e8((u8 *) &mUnk_30);
-    func_0201dd18((Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
 }
 
 void CStylerCustomScene::func_v5() {}

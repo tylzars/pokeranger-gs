@@ -201,7 +201,7 @@ void CSignScene::func_v10() {
     mUnk_5a68 = mUnk_5a60;
     mUnk_5a6c = 0;
     func_ov007_020d1dd8();
-    func_0201c65c(&data_020b4da4, 1, 1, 0);
+    data_020b4da4.func_0201c65c(1, 1, 0);
     s32 c = data_020bd32c.func_0205c3a4(0xe);
     s32 d = (s32) mUnk_04;
     if (data_020bd32c.func_0205c3a4(0x1f) == 0) {
@@ -245,7 +245,7 @@ void CSignScene::func_v12() {
     }
     ((UnkStruct_0201fa34 *) a0->mUnk_10)->func_0201fd58();
     func_0201fcec((struct Unk0201fcec_2 *) a0->mUnk_10);
-    func_02017d5c((UnkStruct_02016094 *) a0->mUnk_3558);
+    ((UnkStruct_02016094 *) a0->mUnk_3558)->func_02017d5c();
     data_020b7b38.func_02041adc();
     v2 = &a0->mUnk_5a24;
     ((UnkVirtuals *) v2)->func_v4();

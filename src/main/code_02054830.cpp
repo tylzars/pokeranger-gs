@@ -250,7 +250,7 @@ void func_02054e98(CPokemonSkill *a0, s32 a1) {
 #pragma opt_propagation reset
 
 void func_02054fc4(struct Unk02054fc4Z *a0, s32 a1) {
-    func_02054fe4((CPokemonSkill *) a0, a1, *a0->mUnk_180, 0x3c000, 0x1e);
+    ((CPokemonSkill *) a0)->func_02054fe4(a1, *a0->mUnk_180, 0x3c000, 0x1e);
 }
 
 #pragma opt_propagation off
@@ -270,7 +270,7 @@ void func_02054fe4(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
     func_02010968(actor, dir);
     s32 done = a0->mUnk_180->mUnk_18 == 3;
-    func_020560d4((struct Unk02054fe4 *) a0, (Unk020031ac *) &pos);
+    ((CPokemonSkill *) a0)->func_020560d4((Unk020031ac *) &pos);
     actor->func_v9(pos.mUnk_00, pos.mUnk_04);
     a0->mUnk_42 = 5;
     a0->mUnk_24 = a2;

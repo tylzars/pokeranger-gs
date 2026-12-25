@@ -15,6 +15,8 @@ struct Unkov003_02103694Z;
 struct Unkov003_0210a90c;
 struct Unkov003_0211e4dc;
 
+struct Unk0207178c;
+struct Unkov003_0210a67cY;
 class CSkyActor : public CActor {
 public:
     class CDrawPers : public CDrawable {
@@ -37,6 +39,12 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);
+    s32 func_ov003_0210a634(struct Unk0207178c *a1);
+    s32 func_ov003_0210a67c(struct Unkov003_0210a67cY *a1);
+    void func_ov003_0210a6ac(s32 a1, s32 a2);
+    void func_ov003_0210a704();
+    s32 func_ov003_021126e8(CSkyActor *a1);
+    s32 func_ov003_021127bc(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ struct Unkov003_021007a8 *mUnk_1d8;

@@ -89,7 +89,7 @@ void CDemoErrorState::func_v0(Unkov028_020d8fd8Z *param_1) {
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
     func_ov028_020d2854((Unkov028_020d2854 *) a1, 0x100010e);
     func_ov028_020d2854((Unkov028_020d2854 *) a1, 0x10000e8);
-    func_0201c65c(&data_020b4da4, 3, 0, 1);
+    data_020b4da4.func_0201c65c(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     s32 v1 = 0;
     *(vu16 *) 0x5000000 = v1;
@@ -196,7 +196,7 @@ void CDemoErrorState::func_v5(Unkov028_020d8fd8Z *a1) {
 }
 
 void CDemoErrorState::func_v3() {
-    func_0201dd18((Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
 }
 
 void CDemoErrorState::func_v4() {
@@ -274,7 +274,7 @@ s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
         func_0200e724((Unk0200e724Z *) (v3 + 0x17c), data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
         v2++;
     } while (v2 < 2);
-    func_ov028_020db290((CActor *) a0->mUnk_19c8);
+    ((CActor *) a0->mUnk_19c8)->func_ov028_020db290();
     for (v4 = 0; v4 < 2; v4++) {
         ((CDemoTextureDataManage *) (&((CDemoContext *) v3)->mUnk_1b4))->func_ov028_020d57d8(data_ov028_020dc938[v4]);
     }
@@ -282,7 +282,7 @@ s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
     a0->mUnk_19c0 = (s32) ((CDemoTextureDataManage *) (&((CDemoContext *) v3)->mUnk_1b4))->func_ov028_020d5954(0x257d);
     v5 = (a0->mUnk_00 & 8) != 0;
     if (v5 == 1) {
-        ((UnkStruct_020287f4 *) &data_020b6468)->func_02025e2c(5, data_020b6468.func_02023648(5), 0);
+        data_020b6468.func_02025e2c(5, data_020b6468.func_02023648(5), 0);
         data_020b6468.func_020266bc(5, -1);
         data_020b6468.func_020266dc(0xeb, 0);
         data_020b6468.func_02026408(5, 0, -1);

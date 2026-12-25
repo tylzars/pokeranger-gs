@@ -52,7 +52,7 @@ s32 CNameEntryScene::func_v2() {
                 func_ov020_020d2100();
                 v1->func_0202208c(0xe7);
             }
-            func_ov020_020d1fe4(this, mUnk_23a0, -1, -1);
+            func_ov020_020d1fe4(mUnk_23a0, -1, -1);
             mUnk_23a4 = -1;
         }
     } else if (mUnk_10 == 1) {

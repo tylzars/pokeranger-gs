@@ -88,7 +88,7 @@ static inline BOOL func_ov018_020d1be0_inline(const struct Unkov018_020d1be0A *a
 }
 
 // non-matching: regs, sched
-s32 func_ov018_020d1be0(CStylerCustomScene *a0) {
+s32 CStylerCustomScene::func_ov018_020d1be0() {
     UnkStruct_020aa0f4 *k = &data_020aa0f4;
     struct Unk02001d9c *t = (struct Unk02001d9c *) func_02001d9c((s32) &data_020aa19c);
 
@@ -96,29 +96,29 @@ s32 func_ov018_020d1be0(CStylerCustomScene *a0) {
     s32 v1 = -1;
 
     if (k->func_ov016_020d0b0c_inline(0x40) || k->func_ov016_020d0b0c_inline2(0x40)) {
-        if (a0->mUnk_18 > 0) {
-            if (a0->mUnk_24 == 0 && a0->mUnk_18 == 7) {
-                v1 = a0->mUnk_14;
+        if (mUnk_18 > 0) {
+            if (mUnk_24 == 0 && mUnk_18 == 7) {
+                v1 = mUnk_14;
                 v2 = 2;
             } else {
-                v1 = a0->mUnk_14;
-                v2 = a0->mUnk_18 - 1;
+                v1 = mUnk_14;
+                v2 = mUnk_18 - 1;
             }
-            if (a0->mUnk_18 == 7) {
+            if (mUnk_18 == 7) {
                 v1 = 0;
             }
         }
     } else if (k->func_ov016_020d0b0c_inline(0x80) || k->func_ov016_020d0b0c_inline2(0x80)) {
-        if (a0->mUnk_18 < 7) {
-            if (a0->mUnk_24 == 0 && a0->mUnk_18 == 2) {
-                v1 = a0->mUnk_14;
+        if (mUnk_18 < 7) {
+            if (mUnk_24 == 0 && mUnk_18 == 2) {
+                v1 = mUnk_14;
                 v2 = 7;
             } else {
-                v2 = a0->mUnk_18 + 1;
-                v1 = a0->mUnk_14;
+                v2 = mUnk_18 + 1;
+                v1 = mUnk_14;
             }
             if (v2 == 7) {
-                if (a0->mUnk_28 == 1) {
+                if (mUnk_28 == 1) {
                     v1 = 1;
                 } else {
                     v1 = -1;
@@ -127,20 +127,20 @@ s32 func_ov018_020d1be0(CStylerCustomScene *a0) {
             }
         }
     } else if (k->func_ov016_020d0b0c_inline(0x20) || k->func_ov016_020d0b0c_inline2(0x20)) {
-        if (a0->mUnk_14 == 1) {
-            v2 = a0->mUnk_18;
+        if (mUnk_14 == 1) {
+            v2 = mUnk_18;
             v1 = 0;
         }
     } else if (k->func_ov016_020d0b0c_inline(0x10) || k->func_ov016_020d0b0c_inline2(0x10)) {
-        if (a0->mUnk_14 == 0) {
-            v2 = a0->mUnk_18;
+        if (mUnk_14 == 0) {
+            v2 = mUnk_18;
             v1 = 1;
         }
     } else if (t->mUnk_0c) {
         struct Unkov018_020d1be0B b0 = {8,   32, 176, 16, 8,   48, 176, 16,  8,   64, 176, 16,  8,   80,
                                         176, 16, 8,   96, 176, 16, 8,   112, 176, 16, 8,   128, 176, 16};
         s32 n = 7;
-        if (a0->mUnk_24 == 0) {
+        if (mUnk_24 == 0) {
             n = 3;
         }
         s32 i;
@@ -149,8 +149,8 @@ s32 func_ov018_020d1be0(CStylerCustomScene *a0) {
 
         for (i = 0; i < n; i++) {
             if (func_ov018_020d1be0_inline(&b0.mUnk_00[i], x, y)) {
-                if (i != a0->mUnk_18) {
-                    v1 = a0->mUnk_18 == 7 ? 0 : a0->mUnk_14;
+                if (i != mUnk_18) {
+                    v1 = mUnk_18 == 7 ? 0 : mUnk_14;
                     v2 = i;
                 }
                 break;
@@ -160,7 +160,7 @@ s32 func_ov018_020d1be0(CStylerCustomScene *a0) {
     if (v1 < 0 || v2 < 0) {
         return 0;
     }
-    a0->mUnk_23b8->func_0202208c(0xf2);
-    a0->func_ov018_020d190c(v1, v2);
+    mUnk_23b8->func_0202208c(0xf2);
+    func_ov018_020d190c(v1, v2);
     return 1;
 }

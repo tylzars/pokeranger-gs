@@ -650,7 +650,7 @@ void CCommuFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
                 func_02043f14(v4, 0, 0);
                 return;
             }
-            func_ov002_02110f48(this);
+            func_ov002_02110f48();
             break;
         case 4:
             if (v0->func_02022664(0) == 0) {
@@ -672,10 +672,10 @@ void CCommuFieldMapJumpState::func_v4(CFieldContext *a1) {
     data_020b99f8->mUnk_20 = 1;
 }
 
-void func_ov002_02110f48(CCommuFieldMapJumpState *a0) {
-    func_020224f0(&data_020b61b0, 0, 0x10, 1);
-    func_020224f0(&data_020b61b0, 1, 0x10, 1);
-    a0->mUnk_10 = 4;
+void CCommuFieldMapJumpState::func_ov002_02110f48() {
+    data_020b61b0.func_020224f0(0, 0x10, 1);
+    data_020b61b0.func_020224f0(1, 0x10, 1);
+    mUnk_10 = 4;
 }
 
 void CCommuFieldMapJumpState::func_v3() {}

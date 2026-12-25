@@ -126,6 +126,13 @@ public:
     virtual struct Unkov003_02125534 *func_v6(s32 a1);
     virtual void func_v7();
     virtual void func_v8(s32 a1);
+    void func_ov003_0210199c(void *a1);
+    void func_ov003_021019cc();
+    void func_ov003_02101b48(s32 a1);
+    void func_ov003_02101bc8();
+    void func_ov003_02101c00();
+    void func_ov003_02101c50();
+    void func_ov003_02101d48(s32 a1);
 
     /* 0004 */ struct Unk0200d080 mUnk_04;
     /* 0018 */ CSkyPlayer mUnk_18;
@@ -184,6 +191,9 @@ public:
     virtual void func_v5();
     virtual void func_v7();
     virtual void func_v8(s32 a1);
+    void func_ov003_02101c74();
+    void func_ov003_02101ce0();
+    struct Unk020b617c_52 *func_ov003_021019e8(s32 a1);
 
     /* 23d0 */ struct Unkov003_02119264 mUnk_23d0;
 };
@@ -261,17 +271,7 @@ extern struct Unkov003_02125534 data_ov003_021258bc;
 extern struct Unkov003_02125534 data_ov003_021258dc;
 extern struct Unkov003_02125534 data_ov003_02126264;
 
-void func_ov003_0210199c(CSkyContext *a0, void *a1);
-void func_ov003_021019cc(CSkyContext *a0);
-struct Unk020b617c_52 *func_ov003_021019e8(struct Unkov003_021019e8 *a0, s32 a1);
-void func_ov003_02101b48(CSkyContext *a0, s32 a1);
 void func_ov003_02101ba4(struct Unkov003_02101ba4 *a0);
-void func_ov003_02101bc8(CSkyContext *a0);
-void func_ov003_02101c00(CSkyContext *a0);
-void func_ov003_02101c50(CSkyContext *a0);
-void func_ov003_02101c74(CStaffrollContext *a0);
-void func_ov003_02101ce0(CStaffrollContext *a0);
-void func_ov003_02101d48(CSkyContext *a0, s32 a1);
 void func_ov003_02101e2c(struct Unkov003_02101e2c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 
 struct Unkov003_02113f94 {
@@ -283,7 +283,6 @@ struct Unkov003_02113f94 {
     /* 428 */ s32 mUnk_428;
 };
 
-void func_ov003_02101a88(CSkyContext *a0);
 void func_ov003_02101e64(struct Unkov003_02101e64 *a0, s32 a1);
 void func_ov003_02101ef8(struct Unkov003_02101ef8 *a0);
 void func_ov003_02102004(struct Unkov003_02102004Y *a0, s32 a1);

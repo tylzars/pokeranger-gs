@@ -17,10 +17,9 @@
 #include "main/code_0205c000.h"
 
 struct Unk02022610;
-s32 func_02022664(struct Unk02022610 *a0, s32 a1);
 
 void CQuestScene::func_v12() {
-    func_02017d5c(&mUnk_18);
+    ((UnkStruct_02016094 *) &mUnk_18)->func_02017d5c();
     func_02009094(&data_020aa770);
 }
 
@@ -50,7 +49,7 @@ s32 CQuestScene::func_v2() {
         func_02017c64((struct Unk02017c64Y *) &mUnk_18, 1);
     }
     if (mUnk_24b0 == 1) {
-        ::func_ov015_020d0fc8(this);
+        func_ov015_020d0fc8();
         mUnk_24b0 = 0;
         return -2;
     }
@@ -159,15 +158,15 @@ void CQuestScene::func_ov015_020d0f8c() {
     mUnk_24b0 = 1;
 }
 
-void func_ov015_020d0fc8(CQuestScene *a0) {
+void CQuestScene::func_ov015_020d0fc8() {
     u8 *g617c = (u8 *) &data_020b617c;
 
-    func_ov015_020d1198((struct Unkov015_020d1198Y *) a0, a0->mUnk_14);
-    func_02017c1c((struct Unk02017c1cZ *) &a0->mUnk_18, a0->mUnk_2490);
+    ::func_ov015_020d1198((struct Unkov015_020d1198Y *) this, mUnk_14);
+    func_02017c1c((struct Unk02017c1cZ *) &mUnk_18, mUnk_2490);
     for (s32 v1 = 0; v1 < 7; v1++) {
-        func_ov015_020d102c((struct Unkov015_020d102cZ *) a0, v1, v1);
+        ::func_ov015_020d102c((struct Unkov015_020d102cZ *) this, v1, v1);
     }
-    ((CQuestScene *) a0)->func_ov015_020d145c(a0->mUnk_14);
+    ((CQuestScene *) this)->func_ov015_020d145c(mUnk_14);
     ((UnkStruct_020b617c *) g617c)->func_0202208c(0xf1);
 }
 

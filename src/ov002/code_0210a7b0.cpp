@@ -6,7 +6,7 @@
 #include "ov002/code_02106254.h"
 
 void CFieldUpperLobby::func_v6() {
-    func_02017d5c(&mUnk_08);
+    ((UnkStruct_02016094 *) &mUnk_08)->func_02017d5c();
 }
 
 s32 CFieldUpperLobby::func_v7() {

@@ -414,7 +414,7 @@ s32 CCommuScene::func_v2() {
     func_020456b4((struct Unk02045bb4 *) this);
     if (mUnk_894 != 0) {
         data_020b99f4.mUnk_04->func_0204322c();
-        if (func_02046d68(this) != 0) {
+        if (func_02046d68() != 0) {
             func_02047974();
         }
         v7 = data_020b99f4.mUnk_04;

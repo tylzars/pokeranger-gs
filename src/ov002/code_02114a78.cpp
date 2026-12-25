@@ -190,7 +190,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
     UnkStruct_021100d8 *v8;
     UnkStruct_0204c1c8 *v9;
 
-    func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, (struct Unk02022d24Y_2 *) a1);
+    data_020b6468.func_02022d24((struct Unk02022d24Y_2 *) a1);
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d6408(a1, 0, 1);
@@ -207,7 +207,7 @@ void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
             func_0204c1e4((struct Unk0204c1e4 *) v6);
         }
         if (v5 != 0 && (v7 = (struct Unkov002_02114f84V *) func_02040068((struct Unk02040068 *) v2, 0))) {
-            v8 = (UnkStruct_021100d8 *) (void *) func_02012934((struct Unk02012934B *) mUnk_237c, 0, 1);
+            v8 = (UnkStruct_021100d8 *) (void *) ((CActorManage *) mUnk_237c)->func_02012934(0, 1);
             v8->mUnk_7f4 = 2;
             v8->func_v9(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);
             func_02010668((void *) v8, (void *) v5, 0);
@@ -256,15 +256,15 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     v2 = v1->vfunc_74();
     v3 = func_v11(a1);
     ((struct Unkov002_0211518cU *) func_v41(a1))->mUnk_148 = 0;
-    func_ov002_020ea354((UnkStruct_020ea1a0 *) func_v13(a1));
+    ((UnkStruct_020ea1a0 *) (func_v13(a1)))->func_ov002_020ea354();
     v4 = func_v13(a1);
-    func_ov002_020ea29c((UnkStruct_020ea1a0 *) v4, v3, (CFieldCompanionState *) func_v41(a1));
+    ((UnkStruct_020ea1a0 *) v4)->func_ov002_020ea29c(v3, (CFieldCompanionState *) func_v41(a1));
     v5 = func_v39(a1);
     v5->func_v3(1);
     if (a2 < 0) {
         return;
     }
-    v6 = (struct Unkov002_0211518cV *) func_02012934((struct Unk02012934B *) v5, 0, 1);
+    v6 = (struct Unkov002_0211518cV *) ((CActorManage *) v5)->func_02012934(0, 1);
     if (v6) {
         func_v13(a1)->func_ov002_020ea39c((CActor *) v6);
         func_v13(a1)->func_ov002_020ea380((CFieldActor *) v6);

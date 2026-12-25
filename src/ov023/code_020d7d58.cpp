@@ -44,7 +44,7 @@ void CWaterEnvEffect::func_v2(s32 a1) {
         s32 x;
         s32 y;
     };
-    if (func_ov023_020d5b18(this, 0) == 1) {
+    if (func_ov023_020d5b18(0) == 1) {
         func_v7();
     } else {
         v2 = (Unkov023_020d7d58Z *) (func_v11());

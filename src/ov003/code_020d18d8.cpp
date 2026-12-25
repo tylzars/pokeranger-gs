@@ -637,7 +637,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     func_0200910c(&data_020aa770, 0x1000001);
     func_0200910c(&data_020aa770, 0x10000e4);
     if (::func_ov003_020d40cc(this) != 0) {
-        func_0201c65c(&data_020b4da4, 1, 2, 1);
+        data_020b4da4.func_0201c65c(1, 2, 1);
     } else {
         struct Unkov003_020f8eacT *v7 = new Unkov003_020f8eacT;
         mUnk_54 = v7;
@@ -800,7 +800,7 @@ void CCaptureContext::func_ov003_020d2320() {
 
         v1->mUnk_1618 = 0;
         func_0205a3a4((struct Unk0205a3a4Z *) v1, 1);
-        func_0205a828((CPlayerGauge *) v1, 0);
+        ((CPlayerGauge *) v1)->func_0205a828(0);
     }
     if (::func_ov003_020d40cc(this) == 0) {
         data_020bd31c->mUnk_2228 = 1;

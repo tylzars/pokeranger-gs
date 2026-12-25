@@ -185,26 +185,26 @@ s32 func_ov008_020d2fcc(struct Unkov008_020d2fccZ *a0, s32 a1) {
     return 0;
 }
 
-void func_ov008_020d3024(CBrowserScene *a0) {
+void CBrowserScene::func_ov008_020d3024() {
     s32 v1;
 
-    a0->mUnk_20 = 0;
-    func_02017548((struct Unk02017548Y *) &a0->mUnk_2c, 0, 0xb);
-    func_02017548((struct Unk02017548Y *) &a0->mUnk_2c, 0, 0xc);
-    a0->mUnk_2bd8 = 1;
-    v1 = a0->mUnk_1c;
+    mUnk_20 = 0;
+    func_02017548((struct Unk02017548Y *) &mUnk_2c, 0, 0xb);
+    func_02017548((struct Unk02017548Y *) &mUnk_2c, 0, 0xc);
+    mUnk_2bd8 = 1;
+    v1 = mUnk_1c;
     switch (v1) {
         case 0:
-            func_ov008_020d30fc((CBrowserScene *) a0);
+            func_ov008_020d30fc();
             break;
         case 1:
-            a0->func_ov008_020d34b0();
+            func_ov008_020d34b0();
             break;
         case 2:
-            func_ov008_020d37f0((s32) a0);
+            func_ov008_020d37f0((s32) this);
             break;
         case 3:
-            func_ov008_020d3b20((s32) a0);
+            func_ov008_020d3b20((s32) this);
             break;
     }
 }
@@ -222,7 +222,7 @@ void CBrowserScene::func_ov008_020d30ac() {
             func_ov008_020d369c((s32) this);
             break;
         case 2:
-            func_ov008_020d39b8(this);
+            func_ov008_020d39b8();
             break;
         case 3:
             func_ov008_020d3d0c();
@@ -230,52 +230,52 @@ void CBrowserScene::func_ov008_020d30ac() {
     }
 }
 
-void func_ov008_020d30fc(CBrowserScene *a0) {
+void CBrowserScene::func_ov008_020d30fc() {
     s32 v1;
 
-    v1 = a0->mUnk_14;
+    v1 = mUnk_14;
     switch (v1) {
         case 0:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 4, 0xc);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 0, 0);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 1, 4);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 2, 7);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 3, 0xa);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 4, 0xc);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 0, 0);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 1, 4);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 2, 7);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 3, 0xa);
             break;
         case 1:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 4, 0xd);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 0, 1);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 1, 3);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 2, 7);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 3, 0xa);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 4, 0xd);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 0, 1);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 1, 3);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 2, 7);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 3, 0xa);
             break;
         case 2:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 4, 0xf);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 0, 1);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 1, 4);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 2, 6);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 3, 0xa);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 4, 0xf);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 0, 1);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 1, 4);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 2, 6);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 3, 0xa);
             break;
         case 3:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 4, 0xe);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 0, 1);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 1, 4);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 2, 7);
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 3, 9);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 4, 0xe);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 0, 1);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 1, 4);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 2, 7);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_2c, 0, 3, 9);
             break;
     }
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 6, 1);
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 7, 1);
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 0xa, 0);
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 0xb, 0);
-    func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 0xc, 0);
-    func_02016900((struct Unk02016900 *) &a0->mUnk_2c, 0, 0x9a);
-    func_02016900((struct Unk02016900 *) &a0->mUnk_2c, 0, 0x9b);
-    a0->func_ov008_020d3e74();
-    if (a0->mUnk_2bd0 != 1) {
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_2c, 0, 6, 1);
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_2c, 0, 7, 1);
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_2c, 0, 0xa, 0);
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_2c, 0, 0xb, 0);
+    func_02016d6c((struct Unk02016c84Y *) &mUnk_2c, 0, 0xc, 0);
+    func_02016900((struct Unk02016900 *) &mUnk_2c, 0, 0x9a);
+    func_02016900((struct Unk02016900 *) &mUnk_2c, 0, 0x9b);
+    func_ov008_020d3e74();
+    if (mUnk_2bd0 != 1) {
         return;
     }
-    func_02016900((struct Unk02016900 *) &a0->mUnk_2c, 0, 0x9e);
+    func_02016900((struct Unk02016900 *) &mUnk_2c, 0, 0x9e);
 }
 
 void CBrowserScene::func_ov008_020d3370() {

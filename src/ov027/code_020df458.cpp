@@ -52,7 +52,7 @@ s32 func_ov027_020df480(CRangerNetScene *a0) {
                 func_ov027_020e28a4((Unkov027_020e2664 *) a0->mUnk_23fc, 0x20);
             }
         } else if (func_ov027_020e8400((s32 *) a0->mUnk_240c) != 0) {
-            func_ov027_020e8414(a0->mUnk_240c, 0x23);
+            ((UnkStruct_ov027_020e8268 *) a0->mUnk_240c)->func_ov027_020e8414(0x23);
         }
     } else if ((u16) (v2 & 0x20) != 0) {
         if (func_ov027_020e282c((s32 *) a0->mUnk_23fc) != 0) {
@@ -86,7 +86,8 @@ s32 CRangerNetScene::func_ov027_020df6ac(s32 a1) {
     if (func_ov027_020e3898((struct Unkov027_020e3748 *) (*(s32 *) ((u8 *) this + 0x23ec)), a1) != 0 ||
         func_ov027_020e549c((struct Unkov027_020e537c *) mUnk_23f0, a1) != 0 ||
         func_ov027_020e28a4((Unkov027_020e2664 *) mUnk_23fc, a1) != 0 ||
-        func_ov027_020e3654((Unkov027_020e348c *) mUnk_2400, a1) != 0 || func_ov027_020e8414(mUnk_240c, a1) != 0) {
+        func_ov027_020e3654((Unkov027_020e348c *) mUnk_2400, a1) != 0 ||
+        ((UnkStruct_ov027_020e8268 *) mUnk_240c)->func_ov027_020e8414(a1) != 0) {
         return 1;
     }
     return 0;
@@ -102,23 +103,23 @@ void CRangerNetScene::func_ov027_020df73c(s32 a1) {
         case 1:
             func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0x17, 0);
             func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0x18, 1);
-            func_02062400(this, 0, 0x18, 2);
+            func_02062400(0, 0x18, 2);
             break;
         case 2:
             func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0x17, 1);
             func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0x18, 0);
-            func_02062400(this, 0, 0x17, 1);
+            func_02062400(0, 0x17, 1);
             break;
         case 3:
             func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0x17, 1);
             func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0x18, 0);
-            func_02062400(this, 0, 0x17, 3);
+            func_02062400(0, 0x17, 3);
             break;
     }
 }
 
 s32 CRangerNetScene::func_v26() {
-    if (func_ov027_020d69bc(mUnk_2420) >= 0) {
+    if (((UnkStruct_ov027_020d68c0 *) mUnk_2420)->func_ov027_020d69bc() >= 0) {
         return;
     }
     WM_GetLinkLevel();
@@ -153,7 +154,7 @@ void CRangerNetScene::func_ov027_020df8d0() {
 }
 
 void CRangerNetScene::func_ov027_020df8f4() {
-    func_ov027_020d69e0(mUnk_2420);
+    ((UnkStruct_ov027_020d68c0 *) mUnk_2420)->func_ov027_020d69e0();
 }
 
 struct Unkov027_020dec64C_3 {

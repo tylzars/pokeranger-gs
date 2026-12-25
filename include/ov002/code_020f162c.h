@@ -132,7 +132,6 @@ struct Unkov002_020f19b0Z {
 
 extern u8 data_ov002_02122e4c[];
 
-void func_ov002_020f1a90(CFieldTargetObject *a0, CFieldContext *a1);
 void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0);
 
 struct Unkov002_020f1cb8 {

@@ -450,7 +450,7 @@ void func_ov002_020eb058(struct Unkov002_020eb058Z *a0, s32 a1, s32 a2) {
                         v4->func_v6();
                         v6 = v5->mUnk_11c;
                         v4->func_v10((Unk020031ac *) v6->func_v11());
-                        func_ov002_020fb074((CFieldPokemon *) v4);
+                        ((CFieldPokemon *) v4)->func_ov002_020fb074();
                     }
                 }
                 v7 = sp4.mUnk_04 >= 0;

@@ -85,19 +85,19 @@ void CPlayerGauge::func_020586c8() {
     v1 = mUnk_1604;
     switch (v1) {
         case 0:
-            func_02058878((struct Unk02058878Z *) this);
+            func_02058878();
             break;
         case 2:
-            func_020589a4((struct Unk020589a4Z *) this);
+            func_020589a4();
             break;
         case 1:
-            func_02058928((struct Unk02058928Z *) this);
+            func_02058928();
             break;
     }
     ((CPlayerGauge *) this)->func_0205a400(0x1000);
     mUnk_1614 = 1;
     mUnk_1620 = 1;
-    func_02058ddc((struct Unk02058ddc *) this);
+    func_02058ddc();
 }
 
 void CPlayerGauge::func_02058740() {
@@ -111,24 +111,24 @@ void CPlayerGauge::func_02058740() {
     func_020596a0();
 }
 
-void func_02058878(struct Unk02058878Z *a0) {
-    func_0200e9cc(a0->mUnk_04, 0x18e8, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    func_0200e9cc(a0->mUnk_04, 0x18ea, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    func_0200e9cc(a0->mUnk_04, 0x18eb, -1, 0x45, 0, 0, 0, 0, 0, 0);
+void CPlayerGauge::func_02058878() {
+    func_0200e9cc(mUnk_04, 0x18e8, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    func_0200e9cc(mUnk_04, 0x18ea, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    func_0200e9cc(mUnk_04, 0x18eb, -1, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
-void func_02058928(struct Unk02058928Z *a0) {
-    func_0200e9cc(a0->mUnk_04, 0x18e9, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
-    func_0200e9cc(a0->mUnk_04, 0x18ec, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+void CPlayerGauge::func_02058928() {
+    func_0200e9cc(mUnk_04, 0x18e9, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+    func_0200e9cc(mUnk_04, 0x18ec, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
-void func_020589a4(struct Unk020589a4Z *a0) {
-    func_0200e9cc(a0->mUnk_04, 0x18ed, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
-    func_0200e9cc(a0->mUnk_04, 0x18ee, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+void CPlayerGauge::func_020589a4() {
+    func_0200e9cc(mUnk_04, 0x18ed, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+    func_0200e9cc(mUnk_04, 0x18ee, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
 void CPlayerGauge::func_v0(s32 a) {
-    if (mUnk_1620 != 2 && !func_02058ddc((struct Unk02058ddc *) this)) {
+    if (mUnk_1620 != 2 && !func_02058ddc()) {
         return;
     }
     if (mUnk_1614 == 0) {

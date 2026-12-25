@@ -89,6 +89,7 @@ struct Unkov030_020d05acZ;
 class CSignMemoInputState;
 
 class CDoubleScreenContext;
+struct Unkov002_02117438V;
 struct Unk0203eadcB {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -159,6 +160,7 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
     virtual void func_v14();
+    void func_ov003_020d01a4();
 
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ struct Unk01ff8050B **mUnk_14;
@@ -261,6 +263,11 @@ public:
     s32 func_ov026_020d3b78();
     void func_ov026_020d3b94();
     void func_ov026_020d3c14();
+    void func_ov026_020d2b34();
+    void func_ov026_020d2ba4();
+    void func_ov026_020d3d3c();
+    void func_ov026_020d3dc4();
+    void func_ov026_020d3e60(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 mUnk_23cc;
@@ -367,6 +374,7 @@ public:
     void func_ov026_020d9e00();
     void func_ov026_020da188(s32 a1, s32 a2);
     void func_ov026_020da380(s32 a1);
+    s32 func_ov026_020da038(s32 a1);
 
     /* 23c4 */ s32 mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
@@ -430,6 +438,8 @@ public:
     virtual void func_v21();
     virtual void func_v22();
     virtual void func_v24();
+    s32 func_ov026_020dafbc(s32 a1);
+    s32 func_ov026_020dadc0();
 };
 
 class CMultiPlayQuestSelectScene : public CMultiPlayScrollMenuScene {
@@ -450,6 +460,11 @@ public:
     virtual s32 func_v34();
     virtual s32 func_v35();
     virtual void func_v36() = 0;
+    void func_ov026_020db554();
+    void func_ov026_020db858(s32 a1);
+    s32 func_ov026_020dbbc0(s32 a1);
+    void func_ov026_020dbc54(s32 a1, s32 a2);
+    void func_ov026_020dbcc0(s32 a1, s32 a2);
 
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 mUnk_23cc;
@@ -598,6 +613,7 @@ public:
     s32 func_ov026_020deb50();
     CMultiPlayCaptureInfo();
     virtual ~CMultiPlayCaptureInfo();
+    void func_ov026_020de3d0();
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ struct Unk02009064 *mUnk_08;
@@ -694,6 +710,7 @@ public:
     virtual void func_v24();
     void func_ov026_020dfdc0(s32 a1);
     void func_ov026_020dfe38(s32 a1);
+    void func_ov026_020dfe18(struct Unkov026_020d201c a1);
 
     /* 23c4 */ UnkStruct_02016094 *mUnk_23c4;
     /* 23c8 */ CMultiPlayQuestExperience mUnk_23c8;
@@ -770,6 +787,8 @@ public:
     void func_ov026_020e101c(s32 a1);
     void func_ov026_020e1034(s32 a1);
     void func_ov026_020e10a4(s32 a1);
+    void func_ov026_020e0f8c(struct Unkov026_020d201c a1);
+    void func_ov026_020e1730();
 
     /* 23c4 */ UnkStruct_02016094 *mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
@@ -811,6 +830,9 @@ public:
     void func_ov026_020e3550(s32 a1, u16 a2, u16 a3);
     CMultiPlaySealInfo();
     virtual ~CMultiPlaySealInfo();
+    void func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s32 a3);
+    struct Unkov026_020d1f9c *func_ov026_020e2d64();
+    s32 func_ov026_020e2da8();
 
     /* 004 */ UnkStruct_02016094 *mUnk_04;
     /* 008 */ struct Unk020bd31c *mUnk_08;
@@ -854,6 +876,20 @@ public:
     void func_ov026_020e5a98();
     void func_ov026_020e5afc(s32 a1);
     void func_ov026_020e5458(s32 a1);
+    void func_ov026_020e3774(s32 a1, s32 a2);
+    s32 func_ov026_020e37c0(struct Unkov026_020e2d6cX a1);
+    void func_ov026_020e38c4(s32 a1);
+    void func_ov026_020e3d54();
+    void func_ov026_020e3e88();
+    void func_ov026_020e3ffc();
+    void func_ov026_020e4104();
+    void func_ov026_020e4214();
+    void func_ov026_020e4424();
+    void func_ov026_020e4974();
+    s32 func_ov026_020e5758(s32 a1, u32 a2);
+    void func_ov026_020e5b24();
+    s32 func_ov026_020e59e4(s32 a1);
+    s32 func_ov026_020e5a00(s32 a1);
 
     /* 23c8 */ CMultiPlaySealInfo mUnk_23c8;
     /* 2480 */ s32 mUnk_2480;
@@ -917,6 +953,7 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
     virtual void func_v14();
+    void func_ov003_020fe888();
 
     /* 18 */ struct Unkov003_020feaf8Z **mUnk_18;
 };
@@ -1040,6 +1077,11 @@ public:
     virtual void func_v10();
     virtual void func_v12();
     virtual s32 func_v13();
+    void func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438V *a3);
+    struct Unk02010668 *func_ov002_02117598(s32 a1, s32 a2);
+    void func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 func_ov002_02117e00(s32 a1);
+    s32 func_ov002_02117f20(s32 a1);
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;
@@ -1092,6 +1134,8 @@ public:
     virtual void func_v10();
     virtual void func_v12();
     virtual s32 func_v13();
+    s32 func_ov003_02118a6c(CStaffrollContext *a1, s32 a2);
+    void func_ov003_02118b80();
 
     /* 10 */ CSkyState *mUnk_10;
     /* 14 */ CStaffrollContext *mUnk_14;
@@ -1119,6 +1163,7 @@ public:
     virtual s32 func_v13();
     s32 func_ov005_020d0f64(s32 a1, s32 a2);
     s32 func_ov005_020d0f78(s32 a1);
+    s32 func_ov005_020d0154();
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -1172,6 +1217,13 @@ public:
     void func_ov009_020d29cc(s32 a1);
     void func_ov009_020d2a44();
     void func_ov009_020d2ae8(s32 a1, s32 a2, void *a3, s32 a4, s32 a5);
+    void func_ov009_020d0b1c(s32 a1, s32 a2);
+    void func_ov009_020d0bdc(s32 a1, s32 a2);
+    void func_ov009_020d168c();
+    void func_ov009_020d1cc0();
+    void func_ov009_020d1dbc();
+    void func_ov009_020d2054();
+    void func_ov009_020d2580();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;
@@ -1367,6 +1419,7 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
     s32 func_ov025_020d03bc(CDoubleScreenContext *a1, s32 a2);
+    void func_ov025_020d03f4();
 
     /* 10 */ u8 pad_10[0x4];
     /* 14 */ CDoubleScreenContext *mUnk_14;
@@ -1387,6 +1440,7 @@ public:
     virtual void func_v32(s32 a1, s32 a2);
     virtual void func_v33();
     virtual void func_v36();
+    void func_ov026_020dc144();
 
     /* 2414 */ s32 *mUnk_2414;
     /* 2418 */ s32 mUnk_2418;

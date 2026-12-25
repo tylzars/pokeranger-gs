@@ -42,7 +42,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     CFieldPlayer *q = func_v11(a1);
     BOOL t = a1 == v1->vfunc_74();
     ((struct Unkov002_0210f3c8Q *) func_v41(a1))->mUnk_148 = t;
-    func_ov002_020ea29c((UnkStruct_020ea1a0 *) func_v13(a1), q, (CFieldCompanionState *) func_v41(a1));
+    ((UnkStruct_020ea1a0 *) (func_v13(a1)))->func_ov002_020ea29c(q, (CFieldCompanionState *) func_v41(a1));
 
     CFieldActorManage *o = (CFieldActorManage *) func_v39(a1);
     s32 b = 3;
@@ -54,7 +54,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     if (a2 < 0) {
         return;
     }
-    CFieldPokemon *f = (CFieldPokemon *) func_02012934((struct Unk02012934B *) o, NULL, 1);
+    CFieldPokemon *f = (CFieldPokemon *) ((CActorManage *) o)->func_02012934(NULL, 1);
     if (f != NULL) {
         func_v13(a1)->func_ov002_020ea39c(f);
         func_v13(a1)->func_ov002_020ea380(f);
@@ -445,7 +445,7 @@ void func_ov002_0210fa18(struct Unkov002_0210fa18Z *a0) {
     v2 = (struct Unkov002_0210fa18W *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
     v3 = func_020441bc((struct Unk020441bcZ *) v1, v2->mUnk_08);
     v4 = data_020b974c.mUnk_24;
-    if (func_02022664((struct Unk02022610 *) &data_020b61b0, 0) == 0) {
+    if (data_020b61b0.func_02022664(0) == 0) {
         if (data_020b874c.mUnk_14 == 0) {
             data_020b874c.mUnk_14 = 1;
             data_020b874c.mUnk_f90 = 1;

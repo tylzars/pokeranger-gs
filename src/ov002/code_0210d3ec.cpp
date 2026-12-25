@@ -79,8 +79,8 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     s8 *v12 = &data_020b974c.mUnk_199;
     for (s32 i = 0; i < 4; i++) {
         func_v39(i)->func_v3(1);
-        CCommuPlayer *p = (CCommuPlayer *) (struct Unk01ff8050B **) func_02012934(
-            (struct Unk02012934B *) &data_ov002_0212c838, NULL, 1);
+        CCommuPlayer *p =
+            (CCommuPlayer *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_0212c838)->func_02012934(NULL, 1);
         p->mUnk_8aa = i;
         p->func_ov002_0210b994(i);
         if (mUnk_5698 != NULL) {

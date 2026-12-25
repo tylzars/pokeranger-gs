@@ -96,7 +96,7 @@ s32 CCommuField::func_v2() {
 
 void CCommuField::func_v3() {
     func_ov002_020d3660();
-    func_0201dd18((struct Unk0201dd18 *) (struct Unk0201d6b4 *) ((s32) &data_020b4da4));
+    ((UnkStruct_020b4da4 *) ((struct Unk0201d6b4 *) ((s32) &data_020b4da4)))->func_0201dd18();
 }
 
 void CCommuField::func_v4() {

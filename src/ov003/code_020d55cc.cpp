@@ -232,37 +232,37 @@ void CCaptureUpper::func_ov003_020d59e4() {
     mUnk_04 = 0;
 }
 
-void func_ov003_020d5a50(CCaptureUpper *a0, s32 a1) {
+void CCaptureUpper::func_ov003_020d5a50(s32 a1) {
     CCaptureUpperNormalScreen *v1;
     CCaptureUpperResultScreen *v2;
     CCaptureUpperClearScreen *v3;
     CCaptureUpperPokemonScreen *v4;
     CCaptureUpperPartyScreen *v5;
 
-    a0->func_ov003_020d59e4();
-    a0->mUnk_04 = a1;
+    func_ov003_020d59e4();
+    mUnk_04 = a1;
     switch (a1) {
         case 0:
             break;
         case 1:
             v1 = new CCaptureUpperNormalScreen();
-            a0->mUnk_0c = v1;
+            mUnk_0c = v1;
             break;
         case 2:
             v2 = new CCaptureUpperResultScreen();
-            a0->mUnk_0c = v2;
+            mUnk_0c = v2;
             break;
         case 3:
             v3 = new CCaptureUpperClearScreen();
-            a0->mUnk_0c = v3;
+            mUnk_0c = v3;
             break;
         case 4:
             v4 = new CCaptureUpperPokemonScreen();
-            a0->mUnk_0c = v4;
+            mUnk_0c = v4;
             break;
         case 5:
             v5 = new CCaptureUpperPartyScreen();
-            a0->mUnk_0c = v5;
+            mUnk_0c = v5;
             break;
     }
 }
@@ -271,7 +271,7 @@ s32 CCaptureUpper::func_v5() {
     if (mUnk_10 != 2 && mUnk_0c) {
         mUnk_0c->func_v7();
     }
-    ::func_ov003_020d5ca0(this);
+    func_ov003_020d5ca0();
     return 1;
 }
 
@@ -314,7 +314,7 @@ void func_ov003_020d5c00(Unkov003_0211e524 *a0, s32 a1) {
     if (func_02022580((s32) v3, 1) != 0) {
         return;
     }
-    func_02022538((s32) v3, (s32) 1, (s32) 0xf, (s32) 1);
+    ((UnkStruct_020b61b0 *) ((s32) v3))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
 }
 
 void func_ov003_020d5c54(Unkov003_020d5c54 *a0, s32 a1) {
@@ -329,10 +329,10 @@ void func_ov003_020d5c54(Unkov003_020d5c54 *a0, s32 a1) {
     if (func_02022580((s32) v1, 1) != 0) {
         return;
     }
-    func_02022538((s32) v1, 1, 0xf, 1);
+    ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538(1, 0xf, 1);
 }
 
-void func_ov003_020d5ca0(CCaptureUpper *a0) {
+void CCaptureUpper::func_ov003_020d5ca0() {
     s32 v1;
     void *v2;
     s32 v3;
@@ -344,63 +344,63 @@ void func_ov003_020d5ca0(CCaptureUpper *a0) {
     UnkStruct_02112d98 *v9;
     UnkStruct_02112d98 *v10;
 
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     v2 = &data_020b61b0;
     switch (v1) {
         case 1:
-            if (func_02022664((Unk02022610 *) v2, 1) != 0) {
+            if (((UnkStruct_020b61b0 *) v2)->func_02022664(1) != 0) {
                 return;
             }
-            v3 = a0->mUnk_08;
-            if (a0->mUnk_04 == v3) {
-                v4 = a0->mUnk_0c;
+            v3 = mUnk_08;
+            if (mUnk_04 == v3) {
+                v4 = mUnk_0c;
                 if (v4->mUnk_04 != 0) {
                     v4->func_v12();
-                    a0->mUnk_08 = 0;
-                    a0->mUnk_10 = 2;
+                    mUnk_08 = 0;
+                    mUnk_10 = 2;
                     return;
                 }
             }
-            func_ov003_020d5a50(a0, v3);
-            v5 = a0->mUnk_0c;
+            ((CCaptureUpper *) this)->func_ov003_020d5a50(v3);
+            v5 = mUnk_0c;
             v5->func_v3();
-            v6 = a0->mUnk_0c;
+            v6 = mUnk_0c;
             v6->func_v4();
-            a0->mUnk_08 = 0;
-            a0->mUnk_10 = 2;
+            mUnk_08 = 0;
+            mUnk_10 = 2;
             return;
         case 2:
         case 3:
             switch (v1) {
                 case 2:
-                    v7 = a0->mUnk_0c;
+                    v7 = mUnk_0c;
                     if (v7->func_v5() == 0) {
                         return;
                     }
-                    v8 = a0->mUnk_0c;
+                    v8 = mUnk_0c;
                     if (v8->func_v13() == 0) {
                         return;
                     }
                     break;
                 case 3:
-                    v9 = a0->mUnk_0c;
+                    v9 = mUnk_0c;
                     if (v9->func_v13() == 0) {
                         return;
                     }
                     break;
             }
-            if (a0->mUnk_08 != 0) {
-                a0->mUnk_10 = 1;
+            if (mUnk_08 != 0) {
+                mUnk_10 = 1;
                 return;
             }
-            v10 = a0->mUnk_0c;
+            v10 = mUnk_0c;
             v10->func_v2();
-            a0->mUnk_10 = 4;
-            func_020224f0(v2, 1, 0xf, 1);
+            mUnk_10 = 4;
+            ((UnkStruct_020b61b0 *) v2)->func_020224f0(1, 0xf, 1);
             return;
         case 4:
-            if (func_02022664((Unk02022610 *) v2, 1) == 0) {
-                a0->mUnk_10 = 0;
+            if (((UnkStruct_020b61b0 *) v2)->func_02022664(1) == 0) {
+                mUnk_10 = 0;
             }
             return;
     }

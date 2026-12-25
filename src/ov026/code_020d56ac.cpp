@@ -152,11 +152,11 @@ s32 func_ov026_020d5b9c(CMultiPlayPartnerSelectScene *a0, s32 a1) {
             case 0:
                 ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5f54(2);
                 if (a0->mUnk_25ec != 0) {
-                    func_ov026_020d5f98(a0, 4);
+                    ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5f98(4);
                     a0->mUnk_25ec = 0;
                 } else {
-                    func_ov026_020d5f98(a0, 0);
-                    func_ov026_020d61a4(a0, (s32) 0);
+                    ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5f98(0);
+                    ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d61a4((s32) 0);
                 }
                 func_02016c84((Unk02016c84Y *) &a0->mUnk_10, 0, 0xd, 0);
                 ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5d28(1);
@@ -164,23 +164,23 @@ s32 func_ov026_020d5b9c(CMultiPlayPartnerSelectScene *a0, s32 a1) {
             case 1:
                 ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5d28(0);
                 ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5f54(0);
-                func_ov026_020d5f98(a0, v1);
+                ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5f98(v1);
                 a0->func_ov026_020d63dc(2);
-                func_ov026_020d61a4(a0, (s32) v1);
+                ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d61a4((s32) v1);
                 break;
             case 3:
                 ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5d28(0);
                 ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5f54(v1);
-                func_ov026_020d5f98(a0, 3);
-                func_ov026_020d645c(a0, 0xc);
-                func_ov026_020d61a4(a0, (s32) 3);
+                ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5f98(3);
+                ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d645c(0xc);
+                ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d61a4((s32) 3);
                 break;
             case 2:
                 ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5d28(0);
                 ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5f54(v1);
-                func_ov026_020d5f98(a0, 2);
-                func_ov026_020d645c(a0, 0xc);
-                func_ov026_020d61a4(a0, (s32) 2);
+                ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d5f98(2);
+                ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d645c(0xc);
+                ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d61a4((s32) 2);
                 break;
             case 4:
                 a0->mUnk_25e8 = 0xa;
@@ -228,7 +228,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5d28(s32 a1) {
         }
         func_02017c1c((Unk02017c1cZ *) (&mUnk_10), mUnk_23e8);
         for (s32 i = mUnk_23f8; i < 7; i++) {
-            func_ov026_020d56ac(this, i, i);
+            func_ov026_020d56ac(i, i);
         }
         func_02017d00((Unk02017c30Z *) (&mUnk_10), mUnk_23f8, mUnk_23fc);
         mUnk_23f8 = 0;
@@ -244,36 +244,36 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d5d28(s32 a1) {
     ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d5964();
 }
 
-void func_ov026_020d5f98(CMultiPlayPartnerSelectScene *a0, s32 a1) {
+void CMultiPlayPartnerSelectScene::func_ov026_020d5f98(s32 a1) {
     switch (a1) {
         case 1:
-            a0->func_ov026_020d63c0();
-            a0->func_ov026_020d6390();
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d6220();
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d6080(a1);
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d60a4(a1);
+            func_ov026_020d63c0();
+            func_ov026_020d6390();
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d6220();
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d6080(a1);
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d60a4(a1);
             break;
         case 3:
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d62a8();
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d62d8();
-            a0->func_ov026_020d63c0();
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d630c();
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d6080(a1);
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d60a4(a1);
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d62a8();
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d62d8();
+            func_ov026_020d63c0();
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d630c();
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d6080(a1);
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d60a4(a1);
             break;
         case 2:
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d62a8();
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d62d8();
-            a0->func_ov026_020d63c0();
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d633c();
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d6080(a1);
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d60a4(a1);
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d62a8();
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d62d8();
+            func_ov026_020d63c0();
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d633c();
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d6080(a1);
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d60a4(a1);
             break;
         case 0:
         case 4:
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d62a8();
-            a0->func_ov026_020d6390();
-            ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d6080(a1);
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d62a8();
+            func_ov026_020d6390();
+            ((CMultiPlayPartnerSelectScene *) this)->func_ov026_020d6080(a1);
             break;
     }
 }

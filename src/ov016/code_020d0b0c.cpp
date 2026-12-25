@@ -46,7 +46,7 @@ s32 CFieldMenuScene::func_v2() {
             t->func_0202208c(0xf2);
             mUnk_250c = mUnk_2508;
             mUnk_2508 = a;
-            func_ov016_020d19e0(this);
+            func_ov016_020d19e0();
             return -2;
         }
         struct Unk020d0b0c f[9] = {
@@ -63,7 +63,7 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_2504 = i;
                     mUnk_250c = mUnk_2508;
                     mUnk_2508 = i;
-                    func_ov016_020d19e0(this);
+                    func_ov016_020d19e0();
                     break;
                 }
             }

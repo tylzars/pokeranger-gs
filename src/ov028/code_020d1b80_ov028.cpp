@@ -104,12 +104,12 @@ void CDemoScene::func_v9() {
     reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     if (func_0207331c((vu16 *) 0x400006c) > 0) {
-        func_020225d8(&data_020b61b0, 0);
-        func_020225d8(&data_020b61b0, 1);
+        data_020b61b0.func_020225d8(0);
+        data_020b61b0.func_020225d8(1);
         return;
     }
-    func_020225a0(&data_020b61b0, 0);
-    func_020225a0(&data_020b61b0, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
 }
 
 typedef s32 (*FN)(...);

@@ -21,12 +21,12 @@ void CNameEntryScene::func_ov020_020d2178() {
         if (data_020bd32c.func_0205c3a4_inline2() == 0) {
             struct Unkov020_020d2178Z b60 = {1, 1, 1, 5, 28, 8};
             for (s32 i = 0; i < 3; i++) {
-                func_ov020_020d1fe4(this, i, b60.mUnk_00[i], b60.mUnk_00[i + 3]);
+                func_ov020_020d1fe4(i, b60.mUnk_00[i], b60.mUnk_00[i + 3]);
             }
         } else {
             struct Unkov020_020d2178Z b36 = {1, 1, 1, 19, 5, 19};
             for (s32 i = 0; i < 3; i++) {
-                func_ov020_020d1fe4(this, i, b36.mUnk_00[i], b36.mUnk_00[i + 3]);
+                func_ov020_020d1fe4(i, b36.mUnk_00[i], b36.mUnk_00[i + 3]);
             }
         }
         mUnk_23a0 = 3;

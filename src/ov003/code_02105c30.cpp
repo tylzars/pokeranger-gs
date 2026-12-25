@@ -82,7 +82,7 @@ void CSkyCaptureState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 4:
-            if (func_02022610(&data_020b61b0, 0) != 0) {
+            if (data_020b61b0.func_02022610(0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
             func_ov003_020e2fa4((struct Unkov003_020de054 *) func_ov003_02105c30_inline());
@@ -96,7 +96,7 @@ void CSkyCaptureState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
                 ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_v4();
                 func_ov003_020f84e0(data_ov003_0211e228);
                 func_ov003_020d4fc0(&a1->mUnk_23b0->mUnk_60);
-                func_ov003_02112b74((CSkyUpper *) a1->mUnk_df4, 5);
+                ((CSkyUpper *) a1->mUnk_df4)->func_ov003_02112b74(5);
                 a1->mUnk_23b0->mUnk_10 = 9;
                 mUnk_1c = 0;
                 func_ov003_02101e2c((struct Unkov003_02101e2c *) a1->mUnk_cfc, 0, 8, 0x10, 0x2000);
@@ -176,11 +176,11 @@ void CSkyCaptureState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
                     ->func_02002960(0, (void *) data_ov003_0211ce78, 0x13e, (void *) data_ov003_0211ce24);
                 CSkyUpper *v9 = (CSkyUpper *) a1->mUnk_df4;
                 if (a1->mUnk_2250 == 0) {
-                    func_ov003_02112be4(v9, 1);
+                    ((CSkyUpper *) v9)->func_ov003_02112be4(1);
                 } else if (a1->mUnk_2330 != 0) {
-                    func_ov003_02112be4(v9, 3);
+                    ((CSkyUpper *) v9)->func_ov003_02112be4(3);
                 } else {
-                    func_ov003_02112be4(v9, 2);
+                    ((CSkyUpper *) v9)->func_ov003_02112be4(2);
                 }
                 ((CBinaryFileLoadManage *) ((*(CBinaryFileLoadManage **) &data_020aa2d4)))
                     ->func_02002960(v3, (void *) data_ov003_0211ce78, 0x14f, (void *) data_ov003_0211ce24);
@@ -189,7 +189,7 @@ void CSkyCaptureState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 6:
-            if (func_02022610(&data_020b61b0, 0) != 0) {
+            if (data_020b61b0.func_02022610(0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
             data_020b797c.mUnk_15c = 3;

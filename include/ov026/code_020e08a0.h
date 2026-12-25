@@ -18,5 +18,4 @@ struct Unkov026_020e0f3c {
 };
 
 void func_ov026_020e0f3c(struct Unkov026_020e0f3c *a0, s32 a1, s32 a2);
-void func_ov026_020e0f8c(CMultiPlayQuestResultScene *a0, struct Unkov026_020d201c a1);
 void func_ov026_020e1048(s32 a0, struct Unkov026_020e1048Y a1);

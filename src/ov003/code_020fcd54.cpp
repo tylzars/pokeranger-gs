@@ -113,19 +113,19 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, Unk
                 }
             }
             if (mUnk_08 >= 120) {
-                if (a1->func_v17() != 0 || func_ov003_020fd49c(this, (Unkov003_020fd49cZ *) a1) != 0 || mUnk_18 != 0) {
+                if (a1->func_v17() != 0 || func_ov003_020fd49c((Unkov003_020fd49cZ *) a1) != 0 || mUnk_18 != 0) {
                     a1->mUnk_31 = 0;
                     data_020b61b0.func_02022538(0, 5, 2);
                     func_ov003_020fcd44(6);
                 } else {
                     mUnk_08 = 120;
                 }
-            } else if (func_ov003_020d1634() == 0 && func_ov003_020fd4e0(this, (Unkov003_020fd4e0Z *) a1) != 0) {
+            } else if (func_ov003_020d1634() == 0 && func_ov003_020fd4e0((Unkov003_020fd4e0Z *) a1) != 0) {
                 mUnk_18 = 1;
             }
             break;
         case 5:
-            if (func_ov003_020fd49c(this, (Unkov003_020fd49cZ *) a1) != 0) {
+            if (func_ov003_020fd49c((Unkov003_020fd49cZ *) a1) != 0) {
                 a1->mUnk_31 = 0;
                 data_020b61b0.func_02022538(0, 5, 2);
                 func_ov003_020fcd44(6);
@@ -135,7 +135,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, Unk
             if (mUnk_08 >= 7) {
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1100;
                 reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
-                func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 1);
+                ((CCaptureContext *) a1)->func_ov003_020d3d80(1);
             }
             break;
     }
@@ -280,7 +280,7 @@ void func_ov003_020fd494(Unkov003_020fd260 *a0, s32 a1) {
     a0->mUnk_00 = a1;
 }
 
-s32 func_ov003_020fd49c(CCaptureIntrusionState *a0, Unkov003_020fd49cZ *a1) {
+s32 CCaptureIntrusionState::func_ov003_020fd49c(struct Unkov003_020fd49cZ *a1) {
     if (func_ov003_020d1634() != 0) {
         return func_ov003_020d2e58((Unkov003_020d2e58Z *) a1);
     }
@@ -290,7 +290,7 @@ s32 func_ov003_020fd49c(CCaptureIntrusionState *a0, Unkov003_020fd49cZ *a1) {
     return a1->mUnk_34 == 0;
 }
 
-s32 func_ov003_020fd4e0(CCaptureIntrusionState *a0, Unkov003_020fd4e0Z *a1) {
+s32 CCaptureIntrusionState::func_ov003_020fd4e0(struct Unkov003_020fd4e0Z *a1) {
     if (a1->mUnk_33 != 6) {
         return 1;
     }
@@ -306,7 +306,7 @@ void CCaptureDataChangeState::func_v0(CCaptureContext *a1) {
 }
 
 void CCaptureDataChangeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
-    func_ov003_020fd550(this, ((CCaptureContext *) a1));
+    func_ov003_020fd550(((CCaptureContext *) a1));
 }
 
 struct Unkov003_020fd550X {
@@ -378,7 +378,7 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
                     func_ov003_020e4abc((s32 *) v10);
                 }
                 if (func_ov003_020d1634() != 0) {
-                    func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 1);
+                    ((CCaptureContext *) a1)->func_ov003_020d3d80(1);
                     return 1;
                 }
             }

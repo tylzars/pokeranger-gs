@@ -184,12 +184,12 @@ s32 func_ov003_020e93ac(Unkov003_020e93ac_8 *a0, s32 a1) {
             a0->mUnk_c54 = 0;
             if (a0->mUnk_c68->mUnk_159 == 1) {
                 a0->mUnk_c60 = 1;
-                func_02022538((s32) &data_020b61b0, (s32) 0, (s32) 5, (s32) 2);
+                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538((s32) 0, (s32) 5, (s32) 2);
             }
         }
     }
-    if (a0->mUnk_c60 == 1 && func_02022664((Unk02022610 *) &data_020b61b0, 0) == 0) {
-        func_020224f0(&data_020b61b0, 0, 5, 2);
+    if (a0->mUnk_c60 == 1 && data_020b61b0.func_02022664(0) == 0) {
+        data_020b61b0.func_020224f0(0, 5, 2);
         a0->mUnk_c60 = 0;
     }
     v6 = a0->mUnk_c64 == 1;

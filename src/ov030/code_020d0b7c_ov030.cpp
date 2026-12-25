@@ -119,7 +119,7 @@ void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
     }
     func_ov030_020d1564();
     func_ov030_020d1864((struct Unkov030_020d1864 *) this);
-    func_ov030_020d1ad0(this);
+    func_ov030_020d1ad0();
     func_ov030_020d1ecc((struct Unkov030_020d1ecc *) this, mUnk_1b1fc << 2);
     func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_10);
     mUnk_10.func_0203ead4(v1);
@@ -149,7 +149,7 @@ void CSignMemoListState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
             }
             break;
         case 2:
-            v3 = func_ov030_020d226c(this, a1);
+            v3 = func_ov030_020d226c(a1);
             if (v3 < 0) {
                 func_0200b888((struct Unk0200b888 *) &mUnk_1adb0[3].mUnk_04, 1, 0x1000, 0);
                 data_020b617c.func_0202208c(0xe7);

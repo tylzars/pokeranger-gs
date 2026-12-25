@@ -116,6 +116,10 @@ public:
     void func_ov028_020d63a8();
     void func_ov028_020d6460(s32 a1, s32 a2);
     void func_ov028_020d65e0(s32 a1, s32 a2);
+    void func_ov028_020d6c9c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void func_ov028_020d6ce4(s32 a1, s32 a2, s32 a3);
+    s32 func_ov028_020d776c(s32 a1, void *a2);
+    s32 func_ov028_020d7720(s32 a1);
 
     /* 000c */ CBinaryFile mUnk_0c;
     /* 0024 */ CBinaryFile mUnk_24;

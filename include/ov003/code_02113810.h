@@ -21,16 +21,8 @@ public:
 };
 
 void func_ov003_02113810(s32 a0);
-s32 func_ov003_02113ce4(CSkyUpperFreeMap *a0);
-void func_ov003_02113d3c(CSkyUpperFreeMap *a0);
-void func_ov003_02113f38(UnkStruct_02113da0 *a0);
 void func_ov003_02113f74(s32 a0);
-void func_ov003_02113f94(UnkStruct_02113da0 *a0, s32 a1);
-void func_ov003_02113f84(UnkStruct_02113da0 *a0, struct Unkov003_0211e4dc *a1);
 void func_ov003_021140a8(s32 a0);
-void func_ov003_02113f94(UnkStruct_02113da0 *a0, s32 a1);
-void func_ov003_02114090(UnkStruct_02113da0 *a0);
-void func_ov003_021140b8(UnkStruct_02113da0 *a0, s32 a1, s32 a2);
 
 struct Unkov003_0210a16c;
 struct Unkov003_0210de04B;

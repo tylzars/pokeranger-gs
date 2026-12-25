@@ -517,7 +517,7 @@ void CCommuCaptureScene::func_v9() {
     data_020aa7a0.func_02009bb0(0);
     data_020aa7a0.func_02009dd0(0xb);
     data_020aa7a0.func_02009de4(0x40);
-    func_ov003_020d01a4(this);
+    func_ov003_020d01a4();
     GX_SetVisiblePlane(0x11);
 }
 
@@ -673,7 +673,7 @@ void func_ov003_020fe76c(void) {
     }
 }
 
-void func_ov003_020fe888(CCommuCaptureScene *a0) {
+void CCommuCaptureScene::func_ov003_020fe888() {
     s32 v1;
     UnkStruct_020422a4 *v2;
     s32 v3;
@@ -737,7 +737,7 @@ s32 CCommuCaptureScene::func_v2() {
         ((s32(*)(...)) func_ov003_020fe76c)(a0);
     }
     v1 = ::func_ov003_020d0544((Unkov003_020d0520 *) a0);
-    func_ov003_020fe888(this);
+    func_ov003_020fe888();
     v3 = data_ov003_0211e234->mUnk_d8[func_ov003_020feb84()->vfunc_74()];
     v5 = func_ov003_020feb84()->vfunc_74();
     func_ov003_020feb84();

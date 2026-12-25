@@ -1,4 +1,5 @@
 #include "main/code_02050b60.h"
+#include "main/code_02053fac.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02011414.h"
@@ -204,7 +205,7 @@ void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
         v12 = a0->mUnk_f4 + a0->mUnk_f8;
         a0->mUnk_21c = ((CActorEffect *) a0)->func_v11()->mUnk_04 - v12;
     }
-    func_02050f2c(a0);
+    ((CActorEffectPokemonSkill *) a0)->func_02050f2c();
     ((UnkVirtuals *) a0)->func_v25(a1);
     ((s32(*)(...)) func_0205167c)(a0, a1);
     if (a0->mUnk_242 == 7) {

@@ -129,19 +129,19 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, Unkov0
         func_02012f04((Unk02012f04_2 *) &v3, (CActorManage *) v1);
         if ((void *) func_02012f54((Unk02012f04_2 *) &v3) == 0) {
             if ((a1->mUnk_2d & 1) == 0) {
-                func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 2);
+                ((CCaptureContext *) a1)->func_ov003_020d3d80(2);
                 return 1;
             }
         } else if (func_ov003_020e4ecc(v2) != 0) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 3);
+            ((CCaptureContext *) a1)->func_ov003_020d3d80(3);
             return 1;
         } else if (func_ov003_020d40cc(a1) == 0 && a1->mUnk_31 != 0 && (data_020b797c.mUnk_142 & 1) == 0) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 6);
+            ((CCaptureContext *) a1)->func_ov003_020d3d80(6);
             return 1;
         } else if (func_ov003_020d40cc(a1) != 0 && func_ov003_020f3ef4(v1) != 0) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 0xc);
+            ((CCaptureContext *) a1)->func_ov003_020d3d80(0xc);
         } else if (func_ov003_020d40cc(a1) != 0 && func_ov003_020f3fa0(v1) != 0) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 0xc);
+            ((CCaptureContext *) a1)->func_ov003_020d3d80(0xc);
         }
     }
     return 0;
@@ -187,12 +187,12 @@ s32 func_ov003_020fac58(Unkov003_020fac58 *a0, Unkov003_020d2a30 *a1) {
     if (a1->mUnk_4f == 0) {
         a0->mUnk_08++;
         if (a0->mUnk_08 == 0x96 && func_ov003_020d1634()) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 9);
+            ((CCaptureContext *) a1)->func_ov003_020d3d80(9);
         }
     } else {
         a0->mUnk_08++;
         if (a0->mUnk_08 == 0x96 && func_ov003_020d1634()) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 5);
+            ((CCaptureContext *) a1)->func_ov003_020d3d80(5);
         }
         if (a0->mUnk_08 == 0xa && (v2 = a1->mUnk_b0) != 0 && (data_020b797c.mUnk_142 & 1) == 0) {
             func_ov003_020d5860((Unkov003_020d5860 *) v2, data_ov003_0211e22c->mUnk_1c);
@@ -344,8 +344,8 @@ s32 func_ov003_020fafd8(Unkov003_020fafd8 *a0, Unkov003_020d2a30 *a1) {
             a0->mUnk_0c = 1;
             break;
         case 1:
-            if (func_02022664((Unk02022610 *) (&data_020b61b0), 0) == 0) {
-                func_ov003_020d3d80((Unkov003_020d2a30 *) a1, 7);
+            if (data_020b61b0.func_02022664(0) == 0) {
+                ((CCaptureContext *) a1)->func_ov003_020d3d80(7);
                 return 1;
             }
             break;
@@ -536,7 +536,7 @@ s32 func_ov003_020fb218(Unkov003_020fb218_2 *a0, Unkov003_020d2284 *a1, s32 a2, 
         case 1:
             a0->mUnk_06 = a0->mUnk_06 + 1;
             if (a0->mUnk_06 == 0xa) {
-                func_0201c65c(&data_020b4da4, 1, 0, 1);
+                data_020b4da4.func_0201c65c(1, 0, 1);
                 ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_7 **) &data_020aa2d4)))
                     ->func_02002960(1, (void *) (&data_ov003_0211c47c), 0xdd, (void *) data_ov003_0211c42c);
                 func_0201df04((UnkStruct_020b4da4 *) &data_020b4da4, 0, a1->mUnk_89);
@@ -547,13 +547,13 @@ s32 func_ov003_020fb218(Unkov003_020fb218_2 *a0, Unkov003_020d2284 *a1, s32 a2, 
             }
             break;
         case 2:
-            if (func_0201ceac((Unk0201ceacY *) &data_020b4da4) == 0) {
-                func_0201cec8((Unk02006d08 *) &data_020b4da4);
+            if (data_020b4da4.func_0201ceac() == 0) {
+                data_020b4da4.func_0201cec8();
                 func_ov003_020fb5f8((Unkov003_020fb218 *) a0, (CCaptureContext *) a1);
             }
             break;
         case 3:
-            if (func_02022664((Unk02022610 *) (&data_020b61b0), 0) == 0) {
+            if (data_020b61b0.func_02022664(0) == 0) {
                 a4->mUnk_01 = 0xc8;
                 ((UnkStruct_ov003_0211df3c *) a3)->func_v2((Unkov003_020e1c74 *) a4, 1);
                 return 1;

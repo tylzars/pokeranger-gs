@@ -226,7 +226,7 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_da = a0->mUnk_94;
     a0->mUnk_dc = a0->mUnk_80;
     a0->mUnk_de = a0->mUnk_84;
-    func_020293ec((CEnvEffectBase *) a0, (struct Unk020293ecB *) &a0->mUnk_cc, 0);
+    ((CEnvEffectBase *) a0)->func_020293ec((struct Unk020293ecB *) &a0->mUnk_cc, 0);
     a0->mUnk_1e8 = a0->mUnk_a8;
     a0->mUnk_1ec = a0->mUnk_ac;
     a0->mUnk_1f0 = a0->mUnk_b0;
@@ -253,7 +253,7 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     u16 edge = count;
     a0->mUnk_21c = edge;
     a0->mUnk_21e = edge;
-    func_020293ec((CEnvEffectBase *) a0, (struct Unk020293ecB *) &a0->mUnk_20c, 1);
+    ((CEnvEffectBase *) a0)->func_020293ec((struct Unk020293ecB *) &a0->mUnk_20c, 1);
     a0->mUnk_228 = a0->mUnk_a8;
     a0->mUnk_22c = a0->mUnk_ac;
     a0->mUnk_230 = a0->mUnk_b0;
@@ -278,7 +278,7 @@ void CEnvEffectAvalanche::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_25a = 0x40;
     a0->mUnk_25c = 0x100;
     a0->mUnk_25e = 0x40;
-    func_020293ec((CEnvEffectBase *) a0, (struct Unk020293ecB *) a0->mUnk_24c, 2);
+    ((CEnvEffectBase *) a0)->func_020293ec((struct Unk020293ecB *) a0->mUnk_24c, 2);
     ((CEnvEffectAvalanche *) a0)->func_02031c6c();
     a0->mUnk_f8 = 0;
     a0->mUnk_fc = 0;
@@ -488,7 +488,7 @@ void func_020319ac(struct Unk020318ec *a0) {
     for (v2 = 0; v2 < a0->mUnk_1dc; v2++) {
         a0->mUnk_228.mUnk_18 = v1->mUnk_08;
         a0->mUnk_228.mUnk_14 = v1->mUnk_04;
-        func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_228);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_228);
         *(volatile s32 *) 0x4000444 = 0;
         if (v1->mUnk_00 == 1) {
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
@@ -533,20 +533,20 @@ void CEnvEffectAvalanche::func_v3(IDrawableListener *a1) {
         v2 = a0->mUnk_1d0;
         a0->mUnk_1e8.mUnk_18 = v2;
         a0->mUnk_a8.mUnk_18 = v2;
-        func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_1e8);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_1e8);
         ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_20c, 0);
         func_020318ec(a0, 8, 9);
-        func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
         a0->mUnk_cc.mUnk_0a = v1->mUnk_38;
         a0->mUnk_cc.mUnk_08 = v1->mUnk_3a;
         ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
         func_020318ec(a0, 0, 8);
-        func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
         a0->mUnk_cc.mUnk_0a = v1->mUnk_38;
         a0->mUnk_cc.mUnk_08 = v1->mUnk_3a;
         ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
         func_020318ec(a0, 0xa, 0x2a);
-        func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_228);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_228);
         func_020319ac(a0);
     }
     if (!a1) {

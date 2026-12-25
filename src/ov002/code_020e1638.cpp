@@ -107,5 +107,5 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     mUnk_3a0 &= ~1;
     mUnk_3a0 &= ~2;
     mUnk_3a0 &= ~4;
-    func_ov002_020da5d4((CFieldContext *) a1);
+    ((CFieldContext *) a1)->func_ov002_020da5d4();
 }

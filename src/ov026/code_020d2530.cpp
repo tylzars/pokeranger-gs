@@ -123,12 +123,12 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     func_02008e30((struct Unk02008e30 *) ((u8 *) &data_020aa714), 1, 1, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30 *) ((u8 *) &data_020aa714), 1, 1, 0xf, 0x1000116);
     ((CMultiPlayQuestDictionaryScene *) a0)->func_ov026_020d289c();
-    ::func_ov026_020d29ec((CMultiPlayQuestDictionaryScene *) a0);
+    ((CMultiPlayQuestDictionaryScene *) a0)->func_ov026_020d29ec();
     func_02016dfc((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x17, 1);
     func_02016dfc((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x18, 1);
     func_02016dfc((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x15, 1);
     func_02016dfc((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x16, 1);
-    ::func_ov026_020d3668((CMultiPlayQuestDictionaryScene *) a0, 0);
+    ((CMultiPlayQuestDictionaryScene *) a0)->func_ov026_020d3668(0);
     func_02017c64((struct Unk02017c64Y *) a0->mUnk_10, 0);
 }
 
@@ -169,55 +169,55 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d289c() {
     func_02016704((struct Unk02016704 *) &mUnk_10, 0, 0x11, 6, 0x1000115, -1, -1);
 }
 
-void func_ov026_020d29ec(CMultiPlayQuestDictionaryScene *a0) {
+void CMultiPlayQuestDictionaryScene::func_ov026_020d29ec() {
     s32 v1;
     s32 v2;
     s32 v4;
 
-    v1 = func_02009200((struct Unk02009064 *) a0->mUnk_2398, 0x10000ee) - 1;
+    v1 = func_02009200((struct Unk02009064 *) mUnk_2398, 0x10000ee) - 1;
     v2 = v1 << 2;
-    a0->mUnk_23dc = v1;
-    a0->mUnk_23d8[0] = (s32 *) func_020010ec(v2, 4);
-    MIi_CpuClearFast(0, a0->mUnk_23d8[0], v2);
-    func_ov026_020d2ba4(a0);
-    a0->mUnk_23e0 = func_02009200((struct Unk02009064 *) a0->mUnk_2398, 0x10000f4);
-    v4 = a0->mUnk_23e0 << 2;
-    a0->mUnk_23d8[1] = (s32 *) func_020010ec(v4, 4);
-    MIi_CpuClearFast(0, a0->mUnk_23d8[1], v4);
-    func_ov026_020d2b34(a0);
-    func_02017b80((struct Unk02017b80 *) &a0->mUnk_10, 8, a0->mUnk_23e8, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
-    func_02017c30((struct Unk02017c30Z *) &a0->mUnk_10, 2, 1, 0, 5, 4, 3);
+    mUnk_23dc = v1;
+    mUnk_23d8[0] = (s32 *) func_020010ec(v2, 4);
+    MIi_CpuClearFast(0, mUnk_23d8[0], v2);
+    func_ov026_020d2ba4();
+    mUnk_23e0 = func_02009200((struct Unk02009064 *) mUnk_2398, 0x10000f4);
+    v4 = mUnk_23e0 << 2;
+    mUnk_23d8[1] = (s32 *) func_020010ec(v4, 4);
+    MIi_CpuClearFast(0, mUnk_23d8[1], v4);
+    func_ov026_020d2b34();
+    func_02017b80((struct Unk02017b80 *) &mUnk_10, 8, mUnk_23e8, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
+    func_02017c30((struct Unk02017c30Z *) &mUnk_10, 2, 1, 0, 5, 4, 3);
 }
 
-void func_ov026_020d2b34(CMultiPlayQuestDictionaryScene *a0) {
+void CMultiPlayQuestDictionaryScene::func_ov026_020d2b34() {
     Unk020bd32c *gd32c = &data_020bd32c;
     s32 v1;
 
     v1 = 0;
-    a0->mUnk_23e8 = v1;
-    for (; v1 < a0->mUnk_23e0; v1++) {
+    mUnk_23e8 = v1;
+    for (; v1 < mUnk_23e0; v1++) {
         if (((Unk020bd32c *) gd32c)->func_0205e1b0(v1) >= 3) {
-            a0->mUnk_23d8[1][a0->mUnk_23e8] = v1;
-            *(&a0->mUnk_23e8) = *(&a0->mUnk_23e8) + 1;
+            mUnk_23d8[1][mUnk_23e8] = v1;
+            *(&mUnk_23e8) = *(&mUnk_23e8) + 1;
         }
     }
 }
 
-void func_ov026_020d2ba4(CMultiPlayQuestDictionaryScene *a0) {
+void CMultiPlayQuestDictionaryScene::func_ov026_020d2ba4() {
     s32 v1;
 
     v1 = 0;
-    a0->mUnk_23e4[0] = v1;
-    if (a0->mUnk_23dc <= 0) {
+    mUnk_23e4[0] = v1;
+    if (mUnk_23dc <= 0) {
         return;
     }
     do {
         if (data_020bd32c.func_0205d6e8(v1) != 0) {
-            a0->mUnk_23d8[0][a0->mUnk_23e4[0]] = v1;
-            *(&a0->mUnk_23e4[0]) = *(&a0->mUnk_23e4[0]) + 1;
+            mUnk_23d8[0][mUnk_23e4[0]] = v1;
+            *(&mUnk_23e4[0]) = *(&mUnk_23e4[0]) + 1;
         }
         v1++;
-    } while (v1 < a0->mUnk_23dc);
+    } while (v1 < mUnk_23dc);
 }
 
 void func_ov026_020d2c14(CMultiPlayQuestDictionaryScene *a0, s32 a1, s32 a2) {
@@ -265,32 +265,32 @@ void func_ov026_020d2c14(CMultiPlayQuestDictionaryScene *a0, s32 a1, s32 a2) {
     }
 }
 
-s32 func_ov026_020d2ddc(CMultiPlayQuestDictionaryScene *a0, s32 a1, s32 a2) {
+s32 CMultiPlayQuestDictionaryScene::func_ov026_020d2ddc(s32 a1, s32 a2) {
     s32 v1;
     s32 r5;
 
     r5 = 0;
-    if (a0->mUnk_23cc != a1) {
-        a0->mUnk_23cc = a1;
+    if (mUnk_23cc != a1) {
+        mUnk_23cc = a1;
         switch (a1) {
             case 0:
-                func_02016c84((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0x17, 5);
-                func_02016c84((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0x18, 4);
+                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0x17, 5);
+                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0x18, 4);
                 break;
             case 1:
-                func_02016c84((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0x17, 4);
-                func_02016c84((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0x18, 5);
+                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0x17, 4);
+                func_02016c84((struct Unk02016c84Y *) &mUnk_10, 0, 0x18, 5);
                 break;
         }
-        func_02017c94((s32 *) &a0->mUnk_10);
+        func_02017c94((s32 *) &mUnk_10);
         if (a2 != 0) {
-            func_02017c1c((struct Unk02017c1cZ *) &a0->mUnk_10, a0->mUnk_23e4[a0->mUnk_23cc]);
+            func_02017c1c((struct Unk02017c1cZ *) &mUnk_10, mUnk_23e4[mUnk_23cc]);
             for (v1 = 0; v1 < 8; v1++) {
-                func_ov026_020d2c14(a0, v1, v1);
+                ::func_ov026_020d2c14(this, v1, v1);
             }
-            func_02017d00((struct Unk02017c30Z *) &a0->mUnk_10, a0->mUnk_23ec, a0->mUnk_23f0);
-            a0->mUnk_23ec = 0;
-            a0->mUnk_23f0 = 0;
+            func_02017d00((struct Unk02017c30Z *) &mUnk_10, mUnk_23ec, mUnk_23f0);
+            mUnk_23ec = 0;
+            mUnk_23f0 = 0;
         }
         r5 = 1;
     }

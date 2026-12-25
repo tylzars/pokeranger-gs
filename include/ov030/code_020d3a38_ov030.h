@@ -17,5 +17,3 @@ struct Unk02020b80 {
     /* 3474 */ u8 pad_3474[0x74];
     /* 34e8 */ struct Unk01ff8050B *mUnk_34e8;
 };
-
-void func_ov030_020d3fa0(CSignMemoNewState *a0);

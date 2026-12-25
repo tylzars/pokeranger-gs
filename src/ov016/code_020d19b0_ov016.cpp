@@ -124,7 +124,7 @@ void CFieldMenuSuspendScene::func_v10() {
     mUnk_24e0 = 0;
     ((CBinaryFileLoadManage *) (*(Unk020aa2d4_17 **) &data_020aa2d4))
         ->func_02002960(0, data_ov016_020d217c, 0x79, data_ov016_020d2110);
-    func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
+    data_020b4da4.func_0201c65c(1, 0, 1);
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x10000eb);
     data_020b617c.func_02021c8c();
@@ -144,7 +144,7 @@ void CFieldMenuSuspendScene::func_v10() {
 void CFieldMenuSuspendScene::func_v12() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
-    func_02017d5c(&mUnk_10);
+    ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
     func_02060010((u8 *) &mUnk_2398);
 }
 
@@ -180,7 +180,7 @@ s32 CFieldMenuSuspendScene::func_v2() {
 
 void CFieldMenuSuspendScene::func_v3() {
     func_020182e8((u8 *) &mUnk_10);
-    func_0201dd18((Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
 }
 
 void CFieldMenuSuspendScene::func_v4() {}

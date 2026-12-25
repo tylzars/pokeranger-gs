@@ -376,7 +376,7 @@ s32 func_ov002_0211c6ec(s32 a0) {
     start.mUnk_04 = ((s32 *) a0)[2] << 0xc;
     end.mUnk_00 = ((s32 *) a0)[3] << 0xc;
     end.mUnk_04 = ((s32 *) a0)[4] << 0xc;
-    func_02028880(&data_020b6468, ((s32 *) a0)[0], start, end, ((s32 *) a0)[5]);
+    data_020b6468.func_02028880(((s32 *) a0)[0], start, end, ((s32 *) a0)[5]);
     return 0;
 }
 
@@ -473,7 +473,7 @@ s32 func_ov002_0211c754(struct Unkov002_0211c754 *a0) {
         start.mUnk_04 += v3 << 0xc;
         end.mUnk_00 = start.mUnk_00 + (v4 << 0xc);
         end.mUnk_04 = start.mUnk_04 + (v5 << 0xc);
-        func_02028880(&data_020b6468, v1, start, end, v6);
+        data_020b6468.func_02028880(v1, start, end, v6);
     }
     return 0;
 }
@@ -484,7 +484,7 @@ s32 func_ov002_0211c7d4(void) {
 }
 
 s32 func_ov002_0211c7ec(struct Unkov002_02119644 *a0) {
-    func_020287a0((struct Unk020287a0 *) &data_020b6468, (s32) a0->mUnk_00, a0->mUnk_04);
+    data_020b6468.func_020287a0((s32) a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
@@ -496,7 +496,7 @@ s32 func_ov002_0211c808(s32 a0) {
     start.mUnk_04 = ((s32 *) a0)[1] << 0xc;
     end.mUnk_00 = ((s32 *) a0)[2] << 0xc;
     end.mUnk_04 = ((s32 *) a0)[3] << 0xc;
-    func_020287f4(&data_020b6468, start, end);
+    data_020b6468.func_020287f4(start, end);
     return 0;
 }
 
@@ -522,7 +522,7 @@ s32 func_ov002_0211c870(struct Unkov002_0211c870 *a0) {
         start.mUnk_04 = pos.mUnk_04 + (v2 << 0xc);
         end.mUnk_00 = start.mUnk_00 + (v3 << 0xc);
         end.mUnk_04 = start.mUnk_04 + (v4 << 0xc);
-        func_020287f4(&data_020b6468, start, end);
+        data_020b6468.func_020287f4(start, end);
     }
     return 0;
 }
@@ -600,8 +600,8 @@ s32 func_ov002_0211ca34(struct Unkov002_0211ca34 *a0) {
 }
 
 s32 func_ov002_0211caa0(struct Unkov002_02119644 *a0) {
-    func_02028d10(&data_020b6468, (struct Unk02026704Y *) a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c,
-                  a0->mUnk_10);
+    data_020b6468.func_02028d10((struct Unk02026704Y *) a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c,
+                                a0->mUnk_10);
     return 0;
 }
 

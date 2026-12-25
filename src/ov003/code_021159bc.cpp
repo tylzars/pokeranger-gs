@@ -448,7 +448,7 @@ s32 func_ov003_0211644c(Unkov003_0211644c *a0, s32 a1, Unkov003_0211644cB *a2) {
             v13 = 0;
             if (v7 == 1) {
                 if (a0->mUnk_14 == 1) {
-                    func_ov003_021140b8((UnkStruct_02113da0 *) (a1 + 0xe60), a0->mUnk_20, a0->mUnk_24);
+                    ((UnkStruct_02113da0 *) ((a1 + 0xe60)))->func_ov003_021140b8(a0->mUnk_20, a0->mUnk_24);
                 } else {
                     func_02065940((Unk02065940 *) a0->mUnk_2c, (u8 *) a0->mUnk_50, 0x80);
                     func_020667e0((void *) a0->mUnk_2c,

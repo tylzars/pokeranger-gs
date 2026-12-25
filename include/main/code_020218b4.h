@@ -14,6 +14,14 @@ public:
     virtual ~CFaderBase();
     virtual s32 func_v2() = 0;
     virtual void func_v3(s32 a1) = 0;
+    void func_020221b4();
+    void func_020221d0(s32 a1);
+    void func_02022204();
+    void func_02022234();
+    void func_02022284(s32 a1, s32 a2, s32 a3);
+    void func_020222e4(s32 a1, s32 a2);
+    void func_02022324(s32 a1, s32 a2);
+    s32 func_020223a4();
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -51,6 +59,7 @@ public:
     void func_020225d8(s32 a1);
     s32 func_02022664(s32 a1);
     void func_02022474();
+    void func_020224ac(s32 a1);
 
     /* 00 */ CFaderMain mUnk_00;
     /* 24 */ CFaderSub mUnk_24;
@@ -58,16 +67,5 @@ public:
 };
 
 void func_020221a8(void *a0);
-void func_020221b4(CFaderBase *a0);
-void func_020221d0(CFaderBase *a0, s32 a1);
-void func_02022204(CFaderBase *a0);
-void func_02022234(CFaderBase *a0);
-void func_02022284(CFaderBase *a0, s32 a1, s32 a2, s32 a3);
-void func_020222e4(CFaderBase *a0, s32 a1, s32 a2);
-void func_02022324(CFaderBase *a0, s32 a1, s32 a2);
-s32 func_020223a4(CFaderBase *a0);
 void func_02022494(s32 a0);
-void func_020224ac(UnkStruct_020b61b0 *a0, s32 a1);
 void func_020224d8(s32 a0);
-void func_020224f0(void *a0, s32 a1, s32 a2, s32 a3);
-void func_02022538(s32 a0, s32 a1, s32 a2, s32 a3);

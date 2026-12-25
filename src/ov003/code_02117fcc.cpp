@@ -402,10 +402,10 @@ void CStaffrollScene::func_v12() {
 }
 
 s32 CStaffrollScene::func_v2() {
-    func_ov003_02118a6c(this, mUnk_14, 0);
+    func_ov003_02118a6c(mUnk_14, 0);
 }
 
-s32 func_ov003_02118a6c(CStaffrollScene *a0, CStaffrollContext *a1, s32 a2) {
+s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
     CSkyState *v1;
     s32 v2;
     CSkyState *v3;
@@ -415,31 +415,31 @@ s32 func_ov003_02118a6c(CStaffrollScene *a0, CStaffrollContext *a1, s32 a2) {
     CSkyState *v8;
     s32 v9;
 
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     v2 = -2;
     if (v1) {
         ((UnkVirtuals *) v1)->func_v6(a1, 1);
     }
-    v3 = a0->mUnk_10;
+    v3 = mUnk_10;
     if (v3) {
         v3->func_v1((Unkov003_021062b0X *) a1, 1);
     }
     a1->func_v1(1);
-    v4 = a0->mUnk_10;
+    v4 = mUnk_10;
     if (v4) {
         ((UnkVirtuals *) v4)->func_v2(a1, 1);
     }
     s32 v5 = a1->mUnk_e44;
     if (v5 != 0) {
         v6 = (CSkyState *) a1->func_v6(v5);
-        v7 = a0->mUnk_10;
+        v7 = mUnk_10;
         if (v6 != v7) {
             if (v7) {
                 ((UnkVirtuals *) v7)->func_v5(a1);
             }
-            a0->mUnk_10 = v6;
+            mUnk_10 = v6;
             a1->mUnk_e40 = v5;
-            v8 = a0->mUnk_10;
+            v8 = mUnk_10;
             if (v8) {
                 v8->func_v0(a1);
             }
@@ -454,21 +454,21 @@ s32 func_ov003_02118a6c(CStaffrollScene *a0, CStaffrollContext *a1, s32 a2) {
 }
 
 void CStaffrollScene::func_v3() {
-    func_ov003_02118b80(this);
+    func_ov003_02118b80();
 }
 
 struct Unk020ab4a0_17;
 
-void func_ov003_02118b80(CStaffrollScene *a0) {
+void CStaffrollScene::func_ov003_02118b80() {
     struct Unk020ab4a0_17 *v1;
     CSkyState *v3;
 
     v1 = ((Unk020ab4a0_17 *) &data_020ab4a0);
     G3X_Reset();
     func_0200ce88((Unk0200ce64 *) v1);
-    ((Unk0200ce64 *) v1)->func_0200cee4((Unk0200d0a8 *) &a0->mUnk_14->mUnk_04);
-    a0->mUnk_14->func_v2();
-    v3 = a0->mUnk_10;
+    ((Unk0200ce64 *) v1)->func_0200cee4((Unk0200d0a8 *) &mUnk_14->mUnk_04);
+    mUnk_14->func_v2();
+    v3 = mUnk_10;
     if (v3) {
         v3->func_v3();
     }

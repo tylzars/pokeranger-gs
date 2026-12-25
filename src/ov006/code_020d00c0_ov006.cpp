@@ -126,13 +126,13 @@ void CCommuErrorMessageScene::func_v10() {
     ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a8e0();
     ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a8f0();
     ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a900();
-    func_0201c65c(&data_020b4da4, 1, 0, 1);
+    data_020b4da4.func_0201c65c(1, 0, 1);
     func_0200910c(&data_020aa770, 0x1000112);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
     ((CBinaryFileLoadManage *) v1)->func_02002960(v2, data_ov006_020d0648, 0x18a, data_ov006_020d0660);
-    func_020225a0(&data_020b61b0, 0);
-    func_020225a0(&data_020b61b0, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
     ((struct Unkov006_020d02bcY *) this)->mUnk_10 = 0;
 }
 
@@ -156,21 +156,21 @@ s32 CCommuErrorMessageScene::func_v2() {
     v3 = mUnk_10;
     switch (v3) {
         case 0:
-            func_020224f0(v2, 0, 0x1e, 1);
-            func_020224f0(v2, 1, 0x1e, 1);
+            ((UnkStruct_020b61b0 *) v2)->func_020224f0(0, 0x1e, 1);
+            ((UnkStruct_020b61b0 *) v2)->func_020224f0(1, 0x1e, 1);
             func_0201cccc((void *) v1, (struct Unk02026704Y *) 0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
             mUnk_10 = 1;
             break;
         case 1:
-            if (func_0201ceac((struct Unk0201ceacY *) v1) == 0) {
-                func_0201cec8((struct Unk02006d08 *) v1);
+            if (((UnkStruct_020b4da4 *) v1)->func_0201ceac() == 0) {
+                ((UnkStruct_020b4da4 *) v1)->func_0201cec8();
                 mUnk_10 = 2;
-                func_02022538((s32) v2, (s32) 0, (s32) 0x1e, (s32) 1);
-                func_02022538((s32) v2, (s32) 1, (s32) 0x1e, (s32) 1);
+                ((UnkStruct_020b61b0 *) ((s32) v2))->func_02022538((s32) 0, (s32) 0x1e, (s32) 1);
+                ((UnkStruct_020b61b0 *) ((s32) v2))->func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
             }
             break;
         case 2:
-            if (func_02022664((struct Unk02022610 *) v2, 0) == 0) {
+            if (((UnkStruct_020b61b0 *) v2)->func_02022664(0) == 0) {
                 mUnk_10 = 3;
             }
             break;
@@ -181,7 +181,7 @@ s32 CCommuErrorMessageScene::func_v2() {
 }
 
 void CCommuErrorMessageScene::func_v3() {
-    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
 }
 
 void CCommuErrorMessageScene::func_v7(s32 a1) {

@@ -229,14 +229,14 @@ void func_ov002_020f7764(struct Unkov002_020f7764Z *a0, s32 a1, s32 a2) {
     a0->mUnk_7d8 = a2;
 }
 
-void func_ov002_020f7794(CFieldActor *a0, s32 a1, s32 a2) {
+void CFieldActor::func_ov002_020f7794(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
     v1 = a1 << 0xc;
     v2 = a2 << 0xc;
-    a0->mUnk_7c4 = v1 / 0x40;
-    a0->mUnk_7c8 = v2 / 0x20;
+    mUnk_7c4 = v1 / 0x40;
+    mUnk_7c8 = v2 / 0x20;
 }
 
 struct Unkov002_020f77c0Z {

@@ -120,6 +120,12 @@ public:
     s32 func_ov003_020de9c0(s32 a1, s32 a2, s32 a3);
     s32 func_ov003_020df8ec();
     s32 func_ov003_020e0a24();
+    s32 func_ov003_020ddf6c();
+    s32 func_ov003_020e0a44(s32 a1);
+    s32 func_ov003_020e0cdc();
+    void func_ov003_020e0ebc();
+    s32 func_ov003_020e16d0();
+    void func_ov003_020e2d90(s32 a1);
 
     /* 0010 */ struct Unkov003_020e21c8D *mUnk_10;
     /* 0014 */ u8 mUnk_14;
@@ -268,7 +274,6 @@ struct Unkov003_020eb4f4 {
 void func_ov003_020dd640(struct Unkov003_020dd104 *a0);
 void func_ov003_020dd8c8(struct Unkov003_020dd790_4 *a0);
 void func_ov003_020dde30(struct Unkov003_020dd790_4 *a0);
-s32 func_ov003_020ddf6c(struct Unkov003_020dd790_4 *a0);
 void func_ov003_020de054(struct Unkov003_020de054_7 *a0);
 
 struct Unkov003_020fc6b8;

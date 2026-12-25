@@ -83,6 +83,8 @@ public:
     s32 func_ov003_02108580();
     s32 func_ov003_02109000();
     void func_ov003_02108424();
+    s32 func_ov003_021092d0(s32 a1, s32 a2, s32 a3);
+    s32 func_ov003_0210919c(s32 a1, s32 a2, s32 a3);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;

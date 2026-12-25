@@ -171,7 +171,7 @@ void CFieldContext::func_v2(struct Unk020d6408G *a) {
     mUnk_128->func_v6();
     mUnk_128->func_ov002_021005e0();
     mUnk_128->mUnk_148.mUnk_8a = 0;
-    func_ov002_020ea29c(&mUnk_130, (CFieldPlayer *) mUnk_128, 0);
+    ((UnkStruct_020ea1a0 *) &mUnk_130)->func_ov002_020ea29c((CFieldPlayer *) mUnk_128, 0);
     mUnk_2184->func_0205a6a4(2, 1);
     if ((m->func_0205c3a4(11) || m->func_0205c3a4(18) || m->func_0205c3a4(19)) &&
         !data_020bd32c.func_0205c3a4_inline()->mUnk_00_5 && a->mUnk_72 == 0 &&

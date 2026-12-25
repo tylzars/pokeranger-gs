@@ -81,7 +81,7 @@ s32 CCommuWaitingRoomState::func_ov002_02116170(UnkStruct_020422a4 *a1) {
         v1 = 1;
     }
     if (v1 != 0) {
-        func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+        data_020b4da4.func_0201cec8();
         func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x1000112, 0x17, 0, 1, 1, 1, 1, 0);
         mUnk_98 = 6;
         return 1;
@@ -249,7 +249,7 @@ void CReleaseScene::func_v9() {
     *(vu16 *) 0x400000a = *(vu16 *) 0x400000a & ~3;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     func_0200ce64((struct Unk0200ce64 *) &data_020ab4a0);
-    func_0201c65c(&data_020b4da4, 1, 1, 1);
+    data_020b4da4.func_0201c65c(1, 1, 1);
     data_020aa7a0.func_02009db0();
     func_0205f6dc((s32) &mUnk_23ec);
 }
@@ -327,17 +327,17 @@ void CReleaseScene::func_v10() {
     v9 = data_020bd31c;
     v9->mUnk_1618 = 0;
     func_0205a3a4((struct Unk0205a3a4Z *) v9, 1);
-    func_0205a828((CPlayerGauge *) v9, 0);
+    ((CPlayerGauge *) v9)->func_0205a828(0);
     v10 = data_020bd31c;
     if (func_0205ae88((struct Unk020b617c_33 *) v10) == 0) {
         v10->mUnk_1618 = 0;
         func_0205a3a4((struct Unk0205a3a4Z *) v10, 5);
         v10->mUnk_161c = 0;
     }
-    func_020225a0(&data_020b61b0, 0);
-    func_020225a0(&data_020b61b0, 1);
-    func_020224f0(((u8 *) &data_020b61b0), 0, 0x1e, 1);
-    func_020224f0(((u8 *) &data_020b61b0), 1, 0x1e, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
+    data_020b61b0.func_020224f0(0, 0x1e, 1);
+    data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
 struct Unkov002_0210b5bc_9 {
@@ -749,7 +749,7 @@ void CReleaseScene::func_v12() {
     func_0200e588((struct Unk0200e724Z *) &mUnk_257c);
     data_020b7b38.func_02041adc();
     func_0201da34((s32) ((u8 *) &data_020b4da4));
-    func_02017d5c((UnkStruct_02016094 *) &a0->mUnk_64);
+    ((UnkStruct_02016094 *) &a0->mUnk_64)->func_02017d5c();
     func_02060010(a0->mUnk_23ec);
     func_02009094(&data_020aa770);
     ((CPlayerGauge *) (*(struct Unk020b617c_9 **) &data_020bd31c))->func_02058584();

@@ -24,6 +24,7 @@ struct Unk020b7c7c;
 class CBinaryFileLoadManage;
 class CBinaryFile;
 
+struct Unk02002d14Y;
 struct Unk02001854 {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
     /* 04 */ u16 mUnk_04;
@@ -244,6 +245,7 @@ public:
     s32 func_02002960(s32 a1, void *a2, s32 a3, void *a4);
     s32 func_02002a34(struct Unk02002a34B *p1);
     s32 func_02002e10();
+    s32 func_02002d14(struct Unk02002d14Y *a1);
 
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ s32 mUnk_08;
@@ -283,7 +285,6 @@ struct UnkStruct_02001c9c {
 extern CIrqControl data_020aa2c4;
 extern CBinaryFileLoadManage *volatile data_020aa2d4;
 
-void func_02001ab8(struct Unk02001854 *a0);
 void func_02001b34(void);
 s32 func_02001d9c(s32 a0);
 void func_02001e44(s32 a0, s32 a1);

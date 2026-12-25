@@ -205,7 +205,7 @@ void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
             } else {
                 a0->mUnk_a8.mUnk_18 = v4;
             }
-            func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
             v6 = v3->mUnk_08;
             G3_Translate(v3->mUnk_04, v6, 0);
@@ -333,7 +333,7 @@ void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0 *a1) {
     a0->mUnk_cc.mUnk_0e = a0->mUnk_94;
     a0->mUnk_cc.mUnk_10 = a0->mUnk_80;
     a0->mUnk_cc.mUnk_12 = a0->mUnk_84;
-    func_020293ec((CEnvEffectBase *) a0, (struct Unk020293ecB *) &a0->mUnk_cc, 0);
+    ((CEnvEffectBase *) a0)->func_020293ec((struct Unk020293ecB *) &a0->mUnk_cc, 0);
 }
 
 void func_02032ed8(CEnvEffectRain *a0, s32 a1, s32 a2, s32 a3, u8 a4) {
@@ -427,7 +427,7 @@ void CEnvEffMassPrimBase::func_02032fe8(s32 a1, struct Unk0202cd98C *a2) {
     v3->mUnk_330[0].mUnk_0e = mUnk_22c[a1];
     v3->mUnk_330[0].mUnk_10 = mUnk_1c8[a1];
     v3->mUnk_330[0].mUnk_12 = mUnk_1dc[a1];
-    func_020293ec(this, (struct Unk020293ecB *) ((u8 *) this + 0x330 + a1 * 0x1c), a1 + 1);
+    func_020293ec((struct Unk020293ecB *) ((u8 *) this + 0x330 + a1 * 0x1c), a1 + 1);
 }
 
 struct Unk020330b8Y {
@@ -500,8 +500,8 @@ s32 CEnvEffMassPrimBase::func_020331c4() {
     return v1;
 }
 
-void func_02033214(CEnvEffMassPrimBase *a0) {
-    func_02030a88(0x1000, (struct Unk02030a88 *) &a0->mUnk_3bc);
+void CEnvEffMassPrimBase::func_02033214() {
+    func_02030a88(0x1000, (struct Unk02030a88 *) &mUnk_3bc);
 }
 
 void CEnvEffMassPrimBase::func_v9() {

@@ -15,18 +15,10 @@ extern const s32 data_ov027_020ea524[14];
 
 void func_ov027_020e812c(s32 *a0);
 void func_ov027_020e8240(s32 a0);
-UnkStruct_ov027_020e8268 *func_ov027_020e8268(UnkStruct_ov027_020e8268 *a0);
 void func_ov027_020e8290(void *a0);
-void func_ov027_020e8294(UnkStruct_ov027_020e8268 *a0, void *a1, s32 a2, s32 a3);
-void func_ov027_020e839c(UnkStruct_ov027_020e8268 *a0);
 s32 func_ov027_020e8400(s32 *a0);
-s32 func_ov027_020e8414(UnkStruct_ov027_020e8268 *a0, s32 a1);
-UnkStruct_ov027_020e84e0 *func_ov027_020e84e0(UnkStruct_ov027_020e84e0 *a0);
 void func_ov027_020e84f4(void *a0);
-void func_ov027_020e84f8(UnkStruct_ov027_020e84e0 *a0, s32 a1, s32 a2);
 void func_ov027_020e8588(void *a0);
-void func_ov027_020e86f4(UnkStruct_ov027_020e84e0 *a0, s32 a1);
-void func_ov027_020e8778(UnkStruct_ov027_020e84e0 *a0, s32 a1);
 
 class CRangerNetScene;
 struct Unk02016750;
@@ -98,12 +90,7 @@ extern u8 data_ov027_020eac28[];
 extern u8 data_ov027_020eac30[];
 extern s32 data_ov027_020eac38;
 
-void func_ov027_020e8844(UnkStruct_ov027_020e84e0 *a0, s32 a1);
-void func_ov027_020e8958(UnkStruct_ov027_020e84e0 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov027_020e89ec(UnkStruct_ov027_020e84e0 *a0, s32 a1, s32 a2);
-s32 func_ov027_020e8a70(UnkStruct_ov027_020e84e0 *a0, s32 a1);
-void func_ov027_020e8b88(UnkStruct_ov027_020e84e0 *a0);
-void func_ov027_020e8c50(void *a0, s32 a1);
 s32 func_ov027_020e8d48(s32 a0, s32 a1);
 
 /* per row: the first and last value of a range, and what the range stands for */

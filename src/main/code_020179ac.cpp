@@ -12,6 +12,7 @@
 #include "main/code_0201b7f8.h"
 #include "main/code_0201c47c.h"
 #include "main/code_0200ab40.h"
+#include "main/code_02013b3c.h"
 
 void func_020179ac(struct Unk02016c84Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unk02017f7cZ *v1;
@@ -244,7 +245,7 @@ struct Unk02017d5cY_2 {
 };
 
 // non-matching: regs
-void func_02017d5c(UnkStruct_02016094 *a0) {
+void UnkStruct_02016094::func_02017d5c() {
     s32 v2;
     struct UnkStruct_02016148 *v1;
     u32 v3;
@@ -253,7 +254,7 @@ void func_02017d5c(UnkStruct_02016094 *a0) {
     u32 v8;
     s32 v13;
 
-    v1 = a0->mUnk_27c;
+    v1 = mUnk_27c;
     for (v2 = 0; v2 < 2; v2++) {
         if (v1->mUnk_fdc) {
             for (v3 = 0; v3 < v1->mUnk_fd8; v3++) {
@@ -296,18 +297,18 @@ void func_02017d5c(UnkStruct_02016094 *a0) {
         }
         v1++;
     }
-    MIi_CpuClearFast(0, a0->mUnk_2368, 0x20);
-    v13 = a0->mUnk_2364;
+    MIi_CpuClearFast(0, mUnk_2368, 0x20);
+    v13 = mUnk_2364;
     if (v13 != 0) {
         if (v13 != 0) {
             func_0201b620((void *) v13);
             func_0200119c((void *) v13);
         }
-        a0->mUnk_2364 = 0;
+        mUnk_2364 = 0;
     }
     func_0200bb40((struct Unk0200b91c *) &data_020aa7d4);
     func_0200bb40(&data_020aa7d4[1]);
-    if (a0->mUnk_278 != 0) {
+    if (mUnk_278 != 0) {
         return;
     }
     reg_G2_BG0OFS = 0;

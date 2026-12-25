@@ -46,7 +46,7 @@ static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
 void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     struct Unk020d6408G *a = (struct Unk020d6408G *) a1;
 
-    func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, (struct Unk02022d24Y_2 *) a1);
+    data_020b6468.func_02022d24((struct Unk02022d24Y_2 *) a1);
     mUnk_1f30 = a->mUnk_54;
     mUnk_1f34 = a->mUnk_50;
     func_ov002_020d6408(a, 0x1fffe0, 1);
@@ -108,7 +108,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             if (u == NULL) {
                 continue;
             }
-            CActor *p = (CActor *) func_02012934((struct Unk02012934B *) mUnk_237c, NULL, (s32) 1);
+            CActor *p = (CActor *) ((CActorManage *) mUnk_237c)->func_02012934(NULL, (s32) 1);
             ((struct Unkov002_0210ec20D *) p)->mUnk_7f4 = type;
             p->func_v9(u->mUnk_00 << 12, u->mUnk_02 << 12);
             p->func_02010668(r, 0);
@@ -141,7 +141,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
 
     for (s32 i = 0; i < m; i++) {
         if (a->mUnk_54 == data_020b874c.mUnk_f58[i].mUnk_00) {
-            CFieldTargetObject *p = func_ov002_020ed510(o, 26);
+            CFieldTargetObject *p = ((UnkStruct_020ed510B *) o)->func_ov002_020ed510(26);
             p->mUnk_08 = x;
             x++;
             p->func_02010668(r, 0);
@@ -151,7 +151,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             p->func_02010968(0);
             p->mUnk_148.mUnk_8a = 7;
             p->func_v32(d->mUnk_09, d->mUnk_0a, d->mUnk_0b, d->mUnk_0c);
-            func_ov002_020f7794(p, d->mUnk_19, d->mUnk_1a);
+            ((CFieldActor *) p)->func_ov002_020f7794(d->mUnk_19, d->mUnk_1a);
             s32 y1 = d->mUnk_18 << 12;
             s32 x1 = d->mUnk_17 << 12;
             p->mUnk_7cc.mUnk_00 = x1;

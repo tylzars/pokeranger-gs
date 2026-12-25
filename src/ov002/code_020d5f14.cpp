@@ -17,8 +17,6 @@ struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
 struct Unk020c15a8_25;
 struct CFieldContext;
-void func_02022d24(struct Unk02022d24Z_2 *a0, struct Unk02022d24Y_2 *a1);
-void func_ov002_020d8bd0(CFieldContext *a0);
 void func_ov002_02105cac(struct Unk020c15a8_25 *a0);
 
 struct Unk02056300_62 {
@@ -1016,7 +1014,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
     v3 = mUnk_22b8;
     if (v3 == 0xffff || !(conv020d5f14(v3) == conv020d5f14(p1->mUnk_72) && mUnk_21b8 == 0)) {
         if (func_v11(-1)->mUnk_83c < 0) {
-            func_ov002_020d8bd0(this);
+            func_ov002_020d8bd0();
             v7 = p1->mUnk_72;
             v8 = -1;
             switch (v7) {
@@ -1089,9 +1087,9 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
     if (p1->mUnk_72 == 1) {
         mUnk_128->mUnk_5e0.func_v7();
     } else {
-        func_ov002_020f6cf8(mUnk_128);
+        ((CFieldActor *) mUnk_128)->func_ov002_020f6cf8();
     }
-    func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, (struct Unk02022d24Y_2 *) p1);
+    data_020b6468.func_02022d24((struct Unk02022d24Y_2 *) p1);
     v20 = v1->mUnk_26;
     if (v20 >= 0) {
         data_020b617c.func_02021cd4(v20 + 0x30);

@@ -28,9 +28,3 @@ struct Unk02062474 {
     /* 25dc */ s32 mUnk_25dc;
     /* 25e0 */ u8 mUnk_25e0;
 };
-
-void func_ov026_020db554(CMultiPlayQuestSelectScene *a0);
-void func_ov026_020db858(CMultiPlayQuestSelectScene *a0, s32 a1);
-s32 func_ov026_020dbbc0(CMultiPlayQuestSelectScene *a0, s32 a1);
-void func_ov026_020dbc54(CMultiPlayQuestSelectScene *a0, s32 a1, s32 a2);
-void func_ov026_020dbcc0(CMultiPlayQuestSelectScene *a0, s32 a1, s32 a2);

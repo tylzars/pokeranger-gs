@@ -221,10 +221,10 @@ void func_ov030_020d06dc(CSignMemoContext *a0) {
     if (a0->mUnk_90 != 0) {
         return;
     }
-    func_ov030_020d0700((CSignMemoContext *) a0);
+    ((CSignMemoContext *) a0)->func_ov030_020d0700();
 }
 
-void func_ov030_020d0700(CSignMemoContext *a0) {
+void CSignMemoContext::func_ov030_020d0700() {
     struct Unk020aa7d4 *p;
     s32 n = 0;
     s32 y, x;

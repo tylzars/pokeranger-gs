@@ -181,7 +181,7 @@ void CCapturePichuSupport::func_v7() {
         switch (mUnk_1e4) {
             case 2:
             case 3:
-                func_ov003_020dbfcc(this);
+                func_ov003_020dbfcc();
                 break;
         }
     }
@@ -358,13 +358,13 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc8ac() {
     func_v12(&sp0, 0x8000);
 }
 
-void func_ov003_020dc90c(CCapturePichuSupportBigIcon *a0) {
+void CCapturePichuSupportBigIcon::func_ov003_020dc90c() {
     s32 v1;
 
-    v1 = a0->mUnk_1dc;
+    v1 = mUnk_1dc;
     if (!(v1 == 0 || v1 == 8 || v1 == 9)) {
-        ((CCapturePichuSupportBigIcon *) a0)->func_ov003_020dc8ac();
-        a0->mUnk_1dc = 9;
+        ((CCapturePichuSupportBigIcon *) this)->func_ov003_020dc8ac();
+        mUnk_1dc = 9;
     }
 }
 

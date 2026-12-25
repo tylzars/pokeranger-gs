@@ -158,6 +158,8 @@ public:
     virtual void func_v27();
     void func_02056f20(struct Unk02056f20B *a1);
     void func_02056fa4(Unk02056f20B *a1);
+    void func_02056a44();
+    s32 func_02050f2c();
 
     /* 26c */ struct Unk02056a44Y *mUnk_26c;
     /* 270 */ u8 mUnk_270;

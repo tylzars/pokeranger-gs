@@ -24,6 +24,7 @@ void func_02002150(struct Unk02002150Z *a0);
 
 struct Unkov002_020f83c4B;
 struct Unkov002_020f83c4C;
+class CFieldCompanionState;
 class CBinaryFileBase {
 public:
     CBinaryFileBase();
@@ -160,6 +161,9 @@ public:
         mUnk_7c4 = a1;
         mUnk_7c8 = a1;
     }
+    void func_ov002_020f6cf8();
+    void func_ov002_020f7794(s32 a1, s32 a2);
+    void func_ov002_02106004();
 
     /* 1d8 */ CActorIcon mUnk_1d8;
     /* 5b0 */ UnkStruct_02051784 *mUnk_5b0[4];
@@ -418,6 +422,8 @@ public:
     virtual void func_v39();
     void func_ov002_020f9d0c(s32 b, s32 c, s32 d, s32 e);
     void func_ov002_020fa110();
+    s32 func_ov002_020f9f84();
+    void func_ov002_020fb074();
 
     /* 07f4 */ s32 mUnk_7f4;
     /* 07f8 */ s32 mUnk_7f8;
@@ -462,6 +468,9 @@ public:
     virtual void func_v7();
     virtual void func_v8();
     virtual void func_v9();
+    void func_ov002_021065e8();
+    void func_ov002_02106654(s32 a1);
+    void func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -670,6 +679,10 @@ struct Unk020d6408J {
 struct UnkStruct_020ea1a0 {
     UnkStruct_020ea1a0();
     ~UnkStruct_020ea1a0();
+    void func_ov002_020ea29c(CFieldPlayer *a1, CFieldCompanionState *a2);
+    void func_ov002_020ea354();
+    void func_ov002_020ea670();
+    s32 func_ov002_020ea714(CFieldCompanionState *a1);
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ u8 mUnk_04[0x20];
@@ -725,6 +738,8 @@ struct UnkStruct_0203f8b4 {
 struct UnkStruct_02105938 {
     UnkStruct_02105938();
     ~UnkStruct_02105938();
+    void func_ov002_02105938(s32 a1);
+    void func_ov002_02105978();
 
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -735,6 +750,7 @@ struct CPlayerGauge;
 struct UnkStruct_02105a74 {
     void func_ov002_02105abc();
     void func_ov002_02105b14();
+    s32 func_ov002_02105a74(s32 a1);
 
     /* 00 */ CScriptData mUnk_00;
     /* 18 */ u8 pad_18[0x124];
@@ -778,6 +794,7 @@ struct UnkStruct_020f6224 {
     ~UnkStruct_020f6224() {
         func_02002150((struct Unk02002150Z *) &mUnk_0c);
     }
+    void func_ov002_020f6248();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -816,6 +833,7 @@ struct UnkStruct_020ed510B : public CFieldActorManage {
     void func_ov002_020ed6c0(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
     void func_ov002_020ed750(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
     CFieldTargetObject *func_ov002_020ecf5c(s32 a1);
+    CFieldTargetObject *func_ov002_020ed510(s32 a1);
 
     /* 14 */ s32 mUnk_14;
 };
@@ -1000,6 +1018,12 @@ public:
     s32 func_ov002_020da304();
     void func_ov002_0210dc4c(UnkStruct_020422a4 *a1);
     void func_ov002_020da430();
+    void func_ov002_020d832c(s32 a1);
+    void func_ov002_020d8bd0();
+    s32 func_ov002_020d9ef4();
+    void func_ov002_020da5d4();
+    void func_ov002_020d5170(s32 a1);
+    void func_ov002_020d7ed8(s32 a1);
 
     /* 0004 */ struct Unk020d6408G mUnk_04;
     /* 00b0 */ struct UnkStruct_020d3894 mUnk_b0;

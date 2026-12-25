@@ -36,6 +36,9 @@ public:
     void func_020500b8(s32 a1);
     void func_02050310(s32 a1);
     void func_02050568(s32 a1);
+    void func_02050204(s32 a1);
+    void func_0205045c(s32 a1);
+    void func_020506b4(s32 a1);
 
     /* 004 */ CActor mUnk_04[2];
     /* 3ac */ s32 mUnk_3ac;

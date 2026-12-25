@@ -35,6 +35,7 @@ public:
     virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020f9aec(CCaptureContext *a1);
     void func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1);
+    void func_ov003_020f99f0(CCaptureContext *a1);
 
     /* 28 */ CActorDataManage mUnk_28;
     /* 60 */ s32 mUnk_60;
@@ -87,4 +88,3 @@ s32 func_ov003_020f928c(struct Unkov003_020f8eacT *a0);
 struct Unk0200b874 *func_ov003_020f9294(struct Unkov003_020f8eacT *a0, s32 a1);
 void func_ov003_020f92a4(struct Unkov003_020f92a4 *a0, s32 a1, s32 a2);
 s32 func_ov003_020f9330(struct Unkov003_020f8eacT *a0);
-void func_ov003_020f99f0(CCaptureBeforeState *a0, CCaptureContext *a1);

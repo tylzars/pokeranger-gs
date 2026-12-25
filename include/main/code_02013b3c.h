@@ -583,6 +583,7 @@ public:
     }
     void func_02016e8c(s32 a1, s32 a2);
     void func_02016ed0(s32 a1, s32 a2);
+    void func_02017d5c();
 
     /* 0000 */ u8 pad_00[0x274];
     /* 0274 */ s32 mUnk_274;

@@ -768,7 +768,7 @@ void CCapturePlayer::func_ov003_020dfc9c() {
     CActor *v1;
     CActor *v2;
 
-    func_ov003_020e2d90((struct Unkov003_020e2d90 *) this, 0x166);
+    func_ov003_020e2d90(0x166);
     mUnk_33bc.func_02010668(func_0200e61c((struct Unkov003_0211e4dc_70 *) (&data_ov003_0211e4dc), 0x18fd, 0xf, 0x45),
                             0);
     v1 = &mUnk_33bc;
@@ -953,8 +953,7 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
         u32 v8 = v.mUnk_00_12;
         s32 v9 = func_0202272c((struct Unk0202272c *) &data_020bd4c0);
         for (long v10 = 0; v10 < v9; v10++) {
-            struct Unkov003_0205f578_13 *v11 =
-                (struct Unkov003_0205f578_13 *) ((UnkStruct_020bd4c0 *) &data_020bd4c0)->func_0205f578(v10);
+            struct Unkov003_0205f578_13 *v11 = (struct Unkov003_0205f578_13 *) data_020bd4c0.func_0205f578(v10);
             if (v11->mUnk_00 == a1) {
                 u16 v12 = v6;
                 if (((struct Unkov003_020df8ec_13 *) func_ov003_020df8ec())->mUnk_1d != 0) {
@@ -1344,14 +1343,14 @@ s32 CCapturePlayer::func_v16() {
             }
             self->mUnk_1f = -1;
             ((CPlayerGauge *) self->mUnk_44bc)->func_0205add8(2);
-            func_ov003_020e2d90((struct Unkov003_020e2d90 *) self, 0x172);
+            ((CCapturePlayer *) self)->func_ov003_020e2d90(0x172);
             func_ov003_020ed968((s32) (((struct Unkov003_020e02a8U * (*) (...)) func_ov003_020e0518)(self)));
             v7 = self->mUnk_44bc;
             v7->func_ov002_020d4140_inline2();
             self->mUnk_272c = 1;
         } else {
             ((CPlayerGauge *) self->mUnk_44bc)->func_0205add8(2);
-            func_ov003_020e2d90((struct Unkov003_020e2d90 *) self, 0x172);
+            ((CCapturePlayer *) self)->func_ov003_020e2d90(0x172);
             sp0.mUnk_00 = self->mUnk_158;
             sp0.mUnk_01 = 0x86;
             sp0.mUnk_04 = 0;
@@ -1364,7 +1363,7 @@ s32 CCapturePlayer::func_v16() {
     if (v2 != -1) {
         return 0;
     }
-    func_ov003_020e2d90((struct Unkov003_020e2d90 *) self, 0x16e);
+    ((CCapturePlayer *) self)->func_ov003_020e2d90(0x16e);
     return 1;
 }
 

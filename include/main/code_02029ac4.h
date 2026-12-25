@@ -23,6 +23,10 @@ struct Unk0202a830;
 struct Unkov003_02102004;
 struct Unkov003_02102248;
 
+struct Unkov003_020f360cV;
+struct Unkov003_020f360cZ;
+class CCapturePokemonState;
+struct Unkov003_0210f230_3;
 struct Unk0202a30cZ {
     /* 000 */ s32 pad_00[166];
     /* 298 */ u8 mUnk_298[0x14];
@@ -69,6 +73,7 @@ public:
     virtual void func_v19();
     virtual void func_v20();
     virtual void func_v27(s32 a1);
+    void func_0202a830(struct Unk0202a830 *a1, struct Unk0202a830W *a2);
 
     /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
@@ -114,6 +119,10 @@ public:
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
     void func_ov003_0210f1c0();
+    struct Unkov003_020f360cV *func_ov003_020f360c(struct Unkov003_020f360cZ *a1, CCapturePokemonState *a2);
+    void func_ov003_0210ef20();
+    void func_ov003_0210f150();
+    struct Unkov003_0210f230_3 *func_ov003_0210eee4();
 
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -160,9 +169,7 @@ void func_0202a1c0(struct Unk0202a34c *a0, struct Unk0200e61cZ *a1);
 void func_0202a1d0(struct Unk0202a34c *a0, s32 a1);
 void func_0202a23c(struct Unk0202a34c *a0, s32 a1);
 void func_0202a290(struct Unk0202a34c *a0, s32 a1);
-void func_0202a2e0(struct Unk0202a34c *a0, s32 a1);
 struct Unk01ff8050B **func_0202a30c(struct Unk0202a30cZ *a0);
-s32 func_0202a34c(UnkStruct_02029a00 *a0, s32 a1, s32 a2);
 
 struct Unk0202b27cY;
 struct Unk0202b27cZ;
@@ -313,6 +320,7 @@ public:
     virtual void func_v9();
     virtual void func_v19();
     virtual void func_v20();
+    void func_0202ab78(struct Unk0202ab18 *a1);
 
     /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
@@ -369,7 +377,6 @@ struct Unk0202b048 {
     /* 234 */ struct Unk0202b048A mUnk_234[48];
 };
 
-void func_0202a830(CEnvEffectFlyBoost *a0, struct Unk0202a830 *a1, struct Unk0202a830W *a2);
 void func_0202a97c(CEnvEffectFlyBoost *a0, s32 a1);
 void func_0202b048(struct Unk0202b048 *a0);
 void func_0202ab18(struct Unk02029298 *a0, struct Unk0202ab18 *a1);

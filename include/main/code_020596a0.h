@@ -5,6 +5,7 @@
 
 struct UnkStruct_020dad98;
 
+struct Unk0205ac44;
 class UnkStruct_020596a0B {
 public:
     virtual ~UnkStruct_020596a0B();
@@ -104,6 +105,12 @@ struct CPlayerGauge {
     s32 func_0205a7c0(s32 a1);
     s32 func_0205adb4(s32 a1, s32 a2, s32 a3);
     void func_0205add8(s32 a1);
+    void func_0205a828(s32 a1);
+    void func_02058878();
+    void func_02058928();
+    void func_020589a4();
+    BOOL func_02058ddc();
+    s32 func_0205ac44(struct Unk0205ac44 *a1, s32 a2);
 
     /* 0004 */ void *mUnk_04;
     /* 0008 */ s32 mUnk_08[3];

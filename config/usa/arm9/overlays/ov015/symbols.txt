@@ -9,7 +9,7 @@ _ZN11CQuestScene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d0f68
 _ZN11CQuestScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d0f78
 _ZN11CQuestScene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d0f7c
 _ZN11CQuestScene19func_ov015_020d0f8cEv kind:function(arm,size=0x3c) addr:0x020d0f8c
-_Z19func_ov015_020d0fc8P11CQuestScene kind:function(arm,size=0x64) addr:0x020d0fc8
+_ZN11CQuestScene19func_ov015_020d0fc8Ev kind:function(arm,size=0x64) addr:0x020d0fc8
 _Z19func_ov015_020d102cP18Unkov015_020d102cZii kind:function(arm,size=0x118) addr:0x020d102c
 _ZN11CQuestScene19func_ov015_020d1144Ev kind:function(arm,size=0x54) addr:0x020d1144
 _Z19func_ov015_020d1198P18Unkov015_020d1198Yi kind:function(arm,size=0x1e8) addr:0x020d1198
@@ -17,9 +17,9 @@ _ZN11CQuestScene19func_ov015_020d1380Ei kind:function(arm,size=0x30) addr:0x020d
 _ZN11CQuestScene19func_ov015_020d13b0Ei kind:function(arm,size=0x2c) addr:0x020d13b0
 _ZN11CQuestScene19func_ov015_020d13dcEv kind:function(arm,size=0x80) addr:0x020d13dc
 _ZN11CQuestScene19func_ov015_020d145cEi kind:function(arm,size=0x19c) addr:0x020d145c
-_Z19func_ov015_020d15f8P11CQuestScene kind:function(arm,size=0xec) addr:0x020d15f8
+_ZN11CQuestScene19func_ov015_020d15f8Ev kind:function(arm,size=0xec) addr:0x020d15f8
 _ZN11CQuestScene19func_ov015_020d16e4Ev kind:function(arm,size=0x11c) addr:0x020d16e4
-_Z19func_ov015_020d1800P11CQuestScene kind:function(arm,size=0x2c8) addr:0x020d1800
+_ZN11CQuestScene19func_ov015_020d1800Ev kind:function(arm,size=0x2c8) addr:0x020d1800
 _ZTI11CQuestScene kind:data(any) addr:0x020d1ae0
 data_ov015_020d1aec kind:data(any) addr:0x020d1aec
 _ZTS11CQuestScene kind:data(any) addr:0x020d1afc

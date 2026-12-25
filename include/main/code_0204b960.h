@@ -190,6 +190,7 @@ public:
     void func_0204df28();
     s32 func_0204e0f8(s32 a1);
     void func_0204d88c(s32 a1, s32 a2, s32 a3);
+    void func_0204d800(s32 a1, s32 a2, s32 a3);
 
     /* 004 */ UnkStruct_020422a4 *mUnk_04;
     /* 008 */ struct Unk0201a5f8 *mUnk_08;

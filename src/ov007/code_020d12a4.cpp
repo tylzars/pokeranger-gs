@@ -37,7 +37,7 @@ s32 func_02020bbc(...);
 s32 func_02020bc8(...);
 s32 func_02020bd4(...);
 
-s32 func_ov007_020d12a4(CSignScene *p0) {
+s32 CSignScene::func_ov007_020d12a4() {
     CTouchPanel *v1;
     UnkStruct_020b617c *v2;
     s32 v3;
@@ -51,16 +51,16 @@ s32 func_ov007_020d12a4(CSignScene *p0) {
 
     v1 = (CTouchPanel *) func_02001d9c((s32) &data_020aa19c);
     v2 = &data_020b617c;
-    if (p0->mUnk_5900 == 1) {
-        v3 = p0->mUnk_591c;
+    if (mUnk_5900 == 1) {
+        v3 = mUnk_591c;
         if (v3 != 1 && v3 != 2 && v3 != 5) {
             if ((u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 2) != 0) {
-                p0->mUnk_5a44 = 1;
-                v4 = p0->mUnk_5a40;
-                v4->func_v5(1 << p0->mUnk_5a44, 0);
+                mUnk_5a44 = 1;
+                v4 = mUnk_5a40;
+                v4->func_v5(1 << mUnk_5a44, 0);
                 v2->func_0202208c(0xe7);
-                p0->mUnk_5900 = 3;
-                p0->mUnk_5904 = 0x1e;
+                mUnk_5900 = 3;
+                mUnk_5904 = 0x1e;
                 v2->func_02021c30(0x1e);
                 v2->func_020220ac(0xf3, 0);
                 v2->func_020220ac(0xed, 0);
@@ -72,12 +72,12 @@ s32 func_ov007_020d12a4(CSignScene *p0) {
                 v5 = v1->mUnk_04;
                 v6 = v1->mUnk_06;
                 if (v5 >= 0xe4 && v5 <= 0x100 && v6 >= 0 && v6 <= 0x1c) {
-                    p0->mUnk_5a44 = 1;
-                    v7 = p0->mUnk_5a40;
-                    v7->func_v5(1 << p0->mUnk_5a44, 0);
+                    mUnk_5a44 = 1;
+                    v7 = mUnk_5a40;
+                    v7->func_v5(1 << mUnk_5a44, 0);
                     v2->func_0202208c(0xe7);
-                    p0->mUnk_5900 = 3;
-                    p0->mUnk_5904 = 0x1e;
+                    mUnk_5900 = 3;
+                    mUnk_5904 = 0x1e;
                     v2->func_02021c30(0x1e);
                     v2->func_020220ac(0xf3, 0);
                     v2->func_020220ac(0xed, 0);
@@ -91,17 +91,17 @@ s32 func_ov007_020d12a4(CSignScene *p0) {
             v8 = v1->mUnk_04;
             v9 = v1->mUnk_06;
             if (v8 >= 0 && v8 <= 0x1c && v9 >= 0 && v9 <= 0x1c) {
-                p0->mUnk_5a4c = 1;
-                v10 = p0->mUnk_5a48;
-                v10->func_v5(1 << p0->mUnk_5a4c, 0);
+                mUnk_5a4c = 1;
+                v10 = mUnk_5a48;
+                v10->func_v5(1 << mUnk_5a4c, 0);
                 v2->func_0202208c(0xe6);
-                p0->mUnk_5900 = 3;
-                p0->mUnk_5904 = 0x1e;
+                mUnk_5900 = 3;
+                mUnk_5904 = 0x1e;
                 v2->func_020220ac(0xf3, 0);
                 v2->func_020220ac(0xed, 0);
                 data_020b61b0.func_02022538(0, 0x1e, 1);
                 data_020b61b0.func_02022538(1, 0x1e, 1);
-                p0->mUnk_58f4 = 1;
+                mUnk_58f4 = 1;
                 return -2;
             }
         }
@@ -188,7 +188,7 @@ void CSignScene::func_v3() {
     v1->func_v3();
     func_02020b80((Unk02020b80_2 *) &mUnk_10);
     func_020182e8((u8 *) &mUnk_3558);
-    func_0201dd18((Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
     data_020b7b38.func_02041d28();
     data_020ab4a0.func_0200cf7c();
     func_0200d018((Unk0200ce64 *) (&data_020ab4a0));
@@ -296,7 +296,7 @@ void func_ov007_020d1ab4(CSignScene *p0) {
     p0->mUnk_5a1c = func_ov007_020d1d9c((s32) p0, (s32) sp0.mUnk_00.mUnk_00[1], (s32) -1);
     p0->mUnk_5a20 = func_ov007_020d1d9c((s32) p0, (s32) sp0.mUnk_00.mUnk_00[2], (s32) -1);
     p0->mUnk_5a3c = 0;
-    v3 = (CActor *) func_02012934((Unk02012934B *) &p0->mUnk_5a24, 0, 1);
+    v3 = (CActor *) ((CActorManage *) &p0->mUnk_5a24)->func_02012934(0, 1);
     if (v3) {
         v3->func_02010668(p0->mUnk_5a18, 0);
         v3->func_v5(1 << p0->mUnk_5a3c, 0);
@@ -311,7 +311,7 @@ void func_ov007_020d1ab4(CSignScene *p0) {
     p0->mUnk_5a54 = 0;
     p0->mUnk_5a50 = 0;
     p0->mUnk_5a44 = 0;
-    v4 = (CActor *) func_02012934((Unk02012934B *) &p0->mUnk_5a24, 0, 1);
+    v4 = (CActor *) ((CActorManage *) &p0->mUnk_5a24)->func_02012934(0, 1);
     if (v4) {
         v4->func_02010668(p0->mUnk_5a1c, 0);
         v4->func_v5(1 << p0->mUnk_5a44, 0);
@@ -326,7 +326,7 @@ void func_ov007_020d1ab4(CSignScene *p0) {
     }
     p0->mUnk_5a40 = v4;
     p0->mUnk_5a4c = 0;
-    v5 = (CActor *) func_02012934((Unk02012934B *) &p0->mUnk_5a24, 0, 1);
+    v5 = (CActor *) ((CActorManage *) &p0->mUnk_5a24)->func_02012934(0, 1);
     if (v5) {
         v5->func_02010668(p0->mUnk_5a20, 0);
         v5->func_v5(1 << p0->mUnk_5a4c, 0);
@@ -343,12 +343,12 @@ struct Unk02010668 *func_ov007_020d1d9c(s32 a0, s32 a1, s32 a2) {
     return func_0200e724((Unk0200e724Z *) &((CSignScene *) a0)->mUnk_59e0, a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
 }
 
-void func_ov007_020d1dd8(CSignScene *p0) {
+void CSignScene::func_ov007_020d1dd8() {
     struct Unkov007_020d1898Y sp14;
 
-    s32 v1 = p0->mUnk_5a68;
-    s32 v2 = v1 * 0xa8 / p0->mUnk_5a60;
-    p0->mUnk_5a64 = v1;
+    s32 v1 = mUnk_5a68;
+    s32 v2 = v1 * 0xa8 / mUnk_5a60;
+    mUnk_5a64 = v1;
     sp14.mUnk_00 = 0x1000;
     sp14.mUnk_0c = 0x1000;
     sp14.mUnk_04 = 0;
@@ -363,6 +363,6 @@ void func_ov007_020d1dd8(CSignScene *p0) {
             v4 = v2;
             v2 = 0;
         }
-        ((CSignScene *) p0)->func_ov007_020d238c(0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
+        ((CSignScene *) this)->func_ov007_020d238c(0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
     }
 }

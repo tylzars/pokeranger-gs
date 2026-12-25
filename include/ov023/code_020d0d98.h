@@ -96,6 +96,7 @@ public:
     void func_ov023_020d09d8();
     void func_ov023_020d0b34(s32 a1, s32 a2);
     void func_ov023_020d0ca8();
+    s32 func_ov023_020d0f40(s32 a1);
 
     /* 0004 */ struct Unk0200d080 mUnk_04;
     /* 0018 */ CWaterPlayer mUnk_18;
@@ -369,7 +370,6 @@ s8 *func_ov023_020d0e74(s32 a0);
 void func_ov023_020d0e80(s32 a0);
 void func_ov023_020d0e9c(struct Unkov023_020d0e9cZ *a0);
 void func_ov023_020d0eec(struct Unkov023_020d0eecZ *a0);
-s32 func_ov023_020d0f40(CWaterContext *a0, s32 a1);
 void func_ov023_020d0fbc(struct Unkov023_020d0fbc *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d0ff8(struct Unkov023_020d0ff8 *a0);
 void func_ov023_020d1108(struct Unkov023_020d1108 *a0, s32 a1, s32 a2, s32 a3, s32 a4);

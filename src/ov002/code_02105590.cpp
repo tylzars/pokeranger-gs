@@ -225,25 +225,24 @@ UnkStruct_02105938::UnkStruct_02105938() {
 }
 
 UnkStruct_02105938::~UnkStruct_02105938() {
-    func_ov002_02105978(this);
+    func_ov002_02105978();
 }
 
-void func_ov002_02105938(struct UnkStruct_02105938 *a0, s32 a1) {
-    func_ov002_02105978(a0);
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 =
-        (s32) func_02094f20(a1, 0x4c, 8, (s32(*)(...)) func_ov002_02105514, (s32(*)(...)) func_ov002_0210557c);
+void UnkStruct_02105938::func_ov002_02105938(s32 a1) {
+    func_ov002_02105978();
+    mUnk_00 = a1;
+    mUnk_04 = (s32) func_02094f20(a1, 0x4c, 8, (s32(*)(...)) func_ov002_02105514, (s32(*)(...)) func_ov002_0210557c);
 }
 
-void func_ov002_02105978(UnkStruct_02105938 *a0) {
+void UnkStruct_02105938::func_ov002_02105978() {
     s32 v1;
 
-    v1 = a0->mUnk_04;
+    v1 = mUnk_04;
     if (v1 != 0) {
         __cxa_vec_delete((void *) v1, 0x4c, 8, (void (*)(void *)) func_ov002_0210557c);
-        a0->mUnk_04 = 0;
+        mUnk_04 = 0;
     }
-    a0->mUnk_00 = 0;
+    mUnk_00 = 0;
 }
 
 struct Unkov002_021059b4 {
@@ -278,11 +277,11 @@ s32 func_ov002_02105a28(struct Unkov002_02105a28 *a0, s32 a1, s32 a2, s32 a3, s3
 
 typedef s32 (*FN)(...);
 
-s32 func_ov002_02105a74(struct UnkStruct_02105a74 *a0, s32 a1) {
+s32 UnkStruct_02105a74::func_ov002_02105a74(s32 a1) {
     CBinaryFileLoadManage *v1;
 
     v1 = *(CBinaryFileLoadManage **) &data_020aa2d4;
-    v1->func_v0(a0, a1, 0, 0);
+    v1->func_v0(this, a1, 0, 0);
     return 1;
 }
 
@@ -755,11 +754,11 @@ void CFieldNpc::func_v4() {
     mUnk_81c.mUnk_04 = this;
 }
 
-void func_ov002_02106004(CFieldActor *a0) {
+void CFieldActor::func_ov002_02106004() {
     CFieldNpc *v2;
 
-    v2 = (CFieldNpc *) a0;
-    v2->mUnk_81c.mUnk_04 = a0;
+    v2 = (CFieldNpc *) this;
+    v2->mUnk_81c.mUnk_04 = this;
     v2->mUnk_824 = -0x8000;
     v2->mUnk_828 = -0x8000;
     v2->mUnk_82c = 0x10000;

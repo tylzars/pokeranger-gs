@@ -52,6 +52,7 @@ public:
     virtual void func_v5(struct Unk01ff8050B **a1);
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
+    s32 func_02012de8(s32 a1);
 
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 pad_18[0x8];
@@ -110,6 +111,8 @@ public:
     void func_ov002_020e2fb0();
     void func_ov002_020de3e8();
     s32 func_ov002_020de4b8();
+    void func_ov002_020deab0(s32 a1, s32 a2);
+    s32 func_ov002_020deb68();
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ void *mUnk_08;
@@ -196,7 +199,6 @@ void func_ov002_020d85e8(struct Unkov002_020d85e8Z *a0, s32 a1);
 void func_ov002_020d8744(struct Unkov002_020d8744Z *a0);
 void func_ov002_020d8794(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020d87d4(Unkov002_020d87d4X *a0);
-void func_ov002_020d8bd0(CFieldContext *a0);
 void func_ov002_020d8830(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020d8870(Unkov002_020d8870X *a0);
 s32 func_ov002_020d8a9c(struct Unkov002_020d8a9cZ *a0, struct Unkov002_020d8a9cY *a1, s32 a2, s32 a3, s32 a4);

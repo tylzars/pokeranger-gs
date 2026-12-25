@@ -15,6 +15,7 @@ struct Unkov002_02115ffc;
 struct Unkov002_021160d8;
 
 struct Unkov002_02115b1c_3;
+class CFieldContext;
 struct Unkov002_02115a64B {
     /* 0 */ u8 pad_00[0x1];
 };
@@ -30,6 +31,12 @@ public:
     void func_ov002_02116240(s32 a1);
     s32 func_ov002_02116294(Unk020031ac a1, s32 a2, s32 a3);
     s32 func_ov002_0211635c(struct Unkov002_02115b1c_3 *a1);
+    s32 func_ov002_02115d40(CFieldContext *a1, UnkStruct_020422a4 *a2);
+    s32 func_ov002_02115e64(CFieldContext *a1, UnkStruct_020422a4 *a2);
+    s32 func_ov002_02115f34(void *a1, UnkStruct_020422a4 *a2);
+    s32 func_ov002_02115fa8(CFieldContext *a1);
+    s32 func_ov002_02115ffc(struct Unkov002_02115ffc *a1, UnkStruct_020422a4 *a2);
+    s32 func_ov002_02115b1c(void *a1x, void *a2);
 
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;
@@ -140,9 +147,3 @@ struct Unkov002_02115a64B_2 {
 extern s32 data_020b98c8;
 
 s32 func_ov002_02115970(s32 a0);
-s32 func_ov002_02115b1c(void *a0, void *a1, void *a2);
-s32 func_ov002_02115d40(CCommuWaitingRoomState *a0, CFieldContext *a1, UnkStruct_020422a4 *a2);
-s32 func_ov002_02115e64(CCommuWaitingRoomState *a0, CFieldContext *a1, UnkStruct_020422a4 *a2);
-s32 func_ov002_02115f34(CCommuWaitingRoomState *a0, void *a1, UnkStruct_020422a4 *a2);
-s32 func_ov002_02115fa8(CCommuWaitingRoomState *a0, CFieldContext *a1);
-s32 func_ov002_02115ffc(CCommuWaitingRoomState *a0, struct Unkov002_02115ffc *a1, UnkStruct_020422a4 *a2);

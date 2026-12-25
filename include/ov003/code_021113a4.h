@@ -44,6 +44,8 @@ public:
     virtual ~CSkyShotObjectManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
+    void func_ov003_02112084(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void func_ov003_02112160(s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
     /* 014 */ u8 pad_14[0x4];
     /* 018 */ UnkStruct_02112084 mUnk_18[8];
@@ -242,7 +244,6 @@ void func_ov003_02111ac8(struct Unkov003_0210a16c_6 *a0);
 void func_ov003_02111b78(struct Unkov003_0210a16c *a0, s32 a1, s32 a2);
 void func_ov003_02111bb8(struct Unkov003_0210a16c *a0);
 s32 func_ov003_02111d68(struct Unkov003_02111d68Z *a0);
-s32 func_ov003_02111650(CSkyEnemyObject *a0);
 void func_ov003_0211175c(struct Unkov003_0210a16c_6 *a0);
 Unkov003_02111e08B *func_ov003_02111e08(struct Unkov003_02111e08 *a0);
 struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Unk020031ac a1, Unk020031ac a2, s32 a3,

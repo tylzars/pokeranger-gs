@@ -41,6 +41,5 @@ struct Unkov003_020e16d0W {
 
 void func_ov003_020e12f8(struct Unkov003_020dd790 *a0);
 s32 func_ov003_020e13e4(struct Unkov003_020e13e4_2 *a0);
-s32 func_ov003_020e16d0(struct Unkov003_020dd790 *a0);
 s32 func_ov003_020e1a78(struct Unkov003_020e1a78 *a0, struct Unk02003a90_2 *a1);
 s32 func_ov003_020e1b34(struct Unkov003_020e1a78 *a0);

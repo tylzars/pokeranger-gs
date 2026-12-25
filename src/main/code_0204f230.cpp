@@ -190,11 +190,11 @@ void CActorIcon::func_v0(s32 a1) {
             break;
         default:
             if (v4 >= 0x64 && v4 < 0xc8) {
-                func_02050204(this, a1);
+                func_02050204(a1);
             } else if (v4 >= 0xc8 && v4 < 0x12c) {
-                func_0205045c(this, a1);
+                func_0205045c(a1);
             } else if (v4 >= 0x12c) {
-                func_020506b4(this, a1);
+                func_020506b4(a1);
             }
             break;
     }

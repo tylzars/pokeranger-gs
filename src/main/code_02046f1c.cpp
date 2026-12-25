@@ -125,7 +125,7 @@ void func_02046f1c(s32 a0, CMultiPlayQuestResultScene *a1) {
             }
         }
     }
-    func_ov026_020e0f8c(a1, names);
+    ((CMultiPlayQuestResultScene *) a1)->func_ov026_020e0f8c(names);
     for (; n < 8; n++) {
         scores.mUnk_00[n].mUnk_00 = -1;
         scores.mUnk_00[n].mUnk_04 = 0;
@@ -146,8 +146,8 @@ s32 func_02047264(s32 a0, s32 a1) {
         return 0;
     }
     v2 = v1->vfunc_44();
-    func_ov026_020e3774((CMultiPlayTradeScene *) a1, v2, v1->vfunc_74());
-    func_ov026_020e5b24((CMultiPlayTradeScene *) a1);
+    ((CMultiPlayTradeScene *) a1)->func_ov026_020e3774(v2, v1->vfunc_74());
+    ((CMultiPlayTradeScene *) a1)->func_ov026_020e5b24();
     return 1;
 }
 
@@ -191,15 +191,14 @@ void func_020472ec(class CCommuScene *a0) {
     }
     if (v2 >= 0) {
         if ((u32) v2 <= 1) {
-            func_02064f40((struct Unk020c1c74 *) &data_020c1c74, ((s16 *) &data_020b96f8)[v2]);
+            data_020c1c74.func_02064f40(((s16 *) &data_020b96f8)[v2]);
         }
         v3 = 0;
         v4 = data_020b99f4.mUnk_04;
         if (((struct Unk020472ecW *) &data_020b9718)[v4->vfunc_74()].mUnk_00 > 0) {
             do {
                 v5 = data_020b99f4.mUnk_04;
-                func_02064f40((struct Unk020c1c74 *) &data_020c1c74,
-                              data_020b874c.mUnk_fb4[v5->vfunc_74()].mUnk_00[v3]);
+                data_020c1c74.func_02064f40(data_020b874c.mUnk_fb4[v5->vfunc_74()].mUnk_00[v3]);
                 v6 = data_020b99f4.mUnk_04;
                 v3++;
             } while (v3 < data_020b874c.mUnk_fb4[v6->vfunc_74()].mUnk_18);

@@ -178,4 +178,3 @@ struct Unkov003_020d5610;
 void func_ov003_020d5610(struct Unkov003_020d5610 *a0);
 void func_ov003_020d5830(struct Unkov003_020d5830_2 *a0);
 void func_ov003_020d5860(struct Unkov003_020d5860 *a0, s32 a1);
-void func_ov003_020d5ca0(CCaptureUpper *a0);

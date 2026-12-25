@@ -1524,7 +1524,7 @@ void func_ov003_02116a60(CSkyCapturePlayer *a0) {
     if (data_020b61b0.func_02022610(0) == 0) {
         return;
     }
-    func_020224f0(&data_020b61b0, 0, 1, 0);
+    data_020b61b0.func_020224f0(0, 1, 0);
 }
 
 CSkyCapturePlayer::~CSkyCapturePlayer() {}
@@ -1586,7 +1586,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
             from.mUnk_04 += 0x18000;
             ((UnkStruct_020287f4 *) (((struct Unk020b6468_4 *) &data_020b6468)))
                 ->func_02025dfc(0xf2, v4, (void *) &from);
-            ((UnkStruct_020287f4 *) (((struct Unk020b6468_4 *) &data_020b6468)))->func_02025e2c(0xf2, v4, 0x800);
+            data_020b6468.func_02025e2c(0xf2, v4, 0x800);
         }
         v7 = mUnk_3ffc + 1;
         mUnk_3ffc = v7;

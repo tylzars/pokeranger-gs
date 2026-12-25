@@ -52,7 +52,7 @@ void func_ov023_020d33a0(CWaterEnemyObjectManage *a0) {
     v1 = 4;
     v2 = 0;
     while (v2 < a0->mUnk_04) {
-        v3 = (struct Unkov023_020d33a0X *) func_02012934((struct Unk02012934B *) a0, 0, 1);
+        v3 = (struct Unkov023_020d33a0X *) ((CActorManage *) a0)->func_02012934(0, 1);
         ((CActor *) v3)->func_v7();
         v3->mUnk_08 = v2 | 0x10000000;
         v3->mUnk_1d2 = v1;
@@ -125,7 +125,7 @@ static inline s32 func_ov023_020d37d4_inline(s32 a0) {
     return (a0 & 0x10) != 0;
 }
 
-void func_ov023_020d395c(CWaterEnemyObject *a0) {
+void CWaterEnemyObject::func_ov023_020d395c() {
     s32 v1;
     Unk020031ac *v2;
     s32 v3;
@@ -133,20 +133,20 @@ void func_ov023_020d395c(CWaterEnemyObject *a0) {
     s32 v5;
     s32 v6;
 
-    v1 = a0->mUnk_1f4;
+    v1 = mUnk_1f4;
     if (v1 == 0) {
-        a0->mUnk_1d4 = 1;
+        mUnk_1d4 = 1;
         return;
     }
-    a0->mUnk_1f4 = v1 - 1;
-    Unk020031ac p = *a0->func_v11();
-    p.mUnk_00 += a0->mUnk_1f0;
-    a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14 = p.mUnk_00;
-    a0->mUnk_b0.mUnk_18 = p.mUnk_04;
+    mUnk_1f4 = v1 - 1;
+    Unk020031ac p = *func_v11();
+    p.mUnk_00 += mUnk_1f0;
+    mUnk_b0.mUnk_00 = 1;
+    mUnk_b0.mUnk_14 = p.mUnk_00;
+    mUnk_b0.mUnk_18 = p.mUnk_04;
 }
 
-void func_ov023_020d39c4(CWaterEnemyObject *a0) {
+void CWaterEnemyObject::func_ov023_020d39c4() {
     s32 v9;
     s32 v8;
     s32 v7;
@@ -155,30 +155,30 @@ void func_ov023_020d39c4(CWaterEnemyObject *a0) {
     s32 v2;
     Unk020031ac *v1;
 
-    v1 = a0->func_v11();
-    v2 = a0->mUnk_1f0;
+    v1 = func_v11();
+    v2 = mUnk_1f0;
     struct Unk020031ac w = *(struct Unk020031ac *) v1;
     v5 = v2;
-    if ((a0->mUnk_1d8 & 0x80000000) != 0) {
+    if ((mUnk_1d8 & 0x80000000) != 0) {
         v5 = v2 + (v2 >> 1);
     }
     v6 = w.mUnk_00 + v5;
     w.mUnk_00 = v6;
-    v7 = a0->mUnk_1f8;
+    v7 = mUnk_1f8;
     if (v2 < 0) {
         if (v6 <= v7) {
             w.mUnk_00 = v7;
-            a0->mUnk_1d4 = 1;
+            mUnk_1d4 = 1;
         }
     } else if (v6 >= v7) {
         w.mUnk_00 = v7;
-        a0->mUnk_1d4 = 1;
+        mUnk_1d4 = 1;
     }
     v8 = w.mUnk_00;
-    a0->mUnk_b0.mUnk_00 = 1;
+    mUnk_b0.mUnk_00 = 1;
     v9 = w.mUnk_04;
-    a0->mUnk_b0.mUnk_14 = v8;
-    a0->mUnk_b0.mUnk_18 = v9;
+    mUnk_b0.mUnk_14 = v8;
+    mUnk_b0.mUnk_18 = v9;
 }
 
 struct Unkov023_020d3a60Y {
@@ -311,104 +311,104 @@ void CWaterEnemyObject::func_ov023_020d3c90() {
     if ((mUnk_1d8 & 0x40000000) == 0) {
         return;
     }
-    if (func_ov023_020d5a7c(this, (struct Unkov023_020d5a7cY *) ((s32) &data_ov023_020d9470.mUnk_18 + 0x1dc)) != 1) {
+    if (func_ov023_020d5a7c((struct Unkov023_020d5a7cY *) ((s32) &data_ov023_020d9470.mUnk_18 + 0x1dc)) != 1) {
         return;
     }
     ((CWaterPlayer *) (((s32) &data_ov023_020d9470.mUnk_18)))->func_ov023_020d6cc8(0x30000, 1);
 }
 
-void func_ov023_020d3ccc(CWaterEnemyObject *a0) {
+void CWaterEnemyObject::func_ov023_020d3ccc() {
     s32 v1;
     s32 v2;
 
-    v1 = a0->func_v11()->mUnk_00;
-    v2 = a0->mUnk_b0.mUnk_14;
+    v1 = func_v11()->mUnk_00;
+    v2 = mUnk_b0.mUnk_14;
     if (v1 == v2) {
         return;
     }
-    if (((s32) a0->mUnk_1d8 & 0x8000000) == 0) {
-        ((CActor *) a0)->func_v5(2, 0);
+    if (((s32) mUnk_1d8 & 0x8000000) == 0) {
+        ((CActor *) this)->func_v5(2, 0);
     }
     if (data_ov023_020d9470.mUnk_1860 != 0) {
         if (v2 > v1) {
-            func_02010968(a0, 0xe000);
+            ::func_02010968(this, 0xe000);
             return;
         }
-        func_02010968(a0, 0xa000);
+        ::func_02010968(this, 0xa000);
         return;
     }
     if (v2 > v1) {
-        func_02010968(a0, 0x2000);
+        ::func_02010968(this, 0x2000);
         return;
     }
-    func_02010968(a0, 0x6000);
+    ::func_02010968(this, 0x6000);
 }
 
-void func_ov023_020d3d70(CWaterEnemyObject *a0) {
+void CWaterEnemyObject::func_ov023_020d3d70() {
     s32 v1;
     struct Unk020126e4B *v2;
 
-    v1 = a0->mUnk_1d8;
+    v1 = mUnk_1d8;
     if ((v1 & 0x2000000) != 0) {
         return;
     }
     if ((v1 & 0x80000000) != 0) {
         return;
     }
-    v2 = (struct Unk020126e4B *) func_020126e4((struct Unk02012214 *) &a0->mUnk_20, 0);
+    v2 = (struct Unk020126e4B *) func_020126e4((struct Unk02012214 *) &mUnk_20, 0);
     if (v2) {
-        ((CActorIcon *) &a0->mUnk_33c)->func_0204f2c4(v2->mUnk_00 << 4, 0, v2->mUnk_04 - v2->mUnk_02 << 4);
+        ((CActorIcon *) &mUnk_33c)->func_0204f2c4(v2->mUnk_00 << 4, 0, v2->mUnk_04 - v2->mUnk_02 << 4);
     }
-    a0->mUnk_1d8 = a0->mUnk_1d8 | 0x80000000;
-    ((CActorIcon *) &a0->mUnk_33c)->func_0204f3a8(3);
+    mUnk_1d8 = mUnk_1d8 | 0x80000000;
+    ((CActorIcon *) &mUnk_33c)->func_0204f3a8(3);
 }
 
-void func_ov023_020d3de0(CWaterEnemyObject *a0) {
-    if ((a0->mUnk_1d8 & 0x80000000) == 0) {
+void CWaterEnemyObject::func_ov023_020d3de0() {
+    if ((mUnk_1d8 & 0x80000000) == 0) {
         return;
     }
-    *(u32 *) &a0->mUnk_1d8 = *(u32 *) &a0->mUnk_1d8 & -0x80000001;
-    ((CActorIcon *) &a0->mUnk_33c)->func_0204f508();
+    *(u32 *) &mUnk_1d8 = *(u32 *) &mUnk_1d8 & -0x80000001;
+    ((CActorIcon *) &mUnk_33c)->func_0204f508();
 }
 
-void func_ov023_020d3e08(CWaterEnemyObject *a0, Unk020031ac *a1, s32 a2, s32 a3) {
+void CWaterEnemyObject::func_ov023_020d3e08(Unk020031ac *a1, s32 a2, s32 a3) {
     s32 v2;
 
-    s32 v1 = a1->mUnk_04 - a0->func_v11()->mUnk_04;
-    v2 = a1->mUnk_00 - a0->func_v11()->mUnk_00;
-    a0->mUnk_204.mUnk_00 = a0->func_v11()->mUnk_00 + (v2 >> 1);
-    a0->mUnk_204.mUnk_04 = a0->func_v11()->mUnk_04 + (v1 >> 1);
-    a0->mUnk_714 = -func_02003108(v2, v1) >> 1;
-    a0->mUnk_718 = -a2;
-    a0->mUnk_20c = a1->mUnk_00;
-    a0->mUnk_210 = a1->mUnk_04;
-    a0->mUnk_1f4 = a3;
-    a0->mUnk_200 = 0;
-    a0->mUnk_1d4 = 7;
+    s32 v1 = a1->mUnk_04 - func_v11()->mUnk_04;
+    v2 = a1->mUnk_00 - func_v11()->mUnk_00;
+    mUnk_204.mUnk_00 = func_v11()->mUnk_00 + (v2 >> 1);
+    mUnk_204.mUnk_04 = func_v11()->mUnk_04 + (v1 >> 1);
+    mUnk_714 = -func_02003108(v2, v1) >> 1;
+    mUnk_718 = -a2;
+    mUnk_20c = a1->mUnk_00;
+    mUnk_210 = a1->mUnk_04;
+    mUnk_1f4 = a3;
+    mUnk_200 = 0;
+    mUnk_1d4 = 7;
 }
 
-void func_ov023_020d3ed0(CWaterEnemyObject *a0, s32 a1, s32 a2) {
+void CWaterEnemyObject::func_ov023_020d3ed0(s32 a1, s32 a2) {
     Unk020031ac *v1;
 
-    a0->mUnk_71c = 0;
-    a0->mUnk_71e = a1;
-    a0->mUnk_714 = a2;
-    v1 = a0->func_v11();
-    a0->mUnk_204.mUnk_00 = v1->mUnk_00;
-    a0->mUnk_204.mUnk_04 = v1->mUnk_04;
-    a0->mUnk_1d4 = 8;
+    mUnk_71c = 0;
+    mUnk_71e = a1;
+    mUnk_714 = a2;
+    v1 = func_v11();
+    mUnk_204.mUnk_00 = v1->mUnk_00;
+    mUnk_204.mUnk_04 = v1->mUnk_04;
+    mUnk_1d4 = 8;
 }
 
-void func_ov023_020d3f14(CWaterEnemyObject *a0, s32 a1, s32 a2, s32 a3) {
+void CWaterEnemyObject::func_ov023_020d3f14(s32 a1, s32 a2, s32 a3) {
     if (a3 == 0) {
-        a0->mUnk_148.mUnk_18 = a2;
-        a0->mUnk_148.mUnk_1c = a2;
+        mUnk_148.mUnk_18 = a2;
+        mUnk_148.mUnk_1c = a2;
         return;
     }
-    a0->mUnk_944 = 0;
-    a0->mUnk_948 = a3;
-    a0->mUnk_94c = a1;
-    a0->mUnk_950 = a2;
+    mUnk_944 = 0;
+    mUnk_948 = a3;
+    mUnk_94c = a1;
+    mUnk_950 = a2;
 }
 
 void CWaterEnemyObject::func_ov023_020d3f3c() {
@@ -432,36 +432,36 @@ void CWaterEnemyObject::func_ov023_020d3f3c() {
     mUnk_148.mUnk_1c = v3;
 }
 
-void func_ov023_020d3f94(CWaterEnemyObject *a0, s32 a1, s32 a2, s32 a3) {
+void CWaterEnemyObject::func_ov023_020d3f94(s32 a1, s32 a2, s32 a3) {
     if (a3 == 0) {
-        a0->mUnk_13c = a2;
+        mUnk_13c = a2;
         return;
     }
-    a0->mUnk_954 = 0;
-    a0->mUnk_956 = a3;
-    a0->mUnk_958 = a1;
-    a0->mUnk_95a = a2;
+    mUnk_954 = 0;
+    mUnk_956 = a3;
+    mUnk_958 = a1;
+    mUnk_95a = a2;
 }
 
 // non-matching: regs, sched
-void func_ov023_020d3fbc(CWaterEnemyObject *a0) {
+void CWaterEnemyObject::func_ov023_020d3fbc() {
     s32 v1;
     s32 v2;
     s16 v3;
 
-    if (a0->mUnk_956 == 0) {
+    if (mUnk_956 == 0) {
         return;
     }
-    a0->mUnk_954 = a0->mUnk_954 + 1;
-    v1 = a0->mUnk_956;
-    v2 = a0->mUnk_954;
-    v3 = a0->mUnk_95a;
+    mUnk_954 = mUnk_954 + 1;
+    v1 = mUnk_956;
+    v2 = mUnk_954;
+    v3 = mUnk_95a;
     if (v2 >= v1) {
-        a0->mUnk_956 = 0;
+        mUnk_956 = 0;
     } else {
-        v3 = (a0->mUnk_958 * (v1 - v2) + v2 * v3) / v1;
+        v3 = (mUnk_958 * (v1 - v2) + v2 * v3) / v1;
     }
-    a0->mUnk_13c = v3;
+    mUnk_13c = v3;
 }
 
 CWaterEnemyObject::~CWaterEnemyObject() {}

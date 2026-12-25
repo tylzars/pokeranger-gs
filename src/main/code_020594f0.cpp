@@ -327,7 +327,7 @@ void func_020594f0(struct Unk020b617c_63 *a0) {
     if (v1 == 5) {
         a0->mUnk_165c = 0x20000;
         if (a0->mUnk_1000.mUnk_61c != 0) {
-            func_0205a828((CPlayerGauge *) a0, 1);
+            ((CPlayerGauge *) a0)->func_0205a828(1);
             return;
         }
         func_0205a3a4((struct Unk0205a3a4Z *) a0, 2);
@@ -366,7 +366,7 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
         }
         if (v1 == 5) {
             a0->mUnk_165c = 0x20000;
-            func_0205a828((CPlayerGauge *) a0, 0);
+            ((CPlayerGauge *) a0)->func_0205a828(0);
             return;
         }
         if (v1 >= 0xa && v1 < 0xe) {
@@ -384,7 +384,7 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
     v1 = a0->mUnk_1000.mUnk_618;
     if (v1 == 1) {
         a0->mUnk_165c = 0x20000;
-        func_0205a828((CPlayerGauge *) a0, 0);
+        ((CPlayerGauge *) a0)->func_0205a828(0);
         return;
     }
     if (v1 >= 1 && v1 < 5) {

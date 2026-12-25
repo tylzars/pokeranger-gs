@@ -301,7 +301,7 @@ void CSkyEnemyObject::func_v2(s32 a1) {
         case 9: {
             Vec3 a = mUnk_1dc;
 
-            if (a.z > -0xf000 && a.z < 0x5000 && func_ov003_02111650(this) == 1) {
+            if (a.z > -0xf000 && a.z < 0x5000 && func_ov003_02111650() == 1) {
                 func_ov003_0210d4b4((Unkov003_0210dbccZ *) ((u8 *) data_ov003_02123148 + 0x18), 0, 0, 0x3c, 5);
             }
             a.z += mUnk_76c;
@@ -338,10 +338,10 @@ void CSkyEnemyObject::func_v2(s32 a1) {
     func_ov003_02110f5c((Unkov003_02110f5cY *) this);
     func_ov003_02110ad4((Unkov003_02110ad4Z *) this);
     func_ov003_02110d1c((Unkov003_0210a16c *) this);
-    func_ov003_0210a6ac(this, 0, 0);
+    func_ov003_0210a6ac(0, 0);
     CSkyActor::func_v2(a1);
     if (mUnk_1e8 & 1) {
-        func_ov003_0210a704(this);
+        func_ov003_0210a704();
         func_02053858_inline4(mUnk_230, mUnk_230);
     }
     ((CSkyActorIcon *) &mUnk_258)->func_v0(a1);
@@ -394,7 +394,7 @@ void func_ov003_02110028(Unkov003_0210a16c_4 *a0) {
         v8 = a0->mUnk_754;
         a0->mUnk_1dc.mUnk_08 = v8 + a0->mUnk_768 * (a0->mUnk_760 - v8) / a0->mUnk_764;
         if ((a0->mUnk_1e8 & 0x10000) == 0) {
-            v9 = func_ov003_0210a634((CSkyActor *) a0, (Unk0207178c *) &a0->mUnk_1dc);
+            v9 = ((CSkyActor *) a0)->func_ov003_0210a634((Unk0207178c *) &a0->mUnk_1dc);
             if (v9 <= 0 || v9 > 0x6000) {
                 a0->mUnk_1e8 = a0->mUnk_1e8 | 0x40000000;
             }
@@ -478,9 +478,9 @@ void func_ov003_0211019c(Unkov003_0211019cY *a0) {
     v4 = a0->mUnk_754;
     if (v3 != v4 && (a0->mUnk_1e8 & 0x10000) == 0) {
         a0->mUnk_1e4 = v4 + a0->mUnk_768 * (v3 - v4) / a0->mUnk_764;
-        v6 =
-            (s32) (((s64) a0->mUnk_230 * func_ov003_0210a634((CSkyActor *) a0, (Unk0207178c *) a0->mUnk_1dc) + 0x800) >>
-                   12);
+        v6 = (s32) (((s64) a0->mUnk_230 * ((CSkyActor *) a0)->func_ov003_0210a634((Unk0207178c *) a0->mUnk_1dc) +
+                     0x800) >>
+                    12);
         a0->mUnk_214 = v6;
         a0->mUnk_160 = v6;
         a0->mUnk_164 = v6;

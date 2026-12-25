@@ -81,6 +81,7 @@ public:
     void func_ov003_020dc938();
     s32 func_ov003_020dc96c(struct Unk020031ac *a1);
     void func_ov003_020dc808(s32 a1);
+    void func_ov003_020dc90c();
 
     /* 1d4 */ u8 pad_1d4[0x4];
     /* 1d8 */ s32 mUnk_1d8;
@@ -114,6 +115,7 @@ public:
     void func_ov003_020db958();
     void func_ov003_020dbab0();
     void func_ov003_020dbc04();
+    void func_ov003_020dbfcc();
 
     /* 01e4 */ s32 mUnk_1e4;
     /* 01e8 */ s32 mUnk_1e8;

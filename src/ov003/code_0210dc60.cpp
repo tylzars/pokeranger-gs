@@ -267,8 +267,8 @@ void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
             G3_Translate(sp4, sp0, mUnk_1a4);
             v8 = (u16) p->mUnk_10[i].mUnk_14 >> 4;
             G3_RotZ(((s16 *) &FX_SinCosTable_)[v8 << 1], ((s16 *) &FX_SinCosTable_)[(v8 << 1) + 1]);
-            v9 = func_ov003_0210a634((CSkyActor *) (((Unkov003_0210dfd4A *) this)->mUnk_0c),
-                                     (Unk0207178c *) &((Unkov003_0210dfd4A *) this)->mUnk_10[i].mUnk_08);
+            v9 = ((CSkyActor *) ((((Unkov003_0210dfd4A *) this)->mUnk_0c)))
+                     ->func_ov003_0210a634((Unk0207178c *) &((Unkov003_0210dfd4A *) this)->mUnk_10[i].mUnk_08);
             G3_Scale(v9, v9, 0x1000);
             reg_G3_POLYGON_ATTR = 0x10000c0 | (p->mUnk_10[i].mUnk_04 << 0x10);
             ((UnkStruct_02010d78 *) p->mUnk_10[i].mUnk_00)->func_v2(a1, 1);

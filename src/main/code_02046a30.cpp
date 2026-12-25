@@ -318,10 +318,10 @@ void func_02046cc4(void *a0) {
     v3->mUnk_0a = (u32) (v4->mUnk_00[v5] << 0x1f) >> 0x1f;
 }
 
-s32 func_02046d68(CCommuScene *a0) {
+s32 CCommuScene::func_02046d68() {
     s32 v1;
 
-    v1 = a0->mUnk_89c;
+    v1 = mUnk_89c;
     switch (v1) {
         case 3:
         case 6:
@@ -372,7 +372,7 @@ void func_02046e7c(s32 a0, s32 a1) {
         ((s32 *) sp4)[v1] = *(u8 *) ((u8 *) &data_020b874c + (v1 & 0xff) * 0x224 + 0x136);
         v1++;
     } while (v1 < 4);
-    func_ov026_020dfe18((CMultiPlayQuestFailureScene *) a1, *(struct Unkov026_020d201c *) sp4);
+    ((CMultiPlayQuestFailureScene *) a1)->func_ov026_020dfe18(*(struct Unkov026_020d201c *) sp4);
     func_ov026_020dfdd8((struct Unkov026_020dfdd8 *) a1, data_020b974c.mUnk_198);
     ((CMultiPlayQuestFailureScene *) a1)->func_ov026_020dfe38(data_020b974c.mUnk_190);
 }

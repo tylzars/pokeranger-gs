@@ -47,5 +47,3 @@ struct Unkov003_020f0fa4 *func_ov003_020f3408(void *a0, s32 a1);
 void func_ov003_020f3464(struct Unk02012f04B *a0);
 void func_ov003_020f34cc(struct Unk02012f04B *a0);
 void func_ov003_020f35b8(void *a0, struct Unkov003_020d1578B *a1, s32 a2);
-struct Unkov003_020f360cV *func_ov003_020f360c(CSkyEnvEffectManage *a0, struct Unkov003_020f360cZ *a1,
-                                               CCapturePokemonState *a2);

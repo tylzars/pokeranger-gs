@@ -167,7 +167,7 @@ void CRangerNetScene::func_v23() {
     v15 = a0->mUnk_2420;
     if (v15 != 0) {
         if (v15 != 0) {
-            func_ov027_020d6944((UnkStruct_ov027_020d68c0 *) v15);
+            ((UnkStruct_ov027_020d68c0 *) v15)->func_ov027_020d6944();
             func_0200119c((void *) v15);
         }
         a0->mUnk_2420 = 0;

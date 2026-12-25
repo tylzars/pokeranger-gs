@@ -111,8 +111,6 @@ struct Unkov003_0210e3a4B {
 };
 
 void func_ov003_0210dce8(struct Unkov003_0210dce8 *a0, s32 a1, s32 a2);
-void func_ov003_0210dd68(CSkyPlayer *a0);
-void func_ov003_0210dea8(struct Unkov003_0210a16c *a0);
 void func_ov003_0210df34(struct Unkov003_0210df34 *a0, s32 a1, s32 a2);
 void func_ov003_0210df78(struct Unkov003_0210df78 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_0210dfb8(struct Unkov003_0210df78 *a0);

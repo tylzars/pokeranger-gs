@@ -20,6 +20,7 @@ class CWaterEnemyObject;
 struct Unkov023_020d3420C;
 struct Unkov023_020d5a7cY;
 
+struct Unk020031ac;
 class CWaterActor : public CActor {
 public:
     class CDrawBlur : public CDrawable {
@@ -41,6 +42,8 @@ public:
     virtual ~CWaterActor() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    s32 func_ov023_020d5a7c(struct Unkov023_020d5a7cY *a1);
+    s32 func_ov023_020d5b18(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
@@ -85,6 +88,13 @@ public:
     virtual ~CWaterEnemyObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    void func_ov023_020d3d70();
+    void func_ov023_020d3de0();
+    void func_ov023_020d3e08(Unk020031ac *a1, s32 a2, s32 a3);
+    void func_ov023_020d3ed0(s32 a1, s32 a2);
+    void func_ov023_020d3f14(s32 a1, s32 a2, s32 a3);
+    void func_ov023_020d3f94(s32 a1, s32 a2, s32 a3);
+    void func_ov023_020d5a44(s32 a1);
 
     /* 33c */ CActorIcon mUnk_33c;
     /* 714 */ s32 mUnk_714;
@@ -118,9 +128,3 @@ struct Unkov023_020d5a7cY {
 
 void func_ov023_020d33a0(CWaterEnemyObjectManage *a0);
 CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2);
-void func_ov023_020d3d70(CWaterEnemyObject *a0);
-void func_ov023_020d3de0(CWaterEnemyObject *a0);
-void func_ov023_020d3e08(CWaterEnemyObject *a0, Unk020031ac *a1, s32 a2, s32 a3);
-void func_ov023_020d3ed0(CWaterEnemyObject *a0, s32 a1, s32 a2);
-void func_ov023_020d3f14(CWaterEnemyObject *a0, s32 a1, s32 a2, s32 a3);
-void func_ov023_020d3f94(CWaterEnemyObject *a0, s32 a1, s32 a2, s32 a3);

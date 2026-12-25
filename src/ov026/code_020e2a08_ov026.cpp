@@ -111,39 +111,39 @@ void func_ov026_020e2c94(s32 a0) {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
 }
 
-void func_ov026_020e2cb0(CMultiPlaySealInfo *a0, UnkStruct_02016094 *a1, s32 *a2, s32 a3) {
+void CMultiPlaySealInfo::func_ov026_020e2cb0(UnkStruct_02016094 *a1, s32 *a2, s32 a3) {
     s32 v1;
     s32 v2;
 
-    a0->mUnk_04 = a1;
+    mUnk_04 = a1;
     v1 = 0;
     if (a3 > 0) {
         do {
             v2 = a2[v1];
-            a0->mUnk_60[v1] = v2;
+            mUnk_60[v1] = v2;
             v1++;
         } while (v1 < a3);
     }
-    a0->mUnk_6c = a3;
-    func_02018354((Unk02018354Y_2 *) a0->mUnk_04, 1, 0x13b2, 0x3000, 0x1000, 0, 1, 0);
-    func_ov026_020e3294(a0);
-    a0->func_ov026_020e335c();
-    a0->func_ov026_020e34a8();
+    mUnk_6c = a3;
+    func_02018354((Unk02018354Y_2 *) mUnk_04, 1, 0x13b2, 0x3000, 0x1000, 0, 1, 0);
+    func_ov026_020e3294();
+    func_ov026_020e335c();
+    func_ov026_020e34a8();
     G2x_SetBlendAlpha_((vu16 *) 0x4001050, 5, 0xe, 9, 7);
-    a0->mUnk_b0 = 1;
+    mUnk_b0 = 1;
 }
 
 void func_ov026_020e2d60(CMultiPlaySealInfo *a0) {}
 
-struct Unkov026_020d1f9c *func_ov026_020e2d64(CMultiPlaySealInfo *a0) {
-    return a0->mUnk_20;
+struct Unkov026_020d1f9c *CMultiPlaySealInfo::func_ov026_020e2d64() {
+    return mUnk_20;
 }
 
 void func_ov026_020e2d6c(Unkov026_020e2d6cY *a0, struct Unkov026_020e2d6cX a1) {
     a0->mUnk_20 = a1.mUnk_00;
 }
 
-s32 func_ov026_020e2da8(CMultiPlaySealInfo *a0) {
+s32 CMultiPlaySealInfo::func_ov026_020e2da8() {
     return 0x1c;
 }
 

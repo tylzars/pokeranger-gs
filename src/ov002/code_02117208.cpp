@@ -342,7 +342,7 @@ void CReleaseScene::func_v3() {
     struct Unkov002_02117208C **v1;
 
     func_020182e8(a0->mUnk_64);
-    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
     func_0200ce88(&data_020ab4a0);
     G3X_Reset();
     func_0200cf88(&data_020ab4a0);
@@ -438,7 +438,7 @@ void CReleaseScene::func_ov002_0211734c() {
             return;
         }
         v4 = (s32 *) func_0205f25c(&data_020bd37c, v3);
-        func_ov002_02117438(this, v2, *v4 + 0x6b7, (struct Unkov002_02117438V *) v4);
+        func_ov002_02117438(v2, *v4 + 0x6b7, (struct Unkov002_02117438V *) v4);
         v2++;
     } while (v2 < mUnk_18);
 }

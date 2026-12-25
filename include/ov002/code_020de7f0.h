@@ -13,8 +13,6 @@ struct Unkov002_020dea04;
 
 void func_ov002_020de7f0(s32 a0);
 void func_ov002_020dea04(struct Unkov002_020dea04 *a0);
-void func_ov002_020deab0(struct Unkov002_020deab0Y_2 *a0, s32 a1, s32 a2);
-s32 func_ov002_020deb68(struct Unkov002_020deb68 *a0);
 s32 func_ov002_020ded88(struct Unkov002_020deb68 *a0);
 void func_ov002_020dedf4(struct Unkov002_020dc6d4_3 *a);
 s32 func_ov002_020df0e4(struct Unkov002_020df0e4Y *a0, struct Unkov002_020df0e4X *a1);

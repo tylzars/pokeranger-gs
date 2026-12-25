@@ -73,7 +73,6 @@ struct Unkov002_020faaec {
 
 void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0);
 void func_ov002_020fa76c(struct Unk020108b8_4 *a0, s32 a1);
-void func_ov002_020fb074(CFieldPokemon *a0);
 
 struct Unkov002_020fac80 {
     /* 00 */ s32 mUnk_00;

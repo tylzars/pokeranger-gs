@@ -292,7 +292,7 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
             } else {
                 a0->mUnk_a8.mUnk_18 = v4;
             }
-            func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
             v6 = v3->mUnk_0c;
             reg_G3_MTX_TRANS = v3->mUnk_08;
@@ -579,7 +579,7 @@ void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
     func_02030ad0((struct Unk02030ad0 *) a0->mUnk_f8, (struct Unk02030ad0B *) a0->mUnk_164, 1);
     a0->mUnk_f0 = 0;
     a0->mUnk_f4 = 0;
-    func_02033214((CEnvEffMassPrimBase *) ((s32) a0));
+    ((CEnvEffMassPrimBase *) (((s32) a0)))->func_02033214();
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
 }
 

@@ -535,7 +535,7 @@ void CEnvEfParamPrim::func_v7(struct Unk02033348B *a1) {
     if (a0->mUnk_1c == 0) {
         func_02029298((struct Unk02029298B *) v3);
     } else {
-        func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) v3);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) v3);
     }
     a0->mUnk_cc.mUnk_00 = 0;
     a0->mUnk_cc.mUnk_02 = 0;
@@ -550,7 +550,7 @@ void CEnvEfParamPrim::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_cc.mUnk_10 = a0->mUnk_80;
     a0->mUnk_cc.mUnk_12 = a0->mUnk_84;
     if (a0->mUnk_28 == 0) {
-        func_020293ec((CEnvEffectBase *) a0, (struct Unk020293ecB *) v4, 0);
+        ((CEnvEffectBase *) a0)->func_020293ec((struct Unk020293ecB *) v4, 0);
     } else {
         func_02029424(v4, 0);
     }

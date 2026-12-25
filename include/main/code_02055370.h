@@ -101,8 +101,5 @@ struct Unkov003_020f8084B {
 };
 
 struct Unk02055370D *func_02055370(Unk020570ecW *a0, s32 a1);
-Unk02055da8C *func_02055830(CPokemonSkill *a0, s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6);
-void func_020559c0(CPokemonSkill *a0, s32 a1, s16 a2);
-void func_02055b04(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6);
 s32 func_02055e38(struct Unkov003_020f8084B *a0);
 void func_02055e5c(struct Unk02055e5c *a0, struct Unk02055e5cB *a1);

@@ -230,7 +230,7 @@ void CFieldTargetObjectPokeSwitch::func_v50(void *a1, s32 a2, s32 a3) {
 }
 
 void CFieldTargetObjectPokeSwitch::func_v49(void *a1, s32 a2) {
-    func_ov002_020f1a90(this, (CFieldContext *) a1);
+    func_ov002_020f1a90((CFieldContext *) a1);
 }
 
 struct Unkov002_020f1a90_111 {
@@ -249,8 +249,8 @@ static inline void sub020f1a(P020f1a &p, CActor *a) {
     p.x -= q->x;
     p.y -= q->y;
 }
-void func_ov002_020f1a90(CFieldTargetObject *self, CFieldContext *a1) {
-    if (self->func_v37() != 0) {
+void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
+    if (func_v37() != 0) {
         return;
     }
     s32 v1 = (s32) a1->mUnk_1f40;
@@ -262,7 +262,7 @@ void func_ov002_020f1a90(CFieldTargetObject *self, CFieldContext *a1) {
             CActor *v5 = (CActor *) func_02012f54((struct Unk02012f04_2 *) &sp18);
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p = *(P020f1a *) v5->func_v11();
-                sub020f1a(p, self);
+                sub020f1a(p, this);
                 if (func_02003108(p.x, p.y) <= 0xc000) {
                     found = 1;
                     break;
@@ -271,14 +271,14 @@ void func_ov002_020f1a90(CFieldTargetObject *self, CFieldContext *a1) {
         }
     } else {
         P020f1a p = *(P020f1a *) a1->func_v11(-1)->func_v11();
-        sub020f1a(p, self);
+        sub020f1a(p, this);
         if (func_02003108(p.x, p.y) <= 0xc000) {
             found = 1;
         } else {
             CActor *v5 = a1->func_v13(-1)->mUnk_00[1];
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p2 = *(P020f1a *) v5->func_v11();
-                sub020f1a(p2, self);
+                sub020f1a(p2, this);
                 if (func_02003108(p2.x, p2.y) <= 0xc000) {
                     found = 1;
                 }
@@ -286,7 +286,7 @@ void func_ov002_020f1a90(CFieldTargetObject *self, CFieldContext *a1) {
         }
     }
     if (found != 0) {
-        self->func_v33(-1);
+        func_v33(-1);
     }
 }
 

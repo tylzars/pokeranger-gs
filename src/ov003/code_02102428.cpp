@@ -364,7 +364,7 @@ s32 func_ov003_02102a88(Unkov003_02102e28 *a0) {
 }
 
 s32 func_ov003_02102afc(s32 *a0) {
-    func_0201df40((Unk0201df40 *) &data_020b4da4, *a0);
+    data_020b4da4.func_0201df40(*a0);
     return 0;
 }
 
@@ -628,7 +628,7 @@ s32 func_ov003_02102f1c(Unkov003_02102e28 *a0) {
 }
 
 s32 func_ov003_02102f64(Unkov003_02102e28 *a0) {
-    func_ov003_02101d48(data_ov003_02123148, a0->mUnk_00);
+    ((CSkyContext *) data_ov003_02123148)->func_ov003_02101d48(a0->mUnk_00);
     return 0;
 }
 

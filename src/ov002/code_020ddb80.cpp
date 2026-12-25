@@ -770,7 +770,7 @@ void func_ov002_020de2b0(struct Unkov002_020de2b0 *a0, s32 a1, s32 a2) {
     if (a0->mUnk_6c != 1) {
         return;
     }
-    func_ov002_020f6cf8((CFieldActor *) v2);
+    ((CFieldActor *) v2)->func_ov002_020f6cf8();
 }
 
 void CFieldToCaptureState::func_ov002_020de374(s32 a1, s32 a2) {
@@ -1257,11 +1257,11 @@ void func_ov002_020de71c(struct Unkov002_020dc6d4_4 *a0) {
 
     struct Unk02052da4_48 *v1 = &a0->mUnk_85c;
     for (v2 = 0; v2 < 8; v2++) {
-        func_02052f98((CPokemonSkill *) v1);
+        ((CPokemonSkill *) v1)->func_02052f98();
         v1++;
     }
     func_0200e588((struct Unk0200e724Z *) &a0->mUnk_28bc);
-    func_ov002_020f6248((struct UnkStruct_020f6224 *) &a0->mUnk_08);
+    ((UnkStruct_020f6224 *) &a0->mUnk_08)->func_ov002_020f6248();
     if (a0->mUnk_60 == 1) {
         a0->mUnk_7ac->mUnk_00->mUnk_9c(a0->mUnk_7ac);
     } else {

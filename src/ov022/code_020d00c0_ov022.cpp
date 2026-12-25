@@ -134,10 +134,10 @@ void CBossProduceScene::func_v10() {
         sp20.mUnk_0c = 0x1000;
         G2x_SetBGyAffine_((vu16 *) 0x4000020, (const s32 *) &sp20, 0x80, 0xa0, 0, a0->mUnk_14);
         G2x_SetBGyAffine_((vu16 *) 0x4000030, (const s32 *) &sp20, 0x80, 0xa0, 0, 0x40);
-        func_020225a0(&data_020b61b0, 0);
-        func_020225a0(&data_020b61b0, 1);
-        func_020224f0(((struct Unk020b61b0_6 *) &data_020b61b0), 0, 0x1e, 1);
-        func_020224f0(((struct Unk020b61b0_6 *) &data_020b61b0), 1, 0x1e, 1);
+        data_020b61b0.func_020225a0(0);
+        data_020b61b0.func_020225a0(1);
+        data_020b61b0.func_020224f0(0, 0x1e, 1);
+        data_020b61b0.func_020224f0(1, 0x1e, 1);
         data_020b617c.func_0202208c(0x75);
         return;
     }
@@ -152,14 +152,14 @@ void CBossProduceScene::func_v10() {
     sp10.mUnk_0c = a0->mUnk_1c;
     G2x_SetBGyAffine_((vu16 *) 0x4000020, (const s32 *) &sp10, 0x80, 0x60, 0, 0);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0xc00;
-    func_020225a0(&data_020b61b0, 0);
-    func_020225a0(&data_020b61b0, 1);
-    func_020224f0(((struct Unk020b61b0_6 *) &data_020b61b0), 0, 1, 1);
-    func_020224f0(((struct Unk020b61b0_6 *) &data_020b61b0), 1, 1, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
+    data_020b61b0.func_020224f0(0, 1, 1);
+    data_020b61b0.func_020224f0(1, 1, 1);
 }
 
 void CBossProduceScene::func_v12() {
-    func_02017d5c(&mUnk_28);
+    ((UnkStruct_02016094 *) &mUnk_28)->func_02017d5c();
 }
 
 s32 CBossProduceScene::func_v2() {

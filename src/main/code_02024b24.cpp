@@ -33,8 +33,8 @@ s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
     return func_0202730c(v1, a2, a3, 1);
 }
 
-s32 func_02024bb0(void *a0, s32 a1, s32 a2) {
-    UnkStruct_020287f4 *t = (UnkStruct_020287f4 *) a0;
+s32 UnkStruct_020287f4::func_02024bb0(s32 a1, s32 a2) {
+    UnkStruct_020287f4 *t = (UnkStruct_020287f4 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -78,5 +78,5 @@ void *func_02024c78(s32 a0, s32 a1) {
     if (a1 == 0x10c - v1) {
         v1 = 0x2125;
     }
-    return func_02029a94((UnkStruct_02029a00 *) (a0 + 0x4e8), v1);
+    return ((UnkStruct_02029a00 *) ((a0 + 0x4e8)))->func_02029a94(v1);
 }

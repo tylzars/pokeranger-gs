@@ -52,6 +52,7 @@ public:
     void func_ov023_020d734c(struct Unkov023_020d734cB *a1);
     virtual void func_v0(struct Unkov023_020d7374B *a1);
     s32 func_ov023_020d74a4(struct Unkov023_020d7374B *a1);
+    s32 func_ov023_020d7408();
 
     /* 04 */ struct Unkov023_020d69ec *mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -84,6 +85,7 @@ public:
     s32 func_ov023_020d6cc8(s32 a1, s32 a2);
     void func_ov023_020d6eec(s32 a1, s32 a2);
     void func_ov023_020d7030();
+    void func_ov023_020d7144(s32 a1);
 
     /* 33c */ s32 mUnk_33c;
     /* 340 */ CActorIcon mUnk_340;
@@ -173,13 +175,11 @@ struct Unkov023_020d7668 {
 };
 
 void func_ov023_020d70bc(struct Unkov023_020d9488_2 *a0);
-void func_ov023_020d7144(struct Unkov023_020d7144Z *a0, s32 a1);
 void func_ov023_020d71b0(struct Unkov023_020d71b0 *a0);
 void func_ov023_020d71d8(struct Unkov023_020d7144Z *a0, s32 a1, s32 a2);
 void func_ov023_020d7254(struct Unkov023_020d7254 *a0);
 void func_ov023_020d7280(struct Unkov023_020d7280_2 *a0);
 void func_ov023_020d72f4(struct Unkov023_020d7254 *a0);
-s32 func_ov023_020d7408(CWaterPlayerControl *a0);
 void func_ov023_020d75f0(void);
 void func_ov023_020d765c(struct Unkov023_020d765c *a0, struct Unk0204f230 *a1, s32 a2);
 void func_ov023_020d7668(struct Unkov023_020d7668 *a0, s32 a1, s32 a2, s32 a3);

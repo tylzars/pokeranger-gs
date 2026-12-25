@@ -25,7 +25,6 @@
 #include "gx_inlines.h"
 
 struct Unk02022610;
-s32 func_02022664(struct Unk02022610 *a0, s32 a1);
 
 struct Unkov002_02108724Z {
     /* 0000 */ s32 pad_00[2];
@@ -55,7 +54,7 @@ s32 CFieldUpperSingle::func_v7() {
 
     func_02017f4c((struct Unk02017f7cY *) a0->mUnk_08, 0x1000);
     if (a0->mUnk_2394 == 6) {
-        if (a0->mUnk_239c == 0 && func_02022664((struct Unk02022610 *) &data_020b61b0, 1) == 0) {
+        if (a0->mUnk_239c == 0 && data_020b61b0.func_02022664(1) == 0) {
             v1 = a0->mUnk_2398;
             if (v1 >= 0) {
                 func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, v1, 1);
@@ -137,7 +136,7 @@ s32 CFieldUpperPokemon::func_v5() {
 }
 
 void CFieldUpperPokemon::func_v6() {
-    func_02017d5c(&mUnk_40);
+    ((UnkStruct_02016094 *) &mUnk_40)->func_02017d5c();
 }
 
 s32 CFieldUpperPokemon::func_v7() {

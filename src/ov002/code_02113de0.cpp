@@ -161,7 +161,7 @@ s32 CCommuWaitingRoom::func_v2() {
 
 void CCommuWaitingRoom::func_v3() {
     func_ov002_020d3660();
-    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
 }
 
 void CCommuWaitingRoom::func_v4() {
@@ -317,7 +317,7 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     v7 = &mUnk_1e6c;
     *v6 = *v7;
     for (v3 = 0; v3 < 4; v3++) {
-        func_02012934((struct Unk02012934B *) v1, 0, 1);
+        ((CActorManage *) v1)->func_02012934(0, 1);
         data_020b874c.mUnk_1180[v3] = 0;
     }
     v8 = &data_020b8878[v2];

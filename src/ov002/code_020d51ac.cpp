@@ -109,7 +109,7 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     func_ov002_020d5920(a);
     if (mUnk_22ba == 1) {
         Unk020031ac d = *mUnk_128->func_v11();
-        Unk020031acB e(func_ov002_020d9ef4(this) << 12, func_ov002_020d9ef4(this) << 12);
+        Unk020031acB e(func_ov002_020d9ef4() << 12, func_ov002_020d9ef4() << 12);
 
         d.mUnk_04 -= 0xc000;
         data_020b6468.func_02025d04(0xe8, &d, 0);

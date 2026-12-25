@@ -32,8 +32,8 @@ static inline BOOL func_ov002_020ef150_valid(UnkStruct_02012f04 *it) {
     return it->mUnk_04 >= 0;
 }
 
-void func_ov002_020ef150(struct Unkov002_020ef150C **a0, struct Unkov002_020ef150B *a1) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) a0;
+void CFieldTargetObjectSwitchOnce::func_ov002_020ef150(struct Unkov002_020ef150B *a1) {
+    CFieldTargetObject *obj = (CFieldTargetObject *) ((struct Unkov002_020ef150C **) this);
     CFieldContext *ctx = (CFieldContext *) a1;
     if (obj->func_v37() != 0) {
         return;

@@ -538,7 +538,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
                 func_ov002_020dd59c(a1);
                 func_ov002_020dd0b8(this, a1);
                 func_ov002_020de71c();
-                if (func_02022610(&data_020b61b0, 0) != 0) {
+                if (data_020b61b0.func_02022610(0) != 0) {
                     data_020b61b0.func_020224f0(0, 16, 1);
                 }
                 mUnk_2c4 = 20;
@@ -587,8 +587,8 @@ s32 func_ov002_020dce98(CFieldTargetClearState *a0) {
     s32 v1;
 
     v1 = -1;
-    if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0 && data_020b4da4.func_0201cfa4() == 0) {
-        func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+    if (data_020b4da4.func_0201ceac() == 0 && data_020b4da4.func_0201cfa4() == 0) {
+        data_020b4da4.func_0201cec8();
         v1 = data_020b4da4.func_0201d5ac();
     }
     return v1;

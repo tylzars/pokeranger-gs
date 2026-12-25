@@ -42,7 +42,6 @@ s32 func_ov003_020e2908(void *a0, struct Unkov003_020e2908Z *a1);
 s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2);
 s32 func_ov003_020e2acc(struct Unkov003_020e2accY *a0);
 s32 func_ov003_020e2afc(struct Unkov003_020e2afc *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_020e2d90(struct Unkov003_020e2d90 *a0, s32 a1);
 void func_ov003_020e2dcc(Unkov003_020dd790 *a0, s32 a1);
 void func_ov003_020e2e08(Unkov003_020dd790 *a0, s32 a1);
 void func_ov003_020e2e48(struct Unkov003_020dd790 *a0, s32 a1);

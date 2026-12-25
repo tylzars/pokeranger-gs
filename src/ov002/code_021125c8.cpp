@@ -680,8 +680,8 @@ struct Unkov002_02113180Z {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov002_02113180(CCommuTextPrimitive *a0, struct Unkov002_02113180Z a1) {
-    a0->func_v8(a1.mUnk_00 >> 0xc, a1.mUnk_04 >> 0xc);
+void CCommuTextPrimitive::func_ov002_02113180(struct Unkov002_02113180Z a1) {
+    func_v8(a1.mUnk_00 >> 0xc, a1.mUnk_04 >> 0xc);
 }
 
 void CCommuTextPrimitive::func_ov002_021131b0(s32 *a1) {

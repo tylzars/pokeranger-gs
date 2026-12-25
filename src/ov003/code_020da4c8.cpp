@@ -297,7 +297,7 @@ s32 func_ov003_020daa50(Unkov003_020daa50 *a0) {
         return 8;
     }
     ((CCapturePichuSupport *) &a0->mUnk_04)->func_ov003_020db504();
-    func_ov003_020dc90c((CCapturePichuSupportBigIcon *) &a0->mUnk_1610);
+    ((CCapturePichuSupportBigIcon *) &a0->mUnk_1610)->func_ov003_020dc90c();
     a0->mUnk_00 = 9;
     return 9;
 }
@@ -407,7 +407,7 @@ s32 func_ov003_020dafcc(s32 a0) {
     v1 = 0;
     v2 = a0 + 0x3d0;
     do {
-        func_02052f98((CPokemonSkill *) v2);
+        ((CPokemonSkill *) v2)->func_02052f98();
         v3 = v2 + 0xc;
         v1++;
         v2 = v3 + 0x400;

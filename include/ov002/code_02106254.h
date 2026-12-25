@@ -80,6 +80,11 @@ public:
     virtual void func_v17(s32 a1, s32 a2);
     virtual void func_v18(s32 a1);
     virtual s32 func_v19();
+    s32 func_ov002_0210783c();
+    void func_ov002_02107a0c();
+    void func_ov002_02107cd8();
+    void func_ov002_02107ebc();
+    s32 func_ov002_02108184();
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ struct Unk0200a910 mUnk_2390;
@@ -113,6 +118,7 @@ public:
     virtual void func_v9();
     virtual void func_v10();
     void func_ov002_0210aa74(s32 a, s32 b, u16 c, u16 d, u16 e, u16 f, u16 g, u16 h);
+    void func_ov002_0210a808();
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ struct Unk0201b440 mUnk_2390;
@@ -176,13 +182,9 @@ struct Unkov002_02106970 {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-void func_ov002_021065e8(CFieldUpper *a0);
-void func_ov002_02106654(CFieldUpper *a0, s32 a1);
-void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_ov002_02106970(CFieldUpper *a0, s32 a1);
 
 class CFieldUpperNormal;
-void func_ov002_02107a0c(CFieldUpperNormal *a0);
 
 struct Unkov002_021247b4;
 
@@ -194,7 +196,6 @@ struct Unkov002_021247b4 {
 extern struct Unkov002_021247b4 data_ov002_021247b4;
 
 void func_ov002_0210779c(struct Unkov002_02106884B *a0, s32 a1);
-s32 func_ov002_0210783c(CFieldUpperNormal *a0);
 
 struct Unkov002_02107ebcZ;
 class CFieldUpperNormal;
@@ -221,9 +222,3 @@ public:
     /* 239c */ s32 mUnk_239c;
     /* 23a0 */ s32 mUnk_23a0;
 };
-
-void func_ov002_02107bb0(CFieldUpperNormal *a0, s32 a1, s32 a2, s32 a3);
-void func_ov002_02107cd8(CFieldUpperNormal *a0);
-void func_ov002_02107ebc(CFieldUpperNormal *a0);
-void func_ov002_02107f5c(CFieldUpperNormal *a0);
-s32 func_ov002_02108184(CFieldUpperNormal *a0);

@@ -738,7 +738,7 @@ void func_0205a4f4(struct CPlayerGauge *a0, s32 a1) {
 
 void CPlayerGauge::func_0205a68c(s32 a1) {
     mUnk_160d = a1;
-    func_0205a828(this, mUnk_1610);
+    func_0205a828(mUnk_1610);
 }
 
 void CPlayerGauge::func_0205a6a4(s32 a1, s32 a2) {
@@ -793,11 +793,11 @@ s32 CPlayerGauge::func_0205a7c0(s32 a1) {
     return 0;
 }
 
-void func_0205a828(struct CPlayerGauge *a0, s32 a1) {
+void CPlayerGauge::func_0205a828(s32 a1) {
     CActor *v1;
 
-    a0->mUnk_1610 = a1;
-    v1 = &a0->mUnk_14[0];
+    mUnk_1610 = a1;
+    v1 = &mUnk_14[0];
     if (a1 == 0) {
         v1->func_v5(1, 1);
         return;

@@ -52,7 +52,6 @@ struct Unkov003_020d8ee0Z {
     /* 8 */ u8 mUnk_08;
 };
 
-void func_ov003_020d8cc8(CCaptureUpperResultScreen *a0);
 void func_ov003_020d9518(struct Unkov003_020d9518 *a0);
 void func_ov003_020d9594(struct Unkov003_020d9594 *a0);
 void func_ov003_020d9744(struct Unkov003_020d9744 *a0, s32 a1);

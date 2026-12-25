@@ -47,6 +47,8 @@ public:
     void func_ov025_020d1d50(s32 a1, s32 a2);
     void func_ov025_020d1dd4(s32 a1, s32 a2);
     void func_ov025_020d1e60(s32 a1, s32 a2);
+    void func_ov025_020d1bf4(Unk020031ac *a1, s32 a2, s32 a3);
+    void func_ov025_020d1f4c(s32 a1);
 
     /* 200 */ CActorIcon mUnk_200;
     /* 5d8 */ s32 mUnk_5d8;
@@ -106,8 +108,6 @@ struct Unkov025_020d25f8 {
 extern u8 data_ov025_020d2adc[];
 extern s8 data_ov025_020d2ae4[];
 
-void func_ov025_020d1bf4(CDoubleScreenObject *a0, Unk020031ac *a1, s32 a2, s32 a3);
-void func_ov025_020d1f4c(CDoubleScreenObject *a0, s32 a1);
 void func_ov025_020d1ff0(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d2028(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d205c(struct Unkov025_020d1fc8 *a0);

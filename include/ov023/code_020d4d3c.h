@@ -9,6 +9,10 @@ public:
     virtual ~CWaterLaser();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    void func_ov023_020d54e8();
+    void func_ov023_020d5680();
+    void func_ov023_020d57e8();
+    void func_ov023_020d58a8();
 
     /* 033c */ CActor mUnk_33c[22];
     /* 2b74 */ CActor mUnk_2b74;
@@ -38,7 +42,3 @@ struct Unkov023_020d54e8_108 {
 };
 
 void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3);
-void func_ov023_020d54e8(CWaterLaser *a0);
-void func_ov023_020d5680(CWaterLaser *a0);
-void func_ov023_020d57e8(CWaterLaser *a0);
-void func_ov023_020d58a8(CWaterLaser *a0);

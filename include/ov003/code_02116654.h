@@ -32,6 +32,8 @@ public:
     virtual void func_v5(s32 a1);
     virtual void func_v8();
     virtual void func_v10();
+    void func_ov003_02117324();
+    void func_ov003_021173fc();
 
     /* 204 */ s32 mUnk_204;
     /* 208 */ struct Unkov003_0211db2cB mUnk_208[32];

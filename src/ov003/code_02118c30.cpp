@@ -143,8 +143,7 @@ void CStaffrollContext::func_v8(s32 a1) {
     func_ov003_0210bb3c((Unkov003_0210bb3c_2 *) &mUnk_d24);
     v3 = (Unkov003_0211e4dc *) &mUnk_e08;
     func_ov003_0210ec64((Unkov003_0210ec64 *) mUnk_e54, (Unkov003_0211e4dc *) v3);
-    func_ov003_0211929c((Unkov003_0211929c *) &mUnk_23d0,
-                        (Unk02009370 *) (Unk02009370 *) func_ov003_021019e8((Unkov003_021019e8 *) this, 0x25d8));
+    func_ov003_0211929c((Unkov003_0211929c *) &mUnk_23d0, (Unk02009370 *) (Unk02009370 *) func_ov003_021019e8(0x25d8));
     func_ov003_02100378(data_ov003_02122cd8, 3, 0, 0);
     struct Unkov003_02122cd8 *v5 = &data_ov003_02122cd8[3];
     v5->mUnk_00 |= 0xa;
@@ -153,7 +152,7 @@ void CStaffrollContext::func_v8(s32 a1) {
     mUnk_2330 = 0;
     func_ov003_021056ac(&mUnk_1fd0, 0x536);
     func_ov003_02105720((u8 *) &mUnk_1fd0);
-    func_ov003_0210f150((CSkyEnvEffectManage *) mUnk_e54);
+    ((CSkyEnvEffectManage *) mUnk_e54)->func_ov003_0210f150();
     {
         struct Unk0200a910 v2;
         v2.mUnk_00 = 4;

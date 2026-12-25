@@ -81,8 +81,4 @@ public:
 void func_0201c47c(struct Unk0201b7f8Y *a0, s32 a1, s32 a2);
 s32 func_0201c510(struct Unk0201b7f8Y *a0);
 s32 func_0201c518(struct Unk0201b7f8Y *a0);
-void func_0201c65c(void *a0, s32 a1, s32 a2, s32 a3);
-void func_0201c9b0(UnkStruct_020b4da4 *a0, s32 a1, s32 a2);
 void func_0201cccc(void *a0, struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-s32 func_0201ceac(struct Unk0201ceacY *a0);
-void func_0201cec8(struct Unk02006d08 *a0);

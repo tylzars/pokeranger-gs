@@ -69,6 +69,5 @@ struct Unkov002_0210a808 {
     /* 23f0 */ s32 mUnk_23f0;
 };
 
-void func_ov002_0210a808(CFieldUpperLobby *a0);
 s32 func_ov002_0210aa40(s32 a0, struct Unkov002_0210aa40 *a1, s32 a2);
 void func_ov002_0210aa74(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);

@@ -16,7 +16,7 @@
 #include "main/code_0203f000.h"
 
 void CSubMap001Scene::func_v12() {
-    func_02017d5c(&mUnk_14);
+    ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
     func_02009094(&data_020aa770);
     if (mUnk_2454 == 0) {
         return;

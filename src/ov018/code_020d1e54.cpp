@@ -9,6 +9,7 @@
 #include "main/code_02016094.h"
 #include "main/code_020218b4.h"
 #include "main/code_0200148c.h"
+#include "ov018/code_020d00c0.h"
 
 struct R020d1e54 {
     s32 x, y, w, h;
@@ -110,26 +111,26 @@ s32 func_ov018_020d1e54(s32 a0) {
     return 0;
 }
 
-void func_ov018_020d2130(CStylerCustomScene *a0) {
+void CStylerCustomScene::func_ov018_020d2130() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = a0->mUnk_2c - 1;
-    a0->mUnk_2c = v1;
+    v1 = mUnk_2c - 1;
+    mUnk_2c = v1;
     if (v1 > 0) {
         return;
     }
-    v2 = a0->mUnk_14;
-    v4 = a0->mUnk_18 + 1;
+    v2 = mUnk_14;
+    v4 = mUnk_18 + 1;
     v3 = (v2 << 3) - v2;
     if (v2 == 0) {
-        func_02016c84((struct Unk02016c84Y *) &a0->mUnk_30, 0, v4 + v3, 0);
+        func_02016c84((struct Unk02016c84Y *) &mUnk_30, 0, v4 + v3, 0);
     } else {
-        func_02016c84((struct Unk02016c84Y *) &a0->mUnk_30, 0, v4 + v3, 2);
+        func_02016c84((struct Unk02016c84Y *) &mUnk_30, 0, v4 + v3, 2);
     }
-    a0->mUnk_10 = 0;
+    mUnk_10 = 0;
 }
 
 void CStylerCustomScene::func_ov018_020d2198() {

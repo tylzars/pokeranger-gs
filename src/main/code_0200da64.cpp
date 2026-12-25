@@ -115,7 +115,7 @@ void func_0200dc70(s32 a0) {
         }
         v2 = self->mUnk_97f4;
         if (v2 != -2 && v2 != -1) {
-            func_02001854((struct Unk02001854 *) &data_020aa19c, -1);
+            data_020aa19c.func_02001854(-1);
             func_0200e018((struct Unk0200e018 *) self->mUnk_97f0, self->mUnk_97f4);
             self->mUnk_97f4 = -2;
         }
@@ -125,7 +125,7 @@ void func_0200dc70(s32 a0) {
         func_0200e2f8((struct Unk0200e018_3 *) self->mUnk_97f0);
         func_0200e320((struct Unk0200e018_3 *) self->mUnk_97f0);
     }
-    func_020224ac(&data_020b61b0, 1);
+    data_020b61b0.func_020224ac(1);
     func_0200badc((struct Unk0200b91c *) &data_020aa7d4);
     func_0200badc(&data_020aa7d4[1]);
     func_0200e348((struct Unk0200e018_3 *) self->mUnk_97f0);

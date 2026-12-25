@@ -178,12 +178,12 @@ void CMultiPlayQuestStartScene::func_v9() {
     func_v19();
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    func_020225a0(&data_020b61b0, 0);
-    func_020224f0(((struct Unk020b61b0_13 *) &data_020b61b0), 0, 0x1e, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020224f0(0, 0x1e, 1);
 }
 
 void CMultiPlayQuestStartScene::func_v12() {
-    func_02017d5c(&mUnk_10);
+    ((UnkStruct_02016094 *) &mUnk_10)->func_02017d5c();
     func_020091b0(mUnk_2398, 0x10000f4);
     func_v23();
 }
@@ -308,7 +308,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     mUnk_10.func_020175b4(0, 6, 8, 0xc5, 1);
     func_ov026_020ddc28(0);
     if (mUnk_23d0 > 1) {
-        func_02062400(this, 0, 0xa, 0);
+        func_02062400(0, 0xa, 0);
         return;
     }
     mUnk_10.func_02016d6c(0, 0xa, 0);
@@ -592,7 +592,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) 
     func_0200910c((void *) mUnk_08, 0x100010c);
     func_0200910c((void *) mUnk_08, 0x10000f6);
     func_02018354((struct Unk02018354Y_2 *) mUnk_04, 1, 0x1387, 0x1500, 0x800, 0, 1, 0);
-    func_ov026_020de3d0(this);
+    func_ov026_020de3d0();
     func_ov026_020de3ec();
     func_ov026_020de4c0();
     func_ov026_020de60c();
@@ -629,6 +629,6 @@ s32 func_ov026_020de3b4(s32 a0) {
     return func_ov026_020d1ff0((struct Unkov026_020d1f9c *) (a0 + 0x1c)) > 0;
 }
 
-void func_ov026_020de3d0(void *a0) {
+void CMultiPlayCaptureInfo::func_ov026_020de3d0() {
     GXS_SetVisiblePlane(0x17);
 }

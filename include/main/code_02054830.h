@@ -447,8 +447,6 @@ void func_02054900(struct Unk020570ecW *a0, s32 a1);
 void func_02054d8c(Unk020570ecW *a0, s32 a1);
 void func_020552ac(CPokemonSkill *a0, struct Unk02054900 *a1, s32 a2, s32 a3, s32 a4);
 void func_02054cbc(struct Unk02054cbcV *a0, s32 a1);
-void func_02054e98(CPokemonSkill *a0, s32 a1);
 void func_02054fc4(struct Unk02054fc4Z *a0, s32 a1);
-void func_02054fe4(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02055154(struct Unk02055154V *a0, struct Unk02055154U *a1);
 void func_020551f0(struct Unk020551f0U *a0, struct Unk020551f0T *a1, s32 a2, s32 a3);

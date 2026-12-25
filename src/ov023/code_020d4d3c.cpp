@@ -23,7 +23,7 @@ void CWaterLaser::func_v2(s32 a1) {
 
     switch (mUnk_1d4) {
         case 2:
-            func_ov023_020d54e8(this);
+            func_ov023_020d54e8();
         default:
             v2 = mUnk_2d5c;
             v3 = v2->mUnk_20.mUnk_24.mUnk_00;
@@ -46,10 +46,10 @@ void CWaterLaser::func_v2(s32 a1) {
             }
             break;
         case 7:
-            func_ov023_020d5680(this);
+            func_ov023_020d5680();
             break;
     }
-    func_ov023_020d58a8(this);
+    func_ov023_020d58a8();
     CActor::func_v2(a1);
     for (v10 = 0; v10 < 0x16; v10++) {
         CActor *p = &mUnk_33c[v10];
@@ -57,7 +57,7 @@ void CWaterLaser::func_v2(s32 a1) {
     }
     CActor *p = &mUnk_2b74;
     p->func_v2(a1);
-    func_ov023_020d57e8(this);
+    func_ov023_020d57e8();
 }
 
 void CWaterLaser::func_v3() {
@@ -133,87 +133,87 @@ void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, Unk020031ac a3) {
     self->mUnk_2d6c = py + y;
     s32 z = self->mUnk_2d5c->mUnk_f0.mUnk_04 + self->mUnk_2d5c->mUnk_f0.mUnk_08;
     self->mUnk_2d70 = z + self->mUnk_2d5c->mUnk_20.mUnk_2c;
-    func_ov023_020d58a8(self);
+    ((CWaterLaser *) self)->func_ov023_020d58a8();
     self->mUnk_1d4 = 2;
 }
 
-void func_ov023_020d54e8(CWaterLaser *a0) {
+void CWaterLaser::func_ov023_020d54e8() {
     s32 v3;
     s32 i;
     s32 v5;
 
-    a0->mUnk_2d5c->func_v11();
-    a0->mUnk_2d5c->func_v11();
+    mUnk_2d5c->func_v11();
+    mUnk_2d5c->func_v11();
     v3 = 1;
-    a0->mUnk_2d64 += a0->mUnk_2d48->mUnk_0c;
-    v5 = a0->mUnk_2d64 >> 0xc;
+    mUnk_2d64 += mUnk_2d48->mUnk_0c;
+    v5 = mUnk_2d64 >> 0xc;
     if (v5 < 0) {
         v5 = -v5;
     }
-    a0->mUnk_2d50 = (v5 - 0x18) >> 4;
-    if (a0->mUnk_2d48->mUnk_0c < 0) {
+    mUnk_2d50 = (v5 - 0x18) >> 4;
+    if (mUnk_2d48->mUnk_0c < 0) {
         v3 -= 2;
     }
-    if (a0->mUnk_2d50 >= 0) {
-        if ((u32) a0->mUnk_2d50 >= 0x16) {
-            a0->mUnk_2d50 = 0x16;
-            a0->mUnk_2d64 = v3 * 0x168000;
-            a0->mUnk_1d4 = 1;
+    if (mUnk_2d50 >= 0) {
+        if ((u32) mUnk_2d50 >= 0x16) {
+            mUnk_2d50 = 0x16;
+            mUnk_2d64 = v3 * 0x168000;
+            mUnk_1d4 = 1;
         } else {
-            a0->mUnk_33c[21].func_v6();
+            mUnk_33c[21].func_v6();
         }
-        for (i = 0; i < a0->mUnk_2d50; i++) {
-            a0->mUnk_33c[i].func_v6();
+        for (i = 0; i < mUnk_2d50; i++) {
+            mUnk_33c[i].func_v6();
         }
     }
-    if ((a0->mUnk_1d8 & 0x80000000) != 0) {
+    if ((mUnk_1d8 & 0x80000000) != 0) {
         return;
     }
     struct Unkov023_020d54e8_108 *g = (struct Unkov023_020d54e8_108 *) &data_ov023_020d9470.mUnk_18;
-    Unk020031ac v9 = *a0->func_v11();
-    a0->mUnk_2d54.mUnk_00 = v9.mUnk_00;
-    a0->mUnk_2d54.mUnk_04 = v9.mUnk_04 + v3 * -0x8000;
+    Unk020031ac v9 = *func_v11();
+    mUnk_2d54.mUnk_00 = v9.mUnk_00;
+    mUnk_2d54.mUnk_04 = v9.mUnk_04 + v3 * -0x8000;
     if (v3 < 0) {
-        if (a0->mUnk_2d54.mUnk_04 < g->mUnk_1e0) {
-            a0->mUnk_1d8 |= 0x80000000;
+        if (mUnk_2d54.mUnk_04 < g->mUnk_1e0) {
+            mUnk_1d8 |= 0x80000000;
         }
     } else {
-        if (a0->mUnk_2d54.mUnk_04 > g->mUnk_1e0) {
-            a0->mUnk_1d8 |= 0x80000000;
+        if (mUnk_2d54.mUnk_04 > g->mUnk_1e0) {
+            mUnk_1d8 |= 0x80000000;
         }
     }
 }
 
-void func_ov023_020d5680(CWaterLaser *a0) {
+void CWaterLaser::func_ov023_020d5680() {
     s32 i;
 
-    a0->mUnk_204.mUnk_04 += a0->mUnk_2d48->mUnk_0c;
-    if (a0->mUnk_2d50 != 0) {
-        for (i = 0; i < a0->mUnk_2d50; i++) {
-            Unk020031ac v9 = *a0->mUnk_33c[i].func_v11();
+    mUnk_204.mUnk_04 += mUnk_2d48->mUnk_0c;
+    if (mUnk_2d50 != 0) {
+        for (i = 0; i < mUnk_2d50; i++) {
+            Unk020031ac v9 = *mUnk_33c[i].func_v11();
             if (v9.mUnk_04 > 0x170000 || v9.mUnk_04 < -0x70000) {
-                a0->mUnk_33c[i].func_v7();
-                a0->mUnk_2d50--;
+                mUnk_33c[i].func_v7();
+                mUnk_2d50--;
             }
         }
     } else {
-        a0->func_v7();
-        a0->mUnk_2b74.func_v7();
-        a0->mUnk_1d4 = 1;
+        func_v7();
+        mUnk_2b74.func_v7();
+        mUnk_1d4 = 1;
     }
-    a0->mUnk_2d54 = *a0->mUnk_33c[0].func_v11();
-    if ((a0->mUnk_1d8 & 0x80000000) == 0) {
+    mUnk_2d54 = *mUnk_33c[0].func_v11();
+    if ((mUnk_1d8 & 0x80000000) == 0) {
         return;
     }
     struct Unkov023_020d54e8_108 *limits = (struct Unkov023_020d54e8_108 *) &data_ov023_020d9470.mUnk_18;
-    s32 y = a0->mUnk_2d54.mUnk_04;
-    if (a0->mUnk_2d48->mUnk_0c < 0) {
+    s32 y = mUnk_2d54.mUnk_04;
+    if (mUnk_2d48->mUnk_0c < 0) {
         if (y < limits->mUnk_1e0) {
-            *(volatile s32 *) &a0->mUnk_1d8 &= ~0x80000000;
+            *(volatile s32 *) &mUnk_1d8 &= ~0x80000000;
         }
     } else {
         if (y > limits->mUnk_1e0) {
-            *(volatile s32 *) &a0->mUnk_1d8 &= ~0x80000000;
+            *(volatile s32 *) &mUnk_1d8 &= ~0x80000000;
         }
     }
 }
@@ -269,20 +269,20 @@ static inline void func_ov023_020d57e8_put(CWaterLaser *a0, struct Unkov023_020d
 }
 
 // non-matching: regs
-void func_ov023_020d57e8(CWaterLaser *a0) {
+void CWaterLaser::func_ov023_020d57e8() {
     struct Unkov023_020d9488 *g = (struct Unkov023_020d9488 *) &data_ov023_020d9470.mUnk_18;
-    if ((a0->mUnk_1d8 & 0x80000000) != 0) {
-        func_ov023_020d57e8_put(a0, mk_(a0->func_v11()->mUnk_00, g->mUnk_1dc.mUnk_04));
+    if ((mUnk_1d8 & 0x80000000) != 0) {
+        func_ov023_020d57e8_put(this, mk_(func_v11()->mUnk_00, g->mUnk_1dc.mUnk_04));
     } else {
-        func_ov023_020d57e8_put(a0, *(struct Unkov023_020d57e8V *) &a0->mUnk_2d54);
+        func_ov023_020d57e8_put(this, *(struct Unkov023_020d57e8V *) &mUnk_2d54);
     }
-    if (func_ov023_020d5a7c(a0, (struct Unkov023_020d5a7cY *) &g->mUnk_1dc) != 1) {
+    if (func_ov023_020d5a7c((struct Unkov023_020d5a7cY *) &g->mUnk_1dc) != 1) {
         return;
     }
-    ((CWaterPlayer *) g)->func_ov023_020d6cc8(a0->mUnk_2d48->mUnk_28, a0->mUnk_2d4c);
+    ((CWaterPlayer *) g)->func_ov023_020d6cc8(mUnk_2d48->mUnk_28, mUnk_2d4c);
 }
 
-void func_ov023_020d58a8(CWaterLaser *a0) {
+void CWaterLaser::func_ov023_020d58a8() {
     CWaterLaser *v1;
     s32 v2;
     s32 v3;
@@ -297,14 +297,14 @@ void func_ov023_020d58a8(CWaterLaser *a0) {
     CActor *v12;
     CActor *v13;
 
-    v1 = a0;
-    v2 = a0->mUnk_2d70;
+    v1 = this;
+    v2 = mUnk_2d70;
     v3 = v1->mUnk_204.mUnk_00;
     v4 = v1;
-    v5 = a0->mUnk_2d68;
+    v5 = mUnk_2d68;
     v6 = 1;
-    v7 = a0->mUnk_2d6c + a0->mUnk_204.mUnk_04 - 0x18000;
-    if (a0->mUnk_2d48->mUnk_0c < 0) {
+    v7 = mUnk_2d6c + mUnk_204.mUnk_04 - 0x18000;
+    if (mUnk_2d48->mUnk_0c < 0) {
         v6 -= 2;
     }
     v4->func_v8(v5 + v3, v7 + v1->mUnk_2d64, v2);

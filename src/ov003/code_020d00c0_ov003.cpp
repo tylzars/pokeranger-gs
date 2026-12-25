@@ -57,7 +57,7 @@ void CCaptureScene::func_v9() {
     data_020aa7a0.func_02009aa0();
     data_020aa7a0.func_02009dd0(0xf);
     data_020aa7a0.func_02009de4(0x40);
-    func_ov003_020d01a4(this);
+    func_ov003_020d01a4();
 }
 
 struct Unkov003_020d01a4Z {
@@ -70,7 +70,7 @@ struct Unkov003_020d01a4Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_ov003_020d01a4(void *a0) {
+void CCaptureScene::func_ov003_020d01a4() {
     u8 sp20[32];
     struct Unkov003_020d01a4Z sp4 __attribute__((aligned(4)));
     s32 t0;

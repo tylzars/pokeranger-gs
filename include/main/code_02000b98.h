@@ -316,7 +316,6 @@ void *func_02001180(s32 a0);
 void func_0200119c(void *a0);
 void func_020011b4(void *a0);
 s32 func_020011cc(s32 a0);
-void func_02001854(struct Unk02001854 *a0, s32 a1);
 
 struct Unk02001798A {
     /* 0 */ u16 mUnk_00;

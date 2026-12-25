@@ -14,6 +14,7 @@ class CStaffrollContext;
 struct Unkov003_021062b0X;
 struct Unkov003_02106bbc_108;
 
+struct Unkov003_0211e4dc;
 class CSkyObjMessage : public CActor {
 public:
     class CDrawWindow : public CDrawable {
@@ -50,6 +51,11 @@ class UnkStruct_02113da0 {
 public:
     UnkStruct_02113da0();
     ~UnkStruct_02113da0();
+    void func_ov003_02113f38();
+    void func_ov003_02113f84(struct Unkov003_0211e4dc *a1);
+    void func_ov003_02113f94(s32 a1);
+    void func_ov003_02114090();
+    void func_ov003_021140b8(s32 a1, s32 a2);
 
     /* 000 */ CActor mUnk_00;
     /* 1d4 */ CSkyObjMessage mUnk_1d4;

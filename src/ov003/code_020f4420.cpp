@@ -412,7 +412,7 @@ void func_ov003_020f4a14(Unkov003_020f0fa4 *a0, Unkov003_020f4a14 *a1) {
             a0->mUnk_4c.mUnk_1c6 = a0->mUnk_4c.mUnk_1c6 | 2;
         }
     } else if (!func_ov003_020d1634()) {
-        func_02022664((Unk02022610 *) &data_020b61b0, 0);
+        data_020b61b0.func_02022664(0);
     }
     v2 = (a1->mUnk_0b >> 3) & 7;
     if (a0->mUnk_4c.mUnk_1f4 != v2) {

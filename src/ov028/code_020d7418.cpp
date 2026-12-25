@@ -142,7 +142,8 @@ void func_ov028_020d76f0(struct Unkov028_020d76f0 *a0, s32 a1, s32 a2, s32 a3) {
     *v1 = a2 >> 4 - v2;
 }
 
-s32 func_ov028_020d7720(struct Unkov028_020d5e64 *a0, s32 a1) {
+s32 CDemoLargeBmpMap::func_ov028_020d7720(s32 a1) {
+    struct Unkov028_020d5e64 *a0 = (struct Unkov028_020d5e64 *) this;
     struct Unk02003040B *b0;
 
     if (a0->mUnk_e20c == 0) {
@@ -153,15 +154,15 @@ s32 func_ov028_020d7720(struct Unkov028_020d5e64 *a0, s32 a1) {
     return func_02003094((struct Unk0201025c **) &b0, a1);
 }
 
-s32 func_ov028_020d776c(CDemoLargeBmpMap *a0, s32 a1, void *a2) {
+s32 CDemoLargeBmpMap::func_ov028_020d776c(s32 a1, void *a2) {
     s32 *v1;
     s32 v2;
     s32 v3;
     struct Unk02003040B *b0;
 
-    if (a0->mUnk_e20c != 0) {
+    if (mUnk_e20c != 0) {
         b0 = 0;
-        func_02003058(&b0, (struct Unk02003040B *) a0->mUnk_e20c);
+        func_02003058(&b0, (struct Unk02003040B *) mUnk_e20c);
         v1 = (s32 *) func_02003060((s32 *) &b0, a1);
         v2 = func_020030c4(&b0, a1);
         v3 = func_02003094((struct Unk0201025c **) &b0, a1);
@@ -244,10 +245,11 @@ void CDemoLine::func_ov028_020d79e8() {
     mUnk_a1c = 0x1f;
     mUnk_a24 = 0;
     mUnk_a32 = 0;
-    func_ov028_020d7a1c((struct Unkov028_020d79e8 *) this);
+    func_ov028_020d7a1c();
 }
 
-void func_ov028_020d7a1c(struct Unkov028_020d79e8 *a0) {
+void CDemoLine::func_ov028_020d7a1c() {
+    struct Unkov028_020d79e8 *a0 = (struct Unkov028_020d79e8 *) this;
     a0->mUnk_a38 = (s32) func_0200e724((struct Unk0200e724Z *) data_ov028_020dd700.mUnk_00->mUnk_17c, 0x18ff, -1, 5, 0,
                                        0, 0, 0, 0, 0);
 }

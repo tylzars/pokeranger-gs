@@ -162,18 +162,18 @@ void CSkyObjMessage::func_v6() {
     mUnk_224 |= 1;
 }
 
-s32 func_ov003_02107998(UnkStruct_02107494 *a0) {
+s32 UnkStruct_02107494::func_ov003_02107998() {
     s32 r = 1;
-    Unk020031ac *src = a0->mUnk_04.CActorManage::func_02012dd0(2)->func_v11();
+    Unk020031ac *src = mUnk_04.CActorManage::func_02012dd0(2)->func_v11();
     Unk020031ac p;
     p.mUnk_00 = src->mUnk_00;
-    p.mUnk_04 = src->mUnk_04 - a0->mUnk_27c;
-    a0->mUnk_27c -= 0x2e1;
+    p.mUnk_04 = src->mUnk_04 - mUnk_27c;
+    mUnk_27c -= 0x2e1;
     if (p.mUnk_04 <= 0x40000) {
         p.mUnk_04 = 0x40000;
         r = 0;
     }
-    a0->mUnk_04.CActorManage::func_02012dd0(2)->func_v9(*(volatile s32 *) &p.mUnk_00, p.mUnk_04);
+    mUnk_04.CActorManage::func_02012dd0(2)->func_v9(*(volatile s32 *) &p.mUnk_00, p.mUnk_04);
     return r;
 }
 

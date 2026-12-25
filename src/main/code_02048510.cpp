@@ -8,7 +8,6 @@
 #include "main/code_02049388.h"
 
 struct Unk0204856c;
-void func_0204872c(struct Unk0204856c *a0);
 void func_020497f0(int a0);
 
 u8 data_020b9ce0[448];
@@ -78,7 +77,7 @@ void CCommuWireless::func_v5() {
         return;
     }
     ((Unk020b874c *) &data_020b874c)[0].mUnk_04 = 1;
-    func_0204872c((struct Unk0204856c *) this);
+    func_0204872c();
 }
 
 s32 data_020b7cc8;

@@ -549,8 +549,8 @@ struct Unk020b617c_17 {
 };
 
 void CCommuFieldToCaptureState::func_ov002_02111950() {
-    ((s32(*)(...)) func_02022538)(&data_020b61b0, 0, 0xf, 1);
-    ((s32(*)(...)) func_02022538)(&data_020b61b0, 1, 0xf, 1);
+    data_020b61b0.func_02022538(0, 0xf, 1);
+    data_020b61b0.func_02022538(1, 0xf, 1);
     data_020b617c.func_0202208c(0x1f9);
     mUnk_10 = 1;
 }
@@ -579,12 +579,12 @@ void CCommuFieldAreaChangeState::func_v1(CFieldContext *a1, s32 a2) {
 
     switch (mUnk_04) {
         case 0:
-            func_02022538((s32) p, 0, 0xf, 1);
-            func_02022538((s32) p, (s32) 1, (s32) 0xf, (s32) 1);
+            ((UnkStruct_020b61b0 *) ((s32) p))->func_02022538(0, 0xf, 1);
+            ((UnkStruct_020b61b0 *) ((s32) p))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
             mUnk_04 = 1;
             break;
         case 1:
-            if (func_02022664((struct Unk02022610 *) p, 0) == 0) {
+            if (((UnkStruct_020b61b0 *) p)->func_02022664(0) == 0) {
                 mUnk_04 = 7;
             }
             break;

@@ -61,6 +61,5 @@ struct Unk0205a9d8B {
 
 void func_0205a38c(struct Unk0205a38cZ *a0, s32 a1);
 void func_0205a3a4(struct Unk0205a3a4Z *a0, s32 a1);
-void func_0205a828(struct CPlayerGauge *a0, s32 a1);
 void func_02059f14(struct Unk020b617c_3 *a0);
 void func_0205a4f4(struct CPlayerGauge *a0, s32 a1);

@@ -53,7 +53,7 @@ static inline BOOL Press020d226c(struct Unkov030_020d05e0 *a) {
     }
     return FALSE;
 }
-s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
+s32 CSignMemoListState::func_ov030_020d226c(struct Unkov030_020d05e0 *a1) {
     struct Unk02001d9c *v1;
     struct Unk02044c24X *v2;
     s32 v3;
@@ -74,7 +74,7 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
     v1 = data_020aa19c.func_02001d9c();
     v2 = (struct Unk02044c24X *) data_020aa0f4.func_0200148c();
     v3 = 0;
-    v6 = a0->mUnk_1b1f0;
+    v6 = mUnk_1b1f0;
     if (v1->mUnk_0c != 0 || v1->mUnk_0f != 0) {
         s16 v8 = v1->mUnk_06;
         s16 v10 = v1->mUnk_04;
@@ -87,25 +87,25 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
         }
         if (v11 >= 0) {
             if (v1->mUnk_0c != 0) {
-                a0->mUnk_1b204 = v11;
-            } else if (a0->mUnk_1b204 != v11) {
+                mUnk_1b204 = v11;
+            } else if (mUnk_1b204 != v11) {
                 v11 = -1;
             }
             switch (v11) {
                 case 0:
-                    func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[3].mUnk_04, 1, 0x1000, 0);
+                    func_0200b888((struct Unk0200b888 *) &mUnk_1adb0[3].mUnk_04, 1, 0x1000, 0);
                     v3 = -1;
                     break;
                 case 1:
-                    if (a0->mUnk_1b200 != 0) {
-                        func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[0].mUnk_04, 2, 0x1000, 0);
-                        ((CSignMemoListState *) a0)->func_ov030_020d27dc(3, -1, 1, 8);
+                    if (mUnk_1b200 != 0) {
+                        func_0200b888((struct Unk0200b888 *) &mUnk_1adb0[0].mUnk_04, 2, 0x1000, 0);
+                        ((CSignMemoListState *) this)->func_ov030_020d27dc(3, -1, 1, 8);
                     }
                     break;
                 case 2:
-                    if (a0->mUnk_1b200 != 0) {
-                        func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[1].mUnk_04, 5, 0x1000, 0);
-                        ((CSignMemoListState *) a0)->func_ov030_020d27dc(3, 1, 1, 8);
+                    if (mUnk_1b200 != 0) {
+                        func_0200b888((struct Unk0200b888 *) &mUnk_1adb0[1].mUnk_04, 5, 0x1000, 0);
+                        ((CSignMemoListState *) this)->func_ov030_020d27dc(3, 1, 1, 8);
                     }
                     break;
                 case 3:
@@ -123,33 +123,33 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
                 case 0xb:
                     v17 = v11 - 4;
                     if (Press020d226c(a1) == 1) {
-                        if (v17 + (a0->mUnk_1b1fc << 2) <= a0->mUnk_1b1ec) {
-                            ((CSignMemoListState *) a0)->func_ov030_020d27dc(0, v17, 1, 1);
+                        if (v17 + (mUnk_1b1fc << 2) <= mUnk_1b1ec) {
+                            ((CSignMemoListState *) this)->func_ov030_020d27dc(0, v17, 1, 1);
                         }
-                    } else if (v17 + (a0->mUnk_1b1fc << 2) < a0->mUnk_1b1ec) {
-                        ((CSignMemoListState *) a0)->func_ov030_020d27dc(0, v17, 1, 1);
+                    } else if (v17 + (mUnk_1b1fc << 2) < mUnk_1b1ec) {
+                        ((CSignMemoListState *) this)->func_ov030_020d27dc(0, v17, 1, 1);
                     }
                     break;
             }
         }
         if (v11 < 0) {
-            v20 = a0->mUnk_1b200;
+            v20 = mUnk_1b200;
             if (v20 != 0) {
-                if (a0->mUnk_1b204 != 0x63) {
-                    s16 v21 = a0->mUnk_1adb0[2].mUnk_8c.mUnk_04 >> 12;
-                    s16 v23 = a0->mUnk_1adb0[2].mUnk_8c.mUnk_08 >> 12;
+                if (mUnk_1b204 != 0x63) {
+                    s16 v21 = mUnk_1adb0[2].mUnk_8c.mUnk_04 >> 12;
+                    s16 v23 = mUnk_1adb0[2].mUnk_8c.mUnk_08 >> 12;
                     if (v10 >= v21 && v10 < (s16) (v21 + 0x10) && v8 >= v23 && v8 < (s16) (v23 + 0x10)) {
                         v24 = 1;
                     } else {
                         v24 = 0;
                     }
                     if (v24 == 1) {
-                        a0->mUnk_1b204 = 0x63;
+                        mUnk_1b204 = 0x63;
                     }
                 } else {
                     v25 = v20 << 0xc;
                     v26 = (s32) ((0x40000000 / (s64) v25));
-                    v27 = ((u16) v1->mUnk_06 << 0xc) - 0xa000 - a0->mUnk_1adb0[2].mUnk_8c.mUnk_08;
+                    v27 = ((u16) v1->mUnk_06 << 0xc) - 0xa000 - mUnk_1adb0[2].mUnk_8c.mUnk_08;
                     if (v27 < 0) {
                         v28 = -v27;
                     } else {
@@ -157,22 +157,22 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
                     }
                     if (v28 > v26) {
                         if (v27 < 0) {
-                            ((CSignMemoListState *) a0)->func_ov030_020d27dc(3, -1, 1, 1);
+                            ((CSignMemoListState *) this)->func_ov030_020d27dc(3, -1, 1, 1);
                         } else {
-                            ((CSignMemoListState *) a0)->func_ov030_020d27dc(3, 1, 1, 1);
+                            ((CSignMemoListState *) this)->func_ov030_020d27dc(3, 1, 1, 1);
                         }
                     }
                 }
             }
         }
     } else if (v1->mUnk_0e != 0) {
-        a0->mUnk_1b204 = v3 - 1;
-        if (a0->mUnk_1b200 != 0) {
-            func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[0].mUnk_04, 1, 0x1000, v3);
-            func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[1].mUnk_04, 4, 0x1000, v3);
+        mUnk_1b204 = v3 - 1;
+        if (mUnk_1b200 != 0) {
+            func_0200b888((struct Unk0200b888 *) &mUnk_1adb0[0].mUnk_04, 1, 0x1000, v3);
+            func_0200b888((struct Unk0200b888 *) &mUnk_1adb0[1].mUnk_04, 4, 0x1000, v3);
         }
     }
-    if (a0->mUnk_1b1f0 == v6) {
+    if (mUnk_1b1f0 == v6) {
         v29 = v2->mUnk_06;
         if ((u16) (v29 & 1) != 0) {
             if (Press020d226c(a1) == 1) {
@@ -183,28 +183,28 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
         } else {
             v30 = v2->mUnk_0a;
             if ((u16) (v30 & 0x80) != 0) {
-                ((CSignMemoListState *) a0)->func_ov030_020d27dc(2, 1, 4, 8);
+                ((CSignMemoListState *) this)->func_ov030_020d27dc(2, 1, 4, 8);
             } else if ((u16) (v30 & 0x40) != 0) {
-                ((CSignMemoListState *) a0)->func_ov030_020d27dc(2, -1, 4, 8);
+                ((CSignMemoListState *) this)->func_ov030_020d27dc(2, -1, 4, 8);
             }
-            if (a0->mUnk_1b1f0 == v6) {
+            if (mUnk_1b1f0 == v6) {
                 v31 = v2->mUnk_0a;
                 if ((u16) (v31 & 0x20) != 0) {
-                    ((CSignMemoListState *) a0)->func_ov030_020d27dc(1, -1, 4, 8);
+                    ((CSignMemoListState *) this)->func_ov030_020d27dc(1, -1, 4, 8);
                 } else if ((u16) (v31 & 0x10) != 0) {
-                    ((CSignMemoListState *) a0)->func_ov030_020d27dc(1, 1, 4, 8);
+                    ((CSignMemoListState *) this)->func_ov030_020d27dc(1, 1, 4, 8);
                 }
             }
         }
     }
-    v33 = a0->mUnk_1b1f0;
+    v33 = mUnk_1b1f0;
     if (v33 != v6) {
-        ((CSignMemoListState *) a0)->func_ov030_020d1f18(v33);
-        ((CSignMemoListState *) a0)->func_ov030_020d21e8();
+        ((CSignMemoListState *) this)->func_ov030_020d1f18(v33);
+        ((CSignMemoListState *) this)->func_ov030_020d21e8();
     }
-    a1->mUnk_9c = a0->mUnk_c50[a0->mUnk_1b1f0].mUnk_c3c;
-    a1->mUnk_94 = a0->mUnk_1b1f0;
-    a1->mUnk_98 = a0->mUnk_1b1fc;
+    a1->mUnk_9c = mUnk_c50[mUnk_1b1f0].mUnk_c3c;
+    a1->mUnk_94 = mUnk_1b1f0;
+    a1->mUnk_98 = mUnk_1b1fc;
     return v3;
 }
 
@@ -381,7 +381,7 @@ void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x318 | 0x400;
-    func_0201c65c(&data_020b4da4, 3, 0, 1);
+    data_020b4da4.func_0201c65c(3, 0, 1);
     mUnk_08 = 0;
     mUnk_30 = 0;
     mUnk_38 = 0;

@@ -17,6 +17,8 @@ struct Unkov003_020fc174E;
 struct Unkov003_020fc174F;
 struct Unkov003_020fd260;
 
+struct Unkov003_020fd49cZ;
+struct Unkov003_020fd4e0Z;
 class UnkStruct_020fc174 {
 public:
     virtual void func_v0();
@@ -68,6 +70,8 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
+    s32 func_ov003_020fd49c(struct Unkov003_020fd49cZ *a1);
+    s32 func_ov003_020fd4e0(struct Unkov003_020fd4e0Z *a1);
 
     /* 08 */ u32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

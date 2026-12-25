@@ -18,6 +18,7 @@
 #include "ov003/code_020ef41c.h"
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_020d25ac.h"
+#include "main/code_02029ac4.h"
 
 struct Unkov003_020f360cY *data_ov003_02122164;
 s32 data_ov003_02122160;
@@ -164,8 +165,8 @@ struct Unkov003_020f360cV {
 };
 
 typedef s32 (*FN)(...);
-struct Unkov003_020f360cV *func_ov003_020f360c(CSkyEnvEffectManage *a0, Unkov003_020f360cZ *a1,
-                                               CCapturePokemonState *a2) {
+struct Unkov003_020f360cV *CSkyEnvEffectManage::func_ov003_020f360c(struct Unkov003_020f360cZ *a1,
+                                                                    CCapturePokemonState *a2) {
     struct Unkov003_020f360cY *v1;
     s32 v2;
     struct Unkov003_020f360cX *v3;
@@ -183,7 +184,7 @@ struct Unkov003_020f360cV *func_ov003_020f360c(CSkyEnvEffectManage *a0, Unkov003
             break;
         }
     }
-    v7 = (Unkov003_020f360cV *) func_02012934((Unk02012934B *) a0, (CActor *) v1, 0);
+    v7 = (Unkov003_020f360cV *) func_02012934((CActor *) v1, 0);
     ((CCapturePokemon *) v7)->func_v26();
     v7->mUnk_1e6 = a1->mUnk_04;
     v7->mUnk_08 = a1->mUnk_00;

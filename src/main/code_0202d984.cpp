@@ -133,7 +133,7 @@ void CEnvEffectStormSmoke::func_v7(struct Unk02033348B *a1) {
     b0.mUnk_0e = mUnk_90;
     b0.mUnk_10 = mUnk_80;
     b0.mUnk_12 = mUnk_84;
-    func_020293ec(this, &b0, 0);
+    func_020293ec(&b0, 0);
     if (mUnk_e8 == 0xff) {
         mUnk_10c = 1;
         mUnk_110 = 8;
@@ -478,7 +478,7 @@ void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
                     G3_MtxMode(1);
                     a0->mUnk_bc = 0x20;
                     a0->mUnk_c0 = v5->mUnk_0c;
-                    func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) a0->mUnk_a8);
+                    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) a0->mUnk_a8);
                     MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
                     G3_PushMtx();
                     s32 w = a0->mUnk_98 << 0xc;
@@ -801,11 +801,11 @@ void CEnvEffectStormEdge::func_v7(struct Unk02033348B *a1) {
     mUnk_fc = p1->mUnk_18;
     mUnk_100 = 1;
     mUnk_58 = v3;
-    ::func_0202ea08(this);
+    func_0202ea08();
     mUnk_e8 = 0;
     mUnk_74 = 0x5a;
     mUnk_104 = 0x1800;
-    ::func_0202ed8c(this, 0, &mUnk_108);
+    func_0202ed8c(0, &mUnk_108);
     func_v5(0xf0);
 }
 
@@ -848,7 +848,7 @@ struct Unk0202ea08C_2 {
     /* 02 */ s16 mUnk_02;
 };
 
-void func_0202ea08(CEnvEffectStormEdge *a0) {
+void CEnvEffectStormEdge::func_0202ea08() {
     struct Unk0202ea08B *v1;
     Unk020292c4B *v2;
     s32 v3;
@@ -859,31 +859,31 @@ void func_0202ea08(CEnvEffectStormEdge *a0) {
     s16 sp14;
     u8 sp18[20];
 
-    func_020765e4((struct Unk0207638cB *) sp18, a0->mUnk_28[0], a0->mUnk_f8);
-    func_02074ddc(sp18, 0, 0, 3, a0->mUnk_fc, a0->mUnk_100, 0);
+    func_020765e4((struct Unk0207638cB *) sp18, mUnk_28[0], mUnk_f8);
+    func_02074ddc(sp18, 0, 0, 3, mUnk_fc, mUnk_100, 0);
     func_02074cc8(sp18, 0x7fff);
-    v1 = (Unk0202ea08B *) a0->mUnk_a4;
+    v1 = (Unk0202ea08B *) mUnk_a4;
     func_02074e70(sp18, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
-    v2 = (Unk020292c4B *) a0->mUnk_a0;
+    v2 = (Unk020292c4B *) mUnk_a0;
     func_02074e1c(sp18, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 3, 0, 1, (u16) v2->mUnk_0c << 3);
     func_02074ea8(sp18, 3);
     func_02074cec(sp18, 0, 0);
-    v3 = (s32) ((((s64) (a0->mUnk_84 << 0xc) << 0xc) / (s64) (a0->mUnk_f4 / 2)));
-    v4 = (Unk0202ea08C_2 *) (a0->mUnk_f0);
-    a0->func_0202e8fc(((Unk0202ea08C_2 *) (a0->mUnk_f0))->mUnk_00, v4->mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
+    v3 = (s32) ((((s64) (mUnk_84 << 0xc) << 0xc) / (s64) (mUnk_f4 / 2)));
+    v4 = (Unk0202ea08C_2 *) (mUnk_f0);
+    func_0202e8fc(((Unk0202ea08C_2 *) (mUnk_f0))->mUnk_00, v4->mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
     func_02074d30(sp18, sp16, sp14, 0);
     v5 = 1;
-    if (a0->mUnk_f4 > 1) {
+    if (mUnk_f4 > 1) {
         do {
-            func_02074cec(sp18, (v5 & 1) != 0 ? a0->mUnk_80 << 0xc : 0, MUL_FIXED12_ROUNDED_S64(v3, (v5 + 1) >> 1));
-            v9 = (Unk0202ea08C_2 *) (a0->mUnk_f0);
-            a0->func_0202e8fc(v9[v5].mUnk_00, v9[v5].mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
+            func_02074cec(sp18, (v5 & 1) != 0 ? mUnk_80 << 0xc : 0, MUL_FIXED12_ROUNDED_S64(v3, (v5 + 1) >> 1));
+            v9 = (Unk0202ea08C_2 *) (mUnk_f0);
+            func_0202e8fc(v9[v5].mUnk_00, v9[v5].mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
             func_02074d6c(sp18, sp16, sp14);
             v5++;
-        } while (v5 < a0->mUnk_f4);
+        } while (v5 < mUnk_f4);
     }
     func_02074ecc(sp18);
-    a0->mUnk_3c[0] = func_02076604((struct Unk0207638cB *) sp18);
+    mUnk_3c[0] = func_02076604((struct Unk0207638cB *) sp18);
 }
 
 void CEnvEffectStormEdge::func_v9() {
@@ -900,14 +900,14 @@ void CEnvEffectStormEdge::func_v8(u32 a1) {
     s32 v4;
     s32 v5;
 
-    ::func_0202ea08(this);
+    func_0202ea08();
     CEnvEffectBase::func_v18(1, -1);
     v1 = mUnk_74;
     if (v1 != 0) {
         v2 = v1 - 1;
         mUnk_74 = v2;
         if (v2 == 0) {
-            ::func_0202ed8c(this, 1, &mUnk_108);
+            func_0202ed8c(1, &mUnk_108);
             mUnk_e8 = 1;
         }
         func_0202ede0(&mUnk_108, 0);
@@ -936,7 +936,7 @@ void CEnvEffectStormEdge::func_v3(IDrawableListener *a1) {
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
-    func_02029238(this, 0);
+    func_02029238(0);
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
@@ -951,7 +951,7 @@ extern const u8 data_0209bffc[];
 extern const u8 data_0209bffe[];
 extern const u8 data_0209c000[];
 
-void func_0202ed8c(CEnvEffectStormEdge *a0, s32 a1, struct Unk0202ed8c *a2) {
+void CEnvEffectStormEdge::func_0202ed8c(s32 a1, struct Unk0202ed8c *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

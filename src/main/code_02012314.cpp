@@ -6,6 +6,8 @@
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
 #include "code_02079d64.h"
+#include "main/code_02010000.h"
+#include "ov002/code_020d8404_ov002.h"
 
 s32 func_02012314(struct Unk02012214 *a0, u32 a1) {
     s32 v1;
@@ -438,7 +440,8 @@ struct Unk02012934D {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-struct Unk02012934_2 *func_02012934(struct Unk02012934B *a0, CActor *a1, s32 a2) {
+struct Unk02012934_2 *CActorManage::func_02012934(CActor *a1, s32 a2) {
+    struct Unk02012934B *a0 = (struct Unk02012934B *) this;
     struct Unk02012934_2 *r;
     struct Unk02012934_2 **v1 = a0->mUnk_08;
     r = 0;
@@ -578,15 +581,15 @@ struct Unk02012de8Z {
     /* 08 */ s32 *mUnk_08;
 };
 
-s32 func_02012de8(struct Unk02012de8Z *a0, s32 a1) {
+s32 CFieldPartyManage::func_02012de8(s32 a1) {
     s32 v2;
     u32 v3;
 
     v2 = 0;
-    for (v3 = 0; v3 < a0->mUnk_04; v3++) {
-        if (a0->mUnk_08[a1] != 0) {
+    for (v3 = 0; v3 < mUnk_04; v3++) {
+        if (mUnk_08[a1] != 0) {
             if (v2 == a1) {
-                return a0->mUnk_08[a1];
+                return mUnk_08[a1];
             }
             v2++;
         }

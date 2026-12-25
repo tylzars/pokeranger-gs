@@ -96,8 +96,8 @@ s32 func_02064728(struct Unk02064728 *a0) {
     sp0.mUnk_04 = a0->mUnk_04 << 0xc;
     sp0.mUnk_00 = (v1 << 0xc);
     s32 v2 = a0->mUnk_0c;
-    func_02064068((CTutorialObject *) func_020645c8(0), (struct Unkov002_020ec5d8 *) &sp0, (v3 = a0->mUnk_08 << 0xc),
-                  v2);
+    ((CTutorialObject *) (func_020645c8(0)))
+        ->func_02064068((struct Unkov002_020ec5d8 *) &sp0, (v3 = a0->mUnk_08 << 0xc), v2);
     return 0;
 }
 
@@ -131,7 +131,7 @@ s32 func_020647c0(struct Unk02064728 *a0) {
     v2 = (a0->mUnk_08 << 16) / 360;
     v4 = a0->mUnk_0c;
     v5 = (CTutorialObject *) func_020645c8(0);
-    func_02064210(v5, v3, v1, v2, v4);
+    ((CTutorialObject *) v5)->func_02064210(v3, v1, v2, v4);
     return 0;
 }
 
@@ -273,7 +273,7 @@ s32 func_02064a08(struct Unk02064a08Z *a0) {
     v4 = a0->mUnk_0c << 0xc;
     v5 = (Unk020645c8 *) (func_020645c8(v1));
     if (v5) {
-        func_02064068((CTutorialObject *) v5, (struct Unkov002_020ec5d8 *) &sp0, v4, v3);
+        ((CTutorialObject *) v5)->func_02064068((struct Unkov002_020ec5d8 *) &sp0, v4, v3);
     }
     return 0;
 }
@@ -330,14 +330,14 @@ s32 func_02064af0(struct Unk02064af0Z *a0) {
     v6 = (v2 << 0x10) / 0x168;
     v7 = (CTutorialObject *) func_020645c8(a0->mUnk_00);
     if (v7 != 0) {
-        func_02064210(v7, v4, v5, v6, v3);
+        ((CTutorialObject *) v7)->func_02064210(v4, v5, v6, v3);
     }
     return 0;
 }
 
 s32 func_02064b6c(struct Unk02064640 *a0) {
-    func_020634f4((CTutorialManage *) ((s32) &data_020c15a8), a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc,
-                  a0->mUnk_0c << 0xc, a0->mUnk_10);
+    ((CTutorialManage *) (((s32) &data_020c15a8)))
+        ->func_020634f4(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08 << 0xc, a0->mUnk_0c << 0xc, a0->mUnk_10);
     return 0;
 }
 
@@ -581,12 +581,12 @@ Unk02064f0cZ::Unk02064f0cZ() {
     mUnk_30 = 0;
 }
 
-s32 func_02064f40(struct Unk020c1c74 *a0, s32 a1) {
+s32 Unk02064f0cZ::func_02064f40(s32 a1) {
     u32 v1;
 
     for (v1 = 0; v1 < 9; v1++) {
-        if (a0->mUnk_08[v1] < 0) {
-            a0->mUnk_08[v1] = a1;
+        if (mUnk_08[v1] < 0) {
+            mUnk_08[v1] = a1;
             return 1;
         }
     }

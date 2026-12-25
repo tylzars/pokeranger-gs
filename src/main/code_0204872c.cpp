@@ -20,7 +20,8 @@
 
 const u8 data_0209c3a4[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
 
-void func_0204872c(struct Unk0204856c *a0) {
+void CCommuWireless::func_0204872c() {
+    struct Unk0204856c *a0 = (struct Unk0204856c *) this;
     s32 v1;
 
     v1 = a0->mUnk_244;

@@ -268,7 +268,7 @@ void CCaptureBeforeState::func_v0(CCaptureContext *a1) {
     func_02074110();
     func_02074124();
     GX_SetBankForBG(0x10);
-    func_ov003_020f99f0(this, a1);
+    func_ov003_020f99f0(a1);
     func_ov003_020f9aec(a1);
     func_ov003_020f9fd4((Unkov003_020f93e4Y *) a1);
     data_020aa2d4->func_02002960(v2, (void *) ((void *) data_ov003_0211c2ac), 0x70,
@@ -310,7 +310,7 @@ void CCaptureBeforeState::func_v4(Unkov003_020f953cY *a1) {
     func_020091b0(&data_020aa770, 0x1000000);
     func_020091b0(&data_020aa770, 0x100010c);
     if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
-        func_0201c65c(&data_020b4da4, 1, 2, 1);
+        data_020b4da4.func_0201c65c(1, 2, 1);
     }
     func_02009e60((u8 *) b32);
 }
@@ -359,7 +359,7 @@ void CCaptureBeforeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
 
     switch (a0->mUnk_04) {
         case 0:
-            func_020224f0(&data_020b61b0, 0, 2, 0);
+            data_020b61b0.func_020224f0(0, 2, 0);
             a0->mUnk_70 = 0x60;
             a0->mUnk_06 = 0;
             a0->mUnk_04 = 1;
@@ -433,14 +433,14 @@ void CCaptureBeforeState::func_v1(Unkov003_020d2284 *a1, s32 a2) {
         case 7:
             a0->mUnk_06 = a0->mUnk_06 + 1;
             if (a0->mUnk_06 > 9) {
-                func_02022538((s32) &data_020b61b0, (s32) 0, (s32) 8, (s32) 2);
+                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538((s32) 0, (s32) 8, (s32) 2);
                 a0->mUnk_04 = 8;
                 a0->mUnk_06 = 0;
             }
             break;
         case 8:
-            if (func_02022664((Unk02022610 *) &data_020b61b0, 0) == 0) {
-                func_ov003_020d3d80((Unkov003_020d2a30 *) p1, 1);
+            if (data_020b61b0.func_02022664(0) == 0) {
+                ((CCaptureContext *) p1)->func_ov003_020d3d80(1);
             }
             break;
     }
@@ -465,7 +465,7 @@ s32 CCaptureBeforeState::func_v2() {
     return v2;
 }
 
-void func_ov003_020f99f0(CCaptureBeforeState *a0, CCaptureContext *a1) {
+void CCaptureBeforeState::func_ov003_020f99f0(CCaptureContext *a1) {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc;
     struct Unk0200a910 b0;

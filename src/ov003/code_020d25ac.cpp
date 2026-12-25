@@ -58,7 +58,7 @@ void CCaptureContext::func_v11() {
         func_ov003_020d3754(0);
         data_ov003_0211e224.mUnk_0c->mUnk_1c = 0;
     }
-    ::func_ov003_020d2644((this));
+    ((CCaptureContext *) ((this)))->func_ov003_020d2644();
     data_020b617c.func_02021e10();
 }
 
@@ -459,7 +459,7 @@ void func_ov003_020d2f6c(CCaptureContext *a0) {
         if (a0->mUnk_10 == 5) {
             return;
         }
-        func_ov003_020d3d80((Unkov003_020d2a30 *) a0, 5);
+        ((CCaptureContext *) a0)->func_ov003_020d3d80(5);
         return;
     }
     if (a0->func_v14() == 0) {
@@ -474,7 +474,7 @@ void func_ov003_020d2f6c(CCaptureContext *a0) {
     a0->mUnk_35 = v1;
     if (a0->mUnk_2e == 0) {
         if (a0->func_v13() == 0) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a0, 5);
+            ((CCaptureContext *) a0)->func_ov003_020d3d80(5);
             a0->mUnk_2e = 1;
             return;
         }
@@ -487,17 +487,17 @@ void func_ov003_020d2f6c(CCaptureContext *a0) {
         }
         v4 = a0->mUnk_33;
         if (v4 == 2) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a0, 5);
+            ((CCaptureContext *) a0)->func_ov003_020d3d80(5);
             a0->mUnk_2e = 1;
             return;
         }
         if (v4 == 3) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a0, 5);
+            ((CCaptureContext *) a0)->func_ov003_020d3d80(5);
             a0->mUnk_2e = 1;
             return;
         }
         if (v4 == 7) {
-            func_ov003_020d3d80((Unkov003_020d2a30 *) a0, 5);
+            ((CCaptureContext *) a0)->func_ov003_020d3d80(5);
             a0->mUnk_2e = 1;
             return;
         }
@@ -517,7 +517,7 @@ void func_ov003_020d2f6c(CCaptureContext *a0) {
         if (a0->mUnk_34 == 0) {
             return;
         }
-        func_ov003_020d3d80((Unkov003_020d2a30 *) a0, v4);
+        ((CCaptureContext *) a0)->func_ov003_020d3d80(v4);
         return;
     }
     v6 = a0->mUnk_10;
@@ -525,14 +525,14 @@ void func_ov003_020d2f6c(CCaptureContext *a0) {
         return;
     }
     if (a0->func_v13() == 0) {
-        func_ov003_020d3d80((Unkov003_020d2a30 *) a0, 5);
+        ((CCaptureContext *) a0)->func_ov003_020d3d80(5);
         return;
     }
     v7 = a0->mUnk_33;
     if (v7 == a0->mUnk_10) {
         return;
     }
-    func_ov003_020d3d80((Unkov003_020d2a30 *) a0, v7);
+    ((CCaptureContext *) a0)->func_ov003_020d3d80(v7);
     if (a0->mUnk_33 == 6) {
         a0->mUnk_2e = 0;
     }

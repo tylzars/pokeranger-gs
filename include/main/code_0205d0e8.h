@@ -17,9 +17,7 @@ extern const u8 data_0209c51c[];
 extern u8 data_020bd41c[];
 
 void func_0205d1cc(s32 a0, s32 a1);
-s32 func_0205d200(class Unk020bd32c *a0, s32 a1);
 void func_0205d234(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_0205d2a4(class Unk020bd32c *a0, s32 a1, s32 a2);
 s32 func_0205d3ac(void *a0, s32 a1);
 s32 func_0205d804(s32 a0);
 s32 func_0205d860(void);

@@ -25,6 +25,11 @@ public:
     virtual void func_v7();
     virtual void func_v8();
     virtual void func_v9();
+    void func_ov003_02112940();
+    void func_ov003_02112994(s32 a1);
+    void func_ov003_02112b74(s32 a1);
+    void func_ov003_02112b94(s32 a1);
+    void func_ov003_02112be4(s32 a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -38,6 +43,10 @@ public:
     virtual ~CSkyShotObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    void func_ov003_02112390();
+    void func_ov003_02112524();
+    void func_ov003_021125a0();
+    void func_ov003_021125ec();
 
     /* 258 */ s32 mUnk_258;
     /* 25c */ s32 mUnk_25c;
@@ -71,23 +80,12 @@ public:
     virtual void func_v8();
     virtual void func_v9();
     virtual void func_v10();
+    void func_ov003_02113d3c();
 
     /* 08 */ Unk0200a910 mUnk_08;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
 };
 
-void func_ov003_02112084(CSkyShotObjectManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_ov003_021120fc(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3);
-void func_ov003_02112390(CSkyShotObject *a0);
 void func_ov003_0211259c(void);
-void func_ov003_02112524(CSkyShotObject *a0);
-void func_ov003_021125a0(CSkyShotObject *a0);
-void func_ov003_021125ec(CSkyShotObject *a0);
-s32 func_ov003_021126e8(CSkyActor *a0, CSkyActor *a1);
-s32 func_ov003_021127bc(CSkyActor *a0, s32 a1);
-void func_ov003_02112940(CSkyUpper *a0);
-void func_ov003_02112994(CSkyUpper *a0, s32 a1);
-void func_ov003_02112b74(CSkyUpper *a0, s32 a1);
-void func_ov003_02112b94(CSkyUpper *a0, s32 a1);
-void func_ov003_02112be4(CSkyUpper *a0, s32 a1);

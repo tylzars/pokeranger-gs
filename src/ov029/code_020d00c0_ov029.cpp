@@ -228,7 +228,7 @@ void CMultiPlayToFieldScene::func_v10() {
     mUnk_10.func_0200a8e0();
     mUnk_10.func_0200a8f0();
     mUnk_10.func_0200a900();
-    func_0201c65c(&data_020b4da4, 1, 0, 1);
+    data_020b4da4.func_0201c65c(1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
     data_020b617c.func_02021c8c();
@@ -287,13 +287,13 @@ s32 CMultiPlayToFieldScene::func_v2() {
     switch (v1) {
         case 0:
             if (func_02022800((u16 *) (Unk020b6208 *) func_020227d8()) == 0) {
-                ((s32(*)(...)) func_02022538)(&data_020b61b0, 0, 0x1e, 1);
-                ((s32(*)(...)) func_02022538)(&data_020b61b0, 1, 0x1e, 1);
+                data_020b61b0.func_02022538(0, 0x1e, 1);
+                data_020b61b0.func_02022538(1, 0x1e, 1);
                 mUnk_68 = 1;
             }
             break;
         case 1:
-            if (func_02022664((struct Unk02022610 *) &data_020b61b0, 0) == 0) {
+            if (data_020b61b0.func_02022664(0) == 0) {
                 return 1;
             }
             break;
@@ -302,7 +302,7 @@ s32 CMultiPlayToFieldScene::func_v2() {
 }
 
 void CMultiPlayToFieldScene::func_v3() {
-    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
 }
 
 void CMultiPlayToFieldScene::func_v7(s32 a1) {

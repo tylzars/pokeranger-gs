@@ -154,11 +154,11 @@ void CActorIcon::func_020500b8(s32 a1) {
         a0->mUnk_04.mUnk_148.mUnk_18 = 0x1000;
         a0->mUnk_04.mUnk_148.mUnk_1c = 0x1000;
     }
-    func_02050204(a0, 1);
+    ((CActorIcon *) a0)->func_02050204(1);
 }
 
-void func_02050204(void *param_1, s32 a1) {
-    struct Unk0204f550 *a0 = (struct Unk0204f550 *) param_1;
+void CActorIcon::func_02050204(s32 a1) {
+    struct Unk0204f550 *a0 = (struct Unk0204f550 *) this;
     struct Unk0209c3d4 b0 = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
     struct Unk0209c3d4 b1 = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 v1 = 0;
@@ -215,11 +215,11 @@ void CActorIcon::func_02050310(s32 a1) {
         a0->mUnk_04.mUnk_148.mUnk_18 = 0x1000;
         a0->mUnk_04.mUnk_148.mUnk_1c = 0x1000;
     }
-    func_0205045c(a0, 1);
+    ((CActorIcon *) a0)->func_0205045c(1);
 }
 
-void func_0205045c(void *param_1, s32 a1) {
-    struct Unk0204f550 *a0 = (struct Unk0204f550 *) param_1;
+void CActorIcon::func_0205045c(s32 a1) {
+    struct Unk0204f550 *a0 = (struct Unk0204f550 *) this;
     struct Unk0209c3d4 b0 = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
     struct Unk0209c3d4 b1 = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 v1 = 0;
@@ -276,11 +276,11 @@ void CActorIcon::func_02050568(s32 a1) {
         a0->mUnk_04.mUnk_148.mUnk_18 = 0x1000;
         a0->mUnk_04.mUnk_148.mUnk_1c = 0x1000;
     }
-    func_020506b4(a0, 1);
+    ((CActorIcon *) a0)->func_020506b4(1);
 }
 
-void func_020506b4(void *param_1, s32 a1) {
-    struct Unk0204f550 *a0 = (struct Unk0204f550 *) param_1;
+void CActorIcon::func_020506b4(s32 a1) {
+    struct Unk0204f550 *a0 = (struct Unk0204f550 *) this;
     struct Unk0209c3d4 b0 = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
     struct Unk0209c3d4 b1 = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 v1 = 0;

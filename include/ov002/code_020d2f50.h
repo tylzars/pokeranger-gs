@@ -380,7 +380,6 @@ struct Unkov002_020d337cY;
 struct Unkov002_020d337cW;
 class CFieldScene;
 s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2);
-void func_ov002_020d3660(CFieldScene *a0);
 
 class CFieldActorEffectManage : public CActorEffectManage {
 public:

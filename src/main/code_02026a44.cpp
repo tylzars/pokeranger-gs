@@ -117,7 +117,7 @@ void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3) {
         case 0xf:
             func_02029ac4((void *) (a0 + 0x4e8), 0x2115);
             func_02029d8c((struct Unk0202a34c *) (a0 + 0x4e8), 0x2116);
-            func_02024bb0((void *) a0, 0x106, -1);
+            ((UnkStruct_020287f4 *) a0)->func_02024bb0(0x106, -1);
             if (a1 == 3) {
                 sp0.mUnk_02 = 0x14;
             } else if (a1 == 0xf) {
@@ -152,7 +152,7 @@ void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3) {
             func_02029ac4((void *) (a0 + 0x4e8), 0x2115);
             func_02029d8c((struct Unk0202a34c *) (a0 + 0x4e8), 0x2116);
             if (a1 == 0xc) {
-                func_02024bb0((void *) a0, 0x105, -1);
+                ((UnkStruct_020287f4 *) a0)->func_02024bb0(0x105, -1);
             }
             sp0.mUnk_02 = 0x15;
             sp0.mUnk_12 = a1;
@@ -161,7 +161,7 @@ void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3) {
             func_02029ac4((void *) (a0 + 0x4e8), 0x2115);
             func_02029d8c((struct Unk0202a34c *) (a0 + 0x4e8), 0x2116);
             sp0.mUnk_02 = 0x15;
-            func_02024bb0((void *) a0, 0x104, -1);
+            ((UnkStruct_020287f4 *) a0)->func_02024bb0(0x104, -1);
             break;
         case 6:
             sp0.mUnk_02 = 0x16;

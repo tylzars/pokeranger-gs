@@ -293,7 +293,7 @@ void func_ov003_020e22d4(s32 a0) {
     v4 = 0;
     do {
         v6 = v4 * v1;
-        if (func_02052910((CLineBase *) &p->mUnk_170, (Unk020139a0B *) ((s32) &sp0), v6 / 0x14) != 0) {
+        if (((CLineBase *) &p->mUnk_170)->func_02052910((Unk020139a0B *) ((s32) &sp0), v6 / 0x14) != 0) {
             v3->func_v9(sp0.mUnk_00, sp0.mUnk_04);
             sp0.mUnk_04 -= 0x40000;
             v2->mUnk_240[0].mUnk_148.mUnk_18 = 0x1000;
@@ -585,7 +585,7 @@ s32 func_ov003_020e26e8(Unkov003_020e26e8Z *a0, s32 a1) {
     v1 = a0->mUnk_92;
     if ((u32) v1 >= 5) {
         if (v1 % 5 == 0) {
-            func_ov003_020e2d90((Unkov003_020e2d90 *) a0, 0x15e);
+            ((CCapturePlayer *) a0)->func_ov003_020e2d90(0x15e);
         }
     }
     v2 = a0->mUnk_e6;
@@ -601,7 +601,7 @@ s32 func_ov003_020e26e8(Unkov003_020e26e8Z *a0, s32 a1) {
 void func_ov003_020e2784(Unkov003_020dd790 *a0) {
     CActor *v1;
 
-    func_ov003_020e2d90((Unkov003_020e2d90 *) a0, 0x175);
+    ((CCapturePlayer *) a0)->func_ov003_020e2d90(0x175);
     a0->mUnk_15b = 0x20;
     v1 = (CActor *) &a0->mUnk_3b0c;
     v1->func_v5(1, 1);

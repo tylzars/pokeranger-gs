@@ -141,7 +141,7 @@ void UnkStruct_020287f4::func_02023108() {
     CEnvEffectBase *v10;
     CEnvEffectBase *v11;
 
-    func_02029964((UnkStruct_02029a00 *) &o->mUnk_4e8);
+    ((UnkStruct_02029a00 *) &o->mUnk_4e8)->func_02029964();
     for (v1 = 0; v1 < 0x20; v1++) {
         v2 = o->mUnk_00[v1];
         if (v2) {
@@ -365,7 +365,7 @@ s32 UnkStruct_020287f4::func_02023648(s32 a1) {
             return func_0202815c(a1, 0x80, 0x80);
         }
         func_02025778(a1);
-        return func_02024bb0(this, a1, -1);
+        return func_02024bb0(a1, -1);
     }
     v4 = 0;
     for (v5 = 0; v5 < v1; v5++) {
@@ -384,7 +384,7 @@ s32 UnkStruct_020287f4::func_02023648(s32 a1) {
         for (v7 = 0; v7 < v2[v5].mUnk_02; v7++) {
             func_02025778(v2[v5].mUnk_00);
             if (v2[v5].mUnk_00 != 0xf1) {
-                func_02024bb0(this, v2[v5].mUnk_00, v7);
+                func_02024bb0(v2[v5].mUnk_00, v7);
             }
         }
     }

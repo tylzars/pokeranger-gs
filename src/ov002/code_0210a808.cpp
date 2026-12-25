@@ -29,6 +29,7 @@
 #include "ov002/code_020d2f50_types.h"
 #include "ov002/code_020d6408_types.h"
 #include "registers.h"
+#include "ov002/code_02106254.h"
 
 u8 data_ov002_02124cc0[16] = "ReleaseResource";
 u8 data_ov002_02124d14[16] = "CommuField.cpp";
@@ -41,8 +42,8 @@ static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline_j() {
     return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
 }
 
-void func_ov002_0210a808(CFieldUpperLobby *a0) {
-    struct Unkov002_0210a808 *v1 = (struct Unkov002_0210a808 *) a0;
+void CFieldUpperLobby::func_ov002_0210a808() {
+    struct Unkov002_0210a808 *v1 = (struct Unkov002_0210a808 *) this;
     s32 v2;
     struct Unkov002_0210a808E *v3;
     s32 v4;
@@ -80,7 +81,7 @@ void func_ov002_0210a808(CFieldUpperLobby *a0) {
     v1->mUnk_23cc = v5[v4].mUnk_00_c;
     v2 = (s32) data_020bd4c0.func_0205f578(func_02062858(v2));
     v1->mUnk_23d0 = func_ov002_0210a808_inline_j()->mUnk_18c6;
-    v1->mUnk_23d4 = func_ov002_0210aa40((s32) a0, (struct Unkov002_0210aa40 *) v2, v1->mUnk_23c8) * 100 / 60;
+    v1->mUnk_23d4 = func_ov002_0210aa40((s32) this, (struct Unkov002_0210aa40 *) v2, v1->mUnk_23c8) * 100 / 60;
     if (v1->mUnk_23d4 > 999) {
         v1->mUnk_23d4 = 999;
     }

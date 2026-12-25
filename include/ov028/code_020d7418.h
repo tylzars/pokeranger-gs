@@ -54,6 +54,7 @@ public:
     virtual ~CDemoLine();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(IDrawableListener *a1);
+    void func_ov028_020d7a1c();
 
     /* 00c */ s32 mUnk_0c;
     /* 010 */ struct Unkov028_020d7b08Z mUnk_10[0x100];
@@ -187,8 +188,6 @@ struct Unkov028_020d7418C {
 };
 
 void func_ov028_020d76f0(struct Unkov028_020d76f0 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_ov028_020d7720(struct Unkov028_020d5e64 *a0, s32 a1);
-s32 func_ov028_020d776c(CDemoLargeBmpMap *a0, s32 a1, void *a2);
 void func_ov028_020d7884(s32 a0, s32 a1);
 void func_ov028_020d78b8(struct Unk02002150Z *a0);
 void func_ov028_020d78c4(s32 a0);
@@ -196,5 +195,4 @@ void func_ov028_020d78e0(s32 a0, s8 *a1);
 void func_ov028_020d7910(s32 a0, s8 *a1);
 void func_ov028_020d7938(s32 a0, s8 *a1);
 s32 func_ov028_020d795c(struct Unkov028_020d795c *a0);
-void func_ov028_020d7a1c(struct Unkov028_020d79e8 *a0);
 void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2);

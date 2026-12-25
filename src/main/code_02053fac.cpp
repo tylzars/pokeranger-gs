@@ -770,7 +770,7 @@ void func_02054640(struct Unk02054640V *a0) {
 
     a0->mUnk_188 = 0;
     func_02054620((struct Unk02054620 *) a0);
-    func_02052c50((struct CPokemonSkillScriptManage *) a0->mUnk_88);
+    ((CPokemonSkillScriptManage *) a0->mUnk_88)->func_02052c50();
     if (a0->mUnk_180->mUnk_12 != -1) {
         return;
     }
@@ -875,5 +875,5 @@ void func_02054710(CPokemonSkill *a0, void *a1, void *a2) {
 
 void CActorEffectPokemonSkill::func_v24() {
     func_020568f4();
-    func_02056a44(this);
+    func_02056a44();
 }

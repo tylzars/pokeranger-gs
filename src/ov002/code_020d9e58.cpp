@@ -223,12 +223,12 @@ s32 func_ov002_020d9e58(struct Unkov002_021260e0_28 *a0, struct Unkov002_020d9e5
         Unk020031ac pos = *((CActor *) a0->mUnk_128)->func_v11();
         pos.mUnk_04 -= 0xc000;
         s32 dist = func_02003108(a1.mUnk_00 - pos.mUnk_00, top - pos.mUnk_04);
-        return dist >= func_ov002_020d9ef4((CFieldContext *) a0) / 2 << 0xc;
+        return dist >= ((CFieldContext *) a0)->func_ov002_020d9ef4() / 2 << 0xc;
     }
     return 0;
 }
 
-s32 func_ov002_020d9ef4(class CFieldContext *a0) {
+s32 CFieldContext::func_ov002_020d9ef4() {
     s32 v2;
 
     v2 = 0x58;
@@ -485,7 +485,7 @@ void func_ov002_020d9f5c(struct Unkov002_020d4140_6 *a0, s32 a1) {
     s32 v5;
 
     v1 = &data_020bd32c;
-    if (func_0205d200(v1, (s32) a0->mUnk_1f30) == 0) {
+    if (((Unk020bd32c *) v1)->func_0205d200((s32) a0->mUnk_1f30) == 0) {
         return;
     }
     v2 = a0->mUnk_1f3c;
@@ -493,7 +493,7 @@ void func_ov002_020d9f5c(struct Unkov002_020d4140_6 *a0, s32 a1) {
     for (; v3 < v2->mUnk_0c; v3++) {
         v4 = (CFieldTargetObject *) func_02012dd0((struct Unk02012dd0Z *) v2, v3);
         if (v4 && (a1 == 0 || (v4->mUnk_920->mUnk_12 & 0x20) == 0)) {
-            v5 = func_0205d2a4(v1, a0->mUnk_1f30, v3);
+            v5 = ((Unk020bd32c *) v1)->func_0205d2a4(a0->mUnk_1f30, v3);
             switch (v5) {
                 case 0:
                 default:
@@ -547,7 +547,7 @@ void CFieldContext::func_v35(s32 a1) {
     if (v1 == 0) {
         return;
     }
-    func_ov002_021068a8(v1, 1, 0, 1, a1);
+    ((CFieldUpper *) v1)->func_ov002_021068a8(1, 0, 1, a1);
 }
 
 s32 CFieldContext::func_ov002_020da124() {

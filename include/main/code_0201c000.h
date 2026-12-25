@@ -24,6 +24,10 @@ public:
     s32 func_0201df68();
     void func_0201df70();
     void func_0201d6b4();
+    void func_0201c9b0(s32 a1, s32 a2);
+    void func_0201c65c(s32 a1, s32 a2, s32 a3);
+    void func_0201dd18();
+    void func_0201df40(s32 a1);
 
     /* 000 */ COBJText mUnk_00;
     /* 048 */ s32 mUnk_48;

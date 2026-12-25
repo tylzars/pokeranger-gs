@@ -241,7 +241,7 @@ void CBinaryFileLoadManage::func_020028bc() {
     v2 = a0->mUnk_66c;
     v3 = &a0->mUnk_668;
     do {
-        func_02002d14(((struct Unk020028bcY *) this), (struct Unk02002d14Y *) &v2[v1]);
+        ((CBinaryFileLoadManage *) (((struct Unk020028bcY *) this)))->func_02002d14((struct Unk02002d14Y *) &v2[v1]);
         *v3 = *v3 + 1;
         *v3 = *v3 & 0xff;
         v1 = a0->mUnk_668;
@@ -394,7 +394,7 @@ s32 CBinaryFileLoadManage::func_02002a34(struct Unk02002a34B *p1) {
     return 0;
 }
 
-s32 func_02002d14(struct Unk020028bcY *a0, struct Unk02002d14Y *a1) {
+s32 CBinaryFileLoadManage::func_02002d14(struct Unk02002d14Y *a1) {
     CBinaryFile *v1;
     s32 v2;
 

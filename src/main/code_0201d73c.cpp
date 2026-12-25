@@ -427,7 +427,8 @@ struct Unk020aa7d4_3 {
 static inline s32 GetObjCharVramMode() {
     return (s32) (reg_GX_DISPCNT & 0x300010);
 }
-void func_0201dd18(struct Unk0201dd18 *a0) {
+void UnkStruct_020b4da4::func_0201dd18() {
+    struct Unk0201dd18 *a0 = (struct Unk0201dd18 *) this;
     struct Unk020aa7d4_3 *v1;
     s32 v4;
     s32 v5;
@@ -515,7 +516,8 @@ struct Unk0201df40 {
     /* 8bc */ struct Unk0201e4f0_5 mUnk_8bc;
 };
 
-void func_0201df40(struct Unk0201df40 *a0, s32 a1) {
+void UnkStruct_020b4da4::func_0201df40(s32 a1) {
+    struct Unk0201df40 *a0 = (struct Unk0201df40 *) this;
     s32 v1;
     s32 v2;
 

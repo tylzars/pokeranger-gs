@@ -321,12 +321,12 @@ s32 func_ov002_0211f5cc(void) {
 }
 
 s32 func_ov002_0211f614(s32 a0, s32 a1, s32 a2) {
-    func_ov002_020deab0((struct Unkov002_020deab0Y_2 *) (&data_ov002_021261ec), a1, a2);
+    data_ov002_021261ec.func_ov002_020deab0(a1, a2);
     return 0;
 }
 
 s32 func_ov002_0211f62c(void) {
-    return func_ov002_020deb68((struct Unkov002_020deb68 *) &data_ov002_021261ec) != 1;
+    return data_ov002_021261ec.func_ov002_020deb68() != 1;
 }
 
 s32 func_ov002_0211f64c(s32 *a0) {

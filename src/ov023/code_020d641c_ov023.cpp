@@ -298,7 +298,7 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
             mUnk_914 = 0x46;
             func_ov023_020d70bc((struct Unkov023_020d9488_2 *) this);
             if (a2 != 0) {
-                func_ov023_020d7144((struct Unkov023_020d7144Z *) this, a2 + 0x64);
+                func_ov023_020d7144(a2 + 0x64);
             }
             d = &data_ov023_020d9470;
             if (data_ov023_020da470.mUnk_860 != 0) {

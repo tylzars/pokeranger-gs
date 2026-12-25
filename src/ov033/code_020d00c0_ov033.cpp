@@ -137,14 +137,14 @@ void CRetryScene::func_v10() {
     v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_6;
     data_020bd32c.func_0205bd10();
     data_020b617c.func_02021814();
-    func_0201c65c(&data_020b4da4, 1, 0, 1);
+    data_020b4da4.func_0201c65c(1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
     func_0200910c(&data_020aa770, 0x10000e8);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
-    func_020225a0(&data_020b61b0, 0);
-    func_020225a0(&data_020b61b0, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
     struct Unk0200a910 b0;
     func_0200a894((struct Unk0200a910 *) &b0);
     b0.mUnk_00 = 4;
@@ -167,12 +167,12 @@ void CRetryScene::func_v10() {
 void CRetryScene::func_v12() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
-    func_020225a0(&data_020b61b0, 0);
-    func_020225a0(&data_020b61b0, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
 }
 
 void CRetryScene::func_v3() {
-    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
 }
 
 void CRetryScene::func_v7(s32 a1) {

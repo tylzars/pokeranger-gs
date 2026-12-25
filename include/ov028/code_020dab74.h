@@ -45,6 +45,7 @@ public:
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v4();
     virtual void func_v5();
+    CDemoCloud *func_ov028_020daee0();
 
     /* 000c */ u8 pad_0c[0x4];
     /* 0010 */ s32 mUnk_10[17][21];
@@ -92,7 +93,6 @@ void func_ov028_020dae4c(struct Unkov028_020dae4cY *a0);
 void func_ov028_020daed0(struct Unkov028_020daed0 *a0);
 void func_ov028_020db270(struct Unkov028_020db270 *a0);
 void func_ov028_020db288(s32 *a0);
-void func_ov028_020db290(CActor *a0);
 void func_ov028_020db37c(struct Unkov028_020db37c *a0);
 void func_ov028_020db38c(s32 a0);
 void func_ov028_020db740(s32 a0);

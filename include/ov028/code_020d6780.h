@@ -60,6 +60,7 @@ public:
     virtual ~CDemoLargeBmpMapLayerObjects();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(IDrawableListener *a1);
+    void func_ov028_020d7404(struct Unkov028_020d7404B *a1, s32 a2);
 
     /* 0c */ struct Unkov028_020d7404B *mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -73,6 +74,3 @@ public:
 };
 
 void func_ov028_020d692c(CDemoLargeBmpMap *a0);
-void func_ov028_020d6c9c(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_ov028_020d6ce4(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3);
-void func_ov028_020d7404(CDemoLargeBmpMapLayerObjects *a0, struct Unkov028_020d7404B *a1, s32 a2);

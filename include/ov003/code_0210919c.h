@@ -30,6 +30,7 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5();
+    s32 func_ov003_02109744(struct Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4);
 
     /* 04 */ void *mUnk_04;
     /* 08 */ struct Unkov003_02109744Z *mUnk_08;
@@ -67,7 +68,4 @@ struct Unkov003_02109598 {
     /* 94 */ s32 mUnk_94;
 };
 
-s32 func_ov003_0210919c(struct Unkov003_0210919cX *a0, s32 a1, s32 a2, s32 a3);
-s32 func_ov003_021092d0(CSkyMenuState *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_0210945c(s32 a0);
-s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, struct Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4);

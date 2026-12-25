@@ -297,12 +297,13 @@ void func_0201b060(struct Unk0201a5f8 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 UnkStruct_0201b0f0::UnkStruct_0201b0f0() {
-    func_0201b154((struct Unk0201b19cY *) this);
+    func_0201b154();
 }
 
 UnkStruct_0201b0f0::~UnkStruct_0201b0f0() {}
 
-void func_0201b154(struct Unk0201b19cY *a0) {
+void UnkStruct_0201b0f0::func_0201b154() {
+    struct Unk0201b19cY *a0 = (struct Unk0201b19cY *) this;
     s32 v1;
 
     a0->mUnk_174 = -1;

@@ -33,6 +33,8 @@ public:
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
+    s32 func_ov003_020fb8a8(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3,
+                            struct Unkov003_020fb8a8B *a4);
 
     /* 008 */ void *mUnk_08;
     /* 00c */ struct Unkov003_020fb8a8C *mUnk_0c;
@@ -214,9 +216,6 @@ struct Unkov003_020fbf78 {
 
 extern u8 data_ov003_0211c494[];
 extern u8 data_ov003_0211c4e8[];
-
-s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3,
-                        struct Unkov003_020fb8a8B *a4);
 
 void func_ov003_020fb4a8(struct Unkov003_020fb218 *a0);
 void func_ov003_020fb5f8(struct Unkov003_020fb218 *a0, CCaptureContext *a1);

@@ -34,6 +34,8 @@ public:
     struct Unk02001d9c *func_02001d9c();
     void func_02001d10(s32 a1);
     void func_02001d64();
+    void func_02001854(s32 a1);
+    void func_02001ab8();
 
     /* 000 */ void *mUnk_00;
     /* 004 */ u16 mUnk_04;

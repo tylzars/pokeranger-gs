@@ -534,7 +534,7 @@ struct Unkov002_02126158_5 {
 s32 func_ov002_0211b7f0(s32 *a0) {
     data_020bd32c.func_0205c4b0(0, (s16) *a0);
     data_020bd32c.func_0205c4b0(1, 0);
-    func_ov002_021068a8(data_ov002_021260e0->mUnk_1f48, 3, 0, 1, 0);
+    ((CFieldUpper *) data_ov002_021260e0->mUnk_1f48)->func_ov002_021068a8(3, 0, 1, 0);
     return 0;
 }
 

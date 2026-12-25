@@ -258,7 +258,7 @@ void CDemoWaterState::func_v1(Unkov028_020d8fd8Z *param_1, s32 a2) {
     s32 v3;
 
     v2 = a1->mUnk_08;
-    func_ov028_020d6c9c(&mUnk_0c, a2, v2 >> 0xc, (a1->mUnk_0c >> 0xc) + 0x60, v2, a1->mUnk_0c);
+    ((CDemoLargeBmpMap *) &mUnk_0c)->func_ov028_020d6c9c(a2, v2 >> 0xc, (a1->mUnk_0c >> 0xc) + 0x60, v2, a1->mUnk_0c);
     v3 = mUnk_04;
     switch (v3) {
         case 0:

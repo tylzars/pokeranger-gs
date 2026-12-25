@@ -135,8 +135,8 @@ s32 CDownloadMissionEndScene::func_v2() {
             mUnk_10 = 7;
             break;
         case 7:
-            if (func_0201ceac((struct Unk0201ceacY *) v1) == 0) {
-                func_0201cec8((struct Unk02006d08 *) v1);
+            if (((UnkStruct_020b4da4 *) v1)->func_0201ceac() == 0) {
+                ((UnkStruct_020b4da4 *) v1)->func_0201cec8();
                 mUnk_10 = 10;
             }
             break;
@@ -163,7 +163,7 @@ s32 CDownloadMissionEndScene::func_v2() {
 }
 
 void CDownloadMissionEndScene::func_v3() {
-    func_0201dd18((struct Unk0201dd18 *) (struct Unk0201d6b4 *) ((s32) &data_020b4da4));
+    ((UnkStruct_020b4da4 *) ((struct Unk0201d6b4 *) ((s32) &data_020b4da4)))->func_0201dd18();
 }
 
 void CDownloadMissionEndScene::func_v7(s32 a1) {

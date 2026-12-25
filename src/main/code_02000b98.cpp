@@ -16,6 +16,7 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205c000.h"
 #include "main/code_0200148c.h"
+#include "main/code_02001000.h"
 
 struct Unk020aa0a0 data_020aa0a0;
 
@@ -559,19 +560,19 @@ void CTouchPanel::func_v2() {
     a0->mUnk_06 = a0->mUnk_0a;
 }
 
-void func_02001854(struct Unk02001854 *a0, s32 a1) {
-    func_02001798_inline((Unk02001798A *) &a0->mUnk_04);
-    func_02001798_inline((Unk02001798A *) &a0->mUnk_08);
-    a0->mUnk_0c = 0;
-    a0->mUnk_0d = 0;
-    a0->mUnk_0e = 0;
-    a0->mUnk_0f = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_12 = 0x18;
-    a0->mUnk_14 = 4;
-    a0->mUnk_16 = (a0->mUnk_16 & ~1) | 1;
-    a0->mUnk_16 |= 2;
-    a0->mUnk_17 = a1;
+void UnkStruct_02001d9c::func_02001854(s32 a1) {
+    func_02001798_inline((Unk02001798A *) &mUnk_04);
+    func_02001798_inline((Unk02001798A *) &mUnk_08);
+    mUnk_0c = 0;
+    mUnk_0d = 0;
+    mUnk_0e = 0;
+    mUnk_0f = 0;
+    mUnk_10 = 0;
+    mUnk_12 = 0x18;
+    mUnk_14 = 4;
+    mUnk_16 = (mUnk_16 & ~1) | 1;
+    mUnk_16 |= 2;
+    mUnk_17 = a1;
 }
 
 CTouchPanelDirect::CTouchPanelDirect() {

@@ -77,8 +77,8 @@ void func_ov026_020dfdd8(struct Unkov026_020dfdd8 *a0, s32 a1) {
     a0->mUnk_2458 = v1;
 }
 
-void func_ov026_020dfe18(CMultiPlayQuestFailureScene *a0, struct Unkov026_020d201c a1) {
-    a0->mUnk_2494.mUnk_00 = a1.mUnk_00;
+void CMultiPlayQuestFailureScene::func_ov026_020dfe18(struct Unkov026_020d201c a1) {
+    mUnk_2494.mUnk_00 = a1.mUnk_00;
 }
 
 void CMultiPlayQuestFailureScene::func_ov026_020dfe38(s32 a1) {
@@ -271,7 +271,7 @@ void CMultiPlayQuestFailureScene::func_v23() {
             mUnk_24f0[v1] = NULL;
         }
     }
-    func_02017d5c((UnkStruct_02016094 *) mUnk_23c4);
+    ((UnkStruct_02016094 *) mUnk_23c4)->func_02017d5c();
     if (mUnk_23c4 != NULL) {
         delete mUnk_23c4;
         mUnk_23c4 = NULL;

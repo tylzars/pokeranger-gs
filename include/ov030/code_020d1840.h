@@ -9,5 +9,4 @@ struct Unkov030_020d1ecc;
 struct Unkov030_020d1f18W;
 
 void func_ov030_020d1864(struct Unkov030_020d1864 *a0);
-void func_ov030_020d1ad0(CSignMemoListState *a0);
 void func_ov030_020d1ecc(struct Unkov030_020d1ecc *a0, s32 a1);

@@ -496,7 +496,7 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
                 }
                 a0->mUnk_92 = 0;
             } else {
-                func_ov003_020ddf6c((Unkov003_020dd790_4 *) a0);
+                ((CCapturePlayer *) a0)->func_ov003_020ddf6c();
             }
             a0->mUnk_44bc->mUnk_1650 = ((CCapturePlayer *) a0)->func_v8();
             v3 = ((CCapturePlayer *) a0)->func_v4();
@@ -524,7 +524,7 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
             }
             break;
         case 2:
-            func_ov003_020ddf6c((Unkov003_020dd790_4 *) a0);
+            ((CCapturePlayer *) a0)->func_ov003_020ddf6c();
             break;
     }
 }

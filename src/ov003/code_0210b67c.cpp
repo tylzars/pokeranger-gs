@@ -605,7 +605,7 @@ void CSkyPlayer::func_ov003_0210c2e8(s32 a1) {
     if (mUnk_894 == 0) {
         func_ov003_0210c3ec();
     } else {
-        func_ov003_0210c32c(this);
+        func_ov003_0210c32c();
     }
     func_ov003_0210dc60();
     CSkyActor::func_v2(a1);

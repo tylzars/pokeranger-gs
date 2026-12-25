@@ -48,8 +48,7 @@ s32 func_ov002_020dcee0(CFieldTargetClearState *a0, CFieldContext *a1) {
     } else if (!a0->mUnk_29c[v1]) {
         if (func_ov002_020f62f8((struct Unkov002_020f6224_3 *) &a0->mUnk_08) == 1) {
             v3 = (s32) a0->mUnk_08.mUnk_24;
-            v4 = (CFieldPokemon *) func_02012934((struct Unk02012934B *) ((u8 *) &data_ov002_02126138), (CActor *) v2,
-                                                 1);
+            v4 = (CFieldPokemon *) ((CActorManage *) (((u8 *) &data_ov002_02126138)))->func_02012934((CActor *) v2, 1);
             func_02010668((void *) v4, (void *) v3, v2);
             v4->mUnk_08 = v1 | 0x40000000;
             func_02010a04((CSkyCapturePokemon *) v4, 0, 0);
@@ -561,7 +560,7 @@ void CFieldToCaptureState::func_ov002_020dd648(s32 a1) {
     if (a1 & 1) {
         if (p->mUnk_54 == 0) {
             if (v == 4) {
-                func_02022538((s32) &data_020b61b0, 0, 0x10, 1);
+                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 0x10, 1);
                 p->mUnk_68 = 1;
             } else {
                 data_020b6468.func_02023648(0x102);
@@ -579,7 +578,7 @@ void CFieldToCaptureState::func_ov002_020dd648(s32 a1) {
             }
         } else {
             if (v == 0) {
-                func_02022538((s32) &data_020b61b0, 0, 0x10, 1);
+                ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 0x10, 1);
             } else {
                 data_020b6468.func_02023648(0x102);
                 data_020b6468.mUnk_7ee = 1;
@@ -605,7 +604,7 @@ void CFieldToCaptureState::func_ov002_020dd648(s32 a1) {
     } else {
         if (p->mUnk_54 == 0) {
             if (v == 4) {
-                func_020224f0(&data_020b61b0, 0, 0x10, 1);
+                data_020b61b0.func_020224f0(0, 0x10, 1);
                 p->mUnk_58 = 1;
             } else {
                 data_020b6468.func_020266dc(0x102, -1);
@@ -615,7 +614,7 @@ void CFieldToCaptureState::func_ov002_020dd648(s32 a1) {
         } else {
             p->mUnk_58 = 1;
             if (v == 0) {
-                func_020224f0(&data_020b61b0, 0, 0x10, 1);
+                data_020b61b0.func_020224f0(0, 0x10, 1);
             } else {
                 data_020b6468.func_020266dc(0x102, -1);
                 data_020b6468.mUnk_7ef = 1;

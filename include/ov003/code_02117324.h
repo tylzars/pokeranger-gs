@@ -37,8 +37,6 @@ struct Unkov003_021176e4 {
 extern u8 data_ov003_0211dc38[];
 extern u8 data_ov003_0211dc98[];
 
-void func_ov003_02117324(CSkyCaptureContext *a0);
-void func_ov003_021173fc(CSkyCaptureContext *a0);
 void func_ov003_02117438(struct Unkov003_02117438Y *a0);
 void func_ov003_021176e4(struct Unkov003_021176e4 *a0);
 void func_ov003_021176f4(s32 a0);

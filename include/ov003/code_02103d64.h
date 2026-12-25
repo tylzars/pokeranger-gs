@@ -21,6 +21,7 @@ struct Unkov003_0211099c;
 struct Unkov003_02111550;
 struct Unkov003_0211159cZ;
 
+struct Unkov003_0210a658Y;
 class CSkyEnemyObject : public CSkyActor {
 public:
     CSkyEnemyObject();
@@ -34,6 +35,9 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v21();
+    s32 func_ov003_0210a658(struct Unkov003_0210a658Y *a1);
+    void func_ov003_021112fc(struct Unkov003_0210414cZ *a1, s32 a2, s32 a3);
+    s32 func_ov003_02111650();
 
     /* 258 */ CSkyActorIcon mUnk_258;
     /* 734 */ u8 pad_734[0xc];

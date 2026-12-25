@@ -51,6 +51,7 @@ public:
     void func_ov003_020d892c(s32 a1);
     void func_ov003_020d8ee0();
     void func_ov003_020d96ec();
+    void func_ov003_020d8404();
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;
     /* 2390 */ u8 pad_2390[0x4];

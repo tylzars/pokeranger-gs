@@ -80,7 +80,8 @@ s32 CTouchPanelDirect::func_v3(struct Unk02001994X *a1) {
     return 1;
 }
 
-void func_02001ab8(struct Unk02001854 *a0) {
+void UnkStruct_02001d9c::func_02001ab8() {
+    struct Unk02001854 *a0 = (struct Unk02001854 *) this;
     if (a0->mUnk_92 != 1) {
         func_0207f424(0, 4, (void *) (a0->mUnk_42), 9);
         TP_WaitBusy(2);
@@ -177,9 +178,9 @@ void UnkStruct_02001d9c::func_02001d10(s32 a1) {
     }
     TP_SetCalibrateParam(&b0);
     if (a1 != 0) {
-        func_02001ab8(((struct Unk02001854 *) this));
+        ((UnkStruct_02001d9c *) (((struct Unk02001854 *) this)))->func_02001ab8();
     }
-    func_02001854(((struct Unk02001854 *) this), -1);
+    ((UnkStruct_02001d9c *) (((struct Unk02001854 *) this)))->func_02001854(-1);
 }
 
 struct Unk02001d64 {

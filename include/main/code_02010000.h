@@ -15,6 +15,8 @@ class CActor;
 class IDrawableListener;
 struct Unk02010980;
 
+struct Unkov003_0211e4dc;
+struct Unk02012934_2;
 struct Unk020031ac {
     s32 func_020031ac();
 
@@ -251,6 +253,8 @@ public:
     void func_ov003_020d5604();
     void func_02010980(Unk02010980 *a1);
     void func_ov003_0210b824(s32 a1);
+    void func_ov028_020db290();
+    void func_ov003_020f85e4(struct Unkov003_0211e4dc *a1);
 
     /* 004 */ u32 mUnk_04_0 : 1;
     /* 004 */ u32 mUnk_04_1 : 1;
@@ -347,6 +351,7 @@ public:
     virtual void func_v25();
     virtual void func_v26();
     virtual void func_v27();
+    void func_0205209c();
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
@@ -397,6 +402,7 @@ public:
     virtual s32 func_v8();
     CActor *func_02012dd0(u32 a1);
     CActor *func_02012e2c(s32 a1);
+    struct Unk02012934_2 *func_02012934(CActor *a1, s32 a2);
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ s32 *mUnk_08;

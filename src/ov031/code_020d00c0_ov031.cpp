@@ -34,8 +34,6 @@ class UnkStruct_020b61b0;
 struct Unk02022610;
 struct Unk020228ec;
 struct Unk020b6208;
-void func_020225a0(UnkStruct_020b61b0 *a0, s32 a1);
-s32 func_02022664(struct Unk02022610 *a0, s32 a1);
 struct Unk020b6208 *func_020227d8(void);
 s32 func_02022800(u16 *a0);
 s32 func_020228ec(struct Unk020228ec *a0, s32 a1);
@@ -68,7 +66,7 @@ void CSaveBetweenChaptersScene::func_v10() {
     s32 v6;
     u8 sp0[32];
 
-    func_0201c65c(&data_020b4da4, 1, 0, 1);
+    data_020b4da4.func_0201c65c(1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
     data_020b617c.func_02021c8c();
@@ -105,10 +103,10 @@ void CSaveBetweenChaptersScene::func_v10() {
         v4 |= 0x80;
     }
     func_020228ec((struct Unk020228ec *) (struct Unk020b6208_5 *) func_020227d8(), v4);
-    func_020225a0(&data_020b61b0, 0);
-    func_020225a0(&data_020b61b0, 1);
-    func_020224f0(((struct Unk020b61b0_22 *) &data_020b61b0), 0, 0, 1);
-    func_020224f0(((struct Unk020b61b0_22 *) &data_020b61b0), 1, 0, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
+    data_020b61b0.func_020224f0(0, 0, 1);
+    data_020b61b0.func_020224f0(1, 0, 1);
     mUnk_10 = 0;
     if (v1 == 0x2a && data_020bd32c.func_0205c418(0) == 0) {
         mUnk_14 = 0x25;
@@ -177,7 +175,7 @@ s32 CSaveBetweenChaptersScene::func_v2() {
 }
 
 void CSaveBetweenChaptersScene::func_v3() {
-    func_0201dd18((struct Unk0201dd18 *) (struct Unk0201d6b4 *) ((s32) &data_020b4da4));
+    ((UnkStruct_020b4da4 *) ((struct Unk0201d6b4 *) ((s32) &data_020b4da4)))->func_0201dd18();
 }
 
 void CSaveBetweenChaptersScene::func_v7(s32 a1) {

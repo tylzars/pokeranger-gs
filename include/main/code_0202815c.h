@@ -80,10 +80,6 @@ struct Unk02096e1c {
 extern const struct Unk02096e1c data_02096e1c[20];
 
 void func_0202878c(s32 a0);
-void func_020287a0(struct Unk020287a0 *a0, s32 a1, s32 a2);
-void func_020287f4(UnkStruct_020287f4 *a0, struct Unk020031ac a1, struct Unk020031ac a2);
-void func_02028880(UnkStruct_020287f4 *a0, s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4);
 void func_020288f8(struct Unk020288f8 *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5);
 void func_02028980(struct Unk020232c8 *a0, struct Unk020289b8B *a1);
 void func_020289b8(struct Unk020232c8 *a0, s32 a1);
-void func_02028d10(UnkStruct_020287f4 *a0, struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4, s32 a5);

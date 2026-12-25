@@ -116,7 +116,7 @@ void CSkyMenuState::func_v1(Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 1:
-            if (func_ov003_0210919c((Unkov003_0210919cX *) this, 0, mUnk_0c << 4, 10) == 1) {
+            if (func_ov003_0210919c(0, mUnk_0c << 4, 10) == 1) {
                 mUnk_08 &= ~4;
                 mUnk_04 = 2;
             }
@@ -153,7 +153,7 @@ void CSkyMenuState::func_v1(Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 6:
-            if (func_ov003_0210919c((Unkov003_0210919cX *) this, mUnk_0c << 4, 0, 10) == 1) {
+            if (func_ov003_0210919c(mUnk_0c << 4, 0, 10) == 1) {
                 mUnk_b0.func_v7(0, 0);
                 mUnk_08 &= ~6;
                 p1->mUnk_23b4 = -1;
@@ -180,9 +180,9 @@ void CSkyMenuState::func_v1(Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 8:
-            func_ov003_021092d0(this, mUnk_0c << 4, 16, 10);
-            if (func_0201ceac((Unk0201ceacY *) a) == 0 && ((UnkStruct_020b4da4 *) a)->func_0201cfa4() == 0) {
-                func_0201cec8((Unk02006d08 *) a);
+            func_ov003_021092d0(mUnk_0c << 4, 16, 10);
+            if (((UnkStruct_020b4da4 *) a)->func_0201ceac() == 0 && ((UnkStruct_020b4da4 *) a)->func_0201cfa4() == 0) {
+                ((UnkStruct_020b4da4 *) a)->func_0201cec8();
                 if (((UnkStruct_020b4da4 *) a)->func_0201d5ac() == 1) {
                     data_020bd518 = mUnk_10[mUnk_fc].mUnk_08;
                     data_020b617c.func_0202208c(0x1c8);
@@ -200,7 +200,7 @@ void CSkyMenuState::func_v1(Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 9:
-            if (func_ov003_021092d0(this, 16, mUnk_0c << 4, 10) == 1) {
+            if (func_ov003_021092d0(16, mUnk_0c << 4, 10) == 1) {
                 mUnk_08 &= ~4;
                 mUnk_04 = 2;
             }

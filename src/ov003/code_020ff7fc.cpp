@@ -475,7 +475,7 @@ void CSkyScene::func_v10() {
     a0->mUnk_14 = &data_ov003_02123158;
     a0->mUnk_10 = a0->mUnk_14->func_v6(1);
     a0->mUnk_14->mUnk_e40 = 1;
-    func_0201c65c(&data_020b4da4, 2, 0, 1);
+    data_020b4da4.func_0201c65c(2, 0, 1);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 5, 0xb, 0x1d, 2);
     ((CSkyScene *) a0)->func_ov003_02100078();
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
@@ -582,7 +582,7 @@ void CSkyState::func_v2() {}
 
 void CSkyScene::func_v3() {
     func_ov003_0210029c();
-    func_0201dd18((Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
 }
 
 struct Unkov003_0210029c {

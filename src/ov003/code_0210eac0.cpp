@@ -74,7 +74,7 @@ void func_ov003_0210ec64(Unkov003_0210ec64 *a0, Unkov003_0211e4dc *a1) {
     func_ov003_02102218((Unkov003_02102218 *) &a0->mUnk_4c, (Unkov003_02102218B *) v1->mUnk_18, 0);
     v2 = 0;
     for (; v2 < a0->mUnk_04; v2++) {
-        func_02012934((Unk02012934B *) a0, 0, 1);
+        ((CActorManage *) a0)->func_02012934(0, 1);
         v3 = a0->mUnk_08[v2];
         func_02010668(v3, v1, 0);
         v3->mUnk_128 = 1;
@@ -99,7 +99,7 @@ void CSkyEnvEffectManage::func_v6(s32 a1) {
     mUnk_1c = v1;
     if (v1 < 0x200000) {
         do {
-            func_ov003_0210ef20(this);
+            func_ov003_0210ef20();
             v2 = mUnk_1c + (mUnk_14 << 0xc);
             mUnk_1c = v2;
         } while (v2 < 0x200000);
@@ -164,12 +164,12 @@ struct Unkov003_0210f230_3 {
     /* 1ec */ s32 mUnk_1ec;
 };
 
-struct Unkov003_0210f230_3 *func_ov003_0210eee4(CSkyEnvEffectManage *a0) {
+struct Unkov003_0210f230_3 *CSkyEnvEffectManage::func_ov003_0210eee4() {
     u32 v2;
 
-    for (v2 = 0; v2 < a0->mUnk_04; v2++) {
-        if ((u32) ((((Unkov003_0210f230_3 **) (a0->mUnk_08))[v2])->mUnk_04 << 0x1f) >> 0x1f == 0) {
-            return (((Unkov003_0210f230_3 **) (a0->mUnk_08))[v2]);
+    for (v2 = 0; v2 < mUnk_04; v2++) {
+        if ((u32) ((((Unkov003_0210f230_3 **) (mUnk_08))[v2])->mUnk_04 << 0x1f) >> 0x1f == 0) {
+            return (((Unkov003_0210f230_3 **) (mUnk_08))[v2]);
         }
     }
     return 0;

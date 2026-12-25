@@ -52,8 +52,8 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     data_020bd31c->func_0205a6a4(1, 0);
     data_020bd31c->func_0205a6a4(2, 0);
     func_ov003_020f3e28((struct Unkov003_0211e22c_17 *) *(s32 *) &data_ov003_0211e22c);
-    func_ov003_02117324(param_1->mUnk_23b0);
-    func_ov003_021173fc(param_1->mUnk_23b0);
+    ((CSkyCaptureContext *) param_1->mUnk_23b0)->func_ov003_02117324();
+    ((CSkyCaptureContext *) param_1->mUnk_23b0)->func_ov003_021173fc();
     UnkStruct_02113da0 *sub = &param_1->mUnk_e60;
     param_1->mUnk_18.mUnk_20c = 0;
     CActor *actor = &sub->mUnk_1d4;
@@ -120,7 +120,7 @@ void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) 
             v2 = data_020bd31c;
             v2->mUnk_1618 = 0;
             v2->func_0205a3a4(1);
-            func_0205a828((CPlayerGauge *) v2, 1);
+            ((CPlayerGauge *) v2)->func_0205a828(1);
             data_020bd31c->func_0205a3a4(2);
             ctx->mUnk_222c = 0xf3;
         case 1: {
@@ -130,13 +130,13 @@ void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) 
             if (ctx->mUnk_2250 == 0) {
                 pos.mUnk_00 = 0x80000;
                 pos.mUnk_04 = 0x78000;
-                func_ov003_02112b74(upper, 1);
+                ((CSkyUpper *) upper)->func_ov003_02112b74(1);
             } else {
                 pos = *(Unk020031ac *) &ctx->mUnk_18.mUnk_698;
                 if (ctx->mUnk_2330 != 0) {
-                    func_ov003_02112b74(upper, 3);
+                    ((CSkyUpper *) upper)->func_ov003_02112b74(3);
                 } else {
-                    func_ov003_02112b74(upper, 2);
+                    ((CSkyUpper *) upper)->func_ov003_02112b74(2);
                 }
             }
             ((CSkyPlayer *) &ctx->mUnk_18)->func_ov003_0210cff4(*(Unk020031ac *) &pos, *(Unk020031ac *) &vel, -0x3c);
@@ -149,7 +149,7 @@ void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) 
             if (v3 != 0) {
                 return;
             }
-            func_ov003_02101c00(ctx);
+            ((CSkyContext *) ctx)->func_ov003_02101c00();
             if (ctx->mUnk_2250 == 0) {
                 ctx->mUnk_e44 = 1;
             } else {
@@ -1195,7 +1195,7 @@ CSkyExitState::~CSkyExitState() {}
 CSkyMenuState::CSkyMenuState() {}
 
 void CSkyMenuState::func_v0(CStaffrollContext *a1) {
-    func_ov003_02101ce0(a1);
+    ((CStaffrollContext *) a1)->func_ov003_02101ce0();
     MIi_CpuClear16(0, mUnk_364, 0x600);
     mUnk_360 = 0;
     mUnk_968 = 0;
@@ -1206,7 +1206,7 @@ void CSkyMenuState::func_v0(CStaffrollContext *a1) {
     a1->mUnk_e48 &= ~1;
     func_ov003_02108ee0();
     a1->mUnk_23b4 = mUnk_10[0].mUnk_00;
-    func_ov003_021019e8((struct Unkov003_021019e8 *) a1, 0x100010e);
+    ((CStaffrollContext *) a1)->func_ov003_021019e8(0x100010e);
     mUnk_fc = 0;
     mUnk_974 = (mUnk_0c << 4) + 0x20 >> 1;
     mUnk_358.mUnk_00 = 0x38000;

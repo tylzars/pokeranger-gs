@@ -210,15 +210,15 @@ CFieldTargetObject *UnkStruct_020ed510B::func_ov002_020ecf5c(s32 a1) {
     }
 }
 
-CFieldTargetObject *func_ov002_020ed510(struct UnkStruct_020ed510B *a0, s32 a1) {
+CFieldTargetObject *UnkStruct_020ed510B::func_ov002_020ed510(s32 a1) {
     CFieldTargetObject *v1 = 0;
 
-    if (a0->mUnk_08 != 0) {
-        for (u32 i = 0; i < a0->mUnk_04; i++) {
-            if (a0->mUnk_08[i] == 0) {
-                a0->mUnk_08[i] = (s32) ((UnkStruct_020ed510B *) a0)->func_ov002_020ecf5c(a1);
-                v1 = (CFieldTargetObject *) a0->mUnk_08[i];
-                a0->mUnk_0c++;
+    if (mUnk_08 != 0) {
+        for (u32 i = 0; i < mUnk_04; i++) {
+            if (mUnk_08[i] == 0) {
+                mUnk_08[i] = (s32) ((UnkStruct_020ed510B *) this)->func_ov002_020ecf5c(a1);
+                v1 = (CFieldTargetObject *) mUnk_08[i];
+                mUnk_0c++;
                 break;
             }
         }

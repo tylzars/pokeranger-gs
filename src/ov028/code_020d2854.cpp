@@ -428,12 +428,12 @@ s32 func_ov028_020d3248(s32 *a0) {
 }
 
 s32 func_ov028_020d3280(Unkov028_020d329c *a0) {
-    func_020224f0(&data_020b61b0, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
 s32 func_ov028_020d329c(Unkov028_020d329c *a0) {
-    func_02022538((s32) (&data_020b61b0), a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    ((UnkStruct_020b61b0 *) ((s32) (&data_020b61b0)))->func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
@@ -444,7 +444,7 @@ s32 func_ov028_020d32b8(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return func_02022664((Unk02022610 *) v1, *a0);
+    return ((UnkStruct_020b61b0 *) v1)->func_02022664(*a0);
 }
 
 s32 func_ov028_020d32e0(s32 a0) {

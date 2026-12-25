@@ -22,6 +22,7 @@ public:
     virtual s32 func_v35(s32 a1);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
+    void func_ov002_020ef150(struct Unkov002_020ef150B *a1);
 };
 
 struct Unkov002_020eddf0Z {

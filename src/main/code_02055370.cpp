@@ -248,8 +248,8 @@ struct Unk02055830G {
     /* 58 */ s32 (*mUnk_58)(...);
 };
 
-Unk02055da8C *func_02055830(CPokemonSkill *a0, s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6) {
-    CPokemonSkill *o = a0;
+Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6) {
+    CPokemonSkill *o = this;
     s32 v1 __attribute__((aligned(4)));
     u8 *v2;
     s32 v4;
@@ -295,11 +295,11 @@ Unk02055da8C *func_02055830(CPokemonSkill *a0, s32 a1, s32 a2, u16 a3, s32 a4, s
             o->mUnk_40 = 1;
             break;
     }
-    func_02054830(a0, (UnkStruct_02053858 *) (v2 + v1));
+    func_02054830(this, (UnkStruct_02053858 *) (v2 + v1));
     v5 = o->mUnk_180;
     ((UnkStruct_02053858 *) (v2 + v1))->func_v22(v5->mUnk_10, v5->mUnk_12, v5->mUnk_14);
     o->func_v13((struct Unk02055da8B *) (v2 + v1));
-    func_02054710(a0, v2 + v1, 0);
+    func_02054710(this, v2 + v1, 0);
     v7 = o->mUnk_184;
     if (!v7 || !(v7 = (Unk02055da8C *) (v7->mUnk_12))) {
         return (Unk02055da8C *) v7;
@@ -344,8 +344,8 @@ struct Unk020559c0W {
 };
 
 // non-matching: size
-void func_020559c0(CPokemonSkill *a0, s32 a1, s16 a2) {
-    CPokemonSkill *o = a0;
+void CPokemonSkill::func_020559c0(s32 a1, s16 a2) {
+    CPokemonSkill *o = this;
     s32 v1;
     u8 *v2;
     s32 v4;
@@ -363,7 +363,7 @@ void func_020559c0(CPokemonSkill *a0, s32 a1, s16 a2) {
     sp8.mUnk_02 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_42;
     sp8.mUnk_04 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_44;
     sp8.mUnk_06 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_46;
-    func_02055f40((struct Unk02055f40 *) a0, (Unk020031ac *) &sp0);
+    func_02055f40((struct Unk02055f40 *) this, (Unk020031ac *) &sp0);
     ((UnkStruct_02053858 *) (v2 + v1))->func_v9(sp0.mUnk_00, sp0.mUnk_04);
     v4 = o->mUnk_188->mUnk_124;
     v5 = sp8.mUnk_00[v4 >> 0xe] + (u16) ((a1 << 0x10) / 0x168);
@@ -376,11 +376,11 @@ void func_020559c0(CPokemonSkill *a0, s32 a1, s16 a2) {
     o->mUnk_28h = v5;
     o->mUnk_2a = a2;
     o->mUnk_40 = v7 == 3;
-    func_02054830(a0, (UnkStruct_02053858 *) (v2 + v1));
+    func_02054830(this, (UnkStruct_02053858 *) (v2 + v1));
     v9 = o->mUnk_180;
     ((UnkStruct_02053858 *) (v2 + v1))->func_v22(v9->mUnk_10, v9->mUnk_12, v9->mUnk_14);
     o->func_v13((struct Unk02055da8B *) (v2 + v1));
-    func_02054710(a0, v2 + v1, (void *) &sp0);
+    func_02054710(this, v2 + v1, (void *) &sp0);
 }
 
 struct Unk02055b04B {
@@ -400,8 +400,8 @@ struct Unk02055b04F {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-void func_02055b04(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6) {
-    CPokemonSkill *o = a0;
+void CPokemonSkill::func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6) {
+    CPokemonSkill *o = this;
     UnkStruct_02053858 *actor;
     s32 v2;
     Unk020031ac *v4;
@@ -422,11 +422,11 @@ void func_02055b04(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u1
     o->mUnk_38w = a4;
     o->mUnk_3c = a5;
     o->mUnk_3e = a6;
-    func_02054830(a0, actor);
+    func_02054830(this, actor);
     v10 = o->mUnk_180;
     actor->func_v22(v10->mUnk_10, v10->mUnk_12, v10->mUnk_14);
     o->func_v13((struct Unk02055da8B *) actor);
-    func_02054710(a0, actor, 0);
+    func_02054710(this, actor, 0);
 }
 
 static inline void func_02055bec_move(CPokemonSkill *o, s32 a, s32 b, s32 c, u16 d, u16 e, s32 f) {
@@ -459,7 +459,7 @@ void CPokemonSkill::func_02055d44(CSkyCapturePokemon *a1, s32 a2, s32 a3, s32 a4
     func_020542f0((CSkyCapturePokemon *) a1);
     mUnk_16 = 0;
     func_02053fac();
-    func_02055b04(this, a2, a3, a4, a5, a6, a7);
+    func_02055b04(a2, a3, a4, a5, a6, a7);
 }
 
 void CPokemonSkill::func_v13(struct Unk02055da8B *a1) {

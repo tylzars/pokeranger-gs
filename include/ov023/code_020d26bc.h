@@ -18,6 +18,7 @@ public:
     virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(struct Unkov023_020d2654 *a1);
+    void func_ov023_020d2f58(s32 a1, s32 a2, s32 a3);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ CActor mUnk_08;
@@ -49,5 +50,3 @@ public:
 
     /* 14 */ s32 mUnk_14;
 };
-
-void func_ov023_020d2f58(CWaterInfoState *a0, s32 a1, s32 a2, s32 a3);

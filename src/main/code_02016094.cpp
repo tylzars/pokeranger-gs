@@ -42,7 +42,7 @@ UnkStruct_02016148::UnkStruct_02016148() {}
 UnkStruct_02016148::~UnkStruct_02016148() {}
 
 UnkStruct_02016094::~UnkStruct_02016094() {
-    func_02017d5c(this);
+    func_02017d5c();
 }
 
 struct Unk020161dc_5 {
@@ -65,7 +65,7 @@ void func_0201620c(struct Unk020161dc_5 *a0, u32 a1, s32 a2) {
     u32 v4;
 
     a0->mUnk_278 = a2;
-    func_02017d5c((UnkStruct_02016094 *) a0);
+    ((UnkStruct_02016094 *) a0)->func_02017d5c();
     a0->mUnk_236c = func_02016040;
     a0->mUnk_2370 = func_0201605c;
     a0->mUnk_2374 = func_02016078;

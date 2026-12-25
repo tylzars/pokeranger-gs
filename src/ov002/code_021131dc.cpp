@@ -800,8 +800,8 @@ void CCommuWaitingRoom::func_v9() {
     func_020094f8(3, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
     data_020aa7a0.func_02009db0();
-    func_020225a0(&data_020b61b0, 0);
-    func_020225a0(&data_020b61b0, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
     v1 = data_020b99f8;
     v1->func_02044610(v1->vfunc_74(), (void *) ((*(struct Unkov002_02113b58X *) &data_020bd32c).mUnk_00 +
                                                 ((*(struct Unkov002_02113b58X *) &data_020bd32c).mUnk_04 << 2) + 4));

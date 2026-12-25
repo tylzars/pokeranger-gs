@@ -33,7 +33,7 @@ void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
         func_02028fb4((struct Unk02028fb4_2 *) (struct Unk02028fb4 *) ((s32) &data_020b6468), 0x7e);
         mUnk_72 = 0;
     }
-    func_ov002_021068a8(a1->mUnk_1f48, 1, 0, 1, 0);
+    ((CFieldUpper *) a1->mUnk_1f48)->func_ov002_021068a8(1, 0, 1, 0);
 }
 
 void CMultiPlayPartnerAddFieldPartyState::func_v3() {}
@@ -128,10 +128,10 @@ void CFieldToGameOverState::func_v0(CFieldContext *a1) {
     ((CFieldUpper *) v1)->mUnk_14 = 0;
     a1->mUnk_1f48->mUnk_18 = 0;
     if (func_02022580((s32) &data_020b61b0, 1) != 1 ||
-        func_02022664((struct Unk02022610 *) ((s32) &data_020b61b0), 1) != 0) {
-        func_02022538((s32) &data_020b61b0, 1, 0xb4, 2);
+        ((UnkStruct_020b61b0 *) (((s32) &data_020b61b0)))->func_02022664(1) != 0) {
+        ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(1, 0xb4, 2);
     }
-    func_02022538((s32) &data_020b61b0, 0, 0xb4, 2);
+    ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 0xb4, 2);
     a1->mUnk_1f64 = 0xcbaff;
     a1->mUnk_21bc = 2;
 }
@@ -215,10 +215,10 @@ void CFieldToGameOverState::func_v1(CFieldContext *a1, s32 a2) {
         }
         v1->mUnk_7f4 = 3;
     }
-    if (func_02022664((struct Unk02022610 *) &data_020b61b0, 0) != 0) {
+    if (data_020b61b0.func_02022664(0) != 0) {
         return;
     }
-    if (func_02022664((struct Unk02022610 *) &data_020b61b0, 1) != 0) {
+    if (data_020b61b0.func_02022664(1) != 0) {
         return;
     }
     if (p1->mUnk_22b8 == 1 ||

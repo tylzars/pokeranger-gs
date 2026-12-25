@@ -210,6 +210,7 @@ struct Unk020c20c8 {
 struct Unk02064f0cZ {
     Unk02064f0cZ();
     ~Unk02064f0cZ();
+    s32 func_02064f40(s32 a1);
     /* 00 */ s32 mUnk_00[1];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08[9];
@@ -267,7 +268,6 @@ void func_02064e64(void);
 void func_02064e78(void);
 s32 func_02064e8c(s32 *a0);
 s32 func_02064ec4(struct Unk02064640 *a0);
-s32 func_02064f40(struct Unk020c1c74 *a0, s32 a1);
 struct Unk020c1ca8 *func_02064f74(struct Unk020c1ca8 *a0);
 struct Unk020c1ca8 *func_02064f78(struct Unk020c1ca8 *a0);
 void func_02064f7c(void);

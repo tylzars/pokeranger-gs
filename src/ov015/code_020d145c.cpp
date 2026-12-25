@@ -49,29 +49,29 @@ void CQuestScene::func_ov015_020d145c(s32 a1) {
     }
 }
 
-void func_ov015_020d15f8(CQuestScene *a0) {
+void CQuestScene::func_ov015_020d15f8() {
     s32 v1;
 
-    v1 = a0->mUnk_24a4;
+    v1 = mUnk_24a4;
     switch (v1) {
         case 2:
-            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 3);
-            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 4);
+            func_02016900((struct Unk02016900 *) &mUnk_18, 1, 3);
+            func_02016900((struct Unk02016900 *) &mUnk_18, 1, 4);
             break;
         case 3:
-            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 7);
+            func_02016900((struct Unk02016900 *) &mUnk_18, 1, 7);
             break;
         case 4:
-            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 9);
+            func_02016900((struct Unk02016900 *) &mUnk_18, 1, 9);
             break;
         case 5:
-            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0xb);
+            func_02016900((struct Unk02016900 *) &mUnk_18, 1, 0xb);
             break;
         case 6:
-            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0xd);
+            func_02016900((struct Unk02016900 *) &mUnk_18, 1, 0xd);
             break;
         case 7:
-            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0xf);
+            func_02016900((struct Unk02016900 *) &mUnk_18, 1, 0xf);
             break;
         case 9:
             break;
@@ -80,7 +80,7 @@ void func_ov015_020d15f8(CQuestScene *a0) {
         case 14:
             break;
     }
-    a0->mUnk_24a0 = a0->mUnk_24a4;
+    mUnk_24a0 = mUnk_24a4;
 }
 
 void CQuestScene::func_ov015_020d16e4() {
@@ -105,7 +105,7 @@ typedef s32 (*FN)(...);
 extern s32 data_ov015_020d1b4c[];
 
 // non-matching: regs, sched
-void func_ov015_020d1800(CQuestScene *a0) {
+void CQuestScene::func_ov015_020d1800() {
     s32 v5;
     s32 *v6;
     s32 v7;
@@ -114,41 +114,41 @@ void func_ov015_020d1800(CQuestScene *a0) {
     struct Unk020a88c0 *v2;
     s32 v3;
 
-    if (a0->mUnk_2490 == 0) {
+    if (mUnk_2490 == 0) {
         return;
     }
     v1 = &data_020aa770;
-    v2 = (struct Unk020a88c0 *) func_0205f3e4(a0->mUnk_249c);
-    v3 = data_020bd32c.func_0205c3ec(a0->mUnk_249c, 0) - 2;
+    v2 = (struct Unk020a88c0 *) func_0205f3e4(mUnk_249c);
+    v3 = data_020bd32c.func_0205c3ec(mUnk_249c, 0) - 2;
     if (v3 < 0) {
         return;
     }
     s32 v4 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
     v5 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1c;
-    func_02016fb8((struct Unk02016c84Y *) &a0->mUnk_18, 1, 1, 1);
+    func_02016fb8((struct Unk02016c84Y *) &mUnk_18, 1, 1, 1);
     v6 = data_ov015_020d1b4c;
     v7 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1c << 1;
-    func_0201734c((struct Unk02016c84Y *) &a0->mUnk_18, 1, 0, v6[v7], v6[v7 + 1] + 0x38);
-    ((s32(*)(...)) func_02016d6c)(&a0->mUnk_18, 1, 0, 1);
-    func_02016750((struct Unk02016750 *) &a0->mUnk_18, 1, 2,
-                  (void *) ((s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x1000103, a0->mUnk_249c + 1)),
-                  0x58, 2, 1, 1, 0);
-    func_02016750((struct Unk02016750 *) &a0->mUnk_18, 1, 3,
-                  (void *) ((s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x1000100, a0->mUnk_249c + 1)), 4,
-                  0, 0xb, 0, 0);
-    v8 = a0->mUnk_249c;
+    func_0201734c((struct Unk02016c84Y *) &mUnk_18, 1, 0, v6[v7], v6[v7 + 1] + 0x38);
+    ((s32(*)(...)) func_02016d6c)(&mUnk_18, 1, 0, 1);
+    func_02016750((struct Unk02016750 *) &mUnk_18, 1, 2,
+                  (void *) ((s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x1000103, mUnk_249c + 1)), 0x58,
+                  2, 1, 1, 0);
+    func_02016750((struct Unk02016750 *) &mUnk_18, 1, 3,
+                  (void *) ((s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x1000100, mUnk_249c + 1)), 4, 0,
+                  0xb, 0, 0);
+    v8 = mUnk_249c;
     func_02016750(
-        (struct Unk02016750 *) &a0->mUnk_18, 1, 4,
+        (struct Unk02016750 *) &mUnk_18, 1, 4,
         (void *) ((s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x1000102, v3 + (v8 + (v8 << 2) + 1))), 4, 0,
         0xb, 0, 0);
-    func_02016750((struct Unk02016750 *) &a0->mUnk_18, 1, 5,
+    func_02016750((struct Unk02016750 *) &mUnk_18, 1, 5,
                   (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x100010a, v4), 0x30, 1, 7, 1, 0);
-    func_02016750((struct Unk02016750 *) &a0->mUnk_18, 1, 6,
+    func_02016750((struct Unk02016750 *) &mUnk_18, 1, 6,
                   (void *) ((s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x100010a, v5 + 0xd)), 0x30, 0, 1,
                   1, 0);
-    func_02016750((struct Unk02016750 *) &a0->mUnk_18, 1, 7,
+    func_02016750((struct Unk02016750 *) &mUnk_18, 1, 7,
                   (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x100010b, v2->mUnk_00), 0x23, 1, 1,
                   1, 0);
-    a0->mUnk_24a4 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
-    func_ov015_020d15f8(a0);
+    mUnk_24a4 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
+    ((CQuestScene *) this)->func_ov015_020d15f8();
 }

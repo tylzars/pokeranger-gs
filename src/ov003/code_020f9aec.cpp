@@ -133,7 +133,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1) {
     func_0200e4f0((struct Unk0200e724Z *) &mUnk_28, 8);
     CActorManage::func_v3(20);
     for (s32 i = 0; i < 20; i++) {
-        func_02012934((struct Unk02012934B *) (CSkyEnvEffectManage *) &(CActorManage &) *this, NULL, 1);
+        ((CActorManage *) ((CSkyEnvEffectManage *) &(CActorManage &) *this))->func_02012934(NULL, 1);
     }
     b = func_0200e724((struct Unk0200e724Z *) &mUnk_28, 0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_02010668(func_ov003_020f9fd4_inline(this, 0), b, 0);

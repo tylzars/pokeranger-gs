@@ -304,7 +304,7 @@ void CEnvEffectWaterGameFilter::func_v7(struct Unk02033348B *a1) {
     CEnvEffectFilterBase::func_v28((struct Unk02033348B *) b1);
     a0->mUnk_a8.mUnk_08 = 3;
     a0->mUnk_a8.mUnk_0c = 0;
-    func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
     a0->mUnk_e8 = 0;
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
     func_02030cc8(1, (struct Unk02030ad0B *) &a0->mUnk_130);
@@ -356,7 +356,7 @@ void CEnvEffectWaterGameFilter::func_v27() {
         a0->mUnk_e8 = 0;
     }
     a0->mUnk_a8.mUnk_18 = a0->mUnk_130.mUnk_04;
-    func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
     v2 = a0->mUnk_ec + 1;
     v3 = v2 << 0xc;
     s32 k = 0x80000;

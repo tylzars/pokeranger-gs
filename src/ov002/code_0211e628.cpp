@@ -597,7 +597,7 @@ s32 func_ov002_0211eca4(void) {
 }
 
 void func_ov002_0211ecac(void) {
-    ((CFieldToCaptureState *) &data_ov002_021261ec)->func_ov002_020de3a8();
+    data_ov002_021261ec.func_ov002_020de3a8();
 }
 
 void func_ov002_0211ecc0(void) {
@@ -951,11 +951,11 @@ s32 func_ov002_0211f274(struct Unkov002_0211eda8 *a0) {
 }
 
 void func_ov002_0211f2b0(void) {
-    func_0201ceac((struct Unk0201ceacY *) &data_020b4da4);
+    data_020b4da4.func_0201ceac();
 }
 
 s32 func_ov002_0211f2c4(void) {
-    func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+    data_020b4da4.func_0201cec8();
     return 0;
 }
 

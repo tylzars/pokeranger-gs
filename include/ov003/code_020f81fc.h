@@ -125,7 +125,6 @@ struct Unkov003_020f7efcZ *func_ov003_020f8424(struct Unkov003_0211e228 *a0);
 void func_ov003_020f84e0(struct Unkov003_0211e228 *a0);
 void func_ov003_020f8508(struct Unkov003_020f8508_2 *a0, s32 a1, struct Unkov003_020f8508B *a2);
 void func_ov003_020f8588(struct Unkov003_020f8508 *a0);
-void func_ov003_020f85e4(CActor *a0, struct Unkov003_0211e4dc *a1);
 void func_ov003_020f8668(struct Unkov003_020f8668 *a0, s32 a1);
 void func_ov003_020f872c(struct Unkov003_020f872c_2 *a0);
 void func_ov003_020f8770(struct Unkov003_020f8770X *a0, struct Unkov003_020f8770V *a1, u16 a2);

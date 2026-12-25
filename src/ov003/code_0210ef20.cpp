@@ -185,7 +185,7 @@ static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct Unkov0
 
 void func_ov003_0210ef20(CSkyEnvEffectManage *a0) {
     struct Unkov003_02100a38_2 *v1 = (*(Unkov003_02123148_3 *) &data_ov003_02123148).mUnk_00;
-    CSkyEnvEffect *v2 = (CSkyEnvEffect *) func_ov003_0210eee4((CSkyEnvEffectManage *) a0);
+    CSkyEnvEffect *v2 = (CSkyEnvEffect *) ((CSkyEnvEffectManage *) a0)->func_ov003_0210eee4();
     s32 x = data_020c20bc_inline(0x41) - 0x20;
     struct Unkov003_0210ef20X pos;
     s32 y = a0->mUnk_28;
@@ -201,7 +201,7 @@ void func_ov003_0210ef20(CSkyEnvEffectManage *a0) {
         ((CSkyEnvEffect *) v2)->func_ov003_0210f230();
     }
     if (a0->mUnk_48 & 1) {
-        CSkyEnvEffect *v12 = (CSkyEnvEffect *) func_ov003_0210eee4((CSkyEnvEffectManage *) a0);
+        CSkyEnvEffect *v12 = (CSkyEnvEffect *) ((CSkyEnvEffectManage *) a0)->func_ov003_0210eee4();
         if (v12) {
             s32 x2 = data_020c20bc_inline(0x41) - 0x20;
             s32 y2 = a0->mUnk_2c;
@@ -232,12 +232,12 @@ void func_ov003_0210ef20(CSkyEnvEffectManage *a0) {
     }
 }
 
-void func_ov003_0210f150(CSkyEnvEffectManage *a0) {
+void CSkyEnvEffectManage::func_ov003_0210f150() {
     s32 v1;
 
-    ((CSkyEnvEffectManage *) a0)->func_ov003_0210f1c0();
-    for (v1 = a0->mUnk_1c = -0x60000; v1 < 0x200000; v1 = a0->mUnk_1c += a0->mUnk_14 << 0xc) {
-        func_ov003_0210ef20(a0);
+    ((CSkyEnvEffectManage *) this)->func_ov003_0210f1c0();
+    for (v1 = mUnk_1c = -0x60000; v1 < 0x200000; v1 = mUnk_1c += mUnk_14 << 0xc) {
+        ((CSkyEnvEffectManage *) this)->func_ov003_0210ef20();
     }
 }
 
@@ -460,7 +460,7 @@ void CSkyEnemyObjectManage::func_ov003_0210f6e0(Unkov003_02122cd8 *a1) {
     v1 = 7;
     v2 = 0;
     for (; v2 < mUnk_04; v2++) {
-        v3 = (CSkyEnemyObject *) func_02012934((Unk02012934B *) this, 0, 1);
+        v3 = (CSkyEnemyObject *) func_02012934(0, 1);
         func_ov003_0210fc8c((Unkov003_02111e08B *) v3, (void *) a1);
         v3->mUnk_128 = 1;
         v3->mUnk_130 = 0xb00;

@@ -42,20 +42,20 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d63dc(s32 a1) {
     func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 0xe, (v1 % 5 << 5) + 0x28, (v1 / 5 << 5) + 0x40, 1);
 }
 
-void func_ov026_020d645c(CMultiPlayPartnerSelectScene *a0, s32 a1) {
+void CMultiPlayPartnerSelectScene::func_ov026_020d645c(s32 a1) {
     s32 v1;
     s32 v2;
 
     v1 = a1 - 0xc;
-    a0->mUnk_25e4 = a1;
-    a0->mUnk_10.func_020175b4(0, 0xf, (v1 % 6 << 5) + 0x18, v1 / 6 * 0x18 + 0x38, 1);
-    a0->mUnk_10.func_02016878(0, 0x12, 0);
-    v2 = a0->mUnk_25e4;
-    if (a0->mUnk_2400 == 3) {
-        a0->mUnk_10.func_02016750(0, 0x12, a0->mUnk_2398->func_0200918c(0x1000106, v2 - 0xb), 0x28, 0, 1, 1, 0);
+    mUnk_25e4 = a1;
+    mUnk_10.func_020175b4(0, 0xf, (v1 % 6 << 5) + 0x18, v1 / 6 * 0x18 + 0x38, 1);
+    mUnk_10.func_02016878(0, 0x12, 0);
+    v2 = mUnk_25e4;
+    if (mUnk_2400 == 3) {
+        mUnk_10.func_02016750(0, 0x12, mUnk_2398->func_0200918c(0x1000106, v2 - 0xb), 0x28, 0, 1, 1, 0);
         return;
     }
-    a0->mUnk_10.func_02016750(0, 0x12, a0->mUnk_2398->func_0200918c(0x1000108, v2 - 0xa), 0x28, 0, 1, 1, 0);
+    mUnk_10.func_02016750(0, 0x12, mUnk_2398->func_0200918c(0x1000108, v2 - 0xa), 0x28, 0, 1, 1, 0);
 }
 
 s32 func_ov026_020d6584(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {
@@ -151,22 +151,22 @@ void CMultiPlayPartnerInfo::func_ov026_020d67a0(UnkStruct_02016094 *a1, s32 a2) 
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
 }
 
-void func_ov026_020d6a10(CMultiPlayPartnerInfo *a0) {
+void CMultiPlayPartnerInfo::func_ov026_020d6a10() {
     s32 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
-        if (a0->mUnk_24[v1]) {
-            delete a0->mUnk_24[v1];
-            a0->mUnk_24[v1] = 0;
+        if (mUnk_24[v1]) {
+            delete mUnk_24[v1];
+            mUnk_24[v1] = 0;
         }
     }
-    if (a0->mUnk_30) {
-        delete a0->mUnk_30;
-        a0->mUnk_30 = 0;
+    if (mUnk_30) {
+        delete mUnk_30;
+        mUnk_30 = 0;
     }
-    if (a0->mUnk_34) {
-        delete a0->mUnk_34;
-        a0->mUnk_34 = 0;
+    if (mUnk_34) {
+        delete mUnk_34;
+        mUnk_34 = 0;
     }
     func_02042034(data_020b7ca4);
     func_02041f4c((s32) data_020b7c78);

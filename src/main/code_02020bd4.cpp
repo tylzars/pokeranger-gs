@@ -435,7 +435,7 @@ void func_02021070(struct Unk02021070W *a0) {
     MI_CpuFill8(&a0->mUnk_34dc, 0, 0xc);
     MI_CpuFill8(&a0->mUnk_34fc, 0, 0x30);
     a0->mUnk_34dc = (s32) func_020212f8((s32) a0, 0x18fc, 0xf);
-    v3 = (CActor *) func_02012934((struct Unk02012934B *) &a0->mUnk_34e8, 0, 1);
+    v3 = (CActor *) ((CActorManage *) &a0->mUnk_34e8)->func_02012934(0, 1);
     if (v3) {
         func_02010668(v3, (void *) a0->mUnk_34dc, 0);
         v3->func_v9(0x80000, 0x60000);
@@ -446,7 +446,7 @@ void func_02021070(struct Unk02021070W *a0) {
     }
     func_02021070_inline(&a0->mUnk_34fc, &a0->mUnk_3500, v3, 0);
     a0->mUnk_34e0 = (s32) func_020212f8((s32) a0, 0x1900, 0xf);
-    v5 = (CActor *) func_02012934((struct Unk02012934B *) &a0->mUnk_34e8, 0, 1);
+    v5 = (CActor *) ((CActorManage *) &a0->mUnk_34e8)->func_02012934(0, 1);
     if (v5) {
         func_02010668(v5, (void *) a0->mUnk_34e0, 0);
         v5->func_v9(0x80000, 0x60000);
@@ -457,7 +457,7 @@ void func_02021070(struct Unk02021070W *a0) {
     }
     func_02021070_inline(&a0->mUnk_350c, &a0->mUnk_3510, v5, 1);
     a0->mUnk_34e4 = (s32) func_020212f8((s32) a0, 0x1901, 0xf);
-    v7 = (CActor *) func_02012934((struct Unk02012934B *) &a0->mUnk_34e8, 0, 1);
+    v7 = (CActor *) ((CActorManage *) &a0->mUnk_34e8)->func_02012934(0, 1);
     if (v7) {
         func_02010668(v7, (void *) a0->mUnk_34e4, 0);
         v7->func_v9(0x80000, 0x60000);

@@ -29,24 +29,24 @@ void CWaterActor::func_v2(s32 a1) {
     func_0201046c(a1);
 }
 
-void func_ov023_020d5a44(CWaterEnemyObject *a0, s32 a1) {
+void CWaterEnemyObject::func_ov023_020d5a44(s32 a1) {
     s32 v1;
 
-    v1 = a0->mUnk_124;
-    a0->func_v5(a1, 0);
-    func_02010968(a0, v1);
-    a0->mUnk_1d4 = 1;
+    v1 = mUnk_124;
+    func_v5(a1, 0);
+    ::func_02010968(this, v1);
+    mUnk_1d4 = 1;
 }
 
-s32 func_ov023_020d5a7c(CWaterActor *a0, Unkov023_020d5a7cY *a1) {
+s32 CWaterActor::func_ov023_020d5a7c(struct Unkov023_020d5a7cY *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = a1->mUnk_00 - (s32) a0->mUnk_1dc;
-    v2 = a1->mUnk_04 - a0->mUnk_1e0;
-    v3 = a1->mUnk_08 + a0->mUnk_1e4;
+    v1 = a1->mUnk_00 - (s32) mUnk_1dc;
+    v2 = a1->mUnk_04 - mUnk_1e0;
+    v3 = a1->mUnk_08 + mUnk_1e4;
     v4 = 0;
     if ((v1 < 0 ? -v1 : v1) > v3) {
         return v4;

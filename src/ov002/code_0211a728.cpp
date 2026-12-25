@@ -149,7 +149,7 @@ s32 func_ov002_0211a814(void) {
 }
 
 s32 func_ov002_0211a830(s32 *a0) {
-    func_0201df40((struct Unk0201df40 *) &data_020b4da4, *a0);
+    data_020b4da4.func_0201df40(*a0);
     return 0;
 }
 
@@ -459,7 +459,7 @@ s32 func_ov002_0211b1cc(s32 *a0) {
 
 s32 func_ov002_0211b1e8(s32 *a0) {
     data_020bd32c.func_0205c4b0(0, (s16) *a0);
-    func_ov002_021068a8(&data_ov002_02129980, 4, 0, 1, 0);
+    data_ov002_02129980.func_ov002_021068a8(4, 0, 1, 0);
     return 0;
 }
 
@@ -473,15 +473,16 @@ s32 func_ov002_0211b22c(void) {
     v2 = v1->mUnk_04;
     v3 = (*(Unkov002_021260e0 **) &data_ov002_021260e0)->mUnk_2fc.mUnk_1fbc != 0xa ? 1 : 5;
     if ((v3 != v2 || (v4 = v1->mUnk_08) != 0) && v3 != v1->mUnk_08) {
-        func_ov002_021068a8(v1, v3, 0, 1, 0);
+        ((CFieldUpper *) v1)->func_ov002_021068a8(v3, 0, 1, 0);
     }
     return 0;
 }
 
 s32 func_ov002_0211b290(void) {
     CFieldUpper *pD = (CFieldUpper *) &data_ov002_02129980;
-    func_ov002_021068a8(pD, ((*(Unkov002_021260e0 **) &data_ov002_021260e0)->mUnk_2fc.mUnk_1fbc != 0xa ? 1 : 5), 0, 1,
-                        0);
+    ((CFieldUpper *) pD)
+        ->func_ov002_021068a8(((*(Unkov002_021260e0 **) &data_ov002_021260e0)->mUnk_2fc.mUnk_1fbc != 0xa ? 1 : 5), 0, 1,
+                              0);
     return 0;
 }
 

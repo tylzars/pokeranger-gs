@@ -45,7 +45,7 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
                     a1->func_ov002_020da430();
                     data_020bd32c.func_0205c4b0(0, (s16) mUnk_870);
                     a1->mUnk_1f48->mUnk_18 = 1;
-                    func_ov002_021068a8(a1->mUnk_1f48, 2, 1, 1, 0);
+                    ((CFieldUpper *) a1->mUnk_1f48)->func_ov002_021068a8(2, 1, 1, 0);
                     func_ov002_020f7764(0x3f0, 0xb4);
                     data_020b617c.func_0202208c(4);
                     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, (s32) &mUnk_804);
@@ -430,7 +430,7 @@ s32 func_ov002_020ee93c(struct Unkov002_020ee93cZ *a0, CFieldContext *a1) {
                         a1->func_ov002_020da430();
                         data_020bd32c.func_0205c4b0(0, (s16) a0->mUnk_870);
                         a1->mUnk_1f48->mUnk_18 = 1;
-                        func_ov002_021068a8((CFieldUpper *) a1->mUnk_1f48, 2, 1, 1, 0);
+                        ((CFieldUpper *) a1->mUnk_1f48)->func_ov002_021068a8(2, 1, 1, 0);
                         func_ov002_020f7764((struct Unkov002_020f7764Z *) a0, 0x3f0, 0xb4);
                         data_020b617c.func_0202208c(4);
                     }
@@ -722,5 +722,5 @@ void CFieldTargetObjectSwitchOnce::func_v50(void *a1, s32 a2, s32 a3) {
 }
 
 void CFieldTargetObjectSwitchOnce::func_v49(void *a1, s32 a2) {
-    func_ov002_020ef150((struct Unkov002_020ef150C **) this, (struct Unkov002_020ef150B *) a1);
+    func_ov002_020ef150((struct Unkov002_020ef150B *) a1);
 }

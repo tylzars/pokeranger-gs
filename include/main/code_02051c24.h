@@ -7,6 +7,7 @@
 
 struct Unk02051784Z;
 
+struct Unk020139a0B;
 struct Unk02052688A {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -40,6 +41,7 @@ public:
     virtual void func_v6();
     virtual s32 func_v7();
     virtual s32 func_v8(s32 a1);
+    s32 func_02052910(struct Unk020139a0B *a1, s32 a2);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -106,7 +108,6 @@ public:
 };
 
 void func_02051c24(s32 a0);
-void func_0205209c(CActorEffect *a0);
 struct Unk020523b8Z *func_020523b8(s32 a0);
 void func_020525fc(void);
 void func_02052600(void);

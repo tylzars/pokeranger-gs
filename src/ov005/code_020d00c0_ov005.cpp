@@ -33,7 +33,7 @@ void CCommuAreaChangeScene::func_v10() {}
 void CCommuAreaChangeScene::func_v12() {}
 
 s32 CCommuAreaChangeScene::func_v2() {
-    func_ov005_020d0154(this);
+    func_ov005_020d0154();
 }
 
 void CCommuAreaChangeScene::func_v3() {}
@@ -102,21 +102,21 @@ static inline s32 func_ov005_020d0154_inline3(u16 a, u16 b) {
 }
 
 // non-matching: sched
-s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
+s32 CCommuAreaChangeScene::func_ov005_020d0154() {
     UnkStruct_020422a4 *v1 = data_020b99f8;
     s32 i;
     s32 v3 = v1->vfunc_74();
     UnkStruct_0204b7b4 *v4 = &data_020b99f8->mUnk_fc;
-    struct Unk0203f8f4Z *file = (struct Unk0203f8f4Z *) &a0->mUnk_24;
+    struct Unk0203f8f4Z *file = (struct Unk0203f8f4Z *) &mUnk_24;
     s32 party5;
     s32 party;
     s32 place;
 
-    if (a0->mUnk_10 != 12 && ((UnkStruct_020422a4 *) v1)->func_020449d8()) {
+    if (mUnk_10 != 12 && ((UnkStruct_020422a4 *) v1)->func_020449d8()) {
         data_020b874c.mUnk_1194 = 1;
         return -2;
     }
-    switch (a0->mUnk_10) {
+    switch (mUnk_10) {
         case 0: {
             if (v3 == 0) {
                 for (i = 0; i < 4; i++) {
@@ -171,7 +171,7 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                 data_020b874c.mUnk_c88[i] = 0;
             }
             if (v3 != 0) {
-                a0->mUnk_10 = 6;
+                mUnk_10 = 6;
                 break;
             }
             ((UnkStruct_0204b7b4 *) v4)
@@ -186,34 +186,34 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
             data_ov005_020d13a0.mUnk_b8 = 0;
             for (i = 0; i < 4; i++) {
                 data_ov005_020d13a0.mUnk_c0[i] =
-                    ((CCommuAreaChangeScene *) a0)->func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
+                    ((CCommuAreaChangeScene *) this)->func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
-            a0->mUnk_20 = data_020aa2d4->mUnk_08;
+            mUnk_20 = data_020aa2d4->mUnk_08;
             data_020aa2d4->func_02002960(1, (void *) data_ov005_020d1010, 0x125, (void *) data_ov005_020d0fa0);
             data_ov005_020d13a0.mUnk_b4 = 0;
-            a0->mUnk_14 = 0;
-            a0->mUnk_1c = 0;
-            a0->mUnk_18 = 0;
-            a0->mUnk_10 = 3;
+            mUnk_14 = 0;
+            mUnk_1c = 0;
+            mUnk_18 = 0;
+            mUnk_10 = 3;
             break;
         }
         case 3:
-            while (a0->mUnk_14 < v4->mUnk_08) {
-                s32 n = v4->func_0204b7b4(a0->mUnk_14)->mUnk_0c;
+            while (mUnk_14 < v4->mUnk_08) {
+                s32 n = v4->func_0204b7b4(mUnk_14)->mUnk_0c;
 
                 if (n != -1) {
                     func_0203f8b4(file, n + 0x1e1b);
-                    a0->mUnk_10 = 4;
+                    mUnk_10 = 4;
                     break;
                 }
-                a0->mUnk_14++;
+                mUnk_14++;
             }
         case 4: {
             s32 v2[8];
 
             party = v4->mUnk_01;
             place = v4->mUnk_02;
-            while (a0->mUnk_14 < v4->mUnk_08) {
+            while (mUnk_14 < v4->mUnk_08) {
                 if (!func_0203f8f4(file)) {
                     return -2;
                 }
@@ -224,7 +224,7 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                         struct Unk020422a4C *f = &data_ov005_020d13a0.mUnk_148[data_ov005_020d13a0.mUnk_b4];
                         s32 kind;
 
-                        f->mUnk_01 = a0->mUnk_14;
+                        f->mUnk_01 = mUnk_14;
                         f->mUnk_00 = 0;
                         f->mUnk_02 = 0;
                         f->mUnk_0c = 0;
@@ -244,10 +244,10 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                                 (struct Unk0202272c *) data_020bcf5c, e->mUnk_06);
 
                             if (r < g->mUnk_00) {
-                                data_ov005_020d1040[a0->mUnk_18].mUnk_00 = data_ov005_020d13a0.mUnk_b4;
-                                data_ov005_020d1040[a0->mUnk_18].mUnk_04 = func_02003234(g->mUnk_02);
-                                data_ov005_020d1040[a0->mUnk_18].mUnk_08 = a0->mUnk_14;
-                                a0->mUnk_18++;
+                                data_ov005_020d1040[mUnk_18].mUnk_00 = data_ov005_020d13a0.mUnk_b4;
+                                data_ov005_020d1040[mUnk_18].mUnk_04 = func_02003234(g->mUnk_02);
+                                data_ov005_020d1040[mUnk_18].mUnk_08 = mUnk_14;
+                                mUnk_18++;
                             }
                         }
                         data_ov005_020d13a0.mUnk_b4++;
@@ -257,8 +257,8 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                 s32 k;
                 q = (struct Unkov005_020d0154X *) func_0203fdd8(file, 3);
                 if (q != NULL) {
-                    v4->mUnk_0c[a0->mUnk_14].mUnk_03 = q->mUnk_04;
-                    for (k = 0; k < v4->mUnk_0c[a0->mUnk_14].mUnk_03; k++) {
+                    v4->mUnk_0c[mUnk_14].mUnk_03 = q->mUnk_04;
+                    for (k = 0; k < v4->mUnk_0c[mUnk_14].mUnk_03; k++) {
                         struct Unkov005_020d0154Y *e = q->func_ov005_020d0154_inline2(k);
                         struct Unk0205f2b4 *g = data_020bd3a4.func_0205f2b4(e->mUnk_06);
                         s8 n = -1;
@@ -266,32 +266,32 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                         if (g->mUnk_04 == 0x1a) {
                             n = e->mUnk_16;
                         }
-                        data_ov005_020d11c0[a0->mUnk_14][k] = n;
+                        data_ov005_020d11c0[mUnk_14][k] = n;
                     }
                     for (; k < 48; k++) {
-                        data_ov005_020d11c0[a0->mUnk_14][k] = -1;
+                        data_ov005_020d11c0[mUnk_14][k] = -1;
                     }
                 }
-                if (a0->mUnk_14 == party) {
+                if (mUnk_14 == party) {
                     struct Unk02040068B *q = func_02040068((struct Unk02040068 *) func_0203fdd8(file, 5), place);
 
                     data_ov005_020d13a0.mUnk_ac = q->mUnk_00;
                     data_ov005_020d13a0.mUnk_b0 = q->mUnk_02;
                 }
                 func_0203fa74(file);
-                a0->mUnk_14++;
-                if (a0->mUnk_14 >= v4->mUnk_08) {
+                mUnk_14++;
+                if (mUnk_14 >= v4->mUnk_08) {
                     break;
                 }
-                a0->mUnk_10 = 3;
+                mUnk_10 = 3;
                 return -2;
             }
-            if (a0->mUnk_18 > 8) {
-                func_0208cbbc((u16 *) data_ov005_020d1040, a0->mUnk_18, 12, (s32(*)(...)) func_ov005_020d0f4c, 0);
-                a0->mUnk_18 = 8;
+            if (mUnk_18 > 8) {
+                func_0208cbbc((u16 *) data_ov005_020d1040, mUnk_18, 12, (s32(*)(...)) func_ov005_020d0f4c, 0);
+                mUnk_18 = 8;
             }
-            data_ov005_020d13a0.mUnk_338 = a0->mUnk_18;
-            for (s32 i = 0; i < a0->mUnk_18; i++) {
+            data_ov005_020d13a0.mUnk_338 = mUnk_18;
+            for (s32 i = 0; i < mUnk_18; i++) {
                 s32 k = data_ov005_020d1040[i].mUnk_08;
 
                 data_ov005_020d13a0.mUnk_308[i].mUnk_00 = k;
@@ -300,7 +300,7 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                 k = data_ov005_020d1040[i].mUnk_00;
                 data_ov005_020d13a0.mUnk_308[i].mUnk_01 = k;
                 data_ov005_020d13a0.mUnk_308[i].mUnk_04 =
-                    ((CCommuAreaChangeScene *) a0)->func_ov005_020d0f78(data_ov005_020d13a0.mUnk_c8[k]);
+                    ((CCommuAreaChangeScene *) this)->func_ov005_020d0f78(data_ov005_020d13a0.mUnk_c8[k]);
             }
             s32 j;
             s32 n = 0;
@@ -321,7 +321,7 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
             for (; n < 48; n++) {
                 data_ov005_020d13a0.mUnk_344[n] = -1;
             }
-            for (i = 0; i < a0->mUnk_18; i++) {
+            for (i = 0; i < mUnk_18; i++) {
                 s32 k = v4->mUnk_0c[data_ov005_020d13a0.mUnk_308[i].mUnk_00].mUnk_02;
 
                 k += v2[i];
@@ -330,24 +330,23 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                 data_ov005_020d13a0.mUnk_344[k] = 7;
             }
             MIi_CpuCopyFast(v4, &data_ov005_020d13a0, 0xac);
-            a0->mUnk_10 = 6;
+            mUnk_10 = 6;
             break;
         }
         case 6:
-            func_020474e4((s32) &a0->mUnk_48, 2, (s32) &data_ov005_020d13a0, 0x374);
-            a0->mUnk_10 = 7;
+            func_020474e4((s32) &mUnk_48, 2, (s32) &data_ov005_020d13a0, 0x374);
+            mUnk_10 = 7;
         case 7:
-            if (func_0204751c((struct Unk020477e0 *) &a0->mUnk_48) &&
-                (v3 != 0 || !func_0204785c((struct Unk0204785c *) &a0->mUnk_48))) {
-                a0->mUnk_10 = 5;
+            if (func_0204751c((struct Unk020477e0 *) &mUnk_48) &&
+                (v3 != 0 || !func_0204785c((struct Unk0204785c *) &mUnk_48))) {
+                mUnk_10 = 5;
             }
             break;
         case 5: {
             party5 = v4->mUnk_01;
             s32 n;
 
-            data_020aa2d4->func_02002960(a0->mUnk_20, (void *) data_ov005_020d1010, 0x224,
-                                         (void *) data_ov005_020d0fa0);
+            data_020aa2d4->func_02002960(mUnk_20, (void *) data_ov005_020d1010, 0x224, (void *) data_ov005_020d0fa0);
             MIi_CpuCopyFast(&data_ov005_020d13a0, v4, 0xac);
             n = data_ov005_020d13a0.mUnk_b4;
             for (s32 i = 0; i < n; i++) {
@@ -400,21 +399,21 @@ s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
                 *p = data_ov005_020d13a0.mUnk_308[i];
             }
             data_020b874c.mUnk_f88 = data_ov005_020d13a0.mUnk_338;
-            a0->mUnk_14 = 0;
+            mUnk_14 = 0;
             MIi_CpuCopyFast(data_ov005_020d13a0.mUnk_344, data_020b874c.mUnk_11e4, 0x30);
             data_020b874c.mUnk_11d4 = data_ov005_020d13a0.mUnk_33c;
             data_020b874c.mUnk_11dc = 0;
             data_020b874c.mUnk_1024 = 0;
             data_020b874c.mUnk_119c = 0;
             data_020b874c.mUnk_11cc = 0;
-            a0->mUnk_10 = 10;
+            mUnk_10 = 10;
             break;
         }
         case 10:
-            a0->mUnk_10 = 11;
+            mUnk_10 = 11;
             break;
         case 11:
-            a0->mUnk_10 = 12;
+            mUnk_10 = 12;
         case 12:
             data_020b874c.mUnk_64[0].mUnk_00 = 0;
             data_020b874c.mUnk_14 = 0;

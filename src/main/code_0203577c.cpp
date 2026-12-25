@@ -196,7 +196,7 @@ void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
                 } else {
                     a0->mUnk_a8.mUnk_18 = v4;
                 }
-                func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+                ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
                 MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
                 a0->mUnk_cc.mUnk_0a = v3->mUnk_28;
                 a0->mUnk_cc.mUnk_08 = v3->mUnk_2a;
@@ -499,7 +499,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
             }
             break;
     }
-    func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
 }
 
 void CEnvEffectRuinThunderFilter::func_v19() {
@@ -534,7 +534,7 @@ void CEnvEffectVolcanoFilter::func_v7(struct Unk02033348B *a1) {
     CEnvEffectFilterBase::func_v28(b1);
     a0->mUnk_a8.mUnk_08 = 3;
     a0->mUnk_a8.mUnk_0c = 0;
-    func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
     a0->mUnk_148 = 0;
     a0->mUnk_14c = b1->mUnk_2c;
     a0->mUnk_150 = b1->mUnk_30;
@@ -584,7 +584,7 @@ void CEnvEffectVolcanoFilter::func_v3(IDrawableListener *a1) {
         } else {
             a0->mUnk_a8.mUnk_18 = v1;
         }
-        func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
         MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
         G3_MtxMode(3);
         G3_Identity();

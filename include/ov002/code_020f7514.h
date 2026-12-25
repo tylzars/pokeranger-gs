@@ -49,7 +49,6 @@ struct Unkov002_020f80bcB {
 void func_ov002_020f7724(CFieldActor *a0, s32 a1, s32 a2);
 void func_ov002_020f7740(struct Unkov002_020f7740 *a0);
 void func_ov002_020f7764(struct Unkov002_020f7764Z *a0, s32 a1, s32 a2);
-void func_ov002_020f7794(CFieldActor *a0, s32 a1, s32 a2);
 s32 func_ov002_020f77c0(struct Unkov002_020f77c0X *a0);
 void func_ov002_020f79e4(struct Unkov002_020f79e4Z *a0, s32 a1, s32 a2);
 void func_ov002_020f7a40(struct Unkov002_020f7a40Y *a0, s32 a1, s32 a2);

@@ -499,6 +499,9 @@ public:
     void func_0206250c(s32 a1);
     s32 func_020626d0();
     void func_020626e8(s32 a1);
+    void func_02062400(s32 a1, s32 a2, s32 a3);
+    s32 func_02062524();
+    s32 func_02062540();
 
     /* 0010 */ UnkStruct_02016094 mUnk_10;
     /* 2398 */ class UnkStruct_020aa770 *mUnk_2398;
@@ -538,6 +541,8 @@ struct CMultiPlayPartnerInfo {
     s32 func_ov026_020d7c08();
     s32 func_ov026_020d7db0(s32 a1);
     void func_ov026_020d6ee4();
+    void func_ov026_020d6a10();
+    void func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4);
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ class UnkStruct_020aa770 *mUnk_08;
@@ -592,6 +597,16 @@ public:
     void func_ov026_020d62d8();
     void func_ov026_020d630c();
     void func_ov026_020d633c();
+    void func_ov026_020d4430();
+    s32 func_ov026_020d453c();
+    s32 func_ov026_020d4f2c(s32 a1);
+    void func_ov026_020d50d8(s32 a1);
+    void func_ov026_020d54d0(s32 a1);
+    void func_ov026_020d56ac(s32 a1, s32 a2);
+    s32 func_ov026_020d5b9c(s32 a1);
+    void func_ov026_020d5f98(s32 a1);
+    void func_ov026_020d61a4(s32 a1);
+    void func_ov026_020d645c(s32 a1);
 
     /* 23c8 */ struct Unk0201b440 mUnk_23c8;
     /* 23dc */ s32 mUnk_23dc;
@@ -640,6 +655,7 @@ public:
     void func_ov015_020d1144();
     void func_ov015_020d145c(s32 a1);
     void func_ov015_020d16e4();
+    void func_ov015_020d15f8();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 mUnk_14;
@@ -686,7 +702,6 @@ s32 func_02017cc0(struct Unk02017cc0 *a0);
 void func_02017d00(struct Unk02017c30Z *a0, s32 a1, s32 a2);
 s32 func_02017d1c(struct Unk02017d1c *a0);
 s32 func_02017d3c(struct Unk02017d3c *a0);
-void func_02017d5c(UnkStruct_02016094 *a0);
 void func_02017f4c(struct Unk02017f7cY *a0, s32 a1);
 void func_02017f7c(struct Unk02017f7cY *a0, s32 a1);
 void func_02017fe0(struct Unk02017fe0Y *a0);
@@ -703,6 +718,7 @@ struct Unk02018624B *func_02018624(struct Unk02018624 *a0, s32 a1, s32 a2);
 struct UnkStruct_0201b0f0 {
     UnkStruct_0201b0f0();
     ~UnkStruct_0201b0f0();
+    void func_0201b154();
 
     /* 000 */ struct Unk0200a910 mUnk_00[4];
     /* 160 */ u8 pad_160[0x20];

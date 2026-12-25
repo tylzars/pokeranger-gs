@@ -42,6 +42,3 @@ struct Unkov003_0211806cB {
 
 extern u8 data_ov003_0211dcf4[];
 extern u8 data_ov003_0211dd58[];
-
-s32 func_ov003_02118a6c(CStaffrollScene *a0, CStaffrollContext *a1, s32 a2);
-void func_ov003_02118b80(CStaffrollScene *a0);

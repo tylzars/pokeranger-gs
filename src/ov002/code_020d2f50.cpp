@@ -295,7 +295,7 @@ s32 CFieldScene::func_v2() {
         func_02064f0c((struct Unk02064f0cZ *) &data_020c1c74);
     }
     if (r != -2) {
-        func_ov002_020da5d4((CFieldContext *) mUnk_14);
+        ((CFieldContext *) mUnk_14)->func_ov002_020da5d4();
     }
     return r;
 }
@@ -316,7 +316,7 @@ void CFieldScene::func_ov002_020d2f70(s32 a1, s32 a2) {
     func_02065930(0xa, (u8 *) data_ov002_02125fdc);
     func_02065930(0x10, (u8 *) data_ov002_021260c0);
     if (a2 != 0) {
-        func_0201c65c((void *) ((s32) &data_020b4da4), 1, 0, 1);
+        ((UnkStruct_020b4da4 *) (((s32) &data_020b4da4)))->func_0201c65c(1, 0, 1);
     }
     data_020b617c.func_02021c8c();
     v1 = (struct Unk020d6408G *) a1;
@@ -395,7 +395,7 @@ s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2) {
     if (v3) {
         v3->func_v5(a1, v1);
     }
-    func_ov002_020d5170((struct Unkov002_020d5d8cZ *) a1, v1);
+    ((CFieldContext *) a1)->func_ov002_020d5170(v1);
     v4 = a0->mUnk_10;
     if (v4) {
         v4->func_v1(a1, v1);
@@ -482,8 +482,8 @@ void CFieldScene::func_v3() {
             return;
         }
     }
-    ::func_ov002_020d3660(this);
-    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
+    func_ov002_020d3660();
+    data_020b4da4.func_0201dd18();
     v3 = 0;
     v4 = (*(struct Unk020bd32c_18 *) &data_020bd32c).mUnk_00->mUnk_1a8[data_020bd32c.mUnk_04];
     v5 = data_020bd32c.func_0205d16c();
@@ -506,19 +506,19 @@ void CFieldScene::func_v3() {
     mUnk_14->mUnk_2184->mUnk_2228 = 0;
 }
 
-void func_ov002_020d3660(CFieldScene *a0) {
+void CFieldScene::func_ov002_020d3660() {
     Unk0200ce64 *v1;
     CFieldContext *v2;
     CFieldState *v3;
 
     v1 = ((Unk0200ce64 *) &data_020ab4a0);
-    v2 = a0->mUnk_14;
+    v2 = mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);
     ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_b0);
     func_020153d4((struct Unk020153d4 *) &v2->mUnk_c50, (struct Unk020153d4B *) &v2->mUnk_b0);
     v2->func_v5();
-    v3 = a0->mUnk_10;
+    v3 = mUnk_10;
     if (v3) {
         v3->func_v3();
     }

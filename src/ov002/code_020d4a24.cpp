@@ -1325,7 +1325,7 @@ void CFieldContext::func_v3() {
 
     (&data_ov002_02126138)->func_02012868();
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_30);
-    func_ov002_020d8bd0((CFieldContext *) a0);
+    ((CFieldContext *) a0)->func_ov002_020d8bd0();
     func_ov002_020d4f3c((struct Unkov002_020d4140_5 *) a0);
     v1 = a0->mUnk_1f48;
     if (v1) {

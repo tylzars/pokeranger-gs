@@ -98,7 +98,7 @@ void CSkyActor::func_v3() {
     mUnk_148.func_02011598(k, l, CActor::func_v21(), c, (void *) d, 1);
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8 != 0) {
         func_ov003_021007a8((Unkov003_021007a8 *) mUnk_1d8, (Unk0207178c *) &mUnk_1dc, (s32 *) &k, (s32 *) &l);
-        s32 n = func_ov003_0210a634(this, (Unk0207178c *) &mUnk_1dc);
+        s32 n = func_ov003_0210a634((Unk0207178c *) &mUnk_1dc);
         if (n <= 0) {
             return;
         }
@@ -125,10 +125,10 @@ void CSkyActor::func_v3() {
     }
 }
 
-s32 func_ov003_0210a634(CSkyActor *a0, Unk0207178c *a1) {
+s32 CSkyActor::func_ov003_0210a634(struct Unk0207178c *a1) {
     s32 v1;
 
-    v1 = func_ov003_0210a67c(a0, (Unkov003_0210a67cY *) a1);
+    v1 = func_ov003_0210a67c((Unkov003_0210a67cY *) a1);
     return (s32) ((0xa646e000 / (s64) v1));
 }
 
@@ -148,22 +148,22 @@ s32 func_ov003_0210a67c(CSkyActor *a0, Unkov003_0210a67cY *a1) {
 
 s32 func_ov003_0210a974(...);
 
-void func_ov003_0210a6ac(CSkyActor *a0, s32 a1, s32 a2) {
+void CSkyActor::func_ov003_0210a6ac(s32 a1, s32 a2) {
     Unk020031ac *v1;
 
-    v1 = a0->func_v11();
-    a0->mUnk_1ec = v1->mUnk_00;
-    a0->mUnk_1f0 = v1->mUnk_04;
-    a0->mUnk_1ec = a0->mUnk_1ec + a1;
-    a0->mUnk_1f0 = a0->mUnk_1f0 + (a2 + (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08));
+    v1 = func_v11();
+    mUnk_1ec = v1->mUnk_00;
+    mUnk_1f0 = v1->mUnk_04;
+    mUnk_1ec = mUnk_1ec + a1;
+    mUnk_1f0 = mUnk_1f0 + (a2 + (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08));
 }
 
-void func_ov003_0210a704(CSkyActor *a0) {
+void CSkyActor::func_ov003_0210a704() {
     s32 sp4;
     s32 sp0;
 
-    func_ov003_021007a8((Unkov003_021007a8 *) a0->mUnk_1d8, (Unk0207178c *) &a0->mUnk_1dc, (s32 *) &sp4, (s32 *) &sp0);
-    a0->func_v9(sp4 << 0xc, sp0 << 0xc);
+    func_ov003_021007a8((Unkov003_021007a8 *) mUnk_1d8, (Unk0207178c *) &mUnk_1dc, (s32 *) &sp4, (s32 *) &sp0);
+    func_v9(sp4 << 0xc, sp0 << 0xc);
 }
 
 struct Unkov003_0210a74cZ {
@@ -237,7 +237,7 @@ void func_ov003_0210a74c(Unkov003_0210a74cY *a0, Unkov003_0210a74cX *a1, Unkov00
                             (s32 *) &sp0);
         a2->mUnk_00 = sp4 << 0xc;
         a2->mUnk_04 = sp0 << 0xc;
-        v8 = func_ov003_0210a634((CSkyActor *) a0, (Unk0207178c *) a0->mUnk_1dc);
+        v8 = ((CSkyActor *) a0)->func_ov003_0210a634((Unk0207178c *) a0->mUnk_1dc);
     } else {
         a2->mUnk_00 = a0->mUnk_b4;
         a2->mUnk_04 = a0->mUnk_b8;

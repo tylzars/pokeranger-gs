@@ -105,8 +105,8 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             mUnk_04 = 4;
             break;
         case 4:
-            mUnk_54 = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
-                (struct Unk02012934B *) &data_ov002_02126138, NULL, 1);
+            mUnk_54 = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
+                          ->func_02012934(NULL, 1);
             mUnk_54->func_v10(a->func_v11(-1)->func_v11());
             mUnk_54->mUnk_f0.mUnk_04 = mUnk_58->mUnk_f0.mUnk_04 + mUnk_58->mUnk_f0.mUnk_08;
             func_02010668(mUnk_54, mUnk_50, 0);
@@ -237,8 +237,8 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             a->func_v7(mUnk_5c, mUnk_60, 0);
             mUnk_50 =
                 func_0200e724((struct Unk0200e724Z *) &a->mUnk_1ea4, *mUnk_58->mUnk_1c, 0x3b, 5, 0, 0, 0, 0, 0, 0);
-            mUnk_54 = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
-                (struct Unk02012934B *) &data_ov002_02126138, NULL, 1);
+            mUnk_54 = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02126138)
+                          ->func_02012934(NULL, 1);
             mUnk_54->mUnk_f0.mUnk_04 = mUnk_58->mUnk_f0.mUnk_04 + mUnk_58->mUnk_f0.mUnk_08;
             func_02010668(mUnk_54, mUnk_50, 0);
             mUnk_54->func_v5(0x10, 0);
@@ -282,7 +282,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             }
             mUnk_54->func_v10(&w);
             mUnk_54->func_v6();
-            if (func_02028f20((struct Unk02028f20Z *) &data_020b6468, 0x7e) == 0) {
+            if (data_020b6468.func_02028f20(0x7e) == 0) {
                 data_020b6468.func_02026ee0(0x7e, 0);
                 mUnk_6c = 1;
             }

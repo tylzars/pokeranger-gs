@@ -42,7 +42,6 @@ struct Unkov026_020d7db0Z {
 
 extern struct Unk0202272c data_ov026_020e6d70;
 
-void func_ov026_020d787c(struct CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov026_020d7b70(struct Unkov026_020d7b70 *a0);
 void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1);
 void func_ov026_020d7cb0(struct CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3);
@@ -55,7 +54,4 @@ extern s32 data_ov026_020e6d60;
 
 class CMultiPlayLevelUpScene;
 
-void func_ov026_020d90ec(CMultiPlayLevelUpScene *a0);
-void func_ov026_020d915c(CMultiPlayLevelUpScene *a0);
 void func_ov026_020d9424(s32 a0);
-void func_ov026_020d9584(CMultiPlayLevelUpScene *a0);

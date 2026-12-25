@@ -538,7 +538,7 @@ void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_da = a0->mUnk_94;
     a0->mUnk_dc = a0->mUnk_80;
     a0->mUnk_de = a0->mUnk_84;
-    func_020293ec((CEnvEffectBase *) a0, (struct Unk020293ecB *) &a0->mUnk_cc, 0);
+    ((CEnvEffectBase *) a0)->func_020293ec((struct Unk020293ecB *) &a0->mUnk_cc, 0);
     ((CEnvEffectGimickStorm *) a0)->func_02032b74(0);
     a0->mUnk_180 = 1;
     a0->mUnk_184 = 1;

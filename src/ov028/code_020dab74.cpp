@@ -28,6 +28,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "unk_virtuals.h"
 #include "main/code_0200e724.h"
+#include "main/code_02010000.h"
 
 void CDemoWave::func_v5() {
     if (data_ov028_020dd700.mUnk_00->mUnk_65c != 0) {
@@ -141,9 +142,9 @@ void func_ov028_020daed0(Unkov028_020daed0 *a0) {
     a0->mUnk_10d0 = 0;
 }
 
-CDemoCloud *func_ov028_020daee0(CDemoCloud *cloud) {
-    cloud->mUnk_10d4 -= 0x333;
-    cloud->mUnk_10d4 %= 0x100000;
+CDemoCloud *CDemoCloud::func_ov028_020daee0() {
+    mUnk_10d4 -= 0x333;
+    mUnk_10d4 %= 0x100000;
     s32 y = -0xa0000;
     s32 i = 0;
     s32 x;
@@ -153,17 +154,17 @@ CDemoCloud *func_ov028_020daee0(CDemoCloud *cloud) {
     for (; i <= 0x14; i++) {
         x = -amp;
         for (j = 0; j <= 0x10; j++) {
-            u16 angle = cloud->mUnk_10[j][i] + 0x12;
-            cloud->mUnk_10[j][i] = angle;
-            cloud->mUnk_5a4[j][i] = y + FX_SinCosTable_[(angle >> 4) * 2] * 2 >> 0xc;
-            cloud->mUnk_b38[j][i] = x + FX_SinCosTable_[(cloud->mUnk_10[j][i] >> 4) * 2 + 1] * 2 >> 0xc;
+            u16 angle = mUnk_10[j][i] + 0x12;
+            mUnk_10[j][i] = angle;
+            mUnk_5a4[j][i] = y + FX_SinCosTable_[(angle >> 4) * 2] * 2 >> 0xc;
+            mUnk_b38[j][i] = x + FX_SinCosTable_[(mUnk_10[j][i] >> 4) * 2 + 1] * 2 >> 0xc;
             x += step;
         }
         y += 0x10000;
         amp += 0x3000;
         step += 0x600;
     }
-    return cloud;
+    return this;
 }
 
 void CDemoCloud::func_v5() {

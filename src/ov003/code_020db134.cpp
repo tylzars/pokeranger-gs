@@ -174,7 +174,7 @@ void CCapturePichuSupport::func_ov003_020db504() {
         case 2:
         case 3:
             data_020b617c.func_02021c60(0x7f, 0x1e);
-            func_ov003_020dbfcc(this);
+            func_ov003_020dbfcc();
             sp0.mUnk_00 = 0x40000;
             sp0.mUnk_04 = 0xe0000;
             func_v12(&sp0, 0x2000);

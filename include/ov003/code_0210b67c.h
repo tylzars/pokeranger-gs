@@ -91,6 +91,10 @@ public:
     void func_ov003_0210d338();
     void func_ov003_0210d62c(s32 a1, s32 a2, s32 a3);
     void func_ov003_0210d69c();
+    void func_ov003_0210c32c();
+    void func_ov003_0210c534();
+    void func_ov003_0210dd68();
+    void func_ov003_0210dea8();
 
     /* 258 */ s32 mUnk_258;
     /* 25c */ s32 mUnk_25c;

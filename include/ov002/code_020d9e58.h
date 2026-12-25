@@ -98,5 +98,3 @@ struct Unkov002_020d94d0 {
     /* 2364 */ s32 pad_2364[2];
     /* 236c */ s32 *mUnk_236c;
 };
-
-s32 func_ov002_020d9ef4(class CFieldContext *a0);

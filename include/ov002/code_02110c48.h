@@ -17,6 +17,7 @@ public:
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
+    void func_ov002_02110f48();
 
     /* 10 */ s32 mUnk_10;
 };
@@ -106,5 +107,3 @@ struct Unkov002_02111620Z {
     /* 1f6c */ u16 mUnk_1f6c;
     /* 1f6e */ u16 mUnk_1f6e;
 };
-
-void func_ov002_02110f48(CCommuFieldMapJumpState *a0);

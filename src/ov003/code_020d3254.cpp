@@ -258,7 +258,7 @@ void CCaptureContext::func_v8() {
 
     if ((Unkov003_0211e230_25 *) ::func_ov003_020d40cc((CCaptureContext *) a0)) {
         (*(Unk020c15a8_7 *) &data_020c15a8).mUnk_00->mUnk_1c(&data_020c15a8);
-        func_0201dd18((Unk0201dd18 *) &data_020b4da4);
+        data_020b4da4.func_0201dd18();
     }
     v1 = a0->mUnk_20;
     if (v1 == 0) {
@@ -404,8 +404,8 @@ void CCaptureContext::func_ov003_020d3754(s32 a1) {
 void func_ov003_020d37a4(Unkov003_020d2284 *a0, s32 a1, void *a2) {
     struct Unkov003_020f0b38 *v1;
 
-    v1 = (Unkov003_020f0b38 *) func_ov003_020f360c((CSkyEnvEffectManage *) data_ov003_0211e224.mUnk_08,
-                                                   (Unkov003_020f360cZ *) a1, (CCapturePokemonState *) a2);
+    v1 = (Unkov003_020f0b38 *) ((CSkyEnvEffectManage *) data_ov003_0211e224.mUnk_08)
+             ->func_ov003_020f360c((Unkov003_020f360cZ *) a1, (CCapturePokemonState *) a2);
     if (v1->mUnk_1ea != 0) {
         return;
     }

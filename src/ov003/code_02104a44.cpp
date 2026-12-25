@@ -371,11 +371,11 @@ s32 func_ov003_021050b0(Unkov003_02102e28 *a0) {
 }
 
 void func_ov003_02105110(void) {
-    func_0201ceac((Unk0201ceacY *) &data_020b4da4);
+    data_020b4da4.func_0201ceac();
 }
 
 s32 func_ov003_02105124(void) {
-    func_0201cec8((Unk02006d08 *) &data_020b4da4);
+    data_020b4da4.func_0201cec8();
     return 0;
 }
 
@@ -386,7 +386,7 @@ s32 func_ov003_0210513c(s32 *a0) {
     if (v1 != 0) {
         func_02011558((Unk020114d4 *) (v1 + 0x148));
     }
-    func_0201cec8((Unk02006d08 *) &data_020b4da4);
+    data_020b4da4.func_0201cec8();
     return 0;
 }
 
@@ -440,7 +440,7 @@ void func_ov003_0210523c(void) {
 s32 func_ov003_02105250(s32 a0) {
     s32 *args = (s32 *) a0;
 
-    func_ov003_021019e8((Unkov003_021019e8 *) (CStaffrollContext *) (void *) data_ov003_02123148, args[0]);
+    ((CStaffrollContext *) ((CStaffrollContext *) (void *) data_ov003_02123148))->func_ov003_021019e8(args[0]);
     return 0;
 }
 

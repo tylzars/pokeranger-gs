@@ -113,19 +113,19 @@ void CActorEffect::func_02051c24() {
     }
 }
 
-void func_0205209c(CActorEffect *a0) {
+void CActorEffect::func_0205209c() {
     s32 v1;
 
-    a0->mUnk_1f8 = 0x1000;
-    v1 = a0->mUnk_25c;
+    mUnk_1f8 = 0x1000;
+    v1 = mUnk_25c;
     if (v1 != 1) {
         if (v1 == 2) {
-            a0->mUnk_1f8 = a0->mUnk_250[0];
+            mUnk_1f8 = mUnk_250[0];
         }
         return;
     }
-    a0->mUnk_1f8 = a0->mUnk_250[0];
-    a0->mUnk_1e9 = 0;
+    mUnk_1f8 = mUnk_250[0];
+    mUnk_1e9 = 0;
 }
 
 struct Unk020520d4 {

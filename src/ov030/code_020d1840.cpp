@@ -76,70 +76,69 @@ static inline void func_ov030_020d1ad0_inline(Unkov030_020d0f5c *a0, s32 a1, s32
 }
 
 // non-matching: size
-void func_ov030_020d1ad0(CSignMemoListState *a0) {
+void CSignMemoListState::func_ov030_020d1ad0() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    func_0200b0dc(&a0->mUnk_1a900[0].mUnk_38, 0xa69);
-    func_0200b0dc(&a0->mUnk_1a900[0].mUnk_54, 0xa6a);
-    func_0200b0dc(&a0->mUnk_1a900[0], 0xa6b);
-    func_0200b0dc(&a0->mUnk_1a900[0].mUnk_1c, 0xa6c);
-    func_0200b0dc(&a0->mUnk_1a900[1].mUnk_38, 0xa01);
-    func_0200b0dc(&a0->mUnk_1a900[1].mUnk_54, 0xa02);
-    func_0200b0dc(&a0->mUnk_1a900[1], 0xa03);
-    func_0200b0dc(&a0->mUnk_1a900[1].mUnk_1c, 0xa04);
-    func_0200b0dc(&a0->mUnk_1a900[2].mUnk_38, 0x259f);
-    func_0200b0dc(&a0->mUnk_1a900[2].mUnk_54, 0x259e);
-    func_0200b0dc(&a0->mUnk_1a900[2], 0x25a0);
-    func_0200b0dc(&a0->mUnk_1a900[2].mUnk_1c, 0x25a1);
+    func_0200b0dc(&mUnk_1a900[0].mUnk_38, 0xa69);
+    func_0200b0dc(&mUnk_1a900[0].mUnk_54, 0xa6a);
+    func_0200b0dc(&mUnk_1a900[0], 0xa6b);
+    func_0200b0dc(&mUnk_1a900[0].mUnk_1c, 0xa6c);
+    func_0200b0dc(&mUnk_1a900[1].mUnk_38, 0xa01);
+    func_0200b0dc(&mUnk_1a900[1].mUnk_54, 0xa02);
+    func_0200b0dc(&mUnk_1a900[1], 0xa03);
+    func_0200b0dc(&mUnk_1a900[1].mUnk_1c, 0xa04);
+    func_0200b0dc(&mUnk_1a900[2].mUnk_38, 0x259f);
+    func_0200b0dc(&mUnk_1a900[2].mUnk_54, 0x259e);
+    func_0200b0dc(&mUnk_1a900[2], 0x25a0);
+    func_0200b0dc(&mUnk_1a900[2].mUnk_1c, 0x25a1);
     DC_StoreAll();
     v1 = 0;
     v2 = 0;
-    func_ov030_020d1ad0_inline2(&a0->mUnk_1a900[0], &v1, &v2, 0x40);
-    func_ov030_020d1ad0_inline2(&a0->mUnk_1a900[1], &v1, &v2, 0x20);
-    func_0200ac1c((Unk0200ac1c *) &a0->mUnk_1a900[2], 0, 0, v1, 0);
-    func_0200aca8((Unk0200aca8Z *) &a0->mUnk_1a900[2], 0, 0, 0x1e0, 0x20);
-    func_0200abe0(&a0->mUnk_1a900[2]);
-    func_0200abec((s32) &a0->mUnk_1a900[2]);
-    a0->mUnk_1adb0[0].mUnk_04.mUnk_00 = (Unk0200ad34 *) &a0->mUnk_1a900[0];
-    func_ov030_020d1ad0_inline(&a0->mUnk_1adb0[0], 0xec000, 0x28000);
-    a0->mUnk_1adb0[0].mUnk_8c.mUnk_3c = 0;
-    a0->mUnk_1adb0[0].mUnk_8c.mUnk_38 = 0;
-    a0->mUnk_1adb0[0].mUnk_00 = 1;
-    a0->mUnk_1adb0[1].mUnk_04.mUnk_00 = (Unk0200ad34 *) &a0->mUnk_1a900[0];
-    func_ov030_020d1ad0_inline(&a0->mUnk_1adb0[1], 0xec000, 0x88000);
-    a0->mUnk_1adb0[1].mUnk_8c.mUnk_3c = 0;
-    a0->mUnk_1adb0[1].mUnk_8c.mUnk_38 = 0;
-    a0->mUnk_1adb0[1].mUnk_00 = 1;
-    if (a0->mUnk_1b200 != 0) {
-        a0->mUnk_1adb0[2].mUnk_04.mUnk_00 = (Unk0200ad34 *) &a0->mUnk_1a900[0];
-        func_0200b888((Unk0200b888 *) &a0->mUnk_1adb0[2].mUnk_04, 6, 0x1000, 0);
-        func_ov030_020d1ad0_inline(&a0->mUnk_1adb0[2], 0xec000,
-                                   (s32) (((s64) (a0->mUnk_1b1fc << 0x12) << 0xc) / (a0->mUnk_1b200 << 0xc)) + 0x38000);
-        a0->mUnk_1adb0[2].mUnk_8c.mUnk_3c = 0;
-        a0->mUnk_1adb0[2].mUnk_8c.mUnk_38 = 0;
-        a0->mUnk_1adb0[2].mUnk_00 = 1;
-        func_0200b888((Unk0200b888 *) &a0->mUnk_1adb0[0].mUnk_04, 1, 0x1000, 0);
-        func_0200b888((Unk0200b888 *) &a0->mUnk_1adb0[1].mUnk_04, 4, 0x1000, 0);
+    func_ov030_020d1ad0_inline2(&mUnk_1a900[0], &v1, &v2, 0x40);
+    func_ov030_020d1ad0_inline2(&mUnk_1a900[1], &v1, &v2, 0x20);
+    func_0200ac1c((Unk0200ac1c *) &mUnk_1a900[2], 0, 0, v1, 0);
+    func_0200aca8((Unk0200aca8Z *) &mUnk_1a900[2], 0, 0, 0x1e0, 0x20);
+    func_0200abe0(&mUnk_1a900[2]);
+    func_0200abec((s32) &mUnk_1a900[2]);
+    mUnk_1adb0[0].mUnk_04.mUnk_00 = (Unk0200ad34 *) &mUnk_1a900[0];
+    func_ov030_020d1ad0_inline(&mUnk_1adb0[0], 0xec000, 0x28000);
+    mUnk_1adb0[0].mUnk_8c.mUnk_3c = 0;
+    mUnk_1adb0[0].mUnk_8c.mUnk_38 = 0;
+    mUnk_1adb0[0].mUnk_00 = 1;
+    mUnk_1adb0[1].mUnk_04.mUnk_00 = (Unk0200ad34 *) &mUnk_1a900[0];
+    func_ov030_020d1ad0_inline(&mUnk_1adb0[1], 0xec000, 0x88000);
+    mUnk_1adb0[1].mUnk_8c.mUnk_3c = 0;
+    mUnk_1adb0[1].mUnk_8c.mUnk_38 = 0;
+    mUnk_1adb0[1].mUnk_00 = 1;
+    if (mUnk_1b200 != 0) {
+        mUnk_1adb0[2].mUnk_04.mUnk_00 = (Unk0200ad34 *) &mUnk_1a900[0];
+        func_0200b888((Unk0200b888 *) &mUnk_1adb0[2].mUnk_04, 6, 0x1000, 0);
+        func_ov030_020d1ad0_inline(&mUnk_1adb0[2], 0xec000,
+                                   (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (mUnk_1b200 << 0xc)) + 0x38000);
+        mUnk_1adb0[2].mUnk_8c.mUnk_3c = 0;
+        mUnk_1adb0[2].mUnk_8c.mUnk_38 = 0;
+        mUnk_1adb0[2].mUnk_00 = 1;
+        func_0200b888((Unk0200b888 *) &mUnk_1adb0[0].mUnk_04, 1, 0x1000, 0);
+        func_0200b888((Unk0200b888 *) &mUnk_1adb0[1].mUnk_04, 4, 0x1000, 0);
     } else {
-        func_0200b888((Unk0200b888 *) &a0->mUnk_1adb0[0].mUnk_04, 0, 0x1000, 0);
-        func_0200b888((Unk0200b888 *) &a0->mUnk_1adb0[1].mUnk_04, 3, 0x1000, 0);
+        func_0200b888((Unk0200b888 *) &mUnk_1adb0[0].mUnk_04, 0, 0x1000, 0);
+        func_0200b888((Unk0200b888 *) &mUnk_1adb0[1].mUnk_04, 3, 0x1000, 0);
     }
-    a0->mUnk_1adb0[3].mUnk_04.mUnk_00 = (Unk0200ad34 *) &a0->mUnk_1a900[1];
-    func_0200b888((Unk0200b888 *) &a0->mUnk_1adb0[3].mUnk_04, 0, 0x1000, 0);
-    func_ov030_020d1ad0_inline(&a0->mUnk_1adb0[3], 0xe6000, 0x2000);
-    a0->mUnk_1adb0[3].mUnk_8c.mUnk_3c = 0;
-    a0->mUnk_1adb0[3].mUnk_8c.mUnk_38 = 0;
-    a0->mUnk_1adb0[3].mUnk_00 = 1;
-    a0->mUnk_1adb0[4].mUnk_04.mUnk_00 = (Unk0200ad34 *) &a0->mUnk_1a900[2];
-    func_0200b888((Unk0200b888 *) &a0->mUnk_1adb0[4].mUnk_04, 0, 0x1000, 0);
-    func_ov030_020d1ad0_inline(&a0->mUnk_1adb0[4], a0->mUnk_1b1f4 * 0x30000 + 0x17000,
-                               a0->mUnk_1b1f8 * 0x38000 + 0x27000);
-    a0->mUnk_1adb0[4].mUnk_8c.mUnk_3c = 0;
-    a0->mUnk_1adb0[4].mUnk_8c.mUnk_38 = 0;
-    a0->mUnk_1adb0[4].mUnk_00 = 1;
+    mUnk_1adb0[3].mUnk_04.mUnk_00 = (Unk0200ad34 *) &mUnk_1a900[1];
+    func_0200b888((Unk0200b888 *) &mUnk_1adb0[3].mUnk_04, 0, 0x1000, 0);
+    func_ov030_020d1ad0_inline(&mUnk_1adb0[3], 0xe6000, 0x2000);
+    mUnk_1adb0[3].mUnk_8c.mUnk_3c = 0;
+    mUnk_1adb0[3].mUnk_8c.mUnk_38 = 0;
+    mUnk_1adb0[3].mUnk_00 = 1;
+    mUnk_1adb0[4].mUnk_04.mUnk_00 = (Unk0200ad34 *) &mUnk_1a900[2];
+    func_0200b888((Unk0200b888 *) &mUnk_1adb0[4].mUnk_04, 0, 0x1000, 0);
+    func_ov030_020d1ad0_inline(&mUnk_1adb0[4], mUnk_1b1f4 * 0x30000 + 0x17000, mUnk_1b1f8 * 0x38000 + 0x27000);
+    mUnk_1adb0[4].mUnk_8c.mUnk_3c = 0;
+    mUnk_1adb0[4].mUnk_8c.mUnk_38 = 0;
+    mUnk_1adb0[4].mUnk_00 = 1;
 }
 
 void func_ov030_020d1ecc(Unkov030_020d1ecc *a0, s32 a1) {

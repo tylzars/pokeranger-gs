@@ -31,6 +31,7 @@ struct Unkov002_020fe91cU;
 struct Unk02010668;
 struct CFieldPokemonScriptManage;
 
+struct Unkov002_020ffa38X;
 struct Unk02056440 {
     /* 000 */ u8 pad_00[0x18c];
     /* 18c */ s32 mUnk_18c;
@@ -111,6 +112,14 @@ public:
     virtual void func_v49(s32 a1, s32 a2);
     virtual void func_v50(s32 a);
     virtual void func_v51(s32 a);
+    void func_ov002_020ff654(s32 a1);
+    void func_ov002_020ff804(Unkov002_020ffa38X *a1);
+    void func_ov002_020ff84c(Unkov002_020ffa38X *a1);
+    void func_ov002_020ff8d8(Unkov002_020ffa38X *a1);
+    void func_ov002_020ff9a8(s32 a1);
+    void func_ov002_020ffa38(Unkov002_020ffa38X *a1);
+    s32 func_ov002_020fe7b8();
+    void func_ov002_020ff234(s32 a1);
 
     /* 0864 */ struct UnkStruct_020fb4f0B *mUnk_864;
     /* 0868 */ u8 pad_868[0x8];
@@ -189,11 +198,9 @@ struct Unkov002_020fe7dcV {
 };
 
 s32 func_02055f40(struct Unk02055f40 *a0, Unk020031ac *a1);
-s32 func_020560d4(struct Unk02054fe4 *a0, Unk020031ac *a1);
 Unk02056c28 *func_02056300(struct Unk02056300_21 *a0, struct Unk02056300B *a1);
 void func_0205646c(struct Unk0205646c_4 *a0, s32 a1);
 void func_020564c0(struct Unk020564c0Z *a0, struct Unkov002_020fe7dcV *a1);
-void func_0205651c(CPokemonSkill *a0, s32 a1);
 void func_020565c4(s32 a0, CCaptureActorDataManage *a1);
 void **func_02056704(void **a0);
 void func_02056734(struct Unk020b7c7c *a0);
@@ -202,4 +209,3 @@ struct Unk02053768V *func_020567c0(s32 a0, s32 a1);
 void func_02056808(s32 a0);
 void func_02056818(s32 a0);
 void func_02056878(struct Unk02056878B *a0, struct Unk02056878 *a1);
-void func_02056a44(CActorEffectPokemonSkill *a0);

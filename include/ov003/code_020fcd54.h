@@ -28,6 +28,7 @@ public:
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
+    s32 func_ov003_020fd550(CCaptureContext *a1);
 
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 mUnk_0a;
@@ -74,6 +75,3 @@ s32 func_ov003_020fd2b4(s32 *a0);
 void func_ov003_020fd36c(struct Unkov003_020fd260_2 *a0);
 void func_ov003_020fd454(struct Unkov003_020fd454 *a0);
 void func_ov003_020fd494(struct Unkov003_020fd260 *a0, s32 a1);
-s32 func_ov003_020fd49c(CCaptureIntrusionState *a0, struct Unkov003_020fd49cZ *a1);
-s32 func_ov003_020fd4e0(CCaptureIntrusionState *a0, struct Unkov003_020fd4e0Z *a1);
-s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1);

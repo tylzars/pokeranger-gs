@@ -541,8 +541,8 @@ void CAnimatedTimeCounter::func_ov026_020d1478(s32 a1) {
 
 extern u8 data_ov026_020e62b0[];
 
-CButtonStamper *func_ov026_020d14a8(CButtonStamper *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                    s32 a8) {
+CButtonStamper *CButtonStamper::func_ov026_020d14a8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+    CButtonStamper *a0 = (CButtonStamper *) this;
     *(void **) a0 = data_ov026_020e62b0;
     a0->mUnk_04 = (void *) a1;
     a0->mUnk_08 = a2;
@@ -556,7 +556,7 @@ CButtonStamper *func_ov026_020d14a8(CButtonStamper *a0, s32 a1, s32 a2, s32 a3, 
     a0->mUnk_30 = a8;
     a0->mUnk_1c = func_02017408((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c);
     a0->mUnk_20 = func_020174a8((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c);
-    func_ov026_020d1674(a0);
+    ((CButtonStamper *) a0)->func_ov026_020d1674();
     return a0;
 }
 
@@ -577,62 +577,62 @@ static inline void Unkov026_020d1544SetMode(CButtonStamper *a0, s32 m) {
         func_02016d6c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, m);
     }
 }
-void func_ov026_020d1544(CButtonStamper *a0) {
-    if (a0->mUnk_18 != 0) {
+void CButtonStamper::func_ov026_020d1544() {
+    if (mUnk_18 != 0) {
         return;
     }
-    if (a0->mUnk_10 >= a0->mUnk_14) {
-        Unkov026_020d1544SetScale(a0, 0x1000, 0x1000);
-        func_0201734c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c, a0->mUnk_20);
-        a0->mUnk_18 = 1;
+    if (mUnk_10 >= mUnk_14) {
+        Unkov026_020d1544SetScale(this, 0x1000, 0x1000);
+        func_0201734c((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, mUnk_1c, mUnk_20);
+        mUnk_18 = 1;
         return;
     }
-    if (a0->mUnk_10 == 0) {
-        Unkov026_020d1544SetMode(a0, 1);
+    if (mUnk_10 == 0) {
+        Unkov026_020d1544SetMode(this, 1);
     }
-    s32 s = a0->mUnk_24;
-    s32 v = (s - (s - 0x1000) * a0->mUnk_10 / a0->mUnk_14) & ~0xff;
-    Unkov026_020d1544SetScale(a0, v, v);
-    s32 x = a0->mUnk_1c - (((v * a0->mUnk_28) >> 0xc) - a0->mUnk_28) / 2;
-    s32 y = a0->mUnk_20 - (((v * a0->mUnk_2c) >> 0xc) - a0->mUnk_2c) / 2;
-    func_0201734c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
-    a0->mUnk_10++;
+    s32 s = mUnk_24;
+    s32 v = (s - (s - 0x1000) * mUnk_10 / mUnk_14) & ~0xff;
+    Unkov026_020d1544SetScale(this, v, v);
+    s32 x = mUnk_1c - (((v * mUnk_28) >> 0xc) - mUnk_28) / 2;
+    s32 y = mUnk_20 - (((v * mUnk_2c) >> 0xc) - mUnk_2c) / 2;
+    func_0201734c((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, x, y);
+    mUnk_10++;
 }
 
 s32 CButtonStamper::func_ov026_020d166c() {
     return mUnk_18;
 }
 
-void func_ov026_020d1674(CButtonStamper *a0) {
-    a0->mUnk_18 = 0;
-    a0->mUnk_10 = 0;
-    if (a0->mUnk_30 != 0) {
-        func_02016ffc((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_24, a0->mUnk_24);
-        func_02016fb8((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 0);
+void CButtonStamper::func_ov026_020d1674() {
+    mUnk_18 = 0;
+    mUnk_10 = 0;
+    if (mUnk_30 != 0) {
+        func_02016ffc((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
+        func_02016fb8((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, 0);
         return;
     }
-    func_02016d1c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_24, a0->mUnk_24);
-    func_02016d6c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 0);
+    func_02016d1c((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
+    func_02016d6c((struct Unk02016c84Y *) mUnk_04, mUnk_08, mUnk_0c, 0);
 }
 
-void func_ov026_020d16d8(CButtonStamper *a0) {
+void CButtonStamper::func_ov026_020d16d8() {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    if (a0->mUnk_18 != 0) {
+    if (mUnk_18 != 0) {
         return;
     }
-    v3 = a0->mUnk_0c;
-    v1 = (s32) a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    if (a0->mUnk_30 != 0) {
+    v3 = mUnk_0c;
+    v1 = (s32) mUnk_04;
+    v2 = mUnk_08;
+    if (mUnk_30 != 0) {
         func_02016fb8((struct Unk02016c84Y *) v1, v2, v3, 1);
     } else {
         func_02016d6c((struct Unk02016c84Y *) v1, v2, v3, 1);
     }
-    a0->mUnk_10 = a0->mUnk_14;
-    func_ov026_020d1544(a0);
+    mUnk_10 = mUnk_14;
+    ((CButtonStamper *) this)->func_ov026_020d1544();
 }
 
 s32 CButtonStamper::func_ov026_020d1720() {

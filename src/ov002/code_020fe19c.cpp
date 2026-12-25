@@ -1009,7 +1009,8 @@ s32 func_ov002_020fe73c(struct Unkov002_020fe73c_2 *a0) {
     return 1;
 }
 
-s32 func_ov002_020fe7b8(struct Unkov002_020fe7b8Z *a0) {
+s32 CFieldWildPokemon::func_ov002_020fe7b8() {
+    struct Unkov002_020fe7b8Z *a0 = (struct Unkov002_020fe7b8Z *) this;
     if (a0->mUnk_2c != 0) {
         return a0->mUnk_ac;
     }
@@ -1333,7 +1334,7 @@ void CFieldWildPokemon::func_v20(struct Unk02010a20T *a1) {
         if (v8 == 0) {
             return;
         }
-        func_0205651c((CPokemonSkill *) v8, (s32) &p1->mUnk_b0);
+        ((CPokemonSkill *) v8)->func_0205651c((s32) &p1->mUnk_b0);
         return;
     }
     ::func_0205646c((struct Unk0205646c_4 *) a0->mUnk_c08, (s32) &p1->mUnk_b0);

@@ -43,9 +43,6 @@ struct Unkov023_020d5ed8 {
     /* c9c */ s32 mUnk_c9c;
 };
 
-void func_ov023_020d5a44(CWaterEnemyObject *a0, s32 a1);
-s32 func_ov023_020d5a7c(CWaterActor *a0, struct Unkov023_020d5a7cY *a1);
-s32 func_ov023_020d5b18(CWaterActor *a0, s32 a1);
 void func_ov023_020d5c4c(struct Unkov023_020d5c8c *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d5c8c(struct Unkov023_020d5c8c *a0);
 void func_ov023_020d5ca0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);

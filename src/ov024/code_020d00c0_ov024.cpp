@@ -71,7 +71,7 @@ void CPlayerSelectScene::func_v9() {
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 2;
     *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 3;
     GX_SetVisiblePlane(0x7);
-    func_0201c65c(&data_020b4da4, 1, 1, 1);
+    data_020b4da4.func_0201c65c(1, 1, 1);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 3, 0xd, 0x1d, 2);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -79,8 +79,8 @@ void CPlayerSelectScene::func_v9() {
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x200;
-    func_020225a0(&data_020b61b0, 0);
-    func_020225a0(&data_020b61b0, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
     *(vu16 *) 0x5000000 = 0;
     *(vu16 *) 0x5000400 = 0;
 }
@@ -121,8 +121,8 @@ void CPlayerSelectScene::func_v10() {
     data_020b617c.func_02021d7c();
     data_020b617c.func_02021d6c(0x111);
     data_020b617c.func_02021d6c(0x112);
-    func_020224f0(&data_020b61b0, 0, 0x1e, 1);
-    func_020224f0(&data_020b61b0, 1, 0x1e, 1);
+    data_020b61b0.func_020224f0(0, 0x1e, 1);
+    data_020b61b0.func_020224f0(1, 0x1e, 1);
     data_020ab4a0.func_0200cee4(0);
     data_020aa7a0.func_02009db0();
 }
@@ -144,7 +144,7 @@ void func_ov024_020d05a4(s32 a0) {
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
         v3 = (s32) func_0200e724((struct Unk0200e724Z *) (a0 + 0x24), v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-        v4 = (CActor *) func_02012934((struct Unk02012934B *) (a0 + 0x10), 0, 1);
+        v4 = (CActor *) ((CActorManage *) ((a0 + 0x10)))->func_02012934(0, 1);
         func_02010668((void *) v4, (void *) v3, 0);
         v4->func_v5(v2->mUnk_10, 0);
         v4->mUnk_128 = 1;
@@ -321,7 +321,7 @@ void CPlayerSelectScene::func_v3() {
     G3X_Reset();
     func_0200ce88((struct Unk0200ce64 *) &data_020ab4a0);
     CActorManage::func_v3();
-    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
+    data_020b4da4.func_0201dd18();
     func_0200cf88((struct Unk0200ce64 *) &data_020ab4a0);
     func_0200cef8((struct Unk0200ce64 *) &data_020ab4a0);
     reg_G3_SWAP_BUFFERS = 1;

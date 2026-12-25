@@ -238,6 +238,8 @@ public:
     void func_0205eaa0(s32 a1);
     void func_0205eaf0(s32 a1);
     s32 func_0205eb40();
+    s32 func_0205d200(s32 a1);
+    s32 func_0205d2a4(s32 a1, s32 a2);
 
     /* 00 */ struct Unk02061940 *mUnk_00;
     /* 04 */ s32 mUnk_04;

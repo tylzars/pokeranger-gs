@@ -111,7 +111,6 @@ void func_0201b03c(struct Unk02016fb8X *a0, s32 a1, s32 a2);
 void func_0201b048(struct Unk02016fb8X *a0);
 void func_0201b054(struct Unk02016fb8X *a0);
 void func_0201b060(struct Unk0201a5f8 *a0, s32 a1, s32 a2, s32 a3);
-void func_0201b154(struct Unk0201b19cY *a0);
 void func_0201b19c(struct Unk0201b19cY *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 s32 func_0201b328(struct Unk0201b328Y *a0);
 void func_0201b440(struct Unk0201b440 *a0);

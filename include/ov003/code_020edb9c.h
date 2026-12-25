@@ -184,6 +184,9 @@ public:
     void func_ov003_020f1a0c();
     void func_ov003_020f1c34();
     void func_ov003_020f7904();
+    void func_ov003_020ef970(s32 a1);
+    void func_ov003_020efaf4(s32 a1);
+    void func_ov003_020efbd8();
 
     /* 01e4 */ u16 mUnk_1e4;
     /* 01e6 */ u16 mUnk_1e6;

@@ -71,7 +71,6 @@ extern s32 data_020b9ad0[];
 extern u8 data_020b9b20[];
 extern u8 data_020b9ea0[];
 
-void func_0204872c(struct Unk0204856c *a0);
 void func_020487d8(struct CCommuWireless *a0);
 void func_020488ec(struct Unk0204856c *a0);
 void func_02048988(struct Unk0204856c *a0);

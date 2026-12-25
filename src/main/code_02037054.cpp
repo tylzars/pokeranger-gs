@@ -52,7 +52,8 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
             } else {
                 draw->mUnk_27c[*(u16 *) (particle + 6)].mUnk_18 = life;
             }
-            func_020292c4((CEnvEffectBase *) self, (struct Unk02029298B_15 *) &draw->mUnk_27c[*(u16 *) (particle + 6)]);
+            ((CEnvEffectBase *) self)
+                ->func_020292c4((struct Unk02029298B_15 *) &draw->mUnk_27c[*(u16 *) (particle + 6)]);
             MI_SendGXCommand(3, (const void *) self->mUnk_1c, self->mUnk_24);
             draw->mUnk_330[group].mUnk_0a = *(u16 *) (particle + 0x50);
             draw->mUnk_330[group].mUnk_08 = *(u16 *) (particle + 0x52);
@@ -498,5 +499,5 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     v3->mUnk_330[0].mUnk_0e = mUnk_22c[a1];
     v3->mUnk_330[0].mUnk_10 = mUnk_1c8[a1];
     v3->mUnk_330[0].mUnk_12 = mUnk_1dc[a1];
-    func_020293ec(this, &((struct Unk02037b38 *) this)->mUnk_330[a1], a1);
+    func_020293ec(&((struct Unk02037b38 *) this)->mUnk_330[a1], a1);
 }

@@ -106,7 +106,7 @@ void CEnvEffectEventSign::func_v29() {
     } else if (v3 == 1) {
         func_02030e3c((struct Unk02030ad0B *) &a0->mUnk_164, 0);
         a0->mUnk_a8.mUnk_18 = a0->mUnk_164.mUnk_04;
-        func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+        ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
         if (a0->mUnk_f4 == 2) {
             ((UnkStruct_02023088B *) &sp8c)->func_02023088();
             Unk020031acB sp8(*(Unk020031ac *) &a0->mUnk_3c8);
@@ -170,7 +170,7 @@ void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
             } else {
                 a0->mUnk_a8.mUnk_18 = v4;
             }
-            func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) &a0->mUnk_a8);
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
             a0->mUnk_cc.mUnk_0a = v3->mUnk_4c;
             a0->mUnk_cc.mUnk_08 = v3->mUnk_4e;
@@ -459,7 +459,7 @@ void CEnvEffectPokemonTeleport::func_v29() {
     }
     func_02030e3c((struct Unk02030ad0B *) a0->mUnk_164, 0);
     a0->mUnk_c0 = a0->mUnk_168;
-    func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) a0->mUnk_a8);
+    ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) a0->mUnk_a8);
     v4 = a0->mUnk_198;
     v5 = a0->mUnk_19c;
     for (v6 = 0; v6 < 2; v6++) {
@@ -554,7 +554,7 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
             G3_PushMtx();
             a0->mUnk_bc = v4->mUnk_0c;
             a0->mUnk_c0 = v3->mUnk_58;
-            func_020292c4((CEnvEffectBase *) a0, (struct Unk02029298B_15 *) a0->mUnk_a8);
+            ((CEnvEffectBase *) a0)->func_020292c4((struct Unk02029298B_15 *) a0->mUnk_a8);
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
             if (a0->mUnk_f0 == 2) {
                 a0->mUnk_130 = v4->mUnk_2c;

@@ -21,6 +21,7 @@ struct Unkov002_020ee290Y;
 struct Unkov002_020f10c4D;
 struct Unk020031ac;
 
+class CFieldContext;
 struct Unk0200327cB {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -68,6 +69,7 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
     void func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     void func_ov002_020ee218(s32 a1);
+    void func_ov002_020f1a90(CFieldContext *a1);
 
     /* 7f4 */ struct Unk0200327cB mUnk_7f4;
     /* 804 */ CFieldTouchable mUnk_804;

@@ -21,6 +21,7 @@ public:
     virtual void func_v10();
     virtual void func_v12();
     virtual void func_02047974() = 0;
+    s32 func_02046d68();
 
     /* 010 */ s32 mUnk_10;
     /* 014 */ UnkStruct_0200ab40 mUnk_14[2];

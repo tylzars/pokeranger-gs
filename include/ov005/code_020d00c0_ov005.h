@@ -51,5 +51,3 @@ extern u8 data_020bcf5c[];
 extern u8 data_ov005_020d0fa0[];
 extern u8 data_ov005_020d1010[];
 s32 func_0208cbbc(u16 *a0, s32 a1, s32 a2, s32 (*a3)(...), s32 a4);
-
-s32 func_ov005_020d0154(CCommuAreaChangeScene *a0);

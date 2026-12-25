@@ -39,7 +39,5 @@ struct Unkov002_020ecd9cZ {
 
 extern u8 data_ov002_021298dc[];
 
-void func_ov002_020d5170(struct Unkov002_020d5d8cZ *a0, s32 a1);
-
 struct Unkov002_020d4140_5;
 void func_ov002_020d4f3c(struct Unkov002_020d4140_5 *a0);

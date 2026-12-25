@@ -4,8 +4,10 @@
 #include "main/code_0200e724.h"
 #include "main/code_02059f14.h"
 #include "main/code_0200fbcc.h"
+#include "main/code_020596a0.h"
 
-BOOL func_02058ddc(struct Unk02058ddc *a0) {
+BOOL CPlayerGauge::func_02058ddc() {
+    struct Unk02058ddc *a0 = (struct Unk02058ddc *) this;
     s32 i;
 
     if (a0->mUnk_1620 == 0) {
@@ -146,7 +148,7 @@ BOOL func_02058ddc(struct Unk02058ddc *a0) {
     a0->mUnk_1430.func_v5(1, 1);
     a0->mUnk_1430.mUnk_128 = 1;
     a0->mUnk_2b54.mUnk_128 = 1;
-    func_0205a828((CPlayerGauge *) a0, 0);
+    ((CPlayerGauge *) a0)->func_0205a828(0);
     ((CPlayerGauge *) a0)->func_0205a400(a0->mUnk_1608);
     a0->mUnk_14[9].func_02010668(v3, 0);
     a0->mUnk_14[9].func_v5(0x400, 0);

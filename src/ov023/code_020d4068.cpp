@@ -593,8 +593,8 @@ s32 CWaterShotObject::func_ov023_020d4cf8() {
     if ((mUnk_270 & 2) == 0) {
         return 0;
     }
-    return func_ov023_020d5a7c((CWaterActor *) ((s32) data_ov023_020d9460 + 0x18),
-                               (struct Unkov023_020d5a7cY *) &mUnk_218);
+    return ((CWaterActor *) (((s32) data_ov023_020d9460 + 0x18)))
+        ->func_ov023_020d5a7c((struct Unkov023_020d5a7cY *) &mUnk_218);
 }
 
 CWaterShotObject::~CWaterShotObject() {}

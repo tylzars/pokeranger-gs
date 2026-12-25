@@ -139,6 +139,7 @@ public:
     virtual s32 func_v8(struct Unkov030_020d4494B *a1);
     virtual void func_v16();
     virtual void func_v17();
+    void func_ov030_020d3fa0();
 };
 
 class CSignMemoOverwriteState : public CSignMemoInputState {
@@ -181,6 +182,8 @@ public:
     void func_ov030_020d1f18(s32 a1);
     void func_ov030_020d21e8();
     void func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov030_020d1ad0();
+    s32 func_ov030_020d226c(struct Unkov030_020d05e0 *a1);
 
     /* 00004 */ s32 mUnk_04;
     /* 00008 */ s32 mUnk_08;

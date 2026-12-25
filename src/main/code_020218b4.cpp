@@ -430,119 +430,119 @@ CFaderBase::CFaderBase() {
 CFaderBase::~CFaderBase() {}
 
 void func_020221a8(void *a0) {
-    func_020221b4((CFaderBase *) a0);
+    ((CFaderBase *) a0)->func_020221b4();
 }
 
-void func_020221b4(CFaderBase *a0) {
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_10 = 1;
+void CFaderBase::func_020221b4() {
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_1c = 0;
+    mUnk_10 = 1;
 }
 
-void func_020221d0(CFaderBase *a0, s32 a1) {
+void CFaderBase::func_020221d0(s32 a1) {
     s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     if (v1 <= 0) {
         return;
     }
     v2 = v1 - a1;
-    a0->mUnk_08 = v2;
+    mUnk_08 = v2;
     if (v2 < 0) {
-        a0->mUnk_08 = 0;
+        mUnk_08 = 0;
     }
-    if (a0->mUnk_04 != 1) {
+    if (mUnk_04 != 1) {
         return;
     }
-    func_02022234(a0);
+    func_02022234();
 }
 
-void func_02022204(CFaderBase *a0) {
-    if (a0->mUnk_20 == 0) {
+void CFaderBase::func_02022204() {
+    if (mUnk_20 == 0) {
         return;
     }
-    a0->func_v3(a0->mUnk_1c);
-    a0->mUnk_20 = 0;
+    func_v3(mUnk_1c);
+    mUnk_20 = 0;
 }
 
-void func_02022234(CFaderBase *a0) {
+void CFaderBase::func_02022234() {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     if (v1 < 0) {
-        v2 = a0->mUnk_18;
-        a0->mUnk_08 = 0;
+        v2 = mUnk_18;
+        mUnk_08 = 0;
     } else {
-        v3 = a0->mUnk_0c;
-        v2 = (v1 * a0->mUnk_14 + a0->mUnk_18 * (v3 - v1)) / v3;
+        v3 = mUnk_0c;
+        v2 = (v1 * mUnk_14 + mUnk_18 * (v3 - v1)) / v3;
     }
-    a0->mUnk_1c = v2;
-    a0->mUnk_20 = 1;
+    mUnk_1c = v2;
+    mUnk_20 = 1;
 }
 
-void func_02022284(CFaderBase *a0, s32 a1, s32 a2, s32 a3) {
+void CFaderBase::func_02022284(s32 a1, s32 a2, s32 a3) {
     if (a1 == 0) {
-        a0->func_v3(a3);
-        a0->mUnk_20 = 0;
-        a0->mUnk_08 = 0;
-        a0->mUnk_0c = 0;
-        a0->mUnk_1c = a3;
+        func_v3(a3);
+        mUnk_20 = 0;
+        mUnk_08 = 0;
+        mUnk_0c = 0;
+        mUnk_1c = a3;
         return;
     }
-    a0->mUnk_04 = 1;
-    a0->mUnk_0c = a1;
-    a0->mUnk_08 = a1;
-    a0->mUnk_14 = a2;
-    a0->mUnk_1c = a2;
-    a0->mUnk_18 = a3;
-    a0->mUnk_20 = 1;
+    mUnk_04 = 1;
+    mUnk_0c = a1;
+    mUnk_08 = a1;
+    mUnk_14 = a2;
+    mUnk_1c = a2;
+    mUnk_18 = a3;
+    mUnk_20 = 1;
 }
 
-void func_020222e4(CFaderBase *a0, s32 a1, s32 a2) {
+void CFaderBase::func_020222e4(s32 a1, s32 a2) {
     s32 v1;
 
     if (a2 != 0) {
-        a0->mUnk_10 = a2;
+        mUnk_10 = a2;
     }
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     if (v1 == 2) {
-        func_02022284(a0, a1, 0x10, 0);
+        ((CFaderBase *) this)->func_02022284(a1, 0x10, 0);
         return;
     }
     if (v1 != 1) {
         return;
     }
-    func_02022284(a0, a1, -0x10, 0);
+    ((CFaderBase *) this)->func_02022284(a1, -0x10, 0);
 }
 
-void func_02022324(CFaderBase *a0, s32 a1, s32 a2) {
+void CFaderBase::func_02022324(s32 a1, s32 a2) {
     s32 v1;
 
     if (a2 != 0) {
-        a0->mUnk_10 = a2;
+        mUnk_10 = a2;
     }
-    v1 = a0->mUnk_10;
+    v1 = mUnk_10;
     if (v1 == 2) {
-        func_02022284(a0, a1, (s16) a0->func_v2(), 0x10);
+        ((CFaderBase *) this)->func_02022284(a1, (s16) func_v2(), 0x10);
         return;
     }
     if (v1 != 1) {
         return;
     }
-    func_02022284(a0, a1, (s16) a0->func_v2(), -0x10);
+    ((CFaderBase *) this)->func_02022284(a1, (s16) func_v2(), -0x10);
 }
 
-s32 func_020223a4(CFaderBase *a0) {
+s32 CFaderBase::func_020223a4() {
     s32 v1;
 
-    if (a0->mUnk_08 > 0) {
-        return a0->mUnk_18 == 0x10;
+    if (mUnk_08 > 0) {
+        return mUnk_18 == 0x10;
     }
-    v1 = a0->func_v2();
+    v1 = func_v2();
     return v1 == 0x10 || v1 == -0x10;
 }
 
@@ -561,37 +561,37 @@ void UnkStruct_020b61b0::func_02022474() {
 }
 
 void func_02022494(s32 a0) {
-    func_020221b4((CFaderBase *) a0);
-    func_020221b4((CFaderBase *) (a0 + 0x24));
+    ((CFaderBase *) a0)->func_020221b4();
+    ((CFaderBase *) ((a0 + 0x24)))->func_020221b4();
 }
 
-void func_020224ac(UnkStruct_020b61b0 *a0, s32 a1) {
-    if (a0->mUnk_48 == 0) {
+void UnkStruct_020b61b0::func_020224ac(s32 a1) {
+    if (mUnk_48 == 0) {
         return;
     }
-    func_020221d0(&a0->mUnk_00, a1);
-    func_020221d0(&a0->mUnk_24, a1);
+    ((CFaderBase *) &mUnk_00)->func_020221d0(a1);
+    ((CFaderBase *) &mUnk_24)->func_020221d0(a1);
 }
 
 void func_020224d8(s32 a0) {
-    func_02022204((CFaderBase *) a0);
-    func_02022204((CFaderBase *) (a0 + 0x24));
+    ((CFaderBase *) a0)->func_02022204();
+    ((CFaderBase *) ((a0 + 0x24)))->func_02022204();
 }
 
-void func_020224f0(void *a0, s32 a1, s32 a2, s32 a3) {
+void UnkStruct_020b61b0::func_020224f0(s32 a1, s32 a2, s32 a3) {
     func_02022694();
     if (a1 == 0) {
-        func_020222e4((CFaderBase *) a0, a2, a3);
+        ((CFaderBase *) this)->func_020222e4(a2, a3);
         return;
     }
-    func_020222e4((CFaderBase *) ((u8 *) a0 + 0x24), a2, a3);
+    ((CFaderBase *) (((u8 *) this + 0x24)))->func_020222e4(a2, a3);
 }
 
-void func_02022538(s32 a0, s32 a1, s32 a2, s32 a3) {
+void UnkStruct_020b61b0::func_02022538(s32 a1, s32 a2, s32 a3) {
     func_02022694();
     if (a1 == 0) {
-        func_02022324((CFaderBase *) a0, a2, a3);
+        ((CFaderBase *) (s32) this)->func_02022324(a2, a3);
         return;
     }
-    func_02022324((CFaderBase *) (a0 + 0x24), a2, a3);
+    ((CFaderBase *) (((s32) this + 0x24)))->func_02022324(a2, a3);
 }

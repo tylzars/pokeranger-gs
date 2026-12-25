@@ -807,11 +807,9 @@ extern struct Unkov003_0211de30 data_ov003_0211de30;
 extern struct Unkov003_0211e224 data_ov003_0211e224;
 extern struct Unkov003_0211e230 *data_ov003_0211e230;
 
-void func_ov003_020d2644(CCaptureContext *a0);
 void func_ov003_020d29a0(s32 a0);
 s32 func_ov003_020d2e58(struct Unkov003_020d2e58Z *a0);
 s32 func_ov003_020d2ea8(s32 a0);
-void func_ov003_020d2f6c(CCaptureContext *a0);
 void func_ov003_020d3198(s32 a0);
 void func_ov003_020d3250(struct Unkov003_020d2284 *a0, s32 a1);
 

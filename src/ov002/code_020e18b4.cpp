@@ -114,7 +114,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                 func_ov002_020e18b4_inline(&data_020bd32c)->mUnk_2e = -1;
                 *(s8 *) &a1->func_v11(-1)->mUnk_83c = -1;
             }
-            func_ov002_021068a8(a1->mUnk_1f48, 1, 0, 1, 0);
+            ((CFieldUpper *) a1->mUnk_1f48)->func_ov002_021068a8(1, 0, 1, 0);
             return;
         }
         case 10:
@@ -192,8 +192,8 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                         data_020bd32c.func_0205cd84(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
                         CFieldActor *s = a1->func_ov002_020da1b0(i);
                         s->func_v4();
-                        s = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
-                            (struct Unk02012934B *) &data_ov002_02129858, (CActor *) s, 0);
+                        s = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02129858)
+                                ->func_02012934((CActor *) s, 0);
                         s->func_v10(&v);
                         func_02010668(s, r, a1->func_ov002_020da418(i));
                         s->mUnk_08 = mUnk_118[i];
@@ -206,7 +206,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                         if (a1->mUnk_22b8 == 1) {
                             s->mUnk_5e0.func_v7();
                         } else {
-                            func_ov002_020f6cf8(s);
+                            ((CFieldActor *) s)->func_ov002_020f6cf8();
                         }
                         mUnk_d0[i] = -1;
                         mUnk_178 = 1;
@@ -220,8 +220,9 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                             func_0200e724((struct Unk0200e724Z *) &a1->mUnk_1e34, d->mUnk_00 + 0x6b7, 3, 12,
                                           a1->func_ov002_020da130(n), a1->func_ov002_020da178(), 0, 0, 0, 0);
                         data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
-                        CFieldPokemon *s = (CFieldPokemon *) (struct Unk01ff8050B **) func_02012934(
-                            (struct Unk02012934B *) &data_ov002_0212981c, (CActor *) a1->func_ov002_020da190(n), 0);
+                        CFieldPokemon *s =
+                            (CFieldPokemon *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_0212981c)
+                                ->func_02012934((CActor *) a1->func_ov002_020da190(n), 0);
                         s->func_ov002_020f99b4();
                         s->mUnk_860_1 = 1;
                         s->mUnk_08 = mUnk_148[i];
@@ -245,7 +246,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                             s->mUnk_5e0.func_v7();
                         } else {
                             func_ov002_020e18b4_inline6(s, (d->mUnk_4e << 12) / 64);
-                            func_ov002_020f6cf8(s);
+                            ((CFieldActor *) s)->func_ov002_020f6cf8();
                         }
                         mUnk_178 = 1;
                     }
@@ -254,8 +255,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                     if (mUnk_48[i] != -1) {
                         struct Unk02010668 *r = func_0200e724((struct Unk0200e724Z *) &a1->mUnk_1ea4, mUnk_48[i],
                                                               mUnk_88[i], 5, 0, 0, 0, 0, 0, 0);
-                        CActor *s =
-                            (CActor *) func_02012934((struct Unk02012934B *) &data_ov002_02126138, NULL, (s32) 1);
+                        CActor *s = (CActor *) ((CActorManage *) &data_ov002_02126138)->func_02012934(NULL, (s32) 1);
                         s->func_v10(&v);
                         func_02010668(s, r, 0);
                         s->mUnk_08 = i | 0x40000000;
@@ -297,8 +297,9 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                             func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_04, (u8 *) &a1->mUnk_1e34,
                                                 d->mUnk_00 + 0x6b7, 3, 12, u, a1->func_ov002_020da178(), 0, 0, 0, 0);
                             data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
-                            CFieldPokemon *s = (CFieldPokemon *) (struct Unk01ff8050B **) func_02012934(
-                                (struct Unk02012934B *) &data_ov002_0212981c, (CActor *) a1->func_ov002_020da190(n), 0);
+                            CFieldPokemon *s =
+                                (CFieldPokemon *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_0212981c)
+                                    ->func_02012934((CActor *) a1->func_ov002_020da190(n), 0);
                             s->func_ov002_020f99b4();
                             s->mUnk_860_1 = 1;
                             s->mUnk_08 = mUnk_148[i];
@@ -369,7 +370,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                         s->mUnk_5e0.func_v7();
                     } else {
                         func_ov002_020e18b4_inline6(s, (d->mUnk_4e << 12) / 64);
-                        func_ov002_020f6cf8(s);
+                        ((CFieldActor *) s)->func_ov002_020f6cf8();
                     }
                     mUnk_cc = 4;
                     return;
@@ -378,8 +379,8 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                     s32 i = k & ~0x1000;
                     CFieldActor *s = a1->func_ov002_020da1b0(i);
                     s->func_v4();
-                    s = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
-                        (struct Unk02012934B *) &data_ov002_02129858, (CActor *) s, 0);
+                    s = (CFieldActor *) (struct Unk01ff8050B **) ((CActorManage *) &data_ov002_02129858)
+                            ->func_02012934((CActor *) s, 0);
                     s->func_v10(&v);
                     func_02010668(s, r, a1->func_ov002_020da418(i));
                     s->mUnk_08 = mUnk_118[i];
@@ -393,12 +394,12 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                     if (a1->mUnk_22b8 == 1) {
                         s->mUnk_5e0.func_v7();
                     } else {
-                        func_ov002_020f6cf8(s);
+                        ((CFieldActor *) s)->func_ov002_020f6cf8();
                     }
                     return;
                 }
                 default: {
-                    CActor *s = (CActor *) func_02012934((struct Unk02012934B *) &data_ov002_02126138, NULL, (s32) 1);
+                    CActor *s = (CActor *) ((CActorManage *) &data_ov002_02126138)->func_02012934(NULL, (s32) 1);
                     s->func_v10(&v);
                     func_02010668(s, r, 0);
                     s->mUnk_08 = mUnk_170 | 0x40000000;

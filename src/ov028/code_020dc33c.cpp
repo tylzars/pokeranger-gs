@@ -163,8 +163,8 @@ void CGameTitleScene::func_v10() {
     func_ov028_020d78c4((s32) &mUnk_14->mUnk_1e0);
     func_ov028_020d7910((s32) &mUnk_14->mUnk_1e0, (s8 *) data_ov028_020dd6d0);
     func_ov028_020d78e0((s32) &mUnk_14->mUnk_1e0, (s8 *) data_ov028_020dd6dc);
-    func_020224f0(&data_020b61b0, 0, 0x1e, 1);
-    func_020224f0(&data_020b61b0, 1, 0x1e, 1);
+    data_020b61b0.func_020224f0(0, 0x1e, 1);
+    data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
 void CGameTitleScene::func_v14() {

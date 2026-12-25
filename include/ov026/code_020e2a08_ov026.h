@@ -24,10 +24,6 @@ struct Unkov026_020e2d6cY {
 };
 
 void func_ov026_020e2c94(s32 a0);
-void func_ov026_020e2cb0(CMultiPlaySealInfo *a0, UnkStruct_02016094 *a1, s32 *a2, s32 a3);
 void func_ov026_020e2d60(CMultiPlaySealInfo *a0);
-struct Unkov026_020d1f9c *func_ov026_020e2d64(CMultiPlaySealInfo *a0);
 void func_ov026_020e2d6c(struct Unkov026_020e2d6cY *a0, struct Unkov026_020e2d6cX a1);
-s32 func_ov026_020e2da8(CMultiPlaySealInfo *a0);
-void func_ov026_020e3294(CMultiPlaySealInfo *a0);
 void func_ov026_020e3550(s32 a0, s32 a1, u16 a2, u16 a3);

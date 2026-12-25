@@ -112,6 +112,7 @@ public:
     void func_ov003_020d3a5c();
     s32 func_ov003_020d40fc();
     s32 func_ov003_020d4160();
+    s32 func_ov003_020d3d80(s32 a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ struct Unkov003_020d32dcZ **mUnk_08;
@@ -288,7 +289,6 @@ void func_ov003_020d0848(Unkov003_0211df3c *a0);
 void func_ov003_020d0bac(struct Unkov003_0211df3c *a0);
 extern class CCaptureContext data_ov003_0211e244;
 
-void func_ov003_020d01a4(void *a0);
 void func_ov003_020d0304(struct Unkov003_020d02dc *a0);
 s32 func_ov003_020d0544(struct Unkov003_020d0520 *a0);
 void func_ov003_020d05c4(struct Unkov003_020d0520 *a0);

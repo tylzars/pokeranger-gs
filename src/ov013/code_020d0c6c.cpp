@@ -15,7 +15,7 @@
 #include "main/code_020218b4.h"
 
 void CSubMap003Scene::func_v12() {
-    func_02017d5c(&mUnk_14);
+    ((UnkStruct_02016094 *) &mUnk_14)->func_02017d5c();
     func_02009094(&data_020aa770);
     if (mUnk_2454 == 0) {
         return;
@@ -33,7 +33,7 @@ s32 CSubMap003Scene::func_v2() {
     }
     func_02017f4c((Unk02017f7cY *) &mUnk_14, 0x1000);
     if (mUnk_10 == 0) {
-        ::func_ov013_020d0e44(this);
+        func_ov013_020d0e44();
         if (func_0201692c((Unk020169a8Z *) &mUnk_14, 1) == 0xa) {
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
             func_02016c84((Unk02016c84Y *) &mUnk_14, 0, 0xa, 1);

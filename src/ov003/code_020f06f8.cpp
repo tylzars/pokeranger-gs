@@ -163,7 +163,7 @@ s32 func_ov003_020f06f8(s32 a0) {
                 ((CActor *) &p->mUnk_3c4c)->func_v6();
                 p->mUnk_3a78.func_02010668(v7, 0);
                 ((CActor *) &p->mUnk_3a78)->func_v6();
-                func_ov003_020f85e4((CActor *) &p->mUnk_2fe4, (Unkov003_0211e4dc *) &data_ov003_0211e4dc);
+                ((CActor *) &p->mUnk_2fe4)->func_ov003_020f85e4((Unkov003_0211e4dc *) &data_ov003_0211e4dc);
                 p->mUnk_2c3c.func_02010668((void *) func_0200e61c((Unkov003_0211e4dc_70 *) m, 0x18d9, 0xff, 0x45), 0);
                 v10 = ((CCaptureContext *) v2)->func_ov003_020d4088() != 0
                           ? (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc_70 *) m, 0x18dd, 1, 0x45)

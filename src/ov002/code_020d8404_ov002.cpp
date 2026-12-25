@@ -822,19 +822,19 @@ CFieldWildPokemon *CFieldContext::func_v34() {
     return new CFieldWildPokemon();
 }
 
-void func_ov002_020d8bd0(CFieldContext *a0) {
-    func_ov002_020ea670((UnkStruct_020ea1a0 *) a0->func_v13(-1));
+void CFieldContext::func_ov002_020d8bd0() {
+    ((UnkStruct_020ea1a0 *) (func_v13(-1)))->func_ov002_020ea670();
     {
         CFieldPartyManage b1;
         func_02012ae0((struct Unk02012ae0_8 *) func_ov002_020d4ccc());
     }
-    a0->mUnk_12c->func_v7();
-    func_0200e978((struct Unk0200e724Z *) &a0->mUnk_1e34);
+    mUnk_12c->func_v7();
+    func_0200e978((struct Unk0200e724Z *) &mUnk_1e34);
     {
         CFieldPartyNpcManage b0;
         func_02012ae0((struct Unk02012ae0_8 *) func_ov002_020d4cd8());
     }
-    a0->func_ov002_020da31c();
+    func_ov002_020da31c();
 }
 
 struct UnkStruct_020ea39c *CFieldContext::func_v13(s32 a1) {

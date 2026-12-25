@@ -303,25 +303,25 @@ void CMultiPlayLevelUpScene::func_ov026_020d9e00() {
 }
 
 s32 func_ov026_020da01c(void *a0) {
-    return func_ov026_020da038(a0, func_ov026_020d9d1c((s32) a0));
+    return ((CMultiPlayLevelUpScene *) a0)->func_ov026_020da038(func_ov026_020d9d1c((s32) a0));
 }
 
-s32 func_ov026_020da038(void *a0, s32 a1) {
+s32 CMultiPlayLevelUpScene::func_ov026_020da038(s32 a1) {
     s32 v1;
 
     v1 = 1;
     if (a1 == 0) {
-        ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d96c4();
-        ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d9584();
-        ((CMultiPlayLevelUpScene *) a0)->func_ov026_020da188(6, 0);
-        ((CMultiPlayLevelUpScene *) a0)->func_ov026_020da0ac();
+        ((CMultiPlayLevelUpScene *) this)->func_ov026_020d96c4();
+        ((CMultiPlayLevelUpScene *) this)->func_ov026_020d9584();
+        ((CMultiPlayLevelUpScene *) this)->func_ov026_020da188(6, 0);
+        ((CMultiPlayLevelUpScene *) this)->func_ov026_020da0ac();
     } else if (a1 != 1) {
         v1 = 0;
     } else {
-        ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d96c4();
-        ((CMultiPlayLevelUpScene *) a0)->func_ov026_020d9584();
-        ((CMultiPlayLevelUpScene *) a0)->func_ov026_020da188(7, 0);
-        ((CMultiPlayLevelUpScene *) a0)->func_ov026_020da0e4();
+        ((CMultiPlayLevelUpScene *) this)->func_ov026_020d96c4();
+        ((CMultiPlayLevelUpScene *) this)->func_ov026_020d9584();
+        ((CMultiPlayLevelUpScene *) this)->func_ov026_020da188(7, 0);
+        ((CMultiPlayLevelUpScene *) this)->func_ov026_020da0e4();
     }
     return v1;
 }
@@ -423,10 +423,10 @@ void CMultiPlayLevelUpScene::func_ov026_020da380(s32 a1) {
             func_ov026_020d8c58(5);
             break;
         case 6:
-            func_ov026_020da038(((void *) this), 0);
+            ((CMultiPlayLevelUpScene *) (((void *) this)))->func_ov026_020da038(0);
             break;
         case 7:
-            func_ov026_020da038(((void *) this), 1);
+            ((CMultiPlayLevelUpScene *) (((void *) this)))->func_ov026_020da038(1);
             break;
     }
 }

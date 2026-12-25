@@ -19,6 +19,7 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020df450.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020d8404_ov002.h"
 
 struct Unk020de7f0Pos {
     s32 x, y;
@@ -273,7 +274,8 @@ struct Unkov002_020deb68 {
     /* 350 */ struct Unkov002_020ded88 mUnk_350;
 };
 
-s32 func_ov002_020deb68(struct Unkov002_020deb68 *a0) {
+s32 CFieldToCaptureState::func_ov002_020deb68() {
+    struct Unkov002_020deb68 *a0 = (struct Unkov002_020deb68 *) this;
     s32 v1;
     CFieldPokemon *v2;
     s32 v3;
@@ -697,8 +699,7 @@ void func_ov002_020dece0(struct Unkov002_020dc6d4_3 *a0, s32 a1) {
     s32 i;
 
     for (i = 0; i < count; i++) {
-        struct Unk02012de8 *item = (struct Unk02012de8 *) func_02012de8(
-            (struct Unk02012de8Z *) ((struct Unk020c15a8_15 *) &data_ov002_0212981c), i);
+        struct Unk02012de8 *item = (struct Unk02012de8 *) data_ov002_0212981c.func_02012de8(i);
         if (item) {
             s32 j;
             for (j = 0; j < a0->mUnk_74; j++) {

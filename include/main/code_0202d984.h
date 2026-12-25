@@ -247,5 +247,3 @@ public:
 extern "C" s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
 
 s32 func_0202e6f0(struct Unk020292c4 *a0, struct Unk0202ed8c *a1, s32 a2);
-void func_0202ea08(CEnvEffectStormEdge *a0);
-void func_0202ed8c(CEnvEffectStormEdge *a0, s32 a1, struct Unk0202ed8c *a2);
