@@ -870,23 +870,16 @@ struct Unkov003_020d9b80Y {
     /* 3c */ u16 mUnk_3c;
 };
 
-struct Unkov003_020d9b80X {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-};
-
 struct Unkov003_020d9b80W {
     /* 00 */ u8 pad_00[0x1e];
     /* 1e */ u16 mUnk_1e;
     /* 20 */ u16 mUnk_20[1];
 };
 
-extern struct Unkov003_020d9b80X data_020b7988;
-
-// non-matching: regs: 8 words differ (first +0x10); r6 and r7 swapped
+// non-matching: regs
 void func_ov003_020d9b80(struct Unkov003_020d9b80Z *a0) {
     struct Unkov003_020d9b80W *w = (struct Unkov003_020d9b80W *) &data_020b79e8;
-    struct Unkov003_020d9b80X *x = &data_020b7988;
+    struct Unk020b7988 *x = &data_020b7988;
     a0->mUnk_00 = 0;
     for (s32 i = 0; i < 8; i++) {
         a0->mUnk_04[i] = -1;
@@ -896,8 +889,7 @@ void func_ov003_020d9b80(struct Unkov003_020d9b80Z *a0) {
         if (a0->mUnk_24[i] < 0) {
             break;
         }
-        struct Unkov003_020d9b80Y *v5 =
-            (struct Unkov003_020d9b80Y *) func_0205f25c((void *) ((u8 *) &data_020bd37c), a0->mUnk_24[i]);
+        struct Unkov003_020d9b80Y *v5 = (struct Unkov003_020d9b80Y *) func_0205f25c(&data_020bd37c, a0->mUnk_24[i]);
         a0->mUnk_04[i] = v5->mUnk_2e;
         a0->mUnk_44[i] = v5->mUnk_3c;
         a0->mUnk_64[i] = v5->mUnk_30;
@@ -908,7 +900,7 @@ void func_ov003_020d9b80(struct Unkov003_020d9b80Z *a0) {
     a0->mUnk_24[a0->mUnk_00] = x->mUnk_04;
     if (a0->mUnk_24[a0->mUnk_00] >= 0) {
         struct Unkov003_020d9b80Y *v8 =
-            (struct Unkov003_020d9b80Y *) func_0205f25c((void *) ((u8 *) &data_020bd37c), a0->mUnk_24[a0->mUnk_00]);
+            (struct Unkov003_020d9b80Y *) func_0205f25c(&data_020bd37c, a0->mUnk_24[a0->mUnk_00]);
         a0->mUnk_04[a0->mUnk_00] = v8->mUnk_2e;
         a0->mUnk_44[a0->mUnk_00] = v8->mUnk_3c;
         a0->mUnk_64[a0->mUnk_00] = v8->mUnk_30;
@@ -1046,8 +1038,7 @@ void CCaptureUpperPartyScreen::func_v10() {
     func_02018320((struct Unk02018320_2 *) &mUnk_15c);
 }
 
-// non-matching: regs, order: moveq/movne at +0x228: r2 vs sl; str, stmib at +0x230 vs stm at +0x238; moveq/movne at
-// +0x2b8: r2 vs r9; str, stmib at +0x2c0 vs stm at +0x2c8
+// non-matching: regs, order
 s32 Unk0205f6d4::func_ov003_020d9cf8() {
     s32 v1;
 

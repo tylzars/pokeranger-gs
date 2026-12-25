@@ -21,6 +21,7 @@ struct Unk020c5630 {
 };
 
 extern struct Unk020c5630 data_020c5630;
+extern NNSSndStrmPlayer data_020c5ccc[];
 extern OSMutex data_020c5ca8;
 extern NNSFndList data_020c5cc0;
 extern Unk0206fe40 data_020c57e0;

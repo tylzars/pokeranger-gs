@@ -14,7 +14,7 @@ static inline BOOL func_ov002_020e0dc4_inline(CFieldActor *a) {
     return a->mUnk_7e0 != 0;
 }
 
-static inline void func_ov002_020e0dc4_inline2(struct CFieldActorManage *a, CFieldActor *b) {
+static inline void func_ov002_020e0dc4_inline2(CActorManage *a, CFieldActor *b) {
     a->func_v5((struct Unk01ff8050B **) b);
 }
 

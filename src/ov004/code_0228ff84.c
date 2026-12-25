@@ -5,6 +5,7 @@
 #include "code_0208e2f0.h"
 #include "code_02079d64.h"
 #include "code_02085554.h"
+#include "ov004/ap_scan.h"
 
 void _Z19func_ov004_0229007cP15WirelessMessage(WirelessMessage *a0);
 
@@ -31,20 +32,6 @@ struct Unkov004_0228fe84B {
     /* 00 */ struct Unkov004_022afd5cB mUnk_00;
 };
 
-struct Unkov004_022f1a84B {
-    /* 0000 */ u8 pad_00[0xf00];
-    /* 0f00 */ struct Unkov004_0228fe84 mUnk_f00;
-    /* 0f01 */ u8 pad_f01[0x3ff];
-    /* 1300 */ struct Unkov004_022900e0 mUnk_1300;
-    /* 132a */ u8 pad_132a[0x31e];
-    /* 1648 */ struct Unkov004_0228fe84B mUnk_1648;
-    /* 1658 */ u8 pad_1658[0x34];
-    /* 168c */ u16 mUnk_168c;
-    /* 168e */ u8 pad_168e[0x7ce];
-    /* 1e5c */ u8 mUnk_1e5c;
-};
-
-extern struct Unkov004_022f1a84B *gApScan;
 extern const u8 data_ov004_022afd54[];
 s32 WM_ReadStatus();
 s32 WM_Reset();
@@ -54,15 +41,15 @@ const u8 data_ov004_022afd50[4] = {0, 0x50, 0xf2, 1};
 const u8 data_ov004_022afd54[8] = {0, 0, 0, 0, 0, 0, 0, 0};
 
 s32 func_ov004_0228ff84(void) {
-    gApScan->mUnk_1e5c = 1;
-    WM_ReadStatus(&gApScan->mUnk_168c);
-    if (gApScan->mUnk_168c != 2) {
+    gApScan->mStopRequested = 1;
+    WM_ReadStatus(&gApScan->mStatus);
+    if (gApScan->mStatus.mUnk_000 != 2) {
         if (WM_Reset(_Z19func_ov004_0229007cP15WirelessMessage) != 2) {
             return 0;
         }
         do {
-            WM_ReadStatus(&gApScan->mUnk_168c);
-        } while (gApScan->mUnk_168c != 2);
+            WM_ReadStatus(&gApScan->mStatus);
+        } while (gApScan->mStatus.mUnk_000 != 2);
     }
     if (WM_End(_Z19func_ov004_0229007cP15WirelessMessage) != 2) {
         return 0;
@@ -78,7 +65,7 @@ void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0);
 s32 _Z19func_ov004_02290020PP11ApScanEntry(ApScanEntry **a0) {
     s32 n = 0;
     s32 i;
-    ApScanEntry *e = (ApScanEntry *) &gApScan->mUnk_1300;
+    ApScanEntry *e = (ApScanEntry *) &gApScan->mEntries;
 
     *a0 = e;
     for (i = 0; i < 0x14; i++) {
@@ -94,7 +81,7 @@ void _Z19func_ov004_0229007cP15WirelessMessage(WirelessMessage *a0) {
     if (a0->mResultCode != 0) {
         return;
     }
-    if (gApScan->mUnk_1e5c != 0 || a0->mCommand != 0x26) {
+    if (gApScan->mStopRequested != 0 || a0->mCommand != 0x26) {
         return;
     }
     switch (a0->mUnk_08_h[0]) {

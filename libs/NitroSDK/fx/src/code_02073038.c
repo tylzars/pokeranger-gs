@@ -5,9 +5,6 @@
 #include "main/code_02274d3c_types.h"
 #include "mi_memory.h"
 
-extern u16 gSavedDispMode;
-extern u16 data_020a9810;
-
 void func_02073038(void) {
     s32 v1;
 

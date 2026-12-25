@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02078ce0.h"
+#include "code_02078b38.h"
 
 struct Unk02078a5c;
 struct Unk02078ce0B;
@@ -17,8 +18,6 @@ struct Unk020c68a4 {
     /* 4 */ struct Unk02078a5c *mUnk_04;
     /* 8 */ struct Unk02078ce0B *mUnk_08;
 };
-
-extern struct Unk020c68a4 sAlarmQueue;
 
 u32 func_02078b28(void);
 

@@ -40,6 +40,7 @@
 #include "code_020697b0.h"
 #include "code_0206c308.h"
 #include "main/code_02022580.h"
+#include "ov002/code_020d6408.h"
 
 struct Unk020a2368_4 {
     /* 00 */ u8 pad_00[0x1];
@@ -138,7 +139,7 @@ struct Unkov002_021131dcC {
 u8 data_ov002_02125620[16] = "ReleaseResource";
 u8 data_ov002_02125688[24] = "CommuWaitingRoom.cpp";
 
-// non-matching: frame, regs, order: 17 words differ (first +0x2c)
+// non-matching: frame, regs, order
 void func_ov002_021131dc(struct Unkov002_02112ca0_2 *a0, struct Unkov002_021131dc *a1) {
     struct Unkov002_021131dcB *v1;
     struct Unkov002_021131dcC *v2;
@@ -261,7 +262,6 @@ struct Unkov002_02113460U_2 {
     /* 0c */ u16 *mUnk_0c;
 };
 
-extern u8 data_020ab020[];
 extern u8 data_020ab240[];
 
 void func_ov002_02113460(struct Unkov002_02113460W *a0) {
@@ -281,7 +281,7 @@ void func_ov002_02113460(struct Unkov002_02113460W *a0) {
     sp14.mUnk_10 = 0x400;
     sp14.mUnk_14 = &a0->mUnk_904;
     func_0200bbbc((struct Unk0200bbbcZ *) v1, (struct Unk0200bbbcY *) &sp14, 0);
-    ((UnkVirtuals *) v1)->func_v2(data_020ab020, 0, 0, 0);
+    ((UnkVirtuals *) v1)->func_v2(&data_020ab020, 0, 0, 0);
     a0->mUnk_fc = v1;
     for (v2 = 1; v2 < 0x10; v2++) {
         v3 = v2 % 3;
@@ -319,7 +319,7 @@ struct Unk02113628 {
     s8 mUnk_01;
 };
 
-// non-matching: regs: 18 words differ (first +0xd0)
+// non-matching: regs
 void func_ov002_02113628(s32 a0, s32 a1) {
     s32 v7;
     s32 v5;

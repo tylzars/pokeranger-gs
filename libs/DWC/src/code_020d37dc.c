@@ -1,16 +1,15 @@
 #include "code_020d37dc.h"
 #include "code_020d4848.h"
 #include "code_020d665c.h"
+#include "code_020d2f00.h"
 
 s32 func_ov027_020d5148(void);
-extern struct Unkov027_020d4a3cB data_ov027_020eaca8;
 s32 func_ov027_020d5eec(void);
 s32 func_ov027_020d52f0(void);
 s32 func_ov027_020d503c(s32 a0);
 s32 func_ov027_020d536c(void);
 s32 func_ov027_020d5f50(void);
 u32 func_ov027_020d14e8(u16 a0);
-extern struct Unkov027_020d37dcC data_ov027_020ea9e0;
 s32 func_ov027_020d5344(u16 a0);
 s32 func_ov027_020d2cac(void);
 s32 func_ov027_020d2844(struct Unkov027_020d2510D *a0);

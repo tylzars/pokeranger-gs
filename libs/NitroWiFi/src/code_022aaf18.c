@@ -3,8 +3,7 @@
 #include "code_02078ce0.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022ab16c.h"
-
-extern WCMWork *gWcmWork;
+#include "code_022aad80.h"
 
 void WcmInitOption(void) {
     gWcmWork->mOption = WIFI_LINK_OPTION_SCAN_ROUND_NO_NOTICE | WIFI_LINK_OPTION_SCAN_TYPE_1 |

@@ -18,7 +18,6 @@
 #include "main/code_0204f000.h"
 #include "main/code_02022580.h"
 
-extern u8 data_020a29a4[];
 s32 func_0204f158(...);
 s32 func_ov023_020d7564(...);
 

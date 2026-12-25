@@ -11,7 +11,6 @@ BOOL AreKeysPressedOrRepeated(u32 keys);
 extern const u8 gEditKeyboardRow4Inputs[2];
 extern char *gEditKeyboardPageInputs[3];
 extern const u8 gEditKeyboardExtraKeyInputs[5];
-extern EditKeyboard *gEditKeyboard;
 void StartSoundSeq(u32 index);
 BOOL AreKeysPressed(u32 keys);
 void SetEditKeyboardKeyHighlight(int keyIndex, int highlight);

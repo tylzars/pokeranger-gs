@@ -1,7 +1,6 @@
 #include "sound_channel_alarm_and_capture_locks.h"
-
-extern u32 sCaptureLock;
+#include "code_0206c928.h"
 
 void NNS_SndUnlockCapture(u32 captures) {
-    sCaptureLock &= ~captures;
+    sCaptureLock.mUnk_00 &= ~captures;
 }

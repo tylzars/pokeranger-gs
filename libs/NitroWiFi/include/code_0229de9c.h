@@ -50,3 +50,11 @@ s32 SOCLi_CreateSocketCallBack(SOCLiCommandPacket *command);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern SOCLSocketParam SOCLSocketParamTCP;
+#ifdef __cplusplus
+}
+#endif

@@ -32,6 +32,9 @@
 #include "ov003/code_020d18d8.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0205341c.h"
+#include "main/code_0205f000.h"
+#include "main/code_020096fc.h"
+#include "ov003/code_020da4c8.h"
 
 void *func_0205f25c(void *a0, s32 a1);
 
@@ -1082,10 +1085,7 @@ struct Unkov003_020f741cY {
     /* 369f */ u8 mUnk_369f;
 };
 
-extern u8 data_020ab014[];
 extern u8 data_020b7c78[];
-extern u8 data_020bd37c[];
-extern u8 data_ov003_0211e4dc[];
 
 void func_ov003_020f741c(struct Unkov003_020f741cY *a0) {
     s32 v5;
@@ -1107,9 +1107,9 @@ void func_ov003_020f741c(struct Unkov003_020f741cY *a0) {
     if (v2 != 0) {
         func_ov003_020f7fe8((struct Unkov003_020f7fe8 *) v2);
     }
-    func_0200e920((struct Unk0200e724Z *) data_ov003_0211e4dc, (struct Unk0200e61cZ *) a0->mUnk_1c);
+    func_0200e920((struct Unk0200e724Z *) &data_ov003_0211e4dc, (struct Unk0200e61cZ *) a0->mUnk_1c);
     func_02010668(a0, 0, 0);
-    func_0200c530((struct Unk0200c638 **) data_020ab014);
+    func_0200c530((struct Unk0200c638 **) &data_020ab014);
     func_02001034((s32) ((u8 *) &data_020aa0c8), (s32) 3);
     v3 = &a0->mUnk_250;
     v4 = 0;
@@ -1119,7 +1119,7 @@ void func_ov003_020f741c(struct Unkov003_020f741cY *a0) {
         v3++;
     } while (v4 < 6);
     v5 = (s32) func_02041f5c((s32) data_020b7c78, (s32) v1);
-    a0->mUnk_24c = (s32) func_0205f25c((void *) data_020bd37c, v1);
+    a0->mUnk_24c = (s32) func_0205f25c(&data_020bd37c, v1);
     func_ov003_020f752c((struct Unkov003_020f0fa4_9 *) a0, (struct Unkov003_020f752c_3 *) v5);
     func_ov003_020f7694((s32) a0);
     a0->mUnk_1e0 = 1;
@@ -2191,8 +2191,6 @@ struct Unkov003_020f7efcY_2 {
     /* 18 */ struct Unkov003_020f7efcZ_2 *mUnk_18[1];
 };
 
-extern u8 data_ov003_0211e4dc[];
-
 void func_ov003_020f7efc(struct Unkov003_020f8084 *a0, s32 a1, u16 a2, s32 a3) {
     struct Unkov003_020f7efcZ_2 *v1;
     s32 v2;
@@ -2207,7 +2205,7 @@ void func_ov003_020f7efc(struct Unkov003_020f8084 *a0, s32 a1, u16 a2, s32 a3) {
     ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1] =
         (struct Unkov003_020f7efcZ_2 *) func_ov003_020f8424((struct Unkov003_0211e228 *) ((u8 *) &data_ov003_021222c0));
     ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_00[a1] = a2;
-    v2 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) data_ov003_0211e4dc, 0x18dc, 1, 0x45);
+    v2 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18dc, 1, 0x45);
     if (a3 != 0) {
         func_02053038((CPokemonSkill *) ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1], a2);
         v4 = ((struct Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1];

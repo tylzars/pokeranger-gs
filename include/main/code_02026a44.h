@@ -33,6 +33,7 @@ struct Unk0209745cA {
 
 extern u8 data_020a3038[];
 extern u8 data_020a3270[];
+extern const struct Unk0209745cA data_0209745c[];
 
 struct Unk02026a44 {
     /* 00 */ struct Unk02026a44B *mUnk_00;

@@ -1,6 +1,5 @@
 #include "code_0206e190.h"
-
-extern NNSSndArc *sCurrent;
+#include "sound_archive_open_and_lookup.h"
 
 NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
     NNSSndArc *arc = sCurrent;

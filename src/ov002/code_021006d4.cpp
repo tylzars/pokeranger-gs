@@ -19,6 +19,7 @@
 #include "ov002/code_020ffa8c.h"
 #include "main/code_0203f8f4.h"
 #include "main/code_02059f14.h"
+#include "ov002/code_020d4140.h"
 
 s32 CFieldPlayer::func_v0(s32 a1, s32 a2) {
     s32 x;
@@ -1268,8 +1269,6 @@ struct Unkov002_020f6cf8 {
     /* 28 */ s32 (*mUnk_28)(...);
 };
 
-extern struct Unkov002_021260f0_2 data_ov002_021260f0;
-
 void func_ov002_0210107c(struct Unk020b617c_7 *a0) {
     s32 v1;
     struct Unkov002_020f6cf8 **v2;
@@ -1278,7 +1277,7 @@ void func_ov002_0210107c(struct Unk020b617c_7 *a0) {
     a0->mUnk_1d8.mUnk_1f8.mUnk_3f4 = 0x4cc;
     a0->mUnk_1d8.mUnk_1f8.mUnk_3f8 = 0x4cc;
     a0->mUnk_1d8.mUnk_1f8.mUnk_3ea = 0;
-    v1 = data_ov002_021260f0.mUnk_38;
+    v1 = (s32) data_ov002_021260f0.mUnk_38;
     if (v1 == 0) {
         return;
     }
@@ -1347,15 +1346,15 @@ void func_ov002_021010e4(struct Unk020b617c_7 *a0) {
         case 0x6a3:
         case 0x6ae:
         default:
-            v2 = (struct Unkov002_02117438_4 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), 0xb5);
+            v2 = (struct Unkov002_02117438_4 *) func_0205f25c(&data_020bd37c, 0xb5);
             break;
         case 0x6a4:
         case 0x6af:
-            v2 = (struct Unkov002_02117438_4 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), 0xba);
+            v2 = (struct Unkov002_02117438_4 *) func_0205f25c(&data_020bd37c, 0xba);
             break;
         case 0x6a5:
         case 0x6b0:
-            v2 = (struct Unkov002_02117438_4 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), 0xbb);
+            v2 = (struct Unkov002_02117438_4 *) func_0205f25c(&data_020bd37c, 0xbb);
             break;
     }
     v3 = v2->mUnk_4e << 0xc;
@@ -1363,7 +1362,7 @@ void func_ov002_021010e4(struct Unk020b617c_7 *a0) {
     a0->mUnk_1d8.mUnk_1f8.mUnk_3f4 = v4;
     a0->mUnk_1d8.mUnk_1f8.mUnk_3f8 = v4;
     a0->mUnk_1d8.mUnk_1f8.mUnk_3ea = 4;
-    v5 = (*(struct Unkov002_021260f0_2 *) &data_ov002_021260f0).mUnk_38;
+    v5 = (s32) data_ov002_021260f0.mUnk_38;
     if (v5 == 0) {
         return;
     }

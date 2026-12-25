@@ -1,7 +1,7 @@
 #include "code_0207fa14.h"
 #include "code_0207b834.h"
+#include "code_0207f908.h"
 
-extern PMWork gPowerCommand;
 void WaitByLoop(u32 count);
 void func_0207b828(void);
 

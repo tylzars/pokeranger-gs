@@ -292,7 +292,6 @@ s32 func_020445fc(...);
 s32 func_ov026_020e0d40(...);
 
 typedef s32 (*FN)(...);
-extern u8 data_020a29a4[];
 
 void CMultiPlayQuestFailureScene::func_v23() {
     s32 v1;

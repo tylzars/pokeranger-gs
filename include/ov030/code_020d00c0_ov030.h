@@ -22,6 +22,17 @@ public:
 
     /* 04 */ u8 pad_04[0x14];
     /* 18 */ CActorDataManage mUnk_18;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ s32 mUnk_58;
+    /* 5c */ s32 mUnk_5c;
+    /* 60 */ s32 mUnk_60;
+    /* 64 */ u8 pad_64[0x28];
+    /* 8c */ s32 mUnk_8c;
+    /* 90 */ s32 mUnk_90;
+    /* 94 */ s32 mUnk_94;
+    /* 98 */ s32 mUnk_98;
+    /* 9c */ s32 mUnk_9c;
 };
 
 struct Unkov030_020d0940 {

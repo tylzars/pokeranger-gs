@@ -1,6 +1,5 @@
 #include "code_0206c9bc.h"
-
-extern struct Unk0206c9bc sCaptureLock;
+#include "code_0206c928.h"
 
 s32 NNS_SndAllocAlarm(void) {
     s32 v1;

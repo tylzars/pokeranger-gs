@@ -11,6 +11,7 @@
 #include "ov028/code_020d2854.h"
 #include "main/code_02022580.h"
 #include "ov028/code_020d5ac4_ov028.h"
+#include "main/code_02001000.h"
 
 static inline void func_ov028_020d7cac_inline(s32 a0, s32 a1, s32 a2) {
     *(volatile s32 *) 0x400048c = (u16) a0 | (u16) a1 << 0x10;
@@ -290,31 +291,6 @@ struct Unkov028_020d84ccB_2 {
     /* 660 */ s32 mUnk_660;
     /* 664 */ s32 mUnk_664;
 };
-
-struct Unk020aa19c_6 {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ u16 mUnk_06;
-    /* 008 */ u16 mUnk_08;
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ u8 mUnk_0c;
-    /* 00d */ u8 mUnk_0d;
-    /* 00e */ u8 mUnk_0e;
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ u16 mUnk_10;
-    /* 012 */ u16 mUnk_12;
-    /* 014 */ u16 mUnk_14;
-    /* 016 */ u8 mUnk_16;
-    /* 017 */ u8 mUnk_17;
-    /* 018 */ u8 pad_18[0x7a];
-    /* 092 */ u8 mUnk_92;
-    /* 093 */ u8 pad_93[0x1];
-    /* 094 */ void *mUnk_94;
-    /* 098 */ u8 pad_98[0x8c];
-    /* 124 */ s32 mUnk_124;
-};
-
-extern struct Unk020aa19c_6 data_020aa19c;
 
 void func_ov028_020d84cc(struct Unkov028_020d84cc *a0, struct Unkov028_020d84ccB_2 *a1) {
     s32 v2;

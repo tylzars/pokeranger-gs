@@ -1,16 +1,9 @@
 #include "types.h"
 #include "code_02079d64.h"
-
-struct Unk022b0178 {
-    /* 00 */ char *mUnk_00;
-    /* 04 */ char *mUnk_04;
-    /* 08 */ char *mUnk_08;
-    /* 0c */ char *mUnk_0c;
-};
+#include "code_0226f034.h"
 
 extern const u8 data_ov004_022acbf4[];
 extern const u8 data_ov004_022acc04[];
-extern struct Unk022b0178 data_ov004_022b0178;
 
 const u8 data_ov004_022acbf4[16] = {5, 1, 0xc, 4, 2, 3, 0xa, 0, 0xb, 7, 9, 8, 6, 0, 0, 0};
 const u8 data_ov004_022acc04[16] = {0xa, 0xd, 0xe, 8, 9, 3, 6, 0, 0xc, 5, 2, 7, 0xb, 1, 0xf, 4};

@@ -22,6 +22,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02023f64.h"
 #include "registers.h"
+#include "main/code_02026a44.h"
 
 struct Unk02028f20Z {
     /* 000 */ s32 pad_00[314];
@@ -29,21 +30,13 @@ struct Unk02028f20Z {
     /* 874 */ s32 mUnk_874;
 };
 
-struct Unk02028f20Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x6];
-};
-
-extern struct Unk02028f20Y data_0209745c;
-
 s32 func_02028e3c(UnkStruct_020287f4 *a0, s32 a1) {
     s32 r __attribute__((aligned(4)));
-    struct Unk02028f20Y *e;
+    struct Unk0209745cA *e;
     s32 i;
 
     r = -1;
-    e = &data_0209745c;
+    e = (struct Unk0209745cA *) data_0209745c;
     for (i = 0; i < 0x81; e++, i++) {
         if (e->mUnk_00 == a1) {
             Unk020268d4 f;
@@ -58,12 +51,12 @@ s32 func_02028e3c(UnkStruct_020287f4 *a0, s32 a1) {
 
 s32 func_02028f20(struct Unk02028f20Z *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
-    struct Unk02028f20Y *v3;
+    struct Unk0209745cA *v3;
     s32 v4;
 
     v1 = 0;
     s32 v2 = 0;
-    v3 = &data_0209745c;
+    v3 = (struct Unk0209745cA *) data_0209745c;
     while (v2 < 0x81) {
         if (v3->mUnk_00 == a1) {
             v4 = func_02026a20((void *) a0, (struct Unk02026a20 *) (v3->mUnk_04 * 0x28 + (a0->mUnk_874 + 0x10)));
@@ -193,7 +186,7 @@ static inline void func_020291bc_inline(s32 a, s32 b, s32 c) {
     reg_G3_MTX_TRANS = c;
 }
 
-// non-matching: frame, regs: push {r3, lr} vs push {r4, lr}; the constant 0: lr vs ip; mUnk_18 at +0x14: ip vs r4
+// non-matching: frame, regs
 s32 func_020291bc(CEnvEffectBase *a0, s32 a1, struct Unk02023f64 *a2) {
     struct Unk02023f64 v __attribute__((aligned(4)));
 
@@ -273,7 +266,7 @@ struct Unk020292c4C_5 {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: frame, regs, order: 17 words differ (first +0x2c)
+// non-matching: frame, regs, order
 void func_020292c4(struct Unk020292c4 *a0, struct Unk02029298B_15 *a1) {
     struct Unk020292c4B_5 *v1;
     struct Unk020292c4C_5 *v2;
@@ -336,7 +329,7 @@ struct Unk02029424B_2 {
     /* 0e */ s16 mUnk_0e;
 };
 
-// non-matching: regs, order: 21 words differ (first +0x28)
+// non-matching: regs, order
 void func_02029424(struct Unk02029424 *a0, struct Unk020293ecB_11 *a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -507,7 +500,7 @@ struct Unk02029808X {
     /* 2b0 */ s32 mUnk_2b0[1];
 };
 
-// non-matching: regs, sched: 42 words differ (first +0x4)
+// non-matching: regs, sched
 void func_02029808(struct Unk02029808X *a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk02029808Z *v2;

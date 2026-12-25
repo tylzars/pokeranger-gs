@@ -8,6 +8,15 @@
 #include "ov002/code_020d4a24.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+struct Unk020b7988 {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u8 pad_08[0x4];
+};
+
+extern struct Unk020b7988 data_020b7988;
+
 struct Unkov003_020d2a30_10;
 struct Unkov003_020d273c;
 struct Unkov003_020d2284_3;
@@ -799,6 +808,7 @@ struct Unkov003_0211e230 {
 
 extern struct Unkov003_0211de30 data_ov003_0211de30;
 extern struct Unkov003_0211e224 data_ov003_0211e224;
+extern struct Unkov003_0211e230 *data_ov003_0211e230;
 
 void func_ov003_020d2644(struct Unkov003_020d2284_3 *a0);
 void func_ov003_020d273c(struct Unkov003_020d273c *a0);

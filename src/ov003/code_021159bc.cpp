@@ -26,8 +26,6 @@
 #include "registers.h"
 #include "ov003/code_02113810.h"
 
-extern u8 data_020a29a4[];
-
 const s16 data_ov003_0211983c[4] = {7, 7, 6, 4};
 
 CSkyObjMessage::CSkyObjMessage() : mUnk_224(0), mUnk_228(0), mUnk_22c(0x80), mUnk_234(this) {}

@@ -1,6 +1,5 @@
 #include "code_02076ae4.h"
 
-extern OSIrqFunction SDK_AUTOLOAD_DTCM_START[];
 extern char SDK_IRQ_STACKSIZE[];
 
 // Writes the check values at both ends of the interrupt stack.

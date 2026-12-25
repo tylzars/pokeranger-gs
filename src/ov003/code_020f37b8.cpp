@@ -16,17 +16,13 @@
 #include "unk_virtuals.h"
 #include "ov003/code_020f1e6c.h"
 #include "main/code_0200da64.h"
+#include "ov003/code_020da4c8.h"
+#include "ov003/code_020d18d8.h"
 
 struct Unkov003_020f37b8Z {
     /* 00 */ s32 pad_00[1];
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-};
-
-struct Unkov003_020f37b8Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[4092];
 };
 
 struct Unkov003_020f37b8X {
@@ -59,21 +55,15 @@ struct Unkov003_020f37b8V {
     /* 720 */ u8 mUnk_720[0x4];
 };
 
-struct Unkov003_020f37b8U {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov003_020f37b8Y *mUnk_04;
-};
-
-extern struct Unkov003_020f37b8U data_ov003_02122160;
 struct Unkov003_020f37b8T data_ov003_02122194[1];
 
 // non-matching: size, frame
 struct Unkov003_020f37b8V *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, struct Unkov003_020f37b8Z *a3, FN **a4) {
     s32 v1;
-    struct Unkov003_020f37b8Y *v2;
+    struct Unkov003_020f360cY *v2;
     s32 v3;
-    struct Unkov003_020f37b8Y *v4;
-    struct Unkov003_020f37b8Y *v5;
+    struct Unkov003_020f360cY *v4;
+    struct Unkov003_020f360cY *v5;
     struct Unkov003_020f37b8V *v6;
     struct Unkov003_020f37b8W *v7;
     s32 v8;
@@ -690,10 +680,8 @@ struct Unkov003_020f4288X {
     /* 010 */ CActor mUnk_10[4];
 };
 
-extern u8 data_ov003_0211e4dc[];
-
 void func_ov003_020f4288(struct Unkov003_020f4288X *a0) {
-    s32 v3 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) data_ov003_0211e4dc, 0x18f9, 0x3ff, 0x65);
+    s32 v3 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18f9, 0x3ff, 0x65);
     for (s32 v2 = 0; v2 < 4; v2++) {
         a0->mUnk_10[v2].func_02010668((void *) v3, 0);
         a0->mUnk_10[v2].func_v7();

@@ -37,6 +37,9 @@
 #include "main/code_02060010.h"
 #include "ov002/code_02117208.h"
 #include "main/code_0205aab0.h"
+#include "ov003/code_020d3254.h"
+#include "main/code_0205787c.h"
+#include "main/code_020596a0.h"
 
 void func_02057a94(s32 a0);
 void func_02057ad0(void);
@@ -108,7 +111,7 @@ void func_ov002_02116240(CCommuWaitingRoomState *a0, s32 a1) {
 
 void CCommuWaitingRoomState::func_v2(CFieldContext *a1) {}
 
-// non-matching: regs: 10 words differ (first +0x10)
+// non-matching: regs
 s32 func_ov002_02116294(CCommuWaitingRoomState *a0, Unk020031ac a1, s32 a2, s32 a3) {
     UnkStruct_020422a4 *v2;
     s32 v7;
@@ -361,26 +364,6 @@ struct Unkov002_02116704Y {
     /* 257c */ u8 mUnk_257c[0x4];
 };
 
-struct Unkov002_02116704X {
-    /* 0000 */ s32 pad_00[1414];
-    /* 1618 */ s32 mUnk_1618;
-    /* 161c */ s32 mUnk_161c;
-    /* 1620 */ s32 pad_1620[6];
-    /* 1638 */ s32 mUnk_1638;
-    /* 163c */ s32 pad_163c[386];
-    /* 1c44 */ u8 mUnk_1c44[0x4];
-};
-
-struct Unkov002_02116704W {
-    /* 000 */ u8 pad_00[0x12e];
-    /* 12e */ u8 mUnk_12e;
-};
-
-struct Unkov002_02116704V {
-    /* 00 */ u8 pad_00[0x32];
-    /* 32 */ u16 mUnk_32;
-};
-
 struct Unkov002_02116704U {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 pad_01[0x3];
@@ -396,10 +379,6 @@ struct Unkov002_02116704S {
     /* 04 */ s32 mUnk_04;
 };
 
-extern struct Unkov002_02116704W data_020b7b38;
-extern struct Unkov002_02116704V data_020b7c38;
-extern struct Unkov002_02116704X *data_020bd31c;
-
 void func_ov002_02116704(struct Unkov002_02116704Y *a0) {
     s32 v1 __attribute__((aligned(4)));
     struct Unkov002_02116704Z *v2;
@@ -408,9 +387,9 @@ void func_ov002_02116704(struct Unkov002_02116704Y *a0) {
     struct Unkov002_02116704Z *v5;
     s32 v6;
     s32 v7;
-    struct Unkov002_02116704X *v8;
-    struct Unkov002_02116704X *v9;
-    struct Unkov002_02116704X *v10;
+    CPlayerGauge *v8;
+    CPlayerGauge *v9;
+    CPlayerGauge *v10;
 
     func_020419e8((struct Unk020419e8Z *) &data_020b7b38, 0x1a04, 0x1a05);
     func_02041e98((struct Unk020419e8Z *) &data_020b7b38, func_0204efe4((struct Unk0204efdc *) &data_020bd2ac));
@@ -456,12 +435,12 @@ void func_ov002_02116704(struct Unkov002_02116704Y *a0) {
          0xff;
     v7 = func_0205d7a0((Unk020bd32c *) ((struct Unkov002_02116704S *) &data_020bd32c));
     func_02057a94(0);
-    ((CPlayerGauge *) data_020bd31c)->func_02058300(0, (struct UnkStruct_020dad98 *) a0->mUnk_257c, 0);
+    data_020bd31c->func_02058300(0, (struct UnkStruct_020dad98 *) a0->mUnk_257c, 0);
     func_020586c8((struct Unk020586c8Z *) data_020bd31c);
     func_0205a2a8(data_020bd31c, v6, 0);
     v8 = data_020bd31c;
     v8->mUnk_1638 = v7;
-    func_0205b2d0((struct Unk0205b2d0 *) v8->mUnk_1c44, v7, 1);
+    func_0205b2d0((struct Unk0205b2d0 *) &v8->mUnk_1c44, v7, 1);
     v9 = data_020bd31c;
     v9->mUnk_1618 = 0;
     func_0205a3a4((struct Unk0205a3a4Z *) v9, 1);

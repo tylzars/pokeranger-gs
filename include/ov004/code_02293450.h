@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "ov004/wh.h"
 
 struct Unkov004_02293480;
 struct Unkov004_02293824Z;
 struct Unkov004_02274d3cTF;
-struct Unkov004_022f1aa4;
 
 struct Unkov004_02293824Z {
     /* 0 */ s32 pad_00[1];
@@ -17,11 +17,6 @@ struct Unkov004_02293824Z {
     /* e */ u8 pad_0e[0x2];
 };
 
-struct Unkov004_022f1aa4 {
-    /* 0 */ s32 (*mUnk_00)(...);
-    /* 4 */ struct Unkov004_02274d3cTF *mUnk_04;
-};
-
 extern char *data_ov004_022b2a64[];
 extern u8 data_ov004_022b2a8c[];
 extern u8 data_ov004_022b2a94[];
@@ -31,7 +26,6 @@ struct Unkov004_022b26ac {
     /* 38 */ char *mUnk_38[15];
 };
 extern struct Unkov004_022b26ac data_ov004_022b26ac;
-extern struct Unkov004_022f1aa4 gWhPrintFunction;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -50,3 +44,5 @@ u16 func_ov004_02293920(u8 *a0);
 void func_ov004_022939c8(struct Unkov004_02274d3cTF *a0);
 extern "C" void SetWhState(u32 a0);
 extern "C" void SetWhErrorCode(s32 a0);
+
+struct Unkov004_02274d3cTF;

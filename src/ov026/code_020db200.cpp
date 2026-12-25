@@ -421,7 +421,7 @@ CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
 CMultiPlayQuestSelectLeaderScene::~CMultiPlayQuestSelectLeaderScene() {}
 
 void CMultiPlayQuestSelectLeaderScene::func_v22() {
-    func_02062904((struct Unk02062904 *) (&data_020bd52c));
+    func_02062904((&data_020bd52c));
     CMultiPlayQuestSelectScene::func_v22();
 }
 

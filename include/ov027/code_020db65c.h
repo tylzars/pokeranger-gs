@@ -12,5 +12,3 @@
 #include "ov027/code_020e7c50.h"
 
 void func_ov027_020d1600();
-
-extern Unk02062904 data_020bd52c;

@@ -3,7 +3,6 @@
 NNSGfdVramTransferTask *NNSi_GfdGetEndVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
 s32 IsVramTransferTaskQueueFull_(NNSGfdVramTransferTaskQueue *queue);
 s32 NNSi_GfdPushVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
-extern NNSGfdVramTransferTaskQueue s_VramTransferManager;
 s32 NNSi_GfdPopVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
 NNSGfdVramTransferTask *NNSi_GfdGetFrontVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
 void DoTransfer_(NNSGfdVramTransferTask *task);

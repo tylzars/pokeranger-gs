@@ -5,8 +5,6 @@
 #include "code_020781a8.h"
 #include "code_02080800.h"
 
-extern RTCWork gClockRequest;
-
 void RtcCommonCallback(int tag, u32 data, BOOL err) {
     u32 res;
     u8 cmd;

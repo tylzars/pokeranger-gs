@@ -1,6 +1,5 @@
 #include "code_020d0ddc.h"
-
-extern struct Unkov027_020d0ddc *data_ov027_020eac8c;
+#include "code_020d1004.h"
 
 void func_ov027_020d0ddc(void) {
     if (data_ov027_020eac8c != 0) {

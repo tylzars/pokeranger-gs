@@ -9,8 +9,9 @@
 #include "thread_sync_and_console_info.h"
 #include "code_0208086c.h"
 #include "code_02270ad4.h"
+#include "code_02076f40.h"
+#include "code_022705fc.h"
 
-extern struct Unkov004_022736a4D *data_ov004_022ef418;
 void func_ov004_02271884(struct Unkov004_02270170 *a0);
 void func_ov004_02275a28(s32 a0, s32 a1);
 s32 func_ov004_02273d24(void);
@@ -24,13 +25,11 @@ s32 func_ov004_022711ec(struct Unkov004_02270170 *a0);
 extern char data_ov004_022b0938[4];
 extern char data_ov004_022b0908[32];
 void func_ov004_02271284(struct Unkov004_02270170 *a0, s32 a1);
-extern OSThreadInfo OSi_ThreadInfo;
 extern struct Unkov004_022710d0B data_ov004_022b01f8;
 extern char data_ov004_022b08f8[16];
 extern char data_ov004_022b08e8[16];
 extern char data_ov004_022b08c8[32];
 extern struct Unkov004_022736a4B data_ov004_022ef404;
-extern int gLibErrorCode;
 extern char *data_ov004_022b0898[12];
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 

@@ -23,6 +23,7 @@
 #include "code_02078944.h"
 #include "code_02085554.h"
 #include "code_0208e2f0.h"
+#include "ov004/code_022924f4.h"
 
 const u8 data_ov004_022afdd8[6] = {0};
 const u16 data_ov004_022afe3a[4] = {4, 0x1d, 0xfc, 0x44};
@@ -44,7 +45,7 @@ void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4) {
     s32 v13;
     s32 v14;
     s32 v15;
-    struct Unkov004_022f1a9cB *v16;
+    MessageBox *v16;
     u8 b28[8];
     s32 b24;
 
@@ -61,14 +62,14 @@ void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4) {
     b28[4] = v4;
     b28[5] = v5;
     v8 = GetMessageEntryAndWriteDigit(v7, a0, a3, a4);
-    gMessageBox = (struct Unkov004_022f1a9cB *) func_ov004_022975e8(0x20, 4);
-    gMessageBox->mUnk_1c = a1;
-    gMessageBox->mUnk_1b = -2;
-    gMessageBox->mUnk_1e = a2;
+    gMessageBox = (MessageBox *) func_ov004_022975e8(0x20, 4);
+    gMessageBox->mKind = a1;
+    gMessageBox->mResult = -2;
+    gMessageBox->mAdjustBrightness = a2;
     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
-    gMessageBox->mUnk_00 = CreateOamRangeFromNceImage(0, data_ov004_022afee4[a1], 0);
-    func_ov004_02296274(gMessageBox->mUnk_00, -1, 0x100, 0);
-    func_ov004_02296364(gMessageBox->mUnk_00, -1, 0);
+    gMessageBox->mBox = CreateOamRangeFromNceImage(0, data_ov004_022afee4[a1], 0);
+    func_ov004_02296274(gMessageBox->mBox, -1, 0x100, 0);
+    func_ov004_02296364(gMessageBox->mBox, -1, 0);
     v10 = 0;
     v11 = data_ov004_022afeec[a1];
     if (v11 > 0) {
@@ -77,31 +78,31 @@ void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4) {
         do {
             v14 = *v12;
             v12++;
-            gMessageBox->mUnk_08[v10] = CreateOamRangeFromNceImage(0, v14, 0);
-            func_ov004_02296274(gMessageBox->mUnk_08[v10], -1, 0x100, v13);
-            func_ov004_02296364(gMessageBox->mUnk_08[v10], -1, 0);
+            gMessageBox->mButtons[v10] = CreateOamRangeFromNceImage(0, v14, 0);
+            func_ov004_02296274(gMessageBox->mButtons[v10], -1, 0x100, v13);
+            func_ov004_02296364(gMessageBox->mButtons[v10], -1, 0);
             v10++;
             v15 = ((u8 *) data_ov004_022afeec)[a1];
         } while (v10 < v15);
     }
-    gMessageBox->mUnk_10 = func_ov004_02296af4(0, 0x20, 0xc, 1, &b24, 0);
-    gMessageBox->mUnk_04 = func_ov004_02295f60(0, b24, 0);
-    func_ov004_0229701c((struct Unkov004_02296dfc *) gMessageBox->mUnk_10, 0, 0, data_ov004_022afe74[a1][0],
+    gMessageBox->mTextCanvas = func_ov004_02296af4(0, 0x20, 0xc, 1, &b24, 0);
+    gMessageBox->mText = func_ov004_02295f60(0, b24, 0);
+    func_ov004_0229701c((struct Unkov004_02296dfc *) gMessageBox->mTextCanvas, 0, 0, data_ov004_022afe74[a1][0],
                         data_ov004_022afe74[a1][1], 2, func_ov004_0227dd8c(), v8);
     v16 = gMessageBox;
-    func_ov004_022970f0(v16->mUnk_10, 0x100, 0, v16->mUnk_04, 0);
+    func_ov004_022970f0((struct Unkov004_02296af4Y *) v16->mTextCanvas, 0x100, 0, v16->mText, 0);
     WriteWinInOutBits(0, 0, 0x1f, 0);
-    WriteWinInOutBits(0, 1, 0x1f, b28[gMessageBox->mUnk_1c]);
+    WriteWinInOutBits(0, 1, 0x1f, b28[gMessageBox->mKind]);
     WriteWinInOutBits(0, 3, 0x1f, 1);
     WriteWinRect(0, 1, data_ov004_022afe3a);
     PlaceMessageBox(0xc0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x6000;
     if (a2 != 0) {
-        gMessageBox->mUnk_14 =
+        gMessageBox->mTask =
             (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceMessageBoxBrightnessDown, 0, (u32) 0x78);
         return;
     }
-    gMessageBox->mUnk_14 = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceMessageBoxSlideIn, 0, (u32) 0x78);
+    gMessageBox->mTask = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceMessageBoxSlideIn, 0, (u32) 0x78);
 }
 
 void func_ov004_0229208c(TaskEntry *a0, void *a1) {

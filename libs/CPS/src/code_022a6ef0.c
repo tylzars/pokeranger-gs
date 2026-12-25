@@ -6,7 +6,6 @@
 #include "code_022a8ee4.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-extern u8 gRandomByteStateMixed;
 extern u8 gRandomByteState[];
 extern struct Unk022a6ef0 data_ov004_022f2ce4;
 u8 *func_ov004_022a3798(u32 *length, CPSSoc *socket);

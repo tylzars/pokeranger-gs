@@ -6,8 +6,6 @@
 #include "types.h"
 #include "code_020724c8.h"
 
-extern struct ScrollBar *gScrollBar;
-
 void SetScrollBarDragSound(s32 targetOffset) {
     s32 distance = gScrollBar->mOffset - targetOffset;
     u32 volume;

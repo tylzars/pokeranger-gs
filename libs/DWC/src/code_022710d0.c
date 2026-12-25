@@ -14,6 +14,7 @@
 #include "thread_sync_and_console_info.h"
 #include "code_02076f0c.h"
 #include "code_022a3454.h"
+#include "code_022a4f1c.h"
 
 extern char data_ov004_022b049c[];
 char *func_02090b3c(const char *a0, const char *a1);
@@ -34,7 +35,6 @@ s32 func_ov004_022a3d1c(const void *a0, s32 a1);
 void func_ov004_022a53a4(CPSCaInfo **a0, s32 a1);
 void func_ov004_022a80ac(s32 a0);
 extern struct CPSCaInfo *data_ov004_022b0428[];
-extern u32 CPSMyIp;
 void func_ov004_022a36bc(void);
 s32 func_ov004_02271c68(s32 a0);
 void func_ov004_022a3e24(void);

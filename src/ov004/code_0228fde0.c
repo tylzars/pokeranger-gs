@@ -6,9 +6,7 @@
 #include "types.h"
 
 void *func_ov004_022975e8(u32 size, s32 alignment);
-extern struct ApScan *gApScan;
 void func_ov004_02296274(OamRange *range, s32 index, u32 xPos, u32 yPos);
-extern struct ScrollBar *gScrollBar;
 
 void PlaceScrollBar(s32 offset) {
     ScrollBar *scrollBar = gScrollBar;

@@ -28,7 +28,13 @@ typedef struct MBDownloadFileInfo {
     /* c4 */ u8 mReserved[0x20];
 } MBDownloadFileInfo;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern struct MB_CommPWork *mbc;
+#ifdef __cplusplus
+}
+#endif
 
 static inline struct MB_CommPWork *GetMbCommPWork(void) {
     return mbc;

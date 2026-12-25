@@ -1,8 +1,7 @@
 #include "code_02077ff0.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "thread_sync_and_console_info_7.h"
-
-extern ThreadSystem OSi_ThreadInfo;
+#include "code_02076f40.h"
 
 BOOL OS_TryLockMutex(OSMutex *mutex) {
     u32 enabled;

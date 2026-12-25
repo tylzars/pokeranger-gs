@@ -1,12 +1,12 @@
 #include "code_022a3c48.h"
 #include "code_022a12dc.h"
+#include "code_02076f40.h"
+#include "code_022a4f1c.h"
 
-extern OSThreadInfo OSi_ThreadInfo;
 s32 func_ov004_022a7e44(CPSSoc *a0);
 void *func_0208e290(void *dst, const void *src, u32 count);
 s32 func_ov004_022a3a40(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
 s32 func_ov004_022a7ec0(const u8 *a0, u32 a1, const u8 *a2, u32 a3, CPSSoc *a4);
-extern u8 gSendFailed;
 
 s32 func_ov004_022a3c48(const u8 *v2, s32 v3, const u8 *v4, s32 v5) {
     CPSSoc *v6;
@@ -37,7 +37,7 @@ s32 func_ov004_022a3c48(const u8 *v2, s32 v3, const u8 *v4, s32 v5) {
         } else {
             v1 = func_ov004_022a3a40(v2, v3, v4, v5, v6);
         }
-        if (gSendFailed == 0) {
+        if (gSendFailed.mUnk_00 == 0) {
             return v1;
         }
     }

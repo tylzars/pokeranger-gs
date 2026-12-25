@@ -2,17 +2,14 @@
 #include "code_020779a0.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022a0358.h"
+#include "code_022a4f1c.h"
 
-extern struct SOCLSocket *SOCLiSocketList;
-extern struct SOCLSocket *SOCLiSocketListTrash;
 extern struct SOCLSocket *SOCLiUDPSendSocket;
 s32 func_ov004_0229f438(SOCLSocket *a0);
 extern u32 SOCLiRequestedIP;
 s32 SOCLi_CleanupCommandPacketQueue(void);
-extern u32 CPSMyIp;
 void func_ov004_022a07cc(void);
 s32 func_ov004_0229f8c8(void);
-extern CPSConfig SOCLiCPSConfig;
 extern struct SOCLConfig *SOCLiConfigPtr;
 void SOCLi_CleanupSocket(SOCLSocket *a0);
 

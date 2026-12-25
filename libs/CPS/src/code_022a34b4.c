@@ -1,6 +1,5 @@
 #include "code_022a34b4.h"
-
-extern OSThreadInfo OSi_ThreadInfo;
+#include "code_02076f40.h"
 
 void CPS_SocUse(void) {
     OSThread *v1;

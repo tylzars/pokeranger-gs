@@ -447,13 +447,6 @@ struct Unkov003_020f0fa4_6 {
     /* 3f89 */ u8 mUnk_3f89;
 };
 
-struct Unk020b7988_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x4];
-};
-
 struct Unkov003_020edb9cO_4 {
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -963,8 +956,6 @@ struct Unk020b797c_4 {
     /* 15c */ s32 mUnk_15c;
 };
 
-extern struct Unk020b7988_2 data_020b7988;
-
 u8 data_ov003_0211c6e4[16] = "DMODE : Field!\n";
 u8 data_ov003_021228a4[204];
 
@@ -976,7 +967,7 @@ s32 func_ov003_020fe0e8(s32 *a0) {
 
     v1 = data_ov003_0211e22c_inline();
     func_02041998((struct Unk02041998 *) ((struct Unk020b797c_4 *) &data_020b797c), (u16) *a0, 0, 0, 0);
-    struct Unk020b7988_2 *pD = &data_020b7988;
+    struct Unk020b7988 *pD = &data_020b7988;
     v2 = (struct Unkov003_020edb9c_3 *) new CCapturePokemonNormalState;
     v3 = (struct Unkov003_020f0fa4_6 *) func_ov003_020f37b8((s32) v1, (s32) 0, (s32) 1,
                                                             (struct Unkov003_020f37b8Z *) pD, (FN **) v2);

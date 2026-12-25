@@ -19,6 +19,7 @@
 #include "ov002/code_020ebfe0.h"
 #include "main/code_0201071c.h"
 #include "unk_virtuals.h"
+#include "ov002/code_020d6408.h"
 
 CFieldTargetObject::CFieldTargetObject()
     : mUnk_818(0), mUnk_81c(0), mUnk_830(0), mUnk_834(0), mUnk_838(0), mUnk_83c(0), mUnk_850(0), mUnk_854(0),
@@ -1163,7 +1164,6 @@ struct Unkov002_020edf6cY {
     /* 854 */ s32 mUnk_854;
 };
 
-extern s32 data_ov002_02129914;
 extern s32 data_ov002_02129918;
 
 void func_ov002_020edf6c(struct Unkov002_020edf6cY *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {

@@ -5,17 +5,18 @@
 #include "types.h"
 #include "code_02079c48.h"
 #include "code_020680f0.h"
+#include "ov004/code_022963c4.h"
 
 void func_ov004_0229644c(u32 a0, u32 a1, OamEntry *a2) {
-    struct Unkov004_022f1ab8B *v2;
+    NceImage *v2;
     struct Unkov004_0229644cZ *v4;
     s32 i;
     s32 v3;
     u8 b0[8];
 
     v2 = gNceFiles[a0];
-    v3 = v2[a1].mUnk_00;
-    v4 = OFFSET_PTR(struct Unkov004_0229644cZ, v2, v2[a1].mUnk_04);
+    v3 = v2[a1].mEntryCount;
+    v4 = OFFSET_PTR(struct Unkov004_0229644cZ, v2, v2[a1].mEntriesOffset);
     func_02079c2c(0, b0, 8);
     for (i = 0; i < v3; i++) {
         MIi_CpuCopy16(v4, b0, 6);

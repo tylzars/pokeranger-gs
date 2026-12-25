@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0205c000.h"
+#include "main/code_020620e8.h"
 
 struct Unk02003a90_3;
 struct Unk02003ca0_2;
@@ -14,7 +15,6 @@ class CBackup;
 struct Unk02004304B;
 struct Unk02004360;
 struct Unk0205ec58;
-struct Unk0206297c;
 struct Unk020b6208;
 struct Unk020bd358;
 struct Unkov002_020d4140F;
@@ -88,29 +88,6 @@ struct Unk02004360 {
 struct Unk0205ec58 {
     /* 0 */ u8 pad_00[0x2];
     /* 2 */ u16 mUnk_02;
-};
-
-struct Unkov004_02281cccC {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unkov004_02281cccB {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ struct Unkov004_02281cccC mUnk_10;
-    /* 11 */ u8 pad_11[0x3];
-};
-
-struct Unk0206297c {
-    /* 0000 */ u32 mUnk_00;
-    /* 0004 */ u8 mUnk_04;
-    /* 0005 */ u8 pad_05[0x1b];
-    /* 0020 */ struct Unkov004_02281cccB mUnk_20;
-    /* 0034 */ u8 pad_34[0x3fcc];
-    /* 4000 */ u16 mUnk_4000;
-    /* 4002 */ u8 pad_4002[0x2];
-    /* 4004 */ struct Unk02004360 *mUnk_4004;
 };
 
 struct Unk020b6208 {
@@ -244,7 +221,6 @@ extern struct Vec3 data_020aa6e0 __attribute__((aligned(32)));
 extern u8 data_020bd330[];
 extern struct Unk020bd358 data_020bd358;
 extern u8 data_020bd35c[];
-extern struct Unk0206297c data_020bd52c;
 
 s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90_3 *a3);
 s32 func_02003dd8(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1);
@@ -254,7 +230,7 @@ void *func_020042c0(void);
 struct Unk0205ec58 *func_020042cc(void);
 void *func_020042dc(void);
 struct Unkov026_020df464 *func_020042e8(void);
-struct Unk0206297c *func_020042f8(void);
+struct Unk020628b4 *func_020042f8(void);
 u32 func_02004398(void *a0, s32 a1);
 s32 func_020043c4(struct Unk02004304 *a0, s32 a1);
 s32 func_020043f8(struct Unk02004304 *a0, s32 a1);

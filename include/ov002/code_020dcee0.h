@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov002/code_020da1d0.h"
 
 struct Unkov002_020dd998_2;
 struct Unk01ff8050B;
@@ -14,7 +15,7 @@ struct Unkov003_020d6da4V {
     /* 66a */ u16 mUnk_66a;
 };
 
-extern struct CFieldActorManage data_ov002_02126138;
+extern CFieldEventActorManage data_ov002_02126138;
 
 void func_ov002_020dd0b8(void *a0, s32 a1);
 s32 func_ov002_020dd574(void);

@@ -7,7 +7,6 @@ struct Unkov004_02298954;
 void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1);
 
 void func_ov004_0227f360(u32 page, s32 row, u32 yPos);
-extern EditKeyboard *gEditKeyboard;
 void func_ov004_0227fe90(TaskEntry *task, void *arg);
 OamEntry *GetOamRangeEntry(OamRange *range, int index);
 extern const s8 gEditKeyboardCursorMoves[53][4];

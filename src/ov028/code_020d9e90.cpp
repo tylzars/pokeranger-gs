@@ -266,7 +266,6 @@ void func_ov028_020da254(CDemoErrorState *a0, struct Unkov028_020d8fd8Z *a1) {
 
 CDemoErrorState::~CDemoErrorState() {}
 
-extern u8 data_020a29a4[];
 extern u8 data_ov028_020dd108[];
 
 UnkStruct_020da2ac::UnkStruct_020da2ac() : mUnk_00(0), mUnk_8e0(0) {}
@@ -289,7 +288,7 @@ s32 func_ov028_020da4c4(s32 *a0) {
     ((s32(*)(...)) MI_CpuFill8)(a0 + 1790, 0, 0x10);
     v2 = (*a0 & 8) != 0;
     if (v2 == 1) {
-        func_02022f5c((UnkStruct_020287f4 *) (UnkStruct_020287f4 *) ((u8 *) &data_020b6468));
+        func_02022f5c((UnkStruct_020287f4 *) (UnkStruct_020287f4 *) &data_020b6468);
     }
     return func_ov028_020da564((struct Unkov028_020da564Z *) a0);
 }
@@ -336,13 +335,13 @@ s32 func_ov028_020da564(struct Unkov028_020da564Z *a0) {
     a0->mUnk_19c0 = (s32) func_ov028_020d5954((struct Unkov028_020d5954 *) (v3 + 0x1b4), 0x257d);
     v5 = (a0->mUnk_00 & 8) != 0;
     if (v5 == 1) {
-        func_02025e2c((UnkStruct_020287f4 *) ((u8 *) &data_020b6468), 5,
-                      func_02023648((UnkStruct_020287f4 *) ((u8 *) &data_020b6468), 5), 0);
-        func_020266bc((UnkStruct_020287f4 *) ((u8 *) &data_020b6468), 5, -1);
-        func_020266dc((UnkStruct_020287f4 *) ((u8 *) &data_020b6468), 0xeb, 0);
-        func_02026408((UnkStruct_020287f4 *) ((u8 *) &data_020b6468), 5, 0, -1);
-        func_02026428((UnkStruct_020287f4 *) ((u8 *) &data_020b6468), 5, 0, -1);
-        return ((s32(*)(...)) func_02026448)(((u8 *) &data_020b6468), 5, 0, -1);
+        func_02025e2c((UnkStruct_020287f4 *) &data_020b6468, 5, func_02023648((UnkStruct_020287f4 *) &data_020b6468, 5),
+                      0);
+        func_020266bc((UnkStruct_020287f4 *) &data_020b6468, 5, -1);
+        func_020266dc((UnkStruct_020287f4 *) &data_020b6468, 0xeb, 0);
+        func_02026408((UnkStruct_020287f4 *) &data_020b6468, 5, 0, -1);
+        func_02026428((UnkStruct_020287f4 *) &data_020b6468, 5, 0, -1);
+        return ((s32(*)(...)) func_02026448)(&data_020b6468, 5, 0, -1);
     }
     for (v6 = 0; v6 < 0xa; v6++) {
         v7 = func_ov028_020d57d8((struct Unkov028_020d57d8Z *) (v3 + 0x1b4), data_ov028_020dc948[v6]);

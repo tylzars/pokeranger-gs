@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void func_0206fe40(Unk0206fe40B *a0, u32 a1);
+void func_0206fe40(Unk0206fe40 *a0, u32 a1);
 
 #ifdef __cplusplus
 }

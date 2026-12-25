@@ -22,6 +22,7 @@
 #include "registers.h"
 #include "unk_virtuals.h"
 #include "cache_flush_and_invalidate.h"
+#include "main/code_02016094.h"
 
 struct Unk020b6468_2 {
     /* 000 */ struct Unk02025d04 *mUnk_00[32];
@@ -471,11 +472,6 @@ extern u8 data_ov003_0211ddc4[];
 
 Unkov003_02119264::Unkov003_02119264() : mUnk_9c(0), mUnk_a0(0), mUnk_a4(0), mUnk_ac(0xe49) {}
 
-struct Unk020aa714_6 {
-    /* 00 */ u8 pad_00[0x38];
-    /* 38 */ s32 mUnk_38;
-};
-
 struct Unkov003_0211929cB {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -485,8 +481,6 @@ struct Unkov003_0211929cD {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
 };
-
-extern struct Unk020aa714_6 data_020aa714;
 
 void func_ov003_0211929c(struct Unkov003_0211929c *a0, struct Unk02009370 *a1) {
     struct Unkov003_0211929cD **v1;

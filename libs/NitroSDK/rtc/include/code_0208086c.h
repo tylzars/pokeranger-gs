@@ -6,6 +6,7 @@
 #include "code_02085554.h"
 #include "ov004/code_020808dc.h"
 #include "mic.h"
+#include "code_02080800.h"
 
 struct Unk02080a74;
 struct Unk020811d4;
@@ -41,8 +42,6 @@ struct Unk020c85d8 {
     /* 28 */ s32 (*mUnk_28)(...);
     /* 2c */ s32 mUnk_2c;
 };
-
-extern struct Unk020c85d8 gClockRequest;
 
 s32 func_0208086c(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2);
 s32 func_02080914(struct Unk020811d4 *a0, s32 (*a1)(...), s32 a2);

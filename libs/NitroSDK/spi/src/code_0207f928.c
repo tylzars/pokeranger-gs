@@ -1,11 +1,12 @@
 #include "code_0207f928.h"
 #include "code_0207b834.h"
 #include "registers.h"
+#include "code_0207f908.h"
 
 void func_0207f928(void) {
-    vu32 *l = (vu32 *) &gPowerCommand.mUnk_1c;
+    vu32 *l = (vu32 *) &gPowerCommand.lock;
 
-    if (gPowerCommand.mUnk_1c == 0) {
+    if (gPowerCommand.lock == 0) {
         return;
     }
     do {
@@ -16,9 +17,9 @@ void func_0207f928(void) {
 }
 
 void func_0207f968(void) {
-    vu32 *l = (vu32 *) &gPowerCommand.mUnk_1c;
+    vu32 *l = (vu32 *) &gPowerCommand.lock;
 
-    if (gPowerCommand.mUnk_1c == 0) {
+    if (gPowerCommand.lock == 0) {
         return;
     }
     do {
@@ -29,9 +30,9 @@ void func_0207f968(void) {
 }
 
 void func_0207f9b8(void) {
-    vu32 *l = (vu32 *) &gPowerCommand.mUnk_1c;
+    vu32 *l = (vu32 *) &gPowerCommand.lock;
 
-    if (gPowerCommand.mUnk_1c == 0) {
+    if (gPowerCommand.lock == 0) {
         return;
     }
     do {

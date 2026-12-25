@@ -1,6 +1,5 @@
 #include "code_0206e1f4.h"
-
-extern NNSSndArc *sCurrent;
+#include "sound_archive_open_and_lookup.h"
 
 void *func_0206e1f4(s32 a0) {
     NNSSndArc *v1 = sCurrent;

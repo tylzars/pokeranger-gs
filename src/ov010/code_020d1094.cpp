@@ -11,6 +11,7 @@
 #include "main/code_02016094.h"
 #include "main/code_020218b4.h"
 #include "main/code_0205c43c.h"
+#include "main/code_0205c000.h"
 
 struct Unk02022610;
 s32 func_02022664(struct Unk02022610 *a0, s32 a1);
@@ -88,8 +89,6 @@ struct Unkov010_020d10d0Y {
     /* 06 */ u16 mUnk_06;
 };
 
-extern u8 data_020bd32c[];
-
 s32 func_ov010_020d10d0(struct Unkov010_020d10d0Z *a0) {
     void *v1;
 
@@ -132,7 +131,7 @@ s32 func_ov010_020d10d0(struct Unkov010_020d10d0Z *a0) {
     }
     if (a0->mUnk_10 == 5 && func_02022664((struct Unk02022610 *) ((u8 *) &data_020b61b0), 0) == 0) {
         if (a0->mUnk_2454 == 0x14) {
-            func_0205c4b0((Unk020bd32c *) data_020bd32c, 0, 6);
+            func_0205c4b0(&data_020bd32c, 0, 6);
         }
         return a0->mUnk_2454;
     }

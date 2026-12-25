@@ -2,9 +2,9 @@
 #include "code_02073cc4.h"
 #include "code_020793dc.h"
 #include "code_02079c48.h"
+#include "code_02075988.h"
+#include "code_02076170.h"
 
-extern u32 GXi_DmaId;
-extern struct Unk020761cc data_020c64dc[1];
 s32 func_020741a8(void);
 void func_02073bdc(s32 a0);
 

@@ -2,10 +2,10 @@
 #include "code_02079d64.h"
 #include "ov027/code_020d0e0c.h"
 #include "code_020d5334.h"
+#include "code_020d2f00.h"
 
 s32 func_ov027_020d536c(void);
 s32 func_ov027_020d6778(void);
-extern struct Unkov027_020d4a3cB data_ov027_020eaca8;
 s32 func_ov027_020d2cac(void);
 void func_ov027_020d3794(s32 a0);
 s32 func_ov027_020d4c34(s32 a0, u8 *a1, s32 a2);

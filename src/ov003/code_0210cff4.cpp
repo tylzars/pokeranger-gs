@@ -18,6 +18,8 @@
 #include "main/code_02003060.h"
 #include "code_02070dfc.h"
 #include "ov003/code_0210c32c.h"
+#include "ov003/code_02102428.h"
+#include "ov002/code_0211ccb8.h"
 
 const u8 data_ov003_0211982c[16] = {0xa6, 6, 0, 0, 0xa9, 6, 0, 0, 0xb1, 6, 0, 0, 0xb4, 6, 0, 0};
 
@@ -721,9 +723,7 @@ struct Unkov003_0210d70cZ {
 };
 
 typedef s32 (*FN)(...);
-extern u8 data_020bd508[];
 extern const u8 data_ov003_0211982c[];
-extern u8 data_ov003_02122df4[];
 
 struct El1d4_ {
     u8 pad_000[0x128];
@@ -755,10 +755,10 @@ void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003
     s32 v13;
     u8 sp10[12];
 
-    v1 = (*(u16 *) ((u8 *) data_020bd508 + 2) & 1) != 0;
+    v1 = (data_020bd508.mUnk_02 & 1) != 0;
     *(s32 *) ((u8 *) a0 + 0x890) = v1;
     func_ov003_0210a90c((struct Unkov003_0210a90cZ *) a0, (struct Unkov003_0211e4dc *) a2,
-                        *(s32 *) ((u8 *) data_ov003_0211982c + (*(u16 *) ((u8 *) data_020bd508 + 2) << 2)), -0x100, 5);
+                        *(s32 *) ((u8 *) data_ov003_0211982c + (data_020bd508.mUnk_02 << 2)), -0x100, 5);
     *(s32 *) ((u8 *) a0 + 0x1e8) = 0;
     func_ov003_0210c6e4((struct Unkov003_0210a16c *) a0, 0);
     *(s32 *) ((u8 *) a0 + 0x1d8) = (s32) a1;
@@ -769,7 +769,7 @@ void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003
     v3 = *(s32 *) ((u8 *) v2 + 0x2250);
     *(s32 *) ((u8 *) a0 + 0x894) = v3;
     if (v3 == 0) {
-        struct P2_ p = *(struct P2_ *) ((u8 *) data_020bd508 + 4);
+        struct P2_ p = *(struct P2_ *) &data_020bd508.mUnk_04;
         *(s32 *) ((u8 *) a0 + 0x280) = p.x * 0x2200 / 0x100 - 0x1100 << 0xc;
         *(s32 *) ((u8 *) a0 + 0x284) = 0;
         *(s32 *) ((u8 *) a0 + 0x288) = p.y * 0x1980 / 0xc0 - 0xcc0 << 0xc;
@@ -780,7 +780,7 @@ void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003
         *(s32 *) ((u8 *) a0 + 0x284) = 0;
         *(s32 *) ((u8 *) a0 + 0x288) = 0;
         func_ov003_0210b448((struct Unkov003_0210b448Y *) ((s32) a0 + 0x8b4), (struct Unkov003_02111e08B *) a0,
-                            (struct Unkov003_02122df4 *) data_ov003_02122df4);
+                            (struct Unkov003_02122df4 *) &data_ov003_02122df4);
         *(s32 *) ((u8 *) a0 + 0xa9c) |= 0x80000000;
     }
     func_ov003_0210b4e0((struct Unkov003_0210a90c *) ((s32) a0 + 0x8b4), 0x20);

@@ -7,19 +7,12 @@ void func_ov004_0226ecb8(s32 a0, s32 a1) {
     func_ov004_0226ee18(a0 + 0xc, a1);
 }
 
-struct Unk022b0178B {
-    /* 00 */ char *mUnk_00;
-    /* 04 */ char *mUnk_04;
-    /* 08 */ char *mUnk_08;
-    /* 0c */ char *mUnk_0c;
-};
-
 struct Unk022acbdb {
     u8 mUnk_00[24];
 };
 
-struct Unk022b0178B data_ov004_022b0178 = {"38g6zxjk20gvmv]6^=j&%vY1", "gwi'6&fs=0Nf~", "952uybjnpmu903bia@bk5m[-",
-                                           "%(egEr)ag(s&m"};
+struct Unk022b0178 data_ov004_022b0178 = {"38g6zxjk20gvmv]6^=j&%vY1", "gwi'6&fs=0Nf~", "952uybjnpmu903bia@bk5m[-",
+                                          "%(egEr)ag(s&m"};
 
 void func_ov004_0226ecc8(const u8 *a0, u8 *a1) {
     struct Unk022acbdb v1 = {{0x17, 0x14, 0x11, 0x0d, 0x0b, 6, 0x0f, 0x0e, 9, 0x15, 0x0c, 4,

@@ -2,8 +2,6 @@
 #include "code_02076f40.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-extern OSThreadSys data_020c6560;
-
 void func_0207781c(void) {
     OSThread *v1;
     OSThread *v2;

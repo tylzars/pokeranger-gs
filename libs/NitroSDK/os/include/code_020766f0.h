@@ -15,6 +15,21 @@ typedef void (*OSIrqFunction)(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
+extern OSIrqFunction SDK_AUTOLOAD_DTCM_START[];
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 void OS_WaitIrq(BOOL clear, OSIrqMask irqFlags);
 

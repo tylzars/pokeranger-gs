@@ -13,7 +13,7 @@
 s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
     s32 v0 = a0->mUnk_00;
     CCapturePokemon *v1 = a0->mUnk_04;
-    struct Unkov003_020d6144Y **v2 = data_ov003_0211e230;
+    struct Unkov003_020d6144Y **v2 = (struct Unkov003_020d6144Y **) data_ov003_0211e230;
     switch (v0) {
         case 0:
             return v1->func_ov003_020f6994();

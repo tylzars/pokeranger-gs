@@ -7,7 +7,6 @@ struct Unkov004_02297f74_2;
 struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
 void func_ov004_0229895c(u32 a0, TaskEntry *a1);
 
-extern MessageBox *gMessageBox;
 void AdvanceMessageBoxCloseWait(TaskEntry *taskEntry, void *arg);
 
 void AdvanceMessageBoxTimed(TaskEntry *task, void *arg) {

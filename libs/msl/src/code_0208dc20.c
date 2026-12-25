@@ -1,8 +1,8 @@
 #include "code_0208dc20.h"
 #include "code_02077ff0.h"
 #include "thread_sync_and_console_info.h"
+#include "code_02076f40.h"
 
-extern ThreadSystem OSi_ThreadInfo;
 u32 func_0208ddf8(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
 
 void func_0208dc1c(u8 *buffer, u32 *length);

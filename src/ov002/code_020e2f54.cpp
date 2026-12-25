@@ -580,7 +580,7 @@ void func_ov002_020e3700(s32 a0, struct Unkov002_020e3700 *a1) {
     s32 v5;
 
     v1 = data_020bd508.mUnk_02;
-    v2 = (struct Unk0203f478B_2 *) ((CFieldMapDataManage *) &data_020b7954)->func_0203f478(a1->mUnk_1f30);
+    v2 = (struct Unk0203f478B_2 *) data_020b7954.func_0203f478(a1->mUnk_1f30);
     v3 = v2->mUnk_20;
     v4 = v2->mUnk_1e;
     data_020bd508.mUnk_00 = 0;

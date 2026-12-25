@@ -3,7 +3,6 @@
 
 void func_0207b828(void);
 void RtcCommonCallback(int tag, u32 data, BOOL err);
-extern RTCWork gClockRequest;
 
 // Sets up the clock channel on the first call only.
 void RTC_Init(void) {

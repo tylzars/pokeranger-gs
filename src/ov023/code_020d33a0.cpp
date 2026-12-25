@@ -130,11 +130,10 @@ CWaterEnemyObjectManage::~CWaterEnemyObjectManage() {}
 
 void func_ov023_020d35a8(void) {}
 
-extern u8 data_020a29a4[];
 s32 func_0204f158(...);
 
 CWaterEnemyObject::CWaterEnemyObject() : mUnk_71c(0), mUnk_71e(0), mUnk_948(0), mUnk_956(0) {
-    func_0204f230(&mUnk_33c, *(s32 *) data_ov023_020d9460 + 0x1814, (struct Unk0204f230 *) this, 0, 0, 0x20000);
+    func_0204f230(&mUnk_33c, (s32) data_ov023_020d9460 + 0x1814, (struct Unk0204f230 *) this, 0, 0, 0x20000);
 }
 
 static inline s32 func_ov023_020d37d4_inline(s32 a0) {

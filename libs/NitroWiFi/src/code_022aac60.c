@@ -1,7 +1,6 @@
 #include "code_022aac60.h"
 #include "code_02079d64.h"
-
-extern WCMWork *gWcmWork;
+#include "code_022aad80.h"
 
 void WcmConfigure(WCMConfig *config, void (*notify)(WCMNotice *)) {
     u8 *bufferStart;

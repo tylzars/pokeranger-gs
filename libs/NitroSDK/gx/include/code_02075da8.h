@@ -30,3 +30,11 @@ void func_02075fb4(void);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unk02076130 gSubBgExtPaletteLoadBankMask;
+#ifdef __cplusplus
+}
+#endif

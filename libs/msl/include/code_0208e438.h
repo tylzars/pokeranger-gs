@@ -13,3 +13,11 @@ const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern const u16 data_020a1a6c[];
+#ifdef __cplusplus
+}
+#endif

@@ -17,3 +17,16 @@ u16 func_0206a700(struct Unk0206a700Y *a0, u16 a1, const struct Unk0206a700W *a2
 #ifdef __cplusplus
 }
 #endif
+
+struct Unk0206a700Z {
+    /* 00 */ u16 mUnk_00[4];
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unk0206a700Z data_0209c9c0[];
+extern struct Unk0206a700Z data_0209c9d8[];
+#ifdef __cplusplus
+}
+#endif

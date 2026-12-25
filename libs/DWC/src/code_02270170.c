@@ -4,13 +4,13 @@
 #include "ov004/nvram_new_wifi_info.h"
 #include "thread_sync_and_console_info.h"
 #include "wifi_id_and_backup_check.h"
+#include "code_0226fc98.h"
 
 extern char data_ov004_022b028c[12];
 s32 func_ov004_022705fc(void);
 extern char data_ov004_022b027c[];
 BOOL func_ov004_022756e0(DWCWiFiInfo *a0);
 s32 func_ov004_0227205c(struct Unkov004_02270170 *a0, s32 a1);
-extern struct Unkov004_02270170B data_ov004_022ef364;
 void func_ov004_02270a68(s32 a0);
 s32 func_ov004_02270060(s32 a0);
 void func_ov004_02271884(struct Unkov004_02270170 *a0);

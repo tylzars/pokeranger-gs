@@ -22,10 +22,10 @@ u8 data_020cf584[188];
 struct Unk020cf640 data_020cf640;
 
 void CTRDG_Init(void) {
-    if (data_020cf560.mUnk_08 != 0) {
+    if (data_020cf560.init != 0) {
         return;
     }
-    data_020cf560.mUnk_08 = 1;
+    data_020cf560.init = 1;
     CTRDGi_InitCommon();
     data_020cf560.mUnk_0c = 0;
     func_0207b828();
@@ -35,7 +35,7 @@ void CTRDG_Init(void) {
     func_0208c698();
     PXI_SetFifoRecvCallback(0xd, 0);
     PXI_SetFifoRecvCallback(0xd, (PXIFifoCallback) CTRDGi_PulledOutCallback);
-    data_020cf560.mUnk_18 = 0;
+    data_020cf560.cb = 0;
     CTRDGi_InitTaskThread((Unk0208c93c *) (&data_020cf640));
     PXI_SetFifoRecvCallback(0x11, (PXIFifoCallback) func_0208c928);
     CTRDG_Enable(0);

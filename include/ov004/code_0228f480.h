@@ -2,6 +2,7 @@
 
 #include "ov004/edit_keyboard_create.h"
 #include "types.h"
+#include "ov004/code_0228f5a4.h"
 
 // A BG2 screen map buffer with its task and an upload request flag.
 typedef struct Bg2ScrBuffer {

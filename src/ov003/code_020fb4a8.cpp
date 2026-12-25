@@ -35,6 +35,10 @@
 #include "main/code_0200e724.h"
 #include "ov003/code_020fc174.h"
 #include "main/code_0201c000.h"
+#include "main/code_0205f000.h"
+#include "ov003/code_020da4c8.h"
+#include "main/code_0206149c.h"
+#include "ov003/code_02107b10.h"
 
 void *func_0205f25c(void *a0, s32 a1);
 
@@ -1362,18 +1366,9 @@ struct Unkov003_020fbfa8X {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unkov003_020fbfa8W {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ u16 mUnk_10;
-};
-
-extern struct Unkov003_020fbfa8W data_020b797c;
 extern u8 data_020b7c78[];
-extern u8 data_020bd37c[];
-extern s32 data_ov003_0211e228;
 extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
-extern u8 data_ov003_0211e4dc[];
 
 void CCaptureCheckReleaseState::func_v0(CCaptureContext *p1) {
     struct Unkov003_020fbfa8Y *a0 = (struct Unkov003_020fbfa8Y *) this;
@@ -1386,19 +1381,19 @@ void CCaptureCheckReleaseState::func_v0(CCaptureContext *p1) {
     s32 v2;
     struct Unkov003_020fbfa8Z **v1;
 
-    a0->mUnk_14 = data_020b797c.mUnk_10;
+    a0->mUnk_14 = data_020b797c.mUnk_0c.mUnk_04;
     func_0205c4b0((Unk020bd32c *) ((u8 *) &data_020bd32c), 0, a0->mUnk_14);
     func_0205c4b0((Unk020bd32c *) ((u8 *) &data_020bd32c), 1, -0x100);
     func_0205c4b0((Unk020bd32c *) ((u8 *) &data_020bd32c), 2, 3);
     func_ov003_020d5c00((struct Unkov003_0211e524 *) a1->mUnk_08, 5);
-    func_ov003_020f833c((struct Unkov003_0211e228 *) data_ov003_0211e228);
+    func_ov003_020f833c(data_ov003_0211e228);
     func_0200e588((struct Unk0200e724Z *) data_ov003_0211e46c);
     func_0200e588((struct Unk0200e724Z *) data_ov003_0211e4a4);
     v1 = &a0->mUnk_1c;
     ((UnkVirtuals *) v1)->func_v3(2);
     a0->mUnk_30 = (s32) func_02012934((struct Unk02012934B *) &a0->mUnk_1c, 0, 1);
     a0->mUnk_38 = (s32) func_02041f5c((s32) data_020b7c78, (s32) (u16) a0->mUnk_14);
-    a0->mUnk_3c = (s32) func_0205f25c((void *) data_020bd37c, (u16) a0->mUnk_14);
+    a0->mUnk_3c = (s32) func_0205f25c(&data_020bd37c, (u16) a0->mUnk_14);
     v2 = a0->mUnk_38;
     v3 = 0x4c;
     v4 = 0;
@@ -1411,7 +1406,7 @@ void CCaptureCheckReleaseState::func_v0(CCaptureContext *p1) {
         v4++;
         v5++;
     } while (v4 < 4);
-    v6 = data_ov003_0211e4dc;
+    v6 = &data_ov003_0211e4dc;
     v7 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) v6, *(u16 *) ((u8 *) v2 + 0xc) + 0x6b7, -1, v3);
     if (v7 != 0) {
         func_0200e920((struct Unk0200e724Z *) v6, (struct Unk0200e61cZ *) v7);

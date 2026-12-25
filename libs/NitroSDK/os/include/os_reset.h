@@ -22,3 +22,11 @@ void ResetFifoReceive(int tag, u32 data, BOOL err);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unk02078f40 sResetState;
+#ifdef __cplusplus
+}
+#endif

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ov027/code_020d0e0c.h"
+#include "code_020d1004.h"
 
 struct Unkov027_020d0e0cZ {
     /* 00 */ s32 (*mUnk_00)();
@@ -10,18 +11,8 @@ struct Unkov027_020d0e0cY {
     /* 00 */ struct Unkov027_020d0e0cZ mUnk_00[1];
 };
 
-struct Unkov027_020d0e0cX {
-    /* 00 */ struct Unkov027_020d0e0cY *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-extern struct Unkov027_020d0e0cX *data_ov027_020eac8c;
 s32 func_ov027_020d5480();
 
-s32 func_ov027_020d1004();
-s32 func_ov027_020d107c();
-s32 func_ov027_020d10c0();
 s32 func_ov027_020d1240();
 s32 func_ov027_020d1248();
 s32 func_ov027_020d1264();
@@ -57,9 +48,9 @@ struct Unkov027_020e9e80 data_ov027_020e9e80[21] = {{0, func_ov027_020d0fec, 0},
                                                     {func_ov027_020d5238, func_ov027_020d0ff4, 0},
                                                     {func_ov027_020d5270, func_ov027_020d0ff4, 0},
                                                     {func_ov027_020d52a8, func_ov027_020d0ff4, 0},
-                                                    {func_ov027_020d1004, func_ov027_020d0fec, 0},
-                                                    {func_ov027_020d107c, func_ov027_020d0fec, 0},
-                                                    {func_ov027_020d10c0, func_ov027_020d0fec, 0},
+                                                    {(s32(*)()) func_ov027_020d1004, func_ov027_020d0fec, 0},
+                                                    {(s32(*)()) func_ov027_020d107c, func_ov027_020d0fec, 0},
+                                                    {(s32(*)()) func_ov027_020d10c0, func_ov027_020d0fec, 0},
                                                     {func_ov027_020d5550, func_ov027_020d0ff4, 0},
                                                     {func_ov027_020d561c, func_ov027_020d0ff4, 0},
                                                     {func_ov027_020d55fc, func_ov027_020d0ffc, 0},
@@ -68,8 +59,8 @@ struct Unkov027_020e9e80 data_ov027_020e9e80[21] = {{0, func_ov027_020d0fec, 0},
 
 void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3) {
     s32 (*v1)();
-    struct Unkov027_020d0e0cX *v2;
-    struct Unkov027_020d0e0cX *v3;
+    struct Unkov027_020d0ddc *v2;
+    struct Unkov027_020d0ddc *v3;
 
     if (a1 < 0x16) {
         v1 = data_ov027_020e9e80[a1].mUnk_00;
@@ -79,7 +70,7 @@ void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3) {
             func_ov027_020d5480();
             return;
         }
-        v1 = v2->mUnk_00->mUnk_00[a1 - 0x16].mUnk_00;
+        v1 = (s32(*)()) v2->mUnk_00[a1 - 0x16].mUnk_00;
     }
     if (v1 == 0) {
         return;

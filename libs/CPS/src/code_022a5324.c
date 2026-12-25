@@ -1,9 +1,8 @@
 #include "code_022a5324.h"
 #include "code_020778f0.h"
+#include "code_02076f40.h"
 
 s32 func_020909b8(const char *a0, const char *a1);
-extern OSThreadInfo OSi_ThreadInfo;
-extern struct Unk022a6084 data_ov004_022b306c;
 
 void func_ov004_022a5324(u32 a0) {
     data_ov004_022b306c.mUnk_04 = a0;

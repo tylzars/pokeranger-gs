@@ -8,6 +8,7 @@
 #include "main/code_0203e6e4.h"
 #include "main/code_02051c24.h"
 #include "ov002/code_020d2f50_types.h"
+#include "ov002/code_020d6408.h"
 
 struct Unk0200d1d4_26;
 struct Unkov002_020d3568;
@@ -661,7 +662,6 @@ extern Unk020c20cc data_ov002_02125d3c[78];
 extern Unk020c20cc data_ov002_02125e74[90];
 extern Unk020c20cc data_ov002_02125fdc[57];
 extern Unk020c20cc data_ov002_021260c0[8];
-extern CFieldContext *data_ov002_021260e0;
 
 void func_ov002_020d3758(void);
 void func_ov002_020d3778(s32 a0, s32 (*a1)(...));

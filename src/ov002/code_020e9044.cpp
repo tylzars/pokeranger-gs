@@ -869,10 +869,8 @@ void func_ov002_020e9044(s32 a0, struct Unkov002_020da430 *a1, struct Unkov002_0
     func_0205c4b0((&data_020bd32c), 1, 0);
     a1->mUnk_1f48->mUnk_18 = 1;
     func_ov002_021068a8((CFieldUpper *) a1->mUnk_1f48, 3, 1, 1, 0);
-    func_0205daf4(
-        (&data_020bd32c),
-        ((struct Unkov002_02117438_5 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), (u16) a2->mUnk_85c))->mUnk_2e,
-        1, 0);
+    func_0205daf4((&data_020bd32c),
+                  ((struct Unkov002_02117438_5 *) func_0205f25c(&data_020bd37c, (u16) a2->mUnk_85c))->mUnk_2e, 1, 0);
     func_ov002_020f7764((struct Unkov002_020f7764Z *) a2, 0x21f, 0xb4);
     ((UnkStruct_020b617c *) ((struct Unk020b617c_13 *) &data_020b617c))->func_0202208c(4);
     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) ((struct Unkov002_021298b0_2 *) &data_ov002_021298b0),
@@ -1056,7 +1054,7 @@ struct Unkov002_020e946cU {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: frame, pool, regs, order: 108 words differ (first +0x8)
+// non-matching: frame, pool, regs, order
 void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946cX *a1, s32 a2) {
     struct Unkov002_020e946cZ *v1;
     s32 v2;
@@ -1277,7 +1275,7 @@ void func_ov002_020e986c(s32 a0, struct Unk020b617c_13 *a1, s32 a2) {
     ((UnkVirtuals *) a1)->func_v5(a2, 0);
 }
 
-// non-matching: regs, sched: 6 words differ (first +0x20)
+// non-matching: regs, sched
 void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, struct Unk020b617c_13 *a1, struct Unkov002_020e98a4_15 *a2,
                          struct Unkov002_020e98a4_15 *a3) {
     s32 v1;

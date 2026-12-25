@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov008/code_020d0390.h"
 
 struct Unkov008_020d3024;
 class CBrowserScene;
@@ -35,8 +36,6 @@ struct Unkov008_020d3d0cZ {
     /* 24 */ s32 pad_24[2];
     /* 2c */ u8 mUnk_2c[0x4];
 };
-
-extern u8 data_ov008_020d4440[];
 
 void func_ov008_020d2a84(CBrowserScene *a0, s32 a1);
 void func_ov008_020d2b4c(CBrowserScene *a0, s32 a1);

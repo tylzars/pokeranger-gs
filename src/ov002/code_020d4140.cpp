@@ -13,7 +13,7 @@
 
 void CFieldContext::func_v2(struct Unk020d6408G *a) {
     Unk020bd32c *m;
-    struct CFieldActorManage *p;
+    CActorManage *p;
     struct Unk02010668 *k;
     struct CPlayerGauge *q;
     CBinaryFileLoadManage *n;

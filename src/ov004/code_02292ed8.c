@@ -1,4 +1,6 @@
 #include "ov004/code_02292ed8.h"
+#include "ov004/code_02281d94_ov004.h"
+#include "ov004/code_02292d70.h"
 #include "types.h"
 #include "code_02087454.h"
 #include "code_02088830.h"
@@ -128,24 +130,6 @@ struct Unkov027_020eaa60_4 {
     /* 261e */ u8 pad_261e[0x2];
 };
 
-struct Unkov004_022f1aa0_2 {
-    /* 00000 */ u16 mUnk_00;
-    /* 00002 */ u16 mUnk_02;
-    /* 00004 */ u16 mUnk_04;
-    /* 00006 */ u16 mUnk_06;
-    /* 00008 */ u16 mUnk_08;
-    /* 0000a */ u16 mUnk_0a;
-    /* 0000c */ u16 mUnk_0c;
-    /* 0000e */ struct Unkov004_02293480B_2 mUnk_0e[1];
-    /* 0002c */ struct Unkov004_02292ed8B mUnk_2c;
-    /* 0002d */ u8 pad_2d[0x1b113];
-    /* 1b140 */ s32 mUnk_1b140;
-    /* 1b144 */ struct Unkov004_02292ed8B *mUnk_1b144;
-    /* 1b148 */ u8 pad_1b148[0x18];
-    /* 1b160 */ struct Unkov027_020eaa60_4 mUnk_1b160;
-};
-
-extern struct Unkov004_022f1aa0_2 *data_ov004_022f1aa0;
 s32 MB_CommResponseRequest();
 s32 OS_DisableInterrupts();
 s32 OS_RestoreInterrupts();

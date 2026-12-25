@@ -187,9 +187,8 @@ void func_ov003_020d6b74(CCaptureUpperNormalScreen *a0) {
         if (v3 != 0xffff) {
             ((s32(*)(...)) func_02016750)(
                 a0->mUnk_08, 1, v1->mUnk_18,
-                (s32) func_0200918c(
-                    (void *) v4, (struct Unk02026704Y *) 0x100010c,
-                    ((struct Unkov002_02117438_2 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), v3))->mUnk_2e),
+                (s32) func_0200918c((void *) v4, (struct Unk02026704Y *) 0x100010c,
+                                    ((struct Unkov002_02117438_2 *) func_0205f25c(&data_020bd37c, v3))->mUnk_2e),
                 0x20, 1, 1, 1, 1);
         }
         v1++;
@@ -246,7 +245,7 @@ void func_ov003_020d6c44(struct Unkov003_020d6c44W *a0) {
     do {
         v2 = a0->mUnk_24c0[v1];
         if (v2 != 0xffff) {
-            v3 = ((struct Unkov003_020d6c44V * (*) (...)) func_0205f25c)(((u8 *) &data_020bd37c), v2)->mUnk_3c * 0x4;
+            v3 = ((struct Unkov003_020d6c44V * (*) (...)) func_0205f25c)(&data_020bd37c, v2)->mUnk_3c * 0x4;
             v4 = *(struct Unkov003_020d6c44Z **) ((u8 *) a0 + (v1 << 2) + 0x2440);
             v5 = v3 + 0xe7b;
             v6 = v3 + 0x27c;
@@ -262,7 +261,7 @@ void func_ov003_020d6c44(struct Unkov003_020d6c44W *a0) {
     do {
         v8 = a0->mUnk_24c0[v7];
         if (v8 != 0xffff) {
-            ((struct Unkov003_020d6c44V * (*) (...)) func_0205f25c)(((u8 *) &data_020bd37c), v8);
+            ((struct Unkov003_020d6c44V * (*) (...)) func_0205f25c)(&data_020bd37c, v8);
             v9 = a0->mUnk_24c8[v7] << 2;
             v10 = *(struct Unkov003_020d6c44Y **) ((u8 *) a0 + (v7 << 2) + 0x2450);
             v11 = v9 + 2;

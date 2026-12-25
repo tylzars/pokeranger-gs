@@ -4,6 +4,8 @@
 #include "tcp_ip_stack.h"
 #include "code_022a2ae4.h"
 #include "code_022a1e4c.h"
+#include "code_022a4f1c.h"
+#include "code_022a0ae8.h"
 
 struct Unkov004_022f2d06_6 {
     /* 00 */ u16 mUnk_00;
@@ -26,72 +28,12 @@ struct Unkov004_022a24f4 {
     /* 12 */ u16 mUnk_12;
 };
 
-struct Unkov004_022f2c7c {
-    /* 000 */ u8 mUnk_00;
-    /* 001 */ u8 mUnk_01;
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ u16 mUnk_06;
-    /* 008 */ u16 mUnk_08;
-    /* 00a */ u8 pad_0a[0x2];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 *(*mUnk_14)(u32 size);
-    /* 018 */ s32 (*mUnk_18)();
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u32 mUnk_20;
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ u32 mUnk_30;
-    /* 034 */ u32 mUnk_34;
-    /* 038 */ u32 mUnk_38;
-    /* 03c */ s32 (*mUnk_3c)();
-    /* 040 */ void (*mUnk_40)(void *block);
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 (*mUnk_48)();
-    /* 04c */ u32 mUnk_4c;
-    /* 050 */ u32 mUnk_50;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ u32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s64 mUnk_68;
-    /* 070 */ s64 mUnk_70;
-    /* 078 */ s64 mUnk_78;
-    /* 080 */ u8 pad_80[0x9c];
-    /* 11c */ s32 mUnk_11c;
-    /* 120 */ void *mUnk_120;
-    /* 124 */ u8 pad_124[0x4];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ void *mUnk_12c;
-    /* 130 */ u8 pad_130[0x30];
-    /* 160 */ s32 mUnk_160;
-};
-
-struct Unkov004_022f2fa4 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c[8];
-    /* 1c */ u16 mUnk_1c[8];
-    /* 2c */ u32 mUnk_2c;
-    /* 30 */ u8 *mUnk_30;
-    /* 34 */ u8 *mUnk_34;
-};
-
 struct Unkov004_022a2e10Z {
     /* 00 */ u8 pad_00[0xe];
     /* 0e */ struct Unkov004_022a24f4 mUnk_0e;
 };
 
-extern struct Unkov004_022f2fa4 data_ov004_022f2fa4[];
-extern struct Unkov004_022f2c7c gSendFailed;
-
-// non-matching: order: the address of gSendFailed is loaded before the slot count is cleared (3 words, first +0x190)
+// non-matching: order
 IpHeader *func_ov004_022a2e10(IpHeader *a0, u32 *a1) {
     u16 v11;
     u32 v5;

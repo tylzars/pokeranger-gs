@@ -389,7 +389,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
         BOOL d;
         u8 *p = (u8 *) &data_020b874c.mUnk_cb8[0].mUnk_08.mUnk_08;
         for (s32 i = 0; i < 4; i++, p += sizeof(struct Unk020b9404)) {
-            if (data_ov003_0211e230[i]->mUnk_159 == 1) {
+            if (((struct Unkov003_020d6144Y *) data_ov003_0211e230->mUnk_00[i])->mUnk_159 == 1) {
                 u8 b[16];
                 u8 c = (u8) a->mUnk_38[a->mUnk_40];
 
@@ -520,8 +520,6 @@ s32 func_ov003_020ff4a0(s32 a0) {
 }
 
 typedef s32 (*FN)(...);
-extern u8 data_020b87b0[];
-extern u8 data_020b8824[];
 s32 func_020441a8(...);
 s32 func_0205a868(...);
 

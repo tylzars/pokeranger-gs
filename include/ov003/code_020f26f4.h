@@ -3,6 +3,7 @@
 #include "ov003/code_020edb9c.h"
 #include "types.h"
 #include "ov003/code_020d00c0_ov003.h"
+#include "ov003/code_020d25ac.h"
 
 union Unkov003_020f26f4 {
     struct {
@@ -23,7 +24,5 @@ struct Unkov003_020f26f4C {
     /* 30 */ u8 pad_30[0xe];
     /* 3e */ u8 mUnk_3e;
 };
-
-extern CCaptureContext *data_ov003_0211e224;
 
 s32 func_ov003_020f3c0c(struct Unk02012f04B *a0);

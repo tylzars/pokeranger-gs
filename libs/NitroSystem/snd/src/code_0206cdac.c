@@ -1,7 +1,7 @@
 #include "code_0206cdac.h"
+#include "code_0206cb98.h"
 
 extern NNSFndList sFreeList;
-extern NNSFndList sPrioList;
 void NNS_FndInitList(NNSFndList *list, u16 offset);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 extern NNSSndPlayer sPlayer[32];

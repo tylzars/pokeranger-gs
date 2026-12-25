@@ -1,9 +1,9 @@
 #include "code_02090f90.h"
+#include "code_022705fc.h"
 
 int func_020906a0(void *context, int character, int operation);
 u32 func_02090ba8(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
-              int *negative, int *overflow);
-extern int gLibErrorCode;
+                  int *negative, int *overflow);
 
 long strtol(const char *string, const char **end, int base) {
     int usedCount;

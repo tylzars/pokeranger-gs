@@ -1,7 +1,6 @@
 #include "code_02077aa0.h"
 
 OSIntrMode OS_DisableInterrupts(void);
-extern OSThreadSys data_020c6560;
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
 // Raises the scheduler disable count and returns its previous value.

@@ -58,7 +58,8 @@ public:
 
     /* 04 */ void *mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x20];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10[0x1c];
 };
 
 struct Unkov028_020d5a4c {

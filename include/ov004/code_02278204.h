@@ -101,7 +101,6 @@ struct Unkov004_022b1830 {
     /* 3 */ u8 pad_03[0x1];
 };
 
-extern s32 CPSMyIp;
 extern u8 data_ov004_022b17b8[];
 extern struct Unkov004_022b17c4 data_ov004_022b17c4;
 extern struct Unkov004_022b1830 data_ov004_022b1830[12];

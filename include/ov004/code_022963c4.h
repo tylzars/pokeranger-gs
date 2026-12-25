@@ -15,6 +15,8 @@ typedef struct NceImage {
 extern "C" {
 #endif
 
+extern NceImage *gNceFiles[2];
+
 void GetOamRangeEntryPosition(OamRange *range, int index, s32 *xPos, s32 *yPos);
 void LoadNceFile(u32 slot, const u8 *path);
 void FreeNceFile(u32 slot);

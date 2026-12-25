@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_022aac50.h"
+#include "code_022aad80.h"
 
 struct Unkov004_022aaf18_3 {
     /* 000 */ u8 pad_00[0x140];
@@ -74,8 +75,6 @@ struct Unkov004_022f464c_3 {
     /* 22f8 */ u16 mUnk_22f8;
 };
 
-extern struct Unkov004_022f464c_3 *gWcmWork;
-
-struct Unkov004_022f464c_3 *func_ov004_022aac50(void) {
+WCMWork *func_ov004_022aac50(void) {
     return gWcmWork;
 }

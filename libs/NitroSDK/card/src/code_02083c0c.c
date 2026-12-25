@@ -1,7 +1,8 @@
 #include "code_02083c0c.h"
+#include "code_02076f40.h"
+#include "code_02083370.h"
 
 s32 func_020842f4(void);
-extern CARDiCommon gAccessState;
 void CARD_InitPulledOutCallback(void);
 extern u8 data_020c8cc0[0x20];
 void CARDi_InitCommon(void);
@@ -13,7 +14,6 @@ void func_020832fc(void);
 OSIntrMode OS_DisableInterrupts(void);
 void OS_SleepThread(OSThreadQueue *queue);
 extern CARDRomStat data_020c8ce0 __attribute__((aligned(32)));
-extern OSThreadInfo OSi_ThreadInfo;
 void OS_WakeupThreadDirect(OSThread *thread);
 void CARDi_CheckPulledOutCore(u32 id);
 void OS_WakeupThread(OSThreadQueue *queue);

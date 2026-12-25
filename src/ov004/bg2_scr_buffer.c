@@ -5,17 +5,16 @@
 #include "code_020757a8.h"
 #include "types.h"
 #include "mi_memory.h"
-
-extern struct Bg2ScrBuffer *gBg2ScrBuffer;
+#include "ov004/code_0228f5a4.h"
 
 void RequestBg2ScrUpload(void) {
-    gBg2ScrBuffer->mUploadRequested = 1;
+    gBg2ScrBuffer.mUnk_00->mUploadRequested = 1;
 }
 
 void CopyBg2ScrBufferRect(const void *source, int destOffset, int width, int rowCount) {
     u8 *dest;
     int row;
-    dest = gBg2ScrBuffer->mScr + destOffset * 2;
+    dest = gBg2ScrBuffer.mUnk_00->mScr + destOffset * 2;
     row = 0;
     if (rowCount > 0) {
         do {
@@ -28,9 +27,9 @@ void CopyBg2ScrBufferRect(const void *source, int destOffset, int width, int row
 }
 
 void AdvanceBg2ScrUpload(TaskEntry *task, void *arg) {
-    if (gBg2ScrBuffer->mUploadRequested != 0) {
-        DC_FlushRange(gBg2ScrBuffer->mScr, (0x00000600u));
-        func_02075928(gBg2ScrBuffer->mScr, 0, (0x00000600u));
-        gBg2ScrBuffer->mUploadRequested = 0;
+    if (gBg2ScrBuffer.mUnk_00->mUploadRequested != 0) {
+        DC_FlushRange(gBg2ScrBuffer.mUnk_00->mScr, (0x00000600u));
+        func_02075928(gBg2ScrBuffer.mUnk_00->mScr, 0, (0x00000600u));
+        gBg2ScrBuffer.mUnk_00->mUploadRequested = 0;
     }
 }

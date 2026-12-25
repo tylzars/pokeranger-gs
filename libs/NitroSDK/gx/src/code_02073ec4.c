@@ -1,7 +1,6 @@
 #include "code_02073ec4.h"
 #include "vram_bank_display_setup.h"
-
-extern VramBankMasks gVramBankMasks;
+#include "vram_bank_assign_reset_and_disable.h"
 
 void GX_SetBankForSubBG(s32 subBg) {
     gVramBankMasks.mLcdc = ~subBg & (gVramBankMasks.mLcdc | gVramBankMasks.mSubBg);

@@ -156,20 +156,9 @@ struct Unkov004_02281cccB_7 {
     /* 11 */ u8 pad_11[0x3];
 };
 
-struct Unk020bd52c_6 {
-    /* 0000 */ u32 mUnk_00;
-    /* 0004 */ u8 mUnk_04;
-    /* 0005 */ u8 pad_05[0x1b];
-    /* 0020 */ struct Unkov004_02281cccB_7 mUnk_20;
-    /* 0034 */ u8 pad_34[0x3fcc];
-    /* 4000 */ u16 mUnk_4000;
-    /* 4002 */ u8 pad_4002[0x2];
-    /* 4004 */ void *mUnk_4004;
-};
-
 extern s8 data_020b99b6;
 
-// non-matching: regs: 6 words differ (first +0x24)
+// non-matching: regs
 void func_ov026_020dc144(struct Unkov026_020dbe04 *a0) {
     u8 *gd32c = (u8 *) &data_020bd32c;
     s32 v1;
@@ -185,7 +174,7 @@ void func_ov026_020dc144(struct Unkov026_020dbe04 *a0) {
     do {
         v3 = 0;
         if (v1 == 0x18) {
-            func_020629b8((struct Unk02062904 *) ((struct Unk020bd52c_6 *) &data_020bd52c));
+            func_020629b8((&data_020bd52c));
             v3 = data_020b99b6 == 1;
         } else if (func_0205e1b0((Unk020bd32c *) (gd32c), v1) != 0) {
             v3 = 1;

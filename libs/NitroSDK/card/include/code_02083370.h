@@ -27,10 +27,13 @@ typedef struct CardCommandArg {
     /* 3c */ u32 mUnk_3c;
     /* 40 */ u32 mUnk_40;
     /* 44 */ u32 mUnk_44;
-    /* 48 */ u8 mUnk_48;
-    /* 49 */ u8 pad_49[0x3];
+    /* 48 */ u32 mUnk_48;
     /* 4c */ u32 mUnk_4c;
-    /* 50 */ u8 pad_50[0x10];
+    /* 50 */ u32 mUnk_50;
+    /* 54 */ u8 mUnk_54;
+    /* 55 */ u8 pad_55[0x3];
+    /* 58 */ u32 mUnk_58;
+    /* 5c */ u8 pad_5c[0x4];
 } CardCommandArg;
 
 typedef struct CARDiCommon {
@@ -60,15 +63,15 @@ typedef struct CARDiCommon {
     /* 120 */ u8 mBackupCachePageBuf[0x100];
 } CARDiCommon;
 
-typedef enum CARDResult {
-    BACKUP_RESULT_SUCCESS = 0
-} CARDResult;
+typedef enum CARDResult { BACKUP_RESULT_SUCCESS = 0 } CARDResult;
 
 #define ACCESS_FLAG_BUSY 0x4
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern CARDiCommon gAccessState;
 
 int CARDi_TryWaitAsync(void);
 CARDResult CARD_GetResultCode(void);

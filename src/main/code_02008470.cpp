@@ -15,6 +15,7 @@
 #include "main/code_020023ac.h"
 #include "main/code_0200148c.h"
 #include "main/code_02009000.h"
+#include "main/code_02001000.h"
 
 struct Unk02008470 {
     /* 00 */ u8 pad_00[0x74];
@@ -481,33 +482,8 @@ s32 func_02008b64(struct Unk02007b08_7 *a0) {
     return 1;
 }
 
-struct Unk020aa19c {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ u16 mUnk_06;
-    /* 008 */ u16 mUnk_08;
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ u8 mUnk_0c;
-    /* 00d */ u8 mUnk_0d;
-    /* 00e */ u8 mUnk_0e;
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ u16 mUnk_10;
-    /* 012 */ u16 mUnk_12;
-    /* 014 */ u16 mUnk_14;
-    /* 016 */ u8 mUnk_16;
-    /* 017 */ u8 mUnk_17;
-    /* 018 */ u8 pad_18[0x7a];
-    /* 092 */ u8 mUnk_92;
-    /* 093 */ u8 pad_93[0x1];
-    /* 094 */ void *mUnk_94;
-    /* 098 */ u8 pad_98[0x8c];
-    /* 124 */ s32 mUnk_124;
-};
-
-extern struct Unk020aa19c data_020aa19c;
-
 s32 func_02008bc4(void) {
-    struct Unk020aa19c *gp = &data_020aa19c;
+    UnkStruct_02001d9c *gp = &data_020aa19c;
     UnkStruct_020aa0f4 *v1 = &data_020aa0f4;
 
     if ((u16) (v1->mUnk_06 & 1) || (u16) (v1->mUnk_06 & 0x200) || (u16) (v1->mUnk_06 & 2) || gp->mUnk_0c) {
@@ -517,7 +493,7 @@ s32 func_02008bc4(void) {
 }
 
 s32 func_02008c24(void) {
-    struct Unk020aa19c *gp = &data_020aa19c;
+    UnkStruct_02001d9c *gp = &data_020aa19c;
     UnkStruct_020aa0f4 *v1 = &data_020aa0f4;
 
     if ((u16) (v1->mUnk_04 & 1) || (u16) (v1->mUnk_04 & 0x200) || (u16) (v1->mUnk_04 & 2) || gp->mUnk_0d) {

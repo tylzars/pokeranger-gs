@@ -2,8 +2,7 @@
 #include "code_020776b4.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "thread_sync_and_console_info_7.h"
-
-extern ThreadSystem OSi_ThreadInfo;
+#include "code_02076f40.h"
 
 // Takes the mutex for the current thread, or raises OSMutex.mLockCount when it already holds it. Another holder makes
 // the thread sleep on OSMutex.mQueue until the mutex is free.

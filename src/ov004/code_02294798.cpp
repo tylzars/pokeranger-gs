@@ -18,10 +18,10 @@ u8 data_ov004_022b2be4[48] = "DWCi_MOV_WH_StepDataSharing - Warning No Child\n";
 u8 data_ov004_022b2c14[52] = "DWCi_MOV_WH_StepDataSharing - Warning No DataSet\n";
 
 BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2) {
-    s32 (*v1)(...);
-    s32 (*v2)(...);
+    WhPrintFunction v1;
+    WhPrintFunction v2;
     s32 v3;
-    s32 (*v4)(...);
+    WhPrintFunction v4;
 
     if (gWhPrintFunction.mUnk_04->mUnk_40 != 1) {
         func_020793c0();
@@ -34,11 +34,11 @@ BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2) {
     gWhPrintFunction.mUnk_04->mUnk_12a0 = 0xe0;
     v1 = gWhPrintFunction.mUnk_00;
     if (v1 != 0) {
-        v1(0x8000000, data_ov004_022b2b68, gWhPrintFunction.mUnk_04->mUnk_12a4);
+        v1(0x8000000, (const char *) data_ov004_022b2b68, gWhPrintFunction.mUnk_04->mUnk_12a4);
     }
     v2 = gWhPrintFunction.mUnk_00;
     if (v2 != 0) {
-        v2(0x8000000, data_ov004_022b2b80, gWhPrintFunction.mUnk_04->mUnk_12a0);
+        v2(0x8000000, (const char *) data_ov004_022b2b80, gWhPrintFunction.mUnk_04->mUnk_12a0);
     }
     gWhPrintFunction.mUnk_04->mUnk_44 = a0;
     SetWhState(3);
@@ -61,7 +61,7 @@ BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2) {
     }
     v4 = gWhPrintFunction.mUnk_00;
     if (v4 != 0) {
-        v4(0x8000000, data_ov004_022b2bc8, a0);
+        v4(0x8000000, (const char *) data_ov004_022b2bc8, a0);
     }
     return 0;
 }
@@ -84,16 +84,16 @@ BOOL func_ov004_0229494c(void *a0) {
     v1 = gWhPrintFunction.mUnk_04;
     v2 = WM_StepDataSharing(&v1->mUnk_13e0, a0, &v1->mUnk_1c00);
     if (v2 == 7) {
-        s32 (*v3)(...) = gWhPrintFunction.mUnk_00;
+        WhPrintFunction v3 = gWhPrintFunction.mUnk_00;
         if (v3 != 0) {
-            v3(0x8000000, data_ov004_022b2be4);
+            v3(0x8000000, (const char *) data_ov004_022b2be4);
         }
         return 0;
     }
     if (v2 == 5) {
-        s32 (*v3)(...) = gWhPrintFunction.mUnk_00;
+        WhPrintFunction v3 = gWhPrintFunction.mUnk_00;
         if (v3 != 0) {
-            v3(0x8000000, data_ov004_022b2c14);
+            v3(0x8000000, (const char *) data_ov004_022b2c14);
         }
         SetWhErrorCode(v2);
         return 0;

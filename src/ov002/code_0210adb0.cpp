@@ -11,6 +11,7 @@
 #include "ov002/code_020d2f50.h"
 #include "code_02094ec4.h"
 #include "code_02079c48.h"
+#include "ov002/code_020d6408.h"
 
 struct Unkov002_0210adb0P {
     void func_ov002_0210adb0_inline(s32 a, s32 b) {
@@ -61,7 +62,6 @@ struct Unkov002_0210adb0R {
     /* 2 */ u16 mUnk_02;
 };
 
-extern CFieldContext *data_ov002_021260e0;
 extern s32 data_ov002_0212c264;
 struct Unkov002_0210ea5cZ data_ov002_0212c268[32];
 void *operator new(unsigned long a);
@@ -69,9 +69,7 @@ void func_020226a8(void);
 
 s32 data_ov002_0212c264;
 
-// non-matching: size, frame: str [r6, #8] before add r0, r6, #12 vs behind it (+0x254, constructor of mUnk_21e0)
-// (0 words with mUnk_08 and mUnk_0c of UnkStruct_020f6224 in a struct with its own constructor, but then
-// UnkStruct_ov002_021208d0::func_v10 of code_020d1cec.cpp, the same inlined constructor, loses its match)
+// non-matching: size, frame
 void CCommuField::func_v10() {
     CFieldContext *d = new CCommuContext();
     d->func_ov002_020d3f9c();

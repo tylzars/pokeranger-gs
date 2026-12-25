@@ -1,13 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "code_02275ab8.h"
 #include "code_02068e10.h"
 #include "internet_connection.h"
 #include "code_022736a4.h"
 #include "code_02275a28.h"
 
 struct Unkov004_02275b58;
-struct Unkov004_022ef470;
 struct Unkov004_022ef47c;
 struct Unkov004_022f2a20;
 
@@ -23,11 +23,6 @@ struct Unkov004_02275b58 {
     /* 14 */ u8 mUnk_14[0x4];
 };
 
-struct Unkov004_022ef470 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unkov004_02275b58 *mUnk_04;
-};
-
 struct Unkov004_022ef47c {
     /* 000 */ s32 (*mUnk_00)(...);
     /* 004 */ s32 (*mUnk_04)(...);
@@ -40,11 +35,7 @@ struct Unkov004_022ef47c {
     /* 9c0 */ OSThread mUnk_9c0;
 };
 
-extern u8 data_ov004_022b1710[];
-extern u8 data_ov004_022b1738[];
-extern u8 data_ov004_022b175c[];
 extern u8 data_ov004_022b177c[];
-extern struct Unkov004_022ef470 data_ov004_022ef470;
 s32 func_ov004_0226c4f4(void);
 s32 func_ov004_0226c524(u8 *a0);
 s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);

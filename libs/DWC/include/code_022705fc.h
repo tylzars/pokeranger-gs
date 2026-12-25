@@ -12,6 +12,8 @@
 extern "C" {
 #endif
 
+extern int gLibErrorCode;
+
 s32 func_ov004_022705fc(void);
 s32 func_ov004_022708c4(struct Unkov004_02270170 *a0, char *a1, u16 *a2);
 void func_ov004_02270a68(s32 a0);

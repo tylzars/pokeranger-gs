@@ -61,7 +61,18 @@ extern Unk020c20cc data_ov003_0211c9c8[241];
 extern u8 data_ov003_0211e4a4[];
 extern struct Unk01ff8050B *data_ov003_0211e524;
 extern void *data_ov003_0211e658[];
-extern s32 data_ov003_02122160;
+struct Unkov003_020f360cY {
+    /* 00 */ s32 pad_00[1];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 pad_08[4092];
+};
+
+struct Unkov003_020f360cU {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ struct Unkov003_020f360cY *mUnk_04;
+};
+
+extern struct Unkov003_020f360cU data_ov003_02122160;
 extern void *data_ov003_02122164;
 
 void func_ov003_020d18d8(struct Unkov003_020d18d8Z *a0, s32 a1);

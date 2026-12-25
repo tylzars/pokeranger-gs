@@ -1,7 +1,7 @@
 #include "code_02084ac0.h"
+#include "code_02084568.h"
 
 void DC_InvalidateRange(void *addr, u32 size);
-extern WMState wmInitialized;
 
 s32 WMi_CheckInitialized(void) {
     if (wmInitialized.init != 0) {

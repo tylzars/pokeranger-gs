@@ -14,6 +14,8 @@
 #include "main/code_02024b24.h"
 #include "main/code_02029ac4.h"
 #include "main/code_020528fc.h"
+#include "ov002/code_020e457c.h"
+#include "ov002/code_020dc424.h"
 
 struct Unkov002_020ddb80B {
     /* 00 */ s32 mUnk_00;
@@ -1479,17 +1481,6 @@ struct Unkov002_020dc6d4_4 {
     /* 28bc */ struct Unkov003_0211e4dc_74 mUnk_28bc;
 };
 
-struct Unkov002_0211fa60_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
-struct Unk020b6950_3 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ void *mUnk_18;
-    /* 1c */ u8 pad_1c[0x1fc];
-};
-
 struct Unk020126e4C_39 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x8];
@@ -1540,9 +1531,6 @@ struct Unkov002_020dc6d4D_2 {
     /* 14 */ u8 pad_14[0x2];
     /* 16 */ u8 mUnk_16;
 };
-
-extern struct Unk020b6950_3 data_020b6950;
-extern struct Unkov002_0211fa60_2 data_ov002_0211fa60[];
 
 void func_ov002_020de71c(struct Unkov002_020dc6d4_4 *a0) {
     s32 v2;

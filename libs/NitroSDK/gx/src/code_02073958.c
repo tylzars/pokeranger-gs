@@ -1,7 +1,6 @@
 #include "code_02073958.h"
 #include "vram_bank_display_setup.h"
-
-extern VramBankMasks gVramBankMasks;
+#include "vram_bank_assign_reset_and_disable.h"
 
 void GX_SetBankForOBJExtPltt(s32 objExtPltt) {
     gVramBankMasks.mLcdc = ~objExtPltt & (gVramBankMasks.mLcdc | gVramBankMasks.mObjExtPltt);

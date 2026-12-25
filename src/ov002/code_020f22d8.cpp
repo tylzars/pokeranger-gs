@@ -12,6 +12,8 @@
 #include "unk_virtuals.h"
 #include "main/code_0200da64.h"
 #include "main/code_02003060.h"
+#include "ov002/code_020d2f50.h"
+#include "main/code_020422a4.h"
 
 struct Unkov002_020d8568Z;
 s32 func_02044134(s32 a0, s32 a1, s32 a2);
@@ -37,10 +39,6 @@ struct Unkov002_020f22d8U {
     /* 04 */ s32 mUnk_04;
 };
 
-extern u8 data_020ab588[];
-extern s32 data_020b99f8;
-extern struct Unkov002_020f22d8X **data_ov002_021260e0;
-
 struct Unkov002_020f22d8Y {
     /* 000 */ struct Unkov002_020f22d8Z *mUnk_00;
     /* 004 */ s32 pad_04[584];
@@ -50,20 +48,21 @@ struct Unkov002_020f22d8Y {
 s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     struct Unkov002_020f22d8Y *a0 = (struct Unkov002_020f22d8Y *) this;
     s32 v1;
-    struct Unkov002_020f22d8X **v2;
+    CFieldContext *v2;
     struct Unkov002_020f22d8W *v3;
-    struct Unkov002_020f22d8X **v4;
+    CFieldContext *v4;
     struct Unkov002_020f22d8V **v5;
     struct Unkov002_020f22d8U *v6;
     s32 v7;
 
     v1 = func_ov002_020eddf0((struct Unkov002_020eddf0Z **) a0, 0);
-    if (v1 != 0 && ((CGameSystem *) data_020ab588)->func_0200de98() == 3 && (v2 = data_ov002_021260e0)) {
+    if (v1 != 0 && data_020ab588.func_0200de98() == 3 && (v2 = data_ov002_021260e0)) {
         v3 = (Unkov002_020f22d8W *) (((UnkVirtuals *) a0)->func_v11());
         v4 = v2;
         v5 = (Unkov002_020f22d8V **) (((UnkVirtuals *) v4)->func_v11(-1));
         v6 = (Unkov002_020f22d8U *) (((UnkVirtuals *) v5)->func_v11());
-        if (func_02003108(v6->mUnk_00 - v3->mUnk_00, v6->mUnk_04 - v3->mUnk_04) < 0xc000 && (v7 = data_020b99f8) != 0) {
+        if (func_02003108(v6->mUnk_00 - v3->mUnk_00, v6->mUnk_04 - v3->mUnk_04) < 0xc000 &&
+            (v7 = (s32) data_020b99f8) != 0) {
             func_02044134(v7, a0->mUnk_924, -1);
         }
     }

@@ -5,7 +5,6 @@
 struct Unk0205cde0;
 class Unk020bd32c;
 struct Unk0205e8b0Y;
-struct Unk0206297c;
 struct Vec3;
 
 s32 func_0205dd9c(Unk020bd32c *a0);
@@ -33,5 +32,5 @@ void func_0205e43c(Unk020bd32c *a0, struct Vec3 *a1, struct Unk0205e8b0Y *a2);
 void func_0205e8b0(Unk020bd32c *a0);
 void func_0205e93c(Unk020bd32c *a0);
 s32 func_0205e970(Unk020bd32c *a0);
-struct Unk0206297c *func_0205e9f4(Unk020bd32c *a0);
+struct Unk020628b4 *func_0205e9f4(Unk020bd32c *a0);
 void func_0205ea00(s32 a0, s32 a1);

@@ -461,7 +461,6 @@ struct Unkov003_020f7b88B {
 struct Unkov003_020d1188;
 s32 func_ov003_020d1188(struct Unkov003_020d1188 *a0, s32 a1);
 
-extern struct Unkov003_020d6144Y **data_ov003_0211e230;
 extern u8 data_ov003_0211e558[];
 extern struct Unk02012f04B data_ov003_02122174;
 

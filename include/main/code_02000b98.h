@@ -334,3 +334,19 @@ extern u8 data_020bd36c[];
 void func_02001798(struct Unk02001798 *a0, s32 a1);
 
 void func_02001124(void *a0);
+
+struct Unk020aa18c {
+    /* 000 */ void *mUnk_00;
+    /* 004 */ u8 pad_04[0x88];
+    /* 08c */ s32 mUnk_8c;
+    /* 090 */ u16 mUnk_90;
+    /* 092 */ u8 mUnk_92;
+    /* 093 */ u8 pad_93[0x1];
+    /* 094 */ void *mUnk_94;
+    /* 098 */ u8 pad_98[0x48];
+    /* 0e0 */ void *mUnk_e0;
+    /* 0e4 */ u8 pad_e4[0x40];
+    /* 124 */ s32 mUnk_124;
+};
+
+extern struct Unk020aa18c *data_020aa18c;

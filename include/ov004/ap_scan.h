@@ -28,6 +28,8 @@ typedef struct ApScan {
 extern "C" {
 #endif
 
+extern ApScan *gApScan;
+
 BOOL StartApScan(void);
 
 #ifdef __cplusplus

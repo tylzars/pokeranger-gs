@@ -1,13 +1,12 @@
 #include "code_0229fcb8.h"
+#include "code_0229f740.h"
+#include "code_0229de9c.h"
 
 s32 SOCL_Connect(SOCLSocket *socket, u16 remotePort, u32 peerAddr);
 s32 SOCL_Bind(SOCLSocket *socket, u16 ownPort);
 extern SOCLSocketParam SOCLSocketParamUDP;
 s32 SOCL_CreateSocket(SOCLSocketParam *param);
-extern SOCLSocketParam SOCLSocketParamTCP;
-extern SOCLSocket *SOCLiSocketListTrash;
 SOCLSocket **SOCLi_SocketGetNextPtr(SOCLSocket **head, SOCLSocket *node);
-extern SOCLSocket *SOCLiSocketList;
 
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket) {
     if ((s32) socket <= 0 || SOCLi_SocketGetNextPtr(&SOCLiSocketList, socket) == NULL) {

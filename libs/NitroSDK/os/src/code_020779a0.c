@@ -3,8 +3,6 @@
 #include "code_02078b38.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-extern OSThreadSys data_020c6560;
-
 void func_020779a0(u32 a0) {
     OSAlarm v1;
     OSThread *v2;

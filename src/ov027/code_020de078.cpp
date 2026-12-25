@@ -195,7 +195,7 @@ void CRangerNetScene::func_v22() {
     }
     mUnk_2424 = v15;
     s32 v17 = 0;
-    struct Unk02062904 *v16 = (struct Unk02062904 *) &data_020bd52c;
+    struct Unk020628b4 *v16 = &data_020bd52c;
     func_02062904(v16);
     for (u32 v18 = 0; v18 < 7; v18++) {
         s32 v19 = func_02062b88(v16, v18);

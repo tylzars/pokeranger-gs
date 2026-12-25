@@ -78,7 +78,7 @@ s32 func_ov004_02294370(s32 a0) {
 
 void func_ov004_0229440c(struct Unkov004_0229440cZ *a0) {
     s32 v1;
-    s32 (*v2)(...);
+    WhPrintFunction v2;
     u32 v3;
     struct Unkov004_02274d3cTF *v4;
     s32 v5;
@@ -121,7 +121,7 @@ s32 func_ov004_022944e4(s32 (*a0)(...), s32 a1) {
 }
 
 u16 func_ov004_02294504(void) {
-    s32 (*v1)(...);
+    WhPrintFunction v1;
 
     if (gWhPrintFunction.mUnk_04->mUnk_40 != 7) {
         func_020793c0();

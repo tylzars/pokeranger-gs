@@ -20,6 +20,7 @@
 #include "ov002/code_0210f240.h"
 #include "main/code_02045bb4.h"
 #include "unk_virtuals.h"
+#include "main/code_0204c5f8.h"
 
 struct Unk02009064_22 {
     /* 00 */ u8 pad_00[0x28];
@@ -269,8 +270,6 @@ s32 func_0204cf2c(struct Unk0204cd84 *a0) {
 typedef s32 (*FN)(...);
 extern u8 data_020a7cf0[];
 extern u8 data_020a7cfc[];
-extern s32 data_020a7d38[];
-extern s32 data_020a7d48[];
 extern u8 data_020a7d68[];
 extern u8 data_020a7dbc[];
 
@@ -299,10 +298,10 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     }
     if (a2 < 0) {
         if (a1 > 0) {
-            func_02016878((struct Unk02016750 *) v1, 1, *(s32 *) ((u8 *) data_020a7d38 + ((s32) a1 << 2)), 0);
+            func_02016878((struct Unk02016750 *) v1, 1, data_020a7d38[(s32) a1], 0);
             func_0201a6e0((struct Unk0201a6e0 *) v2, *(s32 *) ((u8 *) data_020a7cf0 + (a1 - 1 << 2)));
             v3 = 0;
-            v4 = *(s32 *) ((u8 *) data_020a7d48 + ((s32) a1 << 2));
+            v4 = data_020a7d48[(s32) a1];
             do {
                 func_02016d6c((struct Unk02016c84Y *) *(s32 *) ((u8 *) a0 + 0x29c), 1, v4 + v3, 0);
                 v3++;
@@ -321,7 +320,7 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     } else {
         ((CCommuFieldUpperNormal *) a0)->func_0204e110(a2, 0x27, 0xf);
     }
-    func_0204e1cc((struct Unk0204e1ccY *) a0, a2, *(s32 *) ((u8 *) data_020a7d48 + ((s32) a1 << 2)));
+    func_0204e1cc((struct Unk0204e1ccY *) a0, a2, data_020a7d48[(s32) a1]);
     v7 = *(s32 *) ((u8 *) a0 + 4);
     v8 = ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v7) + 0x74))(v7);
     v9 = -1;
@@ -365,12 +364,11 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     if (a1 == 0) {
         v14 = 2;
     }
-    func_02016878((struct Unk02016750 *) *(s32 *) ((u8 *) a0 + 0x29c), 1,
-                  *(s32 *) ((u8 *) data_020a7d38 + ((s32) a1 << 2)), 0);
+    func_02016878((struct Unk02016750 *) *(s32 *) ((u8 *) a0 + 0x29c), 1, data_020a7d38[(s32) a1], 0);
     v15 = a1 == 0 ? (s32) func_02044630((struct Unk0204856c *) v13)
                   : (s32) ((UnkStruct_020422a4 *) v13)->func_020445fc(v10);
-    func_02016750((struct Unk02016750 *) *(s32 *) ((u8 *) a0 + 0x29c), 1,
-                  *(s32 *) ((u8 *) data_020a7d38 + ((s32) a1 << 2)), (void *) v15, 0, v14, 0xb, 0, 0);
+    func_02016750((struct Unk02016750 *) *(s32 *) ((u8 *) a0 + 0x29c), 1, data_020a7d38[(s32) a1], (void *) v15, 0, v14,
+                  0xb, 0, 0);
 }
 
 struct Unk0200b8f8 {
@@ -578,22 +576,11 @@ struct Unk0204d45cY {
     /* 3c */ struct Unk0204d45cZ *mUnk_3c[1];
 };
 
-struct Unk0204d45cX {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
 struct Unk0204d45cW {
     /* 00 */ u8 pad_00[0x1];
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0x222];
 };
-
-extern struct Unk0204d45cX data_020a7ccc;
 
 // non-matching: regs, sched
 void func_0204d45c(struct Unk0204d45cY *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {

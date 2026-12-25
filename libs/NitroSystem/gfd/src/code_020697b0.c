@@ -1,6 +1,6 @@
 #include "code_020697b0.h"
+#include "linked_texture_vram_alloc.h"
 
-extern NNS_GfdLnkTexVramManager gTexVramManager;
 void func_02069444(NNSiGfdLnkVramBlock *a0, u32 a1);
 
 void func_020697b0(void) {

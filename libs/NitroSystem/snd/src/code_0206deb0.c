@@ -122,5 +122,5 @@ void func_0206deb0(struct Unkov004_022f1a8c_3 *a0, void *a1) {
         v8 = a0->mUnk_84;
     }
     a0->mUnk_30 = 0;
-    (*(struct Unkov004_022f1a8c_3 **) &sCurrent) = a0;
+    sCurrent = (NNSSndArc *) a0;
 }

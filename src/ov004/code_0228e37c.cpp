@@ -12,17 +12,13 @@
 #include "access_point_manager.h"
 #include "ov004/sound_data.h"
 
-struct Unkov004_0228e420Z {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov004_0228e420Z data_ov004_022f1a5c;
 #include "ov004/code_0228e4d8.h"
 #include "ov004/code_022890b0.h"
 #include "ov004/code_02298698.h"
 #include "ov004/code_0228e2dc.h"
+#include "ov004/code_0228e09c.h"
+
+struct Unkov004_022f1a5c data_ov004_022f1a5c;
 
 void UpdateConnectRelease(void) {
     struct ApStore *v1 = func_ov004_02290b10();

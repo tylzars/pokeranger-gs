@@ -3,9 +3,9 @@
 #include "code_02079d64.h"
 #include "code_0208cacc.h"
 #include "code_02274b78.h"
+#include "code_02273c50.h"
 
 extern u8 gPackedWiFiInfo[32];
-extern struct Unkov004_02274360B data_ov004_022ef41c;
 struct Unkov011_02169d6c *_Z19func_ov004_02274d6cPK11DWCWiFiInfo(const DWCWiFiInfo *a0);
 
 BOOL func_ov004_02274360(const DWCWiFiInfo *info, u8 *work) {

@@ -19,6 +19,8 @@ typedef struct CTRDGState {
 extern "C" {
 #endif
 
+extern struct Unk0208c304B data_020cf558;
+
 void CTRDGi_InitCommon(void);
 
 #ifdef __cplusplus

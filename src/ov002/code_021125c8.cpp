@@ -30,6 +30,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200e724.h"
 #include "ov002/code_021131dc.h"
+#include "ov002/code_020dcee0.h"
 
 struct Unkov002_021125c8Z {
     /* 00 */ s32 pad_00[18];
@@ -252,8 +253,6 @@ struct Unkov002_02126138B {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 (*mUnk_1c)(...);
 };
-
-extern struct Unkov002_02126138B *data_ov002_02126138;
 
 void func_ov002_02112b80(s32 a0, struct Unkov002_02112b80 *a1) {
     func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);

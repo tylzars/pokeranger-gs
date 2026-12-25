@@ -435,8 +435,7 @@ s32 func_020419e8(struct Unk020419e8Z *a0, s32 a1, s32 a2) {
     if (v5 == 0) {
         return v5;
     }
-    a0->mUnk_44 =
-        (s32) func_0200bff4((struct Unk020ab014 *) ((u8 *) &data_020ab014), (struct Unk0200bbbcY *) a0->mUnk_24, 0, 1);
+    a0->mUnk_44 = (s32) func_0200bff4((struct Unk020ab014 *) &data_020ab014, (struct Unk0200bbbcY *) a0->mUnk_24, 0, 1);
     a0->mUnk_48 = func_0200c9e4((struct Unk020ab234 *) ((u8 *) &data_020ab234), (s32) a0->mUnk_40, (s32) 1);
     func_02041b64((struct Unk02041b64X *) a0);
     a0->mUnk_12e = 3;

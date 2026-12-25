@@ -469,7 +469,7 @@ struct Unk02012934_2 *func_02012934(struct Unk02012934B *a0, struct Unk02012934_
     return r;
 }
 
-// non-matching: regs: the counter r7 and the word index r8 vs r8 and r7
+// non-matching: regs
 void CActorManage::func_v5(struct Unk01ff8050B **a1) {
     s32 v2;
     s32 i;
@@ -512,7 +512,7 @@ struct Unk02012ae0E {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-// non-matching: regs: 13 words differ (first +0x18)
+// non-matching: regs
 void func_02012ae0(struct Unk02012ae0_8 *a0) {
     u32 v1;
     s32 v2;
@@ -537,8 +537,6 @@ void func_02012ae0(struct Unk02012ae0_8 *a0) {
     }
     a0->mUnk_0c = 0;
 }
-
-extern u8 data_020a29a4[];
 
 void CActorManage::func_v6(s32 a1) {
     u32 i;

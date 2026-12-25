@@ -1,8 +1,7 @@
 #include "multiboot_parent_callback_and_block_info.h"
 #include "code_020887fc.h"
 #include "processor_interrupt_flags_and_halt.h"
-
-extern Unk020885f0 *mbc;
+#include "code_020892e8.h"
 
 s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
     s32 y;
@@ -33,8 +32,8 @@ s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
     }
     if (mbc != 0) {
         if (IsChildAidValid(child) != 0) {
-            if (c == mbc->mChildState[child - 1]) {
-                mbc->mUnk_1754[child - 1] = y;
+            if (c == mbc->mPCommState[child - 1]) {
+                mbc->mReq2child[child - 1] = y;
                 OS_RestoreInterrupts(intr);
                 return 1;
             }

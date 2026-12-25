@@ -1613,7 +1613,7 @@ s32 func_ov003_020d3c10(struct Unkov003_020d3c10 *a0, s32 a1) {
     s32 v3;
     s32 v4;
 
-    v1 = ((struct Unkov002_02117438_15 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), a1))->mUnk_2e;
+    v1 = ((struct Unkov002_02117438_15 *) func_0205f25c(&data_020bd37c, a1))->mUnk_2e;
     v2 = *(u8 *) func_0205d9b8((Unk020bd32c *) (&data_020bd32c), v1);
     if (v2 >= 3) {
         return 0;

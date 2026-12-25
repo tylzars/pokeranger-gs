@@ -1,7 +1,5 @@
 #include "code_0208e438.h"
 
-extern const unsigned short data_020a1a6c[];
-
 /* parse one conversion spec after '%'; returns the char after it */
 const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out) {
     FmtSpec s;

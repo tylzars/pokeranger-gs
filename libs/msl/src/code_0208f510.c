@@ -2,8 +2,8 @@
 #include "code_0208e2f0.h"
 #include "code_0208f3ec.h"
 #include "code_02091d38.h"
+#include "code_0208e438.h"
 
-extern const unsigned short data_020a1a6c[];
 extern char data_020a9e90[];
 extern char data_020a9e98[];
 extern char data_020a9ea0[];

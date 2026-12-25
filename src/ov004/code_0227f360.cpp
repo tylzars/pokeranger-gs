@@ -26,17 +26,16 @@ static inline void func_ov004_0227f360_inline2(OamEntry *a, s32 x, s32 y) {
 }
 
 static inline void func_ov004_0227f360_inline3(s32 j, s32 x, s32 y) {
-    func_ov004_0227f360_inline(gEditKeyboard->mUnk_30[j]);
-    func_ov004_0227f360_inline2(gEditKeyboard->mUnk_30[j], x, y);
+    func_ov004_0227f360_inline(gEditKeyboard->mKeys[j]);
+    func_ov004_0227f360_inline2(gEditKeyboard->mKeys[j], x, y);
 }
 
 static inline void func_ov004_0227f360_inline4(s32 j, s32 x, s32 y) {
-    func_ov004_0227f360_inline(gEditKeyboard->mUnk_ec[j]);
-    func_ov004_0227f360_inline2(gEditKeyboard->mUnk_ec[j], x, y);
+    func_ov004_0227f360_inline(gEditKeyboard->mExtraKeys[j]);
+    func_ov004_0227f360_inline2(gEditKeyboard->mExtraKeys[j], x, y);
 }
 
-// non-matching: order: the offsets of the byte loads of the three array initial values, the arrays laid out in another
-// order vs in the order third, first, second from 12 bytes on (+0x10)
+// non-matching: order
 void func_ov004_0227f360(u32 a0, s32 a1, u32 a2) {
     s32 k = a1 * 12;
     Unk0227f360 b18 = {{12, 12, 12, 11, 0}};
@@ -50,16 +49,16 @@ void func_ov004_0227f360(u32 a0, s32 a1, u32 a2) {
         func_ov004_0227f360_inline3(j, data_ov004_022af564[j].mUnk_00, a2);
     }
     if (a1 < 4) {
-        func_ov004_022970f0(gEditKeyboard->mUnk_00[a0].mUnk_00[a1], data_ov004_022af564[k].mUnk_00, a2,
-                            gEditKeyboard->mUnk_104[a1], 2);
+        func_ov004_022970f0((struct Unkov004_02296af4Y *) gEditKeyboard->mRowTexts[a0][a1],
+                            data_ov004_022af564[k].mUnk_00, a2, (OamRange *) gEditKeyboard->mRowTextRanges[a1], 2);
     }
     j = FX_ModS32(a1 + 3, 4);
     for (i = 0; i < b13.mUnk_00[a1]; i++) {
         func_ov004_0227f360_inline4(j, data_ov004_022af53c[j].mUnk_00, a2);
     }
     for (i = 0; i < b8.mUnk_00[a1]; i++) {
-        func_ov004_02296150(gEditKeyboard->mUnk_fc[i], -1, 0, 0);
-        func_ov004_02296274(gEditKeyboard->mUnk_fc[i], -1, data_ov004_022af534[i].mUnk_00, a2);
+        func_ov004_02296150(gEditKeyboard->mRow4Keys[i], -1, 0, 0);
+        func_ov004_02296274(gEditKeyboard->mRow4Keys[i], -1, data_ov004_022af534[i].mUnk_00, a2);
     }
 }
 
@@ -71,7 +70,7 @@ void func_ov004_0227f5dc(int a0) {
     v1 = 0;
     v2 = 0;
     v3 = 0;
-    gEditKeyboard->mUnk_11d = a0;
+    gEditKeyboard->mPage = a0;
     do {
         func_ov004_0227f360(a0, v3, data_ov004_022af564[v3 * 0xc].mUnk_02);
         v3++;

@@ -252,7 +252,7 @@ void func_0205f0d0(u8 *a0) {
     func_0205f544(&data_020bd4c0, 0x9b8);
     func_0205f5f0(data_020bd4e8);
     func_0205f600(data_020bd4e8, 0x9b9);
-    ((CFieldMapDataManage *) (&data_020b7954))->func_0203f420();
+    data_020b7954.func_0203f420();
     func_02002960((struct Unk02002960Z *) data_020aa2d4, v2, data_020a88a0, 0x4b, data_020a8898);
 }
 

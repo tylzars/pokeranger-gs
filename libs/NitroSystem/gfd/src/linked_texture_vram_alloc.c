@@ -5,7 +5,6 @@ struct Unk020694ecB_4;
 struct Unk020c221c_5;
 s32 func_02069548(struct Unk020c221c_5 *a0, struct Unk020694ecB_4 **a1, s32 *a2, s32 a3);
 
-extern NNS_GfdLnkTexVramManager gTexVramManager;
 void func_02069948(void);
 
 void NNS_GfdInitLnkTexVramManager(u32 szByte, u32 szByteFor4x4, void *pManagementWork, u32 szByteManagementWork,

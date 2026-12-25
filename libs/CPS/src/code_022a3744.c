@@ -3,8 +3,8 @@
 #include "code_022a1f1c.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022a7bd8.h"
+#include "code_02076f40.h"
 
-extern OSThreadInfo OSi_ThreadInfo;
 void *func_0208e290(void *dst, const void *src, u32 count);
 void func_0207781c(void);
 

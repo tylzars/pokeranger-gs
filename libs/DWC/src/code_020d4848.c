@@ -8,7 +8,6 @@
 #include "code_020d5d4c.h"
 #include "code_020d4848.h"
 
-extern struct Unkov027_020d4a3cB data_ov027_020eaca8;
 u32 func_ov027_020d14e8(u16 a0);
 
 struct Unkov027_020d4980 {

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ov027/code_020d0d58.h"
+#include "code_020d11a0.h"
 
 struct Unkov027_020d14c8 *func_ov027_020d1484(s32 a0) {
     if (data_ov027_020eac90 == 0) {

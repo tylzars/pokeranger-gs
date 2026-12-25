@@ -62,6 +62,7 @@ typedef struct NNSSndArc {
 extern "C" {
 #endif
 
+extern NNSSndArc *sCurrent;
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
 
 #ifdef __cplusplus

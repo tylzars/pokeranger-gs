@@ -3,6 +3,7 @@
 #include "main/code_0203f8f4.h"
 #include "main/code_0201071c.h"
 #include "ov002/code_020f99b4.h"
+#include "ov002/code_020d2f50.h"
 
 struct Unk020108b8_2_j;
 void func_ov002_020fe19c(struct Unk020108b8_2_j *a0);
@@ -670,8 +671,6 @@ struct Unkov002_020fe060Z {
     /* 04 */ s32 mUnk_04;
 };
 
-extern struct Unkov002_021260e0_12 *data_ov002_021260e0;
-
 void func_ov002_020fe060(struct Unk020108b8_12 *a0, s32 a1, s32 a2) {
     struct Unk020400b0_7 *v1;
     s32 v2;
@@ -681,7 +680,7 @@ void func_ov002_020fe060(struct Unk020108b8_12 *a0, s32 a1, s32 a2) {
     s16 sp6;
     s16 sp4;
 
-    v1 = (struct Unk020400b0_7 *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_2fc.mUnk_1c78, 6);
+    v1 = (struct Unk020400b0_7 *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_1f74, 6);
     func_ov002_020fe19c((struct Unk020108b8_2_j *) a0);
     v2 = func_020401ac((CMapPlacementDataLayerRunawayPoint *) v1, a1);
     if (v2 < 0) {

@@ -6,8 +6,10 @@
 #include "code_022ac8d0.h"
 #include "code_020776b4.h"
 #include "code_022aac50.h"
+#include "code_022ac3f8.h"
+#include "code_022ac910.h"
 
-u8 data_ov004_022f465c[0x20];
+OSMutex data_ov004_022f465c;
 
 u8 data_ov004_022f4654[8];
 
@@ -18,13 +20,6 @@ struct Unkov004_022ac748Z {
     /* 2264 */ u8 pad_2264[0x7];
     /* 226b */ u8 mUnk_226b;
 };
-
-struct Unkov004_022ac748Y {
-    /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
-};
-
-extern struct Unkov004_022ac748Y gWcmCpsifWork;
 
 s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v3;
@@ -37,15 +32,15 @@ s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         OS_RestoreInterrupts(v1);
         return -1;
     }
-    ((void (*)(void *)) OS_LockMutex)(data_ov004_022f465c);
+    OS_LockMutex(&data_ov004_022f465c);
     v2 = (struct Unkov004_022ac748Z *) func_ov004_022aac50();
     if (v2 == 0) {
-        ((void (*)(void *)) OS_UnlockMutex)(data_ov004_022f465c);
+        OS_UnlockMutex(&data_ov004_022f465c);
         OS_RestoreInterrupts(v1);
         return -1;
     }
     if (v2->mUnk_2260 != 9 || v2->mUnk_226b == 1) {
-        ((void (*)(void *)) OS_UnlockMutex)(data_ov004_022f465c);
+        OS_UnlockMutex(&data_ov004_022f465c);
         OS_RestoreInterrupts(v1);
         return -4;
     }
@@ -65,19 +60,19 @@ s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         case 7:
         case 8:
         default:
-            ((void (*)(void *)) OS_UnlockMutex)(data_ov004_022f465c);
+            OS_UnlockMutex(&data_ov004_022f465c);
             OS_RestoreInterrupts(v1);
             return -5;
         case 2:
             ((void (*)(void *)) OS_SleepThread)(data_ov004_022f4654);
-            switch (gWcmCpsifWork.mUnk_24) {
+            switch (gWcmCpsifWork.mSendResult) {
                 case 1:
                 default:
-                    ((void (*)(void *)) OS_UnlockMutex)(data_ov004_022f465c);
+                    OS_UnlockMutex(&data_ov004_022f465c);
                     OS_RestoreInterrupts(v1);
                     return -5;
                 case 0:
-                    ((void (*)(void *)) OS_UnlockMutex)(data_ov004_022f465c);
+                    OS_UnlockMutex(&data_ov004_022f465c);
                     OS_RestoreInterrupts(v1);
                     return v4;
             }

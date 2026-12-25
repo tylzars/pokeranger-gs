@@ -2,9 +2,7 @@
 #include "code_02079d64.h"
 #include "code_020858dc.h"
 #include "code_020d57c4.h"
-
-extern struct Unkov027_020d63ec *data_ov027_020eacb4;
-extern struct Unkov027_020d56fcB *data_ov027_020eacb0;
+#include "code_020d5524.h"
 
 void func_ov027_020d56fc(s32 a0, s32 a1, u8 *a2) {
     data_ov027_020eacb0->mUnk_248[a0] = 1;

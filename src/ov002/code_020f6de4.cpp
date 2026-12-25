@@ -10,8 +10,6 @@
 #include "unk_virtuals.h"
 #include "main/code_02013b3c.h"
 
-extern CFieldContext *data_ov002_021260e0;
-
 static inline Unk020031ac func_v2_inline(const Unk020031ac &a0, const Unk020031ac &a1) {
     Unk020031ac v1;
 
@@ -28,7 +26,7 @@ static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
     return (a0 & a1) != 0;
 }
 
-// non-matching: size, frame: 0x734 vs 0x730 bytes; 116 words differ
+// non-matching: size, frame
 void CFieldActor::func_v2(s32 a1) {
     Unk020031ac v2;
     Unk020031ac v3;

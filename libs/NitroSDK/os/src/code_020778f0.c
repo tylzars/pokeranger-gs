@@ -4,7 +4,6 @@ OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
 void OSi_InsertThreadToList(OSThread *thread);
 void OSi_RescheduleThread(void);
-extern OSThreadSys data_020c6560;
 
 // Gives thread the priority prio and relists it. Returns 0 for the idle thread and for a thread that is not listed.
 BOOL OS_SetThreadPriority(OSThread *thread, u32 prio) {

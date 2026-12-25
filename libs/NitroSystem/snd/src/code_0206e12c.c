@@ -1,7 +1,6 @@
 #include "types.h"
 #include "code_0206e12c.h"
-
-extern NNSSndArc *sCurrent;
+#include "sound_archive_open_and_lookup.h"
 
 StrmInfo *func_0206e12c(s32 a0) {
     NNSSndArc *a = sCurrent;

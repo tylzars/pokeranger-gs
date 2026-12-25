@@ -358,7 +358,7 @@ s32 func_0205e970(Unk020bd32c *a0) {
     return 0;
 }
 
-struct Unk0206297c *func_0205e9f4(Unk020bd32c *a0) {
+struct Unk020628b4 *func_0205e9f4(Unk020bd32c *a0) {
     return &data_020bd52c;
 }
 

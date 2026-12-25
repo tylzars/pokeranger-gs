@@ -431,7 +431,7 @@ void func_ov003_020e69f0(void) {
     ((UnkVirtuals *) v1)->func_v0(((u8 *) &data_ov003_0211e5bc), 0x1ab1, 0, 0);
     ((UnkVirtuals *) v1)->func_v0(((u8 *) &data_ov003_0211e5a0), 0x1ab2, 0, 0);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 = (struct Unkov003_020e69f0Z *) func_0200bff4(
-        (struct Unk020ab014 *) ((u8 *) &data_020ab014),
+        (struct Unk020ab014 *) &data_020ab014,
         (struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0, 1);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
         ((struct Unkov003_020e69f0Y * (*) (...))

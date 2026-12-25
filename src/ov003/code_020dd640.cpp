@@ -39,6 +39,7 @@
 #include "unk_virtuals.h"
 #include "ov003/code_020e4864.h"
 #include "main/code_0205aab0.h"
+#include "ov003/code_020da4c8.h"
 
 struct Unkov003_020e78a0_3 {
     /* 00 */ u8 pad_00[0xc];
@@ -434,18 +435,6 @@ struct Unk02010668_12 {
     /* 2c */ struct Unk02010668_12 *mUnk_2c;
 };
 
-struct Unkov003_0211e4dc_15 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02010668_12 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ s32 mUnk_34;
-};
-
 struct Unkov003_020dd8c8D {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ s32 (*mUnk_14)(...);
@@ -461,10 +450,8 @@ struct Unkov003_020dd8c8F {
     /* 14 */ s32 (*mUnk_14)(...);
 };
 
-extern struct Unkov003_0211e4dc_15 data_ov003_0211e4dc;
-
 void func_ov003_020dd8c8(struct Unkov003_020dd790_4 *a0) {
-    struct Unkov003_0211e4dc_15 *v1;
+    CCaptureActorDataManage *v1;
     struct Unk02010668_12 *v2;
     s32 v3;
     struct Unk02010668_12 *v4;

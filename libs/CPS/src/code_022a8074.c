@@ -3,6 +3,8 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020776b4.h"
 #include "code_022a8074.h"
+#include "code_02076f40.h"
+#include "https_session_upkeep.h"
 
 struct Unkov004_022a8f38_4 {
     /* 00 */ s32 mUnk_00;
@@ -200,22 +202,13 @@ struct Unk020c6594_10 {
     /* c4 */ struct Unk0208bdf4_6 mUnk_c4;
 };
 
-struct Unk020c6584_5 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk020c6594_10 *mUnk_04;
-    /* 08 */ struct Unkov004_022a3f04 *mUnk_08;
-    /* 0c */ s32 (*mUnk_0c)();
-};
-
-extern struct Unk020c6584_5 OSi_ThreadInfo;
 s32 _Z13func_02000b9cPKv();
 
 void func_ov004_022a80ac(s32 a0) {
     struct Unkov004_022a6e84_3 *v1;
 
     _Z13func_02000b9cPKv(0x2000c5c);
-    v1 = OSi_ThreadInfo.mUnk_04->mUnk_a4;
+    v1 = OSi_ThreadInfo.mCurrentThread->mUnk_a4[0];
     if (v1) {
         v1->mUnk_09 = a0;
     }
@@ -248,16 +241,6 @@ struct Unkov004_022f2dc0_3 {
     /* 4c */ struct Unkov004_022a17e8 *mUnk_4c;
 };
 
-struct Unkov004_022f44c8_2 {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ u8 mUnk_20[0x30];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u16 mUnk_58;
-    /* 5a */ u8 mUnk_5a;
-    /* 5b */ u8 pad_5b[0x1];
-};
-
 struct Unkov004_022a80dc {
     /* 000 */ u8 pad_00[0x455];
     /* 455 */ u8 mUnk_455;
@@ -270,34 +253,32 @@ struct Unkov004_022a3f04 {
     /* a4 */ struct Unkov004_022f2dc0_3 *mUnk_a4;
 };
 
-extern struct Unkov004_022f44c8_2 gHttpsEntries;
-
 void func_ov004_022a80dc(s32 a0) {
     s32 v1;
     s32 v2;
-    struct Unkov004_022f44c8_2 *v3;
-    struct Unkov004_022a3f04 *v4;
+    struct HttpsEntry *v3;
+    OSThread *v4;
     struct Unkov004_022f2dc0_3 *v5;
     s32 v6;
     s32 v7;
 
     v1 = OS_DisableInterrupts();
     v2 = 0;
-    v3 = &gHttpsEntries;
+    v3 = gHttpsEntries;
     do {
-        if (v3->mUnk_5a != 0 && a0 - v3->mUnk_50 > 0x3bd) {
-            v3->mUnk_5a = 0;
+        if (v3->mInUse != 0 && a0 - v3->mLastUseTime > 0x3bd) {
+            v3->mInUse = 0;
         }
         v2++;
         v3++;
     } while (v2 < 4);
     OS_RestoreInterrupts(v1);
-    v4 = OSi_ThreadInfo.mUnk_08;
+    v4 = OSi_ThreadInfo.mListHead;
     if (!v4) {
         return;
     }
     do {
-        v5 = v4->mUnk_a4;
+        v5 = v4->mUnk_a4[0];
         if (v5) {
             v6 = v5->mUnk_00;
             if (v6 != 0) {
@@ -310,6 +291,6 @@ void func_ov004_022a80dc(s32 a0) {
                 }
             }
         }
-        v4 = v4->mUnk_68;
+        v4 = v4->mNext;
     } while (v4);
 }

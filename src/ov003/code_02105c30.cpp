@@ -36,7 +36,7 @@ static inline struct Unkov003_020d6144Y *func_ov003_02105c30_inline() {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        struct Unkov003_020d6144Y *p = data_ov003_0211e230[i];
+        struct Unkov003_020d6144Y *p = ((struct Unkov003_020d6144Y *) data_ov003_0211e230->mUnk_00[i]);
         if (p != 0 && p->mUnk_159 == 1) {
             return p;
         }

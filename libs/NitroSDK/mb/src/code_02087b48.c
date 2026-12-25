@@ -2,8 +2,8 @@
 #include "code_02079d64.h"
 #include "code_02087634.h"
 #include "multiboot_parent_state_machine.h"
+#include "code_020892e8.h"
 
-extern MB_CommPWork *mbc;
 extern u32 gNextSendBlockSetMask;
 
 void func_02087b48(u8 *childData, u32 child) {

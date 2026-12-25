@@ -131,8 +131,6 @@ void CWaterInfoState::func_v0(struct Unkov023_020d2654 *a1) {
     mUnk_04 = 1;
 }
 
-extern u8 data_020a29a4[];
-
 CWaterInfoState::CWaterInfoState() {}
 
 struct Unk02013730_16 {

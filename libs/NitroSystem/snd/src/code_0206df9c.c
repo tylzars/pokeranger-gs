@@ -1,6 +1,5 @@
 #include "code_0206df9c.h"
-
-extern NNSSndArc *sCurrent;
+#include "sound_archive_open_and_lookup.h"
 
 NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo) {
     NNSSndArc *arc = sCurrent;

@@ -4,7 +4,6 @@
 
 BOOL is_multicast(u32 address);
 u8 *func_ov004_022a1060(u32 address);
-extern u16 CPSMyMac[3];
 u32 get_targetip(u32 a0);
 u8 *func_ov004_022a0e94(u32 address);
 

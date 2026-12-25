@@ -159,6 +159,9 @@ struct Unkov003_0210041c {
     /* 01c */ u8 pad_1c[0x100];
 };
 
+class CSkyContext;
+extern CSkyContext data_ov003_02123158;
+
 struct Unkov003_02100448 {
     ~Unkov003_02100448();
 

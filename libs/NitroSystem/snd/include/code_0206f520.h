@@ -7,7 +7,6 @@
 struct Unk0206f624X;
 struct Unk0206f624Y;
 struct Unk0206f624Z;
-struct Unk0206f858Z;
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,21 +30,6 @@ struct Unk0206f624Z {
     /* 000 */ u8 pad_00[0x126];
     /* 126 */ u8 mUnk_126;
 };
-
-struct Unk0206f858Z {
-    /* 000 */ s32 pad_00[58];
-    /* 0e8 */ u8 mUnk_e8[0x28];
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
-    /* 11c */ s32 pad_11c[14];
-    /* 154 */ s32 mUnk_154;
-    /* 158 */ s32 mUnk_158;
-    /* 15c */ s32 mUnk_15c;
-    /* 160 */ s32 pad_160[5];
-};
-
-extern struct Unk0206f858Z data_020c5ccc;
 
 void func_0206f520(s32 a0, s32 a1);
 

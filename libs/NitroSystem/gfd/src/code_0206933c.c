@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_02069250.h"
+#include "code_02069274.h"
 
 struct Unk020c21ec_2 {
     /* 00 */ s32 mUnk_00;
@@ -12,5 +13,5 @@ struct Unk020c21ec_2 {
 };
 
 s32 func_0206933c(void) {
-    return s_VramTransferManager.mUnk_10;
+    return s_VramTransferManager.mTotalSize;
 }

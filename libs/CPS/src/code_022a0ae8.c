@@ -6,6 +6,9 @@
 #include "code_02078944.h"
 #include "code_020779a0.h"
 #include "code_022a0ae8.h"
+#include "code_02076f40.h"
+#include "code_022a4f1c.h"
+#include "code_022a12dc.h"
 
 s32 func_ov004_022a0988(s32 a0);
 
@@ -15,58 +18,6 @@ struct Unkov004_022f2d06_10 {
     /* 08 */ struct Unkov004_022f2d06_10 *mUnk_08;
 };
 
-struct Unkov004_022f2c7c_5 {
-    /* 000 */ u8 mUnk_00;
-    /* 001 */ u8 mUnk_01;
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ u16 mUnk_06;
-    /* 008 */ u16 mUnk_08;
-    /* 00a */ u8 pad_0a[0x2];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 (*mUnk_14)();
-    /* 018 */ s32 (*mUnk_18)();
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u32 mUnk_20;
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ volatile u32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ volatile u32 mUnk_30;
-    /* 034 */ u32 mUnk_34;
-    /* 038 */ u32 mUnk_38;
-    /* 03c */ s32 (*mUnk_3c)();
-    /* 040 */ s32 (*mUnk_40)();
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 (*mUnk_48)();
-    /* 04c */ u32 mUnk_4c;
-    /* 050 */ u32 mUnk_50;
-    /* 054 */ struct OSThread *volatile mUnk_54;
-    /* 058 */ u8 *mUnk_58;
-    /* 05c */ volatile u32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s64 mUnk_68;
-    /* 070 */ s64 mUnk_70;
-    /* 078 */ s64 mUnk_78;
-    /* 080 */ u8 pad_80[0x9c];
-    /* 11c */ s32 mUnk_11c;
-    /* 120 */ void *mUnk_120;
-    /* 124 */ u8 pad_124[0x4];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ void *mUnk_12c;
-    /* 130 */ u8 pad_130[0x30];
-    /* 160 */ s32 mUnk_160;
-};
-
-struct Unkov004_022b304c_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-};
-
-extern struct Unkov004_022b304c_2 data_ov004_022b304c;
-extern struct Unkov004_022f2c7c_5 gSendFailed;
 s32 func_ov004_022ac748();
 
 u8 data_ov004_022b3044[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
@@ -153,11 +104,6 @@ void func_ov004_022a0d38(void *a0, void *a1, void *a2, u16 a3) {
     }
 }
 
-struct Unkov004_022a0d90Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct OSThread *mUnk_04;
-};
-
 struct Unkov004_022a0d90Y {
     /* 00 */ s32 pad_00[10];
     /* 28 */ s32 mUnk_28;
@@ -169,8 +115,6 @@ struct Unkov004_022a0d90Y {
     /* 5c */ s32 mUnk_5c;
 };
 
-extern struct Unkov004_022a0d90Z OSi_ThreadInfo;
-
 s32 func_ov004_022a0d90(s32 *a0) {
     s32 v1;
     s32 v2;
@@ -178,7 +122,7 @@ s32 func_ov004_022a0d90(s32 *a0) {
 
     v1 = OS_DisableInterrupts();
     while (gSendFailed.mUnk_30 == gSendFailed.mUnk_28) {
-        gSendFailed.mUnk_54 = OSi_ThreadInfo.mUnk_04;
+        gSendFailed.mUnk_54 = OSi_ThreadInfo.mCurrentThread;
         OS_SleepThread(0);
         gSendFailed.mUnk_54 = 0;
     }
@@ -209,15 +153,7 @@ void func_ov004_022a0e50(void) {
     OS_RestoreInterrupts(v1);
 }
 
-extern u8 CPSMyMac[];
 extern u8 data_ov004_022b3044[];
-struct Unkov004_022f2cfc {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u8 mUnk_04[6];
-    /* a */ u16 mUnk_0a;
-};
-
-extern struct Unkov004_022f2cfc data_ov004_022f2cfc[];
 s32 func_ov004_022a09ec();
 
 u8 *func_ov004_022a0e94(u32 a0) {

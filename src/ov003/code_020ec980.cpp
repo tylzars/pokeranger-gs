@@ -373,8 +373,6 @@ void func_ov003_020ece40(struct Unkov003_020ece40 *a0, s32 a1, s32 a2) {
     ((UnkVirtuals *) v3)->func_v9(a1, a2 - 0x7000);
 }
 
-extern u8 data_020a29a4[];
-
 Unkov003_020ecb40::Unkov003_020ecb40() {
     mUnk_00 = 0;
     mUnk_298 = 0;
@@ -596,7 +594,7 @@ void func_ov003_020ed230(struct Unkov003_020ed230 *a0) {
         v2 = &a0->mUnk_190;
         do {
             if (v2) {
-                v3 = (struct Unkov002_02117438_13 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), v2->mUnk_29a);
+                v3 = (struct Unkov002_02117438_13 *) func_0205f25c(&data_020bd37c, v2->mUnk_29a);
                 v4 = v3->mUnk_32;
                 v5 = v3->mUnk_3c;
                 if (!(struct Unkov003_0211e230_26 *) func_ov003_020d40cc(

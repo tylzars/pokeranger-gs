@@ -25,6 +25,7 @@
 #include "main/code_020218b4.h"
 #include "main/code_0205c43c.h"
 #include "ov009/code_020d1764.h"
+#include "main/code_0205c000.h"
 
 struct Unk02022610;
 s32 func_02022664(struct Unk02022610 *a0, s32 a1);
@@ -285,20 +286,6 @@ void func_ov009_020d0900(struct Unkov009_020d0900 *a0) {
     a0->mUnk_25a0 = 0;
 }
 
-struct Unk020bd32c_5 {
-    /* 00 */ struct Unkov026_020df464 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-};
-
 struct Unkov009_020d094c {
     /* 0000 */ u8 pad_00[0x10];
     /* 0010 */ s32 mUnk_10;
@@ -329,8 +316,6 @@ struct Unkov009_020d094cC {
     /* 00 */ u8 pad_00[0x24];
     /* 24 */ s32 (*mUnk_24)(...);
 };
-
-extern struct Unk020bd32c_5 data_020bd32c;
 
 s32 func_ov009_020d094c(struct Unkov009_020d094c *a0) {
     s32 v1;
@@ -370,7 +355,7 @@ s32 func_ov009_020d094c(struct Unkov009_020d094c *a0) {
         return func_ov009_020d1764((struct Unkov009_020d1764Z *) a0);
     }
     if (v3 == 5 && func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_3 *) &data_020b61b0), 0) == 0) {
-        func_0205c4b0((Unk020bd32c *) &data_020bd32c, 0, 7);
+        func_0205c4b0(&data_020bd32c, 0, 7);
         return 0x14;
     }
     return -2;
@@ -440,7 +425,7 @@ struct Unkov009_020d0bdcY {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size: 4 bytes smaller (0x84 vs 0x88); 10 words differ (first +0x18)
+// non-matching: size
 struct Q0bdc {
     u8 pad[0x1c96];
     u8 a[1];

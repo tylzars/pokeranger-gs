@@ -714,8 +714,8 @@ void func_ov002_020dd648(CFieldToCaptureState *a0, s32 a1) {
                 p->mUnk_68 = 1;
             } else {
                 func_02023648((UnkStruct_020287f4 *) &data_020b6468, 0x102);
-                *((u8 *) &data_020b6468 + 0x7ee) = 1;
-                *(s32 *) ((u8 *) &data_020b6468 + 0x7f0) = 0x10;
+                data_020b6468.mUnk_7ee = 1;
+                *(s32 *) &data_020b6468.mUnk_7f0 = 0x10;
                 p->mUnk_2cc = 0;
                 p->mUnk_2cc |= 0x901;
                 func_ov002_020dd648_inline(p->mUnk_78[0], p->mUnk_2cc);
@@ -732,8 +732,8 @@ void func_ov002_020dd648(CFieldToCaptureState *a0, s32 a1) {
                 func_02022538((s32) &data_020b61b0, 0, 0x10, 1);
             } else {
                 func_02023648((UnkStruct_020287f4 *) &data_020b6468, 0x102);
-                *((u8 *) &data_020b6468 + 0x7ee) = 1;
-                *(s32 *) ((u8 *) &data_020b6468 + 0x7f0) = 0x10;
+                data_020b6468.mUnk_7ee = 1;
+                *(s32 *) &data_020b6468.mUnk_7f0 = 0x10;
                 p->mUnk_2cc = 0;
                 p->mUnk_2cc |= 0x901;
                 for (i = 0; i < p->mUnk_74; i++) {
@@ -760,8 +760,8 @@ void func_ov002_020dd648(CFieldToCaptureState *a0, s32 a1) {
                 p->mUnk_58 = 1;
             } else {
                 func_020266dc((UnkStruct_020287f4 *) &data_020b6468, 0x102, -1);
-                *((u8 *) &data_020b6468 + 0x7ef) = 1;
-                *(s32 *) ((u8 *) &data_020b6468 + 0x7f0) = 0x20;
+                data_020b6468.mUnk_7ef = 1;
+                *(s32 *) &data_020b6468.mUnk_7f0 = 0x20;
             }
         } else {
             p->mUnk_58 = 1;
@@ -769,8 +769,8 @@ void func_ov002_020dd648(CFieldToCaptureState *a0, s32 a1) {
                 func_020224f0(&data_020b61b0, 0, 0x10, 1);
             } else {
                 func_020266dc((UnkStruct_020287f4 *) &data_020b6468, 0x102, -1);
-                *((u8 *) &data_020b6468 + 0x7ef) = 1;
-                *(s32 *) ((u8 *) &data_020b6468 + 0x7f0) = 0x20;
+                data_020b6468.mUnk_7ef = 1;
+                *(s32 *) &data_020b6468.mUnk_7f0 = 0x20;
             }
         }
         p->mUnk_2dc = 0;

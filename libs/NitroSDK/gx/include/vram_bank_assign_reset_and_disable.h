@@ -22,6 +22,8 @@ typedef struct VramBankMasks {
 extern "C" {
 #endif
 
+extern VramBankMasks gVramBankMasks;
+
 void GX_SetBankForLCDC(u32 lcdc);
 
 #ifdef __cplusplus

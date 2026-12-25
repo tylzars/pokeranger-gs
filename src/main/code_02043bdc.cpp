@@ -19,17 +19,6 @@ s32 CCommuConnectBase::func_v17() {
 
 void CCommuDataManager::func_v30(s32 a1, s32 a2) {}
 
-struct Unk020b87b0 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 pad_05[0x7];
-    /* 0c */ u8 mUnk_0c[4];
-    /* 10 */ u16 mUnk_10[4];
-};
-
-extern struct Unk020b87b0 data_020b87b0[];
-
 static inline struct Unk020b87b0 *Unk020b87b0_Get(s32 n) {
     return &data_020b87b0[n];
 }

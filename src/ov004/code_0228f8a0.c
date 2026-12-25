@@ -7,7 +7,6 @@
 
 int GetPressedScrollBarPart(void);
 void MoveScrollBarToTouch(void);
-extern struct ScrollBar *gScrollBar;
 void AdvanceScrollBarDrag(void);
 void StartScrollBarArrowHold(int arrow);
 BOOL func_ov004_02297d38(u16 *output);

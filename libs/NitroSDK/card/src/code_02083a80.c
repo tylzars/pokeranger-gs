@@ -1,6 +1,5 @@
 #include "code_02083a80.h"
-
-extern CARDiCommon gAccessState;
+#include "code_02083370.h"
 
 u32 CARD_GetBackupTotalSize(void) {
     return gAccessState.mCmd->mTotalSize;

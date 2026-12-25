@@ -4,7 +4,6 @@ s32 OS_SaveContext(OSThread *context);
 u32 OS_GetProcMode(void);
 void OS_LoadContext(OSThread *context);
 OSThread *OS_SelectThread(void);
-extern OSThreadSys data_020c6560;
 
 // Adds 1 to the thread id counter and returns the new value.
 u32 OSi_GetUnusedThreadId(void) {

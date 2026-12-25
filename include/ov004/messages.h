@@ -22,6 +22,8 @@ struct PointerStack {
 extern "C" {
 #endif
 
+extern MessagesPool *gMessagesPool;
+
 void InitMessagesPool(void);
 
 #ifdef __cplusplus

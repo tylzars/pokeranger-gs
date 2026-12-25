@@ -12,8 +12,9 @@
 #include "ov004/exp_heap.h"
 #include "registers.h"
 #include "types.h"
+#include "ov004/code_022924f4.h"
 
-struct Unkov004_022f1a9cB *gMessageBox;
+MessageBox *gMessageBox;
 
 void InitMultiBootParent(u8 *a0) {
     data_ov004_022f1aa0 = (struct Unkov004_022f1aa0 *) a0;
@@ -26,14 +27,14 @@ void AdvanceMessageBoxRelease(TaskEntry *task, void *arg) {
     s32 i;
 
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
-    func_ov004_022960bc(gMessageBox->mUnk_00);
-    func_ov004_022960bc(gMessageBox->mUnk_04);
-    for (i = 0; i < data_ov004_022afeec[gMessageBox->mUnk_1c]; i++) {
-        if (gMessageBox->mUnk_08[i]) {
-            func_ov004_022960bc(gMessageBox->mUnk_08[i]);
+    func_ov004_022960bc(gMessageBox->mBox);
+    func_ov004_022960bc(gMessageBox->mText);
+    for (i = 0; i < data_ov004_022afeec[gMessageBox->mKind]; i++) {
+        if (gMessageBox->mButtons[i]) {
+            func_ov004_022960bc(gMessageBox->mButtons[i]);
         }
     }
-    func_ov004_02296bd0(gMessageBox->mUnk_10);
+    func_ov004_02296bd0((struct Unkov004_02296af4Y *) gMessageBox->mTextCanvas);
     func_ov004_0229895c(1, task);
     FreeExpHeapBlockAndClearPointer(&gMessageBox);
 }

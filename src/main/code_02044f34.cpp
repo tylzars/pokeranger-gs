@@ -351,15 +351,6 @@ struct Unk020b874c_3 {
     /* 14c */ s32 mUnk_14c[54];
 };
 
-struct Unk020b87b0_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 pad_05[0x7];
-    /* 0c */ u8 mUnk_0c[4];
-    /* 10 */ u16 mUnk_10[4];
-};
-
 struct Unk020a4cdc_4 {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 (*mUnk_0c)(...);
@@ -396,13 +387,11 @@ struct Unk02045518 {
     /* 38 */ s32 (*mUnk_38)(...);
 };
 
-extern struct Unk020b87b0_2 data_020b87b0[];
-
 s32 CCommuScene::func_v2() {
     struct Unk02045bb4 *a0 = (struct Unk02045bb4 *) this;
     struct Unk020b99f8_11 *v1;
     struct Unk020b99f8_11 *v2;
-    struct Unk020b87b0_2 *v3;
+    struct Unk020b87b0 *v3;
     struct Unk020b99f8_11 *v4;
     s32 v5;
     struct Unk020b99f8_11 *v6;

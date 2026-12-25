@@ -27,6 +27,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0204f230.h"
 #include "ov002/code_020e457c.h"
+#include "ov002/code_0210d3ec.h"
 
 CCommuFieldState::CCommuFieldState() {
     mUnk_04 = (struct Unkov002_02115a64B *) &mUnk_08;
@@ -1300,38 +1301,6 @@ struct Unkov003_02115bac_34 {
     /* 230 */ s32 mUnk_230;
 };
 
-struct Unk020c15a8_33 {
-    /* 000 */ struct Unkov002_0210d3ecD *mUnk_00;
-    /* 004 */ u32 mUnk_04;
-    /* 008 */ struct Unk02012e2c **mUnk_08;
-    /* 00c */ u32 mUnk_0c;
-    /* 010 */ s32 *mUnk_10;
-    /* 014 */ struct Unk02012e2c *mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x4];
-    /* 028 */ struct Unkov003_02115bac_34 mUnk_28;
-    /* 25c */ u8 pad_25c[0x10];
-    /* 26c */ s32 mUnk_26c[2];
-    /* 274 */ s32 mUnk_274;
-    /* 278 */ s32 mUnk_278;
-    /* 27c */ u8 pad_27c[0x1b0];
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
-    /* 434 */ s32 mUnk_434[8];
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ u8 mUnk_45c[0x10];
-    /* 46c */ s32 mUnk_46c;
-    /* 470 */ s32 mUnk_470;
-    /* 474 */ u8 mUnk_474[0x24];
-    /* 498 */ u8 mUnk_498[0x204];
-    /* 69c */ s8 mUnk_69c;
-    /* 69d */ u8 pad_69d[0x1f];
-    /* 6bc */ s32 mUnk_6bc;
-};
-
 struct Unkov002_0210c334 {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ u32 mUnk_0c;
@@ -1343,7 +1312,6 @@ struct Unkov002_0210c334Z {
     /* 08 */ s32 mUnk_08;
 };
 
-extern struct Unk020c15a8_33 data_ov002_0212c590;
 void func_ov002_0210c520(void *a0, UnkStruct_0210c978 *a1);
 
 void func_ov002_0210c334(struct Unkov002_0210c334 *a0, s32 a1, s32 a2) {

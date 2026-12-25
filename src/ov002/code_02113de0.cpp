@@ -326,8 +326,6 @@ struct Unkov002_02114490V {
     /* 01 */ u8 pad_01[0x3];
 };
 
-extern s32 data_020b8824[];
-
 // non-matching: regs, order
 void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
     struct Unkov002_02114490Z_2 **v1;

@@ -7,20 +7,7 @@
 #include "sound_archive_stream.h"
 #include "sound_archive_stream_player.h"
 #include "sound_stream_control.h"
-
-typedef struct Unk0206fe40B {
-    /* 000 */ OSThread mUnk_00;
-    /* 0c0 */ u8 mUnk_c0[0x400];
-    /* 4c0 */ OSThreadQueue mUnk_4c0;
-    /* 4c8 */ OSMutex mUnk_4c8;
-    /* 4e0 */ NNSFndList mUnk_4e0;
-} Unk0206fe40B;
-
-struct Unk0206fa20C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ Unk0206fe40B *mUnk_04;
-    /* 8 */ u8 *mUnk_08;
-};
+#include "code_0206f624.h"
 
 #ifdef __cplusplus
 extern "C" {

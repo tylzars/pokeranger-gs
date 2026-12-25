@@ -21,6 +21,8 @@ typedef struct NNS_GfdLnkTexVramManager {
 extern "C" {
 #endif
 
+extern NNS_GfdLnkTexVramManager gTexVramManager;
+
 void NNS_GfdInitLnkTexVramManager(u32 szByte, u32 szByteFor4x4, void *pManagementWork, u32 szByteManagementWork,
                                   int useAsDefault);
 u32 NNS_GfdAllocLnkTexVram(u32 szByte, s32 is4x4comp, u32 opt);

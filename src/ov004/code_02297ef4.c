@@ -1,7 +1,6 @@
 #include "ov004/code_02297ef4.h"
 #include "code_020766f0.h"
 
-extern OSIrqFunction SDK_AUTOLOAD_DTCM_START[];
 void func_ov004_02298804(int listIndex);
 
 void *_Z19func_ov004_022975e8ji(u32 size, s32 alignment);

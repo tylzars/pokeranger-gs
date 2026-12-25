@@ -4,6 +4,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020776b4.h"
 #include "code_022a353c.h"
+#include "code_022a4f1c.h"
 
 struct Unkov004_022a353cZ {
     /* 00 */ s32 pad_00[1];
@@ -15,12 +16,6 @@ struct Unkov004_022a353cZ {
     /* 28 */ s32 mUnk_28;
 };
 
-struct Unkov004_022a353cY {
-    /* 00 */ s32 pad_00[20];
-    /* 50 */ s32 mUnk_50;
-};
-
-extern struct Unkov004_022a353cY gSendFailed;
 s32 func_ov004_022a33b8();
 
 s32 func_ov004_022a353c(struct Unkov004_022a353cZ *a0) {

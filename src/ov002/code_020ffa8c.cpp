@@ -277,7 +277,7 @@ void CFieldPlayer::func_v2(s32 a1) {
             ((UnkVirtuals *) a0->mUnk_5e0)->func_v5(1, 1);
         }
     } else {
-        if (a0->mUnk_5fc != data_ov002_021260f0.mUnk_38) {
+        if (a0->mUnk_5fc != (struct Unk02010668_5 *) data_ov002_021260f0.mUnk_38) {
             ::func_02010668((struct Unk02010668B *) a0->mUnk_5e0, (struct Unk02010668_5 *) data_ov002_021260f0.mUnk_38,
                             0);
             ((UnkVirtuals *) a0->mUnk_5e0)->func_v5(1, 1);

@@ -13,6 +13,7 @@
 #include "main/code_02004774.h"
 #include "main/code_02005188.h"
 #include "main/code_02274d3c_types.h"
+#include "main/code_020620e8.h"
 
 struct Unk02003a90_3 {
     /* 00 */ s32 mUnk_00;
@@ -48,7 +49,7 @@ struct Unk02005054Z *data_020a1f24[9] = {data_020a1f70, data_020a1f48, data_020a
 u8 data_020bd330[40];
 u8 data_020bd35c[4];
 
-// non-matching: size: 8 bytes larger (0x140 vs 0x138); 27 words differ (first +0x5c)
+// non-matching: size
 s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90_3 *a3) {
     s32 v1;
     s32 v2;
@@ -104,7 +105,7 @@ s32 func_02003dd8(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1) {
     return (s8) v8;
 }
 
-// non-matching: regs: 42 words differ (first +0x4)
+// non-matching: regs
 s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk02003e50 *a2) {
     s32 v17 __attribute__((aligned(4)));
     s32 v15;
@@ -258,7 +259,7 @@ struct Unkov026_020df464 *func_020042e8(void) {
     return (struct Unkov026_020df464 *) data_020bd32c.mUnk_00;
 }
 
-struct Unk0206297c *func_020042f8(void) {
+struct Unk020628b4 *func_020042f8(void) {
     return &data_020bd52c;
 }
 

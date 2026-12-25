@@ -4,14 +4,12 @@ extern AlarmCallbackInfo sCallbackTable[8];
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 u32 func_02077c24(void);
-extern UnkStruct_020c6920 sCommandFreeList;
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 void OS_SpinWait(u32 n);
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
 BOOL PXI_IsCallbackReady(int fifotag, int proc);
 const SNDCommand *SND_RecvCommandReply(u32 flags);
 void DC_FlushRange(const void *addr, u32 size);
-extern SNDCommand *data_020c6944[9];
 
 // Returns a record from the free list. When there is none and flags bit 0 is set, it flushes or collects replies until
 // one is free; without the bit it returns 0.

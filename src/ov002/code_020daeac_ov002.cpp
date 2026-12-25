@@ -431,7 +431,7 @@ void CFieldNormalState::func_v0(CFieldContext *a1) {
     *(s32 *) ((u8 *) ((s32) a1) + 0x1f64) = 0xffefcfff;
     *(s32 *) ((u8 *) ((s32) a1) + 0x21bc) = 2;
     func_02001854((struct Unk02001854 *) ((s32) &data_020aa19c), 8);
-    *(u8 *) ((u8 *) &data_020b6468 + 0x7ec) = 1;
+    data_020b6468.mUnk_7ec = 1;
 }
 
 void func_ov002_020db75c(s32 a0, s32 a1) {

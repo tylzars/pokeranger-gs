@@ -14,19 +14,19 @@ u8 data_ov004_022b2c48[36] = "already DWCi_MOV_WH_SYSSTATE_IDLE\n";
 u8 data_ov004_022b2c6c[36] = "DWCi_MOV_WH_Finalize, state = %d\n";
 
 void func_ov004_02294a10(void) {
-    s32 (*v2)(...);
+    WhPrintFunction v2;
     s32 v3;
 
     if (gWhPrintFunction.mUnk_04->mUnk_40 == 1) {
         v2 = gWhPrintFunction.mUnk_00;
         if (v2 != 0) {
-            v2(0x8000000, data_ov004_022b2c48);
+            v2(0x8000000, (const char *) data_ov004_022b2c48);
         }
         return;
     }
     v2 = gWhPrintFunction.mUnk_00;
     if (v2 != 0) {
-        v2(0x8000000, data_ov004_022b2c6c, gWhPrintFunction.mUnk_04->mUnk_40);
+        v2(0x8000000, (const char *) data_ov004_022b2c6c, gWhPrintFunction.mUnk_04->mUnk_40);
     }
     v3 = gWhPrintFunction.mUnk_04->mUnk_40;
     if (v3 != 6 && v3 != 5 && v3 != 4) {

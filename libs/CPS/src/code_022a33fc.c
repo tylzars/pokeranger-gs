@@ -1,6 +1,5 @@
 #include "code_022a33fc.h"
-
-extern OSThreadInfo OSi_ThreadInfo;
+#include "code_02076f40.h"
 
 void CPS_SocRegister(void *socket) {
     OSi_ThreadInfo.mCurrentThread->mUnk_a4[0] = socket;

@@ -8,10 +8,10 @@
 #include "os_interrupt.h"
 #include "os_reset.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_0207f908.h"
 
 int PMi_WriteRegister(u32 v);
 int PMi_SetLED(u32 status);
-extern PMWork gPowerCommand;
 int PMi_SetLEDAsync(u32 status, void (*cb)(u32, u32 *), u32 *arg);
 int PM_SetBackLight(u32 target, u32 sw);
 void OS_Halt(void);

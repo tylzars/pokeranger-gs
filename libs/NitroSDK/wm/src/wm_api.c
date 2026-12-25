@@ -1,7 +1,7 @@
 #include "wm_api.h"
+#include "code_02084568.h"
 
 OSIntrMode OS_DisableInterrupts(void);
-extern WMState wmInitialized;
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
 u16 WM_GetAID(void) {

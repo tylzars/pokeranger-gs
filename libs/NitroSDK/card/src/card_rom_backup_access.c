@@ -2,10 +2,10 @@
 #include "code_020776b4.h"
 #include "code_02083090.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_02076f40.h"
+#include "code_02083370.h"
 
-extern CARDiCommon gAccessState;
 extern BuildInfoLayout BuildInfo;
-extern ThreadSystem OSi_ThreadInfo;
 void func_02083794(CARDiCommon *common);
 const void *func_02000b9c(const void *symbol);
 

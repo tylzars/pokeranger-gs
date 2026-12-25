@@ -9,11 +9,11 @@
 SNDCommand data_020c6c00[256];
 
 void func_0207aaf8(void) {
-    OS_LockMutex((OSMutex *) sSndMutex);
+    OS_LockMutex(&sSndMutex);
 }
 
 void func_0207ab0c(void) {
-    OS_UnlockMutex((OSMutex *) sSndMutex);
+    OS_UnlockMutex(&sSndMutex);
 }
 
 void SND_CommandInit(void) {
@@ -21,12 +21,12 @@ void SND_CommandInit(void) {
     struct Unk0207ad8c *v2;
 
     InitPXI();
-    sCommandFreeList.mUnk_00 = (struct Unk020c6944 *) data_020c6c00;
+    sCommandFreeList.mUnk_00 = (SNDCommand *) data_020c6c00;
     for (v1 = 0; v1 < 0xff; v1++) {
         *(SNDCommand **) &data_020c6c00[v1] = &data_020c6c00[v1 + 1];
     }
     data_020c7920.mUnk_ac8 = 0;
-    sCommandFreeList.mUnk_10 = (struct Unk020c6944 *) &data_020c6c00[255];
+    sCommandFreeList.mUnk_10 = (SNDCommand *) &data_020c6c00[255];
     sCommandFreeList.mUnk_08 = 0;
     sCommandFreeList.mUnk_0c = 0;
     sCommandFreeList.mUnk_1c = 0;
@@ -34,14 +34,14 @@ void SND_CommandInit(void) {
     sCommandFreeList.mUnk_18 = 0;
     sCommandFreeList.mUnk_20 = 1;
     sCommandFreeList.mUnk_04 = 0;
-    SNDi_SharedWork = &data_020c6980;
+    SNDi_SharedWork = (SNDSharedWork *) &data_020c6980;
     SNDi_InitSharedWork((SNDSharedWork *) (&data_020c6980));
     v2 = (struct Unk0207ad8c *) SND_AllocCommand(1);
     if (!v2) {
         return;
     }
     v2->mUnk_04 = 0x1d;
-    v2->mUnk_08 = SNDi_SharedWork;
+    v2->mUnk_08 = (struct Unk020c8460B *) SNDi_SharedWork;
     SND_PushCommand((SNDCommand *) v2);
     SND_FlushCommand(1);
 }
@@ -51,9 +51,9 @@ const SNDCommand *SND_RecvCommandReply(u32 a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk020c6944 *v4;
-    struct Unk020c6944 *v5;
-    struct Unk020c6944 *v6;
+    SNDCommand *v4;
+    SNDCommand *v5;
+    SNDCommand *v6;
 
     v1 = OS_DisableInterrupts();
     if ((a0 & 1) != 0) {
@@ -73,11 +73,11 @@ const SNDCommand *SND_RecvCommandReply(u32 a0) {
     if (v3 > 8) {
         sCommandFreeList.mUnk_14 = 0;
     }
-    for (v5 = v4; v5->mUnk_00; v5 = v5->mUnk_00) {
+    for (v5 = v4; v5->mNext; v5 = v5->mNext) {
     }
     v6 = sCommandFreeList.mUnk_10;
     if (v6) {
-        v6->mUnk_00 = v4;
+        v6->mNext = v4;
     } else {
         sCommandFreeList.mUnk_00 = v4;
     }
@@ -85,6 +85,6 @@ const SNDCommand *SND_RecvCommandReply(u32 a0) {
     sCommandFreeList.mUnk_1c = sCommandFreeList.mUnk_1c - 1;
     sCommandFreeList.mUnk_04 = sCommandFreeList.mUnk_04 + 1;
     OS_RestoreInterrupts(v1);
-    return (const SNDCommand *) (v4);
+    return v4;
 }
 struct Unk020c8460B data_020c6980 __attribute__((aligned(32)));

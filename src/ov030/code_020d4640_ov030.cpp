@@ -27,6 +27,7 @@
 #include "main/code_0201c000.h"
 #include "ov030/code_020d226c.h"
 #include "code_02074110.h"
+#include "main/code_0205f000.h"
 
 void *func_0205f25c(void *a0, s32 a1);
 
@@ -153,7 +154,6 @@ struct Unkov030_020d4990S {
 };
 
 extern u8 data_020b6d2c[];
-extern u8 data_020bd37c[];
 
 s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X *a1, s32 a2) {
     void *v1;
@@ -217,7 +217,7 @@ s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X
             v9 = func_ov030_020d0968(((u8 *) &data_ov030_020d5ed0), a1->mUnk_9c);
             if (v9 > 0) {
                 func_0201df04(&data_020b4da4, 0,
-                              ((struct Unkov030_020d4990S *) func_0205f25c((void *) data_020bd37c, v9))->mUnk_2e);
+                              ((struct Unkov030_020d4990S *) func_0205f25c(&data_020bd37c, v9))->mUnk_2e);
                 func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
                 func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x24, 0, 1, 0, 1, 1, 0);

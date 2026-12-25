@@ -1667,7 +1667,7 @@ s32 func_ov002_0210783c(struct Unkov002_0210783c *a0) {
         v1 = &data_020bd32c;
         v2 = 0;
         for (; v2 < func_0205cbb4(v1, -1); v2++) {
-            v3 = (struct Unkov002_02117438_3 *) func_0205f25c(((u8 *) &data_020bd37c), func_0205cc5c(v1, v2, -1));
+            v3 = (struct Unkov002_02117438_3 *) func_0205f25c(&data_020bd37c, func_0205cc5c(v1, v2, -1));
             func_02016f68((struct Unk02016c84Y *) a0->mUnk_08, 1, data_ov002_021247d8[v2], (void *) a0->mUnk_287c[v2],
                           0);
             func_02016f68((struct Unk02016c84Y *) a0->mUnk_08, 1, data_ov002_021247bc[v2], (void *) a0->mUnk_2898[v2],

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_0200910c.h"
+#include "ov003/code_020d3f24.h"
 
 struct Unkov003_020daef8X;
 struct Unkov003_020daae4;
@@ -80,7 +81,7 @@ struct Unkov003_020daff8Z {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-extern struct Unkov003_0211e4dc data_ov003_0211e4dc;
+extern CCaptureActorDataManage data_ov003_0211e4dc;
 
 void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1);
 s32 func_ov003_020da83c(struct Unkov003_020da83c *a0);

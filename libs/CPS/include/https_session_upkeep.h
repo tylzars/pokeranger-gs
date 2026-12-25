@@ -23,3 +23,11 @@ void CPSi_SslCleanup(void);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct HttpsEntry gHttpsEntries[4];
+#ifdef __cplusplus
+}
+#endif

@@ -52,7 +52,7 @@ void func_ov003_02113810(s32 a0) {
 
 CSkyUpperEventFlight::CSkyUpperEventFlight() {}
 
-// non-matching: size 0x140 vs 0x13c, 26 words apart
+// non-matching: size
 struct Unk02113940Pos {
     s32 x, y;
 };
@@ -77,7 +77,7 @@ static inline void set02113940(struct Unk02113940Elem *e, void *p) {
     *(void **) e->mUnk_04 = p;
     func_0200b888((struct Unk0200b888 *) e->mUnk_04, 0, 0x1000, 0);
 }
-// non-matching: size: 4 bytes larger (0x140 vs 0x13c); 26 words differ (first +0x84)
+// non-matching: size
 s32 func_ov003_02113940(s32 a0) {
     struct Unk02113940This *t = (struct Unk02113940This *) a0;
 
@@ -230,8 +230,6 @@ void func_ov003_02113d3c(s32 a0) {
     ((struct Unk0200a910 *) (a0 + 8))->func_0200a8f0();
     ((struct Unk0200a910 *) (a0 + 8))->func_0200a900();
 }
-
-extern u8 data_020a29a4[];
 
 UnkStruct_02113da0::UnkStruct_02113da0() : mUnk_420(0), mUnk_424(-1), mUnk_428(-1) {}
 

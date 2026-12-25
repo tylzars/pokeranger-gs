@@ -174,8 +174,6 @@ void func_ov023_020d811c(void) {}
 
 void func_ov023_020d8120(u8 *a0, s32 a1) {}
 
-extern u8 data_020a29a4[];
-
 CWaterObjTitle::CWaterObjTitle() {}
 
 CWaterObjTitle::~CWaterObjTitle() {}

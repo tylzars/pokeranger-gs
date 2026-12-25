@@ -8,6 +8,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020d5d4c.h"
 #include "code_020d1e04.h"
+#include "code_020d1600.h"
 
 struct Unkov027_020d1960Z {
     /* 00 */ s32 pad_00[4];

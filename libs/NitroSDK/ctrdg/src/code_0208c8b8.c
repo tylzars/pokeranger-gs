@@ -2,7 +2,6 @@
 
 void CTRDGi_SendtoPxi(u32 data);
 void func_020793c0(void);
-extern CTRDGWork data_020cf560;
 
 void CTRDGi_PulledOutCallback(int tag, u32 data, BOOL err) {
     if ((data & 0x3f) == 0x11) {

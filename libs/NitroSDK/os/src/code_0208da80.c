@@ -3,6 +3,8 @@
 #include "thread_sync_and_console_info.h"
 #include "code_02077ff0.h"
 #include "stream_write_and_wide_string_conversion.h"
+#include "code_02076f40.h"
+#include "code_0208da10.h"
 
 struct Unk02077058_7 {
     /* 00 */ struct Unk020cfca8_8 *mUnk_00;
@@ -71,14 +73,6 @@ struct Unk020cfca8_8 {
     /* 14 */ struct Unk020cfca8_8 *mUnk_14;
 };
 
-struct Unk020c6584_4 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk020c6594_8 *mUnk_04;
-    /* 08 */ struct Unkov004_022a3f04 *mUnk_08;
-    /* 0c */ s32 (*mUnk_0c)();
-};
-
 struct Unk020cfc60 {
     /* 00 */ s32 mUnk_00[7];
     /* 1c */ s32 mUnk_1c;
@@ -89,15 +83,6 @@ struct Unk020cfc84 {
     /* 1c */ s32 mUnk_1c;
 };
 
-struct Unk020cfb50 {
-    /* 00 */ s32 (*mUnk_00)();
-    /* 04 */ s32 (*mUnk_04)();
-    /* 08 */ volatile s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-extern struct Unk020c6584_4 OSi_ThreadInfo;
-extern struct Unk020cfb50 data_020cfb50;
 extern s32 (*volatile data_020cfb60[])();
 s32 _Z13func_02095618i();
 
@@ -107,17 +92,17 @@ s32 func_0208da80(s32 a0) {
     s32 (*v4)();
     s32 *v5;
     s32 v6;
-    s32 (*v7)();
+    void (*v7)(void);
 
     if (((s32(*)()) OS_TryLockMutex)(data_020cfca8) == 0) {
-        data_020cfc60[0] = OSi_ThreadInfo.mUnk_04->mUnk_6c;
+        data_020cfc60[0] = OSi_ThreadInfo.mCurrentThread->mId;
         data_020cfc84[0] = 1;
-    } else if (data_020cfc60[0] == OSi_ThreadInfo.mUnk_04->mUnk_6c) {
+    } else if (data_020cfc60[0] == OSi_ThreadInfo.mCurrentThread->mId) {
         v1 = data_020cfc84;
         v1[0] = v1[0] + 1;
     } else {
         ((s32(*)()) OS_LockMutex)(data_020cfca8);
-        data_020cfc60[0] = OSi_ThreadInfo.mUnk_04->mUnk_6c;
+        data_020cfc60[0] = OSi_ThreadInfo.mCurrentThread->mId;
         data_020cfc84[0] = 1;
     }
     while (data_020cfb50.mUnk_08 > 0) {

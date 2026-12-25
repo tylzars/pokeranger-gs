@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020d4140.h"
+#include "ov002/code_0210d3ec.h"
 
 struct Unkov002_02114490Y;
 struct Unkov002_0210dc74Z;
@@ -46,10 +48,16 @@ struct Unk02113de0 : Unk02113de0A {
     /* 80 */ u8 mUnk_80;
 };
 
-extern struct UnkStruct_020dad98 data_ov002_021260f0;
 extern struct UnkStruct_020ed510B data_ov002_021298fc;
 extern struct CFieldActorManage data_ov002_02129960;
-extern struct CFieldActorManage data_ov002_0212c590;
 extern struct CFieldActorManage data_ov002_0212c968;
 
 void func_ov002_02114490(struct Unkov002_02114490Y *a0);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern s32 data_020b8824[];
+#ifdef __cplusplus
+}
+#endif

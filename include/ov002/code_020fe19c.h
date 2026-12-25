@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020d6408.h"
 
 struct Unkov002_020fecacY;
 struct Unkov002_020febf0X;
@@ -50,8 +51,6 @@ struct Unkov002_020feb38Y {
     /* bc6 */ u8 pad_bc6[0xa];
     /* bd0 */ u8 mUnk_bd0;
 };
-
-extern CFieldContext *data_ov002_021260e0;
 
 void func_ov002_020febf0(struct Unkov002_020febf0Y *a0, struct Unkov002_020febf0X *a1, s32 a2);
 

@@ -3,7 +3,6 @@
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void OSi_RescheduleThread(void);
-extern OSThreadSys data_020c6560;
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
 

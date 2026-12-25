@@ -152,11 +152,6 @@ struct Unkov004_022a7634 {
     /* 1c */ s32 mUnk_1c;
 };
 
-struct Unkov004_022b306c {
-    /* 00 */ u16 mUnk_00[2];
-    /* 04 */ u32 mUnk_04;
-};
-
 struct Unkov004_022a7634Z {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -186,8 +181,6 @@ struct Unkov004_022a7634X {
     /* 32 */ u8 pad_32[0x1a];
     /* 4c */ struct Unkov004_022a7634Y mUnk_4c;
 };
-
-extern struct Unkov004_022b306c data_ov004_022b306c;
 
 void func_ov004_022a7634(CPSSoc *a0) {
     HttpsState *v1 = a0->mHttpsState;

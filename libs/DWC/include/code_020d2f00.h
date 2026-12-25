@@ -101,3 +101,19 @@ void func_ov027_020d3794(s32 a0);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unkov027_020d4a3cB data_ov027_020eaca8;
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unkov027_020d37dcC data_ov027_020ea9e0;
+#ifdef __cplusplus
+}
+#endif

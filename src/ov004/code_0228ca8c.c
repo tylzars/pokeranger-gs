@@ -1,6 +1,7 @@
 #include "ov004/code_0228ca8c.h"
 #include "types.h"
 #include "ov004/code_02281b5c.h"
+#include "ov004/code_0228c6c0.h"
 
 BOOL func_ov004_0228ff84(void);
 ApWorkCopy *GetApWorkCopy(void);
@@ -14,7 +15,6 @@ void ReleaseApScan(void);
 BOOL HideSubScreenMessage(void);
 void func_ov004_02285ce0(void);
 void func_ov004_02281ba8(u32 third, u32 fourth);
-extern u8 gApScanKind;
 BOOL func_ov004_0227d510(void);
 void CopyApEntryToWorkCopy(s32 entryIndex);
 
@@ -31,7 +31,7 @@ void UpdateApScanRelease(void) {
         HideSubScreenMessage();
         ClearDispcntBits(1, 1);
         ClearDispcntBits(0, 0x15);
-        if (gApScanKind != 1) {
+        if (gApScanKind.mUnk_00 != 1) {
             ReleaseApScan();
             CopyApEntryToWorkCopy(GetApWorkCopy()->mEntryIndex);
             func_ov004_02281b6c(2, 1);

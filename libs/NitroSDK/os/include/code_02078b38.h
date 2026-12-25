@@ -8,15 +8,17 @@
 struct Unk02078b38;
 
 struct Unk02078b38 {
-    /* 0 */ u16 mUnk_00;
+    /* 0 */ u16 initialized;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ OSAlarm *mUnk_04;
-    /* 8 */ OSAlarm *mUnk_08;
+    /* 4 */ OSAlarm *head;
+    /* 8 */ OSAlarm *tail;
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern struct Unk02078b38 sAlarmQueue;
 
 void OS_CreateAlarm(OSAlarm *alarm);
 void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);

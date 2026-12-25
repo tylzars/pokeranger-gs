@@ -16,6 +16,7 @@
 #include "ov002/code_020ffa8c.h"
 #include "ov002/code_02105590.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020d4140.h"
 
 struct Unk02012ae0_38 {
     /* 00 */ struct Unk02029964 *mUnk_00;
@@ -1038,8 +1039,6 @@ struct Unkov002_020d4f3cB {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 (*mUnk_10)(...);
 };
-
-extern struct Unkov002_021260f0_3 data_ov002_021260f0;
 
 void func_ov002_020d4f3c(struct Unkov002_020d4140_5 *a0) {
     struct Unkov002_020d4f3cB **v1;

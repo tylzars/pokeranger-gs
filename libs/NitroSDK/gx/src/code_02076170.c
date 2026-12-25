@@ -2,19 +2,7 @@
 #include "code_02074110.h"
 #include "code_02076170.h"
 
-struct Unk020c64dc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 extern const u16 data_020a0d5c[16][3];
-extern struct Unk020c64dc data_020c64dc[1];
 
 s32 func_02076170(void) {
     s32 v1;

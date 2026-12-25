@@ -1,6 +1,5 @@
 #include "graphics_hardware_startup.h"
-
-extern VramBankMasks gVramBankMasks;
+#include "vram_bank_assign_reset_and_disable.h"
 
 void GX_InitGXState(void) {
     gVramBankMasks.mLcdc = 0;

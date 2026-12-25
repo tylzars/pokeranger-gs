@@ -90,7 +90,7 @@ void func_02060b20(struct Unk020601d4_3 *a0) {
     struct Unkov002_02117438_9 *v1;
     s32 v2;
 
-    v1 = (struct Unkov002_02117438_9 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), a0->mUnk_14);
+    v1 = (struct Unkov002_02117438_9 *) func_0205f25c(&data_020bd37c, a0->mUnk_14);
     a0->mUnk_18 = v1->mUnk_2e;
     v2 = v1->mUnk_40;
     if (v2 == 0xffff) {
@@ -216,8 +216,7 @@ void func_020612e0(s32 *a0, u8 *a1) {
     *a0 = (s32) a1;
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x1ac vs 0x1b4): not all dead stores of the reset before the third call
-// are kept
+// non-matching: size, frame
 void func_020612e8(u8 *a0) {
     u8 sp1c[32];
     struct Unk02009e6c sp0;

@@ -21,6 +21,8 @@ typedef struct {
 extern "C" {
 #endif
 
+extern PMWork gPowerCommand;
+
 BOOL PMi_Lock(void);
 
 #ifdef __cplusplus

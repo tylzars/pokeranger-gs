@@ -424,3 +424,5 @@ static inline UnkStruct_020422a4 *data_020b99f8_inline() {
 }
 
 void func_02043f58(s32 a, u16 b, s32 c);
+
+extern struct Unk020b8878 data_020b8878[];

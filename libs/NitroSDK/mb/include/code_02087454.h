@@ -267,6 +267,8 @@ struct Unk02087454C;
 extern "C" {
 #endif
 
+extern WorkerQueue *mbi_task_work;
+
 void MB_CommSetParentStateCallback(MBParentStateCallback parentStateCallback);
 void *MB_CommGetChildUser(u32 child);
 u32 MB_CommIsBootable(u32 child);

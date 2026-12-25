@@ -1,7 +1,6 @@
 #include "linked_palette_vram_alloc.h"
 #include "code_0206969c.h"
 
-extern NNS_GfdLnkPlttVramManager gPlttVramManager;
 s32 func_0206955c(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 *outAddr, u32 size,
                   u32 alignment);
 void func_02069ccc(void);

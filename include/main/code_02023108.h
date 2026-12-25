@@ -104,3 +104,13 @@ struct Unk020232c8_2;
 struct Unk0202359cZ;
 void func_0202359c(struct Unk0202359cZ *a0);
 s32 func_02023a98(struct Unk02023a98 *a0, struct Unk02023088_7 *a1);
+
+struct Unk0209704c {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u8 mUnk_04;
+    /* 05 */ u8 mUnk_05;
+    /* 06 */ u16 mUnk_06;
+};
+
+extern const struct Unk0209704c data_0209704c[130];

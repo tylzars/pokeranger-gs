@@ -2,11 +2,11 @@
 
 #include "main/code_02010000.h"
 #include "types.h"
+#include "code_0206a700.h"
+#include "code_02072fbc.h"
 
 struct Unk0200beb4;
 struct Unk020031ac;
-struct Unk02013018T;
-struct Unk02013018U;
 struct Unk02013018V;
 struct Unk02013018W;
 struct Unk02013018X;
@@ -23,14 +23,6 @@ struct Unk020139a0;
 struct Unk020139a0B;
 struct Unk020139d8;
 struct Unk02013af8B;
-
-struct Unk02013018T {
-    /* 0 */ u16 mUnk_00[4];
-};
-
-struct Unk02013018U {
-    /* 0 */ u16 mUnk_00[4];
-};
 
 struct Unk02013018V {
     /* 0 */ s32 mUnk_00;
@@ -111,8 +103,6 @@ struct Unk02013af8B {
     /* 4 */ s32 mUnk_04;
 };
 
-extern struct Unk02013018U data_0209c9c0[];
-extern struct Unk02013018T data_0209c9d8[];
 #include "fx_sincos.h"
 
 s32 func_02012fe8(s32 a0, s32 a1, s32 a2);

@@ -226,9 +226,9 @@ void CFieldMapDataManage::func_0203f420() {
     mUnk_08 = func_0202272c((struct Unk0202272c *) &mUnk_0c);
 }
 
-void *CFieldMapDataManage::func_0203f478(s32 a1) {
+struct Unk0203f478 *CFieldMapDataManage::func_0203f478(s32 a1) {
     if (mUnk_04 != 0 && a1 < mUnk_08) {
-        return func_02022754((struct Unk020bcf34_2 *) &mUnk_0c, a1);
+        return (struct Unk0203f478 *) func_02022754((struct Unk020bcf34_2 *) &mUnk_0c, a1);
     }
     return 0;
 }

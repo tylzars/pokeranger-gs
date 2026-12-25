@@ -31,6 +31,8 @@
 #include "main/code_0200148c.h"
 #include "main/code_0201fd68.h"
 #include "main/code_0202068c.h"
+#include "ov007/code_020d0b1c.h"
+#include "ov002/code_021160d8.h"
 
 struct Unkov030_020d2ed4X {
     /* 00 */ s32 pad_00[3];
@@ -1059,13 +1061,6 @@ struct Unkov030_020d3414V {
     /* 12e */ u8 mUnk_12e;
 };
 
-struct Unkov030_020d3414U {
-    /* 00 */ u8 pad_00[0x32];
-    /* 32 */ u16 mUnk_32;
-};
-
-extern struct Unkov030_020d3414U data_020b7c38;
-
 void func_ov030_020d3414(struct Unkov030_020d3414Y *a0, s32 a1, s32 a2) {
     struct Unkov030_020d3414Z **v1;
     s32 v2;
@@ -1155,11 +1150,6 @@ struct Unkov030_020d3708 {
     /* 30 */ s32 mUnk_30;
 };
 
-struct Unk020b7920_2 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u16 mUnk_14;
-};
-
 struct Unkov030_020d57a0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x8];
@@ -1175,7 +1165,6 @@ struct Unkov030_020d579c {
     /* 04 */ u8 pad_04[0x8];
 };
 
-extern struct Unk020b7920_2 data_020b7920;
 extern struct Unkov030_020d5798 data_ov030_020d5798[];
 extern struct Unkov030_020d579c data_ov030_020d579c[];
 extern struct Unkov030_020d57a0 data_ov030_020d57a0[];
@@ -1357,7 +1346,7 @@ void func_ov030_020d3814(struct Unkov030_020d3814 *a0) {
     if (v2 <= 0) {
         return;
     }
-    v3 = (struct Unkov002_02117438_14 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), v2);
+    v3 = (struct Unkov002_02117438_14 *) func_0205f25c(&data_020bd37c, v2);
     v4 = (struct Unkov030_020d3814Y *) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 2);
     if (!v4) {
         return;

@@ -39,6 +39,8 @@
 #include "g3_util.h"
 #include "unk_virtuals.h"
 #include "ov003/code_02116654.h"
+#include "ov003/code_021018e4.h"
+#include "ov003/code_020ff7fc.h"
 
 u8 data_ov003_0211dc28[16] = "LoadResource";
 u8 data_ov003_0211dc38[16] = "ReleaseResource";
@@ -192,8 +194,6 @@ void func_ov003_02117438(struct Unkov003_02117438Y *a0) {
 inline CCaptureContext::~CCaptureContext() {}
 
 CSkyCaptureContext::~CSkyCaptureContext() {}
-
-extern u8 data_020a29a4[];
 
 CSkyRatiButton::CSkyRatiButton() {}
 
@@ -439,8 +439,7 @@ s32 func_ov003_02117930(struct Unkov003_02117930Z *a0) {
                 }
                 ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))
                     ->func_020220cc(
-                        (s32) ((struct Unkov003_02117930W *) func_0205f25c((void *) ((u8 *) &data_020bd37c), (s32) v5))
-                            ->mUnk_2e,
+                        (s32) ((struct Unkov003_02117930W *) func_0205f25c(&data_020bd37c, (s32) v5))->mUnk_2e,
                         (s32) 0x40);
                 return 1;
             }
@@ -486,8 +485,8 @@ void func_ov003_02117a18(void) {
 
 struct Unkov003_02117bc4 {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 **mUnk_10;
-    /* 14 */ struct Unkov003_02123158 *mUnk_14;
+    /* 10 */ struct Unkov003_02125534 *mUnk_10;
+    /* 14 */ CSkyContext *mUnk_14;
 };
 
 struct Unk02002330_16 {
@@ -1023,40 +1022,6 @@ struct Unkov003_02113da0_2 {
     /* 428 */ s32 mUnk_428;
 };
 
-struct Unkov003_02123158 {
-    /* 0000 */ struct Unkov003_020fff8cB *mUnk_00;
-    /* 0004 */ u8 pad_04[0xcf8];
-    /* 0cfc */ struct Unkov003_02101df4_2 mUnk_cfc;
-    /* 0d14 */ u8 pad_d14[0x10];
-    /* 0d24 */ struct Unkov003_0210baec_3 mUnk_d24;
-    /* 0df4 */ struct Unkov003_021128d0_2 mUnk_df4;
-    /* 0e08 */ struct Unk020a1e78 *mUnk_e08;
-    /* 0e0c */ s32 mUnk_e0c;
-    /* 0e10 */ s32 mUnk_e10;
-    /* 0e14 */ s32 mUnk_e14;
-    /* 0e18 */ u8 pad_e18[0x8];
-    /* 0e20 */ s32 mUnk_e20;
-    /* 0e24 */ u8 mUnk_e24[0x18];
-    /* 0e3c */ s32 mUnk_e3c;
-    /* 0e40 */ s32 mUnk_e40;
-    /* 0e44 */ s32 mUnk_e44;
-    /* 0e48 */ s32 mUnk_e48;
-    /* 0e4c */ s32 mUnk_e4c;
-    /* 0e50 */ s32 mUnk_e50;
-    /* 0e54 */ u8 pad_e54[0xc];
-    /* 0e60 */ struct Unkov003_02113da0_2 mUnk_e60;
-    /* 128c */ struct Unkov003_02114138_2 mUnk_128c;
-    /* 1f6c */ u8 pad_1f6c[0x4];
-    /* 1f70 */ struct Unkov003_02115698_3 mUnk_1f70;
-    /* 1fd0 */ u8 mUnk_1fd0[0x280];
-    /* 2250 */ s32 mUnk_2250;
-    /* 2254 */ u8 pad_2254[0x20];
-    /* 2274 */ s32 mUnk_2274;
-    /* 2278 */ u8 pad_2278[0xc0];
-    /* 2338 */ u8 mUnk_2338[0x78];
-    /* 23b0 */ s32 mUnk_23b0;
-};
-
 struct Unkov003_020fff8cB {
     /* 00 */ s32 (*mUnk_00)(...);
     /* 04 */ u8 pad_04[0x14];
@@ -1064,22 +1029,11 @@ struct Unkov003_020fff8cB {
 };
 
 extern u8 data_ov003_0211dc28[];
-extern struct Unkov003_02123158 data_ov003_02123158;
-
-struct Unk02117bc4V {
-    virtual void m0();
-    virtual void m1();
-    virtual void m2();
-    virtual void m3();
-    virtual void m4();
-    virtual void m5();
-    virtual int **m6(s32 a);
-};
 void func_ov003_02117bc4(struct Unkov003_02117bc4 *a0) {
     func_02002960((*(struct Unk020aa2d4_15 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211dc98), 0x8f,
                   data_ov003_0211dc28);
     a0->mUnk_14 = &data_ov003_02123158;
-    a0->mUnk_10 = ((struct Unk02117bc4V *) a0->mUnk_14)->m6(5);
+    a0->mUnk_10 = a0->mUnk_14->func_v6(5);
     a0->mUnk_14->mUnk_e40 = 5;
     func_0201c65c(&data_020b4da4, 2, 0, 1);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 5, 0xb, 0x1d, 2);

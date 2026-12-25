@@ -38,6 +38,9 @@ typedef struct AlarmCallbackInfo {
 extern "C" {
 #endif
 
+extern UnkStruct_020c6920 sCommandFreeList;
+extern SNDCommand *data_020c6944[9];
+
 extern SNDCommand data_020c6c00[256];
 SNDCommand *SND_AllocCommand(u32 flags);
 void SND_PushCommand(SNDCommand *command);

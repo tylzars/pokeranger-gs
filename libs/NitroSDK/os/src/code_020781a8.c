@@ -6,7 +6,6 @@ asm void OS_SetProtectionRegion1(u32 param);
 void OS_SetArenaLo(OSArenaId id, void *newLo);
 void OS_SetArenaHi(OSArenaId id, void *newHi);
 void *OS_GetInitArenaLo(OSArenaId id);
-extern ArenaState sArenaState;
 u32 OS_GetConsoleType(void);
 asm void OS_SetProtectionRegion2(u32 param);
 void OS_InitLock(void);

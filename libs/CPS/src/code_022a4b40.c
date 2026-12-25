@@ -5,6 +5,7 @@
 #include "code_022a4b10.h"
 #include "code_02079d64.h"
 #include "code_022a4b40.h"
+#include "code_022a4f1c.h"
 
 struct Unkov004_022a4b40Z {
     /* 00 */ u16 mUnk_00;
@@ -16,12 +17,6 @@ struct Unkov004_022a4b40Z {
     /* 0c */ u8 mUnk_0c[0x30];
 };
 
-struct Unkov004_022a4b40Y {
-    /* 00 */ u8 pad_00[0x48];
-    /* 48 */ s32 (*mUnk_48)(void);
-};
-
-extern struct Unkov004_022a4b40Y gSendFailed;
 s32 func_ov004_022a04fc();
 
 static inline u16 func_ov004_022a4b40_swap16(u16 a) {

@@ -112,8 +112,6 @@ struct Unkov027_020d6464 {
     /* 2 */ u16 mUnk_02;
 };
 
-extern u8 data_ov027_020ea9e4[];
-
 s32 func_ov027_020d57fc(void);
 s32 func_ov027_020d5b48(void);
 s32 func_ov027_020d5ba8(void);

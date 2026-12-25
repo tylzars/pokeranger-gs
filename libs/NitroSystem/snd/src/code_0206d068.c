@@ -1,7 +1,7 @@
 #include "code_0206d068.h"
+#include "code_0206cb98.h"
 
 extern NNSFndList sFreeList;
-extern NNSFndList sPrioList;
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
 void ShutdownPlayer(NNSSndSeqPlayer *seq);

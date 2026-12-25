@@ -21,14 +21,6 @@
 #include "ov004/code_0228e37c.h"
 #include "mi_memory.h"
 
-struct Unkov004_022f1a5c {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-    /* 04 */ s32 mUnk_04;
-};
-
-extern struct Unkov004_022f1a5c data_ov004_022f1a5c;
-
 char data_ov004_022b2494[24] = "char/jbBgStep3.ncg.l";
 char data_ov004_022b24ac[24] = "char/ybBgStep3.ncl.l";
 char data_ov004_022b24c4[20] = "char/xb4Multi.nsc.l";
@@ -95,7 +87,7 @@ void func_ov004_0228e1d0(void) {
         sp4.mUnk_0a = v1->mEntryIndex + 1;
     }
     v2 = func_ov004_0226c210((struct Unkov004_0226c210 *) &sp4);
-    (*(struct Unkov004_022f1a5c *) &data_ov004_022f1a5c).mUnk_04 = v2;
+    data_ov004_022f1a5c.mUnk_04 = v2;
     if (v2 != 0 && sp0 == 0) {
         DWCi_AC_InsertApInfo(v1->mEntryIndex, v1);
     }

@@ -3,7 +3,6 @@
 #include "ov004/edit_keyboard_touch.h"
 #include "types.h"
 
-extern EditKeyboard *gEditKeyboard;
 void StartSoundSeq(u32 index);
 void func_ov004_0227f5dc(int page);
 

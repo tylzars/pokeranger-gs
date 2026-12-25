@@ -1,7 +1,7 @@
 #include "code_022a746c.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_022a6ef0.h"
 
-extern u8 gRandomByteStateMixed;
 void CPSi_sha1_result(Hash20Context *context, u8 *digest);
 void CPSi_sha1_calc(void *rawContext, const u8 *input, u32 inputLength);
 extern u8 gRandomByteState[SHA1_DIGEST_SIZE];

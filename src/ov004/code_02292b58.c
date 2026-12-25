@@ -9,7 +9,6 @@
 struct Unkov004_02298954;
 void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1);
 
-extern MessageBox *gMessageBox;
 void GetOamRangeEntryPosition(OamRange *range, int index, s32 *xPos, s32 *yPos);
 void PlaceMessageBox(s32 yPos);
 

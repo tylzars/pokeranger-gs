@@ -1,6 +1,6 @@
 #include "code_020880d8.h"
+#include "code_020892e8.h"
 
-extern struct MB_CommPWork *mbc;
 int MBi_BlockHeaderEnd(int size, u32 childMask, void *data);
 u8 *MBi_MakeParentSendBuffer(ParentMessage *message, u8 *output);
 

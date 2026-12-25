@@ -15,6 +15,7 @@
 #include "ov002/code_020e9be0.h"
 #include "main/code_0200e724.h"
 #include "main/code_02028e3c.h"
+#include "ov002/code_020dcee0.h"
 
 struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0) {
     struct Unkov002_020e4224Z *v1 = 0;
@@ -36,10 +37,9 @@ struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0) {
 CFieldTeleportState::CFieldTeleportState() {}
 
 struct Unkov002_020e4224Z data_ov002_02121444[10] = {
-    {5, {0x19, 0, 0, 0}},    {0xb, {0x45, 0, 1, 0}},  {0xf, {0x64, 0, 2, 0}},
-    {0x11, {0x73, 0, 1, 0}}, {0x17, {0xb2, 0, 1, 0}}, {0x1a, {0xec, 0, 1, 0}},
-    {0x1e, {0xfb, 0, 1, 0}}, {0x1f, {0x1f, 1, 0, 0}}, {0x21, {0x56, 1, 1, 0}},
-    {0x21, {0x52, 1, 0, 0}}};
+    {5, {0x19, 0, 0, 0}},    {0xb, {0x45, 0, 1, 0}},  {0xf, {0x64, 0, 2, 0}},  {0x11, {0x73, 0, 1, 0}},
+    {0x17, {0xb2, 0, 1, 0}}, {0x1a, {0xec, 0, 1, 0}}, {0x1e, {0xfb, 0, 1, 0}}, {0x1f, {0x1f, 1, 0, 0}},
+    {0x21, {0x56, 1, 1, 0}}, {0x21, {0x52, 1, 0, 0}}};
 
 void CFieldTeleportState::func_v0(CFieldContext *a1) {
     struct Unkov002_020f7764Z *v1;
@@ -57,9 +57,8 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
     func_ov002_020f7764(v1, 0x7fca, -1);
     func_0201df04(d, 0, *(u16 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) ((s32) a1) + 0x1f1c) + 0x838) + 0x2e));
     if ((u16) (*(u16 *) ((u8 *) ((s32) a1) + 0x22b8) + 0xfffe) <= 1) {
-        v2 = func_ov002_020e4224(*(u8 *) ((u8 *) ((CFieldMapDataManage *) &data_020b7954)
-                                              ->func_0203f478(*(s32 *) ((u8 *) ((s32) a1) + 0x1f30)) +
-                                          1));
+        v2 = func_ov002_020e4224(
+            *(u8 *) ((u8 *) data_020b7954.func_0203f478(*(s32 *) ((u8 *) ((s32) a1) + 0x1f30)) + 1));
         if (v2 != 0) {
             *(s32 *) ((u8 *) this + 0x5c) = *(s16 *) ((u8 *) v2 + 2);
             *(s32 *) ((u8 *) this + 0x60) = *(s16 *) ((u8 *) v2 + 4);
@@ -329,8 +328,6 @@ struct Unkov002_02126138B_5 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 (*mUnk_1c)(...);
 };
-
-extern struct Unkov002_02126138B_5 *data_ov002_02126138;
 
 // non-matching: regs
 void func_ov002_020e449c(struct Unkov002_020e449c *a0, struct Unkov002_020e449cB *a1) {

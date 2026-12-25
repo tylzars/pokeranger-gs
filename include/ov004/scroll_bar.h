@@ -25,6 +25,8 @@ typedef struct ScrollBar {
 extern "C" {
 #endif
 
+extern ScrollBar *gScrollBar;
+
 u8 GetScrollBarOffset(void);
 u8 GetScrollBarEvent(void);
 

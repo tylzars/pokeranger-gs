@@ -1,10 +1,10 @@
 #include "code_022a1f1c.h"
+#include "code_02076f40.h"
+#include "code_022a0814.h"
 
 void func_ov004_022a17e8(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent);
 u32 get_targetip(u32 a0);
-extern OSThreadInfo OSi_ThreadInfo;
 void func_ov004_022a0f64(u32 address);
-extern OSThread gTcpipThread;
 u8 *func_ov004_022a0e94(u32 address);
 
 CPSSoc *check_listener(const IpHeader *ipHeader, const TcpHeader *tcpHeader) {

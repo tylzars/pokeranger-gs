@@ -19,6 +19,8 @@ typedef struct NNS_GfdLnkPlttVramManager {
 extern "C" {
 #endif
 
+extern NNS_GfdLnkPlttVramManager gPlttVramManager;
+
 void NNS_GfdInitLnkPlttVramManager(u32 szByte, void *pManagementWork, u32 szByteManagementWork, int useAsDefault);
 u32 NNS_GfdAllocLnkPlttVram(u32 szByte, s32 b4Pltt, u32 opt);
 s32 NNS_GfdFreeLnkPlttVram(u32 plttKey);

@@ -21,6 +21,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
+#include "main/code_0205c000.h"
 
 struct Unk02022610;
 s32 func_02022664(struct Unk02022610 *a0, s32 a1);
@@ -43,13 +44,6 @@ struct Unkov002_02108724X {
     /* 00 */ u8 pad_00[0x32];
     /* 32 */ struct Unkov002_02108724Y mUnk_32[1];
 };
-
-struct Unkov002_02108724W {
-    /* 00 */ struct Unkov002_02108724X *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-extern struct Unkov002_02108724W data_020bd32c;
 
 s32 func_ov002_02108724(struct Unkov002_02108724Z *a0) {
     s32 v1;
@@ -75,7 +69,7 @@ s32 func_ov002_02108724(struct Unkov002_02108724Z *a0) {
                 func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, a0->mUnk_2398, 2);
             }
             a0->mUnk_23a0 = a0->mUnk_23a0 | (1 << a0->mUnk_2398);
-            v3 = data_020bd32c.mUnk_00->mUnk_32[data_020bd32c.mUnk_04].mUnk_00;
+            v3 = ((struct Unkov002_02108724X *) data_020bd32c.mUnk_00)->mUnk_32[data_020bd32c.mUnk_04].mUnk_00;
             if (v3 == 0x21) {
                 v4 = a0->mUnk_23a0;
                 if ((v4 & 0x1f) == 0x1f) {
@@ -325,7 +319,7 @@ void func_ov002_02108d28(struct Unkov002_02108d28 *a0) {
 
     a0->mUnk_23d8 = 0;
     for (v1 = 0; v1 < 7; v1++) {
-        a0->mUnk_23dc[v1] = ((Unk020bd32c *) &data_020bd32c)->func_0205cc5c(v1, -1);
+        a0->mUnk_23dc[v1] = (&data_020bd32c)->func_0205cc5c(v1, -1);
         v4 = a0->mUnk_23dc[v1];
         if (v4 < 0) {
             break;
@@ -334,16 +328,16 @@ void func_ov002_02108d28(struct Unkov002_02108d28 *a0) {
         a0->mUnk_23f8[v1] = v5->mUnk_3c;
         a0->mUnk_2414[v1] = v5->mUnk_30;
         a0->mUnk_2430[v1] = v5->mUnk_31;
-        if (((Unk020bd32c *) &data_020bd32c)->func_0205ccf0(v1, -1) == 0x58010fff ||
-            (0xfff & (((Unk020bd32c *) &data_020bd32c)->func_0205ccf0(v1, -1) >> 0x10)) == 0x801 ||
-            (0xfff & (((Unk020bd32c *) &data_020bd32c)->func_0205ccf0(v1, -1) >> 0x10)) == 0x803) {
+        if ((&data_020bd32c)->func_0205ccf0(v1, -1) == 0x58010fff ||
+            (0xfff & ((&data_020bd32c)->func_0205ccf0(v1, -1) >> 0x10)) == 0x801 ||
+            (0xfff & ((&data_020bd32c)->func_0205ccf0(v1, -1) >> 0x10)) == 0x803) {
             a0->mUnk_244c[v1] = 1;
         } else {
             a0->mUnk_244c[v1] = 0;
         }
         a0->mUnk_23d8++;
     }
-    a0->mUnk_2468 = ((Unk020bd32c *) &data_020bd32c)->func_0205c418(0);
+    a0->mUnk_2468 = (&data_020bd32c)->func_0205c418(0);
     v6 = a0->mUnk_2468;
     v7 = (struct Unk0205f2b4_2 *) data_020bd3a4.func_0205f2b4(v6);
     a0->mUnk_246c = v7->mUnk_02;

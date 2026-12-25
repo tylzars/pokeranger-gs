@@ -18,6 +18,8 @@ typedef struct WCMCpsifWork {
 extern "C" {
 #endif
 
+extern WCMCpsifWork gWcmCpsifWork;
+
 WCMApList *WcmGetOldestApList(void);
 WCMApList *WcmSearchApList(const u8 *bssid);
 WCMApList *WcmSearchIndexedApList(u32 index);

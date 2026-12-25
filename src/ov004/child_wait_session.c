@@ -7,7 +7,6 @@
 
 struct ApStore *func_ov004_02290b10(void);
 void ClearChildWaitSharedEntries(void);
-extern ChildWaitSessionView *gChildWaitSessionView;
 
 void InitChildWaitSession(ChildWaitSessionView *session, ChildWaitParams *params) {
     gChildWaitSessionView = session;

@@ -244,6 +244,8 @@ typedef struct {
 extern "C" {
 #endif
 
+extern ArenaState sArenaState;
+
 asm void OSi_WaitVCount0(void);
 void OS_Init(void);
 void OS_InitArena(void);

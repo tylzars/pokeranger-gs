@@ -46,17 +46,6 @@ struct Unkov004_02281cccB_2 {
     /* 11 */ u8 pad_11[0x3];
 };
 
-struct Unk020bd52c {
-    /* 0000 */ u32 mUnk_00;
-    /* 0004 */ u8 mUnk_04;
-    /* 0005 */ u8 pad_05[0x1b];
-    /* 0020 */ struct Unkov004_02281cccB_2 mUnk_20;
-    /* 0034 */ u8 pad_34[0x3fcc];
-    /* 4000 */ u16 mUnk_4000;
-    /* 4002 */ u8 pad_4002[0x2];
-    /* 4004 */ void *mUnk_4004;
-};
-
 struct Unk02062d28C_2 {
     /* 00 */ u8 pad_00[0x1];
 };
@@ -70,11 +59,11 @@ struct Unk0209c8f0 {
     u8 mUnk_00[0x10];
 };
 
-s32 func_02062d28(struct Unk02062904 *a0, void **a1) {
+s32 func_02062d28(struct Unk020628b4 *a0, void **a1) {
     if (a1) {
         *a1 = 0;
     }
-    ((s32(*)(...)) MI_CpuFill8)(((struct Unk020bd52c *) &data_020bd52c), 0, 0x4000);
+    ((s32(*)(...)) MI_CpuFill8)((&data_020bd52c), 0, 0x4000);
     func_020629b8(a0);
     s32 v1;
     do {
@@ -1343,8 +1332,6 @@ void CTutorialManage::func_02063a0c() {
     v1 = mUnk_14;
     v1->mUnk_260 = v1->mUnk_260 & -0x80000001;
 }
-
-extern u8 data_020a29a4[];
 
 CTutorialObject::CTutorialObject() {
     mUnk_25c = 0;

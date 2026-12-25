@@ -12,6 +12,7 @@
 #include "code_020d2c04.h"
 #include "code_020d64b4.h"
 #include "code_020d1a78.h"
+#include "code_020d1600.h"
 
 struct Unkov027_020d1a78Z {
     /* 000 */ s32 pad_00[870];
@@ -30,7 +31,7 @@ struct Unkov027_020d1a78Y {
     /* 08 */ struct Unkov027_020d1a78Z *mUnk_08;
 };
 
-// non-matching: size: 16 bytes smaller (0x258 vs 0x268); 52 words differ (first +0x3c)
+// non-matching: size
 void func_ov027_020d1a78(u32 a0) {
     s32 v1;
     struct Unkov027_020d1a78Z *v2;

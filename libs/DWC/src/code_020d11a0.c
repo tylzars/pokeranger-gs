@@ -4,7 +4,6 @@
 #include "code_02085d68.h"
 
 s32 func_ov027_020d50e4(void);
-extern struct Unkov027_020d11a0C *data_ov027_020eac90;
 s32 func_ov027_020d536c(void);
 s32 func_ov027_020d503c(s32 a0);
 void func_ov027_020d14c8(struct Unkov027_020d14c8 *a0);

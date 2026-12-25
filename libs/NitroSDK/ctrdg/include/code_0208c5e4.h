@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0208c8b8.h"
 
 struct Unk020cf560;
 struct Unk020cf640;
@@ -24,7 +25,6 @@ struct Unk020cf640 {
     /* c4 */ u8 pad_c4[0x24];
 };
 
-extern struct Unk020cf560 data_020cf560;
 extern struct Unk020cf640 data_020cf640;
 
 void CTRDG_Init(void);

@@ -15,6 +15,7 @@
 #include "main/code_02022580.h"
 #include "main/code_0203f8f4.h"
 #include "ov002/code_020daeac_ov002.h"
+#include "main/code_0205c43c.h"
 
 struct Unkov023_020d5ca0_2 {
     /* 000 */ u8 mUnk_00[0x10];
@@ -679,8 +680,6 @@ struct Unkov002_020f7a40T {
     /* 3c */ s32 pad_3c[16];
 };
 
-extern u8 data_020b7954[];
-
 void func_ov002_020f7a40(struct Unkov002_020f7a40Y *a0, s32 a1, s32 a2) {
     struct Unkov002_020f7a40W *v1;
     s32 v2;
@@ -703,8 +702,8 @@ void func_ov002_020f7a40(struct Unkov002_020f7a40Y *a0, s32 a1, s32 a2) {
     v5 = a0->mUnk_7b6;
     v6 = -1;
     if (v4 == 0) {
-        v7 = (struct Unkov002_020f7a40V *) ((CFieldMapDataManage *) data_020b7954)
-                 ->func_0203f478((*(struct Unkov002_020f7a40W **) &data_ov002_021260e0)->mUnk_1f30);
+        v7 = (struct Unkov002_020f7a40V *) data_020b7954.func_0203f478(
+            (*(struct Unkov002_020f7a40W **) &data_ov002_021260e0)->mUnk_1f30);
         if (v3 != 0) {
             v2 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v3,
                                func_02040df8((CMapPlacementDataLayerFloorAttribute *) v3,

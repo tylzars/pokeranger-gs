@@ -1,8 +1,8 @@
 #include "code_022a35f0.h"
 #include "code_022a353c.h"
+#include "code_02076f40.h"
 
 s32 func_ov004_022a7b84(CPSSoc *a0);
-extern OSThreadInfo OSi_ThreadInfo;
 
 s32 func_ov004_022a35f0(void) {
     CPSSoc *v1;

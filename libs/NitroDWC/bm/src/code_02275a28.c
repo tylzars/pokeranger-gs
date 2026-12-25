@@ -1,7 +1,5 @@
 #include "code_02275a28.h"
-
-extern struct Unkov004_02275a28 data_ov004_022ef468;
-extern struct Unkov004_02275a28C data_ov004_022ef460;
+#include "code_022758d0.h"
 
 void func_ov004_02275a28(s32 a0, s32 a1) {
     if (data_ov004_022ef460.mUnk_00 == 9) {

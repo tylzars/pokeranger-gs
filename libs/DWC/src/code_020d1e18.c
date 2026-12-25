@@ -1,7 +1,7 @@
 #include "code_020d1e18.h"
 #include "code_02079d64.h"
+#include "code_020d1600.h"
 
-extern struct Unkov027_020d1a14 data_ov027_020eac94;
 void func_ov027_020d1960(void);
 void func_ov027_020d6830(void *a0, s32 a1, s32 a2, s32 a3);
 

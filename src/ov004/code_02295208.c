@@ -9,7 +9,6 @@
 #include "code_02085794.h"
 #include "ov004/code_02292d70.h"
 
-extern ChildWaitSessionView *gChildWaitSessionView;
 u16 GetWhConnectedMask(void);
 u32 GetWhState(void);
 u8 *func_ov004_02294924(u32 aid);

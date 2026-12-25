@@ -186,7 +186,6 @@ void func_0204bb5c(struct Unk0204bb5cY *a0) {
     }
 }
 
-extern u8 data_020a29a4[];
 extern const s32 data_020a7c74[];
 
 struct Unk0204bbf4 {

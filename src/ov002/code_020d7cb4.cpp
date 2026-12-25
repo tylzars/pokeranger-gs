@@ -31,6 +31,7 @@
 #include "main/code_0205ea50.h"
 #include "main/code_02059f14.h"
 #include "main/code_0205b768.h"
+#include "ov002/code_020d6408.h"
 
 struct Unkov002_02105924_7;
 struct Unkov002_02105abc_42;
@@ -944,9 +945,7 @@ struct Unkov002_020d7d20_2 {
 
 extern u8 data_ov002_02126160[];
 extern u8 data_ov002_02129248[];
-extern s32 data_ov002_02129914;
 extern s32 data_ov002_02129918;
-extern s32 data_ov002_0212991c;
 
 void func_ov002_020d7d20(struct Unkov002_020d7d20_2 *a0) {
     s32 v1;
@@ -990,8 +989,8 @@ void func_ov002_020d7d20(struct Unkov002_020d7d20_2 *a0) {
     func_02014890((struct CLargeBmpMapBase *) &a0->mUnk_c50);
     func_0203fa74((struct Unk0203f8f4Z *) &a0->mUnk_1f74);
     data_ov002_02129918 = 0;
-    data_ov002_02129914 = 0;
-    data_ov002_0212991c = 0;
+    data_ov002_02129914.mUnk_00 = 0;
+    data_ov002_0212991c.mUnk_00 = 0;
     func_02023108((struct Unk020b6468_11 *) &data_020b6468);
     func_ov002_020d3bc8((struct UnkStruct_020d3894 *) &a0->mUnk_b0);
     func_ov002_021048f4((UnkStruct_0210132c *) data_ov002_02126160);

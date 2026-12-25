@@ -18,6 +18,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_02003060.h"
 #include "code_02070dfc.h"
+#include "ov028/code_020d1b80_ov028.h"
 
 struct Unk020114d4_49 {
     /* 00 */ u8 pad_00[0x18];
@@ -534,35 +535,6 @@ struct Unkov028_020d2c7c_7 {
     /* 46 */ u8 pad_46[0x2];
 };
 
-struct Unkov028_020d233c_5 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ struct Unkov028_020d2c7c_7 mUnk_120;
-    /* 168 */ u8 pad_168[0x10];
-    /* 178 */ struct Unkov028_020ecde8 *mUnk_178;
-    /* 17c */ u8 mUnk_17c[0x38];
-    /* 1b4 */ u8 mUnk_1b4[0x14];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ s32 mUnk_1cc;
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ struct Unk020c15a8_6 *mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 pad_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ u8 pad_664[0x4];
-    /* 668 */ s32 mUnk_668;
-};
-
-struct Unkov028_020dd700_5 {
-    /* 00 */ struct Unkov028_020d233c_5 *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ void *mUnk_10;
-};
-
 struct Unk02010b3cB_4 {
     /* 000 */ u8 pad_00[0x8];
     /* 008 */ s32 (*mUnk_08)(...);
@@ -598,8 +570,6 @@ struct Unk02010b3cB_4 {
     /* 0fc */ s32 (*mUnk_fc)(...);
     /* 100 */ s32 (*mUnk_100)(...);
 };
-
-extern struct Unkov028_020dd700_5 data_ov028_020dd700;
 
 void *func_ov028_020d41a8(struct Unk020c15a8_6 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unk020108b8_8 *v1;
@@ -766,7 +736,6 @@ extern "C" s32 func_02065a80(void *a0, s32 a1);
 
 CDemoObjectManage::~CDemoObjectManage() {}
 
-extern u8 data_020a29a4[];
 extern u8 data_ov028_020dd06c[];
 extern u8 data_ov028_020dd108[];
 

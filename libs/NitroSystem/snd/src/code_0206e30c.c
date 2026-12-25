@@ -4,7 +4,7 @@
 #include "code_0207d6e4.h"
 #include "fs_file_seek.h"
 
-// non-matching: regs, sched: 12 words differ (first +0x2c)
+// non-matching: regs, sched
 s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3) {
     struct Unk0206e30cX *v1;
     s32 v2;
@@ -19,9 +19,9 @@ s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3) {
     u32 v11;
     s32 v12;
 
-    v1 = (*(struct Unk0206e30cX **) &sCurrent);
+    v1 = ((*(struct Unk0206e30cX **) &sCurrent));
     v2 = ((s32) a1);
-    v3 = (*(struct Unk0206e30cX **) &sCurrent)->mUnk_84;
+    v3 = ((*(struct Unk0206e30cX **) &sCurrent))->mUnk_84;
     v4 = a3;
     if (a0 >= v3->mUnk_08) {
         return -1;
@@ -64,5 +64,5 @@ s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3) {
 }
 
 void func_0206e3d4(FSFileID *a0) {
-    *a0 = (*(struct Unk0206e30cX **) sCurrent)->mUnk_7c;
+    *a0 = ((struct Unk0206e30cX *) sCurrent)->mUnk_7c;
 }

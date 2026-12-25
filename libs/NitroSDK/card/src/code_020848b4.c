@@ -3,8 +3,7 @@
 #include "code_02084ac0.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "wireless_library_init_and_messaging.h"
-
-extern WMState wmInitialized;
+#include "code_02084568.h"
 
 s32 func_020848b4(void) {
     s32 v1;

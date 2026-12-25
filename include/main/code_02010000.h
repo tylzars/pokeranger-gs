@@ -4,6 +4,7 @@
 #include "main/code_02012764.h"
 #include "types.h"
 #include "main/code_02012314.h"
+#include "code_02072fbc.h"
 
 struct Unk01ff8050B;
 struct Unk02010a20T;

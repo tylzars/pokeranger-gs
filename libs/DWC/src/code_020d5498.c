@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ov027/code_020d4b68.h"
 #include "code_02079d64.h"
+#include "code_020d5524.h"
 
 s32 func_ov027_020d5498(void) {
     return 0x20;

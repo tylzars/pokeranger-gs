@@ -5,7 +5,7 @@
 #include "code_020776b4.h"
 #include "code_02077ebc.h"
 
-void func_0206fe40(Unk0206fe40B *a0, u32 a1) {
+void func_0206fe40(Unk0206fe40 *a0, u32 a1) {
     OS_CreateThread(&a0->mUnk_00, func_02070ca4, a0, &a0->mUnk_4c0, 0x400, a1);
     NNS_FndInitList(&a0->mUnk_4e0, 0);
     OS_InitMutex(&a0->mUnk_4c8);

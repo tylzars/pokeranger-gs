@@ -1,6 +1,6 @@
 #include "code_02083150.h"
+#include "code_02083370.h"
 
-extern CARDiCommon gAccessState;
 extern CardCommandArg data_020c8640;
 void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void DC_FlushRange(const void *addr, u32 size);

@@ -1,8 +1,7 @@
 #include "code_0206ff60.h"
 #include "code_020680f0.h"
 #include "processor_interrupt_flags_and_halt.h"
-
-extern NNSFndList sFreeCommandList;
+#include "code_0206df8c.h"
 
 LoadCommand *AllocLoadCommand(void) {
     u32 enabled;

@@ -2,6 +2,8 @@
 
 #include "ov002/code_020d6408_types.h"
 #include "types.h"
+#include "ov003/code_020da4c8.h"
+#include "ov003/code_02102428.h"
 
 struct UnkStruct_0200937c;
 struct UnkStruct_0200e61c;
@@ -27,17 +29,6 @@ public:
     /* 1e6 */ s16 mUnk_1e6;
     /* 1e8 */ s16 mUnk_1e8;
     /* 1ea */ s16 mUnk_1ea;
-};
-
-class UnkStruct_021009ec {
-public:
-    void func_ov003_021009ec(s32 a, s32 b);
-    BOOL func_ov003_02106bbc_inline() {
-        return mUnk_20 != 0;
-    }
-
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 mUnk_20;
 };
 
 class UnkStruct_02101e2c {
@@ -118,16 +109,6 @@ struct Unk02106bbcB {
     /* 23b0 */ CCaptureContext *mUnk_23b0;
 };
 
-struct Unk02126550 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
-    /* 20 */ u16 mUnk_20;
-};
-
 class UnkStruct_02107494 {
 public:
     void func_ov003_02107494(struct Unk02106bbcB *a);
@@ -149,11 +130,8 @@ public:
     /* 27c */ s32 mUnk_27c;
 };
 
-extern UnkStruct_021009ec data_ov003_02122cd8;
-extern struct Unk02126550 data_ov003_02126550;
 extern char data_ov003_0211cf2c[];
 extern char data_ov003_0211cf38[];
 extern char data_ov003_0211cf3c[];
-extern struct UnkStruct_0200e61c data_ov003_0211e4dc;
 
 void func_ov003_020d351c(CCaptureContext *a, s32 b);

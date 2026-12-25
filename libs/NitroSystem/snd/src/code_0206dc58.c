@@ -57,6 +57,6 @@ void func_0206dc58(struct Unkov004_022f1a8c_4 *a0, void *a1, void *a2, s32 a3) {
     }
     a0->mUnk_30 = 1;
     if (NNS_SndArcSetup((NNSSndArc *) a0, (void *) a2, a3) != 0) {
-        (*(struct Unkov004_022f1a8c_4 **) &sCurrent) = a0;
+        sCurrent = (NNSSndArc *) a0;
     }
 }

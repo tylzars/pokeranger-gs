@@ -20,8 +20,6 @@
 #include "main/code_0204e55c.h"
 #include "unk_virtuals.h"
 
-extern u8 data_020a29a4[];
-
 const u8 data_ov003_02119798[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 
 CSkyDirectionActor::CSkyDirectionActor() {

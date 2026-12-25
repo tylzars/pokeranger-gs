@@ -74,6 +74,6 @@ void func_ov002_020fd02c(struct Unk020108b8_13 *a0, s32 a1);
 #include "main/code_02055f40.h"
 #include "main/code_0205f000.h"
 #include "ov002/code_020feddc.h"
+#include "ov002/code_020d6408.h"
 
 extern s32 data_ov002_021241c4[2];
-extern CFieldContext *data_ov002_021260e0;

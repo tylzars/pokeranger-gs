@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov003/code_020d3f24.h"
 #include "main/code_0200910c.h"
 #include "main/code_0205167c.h"
 
@@ -88,7 +89,7 @@ struct Unkov003_020f158cZ {
 
 void func_ov003_020f12e0(struct Unkov003_020f0fa4_7 *a0, s32 a1, s32 a2);
 void func_ov003_020f147c(struct Unkov003_020f147c *a0, s32 a1);
-void func_ov003_020f14dc(s32 a0, struct Unkov003_0211e4dc *a1);
+void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1);
 void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, CCapturePokemon *a1);
 void func_ov003_020f1720(struct Unk020108b8_10 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020f1904(struct Unk020108b8_10 *a0, s32 a1);

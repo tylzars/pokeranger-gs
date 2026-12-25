@@ -376,7 +376,7 @@ s32 func_ov002_0211b590(void) {
         v3 = *(u8 *) func_0205d9b8(
             (Unk020bd32c *) (&data_020bd32c),
             ((struct Unkov002_02117438_10 * (*) (...)) func_0205f25c)(
-                ((u8 *) &data_020bd37c),
+                &data_020bd37c,
                 ((struct Unk0205f450_2 * (*) (...)) func_0205f450)(((u8 *) &data_020bd444), v2)->mUnk_02)
                 ->mUnk_2e);
         v2++;
@@ -423,7 +423,7 @@ s32 func_ov002_0211b678(void) {
         v3 = *(u8 *) func_0205d9b8(
             (Unk020bd32c *) (&data_020bd32c),
             ((struct Unkov002_02117438_10 * (*) (...)) func_0205f25c)(
-                ((u8 *) &data_020bd37c),
+                &data_020bd37c,
                 ((struct Unk0205f450_2 * (*) (...)) func_0205f450)(((u8 *) &data_020bd444), v2)->mUnk_02)
                 ->mUnk_2e);
         v2++;

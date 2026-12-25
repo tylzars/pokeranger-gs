@@ -64,6 +64,7 @@ typedef struct {
 extern "C" {
 #endif
 
+extern WMState wmInitialized;
 void CARD_TerminateForPulledOut(void);
 void CARDi_CheckPulledOutCore(u32 id);
 void CARDi_SendtoPxi(u32 data, u32 wait);

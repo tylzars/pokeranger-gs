@@ -22,6 +22,7 @@
 #include "ov003/code_020f12e0.h"
 #include "fixed_arctangent.h"
 #include "unk_virtuals.h"
+#include "ov003/code_020da4c8.h"
 
 struct Unk02013d90_18 {
     /* 00 */ s32 mUnk_00;
@@ -156,28 +157,14 @@ struct Unkov003_020f4504_4 {
     /* 2515 */ u8 pad_2515[0x3];
 };
 
-struct Unkov003_0211e4dc_8 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02010668_7 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ s32 mUnk_34;
-};
-
 struct Unkov003_020f457cB {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ s32 (*mUnk_14)(...);
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-extern struct Unkov003_0211e4dc_8 data_ov003_0211e4dc;
-
 void func_ov003_020f457c(struct Unkov003_020f4504_4 *a0) {
-    struct Unkov003_0211e4dc_8 *v1;
+    CCaptureActorDataManage *v1;
     struct Unkov003_020f457cB **v2;
     struct Unkov003_020f457cB **v3;
     struct Unkov003_020f457cB **v4;

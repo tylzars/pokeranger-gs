@@ -20,6 +20,7 @@
 #include "unk_virtuals.h"
 #include "ov002/code_0210e584.h"
 #include "main/code_02043bdc.h"
+#include "ov002/code_020d2f50.h"
 
 s32 data_020a7d18[8] = {0x1b, 0x1d, 0x1f, 0x21, 4, 5, 6, 7};
 s32 data_020a7d58[4] = {0x1a, 0x1c, 0x1e, 0x20};
@@ -650,7 +651,7 @@ void func_0204dcd0(struct Unk0204cd84_2 *a0, s32 a1) {
                                                                         (a1 << 2) + 1, v7 + 0xe00, v8, v9, v10, 0x172));
         a0->mUnk_128[a1] = v5;
     }
-    v11 = (struct Unkov002_02117438_8 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), (u16) v4->mUnk_08);
+    v11 = (struct Unkov002_02117438_8 *) func_0205f25c(&data_020bd37c, (u16) v4->mUnk_08);
     if (!v11) {
         return;
     }
@@ -878,13 +879,11 @@ struct Unk0204de5cD {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-extern struct Unkov002_021260e0_23 *data_ov002_021260e0;
-
 void func_0204de5c(struct Unk0204de5c *a0, s32 a1) {
     struct Unk0204de5cD **v1;
 
     if (a1 < 0) {
-        a1 = data_ov002_021260e0->mUnk_2fc.mUnk_d04.mUnk_f34;
+        a1 = data_ov002_021260e0->mUnk_1f34;
     }
     ((UnkVirtuals *) a0)->func_v13(a1);
     a0->mUnk_13c = 0;
@@ -1083,17 +1082,6 @@ struct Unk0204e2d8Y {
     /* 218 */ u16 mUnk_218;
     /* 21a */ u8 pad_21a[0xa];
 };
-
-struct Unk0204e2d8X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-extern struct Unk0204e2d8X data_020a7ccc;
 
 void func_0204e2d8(s32 a0, struct Unk0204e2d8Z **a1) {
     struct Unk0204e2d8Y *v1;

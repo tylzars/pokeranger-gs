@@ -17,7 +17,6 @@
 #include "unk_virtuals.h"
 #include "code_02070dfc.h"
 
-extern u8 data_020a29a4[];
 extern u8 data_ov003_0211d134[];
 
 CSkyActor::CSkyActor()

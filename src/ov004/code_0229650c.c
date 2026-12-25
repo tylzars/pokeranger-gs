@@ -5,7 +5,6 @@
 #include "types.h"
 
 void *func_ov004_022975e8(u32 size, s32 alignment);
-extern NceImage *gNceFiles[2];
 void func_ov004_0229644c(u32 slot, u32 imageIndex, OamEntry *destination);
 OamRange *func_ov004_02295f60(u32 screen, s32 entryCount, s32 fromFront);
 OamEntry *GetOamRangeEntry(OamRange *range, int index);

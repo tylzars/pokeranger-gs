@@ -11,8 +11,6 @@
 #include "ov023/code_020d641c_ov023.h"
 #include "unk_virtuals.h"
 
-extern u8 data_020a29a4[];
-
 CWaterLaser::CWaterLaser() {}
 
 struct Unkov023_020d5680B {

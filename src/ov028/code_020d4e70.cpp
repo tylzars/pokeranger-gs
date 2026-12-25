@@ -19,6 +19,7 @@
 #include "main/code_0201071c.h"
 #include "code_02079d64.h"
 #include "unk_virtuals.h"
+#include "ov002/code_020d6408.h"
 
 void func_ov028_020d4e70(struct Unkov028_020d3228 *a0, s32 a1, s32 a2) {
     if (a2 == 0) {
@@ -796,7 +797,6 @@ struct Unkov028_020d5854Z {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-extern u8 data_020ab020[];
 extern u8 data_020ab240[];
 
 // non-matching: regs
@@ -811,11 +811,11 @@ struct Unkov028_020d59a0Z *func_ov028_020d5854(s32 a0, s32 a1) {
     ((UnkVirtuals *) ((*(FN * *volatile *) &data_020aa2d4)))->func_v0(&v1->mUnk_04, a1, 0, 0);
     ((UnkVirtuals *) v3)->func_v0(&v1->mUnk_20, a1 + 1, 0, 0);
     DC_StoreAll();
-    v1->mUnk_3c = (s32) func_0200bff4((struct Unk020ab014 *) ((u8 *) &data_020ab014),
-                                      (struct Unk0200bbbcY *) v1->mUnk_04.mUnk_18, 0, 1);
+    v1->mUnk_3c =
+        (s32) func_0200bff4((struct Unk020ab014 *) &data_020ab014, (struct Unk0200bbbcY *) v1->mUnk_04.mUnk_18, 0, 1);
     v1->mUnk_40 = func_0200c9e4((struct Unk020ab234 *) ((u8 *) &data_020ab234), v1->mUnk_20.mUnk_18, 1);
     v4 = (struct Unkov028_020d5854Z **) v1->mUnk_3c;
-    ((UnkVirtuals *) v4)->func_v2(data_020ab020, 1, 0, 0);
+    ((UnkVirtuals *) v4)->func_v2(&data_020ab020, 1, 0, 0);
     func_0200c738((struct Unkov002_02113460Y *) v1->mUnk_40, (u8 *) data_020ab240, 1, 0, 0);
     return v1;
 }

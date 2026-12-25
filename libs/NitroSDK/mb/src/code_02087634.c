@@ -1,6 +1,6 @@
 #include "code_02087634.h"
+#include "code_020892e8.h"
 
-extern struct MB_CommPWork *mbc;
 u32 IsChildAidValid(u32 a);
 
 void MBi_CommChangeParentState(u32 child, u32 value, void *data) {

@@ -5,7 +5,6 @@
 void MakeSOCConfig(const ACHOLD *hold, ACWORK *work, SOCConfig *config);
 void DWCi_AC_SetError(u32 error);
 void *func_ov004_0226c8c8(u32 name);
-extern u32 SOCLiYieldWait;
 s32 func_ov004_0226e9c8(void);
 u32 WCM_GetPhase(void);
 s32 ConnectTestEnd(const ACWORK *work);
@@ -68,7 +67,7 @@ u32 ConnectTestStart(ACWORK *work) {
     hold = func_ov004_0226c8c8(AC_MEM_HOLD);
     config = func_ov004_0226c8c8(AC_MEM_SOC_CONFIG);
     MakeSOCConfig(hold, work, config);
-    SOCLiYieldWait = 4;
+    SOCLiYieldWait.mUnk_00 = 4;
     result = func_022a0034(config);
     if (result != 0) {
         DWCi_AC_SetError(2);

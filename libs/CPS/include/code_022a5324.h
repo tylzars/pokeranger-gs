@@ -25,3 +25,11 @@ CPSCaInfo *func_ov004_022a53cc(HttpsState *a0, const char *a1);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unk022a6084 data_ov004_022b306c;
+#ifdef __cplusplus
+}
+#endif

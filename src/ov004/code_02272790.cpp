@@ -12,6 +12,7 @@
 #include "string.h"
 #include "wifi_settings_nvram_backup.h"
 #include "code_02270ad4.h"
+#include "code_022705fc.h"
 
 char *data_ov004_022b06b4 = "http://conntest.nintendowifi.net/";
 char data_ov004_022b0760[] = "ALLOC DWCnetcheck->body_302";
@@ -33,8 +34,6 @@ char data_ov004_022b083c[] = "wait";
 char data_ov004_022b0844[] = "FREE url";
 char data_ov004_022b0850[] = "FREE data";
 char data_ov004_022b085c[] = "FREE wait";
-
-extern "C" OSThreadInfo OSi_ThreadInfo;
 
 static inline void func_ov004_02272790_inline(char *a0, s32 a1, s32 a2, void *(*a3)(char *, s32),
                                               void (*a4)(char *, void *, s32), u32 a5) {

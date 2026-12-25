@@ -2,7 +2,6 @@
 
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
-extern OSIrqFunction SDK_AUTOLOAD_DTCM_START[];
 extern OSThreadQueue OSi_IrqThreadQueue;
 void OS_SleepThread(OSThreadQueue *queue);
 

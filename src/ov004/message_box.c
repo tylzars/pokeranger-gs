@@ -7,7 +7,6 @@
 struct Unkov004_02298954;
 void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1);
 
-extern MessageBox *gMessageBox;
 void AdvanceMessageBoxSlideIn(TaskEntry *task, void *arg);
 
 void AdvanceMessageBoxBrightnessDown(TaskEntry *taskEntry, void *arg) {

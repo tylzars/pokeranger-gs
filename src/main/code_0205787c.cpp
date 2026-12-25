@@ -134,11 +134,8 @@ void func_02057ad0(void) {
 
 CPlayerGauge::CPlayerGauge() : mUnk_160c(0), mUnk_160d(3), mUnk_2218(NULL), mUnk_221c(NULL) {}
 
-extern u8 data_020a29a4[];
-
 s32 func_02058584(...);
 
 CPlayerGauge::~CPlayerGauge() {
     func_02058584();
 }
-

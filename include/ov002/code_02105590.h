@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02012314.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020d6408.h"
 
 struct Unkov002_02105c3c;
 struct Unkov002_02105bc4;
@@ -56,8 +57,6 @@ struct Unkov002_02105a28 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unkov002_02105514 *mUnk_04;
 };
-
-extern UnkStruct_020f80d0 data_ov002_0212991c;
 
 void func_ov002_0210575c(struct Unkov002_02105514 *a0);
 void func_ov002_021057e0(struct Unkov002_021057e0_2 *a0);

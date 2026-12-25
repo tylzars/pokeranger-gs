@@ -8,8 +8,8 @@
 #include "code_022ac120.h"
 #include "code_022ac5e0.h"
 #include "code_022ac924.h"
+#include "code_022aad80.h"
 
-extern WCMWork *gWcmWork;
 void func_ov004_022ab1b0(void);
 s32 func_02086404(WirelessMessageCallback a0, void *a1, u32 a2);
 s32 func_ov004_022ab17c(s32 a0, s32 a1);

@@ -733,7 +733,7 @@ extern u8 data_ov026_020e652c[];
 
 u8 data_ov026_020e652c[8] = "%s%03d";
 
-// non-matching: size: 8 bytes smaller (0x2b0 vs 0x2b8)
+// non-matching: size
 void func_ov026_020d56ac(struct Unkov026_020d56ac *a0, s32 a1, s32 a2) {
     Unk020bd32c *v1;
     s32 v2;
@@ -772,7 +772,7 @@ void func_ov026_020d56ac(struct Unkov026_020d56ac *a0, s32 a1, s32 a2) {
             func_02016750((struct Unk02016750 *) a0->mUnk_10, 0, 6,
                           (void *) ((s32) func_0200918c((void *) a0->mUnk_2398, (struct Unk02026704Y *) 0x100010c,
                                                         ((struct Unkov002_02117438_7 * (*) (...))
-                                                             func_0205f25c)(((u8 *) &data_020bd37c), a0->mUnk_23e0[a2])
+                                                             func_0205f25c)(&data_020bd37c, a0->mUnk_23e0[a2])
                                                             ->mUnk_2e)),
                           0, v7, 1, 0, 1);
         } else {
@@ -804,7 +804,7 @@ void func_ov026_020d5964(CMultiPlayPartnerSelectScene *a0) {
     func_ov026_020d5a04(a0);
 }
 
-// non-matching: order: 19 words differ (first +0x10)
+// non-matching: order
 void func_ov026_020d597c(CMultiPlayPartnerSelectScene *a0) {
     s32 v1 __attribute__((aligned(4)));
 

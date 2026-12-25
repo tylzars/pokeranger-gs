@@ -24,6 +24,7 @@
 #include "mi_dma_itcm.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020e4864.h"
+#include "code_02072fbc.h"
 
 struct Unkov003_020e54e4Z {
     /* 00 */ s32 mUnk_00[4];

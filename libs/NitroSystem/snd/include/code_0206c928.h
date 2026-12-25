@@ -13,3 +13,11 @@ void func_0206c970(u32 a0);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unk0206c9bc sCaptureLock;
+#ifdef __cplusplus
+}
+#endif

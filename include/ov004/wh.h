@@ -5,9 +5,18 @@
 
 typedef void (*WhPrintFunction)(u32 flags, const char *format, ...);
 
+struct Unkov004_02274d3cTF;
+
+struct Unkov004_022f1aa4 {
+    /* 0 */ WhPrintFunction mUnk_00;
+    /* 4 */ struct Unkov004_02274d3cTF *mUnk_04;
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern struct Unkov004_022f1aa4 gWhPrintFunction;
 
 void EndWhMPCallback(WirelessMessage *event);
 

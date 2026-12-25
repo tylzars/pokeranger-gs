@@ -5,6 +5,8 @@
 #include "code_02274288.h"
 #include "code_022705fc.h"
 #include "code_020778f0.h"
+#include "code_02076f40.h"
+#include "code_0226fc98.h"
 
 struct Unkov004_022b01f8B_3 {
     /* 00 */ s32 mUnk_00;
@@ -18,22 +20,6 @@ struct Unkov004_022b01f8B_3 {
 
 struct Unkov004_022b01f8_2 {
     /* 00 */ struct Unkov004_022b01f8B_3 mUnk_00;
-};
-
-struct Unk020c6584_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk020c6594 *mUnk_04;
-    /* 08 */ struct Unkov004_022a3f04 *mUnk_08;
-    /* 0c */ s32 (*mUnk_0c)();
-};
-
-struct Unkov004_022ef364 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov004_022705fcB_2 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
 };
 
 struct Unkov004_022ef370 {
@@ -85,9 +71,7 @@ struct Unkov004_022705fcB_2 {
     /* 13f0 */ s32 mUnk_13f0;
 };
 
-extern struct Unk020c6584_2 OSi_ThreadInfo;
 extern u8 data_ov004_022b025c[];
-extern struct Unkov004_022ef364 data_ov004_022ef364;
 struct Unkov004_022ef370 data_ov004_022ef370;
 
 u8 data_ov004_022b025c[32] = "https://nas.nintendowifi.net/ac";
@@ -102,7 +86,7 @@ s32 func_ov004_02270060(s32 a0) {
     if (((s32(*)()) func_020909b8)(data_ov004_022b01f8.mUnk_00, data_ov004_022b025c) != 0) {
         data_ov004_022b01f8.mUnk_14 = 1;
     }
-    v1 = data_ov004_022ef364.mUnk_08;
+    v1 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mUnk_08;
     data_ov004_022b01f8.mUnk_0c = (void *(*) (char *, s32)) v1->mUnk_120c;
     data_ov004_022b01f8.mUnk_10 = (void (*)(char *, void *, s32)) v1->mUnk_1210;
     if (((s32(*)()) func_ov004_022710d0)(v1->mUnk_1314, &data_ov004_022b01f8) != 0) {
@@ -111,10 +95,10 @@ s32 func_ov004_02270060(s32 a0) {
     if (a0 == 1) {
         ((s32(*)()) DWCi_BM_GetWiFiInfo)(&data_ov004_022ef370);
     }
-    v2 = data_ov004_022ef364.mUnk_08;
-    data_ov004_022ef364.mUnk_08->mUnk_1004 =
+    v2 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mUnk_08;
+    ((struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mUnk_08)->mUnk_1004 =
         ((s32(*)()) func_ov004_022708c4)(v2->mUnk_1314, v2->mUnk_1200, v2->mUnk_11cc);
-    v3 = data_ov004_022ef364.mUnk_08;
+    v3 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mUnk_08;
     if (v3->mUnk_1004 != 0) {
         return 4;
     }
@@ -122,6 +106,6 @@ s32 func_ov004_02270060(s32 a0) {
         return 4;
     }
     ((s32(*)()) func_ov004_02271284)(data_ov004_022ef364.mUnk_08->mUnk_1314,
-                                     ((s32(*)()) OS_GetThreadPriority)(OSi_ThreadInfo.mUnk_04) - 1);
+                                     ((s32(*)()) OS_GetThreadPriority)(OSi_ThreadInfo.mCurrentThread) - 1);
     return 0;
 }

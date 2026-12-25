@@ -2,9 +2,8 @@
 #include "code_02073958.h"
 #include "code_020793dc.h"
 #include "code_02079c48.h"
+#include "code_02075988.h"
 
-extern struct Unk02076130 gSubBgExtPaletteLoadBankMask;
-extern u32 GXi_DmaId;
 s32 func_0207415c(void);
 void func_02073858(s32 a0);
 s32 func_02074138(void);

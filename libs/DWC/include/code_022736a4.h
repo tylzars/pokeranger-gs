@@ -44,13 +44,6 @@ struct Unkov004_022736a4C {
     /* 045 */ char mUnk_45[301];
 };
 
-struct Unkov004_022736a4D {
-    /* 0000 */ void *(*mUnk_00)(char *, s32);
-    /* 0004 */ void (*mUnk_04)(char *, void *, s32);
-    /* 0008 */ struct Unkov004_02270170 mUnk_08;
-    /* 1c1c */ struct Unkov004_022736a4C *mUnk_1c1c;
-};
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -62,6 +55,23 @@ void func_ov004_0227399c(void);
 s32 func_ov004_022739e8(const char *a0, void *a1);
 s32 func_ov004_02273c50(void);
 
+#ifdef __cplusplus
+}
+#endif
+
+struct Unkov004_022736a4C;
+
+struct Unkov004_022736a4D {
+    /* 000 */ void *(*mUnk_00)(char *, s32);
+    /* 004 */ void (*mUnk_04)(char *, void *, s32);
+    /* 008 */ struct Unkov004_02270170 mUnk_08;
+    /* 1c1c */ struct Unkov004_022736a4C *mUnk_1c1c;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unkov004_022736a4D *data_ov004_022ef418;
 #ifdef __cplusplus
 }
 #endif

@@ -327,22 +327,14 @@ struct Unkov002_0210f8fcV {
     /* 38 */ s32 pad_38[2];
 };
 
-struct Unkov002_0210f8fcU_2 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x3];
-};
-
 struct Unkov002_0210f8fcT {
     /* 000 */ s32 pad_00[115];
     /* 1cc */ s32 mUnk_1cc;
     /* 1d0 */ s32 mUnk_1d0;
 };
 
-extern struct Unkov002_0210f8fcU_2 data_020b96a4[];
-
 #include "unk_virtuals.h"
+#include "ov002/code_0210e584.h"
 struct W2_ {
     u8 pad_00[4];
     u16 mUnk_04;
@@ -425,18 +417,10 @@ struct Unkov002_0210fa18T {
     /* f90 */ s32 mUnk_f90;
 };
 
-struct Unkov002_0210fa18S {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x222];
-};
-
 struct Unkov002_0210fa18_108 {
     /* 00 */ s32 pad_00[9];
     /* 24 */ s32 mUnk_24;
 };
-
-extern struct Unkov002_0210fa18S data_020b8a92[];
 
 static inline BOOL Has64_(u64 *p, u64 m) {
     return (*p & m) != 0;

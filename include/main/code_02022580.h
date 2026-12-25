@@ -458,14 +458,21 @@ public:
     /* 3cc */ s32 mUnk_3cc;
 };
 
+struct Unk0203f478;
+struct Unk020d6408G;
+
 class CFieldMapDataManage {
 public:
     CFieldMapDataManage();
     ~CFieldMapDataManage();
     void func_0203f420();
-    void *func_0203f478(s32 a1);
+    struct Unk0203f478 *func_0203f478(s32 a1);
     void func_ov002_020d832c(s32 a1);
     virtual void func_v0(s32 a1, s32 a2, struct Unk0203f4a8 *a3);
+
+    void func_ov002_020d1cec_inline(s32 a1, struct Unk020d6408G *a2) {
+        func_v0(a1, -1, (struct Unk0203f4a8 *) a2);
+    }
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

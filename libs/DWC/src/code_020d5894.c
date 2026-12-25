@@ -1,12 +1,11 @@
 #include "code_020d5894.h"
 #include "code_02085d68.h"
 #include "code_0208e2f0.h"
+#include "code_020d56fc.h"
 
 s32 func_ov027_020d5a2c(void);
 s32 func_ov027_020d5f04(void);
 s32 func_ov027_020d5758(s32 a0);
-extern struct Unkov027_020d63ec *data_ov027_020eacb4;
-extern char data_ov027_020ea9e4[4];
 s32 func_ov027_020d5740(s32 a0);
 s32 func_ov027_020d2cac(void);
 

@@ -1,4 +1,5 @@
 #include "main/code_0200da64.h"
+#include "main/code_0200ce30.h"
 #include "code_02069250.h"
 #include "code_02069274.h"
 #include "code_020776b4.h"
@@ -26,6 +27,7 @@
 #include "code_020785c8.h"
 #include "main/code_02020bd4.h"
 #include "main/code_0200fbcc.h"
+#include "code_02076810.h"
 
 struct Unk020aa0c8_4 {
     /* 00 */ s32 mUnk_00[7];
@@ -182,7 +184,6 @@ struct Unk027e0000_2 {
     /* 3ff8 */ s32 mUnk_3ff8;
 };
 
-extern u8 data_020ab4c8[];
 extern s32 data_020b4d84;
 
 void func_0200de38(void) {
@@ -191,7 +192,7 @@ void func_0200de38(void) {
     data_020aa2d4->func_02002ea4();
     v1 = &data_020b4d84;
     if (*v1 << 0x1d >> 0x1f != 0) {
-        OS_WakeupThreadDirect((OSThread *) data_020ab4c8);
+        OS_WakeupThreadDirect(&data_020ab4c8);
         *v1 = *v1 & ~4;
     }
     (*(struct Unk027e0000_2 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 |= 1;

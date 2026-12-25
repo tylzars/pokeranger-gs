@@ -19,11 +19,14 @@ typedef struct {
     /* 20 */ u32 command;
     /* 24 */ u32 index;
     /* 28 */ void (*alarmCb)(void);
+    /* 2c */ s32 mUnk_2c;
 } RTCWork;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern RTCWork gClockRequest;
 
 void RTC_Init(void);
 

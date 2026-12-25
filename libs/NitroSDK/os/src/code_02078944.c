@@ -1,11 +1,7 @@
 #include "code_02078944.h"
+#include "code_02078b38.h"
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-extern struct {
-    u16 initialized;
-    OSAlarm *head;
-    OSAlarm *tail;
-} sAlarmQueue;
 void OSi_SetTimerReserved(u32 timerNum);
 void OSi_EnterTimerCallback(int timerNo, void (*callback)(void *), void *arg);
 asm void AlarmTimerEntry(void *arg);

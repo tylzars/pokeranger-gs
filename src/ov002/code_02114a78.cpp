@@ -23,6 +23,7 @@
 #include "main/code_0203f8f4.h"
 #include "main/code_0204b960.h"
 #include "ov002/code_020e9be0.h"
+#include "ov002/code_020d4140.h"
 
 struct Unkov002_02114a78Z {
     /* 00 */ s32 pad_00[10];
@@ -506,8 +507,6 @@ struct Unkov002_02114f84S {
     /* 04 */ u16 mUnk_04;
 };
 
-extern u8 data_ov002_021260f0[];
-
 void func_ov002_02114f84(struct Unkov002_02114f84Z *a0, struct Unkov002_02114f84X *a1) {
     struct Unkov002_02114f84Y **v1;
     s32 v2;
@@ -519,7 +518,7 @@ void func_ov002_02114f84(struct Unkov002_02114f84Z *a0, struct Unkov002_02114f84
     struct Unkov002_02114f84T *v8;
     s32 v9;
 
-    func_02022d24((struct Unk02022d24Z_2 *) ((u8 *) &data_020b6468), (struct Unk02022d24Y_2 *) a1);
+    func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, (struct Unk02022d24Y_2 *) a1);
     a0->mUnk_1f30 = a1->mUnk_54;
     a0->mUnk_1f34 = a1->mUnk_50;
     ((CFieldContext *) a0)->func_ov002_020d6408((struct Unk020d6408G *) a1, 0, 1);
@@ -530,7 +529,7 @@ void func_ov002_02114f84(struct Unkov002_02114f84Z *a0, struct Unkov002_02114f84
     v4 = (Unkov002_02114f84W *) (&data_020b8a92[((UnkStruct_020422a4 *) v1)->vfunc_74()]);
     v4->mUnk_01 = (v4->mUnk_01 & 0xf0) | (y & 0xf);
     if (v2 != 0) {
-        v5 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) data_ov002_021260f0, 0x8a5, -1, 5);
+        v5 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov002_021260f0, 0x8a5, -1, 5);
         v6 = a0->mUnk_2434;
         if (v6 != 0) {
             func_0204c1e4((struct Unk0204c1e4 *) v6);

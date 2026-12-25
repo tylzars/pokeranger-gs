@@ -26,10 +26,10 @@ void func_ov027_020d110c(void) {
     if (data_ov027_020eac90 != 0) {
         return;
     }
-    data_ov027_020eac90 = (struct Unkov027_020eac90 *) _Z13func_020010ecii(sizeof(struct Unkov027_020d11a0C), 4);
+    data_ov027_020eac90 = (struct Unkov027_020d11a0C *) _Z13func_020010ecii(sizeof(struct Unkov027_020d11a0C), 4);
     MI_CpuFill8(data_ov027_020eac90, 0, sizeof(struct Unkov027_020d11a0C));
     for (i = 0; i < 8; i++) {
-        data_ov027_020eac90->mUnk_340[i] = &((struct Unkov027_020d11a0C *) data_ov027_020eac90)->mUnk_000[i].mUnk_20;
+        data_ov027_020eac90->mUnk_340[i] = &data_ov027_020eac90->mUnk_000[i].mUnk_20;
         func_ov027_020d13c8(i);
     }
     data_ov027_020eac90->mUnk_398 = 0;

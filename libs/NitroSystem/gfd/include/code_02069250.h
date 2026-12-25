@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02069274.h"
 
 struct Unk020c21ec;
 
@@ -17,8 +18,6 @@ struct Unk020c21ec {
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ s32 mUnk_10;
 };
-
-extern struct Unk020c21ec s_VramTransferManager;
 
 void func_02069250(void *a0, s32 a1);
 

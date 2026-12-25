@@ -1,6 +1,6 @@
 #include "code_0206ffa0.h"
+#include "code_0206df8c.h"
 
-extern NNSFndList sFreeCommandList;
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);

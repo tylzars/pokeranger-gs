@@ -1,4 +1,6 @@
 #include "types.h"
+#include "code_02084568.h"
+#include "code_02084924.h"
 
 struct Unk020846d0S {
     /* 000 */ u8 pad_00[0x19c];
@@ -20,16 +22,8 @@ struct Unk020846d0V {
     /* 150 */ u16 mUnk_150;
 };
 
-struct Unk020846d0T {
-    /* 00 */ u16 init;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk020846d0V *work;
-};
-
-extern u8 bufMsgQ[];
 extern u8 data_020c8f48[];
 extern u16 data_020c8fc0[10][0x80] __attribute__((aligned(32)));
-extern struct Unk020846d0T wmInitialized;
 s32 OS_DisableInterrupts();
 s32 OS_RestoreInterrupts();
 s32 func_0207b828();
@@ -74,9 +68,9 @@ s32 func_020846d0(struct Unk020846d0V *a0, u16 a1, u32 a2) {
     }
     DC_InvalidateRange(a0, a2);
     MI_DmaFill32(a1, a0, 0, a2);
-    wmInitialized.work = a0;
+    wmInitialized.work = (WMArm9Buf *) a0;
     ((struct Unk020846d0V *) a0)->mUnk_000 = (u32) a0 + 0x200;
-    wmInitialized.work->st = (struct Unk020846d0S *) (wmInitialized.work->mUnk_000 + 0x300);
+    wmInitialized.work->st = (WMStatus *) (wmInitialized.work->mUnk_000 + 0x300);
     wmInitialized.work->mUnk_00c = (u8 *) wmInitialized.work->st + 0x800;
     wmInitialized.work->mUnk_010 = (u8 *) wmInitialized.work->mUnk_00c + 0x100;
     WmClearFifoRecvFlag();

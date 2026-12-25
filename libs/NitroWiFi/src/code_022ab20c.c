@@ -1,7 +1,7 @@
 #include "code_022ab20c.h"
+#include "code_022aad80.h"
 
 void WcmSetPhase(u32 phase);
-extern WCMWork *gWcmWork;
 void func_ov004_022ab1b0(void);
 
 void WcmWmcbIndication(WirelessMessage *callback) {

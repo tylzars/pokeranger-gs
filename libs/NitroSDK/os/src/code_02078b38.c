@@ -5,7 +5,6 @@ OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 void func_020793c0(void);
 OSTick OS_GetTick(void);
 void OSi_SetTimer(OSAlarm *alarm);
-extern struct Unk02078b38 sAlarmQueue;
 
 // Clears the handler and the tag of the alarm.
 void OS_CreateAlarm(OSAlarm *alarm) {
@@ -24,7 +23,7 @@ void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire) {
         }
     }
     alarm->fire = fire;
-    for (next = sAlarmQueue.mUnk_04; next != NULL; next = next->next) {
+    for (next = sAlarmQueue.head; next != NULL; next = next->next) {
         if ((s64) (fire - next->fire) < 0) {
             alarm->prev = next->prev;
             next->prev = alarm;
@@ -33,21 +32,21 @@ void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire) {
                 alarm->prev->next = alarm;
                 return;
             }
-            sAlarmQueue.mUnk_04 = alarm;
+            sAlarmQueue.head = alarm;
             OSi_SetTimer(alarm);
             return;
         }
     }
     alarm->next = NULL;
-    next = sAlarmQueue.mUnk_08;
-    sAlarmQueue.mUnk_08 = alarm;
+    next = sAlarmQueue.tail;
+    sAlarmQueue.tail = alarm;
     alarm->prev = next;
     if (next != NULL) {
         next->next = alarm;
         return;
     }
-    sAlarmQueue.mUnk_08 = alarm;
-    sAlarmQueue.mUnk_04 = alarm;
+    sAlarmQueue.tail = alarm;
+    sAlarmQueue.head = alarm;
     OSi_SetTimer(alarm);
 }
 

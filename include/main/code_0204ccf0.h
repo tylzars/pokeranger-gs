@@ -74,3 +74,14 @@ void func_0204d45c(struct Unk0204d45cY *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 
 void func_0204d550(struct Unk0204d550W *a0);
 void func_0204d668(s32 a0, struct Unk0204d668Y **a1);
 void func_0204d800(struct Unk0204d278 *a0, s32 a1, s32 a2, s32 a3);
+
+struct Unk0204d45cX {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+};
+
+extern struct Unk0204d45cX data_020a7ccc;

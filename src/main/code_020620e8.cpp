@@ -32,8 +32,7 @@ u8 data_020a9304[4] = "PRS";
 u8 data_020a9308[20] = "chapterex05%d.fsz";
 u8 data_020a931c[8] = "PRS:%s";
 
-// non-matching: size, frame: 19 words: store order of the Unk02009e6c fields before each call, 4 bytes smaller (0x124
-// vs 0x128)
+// non-matching: size, frame
 void func_020620e8(void) {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
@@ -400,7 +399,7 @@ Unk020628b4::~Unk020628b4() {
     }
 }
 
-void func_02062904(struct Unk02062904 *a0) {
+void func_02062904(struct Unk020628b4 *a0) {
     struct Unk02004304 *v1;
     struct Unk02004304 *v2;
 
@@ -411,11 +410,11 @@ void func_02062904(struct Unk02062904 *a0) {
         a0->mUnk_4004 = 0;
     }
     v2 = (struct Unk02004304 *) new UnkStruct_02004304(1);
-    a0->mUnk_4004 = v2;
+    a0->mUnk_4004 = (struct Unk02004360 *) v2;
     func_020629b8(a0);
 }
 
-void func_0206297c(struct Unk0206297c *a0) {
+void func_0206297c(struct Unk020628b4 *a0) {
     struct Unk02004360 *v1;
 
     v1 = a0->mUnk_4004;
@@ -426,11 +425,11 @@ void func_0206297c(struct Unk0206297c *a0) {
     a0->mUnk_4004 = 0;
 }
 
-void func_020629b8(struct Unk02062904 *a0) {
+void func_020629b8(struct Unk020628b4 *a0) {
     a0->mUnk_4000 = 0;
 }
 
-s32 func_020629c8(struct Unk02062904 *a0, s32 a1) {
+s32 func_020629c8(struct Unk020628b4 *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -455,7 +454,7 @@ s32 func_020629c8(struct Unk02062904 *a0, s32 a1) {
     return 0;
 }
 
-s32 func_02062a58(struct Unk02062904 *a0, s32 a1) {
+s32 func_02062a58(struct Unk020628b4 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -490,7 +489,7 @@ s32 func_02062a58(struct Unk02062904 *a0, s32 a1) {
     return 0;
 }
 
-s32 func_02062b04(struct Unk02062904 *a0, s32 a1) {
+s32 func_02062b04(struct Unk020628b4 *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -515,7 +514,7 @@ s32 func_02062b04(struct Unk02062904 *a0, s32 a1) {
     return 0;
 }
 
-s32 func_02062b88(struct Unk02062904 *a0, s32 a1) {
+s32 func_02062b88(struct Unk020628b4 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;

@@ -1,7 +1,6 @@
 #include "code_0206f624.h"
 #include "code_0206e5a0.h"
 
-extern NNSSndStrmPlayer data_020c5ccc[];
 void *func_0206e1f4(s32 a0);
 
 BOOL func_0206f624(NNSSndHeap *v1) {

@@ -36,3 +36,11 @@ void func_ov027_020d56cc(s32 a0, s32 a1, u8 *a2);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unkov027_020d56fcB *data_ov027_020eacb0;
+#ifdef __cplusplus
+}
+#endif

@@ -23,6 +23,8 @@ typedef struct MessageBox {
 extern "C" {
 #endif
 
+extern MessageBox *gMessageBox;
+
 void CloseMessageBox(void);
 int GetMessageBoxResult(void);
 

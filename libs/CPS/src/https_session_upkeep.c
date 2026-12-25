@@ -1,8 +1,6 @@
 #include "https_session_upkeep.h"
 #include "code_02079d64.h"
 
-extern struct HttpsEntry gHttpsEntries[4];
-
 void CPSi_SslCleanup(void) {
     void *table;
     u32 fillByte;

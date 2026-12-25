@@ -4,6 +4,7 @@
 #include "code_020d5344.h"
 #include "ov027/code_020d0d58.h"
 #include "code_020d0d4c.h"
+#include "code_020d2934.h"
 
 struct Unkov027_020eaca4B_2 {
     /* 00 */ u8 pad_00[0x8];

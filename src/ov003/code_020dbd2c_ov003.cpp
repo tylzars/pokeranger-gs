@@ -109,7 +109,7 @@ struct Unk020dbd2cSelf {
     /* 1430 */ s32 mUnk_1430;
 };
 
-// non-matching: size, frame: 4 bytes smaller (0x29c vs 0x2a0)
+// non-matching: size, frame
 s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
     struct Unk020dbd2cSelf *self = (struct Unk020dbd2cSelf *) a0;
     s32 v2 = (*(s32 *) &data_ov003_0211e22c);
@@ -925,8 +925,6 @@ void func_ov003_020dc0dc(struct Unkov003_020dc0dc *a0) {
     a0->mUnk_1e4 = 0;
 }
 
-extern u8 data_020a29a4[];
-
 CCapturePichuSupportBigIcon::CCapturePichuSupportBigIcon() {}
 
 CCapturePichuSupportBigIcon::~CCapturePichuSupportBigIcon() {}
@@ -1425,7 +1423,7 @@ struct Unkov003_020dc96cX {
     /* 272c */ s32 mUnk_272c;
 };
 
-// non-matching: regs, order: 10 words differ (first +0x44)
+// non-matching: regs, order
 static inline BOOL func_ov003_020dc96c_inline(s32 px, s32 py, s32 x, s32 y, s32 w, s32 h) {
     if (px >= x && px < x + w && py >= y && py < y + h) {
         return 1;

@@ -18,6 +18,7 @@
 #include "ov002/code_020f2f9c.h"
 #include "code_02070dfc.h"
 #include "main/code_02023108.h"
+#include "ov002/code_020d2f50.h"
 
 struct Unkov002_020f3c80Z {
     /* 00 */ s32 pad_00[53];
@@ -631,8 +632,6 @@ struct Unkov002_020f4380C {
     /* 11 */ u8 mUnk_11;
 };
 
-extern struct Unkov002_021260e0_14 *data_ov002_021260e0;
-
 // non-matching: size
 struct Unk020f4380Pos {
     s32 x, y;
@@ -663,7 +662,7 @@ s32 func_ov002_020f4380(struct Unkov002_020f4380 *a0) {
     s32 v13;
     s32 v14;
     s32 v15;
-    struct Unkov002_021260e0_14 *v16;
+    CFieldContext *v16;
     s32 v17;
     s32 v18;
 
@@ -699,7 +698,7 @@ s32 func_ov002_020f4380(struct Unkov002_020f4380 *a0) {
     a0->mUnk_834 = a0->mUnk_920->mUnk_0d;
     *(struct Unk020f4380Box *) &a0->mUnk_840 = box;
     a0->mUnk_854 = a0->mUnk_920->mUnk_0d;
-    struct Unk020f4380Pos pos = *(struct Unk020f4380Pos *) &data_ov002_021260e0->mUnk_b0.mUnk_70;
+    struct Unk020f4380Pos pos = *(struct Unk020f4380Pos *) &data_ov002_021260e0->mUnk_120;
     if (func_02003228(pos.x - *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11())) < 0xc0000) {
         if (func_02003228(pos.y - *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4)) < 0xa0000) {
             func_ov002_020ec880((struct Unkov002_020ec880Y *) ((struct Unkov002_021298b0_5 *) &data_ov002_021298b0),
@@ -855,19 +854,19 @@ struct Unkov002_020f4670Z {
 void func_ov002_020f4670(struct Unkov002_020eddf0 *a0, s32 a1) {
     struct Unkov002_020f4670_14 *v4;
     s32 v5;
-    struct Unkov002_021260e0_14 *v2;
+    CFieldContext *v2;
     struct Unk020b99f8_9 *v1;
     s32 v3;
 
     struct Unkov002_020f4670Z **v7;
 
     v1 = (*(struct Unk020b99f8_9 **) &data_020b99f8);
-    v2 = (*(struct Unkov002_021260e0_14 **) &data_ov002_021260e0);
+    v2 = data_ov002_021260e0;
     v3 = func_020443e8((UnkStruct_020422a4 *) v1, ((struct Unk020b8878_4 *) &data_020b8878)[a1].mUnk_08) - 1;
     if (v3 < 0) {
         v3 = 0;
     }
-    v5 = v2->mUnk_5000.mUnk_698;
+    v5 = *(s32 *) ((u8 *) v2 + 0x5698);
     v7 = ((struct Unkov002_020f4670Z * *(*) (...)) func_02012dd0)(v5, ((UnkStruct_020422a4 *) v1)->vfunc_74());
     ((UnkVirtuals *) v7)->func_v10(((UnkVirtuals *) a0)->func_v11());
     ((UnkVirtuals *) v7)->func_v33(v3);

@@ -4,8 +4,8 @@
 #include "code_022a09c8.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "tcp_ip_stack.h"
+#include "code_02076f40.h"
 
-extern OSThreadInfo OSi_ThreadInfo;
 u8 *func_ov004_022a0e94(u32 address);
 void func_ov004_022a1404(void *a0, s32 a1, void *a2, u32 a3, u32 a4, u8 a5);
 void func_ov004_022a0f64(u32 address);

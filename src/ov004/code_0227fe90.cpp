@@ -21,7 +21,7 @@ const u16 data_ov004_022af818[13] = {0x37, 0x38, 0x39, 0x34, 0x35, 0x36, 0x31, 0
 const u8 data_ov004_022af7cc[4] = {0x37, 0x38};
 const u8 data_ov004_022af7d0[4] = {0x3c, 0x3d};
 
-struct Unkov004_022f199c *gEditKeyboard;
+EditKeyboard *gEditKeyboard;
 
 void func_ov004_0227fe90(TaskEntry *a0, void *a1) {
     s32 v1;
@@ -33,20 +33,20 @@ void func_ov004_0227fe90(TaskEntry *a0, void *a1) {
     func_ov004_0229895c(0, a0);
     for (v1 = 0; v1 < 3; v1++) {
         for (v2 = 0; v2 < 4; v2++) {
-            func_ov004_02296bd0(gEditKeyboard->mUnk_00[v1].mUnk_00[v2]);
+            func_ov004_02296bd0((struct Unkov004_02296af4Y *) gEditKeyboard->mRowTexts[v1][v2]);
             if (v1 == 0) {
-                func_ov004_022960bc(gEditKeyboard->mUnk_104[v2]);
+                func_ov004_022960bc((OamRange *) gEditKeyboard->mRowTextRanges[v2]);
             }
         }
     }
     for (v3 = 0; v3 < 2; v3++) {
-        func_ov004_022960bc(gEditKeyboard->mUnk_fc[v3]);
+        func_ov004_022960bc(gEditKeyboard->mRow4Keys[v3]);
     }
     for (v4 = 0; v4 < 4; v4++) {
-        DeleteOamEntry(gEditKeyboard->mUnk_ec[v4]);
+        DeleteOamEntry(gEditKeyboard->mExtraKeys[v4]);
     }
     for (v5 = 0; v5 < 0x2f; v5++) {
-        DeleteOamEntry(gEditKeyboard->mUnk_30[v5]);
+        DeleteOamEntry(gEditKeyboard->mKeys[v5]);
     }
     FreeExpHeapBlockAndClearPointer(&gEditKeyboard);
 }

@@ -6,12 +6,12 @@
 #include "ov002/code_020e457c.h"
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
+#include "main/code_020096fc.h"
 
 void *operator new(unsigned long a);
 
 struct UnkStruct_0200c14c;
 
-extern struct UnkStruct_0200c14c data_020ab014;
 extern const struct Unk020d4140B data_ov002_0211fa00;
 extern struct UnkStruct_020dad98 data_ov002_021260f0;
 extern struct UnkStruct_020ed510B data_ov002_021298fc;

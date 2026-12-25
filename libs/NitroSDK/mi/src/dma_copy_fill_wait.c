@@ -6,8 +6,7 @@
 #include "code_020793dc.h"
 #include "code_020797b0.h"
 #include "registers.h"
-
-extern MIiGXDmaParams MIi_GXDmaParams;
+#include "dma_copy_fill_wait_6.h"
 
 // Starts the next piece (at most 0x1d8 bytes) of the transfer in MIi_GXDmaParams on its DMA channel. The last piece
 // registers MIi_DMACallback and raises an interrupt when it ends.

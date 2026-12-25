@@ -19,3 +19,17 @@ void func_ov004_022a1b04(struct Unkov004_022a1a5c *a0, u32 a1);
 #ifdef __cplusplus
 }
 #endif
+
+struct Unkov004_022b304c {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 mUnk_02;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unkov004_022b304c data_ov004_022b304c;
+#ifdef __cplusplus
+}
+#endif

@@ -35,6 +35,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 #include "code_0207112c.h"
+#include "main/code_02001000.h"
 
 struct Unkov002_0210b5bc_42 {
     /* 000 */ void *mUnk_00;
@@ -717,31 +718,6 @@ s32 func_ov028_020d2854(struct Unkov028_020d2854 *a0, s32 a1) {
     }
     return 0;
 }
-
-struct Unk020aa19c_9 {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ u16 mUnk_06;
-    /* 008 */ u16 mUnk_08;
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ u8 mUnk_0c;
-    /* 00d */ u8 mUnk_0d;
-    /* 00e */ u8 mUnk_0e;
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ u16 mUnk_10;
-    /* 012 */ u16 mUnk_12;
-    /* 014 */ u16 mUnk_14;
-    /* 016 */ u8 mUnk_16;
-    /* 017 */ u8 mUnk_17;
-    /* 018 */ u8 pad_18[0x7a];
-    /* 092 */ u8 mUnk_92;
-    /* 093 */ u8 pad_93[0x1];
-    /* 094 */ void *mUnk_94;
-    /* 098 */ u8 pad_98[0x8c];
-    /* 124 */ s32 mUnk_124;
-};
-
-extern struct Unk020aa19c_9 data_020aa19c;
 
 s32 func_ov028_020d28c0(s32 a0, s32 a1) {
     __typeof__(data_020aa19c) *gp;

@@ -1,15 +1,14 @@
 #include "code_0229f9f4.h"
 #include "code_020779a0.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_022a4f1c.h"
 
 BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
 s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *a0);
 s32 func_ov004_0229fbac(SOCLSocket *socket);
 extern u32 SOCLiRequestedIP;
 extern u32 SOCLiDhcpState;
-extern u32 CPSMyIp;
 u32 OS_GetProcMode(void);
-extern u32 CPSDnsIp[2];
 u32 func_ov004_022a4f1c(const char *name);
 
 s32 SOCL_InetAtoH(const char *hostname) {

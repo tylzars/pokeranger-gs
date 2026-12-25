@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov030/code_020d0b7c_ov030.h"
+#include "ov007/code_020d0b1c.h"
 
 struct Unk01ff8050B;
 struct Unk02020b80;
@@ -14,12 +15,5 @@ struct Unk02020b80 {
     /* 3474 */ u8 pad_3474[0x74];
     /* 34e8 */ struct Unk01ff8050B *mUnk_34e8;
 };
-
-struct Unk020b7920 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u16 mUnk_14;
-};
-
-extern struct Unk020b7920 data_020b7920;
 
 void func_ov030_020d3fa0(void);

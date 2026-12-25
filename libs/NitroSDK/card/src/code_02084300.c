@@ -1,7 +1,7 @@
 #include "code_02084300.h"
+#include "code_02083370.h"
 
 void func_020793c0(void);
-extern CardPullout data_020c8f00;
 void CARD_TerminateForPulledOut(void);
 void func_0207b828(void);
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);
@@ -14,7 +14,6 @@ BOOL PXI_IsCallbackReady(int fifotag, int proc);
 void OS_SleepThread(OSThreadQueue *queue);
 void DC_InvalidateRange(void *addr, u32 size);
 void DC_WaitWriteBufferEmpty(void);
-extern CARDiCommon gAccessState;
 void OS_WakeupThreadDirect(OSThread *thread);
 
 // Tag 11 callback: when a reply arrives with err not 0, clears the request bit of CARDiCommon.mFlag and wakes

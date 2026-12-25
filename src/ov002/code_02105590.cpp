@@ -23,6 +23,8 @@
 #include "unk_virtuals.h"
 #include "main/code_0205b768.h"
 #include "main/code_0205ea50.h"
+#include "main/code_0205c000.h"
+#include "ov002/code_020d2f50.h"
 
 struct Unk02021700B_4 {
     /* 00 */ struct Unk02021700B_4 *mUnk_00;
@@ -996,29 +998,12 @@ struct Unk02012e2c_2 {
     /* 1c */ struct Unk020020a4_5 mUnk_1c;
 };
 
-struct Unk020bd32c_19 {
-    /* 00 */ struct Unkov026_020df464 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-};
-
 struct Unk020a88c0_2 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
-
-extern struct Unk020bd32c_19 data_020bd32c;
-extern struct Unkov002_021260e0_20 *data_ov002_021260e0;
 
 void func_ov002_02105cac(struct Unk020c15a8_25 *a0) {
     s32 v1;
@@ -1032,11 +1017,11 @@ void func_ov002_02105cac(struct Unk020c15a8_25 *a0) {
         return;
     }
     v1 = 0;
-    v2 = data_ov002_021260e0->mUnk_2fc.mUnk_d04.mUnk_f30;
+    v2 = data_ov002_021260e0->mUnk_1f30;
     do {
         v3 = (struct Unk020a88c0_2 *) func_0205f3e4(v1);
         if (v3->mUnk_04 == v2) {
-            v4 = func_0205c3ec((Unk020bd32c *) &data_020bd32c, v1, 0);
+            v4 = func_0205c3ec(&data_020bd32c, v1, 0);
             v5 = -1;
             switch (v4) {
                 case 1:
@@ -1624,7 +1609,7 @@ struct Unkov002_020e9214B_4 {
 void CFieldNpc::func_v2(s32 a1) {
     struct Unk020b617c_30 *a0 = (struct Unk020b617c_30 *) this;
     s32 v1;
-    struct Unkov002_021260e0_20 *v2;
+    CFieldContext *v2;
 
     ((CFieldActor *) a0)->CFieldActor::func_v2(a1);
     v1 = *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4);
@@ -1633,11 +1618,11 @@ void CFieldNpc::func_v2(s32 a1) {
     a0->mUnk_824.mUnk_08 = (struct Unkov002_020ec880B_34 *) 0x10000;
     a0->mUnk_824.mUnk_0c = 0x10000;
     a0->mUnk_838 = (struct Unkov002_020e9214B_4 *) 0x1;
-    v2 = (*(struct Unkov002_021260e0_20 **) &data_ov002_021260e0);
-    if (v2->mUnk_2fc.mUnk_d04.mUnk_f14 != 1) {
+    v2 = data_ov002_021260e0;
+    if (v2->mUnk_1f14 != 1) {
         return;
     }
-    Unk020031ac p = *(Unk020031ac *) &v2->mUnk_b0.mUnk_70;
+    Unk020031ac p = v2->mUnk_120;
     if (func_02003228(p.mUnk_00 - *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11())) >= 0xc0000) {
         return;
     }

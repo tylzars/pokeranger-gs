@@ -74,8 +74,6 @@ void func_020775d8(struct Unk020c6594_11 *a0, s32 a1) {
     func_020775fc(a0, a1, ((s32(*)()) OS_GetThreadPriority)(a0));
 }
 
-extern OSThreadSys data_020c6560;
-
 void func_020775fc(OSThread *a0, void *a1, u32 a2) {
     OSIntrMode v1 = OS_DisableInterrupts();
     u32 v2;

@@ -12,8 +12,9 @@
 #include "registers.h"
 #include "types.h"
 #include "mi_memory.h"
+#include "ov004/scroll_bar.h"
 
-struct Unkov004_022f1a80 *gScrollBar;
+ScrollBar *gScrollBar;
 
 const u8 data_ov004_022afd48[4] = {0x10, 0xf, 0xe, 0};
 
@@ -28,22 +29,22 @@ void func_ov004_0228f728(TaskEntry *a0, void *a1) {
 }
 
 void func_ov004_0228f758(s32 a0, s32 a1, u16 a2, u16 a3, s32 a4) {
-    struct Unkov004_022f1a80 *v1;
+    ScrollBar *v1;
 
-    v1 = (struct Unkov004_022f1a80 *) func_ov004_022975e8(0x20, 4);
+    v1 = (ScrollBar *) func_ov004_022975e8(0x20, 4);
     gScrollBar = v1;
-    v1->mUnk_1b = a0;
-    gScrollBar->mUnk_19 = a1;
-    gScrollBar->mUnk_1a = a4;
-    SetPosition(a2, a3, &gScrollBar->mUnk_10.mUnk_00);
-    gScrollBar->mUnk_00 = CreateOamRangeFromNceImage(0, data_ov004_022afd48[a0], 1);
-    func_ov004_02296274(gScrollBar->mUnk_00, -1, a2, a3 + a4);
-    func_ov004_02296364(gScrollBar->mUnk_00, -1, 1);
-    gScrollBar->mUnk_0c = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) AdvanceScrollBar, 0, (u32) 0x80);
+    v1->mSizeIndex = a0;
+    gScrollBar->mTrackLength = a1;
+    gScrollBar->mOffset = a4;
+    SetPosition(a2, a3, &gScrollBar->mX);
+    gScrollBar->mResource = CreateOamRangeFromNceImage(0, data_ov004_022afd48[a0], 1);
+    func_ov004_02296274(gScrollBar->mResource, -1, a2, a3 + a4);
+    func_ov004_02296364(gScrollBar->mResource, -1, 1);
+    gScrollBar->mTask = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) AdvanceScrollBar, 0, (u32) 0x80);
 }
 
 void func_ov004_0228f830(void) {
-    func_ov004_0229897c(0, gScrollBar->mUnk_0c);
-    func_ov004_022960bc(gScrollBar->mUnk_00);
+    func_ov004_0229897c(0, gScrollBar->mTask);
+    func_ov004_022960bc(gScrollBar->mResource);
     FreeExpHeapBlockAndClearPointer(&gScrollBar);
 }

@@ -1,6 +1,6 @@
 #include "code_02083090.h"
+#include "code_02083370.h"
 
-extern CARDiCommon gAccessState;
 BOOL OS_SetThreadPriority(OSThread *thread, u32 prio);
 void OS_WakeupThreadDirect(OSThread *thread);
 

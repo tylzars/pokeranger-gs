@@ -419,7 +419,7 @@ struct Unk020a88c0_2 {
 typedef s32 (*FN)(...);
 extern s32 data_ov015_020d1b4c[];
 
-// non-matching: regs, sched: 20 words differ (first +0x30)
+// non-matching: regs, sched
 void func_ov015_020d1800(struct Unkov015_020d1800 *a0) {
     s32 v5;
     s32 *v6;
@@ -438,15 +438,11 @@ void func_ov015_020d1800(struct Unkov015_020d1800 *a0) {
     if (v3 < 0) {
         return;
     }
-    s32 v4 = ((struct Unk0203f478B_2 *) ((CFieldMapDataManage *) ((FN **) &data_020b7954))->func_0203f478(v2->mUnk_04))
-                 ->mUnk_1a;
-    v5 = ((struct Unk0203f478B_2 *) ((CFieldMapDataManage *) ((FN **) &data_020b7954))->func_0203f478(v2->mUnk_04))
-             ->mUnk_1c;
+    s32 v4 = ((struct Unk0203f478B_2 *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
+    v5 = ((struct Unk0203f478B_2 *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1c;
     func_02016fb8((struct Unk02016c84Y *) a0->mUnk_18, 1, 1, 1);
     v6 = data_ov015_020d1b4c;
-    v7 = ((struct Unk0203f478B_2 *) ((CFieldMapDataManage *) ((FN **) &data_020b7954))->func_0203f478(v2->mUnk_04))
-             ->mUnk_1c
-         << 1;
+    v7 = ((struct Unk0203f478B_2 *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1c << 1;
     func_0201734c((struct Unk02016c84Y *) a0->mUnk_18, 1, 0, v6[v7], v6[v7 + 1] + 0x38);
     ((s32(*)(...)) func_02016d6c)(a0->mUnk_18, 1, 0, 1);
     func_02016750((struct Unk02016750 *) a0->mUnk_18, 1, 2,
@@ -468,8 +464,6 @@ void func_ov015_020d1800(struct Unkov015_020d1800 *a0) {
     func_02016750((struct Unk02016750 *) a0->mUnk_18, 1, 7,
                   (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x100010b, v2->mUnk_00), 0x23, 1, 1,
                   1, 0);
-    a0->mUnk_24a4 =
-        ((struct Unk0203f478B_2 *) ((CFieldMapDataManage *) ((FN **) &data_020b7954))->func_0203f478(v2->mUnk_04))
-            ->mUnk_1a;
+    a0->mUnk_24a4 = ((struct Unk0203f478B_2 *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
     ((s32(*)(...)) func_ov015_020d15f8)(a0);
 }

@@ -2,9 +2,9 @@
 #include "code_020776b4.h"
 #include "code_020778f0.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_02087454.h"
 
 s32 func_0208bdc4(void);
-extern WorkerQueue *mbi_task_work;
 
 void func_0208be0c(WorkerTask *a0, void *a1, void *a2, s32 a3) {
     WorkerQueue *v1;

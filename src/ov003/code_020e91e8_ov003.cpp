@@ -32,6 +32,7 @@
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
 #include "ov003/code_02119bf8.h"
+#include "ov003/code_020d18d8.h"
 
 void func_ov003_020e9210(void **a0) {
     *a0 = 0;
@@ -55,8 +56,6 @@ struct Unkov003_020e9238B {
     /* 00 */ u8 pad_00[0x28];
     /* 28 */ s32 (*mUnk_28)(...);
 };
-
-extern u8 data_ov003_0211e658[];
 
 void func_ov003_020e9238(struct Unkov003_020e9238 *a0) {
     a0->mUnk_54 = func_ov003_020e922c((s32 *) data_ov003_0211e658, ((UnkVirtuals *) a0)->func_v10());
@@ -1398,7 +1397,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     s32 v7;
     s32 v8;
 
-    v1 = (struct Unkov002_02117438_16 *) func_0205f25c((void *) ((u8 *) &data_020bd37c), a0);
+    v1 = (struct Unkov002_02117438_16 *) func_0205f25c(&data_020bd37c, a0);
     v2 = v1->mUnk_32;
     if (!(struct Unkov003_0211e230_33 *) func_ov003_020d40cc(
             (CCaptureContext *) (*(struct Unkov003_0211e224_28 *) &data_ov003_0211e224).mUnk_00) &&
@@ -1427,7 +1426,6 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     return 0;
 }
 
-extern u8 data_020a29a4[];
 s32 func_ov003_020f8a2c(...);
 
 Unkov003_020ea56cV::Unkov003_020ea56cV() {

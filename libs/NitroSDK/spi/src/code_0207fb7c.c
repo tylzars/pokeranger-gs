@@ -18,9 +18,9 @@ s32 func_0207fb7c(s32 *a0, s32 a1) {
             continue;
         }
         b0 = -0x10000;
-        gPowerCommand.mUnk_20 = (s32(*)(...)) PMi_DummyCallback;
+        gPowerCommand.cb = (void (*)(u32, void *)) PMi_DummyCallback;
         v3 = 0;
-        gPowerCommand.mUnk_24 = (&b0);
+        gPowerCommand.cbArg = (&b0);
         if (a1 > 0) {
             do {
                 PMi_SendPxiData(a0[v3]);

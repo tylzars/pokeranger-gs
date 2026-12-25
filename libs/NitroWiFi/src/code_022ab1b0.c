@@ -2,8 +2,7 @@
 #include "code_020858dc.h"
 #include "code_022aaf18.h"
 #include "code_022ab284.h"
-
-extern WCMWork *gWcmWork;
+#include "code_022aad80.h"
 
 void func_ov004_022ab1b0(void) {
     WCMWork *v1;

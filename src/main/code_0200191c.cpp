@@ -21,22 +21,6 @@
 #include "fs_file_seek.h"
 #include "unk_virtuals.h"
 
-struct Unk020aa18c_2 {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ u8 pad_04[0x88];
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ u16 mUnk_90;
-    /* 092 */ u8 mUnk_92;
-    /* 093 */ u8 pad_93[0x1];
-    /* 094 */ void *mUnk_94;
-    /* 098 */ u8 pad_98[0x48];
-    /* 0e0 */ void *mUnk_e0;
-    /* 0e4 */ u8 pad_e4[0x40];
-    /* 124 */ s32 mUnk_124;
-};
-
-extern struct Unk020aa18c_2 *data_020aa18c;
-
 CTouchPanelDirect::~CTouchPanelDirect() {
     func_02001afc();
     data_020aa18c = 0;
@@ -151,8 +135,8 @@ void func_02001b34(void) {
     s32 v10;
     u8 sp0[8];
 
-    v1 = *(s32 *) ((u8 *) ((struct Unk020aa18c_2 **) &data_020aa18c));
-    if ((*(s32 *) ((u8 *) ((struct Unk020aa18c_2 **) &data_020aa18c))) == 0) {
+    v1 = *(s32 *) ((u8 *) ((struct Unk020aa18c **) &data_020aa18c));
+    if ((*(s32 *) ((u8 *) ((struct Unk020aa18c **) &data_020aa18c))) == 0) {
         return;
     }
     if (*(u8 *) ((u8 *) v1 + 0x92) != 1) {
@@ -694,4 +678,4 @@ void CBinaryFileLoadManage::func_0200236c() {
     } while (v1 < 8);
 }
 
-struct Unk020aa18c_2 *data_020aa18c;
+struct Unk020aa18c *data_020aa18c;

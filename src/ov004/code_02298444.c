@@ -1,8 +1,8 @@
 #include "ov004/code_02298444.h"
 #include "code_02074328.h"
+#include "ov004/code_022984f8.h"
 
 void _Z19func_ov004_022985e8v(void);
-extern u32 gSavedBankSettings[13];
 void GX_SetBankForARM7(s32 arm7);
 
 void SaveBankSettingsAndClearVram(void) {

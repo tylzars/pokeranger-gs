@@ -2,7 +2,6 @@
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
-extern OSIrqFunction SDK_AUTOLOAD_DTCM_START[];
 extern u16 data_020a9818[8];
 
 // Runs and clears the callback of entry index, marks its interrupt as handled and disables it again unless the entry

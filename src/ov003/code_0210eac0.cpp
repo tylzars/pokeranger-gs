@@ -7,8 +7,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200e724.h"
 #include "ov003/code_021018e4.h"
-
-extern u8 data_020a29a4[];
+#include "ov003/code_02102428.h"
 
 s32 CSkyEnvEffectManage::func_v8() {
     return (s32) new CSkyEnvEffect;
@@ -63,14 +62,6 @@ struct Unkov003_0210ec64 {
     /* b0 */ s32 mUnk_b0;
 };
 
-struct Unkov003_02122df4_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x54];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-};
-
 struct Unkov003_0210ec64C {
     /* 000 */ struct Unkov003_0210ec64D *mUnk_00;
     /* 004 */ u8 pad_04[0x4];
@@ -83,7 +74,7 @@ struct Unkov003_0210ec64C {
     /* 168 */ u8 pad_168[0x6a];
     /* 1d2 */ u8 mUnk_1d2;
     /* 1d3 */ u8 pad_1d3[0xd];
-    /* 1e0 */ struct Unkov003_02122df4_2 *mUnk_1e0;
+    /* 1e0 */ struct Unkov003_02122cd8 *mUnk_1e0;
 };
 
 struct Unkov003_0210ec64D {
@@ -92,8 +83,6 @@ struct Unkov003_0210ec64D {
     /* 18 */ u8 pad_18[0x4];
     /* 1c */ s32 (*mUnk_1c)(...);
 };
-
-extern struct Unkov003_02122df4_2 data_ov003_02122df4;
 
 void func_ov003_0210ec64(struct Unkov003_0210ec64 *a0, struct Unkov003_0211e4dc *a1) {
     struct Unk02010668_21 *v1;

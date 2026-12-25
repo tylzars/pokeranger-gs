@@ -6,6 +6,7 @@
 #include "linked_vram_block_pool.h"
 #include "code_02069494.h"
 #include "code_0206969c.h"
+#include "linked_texture_vram_alloc.h"
 
 struct Unk02069948Size {
     /* 0 */ u32 mSzByte;
@@ -17,7 +18,7 @@ struct Unk02069948Table {
     /* 0 */ struct Unk02069948Size mUnk_00[4];
 };
 
-struct Unk020c221c gTexVramManager;
+NNS_GfdLnkTexVramManager gTexVramManager;
 
 struct Unk02069948W {
     /* 00 */ s32 pad_00[2];
@@ -41,9 +42,9 @@ void func_02069948(void) {
     u32 z;
     u32 i;
     struct Unk02069948Table t = {131072, 0, 0, 131072, 0, 0, 131072, 0, 0, 131072, 0, 0};
-    z = gTexVramManager.mUnk_10;
+    z = gTexVramManager.mSzByteFor4x4;
     h = z >> 1;
-    n = gTexVramManager.mUnk_0c - (z + (z >> 1));
+    n = gTexVramManager.mSzByte - (z + (z >> 1));
     {
         struct Unk02069948Size *p = t.mUnk_00;
         for (i = 0; i < 4; i++) {
@@ -70,18 +71,18 @@ void func_02069948(void) {
             p++;
         }
     }
-    ((s32(*)()) func_02069494)(&gTexVramManager.mUnk_00);
-    ((s32(*)()) func_02069494)(&gTexVramManager.mUnk_04);
-    gTexVramManager.mUnk_08 =
-        (void *) ((s32(*)()) func_020694a0)(gTexVramManager.mUnk_14, gTexVramManager.mUnk_18 >> 4);
-    func_02069948_inline(&gTexVramManager.mUnk_04, &gTexVramManager.mUnk_08, 0, t.mUnk_00[0].mSzByte4x4);
-    func_02069948_inline(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08, t.mUnk_00[0].mSzByte4x4,
+    ((s32(*)()) func_02069494)(&gTexVramManager.mMgrNrm);
+    ((s32(*)()) func_02069494)(&gTexVramManager.mMgr4x4);
+    gTexVramManager.mBlockList =
+        (void *) ((s32(*)()) func_020694a0)(gTexVramManager.mWorkHead, gTexVramManager.mSzByteManagementWork >> 4);
+    func_02069948_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0, t.mUnk_00[0].mSzByte4x4);
+    func_02069948_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mUnk_00[0].mSzByte4x4,
                          t.mUnk_00[0].mSzByteNrm);
-    func_02069948_inline(&gTexVramManager.mUnk_04, &gTexVramManager.mUnk_08, 0x40000, t.mUnk_00[2].mSzByte4x4);
-    func_02069948_inline(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08, t.mUnk_00[2].mSzByte4x4 + 0x40000,
+    func_02069948_inline(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, 0x40000, t.mUnk_00[2].mSzByte4x4);
+    func_02069948_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, t.mUnk_00[2].mSzByte4x4 + 0x40000,
                          t.mUnk_00[2].mSzByteNrm);
-    func_02069948_inline(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08, 0x60000, t.mUnk_00[3].mSzByteNrm);
-    func_02069948_inline(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08, h + 0x20000, t.mUnk_00[1].mSzByteNrm);
-    ((s32(*)()) func_0206969c)(&gTexVramManager.mUnk_00, &gTexVramManager.mUnk_08);
-    ((s32(*)()) func_0206969c)(&gTexVramManager.mUnk_04, &gTexVramManager.mUnk_08);
+    func_02069948_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, 0x60000, t.mUnk_00[3].mSzByteNrm);
+    func_02069948_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, h + 0x20000, t.mUnk_00[1].mSzByteNrm);
+    ((s32(*)()) func_0206969c)(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList);
+    ((s32(*)()) func_0206969c)(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList);
 }

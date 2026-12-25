@@ -318,12 +318,12 @@ void func_ov004_022939c8(struct Unkov004_02274d3cTF *a0) {
 
 void SetWhState(u32 a0) {
     if (gWhPrintFunction.mUnk_00 != 0) {
-        gWhPrintFunction.mUnk_00(0x8000000, data_ov004_022b2a8c,
+        gWhPrintFunction.mUnk_00(0x8000000, (const char *) data_ov004_022b2a8c,
                                  data_ov004_022b2a64[gWhPrintFunction.mUnk_04->mUnk_40]);
     }
     gWhPrintFunction.mUnk_04->mUnk_40 = a0;
     if (gWhPrintFunction.mUnk_00 != 0) {
-        gWhPrintFunction.mUnk_00(0x8000000, data_ov004_022b2a94,
+        gWhPrintFunction.mUnk_00(0x8000000, (const char *) data_ov004_022b2a94,
                                  data_ov004_022b2a64[gWhPrintFunction.mUnk_04->mUnk_40]);
     }
 }

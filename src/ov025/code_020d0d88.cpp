@@ -1100,7 +1100,6 @@ struct Unk020108b8_11 *func_ov025_020d1520(struct Unk020c15a8_12 *a0, s32 a1, s3
 
 CDoubleScreenObjectManage::~CDoubleScreenObjectManage() {}
 
-extern u8 data_020a29a4[];
 extern u8 data_ov025_020d2a24[];
 s32 func_0204f158(...);
 

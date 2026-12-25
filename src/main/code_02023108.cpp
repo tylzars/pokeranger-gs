@@ -619,14 +619,6 @@ s32 func_020237f0(UnkStruct_020287f4 *a0, UnkStruct_02023088 *a1) {
     return func_020237fc((struct Unk020b6468_11 *) a0, (UnkStruct_02023088 *) a1);
 }
 
-struct Unk0209704c {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u16 mUnk_06;
-};
-
 struct Unk02096cc8 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u16 mUnk_04;
@@ -635,7 +627,6 @@ struct Unk02096cc8 {
 
 extern const struct Unk02096cc8 data_02096cc8[4];
 const struct Unk02096cc8 data_02096cc8[4] = {{0x192, 2}, {0x196, 6}, {0x90, 3}, {0x91, 2}};
-extern struct Unk0209704c data_0209704c;
 
 s32 func_020237fc(struct Unk020b6468_11 *a0, UnkStruct_02023088 *a1) {
     s32 v1 __attribute__((aligned(4)));
@@ -660,7 +651,7 @@ s32 func_020237fc(struct Unk020b6468_11 *a0, UnkStruct_02023088 *a1) {
     v4 = 0;
     s32 v5 = 0;
     v6 = v4 - 1;
-    v7 = &data_0209704c;
+    v7 = (struct Unk0209704c *) data_0209704c;
     while (v5 < v1) {
         v8 = func_02028130((UnkStruct_020287f4 *) a0);
         if (v8 >= 0) {

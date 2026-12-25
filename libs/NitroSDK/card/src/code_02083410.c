@@ -6,6 +6,7 @@
 #include "card_rom_backup_access.h"
 #include "code_02084300.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_02083370.h"
 
 void DC_WaitWriteBufferEmpty(void);
 void OS_WakeupThread(OSThreadQueue *queue);
@@ -17,71 +18,13 @@ struct Unk02083abc_2 {
     /* 00 */ u8 pad_00[0x1];
 };
 
-struct Unk020c86a0_2 {
-    /* 000 */ struct Unk020c8640_2 *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ struct Unk02083fa8B *mUnk_20;
-    /* 024 */ u32 mUnk_24;
-    /* 028 */ u32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ s32 mUnk_34;
-    /* 038 */ s32 (*mUnk_38)();
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 (*mUnk_40)();
-    /* 044 */ u8 mUnk_44[0xc0];
-    /* 104 */ struct Unk020c6594 *mUnk_104;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ u32 mUnk_118;
-    /* 11c */ u32 mUnk_11c;
-    /* 120 */ struct Unk02083abc_2 mUnk_120;
-};
-
-struct Unk020c8640_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk02083abc_2 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u8 mUnk_54;
-    /* 55 */ u8 pad_55[0x3];
-    /* 58 */ s32 mUnk_58;
-};
-
-extern struct Unk020c86a0_2 gAccessState;
-
 void func_02083410(s32 id) {
-    struct Unk020c8640_2 *commandArg = gAccessState.mUnk_00;
+    CardCommandArg *commandArg = gAccessState.mCmd;
     u32 size;
     u32 type;
     u32 variant;
-    MI_CpuFill8(&commandArg->mUnk_18, 0, 0x48);
-    commandArg->mUnk_04 = id;
+    MI_CpuFill8(&commandArg->mTotalSize, 0, 0x48);
+    commandArg->mType = id;
     commandArg->mUnk_58 = 0x203f;
     if (id == 0) {
         return;
@@ -89,30 +32,30 @@ void func_02083410(s32 id) {
     size = 1 << ((id >> 8) & 0xff);
     type = id & 0xff;
     variant = (id >> 16) & 0xff;
-    commandArg->mUnk_18 = size;
+    commandArg->mTotalSize = size;
     commandArg->mUnk_54 = 0xff;
     if (type == 1) {
         switch (size) {
             case 0x200:
-                commandArg->mUnk_24 = 0x10;
+                commandArg->mAddrWidth = 0x10;
                 commandArg->mUnk_28 = 1;
                 commandArg->mUnk_2c = 5;
                 commandArg->mUnk_54 = 0xf0;
                 break;
             case 0x2000:
-                commandArg->mUnk_24 = 0x20;
+                commandArg->mAddrWidth = 0x20;
                 commandArg->mUnk_28 = 2;
                 commandArg->mUnk_2c = 5;
                 commandArg->mUnk_54 = 0;
                 break;
             case 0x10000:
-                commandArg->mUnk_24 = 0x80;
+                commandArg->mAddrWidth = 0x80;
                 commandArg->mUnk_28 = 2;
                 commandArg->mUnk_2c = 10;
                 commandArg->mUnk_54 = 0;
                 break;
             case 0x20000:
-                commandArg->mUnk_24 = 0x100;
+                commandArg->mAddrWidth = 0x100;
                 commandArg->mUnk_28 = 3;
                 commandArg->mUnk_2c = 5;
                 commandArg->mUnk_54 = 0;
@@ -120,7 +63,7 @@ void func_02083410(s32 id) {
             default:
                 goto fail;
         }
-        commandArg->mUnk_1c = commandArg->mUnk_24;
+        commandArg->mSectSize = commandArg->mAddrWidth;
         commandArg->mUnk_58 |= 0x40;
         commandArg->mUnk_58 |= 0x4300;
         return;
@@ -154,7 +97,7 @@ void func_02083410(s32 id) {
                 commandArg->mUnk_38 = 0x59d8;
                 commandArg->mUnk_3c = 0xc3500;
                 commandArg->mUnk_54 = 0;
-                commandArg->mUnk_20 = 0x1000;
+                commandArg->mPageSize = 0x1000;
                 commandArg->mUnk_58 |= 0x1000;
                 commandArg->mUnk_58 |= 0xc000;
                 break;
@@ -180,16 +123,16 @@ void func_02083410(s32 id) {
             default:
                 goto fail;
         }
-        commandArg->mUnk_1c = 0x10000;
-        commandArg->mUnk_24 = 0x100;
+        commandArg->mSectSize = 0x10000;
+        commandArg->mAddrWidth = 0x100;
         commandArg->mUnk_28 = 3;
         commandArg->mUnk_2c = 5;
         commandArg->mUnk_58 |= 0xb40;
         return;
     } else if (type == 3) {
         if (size == 0x2000 || size == 0x8000) {
-            commandArg->mUnk_24 = size;
-            commandArg->mUnk_1c = size;
+            commandArg->mAddrWidth = size;
+            commandArg->mSectSize = size;
             commandArg->mUnk_28 = 2;
             commandArg->mUnk_54 = 0;
             commandArg->mUnk_58 |= 0x40;
@@ -198,8 +141,8 @@ void func_02083410(s32 id) {
         }
     }
 fail:
-    commandArg->mUnk_18 = commandArg->mUnk_04 = 0;
-    gAccessState.mUnk_00->mUnk_00 = 3;
+    commandArg->mTotalSize = commandArg->mType = 0;
+    gAccessState.mCmd->mResult = 3;
 }
 
 void func_02083794(CARDiCommon *common) {

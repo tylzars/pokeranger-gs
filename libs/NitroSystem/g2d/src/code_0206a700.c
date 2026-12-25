@@ -1,10 +1,6 @@
 #include "types.h"
 #include "code_0206a700.h"
 
-struct Unk0206a700Z {
-    /* 00 */ u16 mUnk_00[4];
-};
-
 struct Unk0206a700Y {
     union {
         /* 00 */ u32 mUnk_00;
@@ -40,9 +36,6 @@ struct Unk0206a700U {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-
-extern struct Unk0206a700Z data_0209c9c0[];
-extern struct Unk0206a700Z data_0209c9d8[];
 
 static inline s32 func_0206a700_width(u32 a0) {
     s32 shape = (s32) (a0 & 0xc000) >> 14;
@@ -145,8 +138,7 @@ static inline void func_0206a700_copy(const struct Unk0206a700W *a0, u16 a1, str
     a2->mUnk_04 = p->mUnk_04;
 }
 
-// non-matching: frame, regs, order: the four members of a3 read before the first store to t vs a3->mUnk_04 and mUnk_0c
-// behind it (+0x214); p r9 and a4 sl vs r8 and r9
+// non-matching: frame, regs, order
 u16 func_0206a700(struct Unk0206a700Y *a0, u16 a1, const struct Unk0206a700W *a2, const struct Unk0206a700V *a3,
                   const struct Unk0206a700U *a4, u16 a5, BOOL a6) {
     u16 i;

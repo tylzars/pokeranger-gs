@@ -17,6 +17,8 @@ typedef struct MIiGXDmaParams {
 extern "C" {
 #endif
 
+extern MIiGXDmaParams MIi_GXDmaParams;
+
 void MIi_DMAFastCallback(void *arg);
 
 #ifdef __cplusplus

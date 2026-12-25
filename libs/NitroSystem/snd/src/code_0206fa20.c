@@ -3,9 +3,7 @@
 BOOL AllocStrmChannels(NNSSndStrm *stream, s32 count, u8 *channels);
 void RemoveCommandByPlayer(NNSFndList *commandList, NNSSndStrmPlayer *player);
 void FreePlayer(NNSSndStrmPlayer *player);
-extern Unk0206fe40B data_020c57e0;
 void FreeChannel(NNSSndStrmPlayer *a);
-extern struct Unk0206fa20C data_020c5630;
 void NNS_SndStrmStop(NNSSndStrm *stream);
 void OS_UnlockMutex(OSMutex *mutex);
 void OS_LockMutex(OSMutex *mutex);

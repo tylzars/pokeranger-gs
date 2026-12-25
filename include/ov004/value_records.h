@@ -1,6 +1,18 @@
 #pragma once
 
 #include "ov004/edit_keyboard_create.h"
+#include "types.h"
+
+struct TaskEntry;
+
+struct Unkov004_022f1a0c {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 pad_01[0x1];
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ struct TaskEntry *mUnk_04;
+};
+
+extern struct Unkov004_022f1a0c gValueRecordsShowNext;
 
 #ifdef __cplusplus
 extern "C" {

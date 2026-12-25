@@ -5,8 +5,8 @@
 #include "string.h"
 #include "thread_sync_and_console_info.h"
 #include "code_02270ad4.h"
+#include "code_0226fc98.h"
 
-extern struct Unkov004_02270170B data_ov004_022ef364;
 s32 func_ov004_02271ad4(struct Unkov004_02270170 *a0, char *a1, const void *a2, s32 a3);
 extern s32 data_ov004_022ef38c;
 extern char data_ov004_022b0314[8];
@@ -22,7 +22,6 @@ extern char data_ov004_022b02ac[12];
 s32 func_ov004_022736e8(char *a0);
 extern char data_ov004_022b02b8[8];
 s32 func_ov004_02272354(struct Unkov004_02270170 *a0, const char *a1, char *a2, u32 a3);
-extern int gLibErrorCode;
 char *func_ov004_022722fc(struct Unkov004_02270170 *a0, const char *a1);
 extern char data_ov004_022b02a0[12];
 extern char data_ov004_022b02e0[12];

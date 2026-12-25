@@ -459,8 +459,6 @@ void func_ov003_020f88b0(struct Unkov003_020f8770 *a0) {
     a0->mUnk_534 = 2;
 }
 
-extern u8 data_020a29a4[];
-
 CCaptureActor::CCaptureActor() {
     mUnk_1e0 = 1;
 }

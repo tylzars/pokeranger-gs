@@ -462,7 +462,6 @@ struct Unk0209cb44_9 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-extern struct Unk020a1e78_43 data_020a29a4;
 s32 func_02050b60(...);
 
 CActorEffect::CActorEffect() {

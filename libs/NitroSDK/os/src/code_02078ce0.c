@@ -1,16 +1,11 @@
 #include "code_02078ce0.h"
+#include "code_02078b38.h"
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 extern struct Unk02078ce0B sVAlarmState;
 void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
-extern struct {
-    u16 initialized;
-    OSAlarm *head;
-    OSAlarm *tail;
-} sAlarmQueue;
 OSTick OS_GetTick(void);
 void OSi_SetTimer(OSAlarm *alarm);
-extern OSIrqFunction SDK_AUTOLOAD_DTCM_START[];
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 

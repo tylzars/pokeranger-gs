@@ -114,13 +114,13 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
     s32 v2;
     u16 v3;
     s32 v4;
-    s32 (*v5)(...);
+    WhPrintFunction v5;
     s32 (*v6)(...);
     struct Unkov004_02274d3cTF *v7;
     s32 v8;
-    s32 (*v9)(...);
+    WhPrintFunction v9;
     struct Unkov004_02274d3cTF *v10;
-    s32 (*v11)(...);
+    WhPrintFunction v11;
 
     v1 = a0->mUnk_10;
     v2 = a0->mUnk_02;
@@ -137,7 +137,7 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
         case 7:
             v5 = gWhPrintFunction.mUnk_00;
             if (v5 != 0) {
-                v5(0x8000000, data_ov004_022b2a98, v1);
+                v5(0x8000000, (const char *) data_ov004_022b2a98, v1);
             }
             v6 = gWhPrintFunction.mUnk_04->mUnk_4c;
             if (v6 != 0 && v6(a0) == 0) {
@@ -155,7 +155,7 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
         case 9:
             v9 = gWhPrintFunction.mUnk_00;
             if (v9 != 0) {
-                v9(0x8000000, data_ov004_022b2ac4, v1);
+                v9(0x8000000, (const char *) data_ov004_022b2ac4, v1);
             }
             v10 = gWhPrintFunction.mUnk_04;
             v10->mUnk_52 = v10->mUnk_52 & ~v3;
@@ -171,7 +171,7 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
             if (v11 == 0) {
                 return;
             }
-            v11(0x8000000, data_ov004_022b2af0, v4);
+            v11(0x8000000, (const char *) data_ov004_022b2af0, v4);
             return;
     }
 }
@@ -197,7 +197,7 @@ s32 func_ov004_02293dc0(void) {
 void func_ov004_02293e58(struct Unkov004_02293e58 *a0) {
     s32 v1;
     s32 v2;
-    s32 (*v3)(...);
+    WhPrintFunction v3;
     struct Unkov004_02274d3cTF *v4;
     s32 v5;
 
@@ -218,7 +218,7 @@ void func_ov004_02293e58(struct Unkov004_02293e58 *a0) {
                     }
                     v3 = gWhPrintFunction.mUnk_00;
                     if (v3 != 0) {
-                        v3(0x8000000, data_ov004_022b2b10);
+                        v3(0x8000000, (const char *) data_ov004_022b2b10);
                     }
                     SetWhState(9);
                     return;
@@ -244,7 +244,7 @@ void func_ov004_02293e58(struct Unkov004_02293e58 *a0) {
         case 13:
         default:
             if (gWhPrintFunction.mUnk_00 != 0) {
-                gWhPrintFunction.mUnk_00(0x8000000, data_ov004_022b2af0, v5);
+                gWhPrintFunction.mUnk_00(0x8000000, (const char *) data_ov004_022b2af0, v5);
             }
             return;
     }

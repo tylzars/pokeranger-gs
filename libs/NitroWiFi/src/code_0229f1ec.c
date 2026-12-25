@@ -1,8 +1,7 @@
 #include "code_0229f1ec.h"
 #include "processor_interrupt_flags_and_halt.h"
-
-extern CPSConfig SOCLiCPSConfig;
-extern OSThreadInfo OSi_ThreadInfo;
+#include "code_02076f40.h"
+#include "code_0229f740.h"
 
 s32 func_ov004_0229f1ec(s32 a0) {
     CPSSoc *v1 = OSi_ThreadInfo.mCurrentThread->mUnk_a4[0];

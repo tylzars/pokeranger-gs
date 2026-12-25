@@ -4,8 +4,8 @@
 #include "code_02077ff0.h"
 #include "thread_sync_and_console_info.h"
 #include "code_02084924.h"
+#include "code_02076f40.h"
 
-extern ThreadSystem OSi_ThreadInfo;
 int func_0209106c(FILE *a0, int a1);
 
 int printf(const char *format, ...) {

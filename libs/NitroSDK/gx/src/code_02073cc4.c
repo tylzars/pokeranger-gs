@@ -1,7 +1,6 @@
 #include "code_02073cc4.h"
 #include "vram_bank_display_setup.h"
-
-extern VramBankMasks gVramBankMasks;
+#include "vram_bank_assign_reset_and_disable.h"
 
 void GX_SetBankForClearImage(u32 clrImg) {
     gVramBankMasks.mLcdc = (gVramBankMasks.mLcdc | gVramBankMasks.mClearImage) & ~clrImg;

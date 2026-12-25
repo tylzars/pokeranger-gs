@@ -32,3 +32,27 @@ s32 SOCL_CloseAll(void);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern SOCLSocket *SOCLiSocketList;
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern SOCLSocket *SOCLiSocketListTrash;
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern CPSConfig SOCLiCPSConfig;
+#ifdef __cplusplus
+}
+#endif

@@ -99,7 +99,7 @@ struct Unkov002_02117438_4 {
     /* 53 */ u8 mUnk_53;
 };
 
-// non-matching: frame, regs, order: 97 words differ (first +0x0)
+// non-matching: frame, regs, order
 void func_ov026_020e4214(struct Unkov026_020e4214 *a0) {
     s32 n;
     s32 i;
@@ -107,7 +107,7 @@ void func_ov026_020e4214(struct Unkov026_020e4214 *a0) {
     n = func_ov026_020d1f34((struct Unkov026_020d1e50Z *) &a0->mUnk_b8.mUnk_2400);
     for (i = 0; i < n; i++) {
         struct Unkov002_02117438_4 *v6 = ((struct Unkov002_02117438_4 * (*) (...)) func_0205f25c)(
-            ((u8 *) &data_020bd37c), func_ov026_020d1f3c((struct Unkov026_020d1e50Z *) &a0->mUnk_b8.mUnk_2400, i));
+            &data_020bd37c, func_ov026_020d1f3c((struct Unkov026_020d1e50Z *) &a0->mUnk_b8.mUnk_2400, i));
         func_02016878((struct Unk02016750 *) a0->mUnk_10, 0, i + 0x1c, 0);
         func_02016fb8((struct Unk02016c84Y *) a0->mUnk_10, 0, i + 7, 1);
         func_02016fb8((struct Unk02016c84Y *) a0->mUnk_10, 0, i + 0xf, 1);

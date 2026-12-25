@@ -1,6 +1,5 @@
 #include "code_0206e3f4.h"
-
-extern NNSSndArc *sCurrent;
+#include "sound_archive_open_and_lookup.h"
 
 void *NNS_SndArcGetFileAddress(u32 fileId) {
     NNSSndArcFat *fat = sCurrent->mFat;

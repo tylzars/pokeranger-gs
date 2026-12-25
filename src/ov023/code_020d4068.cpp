@@ -855,7 +855,7 @@ void func_ov023_020d48bc(struct Unkov023_020d48bcX *a0) {
         return;
     }
     a0->mUnk_270 = a0->mUnk_270 & ~2;
-    func_ov023_020d6cc8((void *) ((*(s32 *) &data_ov023_020d9460) + 0x18), a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
+    func_ov023_020d6cc8((void *) ((s32) data_ov023_020d9460 + 0x18), a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
     a0->mUnk_26c = 1;
     ((UnkVirtuals *) a0)->func_v23(1);
 }
@@ -932,7 +932,7 @@ void func_ov023_020d4968(struct Unkov023_020d4968X *a0) {
         return;
     }
     a0->mUnk_270 = a0->mUnk_270 & ~2;
-    func_ov023_020d6cc8((void *) ((*(s32 *) &data_ov023_020d9460) + 0x18), a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
+    func_ov023_020d6cc8((void *) ((s32) data_ov023_020d9460 + 0x18), a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
     a0->mUnk_26c = 1;
     ((UnkVirtuals *) a0)->func_v23(1);
 }
@@ -1023,7 +1023,7 @@ void func_ov023_020d4a74(struct Unkov023_020d4a74X *a0) {
     v7 = v6 & ~2;
     if ((v6 & 0x10) != 0) {
         a0->mUnk_270 = v7;
-        func_ov023_020d6cc8((void *) ((*(s32 *) &data_ov023_020d9460) + 0x18), a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
+        func_ov023_020d6cc8((void *) ((s32) data_ov023_020d9460 + 0x18), a0->mUnk_2a0->mUnk_28, a0->mUnk_27c);
         return;
     }
     a0->mUnk_270 = v7 | 0x10;
@@ -1080,7 +1080,7 @@ s32 CWaterShotObject::func_ov023_020d4cf8() {
         return 0;
     }
     return func_ov023_020d5a7c(
-        (struct Unk020108b8_6 *) ((struct Unkov023_020d5a7cZ *) (*(s32 *) ((u8 *) data_ov023_020d9460) + 0x18)),
+        (struct Unk020108b8_6 *) ((struct Unkov023_020d5a7cZ *) ((s32) data_ov023_020d9460 + 0x18)),
         (struct Unkov023_020d5a7cY *) ((s32) this + 0x218));
 }
 

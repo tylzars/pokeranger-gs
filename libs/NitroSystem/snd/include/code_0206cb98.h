@@ -13,7 +13,7 @@ extern "C" {
 #endif
 
 extern const s16 data_020a0ebc[];
-extern u8 sPrioList[];
+extern NNSFndList sPrioList;
 
 void func_0206cb98(struct Unk020c4664_3 **a0);
 s32 func_0206cbc4(s32 a0);

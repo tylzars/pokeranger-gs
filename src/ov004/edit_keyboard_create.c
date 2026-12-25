@@ -4,7 +4,6 @@
 struct Unkov004_02298954;
 void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1);
 
-extern EditKeyboard *gEditKeyboard;
 void AdvanceEditKeyboardSlideOutRow4(TaskEntry *task, void *arg);
 void func_ov004_022960bc(OamRange *range);
 

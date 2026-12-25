@@ -742,17 +742,6 @@ struct Unkov004_02281cccB_3 {
     /* 11 */ u8 pad_11[0x3];
 };
 
-struct Unk020bd52c_2 {
-    /* 0000 */ u32 mUnk_00;
-    /* 0004 */ u8 mUnk_04;
-    /* 0005 */ u8 pad_05[0x1b];
-    /* 0020 */ struct Unkov004_02281cccB_3 mUnk_20;
-    /* 0034 */ u8 pad_34[0x3fcc];
-    /* 4000 */ u16 mUnk_4000;
-    /* 4002 */ u8 pad_4002[0x2];
-    /* 4004 */ void *mUnk_4004;
-};
-
 struct Unk020b974c_4 {
     /* 000 */ u8 pad_00[0x20];
     /* 020 */ s32 mUnk_20;
@@ -815,8 +804,8 @@ void func_ov026_020da52c(struct Unkov026_020da52c *a0) {
     ((Unk0200a910 *) &a0->mUnk_23c8)->func_0200a8e0();
     ((Unk0200a910 *) &a0->mUnk_23c8)->func_0200a8f0();
     ((Unk0200a910 *) &a0->mUnk_23c8)->func_0200a900();
-    func_02062904((struct Unk02062904 *) ((struct Unk020bd52c_2 *) &data_020bd52c));
-    func_020629b8((struct Unk02062904 *) ((struct Unk020bd52c_2 *) &data_020bd52c));
+    func_02062904((&data_020bd52c));
+    func_020629b8((&data_020bd52c));
     (*(struct Unk020b974c_4 *) &data_020b974c).mUnk_26a = 0;
     ((CMultiPlayDeokisisCheckScene *) a0)->func_ov026_020daad0(0);
 }
@@ -897,7 +886,7 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
     func_0201d5b4(v3);
     switch (mUnk_23c4) {
         case 0:
-            v1 = func_02062b88((struct Unk02062904 *) &data_020bd52c, 6);
+            v1 = func_02062b88(&data_020bd52c, 6);
             if (v1 == 0) {
                 return;
             }
@@ -912,7 +901,7 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
             }
             break;
         case 1:
-            switch (func_02062d28((struct Unk02062904 *) &data_020bd52c, &v2)) {
+            switch (func_02062d28(&data_020bd52c, &v2)) {
                 case 0:
                     data_020b974c.mUnk_26a = 1;
                     MI_CpuCopy8(v2, data_020b99a0, 0x16);
@@ -948,7 +937,7 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
             func_ov026_020daad0(5);
             break;
         case 5:
-            if (func_02062b04((struct Unk02062904 *) &data_020bd52c, 6) == 0) {
+            if (func_02062b04(&data_020bd52c, 6) == 0) {
                 return;
             }
             func_ov026_020daad0(6);
@@ -997,7 +986,7 @@ void func_ov026_020da71c(struct Unkov026_020da52c *a0) {
     v2 = a0->mUnk_23c4;
     switch (v2) {
         case 0:
-            v3 = func_02062b88((struct Unk02062904 *) ((struct Unk020bd52c_2 *) &data_020bd52c), 6);
+            v3 = func_02062b88((&data_020bd52c), 6);
             if (v3 == 0) {
                 return;
             }
@@ -1016,7 +1005,7 @@ void func_ov026_020da71c(struct Unkov026_020da52c *a0) {
             ((CMultiPlayDeokisisCheckScene *) a0)->func_ov026_020daad0(9);
             break;
         case 1:
-            v4 = func_02062d28((struct Unk02062904 *) ((struct Unk020bd52c_2 *) &data_020bd52c), (void **) &sp14);
+            v4 = func_02062d28((&data_020bd52c), (void **) &sp14);
             switch (v4) {
                 case 0:
                     (*(struct Unk020b974c_4 *) &data_020b974c).mUnk_26a = 1;
@@ -1054,7 +1043,7 @@ void func_ov026_020da71c(struct Unkov026_020da52c *a0) {
             ((CMultiPlayDeokisisCheckScene *) a0)->func_ov026_020daad0(5);
             break;
         case 5:
-            if (func_02062b04((struct Unk02062904 *) ((struct Unk020bd52c_2 *) &data_020bd52c), 6) == 0) {
+            if (func_02062b04((&data_020bd52c), 6) == 0) {
                 return;
             }
             ((CMultiPlayDeokisisCheckScene *) a0)->func_ov026_020daad0(6);

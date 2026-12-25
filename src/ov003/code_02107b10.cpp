@@ -89,7 +89,7 @@ void func_ov003_02107b10(s32 a0, s32 a1) {
             if (*(s32 *) ((u8 *) v7 + 0x14) > 0) {
                 v11 = v8;
                 do {
-                    v12 = (s32) func_0205f25c((void *) (s32) ((u8 *) &data_020bd37c), *(u16 *) ((u8 *) v11 + 4));
+                    v12 = (s32) func_0205f25c((void *) (s32) &data_020bd37c, *(u16 *) ((u8 *) v11 + 4));
                     func_0205da58((Unk020bd32c *) pD, *(u16 *) ((u8 *) v12 + 0x2e), 1);
                     if (*(u8 *) ((u8 *) gp + 0x31) == 6 &&
                         func_0205dac4((Unk020bd32c *) pD, *(u16 *) ((u8 *) v12 + 0x2e)) != 6) {
@@ -122,11 +122,11 @@ void func_ov003_02107b10(s32 a0, s32 a1) {
             if (*(s32 *) ((u8 *) v7 + 0x14) > 0) {
                 v18 = v15;
                 do {
-                    func_0205daf4((Unk020bd32c *) pD,
-                                  *(u16 *) ((u8 *) (s32) func_0205f25c((void *) (s32) ((u8 *) &data_020bd37c),
-                                                                       *(u16 *) ((u8 *) v18 + 4)) +
-                                            0x2e),
-                                  2, 0);
+                    func_0205daf4(
+                        (Unk020bd32c *) pD,
+                        *(u16 *) ((u8 *) (s32) func_0205f25c((void *) (s32) &data_020bd37c, *(u16 *) ((u8 *) v18 + 4)) +
+                                  0x2e),
+                        2, 0);
                     v17++;
                     v18 += 0x10;
                 } while (v17 < *(s32 *) ((u8 *) v7 + 0x14));
@@ -165,7 +165,7 @@ void func_ov003_02107e20(s32 a0, s32 a1) {
     v1 = *(s32 *) ((u8 *) a0 + 4);
     switch (v1) {
         case 0:
-            ((s32(*)(...)) func_020266bc)((s32) ((u8 *) &data_020b6468), 5, -1);
+            ((s32(*)(...)) func_020266bc)((s32) &data_020b6468, 5, -1);
             v2 = *(s32 *) ((u8 *) ((u8 *) &data_020bd31c));
             *(s32 *) ((u8 *) v2 + 0x1618) = 0;
             func_0205a3a4((struct Unk0205a3a4Z *) v2, 1);
@@ -214,58 +214,6 @@ void CSkyCaptureAfterState::func_v3() {}
 
 CSkyCaptureAfterState::~CSkyCaptureAfterState() {}
 
-struct Unk020a1e78_9 {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
-    /* 38 */ s32 (*mUnk_38)(...);
-    /* 3c */ s32 (*mUnk_3c)(...);
-    /* 40 */ s32 (*mUnk_40)(...);
-    /* 44 */ s32 (*mUnk_44)(...);
-    /* 48 */ u8 pad_48[0x4];
-    /* 4c */ s32 (*mUnk_4c)(...);
-    /* 50 */ s32 (*mUnk_50)(...);
-    /* 54 */ u8 pad_54[0x4];
-    /* 58 */ s32 (*mUnk_58)(...);
-    /* 5c */ s32 (*mUnk_5c)(...);
-    /* 60 */ s32 (*mUnk_60)(...);
-    /* 64 */ s32 (*mUnk_64)(...);
-    /* 68 */ s32 (*mUnk_68)(...);
-    /* 6c */ s32 (*mUnk_6c)(...);
-    /* 70 */ u8 pad_70[0x8];
-    /* 78 */ s32 (*mUnk_78)(...);
-    /* 7c */ u8 pad_7c[0x10];
-    /* 8c */ s32 (*mUnk_8c)(...);
-    /* 90 */ s32 (*mUnk_90)(...);
-    /* 94 */ u8 pad_94[0xc];
-    /* a0 */ struct Unk0206e778 *mUnk_a0;
-    /* a4 */ struct Unk0206e778 *mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ struct Unk020c5ccc *mUnk_ac;
-    /* b0 */ struct Unk020c4664 *mUnk_b0;
-    /* b4 */ struct Unk020c4664 *mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ struct Unk020c4664 *mUnk_cc;
-    /* d0 */ u8 pad_d0[0x4];
-    /* d4 */ s32 (*mUnk_d4)(...);
-};
-
-extern struct Unk020a1e78_9 data_020a29a4;
 extern u8 data_ov003_0211cde4[];
 extern u8 data_ov003_0211cfc8[];
 extern u8 data_ov003_0211dcbc[];

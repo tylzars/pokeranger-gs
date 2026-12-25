@@ -1,7 +1,6 @@
 #include "code_02077350.h"
 #include "os_thread.h"
 
-extern OSThreadSys data_020c6560;
 void func_020793c0(void);
 u32 OS_EnableScheduler(void);
 u32 OS_DisableScheduler(void);

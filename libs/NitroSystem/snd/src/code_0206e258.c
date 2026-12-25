@@ -1,6 +1,5 @@
 #include "code_0206e258.h"
-
-extern NNSSndArc *sCurrent;
+#include "sound_archive_open_and_lookup.h"
 
 NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
     NNSSndArc *arc = sCurrent;

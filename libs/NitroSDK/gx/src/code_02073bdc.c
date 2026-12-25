@@ -1,7 +1,6 @@
 #include "code_02073bdc.h"
 #include "vram_bank_display_setup.h"
-
-extern VramBankMasks gVramBankMasks;
+#include "vram_bank_assign_reset_and_disable.h"
 
 void func_02073bdc(s32 a0) {
     gVramBankMasks.mLcdc = ~a0 & (gVramBankMasks.mLcdc | gVramBankMasks.mTexPltt);

@@ -11,3 +11,18 @@ s32 func_ov004_0226f034(const u8 *a0, u8 *a1, s32 a2, u32 a3);
 #ifdef __cplusplus
 }
 #endif
+
+struct Unk022b0178 {
+    /* 00 */ char *mUnk_00;
+    /* 04 */ char *mUnk_04;
+    /* 08 */ char *mUnk_08;
+    /* 0c */ char *mUnk_0c;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unk022b0178 data_ov004_022b0178;
+#ifdef __cplusplus
+}
+#endif

@@ -1237,7 +1237,6 @@ void func_ov003_020dab38(struct Unkov003_020dab38 *a0) {
     func_ov003_020dbd2c((struct Unkov003_020dbd2cW *) a0->mUnk_04);
 }
 
-extern u8 data_020a29a4[];
 s32 func_ov003_020f88bc(...);
 
 CCapturePichuSupport::CCapturePichuSupport() {}
@@ -1308,7 +1307,7 @@ void func_ov003_020daef8(struct Unkov003_020daef8X *a0) {
     s32 v3;
     struct Unkov003_020daef8Y *v4;
 
-    v1 = (struct Unkov003_020daef8Z *) func_0205f25c((void *) ((u8 *) &data_020bd37c), 0x6b);
+    v1 = (struct Unkov003_020daef8Z *) func_0205f25c(&data_020bd37c, 0x6b);
     a0->mUnk_1f8 = v1;
     a0->mUnk_1dc = v1->mUnk_4c >> 1 << 0xc;
     func_02010a04((CSkyCapturePokemon *) a0, 1, 0);

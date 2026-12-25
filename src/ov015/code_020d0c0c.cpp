@@ -14,6 +14,7 @@
 #include "main/code_0200148c.h"
 #include "main/code_0205c43c.h"
 #include "main/code_02019218.h"
+#include "main/code_0205c000.h"
 
 struct Unk02022610;
 s32 func_02022664(struct Unk02022610 *a0, s32 a1);
@@ -40,7 +41,6 @@ struct Unkov015_020d0c28Y {
     /* 06 */ u16 mUnk_06;
 };
 
-extern u8 data_020bd32c[];
 s32 func_0202208c(...);
 
 s32 func_ov015_020d0c28(struct Unkov015_020d0c28Z *a0) {
@@ -146,7 +146,7 @@ s32 func_ov015_020d0c28(struct Unkov015_020d0c28Z *a0) {
         }
     }
     if (a0->mUnk_10 == 5 && func_02022664((struct Unk02022610 *) ((u8 *) &data_020b61b0), 0) == 0) {
-        func_0205c4b0((Unk020bd32c *) data_020bd32c, 0, 4);
+        func_0205c4b0(&data_020bd32c, 0, 4);
         return 0x14;
     }
     return -2;
@@ -207,7 +207,7 @@ void func_ov015_020d102c(struct Unkov015_020d102cZ *a0, s32 a1, s32 a2) {
     func_020168ac((struct Unk02016750 *) a0->mUnk_18, 0, 0xe, 0, 0, a1 << 4, 0xb0, 0x10);
     func_02016900((struct Unk02016900 *) a0->mUnk_18, 0, a1);
     if (a0->mUnk_2490 > a1) {
-        if (func_0205c3ec((Unk020bd32c *) ((u8 *) &data_020bd32c), v1, 0) == 6) {
+        if (func_0205c3ec(&data_020bd32c, v1, 0) == 6) {
             func_02016900((struct Unk02016900 *) a0->mUnk_18, 0, a1 + 0x10);
         } else {
             func_02016900((struct Unk02016900 *) a0->mUnk_18, 0, a1);
@@ -262,7 +262,7 @@ void func_ov015_020d1198(struct Unkov015_020d1198Y *a0, s32 a1) {
     }
     func_02017c94((s32 *) a0->mUnk_18);
     for (i = 0; i < 0x3c; i++) {
-        v = func_0205c3ec((Unk020bd32c *) &data_020bd32c, i, 0);
+        v = func_0205c3ec(&data_020bd32c, i, 0);
         if (v > 1 && v < 6) {
             a0->mUnk_2494++;
         } else if (v == 6) {
@@ -272,7 +272,7 @@ void func_ov015_020d1198(struct Unkov015_020d1198Y *a0, s32 a1) {
     switch (a1) {
         case 0:
             for (i = 0; i < 0x3c; i++) {
-                if (func_0205c3ec((Unk020bd32c *) &data_020bd32c, i, 0) > 1) {
+                if (func_0205c3ec(&data_020bd32c, i, 0) > 1) {
                     a0->mUnk_23a0[a0->mUnk_2490] = i;
                     a0->mUnk_2490++;
                 }
@@ -280,7 +280,7 @@ void func_ov015_020d1198(struct Unkov015_020d1198Y *a0, s32 a1) {
             break;
         case 1:
             for (i = 0; i < 0x3c; i++) {
-                v = func_0205c3ec((Unk020bd32c *) &data_020bd32c, i, 0);
+                v = func_0205c3ec(&data_020bd32c, i, 0);
                 if (v > 1 && v < 6) {
                     a0->mUnk_23a0[a0->mUnk_2490] = i;
                     a0->mUnk_2490++;
@@ -289,7 +289,7 @@ void func_ov015_020d1198(struct Unkov015_020d1198Y *a0, s32 a1) {
             break;
         case 2:
             for (i = 0; i < 0x3c; i++) {
-                if (func_0205c3ec((Unk020bd32c *) &data_020bd32c, i, 0) == 6) {
+                if (func_0205c3ec(&data_020bd32c, i, 0) == 6) {
                     a0->mUnk_23a0[a0->mUnk_2490] = i;
                     a0->mUnk_2490++;
                 }

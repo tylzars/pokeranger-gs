@@ -19,6 +19,8 @@ typedef struct CTRDGWork {
 extern "C" {
 #endif
 
+extern CTRDGWork data_020cf560;
+
 void CTRDGi_PulledOutCallback(int tag, u32 data, BOOL err);
 void CTRDG_TerminateForPulledOut(void);
 

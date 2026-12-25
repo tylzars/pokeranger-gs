@@ -86,9 +86,6 @@ struct Unkov027_020eac80 {
     /* 8 */ s32 mUnk_08;
 };
 
-extern s32 data_ov027_020ea954[];
-extern u8 data_ov027_020ea97c[];
-extern u8 data_ov027_020ea984[];
 extern u8 data_ov027_020ea988[];
 extern struct Unk020d0164 data_ov027_020eac80;
 

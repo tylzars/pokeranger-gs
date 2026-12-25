@@ -6,7 +6,6 @@
 #include "code_02079d64.h"
 #include "code_02085554.h"
 
-extern ChildWaitSessionView *gChildWaitSessionView;
 BOOL func_ov004_02294b18(void);
 void MB_EndToIdle(void);
 u32 GetWhState(void);

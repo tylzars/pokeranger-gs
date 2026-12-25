@@ -28,6 +28,8 @@ typedef struct NNSGfdVramTransferTaskQueue {
 extern "C" {
 #endif
 
+extern NNSGfdVramTransferTaskQueue s_VramTransferManager;
+
 void NNS_GfdDoVramTransfer(void);
 s32 NNS_GfdRegisterNewVramTransferTask(u32 type, u32 dstAddr, void *pSrc, u32 szByte);
 

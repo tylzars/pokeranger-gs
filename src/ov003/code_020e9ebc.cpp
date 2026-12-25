@@ -146,7 +146,7 @@ void func_ov003_020ea1c8(struct Unkov003_020ea56cV *a0) {
 
     v1 = (struct Unk02010668 *) (struct Unk0200e61cZ *) func_0200e61c(
         (struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18dc, 1, 0x45);
-    if (func_ov003_020d40cc(data_ov003_0211e224) != 0) {
+    if (func_ov003_020d40cc(((CCaptureContext *) data_ov003_0211e224.mUnk_00)) != 0) {
         data_020b617c.func_02022058();
         func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 3);
         func_0200e9cc(&a0->mUnk_4b4, a0->mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
@@ -207,7 +207,7 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
                 v4++;
                 v5 += 0x18;
             } while (v4 < 1);
-            if (func_ov003_020d40cc(data_ov003_0211e224) != 0) {
+            if (func_ov003_020d40cc(((CCaptureContext *) data_ov003_0211e224.mUnk_00)) != 0) {
                 a0->mUnk_f8.func_02010668((void *) v2, *(s32 *) ((u8 *) &data_ov003_0211e134 + 0x14));
             } else {
                 a0->mUnk_f8.func_02010668((void *) v2, 0);

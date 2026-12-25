@@ -15,6 +15,8 @@ struct Unk0208da10 {
 extern "C" {
 #endif
 
+extern struct Unk0208da10 data_020cfb50;
+
 s32 func_0208da10(void);
 s32 func_0208da34(s32 a0);
 

@@ -31,6 +31,7 @@
 #include "main/code_0200e724.h"
 #include "main/code_02059f14.h"
 #include "code_0207112c.h"
+#include "ov003/code_020d18d8.h"
 
 u8 data_ov003_0212653c[8];
 
@@ -423,7 +424,6 @@ struct Unkov003_02100a38T {
     /* 11c */ s32 mUnk_11c;
 };
 
-extern u8 data_ov003_0211c9c8[];
 extern struct Unkov003_02100a38X *data_ov003_02126334;
 extern struct Unkov003_02100a38W *data_ov003_021263fc;
 extern struct Unkov003_02100a38V *data_ov003_02126420;

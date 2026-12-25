@@ -100,7 +100,7 @@ public:
     /* 188 */ CActor *mUnk_188;
     /* 18c */ s32 mUnk_18c;
     /* 190 */ s32 mUnk_190;
-    /* 194 */ struct Unkov003_0211e4dc *mUnk_194;
+    /* 194 */ class CCaptureActorDataManage *mUnk_194;
     /* 198 */ UnkStruct_02053858 *mUnk_198;
     /* 19c */ CActor *mUnk_19c;
     /* 1a0 */ CActorEffect mUnk_1a0;

@@ -3,8 +3,8 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022aac50.h"
 #include "code_022ac910.h"
+#include "code_022ac3f8.h"
 
-extern WCMCpsifWork gWcmCpsifWork;
 void WcmCpsifUnlockMutexInIRQ(OSMutex *a0);
 BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *a0);
 

@@ -1,6 +1,6 @@
 #include "code_020d2c04.h"
+#include "code_020d2934.h"
 
-extern struct Unkov027_020d2c04 *data_ov027_020eaca4;
 void func_ov027_020d37cc(void);
 s32 func_ov027_020d36c0(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov027_020d1638(void);

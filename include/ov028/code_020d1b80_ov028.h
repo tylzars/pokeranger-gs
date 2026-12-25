@@ -72,6 +72,8 @@ struct Unkov028_020d2ba0 {
     /* 0 */ CDemoContext mUnk_00;
 };
 
+extern Unkov028_020d2ba0 data_ov028_020dd710;
+
 struct Unkov028_020d6becD {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u8 mUnk_04[0x4];

@@ -1,7 +1,5 @@
 #include "code_020731b8.h"
-
-extern u16 gSavedDispMode;
-extern u16 data_020a9810;
+#include "code_02073038.h"
 
 u16 GX_VBlankIntr(BOOL enable) {
     u16 previous = reg_GX_DISPSTAT & GX_DISPSTAT_VBLANK_IRQ;

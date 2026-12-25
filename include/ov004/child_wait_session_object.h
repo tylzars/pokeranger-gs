@@ -59,6 +59,8 @@ typedef struct ChildWaitSession {
 extern "C" {
 #endif
 
+extern ChildWaitSessionView *gChildWaitSessionView;
+
 void StartChildWaitStop(void);
 void AdvanceChildWaitStop(TaskEntry *task, void *arg);
 BOOL IsChildWaitSessionReleased(void);

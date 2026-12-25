@@ -1,7 +1,10 @@
 #pragma once
 
+#include "code_02068e10.h"
 #include "types.h"
 #include "sound_main_init_and_channel_locks.h"
+#include "snd_work.h"
+#include "code_0207ad04.h"
 
 struct Unk0207ad8c;
 struct Unk020c6920;
@@ -51,12 +54,9 @@ struct Unk020c8460B {
     /* a */ u16 mUnk_0a;
 };
 
-extern struct Unk020c8460B *SNDi_SharedWork;
-extern struct Unk020c6944 *data_020c6944[];
 extern struct Unk020c8460B data_020c6980 __attribute__((aligned(32)));
 extern struct Unk020c7920 data_020c7920;
-extern struct Unk020c6920 sCommandFreeList;
-extern u8 sSndMutex[];
+extern OSMutex sSndMutex;
 
 void func_0207aaf8(void);
 void func_0207ab0c(void);

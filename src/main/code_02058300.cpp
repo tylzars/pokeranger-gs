@@ -10,7 +10,6 @@
 #include "main/code_020594f0.h"
 
 typedef s32 (*FN)(...);
-extern u8 data_020a29a4[];
 s32 func_0205b578(...);
 
 void CPlayerGauge::func_02058300(s32 a, struct UnkStruct_020dad98 *b, s32 c) {

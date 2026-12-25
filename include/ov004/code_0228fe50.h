@@ -8,7 +8,6 @@ struct Unkov004_022afd5c {
 };
 
 extern const struct Unkov004_022afd5c data_ov004_022afd5c;
-extern ApScan *gApScan;
 
 extern "C" void ReleaseApScan(void);
 s32 func_ov004_0228fe84(void);

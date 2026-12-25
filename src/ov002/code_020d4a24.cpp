@@ -21,6 +21,8 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_020ebfe0.h"
 #include "ov002/code_020ffa8c.h"
+#include "ov002/code_020dcee0.h"
+#include "ov002/code_020d6408.h"
 
 CTextureVramBlock::CTextureVramBlock() : mUnk_20(0) {}
 
@@ -531,7 +533,6 @@ struct Unkov002_020d4ae8K {
 };
 
 extern s32 data_ov002_02129918;
-extern s32 data_ov002_0212991c;
 
 void func_ov002_020d4ae8(struct Unkov002_020d4ae8 *a0, struct Unkov002_020d4ae8B *a1) {
     struct Unkov002_020d4ae8I **v1;
@@ -545,7 +546,7 @@ void func_ov002_020d4ae8(struct Unkov002_020d4ae8 *a0, struct Unkov002_020d4ae8B
 
     data_ov002_02129918 = 0;
     data_ov002_02129914.mUnk_00 = 0;
-    data_ov002_0212991c = 0;
+    data_ov002_0212991c.mUnk_00 = 0;
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_2bc.mUnk_1b40, a1->mUnk_00.mUnk_00);
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_2bc.mUnk_1b78, a1->mUnk_00.mUnk_04 + a1->mUnk_00.mUnk_08);
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_2bc.mUnk_1be8, a1->mUnk_00.mUnk_0c);
@@ -1327,8 +1328,6 @@ struct Unkov002_02126138B_3 {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-extern struct Unkov002_02126138B_3 *data_ov002_02126138;
-
 void func_ov002_020d4ce4(struct Unkov002_020d4140_2 *a0) {
     struct Unkov002_02129980_2 *v1;
     struct Unk020b617c_14 *v2;
@@ -1343,7 +1342,7 @@ void func_ov002_020d4ce4(struct Unkov002_020d4140_2 *a0) {
     struct Unkov002_020d4140C *v11;
     struct Unk0200bb78_3 **v12;
 
-    data_ov002_02126138->mUnk_10(&data_ov002_02126138);
+    (&data_ov002_02126138)->func_02012868();
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_30);
     func_ov002_020d8bd0((CFieldContext *) a0);
     func_ov002_020d4f3c((struct Unkov002_020d4140_5 *) a0);

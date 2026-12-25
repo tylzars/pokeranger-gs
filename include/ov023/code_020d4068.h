@@ -136,7 +136,7 @@ struct Unkov023_020d45a4Z {
     /* 28 */ s32 mUnk_28;
 };
 
-extern u8 data_ov023_020d9460[];
+extern struct Unkov023_020d0690V *data_ov023_020d9460;
 
 s32 func_ov023_020d40b8(struct Unkov023_020d40b8X *a0);
 s32 func_ov023_020d41e0(s32 a0, struct Unkov023_020d41e0 *a1, struct Unkov023_020d41e0B a2);

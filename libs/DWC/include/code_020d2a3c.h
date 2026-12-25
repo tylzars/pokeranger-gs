@@ -27,3 +27,13 @@ void func_ov027_020d2b30(s32 a0, s32 a1, u8 *a2);
 #ifdef __cplusplus
 }
 #endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern u8 data_ov027_020ea9d8[1];
+extern u8 data_ov027_020ea9d0[1];
+extern char data_ov027_020ea9c8[8];
+#ifdef __cplusplus
+}
+#endif

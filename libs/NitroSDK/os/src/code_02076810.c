@@ -1,7 +1,6 @@
 #include "code_02076810.h"
 
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
-extern OSIrqFunction SDK_AUTOLOAD_DTCM_START[];
 extern OSThreadQueue OSi_IrqThreadQueue;
 void OSi_IrqCallback(int index);
 

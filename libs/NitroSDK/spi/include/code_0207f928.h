@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0207f908.h"
 
 struct Unk020c85ac;
 
@@ -24,7 +25,6 @@ struct Unk020c85ac {
 };
 
 s32 OS_GetCpsrIrqBits(void);
-extern struct Unk020c85ac gPowerCommand;
 u32 OS_GetProcMode(void);
 
 void func_0207f928(void);

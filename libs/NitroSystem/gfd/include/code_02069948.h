@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_0206933c.h"
 #include "code_02069b44.h"
+#include "linked_palette_vram_alloc.h"
 
 struct Unk02069948X;
 struct Unk02069948Y;
@@ -37,7 +38,6 @@ struct Unk02069948Y {
 
 extern u8 data_020c2204[];
 extern u8 data_020c2208[];
-extern struct Unk020c221c gPlttVramManager;
 
 void func_02069948(void);
 s32 func_02069b60(s32 a0);

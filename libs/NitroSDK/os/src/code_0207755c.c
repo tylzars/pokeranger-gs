@@ -7,7 +7,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 
 void func_0207769c(OSThread *a0);
-extern OSThreadSys data_020c6560;
 
 void func_0207755c(OSThread *v1) {
     OSIntrMode v2 = OS_DisableInterrupts();

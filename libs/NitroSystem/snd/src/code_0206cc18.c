@@ -1,8 +1,7 @@
 #include "code_0206cc18.h"
 #include "code_020680f0.h"
 #include "code_02070cf4.h"
-
-extern NNSFndList sPrioList;
+#include "code_0206cb98.h"
 
 s32 func_0206cc18(s32 a0, s32 a1) {
     s32 v1;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov002/code_020d4140.h"
 
 struct Unkov002_020f6bd8X;
 struct Unkov002_020f6224_3;
@@ -37,8 +38,6 @@ struct Unkov002_021260f0 {
     /* 00 */ u8 pad_00[0x38];
     /* 38 */ void *mUnk_38;
 };
-
-extern struct Unkov002_021260f0 data_ov002_021260f0;
 
 void func_ov002_020f6224(struct Unkov002_020f6224Z *a0);
 void func_ov002_020f6248(struct UnkStruct_020f6224 *a0);

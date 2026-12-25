@@ -62,6 +62,8 @@ struct TaskEntry {
 extern "C" {
 #endif
 
+extern EditKeyboard *gEditKeyboard;
+
 void StartEditKeyboardSlideOut(void);
 u8 GetEditKeyboardInput(void);
 void SetEditKeyboardRemoveCharEnabled(u8 canRemove);

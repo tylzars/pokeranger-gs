@@ -6,8 +6,8 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "tcp_ip_stack.h"
 #include "code_022a2244.h"
+#include "code_02076f40.h"
 
-extern OSThreadInfo OSi_ThreadInfo;
 void func_ov004_022a29dc(IpHeader *v1, TcpHeader *v2, u32 v3);
 void func_ov004_022a25cc(IpHeader *v1, TcpHeader *v2, u32 v3);
 void func_ov004_022a26c4(IpHeader *v1, TcpHeader *v2, u32 v3);

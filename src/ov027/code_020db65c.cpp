@@ -2,6 +2,7 @@
 #include "code_020d1654.h"
 #include "ov027/code_020d68c0.h"
 #include "ov027/code_020d7130.h"
+#include "main/code_020620e8.h"
 
 void CRangerNetScene::func_ov027_020db65c(s32 a) {
     switch (a) {

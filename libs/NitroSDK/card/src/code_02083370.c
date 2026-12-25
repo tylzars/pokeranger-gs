@@ -4,7 +4,6 @@ void func_02076dc8(u16 a0);
 void CARDi_UnlockResource(u32 id, u32 target);
 void func_02076dac(u16 a0);
 void CARDi_LockResource(u32 id, u32 target);
-extern CARDiCommon gAccessState;
 
 // Returns 1 when no transfer is running.
 int CARDi_TryWaitAsync(void) {

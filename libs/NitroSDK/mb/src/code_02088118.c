@@ -2,8 +2,8 @@
 #include "code_02079d64.h"
 #include "code_02089514.h"
 #include "multiboot_data_pieces.h"
+#include "code_020892e8.h"
 
-extern struct MB_CommPWork *mbc;
 extern u8 data_020a9b58;
 
 s32 func_02088118(void) {

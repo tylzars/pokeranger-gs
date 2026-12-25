@@ -862,13 +862,6 @@ void func_ov003_020d25ac(struct Unkov003_020d2284_3 *a0) {
     ((UnkStruct_020b617c *) ((struct Unk020b617c_18 *) &data_020b617c))->func_02021e10();
 }
 
-struct Unk020b7988 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x4];
-};
-
 struct Unkov003_020edb9cO_2 {
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -1264,8 +1257,6 @@ struct Unkov003_020d2644Y {
     /* 1c */ u32 mUnk_1c;
     /* 20 */ struct Unkov003_020d2644Z mUnk_20;
 };
-
-extern struct Unk020b7988 data_020b7988;
 
 // non-matching: pool, regs, order
 void func_ov003_020d2644(struct Unkov003_020d2284_3 *a0) {

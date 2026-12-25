@@ -1,8 +1,6 @@
 #include "code_0206c928.h"
 #include "code_0207a7c0.h"
 
-extern struct Unk0206c9bc sCaptureLock;
-
 s32 NNS_SndLockChannel(s32 a0) {
     if (a0 == 0) {
         return 1;

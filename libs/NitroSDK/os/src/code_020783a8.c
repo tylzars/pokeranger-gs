@@ -2,8 +2,9 @@
 #include "code_02077c2c.h"
 #include "code_020781a8.h"
 #include "ov004/code_02297bc0.h"
+#include "code_02076810.h"
 
-// non-matching: size: 60 bytes smaller (0xa8 vs 0xe4); 24 words differ (first +0x70)
+// non-matching: size
 s32 func_020783a8(s32 a0) {
     u32 v1;
     s32 v2;
@@ -41,7 +42,7 @@ void *OS_GetInitArenaLo(OSArenaId a0) {
         case 0:
             return (void *) (0x22f46a0);
         case 2:
-            if (*(s32 *) ((u8 *) sArenaState + 4) == 0 || (OS_GetConsoleType() & 3) == 1) {
+            if (sArenaState.exArena == 0 || (OS_GetConsoleType() & 3) == 1) {
                 return (void *) (0);
             }
             return (void *) (0x23e0000);

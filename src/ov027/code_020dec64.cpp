@@ -13,6 +13,7 @@
 #include "types.h"
 #include "main/code_0200148c.h"
 #include "main/code_02016094.h"
+#include "main/code_020620e8.h"
 
 static inline BOOL func_ov027_020dec64_inline() {
     return data_020aa19c.func_02001d9c()->mUnk_0c || data_020aa0f4.func_0200148c()->func_ov016_020d0b0c_inline(1);

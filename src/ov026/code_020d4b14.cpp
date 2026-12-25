@@ -368,7 +368,7 @@ struct Unkov026_020d54d0X {
     /* 32 */ u8 mUnk_32;
 };
 
-// non-matching: regs: 34 words differ (first +0xc): registers only (a1, the loop counter and the entry value swapped)
+// non-matching: regs
 void func_ov026_020d54d0(struct Unkov026_020d54d0Z *a0, s32 a1) {
     struct Unkov026_020d54d0Z *v1;
     s32 v2;
@@ -391,7 +391,7 @@ void func_ov026_020d54d0(struct Unkov026_020d54d0Z *a0, s32 a1) {
         v7 = (struct Unkov026_020d54d0Y *) func_ov026_020da454((void *) ((u8 *) &data_ov026_020e6d70), v4);
         v8 = (a1 != -1 && v1->mUnk_2400 == 1) ? v7->mUnk_02 : v7->mUnk_00;
         v9 = func_02062858(v8);
-        v10 = (struct Unkov026_020d54d0X *) func_0205f25c((void *) ((u8 *) &data_020bd37c), v8);
+        v10 = (struct Unkov026_020d54d0X *) func_0205f25c(&data_020bd37c, v8);
         if (a1 == -1 || (v1->mUnk_2400 == 1 && a1 == v7->mUnk_04) ||
             (*(volatile s32 *) &v1->mUnk_2400 == 3 && a1 == v10->mUnk_32) ||
             (*(volatile s32 *) &v1->mUnk_2400 == 2 && a1 + 1 == v10->mUnk_30)) {

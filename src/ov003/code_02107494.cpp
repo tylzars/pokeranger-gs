@@ -79,7 +79,7 @@ struct Unkov003_02107494W_2 *func_ov003_02107494(s32 a0, struct Unkov003_0210749
     struct Unkov003_02107494W_2 *v9;
     struct Unkov003_02107494T sp8;
 
-    v1 = ((struct Unkov003_02107494X *) &data_ov003_02126550);
+    v1 = ((struct Unkov003_02107494X *) data_ov003_02126550);
     v2 = (struct Unkov003_02107494W_2 *) func_ov003_020d0b9c();
     v3 = v1->mUnk_14;
     v4 = 0;
@@ -114,7 +114,7 @@ char data_ov003_0211cf38[4] = " ";
 char data_ov003_0211cf3c[4] = ", ";
 
 void UnkStruct_02107494::func_ov003_021075b4() {
-    struct Unk02126550 *v1 = &data_ov003_02126550;
+    struct Unkov003_02126550 *v1 = data_ov003_02126550;
     s32 v2;
     UnkStruct_020aa770 *v3;
     const char *v4;
@@ -122,7 +122,7 @@ void UnkStruct_02107494::func_ov003_021075b4() {
     const char *v6;
     char b12[128];
 
-    v2 = data_020bd37c.func_0205f25c(v1->mUnk_20)->mUnk_2e;
+    v2 = data_020bd37c.func_0205f25c(v1->mUnk_1c.mUnk_04)->mUnk_2e;
     v3 = &data_020aa770;
     v4 = v3->func_0200918c(0x1000000, v1->mUnk_08);
     if (v1->mUnk_14 > 1) {

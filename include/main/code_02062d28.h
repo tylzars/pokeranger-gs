@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk02062904;
 #include "main/code_0200ab40.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
@@ -441,7 +440,7 @@ struct Unkov003_020f1a0c {
     /* 46 */ s8 mUnk_46;
 };
 
-s32 func_02062d28(struct Unk02062904 *a0, void **a1);
+s32 func_02062d28(struct Unk020628b4 *a0, void **a1);
 s32 func_020631c4(struct Unk02063180 *a0);
 void func_02063264(s32 a0);
 void func_020634f4(CTutorialManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);

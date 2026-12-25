@@ -16,6 +16,8 @@
 #include "ov003/code_020d3f24.h"
 #include "unk_virtuals.h"
 #include "ov003/code_020ef41c.h"
+#include "ov003/code_020d18d8.h"
+#include "ov003/code_020d25ac.h"
 
 struct Unkov003_020f0fa4 *func_ov003_020f3408(void *a0, s32 a1) {
     struct Unkov003_020f0fa4 *v1;
@@ -157,12 +159,6 @@ struct Unkov003_020f360cZ {
     /* 0a */ s16 mUnk_0a;
 };
 
-struct Unkov003_020f360cY {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[4092];
-};
-
 struct Unkov003_020f360cX {
     /* 00 */ s32 pad_00[18];
     /* 48 */ u8 mUnk_48;
@@ -191,15 +187,7 @@ struct Unkov003_020f360cV {
     /* 720 */ u8 mUnk_720[0x4];
 };
 
-struct Unkov003_020f360cU {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov003_020f360cY *mUnk_04;
-};
-
 typedef s32 (*FN)(...);
-extern void *data_ov003_0211e224;
-extern struct Unkov003_020f360cU data_ov003_02122160;
-
 struct Unkov003_020f360cV *func_ov003_020f360c(CSkyEnvEffectManage *a0, struct Unkov003_020f360cZ *a1,
                                                CCapturePokemon *a2) {
     struct Unkov003_020f360cY *v1;
@@ -241,7 +229,7 @@ struct Unkov003_020f360cV *func_ov003_020f360c(CSkyEnvEffectManage *a0, struct U
         func_ov003_020f4504((struct Unkov003_020f4504 *) v7->mUnk_720, 4, v8,
                             func_ov003_020f1e60((struct Unkov003_020f0b38 *) v7));
     }
-    if (func_ov003_020d40e0((struct Unkov003_020f93e4Y *) data_ov003_0211e224) != 0) {
+    if (func_ov003_020d40e0((struct Unkov003_020f93e4Y *) ((CCaptureContext *) data_ov003_0211e224.mUnk_00)) != 0) {
         v7->mUnk_212 = v7->mUnk_212 & ~1;
     }
     return v7;

@@ -27,6 +27,8 @@
 #include "main/code_0200e724.h"
 #include "main/code_0203f8f4.h"
 #include "main/code_0204058c.h"
+#include "main/code_0205c43c.h"
+#include "main/code_020620e8.h"
 
 u8 data_ov002_02126158[8];
 u8 data_ov002_02128ae0[8];
@@ -1268,8 +1270,6 @@ struct Unkov002_020d89dcZ {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-extern FN *data_020b7954;
-
 s32 func_ov002_020d89dc(struct Unkov002_020d89dc *a0) {
     s32 v1;
     struct Unk0203f478B_3 *v2;
@@ -1279,7 +1279,7 @@ s32 func_ov002_020d89dc(struct Unkov002_020d89dc *a0) {
     s32 v6;
 
     v1 = 0;
-    v2 = (struct Unk0203f478B_3 *) ((CFieldMapDataManage *) &data_020b7954)->func_0203f478(a0->mUnk_1f30);
+    v2 = (struct Unk0203f478B_3 *) data_020b7954.func_0203f478(a0->mUnk_1f30);
     if (v2) {
         v3 = &a0->mUnk_1f74;
         v1 = v2->mUnk_6c[0];

@@ -2,19 +2,13 @@
 
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020e457c.h"
 
 struct Unkov002_0211bfe4Z;
 struct Unk02026704Y;
-struct Unk020b6950;
 struct Unkov002_02119068;
 struct Unkov002_02119644;
 struct Unkov003_020f2674;
-
-struct Unk020b6950 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ void *mUnk_18;
-    /* 1c */ u8 pad_1c[0x1fc];
-};
 
 struct Unkov002_02119068 {
     /* 0 */ s32 mUnk_00;
@@ -22,8 +16,6 @@ struct Unkov002_02119068 {
 };
 
 struct UnkStruct_020eb058;
-
-extern struct Unk020b6950 data_020b6950;
 
 s32 func_ov002_0211bfe4(struct Unkov002_0211bfe4Z *a0);
 s32 func_ov002_0211c11c(s32 *a0);

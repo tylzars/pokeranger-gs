@@ -3,7 +3,6 @@
 struct Unk020846d0V;
 s32 func_020846d0(struct Unk020846d0V *a0, u16 a1, u32 a2);
 
-extern WMState wmInitialized;
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 void WaitByLoop(u32 count);
 OSIntrMode OS_DisableInterrupts(void);

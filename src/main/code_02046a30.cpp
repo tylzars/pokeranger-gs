@@ -9,6 +9,9 @@
 #include "ov026/code_020d1898_ov026.h"
 #include "main/code_0204ac88.h"
 #include "ov026/code_020dfd28.h"
+#include "main/code_0205c000.h"
+#include "main/code_0204d88c.h"
+#include "main/code_020422a4.h"
 
 struct Unk0204537c;
 s32 func_020462dc(struct Unk0204537c *a0);
@@ -49,9 +52,9 @@ struct Unk02046a30U {
     /* 04 */ struct Unk02046a30Y **mUnk_04;
 };
 
-extern s32 data_020a4e28;
 extern struct Unk02046a30V data_020b974c;
 extern struct Unk02046a30U data_020b99f4;
+extern s32 data_020a4e28;
 
 s32 data_020a4e28 = -1;
 
@@ -306,13 +309,6 @@ struct Unk02046cc4Z {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-struct Unk02046cc4Y {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 pad_0b[0x219];
-};
-
 struct Unk02046cc4X {
     /* 00 */ s32 mUnk_00[1];
 };
@@ -322,37 +318,23 @@ struct Unk02046cc4W {
     /* 02 */ u8 pad_02[0x2];
 };
 
-struct Unk02046cc4V {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-};
-
 struct Unk02046cc4U {
     /* 00 */ s32 pad_00[1];
     /* 04 */ struct Unk02046cc4Z **mUnk_04;
 };
 
-struct Unk02046cc4T {
-    /* 00 */ struct Unk02046cc4X *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-extern struct Unk02046cc4Y data_020b8878[];
-extern struct Unk02046cc4V data_020b97ee[];
-extern struct Unk02046cc4T data_020bd32c;
-
 void func_02046cc4(void) {
     struct Unk02046cc4Z **v1 __attribute__((aligned(4)));
     s32 v2;
-    struct Unk02046cc4Y *v3;
+    struct Unk020b8878 *v3;
     struct Unk02046cc4X *v4;
     s32 v5;
 
     v3 = &data_020b8878[(v2 = (*(v1 = (*(struct Unk02046cc4U *) &data_020b99f4).mUnk_04))->mUnk_74(v1))];
-    v3->mUnk_08 = func_0205e3b0((Unk020bd32c *) &data_020bd32c);
+    v3->mUnk_08 = func_0205e3b0(&data_020bd32c);
     ((struct Unk02046cc4W *) data_020b97ec)[v2].mUnk_00 =
-        *(u16 *) ((u8 *) (v4 = data_020bd32c.mUnk_00) + ((v5 = data_020bd32c.mUnk_04) << 2) +
-                  (func_0205e3d8((Unk020bd32c *) &data_020bd32c) << 1) + 0x18d0);
+        *(u16 *) ((u8 *) (v4 = (struct Unk02046cc4X *) data_020bd32c.mUnk_00) + ((v5 = data_020bd32c.mUnk_04) << 2) +
+                  (func_0205e3d8(&data_020bd32c) << 1) + 0x18d0);
     data_020b97ee[v2].mUnk_00 = *(s32 *) ((u8 *) v4 + (v5 << 2) + 0x1af8) ^ *(s32 *) ((u8 *) v4 + (v5 << 2) + 0x1db8);
     v3->mUnk_0a = (u32) (v4->mUnk_00[v5] << 0x1f) >> 0x1f;
 }
@@ -376,7 +358,6 @@ struct Unk02046dacZ {
 };
 
 typedef s32 (*FN)(...);
-extern u8 data_020bcf34[];
 
 void func_02046dac(s32 a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
@@ -398,7 +379,7 @@ void func_02046dac(s32 a0, s32 a1) {
     } while (v2 < 4);
     ((s32(*)(...)) func_ov026_020dcec8)(a1, *(struct Unk02046dacZ *) ((u8 *) ((s32) sp4)));
     func_ov026_020dce88((struct Unkov026_020dce88 *) a1, ((UnkVirtuals *) v1)->func_v17());
-    v4 = (s32) func_0204b8b8((struct Unk0202272c *) data_020bcf34, *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20));
+    v4 = (s32) func_0204b8b8((struct Unk0202272c *) &data_020bcf34, *(s32 *) ((u8 *) ((u8 *) &data_020b874c) + 0x20));
     func_ov026_020dcee8((struct Unkov026_020dcee8 *) a1, *(u8 *) ((u8 *) v4 + 0x16), *(u16 *) ((u8 *) v4 + 8),
                         *(u16 *) ((u8 *) v4 + 0xa));
 }
@@ -426,4 +407,3 @@ void func_02046e7c(s32 a0, s32 a1) {
     func_ov026_020dfdd8((struct Unkov026_020dfdd8 *) a1, *(u8 *) ((u8 *) ((u8 *) &data_020b974c) + 0x198));
     func_ov026_020dfe38((CMultiPlayQuestFailureScene *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b974c) + 0x190));
 }
-

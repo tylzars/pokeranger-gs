@@ -34,12 +34,21 @@ typedef struct {
     u8 mIdleStack[0xc8];
 } OSThreadSys;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern OSThreadSys data_020c6560;
+#ifdef __cplusplus
+}
+#endif
+
 #define THREAD_STATE_FINISHED 2
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+extern OSThreadInfo OSi_ThreadInfo;
 u32 OSi_GetUnusedThreadId(void);
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);

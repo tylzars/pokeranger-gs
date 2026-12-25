@@ -3,25 +3,25 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020757a8.h"
 #include "types.h"
+#include "ov004/code_02290f9c.h"
 
 struct Unkov004_02297f74_2;
 struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
 void func_ov004_0229895c(u32 a0, TaskEntry *a1);
 
-extern void *gMenuPairScreenMap;
 void DeleteLoadedFile(void *block, ...);
 u8 *BuildFilePathWithLanguage(const char *path);
 extern char *gMenuPairScreenMapPaths[5];
 void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
 
 void LoadMenuPairScreenMap(u32 pathIndex) {
-    gMenuPairScreenMap = LoadFile(BuildFilePathWithLanguage(gMenuPairScreenMapPaths[pathIndex]), NULL, 4);
+    gMenuPairScreenMap.mUnk_00 = LoadFile(BuildFilePathWithLanguage(gMenuPairScreenMapPaths[pathIndex]), NULL, 4);
     func_ov004_022988b4((u32) 1, (s32) AdvanceUploadMenuPairScreenMap, NULL, (u32) 0x78);
 }
 
 void AdvanceUploadMenuPairScreenMap(TaskEntry *task, void *arg) {
-    DC_FlushRange(gMenuPairScreenMap, (0x00000600u));
-    func_020758c8(gMenuPairScreenMap, 0, (0x00000600u));
-    DeleteLoadedFile(gMenuPairScreenMap);
+    DC_FlushRange(gMenuPairScreenMap.mUnk_00, (0x00000600u));
+    func_020758c8(gMenuPairScreenMap.mUnk_00, 0, (0x00000600u));
+    DeleteLoadedFile(gMenuPairScreenMap.mUnk_00);
     func_ov004_0229895c(1, task);
 }

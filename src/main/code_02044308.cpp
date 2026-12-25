@@ -17,30 +17,8 @@
 #include "unk_virtuals.h"
 #include "main/code_0204a018.h"
 #include "main/code_0200148c.h"
-
-struct Unk020b8878_5 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s16 mUnk_08;
-    /* 00a */ u8 mUnk_0a;
-    /* 00b */ u8 pad_0b[0x205];
-    /* 210 */ s32 mUnk_210;
-    /* 214 */ u8 pad_214[0x2];
-    /* 216 */ u16 mUnk_216;
-    /* 218 */ u16 mUnk_218;
-    /* 21a */ u8 pad_21a[0xa];
-};
-
-struct Unk020b8a92_5 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01[3];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x21a];
-};
-
-extern struct Unk020b8878_5 data_020b8878[];
-extern struct Unk020b8a92_5 data_020b8a92[];
+#include "main/code_020422a4.h"
+#include "ov002/code_0210e584.h"
 
 const char data_020a4e14[20] = "WVR Trans VRAM-C.\n";
 u8 data_020b9700[24];
@@ -50,9 +28,9 @@ u8 data_020b98bc[8];
 
 // non-matching: regs, sched
 void func_02044308(s32 a0, s32 a1) {
-    struct Unk020b8a92_5 *v1;
-    struct Unk020b8a92_5 *v2;
-    struct Unk020b8878_5 *v3;
+    struct Unk020b8a92 *v1;
+    struct Unk020b8a92 *v2;
+    struct Unk020b8878 *v3;
 
     v1 = data_020b8a92;
     if ((v1[a1].mUnk_00 & 0x7f) == 9) {
@@ -389,7 +367,7 @@ s32 func_02044790(struct Unk020b99f8_13 *a0) {
     do {
         if (((UnkVirtuals *) a0)->func_v18(v2) != 0 && *(u8 *) ((u8 *) v1 + 0x348) == 0 &&
             (((UnkStruct_020422a4 *) a0)->func_02043d20(v2 & 0xff) != 1 ||
-             (*(u8 *) ((u8 *) ((struct Unk020b8a92_5 *) &data_020b8a92) + (v2 & 0xff) * 0x224) & 0x7f) != 3)) {
+             (*(u8 *) ((u8 *) ((struct Unk020b8a92 *) &data_020b8a92) + (v2 & 0xff) * 0x224) & 0x7f) != 3)) {
             break;
         }
         v2++;

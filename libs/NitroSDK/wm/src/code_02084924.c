@@ -1,14 +1,13 @@
 #include "code_02084924.h"
+#include "code_02084568.h"
 
 BOOL OS_SendMessage(OSMessageQueue *queue, void *message, s32 flags);
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
-extern OSMessageQueue bufMsgQ;
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void DC_StoreRange(const void *addr, u32 size);
 void DC_InvalidateRange(void *addr, u32 size);
 BOOL OS_JamMessage(OSMessageQueue *queue, void *message, s32 flags);
 BOOL OS_ReceiveMessage(OSMessageQueue *queue, void **message, s32 flags);
-extern WMState wmInitialized;
 
 // Stores callback as the handler of the command id.
 void WMi_SetCallbackTable(u32 id, WMCallback callback) {

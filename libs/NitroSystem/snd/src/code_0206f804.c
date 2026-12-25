@@ -4,7 +4,6 @@
 #include "code_02070d74.h"
 #include "sound_fader.h"
 
-extern NNSSndStrmPlayer data_020c5ccc[];
 extern const s16 data_020a0ebc[];
 
 void func_0206f804(NNSSndStrmPlayer **v1) {

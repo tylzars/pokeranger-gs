@@ -7,6 +7,7 @@
 #include "code_02069548.h"
 #include "code_02069494.h"
 #include "code_0206969c.h"
+#include "linked_palette_vram_alloc.h"
 
 struct Unk020c221c_4 {
     /* 00 */ struct Unk020694ecB *mUnk_00;
@@ -18,7 +19,7 @@ struct Unk020c221c_4 {
     /* 18 */ u32 mUnk_18;
 };
 
-struct Unk020c221c gPlttVramManager;
+NNS_GfdLnkPlttVramManager gPlttVramManager;
 
 void func_02069ccc(void) {
     (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_04 =

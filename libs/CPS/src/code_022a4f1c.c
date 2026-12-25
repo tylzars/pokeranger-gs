@@ -6,6 +6,7 @@
 #include "code_022a4f1c.h"
 #include "code_022a4de8.h"
 #include "code_022a4eb8.h"
+#include "https_session_upkeep.h"
 
 struct Unkov004_022f2d06_18 {
     /* 00 */ u16 mUnk_00;
@@ -153,19 +154,8 @@ struct Unk02078118_8 {
     /* b96 */ u8 pad_b96[0x2];
 };
 
-struct Unkov004_022f44c8 {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ u8 mUnk_20[0x30];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u16 mUnk_58;
-    /* 5a */ u8 mUnk_5a;
-    /* 5b */ u8 pad_5b[0x1];
-};
+struct HttpsEntry gHttpsEntries[4];
 
-struct Unkov004_022f44c8 gHttpsEntries[4];
-
-// non-matching: sched
 u32 func_ov004_022a4f1c(const char *name) {
     u32 v3;
     u8 v1[2];
@@ -205,15 +195,15 @@ done:
 void func_ov004_022a5054(struct Unkov004_022a6e84_2 *a0) {
     s32 v3;
     s32 v2;
-    struct Unkov004_022f44c8 *v1;
+    struct HttpsEntry *v1;
 
     v2 = OS_DisableInterrupts();
     v3 = 0;
     v1 = gHttpsEntries;
     a0->mUnk_30 = 0;
     for (; v3 < 4; v3++) {
-        if (v1->mUnk_5a != 0 && v1->mUnk_54 == 0 && v1->mUnk_58 == 0 && memcmp(v1, a0->mUnk_74, 0x20) == 0) {
-            MI_CpuCopy8(v1->mUnk_20, a0, 0x30);
+        if (v1->mInUse != 0 && v1->mRemoteIp == 0 && v1->mRemotePort == 0 && memcmp(v1, a0->mUnk_74, 0x20) == 0) {
+            MI_CpuCopy8(v1->mMasterSecret, a0, 0x30);
             a0->mUnk_30 = 1;
             break;
         }
@@ -238,7 +228,7 @@ struct Unkov004_022a50e8_2 {
 
 void func_ov004_022a50e8(struct Unkov004_022a50e8_2 *a0, s32 a1, s32 a2) {
     s32 v2;
-    struct Unkov004_022f44c8 *v1;
+    struct HttpsEntry *v1;
     s32 v3;
 
     v2 = OS_DisableInterrupts();
@@ -246,10 +236,10 @@ void func_ov004_022a50e8(struct Unkov004_022a50e8_2 *a0, s32 a1, s32 a2) {
     v1 = gHttpsEntries;
     a0->mUnk_30 = 0;
     for (; v3 < 4; v3++) {
-        if (v1->mUnk_5a != 0 && v1->mUnk_54 == a1 && v1->mUnk_58 == a2) {
+        if (v1->mInUse != 0 && v1->mRemoteIp == a1 && v1->mRemotePort == a2) {
             MI_CpuCopy8(v1, a0->mUnk_74, 0x20);
-            MI_CpuCopy8(v1->mUnk_20, a0, 0x30);
-            v1->mUnk_50 = OS_GetTick() >> 16;
+            MI_CpuCopy8(v1->mMasterSecret, a0, 0x30);
+            v1->mLastUseTime = OS_GetTick() >> 16;
             a0->mUnk_30 = 1;
             break;
         }
@@ -260,10 +250,10 @@ void func_ov004_022a50e8(struct Unkov004_022a50e8_2 *a0, s32 a1, s32 a2) {
 
 void func_ov004_022a5188(s32 a0, s32 a1, s32 a2) {
     s64 v2;
-    struct Unkov004_022f44c8 *v3;
+    struct HttpsEntry *v3;
     s32 v5;
     u32 v4;
-    struct Unkov004_022f44c8 *v6;
+    struct HttpsEntry *v6;
     s32 v7;
     s32 v8;
     u32 v9;
@@ -276,8 +266,8 @@ void func_ov004_022a5188(s32 a0, s32 a1, s32 a2) {
     v6 = v3;
     v7 = (s32) (v2 >> 16);
     do {
-        v8 = v6->mUnk_5a;
-        if (v8 != 0 && a1 != 0 && a1 == v6->mUnk_54 && a2 != 0 && a2 == v6->mUnk_58) {
+        v8 = v6->mInUse;
+        if (v8 != 0 && a1 != 0 && a1 == v6->mRemoteIp && a2 != 0 && a2 == v6->mRemotePort) {
             v3 = v6;
             break;
         }
@@ -286,7 +276,7 @@ void func_ov004_022a5188(s32 a0, s32 a1, s32 a2) {
                 v4 = -1;
                 v3 = v6;
             } else {
-                v9 = ((s32) (v2 >> 16)) - v6->mUnk_50;
+                v9 = ((s32) (v2 >> 16)) - v6->mLastUseTime;
                 if (v9 > v4) {
                     v4 = v9;
                     v3 = v6;
@@ -297,24 +287,24 @@ void func_ov004_022a5188(s32 a0, s32 a1, s32 a2) {
         v6++;
     } while (v5 < 4);
     MI_CpuCopy8(a0 + 0x74, v3, 0x20);
-    MI_CpuCopy8(a0, v3->mUnk_20, 0x30);
-    v3->mUnk_50 = v7;
-    v3->mUnk_5a = 1;
-    v3->mUnk_54 = a1;
-    v3->mUnk_58 = a2;
+    MI_CpuCopy8(a0, v3->mMasterSecret, 0x30);
+    v3->mLastUseTime = v7;
+    v3->mInUse = 1;
+    v3->mRemoteIp = a1;
+    v3->mRemotePort = a2;
     OS_RestoreInterrupts(v1);
 }
 
 s32 func_ov004_022a5274(s32 a0) {
     s32 v3;
     s32 v2;
-    struct Unkov004_022f44c8 *v1;
+    struct HttpsEntry *v1;
 
     v2 = OS_DisableInterrupts();
     v1 = gHttpsEntries;
     for (v3 = 0; v3 < 4; v3++, v1++) {
-        if (v1->mUnk_5a != 0 && memcmp(v1, a0 + 0x74, 0x20) == 0) {
-            v1->mUnk_5a = 0;
+        if (v1->mInUse != 0 && memcmp(v1, a0 + 0x74, 0x20) == 0) {
+            v1->mInUse = 0;
             break;
         }
     }

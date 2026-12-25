@@ -13,9 +13,9 @@ int func_0207fcc8(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4) {
         OS_RestoreInterrupts(v1);
         return 1;
     }
-    gPowerCommand.mUnk_20 = ((s32(*)(...)) a3);
-    gPowerCommand.mUnk_24 = ((s32 *) a4);
-    gPowerCommand.mUnk_28 = a2;
+    gPowerCommand.cb = (void (*)(u32, void *)) a3;
+    gPowerCommand.cbArg = ((s32 *) a4);
+    gPowerCommand.resultPtr = a2;
     PMi_SendPxiData((a0 & 0xff) | 0x6100 | 0x2000000);
     PMi_SendPxiData(0x1010000 | (u16) a1);
     OS_RestoreInterrupts(v1);

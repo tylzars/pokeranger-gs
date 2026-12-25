@@ -4,10 +4,10 @@
 #include "code_02087634.h"
 #include "code_02088818.h"
 #include "code_02089728.h"
+#include "code_020892e8.h"
 
 void MBi_ClearParentPieceBuffer(s32 child);
 s32 MBi_CommParentSendData(void);
-extern Unk020885f0 *mbc;
 s32 func_0208ba38(void);
 u16 func_0208ba4c(void);
 void MBi_CommParentRecvData(void *header);
@@ -33,30 +33,30 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
             break;
         case 1:
             if (eventData->mLength != 0 && eventData->mLength < 16) {
-                mbc->mUnk_148a[eventData->mLength - 1] = 0;
-                MI_CpuFill8(&mbc->mUnk_14a8[eventData->mLength - 1], 0, 4);
-                MI_CpuFill8(&mbc->mUnk_1340[eventData->mLength - 1], 0, 22);
+                mbc->mChildversion[eventData->mLength - 1] = 0;
+                MI_CpuFill8(&mbc->mChildggid[eventData->mLength - 1], 0, 4);
+                MI_CpuFill8(&mbc->mChildUser[eventData->mLength - 1], 0, 22);
                 MBi_ClearParentPieceBuffer(eventData->mLength);
-                mbc->mUnk_1754[eventData->mLength - 1] = 0;
+                mbc->mReq2child[eventData->mLength - 1] = 0;
                 id = eventData->mLength;
                 id1 = id - 1;
-                slot = mbc->mEntryOfChild[id1];
+                slot = mbc->mChildEntryIndex[id1];
                 if (slot != -1) {
                     k = slot;
                     UNK_ENTRY(k).mUnk_5c6 &= ~(1 << id);
                     UNK_ENTRY(k).mUnk_5c8 |= 1 << id;
-                    mbc->mEntryOfChild[id1] = -1;
+                    mbc->mChildEntryIndex[id1] = -1;
                     UNK_ENTRY(k).mUnk_5c4 &= ~(1 << id);
                 }
-                if (mbc->mAssignedChildMask & (1 << eventData->mLength)) {
-                    mbc->mAssignedChildCount--;
-                    mbc->mAssignedChildMask &= ~(1 << eventData->mLength);
+                if (mbc->mChildEntryBmp & (1 << eventData->mLength)) {
+                    mbc->mChildNum--;
+                    mbc->mChildEntryBmp &= ~(1 << eventData->mLength);
                 }
-                if (mbc->mChildState[eventData->mLength - 1] == 8) {
+                if (mbc->mPCommState[eventData->mLength - 1] == 8) {
                     MBi_CommChangeParentState(eventData->mLength, 9, (void *) 0);
                 }
                 MBi_CommChangeParentState(eventData->mLength, 3, (void *) ((s32) eventData));
-                mbc->mChildState[eventData->mLength - 1] = 0;
+                mbc->mPCommState[eventData->mLength - 1] = 0;
             }
             break;
         case 3:
@@ -67,11 +67,10 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
             break;
         case 28:
             for (k = 0; k < 16; k++) {
-                if (mbc->mEntries[k].mUnk_5ca != 0 && mbc->mEntries[k].mUnk_5c8 != 0) {
-                    MB_UpdateGameInfoMember((struct GameInfoEntry *) mbc->mEntries[k].mUnk_0e4,
-                                            mbc->mUnk_1340, mbc->mEntries[k].mUnk_5c6,
-                                            mbc->mEntries[k].mUnk_5c8);
-                    mbc->mEntries[k].mUnk_5c8 = 0;
+                if (mbc->mUnk_1788[k].mUnk_5ca != 0 && mbc->mUnk_1788[k].mUnk_5c8 != 0) {
+                    MB_UpdateGameInfoMember((struct GameInfoEntry *) &mbc->mUnk_1788[k].mUnk_0e4, mbc->mChildUser,
+                                            mbc->mUnk_1788[k].mUnk_5c6, mbc->mUnk_1788[k].mUnk_5c8);
+                    mbc->mUnk_1788[k].mUnk_5c8 = 0;
                 }
             }
             func_02089854(func_0208ba38(), func_0208ba4c(), func_0208ba60());
@@ -144,7 +143,7 @@ void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
             break;
     }
     if (eventCode == 17) {
-        cb = mbc->mStateCallback;
+        cb = (void (*)(s32, s32, s32)) mbc->mParentCallback;
         MIi_CpuClearFast(0, mbc, 32000);
         mbc = 0;
         if (cb != 0) {

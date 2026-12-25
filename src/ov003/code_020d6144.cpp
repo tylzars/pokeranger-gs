@@ -22,7 +22,7 @@ static inline struct Unkov003_020d6144Y *func_ov003_020d6144_inline() {
     struct Unkov003_020d6144Y *v0;
 
     for (i = 0; i < 4; i++) {
-        v0 = data_ov003_0211e230[i];
+        v0 = ((struct Unkov003_020d6144Y *) data_ov003_0211e230->mUnk_00[i]);
         if (v0 != NULL && v0->mUnk_159 == 1) {
             return v0;
         }

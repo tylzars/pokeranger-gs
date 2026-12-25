@@ -5,14 +5,6 @@
 #include "code_02068e10.h"
 #include "code_0206ef2c.h"
 
-typedef struct ThreadSystem {
-    /* 00 */ u16 mIsNeedRescheduling;
-    /* 02 */ u16 mIrqDepth;
-    /* 04 */ OSThread *mCurrentThread;
-    /* 08 */ OSThread *mListHead;
-    /* 0c */ OSSwitchThreadCallback mSwitchCallback;
-} ThreadSystem;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

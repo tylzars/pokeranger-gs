@@ -5,6 +5,8 @@
 #include "code_022a3744.h"
 #include "code_022a0abc.h"
 #include "code_022a4434.h"
+#include "code_022a0ae8.h"
+#include "code_022a4f1c.h"
 
 u8 data_ov004_022f31d2[0x156];
 
@@ -17,12 +19,6 @@ struct Unkov004_022a4434Z {
     /* 05 */ u8 mUnk_05;
 };
 
-struct Unkov004_022a4434Y {
-    /* 00 */ s32 pad_00[13];
-    /* 34 */ u32 mUnk_34;
-};
-
-extern struct Unkov004_022a4434Y gSendFailed;
 u8 *func_ov004_022a4274();
 
 s32 func_ov004_022a4434(void) {
@@ -124,7 +120,6 @@ struct Unkov004_022a4600Y {
     /* 64 */ u32 mUnk_64;
 };
 
-extern u8 CPSMyMac[];
 s32 func_ov004_022a04fc();
 
 static inline u16 func_ov004_022a4600_swap16(u16 a) {

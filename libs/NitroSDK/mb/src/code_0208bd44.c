@@ -4,8 +4,7 @@
 #include "multiboot_task_thread_and_fake_parent.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0208bdc4.h"
-
-extern WorkerQueue *mbi_task_work;
+#include "code_02087454.h"
 
 void func_0208bd44(WorkerQueue *a0, u32 a1) {
     u32 v1;

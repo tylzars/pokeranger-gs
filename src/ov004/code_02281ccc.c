@@ -5,7 +5,6 @@
 
 void PushPointerStack(PointerStack *stack, void *pointer);
 void DeleteLoadedFile(void *block, ...);
-extern MessagesPool *gMessagesPool;
 void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
 void *PopPointerStack(PointerStack *stack);
 

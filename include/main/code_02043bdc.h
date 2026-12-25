@@ -85,3 +85,14 @@ s32 func_02044134(s32 a0, s32 a1, s32 a2);
 void func_0204413c(UnkStruct_020422a4 *a0, u16 a1);
 void func_0204416c(UnkStruct_020422a4 *a0, s32 a1, s32 a2);
 s32 func_020441bc(struct Unk020441bcZ *a0, s32 a1);
+
+struct Unk020b87b0 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0x2];
+    /* 04 */ u8 mUnk_04;
+    /* 05 */ u8 pad_05[0x7];
+    /* 0c */ u8 mUnk_0c[4];
+    /* 10 */ u16 mUnk_10[4];
+};
+
+extern struct Unk020b87b0 data_020b87b0[];

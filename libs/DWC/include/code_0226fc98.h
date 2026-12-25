@@ -23,13 +23,6 @@ struct Unk0226fc98 {
     /* 13f0 */ s32 mUnk_13f0;
 };
 
-struct Unkov004_02270170B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0226fc98 *mUnk_08;
-    /* 0c */ DWCWiFiInfo mUnk_0c;
-};
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -42,6 +35,24 @@ void func_ov004_0226ff54(void);
 s32 func_ov004_0226ff84(void);
 void func_ov004_0226ffd0(s32 *a0);
 
+#ifdef __cplusplus
+}
+#endif
+
+struct Unk0226fc98;
+
+struct Unkov004_022ef364 {
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ struct Unk0226fc98 *mUnk_08;
+    /* 00c */ DWCWiFiInfo mUnk_0c;
+    /* 010 */ s32 mUnk_10;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unkov004_022ef364 data_ov004_022ef364;
 #ifdef __cplusplus
 }
 #endif
