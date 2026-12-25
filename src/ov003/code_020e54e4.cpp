@@ -143,26 +143,24 @@ void func_ov003_020e5580(struct Unkov003_020e5580Y *a0, struct Unkov003_020e5580
     ((CLineBase *) a0)->func_v5(-a0->mUnk_44);
 }
 
-// non-matching: regs
 void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
     struct Unkov003_020e5758B b0[0x200];
     s32 v1;
-    s32 v4;
-    struct Unkov003_020de9c0 *v3;
+    u32 v4;
     struct Unkov003_020e5758B *v2;
 
     v1 = mUnk_44;
     v2 = (struct Unkov003_020e5758B *) a1->mUnk_10;
-    v3 = (struct Unkov003_020de9c0 *) a1->mUnk_14;
+    struct Unkov003_020de9c0 *v3 = (struct Unkov003_020de9c0 *) a1->mUnk_14;
     if ((u32) (mUnk_0c + v1) <= (u32) CLineBase::mUnk_04) {
         MIi_CpuCopyFast((struct Unkov003_020e5758B *) mUnk_20 + mUnk_0c, v2, v1 * sizeof(struct Unkov003_020e5758B));
         MIi_CpuCopyFast((struct Unkov003_020de9c0 *) mUnk_24 + mUnk_0c, v3, mUnk_44 * sizeof(struct Unkov003_020de9c0));
     } else {
-        v4 = CLineBase::mUnk_04 - mUnk_0c;
-        MIi_CpuCopyFast((struct Unkov003_020e5758B *) mUnk_20 + mUnk_0c, v2, v4 * sizeof(struct Unkov003_020e5758B));
-        MIi_CpuCopyFast(mUnk_20, v2 + v4, (v1 - v4) * sizeof(struct Unkov003_020e5758B));
-        MIi_CpuCopyFast(mUnk_20, v2 + v4, (v1 - v4) * sizeof(struct Unkov003_020e5758B));
-        MIi_CpuCopyFast(mUnk_24, v3 + v4, (v1 - v4) * sizeof(struct Unkov003_020de9c0));
+        s32 v5 = CLineBase::mUnk_04 - mUnk_0c;
+        MIi_CpuCopyFast((struct Unkov003_020e5758B *) mUnk_20 + mUnk_0c, v2, v5 * sizeof(struct Unkov003_020e5758B));
+        MIi_CpuCopyFast(mUnk_20, v2 + v5, (v1 - v5) * sizeof(struct Unkov003_020e5758B));
+        MIi_CpuCopyFast(mUnk_20, v2 + v5, (v1 - v5) * sizeof(struct Unkov003_020e5758B));
+        MIi_CpuCopyFast(mUnk_24, v3 + v5, (v1 - v5) * sizeof(struct Unkov003_020de9c0));
     }
     v4 = ((CCaptureStylerLine *) mUnk_60)->mUnk_44;
     func_ov003_020e5f84((struct Unkov003_020e5f84 *) mUnk_60, (s32) b0);
@@ -415,8 +413,7 @@ s32 func_ov003_020e5ee8(s32 a0, s32 a1, s32 a2) {
             v5 -= (line->mUnk_04);
         }
         if (((s32(*)(struct Unkov003_020e5ee8Z, struct Unkov003_020e5ee8Z)) func_ov003_020e5194)(
-                *(struct Unkov003_020e5ee8Z *) a1,
-                *(struct Unkov003_020e5ee8Z *) &line->mUnk_20[v5]) != 0) {
+                *(struct Unkov003_020e5ee8Z *) a1, *(struct Unkov003_020e5ee8Z *) &line->mUnk_20[v5]) != 0) {
             line->mUnk_40 = v2;
             line->mUnk_44 = v2 + 1;
             return 1;

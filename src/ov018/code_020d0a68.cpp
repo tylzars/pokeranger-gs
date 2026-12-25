@@ -116,38 +116,30 @@ struct Unkov018_020d0e5cY {
     /* 23dc */ s32 mUnk_23dc[1];
 };
 
-// non-matching: regs, order
 void func_ov018_020d0e5c(struct Unkov018_020d0e5cY *a0) {
     s32 v1;
-    s32 v3;
     s32 v2;
-    s32 v4;
     struct Unkov018_020d0e5cZ *v5;
 
-    v1 = 0;
     v2 = a0->mUnk_1c - a0->mUnk_20;
-    do {
+    for (v1 = 0; v1 < 7; v1++) {
         if (func_ov018_020d1350((CStylerCustomScene *) a0, v1) != -1 &&
             func_ov018_020d1350((CStylerCustomScene *) a0, v1) <= v2) {
-            v3 = v1 + 1;
-            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v3, 1);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v1 + 1u, 1);
         } else {
-            v3 = v1 + 1;
-            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v3, 0);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v1 + 1u, 0);
         }
-        v4 = v1 + 8;
         v5 = &a0->mUnk_30;
         if (a0->mUnk_23dc[v1] > a0->mUnk_23c0[v1]) {
-            func_02016d6c((struct Unk02016c84Y *) v5, 0, v4, 1);
+            func_02016d6c((struct Unk02016c84Y *) v5, 0, v1 + 8u, 1);
         } else {
-            func_02016d6c((struct Unk02016c84Y *) v5, 0, v4, 0);
+            func_02016d6c((struct Unk02016c84Y *) v5, 0, v1 + 8u, 0);
         }
         if (v1 >= 3 && a0->mUnk_24 == 0) {
-            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v3, 0);
-            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v4, 0);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v1 + 1u, 0);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v1 + 8u, 0);
         }
-        v1++;
-    } while (v1 < 7);
+    }
 }
 
 void func_ov018_020d0f68(CStylerCustomScene *a0) {
