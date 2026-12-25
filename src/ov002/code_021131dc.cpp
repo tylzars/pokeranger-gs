@@ -1,3 +1,4 @@
+#include "registers.h"
 #include "ov002/code_021131dc.h"
 #include "code_02069274.h"
 #include "main/code_02000b98.h"
@@ -279,7 +280,7 @@ void func_ov002_02113460(struct Unkov002_02113460W *a0) {
     sp14.mUnk_10 = 0x400;
     sp14.mUnk_14 = &a0->mUnk_904;
     func_0200bbbc((struct Unk0200bbbcZ *) v1, (struct Unk0200bbbcY *) &sp14, 0);
-    ((UnkVirtuals *) v1)->func_v2(&data_020ab014.mUnk_0c, 0, 0, 0);
+    ((CTexture *) v1)->func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 0, 0, 0);
     a0->mUnk_fc = v1;
     for (v2 = 1; v2 < 0x10; v2++) {
         v3 = v2 % 3;
@@ -388,10 +389,10 @@ CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
 
 void CCommuFieldPlayerGauge::func_v0(s32 a1) {
     CPlayerGauge::func_v0(a1);
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) ((s32) &data_ov002_021298b0),
-                        (struct Unkov002_020ec880Z *) ((s32) this + 0x2dcc), 1);
+    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0, (struct Unkov002_020ec880Z *) &mUnk_2dcc,
+                        1);
     func_ov002_020eccf0((struct Unkov002_020eccf0 *) ((s32) data_ov002_021298dc),
-                        (struct Unkov002_020eccf0B *) ((s32) this + 0x2de0), 1);
+                        (struct Unkov002_020eccf0B *) &mUnk_2de0, 1);
 }
 
 s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
@@ -400,7 +401,7 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
 
     v2.mUnk_00 = a1;
     v2.mUnk_04 = a2;
-    func_0200d140((struct Unk0200d140 *) ((u8 *) data_ov002_021260e0 + 0xb0), &v2, &v1);
+    func_0200d140((struct Unk0200d140 *) &data_ov002_021260e0->mUnk_b0, &v2, &v1);
     mUnk_2de0.mUnk_10 = func_0205adb4((struct Unk020bd31c *) this, v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
     switch (mUnk_2de0.mUnk_10) {
         case 2:
@@ -1206,30 +1207,30 @@ void CCommuWaitingRoom::func_v9() {
     UnkStruct_020422a4 *v1;
 
     func_0206512c();
-    func_02009bb0((s32 *) ((u8 *) &data_020aa7a0), 0);
+    func_02009bb0((s32 *) &data_020aa7a0, 0);
     GX_SetGraphicsMode(1, 0, 1);
-    func_02009dd0((s32 *) ((u8 *) &data_020aa7a0), 0xb);
-    func_02009de4((s32 *) ((u8 *) &data_020aa7a0), 0x40);
+    func_02009dd0((s32 *) &data_020aa7a0, 0xb);
+    func_02009de4((s32 *) &data_020aa7a0, 0x40);
     GX_SetBankForBG(0x20);
     func_02073708(0x10);
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x400;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x100;
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020094f8(0, 3);
     func_020094f8(1, 2);
     func_020094f8(2, 1);
     func_020094f8(3, 0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
-    func_02009db0((s32 *) ((u8 *) &data_020aa7a0));
-    func_020225a0((struct Unk02022414 *) ((u8 *) &data_020b61b0), 0);
-    func_020225a0((struct Unk02022414 *) ((u8 *) &data_020b61b0), 1);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
+    func_02009db0((s32 *) &data_020aa7a0);
+    func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
+    func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
     v1 = data_020b99f8;
     v1->func_02044610(v1->vfunc_74(), (void *) ((*(struct Unkov002_02113b58X *) &data_020bd32c).mUnk_00 +
                                                 ((*(struct Unkov002_02113b58X *) &data_020bd32c).mUnk_04 << 2) + 4));
-    (*(struct Unkov002_02113b58Y *) &data_020b974c).mUnk_20 = -1;
+    data_020b974c.mUnk_20 = -1;
 }
 
 struct Unk02002330_12 {
@@ -1299,8 +1300,8 @@ void CCommuWaitingRoom::func_v12() {
     struct Unkov002_02113cf8E **v2;
     struct Unkov002_02113cf8D **v1;
 
-    func_020028bc((struct Unk020028bcY *) (*(struct Unk020aa2d4_11 **) &data_020aa2d4));
-    func_02002960((*(struct Unk020aa2d4_11 **) &data_020aa2d4), 0, data_ov002_02125688, 0xa5, data_ov002_02125620);
+    func_020028bc((struct Unk020028bcY *) (struct Unk020aa2d4_11 *) data_020aa2d4);
+    func_02002960((struct Unk020aa2d4_11 *) data_020aa2d4, 0, data_ov002_02125688, 0xa5, data_ov002_02125620);
     v1 = a0->mUnk_10;
     if (v1) {
         (*v1)->mUnk_10(v1, a0->mUnk_14);
@@ -1312,7 +1313,7 @@ void CCommuWaitingRoom::func_v12() {
     }
     func_0206515c();
     data_020b617c.func_02021c30(0x14);
-    func_0201da34((s32) ((u8 *) &data_020b4da4));
+    func_0201da34((s32) &data_020b4da4);
     func_ov002_020d3fac();
     v3 = ((struct Unk020b8a92_6 *) &data_020b8a92);
     v4 = 0;

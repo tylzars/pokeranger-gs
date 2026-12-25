@@ -1,4 +1,5 @@
 #include "ov003/code_020e6140.h"
+#include "g3_inlines.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_020096fc.h"
@@ -122,8 +123,7 @@ void CCaptureStylerLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         return;
     }
     v1 = mUnk_48;
-    if (!(struct Unkov003_0211e230_10 *) func_ov003_020d40cc(
-            (CCaptureContext *) (*(struct Unkov003_0211e224_10 *) &data_ov003_0211e224).mUnk_00)) {
+    if (!(struct Unkov003_0211e230_10 *) func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00)) {
         v1 = 0;
     }
     switch (v1) {
@@ -174,11 +174,11 @@ struct Trail6550 {
     s32 mUnk_58;
 };
 static inline void Vtx16_6550(s16 x, s16 y, s16 z) {
-    *(volatile u32 *) 0x400048c = (u16) x | (u16) y << 16;
-    *(volatile u32 *) 0x400048c = (u16) z;
+    reg_G3_VTX_16 = (u16) x | (u16) y << 16;
+    reg_G3_VTX_16 = (u16) z;
 }
 static inline void VtxXY_6550(s16 x, s16 y) {
-    *(volatile u32 *) 0x4000494 = (u16) x | (u16) y << 16;
+    reg_G3_VTX_XY = (u16) x | (u16) y << 16;
 }
 struct Img6200 {
     u8 pad_00[4];
@@ -220,7 +220,7 @@ struct Trail6200 {
     Ref6200 *mUnk_60;
 };
 static inline void TexCoord_6200(s32 s, s32 t) {
-    *(volatile u32 *) 0x4000488 = (u16) (s >> 8) | (u16) (t >> 8) << 16;
+    reg_G3_TEXCOORD = (u16) (s >> 8) | (u16) (t >> 8) << 16;
 }
 static inline Img6200 *GetImg_6200(Tex6200 *t, u32 i = 0) {
     if (t->mUnk_20 != 0 && t->mUnk_0c > i) {
@@ -232,7 +232,7 @@ static inline u32 PlttAddr_6200(Pltt6200 *p) {
     return (u16) p->mUnk_04 << 3;
 }
 static inline void PlttBase_6200(u32 addr, s32 fmt) {
-    *(volatile u32 *) 0x40004ac = addr >> (4 - (fmt == 2));
+    reg_G3_TEXPLTT_BASE = addr >> (4 - (fmt == 2));
 }
 // non-matching: size
 void func_ov003_020e6200(s32 a0) {
@@ -243,19 +243,19 @@ void func_ov003_020e6200(s32 a0) {
     Tex6200 *tex = p->mUnk_5c;
     Img6200 *img = GetImg_6200(tex);
     Pltt6200 *pltt = p->mUnk_5c->mUnk_18;
-    *(volatile u32 *) 0x40004a8 = (u16) img->mUnk_0c & ~0xe0000000 | (img->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
+    reg_G3_TEXIMAGE_PARAM = (u16) img->mUnk_0c & ~0xe0000000 | (img->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
     PlttBase_6200(PlttAddr_6200(pltt) + (p->mUnk_58 << 5), pltt->mUnk_00);
     if (p->mUnk_4c != 0 || (p->mUnk_60 != 0 && p->mUnk_60->mUnk_4c != 0)) {
-        *(volatile s32 *) 0x40004a4 = 0x1f00c0;
+        reg_G3_POLYGON_ATTR = 0x1f00c0;
     } else {
-        *(volatile s32 *) 0x40004a4 = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
+        reg_G3_POLYGON_ATTR = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
     }
     s32 w = p->mUnk_4c != 0 ? 4 : 2;
     if (p->mUnk_60 != 0 && p->mUnk_60->mUnk_4c != 0) {
         w = 4;
     }
-    *(volatile s32 *) 0x4000480 = p->mUnk_54;
-    *(volatile s32 *) 0x4000500 = 3;
+    reg_G3_COLOR = p->mUnk_54;
+    G3_Begin(3);
     u32 n = p->mUnk_0c;
     if (n >= p->mUnk_04) {
         n -= p->mUnk_04;
@@ -287,7 +287,7 @@ void func_ov003_020e6200(s32 a0) {
         TexCoord_6200(0, t);
         Vtx16_6550((qa->x1 - w * cs) >> 12, (qa->y1 + w * sn) >> 12, i);
     }
-    *(volatile s32 *) 0x4000504 = 0;
+    G3_End();
 }
 
 extern const u8 data_ov003_02119654[];
@@ -297,16 +297,16 @@ void func_ov003_020e6550(s32 a0) {
     u32 col = p->mUnk_49;
     u32 i;
     if (p->mUnk_4c != 0) {
-        *(volatile s32 *) 0x40004a4 = 0x1f00c0;
+        reg_G3_POLYGON_ATTR = 0x1f00c0;
     } else {
-        *(volatile s32 *) 0x40004a4 = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
+        reg_G3_POLYGON_ATTR = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
     }
-    *(volatile s32 *) 0x40004a8 = 0x41230000;
-    *(volatile s32 *) 0x40004ac = 0;
+    reg_G3_TEXIMAGE_PARAM = 0x41230000;
+    reg_G3_TEXPLTT_BASE = 0;
     if (p->mUnk_08 < 2) {
         return;
     }
-    *(volatile s32 *) 0x4000500 = 3;
+    G3_Begin(3);
     u32 n = p->mUnk_0c;
     if (n >= p->mUnk_04) {
         n -= p->mUnk_04;
@@ -315,7 +315,7 @@ void func_ov003_020e6550(s32 a0) {
     Quad6550 *q = &p->mUnk_20[n];
     s32 hx = h->x;
     s32 hy = h->y;
-    *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
+    reg_G3_COLOR = ((const u16 *) data_ov003_02119654)[col];
     Vtx16_6550((q->x0 + (hx << 1)) >> 12, (q->y0 - (hy << 1)) >> 12, 0);
     VtxXY_6550((q->x0 - (hx << 1)) >> 12, (q->y0 + (hy << 1)) >> 12);
     for (i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
@@ -331,11 +331,11 @@ void func_ov003_020e6550(s32 a0) {
         Half6550 *h2 = &p->mUnk_24[m];
         s32 ax = h2->x;
         s32 ay = h2->y;
-        *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
+        reg_G3_COLOR = ((const u16 *) data_ov003_02119654)[col];
         VtxXY_6550((q2->x1 + (ax << 1)) >> 12, (q2->y1 - (ay << 1)) >> 12);
         VtxXY_6550((q2->x1 - (ax << 1)) >> 12, (q2->y1 + (ay << 1)) >> 12);
     }
-    *(volatile s32 *) 0x4000504 = 0;
+    G3_End();
 }
 
 void func_ov003_020e6774(s32 a0) {
@@ -343,16 +343,16 @@ void func_ov003_020e6774(s32 a0) {
     u32 col = p->mUnk_49;
     u32 i;
     if (p->mUnk_4c != 0) {
-        *(volatile s32 *) 0x40004a4 = 0x1f00c0;
+        reg_G3_POLYGON_ATTR = 0x1f00c0;
     } else {
-        *(volatile s32 *) 0x40004a4 = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
+        reg_G3_POLYGON_ATTR = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
     }
-    *(volatile s32 *) 0x40004a8 = 0x41230000;
-    *(volatile s32 *) 0x40004ac = 0;
+    reg_G3_TEXIMAGE_PARAM = 0x41230000;
+    reg_G3_TEXPLTT_BASE = 0;
     if (p->mUnk_08 < 2) {
         return;
     }
-    *(volatile s32 *) 0x4000500 = 3;
+    G3_Begin(3);
     u32 n = p->mUnk_0c;
     if (n >= p->mUnk_04) {
         n -= p->mUnk_04;
@@ -361,7 +361,7 @@ void func_ov003_020e6774(s32 a0) {
     Quad6550 *q = &p->mUnk_20[n];
     s32 hx = h->x;
     s32 hy = h->y;
-    *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
+    reg_G3_COLOR = ((const u16 *) data_ov003_02119654)[col];
     Vtx16_6550((q->x0 + (hx << 2)) >> 12, (q->y0 - (hy << 2)) >> 12, 0);
     VtxXY_6550((q->x0 - (hx << 2)) >> 12, (q->y0 + (hy << 2)) >> 12);
     for (i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
@@ -377,11 +377,11 @@ void func_ov003_020e6774(s32 a0) {
         Half6550 *h2 = &p->mUnk_24[m];
         s32 ax = h2->x;
         s32 ay = h2->y;
-        *(volatile s32 *) 0x4000480 = ((const u16 *) data_ov003_02119654)[col];
+        reg_G3_COLOR = ((const u16 *) data_ov003_02119654)[col];
         VtxXY_6550((q2->x1 + (ax << 2)) >> 12, (q2->y1 - (ay << 2)) >> 12);
         VtxXY_6550((q2->x1 - (ax << 2)) >> 12, (q2->y1 + (ay << 2)) >> 12);
     }
-    *(volatile s32 *) 0x4000504 = 0;
+    G3_End();
 }
 
 s32 CCaptureStylerLine::func_v7() {
@@ -427,14 +427,14 @@ void func_ov003_020e69f0(void) {
 
     func_ov003_020e6be4();
     CBinaryFileLoadManage *v1 = data_020aa2d4;
-    v1->func_v0(((u8 *) &data_ov003_0211e5bc), 0x1ab1, 0, 0);
-    v1->func_v0(((u8 *) &data_ov003_0211e5a0), 0x1ab2, 0, 0);
+    v1->func_v0(data_ov003_0211e5bc, 0x1ab1, 0, 0);
+    v1->func_v0(data_ov003_0211e5a0, 0x1ab2, 0, 0);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04 = (struct Unkov003_020e69f0Z *) func_0200bff4(
         (struct Unk020ab014 *) &data_020ab014,
         (struct Unk0200bbbcY *) (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_58, 0, 1);
     (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_08 =
         ((struct Unkov003_020e69f0Y * (*) (...))
-             func_0200c9e4)(((u8 *) &data_020ab234), (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
+             func_0200c9e4)(&data_020ab234, (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_3c, 1);
     func_020765e4((struct Unk0207638cB *) sp14, (void *) data_ov003_0211e5d8, 0x80);
     v2 = (*(struct Unkov003_020e69f0X *) &data_ov003_0211e57c).mUnk_04;
     func_02074e1c(sp14, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 0, 0, v2->mUnk_08, (u16) v2->mUnk_0c * 0x8);
@@ -499,17 +499,13 @@ s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v3;
     s32 v4;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_MTX_RESTORE = 0;
     v1 = mUnk_10;
-    *(volatile s32 *) 0x4000470 = mUnk_0c >> 0xc;
-    *(volatile s32 *) 0x4000470 = v1 >> 0xc;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
     v2 = mUnk_18;
     v3 = mUnk_14;
     v4 = (s32) (((s64) v2 * v3 + 0x800) >> 12);
-    *(volatile s32 *) 0x400046c = v4;
-    *(volatile s32 *) 0x400046c = v4;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    G3_Scale(v4, v4, 0x1000);
     return 1;
 }
 
@@ -524,13 +520,12 @@ struct Unkov003_0211e57c {
 };
 
 void CCaptureStylerChargePoint::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
-    *(volatile s32 *) 0x40004a4 = 0x1f1f00c0;
-    MI_SendGXCommand(3, ((u8 *) &data_ov003_0211e5d8), (*(struct Unkov003_0211e57c *) &data_ov003_0211e57c).mUnk_00);
-    if (!p1) {
+    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
+    MI_SendGXCommand(3, data_ov003_0211e5d8, (*(struct Unkov003_0211e57c *) &data_ov003_0211e57c).mUnk_00);
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    ((UnkVirtuals *) a1)->func_v0();
 }
 
 void func_ov003_020e6d94(u8 *a0) {
@@ -538,8 +533,8 @@ void func_ov003_020e6d94(u8 *a0) {
 
     *(s32 *) ((u8 *) a0 + 4) = 0x801;
     *(u16 *) ((u8 *) a0 + 0x1c) += 0x800;
-    *(s32 *) ((u8 *) a0 + 0x14) = *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + (*(u16 *) ((u8 *) a0 + 0x1c) >> 4 << 2));
-    v1 = *(s16 *) ((u8 *) ((u8 *) &FX_SinCosTable_) + (((*(u16 *) ((u8 *) a0 + 0x1c) >> 4) * 0x2) + 1 << 1));
+    *(s32 *) ((u8 *) a0 + 0x14) = FX_SinCosTable_[(*(u16 *) ((u8 *) a0 + 0x1c) >> 4) * 2];
+    v1 = FX_SinCosTable_[(*(u16 *) ((u8 *) a0 + 0x1c) >> 4) * 2 + 1];
     *(s32 *) ((u8 *) a0 + 0x18) = v1;
     ((s32(*)(...)) func_0200ce9c)((s32) ((u8 *) &data_020ab4a0), a0, v1, (s32) ((u8 *) &FX_SinCosTable_));
 }

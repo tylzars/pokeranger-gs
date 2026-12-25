@@ -107,20 +107,20 @@ void func_ov002_020ecd9c(struct Unkov002_020ecd9cX *a0, struct Unkov002_020d5d8c
         for (v11 = v1->mUnk_10; v11 && v10 != 0; v11 = (struct Unkov002_020ecd9cY *) v11->mUnk_08) {
             v12 = v11->mUnk_04;
             if (v12) {
-                v13 = ((UnkVirtuals *) v12)->func_v0(v10);
+                v13 = ((IFieldButtonInputListener *) v12)->func_v0(v10);
                 if (v13 != 0) {
                     if ((v3 & v13) != 0) {
-                        v3 &= ~((UnkVirtuals *) v12)->func_v1(a1, v3);
+                        v3 &= ~((IFieldButtonInputListener *) v12)->func_v1((CFieldContext *) a1, v3);
                     }
                     if ((v7 & v13) != 0) {
-                        v7 = (u16) (v7 & ~((UnkVirtuals *) v12)->func_v2(a1, v7));
+                        v7 = (u16) (v7 & ~((IFieldButtonInputListener *) v12)->func_v2((CFieldContext *) a1, v7));
                     }
                     if ((v8 & v13) != 0) {
-                        ((UnkVirtuals *) v12)->func_v3(a1, v7);
+                        ((IFieldButtonInputListener *) v12)->func_v3((CFieldContext *) a1, v7);
                         v8 = (u16) (v8 & ~v13);
                     }
                     if ((v9 & v13) != 0) {
-                        v9 = (u16) (v9 & ~((UnkVirtuals *) v12)->func_v4(a1, v7));
+                        v9 = (u16) (v9 & ~((IFieldButtonInputListener *) v12)->func_v4((CFieldContext *) a1, v7));
                     }
                 }
                 v10 = v3 | v7 | v8 | v9;
@@ -281,18 +281,18 @@ void func_ov002_020ed57c(struct Unkov002_020ed510_2 *a0, struct Unk01ff8050B **a
     }
     v1 = 0;
     v2 = 0;
-    struct Unk02046a30_3 *v3 = (*(struct Unk020b99f4_5 *) &data_020b99f4).mUnk_00;
+    struct Unk02046a30_3 *v3 = (struct Unk02046a30_3 *) data_020b99f4.mUnk_00;
     for (; v2 < a0->mUnk_04; v2++) {
         v4 = a0->mUnk_08[v2];
         if (v4 && (u32) (v4->mUnk_04 << 0x1f) >> 0x1f != 0) {
             v5 = v4->mUnk_08;
-            ((UnkVirtuals *) v4)->func_v29(func_02043e98((s32) a1, (s32) v5));
+            ((CFieldTargetObject *) v4)->func_v29(func_02043e98((s32) a1, (s32) v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
                 v7 = (struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v1);
-                v7->mUnk_00 = *(s32 *) ((u8 *) ((UnkVirtuals *) v4)->func_v11()) >> 0xc;
+                v7->mUnk_00 = ((CActor *) v4)->func_v11()->mUnk_00 >> 0xc;
                 v8 = (struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v1);
-                v8->mUnk_02 = *(s32 *) ((u8 *) ((UnkVirtuals *) v4)->func_v11() + 4) >> 0xc;
+                v8->mUnk_02 = ((CActor *) v4)->func_v11()->mUnk_04 >> 0xc;
                 v9 = v1;
                 if (v4->mUnk_876 == 0x20) {
                     ((struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v9))->mUnk_04 = 0x1000;
@@ -335,11 +335,11 @@ void func_ov002_020ed6c0(struct Unkov002_020ed6c0 *a0, s32 a1, s32 a2, s32 a3) {
         for (v1 = 0; v1 < a0->mUnk_04; v1++) {
             v2 = a0->mUnk_08[v1];
             if (v2 && (u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0) {
-                ((UnkVirtuals *) v2)->func_v49(a2, a3);
+                ((CFieldTargetObject *) v2)->func_v49((void *) a2, a3);
             }
         }
     }
-    ((UnkVirtuals *) a0)->func_v6(a1);
+    ((CActorManage *) a0)->func_v6(a1);
 }
 
 void CFieldTargetObject::func_v49(void *a1, s32 a2) {}
@@ -374,11 +374,11 @@ void func_ov002_020ed750(struct Unkov002_020ed750 *a0, s32 a1, s32 a2, s32 a3) {
         for (v1 = 0; v1 < a0->mUnk_04; v1++) {
             v2 = a0->mUnk_08[v1];
             if (v2 && (u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0) {
-                ((UnkVirtuals *) v2)->func_v50(a2, func_02043e98(a3, (u16) v2->mUnk_08), a3);
+                ((CFieldTargetObject *) v2)->func_v50((void *) a2, func_02043e98(a3, (u16) v2->mUnk_08), a3);
             }
         }
     }
-    ((UnkVirtuals *) a0)->func_v6(a1);
+    ((CActorManage *) a0)->func_v6(a1);
 }
 
 void CFieldTargetObject::func_v50(void *a1, s32 a2, s32 a3) {}

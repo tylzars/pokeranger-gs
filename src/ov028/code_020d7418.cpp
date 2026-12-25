@@ -1,4 +1,5 @@
 #include "ov028/code_020d7418.h"
+#include "g3_inlines.h"
 #include "code_02079fa8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -38,9 +39,7 @@ static inline void func_ov028_020d7418_inline(struct Unkov028_020d7418B *a0, s16
 }
 
 static inline void func_ov028_020d7418_inline2(s32 a0, s32 a1, s32 a2) {
-    reg_G3_MTX_TRANS = a0;
-    reg_G3_MTX_TRANS = a1;
-    reg_G3_MTX_TRANS = a2;
+    G3_Translate(a0, a1, a2);
 }
 
 typedef s32 (*FN)(...);
@@ -56,17 +55,15 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *a2) {
     v1.mUnk_04 -= 0x60000;
     a0->mUnk_14 = v1.mUnk_00 >> 12;
     a0->mUnk_16 = v1.mUnk_04 >> 12;
-    reg_G3_MTX_MODE = 1;
-    reg_G3_MTX_PUSH = 0;
-    reg_G3_MTX_IDENTITY = 0;
+    G3_MtxMode(1);
+    G3_PushMtx();
+    G3_Identity();
     func_ov028_020d7418_inline2(0x80000, 0x60000, a0->mUnk_10);
     if (p2->mUnk_10) {
         G3_RotZ(p2->mUnk_08, p2->mUnk_0c);
     }
     func_ov028_020d7418_inline2(-0x80000, -0x60000, 0);
-    reg_G3_MTX_SCALE = 0x1000000;
-    reg_G3_MTX_SCALE = 0x1000000;
-    reg_G3_MTX_SCALE = 0x1000;
+    G3_Scale(0x1000000, 0x1000000, 0x1000);
     reg_G3_COLOR = 0x7fff;
     v1.mUnk_00 = p2->mUnk_00 - 0xa0000;
     v1.mUnk_04 = p2->mUnk_04 - 0x100000;
@@ -78,64 +75,58 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *a2) {
 
 // non-matching: regs, sched
 void CDemoLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    s32 a0 = (s32) this;
-    s32 p1 = (s32) a1;
-    s32 v2;
+    struct Unkov028_020d7404B *v2;
     s32 v3;
     s32 v4;
     u16 v5;
     u16 v6;
     u16 v7;
     u16 v8;
-    s32 v9;
+    s32 (***v9)(...);
     u8 sp4[64];
 
     MTX_Identity44_((s32) sp4);
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
-    *(volatile s32 *) 0x40004a4 = (*(u8 *) ((u8 *) a0 + 0x1d) << 0x10) | ((*(u8 *) ((u8 *) a0 + 0x1c) << 0x18) | 0xc0);
-    v2 = *(s32 *) ((u8 *) a0 + 0xc);
-    switch (v2) {
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_Translate(0, 0, 0);
+    G3_MtxMode(1);
+    reg_G3_POLYGON_ATTR = (mUnk_1d << 0x10) | ((mUnk_1c << 0x18) | 0xc0);
+    v2 = mUnk_0c;
+    switch ((s32) v2) {
         case 0:
             break;
         default:
             while (v2 != 0) {
-                v3 = *(s16 *) ((u8 *) v2 + 0xc);
-                v4 = *(s16 *) ((u8 *) v2 + 0xe);
-                *(volatile s32 *) 0x40004ac = (u32) (*(s32 *) ((u8 *) a0 + 0x20) + (*(s32 *) ((u8 *) v2 + 4) << 5)) >>
-                                              4 - (*(s32 *) ((u8 *) a0 + 0x18) == 2);
+                v3 = v2->mUnk_0c;
+                v4 = v2->mUnk_0e;
+                reg_G3_TEXPLTT_BASE = (u32) (mUnk_20 + (v2->mUnk_04 << 5)) >> 4 - (mUnk_18 == 2);
                 v5 = (s16) (v4 + 0x20);
-                *(volatile s32 *) 0x40004a8 =
-                    0x1200000 | (*(s32 *) ((u8 *) a0 + 0x18) << 0x1a) | (u32) * (s32 *) ((u8 *) v2) >> 3 | 0x60000000;
-                *(volatile s32 *) 0x4000500 = 1;
+                reg_G3_TEXIMAGE_PARAM = 0x1200000 | (mUnk_18 << 0x1a) | (u32) v2->mUnk_00 >> 3 | 0x60000000;
+                G3_Begin(1);
                 v6 = (s16) v3;
                 v7 = (s16) v4;
-                *(volatile s32 *) 0x4000488 = 0;
-                *(volatile s32 *) 0x400048c = v6 | (v7 << 0x10);
-                *(volatile s32 *) 0x400048c = 0;
+                reg_G3_TEXCOORD = 0;
+                reg_G3_VTX_16 = v6 | (v7 << 0x10);
+                reg_G3_VTX_16 = 0;
                 v8 = (s16) (v3 + 0x20);
-                *(volatile s32 *) 0x4000488 = 0x2000000;
-                *(volatile s32 *) 0x4000494 = v6 | (v5 << 0x10);
-                *(volatile s32 *) 0x4000488 = 0x2000200;
-                *(volatile s32 *) 0x4000494 = v8 | (v5 << 0x10);
-                *(volatile s32 *) 0x4000488 = 0x200;
-                *(volatile s32 *) 0x4000494 = v8 | (v7 << 0x10);
-                *(volatile s32 *) 0x4000504 = 0;
-                v2 = *(s32 *) ((u8 *) v2 + 0x10);
+                reg_G3_TEXCOORD = 0x2000000;
+                reg_G3_VTX_XY = v6 | (v5 << 0x10);
+                reg_G3_TEXCOORD = 0x2000200;
+                reg_G3_VTX_XY = v8 | (v5 << 0x10);
+                reg_G3_TEXCOORD = 0x200;
+                reg_G3_VTX_XY = v8 | (v7 << 0x10);
+                G3_End();
+                v2 = v2->mUnk_10;
             }
             break;
     }
-    *(s32 *) ((u8 *) a0 + 0xc) = 0;
-    *(volatile s32 *) 0x4000448 = 1;
-    v9 = p1;
+    mUnk_0c = 0;
+    G3_PopMtx(1);
+    v9 = a1;
     if (v9 == 0) {
         return;
     }
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v9)))(v9);
+    (**v9)(v9);
 }
 
 class UnkStruct_02065970;
@@ -203,10 +194,10 @@ Unkov028_020d7844::~Unkov028_020d7844() {
 }
 
 void func_ov028_020d7884(s32 a0, s32 a1) {
-    FN **v1;
+    CBinaryFileLoadManage *v1;
 
-    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
-    ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
+    v1 = *(CBinaryFileLoadManage **) &data_020aa2d4;
+    v1->func_v0((void *) a0, a1, 0, 0);
 }
 
 void func_ov028_020d78b8(struct Unk02002150Z *a0) {
@@ -374,13 +365,9 @@ void CDemoLine::func_ov028_020d7c40() {
 s32 CDemoLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
-    *(volatile s32 *) 0x4000450 = 0;
-    *(volatile s32 *) 0x4000470 = 0x80;
-    *(volatile s32 *) 0x4000470 = 0x60;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    reg_G3_MTX_RESTORE = 0;
+    G3_Translate(0x80, 0x60, a1 + 1);
     v1 = mUnk_a18;
-    *(volatile s32 *) 0x400046c = v1;
-    *(volatile s32 *) 0x400046c = v1;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    G3_Scale(v1, v1, 0x1000);
     return mUnk_a10;
 }

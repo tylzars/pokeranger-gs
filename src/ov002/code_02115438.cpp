@@ -3,6 +3,7 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_0201cfa4.h"
 #include "main/code_0201d5ac.h"
+#include "ov002/code_02101bac.h"
 #include "unk_virtuals.h"
 #include "main/code_0204872c.h"
 #include "main/code_02044308.h"
@@ -217,7 +218,7 @@ s32 func_ov002_02115970(s32 a0) {
 }
 
 CCommuWaitingRoomState::CCommuWaitingRoomState() {
-    mUnk_04 = (struct Unkov002_02115a64B *) &mUnk_08;
+    mUnk_04 = (class UnkStruct_0210132c *) &mUnk_08;
     mUnk_88 = 0;
     mUnk_8c = 0;
     mUnk_90 = 0;
@@ -307,7 +308,7 @@ s32 func_ov002_02115b1c(void *a0, void *a1x, void *a2) {
     a1->mUnk_e4 = 0;
     if (!*v4) {
         if (((CCommuWaitingRoomState *) a0)->mUnk_04) {
-            ((UnkVirtuals *) ((CCommuWaitingRoomState *) a0)->mUnk_04)->func_v9(a1);
+            ((CCommuWaitingRoomState *) a0)->mUnk_04->func_ov002_02101bac((CFieldContext *) a1);
         }
     } else {
         func_ov002_021005e0(v2);

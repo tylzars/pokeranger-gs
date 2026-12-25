@@ -179,7 +179,7 @@ s32 CCommuContext::func_v12(s32 a1) {
         v2 = 0;
     }
     for (v4 = 0; v4 < v1->mUnk_0c; v4++) {
-        v5 = ((struct Unkov002_0210f6dcZ * (*) (...)) func_02012dd0)(v1, v4);
+        v5 = (struct Unkov002_0210f6dcZ *) func_02012dd0((struct Unk02012dd0Z *) v1, v4);
         if (v5 && (u32) (v5->mUnk_04 << 0x1f) >> 0x1f != 0) {
             if (v3 == v2) {
                 return (s32) v5;
@@ -246,7 +246,7 @@ s32 CCommuContext::func_v32(s32 a1) {
     struct Unkov002_0210f74cB *v7;
 
     v1 = a1;
-    if (!(*(struct Unk020b99f8_5 **) &data_020b99f8)) {
+    if (!data_020b99f8) {
         return 0;
     }
     v2 = ((struct Unk020c15a8_5 *) &data_ov002_0212c838);
@@ -256,10 +256,11 @@ s32 CCommuContext::func_v32(s32 a1) {
     v3 = 0;
     v5 = 0;
     for (v6 = 0; v6 < v2->mUnk_0c; v6++) {
-        v7 = ((struct Unkov002_0210f74cB * (*) (...)) func_02012dd0)(v2, v6);
+        v7 = (struct Unkov002_0210f74cB *) func_02012dd0((struct Unk02012dd0Z *) v2, v6);
         if (v7 && (u32) (v7->mUnk_04 << 0x1f) >> 0x1f != 0) {
             if (v3 == v1) {
-                v5 = ((struct Unkov002_0210f74cB * (*) (...)) func_02012dd0)(((UnkVirtuals *) a0)->func_v39(v6), 0);
+                v5 = (struct Unkov002_0210f74cB *) func_02012dd0(
+                    (struct Unk02012dd0Z *) ((CCommuContext *) a0)->func_v39(v6), 0);
                 break;
             }
             v3++;
@@ -269,29 +270,29 @@ s32 CCommuContext::func_v32(s32 a1) {
 }
 
 CFieldPartyManage *CCommuContext::func_v39(s32 a1) {
-    return (CFieldPartyManage *) (func_ov002_0210f358(a1) * 0x2c + (((s32) this) + 0x50b8));
+    return &mUnk_50b8[func_ov002_0210f358(a1)];
 }
 
 struct UnkStruct_020ea39c *CCommuContext::func_v13(s32 a1) {
-    return (struct UnkStruct_020ea39c *) (func_ov002_0210f358(a1) * 0xb20 + (((s32) this) + 0x2438));
+    return (struct UnkStruct_020ea39c *) &mUnk_2438[func_ov002_0210f358(a1)];
 }
 
 s32 CCommuContext::func_v41(s32 a1) {
-    return func_ov002_0210f358(a1) * 0x14c + (((s32) this) + 0x5168);
+    return (s32) &mUnk_5168[func_ov002_0210f358(a1)];
 }
 
 struct Unk02010668 *func_ov002_0210f864(CCommuContext *a0, s32 a1, s32 a2, s32 a3) {
-    return func_0200e724((struct Unk0200e724Z *) ((s32) a0 + 0x1e34),
-                         *(s32 *) ((u8 *) func_0205f25c(&data_020bd37c, a1)) + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
+    return func_0200e724((struct Unk0200e724Z *) ((s32) a0 + 0x1e34), *(s32 *) data_020bd37c.func_0205f25c(a1) + 0x6b7,
+                         a2, a3, 0, 0, 0, 0, 0, 0);
 }
 
 s32 CCommuContext::func_v33() {
     s32 v1;
     u16 v2;
 
-    v1 = (*(s32 *) ((u8 *) this + 0x21bc));
+    v1 = mUnk_21bc;
     v2 = v1;
-    if ((*(s32 *) ((u8 *) this + 0x1f38)) == 0) {
+    if (mUnk_1f38 == 0) {
         return v2;
     }
     return (u16) (v1 * 0xa);
@@ -359,11 +360,11 @@ void func_ov002_0210f8fc(struct Unkov002_0210f8fcZ *a0, s32 a1, s32 a2) {
     s32 v3;
     u32 v4;
     struct Unkov002_0210f8fcU_2 *e = &data_020b96a4[a1];
-    v1 = ((struct Unkov002_0210f8fcX * (*) (...)) func_02012dd0)(a0->mUnk_1f3c, e->mUnk_02);
+    v1 = (struct Unkov002_0210f8fcX *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_1f3c, e->mUnk_02);
     v2 = e->mUnk_01;
     v3 = v1->mUnk_08 & 0xff;
     v4 = v2 / 3;
-    ((UnkVirtuals *) v1)
+    ((CActor *) v1)
         ->func_v9((u16) (((struct Unkov002_0210f8fcRow *) data_020b911c)[v2 / 3].mUnk_00[v2 % 3].mUnk_04 & 0x3fff)
                       << 12,
                   (u16) (((struct Unkov002_0210f8fcRow *) data_020b911c)[v4].mUnk_00[v2 % 3].mUnk_06 & 0x3fff) << 12);
@@ -371,10 +372,10 @@ void func_ov002_0210f8fc(struct Unkov002_0210f8fcZ *a0, s32 a1, s32 a2) {
         if (a2 == 0) {
             return;
         }
-        ((UnkVirtuals *) v1)->func_v6();
+        ((CActor *) v1)->func_v6();
         return;
     }
-    ((UnkVirtuals *) v1)->func_v7();
+    ((CActor *) v1)->func_v7();
 }
 
 struct Unkov002_0210fa18Z {
@@ -443,15 +444,14 @@ void func_ov002_0210fa18(struct Unkov002_0210fa18Z *a0) {
     s32 v7;
     s32 v9;
     struct Unkov002_0210fa18U **v11;
-    v1 = (*(struct Unkov002_0210fa18X **) &data_020b99f8);
-    v2 = (struct Unkov002_0210fa18W *) func_0204b8b8((struct Unk0202272c *) ((u8 *) &data_020bcf34),
-                                                     (*(struct Unkov002_0210fa18T *) &data_020b874c).mUnk_20);
+    v1 = (struct Unkov002_0210fa18X *) data_020b99f8;
+    v2 = (struct Unkov002_0210fa18W *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
     v3 = func_020441bc((struct Unk020441bcZ *) v1, v2->mUnk_08);
-    v4 = (*(struct Unkov002_0210fa18_108 *) ((struct Unkov002_0210f8fcT *) &data_020b974c)).mUnk_24;
-    if (func_02022664((struct Unk02022610 *) ((u8 *) &data_020b61b0), 0) == 0) {
-        if ((*(struct Unkov002_0210fa18T *) &data_020b874c).mUnk_14 == 0) {
-            (*(struct Unkov002_0210fa18T *) &data_020b874c).mUnk_14 = 1;
-            (*(struct Unkov002_0210fa18T *) &data_020b874c).mUnk_f90 = 1;
+    v4 = data_020b974c.mUnk_24;
+    if (func_02022664((struct Unk02022610 *) &data_020b61b0, 0) == 0) {
+        if (data_020b874c.mUnk_14 == 0) {
+            data_020b874c.mUnk_14 = 1;
+            data_020b874c.mUnk_f90 = 1;
         }
         if (func_02044694((struct Unk020b99f8_13 *) v1) != 0) {
             data_020b617c.func_0202208c(0x1f8);
@@ -463,7 +463,7 @@ void func_ov002_0210fa18(struct Unkov002_0210fa18Z *a0) {
             data_020b617c.func_0202208c(0x1f3);
         }
     }
-    v5 = ((UnkVirtuals *) v1)->func_v29();
+    v5 = ((UnkStruct_020422a4 *) v1)->vfunc_74();
     if (v1->mUnk_ff != (*((u8 *) &data_020b8a92[v5] + 1) & 0xf)) {
         return;
     }
@@ -475,13 +475,13 @@ void func_ov002_0210fa18(struct Unkov002_0210fa18Z *a0) {
             *(u64 *) &v6->mUnk_04 |= 1ULL << 48;
         }
     }
-    v11 = ((struct Unkov002_0210fa18U * *(*) (...)) func_02012dd0)(v7, v1->mUnk_100);
+    v11 = (struct Unkov002_0210fa18U **) func_02012dd0((struct Unk02012dd0Z *) v7, v1->mUnk_100);
     if (Has64_((u64 *) &v6->mUnk_04, 1ULL << 48)) {
-        ((UnkVirtuals *) v11)->func_v6();
-        ((UnkVirtuals *) v11)->func_v5(4, 0);
+        ((CActor *) v11)->func_v6();
+        ((CActor *) v11)->func_v5(4, 0);
     } else {
-        ((UnkVirtuals *) v11)->func_v6();
-        ((UnkVirtuals *) v11)->func_v5(1, 0);
+        ((CActor *) v11)->func_v6();
+        ((CActor *) v11)->func_v5(1, 0);
     }
 }
 

@@ -282,7 +282,7 @@ s32 func_ov002_021059b4(struct Unkov002_021059b4 *a0, s32 a1, s32 a2) {
         for (v2 = 0; v2 < a0->mUnk_00; v2++) {
             v3 = &a0->mUnk_04[v2];
             if (v3->mUnk_10 != 0) {
-                v1 |= ((s32(*)(...)) func_ov002_02105590)(v3, a1, a2);
+                v1 |= func_ov002_02105590(v3, a1, (struct Unkov002_02105590B *) a2);
             }
         }
     }
@@ -300,10 +300,10 @@ s32 func_ov002_02105a28(struct Unkov002_02105a28 *a0, s32 a1, s32 a2, s32 a3, s3
 typedef s32 (*FN)(...);
 
 s32 func_ov002_02105a74(struct UnkStruct_02105a74 *a0, s32 a1) {
-    FN **v1;
+    CBinaryFileLoadManage *v1;
 
-    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
-    ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
+    v1 = *(CBinaryFileLoadManage **) &data_020aa2d4;
+    v1->func_v0(a0, a1, 0, 0);
     return 1;
 }
 
@@ -1612,8 +1612,8 @@ void CFieldNpc::func_v2(s32 a1) {
     CFieldContext *v2;
 
     ((CFieldActor *) a0)->CFieldActor::func_v2(a1);
-    v1 = *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4);
-    a0->mUnk_824.mUnk_00 = *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11()) - 0x8000;
+    v1 = ((CActor *) a0)->func_v11()->mUnk_04;
+    a0->mUnk_824.mUnk_00 = ((CActor *) a0)->func_v11()->mUnk_00 - 0x8000;
     a0->mUnk_824.mUnk_04 = v1 - 0x8000;
     a0->mUnk_824.mUnk_08 = (struct Unkov002_020ec880B_34 *) 0x10000;
     a0->mUnk_824.mUnk_0c = 0x10000;
@@ -1623,10 +1623,10 @@ void CFieldNpc::func_v2(s32 a1) {
         return;
     }
     Unk020031ac p = v2->mUnk_120;
-    if (func_02003228(p.mUnk_00 - *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11())) >= 0xc0000) {
+    if (func_02003228(p.mUnk_00 - ((CActor *) a0)->func_v11()->mUnk_00) >= 0xc0000) {
         return;
     }
-    if (func_02003228(p.mUnk_04 - *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4)) >= 0xa0000) {
+    if (func_02003228(p.mUnk_04 - ((CActor *) a0)->func_v11()->mUnk_04) >= 0xa0000) {
         return;
     }
     func_ov002_020ec880((struct Unkov002_020ec880Y *) ((struct Unkov002_021298b0_10 *) &data_ov002_021298b0),

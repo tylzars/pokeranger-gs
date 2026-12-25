@@ -1826,7 +1826,7 @@ void CCommuCaptureScene::func_v12() {
 }
 
 void CCommuCaptureScene::func_v14() {
-    data_ov003_0211dde0 = (struct Unkov003_0211dde0B *) &data_ov003_021228a4;
+    data_ov003_0211dde0 = (CCaptureContext *) &data_ov003_021228a4;
 }
 
 typedef s32 (*FN)(...);

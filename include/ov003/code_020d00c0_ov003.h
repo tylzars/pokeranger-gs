@@ -268,7 +268,7 @@ struct Unkov003_0211df3c {
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-extern struct Unkov003_0211dde0B *data_ov003_0211dde0;
+extern class CCaptureContext *data_ov003_0211dde0;
 extern struct Unk02012f04B *data_ov003_0211e22c;
 
 static inline struct Unk02012f04B *data_ov003_0211e22c_inline(void) {

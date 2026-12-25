@@ -1,4 +1,5 @@
 #include "main/code_0203a9c8.h"
+#include "g3_inlines.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
 #include "main/code_02013b3c.h"
@@ -13,7 +14,6 @@
 #include "mi_dma_itcm.h"
 #include "main/code_0202f9c8.h"
 #include "geometry_rotation_and_camera_matrices.h"
-#include "unk_virtuals.h"
 #include "main/code_0203271c.h"
 
 struct Unk02030ad0B_12 {
@@ -234,26 +234,26 @@ void CEnvEffectEventSign::func_v29() {
     v1 = 0;
     v2 = a0->mUnk_19c;
     while (v1 < a0->mUnk_174) {
-        ((s32(*)(...)) func_02030e3c)(&v2->mUnk_54, 0);
+        func_02030e3c((struct Unk02030ad0B *) &v2->mUnk_54, 0);
         v1++;
         v2->mUnk_00 = v2->mUnk_54.mUnk_04;
         v2++;
     }
     v3 = a0->mUnk_f0;
     if (v3 == 0) {
-        ((s32(*)(...)) func_02023648)(((struct Unk020b6468_18 *) &data_020b6468), 0x7d);
+        func_02023648(&data_020b6468, 0x7d);
         a0->mUnk_f0 = 1;
         a0->mUnk_f4 = 0;
     } else if (v3 == 1) {
-        ((s32(*)(...)) func_02030e3c)(&a0->mUnk_164, 0);
+        func_02030e3c((struct Unk02030ad0B *) &a0->mUnk_164, 0);
         a0->mUnk_a8.mUnk_18 = a0->mUnk_164.mUnk_04;
-        ((s32(*)(...)) func_020292c4)(a0, &a0->mUnk_a8);
+        func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
         if (a0->mUnk_f4 == 2) {
             ((UnkStruct_02023088B *) &sp8c)->func_02023088();
             Unk020031acB sp8(*(Unk020031ac *) &a0->mUnk_3c8);
             sp8.mUnk_00 = sp8.mUnk_00;
             sp8.mUnk_04 = sp8.mUnk_04;
-            v7 = ((UnkVirtuals *) a0)->func_v4() + 2;
+            v7 = ((CEnvEffectEventSign *) a0)->func_v4() + 2;
             v8 = sp8.mUnk_00;
             v4 = sp8.mUnk_04;
             sp8c.mUnk_34 = v8;
@@ -262,12 +262,12 @@ void CEnvEffectEventSign::func_v29() {
             sp8c.mUnk_2c = 0;
             sp8c.mUnk_30 = a0->mUnk_04 + 0x40;
             sp8c.mUnk_5c = 0x3c;
-            ((s32(*)(...)) func_020237f0)(((struct Unk020b6468_18 *) &data_020b6468), &sp8c);
+            func_020237f0(&data_020b6468, (UnkStruct_02023088 *) &sp8c);
         }
         if (a0->mUnk_f4 % 0x30 == 0) {
             ((UnkStruct_02023088B *) &sp10)->func_02023088();
             Unk020031acB sp0(*(Unk020031ac *) &a0->mUnk_3c8);
-            v12 = ((UnkVirtuals *) a0)->func_v4() + 1;
+            v12 = ((CEnvEffectEventSign *) a0)->func_v4() + 1;
             v13 = sp0.mUnk_00;
             v14 = sp0.mUnk_04;
             sp10.mUnk_2c = 0;
@@ -275,7 +275,7 @@ void CEnvEffectEventSign::func_v29() {
             sp10.mUnk_34 = v13;
             sp10.mUnk_38 = v14;
             sp10.mUnk_30 = a0->mUnk_04 + 0x80;
-            ((s32(*)(...)) func_020237f0)(((struct Unk020b6468_18 *) &data_020b6468), &sp10);
+            func_020237f0(&data_020b6468, (UnkStruct_02023088 *) &sp10);
         }
     }
     a0->mUnk_f4 = a0->mUnk_f4 + 1;
@@ -348,12 +348,12 @@ void CEnvEffectEventSign::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         v2 = 0;
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = v2;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        reg_G3_MTX_IDENTITY = v2;
+        G3_MtxMode(1);
         v3 = a0->mUnk_19c;
         while (v2 < a0->mUnk_174) {
-            *(volatile s32 *) 0x4000444 = 0;
+            G3_PushMtx();
             v4 = v3->mUnk_00;
             v5 = a0->mUnk_9e;
             if (v4 > v5) {
@@ -367,21 +367,17 @@ void CEnvEffectEventSign::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
             a0->mUnk_cc.mUnk_08 = v3->mUnk_4e;
             ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
             v6 = v3->mUnk_08;
-            *(volatile s32 *) 0x4000470 = v3->mUnk_04;
-            *(volatile s32 *) 0x4000470 = v6;
-            *(volatile s32 *) 0x4000470 = 0;
+            G3_Translate(v3->mUnk_04, v6, 0);
             v7 = a0->mUnk_134;
-            *(volatile s32 *) 0x400046c = a0->mUnk_130;
-            *(volatile s32 *) 0x400046c = v7;
-            *(volatile s32 *) 0x400046c = 0x1000;
+            G3_Scale(a0->mUnk_130, v7, 0x1000);
             MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-            *(volatile s32 *) 0x4000448 = 1;
+            G3_PopMtx(1);
             v3++;
             v2++;
         }
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     v8 = v1;
     if (!v8) {
@@ -523,7 +519,9 @@ struct Unk0203ae5cY {
     /* 078 */ s32 mUnk_78;
     /* 07c */ s32 pad_7c[33];
     /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 pad_104[28];
+    /* 104 */ s32 mUnk_104[4];
+    /* 114 */ s32 mUnk_114[4];
+    /* 124 */ s32 pad_124[20];
     /* 174 */ s32 mUnk_174;
     /* 178 */ s32 pad_178[8];
     /* 198 */ s32 mUnk_198;
@@ -539,8 +537,8 @@ void CEnvEffectPokemonTeleport::func_v6() {
     a0->mUnk_78 = v1;
     a0->mUnk_100 = v1;
     do {
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 0x104) = 0;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 0x114) = 0;
+        a0->mUnk_104[v1] = 0;
+        a0->mUnk_114[v1] = 0;
         v1++;
     } while (v1 < 4);
     a0->mUnk_174 = 2;
@@ -580,10 +578,8 @@ struct Unk0203aed0X {
     /* 0f8 */ struct Unk0203aed0Y *mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ s32 pad_108[3];
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 pad_118[3];
+    /* 104 */ s32 mUnk_104[4];
+    /* 114 */ s32 mUnk_114[4];
     /* 124 */ u8 mUnk_124[0x40];
     /* 164 */ u8 mUnk_164[0x4];
 };
@@ -597,7 +593,9 @@ struct Unk0203aed0W {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 pad_18[4];
     /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 pad_2c[18];
+    /* 2c */ s32 mUnk_2c[4];
+    /* 3c */ s32 mUnk_3c[4];
+    /* 4c */ s32 pad_4c[10];
     /* 74 */ s32 mUnk_74;
 };
 
@@ -605,17 +603,13 @@ void CEnvEffectPokemonTeleport::func_v7(struct Unk02033348B *a1) {
     struct Unk0203aed0X *a0 = (struct Unk0203aed0X *) this;
     struct Unk0203aed0W *p1 = (struct Unk0203aed0W *) a1;
     s32 v1 __attribute__((aligned(4)));
-    s32 *v2;
-    struct Unk0203aed0Z **v3;
 
     a0->mUnk_100 = p1->mUnk_28;
     v1 = 0;
     while (v1 < 4) {
-        v2 = &p1->mUnk_00[v1];
-        v3 = &a0->mUnk_00[v1];
-        *(s32 *) ((u8 *) v3 + 0x104) = *(s32 *) ((u8 *) v2 + 0x2c);
+        a0->mUnk_104[v1] = p1->mUnk_2c[v1];
+        a0->mUnk_114[v1] = p1->mUnk_3c[v1];
         v1++;
-        *(s32 *) ((u8 *) v3 + 0x114) = *(s32 *) ((u8 *) v2 + 0x3c);
     }
     ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     a0->mUnk_f8 = p1->mUnk_10;
@@ -623,17 +617,17 @@ void CEnvEffectPokemonTeleport::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_74 = a0->mUnk_f8->mUnk_06;
     a0->mUnk_88 = p1->mUnk_08;
     a0->mUnk_8c = p1->mUnk_0c;
-    ((UnkVirtuals *) a0)->func_v5(p1->mUnk_74);
+    ((CEnvEffectPokemonTeleport *) a0)->func_v5(p1->mUnk_74);
     ::func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) p1->mUnk_00[0], p1->mUnk_04);
     func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) p1->mUnk_10);
-    func_020305c4((struct Unk020305c4 *) a0->mUnk_114, (struct Unk020305c4B *) a0->mUnk_124);
-    func_02030ad0((struct Unk02030ad0 *) a0->mUnk_104, (struct Unk02030ad0B *) a0->mUnk_164, 1);
+    func_020305c4((struct Unk020305c4 *) a0->mUnk_114[0], (struct Unk020305c4B *) a0->mUnk_124);
+    func_02030ad0((struct Unk02030ad0 *) a0->mUnk_104[0], (struct Unk02030ad0B *) a0->mUnk_164, 1);
     a0->mUnk_f0 = 0;
     a0->mUnk_f4 = 0;
     a0->mUnk_ec = 1;
     a0->mUnk_70 = 0;
     a0->mUnk_bc = 0x30;
-    ((UnkVirtuals *) a0)->func_v27(0);
+    ((CEnvEffectPokemonTeleport *) a0)->func_v27(0);
 }
 
 void CEnvEffectPokemonTeleport::func_v8(u32 a1) {
@@ -722,7 +716,7 @@ void CEnvEffectPokemonTeleport::func_v29() {
             }
             break;
         case 3:
-            ((s32(*)(...)) func_020305c4)(a0->mUnk_118, a0->mUnk_124);
+            func_020305c4((struct Unk020305c4 *) a0->mUnk_118, (struct Unk020305c4B *) a0->mUnk_124);
             func_02030ad0((struct Unk02030ad0 *) a0->mUnk_108, (struct Unk02030ad0B *) a0->mUnk_164, 1);
             a0->mUnk_f0 = 4;
             break;
@@ -821,14 +815,14 @@ void CEnvEffectPokemonTeleport::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
 
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
-        *(volatile s32 *) 0x4000440 = 3;
+        G3_MtxMode(3);
         v2 = 0;
-        *(volatile s32 *) 0x4000454 = v2;
-        *(volatile s32 *) 0x4000440 = 1;
+        reg_G3_MTX_IDENTITY = v2;
+        G3_MtxMode(1);
         v3 = a0->mUnk_19c;
         v4 = a0->mUnk_198;
         while (v2 < 2) {
-            *(volatile s32 *) 0x4000444 = 0;
+            G3_PushMtx();
             a0->mUnk_bc = v4->mUnk_0c;
             a0->mUnk_c0 = v3->mUnk_58;
             func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) a0->mUnk_a8);
@@ -845,29 +839,23 @@ void CEnvEffectPokemonTeleport::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
             v9 = a0->mUnk_134;
             v10 = (s32) (((s64) v8 * v9 + 0x800) >> 12) >> 0xc;
             v11 = a0->mUnk_8c;
-            *(volatile s32 *) 0x4000470 = a0->mUnk_88;
-            *(volatile s32 *) 0x4000470 = v11;
-            *(volatile s32 *) 0x4000470 = 0;
+            G3_Translate(a0->mUnk_88, v11, 0);
             if (v3->mUnk_0c == 1) {
                 v12 = v3->mUnk_10 >> 4 << 1;
                 G3_RotZ(((s16 *) &FX_SinCosTable_)[v12], ((s16 *) &FX_SinCosTable_)[v12 + 1]);
             }
-            *(volatile s32 *) 0x4000470 = -v7;
-            *(volatile s32 *) 0x4000470 = -v10;
-            *(volatile s32 *) 0x4000470 = 0;
+            G3_Translate(-v7, -v10, 0);
             v13 = a0->mUnk_134;
-            *(volatile s32 *) 0x400046c = a0->mUnk_130;
-            *(volatile s32 *) 0x400046c = v13;
-            *(volatile s32 *) 0x400046c = 0x1000;
+            G3_Scale(a0->mUnk_130, v13, 0x1000);
             MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-            *(volatile s32 *) 0x4000448 = 1;
+            G3_PopMtx(1);
             v3++;
             v4++;
             v2++;
         }
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        G3_MtxMode(3);
+        G3_Identity();
+        G3_MtxMode(1);
     }
     v14 = v1;
     if (!v14) {

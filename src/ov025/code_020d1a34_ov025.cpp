@@ -67,7 +67,7 @@ static inline s32 len_(const Unk020031ac v) {
     return func_02003108(v.mUnk_00, v.mUnk_04);
 }
 void func_ov025_020d1ad0(struct Unkov025_020d1ad0Y *a0) {
-    Unk020031ac pos = *(Unk020031ac *) (((UnkVirtuals *) a0)->func_v11());
+    Unk020031ac pos = *((CActor *) a0)->func_v11();
     Unk020031ac d;
     d.mUnk_00 = a0->mUnk_1e4 - pos.mUnk_00;
     d.mUnk_04 = a0->mUnk_1e8 - pos.mUnk_04;
@@ -79,7 +79,7 @@ void func_ov025_020d1ad0(struct Unkov025_020d1ad0Y *a0) {
         pos.mUnk_00 += (s32) (((s64) a0->mUnk_1dc * ((s16 *) &FX_SinCosTable_)[v8 + 1] + 0x800) >> 12);
         pos.mUnk_04 += (s32) (((s64) a0->mUnk_1dc * ((s16 *) &FX_SinCosTable_)[v8] + 0x800) >> 12);
     }
-    ((UnkVirtuals *) a0)->func_v10(&pos);
+    ((CActor *) a0)->func_v10(&pos);
 }
 
 class UnkStruct_02065970;
@@ -126,11 +126,11 @@ void func_ov025_020d1bf4(struct Unkov025_020d1bf4 *a0, struct Unkov025_020d1bf4B
     s32 v2;
     s32 v3;
 
-    v1 = (Unkov025_020d1bf4Z *) (((UnkVirtuals *) a0)->func_v11());
+    v1 = (Unkov025_020d1bf4Z *) (((CActor *) a0)->func_v11());
     v2 = a1->mUnk_00 - v1->mUnk_00;
     v3 = a1->mUnk_04 - v1->mUnk_04;
-    a0->mUnk_1f0 = *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11()) + (v2 >> 1);
-    a0->mUnk_1f4 = *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4) + (v3 >> 1);
+    a0->mUnk_1f0 = ((CActor *) a0)->func_v11()->mUnk_00 + (v2 >> 1);
+    a0->mUnk_1f4 = ((CActor *) a0)->func_v11()->mUnk_04 + (v3 >> 1);
     a0->mUnk_5d8 = -func_02003108(v2, v3) >> 1;
     a0->mUnk_5dc = -a2;
     a0->mUnk_1f8 = a1->mUnk_00;
@@ -140,46 +140,17 @@ void func_ov025_020d1bf4(struct Unkov025_020d1bf4 *a0, struct Unkov025_020d1bf4B
     a0->mUnk_1d4 = 7;
 }
 
-struct Unkov025_020d1cac {
-    /* 000 */ struct Unkov025_020d1cacC *mUnk_00;
-    /* 004 */ u8 pad_04[0xac];
-    /* 0b0 */ u8 mUnk_b0[0x124];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x4];
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 pad_1e0[0x4];
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-};
-
-struct Unkov025_020d1cacB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov025_020d1cacC {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov025_020d1cacZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CDoubleScreenObject::func_v12(struct Unk020031ac *a1, s32 a2) {
-    struct Unkov025_020d1cac *a0 = (struct Unkov025_020d1cac *) this;
-    struct Unkov025_020d1cacB *p1 = (struct Unkov025_020d1cacB *) a1;
-    struct Unkov025_020d1cacZ *v1;
+    Unk020031ac *v1;
     s32 v2;
 
-    a0->mUnk_1e4 = p1->mUnk_00;
-    a0->mUnk_1e8 = p1->mUnk_04;
-    v1 = (Unkov025_020d1cacZ *) (((UnkVirtuals *) a0)->func_v11());
-    v2 = FX_Atan2Idx(p1->mUnk_04 - v1->mUnk_04, p1->mUnk_00 - v1->mUnk_00);
-    a0->mUnk_1dc = a2;
-    func_02013a88(a0->mUnk_b0, v2, a2);
-    a0->mUnk_1d4 = 9;
+    mUnk_1e4 = a1->mUnk_00;
+    mUnk_1e8 = a1->mUnk_04;
+    v1 = func_v11();
+    v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
+    mUnk_1dc = a2;
+    func_02013a88(&mUnk_b0, v2, a2);
+    mUnk_1d4 = 9;
 }
 
 struct Unkov025_020d1d0cZ {
@@ -328,7 +299,7 @@ void func_ov025_020d1f4c(struct Unkov025_020d1f4c *a0, s32 a1) {
     s32 v1;
 
     v1 = a0->mUnk_124;
-    ((UnkVirtuals *) a0)->func_v5(a1, 0);
+    ((CActor *) a0)->func_v5(a1, 0);
     func_02010968(a0, v1);
     a0->mUnk_b0 = 6;
     a0->mUnk_ec = 0;
@@ -462,21 +433,20 @@ void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {
                              (s32) v2->mUnk_02);
     switch (a1) {
         case 1:
-            *(vu16 *) 0x400000a =
-                (*(vu16 *) 0x400000a & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x200 | (a0->mUnk_b0 << 2) | 0x2000;
+            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x200 | (a0->mUnk_b0 << 2) | 0x2000;
             break;
         case 2:
-            *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x400 | (a0->mUnk_b0 << 2);
+            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x400 | (a0->mUnk_b0 << 2);
             break;
         case 3:
-            *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x600 | (a0->mUnk_b0 << 2);
+            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x600 | (a0->mUnk_b0 << 2);
             break;
         case 0x13:
-            *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) |
-                                  (func_ov025_020d24b4((s32) a0, (struct Unkov025_020d24b4Y *) data_ov025_020d264c,
-                                                       (s32) v2->mUnk_00, (s32) v2->mUnk_02)
-                                   << 0xe) |
-                                  0x600 | (a0->mUnk_b0 << 2);
+            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) |
+                            (func_ov025_020d24b4((s32) a0, (struct Unkov025_020d24b4Y *) data_ov025_020d264c,
+                                                 (s32) v2->mUnk_00, (s32) v2->mUnk_02)
+                             << 0xe) |
+                            0x600 | (a0->mUnk_b0 << 2);
             break;
     }
     a0->mUnk_b0 = a0->mUnk_b0 + (func_0200d2f8((struct Unk0200ac1c *) &b0.mUnk_04) + 0x3fff >> 0xe);
@@ -492,8 +462,8 @@ void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    t5 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8 | (1 << a1);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | t5 << 8;
+    t5 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8 | (1 << a1);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | t5 << 8;
 }
 
 void func_ov025_020d2454(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {
@@ -564,10 +534,10 @@ Unkov025_020d25f8::~Unkov025_020d25f8() {
 typedef s32 (*FN)(...);
 
 void func_ov025_020d253c(s32 a0, s32 a1) {
-    FN **v1;
+    CBinaryFileLoadManage *v1;
 
-    v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
-    ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
+    v1 = *(CBinaryFileLoadManage **) &data_020aa2d4;
+    v1->func_v0((void *) a0, a1, 0, 0);
 }
 
 void func_ov025_020d2570(struct Unkov025_020d25f8 *a0) {

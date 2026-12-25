@@ -1412,7 +1412,8 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
 
-    /* 10 */ u8 pad_10[0x8];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
 };
 
 class CDownloadMissionEndScene : public CScene {

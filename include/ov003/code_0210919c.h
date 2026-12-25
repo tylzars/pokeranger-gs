@@ -46,7 +46,7 @@ public:
 struct Unkov003_02109744V {
     /* 0000 */ s32 pad_00[831];
     /* 0cfc */ u8 mUnk_cfc[0xf8];
-    /* 0df4 */ struct Unkov003_02112b94Z mUnk_df4;
+    /* 0df4 */ CSkyUpper mUnk_df4;
     /* 0e08 */ s32 pad_e08[15];
     /* 0e44 */ s32 mUnk_e44;
     /* 0e48 */ s32 pad_e48[1370];

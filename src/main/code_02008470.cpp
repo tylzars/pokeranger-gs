@@ -10,7 +10,6 @@
 #include "main/code_0200ce30.h"
 #include "code_02076ecc.h"
 #include "array_delete.h"
-#include "unk_virtuals.h"
 #include "code_0206ab68.h"
 #include "main/code_020023ac.h"
 #include "main/code_0200148c.h"
@@ -115,19 +114,20 @@ s32 func_0200859c(struct Unk0200859c *a0) {
 extern u8 data_020a2120[];
 
 s32 func_02008600(s32 a0) {
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     s32 v3;
     s32 ks;
 
-    *(s32 *) ((u8 *) a0 + 0x74) += 1;
-    v3 = func_02008c90((struct Unk02008c84 *) a0, *(u8 *) ((u8 *) (*(s32 *) ((u8 *) a0 + 0x74))) & 0xf);
-    *(s32 *) ((u8 *) a0 + 0x74) += 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = (*(s32 *) ((u8 *) a0 + 0x74)) + 1;
+    s->mUnk_74++;
+    v3 = func_02008c90((struct Unk02008c84 *) a0, *s->mUnk_74 & 0xf);
+    s->mUnk_74++;
+    s->mUnk_74++;
     OS_SPrintf((char *) ((s32) a0 + 0x80), (const char *) data_020a2120, v3);
-    *(s32 *) ((u8 *) a0 + 0x78) = *(s32 *) ((u8 *) a0 + 0x74);
+    s->mUnk_78 = s->mUnk_74;
     ks = (s32) a0;
     ks += 0x80;
-    *(s32 *) ((u8 *) a0 + 0x74) = ks;
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74 = (u8 *) ks;
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -523,16 +523,12 @@ Unk020aa714::Unk020aa714() : mUnk_38(0) {}
 
 Unk020aa714::~Unk020aa714() {}
 
-typedef s32 (*FN)(...);
-
 void func_02008dd8(struct Unk020aa714 *a0, s32 a1, s32 a2) {
     s32 v1;
-    FN **v2;
 
     v1 = func_02001154();
     func_0200113c(0);
-    v2 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
-    ((UnkVirtuals *) v2)->func_v0((s32) a0 + a1 * 0x1c, a2, 0, 0);
+    data_020aa2d4->func_v0((void *) ((s32) a0 + a1 * 0x1c), a2, 0, 0);
     func_0200113c(v1);
 }
 
@@ -610,13 +606,13 @@ s32 func_02008fb8(s32 a0, s32 a1) {
     s32 v3;
     s32 v1;
 
-    v1 = *(s32 *) ((u8 *) a0);
+    v1 = ((s32 *) a0)[0];
     v2 = 0;
     if (v1 > 0) {
-        v3 = *(s32 *) ((u8 *) a0 + 4);
+        v3 = ((s32 *) a0)[1];
         v4 = v3;
         do {
-            if (a1 == *(s32 *) ((u8 *) v4)) {
+            if (a1 == *(s32 *) v4) {
                 return v3 + v2 * 0x24 + 0x1c;
             }
             v2++;

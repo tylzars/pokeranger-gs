@@ -487,26 +487,26 @@ s32 func_ov002_020ee93c(struct Unkov002_020ee93cZ *a0, struct Unkov002_020ee93cW
     if (v1 == 1) {
         v2 = a1->mUnk_1f18;
         if (v2 == 0) {
-            if ((*(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x7f4) == 0 ||
-                 *(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x7f4) == 1 ||
-                 *(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x7f4) == 2) &&
-                (*(s8 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x83c) < 0 ||
-                 *(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x870) == 0)) {
+            if ((((CFieldContext *) a1)->func_v11(-1)->mUnk_7f4 == 0 ||
+                 ((CFieldContext *) a1)->func_v11(-1)->mUnk_7f4 == 1 ||
+                 ((CFieldContext *) a1)->func_v11(-1)->mUnk_7f4 == 2) &&
+                (((CFieldContext *) a1)->func_v11(-1)->mUnk_83c < 0 ||
+                 ((CFieldContext *) a1)->func_v11(-1)->mUnk_870 == 0)) {
                 if (a0->mUnk_878 == 0) {
                     if (a0->mUnk_858 == 0) {
                         func_ov002_020da430((struct Unkov002_020da430V *) a1);
-                        func_0205c4b0((Unk020bd32c *) ((u8 *) &data_020bd32c), 0, (s16) a0->mUnk_870);
+                        func_0205c4b0(&data_020bd32c, 0, (s16) a0->mUnk_870);
                         a1->mUnk_1f48->mUnk_18 = 1;
                         func_ov002_021068a8((CFieldUpper *) a1->mUnk_1f48, 2, 1, 1, 0);
                         func_ov002_020f7764((struct Unkov002_020f7764Z *) a0, 0x3f0, 0xb4);
                         data_020b617c.func_0202208c(4);
                     }
                 } else {
-                    v3 = (s32) func_02021700((struct Unk02021700 *) ((*(s32 *) &data_ov002_021260e0) + 0x2030));
+                    v3 = (s32) func_02021700((struct Unk02021700 *) &data_ov002_021260e0->mUnk_2030);
                     if (v3 != 0) {
                         a0->mUnk_880 = (a0->mUnk_880 - 1);
                         *a0->mUnk_880 = a0->mUnk_08;
-                        OS_SPrintf((char *) sp4, (const char *) ((u8 *) &data_ov002_02121e80), a0->mUnk_878);
+                        OS_SPrintf((char *) sp4, (const char *) &data_ov002_02121e80, a0->mUnk_878);
                         func_02066e08((u8 *) a0->mUnk_87c, (struct Unk02021700B *) v3, (void *) sp4, 1);
                     }
                 }
@@ -600,8 +600,8 @@ static inline void func_ov002_020eeb10_inline1(struct func_ov002_020eeb10_M *m, 
 static inline void func_ov002_020eeb10_inline2(void *a0, struct func_ov002_020eeb10_R *r, s32 dx, s32 dy) {
     s32 h = r->v[3];
     s32 w = r->v[2];
-    s32 y = ((struct func_ov002_020eeb10_R *) ((UnkVirtuals *) a0)->func_v11())->v[1] + (dy << 0xc);
-    s32 x = ((struct func_ov002_020eeb10_R *) ((UnkVirtuals *) a0)->func_v11())->v[0] + (dx << 0xc);
+    s32 y = ((struct func_ov002_020eeb10_R *) ((CActor *) a0)->func_v11())->v[1] + (dy << 0xc);
+    s32 x = ((struct func_ov002_020eeb10_R *) ((CActor *) a0)->func_v11())->v[0] + (dx << 0xc);
     r->v[0] = x - (w >> 1);
     r->v[1] = y - (h >> 1);
     r->v[2] = w;
@@ -902,6 +902,5 @@ void CFieldTargetObjectSwitchOnce::func_v50(void *a1, s32 a2, s32 a3) {
 }
 
 void CFieldTargetObjectSwitchOnce::func_v49(void *a1, s32 a2) {
-    s32 p1 = (s32) a1;
-    func_ov002_020ef150((struct Unkov002_020ef150C **) (s32) this, (struct Unkov002_020ef150B *) p1);
+    func_ov002_020ef150((struct Unkov002_020ef150C **) this, (struct Unkov002_020ef150B *) a1);
 }

@@ -273,10 +273,10 @@ void func_ov003_020d6c44(struct Unkov003_020d6c44W *a0) {
             if (!v10 || v12 != v10->mUnk_10) {
                 v14 = (struct Unkov003_020d6c44X *) ((u8 *) a0 + (v7 << 2) + 0x2440);
                 func_0200b0dc(v10, v12);
-                ((s32(*)(...)) func_0200b0dc)(*(s32 *) ((u8 *) v14 + 0x10) + 0x1c, v13 + 0xc00);
+                func_0200b0dc((void *) (*(s32 *) ((u8 *) v14 + 0x10) + 0x1c), v13 + 0xc00);
                 func_0200abfc(*(s32 *) ((u8 *) v14 + 0x10));
-                ((s32(*)(...)) func_0200b0dc)(*(s32 *) ((u8 *) v14 + 0x10) + 0x38, v11 + 0xe00);
-                ((s32(*)(...)) func_020176a4)(a0->mUnk_08, 1, v7 + 0x27);
+                func_0200b0dc((void *) (*(s32 *) ((u8 *) v14 + 0x10) + 0x38), v11 + 0xe00);
+                func_020176a4((struct Unk020176a4Y *) a0->mUnk_08, 1, v7 + 0x27);
             }
         }
         v7++;

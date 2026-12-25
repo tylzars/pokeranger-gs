@@ -48,23 +48,23 @@ struct Unkov003_020d3254Z {
     /* 00 */ s32 mUnk_00[4];
 };
 
-void func_ov003_020d3254(s32 a0) {
+void func_ov003_020d3254(CCaptureContext *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = *(u16 *) ((u8 *) a0 + 0x5c);
+    v1 = a0->mUnk_5c;
     if (v1 == 0) {
-        ((CCaptureBG *) ((s32) ((u8 *) &data_020b7b38)))->func_02041eb4(0, 0);
+        data_020b7b38.func_02041eb4(0, 0);
         return;
     }
     s32 sp0[4] = {-4096, 0, 4096, 0};
     v2 = (s32) sp0;
     v3 = *(s32 *) ((u8 *) v2 + ((v1 & 3) << 2));
-    v4 = *(s32 *) ((u8 *) a0 + 0x58);
-    ((CCaptureBG *) ((s32) ((u8 *) &data_020b7b38)))->func_02041eb4(0, (s32) (((s64) v3 * v4 + 0x800) >> 12));
-    (*(u16 *) ((u8 *) a0 + 0x5c))--;
+    v4 = a0->mUnk_58;
+    data_020b7b38.func_02041eb4(0, (s32) (((s64) v3 * v4 + 0x800) >> 12));
+    a0->mUnk_5c--;
 }
 
 void CCaptureContext::func_v6() {
@@ -402,7 +402,7 @@ void CCaptureContext::func_v7() {
     }
     func_0200eb58((struct Unk0200eb58X *) ((struct Unkov003_0211e4dc_19 *) &data_ov003_0211e4dc));
     v2 = 0;
-    v3 = (*(struct Unkov003_0211e224_19 *) &data_ov003_0211e224).mUnk_0c;
+    v3 = ((struct Unkov003_0211e224_19 *) &data_ov003_0211e224)->mUnk_0c;
     while (TRUE) {
         v4 = v3->mUnk_00[v2];
         if (!v4 || v4->mUnk_159 != 1) {
@@ -1240,7 +1240,7 @@ void CCaptureContext::func_v8() {
                 ((CCaptureBG *) &a0->mUnk_cc)->func_02041d28();
             }
             func_ov003_020e4948(
-                (struct Unkov003_0211e230_32 *) (*(struct Unkov003_0211e224_19 *) &data_ov003_0211e224).mUnk_0c);
+                (struct Unkov003_0211e230_32 *) ((struct Unkov003_0211e224_19 *) &data_ov003_0211e224)->mUnk_0c);
             v3 = (Unkov003_0211e22c_13 *) ((*(struct Unkov003_0211e224_19 *) &data_ov003_0211e224).mUnk_08);
             v3->mUnk_00->mUnk_1c(v3);
             func_ov003_020f83a8((*(struct Unkov003_0211e224_19 *) &data_ov003_0211e224).mUnk_04);
@@ -1668,7 +1668,7 @@ s32 func_ov003_020d3ca4(struct Unkov003_020d2284 *a0) {
         return 0;
     }
     v1 = 0;
-    v2 = (*(struct Unkov003_020d3ca4X *) &data_ov003_0211e224).mUnk_0c;
+    v2 = (s32 *) data_ov003_0211e224.mUnk_0c;
     for (;;) {
         v3 = v2[v1];
         if (!(v3 == 0 || *(u8 *) ((u8 *) v3 + 0x159) != 1)) {

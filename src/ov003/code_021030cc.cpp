@@ -771,7 +771,7 @@ s32 func_ov003_02103694(struct Unkov003_02103694Z *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov003_0210227c(a0->mUnk_00);
     if (v2 != 0) {
-        func_ov003_02111268(v2, v1);
+        func_ov003_02111268((CSkyEnemyObject *) v2, v1);
     }
     return 0;
 }

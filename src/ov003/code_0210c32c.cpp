@@ -16,7 +16,6 @@
 #include "ov003/code_0210dc60.h"
 #include "main/code_02003060.h"
 #include "ov003/code_021106e4.h"
-#include "unk_virtuals.h"
 #include "ov003/code_0210046c.h"
 #include "ov003/code_02109db8.h"
 
@@ -125,10 +124,10 @@ void func_ov003_0210c3ec(struct Unkov003_0210c3ecY *a0) {
     struct Unkov003_0210c3ecW *v2;
 
     v1 = a0->mUnk_258;
-    v2 = (*(struct Unkov003_0210c3ecW **) &data_ov003_02123148);
+    v2 = (struct Unkov003_0210c3ecW *) data_ov003_02123148;
     switch (v1) {
         case 1:
-            ((s32(*)(...)) func_ov003_02101c74)(v2);
+            func_ov003_02101c74((CStaffrollContext *) v2);
             func_ov003_0210c91c((struct Unkov003_0210c91cZ *) a0);
             ((CSkyPlayer *) a0)->func_ov003_0210ccd8();
             ((CSkyPlayer *) a0)->func_ov003_0210c5ac();
@@ -136,7 +135,7 @@ void func_ov003_0210c3ec(struct Unkov003_0210c3ecY *a0) {
         case 6:
             a0->mUnk_258 = 7;
         case 7:
-            ((s32(*)(...)) func_ov003_0210c91c)(a0);
+            func_ov003_0210c91c((struct Unkov003_0210c91cZ *) a0);
             ((CSkyPlayer *) a0)->func_ov003_0210ccd8();
             ((CSkyPlayer *) a0)->func_ov003_0210c5ac();
             break;
@@ -174,7 +173,7 @@ void func_ov003_0210c3ec(struct Unkov003_0210c3ecY *a0) {
         case 3:
         case 4:
         default:
-            ((s32(*)(...)) func_ov003_02101ce0)(v2);
+            func_ov003_02101ce0((CStaffrollContext *) v2);
             break;
     }
     func_ov003_0210c534((CSkyPlayer *) a0);
@@ -957,7 +956,7 @@ void func_ov003_0210caf0(struct Unkov003_0210caf0_2 *a0) {
     func_ov003_02110dac((struct Unkov003_0210a16c *) v1, 0, 0x14);
     func_ov003_02110ce8((struct Unkov003_0210a16c *) v1, 0, 0x14);
     a0->mUnk_28c = a0->mUnk_280;
-    a0->mUnk_290 = *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4);
+    a0->mUnk_290 = ((CActor *) a0)->func_v11()->mUnk_04;
     a0->mUnk_294 = a0->mUnk_288;
     a0->mUnk_298 = v1->mUnk_1dc.mUnk_00;
     a0->mUnk_29c = v1->mUnk_1dc.mUnk_04;
@@ -965,7 +964,7 @@ void func_ov003_0210caf0(struct Unkov003_0210caf0_2 *a0) {
     a0->mUnk_2a8 = 0x14;
     a0->mUnk_2a4 = 0;
     a0->mUnk_258 = 5;
-    v2 = (*(struct Unkov003_02123148_8 *) &data_ov003_02123148).mUnk_00;
+    v2 = (struct Unkov003_02100a38_6 *) data_ov003_02123148;
     v2->mUnk_222c = v2->mUnk_222c & -0x80000001;
 }
 
@@ -1020,7 +1019,7 @@ s32 func_ov003_0210cbb4(struct Unkov003_0210cbb4W *a0) {
 
     v1 = a0->mUnk_2bc;
     v2 = v1->mUnk_f4 + v1->mUnk_f8;
-    v4 = *(s32 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11() + 4);
+    v4 = ((CActor *) v1)->func_v11()->mUnk_04;
     v3 = a0->mUnk_2a4 + 1;
     a0->mUnk_2a4 = v3;
     v5 = a0->mUnk_2a8;
@@ -1033,12 +1032,12 @@ s32 func_ov003_0210cbb4(struct Unkov003_0210cbb4W *a0) {
         v10 = a0->mUnk_2a8;
         v6 = v8 + v9 * (v6 - v8) / v10;
         a0->mUnk_288 = a0->mUnk_294 + v9 * (a0->mUnk_2a0 - a0->mUnk_294) / v10;
-        ((UnkVirtuals *) a0)->func_v9(*(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11()), v6);
+        ((CActor *) a0)->func_v9(((CActor *) a0)->func_v11()->mUnk_00, v6);
     } else {
         a0->mUnk_280 = a0->mUnk_298;
         a0->mUnk_288 = a0->mUnk_2a0;
     }
-    ((UnkVirtuals *) a0)->func_v9(*(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11()), v6);
+    ((CActor *) a0)->func_v9(((CActor *) a0)->func_v11()->mUnk_00, v6);
     return a0->mUnk_2a4 >= a0->mUnk_2a8 + 0x14;
 }
 
@@ -1114,16 +1113,8 @@ void CSkyPlayer::func_ov003_0210ce88() {
     func_ov003_0210a6ac((struct Unkov003_0210a16c_2 *) this, 0, 0);
 }
 
-struct Unkov003_0210cf10Z {
-    /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ s32 pad_28[1];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
 struct Unkov003_0210cf10Y {
-    /* 000 */ struct Unkov003_0210cf10Z *mUnk_00;
-    /* 004 */ s32 pad_04[151];
+    /* 000 */ s32 pad_00[152];
     /* 260 */ u16 mUnk_260;
 };
 
@@ -1133,10 +1124,10 @@ struct Unkov003_0210cf10X {
 };
 
 void func_ov003_0210cf10(struct Unkov003_0210cf10Y *a0, s32 a1) {
-    struct Unkov003_0210cf10X *v1;
+    Unk020031ac *v1;
     struct Unkov003_0210cf10X pos __attribute__((aligned(4)));
 
-    v1 = (Unkov003_0210cf10X *) (((UnkVirtuals *) a0)->func_v11());
+    v1 = ((CActor *) a0)->func_v11();
     s32 idx = (a0->mUnk_260 >> 4) << 1;
     s32 x = v1->mUnk_00;
     s32 y = v1->mUnk_04;
@@ -1154,5 +1145,5 @@ void func_ov003_0210cf10(struct Unkov003_0210cf10Y *a0, s32 a1) {
     } else if (pos.mUnk_04 < 0x20000) {
         pos.mUnk_04 = 0x20000;
     }
-    ((UnkVirtuals *) a0)->func_v9(pos.mUnk_00, pos.mUnk_04);
+    ((CActor *) a0)->func_v9(pos.mUnk_00, pos.mUnk_04);
 }

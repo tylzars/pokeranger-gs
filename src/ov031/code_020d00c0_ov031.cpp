@@ -1,4 +1,6 @@
+#include "registers.h"
 #include "ov031/code_020d00c0_ov031.h"
+#include "g3_inlines.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02008470.h"
@@ -742,7 +744,6 @@ static inline void Set31_(struct Xy31_ *p, s32 a, s32 b) {
     p->y = b;
 }
 void CSaveBetweenChaptersScene::func_v10() {
-    s32 a0 = (s32) this;
     s32 v1;
     struct Unk0205f364_3 *v2;
     s32 v3;
@@ -751,7 +752,7 @@ void CSaveBetweenChaptersScene::func_v10() {
     s32 v6;
     u8 sp0[32];
 
-    func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
+    func_0201c65c(&data_020b4da4, 1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
     data_020b617c.func_02021c8c();
@@ -792,11 +793,11 @@ void CSaveBetweenChaptersScene::func_v10() {
     func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_22 *) &data_020b61b0), 1);
     func_020224f0(((struct Unk020b61b0_22 *) &data_020b61b0), 0, 0, 1);
     func_020224f0(((struct Unk020b61b0_22 *) &data_020b61b0), 1, 0, 1);
-    *(s32 *) ((u8 *) a0 + 0x10) = 0;
+    mUnk_10 = 0;
     if (v1 == 0x2a && func_0205c418(&data_020bd32c, 0) == 0) {
-        *(s32 *) ((u8 *) a0 + 0x14) = 0x25;
+        mUnk_14 = 0x25;
     } else {
-        *(s32 *) ((u8 *) a0 + 0x14) = 1;
+        mUnk_14 = 1;
     }
 }
 
@@ -811,12 +812,12 @@ void CSaveBetweenChaptersScene::func_v9() {
     func_02073708(0x10);
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x400;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1200;
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     *(volatile s32 *) 0x4000580 = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_02009db0(((s32 *) &data_020aa7a0));
     func_020094f8(1, 1);
     func_02009e34((struct Unk02009e34 *) sp20);
@@ -828,7 +829,7 @@ void CSaveBetweenChaptersScene::func_v9() {
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
     func_02009e6c((struct Unk02009e34 *) sp20, &sp4);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
     func_02009e60(sp20);
 }
 
@@ -844,22 +845,21 @@ struct Unkov031_020d04ec {
 };
 
 s32 CSaveBetweenChaptersScene::func_v2() {
-    struct Unkov031_020d04ec *a0 = (struct Unkov031_020d04ec *) this;
     s32 v1;
 
-    func_0201d5b4(((u8 *) &data_020b4da4));
-    v1 = a0->mUnk_10;
+    data_020b4da4.func_0201d5b4();
+    v1 = mUnk_10;
     switch (v1) {
         case 0:
             if (func_02022800((u16 *) (struct Unk020b6208_5 *) func_020227d8()) == 0) {
-                ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_22 *) &data_020b61b0), 0, 0x1e, 1);
-                ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_22 *) &data_020b61b0), 1, 0x1e, 1);
-                a0->mUnk_10 = 1;
+                data_020b61b0.func_02022538(0, 0x1e, 1);
+                data_020b61b0.func_02022538(1, 0x1e, 1);
+                mUnk_10 = 1;
             }
             break;
         case 1:
-            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_22 *) &data_020b61b0), 0) == 0) {
-                return a0->mUnk_14;
+            if (data_020b61b0.func_02022664(0) == 0) {
+                return mUnk_14;
             }
             break;
     }

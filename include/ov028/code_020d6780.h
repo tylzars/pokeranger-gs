@@ -54,7 +54,8 @@ struct Unkov028_020d7404B {
     /* 04 */ s32 mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x4];
+    /* 0c */ s16 mUnk_0c;
+    /* 0e */ s16 mUnk_0e;
     /* 10 */ struct Unkov028_020d7404B *mUnk_10;
     /* 14 */ s32 mUnk_14;
 };

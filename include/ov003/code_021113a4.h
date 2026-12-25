@@ -27,6 +27,17 @@ struct Unkov003_0211159cZ;
 struct Unkov003_021118c8Z;
 struct Vec3;
 
+struct UnkStruct_02112084 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+};
+
 class CSkyShotObjectManage : public CActorManage {
 public:
     CSkyShotObjectManage();
@@ -35,7 +46,7 @@ public:
     virtual s32 func_v8();
 
     /* 014 */ u8 pad_14[0x4];
-    /* 018 */ u8 mUnk_18[0x100];
+    /* 018 */ UnkStruct_02112084 mUnk_18[8];
     /* 118 */ s32 mUnk_118;
 };
 

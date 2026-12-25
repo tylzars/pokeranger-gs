@@ -5,7 +5,6 @@
 #include "main/code_02009e6c.h"
 #include "main/code_02060000.h"
 
-struct Unkov003_020d5ca0X;
 struct Unkov003_0211e524;
 struct Unkov003_020d5860;
 struct Unkov003_020d5830_2;
@@ -66,8 +65,8 @@ public:
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov003_020d5eb8A *mUnk_0c;
-    /* 10 */ struct Unkov003_020d5eb8A *mUnk_10;
+    /* 0c */ UnkStruct_02112d98 *mUnk_0c;
+    /* 10 */ s32 mUnk_10;
 };
 
 class CCaptureUpperClearScreen : public UnkStruct_02112d98 {
@@ -172,11 +171,11 @@ struct Unkov003_0211acbc {
 };
 
 void func_ov003_020d5c00(struct Unkov003_0211e524 *a0, s32 a1);
-s32 func_ov003_020d56f4(struct Unkov003_020d56f4X *a0, s32 a1);
+void func_ov003_020d56f4(struct Unkov003_020d56f4X *a0, s32 a1);
 void func_ov003_020d5c54(struct Unkov003_020d5c54 *a0, s32 a1);
 u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3);
 struct Unkov003_020d5610;
 void func_ov003_020d5610(struct Unkov003_020d5610 *a0);
 void func_ov003_020d5830(struct Unkov003_020d5830_2 *a0);
 void func_ov003_020d5860(struct Unkov003_020d5860 *a0, s32 a1);
-void func_ov003_020d5ca0(struct Unkov003_020d5ca0X *a0);
+void func_ov003_020d5ca0(CCaptureUpper *a0);

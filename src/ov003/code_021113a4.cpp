@@ -870,7 +870,7 @@ void CSkyEnemyObject::func_ov003_02111c24() {
     Unk020031ac p = *func_v11();
 
     p.mUnk_04 -= ((Unk0205f25c *) func_0205f25c(&data_020bd37c, mUnk_9c6))->mUnk_4b << 0xc;
-    func_ov003_02116774((struct Unkov003_02126550 *) &data_ov003_02126550, mUnk_9c6, -1, 0, 0, p);
+    func_ov003_02116774(&data_ov003_02126550, mUnk_9c6, -1, 0, 0, p);
 }
 
 CSkyEnemyObject::~CSkyEnemyObject() {}
@@ -1119,7 +1119,7 @@ struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Un
                                     (struct Unkov003_0211e4dc *) ((*(s32 *) &data_ov003_02123148) + 0xe08), v6->mUnk_08,
                                     -1, 5);
                 ((CActor *) v5)->func_v5(1, 0);
-                func_ov003_021125a0((struct Unkov003_021125a0 *) v5);
+                func_ov003_021125a0((CSkyShotObject *) v5);
                 v5->mUnk_1e8 = v5->mUnk_1e8 | 0x80;
                 v5->mUnk_1f4 = v6->mUnk_10;
                 v5->mUnk_258 = v6->mUnk_14;

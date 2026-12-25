@@ -378,7 +378,7 @@ void CWaterEnemyObject::func_ov023_020d3bcc() {
     Unk020031ac v1 = *func_v11();
 
     mUnk_71c += mUnk_71e;
-    v1.mUnk_00 = mUnk_204 + MUL_FIXED12_ROUNDED(mUnk_714, FX_SinCosTable_[(mUnk_71c >> 4) * 2]);
+    v1.mUnk_00 = mUnk_204.mUnk_00 + MUL_FIXED12_ROUNDED(mUnk_714, FX_SinCosTable_[(mUnk_71c >> 4) * 2]);
     v1.mUnk_04 += mUnk_1f0;
     mUnk_b0.func_ov025_020d1a34_inline(&v1);
 }

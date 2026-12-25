@@ -637,7 +637,7 @@ void CCaptureContext::func_v2(s32 a1) {
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e46c, 8);
     ((CCaptureContext *) this)->func_ov003_020d1d38();
     func_v11();
-    func_02002960((*(struct Unk020aa2d4_10 **) &data_020aa2d4), 1, data_ov003_0211aa88, 0xbb, data_ov003_0211a870);
+    func_02002960((struct Unk020aa2d4_10 *) data_020aa2d4, 1, data_ov003_0211aa88, 0xbb, data_ov003_0211a870);
 }
 
 void CCaptureContext::func_ov003_020d1d38() {

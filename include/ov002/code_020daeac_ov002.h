@@ -44,7 +44,7 @@ public:
     virtual void func_v4(CFieldContext *a1);
     virtual void func_v5(CFieldContext *a1, s32 a2);
 
-    /* 4 */ struct Unkov002_02115a64B *mUnk_04;
+    /* 4 */ class UnkStruct_0210132c *mUnk_04;
 };
 
 class CFieldNormalState : public CFieldNormalStateBase {

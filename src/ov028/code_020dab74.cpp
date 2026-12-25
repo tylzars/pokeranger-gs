@@ -1,4 +1,5 @@
 #include "ov028/code_020dab74.h"
+#include "g3_inlines.h"
 #include "main/code_02000b98.h"
 #include "cache_flush_and_invalidate.h"
 #include "registers.h"
@@ -37,9 +38,7 @@ void CDemoWave::func_v5() {
 
 s32 CDemoWave::func_v2(s32 a1, struct Unk020291bcB *a2) {
     func_ov028_020d31b0(mUnk_0c);
-    *(volatile s32 *) 0x4000470 = -0x100;
-    *(volatile s32 *) 0x4000470 = -0x38;
-    *(volatile s32 *) 0x4000470 = -0x80;
+    G3_Translate(-0x100, -0x38, -0x80);
     return 1;
 }
 
@@ -66,51 +65,41 @@ struct Unkov028_020dabd8X {
 
 typedef s32 (*FN)(...);
 
-struct Unkov028_020dabd8W {
-    /* 000 */ u8 pad_00[0x18];
-    /* 018 */ s32 mUnk_18[17][33];
-    /* 8dc */ struct Unkov028_020dabd8X *mUnk_8dc;
-    /* 8e0 */ u8 pad_8e0[0x4];
-    /* 8e4 */ s32 mUnk_8e4;
-    /* 8e8 */ s32 mUnk_8e8;
-};
-
 static inline void func_ov028_020dabd8_st(s32 s, s32 t) {
-    *(volatile s32 *) 0x4000488 = (u16) (s16) (s >> 8) | ((u16) (s16) (t >> 8) << 16);
+    reg_G3_TEXCOORD = (u16) (s16) (s >> 8) | ((u16) (s16) (t >> 8) << 16);
 }
 
 static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
-    *(volatile s32 *) 0x400048c = (u16) x | ((u16) y << 16);
-    *(volatile s32 *) 0x400048c = (u16) z;
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
 }
 
 // non-matching: size, frame
 void CDemoWave::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     FN **p1 = (FN **) a1;
-    struct Unkov028_020dabd8W *p = (struct Unkov028_020dabd8W *) (s32) this;
-    struct Unkov028_020dabd8X *v1 = p->mUnk_8dc;
+    struct Unkov028_020dabd8X *v1 = mUnk_8dc;
     if (!v1) {
         return;
     }
     struct Unkov028_020dabd8Y *v2 = v1->mUnk_40;
-    *(volatile s32 *) 0x40004ac = (u32) ((u32) (v2->mUnk_04 << 0x10) >> 0xd) >> 4 - (v2->mUnk_00 == 2);
-    struct Unkov028_020dabd8Z *v4 = p->mUnk_8dc->mUnk_3c;
-    *(volatile s32 *) 0x40004a8 = (u16) v4->mUnk_0c & -0xe0000001 | (v4->mUnk_04 << 0x1a) | 0x40000000 |
-                                  (v4->mUnk_20 << 0x14) | (v4->mUnk_24 << 0x17) | 0x30000;
-    *(volatile s32 *) 0x40004a4 = 0x21f00c0;
-    *(volatile s32 *) 0x4000480 = 0x7fff;
-    s32 t = p->mUnk_8e8;
+    reg_G3_TEXPLTT_BASE = (u32) ((u32) (v2->mUnk_04 << 0x10) >> 0xd) >> 4 - (v2->mUnk_00 == 2);
+    struct Unkov028_020dabd8Z *v4 = mUnk_8dc->mUnk_3c;
+    reg_G3_TEXIMAGE_PARAM = (u16) v4->mUnk_0c & -0xe0000001 | (v4->mUnk_04 << 0x1a) | 0x40000000 |
+                            (v4->mUnk_20 << 0x14) | (v4->mUnk_24 << 0x17) | 0x30000;
+    reg_G3_POLYGON_ATTR = 0x21f00c0;
+    reg_G3_COLOR = 0x7fff;
+    s32 t = mUnk_8e8;
     for (s32 i = 0; i < 16; i++) {
-        *(volatile s32 *) 0x4000500 = 2;
-        s32 s = p->mUnk_8e4;
+        G3_Begin(2);
+        s32 s = mUnk_8e4;
         for (s32 j = 0; j <= 32; j++) {
             func_ov028_020dabd8_st(s, t);
-            func_ov028_020dabd8_vtx(j * 16, p->mUnk_18[i][j], i * 16);
+            func_ov028_020dabd8_vtx(j * 16, mUnk_18[i][j], i * 16);
             func_ov028_020dabd8_st(s, t + 0x10000);
-            func_ov028_020dabd8_vtx(j * 16, p->mUnk_18[i + 1][j], i * 16 + 16);
+            func_ov028_020dabd8_vtx(j * 16, mUnk_18[i + 1][j], i * 16 + 16);
             s += 0x10000;
         }
-        *(volatile s32 *) 0x4000504 = 0;
+        G3_End();
         t += 0x10000;
     }
     if (p1) {
@@ -223,9 +212,7 @@ void CDemoCloud::func_v5() {
 }
 
 static inline void func_ov028_020dafd4_inline(s32 x, s32 y, s32 z) {
-    *(volatile s32 *) 0x4000470 = x;
-    *(volatile s32 *) 0x4000470 = y;
-    *(volatile s32 *) 0x4000470 = z;
+    G3_Translate(x, y, z);
 }
 
 // non-matching: order
@@ -234,7 +221,7 @@ s32 CDemoCloud::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_MTX_RESTORE = 0;
     func_ov028_020dafd4_inline(0x80, 0x50, a1 + 1);
     G3_RotZ(SIN_OF_ANGLE(DEG_TO_ANGLE(340 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(340 << 12)));
     return 1;
@@ -267,12 +254,10 @@ static inline void func_ov028_020db01c_st(s16 s, s16 t) {
 
 // non-matching: sched
 void CDemoCloud::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    reg_G3_MTX_MODE = 3;
-    reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_TRANS = mUnk_10d4 << 4;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_TRANS = 0;
-    reg_G3_MTX_MODE = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_Translate(mUnk_10d4 << 4, 0, 0);
+    G3_MtxMode(1);
     struct Unkov028_020db01cX *v2 = (struct Unkov028_020db01cX *) mUnk_10d0;
     if (v2) {
         struct Unkov028_020db01cY *v3 = v2->mUnk_40;
@@ -284,19 +269,19 @@ void CDemoCloud::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         reg_G3_COLOR = 0x7fff;
         s32 u = 0;
         for (s32 i = 0; i < 16; i++, u += 0x8000) {
-            reg_G3_BEGIN_VTXS = 3;
+            G3_Begin(3);
             for (s32 j = 0; j <= 20; j++) {
                 func_ov028_020db01c_st(j * 0x100, i * 0x80);
                 func_ov028_020dabd8_vtx(mUnk_5a4[i][j], mUnk_b38[i][j], 0);
                 func_ov028_020db01c_st(j * 0x100, (u + 0x8000) >> 8);
                 func_ov028_020dabd8_vtx(mUnk_5a4[i + 1][j], mUnk_b38[i + 1][j], 0);
             }
-            reg_G3_END_VTXS = 0;
+            G3_End();
         }
     }
-    reg_G3_MTX_MODE = 3;
-    reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_MODE = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_MtxMode(1);
     if (a1) {
         ((UnkVirtuals *) a1)->func_v0();
     }
@@ -388,9 +373,9 @@ void func_ov028_020db290(struct Unkov028_020db270_3 *a0) {
                       (struct Unk0200e724Z *) (*(struct Unkov028_020dd700_3 *) &data_ov028_020dd700).mUnk_00->mUnk_17c,
                       0x257c, -1, 5, 0, 0, 0, 0, 0, 0),
                   0);
-    ((UnkVirtuals *) a0)->func_v6();
-    ((UnkVirtuals *) a0)->func_v5(1, 0);
-    ((UnkVirtuals *) a0)->func_v9(0x80000, 0x60000);
+    ((CActor *) a0)->func_v6();
+    ((CActor *) a0)->func_v5(1, 0);
+    ((CActor *) a0)->func_v9(0x80000, 0x60000);
 }
 
 void CDemoSky::func_v3() {

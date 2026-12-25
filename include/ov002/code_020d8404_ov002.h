@@ -57,7 +57,9 @@ public:
     virtual s32 func_v8();
 
     /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x10];
+    /* 18 */ u8 pad_18[0x8];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
 };
 
@@ -114,7 +116,9 @@ public:
     /* 070 */ u8 pad_70[0x4];
     /* 074 */ s32 mUnk_74;
     /* 078 */ struct Unk01ff8050B **mUnk_78;
-    /* 07c */ u8 pad_7c[0x250];
+    /* 07c */ u8 pad_7c[0x50];
+    /* 0cc */ s32 mUnk_cc;
+    /* 0d0 */ u8 pad_d0[0x1fc];
     /* 2cc */ s32 mUnk_2cc;
     /* 2d0 */ u8 pad_2d0[0xb8];
     /* 388 */ s32 mUnk_388;

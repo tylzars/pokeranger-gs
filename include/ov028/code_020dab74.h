@@ -15,16 +15,25 @@ struct Unkov028_020db270;
 struct Unkov028_020db37c;
 struct Vec3;
 
+struct Unkov028_020dabd8X;
+
 class CDemoWave : public CDrawable {
 public:
-    CDemoWave() {}
+    CDemoWave() : mUnk_8dc(0) {}
     virtual ~CDemoWave() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v4();
     virtual void func_v5();
 
-    /* c */ s32 mUnk_0c;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ s32 mUnk_10;
+    /* 014 */ s32 mUnk_14;
+    /* 018 */ s32 mUnk_18[0x11][0x21];
+    /* 8dc */ struct Unkov028_020dabd8X *mUnk_8dc;
+    /* 8e0 */ s32 mUnk_8e0;
+    /* 8e4 */ s32 mUnk_8e4;
+    /* 8e8 */ s32 mUnk_8e8;
 };
 
 class CDemoCloud : public CDrawable {
@@ -58,9 +67,6 @@ public:
 
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ CDemoWave mUnk_04;
-    /* 0014 */ u8 pad_14[0x8cc];
-    /* 08e0 */ s32 mUnk_8e0;
-    /* 08e4 */ u8 pad_8e4[0xc];
     /* 08f0 */ CDemoCloud mUnk_8f0;
     /* 19c8 */ CDemoSky mUnk_19c8;
 };

@@ -66,7 +66,7 @@ void CFieldTargetObject::func_v6() {
 }
 
 void CFieldNpc::func_v6() {
-    (*(s32 *) ((u8 *) this + 0x834)) = (*(s32 *) ((u8 *) this + 0x834)) | 2;
+    mUnk_834 |= 2;
     mUnk_04_0 = 1;
 }
 
@@ -1011,10 +1011,10 @@ void func_ov002_020d7ed8(struct Unkov002_020d7ed8Z **a0, s32 a1) {
     s32 v2;
     s32 v3;
 
-    func_ov002_020ec858((struct Unkov002_020ec858 *) ((u8 *) &data_ov002_021298b0));
-    func_ov002_020eccd4((struct Unkov002_020eccd4 *) ((u8 *) &data_ov002_021298dc));
+    func_ov002_020ec858((struct Unkov002_020ec858 *) &data_ov002_021298b0);
+    func_ov002_020eccd4((struct Unkov002_020eccd4 *) &data_ov002_021298dc);
     func_ov002_02105b6c((struct Unkov002_02105abc_42 *) (a0 + 2066));
-    ((UnkVirtuals *) a0)->func_v10();
+    ((CFieldContext *) a0)->func_v10();
     v1 = &data_020bd32c;
     v1->func_0205c668();
     for (v2 = 0; v2 < 4; v2++) {
@@ -1186,15 +1186,16 @@ void CFieldContext::func_v7(s32 a1, s32 a2, s32 a3) {
     struct Unkov002_020d8200Z *v1;
     s32 v2;
 
-    ((s32(*)(...)) func_ov002_020d7ed8)(((struct Unkov002_020d4140_4 *) this), a1);
-    v1 = (Unkov002_020d8200Z *) (((UnkVirtuals *) this)->func_v31());
+    func_ov002_020d7ed8((struct Unkov002_020d7ed8Z **) this, a1);
+    v1 = (Unkov002_020d8200Z *) (func_v31());
     MIi_CpuClearFast(0, v1, 0xac);
-    (*(*(FN **) &data_020b7954))(((FN **) &data_020b7954), a1, a2, v1);
+    CFieldMapDataManage *m = &data_020b7954;
+    m->func_v0(a1, a2, (struct Unk0203f4a8 *) v1);
     v2 = a1 << 0x10;
     v1->mUnk_48 = v2 | 0x20000000;
     v1->mUnk_4c = v2 | 0x30000000;
-    ((UnkVirtuals *) this)->func_v9(v1);
-    func_ov002_020d7fd4();
+    func_v9((struct Unk02022d24Y *) v1);
+    ((CFieldContext *) this)->func_ov002_020d7fd4();
 }
 
 struct Unkov002_020d828cZ {
@@ -1213,16 +1214,16 @@ void CFieldContext::func_v8(s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
     s32 v2;
 
     func_ov002_020d7ed8((struct Unkov002_020d7ed8Z **) a0, a1);
-    v1 = (Unkov002_020d828cZ *) (((UnkVirtuals *) a0)->func_v31());
+    v1 = (Unkov002_020d828cZ *) (((CFieldContext *) a0)->func_v31());
     MIi_CpuClearFast(0, v1, 0xac);
-    ((UnkVirtuals *) &data_020b7954)->func_v0(a1, -1, (struct Unk0203f4a8 *) v1);
+    data_020b7954.func_ov002_020d1cec_inline(a1, (struct Unk020d6408G *) v1);
     v1->mUnk_5a = a2;
     v1->mUnk_5c = a3;
     v2 = a1 << 0x10;
     v1->mUnk_5e = a4;
     v1->mUnk_48 = v2 | 0x20000000;
     v1->mUnk_4c = v2 | 0x30000000;
-    ((UnkVirtuals *) a0)->func_v9(v1);
+    ((CFieldContext *) a0)->func_v9((struct Unk02022d24Y *) v1);
     ((CFieldContext *) a0)->func_ov002_020d7fd4();
 }
 
@@ -1252,17 +1253,17 @@ void func_ov002_020d832c(struct Unkov002_020d4140_4 *a0, s32 a1) {
     struct Unkov002_020d832cZ *v2;
 
     v1 = (struct Unk0205f364_2 *) func_0205f364((void *) data_020bd3f4, a1);
-    ((s32(*)(...)) func_ov002_020d7ed8)(a0, v1->mUnk_00);
+    func_ov002_020d7ed8((struct Unkov002_020d7ed8Z **) a0, v1->mUnk_00);
     func_ov002_020d8744((struct Unkov002_020d8744Z *) a0);
     func_ov002_020d85e8((struct Unkov002_020d85e8Z *) a0, a1);
-    v2 = (Unkov002_020d832cZ *) (((UnkVirtuals *) a0)->func_v31());
+    v2 = (Unkov002_020d832cZ *) (((CFieldContext *) a0)->func_v31());
     MIi_CpuClearFast(0, v2, 0xac);
-    (*(*(FN **) &data_020b7954))(((FN **) &data_020b7954), v1->mUnk_00, -1, v2);
+    data_020b7954.func_ov002_020d1cec_inline(v1->mUnk_00, (struct Unk020d6408G *) v2);
     v2->mUnk_5a = v1->mUnk_04;
     v2->mUnk_5c = v1->mUnk_06;
     v2->mUnk_5e = 0x4000;
     v2->mUnk_48 = (v1->mUnk_00 << 0x10) | 0x20000000;
     v2->mUnk_4c = (v1->mUnk_00 << 0x10) | 0x30000000;
-    ((UnkVirtuals *) a0)->func_v9(v2);
+    ((CFieldContext *) a0)->func_v9((struct Unk02022d24Y *) v2);
     ((CFieldContext *) a0)->func_ov002_020d7fd4();
 }

@@ -16,6 +16,7 @@
 #include "ov003/code_02109db8.h"
 #include "ov003/code_02102428.h"
 #include "unk_virtuals.h"
+#include "g3_inlines.h"
 
 void CSkyPlayer::func_ov003_0210dc60() {
     s32 v1;
@@ -23,20 +24,20 @@ void CSkyPlayer::func_ov003_0210dc60() {
     s32 v3;
     s32 v4;
 
-    if (*(s32 *) ((u8 *) this + 0x6ac) == 0) {
+    if (mUnk_6ac == 0) {
         return;
     }
-    v1 = *(s32 *) ((u8 *) this + 0x6a8) + 1;
-    *(s32 *) ((u8 *) this + 0x6a8) = v1;
-    v2 = *(s32 *) ((u8 *) this + 0x6ac);
+    v1 = mUnk_6a8 + 1;
+    mUnk_6a8 = v1;
+    v2 = mUnk_6ac;
     if (v1 >= v2) {
-        *(s32 *) ((u8 *) this + 0x6ac) = 0;
-        *(s32 *) ((u8 *) this + 0x20c) = (u16) * (s32 *) ((u8 *) this + 0x6b4);
+        mUnk_6ac = 0;
+        mUnk_20c = (u16) mUnk_6b4;
         return;
     }
-    v3 = *(s32 *) ((u8 *) this + 0x6b0) * (v2 - v1) + *(s32 *) ((u8 *) this + 0x6b4) * v1;
+    v3 = mUnk_6b0 * (v2 - v1) + mUnk_6b4 * v1;
     v4 = v3 < 0 ? -(-v3 / v2) : v3 / v2;
-    *(s32 *) ((u8 *) this + 0x20c) = (u16) v4;
+    mUnk_20c = (u16) v4;
 }
 
 void func_ov003_0210dce8(struct Unkov003_0210dce8 *a0, s32 a1, s32 a2) {
@@ -93,7 +94,7 @@ void func_ov003_0210dd68(struct Unkov003_0210dd68Z *a0) {
     if (v1 == 0) {
         return;
     }
-    v2 = (*(struct Unkov003_0210dd68Y **) &data_ov003_02123148);
+    v2 = (struct Unkov003_0210dd68Y *) data_ov003_02123148;
     v3 = v1 - 1;
     a0->mUnk_27c = v3;
     if (v3 == 0x3c) {
@@ -131,13 +132,13 @@ struct Unkov003_0210de04X {
 void func_ov003_0210de04(struct Unkov003_0210de04X *a0) {
     s32 v1;
 
-    v1 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) ((*(s32 *) &data_ov003_02123148) + 0xe08), 0x18d7, -1, 5);
+    v1 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_02123148->mUnk_e08, 0x18d7, -1, 5);
     if (v1 == 0) {
         return;
     }
-    func_02010668((void *) &a0->mUnk_6b8, (void *) v1, 0);
+    ((CActor *) &a0->mUnk_6b8)->func_02010668((void *) v1, 0);
     ((CActor *) &a0->mUnk_6b8)->func_v5(1, 1);
-    ((CActor *) &a0->mUnk_6b8)->func_v10((Unk020031ac *) ((UnkVirtuals *) a0)->func_v11());
+    ((CActor *) &a0->mUnk_6b8)->func_v10(((CActor *) a0)->func_v11());
     ((CActor *) &a0->mUnk_6b8)->func_v6();
 }
 
@@ -272,7 +273,7 @@ s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    G3_RestoreMtx(0);
     v1 = mUnk_10->mUnk_04;
     v2 = v1 + (v1 << 3);
     mUnk_1a4 = a1 + v2;
@@ -303,12 +304,6 @@ struct Unkov003_0210e190W {
     /* 1a4 */ s32 mUnk_1a4;
 };
 
-static inline void Unk0210e190_Vec(volatile u32 *reg, s32 x, s32 y, s32 z) {
-    *reg = x;
-    *reg = y;
-    *reg = z;
-}
-
 void func_ov003_0210e190(struct Unkov003_0210e190W *a0, s32 a1) {
     Unkov003_0210dfd4A *p = (Unkov003_0210dfd4A *) a0;
     s32 i;
@@ -323,16 +318,16 @@ void func_ov003_0210e190(struct Unkov003_0210e190W *a0, s32 a1) {
     }
     for (i = p->mUnk_198 - 1; i >= 1; i--) {
         if (p->mUnk_10[i].mUnk_04 != 0) {
-            *(volatile s32 *) 0x4000450 = 0;
+            G3_RestoreMtx(0);
             func_ov003_021007a8((struct Unkov003_021007a8 *) *(struct Unkov003_021007a8 **) (p->mUnk_0c + 0x1d8),
                                 (struct Unk0207178c_4 *) &p->mUnk_10[i].mUnk_08, (s32 *) &sp4, (s32 *) &sp0);
-            Unk0210e190_Vec((volatile u32 *) 0x4000470, sp4, sp0, a0->mUnk_1a4);
+            G3_Translate(sp4, sp0, a0->mUnk_1a4);
             v8 = (u16) p->mUnk_10[i].mUnk_14 >> 4;
             G3_RotZ(((s16 *) &FX_SinCosTable_)[v8 << 1], ((s16 *) &FX_SinCosTable_)[(v8 << 1) + 1]);
             v9 = func_ov003_0210a634((struct Unkov003_0210a634 *) ((Unkov003_0210dfd4A *) a0)->mUnk_0c,
                                      (struct Unk0207178c *) &((Unkov003_0210dfd4A *) a0)->mUnk_10[i].mUnk_08);
-            Unk0210e190_Vec((volatile u32 *) 0x400046c, v9, v9, 0x1000);
-            *(volatile s32 *) 0x40004a4 = 0x10000c0 | (p->mUnk_10[i].mUnk_04 << 0x10);
+            G3_Scale(v9, v9, 0x1000);
+            reg_G3_POLYGON_ATTR = 0x10000c0 | (p->mUnk_10[i].mUnk_04 << 0x10);
             v10 = (struct Unkov003_0210e190Y **) p->mUnk_10[i].mUnk_00;
             (*v10)->mUnk_08(v10, a1, 1);
         }
@@ -385,14 +380,12 @@ void func_ov003_0210e2d0(struct Unkov003_0210e2d0Y *a0, struct Unkov003_0210e2d0
     a0->mUnk_10 = 0;
     a0->mUnk_0c = 0;
     a0->mUnk_04 = &a1->mUnk_18;
-    a0->mUnk_08 = ((u8 *) &data_ov003_02122cd8);
+    a0->mUnk_08 = (u8 *) data_ov003_02122cd8;
     func_ov003_0210d99c((struct Unkov003_0210d99c *) a0->mUnk_04);
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0;
     if (a0->mUnk_04->mUnk_890 == 0) {
-        if (!((*(struct Unkov003_0210e2d0U *) &data_020bd32c)
-                  .mUnk_00->mUnk_30[(*(struct Unkov003_0210e2d0U *) &data_020bd32c).mUnk_04]
-                  .mUnk_00 < 0x3e8)) {
+        if (!(((struct Unkov003_0210e2d0V *) data_020bd32c.mUnk_00)->mUnk_30[data_020bd32c.mUnk_04].mUnk_00 < 0x3e8)) {
             a0->mUnk_20 = 0x1800;
             v1 = 0x2800;
         } else {

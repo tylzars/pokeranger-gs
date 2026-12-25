@@ -49,7 +49,6 @@
 #include "fixed_arctangent.h"
 #include "ov002/code_0211ccb8.h"
 #include "main/code_0200e724.h"
-#include "unk_virtuals.h"
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_020e4864.h"
 #include "main/code_020646d4.h"
@@ -290,8 +289,7 @@ void CSkyCapturePlayer::func_v10(s32 a1) {
 s32 CSkyCapturePlayer::func_v13(s32 a1, s32 a2) {
     s32 v1;
 
-    if ((struct Unkov003_020e94d4Y *) func_ov003_020e94d4(
-            (struct Unkov003_020e94d4X_2 *) ((struct Unkov003_020e94d4X *) (((s32) this) + 0x273c)), a1, 1)) {
+    if ((struct Unkov003_020e94d4Y *) func_ov003_020e94d4((struct Unkov003_020e94d4X_2 *) &mUnk_273c, a1, 1)) {
         v1 = 1;
     } else {
         v1 = 0;
@@ -1496,13 +1494,13 @@ struct Unkov003_02116990Z {
 
 s32 CSkyCapturePlayer::func_v16() {
     struct Unkov003_02116990 *a0 = (struct Unkov003_02116990 *) this;
-    struct Unkov003_0211df3c_11 *v1;
+    UnkStruct_ov003_0211df3c *v1;
     struct Unkov003_02116990B_2 *v2;
     s32 v3;
     struct Unkov003_02116990Z sp0;
 
-    v1 = (*(struct Unkov003_0211df3c_11 **) &data_ov003_0211e234);
-    if (func_ov003_020f3b38((*(struct Unkov003_0211e22c_7 **) &data_ov003_0211e22c)) == 0) {
+    v1 = (UnkStruct_ov003_0211df3c *) data_ov003_0211e234;
+    if (func_ov003_020f3b38((struct Unkov003_0211e22c_7 *) data_ov003_0211e22c) == 0) {
         return 0;
     }
     v2 = (struct Unkov003_02116990B_2 *) data_ov003_02123148->mUnk_23b0;
@@ -1515,14 +1513,14 @@ s32 CSkyCapturePlayer::func_v16() {
         sp0.mUnk_05 = 0;
         sp0.mUnk_06 = 0;
         sp0.mUnk_00 = v3;
-        ((UnkVirtuals *) v1)->func_v2(&sp0, 1);
+        v1->func_v2((struct Unkov003_020e1c74 *) &sp0, 1);
         return 1;
     }
     return 0;
 }
 
-void func_ov003_02116a60(s32 a0) {
-    func_ov003_020e96cc((struct Unkov003_020e94a0 *) (a0 + 0x273c));
+void func_ov003_02116a60(CSkyCapturePlayer *a0) {
+    func_ov003_020e96cc((struct Unkov003_020e94a0 *) &a0->mUnk_273c);
     if (data_020b61b0.func_02022610(0) == 0) {
         return;
     }
@@ -1550,13 +1548,12 @@ struct Unk020b6468_4 {
     /* 884 */ s32 mUnk_884;
 };
 
+#include "ov003/code_020ef41c.h"
+
 struct Unk0209cb44_4 {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02[1];
 };
-
-#include "unk_virtuals.h"
-#include "ov003/code_020ef41c.h"
 
 struct Unkov003_0211e228 *data_ov003_0211e228;
 static inline s32 Mul12_(s32 a) {
@@ -1672,7 +1669,7 @@ void CSkyCaptureContext::func_v2(s32 a1) {
     func_ov003_020d0958((struct Unkov003_0211df3c_21 *) data_ov003_0211e234, (struct Unkov003_020d0bac_3 *) this);
     func_0200e4f0((struct Unk0200e724Z *) &mUnk_564, 0x10);
     func_ov003_020f8228(data_ov003_0211e228, &mUnk_564);
-    ((UnkVirtuals *) data_ov003_0211e22c)->func_v3(8);
+    ((CActorManage *) data_ov003_0211e22c)->func_v3(8);
     func_ov003_020e461c((struct Unkov003_0211e230_24 *) data_ov003_0211e230, 1, 1, (s32) this);
     func_02041f08((s32 *) data_020b7c78);
     func_02041f14((s32) data_020b7c78, 1);
@@ -1683,21 +1680,14 @@ void CSkyCaptureContext::func_v2(s32 a1) {
 
 void CSkyCaptureContext::func_v3() {
     func_ov003_020e472c((struct Unkov003_020e472cY *) data_ov003_0211e230);
-    ((UnkVirtuals *) data_ov003_0211e22c)->func_v4();
+    ((CActorManage *) data_ov003_0211e22c)->func_02012868();
     func_ov003_020f82d4(data_ov003_0211e228);
-    ((UnkVirtuals *) data_ov003_0211e22c)->func_v4();
+    ((CActorManage *) data_ov003_0211e22c)->func_02012868();
     func_02041f4c((s32) data_020b7c78);
     func_0200e588((struct Unk0200e724Z *) &data_ov003_0211e4dc);
     func_ov003_021176f4((s32) &mUnk_388);
     func_0200e588((struct Unk0200e724Z *) &mUnk_564);
 }
-
-struct Unkov003_02116f88V {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 pad_18[7];
-    /* 34 */ s32 mUnk_34;
-};
 
 static inline void Clr_(u32 *p, u32 m) {
     *p &= ~m;
@@ -1705,7 +1695,7 @@ static inline void Clr_(u32 *p, u32 m) {
 void CSkyCaptureContext::func_v5(s32 a1) {
     s32 v3;
     CSkyContext *v1;
-    UnkVirtuals *v4;
+    CActorManage *v4;
     CSkyRatiButton *v5;
     s32 v6;
     s32 v7;
@@ -1718,27 +1708,26 @@ void CSkyCaptureContext::func_v5(s32 a1) {
     s32 v2 = v1->mUnk_222c;
     v3 = v2 & 0x1000000;
     if (v3 != 0) {
-        func_ov003_020d0990((struct Unkov003_0211df3c *) (*(s32 *) &data_ov003_0211e234));
+        func_ov003_020d0990(data_ov003_0211e234);
     }
     if ((v2 & 0x40000) != 0) {
         func_ov003_020d3198(a1);
-        func_ov003_020e4864((struct Unkov003_0211e230_32 *) (*(s32 *) &data_ov003_0211e230), a1);
+        func_ov003_020e4864((struct Unkov003_0211e230_32 *) data_ov003_0211e230, a1);
     }
     if ((v2 & 0x100000) != 0) {
-        v4 = (UnkVirtuals *) data_ov003_0211e22c;
+        v4 = (CActorManage *) data_ov003_0211e22c;
         v4->func_v6(a1);
-        func_ov003_020f8378((struct Unkov003_0211e228 *) (*(s32 *) &data_ov003_0211e228), a1);
+        func_ov003_020f8378(data_ov003_0211e228, a1);
     }
     v5 = &mUnk_388;
     v5->func_v2(a1);
     if (v3 != 0) {
         mUnk_1c = mUnk_1c + 1;
-        func_ov003_020d0bac((struct Unkov003_0211df3c *) (*(s32 *) &data_ov003_0211e234));
+        func_ov003_020d0bac(data_ov003_0211e234);
     }
-    v8 = (s32) ((*(struct Unkov003_02116f88V *) &data_ov003_0211e4dc).mUnk_14 != 0 ||
-                (*(struct Unkov003_02116f88V *) &data_ov003_0211e4dc).mUnk_34 != 0);
+    v8 = (s32) (data_ov003_0211e4dc.mUnk_14 != 0 || data_ov003_0211e4dc.mUnk_34 != 0);
     if (v8 != 0) {
-        func_0200eb58((struct Unk0200eb58X *) ((struct Unkov003_02116f88V *) &data_ov003_0211e4dc));
+        func_0200eb58((struct Unk0200eb58X *) &data_ov003_0211e4dc);
     } else if ((v1->mUnk_e48 & 2) != 0) {
         Clr_((u32 *) &v1->mUnk_e48, 2);
         func_ov003_02117248((struct Unkov003_020d2284 *) this);
@@ -1757,7 +1746,7 @@ void CSkyCaptureContext::func_v8() {
         func_ov003_020e4948((struct Unkov003_0211e230_32 *) data_ov003_0211e230);
     }
     if (a & 0x200000) {
-        ((UnkVirtuals *) data_ov003_0211e22c)->func_v7();
+        ((CActorManage *) data_ov003_0211e22c)->func_v3();
         func_ov003_020f83a8(data_ov003_0211e228);
     }
     mUnk_388.func_v3();

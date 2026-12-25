@@ -108,7 +108,7 @@ void CCaptureCommandManage::func_ov003_020d0c58() {
 }
 
 void *func_ov003_020d0fc4(void) {
-    return (void *) (*(s32 *) ((u8 *) &data_ov003_0211e230));
+    return (void *) data_ov003_0211e230;
 }
 
 void func_ov003_020d0fd4(struct Unkov003_020d0fd4X *a0) {
@@ -547,13 +547,13 @@ void func_ov003_020d1098(s32 a0) {
 }
 
 s32 func_ov003_020d10e4(struct Unkov003_020d10e4Y *a0) {
-    struct Unkov003_020d10e4Z **v1;
+    CCaptureContext *v1;
 
-    v1 = a0->mUnk_dc;
+    v1 = (CCaptureContext *) a0->mUnk_dc;
     if (!v1) {
         return 0;
     }
-    return (*v1)->mUnk_38(v1);
+    return v1->func_v14();
 }
 
 s32 CCaptureContext::func_v14() {
@@ -872,7 +872,7 @@ void func_ov003_020d14ec(struct Unkov003_0211df3c_4 *a0, s32 a1) {
 void CCaptureCommandManage::func_v3(void *a1, s32 a2) {
     u32 v1;
 
-    v1 = *(u8 *) ((u8 *) a1 + 1);
+    v1 = ((u8 *) a1)[1];
     if (v1 < 0x80) {
         func_ov003_020f35b8(func_ov003_020d0b9c(), (struct Unkov003_020d1578B *) a1, a2);
         return;
@@ -881,11 +881,8 @@ void CCaptureCommandManage::func_v3(void *a1, s32 a2) {
         func_ov003_020e498c((struct Unkov003_020e498cB **) func_ov003_020d0fc4(), (struct Unkov003_020e498cY *) a1, a2);
         return;
     }
-    func_ov003_020d3f24((struct Unkov003_020d3f24 *) (*(s32 *) ((u8 *) this + 0xdc)),
-                        (struct Unkov003_020d1578B_2 *) a1);
+    func_ov003_020d3f24((struct Unkov003_020d3f24 *) mUnk_dc, (struct Unkov003_020d1578B_2 *) a1);
 }
-
-typedef s32 (*FN)(...);
 
 void func_ov003_020d15cc(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u16 a6) {
     u8 sp4[8];
@@ -944,46 +941,46 @@ s32 func_ov003_020d1670(s32 a0) {
 s32 func_ov003_020d16d8(s32 a0) {
     struct Unkov003_020f0fa4 *v1;
 
-    v1 = func_ov003_020f3408((void *) ((s32) &data_ov003_02122174), a0);
-    return v1 != 0 ? *(u16 *) ((u8 *) v1 + 0x1e6) : 0;
+    v1 = func_ov003_020f3408(&data_ov003_02122174, a0);
+    return v1 != 0 ? v1->mUnk_4c.mUnk_19a : 0;
 }
 
 s32 func_ov003_020d1700(s32 a0) {
     struct Unkov003_020f0fa4 *v1;
 
-    v1 = func_ov003_020f3408((void *) ((s32) &data_ov003_02122174), a0);
-    return v1 != 0 ? *(u8 *) ((u8 *) v1 + 0x213) : 0;
+    v1 = func_ov003_020f3408(&data_ov003_02122174, a0);
+    return v1 != 0 ? v1->mUnk_4c.mUnk_1c7 : 0;
 }
 
 s32 func_ov003_020d1724(s32 a0) {
     struct Unkov003_020f0fa4 *v1;
 
-    v1 = func_ov003_020f3408((void *) ((s32) &data_ov003_02122174), a0);
-    return v1 != 0 ? *(u16 *) ((u8 *) v1 + 0x20c) : 0;
+    v1 = func_ov003_020f3408(&data_ov003_02122174, a0);
+    return v1 != 0 ? v1->mUnk_4c.mUnk_1c0 : 0;
 }
 
 s32 func_ov003_020d174c(s32 a0) {
     struct Unkov003_020f0fa4 *v1;
 
-    v1 = func_ov003_020f3408((void *) ((s32) &data_ov003_02122174), a0);
-    return v1 != 0 ? *(u16 *) ((u8 *) v1 + 0x1e8) : 0;
+    v1 = func_ov003_020f3408(&data_ov003_02122174, a0);
+    return v1 != 0 ? v1->mUnk_4c.mUnk_19c : 0;
 }
 
 s32 func_ov003_020d1774(s32 a0) {
     struct Unkov003_020f0fa4 *v1;
 
-    v1 = func_ov003_020f3408((void *) ((s32) &data_ov003_02122174), a0);
-    return v1 != 0 ? *(u16 *) ((u8 *) v1 + 0x1ea) : 0;
+    v1 = func_ov003_020f3408(&data_ov003_02122174, a0);
+    return v1 != 0 ? v1->mUnk_4c.mUnk_19e : 0;
 }
 
 s32 func_ov003_020d179c(s32 a0) {
-    s32 v1;
+    struct Unkov003_020f0fa4 *v1;
 
-    v1 = (s32) func_ov003_020f3408((void *) ((s32) &data_ov003_02122174), a0);
+    v1 = func_ov003_020f3408(&data_ov003_02122174, a0);
     if (v1 == 0) {
         return 0;
     }
-    return func_ov003_020f492c((struct Unkov003_020f492c *) (v1 + 0x720));
+    return func_ov003_020f492c((struct Unkov003_020f492c *) &v1->mUnk_4c.mUnk_6d4);
 }
 
 struct Unkov003_020d17c8 *func_ov003_020d17c8(s32 a0) {
@@ -1006,9 +1003,9 @@ s32 func_ov003_020d17f8(s32 a0) {
 s32 func_ov003_020d1824(s32 a0) {
     struct Unkov003_020f0fa4 *v1;
 
-    v1 = func_ov003_020f3408((void *) ((s32) &data_ov003_02122174), a0);
+    v1 = func_ov003_020f3408(&data_ov003_02122174, a0);
     if (v1 != 0) {
-        return *(u8 *) ((u8 *) v1 + 0x21d) != 0;
+        return v1->mUnk_4c.mUnk_1d1 != 0;
     }
     return 0;
 }

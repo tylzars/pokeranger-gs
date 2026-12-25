@@ -15,6 +15,7 @@ struct Unkov003_0210beb8;
 struct Unkov003_02116654;
 struct Unkov003_02116654Z;
 struct Unkov003_021166b8;
+class CSkyCapturePlayer;
 
 struct Unkov003_0211db2cB {
     /* 0 */ s32 mUnk_00;
@@ -97,7 +98,7 @@ void func_ov003_02117150(CSkyCaptureContext *a0);
 void func_ov003_02116654(struct Unkov003_02116654 *a0, s32 a1, struct Unkov003_02116654Z a2);
 void func_ov003_021166b8(struct Unkov003_021166b8 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_0211671c(struct Unkov003_02126550 *a0);
-void func_ov003_02116a60(s32 a0);
+void func_ov003_02116a60(CSkyCapturePlayer *a0);
 void func_ov003_02117248(struct Unkov003_020d2284 *a0);
 void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5);
 

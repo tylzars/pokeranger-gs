@@ -1,4 +1,5 @@
 #include "ov003/code_020e6dfc.h"
+#include "g3_inlines.h"
 #include "code_02094ec4.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_02000b98.h"
@@ -22,14 +23,10 @@
 s32 CCaptureDeltaChargePoint::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_MTX_RESTORE = 0;
     v1 = mUnk_10;
-    *(volatile s32 *) 0x4000470 = mUnk_0c >> 0xc;
-    *(volatile s32 *) 0x4000470 = v1 >> 0xc;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
-    *(volatile s32 *) 0x400046c = 0x1000;
-    *(volatile s32 *) 0x400046c = 0x800;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
+    G3_Scale(0x1000, 0x800, 0x1000);
     return 3;
 }
 
@@ -41,8 +38,8 @@ void CCaptureDeltaChargePoint::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v3;
     s32 v2;
 
-    *(volatile s32 *) 0x40004a8 = 0x40000000;
-    *(volatile s32 *) 0x40004a4 = 0x1f1f00c0;
+    reg_G3_TEXIMAGE_PARAM = 0x40000000;
+    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
     v1 = a1;
     v2 = mUnk_1c >> 4 << 1;
     G3_RotZ(FX_SinCosTable_[v2], FX_SinCosTable_[v2 + 1]);
@@ -50,18 +47,18 @@ void CCaptureDeltaChargePoint::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     v4 = SIN_OF_ANGLE(0x5300);
     v5 = COS_OF_ANGLE(0x5300);
     do {
-        *(volatile s32 *) 0x4000500 = 0;
-        *(volatile s32 *) 0x4000480 = 0x7fff;
-        *(volatile s32 *) 0x400048c = 0;
-        *(volatile s32 *) 0x400048c = 1;
-        *(volatile s32 *) 0x4000480 = 0x3ff;
-        *(volatile s32 *) 0x4000494 = 0x60018;
-        *(volatile s32 *) 0x4000494 = -0x5ffe8;
-        *(volatile s32 *) 0x4000504 = 0;
+        G3_Begin(0);
+        reg_G3_COLOR = 0x7fff;
+        reg_G3_VTX_16 = 0;
+        reg_G3_VTX_16 = 1;
+        reg_G3_COLOR = 0x3ff;
+        reg_G3_VTX_XY = 0x60018;
+        reg_G3_VTX_XY = -0x5ffe8;
+        G3_End();
         G3_RotZ(v4, v5);
         v3++;
     } while (v3 < 3);
-    *(volatile s32 *) 0x4000448 = 0;
+    G3_PopMtx(0);
     v6 = v1;
     if (!v6) {
         return;
@@ -121,9 +118,9 @@ struct Unkov003_020e6fc4B {
 void func_ov003_020e6f5c(struct Unkov003_020e6f5c_14 *a0, struct Unk02010668_18 *a1) {
     struct Unkov003_020e6fc4B **v1;
 
-    func_02010668(&a0->mUnk_10, a1, 0);
+    ((CActor *) &a0->mUnk_10)->func_02010668((void *) a1, 0);
     v1 = &a0->mUnk_10;
-    ((UnkVirtuals *) v1)->func_v5(2, 1);
+    ((CActor *) v1)->func_v5(2, 1);
     a0->mUnk_138 = 1;
     a0->mUnk_140 = 0x801;
 }
@@ -152,7 +149,7 @@ void func_ov003_020e6fb0(struct Unkov003_020e6fb0_9 *a0, s32 a1) {
     struct Unkov003_020e6fb0C **v1;
 
     v1 = &a0->mUnk_10;
-    ((UnkVirtuals *) v1)->func_v2(a1);
+    ((CActor *) v1)->func_v2(a1);
 }
 
 struct Unkov003_0211e230_27 {
@@ -411,10 +408,8 @@ void func_ov003_020e7448(struct Unk0200cef8 *a0) {
 }
 
 s32 CCaptureCircle::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    *(volatile s32 *) 0x4000450 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    reg_G3_MTX_RESTORE = 0;
+    G3_Translate(0, 0, a1 + 1);
     return 1;
 }
 
@@ -442,26 +437,26 @@ struct Unkov003_020e7488C_2 {
 typedef s32 (*FN)(...);
 
 static inline void func_ov003_020e7488_vtx16(s16 x, s16 y, s16 z) {
-    *(volatile s32 *) 0x400048c = (u16) x | ((u16) y << 16);
-    *(volatile s32 *) 0x400048c = (u16) z;
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
 }
 
 static inline void func_ov003_020e7488_vtxXY(s16 x, s16 y) {
-    *(volatile s32 *) 0x4000494 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
 // non-matching: regs, sched
 static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s32 id, s32 alpha, s32 misc) {
-    *(volatile s32 *) 0x40004a4 = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
+    reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }
 
 void CCaptureCircle::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unkov003_020e7488 *a0 = (struct Unkov003_020e7488 *) this;
     FN **p1 = (FN **) a1;
-    *(volatile s32 *) 0x40004a8 = 0;
+    reg_G3_TEXIMAGE_PARAM = 0;
     func_ov003_020e7488_inline0(0, 0, 3, a0->mUnk_20, a0->mUnk_24, 0);
-    *(volatile s32 *) 0x4000480 = a0->mUnk_38;
-    *(volatile s32 *) 0x4000500 = 2;
+    reg_G3_COLOR = a0->mUnk_38;
+    G3_Begin(2);
     struct Unkov003_020e7488F_2 *p = a0->mUnk_10->mUnk_00;
     struct Unkov003_020de9c0 *d = a0->mUnk_14;
     s32 dy = d[0].mUnk_04;
@@ -476,7 +471,7 @@ void CCaptureCircle::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         func_ov003_020e7488_vtxXY((q->b.mUnk_00 + (ex << 1)) >> 0xc, (q->b.mUnk_04 - (ey << 1)) >> 0xc);
         func_ov003_020e7488_vtxXY((q->b.mUnk_00 - (ex * 2)) >> 0xc, (q->b.mUnk_04 + (ey << 1)) >> 0xc);
     }
-    *(volatile s32 *) 0x4000504 = 0;
+    G3_End();
     if (p1) {
         ((UnkVirtuals *) p1)->func_v0();
     }
@@ -569,9 +564,7 @@ void func_ov003_020e78f4(void *a0) {
 }
 
 s32 CCaptureDeltaLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    *(volatile s32 *) 0x4000450 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    reg_G3_MTX_RESTORE = 0;
+    G3_Translate(0, 0, a1 + 1);
     return 1;
 }

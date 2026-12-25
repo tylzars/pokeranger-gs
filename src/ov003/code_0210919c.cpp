@@ -1,3 +1,4 @@
+#include "registers.h"
 #include "ov003/code_0210919c.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -323,7 +324,7 @@ struct Unkov003_02112934 {
 
 struct Unkov003_021095c4B {
     /* 0000 */ u8 pad_00[0xdf4];
-    /* 0df4 */ struct Unkov003_02112934 mUnk_df4;
+    /* 0df4 */ CSkyUpper mUnk_df4;
     /* 0e08 */ u8 pad_e08[0x15a8];
     /* 23b0 */ struct Unkov003_021095c4D *mUnk_23b0;
 };
@@ -346,15 +347,15 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     struct Unkov028_020dd188 *v2;
     struct Unkov028_020dd188 *v3;
 
-    func_0205f40c(((u8 *) &data_020bd444));
-    func_0205f41c(((u8 *) &data_020bd444), 0x9b5);
+    func_0205f40c((u8 *) &data_020bd444);
+    func_0205f41c((u8 *) &data_020bd444, 0x9b5);
     a0->mUnk_08 = &a1->mUnk_23b0->mUnk_8c;
     func_0205c4b0((&data_020bd32c), 0, *a0->mUnk_08);
     func_0205c4b0((&data_020bd32c), 1, -0x100);
     func_0205c4b0((Unk020bd32c *) (&data_020bd32c), 2,
                   (s16) (u16) func_ov003_020d52bc((struct Unkov003_020d52bc *) &a1->mUnk_23b0->mUnk_60));
     func_ov003_021019e8((struct Unkov003_021019e8 *) a1, 0x10000e4);
-    func_ov003_02112b74((CSkyUpper *) &a1->mUnk_df4, 6);
+    func_ov003_02112b74(&a1->mUnk_df4, 6);
     func_0200b0dc(a0->mUnk_50, 0xa55);
     func_0200b0dc(a0->mUnk_6c, 0xa56);
     func_0200b0dc(a0->mUnk_18, 0xa57);
@@ -549,7 +550,7 @@ void CSkyCaptureAddBrowserState::func_v3() {
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    func_0200b95c((struct Unk0200b95c *) a0->mUnk_90, *(volatile s32 *) 0x4000000 & 0x300010, (struct Unk0200b91c *) pD,
+    func_0200b95c((struct Unk0200b95c *) a0->mUnk_90, reg_GX_DISPCNT & 0x300010, (struct Unk0200b91c *) pD,
                   (void *) &sp0);
     v1 = a0->mUnk_94;
     (*v1)->mUnk_28(v1, 0);

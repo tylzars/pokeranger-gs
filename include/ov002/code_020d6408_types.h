@@ -673,9 +673,15 @@ struct UnkStruct_020ea134 {
 
     /* 000 */ u8 pad_00[0x8];
     /* 008 */ struct Unk020031ac mUnk_08;
-    /* 010 */ u8 pad_10[0x114];
+    /* 010 */ u8 pad_10[0x104];
+    /* 114 */ s32 mUnk_114;
+    /* 118 */ u8 pad_118[0x4];
+    /* 11c */ class CActor *mUnk_11c;
+    /* 120 */ u8 pad_120[0x4];
     /* 124 */ struct Unk020031ac mUnk_124;
-    /* 12c */ u8 pad_12c[0xc];
+    /* 12c */ s32 mUnk_12c;
+    /* 130 */ s32 mUnk_130;
+    /* 134 */ u8 pad_134[0x4];
     /* 138 */ struct Unk020031ac mUnk_138;
     /* 140 */ s32 mUnk_140;
 };

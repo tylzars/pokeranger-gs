@@ -105,9 +105,10 @@ public:
     /* 69c */ s32 mUnk_69c;
     /* 6a0 */ s32 mUnk_6a0;
     /* 6a4 */ s32 mUnk_6a4;
-    /* 6a8 */ u8 pad_6a8[0x4];
+    /* 6a8 */ s32 mUnk_6a8;
     /* 6ac */ s32 mUnk_6ac;
-    /* 6b0 */ u8 pad_6b0[0x8];
+    /* 6b0 */ s32 mUnk_6b0;
+    /* 6b4 */ s32 mUnk_6b4;
     /* 6b8 */ CActor mUnk_6b8;
     /* 88c */ u8 pad_88c[0x4];
     /* 890 */ s32 mUnk_890;

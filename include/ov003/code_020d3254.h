@@ -289,7 +289,7 @@ extern CCaptureBG data_020b7b38;
 extern u8 data_ov003_0211df3c[];
 extern struct Unkov003_0211e228 data_ov003_021222c0;
 
-void func_ov003_020d3254(s32 a0);
+void func_ov003_020d3254(CCaptureContext *a0);
 void func_ov003_020d3470(struct Unkov003_020d3394 *a0);
 void func_ov003_020d3724(void *a0, s32 a1);
 void func_ov003_020d37a4(struct Unkov003_020d2284 *a0, s32 a1, void *a2);

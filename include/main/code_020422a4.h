@@ -301,6 +301,7 @@ struct Unk020b874c {
     /* 11d4 */ u64 mUnk_11d4;
     /* 11dc */ u64 mUnk_11dc;
     /* 11e4 */ s8 mUnk_11e4[48];
+    /* 1214 */ u8 mUnk_1214[0x40];
 };
 
 struct Unk020b7cc0 {

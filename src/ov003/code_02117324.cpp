@@ -1,3 +1,5 @@
+#include "registers.h"
+#include "g3_inlines.h"
 #include "ov003/code_02117324.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -439,33 +441,33 @@ CSkyGameScene::~CSkyGameScene() {}
 
 void CSkyGameScene::func_v9() {
     func_0206512c();
-    func_02009aa0((s32 *) (((s32 *) &data_020aa7a0)));
+    func_02009aa0((s32 *) &data_020aa7a0);
     GX_SetGraphicsMode(1, 0, 1);
-    func_02009dd0((s32 *) (((s32 *) &data_020aa7a0)), 7);
-    func_02009de4((s32 *) (((s32 *) &data_020aa7a0)), 0x20);
+    func_02009dd0((s32 *) &data_020aa7a0, 7);
+    func_02009de4((s32 *) &data_020aa7a0, 0x20);
     GX_SetBankForBG(8);
     func_02073858(0x40);
     func_02073708(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x400;
-    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | 0x500;
-    *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 2;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 3;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 1;
-    *(vu16 *) 0x400000e = *(vu16 *) 0x400000e & ~3;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1500;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x400;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x500;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
+    reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1500;
     func_02073f6c(0x100);
     GX_SetBankForSubBG(0x80);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 1;
-    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & ~3) | 2;
-    *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & ~3) | 3;
-    *(vu16 *) 0x400100e = *(vu16 *) 0x400100e & ~3;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
+    reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~3;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
-    G2x_SetBlendAlpha_((vu16 *) (0x4000050), 1, 0xf, 0, 0);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
 struct Unk02002330_16 {
@@ -1009,18 +1011,17 @@ struct Unkov003_020fff8cB {
 
 extern u8 data_ov003_0211dc28[];
 void CSkyGameScene::func_v10() {
-    func_02002960((*(struct Unk020aa2d4_15 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211dc98), 0x8f,
-                  data_ov003_0211dc28);
+    func_02002960((struct Unk020aa2d4_15 *) data_020aa2d4, 0, ((u8 *) &data_ov003_0211dc98), 0x8f, data_ov003_0211dc28);
     mUnk_14 = &data_ov003_02123158;
     mUnk_10 = (CSkyState *) mUnk_14->func_v6(5);
     mUnk_14->mUnk_e40 = 5;
     func_0201c65c(&data_020b4da4, 2, 0, 1);
-    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 5, 0xb, 0x1d, 2);
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
     func_ov003_02117cb4();
-    *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 2;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 3;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 1;
-    *(vu16 *) 0x400000e = *(vu16 *) 0x400000e & ~3;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
+    reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
 }
 
 void CSkyGameScene::func_ov003_02117cb4() {
@@ -1129,10 +1130,10 @@ void func_ov003_02117ed0(CSkyGameScene *a0) {
     v4 = (s16) v2->mUnk_227e << 0xc;
     v5 = (s16) v2->mUnk_227c << 0xc;
     G3i_OrthoW_(v4, v4 + 0xc0000, v5, v5 + 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
-    *(volatile s32 *) 0x400044c = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    reg_G3_MTX_STORE = 0;
+    G3_MtxMode(1);
     func_0200cef8((struct Unk0200ce64 *) v1);
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CSkyGameScene::func_v4() {

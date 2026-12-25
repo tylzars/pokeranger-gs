@@ -254,7 +254,7 @@ s32 func_ov003_0210414c(struct Unkov003_02102e28 *a0) {
     v4 = a0->mUnk_10;
     v5 = (struct Unkov003_0210a16c *) func_ov003_0210227c(v1);
     if (v5) {
-        func_ov003_021112fc(v5, &b0, v3, v4);
+        func_ov003_021112fc((CSkyEnemyObject *) v5, &b0, v3, v4);
     }
     return 0;
 }
@@ -262,8 +262,8 @@ s32 func_ov003_0210414c(struct Unkov003_02102e28 *a0) {
 s32 func_ov003_021041a0(s32 a0) {
     s32 *args = (s32 *) a0;
 
-    func_ov003_02112084((s32) data_ov003_02123148->mUnk_e5c, args[0], args[1], args[2], (u32) args[3] >> 1 << 0xc,
-                        args[4], args[5], args[6]);
+    func_ov003_02112084((CSkyShotObjectManage *) data_ov003_02123148->mUnk_e5c, args[0], args[1], args[2],
+                        (u32) args[3] >> 1 << 0xc, args[4], args[5], args[6]);
     return 0;
 }
 
@@ -317,7 +317,8 @@ struct Unkov003_02104284Y {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-void func_ov003_02112160(s32 a0, s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5, s32 a6, s32 a7);
+void func_ov003_02112160(CSkyShotObjectManage *a0, s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5,
+                         s32 a6, s32 a7);
 
 s32 func_ov003_02104284(struct Unkov003_02104284Z *a0) {
     s32 v1;
@@ -340,7 +341,7 @@ s32 func_ov003_02104284(struct Unkov003_02104284Z *a0) {
     if (v7) {
         v6 = (*v7)->mUnk_54(v7) + 1;
     }
-    func_ov003_02112160((s32) data_ov003_02123148->mUnk_e5c, v1, sp20, sp18, v5, v2, v6, 0);
+    func_ov003_02112160((CSkyShotObjectManage *) data_ov003_02123148->mUnk_e5c, v1, sp20, sp18, v5, v2, v6, 0);
     return 0;
 }
 
@@ -387,7 +388,7 @@ s32 func_ov003_02104340(struct Unkov003_02104340Z *a0) {
     }
     v10 = (s32) data_ov003_02123148->mUnk_e5c;
     func_ov003_021120fc(v10, sp20, v6, v7);
-    func_ov003_02112160(v10, v1, sp20, sp18, v5, v2, v7, v6);
+    func_ov003_02112160((CSkyShotObjectManage *) v10, v1, sp20, sp18, v5, v2, v7, v6);
     return 0;
 }
 

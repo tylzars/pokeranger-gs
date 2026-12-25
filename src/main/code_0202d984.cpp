@@ -1,4 +1,5 @@
 #include "main/code_0202d984.h"
+#include "g3_inlines.h"
 #include "unk_virtuals.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
@@ -522,14 +523,14 @@ void CEnvEffectStormSmoke::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
             if (v4) {
                 struct Unk0202e22cZ *v5 = v4->mUnk_0c;
                 if (v5->mUnk_0c != 0) {
-                    *(volatile s32 *) 0x4000440 = 3;
-                    *(volatile s32 *) 0x4000454 = 0;
-                    *(volatile s32 *) 0x4000440 = 1;
+                    G3_MtxMode(3);
+                    G3_Identity();
+                    G3_MtxMode(1);
                     a0->mUnk_bc = 0x20;
                     a0->mUnk_c0 = v5->mUnk_0c;
                     func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) a0->mUnk_a8);
                     MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
-                    *(volatile s32 *) 0x4000444 = 0;
+                    G3_PushMtx();
                     s32 w = a0->mUnk_98 << 0xc;
                     s32 h = a0->mUnk_9a << 0xc;
                     w = MUL_FIXED12_ROUNDED(w, v5->mUnk_4c) >> 0xc;
@@ -541,7 +542,7 @@ void CEnvEffectStormSmoke::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                     func_0202e22c_inline0(0x4000470, -w, -h, 0);
                     func_0202e22c_inline1(0x400046c, &v5->mUnk_4c, 0x1000);
                     MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-                    *(volatile s32 *) 0x4000448 = 1;
+                    G3_PopMtx(1);
                 }
             }
         }
@@ -1058,13 +1059,13 @@ typedef s32 (*FN)(...);
 
 void CEnvEffectStormEdge::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     FN **p1 = (FN **) a1;
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
-    func_02029238((struct Unk02029238 *) (s32) this, 0);
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_MtxMode(1);
+    func_02029238((struct Unk02029238 *) this, 0);
+    G3_MtxMode(3);
+    G3_Identity();
+    G3_MtxMode(1);
     if (!p1) {
         return;
     }

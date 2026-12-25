@@ -1903,7 +1903,7 @@ s32 func_ov003_02105588(struct Unkov003_02105588 *a0) {
     if (v3 != 0) {
         sp0.mUnk_04 = (s32) ((((s64) v3 * 0x1000) / 0x64000));
     }
-    func_02025ef8((struct Unk02025ef8X *) &data_020b6468, (struct Unk02025ef8Y *) v1, (s32) &sp0, (s32) 0);
+    func_02025ef8((struct Unk02025ef8X *) &data_020b6468, (s32) v1, &sp0, 0);
     return 0;
 }
 
