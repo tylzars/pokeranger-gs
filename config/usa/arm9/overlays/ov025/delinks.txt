@@ -26,3 +26,4 @@ src/ov025/code_020d2664_ov025.cpp:
 src/ov025/code_020d2728.cpp:
     .init       start:0x020d2728 end:0x020d2788
     .ctor       start:0x020d278c end:0x020d2790
+    .bss        start:0x020d2f10 end:0x020d2f40

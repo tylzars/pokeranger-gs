@@ -40,9 +40,10 @@ data_ov008_020d42cc kind:data(any) addr:0x020d42cc
 data_ov008_020d42f4 kind:data(any) addr:0x020d42f4
 data_ov008_020d4320 kind:data(any) addr:0x020d4320
 data_ov008_020d4368 kind:data(any) addr:0x020d4368
-data_ov008_020d43c0 kind:data(any) addr:0x020d43c0
+_ZTI24UnkStruct_ov008_020d00c0 kind:data(any) addr:0x020d43c0
 data_ov008_020d43cc kind:data(any) addr:0x020d43cc
 data_ov008_020d43dc kind:data(any) addr:0x020d43dc
+_ZTV24UnkStruct_ov008_020d00c0 kind:data(any) addr:0x020d43ec
 data_ov008_020d43f4 kind:data(any) addr:0x020d43f4
 data_ov008_020d442c kind:data(any) addr:0x020d442c
 data_ov008_020d4440 kind:data(any) addr:0x020d4440

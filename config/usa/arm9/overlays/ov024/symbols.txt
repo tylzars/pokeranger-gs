@@ -20,6 +20,7 @@ data_ov024_020d1118 kind:data(any) addr:0x020d1118
 data_ov024_020d11e0 kind:data(any) addr:0x020d11e0
 data_ov024_020d11f0 kind:data(any) addr:0x020d11f0
 data_ov024_020d1208 kind:data(any) addr:0x020d1208
+_ZTV24UnkStruct_ov024_020d00c0 kind:data(any) addr:0x020d1228
 data_ov024_020d1230 kind:data(any) addr:0x020d1230
 data_ov024_020d1270 kind:data(any) addr:0x020d1270
 data_ov024_020d1294 kind:data(any) addr:0x020d1294

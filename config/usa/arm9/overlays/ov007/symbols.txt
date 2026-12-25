@@ -17,10 +17,11 @@ _Z19func_ov007_020d1dd8P17Unkov007_020d053c kind:function(arm,size=0xe4) addr:0x
 _ZN24UnkStruct_ov007_020d00c019func_ov007_020d1ebcEv kind:function(arm,size=0x4d0) addr:0x020d1ebc
 _Z19func_ov007_020d238cP24UnkStruct_ov007_020d00c0iiittttt kind:function(arm,size=0x54) addr:0x020d238c
 data_ov007_020d23e0 kind:data(any) addr:0x020d23e0
-data_ov007_020d23f0 kind:data(any) addr:0x020d23f0
-data_ov007_020d2450 kind:data(any) addr:0x020d2450
-data_ov007_020d24e0 kind:data(any) addr:0x020d24e0
+@2634 kind:data(any) addr:0x020d23f0 local
+@2660 kind:data(any) addr:0x020d2450 local
+_ZTI24UnkStruct_ov007_020d00c0 kind:data(any) addr:0x020d24e0
 data_ov007_020d24ec kind:data(any) addr:0x020d24ec
 data_ov007_020d24fc kind:data(any) addr:0x020d24fc
+_ZTV24UnkStruct_ov007_020d00c0 kind:data(any) addr:0x020d250c
 data_ov007_020d2514 kind:data(any) addr:0x020d2514
 data_ov007_020d254c kind:data(any) addr:0x020d254c

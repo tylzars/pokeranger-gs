@@ -10914,3 +10914,6 @@ alias func_020103d8 _ZN18UnkStruct_020a28687func_v3Ei 0
 alias func_02061cfc _ZN18UnkStruct_020a91ccD1Ev 0
 
 alias _Z13func_02003108ii _Z15func_02003108_jii 0
+alias data_020aa0bc @135 0
+alias data_020aa6ec @993 0
+alias data_020b61a4 @922 0

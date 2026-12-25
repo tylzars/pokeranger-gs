@@ -4,8 +4,6 @@
 #include "ov004/code_02276410.h"
 #include "code_022758f0.h"
 
-u8 data_ov027_020eac74[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-
 void func_ov027_020e9d28(s32 a0, s32 a1) {
     data_ov027_020eadd8.z = 1;
     if (a1 != 0) {
@@ -22,7 +20,7 @@ s32 func_ov027_020e9d58(void) {
 }
 
 void UnkStruct_ov027_020e8de0::func_ov027_020e9d68() {
-    if (func_ov004_02276a54(data_ov027_020eac74, data_ov027_020eac74, data_ov027_020eac74) != 0) {
+    if (func_ov004_02276a54((u8 *)"", (u8 *)"", (u8 *)"") != 0) {
         return;
     }
     func_020793c0();

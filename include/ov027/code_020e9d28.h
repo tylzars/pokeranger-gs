@@ -5,7 +5,6 @@
 
 struct Vec3;
 
-extern u8 data_ov027_020eac74[];
 extern struct Vec3 data_ov027_020eadd8;
 
 void func_ov027_020e9d28(s32 a0, s32 a1);

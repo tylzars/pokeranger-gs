@@ -21,14 +21,15 @@ _Z19func_ov021_020d1eb4P24UnkStruct_ov021_020d00c0 kind:function(arm,size=0x78) 
 _Z19func_ov021_020d1f2ci kind:function(arm,size=0x1cc) addr:0x020d1f2c
 _Z19func_ov021_020d20f8P18Unkov021_020d20f8Y kind:function(arm,size=0x290) addr:0x020d20f8
 data_ov021_020d2388 kind:data(any) addr:0x020d2388
-data_ov021_020d23a0 kind:data(any) addr:0x020d23a0
+@2287 kind:data(any) addr:0x020d23a0 local
 data_ov021_020d23c0 kind:data(any) addr:0x020d23c0
 data_ov021_020d23f0 kind:data(any) addr:0x020d23f0
 data_ov021_020d25fc kind:data(any) addr:0x020d25fc ambiguous
 data_ov021_020d2638 kind:data(any) addr:0x020d2638 ambiguous
-data_ov021_020d26e0 kind:data(any) addr:0x020d26e0
+_ZTI24UnkStruct_ov021_020d00c0 kind:data(any) addr:0x020d26e0
 data_ov021_020d26ec kind:data(any) addr:0x020d26ec
 data_ov021_020d26fc kind:data(any) addr:0x020d26fc
+_ZTV24UnkStruct_ov021_020d00c0 kind:data(any) addr:0x020d2710
 data_ov021_020d2718 kind:data(any) addr:0x020d2718
 data_ov021_020d2750 kind:data(any) addr:0x020d2750
 data_ov021_020d2768 kind:data(any) addr:0x020d2768

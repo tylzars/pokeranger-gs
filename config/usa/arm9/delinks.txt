@@ -49,6 +49,7 @@ src/main/code_020023ac.cpp:
 // provisional: file name and boundaries
 src/main/code_02003060.cpp:
     .text       start:0x02003060 end:0x02003ca0
+    .rodata     start:0x02096714 end:0x02096b14
 
 // provisional: file name and boundaries
 src/main/code_02003ca0.cpp:
@@ -73,14 +74,17 @@ src/main/code_02006ae4.cpp:
 // provisional: file name and boundaries
 src/main/code_02007794.cpp:
     .text       start:0x02007794 end:0x02008470
+    .rodata     start:0x02096b60 end:0x02096b64
 
 // provisional: file name and boundaries
 src/main/code_02008470.cpp:
     .text       start:0x02008470 end:0x0200910c
+    .data       start:0x020a2120 end:0x020a2144
 
 // provisional: file name and boundaries
 src/main/code_0200910c.cpp:
     .text       start:0x0200910c end:0x02009450
+    .rodata     start:0x02096bac end:0x02096c0c
 
 // provisional: file name and boundaries
 src/main/code_02009450.c:
@@ -90,6 +94,7 @@ src/main/code_02009450.c:
 // provisional: file name and boundaries
 src/main/code_02009488.cpp:
     .text       start:0x02009488 end:0x0200956c
+    .data       start:0x020a223c end:0x020a227c
 
 // provisional: file name and boundaries
 src/main/code_0200956c.c:
@@ -112,6 +117,7 @@ src/main/code_020096fc.cpp:
 // provisional: file name and boundaries
 src/main/code_02009e6c.cpp:
     .text       start:0x02009e6c end:0x0200ab40
+    .data       start:0x020a227c end:0x020a229c
 
 // provisional: file name and boundaries
 src/main/code_0200ab40.cpp:
@@ -158,6 +164,7 @@ src/main/code_0201071c.cpp:
 // provisional: file name and boundaries
 src/main/code_02010d78.cpp:
     .text       start:0x02010d78 end:0x02011414
+    .data       start:0x020a2904 end:0x020a2924
 
 // provisional: file name and boundaries
 src/main/code_02011414.cpp:
@@ -210,6 +217,7 @@ src/main/code_02018650.cpp:
 // provisional: file name and boundaries
 src/main/code_02019218.cpp:
     .text       start:0x02019218 end:0x02019e94
+    .data       start:0x020a2ab8 end:0x020a2d50
 
 // provisional: file name and boundaries
 src/main/code_02019e94.cpp:
@@ -242,6 +250,7 @@ src/main/code_0201d73c.cpp:
 // provisional: file name and boundaries
 src/main/code_0201e2f0.cpp:
     .text       start:0x0201e2f0 end:0x0201ef60
+    .data       start:0x020a2ea4 end:0x020a2eb4
 
 // provisional: file name and boundaries
 src/main/code_0201ef60.cpp:
@@ -314,6 +323,7 @@ src/main/code_02027504.cpp:
 // provisional: file name and boundaries
 src/main/code_0202815c.cpp:
     .text       start:0x0202815c end:0x02028e3c
+    .rodata     start:0x02096e1c end:0x0209704c
 
 // provisional: file name and boundaries
 src/main/code_02028e3c.cpp:
@@ -322,6 +332,8 @@ src/main/code_02028e3c.cpp:
 // provisional: file name and boundaries
 src/main/code_02029ac4.cpp:
     .text       start:0x02029ac4 end:0x0202a70c
+    .rodata     start:0x0209bca8 end:0x0209bcf0
+    .bss        start:0x020ab240 end:0x020ab444
 
 // provisional: file name and boundaries
 src/main/code_0202a70c.cpp:
@@ -334,6 +346,7 @@ src/main/code_0202b3ec.cpp:
 // provisional: file name and boundaries
 src/main/code_0202bfd0.cpp:
     .text       start:0x0202bfd0 end:0x0202ccb0
+    .rodata     start:0x0209be98 end:0x0209bebc
 
 // provisional: file name and boundaries
 src/main/code_0202ccb0.cpp:
@@ -491,10 +504,12 @@ src/main/code_02045bb4.cpp:
 // provisional: file name and boundaries
 src/main/code_02046510.cpp:
     .text       start:0x02046510 end:0x02046a30
+    .bss        start:0x020b9930 end:0x020b9960
 
 // provisional: file name and boundaries
 src/main/code_02046a30.cpp:
     .text       start:0x02046a30 end:0x02046f1c
+    .data       start:0x020a4e28 end:0x020a4e2c
 
 // provisional: file name and boundaries
 src/main/code_02046f1c.cpp:
@@ -596,6 +611,7 @@ src/main/code_02053858.cpp:
 // provisional: file name and boundaries
 src/main/code_02053fac.cpp:
     .text       start:0x02053fac end:0x02054830
+    .data       start:0x020a8688 end:0x020a8690
 
 // provisional: file name and boundaries
 src/main/code_02054830.cpp:
@@ -616,6 +632,7 @@ src/main/code_02056bc8.cpp:
 // provisional: file name and boundaries
 src/main/code_0205787c.cpp:
     .text       start:0x0205787c end:0x02058300
+    .bss        start:0x020bd318 end:0x020bd31c
 
 // provisional: file name and boundaries
 src/main/code_02058300.cpp:
@@ -644,6 +661,8 @@ src/main/code_0205aab0.cpp:
 // provisional: file name and boundaries
 src/main/code_0205b768.cpp:
     .text       start:0x0205b768 end:0x0205c43c
+    .rodata     start:0x0209c50c end:0x0209c51c
+    .data       start:0x020a8890 end:0x020a8898
 
 // provisional: file name and boundaries
 src/main/code_0205c43c.cpp:
@@ -652,6 +671,7 @@ src/main/code_0205c43c.cpp:
 // provisional: file name and boundaries
 src/main/code_0205d0e8.cpp:
     .text       start:0x0205d0e8 end:0x0205dd9c
+    .rodata     start:0x0209c51c end:0x0209c524
 
 // provisional: file name and boundaries
 src/main/code_0205dd9c.cpp:
@@ -676,6 +696,7 @@ src/main/code_02060010.cpp:
 // provisional: file name and boundaries
 src/main/code_02060b20.cpp:
     .text       start:0x02060b20 end:0x0206149c
+    .data       start:0x020a8c88 end:0x020a8c90
 
 // provisional: file name and boundaries
 src/main/code_0206149c.cpp:
@@ -704,6 +725,7 @@ src/main/code_020652dc.cpp:
 // provisional: file name and boundaries
 src/main/code_02065a80.cpp:
     .text       start:0x02065a80 end:0x02066778
+    .data       start:0x020a9608 end:0x020a96b0
 
 // provisional: file name and boundaries
 src/main/code_02066778.cpp:
@@ -712,6 +734,7 @@ src/main/code_02066778.cpp:
 // provisional: file name and boundaries
 src/main/code_020667e0.cpp:
     .text       start:0x020667e0 end:0x020674b8
+    .data       start:0x020a97f0 end:0x020a97f4
 
 // provisional: file name and boundaries
 src/main/code_020674b8.cpp:
@@ -835,6 +858,7 @@ libs/NitroSystem/gfd/src/code_020691a0.c:
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_02069250.c:
     .text       start:0x02069250 end:0x02069274
+    .bss        start:0x020c21ec end:0x020c2200
 
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_02069274.c:
@@ -903,6 +927,7 @@ libs/NitroSystem/gfd/src/linked_texture_vram_alloc.c:
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_02069948.c:
     .text       start:0x02069948 end:0x02069b44
+    .bss        start:0x020c2200 end:0x020c221c
 
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_02069b44.c:
@@ -921,6 +946,7 @@ libs/NitroSystem/gfd/src/linked_palette_vram_alloc.c:
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_02069ccc.c:
     .text       start:0x02069ccc end:0x02069d28
+    .bss        start:0x020c221c end:0x020c2238
 
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_02069d28.c:
@@ -1371,6 +1397,7 @@ libs/NitroSystem/snd/src/code_0206ebd4.c:
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206ec74.c:
     .text       start:0x0206ec74 end:0x0206ef2c
+    .bss        start:0x020c55f4 end:0x020c5630
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206ef2c.c:
@@ -1470,6 +1497,7 @@ src/main/code_0206ffcc.cpp:
 // provisional: file name and boundaries
 src/main/code_020702e4.cpp:
     .text       start:0x020702e4 end:0x02070b0c
+    .rodata     start:0x0209ca80 end:0x0209cb44
 
 // provisional: file name and boundaries
 src/main/code_02070b0c.cpp:
@@ -1625,6 +1653,7 @@ libs/NitroSDK/fx/src/code_020728ac.c:
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/code_02072b8c.c:
     .text       start:0x02072b8c end:0x02072e14
+    .rodata     start:0x020a0b44 end:0x020a0c48
 
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/fixed_arctangent.c:
@@ -1920,6 +1949,7 @@ libs/NitroSDK/os/src/code_02076ae4.c:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02076b18.c:
     .text       start:0x02076b18 end:0x02076be4
+    .bss        start:0x020c655c end:0x020c6560
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/os_spinlock.c:
@@ -2372,6 +2402,7 @@ libs/NitroSDK/snd/src/code_0207a7c0.c:
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_0207aaf8.c:
     .text       start:0x0207aaf8 end:0x0207ad04
+    .bss        start:0x020c6c00 end:0x020c8400
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_0207ad04.c:
@@ -2415,6 +2446,7 @@ libs/NitroSDK/pxi/src/code_0207b834.c:
 // provisional: file name and boundaries
 libs/NitroSDK/pxi/src/code_0207bba0.c:
     .text       start:0x0207bba0 end:0x0207bd30
+    .rodata     start:0x020a1890 end:0x020a18b4
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/fs_command.c:
@@ -2584,6 +2616,7 @@ libs/NitroSDK/dgt/src/code_0207e5e0.c:
 // provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_0207e930.c:
     .text       start:0x0207e930 end:0x0207e9c4
+    .rodata     start:0x020a18f4 end:0x020a1948
 
 // provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_0207e9c4.c:
@@ -2757,6 +2790,7 @@ libs/NitroSDK/rtc/src/code_02081170.c:
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_02081290.c:
     .text       start:0x02081290 end:0x02081844
+    .bss        start:0x020c8608 end:0x020c860c
 
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_02081844.c:
@@ -2787,6 +2821,7 @@ libs/NitroSDK/card/src/code_02083150.c:
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_020832ec.c:
     .text       start:0x020832ec end:0x02083370
+    .bss        start:0x020c8620 end:0x020c8624
 
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_02083370.c:
@@ -2851,6 +2886,7 @@ libs/NitroSDK/card/src/code_02084568.c:
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_020846d0.c:
     .text       start:0x020846d0 end:0x020848b4
+    .bss        start:0x020c8f48 end:0x020c8f70
 
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_020848b4.c:
@@ -3121,6 +3157,7 @@ libs/NitroSDK/mb/src/code_02088830.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_020888b0.c:
     .text       start:0x020888b0 end:0x02088d28
+    .data       start:0x020a9b5c end:0x020a9b64
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_segment_read.c:
@@ -3130,6 +3167,7 @@ libs/NitroSDK/mb/src/multiboot_segment_read.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_02088da0.c:
     .text       start:0x02088da0 end:0x02089030
+    .bss        start:0x020c9a44 end:0x020c9a48
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_02089030.c:
@@ -3173,6 +3211,7 @@ libs/NitroSDK/mb/src/code_020897c0.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_02089b68.c:
     .text       start:0x02089b68 end:0x02089dd4
+    .bss        start:0x020c9ab0 end:0x020cf500
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_communication.c:
@@ -3304,6 +3343,7 @@ libs/NitroSDK/ctrdg/src/code_0208c59c.c:
 // provisional: file name and boundaries
 libs/NitroSDK/ctrdg/src/code_0208c5e4.c:
     .text       start:0x0208c5e4 end:0x0208c88c
+    .bss        start:0x020cf584 end:0x020cf728
 
 // provisional: file name and boundaries
 libs/NitroSDK/ctrdg/src/code_0208c88c.c:
@@ -3706,6 +3746,7 @@ libs/msl/src/array_delete.c:
 // provisional: file name and boundaries
 libs/msl/src/code_020951a8.c:
     .text       start:0x020951a8 end:0x02095268
+    .data       start:0x020aa07c end:0x020aa084
 
 // provisional: file name and boundaries
 libs/msl/src/code_02095268.c:
@@ -3757,51 +3798,61 @@ src/main/code_02095618.cpp:
 src/main/code_020959ec.cpp:
     .init       start:0x020959ec end:0x02095a10
     .ctor       start:0x020a1b6c end:0x020a1b70
+    .bss        start:0x020aa0a0 end:0x020aa0bc
 
 // provisional: file name and boundaries
 src/main/code_02095a10.cpp:
     .init       start:0x02095a10 end:0x02095a58
     .ctor       start:0x020a1b70 end:0x020a1b74
+    .bss        start:0x020aa0bc end:0x020aa0e8
 
 // provisional: file name and boundaries
 src/main/code_02095a58.cpp:
     .init       start:0x02095a58 end:0x02095a84
     .ctor       start:0x020a1b74 end:0x020a1b78
+    .bss        start:0x020aa0e8 end:0x020aa18c
 
 // provisional: file name and boundaries
 src/main/code_02095a84.cpp:
     .init       start:0x02095a84 end:0x02095ab0
     .ctor       start:0x020a1b78 end:0x020a1b7c
+    .bss        start:0x020aa190 end:0x020aa2c4
 
 // provisional: file name and boundaries
 src/main/code_02095ab0.cpp:
     .init       start:0x02095ab0 end:0x02095adc
     .ctor       start:0x020a1b7c end:0x020a1b80
+    .bss        start:0x020aa2c4 end:0x020aa2d4
 
 // provisional: file name and boundaries
 src/main/code_02095adc.cpp:
     .init       start:0x02095adc end:0x02095b24
     .ctor       start:0x020a1b80 end:0x020a1b84
+    .bss        start:0x020aa6ec end:0x020aa708
 
 // provisional: file name and boundaries
 src/main/code_02095b24.cpp:
     .init       start:0x02095b24 end:0x02095b50
     .ctor       start:0x020a1b84 end:0x020a1b88
+    .bss        start:0x020aa708 end:0x020aa750
 
 // provisional: file name and boundaries
 src/main/code_02095b50.cpp:
     .init       start:0x02095b50 end:0x02095b7c
     .ctor       start:0x020a1b88 end:0x020a1b8c
+    .bss        start:0x020aa750 end:0x020aa764
 
 // provisional: file name and boundaries
 src/main/code_02095b7c.cpp:
     .init       start:0x02095b7c end:0x02095ba8
     .ctor       start:0x020a1b8c end:0x020a1b90
+    .bss        start:0x020aa764 end:0x020aa7a0
 
 // provisional: file name and boundaries
 src/main/code_02095ba8.cpp:
     .init       start:0x02095ba8 end:0x02095bcc
     .ctor       start:0x020a1b90 end:0x020a1b94
+    .bss        start:0x020aa7a0 end:0x020aa7b0
 
 // provisional: file name and boundaries
 src/main/code_02095bcc.cpp:
@@ -3812,6 +3863,7 @@ src/main/code_02095bcc.cpp:
 src/main/code_02095c44.cpp:
     .init       start:0x02095c44 end:0x02095c70
     .ctor       start:0x020a1b9c end:0x020a1ba0
+    .bss        start:0x020ab008 end:0x020ab224
 
 // provisional: file name and boundaries
 src/main/code_02095c70.cpp:
@@ -3822,11 +3874,13 @@ src/main/code_02095c70.cpp:
 src/main/code_02095c9c.cpp:
     .init       start:0x02095c9c end:0x02095cf4
     .ctor       start:0x020a1ba4 end:0x020a1ba8
+    .bss        start:0x020ab444 end:0x020ab474
 
 // provisional: file name and boundaries
 src/main/code_02095cf4.cpp:
     .init       start:0x02095cf4 end:0x02095d6c
     .ctor       start:0x020a1ba8 end:0x020a1bac
+    .bss        start:0x020ab474 end:0x020ab4b8
 
 // provisional: file name and boundaries
 src/main/code_02095d6c.cpp:
@@ -3837,31 +3891,37 @@ src/main/code_02095d6c.cpp:
 src/main/code_02095d98.cpp:
     .init       start:0x02095d98 end:0x02095dc4
     .ctor       start:0x020a1bb0 end:0x020a1bb4
+    .bss        start:0x020b4d98 end:0x020b6154
 
 // provisional: file name and boundaries
 src/main/code_02095dc4.cpp:
     .init       start:0x02095dc4 end:0x02095de8
     .ctor       start:0x020a1bb4 end:0x020a1bb8
+    .bss        start:0x020b6160 end:0x020b6170
 
 // provisional: file name and boundaries
 src/main/code_02095de8.cpp:
     .init       start:0x02095de8 end:0x02095e14
     .ctor       start:0x020a1bb8 end:0x020a1bbc
+    .bss        start:0x020b6170 end:0x020b61a4
 
 // provisional: file name and boundaries
 src/main/code_02095e14.cpp:
     .init       start:0x02095e14 end:0x02095e40
     .ctor       start:0x020a1bbc end:0x020a1bc0
+    .bss        start:0x020b61a4 end:0x020b61fc
 
 // provisional: file name and boundaries
 src/main/code_02095e40.cpp:
     .init       start:0x02095e40 end:0x02095e6c
     .ctor       start:0x020a1bc0 end:0x020a1bc4
+    .bss        start:0x020b61fc end:0x020b6454
 
 // provisional: file name and boundaries
 src/main/code_02095e6c.cpp:
     .init       start:0x02095e6c end:0x02095e98
     .ctor       start:0x020a1bc4 end:0x020a1bc8
+    .bss        start:0x020b645c end:0x020b6d0c
 
 // provisional: file name and boundaries
 src/main/code_02095e98.cpp:
@@ -3877,11 +3937,13 @@ src/main/code_02095eb0.cpp:
 src/main/code_02095f28.cpp:
     .init       start:0x02095f28 end:0x02095f54
     .ctor       start:0x020a1bd0 end:0x020a1bd4
+    .bss        start:0x020b7948 end:0x020b797c
 
 // provisional: file name and boundaries
 src/main/code_02095f54.cpp:
     .init       start:0x02095f54 end:0x02095f68
     .ctor       start:0x020a1bd4 end:0x020a1bd8
+    .bss        start:0x020b797c end:0x020b7adc
 
 // provisional: file name and boundaries
 src/main/code_02095f68.cpp:
@@ -3892,11 +3954,13 @@ src/main/code_02095f68.cpp:
 src/main/code_02095ff4.cpp:
     .init       start:0x02095ff4 end:0x0209603c
     .ctor       start:0x020a1bdc end:0x020a1be0
+    .bss        start:0x020b7c6c end:0x020b7c98
 
 // provisional: file name and boundaries
 src/main/code_0209603c.cpp:
     .init       start:0x0209603c end:0x02096084
     .ctor       start:0x020a1be0 end:0x020a1be4
+    .bss        start:0x020b7c98 end:0x020b7cc0
 
 // provisional: file name and boundaries
 src/main/code_02096084.cpp:
@@ -3907,31 +3971,37 @@ src/main/code_02096084.cpp:
 src/main/code_020961b0.cpp:
     .init       start:0x020961b0 end:0x020961f8
     .ctor       start:0x020a1be8 end:0x020a1bec
+    .bss        start:0x020bcf00 end:0x020bcf28
 
 // provisional: file name and boundaries
 src/main/code_020961f8.cpp:
     .init       start:0x020961f8 end:0x02096240
     .ctor       start:0x020a1bec end:0x020a1bf0
+    .bss        start:0x020bcf28 end:0x020bcf50
 
 // provisional: file name and boundaries
 src/main/code_02096240.cpp:
     .init       start:0x02096240 end:0x02096288
     .ctor       start:0x020a1bf0 end:0x020a1bf4
+    .bss        start:0x020bcf50 end:0x020bcf78
 
 // provisional: file name and boundaries
 src/main/code_02096288.cpp:
     .init       start:0x02096288 end:0x020962b4
     .ctor       start:0x020a1bf4 end:0x020a1bf8
+    .bss        start:0x020bcf78 end:0x020bd2a0
 
 // provisional: file name and boundaries
 src/main/code_020962b4.cpp:
     .init       start:0x020962b4 end:0x020962e0
     .ctor       start:0x020a1bf8 end:0x020a1bfc
+    .bss        start:0x020bd2a0 end:0x020bd2b8
 
 // provisional: file name and boundaries
 src/main/code_020962e0.cpp:
     .init       start:0x020962e0 end:0x02096364
     .ctor       start:0x020a1bfc end:0x020a1c00
+    .bss        start:0x020bd2b8 end:0x020bd318
 
 // provisional: file name and boundaries
 src/main/code_02096364.cpp:
@@ -3947,51 +4017,61 @@ src/main/code_02096388.cpp:
 src/main/code_020963b4.cpp:
     .init       start:0x020963b4 end:0x020963fc
     .ctor       start:0x020a1c08 end:0x020a1c0c
+    .bss        start:0x020bd370 end:0x020bd398
 
 // provisional: file name and boundaries
 src/main/code_020963fc.cpp:
     .init       start:0x020963fc end:0x02096444
     .ctor       start:0x020a1c0c end:0x020a1c10
+    .bss        start:0x020bd398 end:0x020bd3c0
 
 // provisional: file name and boundaries
 src/main/code_02096444.cpp:
     .init       start:0x02096444 end:0x0209648c
     .ctor       start:0x020a1c10 end:0x020a1c14
+    .bss        start:0x020bd3c0 end:0x020bd3e8
 
 // provisional: file name and boundaries
 src/main/code_0209648c.cpp:
     .init       start:0x0209648c end:0x020964d4
     .ctor       start:0x020a1c14 end:0x020a1c18
+    .bss        start:0x020bd3e8 end:0x020bd410
 
 // provisional: file name and boundaries
 src/main/code_020964d4.cpp:
     .init       start:0x020964d4 end:0x0209651c
     .ctor       start:0x020a1c18 end:0x020a1c1c
+    .bss        start:0x020bd410 end:0x020bd438
 
 // provisional: file name and boundaries
 src/main/code_0209651c.cpp:
     .init       start:0x0209651c end:0x02096564
     .ctor       start:0x020a1c1c end:0x020a1c20
+    .bss        start:0x020bd438 end:0x020bd460
 
 // provisional: file name and boundaries
 src/main/code_02096564.cpp:
     .init       start:0x02096564 end:0x020965ac
     .ctor       start:0x020a1c20 end:0x020a1c24
+    .bss        start:0x020bd460 end:0x020bd488
 
 // provisional: file name and boundaries
 src/main/code_020965ac.cpp:
     .init       start:0x020965ac end:0x020965f4
     .ctor       start:0x020a1c24 end:0x020a1c28
+    .bss        start:0x020bd488 end:0x020bd4b4
 
 // provisional: file name and boundaries
 src/main/code_020965f4.cpp:
     .init       start:0x020965f4 end:0x0209663c
     .ctor       start:0x020a1c28 end:0x020a1c2c
+    .bss        start:0x020bd4b4 end:0x020bd4dc
 
 // provisional: file name and boundaries
 src/main/code_0209663c.cpp:
     .init       start:0x0209663c end:0x02096684
     .ctor       start:0x020a1c2c end:0x020a1c30
+    .bss        start:0x020bd4dc end:0x020bd504
 
 // provisional: file name and boundaries
 src/main/code_02096684.cpp:
@@ -4012,13 +4092,16 @@ src/main/code_0209668c.cpp:
 src/main/code_02096690.cpp:
     .init       start:0x02096690 end:0x020966bc
     .ctor       start:0x020a1c3c end:0x020a1c40
+    .bss        start:0x020bd520 end:0x020c1534
 
 // provisional: file name and boundaries
 src/main/code_020966bc.cpp:
     .init       start:0x020966bc end:0x020966e8
     .ctor       start:0x020a1c40 end:0x020a1c44
+    .bss        start:0x020c159c end:0x020c1c68
 
 // provisional: file name and boundaries
 src/main/code_020966e8.cpp:
     .init       start:0x020966e8 end:0x02096714
     .ctor       start:0x020a1c44 end:0x020a1c48
+    .bss        start:0x020c1c68 end:0x020c1ca8

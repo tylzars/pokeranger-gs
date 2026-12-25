@@ -6,6 +6,7 @@ _ZN24UnkStruct_ov014_020d00c08func_v10Ev kind:function(arm,size=0x4) addr:0x020d
 _ZN24UnkStruct_ov014_020d00c08func_v12Ev kind:function(arm,size=0x4) addr:0x020d00f0
 _ZN24UnkStruct_ov014_020d00c07func_v2Ev kind:function(arm,size=0x2c) addr:0x020d00f4
 _ZN24UnkStruct_ov014_020d00c07func_v3Ev kind:function(arm,size=0x4) addr:0x020d0120
-data_ov014_020d0140 kind:data(any) addr:0x020d0140
+_ZTI24UnkStruct_ov014_020d00c0 kind:data(any) addr:0x020d0140
 data_ov014_020d014c kind:data(any) addr:0x020d014c
+_ZTV24UnkStruct_ov014_020d00c0 kind:data(any) addr:0x020d015c
 data_ov014_020d0164 kind:data(any) addr:0x020d0164
