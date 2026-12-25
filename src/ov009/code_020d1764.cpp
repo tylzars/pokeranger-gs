@@ -293,10 +293,11 @@ void func_ov009_020d1a44(struct Unkov009_020d0450_2 *a0) {
     v5 = v4[v3];
     v6 = 1;
     v8 = a0->mUnk_2534 - v5;
+    s32 count = v8 + 1;
     if ((v4[v3 + 1]) != 0) {
         v6 = (v4[v3 + 1]) - v5 + 1;
     }
-    OS_SPrintf((char *) sp14, (const char *) data_ov009_020d4934, v8 + 1);
+    OS_SPrintf((char *) sp14, (const char *) data_ov009_020d4934, count);
     func_02016750((struct Unk02016750 *) a0->mUnk_20, 0, 0x11, (void *) sp14, 6, 4, 1, 0, 0);
     OS_SPrintf((char *) sp14, (const char *) data_ov009_020d4934, v6);
     func_02016750((struct Unk02016750 *) a0->mUnk_20, 0, 0x11, (void *) sp14, 0x13, 4, 1, 0, 0);
@@ -332,7 +333,6 @@ void CDictionaryScene::func_ov009_020d1d04() {
 extern s32 data_ov009_020d2fe0[];
 extern s32 data_ov009_020d3d70[];
 
-// non-matching: regs
 void func_ov009_020d1dbc(struct Unkov009_020d0450_2 *a0) {
     UnkStruct_020aa770 *v1;
     s32 v2;
@@ -365,10 +365,11 @@ void func_ov009_020d1dbc(struct Unkov009_020d0450_2 *a0) {
     v5 = v3[v4 + 1];
     v7 = 1;
     s32 v8 = a0->mUnk_2534 - v6;
+    s32 count = v8 + 1;
     if (v5 != 0) {
         v7 = v5 - v6 + 1;
     }
-    OS_SPrintf((char *) sp14, (const char *) ((u8 *) &data_ov009_020d4934), v8 + 1);
+    OS_SPrintf((char *) sp14, (const char *) ((u8 *) &data_ov009_020d4934), count);
     func_02016750((struct Unk02016750 *) a0->mUnk_20, 0, 0x11, (void *) sp14, 6, 4, 1, 0, 0);
     OS_SPrintf((char *) sp14, (const char *) ((u8 *) &data_ov009_020d4934), v7);
     func_02016750((struct Unk02016750 *) a0->mUnk_20, 0, 0x11, (void *) sp14, 0x13, 4, 1, 0, 0);
