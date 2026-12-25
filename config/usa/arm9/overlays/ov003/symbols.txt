@@ -2310,7 +2310,7 @@ _ZTI18CCommuCaptureScene kind:data(any) addr:0x0211c67c
 _ZTS18CCommuCaptureScene kind:data(any) addr:0x0211c688
 _ZTV18CCommuCaptureScene kind:data(any) addr:0x0211c6a0
 data_ov003_0211c6a8 kind:data(any) addr:0x0211c6a8
-data_ov003_0211c6e4 kind:data(any) addr:0x0211c6e4
+@5954 kind:data(any) addr:0x0211c6e4 local
 _ZTI20CCommuCaptureContext kind:data(any) addr:0x0211c6f4
 _ZTS20CCommuCaptureContext kind:data(any) addr:0x0211c700
 _ZTV20CCommuCaptureContext kind:data(any) addr:0x0211c718

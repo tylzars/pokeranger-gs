@@ -1,3 +1,4 @@
+#include "main/code_02009e6c.h"
 #include "ov026/code_020db200.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -25,60 +26,45 @@
 #include "main/code_0200191c.h"
 #include "registers.h"
 
-struct Unkov026_020db200Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-// non-matching: size, frame
 void CMultiPlayQuestSelectScene::func_v17() {
-    u8 sp1c[32];
-    struct Unkov026_020db200Z sp0;
+    struct Unk02009e34 v1;
+    struct Unk02009e6c v2;
 
-    func_02009e34((struct Unk02009e34 *) sp1c);
-    func_02009e64((struct Unk02009e34 *) sp1c, 0);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 0;
-    sp0.mUnk_0c = 3;
-    sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
-    func_02009e64((struct Unk02009e34 *) sp1c, 1);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 1;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
-    func_02009e64((struct Unk02009e34 *) sp1c, 2);
-    sp0.mUnk_10 = 0;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 2;
-    sp0.mUnk_08 = 2;
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
-    sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
-    func_02009e64((struct Unk02009e34 *) sp1c, 3);
-    sp0.mUnk_14 = 0;
-    sp0.mUnk_18 = 0;
-    sp0.mUnk_00 = 2;
-    sp0.mUnk_04 = 3;
-    sp0.mUnk_08 = 3;
-    sp0.mUnk_0c = 1;
-    sp0.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
-    func_02009e60(sp1c);
+    func_02009e34(&v1);
+    func_02009e64(&v1, 0);
+    v2.func_02009e6c_inline();
+    v2.mUnk_00 = 2;
+    v2.mUnk_04 = 2;
+    v2.mUnk_08 = 0;
+    v2.mUnk_0c = 3;
+    v2.mUnk_10 = 0;
+    func_02009e6c(&v1, &v2);
+    func_02009e64(&v1, 1);
+    v2.func_02009e6c_inline();
+    v2.mUnk_00 = 2;
+    v2.mUnk_04 = 2;
+    v2.mUnk_08 = 1;
+    v2.mUnk_0c = 1;
+    v2.mUnk_10 = 0;
+    func_02009e6c(&v1, &v2);
+    func_02009e64(&v1, 2);
+    v2.mUnk_10 = 0;
+    v2.func_02009e6c_inline();
+    v2.mUnk_00 = 2;
+    v2.mUnk_04 = 2;
+    v2.mUnk_08 = 2;
+    v2.mUnk_0c = 1;
+    v2.mUnk_10 = 0;
+    func_02009e6c(&v1, &v2);
+    func_02009e64(&v1, 3);
+    v2.func_02009e6c_inline();
+    v2.mUnk_00 = 2;
+    v2.mUnk_04 = 3;
+    v2.mUnk_08 = 3;
+    v2.mUnk_0c = 1;
+    v2.mUnk_10 = 0;
+    func_02009e6c(&v1, &v2);
+    func_02009e60((u8 *) &v1);
 }
 
 void CMultiPlayQuestSelectScene::func_v21() {

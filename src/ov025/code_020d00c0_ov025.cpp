@@ -69,29 +69,28 @@ CDoubleScreenScene::CDoubleScreenScene() {}
 
 CDoubleScreenScene::~CDoubleScreenScene() {}
 
-// non-matching: regs, sched
 void CDoubleScreenScene::func_v9() {
     func_0206512c();
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
     data_020aa7a0.func_02009dd0(1);
     data_020aa7a0.func_02009de4(0x20);
-    ((s32(*)(...)) GX_SetBankForBG)(2);
-    ((s32(*)(...)) func_02073858)(0x40);
-    ((s32(*)(...)) func_02073708)(0x10);
+    GX_SetBankForBG(2);
+    func_02073858(0x40);
+    func_02073708(0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
-    ((s32(*)(...)) GX_SetBankForLCDC)(8);
+    GX_SetBankForLCDC(8);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
-    ((s32(*)(...)) GXS_SetGraphicsMode)(5);
+    GXS_SetGraphicsMode(5);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);

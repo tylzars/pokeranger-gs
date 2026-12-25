@@ -28,8 +28,8 @@ data_ov021_020d25fc kind:data(any) addr:0x020d25fc ambiguous
 data_ov021_020d2638 kind:data(any) addr:0x020d2638 ambiguous
 _ZTI17CNameEntryUsScene kind:data(any) addr:0x020d26e0
 data_ov021_020d26ec kind:data(any) addr:0x020d26ec
-_ZTS17CNameEntryUsScene kind:data(any) addr:0x020d26fc
+_ZTS17CNameEntryUsScene kind:data(any) addr:0x020d26fc weak
 _ZTV17CNameEntryUsScene kind:data(any) addr:0x020d2710
 data_ov021_020d2718 kind:data(any) addr:0x020d2718
-data_ov021_020d2750 kind:data(any) addr:0x020d2750
+@3692 kind:data(any) addr:0x020d2750 local
 data_ov021_020d2768 kind:data(any) addr:0x020d2768

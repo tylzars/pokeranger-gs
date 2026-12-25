@@ -180,7 +180,18 @@ static inline void func_ov027_020e00fc_inline(Unkov027_020dec64 *a, u32 n,
     func_ov027_020e0fc8(a, n, b);
 }
 
-// non-matching: frame, order
+static inline void func_ov027_020e00fc_inline2(Unkov027_020dec64 *a, u32 n) {
+    func_ov027_020e00fc_inline(a, n);
+}
+
+static inline void func_ov027_020e00fc_inline3(Unkov027_020dec64 *a, Unkov027_020e1298 b, Unkov027_020e1298 c) {
+    func_ov027_020e1048(a, b, c, Unkov027_020dfe50C());
+}
+
+static inline void func_ov027_020e00fc_inline4(Unkov027_020dec64 *a) {
+    a->func_ov027_020dec64_inline17(Unkov027_020dfe50C());
+}
+
 void func_ov027_020e00fc(struct Unkov027_020dec64 *a0, s32 *const &a1) {
     if (a0->mUnk_08 + 1 < a0->mUnk_0c) {
         s32 **slot = &a0->mUnk_00[(a0->mUnk_04 + a0->mUnk_08) % a0->mUnk_0c];
@@ -192,16 +203,15 @@ void func_ov027_020e00fc(struct Unkov027_020dec64 *a0, s32 *const &a1) {
     }
     Unkov027_020e03e4 v1(&a0->func_ov027_020dec64_inline18());
     u32 size = func_ov027_020e02bc(a0, 1);
-    func_ov027_020e00fc_inline(&v1, size, Unkov027_020dfe50C());
+    func_ov027_020e00fc_inline2(&v1, size);
     v1.mUnk_04 = a0->mUnk_08;
     s32 **slot = &v1.mUnk_00[v1.mUnk_04];
     if (slot) {
         *slot = a1;
     }
     v1.mUnk_08++;
-    func_ov027_020e1048(&v1, a0->func_ov027_020dec64_inline3(), a0->func_ov027_020dec64_inline4(),
-                        Unkov027_020dfe50C());
-    a0->func_ov027_020dec64_inline17(Unkov027_020dfe50C());
+    func_ov027_020e00fc_inline3(&v1, a0->func_ov027_020dec64_inline3(), a0->func_ov027_020dec64_inline4());
+    func_ov027_020e00fc_inline4(a0);
     a0->func_ov027_020dec64_inline14(v1);
     func_ov027_020e0f84(&v1);
 }

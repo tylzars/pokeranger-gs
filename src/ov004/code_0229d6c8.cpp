@@ -90,11 +90,10 @@ s32 func_ov004_0229d7c4(u8 *a0, u64 a1, s32 a2) {
     i = 0;
     s32 v2 = 0;
     for (; i < 16; i++) {
-        u64 v3 = data_ov004_022b0048[i];
-        if (a1 >= v3) {
-            u32 v4 = a1 / v3;
+        if (a1 >= data_ov004_022b0048[i]) {
+            u32 v4 = a1 / data_ov004_022b0048[i];
+            a1 -= v4 * data_ov004_022b0048[i];
             a0[v1] = v4 + '0';
-            a1 -= v4 * v3;
             v2 = 1;
             v1++;
         } else if (v2 != 0 || 17 - i <= a2) {

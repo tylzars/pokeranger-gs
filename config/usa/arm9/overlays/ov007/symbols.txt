@@ -24,4 +24,4 @@ _ZTS10CSignScene kind:data(any) addr:0x020d24ec
 data_ov007_020d24fc kind:data(any) addr:0x020d24fc
 _ZTV10CSignScene kind:data(any) addr:0x020d250c
 data_ov007_020d2514 kind:data(any) addr:0x020d2514
-data_ov007_020d254c kind:data(byte[16]) addr:0x020d254c
+@5372 kind:data(byte[16]) addr:0x020d254c local

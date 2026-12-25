@@ -108,7 +108,7 @@ l_end:
 void CMultiPlayTradeScene::func_ov026_020e4f18() {
     func_02016878((Unk02016750 *) &mUnk_10, 0, 0x25, 0);
     func_02016750((Unk02016750 *) &mUnk_10, 0, 0x25, func_0200918c(mUnk_2398, (Unk02026704Y *) 0x10000f6, 0xe),
-                  mUnk_2644, mUnk_2648, 1, 1, 0);
+                  mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
 }
 
 s32 CMultiPlayTradeScene::func_ov026_020e4f90() {

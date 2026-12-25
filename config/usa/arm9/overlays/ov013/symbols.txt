@@ -16,7 +16,7 @@ data_ov013_020d1098 kind:data(any) addr:0x020d1098 ambiguous
 @3865 kind:data(any) addr:0x020d10e4 local
 _ZTI15CSubMap003Scene kind:data(any) addr:0x020d11a0
 data_ov013_020d11ac kind:data(any) addr:0x020d11ac
-_ZTS15CSubMap003Scene kind:data(any) addr:0x020d11bc
+_ZTS15CSubMap003Scene kind:data(any) addr:0x020d11bc weak
 _ZTV15CSubMap003Scene kind:data(any) addr:0x020d11d0
 data_ov013_020d11d8 kind:data(any) addr:0x020d11d8
-data_ov013_020d1210 kind:data(any) addr:0x020d1210
+@3944 kind:data(any) addr:0x020d1210 local

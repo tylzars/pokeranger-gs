@@ -34,36 +34,36 @@ CMultiPlayTradeScene::CMultiPlayTradeScene() : CMultiPlayTransmissionMenuScene(3
     MI_CpuFill8(mUnk_248c, 0, 0xc);
     MI_CpuFill8(mUnk_2594, 0, 0x20);
     MI_CpuFill8(mUnk_25b4, 0, 0x20);
-    mUnk_25d4 = 0;
-    mUnk_25d8 = 1;
-    mUnk_25dc = 0x20;
-    mUnk_25e0 = 1;
-    mUnk_25e4 = 0x1f;
-    mUnk_25e8 = 1;
-    mUnk_25ec = 0x1e;
-    mUnk_25f0 = 1;
-    mUnk_25f4 = 0x60;
-    mUnk_25f8 = 2;
-    mUnk_25fc = 0x24;
-    mUnk_2600 = 5;
-    mUnk_2604 = 0x24;
-    mUnk_2608 = 5;
-    mUnk_260c = 0x24;
-    mUnk_2610 = 5;
-    mUnk_2614 = 0x24;
-    mUnk_2618 = 5;
-    mUnk_261c = 0x24;
-    mUnk_2620 = 5;
-    mUnk_2624 = 0x24;
-    mUnk_2628 = 5;
-    mUnk_262c = 0x24;
-    mUnk_2630 = 5;
-    mUnk_2634 = 0x24;
-    mUnk_2638 = 5;
-    mUnk_263c = 0x3c;
-    mUnk_2640 = 4;
-    mUnk_2644 = 0x3c;
-    mUnk_2648 = 4;
+    mUnk_25d4[0] = 0;
+    mUnk_25d4[1] = 1;
+    mUnk_25d4[2] = 0x20;
+    mUnk_25d4[3] = 1;
+    mUnk_25d4[4] = 0x1f;
+    mUnk_25d4[5] = 1;
+    mUnk_25d4[6] = 0x1e;
+    mUnk_25d4[7] = 1;
+    mUnk_25d4[8] = 0x60;
+    mUnk_25d4[9] = 2;
+    mUnk_25d4[10] = 0x24;
+    mUnk_25d4[11] = 5;
+    mUnk_25d4[12] = 0x24;
+    mUnk_25d4[13] = 5;
+    mUnk_25d4[14] = 0x24;
+    mUnk_25d4[15] = 5;
+    mUnk_25d4[16] = 0x24;
+    mUnk_25d4[17] = 5;
+    mUnk_25d4[18] = 0x24;
+    mUnk_25d4[19] = 5;
+    mUnk_25d4[20] = 0x24;
+    mUnk_25d4[21] = 5;
+    mUnk_25d4[22] = 0x24;
+    mUnk_25d4[23] = 5;
+    mUnk_25d4[24] = 0x24;
+    mUnk_25d4[25] = 5;
+    mUnk_25d4[26] = 0x3c;
+    mUnk_25d4[27] = 4;
+    mUnk_25d4[28] = 0x3c;
+    mUnk_25d4[29] = 4;
 }
 
 CMultiPlayTradeScene::~CMultiPlayTradeScene() {}
@@ -316,8 +316,8 @@ void CMultiPlayTradeScene::func_ov026_020e3ffc() {
             mUnk_10.func_02016c84(0, i, mUnk_248c[i]);
             mUnk_10.func_02016878(0, i + 0x18, 0);
             if (i < mUnk_2484) {
-                mUnk_10.func_02016750(0, i + 0x18, data_020b99f8->func_020445fc(mUnk_248c[i]), (&mUnk_25d4)[j],
-                                      (&mUnk_25d4)[j + 1], 1, 1, 0);
+                mUnk_10.func_02016750(0, i + 0x18, data_020b99f8->func_020445fc(mUnk_248c[i]), mUnk_25d4[j],
+                                      mUnk_25d4[j + 1], 1, 1, 0);
             }
             mUnk_10.func_02016dfc(0, i, 1);
         } else {
@@ -354,5 +354,6 @@ void CMultiPlayTradeScene::func_ov026_020e4168() {
 void CMultiPlayTradeScene::func_ov026_020e4198() {
     func_02016878((struct Unk02016750 *) &mUnk_10, 0, 0x1b, 0);
     func_02016750((struct Unk02016750 *) &mUnk_10, 0, 0x1b,
-                  func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f6, 0xc), mUnk_25f4, mUnk_25f8, 3, 1, 0);
+                  func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f6, 0xc), mUnk_25d4[8], mUnk_25d4[9], 3, 1,
+                  0);
 }

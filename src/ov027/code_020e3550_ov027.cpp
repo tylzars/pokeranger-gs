@@ -251,7 +251,12 @@ void func_ov027_020e3a00(Unkov027_020e3a00_4 *a0, Unk02062598_3 *a1, Unk02016900
     a0->mUnk_40 = 0;
 }
 
-// non-matching: size, frame
+static inline Unkov027_020e3ac0 &func_ov027_020e3ac0_inline(Unkov027_020e4984 *a0) {
+    Unkov027_020dfe50 *v1 = (Unkov027_020dfe50 *) a0;
+
+    return ((Unkov027_020e3ac0 *) v1->mUnk_08.func_ov027_020dec64_inline(v1->mUnk_00 / 0x33u))[v1->mUnk_00 % 0x33u];
+}
+
 void func_ov027_020e3ac0(Unkov027_020e3a00_4 *a0) {
     s32 v1;
 
@@ -264,10 +269,7 @@ void func_ov027_020e3ac0(Unkov027_020e3a00_4 *a0) {
         if (a0->mUnk_50 != 0) {
             return;
         }
-        u32 index = a0->mUnk_24.mUnk_00;
-        Unkov027_020e3ac0 *block =
-            (Unkov027_020e3ac0 *) a0->mUnk_24.mUnk_08[(a0->mUnk_24.mUnk_0c + index / 0x33) % a0->mUnk_24.mUnk_14];
-        Unkov027_020e3ac0 item = block[index % 0x33];
+        Unkov027_020e3ac0 item = func_ov027_020e3ac0_inline(&a0->mUnk_24);
         func_ov027_020e4984((Unkov027_020e4984 *) &a0->mUnk_24, 1, Unkov027_020e3a00E());
         a0->mUnk_3c = item.mUnk_00;
         a0->mUnk_40 = item.mUnk_04;

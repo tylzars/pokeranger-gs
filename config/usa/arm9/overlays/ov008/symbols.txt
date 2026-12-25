@@ -42,8 +42,8 @@ data_ov008_020d4320 kind:data(any) addr:0x020d4320
 data_ov008_020d4368 kind:data(any) addr:0x020d4368
 _ZTI13CBrowserScene kind:data(any) addr:0x020d43c0
 data_ov008_020d43cc kind:data(any) addr:0x020d43cc
-_ZTS13CBrowserScene kind:data(any) addr:0x020d43dc
+_ZTS13CBrowserScene kind:data(any) addr:0x020d43dc weak
 _ZTV13CBrowserScene kind:data(any) addr:0x020d43ec
 data_ov008_020d43f4 kind:data(any) addr:0x020d43f4
-data_ov008_020d442c kind:data(any) addr:0x020d442c
+@3709 kind:data(any) addr:0x020d442c local
 data_ov008_020d4440 kind:data(any) addr:0x020d4440
