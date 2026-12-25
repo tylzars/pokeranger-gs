@@ -4,6 +4,7 @@
 #include "main/code_02022580.h"
 #include "main/code_02025fc4.h"
 
+class IDrawableListener;
 class UnkStruct_02023088;
 struct Unk02026a44;
 struct Unk02026a44B;
@@ -237,7 +238,7 @@ public:
     void func_02033c28();
     CEnvEffectPrimTri();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v8(u32 a1);
@@ -284,7 +285,7 @@ public:
     void func_0203d030();
     void func_0203d128();
     virtual ~CEnvEffectMorpthPrimTri();
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v9();

@@ -6,6 +6,7 @@
 #include "ov003/code_020d25ac.h"
 #include "main/code_02012314.h"
 
+class IDrawableListener;
 struct Unkov003_020e7e10Y;
 struct Unk020291bcB;
 class CCaptureDeltaPolygon;
@@ -34,7 +35,7 @@ class CCaptureDeltaPolygon : public CDrawable {
 public:
     virtual ~CCaptureDeltaPolygon() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020e7bac(Unk020031ac *a1, s32 a2);
     void func_ov003_020e8028();
     void func_ov003_020e8154();

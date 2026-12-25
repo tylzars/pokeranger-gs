@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02012314.h"
 
+class IDrawableListener;
 struct Unk020291bcB;
 struct Unk0203f8f4Z;
 struct Unk0203fb18Y;
@@ -200,7 +201,7 @@ public:
     }
     virtual ~CFieldTargetLine();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;

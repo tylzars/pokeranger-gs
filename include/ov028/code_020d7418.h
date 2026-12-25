@@ -4,6 +4,7 @@
 #include "ov028/code_020dd2bc.h"
 #include "main/code_02012314.h"
 
+class IDrawableListener;
 struct Unkov028_020d7b08Y;
 struct Unkov028_020d795c_2;
 struct Unk02002150Z;
@@ -53,7 +54,7 @@ public:
     void func_ov028_020d8350();
     virtual ~CDemoLine();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 00c */ s32 mUnk_0c;
     /* 010 */ struct Unkov028_020d7b08Z mUnk_10[0x100];

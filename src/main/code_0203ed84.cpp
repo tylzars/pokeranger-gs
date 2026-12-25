@@ -19,6 +19,7 @@
 #include "main/code_0203e6e4.h"
 #include "registers.h"
 #include "main/code_0205b768.h"
+#include "main/code_0200ce30.h"
 
 inline CCsv2BinData::~CCsv2BinData() {}
 
@@ -68,7 +69,7 @@ static inline void func_0203ed84_inline5(s16 a0, s16 a1) {
 }
 
 // non-matching: regs, order
-void CFieldCaptureLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
     struct Unk0203f0bcC v1[256];
     struct Unk0203ed84B *v3;
     u32 v4;
@@ -122,7 +123,7 @@ void CFieldCaptureLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         reg_G3_END_VTXS = 0;
     }
     if (a1) {
-        (*(*a1))(a1);
+        a1->func_v0();
     }
 }
 
@@ -190,7 +191,7 @@ s32 CFieldTargetLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
 }
 
 // non-matching: regs, sched
-void CFieldTargetLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CFieldTargetLine::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     u16 angle = FX_Atan2Idx(mUnk_1c - mUnk_14, mUnk_18 - mUnk_10);
@@ -204,7 +205,7 @@ void CFieldTargetLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     func_0203ed84_inline5((mUnk_10 + sin * 3) >> 12, (mUnk_14 - cos * 3) >> 12);
     reg_G3_END_VTXS = 0;
     if (a1 != 0) {
-        ((UnkStruct_020a29a4B *) a1)->func_v0();
+        a1->func_v0();
     }
 }
 

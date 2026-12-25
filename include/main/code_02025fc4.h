@@ -4,6 +4,7 @@
 #include "main/code_02022580.h"
 #include "main/code_02023f64.h"
 
+class IDrawableListener;
 struct Unk02026704X_2;
 struct Unk02026704Y_2;
 struct Unk02026044_2;
@@ -169,7 +170,7 @@ public:
     void func_020300d0(UnkStruct_02023088 *a1);
     virtual ~CEnvEfParamPrim();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v8(u32 a1);

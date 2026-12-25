@@ -1151,7 +1151,7 @@ s32 CSkyEventFlightState::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 0;
 }
 
-void CSkyEventFlightState::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {}
+void CSkyEventFlightState::func_v3(IDrawableListener *a1) {}
 
 CSkyEventFlightState::~CSkyEventFlightState() {}
 

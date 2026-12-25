@@ -23,6 +23,7 @@
 #include "ov003/code_020f37b8.h"
 #include "ov003/code_020f8eac.h"
 #include "main/code_0206149c.h"
+#include "main/code_0200ce30.h"
 
 char data_ov003_0211c2c4[12] = "%s%s%s%s%s";
 char data_ov003_0211c2d0[4] = " ";
@@ -224,7 +225,7 @@ s32 CCaptureBeforeState::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-void CCaptureBeforeState::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureBeforeState::func_v3(IDrawableListener *a1) {
     *(volatile s32 *) 0x40004a8 = 0;
     *(volatile s32 *) 0x40004a4 = 0x1f00c0;
     *(volatile s32 *) 0x4000480 = 0;

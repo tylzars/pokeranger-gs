@@ -30,17 +30,14 @@ s32 CCaptureDeltaChargePoint::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 3;
 }
 
-void CCaptureDeltaChargePoint::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
     s32 v4;
-    s32 (***v6)(...);
     s32 v5;
-    s32 (***v1)(...);
     s32 v3;
     s32 v2;
 
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
     reg_G3_POLYGON_ATTR = 0x1f1f00c0;
-    v1 = a1;
     v2 = mUnk_1c >> 4 << 1;
     G3_RotZ(FX_SinCosTable_[v2], FX_SinCosTable_[v2 + 1]);
     v3 = 0;
@@ -59,11 +56,10 @@ void CCaptureDeltaChargePoint::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         v3++;
     } while (v3 < 3);
     G3_PopMtx(0);
-    v6 = v1;
-    if (!v6) {
+    if (!a1) {
         return;
     }
-    (*(*v6))(v6);
+    a1->func_v0();
 }
 
 struct Unkov003_020e6c58_14 {
@@ -450,9 +446,8 @@ static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s3
     reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }
 
-void CCaptureCircle::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureCircle::func_v3(IDrawableListener *a1) {
     struct Unkov003_020e7488 *a0 = (struct Unkov003_020e7488 *) this;
-    FN **p1 = (FN **) a1;
     reg_G3_TEXIMAGE_PARAM = 0;
     func_ov003_020e7488_inline0(0, 0, 3, a0->mUnk_20, a0->mUnk_24, 0);
     reg_G3_COLOR = a0->mUnk_38;
@@ -472,8 +467,8 @@ void CCaptureCircle::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         func_ov003_020e7488_vtxXY((q->b.mUnk_00 - (ex * 2)) >> 0xc, (q->b.mUnk_04 + (ey << 1)) >> 0xc);
     }
     G3_End();
-    if (p1) {
-        ((UnkVirtuals *) p1)->func_v0();
+    if (a1) {
+        a1->func_v0();
     }
 }
 

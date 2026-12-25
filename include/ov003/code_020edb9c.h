@@ -11,6 +11,8 @@
 #include "types.h"
 #include "main/code_02012fcc.h"
 
+class IDrawableListener;
+
 struct Unkov003_020f7744 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 mUnk_02;
@@ -31,7 +33,7 @@ class UnkStruct_ov003_020ee518 : public CDrawable {
 public:
     virtual ~UnkStruct_ov003_020ee518() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ u8 pad_0c[0x10];
 };

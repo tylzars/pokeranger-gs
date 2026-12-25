@@ -673,9 +673,8 @@ struct Unkov002_020dad00 {
 
 typedef s32 (*FN)(...);
 
-void CFieldColorFilter::func_v3(s32 (***param_1)(...), s32 a2, s32 a3) {
+void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
     struct Unkov002_020dad00 *a0 = (struct Unkov002_020dad00 *) this;
-    FN **a1 = (FN **) param_1;
     *(volatile s32 *) 0x40004a8 = 0;
     *(volatile s32 *) 0x40004a4 = (a0->mUnk_14 >> 0xc << 0x10) | 0xc0;
     *(volatile s32 *) 0x4000480 = a0->mUnk_10;
@@ -687,10 +686,10 @@ void CFieldColorFilter::func_v3(s32 (***param_1)(...), s32 a2, s32 a3) {
     *(volatile s32 *) 0x4000494 = 0x100;
     *(volatile s32 *) 0x4000504 = 0;
     *(volatile s32 *) 0x4000450 = 0;
-    if (!a1) {
+    if (!param_1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    param_1->func_v0();
 }
 
 struct Unk02010668_9 {

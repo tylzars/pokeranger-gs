@@ -13,6 +13,7 @@
 #include "main/code_02031c6c.h"
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
+#include "main/code_0200ce30.h"
 
 const struct Unk0209bdb8 data_0209c0bc = {2, {0, 0}, 0xf00, -64, 0};
 
@@ -522,9 +523,8 @@ struct Unk02031afcB_2 {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectAvalanche::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectAvalanche::func_v3(IDrawableListener *a1) {
     struct Unk020318ec *a0 = (struct Unk020318ec *) this;
-    FN **p1 = (FN **) a1;
     struct Unk02031afcB_2 *v1;
     s32 v2;
 
@@ -549,10 +549,10 @@ void CEnvEffectAvalanche::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_228);
         func_020319ac(a0);
     }
-    if (!p1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    a1->func_v0();
 }
 
 void CEnvEffectAvalanche::func_v19() {

@@ -13,6 +13,7 @@
 #include "mi_dma_itcm.h"
 #include "main/code_0202f9c8.h"
 #include "unk_virtuals.h"
+#include "main/code_0200ce30.h"
 
 struct Unk02029298B_10 {
     /* 00 */ struct Unk020292c4B_3 *mUnk_00;
@@ -353,10 +354,10 @@ struct Unk0202b87cC_2 {
 typedef s32 (*FN)(...);
 
 // non-matching: regs, sched
-void CEnvEffectEncounter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
     struct Unk0202b87c *a0 = (struct Unk0202b87c *) this;
-    FN **p1 = (FN **) a1;
-    FN **v1 __attribute__((aligned(4)));
+    IDrawableListener *p1 = a1;
+    IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk0202b87cC_2 *v2;
     s32 v3;
     struct Unk0202b87cE_2 *v5;
@@ -369,7 +370,7 @@ void CEnvEffectEncounter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v12;
     s32 v13;
     s32 v14;
-    FN **v15;
+    IDrawableListener *v15;
 
     v1 = p1;
     if (a0->mUnk_3c != 0) {
@@ -430,7 +431,7 @@ void CEnvEffectEncounter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!v15) {
         return;
     }
-    (*(*v15))(v15);
+    v15->func_v0();
 }
 
 void CEnvEffectEncounter::func_v19() {

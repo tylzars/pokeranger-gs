@@ -9,6 +9,7 @@
 #include "ov003/code_020ff7fc.h"
 #include "main/code_0200ab40.h"
 
+class IDrawableListener;
 struct Unkov003_02108344;
 struct Unk01ff8050B;
 struct Unk020a1e78;
@@ -43,7 +44,7 @@ public:
     virtual void func_v5();
     virtual ~CSkyEventFlightState();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 (**mUnk_14)(...);

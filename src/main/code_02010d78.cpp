@@ -3,6 +3,7 @@
 #include "main/code_02010000.h"
 #include "main/code_0200c14c.h"
 #include "registers.h"
+#include "main/code_0200ce30.h"
 
 u8 data_020a2898[8] = {0x1a, 0x18, 0x12, 0x10, 0x0c, 0x08, 0x04, 0x00};
 u8 data_020a28b0[8] = {0x1c, 0x1a, 0x12, 0x11, 0x0f, 0x0a, 0x06, 0x02};
@@ -53,7 +54,7 @@ static inline s32 func_v3_inline8(UnkStruct_02010d78 *a) {
     return a->mUnk_04;
 }
 
-void CActor::CDrawImp::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     s32 i;
     BOOL v1 = (mUnk_3c & 2) != 0;
     BOOL b1 = (mUnk_3c & 1) != 0;

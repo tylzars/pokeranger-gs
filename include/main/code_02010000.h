@@ -12,6 +12,7 @@ class CActor;
 
 #include "fx_sincos.h"
 
+class IDrawableListener;
 struct Unk02010980_2;
 struct Unk020031ac {
     s32 func_020031ac();
@@ -139,7 +140,7 @@ public:
         }
         virtual ~CDrawImp() {}
         virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+        virtual void func_v3(IDrawableListener *a1);
         void func_ov003_0210a200_inline(u16 a1) {
             mUnk_22 = a1;
             mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];

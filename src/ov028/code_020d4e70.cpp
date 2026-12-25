@@ -229,7 +229,7 @@ static inline void func_ov028_020d5294_inline(s32 light, s32 mode, s32 cull, s32
 }
 
 // non-matching: regs, sched
-void CDemoObject::CDraw::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d5294D *v1;
     struct Unkov028_020d5294G *v2;
     s32 v3;
@@ -283,7 +283,7 @@ void CDemoObject::CDraw::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!a1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    a1->func_v0();
 }
 
 CDemoObject::~CDemoObject() {}

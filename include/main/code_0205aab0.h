@@ -6,6 +6,7 @@ struct Unk020b617c_33;
 struct Unk0205aab0;
 #include "main/code_02012314.h"
 
+class IDrawableListener;
 struct Unk0205b3b4_2;
 struct Unk0205b46c;
 struct Unk0205b424Z;
@@ -97,7 +98,7 @@ public:
     void func_0205b5f8();
     virtual ~CPlayerMapLocation();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 00c */ u8 mUnk_0c[0x500];
     /* 50c */ s32 mUnk_50c;

@@ -5,6 +5,7 @@
 #include "ov002/code_020da1d0.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+class IDrawableListener;
 struct Unkov003_020f92a4;
 struct Unkov003_020f9254;
 struct Unkov003_020f91e0_2;
@@ -31,7 +32,7 @@ public:
     virtual void func_v3();
     virtual void func_v4(struct Unkov003_020f953cY *a1);
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020f9aec(CCaptureContext *a1);
     void func_ov003_020f9fd4(struct Unkov003_020f93e4Y *a1);
 

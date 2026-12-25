@@ -660,9 +660,8 @@ static inline void func_ov002_02113038_inline2(s32 x, s32 y, s32 z) {
     reg_G3_MTX_SCALE = y;
     reg_G3_MTX_SCALE = z;
 }
-void CCommuTextPrimitive::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
     struct Unkov002_02113038 *a0 = (struct Unkov002_02113038 *) this;
-    FN **p1 = (FN **) a1;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -687,10 +686,10 @@ void CCommuTextPrimitive::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
             MI_SendGXCommand(3, (const void *) a0->mUnk_18, a0->mUnk_1c);
         }
     }
-    if (!p1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    a1->func_v0();
 }
 
 struct Unkov002_02113148B {

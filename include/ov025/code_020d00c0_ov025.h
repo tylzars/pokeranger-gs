@@ -7,6 +7,7 @@
 #include "main/code_02012fcc.h"
 #include "main/code_0200ce30.h"
 
+class IDrawableListener;
 struct Unkov025_020d06a0Y_2;
 struct Unkov025_020d2b10_m;
 struct Unkov025_020d0588Y_2;
@@ -27,7 +28,7 @@ public:
     CDoubleScreenColorFilter();
     virtual ~CDoubleScreenColorFilter() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     void func_ov025_020d0900(s32 a1);
     void func_ov025_020d0994();
 

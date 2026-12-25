@@ -14,6 +14,7 @@
 #include "code_02074cc8.h"
 #include "unk_virtuals.h"
 #include "main/code_02023f64.h"
+#include "main/code_0200ce30.h"
 
 struct Unk0203ce5cZ {
     /* 000 */ s32 pad_00[64];
@@ -111,9 +112,8 @@ struct Unk0203cf24 {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectMorpthPrimTri::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     struct Unk0203cf24 *a0 = (struct Unk0203cf24 *) this;
-    FN **b1 = (FN **) a1;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -152,8 +152,8 @@ void CEnvEffectMorpthPrimTri::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     *(volatile s32 *) 0x4000470 = t1;
     *(volatile s32 *) 0x4000470 = 0;
     MI_SendGXCommand(3, (const void *) a0->mUnk_1ac, a0->mUnk_3c);
-    if (b1) {
-        ((UnkVirtuals *) b1)->func_v0();
+    if (a1) {
+        a1->func_v0();
     }
     a0->mUnk_a8.mUnk_14 = v1;
     *(vu16 *) 0x4000060 = *(vu16 *) 0x4000060 & 0xcfef;

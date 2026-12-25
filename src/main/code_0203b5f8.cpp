@@ -12,6 +12,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_0203271c.h"
 #include "unk_virtuals.h"
+#include "main/code_0200ce30.h"
 
 struct Unk0203b5f8 {
     /* 000 */ u8 pad_000[0x1c];
@@ -514,9 +515,8 @@ static inline void ScaleMtx_inline(s32 x, s32 y, s32 z) {
     *(volatile s32 *) 0x400046c = z;
 }
 
-void CEnvEffectEmitPrim::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
     struct Unk0203bc4cZ *a0 = (struct Unk0203bc4cZ *) this;
-    FN **b1 = (FN **) a1;
     s32 v7;
     s32 v8;
     s32 v9;
@@ -548,10 +548,10 @@ void CEnvEffectEmitPrim::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         *(volatile s32 *) 0x4000440 = 1;
         *(vu16 *) 0x4000060 = *(vu16 *) 0x4000060 & 0xcfef;
     }
-    if (!b1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) b1)->func_v0();
+    a1->func_v0();
 }
 
 void CEnvEffectEmitPrim::func_v10(struct Unk0202ba6cW *a1, s32 a2) {

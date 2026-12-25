@@ -950,7 +950,7 @@ struct Unk02014f40G {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void CLargeBmpMapBase::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CLargeBmpMapBase::func_v3(IDrawableListener *a1) {
     struct Unk02014f40 *a0 = (struct Unk02014f40 *) this;
     struct Unk02014f40F **v1;
     u32 v3;
@@ -1293,7 +1293,7 @@ struct Unk0201576c {
 
 typedef s32 (*FN)(...);
 
-void CLargeBmpMapLayerPlane::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
     struct Unk0201576c *a0 = (struct Unk0201576c *) this;
     s32 v1;
 
@@ -1311,7 +1311,7 @@ void CLargeBmpMapLayerPlane::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!a1) {
         return;
     }
-    ((IDrawableListener *) a1)->func_v0();
+    a1->func_v0();
 }
 
 struct Unk0201582c {
@@ -1503,8 +1503,7 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *p2) {
 }
 
 // non-matching: regs, sched
-void CLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    s32 p1 = (s32) a1;
+void CLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     struct Unk02015be8B *v2;
     s32 v3;
     s32 v4;
@@ -1512,7 +1511,6 @@ void CLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     u16 v6;
     u16 v7;
     u16 v8;
-    s32 v9;
     u8 sp4[64];
 
     MTX_Identity44_((s32) sp4);
@@ -1554,11 +1552,10 @@ void CLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     }
     mUnk_0c = 0;
     reg_G3_MTX_POP = 1;
-    v9 = p1;
-    if (v9 == 0) {
+    if (a1 == 0) {
         return;
     }
-    ((IDrawableListener *) v9)->func_v0();
+    a1->func_v0();
 }
 
 void func_02015ef4(struct Unk02015ef4 *a0, s32 a1, s32 a2, s32 a3) {

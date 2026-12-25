@@ -1028,8 +1028,7 @@ struct Unkov023_020d1234 {
 
 typedef s32 (*FN)(...);
 
-void CWaterColorFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
+void CWaterColorFilter::func_v3(IDrawableListener *a1) {
     if (mUnk_14 >> 0xc == 0) {
         return;
     }
@@ -1043,10 +1042,10 @@ void CWaterColorFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     G3_VtxXY(0xc0, 0);
     G3_End();
     G3_RestoreMtx(0);
-    if (!p1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    a1->func_v0();
 }
 
 void *func_ov023_020d12d8(s32 a0) {

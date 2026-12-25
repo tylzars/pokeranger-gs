@@ -17,6 +17,7 @@
 
 #include "main/code_02023f64.h"
 #include "g3_inlines.h"
+#include "main/code_0200ce30.h"
 
 const struct Unk0209bdb8 data_0209c0c8 = {2, {0, 0}, 0x800, -32, 0};
 const struct Unk0209bdb8 data_0209c0d2 = {1, {0, 0}, 0x200, 0x20, 0x800};
@@ -199,17 +200,17 @@ struct Unk02032a60C {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectGimickStorm::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectGimickStorm::func_v3(IDrawableListener *a1) {
     struct Unk02032a60 *a0 = (struct Unk02032a60 *) this;
-    FN **p1 = (FN **) a1;
-    FN **v1 __attribute__((aligned(4)));
+    IDrawableListener *p1 = a1;
+    IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk02032a60C *v3;
     s32 v2;
     u32 v4;
     u32 v5;
     s32 v6;
     s32 v7;
-    FN **v8;
+    IDrawableListener *v8;
 
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
@@ -250,7 +251,7 @@ void CEnvEffectGimickStorm::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!v8) {
         return;
     }
-    (*(*v8))(v8);
+    v8->func_v0();
 }
 
 void CEnvEffectGimickStorm::func_02032b74(s32 a1) {

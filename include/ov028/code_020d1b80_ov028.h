@@ -10,6 +10,7 @@
 #include "ov028/code_020d4e70.h"
 #include "ov028/code_020dab74.h"
 
+class IDrawableListener;
 struct Unkov028_020d21cc;
 struct Unk01ff8050B;
 struct Unk0207178c;
@@ -64,7 +65,7 @@ public:
     virtual void *func_v0(s32 a1);
 
     /* 004 */ struct Unkov028_020dd714 mUnk_04;
-    /* 120 */ struct Unkov028_020d2c14 mUnk_120;
+    /* 120 */ class CDemoColorFilter mUnk_120;
     /* 168 */ struct Unkov028_020d5a4c mUnk_168;
     /* 16c */ struct Unkov028_020db374 mUnk_16c;
     /* 17c */ CActorDataManage mUnk_17c;
@@ -105,7 +106,7 @@ public:
     void func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     virtual ~CDemoLargeBmpMap();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     void func_ov028_020d6bec(s32 a1, s32 a2, s32 a3);
     void func_ov028_020d6cb0(struct Unkov028_020d6cb0 *a1);
     void func_ov028_020d5d20(void *a1);

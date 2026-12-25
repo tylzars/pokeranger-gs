@@ -924,9 +924,9 @@ s32 func_ov028_020d2b2c(struct Unkov028_020d2b2c_2 *a0) {
 
 CDemoContext::~CDemoContext() {}
 
-N16CDemoColorFilter5CDrawE::N16CDemoColorFilter5CDrawE() {}
+CDemoColorFilter::CDraw::CDraw() {}
 
-Unkov028_020d2c14::Unkov028_020d2c14() : mUnk_00(0), mUnk_04(0) {
+CDemoColorFilter::CDemoColorFilter() : mUnk_00(0), mUnk_04(0) {
     mUnk_18[0].mUnk_0c = 0;
     mUnk_18[1].mUnk_04 = -0x10000;
     mUnk_18[1].mUnk_0c = 0x1f;
@@ -979,7 +979,7 @@ void func_ov028_020d2d58(s32 *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) (a0 + 12));
 }
 
-s32 N16CDemoColorFilter5CDrawE::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoColorFilter::CDraw::func_v2(s32 a1, struct Unk020291bcB *a2) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
     G3_Translate(0, 0, a1 + 1);
@@ -995,8 +995,7 @@ struct Unkov028_020d2dc8 {
 
 typedef s32 (*FN)(...);
 
-void N16CDemoColorFilter5CDrawE::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
+void CDemoColorFilter::CDraw::func_v3(IDrawableListener *a1) {
     s32 t5;
 
     if (mUnk_10 >> 0xc == 0) {
@@ -1014,10 +1013,10 @@ void N16CDemoColorFilter5CDrawE::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     reg_G3_VTX_XY = 0x100;
     G3_End();
     reg_G3_MTX_RESTORE = 0;
-    if (!p1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    a1->func_v0();
 }
 
 void func_ov028_020d2e74(struct Unkov028_020d2e74 *a0, s32 a1, struct Unk0207178c *a2) {

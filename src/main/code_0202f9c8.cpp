@@ -13,6 +13,7 @@
 #include "main/code_02028e3c.h"
 #include "main/code_0203068c.h"
 #include "mi_dma_itcm.h"
+#include "main/code_0200ce30.h"
 
 const struct Unk02029424B data_0209c00c[1] = {{0x38, 0, 0, 0xffc8}};
 
@@ -184,7 +185,7 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
     }
 }
 
-void CEnvEfParamPrim::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEfParamPrim::func_v3(IDrawableListener *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -225,7 +226,7 @@ void CEnvEfParamPrim::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
     }
     if (a1 != 0) {
-        ((UnkStruct_020a29a4B *) a1)->func_v0();
+        a1->func_v0();
     }
 }
 

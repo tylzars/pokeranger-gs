@@ -8,8 +8,9 @@
 #include "ov003/code_021018e4.h"
 #include "ov003/code_0210046c.h"
 #include "ov003/code_02102428.h"
+#include "main/code_0200ce30.h"
 
-void CSkyActor::CDrawPers::func_v3(s32 (***param_1)(...), s32 a2, s32 a3) {
+void CSkyActor::CDrawPers::func_v3(IDrawableListener *param_1) {
     CActor::CDrawImp *v1;
 
     v1 = &mUnk_0c->mUnk_148;

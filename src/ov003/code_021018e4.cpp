@@ -1019,8 +1019,7 @@ struct Unkov003_02101f58 {
 
 typedef s32 (*FN)(...);
 
-void CSkyColorFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
+void CSkyColorFilter::func_v3(IDrawableListener *a1) {
     if (mUnk_14 >> 0xc == 0) {
         return;
     }
@@ -1035,10 +1034,10 @@ void CSkyColorFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     reg_G3_VTX_XY = 0x100;
     reg_G3_END_VTXS = 0;
     reg_G3_MTX_RESTORE = 0;
-    if (!p1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    a1->func_v0();
 }
 
 Unkov003_02102004::Unkov003_02102004() {}

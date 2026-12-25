@@ -113,7 +113,7 @@ u8 data_ov003_0211e5a0[28];
 u8 data_ov003_0211e5bc[28];
 u8 data_ov003_0211e5d8[128];
 
-void CCaptureStylerLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
     s32 v1;
 
     if (CLineBase::mUnk_08 < 2) {
@@ -519,7 +519,7 @@ struct Unkov003_0211e57c {
     /* 58 */ struct Unk0200bb78B *mUnk_58;
 };
 
-void CCaptureStylerChargePoint::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
     reg_G3_POLYGON_ATTR = 0x1f1f00c0;
     MI_SendGXCommand(3, data_ov003_0211e5d8, (*(struct Unkov003_0211e57c *) &data_ov003_0211e57c).mUnk_00);
     if (!a1) {

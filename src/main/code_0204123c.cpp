@@ -574,16 +574,15 @@ s32 CCaptureBG::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-void CCaptureBG::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
+void CCaptureBG::func_v3(IDrawableListener *a1) {
     *(volatile s32 *) 0x4000444 = 0;
     MI_SendGXCommand(3, mUnk_54, mUnk_124);
     MI_SendGXCommand(3, mUnk_a4, mUnk_128);
     *(volatile s32 *) 0x4000448 = 1;
-    if (!p1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    a1->func_v0();
 }
 
 void CCaptureBG::func_02041e98(s32 a1) {

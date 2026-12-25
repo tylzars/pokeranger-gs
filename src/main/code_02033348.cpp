@@ -15,6 +15,7 @@
 #include "main/code_02028e3c.h"
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
+#include "main/code_0200ce30.h"
 
 const u8 data_0209c0dc[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
 const u8 data_0209c0e6[10] = {1, 0, 0, 0, 0, 0, 0, 4, 0, 0x10};
@@ -500,9 +501,8 @@ struct Unk02033980 {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectPrimTri::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectPrimTri::func_v3(IDrawableListener *a1) {
     struct Unk02033980 *a0 = (struct Unk02033980 *) this;
-    FN **b1 = (FN **) a1;
     s32 v1;
     s32 v2;
 
@@ -526,10 +526,10 @@ void CEnvEffectPrimTri::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000440 = 1;
     MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-    if (!b1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) b1)->func_v0();
+    a1->func_v0();
 }
 
 struct Unk02033a30Z_2 {
@@ -692,9 +692,8 @@ struct Unk02033d00 {
     /* 8c */ s32 mUnk_8c;
 };
 
-void CEnvEffectFilterBase::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectFilterBase::func_v3(IDrawableListener *a1) {
     struct Unk02033d00 *a0 = (struct Unk02033d00 *) this;
-    FN **b1 = (FN **) a1;
     s32 v1;
 
     MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
@@ -709,10 +708,10 @@ void CEnvEffectFilterBase::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     *(volatile s32 *) 0x4000440 = 3;
     *(volatile s32 *) 0x4000454 = 0;
     *(volatile s32 *) 0x4000440 = 1;
-    if (!b1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) b1)->func_v0();
+    a1->func_v0();
 }
 
 struct Unk02033d94 {

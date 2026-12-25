@@ -119,7 +119,7 @@ static inline struct Unkov003_020e7934G *func_ov003_020e7934_inline(struct Unkov
     return 0;
 }
 
-void CCaptureDeltaLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureDeltaLine::func_v3(IDrawableListener *a1) {
     s32 v1;
     s32 v2;
     struct Unkov003_020e7934G *v3;
@@ -155,7 +155,7 @@ void CCaptureDeltaLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!a1) {
         return;
     }
-    ((struct Unkov003_020e7fa8 *) a1)->func_v0();
+    a1->func_v0();
 }
 
 s32 CCaptureDeltaLine::func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2) {
@@ -247,7 +247,7 @@ void CCaptureDeltaPolygon::func_ov003_020e7bac(Unk020031ac *a1, s32 a2) {
     }
 }
 
-void CCaptureDeltaPolygon::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureDeltaPolygon::func_v3(IDrawableListener *a1) {
     s32 v1;
 
     *(volatile s32 *) 0x40004a8 = 0x40000000;
@@ -268,7 +268,7 @@ void CCaptureDeltaPolygon::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!a1) {
         return;
     }
-    ((struct Unkov003_020e7fa8 *) a1)->func_v0();
+    a1->func_v0();
 }
 
 void CCaptureDeltaPolygon::func_ov003_020e8028() {

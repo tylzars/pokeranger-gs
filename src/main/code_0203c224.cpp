@@ -19,6 +19,7 @@
 #include "registers.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "mi_dma_itcm.h"
+#include "main/code_0200ce30.h"
 
 const struct Unk0209bdb8 data_0209c2de = {1, {0, 0}, 4, 0x100, 0x1000};
 const struct Unk0209bdb8 data_0209c2e8 = {1, {0, 0}, 4, 0x100, 0x1000};
@@ -137,9 +138,9 @@ static inline void func_0203c2fc_inline2(s32 a0, s32 a1, s32 a2) {
     reg_G3_MTX_SCALE = a2;
 }
 
-void CEnvEffectRoar::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectRoar::func_v3(IDrawableListener *a1) {
     struct Unk0203c2fc *a0 = (struct Unk0203c2fc *) this;
-    s32 (***v3)(...) __attribute__((aligned(4)));
+    IDrawableListener *v3 __attribute__((aligned(4)));
     struct Unk0203c2fcB *v1;
     s32 v2;
 
@@ -200,7 +201,7 @@ void CEnvEffectRoar::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         reg_G3_MTX_MODE = 1;
     }
     if (v3) {
-        (*(*v3))(v3);
+        v3->func_v0();
     }
 }
 

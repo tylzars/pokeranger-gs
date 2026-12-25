@@ -11,6 +11,7 @@
 #include "main/code_02023f64.h"
 #include "main/code_02052d68.h"
 
+class IDrawableListener;
 struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
 struct Unk020228b8_2;
@@ -276,7 +277,7 @@ public:
     CEnvEffectBase();
     virtual ~CEnvEffectBase();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual s32 func_v4();
     virtual void func_v5(s32 a1);
     virtual void func_v6();

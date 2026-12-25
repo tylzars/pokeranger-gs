@@ -610,7 +610,7 @@ struct Unkov023_020d773c {
     /* 34 */ u16 mUnk_34;
 };
 
-void CWaterGauge::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CWaterGauge::func_v3(IDrawableListener *a1) {
     s32 v2;
     s16 v1;
 

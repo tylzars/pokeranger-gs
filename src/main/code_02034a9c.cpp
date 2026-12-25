@@ -16,6 +16,7 @@
 #include "unk_virtuals.h"
 #include "registers.h"
 #include "main/code_02013b3c.h"
+#include "main/code_0200ce30.h"
 
 void CEnvEffectSnow::func_v27(s32 a1) {
     switch (mUnk_7c) {
@@ -300,17 +301,17 @@ struct Unk02034d48C_2 {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectSnow::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
     struct Unk02034d48 *a0 = (struct Unk02034d48 *) this;
-    FN **p1 = (FN **) a1;
-    FN **v1 __attribute__((aligned(4)));
+    IDrawableListener *p1 = a1;
+    IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk02034d48C_2 *v3;
     s32 v2;
     u32 v4;
     u32 v5;
     s32 v6;
     s32 v7;
-    FN **v8;
+    IDrawableListener *v8;
 
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
@@ -355,7 +356,7 @@ void CEnvEffectSnow::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!v8) {
         return;
     }
-    (*(*v8))(v8);
+    v8->func_v0();
 }
 
 struct Unk02034e8cZ {

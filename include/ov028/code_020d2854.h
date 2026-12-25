@@ -4,6 +4,7 @@
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
+class IDrawableListener;
 struct Unkov028_020d2fd4X_2;
 struct Unkov028_020d2b2c_2;
 struct Unkov028_020d2924_4;
@@ -11,36 +12,36 @@ struct Unkov028_020d2854;
 struct Unk01ff8050B;
 struct Unk020291bcB;
 struct Unk0207178c;
-class N16CDemoColorFilter5CDrawE;
 struct Unkov028_020d233c;
 struct Unkov028_020d29d4Z;
-struct Unkov028_020d2c14;
+class CDemoColorFilter;
 struct Unkov028_020d2c7c;
 struct Unkov028_020d2e74;
 struct Unkov028_020d3228;
 struct Unkov028_020d329c;
 struct Unkov028_020d3438Z;
 
-class N16CDemoColorFilter5CDrawE : public CDrawable {
+class CDemoColorFilter {
 public:
-    N16CDemoColorFilter5CDrawE();
-    virtual ~N16CDemoColorFilter5CDrawE() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    class CDraw : public CDrawable {
+    public:
+        CDraw();
+        virtual ~CDraw() {}
+        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual void func_v3(IDrawableListener *a1);
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 pad_16[0x2];
-};
+        /* 0c */ s32 mUnk_0c;
+        /* 10 */ s32 mUnk_10;
+        /* 14 */ u16 mUnk_14;
+        /* 16 */ u8 pad_16[0x2];
+    };
 
-struct Unkov028_020d2c14 {
-    Unkov028_020d2c14();
+    CDemoColorFilter();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x10];
-    /* 18 */ N16CDemoColorFilter5CDrawE mUnk_18[2];
+    /* 18 */ CDraw mUnk_18[2];
 };
 
 struct Unkov028_020d3228 {

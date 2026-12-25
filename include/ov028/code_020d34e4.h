@@ -7,6 +7,7 @@ struct Unk0201071cF;
 #include "main/code_02012314.h"
 #include "ov028/code_020d4e70.h"
 
+class IDrawableListener;
 struct Unkov028_020d3e2cZ;
 struct Unk01ff8050B;
 struct Unk020031ac;
@@ -42,7 +43,7 @@ public:
         CDraw(CActor *a1) : mUnk_0c((struct Unkov028_020d56c4B *) a1) {}
         virtual ~CDraw() {}
         virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+        virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ struct Unkov028_020d56c4B *mUnk_0c;
         /* 10 */ s32 mUnk_10;
@@ -78,7 +79,7 @@ public:
         CDraw(CActor *a1) : mUnk_0c(a1) {}
         virtual ~CDraw() {}
         virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+        virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ CActor *mUnk_0c;
         /* 10 */ s32 mUnk_10;

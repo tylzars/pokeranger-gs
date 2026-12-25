@@ -5,6 +5,7 @@
 #include "ov028/code_020d34e4.h"
 #include "main/code_02012fcc.h"
 
+class IDrawableListener;
 struct Unkov028_020db744;
 struct Unkov028_020db270_3;
 struct Unkov028_020dae4cY;
@@ -22,7 +23,7 @@ public:
     CDemoWave() : mUnk_8dc(0) {}
     virtual ~CDemoWave() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual void func_v4();
     virtual void func_v5();
 
@@ -41,7 +42,7 @@ public:
     CDemoCloud() : mUnk_10d0(0) {}
     virtual ~CDemoCloud() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual void func_v4();
     virtual void func_v5();
 

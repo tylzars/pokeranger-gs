@@ -12,6 +12,7 @@
 #include "mi_dma_itcm.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_0203271c.h"
+#include "main/code_0200ce30.h"
 
 typedef s32 (*FN)(...);
 
@@ -70,7 +71,7 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
 }
 
 // non-matching: size
-void CEnvEffMassEmitter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffMassEmitter::func_v3(IDrawableListener *a1) {
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         reg_G3_MTX_MODE = 3;
         reg_G3_MTX_IDENTITY = 0;
@@ -82,7 +83,7 @@ void CEnvEffMassEmitter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         reg_G3_MTX_MODE = 1;
     }
     if (a1 != 0) {
-        (**a1)(a1);
+        a1->func_v0();
     }
 }
 

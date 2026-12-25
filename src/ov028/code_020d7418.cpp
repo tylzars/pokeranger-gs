@@ -74,7 +74,7 @@ s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *a2) {
 }
 
 // non-matching: regs, sched
-void CDemoLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CDemoLargeBmpMapLayerObjects::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d7404B *v2;
     s32 v3;
     s32 v4;
@@ -82,7 +82,6 @@ void CDemoLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     u16 v6;
     u16 v7;
     u16 v8;
-    s32 (***v9)(...);
     u8 sp4[64];
 
     MTX_Identity44_((s32) sp4);
@@ -122,11 +121,10 @@ void CDemoLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     }
     mUnk_0c = 0;
     G3_PopMtx(1);
-    v9 = a1;
-    if (v9 == 0) {
+    if (a1 == 0) {
         return;
     }
-    (**v9)(v9);
+    a1->func_v0();
 }
 
 class UnkStruct_02065970;

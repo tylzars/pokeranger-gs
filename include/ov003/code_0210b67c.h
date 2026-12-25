@@ -10,6 +10,7 @@
 #include "main/code_02009e6c.h"
 #include "main/code_02029ac4.h"
 
+class IDrawableListener;
 struct Unkov003_0210bd90Y;
 struct Unkov003_0210bcb4_2;
 struct Unkov003_0210bb3c_2;
@@ -60,7 +61,7 @@ public:
         }
         virtual ~CDrawBlur() {}
         virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+        virtual void func_v3(IDrawableListener *a1);
 
         /* 00c */ CSkyPlayer *mUnk_0c;
         /* 010 */ struct Unkov003_0210e164B *mUnk_10;

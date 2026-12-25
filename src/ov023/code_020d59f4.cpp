@@ -892,7 +892,7 @@ class UnkStruct_020d5d88B {
 public:
     virtual void func_v0();
     virtual void func_v1();
-    virtual void func_v2(s32 (***a1)(...), s32 a2);
+    virtual void func_v2(IDrawableListener *a1, s32 a2);
 
     /* 04 */ s32 mUnk_04;
 };
@@ -931,7 +931,7 @@ static inline void func_ov023_020d5d88_inline3(s32 a0, s32 a1) {
 }
 
 // non-matching: regs, order
-void CWaterActor::CDrawBlur::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
     struct Unkov023_020d5d88C *a0 = (struct Unkov023_020d5d88C *) this;
     struct Unkov023_020d5d88B *v2;
     s32 i;

@@ -22,6 +22,7 @@
 #include "code_0207638c.h"
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
+#include "main/code_0200ce30.h"
 
 const u8 data_0209bf74[1] = {0};
 const u8 data_0209bf75[1] = {0x50};
@@ -513,9 +514,8 @@ static inline void func_0202e22c_inline1(u32 reg, const s32 *v, s32 z) {
 }
 
 // non-matching: regs, sched
-void CEnvEffectStormSmoke::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectStormSmoke::func_v3(IDrawableListener *a1) {
     struct Unk0202e22cX *a0 = (struct Unk0202e22cX *) this;
-    FN **p1 = (FN **) a1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         s32 i __attribute__((aligned(4)));
         for (i = 0; i < a0->mUnk_118; i++) {
@@ -547,8 +547,8 @@ void CEnvEffectStormSmoke::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
             }
         }
     }
-    if (p1) {
-        (*(*p1))(p1);
+    if (a1) {
+        a1->func_v0();
     }
 }
 
@@ -1057,8 +1057,7 @@ void CEnvEffectStormEdge::func_v8(u32 a1) {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectStormEdge::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
+void CEnvEffectStormEdge::func_v3(IDrawableListener *a1) {
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
@@ -1066,10 +1065,10 @@ void CEnvEffectStormEdge::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     G3_MtxMode(3);
     G3_Identity();
     G3_MtxMode(1);
-    if (!p1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    a1->func_v0();
 }
 
 extern const u8 data_0209bff8[];

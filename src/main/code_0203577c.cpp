@@ -14,6 +14,7 @@
 #include "unk_virtuals.h"
 #include "registers.h"
 #include "g3_inlines.h"
+#include "main/code_0200ce30.h"
 
 inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
 
@@ -197,17 +198,17 @@ struct Unk02035a24C {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectVolcano::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectVolcano::func_v3(IDrawableListener *a1) {
     struct Unk02035a24 *a0 = (struct Unk02035a24 *) this;
-    FN **p1 = (FN **) a1;
-    FN **v1 __attribute__((aligned(4)));
+    IDrawableListener *p1 = a1;
+    IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk02035a24C *v3;
     s32 v2;
     u32 v4;
     u32 v5;
     s32 v6;
     s32 v7;
-    FN **v8;
+    IDrawableListener *v8;
 
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
@@ -249,7 +250,7 @@ void CEnvEffectVolcano::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!v8) {
         return;
     }
-    (*(*v8))(v8);
+    v8->func_v0();
 }
 
 void CEnvEffectVolcano::func_v19() {}
@@ -663,8 +664,8 @@ s32 CEnvEffectRuinThunderFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-void CEnvEffectRuinThunderFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    CEnvEffectFilterBase::func_v3(a1, a2, a3);
+void CEnvEffectRuinThunderFilter::func_v3(IDrawableListener *a1) {
+    CEnvEffectFilterBase::func_v3(a1);
 }
 
 CEnvEffectRuinThunderFilter::~CEnvEffectRuinThunderFilter() {}
@@ -718,9 +719,8 @@ struct Unk02036330 {
     /* 150 */ s32 mUnk_150;
 };
 
-void CEnvEffectVolcanoFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectVolcanoFilter::func_v3(IDrawableListener *a1) {
     struct Unk02036330 *a0 = (struct Unk02036330 *) this;
-    FN **b1 = (FN **) a1;
     u32 v1;
     u32 v2;
     s32 v3;
@@ -754,10 +754,10 @@ void CEnvEffectVolcanoFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         G3_Identity();
         G3_MtxMode(1);
     }
-    if (!b1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) b1)->func_v0();
+    a1->func_v0();
 }
 
 void CEnvEffectVolcanoFilter::func_v24(s32 a1) {

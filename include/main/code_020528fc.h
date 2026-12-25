@@ -5,6 +5,7 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02051c24.h"
 
+class IDrawableListener;
 struct Unk020532f0;
 struct Unk02053168;
 struct Unk02053168B;
@@ -107,7 +108,7 @@ public:
     virtual void func_v6();
     virtual s32 func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 3c */ u8 pad_3c[0x8];
     /* 44 */ s32 mUnk_44;

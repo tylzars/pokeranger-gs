@@ -10,6 +10,7 @@
 #include "types.h"
 #include "main/code_02052d68.h"
 
+class IDrawableListener;
 struct Unk02002150Z;
 struct Unk02022d24Y;
 class CFieldContext;
@@ -459,7 +460,7 @@ public:
     void func_ov002_020daca0();
     virtual ~CFieldColorFilter();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u16 mUnk_10;
@@ -494,7 +495,7 @@ public:
     CLargeBmpMapLayerPlane();
     virtual ~CLargeBmpMapLayerPlane();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ u8 pad_0c[0xa8];
     /* b4 */ s32 mUnk_b4;
@@ -506,7 +507,7 @@ public:
     CLargeBmpMapLayerObjects();
     virtual ~CLargeBmpMapLayerObjects();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -524,7 +525,7 @@ struct CLargeBmpMapBase : public CDrawable {
     CLargeBmpMapBase();
     virtual ~CLargeBmpMapBase();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     s32 func_0200d1d4(s32 a1);
     void func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     s32 func_0201489c(s32 a1, s32 a2);

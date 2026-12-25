@@ -19,6 +19,7 @@
 #include "ov003/code_020da4c8.h"
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_020d25ac.h"
+#include "main/code_0200ce30.h"
 
 struct Unkov003_020f37b8Z {
     /* 00 */ s32 pad_00[1];
@@ -644,9 +645,8 @@ static inline void VtxXY_inline(s16 x, s16 y) {
 static inline s32 FX_Mul_i(s32 v1, s32 v2) {
     return (s32) (((s64) v1 * v2 + 0x800) >> 12);
 }
-void CCapturePokemonHPBar::func_v3(s32 (***param_1)(...), s32 a2, s32 a3) {
+void CCapturePokemonHPBar::func_v3(IDrawableListener *param_1) {
     struct Unkov003_020f4150 *a0 = (struct Unkov003_020f4150 *) this;
-    FN **a1 = (FN **) param_1;
     *(volatile u32 *) 0x40004a8 = 0x40000000;
     struct Unkov003_020f4274 *v1 = func_ov003_020f4274(a0->mUnk_0c);
     s16 y = a0->mUnk_14 >> 12;
@@ -661,8 +661,8 @@ void CCapturePokemonHPBar::func_v3(s32 (***param_1)(...), s32 a2, s32 a3) {
     VtxXY_inline(x + w, y - 1);
     *(volatile u32 *) 0x4000504 = 0;
     *(volatile u32 *) 0x4000448 = 0;
-    if (a1) {
-        ((UnkVirtuals *) a1)->func_v0();
+    if (param_1) {
+        param_1->func_v0();
     }
 }
 

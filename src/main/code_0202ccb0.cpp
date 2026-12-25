@@ -13,6 +13,7 @@
 #include "main/code_02023f64.h"
 #include "main/code_02010000.h"
 #include "registers.h"
+#include "main/code_0200ce30.h"
 
 const struct Unk0209bdb8 data_0209bf68 = {2, {0, 0}, 0x800, -256, 0};
 
@@ -355,10 +356,10 @@ struct Unk0202d274D_2 {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectRain::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectRain::func_v3(IDrawableListener *a1) {
     struct Unk0202d274 *a0 = (struct Unk0202d274 *) this;
-    FN **p1 = (FN **) a1;
-    FN **v1 __attribute__((aligned(4)));
+    IDrawableListener *p1 = a1;
+    IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk0202d274C_2 *v2;
     u32 v4;
     s32 v5;
@@ -370,7 +371,7 @@ void CEnvEffectRain::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     u32 v11;
     s32 v12;
     s32 v13;
-    FN **v14;
+    IDrawableListener *v14;
 
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
@@ -440,7 +441,7 @@ void CEnvEffectRain::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!v14) {
         return;
     }
-    (*(*v14))(v14);
+    v14->func_v0();
 }
 
 struct Unk0202d7c8 {

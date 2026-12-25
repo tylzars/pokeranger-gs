@@ -24,6 +24,7 @@
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
 #include "registers.h"
+#include "main/code_0200ce30.h"
 
 s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Unk020291bcB *a2) {
     struct Unkov028_020d6780 *a0 = (struct Unkov028_020d6780 *) this;
@@ -68,7 +69,7 @@ struct Unkov028_020d68bcG {
 
 typedef s32 (*FN)(...);
 
-void CDemoLargeBmpMap::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CDemoLargeBmpMap::func_v3(IDrawableListener *a1) {
     struct Unkov028_020d68bc *a0 = (struct Unkov028_020d68bc *) this;
     FN **p1 = (FN **) a1;
     struct Unkov028_020d68bcF **v1;
@@ -327,7 +328,7 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-void CDemoLargeBmpMapLayerPlane::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CDemoLargeBmpMapLayerPlane::func_v3(IDrawableListener *a1) {
     reg_G3_MTX_PUSH = 0;
     MI_SendGXCommand(3, mUnk_0c, mUnk_c6f0);
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
@@ -339,7 +340,7 @@ void CDemoLargeBmpMapLayerPlane::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
     reg_G3_MTX_POP = 1;
     if (a1 != 0) {
-        ((UnkStruct_020a29a4B *) a1)->func_v0();
+        a1->func_v0();
     }
 }
 

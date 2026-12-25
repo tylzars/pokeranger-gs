@@ -15,6 +15,7 @@
 #include "main/code_0203271c.h"
 #include "unk_virtuals.h"
 #include "registers.h"
+#include "main/code_0200ce30.h"
 
 const u8 data_0209c108[10] = {3, 0, 0, 0, 0, 0, 0x40, 0, 0, 8};
 const u8 data_0209c112[10] = {1, 0, 0, 0, 1, 0, 0, 8, 0, 0x10};
@@ -267,10 +268,9 @@ s32 CEnvEffectFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
 
-void CEnvEffectFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectFilter::func_v3(IDrawableListener *a1) {
     s32 a0 = (s32) this;
-    s32 b1 = (s32) a1;
-    CEnvEffectFilterBase::func_v3(a1, a2, a3);
+    CEnvEffectFilterBase::func_v3(a1);
 }
 
 CEnvEffectFilter::~CEnvEffectFilter() {}
@@ -507,10 +507,10 @@ static inline void TranslateMtx_inline(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = z;
 }
 
-void CEnvEffectSpot::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectSpot::func_v3(IDrawableListener *a1) {
     struct Unk02034578 *a0 = (struct Unk02034578 *) this;
-    FN **p1 = (FN **) a1;
-    FN **v1 __attribute__((aligned(4)));
+    IDrawableListener *p1 = a1;
+    IDrawableListener *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
     s32 v4;
@@ -520,7 +520,7 @@ void CEnvEffectSpot::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v8;
     s32 v9;
     s32 v11;
-    FN **v12;
+    IDrawableListener *v12;
 
     v1 = p1;
     if (a0->mUnk_10 == 1) {
@@ -572,7 +572,7 @@ void CEnvEffectSpot::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!v12) {
         return;
     }
-    (*(*v12))(v12);
+    v12->func_v0();
 }
 
 s32 CEnvEffectSpot::func_v2(s32 a1, struct Unk020291bcB *a2) {

@@ -17,6 +17,7 @@
 #include "ov003/code_02114dc4.h"
 #include "ov003/code_02118c30.h"
 
+class IDrawableListener;
 struct Unkov003_02102004_4;
 struct Unkov003_02102218B;
 struct Unkov003_02102218_2;
@@ -51,7 +52,7 @@ public:
     CSkyColorFilter();
     virtual ~CSkyColorFilter() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u16 mUnk_10;

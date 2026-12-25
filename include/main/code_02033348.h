@@ -4,6 +4,7 @@
 #include "main/code_02022580.h"
 #include "main/code_02025fc4.h"
 
+class IDrawableListener;
 struct Unk02033eb0Z;
 struct Unk02029298;
 struct Unk02030ad0B;
@@ -14,7 +15,7 @@ class CEnvEffectFilterBase : public CEnvEffectBase {
 public:
     CEnvEffectFilterBase();
     virtual ~CEnvEffectFilterBase();
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual void func_v8(u32 a1);
     virtual void func_v23(s32 a1);
     virtual void func_v24(s32 a1);

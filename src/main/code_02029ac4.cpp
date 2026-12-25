@@ -603,11 +603,11 @@ static inline u32 func_0202a70c_pack_inline(s32 x, s32 y) {
     return ((u16) (s16) x) | ((u32) (y << 16) >> 16 << 16);
 }
 
-void CEnvEffectFlyBoost::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
-    FN **v1 __attribute__((aligned(4)));
+void CEnvEffectFlyBoost::func_v3(IDrawableListener *a1) {
+    IDrawableListener *p1 = a1;
+    IDrawableListener *v1 __attribute__((aligned(4)));
     s32 v5;
-    FN **v9;
+    IDrawableListener *v9;
 
     v1 = p1;
     if (mUnk_1c != 0 && mUnk_108 && mUnk_f0 != 0) {
@@ -629,7 +629,7 @@ void CEnvEffectFlyBoost::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!v9) {
         return;
     }
-    ((IDrawableListener *) v9)->func_v0();
+    v9->func_v0();
 }
 
 struct Unk0202a830U {
@@ -945,12 +945,11 @@ void CEnvEffectStorm::func_v8(u32 a1) {
     mUnk_0c = 1;
 }
 
-void CEnvEffectStorm::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
-    if (!p1) {
+void CEnvEffectStorm::func_v3(IDrawableListener *a1) {
+    if (!a1) {
         return;
     }
-    ((IDrawableListener *) p1)->func_v0();
+    a1->func_v0();
 }
 
 #pragma opt_strength_reduction off

@@ -4,6 +4,7 @@
 #include "main/code_02012314.h"
 #include "ov023/code_020d33a0.h"
 
+class IDrawableListener;
 struct Unkov023_020d7a78X;
 struct Unkov023_020d7408Y;
 struct Unkov023_020d7280_2;
@@ -30,7 +31,7 @@ public:
     CWaterGauge();
     virtual ~CWaterGauge();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;

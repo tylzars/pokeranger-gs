@@ -20,6 +20,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0203271c.h"
 #include "registers.h"
+#include "main/code_0200ce30.h"
 
 const struct Unk0209bdb8 data_0209c1f2 = {1, {0, 0}, 0, 0x400, 0x1000};
 const struct Unk0209bdb8 data_0209c260 = {1, {0, 0}, 0, 0x100, 0x4d0};
@@ -369,7 +370,7 @@ void CEnvEffectWaterGameFilter::func_v27() {
     a0->mUnk_ec = 0;
 }
 
-void CEnvEffectWaterGameFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectWaterGameFilter::func_v3(IDrawableListener *a1) {
     s32 v1;
     s32 v2;
 
@@ -392,7 +393,7 @@ void CEnvEffectWaterGameFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         reg_G3_MTX_MODE = 1;
     }
     if (a1 != 0) {
-        ((UnkStruct_020a29a4B *) a1)->func_v0();
+        a1->func_v0();
     }
 }
 

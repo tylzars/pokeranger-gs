@@ -8,6 +8,7 @@
 #include "ov023/code_020d70bc.h"
 #include "ov023/code_020d7d58.h"
 
+class IDrawableListener;
 struct Unkov023_020d9470_5;
 struct Unkov023_020d2654;
 struct Unk020291bcB;
@@ -73,7 +74,7 @@ public:
     CWaterColorFilter();
     virtual ~CWaterColorFilter() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u16 mUnk_10;

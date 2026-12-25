@@ -12,6 +12,7 @@
 #include "main/code_02022580.h"
 #include "ov028/code_020d5ac4_ov028.h"
 #include "main/code_02001000.h"
+#include "main/code_0200ce30.h"
 
 static inline void func_ov028_020d7cac_inline(s16 a0, s16 a1, s16 a2) {
     *(volatile s32 *) 0x400048c = (u16) a0 | (u16) a1 << 0x10;
@@ -55,7 +56,7 @@ static inline struct Unkov028_020d7cacZ *func_ov028_020d7cac_inline7(struct Unko
     return 0;
 }
 
-void CDemoLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CDemoLine::func_v3(IDrawableListener *a1) {
     if (mUnk_a10 >= 2) {
         struct Unkov028_020d7cacZ *v2 = func_ov028_020d7cac_inline7(mUnk_a38, 0);
         struct Unkov028_020d7cacY *v3 = mUnk_a38->mUnk_18;
@@ -120,7 +121,7 @@ void CDemoLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!a1) {
         return;
     }
-    (*(*a1))(a1);
+    a1->func_v0();
 }
 
 void func_ov028_020d82a0(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2) {

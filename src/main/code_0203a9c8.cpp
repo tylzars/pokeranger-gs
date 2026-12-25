@@ -15,6 +15,7 @@
 #include "main/code_0202f9c8.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_0203271c.h"
+#include "main/code_0200ce30.h"
 
 struct Unk02030ad0B_12 {
     /* 00 */ u8 mUnk_00;
@@ -333,17 +334,17 @@ struct Unk0203ab90C_2 {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectEventSign::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectEventSign::func_v3(IDrawableListener *a1) {
     struct Unk0203ab90 *a0 = (struct Unk0203ab90 *) this;
-    FN **p1 = (FN **) a1;
-    FN **v1 __attribute__((aligned(4)));
+    IDrawableListener *p1 = a1;
+    IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk0203ab90C_2 *v3;
     s32 v2;
     u32 v4;
     u32 v5;
     s32 v6;
     s32 v7;
-    FN **v8;
+    IDrawableListener *v8;
 
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
@@ -383,7 +384,7 @@ void CEnvEffectEventSign::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!v8) {
         return;
     }
-    (*(*v8))(v8);
+    v8->func_v0();
 }
 
 struct Unk0203acc4 {
@@ -795,10 +796,10 @@ struct Unk0203b1acX {
     /* 19c */ struct Unk0203b1acY *mUnk_19c;
 };
 
-void CEnvEffectPokemonTeleport::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
     struct Unk0203b1acX *a0 = (struct Unk0203b1acX *) this;
-    FN **p1 = (FN **) a1;
-    FN **v1 __attribute__((aligned(4)));
+    IDrawableListener *p1 = a1;
+    IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk0203b1acY *v3;
     struct Unk0203b1acZ *v4;
     s32 v2;
@@ -811,7 +812,7 @@ void CEnvEffectPokemonTeleport::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v11;
     s32 v12;
     s32 v13;
-    FN **v14;
+    IDrawableListener *v14;
 
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
@@ -861,7 +862,7 @@ void CEnvEffectPokemonTeleport::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!v14) {
         return;
     }
-    (*(*v14))(v14);
+    v14->func_v0();
 }
 
 void CEnvEffectPokemonTeleport::func_v20() {

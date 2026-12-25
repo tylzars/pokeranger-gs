@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02022580.h"
 
+class IDrawableListener;
 struct Unk020291bcB;
 struct Unk02033348B;
 
@@ -12,7 +13,7 @@ public:
     CEnvEffectRoar();
     virtual ~CEnvEffectRoar();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v8(u32 a1);

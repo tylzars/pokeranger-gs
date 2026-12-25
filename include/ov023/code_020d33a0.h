@@ -6,6 +6,7 @@
 #include "code_02079d64.h"
 #include "main/code_02012fcc.h"
 
+class IDrawableListener;
 struct Unkov023_020d3e08;
 struct Unkov023_020d3e08B;
 struct Unkov023_020d3d70_2;
@@ -30,7 +31,7 @@ public:
         CDrawBlur(CActor *a1) : mUnk_0c(a1) {}
         virtual ~CDrawBlur() {}
         virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+        virtual void func_v3(IDrawableListener *a1);
 
         /* 0c */ CActor *mUnk_0c;
     };

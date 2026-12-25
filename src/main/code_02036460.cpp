@@ -20,6 +20,7 @@
 #include "main/code_02039e60.h"
 #include "main/code_02037054.h"
 #include "main/code_0203577c.h"
+#include "main/code_0200ce30.h"
 
 inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
 
@@ -196,9 +197,8 @@ struct Unk0203654c {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectSnowFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectSnowFilter::func_v3(IDrawableListener *a1) {
     struct Unk0203654c *a0 = (struct Unk0203654c *) this;
-    FN **b1 = (FN **) a1;
     u32 v1;
     u32 v2;
     s32 v3;
@@ -236,10 +236,10 @@ void CEnvEffectSnowFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         *(volatile s32 *) 0x4000454 = 0;
         *(volatile s32 *) 0x4000440 = 1;
     }
-    if (!b1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) b1)->func_v0();
+    a1->func_v0();
 }
 
 void CEnvEffectSnowFilter::func_v24(s32 a1) {
@@ -407,19 +407,15 @@ struct Unk02036874 {
 };
 
 // non-matching: regs, order
-void CEnvEvRecollection::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEvRecollection::func_v3(IDrawableListener *a1) {
     struct Unk02036874 *a0 = (struct Unk02036874 *) this;
-    FN **b1 = (FN **) a1;
     s32 v1;
-    FN **v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    FN **v7;
 
     v1 = 0;
-    v2 = b1;
     while (v1 < 2) {
         *(volatile s32 *) 0x4000444 = 0;
         MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
@@ -455,11 +451,10 @@ void CEnvEvRecollection::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     *(volatile s32 *) 0x4000440 = 3;
     *(volatile s32 *) 0x4000454 = 0;
     *(volatile s32 *) 0x4000440 = 1;
-    v7 = v2;
-    if (!v7) {
+    if (!a1) {
         return;
     }
-    (*(*v7))(v7);
+    a1->func_v0();
 }
 
 void CEnvEvRecollection::func_v20() {}
@@ -563,10 +558,9 @@ void CEnvEffectPrimTriSurfaceWater::func_v19() {
     }
 }
 
-void CEnvEffectPrimTriSurfaceWater::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffectPrimTriSurfaceWater::func_v3(IDrawableListener *a1) {
     s32 a0 = (s32) this;
-    s32 b1 = (s32) a1;
-    CEnvEffectPrimTri::func_v3(a1, a2, a3);
+    CEnvEffectPrimTri::func_v3(a1);
 }
 
 void CEnvEffectPrimTriSurfaceWater::func_v9() {

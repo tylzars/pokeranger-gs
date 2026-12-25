@@ -197,7 +197,7 @@ s32 func_ov003_02115ef0(struct Unkov003_02115bac_3 *a0, s32 a1) {
     return func_0206ac44(func_02008fb8(&data_020aa750, a0->mUnk_220), (v1 = a0->mUnk_230), (const u8 *) a1, 0);
 }
 
-s32 N14CSkyObjMessage11CDrawWindowE::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CActor *v1;
     s32 v3;
 
@@ -226,7 +226,7 @@ static inline void func_ov003_02115f94_inline3(s16 a0, s16 a1, s16 a2, s16 a3) {
     func_ov003_02115f94_inline(a0, a3);
 }
 
-void N14CSkyObjMessage11CDrawWindowE::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CSkyObjMessage::CDrawWindow::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
     reg_G3_POLYGON_ATTR = (((struct Unkov003_02115bac *) mUnk_0c)->mUnk_13c << 16) | 0xc0;
     reg_G3_COLOR = 0;

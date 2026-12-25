@@ -5,6 +5,7 @@
 #include "main/code_0200fbcc.h"
 #include "ov003/code_020ff7fc.h"
 
+class IDrawableListener;
 struct Unk01ff8050B;
 struct Unk02009370;
 struct Unk0200e61cY;
@@ -13,18 +14,18 @@ class CStaffrollContext;
 struct Unkov003_021062b0X;
 struct Unkov003_02106bbc_108;
 
-class N14CSkyObjMessage11CDrawWindowE : public CDrawable {
-public:
-    N14CSkyObjMessage11CDrawWindowE(CActor *a1) : mUnk_0c(a1) {}
-    virtual ~N14CSkyObjMessage11CDrawWindowE() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-
-    /* 0c */ CActor *mUnk_0c;
-};
-
 class CSkyObjMessage : public CActor {
 public:
+    class CDrawWindow : public CDrawable {
+    public:
+        CDrawWindow(CActor *a1) : mUnk_0c(a1) {}
+        virtual ~CDrawWindow() {}
+        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual void func_v3(IDrawableListener *a1);
+
+        /* 0c */ CActor *mUnk_0c;
+    };
+
     CSkyObjMessage();
     void func_ov003_02115c60(struct Unk0200e61cY *a1);
     void func_ov003_02115eac(struct Unkov003_02106bbc_108 *a1, s32 a2, s32 a3);
@@ -41,7 +42,7 @@ public:
     /* 228 */ s32 mUnk_228;
     /* 22c */ s32 mUnk_22c;
     /* 230 */ s32 mUnk_230;
-    /* 234 */ N14CSkyObjMessage11CDrawWindowE mUnk_234;
+    /* 234 */ CDrawWindow mUnk_234;
 };
 
 class UnkStruct_02113da0 {

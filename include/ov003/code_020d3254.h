@@ -6,6 +6,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020d25ac.h"
 
+class IDrawableListener;
 struct Unkov003_020d2a30_22;
 struct Unkov003_020d39bc;
 struct Unkov003_020d3394_2;
@@ -69,7 +70,7 @@ public:
     CCaptureDeltaChargePoint();
     virtual ~CCaptureDeltaChargePoint() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -84,7 +85,7 @@ public:
     CCaptureCircle();
     virtual ~CCaptureCircle();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     void func_ov003_020e725c(s32 a1);
     void func_ov003_020e72c4();
 
@@ -106,7 +107,7 @@ public:
     CCaptureDeltaLine();
     virtual ~CCaptureDeltaLine() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     s32 func_ov003_020e7b3c(Unk020031ac *a1, Unk020031ac *a2);
 
     /* 0c */ s32 mUnk_0c;

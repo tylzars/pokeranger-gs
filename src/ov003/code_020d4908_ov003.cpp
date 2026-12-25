@@ -221,8 +221,7 @@ struct Unkov003_020d4f24 {
     /* 2c */ u16 mUnk_2c;
 };
 
-void CCaptureParticle::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
+void CCaptureParticle::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_POLYGON_ATTR = 0x1f1f00c0;
     reg_G3_COLOR = mUnk_2c;
@@ -233,10 +232,10 @@ void CCaptureParticle::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     reg_G3_VTX_XY = -0xfffdfffe;
     reg_G3_VTX_XY = 0xfffe0002;
     reg_G3_END_VTXS = 0;
-    if (!p1) {
+    if (!a1) {
         return;
     }
-    ((UnkVirtuals *) p1)->func_v0();
+    a1->func_v0();
 }
 
 static inline struct Unkov003_020dd790 *func_ov003_020d4fc0_inline() {

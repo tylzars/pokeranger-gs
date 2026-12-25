@@ -6,6 +6,7 @@
 #include "main/code_02025fc4.h"
 #include "linked_texture_vram_alloc.h"
 
+class IDrawableListener;
 struct Unk0202a34c_2;
 struct Unk02029ff4Y;
 struct Unk02029e9cX;
@@ -59,7 +60,7 @@ public:
     CEnvEffectFlyBoost();
     virtual ~CEnvEffectFlyBoost();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual s32 func_v4();
     virtual void func_v6();
     virtual void func_v8(u32 a1);
@@ -304,7 +305,7 @@ public:
     CEnvEffectStorm();
     virtual ~CEnvEffectStorm();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
     virtual void func_v8(u32 a1);
@@ -338,7 +339,7 @@ public:
     void func_0202b27c(struct Unk0202b684Z *a1);
     CEnvEffectEncounter();
     virtual ~CEnvEffectEncounter();
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
     virtual s32 func_v4();
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);

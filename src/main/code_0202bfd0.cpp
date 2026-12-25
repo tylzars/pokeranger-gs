@@ -16,6 +16,7 @@
 #include "main/code_0203271c.h"
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
+#include "main/code_0200ce30.h"
 
 extern const struct Unk0202c210Z data_0209be58;
 const struct Unk0202c210Z data_0209be58 = {{0, 0, -4096}};
@@ -269,8 +270,8 @@ static inline s32 func_0202c7e4_mul(s32 a0, s32 a1) {
 }
 
 // non-matching: regs, order
-void CEnvEffectLenzFlare::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    s32 (***v1)(...) __attribute__((aligned(4)));
+void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {
+    IDrawableListener *v1 __attribute__((aligned(4)));
     struct Unk020293ecB *v6;
     struct Unk02029298B *v5;
     s32 v3;
@@ -283,7 +284,7 @@ void CEnvEffectLenzFlare::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v13;
     s32 v14;
     s32 v18;
-    s32 (***v19)(...);
+    IDrawableListener *v19;
 
     v1 = a1;
     v2 = 0;
@@ -341,7 +342,7 @@ void CEnvEffectLenzFlare::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (v19 == 0) {
         return;
     }
-    (**v19)(v19);
+    v19->func_v0();
 }
 
 void CEnvEffectLenzFlare::func_0202ca08() {

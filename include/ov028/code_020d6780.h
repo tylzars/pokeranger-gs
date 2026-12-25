@@ -5,6 +5,7 @@
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
+class IDrawableListener;
 struct Unk020291bcB;
 class CDemoLargeBmpMap;
 struct Unkov028_020d6becB;
@@ -18,7 +19,7 @@ public:
     CDemoLargeBmpMapLayerPlane();
     virtual ~CDemoLargeBmpMapLayerPlane();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 000c */ u8 mUnk_0c[0x60];
     /* 006c */ u8 mUnk_6c[0xc684];
@@ -65,7 +66,7 @@ public:
     CDemoLargeBmpMapLayerObjects();
     virtual ~CDemoLargeBmpMapLayerObjects();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ struct Unkov028_020d7404B *mUnk_0c;
     /* 10 */ s32 mUnk_10;

@@ -75,8 +75,7 @@ static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
 }
 
 // non-matching: size, frame
-void CDemoWave::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    FN **p1 = (FN **) a1;
+void CDemoWave::func_v3(IDrawableListener *a1) {
     struct Unkov028_020dabd8X *v1 = mUnk_8dc;
     if (!v1) {
         return;
@@ -102,8 +101,8 @@ void CDemoWave::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         G3_End();
         t += 0x10000;
     }
-    if (p1) {
-        ((UnkVirtuals *) p1)->func_v0();
+    if (a1) {
+        a1->func_v0();
     }
 }
 
@@ -253,7 +252,7 @@ static inline void func_ov028_020db01c_st(s16 s, s16 t) {
 }
 
 // non-matching: sched
-void CDemoCloud::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CDemoCloud::func_v3(IDrawableListener *a1) {
     G3_MtxMode(3);
     G3_Identity();
     G3_Translate(mUnk_10d4 << 4, 0, 0);
@@ -283,7 +282,7 @@ void CDemoCloud::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     G3_Identity();
     G3_MtxMode(1);
     if (a1) {
-        ((UnkVirtuals *) a1)->func_v0();
+        a1->func_v0();
     }
 }
 
