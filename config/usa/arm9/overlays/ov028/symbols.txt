@@ -517,7 +517,6 @@ data_ov028_020dd6dc kind:data(any) addr:0x020dd6dc
 data_ov028_020dd700 kind:bss addr:0x020dd700
 @4649 kind:bss addr:0x020dd704 local
 data_ov028_020dd710 kind:bss addr:0x020dd710
-data_ov028_020ddd48 kind:bss addr:0x020ddd48
 @1685 kind:bss addr:0x020ddda4 local
 data_ov028_020dddb0 kind:bss addr:0x020dddb0
 @1147 kind:bss addr:0x020dddc8 local

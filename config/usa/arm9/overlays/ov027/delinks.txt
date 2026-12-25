@@ -7,6 +7,7 @@
 // provisional: file name and boundaries
 libs/DWC/src/code_020d00c0.c:
     .text       start:0x020d00c0 end:0x020d0164
+    .bss        start:0x020eac80 end:0x020eac8c
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d0164.c:
@@ -53,6 +54,7 @@ libs/DWC/src/code_020d0c84.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d0d4c.c:
     .text       start:0x020d0d4c end:0x020d0ddc
+    .bss        start:0x020eac8c end:0x020eac90
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d0ddc.c:
@@ -71,6 +73,7 @@ libs/DWC/src/code_020d1004.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d10f0.c:
     .text       start:0x020d10f0 end:0x020d11a0
+    .bss        start:0x020eac90 end:0x020eac94
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d11a0.c:
@@ -94,6 +97,7 @@ libs/DWC/src/code_020d14e8.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d1530.c:
     .text       start:0x020d1530 end:0x020d15ec
+    .bss        start:0x020eac94 end:0x020eaca0
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d15ec.c:
@@ -153,6 +157,7 @@ libs/DWC/src/code_020d1e18.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d1edc.c:
     .text       start:0x020d1edc end:0x020d1f44
+    .bss        start:0x020eaca0 end:0x020eaca4
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d1f44.c:
@@ -182,6 +187,7 @@ libs/DWC/src/code_020d2664.c:
 libs/DWC/src/code_020d2884.c:
     .text       start:0x020d2884 end:0x020d2934
     .data       start:0x020ea9a8 end:0x020ea9c8
+    .bss        start:0x020eaca4 end:0x020eaca8
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d2934.c:
@@ -208,10 +214,12 @@ libs/DWC/src/code_020d2c04.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d2ce4.c:
     .text       start:0x020d2ce4 end:0x020d2f00
+    .bss        start:0x020eaca8 end:0x020eacb0
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d2f00.c:
     .text       start:0x020d2f00 end:0x020d37cc
+    .data       start:0x020ea9e0 end:0x020ea9e4
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d37cc.c:
@@ -252,6 +260,7 @@ libs/DWC/src/code_020d5344.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d5498.c:
     .text       start:0x020d5498 end:0x020d5524
+    .bss        start:0x020eacb0 end:0x020eacb4
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d5524.c:
@@ -265,6 +274,7 @@ libs/DWC/src/code_020d56f4.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d56fc.c:
     .text       start:0x020d56fc end:0x020d57c4
+    .bss        start:0x020eacb4 end:0x020eacbc
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d57c4.c:
@@ -273,6 +283,7 @@ libs/DWC/src/code_020d57c4.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_020d5894.c:
     .text       start:0x020d5894 end:0x020d5a2c
+    .data       start:0x020ea9e4 end:0x020ea9e8
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d5a2c.c:
@@ -368,6 +379,7 @@ src/ov027/code_020d7df8.cpp:
     .text       start:0x020d7df8 end:0x020d8ad8
     .rodata     start:0x020e9fd8 end:0x020e9fe8
     .data       start:0x020eaa1c end:0x020eaa60
+    .bss        start:0x020eacc4 end:0x020eacdc
 
 // provisional: file name and boundaries
 src/ov027/code_020d8ad8.cpp:

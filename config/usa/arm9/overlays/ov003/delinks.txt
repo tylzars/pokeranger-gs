@@ -241,6 +241,7 @@ src/ov003/code_020f26f4.cpp:
 src/ov003/code_020f3408.cpp:
     .text       start:0x020f3408 end:0x020f37b8
     .data       start:0x0211bd48 end:0x0211bd5c
+    .bss        start:0x02122160 end:0x02122168
 
 // provisional: file name and boundaries
 src/ov003/code_020f37b8.cpp:
@@ -315,7 +316,6 @@ src/ov003/code_020ff7fc.cpp:
 // provisional: file name and boundaries
 src/ov003/code_0210046c.cpp:
     .text       start:0x0210046c end:0x021010ac
-    .bss        start:0x0212653c end:0x02126544
 
 // provisional: file name and boundaries
 src/ov003/code_021010ac.cpp:
@@ -616,26 +616,31 @@ src/ov003/code_0211a03c.cpp:
 src/ov003/code_0211a068.cpp:
     .init       start:0x0211a068 end:0x0211a094
     .ctor       start:0x0211a700 end:0x0211a704
+    .bss        start:0x021227a0 end:0x021227ec
 
 // provisional: file name and boundaries
 src/ov003/code_0211a094.cpp:
     .init       start:0x0211a094 end:0x0211a0a8
     .ctor       start:0x0211a704 end:0x0211a708
+    .bss        start:0x021227ec end:0x02122810
 
 // provisional: file name and boundaries
 src/ov003/code_0211a0a8.cpp:
     .init       start:0x0211a0a8 end:0x0211a0bc
     .ctor       start:0x0211a708 end:0x0211a70c
+    .bss        start:0x02122810 end:0x0212281c
 
 // provisional: file name and boundaries
 src/ov003/code_0211a0bc.cpp:
     .init       start:0x0211a0bc end:0x0211a0e8
     .ctor       start:0x0211a70c end:0x0211a710
+    .bss        start:0x02122848 end:0x02122898
 
 // provisional: file name and boundaries
 src/ov003/code_0211a0e8.cpp:
     .init       start:0x0211a0e8 end:0x0211a238
     .ctor       start:0x0211a710 end:0x0211a714
+    .bss        start:0x02122898 end:0x02122ad4
 
 // provisional: file name and boundaries
 src/ov003/code_0211a238.cpp:
@@ -731,8 +736,10 @@ src/ov003/code_0211a650.cpp:
 src/ov003/code_0211a67c.cpp:
     .init       start:0x0211a67c end:0x0211a6a8
     .ctor       start:0x0211a750 end:0x0211a754
+    .bss        start:0x0212653c end:0x02126550
 
 // provisional: file name and boundaries
 src/ov003/code_0211a6a8.cpp:
     .init       start:0x0211a6a8 end:0x0211a6ac
     .ctor       start:0x0211a754 end:0x0211a758
+    .bss        start:0x02126550 end:0x02126ac0

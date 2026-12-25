@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200ce30.h"
 #include "ov002/code_020d6408_types.h"
 
 struct Unkov030_020d08a8Z;
@@ -17,10 +18,11 @@ struct Unkov030_020d5e30;
 
 class CSignMemoContext {
 public:
+    CSignMemoContext() : mUnk_50(0), mUnk_54(0), mUnk_58(3), mUnk_5c(0), mUnk_60(-1), mUnk_8c(0) {}
     ~CSignMemoContext();
     virtual void *func_v0(s32 a1);
 
-    /* 04 */ u8 pad_04[0x14];
+    /* 04 */ struct Unk0200d080 mUnk_04;
     /* 18 */ CActorDataManage mUnk_18;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;

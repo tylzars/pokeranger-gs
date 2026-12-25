@@ -51,19 +51,32 @@ struct Unkov028_020d7844 {
     /* 454 */ s32 mUnk_454;
 };
 
+struct Unkov028_020dd714 {
+    Unkov028_020dd714() : mUnk_00(0), mUnk_18(0) {}
+
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ struct Unk0200d080 mUnk_04;
+    /* 018 */ s32 mUnk_18;
+    /* 01c */ u8 pad_1c[0x100];
+};
+
 class CDemoContext {
 public:
+    CDemoContext() : mUnk_658(0), mUnk_65c(0) {}
     ~CDemoContext();
     virtual void *func_v0(s32 a1);
 
-    /* 004 */ struct Unk0200d080 mUnk_04;
-    /* 018 */ u8 pad_18[0x108];
+    /* 004 */ struct Unkov028_020dd714 mUnk_04;
     /* 120 */ struct Unkov028_020d2c14 mUnk_120;
     /* 168 */ struct Unkov028_020d5a4c mUnk_168;
     /* 16c */ struct Unkov028_020db374 mUnk_16c;
     /* 17c */ CActorDataManage mUnk_17c;
     /* 1b4 */ CDemoTextureDataManage mUnk_1b4;
     /* 1e0 */ struct Unkov028_020d7844 mUnk_1e0;
+    /* 638 */ u8 pad_638[0x20];
+    /* 658 */ s32 mUnk_658;
+    /* 65c */ s32 mUnk_65c;
+    /* 660 */ u8 pad_660[0x34];
 };
 
 struct Unkov028_020d2ba0 {

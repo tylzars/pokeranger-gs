@@ -61,6 +61,7 @@ src/main/code_02003ca0.cpp:
 src/main/code_02004774.cpp:
     .text       start:0x02004774 end:0x02005188
     .bss        start:0x020aa6e8 end:0x020aa6ec
+    .data       start:0x020a1f10 end:0x020a1f24
 
 // provisional: file name and boundaries
 src/main/code_02005188.cpp:
@@ -325,6 +326,7 @@ src/main/code_02026a44.cpp:
 // provisional: file name and boundaries
 src/main/code_02027504.cpp:
     .text       start:0x02027504 end:0x0202815c
+    .data       start:0x020a3090 end:0x020a3270
 
 // provisional: file name and boundaries
 src/main/code_0202815c.cpp:
@@ -555,6 +557,7 @@ src/main/code_02049388.cpp:
 // provisional: file name and boundaries
 src/main/code_02049d20.c:
     .text       start:0x02049d20 end:0x02049d54
+    .bss        start:0x020bb240 end:0x020bba60
 
 // provisional: file name and boundaries
 src/main/code_02049d54.cpp:
@@ -639,6 +642,7 @@ src/main/code_02053fac.cpp:
 // provisional: file name and boundaries
 src/main/code_02054830.cpp:
     .text       start:0x02054830 end:0x02055370
+    .rodata     start:0x0209c49c end:0x0209c4e4
 
 // provisional: file name and boundaries
 src/main/code_02055370.cpp:
@@ -767,6 +771,7 @@ src/main/code_02067d74.cpp:
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_020680f0.c:
     .text       start:0x020680f0 end:0x02068510
+    .bss        start:0x020c21dc end:0x020c21ec
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_02068510.c:
@@ -1056,10 +1061,12 @@ libs/NitroSystem/g2d/src/code_0206a6e0.c:
 // provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_0206a700.c:
     .text       start:0x0206a700 end:0x0206aa64
+    .rodata     start:0x0209c9c0 end:0x0209ca08
 
 // provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_0206aa64.c:
     .text       start:0x0206aa64 end:0x0206aa7c
+    .bss        start:0x020c2230 end:0x020c2240
 
 // provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_0206aa7c.c:
@@ -1092,6 +1099,7 @@ libs/NitroSystem/g2d/src/code_0206acf0.c:
 // provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_0206adf8.c:
     .text       start:0x0206adf8 end:0x0206af0c
+    .rodata     start:0x0209ca20 end:0x0209ca80
 
 // provisional: file name and boundaries
 libs/NitroSystem/g2d/src/code_0206af0c.c:
@@ -1151,6 +1159,7 @@ libs/NitroSystem/snd/src/code_0206c928.c:
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_channel_alarm_and_capture_locks.c:
     .text       start:0x0206c9a0 end:0x0206c9bc
+    .bss        start:0x020c4640 end:0x020c464c
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206c9bc.c:
@@ -1219,6 +1228,7 @@ libs/NitroSystem/snd/src/code_0206cd5c.c:
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206cdac.c:
     .text       start:0x0206cdac end:0x0206ce60
+    .bss        start:0x020c464c end:0x020c4f24
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206ce60.c:
@@ -1251,6 +1261,7 @@ libs/NitroSystem/snd/src/code_0206d368.c:
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_stream_channels_and_buffers.c:
     .text       start:0x0206d418 end:0x0206d4f0
+    .bss        start:0x020c4f24 end:0x020c4f34
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_stream_control.c:
@@ -1284,6 +1295,7 @@ libs/NitroSystem/snd/src/code_0206d868.c:
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206d878.c:
     .text       start:0x0206d878 end:0x0206d9e4
+    .bss        start:0x020c4f34 end:0x020c4ff4
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206d9e4.c:
@@ -1305,6 +1317,7 @@ libs/NitroSystem/snd/src/code_0206deb0.c:
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/sound_archive_open_and_lookup.c:
     .text       start:0x0206df74 end:0x0206df8c
+    .bss        start:0x020c55f0 end:0x020c55f4
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_0206df8c.c:
@@ -1675,6 +1688,7 @@ libs/NitroSDK/fx/src/code_02072b8c.c:
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/fixed_arctangent.c:
     .text       start:0x02072e14 end:0x02072fbc
+    .rodata     start:0x020a0c48 end:0x020a0d4c
 
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/code_02072fbc.c:
@@ -1693,6 +1707,7 @@ libs/NitroSDK/gx/src/vertical_and_horizontal_blank_interrupts.c:
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_020731b8.c:
     .text       start:0x020731b8 end:0x0207331c
+    .data       start:0x020a9810 end:0x020a9818
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_0207331c.c:
@@ -1872,6 +1887,7 @@ libs/NitroSDK/gx/src/code_020757a8.c:
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_02075da8.c:
     .text       start:0x02075da8 end:0x02075ff8
+    .bss        start:0x020c64c0 end:0x020c64dc
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_02075ff8.c:
@@ -1897,6 +1913,7 @@ libs/NitroSDK/gx/src/code_02076130.c:
 libs/NitroSDK/gx/src/code_02076170.c:
     .text       start:0x02076170 end:0x020761cc
     .rodata     start:0x020a0d5c end:0x020a0dbc
+    .bss        start:0x020c64dc end:0x020c64fc
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_020761cc.c:
@@ -1934,6 +1951,8 @@ libs/NitroSDK/os/src/code_02076764.c:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/os_irqtable.c:
     .text       start:0x02076768 end:0x020767f0
+    .bss        start:0x020c64fc end:0x020c655c
+    .data       start:0x020a9818 end:0x020a9828
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020767f0.c:
@@ -2121,6 +2140,7 @@ libs/NitroSDK/os/src/code_02077c24.c:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02077c2c.c:
     .text       start:0x02077c2c end:0x02077c6c
+    .data       start:0x020a9828 end:0x020a982c
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02077c6c.c:
@@ -2165,6 +2185,7 @@ libs/NitroSDK/dc/src/cache_flush_and_invalidate.s:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020781a8.c:
     .text       start:0x020781a8 end:0x020783a8
+    .bss        start:0x020c67dc end:0x020c67e4
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020783a8.c:
@@ -2222,6 +2243,7 @@ libs/NitroSDK/os/src/exception_callback.s:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020788a0.c:
     .text       start:0x020788a0 end:0x02078934
+    .bss        start:0x020c6890 end:0x020c6894
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02078934.c:
@@ -2230,6 +2252,7 @@ libs/NitroSDK/os/src/code_02078934.c:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02078944.c:
     .text       start:0x02078944 end:0x02078b28
+    .bss        start:0x020c68a4 end:0x020c68b0
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02078b28.c:
@@ -2243,6 +2266,7 @@ libs/NitroSDK/os/src/code_02078b38.c:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02078ce0.c:
     .text       start:0x02078ce0 end:0x02078eb0
+    .bss        start:0x020c68b0 end:0x020c68c4
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/processor_interrupt_flags_and_halt.s:
@@ -2262,6 +2286,7 @@ libs/NitroSDK/os/src/asm_020673c8.s:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/os_reset.c:
     .text       start:0x02078f40 end:0x02078fe4
+    .bss        start:0x020c68c4 end:0x020c68c8
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/reset_request_and_mac_address.c:
@@ -2284,6 +2309,7 @@ libs/NitroSDK/os/src/leading_zero_bit_count.s:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/vram_lock_init_and_release.c:
     .text       start:0x02079174 end:0x020791a8
+    .bss        start:0x020c68c8 end:0x020c68e0
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/model_texture_bind.c:
@@ -2326,6 +2352,7 @@ libs/NitroSDK/mi/src/dma_busy_and_transfer_wait.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mi/src/code_020798e8.c:
     .text       start:0x020798e8 end:0x020799e0
+    .bss        start:0x020c68e0 end:0x020c6900
 
 // provisional: file name and boundaries
 libs/NitroSDK/mi/src/dma_copy_fill_wait.c:
@@ -2402,6 +2429,7 @@ libs/NitroSDK/snd/src/sound_command_requests.c:
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_0207a7c0.c:
     .text       start:0x0207a7c0 end:0x0207aaf8
+    .bss        start:0x020c6900 end:0x020c6920
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_0207aaf8.c:
@@ -2415,10 +2443,12 @@ libs/NitroSDK/snd/src/code_0207ad04.c:
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/snd_work.c:
     .text       start:0x0207b2f4 end:0x0207b3c4
+    .bss        start:0x020c8460 end:0x020c8464
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/finished_command_and_player_status.c:
     .text       start:0x0207b3c4 end:0x0207b434
+    .rodata     start:0x020a15bc end:0x020a1890
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/sound_bank_wave_archive.c:
@@ -2442,6 +2472,7 @@ libs/NitroSDK/snd/src/code_0207b828.c:
 // provisional: file name and boundaries
 libs/NitroSDK/pxi/src/code_0207b834.c:
     .text       start:0x0207b834 end:0x0207bba0
+    .bss        start:0x020c8464 end:0x020c84e8
 
 // provisional: file name and boundaries
 libs/NitroSDK/pxi/src/code_0207bba0.c:
@@ -2494,6 +2525,7 @@ libs/NitroSDK/fs/src/archive_load_and_table_reading.c:
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207d19c.c:
     .text       start:0x0207d19c end:0x0207d490
+    .bss        start:0x020c84f8 end:0x020c84fc
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207d490.c:
@@ -2549,6 +2581,8 @@ libs/NitroSDK/fs/src/code_0207d898.c:
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207d8a8.c:
     .text       start:0x0207d8a8 end:0x0207d9f0
+    .bss        start:0x020c8514 end:0x020c8570
+    .data       start:0x020a9830 end:0x020a9834
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207d9f0.c:
@@ -2572,6 +2606,8 @@ libs/NitroSDK/fs/src/code_0207db68.c:
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207dcf4.c:
     .text       start:0x0207dcf4 end:0x0207de7c
+    .data       start:0x020a9834 end:0x020a983c
+    .rodata     start:0x020a18b4 end:0x020a18f4
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207de7c.c:
@@ -2595,10 +2631,12 @@ libs/NitroSDK/dgt/src/code_0207e01c.c:
 // provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_0207e124.c:
     .text       start:0x0207e124 end:0x0207e1dc
+    .data       start:0x020a983c end:0x020a9840
 
 // provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_0207e1dc.c:
     .text       start:0x0207e1dc end:0x0207e5e0
+    .data       start:0x020a9840 end:0x020a9a00
 
 // provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_0207e5e0.c:
@@ -2628,6 +2666,7 @@ libs/NitroSDK/cp/src/divider_context.s:
 // provisional: file name and boundaries
 libs/NitroSDK/tp/src/tp.c:
     .text       start:0x0207ee8c end:0x0207f3d4
+    .bss        start:0x020c8570 end:0x020c85ac
 
 // provisional: file name and boundaries
 libs/NitroSDK/tp/src/code_0207f3d4.c:
@@ -2762,6 +2801,7 @@ libs/NitroSDK/rtc/src/code_02081034.c:
 // provisional: file name and boundaries
 libs/NitroSDK/spi/src/mic.c:
     .text       start:0x02081044 end:0x0208105c
+    .bss        start:0x020c85e0 end:0x020c8608
 
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_0208105c.c:
@@ -2853,6 +2893,8 @@ libs/NitroSDK/card/src/code_02083aa8.c:
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_02083c0c.c:
     .text       start:0x02083c0c end:0x020842e8
+    .bss        start:0x020c8cc0 end:0x020c8f00
+    .data       start:0x020a9b50 end:0x020a9b54
 
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_020842e8.c:
@@ -2861,6 +2903,7 @@ libs/NitroSDK/card/src/code_020842e8.c:
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_02084300.c:
     .text       start:0x02084300 end:0x02084558
+    .bss        start:0x020c8f00 end:0x020c8f20
 
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_02084558.c:
@@ -2934,6 +2977,7 @@ libs/NitroSDK/wm/src/code_020854c0.c:
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_02085554.c:
     .text       start:0x02085554 end:0x02085720
+    .data       start:0x020a9b54 end:0x020a9b58
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_02085720.c:
@@ -3063,6 +3107,7 @@ libs/NitroSDK/wm/src/code_02087178.c:
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_02087184.c:
     .text       start:0x02087184 end:0x020873dc
+    .bss        start:0x020c99c0 end:0x020c9a40
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_020873dc.c:
@@ -3106,6 +3151,7 @@ libs/NitroSDK/mb/src/code_020880d8.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_02088118.c:
     .text       start:0x02088118 end:0x020882b0
+    .data       start:0x020a9b58 end:0x020a9b5c
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_020882b0.c:
@@ -3203,6 +3249,7 @@ libs/NitroSDK/mb/src/multiboot_communication.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_02089e44.c:
     .text       start:0x02089e44 end:0x02089f38
+    .data       start:0x020a9b64 end:0x020a9b88
 
 // provisional: file name and boundaries
 src/main/code_02089f38.cpp:
@@ -3266,6 +3313,7 @@ libs/NitroSDK/mb/src/multiboot_task_thread_and_fake_parent.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0208bd44.c:
     .text       start:0x0208bd44 end:0x0208bdc4
+    .bss        start:0x020cf540 end:0x020cf544
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0208bdc4.c:
@@ -3289,6 +3337,7 @@ libs/NitroSDK/mb/src/multiboot_cache_and_task_info.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_0208bfb8.c:
     .text       start:0x0208bfb8 end:0x0208c04c
+    .bss        start:0x020cf544 end:0x020cf558
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_data_pieces.c:
@@ -3341,6 +3390,7 @@ libs/NitroSDK/ctrdg/src/code_0208c928.c:
 // provisional: file name and boundaries
 libs/NitroSDK/ctrdg/src/code_0208c93c.c:
     .text       start:0x0208c93c end:0x0208cacc
+    .bss        start:0x020cf728 end:0x020cfb50
 
 // provisional: file name and boundaries
 libs/NitroSDK/math/src/code_0208cacc.c:
@@ -3388,6 +3438,7 @@ libs/NitroSDK/os/src/code_0208d0b8.c:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_0208da10.c:
     .text       start:0x0208da10 end:0x0208da80
+    .bss        start:0x020cfb50 end:0x020cfc60
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_0208da80.c:
@@ -3398,6 +3449,8 @@ libs/NitroSDK/os/src/code_0208da80.c:
 libs/msl/src/print_memory_multibyte_write.c:
     .text       start:0x0208dba8 end:0x0208dc10
     .exceptix   start:0x020956f8 end:0x02095704
+    .bss        start:0x020cfd80 end:0x020d0080
+    .data       start:0x020a9b88 end:0x020a9c6c
 
 // provisional: file name and boundaries
 libs/msl/src/code_0208dc10.c:
@@ -3424,6 +3477,7 @@ libs/msl/src/stream_write_and_wide_string_conversion.c:
 libs/msl/src/code_0208e190.c:
     .text       start:0x0208e190 end:0x0208e290
     .exceptix   start:0x02095734 end:0x0209574c
+    .data       start:0x020a9d80 end:0x020a9d8c
 
 // provisional: file name and boundaries
 libs/msl/src/code_0208e290.c:
@@ -3520,6 +3574,7 @@ libs/msl/src/code_02090ba8.c:
 libs/msl/src/code_02090f90.c:
     .text       start:0x02090f90 end:0x0209106c
     .exceptix   start:0x020957e8 end:0x02095800
+    .bss        start:0x020d0080 end:0x020d0084
 
 // provisional: file name and boundaries
 libs/msl/src/code_0209106c.c:
@@ -3729,6 +3784,7 @@ libs/msl/src/code_02095268.c:
 // provisional: file name and boundaries
 libs/msl/src/global_object_destructor_registration.c:
     .text       start:0x02095280 end:0x020952a0
+    .bss        start:0x020d00a0 end:0x020d00c0
 
 // provisional: file name and boundaries
 libs/msl/src/code_020952a0.c:
@@ -4055,16 +4111,19 @@ src/main/code_0209663c.cpp:
 src/main/code_02096684.cpp:
     .init       start:0x02096684 end:0x02096688
     .ctor       start:0x020a1c30 end:0x020a1c34
+    .bss        start:0x020bd504 end:0x020bd508
 
 // provisional: file name and boundaries
 src/main/code_02096688.cpp:
     .init       start:0x02096688 end:0x0209668c
     .ctor       start:0x020a1c34 end:0x020a1c38
+    .bss        start:0x020bd508 end:0x020bd518
 
 // provisional: file name and boundaries
 src/main/code_0209668c.cpp:
     .init       start:0x0209668c end:0x02096690
     .ctor       start:0x020a1c38 end:0x020a1c3c
+    .bss        start:0x020bd51c end:0x020bd520
 
 // provisional: file name and boundaries
 src/main/code_02096690.cpp:

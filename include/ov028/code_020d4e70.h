@@ -54,12 +54,21 @@ struct Unkov028_020d59a0Z {
 
 class CDemoTextureDataManage {
 public:
+    CDemoTextureDataManage()
+        : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0), mUnk_14(3), mUnk_18(0), mUnk_1c(-1), mUnk_20(-1), mUnk_24(0) {
+    }
     virtual ~CDemoTextureDataManage();
 
     /* 04 */ void *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x1c];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ u8 pad_28[0x4];
 };
 
 struct Unkov028_020d5a4c {

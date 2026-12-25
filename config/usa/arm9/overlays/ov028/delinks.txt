@@ -77,7 +77,7 @@ src/ov028/code_020dc33c.cpp:
 src/ov028/code_020dca80.cpp:
     .init       start:0x020dca80 end:0x020dcb74
     .ctor       start:0x020dcd8c end:0x020dcd90
-    .bss        start:0x020dd704 end:0x020ddd48
+    .bss        start:0x020dd704 end:0x020ddda4
 
 // provisional: file name and boundaries
 src/ov028/code_020dcb74.cpp:

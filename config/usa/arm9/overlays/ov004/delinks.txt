@@ -220,6 +220,7 @@ libs/DWC/src/code_0226eb0c.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_0226ebe8.c:
     .text       start:0x0226ebe8 end:0x0226ecb8
+    .data       start:0x022b01e0 end:0x022b01f8
 
 // provisional: file name and boundaries
 libs/DWC/src/code_0226ecb8.c:
@@ -296,15 +297,66 @@ libs/DWC/src/code_02271c74.c:
 // provisional: file name and boundaries
 src/ov004/code_02272790.cpp:
     .text       start:0x02272790 end:0x022736a4
+    .bss        start:0x022ef3a0 end:0x022ef3bc
 
 // provisional: file name and boundaries
 libs/DWC/src/code_022736a4.c:
     .text       start:0x022736a4 end:0x02273d24
+    .bss        start:0x022ef418 end:0x022ef41c
+    .data       start:0x022b0868 end:0x022b0938
 
 // provisional: file name and boundaries
 libs/DWC/src/code_02273d24.c:
     .text       start:0x02273d24 end:0x0227425c
-    .data       start:0x022b0980 end:0x022b0a14
+    .data       start:0x022b0980 end:0x022b09c8
+
+libs/DWC/src/root_ca_global_sign.c:
+    complete
+    .data       start:0x022b09c8 end:0x022b0b14
+
+libs/DWC/src/root_ca_baltimore_cyber_trust.c:
+    complete
+    .data       start:0x022b0b14 end:0x022b0c64
+
+libs/DWC/src/root_ca_gte_cyber_trust_global.c:
+    complete
+    .data       start:0x022b0c64 end:0x022b0d4c
+
+libs/DWC/src/root_ca_gte_cyber_trust.c:
+    complete
+    .data       start:0x022b0d4c end:0x022b0e10
+
+libs/DWC/src/root_ca_nintendo.c:
+    complete
+    .data       start:0x022b0e10 end:0x022b0ef8
+
+libs/DWC/src/root_ca_thawte_premium_server.c:
+    complete
+    .data       start:0x022b0ef8 end:0x022b1018
+
+libs/DWC/src/root_ca_thawte_server.c:
+    complete
+    .data       start:0x022b1018 end:0x022b1130
+
+libs/DWC/src/root_ca_verisign_class3_g2.c:
+    complete
+    .data       start:0x022b1130 end:0x022b125c
+
+libs/DWC/src/root_ca_verisign_class3_g3.c:
+    complete
+    .data       start:0x022b125c end:0x022b1410
+
+libs/DWC/src/root_ca_verisign_class3.c:
+    complete
+    .data       start:0x022b1410 end:0x022b14ec
+
+libs/DWC/src/root_ca_rsa_secure_server.c:
+    complete
+    .data       start:0x022b14ec end:0x022b15c8
+
+libs/DWC/src/root_ca_global_sign_r2.c:
+    complete
+    .data       start:0x022b15c8 end:0x022b1710
 
 // provisional: file name and boundaries
 libs/DWC/src/code_0227425c.c:
@@ -419,10 +471,12 @@ libs/NitroDWC/bm/src/code_02275a0c.c:
 // provisional: file name and boundaries
 libs/NitroDWC/bm/src/code_02275a28.c:
     .text       start:0x02275a28 end:0x02275ab8
+    .bss        start:0x022ef468 end:0x022ef470
 
 // provisional: file name and boundaries
 libs/NitroDWC/bm/src/code_02275ab8.c:
     .text       start:0x02275ab8 end:0x02275b58
+    .bss        start:0x022ef470 end:0x022ef478
 
 // provisional: file name and boundaries
 libs/DWC/src/internet_connection.c:
@@ -479,6 +533,7 @@ src/ov004/code_0227a5a0.cpp:
 // provisional: file name and boundaries
 src/ov004/code_0227b1ac.cpp:
     .text       start:0x0227b1ac end:0x0227bdc8
+    .rodata     start:0x022acc40 end:0x022acc68
 
 // provisional: file name and boundaries
 src/ov004/code_0227bdc8.cpp:
@@ -511,10 +566,12 @@ src/ov004/code_0227d2d4.cpp:
 // provisional: file name and boundaries
 src/ov004/sub_screen_message.c:
     .text       start:0x0227dafc end:0x0227db34
+    .bss        start:0x022f194c end:0x022f1950
 
 // provisional: file name and boundaries
 src/ov004/code_0227db34.cpp:
     .text       start:0x0227db34 end:0x0227db94
+    .bss        start:0x022f1950 end:0x022f1990
 
 // provisional: file name and boundaries
 src/ov004/menu_pair_loading.c:
@@ -541,6 +598,7 @@ src/ov004/code_0227ddc4.c:
 // provisional: file name and boundaries
 src/ov004/code_0227e040.cpp:
     .text       start:0x0227e040 end:0x0227e054
+    .bss        start:0x022f1994 end:0x022f1998
 
 // provisional: file name and boundaries
 src/ov004/hl_scr.c:
@@ -578,6 +636,7 @@ src/ov004/code_0227eed8.cpp:
 // provisional: file name and boundaries
 src/ov004/edit_keyboard.c:
     .text       start:0x0227f0dc end:0x0227f360
+    .rodata     start:0x022af510 end:0x022af514
 
 // provisional: file name and boundaries
 src/ov004/code_0227f360.cpp:
@@ -677,6 +736,7 @@ src/ov004/code_02281f34.cpp:
 // provisional: file name and boundaries
 src/ov004/exchange_status_record.c:
     .text       start:0x022821d4 end:0x02282364
+    .bss        start:0x022f19d4 end:0x022f19d8
 
 // provisional: file name and boundaries
 src/ov004/code_02282364.cpp:
@@ -767,6 +827,8 @@ src/ov004/code_02283688.c:
 // provisional: file name and boundaries
 src/ov004/code_022836f8.cpp:
     .text       start:0x022836f8 end:0x02283c48
+    .bss        start:0x022f19e8 end:0x022f19f4
+    .data       start:0x022b2040 end:0x022b2070
 
 // provisional: file name and boundaries
 src/ov004/code_02283c48.cpp:
@@ -786,6 +848,7 @@ src/ov004/code_02283f2c.cpp:
 // provisional: file name and boundaries
 src/ov004/code_02283f6c.c:
     .text       start:0x02283f6c end:0x02284088
+    .bss        start:0x022f19f4 end:0x022f19f8
 
 // provisional: file name and boundaries
 src/ov004/code_02284088.cpp:
@@ -860,6 +923,7 @@ src/ov004/code_02284c54.cpp:
 // provisional: file name and boundaries
 src/ov004/child_wait.c:
     .text       start:0x02285324 end:0x02285530
+    .bss        start:0x022f1a08 end:0x022f1a0c
 
 // provisional: file name and boundaries
 src/ov004/code_02285530.cpp:
@@ -993,6 +1057,7 @@ src/ov004/code_022890b0.cpp:
 // provisional: file name and boundaries
 src/ov004/code_022892bc.cpp:
     .text       start:0x022892bc end:0x02289824
+    .bss        start:0x022f1a2c end:0x022f1a38
 
 // provisional: file name and boundaries
 src/ov004/jb3_list.c:
@@ -1335,6 +1400,7 @@ src/ov004/code_0228fde0.c:
 // provisional: file name and boundaries
 src/ov004/code_0228fe50.cpp:
     .text       start:0x0228fe50 end:0x0228ff50
+    .bss        start:0x022f1a84 end:0x022f1a88
 
 // provisional: file name and boundaries
 src/ov004/ap_scan.c:
@@ -1349,6 +1415,7 @@ src/ov004/code_0228ff84.c:
 // provisional: file name and boundaries
 src/ov004/ap_store.c:
     .text       start:0x022902b4 end:0x022902f8
+    .bss        start:0x022f1a88 end:0x022f1a8c
 
 // provisional: file name and boundaries
 src/ov004/code_022902f8.cpp:
@@ -1357,6 +1424,7 @@ src/ov004/code_022902f8.cpp:
 // provisional: file name and boundaries
 src/ov004/code_0229030c.c:
     .text       start:0x0229030c end:0x02290730
+    .data       start:0x022b259c end:0x022b25ac
 
 // provisional: file name and boundaries
 src/ov004/code_02290730.cpp:
@@ -1409,6 +1477,7 @@ src/ov004/code_02291188.cpp:
 // provisional: file name and boundaries
 src/ov004/menu_pair_objects.c:
     .text       start:0x02291a50 end:0x02291ae4
+    .data       start:0x022b25c8 end:0x022b263c
 
 // provisional: file name and boundaries
 src/ov004/code_02291ae4.cpp:
@@ -1470,6 +1539,7 @@ src/ov004/code_02292c80.cpp:
 // provisional: file name and boundaries
 src/ov004/code_02292d70.cpp:
     .text       start:0x02292d70 end:0x02292e90
+    .bss        start:0x022f1aa0 end:0x022f1aa4
 
 // provisional: file name and boundaries
 src/ov004/multiboot_parent_download.c:
@@ -1543,6 +1613,7 @@ src/ov004/code_02294a10.cpp:
 // provisional: file name and boundaries
 src/ov004/child_wait_session.c:
     .text       start:0x02294b68 end:0x02294c58
+    .bss        start:0x022f1aac end:0x022f1ab0
 
 // provisional: file name and boundaries
 src/ov004/code_02294c58.cpp:
@@ -1598,6 +1669,7 @@ src/ov004/code_02296148.cpp:
 // provisional: file name and boundaries
 src/ov004/code_022963c4.c:
     .text       start:0x022963c4 end:0x0229644c
+    .bss        start:0x022f1ab8 end:0x022f1ac0
 
 // provisional: file name and boundaries
 src/ov004/code_0229644c.cpp:
@@ -1647,6 +1719,7 @@ src/ov004/code_022969a4.cpp:
 // provisional: file name and boundaries
 src/ov004/code_022971ac.c:
     .text       start:0x022971ac end:0x0229759c
+    .bss        start:0x022f1ac8 end:0x022f1acc
 
 // provisional: file name and boundaries
 src/ov004/code_0229759c.cpp:
@@ -1698,6 +1771,7 @@ src/ov004/code_022980a8.cpp:
 // provisional: file name and boundaries
 src/ov004/code_022980f4.c:
     .text       start:0x022980f4 end:0x02298218
+    .bss        start:0x022f1af0 end:0x022f1af4
 
 // provisional: file name and boundaries
 src/ov004/code_02298218.cpp:
@@ -1715,6 +1789,7 @@ src/ov004/code_022983fc.cpp:
 // provisional: file name and boundaries
 src/ov004/code_02298444.c:
     .text       start:0x02298444 end:0x022984f8
+    .bss        start:0x022f1af4 end:0x022f1b28
 
 // provisional: file name and boundaries
 src/ov004/code_022984f8.cpp:
@@ -1782,6 +1857,7 @@ src/ov004/code_0229d6c8.cpp:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229db68.c:
     .text       start:0x0229db68 end:0x0229dc6c
+    .bss        start:0x022f2bd0 end:0x022f2bf4
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229dc6c.c:
@@ -1892,6 +1968,7 @@ libs/NitroWiFi/src/code_0229e9f4.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229ea30.c:
     .text       start:0x0229ea30 end:0x0229ec88
+    .bss        start:0x022f2bf4 end:0x022f2bfc
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229ec88.c:
@@ -1958,6 +2035,7 @@ libs/NitroWiFi/src/code_0229f6a0.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229f740.c:
     .text       start:0x0229f740 end:0x0229f8c8
+    .bss        start:0x022f2c00 end:0x022f2c04
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229f8c8.c:
@@ -2033,6 +2111,7 @@ libs/NitroWiFi/src/code_0229ff38.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229ffdc.c:
     .text       start:0x0229ffdc end:0x022a01a8
+    .bss        start:0x022f2c04 end:0x022f2c7c
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022a01a8.c:
@@ -2285,6 +2364,7 @@ libs/CPS/src/https_protocol.c:
 // provisional: file name and boundaries
 libs/CPS/src/code_022a5314.c:
     .text       start:0x022a5314 end:0x022a5324
+    .data       start:0x022b306c end:0x022b3074
 
 // provisional: file name and boundaries
 libs/CPS/src/code_022a5324.c:
@@ -2428,6 +2508,7 @@ libs/CPS/src/code_022a8208.c:
 // provisional: file name and boundaries
 libs/CPS/src/code_022a8624.c:
     .text       start:0x022a8624 end:0x022a87d0
+    .data       start:0x022b3114 end:0x022b3154
 
 // provisional: file name and boundaries
 libs/CPS/src/code_022a87d0.c:
@@ -2446,6 +2527,7 @@ src/ov004/code_022a885c.cpp:
 // provisional: file name and boundaries
 libs/CPS/src/code_022a8ee4.c:
     .text       start:0x022a8ee4 end:0x022a9448
+    .data       start:0x022b3254 end:0x022b32a0
 
 // provisional: file name and boundaries
 libs/CPS/src/code_022a9448.c:
@@ -2499,6 +2581,7 @@ libs/CPS/src/code_022a9f14.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022a9fb4.c:
     .text       start:0x022a9fb4 end:0x022aac50
+    .bss        start:0x022f464c end:0x022f4650
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022aac50.c:
