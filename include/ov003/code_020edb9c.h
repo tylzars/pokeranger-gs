@@ -11,6 +11,14 @@
 #include "types.h"
 #include "main/code_02012fcc.h"
 
+struct Unkov003_020f7744 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+};
+
 union Unkov003_020f26f4;
 struct Unkov003_020f26f4B;
 struct Unkov003_020f26f4C;
