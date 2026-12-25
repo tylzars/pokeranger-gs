@@ -17,8 +17,6 @@
 #include "unk_virtuals.h"
 #include "code_02070dfc.h"
 
-extern u8 data_ov003_0211d134[];
-
 CSkyActor::CSkyActor()
     : mUnk_1d4(0), mUnk_1d8(0), mUnk_1e8(0), mUnk_1f8(0), mUnk_1fc(0), mUnk_200(0), mUnk_204(0), mUnk_208(0),
       mUnk_20c(0), mUnk_210(0), mUnk_214(0x1000), mUnk_22c(0xa646e), mUnk_230(0x1000), mUnk_234(this) {
@@ -617,7 +615,8 @@ struct Unkov003_0210a998W {
     /* 1c */ s32 mUnk_1c;
 };
 
-s32 func_ov003_0210a998(struct Unkov003_0210a998W *a0, s32 a1) {
+s32 CSkyActor::CDrawPers::func_v2(s32 a1, struct Unk020291bcB *a2) {
+    struct Unkov003_0210a998W *a0 = (struct Unkov003_0210a998W *) this;
     s32 v1;
     s32 v2;
     s32 v3;

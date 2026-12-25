@@ -741,7 +741,8 @@ static inline void Set31_(struct Xy31_ *p, s32 a, s32 b) {
     p->x = a;
     p->y = b;
 }
-void func_ov031_020d00c0(s32 a0) {
+void CSaveBetweenChaptersScene::func_v10() {
+    s32 a0 = (s32) this;
     s32 v1;
     struct Unk0205f364_3 *v2;
     s32 v3;
@@ -799,7 +800,7 @@ void func_ov031_020d00c0(s32 a0) {
     }
 }
 
-void func_ov031_020d0354(void) {
+void CSaveBetweenChaptersScene::func_v9() {
     u8 sp20[32];
     Unk02009e6c sp4;
 
@@ -842,7 +843,8 @@ struct Unkov031_020d04ec {
     /* 14 */ s32 mUnk_14;
 };
 
-s32 func_ov031_020d04ec(struct Unkov031_020d04ec *a0) {
+s32 CSaveBetweenChaptersScene::func_v2() {
+    struct Unkov031_020d04ec *a0 = (struct Unkov031_020d04ec *) this;
     s32 v1;
 
     func_0201d5b4(((u8 *) &data_020b4da4));
@@ -877,10 +879,3 @@ struct Unk02009064_31 {
     /* 28 */ struct Unk02009064_31 *mUnk_28;
     /* 2c */ struct Unk02009064_31 *mUnk_2c;
 };
-
-s32 func_ov031_020d05a8(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
-
-void func_ov031_020d05bc(void) {}

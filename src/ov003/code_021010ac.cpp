@@ -66,7 +66,8 @@ struct Unkov003_021010acI {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-void func_ov003_021010ac(struct Unkov003_021010ac *a0) {
+void CSkyContext::func_v7() {
+    struct Unkov003_021010ac *a0 = (struct Unkov003_021010ac *) this;
     struct Unkov003_021010acF **v1;
     struct Unkov003_021010acG **v2;
     struct Unkov003_021010acH **v3;
@@ -107,7 +108,8 @@ struct Unkov003_02101174C {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-void func_ov003_02101174(struct Unkov003_02101174 *a0) {
+void CSkyContext::func_v3() {
+    struct Unkov003_02101174 *a0 = (struct Unkov003_02101174 *) this;
     struct Unkov003_02101174C **v1;
 
     v1 = &a0->mUnk_df4;
@@ -134,7 +136,8 @@ struct Unkov003_02101190C {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-void func_ov003_02101190(struct Unkov003_02101190 *a0) {
+void CSkyContext::func_v4() {
+    struct Unkov003_02101190 *a0 = (struct Unkov003_02101190 *) this;
     struct Unkov003_02101190C **v1;
 
     if ((a0->mUnk_222c & 0x2000) != 0) {

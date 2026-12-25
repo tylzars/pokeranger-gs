@@ -32,16 +32,6 @@
 #include "ov002/code_021131dc.h"
 #include "ov002/code_020dcee0.h"
 
-struct Unkov002_021125c8Z {
-    /* 00 */ s32 pad_00[18];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 pad_4c[1];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 mUnk_58[0x24];
-    /* 7c */ u8 mUnk_7c[0x4];
-};
-
 struct Unkov002_021125c8Y {
     /* 00 */ s32 pad_00[11];
     /* 2c */ s32 (*mUnk_2c)(...);
@@ -65,16 +55,17 @@ const u8 data_ov002_0211fbc4[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
 char data_ov002_021254fc[12] = "sToCapture";
 s32 data_ov002_0212cc64[2];
 
-void func_ov002_021125c8(struct Unkov002_021125c8Z *a0, struct Unkov002_021125c8X *a1) {
+void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
+    struct Unkov002_021125c8X *a1 = (struct Unkov002_021125c8X *) param_1;
     struct Unkov002_021125c8W **v1;
     s32 v2;
 
-    a0->mUnk_50 = a1->mUnk_21ac;
-    a0->mUnk_48 = 1;
+    mUnk_50 = a1->mUnk_21ac;
+    mUnk_48 = 1;
     a1->mUnk_1f64 = 0xcb2cf;
-    func_02065940((struct Unk02065940 *) a0->mUnk_58, (u8 *) a0->mUnk_7c, 0x80);
+    func_02065940((struct Unk02065940 *) mUnk_58, (u8 *) mUnk_7c, 0x80);
     func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 1, 0);
-    a0->mUnk_54 = 0;
+    mUnk_54 = 0;
     v1 = (*(struct Unkov002_021125c8W ***) &data_020b99f8);
     v2 = (((UnkVirtuals *) v1)->func_v29() & 0xff) * 0x224;
     ((u8 *) &data_020b8a92)[v2] &= 0x7f;
@@ -254,7 +245,8 @@ struct Unkov002_02126138B {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov002_02112b80(s32 a0, struct Unkov002_02112b80 *a1) {
+void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
+    struct Unkov002_02112b80 *a1 = (struct Unkov002_02112b80 *) param_1;
     func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
     func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
     func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);

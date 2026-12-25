@@ -620,7 +620,7 @@ s32 func_ov003_02103380(struct Unkov003_02103380 *a0) {
 
 void CSkyActor::func_v5(s32 a1, s32 a2) {
     mUnk_228 = a1;
-    func_020108b8((struct Unk020108b8_8 *) this, a1, a2);
+    CActor::func_v5(a1, a2);
 }
 
 s32 func_ov003_021033c4(s32 *a0) {

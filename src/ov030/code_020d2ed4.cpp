@@ -118,7 +118,8 @@ struct Unkov030_020d2ed4Y_j {
     /* c8c */ s32 mUnk_c8c;
 };
 
-void func_ov030_020d2ed4(struct Unkov030_020d2ed4Y_j *a0, s32 a1) {
+void CSignMemoInputState::func_v6(s32 a1) {
+    struct Unkov030_020d2ed4Y_j *a0 = (struct Unkov030_020d2ed4Y_j *) this;
     u8 *fade = (u8 *) &data_020b61b0;
     u8 *snd = (u8 *) &data_020b617c;
     s32 v3;
@@ -171,7 +172,9 @@ void func_ov030_020d2ed4(struct Unkov030_020d2ed4Y_j *a0, s32 a1) {
     }
 }
 
-void func_ov030_020d3088(struct Unkov030_020d3088 *a0, s32 a1) {
+void CSignMemoInputState::func_v5(struct Unkov030_020d05e0 *param_1) {
+    struct Unkov030_020d3088 *a0 = (struct Unkov030_020d3088 *) this;
+    s32 a1 = (s32) param_1;
     struct Unk0201fcec *v1;
     struct Unkov030_020d3088C **v2;
 
@@ -931,7 +934,8 @@ struct Unkov030_020d31f8B {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-s32 func_ov030_020d31f8(struct Unkov030_020d31f8 *a0, s32 a1) {
+s32 CSignMemoInputState::func_v7(s32 a1) {
+    struct Unkov030_020d31f8 *a0 = (struct Unkov030_020d31f8 *) this;
     struct Unk020b617c_44 *v1;
     s32 v2;
     s32 v3;
@@ -994,7 +998,8 @@ struct Unkov030_020d3334X {
     /* 0c */ u8 mUnk_0c;
 };
 
-s32 func_ov030_020d3334(struct Unkov030_020d3334A *a0) {
+s32 CSignMemoInputState::func_v9() {
+    struct Unkov030_020d3334A *a0 = (struct Unkov030_020d3334A *) this;
     s32 v1;
     struct Unkov030_020d3334Y *v2;
     struct Unkov030_020d3334X *v3;
@@ -1062,7 +1067,9 @@ struct Unkov030_020d3414V {
     /* 12e */ u8 mUnk_12e;
 };
 
-void func_ov030_020d3414(struct Unkov030_020d3414Y *a0, s32 a1, s32 a2) {
+void CSignMemoInputState::func_v10(struct Unkov030_020d05e0 *param_1, s32 a2) {
+    struct Unkov030_020d3414Y *a0 = (struct Unkov030_020d3414Y *) this;
+    s32 a1 = (s32) param_1;
     struct Unkov030_020d3414Z **v1;
     s32 v2;
     struct Unkov030_020d3414W *v3;
@@ -1170,7 +1177,8 @@ extern struct Unkov030_020d5798 data_ov030_020d5798[];
 extern struct Unkov030_020d579c data_ov030_020d579c[];
 extern struct Unkov030_020d57a0 data_ov030_020d57a0[];
 
-void func_ov030_020d3708(struct Unkov030_020d3708 *a0, s32 a1) {
+void CSignMemoInputState::func_v13(s32 a1) {
+    struct Unkov030_020d3708 *a0 = (struct Unkov030_020d3708 *) this;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -1332,7 +1340,8 @@ struct Unkov030_020d3814Y {
     /* 130 */ s32 mUnk_130;
 };
 
-void func_ov030_020d3814(struct Unkov030_020d3814 *a0) {
+void CSignMemoInputState::func_v14() {
+    struct Unkov030_020d3814 *a0 = (struct Unkov030_020d3814 *) this;
     struct Unkov030_020d5e30_4 *v1;
     s32 v2;
     struct Unkov002_02117438_14 *v3;
@@ -1386,7 +1395,8 @@ struct Unkov030_020d3918W {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov030_020d3918(s32 a0) {
+void CSignMemoInputState::func_v15() {
+    s32 a0 = (s32) this;
     struct Unkov030_020d3918Y *v1;
     struct Unkov030_020d3918X *v2;
     s32 v3;
@@ -1452,7 +1462,9 @@ struct Unk020b61b0_27 {
     /* 40 */ s32 mUnk_40;
 };
 
-void func_ov030_020d39ac(struct Unkov030_020d2c88_2 *a0, struct Unkov030_020d05e0_3 *a1) {
+void CSignMemoNewState::func_v0(struct Unkov030_020d05e0 *param_1) {
+    struct Unkov030_020d2c88_2 *a0 = (struct Unkov030_020d2c88_2 *) this;
+    struct Unkov030_020d05e0_3 *a1 = (struct Unkov030_020d05e0_3 *) param_1;
     func_020741d0();
     func_020741e4();
     func_02073f6c(8);

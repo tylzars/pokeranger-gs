@@ -659,6 +659,11 @@ void func_02010668(void *p0, void *p1, s32 a2) {
     a0->mUnk_169 = -1;
 }
 
+struct Unk020106e8B {
+    /* 00 */ u8 pad_00[0x2c];
+    /* 2c */ s32 (*mUnk_2c)(...);
+};
+
 struct Unk020106e8_2 {
     /* 000 */ struct Unk020106e8B *mUnk_00;
     /* 004 */ u8 pad_04[0x124];
@@ -667,12 +672,8 @@ struct Unk020106e8_2 {
     /* 130 */ s32 mUnk_130;
 };
 
-struct Unk020106e8B {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-s32 func_020106e8(struct Unk020106e8_2 *a0) {
+s32 CActor::func_v21() {
+    struct Unk020106e8_2 *a0 = (struct Unk020106e8_2 *) this;
     if (a0->mUnk_128 != 0) {
         return a0->mUnk_130;
     }

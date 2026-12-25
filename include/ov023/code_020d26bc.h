@@ -16,7 +16,6 @@ public:
     ~CWaterInfoState();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
     virtual void func_v1(struct Unkov023_020d2654 *a1);
-    virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
 
@@ -33,7 +32,6 @@ public:
     ~CWaterGameOverState();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
     virtual void func_v1(struct Unkov023_020d2654 *a1);
-    virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
 

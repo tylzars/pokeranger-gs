@@ -613,7 +613,7 @@ void func_ov002_020eeb10(struct Unkov002_020eeb10_3 *a0, s32 a1, s32 a2, s32 a3)
     s32 v3;
     struct func_ov002_020eeb10_R sp0;
 
-    func_ov002_020f7e0c((struct Unkov002_020eeb10 *) a0, a1, a2, a3);
+    ((CFieldActor *) a0)->CFieldActor::func_v8(a1, a2, a3);
     struct Unkov002_020eeb10C *v1 = a0->mUnk_920;
     v2 = 0;
     v3 = 0;
@@ -698,7 +698,7 @@ void func_ov002_020eec50(struct Unkov002_020eec50_3 *a0, s32 a1, s32 a2) {
     s32 v3;
     struct func_ov002_020eeb10_R sp0;
 
-    func_ov002_020f7ea8((struct Unkov002_020eec50 *) a0, a1, a2);
+    ((CFieldActor *) a0)->CFieldActor::func_v9(a1, a2);
     struct Unkov002_020eec50C *v1 = a0->mUnk_920;
     v2 = 0;
     v3 = 0;
@@ -783,7 +783,7 @@ void func_ov002_020eed90(struct Unkov002_020eed90_3 *a0, s32 a1) {
     s32 v3;
     struct func_ov002_020eeb10_R sp0;
 
-    func_ov002_020f7f40((struct Unkov002_020eed90 *) a0, (struct Unkov002_020f7f40 *) a1);
+    ((CFieldActor *) a0)->CFieldActor::func_v10((struct Unk020031ac *) a1);
     struct Unkov002_020eed90C *v1 = a0->mUnk_920;
     v2 = 0;
     v3 = 0;

@@ -781,7 +781,7 @@ void func_ov023_020d5b84(struct Unk0201071c_2 *a0) {
     v7 = v6->mUnk_00 + a0->mUnk_44 >> 0xc;
     v8 = v6->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + func_ov023_020d5b84_inline(a0)) >> 0xc;
     func_ov023_020d5ca0((s32) &a0->mUnk_1d8.mUnk_04.mUnk_38, (s32) v7, (s32) v8,
-                        (s32) func_020106e8((Unk020106e8_2 *) a0), (s32) v5);
+                        (s32) ((CActor *) a0)->CActor::func_v21(), (s32) v5);
     ((s32(*)(...)) func_0200ce9c)(((struct Unk020ab4a0_10 *) &data_020ab4a0), &a0->mUnk_1d8.mUnk_04.mUnk_38);
 }
 

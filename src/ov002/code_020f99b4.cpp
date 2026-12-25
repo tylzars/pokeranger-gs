@@ -528,7 +528,7 @@ void func_ov002_020f99b4(struct Unkov002_020f99b4Z *a0) {
 }
 
 void CFieldPokemon::func_v4() {
-    func_ov002_020f6bd8((struct Unkov002_020f6bd8X *) this);
+    CFieldActor::func_v4();
     func_ov002_020f99b4();
 }
 

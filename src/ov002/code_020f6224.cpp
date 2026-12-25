@@ -146,6 +146,11 @@ struct Unkov002_020f6bd8Y {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
+struct Unkov002_020f6bd8W {
+    /* 00 */ s32 pad_00[14];
+    /* 38 */ s32 mUnk_38;
+};
+
 struct Unkov002_020f6bd8X {
     /* 000 */ struct Unkov002_020f6bd8Z mUnk_00[1];
     /* 004 */ s32 mUnk_04;
@@ -183,12 +188,8 @@ struct Unkov002_020f6bd8X {
     /* 7ee */ u16 mUnk_7ee;
 };
 
-struct Unkov002_020f6bd8W {
-    /* 00 */ s32 pad_00[14];
-    /* 38 */ s32 mUnk_38;
-};
-
-void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0) {
+void CFieldActor::func_v4() {
+    struct Unkov002_020f6bd8X *a0 = (struct Unkov002_020f6bd8X *) this;
     s32 v1 __attribute__((aligned(4)));
     struct Unkov002_020f6bd8Y **v2;
     struct Unkov002_020f6bd8Y **v3;
@@ -209,7 +210,7 @@ void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0) {
     a0->mUnk_7d0 = 0;
     v1 = (*(struct Unkov002_020f6bd8W *) &data_ov002_021260f0).mUnk_38;
     if (v1 != 0) {
-        func_02010668((void *) &a0->mUnk_5e0, (void *) v1, 0);
+        ::func_02010668((void *) &a0->mUnk_5e0, (void *) v1, 0);
         v2 = &a0->mUnk_5e0;
         ((UnkVirtuals *) v2)->func_v6();
         v3 = &a0->mUnk_5e0;

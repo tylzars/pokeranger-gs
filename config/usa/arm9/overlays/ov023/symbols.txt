@@ -7,7 +7,7 @@ _ZN11CWaterScene19func_ov023_020d0314Ev kind:function(arm,size=0x9c) addr:0x020d
 _ZN11CWaterScene8func_v12Ev kind:function(arm,size=0x70) addr:0x020d03b0
 _ZN11CWaterScene7func_v2Ev kind:function(arm,size=0x14) addr:0x020d0420
 _Z19func_ov023_020d0434P17Unkov023_020d0420P17Unkov023_020d0434i kind:function(arm,size=0xf8) addr:0x020d0434
-_ZN17CWaterNormalState7func_v2Ev kind:function(arm,size=0x4) addr:0x020d052c
+_ZN11CWaterState7func_v2Ev kind:function(arm,size=0x4) addr:0x020d052c
 _ZN11CWaterScene7func_v3Ev kind:function(arm,size=0xc) addr:0x020d0530
 _Z19func_ov023_020d053cP17Unkov023_020d053c kind:function(arm,size=0x124) addr:0x020d053c
 _Z19func_ov023_020d0660i kind:function(arm,size=0x10) addr:0x020d0660
@@ -18,7 +18,7 @@ _Z19func_ov023_020d09d8P18Unkov023_020d09d8V kind:function(arm,size=0x15c) addr:
 _Z19func_ov023_020d0b34P17Unkov023_020d0434ii kind:function(arm,size=0x174) addr:0x020d0b34
 _Z19func_ov023_020d0ca8P17Unkov023_020d0ca8 kind:function(arm,size=0xec) addr:0x020d0ca8
 _Z19func_ov023_020d0d94v kind:function(arm,size=0x4) addr:0x020d0d94
-_Z19func_ov023_020d0d98P17Unkov023_020d0d98 kind:function(arm,size=0x24) addr:0x020d0d98
+_ZN13CWaterContext7func_v0Ev kind:function(arm,size=0x24) addr:0x020d0d98
 _ZN13CWaterContext7func_v1Ei kind:function(arm,size=0x88) addr:0x020d0dbc
 _Z19func_ov023_020d0e44iPh kind:function(arm,size=0x30) addr:0x020d0e44
 _Z19func_ov023_020d0e74i kind:function(arm,size=0xc) addr:0x020d0e74
@@ -157,8 +157,8 @@ _Z19func_ov023_020d2f28iP11Unk0206abb0i kind:function(arm,size=0x30) addr:0x020d
 _Z19func_ov023_020d2f58P17Unkov023_020d2f58iii kind:function(arm,size=0x94) addr:0x020d2f58
 _ZN15CWaterInfoStateD1Ev kind:function(arm,size=0x30) addr:0x020d2fec
 _ZN19CWaterGameOverStateC1Ev kind:function(arm,size=0x24) addr:0x020d301c
-_Z19func_ov023_020d3040P17Unkov023_020d3040P17Unkov023_020d9470 kind:function(arm,size=0x248) addr:0x020d3040
-_Z19func_ov023_020d3288P17Unkov023_020d3288P20Unkov023_020d3288B_2 kind:function(arm,size=0xcc) addr:0x020d3288
+_ZN19CWaterGameOverState7func_v0EP17Unkov023_020d2654 kind:function(arm,size=0x248) addr:0x020d3040
+_ZN19CWaterGameOverState7func_v1EP17Unkov023_020d2654 kind:function(arm,size=0xcc) addr:0x020d3288
 _ZN19CWaterGameOverState7func_v4Ev kind:function(arm,size=0x10) addr:0x020d3354
 _ZN19CWaterGameOverState7func_v3Ev kind:function(arm,size=0x4) addr:0x020d3364
 _ZN19CWaterGameOverStateD1Ev kind:function(arm,size=0x18) addr:0x020d3368
@@ -337,9 +337,9 @@ data_ov023_020d8bac kind:data(any) addr:0x020d8bac
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
 data_ov023_020d8bc4 kind:data(any) addr:0x020d8bc4
 data_ov023_020d8bfc kind:data(any) addr:0x020d8bfc
-data_ov023_020d8c0c kind:data(any) addr:0x020d8c0c
-data_ov023_020d8c1c kind:data(any) addr:0x020d8c1c
-data_ov023_020d8c24 kind:data(any) addr:0x020d8c24
+_ZTI13CWaterContext kind:data(any) addr:0x020d8c0c
+_ZTV13CWaterContext kind:data(any) addr:0x020d8c14
+_ZTS13CWaterContext kind:data(any) addr:0x020d8c24
 data_ov023_020d8c34 kind:data(any) addr:0x020d8c34
 data_ov023_020d8c3c kind:data(any) addr:0x020d8c3c
 _ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48
@@ -362,9 +362,9 @@ _ZTI15CWaterInfoState kind:data(any) addr:0x020d8e9c weak
 _ZTS15CWaterInfoState kind:data(any) addr:0x020d8ea8 weak
 _ZTV15CWaterInfoState kind:data(any) addr:0x020d8ebc
 data_ov023_020d8ec4 kind:data(any) addr:0x020d8ec4
-data_ov023_020d8ed8 kind:data(any) addr:0x020d8ed8
-data_ov023_020d8ee4 kind:data(any) addr:0x020d8ee4
-data_ov023_020d8f04 kind:data(any) addr:0x020d8f04
+_ZTI19CWaterGameOverState kind:data(any) addr:0x020d8ed8
+_ZTS19CWaterGameOverState kind:data(any) addr:0x020d8ee4
+_ZTV19CWaterGameOverState kind:data(any) addr:0x020d8efc
 _ZTI23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f18 weak
 _ZTS23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f24 weak
 _ZTV23CWaterEnemyObjectManage kind:data(any) addr:0x020d8f40

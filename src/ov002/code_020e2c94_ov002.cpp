@@ -22,18 +22,19 @@ struct Unk0201157c {
     /* 3c */ s32 mUnk_3c;
 };
 
+struct Unkov002_020e2ca0B {
+    /* 00 */ u8 pad_00[0x44];
+    /* 44 */ s32 (*mUnk_44)(...);
+};
+
 struct Unkov002_020e2ca0 {
     /* 000 */ struct Unkov002_020e2ca0B *mUnk_00;
     /* 004 */ u8 pad_04[0x144];
     /* 148 */ struct Unk0201157c mUnk_148;
 };
 
-struct Unkov002_020e2ca0B {
-    /* 00 */ u8 pad_00[0x44];
-    /* 44 */ s32 (*mUnk_44)(...);
-};
-
-void func_ov002_020e2ca0(struct Unkov002_020e2ca0 *a0) {
+void CFieldActor::func_v16() {
+    struct Unkov002_020e2ca0 *a0 = (struct Unkov002_020e2ca0 *) this;
     ((CActor::CDrawImp *) &a0->mUnk_148)->func_0201157c();
     ((UnkVirtuals *) a0)->func_v17(0x7fff);
 }
@@ -42,11 +43,6 @@ void CFieldAuthoringEventState::func_v3() {}
 
 struct Unkov002_020e2cd0Z {
     /* 00 */ s32 pad_00[1];
-};
-
-struct Unkov002_020e2cd0Y {
-    /* 000 */ struct Unkov002_020e2cd0Z mUnk_00[232];
-    /* 3a0 */ s32 mUnk_3a0;
 };
 
 struct Unkov002_020e2cd0X {
@@ -78,7 +74,8 @@ s32 func_ov002_02106860(...);
 #include "main/code_02059f14.h"
 #include "main/code_0205c000.h"
 #include "ov002/code_020dcee0.h"
-void func_ov002_020e2cd0(struct Unkov002_020e2cd0Y *a0, struct Unkov002_020e2cd0W *a1) {
+void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
+    struct Unkov002_020e2cd0W *a1 = (struct Unkov002_020e2cd0W *) param_1;
     s32 v1 __attribute__((aligned(4)));
     struct Unkov002_020e2cd0Z *v2;
     Unk020bd32c *v3;
@@ -95,8 +92,8 @@ void func_ov002_020e2cd0(struct Unkov002_020e2cd0Y *a0, struct Unkov002_020e2cd0
 
     v1 = 0;
     do {
-        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x48) = -1;
-        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x88) = 0;
+        mUnk_48[v1] = -1;
+        mUnk_88[v1] = 0;
         v1++;
     } while (v1 < 0x10);
     func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
@@ -111,13 +108,13 @@ void func_ov002_020e2cd0(struct Unkov002_020e2cd0Y *a0, struct Unkov002_020e2cd0
     } else {
         func_0205a6a4((struct Unk020b617c_3 *) a1->mUnk_2184, 1, 0);
     }
-    if ((u32) (a0->mUnk_3a0 << 0x1f) >> 0x1f != 0) {
+    if ((u32) (mUnk_3a0 << 0x1f) >> 0x1f != 0) {
         (&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_9 = 1;
     }
-    if ((u32) (a0->mUnk_3a0 << 0x1e) >> 0x1f != 0) {
+    if ((u32) (mUnk_3a0 << 0x1e) >> 0x1f != 0) {
         (&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_15 = 1;
     }
-    if ((u32) (a0->mUnk_3a0 << 0x1d) >> 0x1f != 0) {
+    if ((u32) (mUnk_3a0 << 0x1d) >> 0x1f != 0) {
         (&data_020bd32c)->func_0205c3a4_inline()->mUnk_00_16 = 1;
     }
     CFieldUpper *p = (CFieldUpper *) &data_ov002_02129980;

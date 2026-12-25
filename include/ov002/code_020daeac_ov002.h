@@ -43,7 +43,6 @@ public:
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
     virtual void func_v5(s32 a1);
-    void func_v0(struct Unkov002_020dfaa8Y *a1);
 
     /* 4 */ struct Unkov002_02115a64B *mUnk_04;
 };

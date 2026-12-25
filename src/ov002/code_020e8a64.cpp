@@ -42,13 +42,6 @@ CMultiPlayPartnerAddFieldPartyState::~CMultiPlayPartnerAddFieldPartyState() {}
 
 CFieldPartyAbsorbState::CFieldPartyAbsorbState() {}
 
-struct Unkov002_020e8b00 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unkov002_020e8b00B {
     /* 0000 */ struct Unkov002_020e8b00C *mUnk_00;
     /* 0004 */ u8 pad_04[0x1f60];
@@ -232,33 +225,28 @@ struct Unkov026_020df464_10 {
     /* 1e08 */ s32 mUnk_1e08[1];
 };
 
-void func_ov002_020e8b00(struct Unkov002_020e8b00 *a0, struct Unkov002_020e8b00B *a1) {
+void CFieldPartyAbsorbState::func_v0(CFieldContext *param_1) {
+    struct Unkov002_020e8b00B *a1 = (struct Unkov002_020e8b00B *) param_1;
     struct Unkov026_020df464_10 *v1;
     s32 v2;
 
-    a0->mUnk_04 = 0;
-    a0->mUnk_0c = 0;
+    mUnk_04 = 0;
+    mUnk_0c = 0;
     a1->mUnk_1f64 = 0xcbaff;
     if ((u32) ((*(struct Unk020bd32c_17 *) &data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x17) >> 0x1f ==
         0) {
         func_ov002_020eb058((struct Unkov002_020eb058Z *) ((struct Unk020c15a8_23 *) &data_ov002_0212981c), 1, 1);
-        a0->mUnk_08 = 0;
+        mUnk_08 = 0;
         return;
     }
     func_ov002_020eb058((struct Unkov002_020eb058Z *) ((struct Unk020c15a8_23 *) &data_ov002_0212981c), 0, 1);
-    a0->mUnk_08 = 1;
+    mUnk_08 = 1;
     v1 = (*(struct Unk020bd32c_17 *) &data_020bd32c).mUnk_00;
     v2 = data_020bd32c.mUnk_04;
     v1->mUnk_00[v2] = v1->mUnk_00[v2] & ~0x100;
     a1->mUnk_1f64 = ((UnkVirtuals *) a1)->func_v16() & ~0x20;
     a1->mUnk_1f64 = ((UnkVirtuals *) a1)->func_v16() | 0x10;
 }
-
-struct Unkov002_020e8bd0 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
 
 struct Unkov002_020e8bd0B {
     /* 0000 */ struct Unkov002_020e8bd0C *mUnk_00;
@@ -274,13 +262,14 @@ struct Unkov002_020e8bd0C {
     /* 40 */ s32 (*mUnk_40)(...);
 };
 
-void func_ov002_020e8bd0(struct Unkov002_020e8bd0 *a0, struct Unkov002_020e8bd0B *a1) {
+void CFieldPartyAbsorbState::func_v1(CFieldContext *param_1, s32 a2) {
+    struct Unkov002_020e8bd0B *a1 = (struct Unkov002_020e8bd0B *) param_1;
     s32 v1;
     struct Unkov026_020df464_10 *v2;
     s32 v3;
 
-    v1 = a0->mUnk_0c + 1;
-    a0->mUnk_0c = v1;
+    v1 = mUnk_0c + 1;
+    mUnk_0c = v1;
     if (v1 == 2) {
         a1->mUnk_1f64 = ((UnkVirtuals *) a1)->func_v16() | 0x20;
     }
@@ -289,7 +278,7 @@ void func_ov002_020e8bd0(struct Unkov002_020e8bd0 *a0, struct Unkov002_020e8bd0B
     }
     a1->mUnk_1f18 = 1;
     a1->mUnk_1f1c = 0;
-    if (a0->mUnk_08 != 0) {
+    if (mUnk_08 != 0) {
         return;
     }
     v2 = (*(struct Unk020bd32c_17 *) &data_020bd32c).mUnk_00;

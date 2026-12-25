@@ -51,7 +51,6 @@ public:
     ~CDemoMenuState();
     virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
     virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
-    virtual void func_v2(struct Unkov028_020d8fd8Z *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
@@ -70,7 +69,6 @@ public:
     ~CDemoGameTitleState();
     virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
     virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
-    virtual void func_v2(struct Unkov028_020d8fd8Z *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
@@ -85,7 +83,6 @@ public:
     void func_ov028_020d9e38(struct Unkov028_020d8fd8Z *a1);
     virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
     virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
-    virtual void func_v2(struct Unkov028_020d8fd8Z *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(struct Unkov028_020d8fd8Z *a1);

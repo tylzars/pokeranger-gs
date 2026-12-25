@@ -1055,7 +1055,7 @@ s32 func_ov002_020edc20(struct Unkov002_020edc20_4 *a0) {
 }
 
 void CFieldTargetObject::func_v3() {
-    func_ov002_020f7514((struct Unk0201071c_2 *) this);
+    CFieldActor::func_v3();
 }
 
 s32 func_ov002_020eddf0(struct Unkov002_020eddf0Z **a0, s32 a1) {

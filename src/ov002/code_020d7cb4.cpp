@@ -51,7 +51,6 @@ struct Unkov002_020d7cb4 {
     /* 874 */ u8 mUnk_874;
 };
 
-
 void func_ov002_020d7cb4(struct Unkov002_020d7cb4 *a0) {
     s32 v2;
     s32 v4;
@@ -1204,7 +1203,8 @@ struct Unkov002_020d828cZ {
     /* 5e */ u16 mUnk_5e;
 };
 
-void func_ov002_020d828c(struct Unkov002_020d4140_4 *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
+void CFieldContext::func_v8(s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
+    struct Unkov002_020d4140_4 *a0 = (struct Unkov002_020d4140_4 *) this;
     struct Unkov002_020d828cZ *v1;
     s32 v2;
 

@@ -165,7 +165,7 @@ struct Unkov002_0210f6dcZ {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov002_0210f6dcZ *func_ov002_0210f6dc(s32 a0, s32 a1) {
+s32 CCommuContext::func_v12(s32 a1) {
     s32 v3;
     struct Unk020c15a8_5 *v1;
     s32 v2;
@@ -182,7 +182,7 @@ struct Unkov002_0210f6dcZ *func_ov002_0210f6dc(s32 a0, s32 a1) {
         v5 = ((struct Unkov002_0210f6dcZ * (*) (...)) func_02012dd0)(v1, v4);
         if (v5 && (u32) (v5->mUnk_04 << 0x1f) >> 0x1f != 0) {
             if (v3 == v2) {
-                return v5;
+                return (s32) v5;
             }
             v3++;
         }
@@ -235,7 +235,8 @@ struct Unkov002_0210f74cC {
     /* 9c */ s32 (*mUnk_9c)(...);
 };
 
-struct Unkov002_0210f74cB *func_ov002_0210f74c(struct Unkov002_0210f74cC **a0, s32 a1) {
+s32 CCommuContext::func_v32(s32 a1) {
+    struct Unkov002_0210f74cC **a0 = (struct Unkov002_0210f74cC **) this;
     s32 v3;
     struct Unkov002_0210f74cB *v5;
     s32 v1;
@@ -264,7 +265,7 @@ struct Unkov002_0210f74cB *func_ov002_0210f74c(struct Unkov002_0210f74cC **a0, s
             v3++;
         }
     }
-    return v5;
+    return (s32) v5;
 }
 
 CFieldPartyManage *CCommuContext::func_v39(s32 a1) {

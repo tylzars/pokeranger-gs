@@ -95,7 +95,9 @@ struct Unkov030_020d48e4Y {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov030_020d48e4(s32 a0, struct Unkov030_020d48e4Z *a1) {
+void CSignMemoRegisterState::func_v0(struct Unkov030_020d05e0 *param_1) {
+    s32 a0 = (s32) this;
+    struct Unkov030_020d48e4Z *a1 = (struct Unkov030_020d48e4Z *) param_1;
     struct Unkov030_020d48e4Y **v2;
 
     ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v0((struct Unkov030_020d05e0 *) a1);
@@ -154,8 +156,9 @@ struct Unkov030_020d4990S {
     /* 2e */ u16 mUnk_2e;
 };
 
-
-s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X *a1, s32 a2) {
+void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
+    struct Unkov030_020d4990Y *a0 = (struct Unkov030_020d4990Y *) this;
+    struct Unkov030_020d4990X *a1 = (struct Unkov030_020d4990X *) param_1;
     void *v1;
     s32 v2;
     s32 v3;
@@ -179,7 +182,7 @@ s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X
         case 5:
             v3 = func_02022664((struct Unk02022610 *) v1, 0);
             if (v3 != 0) {
-                return v3;
+                return;
             }
             func_0203f0f0((struct Unk0203f0bc *) ((struct Unkov030_020d4990T *) &data_020b6d20), a1->mUnk_9c, 0);
             v4 = (*(struct Unkov030_020d4990T *) &data_020b6d20).mUnk_c08;
@@ -192,11 +195,11 @@ s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X
             v5 = a0->mUnk_08 | 1;
             a0->mUnk_08 = v5;
             a0->mUnk_04 = 7;
-            return 7;
+            return;
         case 7:
             v6 = (a0->mUnk_08 & 1) != 0;
             if (v6 != 0) {
-                return v6;
+                return;
             }
             func_02073f6c(8);
             v7 = (struct Unkov030_020d4990W **) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_10, 1);
@@ -208,11 +211,11 @@ s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X
             func_020224f0(v1, 0, 0xf, 2);
             func_020224f0(v1, 1, 0xf, 2);
             a0->mUnk_04 = 8;
-            return 8;
+            return;
         case 8:
             v8 = func_02022664((struct Unk02022610 *) v1, 0);
             if (v8 != 0) {
-                return v8;
+                return;
             }
             v9 = func_ov030_020d0968(((u8 *) &data_ov030_020d5ed0), a1->mUnk_9c);
             if (v9 > 0) {
@@ -223,26 +226,26 @@ s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X
                 func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
             }
             a0->mUnk_04 = 9;
-            return 9;
+            return;
         case 9:
             v10 = func_0201ceac((struct Unk0201ceacY *) &data_020b4da4);
             if (v10 != 0) {
-                return v10;
+                return;
             }
             v11 = (struct Unkov030_020d4990V *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
             v12 = data_020aa0f4.func_0200148c();
             if (v11->mUnk_0c == 0 && (v13 = (u16) (v12->mUnk_06 & 1)) == 0) {
-                return v13;
+                return;
             }
             func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
             func_02022538((s32) v1, (s32) 0, (s32) 0x1e, (s32) 1);
             func_02022538((s32) v1, (s32) 1, (s32) 0x1e, (s32) 1);
             a0->mUnk_04 = 6;
-            return 6;
+            return;
         case 6:
             v14 = func_02022664((struct Unk02022610 *) v1, 0);
             if (v14 != 0) {
-                return v14;
+                return;
             }
             ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c30(0x14);
             v2 = a1->mUnk_60;
@@ -252,7 +255,6 @@ s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X
             }
             break;
     }
-    return v2;
 }
 
 s32 CSignMemoRegisterState::func_v8(struct Unkov030_020d4494B *a1) {

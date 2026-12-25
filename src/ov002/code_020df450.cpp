@@ -165,7 +165,7 @@ static inline BOOL func_ov002_020df760_inline2(u16 a0, s32 a1) {
 }
 
 // non-matching: regs
-void CFieldToCaptureState::func_v0(Unkov002_020dfaa8Y *a1) {
+void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     CFieldContext *v1;
     Unk020bd32c *v10;
     Unk020bd32c *v4;
@@ -181,7 +181,7 @@ void CFieldToCaptureState::func_v0(Unkov002_020dfaa8Y *a1) {
     s32 v11;
     struct Unk020df450A *v3;
 
-    v1 = (CFieldContext *) a1;
+    v1 = a1;
     v1->mUnk_1f64 = 0xcbaff;
     v2 = (struct Unkov003_020d1d38W *) &data_020b797c.mUnk_13c;
     v2->mUnk_08 = 0x1b;

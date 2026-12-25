@@ -21,7 +21,7 @@ public:
     void func_ov002_021157f8();
     s32 func_ov002_02115970();
     virtual ~CCommuWaitingRoomContext();
-    virtual void func_v2(s32 a1);
+    virtual void func_v2(struct Unk020d6408G *a1);
     virtual void func_v3();
     virtual void func_v4(s32 a1, UnkStruct_020422a4 *a2);
     virtual void func_v5();

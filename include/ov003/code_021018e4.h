@@ -125,7 +125,7 @@ public:
     CSkyContext() : mUnk_e40(0), mUnk_e44(0), mUnk_e48(0x4bd), mUnk_e4c(-1), mUnk_e50(-1), mUnk_2274(0), mUnk_23b0(0) {}
     ~CSkyContext();
     void func_ov003_02101a88();
-    virtual void func_v0();
+    virtual void func_v0(s32 a1);
     virtual void func_v1(s32 a1);
     virtual void func_v2();
     virtual void func_v3();

@@ -1348,7 +1348,8 @@ struct Unkov002_020d8b90B {
     /* 828 */ s32 mUnk_828;
 };
 
-s32 func_ov002_020d8b90(struct Unkov002_020d8b90 *a0) {
+s32 CFieldContext::func_v16() {
+    struct Unkov002_020d8b90 *a0 = (struct Unkov002_020d8b90 *) this;
     struct Unkov002_020d8b90B *v1;
     s32 v2;
     s32 v3;
@@ -1364,8 +1365,6 @@ s32 func_ov002_020d8b90(struct Unkov002_020d8b90 *a0) {
 CFieldWildPokemon *CFieldContext::func_v34() {
     return new CFieldWildPokemon();
 }
-
-inline CFieldPartyNpcManage::~CFieldPartyNpcManage() {}
 
 void func_ov002_020d8bd0(CFieldContext *a0) {
     func_ov002_020ea670((struct Unkov002_020ea270 *) a0->func_v13(-1));
@@ -1386,6 +1385,11 @@ struct UnkStruct_020ea39c *CFieldContext::func_v13(s32 a1) {
     return (struct UnkStruct_020ea39c *) &mUnk_130;
 }
 
+struct Unkov002_020d8c84C {
+    /* 00 */ u8 pad_00[0x5c];
+    /* 5c */ s32 (*mUnk_5c)(...);
+};
+
 struct Unkov002_020d8c84 {
     /* 000 */ u8 pad_00[0x4];
     /* 004 */ s32 mUnk_04;
@@ -1393,12 +1397,8 @@ struct Unkov002_020d8c84 {
     /* 5b0 */ struct Unkov002_020d8c84C **mUnk_5b0[1];
 };
 
-struct Unkov002_020d8c84C {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ s32 (*mUnk_5c)(...);
-};
-
-void func_ov002_020d8c84(struct Unkov002_020d8c84 *a0) {
+void CFieldActor::func_v7() {
+    struct Unkov002_020d8c84 *a0 = (struct Unkov002_020d8c84 *) this;
     s32 v1;
     struct Unkov002_020d8c84C **v2;
 

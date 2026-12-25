@@ -182,8 +182,7 @@ struct Unk027e0000_2 {
     /* 3ff8 */ s32 mUnk_3ff8;
 };
 
-extern 
-void func_0200de38(void) {
+extern void func_0200de38(void) {
     s32 *v1 __attribute__((aligned(4)));
 
     data_020aa2d4->func_02002ea4();
@@ -215,20 +214,9 @@ void func_0200dec4(void) {
     }
 }
 
-struct Unk0200df14 {
-    /* 00 */ struct Unk0200df14B *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unk0200df14B {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ s32 (*mUnk_28)(...);
-};
-
-void func_0200df14(struct Unk0200df14 *a0) {
-    ((UnkVirtuals *) a0)->func_v10();
-    a0->mUnk_08 = 1;
+void CScene::func_v11() {
+    func_v10();
+    mUnk_08 = 1;
 }
 
 void CScene::func_v10() {}

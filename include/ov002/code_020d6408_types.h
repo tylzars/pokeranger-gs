@@ -134,8 +134,8 @@ public:
     virtual void func_v16();
     virtual void func_v17(s32 a1);
     virtual s32 func_v18();
-    virtual void func_v20();
-    virtual void func_v22(struct Unk020031ac a1);
+    virtual void func_v20(struct Unk02010a20T *a1);
+    virtual s32 func_v22(struct Unk020031ac a1);
     virtual void func_v23();
     virtual s32 func_v24();
     virtual s32 func_v25();
@@ -377,8 +377,8 @@ public:
     virtual s32 func_v13();
     virtual s32 func_v14();
     virtual void func_v19(struct Unk02010a20T *a1);
-    virtual void func_v20();
-    virtual void func_v22(struct Unk020031ac a1);
+    virtual void func_v20(struct Unk02010a20T *a1);
+    virtual s32 func_v22(struct Unk020031ac a1);
     virtual void func_v23();
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);

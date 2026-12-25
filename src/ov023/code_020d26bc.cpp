@@ -1143,7 +1143,9 @@ public:
     virtual void func_v3(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 };
 
-void func_ov023_020d3040(struct Unkov023_020d3040 *a0, struct Unkov023_020d9470 *a1) {
+void CWaterGameOverState::func_v0(struct Unkov023_020d2654 *param_1) {
+    struct Unkov023_020d3040 *a0 = (struct Unkov023_020d3040 *) this;
+    struct Unkov023_020d9470 *a1 = (struct Unkov023_020d9470 *) param_1;
     struct Unk02008fb8B *v1;
     s32 v2;
     s32 v3;
@@ -1187,7 +1189,9 @@ struct Unkov023_020d3288B_2 {
     /* 1858 */ s32 mUnk_1858;
 };
 
-void func_ov023_020d3288(struct Unkov023_020d3288 *a0, struct Unkov023_020d3288B_2 *a1) {
+void CWaterGameOverState::func_v1(struct Unkov023_020d2654 *param_1) {
+    struct Unkov023_020d3288 *a0 = (struct Unkov023_020d3288 *) this;
+    struct Unkov023_020d3288B_2 *a1 = (struct Unkov023_020d3288B_2 *) param_1;
     s32 v1;
     s32 v2;
 

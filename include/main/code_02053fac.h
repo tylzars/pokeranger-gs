@@ -173,7 +173,7 @@ public:
     virtual ~CActorEffectPokemonSkill();
     virtual void func_v2(s32 a1);
     virtual void func_v19(struct Unk02010a20T *a1);
-    virtual void func_v20();
+    virtual void func_v20(struct Unk02010a20T *a1);
     virtual void func_v24();
     virtual void func_v26();
     virtual void func_v27();

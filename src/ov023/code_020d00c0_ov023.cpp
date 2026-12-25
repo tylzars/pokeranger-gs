@@ -559,7 +559,7 @@ s32 func_ov023_020d0434(struct Unkov023_020d0420 *a0, struct Unkov023_020d0434 *
     return v2;
 }
 
-void CWaterNormalState::func_v2() {}
+void CWaterState::func_v2() {}
 
 void CWaterScene::func_v3() {
     func_ov023_020d053c((struct Unkov023_020d053c *) this);

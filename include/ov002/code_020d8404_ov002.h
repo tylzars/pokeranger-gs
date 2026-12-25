@@ -64,7 +64,7 @@ public:
 class CFieldPartyNpcManage : public CActorManage {
 public:
     CFieldPartyNpcManage() {}
-    virtual ~CFieldPartyNpcManage();
+    virtual ~CFieldPartyNpcManage() {}
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 };
@@ -96,7 +96,6 @@ public:
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
-    void func_v0(struct Unkov002_020dfaa8Y *a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ void *mUnk_08;

@@ -1263,7 +1263,6 @@ struct Unk020a8608_2 {
     /* 38 */ s32 (*mUnk_38)(...);
 };
 
-extern struct Unk020a8608_2 data_020a8608;
 struct Unk02052d68 *func_02052d68(...);
 
 CCapturePichuSupport::~CCapturePichuSupport() {}

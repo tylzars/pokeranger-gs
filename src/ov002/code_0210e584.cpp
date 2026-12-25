@@ -368,7 +368,9 @@ extern s32 data_ov002_0212c5a8;
 struct Unkov002_0212c268 data_ov002_0212c5ac[32];
 
 // non-matching: size, frame
-void func_ov002_0210e89c(struct Unkov002_0210e89cC **a0, s32 a1, s32 a2, struct Unkov002_0210e89cB *a3) {
+void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
+    struct Unkov002_0210e89cC **a0 = (struct Unkov002_0210e89cC **) this;
+    struct Unkov002_0210e89cB *a3 = (struct Unkov002_0210e89cB *) param_3;
     struct Unkov002_0210e89cZ **v7;
     s32 v6;
     s32 v5;

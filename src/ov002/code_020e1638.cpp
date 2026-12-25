@@ -1,4 +1,5 @@
 #include "ov002/code_020e1638.h"
+#include "ov002/code_020e18b4.h"
 #include "main/code_0200191c.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020daeac_ov002.h"
@@ -23,25 +24,6 @@ CFieldGetoffPokemonState::~CFieldGetoffPokemonState() {}
 
 struct Unkov002_020e16a4Z {
     /* 00 */ s32 pad_00[1];
-};
-
-struct Unkov002_020e16a4Y {
-    /* 000 */ s32 pad_00[0x12];
-    /* 048 */ s32 mUnk_48[0x10];
-    /* 088 */ s32 mUnk_88[0x10];
-    /* 0c8 */ s32 pad_c8;
-    /* 0cc */ s32 mUnk_cc;
-    /* 0d0 */ s32 mUnk_d0[2];
-    /* 0d8 */ s32 pad_d8[0x10];
-    /* 118 */ s32 mUnk_118[2];
-    /* 120 */ s32 mUnk_120[0xa];
-    /* 148 */ s32 mUnk_148[0xa];
-    /* 170 */ s32 pad_170;
-    /* 174 */ s32 mUnk_174;
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ u8 mUnk_17c[0x24];
-    /* 1a0 */ u8 mUnk_1a0[0x200];
-    /* 3a0 */ s32 mUnk_3a0;
 };
 
 struct Unkov002_020e16a4X {
@@ -86,34 +68,35 @@ struct Unkov002_020e16a4T {
 struct P020e16a4 {
     s32 x, y;
 };
-void func_ov002_020e16a4(struct Unkov002_020e16a4Y *a0, struct Unkov002_020e16a4V *a1) {
+void CFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
+    struct Unkov002_020e16a4V *a1 = (struct Unkov002_020e16a4V *) param_1;
     for (s32 i = 0; i < 0x10; i++) {
-        a0->mUnk_48[i] = -1;
-        a0->mUnk_88[i] = 0;
+        mUnk_48[i] = -1;
+        mUnk_88[i] = 0;
     }
     for (s32 i = 0; i < 2; i++) {
-        a0->mUnk_d0[i] = -1;
-        a0->mUnk_118[i] = -1;
+        mUnk_d0[i] = -1;
+        mUnk_118[i] = -1;
     }
     for (s32 i = 0; i < 0xa; i++) {
-        a0->mUnk_120[i] = -1;
-        a0->mUnk_148[i] = -1;
+        mUnk_120[i] = -1;
+        mUnk_148[i] = -1;
     }
-    a0->mUnk_174 = a1->mUnk_21ac;
+    mUnk_174 = a1->mUnk_21ac;
     P020e16a4 v = *(P020e16a4 *) &a1->mUnk_f0;
     s32 v8 = data_020b61b0.func_02022580(0);
-    if (v8 == 1 || a0->mUnk_174 == 0) {
+    if (v8 == 1 || mUnk_174 == 0) {
         if (v.x == 0 && v.y == 0) {
-            a0->mUnk_cc = 2;
+            mUnk_cc = 2;
         } else {
             P020e16a4 z;
             z.x = 0;
             z.y = 0;
             func_ov002_020d3bb0((struct UnkStruct_020d3894 *) a1->mUnk_b0, *(const struct Unk020031ac *) &z,
                                 (s32) 0x3000);
-            a0->mUnk_cc = 1;
+            mUnk_cc = 1;
         }
-        if (a0->mUnk_174 != 0) {
+        if (mUnk_174 != 0) {
             a1->mUnk_1f64 = 0xcb2cf;
         } else {
             a1->mUnk_1f64 = 0xcbaff;
@@ -125,7 +108,7 @@ void func_ov002_020e16a4(struct Unkov002_020e16a4Y *a0, struct Unkov002_020e16a4
         a1->mUnk_1f48->mUnk_18 = 0;
         data_020b61b0.func_02022538(1, 0x1e, 1);
         data_020b61b0.func_02022538(0, 0x1e, 1);
-        a0->mUnk_cc = 0;
+        mUnk_cc = 0;
         a1->mUnk_1f64 = 0xcbaff;
         if (v.x != 0 || v.y != 0) {
             P020e16a4 z;
@@ -135,12 +118,12 @@ void func_ov002_020e16a4(struct Unkov002_020e16a4Y *a0, struct Unkov002_020e16a4
                                 (s32) 0x3000);
         }
     }
-    func_02065940((struct Unk02065940 *) a0->mUnk_17c, (u8 *) a0->mUnk_1a0, 0x80);
+    func_02065940((struct Unk02065940 *) mUnk_17c, (u8 *) mUnk_1a0, 0x80);
     func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 1, 0);
     func_ov002_02105c3c((struct Unkov002_02105c3c *) a1->mUnk_1f44);
-    a0->mUnk_178 = 0;
-    a0->mUnk_3a0 &= ~1;
-    a0->mUnk_3a0 &= ~2;
-    a0->mUnk_3a0 &= ~4;
+    mUnk_178 = 0;
+    mUnk_3a0 &= ~1;
+    mUnk_3a0 &= ~2;
+    mUnk_3a0 &= ~4;
     func_ov002_020da5d4((struct Unkov002_020da5d4 *) a1);
 }

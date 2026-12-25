@@ -427,7 +427,7 @@ void func_02063434(struct Unk020c15a8_26 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s3
 
 void CTutorialObject::func_v5(s32 a1, s32 a2) {
     mUnk_264 = a1;
-    func_020108b8((struct Unk020108b8_8 *) this, a1, a2);
+    CActor::func_v5(a1, a2);
 }
 
 struct Unk020634f4Z {

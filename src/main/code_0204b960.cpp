@@ -593,7 +593,8 @@ struct Unk0204c338X {
     /* 284 */ u8 mUnk_284[4][6];
 };
 
-void func_0204c338(struct Unk0204c338X *a0) {
+void CCommuFieldUpperNormal::func_v4() {
+    struct Unk0204c338X *a0 = (struct Unk0204c338X *) this;
     s32 i;
     s32 j;
 
@@ -615,7 +616,7 @@ void func_0204c338(struct Unk0204c338X *a0) {
 }
 
 // non-matching: size, frame
-void func_0204c3c4(void) {
+void CCommuFieldUpperNormal::func_v1() {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
 

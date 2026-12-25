@@ -348,7 +348,8 @@ struct Unk020117bc {
     /* b0 */ s32 mUnk_b0;
 };
 
-s32 func_020117bc(struct Unk020117bc *a0) {
+s32 CActor::func_v13() {
+    struct Unk020117bc *a0 = (struct Unk020117bc *) this;
     s32 v2;
 
     v2 = 0;

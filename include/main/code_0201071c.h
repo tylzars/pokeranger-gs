@@ -123,10 +123,8 @@ struct Unk02010a20T {
 };
 
 void func_0201071c(struct Unk0201071c_4 *a0);
-void func_020108b8(struct Unk020108b8_8 *a0, s32 a1, s32 a2);
 void func_02010938(struct Unk02010938_2 *a0);
 void func_02010968(void *a0, s32 a1);
 void func_02010980(CActor *a0, struct Unk02010980_2 *a1);
 s32 func_020109d8(struct Unk020109d8Z *a0, s32 a1);
-void func_02010b3c(CActor *a0, struct Unk02010a20T *a1);
 void func_02010a04(CSkyCapturePokemon *p, s32 a1, CActor *a2);

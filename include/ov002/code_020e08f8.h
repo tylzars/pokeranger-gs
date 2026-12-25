@@ -16,16 +16,17 @@ public:
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
 
-    /* 04 */ u8 pad_04[0x10];
+    /* 04 */ s32 mUnk_04[2];
+    /* 0c */ class CFieldActor *mUnk_0c[2];
     /* 14 */ struct UnkStruct_020f6224 mUnk_14;
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
+    /* 68 */ s8 mUnk_68;
+    /* 69 */ s8 mUnk_69;
     /* 6a */ s16 mUnk_6a;
-    /* 6c */ u16 mUnk_6c;
-    /* 6e */ u8 mUnk_6e;
+    /* 6c */ s16 mUnk_6c;
+    /* 6e */ s8 mUnk_6e;
     /* 6f */ u8 pad_6f[0x1];
 };

@@ -741,18 +741,19 @@ struct Unk02011568 {
     /* 3c */ s32 mUnk_3c;
 };
 
+struct Unkov002_020ebf38B {
+    /* 00 */ u8 pad_00[0x44];
+    /* 44 */ s32 (*mUnk_44)(...);
+};
+
 struct Unkov002_020ebf38 {
     /* 000 */ struct Unkov002_020ebf38B *mUnk_00;
     /* 004 */ u8 pad_04[0x144];
     /* 148 */ struct Unk02011568 mUnk_148;
 };
 
-struct Unkov002_020ebf38B {
-    /* 00 */ u8 pad_00[0x44];
-    /* 44 */ s32 (*mUnk_44)(...);
-};
-
-void func_ov002_020ebf38(struct Unkov002_020ebf38 *a0, s32 a1) {
+void CFieldActor::func_v15(s32 a1) {
+    struct Unkov002_020ebf38 *a0 = (struct Unkov002_020ebf38 *) this;
     ((CActor::CDrawImp *) &a0->mUnk_148)->func_02011568(a1);
     ((UnkVirtuals *) a0)->func_v17(a1);
 }

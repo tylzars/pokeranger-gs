@@ -72,7 +72,7 @@ public:
 
 class CCaptureUpperClearScreen : public UnkStruct_02112d98 {
 public:
-    virtual ~CCaptureUpperClearScreen();
+    virtual ~CCaptureUpperClearScreen() {}
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();

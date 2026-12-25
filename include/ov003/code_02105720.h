@@ -48,4 +48,3 @@ void func_ov003_0210576c(u8 *a0, s8 *a1);
 void func_ov003_0210579c(s32 a0, s8 *a1);
 void func_ov003_021057f0(s32 a0, s8 *a1);
 s32 func_ov003_02105838(struct Unkov003_02105838 *a0);
-void func_ov003_02105954(struct Unkov003_02105954A *a0, CSkyContext *a1);

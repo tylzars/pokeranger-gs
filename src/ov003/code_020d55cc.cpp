@@ -575,11 +575,6 @@ void func_ov003_020d5ca0(struct Unkov003_020d5ca0X *a0) {
     }
 }
 
-s32 func_ov003_020d5e44(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
-
 void CCaptureUpperClearScreen::func_v10() {}
 
 void CCaptureUpperClearScreen::func_v9() {}
@@ -601,8 +596,6 @@ void CCaptureUpperClearScreen::func_v4() {}
 void CCaptureUpperClearScreen::func_v3() {}
 
 void CCaptureUpperClearScreen::func_v2() {}
-
-void func_ov003_020d5e84(void) {}
 
 u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;

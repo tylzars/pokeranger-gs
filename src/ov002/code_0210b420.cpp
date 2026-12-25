@@ -886,7 +886,7 @@ void CCommuPlayer::func_v2(s32 a1) {
 }
 
 void CCommuPlayer::func_v3() {
-    func_ov002_020f7514((struct Unk0201071c_2 *) this);
+    CFieldActor::func_v3();
     if ((u32) (*(s32 *) ((u8 *) this + 4) << 0x1f) >> 0x1f == 0) {
         return;
     }
@@ -1024,14 +1024,6 @@ struct Unk020139d8_10 {
     /* 3c */ s32 mUnk_3c;
 };
 
-struct Unkov002_0210b91c {
-    /* 000 */ struct Unkov002_0210b91cB *mUnk_00;
-    /* 004 */ u8 pad_04[0xac];
-    /* 0b0 */ struct Unk020139d8_10 mUnk_b0;
-    /* 0f0 */ u8 pad_f0[0x704];
-    /* 7f4 */ s32 mUnk_7f4;
-};
-
 struct Unk020117d4 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -1042,7 +1034,17 @@ struct Unkov002_0210b91cB {
     /* 14 */ s32 (*mUnk_14)(...);
 };
 
-void func_ov002_0210b91c(struct Unkov002_0210b91c *a0, struct Unk020117d4 *a1, s32 a2) {
+struct Unkov002_0210b91c {
+    /* 000 */ struct Unkov002_0210b91cB *mUnk_00;
+    /* 004 */ u8 pad_04[0xac];
+    /* 0b0 */ struct Unk020139d8_10 mUnk_b0;
+    /* 0f0 */ u8 pad_f0[0x704];
+    /* 7f4 */ s32 mUnk_7f4;
+};
+
+void CCommuPlayer::func_v12(struct Unk020031ac *param_1, s32 a2) {
+    struct Unkov002_0210b91c *a0 = (struct Unkov002_0210b91c *) this;
+    struct Unk020117d4 *a1 = (struct Unk020117d4 *) param_1;
     func_020139d8((struct Unk020139d8 *) &a0->mUnk_b0, (struct Unk020031ac *) a1, a2);
     ((UnkVirtuals *) a0)->func_v5(2, 0);
     a0->mUnk_7f4 = 0xa;

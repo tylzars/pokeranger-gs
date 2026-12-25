@@ -825,10 +825,12 @@ struct Unkov003_021058a0B_2 {
     /* 128c */ struct Unkov003_02114a88_3 mUnk_128c;
 };
 
-void func_ov003_021058a0(struct Unkov003_021058a0 *a0, struct Unkov003_021058a0B_2 *a1) {
+void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
+    struct Unkov003_021058a0 *a0 = (struct Unkov003_021058a0 *) this;
+    struct Unkov003_021058a0B_2 *a1 = (struct Unkov003_021058a0B_2 *) param_1;
     struct Unk020b617c_46 *v1;
 
-    func_ov003_0210e2d0((struct Unkov003_0210e2d0Y *) &a0->mUnk_08, (struct Unkov003_0210e2d0X *) a1);
+    ::func_ov003_0210e2d0((struct Unkov003_0210e2d0Y *) &a0->mUnk_08, (struct Unkov003_0210e2d0X *) a1);
     func_ov003_02114a94((struct Unkov003_02114a88 *) &a1->mUnk_128c);
     func_ov003_0211671c(&data_ov003_02126550);
     v1 = ((struct Unk020b617c_46 *) &data_020b617c);
@@ -849,7 +851,9 @@ void CSkyNormalState::func_v5() {}
 
 void CSkyNormalState::func_v3() {}
 
-void func_ov003_02105954(struct Unkov003_02105954A *a0, CSkyContext *a1) {
+void CSkyNormalState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) {
+    struct Unkov003_02105954A *a0 = (struct Unkov003_02105954A *) this;
+    CSkyContext *a1 = (CSkyContext *) param_1;
     switch (a0->mUnk_04) {
         case 0:
             a1->mUnk_222c = 0x8000ffff;
@@ -956,7 +960,9 @@ struct Unkov003_02105a68C {
 
 extern u8 data_ov003_0211ce70[];
 
-void func_ov003_02105a68(struct Unkov003_02105a68 *a0, struct Unkov003_02105a68B *a1) {
+void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
+    struct Unkov003_02105a68 *a0 = (struct Unkov003_02105a68 *) this;
+    struct Unkov003_02105a68B *a1 = (struct Unkov003_02105a68B *) param_1;
     struct Unk020b617c_46 *v1 __attribute__((aligned(4)));
     struct Unk020b617c_46 *v2;
 

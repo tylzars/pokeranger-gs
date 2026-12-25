@@ -32,7 +32,7 @@ public:
             i++;
         } while (i < 0x10);
     }
-    virtual ~CCapturePokeAssist();
+    virtual ~CCapturePokeAssist() {}
     virtual void func_v2() = 0;
     virtual void func_v3() = 0;
     virtual s32 func_v4() = 0;
@@ -54,7 +54,7 @@ public:
 class CCapturePokeAssistMaelstrom : public CCapturePokeAssist {
 public:
     CCapturePokeAssistMaelstrom() {}
-    virtual ~CCapturePokeAssistMaelstrom();
+    virtual ~CCapturePokeAssistMaelstrom() {}
     virtual void func_v2();
     virtual void func_v3();
     virtual s32 func_v4();

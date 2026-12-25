@@ -152,13 +152,6 @@ struct Unk02009064_3 {
     /* 2c */ struct Unk02009064_3 *mUnk_2c;
 };
 
-s32 func_02061928(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
-
-void func_0206193c(void) {}
-
 static inline s32 func_02061940_inline(s32 a) {
     switch (a) {
         case 1:

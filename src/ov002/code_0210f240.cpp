@@ -33,8 +33,8 @@ s32 CCommuContext::func_v19() {
     return data_020b99f8->vfunc_74();
 }
 
-s32 func_ov002_0210f2b0(s32 a0, s32 a1) {
-    struct Unk020b8a94 *v0 = &data_020b8a94[((CCommuContext *) a0)->func_ov002_0210f358(a1)];
+s32 CCommuContext::func_v21(s32 a1) {
+    struct Unk020b8a94 *v0 = &data_020b8a94[func_ov002_0210f358(a1)];
 
     return v0->mUnk_01;
 }
@@ -51,8 +51,8 @@ s32 CCommuContext::func_v24() {
     return 0;
 }
 
-void func_ov002_0210f300(s32 a0, s32 a1, s32 a2) {
-    struct Unk020b8a94 *v0 = &data_020b8a94[((CCommuContext *) a0)->func_ov002_0210f358(a2)];
+void CCommuContext::func_v25(s32 a1, s32 a2) {
+    struct Unk020b8a94 *v0 = &data_020b8a94[func_ov002_0210f358(a2)];
 
     v0->mUnk_01 = a1;
 }
@@ -77,7 +77,8 @@ struct Unkov002_0210f37cB {
     /* 4c */ s32 (*mUnk_4c)(...);
 };
 
-s32 func_ov002_0210f37c(struct Unkov002_0210f37cB **a0) {
+s32 CCommuContext::func_v29() {
+    struct Unkov002_0210f37cB **a0 = (struct Unkov002_0210f37cB **) this;
     struct Unk020b8878 *v0 = &data_020b8878[(*a0)->mUnk_4c(a0)];
 
     return v0->mUnk_08 == 0xd5;

@@ -741,11 +741,6 @@ struct Unk020b617c_37 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unkov002_0210bdc4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unkov002_0210bdc4E **mUnk_04;
-};
-
 struct Unkov002_021100d8_2 {
     /* 000 */ u8 pad_00[0x184];
     /* 184 */ struct Unk020b617c_37 *mUnk_184;
@@ -853,7 +848,8 @@ struct Unkov002_0210bdc4E {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-struct Unk020b617c_37 *func_ov002_0210bdc4(struct Unkov002_0210bdc4 *a0, struct Unkov002_0210bdc4B_2 *a1, s32 a2) {
+void CCommuFieldState::func_v1(CFieldContext *param_1, s32 a2) {
+    struct Unkov002_0210bdc4B_2 *a1 = (struct Unkov002_0210bdc4B_2 *) param_1;
     struct Unk020b99f8_15 *v1;
     struct Unk020b617c_37 *v2;
     struct Unkov002_0210bdc4E **v3;
@@ -864,10 +860,10 @@ struct Unk020b617c_37 *func_ov002_0210bdc4(struct Unkov002_0210bdc4 *a0, struct 
     ((UnkVirtuals *) v1)->func_v29();
     v2 = (Unk020b617c_37 *) ((*(struct Unk020b974c_12 *) &data_020b974c).mUnk_178 != 0);
     if (v2) {
-        return v2;
+        return;
     }
     a1->mUnk_1f64 = 0xffefcfff;
-    v3 = a0->mUnk_04;
+    v3 = (struct Unkov002_0210bdc4E **) mUnk_04;
     if (v3) {
         ((UnkVirtuals *) v3)->func_v9(a1);
     }
@@ -877,13 +873,13 @@ struct Unk020b617c_37 *func_ov002_0210bdc4(struct Unkov002_0210bdc4 *a0, struct 
     v4 = a1->mUnk_2000.mUnk_184;
     v5 = v4->mUnk_1000.mUnk_614;
     if (v5 == 1) {
-        return v4;
+        return;
     }
     if (v5 != 2) {
-        return v4;
+        return;
     }
     v4->mUnk_1000.mUnk_618 = 0;
-    return ((struct Unk020b617c_37 * (*) (...)) func_0205a3a4)(v4, 4);
+    ((struct Unk020b617c_37 * (*) (...)) func_0205a3a4)(v4, 4);
 }
 
 void CCommuFieldState::func_v2(CFieldContext *a1) {
@@ -946,10 +942,11 @@ struct Unkov002_0210bec0Z {
     /* 8c */ s32 (*mUnk_8c)(...);
 };
 
-void func_ov002_0210bec0(s32 a0, struct Unkov002_020da430_3 *a1) {
+void CCommuFieldState::func_v4(CFieldContext *param_1) {
+    struct Unkov002_020da430_3 *a1 = (struct Unkov002_020da430_3 *) param_1;
     struct Unkov002_0210bec0Z **v1;
 
-    ((CFieldNormalStateBase *) a0)->CFieldNormalStateBase::func_v4((CFieldContext *) a1);
+    ((CFieldNormalStateBase *) this)->CFieldNormalStateBase::func_v4((CFieldContext *) a1);
     v1 = (Unkov002_0210bec0Z **) (((UnkVirtuals *) a1)->func_v11(-1));
     ((UnkVirtuals *) v1)->func_v35();
 }

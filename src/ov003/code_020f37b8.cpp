@@ -637,7 +637,9 @@ static inline void VtxXY_inline(s16 x, s16 y) {
 static inline s32 FX_Mul_i(s32 v1, s32 v2) {
     return (s32) (((s64) v1 * v2 + 0x800) >> 12);
 }
-void func_ov003_020f4150(struct Unkov003_020f4150 *a0, FN **a1) {
+void CCapturePokemonHPBar::func_v3(s32 (***param_1)(...), s32 a2, s32 a3) {
+    struct Unkov003_020f4150 *a0 = (struct Unkov003_020f4150 *) this;
+    FN **a1 = (FN **) param_1;
     *(volatile u32 *) 0x40004a8 = 0x40000000;
     struct Unkov003_020f4274 *v1 = func_ov003_020f4274(a0->mUnk_0c);
     s16 y = a0->mUnk_14 >> 12;

@@ -340,8 +340,6 @@ s32 CCapturePlayer::func_ov003_020e9718() {
     return (*v1)->mUnk_28(v1);
 }
 
-CCapturePokeAssist::~CCapturePokeAssist() {}
-
 Unkov003_020e9740::Unkov003_020e9740() {
     mUnk_c1c[0] = 0;
     mUnk_c1c[2] = 0;
@@ -1208,7 +1206,7 @@ struct Unk020b6468_14 {
     /* 884 */ s32 mUnk_884;
 };
 
-void func_ov003_020e9a40(void) {
+void CCapturePokeAssistMaelstrom::func_v5() {
     func_02025e2c(&data_020b6468, 0xf0, func_02023648(&data_020b6468, 0xf0), -2);
     data_020b617c.func_0202208c(0x183);
 }
@@ -1233,7 +1231,7 @@ struct Unkov003_020e9a88Z {
     /* 4000 */ s32 mUnk_4000;
 };
 
-void func_ov003_020e9a88(void) {
+void CCapturePokeAssistMaelstrom::func_v6() {
     struct Unkov003_020e9a88Z *v1;
     void *v2;
     u8 sp0[8];
@@ -1258,16 +1256,9 @@ s32 CCapturePokeAssistMaelstrom::func_v9() {
     return 0;
 }
 
-s32 func_ov003_020e9b24(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
-
 s32 CCapturePokeAssistMaelstrom::func_v10() {
     return 6;
 }
-
-void func_ov003_020e9b40(void) {}
 
 struct Unkov003_0211e230_33 {
     /* 00 */ struct Unkov003_020de054 *mUnk_00[4];

@@ -8,6 +8,7 @@
 #include "main/code_0204fea8.h"
 #include "main/code_020528fc.h"
 #include "main/code_02055f40.h"
+#include "main/code_02055370.h"
 #include "main/code_020646d4.h"
 #include "main/code_0200da64.h"
 #include "main/code_0205167c.h"
@@ -180,22 +181,6 @@ s32 CPokemonSkill::func_v11(s32 a1) {
     return v1;
 }
 
-struct Unk02054244B {
-    /* 00 */ u8 pad_00[0x12];
-    /* 12 */ u16 mUnk_12;
-};
-
-struct Unk02054244 {
-    /* 000 */ u8 pad_00[0x184];
-    /* 184 */ struct Unk02054244B *mUnk_184;
-    /* 188 */ u8 pad_188[0x4];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ u8 pad_190[0x8];
-    /* 198 */ struct Unk02054244C *mUnk_198;
-    /* 19c */ struct Unk02054244D *mUnk_19c;
-    /* 1a0 */ struct Unk02054244I *mUnk_1a0;
-};
-
 struct Unk02054244C : public UnkVirtuals {
     /* 004 */ u8 pad_004[0x1e2];
     /* 1e6 */ u8 mUnk_1e6;
@@ -208,26 +193,21 @@ struct Unk02054244D : public UnkVirtuals {
     /* 164 */ u8 pad_164[0x70];
 };
 
-struct Unk02054244I {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-void func_02054244(struct Unk02054244 *a0) {
+void CPokemonSkill::func_v12() {
     s32 v1;
 
-    for (v1 = 0; v1 < a0->mUnk_18c; v1++) {
-        a0->mUnk_198[v1].func_v3();
-        if (a0->mUnk_19c && a0->mUnk_198[v1].mUnk_1e6 == 1) {
-            if (a0->mUnk_19c[v1].mUnk_160 > 0) {
-                a0->mUnk_19c[v1].func_v3();
+    for (v1 = 0; v1 < mUnk_18c; v1++) {
+        ((struct Unk02054244C *) mUnk_198)[v1].func_v3();
+        if (mUnk_19c && ((struct Unk02054244C *) mUnk_198)[v1].mUnk_1e6 == 1) {
+            if (((struct Unk02054244D *) mUnk_19c)[v1].mUnk_160 > 0) {
+                ((struct Unk02054244D *) mUnk_19c)[v1].func_v3();
             }
         }
     }
-    if (!a0->mUnk_184 || !a0->mUnk_184->mUnk_12) {
+    if (!mUnk_184 || !mUnk_184->mUnk_12) {
         return;
     }
-    ((UnkVirtuals *) &a0->mUnk_1a0)->func_v3();
+    ((UnkVirtuals *) &mUnk_1a0)->func_v3();
 }
 
 struct Unkov002_0210b5bc_19 {
@@ -1012,20 +992,9 @@ void CPokemonSkill::func_v2(CSkyCapturePokemon *a1, s32 a2) {
     func_020546c4(this);
 }
 
-struct Unk02054428 {
-    /* 00 */ struct Unk02054428B *mUnk_00;
-    /* 04 */ u8 pad_04[0x13];
-    /* 17 */ u8 mUnk_17;
-};
-
-struct Unk02054428B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
-void func_02054428(struct Unk02054428 *a0, s32 a1, s32 a2) {
-    ((UnkVirtuals *) a0)->func_v2(a1, a2);
-    a0->mUnk_17 = a0->mUnk_17 | 1;
+void CPokemonSkill::func_v3(CSkyCapturePokemon *a1, s32 a2) {
+    func_v2(a1, a2);
+    mUnk_17 = mUnk_17 | 1;
 }
 
 void CPokemonSkill::func_v4(CSkyCapturePokemon *a1, struct Unk0205444c *a2) {
@@ -1087,40 +1056,20 @@ void CPokemonSkill::func_v8(CSkyCapturePokemon *a1, s32 a2) {
     func_020546c4(this);
 }
 
-struct Unk020545b4 {
-    /* 000 */ u8 pad_00[0xf];
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ u8 pad_10[0x7];
-    /* 017 */ u8 mUnk_17;
-    /* 018 */ u8 pad_18[0x4];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 pad_20[0x65];
-    /* 085 */ u8 mUnk_85;
-    /* 086 */ u8 pad_86[0xe];
-    /* 094 */ u8 mUnk_94[0xec];
-    /* 180 */ struct Unk020545b4B *mUnk_180;
-};
-
-struct Unk020545b4B {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-};
-
-void func_020545b4(struct Unk020545b4 *a0) {
+void CPokemonSkill::func_v9() {
     struct Unk020b617c_19 *v1;
 
     v1 = ((struct Unk020b617c_19 *) &data_020b617c);
-    if ((a0->mUnk_17 & 4) != 0) {
-        ((UnkStruct_020b617c *) v1)->func_020220ac(a0->mUnk_180->mUnk_0c, 0);
+    if ((mUnk_17 & 4) != 0) {
+        ((UnkStruct_020b617c *) v1)->func_020220ac(mUnk_180->mUnk_0c, 0);
     }
-    if ((a0->mUnk_17 & 8) != 0) {
-        ((UnkStruct_020b617c *) v1)->func_020220ac(a0->mUnk_180->mUnk_0e, 0);
+    if ((mUnk_17 & 8) != 0) {
+        ((UnkStruct_020b617c *) v1)->func_020220ac(mUnk_180->mUnk_0e, 0);
     }
-    func_02065970((UnkStruct_02065970 *) a0->mUnk_94);
-    a0->mUnk_85 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_0f = 0;
+    func_02065970((UnkStruct_02065970 *) mUnk_94);
+    mUnk_85 = 0;
+    mUnk_1c = 0;
+    mUnk_0f = 0;
 }
 
 void func_02054620(struct Unk02054620 *a0) {

@@ -609,10 +609,9 @@ void func_ov003_0210f474(struct Unkov003_0210f474 *a0) {
     func_ov003_021007a8((struct Unkov003_021007a8 *) *(s32 *) ((u8 *) a0 + 0x1e0),
                         (struct Unk0207178c_4 *) &a0->mUnk_1e4, (s32 *) sp10, (s32 *) spc);
     func_02011598((struct Unk02011598Y *) &a0->mUnk_148, *(s32 *) ((u8 *) sp10), *(s32 *) ((u8 *) spc),
-                  func_020106e8((struct Unk020106e8_2 *) a0), v4, v5, 1);
+                  ((CActor *) a0)->CActor::func_v21(), v4, v5, 1);
     func_ov003_0210f5f0((struct Unkov003_0210f5f0 *) &a0->mUnk_1e4.mUnk_0c.mUnk_04, *(s32 *) ((u8 *) sp10),
-                        *(s32 *) ((u8 *) spc), v7, func_020106e8((struct Unk020106e8_2 *) a0),
-                        (struct Unk0201071cF *) v4, 0);
+                        *(s32 *) ((u8 *) spc), v7, ((CActor *) a0)->CActor::func_v21(), (struct Unk0201071cF *) v4, 0);
     func_0200ce9c((struct Unk0200ce64 *) ((struct Unk020ab4a0_6 *) &data_020ab4a0),
                   (struct Unk0200cef8 *) &a0->mUnk_1e4.mUnk_0c.mUnk_04);
 }

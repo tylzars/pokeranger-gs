@@ -55,7 +55,8 @@ u8 data_020a7dbc[64] = {0,    0,    0,    0,    1,    0,    0,    0,    2,   0, 
                         0xff, 0xff, 0xff, 0xff, 5,    0,    0,    0,    0xd, 0, 0, 0, 0xc, 0, 0, 0,
                         0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 6,   0, 0, 0, 0xf, 0, 0, 0};
 
-void func_0204ccf0(struct Unk0204ccf0 *a0) {
+void CCommuFieldUpperNormal::func_v6() {
+    struct Unk0204ccf0 *a0 = (struct Unk0204ccf0 *) this;
     struct Unk0204ccf0C **v1;
     struct Unk0204ccf0C **v2;
     s32 v3;
@@ -109,7 +110,8 @@ struct Unk0204cd84 {
     /* 300 */ s32 mUnk_300;
 };
 
-s32 func_0204cd84(struct Unk0204cd84 *a0) {
+s32 CCommuFieldUpperNormal::func_v7() {
+    struct Unk0204cd84 *a0 = (struct Unk0204cd84 *) this;
     struct Unk020b8878 *v1;
     s32 v2;
     s32 v3;
@@ -128,16 +130,16 @@ s32 func_0204cd84(struct Unk0204cd84 *a0) {
     if (a0->mUnk_2f8 != 0) {
         func_020411ac();
     }
-    func_0204d668((s32) a0, (struct Unk0204d668Y **) a0->mUnk_04);
-    func_0204e2d8((s32) a0, (struct Unk0204e2d8Z **) a0->mUnk_04);
+    ::func_0204d668((s32) a0, (struct Unk0204d668Y **) a0->mUnk_04);
+    ::func_0204e2d8((s32) a0, (struct Unk0204e2d8Z **) a0->mUnk_04);
     ((CCommuFieldUpperNormal *) a0)->func_0204e45c((UnkStruct_020422a4 *) a0->mUnk_04);
     if (a0->mUnk_16c != 0) {
         func_0204e620((struct Unk0204e9e8Y *) a0->mUnk_16c);
     }
-    func_0204da00((struct Unk0204cd84_2 *) a0);
+    ::func_0204da00((struct Unk0204cd84_2 *) a0);
     v5 = ((struct Unk020aa0c8 *) &data_020aa0c8)->mUnk_1c;
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
-    func_0204cf2c(a0);
+    ::func_0204cf2c(a0);
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, v5);
     return -2;
 }
@@ -490,7 +492,8 @@ static inline s32 data_020b974c_isFlag178() {
     }
     return 0;
 }
-void func_0204d278(struct Unk0204d278_2 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
+void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
+    struct Unk0204d278_2 *a0 = (struct Unk0204d278_2 *) this;
     struct Unk020b99f8_6 *v1;
     s32 v2;
     s32 v3;

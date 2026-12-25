@@ -115,7 +115,9 @@ struct Unkov002_02114a78_112 {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void func_ov002_02114a78(struct Unkov002_02114a78U *a0, s32 a1, struct Unkov002_02114a78T **a2) {
+void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
+    struct Unkov002_02114a78U *a0 = (struct Unkov002_02114a78U *) this;
+    struct Unkov002_02114a78T **a2 = (struct Unkov002_02114a78T **) param_2;
     struct Unkov002_02114a78T **v1;
     s32 v2;
     s32 v3;
@@ -166,7 +168,7 @@ void func_ov002_02114a78(struct Unkov002_02114a78U *a0, s32 a1, struct Unkov002_
             }
         }
     }
-    ((CCommuWaitingRoomContext *) a0)->func_ov002_021157f8();
+    func_ov002_021157f8();
     if ((a0->mUnk_1f24 & 1) != 0) {
         func_ov002_020ec92c((struct Unkov002_020ec92cX_2 *) ((u8 *) &data_ov002_021298b0), (s32) a0);
     }
@@ -189,7 +191,7 @@ void func_ov002_02114a78(struct Unkov002_02114a78U *a0, s32 a1, struct Unkov002_
         if (v15) {
             ((UnkVirtuals *) v15)->func_v5();
         }
-        func_ov002_020d5920((struct Unkov002_020d5920_2 *) a0, a1);
+        ::func_ov002_020d5920((struct Unkov002_020d5920_2 *) a0, a1);
     }
     v17 = ((UnkVirtuals *) a0)->func_v21(-1);
     v16 = a0->mUnk_2184;
@@ -341,7 +343,8 @@ struct Unkov002_02114d50Y {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov002_02114d50(struct Unkov002_020d5aac *a0) {
+void CCommuWaitingRoomContext::func_v5() {
+    struct Unkov002_020d5aac *a0 = (struct Unkov002_020d5aac *) this;
     u32 v1;
     struct Unkov002_02114d50Z **v2;
     struct Unkov002_0210e584F **v3;
@@ -384,7 +387,8 @@ struct Unkov002_02114dfcD {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-void func_ov002_02114dfc(struct Unkov002_02114dfc *a0) {
+void CCommuWaitingRoomContext::func_v17() {
+    struct Unkov002_02114dfc *a0 = (struct Unkov002_02114dfc *) this;
     struct Unkov002_02114dfcD **v3;
     s32 v2;
     struct Unkov002_02114dfcC_2 *v1;
@@ -508,7 +512,9 @@ struct Unkov002_02114f84S {
     /* 04 */ u16 mUnk_04;
 };
 
-void func_ov002_02114f84(struct Unkov002_02114f84Z *a0, struct Unkov002_02114f84X *a1) {
+void CCommuWaitingRoomContext::func_v9(struct Unk02022d24Y *param_1) {
+    struct Unkov002_02114f84Z *a0 = (struct Unkov002_02114f84Z *) this;
+    struct Unkov002_02114f84X *a1 = (struct Unkov002_02114f84X *) param_1;
     struct Unkov002_02114f84Y **v1;
     s32 v2;
     s32 v3;
@@ -591,7 +597,8 @@ struct Unkov002_0211518cV {
     /* 860 */ s32 mUnk_860;
 };
 
-void func_ov002_0211518c(struct Unkov002_0211518cY *a0, s32 a1, s32 a2) {
+void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
+    struct Unkov002_0211518cY *a0 = (struct Unkov002_0211518cY *) this;
     struct Unkov002_0211518cX **v1;
     s32 v2;
     s32 v3;

@@ -15,6 +15,7 @@
 #include "main/code_0205dd9c.h"
 #include "ov002/code_020f6224.h"
 #include "ov002/code_020e575c.h"
+#include "ov002/code_020e8a64.h"
 
 void CFieldPokePortState::func_v3() {}
 
@@ -66,20 +67,6 @@ struct Unkov002_020f6224_7 {
     /* 40 */ struct Unk0200e688 *mUnk_40;
 };
 
-struct Unkov002_020e7050 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ struct Unkov002_020f6224_7 mUnk_0c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u8 pad_54[0x14];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 mUnk_70;
-    /* 71 */ u8 mUnk_71;
-    /* 72 */ u8 mUnk_72;
-};
-
 struct Unkov002_020e7050B {
     /* 0000 */ struct Unkov002_020e7050C *mUnk_00;
     /* 0004 */ u8 pad_04[0x1f60];
@@ -106,7 +93,8 @@ struct Unkov002_020e7050X {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov002_020e7050(struct Unkov002_020e7050 *a0, struct Unkov002_020e7050B *a1) {
+void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
+    struct Unkov002_020e7050B *a1 = (struct Unkov002_020e7050B *) param_1;
     Unk020bd32c *v1;
     s32 v2;
     s32 v3;
@@ -114,9 +102,9 @@ void func_ov002_020e7050(struct Unkov002_020e7050 *a0, struct Unkov002_020e7050B
     struct Unkov002_020e7050Y **v5;
     struct Unkov002_020e7050X *v6;
 
-    func_ov002_020f6224((struct Unkov002_020f6224Z *) &a0->mUnk_0c);
+    func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_0c);
     v1 = &data_020bd32c;
-    a0->mUnk_50 = func_0205e3b0(v1);
+    mUnk_50 = func_0205e3b0(v1);
     v2 = 0;
     v3 = 0;
     if (func_0205cbb4(v1, v2) > 0) {
@@ -129,23 +117,23 @@ void func_ov002_020e7050(struct Unkov002_020e7050 *a0, struct Unkov002_020e7050B
         } while (v3 < func_0205cbb4(v1, 0));
     }
     a1->mUnk_1f64 = 0x4bac7;
-    a0->mUnk_04 = 2;
+    mUnk_04 = 2;
     if (v2 != 0) {
-        a0->mUnk_70 = 0;
+        mUnk_70 = 0;
     } else if (func_0205e970(v1) != 0) {
-        a0->mUnk_70 = 2;
+        mUnk_70 = 2;
     } else if (func_0205cbb4(&data_020bd32c, -1) >= 7) {
-        a0->mUnk_70 = 1;
+        mUnk_70 = 1;
     } else {
-        a0->mUnk_70 = 3;
-        a0->mUnk_04 = 0;
+        mUnk_70 = 3;
+        mUnk_04 = 0;
     }
     v4 = (Unkov002_020e7050Z **) (((UnkVirtuals *) a1)->func_v11(-1));
     ((UnkVirtuals *) v4)->func_v35();
-    a0->mUnk_71 = 0;
+    mUnk_71 = 0;
     v5 = (Unkov002_020e7050Y **) (((UnkVirtuals *) a1)->func_v11(-1));
     v6 = (Unkov002_020e7050X *) (((UnkVirtuals *) v5)->func_v11());
-    a0->mUnk_68 = v6->mUnk_00;
-    a0->mUnk_6c = v6->mUnk_04;
-    a0->mUnk_72 = 0;
+    mUnk_68.mUnk_00 = v6->mUnk_00;
+    mUnk_68.mUnk_04 = v6->mUnk_04;
+    mUnk_72 = 0;
 }

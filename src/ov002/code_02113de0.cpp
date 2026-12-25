@@ -413,7 +413,7 @@ void CCommuWaitingRoom::func_v10() {
     func_020226a8();
 }
 
-void CCommuWaitingRoomContext::func_v2(s32 a1) {
+void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     CSkyEnvEffectManage *v1;
     s32 v2;
     s32 v3;
@@ -442,8 +442,8 @@ void CCommuWaitingRoomContext::func_v2(s32 a1) {
     mUnk_2184->func_020586c8();
     mUnk_2184->func_0205a3a4(1);
     func_0205a68c(mUnk_2184, 0);
-    mUnk_1f30 = ((struct Unk020d6408G *) a1)->mUnk_54;
-    mUnk_1f34 = ((struct Unk020d6408G *) a1)->mUnk_50;
+    mUnk_1f30 = a1->mUnk_54;
+    mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d4ae8(&b18);
     func_02000eb8((struct Unk02000eb8 *) func_0200104c((struct Unk020aa0c8 *) &data_020aa0c8, 2), 1);
     ((struct CFieldActorManage *) &data_ov002_0212c838)->func_v3(4);
@@ -765,7 +765,8 @@ struct Unkov002_0210dc74B {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-void func_ov002_02114a34(struct Unkov002_020d4140 *a0) {
+void CCommuWaitingRoomContext::func_v3() {
+    struct Unkov002_020d4140 *a0 = (struct Unkov002_020d4140 *) this;
     struct Unkov002_0210dc74B **v1;
 
     (*(struct Unk020c15a8_3 *) &data_ov002_0212c838).mUnk_00->mUnk_10(((struct Unk020c15a8_3 *) &data_ov002_0212c838));

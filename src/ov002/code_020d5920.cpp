@@ -1407,7 +1407,8 @@ struct Unk020d5d98 {
     struct Unk020d5d98List *mUnk_1f38;
 };
 
-s32 func_ov002_020d5d98(s32 a0) {
+CFieldWildPokemon *CFieldContext::func_v15() {
+    s32 a0 = (s32) this;
     struct Unk020d5d98 *self = (struct Unk020d5d98 *) a0;
     if (self->mUnk_1f38 != 0) {
         struct Unk020d5d98Obj *e;
@@ -1416,7 +1417,7 @@ s32 func_ov002_020d5d98(s32 a0) {
         s32 n;
         s32 i;
         n = self->mUnk_1f38->mUnk_0c;
-        UnkVirtuals *o = (UnkVirtuals *) ((UnkVirtuals *) a0)->func_v11(-1);
+        UnkVirtuals *o = (UnkVirtuals *) ((UnkVirtuals *) this)->func_v11(-1);
         Unk020031ac p = *(Unk020031ac *) o->func_v11();
         for (i = 0; i < n; i++) {
             e = (struct Unk020d5d98Obj *) func_02012dd0((struct Unk02012dd0Z *) self->mUnk_1f38, i);
@@ -1424,7 +1425,7 @@ s32 func_ov002_020d5d98(s32 a0) {
                 Unk020031ac q = *(Unk020031ac *) ((UnkVirtuals *) e)->func_v11();
                 dx = q.mUnk_00 - p.mUnk_00;
                 dy = q.mUnk_04 - p.mUnk_04;
-                struct Unk020d5d98Obj *m = (struct Unk020d5d98Obj *) ((UnkVirtuals *) a0)->func_v11(-1);
+                struct Unk020d5d98Obj *m = (struct Unk020d5d98Obj *) ((UnkVirtuals *) this)->func_v11(-1);
                 s32 dz = m->mUnk_f4 + m->mUnk_f8 - (e->mUnk_f4 + e->mUnk_f8);
                 u8 rx = e->mUnk_838->mUnk_19;
                 if (func_02003228(dx) < rx << 0xc) {
@@ -1434,7 +1435,7 @@ s32 func_ov002_020d5d98(s32 a0) {
                         dy = q.mUnk_04 - p.mUnk_04;
                         u8 r = e->mUnk_838->mUnk_19;
                         if (func_02003108(dx, dy) < r << 0xc) {
-                            return (s32) e;
+                            return (CFieldWildPokemon *) (s32) e;
                         }
                     }
                 }

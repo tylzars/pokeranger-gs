@@ -23,7 +23,9 @@ struct Unkov003_0210aa8cD {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_ov003_0210aa8c(struct Unkov003_0210aa8c *a0, s32 a1) {
+void CSkyActor::CDrawPers::func_v3(s32 (***param_1)(...), s32 a2, s32 a3) {
+    struct Unkov003_0210aa8c *a0 = (struct Unkov003_0210aa8c *) this;
+    s32 a1 = (s32) param_1;
     struct Unkov003_0210aa8cD **v1;
 
     v1 = &a0->mUnk_0c->mUnk_148;

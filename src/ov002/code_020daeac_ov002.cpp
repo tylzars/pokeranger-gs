@@ -283,12 +283,12 @@ void func_ov002_020db374(struct Unk02012e70_13 *a0, s32 a1, s32 a2) {
 
 CFieldNormalStateBase::CFieldNormalStateBase() {}
 
-void CFieldNormalStateBase::func_v0(Unkov002_020dfaa8Y *a1) {
+void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
     CFieldContext *v1;
     struct Unk020daeacA *v2;
     CFieldPlayer *v3;
 
-    v1 = (CFieldContext *) a1;
+    v1 = a1;
     if (mUnk_04) {
         v3 = v1->func_v11(-1);
         v2 = (struct Unk020daeacA *) mUnk_04;
@@ -317,11 +317,6 @@ void CFieldNormalStateBase::func_v5(s32 a1) {
 struct Unkov002_020db4bcZ {
     /* 00 */ s32 pad_00[9];
     /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov002_020db4bcY {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unkov002_020db4bcZ **mUnk_04;
 };
 
 struct Unkov002_020db4bcX {
@@ -363,7 +358,8 @@ struct Unkov002_020db4bcT {
     /* 848 */ s32 mUnk_848;
 };
 
-void func_ov002_020db4bc(struct Unkov002_020db4bcY *a0, struct Unkov002_020db4bcV *a1) {
+void CFieldNormalStateBase::func_v1(CFieldContext *param_1, s32 a2) {
+    struct Unkov002_020db4bcV *a1 = (struct Unkov002_020db4bcV *) param_1;
     struct Unkov002_020db4bcZ **v1;
     struct Unkov002_020db4bcU **v2;
     struct Unkov002_020db4bcT *v3;
@@ -374,7 +370,7 @@ void func_ov002_020db4bc(struct Unkov002_020db4bcY *a0, struct Unkov002_020db4bc
     struct Unkov002_020db4bcW *v8;
     s32 v9;
 
-    v1 = a0->mUnk_04;
+    v1 = (struct Unkov002_020db4bcZ **) mUnk_04;
     if (v1) {
         ((UnkVirtuals *) v1)->func_v9(a1);
     }
@@ -434,8 +430,8 @@ void CFieldNormalState::func_v0(CFieldContext *a1) {
     data_020b6468.mUnk_7ec = 1;
 }
 
-void func_ov002_020db75c(s32 a0, s32 a1) {
-    ((s32(*)(...)) func_ov002_020db4bc)(a0, a1);
+void CFieldNormalState::func_v1(CFieldContext *a1, s32 a2) {
+    CFieldNormalStateBase::func_v1(a1, a2);
 }
 
 struct Unk0200d140_3 {

@@ -11,7 +11,6 @@ struct Unk02010b3c_2;
 struct Unkov002_020f7d84_2;
 struct Unkov002_020f7a40Y;
 struct Unkov002_020f78bc;
-struct Unkov002_020f78bcY;
 struct Unkov002_020f77c0X;
 struct Unk0201071c_2;
 class CActor;
@@ -49,19 +48,13 @@ struct Unkov002_020f80bcB {
     /* 0 */ struct Unkov002_020f80bcB *mUnk_00;
 };
 
-void func_ov002_020f7514(struct Unk0201071c_2 *a0);
 void func_ov002_020f7724(CFieldActor *a0, s32 a1, s32 a2);
 void func_ov002_020f7740(struct Unkov002_020f7740 *a0);
 void func_ov002_020f7764(struct Unkov002_020f7764Z *a0, s32 a1, s32 a2);
 void func_ov002_020f7794(CFieldActor *a0, s32 a1, s32 a2);
 s32 func_ov002_020f77c0(struct Unkov002_020f77c0X *a0);
-s32 func_ov002_020f78bc(struct Unkov002_020f78bc *a0, struct Unkov002_020f78bcY a1);
 void func_ov002_020f79e4(struct Unkov002_020f79e4Z *a0, s32 a1, s32 a2);
 void func_ov002_020f7a40(struct Unkov002_020f7a40Y *a0, s32 a1, s32 a2);
-void func_ov002_020f7d84(struct Unkov002_020f7d84_2 *a0, struct Unk02010b3c_2 *a1);
-void func_ov002_020f7e0c(struct Unkov002_020eeb10 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov002_020f7ea8(struct Unkov002_020eec50 *a0, s32 a1, s32 a2);
-void func_ov002_020f7f40(struct Unkov002_020eed90 *a0, struct Unkov002_020f7f40 *a1);
 void func_ov002_020f80a4(s32 *a0);
 void func_ov002_020f80b0(s32 *a0);
 void func_ov002_020f80bc(struct Unkov002_020f80bc *a0, struct Unkov002_020f80bcB *a1);

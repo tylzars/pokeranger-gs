@@ -67,7 +67,8 @@ u8 data_ov023_020dafcc[4];
 u8 data_ov023_020dafe8[636];
 u8 data_ov023_020db270[88];
 
-void func_ov023_020d0d98(struct Unkov023_020d0d98 *a0) {
+void CWaterContext::func_v0() {
+    struct Unkov023_020d0d98 *a0 = (struct Unkov023_020d0d98 *) this;
     if ((a0->mUnk_1874 & 0x1000) == 0) {
         return;
     }

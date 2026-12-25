@@ -275,7 +275,7 @@ void func_02056d9c(struct Unk02050bd8 *a0, struct Unk02010b3c *a1) {
         a0->mUnk_16a = v4;
         a0->mUnk_16c = FX_SinCosTable_[(v4 >> 4) * 2];
         a0->mUnk_170 = FX_SinCosTable_[(a0->mUnk_16a >> 4) * 2 + 1];
-        func_02010b3c((CActor *) a0, (struct Unk02010a20T *) a1);
+        ((CActor *) a0)->CActor::func_v20((struct Unk02010a20T *) a1);
         func_02050f2c((struct Unk02050bd8_2 *) a0);
         func_02056a44((struct Unk02056a44X *) a0);
         return;

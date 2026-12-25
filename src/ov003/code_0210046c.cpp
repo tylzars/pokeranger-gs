@@ -428,7 +428,8 @@ extern struct Unkov003_02100a38W *data_ov003_021263fc;
 extern struct Unkov003_02100a38V *data_ov003_02126420;
 extern Unkov003_0211617c data_ov003_0212653c;
 
-void func_ov003_02100a38(struct Unkov003_02100a38U *a0, s32 a1) {
+void CSkyContext::func_v0(s32 a1) {
+    struct Unkov003_02100a38U *a0 = (struct Unkov003_02100a38U *) this;
     struct Unkov003_02100a38X **v1 __attribute__((aligned(4)));
     struct Unkov003_02100a38W **v2;
     struct Unkov003_02100a38V **v3;
@@ -1265,7 +1266,8 @@ struct Unkov003_02100bfcZ {
     /* 14 */ s32 (*mUnk_14)(...);
 };
 
-void func_ov003_02100bfc(struct Unkov003_02100bfc *a0) {
+void CSkyContext::func_v5() {
+    struct Unkov003_02100bfc *a0 = (struct Unkov003_02100bfc *) this;
     struct Unkov003_02100bfcZ **v1;
     struct Unkov003_02100bfcI **v2;
     struct Unkov003_02100bfcJ **v3;
@@ -1327,62 +1329,62 @@ static inline BOOL func_ov003_02100de4_inline_j(struct Unkov003_0211e4dc *a0) {
 }
 
 // non-matching: size
-void func_ov003_02100de4(CSkyContext *a0, s32 a1) {
-    if (a0->mUnk_e48 & 1) {
+void CSkyContext::func_v1(s32 a1) {
+    if (mUnk_e48 & 1) {
         ((CTutorialManage *) &data_020c15a8)->func_v6(a1);
         func_ov003_02100394((struct Unkov003_02100394_2 *) &data_ov003_02122cd8, a1);
-        if (a0->mUnk_222c & 1) {
-            ((UnkVirtuals *) &a0->mUnk_18)->func_v2(a1);
+        if (mUnk_222c & 1) {
+            ((UnkVirtuals *) &mUnk_18)->func_v2(a1);
         }
-        if (a0->mUnk_222c & 0x10) {
-            ((UnkVirtuals *) a0->mUnk_e58)->func_v6(a1);
+        if (mUnk_222c & 0x10) {
+            ((UnkVirtuals *) mUnk_e58)->func_v6(a1);
         }
-        if (a0->mUnk_222c & 4) {
-            ((UnkVirtuals *) a0->mUnk_e5c)->func_v6(a1);
+        if (mUnk_222c & 4) {
+            ((UnkVirtuals *) mUnk_e5c)->func_v6(a1);
         }
-        if (a0->mUnk_222c & 0x10000) {
-            func_ov003_02115748(&a0->mUnk_1f70, a1);
+        if (mUnk_222c & 0x10000) {
+            func_ov003_02115748(&mUnk_1f70, a1);
         }
-        if (a0->mUnk_222c & 0x80000000) {
-            func_ov003_02116228((struct Unkov003_02116228 *) a0->mUnk_2228, (struct Unkov003_02100de4_2 *) a0);
+        if (mUnk_222c & 0x80000000) {
+            func_ov003_02116228((struct Unkov003_02116228 *) mUnk_2228, (struct Unkov003_02100de4_2 *) this);
         }
-        if (a0->mUnk_222c & 0x40) {
-            ((UnkVirtuals *) a0->mUnk_e54)->func_v6(a1);
+        if (mUnk_222c & 0x40) {
+            ((UnkVirtuals *) mUnk_e54)->func_v6(a1);
         }
-        if (a0->mUnk_23b0) {
-            ((UnkVirtuals *) a0->mUnk_23b0)->func_v5(a1);
+        if (mUnk_23b0) {
+            ((UnkVirtuals *) mUnk_23b0)->func_v5(a1);
         }
-        ((void (*)(s32, s32)) func_ov003_0210bc98)((s32) &a0->mUnk_d24, a1);
+        ((void (*)(s32, s32)) func_ov003_0210bc98)((s32) &mUnk_d24, a1);
     }
     func_020232c8((struct Unk020232c8_2 *) &data_020b6468, a1);
-    ((UnkVirtuals *) &a0->mUnk_df4)->func_v5();
-    if (a0->mUnk_222c & 0x1000) {
-        func_ov003_02113f94((struct Unkov003_02113f94 *) &a0->mUnk_e60, a1);
+    ((UnkVirtuals *) &mUnk_df4)->func_v5();
+    if (mUnk_222c & 0x1000) {
+        func_ov003_02113f94((struct Unkov003_02113f94 *) &mUnk_e60, a1);
     }
-    if (a0->mUnk_222c & 0x4000) {
-        func_ov003_02114dc4((UnkStruct_ov003_02114138 *) &a0->mUnk_128c, a1);
+    if (mUnk_222c & 0x4000) {
+        func_ov003_02114dc4((UnkStruct_ov003_02114138 *) &mUnk_128c, a1);
     }
-    if ((a0->mUnk_222c & 0x100) && (a0->mUnk_e48 & 4)) {
+    if ((mUnk_222c & 0x100) && (mUnk_e48 & 4)) {
         ((UnkVirtuals *) data_020bd31c)->func_v0(a1);
     }
-    func_ov003_02101e64((struct Unkov003_02101e64 *) &a0->mUnk_cfc, a1);
-    func_ov003_02101a88((struct Unkov003_02100de4_3 *) a0);
-    if (a0->mUnk_2278 && func_0200937c(a0->mUnk_2278) == 1) {
-        a0->mUnk_2278 = 0;
+    func_ov003_02101e64((struct Unkov003_02101e64 *) &mUnk_cfc, a1);
+    ::func_ov003_02101a88((struct Unkov003_02100de4_3 *) this);
+    if (mUnk_2278 && func_0200937c(mUnk_2278) == 1) {
+        mUnk_2278 = 0;
     }
-    if (func_ov003_02100de4_inline_j((struct Unkov003_0211e4dc *) &a0->mUnk_e08)) {
-        func_0200eb58((struct Unk0200eb58X *) &a0->mUnk_e08);
+    if (func_ov003_02100de4_inline_j((struct Unkov003_0211e4dc *) &mUnk_e08)) {
+        func_0200eb58((struct Unk0200eb58X *) &mUnk_e08);
     }
 }
 
-void func_ov003_02101024(CSkyContext *a0) {
-    if (a0->mUnk_222c & 2) {
-        ((UnkVirtuals *) &a0->mUnk_18)->func_v3();
+void CSkyContext::func_v2() {
+    if (mUnk_222c & 2) {
+        ((UnkVirtuals *) &mUnk_18)->func_v3();
     }
-    if ((a0->mUnk_222c & 0x200) && (a0->mUnk_e48 & 4)) {
+    if ((mUnk_222c & 0x200) && (mUnk_e48 & 4)) {
         func_02059f14((struct Unk020b617c_3 *) data_020bd31c);
     }
     func_0202359c((struct Unk0202359cZ *) &data_020b6468);
     ((CTutorialManage *) &data_020c15a8)->func_v3();
-    a0->func_v7();
+    func_v7();
 }

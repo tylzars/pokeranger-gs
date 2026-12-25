@@ -485,7 +485,7 @@ void func_ov002_020fb548(struct Unk0201071c_3 *a0) {
     if (((UnkVirtuals *) a0)->func_v38() == 0) {
         return;
     }
-    func_ov002_020f7514((struct Unk0201071c_2 *) a0);
+    ((CFieldActor *) a0)->CFieldActor::func_v3();
 }
 
 s32 func_ov002_020fb594(struct Unkov002_020e914c *a0) {

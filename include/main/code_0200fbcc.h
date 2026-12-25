@@ -169,4 +169,3 @@ void **func_020103f4(void **a0);
 void **func_02010448(void **a0);
 void func_0201046c(struct Unk0201046cY *a0, s32 a1);
 void func_02010668(void *p0, void *p1, s32 a2);
-s32 func_020106e8(struct Unk020106e8_2 *a0);

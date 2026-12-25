@@ -78,7 +78,7 @@ void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0) {
                 return;
             }
             a0->mUnk_7dc = a0->mUnk_7dc | 4;
-            func_020108b8((struct Unk020108b8_8 *) a0, 0x1000000, 1);
+            ((CActor *) a0)->CActor::func_v5(0x1000000, 1);
             a0->mUnk_844 = 1;
             break;
         case 1:
@@ -91,7 +91,7 @@ void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0) {
         case 2:
             *(struct Unk020fa5acPos *) &a0->mUnk_83c = *(struct Unk020fa5acPos *) &a0->mUnk_b4;
             a0->mUnk_7dc = a0->mUnk_7dc | 4;
-            func_020108b8((struct Unk020108b8_8 *) a0, 0x4000000, 1);
+            ((CActor *) a0)->CActor::func_v5(0x4000000, 1);
             a0->mUnk_844 = 3;
             break;
         case 3:
@@ -102,7 +102,7 @@ void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0) {
             }
             break;
         case 4:
-            ((s32(*)(...)) func_020108b8)(a0, 1, 1);
+            ((CActor *) a0)->CActor::func_v5(1, 1);
             a0->mUnk_844 = 0;
             break;
         case 5:
@@ -587,7 +587,7 @@ static inline void move020fa76c(struct Unk020108b8_4 *a0, const struct Unk020fa7
     func_02010968(a0, FX_Atan2Idx(a0->mUnk_858, a0->mUnk_854));
     func_02010a04((CSkyCapturePokemon *) a0, 0, 0);
     a0->mUnk_7dc = a0->mUnk_7dc | 4;
-    func_020108b8((struct Unk020108b8_8 *) a0, 2, 1);
+    ((CActor *) a0)->CActor::func_v5(2, 1);
 }
 void func_ov002_020fa76c(struct Unk020108b8_4 *a0, s32 a1) {
     struct Unk020fa76cPos cur = *(struct Unk020fa76cPos *) &a0->mUnk_83c;
@@ -625,7 +625,7 @@ void func_ov002_020fa76c(struct Unk020108b8_4 *a0, s32 a1) {
                     *(struct Unk020fa76cPos *) &a0->mUnk_83c = dst;
                     a0->mUnk_844 = 0;
                     a0->mUnk_7dc = a0->mUnk_7dc & ~4;
-                    func_020108b8((struct Unk020108b8_8 *) a0, 1, 0);
+                    ((CActor *) a0)->CActor::func_v5(1, 0);
                 } else {
                     a0->mUnk_844 = 2;
                     a0->mUnk_848 = 0xa;
@@ -641,7 +641,7 @@ void func_ov002_020fa76c(struct Unk020108b8_4 *a0, s32 a1) {
                     a0->mUnk_848 = 0xa;
                     a0->mUnk_844 = 0;
                     a0->mUnk_7dc = a0->mUnk_7dc & ~4;
-                    func_020108b8((struct Unk020108b8_8 *) a0, 1, 0);
+                    ((CActor *) a0)->CActor::func_v5(1, 0);
                 }
             } else {
                 a0->mUnk_848 -= a1;
@@ -876,7 +876,7 @@ void func_ov002_020fab50(struct Unkov002_020f7d84_3 *a0, struct Unkov002_020fab5
     s32 (*v6)(...);
     struct Unkov002_020fab50Y sp0;
 
-    func_ov002_020f7d84((struct Unkov002_020f7d84_2 *) a0, (struct Unk02010b3c_2 *) a1);
+    ((CFieldActor *) a0)->CFieldActor::func_v20((struct Unk02010a20T *) a1);
     a0->mUnk_83c = a1->mUnk_88;
     a0->mUnk_840 = a1->mUnk_8c;
     a0->mUnk_844 = a1->mUnk_90;
@@ -927,13 +927,9 @@ struct Unkov002_020fac2cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov002_020f78bcY {
-    s32 mUnk_00;
-    s32 mUnk_04;
-};
 struct Unkov002_020f78bc;
 s32 func_ov002_020fac2c(struct Unkov002_020f78bc_2 *a0, struct Unkov002_020fac2cZ a1) {
-    s32 ret = ((s32(*)(...)) func_ov002_020f78bc)((struct Unkov002_020f78bc *) a0, *(struct Unkov002_020f78bcY *) &a1);
+    s32 ret = ((CFieldActor *) a0)->CFieldActor::func_v22(*(struct Unk020031ac *) &a1);
     if (ret == 0) {
         return ret;
     }
@@ -1014,7 +1010,7 @@ void func_ov002_020fae00(struct Unkov002_020fae00 *a0, s32 a1, s32 a2) {
         a0->mUnk_0c != 0) {
         return;
     }
-    func_020108b8((struct Unk020108b8_8 *) a0, a1, a2);
+    ((CActor *) a0)->CActor::func_v5(a1, a2);
 }
 
 struct Unkov002_020eeb10B_2 {
@@ -1078,7 +1074,7 @@ struct Unk020fae70Flags {
 void func_ov002_020fae70(struct Unkov002_020eeb10_2 *a0, s32 a1, s32 a2, s32 a3) {
     struct Unkov002_020fae70 *v1;
 
-    func_ov002_020f7e0c((struct Unkov002_020eeb10 *) a0, a1, a2, a3);
+    ((CFieldActor *) a0)->CFieldActor::func_v8(a1, a2, a3);
     v1 = a0->mUnk_838;
     if (v1 && v1->mUnk_3f == 2 && a0->mUnk_844 != 0) {
         return;
@@ -1147,7 +1143,7 @@ struct Unkov002_020faf1c {
 void func_ov002_020faf1c(struct Unkov002_020eec50_2 *a0, s32 a1, s32 a2) {
     struct Unkov002_020faf1c *v1;
 
-    func_ov002_020f7ea8((struct Unkov002_020eec50 *) a0, a1, a2);
+    ((CFieldActor *) a0)->CFieldActor::func_v9(a1, a2);
     v1 = a0->mUnk_838;
     if (v1 && v1->mUnk_3f == 2 && a0->mUnk_844 != 0) {
         return;
@@ -1216,7 +1212,7 @@ struct Unkov002_020fafc8 {
 void func_ov002_020fafc8(struct Unkov002_020eed90_2 *a0, s32 a1) {
     struct Unkov002_020fafc8 *v1;
 
-    func_ov002_020f7f40((struct Unkov002_020eed90 *) a0, (struct Unkov002_020f7f40 *) a1);
+    ((CFieldActor *) a0)->CFieldActor::func_v10((struct Unk020031ac *) a1);
     v1 = a0->mUnk_838;
     if (v1 && v1->mUnk_3f == 2 && a0->mUnk_844 != 0) {
         return;

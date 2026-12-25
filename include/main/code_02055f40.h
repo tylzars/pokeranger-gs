@@ -107,7 +107,7 @@ public:
     virtual void func_v4();
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);
     virtual void func_v19(struct Unk02010a20T *a1);
-    virtual void func_v20();
+    virtual void func_v20(struct Unk02010a20T *a1);
     virtual void func_v36(s32 a1);
     virtual s32 func_v38();
     virtual void func_v48();

@@ -1623,7 +1623,10 @@ struct Unkov002_02112558Z {
     /* 7f4 */ s32 mUnk_7f4;
 };
 
-void func_ov002_02112558(struct Unkov002_02112558 *a0, struct Unkov002_02112558B *a1, s32 a2) {
+void CCommuFieldPartnerPokemonState::func_v3(struct Unkov002_020db5b4Y *param_1, struct Unkov002_020f7764Z *param_2) {
+    struct Unkov002_02112558 *a0 = (struct Unkov002_02112558 *) this;
+    struct Unkov002_02112558B *a1 = (struct Unkov002_02112558B *) param_1;
+    s32 a2 = (s32) param_2;
     struct Unkov002_02112558Z *v1;
 
     if (a0->mUnk_148 == 0) {

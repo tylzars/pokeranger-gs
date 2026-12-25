@@ -1,11 +1,11 @@
-_Z19func_ov032_020d00c0P18Unkov032_020d00c0Z kind:function(arm,size=0x1a0) addr:0x020d00c0
+_ZN26CDownloadMissionStartScene8func_v10Ev kind:function(arm,size=0x1a0) addr:0x020d00c0
 _ZN26CDownloadMissionStartScene8func_v12Ev kind:function(arm,size=0x4) addr:0x020d0260
 _ZN26CDownloadMissionStartScene7func_v2Ev kind:function(arm,size=0x8) addr:0x020d0264
 _ZN26CDownloadMissionStartScene7func_v3Ev kind:function(arm,size=0x4) addr:0x020d026c
 _ZN26CDownloadMissionStartScene7func_v7Ei kind:function(arm,size=0x4) addr:0x020d0270
 _ZN26CDownloadMissionStartScene7func_v9Ev kind:function(arm,size=0xec) addr:0x020d0274
-_Z19func_ov032_020d0360i kind:function(arm,size=0x14) addr:0x020d0360
-_Z19func_ov032_020d0374v kind:function(arm,size=0x4) addr:0x020d0374
+_ZN26CDownloadMissionStartSceneD0Ev kind:function(arm,size=0x14) addr:0x020d0360
+_ZN26CDownloadMissionStartSceneD1Ev kind:function(arm,size=0x4) addr:0x020d0374
 _Z19func_ov032_020d0378P18Unkov032_020d0378Z kind:function(arm,size=0x18c) addr:0x020d0378
 _ZN28CDownloadMissionRestartScene8func_v12Ev kind:function(arm,size=0x2c) addr:0x020d0504
 _Z19func_ov032_020d0530P17Unkov032_020d0530 kind:function(arm,size=0x2d0) addr:0x020d0530

@@ -913,7 +913,8 @@ struct Unkov026_020df464_2 {
     /* 1e08 */ s32 mUnk_1e08[1];
 };
 
-void func_ov033_020d00c0(struct Unkov033_020d00c0 *a0) {
+void CRetryScene::func_v10() {
+    struct Unkov033_020d00c0 *a0 = (struct Unkov033_020d00c0 *) this;
     s32 v1;
     s32 v2;
 
@@ -953,7 +954,7 @@ struct Unk02009064_7 {
     /* 2c */ struct Unk02009064_7 *mUnk_2c;
 };
 
-void func_ov033_020d025c(void) {
+void CRetryScene::func_v12() {
     func_0201da34((s32) ((u8 *) &data_020b4da4));
     func_02009094(&data_020aa770);
     func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_5 *) &data_020b61b0), 0);
@@ -990,7 +991,7 @@ struct Unkov033_020d0678Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_ov033_020d0678(void) {
+void CRetryScene::func_v9() {
     u8 sp20[32];
     struct Unkov033_020d0678Z sp4;
 
@@ -1027,10 +1028,3 @@ void func_ov033_020d0678(void) {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
     func_02009e60(sp20);
 }
-
-s32 func_ov033_020d07f0(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
-
-void func_ov033_020d0804(void) {}

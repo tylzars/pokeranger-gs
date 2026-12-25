@@ -39,7 +39,9 @@ public:
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
 
-    /* 04 */ u8 pad_04[0xc];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
 };
 
 class CFieldToGameOverState : public CFieldState {

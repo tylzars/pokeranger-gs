@@ -130,7 +130,7 @@ struct Unk0205f88c {
 
 class CSkyToFieldScene : public CScene {
 public:
-    virtual ~CSkyToFieldScene();
+    virtual ~CSkyToFieldScene() {}
     virtual s32 func_v2();
     virtual s32 func_v13();
 };
@@ -165,7 +165,7 @@ public:
 
 class CRetryScene : public CScene {
 public:
-    virtual ~CRetryScene();
+    virtual ~CRetryScene() {}
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
@@ -181,7 +181,7 @@ public:
 
 class CDownloadMissionStartScene : public CScene {
 public:
-    virtual ~CDownloadMissionStartScene();
+    virtual ~CDownloadMissionStartScene() {}
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
@@ -1045,7 +1045,7 @@ public:
 class CStartScene : public CScene {
 public:
     CStartScene();
-    virtual ~CStartScene();
+    virtual ~CStartScene() {}
     virtual s32 func_v2();
     virtual void func_v10();
     virtual s32 func_v13();
@@ -1344,7 +1344,7 @@ public:
 
 class CSaveBetweenChaptersScene : public CScene {
 public:
-    virtual ~CSaveBetweenChaptersScene();
+    virtual ~CSaveBetweenChaptersScene() {}
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);

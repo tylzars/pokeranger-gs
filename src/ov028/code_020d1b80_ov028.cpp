@@ -265,7 +265,7 @@ s32 func_ov028_020d20b8(struct Unkov028_020d20b8Y *a0, struct Unkov028_020d20b8X
     return v2;
 }
 
-void func_ov028_020d21bc(void) {}
+void CDemoState::func_v2(struct Unkov028_020d8fd8Z *a1, s32 a2) {}
 
 void CDemoScene::func_v3() {
     func_ov028_020d21cc((struct Unkov028_020d21cc *) this);

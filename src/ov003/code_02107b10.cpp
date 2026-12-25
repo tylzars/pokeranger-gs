@@ -37,7 +37,9 @@ typedef s32 (*FN)(...);
 u8 data_ov003_0211d00c[12] = "gameover";
 
 // non-matching: frame, regs, order
-void func_ov003_02107b10(s32 a0, s32 a1) {
+void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
+    s32 a0 = (s32) this;
+    s32 a1 = (s32) param_1;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -158,7 +160,9 @@ struct P7e20 {
     s32 x, y;
 };
 // non-matching: regs, sched
-void func_ov003_02107e20(s32 a0, s32 a1) {
+void CSkyCaptureAfterState::func_v1(struct Unkov003_021062b0X *param_1, s32 a2) {
+    s32 a0 = (s32) this;
+    s32 a1 = (s32) param_1;
     s32 v1;
     s32 v2;
     s32 v3;

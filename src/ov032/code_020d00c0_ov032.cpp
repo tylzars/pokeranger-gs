@@ -143,7 +143,8 @@ extern u8 data_ov032_020d150c[];
 u8 data_ov032_020d150c[12] = "c%03d_start";
 
 // non-matching: size
-void func_ov032_020d00c0(struct Unkov032_020d00c0Z *a0) {
+void CDownloadMissionStartScene::func_v10() {
+    struct Unkov032_020d00c0Z *a0 = (struct Unkov032_020d00c0Z *) this;
     s32 v1;
     s32 v2;
     struct Unkov026_020df464_3 *v3;
@@ -215,13 +216,6 @@ struct Unk02009064_26 {
     /* 28 */ struct Unk02009064_26 *mUnk_28;
     /* 2c */ struct Unk02009064_26 *mUnk_2c;
 };
-
-s32 func_ov032_020d0360(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
-
-void func_ov032_020d0374(void) {}
 
 struct Unkov032_020d0378Z {
     /* 00 */ s32 pad_00[4];
