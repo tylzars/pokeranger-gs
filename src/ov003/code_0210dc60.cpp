@@ -17,6 +17,7 @@
 #include "ov003/code_02102428.h"
 #include "unk_virtuals.h"
 #include "g3_inlines.h"
+#include "main/code_02010d78.h"
 
 void CSkyPlayer::func_ov003_0210dc60() {
     s32 v1;
@@ -304,14 +305,13 @@ struct Unkov003_0210e190W {
     /* 1a4 */ s32 mUnk_1a4;
 };
 
-void func_ov003_0210e190(struct Unkov003_0210e190W *a0, s32 a1) {
-    Unkov003_0210dfd4A *p = (Unkov003_0210dfd4A *) a0;
+void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
+    Unkov003_0210dfd4A *p = (Unkov003_0210dfd4A *) this;
     s32 i;
     s32 sp4;
     s32 sp0;
     s32 v8;
     s32 v9;
-    struct Unkov003_0210e190Y **v10;
 
     if (p->mUnk_198 <= 1) {
         return;
@@ -321,15 +321,14 @@ void func_ov003_0210e190(struct Unkov003_0210e190W *a0, s32 a1) {
             G3_RestoreMtx(0);
             func_ov003_021007a8((struct Unkov003_021007a8 *) *(struct Unkov003_021007a8 **) (p->mUnk_0c + 0x1d8),
                                 (struct Unk0207178c_4 *) &p->mUnk_10[i].mUnk_08, (s32 *) &sp4, (s32 *) &sp0);
-            G3_Translate(sp4, sp0, a0->mUnk_1a4);
+            G3_Translate(sp4, sp0, mUnk_1a4);
             v8 = (u16) p->mUnk_10[i].mUnk_14 >> 4;
             G3_RotZ(((s16 *) &FX_SinCosTable_)[v8 << 1], ((s16 *) &FX_SinCosTable_)[(v8 << 1) + 1]);
-            v9 = func_ov003_0210a634((struct Unkov003_0210a634 *) ((Unkov003_0210dfd4A *) a0)->mUnk_0c,
-                                     (struct Unk0207178c *) &((Unkov003_0210dfd4A *) a0)->mUnk_10[i].mUnk_08);
+            v9 = func_ov003_0210a634((struct Unkov003_0210a634 *) ((Unkov003_0210dfd4A *) this)->mUnk_0c,
+                                     (struct Unk0207178c *) &((Unkov003_0210dfd4A *) this)->mUnk_10[i].mUnk_08);
             G3_Scale(v9, v9, 0x1000);
             reg_G3_POLYGON_ATTR = 0x10000c0 | (p->mUnk_10[i].mUnk_04 << 0x10);
-            v10 = (struct Unkov003_0210e190Y **) p->mUnk_10[i].mUnk_00;
-            (*v10)->mUnk_08(v10, a1, 1);
+            ((UnkStruct_02010d78 *) p->mUnk_10[i].mUnk_00)->func_v2(a1, 1);
         }
     }
 }

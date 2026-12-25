@@ -405,11 +405,11 @@ s32 CDemoActor::CDraw::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 0;
 }
 
-void func_ov028_020d56c4(CDemoActor::CDraw *a0, s32 (***a1)(...)) {
+void CDemoActor::CDraw::func_v3(IDrawableListener *a1) {
     CActor::CDrawImp *v1;
 
-    v1 = &((CActor *) a0->mUnk_0c)->mUnk_148;
-    ((UnkVirtuals *) v1)->func_v3(a1);
+    v1 = &((CActor *) mUnk_0c)->mUnk_148;
+    v1->func_v3(a1);
 }
 
 CDemoTextureDataManage::~CDemoTextureDataManage() {

@@ -1006,12 +1006,12 @@ struct Unk0205256cB {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_ov003_020e5388(struct Unk0205256c *a0, s32 a1) {
-    ((CLineBase *) a0)->func_v3();
-    ((CLineBase *) a0)->CLineBase::func_v2(a1);
-    a0->mUnk_48 = 0;
-    a0->mUnk_34 = -1;
-    a0->mUnk_54 = 0x7fff;
+void CCaptureStylerLine::func_v2(s32 a1) {
+    func_v3();
+    CLineBase::func_v2(a1);
+    mUnk_48 = 0;
+    CDrawable::mUnk_04 = -1;
+    mUnk_54 = 0x7fff;
 }
 
 void CCaptureStylerLine::func_v3() {

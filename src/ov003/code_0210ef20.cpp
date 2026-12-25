@@ -551,11 +551,11 @@ s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return v1;
 }
 
-void func_ov003_0210f664(CSkyEnvEffect::CDrawPers *a0, s32 a1) {
+void CSkyEnvEffect::CDrawPers::func_v3(IDrawableListener *a1) {
     CActor::CDrawImp *v1;
 
-    v1 = &a0->mUnk_0c->mUnk_148;
-    ((UnkVirtuals *) v1)->func_v3(a1);
+    v1 = &mUnk_0c->mUnk_148;
+    v1->func_v3(a1);
 }
 
 CSkyEnvEffect::~CSkyEnvEffect() {}

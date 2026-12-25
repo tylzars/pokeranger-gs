@@ -1252,19 +1252,20 @@ struct Unk020b8780_4 {
     /* 04 */ u8 pad_04[0x8];
 };
 
-void func_ov002_0210c2b4(s32 a0, s32 a1, struct Unk020b99f8_15 *a2) {
+void CCommuPokemonManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
+    struct Unk020b99f8_15 *p2 = (struct Unk020b99f8_15 *) a2;
     s32 v1;
 
-    v1 = ((UnkStruct_020422a4 *) a2)->func_02043da0(data_020b8780[((UnkStruct_020422a4 *) a2)->vfunc_74()].mUnk_00);
+    v1 = ((UnkStruct_020422a4 *) p2)->func_02043da0(data_020b8780[((UnkStruct_020422a4 *) p2)->vfunc_74()].mUnk_00);
     switch (v1) {
         case 1:
-            func_ov002_0210c334((struct Unkov002_0210c334 *) a0, a1, (s32) a2);
+            ::func_ov002_0210c334((struct Unkov002_0210c334 *) (s32) this, a1, (s32) p2);
             break;
         case 2:
-            func_ov002_0210c444((struct Unkov002_0210c444Z *) a0, a1, (s32) a2);
+            ::func_ov002_0210c444((struct Unkov002_0210c444Z *) (s32) this, a1, (s32) p2);
             break;
     }
-    func_02043cd8((UnkStruct_020422a4 *) a2);
+    func_02043cd8((UnkStruct_020422a4 *) p2);
 }
 
 struct Unkov003_02115bac_34 {
