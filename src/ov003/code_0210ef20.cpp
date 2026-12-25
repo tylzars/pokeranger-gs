@@ -183,15 +183,15 @@ static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct Unkov0
     a0->mUnk_1dc = a1.mUnk_08;
 }
 
-void func_ov003_0210ef20(CSkyEnvEffectManage *a0) {
+void CSkyEnvEffectManage::func_ov003_0210ef20() {
     struct Unkov003_02100a38_2 *v1 = (*(Unkov003_02123148_3 *) &data_ov003_02123148).mUnk_00;
-    CSkyEnvEffect *v2 = (CSkyEnvEffect *) ((CSkyEnvEffectManage *) a0)->func_ov003_0210eee4();
+    CSkyEnvEffect *v2 = (CSkyEnvEffect *) func_ov003_0210eee4();
     s32 x = data_020c20bc_inline(0x41) - 0x20;
     struct Unkov003_0210ef20X pos;
-    s32 y = a0->mUnk_28;
-    s32 z = -a0->mUnk_1c;
+    s32 y = mUnk_28;
+    s32 z = -mUnk_1c;
 
-    pos.mUnk_00 = a0->mUnk_20 + (x << 0xc);
+    pos.mUnk_00 = mUnk_20 + (x << 0xc);
     pos.mUnk_04 = y;
     pos.mUnk_08 = z;
     if (v2) {
@@ -200,14 +200,14 @@ void func_ov003_0210ef20(CSkyEnvEffectManage *a0) {
         v2->func_v6();
         ((CSkyEnvEffect *) v2)->func_ov003_0210f230();
     }
-    if (a0->mUnk_48 & 1) {
-        CSkyEnvEffect *v12 = (CSkyEnvEffect *) ((CSkyEnvEffectManage *) a0)->func_ov003_0210eee4();
+    if (mUnk_48 & 1) {
+        CSkyEnvEffect *v12 = (CSkyEnvEffect *) func_ov003_0210eee4();
         if (v12) {
             s32 x2 = data_020c20bc_inline(0x41) - 0x20;
-            s32 y2 = a0->mUnk_2c;
-            s32 z2 = -a0->mUnk_1c;
+            s32 y2 = mUnk_2c;
+            s32 z2 = -mUnk_1c;
 
-            pos.mUnk_00 = a0->mUnk_20 + (x2 << 0xc);
+            pos.mUnk_00 = mUnk_20 + (x2 << 0xc);
             pos.mUnk_04 = y2;
             pos.mUnk_08 = z2;
             func_ov003_0210ef20_inline_a(v12, pos);
@@ -216,18 +216,18 @@ void func_ov003_0210ef20(CSkyEnvEffectManage *a0) {
             ((CSkyEnvEffect *) v12)->func_ov003_0210f230();
         }
     }
-    a0->mUnk_20 += a0->mUnk_24;
+    mUnk_20 += mUnk_24;
     if (v1->mUnk_2250 == 1) {
-        if (a0->mUnk_20 >= 0x100000) {
-            a0->mUnk_24 = -0x80000;
-        } else if (a0->mUnk_20 <= -0x100000) {
-            a0->mUnk_24 = 0x80000;
+        if (mUnk_20 >= 0x100000) {
+            mUnk_24 = -0x80000;
+        } else if (mUnk_20 <= -0x100000) {
+            mUnk_24 = 0x80000;
         }
     } else {
-        if (a0->mUnk_20 >= 0x180000) {
-            a0->mUnk_24 = -0x80000;
-        } else if (a0->mUnk_20 <= -0x180000) {
-            a0->mUnk_24 = 0x80000;
+        if (mUnk_20 >= 0x180000) {
+            mUnk_24 = -0x80000;
+        } else if (mUnk_20 <= -0x180000) {
+            mUnk_24 = 0x80000;
         }
     }
 }

@@ -218,7 +218,8 @@ void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
     a0->mUnk_164 = v15;
 }
 
-s32 func_02050f2c(struct Unk02050bd8_2 *a0) {
+s32 CActorEffectPokemonSkill::func_02050f2c() {
+    struct Unk02050bd8_2 *a0 = (struct Unk02050bd8_2 *) this;
     s32 v3;
     s32 v4;
     s32 v7;

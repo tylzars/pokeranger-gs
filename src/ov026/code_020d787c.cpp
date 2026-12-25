@@ -825,26 +825,26 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d9500(s32 a1, s32 a2, s32 a3) {
 
 extern s32 data_ov026_020e6570[];
 
-void func_ov026_020d9584(CMultiPlayLevelUpScene *a0) {
+void CMultiPlayLevelUpScene::func_ov026_020d9584() {
     s32 v1;
     s32 v4;
 
     for (v1 = 0; v1 < 3; v1++) {
-        if (v1 == a0->mUnk_2434) {
-            func_02016750((struct Unk02016750 *) &a0->mUnk_10, 0, v1 + 0x24,
-                          (void *) (s32) func_0200918c((void *) a0->mUnk_2398, (struct Unk02026704Y *) 0x10000fe,
+        if (v1 == mUnk_2434) {
+            func_02016750((struct Unk02016750 *) &mUnk_10, 0, v1 + 0x24,
+                          (void *) (s32) func_0200918c((void *) this->mUnk_2398, (struct Unk02026704Y *) 0x10000fe,
                                                        data_ov026_020e6570[v1]),
                           0, 0, 5, 0, 0);
-            func_02016900((struct Unk02016900 *) &a0->mUnk_10, 0, v1 + 4);
+            func_02016900((struct Unk02016900 *) &mUnk_10, 0, v1 + 4);
         } else {
-            func_02016750((struct Unk02016750 *) &a0->mUnk_10, 0, v1 + 0x24,
-                          (void *) (s32) func_0200918c((void *) a0->mUnk_2398, (struct Unk02026704Y *) 0x10000fe,
+            func_02016750((struct Unk02016750 *) &mUnk_10, 0, v1 + 0x24,
+                          (void *) (s32) func_0200918c((void *) this->mUnk_2398, (struct Unk02026704Y *) 0x10000fe,
                                                        data_ov026_020e6570[v1]),
                           0, 0, 0xb, 0, 0);
-            func_02016900((struct Unk02016900 *) &a0->mUnk_10, 0, v1 + 7);
+            func_02016900((struct Unk02016900 *) &mUnk_10, 0, v1 + 7);
         }
-        v4 = a0->func_ov026_020d98fc(v1);
-        a0->func_ov026_020d9714(v1, v4, func_ov026_020d99a0((CMultiPlayLevelUpScene *) a0, v1));
+        v4 = func_ov026_020d98fc(v1);
+        func_ov026_020d9714(v1, v4, func_ov026_020d99a0(v1));
     }
 }
 

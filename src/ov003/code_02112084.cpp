@@ -226,18 +226,18 @@ void CSkyShotObject::func_v2(s32 a1) {
     v2->func_v2(a1);
 }
 
-void func_ov003_02112390(CSkyShotObject *a0) {
-    struct Vec3 sp14 = a0->mUnk_1dc;
-    VEC_MultAdd(a0->mUnk_258, &a0->mUnk_278, (const Vec3 *) &sp14, (Vec3 *) &sp14);
-    a0->mUnk_258 += a0->mUnk_274;
+void CSkyShotObject::func_ov003_02112390() {
+    struct Vec3 sp14 = mUnk_1dc;
+    VEC_MultAdd(mUnk_258, &mUnk_278, (const Vec3 *) &sp14, (Vec3 *) &sp14);
+    mUnk_258 += mUnk_274;
     struct Vec3 sp8 = sp14;
-    a0->mUnk_1dc.x = sp8.x;
-    a0->mUnk_1dc.y = sp8.y;
-    a0->mUnk_1dc.z = sp8.z;
-    a0->mUnk_22c = func_ov003_02100968((struct Unkov003_02100394 *) a0->mUnk_1d8, (struct Unk0207178c *) &a0->mUnk_1dc);
-    s32 v3 = (s32) (0xa646e000 / (s64) a0->mUnk_22c);
-    if (a0->mUnk_278.z > 0 && sp14.z < 0) {
-        s32 v5 = a0->mUnk_26c;
+    mUnk_1dc.x = sp8.x;
+    mUnk_1dc.y = sp8.y;
+    mUnk_1dc.z = sp8.z;
+    mUnk_22c = func_ov003_02100968((struct Unkov003_02100394 *) this->mUnk_1d8, (struct Unk0207178c *) &mUnk_1dc);
+    s32 v3 = (s32) (0xa646e000 / (s64) mUnk_22c);
+    if (mUnk_278.z > 0 && sp14.z < 0) {
+        s32 v5 = mUnk_26c;
         s32 v6 = sp14.z - v5;
         if (v6 < 0) {
             v6 = -v6;
@@ -247,26 +247,26 @@ void func_ov003_02112390(CSkyShotObject *a0) {
         }
         s32 v7 = v6 / (v5 >> 0xc);
         v3 = FX_Mul(v3, v7);
-        a0->mUnk_2a4.mUnk_214 = v3;
+        mUnk_2a4.mUnk_214 = v3;
     }
-    a0->mUnk_148.mUnk_18 = v3;
-    a0->mUnk_148.mUnk_1c = v3;
-    s32 v8 = func_ov003_02100998((struct Unkov003_021007a8 *) a0->mUnk_1d8, (struct Unk0207178c *) &sp14);
-    a0->mUnk_130 = 0xc00 - (v8 >> 0xc);
+    mUnk_148.mUnk_18 = v3;
+    mUnk_148.mUnk_1c = v3;
+    s32 v8 = func_ov003_02100998((struct Unkov003_021007a8 *) this->mUnk_1d8, (struct Unk0207178c *) &sp14);
+    mUnk_130 = 0xc00 - (v8 >> 0xc);
     s32 sp4;
     s32 sp0;
-    func_ov003_021007a8((struct Unkov003_021007a8 *) a0->mUnk_1d8, (struct Unk0207178c *) &sp14, (s32 *) &sp4,
+    func_ov003_021007a8((struct Unkov003_021007a8 *) this->mUnk_1d8, (struct Unk0207178c *) &sp14, (s32 *) &sp4,
                         (s32 *) &sp0);
-    a0->func_v9(sp4 << 0xc, sp0 << 0xc);
+    func_v9(sp4 << 0xc, sp0 << 0xc);
     if (v3 >= 0) {
         if (v8 < 0) {
             v8 = -v8;
         }
-        if (v8 <= 0x400000 && ((CSkyActor *) a0)->func_ov003_021127bc(FX_Mul(v3, a0->mUnk_1f4) + 0x20000) != 1) {
+        if (v8 <= 0x400000 && ((CSkyActor *) this)->func_ov003_021127bc(FX_Mul(v3, mUnk_1f4) + 0x20000) != 1) {
             return;
         }
     }
-    a0->func_v7();
+    func_v7();
 }
 
 void func_ov003_0211259c(void) {}
@@ -299,16 +299,16 @@ void CSkyShotObject::func_ov003_02112524() {
     func_ov003_0210d4b4((Unkov003_0210dbccZ *) &v3->mUnk_18, 0, 0, 0x3c, mUnk_25c);
 }
 
-void func_ov003_021125ec(CSkyShotObject *a0) {
+void CSkyShotObject::func_ov003_021125ec() {
     s32 v2;
     CSkyContext *v3;
     s32 sp8;
     s32 sp4;
 
-    if ((a0->mUnk_1e8 & 0x80000000) != 0) {
+    if ((mUnk_1e8 & 0x80000000) != 0) {
         return;
     }
-    struct Vec3 spc = a0->mUnk_1dc;
+    struct Vec3 spc = mUnk_1dc;
     v2 = spc.z;
     v3 = data_ov003_02123148;
     if (v2 <= -0x5000) {
@@ -317,18 +317,18 @@ void func_ov003_021125ec(CSkyShotObject *a0) {
     if (v2 >= 0x5000) {
         return;
     }
-    func_ov003_021007a8((struct Unkov003_021007a8 *) a0->mUnk_1d8, (struct Unk0207178c *) &spc, (s32 *) &sp8,
+    func_ov003_021007a8((struct Unkov003_021007a8 *) this->mUnk_1d8, (struct Unk0207178c *) &spc, (s32 *) &sp8,
                         (s32 *) &sp4);
-    a0->func_v9(sp8 << 0xc, sp4 << 0xc);
+    func_v9(sp8 << 0xc, sp4 << 0xc);
     if ((v3->mUnk_e48 & 0x80) == 0) {
         return;
     }
-    if (((CSkyActor *) a0)->func_ov003_021126e8((CSkyActor *) &v3->mUnk_18) != 1) {
+    if (((CSkyActor *) this)->func_ov003_021126e8((CSkyActor *) &v3->mUnk_18) != 1) {
         return;
     }
-    a0->mUnk_1e8 = (a0->mUnk_1e8 | 0x80000000) & ~2;
-    func_ov003_0210d4b4((Unkov003_0210dbccZ *) &v3->mUnk_18, 0, 0, 0x3c, a0->mUnk_25c);
-    a0->func_v7();
+    mUnk_1e8 = (mUnk_1e8 | 0x80000000) & ~2;
+    func_ov003_0210d4b4((Unkov003_0210dbccZ *) &v3->mUnk_18, 0, 0, 0x3c, mUnk_25c);
+    func_v7();
 }
 
 s32 CSkyActor::func_ov003_021126e8(CSkyActor *a1) {

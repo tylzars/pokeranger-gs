@@ -63,18 +63,18 @@ s32 CWaterActor::func_ov023_020d5a7c(struct Unkov023_020d5a7cY *a1) {
 
 struct Unkov023_020d5b18Z;
 
-s32 func_ov023_020d5b18(CWaterActor *a0, s32 a1) {
+s32 CWaterActor::func_ov023_020d5b18(s32 a1) {
     s32 v1;
     struct Unkov023_020d5b18Z *v2;
 
     v1 = 0;
-    v2 = (Unkov023_020d5b18Z *) (a0->func_v11());
+    v2 = (Unkov023_020d5b18Z *) (func_v11());
     struct Unk020031ac w = *(Unk020031ac *) v2;
-    if (a0->mUnk_1f0 > 0) {
-        if (w.mUnk_04 - a0->mUnk_1e4 > a1 + 0x100000) {
+    if (mUnk_1f0 > 0) {
+        if (w.mUnk_04 - mUnk_1e4 > a1 + 0x100000) {
             v1 = 1;
         }
-    } else if (w.mUnk_04 + a0->mUnk_1e4 < -a1) {
+    } else if (w.mUnk_04 + mUnk_1e4 < -a1) {
         v1 = 1;
     }
     return v1;

@@ -504,8 +504,8 @@ static inline s32 func_ov003_020ef970_inline(CCapturePokemon *a0) {
     return a0->mUnk_20.mUnk_2c;
 }
 
-void func_ov003_020ef970(CCapturePokemon *p0, s32 a1) {
-    CCapturePokemon *a0 = p0;
+void CCapturePokemon::func_ov003_020ef970(s32 a1) {
+    CCapturePokemon *a0 = this;
     Unk020031ac *v2;
     s32 v3;
     s32 v4;
@@ -523,7 +523,7 @@ void func_ov003_020ef970(CCapturePokemon *p0, s32 a1) {
         a0->mUnk_2e10.func_v6();
         if (a0->mUnk_2e10.mUnk_04_0 != 0 &&
             a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov003_020ef970_inline(a0) < 0x60000 &&
-            func_ov003_020f72f4((CCapturePokemon *) p0) == 0) {
+            func_ov003_020f72f4((CCapturePokemon *) this) == 0) {
             v2 = a0->func_v11();
             v3 = v2->mUnk_00;
             v4 = v2->mUnk_04;

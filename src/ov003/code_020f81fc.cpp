@@ -210,20 +210,20 @@ void CCapturePokemon::func_ov003_020f85d8() {
     mUnk_534 = 0;
 }
 
-void func_ov003_020f85e4(CActor *a0, Unkov003_0211e4dc *a1) {
+void CActor::func_ov003_020f85e4(Unkov003_0211e4dc *a1) {
     Unk02010668 *v2;
     s32 v1;
     CActor *v3;
     CActor *v4;
 
     v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc_70 *) a1, 0x18df, 0xff, 0x45);
-    v3 = a0;
+    v3 = this;
     for (v1 = 0; v1 < 2; v1++) {
-        func_02010668(v3, v2, 0);
+        v3->func_02010668(v2, 0);
         v3++;
     }
-    a0->func_v5(1, 0);
-    v4 = a0 + 1;
+    func_v5(1, 0);
+    v4 = this + 1;
     v4->func_v5(2, 0);
 }
 

@@ -970,19 +970,19 @@ void CTutorialObject::func_02064308() {
     mUnk_13c = v3;
 }
 
-void func_0206435c(CTutorialObject *a0, Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4) {
-    CTutorialObject *self = a0;
+void CTutorialObject::func_0206435c(Unkov003_0211e4dc *a1, s32 a2, s32 a3, s32 a4) {
+    CTutorialObject *self = this;
     s32 v1;
 
-    a0->mUnk_298 = a1;
-    a0->mUnk_29c = a2;
-    a0->mUnk_2a0 = a3;
-    a0->mUnk_2a4 = a4;
-    v1 = (s32) func_0200e9cc((void *) a0->mUnk_298, a0->mUnk_29c, a0->mUnk_2a0, a0->mUnk_2a4, 0, 0, 0, 0, 0, 0);
-    func_02010668((void *) a0, (void *) v1, 0);
-    a0->func_v5(1, 1);
+    mUnk_298 = a1;
+    mUnk_29c = a2;
+    mUnk_2a0 = a3;
+    mUnk_2a4 = a4;
+    v1 = (s32) func_0200e9cc((void *) this->mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
+    func_02010668((void *) v1, 0);
+    func_v5(1, 1);
     if (v1 == 0) {
-        a0->mUnk_260 = a0->mUnk_260 | 2;
+        mUnk_260 = mUnk_260 | 2;
     }
 }
 

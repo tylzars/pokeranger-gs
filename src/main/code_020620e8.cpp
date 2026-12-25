@@ -197,8 +197,8 @@ void CMultiPlayMenuScene::func_020624f8(s32 a1) {
     mUnk_239c->func_0202208c(a1);
 }
 
-void func_0206250c(CMultiPlayMenuScene *a0, s32 a1) {
-    a0->mUnk_239c->func_020220ac(a1, 0);
+void CMultiPlayMenuScene::func_0206250c(s32 a1) {
+    mUnk_239c->func_020220ac(a1, 0);
 }
 
 s32 CMultiPlayMenuScene::func_02062524() {

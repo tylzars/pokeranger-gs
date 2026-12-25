@@ -139,11 +139,11 @@ s32 func_ov003_0210a658(CSkyEnemyObject *a0, Unkov003_0210a658Y *a1) {
     return func_ov003_02100998((Unkov003_021007a8 *) a0->mUnk_1d8, (Unk0207178c *) a1);
 }
 
-s32 func_ov003_0210a67c(CSkyActor *a0, Unkov003_0210a67cY *a1) {
-    if ((a0->mUnk_1e8 & 0x100) != 0) {
+s32 CSkyActor::func_ov003_0210a67c(Unkov003_0210a67cY *a1) {
+    if ((mUnk_1e8 & 0x100) != 0) {
         return 0xa646e - a1->mUnk_08;
     }
-    return func_ov003_02100968((Unkov003_02100394 *) a0->mUnk_1d8, (Unk0207178c *) a1);
+    return func_ov003_02100968((Unkov003_02100394 *) this->mUnk_1d8, (Unk0207178c *) a1);
 }
 
 s32 func_ov003_0210a974(...);

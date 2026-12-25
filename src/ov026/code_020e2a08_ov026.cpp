@@ -238,19 +238,19 @@ void CMultiPlaySealInfo::func_ov026_020e3220() {
 
 s32 func_020445fc(...);
 
-void func_ov026_020e3294(CMultiPlaySealInfo *a0) {
+void CMultiPlaySealInfo::func_ov026_020e3294() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     v1 = 0;
-    func_02016704((Unk02016704 *) a0->mUnk_04, 1, v1++, 0, 0x1000115, -1, -1);
+    func_02016704((Unk02016704 *) this->mUnk_04, 1, v1++, 0, 0x1000115, -1, -1);
     for (v2 = 0; v2 < 3; v2++) {
-        func_02016704((Unk02016704 *) a0->mUnk_04, 1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
+        func_02016704((Unk02016704 *) this->mUnk_04, 1, v2 + 0x1d, v1++, 0x1000115, -1, -1);
     }
     v3 = 0;
     for (v4 = 0; v4 < 3; v4++) {
-        func_02016704((Unk02016704 *) a0->mUnk_04, 1, v4 + 1, v3++, 0x1000115, -1, -1);
+        func_02016704((Unk02016704 *) this->mUnk_04, 1, v4 + 1, v3++, 0x1000115, -1, -1);
     }
 }
 

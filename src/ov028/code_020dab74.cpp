@@ -238,15 +238,14 @@ void func_ov028_020db288(s32 *a0) {}
 
 void CDemoSky::func_v2(s32 a1) {}
 
-void func_ov028_020db290(CActor *a0) {
+void CActor::func_ov028_020db290() {
     func_02010668(
-        (void *) a0,
         (void *) func_0200e724((Unk0200e724Z *) (*(Unkov028_020dd700 *) &data_ov028_020dd700).mUnk_00->mUnk_17c, 0x257c,
                                -1, 5, 0, 0, 0, 0, 0, 0),
         0);
-    a0->func_v6();
-    a0->func_v5(1, 0);
-    a0->func_v9(0x80000, 0x60000);
+    func_v6();
+    func_v5(1, 0);
+    func_v9(0x80000, 0x60000);
 }
 
 void CDemoSky::func_v3() {

@@ -197,7 +197,7 @@ static inline s32 m3a60(s32 a, s32 b) {
     return FX_Mul(a, b);
 }
 
-void func_ov023_020d3a60(CWaterEnemyObject *a0) {
+void CWaterEnemyObject::func_ov023_020d3a60() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -216,27 +216,27 @@ void func_ov023_020d3a60(CWaterEnemyObject *a0) {
     s32 v16;
     struct Unkov023_020d3a60Y sp0;
 
-    v1 = a0->mUnk_200 + 1;
-    a0->mUnk_200 = v1;
-    v2 = a0->mUnk_1f4;
+    v1 = mUnk_200 + 1;
+    mUnk_200 = v1;
+    v2 = mUnk_1f4;
     if (v1 >= v2) {
-        a0->mUnk_200 = v2;
-        a0->mUnk_1d4 = 1;
+        mUnk_200 = v2;
+        mUnk_1d4 = 1;
     }
-    v3 = (u16) ((a0->mUnk_200 << 0xf) / a0->mUnk_1f4) >> 4 << 1;
+    v3 = (u16) ((mUnk_200 << 0xf) / mUnk_1f4) >> 4 << 1;
     v4 = FX_SinCosTable_[v3 + 1];
-    v5 = a0->mUnk_714;
+    v5 = mUnk_714;
     v6 = FX_SinCosTable_[v3];
-    v7 = a0->mUnk_718;
+    v7 = mUnk_718;
     v8 = FX_Mul(v4, v5);
     v9 = FX_Mul(v6, v7);
-    v10 = FX_Atan2Idx(a0->mUnk_210 - a0->mUnk_204.mUnk_04, a0->mUnk_20c - a0->mUnk_204.mUnk_00) >> 4 << 1;
+    v10 = FX_Atan2Idx(mUnk_210 - mUnk_204.mUnk_04, mUnk_20c - mUnk_204.mUnk_00) >> 4 << 1;
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v14 = a0->mUnk_204.mUnk_00;
-    v15 = a0->mUnk_204.mUnk_04;
+    v14 = mUnk_204.mUnk_00;
+    v15 = mUnk_204.mUnk_04;
     v14 += (m3a60(sp0.mUnk_00, v8) + m3a60(sp0.mUnk_08, v9));
     v15 += (m3a60(sp0.mUnk_04, v8) + m3a60(sp0.mUnk_0c, v9));
-    s3a60(a0, v14, v15);
+    s3a60(this, v14, v15);
 }
 
 static inline s32 func_ov023_020d37d4_inline2(s32 a, s32 b) {

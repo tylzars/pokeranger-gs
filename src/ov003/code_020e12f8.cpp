@@ -196,7 +196,8 @@ s32 func_ov003_020e13e4(Unkov003_020e13e4_2 *a0) {
     return v1;
 }
 
-s32 func_ov003_020e16d0(Unkov003_020dd790 *a0) {
+s32 CCapturePlayer::func_ov003_020e16d0() {
+    struct Unkov003_020dd790 *a0 = (struct Unkov003_020dd790 *) this;
     struct Unk02012f04B *v1 = data_ov003_0211e22c;
     struct Unkov003_0211df3c *v2 = data_ov003_0211e234;
 
@@ -211,8 +212,8 @@ s32 func_ov003_020e16d0(Unkov003_020dd790 *a0) {
     struct Unk02012f04 it;
     struct Unkov003_020e13e4Z *p;
 
-    func_02012f04((Unk02012f04_2 *) &it, (CActorManage *) v1);
-    while ((p = (Unkov003_020e13e4Z *) (void *) func_02012f54((Unk02012f04_2 *) &it)) != NULL) {
+    func_02012f04((struct Unk02012f04_2 *) &it, (CActorManage *) v1);
+    while ((p = (struct Unkov003_020e13e4Z *) (void *) func_02012f54((struct Unk02012f04_2 *) &it)) != NULL) {
         if (p->func_ov003_020e16d0_inline() && p->mUnk_1e0 != 0) {
             struct Unkov003_020e16d0V pos = p->mUnk_1d4;
             struct Unk020031ac b = pos;

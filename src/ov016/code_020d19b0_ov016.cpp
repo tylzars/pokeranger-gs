@@ -70,13 +70,12 @@ struct Unkov016_020d19e0X {
     s32 mUnk_00[9];
 };
 
-void func_ov016_020d19e0(CFieldMenuScene *a0) {
+void CFieldMenuScene::func_ov016_020d19e0() {
     struct Unkov016_020d19e0Y sp28 = {7, 15, 127, 31, 7, 63, 127, 63, 7, 95, 127, 95, 7, 127, 127, 127, 78, 164};
     struct Unkov016_020d19e0X sp4 = {0, 1, 1, 1, 1, 1, 1, 1, 2};
 
-    func_0201734c((Unk02016c84Y *) &a0->mUnk_14, 0, 0xa, sp28.mUnk_00[a0->mUnk_2508][0],
-                  sp28.mUnk_00[a0->mUnk_2508][1]);
-    func_02016c84((Unk02016c84Y *) &a0->mUnk_14, 0, 0xa, sp4.mUnk_00[a0->mUnk_2508]);
+    func_0201734c((Unk02016c84Y *) &mUnk_14, 0, 0xa, sp28.mUnk_00[mUnk_2508][0], sp28.mUnk_00[mUnk_2508][1]);
+    func_02016c84((Unk02016c84Y *) &mUnk_14, 0, 0xa, sp4.mUnk_00[mUnk_2508]);
 }
 
 CFieldMenuSuspendScene::CFieldMenuSuspendScene() {

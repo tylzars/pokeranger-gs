@@ -149,15 +149,15 @@ s32 func_ov003_020dbd2c(Unkov003_020dbd2cW *a0) {
     return 0;
 }
 
-void func_ov003_020dbfcc(CCapturePichuSupport *a0) {
+void CCapturePichuSupport::func_ov003_020dbfcc() {
     for (s32 i = 0; i < 4; i++) {
-        a0->mUnk_3d0[i].mUnk_74 = -0x100000;
-        a0->mUnk_3d0[i].mUnk_78 = 0xf0000;
-        a0->mUnk_3d0[i].mUnk_7c = 1;
-        if (a0->mUnk_3d0[i].mUnk_0f != 0) {
-            s32 n = a0->mUnk_3d0[i].mUnk_18c;
+        mUnk_3d0[i].mUnk_74 = -0x100000;
+        mUnk_3d0[i].mUnk_78 = 0xf0000;
+        mUnk_3d0[i].mUnk_7c = 1;
+        if (mUnk_3d0[i].mUnk_0f != 0) {
+            s32 n = mUnk_3d0[i].mUnk_18c;
             for (s32 j = 0; j < n; j++) {
-                UnkStruct_02053858 *v8 = j < a0->mUnk_3d0[i].mUnk_18c ? &a0->mUnk_3d0[i].mUnk_198[j] : 0;
+                UnkStruct_02053858 *v8 = j < mUnk_3d0[i].mUnk_18c ? &mUnk_3d0[i].mUnk_198[j] : 0;
                 s32 v7 = 0;
                 s32 v9 = v8->mUnk_1e6;
                 if (v9 != 0 && v9 != 4) {
@@ -167,7 +167,7 @@ void func_ov003_020dbfcc(CCapturePichuSupport *a0) {
                     v8->func_v23(0);
                 }
             }
-            func_02054620((Unk02054620 *) &a0->mUnk_3d0[i]);
+            func_02054620((Unk02054620 *) &mUnk_3d0[i]);
         }
     }
 }
