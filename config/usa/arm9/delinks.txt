@@ -498,6 +498,51 @@ libs/NitroSDK/os/src/asm_02067870.s:
     .text       start:0x020793d0 end:0x020793dc
 
 // provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_020793dc.c:
+    complete
+    .text       start:0x020793dc end:0x02079788
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_020797b0.c:
+    complete
+    .text       start:0x020797b0 end:0x02079888
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/mi_memory.c:
+    complete
+    .text       start:0x02079bd0 end:0x02079c2c
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_02079c48.c:
+    complete
+    .text       start:0x02079c48 end:0x02079d24
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/cpu_copy_fill.s:
+    complete
+    .text       start:0x02079d24 end:0x02079d64
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_02079d64.c:
+    complete
+    .text       start:0x02079d64 end:0x02079fa0
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/atomic_word_exchange.s:
+    complete
+    .text       start:0x02079fa0 end:0x02079fa8
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_0207a20c.c:
+    complete
+    .text       start:0x0207a20c end:0x0207a280
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_0207a6dc.c:
+    complete
+    .text       start:0x0207a6dc end:0x0207a6f4
+
+// provisional: file name and boundaries
 libs/NitroSDK/pxi/src/code_0207b834.c:
     complete
     .text       start:0x0207b834 end:0x0207bba0
