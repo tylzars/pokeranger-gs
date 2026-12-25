@@ -28,7 +28,6 @@ void func_ov004_022890c0(void) {
     ApWorkCopy *v1;
     struct Unkov004_02297a30 *v2;
     s32 v3;
-    s32 v4;
     s32 v5;
     s32 v7;
     OamEntry *v8;
@@ -51,12 +50,10 @@ void func_ov004_022890c0(void) {
     v3 = data_ov004_022f1a2c.mUnk_04 * 0x37;
     func_ov004_0228f758(2, 0x55, 0xf1, 0x41, v3 / 0x91);
     data_ov004_022f1a2c.mUnk_08->mUnk_14 = func_ov004_02296bfc(0, 1);
-    v4 = 0;
     v5 = 0;
-    do {
+    for (s32 v4 = 0; v4 < 7; v4++) {
         (&data_ov004_022f1a2c.mUnk_08->mUnk_18)[v4] = func_ov004_022964e0(v5, 0x29);
-        v4++;
-    } while (v4 < 7);
+    }
     v7 = v1->mEntry.mSetType;
     switch (v7) {
         case 1:

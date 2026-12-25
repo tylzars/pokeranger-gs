@@ -327,20 +327,17 @@ void CMultiPlayTradeScene::func_ov026_020e3ffc() {
 }
 
 void CMultiPlayTradeScene::func_ov026_020e4104() {
-    s32 v1;
     s32 v2;
     s32 v4;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 8; v1++) {
         v2 = v1 % 2 * 0x70 + 0x10;
         v4 = v1 / 2 + 1;
         mUnk_2508[v1].mUnk_00 = v2;
         mUnk_2508[v1].mUnk_04 = v4 * 0x18;
         mUnk_2508[v1].mUnk_08 = 0x70;
         mUnk_2508[v1].mUnk_0c = 0x18;
-        v1++;
-    } while (v1 < 8);
+    }
 }
 
 void CMultiPlayTradeScene::func_ov026_020e4168() {

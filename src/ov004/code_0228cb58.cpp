@@ -77,11 +77,9 @@ void func_ov004_0228cd14(void) {
     s32 v4;
     s32 v3;
     s32 v2;
-    s32 v1;
 
-    v1 = 0;
     v2 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 3; v1++) {
         v3 = GetApEntrySetType(v1);
         if (v3 == 0xff) {
             v3 = 3;
@@ -96,8 +94,7 @@ void func_ov004_0228cd14(void) {
         func_ov004_02296274(data_ov004_022f1a4c.mUnk_04->mUnk_04[v1], -1, data_ov004_022afbda[v1].mUnk_00,
                             data_ov004_022afbda[v1].mUnk_02);
         func_ov004_02296364(data_ov004_022f1a4c.mUnk_04->mUnk_04[v1], -1, 3);
-        v1++;
-    } while (v1 < 3);
+    }
 }
 
 void func_ov004_0228ce1c(void) {

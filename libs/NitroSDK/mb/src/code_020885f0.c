@@ -28,14 +28,12 @@ s32 MBi_CommParentSendBlock(void) {
     if (mbc->mEntryCount == 0) {
         return 21;
     }
-    i = 0;
-    do {
+    for (i = 0; i < 16; i++) {
         mbc->mCurFileid = (mbc->mCurFileid + 1) % 16;
         if (mbc->mUnk_1788[mbc->mCurFileid].mUnk_5ca != 0 && mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c4 != 0) {
             break;
         }
-        i++;
-    } while (i < 16);
+    }
     if (i == 16) {
         return 21;
     }

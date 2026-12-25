@@ -36,15 +36,13 @@ s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
 s32 UnkStruct_020287f4::func_02024bb0(s32 a1, s32 a2) {
     UnkStruct_020287f4 *t = (UnkStruct_020287f4 *) this;
     s32 v1;
-    s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
 
     v1 = -1;
-    v2 = 0;
-    do {
+    for (s32 v2 = 0; v2 < 0x20; v2++) {
         if (t->mUnk_00[v2] == 0) {
             v3 = (s32) t->func_02024ca4(a1, a2);
             t->mUnk_00[v2] = (CEnvEffectBase *) v3;
@@ -66,8 +64,7 @@ s32 UnkStruct_020287f4::func_02024bb0(s32 a1, s32 a2) {
             }
             break;
         }
-        v2++;
-    } while (v2 < 0x20);
+    }
     return v1;
 }
 

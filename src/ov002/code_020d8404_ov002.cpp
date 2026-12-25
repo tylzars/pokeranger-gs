@@ -510,16 +510,13 @@ struct UnkStruct_020ea39c *CFieldContext::func_v13(s32 a1) {
 }
 
 void CFieldActor::func_v7() {
-    s32 v1;
     CActorEffect *v2;
 
-    v1 = 0;
     mUnk_04_0 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 4; v1++) {
         v2 = (CActorEffect *) mUnk_5b0[v1];
         if (v2) {
             v2->func_v23(0);
         }
-        v1++;
-    } while (v1 < 4);
+    }
 }

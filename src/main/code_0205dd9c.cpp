@@ -57,13 +57,10 @@ s32 Unk020bd32c::func_0205de10(s32 a1) {
 }
 
 void Unk020bd32c::func_0205dec4() {
-    s32 v1;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 7; v1++) {
         ((struct Unk020bd320A *) ((s32) data_020bd320.mUnk_0c + (data_020bd320.mUnk_10 << 2)))->mUnk_18bc[v1] = 0xff;
-        v1++;
-    } while (v1 < 7);
+    }
     ((struct Unk020bd320A *) ((s32) data_020bd320.mUnk_0c + (data_020bd320.mUnk_10 << 2)))->mUnk_18c3 = 0;
 }
 

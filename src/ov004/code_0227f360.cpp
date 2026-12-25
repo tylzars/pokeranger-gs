@@ -69,12 +69,10 @@ void func_ov004_0227f5dc(int a0) {
 
     v1 = 0;
     v2 = 0;
-    v3 = 0;
     gEditKeyboard->mPage = a0;
-    do {
+    for (v3 = 0; v3 < 4; v3++) {
         func_ov004_0227f360(a0, v3, data_ov004_022af564[v3 * 0xc].mUnk_02);
-        v3++;
-    } while (v3 < 4);
+    }
     if (a0 == 2) {
         v1 = 1;
     } else if (a0 == 1) {

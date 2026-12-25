@@ -245,9 +245,8 @@ s32 CCaptureToFieldSceneP::func_v2() {
     v1 = (struct Unk02061c38Z *) (&data_020b797c);
     v2 = (struct Unk02061c38W *) (&data_020bd32c);
     if (v1->mUnk_15c != 4) {
-        v3 = 6;
         v4 = v1->mUnk_14c;
-        do {
+        for (v3 = 6; v3 >= 0; v3--) {
             switch (v4) {
                 case 1:
                     v5 = 1;
@@ -263,8 +262,7 @@ s32 CCaptureToFieldSceneP::func_v2() {
                     break;
             }
             func_0205c90c(v2, v3, v5);
-            v3--;
-        } while (v3 >= 0);
+        }
         func_0205d3ac(v2, 0);
         v6 = (struct Unk02061c38W *) (&data_020bd32c);
         v6->mUnk_00->mUnk_3e[v6->mUnk_04].mUnk_00 = 0;

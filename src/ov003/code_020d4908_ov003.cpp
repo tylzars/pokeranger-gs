@@ -95,16 +95,13 @@ void func_ov003_020d4908(struct Unk0205b1f8 *a0, s32 a1) {
 typedef s32 (*FN)(...);
 
 void func_ov003_020d4cd4(struct Unk0205b1f8 *a0) {
-    s32 v2;
 
     if (a0->mUnk_00 <= 1) {
         return;
     }
-    v2 = 0;
-    do {
+    for (s32 v2 = 0; v2 < 3; v2++) {
         ((UnkStruct_0205aec4 *) (((s32) a0 + v2 * 0x5d4)))->func_0205b16c();
-        v2++;
-    } while (v2 < 3);
+    }
     a0->mUnk_1000.mUnk_17c.func_v3();
     a0->mUnk_1000.mUnk_350.func_v3();
 }

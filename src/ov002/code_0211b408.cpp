@@ -119,16 +119,13 @@ s32 func_ov002_0211b590(void) {
 
 s32 func_ov002_0211b618(void) {
     s32 v1;
-    s32 v2;
 
     v1 = 0;
-    v2 = 0;
-    do {
+    for (s32 v2 = 0; v2 < 0x3c; v2++) {
         if (data_020bd32c.func_0205c3ec(v2, 0) == 6) {
             v1++;
         }
-        v2++;
-    } while (v2 < 0x3c);
+    }
     if (v1 == 0x3b) {
         return 2;
     }

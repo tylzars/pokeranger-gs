@@ -129,13 +129,11 @@ void func_ov003_020d7698(Unkov003_020d7698 *a0, s32 a1) {
                 }
                 return;
             }
-            v6 = 0;
-            do {
+            for (v6 = 0; v6 < 7; v6++) {
                 ((Unk0201a5f8 * (*) (...))
                      func_0201734c)(a0->mUnk_08, 1, v3->mUnk_00[v6], a0->mUnk_250c[v6],
                                     func_020174a8((Unk02016c84Y *) a0->mUnk_08, 1, v3->mUnk_00[v6]));
-                v6++;
-            } while (v6 < 7);
+            }
             v1->mUnk_04 = 2;
             break;
         case 2:

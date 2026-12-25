@@ -148,7 +148,6 @@ struct Unkov002_020f6bd8Y {
 
 void CFieldActor::func_v4() {
     s32 v1;
-    s32 v5;
 
     CActor::func_v4();
     mUnk_04_1 = 1;
@@ -172,13 +171,11 @@ void CFieldActor::func_v4() {
         mUnk_5e0.mUnk_13c = 0x10;
         mUnk_5e0.mUnk_148.mUnk_8a = 1;
     }
-    v5 = 0;
     mUnk_7dc = mUnk_7dc | 8;
-    do {
+    for (s32 v5 = 0; v5 < 4; v5++) {
         mUnk_5b0[v5] = 0;
         mUnk_5c0[v5] = -1;
-        v5++;
-    } while (v5 < 4);
+    }
     mUnk_7bc = 0;
     mUnk_7be = 0;
     mUnk_7bf = 0;

@@ -16,16 +16,14 @@ u16 WcmGetNextScanChannel(u16 channel) {
     s32 candidate;
     u32 option;
 
-    offset = 0;
     candidate = channel;
     option = gWcmWork->mOption;
-    do {
+    for (offset = 0; offset < 13; offset++) {
         if (option & (1 << (candidate % 13 + 1))) {
             break;
         }
         candidate++;
-        offset++;
-    } while (offset < 13);
+    }
     return (channel + offset) % 13 + 1;
 }
 

@@ -59,7 +59,6 @@ s32 func_ov002_02106860(...);
 #include "ov002/code_020e18b4.h"
 void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     struct Unkov002_020e2cd0W *a1 = (struct Unkov002_020e2cd0W *) param_1;
-    s32 v1;
     struct Unkov002_020e2cd0Z *v2;
     Unk020bd32c *v3;
     s32 v4;
@@ -73,12 +72,10 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     s32 v17;
     s32 v18;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 0x10; v1++) {
         mUnk_48[v1] = -1;
         mUnk_88[v1] = 0;
-        v1++;
-    } while (v1 < 0x10);
+    }
     func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
     func_0200e978((struct Unk0200e724Z *) a1->mUnk_1ea4);
     func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);

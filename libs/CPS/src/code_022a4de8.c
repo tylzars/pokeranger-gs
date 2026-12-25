@@ -26,8 +26,7 @@ s32 func_ov004_022a4e1c(u8 *a0, u32 *a1) {
     u8 *b0;
 
     v1 = 0;
-    v3 = 0;
-    do {
+    for (v3 = 0; v3 < 4; v3++) {
         v1 <<= 8;
         v2 = func_ov004_022a4de8(a0, &b0);
         if (a0 == b0) {
@@ -38,8 +37,7 @@ s32 func_ov004_022a4e1c(u8 *a0, u32 *a1) {
             return FALSE;
         }
         v1 |= v2;
-        v3++;
-    } while (v3 < 4);
+    }
     *a1 = v1;
     return TRUE;
 }

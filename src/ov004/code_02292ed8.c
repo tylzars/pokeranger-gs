@@ -271,10 +271,9 @@ void func_ov004_02293344(void) {
     u16 v2;
     s32 v3;
 
-    v1 = 1;
     v2 = 0;
     v3 = 1;
-    do {
+    for (v1 = 1; v1 < 0x10; v1++) {
         if ((data_ov004_022f1aa0->mUnk_0a & (v3 << v1)) != 0) {
             if (((s32(*)(u16, s32)) MB_CommResponseRequest)(v1, 3) == 0) {
                 func_ov004_02293344_inline(v1);
@@ -283,8 +282,7 @@ void func_ov004_02293344(void) {
                 v2 |= v3 << v1;
             }
         }
-        v1++;
-    } while (v1 < 0x10);
+    }
     if (v2 == 0) {
         ((void (*)(s32)) SetMultiBootParentState)(7);
         return;

@@ -311,10 +311,9 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6cf8(s32 *a1, s32 a2) {
     func_ov027_020e3e24(v2);
     func_ov027_020e3ff8(v2, 0x77);
     v7 = 0;
-    v8 = 0;
     v9 = 9;
     v10 = 1;
-    do {
+    for (v8 = 0; v8 < 3; v8++) {
         v11 = v1[v8];
         v12 = b4.mUnk_00[v8];
         func_ov027_020e3eb8(v12, 0xd);
@@ -334,8 +333,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6cf8(s32 *a1, s32 a2) {
             func_ov027_020e3de0(v12, 1, v8 + 0xda, 0);
             func_ov027_020e3e24(v12);
         }
-        v8++;
-    } while (v8 < 3);
+    }
 }
 
 void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
@@ -371,8 +369,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
     func_ov027_020e3f00(v1, 9, 0xa);
     func_ov027_020e3e24(v1);
     v6 = 1;
-    v7 = 0;
-    do {
+    for (v7 = 0; v7 < 3; v7++) {
         v9 = (&b0)->mUnk_00[v7];
         v10 = func_ov027_020e3bec((struct Unkov027_020e3becZ *) v9);
         if (v10 >= 0x7b && v10 <= 0x81) {
@@ -385,8 +382,7 @@ void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
             }
         }
         func_ov027_020e3e24(v9);
-        v7++;
-    } while (v7 < 3);
+    }
     v11 = b0.mUnk_04;
     v12 = b0.mUnk_08;
     func_ov027_020e3eb8(b0.mUnk_00[0], 4);

@@ -19,12 +19,10 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MBDownloadFileInfo *info) 
     if (info == 0) {
         return FALSE;
     }
-    j = 0;
-    do {
+    for (j = 0; j < 3; j++) {
         table->mRangeOffsets[j] = sum;
         sum += info->mSeg[j].mSize;
-        j++;
-    } while (j < 3);
+    }
     h[0] = 0;
     i = 0;
     do {

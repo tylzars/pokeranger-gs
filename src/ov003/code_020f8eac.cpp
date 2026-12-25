@@ -125,11 +125,10 @@ void func_ov003_020f8eac(Unkov003_020f8eacT_2 *a0) {
     v10 = &a0->mUnk_210;
     ((COBJText *) v10)->func_v2(3);
     func_02008e30((Unk02008e30 *) &data_020aa714, 1, 0, 0xf, 0x1000117);
-    v11 = 0;
     v12 = 0x50;
     v13 = 0x10c;
     v14 = 0x60;
-    do {
+    for (v11 = 0; v11 < 3; v11++) {
         func_02006de4((void *) &a0->mUnk_210, v11, 0, (v12 << 3) + 0x7000000, 0x1c, 2, 0x10, v14, v13, -1, 2, 0xf,
                       0x1000115, 0, 0);
         v12 += a0->mUnk_21c->mUnk_0c[v11].mUnk_00;
@@ -138,8 +137,7 @@ void func_ov003_020f8eac(Unkov003_020f8eacT_2 *a0) {
         v13 += v15->mUnk_30 * v15->mUnk_34;
         ((COBJText *) v16)->func_v7(v11, 0);
         v14 += 0x10;
-        v11++;
-    } while (v11 < 3);
+    }
     a0->mUnk_258 = 0;
     a0->mUnk_259 = 0;
     a0->mUnk_25a = 0;

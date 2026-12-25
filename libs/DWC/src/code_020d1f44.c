@@ -23,12 +23,10 @@ void func_ov027_020d1f60(void) {
     if (func_ov027_020d503c(func_ov027_020d52f0()) == 0) {
         return;
     }
-    v1 = 0;
     v2 = 0;
-    do {
+    for (v1 = 0; v1 < 0x10; v1++) {
         data_ov027_020eaca0->mUnk_3bd[v1] = v2;
-        v1++;
-    } while (v1 < 0x10);
+    }
     func_ov027_020d11fc();
     func_ov027_020d1f44(func_ov027_020d1fb4, 0);
 }

@@ -126,10 +126,9 @@ void func_02001b34(void) {
     }
     v4 = func_0207f5bc();
     v3 = 0;
-    v5 = 0;
     v6 = v1 + 0x18 + (v2 << 4);
     v7 = v1 + 0x42;
-    do {
+    for (v5 = 0; v5 < 4; v5++) {
         v9 = v4 - v5;
         if (v9 < 0) {
             v9 += 9;
@@ -142,8 +141,7 @@ void func_02001b34(void) {
             ((Unk02001798A *) v6)->mUnk_02 = ((TPData *) sp0)->y;
             v6 += 4;
         }
-        v5++;
-    } while (v5 < 4);
+    }
     ((struct Unk02001798 *) v1)->mUnk_38[v2] = v3;
     ((struct Unk02001798 *) v1)->mUnk_8c = 1;
 }

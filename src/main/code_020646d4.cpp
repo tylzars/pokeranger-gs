@@ -469,15 +469,12 @@ s32 func_02064ec4(struct Unk02064640 *a0) {
 }
 
 Unk02064f0cZ::Unk02064f0cZ() {
-    u32 v1;
 
     mUnk_00[0] = -1;
     mUnk_04 = -1;
-    v1 = 0;
-    do {
+    for (u32 v1 = 0; v1 < 9; v1++) {
         mUnk_08[v1] = -1;
-        v1++;
-    } while (v1 < 9);
+    }
     mUnk_2c = 0;
     mUnk_30 = 0;
 }

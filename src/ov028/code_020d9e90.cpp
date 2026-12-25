@@ -256,7 +256,6 @@ extern const s32 data_ov028_020dc948[];
 
 s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
     s32 v1;
-    u32 v2;
     s32 v3;
     u32 v4;
     s32 v5;
@@ -267,13 +266,11 @@ s32 func_ov028_020da564(Unkov028_020da564Z *a0) {
     if (v1 != 0) {
         return v1;
     }
-    v2 = 0;
     a0->mUnk_00 = a0->mUnk_00 | 5;
     v3 = (*(s32 *) &data_ov028_020dd700);
-    do {
+    for (u32 v2 = 0; v2 < 2; v2++) {
         func_0200e724((Unk0200e724Z *) (v3 + 0x17c), data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
-        v2++;
-    } while (v2 < 2);
+    }
     ((CActor *) a0->mUnk_19c8)->func_ov028_020db290();
     for (v4 = 0; v4 < 2; v4++) {
         ((CDemoTextureDataManage *) (&((CDemoContext *) v3)->mUnk_1b4))->func_ov028_020d57d8(data_ov028_020dc938[v4]);

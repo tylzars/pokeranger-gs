@@ -502,9 +502,8 @@ s32 CCommuCaptureContext::func_ov003_020ff4b8() {
     v4 = 0;
     v5 = 1 << v3;
     v6 = 0;
-    v7 = 0;
     v8 = v9->mUnk_00;
-    do {
+    for (v7 = 0; v7 < 4; v7++) {
         if (v7 != v3) {
             v10 = v2;
             if (v10->vfunc_48(v7) != 0 && data_020b874c.mUnk_d8[v7] == data_020b874c.mUnk_d8[v3]) {
@@ -515,8 +514,7 @@ s32 CCommuCaptureContext::func_ov003_020ff4b8() {
                 }
             }
         }
-        v7++;
-    } while (v7 < 4);
+    }
     a0->mUnk_2f = v5;
     if (v6 > 0) {
         a0->mUnk_220 = a0->mUnk_220 | v4;

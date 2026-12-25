@@ -55,7 +55,6 @@ struct Unkov003_020ebd18U {
 
 void func_ov003_020ebd18(struct Unkov003_020ebd18U *a0, s32 a1) {
     s32 v1;
-    s32 v3;
     CActor *v4;
     struct Unkov003_020ebd18V *v5;
     s32 v6;
@@ -72,12 +71,10 @@ void func_ov003_020ebd18(struct Unkov003_020ebd18U *a0, s32 a1) {
     for (v1 = 0; v1 < a0->mUnk_ed5; v1++) {
         func_ov003_020ea56c((struct Unkov003_020ea56cV *) (a0->mUnk_ec8 + v1 * 0x500), a1);
     }
-    v3 = 0;
-    do {
+    for (s32 v3 = 0; v3 < 8; v3++) {
         v4 = &a0->mUnk_14[v3];
         v4->func_v2(a1);
-        v3++;
-    } while (v3 < 8);
+    }
     v5 = a0->mUnk_ed0;
     if (!v5) {
         return;

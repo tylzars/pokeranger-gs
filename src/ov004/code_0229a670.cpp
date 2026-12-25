@@ -658,8 +658,7 @@ void func_ov004_0229a670(void *a0) {
             for (;;) {
                 b0[0] = 0;
                 b0[1] = 0;
-                b2 = 0;
-                do {
+                for (b2 = 0; b2 < 0x400; b2++) {
                     if (func_ov004_0229a1f4(v15, v1, &data_ov004_022f2574[b2], 1, 0) < 0) {
                         goto end;
                     }
@@ -683,8 +682,7 @@ void func_ov004_0229a670(void *a0) {
                         }
                         break;
                     }
-                    b2++;
-                } while (b2 < 0x400);
+                }
                 if (b2 == 0x400) {
                     v8 = 7;
                     goto end;

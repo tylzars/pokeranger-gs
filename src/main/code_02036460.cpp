@@ -423,34 +423,28 @@ CEnvEffMassEmitter::~CEnvEffMassEmitter() {
 }
 
 void CEnvEffMassEmitter::func_v6() {
-    s32 v1;
 
     CEnvEffectBase::func_v6();
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 4; v1++) {
         mUnk_104[v1] = 0;
         mUnk_114[v1] = 0;
-        v1++;
-    } while (v1 < 4);
+    }
     mUnk_14 = 1;
     mUnk_9e = 0x1f;
 }
 
 void CEnvEffMassEmitter::func_02036c80() {
-    s32 v1;
     s32 v2;
     s32 v3;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 4; v1++) {
         v2 = (int) (func_020010ec(mUnk_3dc[v1] * 0xa4, 4));
         mUnk_41c = (struct Unk02037244X *) v2;
         (&mUnk_438)[v1] = (struct Unk02037244X *) v2;
         v3 = (int) (func_020010ec(mUnk_3dc[v1] << 7, 4));
         mUnk_418 = (struct Unk020398bcC *) v3;
         (&mUnk_428)[v1] = mUnk_418;
-        v1++;
-    } while (v1 < 4);
+    }
     mUnk_418 = mUnk_428;
     mUnk_41c = mUnk_438;
     mUnk_58 = mUnk_174;
@@ -502,13 +496,11 @@ void CEnvEffMassEmitter::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffMassEmitter::func_v9() {
-    s32 v1;
     void *v2;
     void *v3;
 
     CEnvEffectBase::func_v9();
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 4; v1++) {
         v2 = (&mUnk_438)[v1];
         if (v2 != 0) {
             func_0200119c(v2);
@@ -520,8 +512,7 @@ void CEnvEffMassEmitter::func_v9() {
             (&mUnk_428)[v1] = 0;
         }
         mUnk_3dc[v1] = 0;
-        v1++;
-    } while (v1 < 4);
+    }
 }
 
 void CEnvEffMassEmitter::func_v8(u32 a1) {

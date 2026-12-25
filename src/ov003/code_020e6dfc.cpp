@@ -33,17 +33,15 @@ s32 CCaptureDeltaChargePoint::func_v2(s32 a1, Unk020291bcB *a2) {
 void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
     s32 v4;
     s32 v5;
-    s32 v3;
     s32 v2;
 
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
     reg_G3_POLYGON_ATTR = 0x1f1f00c0;
     v2 = mUnk_1c >> 4 << 1;
     G3_RotZ(FX_SinCosTable_[v2], FX_SinCosTable_[v2 + 1]);
-    v3 = 0;
     v4 = SIN_OF_ANGLE(0x5300);
     v5 = COS_OF_ANGLE(0x5300);
-    do {
+    for (s32 v3 = 0; v3 < 3; v3++) {
         G3_Begin(0);
         reg_G3_COLOR = 0x7fff;
         reg_G3_VTX_16 = 0;
@@ -53,8 +51,7 @@ void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
         reg_G3_VTX_XY = -0x5ffe8;
         G3_End();
         G3_RotZ(v4, v5);
-        v3++;
-    } while (v3 < 3);
+    }
     G3_PopMtx(0);
     if (!a1) {
         return;

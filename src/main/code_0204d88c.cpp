@@ -327,16 +327,13 @@ s32 CCommuFieldUpperNormal::func_0204df20() {
 }
 
 void CCommuFieldUpperNormal::func_0204df28() {
-    s32 v1;
     s32 v3;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 9; v1++) {
         mUnk_70[v1].mUnk_00 = 0;
         mUnk_70[v1].mUnk_02 = 0;
         mUnk_70[v1].mUnk_04 = -1;
-        v1++;
-    } while (v1 < 9);
+    }
     mUnk_d8 = 0;
     for (v3 = 0; v3 < 8; v3++) {
         mUnk_a6[v3].mUnk_00 = 0;

@@ -140,7 +140,6 @@ s32 func_ov004_0229457c(s32 a0) {
     u16 v2;
     s16 v3;
     struct Unkov004_02274d3cTF *v4;
-    s16 v5;
     u16 v6;
 
     v1 = 0;
@@ -155,10 +154,9 @@ s32 func_ov004_0229457c(s32 a0) {
         return v1;
     }
     v4 = gWhPrintFunction.mUnk_04;
-    v5 = 0;
     v4->mUnk_58 = v4->mUnk_58 * 0x10dcd + 0x3039;
     v6 = v2 * (gWhPrintFunction.mUnk_04->mUnk_58 & 0xff) >> 8;
-    do {
+    for (s16 v5 = 0; v5 < 0x10; v5++) {
         if ((a0 & 1) != 0) {
             if (v6 == 0) {
                 return (s16) (v5 + 1);
@@ -166,8 +164,7 @@ s32 func_ov004_0229457c(s32 a0) {
             v6--;
         }
         a0 = (u16) (a0 >> 1);
-        v5++;
-    } while (v5 < 0x10);
+    }
     return 0;
 }
 

@@ -311,15 +311,12 @@ void func_020050b8(struct Unk02004304 *a0) {
 }
 
 s32 func_020050fc(struct Unk02004304 *a0) {
-    s32 v1;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 8; v1++) {
         if ((s8) a0->mUnk_3c[v1] != data_020a1f10[v1]) {
             return 0;
         }
-        v1++;
-    } while (v1 < 8);
+    }
     return 1;
 }
 

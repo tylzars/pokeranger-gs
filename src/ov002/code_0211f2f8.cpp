@@ -370,16 +370,13 @@ s32 func_ov002_0211f8b4(s32 *a0) {
 
 s32 func_ov002_0211f90c(void) {
     s32 v1;
-    s32 v3;
 
     v1 = 0;
-    v3 = 0;
-    do {
+    for (s32 v3 = 0; v3 < 4; v3++) {
         if ((data_020b974c.mUnk_198 & (1 << v3)) != 0) {
             v1++;
         }
-        v3++;
-    } while (v3 < 4);
+    }
     return v1;
 }
 

@@ -392,14 +392,12 @@ void func_0201eb90(struct Unk0201eb90W *a0) {
     DC_StoreAll();
     v1 = 0;
     v2 = 0;
-    v3 = 0;
     v4 = &a0->mUnk_10;
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         v1 += func_0200ac1c(v4, 0, 0, v1, 0);
         v2 += func_0200aca8((struct Unk0200aca8Z *) v4, 0, 0, v2, 0x60);
         v4++;
-        v3++;
-    } while (v3 < 3);
+    }
     v5 = 0;
     v6 = &a0->mUnk_10;
     do {

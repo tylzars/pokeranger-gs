@@ -393,17 +393,14 @@ void CWaterContext::func_ov023_020d0690() {
 extern const u8 data_ov023_020d8878[];
 
 void CWaterContext::func_ov023_020d08c0() {
-    s32 v1;
     CActorDataManage *v2;
     s32 v3;
 
     func_ov023_020d800c(&mUnk_1634);
-    v1 = 0;
     v2 = &mUnk_1814;
-    do {
+    for (s32 v1 = 0; v1 <= 0xa; v1++) {
         func_0200e724((struct Unk0200e724Z *) v2, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
-        v1++;
-    } while (v1 <= 0xa);
+    }
     func_0200e724((struct Unk0200e724Z *) v2, 0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     func_ov023_020d33a0((CWaterEnemyObjectManage *) mUnk_1864);
     ((CWaterShotObjectManage *) mUnk_1868)->func_ov023_020d40b8();

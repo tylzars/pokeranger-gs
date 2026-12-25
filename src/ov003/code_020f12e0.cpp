@@ -74,15 +74,13 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
         if (!(Unkov003_0211e230 *) func_ov003_020d40cc(v6)) {
             return;
         }
-        v7 = 0;
         v8 = data_ov003_0211e230;
-        do {
+        for (v7 = 0; v7 < 4; v7++) {
             v9 = (Unkov003_020de054 *) v8->mUnk_00[v7];
             if (v9 && v9->mUnk_159 == 1) {
                 return;
             }
-            v7++;
-        } while (v7 < 4);
+        }
         return;
     }
     if (v3 != 0 || v1 != 1) {

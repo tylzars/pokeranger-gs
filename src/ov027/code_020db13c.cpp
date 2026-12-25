@@ -166,16 +166,13 @@ void CRangerNetScene::func_ov027_020db55c(s32 *a1, s32 a2) {
 
 s32 CRangerNetScene::func_ov027_020db5d0() {
     s32 v1;
-    s32 v2;
 
     v1 = 0;
-    v2 = 0;
-    do {
+    for (s32 v2 = 0; v2 < 4; v2++) {
         if (func_ov027_020db290(v2) != 0) {
             v1++;
         }
-        v2++;
-    } while (v2 < 4);
+    }
     return v1;
 }
 

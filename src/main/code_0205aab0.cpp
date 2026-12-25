@@ -1021,7 +1021,6 @@ s32 CPlayerMapLocation::func_v2(s32 a1, struct Unk020291bcB *a2) {
 void func_0205b680(struct Unk0205b624 *a0) {
     s32 v2;
     void *v3;
-    s32 v4;
     u8 sp14[20];
 
     func_020765e4((struct Unk0207638cB *) sp14, (void *) a0->mUnk_0c, 0x500);
@@ -1036,13 +1035,11 @@ void func_0205b680(struct Unk0205b624 *a0) {
             v1++;
         } while (v1 < a0->mUnk_51c);
     }
-    v4 = 0;
-    do {
+    for (s32 v4 = 0; v4 < 4; v4++) {
         if ((a0->mUnk_51f & (1 << v4)) != 0) {
             func_0205ba6c(a0, sp14, v4);
         }
-        v4++;
-    } while (v4 < 4);
+    }
     a0->mUnk_51f = 0;
     func_02074bf8(sp14, 0);
     a0->mUnk_50c = func_02076604((struct Unk0207638cB *) sp14);

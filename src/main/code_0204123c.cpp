@@ -351,7 +351,6 @@ struct Unk020418d4Y {
 
 void func_020418d4(struct Unk020418d4Y *a0) {
     s32 v1;
-    s32 v2;
 
     v1 = 0;
     a0->mUnk_00 = v1;
@@ -380,12 +379,10 @@ void func_020418d4(struct Unk020418d4Y *a0) {
         a0->mUnk_6c[0].mUnk_1d = 0;
         a0->mUnk_6c[0].mUnk_0b = 0;
         a0->mUnk_6c[0].mUnk_0c = 0xf;
-        v2 = 0;
         a0->mUnk_6c[0].mUnk_06 = 0x1c0;
-        do {
+        for (s32 v2 = 0; v2 < 7; v2++) {
             a0->mUnk_6c[0].mUnk_11[v2] = 0;
-            v2++;
-        } while (v2 < 7);
+        }
         v1++;
         a0 = (struct Unk020418d4Y *) ((u8 *) a0 + sizeof(struct Unk020418d4Z));
     } while (v1 < 4);

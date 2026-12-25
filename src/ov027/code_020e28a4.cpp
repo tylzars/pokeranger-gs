@@ -355,13 +355,11 @@ extern const s32 data_ov027_020ea01c[];
 void func_ov027_020e2f2c(Unkov027_020e2c8c *a0, s32 a1) {
     s32 v2;
 
-    s32 v1 = 0;
     v2 = data_ov027_020ea01c[a1];
     a0->mUnk_2c = a1;
-    do {
+    for (s32 v1 = 0; v1 < 0x10; v1++) {
         func_02016900((struct Unk02016900 *) a0->mUnk_04, 0, v2 + v1);
-        v1++;
-    } while (v1 < 0x10);
+    }
 }
 
 extern const s32 data_ov027_020ea034[];

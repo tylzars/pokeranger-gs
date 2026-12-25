@@ -115,7 +115,6 @@ CMultiPlayPartnerInfo::~CMultiPlayPartnerInfo() {
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d67a0(UnkStruct_02016094 *a1, s32 a2) {
-    s32 v3;
 
     mUnk_04 = a1;
     func_02041f08((s32 *) data_020b7c78);
@@ -135,11 +134,9 @@ void CMultiPlayPartnerInfo::func_ov026_020d67a0(UnkStruct_02016094 *a1, s32 a2) 
     func_ov026_020d0840((struct Unkov026_020d0840Z *) mUnk_30, (s32) mUnk_04, 1, 0x18, 0x19, 0x1a, 0xe);
     mUnk_34 = new CTripleDigitCounter();
     func_ov026_020d0840((struct Unkov026_020d0840Z *) mUnk_34, (s32) mUnk_04, 1, 0x1c, 0x1e, 0x1f, 0xe);
-    v3 = 0;
-    do {
+    for (s32 v3 = 0; v3 < 3; v3++) {
         mUnk_24[v3] = new CSingleDigitCounter();
-        v3++;
-    } while (v3 < 3);
+    }
     func_ov026_020d0390((struct Unkov026_020d0390Z *) mUnk_24[0], (s32) mUnk_04, 1, 0x12, 0, 5, 0xb);
     func_ov026_020d0390((struct Unkov026_020d0390Z *) mUnk_24[1], (s32) mUnk_04, 1, 0x14, 0, 5, 0xb);
     func_ov026_020d0390((struct Unkov026_020d0390Z *) mUnk_24[2], (s32) mUnk_04, 1, 0x16, 0, 5, 0xb);

@@ -141,13 +141,11 @@ void func_ov026_020d7cb0(CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3) {
     if (a2 > 0) {
         func_02016900((struct Unk02016900 *) a0->mUnk_04, 1, (a1 * 6 + 6) + a2);
     }
-    s32 v1 = 0;
     v2 = a1 + (a1 << 2) + 0x30;
-    do {
+    for (s32 v1 = 0; v1 < 5; v1++) {
         v3 = v1 >= a2 && v1 < a3;
         func_02016d6c((struct Unk02016c84Y *) a0->mUnk_04, 1, v2 + v1, v3);
-        v1++;
-    } while (v1 < 5);
+    }
 }
 
 s32 func_ov026_020d7d48(struct Unkov026_020d7d48 *a0, s32 a1) {

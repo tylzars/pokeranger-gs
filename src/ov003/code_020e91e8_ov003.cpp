@@ -73,14 +73,11 @@ s32 CCapturePokeAssist::func_v10() {
 }
 
 Unkov003_020e92ac::Unkov003_020e92ac() {
-    s32 v1;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 7; v1++) {
         mUnk_c1c[v1] = 0;
         mUnk_c38[v1] = 0;
-        v1++;
-    } while (v1 < 7);
+    }
     mUnk_c54 = 0;
     mUnk_c58 = 0;
     mUnk_c68 = 0;

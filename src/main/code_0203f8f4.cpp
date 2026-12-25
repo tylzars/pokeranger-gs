@@ -317,18 +317,16 @@ s32 CMapPlacementDataLayerRunawayPoint::func_020401ac(s32 a1) {
     if (v2[v1].mUnk_00[0] == 0) {
         v3 = 0;
     } else {
-        v4 = 0;
         v3 = data_020c20bc_inline(8);
         v2 = mUnk_0c;
         v6 = &mUnk_0c[v1];
-        do {
+        for (v4 = 0; v4 < 8; v4++) {
             if (v6->mUnk_00[v3 + 1] == 0) {
                 v3++;
                 break;
             }
             v3 = (v3 + 1) % 8;
-            v4++;
-        } while (v4 < 8);
+        }
         if (v4 >= 8) {
             v3 = -1;
         }

@@ -455,7 +455,6 @@ void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 
                    s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13) {
     s32 v1;
     s32 v3;
-    s32 v4;
     s32 v6;
     s32 z9;
 
@@ -495,13 +494,11 @@ void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 
     if (a0->mUnk_24 == 0) {
         func_02016d6c((struct Unk02016c84Y *) a0->mUnk_00[0].mUnk_00, 0, a0->mUnk_50, 0);
     }
-    v4 = 0;
-    do {
+    for (s32 v4 = 0; v4 < 0x10; v4++) {
         z9 = -1;
         a0->mUnk_7c[v4].mUnk_00 = z9;
         a0->mUnk_7c[v4].mUnk_04 = z9;
-        v4++;
-    } while (v4 < 0x10);
+    }
     v6 = -a6;
     func_020177e0((void *) a0->mUnk_00[0].mUnk_00, 0, 0, 0, v6);
     func_020177e0((void *) a0->mUnk_00[0].mUnk_00, 0, a0->mUnk_2c, 0, v6);

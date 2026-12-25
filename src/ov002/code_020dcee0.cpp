@@ -578,19 +578,16 @@ void CFieldToCaptureState::func_ov002_020dd648(s32 a1) {
 }
 
 void CFieldTargetClearState::func_ov002_020dd878() {
-    s32 v1;
     s32 v4;
     struct Unkov002_020dbab8A *v5;
     struct Unkov002_020dbab8A *v6;
     struct Unkov002_020dbab8A *v7;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 8; v1++) {
         mUnk_78[v1] = 0;
         mUnk_29c[v1] = 0;
         mUnk_98[v1] = 0;
-        v1++;
-    } while (v1 < 8);
+    }
     MIi_CpuClear16(0, mUnk_2fc, 0x54);
     MIi_CpuClear16(0, &mUnk_350, 0x224);
     MIi_CpuClear16(0, &mUnk_574, 0x10);
