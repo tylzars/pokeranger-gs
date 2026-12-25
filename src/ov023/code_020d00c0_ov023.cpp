@@ -433,7 +433,7 @@ void CWaterContext::func_ov023_020d08c0() {
     func_ov023_020d7a78((struct Unkov023_020d7a78X *) mUnk_186c, (s32) v2);
     v3 = data_020bd504.mUnk_00;
     func_ov023_020d7e3c((s32) &mUnk_1878, (s32) (v3 + 0x508));
-    func_ov023_020d0f40((struct Unkov023_020d9470_5 *) this, 0x100010f);
+    func_ov023_020d0f40(this, 0x100010f);
     mUnk_1810.mUnk_00 = data_ov023_020d8878[v3];
     func_ov023_020d83c8(&mUnk_1810.mUnk_00);
 }

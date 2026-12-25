@@ -44,7 +44,7 @@ s32 func_ov025_020d0dbc(s32 *a0) {
 
     v1 = func_ov025_020d0a98(*a0);
     if (v1 != 0) {
-        func_ov025_020d1f4c((struct Unkov025_020d1f4c *) v1, 2);
+        func_ov025_020d1f4c((CDoubleScreenObject *) v1, 2);
     }
     return 0;
 }

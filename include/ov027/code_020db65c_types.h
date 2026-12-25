@@ -43,6 +43,8 @@ public:
     /* 50 */ s32 mUnk_50;
 };
 
+struct Unkov027_020d7130B;
+
 class UnkStruct_ov027_020d68c0 {
 public:
     void func_ov027_020d69a4(s32 a);
@@ -52,6 +54,37 @@ public:
     s32 func_ov027_020d751c();
     s32 func_ov027_020d7524();
     s32 func_ov027_020d752c();
+
+    /* 000 */ CRangerNetScene *mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ s32 mUnk_10;
+    /* 014 */ s32 mUnk_14;
+    /* 018 */ s32 mUnk_18;
+    /* 01c */ s32 mUnk_1c;
+    /* 020 */ u8 pad_20[0x8];
+    /* 028 */ s32 mUnk_28;
+    /* 02c */ s32 mUnk_2c;
+    /* 030 */ struct Unkov027_020d7130B *mUnk_30;
+    /* 034 */ s32 mUnk_34;
+    /* 038 */ u8 mUnk_38;
+    /* 039 */ u8 pad_39[0xd7];
+    /* 110 */ u16 mUnk_110;
+    /* 112 */ u16 mUnk_112;
+    /* 114 */ u8 pad_114[0x8];
+    /* 11c */ u8 mUnk_11c;
+    /* 11d */ u8 mUnk_11d;
+    /* 11e */ u8 mUnk_11e;
+    /* 11f */ u8 mUnk_11f;
+    /* 120 */ s32 mUnk_120;
+    /* 124 */ u8 pad_124[0x4];
+    /* 128 */ s32 mUnk_128[12];
+    /* 158 */ s32 mUnk_158;
+    /* 15c */ s32 mUnk_15c;
+    /* 160 */ s32 mUnk_160;
+    /* 164 */ s32 mUnk_164;
+    /* 168 */ s32 mUnk_168;
 };
 
 class UnkStruct_ov027_020d7db4 {
@@ -237,11 +270,23 @@ public:
     /* 0c */ UnkStruct_ov027_020e3984 mUnk_0c[4];
 };
 
+struct Unk02062598;
+struct Unk02016900;
+struct Unk020b617c;
+struct Unk0200ac1c;
+
 class UnkStruct_ov027_020e8268 {
 public:
     void func_ov027_020e848c();
     void func_ov027_020e82c8(s32 a, s32 b, s32 c);
     void func_ov027_020e839c();
+
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ struct Unk02062598 *mUnk_08;
+    /* 0c */ struct Unk02016900 *mUnk_0c;
+    /* 10 */ struct Unk020b617c *mUnk_10;
+    /* 14 */ s32 mUnk_14;
 };
 
 class UnkStruct_ov027_020e84e0 {
@@ -253,6 +298,10 @@ public:
     void func_ov027_020e8844(s32 a);
     void func_ov027_020e8958(s32 a, s32 b, s32 c);
     void func_ov027_020e89ec(s32 a, char *b);
+
+    /* 00 */ struct Unk02016900 *mUnk_00;
+    /* 04 */ struct Unk020b617c *mUnk_04;
+    /* 08 */ struct Unk0200ac1c *mUnk_08;
 };
 
 class CRangerNetScene : public CMultiPlayMenuScene {

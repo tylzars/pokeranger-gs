@@ -138,41 +138,6 @@ void CMultiPlayCaptureInfo::func_ov026_020de66c() {
     func_02016900((struct Unk02016900 *) mUnk_04, 1, v6 + (v6 << 3) + 0x24);
 }
 
-struct Unk0204b7b4B_4 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unk0204b7b4_5 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x2];
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk0204b7b4B_4 mUnk_0c[1];
-};
-
-struct Unk020b99f8_4 {
-    /* 000 */ struct Unk020a4cdc *mUnk_00;
-    /* 004 */ u8 pad_04[0x1c];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x58];
-    /* 07c */ s32 mUnk_7c[22];
-    /* 0d4 */ s32 mUnk_d4[10];
-    /* 0fc */ struct Unk0204b7b4_5 mUnk_fc;
-    /* 118 */ u8 pad_118[0xb0];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x8];
-    /* 1d4 */ struct Unk020bcf34 *mUnk_1d4;
-};
-
 void CMultiPlayCaptureInfo::func_ov026_020de84c() {
     s32 v1;
     s32 v3;
@@ -215,10 +180,8 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
                               v11 + 0xe01, v11 + 0xe03, v11 + 0xe04, -2);
                 func_02016750((struct Unk02016750 *) mUnk_04, 1, v3 + 3,
                               func_0200918c(mUnk_08, (struct Unk02026704Y *) 0x100010c, v9->mUnk_2e), 3, 1, 1, 0, 1);
-                func_02016750(
-                    (struct Unk02016750 *) mUnk_04, 1, v3 + 0xc,
-                    (void *) ((UnkStruct_020422a4 *) (*(struct Unk020b99f8_4 **) &data_020b99f8))->func_020445fc(v6), 9,
-                    1, 1, 0, 0);
+                func_02016750((struct Unk02016750 *) mUnk_04, 1, v3 + 0xc, (void *) data_020b99f8->func_020445fc(v6), 9,
+                              1, 1, 0, 0);
                 v12 = data_020bd32c.func_0205dff8(v8);
                 func_02016d6c((struct Unk02016c84Y *) mUnk_04, 1, v3 + 0x27, v12 == 0);
                 func_02016900((struct Unk02016900 *) mUnk_04, 1, v3 + (v6 == mUnk_64 ? v6 * 9 + 0x24 : v6 * 9));

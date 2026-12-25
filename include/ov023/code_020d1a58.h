@@ -7,7 +7,6 @@
 #include "ov023/code_020d59f4.h"
 
 struct Unkov023_020d2464Y;
-struct Unkov023_020d2464Z;
 struct Unk01ff8050B;
 struct Unk020114d4;
 struct Unkov023_020d0ff8;
@@ -360,4 +359,4 @@ s32 func_ov023_020d2044(s32 *a0);
 s32 func_ov023_020d2098(s32 *a0);
 s32 func_ov023_020d212c(s32 *a0);
 s32 func_ov023_020d215c(void);
-s32 func_ov023_020d2464(struct Unkov023_020d2464Z *a0, struct Unkov023_020d2464Y *a1);
+s32 func_ov023_020d2464(CWaterNormalState *a0, struct Unkov023_020d2464Y *a1);

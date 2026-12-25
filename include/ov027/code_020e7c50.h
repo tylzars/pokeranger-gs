@@ -1,30 +1,12 @@
 #pragma once
 
 #include "types.h"
+
+class UnkStruct_ov027_020e8268;
+class UnkStruct_ov027_020e84e0;
 #include "main/code_0200910c.h"
 
-struct Unkov027_020e8294_2;
 struct Unk02026704Y;
-struct Unkov027_020e3460;
-struct Unkov027_020e84e0;
-struct Unkov027_020e86f4Z;
-struct Unkov027_020e8778Z;
-
-struct Unkov027_020e84e0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov027_020e86f4Z {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
-
-struct Unkov027_020e8778Z {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
 
 /* pairs of a message and the number that goes with it */
 extern const s32 data_ov027_020ea474[8];
@@ -33,53 +15,23 @@ extern const s32 data_ov027_020ea524[14];
 
 void func_ov027_020e812c(s32 *a0);
 void func_ov027_020e8240(s32 a0);
-struct Unkov027_020e3460 *func_ov027_020e8268(struct Unkov027_020e3460 *a0);
+UnkStruct_ov027_020e8268 *func_ov027_020e8268(UnkStruct_ov027_020e8268 *a0);
 void func_ov027_020e8290(void *a0);
-void func_ov027_020e8294(struct Unkov027_020e3460 *a0, void *a1, s32 a2, s32 a3);
-void func_ov027_020e839c(struct Unkov027_020e3460 *a0);
+void func_ov027_020e8294(UnkStruct_ov027_020e8268 *a0, void *a1, s32 a2, s32 a3);
+void func_ov027_020e839c(UnkStruct_ov027_020e8268 *a0);
 s32 func_ov027_020e8400(s32 *a0);
-s32 func_ov027_020e8414(struct Unkov027_020e8294_2 *a0, s32 a1);
-struct Unkov027_020e84e0 *func_ov027_020e84e0(struct Unkov027_020e84e0 *a0);
+s32 func_ov027_020e8414(UnkStruct_ov027_020e8268 *a0, s32 a1);
+UnkStruct_ov027_020e84e0 *func_ov027_020e84e0(UnkStruct_ov027_020e84e0 *a0);
 void func_ov027_020e84f4(void *a0);
-void func_ov027_020e84f8(struct Unkov027_020e84e0 *a0, s32 a1, s32 a2);
+void func_ov027_020e84f8(UnkStruct_ov027_020e84e0 *a0, s32 a1, s32 a2);
 void func_ov027_020e8588(void *a0);
-void func_ov027_020e86f4(struct Unkov027_020e86f4Z *a0, s32 a1);
-void func_ov027_020e8778(struct Unkov027_020e8778Z *a0, s32 a1);
+void func_ov027_020e86f4(UnkStruct_ov027_020e84e0 *a0, s32 a1);
+void func_ov027_020e8778(UnkStruct_ov027_020e84e0 *a0, s32 a1);
 
 class CRangerNetScene;
 struct Unk02016750;
 struct Unk02026704Y;
 struct Unk0226c0a4;
-struct Unkov027_020e8844Z;
-struct Unkov027_020e8958Z;
-struct Unkov027_020e89ecZ;
-struct Unkov027_020e8a70Z;
-struct Unkov027_020e8b88Z;
-
-struct Unkov027_020e8844Z {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
-
-struct Unkov027_020e8958Z {
-    /* 0 */ struct Unk02016750 *mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
-
-struct Unkov027_020e89ecZ {
-    /* 0 */ struct Unk02016750 *mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
-
-struct Unkov027_020e8a70Z {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
-
-struct Unkov027_020e8b88Z {
-    /* 0 */ struct Unk02016750 *mUnk_00;
-    /* 4 */ void *mUnk_04;
-};
 
 struct Unk020e8de0B {
     /* 00 */ char mUnk_00[0xac];
@@ -146,11 +98,11 @@ extern u8 data_ov027_020eac28[];
 extern u8 data_ov027_020eac30[];
 extern s32 data_ov027_020eac38;
 
-void func_ov027_020e8844(struct Unkov027_020e8844Z *a0, s32 a1);
-void func_ov027_020e8958(struct Unkov027_020e8958Z *a0, s32 a1, s32 a2, s32 a3);
-void func_ov027_020e89ec(struct Unkov027_020e89ecZ *a0, s32 a1, s32 a2);
-s32 func_ov027_020e8a70(struct Unkov027_020e8a70Z *a0, s32 a1);
-void func_ov027_020e8b88(struct Unkov027_020e8b88Z *a0);
+void func_ov027_020e8844(UnkStruct_ov027_020e84e0 *a0, s32 a1);
+void func_ov027_020e8958(UnkStruct_ov027_020e84e0 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov027_020e89ec(UnkStruct_ov027_020e84e0 *a0, s32 a1, s32 a2);
+s32 func_ov027_020e8a70(UnkStruct_ov027_020e84e0 *a0, s32 a1);
+void func_ov027_020e8b88(UnkStruct_ov027_020e84e0 *a0);
 void func_ov027_020e8c50(void *a0, s32 a1);
 s32 func_ov027_020e8d48(s32 a0, s32 a1);
 

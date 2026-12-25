@@ -68,29 +68,6 @@ struct Unkov004_022f1a8c_2 {
     /* 9c */ s32 mUnk_9c;
 };
 
-struct Unkov004_02281cccC_6 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
-struct Unkov004_02281cccB_6 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ struct Unkov004_02281cccC_6 mUnk_10;
-    /* 11 */ u8 pad_11[0x3];
-};
-
-struct Unk020bd52c_5 {
-    /* 0000 */ u32 mUnk_00;
-    /* 0004 */ u8 mUnk_04;
-    /* 0005 */ u8 pad_05[0x1b];
-    /* 0020 */ struct Unkov004_02281cccB_6 mUnk_20;
-    /* 0034 */ u8 pad_34[0x3fcc];
-    /* 4000 */ u16 mUnk_4000;
-    /* 4002 */ u8 pad_4002[0x2];
-    /* 4004 */ void *mUnk_4004;
-};
-
 extern u8 data_ov004_022b25ac[];
 struct Unkov004_022f1a8c_2 *data_ov004_022f1a8c;
 
@@ -102,8 +79,7 @@ void func_ov004_02290e18(void) {
     u8 sp0[4];
 
     data_ov004_022f1a8c = (struct Unkov004_022f1a8c_2 *) func_ov004_022975e8(0xa0, 4);
-    data_ov004_022f1a8c->mUnk_98 =
-        (int) ((struct Unk020bd52c_5 *) LoadFile((const u8 *) data_ov004_022b25ac, (u32 *) sp0, 0x20));
+    data_ov004_022f1a8c->mUnk_98 = (int) LoadFile((const u8 *) data_ov004_022b25ac, (u32 *) sp0, 0x20);
     func_0206c82c();
     v1 = data_ov004_022f1a8c;
     func_0206deb0((struct Unkov004_022f1a8c_3 *) v1, (void *) v1->mUnk_98);

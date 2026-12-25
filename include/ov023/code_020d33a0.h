@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02010000.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0204f000.h"
 #include "code_02079d64.h"
@@ -16,13 +17,9 @@ struct Unk01ff8050B;
 struct Unk02012dd0Z;
 struct Unk0204f230;
 class CSkyCapturePokemon;
+class CWaterEnemyObject;
 struct Unkov023_020d3420C;
-struct Unkov023_020d3d70Z;
-struct Unkov023_020d3ed0Y;
-struct Unkov023_020d3f14Z;
-struct Unkov023_020d3f94Z;
 struct Unkov023_020d5a7cY;
-struct Unkov023_020d5a7cZ;
 
 class CWaterActor : public CActor {
 public:
@@ -54,12 +51,13 @@ public:
     /* 1e8 */ s32 mUnk_1e8;
     /* 1ec */ s32 mUnk_1ec;
     /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ u8 pad_1f4[0x4];
+    /* 1f4 */ s32 mUnk_1f4;
     /* 1f8 */ s32 mUnk_1f8;
     /* 1fc */ u8 pad_1fc[0x4];
     /* 200 */ s32 mUnk_200;
     /* 204 */ Unk020031ac mUnk_204;
-    /* 20c */ u8 pad_20c[0x8];
+    /* 20c */ s32 mUnk_20c;
+    /* 210 */ s32 mUnk_210;
     /* 214 */ CDrawBlur mUnk_214;
     /* 224 */ u8 mUnk_224[0x100];
     /* 324 */ u8 pad_324[0x8];
@@ -91,7 +89,7 @@ public:
 
     /* 33c */ CActorIcon mUnk_33c;
     /* 714 */ s32 mUnk_714;
-    /* 718 */ u8 pad_718[0x4];
+    /* 718 */ s32 mUnk_718;
     /* 71c */ u16 mUnk_71c;
     /* 71e */ u16 mUnk_71e;
     /* 720 */ u8 mUnk_720[0x24];
@@ -101,9 +99,10 @@ public:
     /* 948 */ s32 mUnk_948;
     /* 94c */ s32 mUnk_94c;
     /* 950 */ s32 mUnk_950;
-    /* 954 */ u8 pad_954[0x2];
-    /* 956 */ u16 mUnk_956;
-    /* 958 */ u8 pad_958[0x4];
+    /* 954 */ s16 mUnk_954;
+    /* 956 */ s16 mUnk_956;
+    /* 958 */ s16 mUnk_958;
+    /* 95a */ s16 mUnk_95a;
 };
 
 struct Unkov023_020d3420C {
@@ -112,32 +111,17 @@ struct Unkov023_020d3420C {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unkov023_020d3d70Z {
-    /* 000 */ s32 pad_00[8];
-    /* 020 */ u8 mUnk_20[0x1b8];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 pad_1dc[88];
-    /* 33c */ u8 mUnk_33c[0x4];
-};
-
 struct Unkov023_020d5a7cY {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unkov023_020d5a7cZ {
-    /* 000 */ s32 pad_00[119];
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 mUnk_1e4;
-};
-
 void func_ov023_020d33a0(struct Unkov023_020d33a0Z *a0);
 struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2);
-void func_ov023_020d3d70(struct Unkov023_020d3d70Z *a0);
-void func_ov023_020d3de0(struct Unkov023_020d3d70_2 *a0);
-void func_ov023_020d3e08(struct Unkov023_020d3e08 *a0, struct Unkov023_020d3e08B *a1, s32 a2, s32 a3);
-void func_ov023_020d3ed0(struct Unkov023_020d3ed0Y *a0, s32 a1, s32 a2);
-void func_ov023_020d3f14(struct Unkov023_020d3f14Z *a0, s32 a1, s32 a2, s32 a3);
-void func_ov023_020d3f94(struct Unkov023_020d3f94Z *a0, s32 a1, s32 a2, s32 a3);
+void func_ov023_020d3d70(CWaterEnemyObject *a0);
+void func_ov023_020d3de0(CWaterEnemyObject *a0);
+void func_ov023_020d3e08(CWaterEnemyObject *a0, Unk020031ac *a1, s32 a2, s32 a3);
+void func_ov023_020d3ed0(CWaterEnemyObject *a0, s32 a1, s32 a2);
+void func_ov023_020d3f14(CWaterEnemyObject *a0, s32 a1, s32 a2, s32 a3);
+void func_ov023_020d3f94(CWaterEnemyObject *a0, s32 a1, s32 a2, s32 a3);

@@ -408,7 +408,7 @@ void CMultiPlayPartnerSelectScene::func_v24() {
         if (v1 != 0) {
             return;
         }
-        func_ov026_020d5b9c((struct Unkov026_020d5b9cZ *) a0, 0);
+        func_ov026_020d5b9c((CMultiPlayPartnerSelectScene *) a0, 0);
         return;
     }
     if (a0->mUnk_23dc != func_02017cc0((struct Unk02017cc0 *) a0->mUnk_10)) {

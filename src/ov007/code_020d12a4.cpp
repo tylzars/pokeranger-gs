@@ -36,11 +36,6 @@ struct Unkov007_020d12a4Z {
     /* 14 */ s32 (*mUnk_14)(...);
 };
 
-struct Unkov007_020d12a4Y {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-};
-
 struct Unkov007_020d12a4X {
     /* 0000 */ s32 pad_00[5693];
     /* 58f4 */ s32 mUnk_58f4;
@@ -52,7 +47,7 @@ struct Unkov007_020d12a4X {
     /* 5920 */ s32 pad_5920[72];
     /* 5a40 */ struct Unkov007_020d12a4Z **mUnk_5a40;
     /* 5a44 */ s32 mUnk_5a44;
-    /* 5a48 */ struct Unkov007_020d12a4Y **mUnk_5a48;
+    /* 5a48 */ struct Unkov007_020d12a4Z **mUnk_5a48;
     /* 5a4c */ s32 mUnk_5a4c;
 };
 
@@ -224,7 +219,7 @@ void CSignScene::func_v3() {
     func_02020b80((struct Unk02020b80_2 *) &mUnk_10);
     func_020182e8((u8 *) &mUnk_3558);
     func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
-    ((CCaptureBG *) &data_020b7b38)->func_02041d28();
+    data_020b7b38.func_02041d28();
     func_0200cf7c((struct Unk0200ce64 *) (&data_020ab4a0));
     func_0200d018((struct Unk0200ce64 *) (&data_020ab4a0));
     *(volatile s32 *) 0x4000448 = 1;

@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unkov026_020d70c8;
 struct Unk02016900;
 struct Unk0202272c;
 struct CMultiPlayPartnerInfo;
@@ -43,10 +42,10 @@ struct Unkov026_020d7db0Z {
 
 extern struct Unk0202272c data_ov026_020e6d70;
 
-void func_ov026_020d787c(struct Unkov026_020d70c8 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_ov026_020d787c(struct CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov026_020d7b70(struct Unkov026_020d7b70 *a0);
 void func_ov026_020d7bb8(struct Unkov026_020d7bb8Z *a0, s32 a1);
-void func_ov026_020d7cb0(struct Unkov026_020d70c8 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov026_020d7cb0(struct CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov026_020d7d48(struct Unkov026_020d7d48 *a0, s32 a1);
 s32 func_ov026_020d7d7c(struct Unkov026_020d7d7c *a0, s32 a1);
 
@@ -54,12 +53,9 @@ class CMultiPlayLevelUpScene;
 
 extern s32 data_ov026_020e6d60;
 
-struct Unkov026_020d9584Z;
-struct Unkov026_020d915cY;
-struct Unkov026_020d90ecZ;
 class CMultiPlayLevelUpScene;
 
-void func_ov026_020d90ec(struct Unkov026_020d90ecZ *a0);
-void func_ov026_020d915c(struct Unkov026_020d915cY *a0);
+void func_ov026_020d90ec(CMultiPlayLevelUpScene *a0);
+void func_ov026_020d915c(CMultiPlayLevelUpScene *a0);
 void func_ov026_020d9424(s32 a0);
-void func_ov026_020d9584(struct Unkov026_020d9584Z *a0);
+void func_ov026_020d9584(CMultiPlayLevelUpScene *a0);

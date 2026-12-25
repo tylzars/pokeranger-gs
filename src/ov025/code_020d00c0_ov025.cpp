@@ -409,7 +409,7 @@ void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
     s32 v2;
     s32 v1;
 
-    if (func_ov025_020d25f8((struct Unkov025_020d25f8_2 *) &mUnk_150) == 2) {
+    if (func_ov025_020d25f8(&mUnk_150) == 2) {
         v1 = mUnk_12c.mUnk_10;
         v2 = mUnk_12c.mUnk_0c;
         if (v1 < 0) {
@@ -421,7 +421,7 @@ void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
     }
     v3 = mUnk_12c.mUnk_1c;
     v3->func_v6(a1);
-    func_ov025_020d2060((struct Unkov025_020d2060_2 *) &mUnk_40);
+    func_ov025_020d2060(&mUnk_40);
     ((CDoubleScreenColorFilter *) &mUnk_18)->func_ov025_020d0900(a1);
 }
 
@@ -888,7 +888,7 @@ s32 func_ov025_020d0d30(struct Unkov025_020d0d30 *a0) {
     v4 = a0->mUnk_0c << 0xc;
     v5 = (Unkov025_020d0a98_2 *) (func_ov025_020d0a98(v1));
     if (v5) {
-        func_ov025_020d1bf4((struct Unkov025_020d1bf4 *) v5, (struct Unkov025_020d1bf4B *) &sp0, v4, v3);
+        func_ov025_020d1bf4((CDoubleScreenObject *) v5, (Unk020031ac *) &sp0, v4, v3);
     }
     return 0;
 }

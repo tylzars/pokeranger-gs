@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-struct Unk02062400_2;
-struct Unkov026_020d5b9cZ;
-struct Unkov026_020d56ac;
 class CMultiPlayPartnerSelectScene;
 struct Unk02016c84Y;
 struct Unkov026_020d7b70;
@@ -14,7 +11,7 @@ struct Unkov026_020d7b70 {
     /* 4 */ struct Unk02016c84Y *mUnk_04;
 };
 
-void func_ov026_020d56ac(struct Unkov026_020d56ac *a0, s32 a1, s32 a2);
-s32 func_ov026_020d5b9c(struct Unkov026_020d5b9cZ *a0, s32 a1);
-void func_ov026_020d5f98(struct Unk02062400_2 *a0, s32 a1);
+void func_ov026_020d56ac(CMultiPlayPartnerSelectScene *a0, s32 a1, s32 a2);
+s32 func_ov026_020d5b9c(CMultiPlayPartnerSelectScene *a0, s32 a1);
+void func_ov026_020d5f98(CMultiPlayPartnerSelectScene *a0, s32 a1);
 void func_ov026_020d61a4(s32 a0, s32 a1);

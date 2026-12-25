@@ -254,7 +254,7 @@ void func_ov021_020d20f8(struct Unkov021_020d20f8Y *a0) {
         ((UnkStruct_020b617c *) v2)->func_0202208c(0xe5);
         func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x4c, 0x15);
         a0->mUnk_23a8 = 0x40;
-        func_ov021_020d1894((struct Unkov021_020d1894Y *) a0);
+        func_ov021_020d1894((CNameEntryUsScene *) a0);
         v6 = func_02017408((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x4d);
         func_0201734c((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x4d, v6,
                       func_020174a8((struct Unk02016c84Y *) a0->mUnk_14, 0, 0x4d) + 1);

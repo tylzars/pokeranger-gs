@@ -82,7 +82,8 @@ struct Unk020bd32cA {
     /* 0168 */ Unk020bd32cB mUnk_168[2];
     /* 01a8 */ u8 pad_1a8[0x1688];
     /* 1830 */ s32 mUnk_1830[35];
-    /* 18bc */ u8 pad_18bc[0xc];
+    /* 18bc */ u8 pad_18bc[0xa];
+    /* 18c6 */ u16 mUnk_18c6;
     /* 18c8 */ s32 mUnk_18c8;
     /* 18cc */ u8 mUnk_18cc[0x3];
     /* 18cf */ u8 pad_18cf[0x1];

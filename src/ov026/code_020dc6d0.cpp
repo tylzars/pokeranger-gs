@@ -168,20 +168,6 @@ CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
 
 CMultiPlayQuestStartScene::~CMultiPlayQuestStartScene() {}
 
-struct Unk020b61b0_13 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 void CMultiPlayQuestStartScene::func_v9() {
     func_02009bb0(((s32 *) &data_020aa7a0), 0);
     func_v15();
@@ -192,8 +178,8 @@ void CMultiPlayQuestStartScene::func_v9() {
     func_v19();
     OS_WaitVBlankIntr();
     func_02009db0(((s32 *) &data_020aa7a0));
-    func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_13 *) &data_020b61b0), 0);
-    func_020224f0(((struct Unk020b61b0_13 *) &data_020b61b0), 0, 0x1e, 1);
+    func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
+    func_020224f0(&data_020b61b0, 0, 0x1e, 1);
 }
 
 void CMultiPlayQuestStartScene::func_v12() {
@@ -328,27 +314,15 @@ void CMultiPlayQuestStartScene::func_v22() {
     mUnk_10.func_02016d6c(0, 0xa, 0);
 }
 
-struct Unkov026_020dd6a4O {
-    virtual ~Unkov026_020dd6a4O();
-};
-
-struct Unkov026_020dd6a4X {
-    /* 0000 */ s32 mUnk_00[2314];
-    /* 2428 */ Unkov026_020dd6a4O *mUnk_2428;
-    /* 242c */ s32 pad_242c[5];
-    /* 2440 */ u8 mUnk_2440[0x38];
-    /* 2478 */ Unkov026_020dd6a4O *mUnk_2478[4];
-};
-
 void CMultiPlayQuestStartScene::func_v23() {
-    struct Unkov026_020dd6a4X *a0 = (struct Unkov026_020dd6a4X *) this;
+    CMultiPlayQuestStartScene *a0 = this;
     s32 i;
 
     if (a0->mUnk_2428) {
         delete a0->mUnk_2428;
         a0->mUnk_2428 = 0;
     }
-    func_0200e588((struct Unk0200e724Z *) a0->mUnk_2440);
+    func_0200e588((struct Unk0200e724Z *) &a0->mUnk_2440);
     for (i = 0; i < 4; i++) {
         if (a0->mUnk_2478[i]) {
             delete a0->mUnk_2478[i];
@@ -471,38 +445,24 @@ extern s32 data_ov026_020e69c4[];
 s32 func_ov026_020ddc28(...);
 s32 func_02043d20(...);
 
-struct Unkov026_020ddbb4 {
-    /* 0000 */ u8 pad_00[0x2478];
-    /* 2478 */ struct Unkov026_020ddbb4C **mUnk_2478[1];
-};
-
-struct Unk020ab4a0_3 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-};
-
 struct Unkov026_020ddbb4C {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
 void CMultiPlayQuestStartScene::func_v3() {
-    struct Unkov026_020ddbb4 *a0 = (struct Unkov026_020ddbb4 *) this;
-    struct Unk020ab4a0_3 *v1;
+    CMultiPlayQuestStartScene *a0 = this;
+    struct Unk0200ce64 *v1;
     s32 v2;
     struct Unkov026_020ddbb4C **v3;
 
     ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v3();
     G3X_Reset();
-    v1 = ((struct Unk020ab4a0_3 *) &data_020ab4a0);
+    v1 = &data_020ab4a0;
     func_0200ce88((struct Unk0200ce64 *) v1);
     func_0200cf88((struct Unk0200ce64 *) v1);
     for (v2 = 0; v2 < 4; v2++) {
-        v3 = a0->mUnk_2478[v2];
+        v3 = (struct Unkov026_020ddbb4C **) a0->mUnk_2478[v2];
         if (v3) {
             (*v3)->mUnk_0c(v3);
         }

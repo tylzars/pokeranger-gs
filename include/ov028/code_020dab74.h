@@ -6,8 +6,8 @@
 #include "main/code_02012fcc.h"
 
 class IDrawableListener;
+class CActor;
 struct Unkov028_020db744;
-struct Unkov028_020db270_3;
 struct Unkov028_020dae4cY;
 struct Unk01ff8050B;
 struct Unk020291bcB;
@@ -91,7 +91,7 @@ void func_ov028_020dae4c(struct Unkov028_020dae4cY *a0);
 void func_ov028_020daed0(struct Unkov028_020daed0 *a0);
 void func_ov028_020db270(struct Unkov028_020db270 *a0);
 void func_ov028_020db288(s32 *a0);
-void func_ov028_020db290(struct Unkov028_020db270_3 *a0);
+void func_ov028_020db290(CActor *a0);
 void func_ov028_020db37c(struct Unkov028_020db37c *a0);
 void func_ov028_020db38c(s32 a0);
 void func_ov028_020db740(s32 a0);

@@ -2,15 +2,14 @@
 
 #include "types.h"
 
+class CWaterActor;
+class CWaterEnemyObject;
 struct Unkov023_020d63d4Y;
 struct Unkov023_020d60ec_2;
 struct Unk0201071c_2;
 struct Unkov023_020d5b18_2;
-struct Unk020108b8_6;
-struct Unkov023_020d3d70;
 struct Unkov023_020d5a44Y;
 struct Unkov023_020d5a7cY;
-struct Unkov023_020d5a7cZ;
 struct Unkov023_020d5c8c;
 struct Unkov023_020d5ed8;
 struct Unkov023_020d6160;
@@ -42,8 +41,8 @@ struct Unkov023_020d5ed8 {
     /* c9c */ s32 mUnk_c9c;
 };
 
-void func_ov023_020d5a44(struct Unkov023_020d3d70 *a0, s32 a1);
-s32 func_ov023_020d5a7c(struct Unk020108b8_6 *a0, struct Unkov023_020d5a7cY *a1);
+void func_ov023_020d5a44(CWaterEnemyObject *a0, s32 a1);
+s32 func_ov023_020d5a7c(CWaterActor *a0, struct Unkov023_020d5a7cY *a1);
 s32 func_ov023_020d5b18(struct Unkov023_020d5b18_2 *a0, s32 a1);
 void func_ov023_020d5c4c(struct Unkov023_020d5c8c *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d5c8c(struct Unkov023_020d5c8c *a0);

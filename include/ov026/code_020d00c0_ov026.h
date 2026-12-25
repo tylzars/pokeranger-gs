@@ -135,8 +135,6 @@ void func_ov026_020d0c74(struct Unkov026_020d0c74Z *a0, s32 a1);
 
 #include "ov016/code_020d0b0c_types.h"
 
-struct Unkov026_020d1674Z;
-struct Unkov026_020d14a8_2;
 struct Unk01ff8050B;
 struct Unk02016c84Y;
 struct Unkov026_020d0498Z;
@@ -285,9 +283,8 @@ struct Unkov026_020d1cd4Z {
 void func_ov026_020d0d84(struct Unkov026_020d0d84Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 void func_ov026_020d0e24(struct Unkov026_020d0e24Z *a0, s32 a1, s32 a2);
 void func_ov026_020d0ee4(struct Unkov026_020d0ee4Z *a0, s32 a1);
-struct Unkov026_020d14a8_2 *func_ov026_020d14a8(struct Unkov026_020d14a8_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
-                                                s32 a6, s32 a7, s32 a8);
-void func_ov026_020d1674(struct Unkov026_020d1674Z *a0);
+CButtonStamper *func_ov026_020d14a8(CButtonStamper *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+void func_ov026_020d1674(CButtonStamper *a0);
 struct Unkov026_020d1728Z *func_ov026_020d1728(struct Unkov026_020d1728Z *a0);
 void func_ov026_020d178c(void *a0);
 void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, struct Unk02016c84Y *a2, s32 a3, s32 a4, s32 a5);

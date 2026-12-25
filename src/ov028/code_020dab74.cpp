@@ -295,16 +295,6 @@ void func_ov028_020db288(s32 *a0) {}
 
 void CDemoSky::func_v2(s32 a1) {}
 
-struct Unk02010668_11 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk02010668_11 *mUnk_2c;
-};
-
 struct Unkov028_020d2c7c_4 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x4];
@@ -344,37 +334,21 @@ struct Unkov028_020d233c_3 {
     /* 668 */ s32 mUnk_668;
 };
 
-struct Unkov028_020db270_3 {
-    /* 000 */ struct Unkov028_020db290 *mUnk_00;
-    /* 004 */ u8 pad_04[0x124];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-};
-
 struct Unkov028_020dd700_3 {
     /* 00 */ struct Unkov028_020d233c_3 *mUnk_00;
     /* 04 */ u8 pad_04[0xc];
     /* 10 */ void *mUnk_10;
 };
 
-struct Unkov028_020db290 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ u8 pad_1c[0x8];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-void func_ov028_020db290(struct Unkov028_020db270_3 *a0) {
+void func_ov028_020db290(CActor *a0) {
     func_02010668((void *) a0,
-                  (void *) (struct Unk02010668_11 *) func_0200e724(
+                  (void *) func_0200e724(
                       (struct Unk0200e724Z *) (*(struct Unkov028_020dd700_3 *) &data_ov028_020dd700).mUnk_00->mUnk_17c,
                       0x257c, -1, 5, 0, 0, 0, 0, 0, 0),
                   0);
-    ((CActor *) a0)->func_v6();
-    ((CActor *) a0)->func_v5(1, 0);
-    ((CActor *) a0)->func_v9(0x80000, 0x60000);
+    a0->func_v6();
+    a0->func_v5(1, 0);
+    a0->func_v9(0x80000, 0x60000);
 }
 
 void CDemoSky::func_v3() {

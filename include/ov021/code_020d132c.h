@@ -2,8 +2,7 @@
 
 #include "types.h"
 
-struct Unkov021_020d1934;
-struct Unkov021_020d1894Y;
+class CNameEntryUsScene;
 
-void func_ov021_020d1894(struct Unkov021_020d1894Y *a0);
-void func_ov021_020d1934(struct Unkov021_020d1934 *a0, s32 a1);
+void func_ov021_020d1894(CNameEntryUsScene *a0);
+void func_ov021_020d1934(CNameEntryUsScene *a0, s32 a1);

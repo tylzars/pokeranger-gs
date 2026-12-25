@@ -32,29 +32,6 @@ const u16 data_ov004_022aff08[2][2] = {{0x20, 0x18}, {0x20, 0xc}};
 struct Unkov004_02296d74Z *data_ov004_022f1ac4;
 const char *data_ov004_022b2cc4[2] = {"msg/lc_m.NFTR.l", "msg/lc_s.NFTR.l"};
 
-struct Unkov004_02281cccC_5 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
-struct Unkov004_02281cccB_5 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ struct Unkov004_02281cccC_5 mUnk_10;
-    /* 11 */ u8 pad_11[0x3];
-};
-
-struct Unk020bd52c_4 {
-    /* 0000 */ u32 mUnk_00;
-    /* 0004 */ u8 mUnk_04;
-    /* 0005 */ u8 pad_05[0x1b];
-    /* 0020 */ struct Unkov004_02281cccB_5 mUnk_20;
-    /* 0034 */ u8 pad_34[0x3fcc];
-    /* 4000 */ u16 mUnk_4000;
-    /* 4002 */ u8 pad_4002[0x2];
-    /* 4004 */ void *mUnk_4004;
-};
-
 struct Unk0206abb0_2 {
     /* 00 */ struct Unk0206ac44B *mUnk_00;
     /* 04 */ s32 (*mUnk_04)(...);
@@ -95,7 +72,7 @@ void func_ov004_022969a4(void) {
     if (func_ov004_02281be4() == 6) {
         for (v2 = 0; v2 < 2; v2++) {
             (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_674[v2] =
-                (int) ((struct Unk020bd52c_4 *) LoadFile((const u8 *) data_ov004_022b2cbc[v2], 0, 4));
+                (int) LoadFile((const u8 *) data_ov004_022b2cbc[v2], 0, 4);
             func_0206ab8c(
                 (NNSG2dFont *) &(*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_00[v2],
                 (NNSG2dBinaryFileHeader *) (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_674[v2]);
@@ -103,7 +80,7 @@ void func_ov004_022969a4(void) {
     } else {
         for (v2 = 0; v2 < 2; v2++) {
             (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_674[v2] =
-                (int) ((struct Unk020bd52c_4 *) LoadFile((const u8 *) data_ov004_022b2cc4[v2], 0, 4));
+                (int) LoadFile((const u8 *) data_ov004_022b2cc4[v2], 0, 4);
             func_0206ab8c(
                 (NNSG2dFont *) &(*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_00[v2],
                 (NNSG2dBinaryFileHeader *) (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_674[v2]);

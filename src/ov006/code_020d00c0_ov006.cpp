@@ -100,19 +100,14 @@ struct Unkov006_020d02bcY {
     /* 50 */ u8 mUnk_50[0x4];
 };
 
-struct Unkov006_020d02bcX {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-};
-
 extern u8 data_ov006_020d0648[];
 extern u8 data_ov006_020d0660[];
 
 void CCommuErrorMessageScene::func_v10() {
     s32 v2;
 
-    ((UnkVirtuals *) (struct Unkov006_020d02bcY *) this)->func_v9();
-    struct Unkov006_020d02bcX *v1 = (*(struct Unkov006_020d02bcX **) &data_020aa2d4);
+    ((UnkVirtuals *) this)->func_v9();
+    CBinaryFileLoadManage *v1 = data_020aa2d4;
     v2 = (s64) v1->mUnk_08;
     ((CBinaryFileLoadManage *) v1)->func_02002960(0, (void *) data_ov006_020d0648, 0x18a, (void *) data_ov006_020d0660);
     func_0200a894((struct Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14);
@@ -150,27 +145,13 @@ void CCommuErrorMessageScene::func_v12() {
     func_02009094(&data_020aa770);
 }
 
-struct Unk020b61b0_31 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 s32 CCommuErrorMessageScene::func_v2() {
     void *v1;
-    struct Unk020b61b0_31 *v2;
+    UnkStruct_020b61b0 *v2;
     s32 v3;
 
     v1 = ((u8 *) &data_020b4da4);
-    v2 = ((struct Unk020b61b0_31 *) &data_020b61b0);
+    v2 = &data_020b61b0;
     ((UnkStruct_020b4da4 *) v1)->func_0201d5b4();
     v3 = mUnk_10;
     switch (v3) {

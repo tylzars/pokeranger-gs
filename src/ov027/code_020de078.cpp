@@ -162,12 +162,12 @@ void CRangerNetScene::func_v22() {
     }
     mUnk_2400 = (UnkStruct_ov027_020e3460 *) v9;
     func_ov027_020e348c((struct Unkov027_020e3460 *) mUnk_2400, this, (struct Unk02016c84Y *) &mUnk_10);
-    struct Unkov027_020e84e0 *v10 = (struct Unkov027_020e84e0 *) operator new(0xc);
+    UnkStruct_ov027_020e84e0 *v10 = (UnkStruct_ov027_020e84e0 *) operator new(0xc);
     if (v10 != 0) {
         v10 = func_ov027_020e84e0(v10);
     }
     mUnk_2410 = (UnkStruct_ov027_020e84e0 *) v10;
-    func_ov027_020e84f8((struct Unkov027_020e84e0 *) mUnk_2410, (s32) &mUnk_10, (s32) mUnk_2398);
+    func_ov027_020e84f8((UnkStruct_ov027_020e84e0 *) mUnk_2410, (s32) &mUnk_10, (s32) mUnk_2398);
     mUnk_2404 = new UnkStruct_ov027_020e1754();
     func_ov027_020e17ec((struct Unkov027_020e17ec *) mUnk_2404, (s32) this, (UnkStruct_02016094 *) &mUnk_10);
     struct Unkov027_020e24d4 *v12 = (struct Unkov027_020e24d4 *) operator new(0xc);
@@ -176,17 +176,17 @@ void CRangerNetScene::func_v22() {
     }
     mUnk_2408 = (UnkStruct_ov027_020e24d4 *) v12;
     func_ov027_020e24ec((struct Unkov027_020e24d4 *) mUnk_2408, (s32) &mUnk_10);
-    struct Unkov027_020e3460 *v13 = (struct Unkov027_020e3460 *) operator new(0x18);
+    UnkStruct_ov027_020e8268 *v13 = (UnkStruct_ov027_020e8268 *) operator new(0x18);
     if (v13 != 0) {
         v13 = func_ov027_020e8268(v13);
     }
     mUnk_240c = (UnkStruct_ov027_020e8268 *) v13;
-    func_ov027_020e8294((struct Unkov027_020e3460 *) mUnk_240c, this, (s32) &mUnk_10, (s32) mUnk_2398);
+    func_ov027_020e8294((UnkStruct_ov027_020e8268 *) mUnk_240c, this, (s32) &mUnk_10, (s32) mUnk_2398);
     mUnk_241c = new UnkStruct_ov027_020e8de0(this);
     mUnk_241c->func_ov027_020e92e0();
     UnkStruct_ov027_020d68c0 *v14 = (UnkStruct_ov027_020d68c0 *) operator new(0x16c);
     if (v14 != 0) {
-        v14 = (UnkStruct_ov027_020d68c0 *) func_ov027_020d68c0((struct Unkov027_020d68c0 *) v14, (s32) this);
+        v14 = (UnkStruct_ov027_020d68c0 *) func_ov027_020d68c0(v14, (s32) this);
     }
     mUnk_2420 = (UnkStruct_ov027_020d68c0 *) v14;
     UnkStruct_ov027_020d801c *v15 = (UnkStruct_ov027_020d801c *) operator new(0x408);

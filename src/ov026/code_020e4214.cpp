@@ -335,7 +335,7 @@ struct Unkov026_020e4bc8Z {
 
 void CMultiPlayTradeScene::func_v24() {
     struct Unkov026_020e4bc8Z *a0 = (struct Unkov026_020e4bc8Z *) this;
-    if (::func_ov026_020e4c9c((struct Unkov026_020e4c9cY *) a0) != 0) {
+    if (::func_ov026_020e4c9c((CMultiPlayTradeScene *) a0) != 0) {
         return;
     }
     if (a0->mUnk_258c != 0 && func_02062524((struct Unk02062524Z *) a0) == 0) {
@@ -346,7 +346,7 @@ void CMultiPlayTradeScene::func_v24() {
         }
         a0->mUnk_258c = 0;
     }
-    if (::func_ov026_020e4f90((struct Unkov026_020e4f90Z *) a0) != 0) {
+    if (::func_ov026_020e4f90((CMultiPlayTradeScene *) a0) != 0) {
         return;
     }
     if (((CMultiPlayTradeScene *) a0)->func_ov026_020e50e0(func_0201692c((struct Unk020169a8Z *) a0->mUnk_10, 1)) !=

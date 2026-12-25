@@ -416,7 +416,7 @@ s32 func_ov018_020d0864(struct Unkov018_020d0864 *a0) {
             func_ov018_020d1e54((s32) a0);
             return -2;
         case 1:
-            func_ov018_020d2130((struct Unkov018_020d2130 *) a0);
+            func_ov018_020d2130((CStylerCustomScene *) a0);
             break;
         case 2:
             func_ov018_020d2198(a0);
