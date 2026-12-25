@@ -1,0 +1,32 @@
+#pragma once
+
+#include "registers.h"
+#include "types.h"
+#include "code_02075ff8.h"
+
+struct Unk02076130;
+
+struct Unk02076130 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_02075da8(void);
+void func_02075e48(const void *a0, u32 a1, u32 a2);
+void func_02075eb8(void);
+void func_02075f00(void);
+void func_02075f48(const void *a0, u32 a1, u32 a2);
+void func_02075fb4(void);
+
+#ifdef __cplusplus
+}
+#endif
