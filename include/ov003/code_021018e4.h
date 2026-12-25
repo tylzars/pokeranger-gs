@@ -46,10 +46,10 @@ struct Unkov003_0211618c;
 struct Unkov003_02122cd8;
 struct Unkov003_02125534;
 
-class UnkStruct_02101df4 : public UnkStruct_020a29a4 {
+class CSkyColorFilter : public CDrawable {
 public:
-    UnkStruct_02101df4();
-    virtual ~UnkStruct_02101df4() {}
+    CSkyColorFilter();
+    virtual ~CSkyColorFilter() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -137,12 +137,12 @@ public:
     virtual void func_v8(s32 a1);
 
     /* 0004 */ struct Unk0200d080 mUnk_04;
-    /* 0018 */ UnkStruct_0210bee0 mUnk_18;
-    /* 0cfc */ UnkStruct_02101df4 mUnk_cfc;
+    /* 0018 */ CSkyPlayer mUnk_18;
+    /* 0cfc */ CSkyColorFilter mUnk_cfc;
     /* 0d14 */ u8 pad_d14[0x10];
     /* 0d24 */ struct Unkov003_0210baec mUnk_d24;
-    /* 0df4 */ UnkStruct_021128d0 mUnk_df4;
-    /* 0e08 */ UnkStruct_0200e470 mUnk_e08;
+    /* 0df4 */ CSkyUpper mUnk_df4;
+    /* 0e08 */ CActorDataManage mUnk_e08;
     /* 0e40 */ s32 mUnk_e40;
     /* 0e44 */ s32 mUnk_e44;
     /* 0e48 */ s32 mUnk_e48;

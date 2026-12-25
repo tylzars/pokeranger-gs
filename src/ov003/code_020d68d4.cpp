@@ -16,7 +16,7 @@
 #include "main/code_0205ea50.h"
 #include "main/code_0200ab40.h"
 
-void UnkStruct_ov003_020d5eb8::func_v10() {
+void CCaptureUpperNormalScreen::func_v10() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -56,7 +56,7 @@ struct Unkov003_020d6958W {
     /* 2534 */ struct Unk02012f04B *mUnk_2534;
 };
 
-void func_ov003_020d6958(UnkStruct_ov003_020d5eb8 *p) {
+void func_ov003_020d6958(CCaptureUpperNormalScreen *p) {
     struct Unkov003_020d6958W *a0 = (struct Unkov003_020d6958W *) p;
     s32 v1;
     void *v3;
@@ -105,7 +105,7 @@ struct Unkov003_0211ad9c_m {
 };
 
 // non-matching: regs, order: 11 words differ (first +0xc)
-void func_ov003_020d6a84(UnkStruct_ov003_020d5eb8 *a0) {
+void func_ov003_020d6a84(CCaptureUpperNormalScreen *a0) {
     s32 v1;
     s32 v3;
 
@@ -172,7 +172,7 @@ struct Unkov002_02117438_2 {
 
 // non-matching: size, frame: 533 words differ (first +0x4): the data_020aa770 pointer and the counter in swapped
 // registers
-void func_ov003_020d6b74(UnkStruct_ov003_020d5eb8 *a0) {
+void func_ov003_020d6b74(CCaptureUpperNormalScreen *a0) {
     s32 v2;
     s32 v3;
 
@@ -415,7 +415,7 @@ void func_ov003_020d6ee8(struct Unkov003_020d67f0 *a0) {
     }
 }
 
-void UnkStruct_ov003_020d5eb8::func_ov003_020d6fdc() {
+void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
     struct Unkov003_020d6fdcU *v1;
     s32 v5;
     s32 v4;
@@ -519,7 +519,7 @@ struct Unk0201a5f8_2 {
     /* e0 */ s32 mUnk_e0;
 };
 
-void func_ov003_020d73f8(UnkStruct_ov003_020d5eb8 *a0, s32 a1) {
+void func_ov003_020d73f8(CCaptureUpperNormalScreen *a0, s32 a1) {
     struct Unkov003_0211ad9c_m *v1;
     s32 v2;
     s32 v3;

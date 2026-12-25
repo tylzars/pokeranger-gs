@@ -33,7 +33,7 @@ s32 data_020a8360[168] = {
     0x67b, 0x67c, 0x67d, 0x67e, 0x67f, 0x680, 0x681, 0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689, 0x68a,
     0x68b, 0x68c, 0x68d, 0x68e, 0x690, 0x691, 0x692, 0x693};
 
-void UnkStruct_020524c8::func_v6() {
+void CLineBase::func_v6() {
     mUnk_0c = 0;
     mUnk_08 = 0;
     mUnk_10 = 0;
@@ -87,15 +87,15 @@ s32 func_02052954(struct Unk02052954B *a0, struct Unk02052954_2 *a1) {
     return 1;
 }
 
-void UnkStruct_020e5298::func_02052988(struct Unk020139a0B *a1) {
-    func_02052910((struct Unk02052688 *) this, a1, UnkStruct_020524c8::mUnk_08 - 1);
+void CCaptureStylerLine::func_02052988(struct Unk020139a0B *a1) {
+    func_02052910((struct Unk02052688 *) this, a1, CLineBase::mUnk_08 - 1);
 }
 
-s32 UnkStruct_020524c8::func_v7() {
+s32 CLineBase::func_v7() {
     return mUnk_10;
 }
 
-s32 UnkStruct_020524c8::func_v8(s32 a1) {
+s32 CLineBase::func_v8(s32 a1) {
     u32 v1;
     u32 v2;
     s32 *v3;
@@ -134,9 +134,9 @@ struct Unk02052a1c_58 {
     /* 04 */ struct Unk02052b14 *mUnk_04;
 };
 
-Unk02052a1cA::Unk02052a1cA() : mUnk_04(0) {}
+CPokemonSkillScriptManage::CPokemonSkillScriptManage() : mUnk_04(0) {}
 
-Unk02052a1cA::~Unk02052a1cA() {
+CPokemonSkillScriptManage::~CPokemonSkillScriptManage() {
     func_02052b14((struct Unk02052a1c_58 *) this);
 }
 
@@ -376,7 +376,7 @@ struct Unk020a8608_3 {
     /* 38 */ s32 (*mUnk_38)(...);
 };
 
-UnkStruct_02052d68::UnkStruct_02052d68() : mUnk_80(0), mUnk_19c(0) {}
+CPokemonSkill::CPokemonSkill() : mUnk_80(0), mUnk_19c(0) {}
 
 struct Unkov003_0211e4dc_90 {
     /* 00 */ struct Unk020a1e78 *mUnk_00;
@@ -510,7 +510,7 @@ struct Unk02052da4_60 {
     /* 40a */ u8 pad_40a[0x2];
 };
 
-UnkStruct_02052d68::~UnkStruct_02052d68() {
+CPokemonSkill::~CPokemonSkill() {
     func_02052f98((struct Unk02052da4_60 *) this);
 }
 
@@ -629,7 +629,7 @@ void func_02052f98(struct Unk02052da4_60 *a0) {
     a0->mUnk_198 = 0;
 }
 
-void func_02053038(UnkStruct_02052d68 *a0, s32 a1) {
+void func_02053038(CPokemonSkill *a0, s32 a1) {
     if (a1 == 0xffff) {
         a1 = 1;
     }
@@ -649,7 +649,7 @@ void func_02053038(UnkStruct_02052d68 *a0, s32 a1) {
     func_0205341c(a0, a0->mUnk_180, 1);
 }
 
-void func_020530b4(UnkStruct_02052d68 *a0, s32 a1) {
+void func_020530b4(CPokemonSkill *a0, s32 a1) {
     if (a1 == 0xffff) {
         a1 = 1;
     }
@@ -668,7 +668,7 @@ void func_020530b4(UnkStruct_02052d68 *a0, s32 a1) {
     func_0205341c(a0, a0->mUnk_180, 0);
 }
 
-void func_02053128(UnkStruct_02052d68 *a0) {
+void func_02053128(CPokemonSkill *a0) {
     a0->mUnk_42 = 0;
     a0->mUnk_40 = 1;
     a0->mUnk_44 = 0;

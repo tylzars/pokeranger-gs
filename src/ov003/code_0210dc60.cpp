@@ -17,7 +17,7 @@
 #include "ov003/code_02102428.h"
 #include "unk_virtuals.h"
 
-void UnkStruct_0210bee0::func_ov003_0210dc60() {
+void CSkyPlayer::func_ov003_0210dc60() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -136,9 +136,9 @@ void func_ov003_0210de04(struct Unkov003_0210de04X *a0) {
         return;
     }
     func_02010668((void *) &a0->mUnk_6b8, (void *) v1, 0);
-    ((UnkStruct_020103f4 *) &a0->mUnk_6b8)->func_v5(1, 1);
-    ((UnkStruct_020103f4 *) &a0->mUnk_6b8)->func_v10((Unk020031ac *) ((UnkVirtuals *) a0)->func_v11());
-    ((UnkStruct_020103f4 *) &a0->mUnk_6b8)->func_v6();
+    ((CActor *) &a0->mUnk_6b8)->func_v5(1, 1);
+    ((CActor *) &a0->mUnk_6b8)->func_v10((Unk020031ac *) ((UnkVirtuals *) a0)->func_v11());
+    ((CActor *) &a0->mUnk_6b8)->func_v6();
 }
 
 void func_ov003_0210dea8(struct Unkov003_0210a16c *a0) {

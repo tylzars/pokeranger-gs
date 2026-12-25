@@ -4,7 +4,7 @@
 #include "main/code_02052d68.h"
 #include "types.h"
 
-class UnkStruct_02053858 : public UnkStruct_020507c0 {
+class UnkStruct_02053858 : public CActorEffect {
 public:
     BOOL func_02053858_inline() {
         return mUnk_1e6 != 0 && mUnk_1e6 != 4;

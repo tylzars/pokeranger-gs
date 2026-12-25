@@ -786,7 +786,7 @@ void func_ov003_020f6d54(struct Unkov003_020ef63c *a0) {
                     a0->mUnk_21b = (unsigned char) (v4);
                     v4 = a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_24 : 0;
                     v4->mUnk_18 = 1;
-                    func_02055d44((UnkStruct_02052d68 *) (a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_24 : 0),
+                    func_02055d44((CPokemonSkill *) (a0->mUnk_2c38 ? a0->mUnk_2c38->mUnk_24 : 0),
                                   (UnkStruct_0211d980 *) a0, 0, 0, 0x800, 0x1000, 0, 0, 0);
                     a0->mUnk_700 = 2;
                     a0->mUnk_6e4 = 0xa;

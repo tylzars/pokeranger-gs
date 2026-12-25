@@ -201,7 +201,7 @@ void func_ov028_020d8888(struct Unkov028_020d8888 *a0, struct Unkov028_020d2924_
     a1->mUnk_08 = 0x80000;
     a1->mUnk_0c = 0x60000;
     (*(struct Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_08(((struct Unk020c15a8_13 *) &data_020c15a8));
-    ((UnkStruct_020d7998 *) &a0->mUnk_0c)->func_ov028_020d79e8();
+    ((CDemoLine *) &a0->mUnk_0c)->func_ov028_020d79e8();
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
     func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd354);
@@ -940,7 +940,7 @@ void func_ov028_020d8a0c(struct Unkov028_020d8a0c *a0, struct Unkov028_020d8a0cB
 
     (*(struct Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_18(((struct Unk020c15a8_13 *) &data_020c15a8), a2);
     if (((*(struct Unk020c15a8_13 *) &data_020c15a8).mUnk_20 & 1) != 0) {
-        ((UnkStruct_020d7998 *) &a0->mUnk_0c)->func_ov028_020d7a74(a2);
+        ((CDemoLine *) &a0->mUnk_0c)->func_ov028_020d7a74(a2);
     }
     v1 = a0->mUnk_04;
     switch (v1) {
@@ -971,13 +971,13 @@ void func_ov028_020d8a0c(struct Unkov028_020d8a0c *a0, struct Unkov028_020d8a0cB
 }
 
 void UnkStruct_020d8864::func_v5(s32 a1) {
-    ((UnkStruct_02062ee0 *) &data_020c15a8)->func_02063264();
+    ((CTutorialManage *) &data_020c15a8)->func_02063264();
     func_0200e978(&((struct Unkov028_020d8e0cZ *) a1)->mUnk_17c);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) ((struct Unkov028_020d8e0cZ *) a1)->mUnk_1d8);
 }
 
 void UnkStruct_020d8864::func_v3() {
-    ((UnkStruct_02062ee0 *) &data_020c15a8)->func_v3();
+    ((CTutorialManage *) &data_020c15a8)->func_v3();
     mUnk_0c.func_ov028_020d7c40();
 }
 
@@ -1071,7 +1071,7 @@ void func_ov028_020d8c34(struct Unkov028_020d8c34 *a0, struct Unkov028_020d8c34B
     a1->mUnk_08 = 0x100000;
     a1->mUnk_0c = 0x270000;
     func_ov028_020d6184((struct Unkov028_020d5e64_3 *) &a0->mUnk_0c, 0, 1, 0, 0x100, 0x2f0);
-    ((UnkStruct_020d5b8c *) &a0->mUnk_0c)->func_ov028_020d7820(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
+    ((CDemoLargeBmpMap *) &a0->mUnk_0c)->func_ov028_020d7820(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
     pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 | 2) << 8;

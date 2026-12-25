@@ -9,7 +9,7 @@ struct Unkov023_020d053c;
 struct Unkov023_020d0420;
 struct Unkov023_020d0434;
 struct Unk01ff8050B;
-class UnkStruct_ov023_020d00c0;
+class CWaterScene;
 struct Unkov023_020d0b34U;
 
 struct Unkov023_020d0b34U {

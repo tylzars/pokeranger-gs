@@ -10,7 +10,7 @@
 #include "main/code_0200e724.h"
 #include "main/code_02012fe8.h"
 
-static inline void func_0200f4a8_inline(struct Unk0200fe58C *a0, s32 a1, u32 a2, UnkStruct_0201032c **a3, s32 a4) {
+static inline void func_0200f4a8_inline(struct Unk0200fe58C *a0, s32 a1, u32 a2, CActorDLCell **a3, s32 a4) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2;
     a0->mUnk_08 = a3;
@@ -21,8 +21,8 @@ static inline void func_0200f4a8_inline(struct Unk0200fe58C *a0, s32 a1, u32 a2,
     }
 }
 
-UnkStruct_0201032c **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, struct Unk0200f4a8Y *a2,
-                                   UnkStruct_0201032c **a3, s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8) {
+CActorDLCell **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, struct Unk0200f4a8Y *a2,
+                             CActorDLCell **a3, s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8) {
     unsigned long b = a2->mUnk_18;
     struct Unk0200f4a8X *c = a2->mUnk_1c;
     s32 d = 0;
@@ -63,9 +63,9 @@ UnkStruct_0201032c **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B *
                         o += func_02012fe8(n->mNumOAMAttrs, 1, 0);
                     }
                     if (a5 & 0x40) {
-                        h += sizeof(UnkStruct_0201032c);
+                        h += sizeof(CActorDLCell);
                     } else {
-                        h += sizeof(UnkStruct_0201032c) * 2;
+                        h += sizeof(CActorDLCell) * 2;
                     }
                     h += o;
                 }
@@ -102,7 +102,7 @@ UnkStruct_0201032c **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B *
                 NNSG2dCellDataWithBR *n = NNS_G2dGetCellDataByIdx(s, (u16) j);
                 s32 t;
                 s32 u = func_02012fe8(n->mNumOAMAttrs, 1, (a5 & 0x20) != 0);
-                UnkStruct_0201032c *v = new (r) UnkStruct_0201032c(r + sizeof(UnkStruct_0201032c), u, n->mNumOAMAttrs);
+                CActorDLCell *v = new (r) CActorDLCell(r + sizeof(CActorDLCell), u, n->mNumOAMAttrs);
                 a0->mUnk_24[k2].mUnk_08[j] = v;
                 s32 m = a6[c[i].mUnk_04];
                 s32 w = 0;
@@ -112,12 +112,12 @@ UnkStruct_0201032c **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B *
                 func_02013018((struct Unk02013018Y *) n, (struct Unk02013018X *) a0->mUnk_20[m].mUnk_00,
                               (struct Unk02013018W *) ((a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0),
                               (struct Unk02013018V *) &v->mUnk_10, w, &t);
-                r += u + sizeof(UnkStruct_0201032c);
+                r += u + sizeof(CActorDLCell);
                 v->mUnk_30 = t;
                 v->mUnk_34 = (a5 & 0x20) != 0;
                 if (!(a5 & 0x40)) {
                     u = func_02012fe8(n->mNumOAMAttrs, 1, 1);
-                    v = new (r) UnkStruct_0201032c(r + sizeof(UnkStruct_0201032c), u, n->mNumOAMAttrs);
+                    v = new (r) CActorDLCell(r + sizeof(CActorDLCell), u, n->mNumOAMAttrs);
                     struct Unk0200fe58C *z = &a0->mUnk_24[k2];
                     if (z->mUnk_0c != 0) {
                         z->mUnk_0c[j] = v;
@@ -125,7 +125,7 @@ UnkStruct_0201032c **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B *
                     m = a6[c[i].mUnk_04];
                     func_02013018((struct Unk02013018Y *) n, (struct Unk02013018X *) a0->mUnk_20[m].mUnk_00, 0,
                                   (struct Unk02013018V *) &v->mUnk_10, (a5 & 8) && f[k2] != 0, &t);
-                    r += u + sizeof(UnkStruct_0201032c);
+                    r += u + sizeof(CActorDLCell);
                     v->mUnk_30 = t;
                     v->mUnk_34 = 1;
                 }
@@ -137,8 +137,8 @@ UnkStruct_0201032c **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B *
                     a0->mUnk_24[k2].mUnk_10 = ((s32 *) r)[2];
                     u16 *x = (u16 *) (r + 0xc);
                     for (s32 j = 0; j < s->mNumCells; j++) {
-                        UnkStruct_0201032c *v = a0->mUnk_24[k2].mUnk_08[j];
-                        UnkStruct_0201032c *w = a0->mUnk_24[k2].mUnk_0c != 0 ? a0->mUnk_24[k2].mUnk_0c[j] : 0;
+                        CActorDLCell *v = a0->mUnk_24[k2].mUnk_08[j];
+                        CActorDLCell *w = a0->mUnk_24[k2].mUnk_0c != 0 ? a0->mUnk_24[k2].mUnk_0c[j] : 0;
                         s32 t = 0;
                         u16 *y = x;
                         if (v != 0) {

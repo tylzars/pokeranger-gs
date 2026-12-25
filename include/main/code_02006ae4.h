@@ -110,8 +110,8 @@ void **func_02006d08(void **a0);
 void func_02006d98(struct Unk02006d08_4 *a0);
 void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
                    s32 a12, s32 a13, s32 a14);
-void func_02007228(UnkStruct_02006cf8 *a0, s32 a1, s32 a2, s32 a3);
-void func_0200724c(UnkStruct_02006cf8 *a0, s32 a1, s32 a2);
+void func_02007228(COBJText *a0, s32 a1, s32 a2, s32 a3);
+void func_0200724c(COBJText *a0, s32 a1, s32 a2);
 void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7);
 void func_02007638(struct Unk0200747c *a0);
 void func_02007660(struct Unk0200747c *a0);

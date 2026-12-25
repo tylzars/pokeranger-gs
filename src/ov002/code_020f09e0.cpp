@@ -11,7 +11,7 @@
 #include "main/code_02000b98.h"
 
 void UnkStruct_020f0934::func_v49(void *a1, s32 a2) {
-    UnkStruct_020d3fe4 *g = (UnkStruct_020d3fe4 *) a1;
+    CFieldContext *g = (CFieldContext *) a1;
     BOOL n;
     struct Unk020031ac *p;
     s32 t;
@@ -887,9 +887,9 @@ UnkStruct_02122884::~UnkStruct_02122884() {}
 
 UnkStruct_02122784::~UnkStruct_02122784() {}
 
-UnkStruct_020f1044::UnkStruct_020f1044() {}
+CFieldTargetObjectStayRock::CFieldTargetObjectStayRock() {}
 
-s32 UnkStruct_020f1044::func_v30() {
+s32 CFieldTargetObjectStayRock::func_v30() {
     void *a0 = (void *) this;
     func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0);
 }

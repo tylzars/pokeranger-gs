@@ -14,7 +14,7 @@ struct Unkov003_020d4d38B;
 struct Unkov003_020d52a8;
 struct Unkov003_020d52bc;
 
-class UnkStruct_ov003_020ee588 : public UnkStruct_020a29a4 {
+class UnkStruct_ov003_020ee588 : public CDrawable {
 public:
     UnkStruct_ov003_020ee588()
         : mUnk_14(0), mUnk_18(0), mUnk_1c(0), mUnk_20(0), mUnk_24(0x1000), mUnk_28(0x1000), mUnk_2c(0x7fff) {}
@@ -40,8 +40,8 @@ struct UnkStruct_020d4908 {
     ~UnkStruct_020d4908();
 
     /* 0000 */ struct UnkStruct_0205aec4 mUnk_00[3];
-    /* 117c */ UnkStruct_020103f4 mUnk_117c;
-    /* 1350 */ UnkStruct_020103f4 mUnk_1350;
+    /* 117c */ CActor mUnk_117c;
+    /* 1350 */ CActor mUnk_1350;
     /* 1524 */ u16 mUnk_1524;
     /* 1526 */ u8 pad_1526[0x2];
     /* 1528 */ s32 mUnk_1528;
@@ -53,8 +53,8 @@ struct UnkStruct_020d5304 {
     UnkStruct_020d5304();
     ~UnkStruct_020d5304();
 
-    /* 000 */ UnkStruct_020103f4 mUnk_00;
-    /* 1d4 */ UnkStruct_020103f4 mUnk_1d4;
+    /* 000 */ CActor mUnk_00;
+    /* 1d4 */ CActor mUnk_1d4;
     /* 3a8 */ UnkStruct_0205aec4 mUnk_3a8;
     /* 97c */ u8 pad_97c[0x8];
 };

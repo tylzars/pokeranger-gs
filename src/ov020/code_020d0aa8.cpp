@@ -11,7 +11,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_02022580.h"
 
-s32 UnkStruct_ov020_020d00c0::func_v2() {
+s32 CNameEntryScene::func_v2() {
     UnkStruct_020b617c *v1 = &data_020b617c;
     UnkStruct_020aa770 *v2 = &data_020aa770;
     UnkStruct_020aa0f4 *v3 = data_020aa0f4.func_0200148c();

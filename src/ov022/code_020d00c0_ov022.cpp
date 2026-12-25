@@ -24,7 +24,7 @@
 #include "main/code_0205c43c.h"
 #include "main/code_02022580.h"
 
-UnkStruct_ov022_020d00c0::UnkStruct_ov022_020d00c0() {}
+CBossProduceScene::CBossProduceScene() {}
 
 u8 data_ov022_020d0bec[16] = "InitGraphics";
 u8 data_ov022_020d0c50[48] = {0x42, 0x6f, 0x73, 0x73, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x65, 0x53,
@@ -32,7 +32,7 @@ u8 data_ov022_020d0c50[48] = {0x42, 0x6f, 0x73, 0x73, 0x50, 0x72, 0x6f, 0x64, 0x
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-UnkStruct_ov022_020d00c0::~UnkStruct_ov022_020d00c0() {}
+CBossProduceScene::~CBossProduceScene() {}
 
 struct Unk02009064_8 {
     /* 00 */ u8 pad_00[0x28];
@@ -901,11 +901,11 @@ void func_ov022_020d03e8(struct Unkov022_020d03e8 *a0) {
     func_020224f0(((struct Unk020b61b0_6 *) &data_020b61b0), 1, 1, 1);
 }
 
-void UnkStruct_ov022_020d00c0::func_v12() {
+void CBossProduceScene::func_v12() {
     func_02017d5c((struct Unk02017d5cU_2 *) ((struct Unk02017d5cU *) (((s32) this) + 0x28)));
 }
 
-s32 UnkStruct_ov022_020d00c0::func_v2() {
+s32 CBossProduceScene::func_v2() {
     UnkStruct_020b617c *v1 = &data_020b617c;
 
     mUnk_28.func_02017f4c(0x1000);
@@ -1044,12 +1044,12 @@ s32 UnkStruct_ov022_020d00c0::func_v2() {
     return -2;
 }
 
-void UnkStruct_ov022_020d00c0::func_v3() {
+void CBossProduceScene::func_v3() {
     func_020182e8((u8 *) (((s32) this) + 0x28));
 }
 
-void UnkStruct_ov022_020d00c0::func_v5() {}
+void CBossProduceScene::func_v5() {}
 
-void UnkStruct_ov022_020d00c0::func_v7(s32 a1) {
+void CBossProduceScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) ((s32) this + 0x28));
 }

@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unkov008_020d3024;
-class UnkStruct_ov008_020d00c0;
+class CBrowserScene;
 struct Unkov008_020d2fccZ;
 struct Unkov008_020d3370Z;
 struct Unkov008_020d39b8Z;
@@ -38,10 +38,10 @@ struct Unkov008_020d3d0cZ {
 
 extern u8 data_ov008_020d4440[];
 
-void func_ov008_020d2a84(UnkStruct_ov008_020d00c0 *a0, s32 a1);
-void func_ov008_020d2b4c(UnkStruct_ov008_020d00c0 *a0, s32 a1);
-void func_ov008_020d2db8(UnkStruct_ov008_020d00c0 *a0, s32 a1);
-void func_ov008_020d2e78(UnkStruct_ov008_020d00c0 *a0, s32 a1);
+void func_ov008_020d2a84(CBrowserScene *a0, s32 a1);
+void func_ov008_020d2b4c(CBrowserScene *a0, s32 a1);
+void func_ov008_020d2db8(CBrowserScene *a0, s32 a1);
+void func_ov008_020d2e78(CBrowserScene *a0, s32 a1);
 s32 func_ov008_020d2fcc(struct Unkov008_020d2fccZ *a0, s32 a1);
 void func_ov008_020d3024(struct Unkov008_020d3024 *a0);
 void func_ov008_020d30fc(struct Unkov008_020d3024 *a0);

@@ -18,10 +18,10 @@ struct Unkov027_020e348c;
 struct Unkov027_020e8294;
 struct Unkov027_020e8de0;
 
-class UnkStruct_021089d0 : public UnkStruct_02124a90 {
+class CFieldUpperPokemon : public UnkStruct_02124a90 {
 public:
-    UnkStruct_021089d0();
-    virtual ~UnkStruct_021089d0();
+    CFieldUpperPokemon();
+    virtual ~CFieldUpperPokemon();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -36,10 +36,10 @@ public:
     /* 40 */ UnkStruct_02016094 mUnk_40;
 };
 
-class UnkStruct_02108b04 : public UnkStruct_02124a90 {
+class CFieldUpperTarget : public UnkStruct_02124a90 {
 public:
-    UnkStruct_02108b04();
-    virtual ~UnkStruct_02108b04();
+    CFieldUpperTarget();
+    virtual ~CFieldUpperTarget();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();

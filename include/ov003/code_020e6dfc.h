@@ -8,7 +8,7 @@ struct Unk02010668_18;
 struct Unkov003_020e6f5c_14;
 struct Unk0200cef8;
 struct Unk0200e61cZ;
-class UnkStruct_020e71e0;
+class CCaptureCircle;
 struct Unkov003_020e6e48Y;
 struct Unkov003_020e6f5c;
 struct Unkov003_020e70bcZ;
@@ -89,8 +89,8 @@ struct Unkov003_020e7380Z {
 
 s32 func_ov003_020e70bc(struct Unkov003_020e7380Z a0, struct Unkov003_020e70bcY a1);
 s32 func_ov003_020e7130(struct Unkov003_020e70bcY a0, struct Unkov003_020e7380Z a1);
-void func_ov003_020e725c(UnkStruct_020e71e0 *a0, s32 a1);
-void func_ov003_020e72c4(UnkStruct_020e71e0 *a0);
+void func_ov003_020e725c(CCaptureCircle *a0, s32 a1);
+void func_ov003_020e72c4(CCaptureCircle *a0);
 s32 func_ov003_020e7380(s32 a0, s32 a1);
 void func_ov003_020e7448(struct Unk0200cef8 *a0);
 s32 func_ov003_020e762c(struct Unkov003_020e762cA a0, struct Unkov003_020de9c0 a1);

@@ -355,14 +355,14 @@ struct Unk020a2098 {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-UnkStruct_020064ac::UnkStruct_020064ac() : mUnk_08(8) {}
+CBGText::CBGText() : mUnk_08(8) {}
 
 struct Unk020064c4_2 {
     /* 00 */ struct Unk020a2098 *mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-UnkStruct_020064ac::~UnkStruct_020064ac() {
+CBGText::~CBGText() {
     func_0200650c((struct Unk020064c4_2 *) this);
 }
 
@@ -379,7 +379,7 @@ void func_0200650c(struct Unk020064c4_2 *a0) {
 
 void func_02006540(void) {}
 
-void func_02006544(UnkStruct_020064ac *a0, s32 a1, s32 a2, s32 a3) {
+void func_02006544(CBGText *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     u32 pl0;
@@ -440,7 +440,7 @@ void func_02006544(UnkStruct_020064ac *a0, s32 a1, s32 a2, s32 a3) {
     ((s32(*)(...)) MIi_CpuClearFast)(0, v2, 0x800);
 }
 
-void UnkStruct_020064ac::func_v2(s32 a1) {
+void CBGText::func_v2(s32 a1) {
     if (mUnk_04 != 0) {
         return;
     }
@@ -465,8 +465,8 @@ static inline void func_02006818_inline2(struct Unk0200696cB *e, NNSG2dFont *fon
     e->mUnk_18.mUnk_0c = b;
 }
 
-void func_02006818(UnkStruct_020064ac *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
-                   s32 a10, s32 a11) {
+void func_02006818(CBGText *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
+                   s32 a11) {
     if (a1 >= a0->mUnk_14) {
         return;
     }
@@ -538,7 +538,7 @@ void func_0200696c(struct Unk0200696c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     ((s32(*)(...)) func_020077f4)(&a0->mUnk_18, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, a5, a6);
 }
 
-void UnkStruct_020064ac::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void CBGText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     if (a1 >= mUnk_14) {
         return;
     }
@@ -557,7 +557,7 @@ void func_02006a6c(struct Unk02006a6c *a0, s32 a1, s32 a2, s32 a3) {
                   (s32) a3);
 }
 
-void UnkStruct_020064ac::func_v6(s32 a1, void *a2) {
+void CBGText::func_v6(s32 a1, void *a2) {
     func_0206ac44((NNSG2dFont *) func_02008fb8((s32) &data_020aa750, (s32) a1), 0, (u8 *) a2, 0);
 }
 

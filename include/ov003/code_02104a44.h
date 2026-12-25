@@ -83,8 +83,8 @@ struct Unkov003_0210566c {
     Unkov003_0210566c();
     ~Unkov003_0210566c();
 
-    /* 000 */ UnkStruct_02021698 mUnk_00;
-    /* 018 */ UnkStruct_02021698 mUnk_18;
+    /* 000 */ CScriptData mUnk_00;
+    /* 018 */ CScriptData mUnk_18;
     /* 030 */ u8 mUnk_30[0x224];
     /* 254 */ s32 mUnk_254;
 };

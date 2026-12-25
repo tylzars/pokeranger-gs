@@ -40,10 +40,10 @@ struct Unk020523b8Z {
     /* 242 */ u16 mUnk_242;
 };
 
-class UnkStruct_020524c8 {
+class CLineBase {
 public:
-    UnkStruct_020524c8();
-    virtual ~UnkStruct_020524c8();
+    CLineBase();
+    virtual ~CLineBase();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4(s32 a1, s32 a2);
@@ -64,13 +64,13 @@ public:
     /* 28 */ u8 pad_28[0x8];
 };
 
-class UnkStruct_020a7fec : public UnkStruct_020507c0 {
+class CActorEffectBullet : public CActorEffect {
 public:
-    UnkStruct_020a7fec() {
+    CActorEffectBullet() {
         mUnk_1e8 = 1;
         mUnk_242 = 0;
     }
-    virtual ~UnkStruct_020a7fec();
+    virtual ~CActorEffectBullet();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);
@@ -78,12 +78,12 @@ public:
     virtual void func_v28(void *a1);
 };
 
-class UnkStruct_020a808c : public UnkStruct_020507c0 {
+class CActorEffectDirect : public CActorEffect {
 public:
-    UnkStruct_020a808c() {
+    CActorEffectDirect() {
         mUnk_1e8 = 2;
     }
-    virtual ~UnkStruct_020a808c();
+    virtual ~CActorEffectDirect();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);
@@ -91,12 +91,12 @@ public:
     virtual void func_v28();
 };
 
-class UnkStruct_020a812c : public UnkStruct_020507c0 {
+class CActorEffectExplosion : public CActorEffect {
 public:
-    UnkStruct_020a812c() {
+    CActorEffectExplosion() {
         mUnk_1e8 = 3;
     }
-    virtual ~UnkStruct_020a812c();
+    virtual ~CActorEffectExplosion();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);
@@ -104,12 +104,12 @@ public:
     virtual void func_v28();
 };
 
-class UnkStruct_020a81c8 : public UnkStruct_020507c0 {
+class CActorEffectLump : public CActorEffect {
 public:
-    UnkStruct_020a81c8() {
+    CActorEffectLump() {
         mUnk_1e8 = 4;
     }
-    virtual ~UnkStruct_020a81c8();
+    virtual ~CActorEffectLump();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);

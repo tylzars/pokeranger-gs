@@ -14,8 +14,8 @@ struct Unk020141a8Z;
 struct Unk0201461cZ;
 struct Unk02022d24Y;
 class UnkStruct_020422a4;
-class UnkStruct_020d3fe4;
-class UnkStruct_020fb120;
+class CFieldContext;
+class CFieldWildPokemon;
 struct Unkov002_020f8854;
 struct Unkov002_02105590;
 

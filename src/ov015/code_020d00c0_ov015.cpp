@@ -24,13 +24,13 @@
 u8 data_ov015_020d1aec[16] = "InitGraphics";
 u8 data_ov015_020d1d3c[16] = "QuestScene.cpp";
 
-UnkStruct_ov015_020d00c0::UnkStruct_ov015_020d00c0() {
+CQuestScene::CQuestScene() {
     data_020b617c.func_02021d7c();
 }
 
-UnkStruct_ov015_020d00c0::~UnkStruct_ov015_020d00c0() {}
+CQuestScene::~CQuestScene() {}
 
-void UnkStruct_ov015_020d00c0::func_v9() {
+void CQuestScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 

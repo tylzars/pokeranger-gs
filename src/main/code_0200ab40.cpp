@@ -320,7 +320,7 @@ s32 func_0200b110(s32 a0, s32 a1, struct Unk0200ad34_2 *a2, s32 a3) {
     return 0;
 }
 
-Unk0200b300::Unk0200b300() {
+CG2DCell::CG2DCell() {
     mUnk_00 = 0;
     mUnk_04 = 0;
     mUnk_08 = 0;
@@ -334,7 +334,7 @@ Unk0200b300::Unk0200b300() {
     mUnk_84 = 0;
 }
 
-Unk0200b300::~Unk0200b300() {}
+CG2DCell::~CG2DCell() {}
 
 void func_0200b29c(struct Unk0200b29cZ *a0) {
     a0->mUnk_70 = 0x1000;
@@ -387,7 +387,7 @@ struct At0_ {
     u32 size : 2;
 };
 // non-matching: sched: 2 words differ (first +0x34): the second ldr of the point copy and the first str are swapped
-s32 func_0200b300(struct Unk0200b300 *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5) {
+s32 func_0200b300(struct CG2DCell *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5) {
     s32 v1;
     s32 v2;
     s32 v3;

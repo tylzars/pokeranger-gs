@@ -42,7 +42,7 @@ char data_ov026_020e6aac[12] = "%s%s%d%s%s";
 char data_ov026_020e6ab8[4] = "%s";
 char data_ov026_020e6abc[12] = "%s%d%s%s%s";
 
-void UnkStruct_020dcc04::func_v24() {
+void CMultiPlayQuestStartScene::func_v24() {
     UnkStruct_020422a4 *v1;
     s32 v2;
     s32 v3;
@@ -232,7 +232,7 @@ void func_ov026_020ddbb4(struct Unkov026_020ddbb4 *a0) {
     s32 v2;
     struct Unkov026_020ddbb4C **v3;
 
-    ((UnkStruct_02061d18 *) a0)->UnkStruct_02061d18::func_v3();
+    ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v3();
     G3X_Reset();
     v1 = ((struct Unk020ab4a0_3 *) &data_020ab4a0);
     func_0200ce88((struct Unk0200ce64 *) v1);
@@ -247,12 +247,12 @@ void func_ov026_020ddbb4(struct Unkov026_020ddbb4 *a0) {
     *(volatile s32 *) 0x4000540 = 1;
 }
 
-void UnkStruct_020dcc04::func_ov026_020ddc28(s32 a1) {
+void CMultiPlayQuestStartScene::func_ov026_020ddc28(s32 a1) {
     mUnk_23c8 = a1;
     mUnk_248c = 0;
 }
 
-void UnkStruct_020dcc04::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s32 a4) {
+void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s32 a4) {
     void *v1;
     void *v2;
     char *v3;
@@ -376,7 +376,7 @@ struct Unkov026_020ddc3cY {
     /* 3c */ u16 mUnk_3c;
 };
 
-UnkStruct_020de1a8::UnkStruct_020de1a8() {
+CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
     struct Unkov026_020d1f9c *v2;
     struct Unkov026_020d1f9c *v1;
 
@@ -397,7 +397,7 @@ UnkStruct_020de1a8::UnkStruct_020de1a8() {
     mUnk_08 = (struct Unk02009064 *) &data_020aa770;
 }
 
-UnkStruct_020de1a8::~UnkStruct_020de1a8() {
+CMultiPlayCaptureInfo::~CMultiPlayCaptureInfo() {
     func_ov026_020de358(this);
 }
 
@@ -407,7 +407,7 @@ struct Unk02009064_11 {
     /* 2c */ struct Unk02009064_11 *mUnk_2c;
 };
 
-void UnkStruct_020de1a8::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) {
+void CMultiPlayCaptureInfo::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) {
     *(s32 *) ((u8 *) this + 4) = (s32) a1;
     *(s32 *) ((u8 *) this + 0x5c) = a2;
     func_0200910c((void *) (*(s32 *) ((u8 *) this + 8)), 0x100010c);
@@ -429,7 +429,7 @@ void UnkStruct_020de1a8::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) {
     *(s32 *) ((u8 *) this + 0xb4) = 0;
 }
 
-void func_ov026_020de358(UnkStruct_020de1a8 *a0) {}
+void func_ov026_020de358(CMultiPlayCaptureInfo *a0) {}
 
 void func_ov026_020de35c(struct Unkov026_020de35cY *a0, struct Unkov026_020de35cX a1) {
     a0->mUnk_1c = a1.mUnk_00;

@@ -41,7 +41,7 @@ s32 UnkStruct_02124524::func_v0(s32 a1, s32 a2) {
     }
 }
 
-s32 UnkStruct_02124524::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 UnkStruct_02124524::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     UnkStruct_020ffee4 *v1;
     UnkStruct_020ffee4 *v2;
     s32 v3;
@@ -81,7 +81,7 @@ s32 UnkStruct_02124524::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 UnkStruct_02124524::func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 UnkStruct_02124524::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     if (mUnk_08 != NULL) {
         Unk020031ac p = *mUnk_08->func_v11();
         s32 dx = a2 - p.mUnk_00;
@@ -96,7 +96,7 @@ s32 UnkStruct_02124524::func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 UnkStruct_02124524::func_v3(UnkStruct_020d3fe4 *a1) {
+s32 UnkStruct_02124524::func_v3(CFieldContext *a1) {
     mUnk_24.mUnk_10 = 0;
     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, 0);
     mUnk_60 = 0;
@@ -116,7 +116,7 @@ u16 UnkStruct_02124524::func_v0(u16 a1) {
     return a1 & 0x8f1;
 }
 
-u16 UnkStruct_02124524::func_v2(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 UnkStruct_02124524::func_v2(CFieldContext *a1, u16 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -149,7 +149,7 @@ u16 UnkStruct_02124524::func_v2(UnkStruct_020d3fe4 *a1, u16 a2) {
     return 0;
 }
 
-u16 UnkStruct_02124524::func_v1(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 UnkStruct_02124524::func_v1(CFieldContext *a1, u16 a2) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if ((a2 & 1) &&
             (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
@@ -159,12 +159,12 @@ u16 UnkStruct_02124524::func_v1(UnkStruct_020d3fe4 *a1, u16 a2) {
             s32 f = c->mUnk_800 + 0x20000;
             u16 g = c->mUnk_124;
             UnkStruct_02012934 *h = a1->mUnk_1f44;
-            UnkStruct_02105db8 *d = NULL;
+            CFieldNpc *d = NULL;
             s32 e = 0x100000;
             u32 i;
 
             for (i = 0; i < h->mUnk_0c; i++) {
-                UnkStruct_02105db8 *j = (UnkStruct_02105db8 *) h->func_02012dd0(i);
+                CFieldNpc *j = (CFieldNpc *) h->func_02012dd0(i);
                 if (j->mUnk_04_0) {
                     Unk020031ac k;
                     func_ov002_0210173c_inline(k, *j->func_v11(), b);

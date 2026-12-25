@@ -3,7 +3,7 @@
 #include "main/code_02022000.h"
 #include "main/code_02055370.h"
 
-s32 UnkStruct_02052d68::func_v10(s32 a1) {
+s32 CPokemonSkill::func_v10(s32 a1) {
     Unk020031ac h;
     if (func_02053fac() == 0) {
         return 1;
@@ -99,7 +99,7 @@ s32 UnkStruct_02052d68::func_v10(s32 a1) {
                             r.mUnk_00 = l->mUnk_00;
                             h.mUnk_04 = l->mUnk_02;
                             r.mUnk_00 = mUnk_188->func_v11()->mUnk_00 + (r.mUnk_00 << 4);
-                            UnkStruct_020103f4 *o = mUnk_188;
+                            CActor *o = mUnk_188;
                             r.mUnk_04 = o->func_v11()->mUnk_04 + (h.mUnk_04 << 4);
                             r.mUnk_04 = r.mUnk_04 + o->mUnk_20.mUnk_24.mUnk_04 - o->mUnk_20.mUnk_2c;
                             h = r;
@@ -118,7 +118,7 @@ s32 UnkStruct_02052d68::func_v10(s32 a1) {
                             h.mUnk_00 = l->mUnk_00;
                             h.mUnk_04 = l->mUnk_02;
                             r.mUnk_00 = mUnk_188->func_v11()->mUnk_00 + (h.mUnk_00 << 4);
-                            UnkStruct_020103f4 *o = mUnk_188;
+                            CActor *o = mUnk_188;
                             r.mUnk_04 = o->func_v11()->mUnk_04 + (h.mUnk_04 << 4);
                             r.mUnk_04 = r.mUnk_04 + o->mUnk_20.mUnk_24.mUnk_04 - o->mUnk_20.mUnk_2c;
                         } else {
@@ -136,7 +136,7 @@ s32 UnkStruct_02052d68::func_v10(s32 a1) {
         }
     }
     if (mUnk_184 && mUnk_184->mUnk_12) {
-        ((UnkStruct_020103f4 *) &mUnk_1a0)->func_v2(a1);
+        ((CActor *) &mUnk_1a0)->func_v2(a1);
     }
     if (!(mUnk_17 & 1)) {
         if (mUnk_188 && func_020126e4((struct Unk02012214 *) &mUnk_188->mUnk_20, 1)) {

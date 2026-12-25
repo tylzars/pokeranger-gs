@@ -51,7 +51,7 @@ const struct Unkov003_0210c870 *data_ov003_0211d350[11] = {
     data_ov003_021197c0, data_ov003_021197d0, data_ov003_021197b4, data_ov003_021197e2,
     data_ov003_021197f4, data_ov003_021197c4, data_ov003_021197ee};
 
-void func_ov003_0210c32c(UnkStruct_0210bee0 *a0) {
+void func_ov003_0210c32c(CSkyPlayer *a0) {
     switch (a0->mUnk_258) {
         case 4:
             ((s32(*)(...)) func_ov003_0210d1f0)((struct Unkov003_0210d1f0Y *) a0);
@@ -130,15 +130,15 @@ void func_ov003_0210c3ec(struct Unkov003_0210c3ecY *a0) {
         case 1:
             ((s32(*)(...)) func_ov003_02101c74)(v2);
             func_ov003_0210c91c((struct Unkov003_0210c91cZ *) a0);
-            ((UnkStruct_0210bee0 *) a0)->func_ov003_0210ccd8();
-            ((UnkStruct_0210bee0 *) a0)->func_ov003_0210c5ac();
+            ((CSkyPlayer *) a0)->func_ov003_0210ccd8();
+            ((CSkyPlayer *) a0)->func_ov003_0210c5ac();
             break;
         case 6:
             a0->mUnk_258 = 7;
         case 7:
             ((s32(*)(...)) func_ov003_0210c91c)(a0);
-            ((UnkStruct_0210bee0 *) a0)->func_ov003_0210ccd8();
-            ((UnkStruct_0210bee0 *) a0)->func_ov003_0210c5ac();
+            ((CSkyPlayer *) a0)->func_ov003_0210ccd8();
+            ((CSkyPlayer *) a0)->func_ov003_0210c5ac();
             break;
         case 5:
             if (func_ov003_0210cbb4((struct Unkov003_0210cbb4W *) a0) == 1) {
@@ -177,11 +177,11 @@ void func_ov003_0210c3ec(struct Unkov003_0210c3ecY *a0) {
             ((s32(*)(...)) func_ov003_02101ce0)(v2);
             break;
     }
-    func_ov003_0210c534((UnkStruct_0210bee0 *) a0);
+    func_ov003_0210c534((CSkyPlayer *) a0);
     a0->mUnk_89c = 0;
 }
 
-void func_ov003_0210c534(UnkStruct_0210bee0 *a0) {
+void func_ov003_0210c534(CSkyPlayer *a0) {
     s32 v1;
 
     if (a0->mUnk_890 == 1) {
@@ -204,7 +204,7 @@ void func_ov003_0210c534(UnkStruct_0210bee0 *a0) {
     data_020b617c.func_0202208c(0x1c6);
 }
 
-void UnkStruct_0210bee0::func_ov003_0210c5ac() {
+void CSkyPlayer::func_ov003_0210c5ac() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -543,7 +543,7 @@ struct Unkov003_0210c870B {
 };
 
 void func_ov003_0210c870(s32 a0, s32 a1) {
-    UnkStruct_0210bee0 *v1 = (UnkStruct_0210bee0 *) a0;
+    CSkyPlayer *v1 = (CSkyPlayer *) a0;
     struct Unkov003_0210c870B *v2 = (struct Unkov003_0210c870B *) a1;
 
     if (v1->mUnk_8a8 < v2[0].mUnk_00_0) {
@@ -560,7 +560,7 @@ void func_ov003_0210c870(s32 a0, s32 a1) {
     }
 }
 
-void UnkStruct_0210bee0::func_ov003_0210c724(s32 a1, s32 a2, s32 a3) {
+void CSkyPlayer::func_ov003_0210c724(s32 a1, s32 a2, s32 a3) {
     const struct Unkov003_0210c870 *v1;
     s32 v2;
     s32 v3;
@@ -1042,7 +1042,7 @@ s32 func_ov003_0210cbb4(struct Unkov003_0210cbb4W *a0) {
     return a0->mUnk_2a4 >= a0->mUnk_2a8 + 0x14;
 }
 
-void UnkStruct_0210bee0::func_ov003_0210ccd8() {
+void CSkyPlayer::func_ov003_0210ccd8() {
     s32 v1 = mUnk_8a0;
 
     if (mUnk_258 == 7) {
@@ -1097,7 +1097,7 @@ void UnkStruct_0210bee0::func_ov003_0210ccd8() {
     }
 }
 
-void UnkStruct_0210bee0::func_ov003_0210ce88() {
+void CSkyPlayer::func_ov003_0210ce88() {
     if (mUnk_1e8 & 1) {
         return;
     }

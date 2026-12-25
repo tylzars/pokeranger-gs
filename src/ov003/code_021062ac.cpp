@@ -188,7 +188,7 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
     if (v9 >= 8) {
         return;
     }
-    v10 = (struct Unkov003_02106360T *) new UnkStruct_020f4954;
+    v10 = (struct Unkov003_02106360T *) new CCapturePokemonNormalState;
     func_ov003_020f3968((s32) v5, (s32) v9, (s32) a0->mUnk_18, (struct Unkov003_020f3968Z *) &sp1c, (FN **) v10,
                         (s32) v4);
     V02106360 pos = *(V02106360 *) &v1->mUnk_08;
@@ -215,8 +215,8 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
         }
     }
     v28 = a1->mUnk_e00;
-    func_ov003_020d6958((UnkStruct_ov003_020d5eb8 *) v28);
-    func_ov003_020d6b74((UnkStruct_ov003_020d5eb8 *) v28);
+    func_ov003_020d6958((CCaptureUpperNormalScreen *) v28);
+    func_ov003_020d6b74((CCaptureUpperNormalScreen *) v28);
 }
 
 void func_ov003_021065f4(UnkStruct_02105a58 *a0, struct Unkov003_021062b0X *a1) {

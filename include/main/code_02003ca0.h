@@ -10,7 +10,7 @@ struct Unk02003dd8;
 struct Unk02003e50;
 struct Unk02004304;
 struct Unk02005054Z;
-class UnkStruct_0200570c;
+class CBackup;
 struct Unk02004304B;
 struct Unk02004360;
 struct Unk0205ec58;
@@ -54,7 +54,7 @@ struct Unk02005054Z {
 };
 
 struct Unk02004304 {
-    /* 00 */ UnkStruct_0200570c *mUnk_00;
+    /* 00 */ CBackup *mUnk_00;
     /* 04 */ struct Unk02004304B mUnk_04;
     /* 05 */ u8 pad_05[0x17];
     /* 1c */ struct Unk02004304B mUnk_1c;
@@ -117,7 +117,7 @@ struct Unk020b6208 {
     Unk020b6208();
     ~Unk020b6208();
     /* 000 */ u8 pad_00[0x230];
-    /* 230 */ UnkStruct_02021698 mUnk_230;
+    /* 230 */ CScriptData mUnk_230;
     /* 248 */ s32 mUnk_248;
 };
 
@@ -126,11 +126,11 @@ struct Unk020bd358 {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_02003fec {
+class CBackupBase {
 public:
     s32 func_02004148();
-    UnkStruct_02003fec();
-    virtual ~UnkStruct_02003fec();
+    CBackupBase();
+    virtual ~CBackupBase();
     virtual s32 func_v2();
     virtual s32 func_v3();
     virtual s32 func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;

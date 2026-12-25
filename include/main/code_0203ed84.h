@@ -171,11 +171,11 @@ struct Unk0203f5b8Y {
     /* 4 */ u8 mUnk_04;
 };
 
-class UnkStruct_0203fe58 {
+class CMapPlacementDataLayerActor {
 public:
-    UnkStruct_0203fe58() : mUnk_04(0), mUnk_08(0) {}
+    CMapPlacementDataLayerActor() : mUnk_04(0), mUnk_08(0) {}
     virtual s32 func_v0() = 0;
-    virtual ~UnkStruct_0203fe58() {
+    virtual ~CMapPlacementDataLayerActor() {
         func_v4();
     }
     virtual s32 func_v3(struct Unk0203f5b8Y *a1) = 0;
@@ -185,7 +185,7 @@ public:
     /* 8 */ struct Unk020400f8B *mUnk_08;
 };
 
-class UnkStruct_020a47b4 : public UnkStruct_020a29a4 {
+class UnkStruct_020a47b4 : public CDrawable {
 public:
     UnkStruct_020a47b4() : mUnk_0c(0) {
         mUnk_20 = 0x7fff;
@@ -271,7 +271,7 @@ struct Unk020a1e78_52 {
 
 s32 func_0203f0bc(struct Unk0203f0bc *a0, struct Unk0203f0bcB *a1);
 void func_0203f0f0(struct Unk0203f0bc *a0, s32 a1, s32 a2);
-s32 func_0203f5b8(UnkStruct_0203fe58 *a0, struct Unk0203f5b8Y *a1, struct Unk0203f5b8X *a2, s32 a3);
+s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, struct Unk0203f5b8Y *a1, struct Unk0203f5b8X *a2, s32 a3);
 struct Unk0203f8f4Z *func_0203f870(struct Unk0203f8f4Z *a0);
 struct Unk0203f8f4Z *func_0203f898(struct Unk0203f8f4Z *a0);
 s32 func_0203f8b4(struct Unk0203f8f4Z *a0, s32 a1);

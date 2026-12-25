@@ -55,7 +55,7 @@ static inline struct Unkov028_020d7cacZ *func_ov028_020d7cac_inline7(struct Unko
 }
 
 // non-matching: frame, regs, order: 295 words differ (first +0x18)
-void UnkStruct_020d7998::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CDemoLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (mUnk_a10 >= 2) {
         struct Unkov028_020d7cacX *v1 = mUnk_a38;
         struct Unkov028_020d7cacZ *v2 = func_ov028_020d7cac_inline7(v1, 0);
@@ -125,7 +125,7 @@ void func_ov028_020d82a0(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2) {
     a0->mUnk_a2c = a1;
 }
 
-void UnkStruct_020d7998::func_ov028_020d82c8() {
+void CDemoLine::func_ov028_020d82c8() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -158,7 +158,7 @@ void func_ov028_020d8324(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2) {
     a0->mUnk_a36 = a1;
 }
 
-void UnkStruct_020d7998::func_ov028_020d8350() {
+void CDemoLine::func_ov028_020d8350() {
     s32 v1;
     s32 v2;
     s16 v3;

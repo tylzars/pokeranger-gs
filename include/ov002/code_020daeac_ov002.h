@@ -35,27 +35,27 @@ struct Unk020daeacA {
     /* 70 */ s32 mUnk_70;
 };
 
-class UnkStruct_020db3f4 : public UnkStruct_02120e4c {
+class CFieldNormalStateBase : public CFieldState {
 public:
-    UnkStruct_020db3f4();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    CFieldNormalStateBase();
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
     virtual void func_v5(s32 a1);
     void func_v0(struct Unkov002_020dfaa8Y *a1);
 
     /* 4 */ struct Unkov002_02115a64B *mUnk_04;
 };
 
-class UnkStruct_020db624 : public UnkStruct_020db3f4 {
+class CFieldNormalState : public CFieldNormalStateBase {
 public:
-    UnkStruct_020db624();
-    ~UnkStruct_020db624();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
-    virtual void func_v2(UnkStruct_020d3fe4 *a1);
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    CFieldNormalState();
+    ~CFieldNormalState();
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
+    virtual void func_v2(CFieldContext *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 8 */ UnkStruct_02124524 mUnk_08;
 };

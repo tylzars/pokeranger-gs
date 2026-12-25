@@ -686,8 +686,8 @@ void UnkStruct_ov003_0211aa30::func_ov003_020d1d38() {
             if (v5 == 0) {
                 v5 = 1;
             }
-            data_ov003_02122164 = func_02094f20(v5, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4,
-                                                (s32(*)(...)) _ZN18UnkStruct_020edb9cD1Ev);
+            data_ov003_02122164 =
+                func_02094f20(v5, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
             data_ov003_02122160 = v5;
             data_ov003_0211e224.mUnk_08->mUnk_00->mUnk_0c(data_ov003_0211e224.mUnk_08, v5);
         } else {
@@ -695,7 +695,7 @@ void UnkStruct_ov003_0211aa30::func_ov003_020d1d38() {
         }
     } else {
         data_ov003_02122164 =
-            func_02094f20(1, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN18UnkStruct_020edb9cD1Ev);
+            func_02094f20(1, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
         data_ov003_02122160 = 1;
         data_ov003_0211e224.mUnk_08->mUnk_00->mUnk_0c(data_ov003_0211e224.mUnk_08, 1);
     }
@@ -709,7 +709,7 @@ void UnkStruct_ov003_0211aa30::func_ov003_020d1d38() {
         struct Unkov003_020f8eacT *v7 = new Unkov003_020f8eacT;
         mUnk_54 = v7;
         func_ov003_020f8eac((struct Unkov003_020f8eacT_2 *) v7);
-        UnkStruct_020103f4 *v8 = (UnkStruct_020103f4 *) new UnkStruct_020d5304;
+        CActor *v8 = (CActor *) new UnkStruct_020d5304;
         mUnk_b0 = v8;
         func_ov003_020d5604(v8);
         mUnk_3c = 0;
@@ -735,7 +735,7 @@ void UnkStruct_ov003_0211aa30::func_ov003_020d1d38() {
     mUnk_c3 = 0;
     mUnk_c4 = 0;
     mUnk_c5 = 0;
-    ((UnkStruct_02062ee0 *) &data_020c15a8)->func_02012fe4();
+    ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
     if (v2->mUnk_14 > 0) {
         data_020c15a8.func_02063814(v2->mUnk_14 + 0x5e1);
         func_0206394c((s32) &data_020c15a8, data_ov003_0211aa9c);
@@ -868,7 +868,7 @@ void UnkStruct_ov003_0211aa30::func_ov003_020d2320() {
         func_0205a6a4((struct Unk020b617c_3 *) data_020bd31c, 1, 0);
     }
     {
-        struct UnkStruct_0205a4dc *v1 = data_020bd31c;
+        struct CPlayerGauge *v1 = data_020bd31c;
 
         v1->mUnk_1618 = 0;
         func_0205a3a4((struct Unk0205a3a4Z *) v1, 1);

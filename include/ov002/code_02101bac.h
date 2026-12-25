@@ -20,7 +20,7 @@ public:
     s32 func_02040df8(const Unk020031ac *a);
 };
 
-class UnkStruct_0210026c : public UnkStruct_020103f4 {
+class UnkStruct_0210026c : public CActor {
 public:
     virtual ~UnkStruct_0210026c();
     void func_ov002_0210026c(void *a, Unk020031ac *b, s32 c, s32 d, s32 e);
@@ -65,15 +65,15 @@ public:
     virtual void func_ov002_021016a0();
     virtual void func_ov002_021016b8();
     virtual void func_ov002_0210173c();
-    virtual s32 func_ov002_02101bac(UnkStruct_020d3fe4 *a);
-    void func_ov002_02102c8c(BOOL a, UnkStruct_020d3fe4 *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_02102d74(BOOL a, UnkStruct_020d3fe4 *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_02102e44(BOOL a, UnkStruct_020d3fe4 *b, Unk020031ac *c, s32 d, s32 e, s32 f, s32 g);
-    void func_ov002_02102f0c(BOOL a, UnkStruct_020d3fe4 *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_021036ac(BOOL a, UnkStruct_020d3fe4 *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_02103b98(BOOL a, UnkStruct_020d3fe4 *b, Unk020031ac *c, s32 d, s32 e);
-    void func_ov002_02104334(BOOL a, UnkStruct_020d3fe4 *b, Unk020031ac *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
-    void func_ov002_0210496c(UnkStruct_020d3fe4 *a);
+    virtual s32 func_ov002_02101bac(CFieldContext *a);
+    void func_ov002_02102c8c(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
+    void func_ov002_02102d74(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
+    void func_ov002_02102e44(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e, s32 f, s32 g);
+    void func_ov002_02102f0c(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
+    void func_ov002_021036ac(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
+    void func_ov002_02103b98(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e);
+    void func_ov002_02104334(BOOL a, CFieldContext *b, Unk020031ac *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+    void func_ov002_0210496c(CFieldContext *a);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ UnkStruct_0210026c *mUnk_08;

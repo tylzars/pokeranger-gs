@@ -10,23 +10,23 @@ struct Unkov002_02112ca0_2;
 struct Unkov002_02113304_3;
 struct Unkov002_0211393cY;
 
-class UnkStruct_021137c0 : public UnkStruct_0205a4dc, public UnkStruct_02120e2c, public UnkStruct_02120df4 {
+class CCommuFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListener, public IFieldButtonInputListener {
 public:
-    UnkStruct_021137c0();
+    CCommuFieldPlayerGauge();
     virtual void func_v0(s32 a1);
     virtual s32 func_v0(s32 a1, s32 a2);
-    virtual s32 func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(UnkStruct_020d3fe4 *a1);
-    virtual void func_v5(UnkStruct_020d3fe4 *a1);
-    virtual s32 func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
+    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 func_v3(CFieldContext *a1);
+    virtual void func_v5(CFieldContext *a1);
+    virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
     virtual u16 func_v0(u16 a1);
-    virtual u16 func_v1(UnkStruct_020d3fe4 *a1, u16 a2);
-    virtual u16 func_v2(UnkStruct_020d3fe4 *a1, u16 a2);
-    virtual u16 func_v3(UnkStruct_020d3fe4 *a1, u16 a2);
-    virtual u16 func_v4(UnkStruct_020d3fe4 *a1, u16 a2);
+    virtual u16 func_v1(CFieldContext *a1, u16 a2);
+    virtual u16 func_v2(CFieldContext *a1, u16 a2);
+    virtual u16 func_v3(CFieldContext *a1, u16 a2);
+    virtual u16 func_v4(CFieldContext *a1, u16 a2);
 
-    /* 2dcc */ UnkStruct_02120d90 mUnk_2dcc;
-    /* 2de0 */ UnkStruct_02120d80 mUnk_2de0;
+    /* 2dcc */ CFieldTouchable mUnk_2dcc;
+    /* 2de0 */ CFieldButtonable mUnk_2de0;
 };
 
 struct Unkov002_0211393cY {

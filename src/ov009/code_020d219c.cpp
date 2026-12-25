@@ -77,7 +77,7 @@ s32 data_ov009_020d449c[289] = {
     0x1000143, 0x8c, 0x18, 0x33, 0xd, 1, 0x141c,    8,    0xa8, 0x35, 0xd, 1, 0x141c,    0x8c, 0xa8, 0x36, 0xd, 1,
     0};
 
-void UnkStruct_ov009_020d00c0::func_ov009_020d219c() {
+void CDictionaryScene::func_ov009_020d219c() {
     struct Unk02009064 *v1;
     s32 i;
 
@@ -169,7 +169,7 @@ void func_ov009_020d2580(struct Unkov009_020d2580Z *a0) {
     if (data_ov009_020d33c0[(a0->mUnk_2530 << 1) + 1] != 0) {
         func_02016d6c((struct Unk02016c84Y *) a0->mUnk_20, 0, 8, 1);
     }
-    func_ov009_020d29cc((UnkStruct_ov009_020d00c0 *) a0, data_ov009_020d3fd4[a0->mUnk_2534]);
+    func_ov009_020d29cc((CDictionaryScene *) a0, data_ov009_020d3fd4[a0->mUnk_2534]);
 }
 
 struct Unkov009_020d26d0 {
@@ -227,7 +227,7 @@ void func_ov009_020d26d0(struct Unkov009_020d26d0 *a0) {
                   0xb, 0, 0);
 }
 
-void func_ov009_020d29cc(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
+void func_ov009_020d29cc(CDictionaryScene *a0, s32 a1) {
     if (a0->mUnk_2538 == a1) {
         return;
     }
@@ -240,7 +240,7 @@ void func_ov009_020d29cc(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
     func_ov009_020d2a44(a0);
 }
 
-void func_ov009_020d2a44(UnkStruct_ov009_020d00c0 *a0) {
+void func_ov009_020d2a44(CDictionaryScene *a0) {
     void *p = &data_020aa770;
     s32 i = 0;
 
@@ -260,7 +260,7 @@ void func_ov009_020d2a44(UnkStruct_ov009_020d00c0 *a0) {
     }
 }
 
-void func_ov009_020d2ae8(UnkStruct_ov009_020d00c0 *a0, s32 a1, s32 a2, void *a3, s32 a4, s32 a5) {
+void func_ov009_020d2ae8(CDictionaryScene *a0, s32 a1, s32 a2, void *a3, s32 a4, s32 a5) {
     s32 b = a0->mUnk_25a0->func_v6(0x1000115, a3);
     s32 e = b / 8 + 2;
     s32 d;

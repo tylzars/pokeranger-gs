@@ -617,7 +617,7 @@ s32 func_ov003_02103380(struct Unkov003_02103380 *a0) {
     return 0;
 }
 
-void UnkStruct_02109db8::func_v5(s32 a1, s32 a2) {
+void CSkyActor::func_v5(s32 a1, s32 a2) {
     mUnk_228 = a1;
     func_020108b8((struct Unk020108b8_8 *) this, a1, a2);
 }
@@ -668,9 +668,9 @@ s32 func_ov003_021034a0(s32 *a0) {
 }
 
 s32 func_ov003_021034c8(struct Unkov003_02102e28 *a0, s32 a1) {
-    UnkStruct_02109db8 *v1;
+    CSkyActor *v1;
 
-    v1 = (UnkStruct_02109db8 *) func_ov003_0210227c(a0->mUnk_00);
+    v1 = (CSkyActor *) func_ov003_0210227c(a0->mUnk_00);
     if (!v1) {
         return 0;
     }

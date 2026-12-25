@@ -179,13 +179,13 @@ void func_ov003_02107e20(s32 a0, s32 a1) {
             if (*(s32 *) ((u8 *) a1 + 0x2250) == 0) {
                 pos.x = 0x80000;
                 pos.y = 0x78000;
-                func_ov003_02112b74((UnkStruct_021128d0 *) (obj + 0xc00), 1);
+                func_ov003_02112b74((CSkyUpper *) (obj + 0xc00), 1);
             } else {
                 pos = *(struct P7e20 *) ((u8 *) a1 + 0x6b0);
                 if (*(s32 *) ((u8 *) a1 + 0x2330) != 0) {
-                    func_ov003_02112b74((UnkStruct_021128d0 *) (obj + 0xc00), 3);
+                    func_ov003_02112b74((CSkyUpper *) (obj + 0xc00), 3);
                 } else {
-                    func_ov003_02112b74((UnkStruct_021128d0 *) (obj + 0xc00), 2);
+                    func_ov003_02112b74((CSkyUpper *) (obj + 0xc00), 2);
                 }
             }
             ((void (*)(...)) func_ov003_0210cff4)((s32) a1 + 0x18, pos, vel, -0x3c);
@@ -270,7 +270,7 @@ extern u8 data_ov003_0211cde4[];
 extern u8 data_ov003_0211cfc8[];
 extern u8 data_ov003_0211dcbc[];
 
-UnkStruct_02107fec::UnkStruct_02107fec() : mUnk_14((s32(**)(...)) data_ov003_0211dcbc), mUnk_18(0) {}
+CSkyEventFlightState::CSkyEventFlightState() : mUnk_14((s32(**)(...)) data_ov003_0211dcbc), mUnk_18(0) {}
 
 struct Unkov002_0210b5bc_19 {
     /* 000 */ void *mUnk_00;
@@ -1214,11 +1214,11 @@ struct Unkov003_02126550_2 {
     /* 2c */ u8 pad_2c[0x5c];
 };
 
-void UnkStruct_02107fec::func_v0(UnkStruct_0211dda0 *a1) {
+void CSkyEventFlightState::func_v0(UnkStruct_0211dda0 *a1) {
     struct Unkov003_0210803cB *v2 = (struct Unkov003_0210803cB *) a1;
     struct Unk020b617c_19 *v1;
 
-    ((UnkStruct_02107fec *) &mUnk_14)
+    ((CSkyEventFlightState *) &mUnk_14)
         ->func_ov003_02118014((struct Unkov003_0210a16c *) &v2->mUnk_18,
                               (struct Unkov003_02122cd8 *) ((struct Unkov003_02122cd8_3 *) &data_ov003_02122cd8));
     v1 = ((struct Unk020b617c_19 *) &data_020b617c);
@@ -1279,30 +1279,30 @@ void func_ov003_021080e0(struct Unkov003_021080e0Z *a0, struct Unkov003_021080e0
     ((UnkVirtuals *) v2)->func_v0(a1);
 }
 
-void UnkStruct_02107fec::func_v5() {}
+void CSkyEventFlightState::func_v5() {}
 
-void UnkStruct_02107fec::func_v3() {
-    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) (UnkStruct_020a29a4 *) this);
+void CSkyEventFlightState::func_v3() {
+    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) (CDrawable *) this);
 }
 
-s32 UnkStruct_02107fec::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CSkyEventFlightState::func_v2(s32 a1, struct Unk020291bcB *a2) {
     G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
     *(volatile s32 *) 0x400044c = 0;
     *(volatile s32 *) 0x4000440 = 1;
     return 0;
 }
 
-void UnkStruct_02107fec::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {}
+void CSkyEventFlightState::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {}
 
-UnkStruct_02107fec::~UnkStruct_02107fec() {}
+CSkyEventFlightState::~CSkyEventFlightState() {}
 
-UnkStruct_02108258::UnkStruct_02108258() {}
+CSkyExitState::CSkyExitState() {}
 
-void UnkStruct_02108258::func_v0(UnkStruct_0211dda0 *a1) {
+void CSkyExitState::func_v0(UnkStruct_0211dda0 *a1) {
     ((struct Unkov003_02108268 *) a1)->mUnk_e48 = ((struct Unkov003_02108268 *) a1)->mUnk_e48 & ~1;
 }
 
-void UnkStruct_02108258::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
+void CSkyExitState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
     s32 v1;
 
     if (data_020b61b0.func_02022664(0) != 0) {
@@ -1318,15 +1318,15 @@ void UnkStruct_02108258::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
     }
 }
 
-void UnkStruct_02108258::func_v5() {}
+void CSkyExitState::func_v5() {}
 
-void UnkStruct_02108258::func_v3() {}
+void CSkyExitState::func_v3() {}
 
-UnkStruct_02108258::~UnkStruct_02108258() {}
+CSkyExitState::~CSkyExitState() {}
 
-UnkStruct_021082c8::UnkStruct_021082c8() {}
+CSkyMenuState::CSkyMenuState() {}
 
-void UnkStruct_021082c8::func_v0(UnkStruct_0211dda0 *a1) {
+void CSkyMenuState::func_v0(UnkStruct_0211dda0 *a1) {
     func_ov003_02101ce0(a1);
     MIi_CpuClear16(0, (void *) ((s32) this + 0x364), 0x600);
     *(s32 *) ((u8 *) this + 0x360) = 0;
@@ -1389,10 +1389,10 @@ struct Unkov003_02108424B {
 void func_ov003_02108424(struct Unkov003_02108344 *a0) {
     struct Unkov003_02108424B **v1;
 
-    func_02006544((UnkStruct_020064ac *) &a0->mUnk_b0, 3, 5, 1);
+    func_02006544((CBGText *) &a0->mUnk_b0, 3, 5, 1);
     v1 = &a0->mUnk_b0;
     ((UnkVirtuals *) v1)->func_v2(1);
-    func_02006818((UnkStruct_020064ac *) &a0->mUnk_b0, 0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
+    func_02006818((CBGText *) &a0->mUnk_b0, 0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
     a0->mUnk_300 = 3;
     ((struct Unk0200a910 *) &a0->mUnk_300)->func_0200a8b8(a0->mUnk_304, 0x2519, 0);
     ((struct Unk0200a910 *) &a0->mUnk_300)->func_0200a8b8(a0->mUnk_33c, 0x251a, 0);

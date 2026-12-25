@@ -8,7 +8,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0205167c.h"
 
-void UnkStruct_0205a4dc::func_02059f14() {
+void CPlayerGauge::func_02059f14() {
     if (mUnk_1620 != 2 || mUnk_1614 == 0) {
         return;
     }
@@ -965,7 +965,7 @@ void func_0205a3a4(struct Unk0205a3a4Z *a0, s32 a1) {
     a0->mUnk_1614 = a1;
 }
 
-void UnkStruct_0205a4dc::func_0205a3b0(s32 a1, s32 a2) {
+void CPlayerGauge::func_0205a3b0(s32 a1, s32 a2) {
     ::func_0205a2a8(this, a2, 0);
     func_02051784((struct Unk02051784Z *) &mUnk_2b54, 1, mUnk_2dc0);
     mUnk_2b54.func_v22(0, 0x78, 0);
@@ -1015,7 +1015,7 @@ void func_0205a400(void *a0, s32 a1) {
     }
 }
 
-void func_0205a4dc(struct UnkStruct_0205a4dc *a0, s32 a1, s32 a2) {
+void func_0205a4dc(struct CPlayerGauge *a0, s32 a1, s32 a2) {
     a0->mUnk_1668.mUnk_00 = a1;
     a0->mUnk_1668.mUnk_04 = a2;
     a0->func_020596a0();
@@ -1170,7 +1170,7 @@ void func_0205a828(struct Unk0205a828_2 *a0, s32 a1) {
     ((UnkVirtuals *) v1)->func_v5(0x10, 1);
 }
 
-void UnkStruct_0205a4dc::func_0205a868(s32 a1) {
+void CPlayerGauge::func_0205a868(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;

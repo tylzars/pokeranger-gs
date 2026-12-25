@@ -11,7 +11,7 @@ struct Unk0200bb78B;
 struct Unk02012f04B;
 struct Unk020a2368;
 struct Unk020b7c7c;
-class UnkStruct_020103f4;
+class CActor;
 class UnkStruct_ov003_0211aa30;
 struct Unkov003_020d0bac;
 struct Unkov003_020d0bac_3;
@@ -37,7 +37,7 @@ struct Unk0200bb78B {
     /* 14 */ struct Unk020a2368 *mUnk_14;
 };
 
-class UnkStruct_0211c1f8 {
+class CCaptureState {
 public:
     virtual void func_v0(UnkStruct_ov003_0211aa30 *a1) = 0;
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2) = 0;
@@ -58,9 +58,9 @@ public:
     virtual void func_v2(struct Unkov003_020e1c74 *a1, s32 a2) = 0;
 };
 
-class UnkStruct_ov003_0211a814 {
+class CCaptureCommandManageData {
 public:
-    virtual ~UnkStruct_ov003_0211a814() {}
+    virtual ~CCaptureCommandManageData() {}
 };
 
 class UnkStruct_ov003_0211aa30 {
@@ -156,7 +156,7 @@ public:
     /* 09c */ u16 mUnk_9c[8];
     /* 0ac */ u8 mUnk_ac;
     /* 0ad */ u8 pad_ad[0x3];
-    /* 0b0 */ UnkStruct_020103f4 *mUnk_b0;
+    /* 0b0 */ CActor *mUnk_b0;
     /* 0b4 */ u16 mUnk_b4;
     /* 0b6 */ u8 pad_b6[0x8];
     /* 0be */ u16 mUnk_be;

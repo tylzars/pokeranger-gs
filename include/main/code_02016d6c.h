@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_02006cf8;
+class COBJText;
 struct Unk02016c84Y;
 struct Unk02016db0Y;
 struct Unk02016db0Z;
@@ -112,7 +112,7 @@ struct Unk020171b8Y {
 };
 
 struct Unk0201720cB {
-    /* 000 */ class UnkStruct_02006cf8 *mUnk_00;
+    /* 000 */ class COBJText *mUnk_00;
     /* 004 */ u8 pad_04[0xfd8];
     /* fdc */ s32 *mUnk_fdc;
     /* fe0 */ u8 pad_fe0[0x94];

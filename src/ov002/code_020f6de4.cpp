@@ -10,7 +10,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02013b3c.h"
 
-extern UnkStruct_020d3fe4 *data_ov002_021260e0;
+extern CFieldContext *data_ov002_021260e0;
 
 static inline Unk020031ac func_v2_inline(const Unk020031ac &a0, const Unk020031ac &a1) {
     Unk020031ac v1;
@@ -29,13 +29,13 @@ static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
 }
 
 // non-matching: size, frame: 0x734 vs 0x730 bytes; 116 words differ
-void UnkStruct_020f63c8::func_v2(s32 a1) {
+void CFieldActor::func_v2(s32 a1) {
     Unk020031ac v2;
     Unk020031ac v3;
     Unk020031ac v4;
     Unk020031ac v5;
     Unk020031ac v1;
-    UnkStruct_020d3fe4 *v6;
+    CFieldContext *v6;
     struct UnkStruct_020126e4B *v7;
     void *v8;
     s32 v9;
@@ -185,8 +185,9 @@ void UnkStruct_020f63c8::func_v2(s32 a1) {
     if (func_ov002_020e9be0_inline(0x80) && !(mUnk_7e0 != 0)) {
         v8 = func_0203fdd8((struct Unk0203f8f4Z *) ((u8 *) v6 + 0x1f74), 10);
         if (v8) {
-            v9 = func_02040834((UnkStruct_02040b98 *) v8,
-                               func_02040910((UnkStruct_02040b98 *) v8, (struct Unk02040860 *) func_v11()));
+            v9 = func_02040834(
+                (CMapPlacementDataLayerWallAttribute *) v8,
+                func_02040910((CMapPlacementDataLayerWallAttribute *) v8, (struct Unk02040860 *) func_v11()));
             if (v9 > 0) {
                 if (v9 <= 50) {
                     i = 1;

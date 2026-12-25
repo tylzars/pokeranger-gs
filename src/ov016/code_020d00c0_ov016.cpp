@@ -18,7 +18,7 @@
 #include "registers.h"
 #include "main/code_02022000.h"
 
-UnkStruct_ov016_020d00c0::UnkStruct_ov016_020d00c0() {
+CFieldMenuScene::CFieldMenuScene() {
     UnkStruct_020b617c *v1 = &data_020b617c;
 
     v1->func_02021d7c();
@@ -29,7 +29,7 @@ UnkStruct_ov016_020d00c0::UnkStruct_ov016_020d00c0() {
     func_0205f6d4((struct Unk0205f6d4 *) &mUnk_239c, &mUnk_14);
 }
 
-UnkStruct_ov016_020d00c0::~UnkStruct_ov016_020d00c0() {}
+CFieldMenuScene::~CFieldMenuScene() {}
 
 void func_ov016_020d0190(s32 a0) {
     u8 b28[32];

@@ -9,8 +9,8 @@
 
 struct Unkov003_020d2a30_8;
 struct Unkov003_020fb218;
-class UnkStruct_020fb070;
-class UnkStruct_020fb758;
+class CCaptureResultState;
+class CCaptureAddBrowserState;
 class UnkStruct_ov003_0211aa30;
 struct Unkov003_020d2284;
 struct Unkov003_020f953cY;
@@ -18,10 +18,10 @@ struct Unkov003_020fb8a8B;
 struct Unkov003_020fb8a8C;
 struct Unkov003_0211df3c;
 
-class UnkStruct_020fb758 : public UnkStruct_0211c1f8 {
+class CCaptureAddBrowserState : public CCaptureState {
 public:
-    UnkStruct_020fb758();
-    ~UnkStruct_020fb758();
+    CCaptureAddBrowserState();
+    ~CCaptureAddBrowserState();
     void func_ov003_020fb8a8_inline(u8 a1) {
         mUnk_04 = a1;
         mUnk_06 = 0;
@@ -39,8 +39,8 @@ public:
     /* 014 */ s32 mUnk_14;
     /* 018 */ s32 mUnk_18;
     /* 01c */ UnkStruct_0200ab40 mUnk_1c;
-    /* 094 */ Unk0200b300 mUnk_94;
-    /* 11c */ UnkStruct_02006cf8 *mUnk_11c;
+    /* 094 */ CG2DCell mUnk_94;
+    /* 11c */ COBJText *mUnk_11c;
 };
 
 struct Unkov003_020fb8a8B {
@@ -222,7 +222,7 @@ struct Unkov003_020fbf78 {
 extern u8 data_ov003_0211c494[];
 extern u8 data_ov003_0211c4e8[];
 
-s32 func_ov003_020fb8a8(UnkStruct_020fb758 *a0, struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3,
+s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3,
                         struct Unkov003_020fb8a8B *a4);
 
 void func_ov003_020fb4a8(struct Unkov003_020fb218 *a0);

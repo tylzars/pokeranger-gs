@@ -7,9 +7,9 @@ struct Unkov002_020db5b4Y;
 struct Unkov002_020f7764Z;
 struct Unkov002_020f9ff8;
 
-class UnkStruct_020e8ff8 {
+class CFieldPokemonState {
 public:
-    UnkStruct_020e8ff8() : mUnk_04(0) {}
+    CFieldPokemonState() : mUnk_04(0) {}
     virtual void func_v0();
     virtual void func_v1(s32 a1, void *a2) = 0;
     virtual void func_v2();
@@ -29,9 +29,9 @@ public:
     /* 028 */ s32 mUnk_28;
 };
 
-class UnkStruct_021216c4 : public UnkStruct_020e8ff8 {
+class CFieldCompanionState : public CFieldPokemonState {
 public:
-    UnkStruct_021216c4() {
+    CFieldCompanionState() {
         mUnk_08 = -0x8000;
         mUnk_0c = -0x8000;
         mUnk_10 = 0x8000;
@@ -43,7 +43,7 @@ public:
         mUnk_12c = 0;
         mUnk_130 = 0;
     }
-    ~UnkStruct_021216c4() {}
+    ~CFieldCompanionState() {}
     void func_ov002_020e946c(void *a1, s32 a2);
     virtual void func_v0();
     virtual void func_v1(s32 a1, void *a2);
@@ -60,9 +60,9 @@ public:
     /* 130 */ s32 mUnk_130;
 };
 
-class UnkStruct_02121718 : public UnkStruct_021216c4 {
+class CFieldPartnerPokemonState : public CFieldCompanionState {
 public:
-    UnkStruct_02121718() : mUnk_138(0xc000), mUnk_13c(0xc000), mUnk_140(0x7000), mUnk_144(0) {}
+    CFieldPartnerPokemonState() : mUnk_138(0xc000), mUnk_13c(0xc000), mUnk_140(0x7000), mUnk_144(0) {}
     void func_ov002_020e9fd8(void *a1);
     virtual void func_v1(s32 a1, void *a2);
     virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);

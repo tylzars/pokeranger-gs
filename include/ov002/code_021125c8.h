@@ -42,16 +42,16 @@ struct Unkov002_02113304 {
     /* e */ s16 mUnk_0e;
 };
 
-class UnkStruct_02112bc8 : public UnkStruct_020a29a4 {
+class CCommuTextPrimitive : public CDrawable {
 public:
-    UnkStruct_02112bc8();
+    CCommuTextPrimitive();
     void func_0206c308(s32 a1, s32 a2, s32 a3, s32 a4, u8 *a5, s32 a6);
     void func_ov002_021131b0(s32 *a1);
     void func_ov002_021131dc(s32 *a1);
     void func_ov002_02113304(struct Unkov002_02113304 *a1);
     void func_ov002_02113628(struct Unkov002_02112ea8B *a1);
     void func_ov002_02113778();
-    virtual ~UnkStruct_02112bc8();
+    virtual ~CCommuTextPrimitive();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v4();
@@ -110,13 +110,13 @@ public:
     /* 1106 */ u8 pad_1106[0x2];
 };
 
-class UnkStruct_021254c0 : public UnkStruct_02120e4c {
+class UnkStruct_021254c0 : public CFieldState {
 public:
     ~UnkStruct_021254c0();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 04 */ u8 pad_04[0x44];
     /* 48 */ s32 mUnk_48;

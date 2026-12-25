@@ -18,7 +18,7 @@ struct Unkov003_02115698 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x8];
-    /* 10 */ UnkStruct_020064ac mUnk_10;
+    /* 10 */ CBGText mUnk_10;
     /* 5c */ s32 mUnk_5c;
 };
 

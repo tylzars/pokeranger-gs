@@ -88,7 +88,7 @@ struct Unk02008cdcZ {
     Unk02008cdcZ();
     ~Unk02008cdcZ();
     /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_02002078 mUnk_04;
+    /* 04 */ CBinaryFile mUnk_04;
     /* 1c */ u8 mUnk_1c[0x8];
 };
 
@@ -179,7 +179,7 @@ struct Unk02041b64 {
 struct Unk020aa714 {
     Unk020aa714();
     ~Unk020aa714();
-    /* 00 */ UnkStruct_0200d358 mUnk_00[2];
+    /* 00 */ CNCLRFile mUnk_00[2];
     /* 38 */ s32 mUnk_38;
 };
 

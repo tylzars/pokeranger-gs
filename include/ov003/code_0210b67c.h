@@ -14,17 +14,17 @@ struct Unkov003_0210bd90Y;
 struct Unkov003_0210bcb4_2;
 struct Unkov003_0210bb3c_2;
 struct Unk01ff8050B;
-class UnkStruct_0210b67c;
+class CSkyDirectionActor;
 struct Unkov003_0210b998;
 struct Unkov003_0210baec;
 struct Unkov003_0210bcb4;
 struct Unkov003_0210bdd8;
 struct Unkov003_0210be38Z;
 
-class UnkStruct_0210b67c : public UnkStruct_020103f4 {
+class CSkyDirectionActor : public CActor {
 public:
-    UnkStruct_0210b67c();
-    virtual ~UnkStruct_0210b67c();
+    CSkyDirectionActor();
+    virtual ~CSkyDirectionActor();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
@@ -41,9 +41,9 @@ struct Unkov003_0210bec8 {
     /* 04 */ UnkStruct_020a3014 mUnk_04;
 };
 
-class UnkStruct_0210bee0 : public UnkStruct_02109db8 {
+class CSkyPlayer : public CSkyActor {
 public:
-    UnkStruct_0210bee0();
+    CSkyPlayer();
     void func_ov003_0210c2e8(s32 a1);
     void func_ov003_0210c3ec();
     void func_ov003_0210c5ac();
@@ -52,7 +52,7 @@ public:
     void func_ov003_0210ccd8();
     void func_ov003_0210ce88();
     void func_ov003_0210dc60();
-    virtual ~UnkStruct_0210bee0();
+    virtual ~CSkyPlayer();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
@@ -83,7 +83,7 @@ public:
     /* 6a8 */ u8 pad_6a8[0x4];
     /* 6ac */ s32 mUnk_6ac;
     /* 6b0 */ u8 pad_6b0[0x8];
-    /* 6b8 */ UnkStruct_020103f4 mUnk_6b8;
+    /* 6b8 */ CActor mUnk_6b8;
     /* 88c */ u8 pad_88c[0x4];
     /* 890 */ s32 mUnk_890;
     /* 894 */ u8 pad_894[0x4];
@@ -94,7 +94,7 @@ public:
     /* 8a8 */ s32 mUnk_8a8;
     /* 8ac */ s32 mUnk_8ac;
     /* 8b0 */ s32 mUnk_8b0;
-    /* 8b4 */ UnkStruct_0210b3e8 mUnk_8b4;
+    /* 8b4 */ CSkyShadow mUnk_8b4;
     /* b14 */ u8 pad_b14[0x28];
     /* b3c */ UnkStruct_0211d2f8 mUnk_b3c;
 };
@@ -141,9 +141,9 @@ struct Unkov003_0210bdd8 {
 };
 
 void func_ov003_0210b998(struct Unkov003_0210b998 *a0, s32 a1, s32 a2);
-void func_ov003_0210b9c4(UnkStruct_0210b67c *a0);
+void func_ov003_0210b9c4(CSkyDirectionActor *a0);
 void func_ov003_0210ba24(struct Unkov003_0210b998 *a0, s32 a1, s32 a2);
-void func_ov003_0210ba50(UnkStruct_0210b67c *a0);
+void func_ov003_0210ba50(CSkyDirectionActor *a0);
 void func_ov003_0210bb3c(struct Unkov003_0210bb3c_2 *a0);
 void func_ov003_0210bc7c(u8 *a0);
 void func_ov003_0210bc88(s32 a0);

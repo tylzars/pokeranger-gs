@@ -38,7 +38,7 @@ static inline BOOL func_ov002_0210dccc_inline8(s32 b) {
     return ((1 << b) & data_020b874c.mUnk_cc) != 0;
 }
 
-void UnkStruct_0210cd90::func_v4(s32 a, UnkStruct_020422a4 *b) {
+void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     mUnk_1f28 = 0;
     s32 v1 = b->vfunc_74();
     s32 v2 = 1;
@@ -106,12 +106,12 @@ void UnkStruct_0210cd90::func_v4(s32 a, UnkStruct_020422a4 *b) {
     }
     UnkStruct_02124f90 *v6 = &data_ov002_0212c590;
     u32 j;
-    UnkStruct_020f97d4 *p;
+    CFieldPokemon *p;
     u32 v7 = data_020b874c.mUnk_c4;
     u32 v8 = data_020b874c.mUnk_cc;
     UnkStruct_02012f04 v9(v6);
     for (j = 0; j < v6->mUnk_0c; j++) {
-        p = (UnkStruct_020f97d4 *) v6->func_02012dd0(j);
+        p = (CFieldPokemon *) v6->func_02012dd0(j);
         if (p == NULL) {
             continue;
         }
@@ -122,10 +122,10 @@ void UnkStruct_0210cd90::func_v4(s32 a, UnkStruct_020422a4 *b) {
                 p->func_ov002_020f79e4(31, 30);
             }
             p->func_v6();
-            ((UnkStruct_020fb120 *) p)->mUnk_bd1 = 1;
+            ((CFieldWildPokemon *) p)->mUnk_bd1 = 1;
         } else {
             p->func_v7();
-            ((UnkStruct_020fb120 *) p)->mUnk_bd1 = 0;
+            ((CFieldWildPokemon *) p)->mUnk_bd1 = 0;
         }
     }
     if (mUnk_1f24 & 1) {
@@ -138,7 +138,7 @@ void UnkStruct_0210cd90::func_v4(s32 a, UnkStruct_020422a4 *b) {
             mUnk_1f44->func_v6(a);
         }
         for (u8 i = 0; i < 4; i++) {
-            UnkStruct_020f63c8 *p = func_v11(i);
+            CFieldActor *p = func_v11(i);
             if (p != NULL && p->mUnk_04_0) {
                 func_v39(i)->func_ov002_020eab1c(a);
             }
@@ -191,7 +191,7 @@ void UnkStruct_0210cd90::func_v4(s32 a, UnkStruct_020422a4 *b) {
             mUnk_569c->func_v0(a);
         }
     }
-    struct UnkStruct_0205a4dc *v11 = mUnk_2184;
+    struct CPlayerGauge *v11 = mUnk_2184;
     v11->func_0205a868(b->func_020441a8());
     mUnk_2184->func_ov002_020d4140_inline(func_v21(-1));
     v11 = mUnk_2184;

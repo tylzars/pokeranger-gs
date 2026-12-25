@@ -34,15 +34,15 @@ u8 data_020b9960[64];
 UnkStruct_0204e524::~UnkStruct_0204e524() {}
 
 void UnkStruct_0204e524::func_v6(s32 a1, s32 a2) {
-    UnkStruct_02040e90::func_v6(a1, a2);
+    CFieldUpperMap::func_v6(a1, a2);
 }
 
 void UnkStruct_0204e524::func_v7(s32 a1, s32 a2) {
-    UnkStruct_02040e90::func_v7(a1, a2);
+    CFieldUpperMap::func_v7(a1, a2);
 }
 
 void UnkStruct_0204e524::func_v8(s32 a1) {
-    UnkStruct_02040e90::func_v8(a1);
+    CFieldUpperMap::func_v8(a1);
 }
 
 struct Unk02016704 *func_0204e5d0(struct Unk02016704 *a0) {

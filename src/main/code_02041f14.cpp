@@ -108,7 +108,7 @@ s32 func_02042100(u8 *a0) {
     return 1;
 }
 
-UnkStruct_02042108::UnkStruct_02042108() {
+CCommuDataManager::CCommuDataManager() {
     mUnk_fc.mUnk_08 = 0;
     func_02043e30((UnkStruct_020422a4 *) this);
     func_02043db4((UnkStruct_020422a4 *) this);
@@ -119,7 +119,7 @@ UnkStruct_02042108::UnkStruct_02042108() {
     data_020b8cc0.mUnk_c24 = 0;
 }
 
-UnkStruct_02042108::~UnkStruct_02042108() {}
+CCommuDataManager::~CCommuDataManager() {}
 
 struct Unk020b874cEntry {
     /* 000 */ s32 mUnk_00;
@@ -141,7 +141,7 @@ struct Unk020b874cB {
     /* 9bc */ Unk020b874cSlot mUnk_9bc[11];
 };
 
-void UnkStruct_02042108::func_v19() {
+void CCommuDataManager::func_v19() {
     s32 v1;
     s32 v2;
     s32 v3;

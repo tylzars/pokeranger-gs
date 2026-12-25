@@ -6,8 +6,8 @@
 #include "main/code_0200ce30.h"
 #include "ov002/code_020d6408_types.h"
 
-class UnkStruct_020103f4;
-class UnkStruct_020dae58;
+class CActor;
+class CRangerNetScene;
 class UnkStruct_ov027_020e8de0;
 struct Unk02004360;
 struct Unkov027_020d14c8;
@@ -56,11 +56,11 @@ public:
 
 class UnkStruct_ov027_020d7db4 {
 public:
-    UnkStruct_ov027_020d7db4(UnkStruct_020dae58 *a);
+    UnkStruct_ov027_020d7db4(CRangerNetScene *a);
     ~UnkStruct_ov027_020d7db4();
     s32 func_ov027_020d7e38();
 
-    /* 0 */ UnkStruct_020dae58 *mUnk_00;
+    /* 0 */ CRangerNetScene *mUnk_00;
     /* 4 */ void *mUnk_04;
     /* 8 */ void *mUnk_08;
     /* c */ u8 mUnk_0c;
@@ -95,7 +95,7 @@ public:
     /* 3ac */ s32 mUnk_3ac;
     /* 3b0 */ s32 mUnk_3b0;
     /* 3b4 */ struct Unkov027_020d14c8 *mUnk_3b4;
-    /* 3b8 */ UnkStruct_020dae58 *mUnk_3b8;
+    /* 3b8 */ CRangerNetScene *mUnk_3b8;
     /* 3bc */ void *mUnk_3bc;
     /* 3c0 */ s32 mUnk_3c0;
     /* 3c4 */ s32 mUnk_3c4;
@@ -125,14 +125,14 @@ public:
     s32 func_ov027_020e24ac(s32 a1);
     s32 func_ov027_020e24c0();
 
-    /* 00 */ UnkStruct_020dae58 *mUnk_00;
+    /* 00 */ CRangerNetScene *mUnk_00;
     /* 04 */ struct Unk02016c84Y *mUnk_04;
     /* 08 */ Unk0200d080 mUnk_08;
-    /* 1c */ UnkStruct_0200e470 mUnk_1c;
-    /* 54 */ UnkStruct_020103f4 *mUnk_54;
+    /* 1c */ CActorDataManage mUnk_1c;
+    /* 54 */ CActor *mUnk_54;
     /* 58 */ s32 mUnk_58;
     /* 5c */ u8 mUnk_5c[0x1c];
-    /* 78 */ UnkStruct_020103f4 *mUnk_78;
+    /* 78 */ CActor *mUnk_78;
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;
     /* 84 */ s32 mUnk_84;
@@ -227,7 +227,7 @@ public:
     void func_ov027_020e812c();
     void func_ov027_020e8240();
 
-    /* 00 */ UnkStruct_020dae58 *mUnk_00;
+    /* 00 */ CRangerNetScene *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ UnkStruct_ov027_020e3984 mUnk_0c[4];
@@ -251,9 +251,9 @@ public:
     void func_ov027_020e89ec(s32 a, char *b);
 };
 
-class UnkStruct_020dae58 : public UnkStruct_02061d18 {
+class CRangerNetScene : public CMultiPlayMenuScene {
 public:
-    UnkStruct_020dae58();
+    CRangerNetScene();
     void func_02062458();
     void func_02062598(s32 a1);
     s32 func_ov027_020db0c4(s32 a);
@@ -277,7 +277,7 @@ public:
     void func_ov027_020df8d0();
     void func_ov027_020df8f4();
     void func_ov027_020df908();
-    virtual ~UnkStruct_020dae58();
+    virtual ~CRangerNetScene();
     virtual void func_v3();
     virtual void func_v10();
     virtual void func_v12();

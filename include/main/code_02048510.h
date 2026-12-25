@@ -5,10 +5,10 @@
 
 struct Unk0212282c;
 
-class UnkStruct_0204851c : public UnkStruct_02042108 {
+class CCommuWireless : public CCommuDataManager {
 public:
-    UnkStruct_0204851c();
-    virtual ~UnkStruct_0204851c();
+    CCommuWireless();
+    virtual ~CCommuWireless();
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v6();

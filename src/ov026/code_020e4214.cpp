@@ -167,7 +167,7 @@ void func_ov026_020e4424(struct Unkov026_020e4424Z *a0) {
     }
 }
 
-void func_ov026_020e4520(UnkStruct_020e35ac *a0) {
+void func_ov026_020e4520(CMultiPlayTradeScene *a0) {
     s32 v1;
     s32 t5;
 
@@ -255,12 +255,12 @@ s32 func_ov026_020e4a28(struct Unkov026_020e4a28Z *a0, s32 a1, s32 a2) {
                 v6 = 0;
             }
             if (v6 != 0) {
-                ((UnkStruct_020e35ac *) a0)->func_ov026_020e5ae0();
+                ((CMultiPlayTradeScene *) a0)->func_ov026_020e5ae0();
             }
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
             G2x_SetBlendAlpha_((vu16 *) 0x4000050, 3, 0xe, 9, 7);
         } else {
-            ((UnkStruct_020e35ac *) a0)->func_ov026_020e5660(v5);
+            ((CMultiPlayTradeScene *) a0)->func_ov026_020e5660(v5);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
             G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
         }
@@ -274,15 +274,15 @@ s32 func_ov026_020e4a28(struct Unkov026_020e4a28Z *a0, s32 a1, s32 a2) {
     return v7;
 }
 
-s32 UnkStruct_020e35ac::func_v2() {
+s32 CMultiPlayTradeScene::func_v2() {
     if (mUnk_264c != 0) {
         mUnk_23c8.func_ov026_020e2db0(mUnk_2504);
         mUnk_264c = 0;
     }
-    UnkStruct_ov026_020d0264::func_v2();
+    CMultiPlayTransmissionMenuScene::func_v2();
 }
 
-void UnkStruct_020e35ac::func_ov026_020e4600() {
+void CMultiPlayTradeScene::func_ov026_020e4600() {
     mUnk_10.func_02016878(0, 0x24, 0);
     mUnk_10.func_02016878(0, 0x25, 0);
     mUnk_10.func_02016878(0, 0x17, 0);
@@ -341,15 +341,16 @@ void func_ov026_020e4bc8(struct Unkov026_020e4bc8Z *a0) {
         func_020624f8((struct Unk020624bcZ *) a0, 6);
         func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x28, 1);
         if (func_ov026_020e4a28((struct Unkov026_020e4a28Z *) a0, 3, 0) != 0) {
-            ((UnkStruct_ov026_020e2c5c *) a0->mUnk_23c8)->func_ov026_020e2db0(a0->mUnk_2504);
+            ((CMultiPlaySealInfo *) a0->mUnk_23c8)->func_ov026_020e2db0(a0->mUnk_2504);
         }
         a0->mUnk_258c = 0;
     }
     if (func_ov026_020e4f90((struct Unkov026_020e4f90Z *) a0) != 0) {
         return;
     }
-    if (((UnkStruct_020e35ac *) a0)->func_ov026_020e50e0(func_0201692c((struct Unk020169a8Z *) a0->mUnk_10, 1)) != 0) {
+    if (((CMultiPlayTradeScene *) a0)->func_ov026_020e50e0(func_0201692c((struct Unk020169a8Z *) a0->mUnk_10, 1)) !=
+        0) {
         return;
     }
-    func_ov026_020e5458((UnkStruct_020e35ac *) a0, func_ov026_020e54a8((struct Unkov026_020e54a8 *) a0));
+    func_ov026_020e5458((CMultiPlayTradeScene *) a0, func_ov026_020e54a8((struct Unkov026_020e54a8 *) a0));
 }

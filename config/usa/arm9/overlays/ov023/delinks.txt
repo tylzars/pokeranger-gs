@@ -20,6 +20,7 @@ src/ov023/code_020d1a58.cpp:
 // provisional: file name and boundaries
 src/ov023/code_020d26bc.cpp:
     .text       start:0x020d26bc end:0x020d33a0
+    .data       start:0x020d8e9c end:0x020d8ed8
 
 // provisional: file name and boundaries
 src/ov023/code_020d33a0.cpp:
@@ -28,10 +29,12 @@ src/ov023/code_020d33a0.cpp:
 // provisional: file name and boundaries
 src/ov023/code_020d4068.cpp:
     .text       start:0x020d4068 end:0x020d4d58
+    .data       start:0x020d9008 end:0x020d90f4
 
 // provisional: file name and boundaries
 src/ov023/code_020d4d3c.cpp:
     .text       start:0x020d4d58 end:0x020d59f4
+    .data       start:0x020d90f4 end:0x020d9170
 
 // provisional: file name and boundaries
 src/ov023/code_020d59f4.cpp:
@@ -40,6 +43,7 @@ src/ov023/code_020d59f4.cpp:
 // provisional: file name and boundaries
 src/ov023/code_020d641c_ov023.cpp:
     .text       start:0x020d641c end:0x020d70bc
+    .data       start:0x020d9210 end:0x020d928c
 
 // provisional: file name and boundaries
 src/ov023/code_020d70bc.cpp:

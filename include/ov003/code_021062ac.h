@@ -10,7 +10,7 @@ struct Unkov003_021062b0V;
 struct Unkov003_021062b0W;
 struct Unkov003_021062b0X;
 
-class UnkStruct_02105a58 : public UnkStruct_0211cde4 {
+class UnkStruct_02105a58 : public CSkyState {
 public:
     UnkStruct_02105a58();
     s32 func_ov003_021062b0(struct Unkov003_021062b0X *a1);

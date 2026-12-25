@@ -9,7 +9,7 @@ struct Unkov002_020febf0Y;
 struct Unkov002_020fe73c_2;
 struct Unk020108b8_2_j;
 struct Unk01ff8050B;
-class UnkStruct_020f97d4;
+class CFieldPokemon;
 struct Unk020031ac;
 
 struct Unkov002_020fe6f0Z;
@@ -51,7 +51,7 @@ struct Unkov002_020feb38Y {
     /* bd0 */ u8 mUnk_bd0;
 };
 
-extern UnkStruct_020d3fe4 *data_ov002_021260e0;
+extern CFieldContext *data_ov002_021260e0;
 
 void func_ov002_020febf0(struct Unkov002_020febf0Y *a0, struct Unkov002_020febf0X *a1, s32 a2);
 

@@ -50,7 +50,7 @@ u8 data_ov003_0211dcf4[16] = "ReleaseResource";
 u8 data_ov003_0211dd58[20] = {0x53, 0x74, 0x61, 0x66, 0x66, 0x72, 0x6f, 0x6c, 0x6c, 0x53,
                               0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0};
 
-void UnkStruct_021179f0::func_v7(s32 a1) {
+void CSkyGameScene::func_v7(s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -66,7 +66,7 @@ void UnkStruct_021179f0::func_v7(s32 a1) {
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v2) + 0x10))(v2);
 }
 
-void UnkStruct_02107fec::func_ov003_02118014(struct Unkov003_0210a16c *a1, struct Unkov003_02122cd8 *a2) {
+void CSkyEventFlightState::func_ov003_02118014(struct Unkov003_0210a16c *a1, struct Unkov003_02122cd8 *a2) {
     s32 v1;
 
     *(s32 *) ((u8 *) this + 4) = (s32) a1;
@@ -331,9 +331,9 @@ s32 func_ov003_021184d4(struct Unkov003_021184d4Y *a0) {
     return 0;
 }
 
-UnkStruct_021185b8::UnkStruct_021185b8() {}
+CStaffrollScene::CStaffrollScene() {}
 
-UnkStruct_021185b8::~UnkStruct_021185b8() {}
+CStaffrollScene::~CStaffrollScene() {}
 
 void func_ov003_021185e0(void) {
     func_0206512c();
@@ -1213,10 +1213,10 @@ void func_ov003_02118794(struct Unkov003_02118794 *a0) {
     a0->mUnk_14 = v1;
     a0->mUnk_10 = (int **) (((UnkVirtuals *) v1)->func_v6(5));
     a0->mUnk_14->mUnk_e40 = 5;
-    ((UnkStruct_021185b8 *) a0)->func_ov003_02118914();
+    ((CStaffrollScene *) a0)->func_ov003_02118914();
 }
 
-void UnkStruct_021185b8::func_ov003_02118914() {
+void CStaffrollScene::func_ov003_02118914() {
     s32 v1;
     s32 v2;
 
@@ -1228,7 +1228,7 @@ void UnkStruct_021185b8::func_ov003_02118914() {
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x14) + 0xe44) = 5;
 }
 
-void UnkStruct_021185b8::func_v12() {
+void CStaffrollScene::func_v12() {
     s32 v1;
     s32 v2;
 
@@ -1247,7 +1247,7 @@ void UnkStruct_021185b8::func_v12() {
     data_020b617c.func_02021c30(0x14);
 }
 
-s32 UnkStruct_021185b8::func_v2() {
+s32 CStaffrollScene::func_v2() {
     func_ov003_02118a6c((struct Unkov003_02118a58 *) this, (struct Unkov003_02118a6cW *) mUnk_14, 0);
 }
 
@@ -1314,7 +1314,7 @@ s32 func_ov003_02118a6c(struct Unkov003_02118a58 *a0, struct Unkov003_02118a6cW 
     return v2;
 }
 
-void UnkStruct_021185b8::func_v3() {
+void CStaffrollScene::func_v3() {
     func_ov003_02118b80((struct Unkov003_02118b80 *) this);
 }
 
@@ -1363,14 +1363,14 @@ void func_ov003_02118b80(struct Unkov003_02118b80 *a0) {
     *(volatile s32 *) 0x4000540 = 1;
 }
 
-void UnkStruct_021185b8::func_v4() {
+void CStaffrollScene::func_v4() {
     struct Unkov003_02118bf8Z **v1;
 
     v1 = (struct Unkov003_02118bf8Z **) mUnk_14;
     (*v1)->mUnk_0c(v1);
 }
 
-void UnkStruct_021185b8::func_v7(s32 a1) {
+void CStaffrollScene::func_v7(s32 a1) {
     struct Unkov003_02118c10Z **v1;
 
     v1 = (struct Unkov003_02118c10Z **) mUnk_14;

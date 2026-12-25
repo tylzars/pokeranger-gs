@@ -8,7 +8,7 @@ struct Unk020c15a8_12;
 struct Unkov025_020d1404Z_2;
 struct Unk01ff8050B;
 class UnkStruct_0211d980;
-class UnkStruct_020eb9ec;
+class CFieldPartyNpc;
 class UnkStruct_ov025_020d15fc;
 struct Unkov025_020d1fc8;
 struct Unkov025_020d25f8;
@@ -17,7 +17,7 @@ struct Unkov025_020d0b0c;
 struct Unkov025_020d0fb0Z;
 struct Unkov025_020d10b0Z;
 
-class UnkStruct_020d29b0 : public UnkStruct_02012764 {
+class UnkStruct_020d29b0 : public CActorManage {
 public:
     UnkStruct_020d29b0() : mUnk_14(-1) {}
     virtual ~UnkStruct_020d29b0();

@@ -38,7 +38,7 @@ static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline_j() {
     return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
 }
 
-void func_ov002_0210a808(UnkStruct_02109720 *a0) {
+void func_ov002_0210a808(CFieldUpperLobby *a0) {
     struct Unkov002_0210a808 *v1 = (struct Unkov002_0210a808 *) a0;
     s32 v2;
     struct Unkov002_0210a808E *v3;
@@ -108,9 +108,9 @@ struct Unkov002_020d1b98 {
     /* 1c */ s32 mUnk_1c;
 };
 
-UnkStruct_0210aac8::UnkStruct_0210aac8() : mUnk_1c(0) {}
+CCommuField::CCommuField() : mUnk_1c(0) {}
 
-UnkStruct_0210aac8::~UnkStruct_0210aac8() {}
+CCommuField::~CCommuField() {}
 
 void func_ov002_0210ab5c(void) {
     struct Unk02009e34 v0;
@@ -151,7 +151,7 @@ void func_ov002_0210ab5c(void) {
     func_02009e60((u8 *) &v0);
 }
 
-void UnkStruct_0210aac8::func_v12() {
+void CCommuField::func_v12() {
     UnkVirtuals *v1;
     UnkVirtuals *v2;
 

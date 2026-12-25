@@ -36,7 +36,7 @@ s32 func_02029ac4(void *a0, s32 a1) {
             v4 = (s32) a0 + 0x38;
             *(s32 *) ((u8 *) v4 + (v2 << 3)) = a1;
             v5 = v4 + (v2 << 3);
-            v6 = (s32)::new UnkStruct_020a2328;
+            v6 = (s32)::new CTexture;
             *(s32 *) ((u8 *) v5 + 4) = v6;
             func_0200bbbc((struct Unk0200bbbcZ *) v6, (struct Unk0200bbbcY *) *(s32 *) ((u8 *) a0 + 0x18), 0);
             v7 = *(s32 *) ((u8 *) v5 + 4);
@@ -104,7 +104,7 @@ s32 func_02029c04(struct Unk02029c04W *a0, s32 a1) {
         ((UnkVirtuals *) v3)->func_v0(a0, a1, 0, 0);
         DC_FlushAll();
         v4[v2].mUnk_00 = a1;
-        v6 = (struct Unk02029c04Y *) ::new UnkStruct_020a2328;
+        v6 = (struct Unk02029c04Y *) ::new CTexture;
         v5->mUnk_04 = v6;
         func_0200bbbc((struct Unk0200bbbcZ *) v6, (struct Unk0200bbbcY *) a0->mUnk_18, 0);
         v7 = v5->mUnk_04;
@@ -283,7 +283,7 @@ s32 func_02029ff4(struct Unk02029ff4Y *a0, s32 a1) {
             v3 = &a0->mUnk_1c0;
             v3[v2].mUnk_00 = a1;
             v4 = &v3[v2];
-            v4->mUnk_04 = (s32) new UnkStruct_02002078;
+            v4->mUnk_04 = (s32) new CBinaryFile;
             v6 = (*(FN ***) &data_020aa2d4);
             ((UnkVirtuals *) v6)->func_v0(v4->mUnk_04, a1, 0, 0);
             DC_FlushAll();
@@ -510,7 +510,7 @@ void func_0202a400(s32 a0) {
     s32 v6;
     s32 v7;
 
-    ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v6();
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
     *(s32 *) ((u8 *) a0 + 0x78) = 0;
     *(s32 *) ((u8 *) a0 + 0xf4) = 0x100;
     *(s32 *) ((u8 *) a0 + 0xf8) = 0xc0;
@@ -555,8 +555,8 @@ void func_0202a400(s32 a0) {
     *(s32 *) ((u8 *) a0 + 0xc0) = 0x1f;
     *(s32 *) ((u8 *) a0 + 0xc4) = 0;
     *(u16 *) ((u8 *) a0 + 0xc8) = 0x7fff;
-    ((UnkStruct_0202902c *) a0)->func_02029298((struct Unk02029298B *) ((s32) a0 + 0xa8));
-    ((UnkStruct_0202902c *) a0)->func_02029290(1);
+    ((CEnvEffectBase *) a0)->func_02029298((struct Unk02029298B *) ((s32) a0 + 0xa8));
+    ((CEnvEffectBase *) a0)->func_02029290(1);
     *(s32 *) ((u8 *) a0 + 4) = 0x806;
     *(s32 *) ((u8 *) a0 + 0x74) = 0xb4;
 }

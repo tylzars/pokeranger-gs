@@ -4,7 +4,7 @@
 
 struct Unk01ff8050B;
 class UnkStruct_020422a4;
-class UnkStruct_020d3fe4;
+class CFieldContext;
 struct Unkov002_020ed510;
 struct Unkov002_020ed57c;
 
@@ -25,4 +25,4 @@ struct Unkov002_020ed57c {
     /* 876 */ u16 mUnk_876;
 };
 
-void func_ov002_0210dc4c(UnkStruct_020d3fe4 *a0, UnkStruct_020422a4 *a1);
+void func_ov002_0210dc4c(CFieldContext *a0, UnkStruct_020422a4 *a1);

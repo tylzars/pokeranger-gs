@@ -307,7 +307,7 @@ void func_02048a0c(void) {
     }
 }
 
-void UnkStruct_0204851c::func_v21() {
+void CCommuWireless::func_v21() {
     s32 v1;
     s32 v2;
 
@@ -325,7 +325,7 @@ void UnkStruct_0204851c::func_v21() {
                    v2 & 0xff);
 }
 
-void UnkStruct_0204851c::func_v6() {
+void CCommuWireless::func_v6() {
     func_0204adb4();
     data_020b974c.mUnk_194 = 0;
     data_020b974c.mUnk_26b = 0;
@@ -334,7 +334,7 @@ void UnkStruct_0204851c::func_v6() {
     mUnk_248 = 0;
 }
 
-s32 UnkStruct_0204851c::func_v7(s32 a1) {
+s32 CCommuWireless::func_v7(s32 a1) {
     func_0204adb4();
     data_020b974c.mUnk_194 = 0;
     data_020b974c.mUnk_26b = 0;
@@ -454,27 +454,27 @@ void func_02048bd8(struct Unk0204856c_2 *a0) {
     func_020487c8((struct Unk0204856c *) a0, 7);
 }
 
-void UnkStruct_0204851c::func_v30(s32 a1, s32 a2) {
+void CCommuWireless::func_v30(s32 a1, s32 a2) {
     data_020b9ad0[a1] = a2;
 }
 
-s32 UnkStruct_0204851c::func_v31(s32 a1) {
+s32 CCommuWireless::func_v31(s32 a1) {
     return data_020b9ad0[a1];
 }
 
-s32 UnkStruct_0204851c::func_v32(s32 a1) {
+s32 CCommuWireless::func_v32(s32 a1) {
     return (s32) a1 * 0x68 + (func_v26() * 0x3c0 + (s32) data_020b9ea0);
 }
 
-s32 UnkStruct_0204851c::func_v33() {
+s32 CCommuWireless::func_v33() {
     return func_v23() * 0x1c0 + (s32) data_020b9b20;
 }
 
-s32 UnkStruct_0204851c::func_v34() {
+s32 CCommuWireless::func_v34() {
     return (1 - func_v23()) * 0x1c0 + (s32) data_020b9b20;
 }
 
-void UnkStruct_0204851c::func_v20() {
+void CCommuWireless::func_v20() {
     u16 i;
     u16 j;
     u16 k;
@@ -576,7 +576,7 @@ s32 func_02048ff4(struct Unk02048ff4B **a0) {
     return v1;
 }
 
-s32 UnkStruct_0204851c::func_v12() {
+s32 CCommuWireless::func_v12() {
     s32 v1;
     s32 v2;
 
@@ -658,7 +658,7 @@ void func_020490b0(void) {
     }
 }
 
-s32 UnkStruct_0204851c::func_v14() {
+s32 CCommuWireless::func_v14() {
     s32 v1;
 
     v1 = mUnk_244;
@@ -712,7 +712,7 @@ void func_02049294(struct Unk02049294B **a0) {
     func_0204b27c();
 }
 
-s32 UnkStruct_0204851c::func_v13() {
+s32 CCommuWireless::func_v13() {
     s32 v1;
 
     v1 = data_020b99f0;

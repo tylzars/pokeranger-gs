@@ -156,17 +156,17 @@ s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk0200
     return 1;
 }
 
-UnkStruct_02003fec::UnkStruct_02003fec() {
+CBackupBase::CBackupBase() {
     mUnk_04 = 0;
     mUnk_0c = 0;
     mUnk_08 = -3;
 }
 
-UnkStruct_02003fec::~UnkStruct_02003fec() {
+CBackupBase::~CBackupBase() {
     func_v3();
 }
 
-s32 UnkStruct_02003fec::func_v2() {
+s32 CBackupBase::func_v2() {
     s32 v1;
 
     if (data_020aa6e0.x == 0) {
@@ -188,7 +188,7 @@ s32 UnkStruct_02003fec::func_v2() {
     return 0;
 }
 
-s32 UnkStruct_02003fec::func_v3() {
+s32 CBackupBase::func_v3() {
     if (mUnk_04 != 0) {
         func_02076e84((u16) mUnk_08);
         mUnk_04 = 0;
@@ -197,7 +197,7 @@ s32 UnkStruct_02003fec::func_v3() {
     return 1;
 }
 
-s32 UnkStruct_02003fec::func_02004148() {
+s32 CBackupBase::func_02004148() {
     s32 v1;
     s32 v2;
     s32 v3;

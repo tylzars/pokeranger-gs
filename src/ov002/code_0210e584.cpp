@@ -204,7 +204,7 @@ void func_ov002_0210e584(struct Unkov002_020d5aac_3 *a0) {
     ((UnkVirtuals *) v7)->func_v7();
 }
 
-void UnkStruct_0210cd90::func_v17() {
+void CCommuContext::func_v17() {
     UnkStruct_0204c1c8 *v1;
 
     v1 = mUnk_2434;
@@ -214,7 +214,7 @@ void UnkStruct_0210cd90::func_v17() {
     v1->func_v8();
 }
 
-void UnkStruct_0210cd90::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
+void CCommuContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
     UnkStruct_020ffee4 *v1;
     struct Unk020b8a92 *v2;
     s32 v3;
@@ -409,7 +409,7 @@ void func_ov002_0210e89c(struct Unkov002_0210e89cC **a0, s32 a1, s32 a2, struct 
     sp0.mUnk_6c = 0xffff;
     sp0.mUnk_6e = 0xffff;
     sp0.mUnk_70 = 0xffff;
-    sp0.mUnk_44 = func_ov002_0210ea5c((UnkStruct_0210cd90 *) a0, (s32) sp0.mUnk_54,
+    sp0.mUnk_44 = func_ov002_0210ea5c((CCommuContext *) a0, (s32) sp0.mUnk_54,
                                       (struct Unkov002_0210ea5cZ *) data_ov002_0212c5ac, (s32) a3);
     sp0.mUnk_40 = data_ov002_0212c5ac;
     sp0.mUnk_48 = v1->mUnk_02 + 0x20000000;
@@ -424,7 +424,7 @@ void func_ov002_0210e89c(struct Unkov002_0210e89cC **a0, s32 a1, s32 a2, struct 
     }
 }
 
-s32 func_ov002_0210ea5c(UnkStruct_0210cd90 *a0, s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3) {
+s32 func_ov002_0210ea5c(CCommuContext *a0, s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -454,7 +454,7 @@ s32 func_ov002_0210ea5c(UnkStruct_0210cd90 *a0, s32 a1, struct Unkov002_0210ea5c
     return v1;
 }
 
-void *UnkStruct_0210cd90::func_v14(s32 a1) {
+void *CCommuContext::func_v14(s32 a1) {
     switch (a1) {
         case 1:
             return data_ov002_0212c4f4;

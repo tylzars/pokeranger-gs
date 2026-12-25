@@ -64,15 +64,15 @@ struct Unk020223a4 {
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_0202216c {
+class CFaderBase {
 public:
-    UnkStruct_0202216c();
-    virtual ~UnkStruct_0202216c();
+    CFaderBase();
+    virtual ~CFaderBase();
     virtual void func_v2() = 0;
     virtual void func_v3(s32 a1) = 0;
 };
 
-class UnkStruct_02022414 : public UnkStruct_0202216c {
+class UnkStruct_02022414 : public CFaderBase {
 public:
     virtual ~UnkStruct_02022414() {}
     virtual void func_v2();
@@ -83,7 +83,7 @@ public:
     /* 20 */ u8 pad_20[0x4];
 };
 
-class UnkStruct_020a2fe0 : public UnkStruct_0202216c {
+class UnkStruct_020a2fe0 : public CFaderBase {
 public:
     virtual ~UnkStruct_020a2fe0() {}
     virtual void func_v2();

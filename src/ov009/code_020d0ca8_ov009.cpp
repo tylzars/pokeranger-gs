@@ -11,7 +11,7 @@
 #include "main/code_0200148c.h"
 #include "ov009/code_020d00c0_ov009.h"
 
-void func_ov009_020d0ca8(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
+void func_ov009_020d0ca8(CDictionaryScene *a0, s32 a1) {
     s32 i;
 
     a0->mUnk_2530 = 0;
@@ -52,7 +52,7 @@ void func_ov009_020d0ca8(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
     a0->mUnk_2530 = a0->mUnk_23ec[0];
 }
 
-void func_ov009_020d0e58(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
+void func_ov009_020d0e58(CDictionaryScene *a0, s32 a1) {
     UnkStruct_020aa770 *v1 = &data_020aa770;
 
     func_02016878((struct Unk02016750 *) &a0->mUnk_20, 0, 0xb, 0);
@@ -95,7 +95,7 @@ void func_ov009_020d0e58(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
     }
 }
 
-static inline void func_ov009_020d1218_inline(UnkStruct_ov009_020d00c0 *a0) {
+static inline void func_ov009_020d1218_inline(CDictionaryScene *a0) {
     func_ov009_020d0ca8(a0, a0->mUnk_14);
     a0->mUnk_20.func_02017c1c(a0->mUnk_252c);
     for (s32 i = 0; i < 0x10; i++) {
@@ -107,7 +107,7 @@ static inline void func_ov009_020d1218_inline(UnkStruct_ov009_020d00c0 *a0) {
     }
 }
 
-s32 UnkStruct_ov009_020d00c0::func_ov009_020d1218() {
+s32 CDictionaryScene::func_ov009_020d1218() {
     if (mUnk_20.func_02017a6c(0) == 1) {
         return -2;
     }

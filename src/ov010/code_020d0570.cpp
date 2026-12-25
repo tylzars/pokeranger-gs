@@ -24,7 +24,7 @@ s32 data_ov010_020d1b08[124] = {
     0xce, 0x3f, 0x83, 0x66, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-void UnkStruct_ov010_020d00c0::func_v10() {
+void CMapScene::func_v10() {
     mUnk_10 = 0;
     mUnk_23b0 = -1;
     mUnk_23b4 = -1;

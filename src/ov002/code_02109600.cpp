@@ -15,32 +15,32 @@
 #include "code_02073f6c.h"
 #include "main/code_02009488.h"
 
-void UnkStruct_02108b04::func_v6() {
+void CFieldUpperTarget::func_v6() {
     func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_08);
 }
 
-s32 UnkStruct_02108b04::func_v7() {
+s32 CFieldUpperTarget::func_v7() {
     func_02017f4c((struct Unk02017f7cY *) &mUnk_08, 0x1000);
     return -2;
 }
 
-void UnkStruct_02108b04::func_v8() {
+void CFieldUpperTarget::func_v8() {
     func_020182e8((u8 *) &mUnk_08);
 }
 
-void UnkStruct_02108b04::func_v9() {
+void CFieldUpperTarget::func_v9() {
     func_0201831c((s32) &mUnk_08);
 }
 
-void UnkStruct_02108b04::func_v10() {
+void CFieldUpperTarget::func_v10() {
     func_02018320((struct Unk02018320_2 *) &mUnk_08);
 }
 
-void UnkStruct_02108b04::func_ov002_02109658(s32 a1, s32 a2) {
+void CFieldUpperTarget::func_ov002_02109658(s32 a1, s32 a2) {
     mUnk_08.func_02016d6c(1, a1 + 2, a2);
 }
 
-void UnkStruct_02108b04::func_ov002_02109674(s32 a1, s32 a2) {
+void CFieldUpperTarget::func_ov002_02109674(s32 a1, s32 a2) {
     if (a2 == 1) {
         mUnk_08.func_02016c84(1, a1 + 9, 1);
         if (mUnk_244c[a1] != 1) {
@@ -56,15 +56,15 @@ void UnkStruct_02108b04::func_ov002_02109674(s32 a1, s32 a2) {
     mUnk_08.func_02016c84(1, 0x3b, 4);
 }
 
-void UnkStruct_02108b04::func_ov002_02109704(s32 a1, s32 a2) {
+void CFieldUpperTarget::func_ov002_02109704(s32 a1, s32 a2) {
     mUnk_08.func_02016d6c(1, a1 + 0x1e, a2);
 }
 
-UnkStruct_02109720::UnkStruct_02109720() {}
+CFieldUpperLobby::CFieldUpperLobby() {}
 
-UnkStruct_02109720::~UnkStruct_02109720() {}
+CFieldUpperLobby::~CFieldUpperLobby() {}
 
-void UnkStruct_02109720::func_v2() {}
+void CFieldUpperLobby::func_v2() {}
 
 void func_ov002_021097b8(void) {
     u8 sp1c[32];
@@ -115,7 +115,7 @@ void func_ov002_021097b8(void) {
     func_02009e60((u8 *) (sp1c));
 }
 
-void UnkStruct_02109720::func_v4() {
+void CFieldUpperLobby::func_v4() {
     mUnk_23a4 = 0;
     func_ov002_0210a808(this);
 }

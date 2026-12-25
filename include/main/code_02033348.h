@@ -8,12 +8,12 @@ struct Unk02033eb0Z;
 struct Unk02029298;
 struct Unk02030ad0B;
 struct Unk02033348B;
-class UnkStruct_0203329c;
+class CEnvEffectPrimTri;
 
-class UnkStruct_02033cd0 : public UnkStruct_0202902c {
+class CEnvEffectFilterBase : public CEnvEffectBase {
 public:
-    UnkStruct_02033cd0();
-    virtual ~UnkStruct_02033cd0();
+    CEnvEffectFilterBase();
+    virtual ~CEnvEffectFilterBase();
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v8(u32 a1);
     virtual void func_v23(s32 a1);
@@ -29,5 +29,5 @@ public:
 
 extern const u16 data_0209c0fa[];
 
-s32 func_02033c38(UnkStruct_0203329c *a0, s32 a1);
+s32 func_02033c38(CEnvEffectPrimTri *a0, s32 a1);
 void func_02033eb0(struct Unk02033eb0Z *a0, s32 a1, s32 a2);

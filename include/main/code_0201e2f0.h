@@ -68,7 +68,7 @@ struct UnkStruct_0201e44c {
 
     /* 000 */ s32 mUnk_00[4];
     /* 010 */ struct UnkStruct_0200ab40 mUnk_10[4];
-    /* 1f0 */ struct Unk0200b300 mUnk_1f0[16];
+    /* 1f0 */ struct CG2DCell mUnk_1f0[16];
     /* a70 */ u8 pad_a70[0x84];
 };
 

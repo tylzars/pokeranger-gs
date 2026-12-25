@@ -2,6 +2,6 @@
 
 #include "ov002/code_020d6408_types.h"
 
-inline UnkStruct_02120d90::~UnkStruct_02120d90() {}
+inline CFieldTouchable::~CFieldTouchable() {}
 
-inline UnkStruct_02120d80::~UnkStruct_02120d80() {}
+inline CFieldButtonable::~CFieldButtonable() {}

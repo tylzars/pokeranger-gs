@@ -15,10 +15,10 @@ struct Unkov003_02117db0W;
 struct Unkov003_02117db0X;
 struct Unkov003_02117fb4Z;
 
-class UnkStruct_0211754c : public UnkStruct_020103f4 {
+class CSkyRatiButton : public CActor {
 public:
-    UnkStruct_0211754c();
-    virtual ~UnkStruct_0211754c();
+    CSkyRatiButton();
+    virtual ~CSkyRatiButton();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 

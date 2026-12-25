@@ -81,12 +81,12 @@ void func_ov026_020db200(void) {
     func_02009e60(sp1c);
 }
 
-void UnkStruct_020db0ec::func_v21() {
+void CMultiPlayQuestSelectScene::func_v21() {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
 }
 
-void UnkStruct_020db0ec::func_v22() {
+void CMultiPlayQuestSelectScene::func_v22() {
     s32 v1;
 
     v1 = func_02001154();
@@ -117,7 +117,7 @@ void UnkStruct_020db0ec::func_v22() {
     func_02017c64((struct Unk02017c64Y *) &mUnk_10, 0);
 }
 
-s32 UnkStruct_020db0ec::func_v28() {
+s32 CMultiPlayQuestSelectScene::func_v28() {
     return mUnk_23c8;
 }
 
@@ -132,7 +132,7 @@ void func_ov026_020db554(s32 a0) {
     func_02016704((struct Unk02016704 *) (a0 + 0x10), 1, 6, 3, 0x1000115, -1, -1);
 }
 
-void UnkStruct_020db0ec::func_ov026_020db6a4() {
+void CMultiPlayQuestSelectScene::func_ov026_020db6a4() {
     func_02016750((struct Unk02016750 *) &mUnk_10, 1, 5, func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f3, 3),
                   0, 0, 3, 0, 0);
     func_02016750((struct Unk02016750 *) &mUnk_10, 1, 6, func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f3, 4),
@@ -165,7 +165,7 @@ struct Unkov026_020db858X {
     /* 0c */ u8 mUnk_0c;
 };
 
-void UnkStruct_020db0ec::func_v24() {
+void CMultiPlayQuestSelectScene::func_v24() {
     struct Unkov026_020db744A *p;
 
     if (mUnk_23cc != 0 || mUnk_23c8 != func_02017cc0((struct Unk02017cc0 *) &mUnk_10)) {
@@ -237,8 +237,8 @@ void func_ov026_020db858(struct Unkov026_020db858Y *a0, s32 a1) {
                   0, 0xb, 0, 0);
     v5 = (struct Unkov026_020db858X *) func_0204b8b8((struct Unk0202272c *) ((u8 *) &data_020bcf34), a1);
     v6 = v5->mUnk_06;
-    ((UnkStruct_ov026_020d0448 *) a0->mUnk_23e4)->func_ov026_020d065c(v6 / 0x64, 0);
-    ((UnkStruct_ov026_020d0448 *) a0->mUnk_23fc)->func_ov026_020d065c(v6 % 0x64, 0);
+    ((CDoubleDigitCounter *) a0->mUnk_23e4)->func_ov026_020d065c(v6 / 0x64, 0);
+    ((CDoubleDigitCounter *) a0->mUnk_23fc)->func_ov026_020d065c(v6 % 0x64, 0);
     v7 = v5->mUnk_0c;
     v9 = (u32) v7 >> 1;
     v10 = v7 % 2 == 1;
@@ -258,7 +258,7 @@ void func_ov026_020db858(struct Unkov026_020db858Y *a0, s32 a1) {
     } while (v8 < 5);
 }
 
-void func_ov026_020dbaac(UnkStruct_020dc1ec *a0) {
+void func_ov026_020dbaac(CMultiPlayQuestSelectMemberScene *a0) {
     s32 v1;
 
     func_02016878((struct Unk02016750 *) ((s32) a0 + 0x10), 1, 2, 0);
@@ -267,11 +267,11 @@ void func_ov026_020dbaac(UnkStruct_020dc1ec *a0) {
     for (v1 = 0; v1 < 5; v1++) {
         func_02016900((struct Unk02016900 *) ((s32) a0 + 0x10), 1, v1);
     }
-    ((UnkStruct_ov026_020d0448 *) ((s32) a0 + 0x23e4))->func_ov026_020d065c(0, 0);
-    ((UnkStruct_ov026_020d0448 *) ((s32) a0 + 0x23fc))->func_ov026_020d065c(0, 0);
+    ((CDoubleDigitCounter *) ((s32) a0 + 0x23e4))->func_ov026_020d065c(0, 0);
+    ((CDoubleDigitCounter *) ((s32) a0 + 0x23fc))->func_ov026_020d065c(0, 0);
 }
 
-s32 UnkStruct_020db0ec::func_v35() {
+s32 CMultiPlayQuestSelectScene::func_v35() {
     s32 v1;
     s32 v2;
 
@@ -408,24 +408,24 @@ void func_ov026_020dbcc0(s32 a0, s32 a1, s32 a2) {
     func_0201b5a8((struct Unk0201b5a8 *) (a0 + 0x23d0));
 }
 
-s32 UnkStruct_020db0ec::func_v34() {
+s32 CMultiPlayQuestSelectScene::func_v34() {
     return 0;
 }
 
-UnkStruct_ov026_020dbd2c::UnkStruct_ov026_020dbd2c() {
+CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
     mUnk_2414 = 0;
     mUnk_2418 = 0;
     mUnk_241c = 0;
 }
 
-UnkStruct_ov026_020dbd2c::~UnkStruct_ov026_020dbd2c() {}
+CMultiPlayQuestSelectLeaderScene::~CMultiPlayQuestSelectLeaderScene() {}
 
-void UnkStruct_ov026_020dbd2c::func_v22() {
+void CMultiPlayQuestSelectLeaderScene::func_v22() {
     func_02062904((struct Unk02062904 *) (&data_020bd52c));
-    UnkStruct_020db0ec::func_v22();
+    CMultiPlayQuestSelectScene::func_v22();
 }
 
-void UnkStruct_ov026_020dbd2c::func_v23() {
+void CMultiPlayQuestSelectLeaderScene::func_v23() {
     void *v1;
 
     func_0206297c(&data_020bd52c);
@@ -434,9 +434,9 @@ void UnkStruct_ov026_020dbd2c::func_v23() {
         func_020011b4(v1);
         mUnk_2414 = 0;
     }
-    UnkStruct_02061d18::func_v23();
+    CMultiPlayMenuScene::func_v23();
 }
 
-s32 UnkStruct_ov026_020dbd2c::func_v28() {
+s32 CMultiPlayQuestSelectLeaderScene::func_v28() {
     return mUnk_2414[mUnk_23c8];
 }

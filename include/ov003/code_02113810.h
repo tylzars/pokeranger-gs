@@ -8,13 +8,13 @@ struct Unkov003_02113f38;
 struct Unkov003_02113c1c;
 struct Unkov003_02113f94;
 struct Unk020a1e78;
-class UnkStruct_02113aec;
+class CSkyUpperFreeMap;
 struct Unkov003_0211e4dc;
 
-class UnkStruct_02113920 : public UnkStruct_0211d728 {
+class CSkyUpperEventFlight : public CSkyUpperFreeFlight {
 public:
-    UnkStruct_02113920();
-    virtual ~UnkStruct_02113920();
+    CSkyUpperEventFlight();
+    virtual ~CSkyUpperEventFlight();
     virtual s32 func_v5();
     virtual s32 func_v7();
 };

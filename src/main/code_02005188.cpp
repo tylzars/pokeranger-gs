@@ -183,12 +183,12 @@ s32 func_020056e4(struct Unk02004304 *a0) {
     return 1;
 }
 
-UnkStruct_0200570c::UnkStruct_0200570c() {
+CBackup::CBackup() {
     mUnk_10 = 0;
     mUnk_14 = 0;
 }
 
-UnkStruct_0200570c::~UnkStruct_0200570c() {}
+CBackup::~CBackup() {}
 
 struct Unk02005768 {
     /* 00 */ struct Unk02005768B *mUnk_00;
@@ -290,7 +290,7 @@ s32 func_020058a0(struct Unk020058a0 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     return v4;
 }
 
-s32 UnkStruct_0200570c::func_v6(s32 a1) {
+s32 CBackup::func_v6(s32 a1) {
     if (a1 != 0) {
         func_02083bf4();
         return 1;
@@ -314,21 +314,21 @@ void func_020059fc(struct Unk020059fc *a0) {
     v1(0);
 }
 
-UnkStruct_02005a40::UnkStruct_02005a40() {
+CBackupSync::CBackupSync() {
     mUnk_10 = 0;
     mUnk_14 = 0;
     mUnk_18 = 0;
     mUnk_1c = 0;
 }
 
-UnkStruct_02005a40::~UnkStruct_02005a40() {}
+CBackupSync::~CBackupSync() {}
 
-s32 UnkStruct_02005a40::func_v2() {
+s32 CBackupSync::func_v2() {
     mUnk_14 = 0;
     mUnk_18 = 0;
     mUnk_10 = 0;
     mUnk_1c = 0;
-    UnkStruct_02003fec::func_v2();
+    CBackupBase::func_v2();
 }
 
 struct Unk02005ac4 {
@@ -389,7 +389,7 @@ s32 func_02005b28(struct Unk02005b28 *a0, s32 a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 UnkStruct_02005a40::func_v6() {
+s32 CBackupSync::func_v6() {
     s32 v1;
     s32 v2;
     s32 v3;

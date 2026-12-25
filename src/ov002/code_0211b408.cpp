@@ -541,7 +541,7 @@ struct Unkov002_02126158_5 {
 s32 func_ov002_0211b7f0(s32 *a0) {
     func_0205c4b0(&data_020bd32c, 0, (s16) *a0);
     func_0205c4b0(&data_020bd32c, 1, 0);
-    func_ov002_021068a8(*(UnkStruct_02106564 **) ((u8 *) data_ov002_021260e0 + 0x1f48), 3, 0, 1, 0);
+    func_ov002_021068a8(*(CFieldUpper **) ((u8 *) data_ov002_021260e0 + 0x1f48), 3, 0, 1, 0);
     return 0;
 }
 
@@ -1008,7 +1008,7 @@ s32 func_ov002_0211be7c(s32 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    UnkStruct_020f63c8 *v4;
+    CFieldActor *v4;
 
     v1 = *a0;
     v2 = 0;
@@ -1023,7 +1023,7 @@ s32 func_ov002_0211be7c(s32 *a0) {
             break;
     }
     if ((v2 != 0 || ((v1 >> 0x1c) & 0xf) == 5) && (v4 = func_ov002_02118414(v1, 1))) {
-        ((UnkStruct_020f97d4 *) v4)->mUnk_860_0 = 1;
+        ((CFieldPokemon *) v4)->mUnk_860_0 = 1;
     }
     return 0;
 }
@@ -1032,7 +1032,7 @@ s32 func_ov002_0211bf00(s32 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    UnkStruct_020f63c8 *v4;
+    CFieldActor *v4;
 
     v1 = *a0;
     v2 = 0;
@@ -1047,7 +1047,7 @@ s32 func_ov002_0211bf00(s32 *a0) {
             break;
     }
     if ((v2 != 0 || ((v1 >> 0x1c) & 0xf) == 5) && (v4 = func_ov002_02118414(v1, 1))) {
-        ((UnkStruct_020f97d4 *) v4)->mUnk_860_0 = 0;
+        ((CFieldPokemon *) v4)->mUnk_860_0 = 0;
     }
     return 0;
 }

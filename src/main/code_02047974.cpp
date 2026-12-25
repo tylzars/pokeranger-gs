@@ -61,7 +61,7 @@ static inline void func_02047974_inline11(u8 *a, u8 b) {
     *a |= (u8) ((b != 0 ? 1 : 0) << 5);
 }
 
-void UnkStruct_020478e0::func_02047974() {
+void CCommuWirelessScene::func_02047974() {
     struct Unk020b8780 *s;
     s32 m = data_020b99f8->vfunc_74();
     if (data_020b99f8->vfunc_40() != 0) {

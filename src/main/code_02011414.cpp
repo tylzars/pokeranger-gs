@@ -282,7 +282,7 @@ struct Unk02011668 {
 };
 
 void func_02011668(struct Unk02011668 *a0) {
-    UnkStruct_020103f4 *p = (UnkStruct_020103f4 *) a0;
+    CActor *p = (CActor *) a0;
 
     p->mUnk_04_0 = 0;
     p->mUnk_08 = -1;
@@ -323,23 +323,23 @@ void func_02011668(struct Unk02011668 *a0) {
     func_02011524((struct Unk02011524 *) &p->mUnk_148);
 }
 
-s32 UnkStruct_020103f4::func_v18() {
+s32 CActor::func_v18() {
     return mUnk_148.mUnk_38;
 }
 
-void UnkStruct_020103f4::func_v17(s32 a1) {
+void CActor::func_v17(s32 a1) {
     mUnk_148.mUnk_38 = a1;
 }
 
-void UnkStruct_020103f4::func_v16() {
+void CActor::func_v16() {
     mUnk_148.func_0201157c();
 }
 
-void UnkStruct_020103f4::func_v15(s32 a1) {
+void CActor::func_v15(s32 a1) {
     mUnk_148.func_02011568(a1);
 }
 
-s32 UnkStruct_020103f4::func_v14() {
+s32 CActor::func_v14() {
     return mUnk_b0.mUnk_3c >= mUnk_b0.mUnk_38;
 }
 
@@ -358,11 +358,11 @@ s32 func_020117bc(struct Unk020117bc *a0) {
     return v2;
 }
 
-void UnkStruct_020103f4::func_v12(struct Unk020031ac *a1, s32 a2) {
+void CActor::func_v12(struct Unk020031ac *a1, s32 a2) {
     func_020139d8((struct Unk020139d8 *) &mUnk_b0, a1, a2);
 }
 
-void UnkStruct_020103f4::func_v8(s32 a1, s32 a2, s32 a3) {
+void CActor::func_v8(s32 a1, s32 a2, s32 a3) {
     mUnk_b0.mUnk_00 = 0;
     mUnk_b0.mUnk_04.mUnk_00 = a1;
     mUnk_b0.mUnk_04.mUnk_04 = a2;
@@ -371,7 +371,7 @@ void UnkStruct_020103f4::func_v8(s32 a1, s32 a2, s32 a3) {
     mUnk_f0.mUnk_04 = a3;
 }
 
-void UnkStruct_020103f4::func_v9(s32 a1, s32 a2) {
+void CActor::func_v9(s32 a1, s32 a2) {
     mUnk_b0.mUnk_00 = 0;
     mUnk_b0.mUnk_04.mUnk_00 = a1;
     mUnk_b0.mUnk_04.mUnk_04 = a2;

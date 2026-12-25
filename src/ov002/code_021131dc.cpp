@@ -272,7 +272,7 @@ void func_ov002_02113460(struct Unkov002_02113460W *a0) {
     struct Unkov002_02113460V sp14;
     struct Unkov002_02113460U_2 sp4;
 
-    v1 = (struct Unkov002_02113460Y_2 *) ::new UnkStruct_020a2328;
+    v1 = (struct Unkov002_02113460Y_2 *) ::new CTexture;
     sp14.mUnk_02 = 0x10;
     sp14.mUnk_00 = 2;
     sp14.mUnk_04 = 3;
@@ -362,7 +362,7 @@ void func_ov002_02113628(s32 a0, s32 a1) {
     DC_FlushAll();
 }
 
-void UnkStruct_02112bc8::func_ov002_02113778() {
+void CCommuTextPrimitive::func_ov002_02113778() {
     NNS_GfdRegisterNewVramTransferTask(0, (u16) mUnk_fc->mUnk_0c << 3, &mUnk_904, 0x400);
 }
 
@@ -382,21 +382,21 @@ void func_ov002_021137a4(struct Unkov002_021137a4 *a0, struct Unkov002_021137a4Z
     a0->mUnk_34 = a1.mUnk_04;
 }
 
-UnkStruct_021137c0::UnkStruct_021137c0() {
+CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
     mUnk_2dcc.mUnk_04 = this;
     mUnk_2dcc.mUnk_0c = 0x9000;
     mUnk_2de0.mUnk_04 = this;
 }
 
-void UnkStruct_021137c0::func_v0(s32 a1) {
-    UnkStruct_0205a4dc::func_v0(a1);
+void CCommuFieldPlayerGauge::func_v0(s32 a1) {
+    CPlayerGauge::func_v0(a1);
     func_ov002_020ec880((struct Unkov002_020ec880Y *) ((s32) &data_ov002_021298b0),
                         (struct Unkov002_020ec880Z *) ((s32) this + 0x2dcc), 1);
     func_ov002_020eccf0((struct Unkov002_020eccf0 *) ((s32) data_ov002_021298dc),
                         (struct Unkov002_020eccf0B *) ((s32) this + 0x2de0), 1);
 }
 
-s32 UnkStruct_021137c0::func_v0(s32 a1, s32 a2) {
+s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
     struct Unk0200d140B v2;
     struct Unk0200d140C v1;
 
@@ -411,7 +411,7 @@ s32 UnkStruct_021137c0::func_v0(s32 a1, s32 a2) {
     return 0;
 }
 
-s32 UnkStruct_021137c0::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     struct Unk020b974c *v1;
     s32 v2;
 
@@ -429,17 +429,17 @@ s32 UnkStruct_021137c0::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 UnkStruct_021137c0::func_v3(UnkStruct_020d3fe4 *a1) {
+s32 CCommuFieldPlayerGauge::func_v3(CFieldContext *a1) {
     return 1;
 }
 
-void UnkStruct_021137c0::func_v5(UnkStruct_020d3fe4 *a1) {}
+void CCommuFieldPlayerGauge::func_v5(CFieldContext *a1) {}
 
-s32 UnkStruct_021137c0::func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 CCommuFieldPlayerGauge::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-u16 UnkStruct_021137c0::func_v0(u16 a1) {
+u16 CCommuFieldPlayerGauge::func_v0(u16 a1) {
     return a1 & 0x100;
 }
 
@@ -1152,7 +1152,7 @@ struct Unk020b974c_11 {
     /* 26b */ u8 mUnk_26b;
 };
 
-u16 UnkStruct_021137c0::func_v1(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
     struct Unk020b974c *v1;
 
     if (mUnk_1614 == 1 && func_0205a7c0((struct Unk0205a7c0Z *) this, 2) != 0 && (a2 & 0x100)) {
@@ -1169,23 +1169,23 @@ u16 UnkStruct_021137c0::func_v1(UnkStruct_020d3fe4 *a1, u16 a2) {
     return 0;
 }
 
-u16 UnkStruct_021137c0::func_v2(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::func_v2(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 UnkStruct_021137c0::func_v3(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::func_v3(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 UnkStruct_021137c0::func_v4(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::func_v4(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-UnkStruct_02113b00::UnkStruct_02113b00() {
+CCommuWaitingRoom::CCommuWaitingRoom() {
     mUnk_1c = 0;
 }
 
-UnkStruct_02113b00::~UnkStruct_02113b00() {}
+CCommuWaitingRoom::~CCommuWaitingRoom() {}
 
 struct Unkov002_02113b58Z {
     /* 00 */ s32 pad_00[29];

@@ -69,10 +69,10 @@ struct Unkov003_020d11d4D {
     /* c */ u8 pad_0c[0x8];
 };
 
-class UnkStruct_020d08f0 : public UnkStruct_ov003_0211a814 {
+class CCaptureCommandManage : public CCaptureCommandManageData {
 public:
-    UnkStruct_020d08f0();
-    virtual ~UnkStruct_020d08f0();
+    CCaptureCommandManage();
+    virtual ~CCaptureCommandManage();
     virtual void func_v2();
     virtual void func_v3(void *a1, s32 a2);
     virtual void func_v4();
@@ -91,13 +91,13 @@ public:
     /* 0e0 */ s32 mUnk_e0[8];
     /* 100 */ u8 mUnk_100[1];
     /* 101 */ u8 pad_101[0xb];
-    /* 10c */ UnkStruct_ov003_0211a814 mUnk_10c;
+    /* 10c */ CCaptureCommandManageData mUnk_10c;
 };
 
-class UnkStruct_020dcc70 {
+class CCapturePlayerData {
 public:
-    UnkStruct_020dcc70();
-    virtual ~UnkStruct_020dcc70();
+    CCapturePlayerData();
+    virtual ~CCapturePlayerData();
     virtual s32 func_v2();
     virtual void func_v3(s32 a1);
     virtual s32 func_v4();

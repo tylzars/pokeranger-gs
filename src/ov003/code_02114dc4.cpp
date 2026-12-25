@@ -281,8 +281,8 @@ struct Unkov003_021156e8 {
 
 void func_ov003_021156e8(struct Unkov003_021156e8 *a0) {
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xc, 0x1000116);
-    func_02006544((UnkStruct_020064ac *) &a0->mUnk_10, 3, 5, 1);
-    ((UnkStruct_020064ac *) &a0->mUnk_10)->func_v2(1);
+    func_02006544((CBGText *) &a0->mUnk_10, 3, 5, 1);
+    ((CBGText *) &a0->mUnk_10)->func_v2(1);
 }
 
 void func_ov003_02115748(void *a0, s32 a1) {
@@ -343,7 +343,7 @@ void func_ov003_02115828(struct Unkov003_02115828Y *a0, struct Unk02026704Y *a1,
         v3 = 1;
         v1 = 0x80;
     }
-    ((UnkStruct_020064ac *) &a0->mUnk_10)->func_v3(0, v1, a4 & 7, 1, (const char *) v2, v3);
+    ((CBGText *) &a0->mUnk_10)->func_v3(0, v1, a4 & 7, 1, (const char *) v2, v3);
     func_ov003_02115828_inline2(func_ov003_02115828_inline() & ~8);
     a0->mUnk_5c = a0->mUnk_5c + 0x40;
 }

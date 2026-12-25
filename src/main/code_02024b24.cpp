@@ -10,7 +10,7 @@
 #include "main/code_02026a44.h"
 #include "main/code_02028e3c.h"
 
-void UnkStruct_02032de4::func_v5(s32 a1) {
+void CEnvEffMassPrimBase::func_v5(s32 a1) {
     mUnk_7c = a1;
 }
 

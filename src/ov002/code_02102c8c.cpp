@@ -5,7 +5,7 @@
 #include "main/code_0201071c.h"
 #include "ov002/code_020ffa8c.h"
 
-void UnkStruct_0210132c::func_ov002_02102c8c(BOOL a1, UnkStruct_020d3fe4 *a2, Unk020031ac *a3, s32 a4, s32 a5) {
+void UnkStruct_0210132c::func_ov002_02102c8c(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
     s32 v1;
     s32 v5;
     Unk020031ac *v6;
@@ -34,7 +34,7 @@ void UnkStruct_0210132c::func_ov002_02102c8c(BOOL a1, UnkStruct_020d3fe4 *a2, Un
     mUnk_54.mUnk_04 = mUnk_4c.mUnk_04;
 }
 
-void UnkStruct_0210132c::func_ov002_02102d74(BOOL a1, UnkStruct_020d3fe4 *a2, Unk020031ac *a3, s32 a4, s32 a5) {
+void UnkStruct_0210132c::func_ov002_02102d74(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
     s32 v1;
     Unk020031ac *v3;
     Unk020031ac b8;
@@ -58,7 +58,7 @@ void UnkStruct_0210132c::func_ov002_02102d74(BOOL a1, UnkStruct_020d3fe4 *a2, Un
     mUnk_54.mUnk_04 = mUnk_4c.mUnk_04;
 }
 
-void UnkStruct_0210132c::func_ov002_02102e44(BOOL a1, UnkStruct_020d3fe4 *a2, Unk020031ac *a3, s32 a4, s32 a5, s32 a6,
+void UnkStruct_0210132c::func_ov002_02102e44(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5, s32 a6,
                                              s32 a7) {
     s32 v2;
 

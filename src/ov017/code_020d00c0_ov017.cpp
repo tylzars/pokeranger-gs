@@ -28,13 +28,13 @@ u8 data_ov017_020d2554[44] = {0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x53, 0x74, 0x
                               0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0,    0,
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-UnkStruct_ov017_020d00c0::UnkStruct_ov017_020d00c0() {
+CPlayerStatusScene::CPlayerStatusScene() {
     data_020b617c.func_02021d7c();
 }
 
-UnkStruct_ov017_020d00c0::~UnkStruct_ov017_020d00c0() {}
+CPlayerStatusScene::~CPlayerStatusScene() {}
 
-void UnkStruct_ov017_020d00c0::func_v9() {
+void CPlayerStatusScene::func_v9() {
     s32 v1;
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;

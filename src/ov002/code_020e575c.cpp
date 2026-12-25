@@ -11,9 +11,9 @@
 #include "ov002/code_020e58f0.h"
 #include "ov002/code_020f6224.h"
 
-void UnkStruct_020e4298::func_v3() {}
+void CFieldTeleportState::func_v3() {}
 
-UnkStruct_020e4298::~UnkStruct_020e4298() {}
+CFieldTeleportState::~CFieldTeleportState() {}
 
 struct Unkov003_02113da0B_6 {
     /* 00 */ u8 mUnk_00[0x4];

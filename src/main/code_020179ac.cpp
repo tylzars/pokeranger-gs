@@ -164,7 +164,7 @@ void func_02017c64(struct Unk02017c64Y *a0, s32 a1) {
     a0->mUnk_2364->mUnk_74 = a1;
 }
 
-s32 UnkStruct_020d40f0::func_02017c84() {
+s32 CMultiPlayPartnerSelectScene::func_02017c84() {
     return (*(struct Unk0201b7f8Y **) ((u8 *) this + 0x2364))->mUnk_74;
 }
 
@@ -192,7 +192,7 @@ s32 func_02017cc0(struct Unk02017cc0 *a0) {
     return func_0201c458(v1);
 }
 
-s32 UnkStruct_ov015_020d00c0::func_02017ce0() {
+s32 CQuestScene::func_02017ce0() {
     struct Unk0201b7f8Y *v1;
 
     v1 = *(struct Unk0201b7f8Y **) ((u8 *) this + 0x2364);

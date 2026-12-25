@@ -481,7 +481,7 @@ void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
                     v21 = a0->mUnk_98.mUnk_68[v17];
                     v21->mUnk_0c = 0;
                     v21->mUnk_100 = 1;
-                    ((UnkStruct_0202902c *) v21)->UnkStruct_0202902c::func_v18(0, -1);
+                    ((CEnvEffectBase *) v21)->CEnvEffectBase::func_v18(0, -1);
                     a0->mUnk_98.mUnk_1b8[v17] = 0;
                 }
             }
@@ -500,23 +500,23 @@ void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
     a0->mUnk_7f4 = 0;
 }
 
-void UnkStruct_0202902c::func_v8(u32 a1) {}
+void CEnvEffectBase::func_v8(u32 a1) {}
 
-s32 UnkStruct_0202902c::func_v22() {
+s32 CEnvEffectBase::func_v22() {
     return mUnk_0c;
 }
 
-void UnkStruct_0202902c::func_v24(s32 a1) {}
+void CEnvEffectBase::func_v24(s32 a1) {}
 
-void UnkStruct_0202902c::func_v23(s32 a1) {}
+void CEnvEffectBase::func_v23(s32 a1) {}
 
-void UnkStruct_0202ee94::func_v7(s32 a1) {}
+void CEnvEffectEmitterBase::func_v7(s32 a1) {}
 
-s32 UnkStruct_0202ee94::func_v13() {
+s32 CEnvEffectEmitterBase::func_v13() {
     return mUnk_04;
 }
 
-void UnkStruct_0202ee94::func_v17() {
+void CEnvEffectEmitterBase::func_v17() {
     mUnk_04 = 0;
     mUnk_08 = 0;
 }
@@ -609,7 +609,7 @@ s32 func_02023648(UnkStruct_020287f4 *a0, s32 a1) {
     return -1;
 }
 
-void UnkStruct_0202902c::func_v19() {}
+void CEnvEffectBase::func_v19() {}
 
 s32 func_020237f0(UnkStruct_020287f4 *a0, UnkStruct_02023088 *a1) {
     return func_020237fc((struct Unk020b6468_11 *) a0, (UnkStruct_02023088 *) a1);
@@ -698,7 +698,7 @@ s32 UnkStruct_020287f4::func_020238cc(UnkStruct_02023088 *a, s32 b) {
     v4 = mUnk_250;
     for (i = 0; i < 84; i++) {
         if (*v4 == 0) {
-            UnkStruct_0202902c *v2;
+            CEnvEffectBase *v2;
 
             if (a->mUnk_02 == 0) {
                 *v4 = 3;
@@ -815,7 +815,7 @@ s32 UnkStruct_020287f4::func_02023b10(UnkStruct_02023088 *a) {
     v4 = mUnk_250;
     for (i = 0; i < 84; i++) {
         if (*v4 == 0) {
-            UnkStruct_0202902c *v2;
+            CEnvEffectBase *v2;
 
             *v4 = a->mUnk_02 == 0 ? 3 : a->mUnk_02;
             v2 = mUnk_100[i];

@@ -893,7 +893,7 @@ void func_ov003_020fb5f8(struct Unkov003_020fb218 *a0, struct Unkov003_020d2a30_
     a0->mUnk_04 = 3;
 }
 
-s32 UnkStruct_020fb070::func_v2() {
+s32 CCaptureResultState::func_v2() {
     struct Unk01ff8050B **v1;
 
     if (mUnk_04 < 2) {
@@ -952,9 +952,9 @@ void func_ov003_020fb6d0(struct Unkov003_020fb6d0 *a0) {
                   (void *) &sp0);
 }
 
-UnkStruct_020fb070::~UnkStruct_020fb070() {}
+CCaptureResultState::~CCaptureResultState() {}
 
-UnkStruct_020fb758::UnkStruct_020fb758() : mUnk_11c(0) {}
+CCaptureAddBrowserState::CCaptureAddBrowserState() : mUnk_11c(0) {}
 
 struct Unkov003_020fb78c {
     /* 000 */ u8 pad_00[0x4];
@@ -984,7 +984,7 @@ struct Unkov003_020fb78cB {
     /* 8c */ s16 mUnk_8c;
 };
 
-void UnkStruct_020fb758::func_v0(UnkStruct_ov003_0211aa30 *p1) {
+void CCaptureAddBrowserState::func_v0(UnkStruct_ov003_0211aa30 *p1) {
     struct Unkov003_020fb78c *a0 = (struct Unkov003_020fb78c *) this;
     struct Unkov003_020fb78cB *a1 = (struct Unkov003_020fb78cB *) p1;
     struct Unkov028_020dd188_2 *v2;
@@ -1000,7 +1000,7 @@ void UnkStruct_020fb758::func_v0(UnkStruct_ov003_0211aa30 *p1) {
     func_0200b0dc(a0->mUnk_1c, 0xa57);
     func_0200b0dc(a0->mUnk_38, 0xa58);
     func_0200b29c((struct Unk0200b29cZ *) a0->mUnk_94);
-    v2 = (struct Unkov028_020dd188_2 *) new UnkStruct_02006cf8;
+    v2 = (struct Unkov028_020dd188_2 *) new COBJText;
     a0->mUnk_11c = v2;
     v2->mUnk_00->mUnk_08(v2, 1);
     a0->mUnk_14 = 0;
@@ -1009,7 +1009,7 @@ void UnkStruct_020fb758::func_v0(UnkStruct_ov003_0211aa30 *p1) {
     a0->mUnk_06 = 0;
 }
 
-void UnkStruct_020fb758::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
+void CCaptureAddBrowserState::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
     u8 b4[12];
 
     func_ov003_020fb8a8(this, a1, a2, data_ov003_0211e234, (struct Unkov003_020fb8a8B *) b4);
@@ -1023,7 +1023,7 @@ static inline BOOL func_ov003_020fb8a8_inline2(struct Unk0200ac1c *a0) {
     return a0->mUnk_1c.mUnk_14 == 5;
 }
 
-s32 func_ov003_020fb8a8(UnkStruct_020fb758 *a0, struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3,
+s32 func_ov003_020fb8a8(CCaptureAddBrowserState *a0, struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3,
                         struct Unkov003_020fb8a8B *a4) {
     data_020aa19c.func_02001d9c();
     switch (a0->mUnk_04) {
@@ -1133,7 +1133,7 @@ s32 func_ov003_020fb8a8(UnkStruct_020fb758 *a0, struct Unkov003_020d2284 *a1, s3
     return 0;
 }
 
-void UnkStruct_020fb758::func_v4(struct Unkov003_020f953cY *a1) {
+void CCaptureAddBrowserState::func_v4(struct Unkov003_020f953cY *a1) {
     func_02006d98((struct Unk02006d08_4 *) mUnk_11c);
     if (mUnk_11c != NULL) {
         delete mUnk_11c;
@@ -1144,7 +1144,7 @@ void UnkStruct_020fb758::func_v4(struct Unkov003_020f953cY *a1) {
     func_020091b0(&data_020aa770, 0x10000e9);
 }
 
-s32 UnkStruct_020fb758::func_v2() {
+s32 CCaptureAddBrowserState::func_v2() {
     if (mUnk_04 < 3) {
         return;
     }
@@ -1336,9 +1336,9 @@ void func_ov003_020fbef0(struct Unkov003_020fbef0 *a0) {
                   (void *) &sp0);
 }
 
-UnkStruct_020fb758::~UnkStruct_020fb758() {}
+CCaptureAddBrowserState::~CCaptureAddBrowserState() {}
 
-UnkStruct_020fbf78::UnkStruct_020fbf78() {}
+CCaptureCheckReleaseState::CCaptureCheckReleaseState() {}
 
 struct Unkov003_020fbfa8Z {
     /* 00 */ s32 pad_00[3];
@@ -1377,7 +1377,7 @@ extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
 extern u8 data_ov003_0211e4dc[];
 
-void UnkStruct_020fbf78::func_v0(UnkStruct_ov003_0211aa30 *p1) {
+void CCaptureCheckReleaseState::func_v0(UnkStruct_ov003_0211aa30 *p1) {
     struct Unkov003_020fbfa8Y *a0 = (struct Unkov003_020fbfa8Y *) this;
     struct Unkov003_020fbfa8X *a1 = (struct Unkov003_020fbfa8X *) p1;
     s32 v4;
@@ -1446,14 +1446,14 @@ struct Unkov003_020fc130C {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-void UnkStruct_020fbf78::func_v1(struct Unkov003_020d2284 *p1, s32 p2) {
+void CCaptureCheckReleaseState::func_v1(struct Unkov003_020d2284 *p1, s32 p2) {
     struct Unkov003_020fc130_2 *a0 = (struct Unkov003_020fc130_2 *) this;
     s32 a1 = (s32) p1;
     s32 a2 = (s32) p2;
     struct Unkov003_020fc130C **v1;
     u8 sp4[12];
 
-    ((UnkStruct_020fbf78 *) a0)
+    ((CCaptureCheckReleaseState *) a0)
         ->func_ov003_020fc174((struct Unkov003_020fc174B *) a1, a2, (struct Unkov003_0211df3c *) data_ov003_0211e234,
                               (u8 *) sp4);
     v1 = &a0->mUnk_1c;

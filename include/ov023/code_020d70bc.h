@@ -25,10 +25,10 @@ struct Unkov023_020d74a4W;
 struct Unkov023_020d765c;
 struct Unkov023_020d7668;
 
-class UnkStruct_020d7564 : public UnkStruct_020a29a4 {
+class CWaterGauge : public CDrawable {
 public:
-    UnkStruct_020d7564();
-    virtual ~UnkStruct_020d7564();
+    CWaterGauge();
+    virtual ~CWaterGauge();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -61,7 +61,7 @@ public:
     /* 20 */ s32 mUnk_20;
 };
 
-class UnkStruct_020d9318 : public UnkStruct_02012764 {
+class UnkStruct_020d9318 : public CActorManage {
 public:
     UnkStruct_020d9318() : mUnk_14(0) {}
     virtual ~UnkStruct_020d9318();
@@ -72,12 +72,12 @@ public:
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_ov023_020d641c : public UnkStruct_020d91b8 {
+class CWaterPlayer : public CWaterActor {
 public:
-    UnkStruct_ov023_020d641c();
+    CWaterPlayer();
     s32 func_ov023_020d6a74();
     void func_ov023_020d6c0c();
-    virtual ~UnkStruct_ov023_020d641c() {}
+    virtual ~CWaterPlayer() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
@@ -91,9 +91,9 @@ public:
     /* 734 */ s32 mUnk_734;
     /* 738 */ s32 mUnk_738;
     /* 73c */ s32 mUnk_73c;
-    /* 740 */ UnkStruct_020103f4 mUnk_740;
+    /* 740 */ CActor mUnk_740;
     /* 914 */ u8 pad_914[0x4];
-    /* 918 */ UnkStruct_020d7564 mUnk_918;
+    /* 918 */ CWaterGauge mUnk_918;
     /* 950 */ s32 mUnk_950;
 };
 
@@ -154,7 +154,7 @@ struct Unkov023_020d7668 {
     void func_ov023_020d75f4(s32 a1);
 
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ UnkStruct_020103f4 *mUnk_10;
+    /* 10 */ CActor *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;

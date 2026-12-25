@@ -16,7 +16,7 @@
 #include "main/code_0205d0e8.h"
 #include "main/code_0205ea50.h"
 
-void func_ov008_020d34b0(UnkStruct_ov008_020d00c0 *a0) {
+void func_ov008_020d34b0(CBrowserScene *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -427,7 +427,7 @@ void func_ov008_020d3d0c(struct Unkov008_020d30ac *a0) {
     }
 }
 
-void UnkStruct_ov008_020d00c0::func_ov008_020d3e74() {
+void CBrowserScene::func_ov008_020d3e74() {
     void *v1;
 
     v1 = data_020bd37c.func_0205f25c(mUnk_23b4[func_02017cc0((struct Unk02017cc0 *) &mUnk_2c)]);

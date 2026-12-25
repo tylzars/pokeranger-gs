@@ -12,8 +12,8 @@ struct Unkov003_02119264 {
     Unkov003_02119264();
     void func_ov003_02119588();
 
-    /* 00 */ UnkStruct_020064ac mUnk_00;
-    /* 4c */ UnkStruct_020064ac mUnk_4c;
+    /* 00 */ CBGText mUnk_00;
+    /* 4c */ CBGText mUnk_4c;
     /* 98 */ u8 pad_98[0x4];
     /* 9c */ s32 mUnk_9c;
     /* a0 */ s32 mUnk_a0;

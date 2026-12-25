@@ -14,7 +14,7 @@
 u8 data_ov020_020d2bc4[8] = "%s%s";
 
 // non-matching: order: 3 words differ (first +0xf4)
-void UnkStruct_ov020_020d00c0::func_ov020_020d2178() {
+void CNameEntryScene::func_ov020_020d2178() {
     UnkStruct_020aa770 *pD = &data_020aa770;
 
     if (mUnk_23b0[0].mUnk_00 == -1) {
@@ -63,7 +63,7 @@ struct Unkov020_020d2328X {
 
 extern u8 data_ov020_020d2bc4[];
 s32 func_0202208c(...);
-void UnkStruct_ov020_020d00c0::func_ov020_020d2328() {
+void CNameEntryScene::func_ov020_020d2328() {
     s32 v1;
     UnkStruct_020b617c *v2;
     void *v3;

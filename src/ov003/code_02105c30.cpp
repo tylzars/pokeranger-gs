@@ -96,7 +96,7 @@ void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
                 ((UnkStruct_ov003_0211aa30 *) data_ov003_0211e224.mUnk_00)->func_v4();
                 func_ov003_020f84e0(data_ov003_0211e228);
                 func_ov003_020d4fc0(&a1->mUnk_23b0->mUnk_60);
-                func_ov003_02112b74((UnkStruct_021128d0 *) a1->mUnk_df4, 5);
+                func_ov003_02112b74((CSkyUpper *) a1->mUnk_df4, 5);
                 a1->mUnk_23b0->mUnk_10 = 9;
                 mUnk_1c = 0;
                 func_ov003_02101e2c((struct Unkov003_02101e2c *) a1->mUnk_cfc, 0, 8, 0x10, 0x2000);
@@ -174,7 +174,7 @@ void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
                 s32 v3 = (*(UnkStruct_02002190 **) &data_020aa2d4)->mUnk_08;
                 func_02002960((struct Unk02002960Z *) (*(UnkStruct_02002190 **) &data_020aa2d4), 0, data_ov003_0211ce78,
                               0x13e, data_ov003_0211ce24);
-                UnkStruct_021128d0 *v9 = (UnkStruct_021128d0 *) a1->mUnk_df4;
+                CSkyUpper *v9 = (CSkyUpper *) a1->mUnk_df4;
                 if (a1->mUnk_2250 == 0) {
                     func_ov003_02112be4(v9, 1);
                 } else if (a1->mUnk_2330 != 0) {

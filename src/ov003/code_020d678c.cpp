@@ -15,7 +15,7 @@
 #include "ov003/code_020d74a0.h"
 #include "ov003/code_020d68d4.h"
 
-void UnkStruct_ov003_020d5eb8::func_v6() {
+void CCaptureUpperNormalScreen::func_v6() {
     func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_08);
     func_020091b0(&data_020aa770, 0x10000ea);
     func_020091b0(&data_020aa770, 0x100010c);
@@ -76,7 +76,7 @@ s32 func_ov003_020d67f0(struct Unkov003_020d67f0_2 *a0) {
     if (func_ov003_020d4088((struct Unkov003_020d4088Y *) data_ov003_0211e224.mUnk_00) == 0) {
         func_020097c4(a0->mUnk_23e8, 0, 0);
     }
-    ((UnkStruct_ov003_020d5eb8 *) a0)->func_ov003_020d6fdc();
+    ((CCaptureUpperNormalScreen *) a0)->func_ov003_020d6fdc();
     if ((a0->mUnk_24b0 & 1) != 0) {
         func_ov003_020d7670((struct Unkov003_020d7698 *) a0);
     }
@@ -84,10 +84,10 @@ s32 func_ov003_020d67f0(struct Unkov003_020d67f0_2 *a0) {
     return 0;
 }
 
-void UnkStruct_ov003_020d5eb8::func_v8() {
+void CCaptureUpperNormalScreen::func_v8() {
     func_020182e8((u8 *) &mUnk_08);
 }
 
-void UnkStruct_ov003_020d5eb8::func_v9() {
+void CCaptureUpperNormalScreen::func_v9() {
     func_0201831c((s32) &mUnk_08);
 }

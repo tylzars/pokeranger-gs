@@ -20,10 +20,10 @@ struct Unk020366d0Z {
     /* 0 */ s32 pad_00[3];
 };
 
-class UnkStruct_02036490 : public UnkStruct_02033cd0 {
+class CEnvEffectSnowFilter : public CEnvEffectFilterBase {
 public:
-    UnkStruct_02036490();
-    virtual ~UnkStruct_02036490();
+    CEnvEffectSnowFilter();
+    virtual ~CEnvEffectSnowFilter();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v7(struct Unk02033348B *a1);
@@ -36,10 +36,10 @@ public:
     /* 150 */ s32 mUnk_150;
 };
 
-class UnkStruct_020366b0 : public UnkStruct_02033cd0 {
+class CEnvEvRecollection : public CEnvEffectFilterBase {
 public:
-    UnkStruct_020366b0();
-    virtual ~UnkStruct_020366b0();
+    CEnvEvRecollection();
+    virtual ~CEnvEvRecollection();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v7(struct Unk02033348B *a1);
@@ -60,10 +60,10 @@ public:
     /* 18c */ struct Unk020366d0Y mUnk_18c[1];
 };
 
-class UnkStruct_02036a40 : public UnkStruct_0203329c {
+class CEnvEffectPrimTriSurfaceWater : public CEnvEffectPrimTri {
 public:
-    UnkStruct_02036a40();
-    virtual ~UnkStruct_02036a40();
+    CEnvEffectPrimTriSurfaceWater();
+    virtual ~CEnvEffectPrimTriSurfaceWater();
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);

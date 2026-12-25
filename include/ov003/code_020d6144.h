@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_ov003_020d5eb8;
+class CCaptureUpperNormalScreen;
 struct Unk02009370;
 struct Unk02018cb0Z;
 
@@ -27,5 +27,5 @@ struct Unkov003_020d6144Z {
     /* 24c8 */ u16 mUnk_24c8[4];
 };
 
-void func_ov003_020d6a84(UnkStruct_ov003_020d5eb8 *a0);
-void func_ov003_020d73f8(UnkStruct_ov003_020d5eb8 *a0, s32 a1);
+void func_ov003_020d6a84(CCaptureUpperNormalScreen *a0);
+void func_ov003_020d73f8(CCaptureUpperNormalScreen *a0, s32 a1);

@@ -9,9 +9,9 @@ struct Unkov021_020d04e4 {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_ov021_020d00c0 : public UnkStruct_020a2738 {
+class CNameEntryUsScene : public CScene {
 public:
-    UnkStruct_ov021_020d00c0();
+    CNameEntryUsScene();
     void func_ov021_020d1350();
     void func_ov021_020d14ec();
     s32 func_ov021_020d1598();
@@ -23,7 +23,7 @@ public:
     void func_ov021_020d1d98(s32 a1, s32 a2, s32 a3);
     void func_ov021_020d1f2c();
     void func_ov021_020d20f8();
-    virtual ~UnkStruct_ov021_020d00c0();
+    virtual ~CNameEntryUsScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();

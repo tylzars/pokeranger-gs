@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0200910c.h"
 
-class UnkStruct_020dae58;
+class CRangerNetScene;
 struct Unk02016750;
 struct Unk02026704Y;
 struct Unk0226c0a4;
@@ -45,7 +45,7 @@ struct Unk020e8de0B {
 
 class UnkStruct_ov027_020e8de0 {
 public:
-    UnkStruct_ov027_020e8de0(UnkStruct_020dae58 *a);
+    UnkStruct_ov027_020e8de0(CRangerNetScene *a);
     ~UnkStruct_ov027_020e8de0();
     s32 func_ov027_020e8e48();
     void func_ov027_020e92e0();
@@ -90,7 +90,7 @@ public:
     /* 8e4 */ s32 mUnk_8e4;
     /* 8e8 */ s32 mUnk_8e8;
     /* 8ec */ struct Unk0226c0a4 *mUnk_8ec;
-    /* 8f0 */ UnkStruct_020dae58 *mUnk_8f0;
+    /* 8f0 */ CRangerNetScene *mUnk_8f0;
     /* 8f4 */ s32 mUnk_8f4;
 };
 

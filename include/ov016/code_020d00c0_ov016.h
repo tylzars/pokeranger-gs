@@ -5,10 +5,10 @@
 #include "main/code_02016000.h"
 #include "main/code_02060000.h"
 
-class UnkStruct_ov016_020d00c0 : public UnkStruct_020a2738 {
+class CFieldMenuScene : public CScene {
 public:
-    UnkStruct_ov016_020d00c0();
-    virtual ~UnkStruct_ov016_020d00c0();
+    CFieldMenuScene();
+    virtual ~CFieldMenuScene();
     virtual s32 func_v13();
 
     /* 0010 */ u8 pad_10[0x4];

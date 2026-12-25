@@ -15,17 +15,17 @@ struct Unkov003_020d42f4Z;
 struct Unkov003_020d43e4;
 struct Unkov003_0211e230;
 
-class UnkStruct_0211aad8 : public UnkStruct_0200e470 {
+class UnkStruct_0211aad8 : public CActorDataManage {
 public:
     virtual ~UnkStruct_0211aad8();
 };
 
-class UnkStruct_0211aae8 : public UnkStruct_0200e470 {
+class UnkStruct_0211aae8 : public CActorDataManage {
 public:
     virtual ~UnkStruct_0211aae8();
 };
 
-class UnkStruct_0211aaf8 : public UnkStruct_0200e470 {
+class UnkStruct_0211aaf8 : public CActorDataManage {
 public:
     virtual ~UnkStruct_0211aaf8();
 };

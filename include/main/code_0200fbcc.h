@@ -15,7 +15,7 @@ struct Unk0200fe6c_2;
 struct Unk0200fbcc;
 struct Unk0200fbccB;
 struct Unk0200fbccE;
-class UnkStruct_0201032c;
+class CActorDLCell;
 struct Unk01ff8050B;
 struct Unk02003040B;
 struct Unk0200bb78Y;
@@ -74,8 +74,8 @@ struct Unk0200fe58C {
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ u32 mUnk_04;
-    /* 08 */ UnkStruct_0201032c **mUnk_08;
-    /* 0c */ UnkStruct_0201032c **mUnk_0c;
+    /* 08 */ CActorDLCell **mUnk_08;
+    /* 0c */ CActorDLCell **mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
 
@@ -105,14 +105,14 @@ struct Unk02010a20Y {
     /* 0 */ s32 pad_00[2];
 };
 
-class UnkStruct_020a2800 {
+class CCellData {
 public:
-    UnkStruct_020a2800() {
+    CCellData() {
         mUnk_04 = 0;
         mUnk_08 = 0;
         mUnk_0c = 0;
     }
-    virtual ~UnkStruct_020a2800();
+    virtual ~CCellData();
     virtual void func_v2(s32 a1, s32 a2) = 0;
     virtual void func_v3(s32 a1) = 0;
 
@@ -121,7 +121,7 @@ public:
     /* 0c */ s32 mUnk_0c;
 };
 
-class UnkStruct_020a2868 : public UnkStruct_020a2800 {
+class UnkStruct_020a2868 : public CCellData {
 public:
     UnkStruct_020a2868(struct Unk02069f44 *a1) : mUnk_10(a1) {
         mUnk_04 = *(u16 *) a1;
@@ -137,14 +137,14 @@ public:
     /* 10 */ struct Unk02069f44 *mUnk_10;
 };
 
-class UnkStruct_0201032c : public UnkStruct_020a2800 {
+class CActorDLCell : public CCellData {
 public:
     void *operator new(unsigned long a, void *b) {
         return b;
     }
 
-    UnkStruct_0201032c(void *a1, s32 a2, u16 a3);
-    virtual ~UnkStruct_0201032c() {}
+    CActorDLCell(void *a1, s32 a2, u16 a3);
+    virtual ~CActorDLCell() {}
     virtual void func_v2(s32 a1, s32 a2);
     virtual void func_v3(s32 a1);
 

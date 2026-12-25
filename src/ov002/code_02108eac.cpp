@@ -4,7 +4,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_020179ac.h"
 
-s32 UnkStruct_02108b04::func_v5() {
+s32 CFieldUpperTarget::func_v5() {
     UnkStruct_020aa770 *v1 = &data_020aa770;
 
     switch (mUnk_2390) {

@@ -8,10 +8,10 @@ struct Unkov003_020eb170C {
     /* 8 */ s32 mUnk_08;
 };
 
-class UnkStruct_020f88bc : public UnkStruct_020103f4 {
+class CCaptureActor : public CActor {
 public:
-    UnkStruct_020f88bc();
-    virtual ~UnkStruct_020f88bc();
+    CCaptureActor();
+    virtual ~CCaptureActor();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(void *a1);

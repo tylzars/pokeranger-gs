@@ -14,9 +14,9 @@
 #include "ov003/code_020f37b8.h"
 #include "main/code_0201071c.h"
 
-static inline UnkStruct_020dcb58 *func_ov003_020e3874_inline(struct Unkov003_0211e230 *a0, s32 a1) {
+static inline CCapturePlayer *func_ov003_020e3874_inline(struct Unkov003_0211e230 *a0, s32 a1) {
     for (s32 i = 0; i < 4; i++) {
-        UnkStruct_020dcb58 *b = (UnkStruct_020dcb58 *) a0->mUnk_00[i];
+        CCapturePlayer *b = (CCapturePlayer *) a0->mUnk_00[i];
         if (b != 0 && b->mUnk_159 != 0 && a1 == b->mUnk_158) {
             return b;
         }
@@ -24,7 +24,7 @@ static inline UnkStruct_020dcb58 *func_ov003_020e3874_inline(struct Unkov003_021
     return 0;
 }
 
-s32 UnkStruct_020dcb58::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
+s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
     if (mUnk_44c8->mUnk_2a == 0 && (a1 == 0x89 || a1 == 0x8a || a1 == 0x8d)) {
         return 0;
     }
@@ -86,7 +86,7 @@ s32 UnkStruct_020dcb58::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2)
             func_ov003_020e2d90((struct Unkov003_020e2d90 *) this, 0x163);
             return 1;
         case 0x84: {
-            UnkStruct_020dcb58 *b = func_ov003_020e3874_inline(mUnk_44c0, a2->mUnk_00_3[0]);
+            CCapturePlayer *b = func_ov003_020e3874_inline(mUnk_44c0, a2->mUnk_00_3[0]);
             if (mUnk_160 != 0) {
                 return 0;
             }
@@ -119,21 +119,21 @@ s32 UnkStruct_020dcb58::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2)
                 b->mUnk_170.mUnk_60 = (struct Unkov003_020e54b8 *) &mUnk_170;
                 b->mUnk_170.mUnk_50 = 0x380000;
                 func_02010668((struct Unk020a1e78 **) &mUnk_3590, mUnk_33b4, 0);
-                ((UnkStruct_020103f4 *) &mUnk_3590)->func_02010938();
-                ((UnkStruct_020103f4 *) &mUnk_3590)->func_v5(1, 1);
+                ((CActor *) &mUnk_3590)->func_02010938();
+                ((CActor *) &mUnk_3590)->func_v5(1, 1);
                 mUnk_3590.mUnk_128 = 1;
                 mUnk_3590.mUnk_130 = 0x846;
                 func_ov003_020df904(0);
-                ((UnkStruct_020103f4 *) &mUnk_33bc)->func_v5(0x10, 0);
+                ((CActor *) &mUnk_33bc)->func_v5(0x10, 0);
                 func_02010668((struct Unk020a1e78 **) &b->mUnk_3590, mUnk_33b4, 0);
-                ((UnkStruct_020103f4 *) &b->mUnk_3590)->func_02010938();
-                ((UnkStruct_020103f4 *) &b->mUnk_3590)->func_v5(1, 1);
+                ((CActor *) &b->mUnk_3590)->func_02010938();
+                ((CActor *) &b->mUnk_3590)->func_v5(1, 1);
                 b->mUnk_3590.mUnk_128 = 1;
                 b->mUnk_3590.mUnk_130 = 0x846;
                 b->func_ov003_020df904(0);
-                ((UnkStruct_020103f4 *) &b->mUnk_33bc)->func_v5(0x10, 0);
+                ((CActor *) &b->mUnk_33bc)->func_v5(0x10, 0);
                 func_ov003_020e2d90((struct Unkov003_020e2d90 *) this, 0x175);
-                ((UnkStruct_020103f4 *) &mUnk_3b0c)->func_v5(1, 1);
+                ((CActor *) &mUnk_3b0c)->func_v5(1, 1);
             }
             return 1;
         }

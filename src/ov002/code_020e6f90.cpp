@@ -18,7 +18,7 @@
 
 void UnkStruct_020e5780::func_v3() {}
 
-void UnkStruct_020e5780::func_v4(UnkStruct_020d3fe4 *a1) {
+void UnkStruct_020e5780::func_v4(CFieldContext *a1) {
     s32 v1;
     struct Unkov002_020e58f0 *v2;
     struct Unkov002_020e58f0 *v3;

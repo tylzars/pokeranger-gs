@@ -12,13 +12,13 @@
 #include "ov021/code_020d1b78.h"
 #include "main/code_0200148c.h"
 
-void UnkStruct_ov021_020d00c0::func_v3() {
+void CNameEntryUsScene::func_v3() {
     func_020182e8((u8 *) (((s32) this) + 0x14));
 }
 
-void UnkStruct_ov021_020d00c0::func_v5() {}
+void CNameEntryUsScene::func_v5() {}
 
-void UnkStruct_ov021_020d00c0::func_v7(s32 a1) {
+void CNameEntryUsScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) ((s32) this + 0x14));
 }
 
@@ -59,7 +59,7 @@ void func_ov021_020d1350(struct Unkov021_020d1350Z *a0) {
         } else {
             a0->mUnk_23ac--;
         }
-        ((UnkStruct_ov021_020d00c0 *) a0)->func_ov021_020d1b14();
+        ((CNameEntryUsScene *) a0)->func_ov021_020d1b14();
         func_ov021_020d1b78((struct Unkov021_020d1b78 *) a0);
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
         return;
@@ -70,7 +70,7 @@ void func_ov021_020d1350(struct Unkov021_020d1350Z *a0) {
         } else {
             a0->mUnk_23ac++;
         }
-        ((UnkStruct_ov021_020d00c0 *) a0)->func_ov021_020d1b14();
+        ((CNameEntryUsScene *) a0)->func_ov021_020d1b14();
         func_ov021_020d1b78((struct Unkov021_020d1b78 *) a0);
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
         return;
@@ -82,7 +82,7 @@ void func_ov021_020d1350(struct Unkov021_020d1350Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 0;
-            ((UnkStruct_ov021_020d00c0 *) a0)->func_ov021_020d1b14();
+            ((CNameEntryUsScene *) a0)->func_ov021_020d1b14();
             func_ov021_020d1b78((struct Unkov021_020d1b78 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;
@@ -91,7 +91,7 @@ void func_ov021_020d1350(struct Unkov021_020d1350Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 1;
-            ((UnkStruct_ov021_020d00c0 *) a0)->func_ov021_020d1b14();
+            ((CNameEntryUsScene *) a0)->func_ov021_020d1b14();
             func_ov021_020d1b78((struct Unkov021_020d1b78 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;
@@ -100,7 +100,7 @@ void func_ov021_020d1350(struct Unkov021_020d1350Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 2;
-            ((UnkStruct_ov021_020d00c0 *) a0)->func_ov021_020d1b14();
+            ((CNameEntryUsScene *) a0)->func_ov021_020d1b14();
             func_ov021_020d1b78((struct Unkov021_020d1b78 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;
@@ -147,7 +147,7 @@ void func_ov021_020d14ec(struct Unkov021_020d14ec *a0, s32 a1) {
     a0->mUnk_23f0 = -1;
 }
 
-s32 UnkStruct_ov021_020d00c0::func_ov021_020d1598() {
+s32 CNameEntryUsScene::func_ov021_020d1598() {
     UnkStruct_020b617c *t = &data_020b617c;
     s32 a = mUnk_23a8;
     UnkStruct_020aa0f4 *p = data_020aa0f4.func_0200148c();
@@ -1018,7 +1018,7 @@ void func_ov021_020d1934(struct Unkov021_020d1934 *a0, s32 a1) {
             return;
         }
         a0->mUnk_23a0 = v5 + 1;
-        func_ov021_020d1eb4((UnkStruct_ov021_020d00c0 *) a0);
+        func_ov021_020d1eb4((CNameEntryUsScene *) a0);
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
         return;
     }
@@ -1029,7 +1029,7 @@ void func_ov021_020d1934(struct Unkov021_020d1934 *a0, s32 a1) {
         v6 = a0->mUnk_23a0;
         if (v6 > 0) {
             a0->mUnk_23a0 = v6 - 1;
-            func_ov021_020d1eb4((UnkStruct_ov021_020d00c0 *) a0);
+            func_ov021_020d1eb4((CNameEntryUsScene *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
         }
         func_ov021_020d1d98((struct Unkov021_020d1d98 *) a0, a0->mUnk_23a0, -1, -1);
@@ -1053,11 +1053,11 @@ void func_ov021_020d1934(struct Unkov021_020d1934 *a0, s32 a1) {
         return;
     }
     a0->mUnk_23a0 = v8 + 1;
-    func_ov021_020d1eb4((UnkStruct_ov021_020d00c0 *) a0);
+    func_ov021_020d1eb4((CNameEntryUsScene *) a0);
     ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
 }
 
-void UnkStruct_ov021_020d00c0::func_ov021_020d1b14() {
+void CNameEntryUsScene::func_ov021_020d1b14() {
     func_02016c84((struct Unk02016c84Y *) ((s32) this + 0x14), 0, 8, 5);
     func_02016c84((struct Unk02016c84Y *) ((s32) this + 0x14), 0, 9, 5);
     func_02016c84((struct Unk02016c84Y *) ((s32) this + 0x14), 0, 0xa, 5);

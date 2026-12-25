@@ -947,7 +947,7 @@ s32 func_ov028_020d2b2c(struct Unkov028_020d2b2c_2 *a0) {
 
 UnkStruct_020dce60::~UnkStruct_020dce60() {}
 
-UnkStruct_020d2bf0::UnkStruct_020d2bf0() {}
+N16CDemoColorFilter5CDrawE::N16CDemoColorFilter5CDrawE() {}
 
 Unkov028_020d2c14::Unkov028_020d2c14() : mUnk_00(0), mUnk_04(0) {
     mUnk_18[0].mUnk_0c = 0;
@@ -1002,7 +1002,7 @@ void func_ov028_020d2d58(s32 *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) (a0 + 12));
 }
 
-s32 UnkStruct_020d2bf0::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 N16CDemoColorFilter5CDrawE::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000454 = 0;
     *(volatile s32 *) 0x400046c = 0x1000000;
     *(volatile s32 *) 0x400046c = 0x1000000;
@@ -1210,7 +1210,7 @@ void func_ov028_020d31b0(s32 a0) {
 }
 
 void *func_ov028_020d3228(s32 a0) {
-    return (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) ((UnkStruct_020eb9ec *) (*(
+    return (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) ((CFieldPartyNpc *) (*(
                                                      s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov028_020dd700) + 0x1d8))),
                                                  (s32(*)())(a0 | 0x10000000));
 }

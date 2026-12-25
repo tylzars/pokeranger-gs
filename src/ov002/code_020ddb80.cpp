@@ -223,8 +223,8 @@ struct Unkov002_020ddd6cD {
 
 struct Unkov002_020ddd6c {
     /* 000 */ u8 pad_00[0x78];
-    /* 078 */ UnkStruct_020f63c8 *mUnk_78[137];
-    /* 29c */ UnkStruct_020f63c8 *mUnk_29c[12];
+    /* 078 */ CFieldActor *mUnk_78[137];
+    /* 29c */ CFieldActor *mUnk_29c[12];
     /* 2cc */ s32 mUnk_2cc;
     /* 2d0 */ u8 pad_2d0[0x80];
     /* 350 */ struct Unkov002_020ddd6cD mUnk_350;
@@ -235,8 +235,8 @@ struct Unkov002_020ddd6c {
 // the words in lr and ip, str through r2
 void func_ov002_020ddd6c(UnkStruct_ov002_020df740 *a0, s32 a1, s32 a2) {
     struct Unkov002_020ddd6c *v0 = (struct Unkov002_020ddd6c *) a0;
-    UnkStruct_020f63c8 *v1 __attribute__((aligned(4))) = v0->mUnk_78[a1];
-    UnkStruct_020f63c8 *v2 = v0->mUnk_29c[a1];
+    CFieldActor *v1 __attribute__((aligned(4))) = v0->mUnk_78[a1];
+    CFieldActor *v2 = v0->mUnk_29c[a1];
     if (!v1 || !v2) {
         return;
     }
@@ -339,20 +339,20 @@ s32 func_ov002_020ddfac(struct Unkov002_020ddf3c_m *a0) {
 
 // mla vs between them; 8 bytes smaller (0x294 vs 0x29c)
 // non-matching: regs, order: 32 words differ (first +0x168)
-void UnkStruct_020dbab8::func_ov002_020de014() {
+void CFieldTargetClearState::func_ov002_020de014() {
     struct Unkov002_020ddd6c *v0 = (struct Unkov002_020ddd6c *) this;
     s32 i;
 
     for (i = 0; i < 8; i++) {
         struct Unkov002_020ddf3cB *v1 = &v0->mUnk_350.mUnk_f0[i];
-        UnkStruct_020f63c8 *v2 = v0->mUnk_78[i];
+        CFieldActor *v2 = v0->mUnk_78[i];
 
         if (!v2 || v1->mUnk_10 != 1) {
             continue;
         }
 
         s32 v4;
-        UnkStruct_020f63c8 *v3 = v0->mUnk_29c[i];
+        CFieldActor *v3 = v0->mUnk_29c[i];
         s32 v5;
 
         v4 = 0;
@@ -970,7 +970,7 @@ void func_ov002_020de2b0(struct Unkov002_020de2b0 *a0, s32 a1, s32 a2) {
     if (a0->mUnk_6c != 1) {
         return;
     }
-    func_ov002_020f6cf8((UnkStruct_020f63c8 *) v2);
+    func_ov002_020f6cf8((CFieldActor *) v2);
 }
 
 void func_ov002_020de374(UnkStruct_ov002_020df740 *a0, s32 a1, s32 a2) {
@@ -1354,7 +1354,7 @@ void func_ov002_020de6a4(struct Unkov002_020dc53c_2 *a0) {
     func_0200e4f0((struct Unk0200e724Z *) &a0->mUnk_bc.mUnk_2800, 7);
     for (v2 = 0; v2 < 8; v2++) {
         func_02052e78((struct Unk02052e78X_2 *) &(&a0->mUnk_bc.mUnk_7a0)[v2], 5, (u8 *) &a0->mUnk_bc.mUnk_2800);
-        func_02053038((UnkStruct_02052d68 *) &(&a0->mUnk_bc.mUnk_7a0)[v2], (u16) a0->mUnk_98[v2]);
+        func_02053038((CPokemonSkill *) &(&a0->mUnk_bc.mUnk_7a0)[v2], (u16) a0->mUnk_98[v2]);
     }
 }
 

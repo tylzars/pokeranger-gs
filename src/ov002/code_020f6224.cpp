@@ -41,7 +41,7 @@ s32 func_ov002_020f6258(struct Unkov002_020f6258Z *a0, u8 *a1, s32 a2, s32 a3, s
     return 0;
 }
 
-UnkStruct_020f63c8::UnkStruct_020f63c8() {
+CFieldActor::CFieldActor() {
     mUnk_7dc = 0;
     mUnk_04_1 = 1;
     mUnk_7da = 0x7fff;
@@ -244,7 +244,7 @@ static inline void func_ov002_020f6cf8_inline(Unk020031ac &c, const Unk020031ac 
     c.mUnk_04 = a.mUnk_04 + b.mUnk_04;
 }
 
-void func_ov002_020f6cf8(UnkStruct_020f63c8 *a0) {
+void func_ov002_020f6cf8(CFieldActor *a0) {
     if (a0->mUnk_5e0.mUnk_1c == 0 && data_ov002_021260f0.mUnk_38 != 0) {
         a0->mUnk_5e0.func_02010668(data_ov002_021260f0.mUnk_38, 0);
         a0->mUnk_5e0.func_v5(1, 0);

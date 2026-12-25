@@ -4,7 +4,7 @@
 #include "main/code_02055f40.h"
 
 struct Unk01ff8050B;
-class UnkStruct_020fb120;
+class CFieldWildPokemon;
 struct Unkov002_020f7d84;
 struct Unkov002_020fe91cB;
 struct Unkov002_020fe91cC;
@@ -120,7 +120,7 @@ struct Unkov002_020f7d84 {
     /* c00 */ u8 mUnk_c00;
     /* c01 */ u8 pad_c01[0x3];
     /* c04 */ s32 mUnk_c04;
-    /* c08 */ UnkStruct_020fb120 mUnk_c08;
+    /* c08 */ CFieldWildPokemon mUnk_c08;
 };
 
 struct Unkov002_020fe91cB {

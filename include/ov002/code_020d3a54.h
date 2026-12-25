@@ -7,8 +7,8 @@ struct Unkov002_020d3f64Y_2;
 struct Unkov002_020d3c7c;
 struct Unkov002_020d3c7cB;
 struct UnkStruct_020d3894;
-class UnkStruct_020103f4;
-class UnkStruct_020d3fe4;
+class CActor;
+class CFieldContext;
 struct Unkov002_020d3bb0;
 struct Unkov002_020d3bb0B;
 struct Unkov002_020d3be8Z;
@@ -16,37 +16,37 @@ struct Unkov002_020ec880Y;
 struct Unkov002_020ec880Z;
 struct Unkov002_021298b0;
 
-class UnkStruct_02120e2c {
+class IFieldTouchInputListener {
 public:
     virtual s32 func_v0(s32 a1, s32 a2) = 0;
-    virtual s32 func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
-    virtual s32 func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(UnkStruct_020d3fe4 *a1);
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
-    virtual void func_v5(UnkStruct_020d3fe4 *a1);
+    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 func_v3(CFieldContext *a1);
+    virtual void func_v4(CFieldContext *a1);
+    virtual void func_v5(CFieldContext *a1);
 };
 
-class UnkStruct_02120df4 {
+class IFieldButtonInputListener {
 public:
     virtual u16 func_v0(u16 a1) = 0;
-    virtual u16 func_v1(UnkStruct_020d3fe4 *a1, u16 a2);
-    virtual u16 func_v2(UnkStruct_020d3fe4 *a1, u16 a2);
-    virtual u16 func_v3(UnkStruct_020d3fe4 *a1, u16 a2);
-    virtual u16 func_v4(UnkStruct_020d3fe4 *a1, u16 a2);
+    virtual u16 func_v1(CFieldContext *a1, u16 a2);
+    virtual u16 func_v2(CFieldContext *a1, u16 a2);
+    virtual u16 func_v3(CFieldContext *a1, u16 a2);
+    virtual u16 func_v4(CFieldContext *a1, u16 a2);
 };
 
-class UnkStruct_02120d90 {
+class CFieldTouchable {
 public:
-    UnkStruct_02120d90() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
-    virtual ~UnkStruct_02120d90();
+    CFieldTouchable() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    virtual ~CFieldTouchable();
 
-    /* 04 */ UnkStruct_02120e2c *mUnk_04;
+    /* 04 */ IFieldTouchInputListener *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
 
-class UnkStruct_021209c0 : public UnkStruct_02120e2c {
+class UnkStruct_021209c0 : public IFieldTouchInputListener {
 public:
     UnkStruct_021209c0() {
         mUnk_94.mUnk_0c = 0x80000000;
@@ -61,9 +61,9 @@ public:
     }
     void func_ov002_020d3d10();
     virtual s32 func_v0(s32 a1, s32 a2);
-    virtual s32 func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
-    virtual s32 func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(UnkStruct_020d3fe4 *a1);
+    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 func_v3(CFieldContext *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -72,10 +72,10 @@ public:
     /* 14 */ u8 pad_14[0xc];
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ UnkStruct_020103f4 *mUnk_28;
-    /* 2c */ UnkStruct_020103f4 *mUnk_2c[17];
+    /* 28 */ CActor *mUnk_28;
+    /* 2c */ CActor *mUnk_2c[17];
     /* 70 */ UnkStruct_020a47b4 mUnk_70;
-    /* 94 */ UnkStruct_02120d90 mUnk_94;
+    /* 94 */ CFieldTouchable mUnk_94;
     /* a8 */ s32 mUnk_a8;
 };
 
@@ -120,7 +120,7 @@ struct Unkov002_020ec880Z {
 };
 
 struct Unkov002_021298b0 {
-    void func_ov002_020ec92c(UnkStruct_020d3fe4 *a);
+    void func_ov002_020ec92c(CFieldContext *a);
 
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ s32 mUnk_14;

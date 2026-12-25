@@ -11,7 +11,7 @@ class UnkStruct_021256d0;
 struct Unkov002_02114490Z;
 struct Unkov002_02115308Y;
 
-class UnkStruct_021256d0 : public UnkStruct_0210cd90 {
+class UnkStruct_021256d0 : public CCommuContext {
 public:
     UnkStruct_021256d0() {
         mUnk_57a8 = 0;
@@ -30,7 +30,7 @@ public:
     virtual void func_v40(s32 a1, s32 a2);
     virtual void func_v42(struct Unkov002_02114490Z **a1, s32 a2);
 
-    /* 56b8 */ UnkStruct_0200e470 mUnk_56b8[4];
+    /* 56b8 */ CActorDataManage mUnk_56b8[4];
     /* 5798 */ struct Unk0200e61cZ *mUnk_5798[4];
     /* 57a8 */ s32 mUnk_57a8;
     /* 57ac */ struct Unk02010668 *mUnk_57ac;

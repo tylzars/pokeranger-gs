@@ -1345,7 +1345,7 @@ void func_ov002_020d4ce4(struct Unkov002_020d4140_2 *a0) {
 
     data_ov002_02126138->mUnk_10(&data_ov002_02126138);
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_30);
-    func_ov002_020d8bd0((UnkStruct_020d3fe4 *) a0);
+    func_ov002_020d8bd0((CFieldContext *) a0);
     func_ov002_020d4f3c((struct Unkov002_020d4140_5 *) a0);
     v1 = a0->mUnk_1f48;
     if (v1) {
@@ -1400,12 +1400,12 @@ void func_ov002_020d4ce4(struct Unkov002_020d4140_2 *a0) {
     func_0200c37c(&data_020ab014, (u32) a0->mUnk_235c);
     v10 = a0->mUnk_2350;
     if (v10) {
-        delete[] (UnkStruct_020eb9ec *) v10;
+        delete[] (CFieldPartyNpc *) v10;
         a0->mUnk_2350 = 0;
     }
     v11 = a0->mUnk_234c;
     if (v11) {
-        delete[] (UnkStruct_020f97d4 *) v11;
+        delete[] (CFieldPokemon *) v11;
         a0->mUnk_234c = 0;
     }
     v12 = a0->mUnk_2348;

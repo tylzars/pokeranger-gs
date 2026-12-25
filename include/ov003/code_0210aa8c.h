@@ -38,7 +38,7 @@ public:
     void func_ov003_0210b2c8(s32 a1);
     virtual void func_v0();
 
-    /* 004 */ UnkStruct_02109db8 mUnk_04[2];
+    /* 004 */ CSkyActor mUnk_04[2];
     /* 4b4 */ struct Unkov003_0210af2cB *mUnk_4b4;
     /* 4b8 */ struct Unk0200e61cY *mUnk_4b8;
     /* 4bc */ s32 mUnk_4bc;
@@ -51,10 +51,10 @@ public:
     /* 4d8 */ s32 mUnk_4d8;
 };
 
-class UnkStruct_0210b3e8 : public UnkStruct_02109db8 {
+class CSkyShadow : public CSkyActor {
 public:
-    UnkStruct_0210b3e8();
-    virtual ~UnkStruct_0210b3e8();
+    CSkyShadow();
+    virtual ~CSkyShadow();
     virtual void func_v2(s32 a1);
 
     /* 258 */ s32 mUnk_258;

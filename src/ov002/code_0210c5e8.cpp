@@ -22,7 +22,7 @@
 #include "main/code_0203ed84.h"
 #include "main/code_02012fe8.h"
 
-void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, UnkStruct_02124e60 *a2, s32 a3) {
+void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, CCommuPokemon *a2, s32 a3) {
     u16 v2;
     u8 v3;
 
@@ -62,7 +62,7 @@ void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, UnkStru
             break;
         case 0xf:
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c =
-                ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
+                ((CFieldWildPokemon *) a2)->mUnk_bc4;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_08 =
                 a2->func_v11()->mUnk_00 >> 0xc;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a =
@@ -74,7 +74,7 @@ void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, UnkStru
             break;
         case 8:
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c =
-                ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
+                ((CFieldWildPokemon *) a2)->mUnk_bc4;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_08 =
                 a2->func_v11()->mUnk_00 >> 0xc;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a =
@@ -82,7 +82,7 @@ void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, UnkStru
             break;
         case 0x10:
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c =
-                ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
+                ((CFieldWildPokemon *) a2)->mUnk_bc4;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_08 =
                 a2->func_v11()->mUnk_00 >> 0xc;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a =
@@ -106,7 +106,7 @@ void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, UnkStru
             break;
         case 0x11:
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0c =
-                ((UnkStruct_020fb120 *) a2)->mUnk_bc4;
+                ((CFieldWildPokemon *) a2)->mUnk_bc4;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_08 =
                 a2->func_v11()->mUnk_00 >> 0xc;
             (&((struct Unkov002_0210ea5cV *) data_020b911c)[a3 / 3].mUnk_00[a3 % 3])->mUnk_0a =
@@ -134,7 +134,7 @@ void UnkStruct_02124f90::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s32
 
     s32 b = q->mUnk_03;
 
-    ((UnkStruct_020fb120 *) a2)->mUnk_bd2 = -1;
+    ((CFieldWildPokemon *) a2)->mUnk_bd2 = -1;
     switch (b & 0x7f) {
         case 1:
             a2->func_v50(q->mUnk_0c);
@@ -250,7 +250,7 @@ void UnkStruct_02124f90::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s32
                 return;
             }
             a2->func_v48(8);
-            ((UnkStruct_020fb120 *) a2)->mUnk_bc4 = q->mUnk_0c;
+            ((CFieldWildPokemon *) a2)->mUnk_bc4 = q->mUnk_0c;
             break;
     }
 }
@@ -292,9 +292,9 @@ static inline void func_ov002_0210cd90_inline(UnkStruct_0204ba58 *a) {
     }
 }
 
-UnkStruct_0210cd90::~UnkStruct_0210cd90() {
+CCommuContext::~CCommuContext() {
     if (mUnk_5698) {
-        delete (UnkStruct_020a29a4 *) mUnk_5698;
+        delete (CDrawable *) mUnk_5698;
         mUnk_5698 = 0;
     }
     if (mUnk_569c) {

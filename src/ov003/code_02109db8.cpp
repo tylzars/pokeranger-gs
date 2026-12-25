@@ -20,7 +20,7 @@
 extern u8 data_020a29a4[];
 extern u8 data_ov003_0211d134[];
 
-UnkStruct_02109db8::UnkStruct_02109db8()
+CSkyActor::CSkyActor()
     : mUnk_1d4(0), mUnk_1d8(0), mUnk_1e8(0), mUnk_1f8(0), mUnk_1fc(0), mUnk_200(0), mUnk_204(0), mUnk_208(0),
       mUnk_20c(0), mUnk_210(0), mUnk_214(0x1000), mUnk_22c(0xa646e), mUnk_230(0x1000), mUnk_234(this) {
     mUnk_1f4 = 0;
@@ -39,7 +39,7 @@ static inline s32 func_ov003_0210a16c_inline(struct Unkov003_0210a16cF *a0) {
     return a0->mUnk_14 != 0 || a0->mUnk_34 != 0;
 }
 
-void UnkStruct_02109db8::func_v2(s32 a1) {
+void CSkyActor::func_v2(s32 a1) {
     if (mUnk_1c == 0 && (mUnk_1e8 & 0x200) == 0 &&
         !func_ov003_0210a16c_inline((struct Unkov003_0210a16cF *) mUnk_224)) {
         struct Unk0200e61cZ *v1 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) mUnk_224,
@@ -52,7 +52,7 @@ void UnkStruct_02109db8::func_v2(s32 a1) {
     ::func_0201046c((struct Unk0201046cY *) this, a1);
 }
 
-void UnkStruct_02109db8::func_v3() {
+void CSkyActor::func_v3() {
     if (mUnk_1c == 0 || mUnk_10 == 0) {
         return;
     }
@@ -98,7 +98,7 @@ void UnkStruct_02109db8::func_v3() {
     }
     s32 k = (mUnk_b0.mUnk_04.mUnk_00 + MUL_FIXED12_ROUNDED(m[0], i) + MUL_FIXED12_ROUNDED(m[2], j)) >> 0xc;
     s32 l = (mUnk_b0.mUnk_04.mUnk_04 + MUL_FIXED12_ROUNDED(m[1], i) + MUL_FIXED12_ROUNDED(m[3], j)) >> 0xc;
-    mUnk_148.func_02011598(k, l, UnkStruct_020103f4::func_v21(), c, (void *) d, 1);
+    mUnk_148.func_02011598(k, l, CActor::func_v21(), c, (void *) d, 1);
     if ((mUnk_1e8 & 1) != 0 && mUnk_1d8 != 0) {
         func_ov003_021007a8((struct Unkov003_021007a8 *) mUnk_1d8, (struct Unk0207178c_4 *) &mUnk_1dc, (s32 *) &k,
                             (s32 *) &l);
@@ -112,7 +112,7 @@ void UnkStruct_02109db8::func_v3() {
             k += MUL_FIXED12_ROUNDED(m[0], g) + MUL_FIXED12_ROUNDED(m[2], h);
             l += MUL_FIXED12_ROUNDED(m[1], g) + MUL_FIXED12_ROUNDED(m[3], h);
         }
-        mUnk_234.func_ov003_0210a974(k, l, n, UnkStruct_020103f4::func_v21(), c, 0);
+        mUnk_234.func_ov003_0210a974(k, l, n, CActor::func_v21(), c, 0);
         func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) &mUnk_234);
     } else {
         func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) &mUnk_148);

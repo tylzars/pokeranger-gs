@@ -18,7 +18,7 @@
 
 UnkStruct_020efd8c::~UnkStruct_020efd8c() {}
 
-UnkStruct_020efe6c::UnkStruct_020efe6c() {}
+CFieldTargetObjectThunderBar::CFieldTargetObjectThunderBar() {}
 
 struct Unkov002_020efea4B {
     /* 00 */ u8 pad_00[0x78];
@@ -237,9 +237,9 @@ void func_ov002_020f02cc(struct Unkov002_020f02ccZ *a0, s32 a1, s32 a2, s32 a3, 
     a0->mUnk_924 = 0;
 }
 
-UnkStruct_020efe6c::~UnkStruct_020efe6c() {}
+CFieldTargetObjectThunderBar::~CFieldTargetObjectThunderBar() {}
 
-UnkStruct_020f035c::UnkStruct_020f035c() {}
+CFieldTargetObjectMine::CFieldTargetObjectMine() {}
 
 struct Unkov002_020f0394B {
     /* 00 */ u8 pad_00[0x78];
@@ -545,14 +545,14 @@ void func_ov002_020f088c(struct Unkov002_020f088cZ *a0, s32 a1, s32 a2, s32 a3, 
     a0->mUnk_924 = 0;
 }
 
-void UnkStruct_020f035c::func_v3() {
+void CFieldTargetObjectMine::func_v3() {
     if (mUnk_928 == 0) {
         return;
     }
     UnkStruct_020ed9e8::func_v3();
 }
 
-UnkStruct_020f035c::~UnkStruct_020f035c() {}
+CFieldTargetObjectMine::~CFieldTargetObjectMine() {}
 
 UnkStruct_020f0934::UnkStruct_020f0934() : mUnk_924(0) {}
 

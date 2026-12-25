@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unkov026_020d67a0;
+struct CMultiPlayPartnerInfo;
 struct Unk02016750;
 struct Unkov026_020d6ee4Z;
 
@@ -13,4 +13,4 @@ struct Unkov026_020d6ee4Z {
 };
 
 void func_ov026_020d6ee4(struct Unkov026_020d6ee4Z *a0);
-void func_ov026_020d70c8(struct Unkov026_020d67a0 *a0, s32 a1, s32 a2);
+void func_ov026_020d70c8(struct CMultiPlayPartnerInfo *a0, s32 a1, s32 a2);

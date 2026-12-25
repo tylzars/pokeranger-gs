@@ -6,7 +6,7 @@
 struct Unkov026_020d9e00Y;
 struct Unkov026_020d9a88Z;
 struct Unkov026_020d99a0Z;
-class UnkStruct_020d7e0c;
+class CMultiPlayLevelUpScene;
 struct Unkov026_020d9b04Y;
 struct Unkov026_020d9b04Z;
 struct Unkov026_020d9c14Y;

@@ -346,7 +346,7 @@ s32 func_02032314(struct Unk020317d4 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 s32 UnkStruct_0203135c::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    UnkStruct_0202902c::func_v2(a1, a2);
+    CEnvEffectBase::func_v2(a1, a2);
 }
 
 UnkStruct_0203135c::~UnkStruct_0203135c() {}
@@ -382,7 +382,7 @@ struct Unk02032498Y {
 void func_02032498(struct Unk02032498Y *a0) {
     s32 v1 __attribute__((aligned(4)));
 
-    ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v6();
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
     v1 = 0;
     a0->mUnk_7c = 0x37;
     a0->mUnk_78 = v1;
@@ -523,7 +523,7 @@ void func_02032514(struct Unk02032514W *a0, struct Unk02032514V *a1) {
     a0->mUnk_c0 = v6->mUnk_0e;
     a0->mUnk_c4 = 0;
     a0->mUnk_c8 = 0x7fff;
-    ((UnkStruct_0202902c *) a0)->func_02029298((struct Unk02029298B *) &a0->mUnk_a8);
+    ((CEnvEffectBase *) a0)->func_02029298((struct Unk02029298B *) &a0->mUnk_a8);
     a0->mUnk_cc = 0;
     a0->mUnk_ce = 0;
     a0->mUnk_d0 = 0x38;

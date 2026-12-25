@@ -21,16 +21,16 @@ struct UnkStruct_ov003_02112f08 {
     ~UnkStruct_ov003_02112f08();
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ Unk0200b300 mUnk_04;
+    /* 04 */ CG2DCell mUnk_04;
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
 };
 
-class UnkStruct_0211d728 : public UnkStruct_02112d98 {
+class CSkyUpperFreeFlight : public UnkStruct_02112d98 {
 public:
-    UnkStruct_0211d728();
+    CSkyUpperFreeFlight();
     s32 func_ov003_02113568();
-    virtual ~UnkStruct_0211d728();
+    virtual ~CSkyUpperFreeFlight();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();

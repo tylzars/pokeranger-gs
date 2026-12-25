@@ -21,7 +21,7 @@ struct Unkov003_0211099c;
 struct Unkov003_02111550;
 struct Unkov003_0211159cZ;
 
-class UnkStruct_0210fc5c : public UnkStruct_02109db8 {
+class UnkStruct_0210fc5c : public CSkyActor {
 public:
     UnkStruct_0210fc5c();
     void func_ov003_0211019c();
@@ -48,7 +48,7 @@ public:
     /* 79c */ u8 pad_79c[0x22a];
     /* 9c6 */ u16 mUnk_9c6;
     /* 9c8 */ u8 pad_9c8[0x68];
-    /* a30 */ UnkStruct_0210b3e8 mUnk_a30;
+    /* a30 */ CSkyShadow mUnk_a30;
     /* c90 */ s32 mUnk_c90;
     /* c94 */ u8 mUnk_c94[0x4];
     /* c98 */ u8 pad_c98[0x8];

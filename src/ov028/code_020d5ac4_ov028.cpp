@@ -42,7 +42,7 @@ void func_ov028_020d5ac4(u8 *a0) {
     b0.func_0200a900();
 }
 
-UnkStruct_020d5b8c::UnkStruct_020d5b8c() {
+CDemoLargeBmpMap::CDemoLargeBmpMap() {
     mUnk_e1e0 = 0;
     mUnk_e1e4 = 0;
     mUnk_e198 = 0;
@@ -61,7 +61,7 @@ UnkStruct_020d5b8c::UnkStruct_020d5b8c() {
     mUnk_e214 = 0;
 }
 
-UnkStruct_020d5b8c::~UnkStruct_020d5b8c() {
+CDemoLargeBmpMap::~CDemoLargeBmpMap() {
     func_ov028_020d62ac();
 }
 
@@ -355,14 +355,14 @@ void func_ov028_020d6184(struct Unkov028_020d5e64_3 *a0, s32 a1, s32 a2, s32 a3,
             v2 = v5;
         }
     }
-    ((UnkStruct_020d5b8c *) a0)->func_ov028_020d63b4(0, 0x1f);
+    ((CDemoLargeBmpMap *) a0)->func_ov028_020d63b4(0, 0x1f);
     func_ov028_020d6460((struct Unkov028_020d6460Y *) a0, v1, v2);
     a0->mUnk_e200 = a1;
     a0->mUnk_e204 = a2;
     a0->mUnk_e208 = a3;
 }
 
-void UnkStruct_020d5b8c::func_ov028_020d62ac() {
+void CDemoLargeBmpMap::func_ov028_020d62ac() {
     void *v1;
     s32 v2;
     s32 v3;
@@ -402,7 +402,7 @@ void UnkStruct_020d5b8c::func_ov028_020d62ac() {
     mUnk_e214 = 0;
 }
 
-void func_ov028_020d63a8(UnkStruct_020d5b8c *a0) {
+void func_ov028_020d63a8(CDemoLargeBmpMap *a0) {
     a0->func_ov028_020d62ac();
 }
 
@@ -425,10 +425,10 @@ struct Unkov028_020d63b4 {
     /* e1e4 */ s32 mUnk_e1e4;
 };
 
-void UnkStruct_020d5b8c::func_ov028_020d63b4(s32 a1, s32 a2) {
+void CDemoLargeBmpMap::func_ov028_020d63b4(s32 a1, s32 a2) {
     Unkov028_020d63b4 *v1 = (Unkov028_020d63b4 *) this;
 
-    ((UnkStruct_020d6dac *) ((s32) this + 0xa8))
+    ((CDemoLargeBmpMapLayerPlane *) ((s32) this + 0xa8))
         ->func_ov028_020d705c(v1->mUnk_e1e0, v1->mUnk_e1e4, v1->mUnk_3c[8], a1, a2, v1->mUnk_3c[0xc] != 0);
 
     s32 n = 0;
@@ -507,7 +507,7 @@ void func_ov028_020d6460(struct Unkov028_020d6460Y *a0, s32 a1, s32 a2) {
     }
     v7 = v4 / 0x20;
     for (v8 = 0; v8 < 0x10; v8++) {
-        func_ov028_020d6bec((UnkStruct_020d5b8c *) a0, v6, v7 + v8, 1);
+        func_ov028_020d6bec((CDemoLargeBmpMap *) a0, v6, v7 + v8, 1);
     }
     a0->mUnk_e1c8 = v6 << 5;
     a0->mUnk_e1cc = v7 << 5;
@@ -614,6 +614,6 @@ void func_ov028_020d65e0(struct Unkov028_020d65e0Y *a0, s32 a1, s32 a2) {
         return;
     }
     v18 = *(s32 *) ((u8 *) a0 + 0xe1c8);
-    func_ov028_020d6bec((UnkStruct_020d5b8c *) ((UnkStruct_ov028_020d8c10 *) a0), (s32) (v18 / 0x20), (s32) (v4 / 0x20),
+    func_ov028_020d6bec((CDemoLargeBmpMap *) ((UnkStruct_ov028_020d8c10 *) a0), (s32) (v18 / 0x20), (s32) (v4 / 0x20),
                         (s32) 0);
 }

@@ -189,7 +189,7 @@ void func_ov003_0210eda8(struct Unkov003_0210eda8_2 *a0, s32 a1) {
             a0->mUnk_1c = v2;
         } while (v2 < 0x200000);
     }
-    ((UnkStruct_02012934 *) a0)->UnkStruct_02012764::func_v6(a1);
+    ((UnkStruct_02012934 *) a0)->CActorManage::func_v6(a1);
     a0->mUnk_34 = 0;
     ((s32(*)(...)) func_ov003_02102004)(&a0->mUnk_4c, a1);
 }

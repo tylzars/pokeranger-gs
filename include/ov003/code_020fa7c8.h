@@ -5,7 +5,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 
 struct Unkov003_020fb218_2;
-class UnkStruct_020fb070;
+class CCaptureResultState;
 class UnkStruct_ov003_0211aa30;
 struct Unkov003_020d2284;
 struct Unkov003_020f953cY;
@@ -14,7 +14,7 @@ struct Unkov003_020fb218B;
 struct Unkov003_020fb218C;
 struct Unkov003_0211df3c;
 
-class UnkStruct_020fa7b8 : public UnkStruct_0211c1f8 {
+class UnkStruct_020fa7b8 : public CCaptureState {
 public:
     UnkStruct_020fa7b8();
     s32 func_ov003_020fa820(UnkStruct_ov003_0211aa30 *a1, s32 a2, struct Unkov003_0211df3c *a3, s32 *a4);
@@ -26,7 +26,7 @@ public:
     /* 8 */ u16 mUnk_08;
 };
 
-class UnkStruct_020fab88 : public UnkStruct_0211c1f8 {
+class UnkStruct_020fab88 : public CCaptureState {
 public:
     UnkStruct_020fab88();
     s32 func_ov003_020fac58(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
@@ -37,9 +37,9 @@ public:
     /* 08 */ u8 pad_08[0x4];
 };
 
-class UnkStruct_020fad30 : public UnkStruct_0211c1f8 {
+class CCaptureLoseState : public CCaptureState {
 public:
-    UnkStruct_020fad30();
+    CCaptureLoseState();
     s32 func_ov003_020fada0(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
     virtual void func_v0(UnkStruct_ov003_0211aa30 *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
@@ -51,9 +51,9 @@ public:
     /* 10 */ s32 mUnk_10;
 };
 
-class UnkStruct_020fae7c : public UnkStruct_0211c1f8 {
+class CCaptureRunawayState : public CCaptureState {
 public:
-    UnkStruct_020fae7c();
+    CCaptureRunawayState();
     s32 func_ov003_020faee8(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
     virtual void func_v0(UnkStruct_ov003_0211aa30 *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
@@ -63,7 +63,7 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_020faf6c : public UnkStruct_0211c1f8 {
+class UnkStruct_020faf6c : public CCaptureState {
 public:
     UnkStruct_020faf6c();
     s32 func_ov003_020fafd8(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
@@ -74,10 +74,10 @@ public:
     /* 08 */ u8 pad_08[0x8];
 };
 
-class UnkStruct_020fb070 : public UnkStruct_0211c1f8 {
+class CCaptureResultState : public CCaptureState {
 public:
-    UnkStruct_020fb070();
-    ~UnkStruct_020fb070();
+    CCaptureResultState();
+    ~CCaptureResultState();
     void func_ov003_020fb5f8(void *a1);
     virtual void func_v0(UnkStruct_ov003_0211aa30 *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
@@ -88,7 +88,7 @@ public:
     /* 008 */ struct Unkov003_020fb218C *mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ UnkStruct_0200ab40 mUnk_10;
-    /* 088 */ Unk0200b300 mUnk_88;
+    /* 088 */ CG2DCell mUnk_88;
     /* 110 */ struct Unk01ff8050B **mUnk_110;
 };
 

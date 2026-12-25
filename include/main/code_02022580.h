@@ -57,7 +57,7 @@ struct Unk02033348B;
 struct Unk0203ad40B;
 struct Unk0203b020Z;
 struct Unk0203f4a8;
-struct Unk02052a1cA;
+struct CPokemonSkillScriptManage;
 struct Unk02052b14;
 struct Unk02052e78B;
 struct Unk02053650;
@@ -70,8 +70,8 @@ struct Unk02055da8C;
 struct Unk0207178cB;
 struct Unk020b61a4;
 struct Unk020b6208;
-class UnkStruct_02032de4;
-class UnkStruct_02052d68;
+class CEnvEffMassPrimBase;
+class CPokemonSkill;
 class UnkStruct_0211d980;
 struct Unkov003_020f2674;
 struct Unkov003_020f2674B;
@@ -258,15 +258,15 @@ public:
     }
 };
 
-class UnkStruct_0202902c : public UnkStruct_020a29a4 {
+class CEnvEffectBase : public CDrawable {
 public:
     void func_02029290(s32 a1);
     void func_02029298(struct Unk02029298B *a1);
     void func_02029424(struct Unk020293ecB *a1, s32 a2);
     void func_02029624(struct Unk020292c4B *a1, struct Unk020292c4C *a2);
     void func_02029678(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
-    UnkStruct_0202902c();
-    virtual ~UnkStruct_0202902c();
+    CEnvEffectBase();
+    virtual ~CEnvEffectBase();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual s32 func_v4();
@@ -332,15 +332,15 @@ public:
     s32 func_02029a30(s32 a1);
     struct Unk02029a60 *func_02029a60(s32 a1);
 
-    /* 000 */ UnkStruct_0200d254 mUnk_00;
-    /* 01c */ UnkStruct_0200d358 mUnk_1c;
+    /* 000 */ CNCGRFile mUnk_00;
+    /* 01c */ CNCLRFile mUnk_1c;
     /* 038 */ s32 mUnk_38;
     /* 03c */ struct Unk02029a00B mUnk_3c[25];
     /* 104 */ struct Unk02029a30 mUnk_104[24];
     /* 1c4 */ struct Unk02029a60B mUnk_1c4[16];
     /* 244 */ u8 pad_244[0x1c];
-    /* 260 */ UnkStruct_0200e470 mUnk_260;
-    /* 298 */ UnkStruct_02012764 mUnk_298;
+    /* 260 */ CActorDataManage mUnk_260;
+    /* 298 */ CActorManage mUnk_298;
     /* 2ac */ u16 mUnk_2ac;
     /* 2ae */ u16 mUnk_2ae;
     /* 2b0 */ s32 mUnk_2b0[20];
@@ -361,18 +361,18 @@ public:
     BOOL func_02023a98(UnkStruct_02023088 *a);
     s32 func_02023b10(UnkStruct_02023088 *a);
     s32 func_02023c74(s32 a, UnkStruct_02023088 *b);
-    UnkStruct_0202902c *func_02023f64(s32 a, UnkStruct_02023088 *b, s32 c);
-    UnkStruct_0202902c *func_02024ca4(s32 a, s32 b);
+    CEnvEffectBase *func_02023f64(s32 a, UnkStruct_02023088 *b, s32 c);
+    CEnvEffectBase *func_02024ca4(s32 a, s32 b);
     void func_020270cc(s32 a, struct Unk020270cc *b);
     s32 func_0202730c(s32 a, UnkStruct_02023088 *b, s32 c, s32 d);
-    UnkStruct_0202902c *func_02027d7c(s32 a);
+    CEnvEffectBase *func_02027d7c(s32 a);
 
-    /* 000 */ UnkStruct_0202902c *mUnk_00[32];
+    /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];
-    /* 100 */ UnkStruct_0202902c *mUnk_100[84];
+    /* 100 */ CEnvEffectBase *mUnk_100[84];
     /* 250 */ s32 mUnk_250[84];
     /* 3a0 */ struct Unk01ff8050B **mUnk_3a0[21];
-    /* 3f4 */ class UnkStruct_0202ee94 *mUnk_3f4[20];
+    /* 3f4 */ class CEnvEffectEmitterBase *mUnk_3f4[20];
     /* 444 */ s32 mUnk_444[20];
     /* 494 */ s32 mUnk_494;
     /* 498 */ struct Unk02022c14B mUnk_498[4];
@@ -399,10 +399,10 @@ public:
     /* 8a0 */ s32 mUnk_8a0;
 };
 
-class UnkStruct_02032de4 : public UnkStruct_0202902c {
+class CEnvEffMassPrimBase : public CEnvEffectBase {
 public:
-    UnkStruct_02032de4();
-    virtual ~UnkStruct_02032de4();
+    CEnvEffMassPrimBase();
+    virtual ~CEnvEffMassPrimBase();
     virtual void func_v5(s32 a1);
     virtual void func_v9();
     virtual void func_v23(s32 a1);
@@ -458,10 +458,10 @@ public:
     /* 3cc */ s32 mUnk_3cc;
 };
 
-class UnkStruct_0203f3b8 {
+class CFieldMapDataManage {
 public:
-    UnkStruct_0203f3b8();
-    ~UnkStruct_0203f3b8();
+    CFieldMapDataManage();
+    ~CFieldMapDataManage();
     void func_0203f420();
     void *func_0203f478(s32 a1);
     void func_ov002_020d832c(s32 a1);
@@ -530,7 +530,7 @@ struct Unkov003_020f4d64C {
 struct Unkov003_020f7efc {
     /* 00 */ u16 mUnk_00[6];
     /* 0c */ u16 mUnk_0c[6];
-    /* 18 */ UnkStruct_02052d68 *mUnk_18[1];
+    /* 18 */ CPokemonSkill *mUnk_18[1];
 };
 
 struct Unkov003_021007a8 {

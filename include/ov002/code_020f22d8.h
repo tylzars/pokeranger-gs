@@ -19,9 +19,9 @@ struct Unkov002_020f28bcX;
 struct Unkov002_020f28bcY;
 struct Unkov002_020f28bcZ;
 
-class UnkStruct_021231f8 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectDropItem : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_021231f8() {
+    CFieldTargetObjectDropItem() {
         mUnk_924 = 9;
     }
     virtual s32 func_v33(s32 a1);
@@ -31,10 +31,10 @@ public:
     /* 924 */ u16 mUnk_924;
 };
 
-class UnkStruct_020f23f4 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectSplinterFloor : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_020f23f4();
-    virtual ~UnkStruct_020f23f4();
+    CFieldTargetObjectSplinterFloor();
+    virtual ~CFieldTargetObjectSplinterFloor();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v35(s32 a1);
@@ -46,10 +46,10 @@ public:
     /* 924 */ u8 pad_924[0xc];
 };
 
-class UnkStruct_020f2840 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectFlyingPlate : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_020f2840();
-    virtual ~UnkStruct_020f2840();
+    CFieldTargetObjectFlyingPlate();
+    virtual ~CFieldTargetObjectFlyingPlate();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual void func_v39();
@@ -60,10 +60,10 @@ public:
     /* 924 */ u8 pad_924[0xc];
 };
 
-class UnkStruct_020f2ca8 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectFallFloor : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_020f2ca8();
-    virtual ~UnkStruct_020f2ca8();
+    CFieldTargetObjectFallFloor();
+    virtual ~CFieldTargetObjectFallFloor();
     virtual s32 func_v30();
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void func_v49(void *a1, s32 a2);

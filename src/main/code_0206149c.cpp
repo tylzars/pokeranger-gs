@@ -290,7 +290,7 @@ s32 UnkStruct_020a920c::func_v2() {
 
 UnkStruct_020a920c::~UnkStruct_020a920c() {}
 
-UnkStruct_02061d18::UnkStruct_02061d18(s32 a1) {
+CMultiPlayMenuScene::CMultiPlayMenuScene(s32 a1) {
     mUnk_23a0 = -1;
     mUnk_23a4 = 0;
     mUnk_23a8 = 0;
@@ -304,9 +304,9 @@ UnkStruct_02061d18::UnkStruct_02061d18(s32 a1) {
     mUnk_239c = &data_020b617c;
 }
 
-UnkStruct_02061d18::~UnkStruct_02061d18() {}
+CMultiPlayMenuScene::~CMultiPlayMenuScene() {}
 
-void UnkStruct_02061d18::func_v9() {
+void CMultiPlayMenuScene::func_v9() {
     func_02009bb0((s32 *) &data_020aa7a0, 1);
     func_v15();
     func_v16();
@@ -320,7 +320,7 @@ void UnkStruct_02061d18::func_v9() {
     func_020625b0();
 }
 
-void UnkStruct_02061d18::func_v10() {
+void CMultiPlayMenuScene::func_v10() {
     func_02002960((struct Unk02002960Z *) (*(s32 *) ((u8 *) &data_020aa2d4)), 0, (u8 *) data_020a92f0, 0x2f,
                   (u8 *) data_020a9250);
     func_0201620c((struct Unk020161dc_5 *) ((s32) this + 0x10), 1, 0);
@@ -386,12 +386,12 @@ void func_02061ef8(struct Unk02061ef8_2 *a0) {
     ((UnkVirtuals *) a0)->func_v23();
 }
 
-void UnkStruct_02061d18::func_v15() {
+void CMultiPlayMenuScene::func_v15() {
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
 }
 
-void UnkStruct_02061d18::func_v16() {
+void CMultiPlayMenuScene::func_v16() {
     GX_SetBankForTex(0);
     func_02073bdc(0);
     GX_SetBankForBG(3);
@@ -403,7 +403,7 @@ void UnkStruct_02061d18::func_v16() {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
 }
 
-void UnkStruct_02061d18::func_v17() {
+void CMultiPlayMenuScene::func_v17() {
     u8 b28[32];
     struct Unk02009e6c b0;
 

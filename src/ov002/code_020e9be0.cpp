@@ -19,19 +19,19 @@
 #include "ov002/code_020ebfe0.h"
 #include "ov002/code_020fa5ac.h"
 
-void UnkStruct_02121718::func_v1(s32 a1, void *a2) {
-    UnkStruct_020f97d4 *a = (UnkStruct_020f97d4 *) a2;
+void CFieldPartnerPokemonState::func_v1(s32 a1, void *a2) {
+    CFieldPokemon *a = (CFieldPokemon *) a2;
 
     if (mUnk_11c->mUnk_134 == 0 && mUnk_11c->mUnk_138 == 0) {
         func_ov002_020e9fd8(mUnk_11c->func_v11());
     }
-    UnkStruct_021216c4::func_v1(a1, a2);
+    CFieldCompanionState::func_v1(a1, a2);
     if (a->func_ov002_020e9be0_inline(4)) {
         return;
     }
     if (mUnk_130 & 1) {
         if (a->mUnk_85c == 107) {
-            if (((UnkStruct_020d3fe4 *) data_ov002_021260e0)->mUnk_1f14 == 1) {
+            if (((CFieldContext *) data_ov002_021260e0)->mUnk_1f14 == 1) {
                 if (mUnk_134 < 0x1fa) {
                     mUnk_134 += a1;
                 } else if (a->mUnk_0c != 0x80000) {
@@ -264,21 +264,21 @@ void func_ov002_020ea354(struct Unkov002_020ea354 *a0) {
     func_ov002_020ea670((struct Unkov002_020ea270 *) a0);
 }
 
-void UnkStruct_020ea39c::func_ov002_020ea380(UnkStruct_020f63c8 *a1) {
+void UnkStruct_020ea39c::func_ov002_020ea380(CFieldActor *a1) {
     if (!a1) {
         return;
     }
-    ((UnkStruct_020f97d4 *) a1)->mUnk_804 = mUnk_9d4;
-    ((UnkStruct_020f97d4 *) a1)->mUnk_824.mUnk_0c = 0x64;
+    ((CFieldPokemon *) a1)->mUnk_804 = mUnk_9d4;
+    ((CFieldPokemon *) a1)->mUnk_824.mUnk_0c = 0x64;
 }
 
-void UnkStruct_020ea39c::func_ov002_020ea39c(UnkStruct_020103f4 *a) {
+void UnkStruct_020ea39c::func_ov002_020ea39c(CActor *a) {
     struct Unkov002_020ea6c4 *v1 = func_ov002_020ea6c4();
     if (v1 == 0) {
         return;
     }
     ((UnkVirtuals *) v1)->func_v0();
-    ((UnkStruct_020f97d4 *) a)->mUnk_804 = (struct UnkStruct_020ea134 *) v1;
+    ((CFieldPokemon *) a)->mUnk_804 = (struct UnkStruct_020ea134 *) v1;
     v1->mUnk_120 = (s32) (mUnk_28 < 2 ? mUnk_00[0] : (mUnk_00 + mUnk_28)[-1]);
     v1->mUnk_11c = (s32) mUnk_00[0];
     switch (mUnk_28) {
@@ -304,7 +304,7 @@ void UnkStruct_020ea39c::func_ov002_020ea39c(UnkStruct_020103f4 *a) {
                           Unk020031acB(-0x1a000, -0x14000), Unk020031acB(0x2e000, -0x14000),
                           Unk020031acB(-0x20000, 0x4000),   Unk020031acB(0x34000, 0x4000)};
     for (u32 i = 1; i < mUnk_28; i++) {
-        ((struct Unkov002_020ea6c4 *) ((UnkStruct_020f97d4 *) mUnk_00[i + 1])->mUnk_804)->mUnk_10 = 0x8000;
+        ((struct Unkov002_020ea6c4 *) ((CFieldPokemon *) mUnk_00[i + 1])->mUnk_804)->mUnk_10 = 0x8000;
         v1->mUnk_124 = v2[i].mUnk_00;
         v1->mUnk_128 = v2[i].mUnk_04;
     }

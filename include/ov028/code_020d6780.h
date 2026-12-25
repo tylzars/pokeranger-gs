@@ -6,18 +6,18 @@
 #include "main/code_02012fcc.h"
 
 struct Unk020291bcB;
-class UnkStruct_020d5b8c;
+class CDemoLargeBmpMap;
 struct Unkov028_020d65e0Y;
 struct Unkov028_020d6becB;
 struct Unkov028_020d6cb0;
 struct Unkov028_020d7404;
 struct Unkov028_020d7404B;
 
-class UnkStruct_020d6dac : public UnkStruct_020a29a4 {
+class CDemoLargeBmpMapLayerPlane : public CDrawable {
 public:
     void func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    UnkStruct_020d6dac();
-    virtual ~UnkStruct_020d6dac();
+    CDemoLargeBmpMapLayerPlane();
+    virtual ~CDemoLargeBmpMapLayerPlane();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -60,10 +60,10 @@ struct Unkov028_020d7404B {
     /* 14 */ s32 mUnk_14;
 };
 
-class UnkStruct_020d73b8 : public UnkStruct_020a29a4 {
+class CDemoLargeBmpMapLayerObjects : public CDrawable {
 public:
-    UnkStruct_020d73b8();
-    virtual ~UnkStruct_020d73b8();
+    CDemoLargeBmpMapLayerObjects();
+    virtual ~CDemoLargeBmpMapLayerObjects();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -88,9 +88,9 @@ struct Unkov028_020d6780 {
 };
 
 s32 func_ov028_020d6780(struct Unkov028_020d6780 *a0, s32 a1, struct Unk020291bcB *a2);
-void func_ov028_020d692c(UnkStruct_020d5b8c *a0);
-void func_ov028_020d6bec(UnkStruct_020d5b8c *a0, s32 a1, s32 a2, s32 a3);
+void func_ov028_020d692c(CDemoLargeBmpMap *a0);
+void func_ov028_020d6bec(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3);
 void func_ov028_020d6c9c(struct Unkov028_020d65e0Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_ov028_020d6cb0(UnkStruct_020d5b8c *a0, struct Unkov028_020d6cb0 *a1);
-void func_ov028_020d6ce4(UnkStruct_020d5b8c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_ov028_020d6cb0(CDemoLargeBmpMap *a0, struct Unkov028_020d6cb0 *a1);
+void func_ov028_020d6ce4(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_ov028_020d7404(struct Unkov028_020d7404 *a0, struct Unkov028_020d7404B *a1, s32 a2);

@@ -7,7 +7,7 @@
 
 struct Unk01ff8050B;
 struct Unk02010a20T;
-class UnkStruct_020103f4;
+class CActor;
 
 extern const s16 data_0209cb44[];
 
@@ -118,9 +118,9 @@ struct UnkStruct_020126e4 {
     /* 8c */ s32 mUnk_8c;
 };
 
-class UnkStruct_020a28f4 : public UnkStruct_020a29a4 {
+class UnkStruct_020a28f4 : public CDrawable {
 public:
-    UnkStruct_020a28f4(UnkStruct_020103f4 *a1)
+    UnkStruct_020a28f4(CActor *a1)
         : mUnk_0c(a1), mUnk_10(0), mUnk_14(0), mUnk_18(0x1000), mUnk_1c(0x1000), mUnk_20(0x1f), mUnk_21(-1), mUnk_2c(0),
           mUnk_30(0), mUnk_34(0), mUnk_38(0x7fff), mUnk_3a(0x7fff), mUnk_3c(0), mUnk_89(0), mUnk_8a(0) {
         mUnk_22 = 0;
@@ -153,7 +153,7 @@ public:
         mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
     }
 
-    /* 0c */ UnkStruct_020103f4 *mUnk_0c;
+    /* 0c */ CActor *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -182,13 +182,13 @@ public:
     /* 8a */ u8 mUnk_8a;
 };
 
-class UnkStruct_020103f4 {
+class CActor {
 public:
-    UnkStruct_020103f4()
+    CActor()
         : mUnk_04_0(0), mUnk_04_1(0), mUnk_08(-1), mUnk_0c(0), mUnk_10(0), mUnk_14(0x1000), mUnk_18(-1), mUnk_1c(0),
           mUnk_120(0), mUnk_124(0), mUnk_128(0), mUnk_12c(0), mUnk_130(0), mUnk_13c(0x1f), mUnk_144(1), mUnk_148(this) {
     }
-    virtual ~UnkStruct_020103f4();
+    virtual ~CActor();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
@@ -318,13 +318,13 @@ union UnkStruct_020507c0H {
     UnkStruct_020507c0G mUnk_00_6;
 };
 
-class UnkStruct_020507c0 : public UnkStruct_020103f4 {
+class CActorEffect : public CActor {
 public:
     void func_02050b60();
     void func_02050b9c();
     void func_02051c24();
-    UnkStruct_020507c0();
-    virtual ~UnkStruct_020507c0();
+    CActorEffect();
+    virtual ~CActorEffect();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);
@@ -367,10 +367,10 @@ public:
     /* 260 */ s32 mUnk_260[3];
 };
 
-class UnkStruct_02012764 {
+class CActorManage {
 public:
-    UnkStruct_02012764() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
-    virtual ~UnkStruct_02012764();
+    CActorManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    virtual ~CActorManage();
     virtual void func_02012fe4();
     virtual void func_v3(s32 a1);
     virtual s32 func_02012868();
@@ -378,7 +378,7 @@ public:
     virtual void func_v6(s32 a1);
     virtual void func_v3();
     virtual s32 func_v8();
-    UnkStruct_020103f4 *func_02012dd0(u32 a1);
+    CActor *func_02012dd0(u32 a1);
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ s32 *mUnk_08;

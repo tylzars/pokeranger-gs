@@ -6,7 +6,7 @@
 struct Unk0200e470A;
 struct Unk02012ae0Y;
 struct Unk020b8a94;
-class UnkStruct_02106564;
+class CFieldUpper;
 struct Unkov002_020f8854;
 struct Unkov002_02126138;
 

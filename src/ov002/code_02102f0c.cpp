@@ -920,16 +920,16 @@ struct Unkov002_02102f0cE {
     /* 4 */ u32 mUnk_04_1 : 1;
 };
 
-static inline struct Unkov002_02102f0cE *func_ov002_02102f0c_inline5(UnkStruct_020d3fe4 *a, u16 b) {
+static inline struct Unkov002_02102f0cE *func_ov002_02102f0c_inline5(CFieldContext *a, u16 b) {
     return (struct Unkov002_02102f0cE *) &a->mUnk_2224[(u16) (b >> 13)];
 }
 
-static inline struct Unkov002_02102f0cE *func_ov002_02103b98_inline(UnkStruct_020d3fe4 *a, u16 b) {
+static inline struct Unkov002_02102f0cE *func_ov002_02103b98_inline(CFieldContext *a, u16 b) {
     return (struct Unkov002_02102f0cE *) &a->mUnk_2268[(u16) (b >> 13)];
 }
 
 // non-matching: regs, sched: 11 words differ
-void UnkStruct_0210132c::func_ov002_02102f0c(BOOL a1, UnkStruct_020d3fe4 *a2, Unk020031ac *a3, s32 a4, s32 a5) {
+void UnkStruct_0210132c::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
     s32 step = a2->mUnk_21bc;
     Unk020031ac d;
 
@@ -1081,7 +1081,7 @@ void UnkStruct_0210132c::func_ov002_02102f0c(BOOL a1, UnkStruct_020d3fe4 *a2, Un
     }
 }
 
-void UnkStruct_0210132c::func_ov002_021036ac(BOOL a1, UnkStruct_020d3fe4 *a2, Unk020031ac *a3, s32 a4, s32 a5) {
+void UnkStruct_0210132c::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
     UnkStruct_020b617c *snd = &data_020b617c;
     s32 step = a2->mUnk_21bc;
     Unk020031ac d;
@@ -1177,7 +1177,7 @@ static inline s32 func_ov002_02103b98_inline2(s32 a, s32 t, s32 n) {
 }
 
 // non-matching: regs, sched: 11 words differ
-void UnkStruct_0210132c::func_ov002_02103b98(BOOL a1, UnkStruct_020d3fe4 *a2, Unk020031ac *a3, s32 a4, s32 a5) {
+void UnkStruct_0210132c::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
     s32 step = a2->mUnk_21bc;
     Unk020031ac d;
 

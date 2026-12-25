@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_0200148c.h"
 
-s32 UnkStruct_ov008_020d00c0::func_ov008_020d1d18() {
+s32 CBrowserScene::func_ov008_020d1d18() {
     s32 a[10] = {40, 72, 104, 136, 168, 40, 72, 104, 136, 168};
     s32 b[10] = {60, 60, 60, 60, 60, 92, 92, 92, 92, 92};
     UnkStruct_020b617c *t = &data_020b617c;

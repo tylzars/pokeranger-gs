@@ -63,19 +63,19 @@ void func_ov030_020d1864(struct Unkov030_020d1864 *a0) {
                         0x1000104);
     func_02008e30((struct Unk02008e30_2 *) ((struct Unk020aa714_3 *) &data_020aa714), 0, 0, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30_2 *) ((struct Unk020aa714_3 *) &data_020aa714), 0, 0, 0xf, 0x1000116);
-    func_02006544((UnkStruct_020064ac *) &a0->mUnk_1acc0, 2, 4, 3);
+    func_02006544((CBGText *) &a0->mUnk_1acc0, 2, 4, 3);
     v1 = &a0->mUnk_1acc0;
     ((UnkVirtuals *) v1)->func_v2(1);
-    func_02006818((UnkStruct_020064ac *) &a0->mUnk_1acc0, 0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, 0x1000115, 0);
-    func_02006544((UnkStruct_020064ac *) &a0->mUnk_1ad0c, 2, 5, 3);
+    func_02006818((CBGText *) &a0->mUnk_1acc0, 0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, 0x1000115, 0);
+    func_02006544((CBGText *) &a0->mUnk_1ad0c, 2, 5, 3);
     v2 = &a0->mUnk_1ad0c;
     ((UnkVirtuals *) v2)->func_v2(3);
-    func_02006818((UnkStruct_020064ac *) &a0->mUnk_1ad0c, 0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
-    func_02006818((UnkStruct_020064ac *) &a0->mUnk_1ad0c, 1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
+    func_02006818((CBGText *) &a0->mUnk_1ad0c, 0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
+    func_02006818((CBGText *) &a0->mUnk_1ad0c, 1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
     v3 = (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000104, 0x25);
     v4 = &a0->mUnk_1ad0c;
     ((UnkVirtuals *) v4)->func_v3(1, 0x33, 7, 3, v3, 1);
-    func_02006818((UnkStruct_020064ac *) &a0->mUnk_1ad0c, 2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
+    func_02006818((CBGText *) &a0->mUnk_1ad0c, 2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0xc | 0x4400;
 }
 

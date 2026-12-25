@@ -284,7 +284,7 @@ s32 func_020023ac(struct Unk020023ac *a0, struct Unk02001fa4_11 *a1, u32 a2, s32
     return 1;
 }
 
-s32 UnkStruct_02002078::func_v2() {
+s32 CBinaryFile::func_v2() {
     return 1;
 }
 

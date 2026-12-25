@@ -112,7 +112,7 @@ void func_ov003_021163f4(s32 a0);
 void func_ov003_02116448(void);
 void func_ov003_021165e8(struct Unkov003_021165e8 *a0, s32 a1, struct Unkov003_021165e8Z a2);
 void func_ov003_02116228(struct Unkov003_02116228 *a0, struct Unkov003_02100de4_2 *a1);
-void func_ov003_02115cc0(UnkStruct_020103f4 *a0, s32 a1);
+void func_ov003_02115cc0(CActor *a0, s32 a1);
 void func_ov003_02115d64(struct Unkov003_02115bac *a0, u8 *a1, s32 a2);
 s32 func_ov003_02115ef0(struct Unkov003_02115bac_3 *a0, s32 a1);
 extern const s16 data_ov003_0211983c[];

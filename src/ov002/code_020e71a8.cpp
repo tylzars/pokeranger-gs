@@ -20,12 +20,12 @@ static inline BOOL func_ov002_020e71a8_inline() {
     return func_02029d1c(&data_020b6950, a) == 1 && func_02029f84(&data_020b6950, a + 1) == 1;
 }
 
-static inline BOOL func_ov002_020e71a8_inline3(UnkStruct_020d3fe4 *a, UnkStruct_020ffee4 *b, struct Unk020031ac *c) {
+static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, UnkStruct_020ffee4 *b, struct Unk020031ac *c) {
     UnkStruct_020f8854 *d = a->mUnk_1df4;
     return d->func_ov002_020f88ac(a->func_v11(-1)->func_v11(), c, b->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
 
-void UnkStruct_ov002_02121510::func_v1(UnkStruct_020d3fe4 *a) {
+void UnkStruct_ov002_02121510::func_v1(CFieldContext *a) {
     UnkStruct_020b4da4 *b = &data_020b4da4;
     Unk0205f25c *c = data_020bd37c.func_0205f25c(mUnk_50);
     Unk0205f25c *d = data_020bd37c.func_0205f25c(0xc1);
@@ -46,7 +46,7 @@ void UnkStruct_ov002_02121510::func_v1(UnkStruct_020d3fe4 *a) {
                 return;
             }
             struct Unk02010668 *e = mUnk_0c.mUnk_24;
-            UnkStruct_020f97d4 *f = (UnkStruct_020f97d4 *) (struct Unk01ff8050B **) func_02012934(
+            CFieldPokemon *f = (CFieldPokemon *) (struct Unk01ff8050B **) func_02012934(
                 (struct Unk02012934B *) &data_ov002_0212981c, (struct Unk02012934_2 *) a->func_ov002_020da190(mUnk_64),
                 0);
             f->func_ov002_020f99b4();
@@ -109,7 +109,7 @@ void UnkStruct_ov002_02121510::func_v1(UnkStruct_020d3fe4 *a) {
                 return;
             }
             mUnk_54 = mUnk_0c.mUnk_24;
-            mUnk_58 = (UnkStruct_020f63c8 *) (struct Unk01ff8050B **) func_02012934(
+            mUnk_58 = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
                 (struct Unk02012934B *) &data_ov002_02126138, NULL, 1);
             struct Unk020031ac e = *a->func_v11(-1)->func_v11();
             switch (mUnk_71) {
@@ -156,7 +156,7 @@ void UnkStruct_ov002_02121510::func_v1(UnkStruct_020d3fe4 *a) {
                 return;
             }
             mUnk_5c = mUnk_0c.mUnk_24;
-            mUnk_60 = (UnkStruct_020f63c8 *) (struct Unk01ff8050B **) func_02012934(
+            mUnk_60 = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
                 (struct Unk02012934B *) &data_ov002_02126138, NULL, 1);
             struct Unk020031ac e = *a->func_v11(-1)->func_v11();
             s32 f = ((c->mUnk_19 / 2) << 12) + 0x10000;

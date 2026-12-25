@@ -33,29 +33,29 @@ struct Unkov030_020d5294Y;
 struct Unkov030_020d5294Z;
 struct Unkov030_020d5384;
 
-inline UnkStruct_020d4eb4::~UnkStruct_020d4eb4() {}
+inline CFieldCaptureLine::~CFieldCaptureLine() {}
 
-class UnkStruct_020d5cb4 : public UnkStruct_020d4eb4 {
+class CSignMemoObject : public CFieldCaptureLine {
 public:
-    UnkStruct_020d5cb4();
-    virtual ~UnkStruct_020d5cb4();
+    CSignMemoObject();
+    virtual ~CSignMemoObject();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
 };
 
-class UnkStruct_020d5114 : public UnkStruct_020d5cb4, public Unk0200b300 {
+class CSignMemoWindow : public CSignMemoObject, public CG2DCell {
 public:
-    UnkStruct_020d5114();
-    virtual ~UnkStruct_020d5114();
+    CSignMemoWindow();
+    virtual ~CSignMemoWindow();
 
     /* cc8 */ u8 pad_cc8[0xc];
     /* cd4 */ UnkStruct_0200ab40 mUnk_cd4;
     /* d4c */ u8 pad_d4c[0x4];
 };
 
-class UnkStruct_020d2c44 {
+class CSignMemoInputState {
 public:
-    UnkStruct_020d2c44();
-    ~UnkStruct_020d2c44() {}
+    CSignMemoInputState();
+    ~CSignMemoInputState() {}
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
     virtual void func_v1(struct Unkov030_020d226cX *a1, s32 a2);
     virtual void func_v2(s32 a1, s32 a2);
@@ -76,21 +76,21 @@ public:
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ UnkStruct_0201fd68 *mUnk_0c;
-    /* 010 */ UnkStruct_02012764 mUnk_10;
+    /* 010 */ CActorManage mUnk_10;
     /* 024 */ u8 pad_24[0x4];
     /* 028 */ s32 mUnk_28;
     /* 02c */ s32 mUnk_2c;
     /* 030 */ s32 mUnk_30;
     /* 034 */ u8 pad_34[0x8];
     /* 03c */ s32 mUnk_3c;
-    /* 040 */ UnkStruct_020d5cb4 mUnk_40;
+    /* 040 */ CSignMemoObject mUnk_40;
     /* c80 */ struct Unk0200e61cZ *mUnk_c80;
     /* c84 */ u8 pad_c84[0x4];
     /* c88 */ u8 mUnk_c88;
     /* c89 */ u8 pad_c89[0x3];
 };
 
-class UnkStruct_020d398c : public UnkStruct_020d2c44 {
+class UnkStruct_020d398c : public CSignMemoInputState {
 public:
     UnkStruct_020d398c();
     ~UnkStruct_020d398c();
@@ -102,7 +102,7 @@ public:
     virtual void func_v17();
 };
 
-class UnkStruct_020d4054 : public UnkStruct_020d2c44 {
+class UnkStruct_020d4054 : public CSignMemoInputState {
 public:
     UnkStruct_020d4054();
     ~UnkStruct_020d4054();
@@ -116,7 +116,7 @@ public:
     virtual void func_v17();
 
     /* 0c8c */ u8 pad_c8c[0x4];
-    /* 0c90 */ UnkStruct_020d5cb4 mUnk_c90;
+    /* 0c90 */ CSignMemoObject mUnk_c90;
 };
 
 struct Unkov030_020d0f5c {
@@ -124,7 +124,7 @@ struct Unkov030_020d0f5c {
     ~Unkov030_020d0f5c();
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0200b300 mUnk_04;
+    /* 04 */ struct CG2DCell mUnk_04;
     /* 8c */ struct Unk02013730 mUnk_8c;
 };
 
@@ -142,11 +142,11 @@ public:
     /* 00004 */ s32 mUnk_04;
     /* 00008 */ u8 pad_08[0x4];
     /* 0000c */ s32 mUnk_0c;
-    /* 00010 */ UnkStruct_020d5cb4 mUnk_10;
-    /* 00c50 */ UnkStruct_020d5114 mUnk_c50[31];
+    /* 00010 */ CSignMemoObject mUnk_10;
+    /* 00c50 */ CSignMemoWindow mUnk_c50[31];
     /* 1a900 */ UnkStruct_0200ab40 mUnk_1a900[8];
-    /* 1acc0 */ UnkStruct_020064ac mUnk_1acc0;
-    /* 1ad0c */ UnkStruct_020064ac mUnk_1ad0c;
+    /* 1acc0 */ CBGText mUnk_1acc0;
+    /* 1ad0c */ CBGText mUnk_1ad0c;
     /* 1ad58 */ struct Unk0200a910 mUnk_1ad58;
     /* 1adb0 */ struct Unkov030_020d0f5c mUnk_1adb0[5];
     /* 1b1ac */ struct Unk02013730 mUnk_1b1ac;
@@ -191,8 +191,8 @@ struct Unkov030_020d1f18W {
     /* 00000 */ s32 pad_00[1571];
     /* 0188c */ struct Unkov030_020d1f18Z mUnk_188c[30];
     /* 1a7ec */ s32 pad_1a7ec[309];
-    /* 1acc0 */ UnkStruct_020064ac mUnk_1acc0;
-    /* 1ad0c */ UnkStruct_020064ac mUnk_1ad0c;
+    /* 1acc0 */ CBGText mUnk_1acc0;
+    /* 1ad0c */ CBGText mUnk_1ad0c;
     /* 1ad58 */ u8 pad_1ad58[0x494];
     /* 1b1ec */ s32 mUnk_1b1ec;
     /* 1b1f0 */ s32 mUnk_1b1f0;

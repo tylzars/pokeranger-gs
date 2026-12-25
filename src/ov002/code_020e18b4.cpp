@@ -32,12 +32,12 @@ static inline s32 func_ov002_020e18b4_inline3(UnkStruct_02002190 *a) {
     return a->mUnk_668 != a->mUnk_66a;
 }
 
-static inline s32 func_ov002_020e18b4_inline4(UnkStruct_020d3fe4 *a, s32 b) {
+static inline s32 func_ov002_020e18b4_inline4(CFieldContext *a, s32 b) {
     return !(a->mUnk_1f24 & b);
 }
 
 static inline void func_ov002_020e18b4_inline5(s32 a) {
-    const UnkStruct_02106564 *p = &data_ov002_02129980;
+    const CFieldUpper *p = &data_ov002_02129980;
     if (a) {
         data_020bd32c.mUnk_08_1 = 1;
     } else {
@@ -48,7 +48,7 @@ static inline void func_ov002_020e18b4_inline5(s32 a) {
     }
 }
 
-static inline void func_ov002_020e18b4_inline6(UnkStruct_020f63c8 *a, s32 b) {
+static inline void func_ov002_020e18b4_inline6(CFieldActor *a, s32 b) {
     a->mUnk_7c4 = b;
     a->mUnk_7c8 = b;
 }
@@ -74,7 +74,7 @@ static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
     }
 }
 
-static inline void func_ov002_020e18b4_inline10(UnkStruct_020f97d4 *a, s32 b, Unk0205f25c *c, s32 d) {
+static inline void func_ov002_020e18b4_inline10(CFieldPokemon *a, s32 b, Unk0205f25c *c, s32 d) {
     a->mUnk_860_1 = 1;
     a->mUnk_08 = b;
     a->mUnk_838 = c;
@@ -85,7 +85,7 @@ static inline void func_ov002_020e18b4_inline10(UnkStruct_020f97d4 *a, s32 b, Un
 // r8, r9, sl; the other one keeps the constant 3 and the call result in r7, r8 vs r8, r7; add r0, #564 vs add r1, #564
 // before its call; mUnk_120[i] and mUnk_148[i] loaded before mUnk_860_1 is stored vs after; data_ov002_02129980.mUnk_04
 // loaded after the store to data_020bd32c.mUnk_08 vs before it, twice
-void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
+void UnkStruct_02121170::func_v1(CFieldContext *a1, s32 a2) {
     struct Unk020031ac v = *a1->func_v11(-1)->func_v11();
 
     if (mUnk_cc >= 4 && mUnk_cc < 8 && ((UnkStruct_02065970 *) mUnk_17c)->func_02065a80(0xfffff) == 2 &&
@@ -194,9 +194,9 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                             func_0200e724((struct Unk0200e724Z *) &a1->mUnk_1e34, d, c, 12, a1->func_ov002_020da150(i),
                                           a1->func_ov002_020da180(i), 0, 0, 0, 0);
                         data_020bd32c.func_0205cd84(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
-                        UnkStruct_020f63c8 *s = a1->func_ov002_020da1b0(i);
+                        CFieldActor *s = a1->func_ov002_020da1b0(i);
                         s->func_v4();
-                        s = (UnkStruct_020f63c8 *) (struct Unk01ff8050B **) func_02012934(
+                        s = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
                             (struct Unk02012934B *) &data_ov002_02129858, (struct Unk02012934_2 *) s, 0);
                         s->func_v10(&v);
                         func_02010668(s, r, a1->func_ov002_020da418(i));
@@ -224,7 +224,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                             func_0200e724((struct Unk0200e724Z *) &a1->mUnk_1e34, d->mUnk_00 + 0x6b7, 3, 12,
                                           a1->func_ov002_020da130(n), a1->func_ov002_020da178(), 0, 0, 0, 0);
                         data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
-                        UnkStruct_020f97d4 *s = (UnkStruct_020f97d4 *) (struct Unk01ff8050B **) func_02012934(
+                        CFieldPokemon *s = (CFieldPokemon *) (struct Unk01ff8050B **) func_02012934(
                             (struct Unk02012934B *) &data_ov002_0212981c,
                             (struct Unk02012934_2 *) a1->func_ov002_020da190(n), 0);
                         s->func_ov002_020f99b4();
@@ -259,8 +259,8 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                     if (mUnk_48[i] != -1) {
                         struct Unk02010668 *r = func_0200e724((struct Unk0200e724Z *) &a1->mUnk_1ea4, mUnk_48[i],
                                                               mUnk_88[i], 5, 0, 0, 0, 0, 0, 0);
-                        UnkStruct_020103f4 *s = (UnkStruct_020103f4 *) func_02012934(
-                            (struct Unk02012934B *) &data_ov002_02126138, NULL, (s32) 1);
+                        CActor *s =
+                            (CActor *) func_02012934((struct Unk02012934B *) &data_ov002_02126138, NULL, (s32) 1);
                         s->func_v10(&v);
                         func_02010668(s, r, 0);
                         s->mUnk_08 = i | 0x40000000;
@@ -269,7 +269,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                         s->func_02010a04(1, 0);
                         s->mUnk_148.mUnk_8a = 8;
                         if (a1->mUnk_22b8 == 1) {
-                            ((UnkStruct_020f63c8 *) s)->mUnk_5e0.func_v7();
+                            ((CFieldActor *) s)->mUnk_5e0.func_v7();
                         }
                         mUnk_48[i] = -1;
                         mUnk_88[i] = 0;
@@ -300,7 +300,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                                                 d->mUnk_00 + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
                                                 a1->func_ov002_020da178(), 0, 0, 0, 0);
                             data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
-                            UnkStruct_020f97d4 *s = (UnkStruct_020f97d4 *) (struct Unk01ff8050B **) func_02012934(
+                            CFieldPokemon *s = (CFieldPokemon *) (struct Unk01ff8050B **) func_02012934(
                                 (struct Unk02012934B *) &data_ov002_0212981c,
                                 (struct Unk02012934_2 *) a1->func_ov002_020da190(n), 0);
                             s->func_ov002_020f99b4();
@@ -354,7 +354,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
             struct Unk02010668 *r = mUnk_04.mUnk_24;
             switch (k >> 12 & 0xf) {
                 case 2: {
-                    UnkStruct_020f97d4 *s = (UnkStruct_020f97d4 *) (struct Unk02012e2cZ *) func_02012e2c(
+                    CFieldPokemon *s = (CFieldPokemon *) (struct Unk02012e2cZ *) func_02012e2c(
                         (struct Unk020c15a8_4 *) &data_ov002_0212981c, (s32(*)()) mUnk_148[k & 0xf]);
                     Unk0205f25c *d = s->mUnk_838;
                     func_02010668(s, r, a1->func_ov002_020da3fc(k >> 4 & 0xf));
@@ -377,9 +377,9 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                 }
                 case 1: {
                     s32 i = k & ~0x1000;
-                    UnkStruct_020f63c8 *s = a1->func_ov002_020da1b0(i);
+                    CFieldActor *s = a1->func_ov002_020da1b0(i);
                     s->func_v4();
-                    s = (UnkStruct_020f63c8 *) (struct Unk01ff8050B **) func_02012934(
+                    s = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
                         (struct Unk02012934B *) &data_ov002_02129858, (struct Unk02012934_2 *) s, 0);
                     s->func_v10(&v);
                     func_02010668(s, r, a1->func_ov002_020da418(i));
@@ -399,8 +399,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                     return;
                 }
                 default: {
-                    UnkStruct_020103f4 *s = (UnkStruct_020103f4 *) func_02012934(
-                        (struct Unk02012934B *) &data_ov002_02126138, NULL, (s32) 1);
+                    CActor *s = (CActor *) func_02012934((struct Unk02012934B *) &data_ov002_02126138, NULL, (s32) 1);
                     s->func_v10(&v);
                     func_02010668(s, r, 0);
                     s->mUnk_08 = mUnk_170 | 0x40000000;
@@ -411,7 +410,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                     mUnk_cc = 4;
                     data_ov002_02128bfc.mUnk_04++;
                     if (a1->mUnk_22b8 == 1) {
-                        ((UnkStruct_020f63c8 *) s)->mUnk_5e0.func_v7();
+                        ((CFieldActor *) s)->mUnk_5e0.func_v7();
                     }
                     return;
                 }

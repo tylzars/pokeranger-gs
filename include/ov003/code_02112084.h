@@ -10,16 +10,16 @@ struct Unkov003_021125ecX;
 struct Unkov003_021125a0;
 struct Unkov003_02112390X;
 struct Unk01ff8050B;
-class UnkStruct_021128d0;
+class CSkyUpper;
 struct Unkov003_02109db8A;
 struct Unkov003_02112b94Z;
 struct Unkov003_02122cd8;
 
-class UnkStruct_021128d0 {
+class CSkyUpper {
 public:
     void func_ov003_02112c34();
-    UnkStruct_021128d0();
-    virtual ~UnkStruct_021128d0();
+    CSkyUpper();
+    virtual ~CSkyUpper();
     virtual void func_v2();
     virtual s32 func_v3();
     virtual void func_v4();
@@ -35,22 +35,22 @@ public:
     /* 10 */ struct Unk01ff8050B **mUnk_10;
 };
 
-class UnkStruct_021122e0 : public UnkStruct_02109db8 {
+class CSkyShotObject : public CSkyActor {
 public:
-    UnkStruct_021122e0();
-    virtual ~UnkStruct_021122e0();
+    CSkyShotObject();
+    virtual ~CSkyShotObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
     /* 258 */ u8 pad_258[0x4c];
-    /* 2a4 */ UnkStruct_0210b3e8 mUnk_2a4;
+    /* 2a4 */ CSkyShadow mUnk_2a4;
 };
 
-class UnkStruct_02113aec : public UnkStruct_02112d98 {
+class CSkyUpperFreeMap : public UnkStruct_02112d98 {
 public:
-    UnkStruct_02113aec();
+    CSkyUpperFreeMap();
     s32 func_ov003_02113ce4();
-    virtual ~UnkStruct_02113aec();
+    virtual ~CSkyUpperFreeMap();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -82,8 +82,8 @@ void func_ov003_021125a0(struct Unkov003_021125a0 *a0);
 void func_ov003_021125ec(struct Unkov003_021125ecX *a0);
 s32 func_ov003_021126e8(struct Unkov003_0210a16c_9 *a0, struct Unkov003_0210d198_10 *a1);
 s32 func_ov003_021127bc(void *a0, s32 a1);
-void func_ov003_02112940(UnkStruct_021128d0 *a0);
-void func_ov003_02112994(UnkStruct_021128d0 *a0, s32 a1);
-void func_ov003_02112b74(UnkStruct_021128d0 *a0, s32 a1);
+void func_ov003_02112940(CSkyUpper *a0);
+void func_ov003_02112994(CSkyUpper *a0, s32 a1);
+void func_ov003_02112b74(CSkyUpper *a0, s32 a1);
 void func_ov003_02112b94(struct Unkov003_02112b94Z *a0, s32 a1);
-void func_ov003_02112be4(UnkStruct_021128d0 *a0, s32 a1);
+void func_ov003_02112be4(CSkyUpper *a0, s32 a1);

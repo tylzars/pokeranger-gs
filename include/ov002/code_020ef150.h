@@ -21,10 +21,10 @@ struct Unkov002_020ef518Z;
 struct Unkov002_020ef8e8Z;
 struct Unkov003_0211e4dc;
 
-class UnkStruct_020ef3d0 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectSwitchPress : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_020ef3d0();
-    virtual ~UnkStruct_020ef3d0();
+    CFieldTargetObjectSwitchPress();
+    virtual ~CFieldTargetObjectSwitchPress();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v33(s32 a1);
@@ -34,10 +34,10 @@ public:
     virtual void func_v50(void *a1, s32 a2, s32 a3);
 };
 
-class UnkStruct_020ef888 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectDoorCoupledWithSwitch : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_020ef888();
-    virtual ~UnkStruct_020ef888();
+    CFieldTargetObjectDoorCoupledWithSwitch();
+    virtual ~CFieldTargetObjectDoorCoupledWithSwitch();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v33(s32 a1);

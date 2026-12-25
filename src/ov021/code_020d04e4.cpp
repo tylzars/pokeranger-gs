@@ -16,7 +16,7 @@ static inline u8 func_ov021_020d04e4_inline() {
 
 // non-matching: regs, order: 0 kept in r6 from +0xd8 to +0x124 vs mov #0 in r1, r3 and r8; mov of 1 at +0xe0: r1 vs r0;
 // mov at +0x124: r7 from r6 vs r7 from r8
-void UnkStruct_ov021_020d00c0::func_v10() {
+void CNameEntryUsScene::func_v10() {
     s32 v2[3][60] = {
         {6,  6,  6,  6,  6,  6,  6,  10, 10, 10, 6,  6,  8,  8,  8,  8,  8,  8,  8,  10,
          10, 10, 8,  8,  6,  6,  6,  6,  6,  6,  6,  10, 10, 10, 6,  6,  8,  8,  8,  8,

@@ -358,9 +358,9 @@ void UnkStruct_020f9344::func_v0(UnkStruct_ov003_0211aa30 *a1) {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x700;
-    UnkStruct_020a29a4::mUnk_04 = -0x80000001;
+    CDrawable::mUnk_04 = -0x80000001;
     mUnk_06 = 0;
-    UnkStruct_0211c1f8::mUnk_04 = 0;
+    CCaptureState::mUnk_04 = 0;
 }
 
 void UnkStruct_020f9344::func_v4(struct Unkov003_020f953cY *a1) {
@@ -369,7 +369,7 @@ void UnkStruct_020f9344::func_v4(struct Unkov003_020f953cY *a1) {
 
     a1->mUnk_28 = a1->mUnk_28 | 4;
     func_0200e588((struct Unk0200e724Z *) &mUnk_28);
-    UnkStruct_02012764::func_02012868();
+    CActorManage::func_02012868();
     func_02074110();
     func_02074124();
     GX_SetBankForBG(mUnk_60);
@@ -1269,15 +1269,14 @@ void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_
             }
             break;
     }
-    ((UnkStruct_02012764 *) a0->mUnk_08)->UnkStruct_02012764::func_v6(a2);
+    ((CActorManage *) a0->mUnk_08)->CActorManage::func_v6(a2);
 }
 
 void UnkStruct_020f9344::func_v3() {
     if (mUnk_70 != 0) {
-        func_0200ce9c((struct Unk0200ce64 *) ((s32) &data_020ab4a0),
-                      (struct Unk0200cef8 *) (UnkStruct_020a29a4 *) this);
+        func_0200ce9c((struct Unk0200ce64 *) ((s32) &data_020ab4a0), (struct Unk0200cef8 *) (CDrawable *) this);
     }
-    UnkStruct_02012764::func_v3();
+    CActorManage::func_v3();
 }
 
 s32 UnkStruct_020f9344::func_v2() {

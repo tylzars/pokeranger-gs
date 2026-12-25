@@ -317,7 +317,7 @@ s32 func_ov002_020f5544(struct Unkov002_020f489c *a0) {
     return -1;
 }
 
-s32 UnkStruct_020f4290::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 UnkStruct_020f4290::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
@@ -468,7 +468,7 @@ struct Unk02052da4_21 {
 
 UnkStruct_020f4290::~UnkStruct_020f4290() {}
 
-UnkStruct_020f5638::UnkStruct_020f5638() {}
+CFieldTargetObjectTreasureEffect::CFieldTargetObjectTreasureEffect() {}
 
 struct Unkov002_020f5670 {
     /* 00 */ struct Unkov002_020f5670B *mUnk_00;
@@ -1074,9 +1074,9 @@ s32 func_ov002_020f5768(void) {
     return 0;
 }
 
-UnkStruct_020f5638::~UnkStruct_020f5638() {}
+CFieldTargetObjectTreasureEffect::~CFieldTargetObjectTreasureEffect() {}
 
-UnkStruct_020f57c8::UnkStruct_020f57c8() : mUnk_924(0) {}
+CFieldTargetObjectFallIcicle::CFieldTargetObjectFallIcicle() : mUnk_924(0) {}
 
 s32 func_ov002_020f5808(struct Unkov002_020f5808Z *a0) {
     s32 v1;
@@ -1346,7 +1346,7 @@ void func_ov002_020f5ad8(struct Unkov002_020f5ad8Z *a0, s32 a1, s32 a2, s32 a3, 
     }
 }
 
-void UnkStruct_020f57c8::func_v3() {
+void CFieldTargetObjectFallIcicle::func_v3() {
     if (mUnk_928 == 0) {
         return;
     }
@@ -1426,9 +1426,9 @@ s32 func_ov002_020f5bc4(struct Unkov002_020edc20_2 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-UnkStruct_020f57c8::~UnkStruct_020f57c8() {}
+CFieldTargetObjectFallIcicle::~CFieldTargetObjectFallIcicle() {}
 
-UnkStruct_020f5c98::UnkStruct_020f5c98() : mUnk_924(0), mUnk_928(0) {}
+CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mUnk_924(0), mUnk_928(0) {}
 
 s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0) {
     s32 v1;
@@ -1449,8 +1449,8 @@ static inline BOOL func_ov002_020f5d08_inline(s32 a) {
     return (a & 2) != 0;
 }
 
-void UnkStruct_020f5c98::func_v49(void *a0, s32 a2) {
-    UnkStruct_020d3fe4 *a1 = (UnkStruct_020d3fe4 *) a0;
+void CFieldTargetObjectFallVertical::func_v49(void *a0, s32 a2) {
+    CFieldContext *a1 = (CFieldContext *) a0;
     s32 b = a1->mUnk_21bc;
     if (mUnk_928 > 0) {
         mUnk_928--;
@@ -1596,7 +1596,7 @@ void func_ov002_020f606c(struct Unkov002_020f606c *a0, s32 a1, s32 a2, s32 a3, u
     a0->mUnk_92c = 0;
 }
 
-void UnkStruct_020f5c98::func_v3() {
+void CFieldTargetObjectFallVertical::func_v3() {
     if (mUnk_92c == 0) {
         return;
     }
@@ -1628,4 +1628,4 @@ s32 func_ov002_020f61b8(struct Unkov002_020f61b8Z *a0, s32 a1) {
     return 0;
 }
 
-UnkStruct_020f5c98::~UnkStruct_020f5c98() {}
+CFieldTargetObjectFallVertical::~CFieldTargetObjectFallVertical() {}

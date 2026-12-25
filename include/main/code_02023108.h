@@ -24,10 +24,10 @@ struct Unk0202f1a4E {
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_0202ee94 {
+class CEnvEffectEmitterBase {
 public:
-    UnkStruct_0202ee94();
-    virtual ~UnkStruct_0202ee94();
+    CEnvEffectEmitterBase();
+    virtual ~CEnvEffectEmitterBase();
     virtual s32 func_v2();
     virtual s32 func_v3();
     virtual void func_v4(struct Unk0202ef24V *a1);

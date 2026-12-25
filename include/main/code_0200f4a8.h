@@ -22,5 +22,5 @@ struct Unk0200f4a8Y {
     /* 1c */ struct Unk0200f4a8X *mUnk_1c;
 };
 
-UnkStruct_0201032c **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, struct Unk0200f4a8Y *a2,
-                                   UnkStruct_0201032c **a3, s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8);
+CActorDLCell **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B **a1, struct Unk0200f4a8Y *a2,
+                             CActorDLCell **a3, s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8);

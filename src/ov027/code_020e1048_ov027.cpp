@@ -304,12 +304,12 @@ void func_ov027_020e17ec(struct Unkov027_020e17ec *a0, s32 a1, UnkStruct_0201609
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_1c, 8);
     v2 = func_0200e724((struct Unk0200e724Z *) a0->mUnk_1c, data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6a1 : 0x6ac,
                        0x22, 0xc, 0, 0, 0, 0, 0, 0);
-    a0->mUnk_54 = new UnkStruct_020103f4();
+    a0->mUnk_54 = new CActor();
     a0->mUnk_54->func_02010668(v2, 0);
     for (v1 = 0; v1 < 7; v1++) {
         struct Unk02010668 *v3 =
             func_0200e724((struct Unk0200e724Z *) a0->mUnk_1c, data_ov027_020e9fe8[v1], 1, 0xd, 0, 0, 0, 0, 0, 0);
-        a0->mUnk_5c[v1] = new UnkStruct_020103f4();
+        a0->mUnk_5c[v1] = new CActor();
         a0->mUnk_5c[v1]->func_02010668(v3, 0);
     }
     a0->mUnk_04->func_02016dfc(0, 0x2f, 3);

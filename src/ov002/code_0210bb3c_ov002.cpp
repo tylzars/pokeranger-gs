@@ -28,7 +28,7 @@
 #include "main/code_0204f230.h"
 #include "ov002/code_020e457c.h"
 
-UnkStruct_0210bba4::UnkStruct_0210bba4() {
+CCommuFieldState::CCommuFieldState() {
     mUnk_04 = (struct Unkov002_02115a64B *) &mUnk_08;
     mUnk_88 = 0;
     mUnk_8c = 0;
@@ -872,7 +872,7 @@ struct Unk020b617c_37 *func_ov002_0210bdc4(struct Unkov002_0210bdc4 *a0, struct 
     }
     a1->mUnk_c4 = ((UnkVirtuals *) a1)->func_v11(-1);
     a1->mUnk_e4 = 0;
-    ((UnkStruct_0210cd90 *) a1)->func_ov002_021100d8(a2);
+    ((CCommuContext *) a1)->func_ov002_021100d8(a2);
     v4 = a1->mUnk_2000.mUnk_184;
     v5 = v4->mUnk_1000.mUnk_614;
     if (v5 == 1) {
@@ -885,15 +885,15 @@ struct Unk020b617c_37 *func_ov002_0210bdc4(struct Unkov002_0210bdc4 *a0, struct 
     return ((struct Unk020b617c_37 * (*) (...)) func_0205a3a4)(v4, 4);
 }
 
-void UnkStruct_0210bba4::func_v2(UnkStruct_020d3fe4 *a1) {
-    func_ov002_0210fc08((UnkStruct_0210cd90 *) a1);
+void CCommuFieldState::func_v2(CFieldContext *a1) {
+    func_ov002_0210fc08((CCommuContext *) a1);
 }
 
-void UnkStruct_0210cd90::func_v36(s32 a1) {
+void CCommuContext::func_v36(s32 a1) {
     mUnk_239c = a1;
 }
 
-void UnkStruct_0210cd90::func_v38(s32 a1) {
+void CCommuContext::func_v38(s32 a1) {
     mUnk_239e = a1;
 }
 
@@ -948,12 +948,12 @@ struct Unkov002_0210bec0Z {
 void func_ov002_0210bec0(s32 a0, struct Unkov002_020da430_3 *a1) {
     struct Unkov002_0210bec0Z **v1;
 
-    ((UnkStruct_020db3f4 *) a0)->UnkStruct_020db3f4::func_v4((UnkStruct_020d3fe4 *) a1);
+    ((CFieldNormalStateBase *) a0)->CFieldNormalStateBase::func_v4((CFieldContext *) a1);
     v1 = (Unkov002_0210bec0Z **) (((UnkVirtuals *) a1)->func_v11(-1));
     ((UnkVirtuals *) v1)->func_v35();
 }
 
-UnkStruct_0210bba4::~UnkStruct_0210bba4() {}
+CCommuFieldState::~CCommuFieldState() {}
 
 struct Unkov002_02114a78D_10 {
     /* 00 */ u8 mUnk_00;
@@ -1026,11 +1026,11 @@ void func_ov002_0210bef4(struct Unk020b617c_37 *a0, s32 a1) {
     if (v1 * 3 <= v3) {
         v4 = v1 + 1;
         if (v3 < v4 * 3) {
-            ((UnkStruct_020fb120 *) a0)->UnkStruct_020fb120::func_v2(a1);
+            ((CFieldWildPokemon *) a0)->CFieldWildPokemon::func_v2(a1);
             return;
         }
     }
-    ((UnkStruct_020f97d4 *) a0)->UnkStruct_020f97d4::func_v2(a1);
+    ((CFieldPokemon *) a0)->CFieldPokemon::func_v2(a1);
 }
 
 struct Unk02046510_3 {
@@ -1115,8 +1115,8 @@ void func_ov002_0210c048(struct Unkov002_020fe6f8Z *a0, s32 a1) {
     func_ov002_020fe6f8(a0, a1);
 }
 
-void UnkStruct_02124e60::func_v12(struct Unk020031ac *a1, s32 a2) {
-    UnkStruct_020fb120::func_v12(a1, a2);
+void CCommuPokemon::func_v12(struct Unk020031ac *a1, s32 a2) {
+    CFieldWildPokemon::func_v12(a1, a2);
     mUnk_bb8 = a2;
     func_02010a04(1, 0);
 }
@@ -1237,12 +1237,12 @@ void func_ov002_0210c23c(void *a0) {
     if (((UnkStruct_020422a4 *) v1)->func_02043d00(((UnkVirtuals *) v1)->func_v29()) != 2) {
         return;
     }
-    func_ov002_020fa110((UnkStruct_020f97d4 *) a0);
+    func_ov002_020fa110((CFieldPokemon *) a0);
 }
 
 void func_ov002_0210c29c(void) {}
 
-UnkStruct_02124e60::~UnkStruct_02124e60() {}
+CCommuPokemon::~CCommuPokemon() {}
 
 struct Unk020b8780_4 {
     /* 00 */ u8 mUnk_00;
@@ -1376,8 +1376,7 @@ void func_ov002_0210c334(struct Unkov002_0210c334 *a0, s32 a1, s32 a2) {
                 } else if (((struct Unk020b874c_11 *) &data_020b874c)[0].mUnk_04 != 0) {
                     func_ov002_0210cd4c((UnkStruct_02124f90 *) a0, a1, (struct Unk020bd31c *) v6);
                 }
-                func_ov002_0210c5e8((UnkStruct_02124f90 *) a0, (struct Unk020b99f8 *) a2, (UnkStruct_02124e60 *) v6,
-                                    v8);
+                func_ov002_0210c5e8((UnkStruct_02124f90 *) a0, (struct Unk020b99f8 *) a2, (CCommuPokemon *) v6, v8);
             }
             func_ov002_020fb5a0((struct Unkov002_020fb5a0V *) v6, a1);
         }
@@ -1444,5 +1443,5 @@ void func_ov002_0210c444(struct Unkov002_0210c444Z *a0, s32 a1, s32 a2) {
 }
 
 s32 UnkStruct_02124f90::func_v8() {
-    return (s32) new UnkStruct_02124e60();
+    return (s32) new CCommuPokemon();
 }

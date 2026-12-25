@@ -15,7 +15,7 @@
 #include "ov002/code_02108724.h"
 #include "main/code_0200148c.h"
 
-void UnkStruct_020dbab8::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
+void CFieldTargetClearState::func_v1(CFieldContext *a1, s32 a2) {
     func_ov002_020d3cf0((s32) &mUnk_7b0);
     mUnk_7b0.func_ov002_020d3d10();
     if (mUnk_4c >= 1) {
@@ -39,7 +39,7 @@ void UnkStruct_020dbab8::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
             }
             if (mUnk_580 == 1) {
                 if (a1->mUnk_1f48->mUnk_04 == 2 && a1->mUnk_1f48->mUnk_10 == 0) {
-                    UnkStruct_02108b04 *v1 = (UnkStruct_02108b04 *) a1->mUnk_1f48->mUnk_0c;
+                    CFieldUpperTarget *v1 = (CFieldUpperTarget *) a1->mUnk_1f48->mUnk_0c;
                     for (s32 i = 0; i < mUnk_74; i++) {
                         v1->func_ov002_02109704(func_ov002_020de99c(mUnk_78[i]), 1);
                     }
@@ -137,7 +137,7 @@ void UnkStruct_020dbab8::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
             *(u16 *) (data_020b6b68 + 0x94) = 0;
             func_02012ae0((struct Unk02012ae0_8 *) data_020b6be8);
             func_ov002_020d3f64((struct Unkov002_020d3f64Y_2 *) &mUnk_7b0);
-            UnkStruct_02106564 *v6 = a1->mUnk_1f48;
+            CFieldUpper *v6 = a1->mUnk_1f48;
             switch (v6->mUnk_04) {
                 case 2:
                 case 3:
@@ -162,9 +162,9 @@ void UnkStruct_020dbab8::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                     mUnk_7a8 = a1->mUnk_1f20;
                     if (mUnk_5c != 0) {
                         if (func_ov002_020dea6c(mUnk_7a8) == 0) {
-                            UnkStruct_020dbab8 *v5 = this;
+                            CFieldTargetClearState *v5 = this;
                             if (this != 0) {
-                                v5 = (UnkStruct_020dbab8 *) ((s32) this + 4);
+                                v5 = (CFieldTargetClearState *) ((s32) this + 4);
                             }
                             a1->mUnk_1df8 = v5;
                             func_ov002_020dbcd4_inline((s32 *) mUnk_7a8->func_v11());

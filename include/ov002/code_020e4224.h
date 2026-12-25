@@ -10,21 +10,21 @@ struct Unkov002_020dfaa8Y;
 struct Unkov002_020e4224Z;
 struct Unkov002_020f7764Z;
 
-class UnkStruct_020e4298 : public UnkStruct_02120e4c {
+class CFieldTeleportState : public CFieldState {
 public:
-    UnkStruct_020e4298();
-    ~UnkStruct_020e4298();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    CFieldTeleportState();
+    ~CFieldTeleportState();
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ struct UnkStruct_020f6224 mUnk_0c;
     /* 50 */ struct Unk02010668 *mUnk_50;
-    /* 54 */ UnkStruct_020f63c8 *mUnk_54;
-    /* 58 */ UnkStruct_020f97d4 *mUnk_58;
+    /* 54 */ CFieldActor *mUnk_54;
+    /* 58 */ CFieldPokemon *mUnk_58;
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;

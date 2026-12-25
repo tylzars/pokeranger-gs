@@ -83,9 +83,9 @@ struct Unk020a4cdc_16 {
     /* 88 */ s32 (*mUnk_88)(...);
 };
 
-UnkStruct_0204851c::UnkStruct_0204851c() {}
+CCommuWireless::CCommuWireless() {}
 
-UnkStruct_0204851c::~UnkStruct_0204851c() {}
+CCommuWireless::~CCommuWireless() {}
 
 struct Unk0204856cZ {
     /* 00 */ s32 pad_00[24];
@@ -158,14 +158,14 @@ void func_0204856c(struct Unk0204856cY *a0) {
     data_020b9ac0.mUnk_00 = 0;
     data_020b9ac0.mUnk_08 = 0;
     data_020b7cc4 = 0;
-    ((UnkStruct_02042108 *) a0)->UnkStruct_02042108::func_v19();
+    ((CCommuDataManager *) a0)->CCommuDataManager::func_v19();
     func_0204b1a4(0);
     data_020b7cc8 = 0;
     func_020497f0(0);
     data_020b9ac0.mUnk_0c = 0;
 }
 
-s32 UnkStruct_0204851c::func_v29() {
+s32 CCommuWireless::func_v29() {
     return func_0204b41c() & 0xff;
 }
 

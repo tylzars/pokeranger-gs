@@ -119,7 +119,7 @@ s32 func_02049728(void) {
     return 0x401191;
 }
 
-s32 UnkStruct_0204851c::func_v16() {
+s32 CCommuWireless::func_v16() {
     if (data_020b974c.mUnk_28 == 0) {
         return 0;
     }

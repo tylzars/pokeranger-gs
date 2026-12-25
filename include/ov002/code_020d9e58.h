@@ -9,7 +9,7 @@ struct Unk0200e688B;
 struct Unk0200eb58;
 struct Unk0200eb58B;
 struct Unk020108b8;
-class UnkStruct_020d3fe4;
+class CFieldContext;
 struct Unkov002_020d94d0;
 struct Unkov002_020f6224;
 
@@ -100,4 +100,4 @@ struct Unkov002_020d94d0 {
 };
 
 s32 func_ov002_020d9ef4(void);
-s32 func_ov002_020da0e0(UnkStruct_020d3fe4 *a0);
+s32 func_ov002_020da0e0(CFieldContext *a0);

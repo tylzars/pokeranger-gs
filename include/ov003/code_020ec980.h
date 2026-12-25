@@ -36,18 +36,18 @@ struct Unkov003_020ecb40 {
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ Unkov003_020ecb40B mUnk_04;
-    /* 07c */ Unk0200b300 mUnk_7c;
+    /* 07c */ CG2DCell mUnk_7c;
     /* 104 */ Unkov003_020ecb40B mUnk_104;
-    /* 17c */ Unk0200b300 mUnk_17c;
-    /* 204 */ Unk0200b300 mUnk_204;
+    /* 17c */ CG2DCell mUnk_17c;
+    /* 204 */ CG2DCell mUnk_204;
     /* 28c */ s32 mUnk_28c;
     /* 290 */ u8 pad_290[0x8];
     /* 298 */ u16 mUnk_298;
     /* 29a */ u8 pad_29a[0x7];
     /* 2a1 */ u8 mUnk_2a1;
     /* 2a2 */ u8 pad_2a2[0x2];
-    /* 2a4 */ UnkStruct_020103f4 mUnk_2a4[2];
-    /* 64c */ UnkStruct_020103f4 mUnk_64c;
+    /* 2a4 */ CActor mUnk_2a4[2];
+    /* 64c */ CActor mUnk_64c;
 };
 
 struct Unkov003_020ed18c {
@@ -67,12 +67,12 @@ struct Unkov003_020ed1d0 {
     /* 0004 */ u8 mUnk_04;
     /* 0005 */ u8 pad_05[0x3];
     /* 0008 */ Unkov003_020ecb40B mUnk_08;
-    /* 0080 */ Unk0200b300 mUnk_80;
-    /* 0108 */ Unk0200b300 mUnk_108;
+    /* 0080 */ CG2DCell mUnk_80;
+    /* 0108 */ CG2DCell mUnk_108;
     /* 0190 */ Unkov003_020ecb40 mUnk_190[7];
     /* 3a70 */ u8 mUnk_3a70;
     /* 3a71 */ u8 pad_3a71[0x3];
-    /* 3a74 */ UnkStruct_02006cf8 mUnk_3a74;
+    /* 3a74 */ COBJText mUnk_3a74;
 };
 
 struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, struct Unkov003_020ead48_3 *a1);

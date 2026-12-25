@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-class UnkStruct_020decec;
+class CMultiPlayQuestExperience;
 
-void func_ov026_020df2a4(UnkStruct_020decec *a0);
-void func_ov026_020df2e4(UnkStruct_020decec *a0);
-void func_ov026_020df3c4(UnkStruct_020decec *a0);
-void func_ov026_020df464(UnkStruct_020decec *a0);
-void func_ov026_020df85c(UnkStruct_020decec *a0, s32 a1);
+void func_ov026_020df2a4(CMultiPlayQuestExperience *a0);
+void func_ov026_020df2e4(CMultiPlayQuestExperience *a0);
+void func_ov026_020df3c4(CMultiPlayQuestExperience *a0);
+void func_ov026_020df464(CMultiPlayQuestExperience *a0);
+void func_ov026_020df85c(CMultiPlayQuestExperience *a0, s32 a1);

@@ -35,7 +35,7 @@ s32 UnkStruct_021256d0::func_ov002_02115438(s32 a1) {
     s32 b;
     s32 c;
     UnkStruct_020422a4 *g;
-    UnkStruct_0200e470 *p = &mUnk_56b8[a1];
+    CActorDataManage *p = &mUnk_56b8[a1];
 
     if (p->func_ov002_02115438_inline()) {
         return 0;
@@ -100,7 +100,7 @@ s32 UnkStruct_021256d0::func_ov002_02115438(s32 a1) {
     }
 
     struct Unk0200e61cZ *e = mUnk_5798[a1];
-    UnkStruct_020f97d4 *f = (UnkStruct_020f97d4 *) func_v13(a1)->mUnk_00[1];
+    CFieldPokemon *f = (CFieldPokemon *) func_v13(a1)->mUnk_00[1];
 
     f->func_02010668(e, 0);
     f->func_v6();
@@ -217,7 +217,7 @@ s32 func_ov002_02115970(s32 a0) {
     return v3;
 }
 
-UnkStruct_02115a64::UnkStruct_02115a64() {
+CCommuWaitingRoomState::CCommuWaitingRoomState() {
     mUnk_04 = (struct Unkov002_02115a64B *) &mUnk_08;
     mUnk_88 = 0;
     mUnk_8c = 0;
@@ -225,7 +225,7 @@ UnkStruct_02115a64::UnkStruct_02115a64() {
     mUnk_94 = -2;
 }
 
-void UnkStruct_02115a64::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
+void CCommuWaitingRoomState::func_v1(CFieldContext *a1, s32 a2) {
     s32 v1;
     UnkStruct_020422a4 *v2;
 
@@ -296,24 +296,24 @@ s32 func_ov002_02115b1c(void *a0, void *a1x, void *a2) {
     s32 *v4;
 
     v1 = ((UnkStruct_020422a4 *) a2)->vfunc_74();
-    if (func_ov002_02116170((UnkStruct_02115a64 *) a0, (UnkStruct_020422a4 *) a2)) {
+    if (func_ov002_02116170((CCommuWaitingRoomState *) a0, (UnkStruct_020422a4 *) a2)) {
         return 1;
     }
     v5 = 0xffefcfff;
     a1->mUnk_1f64 = v5;
     v3 = &data_020b4da4;
-    v2 = ((UnkStruct_020d3fe4 *) a1)->func_v11(v5 >> 0x15);
-    a1->mUnk_c4 = (s32) ((UnkStruct_020d3fe4 *) a1)->func_v11(-1);
+    v2 = ((CFieldContext *) a1)->func_v11(v5 >> 0x15);
+    a1->mUnk_c4 = (s32) ((CFieldContext *) a1)->func_v11(-1);
     v4 = &data_020b98c8;
     a1->mUnk_e4 = 0;
     if (!*v4) {
-        if (((UnkStruct_02115a64 *) a0)->mUnk_04) {
-            ((UnkVirtuals *) ((UnkStruct_02115a64 *) a0)->mUnk_04)->func_v9(a1);
+        if (((CCommuWaitingRoomState *) a0)->mUnk_04) {
+            ((UnkVirtuals *) ((CCommuWaitingRoomState *) a0)->mUnk_04)->func_v9(a1);
         }
     } else {
         func_ov002_021005e0(v2);
         if (v1) {
-            ((UnkStruct_02115a64 *) a0)->mUnk_98 = 3;
+            ((CCommuWaitingRoomState *) a0)->mUnk_98 = 3;
             func_0201cccc(v3, (struct Unk02026704Y *) 0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
             return 0;
         }
@@ -322,8 +322,8 @@ s32 func_ov002_02115b1c(void *a0, void *a1x, void *a2) {
         if (func_ov002_0211635c((s32) a0, (struct Unkov002_02115b1c_3 *) a1)) {
             if (!a1->mUnk_57c8) {
                 a1->mUnk_57c8 = 1;
-                ((UnkStruct_02115a64 *) a0)->mUnk_98 = 1;
-                ((UnkStruct_02115a64 *) a0)->mUnk_9c = ((UnkStruct_020422a4 *) a2)->vfunc_44();
+                ((CCommuWaitingRoomState *) a0)->mUnk_98 = 1;
+                ((CCommuWaitingRoomState *) a0)->mUnk_9c = ((UnkStruct_020422a4 *) a2)->vfunc_44();
                 *v4 = 1;
                 func_0201cccc(v3, (struct Unk02026704Y *) 0x1000112, 9, 0, 1, 1, 1, 1, 0);
             }
@@ -334,7 +334,7 @@ s32 func_ov002_02115b1c(void *a0, void *a1x, void *a2) {
     if (!func_ov002_02115b1c_inline((Vec3 *) v2->func_v11())) {
         return 0;
     }
-    func_ov002_02116240((UnkStruct_02115a64 *) a0, 0x2d);
+    func_ov002_02116240((CCommuWaitingRoomState *) a0, 0x2d);
     return 1;
 }
 
@@ -377,7 +377,7 @@ struct Unk020b974c_4 {
 };
 
 // non-matching: regs: 2 words differ (first +0x40)
-s32 func_ov002_02115d40(UnkStruct_02115a64 *a0, void *a1, UnkStruct_020422a4 *a2) {
+s32 func_ov002_02115d40(CCommuWaitingRoomState *a0, void *a1, UnkStruct_020422a4 *a2) {
     s32 v1;
     void *v2;
     s32 v3;
@@ -406,7 +406,7 @@ s32 func_ov002_02115d40(UnkStruct_02115a64 *a0, void *a1, UnkStruct_020422a4 *a2
     return 0;
 }
 
-s32 func_ov002_02115e64(UnkStruct_02115a64 *a0, UnkStruct_020d3fe4 *a1, UnkStruct_020422a4 *a2) {
+s32 func_ov002_02115e64(CCommuWaitingRoomState *a0, CFieldContext *a1, UnkStruct_020422a4 *a2) {
     s32 v1;
     s32 *v2;
 
@@ -435,7 +435,7 @@ struct Unkov002_02115f34Y {
     /* 1180 */ s32 mUnk_1180[1];
 };
 
-s32 func_ov002_02115f34(UnkStruct_02115a64 *a0, void *a1, struct Unk01ff8050B **a2) {
+s32 func_ov002_02115f34(CCommuWaitingRoomState *a0, void *a1, struct Unk01ff8050B **a2) {
     s32 v1;
 
     for (v1 = 1; v1 < 4; v1++) {
@@ -451,7 +451,7 @@ s32 func_ov002_02115f34(UnkStruct_02115a64 *a0, void *a1, struct Unk01ff8050B **
     return 1;
 }
 
-s32 func_ov002_02115fa8(UnkStruct_02115a64 *a0, struct Unkov002_02115fa8Z **a1) {
+s32 func_ov002_02115fa8(CCommuWaitingRoomState *a0, struct Unkov002_02115fa8Z **a1) {
     func_ov002_021005e0((void *) (*a1)->mUnk_2c(a1, -1));
     if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) != 0) {
         return 0;
@@ -461,7 +461,7 @@ s32 func_ov002_02115fa8(UnkStruct_02115a64 *a0, struct Unkov002_02115fa8Z **a1) 
     return 1;
 }
 
-s32 func_ov002_02115ffc(UnkStruct_02115a64 *a0, struct Unkov002_02115ffc *a1, UnkStruct_020422a4 *a2) {
+s32 func_ov002_02115ffc(CCommuWaitingRoomState *a0, struct Unkov002_02115ffc *a1, UnkStruct_020422a4 *a2) {
     struct Unk02022610 *v1;
     s32 v2;
 

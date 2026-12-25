@@ -17,9 +17,9 @@ struct Unk0205b08c;
 struct Unk0205b1f8;
 struct Unk020a1e78;
 struct Unk020bd31c;
-class UnkStruct_020dcb58;
-class UnkStruct_020e5298;
-class UnkStruct_020e71e0;
+class CCapturePlayer;
+class CCaptureStylerLine;
+class CCaptureCircle;
 struct Unkov003_020de69c;
 struct Unkov003_020e0990;
 struct Unkov003_020e0a44;
@@ -60,7 +60,7 @@ struct Unkov003_020dcc80 {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_020dcb58 : public UnkStruct_020dcc70 {
+class CCapturePlayer : public CCapturePlayerData {
 public:
     void func_ov003_020de234();
     void func_ov003_020de400();
@@ -78,7 +78,7 @@ public:
     s32 func_ov003_020e1af8(void *a1, s32 a2);
     s32 func_ov003_020e1c74();
     void func_ov003_020e20c0(void *a1, s32 a2, s32 a3, s32 a4, u8 a5);
-    void func_ov003_020e21c8(struct Unk020031ac *a1, UnkStruct_020e71e0 *a2, s32 a3, u16 a4, s32 a5, u8 a6);
+    void func_ov003_020e21c8(struct Unk020031ac *a1, CCaptureCircle *a2, s32 a3, u16 a4, s32 a5, u8 a6);
     void func_ov003_020e22d4();
     s32 func_ov003_020e2380();
     s32 func_ov003_020e29a8(s32 a1, s32 a2);
@@ -95,8 +95,8 @@ public:
     s32 func_ov003_020e93ac(s32 a1);
     s32 func_ov003_020e9718();
     void func_ov003_020e9740();
-    UnkStruct_020dcb58();
-    virtual ~UnkStruct_020dcb58();
+    CCapturePlayer();
+    virtual ~CCapturePlayer();
     virtual void func_v10(s32 a1);
     virtual void func_v11(s32 a1);
     virtual void func_v12(s32 a1, s32 a2);
@@ -149,18 +149,18 @@ public:
     /* 015c */ u8 pad_15c[0x1];
     /* 015d */ u8 mUnk_15d;
     /* 015e */ u8 pad_15e[0x2];
-    /* 0160 */ UnkStruct_020dcb58 *mUnk_160;
+    /* 0160 */ CCapturePlayer *mUnk_160;
     /* 0164 */ Unkov003_020dcc80 mUnk_164;
     /* 016c */ u8 mUnk_16c;
     /* 016d */ u8 pad_16d[0x3];
-    /* 0170 */ UnkStruct_020e5298 mUnk_170;
-    /* 01d4 */ UnkStruct_020e71e0 mUnk_1d4;
+    /* 0170 */ CCaptureStylerLine mUnk_170;
+    /* 01d4 */ CCaptureCircle mUnk_1d4;
     /* 0210 */ UnkStruct_ov003_020dcc84 mUnk_210;
     /* 023c */ u8 mUnk_23c;
     /* 023d */ u8 mUnk_23d;
     /* 023e */ u8 mUnk_23e;
     /* 023f */ u8 mUnk_23f;
-    /* 0240 */ UnkStruct_ov003_020dccac mUnk_240[20];
+    /* 0240 */ CCaptureLineParticle mUnk_240[20];
     /* 2720 */ u8 mUnk_2720;
     /* 2721 */ u8 pad_2721[0x3];
     /* 2724 */ s32 mUnk_2724;
@@ -174,13 +174,13 @@ public:
     /* 33b0 */ struct Unkov003_020da888 *mUnk_33b0;
     /* 33b4 */ struct Unk02010668 *mUnk_33b4;
     /* 33b8 */ u8 pad_33b8[0x4];
-    /* 33bc */ UnkStruct_020103f4 mUnk_33bc;
-    /* 3590 */ UnkStruct_020103f4 mUnk_3590;
-    /* 3764 */ UnkStruct_020103f4 mUnk_3764;
-    /* 3938 */ UnkStruct_020103f4 mUnk_3938;
-    /* 3b0c */ UnkStruct_020103f4 mUnk_3b0c;
-    /* 3ce0 */ UnkStruct_020103f4 mUnk_3ce0;
-    /* 3eb4 */ UnkStruct_020103f4 mUnk_3eb4;
+    /* 33bc */ CActor mUnk_33bc;
+    /* 3590 */ CActor mUnk_3590;
+    /* 3764 */ CActor mUnk_3764;
+    /* 3938 */ CActor mUnk_3938;
+    /* 3b0c */ CActor mUnk_3b0c;
+    /* 3ce0 */ CActor mUnk_3ce0;
+    /* 3eb4 */ CActor mUnk_3eb4;
     /* 4088 */ UnkStruct_020dce30 mUnk_4088;
     /* 428c */ UnkStruct_020dce30 mUnk_428c;
     /* 4490 */ UnkStruct_020dcfc4 mUnk_4490;
@@ -194,10 +194,10 @@ public:
     /* 44c8 */ UnkStruct_ov003_0211aa30 *mUnk_44c8;
 };
 
-class UnkStruct_0211d910 : public UnkStruct_020dcb58 {
+class CSkyCapturePlayer : public CCapturePlayer {
 public:
-    UnkStruct_0211d910() {}
-    virtual ~UnkStruct_0211d910();
+    CSkyCapturePlayer() {}
+    virtual ~CSkyCapturePlayer();
     virtual void func_v10(s32 a1);
     virtual s32 func_v13(s32 a1, s32 a2);
     virtual s32 func_v15();

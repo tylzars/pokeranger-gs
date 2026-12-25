@@ -50,9 +50,9 @@ struct Unk020106e8 {
     /* 1e4 */ struct Unk0207178c mUnk_1e4;
 };
 
-class UnkStruct_0211d48c : public UnkStruct_020a29a4 {
+class UnkStruct_0211d48c : public CDrawable {
 public:
-    UnkStruct_0211d48c(UnkStruct_020103f4 *a1) : mUnk_0c((struct Unkov003_0210f664B *) a1) {}
+    UnkStruct_0211d48c(CActor *a1) : mUnk_0c((struct Unkov003_0210f664B *) a1) {}
     virtual ~UnkStruct_0211d48c() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
@@ -64,7 +64,7 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
-class UnkStruct_0211d4c0 : public UnkStruct_020103f4 {
+class UnkStruct_0211d4c0 : public CActor {
 public:
     UnkStruct_0211d4c0() : mUnk_1e0(0), mUnk_1f0(0), mUnk_1f4(this) {}
     virtual ~UnkStruct_0211d4c0();
@@ -79,7 +79,7 @@ public:
     /* 214 */ u8 pad_214[0x4];
 };
 
-class UnkStruct_0211d544 : public UnkStruct_02012764 {
+class UnkStruct_0211d544 : public CActorManage {
 public:
     UnkStruct_0211d544() : mUnk_14(-1) {}
     virtual ~UnkStruct_0211d544();

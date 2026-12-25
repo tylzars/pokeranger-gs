@@ -14,7 +14,7 @@ struct Unkov025_020d1bf4;
 struct Unkov025_020d1bf4B;
 struct Unk020031ac;
 
-class UnkStruct_ov025_020d2a84 : public UnkStruct_020103f4 {
+class UnkStruct_ov025_020d2a84 : public CActor {
 public:
     UnkStruct_ov025_020d2a84() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0) {}
     virtual ~UnkStruct_ov025_020d2a84() {}
@@ -93,8 +93,8 @@ struct Unkov025_020d25f8 {
     Unkov025_020d25f8();
     ~Unkov025_020d25f8();
 
-    /* 000 */ UnkStruct_02021698 mUnk_00;
-    /* 018 */ UnkStruct_02021698 mUnk_18;
+    /* 000 */ CScriptData mUnk_00;
+    /* 018 */ CScriptData mUnk_18;
     /* 030 */ struct Unk02065940 mUnk_30;
     /* 054 */ u8 mUnk_54[0x200];
     /* 254 */ s32 mUnk_254;

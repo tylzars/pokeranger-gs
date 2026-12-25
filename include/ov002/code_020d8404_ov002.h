@@ -41,15 +41,15 @@ struct Unkov002_020d8794 {
 struct Unk020a1e78_40;
 extern struct Unk020a1e78_40 data_ov002_02121764;
 
-class UnkStruct_02121764 : public UnkStruct_02012764 {
+class CFieldPartyManage : public CActorManage {
 public:
-    UnkStruct_02121764() {}
-    virtual ~UnkStruct_02121764();
+    CFieldPartyManage() {}
+    virtual ~CFieldPartyManage();
 
     /* 14 */ u8 pad_14[0x18];
 };
 
-class UnkStruct_021217b4 : public UnkStruct_02012764 {
+class UnkStruct_021217b4 : public CActorManage {
 public:
     UnkStruct_021217b4() {}
     virtual ~UnkStruct_021217b4();
@@ -69,12 +69,12 @@ struct Unkov002_020df420B {
     /* 8 */ u8 pad_08[0xc];
 };
 
-class UnkStruct_ov002_020df740 : public UnkStruct_02120e4c {
+class UnkStruct_ov002_020df740 : public CFieldState {
 public:
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
     void func_v0(struct Unkov002_020dfaa8Y *a1);
 
     /* 004 */ s32 mUnk_04;
@@ -160,7 +160,7 @@ void func_ov002_020d85e8(struct Unkov002_020d85e8Z *a0, s32 a1);
 void func_ov002_020d8744(struct Unkov002_020d8744Z *a0);
 void func_ov002_020d8794(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020d87d4(struct Unkov002_020d87d4X_2 *a0);
-void func_ov002_020d8bd0(UnkStruct_020d3fe4 *a0);
+void func_ov002_020d8bd0(CFieldContext *a0);
 void func_ov002_020d8830(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020d8870(struct Unkov002_020d8870X_2 *a0);
 s32 func_ov002_020d8a9c(struct Unkov002_020d8a9cZ *a0, struct Unkov002_020d8a9cY *a1, s32 a2, s32 a3, s32 a4);

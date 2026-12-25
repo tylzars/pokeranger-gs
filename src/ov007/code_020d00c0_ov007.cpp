@@ -38,16 +38,16 @@ u8 data_ov007_020d24fc[16] = "LoadResource";
 u8 data_ov007_020d254c[20] = {0x53, 0x69, 0x67, 0x6e, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e,
                               0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0};
 
-UnkStruct_ov007_020d00c0::UnkStruct_ov007_020d00c0() {
+CSignScene::CSignScene() {
     UnkStruct_020b617c *a = &data_020b617c;
     a->func_02021d7c();
     a->func_02021d6c(0x1fc);
     a->func_02021d6c(0xe5);
 }
 
-UnkStruct_ov007_020d00c0::~UnkStruct_ov007_020d00c0() {}
+CSignScene::~CSignScene() {}
 
-void UnkStruct_ov007_020d00c0::func_v9() {
+void CSignScene::func_v9() {
     u8 b32[32];
     struct Unk02009e6c b4;
 
@@ -116,7 +116,7 @@ void UnkStruct_ov007_020d00c0::func_v9() {
     func_02009e60(b32);
 }
 
-void UnkStruct_ov007_020d00c0::func_ov007_020d053c() {
+void CSignScene::func_ov007_020d053c() {
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov007_020d254c, 0xde, data_ov007_020d24fc);
     mUnk_10.func_0201fad4(0x230f, 0x2310);
     mUnk_58f4 = 0;

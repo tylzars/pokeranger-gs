@@ -22,13 +22,13 @@
 #include "main/code_02022580.h"
 #include "main/code_0205c43c.h"
 
-void UnkStruct_ov017_020d00c0::func_v12() {
+void CPlayerStatusScene::func_v12() {
     func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_14);
     func_02009094(&data_020aa770);
     func_0205f410(&data_020bd444);
 }
 
-s32 func_ov017_020d14f0(UnkStruct_ov017_020d00c0 *a0) {
+s32 func_ov017_020d14f0(CPlayerStatusScene *a0) {
     UnkStruct_020b617c *v1;
     s32 v2;
     s32 v3;
@@ -103,13 +103,13 @@ s32 func_ov017_020d14f0(UnkStruct_ov017_020d00c0 *a0) {
     return -2;
 }
 
-void UnkStruct_ov017_020d00c0::func_v3() {
+void CPlayerStatusScene::func_v3() {
     func_020182e8((u8 *) &mUnk_14);
 }
 
-void UnkStruct_ov017_020d00c0::func_v5() {}
+void CPlayerStatusScene::func_v5() {}
 
-void UnkStruct_ov017_020d00c0::func_v7(s32 a1) {
+void CPlayerStatusScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) &mUnk_14);
 }
 
@@ -118,7 +118,7 @@ void func_ov017_020d17c8(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6,
     func_0201b5a8((struct Unk0201b5a8 *) (a0 + 0x239c));
 }
 
-void UnkStruct_ov017_020d00c0::func_ov017_020d181c() {
+void CPlayerStatusScene::func_ov017_020d181c() {
     s32 v1;
 
     data_020b617c.func_0202208c(0xf1);
@@ -128,7 +128,7 @@ void UnkStruct_ov017_020d00c0::func_ov017_020d181c() {
     mUnk_23bc = 1;
 }
 
-void func_ov017_020d1898(UnkStruct_ov017_020d00c0 *a0) {
+void func_ov017_020d1898(CPlayerStatusScene *a0) {
     struct Unk02009064 *v1;
     s32 v2;
     s32 v3;
@@ -171,7 +171,7 @@ void func_ov017_020d1898(UnkStruct_ov017_020d00c0 *a0) {
     a0->mUnk_10 = 0;
 }
 
-void UnkStruct_ov017_020d00c0::func_ov017_020d1ab8() {
+void CPlayerStatusScene::func_ov017_020d1ab8() {
     s32 v1;
 
     data_020b617c.func_0202208c(0xf1);

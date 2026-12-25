@@ -191,7 +191,7 @@ void func_02044650(struct Unk0204856c *a0, s8 *a1) {
     func_0208cf44((void *) (data_020b97fc), (const void *) a1);
 }
 
-UserGameInfo *UnkStruct_02042108::func_v22(s32 a1) {
+UserGameInfo *CCommuDataManager::func_v22(s32 a1) {
     return &data_020b7ccc[a1].mGameInfo.mUserGameInfo;
 }
 
@@ -504,85 +504,85 @@ s32 func_020449d8(UnkStruct_020422a4 *a0) {
     return v1;
 }
 
-s32 UnkStruct_02044d90::func_v12() {
+s32 CCommuConnectBase::func_v12() {
     return 0;
 }
 
-s32 UnkStruct_02044d90::func_v16() {
+s32 CCommuConnectBase::func_v16() {
     return 0;
 }
 
-s32 UnkStruct_02044d90::func_v15() {
+s32 CCommuConnectBase::func_v15() {
     return mUnk_08;
 }
 
-s32 UnkStruct_02044d90::func_v14() {
+s32 CCommuConnectBase::func_v14() {
     return mUnk_06;
 }
 
-s32 UnkStruct_02044d90::func_v13() {
+s32 CCommuConnectBase::func_v13() {
     return 0;
 }
 
-void UnkStruct_02044d90::func_v11() {}
+void CCommuConnectBase::func_v11() {}
 
-void UnkStruct_02044d90::func_v9() {}
+void CCommuConnectBase::func_v9() {}
 
-s32 UnkStruct_02044d90::func_v7(s32 a1) {
+s32 CCommuConnectBase::func_v7(s32 a1) {
     return 0;
 }
 
-s32 UnkStruct_02044d90::func_v8(u8 *a1) {
+s32 CCommuConnectBase::func_v8(u8 *a1) {
     return 0;
 }
 
-void UnkStruct_02044d90::func_v4() {}
+void CCommuConnectBase::func_v4() {}
 
-s32 UnkStruct_02042108::func_v34() {
+s32 CCommuDataManager::func_v34() {
     return 0;
 }
 
-s32 UnkStruct_02042108::func_v33() {
+s32 CCommuDataManager::func_v33() {
     return 0;
 }
 
-void UnkStruct_02042108::func_v28() {
+void CCommuDataManager::func_v28() {
     mUnk_1d0 = 1 - mUnk_1d0;
 }
 
-void UnkStruct_02042108::func_v27(s32 a1) {
+void CCommuDataManager::func_v27(s32 a1) {
     mUnk_1d0 = a1;
 }
 
-s32 UnkStruct_02042108::func_v26() {
+s32 CCommuDataManager::func_v26() {
     return mUnk_1d0;
 }
 
-void UnkStruct_02042108::func_v25() {
+void CCommuDataManager::func_v25() {
     mUnk_1cc = 1 - mUnk_1cc;
 }
 
-void UnkStruct_02042108::func_v24(s32 a1) {
+void CCommuDataManager::func_v24(s32 a1) {
     mUnk_1cc = a1;
 }
 
-s32 UnkStruct_02042108::func_v23() {
+s32 CCommuDataManager::func_v23() {
     return mUnk_1cc;
 }
 
-void UnkStruct_02042108::func_v6() {}
+void CCommuDataManager::func_v6() {}
 
-s32 UnkStruct_02042108::func_v10() {
+s32 CCommuDataManager::func_v10() {
     return data_020b7cc0.mUnk_04;
 }
 
-void UnkStruct_02042108::func_v21() {}
+void CCommuDataManager::func_v21() {}
 
-void UnkStruct_02042108::func_v20() {}
+void CCommuDataManager::func_v20() {}
 
-UnkStruct_02044be0::UnkStruct_02044be0() : mUnk_04(0), mUnk_2d8(0), mUnk_2dc(0), mUnk_540(1), mUnk_544(1) {}
+CCommuMenu::CCommuMenu() : mUnk_04(0), mUnk_2d8(0), mUnk_2dc(0), mUnk_540(1), mUnk_544(1) {}
 
-UnkStruct_02044be0::~UnkStruct_02044be0() {}
+CCommuMenu::~CCommuMenu() {}
 
 struct Unk02044c24Z {
     /* 00 */ s32 pad_00[8];
@@ -608,7 +608,7 @@ struct Unk02044c24W {
     /* 0c */ u8 mUnk_0c;
 };
 
-s32 UnkStruct_02044be0::func_v2() {
+s32 CCommuMenu::func_v2() {
     struct Unk02044c24Y *a0 = (struct Unk02044c24Y *) this;
     UnkStruct_020aa0f4 *v1;
     s32 v2;
@@ -663,13 +663,13 @@ s32 UnkStruct_02044be0::func_v2() {
     return -2;
 }
 
-UnkStruct_02044d90::UnkStruct_02044d90() {
+CCommuConnectBase::CCommuConnectBase() {
     data_020b99f0 = 0;
 }
 
-UnkStruct_02044d90::~UnkStruct_02044d90() {}
+CCommuConnectBase::~CCommuConnectBase() {}
 
-void UnkStruct_02044d90::func_v5() {
+void CCommuConnectBase::func_v5() {
     func_v4();
 }
 
@@ -685,7 +685,7 @@ s32 func_02044e28(UnkStruct_020422a4 *a0) {
     return v1;
 }
 
-void UnkStruct_02044d90::func_v3() {
+void CCommuConnectBase::func_v3() {
     u8 b0[84];
 
     OS_GetOwnerInfo((OSOwnerInfo *) b0);
@@ -693,7 +693,7 @@ void UnkStruct_02044d90::func_v3() {
     func_0204b440((s32(*)(...)) func_02044efc);
 }
 
-s32 UnkStruct_02044d90::func_v18(s32 a1) {
+s32 CCommuConnectBase::func_v18(s32 a1) {
     return (func_v17() & (1 << a1)) ? 1 : 0;
 }
 
@@ -720,8 +720,8 @@ s32 func_02044f00(void) {
     return 0;
 }
 
-s32 UnkStruct_02044d90::func_v10() {
+s32 CCommuConnectBase::func_v10() {
     return 0;
 }
 
-void UnkStruct_02044d90::func_v6() {}
+void CCommuConnectBase::func_v6() {}

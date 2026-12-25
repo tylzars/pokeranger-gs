@@ -578,10 +578,10 @@ s32 func_0204785c(struct Unk0204785c *a0) {
     return i < 4;
 }
 
-UnkStruct_020478e0::UnkStruct_020478e0() {
+CCommuWirelessScene::CCommuWirelessScene() {
     data_020b99f8 = (UnkStruct_020422a4 *) &mUnk_8b0;
     data_020b99f8->mUnk_1d4 = &data_020bcf34;
     mUnk_8ac = 0;
 }
 
-UnkStruct_020478e0::~UnkStruct_020478e0() {}
+CCommuWirelessScene::~CCommuWirelessScene() {}

@@ -20,7 +20,7 @@ struct Unkov028_020db960 {
     ~Unkov028_020db960();
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk0200b300 mUnk_04;
+    /* 04 */ struct CG2DCell mUnk_04;
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
 };

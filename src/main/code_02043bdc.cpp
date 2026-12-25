@@ -13,11 +13,11 @@ s32 data_020a4c6c[13] = {0, 1, 3, 4, 6, 0xa, 0xb, 0xf, 0x12, 0x13, 0x14, 0x15, 0
 s32 data_020a4ca0[13] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc};
 s32 data_020b8770[4];
 
-s32 UnkStruct_02044d90::func_v17() {
+s32 CCommuConnectBase::func_v17() {
     return 0;
 }
 
-void UnkStruct_02042108::func_v30(s32 a1, s32 a2) {}
+void CCommuDataManager::func_v30(s32 a1, s32 a2) {}
 
 struct Unk020b87b0 {
     /* 00 */ u16 mUnk_00;
@@ -170,11 +170,11 @@ void func_02043f8c(void) {
     }
 }
 
-s32 UnkStruct_02042108::func_v18(s32 a1) {
+s32 CCommuDataManager::func_v18(s32 a1) {
     if (a1 == func_v29()) {
         return 1;
     }
-    return UnkStruct_02044d90::func_v18(a1);
+    return CCommuConnectBase::func_v18(a1);
 }
 
 void func_02043fe8(UnkStruct_020422a4 *a0) {

@@ -23,10 +23,10 @@ struct Unkov023_020d45d8Y;
 struct Unkov023_020d4d58B;
 struct Unkov023_020d4d58D;
 
-class UnkStruct_020d4068 : public UnkStruct_02012764 {
+class CWaterShotObjectManage : public CActorManage {
 public:
-    UnkStruct_020d4068();
-    virtual ~UnkStruct_020d4068();
+    CWaterShotObjectManage();
+    virtual ~CWaterShotObjectManage();
 
     /* 014 */ u8 pad_14[0x4];
     /* 018 */ u8 mUnk_18[0x160];
@@ -87,16 +87,16 @@ struct Unkov023_020d4d58B {
     /* 148 */ struct Unkov023_020d4d58D mUnk_148;
 };
 
-class UnkStruct_020d4660 : public UnkStruct_020507c0 {
+class CWaterShotObject : public CActorEffect {
 public:
-    UnkStruct_020d4660();
+    CWaterShotObject();
     void func_ov023_020d4798();
     void func_ov023_020d48bc();
     void func_ov023_020d4968();
     void func_ov023_020d4a74();
     void func_ov023_020d4cd4();
     s32 func_ov023_020d4cf8();
-    virtual ~UnkStruct_020d4660();
+    virtual ~CWaterShotObject();
     virtual void func_v2(s32 a1);
 
     /* 26c */ s32 mUnk_26c;

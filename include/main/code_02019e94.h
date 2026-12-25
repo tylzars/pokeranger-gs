@@ -23,8 +23,8 @@ struct Unk0201a940B;
 struct Unk0201a990;
 struct Unk0201ad20;
 struct Unk0201b5a8;
-class UnkStruct_0201a78c;
-class UnkStruct_0201aa50;
+class CMenuButton;
+class CMenuLabel;
 
 struct Unk0201a574 {
     /* 00 */ u8 pad_00[0x38];

@@ -389,9 +389,9 @@ struct Unkov003_020edb9cC {
     /* 148 */ struct Unkov003_020edb9cJ mUnk_148;
 };
 
-class UnkStruct_020f4954 : public UnkStruct_0211bd50 {
+class CCapturePokemonNormalState : public CCapturePokemonState {
 public:
-    UnkStruct_020f4954();
+    CCapturePokemonNormalState();
     virtual void func_v0();
     virtual void func_v1(s32 a1, struct Unkov003_020f49f0Z **a2);
 

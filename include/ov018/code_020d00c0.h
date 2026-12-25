@@ -7,10 +7,10 @@
 class UnkStruct_020aa770;
 class UnkStruct_020b617c;
 
-class UnkStruct_ov018_020d00c0 : public UnkStruct_020a2738 {
+class CStylerCustomScene : public CScene {
 public:
-    UnkStruct_ov018_020d00c0();
-    virtual ~UnkStruct_ov018_020d00c0();
+    CStylerCustomScene();
+    virtual ~CStylerCustomScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();

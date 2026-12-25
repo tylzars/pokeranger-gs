@@ -8,10 +8,10 @@ struct Unk0202ef24V;
 struct Unk0209bdb8;
 struct Unk020268d4;
 
-class UnkStruct_0203d4c0 : public UnkStruct_0202ee94 {
+class CEnvEffectEmitterMap : public CEnvEffectEmitterBase {
 public:
-    UnkStruct_0203d4c0();
-    virtual ~UnkStruct_0203d4c0();
+    CEnvEffectEmitterMap();
+    virtual ~CEnvEffectEmitterMap();
     virtual s32 func_v2();
     virtual s32 func_v3();
     virtual void func_v4(struct Unk0202ef24V *a1);

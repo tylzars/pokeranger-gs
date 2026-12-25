@@ -34,13 +34,13 @@ void func_ov003_020f9aec(UnkStruct_020f9344 *a0, UnkStruct_ov003_0211aa30 *a1) {
     struct Unkov003_020d1d38W *h;
     const char *d;
     const char *e;
-    UnkStruct_020064ac *a;
+    CBGText *a;
     char f[128];
 
     data_020aa770.func_0200910c(0x1000000);
     data_020aa770.func_0200910c(0x100010c);
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xf, 0x1000117);
-    a = new UnkStruct_020064ac;
+    a = new CBGText;
     func_02006544(a, 2, 1, 3);
     a->func_v2(1);
     func_02006818(a, 0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
@@ -122,16 +122,16 @@ void func_ov003_020f9aec(UnkStruct_020f9344 *a0, UnkStruct_ov003_0211aa30 *a1) {
     delete a;
 }
 
-static inline UnkStruct_020103f4 *func_ov003_020f9fd4_inline(UnkStruct_020f9344 *a0, u32 a1) {
+static inline CActor *func_ov003_020f9fd4_inline(UnkStruct_020f9344 *a0, u32 a1) {
     return a0->func_02012dd0(a1);
 }
 
-static inline void func_ov003_020f9fd4_inline2(UnkStruct_020103f4 *a0, s32 a1) {
+static inline void func_ov003_020f9fd4_inline2(CActor *a0, s32 a1) {
     a0->mUnk_148.mUnk_18 = a1;
     a0->mUnk_148.mUnk_1c = a1;
 }
 
-static inline s32 func_ov003_020f9fd4_inline3(UnkStruct_020103f4 *a0) {
+static inline s32 func_ov003_020f9fd4_inline3(CActor *a0) {
     return a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08;
 }
 
@@ -142,9 +142,9 @@ void func_ov003_020f9fd4(UnkStruct_020f9344 *a0, struct Unkov003_020f93e4Y *a1) 
     s32 d;
 
     func_0200e4f0((struct Unk0200e724Z *) &a0->mUnk_28, 8);
-    a0->UnkStruct_02012764::func_v3(20);
+    a0->CActorManage::func_v3(20);
     for (s32 i = 0; i < 20; i++) {
-        func_02012934((struct Unk02012934B *) (UnkStruct_0211d438 *) &(UnkStruct_02012764 &) *a0, NULL, 1);
+        func_02012934((struct Unk02012934B *) (UnkStruct_0211d438 *) &(CActorManage &) *a0, NULL, 1);
     }
     b = func_0200e724((struct Unk0200e724Z *) &a0->mUnk_28, 0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_02010668(func_ov003_020f9fd4_inline(a0, 0), b, 0);
@@ -182,7 +182,7 @@ void func_ov003_020f9fd4(UnkStruct_020f9344 *a0, struct Unkov003_020f93e4Y *a1) 
             struct Unkov003_020f0fa4Z *e = (struct Unkov003_020f0fa4Z *) func_02012dd0((struct Unk02012dd0Z *) c, i);
             struct Unkov003_020f752cZ *f = e->mUnk_248;
             struct Unkov003_020f0fa4ZB *g = e->mUnk_24c;
-            UnkStruct_020103f4 *k;
+            CActor *k;
             s32 h;
 
             b2 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc,
@@ -245,7 +245,7 @@ void UnkStruct_020f9344::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     }
 }
 
-s32 UnkStruct_0211c1f8::func_v5() {
+s32 CCaptureState::func_v5() {
     return 1;
 }
 

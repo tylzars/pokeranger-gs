@@ -13,7 +13,7 @@
 
 extern u8 data_020a29a4[];
 
-UnkStruct_020d4d58::UnkStruct_020d4d58() {}
+CWaterLaser::CWaterLaser() {}
 
 struct Unkov023_020d5680B {
     /* 00 */ struct Unkov023_020d5680C *mUnk_00;
@@ -1013,4 +1013,4 @@ void func_ov023_020d58a8(struct Unkov023_020d58a8 *a0) {
     ((UnkVirtuals *) v13)->func_v8(v5 + v3, v7, v2);
 }
 
-UnkStruct_020d4d58::~UnkStruct_020d4d58() {}
+CWaterLaser::~CWaterLaser() {}

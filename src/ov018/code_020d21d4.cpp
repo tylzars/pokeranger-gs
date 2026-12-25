@@ -6,7 +6,7 @@
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
 
-void UnkStruct_ov018_020d00c0::func_ov018_020d21d4() {
+void CStylerCustomScene::func_ov018_020d21d4() {
     UnkStruct_020aa0f4 *v1 = &data_020aa0f4;
     struct Unk02001d9c *v2 = data_020aa19c.func_02001d9c();
     s32 v3;

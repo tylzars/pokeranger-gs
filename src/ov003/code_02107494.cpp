@@ -93,7 +93,7 @@ struct Unkov003_02107494W_2 *func_ov003_02107494(s32 a0, struct Unkov003_0210749
         sp8.mUnk_06 = v6;
         sp8.mUnk_08 = 0;
         v7 = (struct Unkov003_02107494U *) new UnkStruct_0211d980;
-        v8 = (struct Unkov003_02107494U *) new UnkStruct_020f4954;
+        v8 = (struct Unkov003_02107494U *) new CCapturePokemonNormalState;
         func_ov003_020f3968((s32) v2, (s32) v4, (s32) v3, (struct Unkov003_020f3968Z *) &sp8, (FN **) v8, (s32) v7);
         ((UnkVirtuals *) v7)->func_v10(v5->mUnk_08);
         v9 = (struct Unkov003_02107494W_2 *) func_02012e2c((struct Unk020c15a8_4 *) a1->mUnk_e58,
@@ -197,7 +197,7 @@ void UnkStruct_02107494::func_ov003_021075b4() {
     mUnk_2c.func_v6();
 }
 
-void UnkStruct_021159bc::func_v6() {
+void CSkyObjMessage::func_v6() {
     (*(s32 *) ((u8 *) this + 0x224)) = (*(s32 *) ((u8 *) this + 0x224)) | 1;
 }
 
@@ -342,12 +342,12 @@ s32 func_ov003_02107998(struct Unkov003_02107998Y *a0) {
 
 void UnkStruct_021066e4::func_v5() {
     data_020aa770.func_020091b0(0x1000000);
-    UnkStruct_02012764::func_02012868();
+    CActorManage::func_02012868();
     func_ov003_02115c50((s32) &mUnk_2c);
 }
 
 void UnkStruct_021066e4::func_v3() {
-    UnkStruct_02012764::func_v3();
+    CActorManage::func_v3();
     mUnk_2c.func_v3();
 }
 

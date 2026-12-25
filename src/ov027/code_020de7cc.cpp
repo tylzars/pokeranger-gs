@@ -195,7 +195,7 @@ void func_ov027_020de7cc(struct Unkov027_020de7cc *a0) {
     func_ov027_020d1654();
 }
 
-void func_ov027_020deae8(UnkStruct_02061d18 *a0) {
+void func_ov027_020deae8(CMultiPlayMenuScene *a0) {
     func_02016704((struct Unk02016704 *) &a0->mUnk_10, 0, 5, 0, 0x1000115, -1, -1);
     func_02016704((struct Unk02016704 *) &a0->mUnk_10, 0, 6, 1, 0x1000115, -1, -1);
     func_02016704((struct Unk02016704 *) &a0->mUnk_10, 0, 7, 2, 0x1000115, -1, -1);

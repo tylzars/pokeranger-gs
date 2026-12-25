@@ -33,7 +33,7 @@ struct Unk020320b8 {
     /* 40 */ u8 pad_40[0x4c];
 };
 
-class UnkStruct_0203135c : public UnkStruct_0202902c {
+class UnkStruct_0203135c : public CEnvEffectBase {
 public:
     void func_02031c6c();
     UnkStruct_0203135c();

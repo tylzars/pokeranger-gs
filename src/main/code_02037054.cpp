@@ -16,7 +16,7 @@
 typedef s32 (*FN)(...);
 
 // non-matching: size: 40 bytes smaller (0x190 vs 0x1b8); 62 words differ (first +0x4)
-void UnkStruct_02036bb8::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CEnvEffMassEmitter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 a0 = (s32) this;
     s32 b1 = (s32) a1;
     s32 v1;
@@ -91,7 +91,7 @@ void UnkStruct_02036bb8::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v13)))(v13);
 }
 
-void UnkStruct_02036bb8::func_v19() {
+void CEnvEffMassEmitter::func_v19() {
     if ((u32) (func_v4() - 0xa2) > 2) {
         return;
     }
@@ -100,7 +100,7 @@ void UnkStruct_02036bb8::func_v19() {
     mUnk_14 = 1;
 }
 
-void UnkStruct_02036bb8::func_v20() {
+void CEnvEffMassEmitter::func_v20() {
     struct Unk020398bcC *v1;
     struct Unk02037244X *v3;
     s32 v2;
@@ -187,7 +187,7 @@ static inline u16 func_020374e8_inline(s32 a0) {
 }
 
 // non-matching: regs: 12 words differ, the angle v1 r4 vs r3 and the counter v3 r3 vs r4
-void UnkStruct_02036bb8::func_020374e8(struct Unk020374e8B *a1) {
+void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
     s32 v2;
     s32 v3;
     struct Unk02037244X *v4;
@@ -408,7 +408,7 @@ static inline void func_020379e0_inline(struct Unk020379e0Y *v3, Unk020379e0P p)
     v3->mUnk_0c = p.y >> 0xc;
 }
 
-void UnkStruct_02036bb8::func_v27(s32 a1) {
+void CEnvEffMassEmitter::func_v27(s32 a1) {
     struct Unk020379e0X *a0 = (struct Unk020379e0X *) this;
     struct Unk020379e0Y *v3;
     struct Unk020379e0Z *v5;
@@ -464,8 +464,8 @@ void UnkStruct_02036bb8::func_v27(s32 a1) {
     } while (v4 < a0->mUnk_3ec);
 }
 
-s32 UnkStruct_02036bb8::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    UnkStruct_0202902c::func_v2(a1, a2);
+s32 CEnvEffMassEmitter::func_v2(s32 a1, struct Unk020291bcB *a2) {
+    CEnvEffectBase::func_v2(a1, a2);
 }
 
 struct Unk02037b38B {
@@ -487,7 +487,7 @@ struct Unk02037b38 {
 };
 
 // non-matching: regs: 7 words differ
-void UnkStruct_02036bb8::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
+void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     struct Unk02037b38 *v3;
     struct Unk02037b38 *v1 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x24);
 

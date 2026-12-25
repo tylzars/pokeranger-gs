@@ -42,7 +42,7 @@ static inline BOOL func_ov003_02108580_inline(s32 a0) {
     return a0 == 5;
 }
 
-s32 func_ov003_02108580(UnkStruct_021082c8 *a0) {
+s32 func_ov003_02108580(CSkyMenuState *a0) {
     Unk02009064 *d;
     struct Unkov003_0210884cC *a;
     s32 b;
@@ -101,7 +101,7 @@ s32 func_ov003_02108580(UnkStruct_021082c8 *a0) {
     return 1;
 }
 
-void func_ov003_0210884c(UnkStruct_021082c8 *a0, struct Unkov003_0210884cB *a1) {
+void func_ov003_0210884c(CSkyMenuState *a0, struct Unkov003_0210884cB *a1) {
     u8 *a = (u8 *) &data_020b4da4;
     s32 b;
 
@@ -225,7 +225,7 @@ static inline s32 func_ov003_02108d38_inline() {
     return *(volatile s32 *) 0x4000000 & 0x300010;
 }
 
-void UnkStruct_021082c8::func_v5() {
+void CSkyMenuState::func_v5() {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     MI_StopDma(2);
     *(volatile s32 *) 0x400001c = 0;
@@ -239,7 +239,7 @@ void UnkStruct_021082c8::func_v5() {
     }
 }
 
-void UnkStruct_021082c8::func_v3() {
+void CSkyMenuState::func_v3() {
     if ((mUnk_08 & 2) == 0 || (mUnk_08 & 4) != 0) {
         return;
     }
@@ -969,7 +969,7 @@ static inline struct Unkov003_021166b8 *func_ov003_02108ee0_inline(struct Unkov0
 }
 
 // non-matching: regs, sched: ldrsh at +0x98 vs at +0x90, before the two ldr from data_020bd32c
-void UnkStruct_021082c8::func_ov003_02108ee0() {
+void CSkyMenuState::func_ov003_02108ee0() {
     struct Unkov003_0211618c *a = data_ov003_02123148->mUnk_2228;
 
     Unk020bd32c *d = &data_020bd32c;
@@ -1006,7 +1006,7 @@ static inline u16 func_ov003_02109000_inline2(u16 a0, u16 a1) {
 }
 
 // non-matching: regs: 25 words differ (first +0x24)
-s32 func_ov003_02109000(UnkStruct_021082c8 *a0) {
+s32 func_ov003_02109000(CSkyMenuState *a0) {
     s32 a = 0;
     struct Unk02001d9c *b = data_020aa19c.func_02001d9c();
 

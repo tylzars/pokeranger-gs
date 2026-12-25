@@ -11,7 +11,7 @@ struct Unkov028_020d2854;
 struct Unk01ff8050B;
 struct Unk020291bcB;
 struct Unk0207178c;
-class UnkStruct_020d2bf0;
+class N16CDemoColorFilter5CDrawE;
 struct Unkov028_020d233c;
 struct Unkov028_020d29d4Z;
 struct Unkov028_020d2c14;
@@ -21,10 +21,10 @@ struct Unkov028_020d3228;
 struct Unkov028_020d329c;
 struct Unkov028_020d3438Z;
 
-class UnkStruct_020d2bf0 : public UnkStruct_020a29a4 {
+class N16CDemoColorFilter5CDrawE : public CDrawable {
 public:
-    UnkStruct_020d2bf0();
-    virtual ~UnkStruct_020d2bf0() {}
+    N16CDemoColorFilter5CDrawE();
+    virtual ~N16CDemoColorFilter5CDrawE() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -40,7 +40,7 @@ struct Unkov028_020d2c14 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x10];
-    /* 18 */ UnkStruct_020d2bf0 mUnk_18[2];
+    /* 18 */ N16CDemoColorFilter5CDrawE mUnk_18[2];
 };
 
 struct Unkov028_020d3228 {

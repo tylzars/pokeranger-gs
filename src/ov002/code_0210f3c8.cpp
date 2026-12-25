@@ -35,7 +35,7 @@ struct Unkov002_0210f3c8Q {
     /* 148 */ s32 mUnk_148;
 };
 
-void UnkStruct_0210cd90::func_v40(s32 a1, s32 a2) {
+void CCommuContext::func_v40(s32 a1, s32 a2) {
     UnkStruct_020422a4 *v1 = data_020b99f8;
 
     if (v1 == NULL) {
@@ -57,7 +57,7 @@ void UnkStruct_0210cd90::func_v40(s32 a1, s32 a2) {
     if (a2 < 0) {
         return;
     }
-    UnkStruct_020f97d4 *f = (UnkStruct_020f97d4 *) func_02012934((struct Unk02012934B *) o, NULL, 1);
+    CFieldPokemon *f = (CFieldPokemon *) func_02012934((struct Unk02012934B *) o, NULL, 1);
     if (f != NULL) {
         func_v13(a1)->func_ov002_020ea39c(f);
         func_v13(a1)->func_ov002_020ea380(f);
@@ -87,11 +87,11 @@ void UnkStruct_0210cd90::func_v40(s32 a1, s32 a2) {
     w->mUnk_140 = (u32) h->mUnk_19 >> 1 << 12;
 }
 
-UnkStruct_020fb120 *UnkStruct_0210cd90::func_v34() {
-    return new UnkStruct_02124e60();
+CFieldWildPokemon *CCommuContext::func_v34() {
+    return new CCommuPokemon();
 }
 
-UnkStruct_020ffee4 *UnkStruct_0210cd90::func_v11(s32 a1) {
+UnkStruct_020ffee4 *CCommuContext::func_v11(s32 a1) {
     func_02012dd0((struct Unk02012dd0Z *) ((s32) &data_ov002_0212c838), func_ov002_0210f358(a1));
 }
 
@@ -267,24 +267,24 @@ struct Unkov002_0210f74cB *func_ov002_0210f74c(struct Unkov002_0210f74cC **a0, s
     return v5;
 }
 
-UnkStruct_0210b420 *UnkStruct_0210cd90::func_v39(s32 a1) {
+UnkStruct_0210b420 *CCommuContext::func_v39(s32 a1) {
     return (UnkStruct_0210b420 *) (func_ov002_0210f358(a1) * 0x2c + (((s32) this) + 0x50b8));
 }
 
-struct UnkStruct_020ea39c *UnkStruct_0210cd90::func_v13(s32 a1) {
+struct UnkStruct_020ea39c *CCommuContext::func_v13(s32 a1) {
     return (struct UnkStruct_020ea39c *) (func_ov002_0210f358(a1) * 0xb20 + (((s32) this) + 0x2438));
 }
 
-s32 UnkStruct_0210cd90::func_v41(s32 a1) {
+s32 CCommuContext::func_v41(s32 a1) {
     return func_ov002_0210f358(a1) * 0x14c + (((s32) this) + 0x5168);
 }
 
-struct Unk02010668 *func_ov002_0210f864(UnkStruct_0210cd90 *a0, s32 a1, s32 a2, s32 a3) {
+struct Unk02010668 *func_ov002_0210f864(CCommuContext *a0, s32 a1, s32 a2, s32 a3) {
     return func_0200e724((struct Unk0200e724Z *) ((s32) a0 + 0x1e34),
                          *(s32 *) ((u8 *) func_0205f25c(&data_020bd37c, a1)) + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
 }
 
-s32 UnkStruct_0210cd90::func_v33() {
+s32 CCommuContext::func_v33() {
     s32 v1;
     u16 v2;
 
@@ -510,7 +510,7 @@ static inline BOOL func_ov002_0210fc08_inline2(u64 a, u64 b) {
 #pragma opt_propagation off
 // non-matching: regs, order: the mul and the ldr of data_020b8780 r1 and r2 vs r2 and r1; data_020b874c.mUnk_d0 r2 vs
 // r3; v6 r3 vs r2; the ldr of v6->mUnk_210 r1 vs r0; str at +0x1f8 vs str at +0x1f0
-void func_ov002_0210fc08(UnkStruct_0210cd90 *a0) {
+void func_ov002_0210fc08(CCommuContext *a0) {
     struct Unk020b8878 *v6;
     s32 v2;
     UnkStruct_020422a4 *v1;
@@ -583,7 +583,7 @@ void func_ov002_0210fc08(UnkStruct_0210cd90 *a0) {
         }
     }
     if (!v7) {
-        UnkStruct_020fb120 *v4 = a0->func_v15();
+        CFieldWildPokemon *v4 = a0->func_v15();
 
         if (v4 != 0) {
             a0->func_ov002_0210ff64(v4->mUnk_85c, v4->mUnk_08, 0);

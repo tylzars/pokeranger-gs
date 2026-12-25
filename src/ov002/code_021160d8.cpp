@@ -44,7 +44,7 @@ void func_02057ad0(void);
 u8 data_ov002_021257d0[16] = "InitGraphics";
 u8 data_ov002_02125830[20] = "ReleaseScene.cpp";
 
-s32 func_ov002_021160d8(UnkStruct_02115a64 *a0, struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2) {
+s32 func_ov002_021160d8(CCommuWaitingRoomState *a0, struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2) {
     s32 v1;
     s32 v2;
 
@@ -66,7 +66,7 @@ s32 func_ov002_021160d8(UnkStruct_02115a64 *a0, struct Unkov002_021160d8 *a1, st
     return 1;
 }
 
-s32 func_ov002_02116170(UnkStruct_02115a64 *a0, UnkStruct_020422a4 *a1) {
+s32 func_ov002_02116170(CCommuWaitingRoomState *a0, UnkStruct_020422a4 *a1) {
     s32 v1;
 
     v1 = 0;
@@ -98,7 +98,7 @@ struct Unk020b61b0_6 {
     /* 40 */ s32 mUnk_40;
 };
 
-void func_ov002_02116240(UnkStruct_02115a64 *a0, s32 a1) {
+void func_ov002_02116240(CCommuWaitingRoomState *a0, s32 a1) {
     ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_6 *) &data_020b61b0), 0, 0x1e, 1);
     ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_6 *) &data_020b61b0), 1, 0x1e, 1);
     a0->mUnk_90 = 1;
@@ -106,10 +106,10 @@ void func_ov002_02116240(UnkStruct_02115a64 *a0, s32 a1) {
     a0->mUnk_98 = 5;
 }
 
-void UnkStruct_02115a64::func_v2(UnkStruct_020d3fe4 *a1) {}
+void CCommuWaitingRoomState::func_v2(CFieldContext *a1) {}
 
 // non-matching: regs: 10 words differ (first +0x10)
-s32 func_ov002_02116294(UnkStruct_02115a64 *a0, Unk020031ac a1, s32 a2, s32 a3) {
+s32 func_ov002_02116294(CCommuWaitingRoomState *a0, Unk020031ac a1, s32 a2, s32 a3) {
     UnkStruct_020422a4 *v2;
     s32 v7;
 
@@ -194,9 +194,9 @@ s32 func_ov002_0211635c(s32 a0, struct Unkov002_02115b1c_3 *a1) {
     return 0;
 }
 
-inline UnkStruct_0210bba4::~UnkStruct_0210bba4() {}
+inline CCommuFieldState::~CCommuFieldState() {}
 
-UnkStruct_02115a64::~UnkStruct_02115a64() {}
+CCommuWaitingRoomState::~CCommuWaitingRoomState() {}
 
 struct Unkov003_0211e4dc_27 {
     /* 00 */ struct Unk020a1e78_15 *mUnk_00;
@@ -263,7 +263,7 @@ struct Unk020a1e78_15 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_02116418::UnkStruct_02116418() {
+CReleaseScene::CReleaseScene() {
     UnkStruct_020b617c *v0 = &data_020b617c;
 
     v0->func_02021d7c();
@@ -275,7 +275,7 @@ UnkStruct_02116418::UnkStruct_02116418() {
     func_0205f6d4((struct Unk0205f6d4 *) &mUnk_23ec, &mUnk_64);
 }
 
-UnkStruct_02116418::~UnkStruct_02116418() {}
+CReleaseScene::~CReleaseScene() {}
 
 struct Unk02002330_8 {
     /* 00 */ u8 pad_00[0x70];
@@ -432,8 +432,8 @@ void func_ov002_02116704(struct Unkov002_02116704Y *a0) {
         *(s32 *) ((u8 *) v2 + 0x44) = 0;
     } while (v1 < 8);
     ((s32(*)(...)) func_ov002_021172d0)(a0, 0);
-    ((UnkStruct_02116418 *) a0)->func_ov002_0211734c();
-    ((UnkStruct_02116418 *) a0)->func_ov002_02117a58();
+    ((CReleaseScene *) a0)->func_ov002_0211734c();
+    ((CReleaseScene *) a0)->func_ov002_02117a58();
     if (a0->mUnk_1c > 0) {
         func_0201cccc((void *) ((u8 *) &data_020b4da4), (struct Unk02026704Y *) 0x10000e3, 1, 0, 1, 0, 0, 1, 0);
     } else {
@@ -456,7 +456,7 @@ void func_ov002_02116704(struct Unkov002_02116704Y *a0) {
          0xff;
     v7 = func_0205d7a0((Unk020bd32c *) ((struct Unkov002_02116704S *) &data_020bd32c));
     func_02057a94(0);
-    ((UnkStruct_0205a4dc *) data_020bd31c)->func_02058300(0, (struct UnkStruct_020dad98 *) a0->mUnk_257c, 0);
+    ((CPlayerGauge *) data_020bd31c)->func_02058300(0, (struct UnkStruct_020dad98 *) a0->mUnk_257c, 0);
     func_020586c8((struct Unk020586c8Z *) data_020bd31c);
     func_0205a2a8(data_020bd31c, v6, 0);
     v8 = data_020bd31c;
@@ -1234,6 +1234,6 @@ void func_ov002_021169c8(struct Unkov002_021169c8 *a0) {
     func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_64);
     func_02060010(a0->mUnk_23ec);
     func_02009094(&data_020aa770);
-    ((UnkStruct_0205a4dc *) (*(struct Unk020b617c_9 **) &data_020bd31c))->func_02058584();
+    ((CPlayerGauge *) (*(struct Unk020b617c_9 **) &data_020bd31c))->func_02058584();
     func_02057ad0();
 }

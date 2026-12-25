@@ -48,19 +48,19 @@ void func_ov026_020dbe04(struct Unkov026_020dbe04 *a0) {
     func_02017c30((struct Unk02017c30Z *) a0->mUnk_10, 2, 1, 0, 5, 4, 3);
 }
 
-void UnkStruct_ov026_020dbd2c::func_v30() {
+void CMultiPlayQuestSelectLeaderScene::func_v30() {
     func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 2, 1);
     func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 1, 0x16, 0);
 }
 
-void UnkStruct_ov026_020dbd2c::func_v31() {
+void CMultiPlayQuestSelectLeaderScene::func_v31() {
     func_02016750((struct Unk02016750 *) &mUnk_10, 0, 4, func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f3, 5),
                   0x34, 0, 3, 1, 0);
     func_02016750((struct Unk02016750 *) &mUnk_10, 0, 5, func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x10000f3, 6),
                   0x48, 0, 1, 1, 0);
 }
 
-void UnkStruct_ov026_020dbd2c::func_v32(s32 a1, s32 a2) {
+void CMultiPlayQuestSelectLeaderScene::func_v32(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -81,7 +81,7 @@ void UnkStruct_ov026_020dbd2c::func_v32(s32 a1, s32 a2) {
     func_ov026_020dbc54((s32) this, 8, a1);
 }
 
-void UnkStruct_ov026_020dbd2c::func_v33() {
+void CMultiPlayQuestSelectLeaderScene::func_v33() {
     func_ov026_020db858((struct Unkov026_020db858Y *) this, mUnk_2414[mUnk_23c8]);
 }
 
@@ -198,26 +198,26 @@ void func_ov026_020dc144(struct Unkov026_020dbe04 *a0) {
     } while (v1 >= 0);
 }
 
-UnkStruct_020dc1ec::UnkStruct_020dc1ec() : mUnk_2414(0), mUnk_2418(0), mUnk_241c(4) {
+CMultiPlayQuestSelectMemberScene::CMultiPlayQuestSelectMemberScene() : mUnk_2414(0), mUnk_2418(0), mUnk_241c(4) {
     mUnk_266c = 0;
 }
 
-UnkStruct_020dc1ec::~UnkStruct_020dc1ec() {}
+CMultiPlayQuestSelectMemberScene::~CMultiPlayQuestSelectMemberScene() {}
 
-void UnkStruct_020dc1ec::func_v21() {
+void CMultiPlayQuestSelectMemberScene::func_v21() {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1400;
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
 }
 
-void UnkStruct_020dc1ec::func_v22() {
-    UnkStruct_020db0ec::func_v22();
+void CMultiPlayQuestSelectMemberScene::func_v22() {
+    CMultiPlayQuestSelectScene::func_v22();
     if (mUnk_2414 == 0) {
         return;
     }
     func_ov026_020dc6d0(this, 2);
 }
 
-void UnkStruct_020dc1ec::func_v24() {
+void CMultiPlayQuestSelectMemberScene::func_v24() {
     s32 v1;
 
     if (func_020624bc((struct Unk020624bcZ *) this, 0x32) == 0) {
@@ -233,7 +233,7 @@ void UnkStruct_020dc1ec::func_v24() {
         func_ov026_020dcaec(this);
         return;
     }
-    UnkStruct_020db0ec::func_v24();
+    CMultiPlayQuestSelectScene::func_v24();
 }
 
 void func_ov026_020dc350(struct Unkov026_020dc350 *a0) {
@@ -267,22 +267,22 @@ void func_ov026_020dc3b0(struct Unkov026_020dc3b0Z *a0, s32 a1) {
     if (func_ov026_020d21f0(a0->mUnk_2420, a1) == 0) {
         return;
     }
-    func_ov026_020dcaec((UnkStruct_020dc1ec *) a0);
+    func_ov026_020dcaec((CMultiPlayQuestSelectMemberScene *) a0);
 }
 
-void UnkStruct_020dc1ec::func_v29() {
+void CMultiPlayQuestSelectMemberScene::func_v29() {
     func_02017b80((struct Unk02017b80 *) (((s32) this) + 0x10), 7, 0, 0x100, 0x10, 0x28, 0xd0, 0x70, 7, 9, 8, 6, 3);
     func_02017c30((struct Unk02017c30Z *) (((s32) this) + 0x10), 2, 1, 0, 5, 4, 3);
     func_ov026_020dcaec(this);
 }
 
-void UnkStruct_020dc1ec::func_v30() {
+void CMultiPlayQuestSelectMemberScene::func_v30() {
     func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 2, 0);
     func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 1, 0x16, 1);
     func_02062400(this, 1, 0x16, 0);
 }
 
-void UnkStruct_020dc1ec::func_v31() {}
+void CMultiPlayQuestSelectMemberScene::func_v31() {}
 
 struct Unkov026_020d22f0 {
     /* 00 */ u8 pad_00[0x1];
@@ -307,14 +307,14 @@ void func_ov026_020dc544(s32 a0, s32 a1, s32 a2) {
     func_ov026_020dbc54(a0, 8, a1);
 }
 
-void UnkStruct_020dc1ec::func_v33() {
+void CMultiPlayQuestSelectMemberScene::func_v33() {
     if (func_ov026_020d22b8(mUnk_2420) <= 0) {
         return;
     }
     func_ov026_020db858((struct Unkov026_020db858Y *) this, func_ov026_020d22f0(mUnk_2420, mUnk_23c8)->mUnk_01);
 }
 
-void UnkStruct_020dc1ec::func_v36() {
+void CMultiPlayQuestSelectMemberScene::func_v36() {
     void *v1;
     UnkStruct_020422a4 *v2;
     struct Unkov026_020d20e0Z b0;
@@ -328,6 +328,6 @@ void UnkStruct_020dc1ec::func_v36() {
     func_02044990(v2, v1);
 }
 
-s32 UnkStruct_020dc1ec::func_v34() {
+s32 CMultiPlayQuestSelectMemberScene::func_v34() {
     return 0;
 }

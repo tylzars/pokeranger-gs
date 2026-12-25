@@ -8,7 +8,7 @@ inline UnkStruct_020dabec::~UnkStruct_020dabec() {}
 
 inline UnkStruct_020db248::~UnkStruct_020db248() {}
 
-inline UnkStruct_020d3fe4::~UnkStruct_020d3fe4() {
+inline CFieldContext::~CFieldContext() {
     if (mUnk_1df4) {
         delete mUnk_1df4;
         mUnk_1df4 = 0;

@@ -11,7 +11,7 @@
 struct Unkov023_020d9470_5;
 struct Unkov023_020d2654;
 struct Unk020291bcB;
-class UnkStruct_020eb9ec;
+class CFieldPartyNpc;
 struct Unkov023_020d0e9cY;
 struct Unkov023_020d0e9cZ;
 struct Unkov023_020d0eecY;
@@ -65,10 +65,10 @@ struct Unkov023_020d60ec {
     /* 98 */ struct Unkov023_020d60ecB mUnk_98[1];
 };
 
-class UnkStruct_ov023_020d10d0 : public UnkStruct_020a29a4 {
+class CWaterColorFilter : public CDrawable {
 public:
-    UnkStruct_ov023_020d10d0();
-    virtual ~UnkStruct_ov023_020d10d0() {}
+    CWaterColorFilter();
+    virtual ~CWaterColorFilter() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -89,14 +89,14 @@ public:
     virtual void *func_v1(s32 a1);
 
     /* 0004 */ struct Unk0200d080 mUnk_04;
-    /* 0018 */ UnkStruct_ov023_020d641c mUnk_18;
-    /* 096c */ UnkStruct_ov023_020d10d0 mUnk_96c;
+    /* 0018 */ CWaterPlayer mUnk_18;
+    /* 096c */ CWaterColorFilter mUnk_96c;
     /* 0994 */ struct Unkov023_020d5ed8 mUnk_994;
     /* 1634 */ struct Unkov023_020d8004 mUnk_1634;
-    /* 1638 */ UnkStruct_020d8124 mUnk_1638;
+    /* 1638 */ CWaterObjTitle mUnk_1638;
     /* 180c */ u8 pad_180c[0x4];
     /* 1810 */ struct Unkov023_020d83c0 mUnk_1810;
-    /* 1814 */ UnkStruct_0200e470 mUnk_1814;
+    /* 1814 */ CActorDataManage mUnk_1814;
     /* 184c */ u8 pad_184c[0x10];
     /* 185c */ s32 mUnk_185c;
     /* 1860 */ u8 pad_1860[0x14];
@@ -194,7 +194,7 @@ struct Unkov023_020d11d4 {
 
 struct Unkov023_020d12d8Z {
     /* 000 */ s32 pad_00[537];
-    /* 864 */ UnkStruct_020eb9ec *mUnk_864;
+    /* 864 */ CFieldPartyNpc *mUnk_864;
 };
 
 struct Unkov023_020d1330 {

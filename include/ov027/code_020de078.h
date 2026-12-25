@@ -4,8 +4,8 @@
 
 struct Unk02004304;
 struct Unk0206250cZ;
-class UnkStruct_020dae58;
-class UnkStruct_020dae58;
+class CRangerNetScene;
+class CRangerNetScene;
 struct Unkov027_020e2aa8Z;
 
 struct Unkov027_020e2aa8Z {

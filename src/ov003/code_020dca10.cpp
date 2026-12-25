@@ -21,12 +21,12 @@
 #include "main/code_020528fc.h"
 #include "ov003/code_020e6dfc.h"
 
-void UnkStruct_020dc1b4::func_ov003_020dca10() {
+void CCapturePichuSupportBigIcon::func_ov003_020dca10() {
     mUnk_1e4 = 0x8000;
     mUnk_1e8 = 0x800;
 }
 
-void UnkStruct_020dc1b4::func_ov003_020dca24() {
+void CCapturePichuSupportBigIcon::func_ov003_020dca24() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -713,7 +713,7 @@ struct Unkov003_020dca70Z {
     /* 272c */ s32 mUnk_272c;
 };
 
-s32 func_ov003_020dca70(UnkStruct_020dc1b4 *a0) {
+s32 func_ov003_020dca70(CCapturePichuSupportBigIcon *a0) {
     struct Unkov003_020dca70Z *v1;
     s32 v2 __attribute__((aligned(4)));
 
@@ -868,7 +868,7 @@ struct Unkov003_020dce30B_2 {
     /* 148 */ struct Unkov003_020dce30C_2 mUnk_148;
 };
 
-UnkStruct_020dcb58::UnkStruct_020dcb58() : mUnk_160(0) {
+CCapturePlayer::CCapturePlayer() : mUnk_160(0) {
     mUnk_159 = 0;
     mUnk_33ac = 0;
     mUnk_33a8 = 0;
@@ -876,13 +876,13 @@ UnkStruct_020dcb58::UnkStruct_020dcb58() : mUnk_160(0) {
     mUnk_44b0 = 0;
 }
 
-inline UnkStruct_020dcc70::UnkStruct_020dcc70() {}
+inline CCapturePlayerData::CCapturePlayerData() {}
 
 inline Unkov003_020dcc80::Unkov003_020dcc80() {}
 
 inline UnkStruct_ov003_020dcc84::UnkStruct_ov003_020dcc84() {}
 
-inline UnkStruct_ov003_020dccac::UnkStruct_ov003_020dccac() : mUnk_1d4(2) {}
+inline CCaptureLineParticle::CCaptureLineParticle() : mUnk_1d4(2) {}
 
 struct Unkov003_020f7a00_2 {
     /* 00 */ void *mUnk_00;
@@ -961,9 +961,9 @@ inline UnkStruct_020dce30::UnkStruct_020dce30() : mUnk_200(0) {
 
 inline UnkStruct_020dcfc4::UnkStruct_020dcfc4() {}
 
-inline UnkStruct_020dcc70::~UnkStruct_020dcc70() {}
+inline CCapturePlayerData::~CCapturePlayerData() {}
 
-UnkStruct_020dcb58::~UnkStruct_020dcb58() {
+CCapturePlayer::~CCapturePlayer() {
     func_ov003_020dd640((struct Unkov003_020dd104 *) this);
 }
 
@@ -1084,7 +1084,7 @@ void func_ov003_020dd34c(struct Unkov003_020dd34cX *a0, s32 a1) {
     }
     v1 = &a0->mUnk_170;
     ((UnkVirtuals *) v1)->func_v2(0x100);
-    func_ov003_020e725c((UnkStruct_020e71e0 *) a0->mUnk_1d4, 0x100);
+    func_ov003_020e725c((CCaptureCircle *) a0->mUnk_1d4, 0x100);
     func_ov003_020e78a0(a0->mUnk_210);
     a0->mUnk_15a = 0;
     a0->mUnk_23f = 0;

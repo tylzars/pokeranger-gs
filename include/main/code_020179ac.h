@@ -53,9 +53,9 @@ struct Unk020a1e78;
 class UnkStruct_020b617c;
 struct Unk020bd31c;
 struct Unkov026_020d036c;
-class UnkStruct_ov026_020d0448;
+class CDoubleDigitCounter;
 struct Unkov026_020d0840;
-struct Unkov026_020d67a0;
+struct CMultiPlayPartnerInfo;
 struct Unkov026_020de274;
 struct Unkov026_020de84c;
 struct Unkov026_020e0330C;
@@ -363,7 +363,7 @@ struct Unk020188bc {
 struct Unk02019b54Z {
     Unk02019b54Z();
     ~Unk02019b54Z();
-    /* 00 */ UnkStruct_02002078 mUnk_00;
+    /* 00 */ CBinaryFile mUnk_00;
     /* 18 */ u8 pad_18[0x18];
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
@@ -451,14 +451,14 @@ struct Unk0201b7f8Y {
     /* fc */ s32 mUnk_fc;
 };
 
-class UnkStruct_02061d18 : public UnkStruct_020a2738 {
+class CMultiPlayMenuScene : public CScene {
 public:
     void func_020624d0(s32 a);
     void func_020624e4(s32 a1);
     void func_020625b0();
     void func_02062658();
-    UnkStruct_02061d18(s32 a1);
-    virtual ~UnkStruct_02061d18();
+    CMultiPlayMenuScene(s32 a1);
+    virtual ~CMultiPlayMenuScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();
@@ -495,10 +495,10 @@ public:
     /* 23c0 */ s32 mUnk_23c0;
 };
 
-class UnkStruct_ov026_020d00c0 : public UnkStruct_02061d18 {
+class CMultiPlayScrollMenuScene : public CMultiPlayMenuScene {
 public:
-    UnkStruct_ov026_020d00c0(s32 a1);
-    virtual ~UnkStruct_ov026_020d00c0();
+    CMultiPlayScrollMenuScene(s32 a1);
+    virtual ~CMultiPlayScrollMenuScene();
     virtual void func_v20();
     virtual void func_v25();
     virtual void func_v27(s32 a1);
@@ -508,9 +508,9 @@ public:
 
 struct Unk02018cb0Z;
 
-struct Unkov026_020d67a0 {
-    Unkov026_020d67a0();
-    virtual ~Unkov026_020d67a0();
+struct CMultiPlayPartnerInfo {
+    CMultiPlayPartnerInfo();
+    virtual ~CMultiPlayPartnerInfo();
     void func_ov026_020d70c8(s32 a1, s32 a2);
     void func_ov026_020d7cb0(s32 a1, s32 a2, s32 a3);
 
@@ -527,12 +527,12 @@ struct Unkov026_020d67a0 {
     /* 34 */ struct Unkov026_020d0840 *mUnk_34;
 };
 
-class UnkStruct_020d40f0 : public UnkStruct_ov026_020d00c0 {
+class CMultiPlayPartnerSelectScene : public CMultiPlayScrollMenuScene {
 public:
-    UnkStruct_020d40f0();
+    CMultiPlayPartnerSelectScene();
     s32 func_02017c84();
     void func_ov026_020d5314();
-    virtual ~UnkStruct_020d40f0();
+    virtual ~CMultiPlayPartnerSelectScene();
     virtual s32 func_v2();
     virtual s32 func_v13();
     virtual void func_v21();
@@ -570,16 +570,16 @@ public:
     /* 25e8 */ s32 mUnk_25e8;
     /* 25ec */ s32 mUnk_25ec;
     /* 25f0 */ s32 mUnk_25f0;
-    /* 25f4 */ struct Unkov026_020d67a0 mUnk_25f4;
+    /* 25f4 */ struct CMultiPlayPartnerInfo mUnk_25f4;
     /* 262c */ s32 mUnk_262c;
     /* 2630 */ s32 mUnk_2630;
     /* 2634 */ s32 mUnk_2634;
     /* 2638 */ s32 mUnk_2638;
 };
 
-class UnkStruct_ov015_020d00c0 : public UnkStruct_020a2738 {
+class CQuestScene : public CScene {
 public:
-    UnkStruct_ov015_020d00c0();
+    CQuestScene();
     s32 func_02017ce0();
     void func_ov015_020d0f8c();
     void func_ov015_020d0fc8();
@@ -589,7 +589,7 @@ public:
     void func_ov015_020d13b0(s32 a1);
     void func_ov015_020d13dc();
     void func_ov015_020d1800();
-    virtual ~UnkStruct_ov015_020d00c0();
+    virtual ~CQuestScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();
@@ -628,7 +628,7 @@ struct Unkov026_020d036c {
 struct Unkov026_020d0840 {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ struct Unkov026_020d036c *mUnk_04;
-    /* 8 */ UnkStruct_ov026_020d0448 *mUnk_08;
+    /* 8 */ CDoubleDigitCounter *mUnk_08;
 };
 
 void func_020179ac(struct Unk02016c84Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);

@@ -1,3 +1,3 @@
 #include "ov003/code_020fa7c8.h"
 
-UnkStruct_020fad30 data_ov003_02122524;
+CCaptureLoseState data_ov003_02122524;

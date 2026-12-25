@@ -104,12 +104,12 @@ struct Unk020398bcC {
     /* 7e */ u16 mUnk_7e;
 };
 
-class UnkStruct_02036bb8 : public UnkStruct_02032de4 {
+class CEnvEffMassEmitter : public CEnvEffMassPrimBase {
 public:
     void func_020374e8(struct Unk020374e8B *a1);
     void func_02037b38(s32 a1, struct Unk0202cd98C *a2);
-    UnkStruct_02036bb8();
-    virtual ~UnkStruct_02036bb8();
+    CEnvEffMassEmitter();
+    virtual ~CEnvEffMassEmitter();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();

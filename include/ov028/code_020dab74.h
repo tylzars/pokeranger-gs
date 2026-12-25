@@ -15,7 +15,7 @@ struct Unkov028_020db270;
 struct Unkov028_020db37c;
 struct Vec3;
 
-class UnkStruct_020dd570 : public UnkStruct_020a29a4 {
+class UnkStruct_020dd570 : public CDrawable {
 public:
     UnkStruct_020dd570() {}
     virtual ~UnkStruct_020dd570() {}
@@ -27,7 +27,7 @@ public:
     /* c */ s32 mUnk_0c;
 };
 
-class UnkStruct_020dd5ac : public UnkStruct_020a29a4 {
+class UnkStruct_020dd5ac : public CDrawable {
 public:
     UnkStruct_020dd5ac() : mUnk_10d0(0) {}
     virtual ~UnkStruct_020dd5ac() {}

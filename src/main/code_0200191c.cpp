@@ -37,7 +37,7 @@ struct Unk020aa18c_2 {
 
 extern struct Unk020aa18c_2 *data_020aa18c;
 
-UnkStruct_020018e0::~UnkStruct_020018e0() {
+CTouchPanelDirect::~CTouchPanelDirect() {
     func_02001afc();
     data_020aa18c = 0;
 }
@@ -73,7 +73,7 @@ struct Unk02001994Z_2 {
     /* 06 */ u16 mUnk_06;
 };
 
-s32 UnkStruct_020018e0::func_v3(struct Unk02001994X *a1) {
+s32 CTouchPanelDirect::func_v3(struct Unk02001994X *a1) {
     struct Unk02001994 *a0 = (struct Unk02001994 *) this;
     struct Unk02001994B *b1 = (struct Unk02001994B *) a1;
     struct Unk02001994Z_2 *v1 __attribute__((aligned(4)));
@@ -129,7 +129,7 @@ void func_02001ab8(struct Unk02001854 *a0) {
     a0->mUnk_92 = 1;
 }
 
-s32 UnkStruct_020018e0::func_02001afc() {
+s32 CTouchPanelDirect::func_02001afc() {
     if (mUnk_92 == 1) {
         func_0207f524();
         TP_WaitBusy(4);
@@ -186,9 +186,9 @@ void func_02001b34(void) {
     *(s32 *) ((u8 *) v1 + 0x8c) = 1;
 }
 
-UnkStruct_02001c1c::UnkStruct_02001c1c() {}
+CTouchPanelEmulator::CTouchPanelEmulator() {}
 
-UnkStruct_02001c1c::~UnkStruct_02001c1c() {}
+CTouchPanelEmulator::~CTouchPanelEmulator() {}
 
 struct Unk02001c6c {
     /* 00 */ u8 pad_00[0x42];
@@ -205,7 +205,7 @@ struct Unk02001c6cB {
     /* 06 */ u16 mUnk_06;
 };
 
-s32 UnkStruct_02001c1c::func_v3(struct Unk02001994X *a1) {
+s32 CTouchPanelEmulator::func_v3(struct Unk02001994X *a1) {
     struct Unk02001c6c *a0 = (struct Unk02001c6c *) this;
     struct Unk02001c6cB *b1 = (struct Unk02001c6cB *) a1;
     b1->mUnk_00 = a0->mUnk_42;
@@ -215,7 +215,7 @@ s32 UnkStruct_02001c1c::func_v3(struct Unk02001994X *a1) {
     return 1;
 }
 
-s32 UnkStruct_020a1ddc::func_v3(struct Unk02001994X *a1) {
+s32 CTouchPanelNone::func_v3(struct Unk02001994X *a1) {
     return 0;
 }
 
@@ -303,9 +303,9 @@ s32 func_02001d9c(s32 a0) {
     }
 }
 
-UnkStruct_02001de8::UnkStruct_02001de8() {}
+CIrqControl::CIrqControl() {}
 
-UnkStruct_02001de8::~UnkStruct_02001de8() {}
+CIrqControl::~CIrqControl() {}
 
 void func_02001e10(s32 *a0) {
     u16 r6old = *(vu16 *) 0x4000208;
@@ -448,9 +448,9 @@ struct Unk020a1e78_49 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_02001f84::UnkStruct_02001f84() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
+CBinaryFileBase::CBinaryFileBase() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
 
-UnkStruct_02001f84::~UnkStruct_02001f84() {
+CBinaryFileBase::~CBinaryFileBase() {
     func_02002038((struct Unk02002038Z *) this);
 }
 
@@ -476,7 +476,7 @@ void func_02002038(struct Unk02002038Z *a0) {
 
 extern struct Unk020a1e78_49 data_020a1e9c;
 
-UnkStruct_02002078::UnkStruct_02002078() : mUnk_10(0), mUnk_14(0) {}
+CBinaryFile::CBinaryFile() : mUnk_10(0), mUnk_14(0) {}
 
 struct Unk02012ae0_54 {
     /* 00 */ struct Unk02029964 *mUnk_00;
@@ -562,7 +562,7 @@ struct Unk02001fa4_54 {
     /* 2b0 */ s32 mUnk_2b0[1];
 };
 
-UnkStruct_02002078::~UnkStruct_02002078() {
+CBinaryFile::~CBinaryFile() {
     func_02002150((struct Unk02002150Z *) this);
 }
 

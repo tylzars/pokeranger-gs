@@ -9,7 +9,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_02016094.h"
 
-void UnkStruct_ov018_020d00c0::func_ov018_020d3128() {
+void CStylerCustomScene::func_ov018_020d3128() {
     mUnk_30.func_02016704(1, 0x2b, 0, 0x1000115, -1, -1);
     mUnk_30.func_02016704(1, 0x2c, 1, 0x1000115, -1, -1);
     mUnk_30.func_02016704(1, 0x2d, 2, 0x1000115, -1, -1);
@@ -43,7 +43,7 @@ extern u8 data_ov018_020d5108[];
 extern u8 data_ov018_020d5114[];
 extern u8 data_ov018_020d5120[];
 
-void func_ov018_020d34bc(UnkStruct_ov018_020d00c0 *a0) {
+void func_ov018_020d34bc(CStylerCustomScene *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

@@ -913,7 +913,7 @@ void func_ov003_02101c50(UnkStruct_0211c94c *a0) {
 }
 
 void func_ov003_02101c74(UnkStruct_0211dda0 *a0) {
-    UnkStruct_0205a4dc *v1;
+    CPlayerGauge *v1;
 
     v1 = data_020bd31c;
     if (v1->mUnk_1614 == 2) {
@@ -927,7 +927,7 @@ void func_ov003_02101c74(UnkStruct_0211dda0 *a0) {
 }
 
 void func_ov003_02101ce0(UnkStruct_0211dda0 *a0) {
-    UnkStruct_0205a4dc *v1;
+    CPlayerGauge *v1;
 
     v1 = data_020bd31c;
     if (v1->func_0205ae88() == 0) {
@@ -951,7 +951,7 @@ void func_ov003_02101d48(UnkStruct_0211c94c *a0, s32 a1) {
 
 UnkStruct_0211c94c::~UnkStruct_0211c94c() {}
 
-UnkStruct_02101df4::UnkStruct_02101df4() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+CSkyColorFilter::CSkyColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = -0x80000001;
 }
 
@@ -998,7 +998,7 @@ void func_ov003_02101ef8(struct Unkov003_02101ef8 *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-s32 UnkStruct_02101df4::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CSkyColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000454 = 0;
     *(volatile s32 *) 0x400046c = 0x1000000;
     *(volatile s32 *) 0x400046c = 0x1000000;

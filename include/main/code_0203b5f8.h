@@ -6,7 +6,7 @@
 struct Unk020291bcB;
 struct Unk02033348B;
 
-class UnkStruct_0203bfec : public UnkStruct_02032de4 {
+class UnkStruct_0203bfec : public CEnvEffMassPrimBase {
 public:
     s32 func_0203c61c(s32 a1, s32 a2, s32 a3);
     UnkStruct_0203bfec();

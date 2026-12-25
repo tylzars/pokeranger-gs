@@ -971,12 +971,12 @@ void func_ov003_020d4230(s32 a0) {
     data_020b797c.mUnk_85 = 4;
     data_020b797c.mUnk_15c = 4;
     if (data_ov003_02122164 != 0) {
-        __cxa_vec_delete(data_ov003_02122164, 0x3ff8, 8, (void (*)(void *)) _ZN18UnkStruct_020edb9cD1Ev);
+        __cxa_vec_delete(data_ov003_02122164, 0x3ff8, 8, (void (*)(void *)) _ZN15CCapturePokemonD1Ev);
         data_ov003_02122164 = 0;
     }
     data_ov003_02122160 = 0;
     data_ov003_02122164 =
-        func_02094f20(3, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN18UnkStruct_020edb9cD1Ev);
+        func_02094f20(3, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
     data_ov003_02122160 = 3;
     data_ov003_0211e224.mUnk_08->mUnk_00->mUnk_0c(data_ov003_0211e224.mUnk_08, 3);
 }

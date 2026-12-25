@@ -93,7 +93,7 @@ s32 func_ov003_0210919c(struct Unkov003_0210919cX *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 // non-matching: regs, sched: 28 words differ (first +0xac): register choice around the clamp of the second value
-s32 func_ov003_021092d0(UnkStruct_021082c8 *a0, s32 a1, s32 a2, s32 a3) {
+s32 func_ov003_021092d0(CSkyMenuState *a0, s32 a1, s32 a2, s32 a3) {
     struct Unkov003_0210919cX *t = (struct Unkov003_0210919cX *) a0;
     s32 v1;
     s32 v2;
@@ -158,9 +158,9 @@ void func_ov003_0210945c(s32 a0) {
     DC_FlushRange((const void *) v2, func_0200d540((struct Unk0200d540 *) (a0 + 0x320)));
 }
 
-UnkStruct_021082c8::~UnkStruct_021082c8() {}
+CSkyMenuState::~CSkyMenuState() {}
 
-UnkStruct_02109598::UnkStruct_02109598() : mUnk_94(0) {}
+CSkyCaptureAddBrowserState::CSkyCaptureAddBrowserState() : mUnk_94(0) {}
 
 struct Unk020a1e78_2 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -343,7 +343,7 @@ struct Unkov003_021095c4D {
     /* 8c */ s16 mUnk_8c;
 };
 
-void UnkStruct_02109598::func_v0(UnkStruct_0211dda0 *p1) {
+void CSkyCaptureAddBrowserState::func_v0(UnkStruct_0211dda0 *p1) {
     struct Unkov003_021095c4 *a0 = (struct Unkov003_021095c4 *) this;
     struct Unkov003_021095c4B *a1 = (struct Unkov003_021095c4B *) p1;
     struct Unkov028_020dd188 *v2;
@@ -357,14 +357,14 @@ void UnkStruct_02109598::func_v0(UnkStruct_0211dda0 *p1) {
     func_0205c4b0((Unk020bd32c *) (&data_020bd32c), 2,
                   (s16) (u16) func_ov003_020d52bc((struct Unkov003_020d52bc *) &a1->mUnk_23b0->mUnk_60));
     func_ov003_021019e8((struct Unkov003_021019e8 *) a1, 0x10000e4);
-    func_ov003_02112b74((UnkStruct_021128d0 *) &a1->mUnk_df4, 6);
+    func_ov003_02112b74((CSkyUpper *) &a1->mUnk_df4, 6);
     func_0200b0dc(a0->mUnk_50, 0xa55);
     func_0200b0dc(a0->mUnk_6c, 0xa56);
     func_0200b0dc(a0->mUnk_18, 0xa57);
     func_0200b0dc(a0->mUnk_34, 0xa58);
-    v2 = (struct Unkov028_020dd188 *) new Unk0200b300;
+    v2 = (struct Unkov028_020dd188 *) new CG2DCell;
     a0->mUnk_90 = v2;
-    v3 = (struct Unkov028_020dd188 *) new UnkStruct_02006cf8;
+    v3 = (struct Unkov028_020dd188 *) new COBJText;
     a0->mUnk_94 = v3;
     v3->mUnk_00->mUnk_08(v3, 1);
     a0->mUnk_0c = 0;
@@ -373,7 +373,7 @@ void UnkStruct_02109598::func_v0(UnkStruct_0211dda0 *p1) {
     a0->mUnk_14 = 0;
 }
 
-void UnkStruct_02109598::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
+void CSkyCaptureAddBrowserState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
     u8 b4[12];
 
     func_ov003_02109744(this, ((struct Unkov003_02109744V *) a1), a2, func_ov003_020fe698(), (s32) b4);
@@ -387,7 +387,7 @@ static inline BOOL func_ov003_02109744_inline2(struct Unk0200ac1c *a0) {
     return a0->mUnk_1c.mUnk_14 == 5;
 }
 
-s32 func_ov003_02109744(UnkStruct_02109598 *a0, struct Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4) {
+s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, struct Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4) {
     struct Unk02001d9c *a;
     UnkStruct_020aa0f4 *b;
 
@@ -483,8 +483,8 @@ s32 func_ov003_02109744(UnkStruct_02109598 *a0, struct Unkov003_02109744V *a1, s
     return 0;
 }
 
-void UnkStruct_02109598::func_v5() {
-    Unk0200b300 *v2;
+void CSkyCaptureAddBrowserState::func_v5() {
+    CG2DCell *v2;
 
     func_02006d98((struct Unk02006d08_4 *) mUnk_94);
     if (mUnk_94 != NULL) {
@@ -502,7 +502,7 @@ void UnkStruct_02109598::func_v5() {
     func_0205f410(&data_020bd444);
 }
 
-void UnkStruct_02109598::func_v4() {
+void CSkyCaptureAddBrowserState::func_v4() {
     if (mUnk_17 < 3) {
         return;
     }
@@ -557,4 +557,4 @@ void func_ov003_02109d30(struct Unkov003_02109d30 *a0) {
     (*v1)->mUnk_28(v1, 0);
 }
 
-UnkStruct_02109598::~UnkStruct_02109598() {}
+CSkyCaptureAddBrowserState::~CSkyCaptureAddBrowserState() {}

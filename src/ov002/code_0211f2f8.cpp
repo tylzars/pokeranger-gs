@@ -612,8 +612,7 @@ s32 func_ov002_0211f7ec(s32 *a0) {
     if (v1 == 0) {
         return 0;
     }
-    ((UnkStruct_020103f4 *) func_02012dd0(
-         (struct Unk02012dd0Z *) ((UnkStruct_020d3fe4 *) data_ov002_021260e0)->mUnk_1f38, v1->mUnk_85c))
+    ((CActor *) func_02012dd0((struct Unk02012dd0Z *) ((CFieldContext *) data_ov002_021260e0)->mUnk_1f38, v1->mUnk_85c))
         ->mUnk_12c = *a0;
     return 0;
 }
@@ -911,7 +910,7 @@ s32 func_ov002_0211f93c(void) {
 s32 func_ov002_0211f994(s32 *a0) {
     void *v2;
 
-    v2 = ((UnkStruct_020d3fe4 *) data_ov002_021260e0)->func_v11(-1);
+    v2 = ((CFieldContext *) data_ov002_021260e0)->func_v11(-1);
     if (v2 != 0) {
         func_ov002_021005e0(v2);
         func_02010968(v2, (u16) *a0);

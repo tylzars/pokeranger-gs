@@ -46,13 +46,13 @@ void UnkStruct_0211c94c::func_v8(s32 a1) {
     mUnk_23b0 = new UnkStruct_0211db2c();
     mUnk_23b0->func_v2(a1);
     func_02022f5c(&data_020b6468);
-    ((UnkStruct_02062ee0 *) &data_020c15a8)->func_02012fe4();
+    ((CTutorialManage *) &data_020c15a8)->func_02012fe4();
     mUnk_d24.mUnk_00 = (s32) data_ov003_02122cd8;
     struct Unkov003_0211e4dc *v5 = (struct Unkov003_0211e4dc *) &mUnk_e08;
     func_ov003_0210ec64((struct Unkov003_0210ec64 *) mUnk_e54, (struct Unkov003_0211e4dc *) v5);
     data_020bd31c->func_02058300(1, (struct UnkStruct_020dad98 *) &mUnk_e08, 0);
     func_020586c8((struct Unk020586c8Z *) data_020bd31c);
-    func_0205a4dc((UnkStruct_0205a4dc *) data_020bd31c, 0, 0);
+    func_0205a4dc((CPlayerGauge *) data_020bd31c, 0, 0);
     func_0205a6a4((struct Unk020b617c_3 *) data_020bd31c, 1, 0);
     func_0205a6a4((struct Unk020b617c_3 *) data_020bd31c, 2, 0);
     struct Unk020bd31c *v2 = (struct Unk020bd31c *) data_020bd31c;

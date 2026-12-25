@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_ov018_020d00c0;
+class CStylerCustomScene;
 struct Unkov018_020d3f70Z;
 
 struct Unkov018_020d3f70Z {
@@ -11,5 +11,5 @@ struct Unkov018_020d3f70Z {
 
 extern struct Unkov018_020d3f70Z data_ov018_020d5320;
 
-s32 func_ov018_020d3f70(UnkStruct_ov018_020d00c0 *a0, s32 a1);
-void func_ov018_020d3fcc(UnkStruct_ov018_020d00c0 *a0);
+s32 func_ov018_020d3f70(CStylerCustomScene *a0, s32 a1);
+void func_ov018_020d3fcc(CStylerCustomScene *a0);

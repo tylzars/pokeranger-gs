@@ -4,8 +4,8 @@
 
 struct Unk01ff8050B;
 struct Unk02026704Y;
-class UnkStruct_020103f4;
-class UnkStruct_020f63c8;
+class CActor;
+class CFieldActor;
 struct Unkov002_0211874cZ;
 struct Unkov002_02118cacZ;
 struct Unkov002_02119644;
@@ -30,8 +30,8 @@ struct Unkov002_02119644 {
     /* 18 */ s32 mUnk_18;
 };
 
-UnkStruct_020103f4 *func_ov002_021183fc(struct Unk02026704Y *a0);
-UnkStruct_020f63c8 *func_ov002_02118414(u32 a0, s32 a1);
+CActor *func_ov002_021183fc(struct Unk02026704Y *a0);
+CFieldActor *func_ov002_02118414(u32 a0, s32 a1);
 s32 func_ov002_02118680(struct Unkov002_02119644 *a0);
 s32 func_ov002_0211869c(void);
 s32 func_ov002_021186bc(s32 *a0);

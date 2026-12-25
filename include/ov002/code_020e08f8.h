@@ -8,13 +8,13 @@ struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 
-class UnkStruct_021210e0 : public UnkStruct_02120e4c {
+class UnkStruct_021210e0 : public CFieldState {
 public:
     ~UnkStruct_021210e0();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 04 */ u8 pad_04[0x10];
     /* 14 */ struct UnkStruct_020f6224 mUnk_14;

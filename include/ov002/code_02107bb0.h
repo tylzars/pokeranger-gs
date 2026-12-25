@@ -5,13 +5,13 @@
 #include "ov002/code_02106254.h"
 
 struct Unkov002_02107ebcZ;
-class UnkStruct_02106cc4;
+class CFieldUpperNormal;
 struct Unkov002_02106884B;
 
-class UnkStruct_021081e0 : public UnkStruct_02124a90 {
+class CFieldUpperSingle : public UnkStruct_02124a90 {
 public:
-    UnkStruct_021081e0();
-    virtual ~UnkStruct_021081e0();
+    CFieldUpperSingle();
+    virtual ~CFieldUpperSingle();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -34,4 +34,4 @@ void func_ov002_02107bb0(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_ov002_02107cd8(s32 a0);
 void func_ov002_02107ebc(struct Unkov002_02107ebcZ *a0);
 void func_ov002_02107f5c(s32 a0);
-s32 func_ov002_02108184(UnkStruct_02106cc4 *a0);
+s32 func_ov002_02108184(CFieldUpperNormal *a0);

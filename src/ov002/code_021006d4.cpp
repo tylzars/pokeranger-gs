@@ -46,7 +46,7 @@ s32 UnkStruct_020ffee4::func_v0(s32 a1, s32 a2) {
     }
 }
 
-s32 UnkStruct_020ffee4::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 UnkStruct_020ffee4::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if (mUnk_83c < 0) {
             if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
@@ -67,22 +67,22 @@ s32 UnkStruct_020ffee4::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 UnkStruct_020ffee4::func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 UnkStruct_020ffee4::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 UnkStruct_020ffee4::func_v3(UnkStruct_020d3fe4 *a1) {
+s32 UnkStruct_020ffee4::func_v3(CFieldContext *a1) {
     return 0;
 }
 
-void UnkStruct_020ffee4::func_v5(UnkStruct_020d3fe4 *a1) {}
+void UnkStruct_020ffee4::func_v5(CFieldContext *a1) {}
 
 static inline BOOL func_ov002_02100890_inline(s32 a) {
     return a != 0;
 }
 
 s32 UnkStruct_020ffee4::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    UnkStruct_020d3fe4 *g = data_ov002_021260e0;
+    CFieldContext *g = data_ov002_021260e0;
     if (mUnk_7f4 != 3 && mUnk_7f4 != 6 && g->func_v22(-1) != 0 && !func_ov002_02100890_inline(mUnk_848) &&
         (mUnk_83c != 2 || mUnk_840 == 0)) {
         if (mUnk_83c >= 0 && mUnk_840 != 0) {
@@ -1178,23 +1178,25 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
     sp1c.mUnk_00 = v15;
     v16 = &sp1c;
     if (a9 != 0 && v8) {
-        v17 = func_02040834((UnkStruct_02040b98 *) v8,
-                            func_02040910((UnkStruct_02040b98 *) v8, (struct Unk02040860 *) v16));
+        v17 = func_02040834((CMapPlacementDataLayerWallAttribute *) v8,
+                            func_02040910((CMapPlacementDataLayerWallAttribute *) v8, (struct Unk02040860 *) v16));
         v18 = 0;
         if (v9) {
-            v18 = func_02040d1c((UnkStruct_02040e30 *) v9,
-                                func_02040df8((UnkStruct_02040e30 *) v9, (struct Unk02040860 *) &sp1c));
+            v18 =
+                func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v9,
+                              func_02040df8((CMapPlacementDataLayerFloorAttribute *) v9, (struct Unk02040860 *) &sp1c));
         }
         v19 = &sp1c;
         while (func_02040980(v17) != 0 || v17 == 0x3d || v18 == 0xe || v18 == 0x1f || func_02040980(v17) != 0) {
             sp1c.mUnk_04 = sp1c.mUnk_04 + 0x10000;
             a0->mUnk_858 = a0->mUnk_858 + 0x10000;
             v6 += 0x10000;
-            v17 = func_02040834((UnkStruct_02040b98 *) v8,
-                                func_02040910((UnkStruct_02040b98 *) v8, (struct Unk02040860 *) v19));
+            v17 = func_02040834((CMapPlacementDataLayerWallAttribute *) v8,
+                                func_02040910((CMapPlacementDataLayerWallAttribute *) v8, (struct Unk02040860 *) v19));
             if (v9) {
-                v18 = func_02040d1c((UnkStruct_02040e30 *) v9,
-                                    func_02040df8((UnkStruct_02040e30 *) v9, (struct Unk02040860 *) v19));
+                v18 = func_02040d1c(
+                    (CMapPlacementDataLayerFloorAttribute *) v9,
+                    func_02040df8((CMapPlacementDataLayerFloorAttribute *) v9, (struct Unk02040860 *) v19));
             }
         }
     }

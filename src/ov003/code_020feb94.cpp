@@ -319,7 +319,7 @@ void func_ov003_020fee4c(struct Unkov003_020d2284_2 *a0, struct Unkov003_020fee4
     struct Unkov003_020fee4cB *v2 = &a1->mUnk_20;
     v3 = 0;
     for (; v3 < a1->mUnk_1c; v3++) {
-        v5 = (struct Unkov003_020f4954 *) new UnkStruct_020ffbb8;
+        v5 = (struct Unkov003_020f4954 *) new CCommuCapturePokemonNormalState;
         func_ov003_020d37a4((struct Unkov003_020d2284 *) a0, (s32) v2, (void *) v5);
         v2++;
     }
@@ -467,7 +467,7 @@ void UnkStruct_0211c720::func_v5(s32 a1) {
             func_0205a9d8((struct Unk0205a9d8 *) data_020bd31c);
         }
         mUnk_22c = func_ov003_020fefb4_inline(this)->func_020441a8();
-        UnkStruct_0205a4dc *r = data_020bd31c;
+        CPlayerGauge *r = data_020bd31c;
         r->func_0205a868(func_ov003_020fefb4_inline(this)->func_020441a8());
         s32 i;
         struct Unkov002_0210d3ecD *l = (struct Unkov002_0210d3ecD *) data_020bd31c->mUnk_2218;

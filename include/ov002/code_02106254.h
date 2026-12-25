@@ -9,7 +9,7 @@
 struct Unkov002_02129980_4;
 struct Unk02018cb0Z;
 struct Unk02018cb0Z;
-class UnkStruct_02106564;
+class CFieldUpper;
 struct Unkov002_02106884B;
 struct Unkov002_02106970;
 struct Unkov002_02106cc4Z;
@@ -34,29 +34,29 @@ public:
     /* 04 */ s32 mUnk_04;
 };
 
-class UnkStruct_02124a50 : public UnkStruct_02124a90 {
+class CUpperScreenBaseReload : public UnkStruct_02124a90 {
 public:
-    UnkStruct_02124a50() {
+    CUpperScreenBaseReload() {
         mUnk_04 = 1;
     }
-    virtual ~UnkStruct_02124a50();
+    virtual ~CUpperScreenBaseReload();
 };
 
 struct UnkStruct_02106cc4B {
     /* 00 */ struct Unk0200a910 mUnk_00[2];
-    /* b0 */ struct Unk0200b300 mUnk_b0[7];
+    /* b0 */ struct CG2DCell mUnk_b0[7];
 };
 
-class UnkStruct_02106cc4 : public UnkStruct_02124a50 {
+class CFieldUpperNormal : public CUpperScreenBaseReload {
 public:
-    UnkStruct_02106cc4();
+    CFieldUpperNormal();
     void func_ov002_021075b0(s32 a1, s32 a2, s32 a3);
     void func_ov002_021077b8();
     void func_ov002_02107bb0(s32 a1, s32 a2, s32 a3);
     void func_ov002_02107c98();
     void func_ov002_02107e00(s32 a1);
     void func_ov002_02107f5c();
-    virtual ~UnkStruct_02106cc4();
+    virtual ~CFieldUpperNormal();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -94,10 +94,10 @@ public:
     /* 2898 */ void *mUnk_2898[7];
 };
 
-class UnkStruct_02109720 : public UnkStruct_02124a90 {
+class CFieldUpperLobby : public UnkStruct_02124a90 {
 public:
-    UnkStruct_02109720();
-    virtual ~UnkStruct_02109720();
+    CFieldUpperLobby();
+    virtual ~CFieldUpperLobby();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -172,9 +172,9 @@ struct Unkov002_02106970 {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-void func_ov002_021065e8(UnkStruct_02106564 *a0);
-void func_ov002_02106654(UnkStruct_02106564 *a0, s32 a1);
-void func_ov002_021068a8(UnkStruct_02106564 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_ov002_021065e8(CFieldUpper *a0);
+void func_ov002_02106654(CFieldUpper *a0, s32 a1);
+void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1);
 
 extern char data_ov002_02124744[];

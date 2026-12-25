@@ -145,7 +145,7 @@ typedef s32 (*FN)(...);
 s32 func_ov002_020de9e8(...);
 s32 func_ov002_020dea6c(...);
 
-void UnkStruct_020dbab8::func_v0(s32 a1, s32 a2) {
+void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
     BOOL v4;
     s32 v9;
     struct Unk0205f2b4 *v2;
@@ -167,10 +167,10 @@ void UnkStruct_020dbab8::func_v0(s32 a1, s32 a2) {
             if (func_ov002_020dea6c(mUnk_7a8) == 1) {
                 return;
             }
-            if (mUnk_74 > 0 && mUnk_7ac != (UnkStruct_020f97d4 *) a2) {
+            if (mUnk_74 > 0 && mUnk_7ac != (CFieldPokemon *) a2) {
                 return;
             }
-            v3 = ((UnkStruct_020f97d4 *) mUnk_7a8)->mUnk_838;
+            v3 = ((CFieldPokemon *) mUnk_7a8)->mUnk_838;
             v2 = ((UnkStruct_020ed9e8 *) a2)->mUnk_920;
             if (v3->mUnk_30 != v2->mUnk_13) {
                 return;
@@ -178,7 +178,7 @@ void UnkStruct_020dbab8::func_v0(s32 a1, s32 a2) {
             if (v3->mUnk_31 < v2->mUnk_14) {
                 return;
             }
-            mUnk_7ac = (UnkStruct_020f97d4 *) a2;
+            mUnk_7ac = (CFieldPokemon *) a2;
             mUnk_580 = 1;
             mUnk_578 = 1;
             v4 = 0;
@@ -186,8 +186,8 @@ void UnkStruct_020dbab8::func_v0(s32 a1, s32 a2) {
                 func_0204f3a8((struct Unk0204f2c4_41 *) ((u8 *) mUnk_7a8 + 0x1d8), 6);
                 func_ov002_020f7764((struct Unkov002_020f7764Z *) mUnk_7a8, 0x21f, -1);
                 func_ov002_020f7764((struct Unkov002_020f7764Z *) mUnk_7ac, 0x7fca, -1);
-                mUnk_78[mUnk_74] = (UnkStruct_020f97d4 *) mUnk_7a8;
-                mUnk_98[mUnk_74] = ((UnkStruct_020f97d4 *) mUnk_7a8)->mUnk_838->mUnk_56;
+                mUnk_78[mUnk_74] = (CFieldPokemon *) mUnk_7a8;
+                mUnk_98[mUnk_74] = ((CFieldPokemon *) mUnk_7a8)->mUnk_838->mUnk_56;
                 mUnk_74++;
                 mUnk_54 = 1;
                 mUnk_5c = 0;
@@ -199,8 +199,8 @@ void UnkStruct_020dbab8::func_v0(s32 a1, s32 a2) {
                     ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x20);
                 }
             } else if (mUnk_74 == 0) {
-                mUnk_78[mUnk_74] = (UnkStruct_020f97d4 *) mUnk_7a8;
-                mUnk_98[mUnk_74] = ((UnkStruct_020f97d4 *) mUnk_7a8)->mUnk_838->mUnk_56;
+                mUnk_78[mUnk_74] = (CFieldPokemon *) mUnk_7a8;
+                mUnk_98[mUnk_74] = ((CFieldPokemon *) mUnk_7a8)->mUnk_838->mUnk_56;
                 mUnk_74++;
                 mUnk_54 = 0;
                 v4 = 1;
@@ -680,11 +680,11 @@ void func_ov002_020dd59c(struct Unkov002_020dc6d4_2 *a0, struct Unkov002_020dbcd
     } while (v1 < a0->mUnk_74);
 }
 
-static inline void func_ov002_020dd648_inline(UnkStruct_020f97d4 *a0, s32 a1) {
+static inline void func_ov002_020dd648_inline(CFieldPokemon *a0, s32 a1) {
     *(s32 *) ((u8 *) a0 + 0x12c) = a1;
 }
 
-void UnkStruct_020dbab8::func_ov002_020dd518(s32 a1) {
+void CFieldTargetClearState::func_ov002_020dd518(s32 a1) {
     UnkStruct_02002190 *m;
     s32 n;
 
@@ -702,11 +702,11 @@ void UnkStruct_020dbab8::func_ov002_020dd518(s32 a1) {
 
 // non-matching: pool, regs, order
 void func_ov002_020dd648(UnkStruct_ov002_020df740 *a0, s32 a1) {
-    UnkStruct_020dbab8 *p;
+    CFieldTargetClearState *p;
     s32 v;
     s32 i;
 
-    p = (UnkStruct_020dbab8 *) a0;
+    p = (CFieldTargetClearState *) a0;
     v = a1 & 6;
     if (a1 & 1) {
         if (p->mUnk_54 == 0) {

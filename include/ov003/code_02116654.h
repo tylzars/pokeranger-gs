@@ -35,8 +35,8 @@ public:
 
     /* 204 */ s32 mUnk_204;
     /* 208 */ struct Unkov003_0211db2cB mUnk_208[32];
-    /* 388 */ UnkStruct_0211754c mUnk_388;
-    /* 564 */ UnkStruct_0200e470 mUnk_564;
+    /* 388 */ CSkyRatiButton mUnk_388;
+    /* 564 */ CActorDataManage mUnk_564;
 };
 
 struct Unkov003_020e94d4X {

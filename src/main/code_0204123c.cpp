@@ -86,13 +86,13 @@ void func_0204123c(struct Unk020411c4_2 *a0, s32 a1, s32 a2) {
     v1 = a2 - a0->mUnk_bc;
     sp20 = a0->mUnk_8c;
     sp1c = a0->mUnk_90;
-    ((UnkStruct_02040e90 *) a0)->func_020416f8(&sp20, &sp1c, &sp18, &sp14);
+    ((CFieldUpperMap *) a0)->func_020416f8(&sp20, &sp1c, &sp18, &sp14);
     v3 = sp20 + sp18;
     v4 = sp1c + sp14;
-    ((UnkStruct_02040e90 *) a0)->func_020417f0(v2, v1);
+    ((CFieldUpperMap *) a0)->func_020417f0(v2, v1);
     sp10 = a0->mUnk_8c;
     spc = a0->mUnk_90;
-    ((UnkStruct_02040e90 *) a0)->func_020416f8(&sp10, &spc, &sp8, &sp4);
+    ((CFieldUpperMap *) a0)->func_020416f8(&sp10, &spc, &sp8, &sp4);
     v5 = sp8;
     v6 = sp10;
     v8 = sp4;
@@ -240,7 +240,7 @@ void func_02041454(struct Unk020411c4_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 
 extern "C" void func_02074c58(void *a0, s32 a1, s32 a2, s32 a3);
 
-void UnkStruct_02040e90::func_020416f8(s32 *a1, s32 *a2, s32 *a3, s32 *a4) {
+void CFieldUpperMap::func_020416f8(s32 *a1, s32 *a2, s32 *a3, s32 *a4) {
     s32 v1;
     s32 v2;
 
@@ -290,12 +290,12 @@ u16 *func_020417a4(struct Unk020411c4 *a0, struct Unk020417a4Z *a1, s32 a2, s32 
     return &v1->mUnk_00[v4 + (v5 >> 0x16)];
 }
 
-void UnkStruct_02040e90::func_020417f0(s32 a1, s32 a2) {
+void CFieldUpperMap::func_020417f0(s32 a1, s32 a2) {
     mUnk_8c = a1;
     mUnk_90 = a2;
 }
 
-void UnkStruct_02040e90::func_020417fc(s32 a1, s32 a2) {
+void CFieldUpperMap::func_020417fc(s32 a1, s32 a2) {
     mUnk_6c = 0x200;
     mUnk_70 = 0x200;
     mUnk_7c = 0x100;
@@ -305,7 +305,7 @@ void UnkStruct_02040e90::func_020417fc(s32 a1, s32 a2) {
     mUnk_60 = func_02041830();
 }
 
-void *UnkStruct_02040e90::func_02041830() {
+void *CFieldUpperMap::func_02041830() {
     s32 v1;
 
     v1 = mUnk_04.mUnk_00;

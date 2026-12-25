@@ -12,7 +12,7 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205c43c.h"
 
-void UnkStruct_ov008_020d00c0::func_v10() {
+void CBrowserScene::func_v10() {
     UnkStruct_020aa770 *v1;
     s32 v2;
     s32 v3;

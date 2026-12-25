@@ -12,9 +12,9 @@
 struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
 struct Unk020c15a8_25;
-struct UnkStruct_020d3fe4;
+struct CFieldContext;
 void func_02022d24(struct Unk02022d24Z_2 *a0, struct Unk02022d24Y_2 *a1);
-void func_ov002_020d8bd0(UnkStruct_020d3fe4 *a0);
+void func_ov002_020d8bd0(CFieldContext *a0);
 void func_ov002_02105cac(struct Unk020c15a8_25 *a0);
 
 struct Unk02056300_62 {
@@ -1074,7 +1074,7 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
     v3 = a0->mUnk_22b8;
     if (v3 == 0xffff || !(conv020d5f14(v3) == conv020d5f14(a1->mUnk_72) && a0->mUnk_21b8 == 0)) {
         if (*(s8 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11(-1) + 0x83c) < 0) {
-            func_ov002_020d8bd0((UnkStruct_020d3fe4 *) a0);
+            func_ov002_020d8bd0((CFieldContext *) a0);
             v7 = a1->mUnk_72;
             v8 = -1;
             switch (v7) {
@@ -1102,7 +1102,7 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
                     v10 = 0;
                     break;
             }
-            ((UnkStruct_020d3fe4 *) a0)->func_ov002_020d8cf8(v10, v8);
+            ((CFieldContext *) a0)->func_ov002_020d8cf8(v10, v8);
             a0->mUnk_21b8 = 0;
         }
     }
@@ -1126,12 +1126,12 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
         v14 = a0->mUnk_128;
         ((UnkVirtuals *) v14)->func_v5(1, 0);
         if (a1->mUnk_72 == 1) {
-            func_ov002_020f7724((UnkStruct_020f63c8 *) a0->mUnk_128, 0x1cc, 0x40);
+            func_ov002_020f7724((CFieldActor *) a0->mUnk_128, 0x1cc, 0x40);
             v16 = a0->mUnk_128;
             v16->mUnk_7b4 = 0;
             v16->mUnk_7b5 = -0x18;
         } else {
-            func_ov002_020f7724((UnkStruct_020f63c8 *) a0->mUnk_128, 0x1cc, 0x18);
+            func_ov002_020f7724((CFieldActor *) a0->mUnk_128, 0x1cc, 0x18);
             v17 = a0->mUnk_128;
             v17->mUnk_7b4 = 0;
             v17->mUnk_7b5 = 0;
@@ -1140,7 +1140,7 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
     if (a1->mUnk_72 == 1) {
         ((UnkVirtuals *) &a0->mUnk_128->mUnk_5e0)->func_v7();
     } else {
-        func_ov002_020f6cf8((UnkStruct_020f63c8 *) a0->mUnk_128);
+        func_ov002_020f6cf8((CFieldActor *) a0->mUnk_128);
     }
     func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, (struct Unk02022d24Y_2 *) a1);
     v20 = v1->mUnk_26;
@@ -1163,7 +1163,7 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
     } else {
         data_020b617c.func_02021cf0(0x1b5);
     }
-    ((UnkStruct_020d3fe4 *) a0)->func_ov002_020d6408((struct Unk020d6408G *) a1, 0, 0);
+    ((CFieldContext *) a0)->func_ov002_020d6408((struct Unk020d6408G *) a1, 0, 0);
     data_020b617c.func_02021d00();
     data_020b617c.func_02021d0c(-1);
     v24 = *(s8 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11(-1) + 0x83c);
@@ -1183,9 +1183,9 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
                 (struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_2fc.mUnk_1c78, 8);
             if (v25) {
                 v26 = a0->mUnk_128;
-                v27 = func_02040d1c(
-                    (UnkStruct_02040e30 *) v25,
-                    func_02040df8((UnkStruct_02040e30 *) v25, (struct Unk02040860 *) v26->mUnk_00->mUnk_2c(v26)));
+                v27 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v25,
+                                    func_02040df8((CMapPlacementDataLayerFloorAttribute *) v25,
+                                                  (struct Unk02040860 *) v26->mUnk_00->mUnk_2c(v26)));
                 if (v27 == 0xe || v27 == 0x1f) {
                     v28 = a0->mUnk_128;
                     v28->mUnk_00->mUnk_14(v28, 0x40000, 0);

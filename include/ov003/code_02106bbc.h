@@ -8,7 +8,7 @@ struct UnkStruct_0200e61c;
 struct UnkStruct_0210fb5c;
 class UnkStruct_ov003_0211aa30;
 
-class UnkStruct_0210b998 : public UnkStruct_020103f4 {
+class UnkStruct_0210b998 : public CActor {
 public:
     void func_ov003_0210b998(s32 a, s32 b);
     void func_ov003_0210ba24(s32 a, s32 b);

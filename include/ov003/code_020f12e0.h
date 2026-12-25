@@ -11,7 +11,7 @@ struct Unkov003_020f0fa4_7;
 struct Unk01ff8050B;
 struct Unk020126e4;
 struct Unk0204f71c;
-class UnkStruct_020edb9c;
+class CCapturePokemon;
 struct Unkov003_020f0b38;
 struct Unkov003_020f0fa4Z;
 struct Unkov003_020f0b38C;
@@ -83,13 +83,13 @@ struct Unkov003_020f0b38C {
 
 struct Unkov003_020f158cZ {
     /* 000 */ s32 pad_00[455];
-    /* 71c */ UnkStruct_020edb9c *mUnk_71c;
+    /* 71c */ CCapturePokemon *mUnk_71c;
 };
 
 void func_ov003_020f12e0(struct Unkov003_020f0fa4_7 *a0, s32 a1, s32 a2);
 void func_ov003_020f147c(struct Unkov003_020f147c *a0, s32 a1);
 void func_ov003_020f14dc(s32 a0, struct Unkov003_0211e4dc *a1);
-void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, UnkStruct_020edb9c *a1);
+void func_ov003_020f158c(struct Unkov003_020f158cZ *a0, CCapturePokemon *a1);
 void func_ov003_020f1720(struct Unk020108b8_10 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020f1904(struct Unk020108b8_10 *a0, s32 a1);
 void func_ov003_020f1a0c(struct Unkov003_020f1a0cX *a0);

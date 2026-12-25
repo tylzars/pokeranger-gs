@@ -10,11 +10,11 @@
 #include "main/code_0201071c.h"
 #include "main/code_0201c47c.h"
 
-static inline BOOL func_ov002_020e0dc4_inline(UnkStruct_020f63c8 *a) {
+static inline BOOL func_ov002_020e0dc4_inline(CFieldActor *a) {
     return a->mUnk_7e0 != 0;
 }
 
-static inline void func_ov002_020e0dc4_inline2(struct UnkStruct_02012934 *a, UnkStruct_020f63c8 *b) {
+static inline void func_ov002_020e0dc4_inline2(struct UnkStruct_02012934 *a, CFieldActor *b) {
     a->func_v5((struct Unk01ff8050B **) b);
 }
 
@@ -27,7 +27,7 @@ static inline void func_ov002_020e0dc4_inline3(struct UnkStruct_020d3894 *a, s32
 }
 
 // non-matching: regs, sched: ldr r1 at +0x4bc, add r0 at +0x4c0 vs add r2 at +0x4bc, ldr r1 at +0x4c0
-void UnkStruct_02121128::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
+void UnkStruct_02121128::func_v1(CFieldContext *a, s32 b) {
     if (mUnk_04 <= 4) {
         func_ov002_020e0dc4_inline3(&a->mUnk_b0, 0, 0, 0x3000);
     }
@@ -49,7 +49,7 @@ void UnkStruct_02121128::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
             mUnk_04 = 3;
             break;
         case 3:
-            mUnk_10 = (UnkStruct_020f63c8 *) (struct Unk01ff8050B **) func_02012934(
+            mUnk_10 = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
                 (struct Unk02012934B *) &data_ov002_02126138, NULL, 1);
             mUnk_10->func_v10(a->func_v11(-1)->func_v11());
             func_02010668(mUnk_10, mUnk_0c, 0);
@@ -95,7 +95,7 @@ void UnkStruct_02121128::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
             func_ov002_020ea78c((struct Unkov002_020ea78c *) &data_ov002_0212981c,
                                 (struct Unk020031ac *) a->func_v11(-1)->func_v11());
             func_ov002_020eb454((struct UnkStruct_020eb454 *) &data_ov002_02129858, a->func_v11(-1)->func_v11());
-            UnkStruct_020103f4 *c = a->mUnk_12c;
+            CActor *c = a->mUnk_12c;
             if (c != NULL) {
                 c->func_v10(a->func_v11(-1)->func_v11());
             }

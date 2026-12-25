@@ -20,7 +20,7 @@ struct Unk0206297c;
 struct Unk02062c5cZ;
 struct Unk02062d28B;
 struct Unk02062d28C;
-class UnkStruct_020dc1ec;
+class CMultiPlayQuestSelectMemberScene;
 
 struct Unk02062414Z {
     /* 0000 */ s32 pad_00[2283];
@@ -111,7 +111,7 @@ extern "C" {
 }
 #endif
 
-void func_02062400(UnkStruct_020dc1ec *a0, s32 a1, s32 a2, s32 a3);
+void func_02062400(CMultiPlayQuestSelectMemberScene *a0, s32 a1, s32 a2, s32 a3);
 void func_02062414(struct Unk02062414Z *a0);
 void func_02062474(struct Unk02062474Z *a0, s32 a1, s32 a2);
 s32 func_020624bc(struct Unk020624bcZ *a0, s32 a1);

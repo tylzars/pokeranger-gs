@@ -1,6 +1,6 @@
 #include "main/code_020596a0.h"
 
-void UnkStruct_0205a4dc::func_020596a0() {
+void CPlayerGauge::func_020596a0() {
     if (mUnk_1610 == 0) {
         mUnk_14[0].func_v9(mUnk_1668.mUnk_00 + mUnk_1658.mUnk_00, mUnk_1668.mUnk_04 + 0xa0000 + mUnk_1658.mUnk_04);
         mUnk_14[1].func_v9(mUnk_1668.mUnk_00 + 0x58000 + mUnk_1658.mUnk_00,

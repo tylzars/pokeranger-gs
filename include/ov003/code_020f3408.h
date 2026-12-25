@@ -7,7 +7,7 @@ struct Unkov003_020f360cV;
 struct Unkov003_020f360cZ;
 struct Unk01ff8050B;
 struct Unk02012f04B;
-class UnkStruct_020edb9c;
+class CCapturePokemon;
 class UnkStruct_0211d438;
 struct Unkov003_020d1578B;
 struct Unkov003_020f0b38;
@@ -15,7 +15,7 @@ struct Unkov003_020f0fa4;
 struct Unkov003_020f3464Y;
 struct Unkov003_020f49f0Z;
 
-class UnkStruct_0211bcb4 : public UnkStruct_02012764 {
+class UnkStruct_0211bcb4 : public CActorManage {
 public:
     virtual ~UnkStruct_0211bcb4();
     virtual void func_v6(s32 a1);
@@ -26,9 +26,9 @@ public:
     /* 1f */ u8 pad_1f[0x1];
 };
 
-class UnkStruct_0211bd50 {
+class CCapturePokemonState {
 public:
-    UnkStruct_0211bd50() : mUnk_04(0), mUnk_08(0) {}
+    CCapturePokemonState() : mUnk_04(0), mUnk_08(0) {}
     virtual void func_v0();
     virtual void func_v1(s32 a1, struct Unkov003_020f49f0Z **a2) = 0;
     virtual void func_v2();
@@ -48,4 +48,4 @@ void func_ov003_020f3464(struct Unk02012f04B *a0);
 void func_ov003_020f34cc(struct Unk02012f04B *a0);
 void func_ov003_020f35b8(void *a0, struct Unkov003_020d1578B *a1, s32 a2);
 struct Unkov003_020f360cV *func_ov003_020f360c(UnkStruct_0211d438 *a0, struct Unkov003_020f360cZ *a1,
-                                               UnkStruct_020edb9c *a2);
+                                               CCapturePokemon *a2);

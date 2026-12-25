@@ -6,18 +6,18 @@
 #include "main/code_02046f1c.h"
 #include "main/code_02000b98.h"
 
-UnkStruct_ov005_020d00c0::UnkStruct_ov005_020d00c0() {
+CCommuAreaChangeScene::CCommuAreaChangeScene() {
     mUnk_10 = 0;
 }
 
-UnkStruct_ov005_020d00c0::~UnkStruct_ov005_020d00c0() {}
+CCommuAreaChangeScene::~CCommuAreaChangeScene() {}
 
-void UnkStruct_ov005_020d00c0::func_v10() {}
+void CCommuAreaChangeScene::func_v10() {}
 
-void UnkStruct_ov005_020d00c0::func_v12() {}
+void CCommuAreaChangeScene::func_v12() {}
 
-s32 UnkStruct_ov005_020d00c0::func_v2() {
+s32 CCommuAreaChangeScene::func_v2() {
     func_ov005_020d0154(this);
 }
 
-void UnkStruct_ov005_020d00c0::func_v3() {}
+void CCommuAreaChangeScene::func_v3() {}

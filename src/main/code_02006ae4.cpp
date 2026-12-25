@@ -110,17 +110,17 @@ u16 *func_02006bac(void *a0, s32 a1) {
     return ret;
 }
 
-void UnkStruct_020064ac::func_v11(s32 a1, s32 a2) {
+void CBGText::func_v11(s32 a1, s32 a2) {
     func_02007ae8((struct Unk02007ae8 *) mUnk_18, a1, a2);
 }
 
-void UnkStruct_020064ac::func_v12(s32 a1) {
+void CBGText::func_v12(s32 a1) {
     func_02007af4((struct Unk02007af4 *) mUnk_18, a1);
 }
 
-void UnkStruct_020064ac::func_v10() {}
+void CBGText::func_v10() {}
 
-s32 UnkStruct_020064ac::func_v9() {
+s32 CBGText::func_v9() {
     return 0;
 }
 
@@ -263,7 +263,7 @@ struct Unk02006cf8_4 {
     /* 148 */ struct Unkov026_020dcfac_5 mUnk_148;
 };
 
-UnkStruct_02006cf8::UnkStruct_02006cf8() {}
+COBJText::COBJText() {}
 
 struct Unk0200b8f8_12 {
     /* 00 */ struct Unk0201eb90_7 *mUnk_00;
@@ -447,11 +447,11 @@ struct Unk02006d08_4 {
     /* 13b0 */ s32 mUnk_13b0;
 };
 
-UnkStruct_02006cf8::~UnkStruct_02006cf8() {
+COBJText::~COBJText() {
     func_02006d98((struct Unk02006d08_4 *) this);
 }
 
-void UnkStruct_02006cf8::func_v2(s32 a1) {
+void COBJText::func_v2(s32 a1) {
     if (mUnk_08 != 0) {
         return;
     }
@@ -480,7 +480,7 @@ void func_02006d98(struct Unk02006d08_4 *a0) {
 // non-matching: size, frame: 4 bytes larger (0x27c vs 0x278); 84 words differ (first +0x0)
 void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
                    s32 a12, s32 a13, s32 a14) {
-    UnkStruct_02006cf8 *v17 = (UnkStruct_02006cf8 *) a0;
+    COBJText *v17 = (COBJText *) a0;
     struct Unk0200696cB *v1;
     struct Unk0200696cB *v2;
     s32 v3;
@@ -654,7 +654,7 @@ void func_020070e0(struct Unk020070e0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     ((s32(*)(...)) func_020077f4)(&a0->mUnk_14, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, a5, a6);
 }
 
-void UnkStruct_02006cf8::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void COBJText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     if (a1 >= mUnk_10) {
         return;
     }
@@ -673,11 +673,11 @@ void func_020071e0(struct Unk020071e0 *a0, s32 a1, s32 a2, s32 a3) {
                   (s32) a3);
 }
 
-s32 UnkStruct_02006cf8::func_v6(s32 a1, void *a2) {
+s32 COBJText::func_v6(s32 a1, void *a2) {
     return func_0206ac44((NNSG2dFont *) func_02008fb8((s32) &data_020aa750, (s32) a1), 0, (u8 *) a2, 0);
 }
 
-void func_02007228(UnkStruct_02006cf8 *a0, s32 a1, s32 a2, s32 a3) {
+void func_02007228(COBJText *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk0200696cB *v1;
 
     if (a1 >= a0->mUnk_10) {
@@ -688,13 +688,13 @@ void func_02007228(UnkStruct_02006cf8 *a0, s32 a1, s32 a2, s32 a3) {
     v1->mUnk_2c = a3;
 }
 
-void func_0200724c(UnkStruct_02006cf8 *a0, s32 a1, s32 a2) {
+void func_0200724c(COBJText *a0, s32 a1, s32 a2) {
     if (a1 < a0->mUnk_10) {
         a0->mUnk_0c[a1].mUnk_14 = a2;
     }
 }
 
-s32 UnkStruct_02006cf8::func_v9(s32 a1) {
+s32 COBJText::func_v9(s32 a1) {
     return 0;
 }
 
@@ -705,7 +705,7 @@ static inline void Unk02006c4c_inline(struct Unk02006c4c *oam, s32 pa, s32 pb, s
     *(s16 *) &oam[3].pad_06[0] = pd;
 }
 
-void UnkStruct_02006cf8::func_v10(s32 a1) {
+void COBJText::func_v10(s32 a1) {
     struct Unk0200696cB *v1 = &mUnk_08[a1];
 
     mUnk_0c[a1].mUnk_0c = func_0206bdf4(mUnk_0c[a1].mUnk_00, v1->mUnk_30, v1->mUnk_34, v1->mUnk_28, v1->mUnk_2c, 0,
@@ -734,11 +734,11 @@ void UnkStruct_02006cf8::func_v10(s32 a1) {
     func_02006c4c(mUnk_0c[a1].mUnk_00, mUnk_0c[a1].mUnk_0c, 0, 0, 0, 0, mUnk_0c[a1].mUnk_1c, 0);
 }
 
-void UnkStruct_02006cf8::func_v11(s32 a1, s32 a2) {
+void COBJText::func_v11(s32 a1, s32 a2) {
     func_02007ae8((struct Unk02007ae8 *) mUnk_14, a1, a2);
 }
 
-void UnkStruct_02006cf8::func_v12(s32 a1) {
+void COBJText::func_v12(s32 a1) {
     func_02007af4((struct Unk02007af4 *) mUnk_14, a1);
 }
 

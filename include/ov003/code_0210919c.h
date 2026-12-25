@@ -10,17 +10,17 @@
 
 struct Unkov003_0210919cX;
 struct Unkov003_020d2284;
-class UnkStruct_021082c8;
-class UnkStruct_02109598;
+class CSkyMenuState;
+class CSkyCaptureAddBrowserState;
 class UnkStruct_0211dda0;
 struct Unkov003_021062b0X;
 struct Unkov003_02109744V;
 struct Unkov003_02109744Z;
 
-class UnkStruct_02109598 : public UnkStruct_0211cde4 {
+class CSkyCaptureAddBrowserState : public CSkyState {
 public:
-    UnkStruct_02109598();
-    ~UnkStruct_02109598();
+    CSkyCaptureAddBrowserState();
+    ~CSkyCaptureAddBrowserState();
     void func_ov003_02109744_inline(u8 a1) {
         mUnk_17 = a1;
         mUnk_14 = 0;
@@ -39,8 +39,8 @@ public:
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
     /* 18 */ UnkStruct_0200ab40 mUnk_18;
-    /* 90 */ Unk0200b300 *mUnk_90;
-    /* 94 */ UnkStruct_02006cf8 *mUnk_94;
+    /* 90 */ CG2DCell *mUnk_90;
+    /* 94 */ COBJText *mUnk_94;
 };
 
 struct Unkov003_02109744V {
@@ -68,6 +68,6 @@ struct Unkov003_02109598 {
 };
 
 s32 func_ov003_0210919c(struct Unkov003_0210919cX *a0, s32 a1, s32 a2, s32 a3);
-s32 func_ov003_021092d0(UnkStruct_021082c8 *a0, s32 a1, s32 a2, s32 a3);
+s32 func_ov003_021092d0(CSkyMenuState *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_0210945c(s32 a0);
-s32 func_ov003_02109744(UnkStruct_02109598 *a0, struct Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4);
+s32 func_ov003_02109744(CSkyCaptureAddBrowserState *a0, struct Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4);

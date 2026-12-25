@@ -100,7 +100,7 @@ s32 func_ov010_020d10d0(struct Unkov010_020d10d0Z *a0) {
     }
     func_02017f4c((struct Unk02017f7cY *) a0->mUnk_14, 0x1000);
     if (a0->mUnk_10 == 0) {
-        if (((UnkStruct_ov010_020d00c0 *) a0)->func_ov010_020d12d4() == 1) {
+        if (((CMapScene *) a0)->func_ov010_020d12d4() == 1) {
             return -2;
         }
         if (func_0201692c((struct Unk020169a8Z *) a0->mUnk_14, 1) == 0xb) {
@@ -139,12 +139,12 @@ s32 func_ov010_020d10d0(struct Unkov010_020d10d0Z *a0) {
     return -2;
 }
 
-void UnkStruct_ov010_020d00c0::func_v3() {
+void CMapScene::func_v3() {
     func_020182e8((u8 *) &mUnk_14);
 }
 
-void UnkStruct_ov010_020d00c0::func_v5() {}
+void CMapScene::func_v5() {}
 
-void UnkStruct_ov010_020d00c0::func_v7(s32 a1) {
+void CMapScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) &mUnk_14);
 }

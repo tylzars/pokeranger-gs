@@ -655,7 +655,7 @@ void func_ov003_0210d62c(struct Unkov003_0210a16c_7 *a0, s32 a1, s32 a2, s32 a3)
     struct Unkov003_0210c22cE **v1;
     struct Unkov003_0210c22cD **v2;
 
-    ((UnkStruct_0210bee0 *) a0)->func_ov003_0210c724(a1, a2, a3);
+    ((CSkyPlayer *) a0)->func_ov003_0210c724(a1, a2, a3);
     func_ov003_0210d69c(a0);
     if ((a0->mUnk_1e8 & 0x40000000) != 0) {
         func_0204f71c((struct Unk0204f71c_5 *) &a0->mUnk_258.mUnk_04.mUnk_64);
@@ -698,7 +698,7 @@ void func_ov003_0210d69c(struct Unkov003_0210a16c_7 *a0) {
     struct Unk0200fe58C_6 *v3;
     struct Unk0201071cF_4 *v4;
 
-    ((UnkStruct_02109db8 *) a0)->UnkStruct_02109db8::func_v3();
+    ((CSkyActor *) a0)->CSkyActor::func_v3();
     v1 = a0->mUnk_1e8;
     if (!((v1 & 0x10) != 0) || !(!(!(!((v1 = a0->mUnk_1c) == 0 || (v2 = a0->mUnk_10) == 0))))) {
         return;

@@ -1241,7 +1241,7 @@ void func_ov003_020dab38(struct Unkov003_020dab38 *a0) {
 extern u8 data_020a29a4[];
 s32 func_ov003_020f88bc(...);
 
-UnkStruct_ov003_020dab64::UnkStruct_ov003_020dab64() {}
+CCapturePichuSupport::CCapturePichuSupport() {}
 
 struct Unk02052d68 {
     /* 000 */ struct Unk020a8608_2 *mUnk_00;
@@ -1268,7 +1268,7 @@ struct Unk020a8608_2 {
 extern struct Unk020a8608_2 data_020a8608;
 struct Unk02052d68 *func_02052d68(...);
 
-UnkStruct_ov003_020dab64::~UnkStruct_ov003_020dab64() {}
+CCapturePichuSupport::~CCapturePichuSupport() {}
 
 struct Unkov003_020daef8Z {
     /* 00 */ u8 pad_00[0x4a];
@@ -1324,7 +1324,7 @@ void func_ov003_020daef8(struct Unkov003_020daef8X *a0) {
     a0->mUnk_1e4 = v3;
     do {
         func_02052e78((struct Unk02052e78X_2 *) v4, 0x10, (u8 *) ((u8 *) &data_ov003_0211e4dc));
-        func_02053038((UnkStruct_02052d68 *) v4, data_ov003_0211b044[v3]);
+        func_02053038((CPokemonSkill *) v4, data_ov003_0211b044[v3]);
         v4++;
         v3++;
     } while (v3 < 4);

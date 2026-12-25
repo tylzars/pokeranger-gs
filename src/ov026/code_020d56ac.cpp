@@ -799,13 +799,13 @@ void func_ov026_020d56ac(struct Unkov026_020d56ac *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_ov026_020d5964(UnkStruct_020d40f0 *a0) {
+void func_ov026_020d5964(CMultiPlayPartnerSelectScene *a0) {
     func_ov026_020d597c(a0);
     func_ov026_020d5a04(a0);
 }
 
 // non-matching: order: 19 words differ (first +0x10)
-void func_ov026_020d597c(UnkStruct_020d40f0 *a0) {
+void func_ov026_020d597c(CMultiPlayPartnerSelectScene *a0) {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = a0->mUnk_2400 == 0 && a0->mUnk_23e8 > 0;
@@ -823,7 +823,7 @@ struct Unkov026_020d5a04 {
     /* 25f0 */ s32 mUnk_25f0;
 };
 
-void func_ov026_020d5a04(UnkStruct_020d40f0 *a0) {
+void func_ov026_020d5a04(CMultiPlayPartnerSelectScene *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -879,7 +879,7 @@ struct Unkov026_020d5b9cZ {
     /* 25ec */ s32 mUnk_25ec;
 };
 
-void func_ov026_020d5d28(UnkStruct_020d40f0 *a0, s32 a1);
+void func_ov026_020d5d28(CMultiPlayPartnerSelectScene *a0, s32 a1);
 
 s32 func_ov026_020d5b9c(struct Unkov026_020d5b9cZ *a0, s32 a1) {
     s32 v1;
@@ -899,25 +899,25 @@ s32 func_ov026_020d5b9c(struct Unkov026_020d5b9cZ *a0, s32 a1) {
                     func_ov026_020d61a4((s32) a0, (s32) 0);
                 }
                 func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0xd, 0);
-                func_ov026_020d5d28((UnkStruct_020d40f0 *) a0, 1);
+                func_ov026_020d5d28((CMultiPlayPartnerSelectScene *) a0, 1);
                 break;
             case 1:
-                func_ov026_020d5d28((UnkStruct_020d40f0 *) a0, 0);
-                func_ov026_020d5f54((UnkStruct_020d40f0 *) a0, 0);
+                func_ov026_020d5d28((CMultiPlayPartnerSelectScene *) a0, 0);
+                func_ov026_020d5f54((CMultiPlayPartnerSelectScene *) a0, 0);
                 func_ov026_020d5f98((struct Unk02062400_2 *) a0, v1);
-                func_ov026_020d63dc((UnkStruct_020d40f0 *) a0, 2);
+                func_ov026_020d63dc((CMultiPlayPartnerSelectScene *) a0, 2);
                 func_ov026_020d61a4((s32) a0, (s32) v1);
                 break;
             case 3:
-                func_ov026_020d5d28((UnkStruct_020d40f0 *) a0, 0);
-                func_ov026_020d5f54((UnkStruct_020d40f0 *) a0, v1);
+                func_ov026_020d5d28((CMultiPlayPartnerSelectScene *) a0, 0);
+                func_ov026_020d5f54((CMultiPlayPartnerSelectScene *) a0, v1);
                 func_ov026_020d5f98((struct Unk02062400_2 *) a0, 3);
                 func_ov026_020d645c((struct Unkov026_020d645cZ *) a0, 0xc);
                 func_ov026_020d61a4((s32) a0, (s32) 3);
                 break;
             case 2:
-                func_ov026_020d5d28((UnkStruct_020d40f0 *) a0, 0);
-                func_ov026_020d5f54((UnkStruct_020d40f0 *) a0, v1);
+                func_ov026_020d5d28((CMultiPlayPartnerSelectScene *) a0, 0);
+                func_ov026_020d5f54((CMultiPlayPartnerSelectScene *) a0, v1);
                 func_ov026_020d5f98((struct Unk02062400_2 *) a0, 2);
                 func_ov026_020d645c((struct Unkov026_020d645cZ *) a0, 0xc);
                 func_ov026_020d61a4((s32) a0, (s32) 2);
@@ -931,11 +931,11 @@ s32 func_ov026_020d5b9c(struct Unkov026_020d5b9cZ *a0, s32 a1) {
     return v1;
 }
 
-void func_ov026_020d5d18(UnkStruct_020d40f0 *a0) {
+void func_ov026_020d5d18(CMultiPlayPartnerSelectScene *a0) {
     a0->mUnk_2400 = 6;
 }
 
-void func_ov026_020d5f54(UnkStruct_020d40f0 *a0, s32 a1) {
+void func_ov026_020d5f54(CMultiPlayPartnerSelectScene *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -1014,7 +1014,7 @@ struct Unk02062400_2 {
     /* 266c */ s32 mUnk_266c;
 };
 
-void func_ov026_020d5d28(UnkStruct_020d40f0 *a0, s32 a1) {
+void func_ov026_020d5d28(CMultiPlayPartnerSelectScene *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -1059,44 +1059,44 @@ void func_ov026_020d5f98(struct Unk02062400_2 *a0, s32 a1) {
     switch (a1) {
         case 1:
             ((s32(*)(...)) func_ov026_020d63c0)(a0);
-            func_ov026_020d6390((UnkStruct_020d40f0 *) a0);
-            func_ov026_020d6220((UnkStruct_020d40f0 *) a0);
-            func_ov026_020d6080((UnkStruct_020d40f0 *) a0, a1);
-            func_ov026_020d60a4((UnkStruct_020d40f0 *) a0, a1);
+            func_ov026_020d6390((CMultiPlayPartnerSelectScene *) a0);
+            func_ov026_020d6220((CMultiPlayPartnerSelectScene *) a0);
+            func_ov026_020d6080((CMultiPlayPartnerSelectScene *) a0, a1);
+            func_ov026_020d60a4((CMultiPlayPartnerSelectScene *) a0, a1);
             break;
         case 3:
             ((s32(*)(...)) func_ov026_020d62a8)(a0);
-            func_ov026_020d62d8((UnkStruct_020d40f0 *) a0);
-            func_ov026_020d63c0((UnkStruct_020d40f0 *) a0);
-            func_ov026_020d630c((UnkStruct_020d40f0 *) a0);
-            func_ov026_020d6080((UnkStruct_020d40f0 *) a0, a1);
-            func_ov026_020d60a4((UnkStruct_020d40f0 *) a0, a1);
+            func_ov026_020d62d8((CMultiPlayPartnerSelectScene *) a0);
+            func_ov026_020d63c0((CMultiPlayPartnerSelectScene *) a0);
+            func_ov026_020d630c((CMultiPlayPartnerSelectScene *) a0);
+            func_ov026_020d6080((CMultiPlayPartnerSelectScene *) a0, a1);
+            func_ov026_020d60a4((CMultiPlayPartnerSelectScene *) a0, a1);
             break;
         case 2:
             ((s32(*)(...)) func_ov026_020d62a8)(a0);
-            func_ov026_020d62d8((UnkStruct_020d40f0 *) a0);
-            func_ov026_020d63c0((UnkStruct_020d40f0 *) a0);
-            func_ov026_020d633c((UnkStruct_020d40f0 *) a0);
-            func_ov026_020d6080((UnkStruct_020d40f0 *) a0, a1);
-            func_ov026_020d60a4((UnkStruct_020d40f0 *) a0, a1);
+            func_ov026_020d62d8((CMultiPlayPartnerSelectScene *) a0);
+            func_ov026_020d63c0((CMultiPlayPartnerSelectScene *) a0);
+            func_ov026_020d633c((CMultiPlayPartnerSelectScene *) a0);
+            func_ov026_020d6080((CMultiPlayPartnerSelectScene *) a0, a1);
+            func_ov026_020d60a4((CMultiPlayPartnerSelectScene *) a0, a1);
             break;
         case 0:
         case 4:
             ((s32(*)(...)) func_ov026_020d62a8)(a0);
-            func_ov026_020d6390((UnkStruct_020d40f0 *) a0);
-            func_ov026_020d6080((UnkStruct_020d40f0 *) a0, a1);
+            func_ov026_020d6390((CMultiPlayPartnerSelectScene *) a0);
+            func_ov026_020d6080((CMultiPlayPartnerSelectScene *) a0, a1);
             break;
     }
 }
 
-void func_ov026_020d6080(UnkStruct_020d40f0 *a0, s32 a1) {
+void func_ov026_020d6080(CMultiPlayPartnerSelectScene *a0, s32 a1) {
     if (a1 == 4) {
         return;
     }
     func_02016c84((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0xb, a1 + 0xc);
 }
 
-void func_ov026_020d60a4(UnkStruct_020d40f0 *a0, s32 a1) {
+void func_ov026_020d60a4(CMultiPlayPartnerSelectScene *a0, s32 a1) {
     if (a1 == 4) {
         return;
     }
@@ -1106,7 +1106,7 @@ void func_ov026_020d60a4(UnkStruct_020d40f0 *a0, s32 a1) {
                   3, 1, 0);
 }
 
-s32 func_ov026_020d6128(UnkStruct_020d40f0 *a0) {
+s32 func_ov026_020d6128(CMultiPlayPartnerSelectScene *a0) {
     if (func_02016cd0((struct Unk02016c84Y *) &a0->mUnk_10, 0, 7) == 0) {
         return 0;
     }
@@ -1135,7 +1135,7 @@ void func_ov026_020d61a4(s32 a0, s32 a1) {
     func_02016c84((struct Unk02016c84Y *) (a0 + 0x10), 0, 0xa, v4);
 }
 
-void func_ov026_020d6220(UnkStruct_020d40f0 *a0) {
+void func_ov026_020d6220(CMultiPlayPartnerSelectScene *a0) {
     s32 v1;
 
     for (v1 = 0; v1 < 9; v1++) {
@@ -1146,7 +1146,7 @@ void func_ov026_020d6220(UnkStruct_020d40f0 *a0) {
     }
 }
 
-void func_ov026_020d62a8(UnkStruct_020d40f0 *a0) {
+void func_ov026_020d62a8(CMultiPlayPartnerSelectScene *a0) {
     s32 v1;
 
     for (v1 = 0; v1 < 9; v1++) {
@@ -1154,7 +1154,7 @@ void func_ov026_020d62a8(UnkStruct_020d40f0 *a0) {
     }
 }
 
-void func_ov026_020d62d8(UnkStruct_020d40f0 *a0) {
+void func_ov026_020d62d8(CMultiPlayPartnerSelectScene *a0) {
     s32 v1;
 
     for (v1 = 0; v1 < 9; v1++) {
@@ -1162,7 +1162,7 @@ void func_ov026_020d62d8(UnkStruct_020d40f0 *a0) {
     }
 }
 
-void func_ov026_020d630c(UnkStruct_020d40f0 *a0) {
+void func_ov026_020d630c(CMultiPlayPartnerSelectScene *a0) {
     s32 v1;
 
     for (v1 = 0; v1 < 0x11; v1++) {
@@ -1170,7 +1170,7 @@ void func_ov026_020d630c(UnkStruct_020d40f0 *a0) {
     }
 }
 
-void func_ov026_020d633c(UnkStruct_020d40f0 *a0) {
+void func_ov026_020d633c(CMultiPlayPartnerSelectScene *a0) {
     s32 v1;
     s32 v2;
 

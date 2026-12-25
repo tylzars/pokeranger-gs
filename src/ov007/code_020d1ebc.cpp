@@ -8,7 +8,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_020179ac.h"
 
-void UnkStruct_ov007_020d00c0::func_ov007_020d1ebc() {
+void CSignScene::func_ov007_020d1ebc() {
     mUnk_3558.func_0201620c(1, 0);
     switch (mUnk_591c) {
         case 0:
@@ -90,7 +90,7 @@ void UnkStruct_ov007_020d00c0::func_ov007_020d1ebc() {
     }
 }
 
-void func_ov007_020d238c(UnkStruct_ov007_020d00c0 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {
+void func_ov007_020d238c(CSignScene *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {
     func_0201b470((struct Unk0201b470 *) &a0->mUnk_58e0, a1, a2, a3, a4, a5, a6, a7, a8);
     func_0201b5a8((struct Unk0201b5a8 *) &a0->mUnk_58e0);
 }

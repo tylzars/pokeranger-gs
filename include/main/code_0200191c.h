@@ -155,10 +155,10 @@ struct Unk020a2310 {
     /* 8 */ s32 (*mUnk_08)(...);
 };
 
-class UnkStruct_020014bc {
+class CTouchPanel {
 public:
-    UnkStruct_020014bc();
-    virtual ~UnkStruct_020014bc();
+    CTouchPanel();
+    virtual ~CTouchPanel();
     virtual void func_v2();
     virtual s32 func_v3(struct Unk02001994X *a1) = 0;
 
@@ -182,11 +182,11 @@ public:
     /* 42 */ u16 mUnk_42;
 };
 
-class UnkStruct_020018e0 : public UnkStruct_020014bc {
+class CTouchPanelDirect : public CTouchPanel {
 public:
-    UnkStruct_020018e0();
+    CTouchPanelDirect();
     s32 func_02001afc();
-    virtual ~UnkStruct_020018e0();
+    virtual ~CTouchPanelDirect();
     virtual s32 func_v3(struct Unk02001994X *a1);
 
     /* 44 */ u8 pad_44[0x48];
@@ -196,10 +196,10 @@ public:
     /* 93 */ u8 pad_93[0x1];
 };
 
-class UnkStruct_02001c1c : public UnkStruct_020014bc {
+class CTouchPanelEmulator : public CTouchPanel {
 public:
-    UnkStruct_02001c1c();
-    virtual ~UnkStruct_02001c1c();
+    CTouchPanelEmulator();
+    virtual ~CTouchPanelEmulator();
     virtual s32 func_v3(struct Unk02001994X *a1);
 
     /* 44 */ u16 mUnk_44;
@@ -208,10 +208,10 @@ public:
     /* 4a */ u8 pad_4a[0x2];
 };
 
-class UnkStruct_02001de8 {
+class CIrqControl {
 public:
-    UnkStruct_02001de8();
-    virtual ~UnkStruct_02001de8();
+    CIrqControl();
+    virtual ~CIrqControl();
 };
 
 struct E02002190 {
@@ -245,7 +245,7 @@ public:
     /* 872c */ u8 mUnk_872c[0x10c0];
 };
 
-class UnkStruct_020a1ddc : public UnkStruct_020014bc {
+class CTouchPanelNone : public CTouchPanel {
 public:
     virtual s32 func_v3(struct Unk02001994X *a1);
 };
@@ -254,13 +254,13 @@ struct UnkStruct_02001c9c {
     UnkStruct_02001c9c();
     ~UnkStruct_02001c9c();
 
-    /* 000 */ UnkStruct_020018e0 mUnk_00;
-    /* 094 */ UnkStruct_02001c1c mUnk_94;
-    /* 0e0 */ UnkStruct_020a1ddc mUnk_e0;
+    /* 000 */ CTouchPanelDirect mUnk_00;
+    /* 094 */ CTouchPanelEmulator mUnk_94;
+    /* 0e0 */ CTouchPanelNone mUnk_e0;
     /* 124 */ s32 mUnk_124;
 };
 
-extern UnkStruct_02001de8 data_020aa2c4;
+extern CIrqControl data_020aa2c4;
 extern UnkStruct_02002190 *volatile data_020aa2d4;
 
 void func_02001ab8(struct Unk02001854 *a0);

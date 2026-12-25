@@ -68,7 +68,7 @@ struct Unk0202b684Y {
     /* 8 */ struct Unk0202b684Z mUnk_08[4];
 };
 
-class UnkStruct_0202bd88 : public UnkStruct_02032de4 {
+class UnkStruct_0202bd88 : public CEnvEffMassPrimBase {
 public:
     void func_0202ca08();
     UnkStruct_0202bd88();
@@ -146,7 +146,7 @@ struct Unk0202b3ecA {
     /* 40 */ struct Unk02030ad0B mUnk_40;
 };
 
-class UnkStruct_0202cce0 : public UnkStruct_02032de4 {
+class UnkStruct_0202cce0 : public CEnvEffMassPrimBase {
 public:
     void func_0202d8d0(s32 a1, s32 a2);
     UnkStruct_0202cce0();

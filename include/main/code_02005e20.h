@@ -17,7 +17,7 @@ struct Unk02009008;
 struct Unk02009008B;
 struct Unk0205e8b0Y;
 struct Unk020aa0bc;
-class UnkStruct_020064ac;
+class CBGText;
 
 struct Unk02005e20X {
     /* 0 */ s32 mUnk_00;
@@ -87,10 +87,10 @@ struct Unk0205e8b0Y {
     /* c */ s32 mUnk_0c;
 };
 
-class UnkStruct_020064ac {
+class CBGText {
 public:
-    UnkStruct_020064ac();
-    virtual ~UnkStruct_020064ac();
+    CBGText();
+    virtual ~CBGText();
     virtual void func_v2(s32 a1);
     virtual void func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6);
     virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
@@ -149,10 +149,10 @@ void func_020063c8(struct Unk02005fc4Z *a0, s32 a1);
 void func_020063f8(struct Unk02005fc4Z *a0, s32 a1);
 void func_02006434(struct Unk02005fc4Z *a0);
 s32 func_02006448(s8 *a0, u8 *a1, s32 a2);
-UnkStruct_020064ac *func_020064ac(UnkStruct_020064ac *a0);
+CBGText *func_020064ac(CBGText *a0);
 void **func_020064c4(void **a0);
 void func_0200650c(struct Unk020064c4_2 *a0);
-void func_02006544(UnkStruct_020064ac *a0, s32 a1, s32 a2, s32 a3);
+void func_02006544(CBGText *a0, s32 a1, s32 a2, s32 a3);
 void func_02006540(void);
-void func_02006818(UnkStruct_020064ac *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
-                   s32 a10, s32 a11);
+void func_02006818(CBGText *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
+                   s32 a11);

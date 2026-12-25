@@ -6,7 +6,7 @@ struct Unkov002_020f6bd8X;
 struct Unkov002_020f6224_3;
 struct UnkStruct_020f6224;
 struct Unk0204f230;
-class UnkStruct_020f63c8;
+class CFieldActor;
 struct Unkov002_020f6224Z;
 struct Unkov002_020f6258Z;
 struct Unkov002_021260f0;
@@ -46,4 +46,4 @@ s32 func_ov002_020f6258(struct Unkov002_020f6258Z *a0, u8 *a1, s32 a2, s32 a3, s
                         s32 a9, s32 a10);
 s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0);
 void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0);
-void func_ov002_020f6cf8(UnkStruct_020f63c8 *a0);
+void func_ov002_020f6cf8(CFieldActor *a0);

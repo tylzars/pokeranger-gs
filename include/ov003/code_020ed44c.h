@@ -29,8 +29,8 @@ struct Unkov003_020ecd08 {
     /* 2a0 */ u8 pad_2a0[0x1];
     /* 2a1 */ u8 mUnk_2a1;
     /* 2a2 */ u8 pad_2a2[0x2];
-    /* 2a4 */ UnkStruct_020103f4 mUnk_2a4[2];
-    /* 64c */ UnkStruct_020103f4 mUnk_64c;
+    /* 2a4 */ CActor mUnk_2a4[2];
+    /* 64c */ CActor mUnk_64c;
 };
 
 struct Unkov003_020ed91c {

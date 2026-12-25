@@ -36,7 +36,7 @@ int main(void) {
         data_020aa0a0.mUnk_04 |= 1;
     }
     func_02000d1c();
-    ((UnkStruct_0200d5ec *) data_020aa0a0.mUnk_00)->func_0200d668((struct Unk0200d668 *) &data_020aa0a0.mUnk_08);
+    ((CGameSystem *) data_020aa0a0.mUnk_00)->func_0200d668((struct Unk0200d668 *) &data_020aa0a0.mUnk_08);
     func_0200113c(0);
     func_0200dc38((struct Unk0200dc38 *) data_020aa0a0.mUnk_00, (s32(*)(...)) func_0203dee0, 0);
     func_0200dc5c((struct Unk0200dc5c *) data_020aa0a0.mUnk_00, (s32(*)(...)) func_0203d9bc);
@@ -56,15 +56,15 @@ void func_02000d1c(void) {
     data_020aa0a0.mUnk_08.mUnk_10 = data_020a1c90;
 }
 
-UnkStruct_02000d58::UnkStruct_02000d58() : mUnk_04(0) {}
+CHeap::CHeap() : mUnk_04(0) {}
 
 s32 func_02000dec(...);
 
-UnkStruct_02000d58::~UnkStruct_02000d58() {
+CHeap::~CHeap() {
     func_02000dec();
 }
 
-s32 UnkStruct_02000d58::func_v0(u8 *a1, s32 a2) {
+s32 CHeap::func_v0(u8 *a1, s32 a2) {
     NNSiFndHeapHead *v1;
 
     func_02000dec();
@@ -77,7 +77,7 @@ s32 UnkStruct_02000d58::func_v0(u8 *a1, s32 a2) {
     return 1;
 }
 
-s32 UnkStruct_02000d58::func_02000dec() {
+s32 CHeap::func_02000dec() {
     NNSiFndHeapHead *v1;
 
     v1 = mUnk_04;
@@ -90,7 +90,7 @@ s32 UnkStruct_02000d58::func_02000dec() {
     return 1;
 }
 
-void *UnkStruct_02000d58::func_v1(s32 a1, s32 a2) {
+void *CHeap::func_v1(s32 a1, s32 a2) {
     NNSiFndHeapHead *v1;
 
     v1 = mUnk_04;
@@ -100,7 +100,7 @@ void *UnkStruct_02000d58::func_v1(s32 a1, s32 a2) {
     return NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) v1, a1, a2);
 }
 
-s32 func_02000e38(UnkStruct_02000d58 *a0, void *a1) {
+s32 func_02000e38(CHeap *a0, void *a1) {
     if (func_02000e68(a0, a1) == 0) {
         return 0;
     }
@@ -108,7 +108,7 @@ s32 func_02000e38(UnkStruct_02000d58 *a0, void *a1) {
     return 1;
 }
 
-s32 func_02000e68(UnkStruct_02000d58 *a0, void *a1) {
+s32 func_02000e68(CHeap *a0, void *a1) {
     NNSiFndHeapHead *v1;
 
     v1 = a0->mUnk_04;
@@ -133,7 +133,7 @@ s32 func_02000e94(struct Unk02000e94 *a0) {
     return (s32) NNS_FndGetTotalFreeSizeForExpHeap((NNSFndHeapHandle) v1);
 }
 
-s32 func_02000eb0(UnkStruct_02000d58 *a0) {
+s32 func_02000eb0(CHeap *a0) {
     return 1;
 }
 
@@ -157,7 +157,7 @@ void *func_02000edc(struct Unk020aa0c8 *a0, s32 a1, s32 a2) {
 }
 
 s32 func_02000ef8(struct Unk020aa0c8 *a0, void *a1) {
-    UnkStruct_02000d58 *v1;
+    CHeap *v1;
     s32 v2;
     s32 v3;
 
@@ -199,7 +199,7 @@ s32 func_02000f64(struct Unk020aa0c8_3 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 s32 func_02000f98(struct Unk020aa0c8 *a0, s32 a1) {
-    UnkStruct_02000d58 *v1;
+    CHeap *v1;
 
     v1 = func_0200104c(a0, a1);
     if (!v1) {
@@ -246,11 +246,11 @@ void func_02001038(struct Unk020aa0c8 *a0, s32 a1, void *a2) {
         return;
     }
     if (a1 < 4) {
-        a0->mUnk_00[a1] = (UnkStruct_02000d58 *) a2;
+        a0->mUnk_00[a1] = (CHeap *) a2;
     }
 }
 
-UnkStruct_02000d58 *func_0200104c(struct Unk020aa0c8 *a0, s32 a1) {
+CHeap *func_0200104c(struct Unk020aa0c8 *a0, s32 a1) {
     if (a1 >= 0 && a1 < 4) {
         return a0->mUnk_00[a1];
     }
@@ -273,15 +273,15 @@ s32 func_02001068(struct Unk020aa0c8 *a0) {
 }
 
 s32 UnkStruct_020a1cc4::func_v0(u8 *a1, s32 a2) {
-    UnkStruct_02000d58::func_v0(a1, a2);
+    CHeap::func_v0(a1, a2);
 }
 
 void *UnkStruct_020a1cc4::func_v1(s32 a1, s32 a2) {
     void *v1;
 
-    UnkStruct_02000d58::func_v1(0x40, -a2);
-    v1 = UnkStruct_02000d58::func_v1(a1, a2);
-    UnkStruct_02000d58::func_v1(0x40, a2);
+    CHeap::func_v1(0x40, -a2);
+    v1 = CHeap::func_v1(a1, a2);
+    CHeap::func_v1(0x40, a2);
     return v1;
 }
 
@@ -320,13 +320,13 @@ void func_020011b4(void *a0) {
 
 Unk020011cc::~Unk020011cc() {}
 
-UnkStruct_020011e4::UnkStruct_020011e4() {
+CPadKey::CPadKey() {
     func_0200126c();
 }
 
-UnkStruct_020011e4::~UnkStruct_020011e4() {}
+CPadKey::~CPadKey() {}
 
-void UnkStruct_020011e4::func_v2() {
+void CPadKey::func_v2() {
     mUnk_04 = 0;
     mUnk_06 = 0;
     mUnk_08 = 0;
@@ -334,13 +334,13 @@ void UnkStruct_020011e4::func_v2() {
     MIi_CpuClearFast(0, mUnk_10, 0x20);
 }
 
-void UnkStruct_020011e4::func_0200126c() {
+void CPadKey::func_0200126c() {
     ((UnkVirtuals *) this)->func_v2();
     mUnk_0c = 0x18;
     mUnk_0d = 4;
 }
 
-s16 *func_02001294(UnkStruct_020011e4 *a0) {
+s16 *func_02001294(CPadKey *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -376,26 +376,26 @@ s16 *func_02001294(UnkStruct_020011e4 *a0) {
     return v5;
 }
 
-s32 UnkStruct_020011e4::func_v3() {
+s32 CPadKey::func_v3() {
     if (PM_GetLCDPower() != 1) {
         return 0;
     }
     return (u16) (((reg_PAD_KEYINPUT | *(vu16 *) HW_BUTTON_XY_BUF) ^ 0x2fff) & 0x2fff);
 }
 
-UnkStruct_020013ac::UnkStruct_020013ac() {
+CPadKeyEmulator::CPadKeyEmulator() {
     mUnk_30 = 0;
 }
 
-UnkStruct_020013ac::~UnkStruct_020013ac() {}
+CPadKeyEmulator::~CPadKeyEmulator() {}
 
-s32 UnkStruct_020013ac::func_v3() {
+s32 CPadKeyEmulator::func_v3() {
     return mUnk_30;
 }
 
-void UnkStruct_020013ac::func_v2() {
+void CPadKeyEmulator::func_v2() {
     mUnk_30 = 0;
-    UnkStruct_020011e4::func_v2();
+    CPadKey::func_v2();
 }
 
 Unk02001420::Unk02001420() {
@@ -433,7 +433,7 @@ static inline void func_02001798_inline(Unk02001798A *d) {
     *d = t;
 }
 
-UnkStruct_020014bc::UnkStruct_020014bc() {
+CTouchPanel::CTouchPanel() {
     s32 a0 = (s32) this;
     func_02001798_inline((Unk02001798A *) (a0 + 4));
     func_02001798_inline((Unk02001798A *) (a0 + 8));
@@ -454,7 +454,7 @@ UnkStruct_020014bc::UnkStruct_020014bc() {
     *(u8 *) ((u8 *) a0 + 0x17) = 0;
 }
 
-UnkStruct_020014bc::~UnkStruct_020014bc() {}
+CTouchPanel::~CTouchPanel() {}
 
 struct Unk020015b8 {
     /* 00 */ struct Unk020015b8B *mUnk_00;
@@ -514,7 +514,7 @@ struct Unk020015b8F {
     u8 b1 : 1;
 };
 
-void UnkStruct_020014bc::func_v2() {
+void CTouchPanel::func_v2() {
     struct Unk020015b8 *a0 = (struct Unk020015b8 *) this;
     s32 v2;
     s32 v1;
@@ -634,7 +634,7 @@ struct Unk020aa18c {
 
 extern struct Unk020aa18c *data_020aa18c;
 
-UnkStruct_020018e0::UnkStruct_020018e0() {
+CTouchPanelDirect::CTouchPanelDirect() {
     data_020aa18c = (struct Unk020aa18c *) this;
     mUnk_92 = 0;
     mUnk_90 = 0;

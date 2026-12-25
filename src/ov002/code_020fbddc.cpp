@@ -169,7 +169,7 @@ void func_ov002_020fbddc(struct Unkov002_020fbddcX *a0, s32 a1) {
                 *(s32 *) ((u8 *) &sp20 + 0x34) = p->mUnk_00;
                 *(s32 *) ((u8 *) &sp20 + 0x38) = p->mUnk_04;
                 func_020237f0((UnkStruct_020287f4 *) &data_020b6468, (UnkStruct_02023088 *) &sp20);
-                func_ov002_020f6cf8((UnkStruct_020f63c8 *) a0);
+                func_ov002_020f6cf8((CFieldActor *) a0);
             }
             s32 k = a0->mUnk_838->mUnk_23;
             if (k >= 0) {
@@ -308,8 +308,8 @@ static inline s32 func_ov002_020fc0fc_mul(s32 a, s32 b) {
     return MUL_FIXED12_ROUNDED(a, b);
 }
 
-void UnkStruct_020fb120::func_ov002_020fc0fc(s32 a1) {
-    UnkStruct_020d3fe4 *v1 = data_ov002_021260e0;
+void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
+    CFieldContext *v1 = data_ov002_021260e0;
 
     v1->func_v11(mUnk_bc4);
     if (mUnk_bc8 > 0) {
@@ -335,7 +335,7 @@ void UnkStruct_020fb120::func_ov002_020fc0fc(s32 a1) {
                 mUnk_b0.func_020139a0_inline();
                 break;
             }
-            for (s32 i = 0; i < func_ov002_020da0e0((UnkStruct_020d3fe4 *) v1); i++) {
+            for (s32 i = 0; i < func_ov002_020da0e0((CFieldContext *) v1); i++) {
                 func_ov002_020ff110(i, mUnk_838->mUnk_44);
             }
             if (mUnk_bc8 < 0) {
@@ -645,7 +645,7 @@ void func_ov002_020fc708(struct Unkov002_020fc708X *a0, s32 a1) {
                 a0->mUnk_e8 = 0;
                 return;
             }
-            for (v11 = 0; v11 < func_ov002_020da0e0((UnkStruct_020d3fe4 *) v1); v11++) {
+            for (v11 = 0; v11 < func_ov002_020da0e0((CFieldContext *) v1); v11++) {
                 func_ov002_020ff110((struct Unkov002_020ff110X *) a0, v11, a0->mUnk_838->mUnk_44);
             }
             if ((a0->mUnk_838->mUnk_1c == 0 ? a0->mUnk_bc8 <= 0 : ((UnkVirtuals *) a0)->func_v13() == 0) == 0) {
@@ -2116,8 +2116,8 @@ static inline Unk020031ac func_ov002_020fd168_inline(Unk020031ac a0, const Unk02
 
 // non-matching: size, frame: sub sp #196 vs #172; smull only vs umull and smull at +0xd8; 8 bytes smaller (0x464 vs
 // 0x46c)
-void UnkStruct_020fb120::func_ov002_020fd168(s32 a1) {
-    UnkStruct_020103f4 *v1;
+void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
+    CActor *v1;
     s32 v2;
 
     v1 = data_ov002_021260e0->func_v11(-1);

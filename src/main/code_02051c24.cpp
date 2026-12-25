@@ -17,7 +17,7 @@
 #include "code_02094ec4.h"
 #include "fixed_arctangent.h"
 
-static inline void func_02051c24_inline(UnkStruct_020507c0 *a0, const u16 &a1) {
+static inline void func_02051c24_inline(CActorEffect *a0, const u16 &a1) {
     if (a0->mUnk_240 != 0) {
         a0->mUnk_148.mUnk_22 = a1 - 0x4000;
         a0->mUnk_148.mUnk_24 = data_0209cb44[(a0->mUnk_148.mUnk_22 >> 4) * 2];
@@ -27,7 +27,7 @@ static inline void func_02051c24_inline(UnkStruct_020507c0 *a0, const u16 &a1) {
     }
 }
 
-void UnkStruct_020507c0::func_02051c24() {
+void CActorEffect::func_02051c24() {
     Unk020031ac b24;
     Unk020031ac b16;
     Unk020031ac b8;
@@ -140,90 +140,90 @@ struct Unk020520d4 {
 void func_020520d4(struct Unk020520d4 *a0) {
     s32 v1;
 
-    a0->mUnk_218 = ((UnkStruct_020103f4 *) a0)->func_v11()->mUnk_00;
+    a0->mUnk_218 = ((CActor *) a0)->func_v11()->mUnk_00;
     v1 = a0->mUnk_f4 + a0->mUnk_f8;
-    a0->mUnk_21c = ((UnkStruct_020103f4 *) a0)->func_v11()->mUnk_04 - v1;
+    a0->mUnk_21c = ((CActor *) a0)->func_v11()->mUnk_04 - v1;
 }
 
-void UnkStruct_020a7fec::func_v2(s32 a1) {
-    UnkStruct_020507c0::func_v2(a1);
+void CActorEffectBullet::func_v2(s32 a1) {
+    CActorEffect::func_v2(a1);
 }
 
-void UnkStruct_020a7fec::func_v3() {
-    UnkStruct_020507c0::func_v3();
+void CActorEffectBullet::func_v3() {
+    CActorEffect::func_v3();
 }
 
-s32 UnkStruct_020a7fec::func_v22(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_020507c0::func_v22(a1, a2, a3);
+s32 CActorEffectBullet::func_v22(s32 a1, s32 a2, s32 a3) {
+    CActorEffect::func_v22(a1, a2, a3);
 }
 
-s32 UnkStruct_020a7fec::func_v23(s32 a1) {
-    UnkStruct_020507c0::func_v23(a1);
+s32 CActorEffectBullet::func_v23(s32 a1) {
+    CActorEffect::func_v23(a1);
 }
 
-void UnkStruct_020a7fec::func_v28(void *a1) {
+void CActorEffectBullet::func_v28(void *a1) {
     MIi_CpuCopyFast(a1, (void *) (((s32) this) + 0x224), 0x20);
 }
 
-UnkStruct_020a7fec::~UnkStruct_020a7fec() {}
+CActorEffectBullet::~CActorEffectBullet() {}
 
-void UnkStruct_020a808c::func_v2(s32 a1) {
-    UnkStruct_020507c0::func_v2(a1);
+void CActorEffectDirect::func_v2(s32 a1) {
+    CActorEffect::func_v2(a1);
 }
 
-void UnkStruct_020a808c::func_v3() {
-    UnkStruct_020507c0::func_v3();
+void CActorEffectDirect::func_v3() {
+    CActorEffect::func_v3();
 }
 
-s32 UnkStruct_020a808c::func_v22(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_020507c0::func_v22(a1, a2, a3);
+s32 CActorEffectDirect::func_v22(s32 a1, s32 a2, s32 a3) {
+    CActorEffect::func_v22(a1, a2, a3);
 }
 
-s32 UnkStruct_020a808c::func_v23(s32 a1) {
-    UnkStruct_020507c0::func_v23(a1);
+s32 CActorEffectDirect::func_v23(s32 a1) {
+    CActorEffect::func_v23(a1);
 }
 
-void UnkStruct_020a808c::func_v28() {}
+void CActorEffectDirect::func_v28() {}
 
-UnkStruct_020a808c::~UnkStruct_020a808c() {}
+CActorEffectDirect::~CActorEffectDirect() {}
 
-void UnkStruct_020a812c::func_v2(s32 a1) {
-    UnkStruct_020507c0::func_v2(a1);
+void CActorEffectExplosion::func_v2(s32 a1) {
+    CActorEffect::func_v2(a1);
 }
 
-void UnkStruct_020a812c::func_v3() {
-    UnkStruct_020507c0::func_v3();
+void CActorEffectExplosion::func_v3() {
+    CActorEffect::func_v3();
 }
 
-s32 UnkStruct_020a812c::func_v22(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_020507c0::func_v22(a1, a2, a3);
+s32 CActorEffectExplosion::func_v22(s32 a1, s32 a2, s32 a3) {
+    CActorEffect::func_v22(a1, a2, a3);
 }
 
-s32 UnkStruct_020a812c::func_v23(s32 a1) {
-    UnkStruct_020507c0::func_v23(a1);
+s32 CActorEffectExplosion::func_v23(s32 a1) {
+    CActorEffect::func_v23(a1);
 }
 
-void UnkStruct_020a812c::func_v28() {}
+void CActorEffectExplosion::func_v28() {}
 
-UnkStruct_020a812c::~UnkStruct_020a812c() {}
+CActorEffectExplosion::~CActorEffectExplosion() {}
 
-void UnkStruct_020a81c8::func_v2(s32 a1) {
-    UnkStruct_020507c0::func_v2(a1);
+void CActorEffectLump::func_v2(s32 a1) {
+    CActorEffect::func_v2(a1);
 }
 
-void UnkStruct_020a81c8::func_v3() {
-    UnkStruct_020507c0::func_v3();
+void CActorEffectLump::func_v3() {
+    CActorEffect::func_v3();
 }
 
-s32 UnkStruct_020a81c8::func_v22(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_020507c0::func_v22(a1, a2, a3);
+s32 CActorEffectLump::func_v22(s32 a1, s32 a2, s32 a3) {
+    CActorEffect::func_v22(a1, a2, a3);
 }
 
-s32 UnkStruct_020a81c8::func_v23(s32 a1) {
-    UnkStruct_020507c0::func_v23(a1);
+s32 CActorEffectLump::func_v23(s32 a1) {
+    CActorEffect::func_v23(a1);
 }
 
-UnkStruct_020a81c8::~UnkStruct_020a81c8() {}
+CActorEffectLump::~CActorEffectLump() {}
 
 struct Unk020a1e78_4 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -287,15 +287,15 @@ struct Unk020522c0 {
     /* 20 */ s32 mUnk_20;
 };
 
-UnkStruct_020522c0::UnkStruct_020522c0() {}
+CActorEffectManage::CActorEffectManage() {}
 
-UnkStruct_020522c0::~UnkStruct_020522c0() {}
+CActorEffectManage::~CActorEffectManage() {}
 
-s32 UnkStruct_020522c0::func_v8() {
-    return (s32) new UnkStruct_020507c0;
+s32 CActorEffectManage::func_v8() {
+    return (s32) new CActorEffect;
 }
 
-UnkStruct_02051784 *UnkStruct_020522c0::func_v9(s32 a1) {
+UnkStruct_02051784 *CActorEffectManage::func_v9(s32 a1) {
     u32 i;
     UnkStruct_02051784 *v1;
 
@@ -317,32 +317,32 @@ UnkStruct_02051784 *UnkStruct_020522c0::func_v9(s32 a1) {
 struct Unk020523b8Z *func_020523b8(s32 a0) {
     switch (a0) {
         case 0:
-            return (struct Unk020523b8Z *) new UnkStruct_020507c0;
+            return (struct Unk020523b8Z *) new CActorEffect;
         case 1:
-            return (struct Unk020523b8Z *) new UnkStruct_020a7fec;
+            return (struct Unk020523b8Z *) new CActorEffectBullet;
         case 2:
-            return (struct Unk020523b8Z *) new UnkStruct_020a808c;
+            return (struct Unk020523b8Z *) new CActorEffectDirect;
         case 3:
-            return (struct Unk020523b8Z *) new UnkStruct_020a812c;
+            return (struct Unk020523b8Z *) new CActorEffectExplosion;
         case 4:
-            return (struct Unk020523b8Z *) new UnkStruct_020a81c8;
+            return (struct Unk020523b8Z *) new CActorEffectLump;
         default:
             return 0;
     }
 }
 
-UnkStruct_020524c8::UnkStruct_020524c8() {
+CLineBase::CLineBase() {
     mUnk_18 = 0;
     mUnk_1c = 0;
     mUnk_20 = 0;
     mUnk_24 = 0;
 }
 
-UnkStruct_020524c8::~UnkStruct_020524c8() {
+CLineBase::~CLineBase() {
     func_v3();
 }
 
-void UnkStruct_020524c8::func_v2(s32 a1) {
+void CLineBase::func_v2(s32 a1) {
     func_v3();
     mUnk_04 = a1;
     mUnk_10 = 0;
@@ -357,7 +357,7 @@ void func_020525fc(void) {}
 
 void func_02052600(void) {}
 
-void UnkStruct_020524c8::func_v3() {
+void CLineBase::func_v3() {
     void *v1;
     void *v2;
     void *v3;
@@ -390,7 +390,7 @@ void UnkStruct_020524c8::func_v3() {
     mUnk_0c = 0;
 }
 
-static inline u32 func_02052688_inline(UnkStruct_020524c8 *a0, s32 a1) {
+static inline u32 func_02052688_inline(CLineBase *a0, s32 a1) {
     u32 v1;
 
     v1 = a1 + a0->mUnk_0c;
@@ -400,7 +400,7 @@ static inline u32 func_02052688_inline(UnkStruct_020524c8 *a0, s32 a1) {
     return v1;
 }
 
-void UnkStruct_020524c8::func_v4(s32 a1, s32 a2) {
+void CLineBase::func_v4(s32 a1, s32 a2) {
     Unk02052688A v1;
     Unk02052688A *p1;
     Unk02052688B *p2;
@@ -418,7 +418,7 @@ void UnkStruct_020524c8::func_v4(s32 a1, s32 a2) {
         p1->mUnk_04 = a2;
         return;
     }
-    ((UnkStruct_020e5298 *) this)->func_02052988((struct Unk020139a0B *) &v1);
+    ((CCaptureStylerLine *) this)->func_02052988((struct Unk020139a0B *) &v1);
     v2 = v1.mUnk_00 - a1;
     if (v2 < 0) {
         v2 = -v2;
@@ -462,7 +462,7 @@ void UnkStruct_020524c8::func_v4(s32 a1, s32 a2) {
     p1->mUnk_04 = data_0209cb44[(v7 << 1) + 1];
 }
 
-void func_0205282c(UnkStruct_020524c8 *a0, s32 a1) {
+void func_0205282c(CLineBase *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;

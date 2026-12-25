@@ -30,10 +30,10 @@ public:
     /* 159 */ u8 mUnk_159;
 };
 
-class UnkStruct_020fbf78 : public UnkStruct_0211c1f8 {
+class CCaptureCheckReleaseState : public CCaptureState {
 public:
-    UnkStruct_020fbf78();
-    ~UnkStruct_020fbf78();
+    CCaptureCheckReleaseState();
+    ~CCaptureCheckReleaseState();
     s32 func_ov003_020fc174(struct Unkov003_020fc174B *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
     s32 func_ov003_020fc6b8(struct Unkov003_020fc174B *a1);
     s32 func_ov003_020fc9fc();
@@ -50,16 +50,16 @@ public:
     /* 17 */ u8 mUnk_17;
     /* 18 */ u8 mUnk_18;
     /* 19 */ u8 pad_19[0x3];
-    /* 1c */ UnkStruct_02012764 mUnk_1c;
-    /* 30 */ UnkStruct_020103f4 *mUnk_30;
-    /* 34 */ UnkStruct_020103f4 *mUnk_34;
+    /* 1c */ CActorManage mUnk_1c;
+    /* 30 */ CActor *mUnk_30;
+    /* 34 */ CActor *mUnk_34;
     /* 38 */ struct Unkov003_020fc174E *mUnk_38;
     /* 3c */ struct Unkov003_020fc174F *mUnk_3c;
 };
 
-class UnkStruct_020fcbec : public UnkStruct_0211c1f8 {
+class CCaptureIntrusionState : public CCaptureState {
 public:
-    UnkStruct_020fcbec();
+    CCaptureIntrusionState();
     struct Unkov003_020fd260 *func_ov003_020fcc84();
     void func_ov003_020fcd44(s32 a1);
     s32 func_ov003_020fcd54(UnkStruct_ov003_0211aa30 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
@@ -132,4 +132,4 @@ extern u8 data_ov003_0211c558[];
 
 s32 func_ov003_020fc6b8(struct Unkov003_020fc6b8W *a0);
 s32 func_ov003_020fc9fc(struct Unkov003_020fc130 *a0);
-void func_ov003_020fcbec(UnkStruct_020fcbec *a0);
+void func_ov003_020fcbec(CCaptureIntrusionState *a0);

@@ -313,7 +313,7 @@ void UnkStruct_02032458::func_v5(s32 a1) {
 
 UnkStruct_02032458::~UnkStruct_02032458() {}
 
-UnkStruct_02032de4::UnkStruct_02032de4() {
+CEnvEffMassPrimBase::CEnvEffMassPrimBase() {
     mUnk_198 = 0;
     mUnk_19c = 0;
     mUnk_114[23] = 0;
@@ -392,7 +392,7 @@ void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0_6 *a1) {
     a0->mUnk_a8.mUnk_18 = a1->mUnk_0e;
     a0->mUnk_a8.mUnk_1c = 0;
     a0->mUnk_a8.mUnk_20 = a1->mUnk_14 | (a1->mUnk_15 << 5) | (a1->mUnk_16 << 0xa);
-    ((UnkStruct_0202902c *) a0)->func_02029298((struct Unk02029298B *) &a0->mUnk_a8);
+    ((CEnvEffectBase *) a0)->func_02029298((struct Unk02029298B *) &a0->mUnk_a8);
     a0->mUnk_cc.mUnk_00 = 0;
     a0->mUnk_cc.mUnk_02 = 0;
     a0->mUnk_cc.mUnk_04 = 0x38;
@@ -462,7 +462,7 @@ s32 UnkStruct_02032458::func_v2(s32 a1, struct Unk020291bcB *a2) {
     reg_G3_MTX_TRANS = v1.mUnk_04;
     reg_G3_MTX_TRANS = a1 + mUnk_58;
     if (mUnk_10 == 0) {
-        UnkStruct_0202902c::func_v18(1, -1);
+        CEnvEffectBase::func_v18(1, -1);
         func_02032b74(0);
     }
     return mUnk_58;
@@ -475,7 +475,7 @@ struct Unk02032fe8 {
 };
 
 // non-matching: regs, sched: 42 words differ
-void func_02032fe8(UnkStruct_02032de4 *a0, s32 a1, struct Unk0202cd98C *a2) {
+void func_02032fe8(CEnvEffMassPrimBase *a0, s32 a1, struct Unk0202cd98C *a2) {
     struct Unk02032fe8 *v3;
     s32 v2;
 
@@ -546,12 +546,12 @@ void func_020330b8(struct Unk020292c4 *a0, s32 a1, s32 a2) {
     }
     if (a1 == 1) {
         a0->mUnk_9e = a0->mUnk_9c;
-        ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(1, -1);
+        ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(1, -1);
         a0->mUnk_e8 = 1;
         return;
     }
     a0->mUnk_9e = 1;
-    ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(0, -1);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
     a0->mUnk_e8 = 0;
 }
 
@@ -566,9 +566,9 @@ s32 func_020331c4(struct Unk020331c4 *a0) {
     func_02030e3c((struct Unk02030ad0B *) &a0->mUnk_3bc, 0);
     v1 = a0->mUnk_3bc.mUnk_04;
     if (v1 > 1) {
-        ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(1, -1);
+        ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(1, -1);
     } else {
-        ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(0, -1);
+        ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
     }
     return v1;
 }
@@ -577,7 +577,7 @@ void func_02033214(s32 a0) {
     func_02030a88(0x1000, (struct Unk02030a88 *) (a0 + 0x3bc));
 }
 
-void UnkStruct_02032de4::func_v9() {
+void CEnvEffMassPrimBase::func_v9() {
     void *v1;
     void *v2;
 
@@ -595,18 +595,18 @@ void UnkStruct_02032de4::func_v9() {
     mUnk_19c = 0;
 }
 
-void UnkStruct_02032de4::func_v27(s32 a1) {}
+void CEnvEffMassPrimBase::func_v27(s32 a1) {}
 
-UnkStruct_02032de4::~UnkStruct_02032de4() {}
+CEnvEffMassPrimBase::~CEnvEffMassPrimBase() {}
 
-UnkStruct_0203329c::UnkStruct_0203329c() {
+CEnvEffectPrimTri::CEnvEffectPrimTri() {
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;
 }
 
-void UnkStruct_0203329c::func_v6() {
-    UnkStruct_0202902c::func_v6();
+void CEnvEffectPrimTri::func_v6() {
+    CEnvEffectBase::func_v6();
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;

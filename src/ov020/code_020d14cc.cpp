@@ -10,7 +10,7 @@
 #include "main/code_0200910c.h"
 #include "main/code_0200148c.h"
 
-s32 UnkStruct_ov020_020d00c0::func_ov020_020d14cc() {
+s32 CNameEntryScene::func_ov020_020d14cc() {
     UnkStruct_020b617c *t = &data_020b617c;
     s32 a = mUnk_23a8;
     UnkStruct_020aa0f4 *p = data_020aa0f4.func_0200148c();
@@ -909,7 +909,7 @@ void func_ov020_020d1918(struct Unkov020_020d1918_2 *a0, s32 a1) {
             return;
         }
         a0->mUnk_23a0 = v5 + 1;
-        func_ov020_020d2100((UnkStruct_ov020_020d00c0 *) a0);
+        func_ov020_020d2100((CNameEntryScene *) a0);
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
         return;
     }
@@ -946,7 +946,7 @@ void func_ov020_020d1918(struct Unkov020_020d1918_2 *a0, s32 a1) {
         v10 = a0->mUnk_23a0;
         if (v10 > 0) {
             a0->mUnk_23a0 = v10 - 1;
-            func_ov020_020d2100((UnkStruct_ov020_020d00c0 *) a0);
+            func_ov020_020d2100((CNameEntryScene *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
         }
         func_ov020_020d1fe4((struct Unkov020_020d1fe4_2 *) a0, a0->mUnk_23a0, -1, -1);
@@ -970,7 +970,7 @@ void func_ov020_020d1918(struct Unkov020_020d1918_2 *a0, s32 a1) {
         return;
     }
     a0->mUnk_23a0 = v12 + 1;
-    func_ov020_020d2100((UnkStruct_ov020_020d00c0 *) a0);
+    func_ov020_020d2100((CNameEntryScene *) a0);
     ((UnkStruct_020b617c *) v1)->func_0202208c(0xe6);
 }
 
@@ -1025,7 +1025,7 @@ s32 func_ov020_020d1c00(s32 a0, s32 a1) {
     return 0;
 }
 
-void func_ov020_020d1d4c(UnkStruct_ov020_020d00c0 *a0) {
+void func_ov020_020d1d4c(CNameEntryScene *a0) {
     a0->mUnk_14.func_02016c84(0, 8, 5);
     a0->mUnk_14.func_02016c84(0, 9, 5);
     a0->mUnk_14.func_02016c84(0, 0xa, 5);
@@ -1123,7 +1123,7 @@ void func_ov020_020d1fe4(struct Unkov020_020d1fe4_2 *a0, s32 a1, s32 a2, s32 a3)
                   func_020174a8((struct Unk02016c84Y *) &a0->mUnk_14, 0, a1 + 1) - 0xd, 1, a3, 1);
 }
 
-void func_ov020_020d2100(UnkStruct_ov020_020d00c0 *a0) {
+void func_ov020_020d2100(CNameEntryScene *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

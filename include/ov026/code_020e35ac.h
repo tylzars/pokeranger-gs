@@ -6,7 +6,7 @@
 
 struct Unkov026_020e3ffcY;
 struct Unkov026_020e38c4;
-class UnkStruct_020e35ac;
+class CMultiPlayTradeScene;
 struct Unkov026_020e3774;
 
 struct Unkov026_020e3774 {
@@ -35,4 +35,4 @@ void func_ov026_020e38c4(struct Unkov026_020e38c4 *a0, s32 a1);
 void func_ov026_020e3d54(s32 a0);
 void func_ov026_020e3ffc(struct Unkov026_020e3ffcY *a0);
 void func_ov026_020e4104(s32 a0);
-void func_ov026_020e4168(UnkStruct_020e35ac *a0);
+void func_ov026_020e4168(CMultiPlayTradeScene *a0);

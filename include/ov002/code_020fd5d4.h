@@ -11,4 +11,4 @@
 #include "types.h"
 
 extern s32 data_ov002_021241c4[2];
-extern UnkStruct_020d3fe4 *data_ov002_021260e0;
+extern CFieldContext *data_ov002_021260e0;

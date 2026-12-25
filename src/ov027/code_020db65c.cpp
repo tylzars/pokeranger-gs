@@ -3,7 +3,7 @@
 #include "ov027/code_020d68c0.h"
 #include "ov027/code_020d7130.h"
 
-void UnkStruct_020dae58::func_ov027_020db65c(s32 a) {
+void CRangerNetScene::func_ov027_020db65c(s32 a) {
     switch (a) {
         case 0:
             mUnk_23ec->func_ov027_020e3830();

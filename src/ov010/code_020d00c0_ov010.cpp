@@ -25,7 +25,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_02022000.h"
 
-UnkStruct_ov010_020d00c0::UnkStruct_ov010_020d00c0() {
+CMapScene::CMapScene() {
     data_020b617c.func_02021d7c();
 
     s32 v1 = func_0205c418(&data_020bd32c, 0);
@@ -41,9 +41,9 @@ u8 data_ov010_020d1cf8[40] = {0x4d, 0x61, 0x70, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0, 0,
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-UnkStruct_ov010_020d00c0::~UnkStruct_ov010_020d00c0() {}
+CMapScene::~CMapScene() {}
 
-void UnkStruct_ov010_020d00c0::func_v9() {
+void CMapScene::func_v9() {
     s32 v1;
     u8 b32[32];
     struct Unk02009e6c b4;

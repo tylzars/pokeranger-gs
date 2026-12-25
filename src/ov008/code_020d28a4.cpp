@@ -17,7 +17,7 @@
 #include "ov008/code_020d0ef4.h"
 #include "main/code_02016d6c.h"
 
-void UnkStruct_ov008_020d00c0::func_ov008_020d28a4(s32 a1) {
+void CBrowserScene::func_ov008_020d28a4(s32 a1) {
     u8 b20[4];
 
     mUnk_2b88 = 0;
@@ -107,7 +107,7 @@ struct Unk0205f450_2 {
     /* 02 */ u16 mUnk_02;
 };
 
-void func_ov008_020d2a84(UnkStruct_ov008_020d00c0 *a0, s32 a1) {
+void func_ov008_020d2a84(CBrowserScene *a0, s32 a1) {
     s32 v1 = 0;
     for (s32 i = 0; i < a0->mUnk_2b84; i++) {
         Unk0205f450 *v5 = (Unk0205f450 *) func_0205f450(&data_020bd444, i);
@@ -139,7 +139,7 @@ struct Unk0205f4b0_2 {
     /* 12 */ u16 mUnk_12;
 };
 
-void func_ov008_020d2b4c(UnkStruct_ov008_020d00c0 *a0, s32 a1) {
+void func_ov008_020d2b4c(CBrowserScene *a0, s32 a1) {
     for (s32 v1 = 0; v1 < a0->mUnk_2b84; v1++) {
         struct Unk0205f4b0_2 *v4 = (struct Unk0205f4b0_2 *) func_0205f4b0(&data_020bd46c, v1);
         switch (func_0205eb40(&data_020bd32c)) {
@@ -197,7 +197,7 @@ void func_ov008_020d2b4c(UnkStruct_ov008_020d00c0 *a0, s32 a1) {
     }
 }
 
-void func_ov008_020d2db8(UnkStruct_ov008_020d00c0 *a0, s32 a1) {
+void func_ov008_020d2db8(CBrowserScene *a0, s32 a1) {
     for (s32 v1 = 0; v1 < a0->mUnk_2b84; v1++) {
         Unk0205f450 *v4 = (Unk0205f450 *) func_0205f450(&data_020bd444, v1);
         Unk0205f25c *v5 = (Unk0205f25c *) func_0205f25c(&data_020bd37c, v4->mUnk_02);
@@ -227,7 +227,7 @@ struct Unkov008_020d2e78X {
     /* 00 */ struct Unkov008_020d2e78Y mUnk_00[6];
 };
 
-void func_ov008_020d2e78(UnkStruct_ov008_020d00c0 *a0, s32 a1) {
+void func_ov008_020d2e78(CBrowserScene *a0, s32 a1) {
     s32 count[6] = {0};
     s32 ids[6][30];
     for (s32 v1 = 0; v1 < a0->mUnk_2b84; v1++) {
@@ -490,7 +490,7 @@ void func_ov008_020d3024(struct Unkov008_020d3024 *a0) {
     }
 }
 
-void UnkStruct_ov008_020d00c0::func_ov008_020d30ac() {
+void CBrowserScene::func_ov008_020d30ac() {
     s32 v1;
 
     mUnk_2bd8 = 0;
@@ -552,7 +552,7 @@ void func_ov008_020d30fc(struct Unkov008_020d3024 *a0) {
     func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_2c, 0, 0xc, 0);
     func_02016900((struct Unk02016900 *) &a0->mUnk_2c, 0, 0x9a);
     func_02016900((struct Unk02016900 *) &a0->mUnk_2c, 0, 0x9b);
-    ((UnkStruct_ov008_020d00c0 *) a0)->func_ov008_020d3e74();
+    ((CBrowserScene *) a0)->func_ov008_020d3e74();
     if (a0->mUnk_2bd0 != 1) {
         return;
     }

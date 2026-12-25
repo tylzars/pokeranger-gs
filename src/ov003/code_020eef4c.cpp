@@ -6,7 +6,7 @@
 #include "ov003/code_020f81fc.h"
 #include "unk_virtuals.h"
 
-UnkStruct_020edb9c::~UnkStruct_020edb9c() {
+CCapturePokemon::~CCapturePokemon() {
     func_v27();
 }
 
@@ -751,7 +751,7 @@ void func_ov003_020ef2cc(struct Unkov003_020ef2cc *a0) {
     a0->mUnk_23c = 0;
     a0->mUnk_212 = 1;
     a0->mUnk_230 = 0x4c;
-    ((UnkStruct_020edb9c *) &a0->mUnk_2fe4)->func_ov003_020f85d8();
+    ((CCapturePokemon *) &a0->mUnk_2fe4)->func_ov003_020f85d8();
     a0->mUnk_23e = 0;
     a0->mUnk_241 = 0;
     a0->mUnk_244 = 0;
@@ -796,7 +796,7 @@ void func_ov003_020ef3d0(struct Unkov003_020ef3d0 *a0) {
         func_0200119c((void *) v1);
         a0->mUnk_71c = 0;
     }
-    func_ov003_020f7ae0((UnkStruct_ov003_020f79e8 *) &a0->mUnk_28c);
+    func_ov003_020f7ae0((CCapturePokemonScriptManage *) &a0->mUnk_28c);
     v2 = a0->mUnk_2c38;
     if (v2 != 0) {
         func_ov003_020f8188((struct Unkov003_020f8188 *) v2);

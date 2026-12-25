@@ -3,7 +3,7 @@
 #include "main/code_02016d6c.h"
 #include "ov018/code_020d00c0.h"
 
-void func_ov018_020d3898(UnkStruct_ov018_020d00c0 *a0) {
+void func_ov018_020d3898(CStylerCustomScene *a0) {
     if (a0->mUnk_240c[0] > 0) {
         func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 1, 0x13, 1);
         if (a0->mUnk_240c[0] < 0xa) {

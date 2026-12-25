@@ -12,7 +12,7 @@
 
 char data_ov015_020d1d4c[20] = "%02d";
 
-void UnkStruct_ov015_020d00c0::func_v10() {
+void CQuestScene::func_v10() {
     UnkStruct_020aa770 *v1 = &data_020aa770;
     v1->func_0200910c(0x1000100);
     v1->func_0200910c(0x1000101);

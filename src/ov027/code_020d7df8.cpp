@@ -97,7 +97,7 @@ s32 func_ov027_020d7e38(struct Unkov027_020d7e38 *a0) {
                     v3 = gp->mUnk_00;
                     a0->mUnk_0c = 4;
                     if ((u32) (v3 - 2) <= 1) {
-                        ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(0xd7, 0);
+                        ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(0xd7, 0);
                         a0->mUnk_0c = 0x19;
                     } else if (v3 == 5 || (a0->mUnk_0e = a0->mUnk_0e - 1) == 0) {
                         a0->mUnk_0c = 0x19;
@@ -108,7 +108,7 @@ s32 func_ov027_020d7e38(struct Unkov027_020d7e38 *a0) {
         case 4:
             v3 = gp->mUnk_00;
             if ((u32) (v3 - 2) <= 1) {
-                ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(0xd7, 0);
+                ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(0xd7, 0);
                 a0->mUnk_0c = 0x19;
             } else if (v3 == 5 || (a0->mUnk_0e = a0->mUnk_0e - 1) == 0) {
                 a0->mUnk_0c = 0x19;
@@ -155,7 +155,7 @@ void func_ov027_020d7f98(s32 a0) {
     }
 }
 
-UnkStruct_ov027_020d801c *func_ov027_020d801c(UnkStruct_ov027_020d801c *a0, UnkStruct_020dae58 *a1, void *a2) {
+UnkStruct_ov027_020d801c *func_ov027_020d801c(UnkStruct_ov027_020d801c *a0, CRangerNetScene *a1, void *a2) {
     a0->mUnk_3b8 = a1;
     a0->mUnk_3bc = a2;
     a0->mUnk_3c0 = 0;
@@ -460,7 +460,7 @@ s32 func_ov027_020d876c(s32 a0, s32 a1) {
     u8 sp2c[1032];
 
     ((s32(*)(...)) MI_CpuFill8)(a0 + 4, 0, 0x3a8);
-    UnkStruct_02002078 sp14;
+    CBinaryFile sp14;
     ((UnkVirtuals *) data_020aa2d4)->func_v0(&sp14, a1, 0, 1);
     memcpy((void *) (a0 + 4), (const void *) sp14.mUnk_0c, 0x3a8);
     struct Unkov027_020d876cZ sp4 = data_ov027_020e9fd8;

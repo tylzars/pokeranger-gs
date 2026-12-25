@@ -64,7 +64,7 @@ static inline void func_0203ed84_inline3(s16 a0, s16 a1, s16 a2) {
 }
 
 // non-matching: regs, order: 94 words differ (first +0xe8)
-void UnkStruct_020d4eb4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CFieldCaptureLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unk0203f0bcC v1[256];
     struct Unk0203ed84B *v3;
     u32 v4;
@@ -213,27 +213,27 @@ void UnkStruct_020a47b4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
 
 UnkStruct_020a47b4::~UnkStruct_020a47b4() {}
 
-UnkStruct_0203f3b8::UnkStruct_0203f3b8() : mUnk_04(0), mUnk_08(0) {}
+CFieldMapDataManage::CFieldMapDataManage() : mUnk_04(0), mUnk_08(0) {}
 
-UnkStruct_0203f3b8::~UnkStruct_0203f3b8() {
+CFieldMapDataManage::~CFieldMapDataManage() {
     mUnk_04 = 0;
     mUnk_08 = 0;
 }
 
-void UnkStruct_0203f3b8::func_0203f420() {
+void CFieldMapDataManage::func_0203f420() {
     data_020aa2d4->func_v0(&mUnk_0c, 0x9b2, 0, 0);
     mUnk_04 = mUnk_0c.func_02022740();
     mUnk_08 = func_0202272c((struct Unk0202272c *) &mUnk_0c);
 }
 
-void *UnkStruct_0203f3b8::func_0203f478(s32 a1) {
+void *CFieldMapDataManage::func_0203f478(s32 a1) {
     if (mUnk_04 != 0 && a1 < mUnk_08) {
         return func_02022754((struct Unk020bcf34_2 *) &mUnk_0c, a1);
     }
     return 0;
 }
 
-void UnkStruct_0203f3b8::func_v0(s32 a1, s32 a2, struct Unk0203f4a8 *a3) {
+void CFieldMapDataManage::func_v0(s32 a1, s32 a2, struct Unk0203f4a8 *a3) {
     struct Unk0203f478B *v1;
     s32 v2;
     s32 v3;
@@ -267,7 +267,7 @@ void UnkStruct_0203f3b8::func_v0(s32 a1, s32 a2, struct Unk0203f4a8 *a3) {
     a3->mUnk_a4 = v1;
 }
 
-void UnkStruct_0203fe58::func_v4() {
+void CMapPlacementDataLayerActor::func_v4() {
     void *v1;
 
     v1 = mUnk_08;
@@ -278,7 +278,7 @@ void UnkStruct_0203fe58::func_v4() {
     mUnk_04 = 0;
 }
 
-s32 func_0203f5b8(UnkStruct_0203fe58 *a0, struct Unk0203f5b8Y *a1, struct Unk0203f5b8X *a2, s32 a3) {
+s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, struct Unk0203f5b8Y *a1, struct Unk0203f5b8X *a2, s32 a3) {
     u8 *v1 = (u8 *) a1;
     s32 v2;
     s32 v4;

@@ -4,7 +4,7 @@
 
 struct Unk020b8780;
 class UnkStruct_020422a4;
-class UnkStruct_020fe4a4;
+class CCommuCaptureScene;
 
 struct Unkov003_020fe310 {
     /* 0 */ s32 mUnk_00;
@@ -27,7 +27,7 @@ s32 func_ov003_020fe3f4(s32 a0);
 s32 func_ov003_020fe410(s32 a0);
 s32 func_ov003_020fe698(void);
 struct Unk020b8780 *func_ov003_020fe6a8(s32 a0);
-void func_ov003_020fe888(UnkStruct_020fe4a4 *a0);
+void func_ov003_020fe888(CCommuCaptureScene *a0);
 UnkStruct_020422a4 *func_ov003_020feb84(void);
 
 /* script system calls */

@@ -16,19 +16,19 @@
 u8 data_020a3038[20] = "SetupEffectTexture";
 u8 data_020a3270[20] = "EnvEffectManage.cpp";
 
-UnkStruct_0203329c *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1) {
+CEnvEffectPrimTri *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1) {
     struct Unk02029a60 *v1;
-    UnkStruct_0203329c *v2;
-    UnkStruct_0203329c *v4;
+    CEnvEffectPrimTri *v2;
+    CEnvEffectPrimTri *v4;
     u32 v5;
-    UnkStruct_0203329c *v7;
-    UnkStruct_0203329c *v9;
+    CEnvEffectPrimTri *v7;
+    CEnvEffectPrimTri *v9;
     struct Unk02029a60 *v10;
     struct Unk02029a60 *v11;
     s32 v12;
     struct Unk02029a60 *v13;
-    UnkStruct_0203329c *v14;
-    UnkStruct_0203329c *v15;
+    CEnvEffectPrimTri *v14;
+    CEnvEffectPrimTri *v15;
     struct Unk02026a44Z b0;
 
     b0.mUnk_08 = a0->mUnk_4e8.func_02029a60(a1->mUnk_04);
@@ -51,7 +51,7 @@ UnkStruct_0203329c *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1
     b0.mUnk_44 = a1->mUnk_24;
     b0.mUnk_0c = v1->mUnk_08;
     if (a1->mUnk_26 == 0) {
-        v2 = new UnkStruct_0203329c;
+        v2 = new CEnvEffectPrimTri;
         v4 = v2;
         v4->func_v6();
     }
@@ -84,7 +84,7 @@ UnkStruct_0203329c *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1
             b0.mUnk_6c = 0;
         }
     } else if (v5 == 2) {
-        v2 = new UnkStruct_02036a40;
+        v2 = new CEnvEffectPrimTriSurfaceWater;
         v7 = v2;
         v7->func_v6();
     }

@@ -5,7 +5,7 @@
 
 struct Unk02010668;
 
-class UnkStruct_020b6d20 : public UnkStruct_020a29a4 {
+class UnkStruct_020b6d20 : public CDrawable {
 public:
     UnkStruct_020b6d20() : mUnk_c08(0), mUnk_c10(0x400000), mUnk_c14(0x3ff) {
         mUnk_04 = 0x7fffffff;

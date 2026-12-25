@@ -14,7 +14,7 @@ struct Unk0204e9e8Z;
 struct Unk0204ef0c;
 struct Unk0204ef24Z;
 struct Unk0204efdc;
-class UnkStruct_020103f4;
+class CActor;
 class UnkStruct_0204f158;
 
 struct Unk0204e9e8Y {
@@ -65,7 +65,7 @@ public:
 
 extern UnkStruct_020bd2ac data_020bd2ac;
 
-class UnkStruct_0204e524 : public UnkStruct_02040e90 {
+class UnkStruct_0204e524 : public CFieldUpperMap {
 public:
     UnkStruct_0204e524();
     virtual ~UnkStruct_0204e524();
@@ -103,5 +103,5 @@ void func_0204efdc(struct Unk0204efdc *a0, s32 a1);
 s32 func_0204efe4(struct Unk0204efdc *a0);
 void func_0204efec(struct Unk0204efdc *a0, s32 a1);
 s32 func_0204eff4(struct Unk0204efdc *a0);
-UnkStruct_020103f4 *func_0204effc(UnkStruct_020103f4 *a0);
+CActor *func_0204effc(CActor *a0);
 UnkStruct_0204f158 *func_0204f1f8(UnkStruct_0204f158 *a0);

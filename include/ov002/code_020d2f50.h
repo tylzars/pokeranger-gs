@@ -38,10 +38,10 @@ struct Unk02051784Z;
 struct Unk020a1e78;
 struct Unk020b4588;
 struct Unk020bd31c;
-class UnkStruct_020103f4;
-class UnkStruct_020dbab8;
-class UnkStruct_020decec;
-class UnkStruct_02106564;
+class CActor;
+class CFieldTargetClearState;
+class CMultiPlayQuestExperience;
+class CFieldUpper;
 struct Unkov002_020d36d4Z;
 struct Unkov002_020d371cZ;
 struct Unkov002_020d37a8Z;
@@ -63,7 +63,7 @@ struct Unkov002_0210e664Z;
 struct Unkov002_02106884B;
 struct Unkov002_0211ab24;
 struct Unkov002_0211fb68B;
-class UnkStruct_020d3fe4;
+class CFieldContext;
 struct Unkov002_021260e0;
 struct Unkov002_02126138;
 struct Unkov003_020fc6b8B;
@@ -76,7 +76,7 @@ struct Unkov003_0212653c;
 struct Unkov004_0229f5a0B;
 struct Unkov007_020d0a70C;
 struct Unkov023_020d5a7c;
-class UnkStruct_ov026_020d0448;
+class CDoubleDigitCounter;
 struct Unkov026_020d099cA;
 struct Unkov026_020d1d9c;
 
@@ -233,9 +233,9 @@ struct Unk020161dc {
     /* 0024 */ u8 pad_24[0x20];
     /* 0044 */ s32 mUnk_44;
     /* 0048 */ u8 pad_48[0x10];
-    /* 0058 */ UnkStruct_020decec mUnk_58;
+    /* 0058 */ CMultiPlayQuestExperience mUnk_58;
     /* 00dc */ u8 pad_dc[0x8];
-    /* 00e4 */ UnkStruct_ov026_020d0448 *mUnk_e4;
+    /* 00e4 */ CDoubleDigitCounter *mUnk_e4;
     /* 00e8 */ struct Unkov026_020d099cA *mUnk_e8;
     /* 00ec */ s32 mUnk_ec;
     /* 00f0 */ s32 mUnk_f0;
@@ -388,7 +388,7 @@ struct Unkov002_020d337cW;
 s32 func_ov002_020d337c(struct Unkov002_020d337cY *a0, struct Unkov002_020d337cW *a1, s32 a2);
 void func_ov002_020d3660(struct Unkov002_020d3568 *a0);
 
-class UnkStruct_020daedc : public UnkStruct_020522c0 {
+class UnkStruct_020daedc : public CActorEffectManage {
 public:
     virtual ~UnkStruct_020daedc();
     virtual void func_v3(s32 a1);
@@ -420,13 +420,13 @@ struct Unkov002_020d37a8Z {
 
 struct Unkov002_020d8568Z {
     /* 0000 */ u8 pad_00[0x1df8];
-    /* 1df8 */ UnkStruct_020dbab8 *mUnk_1df8;
+    /* 1df8 */ CFieldTargetClearState *mUnk_1df8;
     /* 1dfc */ u8 pad_1dfc[0x11c];
     /* 1f18 */ s32 mUnk_1f18;
     /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ UnkStruct_020103f4 *mUnk_1f20;
+    /* 1f20 */ CActor *mUnk_1f20;
     /* 1f24 */ u8 pad_1f24[0x24];
-    /* 1f48 */ UnkStruct_02106564 *mUnk_1f48;
+    /* 1f48 */ CFieldUpper *mUnk_1f48;
     /* 1f4c */ u8 pad_1f4c[0x18];
     /* 1f64 */ s32 mUnk_1f64;
     /* 1f68 */ u8 pad_1f68[0x224];
@@ -493,7 +493,7 @@ struct Unkov002_020f6de4B {
     /* 0000 */ u8 pad_00[0xd04];
     /* 0d04 */ struct Unkov002_020f4d20 mUnk_d04;
     /* 1c48 */ struct Unkov002_02126138 *mUnk_1c48;
-    /* 1c4c */ UnkStruct_02106564 *mUnk_1c4c;
+    /* 1c4c */ CFieldUpper *mUnk_1c4c;
     /* 1c50 */ u8 pad_1c50[0x18];
     /* 1c68 */ s32 mUnk_1c68;
     /* 1c6c */ u16 mUnk_1c6c;
@@ -662,7 +662,7 @@ extern Unk020c20cc data_ov002_02125d3c[78];
 extern Unk020c20cc data_ov002_02125e74[90];
 extern Unk020c20cc data_ov002_02125fdc[57];
 extern Unk020c20cc data_ov002_021260c0[8];
-extern UnkStruct_020d3fe4 *data_ov002_021260e0;
+extern CFieldContext *data_ov002_021260e0;
 
 void func_ov002_020d3758(void);
 void func_ov002_020d3778(s32 a0, s32 (*a1)(...));

@@ -21,10 +21,10 @@ struct Unk0203a14cZ {
     /* 114 */ struct Unk020305c4 *mUnk_114[1];
 };
 
-class UnkStruct_0203a4d8 : public UnkStruct_02033cd0 {
+class CEnvEffectWaterGameFilter : public CEnvEffectFilterBase {
 public:
-    UnkStruct_0203a4d8();
-    virtual ~UnkStruct_0203a4d8();
+    CEnvEffectWaterGameFilter();
+    virtual ~CEnvEffectWaterGameFilter();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v7(struct Unk02033348B *a1);
@@ -38,7 +38,7 @@ public:
     /* 150 */ s32 mUnk_150;
 };
 
-class UnkStruct_0203a7f0 : public UnkStruct_02032de4 {
+class UnkStruct_0203a7f0 : public CEnvEffMassPrimBase {
 public:
     UnkStruct_0203a7f0();
     virtual ~UnkStruct_0203a7f0();

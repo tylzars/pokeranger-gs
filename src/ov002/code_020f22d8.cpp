@@ -47,7 +47,7 @@ struct Unkov002_020f22d8Y {
     /* 924 */ u16 mUnk_924;
 };
 
-s32 UnkStruct_021231f8::func_v33(s32 a1) {
+s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     struct Unkov002_020f22d8Y *a0 = (struct Unkov002_020f22d8Y *) this;
     s32 v1;
     struct Unkov002_020f22d8X **v2;
@@ -58,7 +58,7 @@ s32 UnkStruct_021231f8::func_v33(s32 a1) {
     s32 v7;
 
     v1 = func_ov002_020eddf0((struct Unkov002_020eddf0Z **) a0, 0);
-    if (v1 != 0 && ((UnkStruct_0200d5ec *) data_020ab588)->func_0200de98() == 3 && (v2 = data_ov002_021260e0)) {
+    if (v1 != 0 && ((CGameSystem *) data_020ab588)->func_0200de98() == 3 && (v2 = data_ov002_021260e0)) {
         v3 = (Unkov002_020f22d8W *) (((UnkVirtuals *) a0)->func_v11());
         v4 = v2;
         v5 = (Unkov002_020f22d8V **) (((UnkVirtuals *) v4)->func_v11(-1));
@@ -230,7 +230,7 @@ struct Unk02052da4_41 {
     /* 40a */ u8 pad_40a[0x2];
 };
 
-UnkStruct_020f23f4::UnkStruct_020f23f4() {}
+CFieldTargetObjectSplinterFloor::CFieldTargetObjectSplinterFloor() {}
 
 struct Unkov002_020f242cB {
     /* 00 */ u8 pad_00[0x78];
@@ -464,11 +464,11 @@ s32 func_ov002_020f2734(struct Unkov002_020f2734Y *a0) {
     return ((UnkVirtuals *) a0)->func_v53(0, -1);
 }
 
-UnkStruct_020f23f4::~UnkStruct_020f23f4() {}
+CFieldTargetObjectSplinterFloor::~CFieldTargetObjectSplinterFloor() {}
 
-UnkStruct_020f2840::UnkStruct_020f2840() {}
+CFieldTargetObjectFlyingPlate::CFieldTargetObjectFlyingPlate() {}
 
-void UnkStruct_020f2840::func_v2(s32 a1) {
+void CFieldTargetObjectFlyingPlate::func_v2(s32 a1) {
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) this) + 0x78))(this, a1);
 }
 
@@ -480,7 +480,7 @@ void func_ov002_020f2894(void) {}
 
 void func_ov002_020f2898(struct Unkov002_020f28bcY *a0, struct Unkov002_020f28bcX **a1) {
     func_ov002_020f28bc((struct Unk020b617c_29 *) a0, (struct Unkov002_020f28bcX **) a1);
-    ((UnkStruct_020f63c8 *) a0)->UnkStruct_020f63c8::func_v2(*(s32 *) ((u8 *) a1 + 0x21bc));
+    ((CFieldActor *) a0)->CFieldActor::func_v2(*(s32 *) ((u8 *) a1 + 0x21bc));
 }
 
 struct Unkov002_0210b5bc_29 {
@@ -1271,9 +1271,9 @@ void func_ov002_020f2c38(struct Unk01ff8050B **a0) {
     (*a0)->mUnk_8c(a0, -1);
 }
 
-UnkStruct_020f2840::~UnkStruct_020f2840() {}
+CFieldTargetObjectFlyingPlate::~CFieldTargetObjectFlyingPlate() {}
 
-UnkStruct_020f2ca8::UnkStruct_020f2ca8() : mUnk_924(0) {}
+CFieldTargetObjectFallFloor::CFieldTargetObjectFallFloor() : mUnk_924(0) {}
 
 void func_ov002_020f2ce8(void *a0) {
     func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0);
@@ -1414,6 +1414,6 @@ void func_ov002_020f2cf8(struct Unkov002_020f2cf8Y *a0, struct Unkov002_020f2cf8
     }
 }
 
-UnkStruct_020f2ca8::~UnkStruct_020f2ca8() {}
+CFieldTargetObjectFallFloor::~CFieldTargetObjectFallFloor() {}
 
 UnkStruct_020f2f64::UnkStruct_020f2f64() {}

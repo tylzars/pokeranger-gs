@@ -972,7 +972,7 @@ void func_ov024_020d05a4(s32 a0) {
     struct Unkov024_020d05a4V *v9;
 
     func_0200e4f0((struct Unk0200e724Z *) (a0 + 0x24), 8);
-    ((UnkStruct_02012764 *) (a0 + 0x10))->UnkStruct_02012764::func_v3(9);
+    ((CActorManage *) (a0 + 0x10))->CActorManage::func_v3(9);
     v1 = 0;
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
@@ -1096,7 +1096,7 @@ s32 UnkStruct_ov024_020d00c0::func_v2() {
                 mUnk_6c = 11;
             } else {
                 s32 a = (((mUnk_74 - mUnk_70) << 0xc) + (mUnk_70 << 0xa)) / mUnk_74;
-                UnkStruct_020103f4 *b = func_02012dd0(2);
+                CActor *b = func_02012dd0(2);
                 b->mUnk_148.mUnk_18 = a;
                 b->mUnk_148.mUnk_1c = a;
             }
@@ -1142,7 +1142,7 @@ s32 UnkStruct_ov024_020d00c0::func_v2() {
             }
             break;
     }
-    UnkStruct_02012764::func_v6(1);
+    CActorManage::func_v6(1);
     data_020b4da4.func_0201d5b4();
     return -2;
 }
@@ -1217,7 +1217,7 @@ struct Unk0200ce64_4 {
 void UnkStruct_ov024_020d00c0::func_v3() {
     G3X_Reset();
     func_0200ce88((struct Unk0200ce64 *) ((struct Unk020ab4a0_4 *) &data_020ab4a0));
-    UnkStruct_02012764::func_v3();
+    CActorManage::func_v3();
     func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
     func_0200cf88((struct Unk0200ce64 *) ((struct Unk020ab4a0_4 *) &data_020ab4a0));
     func_0200cef8((struct Unk0200ce64 *) ((struct Unk020ab4a0_4 *) &data_020ab4a0));

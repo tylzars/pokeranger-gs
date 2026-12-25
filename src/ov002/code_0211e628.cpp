@@ -542,7 +542,7 @@ s32 func_ov002_0211e948(struct Unkov002_0211e948Y *a0) {
 }
 
 s32 func_ov002_0211e958(s32 a0) {
-    func_ov002_020fa110((UnkStruct_020f97d4 *) (*(s32 *) ((u8 *) a0)));
+    func_ov002_020fa110((CFieldPokemon *) (*(s32 *) ((u8 *) a0)));
     return 0;
 }
 
@@ -852,7 +852,7 @@ s32 func_ov002_0211ed1c(void) {
 
     v1 = *(s32 *) ((u8 *) &data_ov002_021261ec + 0x7ac);
     if (v1 != 0) {
-        func_ov002_020fa110((UnkStruct_020f97d4 *) func_02012dd0(
+        func_ov002_020fa110((CFieldPokemon *) func_02012dd0(
             (struct Unk02012dd0Z *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov002_021260e0) + 0x1f38)),
             *(s32 *) ((u8 *) v1 + 0x85c)));
     }

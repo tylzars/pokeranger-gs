@@ -24,7 +24,7 @@ struct Unkov002_02100678Z;
 
 class UnkStruct_021243b8 : public UnkStruct_02012934 {
 public:
-    using UnkStruct_02012764::func_v3;
+    using CActorManage::func_v3;
     virtual ~UnkStruct_021243b8();
     virtual void func_v3();
 };
@@ -121,5 +121,5 @@ struct UnkStruct_020ffbc8 {
     ~UnkStruct_020ffbc8();
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_02021698 mUnk_04;
+    /* 04 */ CScriptData mUnk_04;
 };

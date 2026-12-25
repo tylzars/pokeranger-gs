@@ -55,30 +55,30 @@ struct Unk0200d3f4 {
     /* 18 */ struct Unk0200d3f4B *mUnk_18;
 };
 
-class UnkStruct_0200d254 : public UnkStruct_02002078 {
+class CNCGRFile : public CBinaryFile {
 public:
-    UnkStruct_0200d254();
+    CNCGRFile();
     s32 func_0200d218(s32 *a1);
-    virtual ~UnkStruct_0200d254();
+    virtual ~CNCGRFile();
     virtual s32 func_v2();
 
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_0200d358 : public UnkStruct_02002078 {
+class CNCLRFile : public CBinaryFile {
 public:
-    UnkStruct_0200d358();
+    CNCLRFile();
     s32 func_0200d31c(s32 *a1);
-    virtual ~UnkStruct_0200d358();
+    virtual ~CNCLRFile();
     virtual s32 func_v2();
 
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_0200d49c : public UnkStruct_02002078 {
+class CNSCRFile : public CBinaryFile {
 public:
-    UnkStruct_0200d49c();
-    virtual ~UnkStruct_0200d49c();
+    CNSCRFile();
+    virtual ~CNSCRFile();
     virtual s32 func_v2();
 
     /* 18 */ s32 mUnk_18;
@@ -96,9 +96,9 @@ struct Unk0200a910 {
     void func_0200aa00(s32 a1, s32 a2, s32 a3);
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_0200d254 mUnk_04;
-    /* 20 */ UnkStruct_0200d49c mUnk_20;
-    /* 3c */ UnkStruct_0200d358 mUnk_3c;
+    /* 04 */ CNCGRFile mUnk_04;
+    /* 20 */ CNSCRFile mUnk_20;
+    /* 3c */ CNCLRFile mUnk_3c;
 };
 
 struct Unk0200aa80 {

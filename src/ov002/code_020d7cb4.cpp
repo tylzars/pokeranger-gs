@@ -62,7 +62,7 @@ void func_ov002_020d7cb4(struct Unkov002_020d7cb4 *a0) {
     a0->mUnk_850 = v4;
 }
 
-void UnkStruct_02105db8::func_v6() {
+void CFieldNpc::func_v6() {
     (*(s32 *) ((u8 *) this + 0x834)) = (*(s32 *) ((u8 *) this + 0x834)) | 2;
     mUnk_04_0 = 1;
 }
@@ -959,7 +959,7 @@ void func_ov002_020d7d20(struct Unkov002_020d7d20_2 *a0) {
     func_0200e978((struct Unk0200e724Z *) &a0->mUnk_22c4);
     v1 = a0->mUnk_1f48;
     if (v1 != 0) {
-        func_ov002_021065e8((UnkStruct_02106564 *) v1);
+        func_ov002_021065e8((CFieldUpper *) v1);
     }
     func_ov002_02105978((struct Unkov002_02105924_7 *) &a0->mUnk_1f98);
     v2 = a0->mUnk_1f44;
@@ -987,7 +987,7 @@ void func_ov002_020d7d20(struct Unkov002_020d7d20_2 *a0) {
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fe8);
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fb8);
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fa0);
-    func_02014890((struct UnkStruct_0201461c *) &a0->mUnk_c50);
+    func_02014890((struct CLargeBmpMapBase *) &a0->mUnk_c50);
     func_0203fa74((struct Unk0203f8f4Z *) &a0->mUnk_1f74);
     data_ov002_02129918 = 0;
     data_ov002_02129914 = 0;
@@ -1145,8 +1145,8 @@ struct Unkov002_020d8200Z {
 
 typedef s32 (*FN)(...);
 
-void func_ov002_020d7fd4(UnkStruct_020d3fe4 *a0) {
-    UnkStruct_020103f4 *v1;
+void func_ov002_020d7fd4(CFieldContext *a0) {
+    CActor *v1;
     s32 i;
 
     for (i = 0; i < 0x20; i++) {
@@ -1193,7 +1193,7 @@ void func_ov002_020d8200(struct Unkov002_020d4140_4 *a0, s32 a1, s32 a2) {
     v1->mUnk_48 = v2 | 0x20000000;
     v1->mUnk_4c = v2 | 0x30000000;
     ((UnkVirtuals *) a0)->func_v9(v1);
-    func_ov002_020d7fd4((UnkStruct_020d3fe4 *) a0);
+    func_ov002_020d7fd4((CFieldContext *) a0);
 }
 
 struct Unkov002_020d828cZ {
@@ -1221,7 +1221,7 @@ void func_ov002_020d828c(struct Unkov002_020d4140_4 *a0, s32 a1, s32 a2, s32 a3,
     v1->mUnk_48 = v2 | 0x20000000;
     v1->mUnk_4c = v2 | 0x30000000;
     ((UnkVirtuals *) a0)->func_v9(v1);
-    func_ov002_020d7fd4((UnkStruct_020d3fe4 *) a0);
+    func_ov002_020d7fd4((CFieldContext *) a0);
 }
 
 struct Unk0205f364_2 {
@@ -1262,5 +1262,5 @@ void func_ov002_020d832c(struct Unkov002_020d4140_4 *a0, s32 a1) {
     v2->mUnk_48 = (v1->mUnk_00 << 0x10) | 0x20000000;
     v2->mUnk_4c = (v1->mUnk_00 << 0x10) | 0x30000000;
     ((UnkVirtuals *) a0)->func_v9(v2);
-    func_ov002_020d7fd4((UnkStruct_020d3fe4 *) a0);
+    func_ov002_020d7fd4((CFieldContext *) a0);
 }

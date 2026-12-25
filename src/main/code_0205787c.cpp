@@ -118,13 +118,13 @@ void func_02057a94(s32 a0) {
         *(s32 *) ((u8 *) &data_020bd31c) = a0;
         return;
     }
-    *(s32 *) ((u8 *) &data_020bd31c) = (s32) new UnkStruct_0205a4dc();
+    *(s32 *) ((u8 *) &data_020bd31c) = (s32) new CPlayerGauge();
 }
 
 void func_02057ad0(void) {
-    UnkStruct_0205a4dc *v1;
+    CPlayerGauge *v1;
 
-    v1 = *(UnkStruct_0205a4dc **) &data_020bd31c;
+    v1 = *(CPlayerGauge **) &data_020bd31c;
     if (v1 == 0) {
         return;
     }
@@ -132,12 +132,12 @@ void func_02057ad0(void) {
     *(s32 *) ((u8 *) &data_020bd31c) = 0;
 }
 
-UnkStruct_0205a4dc::UnkStruct_0205a4dc() : mUnk_160c(0), mUnk_160d(3), mUnk_2218(NULL), mUnk_221c(NULL) {}
+CPlayerGauge::CPlayerGauge() : mUnk_160c(0), mUnk_160d(3), mUnk_2218(NULL), mUnk_221c(NULL) {}
 
 extern u8 data_020a29a4[];
 
 s32 func_02058584(...);
 
-UnkStruct_0205a4dc::~UnkStruct_0205a4dc() {
+CPlayerGauge::~CPlayerGauge() {
     func_02058584();
 }

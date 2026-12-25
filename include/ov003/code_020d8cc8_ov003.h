@@ -8,15 +8,15 @@ struct Unkov003_020d9594;
 struct Unkov003_020d9518;
 struct Unkov003_020d7df0;
 struct Unk02009370;
-class UnkStruct_020d7914;
-class UnkStruct_020d98c8;
+class CCaptureUpperResultScreen;
+class CCaptureUpperPokemonScreen;
 struct Unkov003_020d8ee0Y;
 struct Unkov003_020d8ee0Z;
 
-class UnkStruct_020d98c8 : public UnkStruct_02112d98 {
+class CCaptureUpperPokemonScreen : public UnkStruct_02112d98 {
 public:
-    UnkStruct_020d98c8();
-    virtual ~UnkStruct_020d98c8();
+    CCaptureUpperPokemonScreen();
+    virtual ~CCaptureUpperPokemonScreen();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -54,8 +54,8 @@ struct Unkov003_020d8ee0Z {
 };
 
 void func_ov003_020d8cc8(struct Unkov003_020d7df0 *a0);
-void func_ov003_020d8ee0(UnkStruct_020d7914 *a0);
+void func_ov003_020d8ee0(CCaptureUpperResultScreen *a0);
 void func_ov003_020d9518(struct Unkov003_020d9518 *a0);
 void func_ov003_020d9594(struct Unkov003_020d9594 *a0);
-void func_ov003_020d96ec(UnkStruct_020d7914 *a0);
+void func_ov003_020d96ec(CCaptureUpperResultScreen *a0);
 void func_ov003_020d9744(struct Unkov003_020d9744 *a0, s32 a1);

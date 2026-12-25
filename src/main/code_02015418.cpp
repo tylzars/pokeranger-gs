@@ -52,12 +52,12 @@ void func_02015418(struct Unk020153d4 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0x174));
     func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0x1a0));
     func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0x1cc));
-    func_02014fac((struct UnkStruct_0201461c *) a0);
+    func_02014fac((struct CLargeBmpMapBase *) a0);
 }
 
-UnkStruct_020154c4::UnkStruct_020154c4() : mUnk_b4(0) {}
+CLargeBmpMapLayerPlane::CLargeBmpMapLayerPlane() : mUnk_b4(0) {}
 
-UnkStruct_020154c4::~UnkStruct_020154c4() {
+CLargeBmpMapLayerPlane::~CLargeBmpMapLayerPlane() {
     func_020155d8((struct Unk020154ec *) this);
 }
 
@@ -148,7 +148,7 @@ struct R6Pair_360 {
     s32 x;
     s32 y;
 };
-s32 UnkStruct_020154c4::func_v2(s32 a1, struct Unk020291bcB *p2) {
+s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020291bcB *p2) {
     struct Unk02015614 *a0 = (struct Unk02015614 *) this;
     struct Unk02015614B *a2 = (struct Unk02015614B *) p2;
     struct Unk02079d24 *v3;
@@ -198,7 +198,7 @@ struct Unk0201576c {
 
 typedef s32 (*FN)(...);
 
-void UnkStruct_020154c4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CLargeBmpMapLayerPlane::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unk0201576c *a0 = (struct Unk0201576c *) this;
     s32 v1;
 
@@ -328,9 +328,9 @@ void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     DC_StoreRange((const void *) a0->mUnk_6c, a0->mUnk_78);
 }
 
-UnkStruct_02015b48::UnkStruct_02015b48() : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_16(0) {}
+CLargeBmpMapLayerObjects::CLargeBmpMapLayerObjects() : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_16(0) {}
 
-UnkStruct_02015b48::~UnkStruct_02015b48() {
+CLargeBmpMapLayerObjects::~CLargeBmpMapLayerObjects() {
     func_02015be4();
 }
 
@@ -367,7 +367,7 @@ static inline void func_02015bfc_inline(s32 a0, s32 a1, s32 a2) {
     reg_G3_MTX_TRANS = a2;
 }
 
-s32 UnkStruct_02015b48::func_v2(s32 a1, struct Unk020291bcB *p2) {
+s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *p2) {
     struct Unk02015bfc *a0 = (struct Unk02015bfc *) this;
     struct Unk02015bfcB *a2 = (struct Unk02015bfcB *) p2;
     struct Unk020153d4B v1 __attribute__((aligned(4)));
@@ -516,7 +516,7 @@ s32 func_02015f6c(struct Unk02015f6cZ *a0, s32 a1, void *a2) {
     return 0;
 }
 
-void UnkStruct_0201461c::func_02016020(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void CLargeBmpMapBase::func_02016020(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     mUnk_58.mUnk_04 = a1;
     mUnk_148[0].mUnk_04 = a2;
     mUnk_148[1].mUnk_04 = a3;
@@ -525,13 +525,13 @@ void UnkStruct_0201461c::func_02016020(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 }
 
 void func_02016040(void) {
-    new UnkStruct_0201a78c;
+    new CMenuButton;
 }
 
 void func_0201605c(void) {
-    new UnkStruct_0201aa50;
+    new CMenuLabel;
 }
 
 void func_02016078(void) {
-    new UnkStruct_0201ae68;
+    new CMenuExtObj;
 }

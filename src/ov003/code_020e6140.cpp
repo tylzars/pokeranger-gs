@@ -112,10 +112,10 @@ u8 data_ov003_0211e5a0[28];
 u8 data_ov003_0211e5bc[28];
 u8 data_ov003_0211e5d8[128];
 
-void UnkStruct_020e5298::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureStylerLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v1;
 
-    if (UnkStruct_020524c8::mUnk_08 < 2) {
+    if (CLineBase::mUnk_08 < 2) {
         if (a1 != 0) {
             ((UnkVirtuals *) a1)->func_v0();
         }
@@ -386,10 +386,10 @@ void func_ov003_020e6774(s32 a0) {
     *(volatile s32 *) 0x4000504 = 0;
 }
 
-s32 UnkStruct_020e5298::func_v7() {
+s32 CCaptureStylerLine::func_v7() {
     s32 v1;
 
-    v1 = UnkStruct_020524c8::mUnk_08;
+    v1 = CLineBase::mUnk_08;
     return v1 > 0 ? v1 - 1 << 0xf : 0;
 }
 

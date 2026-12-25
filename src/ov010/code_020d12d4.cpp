@@ -3,7 +3,7 @@
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
 
-s32 UnkStruct_ov010_020d00c0::func_ov010_020d12d4() {
+s32 CMapScene::func_ov010_020d12d4() {
     if (mUnk_245c == 0) {
         return 0;
     }

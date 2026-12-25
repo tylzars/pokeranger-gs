@@ -120,13 +120,13 @@ s32 func_ov012_020d0cbc(struct Unkov012_020d0cbcZ *a0) {
     return -2;
 }
 
-void UnkStruct_ov012_020d00c0::func_v3() {
+void CSubMap002Scene::func_v3() {
     func_020182e8((u8 *) &mUnk_14);
 }
 
-void UnkStruct_ov012_020d00c0::func_v5() {}
+void CSubMap002Scene::func_v5() {}
 
-void UnkStruct_ov012_020d00c0::func_v7(s32 a1) {
+void CSubMap002Scene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) &mUnk_14);
 }
 
@@ -186,8 +186,8 @@ void func_ov012_020d0e58(s32 a0) {
     if (v3 < 0) {
         return;
     }
-    v9 = *(u16 *) ((u8 *) (s32) ((UnkStruct_0203f3b8 *) (s32) ((u8 *) &data_020b7954))->func_0203f478(v3) + 0x1c);
-    v10 = *(u16 *) ((u8 *) (s32) ((UnkStruct_0203f3b8 *) (s32) ((u8 *) &data_020b7954))->func_0203f478(v3) + 0x1a);
+    v9 = *(u16 *) ((u8 *) (s32) ((CFieldMapDataManage *) (s32) ((u8 *) &data_020b7954))->func_0203f478(v3) + 0x1c);
+    v10 = *(u16 *) ((u8 *) (s32) ((CFieldMapDataManage *) (s32) ((u8 *) &data_020b7954))->func_0203f478(v3) + 0x1a);
     func_02016878((struct Unk02016750 *) ((s32) a0 + 0x14), 0, 0xc, 0);
     func_02016878((struct Unk02016750 *) ((s32) a0 + 0x14), 0, 0xd, 0);
     func_02016750((struct Unk02016750 *) ((s32) a0 + 0x14), 0, 0xc,

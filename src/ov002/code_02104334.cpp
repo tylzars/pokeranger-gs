@@ -16,9 +16,9 @@ static inline s32 func_ov002_02104334_inline(struct Unk020031ac a) {
 }
 
 // non-matching: size, frame: 4 bytes smaller (0x3cc vs 0x3d0); 39 words differ (first +0xa0)
-void UnkStruct_0210132c::func_ov002_02104334(BOOL a1, UnkStruct_020d3fe4 *a2, Unk020031ac *a3, s32 a4, s32 a5, s32 a6,
+void UnkStruct_0210132c::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5, s32 a6,
                                              s32 a7, s32 a8, s32 a9) {
-    UnkStruct_020d3fe4 *g = a2;
+    CFieldContext *g = a2;
     struct Unk020031ac *p = a3;
     s32 d = g->mUnk_21bc;
     s32 h = mUnk_08->mUnk_7f8;

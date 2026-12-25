@@ -197,7 +197,7 @@ s32 func_ov003_02104084(struct Unkov003_02102e28 *a0) {
     func_ov003_02103758((struct Unkov003_02103758_2 *) a0);
     v2 = (struct Unkov003_0210a16c *) func_ov003_0210227c(v1);
     if (v2) {
-        struct Vec3 b0 = ((UnkStruct_02109db8 *) v2)->mUnk_1dc;
+        struct Vec3 b0 = ((CSkyActor *) v2)->mUnk_1dc;
 
         v2->mUnk_740.x = b0.x;
         v2->mUnk_740.y = b0.y;
@@ -301,7 +301,7 @@ s32 func_ov003_021041f8(struct Unkov003_021041f8Z *a0) {
 }
 
 s32 UnkStruct_0210fc5c::func_v21() {
-    UnkStruct_020103f4::func_v21();
+    CActor::func_v21();
 }
 
 struct Unkov003_02104284Z {

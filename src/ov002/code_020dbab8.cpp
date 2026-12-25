@@ -162,12 +162,12 @@ struct Unk020a1e78_35 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_020dbab8::UnkStruct_020dbab8()
+CFieldTargetClearState::CFieldTargetClearState()
     : mUnk_54(0), mUnk_58(0), mUnk_5c(0), mUnk_60(0), mUnk_74(0), mUnk_298(0), mUnk_2c0(0), mUnk_2c4(0), mUnk_2dc(1),
       mUnk_7a8(0), mUnk_7ac(0) {}
 
-void UnkStruct_020dbab8::func_v0(UnkStruct_020d3fe4 *a1) {
-    UnkStruct_020dbab8 *v1;
+void CFieldTargetClearState::func_v0(CFieldContext *a1) {
+    CFieldTargetClearState *v1;
 
     func_ov002_020dd878();
     func_02056818((s32) &data_020bd2c4);
@@ -175,7 +175,7 @@ void UnkStruct_020dbab8::func_v0(UnkStruct_020d3fe4 *a1) {
     *(s32 *) ((u8 *) this + 0x574) = 0;
     v1 = this;
     if (this != 0) {
-        v1 = (UnkStruct_020dbab8 *) ((s32) this + 4);
+        v1 = (CFieldTargetClearState *) ((s32) this + 4);
     }
     *(s32 *) ((u8 *) ((s32) a1) + 0x1df8) = (s32) v1;
     func_ov002_020de528();

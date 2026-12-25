@@ -6,7 +6,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_0201c47c.h"
 
-void UnkStruct_ov018_020d00c0::func_ov018_020d3ff0() {
+void CStylerCustomScene::func_ov018_020d3ff0() {
     data_020b4da4.func_0201d5b4();
     mUnk_2458 = 0;
     switch (mUnk_242c) {

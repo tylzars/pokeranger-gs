@@ -22,7 +22,7 @@ struct Unk02010a20Y;
 struct Unk02010a20Z;
 struct Unk02056c88Y;
 struct Unk02056c88Z;
-class UnkStruct_020103f4;
+class CActor;
 class UnkStruct_0211d980;
 
 struct Unk0200fe6c {
@@ -126,7 +126,7 @@ void func_0201071c(struct Unk0201071c_4 *a0);
 void func_020108b8(struct Unk020108b8_8 *a0, s32 a1, s32 a2);
 void func_02010938(struct Unk02010938_2 *a0);
 void func_02010968(void *a0, s32 a1);
-void func_02010980(UnkStruct_020103f4 *a0, struct Unk02010980_2 *a1);
+void func_02010980(CActor *a0, struct Unk02010980_2 *a1);
 s32 func_020109d8(struct Unk020109d8Z *a0, s32 a1);
-void func_02010b3c(UnkStruct_020103f4 *a0, struct Unk02010a20T *a1);
-void func_02010a04(UnkStruct_0211d980 *p, s32 a1, UnkStruct_020103f4 *a2);
+void func_02010b3c(CActor *a0, struct Unk02010a20T *a1);
+void func_02010a04(UnkStruct_0211d980 *p, s32 a1, CActor *a2);

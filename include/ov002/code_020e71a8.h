@@ -7,8 +7,8 @@
 
 class UnkStruct_ov002_02121510 {
 public:
-    virtual void func_v0(UnkStruct_020d3fe4 *a);
-    virtual void func_v1(UnkStruct_020d3fe4 *a);
+    virtual void func_v0(CFieldContext *a);
+    virtual void func_v1(CFieldContext *a);
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -19,9 +19,9 @@ public:
     /* 0c */ struct UnkStruct_020f6224 mUnk_0c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ struct Unk02010668 *mUnk_54;
-    /* 58 */ UnkStruct_020f63c8 *mUnk_58;
+    /* 58 */ CFieldActor *mUnk_58;
     /* 5c */ struct Unk02010668 *mUnk_5c;
-    /* 60 */ UnkStruct_020f63c8 *mUnk_60;
+    /* 60 */ CFieldActor *mUnk_60;
     /* 64 */ s32 mUnk_64;
     /* 68 */ struct Unk020031ac mUnk_68;
     /* 70 */ s8 mUnk_70;

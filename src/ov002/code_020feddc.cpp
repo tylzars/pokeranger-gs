@@ -108,7 +108,7 @@ s32 func_ov002_020feddc(s32 a0, struct Unkov002_020feddc_109 a1) {
     v8 = a1.mUnk_18;
     v9 = 0x2710000;
     v10 = -1;
-    v11 = func_ov002_020da0e0((UnkStruct_020d3fe4 *) ((*(struct Unkov002_020feddcX **) &data_ov002_021260e0)));
+    v11 = func_ov002_020da0e0((CFieldContext *) ((*(struct Unkov002_020feddcX **) &data_ov002_021260e0)));
     for (v12 = 0; v12 < v11; v12++) {
         v19 = v4;
         v20 = (Unkov002_020feddcU *) (((UnkVirtuals *) v19)->func_v11(v12));

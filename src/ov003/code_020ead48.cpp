@@ -39,7 +39,7 @@ void func_ov003_020eade0(struct Unkov003_020ea02c *a0) {
     a0->mUnk_22 = 4;
 }
 
-void func_ov003_020eadec(struct Unkov003_020ea56cV *a0, struct Unkov003_020ead48 *a1, s32 a2, UnkStruct_020103f4 *a3) {
+void func_ov003_020eadec(struct Unkov003_020ea56cV *a0, struct Unkov003_020ead48 *a1, s32 a2, CActor *a3) {
     a0->mUnk_2dc = a3;
     a0->mUnk_08 = a1->mUnk_00;
     a0->mUnk_0c = a1->mUnk_04;
@@ -65,7 +65,7 @@ void func_ov003_020eae54(struct Unkov003_020ea56cV *a0) {
 }
 
 void func_ov003_020eaed4(struct Unkov003_020ea56cV *a0) {
-    UnkStruct_02052d68 *v1;
+    CPokemonSkill *v1;
 
     if ((u32) ((a0->mUnk_26 + 0xfb) & 0xff) <= 1) {
         return;
@@ -113,8 +113,8 @@ void func_ov003_020eafa0(struct Unkov003_020ea56cV *a0) {
 }
 
 void func_ov003_020eb00c(struct Unkov003_020ea56cV *a0) {
-    UnkStruct_020103f4 *v1;
-    UnkStruct_02052d68 *v2;
+    CActor *v1;
+    CPokemonSkill *v2;
 
     if (a0->mUnk_22 == 0) {
         return;
@@ -164,7 +164,7 @@ extern struct Unkov003_02119770 data_ov003_02119770;
 s32 func_ov003_020eb088(struct Unkov003_020ea56cV *a0) {
     struct Unk02042074 *v1;
     s32 v2;
-    UnkStruct_02052d68 *v3;
+    CPokemonSkill *v3;
     s32 v4;
     struct Unkov003_0211e230_34 *v5;
     struct Unkov003_020df7d4Y *v6;

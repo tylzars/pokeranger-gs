@@ -15,7 +15,7 @@ struct Unk020114d4;
 struct Unk0203f870;
 struct Unk020474cc;
 struct Unk0204f2c4;
-class UnkStruct_02111b4c;
+class CCommuWarpPoint;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dd0dcB;
@@ -35,7 +35,7 @@ struct Unkov002_021120fcW;
 struct Unkov002_021120fcY;
 struct Unkov002_02112280;
 
-class UnkStruct_0210b44c : public UnkStruct_02121718 {
+class UnkStruct_0210b44c : public CFieldPartnerPokemonState {
 public:
     UnkStruct_0210b44c();
     ~UnkStruct_0210b44c();
@@ -46,14 +46,14 @@ public:
     /* 148 */ s32 mUnk_148;
 };
 
-class UnkStruct_021119ac : public UnkStruct_02120e4c {
+class CCommuFieldAreaChangeState : public CFieldState {
 public:
-    UnkStruct_021119ac();
-    ~UnkStruct_021119ac();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    CCommuFieldAreaChangeState();
+    ~CCommuFieldAreaChangeState();
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x10];
@@ -61,16 +61,16 @@ public:
     /* 3c */ struct Unk020474cc mUnk_3c;
 };
 
-class UnkStruct_02111b4c : public UnkStruct_020f63c8 {
+class CCommuWarpPoint : public CFieldActor {
 public:
-    UnkStruct_02111b4c();
+    CCommuWarpPoint();
 
     /* 7f0 */ u8 pad_7f0[0x8];
 };
 
-class UnkStruct_02111c1c : public UnkStruct_02120e4c, public UnkStruct_02120ef0 {
+class CCommuFieldTargetClearState : public CFieldState, public IFieldSystemEventListener {
 public:
-    UnkStruct_02111c1c();
+    CCommuFieldTargetClearState();
     void func_ov002_02112024();
     void func_ov002_021120a0();
     s32 func_ov002_021120fc(struct Unkov002_021120fcU **a1);
@@ -78,13 +78,13 @@ public:
     void func_ov002_021123ac();
     void func_ov002_021123dc();
     void func_ov002_021124c8();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
-    virtual void func_v2(UnkStruct_020d3fe4 *a1);
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
+    virtual void func_v2(CFieldContext *a1);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
     virtual void func_v0(s32 a1, s32 a2);
-    virtual ~UnkStruct_02111c1c();
+    virtual ~CCommuFieldTargetClearState();
 
     /* 008 */ struct Unkov002_021120fcY *mUnk_08;
     /* 00c */ struct Unkov002_021120fcW *mUnk_0c;
@@ -101,7 +101,7 @@ public:
     /* 2d8 */ s32 mUnk_2d8;
 };
 
-class UnkStruct_02125338 : public UnkStruct_02012764 {
+class UnkStruct_02125338 : public CActorManage {
 public:
     virtual ~UnkStruct_02125338();
     virtual s32 func_v8();

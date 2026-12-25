@@ -141,46 +141,46 @@ UnkStruct_020ed9e8 *func_ov002_020ecf5c(struct UnkStruct_020ed510B *a0, s32 a1) 
         case 32:
             return new UnkStruct_020ed9e8();
         case 1:
-            return new UnkStruct_020ef3d0();
+            return new CFieldTargetObjectSwitchPress();
         case 2:
             return new UnkStruct_020eef28();
         case 3:
         case 33:
-            return new UnkStruct_020ef888();
+            return new CFieldTargetObjectDoorCoupledWithSwitch();
         case 4:
             return new UnkStruct_020efd8c();
         case 5:
-            return new UnkStruct_020efe6c();
+            return new CFieldTargetObjectThunderBar();
         case 6:
-            return new UnkStruct_020f035c();
+            return new CFieldTargetObjectMine();
         case 7:
             return new UnkStruct_020f0934();
         case 8:
             return new UnkStruct_02122884();
         case 9:
-            return new UnkStruct_020f1044();
+            return new CFieldTargetObjectStayRock();
         case 10:
             return new UnkStruct_02122c18();
         case 11:
             return new UnkStruct_020f15dc();
         case 12:
-            return new UnkStruct_020f18ac();
+            return new CFieldTargetObjectPokeSwitch();
         case 13:
             return new UnkStruct_02122ff8();
         case 28:
             return new UnkStruct_021230f8();
         case 14:
-            return new UnkStruct_02121c88();
+            return new CFieldTargetObjectDropItem1P();
         case 15:
-            return new UnkStruct_02121b88();
+            return new CFieldTargetObjectDropItem3P();
         case 16:
-            return new UnkStruct_02121a88();
+            return new CFieldTargetObjectDropItem5P();
         case 17:
-            return new UnkStruct_020f23f4();
+            return new CFieldTargetObjectSplinterFloor();
         case 18:
-            return new UnkStruct_020f2840();
+            return new CFieldTargetObjectFlyingPlate();
         case 19:
-            return new UnkStruct_020f2ca8();
+            return new CFieldTargetObjectFallFloor();
         case 20:
             return new UnkStruct_020f2f64();
         case 21:
@@ -188,19 +188,19 @@ UnkStruct_020ed9e8 *func_ov002_020ecf5c(struct UnkStruct_020ed510B *a0, s32 a1) 
         case 22:
             return new UnkStruct_02122784();
         case 23:
-            return new UnkStruct_020f34dc();
+            return new CFieldTargetObjectThrowRock();
         case 24:
-            return new UnkStruct_020f3918();
+            return new CFieldTargetObjectMagmaFloor();
         case 25:
             return new UnkStruct_020f3c08();
         case 26:
             return new UnkStruct_020f4290();
         case 27:
-            return new UnkStruct_020f5638();
+            return new CFieldTargetObjectTreasureEffect();
         case 29:
-            return new UnkStruct_020f57c8();
+            return new CFieldTargetObjectFallIcicle();
         case 30:
-            return new UnkStruct_020f5c98();
+            return new CFieldTargetObjectFallVertical();
         case 31:
             return new UnkStruct_020ed9e8();
         default:

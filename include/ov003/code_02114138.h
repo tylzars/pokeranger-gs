@@ -9,13 +9,13 @@ public:
     ~UnkStruct_ov003_02114138();
     void func_ov003_02115198();
 
-    /* 000 */ UnkStruct_020103f4 mUnk_00;
-    /* 1d4 */ UnkStruct_020103f4 mUnk_1d4;
-    /* 3a8 */ UnkStruct_020103f4 mUnk_3a8;
-    /* 57c */ UnkStruct_020103f4 mUnk_57c;
-    /* 750 */ UnkStruct_020103f4 mUnk_750;
-    /* 924 */ UnkStruct_020103f4 mUnk_924;
-    /* af8 */ UnkStruct_020103f4 mUnk_af8;
+    /* 000 */ CActor mUnk_00;
+    /* 1d4 */ CActor mUnk_1d4;
+    /* 3a8 */ CActor mUnk_3a8;
+    /* 57c */ CActor mUnk_57c;
+    /* 750 */ CActor mUnk_750;
+    /* 924 */ CActor mUnk_924;
+    /* af8 */ CActor mUnk_af8;
     /* ccc */ s32 mUnk_ccc;
     /* cd0 */ s32 mUnk_cd0;
     /* cd4 */ u32 mUnk_cd4;

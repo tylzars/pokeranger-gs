@@ -118,13 +118,13 @@ s32 func_ov013_020d0ca8(struct Unkov013_020d0ca8Z *a0) {
     return -2;
 }
 
-void UnkStruct_ov013_020d00c0::func_v3() {
+void CSubMap003Scene::func_v3() {
     func_020182e8((u8 *) (((s32) this) + 0x14));
 }
 
-void UnkStruct_ov013_020d00c0::func_v5() {}
+void CSubMap003Scene::func_v5() {}
 
-void UnkStruct_ov013_020d00c0::func_v7(s32 a1) {
+void CSubMap003Scene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) ((s32) this + 0x14));
 }
 

@@ -144,7 +144,7 @@ void func_ov003_020e5580(struct Unkov003_020e5580Y *a0, struct Unkov003_020e5580
 }
 
 // non-matching: regs: r6, r4, r5, r7 vs r7, r5, r6, r4
-void UnkStruct_020e5298::func_ov003_020e5758(UnkStruct_020e71e0 *a1) {
+void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
     struct Unkov003_020e5758B b0[0x200];
     s32 v1;
     s32 v4;
@@ -154,17 +154,17 @@ void UnkStruct_020e5298::func_ov003_020e5758(UnkStruct_020e71e0 *a1) {
     v1 = mUnk_44;
     v2 = (struct Unkov003_020e5758B *) a1->mUnk_10;
     v3 = (struct Unkov003_020de9c0 *) a1->mUnk_14;
-    if ((u32) (mUnk_0c + v1) <= (u32) UnkStruct_020524c8::mUnk_04) {
+    if ((u32) (mUnk_0c + v1) <= (u32) CLineBase::mUnk_04) {
         MIi_CpuCopyFast((struct Unkov003_020e5758B *) mUnk_20 + mUnk_0c, v2, v1 * sizeof(struct Unkov003_020e5758B));
         MIi_CpuCopyFast((struct Unkov003_020de9c0 *) mUnk_24 + mUnk_0c, v3, mUnk_44 * sizeof(struct Unkov003_020de9c0));
     } else {
-        v4 = UnkStruct_020524c8::mUnk_04 - mUnk_0c;
+        v4 = CLineBase::mUnk_04 - mUnk_0c;
         MIi_CpuCopyFast((struct Unkov003_020e5758B *) mUnk_20 + mUnk_0c, v2, v4 * sizeof(struct Unkov003_020e5758B));
         MIi_CpuCopyFast(mUnk_20, v2 + v4, (v1 - v4) * sizeof(struct Unkov003_020e5758B));
         MIi_CpuCopyFast(mUnk_20, v2 + v4, (v1 - v4) * sizeof(struct Unkov003_020e5758B));
         MIi_CpuCopyFast(mUnk_24, v3 + v4, (v1 - v4) * sizeof(struct Unkov003_020de9c0));
     }
-    v4 = ((UnkStruct_020e5298 *) mUnk_60)->mUnk_44;
+    v4 = ((CCaptureStylerLine *) mUnk_60)->mUnk_44;
     func_ov003_020e5f84((struct Unkov003_020e5f84 *) mUnk_60, (s32) b0);
     if (v1 != 0) {
         v2[v1].mUnk_00 = (&v2[v1])[-1].mUnk_08;
@@ -191,7 +191,7 @@ void UnkStruct_020e5298::func_ov003_020e5758(UnkStruct_020e71e0 *a1) {
 }
 
 // non-matching: size: v3 / 0x8000 ahead of the two other divides vs after them; 12 bytes smaller (0x2c8 vs 0x2d4)
-s32 UnkStruct_020e5298::func_v9(s32 a1, s32 a2, UnkStruct_020e71e0 *a3, s32 *a4) {
+s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
     struct Unk020139a0B b0;
     struct Unkov003_020de9c0 b1;
     struct Unkov003_020de9c0 b2;
@@ -201,7 +201,7 @@ s32 UnkStruct_020e5298::func_v9(s32 a1, s32 a2, UnkStruct_020e71e0 *a3, s32 *a4)
     s32 v6;
 
     *a4 = 0;
-    if (UnkStruct_020524c8::mUnk_08 == 0) {
+    if (CLineBase::mUnk_08 == 0) {
         func_v4(a1, a2);
         return 1;
     }
@@ -210,14 +210,14 @@ s32 UnkStruct_020e5298::func_v9(s32 a1, s32 a2, UnkStruct_020e71e0 *a3, s32 *a4)
     b0.mUnk_08 = a1;
     b0.mUnk_0c = a2;
     b0.mUnk_04 = b1.mUnk_04;
-    if (UnkStruct_020524c8::mUnk_08 >= 3 && ::func_ov003_020e54e4((s32) this, (s32) &b0) != 0) {
+    if (CLineBase::mUnk_08 >= 3 && ::func_ov003_020e54e4((s32) this, (s32) &b0) != 0) {
         ::func_ov003_020e5580((struct Unkov003_020e5580Y *) this, (struct Unkov003_020e5580U *) a3);
         *a4 = 1;
-    } else if (mUnk_60 != 0 && func_ov003_020e5ee8((s32) mUnk_60, (s32) &b0, UnkStruct_020524c8::mUnk_08) != 0) {
-        mUnk_44 = UnkStruct_020524c8::mUnk_08 - 1;
+    } else if (mUnk_60 != 0 && func_ov003_020e5ee8((s32) mUnk_60, (s32) &b0, CLineBase::mUnk_08) != 0) {
+        mUnk_44 = CLineBase::mUnk_08 - 1;
         func_ov003_020e5758(a3);
         *a4 = 1;
-        UnkStruct_020524c8::func_v6();
+        CLineBase::func_v6();
         ::func_02052954((struct Unk02052954B *) mUnk_60, (struct Unk02052954_2 *) &b2);
         func_v4(b2.mUnk_00, b2.mUnk_04);
     }
@@ -233,7 +233,7 @@ s32 UnkStruct_020e5298::func_v9(s32 a1, s32 a2, UnkStruct_020e71e0 *a3, s32 *a4)
             while (mUnk_10 + 0x8000 > mUnk_50) {
                 ((UnkVirtuals *) this)->func_v5(1);
                 if (mUnk_60 != 0) {
-                    ((UnkStruct_020e5298 *) mUnk_60)->mUnk_60 = 0;
+                    ((CCaptureStylerLine *) mUnk_60)->mUnk_60 = 0;
                     mUnk_60 = 0;
                 }
             }
@@ -325,14 +325,14 @@ s32 func_ov003_020e5cec(s32 a0, s32 a1, s32 a2) {
     return 0;
 }
 
-s32 UnkStruct_020dcb58::func_ov003_020e5dec() {
-    UnkStruct_020e5298 *v0;
+s32 CCapturePlayer::func_ov003_020e5dec() {
+    CCaptureStylerLine *v0;
     s32 v1;
     u32 v2;
     s32 v3;
     u32 v4;
 
-    v0 = (UnkStruct_020e5298 *) this;
+    v0 = (CCaptureStylerLine *) this;
     if (v0->mUnk_48 == 3) {
         if ((((UnkStruct_ov003_0211aa30 *) data_ov003_0211e224.mUnk_00)->mUnk_1c & 7) == 0) {
             v1 = v0->mUnk_49 + 1;
@@ -553,7 +553,7 @@ void func_ov003_020e60dc(s32 a0) {
     func_0200ce9c((struct Unk0200ce64 *) ((s32) &data_020ab4a0), (struct Unk0200cef8 *) v1);
 }
 
-s32 UnkStruct_020e5298::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureStylerLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
     *(volatile s32 *) 0x4000450 = 0;
@@ -561,7 +561,7 @@ s32 UnkStruct_020e5298::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000470 = a1 + 1;
     if (mUnk_48 == 0) {
-        v1 = UnkStruct_020524c8::mUnk_08 - 1;
+        v1 = CLineBase::mUnk_08 - 1;
         if (v1 <= 1) {
             v1 = 1;
         }

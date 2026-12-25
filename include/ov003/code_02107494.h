@@ -13,35 +13,35 @@ class UnkStruct_0211dda0;
 struct Unkov003_021062b0X;
 struct Unkov003_02106bbc_108;
 
-class UnkStruct_0211d858 : public UnkStruct_020a29a4 {
+class N14CSkyObjMessage11CDrawWindowE : public CDrawable {
 public:
-    UnkStruct_0211d858(UnkStruct_020103f4 *a1) : mUnk_0c(a1) {}
-    virtual ~UnkStruct_0211d858() {}
+    N14CSkyObjMessage11CDrawWindowE(CActor *a1) : mUnk_0c(a1) {}
+    virtual ~N14CSkyObjMessage11CDrawWindowE() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
-    /* 0c */ UnkStruct_020103f4 *mUnk_0c;
+    /* 0c */ CActor *mUnk_0c;
 };
 
-class UnkStruct_021159bc : public UnkStruct_020103f4 {
+class CSkyObjMessage : public CActor {
 public:
-    UnkStruct_021159bc();
+    CSkyObjMessage();
     void func_ov003_02115c60(struct Unk0200e61cY *a1);
     void func_ov003_02115eac(struct Unkov003_02106bbc_108 *a1, s32 a2, s32 a3);
     s32 func_ov003_02115ef0(u8 *a1);
-    virtual ~UnkStruct_021159bc();
+    virtual ~CSkyObjMessage();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v6();
     virtual void func_v7();
 
-    /* 1d4 */ UnkStruct_02006cf8 mUnk_1d4;
+    /* 1d4 */ COBJText mUnk_1d4;
     /* 21c */ u8 pad_21c[0x8];
     /* 224 */ s32 mUnk_224;
     /* 228 */ s32 mUnk_228;
     /* 22c */ s32 mUnk_22c;
     /* 230 */ s32 mUnk_230;
-    /* 234 */ UnkStruct_0211d858 mUnk_234;
+    /* 234 */ N14CSkyObjMessage11CDrawWindowE mUnk_234;
 };
 
 class UnkStruct_02113da0 {
@@ -49,15 +49,15 @@ public:
     UnkStruct_02113da0();
     ~UnkStruct_02113da0();
 
-    /* 000 */ UnkStruct_020103f4 mUnk_00;
-    /* 1d4 */ UnkStruct_021159bc mUnk_1d4;
+    /* 000 */ CActor mUnk_00;
+    /* 1d4 */ CSkyObjMessage mUnk_1d4;
     /* 418 */ u8 pad_418[0x8];
     /* 420 */ s32 mUnk_420;
     /* 424 */ s32 mUnk_424;
     /* 428 */ s32 mUnk_428;
 };
 
-class UnkStruct_021066e4 : public UnkStruct_0211cde4, public UnkStruct_02012764 {
+class UnkStruct_021066e4 : public CSkyState, public CActorManage {
 public:
     UnkStruct_021066e4();
     virtual void func_v0(UnkStruct_0211dda0 *a1);
@@ -72,7 +72,7 @@ public:
     /* 020 */ s32 mUnk_20;
     /* 024 */ s32 mUnk_24;
     /* 028 */ s32 mUnk_28;
-    /* 02c */ UnkStruct_021159bc mUnk_2c;
+    /* 02c */ CSkyObjMessage mUnk_2c;
     /* 270 */ struct Unk02009370 *mUnk_270[2];
     /* 278 */ s32 mUnk_278;
     /* 27c */ s32 mUnk_27c;

@@ -621,10 +621,10 @@ struct Unk020a1e78_23 {
 
 extern struct Unk020a1e78_23 data_020a29a4;
 
-UnkStruct_020d7564::UnkStruct_020d7564()
+CWaterGauge::CWaterGauge()
     : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1c(0), mUnk_20(0), mUnk_24(0), mUnk_28(0) {}
 
-UnkStruct_020d7564::~UnkStruct_020d7564() {
+CWaterGauge::~CWaterGauge() {
     func_ov023_020d75f0();
 }
 
@@ -659,7 +659,7 @@ void func_ov023_020d76e4(void *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-s32 UnkStruct_020d7564::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CWaterGauge::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
     *(volatile s32 *) 0x4000450 = 0;
@@ -842,7 +842,7 @@ void func_ov023_020d7bd4(struct Unkov023_020d7bd4 *a0, s32 a1) {
             v2->mUnk_1e4 = 0x4000;
         }
     }
-    ((UnkStruct_02012764 *) a0)->UnkStruct_02012764::func_v6(a1);
+    ((CActorManage *) a0)->CActorManage::func_v6(a1);
 }
 
 UnkStruct_020d9318::~UnkStruct_020d9318() {}

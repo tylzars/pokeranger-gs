@@ -1479,7 +1479,7 @@ void func_ov003_02111214(struct Unkov003_02111214 *a0) {
     if ((v1 & 0x80000000) != 0) {
         func_ov003_0210b358((struct Unkov003_0210b358X *) &a0->mUnk_258);
     }
-    ((UnkStruct_02109db8 *) a0)->UnkStruct_02109db8::func_v3();
+    ((CSkyActor *) a0)->CSkyActor::func_v3();
     if ((a0->mUnk_1e8 & 0x80) == 0) {
         return;
     }

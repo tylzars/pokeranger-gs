@@ -9,7 +9,7 @@
 #include "main/code_02022580.h"
 #include "main/code_0205c43c.h"
 
-s32 UnkStruct_ov008_020d00c0::func_v2() {
+s32 CBrowserScene::func_v2() {
     UnkStruct_020b617c *a = &data_020b617c;
     s32 b;
     s32 c;

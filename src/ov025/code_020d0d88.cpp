@@ -533,15 +533,15 @@ void func_ov025_020d1404(struct Unkov025_020d1404Z_2 *a0) {
 
 void UnkStruct_020d29b0::func_v6(s32 a1) {
     u32 v1;
-    UnkStruct_020103f4 *v2;
-    UnkStruct_020103f4 *v3;
+    CActor *v2;
+    CActor *v3;
 
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
-            v2 = (UnkStruct_020103f4 *) mUnk_08[v1];
+            v2 = (CActor *) mUnk_08[v1];
             if (v2 && v2->mUnk_04_0 != 0) {
                 mUnk_14 = (u16) v2->mUnk_08;
-                v3 = (UnkStruct_020103f4 *) mUnk_08[v1];
+                v3 = (CActor *) mUnk_08[v1];
                 v3->func_v2(1);
             }
         }

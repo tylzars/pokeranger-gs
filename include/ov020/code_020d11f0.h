@@ -20,9 +20,9 @@ struct Unkov020_020d04e4 {
     /* 0 */ struct Unkov020_020d1918 mUnk_00[4];
 };
 
-class UnkStruct_ov020_020d00c0 : public UnkStruct_020a2738 {
+class CNameEntryScene : public CScene {
 public:
-    UnkStruct_ov020_020d00c0();
+    CNameEntryScene();
     void func_ov020_020d04e4();
     void func_ov020_020d1214();
     void func_ov020_020d13ec();
@@ -32,7 +32,7 @@ public:
     void func_ov020_020d1918(s32 a1);
     void func_ov020_020d2178();
     void func_ov020_020d2328();
-    virtual ~UnkStruct_ov020_020d00c0();
+    virtual ~CNameEntryScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();

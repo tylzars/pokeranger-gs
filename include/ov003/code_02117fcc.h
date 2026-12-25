@@ -5,7 +5,7 @@
 struct Unkov003_02118b80;
 struct Unkov003_02118a58;
 struct Unk01ff8050B;
-class UnkStruct_021185b8;
+class CStaffrollScene;
 struct Unkov003_0210cf10;
 struct Unkov003_0211806cB;
 struct Unkov003_02118a6cW;

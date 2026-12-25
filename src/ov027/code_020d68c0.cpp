@@ -199,7 +199,7 @@ s32 func_ov027_020d69e0(struct Unkov027_020d7130_2 *a0) {
             break;
         case 0x12:
             if (a0->mUnk_38 == 0 || func_ov027_020da4b4() != 0) {
-                ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(a0->mUnk_08, 0);
+                ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(a0->mUnk_08, 0);
                 return 0xa;
             }
             break;
@@ -327,7 +327,7 @@ void func_ov027_020d6b70(struct Unkov027_020d7130_2 *a0) {
                         a0->mUnk_34 = 0;
                         func_ov027_020da180(func_ov027_020da270(0));
                         a0->mUnk_11e = 8;
-                        ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(0xba, 0);
+                        ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(0xba, 0);
                         func_ov027_020d69c8(a0);
                         return;
                     }
@@ -344,7 +344,7 @@ void func_ov027_020d6b70(struct Unkov027_020d7130_2 *a0) {
                         a0->mUnk_110 = v4 - 1;
                         return;
                     }
-                    ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(0xb8, 0);
+                    ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(0xb8, 0);
                     a0->mUnk_11e = 0xb;
                     return;
                 case 7:
@@ -353,7 +353,7 @@ void func_ov027_020d6b70(struct Unkov027_020d7130_2 *a0) {
                         a0->mUnk_110 = v5 - 1;
                         return;
                     }
-                    ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(0xb9, 0);
+                    ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(0xb9, 0);
                     a0->mUnk_11e = 0xb;
                     return;
             }
@@ -440,7 +440,7 @@ void func_ov027_020d6edc(struct Unkov027_020d7130_2 *a0) {
             a0->mUnk_11e = 8;
             func_ov027_020da76c(func_ov027_020da270(0), &a0->mUnk_160, &a0->mUnk_164);
             a0->mUnk_168 = func_ov027_020d76a0((void *) a0, (u16 *) (a0->mUnk_2c + 0x18));
-            ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(0xc4, 0);
+            ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(0xc4, 0);
             func_ov027_020d69c8(a0);
             a0->mUnk_110 = 0xe10;
             break;
@@ -467,7 +467,7 @@ void func_ov027_020d6edc(struct Unkov027_020d7130_2 *a0) {
             }
             a0->mUnk_11e = 9;
             a0->mUnk_110 = 0xe10;
-            ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(0xc9, 0);
+            ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(0xc9, 0);
             func_ov027_020d69c8(a0);
             break;
         case 9:

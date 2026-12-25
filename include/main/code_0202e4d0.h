@@ -37,8 +37,8 @@ struct Unk0202ef24W;
 struct Unk0202f5f4;
 struct Unk02033348B;
 class UnkStruct_0202d9c8;
-class UnkStruct_0202e7b0;
-class UnkStruct_0202ee94;
+class CEnvEffectStormEdge;
+class CEnvEffectEmitterBase;
 
 struct Unk0202e8fcW {
     /* 0 */ s16 mUnk_00;
@@ -79,13 +79,13 @@ struct Unk0202ef24V {
     /* 54 */ u16 *mUnk_54[4];
 };
 
-class UnkStruct_0202e7b0 : public UnkStruct_0202902c {
+class CEnvEffectStormEdge : public CEnvEffectBase {
 public:
     void func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4);
     void func_0202ea08();
     void func_0202ed8c(s32 a1, struct Unk0202ed8c *a2);
-    UnkStruct_0202e7b0();
-    virtual ~UnkStruct_0202e7b0();
+    CEnvEffectStormEdge();
+    virtual ~CEnvEffectStormEdge();
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();
     virtual void func_v7(struct Unk02033348B *a1);
@@ -104,11 +104,11 @@ public:
     /* 108 */ struct Unk0202ed8c mUnk_108;
 };
 
-class UnkStruct_0202f104 : public UnkStruct_0202ee94 {
+class CEnvEffectEmitter : public CEnvEffectEmitterBase {
 public:
-    UnkStruct_0202f104();
+    CEnvEffectEmitter();
     void func_0202f5f4(struct Unk0202f5f4 *a1, UnkStruct_02023088 *a2);
-    virtual ~UnkStruct_0202f104();
+    virtual ~CEnvEffectEmitter();
     virtual s32 func_v2();
     virtual s32 func_v3();
     virtual void func_v4(struct Unk0202ef24V *a1);
@@ -132,5 +132,5 @@ void func_0202e69c(UnkStruct_0202d9c8 *a0, s32 a1, u8 *a2);
 s32 func_0202e6f0(struct Unk020292c4 *a0, struct Unk0202ed8c *a1, s32 a2);
 void func_0202ea08(struct Unk0202e800 *a0);
 void func_0202ed8c(s32 a0, s32 a1, s32 a2);
-s32 func_0202ede0(UnkStruct_0202e7b0 *a0, struct Unk0202ed8c *a1, s32 a2);
+s32 func_0202ede0(CEnvEffectStormEdge *a0, struct Unk0202ed8c *a1, s32 a2);
 void func_0202ef24(struct Unk0202ef24X *a0, struct Unk0202ef24V_2 *a1);

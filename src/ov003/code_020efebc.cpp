@@ -4,7 +4,7 @@
 #include "ov003/code_020f752c.h"
 #include "types.h"
 
-void UnkStruct_020edb9c::func_ov003_020efebc(s32 a1) {
+void CCapturePokemon::func_ov003_020efebc(s32 a1) {
     if (mUnk_702 == 9 && mUnk_6e4 == 10) {
         mUnk_3ff4->func_0202208c(0x103);
     }

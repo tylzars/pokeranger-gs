@@ -35,22 +35,22 @@ public:
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 };
 
-class UnkStruct_020f1044 : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectStayRock : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_020f1044();
+    CFieldTargetObjectStayRock();
     virtual s32 func_v30();
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
 };
 
-class UnkStruct_02122b18 : public UnkStruct_020f1044 {
+class UnkStruct_02122b18 : public CFieldTargetObjectStayRock {
 public:
     virtual ~UnkStruct_02122b18();
     virtual void func_v49(void *a1, s32 a2);
 };
 
-class UnkStruct_02122c18 : public UnkStruct_020f1044 {
+class UnkStruct_02122c18 : public CFieldTargetObjectStayRock {
 public:
     virtual ~UnkStruct_02122c18();
     virtual void func_v49(void *a1, s32 a2);

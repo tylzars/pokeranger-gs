@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-class UnkStruct_020a2738;
+class CScene;
 
-UnkStruct_020a2738 *func_0203dee0(s32 a0);
+CScene *func_0203dee0(s32 a0);

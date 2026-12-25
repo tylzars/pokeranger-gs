@@ -108,7 +108,7 @@ struct Unkov003_020f37b8V *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, struct Un
     func_ov003_020f12e0((struct Unkov003_020f0fa4_7 *) v6, a3->mUnk_06, 1);
     func_ov003_020f125c((struct Unkov003_020f125cY *) v6);
     (*(*a4))(a4);
-    func_ov003_020f158c((struct Unkov003_020f158cZ *) v6, (UnkStruct_020edb9c *) a4);
+    func_ov003_020f158c((struct Unkov003_020f158cZ *) v6, (CCapturePokemon *) a4);
     v6->mUnk_1ea = func_ov003_020f1e60((struct Unkov003_020f0b38 *) v6);
     func_ov003_020f217c((struct Unkov003_020f0fa4_8 *) v6, 0, 0);
     ((UnkVirtuals *) v6)->func_v6();
@@ -192,7 +192,7 @@ struct Unkov003_020f3968W *func_ov003_020f3968(s32 a0, s32 a1, s32 a2, struct Un
     func_ov003_020f12e0((struct Unkov003_020f0fa4_7 *) v1, a3->mUnk_06, 1);
     func_ov003_020f125c((struct Unkov003_020f125cY *) v1);
     ((UnkVirtuals *) a4)->func_v0();
-    func_ov003_020f158c((struct Unkov003_020f158cZ *) v1, (UnkStruct_020edb9c *) a4);
+    func_ov003_020f158c((struct Unkov003_020f158cZ *) v1, (CCapturePokemon *) a4);
     v1->mUnk_1ea = func_ov003_020f1e60((struct Unkov003_020f0b38 *) v1);
     func_ov003_020f217c((struct Unkov003_020f0fa4_8 *) v1, 0, 0);
     ((UnkVirtuals *) v1)->func_v6();
@@ -687,7 +687,7 @@ struct Unkov003_020f4288X {
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ u8 pad_0c[0x4];
-    /* 010 */ UnkStruct_020103f4 mUnk_10[4];
+    /* 010 */ CActor mUnk_10[4];
 };
 
 extern u8 data_ov003_0211e4dc[];
@@ -704,7 +704,7 @@ void func_ov003_020f4288(struct Unkov003_020f4288X *a0) {
 struct Unkov003_020f4300_2 {
     /* 000 */ u16 mUnk_00;
     /* 002 */ u8 pad_02[0xe];
-    /* 010 */ UnkStruct_020103f4 mUnk_10[4];
+    /* 010 */ CActor mUnk_10[4];
 };
 
 void func_ov003_020f4300(struct Unkov003_020f4300_2 *a0, s32 a1) {
@@ -723,7 +723,7 @@ struct Unkov003_020f4354X {
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ u8 pad_0c[0x4];
-    /* 010 */ UnkStruct_020103f4 mUnk_10[4];
+    /* 010 */ CActor mUnk_10[4];
 };
 
 void func_ov003_020f4354(struct Unkov003_020f4354X *a0) {
@@ -739,7 +739,7 @@ void func_ov003_020f4354(struct Unkov003_020f4354X *a0) {
         v4 = 0x1f - (7 - a0->mUnk_00 << 2);
     }
     for (s32 v3 = 0; v3 < 4; v3++) {
-        UnkStruct_020103f4 *p = &a0->mUnk_10[v3];
+        CActor *p = &a0->mUnk_10[v3];
         if (p->mUnk_04_0) {
             p->func_v9(a0->mUnk_04 + 0x9000 + (v2 << 0xc) - v3 * 0x8000, a0->mUnk_08 - 0x2000);
             a0->mUnk_10[v3].mUnk_13c = v4;

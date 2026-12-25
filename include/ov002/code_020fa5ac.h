@@ -9,7 +9,7 @@ struct Unkov002_020fab50;
 struct Unk020108b8_4;
 struct Unkov002_020fa5acZ;
 struct Unk01ff8050B;
-class UnkStruct_020fb120;
+class CFieldWildPokemon;
 struct Unkov002_020e914c;
 struct Unkov002_020ea78cC;
 struct Unkov002_020ec2b4;

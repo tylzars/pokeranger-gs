@@ -23,7 +23,7 @@ struct Unk0205b1f8;
 struct Unk0205b1f8B;
 struct Unk020a1e78;
 struct Unk020bd31c;
-class UnkStruct_02052d68;
+class CPokemonSkill;
 class UnkStruct_ov003_0211aa30;
 struct Unkov003_020d2284;
 struct Unkov003_020d2e58Z;
@@ -654,7 +654,7 @@ struct Unkov003_020ea02c {
     /* 029 */ u8 pad_29[0xab];
     /* 0d4 */ s32 mUnk_d4;
     /* 0d8 */ u8 mUnk_d8[0x1c];
-    /* 0f4 */ UnkStruct_02052d68 *mUnk_f4;
+    /* 0f4 */ CPokemonSkill *mUnk_f4;
     /* 0f8 */ struct Unkov003_020ec630 mUnk_f8;
     /* 2cc */ s32 mUnk_2cc;
     /* 2d0 */ s32 mUnk_2d0;

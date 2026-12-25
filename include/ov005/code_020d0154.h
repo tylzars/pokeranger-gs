@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020422a4.h"
 
-class UnkStruct_ov005_020d00c0;
+class CCommuAreaChangeScene;
 struct Unkov002_0210f8fcU;
 struct Unkov005_020d0154Z;
 struct Unkov005_020d0f4c;
@@ -61,4 +61,4 @@ extern u8 data_ov005_020d0fa0[];
 extern u8 data_ov005_020d1010[];
 s32 func_0208cbbc(u16 *a0, s32 a1, s32 a2, s32 (*a3)(...), s32 a4);
 
-s32 func_ov005_020d0154(UnkStruct_ov005_020d00c0 *a0);
+s32 func_ov005_020d0154(CCommuAreaChangeScene *a0);

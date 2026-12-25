@@ -9,7 +9,7 @@ struct Unkov003_020daa50;
 struct Unkov003_020da4c8;
 struct Unkov003_020da83c;
 struct Unk02052d68A;
-class UnkStruct_ov003_020dab64;
+class CCapturePichuSupport;
 struct Unkov003_020da348;
 struct Unkov003_020da888;
 struct Unkov003_020daa18;

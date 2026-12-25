@@ -683,10 +683,10 @@ void func_ov002_020fe060(struct Unk020108b8_12 *a0, s32 a1, s32 a2) {
 
     v1 = (struct Unk020400b0_7 *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_2fc.mUnk_1c78, 6);
     func_ov002_020fe19c((struct Unk020108b8_2_j *) a0);
-    v2 = func_020401ac((UnkStruct_02040268 *) v1, a1);
+    v2 = func_020401ac((CMapPlacementDataLayerRunawayPoint *) v1, a1);
     if (v2 < 0) {
-        func_02040338((UnkStruct_02040268 *) v1, a1);
-        v2 = func_020401ac((UnkStruct_02040268 *) v1, a1);
+        func_02040338((CMapPlacementDataLayerRunawayPoint *) v1, a1);
+        v2 = func_020401ac((CMapPlacementDataLayerRunawayPoint *) v1, a1);
     }
     a0->mUnk_bd2 = a1;
     a0->mUnk_bd3 = v2;
@@ -707,5 +707,5 @@ void func_ov002_020fe060(struct Unk020108b8_12 *a0, s32 a1, s32 a2) {
         return;
     }
     a0->mUnk_1020 = 1;
-    func_ov002_020fa110((UnkStruct_020f97d4 *) a0);
+    func_ov002_020fa110((CFieldPokemon *) a0);
 }

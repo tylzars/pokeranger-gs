@@ -10,7 +10,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_02022580.h"
 
-s32 UnkStruct_ov021_020d00c0::func_v2() {
+s32 CNameEntryUsScene::func_v2() {
     UnkStruct_020b617c *t = &data_020b617c;
     UnkStruct_020aa770 *r = &data_020aa770;
     UnkStruct_020aa0f4 *p = data_020aa0f4.func_0200148c();

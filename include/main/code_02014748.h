@@ -15,8 +15,8 @@ struct Unk020153d4B;
 struct Unk02015be8;
 struct Unk02015be8B;
 struct Unk020291bcB;
-struct UnkStruct_0201461c;
-class UnkStruct_020d3fe4;
+struct CLargeBmpMapBase;
+class CFieldContext;
 
 struct Unk02015258Z {
     /* 0 */ u16 mUnk_00;
@@ -73,10 +73,10 @@ struct Unk0201489cB {
     /* e */ u8 mUnk_0e[4];
 };
 
-void func_02014890(struct UnkStruct_0201461c *a0);
-void func_0201489c(struct UnkStruct_0201461c *a0, s32 a1, s32 a2);
+void func_02014890(struct CLargeBmpMapBase *a0);
+void func_0201489c(struct CLargeBmpMapBase *a0, s32 a1, s32 a2);
 void func_02014adc(struct Unk02014adcY *a0, s32 a1, s32 a2);
-void func_02014fac(struct UnkStruct_0201461c *a0);
+void func_02014fac(struct CLargeBmpMapBase *a0);
 void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02015308(struct Unk02015308 *a0, s32 a1, s32 a2, s32 a3);
 void func_020153d4(struct Unk020153d4 *a0, struct Unk020153d4B *a1);

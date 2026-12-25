@@ -8,10 +8,10 @@ struct Unk02035dcc_2;
 struct Unk020291bcB;
 struct Unk02033348B;
 
-class UnkStruct_02035fd0 : public UnkStruct_02033cd0 {
+class CEnvEffectRuinThunderFilter : public CEnvEffectFilterBase {
 public:
-    UnkStruct_02035fd0();
-    virtual ~UnkStruct_02035fd0();
+    CEnvEffectRuinThunderFilter();
+    virtual ~CEnvEffectRuinThunderFilter();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v7(struct Unk02033348B *a1);
@@ -22,7 +22,7 @@ public:
     /* 14c */ s32 mUnk_14c;
 };
 
-class UnkStruct_02036274 : public UnkStruct_02033cd0 {
+class UnkStruct_02036274 : public CEnvEffectFilterBase {
 public:
     UnkStruct_02036274();
     virtual ~UnkStruct_02036274();

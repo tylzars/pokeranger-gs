@@ -15,9 +15,9 @@ struct Unkov002_020ecd9cW;
 struct Unkov002_020ecd9cX;
 struct Unkov002_020ed510;
 
-class UnkStruct_02121a5c : public UnkStruct_02012764 {
+class UnkStruct_02121a5c : public CActorManage {
 public:
-    using UnkStruct_02012764::func_v3;
+    using CActorManage::func_v3;
     virtual ~UnkStruct_02121a5c();
     virtual void func_v3();
     virtual s32 func_v8();
@@ -26,23 +26,23 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-class UnkStruct_02121a88 : public UnkStruct_021231f8 {
+class CFieldTargetObjectDropItem5P : public CFieldTargetObjectDropItem {
 public:
-    UnkStruct_02121a88() {
+    CFieldTargetObjectDropItem5P() {
         mUnk_924 = 10;
     }
 };
 
-class UnkStruct_02121b88 : public UnkStruct_021231f8 {
+class CFieldTargetObjectDropItem3P : public CFieldTargetObjectDropItem {
 public:
-    UnkStruct_02121b88() {
+    CFieldTargetObjectDropItem3P() {
         mUnk_924 = 9;
     }
 };
 
-class UnkStruct_02121c88 : public UnkStruct_021231f8 {
+class CFieldTargetObjectDropItem1P : public CFieldTargetObjectDropItem {
 public:
-    UnkStruct_02121c88() {
+    CFieldTargetObjectDropItem1P() {
         mUnk_924 = 8;
     }
 };

@@ -37,12 +37,12 @@ struct UnkStruct_0205aec4 {
     /* 10 */ UnkStruct_020139a0 mUnk_10;
     /* 50 */ u8 pad_50[0x4];
     /* 54 */ s32 mUnk_54;
-    /* 58 */ UnkStruct_020103f4 mUnk_58[3];
+    /* 58 */ CActor mUnk_58[3];
 };
 
-struct UnkStruct_0205a4dc {
-    UnkStruct_0205a4dc();
-    ~UnkStruct_0205a4dc();
+struct CPlayerGauge {
+    CPlayerGauge();
+    ~CPlayerGauge();
     void func_02058584();
     void func_020596a0();
     void func_020594f0(s32 a);
@@ -101,9 +101,9 @@ struct UnkStruct_0205a4dc {
 
     /* 0004 */ void *mUnk_04;
     /* 0008 */ s32 mUnk_08[3];
-    /* 0014 */ UnkStruct_020103f4 mUnk_14[10];
-    /* 125c */ UnkStruct_020103f4 mUnk_125c;
-    /* 1430 */ UnkStruct_020103f4 mUnk_1430;
+    /* 0014 */ CActor mUnk_14[10];
+    /* 125c */ CActor mUnk_125c;
+    /* 1430 */ CActor mUnk_1430;
     /* 1604 */ s32 mUnk_1604;
     /* 1608 */ s32 mUnk_1608;
     /* 160c */ u8 mUnk_160c;
@@ -137,13 +137,13 @@ struct UnkStruct_0205a4dc {
     /* 1670 */ UnkStruct_0205aec4 mUnk_1670;
     /* 1c44 */ UnkStruct_0205aec4 mUnk_1c44;
     /* 2218 */ UnkStruct_020596a0B *mUnk_2218;
-    /* 221c */ UnkStruct_020103f4 *mUnk_221c;
+    /* 221c */ CActor *mUnk_221c;
     /* 2220 */ s32 mUnk_2220;
     /* 2224 */ u8 mUnk_2224;
     /* 2225 */ u8 pad_2225[0x3];
     /* 2228 */ s32 mUnk_2228;
     /* 222c */ s32 mUnk_222c;
-    /* 2230 */ UnkStruct_020103f4 mUnk_2230[5];
-    /* 2b54 */ UnkStruct_020507c0 mUnk_2b54;
+    /* 2230 */ CActor mUnk_2230[5];
+    /* 2b54 */ CActorEffect mUnk_2b54;
     /* 2dc0 */ void *mUnk_2dc0;
 };

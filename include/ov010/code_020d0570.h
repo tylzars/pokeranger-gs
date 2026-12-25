@@ -6,11 +6,11 @@
 #include "types.h"
 #include "main/code_0201ab68.h"
 
-class UnkStruct_ov010_020d00c0 : public UnkStruct_020a2738 {
+class CMapScene : public CScene {
 public:
-    UnkStruct_ov010_020d00c0();
+    CMapScene();
     s32 func_ov010_020d12d4();
-    virtual ~UnkStruct_ov010_020d00c0();
+    virtual ~CMapScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();

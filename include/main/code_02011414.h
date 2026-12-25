@@ -70,7 +70,7 @@ struct Unk02011524 {
     /* 00 */ struct Unk020a1e78 *mUnk_00[1];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ UnkStruct_020507c0 *mUnk_0c;
+    /* 0c */ CActorEffect *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;

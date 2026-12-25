@@ -5,7 +5,7 @@
 struct Unk0204f550;
 struct Unk0200e61cY;
 struct Unk0200e61cZ;
-class UnkStruct_020507c0;
+class CActorEffect;
 struct Unk0204fea8;
 
 struct Unk0209c3d4 {

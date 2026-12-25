@@ -18,7 +18,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02005e20.h"
 
-void UnkStruct_0201aa50::func_v6() {
+void CMenuLabel::func_v6() {
     struct Unk01ff8050B **v1;
 
     v1 = mUnk_34;
@@ -28,7 +28,7 @@ void UnkStruct_0201aa50::func_v6() {
     (*v1)->mUnk_28(v1, mUnk_38);
 }
 
-void UnkStruct_0201aa50::func_v8() {}
+void CMenuLabel::func_v8() {}
 
 void func_0201ab94(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
@@ -237,12 +237,12 @@ struct Unk02006cf8 {
     /* 148 */ struct Unkov026_020dcfac_2 mUnk_148;
 };
 
-UnkStruct_0201ae68::UnkStruct_0201ae68() {
+CMenuExtObj::CMenuExtObj() {
     mUnk_0c = 3;
     mUnk_bc = 0;
 }
 
-UnkStruct_0201ae68::~UnkStruct_0201ae68() {}
+CMenuExtObj::~CMenuExtObj() {}
 
 struct Unk0201aee8B {
     /* 00 */ u8 pad_00[0xc];
@@ -254,7 +254,7 @@ void func_0201aee8(struct Unk0201aee8B **a0) {
     ((UnkVirtuals *) a0)->func_v3();
 }
 
-void UnkStruct_0201ae68::func_v3() {
+void CMenuExtObj::func_v3() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -334,7 +334,7 @@ void func_0201af9c(struct Unk0201af9c *a0, s32 a1, struct Unk020aa7d4_4 *a2) {
     func_0200b95c((struct Unk0200b95c *) &a0->mUnk_34, v2 & 0x300010, (struct Unk0200b91c *) a2, (void *) &sp0);
 }
 
-void UnkStruct_0201ae68::func_v8() {}
+void CMenuExtObj::func_v8() {}
 
 void func_0201b014(struct Unk0201a5f8 *a0, struct Unk0201eb90 *a1, s32 a2) {
     a0->mUnk_34.mUnk_00 = a1;

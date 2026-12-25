@@ -21,7 +21,7 @@ static inline void func_ov003_020ea688_inline(struct Unkov003_020ea56cV *a0) {
 }
 
 static inline void func_ov003_020ea688_inline2(struct Unkov003_020ea56cV *a0, s32 y, s32 x) {
-    UnkStruct_020103f4 *v33 = a0->mUnk_2dc;
+    CActor *v33 = a0->mUnk_2dc;
     s32 v36 = v33->mUnk_f0.mUnk_04 + v33->mUnk_f0.mUnk_08;
     Unk020031ac *v37 = v33->func_v11();
     a0->mUnk_2e0.func_v9(v37->mUnk_00 + (x << 4), v33->func_v11()->mUnk_04 - v36 + (y << 4));
@@ -121,10 +121,10 @@ void func_ov003_020ea688(struct Unkov003_020ea56cV *a0, s32 a1) {
                 if (v25 < 0) {
                     v25 = 0;
                 }
-                UnkStruct_020103f4 *v26 = a0->mUnk_2dc;
+                CActor *v26 = a0->mUnk_2dc;
                 v26->mUnk_148.mUnk_18 = (s32) (4096.0f * (0.1f * v25));
                 v26->mUnk_148.mUnk_1c = (s32) (4096.0f * (1.0f + 0.1f * (10 - v25)));
-                UnkStruct_020103f4 *v27 = a0->mUnk_2dc;
+                CActor *v27 = a0->mUnk_2dc;
                 s32 v28 = v27->mUnk_f0.mUnk_04 + v27->mUnk_f0.mUnk_08;
                 if (v27->func_v11()->mUnk_04 - v28 < 0) {
                     a0->mUnk_f4->func_v9();

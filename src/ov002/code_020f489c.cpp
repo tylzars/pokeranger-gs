@@ -228,12 +228,12 @@ s32 UnkStruct_020f4290::func_ov002_020f4d20() {
     if (func_ov002_020f4d20_inline2() || (s32) a->func_020441a8() <= 0) {
         return 0;
     }
-    UnkStruct_020d3fe4 *b;
+    CFieldContext *b;
     s32 f;
     s32 i;
     UnkStruct_02012934 *e;
-    UnkStruct_020103f4 *c;
-    b = (UnkStruct_020d3fe4 *) data_ov002_021260e0;
+    CActor *c;
+    b = (CFieldContext *) data_ov002_021260e0;
     e = b->mUnk_1f40;
     c = b->func_v11(-1);
     if (e != NULL) {
@@ -241,7 +241,7 @@ s32 UnkStruct_020f4290::func_ov002_020f4d20() {
         s32 g = ((s32) a->func_020441a8() >> 4) % func_02044e28(a);
         for (i = 0; i < f; i++) {
             s32 j = (i + g) % f;
-            UnkStruct_020103f4 *k = e->func_02012de8(j);
+            CActor *k = e->func_02012de8(j);
             if (k != NULL && k->mUnk_04_0) {
                 Unk020031ac l = *k->func_v11();
                 func_ov002_020f4d20_inline(l, *func_v11());
@@ -260,7 +260,7 @@ s32 UnkStruct_020f4290::func_ov002_020f4d20() {
         if (func_02003108(l.mUnk_00, l.mUnk_04) <= 0xc000) {
             mUnk_92c = 1;
         } else {
-            UnkStruct_020103f4 *k = b->func_v13(-1)->mUnk_00[1];
+            CActor *k = b->func_v13(-1)->mUnk_00[1];
             if (k != NULL && k->mUnk_04_0) {
                 Unk020031ac m = *k->func_v11();
                 func_ov002_020f4d20_inline(m, *func_v11());
@@ -338,7 +338,7 @@ static inline BOOL func_ov002_020f51d0_inline(u64 a, u64 b) {
 // non-matching: regs, order: r2, r3 vs r3, r2 for the data_020b8a94 offset and pointer; mUnk_59 address in lr vs in r4
 void UnkStruct_020f51d0::func_ov002_020f51d0() {
     s32 a;
-    UnkStruct_0210cd90 *c;
+    CCommuContext *c;
     u64 y;
     u64 z;
     u64 *x;
@@ -360,7 +360,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         return;
     }
     *x = z | y;
-    c = (UnkStruct_0210cd90 *) data_ov002_021260e0;
+    c = (CCommuContext *) data_ov002_021260e0;
     UnkStruct_020ffee4 *d = c->func_v11(-1);
     s32 e = data_020b974c.mUnk_1e4[a];
     switch (e) {

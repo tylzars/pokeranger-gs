@@ -15,13 +15,13 @@
 #include "main/code_0205ea50.h"
 #include "main/code_0205d0e8.h"
 
-void UnkStruct_ov008_020d00c0::func_v3() {
+void CBrowserScene::func_v3() {
     func_020182e8((u8 *) &mUnk_2c);
 }
 
-void UnkStruct_ov008_020d00c0::func_v5() {}
+void CBrowserScene::func_v5() {}
 
-void UnkStruct_ov008_020d00c0::func_v7(s32 a1) {
+void CBrowserScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) &mUnk_2c);
 }
 

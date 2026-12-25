@@ -158,7 +158,7 @@ void func_ov003_020dd640(struct Unkov003_020dd104 *a0) {
 
     a0->mUnk_160 = 0;
     func_ov003_020e78b8((struct Unkov003_020e78b8Z *) &a0->mUnk_210);
-    func_ov003_020e72c4((UnkStruct_020e71e0 *) &a0->mUnk_1d4);
+    func_ov003_020e72c4((CCaptureCircle *) &a0->mUnk_1d4);
     v1 = &a0->mUnk_170;
     ((UnkVirtuals *) v1)->func_v3();
     v2 = a0->mUnk_44c8;
@@ -484,7 +484,7 @@ void func_ov003_020dd8c8(struct Unkov003_020dd790_4 *a0) {
     v3 = a0->mUnk_158;
     func_ov003_020e6f9c((struct Unkov003_020e6f5c *) &a0->mUnk_4088, v3);
     func_ov003_020e6f9c((struct Unkov003_020e6f5c *) &a0->mUnk_428c, v3);
-    ((UnkStruct_020dcb58 *) &a0->mUnk_170)->func_ov003_020e53e0((struct Unk02010668 *) v2);
+    ((CCapturePlayer *) &a0->mUnk_170)->func_ov003_020e53e0((struct Unk02010668 *) v2);
     a0->mUnk_170.mUnk_54 = 0x7fff;
     func_ov003_020e53e8((struct Unkov003_020e53e8Z *) &a0->mUnk_170, v3);
     if (!(struct Unkov003_0211e230_21 *) func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a0->mUnk_44c8)) {
@@ -714,7 +714,7 @@ void func_ov003_020ddbf0(struct Unkov003_020ddbf0W *a0, s32 a1, s32 a2) {
     }
 }
 
-s32 UnkStruct_020dcc70::func_v8() {
+s32 CCapturePlayerData::func_v8() {
     return mUnk_0c;
 }
 
@@ -900,19 +900,19 @@ void func_ov003_020dde30(struct Unkov003_020dd790_4 *a0) {
     a0->mUnk_44b4 = (int) (func_0205f3c4(((u8 *) &data_020bd41c), a0->mUnk_08));
 }
 
-void UnkStruct_020dcc70::func_v3(s32 a1) {
+void CCapturePlayerData::func_v3(s32 a1) {
     mUnk_09 = a1;
 }
 
-void UnkStruct_020dcc70::func_v5(s32 a1) {
+void CCapturePlayerData::func_v5(s32 a1) {
     mUnk_0a = a1;
 }
 
-void UnkStruct_020dcc70::func_v7(s32 a1) {
+void CCapturePlayerData::func_v7(s32 a1) {
     mUnk_0b = a1;
 }
 
-void UnkStruct_020dcc70::func_v9(s32 a1) {
+void CCapturePlayerData::func_v9(s32 a1) {
     mUnk_0c = a1;
 }
 
@@ -1259,7 +1259,7 @@ void func_ov003_020de054(struct Unkov003_020de054_7 *a0) {
     }
 }
 
-void UnkStruct_020dcb58::func_v11(s32 a1) {
+void CCapturePlayer::func_v11(s32 a1) {
     s32 v1;
     s32 v2;
     u8 b0[12];

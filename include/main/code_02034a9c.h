@@ -7,7 +7,7 @@ struct Unk020291bcB;
 struct Unk02033348B;
 struct Unk02035dcc;
 
-class UnkStruct_0203550c : public UnkStruct_02032de4 {
+class UnkStruct_0203550c : public CEnvEffMassPrimBase {
 public:
     void func_02035dcc(struct Unk02035dcc *a1, s32 a2);
     UnkStruct_0203550c();

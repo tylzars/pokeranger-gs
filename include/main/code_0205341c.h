@@ -14,7 +14,7 @@ struct Unk02053768Z;
 struct Unk02056878;
 struct Unk02056878B;
 struct Unk020b7c7c;
-class UnkStruct_02052d68;
+class CPokemonSkill;
 
 struct Unk02053768V {
     /* 00 */ s32 pad_00[3];
@@ -73,7 +73,7 @@ struct Unk02056878B {
 
 extern struct Unk020b7c7c data_020bd2c4;
 
-void func_0205341c(UnkStruct_02052d68 *a0, struct Unk02053650 *a1, s32 a2);
+void func_0205341c(CPokemonSkill *a0, struct Unk02053650 *a1, s32 a2);
 s32 func_02053768(struct Unk02053768X *a0, s32 a1);
 
 void func_02053650(struct Unk02053650W *a0, struct Unk02010668 *a1, s32 a2, s32 a3);

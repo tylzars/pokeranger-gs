@@ -116,7 +116,7 @@ void func_02028fb4(struct Unk02028fb4_2 *a0, s32 a1) {
     }
 }
 
-UnkStruct_0202902c::UnkStruct_0202902c() {
+CEnvEffectBase::CEnvEffectBase() {
     s32 i;
     mUnk_50 = 0;
     mUnk_0c = 0;
@@ -135,11 +135,11 @@ UnkStruct_0202902c::UnkStruct_0202902c() {
     mUnk_20 = 0;
 }
 
-UnkStruct_0202902c::~UnkStruct_0202902c() {
+CEnvEffectBase::~CEnvEffectBase() {
     func_v9();
 }
 
-void UnkStruct_0202902c::func_v6() {
+void CEnvEffectBase::func_v6() {
     func_v9();
     mUnk_58 = 1;
     mUnk_78 = 0;
@@ -194,7 +194,7 @@ static inline void func_020291bc_inline(s32 a, s32 b, s32 c) {
 }
 
 // non-matching: frame, regs: push {r3, lr} vs push {r4, lr}; the constant 0: lr vs ip; mUnk_18 at +0x14: ip vs r4
-s32 func_020291bc(UnkStruct_0202902c *a0, s32 a1, struct Unk02023f64 *a2) {
+s32 func_020291bc(CEnvEffectBase *a0, s32 a1, struct Unk02023f64 *a2) {
     struct Unk02023f64 v __attribute__((aligned(4)));
 
     reg_G3_MTX_RESTORE = 0;
@@ -232,15 +232,15 @@ void func_02029238(struct Unk02029238 *a0, FN **a1) {
     ((UnkVirtuals *) a1)->func_v0();
 }
 
-void UnkStruct_0202902c::func_v18(s32 a1, s32 a2) {
+void CEnvEffectBase::func_v18(s32 a1, s32 a2) {
     mUnk_10 = a1;
 }
 
-void UnkStruct_0202902c::func_02029290(s32 a1) {
+void CEnvEffectBase::func_02029290(s32 a1) {
     mUnk_18 = a1;
 }
 
-void UnkStruct_0202902c::func_02029298(struct Unk02029298B *a1) {
+void CEnvEffectBase::func_02029298(struct Unk02029298B *a1) {
     mUnk_1c = func_020010ec(0x40, 4);
     func_020292c4((struct Unk020292c4 *) this, (struct Unk02029298B_15 *) a1);
 }
@@ -299,7 +299,7 @@ void func_020292c4(struct Unk020292c4 *a0, struct Unk02029298B_15 *a1) {
 
 void func_020293ec(struct Unk02029290 *a0, struct Unk020293ecB *a1, s32 a2) {
     a0->mUnk_28[a2] = func_020010ec(a1->mUnk_04, 4);
-    ((UnkStruct_0202902c *) a0)->func_02029424(a1, a2);
+    ((CEnvEffectBase *) a0)->func_02029424(a1, a2);
 }
 
 struct Unk020293ecB_11 {
@@ -470,13 +470,13 @@ void func_020296f4(struct Unk020296f4 *a0, s32 a1, s32 a2, s32 a3) {
     func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
 }
 
-void UnkStruct_0202902c::func_v17(s32 a1) {
+void CEnvEffectBase::func_v17(s32 a1) {
     mUnk_14 = a1;
 }
 
-void UnkStruct_0202902c::func_v13(s32 a1) {}
+void CEnvEffectBase::func_v13(s32 a1) {}
 
-void UnkStruct_0202902c::func_v5(s32 a1) {
+void CEnvEffectBase::func_v5(s32 a1) {
     mUnk_7c = a1;
 }
 

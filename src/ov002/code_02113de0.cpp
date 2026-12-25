@@ -280,19 +280,19 @@ s32 func_ov002_02114418(struct Unkov002_02114418 *a0) {
     return 1;
 }
 
-s32 UnkStruct_02113b00::func_v2() {
+s32 CCommuWaitingRoom::func_v2() {
     func_02022694();
     func_0201d5b4((u8 *) &data_020b4da4);
     func_ov002_020d337c(mUnk_14, mUnk_20);
 }
 
-void UnkStruct_02113b00::func_v3() {
+void CCommuWaitingRoom::func_v3() {
     func_ov002_020d3660();
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
 
-void UnkStruct_02113b00::func_v4() {
-    UnkStruct_ov002_020d1b98::func_v4();
+void CCommuWaitingRoom::func_v4() {
+    CFieldScene::func_v4();
 }
 
 struct Unkov002_02114490Z_2 {
@@ -360,17 +360,17 @@ void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
     data_020b8824[v2] = -1;
 }
 
-void UnkStruct_02113b00::func_v14() {}
+void CCommuWaitingRoom::func_v14() {}
 
 // non-matching: regs: 6 words differ (first +0x4ec)
-void UnkStruct_02113b00::func_v10() {
-    UnkStruct_020d3fe4 *b = new UnkStruct_021256d0;
+void CCommuWaitingRoom::func_v10() {
+    CFieldContext *b = new UnkStruct_021256d0;
     b->func_ov002_020d3f9c();
     mUnk_20 = data_020b99f8;
     data_020b974c.mUnk_199 = 1;
     mUnk_14 = (struct Unkov002_020d5d8cZ *) data_ov002_021260e0;
     mUnk_10 = data_ov002_0212cf00;
-    ((UnkStruct_020d3fe4 *) mUnk_14)->mUnk_1f14 = 26;
+    ((CFieldContext *) mUnk_14)->mUnk_1f14 = 26;
     Unk02113de0 a;
     MIi_CpuClearFast(0, &a, sizeof(a));
     a.mUnk_7c = mUnk_20;
@@ -410,7 +410,7 @@ void UnkStruct_02113b00::func_v10() {
     func_ov002_020d2f70((s32) &a, TRUE);
     data_020b617c.func_02021968(0x4a);
     data_020b617c.func_02021b1c(0x49, 0);
-    mUnk_1c = ((UnkStruct_020d3fe4 *) mUnk_14)->func_v11(-1);
+    mUnk_1c = ((CFieldContext *) mUnk_14)->func_v11(-1);
     data_020b61b0.func_020224f0(0, 30, 1);
     data_020b61b0.func_020224f0(1, 30, 1);
     func_020226a8();
@@ -422,8 +422,8 @@ void UnkStruct_021256d0::func_v2(s32 a1) {
     s32 v3;
     s32 v4;
     UnkStruct_020ffee4 *v5;
-    struct UnkStruct_0200e470 *v6;
-    struct UnkStruct_0200e470 *v7;
+    struct CActorDataManage *v6;
+    struct CActorDataManage *v7;
     struct Unk020b8878 *v8;
     struct Unk020d4140B b18;
 
@@ -435,13 +435,13 @@ void UnkStruct_021256d0::func_v2(s32 a1) {
     mUnk_237c = &data_ov002_0212c968;
     mUnk_1f44 = &data_ov002_02129960;
     if (mUnk_5698 != 0) {
-        delete (UnkStruct_020103f4 *) mUnk_5698;
+        delete (CActor *) mUnk_5698;
         mUnk_5698 = 0;
     }
     mUnk_5698 = 0;
     b18 = data_ov002_0211fbcc;
     func_ov002_020dad98((struct Unkov002_020dad98 *) &data_ov002_021260f0, 1);
-    mUnk_2184 = new UnkStruct_021137c0();
+    mUnk_2184 = new CCommuFieldPlayerGauge();
     mUnk_2184->func_02058300(2, &data_ov002_021260f0, 0);
     mUnk_2184->func_020586c8();
     mUnk_2184->func_0205a3a4(1);

@@ -26,7 +26,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_02022000.h"
 
-UnkStruct_ov013_020d00c0::UnkStruct_ov013_020d00c0() {
+CSubMap003Scene::CSubMap003Scene() {
     data_020b617c.func_02021d7c();
     mUnk_2454 = func_0205c418(&data_020bd32c, 0);
     if (mUnk_2454 == 0) {
@@ -42,9 +42,9 @@ u8 data_ov013_020d1210[48] = {0x53, 0x75, 0x62, 0x4d, 0x61, 0x70, 0x30, 0x30, 0x
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-UnkStruct_ov013_020d00c0::~UnkStruct_ov013_020d00c0() {}
+CSubMap003Scene::~CSubMap003Scene() {}
 
-void UnkStruct_ov013_020d00c0::func_v9() {
+void CSubMap003Scene::func_v9() {
     s32 v1;
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;

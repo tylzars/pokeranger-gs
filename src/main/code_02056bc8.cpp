@@ -22,7 +22,7 @@
 void UnkStruct_02052f64::func_v27() {
     s32 v1;
 
-    UnkStruct_020507c0::func_v27();
+    CActorEffect::func_v27();
     v1 = *(s32 *) ((u8 *) this + 0x1c);
     if (v1 == *(s32 *) ((u8 *) this + 0x260)) {
         *(u8 *) ((u8 *) this + 0x169) = *(u8 *) ((u8 *) *(s32 *) ((u8 *) this + 0x26c) + 0x16);
@@ -55,7 +55,7 @@ s32 func_02056c70(struct Unk02056c28 *a0) {
 }
 
 void UnkStruct_02052f64::func_v19(struct Unk02010a20T *a1) {
-    UnkStruct_020103f4::func_v19(a1);
+    CActor::func_v19(a1);
     a1->mUnk_88 = (*(s32 *) ((u8 *) this + 0x1d4));
     a1->mUnk_8c = (*(s32 *) ((u8 *) this + 0x1d8));
     a1->mUnk_90 = (*(s32 *) ((u8 *) this + 0x1dc));
@@ -275,7 +275,7 @@ void func_02056d9c(struct Unk02050bd8 *a0, struct Unk02010b3c *a1) {
         a0->mUnk_16a = v4;
         a0->mUnk_16c = data_0209cb44[(v4 >> 4) * 2];
         a0->mUnk_170 = data_0209cb44[(a0->mUnk_16a >> 4) * 2 + 1];
-        func_02010b3c((UnkStruct_020103f4 *) a0, (struct Unk02010a20T *) a1);
+        func_02010b3c((CActor *) a0, (struct Unk02010a20T *) a1);
         func_02050f2c((struct Unk02050bd8_2 *) a0);
         func_02056a44((struct Unk02056a44X *) a0);
         return;

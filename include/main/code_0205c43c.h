@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-class UnkStruct_0203f3b8;
+class CFieldMapDataManage;
 struct Unk020bd320D;
 class Unk020bd32c;
 
-extern UnkStruct_0203f3b8 data_020b7954;
+extern CFieldMapDataManage data_020b7954;
 
 void func_0205c43c(Unk020bd32c *a0, s32 a1, s32 a2);
 void func_0205c460(Unk020bd32c *a0, s32 a1, s32 a2);

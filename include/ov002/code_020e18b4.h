@@ -7,10 +7,10 @@
 #include "ov002/code_020d6408_types.h"
 
 struct Unk020031ac;
-class UnkStruct_020eb9ec;
-class UnkStruct_020f63c8;
+class CFieldPartyNpc;
+class CFieldActor;
 struct UnkStruct_02012934;
-class UnkStruct_02106564;
+class CFieldUpper;
 struct UnkStruct_020d3894;
 struct Unkov002_02106884B;
 
@@ -19,13 +19,13 @@ struct Unkov002_02128bfc {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_02121170 : public UnkStruct_02120e4c {
+class UnkStruct_02121170 : public CFieldState {
 public:
     ~UnkStruct_02121170();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 004 */ struct UnkStruct_020f6224 mUnk_04;
     /* 048 */ s32 mUnk_48[16];
@@ -49,7 +49,7 @@ extern char data_ov002_02121188[];
 extern char data_ov002_021211a0[];
 extern char data_ov002_021211a4[];
 extern struct Unkov002_02128bfc data_ov002_02128bfc;
-extern class UnkStruct_02106564 data_ov002_02129980;
+extern class CFieldUpper data_ov002_02129980;
 
-void func_ov002_020ebef0(UnkStruct_020f63c8 *a, s8 *b);
+void func_ov002_020ebef0(CFieldActor *a, s8 *b);
 void func_ov002_0210779c(struct Unkov002_02106884B *a, s32 b);

@@ -297,7 +297,7 @@ void func_02046c64(struct Unk02045bb4_2 *a0) {
     func_02045a3c((struct Unk02045bb4 *) a0, 1);
 }
 
-void UnkStruct_02044f34::func_v7(s32 a1) {
+void CCommuScene::func_v7(s32 a1) {
     func_02046500((s32) this, a1);
 }
 

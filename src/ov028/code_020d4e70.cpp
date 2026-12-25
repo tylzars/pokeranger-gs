@@ -728,7 +728,7 @@ struct Unkov028_020dd188_4 {
     /* 148 */ struct Unkov026_020dcfac_5 mUnk_148;
 };
 
-UnkStruct_020d5724::~UnkStruct_020d5724() {
+CDemoTextureDataManage::~CDemoTextureDataManage() {
     func_ov028_020d57a4((struct Unkov028_020d57a4Z *) this);
 }
 

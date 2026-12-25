@@ -8,7 +8,7 @@ struct Unk020291bcB;
 struct Unkov003_020e6be4Z;
 struct Unkov003_020e6c58;
 
-class UnkStruct_0211b500 : public UnkStruct_020a29a4 {
+class UnkStruct_0211b500 : public CDrawable {
 public:
     UnkStruct_0211b500() : mUnk_14(0x1000) {}
     virtual ~UnkStruct_0211b500() {}

@@ -7,7 +7,7 @@
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
 
-void UnkStruct_ov018_020d00c0::func_ov018_020d1420() {
+void CStylerCustomScene::func_ov018_020d1420() {
     mUnk_30.func_02016704(0, 0x47, 0, 0x1000115, -1, -1);
     mUnk_30.func_02016704(0, 0x48, 1, 0x1000115, -1, -1);
     mUnk_30.func_02016704(0, 0x49, 2, 0x1000115, -1, -1);

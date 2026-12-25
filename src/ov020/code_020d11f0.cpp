@@ -9,11 +9,11 @@
 #include "main/code_02016094.h"
 #include "main/code_0200148c.h"
 
-void UnkStruct_ov020_020d00c0::func_v3() {
+void CNameEntryScene::func_v3() {
     func_020182e8((u8 *) (((s32) this) + 0x14));
 }
 
-void UnkStruct_ov020_020d00c0::func_v5() {}
+void CNameEntryScene::func_v5() {}
 
 void func_ov020_020d1204(s32 a0) {
     func_02018320((struct Unk02018320_2 *) (a0 + 0x14));
@@ -55,7 +55,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
         } else {
             a0->mUnk_23ac = v5 - 1;
         }
-        func_ov020_020d1d4c((UnkStruct_ov020_020d00c0 *) a0);
+        func_ov020_020d1d4c((CNameEntryScene *) a0);
         func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
         return;
@@ -67,7 +67,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
         } else {
             a0->mUnk_23ac = v7 + 1;
         }
-        func_ov020_020d1d4c((UnkStruct_ov020_020d00c0 *) a0);
+        func_ov020_020d1d4c((CNameEntryScene *) a0);
         func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
         ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
         return;
@@ -79,7 +79,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 0;
-            func_ov020_020d1d4c((UnkStruct_ov020_020d00c0 *) a0);
+            func_ov020_020d1d4c((CNameEntryScene *) a0);
             func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;
@@ -88,7 +88,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 1;
-            func_ov020_020d1d4c((UnkStruct_ov020_020d00c0 *) a0);
+            func_ov020_020d1d4c((CNameEntryScene *) a0);
             func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;
@@ -97,7 +97,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 2;
-            func_ov020_020d1d4c((UnkStruct_ov020_020d00c0 *) a0);
+            func_ov020_020d1d4c((CNameEntryScene *) a0);
             func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;
@@ -106,7 +106,7 @@ void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
                 return;
             }
             a0->mUnk_23ac = 3;
-            func_ov020_020d1d4c((UnkStruct_ov020_020d00c0 *) a0);
+            func_ov020_020d1d4c((CNameEntryScene *) a0);
             func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) a0);
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xf1);
             break;

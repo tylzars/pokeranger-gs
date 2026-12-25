@@ -39,7 +39,7 @@ s32 UnkStruct_020287f4::func_02023c74(s32 a, UnkStruct_02023088 *b) {
             if (k >= 0) {
                 u16 *t = (u16 *) &e->mUnk_10[k];
                 struct Unk0202ef24V v __attribute__((aligned(4)));
-                UnkStruct_0202ee94 *o;
+                CEnvEffectEmitterBase *o;
                 s32 j;
 
                 MIi_CpuClear16(0, &v, sizeof(v));
@@ -77,4 +77,4 @@ s32 UnkStruct_020287f4::func_02023c74(s32 a, UnkStruct_02023088 *b) {
     return n;
 }
 
-void UnkStruct_0202ee94::func_v5(UnkStruct_02023088 *a1, struct Unk020268d4 *a2) {}
+void CEnvEffectEmitterBase::func_v5(UnkStruct_02023088 *a1, struct Unk020268d4 *a2) {}

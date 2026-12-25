@@ -3,22 +3,22 @@
 #include "main/code_0203e6e4.h"
 #include "main/code_02000b98.h"
 
-UnkStruct_ov019_020d00c0::UnkStruct_ov019_020d00c0() {}
+CSCustomTutoScene::CSCustomTutoScene() {}
 
-UnkStruct_ov019_020d00c0::~UnkStruct_ov019_020d00c0() {}
+CSCustomTutoScene::~CSCustomTutoScene() {}
 
-void UnkStruct_ov019_020d00c0::func_v9() {}
+void CSCustomTutoScene::func_v9() {}
 
-void UnkStruct_ov019_020d00c0::func_v10() {}
+void CSCustomTutoScene::func_v10() {}
 
-void UnkStruct_ov019_020d00c0::func_v12() {}
+void CSCustomTutoScene::func_v12() {}
 
-s32 UnkStruct_ov019_020d00c0::func_v2() {
+s32 CSCustomTutoScene::func_v2() {
     return 1;
 }
 
-void UnkStruct_ov019_020d00c0::func_v3() {}
+void CSCustomTutoScene::func_v3() {}
 
-void UnkStruct_ov019_020d00c0::func_v5() {}
+void CSCustomTutoScene::func_v5() {}
 
-void UnkStruct_ov019_020d00c0::func_v7(s32 a1) {}
+void CSCustomTutoScene::func_v7(s32 a1) {}

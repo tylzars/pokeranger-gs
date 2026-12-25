@@ -5,7 +5,7 @@
 struct Unk0204f508X;
 struct Unk0204f508Y;
 struct Unk0204f508Z;
-class UnkStruct_020dbab8;
+class CFieldTargetClearState;
 struct Unkov002_0211fa60;
 
 struct Unk0204f508Y {
@@ -39,6 +39,6 @@ extern struct Unkov002_0211fa60 data_ov002_0211fa60[];
 extern u8 data_ov002_02120fa8[];
 extern u8 data_ov002_02120fc0[];
 
-void func_ov002_020dc588(UnkStruct_020dbab8 *a0);
-void func_ov002_020dce54(UnkStruct_020dbab8 *a0, s32 a1);
-s32 func_ov002_020dce98(UnkStruct_020dbab8 *a0);
+void func_ov002_020dc588(CFieldTargetClearState *a0);
+void func_ov002_020dce54(CFieldTargetClearState *a0, s32 a1);
+s32 func_ov002_020dce98(CFieldTargetClearState *a0);

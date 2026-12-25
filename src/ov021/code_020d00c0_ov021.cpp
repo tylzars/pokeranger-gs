@@ -25,15 +25,15 @@
 u8 data_ov021_020d26ec[16] = "InitGraphics";
 u8 data_ov021_020d2750[24] = "NameEntryUsScene.cpp";
 
-UnkStruct_ov021_020d00c0::UnkStruct_ov021_020d00c0() {
+CNameEntryUsScene::CNameEntryUsScene() {
     data_020b617c.func_02021d7c();
     data_020b617c.func_02021968(0x31);
     data_020b617c.func_02021b1c(0x30, 0x1e);
 }
 
-UnkStruct_ov021_020d00c0::~UnkStruct_ov021_020d00c0() {}
+CNameEntryUsScene::~CNameEntryUsScene() {}
 
-void UnkStruct_ov021_020d00c0::func_v9() {
+void CNameEntryUsScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 

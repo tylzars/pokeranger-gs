@@ -55,8 +55,8 @@ static inline UnkStruct_020fc174 *func_ov003_020fc174_inline() {
     return NULL;
 }
 
-s32 UnkStruct_020fbf78::func_ov003_020fc174(struct Unkov003_020fc174B *a1, s32 a2, struct Unkov003_0211df3c *a3,
-                                            u8 *a4) {
+s32 CCaptureCheckReleaseState::func_ov003_020fc174(struct Unkov003_020fc174B *a1, s32 a2, struct Unkov003_0211df3c *a3,
+                                                   u8 *a4) {
     UnkStruct_020fc174 *a;
     BOOL b;
     struct Unkov003_020d1d38T *c;
@@ -1030,7 +1030,7 @@ s32 func_ov003_020fc6b8(struct Unkov003_020fc6b8W *a0) {
                 ((UnkVirtuals *) a0->mUnk_34)->func_v6();
                 ((UnkVirtuals *) v3)->func_v3(v11 & 0xff);
                 func_0205d3ac((void *) ((u8 *) &data_020bd32c), v11);
-                ((UnkStruct_0205a4dc *) (*(struct Unkov003_020fc6b8T **) &data_020bd31c))->func_0205a3b0(0, v11);
+                ((CPlayerGauge *) (*(struct Unkov003_020fc6b8T **) &data_020bd31c))->func_0205a3b0(0, v11);
                 func_0201df04((UnkStruct_020b4da4 *) ((u8 *) &data_020b4da4), 0, a0->mUnk_3c->mUnk_2e);
                 ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x11c);
                 a0->mUnk_17 = 1;
@@ -1140,23 +1140,23 @@ s32 func_ov003_020fc9fc(struct Unkov003_020fc130 *a0) {
     return 1;
 }
 
-void UnkStruct_020fbf78::func_v4(struct Unkov003_020f953cY *a1) {
-    UnkStruct_02012764 *v1;
+void CCaptureCheckReleaseState::func_v4(struct Unkov003_020f953cY *a1) {
+    CActorManage *v1;
 
     v1 = &mUnk_1c;
     v1->func_02012868();
 }
 
-void UnkStruct_020fbf78::func_v3() {
-    UnkStruct_02012764 *v1;
+void CCaptureCheckReleaseState::func_v3() {
+    CActorManage *v1;
 
     v1 = &mUnk_1c;
     v1->func_v3();
 }
 
-UnkStruct_020fbf78::~UnkStruct_020fbf78() {}
+CCaptureCheckReleaseState::~CCaptureCheckReleaseState() {}
 
-UnkStruct_020fcbec::UnkStruct_020fcbec() {
+CCaptureIntrusionState::CCaptureIntrusionState() {
     mUnk_08 = 0;
     mUnk_0c = 8;
     mUnk_10 = 0;
@@ -1165,14 +1165,14 @@ UnkStruct_020fcbec::UnkStruct_020fcbec() {
     mUnk_20 = 0;
 }
 
-void UnkStruct_020fcbec::func_v0(UnkStruct_ov003_0211aa30 *a1) {
+void CCaptureIntrusionState::func_v0(UnkStruct_ov003_0211aa30 *a1) {
     func_ov003_020d29a0(((s32) a1));
     func_02022538((s32) &data_020b61b0, 0, 5, 1);
     mUnk_18 = 0;
     func_ov003_020fcd44(0);
 }
 
-void UnkStruct_020fcbec::func_v4(struct Unkov003_020f953cY *a1) {
+void CCaptureIntrusionState::func_v4(struct Unkov003_020f953cY *a1) {
     void *v1;
 
     v1 = mUnk_1c;
@@ -1183,7 +1183,7 @@ void UnkStruct_020fcbec::func_v4(struct Unkov003_020f953cY *a1) {
     mUnk_20 = 0;
 }
 
-struct Unkov003_020fd260 *UnkStruct_020fcbec::func_ov003_020fcc84() {
+struct Unkov003_020fd260 *CCaptureIntrusionState::func_ov003_020fcc84() {
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_20; v1++) {
@@ -1194,7 +1194,7 @@ struct Unkov003_020fd260 *UnkStruct_020fcbec::func_ov003_020fcc84() {
     return 0;
 }
 
-void UnkStruct_020fcbec::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
+void CCaptureIntrusionState::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
     u8 sp4[12];
     s32 i;
 
@@ -1204,7 +1204,7 @@ void UnkStruct_020fcbec::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
     }
 }
 
-void UnkStruct_020fcbec::func_ov003_020fcd44(s32 a1) {
+void CCaptureIntrusionState::func_ov003_020fcd44(s32 a1) {
     mUnk_08 = 0;
     mUnk_0c = a1;
 }

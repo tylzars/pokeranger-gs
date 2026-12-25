@@ -129,7 +129,7 @@ static inline BOOL func_ov002_021100d8_inline(const UnkStruct_021100d8B &a, cons
     return FALSE;
 }
 
-static inline BOOL func_ov002_021100d8_inline5(UnkStruct_020103f4 *a, s32 x, s32 y, s32 w, s32 h) {
+static inline BOOL func_ov002_021100d8_inline5(CActor *a, s32 x, s32 y, s32 w, s32 h) {
     UnkStruct_021100d8B b;
     b.mUnk_00 = x - w / 2;
     b.mUnk_04 = y - h / 2;
@@ -170,7 +170,7 @@ static inline BOOL func_ov002_021100d8_inline4(s32 a) {
 }
 
 // non-matching: regs, order: 25 words differ (first +0x78)
-void UnkStruct_0210cd90::func_ov002_021100d8(s32 a1) {
+void CCommuContext::func_ov002_021100d8(s32 a1) {
     UnkStruct_021100d8 *h;
     UnkStruct_020422a4 *b = (UnkStruct_020422a4 *) data_020b99f8;
     Unk02012f04B *j = (Unk02012f04B *) mUnk_237c;
@@ -240,7 +240,7 @@ void UnkStruct_0210cd90::func_ov002_021100d8(s32 a1) {
     mUnk_23a8 = 0;
 }
 
-void UnkStruct_0210cd90::func_v35(s32 a1) {}
+void CCommuContext::func_v35(s32 a1) {}
 
 struct Unkov002_021100d8Z {
     /* 00 */ s32 pad_00[11];
@@ -406,7 +406,7 @@ s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     return 1;
 }
 
-struct Unk020d6408G *UnkStruct_0210cd90::func_v31() {
+struct Unk020d6408G *CCommuContext::func_v31() {
     return (struct Unk020d6408G *) (((s32) this) + 0x23b0);
 }
 
@@ -562,14 +562,14 @@ u16 UnkStruct_0212511c::func_v0(u16 a1) {
     return a1 & 0xf0;
 }
 
-u16 UnkStruct_0212511c::func_v1(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 UnkStruct_0212511c::func_v1(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-s32 UnkStruct_0212511c::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 UnkStruct_0212511c::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-s32 UnkStruct_0212511c::func_v3(UnkStruct_020d3fe4 *a1) {
+s32 UnkStruct_0212511c::func_v3(CFieldContext *a1) {
     return 0;
 }

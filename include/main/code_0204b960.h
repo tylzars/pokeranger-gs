@@ -113,10 +113,10 @@ struct Unk0204c264A {
     /* 304 */ s32 mUnk_304;
 };
 
-class UnkStruct_0204bf6c {
+class CCommuFieldUpper {
 public:
-    UnkStruct_0204bf6c();
-    virtual ~UnkStruct_0204bf6c();
+    CCommuFieldUpper();
+    virtual ~CCommuFieldUpper();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();

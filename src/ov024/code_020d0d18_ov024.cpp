@@ -85,7 +85,7 @@ s32 func_ov024_020d0eb8(UnkStruct_ov024_020d00c0 *a0) {
     s32 v6;
     s32 v2 = 0xc000;
     for (s32 i = 0; i <= 1; i++) {
-        UnkStruct_020103f4 *v3 = a0->func_02012dd0(i);
+        CActor *v3 = a0->func_02012dd0(i);
         u16 v5 = v2 + a0->mUnk_5c;
         v6 = MUL_FIXED12_ROUNDED(data_0209cb44[(v5 >> 4) * 2], 0x2c000);
         s32 v4 = 0x1000;

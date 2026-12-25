@@ -18,7 +18,7 @@ static inline BOOL func_ov027_020dec64_inline() {
     return data_020aa19c.func_02001d9c()->mUnk_0c || data_020aa0f4.func_0200148c()->func_ov016_020d0b0c_inline(1);
 }
 
-void UnkStruct_020dae58::func_v24() {
+void CRangerNetScene::func_v24() {
     mUnk_23f4->func_ov027_020e2bf8();
     if (mUnk_23d0.mUnk_04 != 0) {
         u32 f;

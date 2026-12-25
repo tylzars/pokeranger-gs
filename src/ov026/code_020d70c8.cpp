@@ -14,7 +14,7 @@
 #include "main/code_0205dd9c.h"
 #include "main/code_0205ea50.h"
 
-void Unkov026_020d67a0::func_ov026_020d70c8(s32 a1, s32 a2) {
+void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
     mUnk_04->func_02016878(1, 2, 0);
     mUnk_04->func_02016878(1, 3, 0);
     mUnk_04->func_02016878(1, 7, 0);

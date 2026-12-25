@@ -21,11 +21,11 @@ struct Unk0200d140C;
 struct Unk0200d3f4;
 struct Unk0200d52c;
 struct Unk0200d540;
-class UnkStruct_0200d254;
-class UnkStruct_0200d358;
-class UnkStruct_0200d41c;
-class UnkStruct_0200d49c;
-class UnkStruct_0200d554;
+class CNCGRFile;
+class CNCLRFile;
+class CNCERFile;
+class CNSCRFile;
+class CNANRFile;
 struct Unkov003_020e7e10Z;
 
 struct Unk0200ce64 {
@@ -182,8 +182,9 @@ extern char data_020a2710[];
 extern struct Unk0200d07c data_020ab48c;
 extern void *data_020ab4b8;
 extern OSThread data_020ab4c8;
-extern UnkStruct_0200d5ec data_020ab588;
-extern s32 data_020b6160[];
+extern CGameSystem data_020ab588;
+class UnkStruct_02021694;
+extern UnkStruct_02021694 data_020b6160;
 struct Unk020b61d4 {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
     /* 04 */ u8 pad_04[0x24];
@@ -208,16 +209,16 @@ void func_0200d140(struct Unk0200d140 *a0, struct Unk0200d140B *a1, struct Unk02
 s32 func_0200d16c(struct Unk0200d140 *a0, struct Unk0200d140B *a1, s32 a2);
 void func_0200d1d4(struct Unk0200d080 *a0, u16 a1);
 void func_0200d208(struct Unk0200d208 *a0);
-UnkStruct_0200d254 *func_0200d254(UnkStruct_0200d254 *a0);
+CNCGRFile *func_0200d254(CNCGRFile *a0);
 void *func_0200d27c(void *a0);
 s32 func_0200d2e4(struct Unk0200ac1c *a0);
 s32 func_0200d2f8(struct Unk0200ac1c *a0);
 void func_0200d30c(struct Unk0200d30c *a0);
-UnkStruct_0200d358 *func_0200d358(UnkStruct_0200d358 *a0);
+CNCLRFile *func_0200d358(CNCLRFile *a0);
 void *func_0200d380(void *a0);
 s32 func_0200d3f4(struct Unk0200d3f4 *a0);
 s32 func_0200d408(struct Unk0200d3f4 *a0);
-UnkStruct_0200d49c *func_0200d49c(UnkStruct_0200d49c *a0);
+CNSCRFile *func_0200d49c(CNSCRFile *a0);
 void **func_0200d4c4(void **a0);
 u16 *func_0200d52c(struct Unk0200d52c *a0);
 s32 func_0200d540(struct Unk0200d540 *a0);

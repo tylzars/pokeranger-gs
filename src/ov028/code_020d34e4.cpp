@@ -891,7 +891,7 @@ void func_ov028_020d3eac(struct Unk020c15a8_10 *a0, s32 a1) {
 }
 
 s32 UnkStruct_ov028_020d45bc::func_v21() {
-    UnkStruct_020103f4::func_v21();
+    CActor::func_v21();
 }
 
 struct Unkov028_020d40c8 {

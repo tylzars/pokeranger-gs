@@ -2,15 +2,15 @@
 #include "main/code_02041f14.h"
 #include "main/code_02043bdc.h"
 
-s32 UnkStruct_02042108::func_v32(s32 a1) {
+s32 CCommuDataManager::func_v32(s32 a1) {
     return 0;
 }
 
-s32 UnkStruct_02042108::func_v31(s32 a1) {
+s32 CCommuDataManager::func_v31(s32 a1) {
     return 0;
 }
 
-s32 UnkStruct_02042108::func_v29() {
+s32 CCommuDataManager::func_v29() {
     return 0;
 }
 

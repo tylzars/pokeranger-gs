@@ -19,7 +19,7 @@
 #include "code_02079d64.h"
 #include "main/code_02022580.h"
 
-void func_ov026_020dc6d0(UnkStruct_020dc1ec *a0, s32 a1) {
+void func_ov026_020dc6d0(CMultiPlayQuestSelectMemberScene *a0, s32 a1) {
     if (a1 == a0->mUnk_241c) {
         return;
     }
@@ -78,7 +78,7 @@ static inline s32 func_ov026_020dcaec_inline(s32 a0) {
     return a0 <= 0;
 }
 
-void func_ov026_020dcaec(UnkStruct_020dc1ec *a0) {
+void func_ov026_020dcaec(CMultiPlayQuestSelectMemberScene *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -115,9 +115,9 @@ void func_ov026_020dcaec(UnkStruct_020dc1ec *a0) {
     func_02017d00((struct Unk02017c30Z *) &a0->mUnk_10, v1, v2);
 }
 
-UnkStruct_020dcc04::UnkStruct_020dcc04()
-    : UnkStruct_ov026_020d0264(1), mUnk_23c8(0xa), mUnk_23cc(0), mUnk_23d0(0), mUnk_2420(0), mUnk_2422(0), mUnk_2424(0),
-      mUnk_2428(0) {
+CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
+    : CMultiPlayTransmissionMenuScene(1), mUnk_23c8(0xa), mUnk_23cc(0), mUnk_23d0(0), mUnk_2420(0), mUnk_2422(0),
+      mUnk_2424(0), mUnk_2428(0) {
     mUnk_2488 = 0;
     mUnk_248c = 0;
     MI_CpuFill8(mUnk_2478, 0, 0x10);
@@ -135,7 +135,7 @@ UnkStruct_020dcc04::UnkStruct_020dcc04()
     mUnk_23fc[3] = -mUnk_23fc[0];
 }
 
-UnkStruct_020dcc04::~UnkStruct_020dcc04() {}
+CMultiPlayQuestStartScene::~CMultiPlayQuestStartScene() {}
 
 struct Unkov026_020dc6d0Z {
     /* 0000 */ s32 pad_00[4];
@@ -278,11 +278,11 @@ void func_ov026_020dcee8(struct Unkov026_020dcee8 *a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-void UnkStruct_020dcc04::func_v15() {
+void CMultiPlayQuestStartScene::func_v15() {
     GX_SetGraphicsMode(1, 0, 1);
 }
 
-void UnkStruct_020dcc04::func_v16() {
+void CMultiPlayQuestStartScene::func_v16() {
     func_02009dd0((s32 *) (&data_020aa7a0), 1);
     func_02009de4((s32 *) (&data_020aa7a0), 0x60);
     GX_SetBankForBG(2);
@@ -291,6 +291,6 @@ void UnkStruct_020dcc04::func_v16() {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
 }
 
-void UnkStruct_020dcc04::func_v21() {
+void CMultiPlayQuestStartScene::func_v21() {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
 }

@@ -111,11 +111,11 @@ s32 UnkStruct_ov001_020d00c0::func_v13() {
     return 0;
 }
 
-s32 UnkStruct_ov002_020d1b98::func_v13() {
+s32 CFieldScene::func_v13() {
     return 1;
 }
 
-s32 UnkStruct_020d012c::func_v13() {
+s32 CCaptureScene::func_v13() {
     return 2;
 }
 
@@ -123,67 +123,67 @@ s32 func_0203e908(void) {
     return 3;
 }
 
-s32 UnkStruct_020fe4a4::func_v13() {
+s32 CCommuCaptureScene::func_v13() {
     return 4;
 }
 
-s32 UnkStruct_0210aac8::func_v13() {
+s32 CCommuField::func_v13() {
     return 5;
 }
 
-s32 UnkStruct_ov005_020d00c0::func_v13() {
+s32 CCommuAreaChangeScene::func_v13() {
     return 6;
 }
 
-s32 UnkStruct_ov007_020d00c0::func_v13() {
+s32 CSignScene::func_v13() {
     return 7;
 }
 
-s32 UnkStruct_ov008_020d00c0::func_v13() {
+s32 CBrowserScene::func_v13() {
     return 8;
 }
 
-s32 UnkStruct_ov009_020d00c0::func_v13() {
+s32 CDictionaryScene::func_v13() {
     return 9;
 }
 
-s32 UnkStruct_ov010_020d00c0::func_v13() {
+s32 CMapScene::func_v13() {
     return 0xa;
 }
 
-s32 UnkStruct_ov011_020d00c0::func_v13() {
+s32 CSubMap001Scene::func_v13() {
     return 0xb;
 }
 
-s32 UnkStruct_ov012_020d00c0::func_v13() {
+s32 CSubMap002Scene::func_v13() {
     return 0xc;
 }
 
-s32 UnkStruct_ov013_020d00c0::func_v13() {
+s32 CSubMap003Scene::func_v13() {
     return 0xd;
 }
 
-s32 UnkStruct_ov014_020d00c0::func_v13() {
+s32 CMissionScene::func_v13() {
     return 0xe;
 }
 
-s32 UnkStruct_ov015_020d00c0::func_v13() {
+s32 CQuestScene::func_v13() {
     return 0xf;
 }
 
-s32 UnkStruct_ov017_020d00c0::func_v13() {
+s32 CPlayerStatusScene::func_v13() {
     return 0x10;
 }
 
-s32 UnkStruct_ov018_020d00c0::func_v13() {
+s32 CStylerCustomScene::func_v13() {
     return 0x11;
 }
 
-s32 UnkStruct_ov019_020d00c0::func_v13() {
+s32 CSCustomTutoScene::func_v13() {
     return 0x12;
 }
 
-s32 UnkStruct_02116418::func_v13() {
+s32 CReleaseScene::func_v13() {
     return 0x13;
 }
 
@@ -191,23 +191,23 @@ s32 func_0203e990(void) {
     return 0x14;
 }
 
-s32 UnkStruct_020d1a8c::func_v13() {
+s32 CFieldMenuSuspendScene::func_v13() {
     return 0x15;
 }
 
-s32 UnkStruct_ov023_020d00c0::func_v13() {
+s32 CWaterScene::func_v13() {
     return 0x16;
 }
 
-s32 UnkStruct_020ffdb4::func_v13() {
+s32 CSkyScene::func_v13() {
     return 0x17;
 }
 
-s32 UnkStruct_021179f0::func_v13() {
+s32 CSkyGameScene::func_v13() {
     return 0x18;
 }
 
-s32 UnkStruct_ov025_020d00c0::func_v13() {
+s32 CDoubleScreenScene::func_v13() {
     return 0x19;
 }
 
@@ -227,39 +227,39 @@ s32 func_0203e9d8(void) {
     return 0x1d;
 }
 
-s32 UnkStruct_ov021_020d00c0::func_v13() {
+s32 CNameEntryUsScene::func_v13() {
     return 0x1e;
 }
 
-s32 UnkStruct_021185b8::func_v13() {
+s32 CStaffrollScene::func_v13() {
     return 0x1f;
 }
 
-s32 UnkStruct_020da474::func_v13() {
+s32 CMultiPlayDeokisisCheckScene::func_v13() {
     return 0x20;
 }
 
-s32 UnkStruct_020daadc::func_v13() {
+s32 CMultiPlayModeSelectScene::func_v13() {
     return 0x21;
 }
 
-s32 UnkStruct_ov026_020dbd2c::func_v13() {
+s32 CMultiPlayQuestSelectLeaderScene::func_v13() {
     return 0x22;
 }
 
-s32 UnkStruct_020dc1ec::func_v13() {
+s32 CMultiPlayQuestSelectMemberScene::func_v13() {
     return 0x23;
 }
 
-s32 UnkStruct_020d40f0::func_v13() {
+s32 CMultiPlayPartnerSelectScene::func_v13() {
     return 0x24;
 }
 
-s32 UnkStruct_ov028_020d1b98::func_v13() {
+s32 CDemoScene::func_v13() {
     return 0x25;
 }
 
-s32 UnkStruct_020d7e0c::func_v13() {
+s32 CMultiPlayLevelUpScene::func_v13() {
     return 0x26;
 }
 
@@ -267,31 +267,31 @@ s32 UnkStruct_020e0d54::func_v13() {
     return 0x27;
 }
 
-s32 UnkStruct_020e35ac::func_v13() {
+s32 CMultiPlayTradeScene::func_v13() {
     return 0x28;
 }
 
-s32 UnkStruct_ov022_020d00c0::func_v13() {
+s32 CBossProduceScene::func_v13() {
     return 0x29;
 }
 
-s32 UnkStruct_020d23ec::func_v13() {
+s32 CMultiPlayQuestDictionaryScene::func_v13() {
     return 0x2a;
 }
 
-s32 UnkStruct_020dae58::func_v13() {
+s32 CRangerNetScene::func_v13() {
     return 0x2b;
 }
 
-s32 UnkStruct_020dc7a4::func_v13() {
+s32 CGameTitleScene::func_v13() {
     return 0x2c;
 }
 
-s32 UnkStruct_02113b00::func_v13() {
+s32 CCommuWaitingRoom::func_v13() {
     return 0x2d;
 }
 
-s32 UnkStruct_020dcc04::func_v13() {
+s32 CMultiPlayQuestStartScene::func_v13() {
     return 0x2e;
 }
 
@@ -303,11 +303,11 @@ s32 UnkStruct_ov029_020d1098::func_v13() {
     return 0x30;
 }
 
-s32 UnkStruct_ov030_020d00c0::func_v13() {
+s32 CSignMemoScene::func_v13() {
     return 0x31;
 }
 
-s32 UnkStruct_020d53b0::func_v13() {
+s32 CSignListScene::func_v13() {
     return 0x32;
 }
 
@@ -315,7 +315,7 @@ s32 UnkStruct_ov031_020d0610::func_v13() {
     return 0x33;
 }
 
-s32 UnkStruct_020d5468::func_v13() {
+s32 CSignRegisterScene::func_v13() {
     return 0x34;
 }
 
@@ -331,7 +331,7 @@ s32 UnkStruct_ov032_020d15b4::func_v13() {
     return 0x37;
 }
 
-s32 UnkStruct_ov006_020d00c0::func_v13() {
+s32 CCommuErrorMessageScene::func_v13() {
     return 0x38;
 }
 
@@ -428,7 +428,7 @@ void func_0203ed2c(struct Unk0200cef8 *a0) {
     func_0200ce9c(&data_020ab4a0, a0);
 }
 
-s32 UnkStruct_020d4eb4::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CFieldCaptureLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     u32 v1;
 
     *(volatile s32 *) 0x4000450 = 0;

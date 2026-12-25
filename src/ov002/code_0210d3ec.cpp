@@ -17,7 +17,7 @@ static inline u8 func_ov002_0210d3ec_inline(u8 a) {
     return data_020b874c.mUnk_12c[a].mUnk_0a;
 }
 
-void UnkStruct_0210cd90::func_v2(struct Unk020d6408G *a) {
+void CCommuContext::func_v2(struct Unk020d6408G *a) {
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);
     UnkStruct_020422a4 *b = data_020b99f8;
     mUnk_128 = NULL;
@@ -39,7 +39,7 @@ void UnkStruct_0210cd90::func_v2(struct Unk020d6408G *a) {
     mUnk_569c = new UnkStruct_0204ba58;
     struct Unk020d4140B v1 = data_ov002_0211fb94;
     func_ov002_020dad98((struct Unkov002_020dad98 *) &data_ov002_021260f0, 1);
-    mUnk_2184 = new UnkStruct_021137c0;
+    mUnk_2184 = new CCommuFieldPlayerGauge;
     mUnk_2184->func_02058300(2, &data_ov002_021260f0, 1);
     mUnk_2184->func_020586c8();
     mUnk_2184->func_0205a400(0x1400);
@@ -68,11 +68,11 @@ void UnkStruct_0210cd90::func_v2(struct Unk020d6408G *a) {
     data_ov002_0212c838.func_v3(4);
     mUnk_237c->func_v3(9);
     s32 v4 = a->mUnk_80;
-    struct UnkStruct_0200e470 *v5 = &mUnk_1dfc;
+    struct CActorDataManage *v5 = &mUnk_1dfc;
     struct Unk02010668 *v6 = func_0200e724((struct Unk0200e724Z *) v5, 0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
     struct Unk02010668 *v7 = func_0200e724((struct Unk0200e724Z *) v5, 0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
     struct Unk02010668 *v8 = func_0200e724((struct Unk0200e724Z *) v5, 0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
-    struct UnkStruct_0200e470 *v9 = &mUnk_1e6c;
+    struct CActorDataManage *v9 = &mUnk_1e6c;
     *v5 = *v9;
     s32 *v10 = &data_020b974c.mUnk_178;
     u8 *v11 = &data_020b974c.mUnk_198;
@@ -139,7 +139,7 @@ void UnkStruct_0210cd90::func_v2(struct Unk020d6408G *a) {
     if (mUnk_2434 != NULL) {
         s32 v13 = ((struct Unk020aa0c8 *) &data_020aa0c8)->mUnk_1c;
         func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
-        UnkStruct_020f63c8 *p = func_v11(-1);
+        CFieldActor *p = func_v11(-1);
         mUnk_2434->func_0204c1c8();
         mUnk_2434->func_0204c244();
         mUnk_2434->func_0204c16c(p->func_v11()->mUnk_00 >> 12, p->func_v11()->mUnk_04 >> 12);

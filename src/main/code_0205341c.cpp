@@ -15,7 +15,7 @@
 #include "main/code_0204e55c.h"
 #include "unk_virtuals.h"
 
-void func_0205341c(UnkStruct_02052d68 *a0, struct Unk02053650 *a1, s32 a2) {
+void func_0205341c(CPokemonSkill *a0, struct Unk02053650 *a1, s32 a2) {
     s32 v1;
     s32 v3;
     s32 v4;

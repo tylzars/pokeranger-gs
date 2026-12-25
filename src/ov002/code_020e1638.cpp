@@ -11,7 +11,7 @@
 #include "ov002/code_02105590.h"
 #include "ov002/code_020da1d0.h"
 
-void UnkStruct_02121128::func_v4(UnkStruct_020d3fe4 *a1) {
+void UnkStruct_02121128::func_v4(CFieldContext *a1) {
     *(s32 *) ((u8 *) a1->func_v11(-1) + 0x7f8) = 0x1ccc;
     struct Unkov002_020e1638Y *v1 = (struct Unkov002_020e1638Y *) a1->func_v11(-1);
     v1->mUnk_7f8 = v1->mUnk_7fc;

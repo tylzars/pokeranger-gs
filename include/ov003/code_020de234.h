@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unkov003_020de158;
-class UnkStruct_020dcb58;
+class CCapturePlayer;
 struct Unkov003_020dd790;
 struct Unkov003_020e0a44;
 

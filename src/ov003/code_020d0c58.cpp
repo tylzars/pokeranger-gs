@@ -48,7 +48,7 @@ static inline void func_ov003_020d0c58_inline3(u8 a, u8 *b) {
     }
 }
 
-static inline void func_ov003_020d0c58_inline4(UnkStruct_020d08f0 *a, s32 e, s32 k, s32 l, s32 i, s32 j,
+static inline void func_ov003_020d0c58_inline4(CCaptureCommandManage *a, s32 e, s32 k, s32 l, s32 i, s32 j,
                                                struct Unkov003_020d0c58 *g, struct Unkov003_020d0c58 *h) {
     if (g->mUnk_160 == 0 && h->mUnk_160 == 0) {
         if (g->mUnk_178 != 0 && h->mUnk_178 != 0 && k == g->mUnk_1c && l == h->mUnk_1c) {
@@ -68,7 +68,7 @@ static inline void func_ov003_020d0c58_inline4(UnkStruct_020d08f0 *a, s32 e, s32
 }
 
 // non-matching: regs, sched: mUnk_07 & 7 kept in the register mUnk_07 was read to vs put in a new one
-void UnkStruct_020d08f0::func_ov003_020d0c58() {
+void CCaptureCommandManage::func_ov003_020d0c58() {
     u8 b[2];
     if (mUnk_dc->mUnk_10 != 1) {
         return;
@@ -866,7 +866,7 @@ void func_ov003_020d14ec(struct Unkov003_0211df3c_4 *a0, s32 a1) {
     }
 }
 
-void UnkStruct_020d08f0::func_v3(void *a1, s32 a2) {
+void CCaptureCommandManage::func_v3(void *a1, s32 a2) {
     u32 v1;
 
     v1 = *(u8 *) ((u8 *) a1 + 1);
@@ -908,7 +908,7 @@ s32 func_ov003_020d1644(void) {
     return func_ov003_020e4d80((struct Unkov003_020e4d80Z **) data_ov003_0211e558);
 }
 
-s32 UnkStruct_020dcc70::func_v2() {
+s32 CCapturePlayerData::func_v2() {
     return mUnk_09;
 }
 

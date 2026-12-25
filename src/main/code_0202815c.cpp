@@ -198,7 +198,7 @@ s32 func_0202815c(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3) {
         }
     }
     b.mUnk_64 = a1;
-    UnkStruct_02036bb8 *d = new UnkStruct_02036bb8();
+    CEnvEffMassEmitter *d = new CEnvEffMassEmitter();
     d->func_v6();
     d->func_v7((struct Unk02033348B *) &b);
     d->mUnk_04 = c != 0       ? c->mUnk_1a
@@ -432,13 +432,13 @@ void func_020289b8(struct Unk020232c8 *a0, s32 a1) {
     s32 y;
     s32 x;
     struct Unk020289b8 *q;
-    UnkStruct_020103f4 *p;
+    CActor *p;
     s32 m;
     s32 i;
     struct Unk020031ac v __attribute__((aligned(4)));
 
     q = &a0->mUnk_98.mUnk_400;
-    p = (UnkStruct_020103f4 *) q->mUnk_10;
+    p = (CActor *) q->mUnk_10;
     v.mUnk_00 = 0;
     v.mUnk_04 = 0;
     if (a1 > 3) {
@@ -731,7 +731,7 @@ s32 func_02028af4(UnkStruct_020287f4 *a0, s32 a1, s32 a2) {
     return v2;
 }
 
-s32 UnkStruct_0202902c::func_v25() {}
+s32 CEnvEffectBase::func_v25() {}
 
 void func_02028b70(UnkStruct_020287f4 *a0, s32 a1, s32 a2, s32 a3, struct Unkov003_0210a16c *a4, s32 a5) {
     s32 v2;

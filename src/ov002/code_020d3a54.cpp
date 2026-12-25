@@ -148,7 +148,7 @@ s32 UnkStruct_021209c0::func_v0(s32 a1, s32 a2) {
     return 1;
 }
 
-s32 UnkStruct_021209c0::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 UnkStruct_021209c0::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
@@ -184,7 +184,7 @@ void func_ov002_020d3c10(struct Unkov002_020d3c10 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_a8 = 1;
 }
 
-s32 UnkStruct_021209c0::func_v3(UnkStruct_020d3fe4 *a1) {
+s32 UnkStruct_021209c0::func_v3(CFieldContext *a1) {
     mUnk_a8 = 0;
     func_ov002_020dabcc((s32(****)(...)) & a1->mUnk_1df8, 3, this);
     return 1;
@@ -372,9 +372,9 @@ void func_ov002_020d3f64(struct Unkov002_020d3f64Y_2 *a0) {
     a0->mUnk_a8 = 0;
 }
 
-void UnkStruct_02120e2c::func_v5(UnkStruct_020d3fe4 *a1) {}
+void IFieldTouchInputListener::func_v5(CFieldContext *a1) {}
 
-void UnkStruct_02120e2c::func_v4(UnkStruct_020d3fe4 *a1) {}
+void IFieldTouchInputListener::func_v4(CFieldContext *a1) {}
 
 void func_ov002_020d3f9c(s32 a0) {
     *(s32 *) ((u8 *) &data_ov002_021260e0) = a0;

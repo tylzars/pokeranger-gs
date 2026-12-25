@@ -24,8 +24,8 @@ struct Unk02063a0cB;
 struct Unk02065940;
 struct Unk02009370;
 class UnkStruct_020b617c;
-class UnkStruct_02052d68;
-class UnkStruct_02062ee0;
+class CPokemonSkill;
+class CTutorialManage;
 struct Unkov002_020ea6c4;
 struct Unkov002_02117438;
 struct Unkov002_0211e80cB;
@@ -343,9 +343,9 @@ struct UnkStruct_02062f84 {
     /* 7c */ s32 mUnk_7c;
 };
 
-class UnkStruct_02062ee0 : public UnkStruct_02012764 {
+class CTutorialManage : public CActorManage {
 public:
-    UnkStruct_02062ee0();
+    CTutorialManage();
     void func_02063264();
     void func_02063360();
     void func_020633b4();
@@ -362,7 +362,7 @@ public:
     void func_02064c68();
     void func_02064c80();
     s32 func_ov002_0211d654();
-    virtual ~UnkStruct_02062ee0();
+    virtual ~CTutorialManage();
     virtual void func_02012fe4();
     virtual s32 func_02012868();
     virtual void func_v6(s32 a1);
@@ -380,7 +380,7 @@ public:
     /* 434 */ s32 mUnk_434[8];
     /* 454 */ s32 mUnk_454;
     /* 458 */ struct Unk02009370 *mUnk_458;
-    /* 45c */ UnkStruct_02021698 mUnk_45c;
+    /* 45c */ CScriptData mUnk_45c;
     /* 474 */ u8 mUnk_474[0x24];
     /* 498 */ u8 mUnk_498[0x200];
     /* 698 */ s32 mUnk_698;
@@ -389,12 +389,12 @@ public:
     /* 6bc */ s32 mUnk_6bc;
 };
 
-class UnkStruct_02063a30 : public UnkStruct_020103f4, public Unk0200b300 {
+class CTutorialObject : public CActor, public CG2DCell {
 public:
     void func_02063f00();
     void func_02064154();
     void func_02064308();
-    UnkStruct_02063a30();
+    CTutorialObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);
@@ -410,9 +410,9 @@ public:
     /* 298 */ u8 pad_298[0x20];
 };
 
-class UnkStruct_020a9440 : public UnkStruct_02063a30 {
+class CTouchEmulation : public CTutorialObject {
 public:
-    UnkStruct_020a9440();
+    CTouchEmulation();
     virtual void func_v2(s32 a1);
 };
 
@@ -444,9 +444,9 @@ struct Unkov003_020f1a0c {
 s32 func_02062d28(struct Unk02062904 *a0, void **a1);
 s32 func_020631c4(struct Unk02063180 *a0);
 void func_02063264(s32 a0);
-void func_020634f4(UnkStruct_02062ee0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_020634f4(CTutorialManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 s32 func_02063570(s32 a0, s32 a1);
 void func_02063814(struct Unk02063814Z *a0, s32 a1);
-s32 func_02063894(UnkStruct_02062ee0 *a0, u8 *a1);
+s32 func_02063894(CTutorialManage *a0, u8 *a1);
 void func_0206394c(s32 a0, s8 *a1);
 void *func_020639a4(void *a0, s32 a1);

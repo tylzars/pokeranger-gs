@@ -15,7 +15,7 @@
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
-class UnkStruct_ov002_02120ab0 : public UnkStruct_020d3fe4 {
+class UnkStruct_ov002_02120ab0 : public CFieldContext {
 public:
     UnkStruct_ov002_02120ab0() {}
     virtual ~UnkStruct_ov002_02120ab0();
@@ -44,7 +44,7 @@ public:
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x8];
     /* 10 */ void *mUnk_10;
-    /* 14 */ UnkStruct_020d3fe4 *mUnk_14;
+    /* 14 */ CFieldContext *mUnk_14;
 };
 
 extern char data_ov002_02120898[];

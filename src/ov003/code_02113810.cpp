@@ -50,7 +50,7 @@ void func_ov003_02113810(s32 a0) {
     }
 }
 
-UnkStruct_02113920::UnkStruct_02113920() {}
+CSkyUpperEventFlight::CSkyUpperEventFlight() {}
 
 // non-matching: size 0x140 vs 0x13c, 26 words apart
 struct Unk02113940Pos {
@@ -86,7 +86,7 @@ s32 func_ov003_02113940(s32 a0) {
             ((s32(*)(...)) func_ov003_02113450)(a0, 0x2524);
             *(s32 *) (a0 + 0x630) = 1;
         case 1:
-            if (((UnkStruct_0211d728 *) a0)->func_ov003_02113568() == 0) {
+            if (((CSkyUpperFreeFlight *) a0)->func_ov003_02113568() == 0) {
                 break;
             }
             func_ov003_02113688(a0);
@@ -129,15 +129,15 @@ s32 func_ov003_02113a7c(s32 a0) {
     return 0;
 }
 
-UnkStruct_02113920::~UnkStruct_02113920() {}
+CSkyUpperEventFlight::~CSkyUpperEventFlight() {}
 
-UnkStruct_02113aec::UnkStruct_02113aec() {
+CSkyUpperFreeMap::CSkyUpperFreeMap() {
     mUnk_64 = data_ov003_02123148->mUnk_2330;
 }
 
-UnkStruct_02113aec::~UnkStruct_02113aec() {}
+CSkyUpperFreeMap::~CSkyUpperFreeMap() {}
 
-void UnkStruct_02113aec::func_v3() {
+void CSkyUpperFreeMap::func_v3() {
     GXS_SetGraphicsMode(0);
     func_02073f6c(0x100);
     GX_SetBankForSubBG(0x80);
@@ -150,7 +150,7 @@ void UnkStruct_02113aec::func_v3() {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
 }
 
-void UnkStruct_02113aec::func_v4() {
+void CSkyUpperFreeMap::func_v4() {
     (*(s32 *) ((u8 *) this + 0x60)) = 0;
 }
 
@@ -190,19 +190,19 @@ s32 func_ov003_02113c1c(struct Unkov003_02113c1c *a0) {
     return 0;
 }
 
-void UnkStruct_02113aec::func_v2() {}
+void CSkyUpperFreeMap::func_v2() {}
 
-void UnkStruct_02113aec::func_v6() {}
+void CSkyUpperFreeMap::func_v6() {}
 
-s32 UnkStruct_02113aec::func_v7() {
+s32 CSkyUpperFreeMap::func_v7() {
     return 0;
 }
 
-void UnkStruct_02113aec::func_v8() {}
+void CSkyUpperFreeMap::func_v8() {}
 
-void UnkStruct_02113aec::func_v9() {}
+void CSkyUpperFreeMap::func_v9() {}
 
-void UnkStruct_02113aec::func_v10() {}
+void CSkyUpperFreeMap::func_v10() {}
 
 s32 func_ov003_02113ce4(struct Unkov003_02113c1c *a0) {
     s32 v1;
@@ -275,7 +275,7 @@ void func_ov003_02113f74(s32 a0) {
 }
 
 void func_ov003_02113f84(struct Unkov003_02113f94 *a0, struct Unkov003_0211e4dc *a1) {
-    ((UnkStruct_021159bc *) &a0->mUnk_1d4)->func_ov003_02115c60((struct Unk0200e61cY *) a1);
+    ((CSkyObjMessage *) &a0->mUnk_1d4)->func_ov003_02115c60((struct Unk0200e61cY *) a1);
 }
 
 static inline BOOL func_ov003_02113f94_inline(struct Unkov003_02113f94 *a0) {
@@ -284,13 +284,13 @@ static inline BOOL func_ov003_02113f94_inline(struct Unkov003_02113f94 *a0) {
 
 void func_ov003_02113f94(struct Unkov003_02113f94 *a0, s32 a1) {
     u8 *b = (u8 *) &data_ov003_02123148->mUnk_128c;
-    Unk020031ac p = *((UnkStruct_020103f4 *) &a0->mUnk_1d4)->func_v11();
+    Unk020031ac p = *((CActor *) &a0->mUnk_1d4)->func_v11();
 
     if (!func_ov003_02113f94_inline(a0)) {
         *(s32 *) (b + 0xcdc) = -1;
         *(s32 *) (b + 0xcd0) &= ~0x800;
         p.mUnk_04 = -0x12000;
-        ((UnkStruct_020103f4 *) &a0->mUnk_1d4)->func_v12(&p, 0x1000);
+        ((CActor *) &a0->mUnk_1d4)->func_v12(&p, 0x1000);
         a0->mUnk_424 = -1;
     } else {
         s32 c = a0->mUnk_428;
@@ -300,9 +300,9 @@ void func_ov003_02113f94(struct Unkov003_02113f94 *a0, s32 a1) {
             *(s32 *) (b + 0xcd0) |= 0x800;
         }
         p.mUnk_04 = 0;
-        ((UnkStruct_020103f4 *) &a0->mUnk_1d4)->func_v12(&p, 0x1000);
+        ((CActor *) &a0->mUnk_1d4)->func_v12(&p, 0x1000);
     }
-    ((UnkStruct_020103f4 *) &a0->mUnk_1d4)->func_v2(a1);
+    ((CActor *) &a0->mUnk_1d4)->func_v2(a1);
     a0->mUnk_420 &= ~3;
 }
 

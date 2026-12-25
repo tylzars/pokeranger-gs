@@ -248,7 +248,7 @@ void func_02013ea8(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_1c = 0x4000;
 }
 
-UnkStruct_0201461c::UnkStruct_0201461c() {
+CLargeBmpMapBase::CLargeBmpMapBase() {
     mUnk_1140 = 0;
     mUnk_1144 = 0;
     mUnk_10f8 = 0;
@@ -267,7 +267,7 @@ UnkStruct_0201461c::UnkStruct_0201461c() {
     mUnk_1174 = 0;
 }
 
-UnkStruct_0201461c::~UnkStruct_0201461c() {
+CLargeBmpMapBase::~CLargeBmpMapBase() {
     func_02014748((struct Unk02013fc4_2 *) this);
 }
 
@@ -538,7 +538,7 @@ void func_020142d0(struct Unk020141a8Y *a0, struct Unk0201461cZ *a1, s32 a2) {
     a0->mUnk_1130 = 0;
 }
 
-void UnkStruct_0201461c::func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void CLargeBmpMapBase::func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v3;
     s32 v4;
     s32 v5;

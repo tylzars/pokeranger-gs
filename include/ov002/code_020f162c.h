@@ -22,10 +22,10 @@ struct Unkov002_020f19b0Z;
 struct Unkov002_020f1ec4Z;
 struct Unkov002_020f1f48Z;
 
-class UnkStruct_020f18ac : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectPokeSwitch : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_020f18ac();
-    virtual ~UnkStruct_020f18ac();
+    CFieldTargetObjectPokeSwitch();
+    virtual ~CFieldTargetObjectPokeSwitch();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v33(s32 a1);

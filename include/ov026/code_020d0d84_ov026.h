@@ -9,7 +9,7 @@ struct Unkov026_020d14a8_2;
 struct Unk01ff8050B;
 struct Unk02016c84Y;
 struct Unkov026_020d0498Z;
-class UnkStruct_ov026_020d0448;
+class CDoubleDigitCounter;
 struct Unkov026_020d0840Z;
 struct Unkov026_020d0d84Z;
 struct Unkov026_020d0840;
@@ -19,14 +19,14 @@ struct Unkov026_020d1728Z;
 struct Unkov026_020d1884;
 struct Unkov026_020d1cd4Z;
 
-class UnkStruct_020d0f08 : public UnkStruct_ov026_020d0448 {
+class CAnimatedDoubleDigitCounter : public CDoubleDigitCounter {
 public:
     void func_ov026_020d0fac();
     s32 func_ov026_020d1014();
     void func_ov026_020d101c();
     void func_ov026_020d1040();
-    UnkStruct_020d0f08(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-    virtual ~UnkStruct_020d0f08();
+    CAnimatedDoubleDigitCounter(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    virtual ~CAnimatedDoubleDigitCounter();
 
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -34,14 +34,14 @@ public:
     /* 24 */ s32 mUnk_24;
 };
 
-class UnkStruct_020d105c : public UnkStruct_020d099c {
+class CAnimatedQuadrupleDigitCounter : public CQuadrupleDigitCounter {
 public:
     void func_ov026_020d1110();
     s32 func_ov026_020d1178();
     void func_ov026_020d1180();
     void func_ov026_020d11a4();
-    UnkStruct_020d105c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-    virtual ~UnkStruct_020d105c();
+    CAnimatedQuadrupleDigitCounter(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+    virtual ~CAnimatedQuadrupleDigitCounter();
 
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -49,10 +49,10 @@ public:
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_020d11c0 {
+class CAnimatedTimeCounter {
 public:
-    UnkStruct_020d11c0(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
-    virtual ~UnkStruct_020d11c0();
+    CAnimatedTimeCounter(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
+    virtual ~CAnimatedTimeCounter();
     void func_ov026_020d133c();
     s32 func_ov026_020d1418();
     void func_ov026_020d1420();
@@ -64,7 +64,7 @@ public:
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ UnkStruct_ov026_020d0448 *mUnk_14[2];
+    /* 14 */ CDoubleDigitCounter *mUnk_14[2];
 };
 
 class UnkStruct_020d14a8 {
@@ -99,13 +99,13 @@ struct Unkov026_020d0d84Z {
 struct Unkov026_020d0e24Z {
     /* 0 */ s32 pad_00[1];
     /* 4 */ struct Unkov026_020d0840 *mUnk_04;
-    /* 8 */ UnkStruct_ov026_020d0448 *mUnk_08;
+    /* 8 */ CDoubleDigitCounter *mUnk_08;
 };
 
 struct Unkov026_020d0ee4Z {
     /* 0 */ s32 pad_00[1];
     /* 4 */ struct Unkov026_020d0840 *mUnk_04;
-    /* 8 */ UnkStruct_ov026_020d0448 *mUnk_08;
+    /* 8 */ CDoubleDigitCounter *mUnk_08;
 };
 
 struct Unkov026_020d1728Z {
@@ -136,7 +136,7 @@ struct Unkov026_020d1884 {
 };
 
 struct Unkov026_020d1cd4Z {
-    /* 00 */ class UnkStruct_02061d18 *mUnk_00;
+    /* 00 */ class CMultiPlayMenuScene *mUnk_00;
     /* 04 */ struct Unk02016c84Y *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

@@ -18,7 +18,7 @@ struct Unk02064434Z;
 struct Unk02064684X;
 struct Unk02064684Y;
 struct Unk02064684Z;
-class UnkStruct_02062ee0;
+class CTutorialManage;
 
 struct Unk020642e0Z {
     /* 000 */ s32 pad_00[79];
@@ -55,7 +55,7 @@ struct Unk02064684Z {
     /* 8 */ s32 mUnk_08;
 };
 
-extern UnkStruct_02062ee0 data_020c15a8;
+extern CTutorialManage data_020c15a8;
 
 void func_02063f00(struct Unk02063f00Z *a0);
 void func_02064068(struct Unk02064068 *a0, struct Unk02064068B *a1, s32 a2, s32 a3);

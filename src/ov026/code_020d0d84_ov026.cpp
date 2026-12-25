@@ -12,13 +12,13 @@
 
 void func_ov026_020d0d84(struct Unkov026_020d0d84Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                          s32 a8) {
-    UnkStruct_020d0754 *v1;
-    UnkStruct_ov026_020d0448 *v2;
+    CTripleDigitCounter *v1;
+    CDoubleDigitCounter *v2;
 
-    v1 = new UnkStruct_020d0754();
+    v1 = new CTripleDigitCounter();
     a0->mUnk_04 = (struct Unkov026_020d0840Z *) v1;
     func_ov026_020d0840(a0->mUnk_04, a1, a2, a3, a4, a5, a8);
-    v2 = new UnkStruct_ov026_020d0448();
+    v2 = new CDoubleDigitCounter();
     a0->mUnk_08 = (struct Unkov026_020d0498Z *) v2;
     func_ov026_020d0498(a0->mUnk_08, a1, a2, a6, a7, a8);
 }
@@ -52,7 +52,7 @@ void func_ov026_020d0ee4(struct Unkov026_020d0ee4Z *a0, s32 a1) {
     a0->mUnk_08->func_ov026_020d070c(a1);
 }
 
-UnkStruct_020d0f08::UnkStruct_020d0f08(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+CAnimatedDoubleDigitCounter::CAnimatedDoubleDigitCounter(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     mUnk_18 = a6;
     mUnk_1c = 0;
     mUnk_20 = a7;
@@ -60,9 +60,9 @@ UnkStruct_020d0f08::UnkStruct_020d0f08(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     func_ov026_020d0498((struct Unkov026_020d0498Z *) this, a1, a2, a3, a4, a5);
 }
 
-UnkStruct_020d0f08::~UnkStruct_020d0f08() {}
+CAnimatedDoubleDigitCounter::~CAnimatedDoubleDigitCounter() {}
 
-void UnkStruct_020d0f08::func_ov026_020d0fac() {
+void CAnimatedDoubleDigitCounter::func_ov026_020d0fac() {
     s32 v1;
     s32 v2;
 
@@ -80,17 +80,17 @@ void UnkStruct_020d0f08::func_ov026_020d0fac() {
     mUnk_1c = mUnk_1c + 1;
 }
 
-s32 UnkStruct_020d0f08::func_ov026_020d1014() {
+s32 CAnimatedDoubleDigitCounter::func_ov026_020d1014() {
     return mUnk_24;
 }
 
-void UnkStruct_020d0f08::func_ov026_020d101c() {
+void CAnimatedDoubleDigitCounter::func_ov026_020d101c() {
     func_ov026_020d065c(0, 1);
     mUnk_1c = 0;
     mUnk_24 = 0;
 }
 
-void UnkStruct_020d0f08::func_ov026_020d1040() {
+void CAnimatedDoubleDigitCounter::func_ov026_020d1040() {
     mUnk_24 = 0;
     mUnk_1c = mUnk_20;
     func_ov026_020d0fac();
@@ -247,7 +247,8 @@ struct Unkov026_020d065c_2 {
     /* 24 */ s32 mUnk_24;
 };
 
-UnkStruct_020d105c::UnkStruct_020d105c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9) {
+CAnimatedQuadrupleDigitCounter::CAnimatedQuadrupleDigitCounter(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+                                                               s32 a8, s32 a9) {
     mUnk_0c = a8;
     mUnk_10 = 0;
     mUnk_14 = a9;
@@ -255,9 +256,9 @@ UnkStruct_020d105c::UnkStruct_020d105c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     func_ov026_020d0b08((struct Unkov026_020d0b08Z *) this, a1, a2, a3, a4, a5, a6, a7);
 }
 
-UnkStruct_020d105c::~UnkStruct_020d105c() {}
+CAnimatedQuadrupleDigitCounter::~CAnimatedQuadrupleDigitCounter() {}
 
-void UnkStruct_020d105c::func_ov026_020d1110() {
+void CAnimatedQuadrupleDigitCounter::func_ov026_020d1110() {
     s32 v1;
     s32 v2;
 
@@ -275,35 +276,35 @@ void UnkStruct_020d105c::func_ov026_020d1110() {
     mUnk_10 = mUnk_10 + 1;
 }
 
-s32 UnkStruct_020d105c::func_ov026_020d1178() {
+s32 CAnimatedQuadrupleDigitCounter::func_ov026_020d1178() {
     return mUnk_18;
 }
 
-void UnkStruct_020d105c::func_ov026_020d1180() {
+void CAnimatedQuadrupleDigitCounter::func_ov026_020d1180() {
     func_ov026_020d0ba0(0, 1);
     mUnk_10 = 0;
     mUnk_18 = 0;
 }
 
-void UnkStruct_020d105c::func_ov026_020d11a4() {
+void CAnimatedQuadrupleDigitCounter::func_ov026_020d11a4() {
     mUnk_18 = 0;
     mUnk_10 = mUnk_14;
     func_ov026_020d1110();
 }
 
-UnkStruct_020d11c0::UnkStruct_020d11c0(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
-                                       s32 a10) {
+CAnimatedTimeCounter::CAnimatedTimeCounter(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
+                                           s32 a10) {
     mUnk_04 = a9;
     mUnk_08 = 0;
     mUnk_0c = a10;
     mUnk_10 = 0;
-    mUnk_14[0] = new UnkStruct_ov026_020d0448();
+    mUnk_14[0] = new CDoubleDigitCounter();
     func_ov026_020d0498((struct Unkov026_020d0498Z *) mUnk_14[0], (s32) a1, a2, a3, a4, a5);
-    mUnk_14[1] = new UnkStruct_ov026_020d0448();
+    mUnk_14[1] = new CDoubleDigitCounter();
     func_ov026_020d0498((struct Unkov026_020d0498Z *) mUnk_14[1], (s32) a1, a2, a6, a7, a8);
 }
 
-UnkStruct_020d11c0::~UnkStruct_020d11c0() {
+CAnimatedTimeCounter::~CAnimatedTimeCounter() {
     s32 v1;
 
     for (v1 = 0; v1 < 2; v1++) {
@@ -320,7 +321,7 @@ struct Unk02009064_74 {
     /* 2c */ struct Unk02009064_74 *mUnk_2c;
 };
 
-void UnkStruct_020d11c0::func_ov026_020d133c() {
+void CAnimatedTimeCounter::func_ov026_020d133c() {
     s32 v1;
     s32 v2;
 
@@ -338,7 +339,7 @@ void UnkStruct_020d11c0::func_ov026_020d133c() {
     mUnk_08 = mUnk_08 + 1;
 }
 
-void UnkStruct_020d11c0::func_ov026_020d139c(s32 a1) {
+void CAnimatedTimeCounter::func_ov026_020d139c(s32 a1) {
     s32 v1;
 
     mUnk_14[1]->func_ov026_020d065c(a1 % 0x3c, 0);
@@ -346,18 +347,18 @@ void UnkStruct_020d11c0::func_ov026_020d139c(s32 a1) {
     mUnk_14[0]->func_ov026_020d065c(v1 % 0x3c, 0);
 }
 
-s32 UnkStruct_020d11c0::func_ov026_020d1418() {
+s32 CAnimatedTimeCounter::func_ov026_020d1418() {
     return mUnk_10;
 }
 
-void UnkStruct_020d11c0::func_ov026_020d1420() {
+void CAnimatedTimeCounter::func_ov026_020d1420() {
     mUnk_14[1]->func_ov026_020d065c(0, 0);
     mUnk_14[0]->func_ov026_020d065c(0, 0);
     mUnk_08 = 0;
     mUnk_10 = 0;
 }
 
-void UnkStruct_020d11c0::func_ov026_020d1458() {
+void CAnimatedTimeCounter::func_ov026_020d1458() {
     if (mUnk_10 != 0) {
         return;
     }
@@ -365,7 +366,7 @@ void UnkStruct_020d11c0::func_ov026_020d1458() {
     func_ov026_020d133c();
 }
 
-void UnkStruct_020d11c0::func_ov026_020d1478(s32 a1) {
+void CAnimatedTimeCounter::func_ov026_020d1478(s32 a1) {
     s32 v1;
 
     for (v1 = 0; v1 < 2; v1++) {
@@ -597,7 +598,7 @@ struct Unkov026_020d1728Z *func_ov026_020d1728(struct Unkov026_020d1728Z *a0) {
 void func_ov026_020d178c(void *a0) {}
 
 void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, struct Unk02016c84Y *a2, s32 a3, s32 a4, s32 a5) {
-    a0->mUnk_00 = (class UnkStruct_02061d18 *) a1;
+    a0->mUnk_00 = (class CMultiPlayMenuScene *) a1;
     a0->mUnk_04 = a2;
     a0->mUnk_08 = a3;
     a0->mUnk_0c = a4;

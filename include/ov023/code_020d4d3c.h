@@ -6,14 +6,14 @@
 struct Unkov023_020d58a8;
 struct Unk020108b8_5;
 
-class UnkStruct_020d4d58 : public UnkStruct_020d91b8 {
+class CWaterLaser : public CWaterActor {
 public:
-    UnkStruct_020d4d58();
-    virtual ~UnkStruct_020d4d58();
+    CWaterLaser();
+    virtual ~CWaterLaser();
     virtual void func_v2(s32 a1);
 
-    /* 033c */ UnkStruct_020103f4 mUnk_33c[22];
-    /* 2b74 */ UnkStruct_020103f4 mUnk_2b74;
+    /* 033c */ CActor mUnk_33c[22];
+    /* 2b74 */ CActor mUnk_2b74;
     /* 2d48 */ u8 pad_2d48[0x2c];
 };
 

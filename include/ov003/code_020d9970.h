@@ -9,8 +9,8 @@
 struct Unkov003_020da43c;
 struct Unk01ff8050B;
 struct Unk020b7ab8;
-class UnkStruct_020dc1b4;
-class UnkStruct_ov003_020dab64;
+class CCapturePichuSupportBigIcon;
+class CCapturePichuSupport;
 struct Unkov003_020d1d38W;
 struct Unkov003_020da348;
 struct Unkov003_020da39c;
@@ -40,10 +40,10 @@ public:
     /* 150 */ s32 mUnk_150;
 };
 
-class UnkStruct_020da1bc : public UnkStruct_02112d98 {
+class CCaptureUpperPartyScreen : public UnkStruct_02112d98 {
 public:
-    UnkStruct_020da1bc();
-    virtual ~UnkStruct_020da1bc();
+    CCaptureUpperPartyScreen();
+    virtual ~CCaptureUpperPartyScreen();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -59,12 +59,12 @@ public:
     /* 24e4 */ s32 mUnk_24e4;
 };
 
-class UnkStruct_020dc1b4 : public UnkStruct_020103f4 {
+class CCapturePichuSupportBigIcon : public CActor {
 public:
-    UnkStruct_020dc1b4();
+    CCapturePichuSupportBigIcon();
     void func_ov003_020dca10();
     void func_ov003_020dca24();
-    virtual ~UnkStruct_020dc1b4();
+    virtual ~CCapturePichuSupportBigIcon();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v7();
@@ -81,10 +81,10 @@ public:
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-class UnkStruct_ov003_020dab64 : public UnkStruct_020f88bc {
+class CCapturePichuSupport : public CCaptureActor {
 public:
-    UnkStruct_ov003_020dab64();
-    virtual ~UnkStruct_ov003_020dab64();
+    CCapturePichuSupport();
+    virtual ~CCapturePichuSupport();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v7();
@@ -92,10 +92,10 @@ public:
     /* 01e4 */ s32 mUnk_1e4;
     /* 01e8 */ s32 mUnk_1e8;
     /* 01ec */ u8 pad_1ec[0x10];
-    /* 01fc */ UnkStruct_020103f4 mUnk_1fc;
+    /* 01fc */ CActor mUnk_1fc;
     /* 03d0 */ UnkStruct_020dae48 mUnk_3d0[4];
     /* 1400 */ u8 pad_1400[0x34];
-    /* 1434 */ UnkStruct_020103f4 mUnk_1434;
+    /* 1434 */ CActor mUnk_1434;
     /* 1608 */ u8 pad_1608[0x4];
 };
 
@@ -117,8 +117,8 @@ struct Unkov003_020da348 {
 
     /* 0000 */ u8 mUnk_00;
     /* 0001 */ u8 pad_01[0x3];
-    /* 0004 */ UnkStruct_ov003_020dab64 mUnk_04;
-    /* 1610 */ UnkStruct_020dc1b4 mUnk_1610;
+    /* 0004 */ CCapturePichuSupport mUnk_04;
+    /* 1610 */ CCapturePichuSupportBigIcon mUnk_1610;
     /* 17fc */ s32 mUnk_17fc;
     /* 1800 */ u8 pad_1800[0xc];
     /* 180c */ s32 mUnk_180c;

@@ -5,11 +5,11 @@
 struct Unkov003_020f7a48;
 struct Unkov003_020f7dc4;
 struct Unkov003_020f7c28;
-class UnkStruct_ov003_020f79e8;
+class CCapturePokemonScriptManage;
 struct Unk01ff8050B;
 struct Unk02054640V;
-class UnkStruct_02052d68;
-class UnkStruct_020edb9c;
+class CPokemonSkill;
+class CCapturePokemon;
 struct Unkov003_020f0fa4_9;
 struct Unkov003_020f752c_3;
 struct Unkov003_020f7904Y;
@@ -83,7 +83,7 @@ struct Unkov003_020f7ebcB {
 
 struct Unkov003_020f7fe8 {
     /* 00 */ u8 pad_00[0x18];
-    /* 18 */ UnkStruct_02052d68 *mUnk_18[1];
+    /* 18 */ CPokemonSkill *mUnk_18[1];
 };
 
 struct Unkov003_020f803c {
@@ -109,7 +109,7 @@ struct Unkov003_020f8084 {
     /* 00 */ s32 pad_00[3];
     /* 0c */ u16 mUnk_0c[6];
     /* 18 */ struct Unkov003_020f8084B *mUnk_18[3];
-    /* 24 */ UnkStruct_02052d68 *mUnk_24;
+    /* 24 */ CPokemonSkill *mUnk_24;
     /* 28 */ s32 pad_28[2];
     /* 30 */ struct Unkov003_020f8084B *mUnk_30;
 };
@@ -184,7 +184,7 @@ void func_ov003_020f7694(s32 a0);
 void func_ov003_020f7904(struct Unkov003_020f7904Y *a0);
 s32 func_ov003_020f79d8(s32 a0);
 void func_ov003_020f7a48(struct Unkov003_020f7a48 *a0);
-s32 func_ov003_020f7ae0(UnkStruct_ov003_020f79e8 *a0);
+s32 func_ov003_020f7ae0(CCapturePokemonScriptManage *a0);
 s32 func_ov003_020f7b88(u8 *a0, s32 a1, s32 a2);
 s32 func_ov003_020f7c28(struct Unkov003_020f7c28 *a0);
 struct Unk02021700B *func_ov003_020f7ca8(struct Unkov003_020f7ca8 *a0, s32 a1);
@@ -196,7 +196,7 @@ void func_ov003_020f7efc(struct Unkov003_020f8084 *a0, s32 a1, u16 a2, s32 a3);
 void func_ov003_020f7fe8(struct Unkov003_020f7fe8 *a0);
 void func_ov003_020f803c(struct Unkov003_020f803c *a0, s32 a1, struct Unkov003_020f803cB *a2, s32 a3, s32 a4);
 void func_ov003_020f8084(struct Unkov003_020f8084X *a0, s32 a1, struct Unkov003_020f8084W *a2, s32 a3, s32 a4);
-void func_ov003_020f80cc(struct Unkov003_020f80cc *a0, s32 a1, UnkStruct_020edb9c *a2, void *a3, s32 a4);
+void func_ov003_020f80cc(struct Unkov003_020f80cc *a0, s32 a1, CCapturePokemon *a2, void *a3, s32 a4);
 s32 func_ov003_020f8114(struct Unkov003_020f8084 *a0);
 void func_ov003_020f8140(struct Unkov003_020f8140 *a0);
 void func_ov003_020f8188(struct Unkov003_020f8188 *a0);

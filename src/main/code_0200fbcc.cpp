@@ -465,9 +465,9 @@ void func_020102e8(struct Unk0200f478 *a0) {
     a0->mUnk_00 = 0;
 }
 
-inline UnkStruct_020a2800::~UnkStruct_020a2800() {}
+inline CCellData::~CCellData() {}
 
-UnkStruct_0201032c::UnkStruct_0201032c(void *a1, s32 a2, u16 a3) {
+CActorDLCell::CActorDLCell(void *a1, s32 a2, u16 a3) {
     mUnk_10.mUnk_14 = (s32) a1;
     mUnk_10.mUnk_18 = a2;
     mUnk_10.mUnk_1c = 0;
@@ -482,7 +482,7 @@ struct Unk0200ce0c_2 {
     /* 1c */ s32 mUnk_1c;
 };
 
-void UnkStruct_0201032c::func_v2(s32 a1, s32 a2) {
+void CActorDLCell::func_v2(s32 a1, s32 a2) {
     s32 v1;
 
     v1 = a2 != 0 ? mUnk_30 : 0;
@@ -499,7 +499,7 @@ struct Unk02013568 {
     /* 18 */ s32 mUnk_18;
 };
 
-void UnkStruct_0201032c::func_v3(s32 a1) {
+void CActorDLCell::func_v3(s32 a1) {
     func_02013568((struct Unk02013568Z *) &mUnk_10, (struct Unk02013568Y *) a1, (struct Unk02013568X *) this, mUnk_34);
 }
 
@@ -507,7 +507,7 @@ void UnkStruct_020a2868::func_v2(s32 a1, s32 a2) {}
 
 void UnkStruct_020a2868::func_v3(s32 a1) {}
 
-UnkStruct_020103f4::~UnkStruct_020103f4() {
+CActor::~CActor() {
     func_02011480((struct Unk02011480 *) &mUnk_148);
 }
 
@@ -589,7 +589,7 @@ void func_0201046c(struct Unk0201046cY *a0, s32 a1) {
         a0->mUnk_134 = a0->mUnk_138 = 0;
     }
     if (a0->mUnk_120 == 2 && (v11 = a0->mUnk_140)) {
-        func_02010980((UnkStruct_020103f4 *) a0, (struct Unk02010980_2 *) (*v11)->mUnk_2c(v11));
+        func_02010980((CActor *) a0, (struct Unk02010980_2 *) (*v11)->mUnk_2c(v11));
     }
     if ((a0->mUnk_f0 & 0x80000000) != 0) {
         func_02013b3c((struct Unk02013b3c_2 *) &a0->mUnk_f0, a1);
@@ -600,7 +600,7 @@ void func_0201046c(struct Unk0201046cY *a0, s32 a1) {
     a0->mUnk_144 = a1;
 }
 
-Unk020031ac *UnkStruct_020103f4::func_v11() {
+Unk020031ac *CActor::func_v11() {
     return &mUnk_b0.mUnk_04;
 }
 

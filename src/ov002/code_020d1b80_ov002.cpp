@@ -20,11 +20,11 @@ s32 func_ov002_020d1b80(s32 a0) {
     return ~a0;
 }
 
-UnkStruct_ov002_020d1b98::UnkStruct_ov002_020d1b98() : mUnk_18(0) {}
+CFieldScene::CFieldScene() : mUnk_18(0) {}
 
-UnkStruct_ov002_020d1b98::~UnkStruct_ov002_020d1b98() {}
+CFieldScene::~CFieldScene() {}
 
-void UnkStruct_ov002_020d1b98::func_v9() {
+void CFieldScene::func_v9() {
     func_0206512c();
     func_02009aa0((s32 *) (&data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 1);

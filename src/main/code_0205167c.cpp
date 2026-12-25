@@ -149,7 +149,7 @@ void func_0205167c(struct Unk02050bd8_3 *a0) {
     }
 }
 
-void UnkStruct_020507c0::func_v3() {
+void CActorEffect::func_v3() {
     if ((u32) ((*(u8 *) ((u8 *) this + 0x1e6) + 0xff) & 0xff) > 2) {
         return;
     }
@@ -261,7 +261,7 @@ void func_02051a1c(struct Unk02051a1cY *a0) {
     a0->mUnk_00->mUnk_5c(a0, a0->mUnk_1dc);
 }
 
-s32 UnkStruct_020507c0::func_v22(s32 a1, s32 a2, s32 a3) {
+s32 CActorEffect::func_v22(s32 a1, s32 a2, s32 a3) {
     if (a1) {
         mUnk_1e6 = 1;
     } else if (a2) {
@@ -298,7 +298,7 @@ s32 UnkStruct_020507c0::func_v22(s32 a1, s32 a2, s32 a3) {
     return 1;
 }
 
-void UnkStruct_020507c0::func_v26() {
+void CActorEffect::func_v26() {
     switch (mUnk_1e6) {
         case 1:
             if (mUnk_260[0]) {
@@ -327,7 +327,7 @@ void UnkStruct_020507c0::func_v26() {
     }
 }
 
-void UnkStruct_020507c0::func_v27() {
+void CActorEffect::func_v27() {
     s32 v1;
     void *v2;
     void *v3;

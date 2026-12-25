@@ -124,7 +124,7 @@ s32 func_ov002_020f17f4(struct Unkov002_020ee290Y *a0, s32 a1, s32 a2) {
 
 UnkStruct_020f15dc::~UnkStruct_020f15dc() {}
 
-UnkStruct_020f18ac::UnkStruct_020f18ac() {
+CFieldTargetObjectPokeSwitch::CFieldTargetObjectPokeSwitch() {
     mUnk_858 = -1;
 }
 
@@ -369,7 +369,7 @@ s32 func_ov002_020f1de4(struct Unkov002_020ee290Y *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-UnkStruct_020f18ac::~UnkStruct_020f18ac() {}
+CFieldTargetObjectPokeSwitch::~CFieldTargetObjectPokeSwitch() {}
 
 struct Unkov002_020f1e74Z {
     /* 00 */ s32 pad_00[11];

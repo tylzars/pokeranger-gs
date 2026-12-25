@@ -5,10 +5,10 @@
 #include "types.h"
 #include "main/code_0201ab68.h"
 
-class UnkStruct_ov017_020d00c0 : public UnkStruct_020a2738 {
+class CPlayerStatusScene : public CScene {
 public:
-    UnkStruct_ov017_020d00c0();
-    virtual ~UnkStruct_ov017_020d00c0();
+    CPlayerStatusScene();
+    virtual ~CPlayerStatusScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();

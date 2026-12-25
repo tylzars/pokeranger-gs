@@ -487,15 +487,15 @@ void func_0201a6e0(struct Unk0201a6e0 *a0, s32 a1) {
     func_0201b5a8(&v1[a1]);
 }
 
-UnkStruct_0201a700::UnkStruct_0201a700() {
+CMenuComponent::CMenuComponent() {
     mUnk_04 = 0;
     mUnk_2c = 0;
     mUnk_30 = 0;
 }
 
-UnkStruct_0201a700::~UnkStruct_0201a700() {}
+CMenuComponent::~CMenuComponent() {}
 
-s32 UnkStruct_0201a700::func_v7(struct Unk0201a73cB *a1) {
+s32 CMenuComponent::func_v7(struct Unk0201a73cB *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -513,7 +513,7 @@ s32 UnkStruct_0201a700::func_v7(struct Unk0201a73cB *a1) {
     return 0;
 }
 
-void UnkStruct_0201a700::func_v5() {}
+void CMenuComponent::func_v5() {}
 
 struct Unkov026_020dcfac_3 {
     /* 00 */ u8 mUnk_00[0x4];
@@ -610,13 +610,13 @@ struct Unk02006cf8_2 {
     /* 148 */ struct Unkov026_020dcfac_3 mUnk_148;
 };
 
-UnkStruct_0201a78c::UnkStruct_0201a78c() {
+CMenuButton::CMenuButton() {
     mUnk_0c = 1;
     func_0200b29c((struct Unk0200b29cZ *) &mUnk_34);
     mUnk_c0 = 0;
 }
 
-UnkStruct_0201a78c::~UnkStruct_0201a78c() {}
+CMenuButton::~CMenuButton() {}
 
 struct Unk0201a814B {
     /* 00 */ u8 pad_00[0xc];
@@ -628,7 +628,7 @@ void func_0201a814(struct Unk0201a814B **a0) {
     ((UnkVirtuals *) a0)->func_v3();
 }
 
-void UnkStruct_0201a78c::func_v3() {
+void CMenuButton::func_v3() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -697,7 +697,7 @@ void func_0201a8c8(struct Unk0201a8c8 *a0, s32 a1, struct Unk020aa7d4_6 *a2) {
     func_0200b95c((struct Unk0200b95c *) &a0->mUnk_34, m, (struct Unk0200b91c *) d, (void *) &sp0);
 }
 
-void UnkStruct_0201a78c::func_v8() {}
+void CMenuButton::func_v8() {}
 
 void func_0201a940(struct Unk0201a940 *a0, s32 a1, s32 a2) {
     a0->mUnk_34 = a0->mUnk_2c->mUnk_3c[a1];
@@ -792,19 +792,19 @@ void func_0201a9c0(struct Unk0201a5f8 *a0, s32 a1, s32 a2, s32 a3) {
     ((UnkVirtuals *) a0)->func_v3();
 }
 
-UnkStruct_0201aa50::UnkStruct_0201aa50() {
+CMenuLabel::CMenuLabel() {
     mUnk_0c = 2;
     mUnk_34 = 0;
     mUnk_48 = 0;
 }
 
-UnkStruct_0201aa50::~UnkStruct_0201aa50() {}
+CMenuLabel::~CMenuLabel() {}
 
-void UnkStruct_0201aa50::func_v2() {
+void CMenuLabel::func_v2() {
     func_v3();
 }
 
-void UnkStruct_0201aa50::func_v3() {
+void CMenuLabel::func_v3() {
     s32 v1;
     s32 v2;
 
@@ -830,4 +830,4 @@ void UnkStruct_0201aa50::func_v3() {
     func_02007228(mUnk_44, mUnk_38, mUnk_54 >> 0xc, mUnk_58 >> 0xc);
 }
 
-void UnkStruct_0201aa50::func_v4() {}
+void CMenuLabel::func_v4() {}

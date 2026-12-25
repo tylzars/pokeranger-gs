@@ -333,7 +333,7 @@ void func_ov018_020d2130(struct Unkov018_020d2130 *a0) {
     a0->mUnk_10 = 0;
 }
 
-void UnkStruct_ov018_020d00c0::func_ov018_020d2198() {
+void CStylerCustomScene::func_ov018_020d2198() {
     s32 v1;
 
     v1 = mUnk_2c - 1;

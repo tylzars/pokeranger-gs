@@ -20,7 +20,7 @@ struct Unk02033348D;
 struct Unk02033348E;
 struct Unk02033a30Z;
 struct Unk0203d128B;
-class UnkStruct_0203329c;
+class CEnvEffectPrimTri;
 
 struct Unk0209745cA {
     /* 0 */ s32 mUnk_00;
@@ -231,10 +231,10 @@ struct Unk0203d128B {
     /* 74 */ s32 *mUnk_74;
 };
 
-class UnkStruct_0203329c : public UnkStruct_0202902c {
+class CEnvEffectPrimTri : public CEnvEffectBase {
 public:
     void func_02033c28();
-    UnkStruct_0203329c();
+    CEnvEffectPrimTri();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v6();
@@ -276,7 +276,7 @@ public:
     /* 148 */ struct Unk02030ad0B mUnk_148;
 };
 
-class UnkStruct_0203c7f8 : public UnkStruct_0203329c {
+class UnkStruct_0203c7f8 : public CEnvEffectPrimTri {
 public:
     UnkStruct_0203c7f8();
     void func_0203d030();
@@ -296,6 +296,6 @@ public:
     /* 1f0 */ s32 mUnk_1f0;
 };
 
-UnkStruct_0203329c *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1);
+CEnvEffectPrimTri *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1);
 void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2);

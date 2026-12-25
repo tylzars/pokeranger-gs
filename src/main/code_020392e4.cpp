@@ -149,7 +149,7 @@ void func_0203966c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     func_020307c4((struct Unk020305c4B *) a2->mUnk_58, 1);
 }
 
-void UnkStruct_02036bb8::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
+void CEnvEffMassEmitter::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     struct Unk020398bcC *v1;
     s32 v2;
 

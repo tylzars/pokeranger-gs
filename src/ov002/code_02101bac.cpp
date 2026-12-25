@@ -28,7 +28,7 @@ static inline s32 func_ov002_02101bac_inline6(Unk020031ac a) {
     return func_02003108(a.mUnk_00, a.mUnk_04);
 }
 
-s32 UnkStruct_0210132c::func_ov002_02101bac(UnkStruct_020d3fe4 *a) {
+s32 UnkStruct_0210132c::func_ov002_02101bac(CFieldContext *a) {
     s32 b = 0;
     s32 c = 0;
     s32 d = 0;
@@ -370,7 +370,7 @@ s32 UnkStruct_0210132c::func_ov002_02101bac(UnkStruct_020d3fe4 *a) {
             break;
         }
     }
-    struct UnkStruct_0205a4dc *v = a->mUnk_2184;
+    struct CPlayerGauge *v = a->mUnk_2184;
     if (v->mUnk_1614 != 2) {
         if (mUnk_40 != 0 || mUnk_34 != 0 || mUnk_68 != 0) {
             v->func_ov002_02101bac_inline();

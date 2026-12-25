@@ -8,7 +8,7 @@ struct Unkov028_020d795c_2;
 struct Unk02002150Z;
 struct Unk02003040B;
 struct Unk020291bcB;
-class UnkStruct_020d7998;
+class CDemoLine;
 struct Unkov028_020d5e64;
 struct Unkov028_020d6460;
 struct Unkov028_020d76f0;
@@ -42,15 +42,15 @@ struct Unkov028_020d7cacX {
     /* 20 */ struct Unkov028_020d7cacZ **mUnk_20;
 };
 
-class UnkStruct_020d7998 : public UnkStruct_020a29a4 {
+class CDemoLine : public CDrawable {
 public:
-    UnkStruct_020d7998();
+    CDemoLine();
     void func_ov028_020d79e8();
     void func_ov028_020d7a74(s32 a1);
     void func_ov028_020d7c40();
     void func_ov028_020d82c8();
     void func_ov028_020d8350();
-    virtual ~UnkStruct_020d7998();
+    virtual ~CDemoLine();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -88,7 +88,7 @@ public:
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 pad_08[0x4];
-    /* 00c */ UnkStruct_020d7998 mUnk_0c;
+    /* 00c */ CDemoLine mUnk_0c;
     /* a4c */ s32 mUnk_a4c;
 };
 

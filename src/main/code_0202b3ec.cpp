@@ -155,7 +155,7 @@ void func_0202b3ec(struct Unk0202b3ec *a0, struct Unk0202b3ecB *a1) {
     a0->mUnk_a8.mUnk_18 = 0x1f;
     a0->mUnk_a8.mUnk_1c = 0;
     a0->mUnk_a8.mUnk_20 = 0x7fff;
-    ((UnkStruct_0202902c *) a0)->func_02029298((struct Unk02029298B *) &a0->mUnk_a8);
+    ((CEnvEffectBase *) a0)->func_02029298((struct Unk02029298B *) &a0->mUnk_a8);
     sp10.mUnk_02 = 2;
     sp10.mUnk_00 = 0;
     sp10.mUnk_0a = 0;
@@ -430,7 +430,7 @@ void func_0202b87c(struct Unk0202b87c *a0, FN **a1) {
 }
 
 void UnkStruct_0202b244::func_v19() {
-    UnkStruct_0202902c::func_v18(1, -1);
+    CEnvEffectBase::func_v18(1, -1);
 }
 
 void UnkStruct_0202b244::func_v20() {}
@@ -509,7 +509,7 @@ UnkStruct_0202bd88::UnkStruct_0202bd88() {
 }
 
 void UnkStruct_0202bd88::func_v6() {
-    UnkStruct_0202902c::func_v6();
+    CEnvEffectBase::func_v6();
     mUnk_80 = 0;
     mUnk_84 = 0;
     mUnk_ec = 0;

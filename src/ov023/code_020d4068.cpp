@@ -72,7 +72,7 @@ struct Unk020a1e78_15 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_020d4068::UnkStruct_020d4068() {
+CWaterShotObjectManage::CWaterShotObjectManage() {
     func_02079c2c(0, mUnk_18, 0x160);
     mUnk_178 = 0;
 }
@@ -118,10 +118,10 @@ s32 func_ov023_020d40b8(struct Unkov023_020d40b8X *a0) {
     }
     do {
         if (v3 == 0) {
-            v5 = (struct Unkov023_020d40b8Y *) new UnkStruct_020d4d58;
+            v5 = (struct Unkov023_020d40b8Y *) new CWaterLaser;
             v5->mUnk_08 = v3 | 0x20010000;
         } else {
-            v5 = (struct Unkov023_020d40b8Y *) new UnkStruct_020d4660;
+            v5 = (struct Unkov023_020d40b8Y *) new CWaterShotObject;
             v5->mUnk_08 = v3 | 0x20000000;
         }
         v5->mUnk_128 = 1;
@@ -463,7 +463,7 @@ s32 func_ov023_020d41e0(s32 a0, struct Unkov023_020d41e0 *a1, struct Unkov023_02
                 if (v5 != 0) {
                     func_02051784((struct Unk02051784Z *) v4, 2, (void *) v5);
                 }
-                ((UnkStruct_020d4660 *) v4)->func_ov023_020d4cd4();
+                ((CWaterShotObject *) v4)->func_ov023_020d4cd4();
                 *(s32 *) ((u8 *) v4 + 0x220) = *(s32 *) ((u8 *) v1 + 8);
                 *(s32 *) ((u8 *) v4 + 0x290) = *(s32 *) ((u8 *) v1 + 0xc);
                 *(s32 *) ((u8 *) v4 + 0x27c) = *(s32 *) ((u8 *) v1 + 0x14);
@@ -584,7 +584,7 @@ s32 func_ov023_020d45d8(struct Unkov023_020d45d8Y *a0, s32 a1) {
     return v2 != 1;
 }
 
-UnkStruct_020d4068::~UnkStruct_020d4068() {}
+CWaterShotObjectManage::~CWaterShotObjectManage() {}
 
 struct Unk020507c0C {
     /* 00 */ struct Unk020a1e78_15 *mUnk_00[1];
@@ -656,7 +656,7 @@ struct Unk020507c0 {
     /* 25c */ u8 mUnk_25c;
 };
 
-UnkStruct_020d4660::UnkStruct_020d4660() {
+CWaterShotObject::CWaterShotObject() {
     func_ov023_020d4cd4();
 }
 
@@ -762,10 +762,10 @@ void func_ov023_020d4688(struct Unkov023_020d4688 *a0, s32 a1) {
         v4 = a0->mUnk_2a8 * a0->mUnk_2a0->mUnk_1c;
         a0->mUnk_1f4 = v4 / 0xa;
     }
-    ((UnkStruct_020507c0 *) a0)->UnkStruct_020507c0::func_v2(a1);
+    ((CActorEffect *) a0)->CActorEffect::func_v2(a1);
 }
 
-void UnkStruct_020d4660::func_ov023_020d4798() {
+void CWaterShotObject::func_ov023_020d4798() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -851,7 +851,7 @@ void func_ov023_020d48bc(struct Unkov023_020d48bcX *a0) {
     sp0.mUnk_04 = v2 + a0->mUnk_290;
     ((UnkVirtuals *) a0)->func_v10(&sp0);
     func_ov023_020d4bf4((struct Unkov023_020d4688 *) a0);
-    if (((UnkStruct_020d4660 *) a0)->func_ov023_020d4cf8() != 1) {
+    if (((CWaterShotObject *) a0)->func_ov023_020d4cf8() != 1) {
         return;
     }
     a0->mUnk_270 = a0->mUnk_270 & ~2;
@@ -927,7 +927,7 @@ void func_ov023_020d4968(struct Unkov023_020d4968X *a0) {
     sp0.mUnk_04 = sp0.mUnk_04 + a0->mUnk_290;
     ((UnkVirtuals *) a0)->func_v10(&sp0);
     func_ov023_020d4bf4((struct Unkov023_020d4688 *) a0);
-    if (((UnkStruct_020d4660 *) a0)->func_ov023_020d4cf8() != 1) {
+    if (((CWaterShotObject *) a0)->func_ov023_020d4cf8() != 1) {
         return;
     }
     a0->mUnk_270 = a0->mUnk_270 & ~2;
@@ -1015,7 +1015,7 @@ void func_ov023_020d4a74(struct Unkov023_020d4a74X *a0) {
             }
         }
     }
-    if (((UnkStruct_020d4660 *) a0)->func_ov023_020d4cf8() != 1) {
+    if (((CWaterShotObject *) a0)->func_ov023_020d4cf8() != 1) {
         return;
     }
     v6 = a0->mUnk_270;
@@ -1065,7 +1065,7 @@ void func_ov023_020d4bf4(struct Unkov023_020d4688 *a0) {
     }
 }
 
-void UnkStruct_020d4660::func_ov023_020d4cd4() {
+void CWaterShotObject::func_ov023_020d4cd4() {
     (*(s32 *) ((u8 *) this + 0x26c)) = 0;
     (*(s32 *) ((u8 *) this + 0x274)) = 0;
     (*(s32 *) ((u8 *) this + 0x270)) = 0;
@@ -1074,7 +1074,7 @@ void UnkStruct_020d4660::func_ov023_020d4cd4() {
     (*(s32 *) ((u8 *) this + 0x2a8)) = 0;
 }
 
-s32 UnkStruct_020d4660::func_ov023_020d4cf8() {
+s32 CWaterShotObject::func_ov023_020d4cf8() {
     if ((*(s32 *) ((u8 *) this + 0x270) & 2) == 0) {
         return 0;
     }
@@ -1083,4 +1083,4 @@ s32 UnkStruct_020d4660::func_ov023_020d4cf8() {
         (struct Unkov023_020d5a7cY *) ((s32) this + 0x218));
 }
 
-UnkStruct_020d4660::~UnkStruct_020d4660() {}
+CWaterShotObject::~CWaterShotObject() {}

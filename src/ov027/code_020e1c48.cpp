@@ -193,7 +193,7 @@ void func_ov027_020e22e4(struct Unkov027_020e2260 *a0, s32 a1) {
     v1 = a1;
     ((UnkStruct_ov027_020e1754 *) a0)->func_ov027_020e2488(0x88);
     if (v1 == 3) {
-        v1 += ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db43c();
+        v1 += ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db43c();
     }
     v2 = a0->mUnk_5c[v1];
     a0->mUnk_78 = v2;
@@ -215,7 +215,7 @@ void func_ov027_020e2388(struct Unkov027_020e2260 *a0, s32 a1) {
     v1 = a1;
     ((UnkStruct_ov027_020e1754 *) a0)->func_ov027_020e2488(0x88);
     if (v1 == 3) {
-        v1 += ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db43c();
+        v1 += ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db43c();
     }
     v2 = a0->mUnk_5c[v1];
     a0->mUnk_78 = v2;
@@ -560,7 +560,7 @@ void func_ov027_020e26ac(s32 a0, s32 a1, s32 a2) {
                   func_0200918c((void *) (*(s32 *) ((u8 *) a0 + 0x10)), (struct Unk02026704Y *) 0x10000f9, 9), 0x8c, 0,
                   1, 1, 0);
     *(s32 *) ((u8 *) a0) = 0;
-    ((UnkStruct_020dae58 *) (*(s32 *) ((u8 *) a0 + 8)))->func_ov027_020de084(0);
+    ((CRangerNetScene *) (*(s32 *) ((u8 *) a0 + 8)))->func_ov027_020de084(0);
 }
 
 void func_ov027_020e27ac(struct Unkov027_020e2634 *a0) {
@@ -570,7 +570,7 @@ void func_ov027_020e27ac(struct Unkov027_020e2634 *a0) {
     func_02016c84((struct Unk02016c84Y *) (*(s32 *) ((u8 *) a0 + 0xc)), 0, 0x20, 8);
     func_02016878((struct Unk02016750 *) (*(s32 *) ((u8 *) a0 + 0xc)), 0, 0x1a, 0);
     *(s32 *) ((u8 *) a0) = 3;
-    ((UnkStruct_020dae58 *) (*(s32 *) ((u8 *) a0 + 8)))->func_ov027_020de098();
+    ((CRangerNetScene *) (*(s32 *) ((u8 *) a0 + 8)))->func_ov027_020de098();
 }
 
 s32 func_ov027_020e282c(s32 *a0) {
@@ -598,7 +598,7 @@ void func_ov027_020e2840(struct Unkov027_020e2664_2 *a0) {
             v2 = a0->mUnk_04;
             if (v2 >= 0x1e) {
                 v1 = v1 == 1 ? a0->mUnk_14 : a0->mUnk_18;
-                ((UnkStruct_020dae58 *) a0->mUnk_08)->func_ov027_020db608(v1, 0);
+                ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020db608(v1, 0);
                 func_ov027_020e27ac((struct Unkov027_020e2634 *) a0);
                 return;
             }

@@ -11,7 +11,7 @@ static inline s32 func_ov002_020d8cf8_inline(s32 a) {
     return (a << 12) / 64;
 }
 
-static inline void func_ov002_020d8cf8_inline2(UnkStruct_020f63c8 *a, s32 b, Unk0205f25c *c) {
+static inline void func_ov002_020d8cf8_inline2(CFieldActor *a, s32 b, Unk0205f25c *c) {
     if (b == 1) {
         a->mUnk_5e0.func_v7();
     } else {
@@ -20,9 +20,9 @@ static inline void func_ov002_020d8cf8_inline2(UnkStruct_020f63c8 *a, s32 b, Unk
     }
 }
 
-void UnkStruct_020d3fe4::func_ov002_020d8cf8(s32 a, s32 b) {
+void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
     if (b >= 0) {
-        UnkStruct_020f97d4 *p = (UnkStruct_020f97d4 *) mUnk_12c;
+        CFieldPokemon *p = (CFieldPokemon *) mUnk_12c;
 
         if (p != NULL) {
             p->func_ov002_020f99b4();
@@ -68,18 +68,18 @@ void UnkStruct_020d3fe4::func_ov002_020d8cf8(s32 a, s32 b) {
             p->mUnk_860_3 = 1;
             p->mUnk_824.mUnk_0c = 0x3000;
             func_ov002_020d8cf8_inline2(p, a, c);
-            struct UnkStruct_020ea134 *q = ((UnkStruct_020f97d4 *) mUnk_12c)->mUnk_804;
+            struct UnkStruct_020ea134 *q = ((CFieldPokemon *) mUnk_12c)->mUnk_804;
             q->func_ov002_020d8cf8_inline((c->mUnk_4c / 2 + 1) << 12, (c->mUnk_4d / 2 + 1) << 12);
             q->func_ov002_020d8cf8_inline2(-((c->mUnk_4c / 2 + 10) << 12), -((c->mUnk_4d / 2 + 5) << 12));
             q->mUnk_140 = (c->mUnk_19 / 2) << 12;
         }
     }
 
-    UnkStruct_020f97d4 *p;
+    CFieldPokemon *p;
     s32 n = data_020bd32c.func_0205cbb4(a);
     for (s32 i = 0; i < n; i++) {
         s32 k = func_ov002_020da32c();
-        p = (UnkStruct_020f97d4 *) (struct Unk01ff8050B **) func_02012934(
+        p = (CFieldPokemon *) (struct Unk01ff8050B **) func_02012934(
             (struct Unk02012934B *) &data_ov002_0212981c, (struct Unk02012934_2 *) func_ov002_020da190(k), 0);
 
         if (p != NULL) {
@@ -113,7 +113,7 @@ void UnkStruct_020d3fe4::func_ov002_020d8cf8(s32 a, s32 b) {
 
     n = data_020bd32c.func_0205cf8c();
     for (s32 i = 0; i < n; i++) {
-        p = (UnkStruct_020f97d4 *) (struct Unk01ff8050B **) func_02012934(
+        p = (CFieldPokemon *) (struct Unk01ff8050B **) func_02012934(
             (struct Unk02012934B *) &data_ov002_02129858, (struct Unk02012934_2 *) func_ov002_020da1b0(i), 0);
 
         if (p != NULL) {

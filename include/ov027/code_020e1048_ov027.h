@@ -4,7 +4,7 @@
 #include "ov027/code_020df994.h"
 
 class UnkStruct_02016094;
-class UnkStruct_020103f4;
+class CActor;
 struct Unkov027_020e17ec;
 struct Unkov027_020e1bd4X;
 struct Unkov027_020e1bd4Y;
@@ -15,9 +15,9 @@ struct Unkov027_020e17ec {
     /* 04 */ UnkStruct_02016094 *mUnk_04;
     /* 08 */ s32 mUnk_08[5];
     /* 1c */ u8 mUnk_1c[0x38];
-    /* 54 */ UnkStruct_020103f4 *mUnk_54;
+    /* 54 */ CActor *mUnk_54;
     /* 58 */ s32 mUnk_58;
-    /* 5c */ UnkStruct_020103f4 *mUnk_5c[7];
+    /* 5c */ CActor *mUnk_5c[7];
 };
 
 extern const s32 data_ov027_020e9fe8[];

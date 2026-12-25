@@ -423,11 +423,11 @@ void UnkStruct_020b617c::func_0202215c() {
 
 extern u8 data_020a2fc8[];
 
-UnkStruct_0202216c::UnkStruct_0202216c() {
+CFaderBase::CFaderBase() {
     func_020221a8(this);
 }
 
-UnkStruct_0202216c::~UnkStruct_0202216c() {}
+CFaderBase::~CFaderBase() {}
 
 void func_020221a8(void *a0) {
     func_020221b4((struct Unk020221b4 *) a0);

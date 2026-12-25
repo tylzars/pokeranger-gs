@@ -8,7 +8,7 @@ struct Unk02026704X_2;
 struct Unk02026704Y_2;
 struct Unk02026044_2;
 struct Unk020b6468_17;
-class UnkStruct_020103f4;
+class CActor;
 
 struct Unk01ff8050B;
 struct Unk02026704Y;
@@ -164,7 +164,7 @@ struct Unk02031304 {
     /* 10 */ s32 mUnk_10;
 };
 
-class UnkStruct_0202f6d4 : public UnkStruct_0202902c {
+class UnkStruct_0202f6d4 : public CEnvEffectBase {
 public:
     UnkStruct_0202f6d4();
     void func_020300d0(UnkStruct_02023088 *a1);
@@ -202,7 +202,7 @@ public:
     /* 11c */ u16 mUnk_11c;
     /* 11e */ u16 mUnk_11e;
     /* 120 */ s32 mUnk_120;
-    /* 124 */ UnkStruct_020103f4 *mUnk_124;
+    /* 124 */ CActor *mUnk_124;
     /* 128 */ struct Unk02030ad0 *mUnk_128;
     /* 12c */ struct Unk020305c4 *mUnk_12c;
     /* 130 */ struct Unk020305c4 *mUnk_130;

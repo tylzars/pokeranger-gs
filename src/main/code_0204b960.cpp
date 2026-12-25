@@ -218,7 +218,7 @@ extern const s32 data_020a7c74[];
 struct Unk0204bbf4 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ struct Unk0200e724Z *mUnk_04;
-    /* 08 */ UnkStruct_020103f4 *mUnk_08[4];
+    /* 08 */ CActor *mUnk_08[4];
 };
 
 void func_0204bbf4(struct Unk0204bbf4 *a0) {
@@ -231,7 +231,7 @@ void func_0204bbf4(struct Unk0204bbf4 *a0) {
             delete a0->mUnk_08[i];
             a0->mUnk_08[i] = 0;
         }
-        a0->mUnk_08[i] = new UnkStruct_020103f4;
+        a0->mUnk_08[i] = new CActor;
         a0->mUnk_08[i]->func_02010668(v1, 0);
         a0->mUnk_08[i]->mUnk_128 = 1;
         a0->mUnk_08[i]->mUnk_130 = 0x1400;
@@ -390,13 +390,13 @@ void func_0204bf30(struct Unk0204bf30 *a0) {
     }
 }
 
-UnkStruct_0204bf6c::UnkStruct_0204bf6c() : mUnk_04(0), mUnk_08(0) {}
+CCommuFieldUpper::CCommuFieldUpper() : mUnk_04(0), mUnk_08(0) {}
 
-UnkStruct_0204bf6c::~UnkStruct_0204bf6c() {
+CCommuFieldUpper::~CCommuFieldUpper() {
     func_v4();
 }
 
-void UnkStruct_0204bf6c::func_v2() {
+void CCommuFieldUpper::func_v2() {
     s32 v1;
     struct Unk0204c264A *v3;
 
@@ -410,14 +410,14 @@ void UnkStruct_0204bf6c::func_v2() {
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, v1);
 }
 
-void UnkStruct_0204bf6c::func_v3() {
+void CCommuFieldUpper::func_v3() {
     struct Unk01ff8050B **v1;
 
     v1 = mUnk_04;
     (*v1)->mUnk_14(v1);
 }
 
-void UnkStruct_0204bf6c::func_v4() {
+void CCommuFieldUpper::func_v4() {
     struct Unk01ff8050B **v1;
     struct Unk01ff8050B **v2;
 
@@ -435,7 +435,7 @@ void UnkStruct_0204bf6c::func_v4() {
     mUnk_08 = 0;
 }
 
-s32 UnkStruct_0204bf6c::func_v5() {
+s32 CCommuFieldUpper::func_v5() {
     struct Unk01ff8050B **v1;
     s32 v2;
     struct Unk01ff8050B **v3;

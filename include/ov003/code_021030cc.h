@@ -13,24 +13,24 @@ struct Unkov003_02103694Z;
 struct Unkov003_0210a90c;
 struct Unkov003_0211e4dc;
 
-struct Unkov003_0210a974 : public UnkStruct_020a29a4 {
-    Unkov003_0210a974(UnkStruct_020103f4 *a1) : mUnk_0c(a1) {}
+struct Unkov003_0210a974 : public CDrawable {
+    Unkov003_0210a974(CActor *a1) : mUnk_0c(a1) {}
     virtual ~Unkov003_0210a974() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     void func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6);
 
-    /* 0c */ UnkStruct_020103f4 *mUnk_0c;
+    /* 0c */ CActor *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ struct Unk0201071cF *mUnk_18;
     /* 1c */ s32 mUnk_1c;
 };
 
-class UnkStruct_02109db8 : public UnkStruct_020103f4 {
+class CSkyActor : public CActor {
 public:
-    UnkStruct_02109db8();
-    virtual ~UnkStruct_02109db8() {}
+    CSkyActor();
+    virtual ~CSkyActor() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);

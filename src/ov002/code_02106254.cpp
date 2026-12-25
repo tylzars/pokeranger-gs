@@ -19,7 +19,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02003060.h"
 
-inline UnkStruct_02124a50::~UnkStruct_02124a50() {}
+inline CUpperScreenBaseReload::~CUpperScreenBaseReload() {}
 
 struct Unkov002_02106254U {
     /* 00 */ s32 mUnk_00;
@@ -32,7 +32,7 @@ char data_ov002_02124744[12] = "Touch%03d";
 u8 data_ov002_02124798[24] = "BinaryFileLoadManage.h";
 u8 data_ov002_021247b0[4] = {0, 0, 0, 0};
 
-s32 UnkStruct_02105db8::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if ((a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
             (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
@@ -57,11 +57,11 @@ s32 UnkStruct_02105db8::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 UnkStruct_02105db8::func_v3(UnkStruct_020d3fe4 *a1) {
+s32 CFieldNpc::func_v3(CFieldContext *a1) {
     return 0;
 }
 
-void UnkStruct_02105db8::func_v5(UnkStruct_020d3fe4 *a1) {}
+void CFieldNpc::func_v5(CFieldContext *a1) {}
 
 struct Unk020a20ec_21 {
     /* 00 */ s32 (*mUnk_00)(...);
@@ -366,7 +366,7 @@ struct Unk02010448_18 {
     /* 3e20 */ struct Unk020a20ec_21 *mUnk_3e20;
 };
 
-s32 UnkStruct_02105db8::func_ov002_021063d8(UnkStruct_020d3fe4 *a1) {
+s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
     struct Unk02021700B *v1;
     char v2[0x20];
 
@@ -395,7 +395,7 @@ struct Unkov002_02106564 {
     /* 1c */ s32 mUnk_1c;
 };
 
-UnkStruct_02106564::UnkStruct_02106564() {
+CFieldUpper::CFieldUpper() {
     mUnk_0c = 0;
     mUnk_04 = 0;
     mUnk_10 = 0;
@@ -405,24 +405,24 @@ UnkStruct_02106564::UnkStruct_02106564() {
     mUnk_14 = 0;
 }
 
-UnkStruct_02106564::~UnkStruct_02106564() {}
+CFieldUpper::~CFieldUpper() {}
 
-void UnkStruct_02106564::func_v2() {}
+void CFieldUpper::func_v2() {}
 
-void UnkStruct_02106564::func_v9() {
+void CFieldUpper::func_v9() {
     func_ov002_021065e8(this);
     mUnk_10 = 0;
 }
 
-s32 UnkStruct_02106564::func_v3() {
+s32 CFieldUpper::func_v3() {
     return 1;
 }
 
-void UnkStruct_02106564::func_v4() {
+void CFieldUpper::func_v4() {
     func_v9();
 }
 
-void func_ov002_021065e8(UnkStruct_02106564 *a0) {
+void func_ov002_021065e8(CFieldUpper *a0) {
     struct Unkov002_02106884B *v1;
     struct Unkov002_02106884B *v2;
 
@@ -444,31 +444,31 @@ void func_ov002_021065e8(UnkStruct_02106564 *a0) {
 
 void UnkStruct_02124a90::func_v6() {}
 
-void func_ov002_02106654(UnkStruct_02106564 *a0, s32 a1) {
+void func_ov002_02106654(CFieldUpper *a0, s32 a1) {
     func_ov002_021065e8(a0);
     a0->mUnk_04 = a1;
     switch (a1) {
         case 0:
             break;
         case 1:
-            a0->mUnk_0c = (struct Unkov002_02106884B *) new UnkStruct_02106cc4;
+            a0->mUnk_0c = (struct Unkov002_02106884B *) new CFieldUpperNormal;
             break;
         case 2:
-            a0->mUnk_0c = (struct Unkov002_02106884B *) new UnkStruct_02108b04;
+            a0->mUnk_0c = (struct Unkov002_02106884B *) new CFieldUpperTarget;
             break;
         case 3:
-            a0->mUnk_0c = (struct Unkov002_02106884B *) new UnkStruct_021089d0;
+            a0->mUnk_0c = (struct Unkov002_02106884B *) new CFieldUpperPokemon;
             break;
         case 4:
-            a0->mUnk_0c = (struct Unkov002_02106884B *) new UnkStruct_021081e0;
+            a0->mUnk_0c = (struct Unkov002_02106884B *) new CFieldUpperSingle;
             break;
         case 5:
-            a0->mUnk_0c = (struct Unkov002_02106884B *) new UnkStruct_02109720;
+            a0->mUnk_0c = (struct Unkov002_02106884B *) new CFieldUpperLobby;
             break;
     }
 }
 
-s32 UnkStruct_02106564::func_v5(s32 a1) {
+s32 CFieldUpper::func_v5(s32 a1) {
     s32 v1;
     struct Unk020aa0c8 *v2;
     s32 v3;
@@ -579,7 +579,7 @@ void func_ov002_02106834(struct Unkov002_02106834 *a0) {
 
 void UnkStruct_02124a90::func_v10() {}
 
-void UnkStruct_02106564::func_ov002_02106860() {
+void CFieldUpper::func_ov002_02106860() {
     struct Unkov002_02106884B *v1;
 
     if (mUnk_04 != 1) {
@@ -591,7 +591,7 @@ void UnkStruct_02106564::func_ov002_02106860() {
     }
 }
 
-void UnkStruct_02106564::func_ov002_02106884() {
+void CFieldUpper::func_ov002_02106884() {
     struct Unkov002_02106884B *v1;
 
     if (mUnk_04 != 1) {
@@ -641,7 +641,7 @@ struct Unk020b61b0_10 {
 };
 
 // non-matching: regs, order: 12 words differ (first +0x8)
-void func_ov002_021068a8(UnkStruct_02106564 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     struct Unk020aa0c8_5 *v3;
     s32 v4;
@@ -777,7 +777,7 @@ s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1) {
             return 1;
         }
     }
-    func_ov002_02106654((UnkStruct_02106564 *) a0, v1);
+    func_ov002_02106654((CFieldUpper *) a0, v1);
     v8 = a0->mUnk_0c;
     ((W02106970 *) v8)->f0c();
     v9 = a0->mUnk_0c;
@@ -893,14 +893,14 @@ s32 func_ov002_02106ca0(struct Unkov002_02106ca0 *a0) {
     return 1;
 }
 
-UnkStruct_02106cc4::UnkStruct_02106cc4() {
+CFieldUpperNormal::CFieldUpperNormal() {
     mUnk_23e8 = 0;
     mUnk_23f4 = 0;
     mUnk_23fc = 0;
     mUnk_2404 = 1;
 }
 
-UnkStruct_02106cc4::~UnkStruct_02106cc4() {
+CFieldUpperNormal::~CFieldUpperNormal() {
     if (mUnk_23fc) {
         delete mUnk_23fc;
         mUnk_23fc = 0;
@@ -938,6 +938,6 @@ void func_ov002_02106eb4(struct Unkov002_02106eb4Z **a0) {
     ((UnkVirtuals *) a0)->func_v17(v3->mUnk_00 >> 0xf, v3->mUnk_04 >> 0xf);
 }
 
-void UnkStruct_02106cc4::func_v3() {
+void CFieldUpperNormal::func_v3() {
     func_v14();
 }

@@ -150,7 +150,7 @@ void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
                 a0->mUnk_27c[0].mUnk_14 = v1->mUnk_08;
                 func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_27c[0]);
                 MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
-                ((UnkStruct_0202902c *) a0)->func_02029424(&a0->mUnk_330[0], 0);
+                ((CEnvEffectBase *) a0)->func_02029424(&a0->mUnk_330[0], 0);
                 func_0203c2fc_inline(v1->mUnk_0c, v1->mUnk_10, 0);
                 {
                     s32 p0 = a0->mUnk_254[0];
@@ -172,7 +172,7 @@ void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
                 a0->mUnk_27c[1].mUnk_14 = v1->mUnk_08;
                 func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_27c[1]);
                 MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
-                ((UnkStruct_0202902c *) a0)->func_02029424(&a0->mUnk_330[1], 1);
+                ((CEnvEffectBase *) a0)->func_02029424(&a0->mUnk_330[1], 1);
                 v1->mUnk_2c += v1->mUnk_24;
                 v1->mUnk_30 += v1->mUnk_28;
                 func_0203c2fc_inline(v1->mUnk_0c + (v1->mUnk_2c >> 0xc), v1->mUnk_10 + (v1->mUnk_30 >> 0xc), 0);
@@ -258,7 +258,7 @@ void UnkStruct_0203bfec::func_v27(s32 a1) {}
 void UnkStruct_0203bfec::func_v28() {}
 
 s32 UnkStruct_0203bfec::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    UnkStruct_0202902c::func_v2(a1, a2);
+    CEnvEffectBase::func_v2(a1, a2);
 }
 
 struct Unk020a1e78_6 {
@@ -324,7 +324,7 @@ static inline s16 func_0203c828_inline(s32 a0) {
 }
 
 void UnkStruct_0203c7f8::func_v7(struct Unk02033348B *a1) {
-    UnkStruct_0203329c::func_v7(a1);
+    CEnvEffectPrimTri::func_v7(a1);
     mUnk_154.mUnk_2c = a1->mUnk_60;
     mUnk_154.mUnk_2e = a1->mUnk_62;
     mUnk_154.mUnk_60 = a1->mUnk_54 * 2;
@@ -440,5 +440,5 @@ void UnkStruct_0203c7f8::func_v9() {
         func_0200119c(v5);
         mUnk_154.mUnk_50 = 0;
     }
-    UnkStruct_0203329c::func_v9();
+    CEnvEffectPrimTri::func_v9();
 }

@@ -23,26 +23,25 @@ struct Unkov023_020d3f94Z;
 struct Unkov023_020d5a7cY;
 struct Unkov023_020d5a7cZ;
 
-class UnkStruct_020d9184 : public UnkStruct_020a29a4 {
+class UnkStruct_020d9184 : public CDrawable {
 public:
-    UnkStruct_020d9184(UnkStruct_020103f4 *a1) : mUnk_0c(a1) {}
+    UnkStruct_020d9184(CActor *a1) : mUnk_0c(a1) {}
     virtual ~UnkStruct_020d9184() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
-    /* 0c */ UnkStruct_020103f4 *mUnk_0c;
+    /* 0c */ CActor *mUnk_0c;
 };
 
-class UnkStruct_020d91b8 : public UnkStruct_020103f4 {
+class CWaterActor : public CActor {
 public:
-    UnkStruct_020d91b8()
-        : mUnk_1d4(1), mUnk_1d8(0), mUnk_1e8(0), mUnk_1ec(0), mUnk_214(this), mUnk_32c(0), mUnk_338(0) {
+    CWaterActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1e8(0), mUnk_1ec(0), mUnk_214(this), mUnk_32c(0), mUnk_338(0) {
         MI_CpuFill8(mUnk_224, 0, 0x100);
         mUnk_1dc = 0;
         mUnk_1e0 = 0;
         mUnk_1e4 = 0;
     }
-    virtual ~UnkStruct_020d91b8() {}
+    virtual ~CWaterActor() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
@@ -65,15 +64,15 @@ public:
     /* 338 */ s32 mUnk_338;
 };
 
-class UnkStruct_020d9364 : public UnkStruct_020d91b8 {
+class UnkStruct_020d9364 : public CWaterActor {
 public:
     virtual ~UnkStruct_020d9364();
     virtual void func_v2(s32 a1);
 };
 
-class UnkStruct_020d35ac : public UnkStruct_020d91b8 {
+class CWaterEnemyObject : public CWaterActor {
 public:
-    UnkStruct_020d35ac();
+    CWaterEnemyObject();
     void func_ov023_020d395c();
     void func_ov023_020d39c4();
     void func_ov023_020d3a60();
@@ -82,7 +81,7 @@ public:
     void func_ov023_020d3ccc();
     void func_ov023_020d3f3c();
     void func_ov023_020d3fbc();
-    virtual ~UnkStruct_020d35ac();
+    virtual ~CWaterEnemyObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 

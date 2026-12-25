@@ -6,8 +6,8 @@
 struct Unk020400b0_6;
 struct Unk020409c4W;
 struct Unk01ff8050B;
-class UnkStruct_02040b98;
-class UnkStruct_02040e30;
+class CMapPlacementDataLayerWallAttribute;
+class CMapPlacementDataLayerFloorAttribute;
 struct Unk02040860;
 struct Unk02040d48C;
 struct Unk020417a4Z;
@@ -34,11 +34,11 @@ struct Unk020418ac {
     /* b4 */ s32 mUnk_b4;
 };
 
-class UnkStruct_020406b0 {
+class CMapPlacementDataLayerEventRect {
 public:
-    UnkStruct_020406b0() : mUnk_04(0), mUnk_08(0) {}
+    CMapPlacementDataLayerEventRect() : mUnk_04(0), mUnk_08(0) {}
     virtual s32 func_v0();
-    virtual ~UnkStruct_020406b0() {
+    virtual ~CMapPlacementDataLayerEventRect() {
         func_v4();
     }
     virtual s32 func_v3(s32 a1);
@@ -48,11 +48,11 @@ public:
     /* 8 */ void *mUnk_08;
 };
 
-class UnkStruct_02040e30 {
+class CMapPlacementDataLayerFloorAttribute {
 public:
-    UnkStruct_02040e30() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    CMapPlacementDataLayerFloorAttribute() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
     virtual s32 func_v0();
-    virtual ~UnkStruct_02040e30() {
+    virtual ~CMapPlacementDataLayerFloorAttribute() {
         func_v4();
     }
     virtual s32 func_v3(s32 a1);
@@ -71,15 +71,15 @@ struct Unk02040e90B : public Unk0200a910 {
     ~Unk02040e90B() {}
 };
 
-class UnkStruct_02040e90 {
+class CFieldUpperMap {
 public:
     void func_02041454(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_020416f8(s32 *a1, s32 *a2, s32 *a3, s32 *a4);
     void func_020417f0(s32 a1, s32 a2);
     void func_020417fc(s32 a1, s32 a2);
     void *func_02041830();
-    UnkStruct_02040e90();
-    virtual ~UnkStruct_02040e90();
+    CFieldUpperMap();
+    virtual ~CFieldUpperMap();
     virtual void func_v2();
     virtual s32 func_v3(s32 a1, s32 a2, s32 a3);
     virtual void func_v4();
@@ -121,19 +121,19 @@ public:
     /* 00d0 */ u8 pad_d0[0x27fc];
 };
 
-s32 func_02040834(UnkStruct_02040b98 *a0, s32 a1);
-s32 func_02040860(UnkStruct_02040b98 *a0, struct Unk02040860 *a1, struct Unk02040d48C *a2);
-s32 func_020408e0(UnkStruct_02040b98 *a0, struct Unk02040d48C *a1);
-s32 func_02040910(UnkStruct_02040b98 *a0, struct Unk02040860 *a1);
+s32 func_02040834(CMapPlacementDataLayerWallAttribute *a0, s32 a1);
+s32 func_02040860(CMapPlacementDataLayerWallAttribute *a0, struct Unk02040860 *a1, struct Unk02040d48C *a2);
+s32 func_020408e0(CMapPlacementDataLayerWallAttribute *a0, struct Unk02040d48C *a1);
+s32 func_02040910(CMapPlacementDataLayerWallAttribute *a0, struct Unk02040860 *a1);
 s32 func_02040948(s32 a0);
 s32 func_02040964(s32 a0);
 s32 func_02040980(s32 a0);
 s32 func_0204099c(s32 a0);
 s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1);
-s32 func_02040d1c(UnkStruct_02040e30 *a0, s32 a1);
-s32 func_02040d48(UnkStruct_02040e30 *a0, struct Unk02040860 *a1, struct Unk02040d48C *a2);
-s32 func_02040dc8(UnkStruct_02040e30 *a0, struct Unk02040d48C *a1);
-s32 func_02040df8(UnkStruct_02040e30 *a0, struct Unk02040860 *a1);
+s32 func_02040d1c(CMapPlacementDataLayerFloorAttribute *a0, s32 a1);
+s32 func_02040d48(CMapPlacementDataLayerFloorAttribute *a0, struct Unk02040860 *a1, struct Unk02040d48C *a2);
+s32 func_02040dc8(CMapPlacementDataLayerFloorAttribute *a0, struct Unk02040d48C *a1);
+s32 func_02040df8(CMapPlacementDataLayerFloorAttribute *a0, struct Unk02040860 *a1);
 s32 func_020411ac(void);
 void func_020411b4(struct Unk01ff8050B **a0);
 void func_020411b8(struct Unk020418ac *a0);

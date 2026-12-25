@@ -59,19 +59,19 @@ s32 func_ov027_020e28a4(struct Unkov027_020e2664_3 *a0, s32 a1) {
     switch (a1) {
         case 0x1f:
             func_ov027_020de150(a0->mUnk_08, 5);
-            ((UnkStruct_020dae58 *) a0->mUnk_08)->func_ov027_020db608(v1, 0);
+            ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020db608(v1, 0);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_0c, 0, 0x1f, 7);
             a0->mUnk_00 = 1;
             a0->mUnk_04 = 0;
-            ((UnkStruct_020dae58 *) a0->mUnk_08)->func_ov027_020de084(1);
+            ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020de084(1);
             break;
         case 0x20:
             func_ov027_020de150(a0->mUnk_08, 6);
-            ((UnkStruct_020dae58 *) a0->mUnk_08)->func_ov027_020db608(v1, 0);
+            ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020db608(v1, 0);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_0c, 0, 0x20, 9);
             a0->mUnk_00 = 2;
             a0->mUnk_04 = 0;
-            ((UnkStruct_020dae58 *) a0->mUnk_08)->func_ov027_020de084(0);
+            ((CRangerNetScene *) a0->mUnk_08)->func_ov027_020de084(0);
             break;
         default:
             v1 = 0;

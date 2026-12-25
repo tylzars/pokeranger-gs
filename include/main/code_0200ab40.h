@@ -17,7 +17,7 @@ struct Unk0200ad34C;
 struct Unk0200b248Z;
 struct Unk0200b29cZ;
 struct Unk0200b2c0;
-struct Unk0200b300;
+struct CG2DCell;
 struct Unk0200b300B;
 struct Unk0200b300D;
 struct Unk0200b4c0Y;
@@ -66,9 +66,9 @@ struct Unk0200b29cZ {
     /* 80 */ s32 mUnk_80;
 };
 
-struct Unk0200b300 {
-    Unk0200b300();
-    ~Unk0200b300();
+struct CG2DCell {
+    CG2DCell();
+    ~CG2DCell();
 
     /* 00 */ struct Unk0200ad34 *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -154,20 +154,20 @@ struct Unk02016fb8X {
     /* 260 */ s32 pad_260[901];
 };
 
-class UnkStruct_0200d41c : public UnkStruct_02002078 {
+class CNCERFile : public CBinaryFile {
 public:
-    UnkStruct_0200d41c();
+    CNCERFile();
     s32 func_02069f08(struct Unk02069ed8 **a1);
-    virtual ~UnkStruct_0200d41c();
+    virtual ~CNCERFile();
     virtual s32 func_v2();
 
     /* 18 */ struct Unk02069ed8 *mUnk_18;
 };
 
-class UnkStruct_0200d554 : public UnkStruct_02002078 {
+class CNANRFile : public CBinaryFile {
 public:
-    UnkStruct_0200d554();
-    virtual ~UnkStruct_0200d554();
+    CNANRFile();
+    virtual ~CNANRFile();
     virtual s32 func_v2();
 
     /* 18 */ s32 mUnk_18;
@@ -177,10 +177,10 @@ struct UnkStruct_0200ab40 {
     UnkStruct_0200ab40();
     ~UnkStruct_0200ab40();
 
-    /* 00 */ UnkStruct_0200d254 mUnk_00;
-    /* 1c */ UnkStruct_0200d358 mUnk_1c;
-    /* 38 */ UnkStruct_0200d41c mUnk_38;
-    /* 54 */ UnkStruct_0200d554 mUnk_54;
+    /* 00 */ CNCGRFile mUnk_00;
+    /* 1c */ CNCLRFile mUnk_1c;
+    /* 38 */ CNCERFile mUnk_38;
+    /* 54 */ CNANRFile mUnk_54;
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
 };
@@ -205,4 +205,4 @@ void func_0200b294(void *a0);
 void func_0200b298(void **a0);
 void func_0200b29c(struct Unk0200b29cZ *a0);
 void func_0200b2c0(struct Unk0200b2c0_2 *a0);
-s32 func_0200b300(struct Unk0200b300 *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5);
+s32 func_0200b300(struct CG2DCell *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5);

@@ -30,7 +30,7 @@ public:
     virtual s32 func_v35(s32 a1);
     virtual s32 func_v36(s32 a1);
     virtual s32 func_v38();
-    virtual s32 func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
+    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v52();

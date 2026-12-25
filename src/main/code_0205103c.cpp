@@ -28,13 +28,13 @@ static inline void func_0205103c_inline3(struct Unk0205103c *a, u16 b, s32 c) {
     a->mUnk_210.mUnk_04 = a->mUnk_208.mUnk_04 + MUL_FIXED12_ROUNDED(d, c);
 }
 
-static inline void func_0205103c_inline4(UnkStruct_020507c0 *a, struct Unk0205103c *b, u16 c, s32 d) {
+static inline void func_0205103c_inline4(CActorEffect *a, struct Unk0205103c *b, u16 c, s32 d) {
     s32 e = func_0205103c_inline6(c);
     s32 f = func_0205103c_inline5(c);
     a->func_v9(b->mUnk_200.mUnk_00 + MUL_FIXED12_ROUNDED(e, d), b->mUnk_200.mUnk_04 + MUL_FIXED12_ROUNDED(f, d));
 }
 
-void UnkStruct_020507c0::func_v25() {
+void CActorEffect::func_v25() {
     struct Unk0205103c *a = (struct Unk0205103c *) this;
 
     if (a->mUnk_240 == 0 && a->mUnk_1ec != 0) {

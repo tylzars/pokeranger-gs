@@ -21,7 +21,7 @@
 #include "main/code_0200fbcc.h"
 
 // non-matching: regs, sched: 18 words differ (first +0x10c)
-void UnkStruct_020dcc04::func_v22() {
+void CMultiPlayQuestStartScene::func_v22() {
     char b28[128];
     s32 v1 = func_02001154();
 
@@ -42,7 +42,7 @@ void UnkStruct_020dcc04::func_v22() {
                           0x58, 0, 1, 1, 0);
     s32 v2 = ((u16 *) func_0204b8b8(&data_020bcf34, mUnk_23cc))[3];
     s32 v3 = v2 / 100 * 60 + v2 % 100;
-    mUnk_2428 = new UnkStruct_020d11c0(&mUnk_10, 0, 0, 1, 0, 2, 3, 0, v3, 60);
+    mUnk_2428 = new CAnimatedTimeCounter(&mUnk_10, 0, 0, 1, 0, 2, 3, 0, v3, 60);
     mUnk_2428->func_ov026_020d1458();
     mUnk_10.func_02016dfc(0, 0, 1);
     mUnk_10.func_02016dfc(0, 1, 1);
@@ -68,7 +68,7 @@ void UnkStruct_020dcc04::func_v22() {
         struct Unk02010668 *v5 =
             func_0200e724((struct Unk0200e724Z *) &mUnk_2440,
                           mUnk_240c.mUnk_00.mUnk_00[mUnk_23d4[i]] == 0 ? 0x6a1 : 0x6ac, 0x21, 0x2c, 0, 0, 0, 0, 0, 0);
-        mUnk_2478[i] = new UnkStruct_020103f4();
+        mUnk_2478[i] = new CActor();
         mUnk_2478[i]->func_02010668(v5, 0);
         mUnk_2478[i]->func_v5(1, 0);
         mUnk_2478[i]->func_v9(v4[i] << 12, 0x30000);
@@ -85,7 +85,7 @@ void UnkStruct_020dcc04::func_v22() {
     mUnk_10.func_020175b4(0, 6, 8, 0xc5, 1);
     func_ov026_020ddc28(0);
     if (mUnk_23d0 > 1) {
-        func_02062400((UnkStruct_020dc1ec *) this, 0, 0xa, 0);
+        func_02062400((CMultiPlayQuestSelectMemberScene *) this, 0, 0xa, 0);
         return;
     }
     mUnk_10.func_02016d6c(0, 0xa, 0);

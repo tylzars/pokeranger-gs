@@ -19,7 +19,7 @@ struct Unkov028_020d548cY;
 struct Unkov028_020d548cZ;
 struct Unkov028_020d82a0;
 
-class UnkStruct_020dcfe4 : public UnkStruct_02012764 {
+class UnkStruct_020dcfe4 : public CActorManage {
 public:
     UnkStruct_020dcfe4() : mUnk_14(-1) {}
     virtual ~UnkStruct_020dcfe4();
@@ -30,7 +30,7 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-class UnkStruct_020dd120 : public UnkStruct_020103f4 {
+class UnkStruct_020dd120 : public CActor {
 public:
     UnkStruct_020dd120() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0), mUnk_200(this) {}
     virtual ~UnkStruct_020dd120() {}
@@ -46,14 +46,14 @@ public:
     /* 200 */ UnkStruct_020dd108 mUnk_200;
 };
 
-class UnkStruct_020dd06c : public UnkStruct_020a29a4 {
+class UnkStruct_020dd06c : public CDrawable {
 public:
-    UnkStruct_020dd06c(UnkStruct_020103f4 *a1) : mUnk_0c(a1) {}
+    UnkStruct_020dd06c(CActor *a1) : mUnk_0c(a1) {}
     virtual ~UnkStruct_020dd06c() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
-    /* 0c */ UnkStruct_020103f4 *mUnk_0c;
+    /* 0c */ CActor *mUnk_0c;
     /* 10 */ u8 pad_10[0x14];
 };
 

@@ -449,18 +449,18 @@ void func_ov028_020db37c(struct Unkov028_020db37c *a0) {
 }
 
 void func_ov028_020db38c(s32 a0) {
-    UnkStruct_020064ac *v1;
-    UnkStruct_020064ac *v2;
+    CBGText *v1;
+    CBGText *v2;
     u16 *v3;
     void *v4;
     s32 i;
 
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 1, 0xe, 0x1000117);
-    v1 = new UnkStruct_020064ac();
+    v1 = new CBGText();
     func_02006544(v1, 2, 2, 1);
     v1->func_v2(1);
-    v2 = new UnkStruct_020064ac();
+    v2 = new CBGText();
     func_02006544(v2, 4, 0xf, 1);
     v2->func_v2(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;

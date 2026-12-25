@@ -15,7 +15,7 @@ struct Unkov030_020d4fa0Z;
 struct Unkov030_020d5038;
 struct Unkov030_020d5038B;
 
-class UnkStruct_020d48c4 : public UnkStruct_020d2c44 {
+class UnkStruct_020d48c4 : public CSignMemoInputState {
 public:
     UnkStruct_020d48c4();
     ~UnkStruct_020d48c4();

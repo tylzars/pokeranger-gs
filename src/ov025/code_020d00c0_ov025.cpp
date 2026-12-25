@@ -62,9 +62,9 @@ u8 data_ov025_020d27bc[16] = "ReleaseResource";
 u8 data_ov025_020d2824[24] = {0x44, 0x6f, 0x75, 0x62, 0x6c, 0x65, 0x53, 0x63, 0x72, 0x65, 0x65, 0x6e,
                               0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0};
 
-UnkStruct_ov025_020d00c0::UnkStruct_ov025_020d00c0() {}
+CDoubleScreenScene::CDoubleScreenScene() {}
 
-UnkStruct_ov025_020d00c0::~UnkStruct_ov025_020d00c0() {}
+CDoubleScreenScene::~CDoubleScreenScene() {}
 
 // non-matching: regs, sched: 29 words differ (first +0xcc)
 void func_ov025_020d00e8(void) {
@@ -183,19 +183,19 @@ void func_ov025_020d0290(struct Unkov025_020d0290 *a0) {
     func_02002960((*(struct Unk020aa2d4_12 **) &data_020aa2d4), 0, ((u8 *) &data_ov025_020d2824), 0x81,
                   data_ov025_020d27ac);
     a0->mUnk_14 = ((struct Unkov025_020d2b10_m *) &data_ov025_020d2b10);
-    ((UnkStruct_ov025_020d00c0 *) a0)->func_ov025_020d0310();
+    ((CDoubleScreenScene *) a0)->func_ov025_020d0310();
     func_020224f0(((struct Unk020b61b0_29 *) &data_020b61b0), 0, 0x1e, 0);
     func_020224f0(((struct Unk020b61b0_29 *) &data_020b61b0), 1, 0x1e, 0);
 }
 
-void UnkStruct_ov025_020d00c0::func_ov025_020d0310() {
+void CDoubleScreenScene::func_ov025_020d0310() {
     func_02065930(0xc, (u8 *) data_ov025_020d28a8);
     data_020b617c.func_02021c8c();
     func_ov025_020d0588((struct Unkov025_020d0588Y_2 *) mUnk_14);
     func_ov025_020d05e4((struct Unkov025_020d2b10_m *) mUnk_14);
 }
 
-void UnkStruct_ov025_020d00c0::func_v12() {
+void CDoubleScreenScene::func_v12() {
     func_020028bc((struct Unk020028bcY *) data_020aa2d4);
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov025_020d2824, 0xb2, data_ov025_020d27bc);
     func_ov025_020d06a0((struct Unkov025_020d06a0Y_2 *) mUnk_14);
@@ -203,11 +203,11 @@ void UnkStruct_ov025_020d00c0::func_v12() {
     func_0206515c();
 }
 
-s32 UnkStruct_ov025_020d00c0::func_v2() {
+s32 CDoubleScreenScene::func_v2() {
     func_ov025_020d03bc(this, mUnk_14, 0);
 }
 
-s32 func_ov025_020d03bc(UnkStruct_ov025_020d00c0 *a0, UnkStruct_020d284c *a1, s32 a2) {
+s32 func_ov025_020d03bc(CDoubleScreenScene *a0, UnkStruct_020d284c *a1, s32 a2) {
     s32 v1;
     s32 v2;
 
@@ -220,7 +220,7 @@ s32 func_ov025_020d03bc(UnkStruct_ov025_020d00c0 *a0, UnkStruct_020d284c *a1, s3
     return v1;
 }
 
-void UnkStruct_ov025_020d00c0::func_v3() {
+void CDoubleScreenScene::func_v3() {
     func_ov025_020d03f4((struct Unkov025_020d03f4 *) this);
 }
 
@@ -289,7 +289,7 @@ void func_ov025_020d049c(s32 a0) {
     ((s32(*)(...)) func_ov025_020d07b8)(*(s32 *) ((u8 *) a0 + 0x14));
 }
 
-void UnkStruct_ov025_020d00c0::func_v7(s32 a1) {
+void CDoubleScreenScene::func_v7(s32 a1) {
     s32 v1;
     struct Unkov025_020d04acZ *v2;
     struct Unkov025_020d04acZ *v3;
@@ -404,7 +404,7 @@ void func_ov025_020d06a0(struct Unkov025_020d06a0Y_2 *a0) {
 }
 
 void func_ov025_020d0728(UnkStruct_020d284c *a0, s32 a1) {
-    UnkStruct_02012764 *v3;
+    CActorManage *v3;
     s32 v2;
     s32 v1;
 
@@ -425,7 +425,7 @@ void func_ov025_020d0728(UnkStruct_020d284c *a0, s32 a1) {
 }
 
 void func_ov025_020d0788(UnkStruct_020d284c *a0) {
-    UnkStruct_02012764 *v1;
+    CActorManage *v1;
 
     if ((a0->mUnk_14c & 0x20) != 0) {
         v1 = a0->mUnk_148;
@@ -461,11 +461,11 @@ void UnkStruct_020d284c::func_v0() {
 
 UnkStruct_020d284c::~UnkStruct_020d284c() {}
 
-UnkStruct_020d0890::UnkStruct_020d0890() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+CDoubleScreenColorFilter::CDoubleScreenColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }
 
-void UnkStruct_020d0890::func_ov025_020d08c8(s32 a1, s32 a2, s32 a3, s32 a4) {
+void CDoubleScreenColorFilter::func_ov025_020d08c8(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_24 = 0;
     mUnk_20 = a3;
     mUnk_18 = a1 << 0xc;
@@ -474,7 +474,7 @@ void UnkStruct_020d0890::func_ov025_020d08c8(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_0c = (mUnk_0c | 1) & ~2;
 }
 
-void func_ov025_020d0900(UnkStruct_020d0890 *a0, s32 a1) {
+void func_ov025_020d0900(CDoubleScreenColorFilter *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -501,14 +501,14 @@ void func_ov025_020d0900(UnkStruct_020d0890 *a0, s32 a1) {
     }
 }
 
-void func_ov025_020d0994(UnkStruct_020d0890 *a0) {
+void func_ov025_020d0994(CDoubleScreenColorFilter *a0) {
     if ((a0->mUnk_0c & 1) == 0) {
         return;
     }
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-s32 UnkStruct_020d0890::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDoubleScreenColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000454 = 0;
     reg_G3_MTX_SCALE = 0x1000000;
     reg_G3_MTX_SCALE = 0x1000000;
@@ -597,7 +597,7 @@ s32 func_ov025_020d0b50(struct Unkov025_020d0b0c *a0) {
     v3 = a0->mUnk_08;
     v4 = &data_ov025_020d2b28;
     if (v4) {
-        ((UnkStruct_020d0890 *) v4)->func_ov025_020d08c8(v1, v2, v3, 0x10000);
+        ((CDoubleScreenColorFilter *) v4)->func_ov025_020d08c8(v1, v2, v3, 0x10000);
     }
     return 0;
 }

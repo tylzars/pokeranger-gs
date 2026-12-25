@@ -4,7 +4,7 @@
 #include "main/code_020422a4.h"
 
 struct Unk020b8a92;
-class UnkStruct_0210cd90;
+class CCommuContext;
 struct Unkov002_0210e664Z;
 struct Unkov002_0210ea5cV;
 struct Unkov002_0210ea5cZ;
@@ -60,4 +60,4 @@ extern u8 data_ov002_0212c988[];
 extern u8 data_ov002_0212cc78[];
 extern u8 data_ov002_0212cf00[];
 
-s32 func_ov002_0210ea5c(UnkStruct_0210cd90 *a0, s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3);
+s32 func_ov002_0210ea5c(CCommuContext *a0, s32 a1, struct Unkov002_0210ea5cZ *a2, s32 a3);

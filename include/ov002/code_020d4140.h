@@ -17,6 +17,6 @@ extern struct UnkStruct_020dad98 data_ov002_021260f0;
 extern struct UnkStruct_020ed510B data_ov002_021298fc;
 extern struct UnkStruct_02012934 data_ov002_0212992c;
 extern struct UnkStruct_02012934 data_ov002_02129960;
-extern struct UnkStruct_02106564 data_ov002_02129980;
+extern struct CFieldUpper data_ov002_02129980;
 
 void func_02052d50();

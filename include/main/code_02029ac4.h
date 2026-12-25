@@ -39,7 +39,7 @@ struct Unk0202a290V {
     virtual ~Unk0202a290V();
 };
 
-class UnkStruct_0202a3c8 : public UnkStruct_0202902c {
+class UnkStruct_0202a3c8 : public CEnvEffectBase {
 public:
     void func_0202a97c(s32 a1);
     UnkStruct_0202a3c8();
@@ -84,7 +84,7 @@ struct Unkov003_02102004 {
     /* 58 */ s32 mUnk_58;
 };
 
-class UnkStruct_0211d438 : public UnkStruct_02012764 {
+class UnkStruct_0211d438 : public CActorManage {
 public:
     UnkStruct_0211d438()
         : mUnk_14(0xa), mUnk_18(0), mUnk_1c(0x200000), mUnk_20(0), mUnk_24(0x80000), mUnk_30(-0x80000), mUnk_34(0),

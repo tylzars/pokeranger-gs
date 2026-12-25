@@ -45,7 +45,7 @@ UnkStruct_020dfbb0::~UnkStruct_020dfbb0() {}
 s32 UnkStruct_020dfbb0::func_v2() {
     s32 v1;
 
-    v1 = UnkStruct_02061d18::func_v2();
+    v1 = CMultiPlayMenuScene::func_v2();
     mUnk_23c4->func_02017f4c(0x1000);
     return v1;
 }
@@ -56,7 +56,7 @@ struct Unkov026_020dfd88Z {
 };
 
 void func_ov026_020dfd88(struct Unkov026_020dfd88Z *a0) {
-    ((UnkStruct_02061d18 *) a0)->UnkStruct_02061d18::func_v5();
+    ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v5();
     func_0201831c(a0->mUnk_23c4);
 }
 
@@ -66,7 +66,7 @@ struct Unkov026_020dfda4 {
 };
 
 void func_ov026_020dfda4(struct Unkov026_020dfda4 *a0, s32 a1) {
-    ((UnkStruct_02061d18 *) a0)->UnkStruct_02061d18::func_v7(a1);
+    ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v7(a1);
     func_02018320((struct Unk02018320_2 *) a0->mUnk_23c4);
 }
 
@@ -255,7 +255,7 @@ void func_ov026_020e0330(UnkStruct_020dfbb0 *a0) {
         v3 = func_0200e724((struct Unk0200e724Z *) &a0->mUnk_24b8,
                            a0->mUnk_2494.mUnk_00.mUnk_00[a0->mUnk_245c[v1]] == 0 ? 0x6a1 : 0x6ac, 0x40, 0x2c, 0, 0, 0,
                            0, 0, 0);
-        a0->mUnk_24f0[v1] = new UnkStruct_020103f4();
+        a0->mUnk_24f0[v1] = new CActor();
         a0->mUnk_24f0[v1]->func_02010668(v3, 0);
         a0->mUnk_24f0[v1]->func_v5(0x40, 0);
         v4 = v2[v1];

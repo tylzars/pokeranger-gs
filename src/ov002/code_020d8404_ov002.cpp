@@ -46,7 +46,7 @@ u8 data_ov002_021291c0[12];
 u8 data_ov002_02129234[16];
 u8 data_ov002_02129244[4];
 
-void *UnkStruct_020d3fe4::func_v14(s32 a1) {
+void *CFieldContext::func_v14(s32 a1) {
     switch (a1) {
         case 1:
             return data_ov002_02126158;
@@ -1134,40 +1134,40 @@ void func_ov002_020d8870(struct Unkov002_020d8870X_2 *a0) {
     a0->mUnk_22a8 = 1;
 }
 
-s32 UnkStruct_020d3fe4::func_v21(s32 a1) {
+s32 CFieldContext::func_v21(s32 a1) {
     return func_0205d7a0(&data_020bd32c) & 0xff;
 }
 
-s32 UnkStruct_020d3fe4::func_v22(s32 a1) {
+s32 CFieldContext::func_v22(s32 a1) {
     return (*(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x3d) ^
             *(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x1ded)) &
            0xff;
 }
 
-s32 UnkStruct_020d3fe4::func_v23() {
+s32 CFieldContext::func_v23() {
     return *(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x3e);
 }
 
-s32 UnkStruct_020d3fe4::func_v24() {
+s32 CFieldContext::func_v24() {
     return func_0205d7fc(&data_020bd32c) & 0xff;
 }
 
-void UnkStruct_020d3fe4::func_v25(s32 a1, s32 a2) {
+void CFieldContext::func_v25(s32 a1, s32 a2) {
     mUnk_2184->func_ov002_020d4140_inline(a1);
 }
 
-void UnkStruct_020d3fe4::func_v26(s32 a1, s32 a2) {
+void CFieldContext::func_v26(s32 a1, s32 a2) {
     func_0205d3ac(&data_020bd32c, a1);
     func_0205a2a8((*(void **) ((u8 *) this + 0x2184)), a1, 1);
 }
 
-void UnkStruct_020d3fe4::func_v27(s32 a1) {
+void CFieldContext::func_v27(s32 a1) {
     *(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x3e) = a1;
 }
 
-void UnkStruct_020d3fe4::func_v28() {}
+void CFieldContext::func_v28() {}
 
-s32 UnkStruct_020d3fe4::func_v30() {
+s32 CFieldContext::func_v30() {
     return *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x1df4);
 }
 
@@ -1279,15 +1279,15 @@ s32 func_ov002_020d89dc(struct Unkov002_020d89dc *a0) {
     s32 v6;
 
     v1 = 0;
-    v2 = (struct Unk0203f478B_3 *) ((UnkStruct_0203f3b8 *) &data_020b7954)->func_0203f478(a0->mUnk_1f30);
+    v2 = (struct Unk0203f478B_3 *) ((CFieldMapDataManage *) &data_020b7954)->func_0203f478(a0->mUnk_1f30);
     if (v2) {
         v3 = &a0->mUnk_1f74;
         v1 = v2->mUnk_6c[0];
         if (v3 && (v4 = (struct Unk020400b0_9 *) func_0203fdd8((struct Unk0203f8f4Z *) v3, 8))) {
             v5 = (Unkov002_020d89dcZ **) (((UnkVirtuals *) a0)->func_v11(-1));
-            v6 = func_02040d1c(
-                (UnkStruct_02040e30 *) v4,
-                func_02040df8((UnkStruct_02040e30 *) v4, (struct Unk02040860 *) ((UnkVirtuals *) v5)->func_v11()));
+            v6 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v4,
+                               func_02040df8((CMapPlacementDataLayerFloorAttribute *) v4,
+                                             (struct Unk02040860 *) ((UnkVirtuals *) v5)->func_v11()));
             if (v6 >= 0 && v6 <= 0xe) {
                 v1 = v2->mUnk_6c[v6];
             } else if (v6 <= 0x16) {
@@ -1363,18 +1363,18 @@ s32 func_ov002_020d8b90(struct Unkov002_020d8b90 *a0) {
     return v3;
 }
 
-UnkStruct_020fb120 *UnkStruct_020d3fe4::func_v34() {
-    return new UnkStruct_020fb120();
+CFieldWildPokemon *CFieldContext::func_v34() {
+    return new CFieldWildPokemon();
 }
 
-inline UnkStruct_02121764::~UnkStruct_02121764() {}
+inline CFieldPartyManage::~CFieldPartyManage() {}
 
 inline UnkStruct_021217b4::~UnkStruct_021217b4() {}
 
-void func_ov002_020d8bd0(UnkStruct_020d3fe4 *a0) {
+void func_ov002_020d8bd0(CFieldContext *a0) {
     func_ov002_020ea670((struct Unkov002_020ea270 *) a0->func_v13(-1));
     {
-        UnkStruct_02121764 b1;
+        CFieldPartyManage b1;
         func_02012ae0((struct Unk02012ae0_8 *) func_ov002_020d4ccc());
     }
     a0->mUnk_12c->func_v7();
@@ -1386,7 +1386,7 @@ void func_ov002_020d8bd0(UnkStruct_020d3fe4 *a0) {
     a0->func_ov002_020da31c();
 }
 
-struct UnkStruct_020ea39c *UnkStruct_020d3fe4::func_v13(s32 a1) {
+struct UnkStruct_020ea39c *CFieldContext::func_v13(s32 a1) {
     return (struct UnkStruct_020ea39c *) &mUnk_130;
 }
 

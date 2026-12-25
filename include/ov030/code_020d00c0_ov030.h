@@ -21,7 +21,7 @@ public:
     virtual void *func_v0(s32 a1);
 
     /* 04 */ u8 pad_04[0x14];
-    /* 18 */ UnkStruct_0200e470 mUnk_18;
+    /* 18 */ CActorDataManage mUnk_18;
 };
 
 struct Unkov030_020d0940 {

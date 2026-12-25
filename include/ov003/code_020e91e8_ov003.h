@@ -18,21 +18,21 @@ struct Unkov003_020e94a0;
 struct Unkov003_020e9580B;
 struct Unkov003_020e97c8;
 struct Unkov003_020ea56cV;
-class UnkStruct_02052d68;
+class CPokemonSkill;
 struct Unkov003_020e94d4X;
 struct Unkov003_020e94d4Y;
 struct Unkov003_020e99d0Z;
 
-class UnkStruct_0211b634 {
+class CCapturePokeAssist {
 public:
-    UnkStruct_0211b634() : mUnk_0c(0) {
+    CCapturePokeAssist() : mUnk_0c(0) {
         s32 i = 0;
         do {
             mUnk_14[i] = 0;
             i++;
         } while (i < 0x10);
     }
-    virtual ~UnkStruct_0211b634();
+    virtual ~CCapturePokeAssist();
     virtual void func_v2() = 0;
     virtual void func_v3() = 0;
     virtual s32 func_v4() = 0;
@@ -51,7 +51,7 @@ public:
     /* 54 */ u8 pad_54[0x4];
 };
 
-class UnkStruct_0211b694 : public UnkStruct_0211b634 {
+class UnkStruct_0211b694 : public CCapturePokeAssist {
 public:
     UnkStruct_0211b694() {}
     virtual ~UnkStruct_0211b694();
@@ -72,8 +72,8 @@ struct Unkov003_020e97c8 {
 
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ UnkStruct_0200ab40 mUnk_0c;
-    /* 084 */ Unk0200b300 mUnk_84;
-    /* 10c */ Unk0200b300 mUnk_10c;
+    /* 084 */ CG2DCell mUnk_84;
+    /* 10c */ CG2DCell mUnk_10c;
 };
 
 struct Unkov003_020e9740 {
@@ -82,7 +82,7 @@ struct Unkov003_020e9740 {
 
     /* 000 */ UnkStruct_0200ab40 mUnk_00[2];
     /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ UnkStruct_02012764 mUnk_f4;
+    /* 0f4 */ CActorManage mUnk_f4;
     /* 108 */ s32 mUnk_108;
     /* 10c */ u8 pad_10c[0x4];
     /* 110 */ Unkov003_020e97c8 mUnk_110[7];
@@ -157,4 +157,4 @@ void func_ov003_020e98b8(struct Unkov003_020e93ac_8 *a0, s32 a1, s32 a2);
 void func_ov003_020e9920(void);
 void func_ov003_020e9924(struct Unkov003_020e94a0_16 *a0);
 s32 func_ov003_020e9b44(s32 a0, s32 a1);
-void func_ov003_020e9e30(struct Unkov003_020ea56cV *a0, s32 a1, UnkStruct_02052d68 *a2);
+void func_ov003_020e9e30(struct Unkov003_020ea56cV *a0, s32 a1, CPokemonSkill *a2);

@@ -8,7 +8,7 @@
 
 struct Unk02012934;
 struct Unk02012e2cZ;
-class UnkStruct_020eb9ec;
+class CFieldPartyNpc;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
@@ -29,5 +29,5 @@ struct Unkov002_020e6f94W {
 
 struct Unkov002_020e6f94X {
     /* 0000 */ s32 pad_00[2001];
-    /* 1f44 */ UnkStruct_020eb9ec *mUnk_1f44;
+    /* 1f44 */ CFieldPartyNpc *mUnk_1f44;
 };

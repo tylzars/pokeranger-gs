@@ -1437,17 +1437,17 @@ struct Unk020a1e78_47 {
 
 extern struct Unk020a1e78_47 data_020a29a4;
 
-UnkStruct_0205b578::UnkStruct_0205b578() {
+CPlayerMapLocation::CPlayerMapLocation() {
     func_0205b5f8();
 }
 
-inline UnkStruct_020a29a4::~UnkStruct_020a29a4() {}
+inline CDrawable::~CDrawable() {}
 
-UnkStruct_0205b578::~UnkStruct_0205b578() {
+CPlayerMapLocation::~CPlayerMapLocation() {
     func_0205b61c();
 }
 
-void UnkStruct_0205b578::func_0205b5f8() {
+void CPlayerMapLocation::func_0205b5f8() {
     mUnk_51c = 0;
     mUnk_521 = 0;
     mUnk_522 = 0;
@@ -1470,7 +1470,7 @@ void func_0205b624(struct Unk0205b624 *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-s32 UnkStruct_0205b578::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CPlayerMapLocation::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000450 = 0;
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000470 = 0;

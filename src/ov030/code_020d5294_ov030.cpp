@@ -55,11 +55,11 @@ void func_ov030_020d5384(struct Unkov030_020d5384 *a0) {
     NNS_GfdRegisterNewVramTransferTask(0xe, v1, (void *) func_0200d3f4(&a0->mUnk_cf0), 0x20);
 }
 
-UnkStruct_020d53b0::UnkStruct_020d53b0() {}
+CSignListScene::CSignListScene() {}
 
-UnkStruct_020d53b0::~UnkStruct_020d53b0() {}
+CSignListScene::~CSignListScene() {}
 
-void UnkStruct_020d53b0::func_v15() {
+void CSignListScene::func_v15() {
     s32 v1;
 
     data_020b617c.func_02021c8c();
@@ -72,11 +72,11 @@ void UnkStruct_020d53b0::func_v15() {
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x14) + 0x54) = 0;
 }
 
-UnkStruct_020d5468::UnkStruct_020d5468() {}
+CSignRegisterScene::CSignRegisterScene() {}
 
-UnkStruct_020d5468::~UnkStruct_020d5468() {}
+CSignRegisterScene::~CSignRegisterScene() {}
 
-void UnkStruct_020d5468::func_v10() {
+void CSignRegisterScene::func_v10() {
     func_02002960((struct Unk02002960Z *) (*(s32 *) ((u8 *) &data_020aa2d4)), 0, (u8 *) data_ov030_020d5dfc, 0x2f,
                   (u8 *) data_ov030_020d5d88);
     *(s32 *) ((u8 *) this + 0x14) = (s32) (struct Unkov030_020d5e30 *) &data_ov030_020d5e30;
@@ -86,7 +86,7 @@ void UnkStruct_020d5468::func_v10() {
     func_v15();
 }
 
-void UnkStruct_020d5468::func_v15() {
+void CSignRegisterScene::func_v15() {
     s32 v1;
 
     data_020b617c.func_02021c8c();

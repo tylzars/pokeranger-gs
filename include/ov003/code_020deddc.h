@@ -5,7 +5,7 @@
 struct Unkov003_020df904;
 struct Unkov003_020df8bc;
 struct Unkov003_020de158_4;
-class UnkStruct_0211d910;
+class CSkyCapturePlayer;
 struct Unkov003_020d4088Y;
 struct Unkov003_020dd790;
 struct Unkov003_020df790Z;

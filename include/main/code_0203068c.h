@@ -79,7 +79,7 @@ struct Unk0209c03a {
     /* 8 */ s16 mUnk_08;
 };
 
-class UnkStruct_0203b518 : public UnkStruct_0202902c {
+class UnkStruct_0203b518 : public CEnvEffectBase {
 public:
     UnkStruct_0203b518();
     void func_02030be0(s32 a1, struct Unk02030ad0B *a2, s32 a3);

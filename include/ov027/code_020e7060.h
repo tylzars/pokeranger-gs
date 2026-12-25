@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov027/code_020e3550_ov027.h"
 
-class UnkStruct_020dae58;
+class CRangerNetScene;
 struct Unkov027_020e3becZ;
 struct Unkov027_020e71a0Y;
 struct Unkov027_020e71a0Z;
@@ -20,7 +20,7 @@ struct Unkov027_020e71a0Z {
 };
 
 struct Unkov027_020e71a0Y {
-    /* 0 */ UnkStruct_020dae58 *mUnk_00;
+    /* 0 */ CRangerNetScene *mUnk_00;
     /* 4 */ s32 pad_04[2];
     /* c */ struct Unkov027_020e71a0Z mUnk_0c;
 };
@@ -32,7 +32,7 @@ struct Unkov027_020e72f4Z {
 };
 
 struct Unkov027_020e7710Y {
-    /* 0 */ UnkStruct_020dae58 *mUnk_00;
+    /* 0 */ CRangerNetScene *mUnk_00;
     /* 4 */ s32 pad_04[2];
     /* c */ struct Unkov027_020e7710Z mUnk_0c;
 };
@@ -54,7 +54,7 @@ struct Unkov027_020e7accZ {
 };
 
 struct Unkov027_020e7accY {
-    /* 0 */ UnkStruct_020dae58 *mUnk_00;
+    /* 0 */ CRangerNetScene *mUnk_00;
     /* 4 */ s32 pad_04[2];
     /* c */ struct Unkov027_020e7accZ mUnk_0c;
 };

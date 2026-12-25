@@ -108,7 +108,7 @@ UnkStruct_ov027_020e537c::UnkStruct_ov027_020e537c() : mUnk_00(0), mUnk_04(0), m
 
 UnkStruct_ov027_020e537c::~UnkStruct_ov027_020e537c() {}
 
-void func_ov027_020e53f0(struct Unkov027_020e537c *a0, UnkStruct_020dae58 *a1, s32 a2, s32 a3) {
+void func_ov027_020e53f0(struct Unkov027_020e537c *a0, CRangerNetScene *a1, s32 a2, s32 a3) {
     s32 v2;
 
     a0->mUnk_00 = a1;

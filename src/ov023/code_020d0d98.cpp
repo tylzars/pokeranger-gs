@@ -963,7 +963,7 @@ void func_ov023_020d0ff8(struct Unkov023_020d0ff8 *a0) {
 
 UnkStruct_020d8c1c::~UnkStruct_020d8c1c() {}
 
-UnkStruct_ov023_020d10d0::UnkStruct_ov023_020d10d0() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+CWaterColorFilter::CWaterColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }
 
@@ -1010,7 +1010,7 @@ void func_ov023_020d11d4(struct Unkov023_020d11d4 *a0) {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) a0);
 }
 
-s32 UnkStruct_ov023_020d10d0::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CWaterColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000454 = 0;
     *(volatile s32 *) 0x400046c = 0x1000000;
     *(volatile s32 *) 0x400046c = 0x1000000;

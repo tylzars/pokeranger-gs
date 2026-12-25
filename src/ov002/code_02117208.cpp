@@ -724,11 +724,11 @@ void func_ov002_02117208(struct Unkov002_02117208 *a0) {
     *(volatile s32 *) 0x4000540 = 1;
 }
 
-void UnkStruct_02116418::func_v5() {
+void CReleaseScene::func_v5() {
     func_0201831c((s32) &mUnk_64);
 }
 
-void UnkStruct_02116418::func_v7(s32 a1) {
+void CReleaseScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) (&mUnk_64));
     func_0201d6b4((struct Unk0201d6b4 *) (&data_020b4da4));
 }
@@ -785,7 +785,7 @@ void func_ov002_021172d0(struct Unkov002_02116704 *a0) {
     MI_CpuFill8(&a0->mUnk_25fc[0], 0, 0x1c0);
 }
 
-void UnkStruct_02116418::func_ov002_0211734c() {
+void CReleaseScene::func_ov002_0211734c() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -810,7 +810,7 @@ void UnkStruct_02116418::func_ov002_0211734c() {
     } while (v2 < mUnk_18);
 }
 
-void UnkStruct_02116418::func_ov002_021173e8() {
+void CReleaseScene::func_ov002_021173e8() {
     s32 v1;
 
     v1 = 0;

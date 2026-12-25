@@ -117,7 +117,7 @@ struct Unk0202da2cY {
 void func_0202da2c(struct Unk0202da2cY *a0) {
     s32 v1 __attribute__((aligned(4)));
 
-    ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v6();
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
     v1 = 0;
     a0->mUnk_70 = v1;
     a0->mUnk_80 = v1;
@@ -336,7 +336,7 @@ struct Unk02029150 {
 void func_0202df38(struct Unk02029150 *a0) {
     s32 v1;
 
-    ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(0, -1);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
     func_02029150((struct Unk02029150Y *) a0);
     v1 = a0->mUnk_114;
     if (v1 != 0) {
@@ -412,7 +412,7 @@ void func_0202df80(struct Unk0202df80 *a0) {
         *(s32 *) ((u8 *) a0 + 0x100) = 1;
         *(s32 *) ((u8 *) a0 + 0x74) = 0x50;
         *(s32 *) ((u8 *) a0 + 0x70) = 0;
-        ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(1, -1);
+        ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(1, -1);
         return;
     }
     n = 0;

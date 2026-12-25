@@ -5,20 +5,20 @@
 #include "main/code_0203e6e4.h"
 #include "main/code_0200148c.h"
 
-UnkStruct_ov014_020d00c0::UnkStruct_ov014_020d00c0() {}
+CMissionScene::CMissionScene() {}
 
 typedef s32 (*FN)(...);
 
-UnkStruct_ov014_020d00c0::~UnkStruct_ov014_020d00c0() {}
+CMissionScene::~CMissionScene() {}
 
-void UnkStruct_ov014_020d00c0::func_v9() {}
+void CMissionScene::func_v9() {}
 
-void UnkStruct_ov014_020d00c0::func_v10() {}
+void CMissionScene::func_v10() {}
 
-void UnkStruct_ov014_020d00c0::func_v12() {}
+void CMissionScene::func_v12() {}
 
-s32 UnkStruct_ov014_020d00c0::func_v2() {
+s32 CMissionScene::func_v2() {
     return (u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 2) != 0 ? 1 : -2;
 }
 
-void UnkStruct_ov014_020d00c0::func_v3() {}
+void CMissionScene::func_v3() {}

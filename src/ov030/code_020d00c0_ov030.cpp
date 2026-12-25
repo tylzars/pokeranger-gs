@@ -40,9 +40,9 @@ u8 data_ov030_020f1100[3216];
 u8 data_ov030_020f1d9c[6352];
 u8 data_ov030_020f3678[3240];
 
-UnkStruct_ov030_020d00c0::UnkStruct_ov030_020d00c0() {}
+CSignMemoScene::CSignMemoScene() {}
 
-UnkStruct_ov030_020d00c0::~UnkStruct_ov030_020d00c0() {}
+CSignMemoScene::~CSignMemoScene() {}
 
 void func_ov030_020d00fc(void) {
     func_0206512c();
@@ -77,15 +77,15 @@ void func_ov030_020d00fc(void) {
     data_020b61b0.func_020225a0(1);
 }
 
-void UnkStruct_ov030_020d00c0::func_v10() {
+void CSignMemoScene::func_v10() {
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov030_020d5a2c, 0x85, data_ov030_020d59ac);
     mUnk_14 = (struct Unkov030_020d06dc *) &data_ov030_020d5e30;
-    mUnk_10 = (UnkStruct_020d2c44 *) ((UnkStruct_ov030_020d5a50 *) &data_ov030_020d5e30)->func_v0(1);
+    mUnk_10 = (CSignMemoInputState *) ((UnkStruct_ov030_020d5a50 *) &data_ov030_020d5e30)->func_v0(1);
     mUnk_14->mUnk_50 = 1;
     func_v15();
 }
 
-void UnkStruct_ov030_020d00c0::func_v15() {
+void CSignMemoScene::func_v15() {
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0x1fc);
     data_020b617c.func_02021d6c(0x1fb);
@@ -96,7 +96,7 @@ void UnkStruct_ov030_020d00c0::func_v15() {
     mUnk_14->mUnk_54 = 0;
 }
 
-void UnkStruct_ov030_020d00c0::func_v12() {
+void CSignMemoScene::func_v12() {
     func_020028bc((struct Unk020028bcY *) data_020aa2d4);
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov030_020d5a2c, 0xba, data_ov030_020d59bc);
     func_ov030_020d0644((s32) mUnk_14);
@@ -104,13 +104,13 @@ void UnkStruct_ov030_020d00c0::func_v12() {
     func_0206515c();
 }
 
-s32 UnkStruct_ov030_020d00c0::func_v2() {
+s32 CSignMemoScene::func_v2() {
     func_v14((s32) mUnk_14, 0);
 }
 
-s32 UnkStruct_ov030_020d00c0::func_v14(s32 a1, s32 a2) {
+s32 CSignMemoScene::func_v14(s32 a1, s32 a2) {
     s32 v1 = -2;
-    UnkStruct_020d2c44 *v3;
+    CSignMemoInputState *v3;
     s32 v2;
 
     if (mUnk_10 != 0) {
@@ -122,7 +122,7 @@ s32 UnkStruct_ov030_020d00c0::func_v14(s32 a1, s32 a2) {
     }
     v2 = ((struct Unkov030_020d06dc *) a1)->mUnk_54;
     if (v2 != 0) {
-        v3 = (UnkStruct_020d2c44 *) ((UnkStruct_ov030_020d5a50 *) a1)->func_v0(v2);
+        v3 = (CSignMemoInputState *) ((UnkStruct_ov030_020d5a50 *) a1)->func_v0(v2);
         if (v3 != mUnk_10) {
             if (mUnk_10 != 0) {
                 mUnk_10->func_v5(a1);
@@ -143,11 +143,11 @@ s32 UnkStruct_ov030_020d00c0::func_v14(s32 a1, s32 a2) {
 
 void func_ov030_020d0514(void) {}
 
-void UnkStruct_ov030_020d00c0::func_v3() {
+void CSignMemoScene::func_v3() {
     func_v16();
 }
 
-void func_ov030_020d052c(UnkStruct_ov030_020d00c0 *a0) {
+void func_ov030_020d052c(CSignMemoScene *a0) {
     struct Unk0200ce64 *v1;
 
     v1 = &data_020ab4a0;
@@ -163,11 +163,11 @@ void func_ov030_020d052c(UnkStruct_ov030_020d00c0 *a0) {
     *(volatile s32 *) 0x4000540 = 1;
 }
 
-void UnkStruct_ov030_020d00c0::func_v4() {
+void CSignMemoScene::func_v4() {
     func_ov030_020d06dc(mUnk_14);
 }
 
-void UnkStruct_ov030_020d00c0::func_v7(s32 a1) {
+void CSignMemoScene::func_v7(s32 a1) {
     struct Unkov030_020d0790 *v2;
 
     if (mUnk_10) {
@@ -197,10 +197,10 @@ void func_ov030_020d05e0(struct Unkov030_020d05e0Z *a0) {
 void func_ov030_020d0640(struct Unkov030_020d05e0Z *a0) {}
 
 void func_ov030_020d0644(s32 a0) {
-    UnkStruct_020d2c44 *v1;
+    CSignMemoInputState *v1;
     s32 v2;
 
-    v1 = (UnkStruct_020d2c44 *) ((UnkStruct_ov030_020d5a50 *) a0)->func_v0(((struct Unkov030_020d06dc *) a0)->mUnk_50);
+    v1 = (CSignMemoInputState *) ((UnkStruct_ov030_020d5a50 *) a0)->func_v0(((struct Unkov030_020d06dc *) a0)->mUnk_50);
     if (v1 != 0) {
         v1->func_v5(a0);
     }

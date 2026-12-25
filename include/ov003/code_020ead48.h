@@ -9,7 +9,7 @@ struct Unkov003_020ea56cV;
 struct Unkov003_020ead48;
 struct Unkov003_020ead8c;
 struct Unkov003_020eaf6cY;
-class UnkStruct_020103f4;
+class CActor;
 
 struct Unkov003_020ead8c {
     /* 000 */ u16 mUnk_00;
@@ -25,7 +25,7 @@ struct Unkov003_020ead8c {
 void func_ov003_020ead48(struct Unkov003_020ea56cV *a0, struct Unkov003_020ead48 *a1, s32 a2);
 void func_ov003_020ead8c(struct Unkov003_020ead8c *a0);
 void func_ov003_020eade0(struct Unkov003_020ea02c *a0);
-void func_ov003_020eadec(struct Unkov003_020ea56cV *a0, struct Unkov003_020ead48 *a1, s32 a2, UnkStruct_020103f4 *a3);
+void func_ov003_020eadec(struct Unkov003_020ea56cV *a0, struct Unkov003_020ead48 *a1, s32 a2, CActor *a3);
 void func_ov003_020eae54(struct Unkov003_020ea56cV *a0);
 void func_ov003_020eaed4(struct Unkov003_020ea56cV *a0);
 void func_ov003_020eaf6c(struct Unkov003_020ea56cV *a0);

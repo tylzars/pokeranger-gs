@@ -12,10 +12,10 @@
 #include "main/code_02039e60.h"
 #include "types.h"
 
-UnkStruct_0202902c *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
+CEnvEffectBase *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
     struct Unk0202815cB *v1 = mUnk_874;
     struct Unk0202815cB *v2 = mUnk_87c;
-    UnkStruct_0202902c *v3 = NULL;
+    CEnvEffectBase *v3 = NULL;
     UnkStruct_02023088 v4;
 
     switch (a1) {
@@ -29,7 +29,7 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_20 = 1;
             v5.mUnk_18 = v5.mUnk_1c = 0;
             v5.mUnk_10 = v5.mUnk_14 = 64;
-            v3 = new UnkStruct_020342e0();
+            v3 = new CEnvEffectSpot();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = 0x80c;
@@ -146,7 +146,7 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
             v5.mUnk_1c = 20;
             v5.mUnk_08 = mUnk_4e8.func_02029a60(0x211d);
             v5.mUnk_0c = 48;
-            v3 = new UnkStruct_0202e7b0();
+            v3 = new CEnvEffectStormEdge();
             v3->func_v6();
             v3->func_v7((struct Unk02033348B *) &v5);
             v3->mUnk_04 = -256;
@@ -194,7 +194,7 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02024ca4(s32 a1, s32 a2) {
         case 47: {
             s32 v5 = func_0202730c(a1, &v4, 0, 1);
             if (v5 != -1) {
-                UnkStruct_0202902c *v6 = mUnk_100[v5];
+                CEnvEffectBase *v6 = mUnk_100[v5];
                 if (v6 != NULL) {
                     v6->mUnk_78 = a2;
                 }

@@ -420,7 +420,7 @@ void func_02019d1c(struct Unk02019d1c_2 *a0, s32 a1) {
     }
 }
 
-void UnkStruct_0201a700::func_v2() {}
+void CMenuComponent::func_v2() {}
 
 struct Unk02019d7c_2 {
     /* 00 */ u8 pad_00[0x5c];
@@ -449,7 +449,7 @@ void func_02019d7c(struct Unk02019d7c_2 *a0) {
     }
 }
 
-void UnkStruct_0201a700::func_v3() {}
+void CMenuComponent::func_v3() {}
 
 void func_02019dd4(struct Unk02019dd4 *a0) {
     s32 v1;
@@ -469,7 +469,7 @@ void func_02019dd4(struct Unk02019dd4 *a0) {
     }
 }
 
-void UnkStruct_0201a700::func_v4() {}
+void CMenuComponent::func_v4() {}
 
 struct Unk02019e3c_2 {
     /* 00 */ u8 pad_00[0x5c];
@@ -498,4 +498,4 @@ void func_02019e3c(struct Unk02019e3c_2 *a0) {
     }
 }
 
-void UnkStruct_0201a700::func_v6() {}
+void CMenuComponent::func_v6() {}

@@ -85,7 +85,7 @@ struct Unk0209bfb0 {
     /* 0 */ u8 pad_00[0x10];
 };
 
-class UnkStruct_0202d9c8 : public UnkStruct_0202902c {
+class UnkStruct_0202d9c8 : public CEnvEffectBase {
 public:
     void func_0202da6c(struct Unk0202da6cB *a1);
     UnkStruct_0202d9c8();

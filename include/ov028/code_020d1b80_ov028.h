@@ -17,7 +17,7 @@ struct Unk01ff8050B;
 struct Unk0207178c;
 struct Unk0207182c;
 struct Unk02072638;
-class UnkStruct_ov028_020d1b98;
+class CDemoScene;
 struct Unkov002_02126138;
 struct Unkov028_020d22b8Z;
 struct Unkov028_020d233c;
@@ -44,8 +44,8 @@ struct Unkov028_020d7844 {
     Unkov028_020d7844();
     ~Unkov028_020d7844();
 
-    /* 000 */ UnkStruct_02021698 mUnk_00;
-    /* 018 */ UnkStruct_02021698 mUnk_18;
+    /* 000 */ CScriptData mUnk_00;
+    /* 018 */ CScriptData mUnk_18;
     /* 030 */ u8 mUnk_30[0x424];
     /* 454 */ s32 mUnk_454;
 };
@@ -60,8 +60,8 @@ public:
     /* 120 */ struct Unkov028_020d2c14 mUnk_120;
     /* 168 */ struct Unkov028_020d5a4c mUnk_168;
     /* 16c */ struct Unkov028_020db374 mUnk_16c;
-    /* 17c */ UnkStruct_0200e470 mUnk_17c;
-    /* 1b4 */ UnkStruct_020d5724 mUnk_1b4;
+    /* 17c */ CActorDataManage mUnk_17c;
+    /* 1b4 */ CDemoTextureDataManage mUnk_1b4;
     /* 1e0 */ struct Unkov028_020d7844 mUnk_1e0;
 };
 
@@ -83,23 +83,23 @@ struct Unkov028_020d6becC {
     /* 0 */ struct Unkov028_020d6becD *mUnk_00;
 };
 
-class UnkStruct_020d5b8c : public UnkStruct_020a29a4 {
+class CDemoLargeBmpMap : public CDrawable {
 public:
-    UnkStruct_020d5b8c();
+    CDemoLargeBmpMap();
     void func_ov028_020d62ac();
     void func_ov028_020d63b4(s32 a1, s32 a2);
     s32 func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6becC *a3, s32 a4);
     void func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    virtual ~UnkStruct_020d5b8c();
+    virtual ~CDemoLargeBmpMap();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
-    /* 000c */ UnkStruct_02002078 mUnk_0c;
-    /* 0024 */ UnkStruct_02002078 mUnk_24;
+    /* 000c */ CBinaryFile mUnk_0c;
+    /* 0024 */ CBinaryFile mUnk_24;
     /* 003c */ struct Unkov028_020d6460 *mUnk_3c;
     /* 0040 */ struct Unkov028_020d6becC mUnk_40[26];
-    /* 00a8 */ UnkStruct_020d6dac mUnk_a8;
-    /* d208 */ UnkStruct_020d73b8 mUnk_d208[4];
+    /* 00a8 */ CDemoLargeBmpMapLayerPlane mUnk_a8;
+    /* d208 */ CDemoLargeBmpMapLayerObjects mUnk_d208[4];
     /* d298 */ struct Unkov028_020d7404B mUnk_d298[160];
     /* e198 */ void *mUnk_e198;
     /* e19c */ u32 mUnk_e19c[5];
@@ -139,7 +139,7 @@ public:
 
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ u8 pad_08[0x4];
-    /* 000c */ UnkStruct_020d5b8c mUnk_0c;
+    /* 000c */ CDemoLargeBmpMap mUnk_0c;
 };
 
 struct Unkov028_020d22b8Z {

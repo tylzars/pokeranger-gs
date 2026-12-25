@@ -527,7 +527,7 @@ struct Unk02010668 *func_020212f8(s32 a0, s32 a1, s32 a2) {
 UnkStruct_02021334::UnkStruct_02021334() {}
 
 UnkStruct_02021334::~UnkStruct_02021334() {
-    UnkStruct_02002078 *v1 = &mUnk_00;
+    CBinaryFile *v1 = &mUnk_00;
 
     v1->func_v2();
     if (mUnk_18 != 0) {
@@ -687,11 +687,11 @@ void func_02021678(s32 a0) {
 
 UnkStruct_02021694::~UnkStruct_02021694() {}
 
-UnkStruct_02021698::UnkStruct_02021698() {}
+CScriptData::CScriptData() {}
 
-UnkStruct_02021698::~UnkStruct_02021698() {}
+CScriptData::~CScriptData() {}
 
-s32 UnkStruct_02021698::func_v2() {
+s32 CScriptData::func_v2() {
     return func_02021700((struct Unk02021700 *) this) != 0;
 }
 

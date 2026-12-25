@@ -95,7 +95,7 @@ s32 func_ov008_020d3f9c(struct Unkov008_020d3f9cZ *a0) {
     return 0;
 }
 
-void UnkStruct_ov008_020d00c0::func_ov008_020d41c8() {
+void CBrowserScene::func_ov008_020d41c8() {
     u8 b20[4];
 
     func_02016878((struct Unk02016750 *) &mUnk_2c, 0, 0xe, 0);

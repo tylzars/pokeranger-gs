@@ -4,7 +4,7 @@
 #include "code_0208e290.h"
 
 struct Unkov027_020e00fc;
-class UnkStruct_020dae58;
+class CRangerNetScene;
 
 struct Unkov027_020dfe50C {};
 

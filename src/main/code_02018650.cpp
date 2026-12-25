@@ -144,8 +144,8 @@ void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c 
     return v1;
 }
 
-UnkStruct_020064ac *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4) {
-    UnkStruct_020064ac *v2;
+CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4) {
+    CBGText *v2;
 
     v2 = a0->mUnk_27c[a1].mUnk_04;
     if (v2 != 0) {

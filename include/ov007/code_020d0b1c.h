@@ -9,16 +9,16 @@
 #include "types.h"
 #include "main/code_0201ab68.h"
 
-class UnkStruct_020103f4;
+class CActor;
 
 struct Unk020b7920 {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ u16 mUnk_14;
 };
 
-class UnkStruct_ov007_020d00c0 : public UnkStruct_020a2738 {
+class CSignScene : public CScene {
 public:
-    UnkStruct_ov007_020d00c0();
+    CSignScene();
     void func_ov007_020d053c();
     s32 func_ov007_020d12a4();
     void func_ov007_020d1554();
@@ -26,7 +26,7 @@ public:
     void func_ov007_020d1ab4(s32 a1);
     void func_ov007_020d1dd8();
     void func_ov007_020d1ebc();
-    virtual ~UnkStruct_ov007_020d00c0();
+    virtual ~CSignScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v5();
@@ -56,16 +56,16 @@ public:
     /* 5980 */ struct Unk0200a910 mUnk_5980;
     /* 59d8 */ s32 mUnk_59d8;
     /* 59dc */ s32 mUnk_59dc;
-    /* 59e0 */ UnkStruct_0200e470 mUnk_59e0;
+    /* 59e0 */ CActorDataManage mUnk_59e0;
     /* 5a18 */ void *mUnk_5a18;
     /* 5a1c */ void *mUnk_5a1c;
     /* 5a20 */ void *mUnk_5a20;
-    /* 5a24 */ UnkStruct_02012764 mUnk_5a24;
-    /* 5a38 */ UnkStruct_020103f4 *mUnk_5a38;
+    /* 5a24 */ CActorManage mUnk_5a24;
+    /* 5a38 */ CActor *mUnk_5a38;
     /* 5a3c */ s32 mUnk_5a3c;
-    /* 5a40 */ UnkStruct_020103f4 *mUnk_5a40;
+    /* 5a40 */ CActor *mUnk_5a40;
     /* 5a44 */ s32 mUnk_5a44;
-    /* 5a48 */ UnkStruct_020103f4 *mUnk_5a48;
+    /* 5a48 */ CActor *mUnk_5a48;
     /* 5a4c */ s32 mUnk_5a4c;
     /* 5a50 */ s32 mUnk_5a50;
     /* 5a54 */ s32 mUnk_5a54;

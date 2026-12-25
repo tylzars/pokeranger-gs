@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02009e6c.h"
 
-class UnkStruct_020064ac;
+class CBGText;
 struct Unk0200ac1c;
 struct Unk02018650X;
 struct Unk02018650Y;
@@ -17,7 +17,7 @@ struct Unk02018fc4B;
 
 struct Unk02018650Y {
     /* 000 */ void *mUnk_00;
-    /* 004 */ UnkStruct_020064ac *mUnk_04;
+    /* 004 */ CBGText *mUnk_04;
     /* 008 */ struct Unk0200ac1c mUnk_08[8];
     /* 3c8 */ s32 mUnk_3c8;
     /* 3cc */ s32 mUnk_3cc;
@@ -97,6 +97,6 @@ struct Unk02018fc4 {
 struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 func_020188bc(struct Unk020188bc *a0);
 void *func_02018a3c(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4);
-UnkStruct_020064ac *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4);
+CBGText *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struct Unk02018a3c *a3, s32 a4);
 struct Unk02018cb0Z *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 s32 func_02018fc4(struct Unk02018fc4 *a0);

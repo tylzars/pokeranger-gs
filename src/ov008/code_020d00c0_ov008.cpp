@@ -26,14 +26,14 @@
 u8 data_ov008_020d43cc[16] = "InitGraphics";
 u8 data_ov008_020d442c[20] = "BrowserScene.cpp";
 
-UnkStruct_ov008_020d00c0::UnkStruct_ov008_020d00c0() {
+CBrowserScene::CBrowserScene() {
     data_020b617c.func_02021d7c();
     func_020601d4((s32 *) &mUnk_2b98, &mUnk_2c);
 }
 
-UnkStruct_ov008_020d00c0::~UnkStruct_ov008_020d00c0() {}
+CBrowserScene::~CBrowserScene() {}
 
-void UnkStruct_ov008_020d00c0::func_v9() {
+void CBrowserScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 

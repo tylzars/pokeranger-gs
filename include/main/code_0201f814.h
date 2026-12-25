@@ -34,10 +34,10 @@ public:
     UnkStruct_02021334();
     ~UnkStruct_02021334();
 
-    /* 0000 */ UnkStruct_02002078 mUnk_00;
+    /* 0000 */ CBinaryFile mUnk_00;
     /* 0018 */ void *mUnk_18;
     /* 001c */ u8 pad_1c[0x14];
-    /* 0030 */ UnkStruct_02002078 mUnk_30;
+    /* 0030 */ CBinaryFile mUnk_30;
     /* 0048 */ u8 pad_48[0x3428];
     /* 3470 */ s32 mUnk_3470;
     /* 3474 */ u8 pad_3474[0x10];
@@ -54,9 +54,9 @@ public:
     s32 func_02021394(s32 a1);
     void func_020215a8(s32 a1);
 
-    /* 34a4 */ UnkStruct_0200e470 mUnk_34a4;
+    /* 34a4 */ CActorDataManage mUnk_34a4;
     /* 34dc */ u8 pad_34dc[0xc];
-    /* 34e8 */ UnkStruct_02012764 mUnk_34e8;
+    /* 34e8 */ CActorManage mUnk_34e8;
     /* 34fc */ u8 pad_34fc[0x4c];
 };
 

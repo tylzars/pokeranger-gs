@@ -42,7 +42,6 @@ char data_020a2704[12] = "%s/%s.acf";
 char data_020a2710[16] = "GameSystem.cpp";
 struct Unk0200d07c data_020ab48c;
 void *data_020ab4b8;
-s32 data_020b6160[1];
 
 UnkStruct_0200ce30::~UnkStruct_0200ce30() {
     void *v1;
@@ -225,7 +224,7 @@ void func_0200d208(struct Unk0200d208 *a0) {
     a0->mUnk_14 += (s32) a0;
 }
 
-s32 UnkStruct_0200d254::func_0200d218(s32 *a1) {
+s32 CNCGRFile::func_0200d218(s32 *a1) {
     s32 v1;
 
     v1 = (s32) FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x43484152);
@@ -238,9 +237,9 @@ s32 UnkStruct_0200d254::func_0200d218(s32 *a1) {
     return 1;
 }
 
-UnkStruct_0200d254::UnkStruct_0200d254() : mUnk_18(0) {}
+CNCGRFile::CNCGRFile() : mUnk_18(0) {}
 
-UnkStruct_0200d254::~UnkStruct_0200d254() {}
+CNCGRFile::~CNCGRFile() {}
 
 struct Unk0200d2ac {
     /* 00 */ u8 pad_00[0xc];
@@ -250,7 +249,7 @@ struct Unk0200d2ac {
 };
 
 s32 func_0200d2ac(struct Unk0200d2ac *a0) {
-    if (((UnkStruct_0200d254 *) a0->mUnk_0c)->func_0200d218(&a0->mUnk_18) != 0) {
+    if (((CNCGRFile *) a0->mUnk_0c)->func_0200d218(&a0->mUnk_18) != 0) {
         return 1;
     }
     a0->mUnk_18 = 0;
@@ -276,7 +275,7 @@ void func_0200d30c(struct Unk0200d30c *a0) {
     a0->mUnk_0c += (s32) a0;
 }
 
-s32 UnkStruct_0200d358::func_0200d31c(s32 *a1) {
+s32 CNCLRFile::func_0200d31c(s32 *a1) {
     s32 v1;
 
     v1 = (s32) FindPartByTag((NNSG2dBinaryFileHeader *) this, 0x504c5454);
@@ -289,9 +288,9 @@ s32 UnkStruct_0200d358::func_0200d31c(s32 *a1) {
     return 1;
 }
 
-UnkStruct_0200d358::UnkStruct_0200d358() : mUnk_18(0) {}
+CNCLRFile::CNCLRFile() : mUnk_18(0) {}
 
-UnkStruct_0200d358::~UnkStruct_0200d358() {}
+CNCLRFile::~CNCLRFile() {}
 
 struct Unk0200d3b0 {
     /* 00 */ u8 pad_00[0x4];
@@ -304,7 +303,7 @@ struct Unk0200d3b0 {
 
 s32 func_0200d3b0(struct Unk0200d3b0 *a0) {
     DC_StoreRange((void *) a0->mUnk_0c, a0->mUnk_04);
-    if (((UnkStruct_0200d358 *) a0->mUnk_0c)->func_0200d31c(&a0->mUnk_18) != 0) {
+    if (((CNCLRFile *) a0->mUnk_0c)->func_0200d31c(&a0->mUnk_18) != 0) {
         return 1;
     }
     a0->mUnk_18 = 0;
@@ -326,9 +325,9 @@ s32 func_0200d408(struct Unk0200d3f4 *a0) {
     return v1 ? v1->mUnk_08 : 0;
 }
 
-UnkStruct_0200d41c::UnkStruct_0200d41c() : mUnk_18(0) {}
+CNCERFile::CNCERFile() : mUnk_18(0) {}
 
-UnkStruct_0200d41c::~UnkStruct_0200d41c() {}
+CNCERFile::~CNCERFile() {}
 
 struct Unk0200d474 {
     /* 00 */ u8 pad_00[0xc];
@@ -359,9 +358,9 @@ struct Unk02069ed8_2 *func_0200d474(struct Unk0200d474 *a0) {
     return v1;
 }
 
-UnkStruct_0200d49c::UnkStruct_0200d49c() : mUnk_18(0) {}
+CNSCRFile::CNSCRFile() : mUnk_18(0) {}
 
-UnkStruct_0200d49c::~UnkStruct_0200d49c() {}
+CNSCRFile::~CNSCRFile() {}
 
 struct Unk0200d4f4 {
     /* 00 */ u8 pad_00[0xc];
@@ -394,9 +393,9 @@ s32 func_0200d540(struct Unk0200d540 *a0) {
     return v1 ? v1->mUnk_08 : 0;
 }
 
-UnkStruct_0200d554::UnkStruct_0200d554() : mUnk_18(0) {}
+CNANRFile::CNANRFile() : mUnk_18(0) {}
 
-UnkStruct_0200d554::~UnkStruct_0200d554() {}
+CNANRFile::~CNANRFile() {}
 
 struct Unk0200d5ac {
     /* 00 */ u8 pad_00[0xc];
@@ -424,12 +423,12 @@ s32 func_0200d5d4(s32 a0) {
     return ~a0;
 }
 
-UnkStruct_0200d5ec::UnkStruct_0200d5ec() {
+CGameSystem::CGameSystem() {
     mUnk_97f4 = -1;
     *(s32 *) &mUnk_97fc = ((*(s32 *) &mUnk_97fc & ~1) | 3) & ~4;
 }
 
-UnkStruct_0200d5ec::~UnkStruct_0200d5ec() {}
+CGameSystem::~CGameSystem() {}
 
 s32 func_0200d648(s32 a0) {
     ((UnkStruct_02002190 *) (a0 + 4))->~UnkStruct_02002190();
@@ -437,7 +436,7 @@ s32 func_0200d648(s32 a0) {
     return a0;
 }
 
-void UnkStruct_0200d5ec::func_0200d668(struct Unk0200d668 *a1) {
+void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     char v1[64];
     u32 v2;
     s32 v3;
@@ -457,7 +456,7 @@ void UnkStruct_0200d5ec::func_0200d668(struct Unk0200d668 *a1) {
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     func_0200da64(a1->mUnk_00, a1->mUnk_04, v3);
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 0);
-    mUnk_97f0 = (struct Unk0200de98B *) new UnkStruct_0200df78();
+    mUnk_97f0 = (struct Unk0200de98B *) new CSceneManage();
     func_02078624();
     data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 0);
@@ -470,7 +469,7 @@ void UnkStruct_0200d5ec::func_0200d668(struct Unk0200d668 *a1) {
     func_0200b9f8((struct Unk0200b91c *) data_020aa7d4, 0);
     func_0200b9f8((struct Unk0200b91c *) data_020aabec, 1);
     func_02001d10((struct Unk02001854 *) &data_020aa19c, 1);
-    func_02021678((s32) data_020b6160);
+    func_02021678((s32) &data_020b6160);
     mUnk_97f8 = 0;
     func_02002218(&mUnk_04);
     for (v2 = 0; v2 < a1->mUnk_08; v2++) {

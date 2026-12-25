@@ -30,7 +30,7 @@ struct Unkov026_020e296cE {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-s32 _ZN18UnkStruct_02061d187func_v3Ev(...);
+s32 _ZN19CMultiPlayMenuScene7func_v3Ev(...);
 
 void func_ov026_020e296c(struct Unkov026_020e296c *a0) {
     struct Unk020ab4a0_21 *v1;
@@ -38,7 +38,7 @@ void func_ov026_020e296c(struct Unkov026_020e296c *a0) {
     s32 v3;
     struct Unkov026_020e296cE **v4;
 
-    _ZN18UnkStruct_02061d187func_v3Ev(a0);
+    _ZN19CMultiPlayMenuScene7func_v3Ev(a0);
     func_020182e8((u8 *) a0->mUnk_23c4);
     G3X_Reset();
     v1 = (Unk020ab4a0_21 *) (&data_020ab4a0);

@@ -47,7 +47,7 @@ void UnkStruct_0202f6d4::func_v8(u32 a1) {
             c = 0;
         }
         if (mUnk_118 != 0) {
-            UnkStruct_0202902c::func_v18(0, -1);
+            CEnvEffectBase::func_v18(0, -1);
             mUnk_118--;
             if (mUnk_118 == 0 && mUnk_7c == 0x34) {
                 func_020266bc(&data_020b6468, 0x1d, -1);
@@ -171,7 +171,7 @@ void UnkStruct_0202f6d4::func_v8(u32 a1) {
             }
         }
         if (mUnk_7c != 0x2e && mUnk_7c != 0x2f) {
-            UnkStruct_0202902c::func_v18(a, -1);
+            CEnvEffectBase::func_v18(a, -1);
         }
         if (mUnk_f8 == 1) {
             mUnk_104 = mUnk_104 + mUnk_108;
@@ -281,7 +281,7 @@ void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
     v5 = data_0209cb44[(mUnk_11c >> 4) * 2];
     mUnk_144 = MUL_FIXED12_ROUNDED(v1, v4);
     mUnk_148 = MUL_FIXED12_ROUNDED(v1, v5);
-    UnkStruct_0202902c::func_v18(1, -1);
+    CEnvEffectBase::func_v18(1, -1);
     if (a1->mUnk_3c.mUnk_00 != 0xffff) {
         v3 = a1->mUnk_10 << 12;
         mUnk_144 = (s32) (((s64) (a1->mUnk_3c.mUnk_00 - mUnk_14c) << 12) / (s64) v3);
@@ -299,11 +299,11 @@ void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
     if (mUnk_7c != 0x33 && mUnk_7c != 0x34 && mUnk_7c != 0x35) {
         mUnk_100 = 0;
     } else {
-        UnkStruct_0202902c::func_v18(0, -1);
+        CEnvEffectBase::func_v18(0, -1);
         mUnk_100 = 1;
     }
     if (mUnk_7c == 0x2e || (u32) mUnk_7c == 0x2f) {
-        UnkStruct_0202902c::func_v18(0, -1);
+        CEnvEffectBase::func_v18(0, -1);
         if (mUnk_7c == 0x2f) {
             mUnk_a8.mUnk_1c = 0x800;
         }
@@ -364,12 +364,12 @@ void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
 }
 
 s32 UnkStruct_0202f6d4::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    UnkStruct_0202902c::func_v2(a1, a2);
+    CEnvEffectBase::func_v2(a1, a2);
 }
 
 void UnkStruct_0202f6d4::func_v19() {
     if (mUnk_118 == 0) {
-        UnkStruct_0202902c::func_v18(1, -1);
+        CEnvEffectBase::func_v18(1, -1);
     }
     mUnk_100 = 0;
 }
@@ -377,7 +377,7 @@ void UnkStruct_0202f6d4::func_v19() {
 void UnkStruct_0202f6d4::func_v20() {
     s32 v1;
 
-    UnkStruct_0202902c::func_v18(0, -1);
+    CEnvEffectBase::func_v18(0, -1);
     mUnk_100 = 1;
     v1 = mUnk_7c;
     if (v1 != 0x2e && v1 != 0x2f) {

@@ -5,7 +5,7 @@
 #include "main/code_02016d6c.h"
 #include "main/code_0203e6e4.h"
 
-void func_ov018_020d0a68(UnkStruct_ov018_020d00c0 *a0) {
+void func_ov018_020d0a68(CStylerCustomScene *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -127,8 +127,8 @@ void func_ov018_020d0e5c(struct Unkov018_020d0e5cY *a0) {
     v1 = 0;
     v2 = a0->mUnk_1c - a0->mUnk_20;
     do {
-        if (func_ov018_020d1350((UnkStruct_ov018_020d00c0 *) a0, v1) != -1 &&
-            func_ov018_020d1350((UnkStruct_ov018_020d00c0 *) a0, v1) <= v2) {
+        if (func_ov018_020d1350((CStylerCustomScene *) a0, v1) != -1 &&
+            func_ov018_020d1350((CStylerCustomScene *) a0, v1) <= v2) {
             v3 = v1 + 1;
             func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v3, 1);
         } else {
@@ -150,7 +150,7 @@ void func_ov018_020d0e5c(struct Unkov018_020d0e5cY *a0) {
     } while (v1 < 7);
 }
 
-void func_ov018_020d0f68(UnkStruct_ov018_020d00c0 *a0) {
+void func_ov018_020d0f68(CStylerCustomScene *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -256,13 +256,13 @@ struct Unkov018_020d0a68B {
 extern Unkov018_020d0a68B data_ov018_020d5454;
 extern Unkov018_020d0a68B data_ov018_020d56bc;
 
-s32 func_ov018_020d1350(UnkStruct_ov018_020d00c0 *a0, s32 a1) {
+s32 func_ov018_020d1350(CStylerCustomScene *a0, s32 a1) {
     Unkov018_020d0a68B t = data_ov018_020d5454;
 
     return t.mUnk_00[a0->mUnk_24][a1][(&a0->mUnk_23dc)[a1]];
 }
 
-s32 func_ov018_020d13b8(UnkStruct_ov018_020d00c0 *a0, s32 a1) {
+s32 func_ov018_020d13b8(CStylerCustomScene *a0, s32 a1) {
     Unkov018_020d0a68B t = data_ov018_020d56bc;
 
     return t.mUnk_00[a0->mUnk_24][a1][(&a0->mUnk_23dc)[a1]];

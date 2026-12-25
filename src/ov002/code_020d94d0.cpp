@@ -11,7 +11,7 @@ static inline void func_ov002_020d94d0_inline(UnkStruct_020ea134 *a, s32 b, s32 
 
 // non-matching: size, frame: add r0, r4, #8192 and ldr r1, [r0, #460] and str r1, [r0, #460] at +0x894 vs add r0, r4,
 // #460 and add r2, r0, #8192 and ldr r1, [r2] and str r1, [r2]; 4 bytes smaller (0x984 vs 0x988)
-s32 UnkStruct_020d3fe4::func_ov002_020d94d0() {
+s32 CFieldContext::func_ov002_020d94d0() {
     switch (mUnk_21c8) {
         case 0:
             break;
@@ -70,7 +70,7 @@ s32 UnkStruct_020d3fe4::func_ov002_020d94d0() {
                     mUnk_12c->mUnk_5e0.func_v7();
                 } else {
                     s32 c = (a->mUnk_4e << 12) / 64;
-                    UnkStruct_020f97d4 *d = mUnk_12c;
+                    CFieldPokemon *d = mUnk_12c;
                     d->mUnk_7c4 = c;
                     d->mUnk_7c8 = c;
                     func_ov002_020f6cf8(mUnk_12c);
@@ -106,7 +106,7 @@ s32 UnkStruct_020d3fe4::func_ov002_020d94d0() {
                 s32 a = data_020bd32c.func_0205cc5c(mUnk_21cc, mUnk_21d0);
                 Unk0205f25c *b = data_020bd37c.func_0205f25c(a);
                 struct Unk02010668 *c = mUnk_21e0.mUnk_24;
-                UnkStruct_020f97d4 *d = (UnkStruct_020f97d4 *) (struct Unk01ff8050B **) func_02012934(
+                CFieldPokemon *d = (CFieldPokemon *) (struct Unk01ff8050B **) func_02012934(
                     (struct Unk02012934B *) &data_ov002_0212981c,
                     (struct Unk02012934_2 *) func_ov002_020da190(mUnk_21d8), 0);
                 d->func_ov002_020f99b4();
@@ -158,7 +158,7 @@ s32 UnkStruct_020d3fe4::func_ov002_020d94d0() {
         }
         case 6:
             if (func_ov002_020f62f8((struct Unkov002_020f6224_3 *) &mUnk_21e0)) {
-                UnkStruct_020f63c8 *a = (UnkStruct_020f63c8 *) (struct Unk01ff8050B **) func_02012934(
+                CFieldActor *a = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
                     (struct Unk02012934B *) &data_ov002_02129858,
                     (struct Unk02012934_2 *) func_ov002_020da1b0(mUnk_21cc), 0);
                 struct Unk02010668 *b = mUnk_21e0.mUnk_24;

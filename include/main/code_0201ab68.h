@@ -19,7 +19,7 @@ struct Unk0201b19cZ;
 struct Unk0201b470;
 struct Unk0201b5a8;
 struct Unk0201eb90;
-class UnkStruct_0201ae68;
+class CMenuExtObj;
 
 class UnkStruct_0201ac14 {
 public:

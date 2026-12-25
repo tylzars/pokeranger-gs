@@ -60,7 +60,7 @@ struct Unkov002_02119e94Z {
 };
 
 extern struct Unk020b7a7c data_020b7a7c;
-extern class UnkStruct_02106564 data_ov002_02129980;
+extern class CFieldUpper data_ov002_02129980;
 
 s32 func_ov002_02119a50(struct Unkov002_02119644 *a0);
 s32 func_ov002_02119ac4(struct Unkov002_02119644 *a0);

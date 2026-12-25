@@ -12,7 +12,7 @@
 #pragma opt_propagation off
 s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
     s32 v0 = a0->mUnk_00;
-    UnkStruct_020edb9c *v1 = a0->mUnk_04;
+    CCapturePokemon *v1 = a0->mUnk_04;
     struct Unkov003_020d6144Y **v2 = data_ov003_0211e230;
     switch (v0) {
         case 0:

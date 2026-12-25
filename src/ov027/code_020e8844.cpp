@@ -165,7 +165,7 @@ s32 func_ov027_020e8d48(s32 a0, s32 a1) {
     return 0x20;
 }
 
-UnkStruct_ov027_020e8de0::UnkStruct_ov027_020e8de0(UnkStruct_020dae58 *a) {
+UnkStruct_ov027_020e8de0::UnkStruct_ov027_020e8de0(CRangerNetScene *a) {
     mUnk_8d4 = 0;
     mUnk_8d8 = 0;
     mUnk_8dc = -1;

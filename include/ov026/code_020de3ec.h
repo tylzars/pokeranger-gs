@@ -3,9 +3,9 @@
 #include "types.h"
 
 struct Unk02016750;
-class UnkStruct_020de1a8;
+class CMultiPlayCaptureInfo;
 class UnkStruct_02016094;
-class UnkStruct_020decec;
+class CMultiPlayQuestExperience;
 
-UnkStruct_020decec *func_ov026_020ded50(UnkStruct_020decec *a0);
-void func_ov026_020ded98(UnkStruct_020decec *a0, void *a1, UnkStruct_02016094 *a2, s32 a3);
+CMultiPlayQuestExperience *func_ov026_020ded50(CMultiPlayQuestExperience *a0);
+void func_ov026_020ded98(CMultiPlayQuestExperience *a0, void *a1, UnkStruct_02016094 *a2, s32 a3);

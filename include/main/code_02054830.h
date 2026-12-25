@@ -362,7 +362,7 @@ struct Unk02054900 {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_02054900B : public UnkStruct_020507c0 {
+class UnkStruct_02054900B : public CActorEffect {
 public:
     /* 26c */ u8 pad_26c[0x8];
 };
@@ -437,7 +437,7 @@ public:
     /* 190 */ s32 mUnk_190;
     /* 194 */ u8 pad_194[0x4];
     /* 198 */ UnkStruct_02054900B *mUnk_198;
-    /* 19c */ UnkStruct_020103f4 *mUnk_19c;
+    /* 19c */ CActor *mUnk_19c;
 };
 
 extern struct Unk020555d0_110 data_0209c49c;

@@ -58,12 +58,12 @@ void UnkStruct_021066e4::func_v0(UnkStruct_0211dda0 *a1) {
     a->mUnk_222c &= ~0x80000000;
     mUnk_1c = 0;
     a->mUnk_e54->mUnk_18 = 0x1000;
-    UnkStruct_02012764::func_v3(4);
+    CActorManage::func_v3(4);
     struct Unk0200e61cY *o = (struct Unk0200e61cY *) a->mUnk_e08;
     void *b = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) o, 0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
-        UnkStruct_0210b67c *c = new UnkStruct_0210b67c;
-        func_02012934((struct Unk02012934B *) (UnkStruct_0211d438 *) &(UnkStruct_02012764 &) *this,
+        CSkyDirectionActor *c = new CSkyDirectionActor;
+        func_02012934((struct Unk02012934B *) (UnkStruct_0211d438 *) &(CActorManage &) *this,
                       (struct Unk02012934_2 *) c, 1);
         func_02010668(c, b, 0);
         c->func_v5(1, 0);
@@ -76,7 +76,7 @@ void UnkStruct_021066e4::func_v0(UnkStruct_0211dda0 *a1) {
         c->mUnk_13c = 31;
         c->func_v7();
     }
-    UnkStruct_020103f4 *d = func_02012dd0(1);
+    CActor *d = func_02012dd0(1);
     d->mUnk_148.mUnk_18 = 0x3000;
     d->mUnk_148.mUnk_1c = 0x3000;
     func_02012dd0(0)->func_v15(0x7fff);

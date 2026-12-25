@@ -79,7 +79,7 @@ void func_020620e8(void) {
     func_02009e60(sp1c);
 }
 
-s32 UnkStruct_02061d18::func_v2() {
+s32 CMultiPlayMenuScene::func_v2() {
     s32 v1;
 
     func_02017f4c((struct Unk02017f7cY *) &mUnk_10, 0x1000);
@@ -124,9 +124,9 @@ s32 UnkStruct_02061d18::func_v2() {
     return -2;
 }
 
-void UnkStruct_02061d18::func_v25() {}
+void CMultiPlayMenuScene::func_v25() {}
 
-void UnkStruct_02061d18::func_v20() {
+void CMultiPlayMenuScene::func_v20() {
     func_020094f8(0, 0);
     func_020094f8(1, 1);
     func_020094f8(2, 2);
@@ -137,18 +137,18 @@ void UnkStruct_02061d18::func_v20() {
     func_020094f8(7, 3);
 }
 
-void UnkStruct_02061d18::func_v21() {
+void CMultiPlayMenuScene::func_v21() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
 }
 
-void UnkStruct_02061d18::func_v22() {}
+void CMultiPlayMenuScene::func_v22() {}
 
-void UnkStruct_02061d18::func_v23() {}
+void CMultiPlayMenuScene::func_v23() {}
 
-void UnkStruct_02061d18::func_v24() {}
+void CMultiPlayMenuScene::func_v24() {}
 
-void func_02062400(UnkStruct_020dc1ec *a0, s32 a1, s32 a2, s32 a3) {
+void func_02062400(CMultiPlayQuestSelectMemberScene *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_23ac = a1;
     a0->mUnk_23b0 = a2;
     a0->mUnk_23b4 = a3;
@@ -160,16 +160,16 @@ void func_02062414(struct Unk02062414Z *a0) {
     a0->mUnk_23b4 = 5;
 }
 
-s32 UnkStruct_02061d18::func_v26() {
+s32 CMultiPlayMenuScene::func_v26() {
     return 0;
 }
 
-void UnkStruct_02061d18::func_v27(s32 a1) {
+void CMultiPlayMenuScene::func_v27(s32 a1) {
     func_02062414((struct Unk02062414Z *) this);
     mUnk_23a0 = a1;
 }
 
-void UnkStruct_020dae58::func_02062458() {
+void CRangerNetScene::func_02062458() {
     func_02062414((struct Unk02062414Z *) this);
     mUnk_23a0 = -2;
 }
@@ -190,7 +190,7 @@ void func_020624d0(struct Unk020624d0Z *a0, s32 a1) {
     a0->mUnk_239c->func_02021c30(a1);
 }
 
-void UnkStruct_02061d18::func_020624e4(s32 a1) {
+void CMultiPlayMenuScene::func_020624e4(s32 a1) {
     mUnk_239c->func_02021d6c(a1);
 }
 
@@ -210,25 +210,25 @@ s32 func_02062540(struct Unk02062540Z *a0) {
     return a0->mUnk_23a8;
 }
 
-void UnkStruct_02061d18::func_v3() {
+void CMultiPlayMenuScene::func_v3() {
     func_020182e8((u8 *) &mUnk_10);
 }
 
-void UnkStruct_02061d18::func_v5() {
+void CMultiPlayMenuScene::func_v5() {
     func_0201831c((s32) &mUnk_10);
 }
 
-void UnkStruct_02061d18::func_v7(s32 a1) {
+void CMultiPlayMenuScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) &mUnk_10);
 }
 
-void UnkStruct_02061d18::func_v14(s32 a1) {}
+void CMultiPlayMenuScene::func_v14(s32 a1) {}
 
-void UnkStruct_02061d18::func_v19() {
+void CMultiPlayMenuScene::func_v19() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-void UnkStruct_020dae58::func_02062598(s32 a1) {
+void CRangerNetScene::func_02062598(s32 a1) {
     s32 v1;
 
     v1 = a1 != 0 ? 1 : 2;

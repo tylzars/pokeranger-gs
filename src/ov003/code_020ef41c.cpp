@@ -21,7 +21,7 @@
 
 typedef s32 (*FN)(...);
 
-void func_ov003_020ef41c(UnkStruct_020edb9c *a0) {
+void func_ov003_020ef41c(CCapturePokemon *a0) {
     s32 *v1;
 
     if (a0->mUnk_702 == 8) {
@@ -594,7 +594,7 @@ void func_ov003_020ef53c(struct Unk020108b8_9 *a0) {
     func_ov003_020f4cc0((struct Unk020108b8 *) a0);
 }
 
-void UnkStruct_020edb9c::func_v2(s32 a1) {
+void CCapturePokemon::func_v2(s32 a1) {
     if (func_ov003_020f06f8() == 0) {
         return;
     }
@@ -843,7 +843,7 @@ void func_ov003_020ef63c(struct Unkov003_020ef63c_2 *a0, u32 a1) {
         if ((a0->mUnk_213 & 1) != 0) {
             ((UnkStruct_0211d980 *) a0)->func_ov003_020efd88();
         } else if (a0->mUnk_21d == 0) {
-            ((UnkStruct_020f88bc *) a0)->UnkStruct_020f88bc::func_v2(a1);
+            ((CCaptureActor *) a0)->CCaptureActor::func_v2(a1);
             v1 = a0->mUnk_248;
             func_ov003_020f8dd4((struct Unkov003_020f8dd4 *) a0, v1->mUnk_45 << 0xc, v1->mUnk_46 << 0xc);
             if ((a0->mUnk_213 & 4) == 0) {
@@ -856,7 +856,7 @@ void func_ov003_020ef63c(struct Unkov003_020ef63c_2 *a0, u32 a1) {
                 } else {
                     a0->mUnk_6e4 = v2 - a1;
                 }
-                ((UnkStruct_020edb9c *) a0)->func_ov003_020efebc(a1);
+                ((CCapturePokemon *) a0)->func_ov003_020efebc(a1);
                 v4 = a0->mUnk_71c;
                 (*v4)->mUnk_04(v4, a1, a0);
             }
@@ -899,7 +899,7 @@ void func_ov003_020ef740(s32 a0, s32 a1) {
     func_ov003_020efbd8((struct Unkov003_020efbd8 *) a0);
     func_ov003_020ef970((struct Unkov003_020ef970_2 *) a0, a1);
     ((s32(*)(...)) func_ov003_020efaf4)(a0, a1);
-    ((UnkStruct_020edb9c *) a0)->func_ov003_020ef91c(a1);
+    ((CCapturePokemon *) a0)->func_ov003_020ef91c(a1);
     ((s32(*)(...)) func_ov003_020f724c)(a0, a1);
     if ((u32) (*(s32 *) ((u8 *) a0 + 0x2c40) << 0x1f) >> 0x1f != 0) {
         v1 = (s32) a0 + 0x2c3c;
@@ -943,7 +943,7 @@ void func_ov003_020ef740(s32 a0, s32 a1) {
     func_ov003_020f8668((struct Unkov003_020f8668 *) ((s32) a0 + 0x2fe4), a1);
 }
 
-void UnkStruct_020edb9c::func_ov003_020ef91c(s32 a1) {
+void CCapturePokemon::func_ov003_020ef91c(s32 a1) {
     if (mUnk_23c == 0) {
         return;
     }

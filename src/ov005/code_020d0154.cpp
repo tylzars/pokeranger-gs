@@ -86,7 +86,7 @@ static inline s32 func_ov005_020d0154_inline3(u16 a, u16 b) {
 
 // non-matching: sched: 5 words differ (first +0x30)
 // v3 stored before the compare with 12 vs after it; mUnk_c8[i] loaded before i++ vs after it
-s32 func_ov005_020d0154(UnkStruct_ov005_020d00c0 *a0) {
+s32 func_ov005_020d0154(CCommuAreaChangeScene *a0) {
     UnkStruct_020422a4 *v1 = data_020b99f8;
     s32 i;
     s32 v3 = v1->vfunc_74();

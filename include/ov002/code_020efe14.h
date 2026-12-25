@@ -24,10 +24,10 @@ struct Unkov002_020f0680Z;
 struct Unkov002_020f088cZ;
 struct Unkov002_020f09b4Z;
 
-class UnkStruct_020efe6c : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectThunderBar : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_020efe6c();
-    virtual ~UnkStruct_020efe6c();
+    CFieldTargetObjectThunderBar();
+    virtual ~CFieldTargetObjectThunderBar();
     virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v33(s32 a1);
@@ -40,10 +40,10 @@ public:
     /* 924 */ u16 mUnk_924;
 };
 
-class UnkStruct_020f035c : public UnkStruct_020ed9e8 {
+class CFieldTargetObjectMine : public UnkStruct_020ed9e8 {
 public:
-    UnkStruct_020f035c();
-    virtual ~UnkStruct_020f035c();
+    CFieldTargetObjectMine();
+    virtual ~CFieldTargetObjectMine();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v30();

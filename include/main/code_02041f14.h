@@ -59,10 +59,10 @@ struct UnkStruct_020420f8 {
     /* 0 */ u8 pad_00[0x2];
 };
 
-class UnkStruct_02044d90 {
+class CCommuConnectBase {
 public:
-    UnkStruct_02044d90();
-    virtual ~UnkStruct_02044d90();
+    CCommuConnectBase();
+    virtual ~CCommuConnectBase();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -87,10 +87,10 @@ public:
     /* a */ u16 mUnk_0a;
 };
 
-class UnkStruct_02042108 : public UnkStruct_02044d90 {
+class CCommuDataManager : public CCommuConnectBase {
 public:
-    UnkStruct_02042108();
-    virtual ~UnkStruct_02042108();
+    CCommuDataManager();
+    virtual ~CCommuDataManager();
     virtual void func_v6();
     virtual s32 func_v10();
     virtual s32 func_v18(s32 a1);

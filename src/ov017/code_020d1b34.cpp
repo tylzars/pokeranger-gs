@@ -28,7 +28,7 @@ s32 data_ov017_020d2224[204] = {
     0x12d, 0x12e, 0x127, 0x128, 0x12f, 0x130, 0x12f, 0x130, 0x131, 0x132, 0x131, 0x132, 0x133, 0x134, 0x133, 0x134,
     0x135, 0x136, 0x135, 0x136, 0x137, 0x138, 0x137, 0x138, 0x139, 0x13a, 0x139, 0x13a};
 
-void func_ov017_020d1b34(UnkStruct_ov017_020d00c0 *a0) {
+void func_ov017_020d1b34(CPlayerStatusScene *a0) {
     UnkStruct_020aa770 *v1;
     s32 v2;
     s32 v3;
@@ -72,14 +72,14 @@ void func_ov017_020d1b34(UnkStruct_ov017_020d00c0 *a0) {
     a0->mUnk_10 = 0;
 }
 
-s32 func_ov017_020d1df8(UnkStruct_ov017_020d00c0 *a0, s32 a1, s32 a2) {
+s32 func_ov017_020d1df8(CPlayerStatusScene *a0, s32 a1, s32 a2) {
     if (a2 < 0 || a2 == 9) {
         return data_ov017_020d2224[a1 << 2];
     }
     return data_ov017_020d2224[(a1 << 2) + 2] + (a2 << 1);
 }
 
-s32 func_ov017_020d1e34(UnkStruct_ov017_020d00c0 *a0, s32 a1, s32 a2) {
+s32 func_ov017_020d1e34(CPlayerStatusScene *a0, s32 a1, s32 a2) {
     if (a2 < 0 || a2 == 9) {
         return data_ov017_020d1ef4[(a1 << 2) + 1];
     }

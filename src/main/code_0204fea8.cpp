@@ -12,8 +12,8 @@
 
 struct Unk0204fea8 {
     /* 000 */ s32 pad_00[1];
-    /* 004 */ UnkStruct_020103f4 mUnk_04;
-    /* 1d8 */ UnkStruct_020103f4 mUnk_1d8;
+    /* 004 */ CActor mUnk_04;
+    /* 1d8 */ CActor mUnk_1d8;
     /* 3ac */ struct Unk0200e61cY *mUnk_3ac;
     /* 3b0 */ s32 mUnk_3b0;
     /* 3b4 */ s32 mUnk_3b4;
@@ -465,7 +465,7 @@ struct Unk0209cb44_9 {
 extern struct Unk020a1e78_43 data_020a29a4;
 s32 func_02050b60(...);
 
-UnkStruct_020507c0::UnkStruct_020507c0() {
+CActorEffect::CActorEffect() {
     mUnk_1e8 = 0;
     for (s32 i = 0; i < 3; i++) {
         mUnk_260[i] = 0;
@@ -753,6 +753,6 @@ struct Unk02010448_19 {
     /* 3e20 */ struct Unk020a20ec_22 *mUnk_3e20;
 };
 
-UnkStruct_020507c0::~UnkStruct_020507c0() {
+CActorEffect::~CActorEffect() {
     func_02050b9c();
 }

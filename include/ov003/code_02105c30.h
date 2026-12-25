@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_021128d0;
+class CSkyUpper;
 struct Unkov003_020d52bc;
 struct Unkov003_020d6144Y;
 struct Unkov003_021178d4;

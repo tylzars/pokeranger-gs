@@ -22,7 +22,7 @@ struct Unkov003_02116990B;
 struct Unkov003_021178d4;
 struct Unkov003_02122df4;
 struct Unkov003_0212653c;
-class UnkStruct_ov026_020d0448;
+class CDoubleDigitCounter;
 struct UnkStruct_02012934;
 struct UnkStruct_020eb058;
 struct Unkov026_020d099cA;
@@ -105,8 +105,8 @@ struct Unkov003_0212653c {
 
 struct Unkov026_020d099cA {
     /* 00 */ struct Unkov026_020e6290 *mUnk_00;
-    /* 04 */ UnkStruct_ov026_020d0448 *mUnk_04;
-    /* 08 */ UnkStruct_ov026_020d0448 *mUnk_08;
+    /* 04 */ CDoubleDigitCounter *mUnk_04;
+    /* 08 */ CDoubleDigitCounter *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;

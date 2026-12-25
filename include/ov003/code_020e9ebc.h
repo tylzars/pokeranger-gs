@@ -7,7 +7,7 @@
 
 struct Unk0200e61cZ;
 struct Unk02055e5cV;
-class UnkStruct_02052d68;
+class CPokemonSkill;
 struct Unkov003_020e9ef8B;
 struct Unkov003_0211e4dc;
 struct Unk0205f25c;
@@ -58,13 +58,13 @@ struct Unkov003_020ea56cV {
     /* 030 */ u8 mUnk_30[0x24];
     /* 054 */ u8 mUnk_54[0x80];
     /* 0d4 */ s32 mUnk_d4;
-    /* 0d8 */ UnkStruct_02021698 mUnk_d8[1];
+    /* 0d8 */ CScriptData mUnk_d8[1];
     /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ UnkStruct_02052d68 *mUnk_f4;
-    /* 0f8 */ UnkStruct_020f88bc mUnk_f8;
-    /* 2dc */ UnkStruct_020103f4 *mUnk_2dc;
-    /* 2e0 */ UnkStruct_020103f4 mUnk_2e0;
-    /* 4b4 */ UnkStruct_0200e470 mUnk_4b4;
+    /* 0f4 */ CPokemonSkill *mUnk_f4;
+    /* 0f8 */ CCaptureActor mUnk_f8;
+    /* 2dc */ CActor *mUnk_2dc;
+    /* 2e0 */ CActor mUnk_2e0;
+    /* 4b4 */ CActorDataManage mUnk_4b4;
     /* 4ec */ s32 mUnk_4ec;
     /* 4f0 */ struct Unk0205f25c *mUnk_4f0;
     /* 4f4 */ struct Unkov003_020e9ef8B *mUnk_4f4;

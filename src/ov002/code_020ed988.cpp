@@ -760,7 +760,7 @@ struct Unk020a1e78_32 {
 
 void UnkStruct_020ed9e8::func_v2(s32 a1) {
     struct Unk020b617c_25 *a0 = (struct Unk020b617c_25 *) this;
-    ((UnkStruct_020f63c8 *) a0)->UnkStruct_020f63c8::func_v2(a1);
+    ((CFieldActor *) a0)->CFieldActor::func_v2(a1);
     ((UnkVirtuals *) a0)->func_v30(a1);
 }
 
@@ -1219,7 +1219,7 @@ s32 func_ov002_020ee09c(struct Unkov002_020ee09c *a0) {
     }
 }
 
-void UnkStruct_020ed9e8::func_v0(UnkStruct_020f63c8 *a1, s32 a2) {
+void UnkStruct_020ed9e8::func_v0(CFieldActor *a1, s32 a2) {
     a1->func_v0(this, a2);
 }
 

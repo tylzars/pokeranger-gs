@@ -27,7 +27,7 @@ struct Unkov003_0211159cZ;
 struct Unkov003_021118c8Z;
 struct Vec3;
 
-class UnkStruct_02111cf8 : public UnkStruct_02012764 {
+class UnkStruct_02111cf8 : public CActorManage {
 public:
     UnkStruct_02111cf8();
     virtual ~UnkStruct_02111cf8();

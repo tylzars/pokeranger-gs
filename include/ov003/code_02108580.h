@@ -6,7 +6,7 @@
 
 struct Unkov003_02108dc0;
 struct Unk0200650cZ;
-class UnkStruct_021082c8;
+class CSkyMenuState;
 struct Unkov003_0210884cB;
 
 struct Unk0200650cZ {
@@ -30,7 +30,7 @@ struct Unkov003_0210884cB {
 
 extern s8 data_ov003_0211d098[];
 
-s32 func_ov003_02108580(UnkStruct_021082c8 *a0);
-void func_ov003_0210884c(UnkStruct_021082c8 *a0, struct Unkov003_0210884cB *a1);
-s32 func_ov003_02109000(UnkStruct_021082c8 *a0);
+s32 func_ov003_02108580(CSkyMenuState *a0);
+void func_ov003_0210884c(CSkyMenuState *a0, struct Unkov003_0210884cB *a1);
+s32 func_ov003_02109000(CSkyMenuState *a0);
 void func_ov003_02108dc0(struct Unkov003_02108dc0 *a0);

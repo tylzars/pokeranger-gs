@@ -185,7 +185,7 @@ s32 func_ov028_020d776c(struct Unkov028_020d776cZ *a0, s32 a1, void *a2) {
     return 0;
 }
 
-void UnkStruct_020d5b8c::func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void CDemoLargeBmpMap::func_ov028_020d7820(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     mUnk_a8.mUnk_04 = a1;
     mUnk_d208[0].mUnk_04 = a2;
     mUnk_d208[1].mUnk_04 = a3;
@@ -248,11 +248,11 @@ s32 func_ov028_020d795c(struct Unkov028_020d795c_2 *a0) {
     return v2;
 }
 
-UnkStruct_020d7998::UnkStruct_020d7998() : mUnk_0c(0), mUnk_a14(0x7fff) {}
+CDemoLine::CDemoLine() : mUnk_0c(0), mUnk_a14(0x7fff) {}
 
-UnkStruct_020d7998::~UnkStruct_020d7998() {}
+CDemoLine::~CDemoLine() {}
 
-void UnkStruct_020d7998::func_ov028_020d79e8() {
+void CDemoLine::func_ov028_020d79e8() {
     mUnk_04 = 0;
     mUnk_a10 = 0;
     mUnk_a18 = 0x1000;
@@ -267,7 +267,7 @@ void func_ov028_020d7a1c(struct Unkov028_020d79e8 *a0) {
                                        0, 0, 0, 0, 0);
 }
 
-void UnkStruct_020d7998::func_ov028_020d7a74(s32 a1) {
+void CDemoLine::func_ov028_020d7a74(s32 a1) {
     s32 v1;
     struct Unk02001d9c *v2;
     s32 v3;
@@ -361,14 +361,14 @@ void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2) {
     a0->mUnk_a10 = v3 + 1;
 }
 
-void UnkStruct_020d7998::func_ov028_020d7c40() {
+void CDemoLine::func_ov028_020d7c40() {
     if ((s16) mUnk_a1c == 0) {
         return;
     }
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
 }
 
-s32 UnkStruct_020d7998::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
     *(volatile s32 *) 0x4000450 = 0;

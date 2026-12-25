@@ -5,7 +5,7 @@
 struct Unkov027_020d7534Z;
 struct Unkov027_020d7834Z;
 struct Unkov027_020d69c8;
-class UnkStruct_020dae58;
+class CRangerNetScene;
 struct Unkov027_020d7130;
 struct Unkov027_020d7130B;
 struct Unkov027_020d74e8Z;
@@ -21,7 +21,7 @@ struct Unkov027_020d7130B {
 };
 
 struct Unkov027_020d7130 {
-    /* 000 */ UnkStruct_020dae58 *mUnk_00;
+    /* 000 */ CRangerNetScene *mUnk_00;
     /* 004 */ u8 pad_04[0x8];
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0x20];

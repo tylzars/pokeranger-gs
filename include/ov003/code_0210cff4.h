@@ -67,7 +67,7 @@ struct Unkov003_0210d198X {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_0210d70c : public UnkStruct_02109db8 {
+class UnkStruct_0210d70c : public CSkyActor {
 public:
     /* 258 */ u8 pad_258[0xa];
     /* 262 */ u16 mUnk_262;

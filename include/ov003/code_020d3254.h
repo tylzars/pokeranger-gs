@@ -16,7 +16,7 @@ struct Unk020524c8A;
 struct Unk020a1e78;
 struct Unk020a82a8;
 class UnkStruct_020dcfc4;
-class UnkStruct_020e71e0;
+class CCaptureCircle;
 class UnkStruct_ov003_020dcc84;
 struct Unkov003_020d2284;
 struct Unkov003_020d32dcZ;
@@ -64,7 +64,7 @@ struct Unk020a82a8 {
     /* c */ s32 (*mUnk_0c)(...);
 };
 
-class UnkStruct_020dcfc4 : public UnkStruct_020a29a4 {
+class UnkStruct_020dcfc4 : public CDrawable {
 public:
     UnkStruct_020dcfc4();
     virtual ~UnkStruct_020dcfc4() {}
@@ -78,11 +78,11 @@ public:
     /* 1e */ u8 pad_1e[0x2];
 };
 
-class UnkStruct_020e71e0 : public UnkStruct_020a29a4 {
+class CCaptureCircle : public CDrawable {
 public:
     s32 func_ov003_020e7380(struct Unkov003_020e16d0Y *a1);
-    UnkStruct_020e71e0();
-    virtual ~UnkStruct_020e71e0();
+    CCaptureCircle();
+    virtual ~CCaptureCircle();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -99,7 +99,7 @@ public:
     /* 3a */ u8 pad_3a[0x2];
 };
 
-class UnkStruct_ov003_020dcc84 : public UnkStruct_020a29a4 {
+class UnkStruct_ov003_020dcc84 : public CDrawable {
 public:
     UnkStruct_ov003_020dcc84();
     virtual ~UnkStruct_ov003_020dcc84() {}
@@ -259,7 +259,7 @@ struct Unkov003_020dcb58A {
     /* 0160 */ s32 mUnk_160;
     /* 0164 */ u8 mUnk_164[0xc];
     /* 0170 */ struct Unk020524c8A mUnk_170;
-    /* 01d4 */ UnkStruct_020e71e0 mUnk_1d4;
+    /* 01d4 */ CCaptureCircle mUnk_1d4;
     /* 0210 */ UnkStruct_ov003_020dcc84 mUnk_210;
     /* 023c */ u8 pad_23c[0x4];
     /* 0240 */ u8 mUnk_240[0x24fc];

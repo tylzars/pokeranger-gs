@@ -204,7 +204,7 @@ s32 func_0200c37c(struct Unk020ab014 *a0, u32 a1) {
     return r;
 }
 
-UnkStruct_020a2358::~UnkStruct_020a2358() {}
+CTextureBase::~CTextureBase() {}
 
 void func_0200c4c4(struct Unk020ab014 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (!a1) {

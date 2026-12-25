@@ -10,7 +10,7 @@ struct Unk01ff8050B;
 struct Unkov023_020d2654;
 struct Unkov023_020d3288B;
 
-class UnkStruct_020d2768B {
+class CWaterState {
 public:
     virtual void func_v0(struct Unkov023_020d2654 *a1) = 0;
     virtual void func_v1() = 0;
@@ -19,10 +19,10 @@ public:
     virtual void func_v4() = 0;
 };
 
-class UnkStruct_020d2768 : public UnkStruct_020d2768B {
+class CWaterInfoState : public CWaterState {
 public:
-    UnkStruct_020d2768();
-    ~UnkStruct_020d2768();
+    CWaterInfoState();
+    ~CWaterInfoState();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
     virtual void func_v1();
     virtual void func_v2();
@@ -30,8 +30,8 @@ public:
     virtual void func_v4();
 
     /* 004 */ s32 mUnk_04;
-    /* 008 */ UnkStruct_020103f4 mUnk_08;
-    /* 1dc */ UnkStruct_020064ac mUnk_1dc[2];
+    /* 008 */ CActor mUnk_08;
+    /* 1dc */ CBGText mUnk_1dc[2];
     /* 274 */ s32 mUnk_274;
     /* 278 */ s32 mUnk_278;
 };
@@ -47,11 +47,11 @@ public:
     virtual void func_v4();
 
     /* 04 */ s32 mUnk_04;
-    /* 08 */ UnkStruct_020064ac mUnk_08;
+    /* 08 */ CBGText mUnk_08;
     /* 54 */ s32 mUnk_54;
 };
 
-class UnkStruct_ov023_020d8f48 : public UnkStruct_02012764 {
+class UnkStruct_ov023_020d8f48 : public CActorManage {
 public:
     UnkStruct_ov023_020d8f48() : mUnk_14(-1) {}
     virtual ~UnkStruct_ov023_020d8f48();

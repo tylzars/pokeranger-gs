@@ -70,7 +70,7 @@ struct Unkov003_020eb7c4 {
     ~Unkov003_020eb7c4();
 
     /* 000 */ u8 pad_00[0x14];
-    /* 014 */ UnkStruct_020103f4 mUnk_14[8];
+    /* 014 */ CActor mUnk_14[8];
     /* eb4 */ s32 mUnk_eb4;
     /* eb8 */ u8 pad_eb8[0x8];
     /* ec0 */ s32 mUnk_ec0;

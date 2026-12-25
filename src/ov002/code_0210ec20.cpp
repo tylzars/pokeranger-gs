@@ -44,7 +44,7 @@ static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
 }
 
 // non-matching: regs: o r6 and x r9 vs r9 and r6 (+0x304 to +0x3a8)
-void UnkStruct_0210cd90::func_v9(struct Unk02022d24Y *a1) {
+void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
     struct Unk020d6408G *a = (struct Unk020d6408G *) a1;
 
     func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, (struct Unk02022d24Y_2 *) a1);
@@ -109,8 +109,7 @@ void UnkStruct_0210cd90::func_v9(struct Unk02022d24Y *a1) {
             if (u == NULL) {
                 continue;
             }
-            UnkStruct_020103f4 *p =
-                (UnkStruct_020103f4 *) func_02012934((struct Unk02012934B *) mUnk_237c, NULL, (s32) 1);
+            CActor *p = (CActor *) func_02012934((struct Unk02012934B *) mUnk_237c, NULL, (s32) 1);
             ((struct Unkov002_0210ec20D *) p)->mUnk_7f4 = type;
             p->func_v9(u->mUnk_00 << 12, u->mUnk_02 << 12);
             p->func_02010668(r, 0);
@@ -172,11 +171,11 @@ void UnkStruct_0210cd90::func_v9(struct Unk02022d24Y *a1) {
 
     UnkStruct_02124f90 *v6 = &data_ov002_0212c590;
     u32 j;
-    UnkStruct_020fb120 *p;
+    CFieldWildPokemon *p;
     u32 v7 = data_020b874c.mUnk_c4;
     u32 v8 = data_020b874c.mUnk_cc;
     for (j = 0; j < v6->mUnk_0c; j++) {
-        p = (UnkStruct_020fb120 *) v6->func_02012dd0(j);
+        p = (CFieldWildPokemon *) v6->func_02012dd0(j);
         if (p == NULL) {
             continue;
         }

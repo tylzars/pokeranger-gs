@@ -28,12 +28,12 @@ struct Unk0200327cB {
     /* c */ s32 mUnk_0c;
 };
 
-class UnkStruct_020ed9e8 : public UnkStruct_020f63c8, public UnkStruct_02120e2c {
+class UnkStruct_020ed9e8 : public CFieldActor, public IFieldTouchInputListener {
 public:
-    using UnkStruct_020f63c8::func_v5;
+    using CFieldActor::func_v5;
     UnkStruct_020ed9e8();
     s32 func_ov002_020ee90c();
-    void func_ov002_020ee93c(UnkStruct_020d3fe4 *a1);
+    void func_ov002_020ee93c(CFieldContext *a1);
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v6();
@@ -54,12 +54,12 @@ public:
     virtual void func_v39();
     virtual void func_v40();
     virtual s32 func_v0(s32 a1, s32 a2);
-    virtual s32 func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
-    virtual s32 func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3);
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
-    virtual void func_v5(UnkStruct_020d3fe4 *a1);
-    virtual s32 func_v3(UnkStruct_020d3fe4 *a1);
-    virtual void func_v0(UnkStruct_020f63c8 *a1, s32 a2);
+    virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
+    virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v4(CFieldContext *a1);
+    virtual void func_v5(CFieldContext *a1);
+    virtual s32 func_v3(CFieldContext *a1);
+    virtual void func_v0(CFieldActor *a1, s32 a2);
     virtual void func_v48(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
@@ -68,14 +68,14 @@ public:
     virtual s32 func_v53(s32 a1, s32 a2);
 
     /* 7f4 */ struct Unk0200327cB mUnk_7f4;
-    /* 804 */ UnkStruct_02120d90 mUnk_804;
+    /* 804 */ CFieldTouchable mUnk_804;
     /* 818 */ s32 mUnk_818;
-    /* 81c */ UnkStruct_0212404c *mUnk_81c;
+    /* 81c */ IFieldCollisionListener *mUnk_81c;
     /* 820 */ struct Unk0200327cB mUnk_820;
     /* 830 */ s32 mUnk_830;
     /* 834 */ s32 mUnk_834;
     /* 838 */ s32 mUnk_838;
-    /* 83c */ UnkStruct_0212404c *mUnk_83c;
+    /* 83c */ IFieldCollisionListener *mUnk_83c;
     /* 840 */ struct Unk0200327cB mUnk_840;
     /* 850 */ s32 mUnk_850;
     /* 854 */ s32 mUnk_854;

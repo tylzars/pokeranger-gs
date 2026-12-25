@@ -15,9 +15,9 @@ struct Unk020a1e78;
 struct Unk020aa0a0;
 struct Unk020aa0bc;
 struct Unk020aa0c8;
-class UnkStruct_02000d58;
-class UnkStruct_020011e4;
-class UnkStruct_020013ac;
+class CHeap;
+class CPadKey;
+class CPadKeyEmulator;
 
 struct Unk01ff8050B {
     /* 000 */ s32 (*mUnk_00)(...);
@@ -88,11 +88,11 @@ struct Unk02000e68 {
     /* 1c */ struct Unk02000e68 *mUnk_1c;
 };
 
-class UnkStruct_020011e4 {
+class CPadKey {
 public:
     void func_0200126c();
-    UnkStruct_020011e4();
-    virtual ~UnkStruct_020011e4();
+    CPadKey();
+    virtual ~CPadKey();
     virtual void func_v2();
     virtual s32 func_v3();
 
@@ -221,14 +221,14 @@ struct Unk020aa0bc {
 };
 
 struct Unk020aa0c8 {
-    /* 00 */ UnkStruct_02000d58 *mUnk_00[7];
+    /* 00 */ CHeap *mUnk_00[7];
     /* 1c */ s32 mUnk_1c;
 };
 
-class UnkStruct_02000d58 {
+class CHeap {
 public:
-    UnkStruct_02000d58();
-    ~UnkStruct_02000d58();
+    CHeap();
+    ~CHeap();
     s32 func_02000dec();
     virtual s32 func_v0(u8 *a1, s32 a2);
     virtual void *func_v1(s32 a1, s32 a2);
@@ -237,10 +237,10 @@ public:
     /* 8 */ s32 mUnk_08;
 };
 
-class UnkStruct_020013ac : public UnkStruct_020011e4 {
+class CPadKeyEmulator : public CPadKey {
 public:
-    UnkStruct_020013ac();
-    virtual ~UnkStruct_020013ac();
+    CPadKeyEmulator();
+    virtual ~CPadKeyEmulator();
     virtual void func_v2();
     virtual s32 func_v3();
 
@@ -251,13 +251,13 @@ public:
 struct Unk02001420 {
     Unk02001420();
     ~Unk02001420();
-    /* 00 */ UnkStruct_020011e4 mUnk_00;
-    /* 30 */ UnkStruct_020013ac mUnk_30;
-    /* 64 */ UnkStruct_020011e4 mUnk_64;
+    /* 00 */ CPadKey mUnk_00;
+    /* 30 */ CPadKeyEmulator mUnk_30;
+    /* 64 */ CPadKey mUnk_64;
     /* 94 */ s32 mUnk_94;
 };
 
-class UnkStruct_020a1cc4 : public UnkStruct_02000d58 {
+class UnkStruct_020a1cc4 : public CHeap {
 public:
     virtual s32 func_v0(u8 *a1, s32 a2);
     virtual void *func_v1(s32 a1, s32 a2);
@@ -269,9 +269,9 @@ struct Unk020011cc {
     }
     ~Unk020011cc();
 
-    /* 00 */ UnkStruct_02000d58 *mUnk_00;
+    /* 00 */ CHeap *mUnk_00;
     /* 04 */ u8 pad_04[0xc];
-    /* 10 */ UnkStruct_02000d58 mUnk_10;
+    /* 10 */ CHeap mUnk_10;
     /* 1c */ s32 mUnk_1c;
 };
 
@@ -290,10 +290,10 @@ extern "C" {
 s32 func_02000b98(s32 a0);
 const void *func_02000b9c(const void *a0);
 void func_02000d1c(void);
-UnkStruct_02000d58 *func_02000d88(UnkStruct_02000d58 *a0);
-s32 func_02000e38(UnkStruct_02000d58 *a0, void *a1);
-s32 func_02000e68(UnkStruct_02000d58 *a0, void *a1);
-s32 func_02000eb0(UnkStruct_02000d58 *a0);
+CHeap *func_02000d88(CHeap *a0);
+s32 func_02000e38(CHeap *a0, void *a1);
+s32 func_02000e68(CHeap *a0, void *a1);
+s32 func_02000eb0(CHeap *a0);
 s32 func_02000eb8(struct Unk02000eb8 *a0, s32 a1);
 void *func_02000edc(struct Unk020aa0c8 *a0, s32 a1, s32 a2);
 s32 func_02000ef8(struct Unk020aa0c8 *a0, void *a1);
@@ -304,7 +304,7 @@ s32 func_02000ff0(struct Unk020aa0c8 *a0, s32 a1);
 s32 func_02001018(struct Unk020aa0c8_3 *a0, s32 a1);
 void func_02001034(s32 a0, s32 a1);
 void func_02001038(struct Unk020aa0c8 *a0, s32 a1, void *a2);
-UnkStruct_02000d58 *func_0200104c(struct Unk020aa0c8 *a0, s32 a1);
+CHeap *func_0200104c(struct Unk020aa0c8 *a0, s32 a1);
 s32 func_02001068(struct Unk020aa0c8 *a0);
 void *func_020010ec(s32 a0, s32 a1);
 void func_0200113c(s32 a0);
@@ -314,7 +314,7 @@ void *func_02001180(s32 a0);
 void func_0200119c(void *a0);
 void func_020011b4(void *a0);
 s32 func_020011cc(s32 a0);
-s16 *func_02001294(UnkStruct_020011e4 *a0);
+s16 *func_02001294(CPadKey *a0);
 void func_02001474(struct Unk02001420 *a0);
 void func_02001854(struct Unk02001854 *a0, s32 a1);
 

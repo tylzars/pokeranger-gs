@@ -31,7 +31,7 @@
 u8 data_ov003_0211e1a0[24];
 
 void func_ov003_020e9ebc(struct Unkov003_020ea56cV *a0) {
-    UnkStruct_02052d68 *v1;
+    CPokemonSkill *v1;
 
     v1 = a0->mUnk_f4;
     if (v1 != 0) {
@@ -231,7 +231,7 @@ s32 func_ov003_020ea378(struct Unkov003_020ea56cV *a0) {
 
 void func_ov003_020ea4ec(struct Unkov003_020ea56cV *a0) {
     struct Unk0200e61cZ *v1;
-    UnkStruct_02052d68 *v2;
+    CPokemonSkill *v2;
 
     func_0200ecd8((struct Unk0200e724Z *) &a0->mUnk_4b4);
     func_02002150((struct Unk02002150Z *) a0->mUnk_d8);
@@ -242,7 +242,7 @@ void func_ov003_020ea4ec(struct Unkov003_020ea56cV *a0) {
         a0->mUnk_f8.func_02010668(0, 0);
     }
     v2 = a0->mUnk_f4;
-    if (v2 && (UnkStruct_0200e470 *) v2->mUnk_194 == &a0->mUnk_4b4) {
+    if (v2 && (CActorDataManage *) v2->mUnk_194 == &a0->mUnk_4b4) {
         func_020532f0((struct Unk020532f0 *) v2);
     }
     func_0200e978((struct Unk0200e724Z *) &a0->mUnk_4b4);

@@ -41,7 +41,7 @@ u8 data_ov018_020d59b4[44] = {0x53, 0x74, 0x79, 0x6c, 0x65, 0x72, 0x43, 0x75, 0x
                               0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0,    0,
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-void UnkStruct_ov018_020d00c0::func_v9() {
+void CStylerCustomScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
     s32 v1;
@@ -147,7 +147,7 @@ s32 func_02021d7c(...);
 s32 func_02021968(...);
 s32 func_02021b1c(...);
 
-UnkStruct_ov018_020d00c0::UnkStruct_ov018_020d00c0() {
+CStylerCustomScene::CStylerCustomScene() {
     mUnk_23b8 = &data_020b617c;
     mUnk_23bc = &data_020aa770;
     mUnk_23b8->func_02021d7c();
@@ -171,7 +171,7 @@ UnkStruct_ov018_020d00c0::UnkStruct_ov018_020d00c0() {
     }
 }
 
-UnkStruct_ov018_020d00c0::~UnkStruct_ov018_020d00c0() {}
+CStylerCustomScene::~CStylerCustomScene() {}
 
 struct Unk02009064_14 {
     /* 00 */ u8 pad_00[0x28];
@@ -316,8 +316,8 @@ void func_ov018_020d05a0(struct Unkov018_020d05a0Z *a0) {
     }
     func_02016d6c((struct Unk02016c84Y *) a0->mUnk_30, 0, 0x46, 0);
     func_02016d6c((struct Unk02016c84Y *) a0->mUnk_30, 0, 0x45, 0);
-    ((UnkStruct_ov018_020d00c0 *) a0)->func_ov018_020d3128();
-    ((UnkStruct_ov018_020d00c0 *) a0)->func_ov018_020d1420();
+    ((CStylerCustomScene *) a0)->func_ov018_020d3128();
+    ((CStylerCustomScene *) a0)->func_ov018_020d1420();
     func_020225a0((struct Unk02022414 *) ((u8 *) &data_020b61b0), 0);
     func_020225a0((struct Unk02022414 *) ((u8 *) &data_020b61b0), 1);
     func_020224f0(((u8 *) &data_020b61b0), 0, 0x1e, 1);
@@ -418,12 +418,12 @@ s32 func_ov018_020d0864(struct Unkov018_020d0864 *a0) {
     }
     func_02017f4c((struct Unk02017f7cY *) a0->mUnk_30, 0x1000);
     if (a0->mUnk_2428 == 1) {
-        ((UnkStruct_ov018_020d00c0 *) a0)->func_ov018_020d3ff0();
+        ((CStylerCustomScene *) a0)->func_ov018_020d3ff0();
     }
     v1 = a0->mUnk_10;
     switch (v1) {
         case 0:
-            if (a0->mUnk_2428 == 0 && ((UnkStruct_ov018_020d00c0 *) a0)->func_ov018_020d1be0() == 1) {
+            if (a0->mUnk_2428 == 0 && ((CStylerCustomScene *) a0)->func_ov018_020d1be0() == 1) {
                 return -2;
             }
             func_ov018_020d1e54((s32) a0);
@@ -458,14 +458,14 @@ s32 func_ov018_020d0864(struct Unkov018_020d0864 *a0) {
     return -2;
 }
 
-void UnkStruct_ov018_020d00c0::func_v3() {
+void CStylerCustomScene::func_v3() {
     func_020182e8((u8 *) &mUnk_30);
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
 
-void UnkStruct_ov018_020d00c0::func_v5() {}
+void CStylerCustomScene::func_v5() {}
 
-void UnkStruct_ov018_020d00c0::func_v7(s32 a1) {
+void CStylerCustomScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) &mUnk_30);
     func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }

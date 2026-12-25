@@ -956,7 +956,7 @@ s32 func_ov007_020d12a4(struct Unkov007_020d12a4X *a0) {
     return 0;
 }
 
-void UnkStruct_ov007_020d00c0::func_ov007_020d1554() {
+void CSignScene::func_ov007_020d1554() {
     UnkStruct_0201fd68 *a = (UnkStruct_0201fd68 *) &mUnk_10;
 
     data_020aa19c.func_02001d9c();
@@ -1122,9 +1122,9 @@ void func_ov007_020d17dc(struct Unkov007_020d17dc *a0) {
     *(volatile s32 *) 0x4000540 = 1;
 }
 
-void UnkStruct_ov007_020d00c0::func_v5() {}
+void CSignScene::func_v5() {}
 
-void UnkStruct_ov007_020d00c0::func_v7(s32 a1) {
+void CSignScene::func_v7(s32 a1) {
     func_02018320((struct Unk02018320_2 *) ((s32) this + 0x3558));
     func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
 }
@@ -1433,6 +1433,6 @@ void func_ov007_020d1dd8(struct Unkov007_020d053c *a0) {
             v4 = v2;
             v2 = 0;
         }
-        func_ov007_020d238c((UnkStruct_ov007_020d00c0 *) a0, 0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
+        func_ov007_020d238c((CSignScene *) a0, 0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
     }
 }

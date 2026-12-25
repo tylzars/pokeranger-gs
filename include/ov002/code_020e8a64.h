@@ -31,33 +31,33 @@ struct Unk02028fb4 {
     /* 874 */ s32 mUnk_874;
 };
 
-class UnkStruct_020e8af0 : public UnkStruct_02120e4c {
+class UnkStruct_020e8af0 : public CFieldState {
 public:
     UnkStruct_020e8af0();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 04 */ u8 pad_04[0xc];
 };
 
-class UnkStruct_020e8c68 : public UnkStruct_02120e4c {
+class CFieldToGameOverState : public CFieldState {
 public:
-    UnkStruct_020e8c68();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    CFieldToGameOverState();
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
 };
 
-class UnkStruct_02121510 : public UnkStruct_02120e4c {
+class UnkStruct_02121510 : public CFieldState {
 public:
     ~UnkStruct_02121510();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -76,9 +76,9 @@ public:
     /* 73 */ u8 pad_73[0x1];
 };
 
-class UnkStruct_02121648 : public UnkStruct_020e8ff8 {
+class CFieldEnemyPokemonState : public CFieldPokemonState {
 public:
-    UnkStruct_02121648();
+    CFieldEnemyPokemonState();
     virtual void func_v0();
     virtual void func_v1(s32 a1, void *a2);
     virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
@@ -91,9 +91,9 @@ public:
 struct Unkov002_020e8ef8 {
     Unkov002_020e8ef8();
     /* 000 */ s32 mUnk_00;
-    /* 004 */ UnkStruct_02121648 mUnk_04[0x20];
+    /* 004 */ CFieldEnemyPokemonState mUnk_04[0x20];
 };
 
 void func_ov002_020e8f30(struct Unkov002_020e8f30 *a0);
 void func_ov002_020e8f80(struct Unkov002_020e8ef8 *a0, struct Unk020bd31c *a1);
-UnkStruct_02121648 *func_ov002_020e8fa8(struct Unkov002_020e8ef8 *a0);
+CFieldEnemyPokemonState *func_ov002_020e8fa8(struct Unkov002_020e8ef8 *a0);

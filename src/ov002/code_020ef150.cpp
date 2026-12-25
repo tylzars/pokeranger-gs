@@ -256,7 +256,7 @@ struct Unk02052da4_36 {
 
 UnkStruct_020eef28::~UnkStruct_020eef28() {}
 
-UnkStruct_020ef3d0::UnkStruct_020ef3d0() {}
+CFieldTargetObjectSwitchPress::CFieldTargetObjectSwitchPress() {}
 
 struct Unkov002_020ef408B {
     /* 00 */ u8 pad_00[0x78];
@@ -399,9 +399,9 @@ void func_ov002_020ef5f8(struct Unkov002_020ef5f8C **a0, struct Unkov002_020ef5f
     ((UnkVirtuals *) a0)->func_v35(-1);
 }
 
-UnkStruct_020ef3d0::~UnkStruct_020ef3d0() {}
+CFieldTargetObjectSwitchPress::~CFieldTargetObjectSwitchPress() {}
 
-UnkStruct_020ef888::UnkStruct_020ef888() {}
+CFieldTargetObjectDoorCoupledWithSwitch::CFieldTargetObjectDoorCoupledWithSwitch() {}
 
 struct Unkov002_0210b5bc_26 {
     /* 000 */ void *mUnk_00;
@@ -988,7 +988,7 @@ struct Unk020a1e78_34 {
 };
 
 void func_ov002_020ef8c0(struct Unk020b617c_26 *a0, s32 a1) {
-    ((UnkStruct_020f63c8 *) a0)->UnkStruct_020f63c8::func_v2(a1);
+    ((CFieldActor *) a0)->CFieldActor::func_v2(a1);
     ((UnkVirtuals *) a0)->func_v30(a1);
 }
 
@@ -1274,7 +1274,7 @@ s32 func_ov002_020efc54(struct Unkov002_020edc20_5 *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-UnkStruct_020ef888::~UnkStruct_020ef888() {}
+CFieldTargetObjectDoorCoupledWithSwitch::~CFieldTargetObjectDoorCoupledWithSwitch() {}
 
 UnkStruct_020efd8c::UnkStruct_020efd8c() {}
 

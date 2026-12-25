@@ -54,7 +54,7 @@ struct Unk020aa714_7 {
 
 void func_ov030_020d4640(void) {
     UnkStruct_020aa770 *v1;
-    UnkStruct_020064ac *v3;
+    CBGText *v3;
     s32 v5;
     s32 v7;
     s32 v9;
@@ -62,7 +62,7 @@ void func_ov030_020d4640(void) {
     v1 = &data_020aa770;
     func_02008e30((struct Unk02008e30_2 *) ((struct Unk020aa714_7 *) &data_020aa714), 0, 0, 0xe, 0x1000117);
     func_02008e30((struct Unk02008e30_2 *) ((struct Unk020aa714_7 *) &data_020aa714), 0, 0, 0xf, 0x1000116);
-    v3 = new UnkStruct_020064ac();
+    v3 = new CBGText();
     func_02006544(v3, 2, 6, 3);
     v3->func_v2(1);
     func_02006818(v3, 0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
@@ -96,7 +96,7 @@ struct Unkov030_020d48e4Y {
 void func_ov030_020d48e4(s32 a0, struct Unkov030_020d48e4Z *a1) {
     struct Unkov030_020d48e4Y **v2;
 
-    ((UnkStruct_020d2c44 *) a0)->UnkStruct_020d2c44::func_v0((struct Unkov030_020d05e0 *) a1);
+    ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v0((struct Unkov030_020d05e0 *) a1);
     a1->mUnk_9c = func_0205c3a4(((u8 *) &data_020bd32c), 0x1d);
     func_0205c43c((Unk020bd32c *) ((u8 *) &data_020bd32c), (s32) 0xf,
                   (s32) func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
@@ -297,13 +297,13 @@ void func_ov030_020d4cf4(void) {
 
 UnkStruct_020d48c4::~UnkStruct_020d48c4() {}
 
-UnkStruct_020d5cb4::UnkStruct_020d5cb4() {
+CSignMemoObject::CSignMemoObject() {
     mUnk_c28 = 0x1000;
     mUnk_c2c = 0x80000;
     mUnk_c30 = 0x60000;
 }
 
-UnkStruct_020d5cb4::~UnkStruct_020d5cb4() {}
+CSignMemoObject::~CSignMemoObject() {}
 
 void func_ov030_020d4fa0(struct Unkov030_020d4fa0Z *a0) {
     ((UnkStruct_020b6d20 *) a0)->func_0203eac0();
@@ -311,7 +311,7 @@ void func_ov030_020d4fa0(struct Unkov030_020d4fa0Z *a0) {
     a0->mUnk_04 = 0x1000;
 }
 
-s32 UnkStruct_020d5cb4::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CSignMemoObject::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -393,9 +393,9 @@ void func_ov030_020d5088(struct Unkov030_020d5088 *a0) {
     a0->mUnk_c38 = -(v4 + v5 + 1 >> 1);
 }
 
-UnkStruct_020d5114::UnkStruct_020d5114() {}
+CSignMemoWindow::CSignMemoWindow() {}
 
-UnkStruct_020d5114::~UnkStruct_020d5114() {}
+CSignMemoWindow::~CSignMemoWindow() {}
 
 void func_ov030_020d51a8(struct Unkov030_020d4fa0Z *a0) {
     func_ov030_020d4fa0(a0);

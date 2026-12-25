@@ -17,7 +17,7 @@ struct Unk02022d24Y;
 class UnkStruct_020422a4;
 class UnkStruct_0210b420;
 class UnkStruct_02121a5c;
-class UnkStruct_020fb120;
+class CFieldWildPokemon;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020fe6f8Z;
@@ -37,13 +37,13 @@ struct Unkov002_0210e664Z;
 struct Unkov002_02114490Z;
 struct Unkov002_020f51d0D;
 
-class UnkStruct_0210bba4 : public UnkStruct_020db3f4 {
+class CCommuFieldState : public CFieldNormalStateBase {
 public:
-    UnkStruct_0210bba4();
-    ~UnkStruct_0210bba4();
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
-    virtual void func_v2(UnkStruct_020d3fe4 *a1);
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    CCommuFieldState();
+    ~CCommuFieldState();
+    virtual void func_v1(CFieldContext *a1, s32 a2);
+    virtual void func_v2(CFieldContext *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 08 */ UnkStruct_0212511c mUnk_08;
     /* 88 */ u8 mUnk_88;
@@ -80,9 +80,9 @@ public:
     /* 04 */ struct Unkov002_020f51d0D *mUnk_04;
 };
 
-class UnkStruct_0210cd90 : public UnkStruct_020d3fe4 {
+class CCommuContext : public CFieldContext {
 public:
-    UnkStruct_0210cd90() {
+    CCommuContext() {
         mUnk_5698 = NULL;
         mUnk_2434 = NULL;
         mUnk_569c = NULL;
@@ -94,7 +94,7 @@ public:
     void func_ov002_021100d8(s32 a1);
     BOOL func_ov002_0211050c(Unk020031ac a1, s32 a2, s32 a3);
     void func_ov002_0210ff64(u16 a1, u16 a2, s32 a3);
-    virtual ~UnkStruct_0210cd90();
+    virtual ~CCommuContext();
     virtual void func_v2(struct Unk020d6408G *a1);
     virtual void func_v3();
     virtual void func_v4(s32 a1, UnkStruct_020422a4 *a2);
@@ -122,7 +122,7 @@ public:
     virtual struct Unk020d6408G *func_v31();
     virtual s32 func_v32(s32 a1);
     virtual s32 func_v33();
-    virtual UnkStruct_020fb120 *func_v34();
+    virtual CFieldWildPokemon *func_v34();
     virtual void func_v35(s32 a1);
     virtual void func_v36(s32 a1);
     virtual s32 func_v37();
@@ -147,11 +147,11 @@ public:
     /* 23b0 */ u8 pad_23b0[0x84];
     /* 2434 */ UnkStruct_0204c1c8 *mUnk_2434;
     /* 2438 */ struct UnkStruct_020ea1a0 mUnk_2438[4];
-    /* 50b8 */ UnkStruct_02121764 mUnk_50b8[4];
+    /* 50b8 */ CFieldPartyManage mUnk_50b8[4];
     /* 5168 */ UnkStruct_0210b44c mUnk_5168[4];
     /* 5698 */ UnkStruct_02121a5c *mUnk_5698;
     /* 569c */ UnkStruct_0204ba58 *mUnk_569c;
-    /* 56a0 */ UnkStruct_02021698 mUnk_56a0;
+    /* 56a0 */ CScriptData mUnk_56a0;
 };
 
 class UnkStruct_0210c978;

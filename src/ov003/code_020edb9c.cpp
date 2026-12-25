@@ -1,7 +1,7 @@
 #include "ov003/code_020edb9c.h"
 #include "types.h"
 
-UnkStruct_020edb9c::UnkStruct_020edb9c() : mUnk_6e4(0), mUnk_700(0), mUnk_702(0), mUnk_704(0), mUnk_71c(0) {
+CCapturePokemon::CCapturePokemon() : mUnk_6e4(0), mUnk_700(0), mUnk_702(0), mUnk_704(0), mUnk_71c(0) {
     mUnk_21a = 0;
     mUnk_3c4c.mUnk_128 = 1;
     mUnk_3c4c.mUnk_130 = 0x852;

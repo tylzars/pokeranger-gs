@@ -341,7 +341,7 @@ struct Unk020a1e78_11 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-UnkStruct_02012764::~UnkStruct_02012764() {
+CActorManage::~CActorManage() {
     ((UnkVirtuals *) this)->func_v4();
 }
 
@@ -359,7 +359,7 @@ struct Unk020127bc_4 *func_020127bc(struct Unk020127bc_4 *a0) {
     return a0;
 }
 
-void UnkStruct_02012764::func_v3(s32 a1) {
+void CActorManage::func_v3(s32 a1) {
     s32 v1;
     s32 i;
 
@@ -377,7 +377,7 @@ void UnkStruct_02012764::func_v3(s32 a1) {
     mUnk_0c = 0;
 }
 
-s32 UnkStruct_02012764::func_02012868() {
+s32 CActorManage::func_02012868() {
     u32 v1;
     struct Unk01ff8050B ***v2;
     struct Unk01ff8050B **v3;
@@ -470,17 +470,17 @@ struct Unk02012934_2 *func_02012934(struct Unk02012934B *a0, struct Unk02012934_
 }
 
 // non-matching: regs: the counter r7 and the word index r8 vs r8 and r7
-void UnkStruct_02012764::func_v5(struct Unk01ff8050B **a1) {
+void CActorManage::func_v5(struct Unk01ff8050B **a1) {
     s32 v2;
     s32 i;
-    UnkStruct_020103f4 *v1;
+    CActor *v1;
 
     if (!mUnk_08) {
         return;
     }
     for (i = 0; (u32) i < mUnk_04; i++) {
-        v1 = (UnkStruct_020103f4 *) mUnk_08[i];
-        if (v1 && v1 == (UnkStruct_020103f4 *) a1) {
+        v1 = (CActor *) mUnk_08[i];
+        if (v1 && v1 == (CActor *) a1) {
             v2 = i >> 5;
             if ((mUnk_10[v2] & (1 << (i & 0x1f))) != 0) {
                 v1->func_v4();
@@ -540,38 +540,38 @@ void func_02012ae0(struct Unk02012ae0_8 *a0) {
 
 extern u8 data_020a29a4[];
 
-void UnkStruct_02012764::func_v6(s32 a1) {
+void CActorManage::func_v6(s32 a1) {
     u32 i;
-    UnkStruct_020103f4 *v1;
+    CActor *v1;
 
     if (!mUnk_08) {
         return;
     }
     for (i = 0; i < mUnk_04; i++) {
-        v1 = (UnkStruct_020103f4 *) mUnk_08[i];
+        v1 = (CActor *) mUnk_08[i];
         if (v1 && v1->mUnk_04_0) {
             v1->func_v2(a1);
         }
     }
 }
 
-void UnkStruct_02012764::func_v3() {
+void CActorManage::func_v3() {
     u32 i;
-    UnkStruct_020103f4 *v1;
+    CActor *v1;
 
     if (!mUnk_08) {
         return;
     }
     for (i = 0; i < mUnk_04; i++) {
-        v1 = (UnkStruct_020103f4 *) mUnk_08[i];
+        v1 = (CActor *) mUnk_08[i];
         if (v1 && v1->mUnk_04_0) {
             v1->func_v3();
         }
     }
 }
 
-s32 UnkStruct_02012764::func_v8() {
-    return (s32) new UnkStruct_020103f4;
+s32 CActorManage::func_v8() {
+    return (s32) new CActor;
 }
 
 s32 func_02012dd0(struct Unk02012dd0Z *a0, u32 a1) {
@@ -898,6 +898,6 @@ s32 func_02012f54(struct Unk02012f04_2 *a0) {
     return v2;
 }
 
-UnkStruct_020a29a4::~UnkStruct_020a29a4() {}
+CDrawable::~CDrawable() {}
 
-void UnkStruct_02012764::func_02012fe4() {}
+void CActorManage::func_02012fe4() {}

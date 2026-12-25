@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov023/code_020d70bc.h"
 
-class UnkStruct_ov023_020d641c;
+class CWaterPlayer;
 struct Unkov023_020d6758;
 struct Unkov023_020d69ec;
 struct Unkov023_020d7144Z;

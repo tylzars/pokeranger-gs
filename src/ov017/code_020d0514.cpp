@@ -12,7 +12,7 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205d0e8.h"
 
-void UnkStruct_ov017_020d00c0::func_v10() {
+void CPlayerStatusScene::func_v10() {
     data_020bd444.func_0205f40c();
     if (data_020bd32c.func_0205c3a4(0x25) == 1) {
         data_020bd444.func_0205f41c(0x9b6);

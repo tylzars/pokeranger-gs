@@ -5,7 +5,7 @@
 
 struct Unkov003_020d7698_2;
 struct Unk02001fa4;
-class UnkStruct_020d7914;
+class CCaptureUpperResultScreen;
 struct Unkov003_020d7698;
 struct Unkov003_020d7698B;
 struct Unkov003_020d7df0B;
@@ -22,9 +22,9 @@ struct Unkov003_020d892cB {
     /* 1 */ u8 pad_01[0x3];
 };
 
-class UnkStruct_020d7914 : public UnkStruct_02112d98 {
+class CCaptureUpperResultScreen : public UnkStruct_02112d98 {
 public:
-    UnkStruct_020d7914();
+    CCaptureUpperResultScreen();
     void func_ov003_020d7fc0();
     void func_ov003_020d8628();
     void func_ov003_020d89a8();
@@ -32,7 +32,7 @@ public:
     void func_ov003_020d8cc8();
     void func_ov003_020d8f48();
     void func_ov003_020d9620();
-    virtual ~UnkStruct_020d7914();
+    virtual ~CCaptureUpperResultScreen();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();

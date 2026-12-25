@@ -107,11 +107,11 @@ s32 func_ov002_0211da58(void) {
 }
 
 s32 func_ov002_0211da78(void) {
-    return func_ov002_020da0e0((UnkStruct_020d3fe4 *) data_ov002_021260e0);
+    return func_ov002_020da0e0((CFieldContext *) data_ov002_021260e0);
 }
 
 void *func_ov002_0211da90(s32 a0) {
-    return ((UnkStruct_020d3fe4 *) data_ov002_021260e0)->func_v11(a0);
+    return ((CFieldContext *) data_ov002_021260e0)->func_v11(a0);
 }
 
 struct Unk020c20bc_17 {

@@ -47,9 +47,9 @@ struct Unkov023_020d734cB;
 struct Unkov023_020d23b8B;
 struct Unkov023_020d9d70;
 
-class UnkStruct_ov023_020d2390 {
+class CWaterNormalState {
 public:
-    UnkStruct_ov023_020d2390();
+    CWaterNormalState();
     s32 func_ov023_020d2464(void *a1);
     void func_ov023_020d25e8();
     virtual void func_v0(struct Unkov023_020d23b8B *a1);
@@ -65,10 +65,10 @@ public:
     /* 34 */ s32 mUnk_34;
 };
 
-class UnkStruct_ov023_020d2644 {
+class CWaterEventState {
 public:
-    UnkStruct_ov023_020d2644();
-    ~UnkStruct_ov023_020d2644();
+    CWaterEventState();
+    ~CWaterEventState();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
     virtual void func_v1(struct Unkov023_020d0ff8 *a1);
     virtual void func_v2();

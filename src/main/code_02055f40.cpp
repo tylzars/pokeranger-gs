@@ -341,11 +341,11 @@ struct Unk02056c28_2 *func_02056300(struct Unk02056300_21 *a0, struct Unk0205630
     return 0;
 }
 
-s32 UnkStruct_02052d68::func_v14(s32 a1) {
+s32 CPokemonSkill::func_v14(s32 a1) {
     func_020567a0((s32) (&data_020bd2c4), a1, 0);
 }
 
-void UnkStruct_020fb120::func_02056440(struct Unkov002_020fe7dcV *a1) {
+void CFieldWildPokemon::func_02056440(struct Unkov002_020fe7dcV *a1) {
     struct Unk01ff8050B **v1;
 
     v1 = (*(s32 *) ((u8 *) this + 0x18c)) > 0 ? (*(struct Unk01ff8050B ***) ((u8 *) this + 0x198)) : 0;
@@ -613,7 +613,7 @@ void UnkStruct_02052f64::func_v2(s32 a1) {
     if (v1 != 0) {
         *(u8 *) ((u8 *) this + 0x270) = v1 - 1;
     }
-    UnkStruct_020507c0::func_v2(a1);
+    CActorEffect::func_v2(a1);
     func_020568f4();
     func_02056a44((struct Unk02056a44X *) this);
 }
@@ -758,7 +758,7 @@ void func_02056a44(struct Unk02056a44X *a0) {
 void UnkStruct_02052f64::func_v26() {
     s32 v1;
 
-    UnkStruct_020507c0::func_v26();
+    CActorEffect::func_v26();
     v1 = *(s32 *) ((u8 *) this + 0x1c);
     if (v1 == *(s32 *) ((u8 *) this + 0x260)) {
         *(u8 *) ((u8 *) this + 0x169) = *(u8 *) ((u8 *) *(s32 *) ((u8 *) this + 0x26c) + 0x16);

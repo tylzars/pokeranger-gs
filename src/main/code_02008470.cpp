@@ -537,7 +537,7 @@ s32 func_02008c90(struct Unk02008c84 *a0, s32 a1) {
 Unk02008cdcZ::Unk02008cdcZ() {}
 
 Unk02008cdcZ::~Unk02008cdcZ() {
-    UnkStruct_02002078 *v1 = &mUnk_04;
+    CBinaryFile *v1 = &mUnk_04;
 
     v1->func_v2();
 }

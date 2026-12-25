@@ -31,7 +31,7 @@ struct Unkov003_020e82b0B {
     /* 1c */ struct Unkov003_020de9c0 mUnk_1c[4];
 };
 
-class UnkStruct_0211b5fc : public UnkStruct_020a29a4 {
+class UnkStruct_0211b5fc : public CDrawable {
 public:
     virtual ~UnkStruct_0211b5fc() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);

@@ -67,7 +67,7 @@ void func_ov003_020db134(s32 a0, s32 a1) {
 
     v1 = a0;
     func_0200eb58((struct Unk0200eb58X *) (s32) ((u8 *) &data_ov003_0211e4dc));
-    ((UnkStruct_020f88bc *) v1)->UnkStruct_020f88bc::func_v2(a1);
+    ((CCaptureActor *) v1)->CCaptureActor::func_v2(a1);
     v2 = v1 + 0x1fc;
     ((UnkVirtuals *) v2)->func_v2(a1);
     v3 = *(s32 *) ((u8 *) v1 + 0x1f8);
@@ -164,7 +164,7 @@ void func_ov003_020db318(struct Unkov003_020db318 *a0) {
 
     v1 = (a0->mUnk_1e8 & 0x10) != 0;
     if (v1 == 0) {
-        ((UnkStruct_020f88bc *) a0)->UnkStruct_020f88bc::func_v3();
+        ((CCaptureActor *) a0)->CCaptureActor::func_v3();
     }
     v2 = &a0->mUnk_1434;
     ((UnkVirtuals *) v2)->func_v3();

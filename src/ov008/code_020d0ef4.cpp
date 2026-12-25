@@ -11,7 +11,7 @@
 #include "main/code_0205ea50.h"
 #include "main/code_02060010.h"
 
-void UnkStruct_ov008_020d00c0::func_v12() {
+void CBrowserScene::func_v12() {
     func_02009094(&data_020aa770);
     func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_2c);
     func_0205f410(&data_020bd444);

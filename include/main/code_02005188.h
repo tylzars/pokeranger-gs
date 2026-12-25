@@ -14,19 +14,19 @@ struct Unk020059fc {
     /* 14 */ s32 mUnk_14;
 };
 
-class UnkStruct_0200570c : public UnkStruct_02003fec {
+class CBackup : public CBackupBase {
 public:
-    UnkStruct_0200570c();
-    virtual ~UnkStruct_0200570c();
+    CBackup();
+    virtual ~CBackup();
     virtual s32 func_v4(s32 a1, u8 *a2, s32 a3, s32 a4);
     virtual s32 func_v5(s32 a1, u8 *a2, s32 a3, s32 a4);
     virtual s32 func_v6(s32 a1);
 };
 
-class UnkStruct_02005a40 : public UnkStruct_02003fec {
+class CBackupSync : public CBackupBase {
 public:
-    UnkStruct_02005a40();
-    virtual ~UnkStruct_02005a40();
+    CBackupSync();
+    virtual ~CBackupSync();
     virtual s32 func_v2();
     virtual s32 func_v4(s32 a1, u8 *a2, s32 a3, s32 a4);
     virtual s32 func_v5(s32 a1, u8 *a2, s32 a3, s32 a4);
@@ -40,9 +40,9 @@ struct UnkStruct_02004304 {
     UnkStruct_02004304(s32 a1);
     ~UnkStruct_02004304();
 
-    /* 00 */ UnkStruct_02003fec *mUnk_00;
-    /* 04 */ UnkStruct_0200570c mUnk_04;
-    /* 1c */ UnkStruct_02005a40 mUnk_1c;
+    /* 00 */ CBackupBase *mUnk_00;
+    /* 04 */ CBackup mUnk_04;
+    /* 1c */ CBackupSync mUnk_1c;
     /* 3c */ u8 pad_3c[0x1c];
     /* 58 */ s32 mUnk_58;
     /* 5c */ void *mUnk_5c;

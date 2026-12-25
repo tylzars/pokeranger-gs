@@ -30,7 +30,7 @@ void UnkStruct_0211d980::func_ov003_020f0650(s32 a1) {
     }
 }
 
-void UnkStruct_020edb9c::func_v29() {
+void CCapturePokemon::func_v29() {
     if ((*(s32 *) ((u8 *) this + 0x294)) == 0) {
         return;
     }

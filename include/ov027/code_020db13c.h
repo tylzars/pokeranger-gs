@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_020dae58;
+class CRangerNetScene;
 struct Unkov027_020df91cC;
 struct Unkov027_020df91cB;
 

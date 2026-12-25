@@ -1293,7 +1293,7 @@ void func_ov003_02100bfc(struct Unkov003_02100bfc *a0) {
     func_ov003_02113f74((s32) a0->mUnk_e60);
     func_ov003_02114aac(a0->mUnk_128c);
     func_ov003_021156d8((s32) a0->mUnk_1f70);
-    ((UnkStruct_0205a4dc *) (*(struct Unk020b617c_40 **) &data_020bd31c))->func_02058584();
+    ((CPlayerGauge *) (*(struct Unk020b617c_40 **) &data_020bd31c))->func_02058584();
     func_02057ad0();
     func_02056808((s32) ((struct Unk020b7c7c_8 *) &data_020bd2c4));
     func_ov003_02105708((s32) a0->mUnk_1fd0);
@@ -1331,7 +1331,7 @@ static inline BOOL func_ov003_02100de4_inline_j(struct Unkov003_0211e4dc *a0) {
 // 4 bytes smaller (0x23c vs 0x240)
 void func_ov003_02100de4(UnkStruct_0211c94c *a0, s32 a1) {
     if (a0->mUnk_e48 & 1) {
-        ((UnkStruct_02062ee0 *) &data_020c15a8)->func_v6(a1);
+        ((CTutorialManage *) &data_020c15a8)->func_v6(a1);
         func_ov003_02100394((struct Unkov003_02100394_2 *) &data_ov003_02122cd8, a1);
         if (a0->mUnk_222c & 1) {
             ((UnkVirtuals *) &a0->mUnk_18)->func_v2(a1);
@@ -1385,6 +1385,6 @@ void func_ov003_02101024(UnkStruct_0211c94c *a0) {
         func_02059f14((struct Unk020b617c_3 *) data_020bd31c);
     }
     func_0202359c((struct Unk0202359cZ *) &data_020b6468);
-    ((UnkStruct_02062ee0 *) &data_020c15a8)->func_v3();
+    ((CTutorialManage *) &data_020c15a8)->func_v3();
     a0->func_v7();
 }

@@ -114,7 +114,7 @@ void func_0201633c(struct Unk0201633cX *a0, s32 a1, s32 a2, s32 a3) {
         return;
     }
     v1 = &a0->mUnk_27c[a1];
-    v2 = (struct Unk0201633cZ **) new UnkStruct_02006cf8;
+    v2 = (struct Unk0201633cZ **) new COBJText;
     v1->mUnk_00 = v2;
     (*v2)->mUnk_08(v2, a2);
     v1->mUnk_3cc = a3;
@@ -124,18 +124,18 @@ void func_0201633c(struct Unk0201633cX *a0, s32 a1, s32 a2, s32 a3) {
 
 void func_020163b0(struct Unk020163b0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unk020163b0B *v1;
-    UnkStruct_020064ac *v2;
-    UnkStruct_020064ac *v3;
+    CBGText *v2;
+    CBGText *v3;
 
     if (a2 == 0) {
         a0->mUnk_270 = 2;
         return;
     }
     v1 = &a0->mUnk_27c[a1];
-    v2 = new UnkStruct_020064ac;
+    v2 = new CBGText;
     v1->mUnk_04 = (struct Unk020064acA *) v2;
     func_02006544(v2, a6 + (a1 << 2), a4, a5);
-    v3 = (UnkStruct_020064ac *) v1->mUnk_04;
+    v3 = (CBGText *) v1->mUnk_04;
     v3->func_v2(a2);
     v1->mUnk_3d0 = a3;
     a0->mUnk_270 = 0;

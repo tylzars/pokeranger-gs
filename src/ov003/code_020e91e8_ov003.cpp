@@ -62,7 +62,7 @@ void func_ov003_020e9238(struct Unkov003_020e9238 *a0) {
     a0->mUnk_54 = func_ov003_020e922c((s32 *) data_ov003_0211e658, ((UnkVirtuals *) a0)->func_v10());
 }
 
-s32 UnkStruct_0211b634::func_v10() {
+s32 CCapturePokeAssist::func_v10() {
     return 0;
 }
 
@@ -327,7 +327,7 @@ void func_ov003_020e96cc(struct Unkov003_020e94a0 *a0) {
     a0->mUnk_c54 = 0;
 }
 
-s32 UnkStruct_020dcb58::func_ov003_020e9718() {
+s32 CCapturePlayer::func_ov003_020e9718() {
     struct Unk01ff8050B **v1;
 
     v1 = (struct Unk01ff8050B **) ((struct Unkov003_020e92ac *) this)->mUnk_c54;
@@ -337,7 +337,7 @@ s32 UnkStruct_020dcb58::func_ov003_020e9718() {
     return (*v1)->mUnk_28(v1);
 }
 
-UnkStruct_0211b634::~UnkStruct_0211b634() {}
+CCapturePokeAssist::~CCapturePokeAssist() {}
 
 Unkov003_020e9740::Unkov003_020e9740() {
     mUnk_c1c[0] = 0;
@@ -1442,7 +1442,7 @@ Unkov003_020ea56cV::~Unkov003_020ea56cV() {
     func_ov003_020e9ebc(this);
 }
 
-void func_ov003_020e9e30(struct Unkov003_020ea56cV *a0, s32 a1, UnkStruct_02052d68 *a2) {
+void func_ov003_020e9e30(struct Unkov003_020ea56cV *a0, s32 a1, CPokemonSkill *a2) {
     func_ov003_020e9ebc(a0);
     a0->mUnk_06 = 0;
     func_0200e4f0((struct Unk0200e724Z *) &a0->mUnk_4b4, 0xa);

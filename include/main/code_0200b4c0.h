@@ -7,7 +7,7 @@
 
 struct Unk0200ad34B;
 struct Unk0200b2c0;
-struct Unk0200b300;
+struct CG2DCell;
 struct Unk0200b300B;
 struct Unk0200b4c0B;
 struct Unk0200b874;
@@ -207,11 +207,10 @@ struct Unk020aa7d4 {
 
 struct UnkStruct_0200c704;
 
-class UnkStruct_020a2358 {
+class CTextureBase {
 public:
-    UnkStruct_020a2358()
-        : mUnk_04(0), mUnk_08(1), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1a(0), mUnk_1c(0) {}
-    virtual ~UnkStruct_020a2358();
+    CTextureBase() : mUnk_04(0), mUnk_08(1), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1a(0), mUnk_1c(0) {}
+    virtual ~CTextureBase();
     virtual void func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) = 0;
     virtual s32 func_v3();
 
@@ -229,7 +228,7 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
-class UnkStruct_020a2310 : public UnkStruct_020a2358 {
+class UnkStruct_020a2310 : public CTextureBase {
 public:
     UnkStruct_020a2310();
     void func_0200be4c(s32 a, s32 b);
@@ -240,19 +239,19 @@ public:
     /* 20 */ s32 mUnk_20;
 };
 
-class UnkStruct_020a2328 : public UnkStruct_020a2358 {
+class CTexture : public CTextureBase {
 public:
-    UnkStruct_020a2328() : mUnk_20(0), mUnk_24(0) {}
-    virtual ~UnkStruct_020a2328() {}
+    CTexture() : mUnk_20(0), mUnk_24(0) {}
+    virtual ~CTexture() {}
     virtual void func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4);
 
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
 };
 
-class UnkStruct_020a2340 : public UnkStruct_020a2358 {
+class CTexture1D : public CTextureBase {
 public:
-    virtual ~UnkStruct_020a2340();
+    virtual ~CTexture1D();
     virtual void func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4);
 };
 
@@ -270,12 +269,11 @@ void DC_StoreRange(const void *, u32);
 }
 #endif
 
-s32 func_0200b4c0(struct Unk0200b300 *a0, s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk0200b300B *a5,
-                  s32 a6);
+s32 func_0200b4c0(struct CG2DCell *a0, s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk0200b300B *a5, s32 a6);
 s32 func_0200b874(struct Unk0200b874 *a0, s32 a1);
 s32 func_0200b888(struct Unk0200b888 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_0200b8f8(struct Unk0200b2c0 *a0);
-void func_0200b908(struct Unk0200b300 *a0);
+void func_0200b908(struct CG2DCell *a0);
 s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 s32 func_0200b95c(struct Unk0200b95c *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);

@@ -58,7 +58,7 @@ void func_ov003_02112c34(struct Unkov003_02112c34Y *a0) {
             if (func_02022664((struct Unk02022610 *) v2, 1) != 0) {
                 return;
             }
-            func_ov003_02112994((UnkStruct_021128d0 *) a0, a0->mUnk_08);
+            func_ov003_02112994((CSkyUpper *) a0, a0->mUnk_08);
             v3 = a0->mUnk_0c;
             (*v3)->mUnk_0c(v3);
             v4 = a0->mUnk_0c;
@@ -107,7 +107,7 @@ void func_ov003_02112c34(struct Unkov003_02112c34Y *a0) {
     }
 }
 
-UnkStruct_0211d728::UnkStruct_0211d728() {
+CSkyUpperFreeFlight::CSkyUpperFreeFlight() {
     mUnk_08 = (struct Unkov003_02113290Y *) &data_ov003_02122cd8;
 }
 
@@ -115,9 +115,9 @@ UnkStruct_ov003_02112f08::UnkStruct_ov003_02112f08() {}
 
 UnkStruct_ov003_02112f08::~UnkStruct_ov003_02112f08() {}
 
-UnkStruct_0211d728::~UnkStruct_0211d728() {}
+CSkyUpperFreeFlight::~CSkyUpperFreeFlight() {}
 
-void UnkStruct_0211d728::func_v3() {
+void CSkyUpperFreeFlight::func_v3() {
     GXS_SetGraphicsMode(0);
     func_02073f6c(0x100);
     GX_SetBankForSubBG(0x80);
@@ -166,7 +166,7 @@ s32 func_ov003_02113100(s32 a0) {
             ((s32(*)(...)) func_ov003_02113450)(a0, 0x251c);
             *(s32 *) ((u8 *) a0 + 0x630) = 1;
         case 1:
-            if (((UnkStruct_0211d728 *) a0)->func_ov003_02113568() == 0) {
+            if (((CSkyUpperFreeFlight *) a0)->func_ov003_02113568() == 0) {
                 break;
             }
             {
@@ -204,9 +204,9 @@ s32 func_ov003_02113100(s32 a0) {
     return 0;
 }
 
-void UnkStruct_0211d728::func_v2() {}
+void CSkyUpperFreeFlight::func_v2() {}
 
-void UnkStruct_0211d728::func_v6() {
+void CSkyUpperFreeFlight::func_v6() {
     u32 v2;
     s32 v1;
 
@@ -315,7 +315,7 @@ s32 func_ov003_02113290(struct Unkov003_02113290W *a0) {
 }
 
 // non-matching: regs: 12 words differ (first +0x4)
-void UnkStruct_0211d728::func_v8() {
+void CSkyUpperFreeFlight::func_v8() {
     u8 *p = (u8 *) this + 0x200;
     for (s32 i = 0; i < 7; i++, p += 0x94) {
         if (mUnk_174[i].mUnk_00 == 1) {
@@ -325,9 +325,9 @@ void UnkStruct_0211d728::func_v8() {
     }
 }
 
-void UnkStruct_0211d728::func_v9() {}
+void CSkyUpperFreeFlight::func_v9() {}
 
-void UnkStruct_0211d728::func_v10() {}
+void CSkyUpperFreeFlight::func_v10() {}
 
 void func_ov003_02113450(struct Unkov003_02113450 *a0, s32 a1) {
     a0->mUnk_5d8.mUnk_00 = 5;
@@ -365,7 +365,7 @@ static inline s32 func_ov003_02113568_inline(struct Unkov003_02113568B *a0) {
     return a0->mUnk_18 == 5;
 }
 
-s32 UnkStruct_0211d728::func_ov003_02113568() {
+s32 CSkyUpperFreeFlight::func_ov003_02113568() {
     if (!func_ov003_02113568_inline((struct Unkov003_02113568B *) ((u8 *) this + 0x5d8))) {
         return 0;
     }

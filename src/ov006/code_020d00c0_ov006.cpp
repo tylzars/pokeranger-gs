@@ -23,11 +23,11 @@
 #include "main/code_02022580.h"
 #include "unk_virtuals.h"
 
-UnkStruct_ov006_020d00c0::UnkStruct_ov006_020d00c0() {
+CCommuErrorMessageScene::CCommuErrorMessageScene() {
     mUnk_10 = 0;
 }
 
-UnkStruct_ov006_020d00c0::~UnkStruct_ov006_020d00c0() {
+CCommuErrorMessageScene::~CCommuErrorMessageScene() {
     func_ov006_020d0448();
 }
 
@@ -142,11 +142,11 @@ void func_ov006_020d02bc(struct Unkov006_020d02bcY *a0) {
     a0->mUnk_10 = 0;
 }
 
-void UnkStruct_ov006_020d00c0::func_ov006_020d0448() {
+void CCommuErrorMessageScene::func_ov006_020d0448() {
     func_v12();
 }
 
-void UnkStruct_ov006_020d00c0::func_v12() {
+void CCommuErrorMessageScene::func_v12() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
 }
@@ -205,10 +205,10 @@ s32 func_ov006_020d047c(struct Unkov006_020d047c *a0) {
     return -2;
 }
 
-void UnkStruct_ov006_020d00c0::func_v3() {
+void CCommuErrorMessageScene::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
 
-void UnkStruct_ov006_020d00c0::func_v7(s32 a1) {
+void CCommuErrorMessageScene::func_v7(s32 a1) {
     func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }

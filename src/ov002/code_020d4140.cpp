@@ -11,21 +11,21 @@
 #include "ov002/code_020ffa8c.h"
 #include "ov002/code_021006d4.h"
 
-void UnkStruct_020d3fe4::func_v2(struct Unk020d6408G *a) {
+void CFieldContext::func_v2(struct Unk020d6408G *a) {
     Unk020bd32c *m;
     struct UnkStruct_02012934 *p;
     struct Unk02010668 *k;
-    struct UnkStruct_0205a4dc *q;
+    struct CPlayerGauge *q;
     UnkStruct_02002190 *n;
     s32 d;
     s32 b;
     s32 c;
 
     mUnk_2358 = 0;
-    mUnk_12c = new UnkStruct_020f97d4();
+    mUnk_12c = new CFieldPokemon();
     mUnk_2348 = func_020010ec(0x67800, 4);
-    mUnk_234c = new UnkStruct_020f97d4[7];
-    mUnk_2350 = new UnkStruct_020eb9ec[2];
+    mUnk_234c = new CFieldPokemon[7];
+    mUnk_2350 = new CFieldPartyNpc[2];
     mUnk_235c =
         (UnkStruct_020a2310 *) func_0200c14c((struct Unk020ab014 *) &data_020ab014, (s32) 0xc00, (s32) 0, (s32) 1);
     mUnk_2360 =
@@ -68,7 +68,7 @@ void UnkStruct_020d3fe4::func_v2(struct Unk020d6408G *a) {
         mUnk_128 = NULL;
     }
     func_ov002_020dad98((struct Unkov002_020dad98 *) &data_ov002_021260f0, 0);
-    mUnk_2184 = new UnkStruct_02105020();
+    mUnk_2184 = new CFieldPlayerGauge();
     mUnk_2184->func_02058300(0, &data_ov002_021260f0, 0);
     mUnk_2184->func_020586c8();
     mUnk_2184->func_0205a400(0x1400);

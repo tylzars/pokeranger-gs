@@ -3,10 +3,10 @@
 #include "types.h"
 
 struct Unk02057784;
-struct UnkStruct_0205a4dc;
+struct CPlayerGauge;
 
 extern s32 data_020bd318;
-extern struct UnkStruct_0205a4dc *data_020bd31c;
+extern struct CPlayerGauge *data_020bd31c;
 
 s32 func_0205787c(struct Unk02057784 *a0);
 s32 func_020578b8(struct Unk02057784 *a0);

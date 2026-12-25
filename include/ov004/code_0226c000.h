@@ -9,7 +9,7 @@
 
 struct Unk02000e68;
 struct Unk02078ce0;
-struct UnkStruct_02000d58;
+struct CHeap;
 struct Unk02085c18;
 struct Unkov004_0226c014;
 struct Unkov004_0226c034;
@@ -135,7 +135,7 @@ struct Unkov004_022f464c {
     /* 22f8 */ u16 mUnk_22f8;
 };
 
-extern struct UnkStruct_02000d58 data_ov004_022b32b8;
+extern struct CHeap data_ov004_022b32b8;
 extern u8 data_ov004_022b3340[];
 extern struct Unkov004_022ef340 data_ov004_022ef340;
 #ifdef __cplusplus

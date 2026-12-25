@@ -38,10 +38,10 @@ public:
     UnkStruct_0201c520();
     ~UnkStruct_0201c520();
 
-    /* 0000 */ UnkStruct_02006cf8 mUnk_00;
+    /* 0000 */ COBJText mUnk_00;
     /* 0048 */ s32 mUnk_48;
     /* 004c */ s32 mUnk_4c;
-    /* 0050 */ UnkStruct_02006cf8 mUnk_50;
+    /* 0050 */ COBJText mUnk_50;
     /* 0098 */ struct Unk02007b08 mUnk_98[3];
     /* 03b0 */ s32 mUnk_3b0;
     /* 03b4 */ s32 mUnk_3b4;
@@ -57,12 +57,12 @@ public:
     /* 03dc */ struct Unk0200a910 mUnk_3dc;
     /* 0434 */ s32 mUnk_434;
     /* 0438 */ struct UnkStruct_0200ab40 mUnk_438;
-    /* 04b0 */ struct Unk0200b300 mUnk_4b0;
+    /* 04b0 */ struct CG2DCell mUnk_4b0;
     /* 0538 */ s32 mUnk_538;
     /* 053c */ s32 mUnk_53c;
-    /* 0540 */ struct Unk0200b300 mUnk_540[4];
+    /* 0540 */ struct CG2DCell mUnk_540[4];
     /* 0760 */ u8 pad_760[0x20];
-    /* 0780 */ struct Unk0200b300 mUnk_780[2];
+    /* 0780 */ struct CG2DCell mUnk_780[2];
     /* 0890 */ s32 mUnk_890;
     /* 0894 */ s32 mUnk_894;
     /* 0898 */ s32 mUnk_898;

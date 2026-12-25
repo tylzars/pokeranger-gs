@@ -212,19 +212,19 @@ s32 func_0202e6f0(struct Unk020292c4 *a0, struct Unk0202ed8c *a1, s32 a2) {
 }
 
 s32 UnkStruct_0202d9c8::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    UnkStruct_0202902c::func_v2(a1, a2);
+    CEnvEffectBase::func_v2(a1, a2);
 }
 
 UnkStruct_0202d9c8::~UnkStruct_0202d9c8() {}
 
-UnkStruct_0202e7b0::UnkStruct_0202e7b0() {
+CEnvEffectStormEdge::CEnvEffectStormEdge() {
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;
 }
 
-void UnkStruct_0202e7b0::func_v6() {
-    UnkStruct_0202902c::func_v6();
+void CEnvEffectStormEdge::func_v6() {
+    CEnvEffectBase::func_v6();
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;
@@ -328,7 +328,7 @@ void func_0202e800(struct Unk0202e800 *a0, struct Unk0202e800B *a1) {
     ((UnkVirtuals *) a0)->func_v5(0xf0);
 }
 
-void UnkStruct_0202e7b0::func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4) {
+void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4) {
     u16 v1;
     Vec3 *v2;
     Vec3 *v3;
@@ -389,7 +389,7 @@ void func_0202ea08(struct Unk0202e800 *a0) {
     func_02074cec(sp18, 0, 0);
     v3 = (s32) ((((s64) (a0->mUnk_84 << 0xc) << 0xc) / (s64) (a0->mUnk_f4 / 2)));
     v4 = (Unk0202ea08C_2 *) (a0->mUnk_f0);
-    ((UnkStruct_0202e7b0 *) a0)
+    ((CEnvEffectStormEdge *) a0)
         ->func_0202e8fc(((Unk0202ea08C_2 *) (a0->mUnk_f0))->mUnk_00, v4->mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
     func_02074d30(sp18, sp16, sp14, 0);
     v5 = 1;
@@ -397,7 +397,7 @@ void func_0202ea08(struct Unk0202e800 *a0) {
         do {
             func_02074cec(sp18, (v5 & 1) != 0 ? a0->mUnk_80 << 0xc : 0, MUL_FIXED12_ROUNDED_S64(v3, (v5 + 1) >> 1));
             v9 = (Unk0202ea08C_2 *) (a0->mUnk_f0);
-            ((UnkStruct_0202e7b0 *) a0)->func_0202e8fc(v9[v5].mUnk_00, v9[v5].mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
+            ((CEnvEffectStormEdge *) a0)->func_0202e8fc(v9[v5].mUnk_00, v9[v5].mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
             func_02074d6c(sp18, sp16, sp14);
             v5++;
         } while (v5 < a0->mUnk_f4);
@@ -468,7 +468,7 @@ void func_0202ec20(struct Unk0202e800 *a0) {
     s32 v5;
 
     func_0202ea08(a0);
-    ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(1, -1);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(1, -1);
     v1 = a0->mUnk_74;
     if (v1 != 0) {
         v2 = v1 - 1;
@@ -477,9 +477,9 @@ void func_0202ec20(struct Unk0202e800 *a0) {
             func_0202ed8c((s32) a0, (s32) 1, (s32) &a0->mUnk_108);
             a0->mUnk_e8 = 1;
         }
-        func_0202ede0((UnkStruct_0202e7b0 *) a0, (struct Unk0202ed8c *) &a0->mUnk_108, 0);
+        func_0202ede0((CEnvEffectStormEdge *) a0, (struct Unk0202ed8c *) &a0->mUnk_108, 0);
     } else if (a0->mUnk_e8 == 1 &&
-               func_0202ede0((UnkStruct_0202e7b0 *) a0, (struct Unk0202ed8c *) &a0->mUnk_108, 0) == 1) {
+               func_0202ede0((CEnvEffectStormEdge *) a0, (struct Unk0202ed8c *) &a0->mUnk_108, 0) == 1) {
         ((UnkVirtuals *) a0)->func_v9();
         a0->mUnk_0c = 1;
     }
@@ -536,7 +536,7 @@ void func_0202ed8c(s32 a0, s32 a1, s32 a2) {
     *(u16 *) ((u8 *) a2 + 6) = v4;
 }
 
-s32 func_0202ede0(UnkStruct_0202e7b0 *a0, struct Unk0202ed8c *a1, s32 a2) {
+s32 func_0202ede0(CEnvEffectStormEdge *a0, struct Unk0202ed8c *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -572,16 +572,16 @@ s32 func_0202ede0(UnkStruct_0202e7b0 *a0, struct Unk0202ed8c *a1, s32 a2) {
     return v1;
 }
 
-UnkStruct_0202e7b0::~UnkStruct_0202e7b0() {}
+CEnvEffectStormEdge::~CEnvEffectStormEdge() {}
 
-UnkStruct_0202ee94::UnkStruct_0202ee94() {}
+CEnvEffectEmitterBase::CEnvEffectEmitterBase() {}
 
 struct Unk020a37a0 {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-UnkStruct_0202ee94::~UnkStruct_0202ee94() {
+CEnvEffectEmitterBase::~CEnvEffectEmitterBase() {
     func_v6();
 }
 
@@ -707,9 +707,9 @@ void func_0202ef24(struct Unk0202ef24X *a0, struct Unk0202ef24V_2 *a1) {
     }
 }
 
-void UnkStruct_0202ee94::func_v6() {}
+void CEnvEffectEmitterBase::func_v6() {}
 
-void UnkStruct_0202ee94::func_v8() {
+void CEnvEffectEmitterBase::func_v8() {
     s32 v1;
 
     if (mUnk_10 == 1) {
@@ -724,7 +724,7 @@ void UnkStruct_0202ee94::func_v8() {
     mUnk_bc = mUnk_bc + 1;
 }
 
-void UnkStruct_0202ee94::func_v18(s32 a1, s32 a2, s32 a3) {
+void CEnvEffectEmitterBase::func_v18(s32 a1, s32 a2, s32 a3) {
     if (a1 > 0x1f || a1 < 0) {
         a1 = 0x1f;
     }
@@ -737,17 +737,17 @@ void UnkStruct_0202ee94::func_v18(s32 a1, s32 a2, s32 a3) {
     mUnk_c8 = a1 | (a2 << 5) | (a3 << 0xa);
 }
 
-s32 UnkStruct_0202ee94::func_v14() {
+s32 CEnvEffectEmitterBase::func_v14() {
     return mUnk_08;
 }
 
-UnkStruct_0202f104::UnkStruct_0202f104() {}
+CEnvEffectEmitter::CEnvEffectEmitter() {}
 
-UnkStruct_0202f104::~UnkStruct_0202f104() {
+CEnvEffectEmitter::~CEnvEffectEmitter() {
     func_v6();
 }
 
-void UnkStruct_0202f104::func_v4(struct Unk0202ef24V *a1) {
+void CEnvEffectEmitter::func_v4(struct Unk0202ef24V *a1) {
     func_0202ef24((struct Unk0202ef24X *) this, (struct Unk0202ef24V_2 *) a1);
     mUnk_cc = 0;
 }

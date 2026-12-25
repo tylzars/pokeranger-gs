@@ -61,7 +61,7 @@ struct Unkov002_0210adb0R {
     /* 2 */ u16 mUnk_02;
 };
 
-extern UnkStruct_020d3fe4 *data_ov002_021260e0;
+extern CFieldContext *data_ov002_021260e0;
 extern s32 data_ov002_0212c264;
 struct Unkov002_0210ea5cZ data_ov002_0212c268[32];
 void *operator new(unsigned long a);
@@ -72,14 +72,14 @@ s32 data_ov002_0212c264;
 // non-matching: size, frame: str [r6, #8] before add r0, r6, #12 vs behind it (+0x254, constructor of mUnk_21e0)
 // (0 words with mUnk_08 and mUnk_0c of UnkStruct_020f6224 in a struct with its own constructor, but then
 // UnkStruct_ov002_021208d0::func_v10 of code_020d1cec.cpp, the same inlined constructor, loses its match)
-void UnkStruct_0210aac8::func_v10() {
-    UnkStruct_020d3fe4 *d = new UnkStruct_0210cd90();
+void CCommuField::func_v10() {
+    CFieldContext *d = new CCommuContext();
     d->func_ov002_020d3f9c();
     func_v9();
     mUnk_20 = data_020b99f8;
     mUnk_14 = (struct Unkov002_020d5d8cZ *) data_ov002_021260e0;
     mUnk_10 = data_ov002_0212c4f4;
-    ((UnkStruct_020d3fe4 *) mUnk_14)->mUnk_1f14 = 1;
+    ((CFieldContext *) mUnk_14)->mUnk_1f14 = 1;
 
     struct Unkov002_0210adb0G b;
     MIi_CpuClearFast(0, &b, sizeof(b));
@@ -119,7 +119,7 @@ void UnkStruct_0210aac8::func_v10() {
         data_ov002_0212c264 |= 1;
     }
     b.mUnk_44 =
-        func_ov002_0210ea5c((UnkStruct_0210cd90 *) data_ov002_021260e0, b.mUnk_54, data_ov002_0212c268, (s32) mUnk_20);
+        func_ov002_0210ea5c((CCommuContext *) data_ov002_021260e0, b.mUnk_54, data_ov002_0212c268, (s32) mUnk_20);
     b.mUnk_40 = data_ov002_0212c268;
     b.mUnk_48 = q->mUnk_02 + 0x20000000;
     func_ov002_020d2f70((s32) &b, 1);
@@ -127,7 +127,7 @@ void UnkStruct_0210aac8::func_v10() {
     struct Unkov002_0210adb0R *r = (struct Unkov002_0210adb0R *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
     data_020b617c.func_02021968(r->mUnk_00);
     data_020b617c.func_02021b1c(r->mUnk_02, 0);
-    mUnk_1c = ((UnkStruct_020d3fe4 *) mUnk_14)->func_v11(-1);
+    mUnk_1c = ((CFieldContext *) mUnk_14)->func_v11(-1);
     data_020b61b0.func_020224f0(0, 30, 1);
     data_020b61b0.func_020224f0(1, 30, 1);
     func_020226a8();

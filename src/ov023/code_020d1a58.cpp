@@ -345,7 +345,7 @@ s32 func_ov023_020d1cc8(struct Unkov023_020d1cc8 *a0) {
     Unk020031ac v2;
     s32 v3;
     s32 v7;
-    UnkStruct_020103f4 *v4;
+    CActor *v4;
     struct Unk020c15a8_11 *v5;
     struct Unk020126e4B_3 *v6;
 
@@ -354,7 +354,7 @@ s32 func_ov023_020d1cc8(struct Unkov023_020d1cc8 *a0) {
     v1.mUnk_04 = a0->mUnk_08 << 0xc;
     v3 = a0->mUnk_0c;
     v7 = a0->mUnk_10;
-    v4 = (UnkStruct_020103f4 *) func_ov023_020d12d8(a0->mUnk_00);
+    v4 = (CActor *) func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != NULL && v5 != NULL) {
         v4->func_v11();
         v6 = (struct Unk020126e4B_3 *) func_020126e4((struct Unk02012214 *) &v4->mUnk_20, 1);
@@ -913,7 +913,7 @@ s32 func_ov023_020d2374(s32 a0) {
     return 0;
 }
 
-UnkStruct_ov023_020d2390::UnkStruct_ov023_020d2390() {}
+CWaterNormalState::CWaterNormalState() {}
 
 struct Unkov023_020d734c {
     /* 00 */ u8 pad_00[0x4];
@@ -954,7 +954,7 @@ struct Unkov023_020d23b8B {
 
 extern u8 data_ov023_020d8e58[];
 
-void UnkStruct_ov023_020d2390::func_v0(struct Unkov023_020d23b8B *a1) {
+void CWaterNormalState::func_v0(struct Unkov023_020d23b8B *a1) {
     a1->mUnk_1874 = 0x7fff;
     mUnk_04.func_ov023_020d734c((struct Unkov023_020d734cB *) &a1->mUnk_18);
     mUnk_28 = 0;
@@ -970,7 +970,7 @@ struct Unkov023_020d2424Z {
     /* 04 */ FN *mUnk_04;
 };
 
-void UnkStruct_ov023_020d2390::func_v1(s32 a1) {
+void CWaterNormalState::func_v1(s32 a1) {
     if (::func_ov023_020d2464((struct Unkov023_020d2464Z *) this, (struct Unkov023_020d2464Y *) a1) != 0) {
         return;
     }
@@ -978,7 +978,7 @@ void UnkStruct_ov023_020d2390::func_v1(s32 a1) {
     func_ov023_020d7fc8((struct Unkov023_020d7fc8_3 *) (a1 + 0x1878));
 }
 
-void UnkStruct_ov023_020d2390::func_v4() {}
+void CWaterNormalState::func_v4() {}
 
 struct Unkov023_020d2464Z {
     /* 00 */ s32 pad_00[10];
@@ -1049,7 +1049,7 @@ s32 func_ov023_020d2464(struct Unkov023_020d2464Z *a0, struct Unkov023_020d2464Y
             func_ov023_020d3de0((struct Unkov023_020d3d70_2 *) v2);
             a0->mUnk_34--;
         }
-        ((UnkStruct_ov023_020d2390 *) a0)->func_ov023_020d25e8();
+        ((CWaterNormalState *) a0)->func_ov023_020d25e8();
         if (func_ov023_020d5a7c((struct Unk020108b8_6 *) a1->mUnk_18, (struct Unkov023_020d5a7cY *) v2->mUnk_1dc) ==
             1) {
             func_ov023_020d5a44((struct Unkov023_020d3d70 *) v2, 2);
@@ -1077,7 +1077,7 @@ s32 func_ov023_020d2464(struct Unkov023_020d2464Z *a0, struct Unkov023_020d2464Y
     return 0;
 }
 
-void UnkStruct_ov023_020d2390::func_ov023_020d25e8() {
+void CWaterNormalState::func_ov023_020d25e8() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -1093,11 +1093,11 @@ void UnkStruct_ov023_020d2390::func_ov023_020d25e8() {
     mUnk_30 = v3 / 0xb4;
 }
 
-void UnkStruct_ov023_020d2390::func_v3() {}
+void CWaterNormalState::func_v3() {}
 
-UnkStruct_ov023_020d2644::UnkStruct_ov023_020d2644() {}
+CWaterEventState::CWaterEventState() {}
 
-void UnkStruct_ov023_020d2644::func_v0(struct Unkov023_020d2654 *a1) {
+void CWaterEventState::func_v0(struct Unkov023_020d2654 *a1) {
     struct Unkov023_020d5ed8 *v1;
 
     a1->mUnk_1874 = 0x7fff;

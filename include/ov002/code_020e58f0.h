@@ -7,7 +7,7 @@
 struct Unk0200d1d4_26;
 
 struct Unk020031ac;
-class UnkStruct_020f63c8;
+class CFieldActor;
 struct UnkStruct_020d3894;
 
 struct Unkov002_020e58f0B {
@@ -26,27 +26,27 @@ struct Unkov002_020e58f0 {
     /* 1a */ s8 mUnk_1a;
 };
 
-class UnkStruct_020e5780 : public UnkStruct_02120e4c {
+class UnkStruct_020e5780 : public CFieldState {
 public:
     UnkStruct_020e5780();
     ~UnkStruct_020e5780();
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ UnkStruct_020f63c8 *mUnk_14;
+    /* 14 */ CFieldActor *mUnk_14;
     /* 18 */ struct Unkov002_020e58f0 *mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ UnkStruct_020f63c8 *mUnk_20;
+    /* 20 */ CFieldActor *mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ struct UnkStruct_020f6224 mUnk_28;
-    /* 6c */ UnkStruct_020f63c8 *mUnk_6c;
-    /* 70 */ UnkStruct_020f63c8 *mUnk_70;
+    /* 6c */ CFieldActor *mUnk_6c;
+    /* 70 */ CFieldActor *mUnk_70;
 };
 
 extern char data_ov002_02121498[];

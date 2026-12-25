@@ -9,7 +9,7 @@ struct Unk02015bc4;
 struct Unk01ff8050B;
 struct Unk02003040B;
 struct Unk02006cf8A;
-class UnkStruct_02006cf8;
+class COBJText;
 struct Unk02013730;
 struct Unk020153d4;
 struct Unk020154ec;
@@ -90,10 +90,10 @@ struct Unk02015f6cZ {
     /* 116c */ struct Unk02003040B *mUnk_116c;
 };
 
-class UnkStruct_0201a700 {
+class CMenuComponent {
 public:
-    UnkStruct_0201a700();
-    virtual ~UnkStruct_0201a700();
+    CMenuComponent();
+    virtual ~CMenuComponent();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -115,16 +115,16 @@ public:
     /* 30 */ s32 mUnk_30;
 };
 
-class UnkStruct_0201a78c : public UnkStruct_0201a700 {
+class CMenuButton : public CMenuComponent {
 public:
-    UnkStruct_0201a78c();
-    virtual ~UnkStruct_0201a78c();
+    CMenuButton();
+    virtual ~CMenuButton();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v8();
 
-    /* 34 */ struct Unk0200b300 mUnk_34;
+    /* 34 */ struct CG2DCell mUnk_34;
     /* bc */ s32 mUnk_bc;
     /* c0 */ s32 mUnk_c0;
     /* c4 */ s32 mUnk_c4;
@@ -137,10 +137,10 @@ public:
     /* e0 */ s32 mUnk_e0;
 };
 
-class UnkStruct_0201aa50 : public UnkStruct_0201a700 {
+class CMenuLabel : public CMenuComponent {
 public:
-    UnkStruct_0201aa50();
-    virtual ~UnkStruct_0201aa50();
+    CMenuLabel();
+    virtual ~CMenuLabel();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -150,7 +150,7 @@ public:
     /* 34 */ struct Unk01ff8050B **mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ u8 pad_3c[0x8];
-    /* 44 */ UnkStruct_02006cf8 *mUnk_44;
+    /* 44 */ COBJText *mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
@@ -162,16 +162,16 @@ public:
     /* 68 */ s32 mUnk_68;
 };
 
-class UnkStruct_0201ae68 : public UnkStruct_0201a700 {
+class CMenuExtObj : public CMenuComponent {
 public:
-    UnkStruct_0201ae68();
-    virtual ~UnkStruct_0201ae68();
+    CMenuExtObj();
+    virtual ~CMenuExtObj();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v8();
 
-    /* 34 */ struct Unk0200b300 mUnk_34;
+    /* 34 */ struct CG2DCell mUnk_34;
     /* bc */ s32 mUnk_bc;
     /* c0 */ s32 mUnk_c0;
     /* c4 */ s32 mUnk_c4;

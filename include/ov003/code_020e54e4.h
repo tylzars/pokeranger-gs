@@ -5,7 +5,7 @@
 struct Unkov003_020e5dec_8;
 struct Unkov003_020e5c58Z;
 struct Unkov003_020de9c0;
-class UnkStruct_020e5298;
+class CCaptureStylerLine;
 struct Unkov003_020e5580Y;
 struct Unkov003_020e5580U;
 struct Unkov003_020e5f84;

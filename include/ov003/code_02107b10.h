@@ -12,7 +12,7 @@
 struct Unkov003_02108344;
 struct Unk01ff8050B;
 struct Unk020a1e78;
-class UnkStruct_021082c8;
+class CSkyMenuState;
 class UnkStruct_0211dda0;
 struct Unkov003_021062b0X;
 struct Unkov003_02108268;
@@ -20,7 +20,7 @@ struct Unkov003_0210a16c;
 struct Unkov003_0211e228;
 struct Unkov003_02122cd8;
 
-class UnkStruct_02107af8 : public UnkStruct_0211cde4 {
+class UnkStruct_02107af8 : public CSkyState {
 public:
     UnkStruct_02107af8();
     ~UnkStruct_02107af8();
@@ -33,15 +33,15 @@ public:
     /* 8 */ s32 mUnk_08;
 };
 
-class UnkStruct_02107fec : public UnkStruct_0211cde4, public UnkStruct_020a29a4 {
+class CSkyEventFlightState : public CSkyState, public CDrawable {
 public:
-    UnkStruct_02107fec();
+    CSkyEventFlightState();
     void func_ov003_02118014(struct Unkov003_0210a16c *a1, struct Unkov003_02122cd8 *a2);
     virtual void func_v0(UnkStruct_0211dda0 *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v5();
-    virtual ~UnkStruct_02107fec();
+    virtual ~CSkyEventFlightState();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -50,10 +50,10 @@ public:
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_02108258 : public UnkStruct_0211cde4 {
+class CSkyExitState : public CSkyState {
 public:
-    UnkStruct_02108258();
-    ~UnkStruct_02108258();
+    CSkyExitState();
+    ~CSkyExitState();
     virtual void func_v0(UnkStruct_0211dda0 *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();
@@ -69,10 +69,10 @@ struct Unkov003_0210884cC {
     /* c */ s32 mUnk_0c;
 };
 
-class UnkStruct_021082c8 : public UnkStruct_0211cde4 {
+class CSkyMenuState : public CSkyState {
 public:
-    UnkStruct_021082c8();
-    ~UnkStruct_021082c8();
+    CSkyMenuState();
+    ~CSkyMenuState();
     void func_ov003_02108ee0();
     virtual void func_v0(UnkStruct_0211dda0 *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
@@ -84,10 +84,10 @@ public:
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ struct Unkov003_0210884cC mUnk_10[10];
-    /* 0b0 */ UnkStruct_020064ac mUnk_b0;
+    /* 0b0 */ CBGText mUnk_b0;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ UnkStruct_0200ab40 mUnk_100[2];
-    /* 1f0 */ Unk0200b300 mUnk_1f0[2];
+    /* 1f0 */ CG2DCell mUnk_1f0[2];
     /* 300 */ struct Unk0200a910 mUnk_300;
     /* 358 */ Unk020031ac mUnk_358;
     /* 360 */ s32 mUnk_360;

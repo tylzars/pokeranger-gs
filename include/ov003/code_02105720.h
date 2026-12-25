@@ -11,7 +11,7 @@ struct Unkov003_02105838;
 struct Unkov003_021058a0B;
 struct Unkov003_021062b0X;
 
-class UnkStruct_02105874 : public UnkStruct_0211cde4 {
+class UnkStruct_02105874 : public CSkyState {
 public:
     UnkStruct_02105874();
     ~UnkStruct_02105874();

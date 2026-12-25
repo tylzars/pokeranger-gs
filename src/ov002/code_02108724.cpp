@@ -108,65 +108,65 @@ s32 func_ov002_02108724(struct Unkov002_02108724Z *a0) {
     return -2;
 }
 
-void UnkStruct_021081e0::func_v8() {
+void CFieldUpperSingle::func_v8() {
     func_020182e8((u8 *) &mUnk_08);
 }
 
-void UnkStruct_021081e0::func_v9() {
+void CFieldUpperSingle::func_v9() {
     func_0201831c((s32) &mUnk_08);
 }
 
-void UnkStruct_021081e0::func_v10() {
+void CFieldUpperSingle::func_v10() {
     func_02018320((struct Unk02018320_2 *) &mUnk_08);
 }
 
-UnkStruct_021089d0::UnkStruct_021089d0() {
+CFieldUpperPokemon::CFieldUpperPokemon() {
     func_020601d4((s32 *) &mUnk_08, &mUnk_40);
 }
 
-UnkStruct_021089d0::~UnkStruct_021089d0() {}
+CFieldUpperPokemon::~CFieldUpperPokemon() {}
 
-void UnkStruct_021089d0::func_v2() {}
+void CFieldUpperPokemon::func_v2() {}
 
-void UnkStruct_021089d0::func_v3() {
+void CFieldUpperPokemon::func_v3() {
     func_020601dc((u8 *) &mUnk_08);
 }
 
-void UnkStruct_021089d0::func_v4() {
+void CFieldUpperPokemon::func_v4() {
     func_0201620c((struct Unk020161dc_5 *) &mUnk_40, 1, 0);
     func_0206038c((struct Unk0206038cZ *) &mUnk_08);
 }
 
-s32 UnkStruct_021089d0::func_v5() {
+s32 CFieldUpperPokemon::func_v5() {
     func_02060444((struct Unk020601d4_2 *) &mUnk_08);
 }
 
-void UnkStruct_021089d0::func_v6() {
+void CFieldUpperPokemon::func_v6() {
     func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_40);
 }
 
-s32 UnkStruct_021089d0::func_v7() {
+s32 CFieldUpperPokemon::func_v7() {
     func_02017f4c((struct Unk02017f7cY *) &mUnk_40, 0x1000);
     return -2;
 }
 
-void UnkStruct_021089d0::func_v8() {
+void CFieldUpperPokemon::func_v8() {
     func_020182e8((u8 *) &mUnk_40);
 }
 
-void UnkStruct_021089d0::func_v9() {
+void CFieldUpperPokemon::func_v9() {
     func_0201831c((s32) &mUnk_40);
 }
 
-void UnkStruct_021089d0::func_v10() {
+void CFieldUpperPokemon::func_v10() {
     func_02018320((struct Unk02018320_2 *) &mUnk_40);
 }
 
-UnkStruct_02108b04::UnkStruct_02108b04() {}
+CFieldUpperTarget::CFieldUpperTarget() {}
 
-UnkStruct_02108b04::~UnkStruct_02108b04() {}
+CFieldUpperTarget::~CFieldUpperTarget() {}
 
-void UnkStruct_02108b04::func_v2() {}
+void CFieldUpperTarget::func_v2() {}
 
 struct Unkov002_02108b78Z {
     /* 00 */ s32 mUnk_00;

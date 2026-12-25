@@ -49,16 +49,16 @@ struct Unkov003_0211de04 {
     /* 20 */ s32 mUnk_20[3];
 };
 
-class UnkStruct_020478e0 : public UnkStruct_02044f34 {
+class CCommuWirelessScene : public CCommuScene {
 public:
-    UnkStruct_020478e0();
-    virtual ~UnkStruct_020478e0();
+    CCommuWirelessScene();
+    virtual ~CCommuWirelessScene();
     virtual s32 func_v13();
     virtual void func_02047974();
 
     /* 89c */ u8 pad_89c[0x10];
     /* 8ac */ u8 mUnk_8ac;
-    /* 8b0 */ UnkStruct_0204851c mUnk_8b0;
+    /* 8b0 */ CCommuWireless mUnk_8b0;
     /* b04 */ u8 pad_b04[0x4];
 };
 

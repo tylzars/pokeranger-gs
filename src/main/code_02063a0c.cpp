@@ -16,7 +16,7 @@
 #include "unk_virtuals.h"
 #include "code_02070dfc.h"
 
-void UnkStruct_02062ee0::func_02063a0c() {
+void CTutorialManage::func_02063a0c() {
     struct Unk02063a0cB *v1;
 
     func_02064558(mUnk_14);
@@ -26,7 +26,7 @@ void UnkStruct_02062ee0::func_02063a0c() {
 
 extern u8 data_020a29a4[];
 
-UnkStruct_02063a30::UnkStruct_02063a30() {
+CTutorialObject::CTutorialObject() {
     mUnk_25c = 0;
     mUnk_260 = 0;
 }
@@ -167,7 +167,7 @@ struct Unk02063d28B {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-void UnkStruct_02063a30::func_v2(s32 a1) {
+void CTutorialObject::func_v2(s32 a1) {
     struct Unk02063d28_2 *a0 = (struct Unk02063d28_2 *) this;
     s32 b1 = (s32) a1;
     struct Unkov003_0211e4dc_81 *v1;
@@ -196,7 +196,7 @@ void UnkStruct_02063a30::func_v2(s32 a1) {
         a0->mUnk_260 = (a0->mUnk_260 & ~8) | 0x20;
     }
     func_0201046c(b1);
-    ((UnkStruct_02063a30 *) a0)->func_02064308();
+    ((CTutorialObject *) a0)->func_02064308();
     if ((a0->mUnk_260 & 4) != 0) {
         func_0200b2c0((struct Unk0200b2c0_2 *) &a0->mUnk_1d4);
     }
@@ -650,7 +650,7 @@ void func_020642e0(struct Unk020642e0Z *a0, s32 a1, s32 a2) {
     a0->mUnk_294 = a1;
 }
 
-void UnkStruct_02063a30::func_02064308() {
+void CTutorialObject::func_02064308() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -911,7 +911,7 @@ struct Unk02063a30 {
     /* 1d4 */ struct Unk02006cf8_3 mUnk_1d4;
 };
 
-UnkStruct_020a9440::UnkStruct_020a9440() {}
+CTouchEmulation::CTouchEmulation() {}
 
 struct Unk020aa272 {
     /* 00 */ u16 mUnk_00;
@@ -922,14 +922,14 @@ struct Unk020aa272 {
 
 extern struct Unk020aa272 data_020aa272;
 
-void UnkStruct_020a9440::func_v2(s32 a1) {
+void CTouchEmulation::func_v2(s32 a1) {
     struct Unk02063d28_2 *a0 = (struct Unk02063d28_2 *) this;
     s32 b1 = (s32) a1;
     struct Unk020aa272 *v1 __attribute__((aligned(4)));
     s32 v2;
     u32 v3;
 
-    UnkStruct_02063a30::func_v2(b1);
+    CTutorialObject::func_v2(b1);
     v1 = &data_020aa272;
     v1->mUnk_06 = 3;
     v1->mUnk_04 = 0;

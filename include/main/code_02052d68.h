@@ -12,14 +12,14 @@ struct Unk02054520;
 struct Unk02055da8B;
 struct Unk02055da8C;
 struct Unkov003_0211e4dc;
-class UnkStruct_020103f4;
-class UnkStruct_02052d68;
+class CActor;
+class CPokemonSkill;
 class UnkStruct_02053858;
 class UnkStruct_0211d980;
 
-struct Unk02052a1cA {
-    Unk02052a1cA();
-    virtual ~Unk02052a1cA();
+struct CPokemonSkillScriptManage {
+    CPokemonSkillScriptManage();
+    virtual ~CPokemonSkillScriptManage();
 
     /* 4 */ struct Unk02052b14 *mUnk_04;
 };
@@ -33,11 +33,11 @@ struct Unk02053650 {
     /* 0e */ u16 mUnk_0e;
 };
 
-class UnkStruct_02052d68 {
+class CPokemonSkill {
 public:
-    UnkStruct_02052d68();
+    CPokemonSkill();
     s32 func_02053fac();
-    virtual ~UnkStruct_02052d68();
+    virtual ~CPokemonSkill();
     virtual void func_v2(UnkStruct_0211d980 *a1, s32 a2);
     virtual void func_v3(UnkStruct_0211d980 *a1, s32 a2);
     virtual void func_v4(UnkStruct_0211d980 *a1, struct Unk0205444c *a2);
@@ -88,25 +88,25 @@ public:
     /* 084 */ u8 mUnk_84;
     /* 085 */ u8 mUnk_85;
     /* 086 */ u8 pad_86[0x2];
-    /* 088 */ struct Unk02052a1cA mUnk_88;
+    /* 088 */ struct CPokemonSkillScriptManage mUnk_88;
     /* 090 */ struct Unk02021700B *mUnk_90;
     /* 094 */ u8 mUnk_94[0x4];
-    /* 098 */ UnkStruct_02052d68 **mUnk_98;
+    /* 098 */ CPokemonSkill **mUnk_98;
     /* 09c */ u8 pad_9c[0x1c];
     /* 0b8 */ u8 mUnk_b8[0xc4];
     /* 17c */ s32 mUnk_17c;
     /* 180 */ struct Unk02053650 *mUnk_180;
     /* 184 */ struct Unk02055da8C *mUnk_184;
-    /* 188 */ UnkStruct_020103f4 *mUnk_188;
+    /* 188 */ CActor *mUnk_188;
     /* 18c */ s32 mUnk_18c;
     /* 190 */ s32 mUnk_190;
     /* 194 */ struct Unkov003_0211e4dc *mUnk_194;
     /* 198 */ UnkStruct_02053858 *mUnk_198;
-    /* 19c */ UnkStruct_020103f4 *mUnk_19c;
-    /* 1a0 */ UnkStruct_020507c0 mUnk_1a0;
+    /* 19c */ CActor *mUnk_19c;
+    /* 1a0 */ CActorEffect mUnk_1a0;
 };
 
-class UnkStruct_020dae48 : public UnkStruct_02052d68 {
+class UnkStruct_020dae48 : public CPokemonSkill {
 public:
     UnkStruct_020dae48() {}
     virtual ~UnkStruct_020dae48();

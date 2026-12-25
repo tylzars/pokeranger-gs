@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-class UnkStruct_020d7e0c;
+class CMultiPlayLevelUpScene;
 
 extern s32 data_ov026_020e6d60;
 
-void func_ov026_020d8524(UnkStruct_020d7e0c *a0);
+void func_ov026_020d8524(CMultiPlayLevelUpScene *a0);

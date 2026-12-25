@@ -52,11 +52,11 @@ void func_ov003_020d00c0(void) {
     MIi_CpuCopyFast(&sp0, data_ov003_0211de34, 0x18);
 }
 
-UnkStruct_020d012c::UnkStruct_020d012c() {}
+CCaptureScene::CCaptureScene() {}
 
-UnkStruct_020d012c::~UnkStruct_020d012c() {}
+CCaptureScene::~CCaptureScene() {}
 
-void UnkStruct_020d012c::func_v9() {
+void CCaptureScene::func_v9() {
     func_0206512c();
     func_02009aa0((s32 *) (&data_020aa7a0));
     func_02009dd0((s32 *) (&data_020aa7a0), 0xf);
@@ -915,11 +915,11 @@ void func_ov003_020d0478(void) {
                   data_ov003_0211a77c);
 }
 
-void UnkStruct_020d012c::func_v14() {
+void CCaptureScene::func_v14() {
     data_ov003_0211dde0 = (struct Unkov003_0211dde0B *) ((u8 *) &data_ov003_0211e244);
 }
 
-s32 UnkStruct_020d012c::func_v2() {
+s32 CCaptureScene::func_v2() {
     func_ov003_020d0990(data_ov003_0211e234);
     func_ov003_020d0544();
 }
@@ -1081,7 +1081,7 @@ void func_ov003_020d05c4(struct Unkov003_020d0520 *a0) {
     (*(struct Unkov003_0211dde0B_2 **) &data_ov003_0211dde0)->mUnk_14 = 0;
 }
 
-void UnkStruct_020d012c::func_v3() {
+void CCaptureScene::func_v3() {
     struct Unk0200ce64 *v1;
 
     v1 = &data_020ab4a0;
@@ -1098,15 +1098,15 @@ void UnkStruct_020d012c::func_v3() {
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void UnkStruct_020d012c::func_v4() {
+void CCaptureScene::func_v4() {
     data_ov003_0211dde0->mUnk_00->mUnk_24(data_ov003_0211dde0);
 }
 
-void UnkStruct_020d012c::func_v5() {
+void CCaptureScene::func_v5() {
     data_ov003_0211dde0->mUnk_00->mUnk_18(data_ov003_0211dde0);
 }
 
-void UnkStruct_020d012c::func_v7(s32 a1) {
+void CCaptureScene::func_v7(s32 a1) {
     struct Unk01ff8050B **v1;
 
     v1 = mUnk_14;
@@ -1116,7 +1116,7 @@ void UnkStruct_020d012c::func_v7(s32 a1) {
     data_ov003_0211dde0->mUnk_00->mUnk_1c(data_ov003_0211dde0);
 }
 
-s32 UnkStruct_0211c1f8::func_v2() {}
+s32 CCaptureState::func_v2() {}
 
 void func_ov003_020d0838(struct Unkov003_0211de30 *a0) {
     a0->mUnk_00 = 0;
@@ -1146,9 +1146,9 @@ void func_ov003_020d0848(struct Unkov003_0211df3c_21 *a0) {
     }
 }
 
-UnkStruct_020d08f0::UnkStruct_020d08f0() : mUnk_dc(0) {}
+CCaptureCommandManage::CCaptureCommandManage() : mUnk_dc(0) {}
 
-UnkStruct_020d08f0::~UnkStruct_020d08f0() {}
+CCaptureCommandManage::~CCaptureCommandManage() {}
 
 struct Unkov003_020d0bac_3 {
     /* 00 */ struct Unkov003_020d0bacB *mUnk_00;
@@ -1252,7 +1252,7 @@ void func_ov003_020d0bac(struct Unkov003_0211df3c *a0) {
     v1 = 0;
     if (a0->mUnk_05 != 0) {
         if (a0->mUnk_05 == 0xca) {
-            ((UnkStruct_020d08f0 *) a0)->func_ov003_020d0c58();
+            ((CCaptureCommandManage *) a0)->func_ov003_020d0c58();
         } else {
             ((UnkVirtuals *) a0)->func_v3(&a0->mUnk_04, 1);
             v1 = 1;

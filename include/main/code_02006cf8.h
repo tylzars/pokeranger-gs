@@ -6,10 +6,10 @@
 struct Unk0200696cB;
 struct Unk0200724cB;
 
-class UnkStruct_02006cf8 {
+class COBJText {
 public:
-    UnkStruct_02006cf8();
-    virtual ~UnkStruct_02006cf8();
+    COBJText();
+    virtual ~COBJText();
     virtual void func_v2(s32 a1);
     virtual void func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const char *a5, s32 a6);
     virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);

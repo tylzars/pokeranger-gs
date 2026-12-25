@@ -950,7 +950,7 @@ void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
             func_020232c8((struct Unk020232c8_2 *) ((struct Unk020b6468_15 *) &data_020b6468), a1);
         }
         if (a0->mUnk_22b8 != 0xa) {
-            func_0205a4dc((struct UnkStruct_0205a4dc *) a0->mUnk_2184, a0->mUnk_b0.mUnk_00 - 0x80000,
+            func_0205a4dc((struct CPlayerGauge *) a0->mUnk_2184, a0->mUnk_b0.mUnk_00 - 0x80000,
                           a0->mUnk_b0.mUnk_04 - 0x60000);
             v2 = a0->mUnk_2184;
             ((UnkVirtuals *) v2)->func_v0(a1);
@@ -989,7 +989,7 @@ void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
             G2x_SetBlendBrightness_((vu16 *) 0x4000050, 1, v9);
             break;
     }
-    ((UnkStruct_0201461c *) &a0->mUnk_c50)
+    ((CLargeBmpMapBase *) &a0->mUnk_c50)
         ->func_020153b8(a1, a0->mUnk_b0.mUnk_70.mUnk_00 >> 0xc, a0->mUnk_b0.mUnk_70.mUnk_04 >> 0xc);
 }
 
@@ -1055,7 +1055,7 @@ struct Unkov002_020d5aacC {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void UnkStruct_020d3fe4::func_v6() {
+void CFieldContext::func_v6() {
     struct Unkov002_020d5b20Z **v1;
 
     v1 = (*(struct Unkov002_020d5b20Z ***) ((u8 *) this + 0x1f48));
@@ -1362,10 +1362,10 @@ void func_ov002_020d5b44(struct Unkov002_020d5aac_2 *a0) {
     if (a0->mUnk_22b8 == 0xa) {
         return;
     }
-    ((UnkStruct_0205a4dc *) a0->mUnk_2184)->func_02059f14();
+    ((CPlayerGauge *) a0->mUnk_2184)->func_02059f14();
 }
 
-void UnkStruct_020d3fe4::func_v17() {
+void CFieldContext::func_v17() {
     struct Unkov002_020d5d68Z **v1;
 
     v1 = (*(struct Unkov002_020d5d68Z ***) ((u8 *) this + 0x1f48));
@@ -1443,6 +1443,6 @@ s32 func_ov002_020d5d98(s32 a0) {
     return 0;
 }
 
-Unk020031ac *UnkStruct_020f97d4::func_v11() {
+Unk020031ac *CFieldPokemon::func_v11() {
     return (Unk020031ac *) ((s32) this + 0x83c);
 }

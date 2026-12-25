@@ -15,11 +15,11 @@ static inline u32 func_ov002_020fd5d4_inline(struct Unk020c20bc *a, u32 b) {
     return c;
 }
 
-static inline BOOL func_ov002_020fd5d4_inline2(UnkStruct_020fb120 *a) {
+static inline BOOL func_ov002_020fd5d4_inline2(CFieldWildPokemon *a) {
     return (a->mUnk_7dc & 4) != 0;
 }
 
-static inline void func_ov002_020fd5d4_inline3(UnkStruct_020fb120 *a, s32 b) {
+static inline void func_ov002_020fd5d4_inline3(CFieldWildPokemon *a, s32 b) {
     a->mUnk_b0.mUnk_00 = b;
     a->mUnk_b0.mUnk_3c = 0;
     a->mUnk_b0.mUnk_38 = 0;
@@ -29,7 +29,7 @@ static inline s32 func_ov002_020fd5d4_inline4(const struct Unk020031ac &a, const
     return func_02003108(a.mUnk_00 - b, a.mUnk_04 - c);
 }
 
-static inline u16 func_ov002_020fd5d4_inline5(UnkStruct_020103f4 *a, UnkStruct_020103f4 *b) {
+static inline u16 func_ov002_020fd5d4_inline5(CActor *a, CActor *b) {
     struct Unk020031ac *c = a->func_v11();
     struct Unk020031ac *d = b->func_v11();
     s32 e = d->mUnk_00 - c->mUnk_00;
@@ -46,8 +46,8 @@ static inline void func_ov002_020fd5d4_inline6(struct Unk020031ac *a, s32 b, s32
 // r3, r5}, r6, r1 at +0x728 vs ldm r1, {r3, r5, r6}, r2, r0; r5, r6 at +0x7ac vs r6, r5; ldm r0 and ldm r6 at +0x7e4 vs
 // four ldr; ldr r1, [r4, #2040] at +0x980 vs add r0, r4, #1012 and ldr r1, [r0, #1028]; 8 bytes smaller (0xa84 vs
 // 0xa8c)
-s32 UnkStruct_020fb120::func_ov002_020fd5d4(s32 a) {
-    UnkStruct_020d3fe4 *b = data_ov002_021260e0;
+s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
+    CFieldContext *b = data_ov002_021260e0;
 
     switch (mUnk_bd0) {
         case 0:
@@ -56,7 +56,7 @@ s32 UnkStruct_020fb120::func_ov002_020fd5d4(s32 a) {
             s32 i = mUnk_838->mUnk_10 << 12;
             s32 j = func_ov002_020ff014((struct Unk020108b8_6 *) this, i, 0, (u8 *) func_v11(), i);
             if (j != -1) {
-                UnkStruct_020103f4 *k = ((UnkStruct_020103f4 *) b->func_v11(j));
+                CActor *k = ((CActor *) b->func_v11(j));
                 mUnk_bc4 = j;
                 struct Unk020031ac *l = func_v11();
                 struct Unk020031ac *m = k->func_v11();
@@ -222,7 +222,7 @@ s32 UnkStruct_020fb120::func_ov002_020fd5d4(s32 a) {
         case 3:
             if (!func_v13()) {
                 if (mUnk_bc4 >= 0) {
-                    UnkStruct_020103f4 *c = ((UnkStruct_020103f4 *) b->func_v11(mUnk_bc4));
+                    CActor *c = ((CActor *) b->func_v11(mUnk_bc4));
                     if (c->mUnk_04_0) {
                         func_v51(func_ov002_020fd5d4_inline5(this, c));
                     }
@@ -231,7 +231,7 @@ s32 UnkStruct_020fb120::func_ov002_020fd5d4(s32 a) {
             }
             break;
         case 4: {
-            struct Unk020031ac *c = ((UnkStruct_020103f4 *) b->func_v11(mUnk_bc4))->func_v11();
+            struct Unk020031ac *c = ((CActor *) b->func_v11(mUnk_bc4))->func_v11();
             s32 d = c->mUnk_00 - mUnk_b0.mUnk_04.mUnk_00;
             s32 e = c->mUnk_04 - mUnk_b0.mUnk_04.mUnk_04;
             s32 f = func_02003108(d, e);
@@ -255,7 +255,7 @@ s32 UnkStruct_020fb120::func_ov002_020fd5d4(s32 a) {
             s32 e;
             s32 f;
             s32 c = mUnk_bc4;
-            struct Unk020031ac *d = ((UnkStruct_020103f4 *) b->func_v11(c))->func_v11();
+            struct Unk020031ac *d = ((CActor *) b->func_v11(c))->func_v11();
             e = d->mUnk_00 - mUnk_b0.mUnk_04.mUnk_00;
             f = d->mUnk_04 - mUnk_b0.mUnk_04.mUnk_04;
             func_02003108(e, f);

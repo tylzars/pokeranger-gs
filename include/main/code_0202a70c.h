@@ -147,7 +147,7 @@ struct Unk0209bd94 {
     /* 0 */ u8 pad_00[0x10];
 };
 
-class UnkStruct_0202aa74 : public UnkStruct_0202902c {
+class UnkStruct_0202aa74 : public CEnvEffectBase {
 public:
     UnkStruct_0202aa74();
     virtual ~UnkStruct_0202aa74();
@@ -177,7 +177,7 @@ public:
     /* 234 */ u8 pad_234[0x110];
 };
 
-class UnkStruct_0202b244 : public UnkStruct_0202902c {
+class UnkStruct_0202b244 : public CEnvEffectBase {
 public:
     void func_0202b27c(struct Unk0202b684Z *a1);
     UnkStruct_0202b244();

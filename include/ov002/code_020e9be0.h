@@ -18,7 +18,7 @@ struct Unkov002_020ea140;
 struct Unkov002_020ea354;
 struct Unkov002_020ea670;
 
-class UnkStruct_0210b420 : public UnkStruct_02012764 {
+class UnkStruct_0210b420 : public CActorManage {
 public:
     void func_ov002_020ea78c(struct Unk020031ac *a);
     void func_ov002_020ea974();

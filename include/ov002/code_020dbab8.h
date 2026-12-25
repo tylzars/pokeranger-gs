@@ -12,7 +12,7 @@
 struct Unk02001fa4;
 struct Unk0200e470A;
 struct Unk020a1e78;
-class UnkStruct_02052d68;
+class CPokemonSkill;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 struct Unkov002_020f6224;
@@ -28,18 +28,18 @@ struct Unk0200e470A {
     /* 1c */ struct Unk02001fa4 mUnk_1c;
 };
 
-class UnkStruct_020dbab8 : public UnkStruct_02120e4c, public UnkStruct_02120ef0 {
+class CFieldTargetClearState : public CFieldState, public IFieldSystemEventListener {
 public:
-    UnkStruct_020dbab8();
+    CFieldTargetClearState();
     void func_ov002_020d3c7c(s32 a1);
     void func_ov002_020dc53c();
     void func_ov002_020dc604(s32 a1);
-    s32 func_ov002_020dc6d4(UnkStruct_020d3fe4 *a1);
-    s32 func_ov002_020dcaa0(UnkStruct_020d3fe4 *a1);
-    s32 func_ov002_020dcee0(UnkStruct_020d3fe4 *a1);
+    s32 func_ov002_020dc6d4(CFieldContext *a1);
+    s32 func_ov002_020dcaa0(CFieldContext *a1);
+    s32 func_ov002_020dcee0(CFieldContext *a1);
     s32 func_ov002_020dd3bc();
     void func_ov002_020dd518(s32 a1);
-    void func_ov002_020dd59c(UnkStruct_020d3fe4 *a1);
+    void func_ov002_020dd59c(CFieldContext *a1);
     void func_ov002_020dd878();
     void func_ov002_020dda8c();
     void func_ov002_020de014();
@@ -47,19 +47,19 @@ public:
     void func_ov002_020de5fc();
     void func_ov002_020de71c();
     void func_ov002_020de7f0();
-    s32 func_ov002_020de99c(UnkStruct_020103f4 *a1);
+    s32 func_ov002_020de99c(CActor *a1);
     s32 func_ov002_020de9e8();
     void func_ov002_020dea04();
-    s32 func_ov002_020dea6c(UnkStruct_020103f4 *a1);
+    s32 func_ov002_020dea6c(CActor *a1);
     void func_ov002_020dece0(s32 a1);
     void func_ov002_020dedd4(s32 a1);
-    void func_ov002_020defd4(UnkStruct_020d3fe4 *a1);
-    virtual void func_v0(UnkStruct_020d3fe4 *a1);
-    virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
+    void func_ov002_020defd4(CFieldContext *a1);
+    virtual void func_v0(CFieldContext *a1);
+    virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    virtual void func_v4(CFieldContext *a1);
     virtual void func_v0(s32 a1, s32 a2);
-    virtual ~UnkStruct_020dbab8();
+    virtual ~CFieldTargetClearState();
     void func_ov002_020dbcd4_inline(s32 *a) {
         mUnk_7b0.mUnk_0c = a[0];
         mUnk_7b0.mUnk_10 = a[1];
@@ -94,10 +94,10 @@ public:
     /* 0068 */ s32 mUnk_68;
     /* 006c */ u8 pad_6c[0x8];
     /* 0074 */ s32 mUnk_74;
-    /* 0078 */ UnkStruct_020f97d4 *mUnk_78[8];
+    /* 0078 */ CFieldPokemon *mUnk_78[8];
     /* 0098 */ s32 mUnk_98[128];
     /* 0298 */ s32 mUnk_298;
-    /* 029c */ UnkStruct_020f97d4 *mUnk_29c[8];
+    /* 029c */ CFieldPokemon *mUnk_29c[8];
     /* 02bc */ s32 mUnk_2bc;
     /* 02c0 */ s32 mUnk_2c0;
     /* 02c4 */ s32 mUnk_2c4;
@@ -108,7 +108,7 @@ public:
     /* 02d8 */ s32 mUnk_2d8;
     /* 02dc */ s32 mUnk_2dc;
     /* 02e0 */ u8 pad_2e0[0x4];
-    /* 02e4 */ UnkStruct_02021698 mUnk_2e4;
+    /* 02e4 */ CScriptData mUnk_2e4;
     /* 02fc */ u8 pad_2fc[0x54];
     /* 0350 */ s32 mUnk_350;
     /* 0354 */ u8 pad_354[0x8];
@@ -121,9 +121,9 @@ public:
     /* 057c */ s32 mUnk_57c;
     /* 0580 */ s32 mUnk_580;
     /* 0584 */ u8 pad_584[0x224];
-    /* 07a8 */ UnkStruct_020103f4 *mUnk_7a8;
-    /* 07ac */ UnkStruct_020f97d4 *mUnk_7ac;
+    /* 07a8 */ CActor *mUnk_7a8;
+    /* 07ac */ CFieldPokemon *mUnk_7ac;
     /* 07b0 */ UnkStruct_021209c0 mUnk_7b0;
     /* 085c */ UnkStruct_020dae48 mUnk_85c[8];
-    /* 28bc */ UnkStruct_0200e470 mUnk_28bc;
+    /* 28bc */ CActorDataManage mUnk_28bc;
 };

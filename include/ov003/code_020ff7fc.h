@@ -55,16 +55,16 @@ struct Unk0207182c {
     /* 2c */ s32 mUnk_2c;
 };
 
-class UnkStruct_020ffc50 : public UnkStruct_020d08f0 {
+class CCommuCaptureCommandManage : public CCaptureCommandManage {
 public:
-    UnkStruct_020ffc50();
-    virtual ~UnkStruct_020ffc50();
+    CCommuCaptureCommandManage();
+    virtual ~CCommuCaptureCommandManage();
 };
 
-class UnkStruct_020ffca0 : public UnkStruct_020dcb58 {
+class CCommuCapturePlayer : public CCapturePlayer {
 public:
-    UnkStruct_020ffca0();
-    virtual ~UnkStruct_020ffca0();
+    CCommuCapturePlayer();
+    virtual ~CCommuCapturePlayer();
     virtual s32 func_v2();
     virtual void func_v3(s32 a1);
     virtual s32 func_v4();
@@ -76,13 +76,13 @@ public:
     virtual void func_v14();
 };
 
-class UnkStruct_020ffbb8 : public UnkStruct_020f4954 {
+class CCommuCapturePokemonNormalState : public CCapturePokemonNormalState {
 public:
-    UnkStruct_020ffbb8();
+    CCommuCapturePokemonNormalState();
     virtual void func_v1(s32 a1, struct Unkov003_020f49f0Z **a2);
 };
 
-class UnkStruct_0211cde4 {
+class CSkyState {
 public:
     virtual void func_v0(UnkStruct_0211dda0 *a1) = 0;
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2) = 0;

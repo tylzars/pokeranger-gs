@@ -177,18 +177,18 @@ void func_ov023_020d8120(u8 *a0, s32 a1) {}
 
 extern u8 data_020a29a4[];
 
-UnkStruct_020d8124::UnkStruct_020d8124() {}
+CWaterObjTitle::CWaterObjTitle() {}
 
-UnkStruct_020d8124::~UnkStruct_020d8124() {}
+CWaterObjTitle::~CWaterObjTitle() {}
 
-void UnkStruct_020d8124::func_v2(s32 a1) {
+void CWaterObjTitle::func_v2(s32 a1) {
     if (mUnk_04_0 == 0) {
         return;
     }
     func_0201046c(1);
 }
 
-void UnkStruct_020d8124::func_v3() {
+void CWaterObjTitle::func_v3() {
     if (mUnk_04_0 == 0) {
         return;
     }
@@ -265,13 +265,13 @@ static inline u16 *func_ov023_020d83c8_inline(struct Unk0200d52c *a0) {
 }
 
 void func_ov023_020d83c8(s32 *a0) {
-    UnkStruct_020064ac *v2;
-    UnkStruct_020064ac *v4;
+    CBGText *v2;
+    CBGText *v4;
     s32 v8;
     s32 v9;
 
-    v2 = new UnkStruct_020064ac();
-    v4 = new UnkStruct_020064ac();
+    v2 = new CBGText();
+    v4 = new CBGText();
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 1, 0xf, 0x1000116);
     func_02006544(v2, 3, 0xf, 1);
@@ -306,9 +306,9 @@ void func_ov023_020d83c8(s32 *a0) {
     b0.func_0200a8f0();
     b0.func_0200a900();
     func_ov023_020d871c(
-        a0, (UnkStruct_020064ac *) v2, (UnkStruct_020064ac *) v4, 2, 1, 0xd,
+        a0, (CBGText *) v2, (CBGText *) v4, 2, 1, 0xd,
         func_ov023_020d871c(
-            a0, (UnkStruct_020064ac *) v2, (UnkStruct_020064ac *) v4, 4, 1, 0xc,
+            a0, (CBGText *) v2, (CBGText *) v4, 4, 1, 0xc,
             func_ov023_020d871c(
                 a0, v2, v4, 6, 1, 0xb,
                 func_ov023_020d871c(a0, v2, v4, 8, 1, 0xa, func_ov023_020d871c(a0, v2, v4, 0x19, 0xd, *a0, 0x80)))));
@@ -330,7 +330,7 @@ struct Unk020aa750_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov023_020d871c(s32 *a0, UnkStruct_020064ac *a1, UnkStruct_020064ac *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unk02008fb8B_2 *v1;
     s32 v2;
     s32 v3;

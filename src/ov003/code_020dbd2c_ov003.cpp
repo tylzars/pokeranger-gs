@@ -921,17 +921,17 @@ void func_ov003_020dc0dc(struct Unkov003_020dc0dc *a0) {
     a0->mUnk_1e8 = 0;
     func_02013d90((struct Unk02013d90_24 *) &a0->mUnk_f0, 0, 0, 0);
     ((UnkVirtuals *) a0)->func_v8(0x40000, 0xe0000, 0);
-    ((UnkStruct_020f88bc *) a0)->UnkStruct_020f88bc::func_v2(1);
+    ((CCaptureActor *) a0)->CCaptureActor::func_v2(1);
     a0->mUnk_1e4 = 0;
 }
 
 extern u8 data_020a29a4[];
 
-UnkStruct_020dc1b4::UnkStruct_020dc1b4() {}
+CCapturePichuSupportBigIcon::CCapturePichuSupportBigIcon() {}
 
-UnkStruct_020dc1b4::~UnkStruct_020dc1b4() {}
+CCapturePichuSupportBigIcon::~CCapturePichuSupportBigIcon() {}
 
-void func_ov003_020dc34c(UnkStruct_020dc1b4 *a0) {
+void func_ov003_020dc34c(CCapturePichuSupportBigIcon *a0) {
     a0->mUnk_1d8 = 0;
     a0->mUnk_1e8 = 0;
     a0->mUnk_1dc = 0;
@@ -939,7 +939,7 @@ void func_ov003_020dc34c(UnkStruct_020dc1b4 *a0) {
 
 void func_ov003_020dc360(u8 *a0) {}
 
-void func_ov003_020dc364(UnkStruct_020dc1b4 *a0) {
+void func_ov003_020dc364(CCapturePichuSupportBigIcon *a0) {
     func_02010668((void *) a0,
                   (void *) (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) (&data_ov003_0211e4dc),
                                                                  0x1aae, 0xff, 0x4c),
@@ -1139,7 +1139,7 @@ void func_ov003_020dc3b0(struct Unkov003_020dc3b0 *a0, s32 a1) {
     switch (v2) {
         case 2:
             if (((UnkVirtuals *) a0)->func_v13() == 0) {
-                ((UnkStruct_020dc1b4 *) a0)->func_ov003_020dca10();
+                ((CCapturePichuSupportBigIcon *) a0)->func_ov003_020dca10();
                 ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_0202208c(0x170);
                 a0->mUnk_1dc = 3;
             }
@@ -1164,7 +1164,7 @@ void func_ov003_020dc3b0(struct Unkov003_020dc3b0 *a0, s32 a1) {
             }
             break;
         case 4:
-            if (func_ov003_020dc96c((UnkStruct_020dc1b4 *) a0,
+            if (func_ov003_020dc96c((CCapturePichuSupportBigIcon *) a0,
                                     (struct Unk020031ac *) ((UnkVirtuals *) a0)->func_v11()) == 1) {
                 ((UnkVirtuals *) a0)->func_v5(1, 0);
                 func_02013d90((struct Unk02013d90_24 *) &a0->mUnk_f0, 0x8000, 0x14, 0);
@@ -1173,13 +1173,13 @@ void func_ov003_020dc3b0(struct Unkov003_020dc3b0 *a0, s32 a1) {
                 a0->mUnk_1e0 = 0;
                 a0->mUnk_1dc = 5;
             } else if (((*(struct Unkov003_0211e224_3 *) &data_ov003_0211e224).mUnk_00->mUnk_2d & 1) == 0 &&
-                       func_ov003_020dca70((UnkStruct_020dc1b4 *) a0) == 1) {
-                func_ov003_020dc8ac((UnkStruct_020dc1b4 *) a0);
+                       func_ov003_020dca70((CCapturePichuSupportBigIcon *) a0) == 1) {
+                func_ov003_020dc8ac((CCapturePichuSupportBigIcon *) a0);
                 a0->mUnk_1dc = 0xa;
             }
             break;
         case 0xa:
-            if (((UnkVirtuals *) a0)->func_v13() == 0 && func_ov003_020dca70((UnkStruct_020dc1b4 *) a0) == 0) {
+            if (((UnkVirtuals *) a0)->func_v13() == 0 && func_ov003_020dca70((CCapturePichuSupportBigIcon *) a0) == 0) {
                 func_ov003_020dc808(a0, 0xb0000);
                 a0->mUnk_1dc = 0xb;
             }
@@ -1240,17 +1240,17 @@ void func_ov003_020dc3b0(struct Unkov003_020dc3b0 *a0, s32 a1) {
             break;
     }
     func_0201046c((struct Unk0201046cY *) a0, a1);
-    ((UnkStruct_020dc1b4 *) a0)->func_ov003_020dca24();
+    ((CCapturePichuSupportBigIcon *) a0)->func_ov003_020dca24();
 }
 
-void UnkStruct_020dc1b4::func_v3() {
+void CCapturePichuSupportBigIcon::func_v3() {
     if ((mUnk_1d8 & 1) == 0) {
         return;
     }
     func_0201071c((struct Unk0201071c_4 *) this);
 }
 
-void UnkStruct_020dc1b4::func_v2(s32 a1) {
+void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
     Unk020031ac b8;
     Unk020031ac b0;
     s32 v1;
@@ -1376,7 +1376,7 @@ void func_ov003_020dc808(struct Unkov003_020dc3b0 *a0, s32 a1) {
     a0->mUnk_1e0 = 0;
 }
 
-void func_ov003_020dc884(UnkStruct_020dc1b4 *a0) {
+void func_ov003_020dc884(CCapturePichuSupportBigIcon *a0) {
     func_ov003_020dc808((struct Unkov003_020dc3b0 *) a0, 0xc0000);
     a0->mUnk_1d8 = a0->mUnk_1d8 | 1;
     a0->mUnk_1dc = 2;
@@ -1387,7 +1387,7 @@ struct Unkov003_020dc8acZ {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov003_020dc8ac(UnkStruct_020dc1b4 *a0) {
+void func_ov003_020dc8ac(CCapturePichuSupportBigIcon *a0) {
     struct Unkov003_020dc8acZ sp0;
 
     ((UnkVirtuals *) a0)->func_v5(1, 0);
@@ -1401,12 +1401,12 @@ void func_ov003_020dc90c(struct Unkov003_020dc3b0 *a0) {
 
     v1 = a0->mUnk_1dc;
     if (!(v1 == 0 || v1 == 8 || v1 == 9)) {
-        func_ov003_020dc8ac((UnkStruct_020dc1b4 *) a0);
+        func_ov003_020dc8ac((CCapturePichuSupportBigIcon *) a0);
         a0->mUnk_1dc = 9;
     }
 }
 
-void func_ov003_020dc938(UnkStruct_020dc1b4 *a0) {
+void func_ov003_020dc938(CCapturePichuSupportBigIcon *a0) {
     a0->mUnk_1d8 = a0->mUnk_1d8 | 1;
     ((UnkVirtuals *) a0)->func_v5(1, 0);
     a0->mUnk_1dc = 0xa;
@@ -1433,7 +1433,7 @@ static inline BOOL func_ov003_020dc96c_inline(s32 px, s32 py, s32 x, s32 y, s32 
     return 0;
 }
 
-s32 func_ov003_020dc96c(UnkStruct_020dc1b4 *a0, struct Unk020031ac *a1) {
+s32 func_ov003_020dc96c(CCapturePichuSupportBigIcon *a0, struct Unk020031ac *a1) {
     s32 v1;
     struct Unkov003_020dc96cY *v2;
     s32 v3;

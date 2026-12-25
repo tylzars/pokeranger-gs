@@ -10,20 +10,20 @@
 #include "ov002/code_020f88ac.h"
 #include "main/code_0205ea50.h"
 
-void UnkStruct_021210e0::func_v4(UnkStruct_020d3fe4 *a1) {}
+void UnkStruct_021210e0::func_v4(CFieldContext *a1) {}
 
 void UnkStruct_021210e0::func_v3() {}
 
 UnkStruct_021210e0::~UnkStruct_021210e0() {}
 
-static inline BOOL func_ov002_020e0920_inline(UnkStruct_020d3fe4 *a0, Unk020031ac *a1) {
+static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Unk020031ac *a1) {
     UnkStruct_020ffee4 *v1 = a0->func_v11(-1);
     UnkStruct_020f8854 *v2 = a0->mUnk_1df4;
     return v2->func_ov002_020f88ac(a0->func_v11(-1)->func_v11(), a1, v1->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
 
-void UnkStruct_02121128::func_v0(UnkStruct_020d3fe4 *a1) {
-    UnkStruct_020d3fe4 *v1 = (UnkStruct_020d3fe4 *) a1;
+void UnkStruct_02121128::func_v0(CFieldContext *a1) {
+    CFieldContext *v1 = (CFieldContext *) a1;
     UnkStruct_020b617c *v2;
     Unk0205f25c *v3;
 

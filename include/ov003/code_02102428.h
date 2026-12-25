@@ -60,7 +60,7 @@ struct Unkov003_02115754 {
 
 struct Unkov003_02115828Y {
     /* 00 */ s32 pad_00[4];
-    /* 10 */ UnkStruct_020064ac mUnk_10;
+    /* 10 */ CBGText mUnk_10;
     /* 5c */ s32 mUnk_5c;
 };
 

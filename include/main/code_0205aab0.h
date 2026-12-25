@@ -91,11 +91,11 @@ struct Unk0205b624 {
     /* 521 */ u8 mUnk_521;
 };
 
-class UnkStruct_0205b578 : public UnkStruct_020a29a4 {
+class CPlayerMapLocation : public CDrawable {
 public:
-    UnkStruct_0205b578();
+    CPlayerMapLocation();
     void func_0205b5f8();
-    virtual ~UnkStruct_0205b578();
+    virtual ~CPlayerMapLocation();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 

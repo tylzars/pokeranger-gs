@@ -49,7 +49,7 @@ struct Unk02033a30B;
 struct Unk02034d48C;
 struct Unk0203ab90C;
 struct Unk020a1e78;
-class UnkStruct_0202902c;
+class CEnvEffectBase;
 
 struct Unk02030a88 {
     /* 0 */ u8 pad_00[0x1];
@@ -398,7 +398,7 @@ extern struct Unk020a1e78 data_020a29bc;
 
 s32 func_02028e3c(UnkStruct_020287f4 *a0, s32 a1);
 s32 func_02028f20(struct Unk02028f20Z *a0, s32 a1);
-s32 func_020291bc(UnkStruct_0202902c *a0, s32 a1, struct Unk02023f64 *a2);
+s32 func_020291bc(CEnvEffectBase *a0, s32 a1, struct Unk02023f64 *a2);
 void func_02028fb4(struct Unk02028fb4_2 *a0, s32 a1);
 void func_02029150(struct Unk02029150Y *a0);
 void func_02029238(struct Unk02029238 *a0, FN **a1);

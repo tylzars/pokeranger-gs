@@ -22,9 +22,9 @@ static inline void func_02023f64_inline2(struct Unk02023f64 *a, struct Unk02023f
     *a = *(struct Unk02023f64 *) c;
 }
 
-UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, s32 c) {
+CEnvEffectBase *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, s32 c) {
     BOOL d = FALSE;
-    UnkStruct_0202902c *e = 0;
+    CEnvEffectBase *e = 0;
 
     switch (a) {
         case 0xe3:
@@ -144,7 +144,7 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             func_020270cc(a, &f);
             f.mUnk_08 = b->mUnk_34.mUnk_00 >> 12;
             f.mUnk_0c = b->mUnk_34.mUnk_04 >> 12;
-            e = new UnkStruct_0203ae3c();
+            e = new CEnvEffectPokemonTeleport();
             e->func_v6();
             e->mUnk_78 = b->mUnk_6c;
             e->func_v7((struct Unk02033348B *) &f);

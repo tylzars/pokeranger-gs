@@ -28,7 +28,7 @@ struct Unk02012f04;
 struct Unk02012f04B;
 struct Unk020291bcB;
 struct Unk02051784Z;
-class UnkStruct_020eb9ec;
+class CFieldPartyNpc;
 class UnkStruct_0211d438;
 
 struct Unk02012f04 {

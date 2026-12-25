@@ -5,7 +5,7 @@
 #include "main/code_0205167c.h"
 #include "unk_virtuals.h"
 
-void UnkStruct_020507c0::func_02050b60() {
+void CActorEffect::func_02050b60() {
     mUnk_1e6 = 0;
     mUnk_242 = 0;
     mUnk_240 = 1;
@@ -17,7 +17,7 @@ void UnkStruct_020507c0::func_02050b60() {
     mUnk_1f4 = 0x1000;
 }
 
-void UnkStruct_020507c0::func_02050b9c() {
+void CActorEffect::func_02050b9c() {
     mUnk_1e6 = 0;
     mUnk_242 = 0;
     mUnk_240 = 1;
@@ -29,7 +29,7 @@ void UnkStruct_020507c0::func_02050b9c() {
     mUnk_1f4 = 0x1000;
 }
 
-void UnkStruct_020507c0::func_v2(s32 a1) {
+void CActorEffect::func_v2(s32 a1) {
     if (mUnk_1e6 == 4) {
         func_v7();
         return;
@@ -144,13 +144,13 @@ void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
                 if (v6 != 0) {
                     func_02051a1c((struct Unk02051a1cY *) a0);
                 }
-                ((UnkStruct_020507c0 *) a0)->func_v26();
+                ((CActorEffect *) a0)->func_v26();
             } else if (v4 == -3) {
                 v5 = (a0->mUnk_f0 & 0x80000000) != 0;
                 if (v5 == 0) {
                     func_02051a1c((struct Unk02051a1cY *) a0);
                 }
-            } else if (v4 == -4 && ((UnkStruct_020507c0 *) a0)->func_v13() == 0) {
+            } else if (v4 == -4 && ((CActorEffect *) a0)->func_v13() == 0) {
                 func_02051a1c((struct Unk02051a1cY *) a0);
             }
             break;
@@ -160,21 +160,21 @@ void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
                 a0->mUnk_1e0 = a0->mUnk_1e0 + a1;
                 if (v2 >= a0->mUnk_1d8) {
                     a0->mUnk_1e0 = 0;
-                    ((UnkStruct_020507c0 *) a0)->func_v23(a0->mUnk_1dc);
+                    ((CActorEffect *) a0)->func_v23(a0->mUnk_1dc);
                 }
             } else if (v7 == -2) {
                 v9 = a0->mUnk_24 == 0;
                 if (v9 != 0) {
                     a0->mUnk_1e0 = 0;
-                    ((UnkStruct_020507c0 *) a0)->func_v23(a0->mUnk_1dc);
+                    ((CActorEffect *) a0)->func_v23(a0->mUnk_1dc);
                 }
             } else if (v7 == -3) {
                 v8 = (a0->mUnk_f0 & 0x80000000) != 0;
                 if (v8 == 0) {
-                    ((UnkStruct_020507c0 *) a0)->func_v23(a0->mUnk_1dc);
+                    ((CActorEffect *) a0)->func_v23(a0->mUnk_1dc);
                 }
-            } else if (v7 == -4 && ((UnkStruct_020507c0 *) a0)->func_v13() == 0) {
-                ((UnkStruct_020507c0 *) a0)->func_v23(a0->mUnk_1dc);
+            } else if (v7 == -4 && ((CActorEffect *) a0)->func_v13() == 0) {
+                ((CActorEffect *) a0)->func_v23(a0->mUnk_1dc);
             }
             break;
         case 3:
@@ -198,10 +198,10 @@ void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
         a0->mUnk_1e7 = v11;
     }
     if ((u32) ((a0->mUnk_1e6 + 0xff) & 0xff) <= 2) {
-        ((UnkStruct_020103f4 *) a0)->func_0201046c(a1);
-        a0->mUnk_218 = ((UnkStruct_020507c0 *) a0)->func_v11()->mUnk_00;
+        ((CActor *) a0)->func_0201046c(a1);
+        a0->mUnk_218 = ((CActorEffect *) a0)->func_v11()->mUnk_00;
         v12 = a0->mUnk_f4 + a0->mUnk_f8;
-        a0->mUnk_21c = ((UnkStruct_020507c0 *) a0)->func_v11()->mUnk_04 - v12;
+        a0->mUnk_21c = ((CActorEffect *) a0)->func_v11()->mUnk_04 - v12;
     }
     func_02050f2c(a0);
     ((UnkVirtuals *) a0)->func_v25(a1);

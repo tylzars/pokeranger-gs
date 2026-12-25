@@ -11,7 +11,7 @@
 #include "ov002/code_02105590.h"
 #include "main/code_0205b768.h"
 
-void UnkStruct_020f63c8::func_v17(s32 a1) {
+void CFieldActor::func_v17(s32 a1) {
     mUnk_7da = a1;
 }
 
@@ -126,7 +126,7 @@ void func_ov002_020e2cd0(struct Unkov002_020e2cd0Y *a0, struct Unkov002_020e2cd0
     if ((u32) (a0->mUnk_3a0 << 0x1d) >> 0x1f != 0) {
         ((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_00_16 = 1;
     }
-    UnkStruct_02106564 *p = (UnkStruct_02106564 *) &data_ov002_02129980;
+    CFieldUpper *p = (CFieldUpper *) &data_ov002_02129980;
     p->func_ov002_02106860();
     if (data_020bd32c.mUnk_08 << 0x1e >> 0x1f != 0) {
         return;

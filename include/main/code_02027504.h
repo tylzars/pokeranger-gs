@@ -59,7 +59,7 @@ struct Unk0202f6d4Z {
 
 struct Unk02027a38 {
     /* 000 */ u8 pad_00[0x3a0];
-    /* 3a0 */ class UnkStruct_0203d4c0 *mUnk_3a0[20];
+    /* 3a0 */ class CEnvEffectEmitterMap *mUnk_3a0[20];
     /* 3f0 */ s32 mUnk_3f0;
     /* 3f4 */ u8 pad_3f4[0x484];
     /* 878 */ u8 *mUnk_878;

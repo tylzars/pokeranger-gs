@@ -479,9 +479,9 @@ struct Unk02052da4_43 {
 
 UnkStruct_020f2f64::~UnkStruct_020f2f64() {}
 
-UnkStruct_020f34dc::UnkStruct_020f34dc() : mUnk_924(0), mUnk_928(0) {}
+CFieldTargetObjectThrowRock::CFieldTargetObjectThrowRock() : mUnk_924(0), mUnk_928(0) {}
 
-void UnkStruct_020f34dc::func_v2(s32 a1) {
+void CFieldTargetObjectThrowRock::func_v2(s32 a1) {
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) this) + 0x78))(this, a1);
 }
 
@@ -1246,9 +1246,9 @@ void func_ov002_020f3874(struct Unkov002_020f3874 *a0, s32 a1, s32 a2, s32 a3, u
     a0->mUnk_930 = v1->mUnk_04;
 }
 
-UnkStruct_020f34dc::~UnkStruct_020f34dc() {}
+CFieldTargetObjectThrowRock::~CFieldTargetObjectThrowRock() {}
 
-UnkStruct_020f3918::UnkStruct_020f3918() : mUnk_924(0) {}
+CFieldTargetObjectMagmaFloor::CFieldTargetObjectMagmaFloor() : mUnk_924(0) {}
 
 struct Unkov002_020f3958B {
     /* 00 */ u8 pad_00[0x78];
@@ -1367,7 +1367,7 @@ void func_ov002_020f3b04(struct Unkov002_020f3b04 *a0, s32 a1, s32 a2, s32 a3, u
     a0->mUnk_874 = a0->mUnk_874 | 2;
 }
 
-UnkStruct_020f3918::~UnkStruct_020f3918() {}
+CFieldTargetObjectMagmaFloor::~CFieldTargetObjectMagmaFloor() {}
 
 UnkStruct_020f3c08::UnkStruct_020f3c08() {}
 

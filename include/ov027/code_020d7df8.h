@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_020dae58;
+class CRangerNetScene;
 class UnkStruct_ov027_020d801c;
 struct Unkov027_020d7df8;
 struct Unkov027_020d8940Y;
@@ -24,7 +24,7 @@ extern s32 data_ov027_020eacc4;
 
 struct Unkov027_020d7df8 *func_ov027_020d7df8(struct Unkov027_020d7df8 *a0);
 void func_ov027_020d7f98(s32 a0);
-UnkStruct_ov027_020d801c *func_ov027_020d801c(UnkStruct_ov027_020d801c *a0, UnkStruct_020dae58 *a1, void *a2);
+UnkStruct_ov027_020d801c *func_ov027_020d801c(UnkStruct_ov027_020d801c *a0, CRangerNetScene *a1, void *a2);
 UnkStruct_ov027_020d801c *func_ov027_020d8068(UnkStruct_ov027_020d801c *a0);
 void func_ov027_020d8090(UnkStruct_ov027_020d801c *a0);
 void func_ov027_020d86c0(void);

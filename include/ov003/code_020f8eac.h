@@ -21,7 +21,7 @@ struct Unkov003_020f8eacT;
 struct Unkov003_020f953cX;
 struct Unkov003_020f953cY;
 
-class UnkStruct_020f9344 : public UnkStruct_0211c1f8, public UnkStruct_02012764, public UnkStruct_020a29a4 {
+class UnkStruct_020f9344 : public CCaptureState, public CActorManage, public CDrawable {
 public:
     UnkStruct_020f9344();
     virtual void func_v0(UnkStruct_ov003_0211aa30 *a1);
@@ -33,7 +33,7 @@ public:
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual ~UnkStruct_020f9344();
 
-    /* 28 */ UnkStruct_0200e470 mUnk_28;
+    /* 28 */ CActorDataManage mUnk_28;
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;

@@ -965,9 +965,9 @@ struct Unkov003_02109db8 {
     /* 33c */ struct Unkov003_0210bee0 mUnk_33c;
 };
 
-UnkStruct_0210b3e8::UnkStruct_0210b3e8() : mUnk_258(0), mUnk_25c(0x1000) {}
+CSkyShadow::CSkyShadow() : mUnk_258(0), mUnk_25c(0x1000) {}
 
-UnkStruct_0210b3e8::~UnkStruct_0210b3e8() {}
+CSkyShadow::~CSkyShadow() {}
 
 struct Unkov003_0210b448Z {
     /* 00 */ s32 pad_00[5];

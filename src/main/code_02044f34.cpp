@@ -33,14 +33,14 @@
 #include "ov026/code_020dbe04.h"
 #include "main/code_02046510.h"
 
-UnkStruct_02044f34::UnkStruct_02044f34() {
+CCommuScene::CCommuScene() {
     mUnk_330 = -1;
     data_020b99f4.mUnk_08 = 0;
     mUnk_33c = 0;
     mUnk_340 = 0;
     mUnk_10 = 0;
     data_020b99f4.mUnk_00 = 0;
-    data_020b99f4.mUnk_00 = (struct Unk02046a30 *) new UnkStruct_0204bf6c();
+    data_020b99f4.mUnk_00 = (struct Unk02046a30 *) new CCommuFieldUpper();
     mUnk_898 = 0;
 }
 
@@ -49,9 +49,9 @@ u8 data_020a4e9c[16] = "CommuScene.cpp";
 u8 data_020a4eac[16] = "sysmode = %d\n";
 u8 data_020bcf5c[28];
 
-UnkStruct_02044f34::~UnkStruct_02044f34() {
+CCommuScene::~CCommuScene() {
     if (data_020b99f4.mUnk_00) {
-        delete (UnkStruct_0204bf6c *) data_020b99f4.mUnk_00;
+        delete (CCommuFieldUpper *) data_020b99f4.mUnk_00;
         data_020b99f4.mUnk_00 = 0;
     }
 }
@@ -66,7 +66,7 @@ struct Unk020451a8Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void UnkStruct_02044f34::func_v9() {
+void CCommuScene::func_v9() {
     u8 sp1c[32];
     struct Unk020451a8Z sp0;
 
@@ -156,7 +156,7 @@ struct Unk0204537cT {
 extern u8 data_020a4e38[];
 extern u8 data_020a4e9c[];
 
-void UnkStruct_02044f34::func_v10() {
+void CCommuScene::func_v10() {
     struct Unk0204537cZ *a0 = (struct Unk0204537cZ *) this;
     struct Unk0204537cY *v1;
     s32 v2;
@@ -218,7 +218,7 @@ struct Unk02046a30B {
 
 struct Unk020b9a00 data_020b9a00;
 
-void UnkStruct_02044f34::func_v12() {
+void CCommuScene::func_v12() {
     struct Unk02046a30_4 *v1;
 
     func_02001e44((s32) ((u8 *) &data_020aa2c4), (s32) func_0200de38);
@@ -398,7 +398,7 @@ struct Unk02045518 {
 
 extern struct Unk020b87b0_2 data_020b87b0[];
 
-s32 UnkStruct_02044f34::func_v2() {
+s32 CCommuScene::func_v2() {
     struct Unk02045bb4 *a0 = (struct Unk02045bb4 *) this;
     struct Unk020b99f8_11 *v1;
     struct Unk020b99f8_11 *v2;
@@ -682,7 +682,7 @@ struct Unk02045954 {
     /* 88c */ s32 mUnk_88c;
 };
 
-void UnkStruct_02044f34::func_v3() {
+void CCommuScene::func_v3() {
     struct Unk02045954 *a0 = (struct Unk02045954 *) this;
     if (a0->mUnk_88c != 0) {
         return;
@@ -700,7 +700,7 @@ struct Unk0204597c {
     /* 88c */ s32 mUnk_88c;
 };
 
-void UnkStruct_02044f34::func_v4() {
+void CCommuScene::func_v4() {
     struct Unk0204597c *a0 = (struct Unk0204597c *) this;
     if (a0->mUnk_88c != 0) {
         return;
@@ -721,7 +721,7 @@ struct Unk020459b0 {
     /* 88c */ s32 mUnk_88c;
 };
 
-void UnkStruct_02044f34::func_v6() {
+void CCommuScene::func_v6() {
     struct Unk020459b0 *a0 = (struct Unk020459b0 *) this;
     if (a0->mUnk_88c != 0) {
         return;

@@ -33,13 +33,13 @@
 u8 data_ov020_020d2b4c[16] = "InitGraphics";
 u8 data_ov020_020d2bb0[20] = "NameEntryScene.cpp";
 
-UnkStruct_ov020_020d00c0::UnkStruct_ov020_020d00c0() {
+CNameEntryScene::CNameEntryScene() {
     data_020b617c.func_02021d7c();
     data_020b617c.func_02021968(0x31);
     data_020b617c.func_02021b1c(0x30, 0x1e);
 }
 
-UnkStruct_ov020_020d00c0::~UnkStruct_ov020_020d00c0() {}
+CNameEntryScene::~CNameEntryScene() {}
 
 void func_ov020_020d0144(void) {
     struct Unk02009e34 b32;
@@ -139,7 +139,7 @@ void func_ov020_020d0144(void) {
     func_02009e60((u8 *) &b32);
 }
 
-void UnkStruct_ov020_020d00c0::func_ov020_020d04e4() {
+void CNameEntryScene::func_ov020_020d04e4() {
     struct Unkov020_020d04e4 a = data_ov020_020d276c;
 
     struct Unk02009064 *b = &data_020aa770;
@@ -206,7 +206,7 @@ void UnkStruct_ov020_020d00c0::func_ov020_020d04e4() {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-void func_ov020_020d0a8c(UnkStruct_ov020_020d00c0 *a0) {
+void func_ov020_020d0a8c(CNameEntryScene *a0) {
     func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_14);
     func_02009094(&data_020aa770);
 }

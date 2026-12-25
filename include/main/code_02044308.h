@@ -20,10 +20,10 @@ struct Unk0204856c {
     /* 24c */ s32 mUnk_24c;
 };
 
-class UnkStruct_02044be0 {
+class CCommuMenu {
 public:
-    UnkStruct_02044be0();
-    virtual ~UnkStruct_02044be0();
+    CCommuMenu();
+    virtual ~CCommuMenu();
     virtual s32 func_v2();
 
     /* 004 */ s32 mUnk_04;

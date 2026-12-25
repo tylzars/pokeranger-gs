@@ -954,7 +954,7 @@ UnkStruct_02111cf8::UnkStruct_02111cf8() {
 }
 
 s32 UnkStruct_02111cf8::func_v8() {
-    return (s32) new UnkStruct_021122e0;
+    return (s32) new CSkyShotObject;
 }
 
 struct Unkov003_02111d68Z {
@@ -1018,7 +1018,7 @@ s32 func_ov003_02111d68(struct Unkov003_02111d68Z *a0) {
 }
 
 void UnkStruct_02111cf8::func_v6(s32 a1) {
-    UnkStruct_02012764::func_v6(a1);
+    CActorManage::func_v6(a1);
 }
 
 struct Unkov003_02111e08 {

@@ -3,23 +3,23 @@
 #include "types.h"
 
 struct Unk01ff8050B;
-class UnkStruct_020d0324;
-class UnkStruct_020d099c;
-class UnkStruct_ov026_020d0448;
+class CSingleDigitCounter;
+class CQuadrupleDigitCounter;
+class CDoubleDigitCounter;
 struct Unkov026_020d036c;
 struct Unkov026_020d036cZ;
 struct Unkov026_020d0390Z;
 struct Unkov026_020d0498Z;
-class UnkStruct_ov026_020d0448;
+class CDoubleDigitCounter;
 struct Unkov026_020d0840;
 struct Unkov026_020d0840Z;
 struct Unkov026_020d0b08Z;
 struct Unkov026_020d0c74Z;
 
-class UnkStruct_020d0324 {
+class CSingleDigitCounter {
 public:
-    UnkStruct_020d0324();
-    virtual ~UnkStruct_020d0324();
+    CSingleDigitCounter();
+    virtual ~CSingleDigitCounter();
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -30,47 +30,47 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
-class UnkStruct_ov026_020d0448 {
+class CDoubleDigitCounter {
 public:
     void func_ov026_020d070c(s32 a1);
-    UnkStruct_ov026_020d0448();
-    virtual ~UnkStruct_ov026_020d0448();
+    CDoubleDigitCounter();
+    virtual ~CDoubleDigitCounter();
     void func_ov026_020d065c(s32 a1, s32 a2);
 
-    /* 04 */ UnkStruct_020d0324 *mUnk_04;
-    /* 08 */ UnkStruct_020d0324 *mUnk_08;
+    /* 04 */ CSingleDigitCounter *mUnk_04;
+    /* 08 */ CSingleDigitCounter *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
 };
 
-class UnkStruct_020d0754 {
+class CTripleDigitCounter {
 public:
-    UnkStruct_020d0754();
-    virtual ~UnkStruct_020d0754();
+    CTripleDigitCounter();
+    virtual ~CTripleDigitCounter();
 
-    /* 04 */ UnkStruct_020d0324 *mUnk_04;
-    /* 08 */ UnkStruct_ov026_020d0448 *mUnk_08;
+    /* 04 */ CSingleDigitCounter *mUnk_04;
+    /* 08 */ CDoubleDigitCounter *mUnk_08;
 };
 
-class UnkStruct_020d0c98 {
+class CQuintupleDigitCounter {
 public:
-    UnkStruct_020d0c98();
-    virtual ~UnkStruct_020d0c98();
+    CQuintupleDigitCounter();
+    virtual ~CQuintupleDigitCounter();
 
-    /* 04 */ UnkStruct_020d0754 *mUnk_04;
-    /* 08 */ UnkStruct_ov026_020d0448 *mUnk_08;
+    /* 04 */ CTripleDigitCounter *mUnk_04;
+    /* 08 */ CDoubleDigitCounter *mUnk_08;
 };
 
-class UnkStruct_020d099c {
+class CQuadrupleDigitCounter {
 public:
     void func_ov026_020d0c50(s32 a1);
-    UnkStruct_020d099c();
-    virtual ~UnkStruct_020d099c();
+    CQuadrupleDigitCounter();
+    virtual ~CQuadrupleDigitCounter();
     void func_ov026_020d0ba0(s32 a1, s32 a2);
 
-    /* 4 */ UnkStruct_ov026_020d0448 *mUnk_04;
-    /* 8 */ UnkStruct_ov026_020d0448 *mUnk_08;
+    /* 4 */ CDoubleDigitCounter *mUnk_04;
+    /* 8 */ CDoubleDigitCounter *mUnk_08;
 };
 
 struct Unkov026_020d036cZ {

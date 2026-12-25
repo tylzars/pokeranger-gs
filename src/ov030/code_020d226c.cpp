@@ -400,10 +400,10 @@ s32 func_ov030_020d2b4c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, 
 
 UnkStruct_ov030_020d0a8c::~UnkStruct_ov030_020d0a8c() {}
 
-UnkStruct_020d2c44::UnkStruct_020d2c44() {}
+CSignMemoInputState::CSignMemoInputState() {}
 
 // non-matching: pool, order: 8 words differ (first +0x168)
-void UnkStruct_020d2c44::func_v0(struct Unkov030_020d05e0 *a1) {
+void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
     UnkStruct_0201fa34 *v1;
 
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208;

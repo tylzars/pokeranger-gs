@@ -13,7 +13,7 @@ typedef s32 (*FN)(...);
 extern u8 data_020a29a4[];
 s32 func_0205b578(...);
 
-void UnkStruct_0205a4dc::func_02058300(s32 a, struct UnkStruct_020dad98 *b, s32 c) {
+void CPlayerGauge::func_02058300(s32 a, struct UnkStruct_020dad98 *b, s32 c) {
     mUnk_1604 = a;
     mUnk_04 = b;
     mUnk_1638 = 1;
@@ -41,15 +41,15 @@ void UnkStruct_0205a4dc::func_02058300(s32 a, struct UnkStruct_020dad98 *b, s32 
     mUnk_2228 = 0;
     mUnk_1648 = 0;
     if (c != 0) {
-        mUnk_2218 = (UnkStruct_020596a0B *) new UnkStruct_0205b578;
-        mUnk_221c = new UnkStruct_020103f4;
+        mUnk_2218 = (UnkStruct_020596a0B *) new CPlayerMapLocation;
+        mUnk_221c = new CActor;
     }
     for (s32 i = 0; i < 10; i++) {
         mUnk_14[i].func_v9(mUnk_1668.mUnk_00 + 0x100000, mUnk_1668.mUnk_04 + 0xc0000 + mUnk_1658.mUnk_04);
     }
 }
 
-void UnkStruct_0205a4dc::func_02058584() {
+void CPlayerGauge::func_02058584() {
     for (s32 i = 0; i < 3; i++) {
         mUnk_08[i] = 0;
     }
@@ -81,7 +81,7 @@ void UnkStruct_0205a4dc::func_02058584() {
 void func_020586c8(struct Unk020586c8Z *a0) {
     s32 v1;
 
-    func_02058740((struct UnkStruct_0205a4dc *) a0);
+    func_02058740((struct CPlayerGauge *) a0);
     v1 = a0->mUnk_1604;
     switch (v1) {
         case 0:
@@ -100,7 +100,7 @@ void func_020586c8(struct Unk020586c8Z *a0) {
     func_02058ddc((struct Unk02058ddc *) a0);
 }
 
-void func_02058740(struct UnkStruct_0205a4dc *a0) {
+void func_02058740(struct CPlayerGauge *a0) {
     func_0200e9cc(a0->mUnk_04, 0x18f4, 0xffff, 0x45, 0, 0, 0, 0, 0, 0);
     func_0200e9cc(a0->mUnk_04, 0x18f5, -1, 0x45, 0, 0, 0, 0, 0, 0);
     func_0200e9cc(a0->mUnk_04, 0x18f8, -1, 0x45, 0, 0, 0, 0, 0, 0);
@@ -127,7 +127,7 @@ void func_020589a4(struct Unk020589a4Z *a0) {
     func_0200e9cc(a0->mUnk_04, 0x18ee, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
-void UnkStruct_0205a4dc::func_v0(s32 a) {
+void CPlayerGauge::func_v0(s32 a) {
     if (mUnk_1620 != 2 && !func_02058ddc((struct Unk02058ddc *) this)) {
         return;
     }

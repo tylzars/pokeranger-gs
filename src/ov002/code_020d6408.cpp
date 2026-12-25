@@ -46,15 +46,15 @@ static inline struct Unk020d6408I *func_ov002_020d6408_inline4(struct Unk020d640
     return func_ov002_020d6408_inline3(a, b) ? &a->mUnk_08[b] : NULL;
 }
 
-static inline s32 func_ov002_020d6408_inline5(struct UnkStruct_0201461c *a) {
+static inline s32 func_ov002_020d6408_inline5(struct CLargeBmpMapBase *a) {
     return a->mUnk_3c != NULL ? a->mUnk_3c->mUnk_00 : 0;
 }
 
-static inline s32 func_ov002_020d6408_inline6(struct UnkStruct_0201461c *a) {
+static inline s32 func_ov002_020d6408_inline6(struct CLargeBmpMapBase *a) {
     return a->mUnk_3c != NULL ? a->mUnk_3c->mUnk_02 : 0;
 }
 
-static inline struct Unk020d6408K func_ov002_020d6408_inline8(struct UnkStruct_0201461c *a) {
+static inline struct Unk020d6408K func_ov002_020d6408_inline8(struct CLargeBmpMapBase *a) {
     struct Unk020d6408K b;
     s32 *c = (s32 *) &b;
 
@@ -85,28 +85,28 @@ static inline void func_ov002_020d6408_inline10(struct UnkStruct_020f8854 **a) {
     }
 }
 
-static inline void func_ov002_020d6408_inline11(UnkStruct_020f63c8 *a, s32 b) {
+static inline void func_ov002_020d6408_inline11(CFieldActor *a, s32 b) {
     a->mUnk_7c4 = b;
     a->mUnk_7c8 = b;
 }
 
-static inline struct UnkStruct_020ed510B *func_ov002_020d6408_inline13(UnkStruct_020d3fe4 *a) {
+static inline struct UnkStruct_020ed510B *func_ov002_020d6408_inline13(CFieldContext *a) {
     return a->mUnk_1f3c;
 }
 
-static inline struct UnkStruct_02012934 *func_ov002_020d6408_inline14(UnkStruct_020d3fe4 *a) {
+static inline struct UnkStruct_02012934 *func_ov002_020d6408_inline14(CFieldContext *a) {
     return a->mUnk_1f38;
 }
 
-static inline struct UnkStruct_02012934 *func_ov002_020d6408_inline15(UnkStruct_020d3fe4 *a) {
+static inline struct UnkStruct_02012934 *func_ov002_020d6408_inline15(CFieldContext *a) {
     return a->mUnk_1f44;
 }
 
-void UnkStruct_020d3fe4::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
+void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
     struct Unk020031ac v;
     struct Unk02010668 *m;
     UnkStruct_02002190 *n;
-    struct UnkStruct_0200e470 *h;
+    struct CActorDataManage *h;
     s32 k;
     s32 x1;
     s32 y1;
@@ -294,7 +294,7 @@ void UnkStruct_020d3fe4::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 
             for (s32 i = 0; i < l->mUnk_04; i++) {
                 struct Unk020d6408H *e = func_ov002_020d6408_inline2(l, i);
                 Unk0205f25c *d = data_020bd37c.func_0205f25c(e->mUnk_06);
-                UnkStruct_020fb120 *p = (UnkStruct_020fb120 *) (struct Unk01ff8050B **) func_02012934(
+                CFieldWildPokemon *p = (CFieldWildPokemon *) (struct Unk01ff8050B **) func_02012934(
                     (struct Unk02012934B *) o, (struct Unk02012934_2 *) func_v34(), 1);
                 struct Unk02010668 *r;
                 s32 g;
@@ -544,7 +544,7 @@ void UnkStruct_020d3fe4::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 
             for (s32 i = 0; i < l->mUnk_04; i++) {
                 struct Unk020d6408H *e = func_ov002_020d6408_inline2(l, i);
                 struct Unk02010668 *r;
-                UnkStruct_02105db8 *p;
+                CFieldNpc *p;
                 s32 x = 0x4cc;
                 s32 y = 0;
 
@@ -557,7 +557,7 @@ void UnkStruct_020d3fe4::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 
                     x = (d->mUnk_4e << 12) / 64;
                     y = d->mUnk_53 << 12;
                 }
-                p = (UnkStruct_02105db8 *) (struct Unk01ff8050B **) func_02012934((struct Unk02012934B *) o, NULL, 1);
+                p = (CFieldNpc *) (struct Unk01ff8050B **) func_02012934((struct Unk02012934B *) o, NULL, 1);
                 p->func_v8(e->mUnk_00 << 12, e->mUnk_02 << 12, y);
                 func_02010668(p, r, 0);
                 p->func_v6();

@@ -341,7 +341,7 @@ void func_ov003_020e43ec(struct Unkov003_020e43ecV *a0) {
             } else {
                 a0->mUnk_44b9 = 2;
                 a0->mUnk_44ba = 0;
-                ((UnkStruct_020103f4 *) &a0->mUnk_3590)->func_v5(1, 1);
+                ((CActor *) &a0->mUnk_3590)->func_v5(1, 1);
                 a0->mUnk_36cc = 0x1f;
             }
             break;
@@ -371,17 +371,17 @@ void func_ov003_020e43ec(struct Unkov003_020e43ecV *a0) {
             break;
     }
     if (a0->mUnk_44b9 == 2) {
-        ((UnkStruct_020103f4 *) &a0->mUnk_3590)->func_v9(a0->mUnk_134 << 0xc, a0->mUnk_138 - 0x18 << 0xc);
-        ((UnkStruct_020103f4 *) &a0->mUnk_3590)->func_v3();
+        ((CActor *) &a0->mUnk_3590)->func_v9(a0->mUnk_134 << 0xc, a0->mUnk_138 - 0x18 << 0xc);
+        ((CActor *) &a0->mUnk_3590)->func_v3();
     }
     if (a0->mUnk_44b9 == 0) {
         return;
     }
     v13 = &a0->mUnk_3764;
-    ((UnkStruct_020103f4 *) v13)->func_v9(a0->mUnk_134 << 0xc, a0->mUnk_138 - 0x18 << 0xc);
+    ((CActor *) v13)->func_v9(a0->mUnk_134 << 0xc, a0->mUnk_138 - 0x18 << 0xc);
     v14 = &a0->mUnk_3764;
-    ((UnkStruct_020103f4 *) v14)->func_v3();
-    ((UnkStruct_020103f4 *) &a0->mUnk_3eb4)->func_v3();
+    ((CActor *) v14)->func_v3();
+    ((CActor *) &a0->mUnk_3eb4)->func_v3();
 }
 
 Unkov003_020e45d8::Unkov003_020e45d8() {

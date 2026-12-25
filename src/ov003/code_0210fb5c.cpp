@@ -528,7 +528,7 @@ void func_ov003_0210fd6c(UnkStruct_0210fc5c *a0, s32 a1) {
     func_ov003_02110ad4((struct Unkov003_02110ad4Z *) a0);
     func_ov003_02110d1c((struct Unkov003_0210a16c *) a0);
     func_ov003_0210a6ac((struct Unkov003_0210a16c_2 *) a0, 0, 0);
-    a0->UnkStruct_02109db8::func_v2(a1);
+    a0->CSkyActor::func_v2(a1);
     if (a0->mUnk_1e8 & 1) {
         func_ov003_0210a704((struct Unkov003_0210a704 *) a0);
         a0->func_02053858_inline4(*(s32 *) ((u8 *) a0 + 0x230), *(s32 *) ((u8 *) a0 + 0x230));

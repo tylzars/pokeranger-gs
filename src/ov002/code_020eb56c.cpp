@@ -280,7 +280,7 @@ s32 func_ov002_020eb56c(void *a0, struct Unkov002_020e98a4_20 *a1) {
     return v22;
 }
 
-void UnkStruct_020eb9ec::func_ov002_020eb798(void *a1) {
+void CFieldPartyNpc::func_ov002_020eb798(void *a1) {
     s32 v1;
     struct Unk02012e2cZ *v2;
     s32 v3;
@@ -533,7 +533,7 @@ struct Unkov002_021260e0_13 *func_ov002_020eb80c(struct Unk020c15a8_13 *a0, s32 
         if (a1 == 0) {
             ((UnkVirtuals *) v3)->func_v6();
             if (!v3->mUnk_a0c) {
-                ((UnkStruct_020eb9ec *) a0)->func_ov002_020eb798((void *) v3);
+                ((CFieldPartyNpc *) a0)->func_ov002_020eb798((void *) v3);
             }
             v4 = v3->mUnk_a0c;
             if (v4) {
@@ -666,7 +666,7 @@ struct Unkov002_020eba48_108 {
     /* 04 */ s32 mUnk_04;
 };
 
-UnkStruct_020eb9ec::UnkStruct_020eb9ec() {
+CFieldPartyNpc::CFieldPartyNpc() {
     mUnk_a04 = 0;
     mUnk_a0c = 0;
     mUnk_a10 = 0;
@@ -678,7 +678,7 @@ UnkStruct_020eb9ec::UnkStruct_020eb9ec() {
 }
 
 // non-matching: size, frame: 4 bytes larger (0x348 vs 0x344); 36 words differ (first +0xdc)
-void UnkStruct_020eb9ec::func_v2(s32 a1) {
+void CFieldPartyNpc::func_v2(s32 a1) {
     struct Unkov002_020eba48Y *a0 = (struct Unkov002_020eba48Y *) this;
     struct Unkov002_020eba48W *v1;
     s32 v2;
@@ -778,14 +778,14 @@ void UnkStruct_020eb9ec::func_v2(s32 a1) {
     if (v2 != 0) {
         ((UnkVirtuals *) a0)->func_v5(1, 0);
     }
-    ((UnkStruct_020f63c8 *) a0)->UnkStruct_020f63c8::func_v2(a1);
+    ((CFieldActor *) a0)->CFieldActor::func_v2(a1);
     if ((*(struct Unkov002_020eba48W **) &data_ov002_021260e0)->mUnk_1f14 != 1) {
         return;
     }
     ((s32(*)(...))::func_ov002_020ec880)(&data_ov002_021298b0, a0->mUnk_808, 1);
 }
 
-void UnkStruct_02105db8::func_v7() {
+void CFieldNpc::func_v7() {
     s32 v1;
     struct Unk01ff8050B **v2;
 
@@ -801,7 +801,7 @@ void UnkStruct_02105db8::func_v7() {
     } while (v1 < 4);
 }
 
-s32 UnkStruct_020eb9ec::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 CFieldPartyNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (mUnk_a1c == 1) {
         return 1;
     }
@@ -817,23 +817,23 @@ s32 UnkStruct_020eb9ec::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-void UnkStruct_020f63c8::func_ov002_020ebef0(char *a1) {
+void CFieldActor::func_ov002_020ebef0(char *a1) {
     func_0208cfc4((char *) this + 0x8e4, a1, 0x20);
 }
 
-void UnkStruct_020eb9ec::func_v4() {
-    UnkStruct_02105db8::func_v4();
+void CFieldPartyNpc::func_v4() {
+    CFieldNpc::func_v4();
     mUnk_a1c = 0;
     mUnk_a20 = 0;
 }
 
-void UnkStruct_0212404c::func_v0(UnkStruct_020f63c8 *a1, s32 a2) {}
+void IFieldCollisionListener::func_v0(CFieldActor *a1, s32 a2) {}
 
-s32 UnkStruct_020f63c8::func_v25() {
+s32 CFieldActor::func_v25() {
     return (*(s8 *) ((u8 *) this + 0x7b8));
 }
 
-void UnkStruct_020f63c8::func_v23() {}
+void CFieldActor::func_v23() {}
 
 struct Unk02011568 {
     /* 00 */ u8 pad_00[0x38];
@@ -858,6 +858,6 @@ void func_ov002_020ebf38(struct Unkov002_020ebf38 *a0, s32 a1) {
     ((UnkVirtuals *) a0)->func_v17(a1);
 }
 
-s32 UnkStruct_020f63c8::func_v18() {
+s32 CFieldActor::func_v18() {
     return mUnk_7da;
 }

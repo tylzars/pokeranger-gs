@@ -27,19 +27,19 @@
 #include "ov027/code_020d68c0.h"
 #include "main/code_02016d6c.h"
 
-s32 UnkStruct_020dae58::func_ov027_020de078() {
+s32 CRangerNetScene::func_ov027_020de078() {
     return mUnk_2418;
 }
 
-void UnkStruct_020dae58::func_ov027_020de084(s32 a1) {
+void CRangerNetScene::func_ov027_020de084(s32 a1) {
     func_ov027_020e29a4(mUnk_23e8, a1);
 }
 
-void UnkStruct_020dae58::func_ov027_020de098() {
+void CRangerNetScene::func_ov027_020de098() {
     func_ov027_020e29e0((s32 *) mUnk_23e8);
 }
 
-void UnkStruct_020dae58::func_ov027_020de0ac() {
+void CRangerNetScene::func_ov027_020de0ac() {
     s32 v1;
     void *v2;
 
@@ -56,28 +56,28 @@ void UnkStruct_020dae58::func_ov027_020de0ac() {
     func_0205ee54((struct Unk0205ebd4 *) v2, v1, 1);
 }
 
-s32 UnkStruct_020dae58::func_ov027_020de128() {
+s32 CRangerNetScene::func_ov027_020de128() {
     return func_02005188((struct Unk02004304 *) mUnk_23c4);
 }
 
-void UnkStruct_020dae58::func_ov027_020de13c() {
+void CRangerNetScene::func_ov027_020de13c() {
     func_020056e4((struct Unk02004304 *) mUnk_23c4);
 }
 
-void UnkStruct_020dae58::func_ov027_020de150(s32 a1) {
+void CRangerNetScene::func_ov027_020de150(s32 a1) {
     func_020624f8((struct Unk020624bcZ *) this, a1);
 }
 
-void UnkStruct_020dae58::func_ov027_020de15c(s32 a1) {
+void CRangerNetScene::func_ov027_020de15c(s32 a1) {
     func_0206250c((struct Unk0206250cZ *) this, a1);
 }
 
-void UnkStruct_020dae58::func_v15() {
+void CRangerNetScene::func_v15() {
     GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(0);
 }
 
-void UnkStruct_020dae58::func_v16() {
+void CRangerNetScene::func_v16() {
     func_02009dd0((s32 *) (&data_020aa7a0), 1);
     func_02009de4((s32 *) (&data_020aa7a0), 0x60);
     GX_SetBankForBG(2);
@@ -89,12 +89,12 @@ void UnkStruct_020dae58::func_v16() {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
 }
 
-void UnkStruct_020dae58::func_v21() {
+void CRangerNetScene::func_v21() {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
 }
 
-void UnkStruct_020dae58::func_v22() {
+void CRangerNetScene::func_v22() {
     func_02062474((struct Unk02062474Z *) this, 0x33, 0x32);
     func_020624e4(0x113);
     func_020624e4(0x114);
@@ -112,7 +112,7 @@ void UnkStruct_020dae58::func_v22() {
     func_0200910c(mUnk_2398, 0x01000041);
     mUnk_10.func_02018354(1, 0x138b, 0x300, 0x2000, 0, 1, 0);
     mUnk_10.func_02018354(0, 0x138a, 0x36e0, 0x800, 0, 1, 1);
-    func_ov027_020deae8((UnkStruct_02061d18 *) this);
+    func_ov027_020deae8((CMultiPlayMenuScene *) this);
     func_ov027_020dec10(this);
     for (s32 v1 = 0; v1 < 4; v1++) {
         mUnk_10.func_02016dfc(0, v1, 3);

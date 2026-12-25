@@ -30,7 +30,7 @@ static inline struct Unkov003_020d6144Y *func_ov003_020d6144_inline() {
     return NULL;
 }
 
-s32 UnkStruct_ov003_020d5eb8::func_v5() {
+s32 CCaptureUpperNormalScreen::func_v5() {
     struct Unkov003_020d6144Z *a = (struct Unkov003_020d6144Z *) this;
 
     switch (a->mUnk_24a8) {
@@ -40,7 +40,7 @@ s32 UnkStruct_ov003_020d5eb8::func_v5() {
                 mUnk_2530 = data_ov003_0211e224.mUnk_00;
                 mUnk_2534 = data_ov003_0211e22c;
                 mUnk_2538 = func_ov003_020d6144_inline();
-                func_ov003_020d6958((UnkStruct_ov003_020d5eb8 *) this);
+                func_ov003_020d6958((CCaptureUpperNormalScreen *) this);
                 func_0200a894((struct Unk0200a910 *) &a->mUnk_2390);
                 a->mUnk_2390 = 7;
                 ((struct Unk0200a910 *) &a->mUnk_2390)->func_0200a8b8(a->mUnk_2394, 0x1ab4, 0);

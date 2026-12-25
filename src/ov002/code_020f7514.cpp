@@ -389,9 +389,9 @@ void func_ov002_020f7514(struct Unk0201071c_2 *a0) {
         v7 = 1;
         v8 = (struct Unk020400b0_3 *) func_0203fdd8((struct Unk0203f8f4Z *) &v1->mUnk_2fc.mUnk_1c78, 8);
         if (v8) {
-            v9 = func_02040d1c(
-                (UnkStruct_02040e30 *) v8,
-                func_02040df8((UnkStruct_02040e30 *) v8, (struct Unk02040860 *) ((UnkVirtuals *) a0)->func_v11()));
+            v9 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v8,
+                               func_02040df8((CMapPlacementDataLayerFloorAttribute *) v8,
+                                             (struct Unk02040860 *) ((UnkVirtuals *) a0)->func_v11()));
             if (v9 == 0xe || v9 == 0x1f) {
                 v7 = 0;
             }
@@ -432,7 +432,7 @@ void func_ov002_020f7514(struct Unk0201071c_2 *a0) {
     } while (v19 < 4);
 }
 
-void func_ov002_020f7724(UnkStruct_020f63c8 *a0, s32 a1, s32 a2) {
+void func_ov002_020f7724(CFieldActor *a0, s32 a1, s32 a2) {
     a0->mUnk_7dc = a0->mUnk_7dc | 1;
     a0->mUnk_7b6 = a1;
     a0->mUnk_7b8 = a2;
@@ -451,7 +451,7 @@ void func_ov002_020f7764(struct Unkov002_020f7764Z *a0, s32 a1, s32 a2) {
     a0->mUnk_7d8 = a2;
 }
 
-void func_ov002_020f7794(UnkStruct_020f63c8 *a0, s32 a1, s32 a2) {
+void func_ov002_020f7794(CFieldActor *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
@@ -607,7 +607,7 @@ void func_ov002_020f79e4(struct Unkov002_020f79e4Z *a0, s32 a1, s32 a2) {
     a0->mUnk_13c = a1;
 }
 
-s32 UnkStruct_020f63c8::func_v24() {
+s32 CFieldActor::func_v24() {
     return mUnk_0c == 2;
 }
 
@@ -725,12 +725,12 @@ void func_ov002_020f7a40(struct Unkov002_020f7a40Y *a0, s32 a1, s32 a2) {
     v5 = a0->mUnk_7b6;
     v6 = -1;
     if (v4 == 0) {
-        v7 = (struct Unkov002_020f7a40V *) ((UnkStruct_0203f3b8 *) data_020b7954)
+        v7 = (struct Unkov002_020f7a40V *) ((CFieldMapDataManage *) data_020b7954)
                  ->func_0203f478((*(struct Unkov002_020f7a40W **) &data_ov002_021260e0)->mUnk_1f30);
         if (v3 != 0) {
-            v2 = func_02040d1c(
-                (UnkStruct_02040e30 *) v3,
-                func_02040df8((UnkStruct_02040e30 *) v3, (struct Unk02040860 *) ((UnkVirtuals *) a0)->func_v11()));
+            v2 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v3,
+                               func_02040df8((CMapPlacementDataLayerFloorAttribute *) v3,
+                                             (struct Unk02040860 *) ((UnkVirtuals *) a0)->func_v11()));
         }
         switch (v2) {
             case 0:
@@ -1060,7 +1060,7 @@ void func_ov002_020f7d84(struct Unkov002_020f7d84_2 *a0, struct Unk02010b3c_2 *a
     s32 (*v6)(...);
     struct Unkov002_020f7d84Y sp0;
 
-    func_02010b3c((UnkStruct_020103f4 *) a0, (struct Unk02010a20T *) a1);
+    func_02010b3c((CActor *) a0, (struct Unk02010a20T *) a1);
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f == 0) {
         return;
     }

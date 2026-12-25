@@ -58,7 +58,7 @@ void UnkStruct_020daedc::func_v3(s32 a1) {
         func_02001124(v4);
         mUnk_20 = 0;
     }
-    UnkStruct_02012764::func_v3(a1);
+    CActorManage::func_v3(a1);
     v5 = (u32) (a1 + 0x1f) >> 5;
     mUnk_14 = (s32 *) func_020010ec(v5, 4);
     mUnk_1c = (s32 *) func_020010ec(v5, 4);
@@ -176,7 +176,7 @@ UnkStruct_02051784 *UnkStruct_020daedc::func_v9(s32 a1) {
     s32 v5;
     s32 *v6;
 
-    v1 = UnkStruct_020522c0::func_v9(a1);
+    v1 = CActorEffectManage::func_v9(a1);
     v2 = func_02012e70((struct Unk02012e70_6 *) this, (struct Unk02051784Z *) v1);
     if (v2 >= 0) {
         v3 = mUnk_14;
@@ -281,14 +281,14 @@ void func_ov002_020db374(struct Unk02012e70_13 *a0, s32 a1, s32 a2) {
     v4[v3] = v4[v3] & ~(1 << v2);
 }
 
-UnkStruct_020db3f4::UnkStruct_020db3f4() {}
+CFieldNormalStateBase::CFieldNormalStateBase() {}
 
-void UnkStruct_020db3f4::func_v0(Unkov002_020dfaa8Y *a1) {
-    UnkStruct_020d3fe4 *v1;
+void CFieldNormalStateBase::func_v0(Unkov002_020dfaa8Y *a1) {
+    CFieldContext *v1;
     struct Unk020daeacA *v2;
     UnkStruct_020ffee4 *v3;
 
-    v1 = (UnkStruct_020d3fe4 *) a1;
+    v1 = (CFieldContext *) a1;
     if (mUnk_04) {
         v3 = v1->func_v11(-1);
         v2 = (struct Unk020daeacA *) mUnk_04;
@@ -303,7 +303,7 @@ void UnkStruct_020db3f4::func_v0(Unkov002_020dfaa8Y *a1) {
     v1->mUnk_10c = 0;
 }
 
-void UnkStruct_020db3f4::func_v5(s32 a1) {
+void CFieldNormalStateBase::func_v5(s32 a1) {
     s32 v1;
 
     v1 = (*(s32 *) ((u8 *) this + 0x4));
@@ -403,7 +403,7 @@ void func_ov002_020db4bc(struct Unkov002_020db4bcY *a0, struct Unkov002_020db4bc
     func_0205a3a4((struct Unk0205a3a4Z *) v8, 4);
 }
 
-void UnkStruct_020db3f4::func_v4(UnkStruct_020d3fe4 *a1) {
+void CFieldNormalStateBase::func_v4(CFieldContext *a1) {
     struct Unkov002_020db5b4Z *v1;
 
     if (((struct Unkov002_020db5b4Y *) a1)->mUnk_1f18 != 0x11) {
@@ -418,16 +418,16 @@ void UnkStruct_020db3f4::func_v4(UnkStruct_020d3fe4 *a1) {
     func_ov002_020da430((struct Unkov002_020da430V *) a1);
 }
 
-inline UnkStruct_02120d90::~UnkStruct_02120d90() {}
+inline CFieldTouchable::~CFieldTouchable() {}
 
-inline UnkStruct_02120d80::~UnkStruct_02120d80() {}
+inline CFieldButtonable::~CFieldButtonable() {}
 
-UnkStruct_020db624::UnkStruct_020db624() {
+CFieldNormalState::CFieldNormalState() {
     mUnk_04 = (struct Unkov002_02115a64B *) &mUnk_08;
 }
 
-void UnkStruct_020db624::func_v0(UnkStruct_020d3fe4 *a1) {
-    UnkStruct_020db3f4::func_v0(a1);
+void CFieldNormalState::func_v0(CFieldContext *a1) {
+    CFieldNormalStateBase::func_v0(a1);
     *(s32 *) ((u8 *) ((s32) a1) + 0x1f64) = 0xffefcfff;
     *(s32 *) ((u8 *) ((s32) a1) + 0x21bc) = 2;
     func_02001854((struct Unk02001854 *) ((s32) &data_020aa19c), 8);
@@ -607,7 +607,7 @@ void func_ov002_020db768(s32 a0, struct Unkov002_020da430_2 *a1) {
     if (v1 == 0 && a1->mUnk_1f18 != 0x16) {
         func_ov002_021048f4((UnkStruct_0210132c *) (a0 + 8));
     }
-    ((UnkStruct_020db3f4 *) a0)->UnkStruct_020db3f4::func_v4((UnkStruct_020d3fe4 *) a1);
+    ((CFieldNormalStateBase *) a0)->CFieldNormalStateBase::func_v4((CFieldContext *) a1);
     (*(struct Unk020b6468_10 *) &data_020b6468).mUnk_7ec = 0;
     v2 = a1->mUnk_12c;
     if (!v2) {
@@ -900,34 +900,34 @@ void func_ov002_020db7fc(s32 a0, struct Unkov002_020db7fcY *a1) {
     a1->mUnk_2344 = 0;
 }
 
-void UnkStruct_020db3f4::func_v3() {}
+void CFieldNormalStateBase::func_v3() {}
 
-u16 UnkStruct_02120df4::func_v4(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 IFieldButtonInputListener::func_v4(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 UnkStruct_02120df4::func_v3(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 IFieldButtonInputListener::func_v3(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 UnkStruct_02120df4::func_v2(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 IFieldButtonInputListener::func_v2(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 UnkStruct_02120df4::func_v1(UnkStruct_020d3fe4 *a1, u16 a2) {
+u16 IFieldButtonInputListener::func_v1(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-s32 UnkStruct_02120e2c::func_v3(UnkStruct_020d3fe4 *a1) {
+s32 IFieldTouchInputListener::func_v3(CFieldContext *a1) {
     return 0;
 }
 
-s32 UnkStruct_02120e2c::func_v2(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 IFieldTouchInputListener::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-s32 UnkStruct_02120e2c::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
+s32 IFieldTouchInputListener::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-UnkStruct_020db624::~UnkStruct_020db624() {}
+CFieldNormalState::~CFieldNormalState() {}
