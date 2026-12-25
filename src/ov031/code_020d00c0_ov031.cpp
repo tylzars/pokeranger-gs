@@ -2,6 +2,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02008470.h"
+#include "main/code_02009e6c.h"
 #include "main/code_0200b4c0.h"
 #include "main/code_0200da64.h"
 #include "main/code_0201d5ac.h"
@@ -798,20 +799,9 @@ void func_ov031_020d00c0(s32 a0) {
     }
 }
 
-struct Unkov031_020d0354Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-// non-matching: frame, sched
 void func_ov031_020d0354(void) {
     u8 sp20[32];
-    volatile struct Unkov031_020d0354Z sp4;
+    Unk02009e6c sp4;
 
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 1);
@@ -830,19 +820,13 @@ void func_ov031_020d0354(void) {
     func_020094f8(1, 1);
     func_02009e34((struct Unk02009e34 *) sp20);
     func_02009e64((struct Unk02009e34 *) sp20, 4);
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_00 = 0;
-    sp4.mUnk_10 = 0;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 0;
-    sp4.mUnk_14 = 0;
-    sp4.mUnk_18 = 0;
-    sp4.mUnk_08 = 7;
-    sp4.mUnk_04 = 2;
+    sp4.func_02009e6c_inline();
     sp4.mUnk_00 = 2;
+    sp4.mUnk_04 = 2;
+    sp4.mUnk_08 = 7;
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
+    func_02009e6c((struct Unk02009e34 *) sp20, &sp4);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
     func_02009e60(sp20);
 }

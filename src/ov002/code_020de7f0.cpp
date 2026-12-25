@@ -490,6 +490,11 @@ struct Unkov002_020dedf4B_3 {
     /* 04 */ u8 pad_04[0x10];
 };
 
+// a point, copied as one array
+struct Unkov002_020defd4Pos {
+    s32 v[2];
+};
+
 struct Unkov002_020defd4_3 {
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ struct Unkov002_020dedf4B_3 mUnk_14;
@@ -501,8 +506,7 @@ struct Unkov002_020defd4_3 {
     /* 5c */ u16 mUnk_5c;
     /* 5e */ u16 mUnk_5e;
     /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
+    /* 64 */ struct Unkov002_020defd4Pos mUnk_64;
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
@@ -510,8 +514,7 @@ struct Unkov002_020defd4_3 {
     /* 7c */ s16 mUnk_7c;
     /* 7e */ s16 mUnk_7e;
     /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
+    /* 84 */ struct Unkov002_020defd4Pos mUnk_84;
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;
@@ -519,8 +522,7 @@ struct Unkov002_020defd4_3 {
     /* 9c */ s16 mUnk_9c;
     /* 9e */ s16 mUnk_9e;
     /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
+    /* a4 */ struct Unkov002_020defd4Pos mUnk_a4;
     /* ac */ s32 mUnk_ac;
     /* b0 */ s32 mUnk_b0;
 };
@@ -861,7 +863,6 @@ void func_ov002_020dedf4(struct Unkov002_020dc6d4_3 *a) {
     a0->mUnk_570 = pos.mUnk_04;
 }
 
-// non-matching: regs, sched
 void func_ov002_020defd4(struct Unkov002_020dc6d4_3 *a0, s32 a1) {
     s32 v5;
     s32 v2;
@@ -880,7 +881,7 @@ void func_ov002_020defd4(struct Unkov002_020dc6d4_3 *a0, s32 a1) {
                 v1->mUnk_5c = v1->mUnk_7c;
                 v1->mUnk_5e = v1->mUnk_7e;
                 v1->mUnk_60 = v1->mUnk_80;
-                *(Unk020031ac *) &v1->mUnk_64 = *(Unk020031ac *) &v1->mUnk_84;
+                v1->mUnk_64 = v1->mUnk_84;
                 v4 = v1->mUnk_8c;
                 v5 = v1->mUnk_90;
             } else {
@@ -889,7 +890,7 @@ void func_ov002_020defd4(struct Unkov002_020dc6d4_3 *a0, s32 a1) {
                 v1->mUnk_5c = v1->mUnk_9c;
                 v1->mUnk_5e = v1->mUnk_9e;
                 v1->mUnk_60 = v1->mUnk_a0;
-                *(Unk020031ac *) &v1->mUnk_64 = *(Unk020031ac *) &v1->mUnk_a4;
+                v1->mUnk_64 = v1->mUnk_a4;
                 v4 = v1->mUnk_ac;
                 v5 = v1->mUnk_b0;
             }

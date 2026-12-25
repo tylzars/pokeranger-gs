@@ -767,24 +767,20 @@ struct Unkov028_020d4788 {
     /* 4b4 */ s32 mUnk_4b4;
 };
 
-#pragma opt_propagation off
-// non-matching: order
 void func_ov028_020d4788(struct Unkov028_020d4788 *a0) {
-
-    *(s32 *) ((u8 *) a0 + 0x454) = 0;
-    *(s32 *) ((u8 *) a0 + 0x464) = 0;
-    *(u16 *) ((u8 *) a0 + 0x472) = 0;
-    *(s32 *) ((u8 *) a0 + 0x480) = 0;
-    *(s32 *) ((u8 *) a0 + 0x160) = 0x1000;
-    *(s32 *) ((u8 *) a0 + 0x164) = 0x1000;
-    *(s32 *) ((u8 *) a0 + 0x13c) = 0x1f;
-    s32 angle = 0;
-    *(s32 *) ((u8 *) a0 + 0x478) = 0;
-    *(u16 *) ((u8 *) a0 + 0x16a) = angle;
-    *(s32 *) ((u8 *) a0 + 0x16c) = FX_SinCosTable_[angle >> 4 << 1];
-    *(s32 *) ((u8 *) a0 + 0x170) = FX_SinCosTable_[(*(u16 *) ((u8 *) a0 + 0x16a) >> 4 << 1) + 1];
-    *(s32 *) ((u8 *) a0 + 0x1d8) = 0;
-    *(s32 *) ((u8 *) a0 + 0x4b4) = 0;
+    a0->mUnk_454 = 0;
+    a0->mUnk_464 = 0;
+    a0->mUnk_472 = 0;
+    a0->mUnk_480 = 0;
+    a0->mUnk_160 = 0x1000;
+    a0->mUnk_164 = 0x1000;
+    a0->mUnk_13c = 0x1f;
+    a0->mUnk_478 = 0;
+    a0->mUnk_16a = 0;
+    a0->mUnk_16c = FX_SinCosTable_[a0->mUnk_16a >> 4 << 1];
+    a0->mUnk_170 = FX_SinCosTable_[(a0->mUnk_16a >> 4 << 1) + 1];
+    a0->mUnk_1d8 = 0;
+    a0->mUnk_4b4 = 0;
 }
 
 void CDemoObject::func_v2(s32 a1) {
@@ -916,6 +912,7 @@ static inline s32 func_ov028_020d4a50_inline2(Unk020031ac v) {
     return func_02003108(v.mUnk_00, v.mUnk_04);
 }
 
+#pragma opt_propagation off
 void func_ov028_020d4a50(struct Unkov028_020d4a50Y *a0) {
     Unk020031ac pos = *(Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
     Unk020031ac d;
