@@ -6,3 +6,18 @@
     .ctor       start:0x020a1b6c end:0x020a1c48 kind:rodata align:4
     .data       start:0x020a1c60 end:0x020aa0a0 kind:data align:32
     .bss        start:0x020aa0a0 end:0x020d00c0 kind:bss align:32
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/rtc.c:
+    complete
+    .text       start:0x02080fc4 end:0x02081034
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/code_0208105c.c:
+    complete
+    .text       start:0x0208105c end:0x02081158
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/code_02081170.c:
+    complete
+    .text       start:0x02081170 end:0x02081290
