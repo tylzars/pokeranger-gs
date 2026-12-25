@@ -502,7 +502,7 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
             v3 = ((CCapturePlayer *) a0)->func_v4();
             v2 = a0->mUnk_44bc;
             v2->mUnk_1638 = v3;
-            func_0205b2d0((Unk0205b2d0 *) v2->mUnk_1c44, v3, 1);
+            ((UnkStruct_0205aec4 *) v2->mUnk_1c44)->func_0205b2d0(v3, 1);
             ((CPlayerGauge *) a0->mUnk_44bc)->func_0205a2a8(((CCapturePlayer *) a0)->func_v2(), 0);
             func_0205a38c((Unk0205a38cZ *) a0->mUnk_44bc, ((CCapturePlayer *) a0)->func_v6());
             if ((s32) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) == 0) {

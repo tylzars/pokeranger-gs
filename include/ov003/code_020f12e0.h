@@ -116,7 +116,6 @@ void func_ov003_020f1720(CCapturePokemon *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020f1904(CCapturePokemon *a0, s32 a1);
 void func_ov003_020f1d14(struct Unkov003_020f0fa4Z *a0);
 s32 func_ov003_020f1d94(Unkov003_020f0fa4 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_ov003_020f1e60(struct Unkov003_020f0b38 *a0);
 
 struct Unkov003_020feb94B;
 

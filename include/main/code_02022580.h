@@ -813,10 +813,8 @@ struct Unk02022d24X {
 };
 extern UnkStruct_020287f4 data_020b6468;
 
-s32 func_02022580(s32 a0, s32 a1);
 void func_02022694(void);
 void func_020226a8(void);
-s32 func_0202272c(struct Unk0202272c *a0);
 void *func_02022754(struct Unk020bcf34 *a0, s32 a1);
 void func_020227bc(void);
 struct Unk020b6208 *func_020227d8(void);

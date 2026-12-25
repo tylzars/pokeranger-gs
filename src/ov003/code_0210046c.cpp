@@ -420,7 +420,7 @@ void CSkyContext::func_v5() {
         func_020091b0(&data_020aa770, mUnk_2254[v8]);
     }
     func_ov003_02101c50();
-    func_02063264((s32) &data_020c15a8);
+    ((CTutorialManage *) ((s32) &data_020c15a8))->func_02063264();
     func_ov003_0210bea8((s32) &data_ov003_02126308);
     (*(Unkov003_02123148 *) &data_ov003_02123148).mUnk_00 = 0;
 }

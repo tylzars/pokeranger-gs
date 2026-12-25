@@ -122,7 +122,7 @@ void func_ov027_020e53f0(struct Unkov027_020e537c *a0, CRangerNetScene *a1, s32 
     }
 }
 
-void func_ov027_020e5430(s32 a0) {
+void UnkStruct_ov027_020e537c::func_ov027_020e5430() {
     s32 v3;
     s32 v5;
     s32 v1;
@@ -130,7 +130,7 @@ void func_ov027_020e5430(s32 a0) {
     s32 v2;
     s32 ks;
 
-    v2 = (s32) a0 + 0xc;
+    v2 = (s32) (s32) this + 0xc;
     v3 = 1;
     for (v1 = 0; v1 < 4; v1++) {
         func_ov027_020e3ac0((struct Unkov027_020e3a00_4 *) v2);
@@ -142,7 +142,7 @@ void func_ov027_020e5430(s32 a0) {
     if (v3 == 0) {
         return;
     }
-    ks = (s32) a0;
+    ks = (s32) (s32) this;
     ks += 0xc;
     v4 = ks;
     v5 = 0;
@@ -192,13 +192,13 @@ void *func_ov027_020e551c(s32 a0) {
     return 0;
 }
 
-void func_ov027_020e5564(s32 a0, s32 a1) {
+void UnkStruct_ov027_020e537c::func_ov027_020e5564(s32 a1) {
     s32 v1;
     s32 v2;
     struct Unkov027_020e3becZ *v3;
 
     v1 = 0;
-    v2 = a0 + 0xc;
+    v2 = (s32) this + 0xc;
     do {
         v3 = (struct Unkov027_020e3becZ *) v2;
         if (a1 == func_ov027_020e3bec((struct Unkov027_020e3becZ *) v2)) {
@@ -239,12 +239,12 @@ s32 func_ov027_020e55e4(s32 a0) {
     if (v3 == 0) {
         v4 = func_ov027_020e57a4(a0);
         if (v4 != 0 && v4 != v1) {
-            func_ov027_020e5564(a0, func_ov027_020e3bec(v4));
+            ((UnkStruct_ov027_020e537c *) a0)->func_ov027_020e5564(func_ov027_020e3bec(v4));
         } else {
             return 0;
         }
     } else {
-        func_ov027_020e5564(a0, func_ov027_020e3bec(v3));
+        ((UnkStruct_ov027_020e537c *) a0)->func_ov027_020e5564(func_ov027_020e3bec(v3));
     }
     return 1;
 }
@@ -267,12 +267,12 @@ s32 func_ov027_020e5668(s32 a0) {
     if (v3 == 0) {
         v4 = func_ov027_020e5770(a0);
         if (v4 != 0 && v4 != v1) {
-            func_ov027_020e5564(a0, func_ov027_020e3bec(v4));
+            ((UnkStruct_ov027_020e537c *) a0)->func_ov027_020e5564(func_ov027_020e3bec(v4));
         } else {
             return 0;
         }
     } else {
-        func_ov027_020e5564(a0, func_ov027_020e3bec(v3));
+        ((UnkStruct_ov027_020e537c *) a0)->func_ov027_020e5564(func_ov027_020e3bec(v3));
     }
     return 1;
 }

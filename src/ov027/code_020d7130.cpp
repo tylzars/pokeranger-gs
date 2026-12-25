@@ -180,16 +180,16 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d750c() {
     ((UnkStruct_ov027_020d68c0 *) this)->func_ov027_020d74e8(8);
 }
 
-s32 func_ov027_020d751c(struct Unkov027_020d751c *a0) {
-    return a0->mUnk_160;
+s32 UnkStruct_ov027_020d68c0::func_ov027_020d751c() {
+    return mUnk_160;
 }
 
-s32 func_ov027_020d7524(struct Unkov027_020d7524 *a0) {
-    return a0->mUnk_164;
+s32 UnkStruct_ov027_020d68c0::func_ov027_020d7524() {
+    return mUnk_164;
 }
 
-s32 func_ov027_020d752c(struct Unkov027_020d752c *a0) {
-    return a0->mUnk_168;
+s32 UnkStruct_ov027_020d68c0::func_ov027_020d752c() {
+    return mUnk_168;
 }
 
 s32 func_ov027_020db608(...);

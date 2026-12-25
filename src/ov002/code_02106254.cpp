@@ -366,7 +366,7 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         return;
     }
     v5 = &data_020b61b0;
-    if (func_02022580((s32) v5, (s32) 1) != 0) {
+    if (((UnkStruct_020b61b0 *) ((s32) v5))->func_02022580((s32) 1) != 0) {
         return;
     }
     ((UnkStruct_020b61b0 *) ((s32) v5))->func_02022538((s32) 1, (s32) 0xa, (s32) 1);

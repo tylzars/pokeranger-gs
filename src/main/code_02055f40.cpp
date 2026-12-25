@@ -269,7 +269,7 @@ void func_0205646c(struct Unk0205646c_4 *a0, s32 a1) {
     UnkStruct_02053858 *v1;
     UnkStruct_02053858 *v2;
 
-    func_02053fac((struct Unk02053facW_2 *) a0);
+    ((CPokemonSkill *) a0)->func_02053fac();
     v1 = a0->mUnk_18c > 0 ? a0->mUnk_198 : 0;
     if (!v1) {
         return;
@@ -314,7 +314,7 @@ void CPokemonSkill::func_0205651c(s32 a1) {
     UnkStruct_02053858 *v3;
 
     v1 = (struct Unk020564c0E *) a1;
-    ::func_02053fac((struct Unk02053facW_2 *) this);
+    func_02053fac();
     v2 = 0;
     mUnk_190 = v1->mUnk_100;
     v4 = v1->mUnk_00;

@@ -58,11 +58,3 @@ struct Unkov027_020e7accY {
     /* 4 */ s32 pad_04[2];
     /* c */ struct Unkov027_020e7accZ mUnk_0c;
 };
-
-void func_ov027_020e71a0(struct Unkov027_020e71a0Y *a0, s32 a1, s32 *a2);
-void func_ov027_020e72f4(s32 *a0);
-void func_ov027_020e74b4(s32 *a0);
-void func_ov027_020e7710(struct Unkov027_020e7710Y *a0, s32 a1);
-void func_ov027_020e7884(s32 *a0, s32 a1);
-void func_ov027_020e79d0(s32 *a0);
-void func_ov027_020e7acc(struct Unkov027_020e7accY *a0, s32 *a1, s32 a2);

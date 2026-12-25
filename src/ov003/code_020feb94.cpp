@@ -80,7 +80,7 @@ void CCommuCaptureContext::func_v2(s32 a1) {
     v5 = func_ov003_020d2ea8(v4);
     switch (v5) {
         case 6:
-            ::func_ov003_020d2284((struct Unkov003_020d2284Z **) a0);
+            ((CCaptureContext *) a0)->func_ov003_020d2284();
             a0->func_v20();
             v4 = ((UnkStruct_020422a4 *) func_ov003_020ffa44((struct Unkov003_020d2284 *) a0))->vfunc_74();
             v8 = (UnkStruct_020422a4 *) func_ov003_020ffa44((struct Unkov003_020d2284 *) a0);
@@ -104,8 +104,8 @@ void CCommuCaptureContext::func_v2(s32 a1) {
     }
     a0->mUnk_204 = new CCommuIcon;
     func_0204baec((struct Unk0204baecZ *) a0->mUnk_204, (s32) ((u8 *) &data_ov003_0211e4dc));
-    func_0204bbf4((struct Unk0204bbf4 *) a0->mUnk_204);
-    func_0204bb5c((struct Unk0204bb5cY *) a0->mUnk_204);
+    ((CCommuIcon *) a0->mUnk_204)->func_0204bbf4();
+    ((CCommuIcon *) a0->mUnk_204)->func_0204bb5c();
     a0->mUnk_21c = 1;
     a0->mUnk_20 = 1;
 }
@@ -193,10 +193,10 @@ struct Unkov003_020ff4b8 {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-void func_ov003_020fedd4(struct Unkov003_020d2284_2 *p0) {
-    CCommuCaptureContext *a0 = (CCommuCaptureContext *) p0;
+void CCommuCaptureContext::func_ov003_020fedd4() {
+    CCommuCaptureContext *a0 = (CCommuCaptureContext *) this;
     a0->func_v4();
-    func_ov003_020feef4(p0);
+    ((CCommuCaptureContext *) (((struct Unkov003_020d2284_2 *) this)))->func_ov003_020feef4();
     a0->mUnk_210 = 0;
 }
 
@@ -257,8 +257,8 @@ struct Unkov003_020feef4Z {
     /* 05 */ u8 mUnk_05;
 };
 
-void func_ov003_020feef4(struct Unkov003_020d2284_2 *p0) {
-    CCommuCaptureContext *a0 = (CCommuCaptureContext *) p0;
+void CCommuCaptureContext::func_ov003_020feef4() {
+    CCommuCaptureContext *a0 = (CCommuCaptureContext *) this;
     s32 v2;
     UnkStruct_020422a4 *v3;
 
@@ -391,7 +391,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
             }
         }
         if (mUnk_204 != 0) {
-            func_0204bb00((struct Unk0204bb00 *) mUnk_204, 0, 0);
+            ((CCommuIcon *) mUnk_204)->func_0204bb00(0, 0);
             mUnk_204->func_v0(a1);
         }
     }
@@ -474,8 +474,8 @@ struct Unkov003_020ff4b8V {
 
 extern u8 data_020b94e4[0x2c];
 
-s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *p0) {
-    CCommuCaptureContext *a0 = (CCommuCaptureContext *) p0;
+s32 CCommuCaptureContext::func_ov003_020ff4b8() {
+    CCommuCaptureContext *a0 = (CCommuCaptureContext *) this;
     UnkStruct_020422a4 *v1;
     UnkStruct_020422a4 *v2;
     s32 v5;
@@ -531,7 +531,7 @@ s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *p0) {
         case 6:
             a0->func_ov003_020ff9c4();
             a0->func_ov003_020ff918();
-            func_ov003_020fedd4((struct Unkov003_020d2284_2 *) a0);
+            ((CCommuCaptureContext *) a0)->func_ov003_020fedd4();
             func_02043f14(v3, 7, 0);
             return 0;
         case 7:
@@ -579,7 +579,7 @@ s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *p0) {
             if (a0->mUnk_214 == 0) {
                 a0->func_v12();
             }
-            func_ov003_020fedd4((struct Unkov003_020d2284_2 *) a0);
+            ((CCommuCaptureContext *) a0)->func_ov003_020fedd4();
             func_02043f14(v3, 0xa, 1);
             a0->mUnk_44 = 1;
             a0->mUnk_20 = 0;

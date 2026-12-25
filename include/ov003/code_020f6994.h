@@ -27,7 +27,6 @@ struct Unkov003_020f727cZ {
     /* 4 */ struct Unkov003_020f727cB *mUnk_04;
 };
 
-s32 func_ov003_020f6994(struct Unkov003_020f2674 *a0);
 void func_ov003_020f6b94(struct Unkov003_020f6b94 *a0, s32 a1, s32 a2);
 void func_ov003_020f724c(struct Unkov003_020f724c *a0, s32 a1);
 void func_ov003_020f727c(struct Unkov003_020f727c *a0, s32 a1, struct Unkov003_020f727cB *a2);

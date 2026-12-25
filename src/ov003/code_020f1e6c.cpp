@@ -368,9 +368,9 @@ s32 func_ov003_020f2200(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2, s32 a3) 
     }
     if (a0->mUnk_4c.mUnk_19c != 1) {
         v2 = v2 >= v1 ? 0 : v1 - v2;
-        v3 = v1 * 0x64 / func_ov003_020f1e60((struct Unkov003_020f0b38 *) a0);
-        v4 = v2 * 0x64 / func_ov003_020f1e60((struct Unkov003_020f0b38 *) a0);
-        v5 = a0->mUnk_4c.mUnk_1a0[a0->mUnk_4c.mUnk_1c4] * func_ov003_020f1e60((struct Unkov003_020f0b38 *) a0);
+        v3 = v1 * 0x64 / ((CCapturePokemon *) a0)->func_ov003_020f1e60();
+        v4 = v2 * 0x64 / ((CCapturePokemon *) a0)->func_ov003_020f1e60();
+        v5 = a0->mUnk_4c.mUnk_1a0[a0->mUnk_4c.mUnk_1c4] * ((CCapturePokemon *) a0)->func_ov003_020f1e60();
         v6 = v5 / 0x64;
         if (func_ov003_020f1d94((Unkov003_020f0fa4 *) a0, v3, v4, 1) != 0) {
             v2 = v6;
@@ -417,9 +417,9 @@ s32 func_ov003_020f235c(struct Unkov003_020f0fa4_8 *a0, s32 a1, s32 a2, s32 a3) 
     }
     if (a0->mUnk_4c.mUnk_19c != 1) {
         v2 = v2 >= v1 ? 1 : v1 - v2;
-        s32 a = v1 * 0x64 / func_ov003_020f1e60((struct Unkov003_020f0b38 *) a0);
-        e = v2 * 0x64 / func_ov003_020f1e60((struct Unkov003_020f0b38 *) a0);
-        v5 = a0->mUnk_4c.mUnk_1a0[a0->mUnk_4c.mUnk_1c4] * func_ov003_020f1e60((struct Unkov003_020f0b38 *) a0) / 0x64;
+        s32 a = v1 * 0x64 / ((CCapturePokemon *) a0)->func_ov003_020f1e60();
+        e = v2 * 0x64 / ((CCapturePokemon *) a0)->func_ov003_020f1e60();
+        v5 = a0->mUnk_4c.mUnk_1a0[a0->mUnk_4c.mUnk_1c4] * ((CCapturePokemon *) a0)->func_ov003_020f1e60() / 0x64;
         if (func_ov003_020f1d94((Unkov003_020f0fa4 *) a0, a, e, 1) != 0) {
             v2 = v5;
         }
@@ -518,9 +518,9 @@ s32 func_ov003_020f24fc(struct Unkov003_020f0fa4_8 *a0) {
     }
     if (a0->mUnk_4c.mUnk_19c != 1) {
         v1 = v3 < v2 ? v2 - v3 : v1;
-        v4 = v2 * 0x64 / func_ov003_020f1e60((struct Unkov003_020f0b38 *) a0);
-        v5 = v1 * 0x64 / func_ov003_020f1e60((struct Unkov003_020f0b38 *) a0);
-        v6 = a0->mUnk_4c.mUnk_1a0[a0->mUnk_4c.mUnk_1c4] * func_ov003_020f1e60((struct Unkov003_020f0b38 *) a0);
+        v4 = v2 * 0x64 / ((CCapturePokemon *) a0)->func_ov003_020f1e60();
+        v5 = v1 * 0x64 / ((CCapturePokemon *) a0)->func_ov003_020f1e60();
+        v6 = a0->mUnk_4c.mUnk_1a0[a0->mUnk_4c.mUnk_1c4] * ((CCapturePokemon *) a0)->func_ov003_020f1e60();
         v7 = v6 / 0x64;
         if (func_ov003_020f1d94((Unkov003_020f0fa4 *) a0, v4, v5, 1) != 0) {
             v1 = v7;

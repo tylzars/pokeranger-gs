@@ -194,7 +194,7 @@ void CStylerCustomScene::func_v10() {
     mUnk_23ec = mUnk_23d0;
     mUnk_23f0 = mUnk_23d4;
     mUnk_23f4 = mUnk_23d8;
-    func_0201620c((Unk020161dc_5 *) &mUnk_30, 1, 0);
+    ((UnkStruct_02016094 *) &mUnk_30)->func_0201620c(1, 0);
     func_02018354((Unk02018354Y_2 *) &mUnk_30, 0, 0x1381, 0x3320, 0x1000, 0x10, 1, 1);
     func_02018354((Unk02018354Y_2 *) &mUnk_30, 1, 0x1382, 0x800, 0x1000, 0, 1, 0);
     if (mUnk_2428 == 1) {

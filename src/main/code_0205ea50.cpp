@@ -329,7 +329,7 @@ s32 func_0205f3fc(s32 a0) {
     return table[a0];
 }
 
-void func_0205f40c(u8 *a0) {}
+void UnkStruct_020bd444::func_0205f40c() {}
 
 void UnkStruct_020bd444::func_0205f410() {
     func_02002150((struct Unk02002150Z *) this);
@@ -388,7 +388,7 @@ s32 UnkStruct_020bd4c0::func_0205f584(s32 a1) {
     s32 v2;
 
     v1 = -1;
-    for (v2 = 0; v2 < ::func_0202272c((struct Unk0202272c *) this); v2++) {
+    for (v2 = 0; v2 < func_0202272c(); v2++) {
         if (a1 == *(s32 *) ((UnkStruct_020bd4c0 *) this)->func_0205f578(v2)) {
             v1 = v2;
             break;

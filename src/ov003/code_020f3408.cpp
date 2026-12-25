@@ -199,10 +199,10 @@ struct Unkov003_020f360cV *CSkyEnvEffectManage::func_ov003_020f360c(struct Unkov
     ((CCapturePokemon *) v7)->func_v6();
     if (v3->mUnk_48 == 3) {
         v8 = v7->mUnk_1ea;
-        func_ov003_020f4504((Unkov003_020f4504 *) v7->mUnk_720, 3, v8, func_ov003_020f1e60((Unkov003_020f0b38 *) v7));
+        func_ov003_020f4504((Unkov003_020f4504 *) v7->mUnk_720, 3, v8, ((CCapturePokemon *) v7)->func_ov003_020f1e60());
     } else {
         v8 = v7->mUnk_1ea;
-        func_ov003_020f4504((Unkov003_020f4504 *) v7->mUnk_720, 4, v8, func_ov003_020f1e60((Unkov003_020f0b38 *) v7));
+        func_ov003_020f4504((Unkov003_020f4504 *) v7->mUnk_720, 4, v8, ((CCapturePokemon *) v7)->func_ov003_020f1e60());
     }
     if (func_ov003_020d40e0((Unkov003_020f93e4Y *) ((CCaptureContext *) data_ov003_0211e224.mUnk_00)) != 0) {
         v7->mUnk_212 = v7->mUnk_212 & ~1;

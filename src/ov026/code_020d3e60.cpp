@@ -102,7 +102,7 @@ void CMultiPlayPartnerSelectScene::func_v22() {
     func_020624e4(0xe5);
     func_020624e4(0x1fb);
     func_02062474(0x31, 0x30);
-    v1 = func_0202272c((struct Unk0202272c *) ((u8 *) &data_ov026_020e6d70));
+    v1 = ((UnkStruct_0202272c *) (((u8 *) &data_ov026_020e6d70)))->func_0202272c();
     mUnk_23e4 = v1;
     v2 = v1 * 0x4;
     mUnk_23e0 = (s32 *) func_020010ec(v2, 4);

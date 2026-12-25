@@ -23,6 +23,7 @@
 #include "fixed_arctangent.h"
 #include "unk_virtuals.h"
 #include "ov003/code_020da4c8.h"
+#include "ov003/code_020edb9c.h"
 
 struct Unkov003_020f4420 {
     /* 000 */ u16 mUnk_00;
@@ -189,7 +190,8 @@ void func_ov003_020f4698(Unkov003_020f4698 *a0, s32 a1) {
 
 typedef s32 (*FN)(...);
 
-void func_ov003_020f46e0(s32 a0) {
+void CCapturePokemon::func_ov003_020f46e0() {
+    s32 a0 = (s32) this;
     s32 v5;
     s32 v2;
     s32 v3;
@@ -455,7 +457,7 @@ void func_ov003_020f4a14(Unkov003_020f0fa4 *a0, Unkov003_020f4a14 *a1) {
             a0->mUnk_4c.mUnk_1d1 = 1;
             a0->mUnk_4c.mUnk_1d0 = 1;
             v8 = a1->mUnk_0a;
-            a0->mUnk_4c.mUnk_1d4 = (0xff - v8) * func_ov003_020f1e60((Unkov003_020f0b38 *) a0) / 0xff;
+            a0->mUnk_4c.mUnk_1d4 = (0xff - v8) * ((CCapturePokemon *) a0)->func_ov003_020f1e60() / 0xff;
         } else {
             a0->mUnk_4c.mUnk_1d1 = 0;
             a0->mUnk_4c.mUnk_1d0 = 0;
@@ -614,13 +616,13 @@ struct Unkov003_020f508cZ {
     /* 0a */ u16 mUnk_0a;
 };
 
-void func_ov003_020f508c(Unkov003_020f2674 *a0, s32 a1) {
+void CCapturePokemon::func_ov003_020f508c(s32 a1) {
     struct Unkov003_0211df3c *v1;
     s32 v2;
     struct Unkov003_020f508cZ sp0;
 
     v1 = data_ov003_0211e234;
-    v2 = a0->mUnk_08;
+    v2 = mUnk_08;
     sp0.mUnk_0a = a1;
     sp0.mUnk_00 = v2;
     sp0.mUnk_01 = 4;

@@ -81,7 +81,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             mUnk_304 = 3;
             s32 a = data_020aa0c8.mUnk_1c;
             data_020aa0c8.func_02000ff0(1);
-            func_0201620c((struct Unk020161dc_5 *) mUnk_29c, 1, 0);
+            ((UnkStruct_02016094 *) mUnk_29c)->func_0201620c(1, 0);
             func_02018354((struct Unk02018354Y_2 *) mUnk_29c, 1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
             data_020aa0c8.func_02000ff0(a);
             e = (struct Unk02016704 *) operator new(0x78);

@@ -115,7 +115,7 @@ void CBossProduceScene::func_v10() {
     a0->mUnk_10 = 0;
     a0->mUnk_20 = data_020bd32c.func_0205c418(0);
     a0->mUnk_24 = data_020bd32c.func_0205c418(1);
-    func_0201620c((struct Unk020161dc_5 *) &a0->mUnk_28, 1, 0);
+    ((UnkStruct_02016094 *) &a0->mUnk_28)->func_0201620c(1, 0);
     if (a0->mUnk_20 >= 0) {
         data_020b617c.func_02021d7c();
         data_020b617c.func_02021d6c(0x150);

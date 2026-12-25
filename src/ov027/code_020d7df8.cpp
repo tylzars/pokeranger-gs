@@ -59,7 +59,8 @@ s32 data_ov027_020eaa1c[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
 struct Unkov027_020d8940Y data_ov027_020eaa34[11] = {{1, 0x51},      {0x52, 0xa1},   {0xa2, 0xdf},  {0xe1, 0x111},
                                                      {0x121, 0x15e}, {0x15f, 0x19e}, {0x1a9, 0x1dd}};
 
-s32 func_ov027_020d7e38(Unkov027_020d7e38 *a0) {
+s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
+    Unkov027_020d7e38 *a0 = (Unkov027_020d7e38 *) this;
     switch (a0->mUnk_0c) {
         case 0:
             a0->mUnk_0c = 1;

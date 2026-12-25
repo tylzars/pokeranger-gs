@@ -178,7 +178,8 @@ void CActor::func_v5(s32 a1, s32 a2) {
     a0->mUnk_0c = a1;
 }
 
-void func_02010938(Unk02010938 *a0) {
+void CActor::func_02010938() {
+    Unk02010938 *a0 = (Unk02010938 *) this;
     s32 v1;
     s32 v2;
 
@@ -208,7 +209,7 @@ void CActor::func_02010980(Unk02010980 *a1) {
         return;
     }
     v4 = FX_Atan2Idx(v3, v2);
-    func_02012214((Unk02012214 *) &mUnk_20, v4);
+    ((UnkStruct_020126e4 *) &mUnk_20)->func_02012214(v4);
     mUnk_124 = v4;
 }
 

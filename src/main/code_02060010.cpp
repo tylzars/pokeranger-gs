@@ -30,7 +30,7 @@ void func_02060010(u8 *a0) {
     data_020aa770.func_020091b0(0x100010c);
 }
 
-s32 func_0206003c(s32 a0) {
+s32 UnkStruct_0206003c::func_0206003c() {
     return 0;
 }
 
@@ -125,7 +125,8 @@ void func_020601dc(u8 *a0) {
     func_02009e60((u8 *) &b32);
 }
 
-void func_0206038c(struct Unk0206038cZ *a0) {
+void UnkStruct_020601cc::func_0206038c() {
+    struct Unk0206038cZ *a0 = (struct Unk0206038cZ *) this;
     s32 v1;
 
     v1 = data_020aa2d4->mUnk_08;
@@ -204,7 +205,8 @@ s32 func_02060444(struct Unk020601d4_2 *a0) {
 
 void func_0206063c(s32 a0) {}
 
-void func_02060640(struct Unk0206084cZ *a0) {
+void UnkStruct_020601cc::func_02060640() {
+    struct Unk0206084cZ *a0 = (struct Unk0206084cZ *) this;
     a0->mUnk_08 = (struct Unk0200ac1c *) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_00, 1, 0x143a, 0x1439, 0x143b,
                                                        0x143c, 1, 1);
     a0->mUnk_0c =
@@ -217,7 +219,8 @@ void func_02060640(struct Unk0206084cZ *a0) {
     func_02060d7c((s32 *) a0);
 }
 
-void func_02060750(struct Unk020601d4_2 *a0, s32 a1) {
+void UnkStruct_020601cc::func_02060750(s32 a1) {
+    struct Unk020601d4_2 *a0 = (struct Unk020601d4_2 *) this;
     s32 v1 __attribute__((aligned(4)));
 
     a0->mUnk_14 = a1;
@@ -236,7 +239,8 @@ void func_02060750(struct Unk020601d4_2 *a0, s32 a1) {
     a0->mUnk_34 = v1;
 }
 
-void func_0206084c(struct Unk0206084cZ *a0) {
+void UnkStruct_020601cc::func_0206084c() {
+    struct Unk0206084cZ *a0 = (struct Unk0206084cZ *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -295,7 +299,7 @@ s32 func_02060aa8(struct Unk02060e54Z *a0, s32 a1) {
     s32 v2;
 
     v1 = ((struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(a1))->mUnk_2e;
-    v2 = func_0202272c((struct Unk0202272c *) &data_020bd444);
+    v2 = ((UnkStruct_0202272c *) &data_020bd444)->func_0202272c();
     for (v3 = 0; v3 < v2; v3++) {
         v4 = data_020bd444.func_0205f450(v3);
         if (v1 == ((struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(v4->mUnk_02))->mUnk_2e) {

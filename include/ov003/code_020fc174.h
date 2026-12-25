@@ -137,5 +137,4 @@ extern u8 data_ov003_0211c504[];
 extern u8 data_ov003_0211c558[];
 
 s32 func_ov003_020fc6b8(struct Unkov003_020fc6b8W *a0);
-s32 func_ov003_020fc9fc(struct Unkov003_020fc130 *a0);
 void func_ov003_020fcbec(CCaptureIntrusionState *a0);

@@ -229,7 +229,7 @@ struct Unkov003_02118410X {
     /* 0d */ u8 mUnk_0d;
 };
 
-s32 func_ov003_02118410(Unkov003_02118410Y *a0) {
+s32 CSkyGamePlayerControl::func_ov003_02118410() {
     struct Unkov003_02118410X *v1;
     CActor *v2;
     s32 x;
@@ -239,21 +239,21 @@ s32 func_ov003_02118410(Unkov003_02118410Y *a0) {
 
     v1 = (Unkov003_02118410X *) data_020aa19c.func_02001d9c();
     if (v1->mUnk_0d != 0) {
-        v2 = a0->mUnk_04;
+        v2 = mUnk_04;
         Unk020031ac pos __attribute__((aligned(4))) = *v2->func_v11();
         y = v1->mUnk_06 << 0xc;
         x = v1->mUnk_04 << 0xc;
         dx = x - pos.mUnk_00;
         dy = y - pos.mUnk_04;
         if ((dx < 0 ? -dx : dx) >= 0x8000 || (dy < 0 ? -dy : dy) >= 0x8000) {
-            a0->mUnk_0c = x;
-            a0->mUnk_10 = y;
-            a0->mUnk_28 = FX_Atan2Idx(dy, dx);
+            mUnk_0c = x;
+            mUnk_10 = y;
+            mUnk_28 = FX_Atan2Idx(dy, dx);
             return 1;
         }
-        a0->mUnk_0c = pos.mUnk_00;
-        a0->mUnk_10 = pos.mUnk_04;
-        a0->mUnk_30 = 0;
+        mUnk_0c = pos.mUnk_00;
+        mUnk_10 = pos.mUnk_04;
+        mUnk_30 = 0;
     }
     return 0;
 }
@@ -267,13 +267,13 @@ struct Unkov003_021184d4Y {
     /* 28 */ u16 mUnk_28;
 };
 
-s32 func_ov003_021184d4(Unkov003_021184d4Y *a0) {
+s32 CSkyGamePlayerControl::func_ov003_021184d4() {
     u16 v1;
 
     v1 = data_020aa0f4.func_0200148c()->mUnk_04 & 0xf0;
     if (v1 != 0) {
-        Unk020031ac pos = *((CActor *) a0->mUnk_04)->func_v11();
-        Unk020031ac to = *((CActor *) a0->mUnk_04)->func_v11();
+        Unk020031ac pos = *((CActor *) mUnk_04)->func_v11();
+        Unk020031ac to = *((CActor *) mUnk_04)->func_v11();
         if ((v1 & 0x10) != 0) {
             to.mUnk_00 += 0xa000;
         } else if ((v1 & 0x20) != 0) {
@@ -284,7 +284,7 @@ s32 func_ov003_021184d4(Unkov003_021184d4Y *a0) {
         } else if ((v1 & 0x40) != 0) {
             to.mUnk_04 -= 0xa000;
         }
-        a0->mUnk_28 = FX_Atan2Idx(to.mUnk_04 - pos.mUnk_04, to.mUnk_00 - pos.mUnk_00);
+        mUnk_28 = FX_Atan2Idx(to.mUnk_04 - pos.mUnk_04, to.mUnk_00 - pos.mUnk_00);
         return 1;
     }
     return 0;

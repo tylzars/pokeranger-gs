@@ -620,7 +620,7 @@ void func_ov003_020df718(Unkov003_020dd790 *a0) {
         func_0205b3bc((Unk0205b3bc *) v2, v1 << 1);
         p->mUnk_3ce0.mUnk_13c = p->mUnk_44b8 << 1;
     }
-    func_0205b16c((s32) p->mUnk_44b0);
+    ((UnkStruct_0205aec4 *) ((s32) p->mUnk_44b0))->func_0205b16c();
     ((CActor *) &p->mUnk_3ce0)->func_v3();
 }
 

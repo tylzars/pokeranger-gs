@@ -1413,7 +1413,7 @@ s32 CSkyCapturePlayer::func_v15() {
             }
             v2 = a0->mUnk_44bc;
             v3 = v2->mUnk_1000.mUnk_614;
-            if (v3 != 3 && v3 != 2 && a0->mUnk_44c8->mUnk_10 == 1 && func_0205ae88((struct Unk020b617c_33 *) v2) == 0) {
+            if (v3 != 3 && v3 != 2 && a0->mUnk_44c8->mUnk_10 == 1 && ((CPlayerGauge *) v2)->func_0205ae88() == 0) {
                 v2->mUnk_1000.mUnk_618 = 0;
                 func_0205a3a4((struct Unk0205a3a4Z *) v2, 5);
                 v2->mUnk_1000.mUnk_61c = 1;

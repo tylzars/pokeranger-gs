@@ -23,10 +23,8 @@ struct Unkov027_020e1298 func_ov027_020e5064(struct Unkov027_020e12dc a1, struct
                                              struct Unkov027_020e1298 a3);
 struct Unkov027_020dfe50 *func_ov027_020e5234(struct Unkov027_020dfe50 *a0);
 void func_ov027_020e53f0(struct Unkov027_020e537c *a0, CRangerNetScene *a1, s32 a2, s32 a3);
-void func_ov027_020e5430(s32 a0);
 s32 func_ov027_020e549c(struct Unkov027_020e537c *a0, s32 a1);
 void *func_ov027_020e551c(s32 a0);
-void func_ov027_020e5564(s32 a0, s32 a1);
 s32 func_ov027_020e55c8(s32 a0);
 s32 func_ov027_020e55e4(s32 a0);
 s32 func_ov027_020e5668(s32 a0);

@@ -38,47 +38,47 @@
 
 void *func_0205f25c(void *a0, s32 a1);
 
-s32 func_ov003_020f6994(Unkov003_020f2674 *a0) {
+s32 CCapturePokemon::func_ov003_020f6994() {
     s32 v1;
 
-    v1 = a0->mUnk_702;
+    v1 = mUnk_702;
     switch (v1) {
         case 1:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 2:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 3:
-            return a0->mUnk_00->mUnk_34(a0) == 0;
+            return func_v13() == 0;
         case 8:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 4:
-            return a0->mUnk_00->mUnk_34(a0) == 0;
+            return func_v13() == 0;
         case 5:
-            return a0->mUnk_00->mUnk_34(a0) == 0;
+            return func_v13() == 0;
         case 6:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 9:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 0xa:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 0xb:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 0xc:
-            return a0->mUnk_00->mUnk_34(a0) == 0;
+            return func_v13() == 0;
         case 0x11:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 0x12:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 0x13:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 0x14:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 0x15:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 0xf:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
         case 0x10:
-            return a0->mUnk_6e4 == 0;
+            return mUnk_6e4 == 0;
     }
     return 1;
 }
@@ -1017,7 +1017,7 @@ void func_ov003_020f7dc4(Unkov003_020f7dc4 *a0, s32 a1) {
     for (v1 = 0; v1 < 6; v1++) {
         v2 = a0->mUnk_18[v1];
         if (v2) {
-            func_02053fac((Unk02053facW_2 *) v2);
+            ((CPokemonSkill *) v2)->func_02053fac();
         }
     }
     v3 = 0;

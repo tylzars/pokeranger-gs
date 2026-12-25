@@ -354,7 +354,7 @@ s32 func_ov002_0211ad20(void) {
         }
         v2->mUnk_148.func_02011524();
         v2->mUnk_148.func_02011558();
-        if (func_02022580((s32) &data_020b61b0, (s32) 0) == 1 &&
+        if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580((s32) 0) == 1 &&
             !func_ov002_0211ad20_inline(*(CBinaryFileLoadManage **) &data_020aa2d4)) {
             v6 = (CBinaryFileLoadManage *) data_020aa2d4;
             v7 = v6->mUnk_08;

@@ -41,7 +41,8 @@ struct Unkov026_020e2a84 {
     /* 25c8 */ struct Unkov026_020d065c *mUnk_25c8;
 };
 
-void func_ov026_020e2a84(Unkov026_020e2a84 *a0) {
+void CMultiPlayQuestResultScene::func_ov026_020e2a84() {
+    Unkov026_020e2a84 *a0 = (Unkov026_020e2a84 *) this;
     ((CDoubleDigitCounter *) a0->mUnk_25c8)->func_ov026_020d070c(1);
     func_02016750((Unk02016750 *) a0->mUnk_10, 0, 7,
                   (void *) (s32) func_0200918c((void *) a0->mUnk_2398, (Unk02026704Y *) 0x10000f6, 2), 0, 0, 3, 0, 0);
@@ -55,7 +56,8 @@ struct Unkov026_020e2aec {
     /* 25cc */ struct Unkov028_020dd188 *mUnk_25cc;
 };
 
-void func_ov026_020e2aec(Unkov026_020e2aec *a0) {
+void CMultiPlayQuestResultScene::func_ov026_020e2aec() {
+    Unkov026_020e2aec *a0 = (Unkov026_020e2aec *) this;
     ((CQuadrupleDigitCounter *) a0->mUnk_25cc)->func_ov026_020d0c50(1);
     func_02016750((Unk02016750 *) a0->mUnk_10, 0, 8,
                   (void *) (s32) func_0200918c((void *) a0->mUnk_2398, (Unk02026704Y *) 0x10000f6, 0x11), 0, 0, 3, 0,
@@ -75,7 +77,8 @@ struct Unkov026_020e2b70 {
     /* 2484 */ u8 mUnk_2484[0x4];
 };
 
-s32 func_ov026_020e2b70(Unkov026_020e2b70 *a0) {
+s32 CMultiPlayQuestResultScene::func_ov026_020e2b70() {
+    Unkov026_020e2b70 *a0 = (Unkov026_020e2b70 *) this;
     struct Unk020b99f8 *v1;
 
     v1 = (*(Unk020b99f8 **) &data_020b99f8);
@@ -286,7 +289,8 @@ struct Unkov026_020e3220 {
     /* 6c */ s32 mUnk_6c;
 };
 
-void func_ov026_020e3504(Unkov026_020e3220 *a0) {
+void CMultiPlaySealInfo::func_ov026_020e3504() {
+    Unkov026_020e3220 *a0 = (Unkov026_020e3220 *) this;
     s32 v1;
     s32 v2;
 

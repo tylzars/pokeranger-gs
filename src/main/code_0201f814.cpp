@@ -186,13 +186,14 @@ static inline void init0201fad4(struct Unk0201fad4Vec *v, void *buf, s32 cap) {
     v->mUnk_08 = cap;
     v->mUnk_04 = 0;
 }
-void func_0201fad4(s32 a0, s32 a1, s32 a2) {
+void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
+    s32 a0 = (s32) this;
     struct Unk0201fad4Obj *o = (struct Unk0201fad4Obj *) a0;
 
-    func_02021394((struct Unk02021394W *) a0, a1);
+    ((UnkStruct_0201fa34 *) a0)->func_02021394(a1);
     if (a2 != 0) {
         o->mUnk_347c = 1;
-        func_020215a8((struct Unk020215a8Z *) a0, a2);
+        ((UnkStruct_0201fa34 *) a0)->func_020215a8(a2);
     } else {
         o->mUnk_347c = 0;
     }

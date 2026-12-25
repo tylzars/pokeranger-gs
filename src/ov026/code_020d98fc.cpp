@@ -51,15 +51,16 @@ s32 func_ov026_020d99a0(CMultiPlayLevelUpScene *a0, s32 a1) {
 
     v1 = &data_020bd32c;
     if (a1 == 0) {
-        return func_0205e068(v1, a0->mUnk_23c8) < a0->mUnk_2490;
+        return ((Unk020bd32c *) v1)->func_0205e068(a0->mUnk_23c8) < a0->mUnk_2490;
     }
     if (a1 == 1) {
-        return func_0205e0d0(v1, a0->mUnk_23c8) < a0->mUnk_2494;
+        return ((Unk020bd32c *) v1)->func_0205e0d0(a0->mUnk_23c8) < a0->mUnk_2494;
     }
     return ((Unk020bd32c *) v1)->func_0205e138(a0->mUnk_23c8) < a0->mUnk_2498;
 }
 
-void func_ov026_020d9a24(struct Unkov026_020d9b04Y *a0) {
+void CMultiPlayLevelUpScene::func_ov026_020d9a24() {
+    struct Unkov026_020d9b04Y *a0 = (struct Unkov026_020d9b04Y *) this;
     s32 i;
 
     for (i = 0; i < 6; i++) {

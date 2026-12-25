@@ -51,7 +51,8 @@ struct Unk02053facV {
 
 u8 data_020a8688[8] = "proc";
 
-s32 func_02053fac(struct Unk02053facW_2 *a0) {
+s32 CPokemonSkill::func_02053fac() {
+    struct Unk02053facW_2 *a0 = (struct Unk02053facW_2 *) this;
     s32 v1;
     s32 v2;
     s32 v3;

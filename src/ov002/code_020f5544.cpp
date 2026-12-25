@@ -265,7 +265,7 @@ s32 CFieldTargetObjectTreasureEffect::func_v33(s32 a1) {
     s32 v2;
 
     ((CActor *) this)->func_v6();
-    ::func_02010938((Unk02010938 *) this);
+    func_02010938();
     ((CActor *) this)->func_v5(0x20 << a1, 0);
     v1 = (*(struct Unkov002_021260e0_10 **) &data_ov002_021260e0);
     v2 = func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) v1,

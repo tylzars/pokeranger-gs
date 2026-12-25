@@ -33,7 +33,7 @@ s32 CSubMap002Scene::func_v2() {
     }
     func_02017f4c((Unk02017f7cY *) &mUnk_14, 0x1000);
     if (mUnk_10 == 0) {
-        ::func_ov012_020d0e58((s32) this);
+        ((CSubMap002Scene *) ((s32) this))->func_ov012_020d0e58();
         if (func_0201692c((Unk020169a8Z *) &mUnk_14, 1) == 0xb) {
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
             func_02016c84((Unk02016c84Y *) &mUnk_14, 0, 0xb, 1);
@@ -97,8 +97,8 @@ const struct Unkov012_020d0e58T data_ov012_020d10f4 = {{
     {127, 10, 3, 6, 6, 10},
 }};
 
-void func_ov012_020d0e58(s32 a0) {
-    struct Unkov012_020d0e58W *p = (Unkov012_020d0e58W *) a0;
+void CSubMap002Scene::func_ov012_020d0e58() {
+    struct Unkov012_020d0e58W *p = (Unkov012_020d0e58W *) (s32) this;
     u8 *snd = (u8 *) &data_020b617c;
     u8 *msg = (u8 *) &data_020aa770;
     s32 v2 = func_0201692c((Unk020169a8Z *) p->mUnk_14, 1);

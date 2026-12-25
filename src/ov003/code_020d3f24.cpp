@@ -286,7 +286,7 @@ void func_ov003_020d4774(s32 a0) {
         func_0205aea4((struct Unk0205aea4 *) v2, 2);
         func_0205af14((struct Unk0205af14X *) v2, 0x1000160, (s32) ge4dc, 0);
         func_0205b294((struct Unk0205b294 *) v2, 0x8a8);
-        func_0205b1f8((struct Unk0205b1f8_2 *) v2, 0, 0x2000, 0xd);
+        ((UnkStruct_0205aec4 *) v2)->func_0205b1f8(0, 0x2000, 0xd);
         v2 += 0x5d4;
         v1++;
     } while (v1 < 3);

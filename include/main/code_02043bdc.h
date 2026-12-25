@@ -73,7 +73,6 @@ void func_02043cd8(UnkStruct_020422a4 *a0);
 void func_02043d38(UnkStruct_020422a4 *a0);
 void func_02043db4(UnkStruct_020422a4 *a0);
 void func_02043e30(UnkStruct_020422a4 *a0);
-s32 func_02043e98(s32 a0, s32 a1);
 void func_02043f14(s32 a0, u8 a1, s32 a2);
 void func_02043f8c(void);
 s32 func_02044134(s32 a0, s32 a1, s32 a2);

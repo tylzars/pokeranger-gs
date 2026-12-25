@@ -175,7 +175,7 @@ s32 CSignMemoInputState::func_v7(s32 a1) {
                     v2 = 1;
                     ((UnkStruct_020b617c *) v1)->func_0202208c(0xea);
                 } else {
-                    func_02020abc((struct Unk0201fd68_3 *) mUnk_0c);
+                    ((UnkStruct_0201fd68 *) mUnk_0c)->func_02020abc();
                     ((UnkStruct_020b617c *) v1)->func_0202208c(0xeb);
                 }
             } else {

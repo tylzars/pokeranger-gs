@@ -47,9 +47,6 @@ struct Unkov027_020eacbc {
 extern u16 data_ov027_020ea9e8[];
 extern struct Unkov027_020eacbc data_ov027_020eacbc;
 
-s32 func_ov027_020d751c(struct Unkov027_020d751c *a0);
-s32 func_ov027_020d7524(struct Unkov027_020d7524 *a0);
-s32 func_ov027_020d752c(struct Unkov027_020d752c *a0);
 void func_ov027_020d7658(u32 a0, s32 *a1, s32 *a2);
 void func_ov027_020d7cfc(s32 a0);
 struct Unkov027_020d7db4 *func_ov027_020d7db4(struct Unkov027_020d7db4 *a0, s32 a1);

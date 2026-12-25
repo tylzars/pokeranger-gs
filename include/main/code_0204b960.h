@@ -33,7 +33,6 @@ class UnkStruct_020422a4;
 class CCommuFieldUpperNormal;
 class CCommuFieldUpperMap;
 
-struct Unk0204be18C;
 struct UnkStruct_020dad98;
 
 class CCommuIcon {
@@ -46,8 +45,8 @@ public:
     void func_0204bb5c();
     void func_0204bbf4();
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0204be18C **mUnk_08[4];
+    /* 04 */ struct Unk0200e724Z *mUnk_04;
+    /* 08 */ class CActor *mUnk_08[4];
     /* 18 */ s32 mUnk_18[4];
     /* 28 */ u8 pad_28[0x8];
 };
@@ -233,10 +232,7 @@ void func_0204b974(s32 a0, s32 a1);
 struct Unk0204b9a8 *func_0204b9a8(struct Unk0202272c *a0, s32 a1);
 s32 func_0204b9b4(u8 *a0, s32 a1);
 void func_0204baec(struct Unk0204baecZ *a0, s32 a1);
-void func_0204bb00(struct Unk0204bb00 *a0, s32 a1, s32 a2);
 void func_0204bb14(struct Unk0204bb00_2 *a0);
-void func_0204bb5c(struct Unk0204bb5cY *a0);
-void func_0204bbf4(struct Unk0204bbf4 *a0);
 void func_0204bf30(struct Unk0204bf30 *a0);
 void func_0204c16c(struct Unk0204c16c *a0, s32 a1, s32 a2);
 void func_0204c1c8(struct Unk0204c1c8 *a0);

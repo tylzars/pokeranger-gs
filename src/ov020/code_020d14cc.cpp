@@ -119,7 +119,8 @@ struct Unkov020_020d17f4 {
     /* 23f0 */ s32 mUnk_23f0;
 };
 
-s32 func_ov020_020d17f4(struct Unkov020_020d17f4 *a0) {
+s32 CNameEntryScene::func_ov020_020d17f4() {
+    struct Unkov020_020d17f4 *a0 = (struct Unkov020_020d17f4 *) this;
     s32 v1;
     s32 v2;
 
@@ -129,13 +130,13 @@ s32 func_ov020_020d17f4(struct Unkov020_020d17f4 *a0) {
     if (v2 >= 0xc && v2 < 0x4c) {
         if (a0->mUnk_23f0 == -1) {
             a0->mUnk_23a8 = v2 - 0xc;
-            func_ov020_020d1918((struct Unkov020_020d1918_2 *) a0, v2);
+            ::func_ov020_020d1918((struct Unkov020_020d1918_2 *) a0, v2);
         }
     }
     if (v1 == a0->mUnk_23a8) {
         return 0;
     }
-    func_ov020_020d1878((struct Unkov020_020d1878Y *) a0);
+    ((CNameEntryScene *) a0)->func_ov020_020d1878();
     return 1;
 }
 
@@ -150,7 +151,8 @@ struct Unkov020_020d1878Y {
     /* 23a8 */ s32 mUnk_23a8;
 };
 
-void func_ov020_020d1878(struct Unkov020_020d1878Y *a0) {
+void CNameEntryScene::func_ov020_020d1878() {
+    struct Unkov020_020d1878Y *a0 = (struct Unkov020_020d1878Y *) this;
     s32 v1;
     s32 v2;
     struct Unkov020_020d1878Z *v3;

@@ -143,7 +143,7 @@ void CSignMemoRegisterState::func_v1(Unkov030_020d05e0 *param_1, s32 a2) {
             v7 = mUnk_10.func_02012dd0(1);
             v7->func_v7();
             func_v14();
-            func_02020abc((Unk0201fd68_3 *) mUnk_0c);
+            ((UnkStruct_0201fd68 *) mUnk_0c)->func_02020abc();
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
             ((UnkStruct_020b61b0 *) v1)->func_020224f0(0, 0xf, 2);

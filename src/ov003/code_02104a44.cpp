@@ -853,7 +853,7 @@ s32 func_ov003_02105448(void) {
     struct Unk020b617c_57 *v1;
 
     v1 = (*(Unk020b617c_57 **) &data_020bd31c);
-    if (func_0205ae88((Unk020b617c_33 *) v1) == 0) {
+    if (((CPlayerGauge *) v1)->func_0205ae88() == 0) {
         v1->mUnk_1000.mUnk_618 = 0;
         func_0205a3a4((Unk0205a3a4Z *) v1, 5);
         v1->mUnk_1000.mUnk_61c = 0;

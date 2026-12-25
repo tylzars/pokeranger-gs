@@ -129,7 +129,7 @@ void CTutorialManage::func_02012fe4() {
 
     func_02065930(0xd, (u8 *) data_020a9498);
     ((CTutorialManage *) a0)->func_020639b0(1);
-    ::func_02063264((s32) a0);
+    ((CTutorialManage *) ((s32) a0))->func_02063264();
     ((CActorManage *) a0)->CActorManage::func_v3(8);
     for (v1 = 0; v1 < a0->mUnk_04; v1++) {
         if (!a0->mUnk_08[v1]) {
@@ -212,8 +212,8 @@ s32 CTutorialManage::func_02012868() {
 typedef s32 (*FN)(...);
 s32 func_02012868(...);
 
-void func_02063264(s32 a0) {
-    CTutorialManage *self = (CTutorialManage *) a0;
+void CTutorialManage::func_02063264() {
+    CTutorialManage *self = (CTutorialManage *) (s32) this;
     struct Unk02063a0cB *v1;
     s32 v3;
     u32 v4;
@@ -226,7 +226,7 @@ void func_02063264(s32 a0) {
     if (v1 != 0) {
         func_02064558(v1);
     }
-    func_02012868(a0);
+    ::func_02012868((s32) this);
     if (self->mUnk_28 != 0) {
         delete self->mUnk_28;
         self->mUnk_28 = 0;
@@ -324,7 +324,8 @@ struct Unk020c15a8_26 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
-void func_02063434(struct Unk020c15a8_26 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    struct Unk020c15a8_26 *a0 = (struct Unk020c15a8_26 *) this;
     CTutorialObject *v1;
 
     ((CTutorialManage *) a0)->func_020639b0(1);
@@ -410,9 +411,9 @@ static inline s32 isBusy(CActorDataManage *v1) {
     return v1->mUnk_14 != 0 || v1->mUnk_34 != 0;
 }
 
-void func_02063620(s32 a0) {
-    struct Unk02063570 *p = (struct Unk02063570 *) a0;
-    CActorDataManage *v1 = ((CTutorialManage *) a0)->mUnk_28;
+void CTutorialManage::func_02063620() {
+    struct Unk02063570 *p = (struct Unk02063570 *) (s32) this;
+    CActorDataManage *v1 = ((CTutorialManage *) (s32) this)->mUnk_28;
     if (v1 != 0 && isBusy(v1) == 1) {
         func_0200eb58((struct Unk0200eb58X *) v1);
     }
@@ -648,7 +649,8 @@ struct Unk02063f00Z {
     /* 284 */ s32 mUnk_284;
 };
 
-void func_02063f00(struct Unk02063f00Z *a0) {
+void CTutorialObject::func_02063f00() {
+    struct Unk02063f00Z *a0 = (struct Unk02063f00Z *) this;
     s32 v1;
     s32 v2;
     s32 v3;

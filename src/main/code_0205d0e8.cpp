@@ -225,7 +225,7 @@ s32 Unk020bd32c::func_0205d7fc() {
     return 0;
 }
 
-s32 func_0205d804(s32 a0) {
+s32 Unk020bd32c::func_0205d804() {
     s32 v1;
 
     v1 = func_0205f3c4(data_020bd41c, (func_0205bd10_inline()->mUnk_3c ^ func_0205bd10_inline()->mUnk_1dee) & 0xff)

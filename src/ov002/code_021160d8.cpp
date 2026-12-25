@@ -308,7 +308,7 @@ void CReleaseScene::func_v10() {
         mUnk_44[v3] = v4;
         v3++;
     } while (v3 < 8);
-    func_0201620c((struct Unk020161dc_5 *) &mUnk_64, 1, 0);
+    ((UnkStruct_02016094 *) &mUnk_64)->func_0201620c(1, 0);
     ((Unk0205f6d4 *) &mUnk_23ec)->func_0205f88c();
     v6 = ((*(struct Unkov002_02116704S *) &data_020bd32c).mUnk_00->mUnk_3d[data_020bd32c.mUnk_04].mUnk_00 ^
           *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x1ded)) &
@@ -320,13 +320,13 @@ void CReleaseScene::func_v10() {
     data_020bd31c->func_0205a2a8(v6, 0);
     v8 = data_020bd31c;
     v8->mUnk_1638 = v7;
-    func_0205b2d0((struct Unk0205b2d0 *) &v8->mUnk_1c44, v7, 1);
+    ((UnkStruct_0205aec4 *) &v8->mUnk_1c44)->func_0205b2d0(v7, 1);
     v9 = data_020bd31c;
     v9->mUnk_1618 = 0;
     func_0205a3a4((struct Unk0205a3a4Z *) v9, 1);
     ((CPlayerGauge *) v9)->func_0205a828(0);
     v10 = data_020bd31c;
-    if (func_0205ae88((struct Unk020b617c_33 *) v10) == 0) {
+    if (((CPlayerGauge *) v10)->func_0205ae88() == 0) {
         v10->mUnk_1618 = 0;
         func_0205a3a4((struct Unk0205a3a4Z *) v10, 5);
         v10->mUnk_161c = 0;

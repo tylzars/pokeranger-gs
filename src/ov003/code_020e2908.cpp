@@ -722,7 +722,7 @@ void func_ov003_020e3164(Unkov003_020df8bc_4 *a0) {
         v3 = ((CCapturePlayer *) a0)->func_v4();
         v2 = a0->mUnk_44bc;
         v2->mUnk_1000.mUnk_638 = v3;
-        func_0205b2d0((Unk0205b2d0 *) &v2->mUnk_1c44, (s32) v3, (s32) 1);
+        ((UnkStruct_0205aec4 *) &v2->mUnk_1c44)->func_0205b2d0((s32) v3, (s32) 1);
         func_ov003_020df8bc((Unkov003_020df8bc *) a0, (s32) (((CCapturePlayer *) a0)->func_v4()));
     }
     a0->mUnk_10e = (a0->mUnk_f8 != 0) & 0xff;
@@ -790,7 +790,7 @@ s32 func_ov003_020e3298(Unkov003_020df8bc_4 *a0) {
             v11 = ((CCapturePlayer *) a0)->func_v4();
             v12 = a0->mUnk_44bc;
             v12->mUnk_1000.mUnk_638 = v11;
-            func_0205b2d0((Unk0205b2d0 *) &v12->mUnk_1c44, (s32) v11, (s32) v2);
+            ((UnkStruct_0205aec4 *) &v12->mUnk_1c44)->func_0205b2d0((s32) v11, (s32) v2);
             func_ov003_020df8bc((Unkov003_020df8bc *) a0, (s32) (((CCapturePlayer *) a0)->func_v4()));
             a0->mUnk_10e = a0->mUnk_10e + 1;
             a0->mUnk_114 = v10->mUnk_00;

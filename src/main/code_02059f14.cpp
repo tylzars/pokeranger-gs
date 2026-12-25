@@ -476,7 +476,7 @@ void CPlayerGauge::func_0205a2a8(s32 a1, s32 a2) {
     } else {
         a0->mUnk_1000.mUnk_63c = (v5 << 0xc) / v4;
     }
-    func_0205b2d0((struct Unk0205b2d0 *) &a0->mUnk_1670, a0->mUnk_1644, 1);
+    ((UnkStruct_0205aec4 *) &a0->mUnk_1670)->func_0205b2d0(a0->mUnk_1644, 1);
 }
 
 void func_0205a38c(struct Unk0205a38cZ *a0, s32 a1) {

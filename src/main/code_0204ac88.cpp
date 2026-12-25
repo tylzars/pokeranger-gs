@@ -821,7 +821,7 @@ void *func_0204b854(struct Unk0202272c *a0, s32 a1) {
 }
 
 s32 func_0204b860(struct Unk0202272c *a0) {
-    return func_0202272c(a0);
+    return ((UnkStruct_0202272c *) a0)->func_0202272c();
 }
 
 UnkStruct_020bcf0c::~UnkStruct_020bcf0c() {}

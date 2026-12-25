@@ -595,7 +595,8 @@ struct Unkov003_0210029cD;
 
 struct Unkov003_0210029cE;
 
-void func_ov003_0210029c(Unkov003_0210029c *a0) {
+void CSkyScene::func_ov003_0210029c() {
+    Unkov003_0210029c *a0 = (Unkov003_0210029c *) this;
     Unk0200ce64 *v1;
     struct Unkov003_0210029cE **v2;
     struct Unkov003_0210029cD **v3;

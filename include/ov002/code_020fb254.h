@@ -47,7 +47,6 @@ void func_ov002_020fb808(struct Unkov002_020fb808Y *a0);
 void func_ov002_020fb938(struct Unk020b617c_11 *a0);
 s32 func_ov002_020fba30(struct Unkov002_020fba30 *a0);
 s32 func_ov002_020fbab8(struct Unkov002_020fbab8 *a0);
-void func_ov002_020fbb40(struct Unkov002_020fbb40X *a0, s32 a1);
 
 struct Unk020108b8_13;
 struct Unkov002_020fce4cX;
@@ -60,10 +59,8 @@ struct Unkov002_020fbddcX;
 void func_ov002_020fbddc(struct Unkov002_020fbddcX *a0, s32 a1);
 void func_ov002_020fc528(struct Unkov002_020fc528W *a0, s32 a1);
 void func_ov002_020fc708(struct Unkov002_020fc708X *a0, s32 a1);
-void func_ov002_020fca70(struct Unkov002_020fca70X *a0, s32 a1);
 void func_ov002_020fcc00(struct Unkov002_020fcc00W *a0, s32 a1);
 void func_ov002_020fce4c(struct Unkov002_020fce4cX *a0, s32 a1);
-void func_ov002_020fd02c(struct Unk020108b8_13 *a0, s32 a1);
 
 #include "main/code_02003060.h"
 #include "main/code_0201071c.h"

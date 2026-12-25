@@ -42,7 +42,7 @@ void CFieldMenuScene::func_v10() {
     func_0200910c((void *) v1, 0x10000e5);
     a0->mUnk_10 = 0;
     a0->mUnk_2504 = -1;
-    func_0201620c((struct Unk020161dc_5 *) &a0->mUnk_14, 1, 0);
+    ((UnkStruct_02016094 *) &a0->mUnk_14)->func_0201620c(1, 0);
     func_02018354((struct Unk02018354Y_2 *) &a0->mUnk_14, 0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
     func_02016c84((struct Unk02016c84Y *) &a0->mUnk_14, 0, 1, data_020bd32c.func_0205c3a4_inline2());
     func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_14, 0, 2, data_020bd32c.func_0205c3a4_inline()->mUnk_00_1);

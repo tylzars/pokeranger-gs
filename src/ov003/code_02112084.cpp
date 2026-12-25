@@ -476,7 +476,7 @@ s32 CSkyUpper::func_v5() {
     if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
         mUnk_0c->func_v7();
     }
-    ::func_ov003_02112c34((struct Unkov003_02112c34Y *) (s32) this);
+    ((CSkyUpper *) ((s32) this))->func_ov003_02112c34();
     return 1;
 }
 
@@ -524,7 +524,7 @@ void CSkyUpper::func_ov003_02112b94(s32 a1) {
     }
     v2 = &data_020b61b0;
     mUnk_10 = 1;
-    if (func_02022580((s32) v2, 1) != 0) {
+    if (((UnkStruct_020b61b0 *) ((s32) v2))->func_02022580(1) != 0) {
         return;
     }
     ((UnkStruct_020b61b0 *) ((s32) v2))->func_02022538(1, 0xf, 1);

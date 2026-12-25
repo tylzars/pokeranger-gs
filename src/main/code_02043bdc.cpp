@@ -121,7 +121,7 @@ static inline u8 func_02043e98_inline(u8 *p, s32 i) {
     return (p[i / 4] >> (i % 4 << 1)) & 3;
 }
 
-s32 func_02043e98(s32 a0, s32 a1) {
+s32 UnkStruct_020422a4::func_02043e98(s32 a1) {
     return func_02043e98_inline(data_020b93c8, a1);
 }
 

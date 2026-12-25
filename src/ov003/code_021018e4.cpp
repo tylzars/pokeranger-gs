@@ -198,14 +198,14 @@ void CStaffrollContext::func_ov003_02101ce0() {
     mUnk_e60.mUnk_420 |= 2;
 }
 
-void func_ov003_02101d48(CSkyContext *a0, s32 a1) {
+void CSkyContext::func_ov003_02101d48(s32 a1) {
     struct Unk0200e61cZ *v1;
 
-    v1 = (Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) &a0->mUnk_e08, a1, 0, 5);
+    v1 = (Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) &mUnk_e08, a1, 0, 5);
     if (v1 == 0) {
         return;
     }
-    func_0200e920((Unk0200e724Z *) &a0->mUnk_e08, v1);
+    func_0200e920((Unk0200e724Z *) &mUnk_e08, v1);
 }
 
 CSkyContext::~CSkyContext() {}

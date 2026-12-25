@@ -234,8 +234,8 @@ static inline u32 PlttAddr_6200(Pltt6200 *p) {
 static inline void PlttBase_6200(u32 addr, s32 fmt) {
     reg_G3_TEXPLTT_BASE = addr >> (4 - (fmt == 2));
 }
-void func_ov003_020e6200(s32 a0) {
-    Trail6200 *p = (Trail6200 *) a0;
+void CCaptureStylerLine::func_ov003_020e6200() {
+    Trail6200 *p = (Trail6200 *) (s32) this;
     if (p->mUnk_08 < 2) {
         return;
     }
@@ -293,8 +293,8 @@ void func_ov003_020e6200(s32 a0) {
 
 extern const u8 data_ov003_02119654[];
 
-void func_ov003_020e6550(s32 a0) {
-    Trail6550 *p = (Trail6550 *) a0;
+void CCaptureStylerLine::func_ov003_020e6550() {
+    Trail6550 *p = (Trail6550 *) (s32) this;
     u32 col = p->mUnk_49;
     u32 i;
     if (p->mUnk_4c != 0) {
@@ -339,8 +339,8 @@ void func_ov003_020e6550(s32 a0) {
     G3_End();
 }
 
-void func_ov003_020e6774(s32 a0) {
-    Trail6550 *p = (Trail6550 *) a0;
+void CCaptureStylerLine::func_ov003_020e6774() {
+    Trail6550 *p = (Trail6550 *) (s32) this;
     u32 col = p->mUnk_49;
     u32 i;
     if (p->mUnk_4c != 0) {

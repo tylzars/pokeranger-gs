@@ -106,16 +106,12 @@ struct Unkov003_02106bbc_112 {
 extern class UnkStruct_020bd444 data_020bd444;
 
 void func_02060010(u8 *a0);
-s32 func_0206003c(s32 a0);
 void func_02060148(struct Unk02060148 *a0, s32 a1, s32 a2);
 void func_020601cc(void *a0);
 void func_020601d0(s32 a0);
 void func_020601d4(s32 *a0, void *a1);
 void func_020601dc(u8 *a0);
-void func_0206038c(struct Unk0206038cZ *a0);
 s32 func_02060444(struct Unk020601d4_2 *a0);
 void func_0206063c(s32 a0);
-void func_02060640(struct Unk0206084cZ *a0);
-void func_0206084c(struct Unk0206084cZ *a0);
 void func_02060980(struct Unk0206084cZ *a0, s32 a1);
 s32 func_02060aa8(struct Unk02060e54Z *a0, s32 a1);

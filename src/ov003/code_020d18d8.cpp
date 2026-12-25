@@ -745,7 +745,7 @@ struct Unkov003_020d2284U {
 
 extern u8 data_020b7c78[];
 
-void func_ov003_020d2284(struct Unkov003_020d2284Z **a0) {
+void CCaptureContext::func_ov003_020d2284() {
     struct Unkov003_020d2284X *v1;
     struct Unkov003_020d2284V *v2;
     u32 v3;
@@ -756,7 +756,7 @@ void func_ov003_020d2284(struct Unkov003_020d2284Z **a0) {
     struct Unkov003_020d2284U *v8;
 
     v1 = ((struct Unkov003_020d2284X *) &data_020b797c);
-    v2 = (Unkov003_020d2284V *) ((*a0)->mUnk_50(a0));
+    v2 = (Unkov003_020d2284V *) (func_v20());
     v3 = data_020b797c.mUnk_00;
     v4 = &v2->mUnk_20;
     v5 = 0;

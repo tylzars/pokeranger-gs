@@ -3,8 +3,10 @@
 #include "ov027/code_020db13c.h"
 #include "ov027/code_020e3550_ov027.h"
 #include "ov027/code_020e57a4.h"
+#include "ov027/code_020db65c_types.h"
 
-void func_ov027_020e6460(s32 a0, s32 a1, s32 a2) {
+void UnkStruct_ov027_020e537c::func_ov027_020e6460(s32 a1, s32 a2) {
+    s32 a0 = (s32) this;
     struct Unkov027_020e6e70Z *v1;
     void *v2;
     void *v3;
@@ -30,7 +32,8 @@ void func_ov027_020e6460(s32 a0, s32 a1, s32 a2) {
     func_ov027_020e3e24(v4);
 }
 
-void func_ov027_020e6554(s32 a0) {
+void UnkStruct_ov027_020e537c::func_ov027_020e6554() {
+    s32 a0 = (s32) this;
     void *v1;
     struct Unkov027_020e7710Z *v2;
     void *v3;
@@ -51,7 +54,8 @@ void func_ov027_020e6554(s32 a0) {
     func_ov027_020e3e24(v4);
 }
 
-void func_ov027_020e65fc(s32 a0, s32 a1) {
+void UnkStruct_ov027_020e537c::func_ov027_020e65fc(s32 a1) {
+    s32 a0 = (s32) this;
     void *v1;
     void *v2;
     void *v3;
@@ -68,10 +72,11 @@ void func_ov027_020e65fc(s32 a0, s32 a1) {
     func_ov027_020e3e24(v2);
     func_ov027_020e3e24(v3);
     func_ov027_020e3e24(v4);
-    func_ov027_020e669c(a0, a1);
+    ((UnkStruct_ov027_020e537c *) a0)->func_ov027_020e669c(a1);
 }
 
-void func_ov027_020e669c(s32 a0, s32 a1) {
+void UnkStruct_ov027_020e537c::func_ov027_020e669c(s32 a1) {
+    s32 a0 = (s32) this;
     void *v1;
     void *v2;
     void *v3;
@@ -92,7 +97,7 @@ void func_ov027_020e669c(s32 a0, s32 a1) {
     func_ov027_020e3ff8(v4, a1);
 }
 
-void func_ov027_020e6764(s32 *a0) {
+void UnkStruct_ov027_020e537c::func_ov027_020e6764() {
     s32 v1;
     void *v2;
     void *v3;
@@ -100,11 +105,11 @@ void func_ov027_020e6764(s32 *a0) {
     void *v5;
     s32 v6;
 
-    v1 = ((CRangerNetScene *) (*a0))->func_ov027_020db22c();
-    v2 = func_ov027_020e57d8((s32) a0, 4);
-    v3 = func_ov027_020e57d8((s32) a0, 5);
-    v4 = func_ov027_020e57d8((s32) a0, 6);
-    v5 = func_ov027_020e57d8((s32) a0, 7);
+    v1 = ((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db22c();
+    v2 = func_ov027_020e57d8((s32) ((s32 *) this), 4);
+    v3 = func_ov027_020e57d8((s32) ((s32 *) this), 5);
+    v4 = func_ov027_020e57d8((s32) ((s32 *) this), 6);
+    v5 = func_ov027_020e57d8((s32) ((s32 *) this), 7);
     func_ov027_020e3f70(v2);
     func_ov027_020e3f00(v2, 0, 0xa);
     func_ov027_020e3e24(v2);
@@ -125,7 +130,7 @@ void func_ov027_020e6764(s32 *a0) {
     func_ov027_020e3e24(v5);
 }
 
-void func_ov027_020e6860(s32 *a0) {
+void UnkStruct_ov027_020e537c::func_ov027_020e6860() {
     void *v1;
     void *v2;
     void *v3;
@@ -136,19 +141,19 @@ void func_ov027_020e6860(s32 *a0) {
     s32 v8;
     s32 v9;
 
-    v1 = func_ov027_020e57d8((s32) a0, 4);
-    v2 = func_ov027_020e57d8((s32) a0, 5);
-    v3 = func_ov027_020e57d8((s32) a0, 6);
-    v4 = func_ov027_020e57d8((s32) a0, 7);
+    v1 = func_ov027_020e57d8((s32) ((s32 *) this), 4);
+    v2 = func_ov027_020e57d8((s32) ((s32 *) this), 5);
+    v3 = func_ov027_020e57d8((s32) ((s32 *) this), 6);
+    v4 = func_ov027_020e57d8((s32) ((s32 *) this), 7);
     func_ov027_020e3de0(v2, 1, 0xd9, 0);
     func_ov027_020e3e24(v2);
     v5 = 9;
     v6 = 0;
     v7 = 1;
     func_ov027_020e3eb8(v1, 0xd);
-    v8 = ((CRangerNetScene *) (*a0))->func_ov027_020db13c() != 0 ? 0 : 3;
+    v8 = ((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db13c() != 0 ? 0 : 3;
     func_ov027_020e3de0(v1, 8, 0x75, v8);
-    if (((CRangerNetScene *) (*a0))->func_ov027_020daff4() != 0) {
+    if (((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020daff4() != 0) {
         func_ov027_020e3f00(v1, 9, 0xa);
         func_ov027_020e3e24(v1);
         func_ov027_020e3f90(v1);
@@ -159,9 +164,9 @@ void func_ov027_020e6860(s32 *a0) {
         func_ov027_020e3e24(v1);
     }
     func_ov027_020e3eb8(v3, 0xd);
-    v9 = ((CRangerNetScene *) (*a0))->func_ov027_020db19c() != 0 ? 0 : 3;
+    v9 = ((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db19c() != 0 ? 0 : 3;
     func_ov027_020e3de0(v3, 9, 0x79, v9);
-    if (((CRangerNetScene *) (*a0))->func_ov027_020db058() != 0) {
+    if (((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db058() != 0) {
         func_ov027_020e3e6c(v3, v6);
         func_ov027_020e3f00(v3, v5, 0xa);
         func_ov027_020e3e24(v3);
@@ -176,7 +181,7 @@ void func_ov027_020e6860(s32 *a0) {
     func_ov027_020e3ff8(v4, 0);
 }
 
-void func_ov027_020e69e8(s32 *a0) {
+void UnkStruct_ov027_020e537c::func_ov027_020e69e8() {
     s32 v1;
     void *v2;
     void *v3;
@@ -188,23 +193,23 @@ void func_ov027_020e69e8(s32 *a0) {
     s32 v9;
     s32 v10;
 
-    v1 = ((CRangerNetScene *) (*a0))->func_ov027_020db22c();
-    v2 = func_ov027_020e57d8((s32) a0, 0xd9);
-    v3 = func_ov027_020e57d8((s32) a0, 0x75);
-    v4 = func_ov027_020e57d8((s32) a0, 0x79);
-    v5 = func_ov027_020e57d8((s32) a0, 0xda);
+    v1 = ((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db22c();
+    v2 = func_ov027_020e57d8((s32) ((s32 *) this), 0xd9);
+    v3 = func_ov027_020e57d8((s32) ((s32 *) this), 0x75);
+    v4 = func_ov027_020e57d8((s32) ((s32 *) this), 0x79);
+    v5 = func_ov027_020e57d8((s32) ((s32 *) this), 0xda);
     func_ov027_020e3e6c(v2, 0xa);
     func_ov027_020e3f70(v2);
     func_ov027_020e3f00(v2, 9, 0xa);
     func_ov027_020e3e24(v2);
     v6 = 1;
-    if (((CRangerNetScene *) (*a0))->func_ov027_020daff4() != 0) {
+    if (((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020daff4() != 0) {
         func_ov027_020e3f70(v3);
         func_ov027_020e3f00(v3, v6, 0xa);
         v6 = 6;
     }
     func_ov027_020e3e24(v3);
-    if (((CRangerNetScene *) (*a0))->func_ov027_020db058() != 0) {
+    if (((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db058() != 0) {
         func_ov027_020e3f70(v4);
         func_ov027_020e3f00(v4, v6, 0xa);
     }
@@ -215,7 +220,7 @@ void func_ov027_020e69e8(s32 *a0) {
     func_ov027_020e3de0(v3, 2, 4, 0);
     func_ov027_020e3f00(v3, 8, 0xa);
     func_ov027_020e3e24(v3);
-    v7 = ((CRangerNetScene *) (*a0))->func_ov027_020db10c() != 0 ? 0 : 3;
+    v7 = ((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db10c() != 0 ? 0 : 3;
     func_ov027_020e3de0(v2, 1, 5, v7);
     func_ov027_020e3e6c(v2, 0xa);
     func_ov027_020e3f90(v2);
@@ -224,7 +229,7 @@ void func_ov027_020e69e8(s32 *a0) {
     v9 = 0xa;
     func_ov027_020e3f70(v4);
     func_ov027_020e3eb8(v4, v8);
-    v10 = ((CRangerNetScene *) (*a0))->func_ov027_020db30c() != 0 ? 3 : 0;
+    v10 = ((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db30c() != 0 ? 3 : 0;
     func_ov027_020e3de0(v4, 4, 6, v10);
     if (v1 != 0) {
         func_ov027_020e3f00(v4, 0xa, 0xa);
@@ -240,16 +245,16 @@ void func_ov027_020e69e8(s32 *a0) {
     func_ov027_020e3ff8(v5, 0);
 }
 
-void func_ov027_020e6c10(s32 *a0) {
+void UnkStruct_ov027_020e537c::func_ov027_020e6c10() {
     void *v1;
     void *v2;
     void *v3;
     void *v4;
 
-    v1 = func_ov027_020e57d8((s32) a0, 0xd9);
-    v2 = func_ov027_020e57d8((s32) a0, 0x75);
-    v3 = func_ov027_020e57d8((s32) a0, 0x79);
-    v4 = func_ov027_020e57d8((s32) a0, 0xda);
+    v1 = func_ov027_020e57d8((s32) ((s32 *) this), 0xd9);
+    v2 = func_ov027_020e57d8((s32) ((s32 *) this), 0x75);
+    v3 = func_ov027_020e57d8((s32) ((s32 *) this), 0x79);
+    v4 = func_ov027_020e57d8((s32) ((s32 *) this), 0xda);
     func_ov027_020e3f00(v1, 0, 0xa);
     func_ov027_020e3f70(v1);
     func_ov027_020e3e24(v1);
@@ -259,7 +264,7 @@ void func_ov027_020e6c10(s32 *a0) {
     func_ov027_020e3f00(v2, 8, 0xa);
     func_ov027_020e3fa0((struct Unkov027_020e6e70Z *) v2);
     func_ov027_020e3e24(v2);
-    if (((CRangerNetScene *) (*a0))->func_ov027_020db058() != 0) {
+    if (((CRangerNetScene *) (*((s32 *) this)))->func_ov027_020db058() != 0) {
         func_ov027_020e3f70(v3);
         func_ov027_020e3f00(v3, 6, 0xa);
     }
@@ -267,7 +272,8 @@ void func_ov027_020e6c10(s32 *a0) {
     func_ov027_020e3e24(v4);
 }
 
-void func_ov027_020e6cf8(struct Unkov027_020e6cf8Y *a0, s32 *a1, s32 a2) {
+void UnkStruct_ov027_020e537c::func_ov027_020e6cf8(s32 *a1, s32 a2) {
+    struct Unkov027_020e6cf8Y *a0 = (struct Unkov027_020e6cf8Y *) this;
     s32 *v1;
     struct Unkov027_020e6cf8Z *v2;
     s32 v3;
@@ -332,7 +338,8 @@ void func_ov027_020e6cf8(struct Unkov027_020e6cf8Y *a0, s32 *a1, s32 a2) {
     } while (v8 < 3);
 }
 
-void func_ov027_020e6e70(struct Unkov027_020e6e70Y *a0) {
+void UnkStruct_ov027_020e537c::func_ov027_020e6e70() {
+    struct Unkov027_020e6e70Y *a0 = (struct Unkov027_020e6e70Y *) this;
     struct Unkov027_020e6e70Z *v1;
     s32 v2;
     s32 v3;

@@ -123,7 +123,7 @@ void CFieldMenuSuspendScene::func_v10() {
     data_020aa770.func_0200910c(0x10000eb);
     data_020b617c.func_02021c8c();
     data_020aa7a0.func_02009db0();
-    func_0201620c((Unk020161dc_5 *) &mUnk_10, 1, 0);
+    ((UnkStruct_02016094 *) &mUnk_10)->func_0201620c(1, 0);
     ((Unk0205f6d4 *) &mUnk_2398)->func_0205f88c();
     data_020bd32c.func_0205e43c(0, 0);
     func_020228ec((Unk020228ec *) (Unk020b6208 *) func_020227d8(), 0x41);
@@ -146,7 +146,7 @@ s32 CFieldMenuSuspendScene::func_v2() {
     s32 v1;
 
     func_02017f4c((Unk02017f7cY *) &mUnk_10, 0x1000);
-    func_0206003c((s32) &mUnk_2398);
+    ((UnkStruct_0206003c *) ((s32) &mUnk_2398))->func_0206003c();
     data_020b4da4.func_0201d5b4();
     v1 = mUnk_24e0;
     if (v1 == 0) {

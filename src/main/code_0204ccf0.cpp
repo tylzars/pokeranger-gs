@@ -80,7 +80,7 @@ s32 CCommuFieldUpperNormal::func_v7() {
     if (mUnk_16c != 0) {
         func_0204e620((struct Unk0204e9e8Y *) mUnk_16c);
     }
-    ::func_0204da00((struct Unk0204cd84_2 *) this);
+    func_0204da00();
     v5 = data_020aa0c8.mUnk_1c;
     data_020aa0c8.func_02000ff0(1);
     ::func_0204cf2c(this);

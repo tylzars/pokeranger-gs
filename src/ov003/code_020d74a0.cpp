@@ -304,8 +304,8 @@ s32 CCaptureUpperResultScreen::func_v5() {
                 a0->mUnk_243c = v4;
                 a0->mUnk_2440 = &a0->mUnk_243c->mUnk_f0;
                 ((CCaptureUpperResultScreen *) a0)->func_ov003_020d7fc0();
-                func_0201620c((Unk020161dc_5 *) a0->mUnk_08, 1,
-                              ((CCaptureContext *) ((*(s32 *) &data_ov003_0211e224)))->func_ov003_020d4088());
+                ((UnkStruct_02016094 *) a0->mUnk_08)
+                    ->func_0201620c(1, ((CCaptureContext *) ((*(s32 *) &data_ov003_0211e224)))->func_ov003_020d4088());
                 func_02018354((Unk02018354Y_2 *) a0->mUnk_08, 1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
                 a0->mUnk_239c = 1;
             }

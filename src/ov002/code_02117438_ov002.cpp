@@ -309,7 +309,8 @@ struct Unkov002_02116a40 {
     /* 2730 */ s32 mUnk_2730;
 };
 
-void func_ov002_02117d90(struct Unkov002_02116a40 *a0) {
+void CReleaseScene::func_ov002_02117d90() {
+    struct Unkov002_02116a40 *a0 = (struct Unkov002_02116a40 *) this;
     s32 v1;
     s32 v4;
 

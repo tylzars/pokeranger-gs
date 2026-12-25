@@ -51,8 +51,8 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_23ec, 0x1000238, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_2408, 0x100023a, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_2424, 0x1000239, 0);
-                func_0201620c((struct Unk020161dc_5 *) &a->mUnk_08, 1,
-                              ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088());
+                ((UnkStruct_02016094 *) &a->mUnk_08)
+                    ->func_0201620c(1, ((CCaptureContext *) data_ov003_0211e224.mUnk_00)->func_ov003_020d4088());
                 func_02018354((struct Unk02018354Y_2 *) &a->mUnk_08, 1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
                 a->mUnk_24a8 = 1;
             }

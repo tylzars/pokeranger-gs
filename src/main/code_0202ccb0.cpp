@@ -173,7 +173,6 @@ void CEnvEffectRain::func_v8(u32 a1) {
     }
 }
 
-void func_0202d8d0(struct Unk0202cf6c *a0, s32 a1, s32 a2);
 extern const struct Unk0209bdb8 data_0209bf68;
 
 static inline s32 func_0202cf6c_inline() {
@@ -313,7 +312,7 @@ void CEnvEffectRain::func_v29() {
             if (p->mUnk_04 != 0) {
                 p->mUnk_04--;
             } else {
-                ::func_0202d8d0((struct Unk0202cf6c *) this, p->mUnk_08, p->mUnk_0c);
+                func_0202d8d0(p->mUnk_08, p->mUnk_0c);
                 p->mUnk_24 = (y + (-8 - func_0202cf6c_inline() % 16)) << 12;
                 p->mUnk_04 = func_0202cf6c_inline() % 4 + 2;
             }
@@ -459,7 +458,8 @@ struct Unk0202cf6cC {
 
 extern const struct Unk0209bdb8 data_0209bf68;
 
-void func_0202d8d0(struct Unk0202cf6c *a0, s32 a1, s32 a2) {
+void CEnvEffectRain::func_0202d8d0(s32 a1, s32 a2) {
+    struct Unk0202cf6c *a0 = (struct Unk0202cf6c *) this;
     s32 v3;
     struct Unk0202cf6cC *v2;
     s32 v1;

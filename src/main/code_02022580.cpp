@@ -22,6 +22,7 @@
 #include "registers.h"
 #include "main/code_020667e0.h"
 #include "main/code_02005188.h"
+#include "main/code_02022000.h"
 
 void (*data_020a8738[31])(void) = {(void (*)(void)) func_02057684,
                                    (void (*)(void)) func_020576b8,
@@ -96,11 +97,11 @@ const struct Unk02022d24X data_02096ce8[11] = {{0x48, 1, 0x37},    {0xde, 1, 0x3
 u8 data_020a3020[12] = "savemain";
 u8 data_020a302c[12] = "loadmain";
 
-s32 func_02022580(s32 a0, s32 a1) {
+s32 UnkStruct_020b61b0::func_02022580(s32 a1) {
     if (a1 == 0) {
-        return ((CFaderBase *) a0)->func_020223a4();
+        return ((CFaderBase *) (s32) this)->func_020223a4();
     }
-    return ((CFaderBase *) ((a0 + 0x24)))->func_020223a4();
+    return ((CFaderBase *) (((s32) this + 0x24)))->func_020223a4();
 }
 
 void UnkStruct_020b61b0::func_020225a0(s32 a1) {
@@ -179,7 +180,8 @@ s32 CCsv2BinData::func_v2() {
     return 1;
 }
 
-s32 func_0202272c(struct Unk0202272c *a0) {
+s32 UnkStruct_0202272c::func_0202272c() {
+    struct Unk0202272c *a0 = (struct Unk0202272c *) this;
     struct Unk0202272cB *v1;
 
     v1 = a0->mUnk_18;

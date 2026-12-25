@@ -278,8 +278,8 @@ void CCapturePlayer::func_ov003_020e21c8(Unk020031ac *a1, CCaptureCircle *a2, s3
     mUnk_23f = 0xf;
 }
 
-void func_ov003_020e22d4(s32 a0) {
-    CCapturePlayer *p = (CCapturePlayer *) a0;
+void CCapturePlayer::func_ov003_020e22d4() {
+    CCapturePlayer *p = (CCapturePlayer *) (s32) this;
     s32 v1 __attribute__((aligned(4)));
     s32 v4;
     u32 v6;

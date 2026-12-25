@@ -35,7 +35,7 @@ void CMultiPlayQuestResultScene::func_v22() {
 
     v1 = (s32) new UnkStruct_02016094();
     a0->mUnk_23c4 = (UnkStruct_02016094 *) v1;
-    func_0201620c((struct Unk020161dc_5 *) a0->mUnk_23c4, 1, 0);
+    ((UnkStruct_02016094 *) a0->mUnk_23c4)->func_0201620c(1, 0);
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0xd1);
     func_0200910c((void *) a0->mUnk_2398, 0x100010c);
     func_0200910c((void *) a0->mUnk_2398, 0x10000f5);
@@ -47,7 +47,7 @@ void CMultiPlayQuestResultScene::func_v22() {
     ((CMultiPlayQuestResultScene *) a0)->func_ov026_020e1730();
     func_ov026_020e1d1c((s32) a0);
     func_ov026_020e1dcc((void *) a0);
-    ::func_ov026_020e1dd0((struct Unkov026_020e1dd0 *) a0);
+    ((CMultiPlayQuestResultScene *) a0)->func_ov026_020e1dd0();
     v2 = (s32) new CAnimatedDoubleDigitCounter((s32) &a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
     a0->mUnk_25c8 = (CAnimatedDoubleDigitCounter *) v2;
     v3 =
@@ -189,7 +189,8 @@ struct Unkov026_020e1dd0 {
 static inline s32 sel(s32 a, s32 i) {
     return a - 3 == i;
 }
-void func_ov026_020e1dd0(struct Unkov026_020e1dd0 *a0) {
+void CMultiPlayQuestResultScene::func_ov026_020e1dd0() {
+    struct Unkov026_020e1dd0 *a0 = (struct Unkov026_020e1dd0 *) this;
     s32 v1;
     s32 v2;
     s32 v3;

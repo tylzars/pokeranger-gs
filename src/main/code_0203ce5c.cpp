@@ -190,7 +190,8 @@ struct Unk0203d030B_2 {
 };
 
 // non-matching: sched
-void func_0203d030(struct Unk0203d030 *a0) {
+void CEnvEffectMorpthPrimTri::func_0203d030() {
+    struct Unk0203d030 *a0 = (struct Unk0203d030 *) this;
     void *v5;
     u8 sp0[20];
     struct Unk0203d030B_2 *v1;

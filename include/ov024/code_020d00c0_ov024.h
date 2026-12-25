@@ -25,5 +25,3 @@ struct Unkov024_020d1108 {
 };
 
 extern const struct Unkov024_020d1108 data_ov024_020d1108[];
-
-void func_ov024_020d1030(struct Unkov024_020d077c *a0);

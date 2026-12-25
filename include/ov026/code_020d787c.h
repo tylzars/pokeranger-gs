@@ -53,5 +53,3 @@ class CMultiPlayLevelUpScene;
 extern s32 data_ov026_020e6d60;
 
 class CMultiPlayLevelUpScene;
-
-void func_ov026_020d9424(s32 a0);

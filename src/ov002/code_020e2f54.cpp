@@ -198,10 +198,10 @@ CFieldToSignState::~CFieldToSignState() {}
 CFieldToTitleState::CFieldToTitleState() {}
 
 void CFieldToTitleState::func_v0(CFieldContext *a1) {
-    if (func_02022580((s32) &data_020b61b0, 0) != 1 && data_020b61b0.func_02022664(0) == 0) {
+    if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(0) != 1 && data_020b61b0.func_02022664(0) == 0) {
         ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 0x1e, 1);
     }
-    if (func_02022580((s32) &data_020b61b0, 1) != 1 &&
+    if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(1) != 1 &&
         ((UnkStruct_020b61b0 *) (((s32) &data_020b61b0)))->func_02022664(1) == 0) {
         ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(1, 0x1e, 1);
     }
@@ -349,10 +349,10 @@ CFieldChapterJumpState::~CFieldChapterJumpState() {}
 CFieldRestartState::CFieldRestartState() {}
 
 void CFieldRestartState::func_v0(CFieldContext *a1) {
-    if (func_02022580((s32) &data_020b61b0, 0) != 1) {
+    if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(0) != 1) {
         ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(0, 0xf, 1);
     }
-    if (func_02022580((s32) &data_020b61b0, 1) == 1) {
+    if (((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022580(1) == 1) {
         return;
     }
     ((UnkStruct_020b61b0 *) ((s32) &data_020b61b0))->func_02022538(1, 0xf, 1);

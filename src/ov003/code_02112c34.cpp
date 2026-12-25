@@ -40,7 +40,8 @@ struct Unkov003_02112c34Y {
     /* 10 */ s32 mUnk_10;
 };
 
-void func_ov003_02112c34(struct Unkov003_02112c34Y *a0) {
+void CSkyUpper::func_ov003_02112c34() {
+    struct Unkov003_02112c34Y *a0 = (struct Unkov003_02112c34Y *) this;
     s32 v1;
     void *v2;
     struct Unkov003_02112c34Z **v3;

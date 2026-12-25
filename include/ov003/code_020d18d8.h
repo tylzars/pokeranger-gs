@@ -81,4 +81,3 @@ void func_ov003_020d1b94(struct Unkov003_020d1b94Y *a0);
 struct Unkov003_020d18d8;
 struct Unkov003_020d1a14;
 void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, struct Unkov003_020d1a14 *a1);
-void func_ov003_020d2284(struct Unkov003_020d2284Z **a0);

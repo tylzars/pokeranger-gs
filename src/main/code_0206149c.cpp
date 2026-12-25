@@ -307,7 +307,7 @@ void CMultiPlayMenuScene::func_v9() {
 void CMultiPlayMenuScene::func_v10() {
     ((CBinaryFileLoadManage *) ((*(s32 *) ((u8 *) &data_020aa2d4))))
         ->func_02002960(0, (void *) ((u8 *) data_020a92f0), 0x2f, (void *) ((u8 *) data_020a9250));
-    func_0201620c((struct Unk020161dc_5 *) ((s32) this + 0x10), 1, 0);
+    ((UnkStruct_02016094 *) (((s32) this + 0x10)))->func_0201620c(1, 0);
     mUnk_239c->func_0202210c();
     func_v22();
     mUnk_23a8 = 1;

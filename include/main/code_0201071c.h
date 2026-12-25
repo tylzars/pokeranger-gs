@@ -119,7 +119,6 @@ struct Unk02010a20T {
     /* f9 */ u8 mUnk_f9;
 };
 
-void func_02010938(Unk02010938 *a0);
 void func_02010968(void *a0, s32 a1);
 s32 func_020109d8(struct Unk020109d8Z *a0, s32 a1);
 void func_02010a04(CSkyCapturePokemon *p, s32 a1, CActor *a2);

@@ -424,7 +424,6 @@ void func_ov003_020f4504(struct Unkov003_020f4504 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_020f4540(struct Unkov003_020f4504 *a0);
 void func_ov003_020f457c(struct Unkov003_020f4504_4 *a0);
 void func_ov003_020f4698(struct Unkov003_020f4698 *a0, s32 a1);
-void func_ov003_020f46e0(s32 a0);
 void func_ov003_020f4768(struct Unkov003_020f4768 *a0);
 void func_ov003_020f4810(struct Unkov003_020f4810 *a0, s32 a1, s32 a2);
 void func_ov003_020f483c(struct Unkov003_020f4504 *a0, s32 a1);

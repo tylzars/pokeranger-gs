@@ -210,8 +210,8 @@ struct Unk02062598_2 {
     /* 2470 */ s32 mUnk_2470;
 };
 
-void func_ov027_020df908(struct Unk02062598_2 *a0) {
-    ((UnkStruct_ov027_020d801c *) a0->mUnk_2424)->func_ov027_020d8110();
+void CRangerNetScene::func_ov027_020df908() {
+    ((UnkStruct_ov027_020d801c *) mUnk_2424)->func_ov027_020d8110();
 }
 
 void func_ov027_020df91c(struct Unkov027_020dfe50 *a0, struct Unkov027_020df91cB *a1, struct Unkov027_020df91cC a2) {

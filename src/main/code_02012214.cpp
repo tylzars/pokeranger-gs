@@ -1,8 +1,10 @@
 #include "types.h"
 #include "main/code_02012214.h"
 #include "main/code_02012314.h"
+#include "main/code_02010000.h"
 
-void func_02012214(Unk02012214 *a0, u32 a1) {
+void UnkStruct_020126e4::func_02012214(u32 a1) {
+    Unk02012214 *a0 = (Unk02012214 *) this;
     s32 v1;
 
     v1 = a0->mUnk_08;

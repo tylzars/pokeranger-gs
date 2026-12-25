@@ -14,6 +14,7 @@
 #include "main/code_020218b4.h"
 #include "main/code_02022000.h"
 #include "main/code_0200148c.h"
+#include "ov008/code_020d00c0.h"
 
 struct Unkov008_020d3f9cZ {
     /* 0000 */ s32 pad_00[4];
@@ -39,7 +40,8 @@ struct Unkov008_020d3f9cX {
     /* 06 */ u16 mUnk_06;
 };
 
-s32 func_ov008_020d3f9c(struct Unkov008_020d3f9cZ *a0) {
+s32 CBrowserScene::func_ov008_020d3f9c() {
+    struct Unkov008_020d3f9cZ *a0 = (struct Unkov008_020d3f9cZ *) this;
     struct Unkov008_020d3f9cY *v1;
     struct Unkov008_020d3f9cX *v2;
     UnkStruct_020b617c *v3;

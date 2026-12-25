@@ -440,7 +440,7 @@ void CCaptureResultState::func_v0(CCaptureContext *p1) {
     a0->mUnk_08 = v3;
     func_ov003_020e2fa4((Unkov003_020de054 *) v3);
     if (a1->mUnk_ac != 0) {
-        func_0205f40c(((u8 *) &data_020bd444));
+        data_020bd444.func_0205f40c();
         func_0205f41c(((u8 *) &data_020bd444), 0x9b5);
     }
     v4 = new COBJText;

@@ -37,8 +37,8 @@ struct Unkov003_020e54e4R {
     /* 44 */ s32 mUnk_44;
 };
 
-s32 func_ov003_020e54e4(s32 a0, s32 a1) {
-    struct Unkov003_020e54e4R *line = (struct Unkov003_020e54e4R *) a0;
+s32 CCaptureStylerLine::func_ov003_020e54e4(s32 a1) {
+    struct Unkov003_020e54e4R *line = (struct Unkov003_020e54e4R *) (s32) this;
     s32 v1;
     u32 v4;
 
@@ -201,7 +201,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
     b0.mUnk_08 = a1;
     b0.mUnk_0c = a2;
     b0.mUnk_04 = b1.mUnk_04;
-    if (CLineBase::mUnk_08 >= 3 && ::func_ov003_020e54e4((s32) this, (s32) &b0) != 0) {
+    if (CLineBase::mUnk_08 >= 3 && ((CCaptureStylerLine *) ((s32) this))->func_ov003_020e54e4((s32) &b0) != 0) {
         ::func_ov003_020e5580((struct Unkov003_020e5580Y *) this, (struct Unkov003_020e5580U *) a3);
         *a4 = 1;
     } else if (mUnk_60 != 0 && func_ov003_020e5ee8((s32) mUnk_60, (s32) &b0, CLineBase::mUnk_08) != 0) {

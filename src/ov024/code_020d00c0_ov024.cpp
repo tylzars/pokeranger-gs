@@ -464,17 +464,18 @@ struct Unkov024_020d077c {
     /* 10 */ struct Unk020c15a8_14 mUnk_10;
 };
 
-void func_ov024_020d1030(struct Unkov024_020d077c *a0) {
+void CPlayerSelectScene::func_ov024_020d1030() {
+    struct Unkov024_020d077c *a0 = (struct Unkov024_020d077c *) this;
     CActor *v1;
     s32 v2;
     CActor *v3;
 
-    v1 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 2);
+    v1 = (CActor *) ::func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 2);
     v1->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
     v1->mUnk_13c = 0;
     v1->func_v6();
     for (v2 = 3; v2 <= 6; v2++) {
-        v3 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, v2);
+        v3 = (CActor *) ::func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, v2);
         v3->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
         v3->mUnk_13c = 0;
         v3->func_v6();

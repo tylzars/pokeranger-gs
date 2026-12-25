@@ -306,14 +306,14 @@ struct Unk020b874c_9 {
     /* 14c */ s32 mUnk_14c[54];
 };
 
-s32 func_02044790(struct Unk020b99f8_13 *a0) {
+s32 UnkStruct_020422a4::func_02044790() {
     s32 v2;
 
     struct Unk020b874c_9 *v1 __attribute__((aligned(4))) = ((struct Unk020b874c_9 *) &data_020b874c);
     v2 = 0;
     do {
-        if (((UnkStruct_020422a4 *) a0)->vfunc_48(v2) != 0 && *(u8 *) ((u8 *) v1 + 0x348) == 0 &&
-            (((UnkStruct_020422a4 *) a0)->func_02043d20(v2 & 0xff) != 1 ||
+        if (((UnkStruct_020422a4 *) this)->vfunc_48(v2) != 0 && *(u8 *) ((u8 *) v1 + 0x348) == 0 &&
+            (((UnkStruct_020422a4 *) this)->func_02043d20(v2 & 0xff) != 1 ||
              (data_020b8a92[v2 & 0xff].mUnk_00 & 0x7f) != 3)) {
             break;
         }
@@ -321,18 +321,18 @@ s32 func_02044790(struct Unk020b99f8_13 *a0) {
         v1++;
     } while (v2 < 4);
     if (v2 < 4) {
-        if (((UnkStruct_020422a4 *) a0)->vfunc_74() == 0) {
+        if (((UnkStruct_020422a4 *) this)->vfunc_74() == 0) {
             data_020b8cc0.mUnk_bfb = data_020b8cc0.mUnk_c04 == 0 ? v2 & 0xff : (v2 + 5) & 0xff;
         }
-    } else if (((UnkStruct_020422a4 *) a0)->func_020441a8() <= 0) {
-        if (((UnkStruct_020422a4 *) a0)->vfunc_74() == 0) {
+    } else if (((UnkStruct_020422a4 *) this)->func_020441a8() <= 0) {
+        if (((UnkStruct_020422a4 *) this)->vfunc_74() == 0) {
             data_020b8cc0.mUnk_bfb = data_020b8cc0.mUnk_c04 == 0 ? 4 : 9;
         }
     } else {
         return 0;
     }
     if (((data_020b7cc0.mUnk_a8c.mUnk_d0 & 4) != 0) == 0) {
-        ((UnkStruct_020422a4 *) a0)->func_020440b4(2);
+        ((UnkStruct_020422a4 *) this)->func_020440b4(2);
     }
     return 1;
 }

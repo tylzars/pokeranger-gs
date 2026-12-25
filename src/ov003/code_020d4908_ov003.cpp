@@ -102,7 +102,7 @@ void func_ov003_020d4cd4(struct Unk0205b1f8 *a0) {
     }
     v2 = 0;
     do {
-        func_0205b16c(((s32) a0 + v2 * 0x5d4));
+        ((UnkStruct_0205aec4 *) (((s32) a0 + v2 * 0x5d4)))->func_0205b16c();
         v2++;
     } while (v2 < 3);
     a0->mUnk_1000.mUnk_17c.func_v3();
@@ -160,11 +160,11 @@ struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s
         a0->mUnk_1000.mUnk_2b8 = 0x1f;
         a0->mUnk_1000.mUnk_524 = 0xc;
         func_0205b3bc((struct Unk0205b3bc *) a0->mUnk_5d4, 0x1f);
-        func_0205b2d0((struct Unk0205b2d0 *) a0->mUnk_5d4, a1 - 1, a2);
+        ((UnkStruct_0205aec4 *) a0->mUnk_5d4)->func_0205b2d0(a1 - 1, a2);
     }
-    func_0205b2d0((struct Unk0205b2d0 *) a0->mUnk_ba8, a1, a2);
-    func_0205b1f8((struct Unk0205b1f8_2 *) a0, 0xc000, -0xc000, 0xd);
-    func_0205b2d0((struct Unk0205b2d0 *) a0, a1, a2);
+    ((UnkStruct_0205aec4 *) a0->mUnk_ba8)->func_0205b2d0(a1, a2);
+    ((UnkStruct_0205aec4 *) a0)->func_0205b1f8(0xc000, -0xc000, 0xd);
+    ((UnkStruct_0205aec4 *) a0)->func_0205b2d0(a1, a2);
     v2 = &a0->mUnk_1000;
     v2->mUnk_528 = 0;
     return v2;

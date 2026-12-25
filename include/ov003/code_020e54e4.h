@@ -29,7 +29,6 @@ struct Unkov003_020e6070B {
 };
 
 s32 func_ov003_020e5ff8(struct Unkov003_020e5dec_8 *a0, struct Unkov003_020de9c0 *a1);
-s32 func_ov003_020e54e4(s32 a0, s32 a1);
 void func_ov003_020e5580(struct Unkov003_020e5580Y *a0, struct Unkov003_020e5580U *a1);
 s32 func_ov003_020e5c58(struct Unkov003_020e5c58Z *a0, s32 a1);
 s32 func_ov003_020e5cec(s32 a0, s32 a1, s32 a2);

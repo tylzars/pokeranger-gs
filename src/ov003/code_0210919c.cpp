@@ -185,7 +185,7 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     struct Unkov028_020dd188_2 *v2;
     struct Unkov028_020dd188_2 *v3;
 
-    func_0205f40c((u8 *) &data_020bd444);
+    data_020bd444.func_0205f40c();
     func_0205f41c((u8 *) &data_020bd444, 0x9b5);
     a0->mUnk_08 = &a1->mUnk_23b0->mUnk_8c;
     data_020bd32c.func_0205c4b0(0, *a0->mUnk_08);

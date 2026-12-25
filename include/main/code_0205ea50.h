@@ -145,7 +145,6 @@ void func_0205f390(u8 *a0, s32 a1);
 struct Unkov003_020e2fa4X *func_0205f3c4(void *a0, s32 a1);
 struct Unk020a88c0 *func_0205f3e4(u32 a0);
 s32 func_0205f3fc(s32 a0);
-void func_0205f40c(u8 *a0);
 void func_0205f41c(u8 *a0, s32 a1);
 void *func_0205f450(void *a0, s32 a1);
 void func_0205f47c(u8 *a0, s32 a1);

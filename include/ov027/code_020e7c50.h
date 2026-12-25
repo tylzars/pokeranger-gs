@@ -13,12 +13,9 @@ extern const s32 data_ov027_020ea474[8];
 /* pairs of a message and the number that goes with it */
 extern const s32 data_ov027_020ea524[14];
 
-void func_ov027_020e812c(s32 *a0);
-void func_ov027_020e8240(s32 a0);
 void func_ov027_020e8290(void *a0);
 s32 func_ov027_020e8400(s32 *a0);
 void func_ov027_020e84f4(void *a0);
-void func_ov027_020e8588(void *a0);
 
 class CRangerNetScene;
 struct Unk02016750;

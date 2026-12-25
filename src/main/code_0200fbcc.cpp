@@ -546,7 +546,7 @@ void func_0201046c(struct Unk0201046cY *a0, s32 a1) {
                         v5 = 0x7ff0;
                     }
                 }
-                func_02012214((Unk02012214 *) a0->mUnk_20, v5);
+                ((UnkStruct_020126e4 *) a0->mUnk_20)->func_02012214(v5);
                 a0->mUnk_124 = v5;
             }
         }

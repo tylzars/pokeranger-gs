@@ -31,7 +31,6 @@
 #include "ov002/code_0211b408.h"
 
 struct Unk0202272c;
-s32 func_0202272c(struct Unk0202272c *a0);
 void *func_0205f25c(void *a0, s32 a1);
 
 struct Unkov002_0210b5bc_24 {
@@ -754,11 +753,11 @@ void func_ov003_020dfb58(CCapturePlayer *a0, s32 a1, s32 a2, s32 a3) {
     if (v1 > 0xf0000) {
         v1 = 0xf0000;
     }
-    func_0205b2d0((Unk0205b2d0 *) v8, (s32) a1, (s32) 0);
+    ((UnkStruct_0205aec4 *) v8)->func_0205b2d0((s32) a1, (s32) 0);
     if (a1 < 0xa) {
-        func_0205b1f8((Unk0205b1f8_2 *) a0->mUnk_44b0, (s32) (v1 - 0xc000), (s32) (v2 - 0x8000), (s32) 0xc);
+        ((UnkStruct_0205aec4 *) a0->mUnk_44b0)->func_0205b1f8((s32) (v1 - 0xc000), (s32) (v2 - 0x8000), (s32) 0xc);
     } else {
-        func_0205b1f8((Unk0205b1f8_2 *) a0->mUnk_44b0, (s32) (v1 - 0x6000), (s32) (v2 - 0x8000), (s32) 0xc);
+        ((UnkStruct_0205aec4 *) a0->mUnk_44b0)->func_0205b1f8((s32) (v1 - 0x6000), (s32) (v2 - 0x8000), (s32) 0xc);
     }
     v10 = &a0->mUnk_3ce0;
     v10->func_v9(v1, v2 + 0x6000);
@@ -950,7 +949,7 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
         u32 v6 = v.mUnk_00_4;
         u32 v7 = v.mUnk_00_8;
         u32 v8 = v.mUnk_00_12;
-        s32 v9 = func_0202272c((struct Unk0202272c *) &data_020bd4c0);
+        s32 v9 = ((UnkStruct_0202272c *) &data_020bd4c0)->func_0202272c();
         for (long v10 = 0; v10 < v9; v10++) {
             struct Unkov003_0205f578_13 *v11 = (struct Unkov003_0205f578_13 *) data_020bd4c0.func_0205f578(v10);
             if (v11->mUnk_00 == a1) {
@@ -1205,7 +1204,7 @@ s32 func_ov003_020e00f8(struct Unkov003_020dd790_3 *a0, s32 a1) {
     a0->mUnk_20[a0->mUnk_1e].mUnk_02 = 0;
     a0->mUnk_20[a0->mUnk_1e].mUnk_0d = 0;
     v2 = (struct Unkov003_020ffa44_4 *) func_ov003_020ffa44((struct Unkov003_020d2284 *) data_ov003_0211e224.mUnk_00);
-    v3 = func_0202272c((struct Unk0202272c *) &data_020bd4c0);
+    v3 = ((UnkStruct_0202272c *) &data_020bd4c0)->func_0202272c();
     for (v4 = 0; v4 < v3; v4++) {
         v5 = (s32 *) data_020bd4c0.func_0205f578(v4);
         if (*v5 != a1) {

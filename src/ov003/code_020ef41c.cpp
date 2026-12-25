@@ -702,8 +702,8 @@ void CSkyCapturePokemon::func_ov003_020efd88() {
             v6 = 0xffff;
         }
         mUnk_1ea = v6;
-        if ((u32) mUnk_1ea > (u32)::func_ov003_020f1e60((Unkov003_020f0b38 *) this)) {
-            mUnk_1ea = (u32)::func_ov003_020f1e60((Unkov003_020f0b38 *) this);
+        if ((u32) mUnk_1ea > (u32) func_ov003_020f1e60()) {
+            mUnk_1ea = (u32) func_ov003_020f1e60();
         }
         func_ov003_020f483c((Unkov003_020f4504 *) &mUnk_720, mUnk_1ea);
         return;

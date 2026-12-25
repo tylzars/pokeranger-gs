@@ -89,7 +89,7 @@ void Unk020bd32c::func_0205e02c(s32 a1, s32 a2) {
     func_0205bd10_inline()->mUnk_18d0[a1].mUnk_00_4 = (u8) a2;
 }
 
-s32 func_0205e068(void *a0, s32 a1) {
+s32 Unk020bd32c::func_0205e068(s32 a1) {
     return func_0205bd10_inline()->mUnk_18d0[a1].mUnk_00_4;
 }
 
@@ -97,7 +97,7 @@ void Unk020bd32c::func_0205e094(s32 a1, s32 a2) {
     func_0205bd10_inline()->mUnk_18d0[a1].mUnk_00_8 = (u8) a2;
 }
 
-s32 func_0205e0d0(void *a0, s32 a1) {
+s32 Unk020bd32c::func_0205e0d0(s32 a1) {
     return func_0205bd10_inline()->mUnk_18d0[a1].mUnk_00_8;
 }
 

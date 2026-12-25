@@ -37,5 +37,4 @@ extern const struct Unk0209bdb8 data_0209c344[];
 struct Unk0203d578;
 struct Unk0203d578B;
 struct Unk0203d578C;
-void func_0203d030(struct Unk0203d030 *a0);
 void func_0203d578(struct Unk0203d578 *a0, struct Unk0203d578B *a1, struct Unk0203d578C *a2);

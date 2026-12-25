@@ -562,7 +562,8 @@ void CPlayerGauge::func_0205add8(s32 a1) {
     a0->mUnk_1000.mUnk_630 = 0xa;
 }
 
-s32 func_0205ae88(struct Unk020b617c_33 *a0) {
+s32 CPlayerGauge::func_0205ae88() {
+    struct Unk020b617c_33 *a0 = (struct Unk020b617c_33 *) this;
     s32 v2;
 
     v2 = 0;
@@ -580,20 +581,20 @@ void func_0205aea4(struct Unk0205aea4 *a0, s32 a1) {
     a0->mUnk_0c = 0;
 }
 
-void func_0205aec4(struct Unk0205aec4Y *a0) {
+void UnkStruct_0205aec4::func_0205aec4() {
     s32 v1;
     CActor *v2;
 
     v1 = 0;
-    if (a0->mUnk_04 > 0) {
-        v2 = (CActor *) &a0->mUnk_58;
+    if (mUnk_04 > 0) {
+        v2 = (CActor *) &mUnk_58;
         do {
             func_02010668(v2, 0, 0);
             v1++;
             v2++;
-        } while (v1 < a0->mUnk_04);
+        } while (v1 < mUnk_04);
     }
-    a0->mUnk_0c = 0;
+    mUnk_0c = 0;
 }
 
 struct Unk0205af14X {
@@ -675,7 +676,8 @@ struct Unk0205b08c_2 {
     /* 58 */ CActor mUnk_58[1];
 };
 
-void func_0205b08c(struct Unk0205b08c_2 *a0, s32 a1) {
+void UnkStruct_0205aec4::func_0205b08c(s32 a1) {
+    struct Unk0205b08c_2 *a0 = (struct Unk0205b08c_2 *) this;
     s32 v1;
     CActor *v2;
     CActor *v3;
@@ -733,8 +735,8 @@ struct Unk0205b16c {
     /* 10 */ u8 pad_10[0x48];
     /* 58 */ CActor mUnk_58[1];
 };
-void func_0205b16c(s32 a0) {
-    struct Unk0205b16c *p = (struct Unk0205b16c *) a0;
+void UnkStruct_0205aec4::func_0205b16c() {
+    struct Unk0205b16c *p = (struct Unk0205b16c *) (s32) this;
     s32 v1;
     s32 v2;
 
@@ -770,7 +772,8 @@ struct Unk0205b1f8_2 {
     /* 58 */ CActor mUnk_58[1];
 };
 
-void func_0205b1f8(struct Unk0205b1f8_2 *a0, s32 a1, s32 a2, s32 a3) {
+void UnkStruct_0205aec4::func_0205b1f8(s32 a1, s32 a2, s32 a3) {
+    struct Unk0205b1f8_2 *a0 = (struct Unk0205b1f8_2 *) this;
     s32 v1;
     s32 v2;
     CActor *v3;
@@ -833,7 +836,8 @@ struct Unk0205b2d0 {
     /* 58 */ CActor mUnk_58[1];
 };
 
-void func_0205b2d0(struct Unk0205b2d0 *a0, s32 a1, s32 a2) {
+void UnkStruct_0205aec4::func_0205b2d0(s32 a1, s32 a2) {
+    struct Unk0205b2d0 *a0 = (struct Unk0205b2d0 *) this;
     s32 v1;
     s32 v2;
     s32 v3;

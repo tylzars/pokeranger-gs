@@ -65,7 +65,7 @@ void Unk020bd32c::func_0205c5c8() {
     func_0205bd10_inline()->mUnk_00_2 = 1;
 }
 
-void func_0205c668(s32 a0) {
+void Unk020bd32c::func_0205c668() {
     func_0205bd10_inline()->mUnk_1ce8 = 0;
     func_0205bd10_inline()->mUnk_1cec = 0;
     func_0205bd10_inline()->mUnk_1df0 = -1;

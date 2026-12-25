@@ -52,25 +52,25 @@ const struct Unkov003_0210c870 *data_ov003_0211d350[11] = {
     data_ov003_021197c0, data_ov003_021197d0, data_ov003_021197b4, data_ov003_021197e2,
     data_ov003_021197f4, data_ov003_021197c4, data_ov003_021197ee};
 
-void func_ov003_0210c32c(CSkyPlayer *a0) {
-    switch (a0->mUnk_258) {
+void CSkyPlayer::func_ov003_0210c32c() {
+    switch (mUnk_258) {
         case 4:
-            ((CSkyPlayer *) a0)->func_ov003_0210d1f0();
+            ((CSkyPlayer *) this)->func_ov003_0210d1f0();
             break;
         case 2:
-            if (((CSkyPlayer *) a0)->func_ov003_0210d054() == 1) {
-                a0->mUnk_258 = 3;
+            if (((CSkyPlayer *) this)->func_ov003_0210d054() == 1) {
+                mUnk_258 = 3;
             }
             break;
         case 0xc:
             ((CStaffrollContext *) data_ov003_02123148)->func_ov003_02101c74();
             break;
         case 0xb:
-            ((CSkyPlayer *) a0)->func_ov003_0210d338();
+            ((CSkyPlayer *) this)->func_ov003_0210d338();
             break;
         case 8:
-            if (a0->mUnk_25c == 0) {
-                a0->mUnk_258 = 0;
+            if (mUnk_25c == 0) {
+                mUnk_258 = 0;
             }
             break;
         case 0:
@@ -85,9 +85,9 @@ void func_ov003_0210c32c(CSkyPlayer *a0) {
             ((CStaffrollContext *) data_ov003_02123148)->func_ov003_02101ce0();
             break;
     }
-    ((CSkyPlayer *) a0)->func_ov003_0210dea8();
-    ((CSkyPlayer *) a0)->func_ov003_0210c534();
-    ((CSkyPlayer *) a0)->func_ov003_0210dd68();
+    ((CSkyPlayer *) this)->func_ov003_0210dea8();
+    ((CSkyPlayer *) this)->func_ov003_0210c534();
+    ((CSkyPlayer *) this)->func_ov003_0210dd68();
 }
 
 struct Unkov003_0210c3ecZ {
@@ -121,7 +121,8 @@ struct Unkov003_0210c3ecW {
     /* e54 */ struct Unkov003_0210c3ecX *mUnk_e54;
 };
 
-void func_ov003_0210c3ec(Unkov003_0210c3ecY *a0) {
+void CSkyPlayer::func_ov003_0210c3ec() {
+    Unkov003_0210c3ecY *a0 = (Unkov003_0210c3ecY *) this;
     s32 v1;
     struct Unkov003_0210c3ecW *v2;
 
@@ -130,14 +131,14 @@ void func_ov003_0210c3ec(Unkov003_0210c3ecY *a0) {
     switch (v1) {
         case 1:
             ((CStaffrollContext *) v2)->func_ov003_02101c74();
-            func_ov003_0210c91c((Unkov003_0210c91cZ *) a0);
+            ((CSkyPlayer *) a0)->func_ov003_0210c91c();
             ((CSkyPlayer *) a0)->func_ov003_0210ccd8();
             ((CSkyPlayer *) a0)->func_ov003_0210c5ac();
             break;
         case 6:
             a0->mUnk_258 = 7;
         case 7:
-            func_ov003_0210c91c((Unkov003_0210c91cZ *) a0);
+            ((CSkyPlayer *) a0)->func_ov003_0210c91c();
             ((CSkyPlayer *) a0)->func_ov003_0210ccd8();
             ((CSkyPlayer *) a0)->func_ov003_0210c5ac();
             break;
@@ -501,7 +502,7 @@ struct Unkov003_0210c91cZ {
     /* 288 */ s32 mUnk_288;
 };
 
-void func_ov003_0210c91c(Unkov003_0210c91cZ *a0) {
+void CSkyPlayer::func_ov003_0210c91c() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -510,26 +511,26 @@ void func_ov003_0210c91c(Unkov003_0210c91cZ *a0) {
     s32 v6;
     s32 v7;
 
-    v1 = a0->mUnk_262 >> 4 << 1;
-    v2 = a0->mUnk_25c;
+    v1 = mUnk_262 >> 4 << 1;
+    v2 = mUnk_25c;
     v3 = FX_SinCosTable_[v1];
     v4 = FX_SinCosTable_[v1 + 1];
     v5 = (s64) v2 * v4;
-    a0->mUnk_280 = a0->mUnk_280 - (s32) (((s64) v2 * v3 + 0x800) >> 12);
-    a0->mUnk_288 = a0->mUnk_288 - (s32) ((v5 + 0x800) >> 12);
-    v6 = a0->mUnk_280;
+    mUnk_280 = mUnk_280 - (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    mUnk_288 = mUnk_288 - (s32) ((v5 + 0x800) >> 12);
+    v6 = mUnk_280;
     if (v6 < -0x1100000) {
-        a0->mUnk_280 = -0x1100000;
+        mUnk_280 = -0x1100000;
     } else if (v6 > 0x1100000) {
-        a0->mUnk_280 = 0x1100000;
+        mUnk_280 = 0x1100000;
     }
-    v7 = a0->mUnk_288;
+    v7 = mUnk_288;
     if (v7 < -0xcc0000) {
-        a0->mUnk_288 = -0xcc0000;
+        mUnk_288 = -0xcc0000;
         return;
     }
     if (v7 > 0xcc0000) {
-        a0->mUnk_288 = 0xcc0000;
+        mUnk_288 = 0xcc0000;
     }
 }
 

@@ -105,10 +105,10 @@ void func_ov003_020d56f4(Unkov003_020d56f4X *a0, s32 a1) {
     v2 = a0->mUnk_f4 + a0->mUnk_f8;
     v3 = &a0->mUnk_1d4;
     v3->func_v9(a0->mUnk_97f << 0xc, ((CActor *) a0)->func_v11()->mUnk_04 - v2 + 0x6000);
-    func_0205b08c((Unk0205b08c_2 *) a0->mUnk_3a8, a1);
+    ((UnkStruct_0205aec4 *) a0->mUnk_3a8)->func_0205b08c(a1);
     v4 = a0->mUnk_f4 + a0->mUnk_f8;
-    func_0205b1f8((Unk0205b1f8_2 *) a0->mUnk_3a8, a0->mUnk_97e << 0xc,
-                  ((CActor *) a0)->func_v11()->mUnk_04 - v4 + 0x6000, 8);
+    ((UnkStruct_0205aec4 *) a0->mUnk_3a8)
+        ->func_0205b1f8(a0->mUnk_97e << 0xc, ((CActor *) a0)->func_v11()->mUnk_04 - v4 + 0x6000, 8);
     v5 = a0->mUnk_980;
     switch (v5) {
         case 2:
@@ -145,7 +145,7 @@ void func_ov003_020d5830(Unkov003_020d5830_2 *a0) {
     ((CActor *) a0)->func_v3();
     v1 = &a0->mUnk_1d4;
     v1->func_v3();
-    func_0205b16c((s32) a0->mUnk_3a8);
+    ((UnkStruct_0205aec4 *) ((s32) a0->mUnk_3a8))->func_0205b16c();
 }
 
 struct Unkov003_020d5860 {
@@ -177,8 +177,8 @@ void func_ov003_020d5860(Unkov003_020d5860 *a0, s32 a1) {
         a0->mUnk_97e = 0x80;
         a0->mUnk_97f = 0x86;
     }
-    func_0205b2d0((Unk0205b2d0 *) a0->mUnk_3a8, a1, 0);
-    func_0205b1f8((Unk0205b1f8_2 *) a0->mUnk_3a8, 0x7c000, -0x40000, 8);
+    ((UnkStruct_0205aec4 *) a0->mUnk_3a8)->func_0205b2d0(a1, 0);
+    ((UnkStruct_0205aec4 *) a0->mUnk_3a8)->func_0205b1f8(0x7c000, -0x40000, 8);
     ((CActor *) a0)->func_v9(0x60000, 0x5a000);
     func_02013e78((Unk02013b3c *) a0->mUnk_f0, 0x80000, 0, 0, 0xccc);
     ((CActor *) a0)->func_v5(1, 1);
@@ -311,7 +311,7 @@ void func_ov003_020d5c00(Unkov003_0211e524 *a0, s32 a1) {
     }
     UnkStruct_020b61b0 *v3 = &data_020b61b0;
     a0->mUnk_10 = 1;
-    if (func_02022580((s32) v3, 1) != 0) {
+    if (((UnkStruct_020b61b0 *) ((s32) v3))->func_02022580(1) != 0) {
         return;
     }
     ((UnkStruct_020b61b0 *) ((s32) v3))->func_02022538((s32) 1, (s32) 0xf, (s32) 1);
@@ -326,7 +326,7 @@ void func_ov003_020d5c54(Unkov003_020d5c54 *a0, s32 a1) {
     }
     v1 = &data_020b61b0;
     a0->mUnk_10 = 1;
-    if (func_02022580((s32) v1, 1) != 0) {
+    if (((UnkStruct_020b61b0 *) ((s32) v1))->func_02022580(1) != 0) {
         return;
     }
     ((UnkStruct_020b61b0 *) ((s32) v1))->func_02022538(1, 0xf, 1);

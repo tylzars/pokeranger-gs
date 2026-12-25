@@ -8,6 +8,7 @@
 #include "main/code_0205c43c.h"
 #include "main/code_0205d0e8.h"
 #include "unk_virtuals.h"
+#include "main/code_02022000.h"
 
 void UnkStruct_020b617c::func_020218b4() {
     s32 v1;
@@ -74,12 +75,12 @@ struct Unk02021a6c {
     /* 24 */ s32 mUnk_24;
 };
 
-s32 func_02021a6c(struct Unk02021a6c *a0) {
+s32 UnkStruct_020b617c::func_02021a6c() {
     s32 v1;
 
-    v1 = a0->mUnk_20;
+    v1 = mUnk_20;
     if (v1 == -1) {
-        if (v1 == -1 && a0->mUnk_24 == -1) {
+        if (v1 == -1 && mUnk_24 == -1) {
             return 0;
         }
     }

@@ -52,8 +52,6 @@ extern struct UnkStruct_020ed510B data_ov002_021298fc;
 extern struct CFieldActorManage data_ov002_02129960;
 extern struct CFieldActorManage data_ov002_0212c968;
 
-void func_ov002_02114490(struct Unkov002_02114490Y *a0);
-
 #ifdef __cplusplus
 extern "C" {
 #endif

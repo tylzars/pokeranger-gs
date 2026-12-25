@@ -199,7 +199,6 @@ struct Unkov003_020dbfccX {
     /* 0 */ struct Unk02056c28 mUnk_00[1];
 };
 
-s32 func_02053fac(struct Unk02053facW_2 *a0);
 void func_02054620(struct Unk02054620 *a0);
 void func_02054640(struct Unk02054640V *a0);
 s32 func_02054708(struct Unk02054708 *a0);

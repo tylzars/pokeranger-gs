@@ -515,7 +515,8 @@ typedef s32 (*FN)(...);
 extern u8 data_020a2ef8[];
 extern u8 data_020a2f08[];
 
-s32 func_02021394(struct Unk02021394W *a0, s32 a1) {
+s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
+    struct Unk02021394W *a0 = (struct Unk02021394W *) this;
     CBinaryFileLoadManage *v1;
     s32 v2;
     struct Unk02020be0B *v3;
@@ -588,7 +589,8 @@ struct Unk020215a8Z {
 extern u8 data_020a2eec[];
 
 // non-matching: regs, sched
-void func_020215a8(struct Unk020215a8Z *a0, s32 a1) {
+void UnkStruct_0201fa34::func_020215a8(s32 a1) {
+    struct Unk020215a8Z *a0 = (struct Unk020215a8Z *) this;
     s8 *v4;
     s32 v2;
     s32 v3;
@@ -681,7 +683,8 @@ struct Unk02021770 {
     /* 24 */ s32 mUnk_24;
 };
 
-void func_02021770(struct Unk02021770 *a0) {
+void UnkStruct_020b617c::func_02021770() {
+    struct Unk02021770 *a0 = (struct Unk02021770 *) this;
     Unk02005fc4Z *v1;
     Unk02005fc4Z *v2;
 

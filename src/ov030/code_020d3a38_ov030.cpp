@@ -97,7 +97,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             v7 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 1);
             v7->func_v7();
             ((CSignMemoInputState *) a0)->func_v14();
-            func_02020abc((struct Unk0201fd68_3 *) a0->mUnk_0c);
+            ((UnkStruct_0201fd68 *) a0->mUnk_0c)->func_02020abc();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x10);
             ((UnkStruct_020b61b0 *) v1)->func_020224f0(0, 0xf, 2);

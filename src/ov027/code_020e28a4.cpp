@@ -130,7 +130,8 @@ void func_ov027_020e2ae0(struct Unkov027_020e2acc *a0, s32 a1, s32 a2) {
     a0->mUnk_04 = a2;
 }
 
-void func_ov027_020e2ae8(struct Unkov027_020e2ae8Z *a0, s32 a1) {
+void UnkStruct_ov027_020e2acc::func_ov027_020e2ae8(s32 a1) {
+    struct Unkov027_020e2ae8Z *a0 = (struct Unkov027_020e2ae8Z *) this;
     func_02016878((struct Unk02016750 *) a0->mUnk_00, 0, 0x1a, 0);
     func_02016750((struct Unk02016750 *) a0->mUnk_00, 0, 0x1a,
                   (void *) (func_0200918c((void *) a0->mUnk_04, (struct Unk02026704Y *) data_ov027_020ea004[a1 << 1],
@@ -139,9 +140,9 @@ void func_ov027_020e2ae8(struct Unkov027_020e2ae8Z *a0, s32 a1) {
     func_02016900((struct Unk02016900 *) a0->mUnk_00, 0, 0x51);
 }
 
-void func_ov027_020e2b78(s32 *a0) {
-    func_02016900((struct Unk02016900 *) (*a0), 0, 0x50);
-    func_02016878((struct Unk02016750 *) (*a0), 0, 0x1a, 0);
+void UnkStruct_ov027_020e2acc::func_ov027_020e2b78() {
+    func_02016900((struct Unk02016900 *) (*((s32 *) this)), 0, 0x50);
+    func_02016878((struct Unk02016750 *) (*((s32 *) this)), 0, 0x1a, 0);
 }
 
 struct Unkov027_020e2ba8 *func_ov027_020e2ba8(struct Unkov027_020e2ba8 *a0) {
@@ -168,7 +169,8 @@ void func_ov027_020e2bf0(struct Unkov027_020e2ba8 *a0, void *a1, s32 a2, s32 a3)
     a0->mUnk_08 = a3;
 }
 
-void func_ov027_020e2bf8(struct Unkov027_020e2bf8Z *a0) {
+void UnkStruct_ov027_020e2ba8::func_ov027_020e2bf8() {
+    struct Unkov027_020e2bf8Z *a0 = (struct Unkov027_020e2bf8Z *) this;
     s32 v1;
     s32 v2;
 
@@ -292,7 +294,8 @@ Unkov027_020e2c8c *func_ov027_020e2c8c(Unkov027_020e2c8c *a0, s32 a1) {
     }
 }
 
-void func_ov027_020e2e14(struct Unkov027_020e2c8c *a0, s32 a1, s32 a2) {
+void UnkStruct_ov027_020e2ba8::func_ov027_020e2e14(s32 a1, s32 a2) {
+    struct Unkov027_020e2c8c *a0 = (struct Unkov027_020e2c8c *) this;
     s32 v1;
     s32 v2;
 
@@ -318,7 +321,8 @@ void func_ov027_020e2e14(struct Unkov027_020e2c8c *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_ov027_020e2e80(struct Unkov027_020e2c8c *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void UnkStruct_ov027_020e2ba8::func_ov027_020e2e80(s32 a1, s32 a2, s32 a3, s32 a4) {
+    struct Unkov027_020e2c8c *a0 = (struct Unkov027_020e2c8c *) this;
     a0->mUnk_14 = a1;
     a0->mUnk_18 = a2;
     a0->mUnk_1c = a3;
@@ -327,7 +331,8 @@ void func_ov027_020e2e80(struct Unkov027_020e2c8c *a0, s32 a1, s32 a2, s32 a3, s
     func_ov027_020e2f2c(a0, 4);
 }
 
-void func_ov027_020e2eac(struct Unkov027_020e2c8c *a0, s32 a1, char *a2, s32 a3) {
+void UnkStruct_ov027_020e2ba8::func_ov027_020e2eac(s32 a1, char *a2, s32 a3) {
+    struct Unkov027_020e2c8c *a0 = (struct Unkov027_020e2c8c *) this;
     u32 v1;
 
     a0->mUnk_14 = a1;
@@ -338,7 +343,8 @@ void func_ov027_020e2eac(struct Unkov027_020e2c8c *a0, s32 a1, char *a2, s32 a3)
     func_ov027_020e2f2c(a0, 4);
 }
 
-void func_ov027_020e2efc(struct Unkov027_020e2c8c *a0) {
+void UnkStruct_ov027_020e2ba8::func_ov027_020e2efc() {
+    struct Unkov027_020e2c8c *a0 = (struct Unkov027_020e2c8c *) this;
     func_ov027_020e2f2c(a0, 5);
     a0->mUnk_0c = 0x52;
     func_02016878((struct Unk02016750 *) a0->mUnk_04, 0, 0x16, 0);
@@ -486,15 +492,18 @@ void func_ov027_020e348c(struct Unkov027_020e3460 *a0, void *a1, struct Unk02016
     func_ov027_020e3550(a0);
 }
 
-void func_ov027_020e34d0(struct Unkov027_020e34d0Z *a0) {
+void UnkStruct_ov027_020e3460::func_ov027_020e34d0() {
+    struct Unkov027_020e34d0Z *a0 = (struct Unkov027_020e34d0Z *) this;
     a0->mUnk_10 = 0;
 }
 
-s32 func_ov027_020e34dc(struct Unkov027_020e34dcZ *a0) {
+s32 UnkStruct_ov027_020e3460::func_ov027_020e34dc() {
+    struct Unkov027_020e34dcZ *a0 = (struct Unkov027_020e34dcZ *) this;
     return a0->mUnk_10;
 }
 
-void func_ov027_020e34e4(struct Unkov027_020e3460 *a0, s32 a1, s32 a2, s32 a3) {
+void UnkStruct_ov027_020e3460::func_ov027_020e34e4(s32 a1, s32 a2, s32 a3) {
+    struct Unkov027_020e3460 *a0 = (struct Unkov027_020e3460 *) this;
     a0->mUnk_14 = a3;
     func_02016d6c((struct Unk02016c84Y *) a0->mUnk_0c, 0, 0x21, a1);
     func_02016c84((struct Unk02016c84Y *) a0->mUnk_0c, 0, 0x21, 0xc);

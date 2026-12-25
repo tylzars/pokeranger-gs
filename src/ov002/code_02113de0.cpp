@@ -175,7 +175,8 @@ struct Unkov002_02114490Y {
 };
 
 // non-matching: regs, order
-void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
+void CCommuWaitingRoom::func_ov002_02114490() {
+    struct Unkov002_02114490Y *a0 = (struct Unkov002_02114490Y *) this;
     struct Unkov002_02114490Z **v1;
     s32 v2;
     s32 v3;

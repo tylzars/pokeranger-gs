@@ -540,7 +540,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     }
     v4 = v3 + ((Unkov003_020e9b44Z *) func_02041f5c((s32) &data_020b7c78, (s32) a0))->mUnk_4e * 0xa;
     v5 = 0;
-    if (func_0202272c((Unk0202272c *) &data_020b7ca4) > 0) {
+    if (((UnkStruct_0202272c *) &data_020b7ca4)->func_0202272c() > 0) {
         do {
             v6 = (Unk02042074 *) func_02042074((void *) &data_020b7ca4, v5);
             v7 = v6->mUnk_06;
@@ -551,7 +551,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
                 }
             }
             v5++;
-        } while (func_0202272c((Unk0202272c *) &data_020b7ca4) > v5);
+        } while (((UnkStruct_0202272c *) &data_020b7ca4)->func_0202272c() > v5);
     }
     return 0;
 }

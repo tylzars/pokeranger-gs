@@ -127,7 +127,8 @@ void func_ov003_0210de04(Unkov003_0210de04X *a0) {
     ((CActor *) &a0->mUnk_6b8)->func_v6();
 }
 
-void func_ov003_0210dea8(Unkov003_0210a16c *a0) {
+void CSkyPlayer::func_ov003_0210dea8() {
+    Unkov003_0210a16c *a0 = (Unkov003_0210a16c *) this;
     s32 v1;
     s32 v2;
     s32 v3;

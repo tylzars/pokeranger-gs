@@ -480,7 +480,7 @@ void CCapturePlayer::func_ov003_020e0ebc() {
                 a0->mUnk_170.mUnk_4a = 0;
                 func_ov003_020e2e08((Unkov003_020dd790 *) a0, 0x218);
                 func_02010668(&a0->mUnk_3590, a0->mUnk_33b4, 0);
-                func_02010938((Unk02010938 *) &a0->mUnk_3590);
+                ((CActor *) &a0->mUnk_3590)->func_02010938();
                 ((CActor *) &a0->mUnk_3590)->func_v5(1, 1);
                 a0->mUnk_36b8 = 1;
                 a0->mUnk_36c0 = 0x846;
@@ -496,7 +496,7 @@ void CCapturePlayer::func_ov003_020e0ebc() {
                 a0->mUnk_170.mUnk_4a = 0;
                 func_ov003_020e2e08((Unkov003_020dd790 *) a0, 0x218);
                 func_02010668(&a0->mUnk_3590, a0->mUnk_33b4, 0);
-                func_02010938((Unk02010938 *) &a0->mUnk_3590);
+                ((CActor *) &a0->mUnk_3590)->func_02010938();
                 ((CActor *) &a0->mUnk_3590)->func_v5(1, 1);
                 a0->mUnk_36b8 = 1;
                 a0->mUnk_36c0 = 0x846;

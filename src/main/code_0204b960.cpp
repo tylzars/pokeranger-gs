@@ -103,7 +103,8 @@ void func_0204baec(struct Unk0204baecZ *a0, s32 a1) {
     a0->mUnk_2c = 0;
 }
 
-void func_0204bb00(struct Unk0204bb00 *a0, s32 a1, s32 a2) {
+void CCommuIcon::func_0204bb00(s32 a1, s32 a2) {
+    struct Unk0204bb00 *a0 = (struct Unk0204bb00 *) this;
     a0->mUnk_28 = a1;
     a0->mUnk_2c = a2;
     func_0204bb14((struct Unk0204bb00_2 *) a0);
@@ -127,48 +128,36 @@ void func_0204bb14(struct Unk0204bb00_2 *a0) {
     }
 }
 
-struct Unk0204bb5cY {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ CActor *mUnk_08[4];
-    /* 18 */ s32 mUnk_18[1];
-};
-
 extern u8 data_020b97a4;
 
-void func_0204bb5c(struct Unk0204bb5cY *a0) {
+void CCommuIcon::func_0204bb5c() {
     data_020b99f8->vfunc_74();
     u8 *mask = &data_020b97a4;
     for (s32 i = 0; i < 4; i++) {
-        a0->mUnk_18[i] = (*mask & (1 << i)) != 0;
-        if (a0->mUnk_18[i] != 0) {
-            a0->mUnk_08[i]->func_v5(2, 0);
-            func_02010968(a0->mUnk_08[i], 0);
+        mUnk_18[i] = (*mask & (1 << i)) != 0;
+        if (mUnk_18[i] != 0) {
+            mUnk_08[i]->func_v5(2, 0);
+            func_02010968(mUnk_08[i], 0);
         }
     }
 }
 
 extern const s32 data_020a7c74[];
 
-struct Unk0204bbf4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk0200e724Z *mUnk_04;
-    /* 08 */ CActor *mUnk_08[4];
-};
-
-void func_0204bbf4(struct Unk0204bbf4 *a0) {
-    if (a0->mUnk_04 == 0) {
+void CCommuIcon::func_0204bbf4() {
+    if (mUnk_04 == 0) {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        struct Unk02010668 *v1 = func_0200e724(a0->mUnk_04, data_020a7c74[i], -1, 5, 0, 0, 0, 0, 0, 0);
-        if (a0->mUnk_08[i] != 0) {
-            delete a0->mUnk_08[i];
-            a0->mUnk_08[i] = 0;
+        struct Unk02010668 *v1 = func_0200e724(mUnk_04, data_020a7c74[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        if (mUnk_08[i] != 0) {
+            delete mUnk_08[i];
+            mUnk_08[i] = 0;
         }
-        a0->mUnk_08[i] = new CActor;
-        a0->mUnk_08[i]->func_02010668(v1, 0);
-        a0->mUnk_08[i]->mUnk_128 = 1;
-        a0->mUnk_08[i]->mUnk_130 = 0x1400;
+        mUnk_08[i] = new CActor;
+        mUnk_08[i]->func_02010668(v1, 0);
+        mUnk_08[i]->mUnk_128 = 1;
+        mUnk_08[i]->mUnk_130 = 0x1400;
     }
 }
 
@@ -196,11 +185,11 @@ void CCommuIcon::func_v0(s32 a1) {
             if (v5) {
                 func_0204ef0c((struct Unk0204ef0c *) v5->mUnk_04->mUnk_16c, v4);
             }
-            ((CActor *) mUnk_08[i])->func_v5(1, 1);
+            mUnk_08[i]->func_v5(1, 1);
             func_02010968(mUnk_08[i], 0);
             mUnk_18[i] = 1;
         }
-        ((CActor *) mUnk_08[i])->func_v2(1);
+        mUnk_08[i]->func_v2(1);
     }
 }
 

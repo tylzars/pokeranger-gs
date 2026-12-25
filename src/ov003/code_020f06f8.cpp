@@ -110,8 +110,8 @@ void CCapturePokemon::func_v3() {
     }
 }
 
-s32 func_ov003_020f06f8(s32 a0) {
-    CCapturePokemon *p = (CCapturePokemon *) a0;
+s32 CCapturePokemon::func_ov003_020f06f8() {
+    CCapturePokemon *p = (CCapturePokemon *) (s32) this;
     s32 v1;
     CCaptureActorDataManage *m;
     s32 v2;
@@ -153,7 +153,7 @@ s32 func_ov003_020f06f8(s32 a0) {
             p->mUnk_294 = (void *) v5;
             if (v5 != 0) {
                 if (func_ov003_020d1634()) {
-                    p->mUnk_298[0].func_02065a80_inline2(a0);
+                    p->mUnk_298[0].func_02065a80_inline2((s32) this);
                     p->mUnk_298[0].func_020667e0(p->mUnk_294, data_ov003_0211bc74);
                 }
                 p->mUnk_369f = 1;
@@ -193,9 +193,9 @@ s32 func_ov003_020f06f8(s32 a0) {
                 }
                 v18 = p->mUnk_1e6;
                 if (v18 == 0xb5 || v18 == 0x1a1) {
-                    func_ov003_020f1720(p, 3, 0, 0);
+                    ::func_ov003_020f1720(p, 3, 0, 0);
                 } else if (v18 == 0x54 || v18 == 0x19b) {
-                    func_ov003_020f1720(p, 2, 0, 0);
+                    ::func_ov003_020f1720(p, 2, 0, 0);
                 }
             }
             return 0;

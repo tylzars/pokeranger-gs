@@ -246,7 +246,7 @@ void func_ov002_020ed57c(Unkov002_020ed510 *a0, struct Unk01ff8050B **a1) {
         v4 = a0->mUnk_08[v2];
         if (v4 && (u32) (v4->mUnk_04 << 0x1f) >> 0x1f != 0) {
             v5 = v4->mUnk_08;
-            ((CFieldTargetObject *) v4)->func_v29(func_02043e98((s32) a1, (s32) v5));
+            ((CFieldTargetObject *) v4)->func_v29(((UnkStruct_020422a4 *) ((s32) a1))->func_02043e98((s32) v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
                 v7 = func_0204c220(v3, v1);
@@ -329,7 +329,8 @@ void func_ov002_020ed750(struct Unkov002_020ed750 *a0, s32 a1, s32 a2, s32 a3) {
         for (v1 = 0; v1 < a0->mUnk_04; v1++) {
             v2 = a0->mUnk_08[v1];
             if (v2 && (u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0) {
-                ((CFieldTargetObject *) v2)->func_v50((void *) a2, func_02043e98(a3, (u16) v2->mUnk_08), a3);
+                ((CFieldTargetObject *) v2)
+                    ->func_v50((void *) a2, ((UnkStruct_020422a4 *) a3)->func_02043e98((u16) v2->mUnk_08), a3);
             }
         }
     }

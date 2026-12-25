@@ -113,17 +113,11 @@ public:
 };
 
 s32 func_0205aab0(struct Unk020b617c_33 *a0, struct Unk0205aab0 *a1, s32 a2);
-s32 func_0205ae88(struct Unk020b617c_33 *a0);
 void func_0205aea4(struct Unk0205aea4 *a0, s32 a1);
-void func_0205aec4(struct Unk0205aec4Y *a0);
 s32 func_0205af14(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3);
 s32 func_0205afe4(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3);
-void func_0205b08c(struct Unk0205b08c_2 *a0, s32 a1);
-void func_0205b16c(s32 a0);
-void func_0205b1f8(struct Unk0205b1f8_2 *a0, s32 a1, s32 a2, s32 a3);
 void func_0205b270(s32 a0, R6Part_2 a1, s32 a2);
 void func_0205b294(struct Unk0205b294 *a0, s32 a1);
-void func_0205b2d0(struct Unk0205b2d0 *a0, s32 a1, s32 a2);
 void func_0205b3b4(struct Unk0205b3b4 *a0, s32 a1);
 void func_0205b3bc(struct Unk0205b3bc *a0, s32 a1);
 void func_0205b3ec(struct Unk0205b3ec *a0, s32 a1, s32 a2);
