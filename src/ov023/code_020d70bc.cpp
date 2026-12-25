@@ -481,14 +481,9 @@ void CWaterPlayerControl::func_v0(struct Unkov023_020d7374B *a1) {
     func_ov023_020d69ec(mUnk_04, &b0);
 }
 
-struct Unkov023_020d7408Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
 struct Unkov023_020d7408Y {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unkov023_020d7408Z **mUnk_04;
+    /* 04 */ CActor *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
@@ -500,36 +495,26 @@ struct Unkov023_020d7408X {
     /* 0d */ u8 mUnk_0d;
 };
 
-// non-matching: regs
 s32 func_ov023_020d7408(struct Unkov023_020d7408Y *a0) {
-    struct Unkov023_020d7408X *v1 __attribute__((aligned(4)));
-    s32 v2;
-    struct Unkov023_020d7408Z **v3;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    Unk020031ac pos;
-
-    v1 = (struct Unkov023_020d7408X *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
-    v2 = 0;
+    struct Unkov023_020d7408X *v1 __attribute__((aligned(4))) =
+        (struct Unkov023_020d7408X *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+    s32 moved = 0;
     if (v1->mUnk_0d != 0) {
-        v3 = a0->mUnk_04;
-        pos = *(Unk020031ac *) ((*v3)->mUnk_2c(v3));
-        v9 = (v1->mUnk_06 << 0xc) - pos.mUnk_00;
-        v10 = pos.mUnk_04 - pos.mUnk_04;
-        v11 = v9 < 0 ? -v9 : v9;
-        if (v11 >= 0x8000) {
-            v12 = 0xa000;
-            if (v9 <= 0) {
-                v12 = -v12;
+        Unk020031ac pos = *a0->mUnk_04->func_v11();
+        s32 dx = (v1->mUnk_06 << 0xc) - pos.mUnk_00;
+        s32 dy = pos.mUnk_04 - pos.mUnk_04;
+        s32 dist = dx < 0 ? -dx : dx;
+        if (dist >= 0x8000) {
+            s32 step = 0xa000;
+            if (dx <= 0) {
+                step = -step;
             }
-            a0->mUnk_08 = pos.mUnk_00 + v12;
-            a0->mUnk_0c = pos.mUnk_04 + v10;
-            v2 = 1;
+            a0->mUnk_08 = pos.mUnk_00 + step;
+            a0->mUnk_0c = pos.mUnk_04 + dy;
+            moved = 1;
         }
     }
-    return v2;
+    return moved;
 }
 
 s32 func_ov023_020d74a4(CWaterPlayerControl *a0, struct Unkov023_020d7374B *a1) {

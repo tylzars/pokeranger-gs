@@ -1,3 +1,4 @@
+#include "registers.h"
 #include "main/code_0201ab68.h"
 #include "code_02069274.h"
 #include "code_020744a4.h"
@@ -318,21 +319,21 @@ struct Unk0201af9cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order
-void func_0201af9c(struct Unk0201af9c *a0, s32 a1, struct Unk020aa7d4_4 *a2) {
-    s32 v1;
-    s32 v2;
-    struct Unk0201af9cZ sp0;
+static inline void func_0201af9c_draw(struct Unk0200b95c *cell, s32 x, s32 y, struct Unk0200b91c *anim) {
+    struct Unk0201af9cZ pos;
 
+    pos.mUnk_00 = x;
+    pos.mUnk_04 = y;
+    func_0200b95c(cell, GX_GetOBJVRamModeChar(), anim, (void *) &pos);
+}
+
+void func_0201af9c(struct Unk0201af9c *a0, s32 a1, struct Unk020aa7d4_4 *a2) {
     if (a0->mUnk_04 == 0) {
         return;
     }
-    v1 = a0->mUnk_2c->mUnk_2c;
-    sp0.mUnk_04 = a0->mUnk_18 * 0x1000;
-    sp0.mUnk_00 = a0->mUnk_14 * 0x1000;
-    a2 = v1 == 0 ? ((struct Unk020aa7d4_4 *) &data_020aa7d4) : ((struct Unk020aa7d4_4 *) &data_020aa7d4[1]);
-    v2 = *(volatile s32 *) 0x4000000;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_34, v2 & 0x300010, (struct Unk0200b91c *) a2, (void *) &sp0);
+    func_0201af9c_draw((struct Unk0200b95c *) &a0->mUnk_34, a0->mUnk_14 * 0x1000, a0->mUnk_18 * 0x1000,
+                       a0->mUnk_2c->mUnk_2c == 0 ? (struct Unk0200b91c *) &data_020aa7d4
+                                                 : (struct Unk0200b91c *) &data_020aa7d4[1]);
 }
 
 void CMenuExtObj::func_v8() {}

@@ -613,14 +613,12 @@ extern s32 data_0209bee4[];
 extern const s32 data_0209bf10[];
 extern const s32 data_0209bf3c[];
 
-// non-matching: regs, sched
+// non-matching: regs, order
 void CEnvEffectLenzFlare::func_v27(s32 a1) {
     struct Unk0202be24 *a0 = (struct Unk0202be24 *) this;
     s32 v1;
     struct Unk0202be24D *v2;
-    s32 v3;
     s32 v4;
-    s32 v5;
 
     v1 = 0;
     a0->mUnk_4c8->mUnk_00 = v1;
@@ -640,25 +638,23 @@ void CEnvEffectLenzFlare::func_v27(s32 a1) {
                 v2->mUnk_48 = -0x4000;
                 func_02030620((struct Unk0209bdd8 *) &data_0209bebc, (struct Unk02030620 *) &v2->mUnk_50);
                 v2->mUnk_50.mUnk_00 = 1;
-                v3 = 0x1000;
+                v2->mUnk_3c = 0x1000;
             } else {
                 v2->mUnk_1a = data_0209bf10[v1];
-                v3 = data_0209bee4[v1];
                 v2->mUnk_48 = -(data_0209be64[v1] << 0xc);
+                v2->mUnk_3c = data_0209bee4[v1];
             }
-            v2->mUnk_3c = v3;
             v4 = v2->mUnk_48;
             v2->mUnk_4c = v4;
             v2->mUnk_00 = v4;
             v2->mUnk_04 = 0;
             if (a0->mUnk_3cc == 1) {
                 v2->mUnk_24 = 0;
-                v5 = 0x30;
+                v2->mUnk_28 = 0x30;
             } else {
-                v5 = v1 + 0x31;
                 v2->mUnk_24 = data_0209bf3c[v1];
+                v2->mUnk_28 = v1 + 0x31;
             }
-            v2->mUnk_28 = v5;
             v2->mUnk_2c = a0->mUnk_88;
             v2->mUnk_30 = a0->mUnk_8c + v1 * 0x20;
             v2->mUnk_04 = 0;

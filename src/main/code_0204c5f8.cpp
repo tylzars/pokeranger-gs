@@ -15,6 +15,7 @@
 #include "main/code_0204e55c.h"
 #include "mi_memory.h"
 #include "ov002/code_020d2f50.h"
+#include "ov002/code_020d6408.h"
 
 s32 data_020a7ce4[3] = {0x12, 0x13, 0x14};
 s32 data_020a7d08[4] = {6, 7, 8, 9};
@@ -39,7 +40,6 @@ static inline BOOL func_0204c5f8_inline3(struct Unk02016704 *a) {
     return a->mUnk_30 == 5;
 }
 
-// non-matching: regs, order
 s32 CCommuFieldUpperNormal::func_v5() {
     s32 b;
     struct Unk02016fb8X *d;
@@ -204,10 +204,8 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (mUnk_2f8->func_v9() == 0) {
                 break;
             }
-            struct Unk01ff8050B **g = (struct Unk01ff8050B **) data_ov002_021260e0;
-            g = (struct Unk01ff8050B **) (*g)->mUnk_2c(g, -1);
-            struct Unk0204c5f8 *h = (struct Unk0204c5f8 *) (*g)->mUnk_2c(g);
-            func_v12(h->mUnk_00 >> 15, h->mUnk_04 >> 15);
+            Unk020031ac *pos = data_ov002_021260e0->func_v11(-1)->func_v11();
+            func_v12(pos->mUnk_00 >> 15, pos->mUnk_04 >> 15);
             mUnk_304 = 6;
             func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
         }

@@ -533,30 +533,27 @@ struct Unkov002_0211d084U {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs, order
 s32 func_ov002_0211d084(struct Unkov002_0211d084Z *a0) {
-    s32 v1;
-    struct Unkov002_0211d084X *v2;
-    s32 v3;
-    s32 v5;
-    struct Unkov002_0211d084W *v6;
-
-    v1 = a0->mUnk_04;
-    v2 = (Unkov002_0211d084X *) (data_020bd32c.mUnk_00);
-    v3 = data_020bd32c.mUnk_04;
-    v5 = v1 + Bit0(v2->mUnk_00[v3]) * 2;
-    if (v1 == 0) {
-        v2->mUnk_30[v3].mUnk_00 = 0;
+    s32 state = a0->mUnk_04;
+    Unkov002_0211d084X *table = (Unkov002_0211d084X *) (data_020bd32c.mUnk_00);
+    s32 index = data_020bd32c.mUnk_04;
+    s32 *slot = &table->mUnk_00[index];
+    s32 bit = Bit0(*slot);
+    s32 id = a0->mUnk_00;
+    s32 value = state + bit * 2;
+    if (state == 0) {
+        *(u16 *) &slot[12] = 0;
     }
-    data_020bd508.mUnk_00 = a0->mUnk_00;
-    data_020bd508.mUnk_02 = v5;
+    state = value;
+    data_020bd508.mUnk_00 = id;
+    data_020bd508.mUnk_02 = state;
     data_020bd508.mUnk_04 = 0x80;
     data_020bd508.mUnk_08 = 0x60;
     data_020bd508.mUnk_0c = 1;
-    v6 = (Unkov002_0211d084W *) (data_ov002_021260e0);
-    if (v6) {
-        v6->mUnk_1f18 = 0xf;
-        v6->mUnk_1f1c = 0;
+    Unkov002_0211d084W *ctx = (Unkov002_0211d084W *) (data_ov002_021260e0);
+    if (ctx) {
+        ctx->mUnk_1f18 = 0xf;
+        ctx->mUnk_1f1c = 0;
     }
     return 0;
 }

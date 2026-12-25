@@ -266,7 +266,7 @@ void CDemoLogoState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
     func_ov028_020d2924((struct Unkov028_020d2924_4 *) a1, 1, 0, 1);
-    v1 = func_0207331c((u16 *) 0x400006c) > 0 ? 2 : 1;
+    v1 = func_0207331c((vu16 *) 0x400006c) > 0 ? 2 : 1;
     func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, v1);
     func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, v1);
     mUnk_04 = 1;
@@ -357,7 +357,7 @@ void CDemoLogoState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             }
             break;
         case 6:
-            v6 = func_0207331c((u16 *) 0x400006c);
+            v6 = func_0207331c((vu16 *) 0x400006c);
             if (v6 < 0) {
                 v6 = -v6;
             }

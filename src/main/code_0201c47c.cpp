@@ -91,7 +91,10 @@ struct Unk0201c65cS {
     /* 5c */ struct Unk0201c65cA *mUnk_5c;
 };
 
-// non-matching: regs, sched
+static inline s32 func_0201c65c_area(struct Unk0201c65cB *p) {
+    return p->mUnk_30 * p->mUnk_34;
+}
+
 void func_0201c65c(void *b0, s32 a1, s32 a2, s32 a3) {
     s32 a0 = (s32) b0;
     s32 v2;
@@ -121,8 +124,8 @@ void func_0201c65c(void *b0, s32 a1, s32 a2, s32 a3) {
         if (v4 < ((struct Unk0201c65cS *) a0)->mUnk_5c[i].mUnk_0c) {
             v4 = ((struct Unk0201c65cS *) a0)->mUnk_5c[i].mUnk_0c;
         }
-        if (v5 < ((struct Unk0201c65cS *) a0)->mUnk_58[i].mUnk_34 * ((struct Unk0201c65cS *) a0)->mUnk_58[i].mUnk_30) {
-            v5 = ((struct Unk0201c65cS *) a0)->mUnk_58[i].mUnk_34 * ((struct Unk0201c65cS *) a0)->mUnk_58[i].mUnk_30;
+        if (v5 < func_0201c65c_area(&((struct Unk0201c65cS *) a0)->mUnk_58[i])) {
+            v5 = func_0201c65c_area(&((struct Unk0201c65cS *) a0)->mUnk_58[i]);
         }
         for (j = 0; j < ((struct Unk0201c65cS *) a0)->mUnk_5c[i].mUnk_0c; j++) {
             ((struct Unk0201c65cD *) (a0 + i * 0x108))->mUnk_bc[j] =

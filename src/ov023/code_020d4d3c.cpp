@@ -883,7 +883,6 @@ struct Unk0204f75c {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-// non-matching: size
 struct Unkov023_020d57e8V {
     s32 x, y;
 };
@@ -893,18 +892,19 @@ static inline struct Unkov023_020d57e8V mk_(s32 x, s32 y) {
     r.y = y;
     return r;
 }
-// non-matching: frame, regs, sched
+static inline void func_ov023_020d57e8_put(struct Unk020108b8_5 *a0, struct Unkov023_020d57e8V q) {
+    ((struct Unkov023_020d57e8V *) &a0->mUnk_1d8.mUnk_04)->x = q.x;
+    ((struct Unkov023_020d57e8V *) &a0->mUnk_1d8.mUnk_04)->y = q.y + (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08);
+}
+
+// non-matching: regs
 void func_ov023_020d57e8(struct Unk020108b8_5 *a0) {
     struct Unkov023_020d9488 *g = (struct Unkov023_020d9488 *) &data_ov023_020d9470.mUnk_18;
     if (((s32) a0->mUnk_1d8.mUnk_00 & 0x80000000) != 0) {
-        struct Unkov023_020d57e8V q;
-        q = mk_(((struct Unkov023_020d57e8V *) ((UnkVirtuals *) a0)->func_v11())->x, g->mUnk_1dc.mUnk_04);
-        ((struct Unkov023_020d57e8V *) &a0->mUnk_1d8.mUnk_04)->x = q.x;
-        ((struct Unkov023_020d57e8V *) &a0->mUnk_1d8.mUnk_04)->y = q.y + (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08);
+        func_ov023_020d57e8_put(
+            a0, mk_(((struct Unkov023_020d57e8V *) ((UnkVirtuals *) a0)->func_v11())->x, g->mUnk_1dc.mUnk_04));
     } else {
-        struct Unkov023_020d57e8V q = *(struct Unkov023_020d57e8V *) &a0->mUnk_2d54;
-        ((struct Unkov023_020d57e8V *) &a0->mUnk_1d8.mUnk_04)->x = q.x;
-        ((struct Unkov023_020d57e8V *) &a0->mUnk_1d8.mUnk_04)->y = q.y + (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08);
+        func_ov023_020d57e8_put(a0, *(struct Unkov023_020d57e8V *) &a0->mUnk_2d54);
     }
     if (func_ov023_020d5a7c((struct Unk020108b8_6 *) a0, (struct Unkov023_020d5a7cY *) &g->mUnk_1dc) != 1) {
         return;

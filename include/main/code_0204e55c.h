@@ -75,6 +75,7 @@ public:
 
     /* 28cc */ struct Unk0200a910 mUnk_28cc;
     /* 2924 */ s32 mUnk_2924;
+    /* 2928 */ u8 pad_2928[0x4];
 };
 
 extern char data_020a7eb4[];

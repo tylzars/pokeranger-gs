@@ -265,34 +265,20 @@ s32 func_ov004_0226f680(s32 a0, struct Unkov004_0226f680 *a1) {
     return 0;
 }
 
-// non-matching: size
 s32 func_ov004_0226f71c(struct Unkov004_0226f680 *a0) {
-    struct Unkov004_0226f680 *v1;
-    struct Unkov004_0226f680 *v3;
-    s32 v2;
-    s32 v4;
+    s32 i;
 
-    v1 = a0;
     if ((*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a90 != 2) {
         return -1;
     }
-    ((s32(*)()) MI_CpuFill8)(a0, 0, 0x780);
-    v2 = 0;
-    v3 = v1;
-    v4 = 0;
-    do {
-        v2++;
-        v3->mUnk_00 = v4;
-        v3++;
-    } while (v2 < 0x10);
-    if ((*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a88 > 0) {
-        do {
-            if (func_ov004_0226f680(v4, v1) == -1) {
-                break;
-            }
-            v4++;
-            v1++;
-        } while (v4 < (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a88);
+    MI_CpuFill8(a0, 0, 0x780);
+    for (i = 0; i < 0x10; i++) {
+        a0[i].mUnk_00 = 0;
+    }
+    for (i = 0; i < (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a88; i++) {
+        if (func_ov004_0226f680(i, &a0[i]) == -1) {
+            break;
+        }
     }
     return 0;
 }

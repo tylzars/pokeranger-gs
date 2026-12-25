@@ -117,7 +117,7 @@ void CDemoScene::func_v9() {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     *(volatile s32 *) 0x4000580 = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
-    if (func_0207331c((u16 *) 0x400006c) > 0) {
+    if (func_0207331c((vu16 *) 0x400006c) > 0) {
         func_020225d8((struct Unk02022414 *) ((struct Unk020b61b0_26 *) &data_020b61b0), 0);
         func_020225d8((struct Unk02022414 *) ((struct Unk020b61b0_26 *) &data_020b61b0), 1);
         return;

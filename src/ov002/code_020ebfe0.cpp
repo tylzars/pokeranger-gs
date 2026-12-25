@@ -62,11 +62,11 @@ void func_ov002_020ebfe0(void *a0, struct Unkov002_020ebfe0Z *a1, struct Unkov00
 }
 
 static inline void func_ov002_020ec2b4_inline(struct Unkov002_020ec2b4Y *a0, struct Unkov002_020ec2b4X *p, s32 i) {
-    a0->mUnk_00[i].mUnk_00 = p->mUnk_00;
-    a0->mUnk_00[i].mUnk_04 = p->mUnk_04;
+    struct Unkov002_020ec2b4Z *d = &a0->mUnk_00[i];
+    d->mUnk_00 = p->mUnk_00;
+    d->mUnk_04 = p->mUnk_04;
     a0->mUnk_100++;
 }
-// non-matching: regs
 void func_ov002_020ec2b4(struct Unkov002_020ec2b4Y *a0, struct Unkov002_020ec2b4X *a1) {
     s32 v5;
     s32 v6;

@@ -544,7 +544,10 @@ struct Unkov003_020e1b34X {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-// non-matching: regs, sched
+struct Unkov003_020e1b34Pair {
+    s32 v[2];
+};
+
 s32 func_ov003_020e1b34(struct Unkov003_020e1a78 *a0) {
     s32 v2;
     struct Unkov003_0211df3c_7 *v1;
@@ -571,8 +574,7 @@ s32 func_ov003_020e1b34(struct Unkov003_020e1a78 *a0) {
     if (v4) {
         do {
             if (v4->mUnk_21a == 0 && v4->mUnk_1e0 != 0) {
-                sp8.mUnk_00 = v4->mUnk_1d4;
-                sp8.mUnk_04 = v4->mUnk_1d8;
+                *(struct Unkov003_020e1b34Pair *) &sp8 = *(struct Unkov003_020e1b34Pair *) &v4->mUnk_1d4;
                 sp8.mUnk_08 = v4->mUnk_1dc;
                 if (func_ov003_020e1a78((struct Unkov003_020e1a78 *) a0, (struct Unk02003a90_2 *) &sp8) != 0 ||
                     (a0->mUnk_160 == 0 &&

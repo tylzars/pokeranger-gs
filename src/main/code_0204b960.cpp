@@ -148,40 +148,22 @@ void func_0204bb14(struct Unk0204bb00_2 *a0) {
     } while (v1 < 4);
 }
 
-struct Unk0204bb5cZ {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-};
-
 struct Unk0204bb5cY {
     /* 00 */ s32 pad_00[2];
-    /* 08 */ struct Unk0204bb5cZ **mUnk_08[4];
+    /* 08 */ CActor *mUnk_08[4];
     /* 18 */ s32 mUnk_18[1];
-};
-
-struct Unk0204bb5cX {
-    /* 00 */ s32 pad_00[29];
-    /* 74 */ s32 (*mUnk_74)(...);
 };
 
 extern u8 data_020b97a4;
 
-// non-matching: regs
 void func_0204bb5c(struct Unk0204bb5cY *a0) {
-    struct Unk0204bb5cX **v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0204bb5cZ **v4;
-
-    v1 = (Unk0204bb5cX **) (data_020b99f8);
-    (*v1)->mUnk_74(v1);
-    for (v2 = 0; v2 < 4; v2++) {
-        v3 = (data_020b97a4 & (1 << v2)) != 0;
-        a0->mUnk_18[v2] = v3;
-        if (v3 != 0) {
-            v4 = a0->mUnk_08[v2];
-            (*v4)->mUnk_14(v4, 2, 0);
-            func_02010968(a0->mUnk_08[v2], 0);
+    ((UnkStruct_020422a4 *) data_020b99f8)->vfunc_74();
+    u8 *mask = &data_020b97a4;
+    for (s32 i = 0; i < 4; i++) {
+        a0->mUnk_18[i] = (*mask & (1 << i)) != 0;
+        if (a0->mUnk_18[i] != 0) {
+            a0->mUnk_08[i]->func_v5(2, 0);
+            func_02010968(a0->mUnk_08[i], 0);
         }
     }
 }

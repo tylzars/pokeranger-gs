@@ -589,27 +589,15 @@ struct Unk02003be4Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: order
 s32 func_02003be4(void *a0, struct Unk02003a90_2 *a1) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
     struct Unk02003be4Z sp0;
-    s32 result __attribute__((aligned(4)));
 
     func_02003a90((struct Unk02003a90 *) &sp0, (struct Unk02003a90B *) a0, (struct Vec3 *) a1);
-    v2 = a1->mUnk_00 - sp0.mUnk_00;
-    v3 = a1->mUnk_04 - sp0.mUnk_04;
-    s32 v1 = a1->mUnk_08;
-    if (v1 >= func_02003228(v2) && v1 >= func_02003228(v3)) {
-        v4 = a1->mUnk_08;
-        result = 1;
-        if ((s32) (((s64) v4 * v4 + 0x800) >> 12) <
-            (s32) (((s64) v2 * v3 + 0x800) >> 12) + (s32) (((s64) v3 * v3 + 0x800) >> 12)) {
-            result = 0;
-        }
-    } else {
+    s32 dx = a1->mUnk_00 - sp0.mUnk_00;
+    s32 dy = a1->mUnk_04 - sp0.mUnk_04;
+    if (a1->mUnk_08 < func_02003228(dx) || a1->mUnk_08 < func_02003228(dy) ||
+        MUL_FIXED12_ROUNDED(a1->mUnk_08, a1->mUnk_08) < MUL_FIXED12_ROUNDED(dx, dy) + MUL_FIXED12_ROUNDED(dy, dy)) {
         return 0;
     }
-    return 0;
+    return 1;
 }

@@ -111,13 +111,12 @@ struct Unkov003_0211ad9c_m {
     /* 18 */ s32 mUnk_18;
 };
 
-// non-matching: regs, order
 void func_ov003_020d6a84(CCaptureUpperNormalScreen *a0) {
     s32 v1;
     s32 v3;
 
-    v1 = 1;
-    func_02016704((struct Unk02016704 *) ((s32) a0 + 8), 1, 0x33, 0, 0x1000115, -1, -1);
+    v1 = 0;
+    func_02016704((struct Unk02016704 *) ((s32) a0 + 8), 1, 0x33, v1++, 0x1000115, -1, -1);
     func_02016750((struct Unk02016750 *) ((s32) a0 + 8), 1, 0x33,
                   (void *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x10000ea, 1), 0x28, 1,
                   3, 1, 0);

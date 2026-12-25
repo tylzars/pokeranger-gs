@@ -183,11 +183,11 @@ s32 func_02022610(struct Unk02022610_2 *a0, s32 a1) {
 }
 
 void CFaderMain::func_v2() {
-    func_0207331c((u16 *) 0x400006c);
+    func_0207331c((vu16 *) 0x400006c);
 }
 
 void CFaderSub::func_v2() {
-    func_0207331c((u16 *) 0x400106c);
+    func_0207331c((vu16 *) 0x400106c);
 }
 
 s32 func_02022664(struct Unk02022610 *a0, s32 a1) {

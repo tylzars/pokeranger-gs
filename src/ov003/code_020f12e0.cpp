@@ -831,52 +831,31 @@ static inline s32 func_020f12e0_mul(s32 x, s32 y) {
     return (s32) (((s64) x * y + 0x800) >> 12);
 }
 
-// non-matching: regs
 void func_ov003_020f15b8(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    void *v14;
-    s64 v15;
-    s32 v16;
-    s32 v17;
-    s64 v18;
-    u8 sp4[8];
+    CCapturePokemon *pokemon = (CCapturePokemon *) a0;
 
-    v1 = a0 + 0x3a78;
-    ((UnkVirtuals *) v1)->func_v7();
-    if (a1 == -1 || !((v3 = *(s32 *) ((u8 *) a0 + 0x2c38)))) {
+    pokemon->mUnk_3a78.func_v7();
+    if (a1 == -1 || !pokemon->mUnk_2c38) {
         return;
     }
-    *(u8 *) ((u8 *) a0 + 0x224) = a1;
-    func_ov003_020f803c((struct Unkov003_020f803c *) *(s32 *) ((u8 *) a0 + 0x2c38), a1,
-                        (struct Unkov003_020f803cB *) a0, a3, a2);
-    *(u16 *) ((u8 *) a0 + 0x222) = *(u16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x2c38) + (a1 << 1) + 0xc);
-    v4 = *(s32 *) ((u8 *) a0 + 0x2c38);
-    v5 = v4 != 0 ? *(s32 *) ((u8 *) v4 + 0x30) : 0;
-    if (v5 == 0) {
+    pokemon->mUnk_224 = a1;
+    func_ov003_020f803c((struct Unkov003_020f803c *) pokemon->mUnk_2c38, a1, (struct Unkov003_020f803cB *) pokemon, a3,
+                        a2);
+    pokemon->mUnk_222 = pokemon->mUnk_2c38->mUnk_0c[a1];
+    struct Unkov003_020f8084B *skill = pokemon->mUnk_2c38 != 0 ? pokemon->mUnk_2c38->mUnk_30 : 0;
+    if (skill == 0) {
         return;
     }
-    if (func_02055e38((struct Unkov003_020f8084B *) v5) == 0) {
+    if (func_02055e38(skill) == 0) {
         return;
     }
-    u16 m = *(u16 *) ((u8 *) *(s32 *) ((u8 *) v5 + 0x180));
-    u16 n = ((Unk020f1798O *) a0)->mUnk_256[a1].mUnk_00;
-    Unk020031ac pos = *(Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
+    u16 m = *(u16 *) ((u8 *) *(s32 *) ((u8 *) skill + 0x180));
+    u16 n = pokemon->mUnk_250[a1].mUnk_06;
+    Unk020031ac pos = *pokemon->func_v11();
     s32 r = m * n;
-    pos.mUnk_00 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[(*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1) + 1], r);
-    pos.mUnk_04 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1], r);
-    func_020139a0((struct Unk020139a0 *) (a0 + 0xb0), (struct Unk020139a0B *) &pos, n);
+    pos.mUnk_00 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[(pokemon->mUnk_124 >> 4 << 1) + 1], r);
+    pos.mUnk_04 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[pokemon->mUnk_124 >> 4 << 1], r);
+    pokemon->mUnk_b0.func_020139a0(&pos, n);
 }
 
 struct Unk020114d4_57 {
@@ -1167,51 +1146,31 @@ void func_ov003_020f1720(struct Unk020108b8_10 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_1d8.mUnk_04.mUnk_46 = a0->mUnk_2c38->mUnk_0c[a1];
 }
 
-// non-matching: regs
 void func_ov003_020f1798(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s64 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s64 v15;
-    s32 t5;
+    CCapturePokemon *pokemon = (CCapturePokemon *) a0;
+    Unk020031ac *pos = (Unk020031ac *) a2;
 
-    v1 = a0 + 0x3a78;
-    ((UnkVirtuals *) v1)->func_v7();
-    if (*(s32 *) ((u8 *) a0 + 0x2c38) == 0) {
+    pokemon->mUnk_3a78.func_v7();
+    if (!pokemon->mUnk_2c38) {
         return;
     }
-    *(u8 *) ((u8 *) a0 + 0x224) = a1;
-    func_ov003_020f80cc((struct Unkov003_020f80cc *) *(s32 *) ((u8 *) a0 + 0x2c38), a1, (CCapturePokemon *) a0,
-                        (void *) a2, a3);
-    *(u16 *) ((u8 *) a0 + 0x222) = *(u16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x2c38) + (a1 << 1) + 0xc);
-    v2 = *(s32 *) ((u8 *) a0 + 0x2c38);
-    v3 = v2 != 0 ? *(s32 *) ((u8 *) v2 + 0x30) : 0;
-    if (v3 == 0) {
+    pokemon->mUnk_224 = a1;
+    func_ov003_020f80cc((struct Unkov003_020f80cc *) pokemon->mUnk_2c38, a1, pokemon, (void *) a2, a3);
+    pokemon->mUnk_222 = pokemon->mUnk_2c38->mUnk_0c[a1];
+    struct Unkov003_020f8084B *skill = pokemon->mUnk_2c38 != 0 ? pokemon->mUnk_2c38->mUnk_30 : 0;
+    if (skill == 0) {
         return;
     }
-    if (func_02055e38((struct Unkov003_020f8084B *) v3) == 0) {
+    if (func_02055e38(skill) == 0) {
         return;
     }
-    u16 m = *(u16 *) ((u8 *) *(s32 *) ((u8 *) v3 + 0x180));
-    u16 n = ((Unk020f1798O *) a0)->mUnk_256[a1].mUnk_00;
-    *(Unk020031ac *) a2 = *(Unk020031ac *) ((UnkVirtuals *) a0)->func_v11();
+    u16 m = *(u16 *) ((u8 *) *(s32 *) ((u8 *) skill + 0x180));
+    u16 n = pokemon->mUnk_250[a1].mUnk_06;
+    *pos = *pokemon->func_v11();
     s32 r = m * n;
-    ((Unk020031ac *) a2)->mUnk_00 +=
-        (s32) (((s64) r * ((s16 *) &FX_SinCosTable_)[(*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1) + 1] + 0x800) >> 12);
-    ((Unk020031ac *) a2)->mUnk_04 +=
-        (s32) (((s64) r * ((s16 *) &FX_SinCosTable_)[*(u16 *) ((u8 *) a0 + 0x124) >> 4 << 1] + 0x800) >> 12);
-    func_020139a0((struct Unk020139a0 *) (a0 + 0xb0), (struct Unk020139a0B *) a2, n);
+    pos->mUnk_00 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[(pokemon->mUnk_124 >> 4 << 1) + 1], r);
+    pos->mUnk_04 += func_020f12e0_mul(((s16 *) &FX_SinCosTable_)[pokemon->mUnk_124 >> 4 << 1], r);
+    pokemon->mUnk_b0.func_020139a0(pos, n);
 }
 
 void func_ov003_020f1904(struct Unk020108b8_10 *a0, s32 a1) {

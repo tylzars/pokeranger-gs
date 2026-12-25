@@ -211,35 +211,18 @@ struct Unkov002_020d9e58B {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-struct Unkov002_020d9e58Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov002_020d9e58Y {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched
 s32 func_ov002_020d9e58(struct Unkov002_021260e0_28 *a0, struct Unkov002_020d9e58Y a1) {
-    s32 v1;
-    struct Unkov002_020d9e58B **v2;
-    struct Unkov002_020d9e58Z *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-
-    v1 = a1.mUnk_04;
+    s32 top = a1.mUnk_04;
     if (a0->mUnk_2fc.mUnk_1fbe == 1) {
-        v2 = a0->mUnk_128;
-        v3 = (Unkov002_020d9e58Z *) ((*v2)->mUnk_2c(v2));
-        v4 = v3->mUnk_00;
-        v5 = v3->mUnk_04 - 0xc000;
-        v6 = ((s32(*)(...)) func_02003108)(a1.mUnk_00 - v4, v1 - v5, v5, v4, v4, v5);
-        v7 = ((s32(*)(...)) func_ov002_020d9ef4)(a0);
-        return v6 >= v7 / 2 << 0xc;
+        Unk020031ac pos = *((CActor *) a0->mUnk_128)->func_v11();
+        pos.mUnk_04 -= 0xc000;
+        s32 dist = func_02003108(a1.mUnk_00 - pos.mUnk_00, top - pos.mUnk_04);
+        return dist >= ((s32(*)(...)) func_ov002_020d9ef4)(a0) / 2 << 0xc;
     }
     return 0;
 }
