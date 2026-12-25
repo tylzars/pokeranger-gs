@@ -38,3 +38,8 @@ typedef struct Vec4 {
     /* 8 */ s32 z;
     /* c */ s32 wComponent;
 } Vec4;
+
+typedef struct UnsignedHalfwordPair {
+    /* 00 */ u16 mFirst;
+    /* 02 */ u16 mSecond;
+} UnsignedHalfwordPair;
