@@ -312,7 +312,6 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d38ac() {
     mUnk_2400 = mUnk_23f8;
 }
 
-// non-matching: regs
 void CMultiPlayQuestDictionaryScene::func_ov026_020d38f4() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;

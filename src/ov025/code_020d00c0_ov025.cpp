@@ -1,4 +1,5 @@
 #include "ov025/code_020d00c0_ov025.h"
+#include "main/code_02096684.h"
 #include "code_02073ec4.h"
 #include "code_02073f6c.h"
 #include "code_02074110.h"
@@ -354,8 +355,6 @@ void func_ov025_020d0588(struct Unkov025_020d0588Y_2 *a0) {
     a0->mUnk_14c = -1;
 }
 
-extern u16 data_020bd51c;
-
 void func_ov025_020d05e4(struct Unkov025_020d2b10_m *a0) {
     s32 v1;
 
@@ -364,7 +363,7 @@ void func_ov025_020d05e4(struct Unkov025_020d2b10_m *a0) {
     }
     func_0200e724((struct Unk0200e724Z *) &a0->mUnk_f4, 0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     func_ov025_020d1404((struct Unkov025_020d1404Z_2 *) a0->mUnk_148);
-    func_ov025_020d253c((s32) a0->mUnk_150, (s32) (data_020bd51c + 0x69a));
+    func_ov025_020d253c((s32) a0->mUnk_150, (s32) (data_020bd51c.mUnk_00 + 0x69a));
     func_ov025_020d257c((struct Unkov025_020d25f8 *) a0->mUnk_150);
 }
 

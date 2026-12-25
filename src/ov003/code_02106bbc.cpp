@@ -1,4 +1,5 @@
 #include "ov003/code_02106bbc.h"
+#include "ov003/code_0211a6a8.h"
 #include "ov003/code_0210046c.h"
 #include "code_02078944.h"
 #include "main/code_02022000.h"
@@ -147,7 +148,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
         case 12:
             if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline2() &&
                 !IsActorSlotActive(data_ov003_02122cd8)) {
-                func_ov003_020d351c(a->mUnk_23b0, data_ov003_02126550[0].mUnk_0c);
+                func_ov003_020d351c(a->mUnk_23b0, data_ov003_02126550.mUnk_0c);
                 a->mUnk_e44 = 2;
             }
             break;
@@ -161,7 +162,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
                 data_020b61b0.func_020224f0(0, 1, 0);
                 a->mUnk_cfc.func_ov003_02101e2c(31, 31, 0, 0x10000);
                 k = (struct Unk02010668 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc,
-                                                         data_ov003_02126550[0].mUnk_10, 0xffff, 5);
+                                                         data_ov003_02126550.mUnk_10, 0xffff, 5);
                 for (s32 i = 2; i < 4; i++) {
                     CActor *q = mUnk_04.func_02012dd0(i);
 
@@ -205,7 +206,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
         case 18:
             if (mUnk_1c == 60) {
                 data_020b617c.func_020220cc(
-                    data_020bd37c.func_0205f25c(data_ov003_02126550[0].mUnk_1c.mUnk_04)->mUnk_2e, 64);
+                    data_020bd37c.func_0205f25c(data_ov003_02126550.mUnk_14[0].mUnk_08[0].mUnk_04)->mUnk_2e, 64);
             }
             if (mUnk_1c >= 120) {
                 a->mUnk_cfc.func_ov003_02101e2c(31, 0, 16, 0x10000);

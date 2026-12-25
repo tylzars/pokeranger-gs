@@ -115,11 +115,6 @@ public:
     /* 1adc */ u8 pad_1adc[0x48];
 };
 
-struct Unkov023_020d0e9cY {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
 struct Unkov023_020d0e9cZ {
     /* 0000 */ s32 pad_00[124];
     /* 01f0 */ s32 mUnk_1f0;
@@ -128,11 +123,6 @@ struct Unkov023_020d0e9cZ {
     /* 1854 */ s32 mUnk_1854;
     /* 1858 */ s32 pad_1858[1];
     /* 185c */ s32 mUnk_185c;
-};
-
-struct Unkov023_020d0eecY {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
 };
 
 struct Unkov023_020d0eecZ {
@@ -347,7 +337,6 @@ struct Unkov023_020d9ddc {
     /* 24 */ s32 mUnk_24;
 };
 
-extern u8 data_020bd504[];
 extern u8 data_ov023_020d8c34[];
 extern u8 data_ov023_020d8c3c[];
 extern CWaterContext data_ov023_020d9470;

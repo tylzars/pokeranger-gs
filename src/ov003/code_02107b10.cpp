@@ -1,4 +1,5 @@
 #include "ov003/code_02107b10.h"
+#include "ov003/code_0211a6a8.h"
 #include "code_02074f54.h"
 #include "g3_util.h"
 #include "main/code_02000b98.h"
@@ -1143,25 +1144,6 @@ struct Unkov003_0210803cB {
     /* 222c */ s32 mUnk_222c;
 };
 
-struct Unkov003_02107494_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08[0x8];
-};
-
-struct Unkov003_02126550_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unkov003_02107494_2 mUnk_1c;
-    /* 2c */ u8 pad_2c[0x5c];
-};
-
 void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
     struct Unkov003_0210803cB *v2 = (struct Unkov003_0210803cB *) a1;
     struct Unk020b617c_19 *v1;
@@ -1175,7 +1157,7 @@ void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
             ((UnkStruct_020b617c *) v1)->func_020219e4(0x1d);
             ((UnkStruct_020b617c *) v1)->func_02021b1c(0x1c, 0);
         }
-        func_ov003_0211671c((struct Unkov003_0211671c *) ((struct Unkov003_02126550_2 *) &data_ov003_02126550));
+        func_ov003_0211671c(&data_ov003_02126550);
     }
     mUnk_04 = 0x1ff0;
     ((UnkStruct_020b617c *) v1)->func_02021c8c();

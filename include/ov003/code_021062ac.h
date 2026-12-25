@@ -1,13 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "ov003/code_0211a6a8.h"
 #include "ov003/code_020ff7fc.h"
 
 class CSkyCaptureState;
 class CStaffrollContext;
 struct Unkov003_020d2284;
 struct Unkov003_021062b0V;
-struct Unkov003_021062b0W;
 struct Unkov003_021062b0X;
 
 class CSkyCaptureState : public CSkyState {
@@ -33,11 +33,6 @@ public:
 struct Unkov003_021062b0V {
     /* 0 */ s32 pad_00[3];
     /* c */ s32 mUnk_0c;
-};
-
-struct Unkov003_021062b0W {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unkov003_021062b0X {

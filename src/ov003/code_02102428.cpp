@@ -1,4 +1,5 @@
 #include "ov003/code_02102428.h"
+#include "ov003/code_0211a6a8.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02006ae4.h"
@@ -290,32 +291,13 @@ struct Unkov003_021026f8 {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unkov003_02107494_7 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08[0x8];
-};
-
-struct Unkov003_02126550_7 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unkov003_02107494_7 mUnk_1c;
-    /* 2c */ u8 pad_2c[0x5c];
-};
-
 s32 func_ov003_021026f8(struct Unkov003_021026f8 *a0) {
     Unk020031ac p;
 
     p.mUnk_00 = a0->mUnk_0c << 0xc;
     p.mUnk_04 = a0->mUnk_10 << 0xc;
-    ((void (*)(void *, u16, s32, u16, s32, Unk020031ac)) func_ov003_02116774)((void *) data_ov003_02126550, a0->mUnk_00,
-                                                                              -1, a0->mUnk_04, a0->mUnk_08, p);
+    ((void (*)(struct Unkov003_02126550 *, u16, s32, u16, s32, Unk020031ac)) func_ov003_02116774)(
+        &data_ov003_02126550, a0->mUnk_00, -1, a0->mUnk_04, a0->mUnk_08, p);
     return 0;
 }
 
@@ -474,7 +456,7 @@ s32 func_ov003_021029c4(struct Unkov003_02102e28 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     if (v1 < 0xa) {
-        data_ov003_02126564[v1].mUnk_04 = v2;
+        data_ov003_02126550.mUnk_14[v1].mUnk_04 = v2;
     }
     return 0;
 }
@@ -949,8 +931,8 @@ s32 func_ov003_02102e28(struct Unkov003_02102e28 *a0) {
     s32 v1;
 
     v1 = a0->mUnk_04;
-    data_ov003_02126550[0].mUnk_08 = a0->mUnk_00;
-    data_ov003_02126550[0].mUnk_0c = v1;
+    data_ov003_02126550.mUnk_08 = a0->mUnk_00;
+    data_ov003_02126550.mUnk_0c = v1;
     return 0;
 }
 
@@ -982,7 +964,7 @@ s32 func_ov003_02102e78(void) {
 }
 
 s32 func_ov003_02102e98(s32 *a0) {
-    data_ov003_02126550[0].mUnk_10 = *a0;
+    data_ov003_02126550.mUnk_10 = *a0;
     return 0;
 }
 

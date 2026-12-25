@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov003/code_0211a6a8.h"
 #include "ov002/code_020da1d0.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_02117324.h"
@@ -12,10 +13,8 @@ struct Unkov003_020e94d4Y;
 struct Unkov003_020e94d4Z;
 struct Unkov003_0210beb8;
 struct Unkov003_02116654;
-struct Unkov003_02116774;
 struct Unkov003_02116654Z;
 struct Unkov003_021166b8;
-struct Unkov003_0211671c;
 
 struct Unkov003_0211db2cB {
     /* 0 */ s32 mUnk_00;
@@ -84,27 +83,6 @@ struct Unkov003_02116654 {
     /* 260 */ s32 mUnk_260;
 };
 
-struct Unkov003_02116774B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unkov003_02116774C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ struct Unkov003_02116774B mUnk_08[8];
-};
-
-struct Unkov003_02116774 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ struct Unkov003_02116774C mUnk_14[10];
-};
-
 struct Unkov003_02116654Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -113,26 +91,15 @@ struct Unkov003_02116654Z {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unkov003_0211671c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x6c];
-};
-
 extern u8 data_ov003_02126308[];
 
 void func_ov003_02117150(CSkyCaptureContext *a0);
 void func_ov003_02116654(struct Unkov003_02116654 *a0, s32 a1, struct Unkov003_02116654Z a2);
 void func_ov003_021166b8(struct Unkov003_021166b8 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_0211671c(struct Unkov003_0211671c *a0);
+void func_ov003_0211671c(struct Unkov003_02126550 *a0);
 void func_ov003_02116a60(s32 a0);
 void func_ov003_02117248(struct Unkov003_020d2284 *a0);
-void func_ov003_02116774(struct Unkov003_02116774 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5);
+void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5);
 void func_ov003_02116e04(CSkyCaptureContext *a0, s32 a1);
 void func_ov003_021170d8(CSkyCaptureContext *a0);
 

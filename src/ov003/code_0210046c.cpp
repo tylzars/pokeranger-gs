@@ -33,8 +33,6 @@
 #include "code_0207112c.h"
 #include "ov003/code_020d18d8.h"
 
-u8 data_ov003_0212653c[8];
-
 void func_ov003_0210046c(struct Unkov003_02100394 *a0, s32 a1, struct Unk0207178c *a2) {
     a0->mUnk_00 = a0->mUnk_00 | 1;
     MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &a0->mUnk_64);
@@ -427,7 +425,7 @@ struct Unkov003_02100a38T {
 extern struct Unkov003_02100a38X *data_ov003_02126334;
 extern struct Unkov003_02100a38W *data_ov003_021263fc;
 extern struct Unkov003_02100a38V *data_ov003_02126420;
-extern u8 data_ov003_0212653c[];
+extern Unkov003_0211617c data_ov003_0212653c;
 
 void func_ov003_02100a38(struct Unkov003_02100a38U *a0, s32 a1) {
     struct Unkov003_02100a38X **v1 __attribute__((aligned(4)));
@@ -442,7 +440,7 @@ void func_ov003_02100a38(struct Unkov003_02100a38U *a0, s32 a1) {
     a0->mUnk_e54 = &data_ov003_02126334;
     a0->mUnk_e58 = &data_ov003_021263fc;
     a0->mUnk_e5c = &data_ov003_02126420;
-    a0->mUnk_2228 = data_ov003_0212653c;
+    a0->mUnk_2228 = &data_ov003_0212653c;
     func_ov003_021019cc((CSkyContext *) a0);
     (*(struct Unkov003_02100a38U **) &data_ov003_02123148) = a0;
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_e08, 0x80);

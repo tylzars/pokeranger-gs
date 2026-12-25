@@ -1,4 +1,5 @@
 #include "ov023/code_020d00c0_ov023.h"
+#include "main/code_02096684.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_020023ac.h"
@@ -750,11 +751,6 @@ void func_ov023_020d0690(struct Unkov023_020d0690V *a0) {
     func_02022ffc((UnkStruct_020287f4 *) &data_020b6468);
 }
 
-struct Unk020bd504 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
 extern const u8 data_ov023_020d8878[];
 
 // non-matching: regs
@@ -774,7 +770,7 @@ void func_ov023_020d08c0(struct Unkov023_020d9470_3 *a0) {
     func_ov023_020d33a0((struct Unkov023_020d33a0Z *) a0->mUnk_1864);
     func_ov023_020d40b8((struct Unkov023_020d40b8X *) a0->mUnk_1868);
     func_ov023_020d7a78((struct Unkov023_020d7a78X *) a0->mUnk_186c, (s32) &v2->mUnk_1800);
-    v3 = (*(struct Unk020bd504 *) &data_020bd504).mUnk_00;
+    v3 = data_020bd504.mUnk_00;
     func_ov023_020d7e3c((s32) a0->mUnk_1878, (s32) (v3 + 0x508));
     func_ov023_020d0f40((struct Unkov023_020d9470_5 *) a0, 0x100010f);
     a0->mUnk_14.mUnk_17fc = data_ov023_020d8878[v3];

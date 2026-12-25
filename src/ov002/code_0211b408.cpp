@@ -1,4 +1,5 @@
 #include "ov002/code_0211b408.h"
+#include "main/code_02096684.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02003ca0.h"
@@ -273,13 +274,11 @@ struct Unkov002_021260e0_26 {
     /* 5000 */ struct Unkov002_020f4670_26 mUnk_5000;
 };
 
-extern u16 data_020bd51c;
-
 s32 func_ov002_0211b4ac(s32 *a0) {
     struct Unkov002_021260e0_26 *v1;
 
     v1 = (Unkov002_021260e0_26 *) (data_ov002_021260e0);
-    data_020bd51c = *a0;
+    data_020bd51c.mUnk_00 = *a0;
     if (v1->mUnk_2fc.mUnk_d04.mUnk_f2c < 0) {
         v1->mUnk_2fc.mUnk_d04.mUnk_f2c = 0x19;
     }

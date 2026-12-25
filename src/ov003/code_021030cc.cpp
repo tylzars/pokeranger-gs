@@ -1,4 +1,5 @@
 #include "ov003/code_021030cc.h"
+#include "ov003/code_0211a6a8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_0200910c.h"
@@ -738,25 +739,6 @@ struct Unkov003_0210360c {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unkov003_02107494_6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08[0x8];
-};
-
-struct Unkov003_02126550_6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unkov003_02107494_6 mUnk_1c;
-    /* 2c */ u8 pad_2c[0x5c];
-};
-
 struct Unkov003_0210360cZ {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -777,7 +759,7 @@ s32 func_ov003_0210360c(struct Unkov003_0210360c *a0) {
         v4->mUnk_1e8 = v4->mUnk_1e8 | 0x8000000;
         v5 = (Unkov003_0210360cZ *) (v4->mUnk_00->mUnk_2c(v4));
         struct Unk020031ac w = *(struct Unk020031ac *) v5;
-        ((s32(*)(...)) func_ov003_02116774)(data_ov003_02126550, v2, v1, v3, 0, w.mUnk_00, w.mUnk_04);
+        ((s32(*)(...)) func_ov003_02116774)(&data_ov003_02126550, v2, v1, v3, 0, w.mUnk_00, w.mUnk_04);
     }
     return 0;
 }

@@ -1,4 +1,5 @@
 #include "ov003/code_02106744.h"
+#include "ov003/code_0211a6a8.h"
 #include "code_020781a8.h"
 #include "code_02078944.h"
 #include "main/code_02003ca0.h"
@@ -100,16 +101,15 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     e->mUnk_18 = h->mUnk_0c;
 
     for (s32 k = 0; k < 10; k++) {
-        struct Unkov003_02107494 *r =
-            (struct Unkov003_02107494 *) &((struct Unkov003_02106744D *) &data_ov003_02126550[0].mUnk_1c)[k];
-        for (s32 l = 0; l < data_ov003_02126550[k].mUnk_14; l++, r++) {
+        struct Unkov003_02107494 *r = data_ov003_02126550.mUnk_14[k].mUnk_08;
+        for (s32 l = 0; l < data_ov003_02126550.mUnk_14[k].mUnk_00; l++, r++) {
             func_ov003_02117388(
                 a->mUnk_23b0,
                 ((struct Unkov003_02106744C *) func_02041f5c((s32) data_020b7c78, r->mUnk_04))->mUnk_0c + 0x6b7, 0x4c);
         }
     }
-    struct Unkov003_02106744C *f =
-        (struct Unkov003_02106744C *) func_02041f5c((s32) data_020b7c78, data_ov003_02126550[0].mUnk_1c.mUnk_04);
+    struct Unkov003_02106744C *f = (struct Unkov003_02106744C *) func_02041f5c(
+        (s32) data_020b7c78, data_ov003_02126550.mUnk_14[0].mUnk_08[0].mUnk_04);
     mUnk_278 = 0;
     a->mUnk_e48 &= ~0x1000;
     struct Unk020b7ab8 *q = (struct Unk020b7ab8 *) &data_020b797c.mUnk_13c;
@@ -118,10 +118,10 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
         q->mUnk_06 |= 1;
         a->mUnk_e48 |= 0x1000;
         mUnk_278 = 1;
-        func_ov003_02117388(a->mUnk_23b0, data_ov003_02126550[0].mUnk_10, 5);
+        func_ov003_02117388(a->mUnk_23b0, data_ov003_02126550.mUnk_10, 5);
         if (a->mUnk_2250 == 0) {
-            data_ov003_02126550[0].mUnk_08 = 10;
-            data_ov003_02126550[0].mUnk_0c = 6;
+            data_ov003_02126550.mUnk_08 = 10;
+            data_ov003_02126550.mUnk_0c = 6;
         }
     }
     func_ov003_02117258(a->mUnk_23b0);

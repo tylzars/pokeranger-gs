@@ -14,6 +14,8 @@ struct Unkov002_020d8870Z;
 struct Unkov002_0211d270;
 
 struct Unk020bd508 {
+    Unk020bd508() {}
+
     void func_ov024_020d077c_inline(u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {
         mUnk_00 = a1;
         mUnk_02 = a2;

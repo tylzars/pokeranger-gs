@@ -1,4 +1,5 @@
 #include "ov003/code_02116654.h"
+#include "ov003/code_0211a6a8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02004774.h"
@@ -99,38 +100,33 @@ void func_ov003_021166b8(struct Unkov003_021166b8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_260 = 1;
 }
 
-void func_ov003_0211671c(struct Unkov003_0211671c *a0) {
-    struct Unkov003_0211671c *v1;
-    s32 v2;
+void func_ov003_0211671c(struct Unkov003_02126550 *a0) {
+    s32 i;
 
-    v1 = a0;
-    v1->mUnk_00 = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_08 = 1;
-    v1->mUnk_0c = 0;
-    v1->mUnk_10 = 0x255e;
-    MI_CpuFill8(v1->mUnk_14, 0, 0x550);
-    v2 = 0;
-    do {
-        v2++;
-        v1->mUnk_18 = -1;
-        v1++;
-    } while (v2 < 0xa);
+    a0->mUnk_00 = 0;
+    a0->mUnk_04 = 0;
+    a0->mUnk_08 = 1;
+    a0->mUnk_0c = 0;
+    a0->mUnk_10 = 0x255e;
+    MI_CpuFill8(a0->mUnk_14, 0, sizeof(a0->mUnk_14));
+    for (i = 0; i < 10; i++) {
+        a0->mUnk_14[i].mUnk_04 = -1;
+    }
 }
 
-void func_ov003_02116774(struct Unkov003_02116774 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5) {
+void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5) {
     if (a4 >= 10) {
         return;
     }
     if (a0->mUnk_04 < a4 + 1) {
         a0->mUnk_04 = a4 + 1;
     }
-    struct Unkov003_02116774C *b = &a0->mUnk_14[a4];
+    struct Unkov003_02126564 *b = &a0->mUnk_14[a4];
 
     if (b->mUnk_00 >= 8) {
         return;
     }
-    struct Unkov003_02116774B *c = &b->mUnk_08[b->mUnk_00++];
+    struct Unkov003_02107494 *c = &b->mUnk_08[b->mUnk_00++];
 
     c->mUnk_00 = a2;
     c->mUnk_04 = a1;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov003/code_0211a6a8.h"
 #include "ov003/code_0210dc60.h"
 #include "ov003/code_020ff7fc.h"
 
@@ -48,11 +49,3 @@ void func_ov003_0210579c(s32 a0, s8 *a1);
 void func_ov003_021057f0(s32 a0, s8 *a1);
 s32 func_ov003_02105838(struct Unkov003_02105838 *a0);
 void func_ov003_02105954(struct Unkov003_02105954A *a0, CSkyContext *a1);
-
-struct Unkov003_02126564 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[0x80];
-};
-
-extern struct Unkov003_02126564 data_ov003_02126564[1];

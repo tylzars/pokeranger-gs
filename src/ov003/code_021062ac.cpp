@@ -1,4 +1,5 @@
 #include "ov003/code_021062ac.h"
+#include "ov003/code_0211a6a8.h"
 #include "main/code_0202b3ec.h"
 #include "ov002/code_0211ccb8.h"
 #include "ov003/code_020d00c0_ov003.h"
@@ -24,7 +25,7 @@ s32 CSkyCaptureState::func_ov003_021062b0(struct Unkov003_021062b0X *a1) {
     if (mUnk_10 != 0) {
         mUnk_10--;
     }
-    if (mUnk_0c < (*(struct Unkov003_021062b0W *) data_ov003_02126550).mUnk_04) {
+    if (mUnk_0c < data_ov003_02126550.mUnk_04) {
         if (mUnk_10 <= 0) {
             if (mUnk_20 < 0) {
                 if (v3 == 0) {
@@ -57,27 +58,6 @@ struct Unkov003_02106360Z {
 struct Unkov003_02106360Y {
     /* 000 */ s32 pad_00[896];
     /* e00 */ s32 mUnk_e00;
-};
-
-struct Unkov003_02106360X {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unkov003_02106360W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[32];
-};
-
-struct Unkov003_02106360V {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[3];
-    /* 14 */ struct Unkov003_02106360W mUnk_14[1];
 };
 
 struct Unkov003_02106360U {
@@ -114,11 +94,6 @@ struct Unkov003_02106360_109 {
     /* 0a */ u8 pad_0a[0x2];
 };
 
-struct Unkov003_02106360_110 {
-    /* 00 */ struct Unkov003_02106360X mUnk_00[8];
-    /* 80 */ s32 pad_80[2];
-};
-
 struct V02106360 {
     s32 x, y;
 };
@@ -128,12 +103,12 @@ s32 func_ov003_020edb9c(...);
 
 void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360Y *a1) {
     s32 v2;
-    struct Unkov003_02106360V *v3;
+    struct Unkov003_02126550 *v3;
     s32 v5;
     s32 v6;
     struct Unkov003_02106360T *v4;
     struct Unkov003_02106360S *v7;
-    struct Unkov003_02106360X *v1;
+    struct Unkov003_02107494 *v1;
     s32 v9;
     struct Unkov003_02106360T *v10;
     s32 v11;
@@ -158,11 +133,11 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
     struct Unkov003_02106360_109 sp1c;
 
     a0->mUnk_10 = 0x14;
-    v1 = &((struct Unkov003_02106360_110 *) data_ov003_02126564[0].mUnk_08)[a0->mUnk_0c].mUnk_00[a0->mUnk_14];
+    v1 = &data_ov003_02126550.mUnk_14[a0->mUnk_0c].mUnk_08[a0->mUnk_14];
     sp1c.mUnk_04 = v1->mUnk_04;
     sp1c.mUnk_06 = v1->mUnk_06;
     sp1c.mUnk_08 = 0;
-    v3 = ((struct Unkov003_02106360V *) &data_ov003_02126550);
+    v3 = &data_ov003_02126550;
     v4 = (struct Unkov003_02106360T *) operator new(0x4004);
     if (v4) {
         func_ov003_020edb9c(v4);

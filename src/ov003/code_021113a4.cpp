@@ -1,4 +1,5 @@
 #include "ov003/code_021113a4.h"
+#include "ov003/code_0211a6a8.h"
 #include "code_0208d024.h"
 #include "fixed_arctangent.h"
 #include "main/code_02000b98.h"
@@ -892,7 +893,7 @@ void CSkyEnemyObject::func_ov003_02111c24() {
     Unk020031ac p = *func_v11();
 
     p.mUnk_04 -= ((Unk0205f25c *) func_0205f25c(&data_020bd37c, mUnk_9c6))->mUnk_4b << 0xc;
-    ((void (*)(...)) func_ov003_02116774)((struct Unkov003_02116774 *) data_ov003_02126550, mUnk_9c6, -1, 0, 0, p);
+    ((void (*)(...)) func_ov003_02116774)(&data_ov003_02126550, mUnk_9c6, -1, 0, 0, p);
 }
 
 CSkyEnemyObject::~CSkyEnemyObject() {}
@@ -983,7 +984,6 @@ struct Unkov003_02111d68X {
     /* 1dc */ s32 pad_1dc[3];
     /* 1e8 */ s32 mUnk_1e8;
 };
-
 
 s32 func_ov003_02111d68(struct Unkov003_02111d68Z *a0) {
     s32 v1;

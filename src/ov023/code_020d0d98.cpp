@@ -1,4 +1,5 @@
 #include "ov023/code_020d0d98.h"
+#include "main/code_02096684.h"
 #include "code_0208d024.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -107,7 +108,7 @@ void func_ov023_020d0e80(s32 a0) {
 }
 
 void func_ov023_020d0e9c(struct Unkov023_020d0e9cZ *a0) {
-    (*(struct Unkov023_020d0e9cY *) data_020bd504).mUnk_02 = 0;
+    data_020bd504.mUnk_02 = 0;
     func_ov023_020d0e44((s32) a0, data_ov023_020d8c34);
     a0->mUnk_185c = 2;
     a0->mUnk_1850 = 2;
@@ -116,7 +117,7 @@ void func_ov023_020d0e9c(struct Unkov023_020d0e9cZ *a0) {
 }
 
 void func_ov023_020d0eec(struct Unkov023_020d0eecZ *a0) {
-    (*(struct Unkov023_020d0eecY *) data_020bd504).mUnk_02 = 1;
+    data_020bd504.mUnk_02 = 1;
     func_ov023_020d0e44((s32) a0, data_ov023_020d8c3c);
     a0->mUnk_185c = 3;
     a0->mUnk_1850 = 2;
@@ -1050,9 +1051,8 @@ void func_ov023_020d1234(struct Unkov023_020d1234 *a0, FN **a1) {
 }
 
 void *func_ov023_020d12d8(s32 a0) {
-    return (struct Unk02012e2cZ *) func_02012e2c(
-        (struct Unk020c15a8_4 *) data_ov023_020d9470.mUnk_1864,
-        (s32(*)())(a0 | 0x10000000));
+    return (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) data_ov023_020d9470.mUnk_1864,
+                                                 (s32(*)())(a0 | 0x10000000));
 }
 
 s32 func_ov023_020d12f8(s32 *a0) {
@@ -1185,7 +1185,6 @@ struct Unkov023_020daaa8B {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ s32 (*mUnk_1c)(...);
 };
-
 
 s32 func_ov023_020d1544(struct Unkov023_020d1544 *a0) {
     s32 v1;
@@ -1532,9 +1531,8 @@ s32 func_ov023_020d194c(s32 a0) {
     v1 = *(s32 *) ((u8 *) a0 + 8);
     v2 = v1 / 2 << 0xc;
     v3 = *(s32 *) ((u8 *) a0 + 0xc) << 0xc;
-    v4 = (CSkyCapturePokemon *) func_ov023_020d34ac(
-        (s32) ((struct Unk02012dd0Z *) (data_ov023_020d9470.mUnk_1864)), (s32) * (s32 *) ((u8 *) a0),
-        (s32) * (s32 *) ((u8 *) a0 + 4));
+    v4 = (CSkyCapturePokemon *) func_ov023_020d34ac((s32) ((struct Unk02012dd0Z *) (data_ov023_020d9470.mUnk_1864)),
+                                                    (s32) * (s32 *) ((u8 *) a0), (s32) * (s32 *) ((u8 *) a0 + 4));
     if (v4 != 0) {
         *(s32 *) ((u8 *) v4 + 0x1e4) = v2;
         *(s32 *) ((u8 *) v4 + 0x1e8) = 0;
