@@ -176,10 +176,10 @@ void func_0201c9b0(UnkStruct_020b4da4 *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_0201ccb8(struct Unk0201ccb8Z *a0, s32 a1, s32 a2) {
-    a0->mUnk_3c4 = 1;
-    a0->mUnk_48 = a1;
-    a0->mUnk_4c = a2;
+void UnkStruct_020b4da4::func_0201ccb8(s32 a1, s32 a2) {
+    mUnk_3c4 = 1;
+    mUnk_48 = a1;
+    mUnk_4c = a2;
 }
 
 struct Unk0201ccccZ {

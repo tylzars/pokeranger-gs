@@ -15,6 +15,7 @@
 #include "main/code_0200148c.h"
 #include "main/code_02009000.h"
 #include "main/code_02001000.h"
+#include "main/code_02005e20.h"
 
 struct Unk02008470 {
     /* 00 */ u8 pad_00[0x74];
@@ -523,12 +524,12 @@ Unk020aa714::Unk020aa714() : mUnk_38(0) {}
 
 Unk020aa714::~Unk020aa714() {}
 
-void func_02008dd8(struct Unk020aa714 *a0, s32 a1, s32 a2) {
+void Unk020aa714::func_02008dd8(s32 a1, s32 a2) {
     s32 v1;
 
     v1 = func_02001154();
     func_0200113c(0);
-    data_020aa2d4->func_v0((void *) ((s32) a0 + a1 * 0x1c), a2, 0, 0);
+    data_020aa2d4->func_v0((void *) ((s32) this + a1 * 0x1c), a2, 0, 0);
     func_0200113c(v1);
 }
 
@@ -550,7 +551,7 @@ void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     } while (v1 < 2);
 }
 
-s32 func_02008e9c(struct Unk020aa714 *a0) {
+s32 Unk020aa714::func_02008e9c() {
     return 1;
 }
 
@@ -581,7 +582,8 @@ Unk02008f0c::~Unk02008f0c() {
     }
 }
 
-void func_02008f54(struct Unk02008f0c *a0, s32 a1) {
+void Unk02009008::func_02008f54(s32 a1) {
+    struct Unk02008f0c *a0 = (struct Unk02008f0c *) this;
     if (a0->mUnk_04 != 0) {
         return;
     }
@@ -589,7 +591,8 @@ void func_02008f54(struct Unk02008f0c *a0, s32 a1) {
     a0->mUnk_00 = a1;
 }
 
-void func_02008f9c(struct Unk02008f0c *a0, s32 a1, s32 a2) {
+void Unk02009008::func_02008f9c(s32 a1, s32 a2) {
+    struct Unk02008f0c *a0 = (struct Unk02008f0c *) this;
     func_02008cdc(&a0->mUnk_04[a1], a2);
 }
 
@@ -644,10 +647,10 @@ UnkStruct_020aa770::~UnkStruct_020aa770() {
     func_02009094(this);
 }
 
-void func_02009080(struct Unk02009064 *a0) {
-    if (!a0->mUnk_28) {
-        a0->mUnk_28 = a0;
-        a0->mUnk_2c = a0;
+void UnkStruct_020aa770::func_02009080() {
+    if (!mUnk_28) {
+        mUnk_28 = ((struct Unk02009064 *) this);
+        mUnk_2c = ((struct Unk02009064 *) this);
     }
 }
 

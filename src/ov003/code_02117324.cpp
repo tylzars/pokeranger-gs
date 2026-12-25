@@ -1004,7 +1004,7 @@ void func_ov003_02117ed0(CSkyGameScene *a0) {
     v2 = a0->mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);
-    func_0200cee4(v1, (struct Unk0200d0a8 *) &v2->mUnk_04);
+    ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04);
     v2->func_v2();
     v3 = a0->mUnk_10;
     if (v3) {

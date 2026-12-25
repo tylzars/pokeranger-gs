@@ -46,6 +46,3 @@ struct Unkov028_020d8864 {
     /* 04 */ u8 pad_04[0x8];
     /* 0c */ struct Unkov028_020d7998 mUnk_0c;
 };
-
-void func_ov028_020d82a0(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2);
-void func_ov028_020d8324(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2);

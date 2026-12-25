@@ -438,7 +438,7 @@ void func_ov023_020d7280(struct Unkov023_020d7280_2 *a0) {
     v2 = (Unkov023_020d7280Z *) (((CActor *) a0)->func_v11());
     sp0.mUnk_34 = v2->mUnk_00;
     sp0.mUnk_38 = v2->mUnk_04;
-    a0->mUnk_950 = ((UnkStruct_020287f4 *) &data_020b6468)->func_020237f0((UnkStruct_02023088 *) &sp0);
+    a0->mUnk_950 = data_020b6468.func_020237f0((UnkStruct_02023088 *) &sp0);
 }
 
 void func_ov023_020d72f4(struct Unkov023_020d7254 *a0) {

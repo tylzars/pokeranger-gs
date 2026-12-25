@@ -286,7 +286,6 @@ extern CBinaryFileLoadManage *volatile data_020aa2d4;
 
 void func_02001ab8(struct Unk02001854 *a0);
 void func_02001b34(void);
-void func_02001d64(struct Unk02001854_2 *a0);
 s32 func_02001d9c(s32 a0);
 void func_02001e44(s32 a0, s32 a1);
 void func_02001e7c(s32 a0, s32 a1);

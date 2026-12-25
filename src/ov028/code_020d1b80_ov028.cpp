@@ -208,7 +208,7 @@ s32 CDemoScene::func_ov028_020d20b8(struct Unkov028_020d233c *a1, s32 a2) {
     if (v8 >= 0) {
         v2 = v8;
         if (v8 == 1 || v8 == 0x1c || v8 == 0x36) {
-            ((Unk020bd32c *) (&data_020bd32c))->func_0205e8b0();
+            data_020bd32c.func_0205e8b0();
         }
     }
     return v2;
@@ -239,7 +239,7 @@ void CDemoScene::func_ov028_020d21cc() {
     Unkov028_020d257c *v2 = a0->mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);
-    func_0200cee4(v1, (struct Unk0200d0a8 *) &v2->mUnk_08);
+    ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_08);
     Unkov028_020d21ccP saved = *(Unkov028_020d21ccP *) &v2->mUnk_08;
     Unkov028_020d21ccP pos = saved;
     if (func_ov028_020d21cc_inline(a0->mUnk_14) == 1 && a0->mUnk_14->mUnk_65c == 0) {

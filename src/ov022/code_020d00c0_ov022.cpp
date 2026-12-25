@@ -138,7 +138,7 @@ void CBossProduceScene::func_v10() {
         func_020225a0(&data_020b61b0, 1);
         func_020224f0(((struct Unk020b61b0_6 *) &data_020b61b0), 0, 0x1e, 1);
         func_020224f0(((struct Unk020b61b0_6 *) &data_020b61b0), 1, 0x1e, 1);
-        ((UnkStruct_020b617c *) ((struct Unk020b617c_9 *) &data_020b617c))->func_0202208c(0x75);
+        data_020b617c.func_0202208c(0x75);
         return;
     }
     GX_SetVisiblePlane(0xc);

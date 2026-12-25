@@ -27,6 +27,7 @@
 #include "code_02082198.h"
 #include "main/code_0201f814.h"
 #include "main/code_02010000.h"
+#include "main/code_02022000.h"
 
 u8 data_020a2eec[12] = "LoadPatName";
 s32 (*data_020a2f18[5])(void) = {func_02021658, func_02021660, func_02021668, func_02021670, NULL};
@@ -204,16 +205,15 @@ extern u8 data_020b6158[];
 
 void func_02020d98(struct Unk02020d98Z *a0) {
     func_02081290();
-    a0->mUnk_3370 = (s32) func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8,
-                                        func_02081344((struct Unk02081344 *) a0->mUnk_1c, -1, 0, 0), 4);
+    a0->mUnk_3370 = (s32) data_020aa0c8.func_02000edc(func_02081344((struct Unk02081344 *) a0->mUnk_1c, -1, 0, 0), 4);
     if (((s32(*)(...)) func_02081384)(a0->mUnk_32e8, a0->mUnk_3370, a0->mUnk_1c, -1, 0, 0) == 0) {
         func_020793c0();
     }
-    a0->mUnk_3374 = (s32) func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8, func_02081454(0x28, 0x14), 4);
-    a0->mUnk_3378 = (s32) func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8,
-                                        func_02082190(0x28, 0x14, (struct Unk02081384 *) a0->mUnk_32e8, 0), 4);
+    a0->mUnk_3374 = (s32) data_020aa0c8.func_02000edc(func_02081454(0x28, 0x14), 4);
+    a0->mUnk_3378 =
+        (s32) data_020aa0c8.func_02000edc(func_02082190(0x28, 0x14, (struct Unk02081384 *) a0->mUnk_32e8, 0), 4);
     OS_InitMessageQueue((OSMessageQueue *) a0->mUnk_3440, (OSMessage *) a0->mUnk_3460, 2);
-    a0->mUnk_343c = (s32) func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8, 0x4000, 4);
+    a0->mUnk_343c = (s32) data_020aa0c8.func_02000edc(0x4000, 4);
     OS_CreateThread((OSThread *) a0->mUnk_337c, (void (*)(void *)) func_0201fa20, (void *) data_020b6158,
                     (void *) (a0->mUnk_343c + 0x4000), 0x4000, 0x14);
     OS_WakeupThreadDirect((OSThread *) a0->mUnk_337c);
@@ -312,10 +312,10 @@ void func_02020ed0(struct Unk0201fcec *a0) {
         OS_JamMessage((OSMessageQueue *) a0->mUnk_337c.mUnk_c0.mUnk_04, 0, 1);
         OS_JoinThread((OSThread *) &a0->mUnk_337c);
     }
-    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, (void *) a0->mUnk_337c.mUnk_c0.mUnk_00);
-    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, (void *) a0->mUnk_3378);
-    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, (void *) a0->mUnk_3374);
-    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, (void *) a0->mUnk_3370);
+    data_020aa0c8.func_02000ef8((void *) a0->mUnk_337c.mUnk_c0.mUnk_00);
+    data_020aa0c8.func_02000ef8((void *) a0->mUnk_3378);
+    data_020aa0c8.func_02000ef8((void *) a0->mUnk_3374);
+    data_020aa0c8.func_02000ef8((void *) a0->mUnk_3370);
 }
 
 BOOL UnkStruct_0201fd68::func_02020f50(Unk0201fd68D *a1) {
@@ -732,16 +732,16 @@ void func_02021770(struct Unk02021770 *a0) {
     a0->mUnk_24 = -1;
 }
 
-void func_02021814(struct Unk02021814Z *a0) {
-    a0->mUnk_04 = -1;
-    a0->mUnk_08 = -1;
-    a0->mUnk_0c = -1;
-    a0->mUnk_10 = -1;
-    a0->mUnk_14 = -1;
-    a0->mUnk_18 = -1;
-    a0->mUnk_1c = -1;
-    a0->mUnk_20 = -1;
-    a0->mUnk_24 = -1;
+void UnkStruct_020b617c::func_02021814() {
+    mUnk_04 = -1;
+    mUnk_08 = -1;
+    mUnk_0c = -1;
+    mUnk_10 = -1;
+    mUnk_14 = -1;
+    mUnk_18 = -1;
+    mUnk_1c = -1;
+    mUnk_20 = -1;
+    mUnk_24 = -1;
 }
 
 void func_02021840(s32 a0) {
@@ -1399,7 +1399,8 @@ struct Unk020b617c_24 {
 
 s32 func_02021af8(...);
 
-void func_02021850(struct Unk020b617c_24 *a0) {
+void UnkStruct_020b617c::func_02021850() {
+    struct Unk020b617c_24 *a0 = (struct Unk020b617c_24 *) this;
     s32 v1;
     Unk02005fc4Z *v2;
 

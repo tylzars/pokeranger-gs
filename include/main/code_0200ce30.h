@@ -29,6 +29,8 @@ class CNANRFile;
 struct Unkov003_020e7e10Z;
 
 struct Unk0200ce64 {
+    void func_0200cee4(struct Unk0200d0a8 *a1);
+    void func_0200cf7c();
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ struct Unk0200cef8 *mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -196,9 +198,7 @@ void func_0200ce64(struct Unk0200ce64 *a0);
 void func_0200ce84(s32 a0);
 struct Unk0200ce64 *func_0200ce88(struct Unk0200ce64 *a0);
 void func_0200ce9c(struct Unk0200ce64 *a0, struct Unk0200cef8 *a1);
-void func_0200cee4(struct Unk0200ce64 *a0, struct Unk0200d0a8 *a1);
 void func_0200cef8(struct Unk0200ce64 *a0);
-void func_0200cf7c(struct Unk0200ce64 *a0);
 void func_0200cf88(struct Unk0200ce64 *a0);
 void func_0200d018(struct Unk0200ce64 *a0);
 void func_0200d078(void);

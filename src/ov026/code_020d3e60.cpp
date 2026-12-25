@@ -98,7 +98,7 @@ void CMultiPlayPartnerSelectScene::func_v22() {
     s32 v2;
 
     func_ov026_020da410(((u8 *) &data_ov026_020e6d70));
-    func_ov026_020da420(((u8 *) &data_ov026_020e6d70), 0x100011a);
+    data_ov026_020e6d70.func_ov026_020da420(0x100011a);
     func_020624e4(0xe5);
     func_020624e4(0x1fb);
     func_02062474(0x31, 0x30);
@@ -243,7 +243,7 @@ void CMultiPlayPartnerSelectScene::func_v23() {
         func_020011b4(v1);
         mUnk_23e0 = 0;
     }
-    func_ov026_020da414(((u8 *) &data_ov026_020e6d70));
+    data_ov026_020e6d70.func_ov026_020da414();
 }
 
 s32 CMultiPlayPartnerSelectScene::func_v2() {

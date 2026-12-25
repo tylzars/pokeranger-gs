@@ -372,7 +372,7 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d4ae8(&b18);
-    func_02000eb8((struct Unk02000eb8 *) func_0200104c((struct Unk020aa0c8 *) &data_020aa0c8, 2), 1);
+    func_02000eb8((struct Unk02000eb8 *) data_020aa0c8.func_0200104c(2), 1);
     data_ov002_0212c838.func_v3(4);
     ((struct CFieldActorManage *) mUnk_237c)->func_v3(1);
     v6 = &mUnk_1dfc;
@@ -399,11 +399,11 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     func_ov002_02115438(v2);
     if (mUnk_2434 != 0) {
         v4 = data_020aa0c8.mUnk_1c;
-        func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+        data_020aa0c8.func_02000ff0(1);
         v5 = func_v11(-1);
         func_0204c1c8((struct Unk0204c1c8 *) mUnk_2434);
         func_0204c16c((struct Unk0204c16c *) mUnk_2434, v5->func_v11()->mUnk_00 >> 0xc, v5->func_v11()->mUnk_04 >> 0xc);
-        func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, v4);
+        data_020aa0c8.func_02000ff0(v4);
     }
     mUnk_2184->func_0205a6a4(1, 0);
     mUnk_57a8 = 1;

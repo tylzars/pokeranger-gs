@@ -18,7 +18,5 @@ struct Unk0202bd34B {
     /* 4 */ s32 mUnk_04;
 };
 
-void func_02025d04(UnkStruct_020287f4 *a0, s32 a1, void *a2, s32 a3);
 void func_02025e44(struct Unk020b6468_2 *a0, s32 a1, s32 a2, s32 a3);
 void func_02025ea8(struct Unk020b6468_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_02025ef8(UnkStruct_020287f4 *a0, s32 a1, struct Unk0202bd34B *a2, s32 a3);

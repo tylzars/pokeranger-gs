@@ -569,7 +569,7 @@ void func_ov002_020d3660(CFieldScene *a0) {
     v2 = a0->mUnk_14;
     G3X_Reset();
     func_0200ce88((struct Unk0200ce64 *) v1);
-    func_0200cee4((struct Unk0200ce64 *) v1, (struct Unk0200d0a8 *) &v2->mUnk_b0);
+    ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_b0);
     func_020153d4((struct Unk020153d4 *) &v2->mUnk_c50, (struct Unk020153d4B *) &v2->mUnk_b0);
     v2->func_v5();
     v3 = a0->mUnk_10;

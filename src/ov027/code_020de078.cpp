@@ -197,11 +197,11 @@ void CRangerNetScene::func_v22() {
     mUnk_2424 = v15;
     s32 v17 = 0;
     struct Unk020628b4 *v16 = &data_020bd52c;
-    func_02062904(v16);
+    ((Unk020628b4 *) v16)->func_02062904();
     for (u32 v18 = 0; v18 < 7; v18++) {
-        s32 v19 = func_02062b88(v16, v18);
+        s32 v19 = ((Unk020628b4 *) v16)->func_02062b88(v18);
         while (v19 == 0) {
-            v19 = func_02062b88(v16, v18);
+            v19 = ((Unk020628b4 *) v16)->func_02062b88(v18);
         }
         if (v19 == 1) {
             mUnk_242c[v18] = 1;

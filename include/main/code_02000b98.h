@@ -272,6 +272,15 @@ struct Unk020011cc {
         mUnk_00 = &mUnk_10;
     }
     ~Unk020011cc();
+    s32 func_02000ff0(s32 a1);
+    s32 func_02000f98(s32 a1);
+    s32 func_02000f64(s32 a1, s32 a2, s32 a3);
+    s32 func_02001068();
+    s32 func_02001018(s32 a1);
+    CHeap *func_0200104c(s32 a1);
+    void *func_02000edc(s32 a1, s32 a2);
+    s32 func_02000ef8(void *a1);
+    void func_02001038(s32 a1, void *a2);
 
     /* 00 */ CHeap *mUnk_00;
     /* 04 */ u8 pad_04[0xc];
@@ -296,18 +305,9 @@ const void *func_02000b9c(const void *a0);
 void func_02000d1c(void);
 CHeap *func_02000d88(CHeap *a0);
 s32 func_02000eb8(struct Unk02000eb8 *a0, s32 a1);
-void *func_02000edc(struct Unk020aa0c8 *a0, s32 a1, s32 a2);
-s32 func_02000ef8(struct Unk020aa0c8 *a0, void *a1);
-s32 func_02000f64(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_02000f98(struct Unk020aa0c8 *a0, s32 a1);
 s32 func_02000fb4(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_02000ff0(struct Unk020aa0c8 *a0, s32 a1);
 s32 func_02000e94(struct Unk02000e94 *a0);
-s32 func_02001018(struct Unk020aa0c8 *a0, s32 a1);
 void func_02001034(s32 a0, s32 a1);
-void func_02001038(struct Unk020aa0c8 *a0, s32 a1, void *a2);
-CHeap *func_0200104c(struct Unk020aa0c8 *a0, s32 a1);
-s32 func_02001068(struct Unk020aa0c8 *a0);
 void *func_020010ec(s32 a0, s32 a1);
 void func_0200113c(s32 a0);
 s32 func_02001154(void);

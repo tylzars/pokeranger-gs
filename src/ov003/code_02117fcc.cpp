@@ -1298,7 +1298,7 @@ void func_ov003_02118b80(CStaffrollScene *a0) {
     v1 = ((struct Unk020ab4a0_17 *) &data_020ab4a0);
     G3X_Reset();
     func_0200ce88((struct Unk0200ce64 *) v1);
-    func_0200cee4((struct Unk0200ce64 *) v1, (struct Unk0200d0a8 *) &a0->mUnk_14->mUnk_04);
+    ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &a0->mUnk_14->mUnk_04);
     a0->mUnk_14->func_v2();
     v3 = a0->mUnk_10;
     if (v3) {

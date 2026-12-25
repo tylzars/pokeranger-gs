@@ -136,13 +136,13 @@ void CRetryScene::func_v10() {
 
     v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_6;
     data_020bd32c.func_0205bd10();
-    func_02021814((struct Unk02021814Z *) &data_020b617c);
+    data_020b617c.func_02021814();
     func_0201c65c(&data_020b4da4, 1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
     func_0200910c(&data_020aa770, 0x10000e8);
     data_020b617c.func_02021c8c();
-    ((UnkStruct_02009df8 *) &data_020aa7a0)->func_02009db0();
+    data_020aa7a0.func_02009db0();
     func_020225a0(&data_020b61b0, 0);
     func_020225a0(&data_020b61b0, 1);
     struct Unk0200a910 b0;

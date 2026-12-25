@@ -52,7 +52,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             mUnk_310 = -1;
             DC_StoreAll();
             s32 a = data_020aa0c8.mUnk_1c;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+            data_020aa0c8.func_02000ff0(1);
             if (!mUnk_29c) {
                 mUnk_29c = (struct Unk02016704 *) new UnkStruct_02016094();
             }
@@ -65,14 +65,14 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 e = func_0204e5d0(e);
             }
             mUnk_16c = (struct Unk0204e640 *) e;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
+            data_020aa0c8.func_02000ff0(a);
         }
         case 1: {
             s32 a = data_020aa0c8.mUnk_1c;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+            data_020aa0c8.func_02000ff0(1);
             mUnk_128[4] = (s32) func_0200910c(&data_020aa770, 0x1000112);
             mUnk_304 = 2;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
+            data_020aa0c8.func_02000ff0(a);
         }
         case 2: {
             if (func_0200937c((struct Unk02009370 *) mUnk_128[4]) == 0) {
@@ -80,10 +80,10 @@ s32 CCommuFieldUpperNormal::func_v5() {
             }
             mUnk_304 = 3;
             s32 a = data_020aa0c8.mUnk_1c;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+            data_020aa0c8.func_02000ff0(1);
             func_0201620c((struct Unk020161dc_5 *) mUnk_29c, 1, 0);
             func_02018354((struct Unk02018354Y_2 *) mUnk_29c, 1, 0x1357, 0x3800, 0x1c00, 7, 0, 0);
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
+            data_020aa0c8.func_02000ff0(a);
             e = (struct Unk02016704 *) operator new(0x78);
             if (e) {
                 e = func_0200ab40(e);
@@ -96,7 +96,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 break;
             }
             s32 a = data_020aa0c8.mUnk_1c;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+            data_020aa0c8.func_02000ff0(1);
             func_0204e5d8((struct Unk02016704 *) mUnk_16c, mUnk_29c, (struct Unk01ff8050B **) mUnk_04);
             mUnk_304 = 4;
             if (mUnk_2f8) {
@@ -105,7 +105,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             }
             mUnk_2f8 = new CCommuFieldUpperMap();
             mUnk_2f8->func_v5(99, 35, 160, 144);
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
+            data_020aa0c8.func_02000ff0(a);
         }
         case 4: {
             if (mUnk_2f8 && mUnk_2f8->func_v3(1, 2, 8) == 0) {
@@ -124,7 +124,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 mUnk_180 = 0;
             }
             s32 a = data_020aa0c8.mUnk_1c;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+            data_020aa0c8.func_02000ff0(1);
             s32 i;
             struct Unk02016fb8X *c = mUnk_29c->mUnk_22d0;
             mUnk_08 = (struct Unk0201a5f8 *) (struct Unk02016fb8X *) func_0201a5f8((struct Unk0201a5f8Y *) c, 55);
@@ -168,12 +168,12 @@ s32 CCommuFieldUpperNormal::func_v5() {
             }
             func_0204dbd0();
             mUnk_304 = 501;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
+            data_020aa0c8.func_02000ff0(a);
         }
         case 501: {
             s32 i;
             s32 a = data_020aa0c8.mUnk_1c;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+            data_020aa0c8.func_02000ff0(1);
             if (func_0204dc60()) {
                 f = mUnk_04;
                 for (i = 0; i < 4; i++) {
@@ -183,31 +183,31 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 }
                 mUnk_304 = 511;
             }
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
+            data_020aa0c8.func_02000ff0(a);
             break;
         }
         case 511: {
             s32 a = data_020aa0c8.mUnk_1c;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+            data_020aa0c8.func_02000ff0(1);
             if (func_0204da44()) {
                 func_v11();
                 mUnk_304 = 6;
                 func_0204dfac();
                 func_0204d550();
             }
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
+            data_020aa0c8.func_02000ff0(a);
             break;
         }
         case 5: {
             s32 a = data_020aa0c8.mUnk_1c;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+            data_020aa0c8.func_02000ff0(1);
             if (mUnk_2f8->func_v9() == 0) {
                 break;
             }
             Unk020031ac *pos = data_ov002_021260e0->func_v11(-1)->func_v11();
             func_v12(pos->mUnk_00 >> 15, pos->mUnk_04 >> 15);
             mUnk_304 = 6;
-            func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a);
+            data_020aa0c8.func_02000ff0(a);
         }
         case 6:
             return 1;

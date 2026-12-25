@@ -197,7 +197,7 @@ void func_ov026_020d50d8(CMultiPlayPartnerSelectScene *a0, s32 a1) {
         ((CMultiPlayMenuScene *) a0)->func_020624f8(5);
         func_02016900((struct Unk02016900 *) &a0->mUnk_10, 0, 0x52);
         func_0201734c((struct Unk02016c84Y *) &a0->mUnk_10, 0, 0x11, 0xa0, 0xa9);
-        ((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205e2f0(func_02062858(a0->mUnk_23e0[a0->mUnk_23dc]));
+        data_020bd32c.func_0205e2f0(func_02062858(a0->mUnk_23e0[a0->mUnk_23dc]));
         a0->func_ov026_020d664c();
         a0->func_v27(1);
     } else if (a1 >= 2 && a1 <= 0xb) {
@@ -322,8 +322,7 @@ void func_ov026_020d54d0(CMultiPlayPartnerSelectScene *a0, s32 a1) {
     v3 = 0;
     v1->mUnk_23e8 = 0;
     for (v4 = 0; v4 < v1->mUnk_23e4; v4++) {
-        struct Unkov026_020d54d0Y *v7 =
-            (struct Unkov026_020d54d0Y *) func_ov026_020da454((void *) ((u8 *) &data_ov026_020e6d70), v4);
+        struct Unkov026_020d54d0Y *v7 = (struct Unkov026_020d54d0Y *) data_ov026_020e6d70.func_ov026_020da454(v4);
         v8 = (a1 != -1 && v1->mUnk_2400 == 1) ? v7->mUnk_02 : v7->mUnk_00;
         v9 = func_02062858(v8);
         v10 = (struct Unkov026_020d54d0X *) data_020bd37c.func_0205f25c(v8);
@@ -332,7 +331,7 @@ void func_ov026_020d54d0(CMultiPlayPartnerSelectScene *a0, s32 a1) {
                (*(volatile s32 *) &v1->mUnk_2400 == 2 && a1 + 1 == v10->mUnk_30))
                   ? 1
                   : 0;
-        if (((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205dff8(v9) != 0) {
+        if (data_020bd32c.func_0205dff8(v9) != 0) {
             if (v18) {
                 v3 = v1->mUnk_23e8 + 1;
             }

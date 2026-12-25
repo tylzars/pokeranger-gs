@@ -165,13 +165,13 @@ s32 func_02016538(struct Unk02016538Z *a0) {
     v1 = a0->mUnk_270;
     switch (v1) {
         case 0:
-            if (func_02008e9c(&data_020aa714) != 0) {
+            if (data_020aa714.func_02008e9c() != 0) {
                 a0->mUnk_270 = 1;
                 func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, a0->mUnk_254, 0xf, 0x1000116);
             }
             return 0;
         case 1:
-            if (func_02008e9c(&data_020aa714) == 0) {
+            if (data_020aa714.func_02008e9c() == 0) {
                 return 0;
             }
             a0->mUnk_270 = 2;
@@ -196,13 +196,13 @@ s32 func_02016660(struct Unk02016660Z *a0) {
     v1 = a0->mUnk_270;
     switch (v1) {
         case 0:
-            if (func_02008e9c(&data_020aa714) != 0) {
+            if (data_020aa714.func_02008e9c() != 0) {
                 a0->mUnk_270 = 1;
                 func_02008e30((struct Unk02008e30 *) (&data_020aa714), 0, a0->mUnk_254, 0xf, 0x1000116);
             }
             return 0;
         case 1:
-            if (func_02008e9c(&data_020aa714) == 0) {
+            if (data_020aa714.func_02008e9c() == 0) {
                 return 0;
             }
             a0->mUnk_270 = 2;

@@ -147,6 +147,7 @@ struct Unkov003_0211e1b8 {
 };
 
 struct Unkov003_0211e134 {
+    void func_ov003_020d1be4(s32 a1);
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mUnk_08;

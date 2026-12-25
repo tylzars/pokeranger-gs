@@ -479,12 +479,12 @@ s32 func_ov028_020d3b34(struct Unkov028_020d329c *a0) {
 }
 
 s32 func_ov028_020d3bb0(struct Unkov028_020d329c *a0) {
-    func_ov028_020d82a0(&data_ov028_020dddf8, a0->mUnk_00, a0->mUnk_04);
+    data_ov028_020dddf8.func_ov028_020d82a0(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov028_020d3bcc(struct Unkov028_020d329c *a0) {
-    func_ov028_020d8324(&data_ov028_020dddf8, (s16) a0->mUnk_00, (s16) a0->mUnk_04);
+    data_ov028_020dddf8.func_ov028_020d8324((s16) a0->mUnk_00, (s16) a0->mUnk_04);
     return 0;
 }
 

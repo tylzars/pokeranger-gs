@@ -218,7 +218,7 @@ void func_ov027_020e17ec(struct Unkov027_020e17ec *a0, s32 a1, UnkStruct_0201609
     a0->mUnk_04 = a2;
     a0->mUnk_08[0] = 0;
     a0->mUnk_08[1] = 0;
-    func_0200cee4(&data_020ab4a0, (struct Unk0200d0a8 *) a0->mUnk_08);
+    data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) a0->mUnk_08);
     ((UnkStruct_ov027_020e1754 *) a0)->func_ov027_020e2194();
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_1c, 8);
     v2 = func_0200e724((struct Unk0200e724Z *) a0->mUnk_1c, data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6a1 : 0x6ac,

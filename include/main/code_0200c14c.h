@@ -78,30 +78,18 @@ struct Unkov002_02113460Y {
 
 extern s32 data_020ab224;
 
-s32 func_0200c14c(struct Unk020ab014 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_0200c1f8(struct Unk020ab014 *a0, s32 a1, s32 a2, s32 a3);
-s32 func_0200c37c(struct Unk020ab014 *a0, u32 a1);
-void func_0200c4c4(struct Unk020ab014 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_0200c4f4(s32 a0, struct Unk0200c4f4 *a1);
-void func_0200c530(struct Unk0200c638 **a0);
-void func_0200c54c(struct Unk0200c54cZ *a0, s32 a1);
 struct Unk0200c638 *func_0200c638(struct Unk0200c638 *a0);
-void func_0200c664(struct Unk020ab014 *a0);
 void func_0200c6a4(struct Unk0200c6a8 *a0);
 void func_0200c6a8(struct Unk0200c6a8 *a0);
 void func_0200c6c0(struct Unk0200c6a8 *a0, s32 a1);
 void func_0200c704(s32 a0);
 void func_0200c710(struct Unkov002_02113460Y *a0, struct Unkov002_02113460U *a1);
 void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4);
-void func_0200c840(struct Unk020ab234 *a0, s32 a1);
-void func_0200c864(struct Unk020ab234 *a0);
-void func_0200c8b0(struct Unk0200c8b0Z *a0, s32 a1);
 s32 func_0200c988(s32 a0);
 s32 func_0200c9e4(struct Unk020ab234 *a0, s32 a1, s32 a2);
-s32 func_0200cbb0(struct Unk020ab234 *a0, u32 a1);
-void func_0200cce4(struct Unk020ab234 *a0, struct Unkov002_02113460Y *a1, s32 a2, s32 a3, s32 a4);
 s32 func_0200cd0c(s32 a0, struct Unk0200cd0c *a1);
-void func_0200cd48(struct Unk020ab234 *a0);
 void func_0200cd74(s32 a0);
 void func_0200cd78(struct Unk0200cd78 *a0);
 void func_0200cd90(struct Unk0200cd78 *a0);

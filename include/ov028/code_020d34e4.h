@@ -201,6 +201,8 @@ struct Unkov028_020d548cZ {
 };
 
 struct Unkov028_020d82a0 {
+    void func_ov028_020d82a0(s32 a1, s32 a2);
+    void func_ov028_020d8324(s32 a1, s32 a2);
     /* 000 */ u8 pad_00[0xa18];
     /* a18 */ s32 mUnk_a18;
     /* a1c */ s16 mUnk_a1c;

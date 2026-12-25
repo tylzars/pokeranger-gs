@@ -227,7 +227,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
     reg_G3_VIEWPORT = 0xbfff0000;
     mUnk_24a4.mUnk_00 = 0;
     mUnk_24a4.mUnk_04 = 0;
-    func_0200cee4(&data_020ab4a0, (struct Unk0200d0a8 *) &mUnk_24a4);
+    data_020ab4a0.func_0200cee4((struct Unk0200d0a8 *) &mUnk_24a4);
     func_0200e4f0((struct Unk0200e724Z *) &mUnk_24b8, 4);
     v2 = mUnk_246c;
     if (mUnk_2458 == 2) {

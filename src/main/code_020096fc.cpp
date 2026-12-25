@@ -126,8 +126,8 @@ void UnkStruct_02009df8::func_0200998c() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
     mUnk_00 = OS_AllocFromArenaLo((OSArenaId) 4, (u32) 0xc00, (u32) 4);
     func_02069250(mUnk_00, 0xc0);
-    func_0200bf90((struct Unk020ab014 *) &data_020ab014, 0xf);
-    func_0200c840((struct Unk020ab234 *) &data_020ab234, 0x40);
+    data_020ab014.func_0200bf90(0xf);
+    data_020ab234.func_0200c840(0x40);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 8;
     *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;
@@ -259,11 +259,11 @@ void UnkStruct_02009df8::func_02009db0() {
 }
 
 void UnkStruct_02009df8::func_02009dd0(s32 a1) {
-    func_0200c54c((struct Unk0200c54cZ *) &data_020ab014, a1);
+    data_020ab014.func_0200c54c(a1);
 }
 
 void UnkStruct_02009df8::func_02009de4(s32 a1) {
-    func_0200c8b0((struct Unk0200c8b0Z *) &data_020ab234, a1);
+    data_020ab234.func_0200c8b0(a1);
 }
 
 UnkStruct_02009df8::~UnkStruct_02009df8() {}

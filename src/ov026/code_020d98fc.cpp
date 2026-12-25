@@ -442,21 +442,21 @@ void CMultiPlayLevelUpScene::func_ov026_020da380(s32 a1) {
 
 void func_ov026_020da410(u8 *a0) {}
 
-void func_ov026_020da414(void *a0) {
-    func_02002150((struct Unk02002150Z *) a0);
+void Unk0202272c::func_ov026_020da414() {
+    func_02002150((struct Unk02002150Z *) this);
 }
 
 typedef s32 (*FN)(...);
 
-void func_ov026_020da420(u8 *a0, s32 a1) {
+void Unk0202272c::func_ov026_020da420(s32 a1) {
     FN **v1;
 
     v1 = (int (***)(...))((*(CBinaryFileLoadManage **) &data_020aa2d4));
-    ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
+    ((UnkVirtuals *) v1)->func_v0(((u8 *) this), a1, 0, 0);
 }
 
-void *func_ov026_020da454(void *a0, s32 a1) {
-    return func_02022754((struct Unk020bcf34_2 *) a0, a1);
+void *Unk0202272c::func_ov026_020da454(s32 a1) {
+    return func_02022754((struct Unk020bcf34_2 *) this, a1);
 }
 
 UnkStruct_ov026_020e6d70::~UnkStruct_ov026_020e6d70() {}

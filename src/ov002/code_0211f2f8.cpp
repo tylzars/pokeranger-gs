@@ -329,8 +329,8 @@ s32 func_ov002_0211f45c(struct Unkov002_0211f45c *a0) {
 }
 
 s32 func_ov002_0211f4c8(void) {
-    func_ov002_020de3e8((struct Unkov002_020de3e8_2 *) (&data_ov002_021261ec));
-    func_ov002_020de4b8((struct Unkov002_020de4b8Y *) &data_ov002_021261ec);
+    data_ov002_021261ec.func_ov002_020de3e8();
+    data_ov002_021261ec.func_ov002_020de4b8();
     return 0;
 }
 
@@ -338,7 +338,7 @@ s32 func_ov002_0211f4e8(void) {
     s32 v1;
 
     v1 = 1;
-    if (func_ov002_020de4b8((struct Unkov002_020de4b8Y *) &data_ov002_021261ec) == 1) {
+    if (data_ov002_021261ec.func_ov002_020de4b8() == 1) {
         v1 = 0;
     }
     return v1;

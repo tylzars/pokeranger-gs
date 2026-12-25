@@ -392,9 +392,9 @@ CCapturePokemonSkill::~CCapturePokemonSkill() {}
 
 void func_02056734(struct Unk020b7c7c *a0) {}
 
-void func_02056738(struct Unk020b7c7c *a0) {
-    data_020aa2d4->func_v0(a0, 0x19f3, 0, 0);
-    data_020aa2d4->func_v0((void *) ((s32) a0 + 0x38), 0x19f2, 0, 0);
+void Unk020b7c7c::func_02056738() {
+    data_020aa2d4->func_v0(this, 0x19f3, 0, 0);
+    data_020aa2d4->func_v0((void *) ((s32) this + 0x38), 0x19f2, 0, 0);
 }
 
 void *func_020567a0(s32 a0, s32 a1, s32 a2) {
@@ -408,8 +408,8 @@ struct Unk02053768V *func_020567c0(s32 a0, s32 a1) {
     return (struct Unk02053768V *) func_02022754((struct Unk020bcf34_2 *) (a0 + 0x38), a1);
 }
 
-void func_020567d0(struct Unk020b7c7c *a0) {
-    data_020aa2d4->func_v0((void *) ((s32) a0 + 0x1c), 0x19f4, 0, 0);
+void Unk020b7c7c::func_020567d0() {
+    data_020aa2d4->func_v0((void *) ((s32) this + 0x1c), 0x19f4, 0, 0);
 }
 
 void func_02056808(s32 a0) {

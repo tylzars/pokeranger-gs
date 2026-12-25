@@ -330,7 +330,7 @@ s32 func_ov003_020fc6b8(struct Unkov003_020fc6b8W *a0) {
                 func_0205d3ac((void *) &data_020bd32c, v11);
                 ((CPlayerGauge *) (*(struct Unkov003_020fc6b8T **) &data_020bd31c))->func_0205a3b0(0, v11);
                 func_0201df04((UnkStruct_020b4da4 *) &data_020b4da4, 0, a0->mUnk_3c->mUnk_2e);
-                ((UnkStruct_020b617c *) &data_020b617c)->func_0202208c(0x11c);
+                data_020b617c.func_0202208c(0x11c);
                 a0->mUnk_17 = 1;
                 a0->mUnk_10 = 0;
             }
@@ -344,7 +344,7 @@ s32 func_ov003_020fc6b8(struct Unkov003_020fc6b8W *a0) {
                     v22->func_v5(1, 0);
                     v23 = a0->mUnk_34;
                     v23->func_v7();
-                    ((UnkStruct_020b617c *) &data_020b617c)->func_020220ac(0x11c, 0);
+                    data_020b617c.func_020220ac(0x11c, 0);
                     v24 = (*(struct Unkov003_020fc6b8T **) &data_020bd31c);
                     if (func_0205ae88((struct Unk020b617c_33 *) v24) == 0) {
                         v24->mUnk_1618 = 0;

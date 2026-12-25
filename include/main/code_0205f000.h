@@ -118,6 +118,7 @@ public:
     ~UnkStruct_020bd4c0();
     void *func_0205f578(s32 a1);
     void func_0205f544(s32 a1);
+    s32 func_0205f584(s32 a1);
 };
 
 class UnkStruct_020bd494 {

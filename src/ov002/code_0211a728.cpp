@@ -208,7 +208,7 @@ s32 func_ov002_0211a728(s32 *a0) {
     if (v2) {
         ((Unk020bd32c *) v3)->func_0205c4b0(0, -1);
         ((Unk020bd32c *) v3)->func_0205c4b0(1, (s16) *a0);
-        func_ov002_020e2fb0((struct Unkov002_020e2fb0 *) &data_ov002_02128c10);
+        data_ov002_02128c10.func_ov002_020e2fb0();
         v2->mUnk_2fc.mUnk_d04.mUnk_f24 = v2->mUnk_2fc.mUnk_d04.mUnk_f24 & ~3;
         v2->mUnk_232c = *a0;
     }

@@ -226,10 +226,10 @@ void func_ov026_020d3668(CMultiPlayQuestDictionaryScene *a0, s32 a1) {
             a0->mUnk_23f4 = a0->mUnk_23d8[v3][a0->mUnk_23d0[v3]];
             a0->func_ov026_020d38ac();
             if (a0->mUnk_23cc == 0) {
-                ((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205d660(a0->mUnk_23f4, 2);
+                data_020bd32c.func_0205d660(a0->mUnk_23f4, 2);
                 return;
             }
-            ((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205d58c(a0->mUnk_23f4, 2);
+            data_020bd32c.func_0205d58c(a0->mUnk_23f4, 2);
             break;
     }
 }

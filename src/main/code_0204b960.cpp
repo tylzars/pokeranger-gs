@@ -318,13 +318,13 @@ void CCommuFieldUpper::func_v2() {
     struct Unk0204c264A *v3;
 
     v1 = data_020aa0c8.mUnk_1c;
-    func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+    data_020aa0c8.func_02000ff0(1);
     if (!mUnk_04) {
         mUnk_04 = (struct Unk01ff8050B **) new CCommuFieldUpperNormal;
     }
     v3 = (struct Unk0204c264A *) mUnk_04;
     v3->mUnk_00->mUnk_10(v3);
-    func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, v1);
+    data_020aa0c8.func_02000ff0(v1);
 }
 
 void CCommuFieldUpper::func_v3() {

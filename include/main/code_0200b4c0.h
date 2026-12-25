@@ -290,7 +290,6 @@ void func_0200bb78(struct Unk0200bb78Z *a0, struct Unk0200bb78Y *a1, s32 a2);
 void func_0200bbbc(struct Unk0200bbbcZ *a0, struct Unk0200bbbcY *a1, s32 a2);
 void func_0200bd90(void *a0, struct Unk0200bb78Y *a1, s32 a2);
 void func_0200beb4(struct Unk0200beb4 *a0, void *a1, s32 a2, s32 a3);
-void func_0200bf90(struct Unk020ab014 *a0, s32 a1);
 void func_0200bfb4(struct Unk020ab014 *a0);
 struct Unk0200bff4Z *func_0200bff4(struct Unk020ab014 *a0, struct Unk0200bbbcY *a1, s32 a2, s32 a3);
 struct Unk0200c0a4Z *func_0200c0a4(struct Unk020ab014 *a0, struct Unk0200bb78Y *a1, s32 a2, s32 a3);

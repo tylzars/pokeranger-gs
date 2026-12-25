@@ -687,9 +687,9 @@ void func_ov003_020f0fa4(struct Unkov003_020f0fa4Z_2 *a0, s32 a1) {
     v2 = data_ov003_0211e134.mUnk_04 != 0;
     if (v2 != 0) {
         func_ov003_020f752c((struct Unkov003_020f0fa4_9 *) a0, (struct Unkov003_020f752c_3 *) v1);
-        func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 3);
+        data_020aa0c8.func_02000ff0(3);
         func_ov003_020f7694((s32) a0);
-        func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);
+        data_020aa0c8.func_02000ff0(2);
     } else {
         func_ov003_020f10d4((struct Unkov003_020f0fa4Z *) a0, (struct Unkov003_020f752cZ *) v1);
     }

@@ -1362,7 +1362,7 @@ void CFieldContext::func_v3() {
     }
     if (a0->mUnk_236c) {
         for (v7 = 0; v7 < 2; v7++) {
-            func_0200c37c(&data_020ab014, (u32) a0->mUnk_236c[v7]);
+            data_020ab014.func_0200c37c((u32) a0->mUnk_236c[v7]);
         }
         v8 = a0->mUnk_236c;
         if (v8) {
@@ -1375,9 +1375,9 @@ void CFieldContext::func_v3() {
         delete[] (CTextureVramBlock *) v9;
         a0->mUnk_2368 = 0;
     }
-    func_0200c37c(&data_020ab014, (u32) a0->mUnk_2364);
-    func_0200c37c(&data_020ab014, (u32) a0->mUnk_2360);
-    func_0200c37c(&data_020ab014, (u32) a0->mUnk_235c);
+    data_020ab014.func_0200c37c((u32) a0->mUnk_2364);
+    data_020ab014.func_0200c37c((u32) a0->mUnk_2360);
+    data_020ab014.func_0200c37c((u32) a0->mUnk_235c);
     v10 = a0->mUnk_2350;
     if (v10) {
         delete[] (CFieldPartyNpc *) v10;

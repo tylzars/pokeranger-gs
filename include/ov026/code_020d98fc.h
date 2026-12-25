@@ -78,6 +78,3 @@ s32 func_ov026_020da038(void *a0, s32 a1);
 void func_ov026_020da128(struct Unkov026_020da128Z *a0);
 void func_ov026_020da338(s32 a0, s32 a1);
 void func_ov026_020da410(u8 *a0);
-void func_ov026_020da420(u8 *a0, s32 a1);
-void func_ov026_020da414(void *a0);
-void *func_ov026_020da454(void *a0, s32 a1);

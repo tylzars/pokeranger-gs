@@ -893,7 +893,7 @@ s32 func_ov002_0211d654(s32 *a0) {
 
     v1 = *a0;
     (*(struct Unk020c15a8_38 *) &data_020c15a8).mUnk_00->mUnk_08(&data_020c15a8);
-    func_02063814((struct Unk02063814Z *) &data_020c15a8, v1);
+    data_020c15a8.func_02063814(v1);
     return 0;
 }
 
@@ -905,7 +905,7 @@ s32 func_ov002_0211d684(void) {
 }
 
 s32 func_ov002_0211d6ac(struct Unkov002_0211ccb8 *a0) {
-    func_02063894(&data_020c15a8, a0->mUnk_00);
+    data_020c15a8.func_02063894(a0->mUnk_00);
     return 0;
 }
 

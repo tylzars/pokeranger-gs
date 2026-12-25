@@ -131,22 +131,22 @@ struct Unkov003_020f7efcZ *func_ov003_020f8424(struct Unkov003_0211e228 *a0) {
     return 0;
 }
 
-void func_ov003_020f8478(struct Unkov003_0211e228 *a0, void *a1) {
+void Unkov003_0211e228::func_ov003_020f8478(void *a1) {
     s32 v1;
     s32 v2;
 
     v1 = 0;
-    v2 = a0->mUnk_1c8;
+    v2 = mUnk_1c8;
     if (v2 <= 0) {
         return;
     }
     do {
-        if ((s32) a1 == a0->mUnk_1c0 + v1 * 0x40c) {
+        if ((s32) a1 == mUnk_1c0 + v1 * 0x40c) {
             ((CPokemonSkill *) a1)->func_02053128();
-            a0->mUnk_1c4 = a0->mUnk_1c4 & ~(1 << v1);
+            mUnk_1c4 = mUnk_1c4 & ~(1 << v1);
         }
         v1++;
-    } while (v1 < a0->mUnk_1c8);
+    } while (v1 < mUnk_1c8);
 }
 
 void func_ov003_020f84e0(struct Unkov003_0211e228 *a0) {

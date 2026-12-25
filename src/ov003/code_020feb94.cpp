@@ -54,13 +54,13 @@ void CCommuCaptureContext::func_v2(s32 a1) {
     a0->mUnk_210 = 0;
     a0->mUnk_c8 = 0;
     a0->mUnk_22c = 0x69780;
-    func_02001068((struct Unk020aa0c8 *) ((u8 *) &data_020aa0c8));
+    data_020aa0c8.func_02001068();
     a0->func_v10();
     a0->mUnk_220 = 0;
     a0->mUnk_224 = 0;
     a0->mUnk_21c = 0;
     a0->mUnk_214 = 0;
-    ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021e1c();
+    data_020b617c.func_02021e1c();
     a0->mUnk_208 = (struct Unkov003_020fefb4B *) data_ov003_0212282c;
     a0->func_ov003_020d1d38();
     v1 = (UnkStruct_020422a4 *) func_ov003_020ffa44((struct Unkov003_020d2284 *) a0);

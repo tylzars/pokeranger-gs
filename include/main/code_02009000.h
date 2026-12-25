@@ -27,6 +27,7 @@ public:
     void func_020091b0(u32 a1);
     struct Unk020bd31c *func_0200916c(struct Unk020bd31c *a1);
     void func_020091ec(struct Unk02009064 *a1);
+    void func_02009080();
 };
 
 extern UnkStruct_020aa770 data_020aa770;

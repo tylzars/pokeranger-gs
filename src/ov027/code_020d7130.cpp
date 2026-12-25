@@ -444,7 +444,7 @@ void func_ov027_020d7b78(UnkStruct_ov027_020d68c0 *a0) {
             }
             break;
         case 0x10: {
-            s32 result = func_020629c8(&data_020bd52c, a0->mUnk_15c);
+            s32 result = data_020bd52c.func_020629c8(a0->mUnk_15c);
             if (result == 0) {
                 break;
             }

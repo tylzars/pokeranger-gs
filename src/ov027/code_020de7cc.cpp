@@ -60,7 +60,7 @@ void CRangerNetScene::func_v23() {
     s32 v15;
     s32 v16;
 
-    func_0206297c(&data_020bd52c);
+    data_020bd52c.func_0206297c();
     v1 = a0->mUnk_23c4;
     if (v1 != 0) {
         delete (UnkStruct_02004304 *) v1;

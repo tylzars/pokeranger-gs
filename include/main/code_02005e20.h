@@ -71,6 +71,8 @@ struct Unk0200696cB {
 };
 
 struct Unk02009008 {
+    void func_02008f54(s32 a1);
+    void func_02008f9c(s32 a1, s32 a2);
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unk02009008B *mUnk_04;
 };

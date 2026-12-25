@@ -148,25 +148,25 @@ void CSignScene::func_v10() {
     data_020b7b38.func_020419e8(0x1a04, 0x1a05);
     switch (mUnk_591c) {
         case 0:
-            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
             break;
         case 1:
             data_020b7b38.func_02041e98(0x1d);
             break;
         case 2:
-            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
             break;
         case 3:
             data_020b7b38.func_02041e98(0x1e);
             break;
         case 4:
-            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
             break;
         case 5:
-            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
             break;
         case 6:
-            data_020b7b38.func_02041e98(func_0204efe4(&data_020bd2ac));
+            data_020b7b38.func_02041e98(data_020bd2ac.func_0204efe4());
             break;
     }
     data_020b7b38.mUnk_132 = 0x4a52;
@@ -246,7 +246,7 @@ void CSignScene::func_v12() {
     ((UnkStruct_0201fa34 *) a0->mUnk_10)->func_0201fd58();
     func_0201fcec((struct Unk0201fcec_2 *) a0->mUnk_10);
     func_02017d5c((UnkStruct_02016094 *) a0->mUnk_3558);
-    ((CCaptureBG *) (((u8 *) &data_020b7b38)))->func_02041adc();
+    data_020b7b38.func_02041adc();
     v2 = &a0->mUnk_5a24;
     ((UnkVirtuals *) v2)->func_v4();
     func_0200e588((struct Unk0200e724Z *) a0->mUnk_59e0);

@@ -110,6 +110,13 @@ struct Unk02022610 {
 };
 
 struct Unk0202272c {
+    void func_ov026_020da420(s32 a1);
+    void func_ov026_020da414();
+    void func_0204b884(s32 a1);
+    void *func_ov026_020da454(s32 a1);
+    s32 func_0204b8c4(s32 a1, s32 a2);
+    void func_0204b820(s32 a1);
+    void func_0204b814();
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ struct Unk0202272cB *mUnk_18;
 };
@@ -400,6 +407,8 @@ public:
     void func_02026044(s32 a1, s32 a2, s32 a3);
     void func_02026468(s32 a1, s32 a2, s32 a3);
     void func_02026704(struct Unk02026704Y_2 *a1, struct Unk02026704Y *a2, void *a3);
+    void func_02025d04(s32 a1, void *a2, s32 a3);
+    void func_02025ef8(s32 a1, struct Unk0202bd34B *a2, s32 a3);
 
     /* 000 */ CEnvEffectBase *mUnk_00[32];
     /* 080 */ s32 mUnk_80[32];

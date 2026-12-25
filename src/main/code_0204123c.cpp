@@ -23,6 +23,7 @@
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
 #include "g3_inlines.h"
+#include "main/code_0206149c.h"
 
 void CFieldUpperMap::func_v7(s32 a1, s32 a2) {
     s32 v2;
@@ -405,8 +406,8 @@ void func_02041998(struct Unk02041998 *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     v3->mUnk_08 = a4;
 }
 
-void func_020419d0(void *a0, s32 a1, s32 a2) {
-    func_02041998((struct Unk02041998 *) a0, a1, 0, a2, 0);
+void Unk020b797c::func_020419d0(s32 a1, s32 a2) {
+    func_02041998((struct Unk02041998 *) this, a1, 0, a2, 0);
 }
 
 typedef s32 (*FN)(...);
@@ -451,13 +452,13 @@ void CCaptureBG::func_02041adc() {
 
     v1 = mUnk_44;
     if (v1 != 0) {
-        func_0200c37c(&data_020ab014, v1);
+        data_020ab014.func_0200c37c(v1);
         func_02002150((struct Unk02002150Z *) &mUnk_0c);
         mUnk_44 = 0;
     }
     v2 = mUnk_48;
     if (v2 != 0) {
-        func_0200cbb0(&data_020ab234, v2);
+        data_020ab234.func_0200cbb0(v2);
         func_02002150((struct Unk02002150Z *) &mUnk_28);
         mUnk_48 = 0;
     }

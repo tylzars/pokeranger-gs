@@ -126,15 +126,15 @@ void CDemoLine::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-void func_ov028_020d82a0(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2) {
+void Unkov028_020d82a0::func_ov028_020d82a0(s32 a1, s32 a2) {
     if (a2 == 0) {
-        a0->mUnk_a18 = a1;
+        mUnk_a18 = a1;
         return;
     }
-    a0->mUnk_a20 = 0;
-    a0->mUnk_a24 = a2;
-    a0->mUnk_a28 = a0->mUnk_a18;
-    a0->mUnk_a2c = a1;
+    mUnk_a20 = 0;
+    mUnk_a24 = a2;
+    mUnk_a28 = mUnk_a18;
+    mUnk_a2c = a1;
 }
 
 void CDemoLine::func_ov028_020d82c8() {
@@ -159,15 +159,15 @@ void CDemoLine::func_ov028_020d82c8() {
     mUnk_a18 = v3;
 }
 
-void func_ov028_020d8324(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2) {
+void Unkov028_020d82a0::func_ov028_020d8324(s32 a1, s32 a2) {
     if (a2 == 0) {
-        a0->mUnk_a1c = a1;
+        mUnk_a1c = a1;
         return;
     }
-    a0->mUnk_a30 = 0;
-    a0->mUnk_a32 = a2;
-    a0->mUnk_a34 = a0->mUnk_a1c;
-    a0->mUnk_a36 = a1;
+    mUnk_a30 = 0;
+    mUnk_a32 = a2;
+    mUnk_a34 = mUnk_a1c;
+    mUnk_a36 = a1;
 }
 
 void CDemoLine::func_ov028_020d8350() {

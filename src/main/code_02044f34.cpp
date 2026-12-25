@@ -163,8 +163,8 @@ void CCommuScene::func_v10() {
                                                        ((*(struct Unk0204537cT *) &data_020bd32c).mUnk_04 << 2) + 4));
     v4 = func_02001154();
     func_0200113c(1);
-    func_0204b820(((u8 *) &data_020bcf0c), 0x24e6);
-    func_0204b884(((u8 *) &data_020bcf34), 0x24e7);
+    data_020bcf0c.func_0204b820(0x24e6);
+    data_020bcf34.func_0204b884(0x24e7);
     func_0204b974((s32) ((u8 *) &data_020bcf5c), (s32) 0x24e8);
     func_02046a30((struct Unk02046a30Z *) this);
     func_0200113c(v4);
@@ -209,7 +209,7 @@ void CCommuScene::func_v12() {
 
     func_02001e44((s32) ((u8 *) &data_020aa2c4), (s32) func_0200de38);
     func_020775d8((struct Unk020c6594_11 *) &data_020b9a00, 0);
-    func_0204b814((struct Unk02002150Z *) ((u8 *) &data_020bcf0c));
+    data_020bcf0c.func_0204b814();
     v1 = (*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_00;
     if (v1) {
         v1->mUnk_00->mUnk_10(v1);

@@ -41,7 +41,7 @@ u8 data_ov003_0211c978[16] = "SkyContext.cpp";
 
 void CSkyContext::func_v8(s32 a1) {
     func_02057a94(0);
-    func_020567d0(&data_020bd2c4);
+    data_020bd2c4.func_020567d0();
     mUnk_23b0 = new CSkyCaptureContext();
     mUnk_23b0->func_v2(a1);
     data_020b6468.func_02022f5c();

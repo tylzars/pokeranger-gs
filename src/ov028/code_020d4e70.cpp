@@ -498,9 +498,9 @@ struct Unkov028_020d59a0Z *CDemoTextureDataManage::func_ov028_020d5954(s32 a1) {
 }
 
 void CDemoTextureDataManage::func_ov028_020d59a0(struct Unkov028_020d59a0Z *a1) {
-    func_0200c37c(&data_020ab014, (u32) a1->mUnk_3c);
+    data_020ab014.func_0200c37c((u32) a1->mUnk_3c);
     func_02002150((struct Unk02002150Z *) &a1->mUnk_04);
-    func_0200cbb0(&data_020ab234, a1->mUnk_40);
+    data_020ab234.func_0200cbb0(a1->mUnk_40);
     func_02002150((struct Unk02002150Z *) &a1->mUnk_20);
     delete a1;
 }

@@ -121,7 +121,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
                             break;
                         case 1:
                             data_020bd32c.func_0205bd10();
-                            func_02021814((struct Unk02021814Z *) &data_020b617c);
+                            data_020b617c.func_02021814();
                             if (a1->mUnk_1d0 < 0) {
                                 a1->mUnk_1d0 = 0x1c;
                             }

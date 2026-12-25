@@ -123,7 +123,7 @@ void CPlayerSelectScene::func_v10() {
     data_020b617c.func_02021d6c(0x112);
     func_020224f0(&data_020b61b0, 0, 0x1e, 1);
     func_020224f0(&data_020b61b0, 1, 0x1e, 1);
-    func_0200cee4(&data_020ab4a0, 0);
+    data_020ab4a0.func_0200cee4(0);
     data_020aa7a0.func_02009db0();
 }
 

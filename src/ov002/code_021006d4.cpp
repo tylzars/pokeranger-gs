@@ -1162,7 +1162,7 @@ s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov00
     } else {
         a0->mUnk_854 = 0;
         ((CActor *) a0)->func_v5(0x100, 0);
-        ((UnkStruct_020b617c *) ((struct Unk020b617c_7 *) &data_020b617c))->func_0202208c(8);
+        data_020b617c.func_0202208c(8);
     }
     a0->mUnk_834 = a2;
     a0->mUnk_838 = v5;

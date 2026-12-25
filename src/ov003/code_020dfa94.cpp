@@ -710,7 +710,7 @@ void func_ov003_020dfa94(CCapturePlayer *a0) {
     if (a0->mUnk_159 != 1) {
         return;
     }
-    ((UnkStruct_020b617c *) ((struct Unk020b617c_24 *) &data_020b617c))->func_02021c40(0x100);
+    data_020b617c.func_02021c40(0x100);
 }
 
 void func_ov003_020dfb58(CCapturePlayer *a0, s32 a1, s32 a2, s32 a3) {

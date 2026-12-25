@@ -47,7 +47,7 @@ struct T6 {
     struct Unkov003_020d00c0Z p[6];
 };
 void func_ov003_020d00c0(void) {
-    func_ov003_020d0838(&data_ov003_0211de30);
+    data_ov003_0211de30.func_ov003_020d0838();
     data_ov003_0211de30.mUnk_00 = 1;
     T6 sp0 = {0x0100, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0};
     MIi_CpuCopyFast(&sp0, data_ov003_0211de34, 0x18);
@@ -889,13 +889,13 @@ void CCaptureScene::func_v3() {
     v1 = &data_020ab4a0;
     G3X_Reset();
     func_0200ce88(v1);
-    func_0200cee4(v1, (struct Unk0200d0a8 *) &data_ov003_0211ddf0);
+    ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &data_ov003_0211ddf0);
     func_0200cf88(v1);
     data_ov003_0211dde0->func_v8();
     if (mUnk_14) {
         ((CCaptureState *) mUnk_14)->func_v3();
     }
-    func_0200cf7c(v1);
+    ((Unk0200ce64 *) v1)->func_0200cf7c();
     func_0200d018(v1);
     reg_G3_SWAP_BUFFERS = 1;
 }
@@ -920,9 +920,9 @@ void CCaptureScene::func_v7(s32 a1) {
 
 s32 CCaptureState::func_v2() {}
 
-void func_ov003_020d0838(struct Unkov003_0211de30 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_1c = 0;
+void Unkov003_0211de30::func_ov003_020d0838() {
+    mUnk_00 = 0;
+    mUnk_1c = 0;
 }
 
 void func_ov003_020d0848(struct Unkov003_0211df3c_21 *a0) {

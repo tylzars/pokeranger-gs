@@ -297,8 +297,7 @@ s32 func_ov028_020da564(struct Unkov028_020da564Z *a0) {
     a0->mUnk_19c0 = (s32) ((CDemoTextureDataManage *) (&((CDemoContext *) v3)->mUnk_1b4))->func_ov028_020d5954(0x257d);
     v5 = (a0->mUnk_00 & 8) != 0;
     if (v5 == 1) {
-        ((UnkStruct_020287f4 *) &data_020b6468)
-            ->func_02025e2c(5, ((UnkStruct_020287f4 *) &data_020b6468)->func_02023648(5), 0);
+        ((UnkStruct_020287f4 *) &data_020b6468)->func_02025e2c(5, data_020b6468.func_02023648(5), 0);
         data_020b6468.func_020266bc(5, -1);
         data_020b6468.func_020266dc(0xeb, 0);
         data_020b6468.func_02026408(5, 0, -1);
@@ -358,7 +357,7 @@ void func_ov028_020da7e0(s32 *a0) {
     func_ov028_020da964((struct Unkov028_020da964 *) (a0 + 1));
     func_ov028_020daed0((struct Unkov028_020daed0 *) (a0 + 572));
     func_ov028_020db288(a0 + 1650);
-    ((UnkStruct_020287f4 *) &data_020b6468)->func_02023108();
+    data_020b6468.func_02023108();
     *a0 = 0;
 }
 

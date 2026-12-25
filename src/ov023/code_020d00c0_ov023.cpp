@@ -289,7 +289,7 @@ void CWaterScene::func_ov023_020d053c() {
     v2 = mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);
-    func_0200cee4(v1, (struct Unk0200d0a8 *) &v2->mUnk_04);
+    ((Unk0200ce64 *) v1)->func_0200cee4((struct Unk0200d0a8 *) &v2->mUnk_04);
     ((CWaterContext *) v2)->func_ov023_020d0ca8();
     v3 = mUnk_10;
     if (v3) {
@@ -449,7 +449,7 @@ void CWaterContext::func_ov023_020d09d8() {
             mUnk_1870 = 0;
         }
     }
-    ((UnkStruct_020287f4 *) &data_020b6468)->func_02023108();
+    data_020b6468.func_02023108();
     v7 = 0;
     (*(s32 *) &data_ov023_020d9460) = v7;
     if (mUnk_1b00 > 0) {

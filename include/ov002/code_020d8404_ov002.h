@@ -102,6 +102,14 @@ public:
     s32 func_ov002_020df634(s32 a1);
     void func_ov002_020e2fbc(u8 *a1);
     s32 func_ov002_020dd998();
+    s32 func_ov002_020de3a8();
+    void func_ov002_020ddb80(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_ov002_020ddbd0(s32 a1, s32 a2);
+    void func_ov002_020ddf20(s32 a1, s32 a2, s32 a3);
+    void func_ov002_020de38c(s32 a1, s32 a2);
+    void func_ov002_020e2fb0();
+    void func_ov002_020de3e8();
+    s32 func_ov002_020de4b8();
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ void *mUnk_08;

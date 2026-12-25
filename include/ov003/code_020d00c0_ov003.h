@@ -226,6 +226,7 @@ struct Unkov003_0211de30B {
 };
 
 struct Unkov003_0211de30 {
+    void func_ov003_020d0838();
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x18];
     /* 1c */ u32 mUnk_1c;
@@ -290,7 +291,6 @@ void func_ov003_020d01a4(void *a0);
 void func_ov003_020d0304(struct Unkov003_020d02dc *a0);
 s32 func_ov003_020d0544(struct Unkov003_020d0520 *a0);
 void func_ov003_020d05c4(struct Unkov003_020d0520 *a0);
-void func_ov003_020d0838(struct Unkov003_0211de30 *a0);
 void func_ov003_020d0990(struct Unkov003_0211df3c *a0);
 void *func_ov003_020d0b9c(void);
 void func_ov003_020d0958(struct Unkov003_0211df3c_21 *a0, struct Unkov003_020d0bac_3 *a1);

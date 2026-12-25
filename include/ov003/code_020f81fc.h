@@ -122,7 +122,6 @@ void func_ov003_020f8378(struct Unkov003_0211e228 *a0, s32 a1);
 void func_ov003_020f83a8(struct Unkov003_0211e228 *a0);
 struct Unkov003_020f7d70 *func_ov003_020f83d0(struct Unkov003_020f7d70 *a0);
 struct Unkov003_020f7efcZ *func_ov003_020f8424(struct Unkov003_0211e228 *a0);
-void func_ov003_020f8478(struct Unkov003_0211e228 *a0, void *a1);
 void func_ov003_020f84e0(struct Unkov003_0211e228 *a0);
 void func_ov003_020f8508(struct Unkov003_020f8508_2 *a0, s32 a1, struct Unkov003_020f8508B *a2);
 void func_ov003_020f8588(struct Unkov003_020f8508 *a0);

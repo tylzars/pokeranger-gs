@@ -9,6 +9,7 @@ struct Unk0200b91c;
 struct Unk020ab014;
 struct Unk020ab234;
 
+struct Unkov002_02113460Y;
 struct Unk02009dfc {
     Unk02009dfc();
     ~Unk02009dfc();
@@ -46,6 +47,13 @@ struct Unk0200b91c {
 struct Unk020ab014 {
     Unk020ab014();
     ~Unk020ab014();
+    s32 func_0200c37c(u32 a1);
+    s32 func_0200c14c(s32 a1, s32 a2, s32 a3);
+    void func_0200c530();
+    void func_0200c4c4(s32 a1, s32 a2, s32 a3, s32 a4);
+    void func_0200bf90(s32 a1);
+    void func_0200c54c(s32 a1);
+    void func_0200c664();
     /* 0 */ s32 mUnk_00;
     /* 4 */ void *mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -55,6 +63,12 @@ struct Unk020ab014 {
 struct Unk020ab234 {
     Unk020ab234();
     ~Unk020ab234();
+    s32 func_0200cbb0(u32 a1);
+    void func_0200cce4(struct Unkov002_02113460Y *a1, s32 a2, s32 a3, s32 a4);
+    void func_0200c840(s32 a1);
+    void func_0200c8b0(s32 a1);
+    void func_0200cd48();
+    void func_0200c864();
     /* 0 */ s32 mUnk_00;
     /* 4 */ void *mUnk_04;
     /* 8 */ s32 mUnk_08;

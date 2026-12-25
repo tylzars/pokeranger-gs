@@ -1024,7 +1024,7 @@ void func_ov003_020d188c(struct Unkov003_020d188c *a0) {
 
     v1 = a0->mUnk_08;
     if (v1 != 0) {
-        func_0200c37c(&data_020ab014, v1);
+        data_020ab014.func_0200c37c(v1);
         a0->mUnk_08 = 0;
     }
     v2 = a0->mUnk_00;

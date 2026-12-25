@@ -491,10 +491,10 @@ s32 func_ov003_020e23f4(struct Unkov003_020de9c0_2 *a0, s32 a1) {
     a0->mUnk_8e = 0;
     a0->mUnk_15b = 0;
     if (a0->mUnk_159 == 1) {
-        ((UnkStruct_020b617c *) &data_020b617c)->func_02021c40(0x100);
+        data_020b617c.func_02021c40(0x100);
     }
     if (v5 == 1) {
-        ((UnkStruct_020b617c *) &data_020b617c)->func_0202208c(0x175);
+        data_020b617c.func_0202208c(0x175);
     }
     if (v5 == 2) {
         if (a0->mUnk_159 == 1) {

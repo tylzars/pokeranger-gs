@@ -368,6 +368,8 @@ public:
     virtual s32 func_02012868();
     virtual void func_v6(s32 a1);
     virtual void func_v3();
+    s32 func_02063894(u8 *a1);
+    void *func_020639a4(s32 a1);
 
     /* 014 */ struct Unk02063a0cB *mUnk_14;
     /* 018 */ s32 mUnk_18;
@@ -456,15 +458,11 @@ struct Unkov003_020f1a0c {
     /* 46 */ s8 mUnk_46;
 };
 
-s32 func_02062d28(struct Unk020628b4 *a0, void **a1);
 s32 func_020631c4(struct Unk02063180 *a0);
 void func_02063264(s32 a0);
 void func_020634f4(CTutorialManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 s32 func_02063570(s32 a0, s32 a1);
-void func_02063814(struct Unk02063814Z *a0, s32 a1);
-s32 func_02063894(CTutorialManage *a0, u8 *a1);
 void func_0206394c(s32 a0, s8 *a1);
-void *func_020639a4(void *a0, s32 a1);
 
 struct Unk020643f0;
 struct Unkov003_0211e4dc_81;

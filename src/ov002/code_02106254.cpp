@@ -212,7 +212,7 @@ s32 CFieldUpper::func_v5(s32 a1) {
     v2 = (struct Unk020aa0c8 *) &data_020aa0c8;
     v3 = v2->mUnk_1c;
     v4 = mUnk_10;
-    v5 = (struct Unkov002_02106884B *) func_02000ff0(v2, 1);
+    v5 = (struct Unkov002_02106884B *) ((Unk020011cc *) v2)->func_02000ff0(1);
     if (v4 != 2) {
         v5 = mUnk_0c;
         if (v5) {
@@ -231,7 +231,7 @@ s32 CFieldUpper::func_v5(s32 a1) {
         }
     }
     func_ov002_02106b74();
-    func_02000ff0(v2, v3);
+    ((Unk020011cc *) v2)->func_02000ff0(v3);
     return 1;
 }
 
@@ -388,9 +388,9 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (a4 != 0) {
         v3 = &data_020aa0c8;
         v4 = v3->mUnk_1c;
-        func_02000ff0((struct Unk020aa0c8 *) v3, 1);
+        ((Unk020011cc *) v3)->func_02000ff0(1);
         func_ov002_02106970((struct Unkov002_02129980_4 *) a0, 1);
-        func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, v4);
+        data_020aa0c8.func_02000ff0(v4);
         return;
     }
     a0->mUnk_10 = 1;

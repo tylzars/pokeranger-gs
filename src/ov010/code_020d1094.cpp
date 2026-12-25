@@ -74,7 +74,7 @@ void CMapScene::func_v12() {
     if (mUnk_2458 == 0) {
         return;
     }
-    ((UnkStruct_020bd444 *) (((u8 *) &data_020bd444)))->func_0205f410();
+    data_020bd444.func_0205f410();
 }
 
 struct Unkov010_020d10d0Y {

@@ -18,6 +18,7 @@ struct Unkov004_0227aca0B {
 };
 
 struct Unkov004_0227aca0C {
+    s32 func_ov004_0227aca0(SOCSockAddrIn *a1);
     /* 0 */ struct Unkov004_0227aca0B mUnk_00;
     /* 6 */ struct Unkov004_0227aca0B mUnk_06;
     /* c */ struct Unkov004_0227aca0 mUnk_0c;
@@ -91,7 +92,6 @@ s32 func_ov004_0227aad4(u8 *a0, s32 *a1);
 s32 func_ov004_0227aba8(u8 *a0, s32 a1, u8 *a2, void *a3);
 s32 func_ov004_0227abf8(u8 *a0);
 s32 func_ov004_0227ac94(void *a0);
-s32 func_ov004_0227aca0(struct Unkov004_0227aca0C *a0, SOCSockAddrIn *a1);
 s32 func_ov004_0227ad9c(u8 *a0);
 s32 func_ov004_0227af70(u8 *a0, char *a1, s32 a2);
 s32 func_ov004_0227b024(void);

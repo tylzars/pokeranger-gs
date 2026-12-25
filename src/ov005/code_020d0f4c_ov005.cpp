@@ -12,7 +12,7 @@ s32 func_ov005_020d0f4c(struct Unkov005_020d0f4c *a0, struct Unkov005_020d0f4cB 
 }
 
 s32 CCommuAreaChangeScene::func_ov005_020d0f64(s32 a1, s32 a2) {
-    return func_0204b8c4(&data_020bcf34, a1, a2);
+    return data_020bcf34.func_0204b8c4(a1, a2);
 }
 
 s32 CCommuAreaChangeScene::func_ov005_020d0f78(s32 a1) {

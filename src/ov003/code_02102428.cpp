@@ -803,7 +803,7 @@ s32 func_ov003_02102e28(struct Unkov003_02102e28 *a0) {
 s32 func_ov003_02102e44(s32 *a0) {
     CSkyContext *v1;
 
-    func_02063814((struct Unk02063814Z *) &data_020c15a8, *a0);
+    data_020c15a8.func_02063814(*a0);
     v1 = data_ov003_02123148;
     v1->mUnk_e48 = v1->mUnk_e48 | 0x800;
     return 0;

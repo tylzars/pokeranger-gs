@@ -21,7 +21,7 @@ s32 CRangerNetScene::func_ov027_020db19c() {
 }
 
 s32 CRangerNetScene::func_ov027_020db1e8(s32 a1) {
-    if (func_0205f06c(&data_020bd358, a1) != 0 || func_ov027_020db0a8(a1) == 0) {
+    if (data_020bd358.func_0205f06c(a1) != 0 || func_ov027_020db0a8(a1) == 0) {
         return 1;
     }
     return 0;
@@ -40,13 +40,13 @@ s32 CRangerNetScene::func_ov027_020db290(s32 a1) {
 
     v1 = &data_020bd358;
     if (a1 == 3) {
-        if (func_0205edb0(v1, 3) != 0 || func_0205edb0(v1, 4) != 0 || func_0205edb0(v1, 5) != 0 ||
-            func_0205edb0(v1, 6) != 0) {
+        if (((Unk020bd358 *) v1)->func_0205edb0(3) != 0 || ((Unk020bd358 *) v1)->func_0205edb0(4) != 0 ||
+            ((Unk020bd358 *) v1)->func_0205edb0(5) != 0 || ((Unk020bd358 *) v1)->func_0205edb0(6) != 0) {
             return 1;
         }
         return 0;
     }
-    return func_0205edb0(v1, a1);
+    return ((Unk020bd358 *) v1)->func_0205edb0(a1);
 }
 
 s32 CRangerNetScene::func_ov027_020db30c() {
@@ -82,7 +82,7 @@ s32 CRangerNetScene::func_ov027_020db43c() {
 
     v1 = -1;
     for (v2 = 3; v2 <= 6; v2++) {
-        if (func_0205edb0(&data_020bd358, v2) != 0) {
+        if (data_020bd358.func_0205edb0(v2) != 0) {
             v1 = v2 - 3;
             break;
         }

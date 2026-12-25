@@ -225,7 +225,7 @@ void CCaptureContext::func_v7() {
     if ((struct Unkov003_0211e230_25 *) ::func_ov003_020d40cc((CCaptureContext *) a0)) {
         v1 = a0->mUnk_08;
         (*v1)->mUnk_20(v1);
-        ((UnkStruct_020b4da4 *) (&data_020b4da4))->func_0201d6b4();
+        data_020b4da4.func_0201d6b4();
         func_0200eb58((struct Unk0200eb58X *) data_ov003_0211e4a4);
     }
     func_0200eb58((struct Unk0200eb58X *) &data_ov003_0211e4dc);
@@ -705,7 +705,7 @@ void CCaptureContext::func_v8() {
         v2 = a0->mUnk_48;
         if (v2 == 0 && (a0->mUnk_28 & 4) != 0) {
             func_0202359c((UnkStruct_020287f4 *) &data_020b6468);
-            ((CCaptureBG *) (&data_020b7b38))->func_02041d28();
+            data_020b7b38.func_02041d28();
             if (a0->mUnk_200 != 0) {
                 ((CCaptureBG *) &a0->mUnk_cc)->func_02041d28();
             }

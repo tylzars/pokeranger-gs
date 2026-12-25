@@ -203,5 +203,4 @@ struct Unk020020a4_2 {
     /* 3c */ struct Unkov003_02113da0_2 mUnk_3c;
 };
 
-void func_ov002_020e2fb0(struct Unkov002_020e2fb0 *a0);
 void func_ov002_020e38b0(void);

@@ -76,7 +76,6 @@ void func_ov003_020d1a68(s32 a0);
 void func_ov003_020d1ac4(struct Unkov003_020d188c *a0);
 void func_ov003_020d1b64(struct Unkov003_020d1b64Z *a0);
 void func_ov003_020d1b94(struct Unkov003_020d1b94Y *a0);
-void func_ov003_020d1be4(struct Unkov003_020d1b94 *a0, s32 a1);
 
 struct Unkov003_020d18d8;
 struct Unkov003_020d1a14;

@@ -477,8 +477,8 @@ void UnkStruct_020bd2ac::func_0204efdc(s32 a1) {
     mUnk_08 = a1;
 }
 
-s32 func_0204efe4(struct Unk0204efdc *a0) {
-    return a0->mUnk_08;
+s32 UnkStruct_020bd2ac::func_0204efe4() {
+    return mUnk_08;
 }
 
 void UnkStruct_020bd2ac::func_0204efec(s32 a1) {

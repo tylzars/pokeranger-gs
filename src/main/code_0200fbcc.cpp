@@ -445,7 +445,7 @@ void func_0201029c(s32 *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0200c37c(&data_020ab014, v1);
+    data_020ab014.func_0200c37c(v1);
     *a0 = 0;
 }
 
@@ -460,7 +460,7 @@ void func_020102e8(struct Unk0200f478 *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0200cbb0(&data_020ab234, v1);
+    data_020ab234.func_0200cbb0(v1);
     a0->mUnk_00 = 0;
 }
 

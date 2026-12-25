@@ -302,7 +302,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             }
             break;
         case 21: {
-            s32 v0 = func_020629c8(&data_020bd52c, mUnk_8c8);
+            s32 v0 = data_020bd52c.func_020629c8(mUnk_8c8);
 
             if (v0 != 0) {
                 if (v0 == 1) {

@@ -153,11 +153,12 @@ s32 func_02000eb8(struct Unk02000eb8 *a0, s32 a1) {
     return (s32) NNS_FndSetGroupIDForExpHeap((NNSFndHeapHandle) v1, (u16) (u16) a1);
 }
 
-void *func_02000edc(struct Unk020aa0c8 *a0, s32 a1, s32 a2) {
-    return (void *) func_02000fb4(a0, (s32) a0->mUnk_1c, (s32) a1, (s32) a2);
+void *Unk020011cc::func_02000edc(s32 a1, s32 a2) {
+    return (void *) func_02000fb4(((struct Unk020aa0c8 *) this), (s32) mUnk_1c, (s32) a1, (s32) a2);
 }
 
-s32 func_02000ef8(struct Unk020aa0c8 *a0, void *a1) {
+s32 Unk020011cc::func_02000ef8(void *a1) {
+    struct Unk020aa0c8 *a0 = (struct Unk020aa0c8 *) this;
     CHeap *v1;
     s32 v2;
     s32 v3;
@@ -179,20 +180,20 @@ s32 func_02000ef8(struct Unk020aa0c8 *a0, void *a1) {
     return 0;
 }
 
-s32 func_02000f64(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3) {
+s32 Unk020011cc::func_02000f64(s32 a1, s32 a2, s32 a3) {
     CHeap *v1;
 
-    v1 = func_0200104c(a0, a1);
+    v1 = ((Unk020011cc *) (((struct Unk020aa0c8 *) this)))->func_0200104c(a1);
     if (!v1) {
         return 0;
     }
     return v1->func_v0((u8 *) a2, a3);
 }
 
-s32 func_02000f98(struct Unk020aa0c8 *a0, s32 a1) {
+s32 Unk020011cc::func_02000f98(s32 a1) {
     CHeap *v1;
 
-    v1 = func_0200104c(a0, a1);
+    v1 = ((Unk020011cc *) (((struct Unk020aa0c8 *) this)))->func_0200104c(a1);
     if (!v1) {
         return 0;
     }
@@ -203,7 +204,7 @@ s32 func_02000fb4(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3) {
     CHeap *v1;
     s32 v2;
 
-    v1 = func_0200104c(a0, a1);
+    v1 = ((Unk020011cc *) a0)->func_0200104c(a1);
     v2 = 0;
     if (v1) {
         v2 = (s32) v1->func_v1(a2, a3);
@@ -211,19 +212,19 @@ s32 func_02000fb4(struct Unk020aa0c8 *a0, s32 a1, s32 a2, s32 a3) {
     return v2;
 }
 
-s32 func_02000ff0(struct Unk020aa0c8 *a0, s32 a1) {
+s32 Unk020011cc::func_02000ff0(s32 a1) {
     if (a1 >= 0 && a1 < 4) {
-        a0->mUnk_1c = a1;
+        mUnk_1c = a1;
         return 1;
     }
-    a0->mUnk_1c = -1;
+    mUnk_1c = -1;
     return 0;
 }
 
-s32 func_02001018(struct Unk020aa0c8 *a0, s32 a1) {
+s32 Unk020011cc::func_02001018(s32 a1) {
     CHeap *v1;
 
-    v1 = func_0200104c(a0, a1);
+    v1 = ((Unk020011cc *) (((struct Unk020aa0c8 *) this)))->func_0200104c(a1);
     if (!v1) {
         return 0;
     }
@@ -232,7 +233,8 @@ s32 func_02001018(struct Unk020aa0c8 *a0, s32 a1) {
 
 void func_02001034(s32 a0, s32 a1) {}
 
-void func_02001038(struct Unk020aa0c8 *a0, s32 a1, void *a2) {
+void Unk020011cc::func_02001038(s32 a1, void *a2) {
+    struct Unk020aa0c8 *a0 = (struct Unk020aa0c8 *) this;
     if (a1 < 0) {
         return;
     }
@@ -241,14 +243,16 @@ void func_02001038(struct Unk020aa0c8 *a0, s32 a1, void *a2) {
     }
 }
 
-CHeap *func_0200104c(struct Unk020aa0c8 *a0, s32 a1) {
+CHeap *Unk020011cc::func_0200104c(s32 a1) {
+    struct Unk020aa0c8 *a0 = (struct Unk020aa0c8 *) this;
     if (a1 >= 0 && a1 < 4) {
         return a0->mUnk_00[a1];
     }
     return 0;
 }
 
-s32 func_02001068(struct Unk020aa0c8 *a0) {
+s32 Unk020011cc::func_02001068() {
+    struct Unk020aa0c8 *a0 = (struct Unk020aa0c8 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -277,16 +281,16 @@ void *CHeapP::func_v1(s32 a1, s32 a2) {
 }
 
 void *func_020010ec(s32 a0, s32 a1) {
-    func_02001018((struct Unk020aa0c8 *) &data_020aa0c8, data_020aa0bc.mUnk_28);
-    return func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8, a0, a1);
+    data_020aa0c8.func_02001018(data_020aa0bc.mUnk_28);
+    return data_020aa0c8.func_02000edc(a0, a1);
 }
 
 void func_02001124(void *a0) {
-    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, a0);
+    data_020aa0c8.func_02000ef8(a0);
 }
 
 void func_0200113c(s32 a0) {
-    func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a0);
+    data_020aa0c8.func_02000ff0(a0);
 }
 
 s32 func_02001154(void) {
@@ -294,19 +298,19 @@ s32 func_02001154(void) {
 }
 
 void *operator new(unsigned long a0) {
-    return func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8, a0, 4);
+    return data_020aa0c8.func_02000edc(a0, 4);
 }
 
 void *func_02001180(s32 a0) {
-    return func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8, a0, 4);
+    return data_020aa0c8.func_02000edc(a0, 4);
 }
 
 void func_0200119c(void *a0) {
-    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, a0);
+    data_020aa0c8.func_02000ef8(a0);
 }
 
 void func_020011b4(void *a0) {
-    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, a0);
+    data_020aa0c8.func_02000ef8(a0);
 }
 
 Unk020011cc::~Unk020011cc() {}

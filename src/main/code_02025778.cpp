@@ -97,21 +97,21 @@ s32 UnkStruct_020287f4::func_02025778(s32 a1) {
     return 1;
 }
 
-void func_02025d04(UnkStruct_020287f4 *a0, s32 a1, void *a2, s32 a3) {
-    if (a0->mUnk_7e8) {
-        ((CEnvEffectBase *) a0->mUnk_7e8)->func_v10((struct Unk0202ba6cW *) a2, 0);
+void UnkStruct_020287f4::func_02025d04(s32 a1, void *a2, s32 a3) {
+    if (mUnk_7e8) {
+        ((CEnvEffectBase *) mUnk_7e8)->func_v10((struct Unk0202ba6cW *) a2, 0);
     }
     for (s32 i = 0; i < 0x20; i++) {
-        if (a0->mUnk_00[i]) {
-            if (a1 == (s32) ((CEnvEffectBase *) a0->mUnk_00[i])->func_v4() && a3 == a0->mUnk_00[i]->mUnk_78) {
-                ((CEnvEffectBase *) a0->mUnk_00[i])->func_v10((struct Unk0202ba6cW *) a2, 0);
+        if (mUnk_00[i]) {
+            if (a1 == (s32) ((CEnvEffectBase *) mUnk_00[i])->func_v4() && a3 == mUnk_00[i]->mUnk_78) {
+                ((CEnvEffectBase *) mUnk_00[i])->func_v10((struct Unk0202ba6cW *) a2, 0);
             }
         }
     }
     for (s32 i = 0; i < 0x54; i++) {
-        if (a0->mUnk_100[i]) {
-            if (a1 == (s32) ((CEnvEffectBase *) a0->mUnk_100[i])->func_v4() && a3 == a0->mUnk_100[i]->mUnk_78) {
-                ((CEnvEffectBase *) a0->mUnk_100[i])->func_v10((struct Unk0202ba6cW *) a2, 0);
+        if (mUnk_100[i]) {
+            if (a1 == (s32) ((CEnvEffectBase *) mUnk_100[i])->func_v4() && a3 == mUnk_100[i]->mUnk_78) {
+                ((CEnvEffectBase *) mUnk_100[i])->func_v10((struct Unk0202ba6cW *) a2, 0);
             }
         }
     }
@@ -373,18 +373,18 @@ void func_02025ea8(struct Unk020b6468_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 
 void CEnvEffectBase::func_v11(struct Unk0202bd34B *a1, s32 a2) {}
 
-void func_02025ef8(UnkStruct_020287f4 *a0, s32 a1, struct Unk0202bd34B *a2, s32 a3) {
+void UnkStruct_020287f4::func_02025ef8(s32 a1, struct Unk0202bd34B *a2, s32 a3) {
     for (s32 i = 0; i < 0x20; i++) {
-        if (a0->mUnk_00[i]) {
-            if (a1 == a0->mUnk_00[i]->func_v4() && a3 == a0->mUnk_00[i]->mUnk_78) {
-                a0->mUnk_00[i]->func_v11(a2, 0);
+        if (mUnk_00[i]) {
+            if (a1 == mUnk_00[i]->func_v4() && a3 == mUnk_00[i]->mUnk_78) {
+                mUnk_00[i]->func_v11(a2, 0);
             }
         }
     }
     for (s32 i = 0; i < 0x54; i++) {
-        if (a0->mUnk_100[i]) {
-            if (a1 == a0->mUnk_100[i]->func_v4() && a3 == a0->mUnk_100[i]->mUnk_78) {
-                a0->mUnk_100[i]->func_v11(a2, 0);
+        if (mUnk_100[i]) {
+            if (a1 == mUnk_100[i]->func_v4() && a3 == mUnk_100[i]->mUnk_78) {
+                mUnk_100[i]->func_v11(a2, 0);
             }
         }
     }

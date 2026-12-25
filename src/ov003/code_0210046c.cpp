@@ -398,8 +398,8 @@ void CSkyContext::func_v0(s32 a1) {
     u32 v4;
 
     func_02065930(7, (u8 *) data_ov003_0211c9c8);
-    ((UnkStruct_020b617c *) &data_020b617c)->func_02021c8c();
-    ((UnkStruct_020b617c *) &data_020b617c)->func_02021c30(0);
+    data_020b617c.func_02021c8c();
+    data_020b617c.func_02021c30(0);
     a0->mUnk_e54 = &data_ov003_02126334;
     a0->mUnk_e58 = &data_ov003_021263fc;
     a0->mUnk_e5c = &data_ov003_02126420;
@@ -1014,7 +1014,7 @@ void CSkyContext::func_v5() {
     func_02057ad0();
     func_02056808((s32) &data_020bd2c4);
     func_ov003_02105708((s32) &mUnk_1fd0);
-    ((UnkStruct_020287f4 *) &data_020b6468)->func_02023108();
+    data_020b6468.func_02023108();
     func_ov003_0211621c((struct Unkov003_0211618c *) mUnk_2228);
     v6 = mUnk_23b0;
     if (v6) {

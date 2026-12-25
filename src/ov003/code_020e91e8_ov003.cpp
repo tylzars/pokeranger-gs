@@ -539,8 +539,8 @@ void CCapturePokeAssistMaelstrom::func_v6() {
             v1 = (struct Unkov003_020e9a88Z *) func_02012f54((struct Unk02012f04_2 *) v2);
         } while (v1);
     }
-    ((UnkStruct_020287f4 *) ((&data_020b6468)))->func_020266dc(0xf0, -1);
-    ((UnkStruct_020b617c *) &data_020b617c)->func_020220ac(0x183, 0xb4);
+    data_020b6468.func_020266dc(0xf0, -1);
+    data_020b617c.func_020220ac(0x183, 0xb4);
 }
 
 s32 CCapturePokeAssistMaelstrom::func_v9() {

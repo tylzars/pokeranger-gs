@@ -107,7 +107,7 @@ void func_ov003_020eafa0(struct Unkov003_020ea56cV *a0) {
     if (func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00)) {
         func_ov003_020ea4ec(a0);
         func_02001034((s32) (struct Unk020aa0c8 *) &data_020aa0c8, 3);
-        func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);
+        data_020aa0c8.func_02000ff0(2);
     }
     a0->mUnk_22 = 0;
 }

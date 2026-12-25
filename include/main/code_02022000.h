@@ -70,6 +70,8 @@ public:
     void func_0202213c(s32 a1);
     void func_0202214c(s32 a1);
     void func_0202215c();
+    void func_02021814();
+    void func_02021850();
 
     /* 00 */ struct Unk02005fc4 *mUnk_00;
     /* 04 */ s32 mUnk_04;

@@ -21,8 +21,6 @@
 #include "string.h"
 #include "code_0208e2dc.h"
 
-
-
 char data_ov004_022b1920[5] = "WARP";
 
 struct Unkov004_022f0664 data_ov004_022f0664;
@@ -420,26 +418,26 @@ s32 func_ov004_0227ac94(void *a0) {
     return 1;
 }
 
-s32 func_ov004_0227aca0(struct Unkov004_0227aca0C *a0, SOCSockAddrIn *a1) {
+s32 Unkov004_0227aca0C::func_ov004_0227aca0(SOCSockAddrIn *a1) {
     struct Unkov004_0227aca0B b1;
     struct Unkov004_0227aca0B b0;
     char b3[0x20];
     char b2[0x20];
     struct Unkov004_0227aca0B *v1;
 
-    __memcpy(&a0->mUnk_0c, &data_ov004_022b1920, 4);
+    __memcpy(&mUnk_0c, &data_ov004_022b1920, 4);
     __memcpy(&b1, &data_ov004_022f08c0, 6);
     b1.mUnk_00[0] &= 0xfd;
     func_ov004_0227ac94(&b0);
     __memcpy(&data_ov004_022f08b8, &b0, 6);
     if (memcmp(b1.mUnk_00, b0.mUnk_00, 6) <= 0) {
-        __memcpy(&a0->mUnk_00, &b0, 6);
+        __memcpy(&mUnk_00, &b0, 6);
         v1 = &b1;
     } else {
-        __memcpy(&a0->mUnk_00, &b1, 6);
+        __memcpy(&mUnk_00, &b1, 6);
         v1 = &b0;
     }
-    __memcpy(&a0->mUnk_06, v1, 6);
+    __memcpy(&mUnk_06, v1, 6);
     if (data_ov004_022b1860.mUnk_04 != 0) {
         func_ov004_0227cfb0(b3, &b0);
         func_ov004_0227cfb0(b2, &b1);
@@ -592,7 +590,8 @@ s32 func_ov004_0227b024(void) {
                         break;
                     case 5:
                         data_ov004_022f0590.mUnk_0c = 1;
-                        *(struct Unkov004_0227b024 *) data_ov004_022f057c.mValueBytes[v2] = *(struct Unkov004_0227b024 *) v3;
+                        *(struct Unkov004_0227b024 *) data_ov004_022f057c.mValueBytes[v2] =
+                            *(struct Unkov004_0227b024 *) v3;
                         break;
                     case 10:
                         data_ov004_022f0590.mUnk_0c = 1;
@@ -600,7 +599,8 @@ s32 func_ov004_0227b024(void) {
                         break;
                     case 13:
                         data_ov004_022f0590.mUnk_0c = 2;
-                        *(struct Unkov004_0227b024B *) data_ov004_022f057c.mValueBytes[v2] = *(struct Unkov004_0227b024B *) v3;
+                        *(struct Unkov004_0227b024B *) data_ov004_022f057c.mValueBytes[v2] =
+                            *(struct Unkov004_0227b024B *) v3;
                         break;
                     case 26:
                         data_ov004_022f0590.mUnk_0c = 2;
@@ -608,7 +608,8 @@ s32 func_ov004_0227b024(void) {
                         break;
                     case 16:
                         data_ov004_022f0590.mUnk_0c = 3;
-                        *(struct Unkov004_0227b024C *) data_ov004_022f057c.mValueBytes[v2] = *(struct Unkov004_0227b024C *) v3;
+                        *(struct Unkov004_0227b024C *) data_ov004_022f057c.mValueBytes[v2] =
+                            *(struct Unkov004_0227b024C *) v3;
                         break;
                     case 32:
                         data_ov004_022f0590.mUnk_0c = 3;

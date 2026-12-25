@@ -91,7 +91,7 @@ void CMultiPlayQuestSelectScene::func_v22() {
 
     v1 = func_02001154();
     func_0200113c(1);
-    func_0204b884(&data_020bcf34, 0x24e7);
+    data_020bcf34.func_0204b884(0x24e7);
     func_0204b880((struct Unk0202272c *) &data_020bcf34);
     func_0200113c(v1);
     func_020624e4(0xe5);
@@ -191,7 +191,7 @@ void func_ov026_020db858(CMultiPlayQuestSelectScene *a0, s32 a1) {
     s32 v8;
     s32 v10;
 
-    v1 = ((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205e1b0(a1);
+    v1 = data_020bd32c.func_0205e1b0(a1);
     v2 = 0;
     switch (v1) {
         case 0:
@@ -320,14 +320,14 @@ CMultiPlayQuestSelectLeaderScene::CMultiPlayQuestSelectLeaderScene() {
 CMultiPlayQuestSelectLeaderScene::~CMultiPlayQuestSelectLeaderScene() {}
 
 void CMultiPlayQuestSelectLeaderScene::func_v22() {
-    func_02062904((&data_020bd52c));
+    data_020bd52c.func_02062904();
     CMultiPlayQuestSelectScene::func_v22();
 }
 
 void CMultiPlayQuestSelectLeaderScene::func_v23() {
     void *v1;
 
-    func_0206297c(&data_020bd52c);
+    data_020bd52c.func_0206297c();
     v1 = mUnk_2414;
     if (v1 != 0) {
         func_020011b4(v1);

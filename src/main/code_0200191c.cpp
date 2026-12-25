@@ -221,7 +221,8 @@ struct Unk02001d64E {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-void func_02001d64(struct Unk02001854_2 *a0) {
+void UnkStruct_02001d9c::func_02001d64() {
+    struct Unk02001854_2 *a0 = (struct Unk02001854_2 *) this;
     ((CTouchPanel *) a0)->func_v2();
     ((CTouchPanel *) &a0->mUnk_94)->func_v2();
     ((CTouchPanel *) &a0->mUnk_e0)->func_v2();

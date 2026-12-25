@@ -18,7 +18,7 @@ static inline u8 func_ov002_0210d3ec_inline(u8 a) {
 }
 
 void CCommuContext::func_v2(struct Unk020d6408G *a) {
-    func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);
+    data_020aa0c8.func_02000ff0(2);
     UnkStruct_020422a4 *b = data_020b99f8;
     mUnk_128 = NULL;
     mUnk_1f48 = NULL;
@@ -138,12 +138,12 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     mUnk_2388 = 0;
     if (mUnk_2434 != NULL) {
         s32 v13 = data_020aa0c8.mUnk_1c;
-        func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
+        data_020aa0c8.func_02000ff0(1);
         CFieldActor *p = func_v11(-1);
         mUnk_2434->func_0204c1c8();
         mUnk_2434->func_0204c244();
         mUnk_2434->func_0204c16c(p->func_v11()->mUnk_00 >> 12, p->func_v11()->mUnk_04 >> 12);
-        func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, v13);
+        data_020aa0c8.func_02000ff0(v13);
     }
     func_02052d50();
     data_020aa2d4->func_v0(&mUnk_56a0, data_020b874c.mUnk_20 + 0x464, 0, 0);
@@ -151,7 +151,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     mUnk_569c->func_0204bbf4();
     mUnk_569c->func_0204bb5c();
     mUnk_2184->func_0205a6a4(1, 0);
-    func_02000eb8((struct Unk02000eb8 *) func_0200104c((struct Unk020aa0c8 *) &data_020aa0c8, 2), 0);
+    func_02000eb8((struct Unk02000eb8 *) data_020aa0c8.func_0200104c(2), 0);
     mUnk_2184->mUnk_2228 = 1;
     mUnk_23a0 = 1;
     mUnk_23a8 = 0;

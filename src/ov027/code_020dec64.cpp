@@ -66,7 +66,7 @@ void CRangerNetScene::func_v24() {
         case 6:
             if (mUnk_244c < 7) {
                 if (mUnk_242c[mUnk_244c] == 3) {
-                    if (func_02062b04(&data_020bd52c, mUnk_244c)) {
+                    if (data_020bd52c.func_02062b04(mUnk_244c)) {
                         mUnk_244c++;
                     } else {
                         mUnk_2450--;
@@ -145,7 +145,7 @@ void CRangerNetScene::func_v24() {
             }
             break;
         case 17: {
-            s32 e = func_02062a58(&data_020bd52c, mUnk_244c);
+            s32 e = data_020bd52c.func_02062a58(mUnk_244c);
             if (e == 1) {
                 func_ov027_020db608(mUnk_244c + 0x8e, 0);
                 func_ov027_020df474(1);
@@ -162,7 +162,7 @@ void CRangerNetScene::func_v24() {
             break;
         }
         case 18:
-            if (func_02062b04(&data_020bd52c, mUnk_244c)) {
+            if (data_020bd52c.func_02062b04(mUnk_244c)) {
                 func_ov027_020df874(mUnk_2450, 0xa0);
             } else {
                 mUnk_2450--;

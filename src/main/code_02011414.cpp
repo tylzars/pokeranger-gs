@@ -28,7 +28,7 @@ void func_02011414(struct Unk02011414 *a0, struct Unk0200bb78 *a1, struct Unk020
     v2 = a0->mUnk_89;
     v3 = &data_020ab014;
     if (v2 != 0 && (a1 = (Unk0200bb78 *) (a0->mUnk_34))) {
-        func_0200c37c(v3, (u32) a1);
+        ((Unk020ab014 *) v3)->func_0200c37c((u32) a1);
     }
     a0->mUnk_89 = 0;
     if (a2) {
@@ -36,7 +36,7 @@ void func_02011414(struct Unk02011414 *a0, struct Unk0200bb78 *a1, struct Unk020
         a0->mUnk_89 = 0;
         return;
     }
-    a0->mUnk_34 = (int) ((struct Unk0200bb78 *) func_0200c14c(v3, (s32) v1, (s32) 0, (s32) 1));
+    a0->mUnk_34 = (int) ((struct Unk0200bb78 *) ((Unk020ab014 *) v3)->func_0200c14c((s32) v1, (s32) 0, (s32) 1));
     a0->mUnk_89 = 1;
 }
 
@@ -54,7 +54,7 @@ void func_02011480(struct Unk02011480 *a0) {
 
     v1 = a0->mUnk_89;
     if (v1 != 0 && (v1 = a0->mUnk_34) != 0) {
-        func_0200c37c(pD, v1);
+        ((Unk020ab014 *) pD)->func_0200c37c(v1);
     }
     a0->mUnk_34 = 0;
     a0->mUnk_89 = 0;

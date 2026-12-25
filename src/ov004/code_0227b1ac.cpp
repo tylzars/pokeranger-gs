@@ -91,7 +91,7 @@ s32 func_ov004_0227b1ac(void) {
                     break;
                 }
                 b1.mLen = 8;
-                func_ov004_0227aca0(&data_ov004_022f08d0, &b1);
+                data_ov004_022f08d0.func_ov004_0227aca0(&b1);
                 if (SOC_RecvFrom(v1, data_ov004_022f1144, 0x800, 4, &b1) > 0 &&
                     func_ov004_0227aad4(data_ov004_022f1144, data_ov004_022f0460)) {
                     data_ov004_022b1860.mUnk_0c = func_ov004_0227cf2c() + 30000;

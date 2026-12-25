@@ -663,7 +663,7 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     if ((a1->mUnk_e48 & 0x800) != 0) {
         *(u32 *) &a1->mUnk_e48 &= ~0x400;
         *(u32 *) &a1->mUnk_e48 &= ~0x800;
-        func_02063894((CTutorialManage *) &data_020c15a8, (u8 *) data_ov003_0211ce70);
+        data_020c15a8.func_02063894((u8 *) data_ov003_0211ce70);
     }
     func_ov003_020d0b9c();
     a0->mUnk_0c = 1;

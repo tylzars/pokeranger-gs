@@ -53,7 +53,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     a0->mUnk_23c8.func_0200a8e0();
     a0->mUnk_23c8.func_0200a8f0();
     a0->mUnk_23c8.func_0200a900();
-    func_02062904((&data_020bd52c));
+    data_020bd52c.func_02062904();
     func_020629b8((&data_020bd52c));
     data_020b974c.mUnk_26a = 0;
     a0->func_ov026_020daad0(0);
@@ -67,7 +67,7 @@ void CMultiPlayDeokisisCheckScene::func_v12() {
 }
 
 void CMultiPlayDeokisisCheckScene::func_v23() {
-    func_0206297c(&data_020bd52c);
+    data_020bd52c.func_0206297c();
 }
 
 void CMultiPlayDeokisisCheckScene::func_v24() {
@@ -78,7 +78,7 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
     ((UnkStruct_020b4da4 *) v3)->func_0201d5b4();
     switch (mUnk_23c4) {
         case 0:
-            v1 = func_02062b88(&data_020bd52c, 6);
+            v1 = data_020bd52c.func_02062b88(6);
             if (v1 == 0) {
                 return;
             }
@@ -93,7 +93,7 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
             }
             break;
         case 1:
-            switch (func_02062d28(&data_020bd52c, &v2)) {
+            switch (data_020bd52c.func_02062d28(&v2)) {
                 case 0:
                     data_020b974c.mUnk_26a = 1;
                     MI_CpuCopy8(v2, data_020b99a0, 0x16);
@@ -129,7 +129,7 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
             func_ov026_020daad0(5);
             break;
         case 5:
-            if (func_02062b04(&data_020bd52c, 6) == 0) {
+            if (data_020bd52c.func_02062b04(6) == 0) {
                 return;
             }
             func_ov026_020daad0(6);
@@ -173,7 +173,7 @@ void func_ov026_020da71c(CMultiPlayDeokisisCheckScene *a0) {
     v2 = a0->mUnk_23c4;
     switch (v2) {
         case 0:
-            v3 = func_02062b88((&data_020bd52c), 6);
+            v3 = data_020bd52c.func_02062b88(6);
             if (v3 == 0) {
                 return;
             }
@@ -192,7 +192,7 @@ void func_ov026_020da71c(CMultiPlayDeokisisCheckScene *a0) {
             a0->func_ov026_020daad0(9);
             break;
         case 1:
-            v4 = func_02062d28((&data_020bd52c), (void **) &sp14);
+            v4 = data_020bd52c.func_02062d28((void **) &sp14);
             switch (v4) {
                 case 0:
                     data_020b974c.mUnk_26a = 1;
@@ -229,7 +229,7 @@ void func_ov026_020da71c(CMultiPlayDeokisisCheckScene *a0) {
             a0->func_ov026_020daad0(5);
             break;
         case 5:
-            if (func_02062b04((&data_020bd52c), 6) == 0) {
+            if (data_020bd52c.func_02062b04(6) == 0) {
                 return;
             }
             a0->func_ov026_020daad0(6);

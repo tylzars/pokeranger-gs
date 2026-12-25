@@ -336,7 +336,7 @@ s32 func_ov003_02104fbc(s32 a0) {
 }
 
 s32 func_ov003_02104fd8(struct Unkov003_02104fd8Z *a0) {
-    func_0201ccb8((struct Unk0201ccb8Z *) &data_020b4da4, a0->mUnk_00, a0->mUnk_04);
+    data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
@@ -1265,7 +1265,7 @@ s32 func_ov003_02105588(struct Unkov003_02110478_11 *a0) {
     if (v3 != 0) {
         sp0.mUnk_04 = (s32) ((((s64) v3 * 0x1000) / 0x64000));
     }
-    func_02025ef8(&data_020b6468, v1, &sp0, 0);
+    data_020b6468.func_02025ef8(v1, &sp0, 0);
     return 0;
 }
 

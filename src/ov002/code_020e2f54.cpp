@@ -61,8 +61,8 @@ void CFieldAuthoringEventState::func_ov002_020e2f54(struct Unk02026704Y *a1, s32
     }
 }
 
-void func_ov002_020e2fb0(struct Unkov002_020e2fb0 *a0) {
-    a0->mUnk_cc = 0xc;
+void CFieldToCaptureState::func_ov002_020e2fb0() {
+    mUnk_cc = 0xc;
 }
 
 void CFieldToCaptureState::func_ov002_020e2fbc(u8 *a1) {
@@ -175,7 +175,7 @@ void CFieldToSignState::func_v0(CFieldContext *param_1) {
     mUnk_04 = 0;
     mUnk_08 = 0;
     a1->mUnk_1f64 = 0xcbaff;
-    if (((Unk020bd32c *) ((&data_020bd32c)))->func_0205c3a4(0xf) != 0) {
+    if (data_020bd32c.func_0205c3a4(0xf) != 0) {
         data_020b61b0.func_02022538(0, 0x1e, 2);
         data_020b61b0.func_02022538(1, 0x1e, 2);
         mUnk_04 = 5;

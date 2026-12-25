@@ -302,7 +302,7 @@ void func_02028880(UnkStruct_020287f4 *a0, s32 a1, struct Unk020031ac a2, struct
     b0.mUnk_3c.mUnk_00 = a3.mUnk_00;
     b0.mUnk_3c.mUnk_04 = a3.mUnk_04;
     b0.mUnk_04 = a4;
-    ((UnkStruct_020287f4 *) &data_020b6468)->func_020237f0(&b0);
+    data_020b6468.func_020237f0(&b0);
 }
 
 void UnkStruct_020287f4::func_020288e4(struct Unk02026704Y *a1, s32 a2) {

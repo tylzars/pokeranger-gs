@@ -457,7 +457,7 @@ s32 func_02057754(void) {
 }
 
 s32 func_02057768(struct Unk02057768Z *a0) {
-    func_0201ccb8((struct Unk0201ccb8Z *) &data_020b4da4, a0->mUnk_00, a0->mUnk_04);
+    data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
