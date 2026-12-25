@@ -1,0 +1,79 @@
+#include "code_022aaf18.h"
+#include "code_02078b38.h"
+#include "code_02078ce0.h"
+#include "processor_interrupt_flags_and_halt.h"
+
+extern WCMWork *gWcmWork;
+void func_ov004_022ab16c(void *arg);
+
+void WcmInitOption(void) {
+    gWcmWork->mOption = WIFI_LINK_OPTION_SCAN_ROUND_NO_NOTICE | WIFI_LINK_OPTION_SCAN_TYPE_1 |
+                        WIFI_LINK_OPTION_AUTH_NOT_SHARED_KEY | WIFI_LINK_OPTION_POWER_SAVE_ON |
+                        WIFI_LINK_OPTION_CHANNELS_1_7_13;
+}
+
+u16 WcmGetNextScanChannel(u16 channel) {
+    s32 offset;
+    s32 candidate;
+    u32 option;
+
+    offset = 0;
+    candidate = channel;
+    option = gWcmWork->mOption;
+    do {
+        if (option & (1 << (candidate % 13 + 1))) {
+            break;
+        }
+        candidate++;
+        offset++;
+    } while (offset < 13);
+    return (channel + offset) % 13 + 1;
+}
+
+void WcmNotify(u32 result, const void *para0, u32 para1, u32 para2) {
+    s16 savedId;
+
+    savedId = gWcmWork->mNotifyId;
+    gWcmWork->mNotifyId = WIFI_NOTIFY_NONE;
+    WcmNotifyEx(savedId, result, para0, para1, para2);
+}
+
+void WcmNotifyEx(s16 notify, u32 result, void *para0, u32 para1, u32 para2) {
+    WCMNotice noticeRec;
+
+    if (gWcmWork->mNotify != NULL) {
+        noticeRec.mNotify = notify;
+        noticeRec.mResult = result;
+        noticeRec.mParameter0 = para0;
+        noticeRec.mParameter1 = para1;
+        noticeRec.mParameter2 = para2;
+        gWcmWork->mNotify(&noticeRec);
+    }
+}
+
+void WcmSetPhase(u32 phase) {
+    u32 savedInterrupts;
+
+    savedInterrupts = OS_DisableInterrupts();
+    if (gWcmWork->mPhase == WIFI_LINK_PHASE_CONNECTED && phase != WIFI_LINK_PHASE_CONNECTED) {
+        OS_CancelAlarm(&gWcmWork->mKeepAliveAlarm);
+    }
+    if (gWcmWork->mPhase != WIFI_LINK_PHASE_FAILED) {
+        gWcmWork->mPhase = phase;
+    }
+    if (phase == WIFI_LINK_PHASE_CONNECTED) {
+        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, func_ov004_022ab16c, NULL);
+    }
+    OS_RestoreInterrupts(savedInterrupts);
+}
+
+void WCMi_ResetKeepAliveAlarm(void) {
+    u32 savedInterrupts;
+
+    savedInterrupts = OS_DisableInterrupts();
+    OS_CancelAlarm(&gWcmWork->mKeepAliveAlarm);
+    if (gWcmWork->mPhase == WIFI_LINK_PHASE_CONNECTED) {
+        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, func_ov004_022ab16c, NULL);
+    }
+    OS_RestoreInterrupts(savedInterrupts);
+}

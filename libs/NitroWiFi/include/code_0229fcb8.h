@@ -2,6 +2,7 @@
 
 #include "code_02274d3c_types.h"
 #include "types.h"
+#include "code_0229de9c.h"
 
 // A socket address with a port: length, family, port and address.
 typedef struct SOCSockAddrIn {
@@ -18,6 +19,17 @@ extern "C" {
 s32 SOC_Socket(s32 protocolFamily, s32 socketType, s32 protocol);
 s32 SOC_Bind(s32 socket, const void *sockAddr);
 s32 SOC_Connect(SOCLSocket *socket, SOCSockAddrIn *sockAddr);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+BOOL SOCL_SocketIsInvalid(SOCLSocket *socket);
+BOOL SOCL_SocketIsInTrash(SOCLSocket *node);
 
 #ifdef __cplusplus
 }

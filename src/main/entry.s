@@ -4,7 +4,7 @@
     .extern SDK_AUTOLOAD_DTCM_START
     .extern __call_static_initializers
     .extern do_autoload
-    .extern func_01ff8134
+    .extern OS_IrqHandler
     .extern func_02000954
     .extern func_02000b98
     .extern func_02093930
@@ -137,7 +137,7 @@ Entry_parameters:
 Entry_cleared_word:
     .word 0x027fff9c
 Entry_irq_handler:
-    .word func_01ff8134
+    .word OS_IrqHandler
 Entry_main:
     .word main
 Entry_return_address:

@@ -1,0 +1,67 @@
+#pragma once
+
+#include "types.h"
+#include "code_02077c2c.h"
+#include "code_02084924.h"
+#include "code_020680f0.h"
+#include "code_02274d3c_types.h"
+
+struct Unk0229db68;
+
+struct Unk0229db68 {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ OSMessageQueue mUnk_04;
+};
+
+typedef struct SOCLiCommandPacket SOCLiCommandPacket;
+
+typedef s32 (*SOCLiCommandHandler)(struct SOCLiCommandPacket *packet);
+
+// A queued socket command: handler, socket, response queue, mode and block flags, ports and addresses.
+struct SOCLiCommandPacket {
+    /* 00 */ SOCLiCommandHandler mHandler;
+    /* 04 */ SOCLSocket *mSocket;
+    /* 08 */ OSMessageQueue *mResponse;
+    /* 0c */ s8 mFlagMode;
+    /* 0d */ s8 mFlagBlock;
+    /* 0e */ u8 mUnk_0e[2];
+    /* 10 */ u16 mLocalPort;
+    /* 12 */ u16 mRemotePort;
+    // Bind command: the remote IP address; listen-accept command: pointer to the caller's remote port output.
+    /* 14 */ union {
+        u32 mRemoteIp;
+        u16 *mRemotePortOut;
+    };
+    /* 18 */ u32 *mRemoteIpOut;
+    /* 1c */ u32 mUnk_1c;
+    /* 20 */ u8 mUnk_20[0xc];
+};
+
+typedef struct SOCLConfig {
+    /* 00 */ s32 mUseDhcp;
+    /* 04 */ u32 mMyIp;
+    /* 08 */ u32 mNetMask;
+    /* 0c */ u32 mGatewayIp;
+    /* 10 */ u32 mDnsFirstIp;
+    /* 14 */ u32 mDnsSecondIp;
+    /* 18 */ void *(*mAlloc)(u32 size);
+    /* 1c */ void (*mFree)(void *block);
+    /* 20 */ s32 mCmdPacketMax;
+    /* 24 */ s32 mLanBufLen;
+    /* 28 */ void *mLanBuf;
+    /* 2c */ s32 mCpsThreadPriority;
+    /* 30 */ s32 mMtu;
+    /* 34 */ s32 mRwin;
+} SOCLConfig;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 SOCLi_StartupCommandPacketQueue(s32 count);
+s32 SOCLi_CleanupCommandPacketQueue(void);
+SOCLiCommandPacket *SOCLi_AllocCommandPacket(s32 flag);
+
+#ifdef __cplusplus
+}
+#endif
