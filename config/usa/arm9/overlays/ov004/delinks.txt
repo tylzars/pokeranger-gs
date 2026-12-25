@@ -274,7 +274,9 @@ libs/DWC/src/code_022705fc.c:
 
 // provisional: file name and boundaries
 libs/DWC/src/code_02270ad4.c:
+    complete
     .text       start:0x02270ad4 end:0x022710d0
+    .data       start:0x022b0328 end:0x022b0428
 
 // provisional: file name and boundaries
 libs/DWC/src/code_022710d0.c:
@@ -502,6 +504,7 @@ src/ov004/code_02275bc0.cpp:
 // provisional: file name and boundaries
 src/ov004/code_02276410.cpp:
     .text       start:0x02276410 end:0x02276b58
+    .data       start:0x022b1788 end:0x022b17b8
 
 // provisional: file name and boundaries
 src/ov004/code_02276b58.cpp:
@@ -810,7 +813,9 @@ src/ov004/code_02282ffc.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_02283214.cpp:
+    complete
     .text       start:0x02283214 end:0x02283554
+    .data       start:0x022b1fe4 end:0x022b2040
 
 // provisional: file name and boundaries
 src/ov004/jb5_info.c:
@@ -1070,8 +1075,10 @@ src/ov004/jb4_error.c:
 
 // provisional: file name and boundaries
 src/ov004/code_02288aa0.cpp:
+    complete
     .text       start:0x02288aa0 end:0x02288ffc
     .rodata     start:0x022afa84 end:0x022afab0
+    .data       start:0x022b2240 end:0x022b2258
 
 // provisional: file name and boundaries
 src/ov004/code_02288ffc.c:
@@ -1608,7 +1615,9 @@ src/ov004/code_02293450.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_02293aa0.cpp:
+    complete
     .text       start:0x02293aa0 end:0x02294020
+    .data       start:0x022b2a98 end:0x022b2b40
 
 // provisional: file name and boundaries
 src/ov004/wh.c:

@@ -5,8 +5,9 @@
 
 // provisional: file name and boundaries
 src/ov010/code_020d00c0_ov010.cpp:
+    complete
     .text       start:0x020d00c0 end:0x020d1094
-    .data       start:0x020d1b08 end:0x020d1cf8
+    .data       start:0x020d1ab8 end:0x020d1d08
 
 // provisional: file name and boundaries
 src/ov010/code_020d1094.cpp:

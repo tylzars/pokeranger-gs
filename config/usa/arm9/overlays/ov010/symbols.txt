@@ -15,4 +15,4 @@ data_ov010_020d1ab8 kind:data(any) addr:0x020d1ab8
 _ZTV9CMapScene kind:data(any) addr:0x020d1ac8
 data_ov010_020d1ad0 kind:data(any) addr:0x020d1ad0
 data_ov010_020d1b08 kind:data(any) addr:0x020d1b08
-data_ov010_020d1cf8 kind:data(any) addr:0x020d1cf8
+data_ov010_020d1cf8 kind:data(byte[16]) addr:0x020d1cf8

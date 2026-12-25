@@ -200,6 +200,7 @@ src/main/code_02012fe8.cpp:
 // provisional: file name and boundaries
 src/main/code_02013b3c.cpp:
     .text       start:0x02013b3c end:0x02016094
+    .data       start:0x020a2a18 end:0x020a2ab8
 
 // provisional: file name and boundaries
 src/main/code_02016094.cpp:
@@ -405,6 +406,7 @@ src/main/code_02033348.cpp:
 // provisional: file name and boundaries
 src/main/code_02033ff8.cpp:
     .text       start:0x02033ff8 end:0x02034a9c
+    .rodata     start:0x0209c108 end:0x0209c130
 
 // provisional: file name and boundaries
 src/main/code_02034a9c.cpp:
@@ -414,6 +416,7 @@ src/main/code_02034a9c.cpp:
 // provisional: file name and boundaries
 src/main/code_0203577c.cpp:
     .text       start:0x0203577c end:0x02036460
+    .rodata     start:0x0209c130 end:0x0209c150
 
 // provisional: file name and boundaries
 src/main/code_02036460.cpp:
@@ -443,8 +446,9 @@ src/main/code_02039e60.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0203a9c8.cpp:
+    complete
     .text       start:0x0203a9c8 end:0x0203b5f8
-    .rodata     start:0x0209c288 end:0x0209c2d8
+    .rodata     start:0x0209c274 end:0x0209c2d8
     .data       start:0x020a437c end:0x020a44c8
 
 // provisional: file name and boundaries
@@ -454,7 +458,9 @@ src/main/code_0203b5f8.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0203c224.cpp:
+    complete
     .text       start:0x0203c224 end:0x0203ce5c
+    .rodata     start:0x0209c2d8 end:0x0209c344
     .data       start:0x020a4598 end:0x020a4638
 
 // provisional: file name and boundaries
@@ -546,6 +552,7 @@ src/main/code_02046f1c.cpp:
 // provisional: file name and boundaries
 src/main/code_02047974.cpp:
     .text       start:0x02047974 end:0x02048510
+    .data       start:0x020a4f24 end:0x020a4f70
 
 // provisional: file name and boundaries
 src/main/code_02048510.cpp:
@@ -572,10 +579,12 @@ src/main/code_02049d20.c:
 // provisional: file name and boundaries
 src/main/code_02049d54.cpp:
     .text       start:0x02049d54 end:0x0204a018
+    .data       start:0x020a57e8 end:0x020a5824
 
 // provisional: file name and boundaries
 src/main/code_0204a018.cpp:
     .text       start:0x0204a018 end:0x0204ac88
+    .data       start:0x020a5854 end:0x020a5a48
 
 // provisional: file name and boundaries
 src/main/code_0204ac88.cpp:
@@ -749,6 +758,7 @@ src/main/code_0206149c.cpp:
 // provisional: file name and boundaries
 src/main/code_020620e8.cpp:
     .text       start:0x020620e8 end:0x02062d28
+    .data       start:0x020a9304 end:0x020a9324
 
 // provisional: file name and boundaries
 src/main/code_02062d28.cpp:
@@ -2494,7 +2504,7 @@ libs/NitroSDK/snd/src/code_0207a7c0.c:
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_0207aaf8.c:
     .text       start:0x0207aaf8 end:0x0207ad04
-    .bss        start:0x020c6c00 end:0x020c8400
+    .bss        start:0x020c6944 end:0x020c8400
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_0207ad04.c:
@@ -3030,7 +3040,9 @@ libs/NitroSDK/wm/src/code_02084ac0.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_02084bb8.c:
+    complete
     .text       start:0x02084bb8 end:0x02084f64
+    .bss        start:0x020c8f70 end:0x020c8fc0
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/wireless_library_init_and_messaging.c:

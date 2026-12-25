@@ -6,7 +6,9 @@
 
 // provisional: file name and boundaries
 src/ov007/code_020d00c0_ov007.cpp:
+    complete
     .text       start:0x020d00c0 end:0x020d0b1c
+    .data       start:0x020d24fc end:0x020d255c
 
 // provisional: file name and boundaries
 src/ov007/code_020d0b1c.cpp:
