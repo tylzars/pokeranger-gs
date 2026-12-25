@@ -406,23 +406,22 @@ struct Unk020289b8B {
     /* f8 */ s32 mUnk_f8;
 };
 
-// non-matching: size
 void func_02028980(struct Unk020232c8 *a0, struct Unk020289b8B *a1) {
     s32 v1 __attribute__((aligned(4)));
-    struct Unk02028980 *v2;
     s32 v3;
     struct Unk020289b8B *v4;
+    struct Unk020289b8 *v2;
 
     v1 = 0;
-    v2 = &a0->mUnk_98;
+    v2 = &a0->mUnk_98.mUnk_400;
     while (v1 < 4) {
         v1++;
-        v3 = v2->mUnk_400.mUnk_00;
+        v3 = v2->mUnk_00;
         if (v3 == 1) {
-            v4 = v2->mUnk_400.mUnk_10;
+            v4 = v2->mUnk_10;
             if (v4 == a1) {
-                v2->mUnk_400.mUnk_10 = 0;
-                v2->mUnk_400.mUnk_00 = 0;
+                v2->mUnk_10 = 0;
+                v2->mUnk_00 = 0;
             }
         }
     }

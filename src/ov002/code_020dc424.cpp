@@ -313,7 +313,6 @@ struct Unkov002_020dc604B {
     /* 55 */ u8 mUnk_55;
 };
 
-// non-matching: regs, sched
 void func_ov002_020dc604(struct Unkov002_020dc53c *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unkov002_020dc604C *v3;
@@ -323,11 +322,12 @@ void func_ov002_020dc604(struct Unkov002_020dc53c *a0, s32 a1) {
     if (a1 == 0) {
         a0->mUnk_bc.mUnk_208 = 1;
         v1 = 7;
+        a0->mUnk_4c = v1;
     } else {
         a0->mUnk_bc.mUnk_208 = 0xb;
         v1 = 8;
+        a0->mUnk_4c = v1;
     }
-    a0->mUnk_4c = v1;
     func_ov002_020dc588((CFieldTargetClearState *) a0);
     func_ov002_020de6a4((struct Unkov002_020dc53c_2 *) a0);
     s32 v2 = 0;

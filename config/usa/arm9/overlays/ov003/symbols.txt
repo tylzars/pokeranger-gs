@@ -1872,8 +1872,8 @@ _Z19func_ov003_0211644cP17Unkov003_0211644ciP18Unkov003_0211644cB kind:function(
 _Z19func_ov003_021165e8P17Unkov003_021165e8i18Unkov003_021165e8Z kind:function(arm,size=0x6c) addr:0x021165e8
 _Z19func_ov003_02116654P17Unkov003_02116654i18Unkov003_02116654Z kind:function(arm,size=0x64) addr:0x02116654
 _Z19func_ov003_021166b8P17Unkov003_021166b8iii kind:function(arm,size=0x64) addr:0x021166b8
-_Z19func_ov003_0211671cP17Unkov003_0211671c kind:function(arm,size=0x58) addr:0x0211671c
-_Z19func_ov003_02116774P17Unkov003_02116774iiii11Unk020031ac kind:function(arm,size=0x6c) addr:0x02116774
+_Z19func_ov003_0211671cP17Unkov003_02126550 kind:function(arm,size=0x58) addr:0x0211671c
+_Z19func_ov003_02116774P17Unkov003_02126550iiii11Unk020031ac kind:function(arm,size=0x6c) addr:0x02116774
 _Z19func_ov003_021167e0P19Unkov003_020dd790_2 kind:function(arm,size=0x28) addr:0x021167e0
 _ZN17CSkyCapturePlayer8func_v13Eii kind:function(arm,size=0x24) addr:0x02116808
 _Z19func_ov003_0211682cP19Unkov003_020de158_5 kind:function(arm,size=0x164) addr:0x0211682c
