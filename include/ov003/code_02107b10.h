@@ -29,7 +29,7 @@ public:
     virtual void func_v3();
     virtual void func_v5();
 
-    /* 4 */ u8 pad_04[0x4];
+    /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
 

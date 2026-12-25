@@ -701,7 +701,7 @@ void CFieldTargetClearState::func_ov002_020dd518(s32 a1) {
     m->func_v0(&mUnk_2e4, n, 0, 0);
 }
 
-// non-matching: pool, regs, order
+// non-matching: size
 void func_ov002_020dd648(CFieldToCaptureState *a0, s32 a1) {
     CFieldTargetClearState *p;
     s32 v;
@@ -718,8 +718,7 @@ void func_ov002_020dd648(CFieldToCaptureState *a0, s32 a1) {
                 func_02023648((UnkStruct_020287f4 *) &data_020b6468, 0x102);
                 data_020b6468.mUnk_7ee = 1;
                 *(s32 *) &data_020b6468.mUnk_7f0 = 0x10;
-                p->mUnk_2cc = 0;
-                p->mUnk_2cc |= 0x901;
+                p->mUnk_2cc = 0x901;
                 func_ov002_020dd648_inline(p->mUnk_78[0], p->mUnk_2cc);
                 func_ov002_020dd648_inline(p->mUnk_29c[0], p->mUnk_2cc);
                 if (p->mUnk_35c >= 0) {
@@ -736,8 +735,7 @@ void func_ov002_020dd648(CFieldToCaptureState *a0, s32 a1) {
                 func_02023648((UnkStruct_020287f4 *) &data_020b6468, 0x102);
                 data_020b6468.mUnk_7ee = 1;
                 *(s32 *) &data_020b6468.mUnk_7f0 = 0x10;
-                p->mUnk_2cc = 0;
-                p->mUnk_2cc |= 0x901;
+                p->mUnk_2cc = 0x901;
                 for (i = 0; i < p->mUnk_74; i++) {
                     if (p->mUnk_78[i]) {
                         func_ov002_020dd648_inline(p->mUnk_78[i], p->mUnk_2cc);

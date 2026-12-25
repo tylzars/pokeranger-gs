@@ -1047,23 +1047,28 @@ struct Unkov003_02102004Z {
     /* 00 */ u8 pad_00[0x2];
 };
 
-struct Unkov003_02102004Y {
-    /* 00 */ struct Unkov003_02102004Z mUnk_00[4];
-    /* 08 */ u16 *mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ u8 mUnk_10[0x40];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-};
-
-// non-matching: size
 struct Unk02102004Rgb {
     u16 r : 5;
     u16 g : 5;
     u16 b : 5;
     u16 a : 1;
 };
-// non-matching: size, frame
+
+union Unk02102004Color {
+    u16 raw;
+    struct Unk02102004Rgb bits;
+};
+
+struct Unkov003_02102004Y {
+    /* 00 */ struct Unkov003_02102004Z mUnk_00[4];
+    /* 08 */ union Unk02102004Color *mUnk_08;
+    /* 0c */ s32 pad_0c[1];
+    /* 10 */ union Unk02102004Color mUnk_10[0x10];
+    /* 30 */ union Unk02102004Color mUnk_30[0x10];
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
+};
+
 void func_ov003_02102004(struct Unkov003_02102004Y *a0) {
     if ((*(s32 *) ((u8 *) a0) & 1) == 0) {
         return;
@@ -1073,14 +1078,14 @@ void func_ov003_02102004(struct Unkov003_02102004Y *a0) {
         MIi_CpuCopy16(a0->mUnk_08, a0->mUnk_10, 0x20);
     } else {
         for (s32 i = 0; i < 0x10; i++) {
-            struct Unk02102004Rgb c1 = *(struct Unk02102004Rgb *) &a0->mUnk_08[i];
-            struct Unk02102004Rgb c2 = *(struct Unk02102004Rgb *) ((u8 *) a0 + i * 2 + 0x30);
-            volatile struct Unk02102004Rgb out = *(struct Unk02102004Rgb *) &out;
-            out.r = a0->mUnk_50 * (c1.r - c2.r) / a0->mUnk_54 + c2.r;
-            out.g = a0->mUnk_50 * (c1.g - c2.g) / a0->mUnk_54 + c2.g;
-            out.b = a0->mUnk_50 * (c1.b - c2.b) / a0->mUnk_54 + c2.b;
-            out.a = 0;
-            *(struct Unk02102004Rgb *) (a0->mUnk_10 + i * 2) = *(struct Unk02102004Rgb *) &out;
+            union Unk02102004Color c2, c1, out;
+            c2.raw = a0->mUnk_30[i].raw;
+            c1.raw = a0->mUnk_08[i].raw;
+            out.bits.r = a0->mUnk_50 * (c1.bits.r - c2.bits.r) / a0->mUnk_54 + c2.bits.r;
+            out.bits.g = a0->mUnk_50 * (c1.bits.g - c2.bits.g) / a0->mUnk_54 + c2.bits.g;
+            out.bits.b = a0->mUnk_50 * (c1.bits.b - c2.bits.b) / a0->mUnk_54 + c2.bits.b;
+            out.raw &= 0x7fff;
+            a0->mUnk_10[i].raw = out.raw;
         }
     }
     func_ov003_02102248((struct Unkov003_02102004_4 *) a0);

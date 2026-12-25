@@ -797,7 +797,10 @@ struct Unk02027504S3 {
     u16 a, b, c;
 };
 
-// non-matching: regs, order
+static inline struct Unk02027504X *func_02027504_entry(struct Unk02027504W *t, s32 i) {
+    return &t->mUnk_10[i];
+}
+// non-matching: regs, sched
 void func_02027504(struct Unk02027504Y *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk02027504Z *v2;
@@ -838,16 +841,18 @@ void func_02027504(struct Unk02027504Y *a0, s32 a1) {
                 func_02029ff4((struct Unk02029ff4Y *) a0->mUnk_e8.mUnk_400, v6);
                 v7 = data_02099730[v1].mUnk_06;
                 if (v7 != 0) {
-                    sp0.mUnk_08 = (v3->mUnk_10[v7].mUnk_0c + 0x21fd);
-                    func_02029ff4((struct Unk02029ff4Y *) a0->mUnk_e8.mUnk_400, (v3->mUnk_10[v7].mUnk_0c + 0x21fd));
-                    v9 = data_02099730[v1].mUnk_0e - 1 + 0x22fc;
+                    sp0.mUnk_08 = func_02027504_entry(v3, v7)->mUnk_0c + 0x21fd;
+                    func_02029ff4((struct Unk02029ff4Y *) a0->mUnk_e8.mUnk_400, sp0.mUnk_08);
+                    v9 = data_02099730[v1].mUnk_0e - 1;
+                    v9 += 0x22fc;
                     sp0.mUnk_28 = v9;
                     func_02029ff4((struct Unk02029ff4Y *) a0->mUnk_e8.mUnk_400, v9);
                     v10 = data_02099730[v1].mUnk_0f;
                     if (v10 == 0) {
                         sp0.mUnk_2c = 0;
                     } else {
-                        v11 = v10 - 1 + 0x22fc;
+                        v11 = v10 - 1;
+                        v11 += 0x22fc;
                         sp0.mUnk_2c = v11;
                         func_02029ff4((struct Unk02029ff4Y *) a0->mUnk_e8.mUnk_400, v11);
                     }

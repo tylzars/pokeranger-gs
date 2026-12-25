@@ -52,6 +52,7 @@ struct Unk020551f0Z;
 struct Unk020555d0_110;
 struct Unk020570ecU;
 struct Unk020570ecW;
+class CPokemonSkill;
 
 struct Unk02054cbcU {
     /* 0 */ s32 mUnk_00;
@@ -447,8 +448,8 @@ void func_02054900(struct Unk020570ecW *a0, s32 a1);
 void func_02054d8c(struct Unk02054900_m *a0, s32 a1);
 void func_020552ac(struct Unk020552ac *a0, struct Unk02054900 *a1, s32 a2, s32 a3, s32 a4);
 void func_02054cbc(struct Unk02054cbcV *a0, s32 a1);
-void func_02054e98(struct Unk02054e98U *a0, s32 a1);
+void func_02054e98(CPokemonSkill *a0, s32 a1);
 void func_02054fc4(struct Unk02054fc4Z *a0, s32 a1);
-void func_02054fe4(struct Unk02054fe4T *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_02054fe4(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02055154(struct Unk02055154V *a0, struct Unk02055154U *a1);
 void func_020551f0(struct Unk020551f0U *a0, struct Unk020551f0T *a1, s32 a2, s32 a3);

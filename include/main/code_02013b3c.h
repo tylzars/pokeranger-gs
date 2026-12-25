@@ -107,7 +107,7 @@ void func_020142d0(struct Unk020141a8Y *a0, struct Unk0201461cZ *a1, s32 a2);
 
 #include "main/code_02012314.h"
 
-struct Unk02014adcY;
+struct CLargeBmpMapBase;
 struct Unk02013fc4_2;
 struct Unk01ff8050B;
 struct Unk02015258Z;
@@ -178,7 +178,7 @@ struct Unk0201489cB {
 
 void func_02014890(struct CLargeBmpMapBase *a0);
 void func_0201489c(struct CLargeBmpMapBase *a0, s32 a1, s32 a2);
-void func_02014adc(struct Unk02014adcY *a0, s32 a1, s32 a2);
+void func_02014adc(struct CLargeBmpMapBase *a0, s32 a1, s32 a2);
 void func_02014fac(struct CLargeBmpMapBase *a0);
 void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02015308(struct Unk02015308 *a0, s32 a1, s32 a2, s32 a3);

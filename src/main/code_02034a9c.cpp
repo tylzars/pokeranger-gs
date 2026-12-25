@@ -473,73 +473,30 @@ struct Unk020a1e78_8 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-// non-matching: size, frame
 s32 CEnvEffectSnow::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    Unk020031ac v1;
-    s32 v2;
-    s32 v3;
-
     reg_G3_MTX_RESTORE = 0;
-    v1.mUnk_00 = a2->mUnk_00 >> 12;
-    v1.mUnk_04 = a2->mUnk_04 >> 12;
-    mUnk_190 = v2 = v1.mUnk_00 - 128;
-    mUnk_194 = v3 = v1.mUnk_04 - 96;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = a1 + mUnk_58;
-    v1.mUnk_00 = v2;
-    v1.mUnk_04 = v3;
-    switch (mUnk_170) {
-        case 0:
-            if (mUnk_f4 <= 2) {
-                mUnk_f4++;
-            } else {
-                CEnvEffectBase::func_v18(mUnk_e8, -1);
-                func_v27(0);
-            }
-            break;
-        case 1:
-            break;
-        case 2:
-        case 3:
-        case 4:
-            break;
-        case 7:
-            break;
-        case 10:
-            break;
-        case 13:
-            break;
-        case 16:
-            break;
-        case 17:
-            break;
-        case 18:
-            break;
-        case 5:
-        case 6:
-        case 8:
-        case 9:
-        case 11:
-        case 12:
-        case 14:
-        case 15:
-        case 19:
-        case 20:
-        case 21:
-            break;
-        case 24:
-            break;
-        case 27:
-            break;
-        case 30:
-            break;
-        case 33:
-            break;
-        case 34:
-            break;
-        case 35:
-            break;
+    volatile Unk020031ac origin;
+    s32 px = a2->mUnk_00 >> 12;
+    s32 py = a2->mUnk_04 >> 12;
+    s32 x = px - 128;
+    s32 y = py - 96;
+    mUnk_190 = x;
+    mUnk_194 = y;
+    s32 z = a1 + mUnk_58;
+    origin.mUnk_00 = px;
+    reg_G3_MTX_TRANS = x;
+    origin.mUnk_04 = py;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
+    origin.mUnk_00 = x;
+    origin.mUnk_04 = y;
+    if (mUnk_170 == 0) {
+        if (mUnk_f4 <= 2) {
+            mUnk_f4++;
+        } else {
+            CEnvEffectBase::func_v18(mUnk_e8, -1);
+            func_v27(0);
+        }
     }
     return mUnk_58;
 }

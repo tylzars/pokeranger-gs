@@ -66,33 +66,12 @@ struct Unk020aa2d4_2Y {
     /* 26c */ struct Unk02002190_2Y mUnk_26c;
 };
 
-struct Unkov022_020d0140Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 extern u8 data_ov022_020d0bec[];
 extern u8 data_ov022_020d0c50[];
 
-static inline void init0140(struct Unkov022_020d0140Z *p) {
-    p->mUnk_00 = 0;
-    p->mUnk_04 = 2;
-    p->mUnk_08 = 0;
-    p->mUnk_0c = 0;
-    p->mUnk_10 = 0;
-    p->mUnk_14 = 0;
-    p->mUnk_18 = 0;
-}
-
-// non-matching: size, frame
 void func_ov022_020d0140(void) {
     u8 sp20[32];
-    struct Unkov022_020d0140Z sp4;
+    struct Unk02009e6c screen;
 
     func_02002960((*(struct Unk020aa2d4_2Y **) &data_020aa2d4), 0, data_ov022_020d0c50, 0x34, data_ov022_020d0bec);
     func_02009aa0(((s32 *) &data_020aa7a0));
@@ -104,30 +83,33 @@ void func_ov022_020d0140(void) {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
     ((s32(*)(...)) func_02009e34)(sp20);
     ((s32(*)(...)) func_02009e64)(sp20, 1);
-    sp4.mUnk_14 = 0;
-    sp4.mUnk_18 = 0;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_00 = 2;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 0x1c;
-    sp4.mUnk_10 = 1;
-    func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
+    screen.mUnk_14 = 0;
+    screen.mUnk_18 = 0;
+    screen.mUnk_00 = 2;
+    screen.mUnk_04 = 2;
+    screen.mUnk_08 = 0x1c;
+    screen.mUnk_0c = 0;
+    screen.mUnk_10 = 1;
+    func_02009e6c((struct Unk02009e34 *) sp20, &screen);
     ((s32(*)(...)) func_02009e64)(sp20, 2);
-    init0140(&sp4);
-    sp4.mUnk_00 = 4;
-    sp4.mUnk_08 = 0x1d;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 1;
-    func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
+    screen.mUnk_08 = 0;
+    screen.func_02009e6c_inline();
+    screen.mUnk_00 = 4;
+    screen.mUnk_04 = 2;
+    screen.mUnk_08 = 0x1d;
+    screen.mUnk_0c = 0;
+    screen.mUnk_10 = 1;
+    func_02009e6c((struct Unk02009e34 *) sp20, &screen);
     ((s32(*)(...)) func_02009e64)(sp20, 3);
-    sp4.mUnk_14 = 0;
-    sp4.mUnk_18 = 0;
-    sp4.mUnk_00 = 4;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 0x1e;
-    sp4.mUnk_0c = 0;
-    sp4.mUnk_10 = 1;
-    func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
+    screen.mUnk_14 = 0;
+    screen.mUnk_18 = 0;
+    screen.mUnk_04 = 2;
+    screen.mUnk_00 = 4;
+    screen.mUnk_04 = 2;
+    screen.mUnk_08 = 0x1e;
+    screen.mUnk_0c = 0;
+    screen.mUnk_10 = 1;
+    func_02009e6c((struct Unk02009e34 *) sp20, &screen);
     ((s32(*)(...)) func_020094f8)(2, 0);
     ((s32(*)(...)) func_020094f8)(3, 1);
     ((s32(*)(...)) func_020094f8)(1, 2);
@@ -139,15 +121,14 @@ void func_ov022_020d0140(void) {
     ((s32(*)(...)) func_02073f6c)(0x100);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
     ((s32(*)(...)) func_02009e64)(sp20, 7);
-    sp4.mUnk_00 = 0;
-    sp4.mUnk_14 = 0;
-    sp4.mUnk_18 = 0;
-    sp4.mUnk_10 = 0;
-    sp4.mUnk_00 = 2;
-    sp4.mUnk_04 = 2;
-    sp4.mUnk_08 = 3;
-    sp4.mUnk_0c = 1;
-    func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
+    screen.mUnk_00 = 0;
+    screen.func_02009e6c_inline();
+    screen.mUnk_00 = 2;
+    screen.mUnk_04 = 2;
+    screen.mUnk_08 = 3;
+    screen.mUnk_0c = 1;
+    screen.mUnk_10 = 0;
+    func_02009e6c((struct Unk02009e34 *) sp20, &screen);
     ((s32(*)(...)) func_020094f8)(4, 0);
     ((s32(*)(...)) func_020094f8)(5, 1);
     ((s32(*)(...)) func_020094f8)(6, 2);

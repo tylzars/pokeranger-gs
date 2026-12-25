@@ -21,8 +21,7 @@ struct Unkov004_0227b5c8 data_ov004_022f08e0;
 u8 data_ov004_022f08e8[24];
 u8 data_ov004_022f1144[2048];
 
-// non-matching: frame, pool, regs, order: data_ov004_022f0410 twice in the pool, in case 9 kept in r2 from the switch,
-// vs three times, loaded again (0x3e0 vs 0x3e4)
+// non-matching: size
 s32 func_ov004_0227b1ac(void) {
     s32 v1;
     u32 v4;
@@ -74,8 +73,7 @@ s32 func_ov004_0227b1ac(void) {
                 __builtin__clear(&b0, 8);
                 b0.mLen = 8;
                 b0.mFamily = 2;
-                b0.mPort = 0;
-                b0.mPort |= 0x1e6;
+                b0.mPort = 0x1e6;
                 b0.mAddr = 0;
                 v2 = SOC_Bind(v1, &b0);
                 if (v2 < 0) {

@@ -142,42 +142,35 @@ extern u8 data_ov032_020d150c[];
 
 u8 data_ov032_020d150c[12] = "c%03d_start";
 
-// non-matching: size
+static inline void setPosition(Unk020031ac *pos, s32 x, s32 y) {
+    pos->mUnk_00 = x;
+    pos->mUnk_04 = y;
+}
+
 void CDownloadMissionStartScene::func_v10() {
     struct Unkov032_020d00c0Z *a0 = (struct Unkov032_020d00c0Z *) this;
-    s32 v1;
-    s32 v2;
-    struct Unkov026_020df464_3 *v3;
-    s32 v4;
-    struct Unk0205f364_2 *v5;
-    struct Unkov026_020df464_3 *v7;
-    s32 v8;
-    u8 sp0[32];
-
-    a0->mUnk_14 = *(u16 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 * 0x4) + 0x32) - 0x2d;
-    *(s8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 * 0x4) + 0x2e) = -1;
-    for (v1 = 0; v1 < 4; v1++) {
-        func_0205cb44((&data_020bd32c), v1);
+    Unk020bd32c *player = &data_020bd32c;
+    a0->mUnk_14 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
+    for (s32 i = 0; i < 4; i++) {
+        func_0205cb44(player, i);
     }
-    for (v2 = 0; v2 < 2; v2++) {
-        func_0205cde0((&data_020bd32c), 0);
+    for (s32 i = 0; i < 2; i++) {
+        func_0205cde0(player, 0);
     }
-    func_0205d3ac((&data_020bd32c), func_0205d7a0((&data_020bd32c)));
-    v3 = (struct Unkov026_020df464_3 *) data_020bd32c.mUnk_00;
-    v4 = data_020bd32c.mUnk_04;
-    v3->mUnk_00[v4] = v3->mUnk_00[v4] | 0x800;
+    func_0205d3ac(player, func_0205d7a0(player));
+    data_020bd32c.func_0205c3a4_inline()->mUnk_00_11 = 1;
     func_0205e8b0((&data_020bd32c));
-    v5 = (struct Unk0205f364_2 *) func_0205f364((void *) ((u8 *) &data_020bd3f4), a0->mUnk_14 + 0x2d);
-    OS_SPrintf((char *) sp0, (const char *) data_ov032_020d150c, v5->mUnk_08);
-    func_0205c4d4((Unk020bd32c *) (&data_020bd32c), (char *) sp0, 1);
-    *(u16 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 * 0x4) + 0x2c) = v5->mUnk_00;
-    *(s32 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 * 0x4) + 0x24) = v5->mUnk_04 << 0xc;
-    *(s32 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x28) = (v5->mUnk_06 << 0xc);
-    *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2f) = 0;
-    func_0205d3ac((&data_020bd32c), 0xff);
-    v7 = (struct Unkov026_020df464_3 *) data_020bd32c.mUnk_00;
-    v8 = data_020bd32c.mUnk_04;
-    v7->mUnk_00[v8] = v7->mUnk_00[v8] | 0x40;
+    struct Unk0205f364_2 *info =
+        (struct Unk0205f364_2 *) func_0205f364((void *) ((u8 *) &data_020bd3f4), a0->mUnk_14 + 0x2d);
+    char name[32];
+    OS_SPrintf(name, (const char *) data_ov032_020d150c, info->mUnk_08);
+    func_0205c4d4(player, name, 1);
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2c = info->mUnk_00;
+    setPosition(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, info->mUnk_04 << 0xc, info->mUnk_06 << 0xc);
+    data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
+    func_0205d3ac(player, 0xff);
+    data_020bd32c.func_0205c3a4_inline()->mUnk_00_6 = 1;
     func_0205c43c((&data_020bd32c), 6, 0);
     func_0205c43c((&data_020bd32c), 7, 0);
     func_0205c43c((&data_020bd32c), 8, 0);

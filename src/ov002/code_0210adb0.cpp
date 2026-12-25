@@ -69,7 +69,7 @@ void func_020226a8(void);
 
 s32 data_ov002_0212c264;
 
-// non-matching: size, frame
+// non-matching: sched
 void CCommuField::func_v10() {
     CFieldContext *d = new CCommuContext();
     d->func_ov002_020d3f9c();
@@ -101,10 +101,9 @@ void CCommuField::func_v10() {
     b.mUnk_70 = 0xffff;
     b.mUnk_72 = 0;
     b.mUnk_74 = 0;
-    s32 tV32 = t->mUnk_08;
     b.mUnk_4c = 0x30000000;
     t = &data_020b8a92[mUnk_20->vfunc_74()];
-    b.mUnk_5e = tV32;
+    b.mUnk_5e = t->mUnk_08;
     b.mUnk_80 = mUnk_20->vfunc_74();
     struct Unk020b8a92 *p1 = data_020b8a92;
     struct Unk020b8878 *p2 = data_020b8878;

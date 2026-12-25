@@ -23,7 +23,6 @@ static inline void func_0201cfa4_se(UnkStruct_020b617c *a0, s32 a1, s32 a2, s32 
     }
 }
 
-// non-matching: size: 12 bytes larger (0x614 vs 0x608)
 s32 func_0201cfa4(UnkStruct_020b4da4 *a0) {
     UnkStruct_020aa0f4 *v1;
     struct Unk02001d9c *v2;
@@ -130,22 +129,22 @@ s32 func_0201cfa4(UnkStruct_020b4da4 *a0) {
     } else if (v3 == 3) {
         a0->mUnk_8b8--;
         if (a0->mUnk_8b0 == 1) {
-            if (a0->mUnk_8b8 != 0) {
-                a0->mUnk_8a4 += 0x14000;
-            } else {
+            if (a0->mUnk_8b8 == 0) {
                 a0->mUnk_8a4 = 0x100000;
                 a0->mUnk_8a8 = 4;
                 a0->mUnk_8b8 = 5;
+            } else {
+                a0->mUnk_8a4 += 0x14000;
             }
             a0->mUnk_898 = a0->mUnk_8a4;
             a0->mUnk_89c = 0x40000;
         } else {
-            if (a0->mUnk_8b8 != 0) {
-                a0->mUnk_8a0 -= 0x14000;
-            } else {
+            if (a0->mUnk_8b8 == 0) {
                 a0->mUnk_8a0 = -0x68000;
                 a0->mUnk_8a8 = 4;
                 a0->mUnk_8b8 = 5;
+            } else {
+                a0->mUnk_8a0 -= 0x14000;
             }
             a0->mUnk_890 = a0->mUnk_8a0;
             a0->mUnk_894 = 0x40000;
@@ -156,24 +155,24 @@ s32 func_0201cfa4(UnkStruct_020b4da4 *a0) {
         } else {
             a0->mUnk_8b8--;
             if (a0->mUnk_8b0 == 1) {
-                if (a0->mUnk_8b8 != 0) {
-                    a0->mUnk_8a0 -= 0x14000;
-                } else {
-                    a0->mUnk_8a8 = 0;
+                if (a0->mUnk_8b8 == 0) {
                     a0->mUnk_8a0 = -0x68000;
+                    a0->mUnk_8a8 = 0;
                     func_0200b874((struct Unk0200b874 *) a0->mUnk_780, 1);
                     func_0200b874((struct Unk0200b874 *) a0->mUnk_808, 3);
+                } else {
+                    a0->mUnk_8a0 -= 0x14000;
                 }
                 a0->mUnk_890 = a0->mUnk_8a0;
                 a0->mUnk_894 = 0x40000;
             } else {
-                if (a0->mUnk_8b8 != 0) {
-                    a0->mUnk_8a4 += 0x14000;
-                } else {
+                if (a0->mUnk_8b8 == 0) {
                     a0->mUnk_8a4 = 0x100000;
                     a0->mUnk_8a8 = 0;
                     func_0200b874((struct Unk0200b874 *) a0->mUnk_780, 1);
                     func_0200b874((struct Unk0200b874 *) a0->mUnk_808, 3);
+                } else {
+                    a0->mUnk_8a4 += 0x14000;
                 }
                 a0->mUnk_898 = a0->mUnk_8a4;
                 a0->mUnk_89c = 0x40000;

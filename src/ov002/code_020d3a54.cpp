@@ -249,100 +249,44 @@ struct Unk0209cb44_5 {
 
 // non-matching: size, frame
 void func_ov002_020d3d10(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s64 v13;
-    s32 v14;
-    s32 v15;
-    s64 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    u8 sp10[8];
-    s32 t5;
+    CFieldTargetLineHandle *line = (CFieldTargetLineHandle *) a0;
 
-    for (v1 = 0; v1 < 0x11; v1++) {
-        v2 = *(s32 *) ((u8 *) a0 + (v1 << 2) + 0x2c);
-        if (v2 != 0) {
-            (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v2) + 0x1c))(v2);
+    for (s32 i = 0; i < 0x11; i++) {
+        if (line->mUnk_2c[i]) {
+            line->mUnk_2c[i]->func_v7();
         }
     }
-    *(s32 *) ((u8 *) sp10) = func_02003228(*(s32 *) ((u8 *) a0 + 0xc) - *(s32 *) ((u8 *) a0 + 4));
-    *(s32 *) ((u8 *) sp10 + 4) = func_02003228(*(s32 *) ((u8 *) a0 + 0x10) - *(s32 *) ((u8 *) a0 + 8));
-    v3 = FX_Sqrt(func_020031ac((struct Unk020031ac *) sp10));
-    v4 = (s32) ((((s64) v3 << 0xc) / 0x10000)) >> 0xc;
-    *(s32 *) ((u8 *) a0 + 0x1c) = v4;
-    if (v4 >= 0x10) {
-        *(s32 *) ((u8 *) a0 + 0x1c) = 0x10;
+    Unk020031ac diff;
+    diff.mUnk_00 = func_02003228(line->mUnk_0c - line->mUnk_04);
+    diff.mUnk_04 = func_02003228(line->mUnk_10 - line->mUnk_08);
+    s32 distance = FX_Sqrt(func_020031ac(&diff));
+    line->mUnk_1c = (s32) (((s64) distance << 0xc) / 0x10000) >> 0xc;
+    if (line->mUnk_1c >= 0x10) {
+        line->mUnk_1c = 0x10;
     }
-    v5 = FX_Atan2Idx(*(s32 *) ((u8 *) a0 + 0x10) - *(s32 *) ((u8 *) a0 + 8),
-                     *(s32 *) ((u8 *) a0 + 0xc) - *(s32 *) ((u8 *) a0 + 4));
-    v6 = *(s32 *) ((u8 *) a0 + 0x1c);
-    v7 = *(s32 *) ((u8 *) a0 + 0x20);
-    v8 = 0;
-    if (v6 > 0) {
-        v9 = *(s16 *) ((u8 *) ((struct Unk0209cb44_5 *) &FX_SinCosTable_) + ((v5 >> 4 * 0x2) + 1 * 0x2));
-        v10 = *(s16 *) ((u8 *) ((struct Unk0209cb44_5 *) &FX_SinCosTable_) + (v5 >> 4 * 0x2 << 1));
-        if (v6 > 0) {
-            v11 = v9 >> 0x1f << 0x10;
-            v12 = v10 >> 0x1f << 0x10;
-            v11 |= (u32) v9 >> 0x10;
-            v12 |= (u32) v10 >> 0x10;
-            v13 = (s64) v7 * v10;
-            v14 = (s32) v13;
-            v15 = (s32) (v13 >> 32);
-            v16 = (s64) v7 * v9;
-            v17 = (s32) v16;
-            v18 = (s32) (v16 >> 32);
-            do {
-                *(s32 *) ((u8 *) a0 + 0x14) = t5 = 0x800;
-                t5 = v17 + t5;
-                (u32) t5 >> 0xc | (s32) ((((s64) v18 << 32 | (u32) v17) + 0x800) >> 32) << 0x14;
-                *(s32 *) ((u8 *) a0 + 0x18) = t5 = 0x800;
-                t5 = v14 + t5;
-                (u32) t5 >> 0xc | (s32) ((((s64) v15 << 32 | (u32) v14) + 0x800) >> 32) << 0x14;
-                *(s32 *) ((u8 *) a0 + 0x14) += *(s32 *) ((u8 *) a0 + 4);
-                v17 += v9 << 0x10;
-                v18 = (s32) ((((s64) v18 << 32 | (u32) v17) + ((s64) v11 << 32 | (u32) (v9 << 0x10))) >> 32);
-                *(s32 *) ((u8 *) a0 + 0x18) += *(s32 *) ((u8 *) a0 + 8);
-                v14 += v10 << 0x10;
-                v15 = (s32) ((((s64) v15 << 32 | (u32) v14) + ((s64) v12 << 32 | (u32) (v10 << 0x10))) >> 32);
-                v19 = *(s32 *) ((u8 *) a0 + (v8 << 2) + 0x2c);
-                if (v19 != 0) {
-                    (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v19) + 0x24))(v19, *(s32 *) ((u8 *) a0 + 0x14),
-                                                                           *(s32 *) ((u8 *) a0 + 0x18));
-                    v20 = *(s32 *) ((u8 *) a0 + (v8 << 2) + 0x2c);
-                    (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v20) + 0x18))(v20);
-                }
-                v8++;
-            } while (v8 < *(s32 *) ((u8 *) a0 + 0x1c));
+    u16 angle = FX_Atan2Idx(line->mUnk_10 - line->mUnk_08, line->mUnk_0c - line->mUnk_04);
+    s32 radius = line->mUnk_20;
+    for (s32 i = 0; i < line->mUnk_1c; i++, radius += 0x10000) {
+        s32 cs = FX_SinCosTable_[(angle >> 4) * 2 + 1];
+        s32 sn = FX_SinCosTable_[(angle >> 4) * 2];
+        line->mUnk_14 = (s32) (((s64) radius * cs + 0x800) >> 12);
+        line->mUnk_18 = (s32) (((s64) radius * sn + 0x800) >> 12);
+        line->mUnk_14 += line->mUnk_04;
+        line->mUnk_18 += line->mUnk_08;
+        if (line->mUnk_2c[i]) {
+            line->mUnk_2c[i]->func_v9(line->mUnk_14, line->mUnk_18);
+            line->mUnk_2c[i]->func_v6();
         }
     }
-    v21 = *(s32 *) ((u8 *) a0 + 0x28);
-    if (v21 != 0) {
-        (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v21) + 8))(v21, 1);
+    if (line->mUnk_28) {
+        line->mUnk_28->func_v2(1);
     }
-    for (v22 = 0; v22 < 0x11; v22++) {
-        v23 = *(s32 *) ((u8 *) a0 + (v22 << 2) + 0x2c);
-        if (v23 != 0) {
-            (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v23) + 8))(v23, 1);
+    for (s32 i = 0; i < 0x11; i++) {
+        if (line->mUnk_2c[i]) {
+            line->mUnk_2c[i]->func_v2(1);
         }
     }
-    *(s32 *) ((u8 *) a0 + 0x20) = (u16) (*(s32 *) ((u8 *) a0 + 0x20) + 0x400);
+    line->mUnk_20 = (u16) (line->mUnk_20 + 0x400);
 }
 
 struct Unkov002_020d3f64Z_2 {

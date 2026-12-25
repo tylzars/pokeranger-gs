@@ -1007,6 +1007,7 @@ struct Unkov023_020d5fcc_2 {
     /* 24 */ struct Unkov023_020d5fccB_2 mUnk_24;
     /* 48 */ u8 pad_48[0x4c];
     /* 94 */ s32 mUnk_94;
+    /* 98 */ u16 mUnk_98[2][0xc0][4];
 };
 
 struct Unk0209cb44_8 {
@@ -1014,55 +1015,35 @@ struct Unk0209cb44_8 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-// non-matching: regs, order
+// non-matching: regs, sched
 void func_ov023_020d5fcc(struct Unkov023_020d5fcc_2 *a0) {
-    struct Unkov023_020d5fccB_2 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    u16 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-
-    v1 = &a0->mUnk_24;
-    v2 = 1;
-    do {
-        if (v1->mUnk_10 == 1) {
-            v3 = v1->mUnk_00 + v1->mUnk_08;
-            v1->mUnk_00 = v3;
-            if (v1->mUnk_14 == 1) {
-                v4 = v1->mUnk_1c;
-                if (v4 < v1->mUnk_18) {
-                    v5 = v4 + 0x199;
-                    v1->mUnk_1c = v5;
-                    v6 = v1->mUnk_18;
-                    if (v5 >= v6) {
-                        v1->mUnk_1c = v6;
-                    }
-                }
-                v7 = v1->mUnk_20;
-                v8 = v1->mUnk_1c;
-                v9 = v2 - 2 + 2;
-                v1->mUnk_20 = v7 + v1->mUnk_22;
-                v10 = 0;
-                for (; v10 < 0xc0; v10++) {
-                    v11 = ((struct Unk0209cb44_8 *) &FX_SinCosTable_)[v7 >> 4].mUnk_00;
-                    *(u16 *) ((u8 *) a0 + (v9 << 1) + a0->mUnk_94 * 0x600 + (v10 << 3) + 0x98) =
-                        v3 + (s32) (((s64) v11 * v8 + 0x800) >> 12) >> 0xc;
-                    v7 += v1->mUnk_22;
-                }
+    struct Unkov023_020d5fccB_2 *wave = &a0->mUnk_24;
+    for (s32 i = 1; i < 4; i++, wave++) {
+        if (wave->mUnk_10 != 1) {
+            continue;
+        }
+        wave->mUnk_00 += wave->mUnk_08;
+        s32 x = wave->mUnk_00;
+        if (wave->mUnk_14 != 1) {
+            continue;
+        }
+        if (wave->mUnk_1c < wave->mUnk_18) {
+            wave->mUnk_1c += 0x199;
+            if (wave->mUnk_1c >= wave->mUnk_18) {
+                wave->mUnk_1c = wave->mUnk_18;
             }
         }
-        v1++;
-        v12 = v2 + 1;
-        v2 = v12;
-    } while (v12 < 4);
-    a0->mUnk_94 = a0->mUnk_94 ^ 1;
+        u16 angle = wave->mUnk_20;
+        s32 amplitude = wave->mUnk_1c;
+        wave->mUnk_20 += wave->mUnk_22;
+        s32 column = (i - 2) * 2;
+        for (s32 line = 0; line < 0xc0; line++) {
+            a0->mUnk_98[a0->mUnk_94][line][column] =
+                (x + (s32) (((s64) FX_SinCosTable_[(angle >> 4) * 2] * amplitude + 0x800) >> 12)) >> 12;
+            angle += wave->mUnk_22;
+        }
+    }
+    a0->mUnk_94 ^= 1;
 }
 
 struct Unkov023_020d60ecB_2 {

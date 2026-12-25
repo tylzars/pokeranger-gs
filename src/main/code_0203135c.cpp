@@ -113,12 +113,11 @@ struct Unk02031444X {
     /* 0f8 */ s32 mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ s32 pad_100[3];
-    /* 10c */ struct Unk02031444Y *mUnk_10c;
-    /* 110 */ s32 pad_110[8];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ s32 pad_134[3];
-    /* 140 */ s32 mUnk_140;
-    /* 144 */ s32 pad_144[18];
+    /* 10c */ struct Unk02031444Y *mUnk_10c[4];
+    /* 11c */ s32 mUnk_11c[4];
+    /* 12c */ s32 mUnk_12c[4];
+    /* 13c */ s32 mUnk_13c[4];
+    /* 14c */ s32 pad_14c[16];
     /* 18c */ u8 mUnk_18c[0x5c];
     /* 1e8 */ s32 mUnk_1e8;
     /* 1ec */ s32 mUnk_1ec;
@@ -171,31 +170,38 @@ struct Unk02031444W {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 pad_10[7];
+    /* 2c */ struct Unk02031444Y *mUnk_2c[4];
+    /* 3c */ s32 mUnk_3c[5];
+    /* 50 */ s32 mUnk_50[4];
+    /* 60 */ s32 mUnk_60[4];
 };
 
 s32 func_02031c6c(...);
 
+static inline s32 func_02031444_size(s32 count) {
+    return ((count * 2 + 3) & ~3) + count * 8 + 0x20;
+}
+
+#pragma opt_propagation off
 // non-matching: size
 void func_02031444(struct Unk02031444X *a0, struct Unk02031444W *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 *v2;
-    struct Unk02031444Z *v3;
-
-    v1 = 0;
-    while (v1 < 2) {
-        v2 = &a1->mUnk_00[v1];
-        v3 = &a0->mUnk_00[v1];
-        *(s32 *) ((u8 *) v3 + 0x10c) = *(s32 *) ((u8 *) v2 + 0x2c);
-        v1++;
-        *(s32 *) ((u8 *) v3 + 0x11c) = *(s32 *) ((u8 *) v2 + 0x3c);
-        *(s32 *) ((u8 *) v3 + 0x12c) = *(s32 *) ((u8 *) v2 + 0x50);
-        *(s32 *) ((u8 *) v3 + 0x13c) = *(s32 *) ((u8 *) v2 + 0x60);
+    s32 i __attribute__((aligned(4)));
+    i = 0;
+    while (i < 2) {
+        a0->mUnk_10c[i] = a1->mUnk_2c[i];
+        a0->mUnk_11c[i] = a1->mUnk_3c[i];
+        a0->mUnk_12c[i] = a1->mUnk_50[i];
+        a0->mUnk_13c[i] = a1->mUnk_60[i];
+        i++;
     }
-    func_02029678((struct Unk02029678 *) a0, a1->mUnk_08, a1->mUnk_0c, a0->mUnk_10c->mUnk_0b, a0->mUnk_10c->mUnk_0c, 0);
-    func_02030fe4((struct Unk02030ad0 *) a0->mUnk_10c, (struct Unk02030fe4 *) a0->mUnk_18c);
+    func_02029678((struct Unk02029678 *) a0, a1->mUnk_08, a1->mUnk_0c, a0->mUnk_10c[0]->mUnk_0b,
+                  a0->mUnk_10c[0]->mUnk_0c, 0);
+    func_02030fe4((struct Unk02030ad0 *) a0->mUnk_10c[0], (struct Unk02030fe4 *) a0->mUnk_18c);
     func_02031054((struct Unk02030fe4 *) a0->mUnk_18c, 0x100);
     func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) a1->mUnk_00[0], a1->mUnk_04);
     a0->mUnk_58 = 4;
+    u16 count = 0x10;
     a0->mUnk_a8 = a0->mUnk_a0;
     a0->mUnk_ac = a0->mUnk_a4;
     a0->mUnk_b0 = 0;
@@ -204,12 +210,11 @@ void func_02031444(struct Unk02031444X *a0, struct Unk02031444W *a1) {
     a0->mUnk_b8 = 0;
     a0->mUnk_c0 = 0x1e;
     a0->mUnk_c4 = 0;
-    a0->mUnk_c8 = 0;
-    a0->mUnk_c8 |= 0x7fff;
+    a0->mUnk_c8 = 0x7fff;
     ((CEnvEffectBase *) a0)->func_02029298((struct Unk02029298B *) &a0->mUnk_a8);
     a0->mUnk_cc = 0;
     a0->mUnk_ce = 2;
-    a0->mUnk_d0 = 0xc0;
+    a0->mUnk_d0 = func_02031444_size(count);
     a0->mUnk_d6 = 0;
     a0->mUnk_d4 = 0;
     a0->mUnk_e0 = 0;
@@ -231,21 +236,20 @@ void func_02031444(struct Unk02031444X *a0, struct Unk02031444W *a1) {
     a0->mUnk_1e8 = 0;
     a0->mUnk_1ec = 0;
     a0->mUnk_200 = 0x1f;
-    a0->mUnk_208 = 0;
-    a0->mUnk_208 |= 0x7fff;
+    a0->mUnk_208 = 0x7fff;
     a0->mUnk_bc = 0x20;
     a0->mUnk_20c = 0;
     a0->mUnk_20e = 2;
-    a0->mUnk_210 = 0xc0;
+    a0->mUnk_210 = func_02031444_size(count);
     a0->mUnk_216 = 0;
     a0->mUnk_214 = 0;
     a0->mUnk_220 = 0;
     a0->mUnk_224 = 0;
-    a0->mUnk_218 = 0;
-    a0->mUnk_218 |= 0x100;
-    a0->mUnk_21c = 0x10;
+    a0->mUnk_218 = 0x100;
+    u16 edge = count;
+    a0->mUnk_21c = edge;
     a0->mUnk_21a = 0xc0;
-    a0->mUnk_21e = 0x10;
+    a0->mUnk_21e = edge;
     func_020293ec((struct Unk02029290 *) a0, (struct Unk020293ecB *) &a0->mUnk_20c, 1);
     a0->mUnk_228 = a0->mUnk_a8;
     a0->mUnk_22c = a0->mUnk_ac;
@@ -255,24 +259,21 @@ void func_02031444(struct Unk02031444X *a0, struct Unk02031444W *a1) {
     a0->mUnk_23c = a0->mUnk_bc;
     a0->mUnk_240 = a0->mUnk_c0;
     a0->mUnk_244 = a0->mUnk_c4;
-    a0->mUnk_228 = a0->mUnk_130;
+    a0->mUnk_228 = a0->mUnk_12c[1];
     a0->mUnk_248 = a0->mUnk_c8;
-    a0->mUnk_22c = a0->mUnk_140;
+    a0->mUnk_22c = a0->mUnk_13c[1];
     a0->mUnk_23c = 0x1f;
-    a0->mUnk_248 = 0;
-    a0->mUnk_248 |= 0x7fff;
+    a0->mUnk_248 = 0x7fff;
     a0->mUnk_20c = 0;
     a0->mUnk_24e = 2;
-    a0->mUnk_250 = 0xc0;
+    a0->mUnk_250 = func_02031444_size(count);
     a0->mUnk_256 = 0;
     a0->mUnk_254 = 0;
     a0->mUnk_260 = 0;
-    a0->mUnk_258 = 0;
-    a0->mUnk_258 |= 0x100;
+    a0->mUnk_258 = 0x100;
     a0->mUnk_264 = 0;
     a0->mUnk_25a = 0x40;
-    a0->mUnk_25c = 0;
-    a0->mUnk_25c |= 0x100;
+    a0->mUnk_25c = 0x100;
     a0->mUnk_25e = 0x40;
     func_020293ec((struct Unk02029290 *) a0, (struct Unk020293ecB *) a0->mUnk_24c, 2);
     ((CEnvEffectAvalanche *) a0)->func_02031c6c();
@@ -280,6 +281,7 @@ void func_02031444(struct Unk02031444X *a0, struct Unk02031444W *a1) {
     a0->mUnk_fc = 0;
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
 }
+#pragma opt_propagation reset
 
 void CEnvEffectAvalanche::func_v9() {
     void *v1;

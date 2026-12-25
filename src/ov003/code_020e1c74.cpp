@@ -247,48 +247,33 @@ struct Unkov003_020e21c8E {
     /* 08 */ u8 pad_08[0x8];
 };
 
-struct Unkov003_020e21c8G {
-    /* 000 */ u8 pad_00[0x160];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ u8 pad_168[0x70];
+struct Unkov003_020e21c8Actor : public CActor {
+    /* 1d4 */ u8 pad_1d4[0x4];
 };
 
 struct Unkov003_020e21c8F {
     /* 000 */ u8 pad_00[0x240];
-    /* 240 */ struct Unkov003_020e21c8G mUnk_240[0x14];
+    /* 240 */ struct Unkov003_020e21c8Actor mUnk_240[0x14];
 };
 
-// non-matching: size, frame
 void CCapturePlayer::func_ov003_020e21c8(struct Unk020031ac *a1, CCaptureCircle *a2, s32 a3, u16 a4, s32 a5, u8 a6) {
-    struct Unk020031ac b0;
-    struct Unk020031ac *v1;
-    struct Unkov003_020e21c8E *v2;
-    struct Unkov003_020e21c8E *v3;
-    CActor *v4;
-    u32 v5;
-    s32 v6;
-    u16 v7;
-    s32 v8;
-
     mUnk_23e = a6;
-    v2 = (struct Unkov003_020e21c8E *) a2->mUnk_10;
-    v5 = a2->mUnk_18;
-    v6 = a4 << 0xc;
-    v4 = (CActor *) &mUnk_240;
+    struct Unkov003_020e21c8E *points = (struct Unkov003_020e21c8E *) a2->mUnk_10;
+    u32 count = a2->mUnk_18;
+    s32 scale = a4 << 0xc;
+    struct Unkov003_020e21c8Actor *actors = ((struct Unkov003_020e21c8F *) this)->mUnk_240;
     for (s32 i = 0; i < 0x14; i++) {
-        v3 = &v2[(u32) (i * v5) / 0x14];
-        ((struct Unkov003_020e21c8F *) this)->mUnk_240[i].mUnk_160 = v6;
-        ((struct Unkov003_020e21c8F *) this)->mUnk_240[i].mUnk_164 = v6;
-        v4->func_v9(v3->mUnk_00, v3->mUnk_04);
-        b0 = *a1;
-        v1 = v4->func_v11();
-        b0.mUnk_00 -= v1->mUnk_00;
-        b0.mUnk_04 -= v1->mUnk_04;
-        v7 = ((s32(*)(...)) FX_Atan2Idx)(b0.mUnk_04, b0.mUnk_00);
-        v8 = func_02003108(b0.mUnk_00, b0.mUnk_04);
-        v4->mUnk_b0.func_02013a88(v7, v8 / 0xf);
-        v4 = (CActor *) ((u8 *) v4 + 0x1d8);
+        struct Unkov003_020e21c8E *point = &points[i * count / 0x14];
+        ((struct Unkov003_020e21c8F *) this)->mUnk_240[i].mUnk_148.mUnk_18 = scale;
+        ((struct Unkov003_020e21c8F *) this)->mUnk_240[i].mUnk_148.mUnk_1c = scale;
+        actors[i].func_v9(point->mUnk_00, point->mUnk_04);
+        Unk020031ac diff = *a1;
+        Unk020031ac *pos = actors[i].func_v11();
+        diff.mUnk_00 -= pos->mUnk_00;
+        diff.mUnk_04 -= pos->mUnk_04;
+        u16 angle = FX_Atan2Idx(diff.mUnk_04, diff.mUnk_00);
+        s32 length = func_02003108(diff.mUnk_00, diff.mUnk_04) / 0xf;
+        actors[i].mUnk_b0.func_02013a88(angle, length);
     }
     mUnk_23f = 0xf;
 }

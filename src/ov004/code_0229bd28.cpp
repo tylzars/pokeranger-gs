@@ -10,7 +10,6 @@
 #include "wifi_settings_nvram_backup.h"
 #include "ov004/code_02298698.h"
 
-
 char data_ov004_022f29fc[0x24];
 
 u8 data_ov004_022f29e0[0x1c];
@@ -177,58 +176,33 @@ s32 func_ov004_0229c04c(s32 a0) {
     return v1 / 3 << 2;
 }
 
-// non-matching: regs, order
+// non-matching: frame, regs, order
 s32 func_ov004_0229c068(struct Unkov004_022f29a8 *a0, void *a1, s32 a2) {
-    s32 v1;
-    s8 *v2;
     s32 v4;
     s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
     u8 b0[3];
+    s8 *v2 = (s8 *) a1;
 
-    v2 = (s8 *) a1;
     v4 = 0;
-    v1 = a2;
-    if (v1 > 3) {
-        a2 = 3;
-    }
-    for (v5 = func_ov004_0229bfa0(b0, v2, a2); v5 > 0; v5 = func_ov004_0229bfa0(b0, v2, v1 > 3 ? 3 : v1)) {
-        if (v1 < 3) {
+    for (v5 = func_ov004_0229bfa0(b0, v2, a2 > 3 ? 3 : a2); v5 > 0; v5 = func_ov004_0229bfa0(b0, v2, a2 > 3 ? 3 : a2)) {
+        if (a2 < 3) {
             b0[2] = 0;
         }
-        if (v1 < 2) {
+        if (a2 < 2) {
             b0[1] = 0;
         }
-        v7 = b0[2];
-        v8 = b0[0];
-        v9 = b0[1];
-        v10 = data_ov004_022affcc[((v9 >> 4) | (v8 << 4)) & 0x3f];
-        a0->mUnk_00 = data_ov004_022affcc[(v8 >> 2) & 0xff];
-        v11 = ((v7 >> 6) | (v9 << 2)) & 0x3f;
-        a0->mUnk_01 = v10;
-        v12 = v7 & 0x3f;
+        s32 c2 = b0[2], c0 = b0[0], c1 = b0[1];
+        s32 i3 = ((c2 >> 6) | (c1 << 2)) & 0x3f;
+        s32 i4 = c2 & 0x3f;
+        a0->mUnk_00 = data_ov004_022affcc[(c0 >> 2) & 0xff];
+        a0->mUnk_01 = data_ov004_022affcc[((c1 >> 4) | (c0 << 4)) & 0x3f];
         v2 += v5;
-        if (v5 > 1) {
-            v10 = data_ov004_022affcc[v11];
-        } else {
-            v10 = 0x2a;
-        }
-        if (v5 > 2) {
-            v12 = data_ov004_022affcc[v12];
-        } else {
-            v12 = 0x2a;
-        }
-        a0->mUnk_02 = v10;
+        a0->mUnk_02 = v5 > 1 ? data_ov004_022affcc[i3] : 0x2a;
+        a0->mUnk_03 = v5 > 2 ? data_ov004_022affcc[i4] : 0x2a;
         v4 += 4;
-        a0->mUnk_03 = v12;
         a0++;
-        v1 -= v5;
-        if (v1 == 0) {
+        a2 -= v5;
+        if (a2 == 0) {
             break;
         }
     }

@@ -311,176 +311,112 @@ struct Unkov004_0229d38cX {
 
 u8 data_ov004_022b2fe0[] = "Content-Length";
 
-// non-matching: size, frame
 s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
-    struct Unkov004_0229d38cY *v1;
-    s32 v2;
-    struct Unkov004_0229d38cX *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct Unkov004_0229d38cZ *v11;
-    s32 v12;
-    s8 *v13;
-    s32 v14;
-    u32 v15;
-    s32 v16;
-    u32 v17;
-    u32 v18;
-    u32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    struct Unkov004_0229d38cX *sp10;
-    s8 *sp14;
+    s32 ok = 0;
+    s8 *text;
+    struct Unkov004_0229d38cX *header;
 
-    v1 = a1;
-    v2 = 0;
-    func_ov004_0229d780((struct Unkov004_0229c5e8Z *) v1->mUnk_10, a1->mUnk_14 * 0xb0);
-    if (func_ov004_02299f58((struct Unkov004_0229946c *) a0, (char *) data_ov004_022b2fe0, (char **) &sp10) > 0) {
-        v3 = sp10;
-        if (v3->mUnk_00 == 0x30) {
-            if (v3->mUnk_01 == 0) {
-                return 1;
-            }
+    func_ov004_0229d780((struct Unkov004_0229c5e8Z *) a1->mUnk_10, a1->mUnk_14 * 0xb0);
+    if (func_ov004_02299f58((struct Unkov004_0229946c *) a0, (char *) data_ov004_022b2fe0, (char **) &header) > 0) {
+        if (header->mUnk_00 == 0x30 && header->mUnk_01 == 0) {
+            return 1;
         }
     }
-    v4 = func_ov004_0229a05c((struct Unkov004_0229946c *) a0, (char **) &sp14);
-    if (v4 > 0) {
-        v5 = 0;
-        v6 = v5;
-        if (v1->mUnk_14 > 0) {
-            v7 = v5;
-        l41:;
-            while (v5 < v4) {
-                v8 = 0;
-                v9 = v5;
-                v10 = v8;
-                v2 = v8;
-                v11 = (struct Unkov004_0229d38cZ *) ((u8 *) v1->mUnk_10 + v7);
-                if (v5 < v4) {
-                    v12 = v8;
-                    while (TRUE) {
-                        v13 = sp14;
-                        v14 = v13[v5];
-                        if (v14 == 0xd) {
-                            v10 = 1;
-                        } else {
-                            if (v10 != 0) {
-                                if (v14 == 0xa) {
-                                    if (v8 == 5) {
-                                        v22 = v5 - 1 - v9;
-                                        if (v22 <= 8 && (v23 = func_ov004_0229d7ac(&v13[v9], v22)) >= 0) {
-                                            v11->mUnk_ac = v23;
-                                            goto l79;
-                                        }
-                                        break;
-                                    }
-                                l79:;
-                                    v5++;
-                                    if (v8 >= 5) {
-                                        v24 = 1;
-                                        v2 = v24;
-                                        goto l154;
-                                    }
-                                    v24 = 0;
-                                    v2 = v24;
-                                l154:;
-                                    v25 = v6 + 1;
-                                    v6 = v25;
-                                    v26 = v1->mUnk_14;
-                                    v7 += 0xb0;
-                                    if (v25 < v26) {
-                                        goto l41;
-                                    }
-                                    break;
-                                }
-                            } else if (v14 == 9) {
-                                switch (v8) {
-                                    case 0:
-                                        v15 = v5 - v9;
-                                        if (v15 <= 0x20) {
-                                            func_ov004_0229d794((u8 *) v11, (u8 *) &v13[v9], v15);
-                                        } else {
-                                            return v2;
-                                        }
-                                        break;
-                                    case 1:
-                                        v16 = v5 - v9;
-                                        if (((u32(*)(...)) func_ov004_0229c040)(v16) <= 0x66) {
-                                            func_ov004_0229c160(v11->mUnk_22, &sp14[v9], v16);
-                                            v11->mUnk_86 = v12;
-                                        } else {
-                                            return v2;
-                                        }
-                                        break;
-                                    case 2:
-                                        v17 = v5 - v9;
-                                        if (v17 <= 0xa) {
-                                            func_ov004_0229d794((u8 *) v11->mUnk_88, (u8 *) &v13[v9], v17);
-                                        } else {
-                                            return v2;
-                                        }
-                                        break;
-                                    case 3:
-                                        v18 = v5 - v9;
-                                        if (v18 <= 0xa) {
-                                            func_ov004_0229d794((u8 *) v11->mUnk_93, (u8 *) &v13[v9], v18);
-                                        } else {
-                                            return v2;
-                                        }
-                                        break;
-                                    case 4:
-                                        v19 = v5 - v9;
-                                        if (v19 <= 0xa) {
-                                            func_ov004_0229d794((u8 *) v11->mUnk_9e, (u8 *) &v13[v9], v19);
-                                        } else {
-                                            return v2;
-                                        }
-                                        break;
-                                    case 5:
-                                        v20 = v5 - v9;
-                                        if (v20 <= 8 && (v21 = func_ov004_0229d7ac(&v13[v9], v20)) >= 0) {
-                                            v11->mUnk_ac = v21;
-                                        } else {
-                                            return v2;
-                                        }
-                                        break;
-                                }
-                                v8++;
-                                v9 = v5 + 1;
-                            }
-                            v10 = 0;
-                        }
-                        v5++;
-                        if (v5 < v4) {
-                            continue;
-                        }
-                        goto l154;
-                    }
-                    return v2;
-                }
-                v25 = v6 + 1;
-                v6 = v25;
-                v26 = v1->mUnk_14;
-                v7 += 0xb0;
-                if (v25 < v26) {
+    s32 len = func_ov004_0229a05c((struct Unkov004_0229946c *) a0, (char **) &text);
+    if (len > 0) {
+        s32 pos = 0;
+        for (s32 i = 0; i < a1->mUnk_14; i++) {
+            if (pos >= len) {
+                ok = 1;
+                break;
+            }
+            s32 field = 0;
+            s32 start = pos;
+            struct Unkov004_0229d38cZ *record = &((struct Unkov004_0229d38cZ *) a1->mUnk_10)[i];
+            s32 cr = 0;
+            ok = 0;
+            for (; pos < len; pos++) {
+                s8 c = text[pos];
+                if (c == 0xd) {
+                    cr = 1;
                     continue;
                 }
-                return v2;
+                if (cr) {
+                    if (c == 0xa) {
+                        if (field == 5) {
+                            s32 size = pos - 1 - start;
+                            s32 value;
+                            if (size > 8 || (value = func_ov004_0229d7ac(&text[start], size)) < 0) {
+                                goto done;
+                            }
+                            record->mUnk_ac = value;
+                        }
+                        pos++;
+                        ok = field >= 5;
+                        break;
+                    }
+                } else if (c == 9) {
+                    switch (field) {
+                        case 0: {
+                            u32 size = pos - start;
+                            if (size > 0x20) {
+                                goto done;
+                            }
+                            func_ov004_0229d794((u8 *) record, (u8 *) &text[start], size);
+                            break;
+                        }
+                        case 1: {
+                            s32 size = pos - start;
+                            if ((u32) func_ov004_0229c040(size) > 0x66) {
+                                goto done;
+                            }
+                            func_ov004_0229c160(record->mUnk_22, &text[start], size);
+                            record->mUnk_86 = 0;
+                            break;
+                        }
+                        case 2: {
+                            u32 size = pos - start;
+                            if (size > 0xa) {
+                                goto done;
+                            }
+                            func_ov004_0229d794((u8 *) record->mUnk_88, (u8 *) &text[start], size);
+                            break;
+                        }
+                        case 3: {
+                            u32 size = pos - start;
+                            if (size > 0xa) {
+                                goto done;
+                            }
+                            func_ov004_0229d794((u8 *) record->mUnk_93, (u8 *) &text[start], size);
+                            break;
+                        }
+                        case 4: {
+                            u32 size = pos - start;
+                            if (size > 0xa) {
+                                goto done;
+                            }
+                            func_ov004_0229d794((u8 *) record->mUnk_9e, (u8 *) &text[start], size);
+                            break;
+                        }
+                        case 5: {
+                            s32 size = pos - start;
+                            s32 value;
+                            if (size > 8 || (value = func_ov004_0229d7ac(&text[start], size)) < 0) {
+                                goto done;
+                            }
+                            record->mUnk_ac = value;
+                            break;
+                        }
+                    }
+                    field++;
+                    start = pos + 1;
+                }
+                cr = 0;
             }
-            v2 = 1;
         }
     }
-    return v2;
+done:
+    return ok;
 }
 
 s32 func_ov004_0229d610(void) {

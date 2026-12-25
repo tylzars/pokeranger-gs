@@ -1559,34 +1559,21 @@ struct Unk0209cb44_4 {
 #include "ov003/code_020ef41c.h"
 
 struct Unkov003_0211e228 *data_ov003_0211e228;
-struct V9_ {
-    s32 x, y;
-};
-static inline void Set9_(struct V9_ *d, s32 x, s32 y) {
-    d->x = x;
-    d->y = y;
-}
 static inline s32 Mul12_(s32 a) {
     return (s32) ((((s64) a << 12) + 0x800) >> 12);
 }
-// non-matching: frame, regs, order
+// non-matching: regs, order
 void func_ov003_02116ad0(s32 a0, s32 a1) {
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
     s32 v7;
-    s32 v8;
-    s32 v9;
     s32 v13;
     s32 v14;
     s32 v15;
     s32 v16;
     s32 v17;
     s32 v18;
-    u8 sp18[8];
-    u8 sp10[8];
     s32 v1 __attribute__((aligned(4))) = *(s32 *) ((u8 *) a0 + 0x4000);
     if ((v1 & 4) != 0) {
         v2 = *(s32 *) ((u8 *) a0 + 0x1c);
@@ -1603,11 +1590,12 @@ void func_ov003_02116ad0(s32 a0, s32 a1) {
         }
         if (*(s32 *) ((u8 *) a0 + 0x3ffc) == 0) {
             v4 = func_02023648((UnkStruct_020287f4 *) ((struct Unk020b6468_4 *) &data_020b6468), 0xf2);
-            v5 = (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) a0) + 0x2c))(a0);
-            v6 = *(s32 *) ((u8 *) v5 + 4);
-            *(s32 *) ((u8 *) sp18) = *(s32 *) ((u8 *) v5) - 0x100000;
-            *(s32 *) ((u8 *) sp18 + 4) = v6 + 0x18000;
-            func_02025dfc((struct Unk020b6468_2 *) ((struct Unk020b6468_4 *) &data_020b6468), 0xf2, v4, (void *) sp18);
+            Unk020031ac *pos = ((CCaptureActor *) a0)->func_v11();
+            const s32 px = pos->mUnk_00, py = pos->mUnk_04;
+            Unk020031ac from;
+            from.mUnk_00 = px - 0x100000;
+            from.mUnk_04 = py + 0x18000;
+            func_02025dfc((struct Unk020b6468_2 *) ((struct Unk020b6468_4 *) &data_020b6468), 0xf2, v4, (void *) &from);
             func_02025e2c((UnkStruct_020287f4 *) ((struct Unk020b6468_4 *) &data_020b6468), 0xf2, v4, 0x800);
         }
         v7 = *(s32 *) ((u8 *) a0 + 0x3ffc) + 1;
@@ -1615,11 +1603,13 @@ void func_ov003_02116ad0(s32 a0, s32 a1) {
         if (v7 == 0xf) {
             ((UnkStruct_020b617c *) ((struct Unk020b617c_17 *) &data_020b617c))->func_0202208c(0x167);
         } else if (v7 == 0x1e) {
-            v8 = (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) a0) + 0x2c))(a0);
-            v9 = *(s32 *) ((u8 *) v8 + 4);
-            *(s32 *) ((u8 *) sp10) = *(s32 *) ((u8 *) v8) - 0x100000;
-            *(s32 *) ((u8 *) sp10 + 4) = v9;
-            (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) a0) + 0x28))(a0, sp10);
+            Unk020031ac *pos = ((CCaptureActor *) a0)->func_v11();
+            s32 py = pos->mUnk_04;
+            s32 px = pos->mUnk_00;
+            Unk020031ac to;
+            to.mUnk_00 = px - 0x100000;
+            to.mUnk_04 = py;
+            ((CCaptureActor *) a0)->func_v10(&to);
             func_02013d90((struct Unk02013d90_24 *) (a0 + 0xf0), 0x8000, 0x1e, 0);
         } else if (v7 >= 0x3c) {
             *(s32 *) ((u8 *) a0 + 0x3ffc) = 0;
@@ -1636,9 +1626,9 @@ void func_ov003_02116ad0(s32 a0, s32 a1) {
     if (*(u8 *) ((u8 *) a0 + 0x21a) != 0) {
         return;
     }
-    s32 v10 = (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) a0) + 0x2c))(a0);
-    s32 v11 = *(s32 *) ((u8 *) v10);
-    s32 v12 = *(s32 *) ((u8 *) v10 + 4);
+    Unk020031ac *pos = ((CCaptureActor *) a0)->func_v11();
+    s32 v11 = pos->mUnk_00;
+    s32 v12 = pos->mUnk_04;
     u8 sp8[8];
     *(s32 *) ((u8 *) sp8) = v11;
     *(s32 *) ((u8 *) sp8 + 4) = v12;
@@ -1656,14 +1646,14 @@ void func_ov003_02116ad0(s32 a0, s32 a1) {
         *(s32 *) ((u8 *) sp8) += (s32) (((s64) v14 * 0x1000 + 0x800) >> 12);
         *(s32 *) ((u8 *) sp8 + 4) = v16;
     }
-    if ((*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) a0) + 0x38))(a0) == 0) {
+    if (((CCaptureActor *) a0)->func_v14() == 0) {
         v17 = *(s32 *) ((u8 *) sp8 + 4);
         v18 = *(s32 *) ((u8 *) sp8);
         *(s32 *) ((u8 *) a0 + 0xb0) = 1;
         *(s32 *) ((u8 *) a0 + 0xc4) = v18;
         *(s32 *) ((u8 *) a0 + 0xc8) = v17;
     } else {
-        (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) a0) + 0x28))(a0, sp8);
+        ((CCaptureActor *) a0)->func_v10((Unk020031ac *) sp8);
     }
     func_02010a04((CSkyCapturePokemon *) a0, 0, 0);
 }

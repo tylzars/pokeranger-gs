@@ -177,26 +177,24 @@ struct Unkov002_02117438_2 {
     /* 53 */ u8 mUnk_53;
 };
 
-// non-matching: size, frame
 void func_ov003_020d6b74(CCaptureUpperNormalScreen *a0) {
-    s32 v2;
     s32 v3;
 
     if (a0->mUnk_24a8 != 3) {
         return;
     }
     void *v4 = &data_020aa770;
+    s32 v2;
     struct Unkov003_0211ad9c_m *v1 = ((struct Unkov003_0211ad9c_m *) &data_ov003_0211ad9c);
     v2 = 0;
     for (; v2 < 4; v2++) {
         func_02016878((struct Unk02016750 *) &a0->mUnk_08, 1, v1->mUnk_18, 0);
         v3 = a0->mUnk_24c0[v2];
         if (v3 != 0xffff) {
-            ((s32(*)(...)) func_02016750)(
-                a0->mUnk_08, 1, v1->mUnk_18,
-                (s32) func_0200918c((void *) v4, (struct Unk02026704Y *) 0x100010c,
-                                    ((struct Unkov002_02117438_2 *) func_0205f25c(&data_020bd37c, v3))->mUnk_2e),
-                0x20, 1, 1, 1, 1);
+            func_02016750((struct Unk02016750 *) &a0->mUnk_08, 1, v1->mUnk_18,
+                          func_0200918c((void *) v4, (struct Unk02026704Y *) 0x100010c,
+                                        ((struct Unkov002_02117438_2 *) func_0205f25c(&data_020bd37c, v3))->mUnk_2e),
+                          0x20, 1, 1, 1, 1);
         }
         v1++;
     }

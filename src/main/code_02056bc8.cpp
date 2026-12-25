@@ -693,13 +693,13 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             func_02054cbc((struct Unk02054cbcV *) v2, (u16) a0->mUnk_08);
             break;
         case 3:
-            func_02054e98((struct Unk02054e98U *) v2, a0->mUnk_08);
+            func_02054e98((CPokemonSkill *) v2, a0->mUnk_08);
             break;
         case 4:
             func_02054fc4((struct Unk02054fc4Z *) v2, a0->mUnk_08);
             break;
         case 0x14:
-            func_02054fe4((struct Unk02054fe4T *) v2, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
+            func_02054fe4((CPokemonSkill *) v2, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
             break;
         case 5:
             b28.mUnk_00 = a0->mUnk_08;
@@ -713,7 +713,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             (void) func_02055370((struct Unk02055370 *) v2, a0->mUnk_08);
             break;
         case 0x28:
-            (void) func_020555d0((struct Unk020555d0 *) v2, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
+            (void) func_020555d0((CPokemonSkill *) v2, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
             break;
         case 0x29:
             (void) func_02055830((struct Unk02055830 *) v2, a0->mUnk_08, a0->mUnk_0c, (u16) a0->mUnk_10, a0->mUnk_14,
@@ -738,7 +738,7 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
                                           a0->mUnk_14, (u16) a0->mUnk_18, (u16) a0->mUnk_1c);
             break;
         case 0x27:
-            func_02055bec(v2, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
+            func_02055bec((CPokemonSkill *) v2, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
             break;
         case 0x21:
             v3 = a0->mUnk_08;

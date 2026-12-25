@@ -32,6 +32,7 @@ public:
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ u8 pad_1dc[0xa];
     /* 1e6 */ u16 mUnk_1e6;
+    /* 1e8 */ u8 pad_1e8[0x4];
 };
 
 struct Unkov003_0210bec8 {

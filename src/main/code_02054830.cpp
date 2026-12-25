@@ -6,6 +6,8 @@
 #include "main/code_02055f40.h"
 #include "fixed_arctangent.h"
 #include "unk_virtuals.h"
+#include "main/code_02052d68.h"
+#include "main/code_02053858.h"
 
 extern const u16 data_0209c49c[9][4];
 const u16 data_0209c49c[9][4] = {{3, 0x201, 3, 0x201},
@@ -272,109 +274,72 @@ void func_02054d8c(struct Unk02054900_m *a0, s32 a1) {
     func_02054710((struct Unk02054710 *) a0, (void *) ((u8 *) v2 + v1), (void *) &sp10);
 }
 
-// non-matching: frame, regs, order
-void func_02054e98(struct Unk02054e98U *a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    void *v3;
-    s32 v4;
-    s32 v5;
-    struct Unk02054e98Z **v6;
-    struct Unk02054e98W *v7;
-    struct Unk02054e98Y **v8;
-    struct Unk02054e98T b8;
-    struct Unk02054e98S b0;
+struct Unk02054830Angles {
+    u16 mUnk_00[4];
+};
 
-    v1 = a0->mUnk_188->mUnk_124;
-    v2 = a0->mUnk_190 * 0x274;
-    b8.mUnk_00[0] = (*(struct Unk02054e98_108 *) &data_0209c49c).mUnk_18;
-    b8.mUnk_02 = (*(struct Unk02054e98_108 *) &data_0209c49c).mUnk_1a;
-    b8.mUnk_04 = (*(struct Unk02054e98_108 *) &data_0209c49c).mUnk_1c;
-    b8.mUnk_06 = (*(struct Unk02054e98_108 *) &data_0209c49c).mUnk_1e;
-    v3 = a0->mUnk_198;
-    v4 = b8.mUnk_00[v1 >> 0xe] + (u16) ((a1 << 0x10) / 0x168);
-    func_02010968((u8 *) v3 + v2, v1);
-    v5 = a0->mUnk_180->mUnk_00;
-    a0->mUnk_42 = 1;
-    a0->mUnk_24 = v5;
-    a0->mUnk_28 = v4;
-    a0->mUnk_40 = 0;
-    func_02055f40((struct Unk02055f40 *) a0, (struct Unk02054710C *) (&b0));
-    v6 = (struct Unk02054e98Z **) ((u8 *) v3 + v2);
-    ((UnkVirtuals *) v6)->func_v9(b0.mUnk_00, b0.mUnk_04);
-    func_02054830(a0, (u8 *) v3 + v2);
-    v7 = a0->mUnk_180;
-    v8 = (struct Unk02054e98Y **) ((u8 *) v3 + v2);
-    ((UnkVirtuals *) v8)->func_v22(v7->mUnk_10, v7->mUnk_12, v7->mUnk_14);
-    ((UnkVirtuals *) a0)->func_v13((u8 *) v3 + v2);
-    func_02054710((struct Unk02054710 *) a0, (void *) ((u8 *) v3 + v2), (void *) &b0);
+#pragma opt_propagation off
+static inline void func_02054e98_move(CPokemonSkill *o, s32 a, u16 b) {
+    o->mUnk_42 = 1;
+    o->mUnk_24 = a;
+    o->mUnk_28h = b;
+    o->mUnk_40 = 0;
 }
+void func_02054e98(CPokemonSkill *a0, s32 a1) {
+    struct Unk02054830Angles angles = *(struct Unk02054830Angles *) ((u8 *) &data_0209c49c + 0x18);
+    Unk020031ac pos;
+    UnkStruct_02053858 *actor = &a0->mUnk_198[a0->mUnk_190];
+    s32 dir = a0->mUnk_188->mUnk_124;
+    s32 base = angles.mUnk_00[dir >> 0xe];
+    u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
+    func_02010968(actor, dir);
+    func_02054e98_move(a0, a0->mUnk_180->mUnk_00, angle);
+    func_02055f40((struct Unk02055f40 *) a0, (struct Unk02054710C *) &pos);
+    actor->func_v9(pos.mUnk_00, pos.mUnk_04);
+    func_02054830(a0, actor);
+    struct Unk02053650 *data = a0->mUnk_180;
+    actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
+    a0->func_v13((struct Unk02055da8B *) actor);
+    func_02054710((struct Unk02054710 *) a0, (void *) actor, (void *) &pos);
+}
+#pragma opt_propagation reset
 
 void func_02054fc4(struct Unk02054fc4Z *a0, s32 a1) {
-    func_02054fe4((struct Unk02054fe4T *) a0, a1, *a0->mUnk_180, 0x3c000, 0x1e);
+    func_02054fe4((CPokemonSkill *) a0, a1, *a0->mUnk_180, 0x3c000, 0x1e);
 }
 
-// non-matching: size, frame
-void func_02054fe4(struct Unk02054fe4T *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    struct Unk02054fe4U *v2;
-    struct Unk02054fe4V *v3;
-    struct Unk02054fe4U *v4;
-    s32 v5;
-    s32 v6;
-    u32 v7;
-    s64 v8;
-    u16 v9;
-    struct Unk02054fe4S *v10;
-    s32 v11;
-    struct Unk02054fe4V *v12;
-    struct Unk02054fe4Y *v13;
-    struct Unk02054fe4V *v14;
-    struct Unk02054fe4_108 b8;
-    struct Unk02054fe4S b0;
-
-    v1 = a0->mUnk_190;
-    v2 = a0->mUnk_19c;
-    b8.mUnk_00[0] = (*(struct Unk02054fe4_109 *) &data_0209c49c).mUnk_10;
-    b8.mUnk_02 = (*(struct Unk02054fe4_109 *) &data_0209c49c).mUnk_12;
-    b8.mUnk_04 = (*(struct Unk02054fe4_109 *) &data_0209c49c).mUnk_14;
-    b8.mUnk_06 = (*(struct Unk02054fe4_109 *) &data_0209c49c).mUnk_16;
-    v3 = a0->mUnk_198;
-    if (v2) {
-        v4 = &v2[v1];
-        v4->mUnk_160 = 0;
-        v4->mUnk_164 = 0;
+#pragma opt_propagation off
+void func_02054fe4(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    struct Unk02054830Angles angles = *(struct Unk02054830Angles *) ((u8 *) &data_0209c49c + 0x10);
+    Unk020031ac pos;
+    s32 n = a0->mUnk_190;
+    CActor *shadows = a0->mUnk_19c;
+    UnkStruct_02053858 *actor = &a0->mUnk_198[n];
+    if (shadows) {
+        CActor *shadow = &shadows[n];
+        shadow->mUnk_148.mUnk_18 = 0;
+        shadow->mUnk_148.mUnk_1c = 0;
     }
-    v5 = 0xb60b60b7;
-    v6 = a0->mUnk_188->mUnk_124;
-    v7 = a1 << 0x10;
-    v8 = (s64) v5 * v7;
-    v9 = b8.mUnk_00[v6 >> 0xe] + (u16) ((v7 >> 0x1f) + ((s32) (v8 >> 32) + (a1 << 0x10) >> 8));
-    func_02010968(&v3[v1], v6);
-    v10 = &b0;
-    v11 = a0->mUnk_180->mUnk_18;
-    if (v11 == 3) {
-        v5 = 1;
-    }
-    if (v11 != 3) {
-        v5 = 0;
-    }
-    func_020560d4((struct Unk02054fe4 *) a0, (struct Unk02054710C *) v10);
-    v12 = &v3[v1];
-    ((UnkVirtuals *) v12)->func_v9(b0.mUnk_00, b0.mUnk_04);
+    s32 dir = a0->mUnk_188->mUnk_124;
+    s32 base = angles.mUnk_00[dir >> 0xe];
+    u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
+    func_02010968(actor, dir);
+    s32 done = a0->mUnk_180->mUnk_18 == 3;
+    func_020560d4((struct Unk02054fe4 *) a0, (struct Unk02054710C *) &pos);
+    actor->func_v9(pos.mUnk_00, pos.mUnk_04);
     a0->mUnk_42 = 5;
     a0->mUnk_24 = a2;
-    a0->mUnk_2c = v9;
+    a0->mUnk_2ch[0] = angle;
     a0->mUnk_28 = a3;
-    a0->mUnk_2e = a4;
-    a0->mUnk_40 = v5;
-    func_02054830(a0, &v3[v1]);
-    v13 = a0->mUnk_180;
-    v14 = &v3[v1];
-    ((UnkVirtuals *) v14)->func_v22(v13->mUnk_10, v13->mUnk_12, v13->mUnk_14);
-    ((UnkVirtuals *) a0)->func_v13(&v3[v1]);
-    func_02054710((struct Unk02054710 *) a0, (void *) &v3[v1], (void *) &b0);
+    a0->mUnk_2ch[1] = a4;
+    a0->mUnk_40 = done;
+    func_02054830(a0, actor);
+    struct Unk02053650 *data = a0->mUnk_180;
+    actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
+    a0->func_v13((struct Unk02055da8B *) actor);
+    func_02054710((struct Unk02054710 *) a0, (void *) actor, (void *) &pos);
 }
+#pragma opt_propagation reset
 
 void func_02055154(struct Unk02055154V *a0, struct Unk02055154U *a1) {
     s32 v1;

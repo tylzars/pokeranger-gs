@@ -40,6 +40,19 @@ const struct Unkov030_020d226cU data_ov030_020d5738[12] = {
     {120, 40, 40, 56}, {168, 40, 40, 56}, {24, 96, 40, 56},   {72, 96, 40, 56},  {120, 96, 40, 56}, {168, 96, 40, 56},
 };
 
+static inline s32 Contains020d226c(const struct Unkov030_020d226cU *r, s32 x, s32 y) {
+    if (x >= r->mUnk_00 && x < (s16) (r->mUnk_00 + r->mUnk_04) && y >= r->mUnk_02 &&
+        y < (s16) (r->mUnk_02 + r->mUnk_06)) {
+        return 1;
+    }
+    return 0;
+}
+static inline BOOL Press020d226c(struct Unkov030_020d05e0 *a) {
+    if ((a->mUnk_58 & 8) != 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
 // non-matching: size, frame
 s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
     struct Unk02001d9c *v1;
@@ -87,22 +100,7 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
         v10 = (s16) v1->mUnk_04;
         v11 = -1;
         do {
-            v12 = data_ov030_020d5738[v9].mUnk_00;
-            if (v10 >= v12) {
-                v13 = (struct Unkov030_020d226cU *) &data_ov030_020d5738[v9];
-                if (v10 < (s16) (v12 + v13->mUnk_04)) {
-                    v14 = v13->mUnk_02;
-                    if (v8 >= v14 && v8 < (s16) (v14 + v13->mUnk_06)) {
-                        v15 = 1;
-                    } else {
-                        v15 = 0;
-                    }
-                } else {
-                    v15 = 0;
-                }
-            } else {
-                v15 = 0;
-            }
+            v15 = Contains020d226c(&data_ov030_020d5738[v9], v10, v8);
             if (v15 == 1) {
                 v11 = v9;
                 break;
