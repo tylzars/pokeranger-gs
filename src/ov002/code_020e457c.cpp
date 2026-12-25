@@ -57,7 +57,7 @@ void UnkStruct_020e4298::func_ov002_020e457c(UnkStruct_020d3fe4 *a, s32 b) {
             }
             p->func_0201cec8();
             mUnk_04 = 21;
-            func_02011558(&mUnk_58->mUnk_148);
+            mUnk_58->mUnk_148.func_02011558();
             break;
         case 1:
             if (p->func_0201ceac() != 0) {
@@ -72,7 +72,7 @@ void UnkStruct_020e4298::func_ov002_020e457c(UnkStruct_020d3fe4 *a, s32 b) {
                 mUnk_04 = 21;
             }
             p->func_0201cec8();
-            func_02011558(&mUnk_58->mUnk_148);
+            mUnk_58->mUnk_148.func_02011558();
             break;
         case 2:
             func_ov002_020e457c_inline(1);

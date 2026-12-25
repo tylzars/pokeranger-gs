@@ -37,7 +37,6 @@ extern char data_ov002_02121480[];
 void func_020028bc(UnkStruct_02002960 *a);
 void func_02002960(UnkStruct_02002960 *a, s32 b, char *c, s32 d, char *e);
 void func_0200e978(struct UnkStruct_0200e724 *a);
-void func_02011558(struct UnkStruct_020103f4C *a);
 void func_02012ae0(struct UnkStruct_02012934 *a);
 void func_020260d0(struct UnkStruct_02026ee0 *a, s32 b, s32 c, s32 d);
 void func_020266dc(struct UnkStruct_02026ee0 *a, s32 b, s32 c);

@@ -27,6 +27,8 @@ struct Unk020659f4 {
 
 class UnkStruct_02065970 {
 public:
+    UnkStruct_02065970() {}
+    ~UnkStruct_02065970();
     void func_02065970();
     struct Unk020659f4 *func_020659f4(s32 a);
     s32 func_02065a80(s32 a);
