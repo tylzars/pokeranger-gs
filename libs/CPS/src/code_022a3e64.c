@@ -15,7 +15,6 @@
 void func_ov004_022a0f64(u32 a0);
 s32 func_ov004_022a03f8();
 
-u8 data_ov004_022b3058[12] = "NintendoDS";
 u8 data_ov004_022f31a8[42];
 u8 data_ov004_022f3328[2456];
 
@@ -231,8 +230,6 @@ struct Unkov004_022a4274 {
     /* 10d */ u8 mUnk_10d[0x4];
 };
 
-extern u8 data_ov004_022b3058[];
-
 u8 *func_ov004_022a4274(struct Unkov004_022a4274 *a0, s32 a1, s32 *a2) {
     u32 v1;
 
@@ -259,7 +256,7 @@ u8 *func_ov004_022a4274(struct Unkov004_022a4274 *a0, s32 a1, s32 *a2) {
     MI_CpuCopy8(CPSMyMac, a0->mUnk_f6, 6);
     a0->mUnk_fc = 0xc;
     a0->mUnk_fd = 10;
-    MI_CpuCopy8(data_ov004_022b3058, a0->mUnk_fe, 10);
+    MI_CpuCopy8((u8 *) "NintendoDS", a0->mUnk_fe, 10);
     a0->mUnk_108 = 0x37;
     a0->mUnk_109 = 3;
     a0->mUnk_10a = 1;

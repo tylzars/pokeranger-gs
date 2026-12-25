@@ -105,9 +105,6 @@ struct Unkov025_020d25f8 {
     /* 258 */ u8 pad_258[0x10];
 };
 
-extern u8 data_ov025_020d2adc[];
-extern s8 data_ov025_020d2ae4[];
-
 void func_ov025_020d1ff0(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d2028(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d205c(struct Unkov025_020d1fc8 *a0);

@@ -65,9 +65,6 @@ struct Unk0209cb44_7 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-char data_020a2a98[20] = "data/mapz/%s.acz";
-char data_020a2aac[12] = "%c%03d_%02d";
-
 static inline u16 StepAngle(struct Unk02013b3c_2 *a0, s32 flags) {
     if (a0->mUnk_10 <= 0) {
         return 0;
@@ -297,7 +294,7 @@ void func_0201406c(struct Unk020141a8Y *a0, char *a1, s32 a2) {
     u8 context[540];
     char path[64];
 
-    OS_SPrintf(path, data_020a2a98, a1);
+    OS_SPrintf(path, "data/mapz/%s.acz", a1);
     FS_InitFile(&file);
     FS_OpenFile(&file, path);
     idx = 0;
@@ -549,7 +546,7 @@ void CLargeBmpMapBase::func_0201461c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
     char b4[32];
 
     v6 = (struct Unk020141a8Y *) this;
-    OS_SPrintf(b4, data_020a2aac, a1 + 0x6d, a2, a3);
+    OS_SPrintf(b4, "%c%03d_%02d", a1 + 0x6d, a2, a3);
     func_0201406c(v6, b4, a6);
     v6->mUnk_1158 = data_020a9800(v6->mUnk_1148, 0, 0);
     v3 = data_020a9808(v6->mUnk_114c, 0, 0);

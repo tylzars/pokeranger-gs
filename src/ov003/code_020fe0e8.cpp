@@ -60,8 +60,6 @@ struct Unkov003_020f79e8_3;
 
 struct Unkov003_020edb9c_3;
 
-u8 data_ov003_0211c6e4[16] = "DMODE : Field!\n";
-
 s32 func_ov003_020fe0e8(s32 *a0) {
     struct Unk02012f04B *v1;
     struct Unkov003_020edb9c_3 *v2;
@@ -710,7 +708,6 @@ struct Unkov003_020fe91c_110 {
     /* 12 */ u8 mUnk_12;
 };
 
-extern u8 data_ov003_0211c6e4[];
 extern struct Unkov003_020fe91c_110 data_ov003_0212281c;
 
 #pragma opt_propagation off
@@ -745,7 +742,7 @@ s32 CCommuCaptureScene::func_v2() {
     data_ov003_0212281c.mUnk_12 = ((Unk020b9414 *) &data_020b9414)[v5].mUnk_02;
     if (func_ov003_020feb84()->func_02043d20(func_ov003_020feb84()->vfunc_74()) == 1) {
         Unk020b797c *state = &data_020b797c;
-        func_020474c0((const char *) data_ov003_0211c6e4);
+        func_020474c0((const char *) "DMODE : Field!\n");
         if (state->mUnk_15c == 1) {
             func_ov003_020feb84();
             v8 = data_020b874c.mUnk_f94 + 1;

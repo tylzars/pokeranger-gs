@@ -19,9 +19,9 @@
 u8 data_020a2ed8[20] = "MessageWindow.cpp";
 
 u8 data_020a2e78[12] = "WindowInit";
-u8 data_020a2e94[16] = "WindowCharInit";
 u8 data_020a2eb4[16] = "LoadYesNoButton";
 u8 data_020a2ec4[20] = "LoadReleaseButton";
+u8 data_020a2e94[16] = "WindowCharInit";
 
 void UnkStruct_020b4da4::func_0201d73c(s32 a1) {
     func_020089f0((struct Unk020089f0 *) &mUnk_98[0], a1);

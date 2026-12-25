@@ -35,9 +35,6 @@
 #include "gx_inlines.h"
 
 u8 data_ov007_020d24fc[16] = "LoadResource";
-u8 data_ov007_020d254c[20] = {0x53, 0x69, 0x67, 0x6e, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e,
-                              0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0};
-
 CSignScene::CSignScene() {
     UnkStruct_020b617c *a = &data_020b617c;
     a->func_02021d7c();
@@ -117,7 +114,7 @@ void CSignScene::func_v9() {
 }
 
 void CSignScene::func_v10() {
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov007_020d254c, 0xde, data_ov007_020d24fc);
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, (u8 *) "SignScene.cpp", 0xde, data_ov007_020d24fc);
     mUnk_10.func_0201fad4(0x230f, 0x2310);
     mUnk_58f4 = 0;
     mUnk_58f8 = -1;

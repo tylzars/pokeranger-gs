@@ -21,22 +21,6 @@
 #include "main/code_02049d54.h"
 #include "main/code_0204ac88.h"
 
-u8 data_020a5854[56] = "WH_StateOutStartScan : MAC=%02x%02x%02x%02x%02x%02x ";
-u8 data_020a588c[24] = "pictochat parent find\n";
-u8 data_020a58a4[24] = "not my parent ggid \n";
-u8 data_020a58bc[16] = "parent find\n";
-u8 data_020a58cc[40] = "WH_StateOutEndScan : startchild failed\n";
-u8 data_020a58f4[48] = "WH_StateOutSetChildWEPKey : startchild failed\n";
-u8 data_020a5924[44] = "WH_StateInStartChild : already connected?\n";
-u8 data_020a5950[20] = "Connect to Parent\n";
-u8 data_020a5964[32] = "WH_StateInStartChildMP failed\n";
-u8 data_020a5984[28] = "Disconnected from Parent\n";
-u8 data_020a59a0[24] = "unknown state %d, %s\n";
-u8 data_020a59b8[40] = "WH_StateInStartChildKeyShare failed\n";
-u8 data_020a59e0[52] = "WH_StateOutStartChildMP : WM_StartDataSharing OK\n";
-u8 data_020a5a14[28] = "channel %d bratio = 0x%x\n";
-u8 data_020a5a30[24] = "decided channel = %d\n";
-
 void func_0204a018(WirelessMessage *a0) {
     s32 v1;
     s32 v2;
@@ -67,14 +51,15 @@ void func_0204a018(WirelessMessage *a0) {
     }
     if (v2 != 4 && v2 == 5) {
         if (data_020ba620.mUnk_1c != 0) {
-            data_020ba620.mUnk_1c(data_020a5854, a0->mMacAddress[0], a0->mMacAddress[1], a0->mMacAddress[2],
-                                  a0->mMacAddress[3], a0->mMacAddress[4], a0->mMacAddress[5]);
+            data_020ba620.mUnk_1c((u8 *) "WH_StateOutStartScan : MAC=%02x%02x%02x%02x%02x%02x ", a0->mMacAddress[0],
+                                  a0->mMacAddress[1], a0->mMacAddress[2], a0->mMacAddress[3], a0->mMacAddress[4],
+                                  a0->mMacAddress[5]);
         }
         DC_InvalidateRange(&data_020ba760, 0xc0);
         if (data_020ba620.mUnk_2c != 0 && IsScanGameInfoMatch((Unk0208ceac *) &data_020ba760) != 0) {
             v3 = data_020ba620.mUnk_1c;
             if (v3 != 0) {
-                v3(data_020a588c);
+                v3((u8 *) "pictochat parent find\n");
             }
             v4 = data_020ba620.mUnk_14;
             if (v4 != 0) {
@@ -88,12 +73,12 @@ void func_0204a018(WirelessMessage *a0) {
             if (v5 == 0 || a0->mGameInfo.mGgid != data_020ba620.mUnk_a8) {
                 v8 = data_020ba620.mUnk_1c;
                 if (v8 != 0) {
-                    v8(data_020a58a4);
+                    v8((u8 *) "not my parent ggid \n");
                 }
             } else {
                 v6 = data_020ba620.mUnk_1c;
                 if (v6 != 0) {
-                    v6(data_020a58bc);
+                    v6((u8 *) "parent find\n");
                 }
                 v7 = data_020ba620.mUnk_14;
                 if (v7 != 0) {
@@ -160,7 +145,7 @@ void func_0204a27c(WirelessMessage *a0) {
     }
     v2 = data_020ba620.mUnk_1c;
     if (v2 != 0) {
-        v2(data_020a58cc);
+        v2((u8 *) "WH_StateOutEndScan : startchild failed\n");
     }
     func_0204978c(9);
 }
@@ -193,7 +178,7 @@ void func_0204a368(WirelessMessage *a0) {
     }
     v2 = data_020ba620.mUnk_1c;
     if (v2 != 0) {
-        v2(data_020a58f4);
+        v2((u8 *) "WH_StateOutSetChildWEPKey : startchild failed\n");
     }
     func_0204978c(9);
 }
@@ -208,7 +193,7 @@ s32 func_0204a3c0(void) {
     if (v1 == 4 || v1 == 6 || v1 == 5) {
         v2 = data_020ba620.mUnk_1c;
         if (v2 != 0) {
-            v2(data_020a5924);
+            v2((u8 *) "WH_StateInStartChild : already connected?\n");
         }
         return 1;
     }
@@ -257,13 +242,13 @@ void func_0204a464(WirelessMessage *a0) {
     if (v3 == 7) {
         v4 = data_020ba620.mUnk_1c;
         if (v4 != 0) {
-            v4(data_020a5950);
+            v4((u8 *) "Connect to Parent\n");
         }
         func_0204978c(4);
         if (func_0204a5ec() == 0) {
             v5 = data_020ba620.mUnk_1c;
             if (v5 != 0) {
-                v5(data_020a5964);
+                v5((u8 *) "WH_StateInStartChildMP failed\n");
             }
             func_0204978c(3);
             return;
@@ -281,7 +266,7 @@ void func_0204a464(WirelessMessage *a0) {
     if (v3 == 9) {
         v6 = data_020ba620.mUnk_1c;
         if (v6 != 0) {
-            v6(data_020a5984);
+            v6((u8 *) "Disconnected from Parent\n");
         }
         func_0204978c(9);
         return;
@@ -290,7 +275,7 @@ void func_0204a464(WirelessMessage *a0) {
         return;
     }
     if (data_020ba620.mUnk_1c != 0) {
-        data_020ba620.mUnk_1c(data_020a59a0, a0->mUnk_08_h[0], func_02049770(v3, v3));
+        data_020ba620.mUnk_1c((u8 *) "unknown state %d, %s\n", a0->mUnk_08_h[0], func_02049770(v3, v3));
     }
     func_0204978c(9);
 }
@@ -336,7 +321,7 @@ void func_0204a658(WirelessMessage *a0) {
                         return;
                     }
                     if (data_020ba620.mUnk_1c != 0) {
-                        data_020ba620.mUnk_1c(data_020a59b8);
+                        data_020ba620.mUnk_1c((u8 *) "WH_StateInStartChildKeyShare failed\n");
                     }
                     func_0204b27c();
                     return;
@@ -349,7 +334,7 @@ void func_0204a658(WirelessMessage *a0) {
                     return;
                 }
                 if (data_020ba620.mUnk_1c != 0) {
-                    data_020ba620.mUnk_1c(data_020a59e0);
+                    data_020ba620.mUnk_1c((u8 *) "WH_StateOutStartChildMP : WM_StartDataSharing OK\n");
                 }
                 func_0204978c(5);
                 return;
@@ -570,7 +555,7 @@ void func_0204ab3c(WirelessMessage *a0) {
     }
     v2 = data_020ba620.mUnk_1c;
     if (v2 != 0) {
-        v2(data_020a5a14, a0->mUnk_08_h[0], a0->mBusyRatio);
+        v2((u8 *) "channel %d bratio = 0x%x\n", a0->mUnk_08_h[0], a0->mBusyRatio);
     }
     v3 = a0->mBusyRatio;
     v4 = a0->mUnk_08_h[0];
@@ -606,7 +591,7 @@ s32 func_0204ac28(void) {
     data_020ba620.mUnk_06 = func_0204ac88(data_020ba620.mUnk_0c);
     v1 = data_020ba620.mUnk_1c;
     if (v1 != 0) {
-        v1(data_020a5a30, data_020ba620.mUnk_06);
+        v1((u8 *) "decided channel = %d\n", data_020ba620.mUnk_06);
     }
     return data_020ba620.mUnk_06;
 }

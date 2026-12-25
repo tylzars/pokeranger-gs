@@ -154,10 +154,6 @@ struct Unkov027_020e34dcZ {
 
 /* pairs of a message and the number that goes with it */
 extern const s32 data_ov027_020ea004[6];
-extern u8 data_ov027_020eabb8[];
-extern u8 data_ov027_020eabc8[];
-extern u8 data_ov027_020eabcc[];
-extern u8 data_ov027_020eabd4[];
 
 s32 func_ov027_020e28a4(Unkov027_020e2664 *a0, s32 a1);
 struct Unkov027_020e2978 *func_ov027_020e2978(struct Unkov027_020e2978 *a0);

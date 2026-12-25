@@ -48,9 +48,6 @@ struct Unkov002_0211bfe4V {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-u8 data_ov002_02125844[28] = "_syscall_debug_message_load";
-u8 data_ov002_02125d1c[32] = "syscallFieldAuthoringEvent.cpp";
-
 s32 func_ov002_0211bfe4(struct Unkov002_0211bfe4Z *a0) {
     s32 v2;
     s32 v3;
@@ -939,18 +936,17 @@ struct Unk020b617c_27 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-extern u8 data_ov002_02125844[];
-extern u8 data_ov002_02125d1c[];
-
 void func_ov002_0211cb88(s32 *a0) {
     s32 v1;
     s32 v2;
 
     v1 = *a0;
     v2 = (data_020aa2d4)->mUnk_08;
-    ((CBinaryFileLoadManage *) ((data_020aa2d4)))->func_02002960(0, data_ov002_02125d1c, 0x10f5, data_ov002_02125844);
+    ((CBinaryFileLoadManage *) ((data_020aa2d4)))
+        ->func_02002960(0, (u8 *) "syscallFieldAuthoringEvent.cpp", 0x10f5, (u8 *) "_syscall_debug_message_load");
     func_0200910c(&data_020aa770, v1);
-    ((CBinaryFileLoadManage *) ((data_020aa2d4)))->func_02002960(v2, data_ov002_02125d1c, 0x10f9, data_ov002_02125844);
+    ((CBinaryFileLoadManage *) ((data_020aa2d4)))
+        ->func_02002960(v2, (u8 *) "syscallFieldAuthoringEvent.cpp", 0x10f9, (u8 *) "_syscall_debug_message_load");
     func_02009200(&data_020aa770, v1);
 }
 

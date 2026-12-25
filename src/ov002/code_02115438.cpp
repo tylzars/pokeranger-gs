@@ -304,7 +304,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(void *a1x, void *a2) {
     v3 = &data_020b4da4;
     v2 = ((CFieldContext *) a1)->func_v11(v5 >> 0x15);
     a1->mUnk_c4 = (s32) ((CFieldContext *) a1)->func_v11(-1);
-    v4 = &data_020b98c8;
+    v4 = &data_020b874c.mUnk_117c;
     a1->mUnk_e4 = 0;
     if (!*v4) {
         if (((CCommuWaitingRoomState *) this)->mUnk_04) {

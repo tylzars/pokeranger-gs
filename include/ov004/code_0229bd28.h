@@ -40,7 +40,6 @@ struct Unkov004_022f2974 {
 };
 
 extern const s8 data_ov004_022affcc[];
-extern u8 data_ov004_022b2f18[];
 extern struct Unkov004_022f2974 data_ov004_022f2974;
 extern s32 (*data_ov004_022f2980)(...);
 extern s32 data_ov004_022f2990;

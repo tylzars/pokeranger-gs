@@ -20,9 +20,9 @@
 
 inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
 
-const u8 data_0209c130[12] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0, 0, 0};
-const u8 data_0209c13c[10] = {3, 0, 0, 0, 0, 1, 0, 2, 0, 4};
+extern const u8 data_0209c130[10];
 const u8 data_0209c146[10] = {3, 0, 0, 0, 0, 1, 0, 4, 0, 0xc};
+const u8 data_0209c13c[10] = {3, 0, 0, 0, 0, 1, 0, 2, 0, 4};
 
 void CEnvEffectVolcano::func_v8(u32 a1) {
     s32 v1;
@@ -306,8 +306,6 @@ void CEnvEffectVolcano::func_v27(s32 a1) {
     mUnk_170 = 1;
 }
 
-extern const u8 data_0209c130[];
-
 void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2) {
     u32 v1;
     u32 v2;
@@ -406,8 +404,6 @@ struct Unk02033dd8_2 {
     /* 18c */ struct Unk02030620 mUnk_18c[1];
 };
 
-extern const u8 data_0209c13c[];
-
 void CEnvEffectRuinThunderFilter::func_v7(struct Unk02033348B *a1) {
     struct Unk02033dd8_2 *a0 = (struct Unk02033dd8_2 *) this;
     Unk02033348B *b1 = (Unk02033348B *) a1;
@@ -433,8 +429,6 @@ struct Unk02036048 {
     /* 13c */ u8 pad_13c[0x10];
     /* 14c */ s32 mUnk_14c;
 };
-
-extern const u8 data_0209c146[];
 
 void CEnvEffectRuinThunderFilter::func_v27() {
     struct Unk02036048 *a0 = (struct Unk02036048 *) this;
@@ -618,5 +612,7 @@ void CEnvEffectVolcanoFilter::func_v23(s32 a1) {
 s32 CEnvEffectVolcanoFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
+
+const u8 data_0209c130[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
 
 struct Unk020c20bc data_020c20bc;

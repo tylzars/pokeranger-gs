@@ -14,8 +14,6 @@
 
 u8 data_ov004_022b1784[4] = {0, 0, 0, 0};
 
-u8 data_ov004_022b179c[20] = "https://%s/download";
-u8 data_ov004_022b17b0[8] = "9000";
 struct Unkov004_022ef47c *data_ov004_022ef47c;
 
 s32 func_ov004_02276410(void) {
@@ -147,7 +145,7 @@ void func_ov004_02276738(void) {
                 func_ov004_022765fc(0, 8, -1);
                 return;
             }
-            func_02076f0c(b1, 0x100, data_ov004_022b179c, (s32) v1->mUnk_50);
+            func_02076f0c(b1, 0x100, (u8 *) "https://%s/download", (s32) v1->mUnk_50);
             v1 = data_ov004_022ef47c;
             if (func_ov004_02273f6c((const u8 *) v1->mUnk_91, strlen((char *) v1->mUnk_91), (char *) b2, 0x190) < 0) {
                 func_ov004_022765fc(0, 8, -1);
@@ -188,8 +186,6 @@ struct Unkov004_022ef47c_2 {
     /* 9c0 */ u8 mUnk_9c0[0x4];
 };
 
-extern u8 data_ov004_022b17b0[];
-
 s32 func_ov004_022768f0(s32 (*a0)(), s32 a1, s32 a2) {
     struct Unkov004_022ef47c_2 *v1;
     struct Unkov004_022ef47c_2 *v2;
@@ -204,7 +200,7 @@ s32 func_ov004_022768f0(s32 (*a0)(), s32 a1, s32 a2) {
     data_ov004_022ef47c->mUnk_00 = (int (*)(...))(a0);
     strncpy((char *) data_ov004_022ef47c->mUnk_08, (const char *) a1, 0x1f);
     strncpy((char *) data_ov004_022ef47c->mUnk_28, (const char *) a2, 0x1f);
-    if (func_ov004_02276378((char *) data_ov004_022b17b0, (s32) data_ov004_022ef47c->mUnk_4c) == 0) {
+    if (func_ov004_02276378((char *) "9000", (s32) data_ov004_022ef47c->mUnk_4c) == 0) {
         func_ov004_022765e4((struct Unkov004_022ef47c *) (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c));
         data_ov004_022ef47c = 0;
         return 0;

@@ -121,8 +121,6 @@ struct Unkov002_021131dcC {
 };
 
 u8 data_ov002_02125620[16] = "ReleaseResource";
-u8 data_ov002_02125688[24] = "CommuWaitingRoom.cpp";
-
 // non-matching: frame, regs, order
 void func_ov002_021131dc(struct Unkov002_02112ca0 *a0, struct Unkov002_021131dc *a1) {
     struct Unkov002_021131dcB *v1;
@@ -851,7 +849,6 @@ struct Unkov002_02113cf8E {
 };
 
 extern u8 data_ov002_02125620[];
-extern u8 data_ov002_02125688[];
 
 void CCommuWaitingRoom::func_v12() {
     struct Unkov002_02113cf8 *a0 = (struct Unkov002_02113cf8 *) this;
@@ -861,7 +858,8 @@ void CCommuWaitingRoom::func_v12() {
     struct Unkov002_02113cf8D **v1;
 
     ((CBinaryFileLoadManage *) ((struct Unk020aa2d4_11 *) data_020aa2d4))->func_020028bc();
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov002_02125688, 0xa5, data_ov002_02125620);
+    ((CBinaryFileLoadManage *) data_020aa2d4)
+        ->func_02002960(0, (u8 *) "CommuWaitingRoom.cpp", 0xa5, data_ov002_02125620);
     v1 = a0->mUnk_10;
     if (v1) {
         (*v1)->mUnk_10(v1, a0->mUnk_14);

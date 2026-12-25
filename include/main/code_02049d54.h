@@ -25,8 +25,6 @@ struct Unk02086830 {
     /* 81c */ u16 mUnk_81c;
 };
 
-extern u8 data_020a57e8[];
-extern u8 data_020a5808[];
 extern ScanParam data_020ba6a0;
 extern WMBssDesc data_020ba760 __attribute__((aligned(32)));
 extern WMDataSharing gWhKeySharing;

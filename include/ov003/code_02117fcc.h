@@ -41,4 +41,3 @@ struct Unkov003_0211806cB {
 };
 
 extern u8 data_ov003_0211dcf4[];
-extern u8 data_ov003_0211dd58[];

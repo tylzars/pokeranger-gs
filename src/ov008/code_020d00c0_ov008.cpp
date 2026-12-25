@@ -24,8 +24,6 @@
 #include "gx_inlines.h"
 
 u8 data_ov008_020d43cc[16] = "InitGraphics";
-u8 data_ov008_020d442c[20] = "BrowserScene.cpp";
-
 CBrowserScene::CBrowserScene() {
     data_020b617c.func_02021d7c();
     func_020601d4((s32 *) &mUnk_2b98, &mUnk_2c);
@@ -37,7 +35,7 @@ void CBrowserScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 
-    data_020aa2d4->func_02002960(0, (void *) data_ov008_020d442c, 0x48, (void *) data_ov008_020d43cc);
+    data_020aa2d4->func_02002960(0, (void *) "BrowserScene.cpp", 0x48, (void *) data_ov008_020d43cc);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);

@@ -71,8 +71,8 @@ struct Unk0203a9c8X {
     /* 60 */ s32 pad_60[7];
 };
 
-const struct Unk0209bdb8 data_0209c274 = {0, {0, 0}, 0x800, 0, 0};
 const struct Unk0209bdb8 data_0209c27e = {0, {0, 0}, 0xf00, 0, 0};
+const struct Unk0209bdb8 data_0209c274 = {0, {0, 0}, 0x800, 0, 0};
 
 void CEnvEffectEventSign::func_v29() {
     struct Unk0203a9c8 *a0 = (struct Unk0203a9c8 *) this;

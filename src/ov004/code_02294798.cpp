@@ -11,12 +11,6 @@
 
 #pragma push
 #pragma opt_propagation off
-u8 data_ov004_022b2b68[24] = "recv buffer size = %d\n";
-u8 data_ov004_022b2b80[24] = "send buffer size = %d\n";
-u8 data_ov004_022b2bc8[28] = "unknown connect mode %d\n";
-u8 data_ov004_022b2be4[48] = "DWCi_MOV_WH_StepDataSharing - Warning No Child\n";
-u8 data_ov004_022b2c14[52] = "DWCi_MOV_WH_StepDataSharing - Warning No DataSet\n";
-
 BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2) {
     WhPrintFunction v1;
     WhPrintFunction v2;
@@ -34,11 +28,11 @@ BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2) {
     gWhPrintFunction.mUnk_04->mUnk_12a0 = 0xe0;
     v1 = gWhPrintFunction.mUnk_00;
     if (v1 != 0) {
-        v1(0x8000000, (const char *) data_ov004_022b2b68, gWhPrintFunction.mUnk_04->mUnk_12a4);
+        v1(0x8000000, (const char *) "recv buffer size = %d\n", gWhPrintFunction.mUnk_04->mUnk_12a4);
     }
     v2 = gWhPrintFunction.mUnk_00;
     if (v2 != 0) {
-        v2(0x8000000, (const char *) data_ov004_022b2b80, gWhPrintFunction.mUnk_04->mUnk_12a0);
+        v2(0x8000000, (const char *) "send buffer size = %d\n", gWhPrintFunction.mUnk_04->mUnk_12a0);
     }
     gWhPrintFunction.mUnk_04->mUnk_44 = a0;
     SetWhState(3);
@@ -61,7 +55,7 @@ BOOL func_ov004_02294798(u32 a0, u16 a1, u16 a2) {
     }
     v4 = gWhPrintFunction.mUnk_00;
     if (v4 != 0) {
-        v4(0x8000000, (const char *) data_ov004_022b2bc8, a0);
+        v4(0x8000000, (const char *) "unknown connect mode %d\n", a0);
     }
     return 0;
 }
@@ -86,14 +80,14 @@ BOOL func_ov004_0229494c(void *a0) {
     if (v2 == 7) {
         WhPrintFunction v3 = gWhPrintFunction.mUnk_00;
         if (v3 != 0) {
-            v3(0x8000000, (const char *) data_ov004_022b2be4);
+            v3(0x8000000, (const char *) "DWCi_MOV_WH_StepDataSharing - Warning No Child\n");
         }
         return 0;
     }
     if (v2 == 5) {
         WhPrintFunction v3 = gWhPrintFunction.mUnk_00;
         if (v3 != 0) {
-            v3(0x8000000, (const char *) data_ov004_022b2c14);
+            v3(0x8000000, (const char *) "DWCi_MOV_WH_StepDataSharing - Warning No DataSet\n");
         }
         SetWhErrorCode(v2);
         return 0;

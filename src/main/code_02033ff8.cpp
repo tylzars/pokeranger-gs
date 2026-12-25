@@ -17,10 +17,11 @@
 #include "registers.h"
 #include "main/code_0200ce30.h"
 
-const u8 data_0209c108[10] = {3, 0, 0, 0, 0, 0, 0x40, 0, 0, 8};
+extern const u8 data_0209c108[];
 const u8 data_0209c112[10] = {1, 0, 0, 0, 1, 0, 0, 8, 0, 0x10};
 const u8 data_0209c11c[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xf8, 0, 0};
 const u8 data_0209c126[10] = {1, 0, 0, 0, 1, 0, 0x30, 0, 0, 0xc};
+const u8 data_0209c108[10] = {3, 0, 0, 0, 0, 0, 0x40, 0, 0, 8};
 
 s32 CEnvEffectFilterBase::func_02033ff8() {
     u32 v1;

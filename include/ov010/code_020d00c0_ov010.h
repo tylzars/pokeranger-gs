@@ -15,7 +15,6 @@ struct Unkov010_020d01a8Y {
 };
 
 extern u8 data_ov010_020d1ab8[];
-extern u8 data_ov010_020d1cf8[];
 
 #include "main/code_0200d000.h"
 #include "main/code_02013b3c.h"

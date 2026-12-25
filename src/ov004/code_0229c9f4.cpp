@@ -11,9 +11,6 @@
 const u8 data_ov004_022b0020[12] = "Y291bnQ*";
 const u8 data_ov004_022b002c[12] = "bGlzdA**";
 const u8 data_ov004_022b0038[16] = "Y29udGVudHM*";
-u8 data_ov004_022b2fc8[] = "offset";
-u8 data_ov004_022b2fd0[] = "num";
-u8 data_ov004_022b2fd4[] = "contents";
 u8 data_ov004_022b2e98[128] = {
     0xb3, 0xcd, 0x79, 0x97, 0x77, 0x5d, 0x8a, 0xaf, 0x86, 0xa8, 0xe8, 0xd7, 0x73, 0x1c, 0x77, 0xdf, 0x10, 0x90, 0x1f,
     0x81, 0xf8, 0x41, 0x9e, 0x21, 0x55, 0xdf, 0xbc, 0xfc, 0x63, 0xfb, 0x19, 0x43, 0xf1, 0xf6, 0xc4, 0x72, 0x42, 0x49,
@@ -180,8 +177,8 @@ s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2) {
         data_ov004_022f2994(v5);
         return 0;
     }
-    if (func_ov004_02298de8((struct Unkov004_02298de8 *) v2, (char *) data_ov004_022b2fc8, v7) != 0 &&
-        func_ov004_02298de8((struct Unkov004_02298de8 *) v2, (char *) data_ov004_022b2fd0, v8) != 0) {
+    if (func_ov004_02298de8((struct Unkov004_02298de8 *) v2, (char *) "offset", v7) != 0 &&
+        func_ov004_02298de8((struct Unkov004_02298de8 *) v2, (char *) "num", v8) != 0) {
         v1->mUnk_04 = 2;
         v1->mUnk_10 = a0;
         v1->mUnk_1c = v7;
@@ -206,7 +203,7 @@ s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2) {
 
 static inline s32 func_ov004_0229d13c_inline(s32 *a0, s8 *a1, u8 *a2, s32 a3) {
     a2[func_ov004_0229c068((struct Unkov004_022f29a8 *) a2, a1, a3)] = 0;
-    return func_ov004_02298de8((struct Unkov004_02298de8 *) *a0, (char *) data_ov004_022b2fd4, a2);
+    return func_ov004_02298de8((struct Unkov004_02298de8 *) *a0, (char *) "contents", a2);
 }
 
 s32 func_ov004_0229d13c(s8 *a0, u8 *a1, u32 a2, s8 *a3) {
@@ -295,15 +292,13 @@ struct Unkov004_0229d38cX {
     /* 01 */ s8 mUnk_01;
 };
 
-u8 data_ov004_022b2fe0[] = "Content-Length";
-
 s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
     s32 ok = 0;
     s8 *text;
     struct Unkov004_0229d38cX *header;
 
     func_ov004_0229d780((struct Unkov004_0229c5e8Z *) a1->mUnk_10, a1->mUnk_14 * 0xb0);
-    if (func_ov004_02299f58((struct Unkov004_0229946c *) a0, (char *) data_ov004_022b2fe0, (char **) &header) > 0) {
+    if (func_ov004_02299f58((struct Unkov004_0229946c *) a0, (char *) "Content-Length", (char **) &header) > 0) {
         if (header->mUnk_00 == 0x30 && header->mUnk_01 == 0) {
             return 1;
         }

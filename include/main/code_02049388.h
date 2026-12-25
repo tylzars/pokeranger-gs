@@ -38,7 +38,6 @@ extern u8 data_020a5704[];
 extern u8 data_020a5734[];
 extern u8 data_020a5764[];
 extern u8 data_020a57a0[];
-extern u8 data_020a57c0[];
 extern s32 data_020b7cc4;
 extern WMBssDesc data_020b7ccc[];
 extern s32 data_020b99b8[];

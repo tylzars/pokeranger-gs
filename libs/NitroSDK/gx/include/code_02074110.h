@@ -6,18 +6,18 @@
 extern "C" {
 #endif
 
-extern u8 data_020c64a6[];
-extern u8 data_020c64a8[];
-extern u8 data_020c64aa[];
-extern u8 data_020c64ac[];
-extern u8 data_020c64ae[];
-extern u8 data_020c64b0[];
-extern u8 data_020c64b2[];
-extern u8 data_020c64b4[];
-extern u8 data_020c64b6[];
-extern u8 data_020c64b8[];
-extern u8 data_020c64ba[];
-extern u8 data_020c64bc[];
+extern u16 data_020c64a6;
+extern u16 data_020c64a8;
+extern u16 data_020c64aa;
+extern u16 data_020c64ac;
+extern u16 data_020c64ae;
+extern u16 data_020c64b0;
+extern u16 data_020c64b2;
+extern u16 data_020c64b4;
+extern u16 data_020c64b6;
+extern u16 data_020c64b8;
+extern u16 data_020c64ba;
+extern u16 data_020c64bc;
 
 s32 func_02074110(void);
 s32 func_02074124(void);

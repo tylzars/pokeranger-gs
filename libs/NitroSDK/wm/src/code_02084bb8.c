@@ -6,11 +6,9 @@
 #include "wireless_library_init_and_messaging.h"
 #include "code_02084568.h"
 
-u8 data_020c8f84[16];
-u8 data_020c8f70[20];
+u8 data_020c8f70[0x44];
 s32 func_020848b4(void);
 void DC_StoreRange(const void *addr, u32 size);
-u8 data_020c8f94[44];
 
 void func_02084bb8(int a0, u32 a1, int a2) {
     WirelessMessage *v1 = (WirelessMessage *) a1;
@@ -127,11 +125,11 @@ void func_02084bb8(int a0, u32 a1, int a2) {
                 (*(struct Unk02084bb8C *) &wmInitialized).mUnk_72 = p->bitmap;
                 (*(struct Unk02084bb8C *) &wmInitialized).mUnk_6a = 0xffff;
                 (*(struct Unk02084bb8C *) &wmInitialized).mUnk_8c = k;
-                MI_CpuCopy8(g, data_020c8f84, 6);
+                MI_CpuCopy8(g, data_020c8f70 + 0x14, 6);
                 if (f != 0) {
-                    MIi_CpuCopy16(f, data_020c8f94, 0x18);
+                    MIi_CpuCopy16(f, data_020c8f70 + 0x24, 0x18);
                 } else {
-                    MIi_CpuClear16(0, data_020c8f94, 0x18);
+                    MIi_CpuClear16(0, data_020c8f70 + 0x24, 0x18);
                 }
                 (*(struct Unk02084bb8C *) &wmInitialized).mUnk_90 = m == 0 ? h : l;
                 (*(struct Unk02084bb8C *) &wmInitialized).mUnk_92 = m == 0 ? l : h;

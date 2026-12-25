@@ -469,7 +469,7 @@ _Z19func_ov002_020eccf0P17Unkov002_020eccf0P18Unkov002_020eccf0Bi kind:function(
 _Z19func_ov002_020ecd9cP18Unkov002_020ecd9cXP18Unkov002_020d5d8cZ kind:function(arm,size=0x1a0) addr:0x020ecd9c
 _ZN24CFieldTargetObjectManage7func_v8Ev kind:function(arm,size=0x20) addr:0x020ecf3c
 _ZN19UnkStruct_020ed510B19func_ov002_020ecf5cEi kind:function(arm,size=0x5b4) addr:0x020ecf5c
-_Z19func_ov002_020ed510P19UnkStruct_020ed510Bi kind:function(arm,size=0x6c) addr:0x020ed510
+_ZN19UnkStruct_020ed510B19func_ov002_020ed510Ei kind:function(arm,size=0x6c) addr:0x020ed510
 _Z19func_ov002_020ed57cP17Unkov002_020ed510PP12Unk01ff8050B kind:function(arm,size=0x144) addr:0x020ed57c
 _Z19func_ov002_020ed6c0P17Unkov002_020ed6c0iii kind:function(arm,size=0x8c) addr:0x020ed6c0
 _ZN18CFieldTargetObject8func_v49EPvi kind:function(arm,size=0x4) addr:0x020ed74c

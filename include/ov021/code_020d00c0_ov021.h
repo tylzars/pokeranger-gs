@@ -15,4 +15,3 @@ struct Unkov021_020d0144Z {
 };
 
 extern u8 data_ov021_020d26ec[];
-extern u8 data_ov021_020d2750[];

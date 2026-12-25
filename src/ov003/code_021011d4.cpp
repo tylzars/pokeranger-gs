@@ -35,10 +35,6 @@
 
 const s32 data_ov003_02119788[2] = {0x18dd, 0x252c};
 const s32 data_ov003_02119790[2] = {0x100011b, 0x18d7};
-u8 data_ov003_0211c928[12] = "InitBase";
-s8 data_ov003_0211c970[8] = "start";
-u8 data_ov003_0211c978[16] = "SkyContext.cpp";
-
 void CSkyContext::func_v8(s32 a1) {
     func_02057a94(0);
     data_020bd2c4.func_020567d0();
@@ -89,7 +85,7 @@ void CSkyContext::func_v8(s32 a1) {
         func_ov003_021056ac(&mUnk_1fd0, data_020bd508.mUnk_00 + 0x533);
         func_ov003_02105720((u8 *) &mUnk_1fd0);
         if (data_020bd508.mUnk_0c == 1) {
-            func_ov003_0210576c((u8 *) &mUnk_1fd0, data_ov003_0211c970);
+            func_ov003_0210576c((u8 *) &mUnk_1fd0, (s8 *) "start");
         }
         ((CSkyEnvEffectManage *) mUnk_e54)->func_ov003_0210f150();
         mUnk_df4.func_v2();
@@ -121,7 +117,7 @@ void CSkyContext::func_v8(s32 a1) {
         data_020b6468.func_02023648(0xb);
     }
     func_ov003_0210bb3c((struct Unkov003_0210bb3c_2 *) &mUnk_d24);
-    data_020aa2d4->func_02002960(1, (void *) data_ov003_0211c978, 0x2a1, (void *) data_ov003_0211c928);
+    data_020aa2d4->func_02002960(1, (void *) "SkyContext.cpp", 0x2a1, (void *) "InitBase");
     for (s32 i = 0; i <= 10; i++) {
         func_0200e9cc(v5, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }

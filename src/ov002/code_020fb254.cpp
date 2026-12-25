@@ -196,23 +196,12 @@ struct Unk02052da4_12 {
     /* 40a */ u8 pad_40a[0x2];
 };
 
-char data_ov002_021242f8[8] = "actNone";
-char data_ov002_02124300[12] = "actNormal";
-char data_ov002_0212430c[12] = "actAttack";
-char data_ov002_02124318[12] = "actEscape";
-char data_ov002_02124324[12] = "actChase";
-char data_ov002_02124330[8] = "actFear";
-char data_ov002_02124338[8] = "actHide";
-char data_ov002_02124340[12] = "actAppear";
-
 CFieldWildPokemon::~CFieldWildPokemon() {
     if (mUnk_c04) {
         delete (CScene *) mUnk_c04;
         mUnk_c04 = 0;
     }
 }
-
-u8 data_ov002_0212434c[8] = {0x69, 0x6e, 0x69, 0x74, 0, 0, 0, 0};
 
 void func_ov002_020fb354(struct Unkov002_020fb354 *a0) {
     a0->mUnk_864 = 0;
@@ -1265,15 +1254,6 @@ struct Unk020b617c_11 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-extern char data_ov002_021242f8[];
-extern char data_ov002_02124300[];
-extern char data_ov002_0212430c[];
-extern char data_ov002_02124318[];
-extern char data_ov002_02124324[];
-extern char data_ov002_02124330[];
-extern char data_ov002_02124338[];
-extern char data_ov002_02124340[];
-
 void func_ov002_020fb938(struct Unk020b617c_11 *a0) {
     s32 v1;
     s32 v2;
@@ -1290,30 +1270,30 @@ void func_ov002_020fb938(struct Unk020b617c_11 *a0) {
     switch (v1) {
         case 0:
         default:
-            v3 = data_ov002_021242f8;
+            v3 = "actNone";
             break;
         case 1:
-            v3 = data_ov002_02124300;
+            v3 = "actNormal";
             break;
         case 2:
-            v3 = data_ov002_0212430c;
+            v3 = "actAttack";
             break;
         case 3:
-            v3 = data_ov002_02124318;
+            v3 = "actEscape";
             break;
         case 4:
-            v3 = data_ov002_02124324;
+            v3 = "actChase";
             break;
         case 5:
-            v3 = data_ov002_02124330;
+            v3 = "actFear";
             break;
         case 6:
             v2 = a0->mUnk_868;
-            v3 = data_ov002_02124338;
+            v3 = "actHide";
             break;
         case 7:
             v2 = a0->mUnk_868;
-            v3 = data_ov002_02124340;
+            v3 = "actAppear";
             break;
     }
     *--a0->mUnk_870 = a0;
@@ -1329,8 +1309,6 @@ struct Unkov002_020fba30 {
     /* 870 */ struct Unkov002_020fba30 **mUnk_870;
 };
 
-extern u8 data_ov002_0212434c[];
-
 s32 func_ov002_020fba30(struct Unkov002_020fba30 *a0) {
     s32 v2;
 
@@ -1340,7 +1318,7 @@ s32 func_ov002_020fba30(struct Unkov002_020fba30 *a0) {
     if (((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff) == 2) {
         v2 = a0->mUnk_864;
         *--a0->mUnk_870 = a0;
-        if (func_020667e0((void *) a0->mUnk_86c, (struct Unk02021700B *) v2, (void *) data_ov002_0212434c) == 0) {
+        if (func_020667e0((void *) a0->mUnk_86c, (struct Unk02021700B *) v2, (void *) "init") == 0) {
             return 0;
         }
         ((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff);
@@ -1365,8 +1343,7 @@ s32 func_ov002_020fbab8(struct Unkov002_020fbab8 *a0) {
     if (((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff) == 2) {
         v2 = a0->mUnk_868;
         *--a0->mUnk_870 = a0;
-        if (func_020667e0((void *) a0->mUnk_86c, (struct Unk02021700B *) v2, (void *) ((u8 *) &data_ov002_0212434c)) ==
-            0) {
+        if (func_020667e0((void *) a0->mUnk_86c, (struct Unk02021700B *) v2, (void *) ((u8 *) "init")) == 0) {
             return 0;
         }
         ((UnkStruct_02065970 *) a0->mUnk_86c)->func_02065a80(0xfffff);

@@ -10,7 +10,6 @@ struct Unk0207ad8c;
 struct Unk020c6920;
 struct Unk020c6944;
 struct Unk020c7920;
-struct Unk020c8460B;
 
 #ifdef __cplusplus
 extern "C" {
@@ -19,7 +18,7 @@ extern "C" {
 struct Unk0207ad8c {
     /* 00 */ struct Unk0207ad8c *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020c8460B *mUnk_08;
+    /* 08 */ SNDSharedWork *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
@@ -47,14 +46,7 @@ struct Unk020c7920 {
     /* ac8 */ s32 mUnk_ac8;
 };
 
-struct Unk020c8460B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-};
-
-extern struct Unk020c8460B data_020c6980 __attribute__((aligned(32)));
+extern SNDSharedWork data_020c6980 __attribute__((aligned(32)));
 extern struct Unk020c7920 data_020c7920;
 extern OSMutex sSndMutex;
 

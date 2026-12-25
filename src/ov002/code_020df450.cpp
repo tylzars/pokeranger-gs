@@ -31,8 +31,6 @@ extern const struct func_ov002_020df450_pair data_ov002_0211fa48[];
 const struct func_ov002_020df450_pair data_ov002_0211fa48[6] = {{2, 0xd4}, {4, 0xd3}, {6, 0xcf},
                                                                 {5, 0xd0}, {3, 0xd1}, {7, 0xce}};
 u8 data_ov002_0212104c[8] = "Proc";
-u8 data_ov002_02121098[24] = "FieldMapJumpState.cpp";
-
 struct func_ov002_020df450_entry {
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ u16 mUnk_02;
@@ -309,7 +307,7 @@ void CFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
             break;
         case 3: {
             data_020aa2d4->func_020028bc();
-            data_020aa2d4->func_02002960(0, (void *) data_ov002_02121098, 0x6a, (void *) data_ov002_0212104c);
+            data_020aa2d4->func_02002960(0, (void *) "FieldMapJumpState.cpp", 0x6a, (void *) data_ov002_0212104c);
             if (mUnk_0c != 0) {
                 g->mUnk_1f48->mUnk_18 = 1;
             }
@@ -328,7 +326,7 @@ void CFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
                     func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 0, 1);
                 }
             }
-            data_020aa2d4->func_02002960(1, (void *) data_ov002_02121098, 0x8d, (void *) data_ov002_0212104c);
+            data_020aa2d4->func_02002960(1, (void *) "FieldMapJumpState.cpp", 0x8d, (void *) data_ov002_0212104c);
 
             char s[0x20];
 
@@ -408,7 +406,6 @@ struct Unkov002_020dfaccU {
 };
 
 extern u8 data_ov002_0212104c[];
-extern u8 data_ov002_02121098[];
 s32 func_0203f478(...);
 s32 func_020220ac(...);
 

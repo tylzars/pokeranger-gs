@@ -74,9 +74,6 @@ struct Unk02062c5cZ {
     /* 2c */ s32 pad_2c[7];
 };
 
-extern u8 data_020a9304[];
-extern u8 data_020a9308[];
-extern u8 data_020a931c[];
 #ifdef __cplusplus
 extern "C" {
 #endif

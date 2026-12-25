@@ -19,10 +19,6 @@ u8 data_ov004_022f29a8[0xc];
 struct Unkov004_022f2a20 data_ov004_022f2a20;
 
 const s8 data_ov004_022affcc[68] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
-u8 data_ov004_022b2f18[24] = "Nitro WiFi SDK/%d.%d";
-u8 data_ov004_022b2f34[16] = "HTTPSTATUSCODE";
-u8 data_ov004_022b2f44[12] = "returncd";
-
 s32 func_ov004_0229bd28(char *a0, s32 a1) {
     s32 v4;
     s32 v1;
@@ -407,7 +403,7 @@ s32 func_ov004_0229c5e8(struct Unkov004_022f29a8 *a0, struct Unkov004_022f29a8 *
 }
 
 void func_ov004_0229c674(u8 *a0) {
-    func_02076f0c(a0, 0x21, data_ov004_022b2f18, 3, 1);
+    func_02076f0c(a0, 0x21, (u8 *) "Nitro WiFi SDK/%d.%d", 3, 1);
 }
 
 struct Unkov004_0229c698_2 {
@@ -422,8 +418,6 @@ struct Unkov004_0229c698_2 {
     /* 20 */ s32 mUnk_20;
 };
 
-extern u8 data_ov004_022b2f34[];
-extern u8 data_ov004_022b2f44[];
 extern s32 data_ov004_022f2998;
 
 void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0229c698_2 *a2) {
@@ -448,8 +442,7 @@ void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0
     v4 = -1;
     switch (a0) {
         case 0:
-            if (func_ov004_02299f58((struct Unkov004_0229946c *) a1, (char *) data_ov004_022b2f34, (char **) &v13) !=
-                3) {
+            if (func_ov004_02299f58((struct Unkov004_0229946c *) a1, (char *) "HTTPSTATUSCODE", (char **) &v13) != 3) {
                 v5 = 3;
                 break;
             }
@@ -469,7 +462,7 @@ void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0
                     v11 = v9 - v10;
                     v9++;
                     if (v11 == 8) {
-                        v8 = !func_ov004_0229d774((u8 *) (v12 + v10), (u8 *) data_ov004_022b2f44, 8);
+                        v8 = !func_ov004_0229d774((u8 *) (v12 + v10), (u8 *) "returncd", 8);
                     }
                     v10 = v9;
                     while (v12[v9] != '&' && v12[v9] != '\r' && v12[v9] != 0 && v9 < v7) {

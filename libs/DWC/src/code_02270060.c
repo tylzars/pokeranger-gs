@@ -71,10 +71,7 @@ struct Unkov004_022705fcB_2 {
     /* 13f0 */ s32 mUnk_13f0;
 };
 
-extern u8 data_ov004_022b025c[];
 struct Unkov004_022ef370 data_ov004_022ef370;
-
-u8 data_ov004_022b025c[32] = "https://nas.nintendowifi.net/ac";
 
 struct Unkov004_022710d0B data_ov004_022b01f8 = {"https://nas.test.nintendowifi.net/ac", 0, 0x1000, 0, 0, 0, 0x4e20};
 
@@ -83,7 +80,7 @@ s32 func_ov004_02270060(s32 a0) {
     struct Unkov004_022705fcB_2 *v2;
     struct Unkov004_022705fcB_2 *v3;
 
-    if (((s32(*)()) func_020909b8)(data_ov004_022b01f8.mUnk_00, data_ov004_022b025c) != 0) {
+    if (((s32(*)()) func_020909b8)(data_ov004_022b01f8.mUnk_00, (u8 *) "https://nas.nintendowifi.net/ac") != 0) {
         data_ov004_022b01f8.mUnk_14 = 1;
     }
     v1 = (struct Unkov004_022705fcB_2 *) data_ov004_022ef364.mUnk_08;

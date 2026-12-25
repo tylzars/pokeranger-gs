@@ -13,8 +13,6 @@
 #include "main/code_0204a018.h"
 #include "main/code_0204ac88.h"
 
-u8 data_020a57e8[32] = "WH_StateInEndParentMP failed\n";
-u8 data_020a5808[28] = "WH_StateInEndParent failed\n";
 ScanParam data_020ba6a0;
 
 s32 func_02049d54(void) {
@@ -29,7 +27,7 @@ s32 func_02049d54(void) {
     if (func_02049db8() == 0) {
         v2 = data_020ba620.mUnk_1c;
         if (v2 != 0) {
-            v2(data_020a57e8);
+            v2((u8 *) "WH_StateInEndParentMP failed\n");
         }
         func_0204b234();
         return 0;
@@ -64,7 +62,7 @@ void func_02049de8(WirelessMessage *a0) {
     }
     v2 = data_020ba620.mUnk_1c;
     if (v2 != 0) {
-        v2(data_020a5808);
+        v2((u8 *) "WH_StateInEndParent failed\n");
     }
     func_0204b234();
 }

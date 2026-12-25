@@ -5,37 +5,37 @@
 #include "vram_bank_assign_reset_and_disable.h"
 
 s32 func_02074328(void) {
-    return disableBankForX_(data_020c64a6);
+    return disableBankForX_(&data_020c64a6);
 }
 
 s32 func_0207433c(void) {
-    return disableBankForX_(data_020c64a8);
+    return disableBankForX_(&data_020c64a8);
 }
 
 s32 func_02074350(void) {
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x40000000;
-    return disableBankForX_(data_020c64b2);
+    return disableBankForX_(&data_020c64b2);
 }
 
 s32 func_02074374(void) {
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & -0x80000001;
-    return disableBankForX_(data_020c64b4);
+    return disableBankForX_(&data_020c64b4);
 }
 
 s32 func_02074398(void) {
-    return disableBankForX_(data_020c64ac);
+    return disableBankForX_(&data_020c64ac);
 }
 
 s32 func_020743ac(void) {
-    return disableBankForX_(data_020c64ae);
+    return disableBankForX_(&data_020c64ae);
 }
 
 s32 func_020743c0(void) {
-    return disableBankForX_(data_020c64b0);
+    return disableBankForX_(&data_020c64b0);
 }
 
 s32 func_020743d4(void) {
-    return disableBankForX_(data_020c64aa);
+    return disableBankForX_(&data_020c64aa);
 }
 
 s32 func_020743e8(void) {
@@ -43,21 +43,21 @@ s32 func_020743e8(void) {
 }
 
 s32 func_020743fc(void) {
-    return disableBankForX_(data_020c64b6);
+    return disableBankForX_(&data_020c64b6);
 }
 
 s32 func_02074410(void) {
-    return disableBankForX_(data_020c64b8);
+    return disableBankForX_(&data_020c64b8);
 }
 
 s32 func_02074424(void) {
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x40000000;
-    return disableBankForX_(data_020c64ba);
+    return disableBankForX_(&data_020c64ba);
 }
 
 s32 func_0207444c(void) {
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & -0x80000001;
-    return disableBankForX_(data_020c64bc);
+    return disableBankForX_(&data_020c64bc);
 }
 
 s32 func_02074474(void) {

@@ -144,6 +144,4 @@ struct Unkov002_02115a64B_2 {
     /* 00 */ u8 pad_00[0x1];
 };
 
-extern s32 data_020b98c8;
-
 s32 func_ov002_02115970(s32 a0);

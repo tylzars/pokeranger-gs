@@ -39,11 +39,6 @@ s32 CCommuAreaChangeScene::func_v2() {
 void CCommuAreaChangeScene::func_v3() {}
 
 u8 data_ov005_020d0fa0[12] = "FieldInit";
-u8 data_ov005_020d1010[48] = {0x43, 0x6f, 0x6d, 0x6d, 0x75, 0x41, 0x72, 0x65, 0x61, 0x43, 0x68, 0x61,
-                              0x6e, 0x67, 0x65, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
-
 static struct Unkov005_020d1040 data_ov005_020d1040[32];
 static s8 data_ov005_020d11c0[10][48];
 static struct Unkov005_020d13a0 data_ov005_020d13a0;
@@ -189,7 +184,7 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
                     ((CCommuAreaChangeScene *) this)->func_ov005_020d0f64(data_ov005_020d13a0.mUnk_bc, i);
             }
             mUnk_20 = data_020aa2d4->mUnk_08;
-            data_020aa2d4->func_02002960(1, (void *) data_ov005_020d1010, 0x125, (void *) data_ov005_020d0fa0);
+            data_020aa2d4->func_02002960(1, (void *) "CommuAreaChangeScene.cpp", 0x125, (void *) data_ov005_020d0fa0);
             data_ov005_020d13a0.mUnk_b4 = 0;
             mUnk_14 = 0;
             mUnk_1c = 0;
@@ -346,7 +341,8 @@ s32 CCommuAreaChangeScene::func_ov005_020d0154() {
             party5 = v4->mUnk_01;
             s32 n;
 
-            data_020aa2d4->func_02002960(mUnk_20, (void *) data_ov005_020d1010, 0x224, (void *) data_ov005_020d0fa0);
+            data_020aa2d4->func_02002960(mUnk_20, (void *) "CommuAreaChangeScene.cpp", 0x224,
+                                         (void *) data_ov005_020d0fa0);
             MIi_CpuCopyFast(&data_ov005_020d13a0, v4, 0xac);
             n = data_ov005_020d13a0.mUnk_b4;
             for (s32 i = 0; i < n; i++) {

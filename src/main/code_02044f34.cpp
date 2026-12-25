@@ -45,8 +45,6 @@ CCommuScene::CCommuScene() {
 }
 
 u8 data_020a4e38[16] = "LoadResource";
-u8 data_020a4e9c[16] = "CommuScene.cpp";
-u8 data_020a4eac[16] = "sysmode = %d\n";
 u8 data_020bcf5c[28];
 
 CCommuScene::~CCommuScene() {
@@ -143,7 +141,6 @@ struct Unk0204537cT {
 };
 
 extern u8 data_020a4e38[];
-extern u8 data_020a4e9c[];
 
 void CCommuScene::func_v10() {
     struct Unk0204537cY *v1;
@@ -153,7 +150,7 @@ void CCommuScene::func_v10() {
     func_02005f88(1);
     v1 = (*(struct Unk0204537cY **) &data_020aa2d4);
     v2 = v1->mUnk_08;
-    ((CBinaryFileLoadManage *) v1)->func_02002960(0, data_020a4e9c, 0xf3, data_020a4e38);
+    ((CBinaryFileLoadManage *) v1)->func_02002960(0, (u8 *) "CommuScene.cpp", 0xf3, data_020a4e38);
     mUnk_8a0 = 0;
     mUnk_8a4 = 0;
     data_020b99f4.mUnk_04->vfunc_4c();
@@ -170,7 +167,7 @@ void CCommuScene::func_v10() {
     func_0200113c(v4);
     func_0204b810((s32) ((u8 *) &data_020bcf0c));
     ((CBinaryFileLoadManage *) ((*(struct Unk0204537cY **) &data_020aa2d4)))
-        ->func_02002960(v2, (void *) data_020a4e9c, 0x113, (void *) data_020a4e38);
+        ->func_02002960(v2, (void *) "CommuScene.cpp", 0x113, (void *) data_020a4e38);
 }
 
 struct Unk020b99f4_6 {
@@ -707,8 +704,6 @@ void func_020459d8(void) {
     func_0204463c((s32) data_020b99f4.mUnk_04, (s8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4));
 }
 
-extern u8 data_020a4eac[];
-
 s32 func_02045a3c(struct Unk02045bb4 *a0, s32 a1) {
     s32 v1;
 
@@ -716,7 +711,7 @@ s32 func_02045a3c(struct Unk02045bb4 *a0, s32 a1) {
     if (v1 == a1) {
         return v1;
     }
-    func_020474c0((const char *) data_020a4eac);
+    func_020474c0((const char *) "sysmode = %d\n");
     a0->mUnk_89c = a1;
     a0->mUnk_8a0 = 0;
     a0->mUnk_8a4 = 0;

@@ -32,10 +32,6 @@
 
 const u8 data_ov025_020d2634[4] = {0, 1, 0, 1};
 const u8 data_ov025_020d264c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};
-u8 data_ov025_020d2adc[8] = "init";
-s8 data_ov025_020d2ae4[28] = {0x6d, 0x61, 0x69, 0x6e, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                              0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-
 void CDoubleScreenObject::func_ov025_020d1a34() {
     Unk020031ac v1 = *func_v11();
 
@@ -455,9 +451,9 @@ void func_ov025_020d2570(struct Unkov025_020d25f8 *a0) {
 
 void func_ov025_020d257c(struct Unkov025_020d25f8 *a0) {
     func_02065940(&a0->mUnk_30, a0->mUnk_54, 0x80);
-    func_02066e08((u8 *) &a0->mUnk_30, (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0),
-                  data_ov025_020d2adc, 0);
-    func_ov025_020d25c8(a0, data_ov025_020d2ae4);
+    func_02066e08((u8 *) &a0->mUnk_30, (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), (u8 *) "init",
+                  0);
+    func_ov025_020d25c8(a0, (s8 *) "main");
 }
 
 void func_ov025_020d25c8(struct Unkov025_020d25f8 *a0, s8 *a1) {

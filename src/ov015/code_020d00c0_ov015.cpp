@@ -22,8 +22,6 @@
 #include "gx_inlines.h"
 
 u8 data_ov015_020d1aec[16] = "InitGraphics";
-u8 data_ov015_020d1d3c[16] = "QuestScene.cpp";
-
 CQuestScene::CQuestScene() {
     data_020b617c.func_02021d7c();
 }
@@ -34,7 +32,7 @@ void CQuestScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 
-    data_020aa2d4->func_02002960(0, (void *) data_ov015_020d1d3c, 0x46, (void *) data_ov015_020d1aec);
+    data_020aa2d4->func_02002960(0, (void *) "QuestScene.cpp", 0x46, (void *) data_ov015_020d1aec);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);

@@ -37,11 +37,6 @@ CSubMap002Scene::CSubMap002Scene() {
 }
 
 u8 data_ov012_020d11ac[16] = "InitGraphics";
-u8 data_ov012_020d1210[48] = {0x53, 0x75, 0x62, 0x4d, 0x61, 0x70, 0x30, 0x30, 0x32, 0x53, 0x63, 0x65,
-                              0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
-
 CSubMap002Scene::~CSubMap002Scene() {}
 
 void CSubMap002Scene::func_v9() {
@@ -50,7 +45,7 @@ void CSubMap002Scene::func_v9() {
     struct Unk02009e6c b4;
 
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, (void *) data_ov012_020d1210, 0x49, (void *) data_ov012_020d11ac);
+    data_020aa2d4->func_02002960(0, (void *) "SubMap002Scene.cpp", 0x49, (void *) data_ov012_020d11ac);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -108,6 +103,6 @@ void CSubMap002Scene::func_v9() {
     }
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa2d4->func_02002960(v1, (void *) data_ov012_020d1210, 0xb5, (void *) data_ov012_020d11ac);
+    data_020aa2d4->func_02002960(v1, (void *) "SubMap002Scene.cpp", 0xb5, (void *) data_ov012_020d11ac);
     func_02009e60((u8 *) &b32);
 }

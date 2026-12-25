@@ -46,10 +46,6 @@ s32 func_02022800(u16 *a0);
 s32 func_020228ec(Unk020228ec *a0, s32 a1);
 
 u8 data_ov016_020d2110[16] = "LoadResource";
-u8 data_ov016_020d217c[36] = {0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x65, 0x6e, 0x75, 0x53, 0x75, 0x73,
-                              0x70, 0x65, 0x6e, 0x64, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70,
-                              0x70, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
-
 void CFieldMenuScene::func_v3() {
     func_020182e8((u8 *) &mUnk_14);
 }
@@ -114,7 +110,6 @@ struct Unk020aa2d4_17 {
 };
 
 extern u8 data_ov016_020d2110[];
-extern u8 data_ov016_020d217c[];
 
 void CFieldMenuSuspendScene::func_v10() {
     s32 v1;
@@ -122,7 +117,7 @@ void CFieldMenuSuspendScene::func_v10() {
     v1 = (*(Unk020aa2d4_17 **) &data_020aa2d4)->mUnk_08;
     mUnk_24e0 = 0;
     ((CBinaryFileLoadManage *) (*(Unk020aa2d4_17 **) &data_020aa2d4))
-        ->func_02002960(0, data_ov016_020d217c, 0x79, data_ov016_020d2110);
+        ->func_02002960(0, (u8 *) "FieldMenuSuspendScene.cpp", 0x79, data_ov016_020d2110);
     data_020b4da4.func_0201c65c(1, 0, 1);
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x10000eb);
@@ -133,7 +128,7 @@ void CFieldMenuSuspendScene::func_v10() {
     data_020bd32c.func_0205e43c(0, 0);
     func_020228ec((Unk020228ec *) (Unk020b6208 *) func_020227d8(), 0x41);
     ((CBinaryFileLoadManage *) ((*(Unk020aa2d4_17 **) &data_020aa2d4)))
-        ->func_02002960(v1, data_ov016_020d217c, 0x9b, data_ov016_020d2110);
+        ->func_02002960(v1, (u8 *) "FieldMenuSuspendScene.cpp", 0x9b, data_ov016_020d2110);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     data_020b61b0.func_020224f0(0, 0x1e, 1);

@@ -23,8 +23,6 @@
 #include "unk_virtuals.h"
 #include "gx_inlines.h"
 
-u8 data_ov026_020e69b4[4] = "%s";
-
 void CMultiPlayQuestSelectLeaderScene::func_v29() {
     CMultiPlayQuestSelectLeaderScene *a0 = this;
     s32 v1;
@@ -212,8 +210,6 @@ struct Unkov026_020d22f0 {
     /* 02 */ u8 mUnk_02[0x4];
 };
 
-extern u8 data_ov026_020e69b4[];
-
 void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
     s32 a0 = (s32) this;
     struct Unkov026_020d22f0 *v1;
@@ -223,7 +219,7 @@ void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
     if (a2 < func_ov026_020d22b8((struct Unkov026_020d20e0Z *) (a0 + 0x2420))) {
         v1 = (struct Unkov026_020d22f0 *) func_ov026_020d22f0((struct Unkov026_020d20e0Z *) (a0 + 0x2420), a2);
         func_ov026_020dbc54(func_02062760(v1->mUnk_01), a1);
-        OS_SPrintf((char *) sp14, (const char *) data_ov026_020e69b4, v1->mUnk_02);
+        OS_SPrintf((char *) sp14, (const char *) "%s", v1->mUnk_02);
         func_02016750((struct Unk02016750 *) (a0 + 0x10), 0, 0xa, (void *) sp14, 3, (a1 << 4) + 1, 1, 0, 0);
         return;
     }

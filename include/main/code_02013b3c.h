@@ -90,8 +90,6 @@ struct Unk0201461cZ {
     /* 0e */ u8 mUnk_0e[6];
 };
 
-extern char data_020a2a98[];
-extern char data_020a2aac[];
 extern u32 (*data_020a9808)(s32 szByte, s32 is4pltt, s32 opt);
 
 void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1);

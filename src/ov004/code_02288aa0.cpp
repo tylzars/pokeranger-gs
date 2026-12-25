@@ -18,8 +18,6 @@
 #include "ov004/code_02288ffc.h"
 
 const u8 data_ov004_022afa84[16] = {0, 1, 1, 1, 1, 1, 0, 0, 0xd, 0, 0x3c, 0, 0xe6, 0, 0x5e, 0};
-u8 data_ov004_022b2254[4] = "%d";
-
 const struct Unkov004_022afa94 data_ov004_022afa94[7] = {{0x62, 0x22}, {0x62, 0x22}, {0x3d, 0x22}, {0x65, 0x22},
                                                          {0x6c, 0x22}, {0x34, 0x22}, {0x4e, 0x22}};
 
@@ -118,7 +116,7 @@ void func_ov004_02288b20(void) {
     }
     v4 = func_ov004_02296bfc(0, data_ov004_022afa84[func_ov004_02281be4()]);
     v5 = GetMessageEntry(data_ov004_022f19d8, v3);
-    func_02076f0c(v7, 8, data_ov004_022b2254, -data_ov004_022f1a28);
+    func_02076f0c(v7, 8, (u8 *) "%d", -data_ov004_022f1a28);
     func_ov004_022983fc(v6, v7, 8);
     v8 = data_ov004_022afa94[func_ov004_02281be4()].mUnk_02;
     v9 = data_ov004_022afa94[func_ov004_02281be4()].mUnk_00;
@@ -128,8 +126,6 @@ void func_ov004_02288b20(void) {
     }
     func_ov004_02297188((Unkov004_02296dfc *) v4);
 }
-
-extern u8 data_ov004_022b2254[];
 
 void func_ov004_02288e94(void) {
     StartBlendBrightnessFade(2, 0, 0x15, 8);

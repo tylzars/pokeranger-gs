@@ -28,10 +28,6 @@
 #include "code_02085380.h"
 #include "gx_inlines.h"
 
-u8 data_020a9304[4] = "PRS";
-u8 data_020a9308[20] = "chapterex05%d.fsz";
-u8 data_020a931c[8] = "PRS:%s";
-
 // non-matching: size, frame
 void CMultiPlayMenuScene::func_v18() {
     u8 sp1c[32];
@@ -529,11 +525,11 @@ s32 func_02062c5c(s32 a0, s32 a1, void *a2) {
     char b72[100];
     FSFile b0;
 
-    if (!ArchiveLoadFromMemory((NNSFndArchive *) (a0 + 0x4008), data_020a9304, a2)) {
+    if (!ArchiveLoadFromMemory((NNSFndArchive *) (a0 + 0x4008), (u8 *) "PRS", a2)) {
         return 0;
     }
-    OS_SPrintf(b172, (char *) data_020a9308, a1 + 1);
-    OS_SPrintf(b72, (char *) data_020a931c, (s32) b172);
+    OS_SPrintf(b172, (char *) "chapterex05%d.fsz", a1 + 1);
+    OS_SPrintf(b72, (char *) "PRS:%s", (s32) b172);
     FS_InitFile(&b0);
     if (FS_OpenFile(&b0, b72) == 0) {
         ArchiveUnload((FSArchive *) (a0 + 0x4008));

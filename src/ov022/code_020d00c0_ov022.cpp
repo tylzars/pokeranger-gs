@@ -27,21 +27,16 @@
 CBossProduceScene::CBossProduceScene() {}
 
 u8 data_ov022_020d0bec[16] = "InitGraphics";
-u8 data_ov022_020d0c50[48] = {0x42, 0x6f, 0x73, 0x73, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x65, 0x53,
-                              0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
-
 CBossProduceScene::~CBossProduceScene() {}
 
 extern u8 data_ov022_020d0bec[];
-extern u8 data_ov022_020d0c50[];
 
 void CBossProduceScene::func_v9() {
     struct Unk02009e34 sp20;
     struct Unk02009e6c screen;
 
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov022_020d0c50, 0x34, data_ov022_020d0bec);
+    ((CBinaryFileLoadManage *) data_020aa2d4)
+        ->func_02002960(0, (u8 *) "BossProduceScene.cpp", 0x34, data_ov022_020d0bec);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 5, 0);
     GX_SetBankForTex(0);

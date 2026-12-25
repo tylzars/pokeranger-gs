@@ -38,17 +38,13 @@
 #include "ov018/code_020d00c0.h"
 
 u8 data_ov018_020d594c[16] = "InitGraphics";
-u8 data_ov018_020d59b4[44] = {0x53, 0x74, 0x79, 0x6c, 0x65, 0x72, 0x43, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x53, 0x63, 0x65,
-                              0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0,    0,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
-
 void CStylerCustomScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
     s32 v1;
 
     v1 = data_020aa2d4->mUnk_08;
-    data_020aa2d4->func_02002960(0, (void *) data_ov018_020d59b4, 0x5a, (void *) data_ov018_020d594c);
+    data_020aa2d4->func_02002960(0, (void *) "StylerCustomScene.cpp", 0x5a, (void *) data_ov018_020d594c);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
@@ -140,7 +136,7 @@ void CStylerCustomScene::func_v9() {
     data_020b4da4.func_0201c65c(0, 1, 1);
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();
-    data_020aa2d4->func_02002960(v1, (void *) data_ov018_020d59b4, 0xf5, (void *) data_ov018_020d594c);
+    data_020aa2d4->func_02002960(v1, (void *) "StylerCustomScene.cpp", 0xf5, (void *) data_ov018_020d594c);
     func_02009e60((u8 *) &b32);
 }
 
@@ -175,7 +171,6 @@ CStylerCustomScene::CStylerCustomScene() {
 CStylerCustomScene::~CStylerCustomScene() {}
 
 extern u8 data_ov018_020d594c[];
-extern u8 data_ov018_020d59b4[];
 
 void CStylerCustomScene::func_v10() {
     func_0200910c((void *) mUnk_23bc, 0x10000e7);

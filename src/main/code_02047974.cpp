@@ -6,11 +6,6 @@
 #include "code_0208cf44.h"
 #include "main/code_02046f1c.h"
 
-char data_020a4f24[44] = {'-', '-', '-', '-', '-', '-', '-', '-', ' ', 'c', 'a', 'p', 't', 'u', 'r',
-                          'e', ' ', 'p', 'a', 'r', 'e', 'n', 't', ' ', 'i', 'n', 'f', 'o', ' ', '-',
-                          '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', 0xa, 0,   0,   0};
-char data_020a4f50[16] = {'P', 'l', 'a', 'y', 'e', 'r', 'N', 'u', 'm', ' ', '=', ' ', '%', 'd', 0xa, 0};
-char data_020a4f60[16] = {'P', 'o', 'k', 'e', 'N', 'u', 'm', ' ', '=', ' ', '%', 'd', 0xa, 0, 0, 0};
 u8 data_020b940c[8];
 u8 data_020b9414[18];
 u8 data_020b9426[1];
@@ -149,9 +144,9 @@ void CCommuWirelessScene::func_02047974() {
                     case 8:
                     case 9: {
                         struct Unkov003_0211de04 g = data_ov003_0211de04;
-                        func_020474c0(data_020a4f24);
-                        func_020474c0(data_020a4f50, g.mUnk_00);
-                        func_020474c0(data_020a4f60, g.mUnk_1c);
+                        func_020474c0("-------- capture parent info -----------\n");
+                        func_020474c0("PlayerNum = %d\n", g.mUnk_00);
+                        func_020474c0("PokeNum = %d\n", g.mUnk_1c);
                         MIi_CpuCopyFast(&data_ov003_0211de04, &p->mUnk_28_J, 0x2c);
                         break;
                     }
@@ -263,4 +258,3 @@ void CCommuWirelessScene::func_02047974() {
     DC_FlushRange(data_020b99f8->vfunc_84(), sizeof(struct Unk020422a4N));
     data_020b99f8->vfunc_64();
 }
-

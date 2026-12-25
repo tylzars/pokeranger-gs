@@ -45,9 +45,6 @@ struct Unkov003_02118c30E {
 };
 
 u8 data_ov003_0211dd6c[12] = "InitBase";
-u8 data_ov003_0211ddc4[28] = {0x53, 0x74, 0x61, 0x66, 0x66, 0x72, 0x6f, 0x6c, 0x6c, 0x43, 0x6f, 0x6e, 0x74, 0x65,
-                              0x78, 0x74, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0};
-
 void CStaffrollContext::func_v5() {
     struct Unkov003_02118c30 *a0 = (Unkov003_02118c30 *) this;
     struct Unkov003_02118c30E **v1;
@@ -183,7 +180,7 @@ void CStaffrollContext::func_v8(s32 a1) {
     data_020b6468.func_02023648(7);
     data_020b6468.func_02023648(0xb);
     ((struct Unk02010668 * (*) (...)) func_0200e724)((Unk0200e724Z *) v3, 0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
-    data_020aa2d4->func_02002960(1, (void *) data_ov003_0211ddc4, 0x106, (void *) data_ov003_0211dd6c);
+    data_020aa2d4->func_02002960(1, (void *) "StaffrollContext.cpp", 0x106, (void *) data_ov003_0211dd6c);
     for (v1 = 0; v1 <= 0xa; v1++) {
         ((void *(*) (...)) func_0200e9cc)(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
@@ -203,7 +200,6 @@ struct Unkov003_0211929c {
 };
 
 extern u8 data_ov003_0211dd6c[];
-extern u8 data_ov003_0211ddc4[];
 
 Unkov003_02119264::Unkov003_02119264() : mUnk_9c(0), mUnk_a0(0), mUnk_a4(0), mUnk_ac(0xe49) {}
 
@@ -263,7 +259,6 @@ void CStaffrollContext::func_v1(s32 a1) {
 }
 
 extern u8 data_ov003_0211dd6c[];
-extern u8 data_ov003_0211ddc4[];
 
 void func_ov003_021193f4(Unkov003_021193f4_2 *a0, s32 a1) {
     s32 v1;

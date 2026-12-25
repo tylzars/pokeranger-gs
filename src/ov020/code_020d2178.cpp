@@ -12,8 +12,6 @@
 #include "code_02076ecc.h"
 #include "registers.h"
 
-u8 data_ov020_020d2bc4[8] = "%s%s";
-
 void CNameEntryScene::func_ov020_020d2178() {
     UnkStruct_020aa770 *pD = &data_020aa770;
 
@@ -64,7 +62,6 @@ struct Unkov020_020d2328X {
     /* 04 */ s32 mUnk_04;
 };
 
-extern u8 data_ov020_020d2bc4[];
 s32 func_0202208c(...);
 void CNameEntryScene::func_ov020_020d2328() {
     s32 v1;
@@ -108,7 +105,7 @@ void CNameEntryScene::func_ov020_020d2328() {
         v7 = ((struct Unkov020_020d2328X *) &data_020bd32c);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
         v8 = (((struct Unkov020_020d2328X *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
-        OS_SPrintf((char *) sp14, (const char *) data_ov020_020d2bc4, v8 + 4,
+        OS_SPrintf((char *) sp14, (const char *) "%s%s", v8 + 4,
                    (s32) func_0200918c((void *) v3, (struct Unk02026704Y *) 0x10000ff, 0xe));
         mUnk_14.func_02016750(0, 0x52, (char *) sp14, 0x60, 0, 0xb, 1, 0);
         mUnk_14.func_02016750(0, 0x53,

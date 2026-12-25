@@ -42,10 +42,6 @@
 extern u8 data_ov024_020d1230[];
 
 u8 data_ov024_020d11e0[16] = "LoadResource";
-u8 data_ov024_020d1294[44] = {0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x53, 0x65, 0x6c, 0x65, 0x63, 0x74, 0x53, 0x63, 0x65,
-                              0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0,    0,
-                              0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
-
 CPlayerSelectScene::CPlayerSelectScene() {
     mUnk_68 = -1;
     mUnk_6c = 0;
@@ -86,11 +82,11 @@ void CPlayerSelectScene::func_v9() {
 }
 
 extern u8 data_ov024_020d11e0[];
-extern u8 data_ov024_020d1294[];
 
 void CPlayerSelectScene::func_v10() {
     struct Unk0200a910 b0;
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov024_020d1294, 0x8f, data_ov024_020d11e0);
+    ((CBinaryFileLoadManage *) data_020aa2d4)
+        ->func_02002960(0, (u8 *) "PlayerSelectScene.cpp", 0x8f, data_ov024_020d11e0);
     b0.mUnk_00 = 2;
     b0.func_0200a8b8(&b0.mUnk_04, 0x253c, 0);
     b0.func_0200a8b8(&b0.mUnk_20, 0x253e, 0);

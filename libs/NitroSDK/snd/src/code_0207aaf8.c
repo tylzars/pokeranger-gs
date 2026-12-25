@@ -36,14 +36,14 @@ void SND_CommandInit(void) {
     sCommandFreeList.mUnk_18 = 0;
     sCommandFreeList.mUnk_20 = 1;
     sCommandFreeList.mUnk_04 = 0;
-    SNDi_SharedWork = (SNDSharedWork *) &data_020c6980;
-    SNDi_InitSharedWork((SNDSharedWork *) (&data_020c6980));
+    SNDi_SharedWork = &data_020c6980;
+    SNDi_InitSharedWork(&data_020c6980);
     v2 = (struct Unk0207ad8c *) SND_AllocCommand(1);
     if (!v2) {
         return;
     }
     v2->mUnk_04 = 0x1d;
-    v2->mUnk_08 = (struct Unk020c8460B *) SNDi_SharedWork;
+    v2->mUnk_08 = SNDi_SharedWork;
     SND_PushCommand((SNDCommand *) v2);
     SND_FlushCommand(1);
 }
@@ -89,4 +89,4 @@ const SNDCommand *SND_RecvCommandReply(u32 a0) {
     OS_RestoreInterrupts(v1);
     return v4;
 }
-struct Unk020c8460B data_020c6980 __attribute__((aligned(32)));
+SNDSharedWork data_020c6980 __attribute__((aligned(32)));

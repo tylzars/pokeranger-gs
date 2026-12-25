@@ -63,8 +63,5 @@ public:
     /* b04 */ u8 pad_b04[0x4];
 };
 
-extern char data_020a4f24[];
-extern char data_020a4f50[];
-extern char data_020a4f60[];
 extern struct Unk020b99fc *data_020b99fc;
 extern struct Unkov003_0211de04 data_ov003_0211de04;

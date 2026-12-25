@@ -18,8 +18,6 @@
 
 u8 data_ov004_022b2a98[44] = "StartParent - new child (aid %x) connected\n";
 u8 data_ov004_022b2ac4[44] = "StartParent - child (aid %x) disconnected\n";
-u8 data_ov004_022b2b10[48] = "DWCi_MOV_WH_StateInStartParentKeyShare failed\n";
-
 s32 func_ov004_02293aa0(void) {
     s32 v1;
 
@@ -217,7 +215,7 @@ void func_ov004_02293e58(struct Unkov004_02293e58 *a0) {
                     }
                     v3 = gWhPrintFunction.mUnk_00;
                     if (v3 != 0) {
-                        v3(0x8000000, (const char *) data_ov004_022b2b10);
+                        v3(0x8000000, (const char *) "DWCi_MOV_WH_StateInStartParentKeyShare failed\n");
                     }
                     SetWhState(9);
                     return;

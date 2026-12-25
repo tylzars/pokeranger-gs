@@ -22,8 +22,6 @@ u8 data_020a5700[4] = "%s\n";
 u8 data_020a5704[48] = "StartParent - new child (aid 0x%x) connected\n";
 u8 data_020a5734[48] = "StartParent - child (aid 0x%x) disconnected\n";
 u8 data_020a5764[60] = "StartParent - child (aid 0x%x) disconnected from myself\n";
-u8 data_020a57c0[40] = "WH_StateInStartParentKeyShare failed\n";
-
 const char *data_020a5600[34] = {"WH_SYSSTATE_STOP",
                                  "WH_SYSSTATE_IDLE",
                                  "WH_SYSSTATE_SCANNING",
@@ -374,7 +372,7 @@ void func_02049bf0(WirelessMessage *a0) {
                         }
                         v5 = data_020ba620.mUnk_1c;
                         if (v5 != 0) {
-                            v5(data_020a57c0);
+                            v5((u8 *) "WH_StateInStartParentKeyShare failed\n");
                         }
                         func_0204978c(9);
                         return;

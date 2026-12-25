@@ -13,21 +13,6 @@ struct Unk0204a9e0Z {
     /* 6 */ u8 pad_06[0x2];
 };
 
-extern u8 data_020a5854[];
-extern u8 data_020a588c[];
-extern u8 data_020a58a4[];
-extern u8 data_020a58bc[];
-extern u8 data_020a58cc[];
-extern u8 data_020a58f4[];
-extern u8 data_020a5924[];
-extern u8 data_020a5950[];
-extern u8 data_020a5964[];
-extern u8 data_020a5984[];
-extern u8 data_020a59a0[];
-extern u8 data_020a59b8[];
-extern u8 data_020a59e0[];
-extern u8 data_020a5a14[];
-extern u8 data_020a5a30[];
 extern u8 data_020bba60[] __attribute__((aligned(32)));
 
 void func_0204a018(WirelessMessage *a0);

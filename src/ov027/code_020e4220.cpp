@@ -21,9 +21,6 @@ s32 data_ov027_020eadd4;
 u32 data_ov027_020eabdc = 0;
 #pragma explicit_zero_data reset
 
-u8 data_ov027_020eabe0[] = "Memory allocation failure";
-u8 data_ov027_020eabfc[] = "deque:: length error";
-
 struct Unkov027_020e3a00 {
     /* 00 */ struct Unk02062598 *mUnk_00;
     /* 04 */ struct Unk02016900 *mUnk_04;
@@ -132,7 +129,7 @@ static inline s32 *func_ov027_020e44a8_inline2() {
     s32 *v1 = (s32 *) operator new(0x3fc);
 
     if (!v1) {
-        printf((const char *) data_ov027_020eabe0);
+        printf((const char *) "Memory allocation failure");
         func_0208da10();
     }
     return v1;
@@ -160,7 +157,7 @@ void func_ov027_020e44a8(Unkov027_020dfe50 *a0, u32 a1) {
     }
     if (v1 * 0x33 > func_ov027_020e44a8_inline() ||
         (a0->mUnk_08.mUnk_08 == 0 ? 0 : (a0->mUnk_08.mUnk_08 - 1) * 0x33) > func_ov027_020e44a8_inline() - v1 * 0x33) {
-        func_ov027_020dff90(data_ov027_020eabfc);
+        func_ov027_020dff90((u8 *) "deque:: length error");
     }
     u32 v3 = a0->mUnk_08.func_ov027_020dec64_inline5();
     if (v1 + a0->mUnk_08.mUnk_08 <= v3) {

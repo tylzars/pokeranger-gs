@@ -9,7 +9,6 @@ struct Unkov004_022afa94 {
 
 extern const u8 data_ov004_022afa84[];
 extern const struct Unkov004_022afa94 data_ov004_022afa94[7];
-extern u8 data_ov004_022b2254[];
 
 void func_ov004_02288aa0(void);
 void func_ov004_02288b20(void);

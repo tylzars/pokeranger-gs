@@ -17,10 +17,6 @@
 #include "ov004/code_022971ac.h"
 #include "ov004/jb5_info.h"
 
-u8 data_ov004_022b1ff8[32] = "%02X-%02X-%02X-%02X-%02X-%02X";
-u8 data_ov004_022b2018[20] = "%04d-%04d-%04d-%04d";
-u8 data_ov004_022b202c[20] = "-------------------";
-
 void func_ov004_02283214(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;
@@ -61,10 +57,6 @@ struct Unkov004_022832fcX {
     /* 08 */ s32 pad_08[3];
 };
 
-extern u8 data_ov004_022b1ff8[];
-extern u8 data_ov004_022b2018[];
-extern u8 data_ov004_022b202c[];
-
 void func_ov004_022832fc(void) {
     Unkov004_02296dfc *v1;
     s32 v2;
@@ -82,7 +74,7 @@ void func_ov004_022832fc(void) {
 
     v1 = (Unkov004_02296dfc *) func_ov004_02296bfc(0, 0);
     OS_GetMacAddress(mac);
-    func_02076f0c(sp1a, 0x14, data_ov004_022b1ff8, mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+    func_02076f0c(sp1a, 0x14, (u8 *) "%02X-%02X-%02X-%02X-%02X-%02X", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
     func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     func_ov004_0229701c(v1, 8, 0x40, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
     DWCi_BM_GetWiFiInfo((DWCWiFiInfo *) &sp68);
@@ -94,10 +86,11 @@ void func_ov004_022832fc(void) {
             sp58.mUnk_00[2 - v6] = time % 10000;
             time /= 10000;
         }
-        func_02076f0c(sp1a, 0x14, data_ov004_022b2018, sp58.mUnk_00[0], sp58.mUnk_04, sp58.mUnk_08, sp58.mUnk_0c);
+        func_02076f0c(sp1a, 0x14, (u8 *) "%04d-%04d-%04d-%04d", sp58.mUnk_00[0], sp58.mUnk_04, sp58.mUnk_08,
+                      sp58.mUnk_0c);
         func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     } else {
-        func_02076f0c(sp1a, 0x14, data_ov004_022b202c, 0);
+        func_02076f0c(sp1a, 0x14, (u8 *) "-------------------", 0);
         func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     }
     func_ov004_0229701c(v1, 8, 0x78, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);

@@ -41,8 +41,6 @@ struct Unkov027_020e4984 {
 /* pairs of a message and the number that goes with it */
 extern const s32 data_ov027_020ea35c[66];
 extern u32 data_ov027_020eabdc;
-extern u8 data_ov027_020eabe0[];
-extern u8 data_ov027_020eabfc[];
 extern s32 data_ov027_020eadd4;
 
 void func_ov027_020e4220(struct Unkov027_020e3a00 *a0, s32 a1, s32 a2);

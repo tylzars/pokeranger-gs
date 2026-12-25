@@ -22,8 +22,6 @@
 #include "main/code_02000b98.h"
 #include "main/code_020023ac.h"
 
-u8 data_ov028_020dd280[12] = "%c%03d_%02d";
-
 void func_ov028_020d5ac4(u8 *a0) {
     struct Unk0200a910 b0;
 
@@ -235,8 +233,6 @@ void CDemoLargeBmpMap::func_ov028_020d5ebc(void *a1) {
     mUnk_e1d0 = 0;
 }
 
-extern u8 data_ov028_020dd280[];
-
 void CDemoLargeBmpMap::func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v2;
     s32 v3;
@@ -246,7 +242,7 @@ void CDemoLargeBmpMap::func_ov028_020d6184(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 
     s32 v1 __attribute__((aligned(4))) = a4;
     v2 = a5;
-    OS_SPrintf((char *) sp4, (const char *) data_ov028_020dd280, a1 + 0x6d, a2, a3);
+    OS_SPrintf((char *) sp4, (const char *) "%c%03d_%02d", a1 + 0x6d, a2, a3);
     ((CDemoLargeBmpMap *) this)->func_ov028_020d5d20(sp4);
     mUnk_e1f8 = data_020a9800(mUnk_e1e8, 0, 0);
     v3 = data_020a9808(mUnk_e1ec, 0, 0);

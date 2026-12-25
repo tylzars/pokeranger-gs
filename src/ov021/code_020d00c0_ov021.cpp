@@ -23,8 +23,6 @@
 #include "gx_inlines.h"
 
 u8 data_ov021_020d26ec[16] = "InitGraphics";
-u8 data_ov021_020d2750[24] = "NameEntryUsScene.cpp";
-
 CNameEntryUsScene::CNameEntryUsScene() {
     data_020b617c.func_02021d7c();
     data_020b617c.func_02021968(0x31);
@@ -37,7 +35,7 @@ void CNameEntryUsScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 
-    data_020aa2d4->func_02002960(0, (void *) data_ov021_020d2750, 0x3d, (void *) data_ov021_020d26ec);
+    data_020aa2d4->func_02002960(0, (void *) "NameEntryUsScene.cpp", 0x3d, (void *) data_ov021_020d26ec);
     data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
