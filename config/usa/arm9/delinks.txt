@@ -543,6 +543,36 @@ libs/NitroSDK/mi/src/code_0207a6dc.c:
     .text       start:0x0207a6dc end:0x0207a6f4
 
 // provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_0207a6f4.c:
+    complete
+    .text       start:0x0207a6f4 end:0x0207a7a4
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_0207a7c0.c:
+    complete
+    .text       start:0x0207a7c0 end:0x0207aaf8
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_0207ad04.c:
+    complete
+    .text       start:0x0207ad04 end:0x0207b2f4
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/snd_work.c:
+    complete
+    .text       start:0x0207b320 end:0x0207b3c4
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/sound_bank_wave_archive.c:
+    complete
+    .text       start:0x0207b434 end:0x0207b600
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_0207b7b0.c:
+    complete
+    .text       start:0x0207b7b0 end:0x0207b828
+
+// provisional: file name and boundaries
 libs/NitroSDK/pxi/src/code_0207b834.c:
     complete
     .text       start:0x0207b834 end:0x0207bba0
