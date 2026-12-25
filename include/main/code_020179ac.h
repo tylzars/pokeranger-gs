@@ -286,7 +286,7 @@ struct Unk02017f7cY {
     /* 2364 */ struct Unk0201b7f8Y *mUnk_2364;
 };
 
-struct Unk02017fe0Scroll {
+struct Unk02017fe0B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -301,7 +301,7 @@ struct Unk02017fe0Scroll {
 struct Unk02017fe0Z {
     /* 000 */ s32 pad_00[1016];
     /* fe0 */ struct Unk02019d7c *mUnk_fe0;
-    /* fe4 */ struct Unk02017fe0Scroll mUnk_fe4[4];
+    /* fe4 */ struct Unk02017fe0B mUnk_fe4[4];
 };
 
 struct Unk02017fe0Y {

@@ -32,14 +32,14 @@ struct Unk020678a4 {
 
 struct IUnk02067768;
 
-struct Unk020677d8C_2 {
+struct Unk020677d8B {
     /* 00 */ u8 pad_00[0x1];
 };
 
 struct Unk020677d8 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct IUnk02067768 *mUnk_04;
-    /* 08 */ struct Unk020677d8C_2 mUnk_08;
+    /* 08 */ struct Unk020677d8B mUnk_08;
 };
 
 extern u8 data_020a97f4[];
