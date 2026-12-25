@@ -1909,6 +1909,7 @@ data_ov004_022af8cc kind:data(any) addr:0x022af8cc
 data_ov004_022af8d8 kind:data(any) addr:0x022af8d8
 data_ov004_022af8e4 kind:data(any) addr:0x022af8e4
 data_ov004_022af8e6 kind:data(any) addr:0x022af8e6
+data_ov004_022af8e8 kind:data(any) addr:0x022af8e8
 data_ov004_022af8f6 kind:data(any) addr:0x022af8f6
 data_ov004_022af906 kind:data(any) addr:0x022af906
 data_ov004_022af91c kind:data(any) addr:0x022af91c
@@ -1927,6 +1928,8 @@ data_ov004_022afa0c kind:data(any) addr:0x022afa0c
 data_ov004_022afa24 kind:data(any) addr:0x022afa24
 data_ov004_022afa28 kind:data(any) addr:0x022afa28
 data_ov004_022afa38 kind:data(any) addr:0x022afa38
+data_ov004_022afa3c kind:data(any) addr:0x022afa3c
+data_ov004_022afa40 kind:data(any) addr:0x022afa40
 data_ov004_022afa50 kind:data(any) addr:0x022afa50
 data_ov004_022afa64 kind:data(any) addr:0x022afa64
 @178 kind:data(any) addr:0x022afa70 local
@@ -1941,10 +1944,12 @@ data_ov004_022afac8 kind:data(any) addr:0x022afac8
 data_ov004_022afad0 kind:data(any) addr:0x022afad0
 data_ov004_022afade kind:data(any) addr:0x022afade
 data_ov004_022afaee kind:data(any) addr:0x022afaee
+data_ov004_022afaf0 kind:data(any) addr:0x022afaf0
 data_ov004_022afb00 kind:data(any) addr:0x022afb00
 data_ov004_022afb15 kind:data(any) addr:0x022afb15
 data_ov004_022afb2b kind:data(any) addr:0x022afb2b
 data_ov004_022afb42 kind:data(any) addr:0x022afb42
+data_ov004_022afb44 kind:data(any) addr:0x022afb44
 data_ov004_022afb5a kind:data(any) addr:0x022afb5a
 data_ov004_022afb8c kind:data(any) addr:0x022afb8c
 data_ov004_022afb94 kind:data(any) addr:0x022afb94
@@ -1974,6 +1979,7 @@ data_ov004_022afda0 kind:data(any) addr:0x022afda0
 data_ov004_022afda4 kind:data(any) addr:0x022afda4
 data_ov004_022afdb3 kind:data(any) addr:0x022afdb3
 data_ov004_022afdc2 kind:data(any) addr:0x022afdc2
+data_ov004_022afdc4 kind:data(any) addr:0x022afdc4
 data_ov004_022afdd8 kind:data(any) addr:0x022afdd8
 data_ov004_022afde0 kind:data(any) addr:0x022afde0
 data_ov004_022afdec kind:data(any) addr:0x022afdec
@@ -2725,3 +2731,4 @@ data_ov004_022f465c kind:bss addr:0x022f465c
 data_ov004_022f4674 kind:bss addr:0x022f4674
 gWcmRssiIndex kind:bss addr:0x022f467c
 gWcmRssi kind:bss addr:0x022f4680
+data_ov004_022f4690 kind:bss addr:0x022f4690
