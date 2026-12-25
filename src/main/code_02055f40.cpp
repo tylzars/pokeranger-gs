@@ -15,16 +15,11 @@
 #include "main/code_02053858.h"
 #include "main/code_0205f000.h"
 #include "ov003/code_020d3f24.h"
+#include "ov003/code_0210cff4.h"
 
 struct CPlayerGauge *data_020bd31c;
 
 inline CCsv2BinData::~CCsv2BinData() {}
-
-struct Unk020126e4B_4 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-};
 
 struct Unk02055f40 {
     /* 000 */ u8 pad_00[0x64];
@@ -107,14 +102,14 @@ struct Unk02056300Z {
 };
 
 s32 func_02055f40(struct Unk02055f40 *a0, Unk020031ac *a1) {
-    struct Unk020126e4B_4 *v2;
+    struct Unk020126e4B *v2;
 
     if (a0->mUnk_180->mUnk_19 == 0) {
         s32 v1 = 1;
         if ((a0->mUnk_6c & 8) != 0) {
             v1 = 2;
         }
-        v2 = (struct Unk020126e4B_4 *) (s32) func_020126e4((struct Unk02012214 *) &a0->mUnk_188->mUnk_20, v1);
+        v2 = (struct Unk020126e4B *) (s32) func_020126e4((struct Unk02012214 *) &a0->mUnk_188->mUnk_20, v1);
         if (v2) {
             {
                 s32 dx = (s32) (((s64) (v2->mUnk_00 << 4) * a0->mUnk_188->mUnk_148.mUnk_18 + 0x800) >> 12);
@@ -150,11 +145,11 @@ s32 func_02055f40(struct Unk02055f40 *a0, Unk020031ac *a1) {
 }
 
 s32 func_020560d4(struct Unk02054fe4 *a0, Unk020031ac *a1) {
-    struct Unk020126e4B_4 *v2;
-    struct Unk020126e4B_4 *v10;
+    struct Unk020126e4B *v2;
+    struct Unk020126e4B *v10;
 
     if (a0->mUnk_180->mUnk_19 == 0) {
-        v2 = (struct Unk020126e4B_4 *) (s32) func_020126e4((struct Unk02012214 *) &a0->mUnk_188->mUnk_20, 3);
+        v2 = (struct Unk020126e4B *) (s32) func_020126e4((struct Unk02012214 *) &a0->mUnk_188->mUnk_20, 3);
         if (v2) {
             {
                 s32 dx = (s32) (((s64) (v2->mUnk_00 << 4) * a0->mUnk_188->mUnk_148.mUnk_18 + 0x800) >> 12);
@@ -164,7 +159,7 @@ s32 func_020560d4(struct Unk02054fe4 *a0, Unk020031ac *a1) {
                 a1->mUnk_04 = a0->mUnk_188->func_v11()->mUnk_04 - h + dy;
             }
         } else {
-            v10 = (struct Unk020126e4B_4 *) (s32) func_020126e4((struct Unk02012214 *) &a0->mUnk_188->mUnk_20, 1);
+            v10 = (struct Unk020126e4B *) (s32) func_020126e4((struct Unk02012214 *) &a0->mUnk_188->mUnk_20, 1);
             if (v10) {
                 {
                     s32 dx = (s32) (((s64) (v10->mUnk_00 << 4) * a0->mUnk_188->mUnk_148.mUnk_18 + 0x800) >> 12);
@@ -360,32 +355,19 @@ struct Unk020567a0 {
     /* 06 */ u16 mUnk_06;
 };
 
-struct Unk02056878_2 {
-    /* 0000 */ u8 pad_00[0xc];
-    /* 000c */ u16 mUnk_0c;
-    /* 000e */ u16 mUnk_0e;
-    /* 0010 */ u16 mUnk_10;
-    /* 0012 */ u16 mUnk_12;
-    /* 0014 */ u8 pad_14[0xc];
-    /* 0020 */ u8 mUnk_20;
-    /* 0021 */ u8 mUnk_21;
-    /* 0022 */ u8 pad_22[0x18eb];
-    /* 190d */ u8 mUnk_190d[0x4];
-};
-
 void func_020565c4(s32 a0, CCaptureActorDataManage *a1) {
-    struct Unk02056878_2 *v1;
-    struct Unk02056878_2 *v2;
+    struct Unk02056878 *v1;
+    struct Unk02056878 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = (struct Unk02056878_2 *) func_020567c0(
+    v1 = (struct Unk02056878 *) func_020567c0(
         (s32) ((Unk020b7c7c *) &data_020bd2c4),
         (s32) ((struct Unk020567a0 *) func_020567a0((s32) &data_020bd2c4, a0, 1))->mUnk_06);
     v2 = v1;
     if (v2) {
-        v1 = (Unk02056878_2 *) (v2->mUnk_12);
+        v1 = (Unk02056878 *) (v2->mUnk_12);
         if (v1) {
             (s32) func_0200e9cc((void *) a1, (s32) v1->mUnk_190d, (s32) 1, (s32) 0x65, (s32) 0, (s32) 0, (s32) 0,
                                 (s32) 0, (s32) 0, (s32) 0);

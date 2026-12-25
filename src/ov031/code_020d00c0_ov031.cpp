@@ -39,15 +39,6 @@ struct Unk020b6208 *func_020227d8(void);
 s32 func_02022800(u16 *a0);
 s32 func_020228ec(struct Unk020228ec *a0, s32 a1);
 
-struct Unk0205f364_3 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-};
-
 extern u8 data_020bd3f4[];
 extern u8 data_ov031_020d0648[];
 
@@ -69,7 +60,7 @@ static inline void Set31_(struct Xy31_ *p, s32 a, s32 b) {
 }
 void CSaveBetweenChaptersScene::func_v10() {
     s32 v1;
-    struct Unk0205f364_3 *v2;
+    struct Unk0205f364 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -96,7 +87,7 @@ void CSaveBetweenChaptersScene::func_v10() {
     b0.func_0200a8f0();
     b0.func_0200a900();
     v1 = *(u16 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x32);
-    v2 = (struct Unk0205f364_3 *) func_0205f364((void *) data_020bd3f4, v1);
+    v2 = (struct Unk0205f364 *) func_0205f364((void *) data_020bd3f4, v1);
     data_020bd32c.func_0205c310();
     func_0205c668((s32) &data_020bd32c);
     *(u16 *) ((u8 *) (s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x2c) = *(u16 *) ((u8 *) v2);

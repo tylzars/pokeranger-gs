@@ -34,18 +34,6 @@
 #include "ov028/code_020d9310.h"
 #include "gx_inlines.h"
 
-struct Unkov003_0211e4dc_17 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ s32 mUnk_34;
-};
-
 struct Unkov028_020d2c7c_6 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x4];
@@ -72,7 +60,7 @@ struct Unkov028_020d2924_3 {
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x8];
     /* 178 */ s32 mUnk_178;
-    /* 17c */ struct Unkov003_0211e4dc_17 mUnk_17c;
+    /* 17c */ struct Unkov003_0211e4dc mUnk_17c;
     /* 1b4 */ u8 mUnk_1b4[0x10];
     /* 1c4 */ s32 mUnk_1c4;
     /* 1c8 */ s32 mUnk_1c8;
@@ -324,13 +312,6 @@ s32 func_ov028_020da564(struct Unkov028_020da564Z *a0) {
     return v7;
 }
 
-struct Unkov028_020da8ac_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unkov028_020da71c_2 {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ struct Unkov028_020da71cD *mUnk_04;
@@ -339,8 +320,8 @@ struct Unkov028_020da71c_2 {
     /* 08e8 */ u8 pad_8e8[0x8];
     /* 08f0 */ struct Unkov028_020da71cD *mUnk_8f0;
     /* 08f4 */ u8 pad_8f4[0x12f4];
-    /* 1be8 */ struct Unkov028_020da8ac_2 mUnk_1be8;
-    /* 1bf8 */ struct Unkov028_020da8ac_2 mUnk_1bf8;
+    /* 1be8 */ struct Unkov028_020da8ac mUnk_1be8;
+    /* 1bf8 */ struct Unkov028_020da8ac mUnk_1bf8;
     /* 1c08 */ s32 mUnk_1c08;
 };
 

@@ -276,16 +276,12 @@ void func_02001e7c(s32 a0, s32 a1) {
     GX_HBlankIntr(0);
 }
 
-struct Unk02076ae4_3 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
 struct Unk027e0000_3 {
     /* 0000 */ s32 mUnk_00[3552];
     /* 3780 */ s32 mUnk_3780;
     /* 3784 */ u8 pad_3784[0x7f8];
     /* 3f7c */ s32 mUnk_3f7c;
-    /* 3f80 */ struct Unk02076ae4_3 mUnk_3f80;
+    /* 3f80 */ struct Unk02076ae4 mUnk_3f80;
     /* 3f81 */ u8 pad_3f81[0x77];
     /* 3ff8 */ s32 mUnk_3ff8;
 };
@@ -443,26 +439,10 @@ void CBinaryFileLoadManage::func_02002218() {
     MIi_CpuClearFast(0, &mUnk_60[0], 0x3c0);
 }
 
-struct Unk0207d590_3 {
-    /* 00 */ struct Unk0207bb44 *mUnk_00;
-    /* 04 */ struct Unk0207d590_3 *mUnk_04;
-    /* 08 */ struct Unk0207d1bc *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18[0xc];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-};
-
 struct Unk02002254 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0207d590_3 mUnk_08;
+    /* 08 */ struct Unk0207d590 mUnk_08;
     /* 44 */ u8 pad_44[0xc];
     /* 50 */ u8 mUnk_50[0x4];
     /* 54 */ s32 mUnk_54;

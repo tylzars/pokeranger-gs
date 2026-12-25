@@ -12,12 +12,6 @@
 #include "ov003/code_020d25ac.h"
 #include "g3_inlines.h"
 
-struct Unkov003_020e7e10Z_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 pad_05[0x3];
-};
-
 struct Unkov003_020e7e10Y {
     /* 00 */ u8 pad_00[0x3d];
     /* 3d */ u8 mUnk_3d;
@@ -26,7 +20,7 @@ struct Unkov003_020e7e10Y {
     /* 40 */ u8 pad_40[0x2];
     /* 42 */ u16 mUnk_42;
     /* 44 */ s32 pad_44[1];
-    /* 48 */ struct Unkov003_020e7e10Z_2 mUnk_48[4];
+    /* 48 */ struct Unkov003_020e7e10Z mUnk_48[4];
     /* 68 */ s32 pad_68[1];
     /* 6c */ u8 mUnk_6c;
 };

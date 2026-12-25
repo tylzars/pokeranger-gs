@@ -17,6 +17,7 @@
 #include "ov023/code_020d7d58.h"
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
+#include "ov003/code_0210cff4.h"
 
 u8 data_ov023_020d8e58[8] = "main";
 
@@ -238,12 +239,6 @@ struct Unkov023_020d1cc8 {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk020126e4B_3 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-};
-
 struct Unkov023_020d1d98 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -261,7 +256,7 @@ s32 func_ov023_020d1cc8(struct Unkov023_020d1cc8 *a0) {
     s32 v7;
     CActor *v4;
     struct Unk020c15a8_11 *v5;
-    struct Unk020126e4B_3 *v6;
+    struct Unk020126e4B *v6;
 
     v5 = (struct Unk020c15a8_11 *) data_ov023_020d9470.mUnk_1868;
     v1.mUnk_00 = a0->mUnk_04 << 0xc;
@@ -271,7 +266,7 @@ s32 func_ov023_020d1cc8(struct Unkov023_020d1cc8 *a0) {
     v4 = (CActor *) func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != NULL && v5 != NULL) {
         v4->func_v11();
-        v6 = (struct Unk020126e4B_3 *) func_020126e4((struct Unk02012214 *) &v4->mUnk_20, 1);
+        v6 = (struct Unk020126e4B *) func_020126e4((struct Unk02012214 *) &v4->mUnk_20, 1);
         v2.mUnk_00 = 0;
         v2.mUnk_04 = 0;
         if (v6 != NULL) {

@@ -34,12 +34,6 @@ struct Unk0204b9a8 *func_0204b9a8(struct Unk0202272c *a0, s32 a1) {
     return (struct Unk0204b9a8 *) func_02022754((struct Unk020bcf34_2 *) a0, a1);
 }
 
-struct Unk0204b9a8_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04[3];
-    /* 0a */ s16 mUnk_0a[1];
-};
-
 static inline u32 data_020c20bc_inline_swapped(u16 m) {
     u32 v = data_020c20bc.mUnk_00 * data_020c20bc.mUnk_04 + data_020c20bc.mUnk_08;
 
@@ -51,7 +45,7 @@ static inline u32 data_020c20bc_inline_swapped(u16 m) {
     return v;
 }
 s32 func_0204b9b4(u8 *a0, s32 a1) {
-    struct Unk0204b9a8_2 *v1;
+    struct Unk0204b9a8 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -60,7 +54,7 @@ s32 func_0204b9b4(u8 *a0, s32 a1) {
     u16 v9;
     s32 v10;
 
-    v1 = (struct Unk0204b9a8_2 *) func_0204b9a8((struct Unk0202272c *) a0, a1);
+    v1 = (struct Unk0204b9a8 *) func_0204b9a8((struct Unk0202272c *) a0, a1);
     s32 sum = 0;
     for (s32 i = 0; i < 3; i++) {
         sum += v1->mUnk_04[i];

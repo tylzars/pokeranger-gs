@@ -20,6 +20,7 @@
 #include "main/code_02010000.h"
 #include "gx_inlines.h"
 #include "g3_inlines.h"
+#include "ov023/code_020d0d98.h"
 
 const u8 data_ov023_020d8884[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 const u8 data_ov023_020d889c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};
@@ -406,24 +407,7 @@ void func_ov023_020d5fcc(struct Unkov023_020d5fcc_2 *a0) {
     a0->mUnk_94 ^= 1;
 }
 
-struct Unkov023_020d60ecB_2 {
-    /* 00 */ u8 pad_00[0x600];
-};
-
-struct Unkov023_020d60ec_2 {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x20];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u8 pad_4c[0x20];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 pad_70[0x20];
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ struct Unkov023_020d60ecB_2 mUnk_98[1];
-};
-
-void func_ov023_020d60ec(struct Unkov023_020d60ec_2 *a0) {
+void func_ov023_020d60ec(struct Unkov023_020d60ec *a0) {
     MI_StopDma(2);
     reg_G2_BG1OFS = 0x1ff & (a0->mUnk_24 >> 0xc);
     reg_G2_BG2OFS = 0x1ff & (a0->mUnk_48 >> 0xc);

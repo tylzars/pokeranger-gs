@@ -23,15 +23,6 @@ u32 data_ov027_020eabdc = 0;
 u8 data_ov027_020eabe0[] = "Memory allocation failure";
 u8 data_ov027_020eabfc[] = "deque:: length error";
 
-struct Unkov027_020e4984_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov027_020e3ac0 **mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-};
-
 struct Unkov027_020e3a00 {
     /* 00 */ struct Unk02062598 *mUnk_00;
     /* 04 */ struct Unk02016900 *mUnk_04;
@@ -42,7 +33,7 @@ struct Unkov027_020e3a00 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ struct Unkov027_020e4984_2 mUnk_24;
+    /* 24 */ struct Unkov027_020e4984 mUnk_24;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;

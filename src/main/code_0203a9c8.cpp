@@ -17,39 +17,16 @@
 #include "main/code_0203271c.h"
 #include "main/code_0200ce30.h"
 
-struct Unk02030ad0B_12 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
-
-struct Unk02029298B_14 {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-};
-
 struct Unk0203a9c8 {
     /* 000 */ struct Unk0203a9c8B *mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 pad_08[0xa0];
-    /* 0a8 */ struct Unk02029298B_14 mUnk_a8;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x24];
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ u8 pad_f8[0x6c];
-    /* 164 */ struct Unk02030ad0B_12 mUnk_164;
+    /* 164 */ struct Unk02030ad0B mUnk_164;
     /* 170 */ u8 pad_170[0x4];
     /* 174 */ s32 mUnk_174;
     /* 178 */ u8 pad_178[0x24];
@@ -67,7 +44,7 @@ struct Unk0203a9c8B {
 struct Unk0203a9c8C {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x52];
-    /* 54 */ struct Unk02030ad0B_12 mUnk_54;
+    /* 54 */ struct Unk02030ad0B mUnk_54;
 };
 
 struct Unk0203a9c8Y {
@@ -162,32 +139,6 @@ void CEnvEffectEventSign::func_v29() {
     }
     a0->mUnk_f4 = a0->mUnk_f4 + 1;
 }
-
-struct Unk020293ecB_10 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unk0203ab90C_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x40];
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ u16 mUnk_4e;
-    /* 50 */ u8 pad_50[0x10];
-};
 
 typedef s32 (*FN)(...);
 

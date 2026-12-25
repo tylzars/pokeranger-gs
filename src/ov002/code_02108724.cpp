@@ -212,52 +212,6 @@ void CFieldUpperTarget::func_v3() {
     func_02009e60(sp1c);
 }
 
-struct Unkov002_02117438_7 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u8 pad_18[0x1];
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 pad_1b[0x1];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ s8 mUnk_23;
-    /* 24 */ s8 mUnk_24;
-    /* 25 */ s8 mUnk_25;
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 mUnk_32;
-    /* 33 */ u8 mUnk_33;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u8 mUnk_3e;
-    /* 3f */ u8 mUnk_3f;
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u8 pad_42[0x2];
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u8 pad_46[0x4];
-    /* 4a */ s8 mUnk_4a;
-    /* 4b */ s8 mUnk_4b;
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
-    /* 4e */ u8 mUnk_4e;
-    /* 4f */ u8 pad_4f[0x4];
-    /* 53 */ u8 mUnk_53;
-};
-
 struct Unk0205f2b4_2 {
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ u16 mUnk_02;
@@ -287,7 +241,7 @@ struct Unk0205f2b4_2 {
 void CFieldUpperTarget::func_v4() {
     s32 v1;
     s32 v4;
-    struct Unkov002_02117438_7 *v5;
+    struct Unkov002_02117438 *v5;
     s32 v6;
     struct Unk0205f2b4_2 *v7;
 
@@ -298,7 +252,7 @@ void CFieldUpperTarget::func_v4() {
         if (v4 < 0) {
             break;
         }
-        v5 = (struct Unkov002_02117438_7 *) data_020bd37c.func_0205f25c(v4);
+        v5 = (struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(v4);
         mUnk_23f8[v1] = v5->mUnk_3c;
         mUnk_2414[v1] = v5->mUnk_30;
         mUnk_2430[v1] = v5->mUnk_31;

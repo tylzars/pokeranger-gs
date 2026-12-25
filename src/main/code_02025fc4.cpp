@@ -6,6 +6,7 @@
 #include "main/code_02023108.h"
 #include "main/code_02029ac4.h"
 #include "unk_virtuals.h"
+#include "main/code_02006ae4.h"
 
 const u16 data_02096c60[5] = {0x1fca, 0x1fca, 0x2117, 0x1ff3, 0x2126};
 
@@ -398,15 +399,8 @@ void UnkStruct_020287f4::func_020266dc(s32 a1, s32 a2) {
     func_02026468(0, a1, a2);
 }
 
-struct Unk02026704Z_2 {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 pad_14[16];
-    /* 54 */ s32 (*mUnk_54)(...);
-};
-
 struct Unk02026704Y_2 {
-    /* 00 */ struct Unk02026704Z_2 *mUnk_00;
+    /* 00 */ struct Unk02026704Z *mUnk_00;
     /* 04 */ s32 pad_04[29];
     /* 78 */ s32 mUnk_78;
 };

@@ -129,34 +129,6 @@ void CEnvEffectVolcano::func_v29() {
     a0->mUnk_f4++;
 }
 
-struct Unk02029298B_9 {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-};
-
-struct Unk020293ecB_7 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 struct Unk02035a24 {
     /* 000 */ u8 pad_00[0x10];
     /* 010 */ s32 mUnk_10;
@@ -170,8 +142,8 @@ struct Unk02035a24 {
     /* 040 */ u8 pad_40[0x5e];
     /* 09e */ u16 mUnk_9e;
     /* 0a0 */ u8 pad_a0[0x8];
-    /* 0a8 */ struct Unk02029298B_9 mUnk_a8;
-    /* 0cc */ struct Unk020293ecB_7 mUnk_cc;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ u8 pad_e8[0x48];
     /* 130 */ s32 mUnk_130;
     /* 134 */ s32 mUnk_134;
@@ -256,16 +228,6 @@ void CEnvEffectVolcano::func_v20() {
     mUnk_74 = 0;
 }
 
-struct Unk02030ad0B_8 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
-
 struct Unk02035dcc_2 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -278,7 +240,7 @@ struct Unk02035dcc_2 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u8 mUnk_20[0x10];
-    /* 30 */ struct Unk02030ad0B_8 mUnk_30;
+    /* 30 */ struct Unk02030ad0B mUnk_30;
 };
 
 void CEnvEffectVolcano::func_v27(s32 a1) {
@@ -413,36 +375,6 @@ CEnvEffectVolcano::~CEnvEffectVolcano() {}
 
 CEnvEffectRuinThunderFilter::CEnvEffectRuinThunderFilter() {}
 
-struct Unk02030620_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x8];
-};
-
-struct Unk02030a88_3 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-};
-
 struct Unk02033dd8_2 {
     /* 000 */ u8 pad_00[0x7c];
     /* 07c */ s32 mUnk_7c;
@@ -455,13 +387,13 @@ struct Unk02033dd8_2 {
     /* 09e */ u8 pad_9e[0x2];
     /* 0a0 */ s32 mUnk_a0;
     /* 0a4 */ s32 mUnk_a4;
-    /* 0a8 */ struct Unk02029298B_9 mUnk_a8;
-    /* 0cc */ struct Unk020293ecB_7 mUnk_cc;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ u8 pad_f0[0x40];
-    /* 130 */ struct Unk02030ad0B_8 mUnk_130;
-    /* 13c */ struct Unk02030a88_3 mUnk_13c;
+    /* 130 */ struct Unk02030ad0B mUnk_130;
+    /* 13c */ struct Unk02030a88 mUnk_13c;
     /* 148 */ s32 mUnk_148;
     /* 14c */ s32 mUnk_14c;
     /* 150 */ s32 mUnk_150;
@@ -472,9 +404,9 @@ struct Unk02033dd8_2 {
     /* 168 */ s32 mUnk_168;
     /* 16c */ s32 mUnk_16c;
     /* 170 */ s32 mUnk_170;
-    /* 174 */ struct Unk02030ad0B_8 mUnk_174;
+    /* 174 */ struct Unk02030ad0B mUnk_174;
     /* 180 */ u8 pad_180[0xc];
-    /* 18c */ struct Unk02030620_3 mUnk_18c[1];
+    /* 18c */ struct Unk02030620 mUnk_18c[1];
 };
 
 extern const u8 data_0209c13c[];
@@ -496,11 +428,11 @@ void CEnvEffectRuinThunderFilter::func_v7(struct Unk02033348B *a1) {
 
 struct Unk02036048 {
     /* 000 */ u8 pad_00[0xa8];
-    /* 0a8 */ struct Unk02029298B_9 mUnk_a8;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ u8 pad_ec[0x44];
-    /* 130 */ struct Unk02030ad0B_8 mUnk_130;
+    /* 130 */ struct Unk02030ad0B mUnk_130;
     /* 13c */ u8 pad_13c[0x10];
     /* 14c */ s32 mUnk_14c;
 };
@@ -632,7 +564,7 @@ struct Unk02036330 {
     /* 09c */ u16 mUnk_9c;
     /* 09e */ u16 mUnk_9e;
     /* 0a0 */ u8 pad_a0[0x8];
-    /* 0a8 */ struct Unk02029298B_9 mUnk_a8;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x7c];
     /* 148 */ s32 mUnk_148;
     /* 14c */ s32 mUnk_14c;

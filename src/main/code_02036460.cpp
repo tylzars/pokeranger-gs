@@ -29,74 +29,6 @@ CEnvEffectVolcanoFilter::~CEnvEffectVolcanoFilter() {}
 
 CEnvEffectSnowFilter::CEnvEffectSnowFilter() {}
 
-struct Unk02030ad0B_14 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
-
-struct Unk02029298B_17 {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-};
-
-struct Unk020293ecB_13 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unk02030620_6 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x8];
-};
-
-struct Unk02030a88_5 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-};
-
 struct Unk02033dd8_4 {
     /* 000 */ u8 pad_00[0x7c];
     /* 07c */ s32 mUnk_7c;
@@ -109,13 +41,13 @@ struct Unk02033dd8_4 {
     /* 09e */ u8 pad_9e[0x2];
     /* 0a0 */ s32 mUnk_a0;
     /* 0a4 */ s32 mUnk_a4;
-    /* 0a8 */ struct Unk02029298B_17 mUnk_a8;
-    /* 0cc */ struct Unk020293ecB_13 mUnk_cc;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ u8 pad_f0[0x40];
-    /* 130 */ struct Unk02030ad0B_14 mUnk_130;
-    /* 13c */ struct Unk02030a88_5 mUnk_13c;
+    /* 130 */ struct Unk02030ad0B mUnk_130;
+    /* 13c */ struct Unk02030a88 mUnk_13c;
     /* 148 */ s32 mUnk_148;
     /* 14c */ s32 mUnk_14c;
     /* 150 */ s32 mUnk_150;
@@ -126,9 +58,9 @@ struct Unk02033dd8_4 {
     /* 168 */ s32 mUnk_168;
     /* 16c */ s32 mUnk_16c;
     /* 170 */ s32 mUnk_170;
-    /* 174 */ struct Unk02030ad0B_14 mUnk_174;
+    /* 174 */ struct Unk02030ad0B mUnk_174;
     /* 180 */ u8 pad_180[0xc];
-    /* 18c */ struct Unk02030620_6 mUnk_18c[1];
+    /* 18c */ struct Unk02030620 mUnk_18c[1];
 };
 
 void CEnvEffectSnowFilter::func_v7(struct Unk02033348B *a1) {
@@ -171,7 +103,7 @@ struct Unk0203654c {
     /* 09c */ u16 mUnk_9c;
     /* 09e */ u16 mUnk_9e;
     /* 0a0 */ u8 pad_a0[0x8];
-    /* 0a8 */ struct Unk02029298B_17 mUnk_a8;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x7c];
     /* 148 */ s32 mUnk_148;
     /* 14c */ s32 mUnk_14c;
@@ -242,15 +174,6 @@ CEnvEffectSnowFilter::~CEnvEffectSnowFilter() {}
 
 CEnvEvRecollection::CEnvEvRecollection() {}
 
-struct Unk020366d0Z_2 {
-    /* 00 */ s32 pad_00[3];
-};
-
-struct Unk020366d0Y_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3f];
-};
-
 struct Unk020366d0X {
     /* 000 */ s32 pad_00[31];
     /* 07c */ s32 mUnk_7c;
@@ -275,9 +198,9 @@ struct Unk020366d0X {
     /* 168 */ s32 mUnk_168;
     /* 16c */ s32 mUnk_16c;
     /* 170 */ s32 mUnk_170;
-    /* 174 */ struct Unk020366d0Z_2 mUnk_174;
+    /* 174 */ struct Unk020366d0Z mUnk_174;
     /* 180 */ s32 pad_180[3];
-    /* 18c */ struct Unk020366d0Y_2 mUnk_18c[1];
+    /* 18c */ struct Unk020366d0Y mUnk_18c[1];
 };
 
 struct Unk020366d0W {
@@ -374,7 +297,7 @@ struct Unk02036874 {
     /* 02c */ u8 pad_2c[0x10];
     /* 03c */ s32 mUnk_3c;
     /* 040 */ u8 pad_40[0x68];
-    /* 0a8 */ struct Unk02029298B_17 mUnk_a8;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x90];
     /* 15c */ s32 mUnk_15c;
     /* 160 */ s32 mUnk_160;
@@ -448,15 +371,6 @@ void CEnvEffectPrimTriSurfaceWater::func_v7(struct Unk02033348B *a1) {
     mUnk_154 = 0;
     CEnvEffectBase::func_v18(0, -1);
 }
-
-struct Unk02033a30B_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-};
 
 const u8 data_0209c1b4[12] = {3, 0, 0, 0, 0, 0, 0, 1, 0, 8, 0, 0};
 

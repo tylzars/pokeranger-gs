@@ -654,12 +654,6 @@ void CMenuButton::func_v3() {
     mUnk_18 = v3 >> 0xc;
 }
 
-struct Unk0200b95c_5 {
-    /* 00 */ u8 pad_00[0x6b];
-    /* 6b */ u8 mUnk_6b;
-    /* 6c */ u8 pad_6c[0x1c];
-};
-
 struct Unk0201a8c8 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -669,7 +663,7 @@ struct Unk0201a8c8 {
     /* 1c */ u8 pad_1c[0x10];
     /* 2c */ struct Unk0201a8c8B_2 *mUnk_2c;
     /* 30 */ u8 pad_30[0x4];
-    /* 34 */ struct Unk0200b95c_5 mUnk_34;
+    /* 34 */ struct Unk0200b95c mUnk_34;
 };
 
 struct Unk0201a8c8B_2 {

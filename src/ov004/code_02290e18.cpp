@@ -20,31 +20,12 @@
 #include "ov004/code_022963c4.h"
 #include "ov004/code_02291188.h"
 #include "code_0206deb0.h"
+#include "main/code_0200191c.h"
+#include "main/code_0201cfa4.h"
 
 const u8 data_ov004_022afdb3[3][5] = {{0x2, 0x1, 0x3, 0x1, 0x3}, {0x5, 0x1, 0x4, 0x1, 0x5}, {0x7, 0x1, 0x7, 0x1, 0x6}};
 
 const u8 data_ov004_022afda4[3][5] = {{0x1, 0x0, 0x5, 0x0, 0x6}, {0x4, 0x0, 0x2, 0x0, 0x6}, {0x4, 0x0, 0x5, 0x0, 0x3}};
-
-struct Unk0207d590_2 {
-    /* 00 */ struct Unk0207bb44 *mUnk_00;
-    /* 04 */ struct Unk0207d590_2 *mUnk_04;
-    /* 08 */ struct Unk0207d1bc *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18[0xc];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-};
-
-struct Unk0206dc58_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
 
 struct Unkov004_022f1a8c_2 {
     /* 00 */ u8 pad_00[0x10];
@@ -56,9 +37,9 @@ struct Unkov004_022f1a8c_2 {
     /* 24 */ s32 mUnk_24;
     /* 28 */ u8 pad_28[0x8];
     /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk0207d590_2 mUnk_34;
+    /* 34 */ struct Unk0207d590 mUnk_34;
     /* 70 */ u8 pad_70[0xc];
-    /* 7c */ struct Unk0206dc58_2 mUnk_7c;
+    /* 7c */ struct Unk0206dc58 mUnk_7c;
     /* 84 */ struct Unk0206deb0B *mUnk_84;
     /* 88 */ void *mUnk_88;
     /* 8c */ struct Unk0206e12c *mUnk_8c;

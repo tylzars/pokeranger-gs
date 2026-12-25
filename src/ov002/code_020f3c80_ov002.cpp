@@ -258,11 +258,6 @@ void CFieldTargetObjectTreasureBox::func_v2(s32 a1) {
     func_v30(a1);
 }
 
-struct Unkov002_020f4670_14 {
-    /* 000 */ u8 pad_00[0x698];
-    /* 698 */ s32 mUnk_698;
-};
-
 struct Unk020f4380Pos {
     s32 x, y;
 };
@@ -374,7 +369,7 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f460c(s32 a1) {
 }
 
 void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
-    struct Unkov002_020f4670_14 *v4;
+    struct Unkov002_020f4670 *v4;
     CFieldTargetObjectManage *v5;
     CFieldContext *v2;
     UnkStruct_020422a4 *v1;

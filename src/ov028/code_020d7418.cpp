@@ -27,6 +27,7 @@
 #include "main/code_02010000.h"
 #include "registers.h"
 #include "ov028/code_020d6780.h"
+#include "ov028/code_020d9310.h"
 
 static inline void func_ov028_020d7418_inline(struct Unkov028_020d7418B *a0, s16 a1, s16 a2) {
     if (a0) {
@@ -219,15 +220,7 @@ void func_ov028_020d7938(s32 a0, s8 *a1) {
     func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1);
 }
 
-struct Unkov028_020d795c_2 {
-    /* 000 */ u8 pad_00[0x14];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0x18];
-    /* 030 */ u8 mUnk_30[0x424];
-    /* 454 */ s32 mUnk_454;
-};
-
-s32 func_ov028_020d795c(struct Unkov028_020d795c_2 *a0) {
+s32 func_ov028_020d795c(struct Unkov028_020d795c *a0) {
     s32 v1;
     s32 v2;
 
@@ -281,14 +274,9 @@ void CDemoLine::func_ov028_020d7a74(s32 a1) {
     func_ov028_020d8350();
 }
 
-struct Unkov028_020d7b08Z_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov028_020d7b08Y {
     /* 000 */ s32 pad_00[4];
-    /* 010 */ struct Unkov028_020d7b08Z_2 mUnk_10;
+    /* 010 */ struct Unkov028_020d7b08Z mUnk_10;
     /* 018 */ s32 pad_18[509];
     /* 80c */ u16 mUnk_80c[1];
     /* 80e */ u16 mUnk_80e[1];
@@ -298,7 +286,7 @@ struct Unkov028_020d7b08Y {
 
 void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2) {
     u32 v1;
-    struct Unkov028_020d7b08Z_2 *v2;
+    struct Unkov028_020d7b08Z *v2;
     u32 v3;
     s32 v4;
     s32 v5;
@@ -306,7 +294,7 @@ void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2) {
     u32 v7;
     s16 v8;
     s32 v9;
-    struct Unkov028_020d7b08Z_2 *v10;
+    struct Unkov028_020d7b08Z *v10;
     s32 v11;
     s32 v12;
     u16 v13;

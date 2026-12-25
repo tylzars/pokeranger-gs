@@ -14,6 +14,7 @@
 #include "code_02076ecc.h"
 #include "main/code_0205ea50.h"
 #include "main/code_0205d0e8.h"
+#include "ov015/code_020d0c0c.h"
 
 void CBrowserScene::func_v3() {
     func_020182e8((u8 *) &mUnk_2c);
@@ -84,18 +85,13 @@ s32 func_ov008_020d260c(struct Unkov008_020d260cZ *a0, s32 a1, s32 a2) {
     return ((s32(*)(...)) func_02016900)(a0->mUnk_2c, 0, v8 - 2 + (a1 * 5 + 0x4a));
 }
 
-struct Unk02017ca0_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void func_ov008_020d286c(s32 a0) {
     s32 v1;
-    struct Unk02017ca0_3 *v2;
+    struct Unk02017ca0 *v2;
 
     v1 = a0 + 0x2c;
     while (TRUE) {
-        v2 = (struct Unk02017ca0_3 *) func_02017ca0((struct Unk02017ca0Z *) (a0 + 0x2c));
+        v2 = (struct Unk02017ca0 *) func_02017ca0((struct Unk02017ca0Z *) (a0 + 0x2c));
         if (!v2) {
             break;
         }

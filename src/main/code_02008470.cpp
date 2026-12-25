@@ -532,16 +532,9 @@ void func_02008dd8(struct Unk020aa714 *a0, s32 a1, s32 a2) {
     func_0200113c(v1);
 }
 
-struct Unk02008e30_2 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk02008ea4 *mUnk_18;
-};
-
-void func_02008e30(struct Unk02008e30_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
-    struct Unk02008e30_2 *v2;
+    struct Unk02008e30 *v2;
     s32 v3;
 
     v1 = 0;
@@ -622,19 +615,9 @@ NNSG2dFont *func_02008fb8(struct Unk02009008 *a0, s32 a1) {
     return 0;
 }
 
-struct Unk02009008_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk02009008B_2 *mUnk_04;
-};
-
-struct Unk02009008B_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x20];
-};
-
-s32 func_02009008(struct Unk02009008_2 *a0, s32 a1) {
+s32 func_02009008(struct Unk02009008 *a0, s32 a1) {
     s32 v2;
-    struct Unk02009008B_2 *v3;
+    struct Unk02009008B *v3;
     s32 v1;
 
     v1 = a0->mUnk_00;

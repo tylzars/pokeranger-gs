@@ -377,19 +377,6 @@ struct Unk0201a5f8_2 {
     /* e0 */ s32 mUnk_e0;
 };
 
-struct Unk0204d278_2 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ UnkStruct_020422a4 *mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ struct Unk0201a5f8_2 *mUnk_0c[4];
-    /* 01c */ struct Unk0201a5f8_2 *mUnk_1c[4];
-    /* 02c */ struct Unk0204d88c_2 *mUnk_2c[4];
-    /* 03c */ struct Unk0201a5f8_2 *mUnk_3c[152];
-    /* 29c */ struct Unk0204d278B_2 *mUnk_29c;
-    /* 2a0 */ u8 pad_2a0[0x58];
-    /* 2f8 */ s32 mUnk_2f8;
-};
-
 struct Unk020b974c_7 {
     /* 000 */ u8 pad_00[0x20];
     /* 020 */ s32 mUnk_20;
@@ -426,25 +413,6 @@ struct Unk020b974c_7 {
     /* 1dc */ u8 pad_1dc[0x8e];
     /* 26a */ u8 mUnk_26a;
     /* 26b */ u8 mUnk_26b;
-};
-
-struct Unk020b8a94_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x222];
-};
-
-struct Unk0204d88c_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unk0204d278B_2 {
-    /* 0000 */ u8 pad_00[0x22d0];
-    /* 22d0 */ s32 mUnk_22d0;
 };
 
 static inline s32 data_020b974c_isFlag178() {
@@ -491,13 +459,13 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
             }
             func_0204d800((struct Unk0204d278 *) this, a1, v8, (((Unk020b8878 *) &data_020b8878)[a2 & 0xff].mUnk_0a));
             ((CCommuFieldUpperNormal *) this)
-                ->func_0204d88c(a1, ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_00,
-                                ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_01);
+                ->func_0204d88c(a1, ((struct Unk020b8a94 *) &data_020b8a94)[a2].mUnk_00,
+                                ((struct Unk020b8a94 *) &data_020b8a94)[a2].mUnk_01);
             return;
         }
         ((CCommuFieldUpperNormal *) this)
-            ->func_0204d88c(a1, ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_00,
-                            ((struct Unk020b8a94_2 *) &data_020b8a94)[a2].mUnk_01);
+            ->func_0204d88c(a1, ((struct Unk020b8a94 *) &data_020b8a94)[a2].mUnk_00,
+                            ((struct Unk020b8a94 *) &data_020b8a94)[a2].mUnk_01);
         return;
     }
     if (a1 <= 0) {

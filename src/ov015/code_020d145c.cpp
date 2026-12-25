@@ -101,77 +101,6 @@ void CQuestScene::func_ov015_020d16e4() {
     func_02016900((struct Unk02016900 *) &mUnk_18, 1, 0x10);
 }
 
-struct Unk0203f478B_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ s16 mUnk_1e;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ u8 pad_24[0x2];
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ s16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
-    /* 40 */ s16 mUnk_40;
-    /* 42 */ s16 mUnk_42;
-    /* 44 */ s16 mUnk_44;
-    /* 46 */ s16 mUnk_46;
-    /* 48 */ s16 mUnk_48;
-    /* 4a */ s16 mUnk_4a;
-    /* 4c */ s16 mUnk_4c;
-    /* 4e */ s16 mUnk_4e;
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ s16 mUnk_52;
-    /* 54 */ s16 mUnk_54;
-    /* 56 */ s16 mUnk_56;
-    /* 58 */ s16 mUnk_58;
-    /* 5a */ s16 mUnk_5a;
-    /* 5c */ s16 mUnk_5c;
-    /* 5e */ s16 mUnk_5e;
-    /* 60 */ s16 mUnk_60;
-    /* 62 */ s16 mUnk_62;
-    /* 64 */ s16 mUnk_64;
-    /* 66 */ s16 mUnk_66;
-    /* 68 */ s16 mUnk_68;
-    /* 6a */ s16 mUnk_6a;
-    /* 6c */ u8 mUnk_6c[14];
-    /* 7a */ u8 mUnk_7a;
-    /* 7b */ u8 mUnk_7b;
-    /* 7c */ u8 mUnk_7c;
-};
-
-struct Unk020a88c0_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 typedef s32 (*FN)(...);
 extern s32 data_ov015_020d1b4c[];
 
@@ -182,23 +111,23 @@ void func_ov015_020d1800(CQuestScene *a0) {
     s32 v7;
     s32 v8;
     UnkStruct_020aa770 *v1;
-    struct Unk020a88c0_2 *v2;
+    struct Unk020a88c0 *v2;
     s32 v3;
 
     if (a0->mUnk_2490 == 0) {
         return;
     }
     v1 = &data_020aa770;
-    v2 = (struct Unk020a88c0_2 *) func_0205f3e4(a0->mUnk_249c);
+    v2 = (struct Unk020a88c0 *) func_0205f3e4(a0->mUnk_249c);
     v3 = data_020bd32c.func_0205c3ec(a0->mUnk_249c, 0) - 2;
     if (v3 < 0) {
         return;
     }
-    s32 v4 = ((struct Unk0203f478B_2 *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
-    v5 = ((struct Unk0203f478B_2 *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1c;
+    s32 v4 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
+    v5 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1c;
     func_02016fb8((struct Unk02016c84Y *) &a0->mUnk_18, 1, 1, 1);
     v6 = data_ov015_020d1b4c;
-    v7 = ((struct Unk0203f478B_2 *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1c << 1;
+    v7 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1c << 1;
     func_0201734c((struct Unk02016c84Y *) &a0->mUnk_18, 1, 0, v6[v7], v6[v7 + 1] + 0x38);
     ((s32(*)(...)) func_02016d6c)(&a0->mUnk_18, 1, 0, 1);
     func_02016750((struct Unk02016750 *) &a0->mUnk_18, 1, 2,
@@ -220,6 +149,6 @@ void func_ov015_020d1800(CQuestScene *a0) {
     func_02016750((struct Unk02016750 *) &a0->mUnk_18, 1, 7,
                   (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x100010b, v2->mUnk_00), 0x23, 1, 1,
                   1, 0);
-    a0->mUnk_24a4 = ((struct Unk0203f478B_2 *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
+    a0->mUnk_24a4 = ((struct Unk0203f478B *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
     func_ov015_020d15f8(a0);
 }

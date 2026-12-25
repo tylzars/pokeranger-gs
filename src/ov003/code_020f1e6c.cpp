@@ -6,6 +6,7 @@
 #include "main/code_0201071c.h"
 #include "ov003/code_020f12e0.h"
 #include "main/code_0204f230.h"
+#include "main/code_02062d28.h"
 
 struct Unkov003_020f1e6cX;
 struct Unkov003_020f1fe0X;
@@ -275,25 +276,6 @@ struct Unkov003_020f4504_8 {
     /* 2515 */ u8 pad_2515[0x3];
 };
 
-struct Unkov003_020f7b88_8 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unkov003_020f7b88B *mUnk_04;
-};
-
-struct Unkov003_020f752cB_8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-};
-
-struct Unkov003_020f1e6c_65 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x9];
-};
-
 struct Unk0204f508_65 {
     /* 000 */ struct Unk0204f75c *mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -328,7 +310,7 @@ struct Unk0204f508_65 {
     /* 06c */ struct Unkov003_020f1a0c *mUnk_6c;
     /* 070 */ struct Unkov003_020f26f4C *mUnk_70;
     /* 074 */ u8 pad_74[0x8];
-    /* 07c */ struct Unkov003_020f1e6c_65 mUnk_7c[1];
+    /* 07c */ struct Unkov003_020f1e6c mUnk_7c[1];
     /* 086 */ u8 pad_86[0x2];
     /* 088 */ s32 mUnk_88;
     /* 08c */ u8 pad_8c[0x2c];
@@ -393,9 +375,9 @@ struct Unkov003_020f217cB_7 {
     /* 01f8 */ u8 pad_1f8[0x4];
     /* 01fc */ struct Unkov003_020f752c *mUnk_1fc;
     /* 0200 */ struct Unkov003_020dbd2cE *mUnk_200;
-    /* 0204 */ struct Unkov003_020f752cB_8 mUnk_204;
+    /* 0204 */ struct Unkov003_020f752cB mUnk_204;
     /* 020e */ u8 pad_20e[0x32];
-    /* 0240 */ struct Unkov003_020f7b88_8 mUnk_240;
+    /* 0240 */ struct Unkov003_020f7b88 mUnk_240;
     /* 0248 */ u8 pad_248[0x4];
     /* 024c */ u8 mUnk_24c[0x448];
     /* 0694 */ s32 mUnk_694;

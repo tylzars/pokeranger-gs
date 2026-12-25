@@ -201,20 +201,6 @@ void func_ov002_02119108(s32 *a0) {
     data_020bd32c.func_0205d6e8(*a0);
 }
 
-struct Unk02013b3c_6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
 struct Unk02012214_5 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -249,7 +235,7 @@ struct Unk0201046c_4 {
     /* 0bc */ u8 pad_bc[0x2c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ struct Unk02013b3c_6 mUnk_f0;
+    /* 0f0 */ struct Unk02013b3c mUnk_f0;
     /* 120 */ s32 mUnk_120;
     /* 124 */ u16 mUnk_124;
     /* 126 */ u8 pad_126[0xe];

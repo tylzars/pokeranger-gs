@@ -170,25 +170,8 @@ void func_ov003_0210df78(struct Unkov003_0210df78 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_194 = a0->mUnk_190;
 }
 
-struct Unkov003_0210df78_3 {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct Unkov003_0210df78B_2 *mUnk_0c;
-    /* 010 */ u8 pad_10[0x180];
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ s32 mUnk_19c;
-    /* 1a0 */ u16 mUnk_1a0;
-    /* 1a2 */ u8 pad_1a2[0x2];
-};
-
-struct Unkov003_0210df78B_2 {
-    /* 000 */ u8 pad_00[0x1e8];
-    /* 1e8 */ s32 mUnk_1e8;
-};
-
-void func_ov003_0210dfb8(struct Unkov003_0210df78_3 *a0) {
-    struct Unkov003_0210df78B_2 *v1;
+void func_ov003_0210dfb8(struct Unkov003_0210df78 *a0) {
+    struct Unkov003_0210df78B *v1;
 
     v1 = a0->mUnk_0c;
     if ((v1->mUnk_1e8 & 0x10) != 0) {

@@ -445,25 +445,20 @@ void func_ov003_020f3e94(struct Unk02012f04B *a0, s32 a1) {
     } while (v1);
 }
 
-struct Unkov003_020f3ef4Z_2 {
-    /* 000 */ u8 pad_00[0x241];
-    /* 241 */ u8 mUnk_241;
-};
-
 s32 func_ov003_020f3ef4(struct Unk02012f04B *a0) {
     s32 v1;
-    struct Unkov003_020f3ef4Z_2 *v2;
+    struct Unkov003_020f3ef4Z *v2;
     u8 sp0[8];
 
     v1 = 0;
     func_02012f04((struct Unk02012f04_2 *) sp0, (struct Unk02012f04B_2 *) a0);
-    v2 = (struct Unkov003_020f3ef4Z_2 *) func_02012f54((struct Unk02012f04_2 *) sp0);
+    v2 = (struct Unkov003_020f3ef4Z *) func_02012f54((struct Unk02012f04_2 *) sp0);
     if (v2) {
         do {
             if ((v2->mUnk_241 & 1) != 0) {
                 v1 = 1;
             }
-            v2 = (struct Unkov003_020f3ef4Z_2 *) func_02012f54((struct Unk02012f04_2 *) sp0);
+            v2 = (struct Unkov003_020f3ef4Z *) func_02012f54((struct Unk02012f04_2 *) sp0);
         } while (v2);
     }
     return v1;

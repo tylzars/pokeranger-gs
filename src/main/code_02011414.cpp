@@ -10,19 +10,7 @@
 #include "code_02079d64.h"
 #include "main/code_02011948.h"
 #include "main/code_02010000.h"
-
-struct Unk0200bb78_5 {
-    /* 00 */ struct Unk020a2310 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
+#include "main/code_02062d28.h"
 
 struct Unk02011414 {
     /* 00 */ u8 pad_00[0x34];
@@ -31,15 +19,15 @@ struct Unk02011414 {
     /* 89 */ u8 mUnk_89;
 };
 
-void func_02011414(struct Unk02011414 *a0, struct Unk0200bb78_5 *a1, struct Unk0200bb78_5 *a2) {
-    struct Unk0200bb78_5 *v1;
+void func_02011414(struct Unk02011414 *a0, struct Unk0200bb78 *a1, struct Unk0200bb78 *a2) {
+    struct Unk0200bb78 *v1;
     s32 v2;
     Unk020ab014 *v3;
 
     v1 = a1;
     v2 = a0->mUnk_89;
     v3 = ((Unk020ab014 *) &data_020ab014);
-    if (v2 != 0 && (a1 = (Unk0200bb78_5 *) (a0->mUnk_34))) {
+    if (v2 != 0 && (a1 = (Unk0200bb78 *) (a0->mUnk_34))) {
         func_0200c37c(v3, (u32) a1);
     }
     a0->mUnk_89 = 0;
@@ -48,7 +36,7 @@ void func_02011414(struct Unk02011414 *a0, struct Unk0200bb78_5 *a1, struct Unk0
         a0->mUnk_89 = 0;
         return;
     }
-    a0->mUnk_34 = (int) ((struct Unk0200bb78_5 *) func_0200c14c(v3, (s32) v1, (s32) 0, (s32) 1));
+    a0->mUnk_34 = (int) ((struct Unk0200bb78 *) func_0200c14c(v3, (s32) v1, (s32) 0, (s32) 1));
     a0->mUnk_89 = 1;
 }
 
@@ -339,34 +327,6 @@ void func_02011854(struct Unk02011854 *a0) {
     a0->mUnk_8c = 0;
 }
 
-struct Unk02011884_11 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u8 mUnk_50[0x30];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ u8 pad_84[0x4];
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-};
-
 struct Unk02011884B {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ u16 mUnk_04;
@@ -375,7 +335,7 @@ struct Unk02011884B {
     /* 0c */ s32 mUnk_0c;
 };
 
-void func_02011884(struct Unk02011884_11 *a0, struct Unk02011884B *a1) {
+void func_02011884(struct Unk02011884 *a0, struct Unk02011884B *a1) {
     s32 v1;
     s32 v2;
 

@@ -529,15 +529,7 @@ void func_02031234(struct Unk02031234 *a0, struct Unk02031234B *a1, struct Unk02
     a0->mUnk_18 = (s32) ((((s64) v4 << 0xc) / (s64) v2));
 }
 
-struct Unk02031304_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-s32 func_02031304(struct Unk02031304_3 *a0, s32 a1) {
+s32 func_02031304(struct Unk02031304 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;

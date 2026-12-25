@@ -78,18 +78,6 @@ s32 func_ov028_020d28c0(s32 a0, s32 a1) {
     return 1;
 }
 
-struct Unkov003_0211e4dc_18 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ s32 mUnk_34;
-};
-
 struct Unkov028_020d2c7c_8 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x4];
@@ -116,7 +104,7 @@ struct Unkov028_020d2924_4 {
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x8];
     /* 178 */ s32 mUnk_178;
-    /* 17c */ struct Unkov003_0211e4dc_18 mUnk_17c;
+    /* 17c */ struct Unkov003_0211e4dc mUnk_17c;
     /* 1b4 */ u8 mUnk_1b4[0x10];
     /* 1c4 */ s32 mUnk_1c4;
     /* 1c8 */ s32 mUnk_1c8;

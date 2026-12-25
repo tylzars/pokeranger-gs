@@ -281,70 +281,6 @@ void CFieldToFreeSkyState::func_v0(CFieldContext *a1) {}
 
 void CFieldToFreeSkyState::func_v4(CFieldContext *a1) {}
 
-struct Unk0203f478B_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ s16 mUnk_1e;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ u8 pad_24[0x2];
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ s16 mUnk_3a;
-    /* 3c */ s16 mUnk_3c;
-    /* 3e */ s16 mUnk_3e;
-    /* 40 */ s16 mUnk_40;
-    /* 42 */ s16 mUnk_42;
-    /* 44 */ s16 mUnk_44;
-    /* 46 */ s16 mUnk_46;
-    /* 48 */ s16 mUnk_48;
-    /* 4a */ s16 mUnk_4a;
-    /* 4c */ s16 mUnk_4c;
-    /* 4e */ s16 mUnk_4e;
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ s16 mUnk_52;
-    /* 54 */ s16 mUnk_54;
-    /* 56 */ s16 mUnk_56;
-    /* 58 */ s16 mUnk_58;
-    /* 5a */ s16 mUnk_5a;
-    /* 5c */ s16 mUnk_5c;
-    /* 5e */ s16 mUnk_5e;
-    /* 60 */ s16 mUnk_60;
-    /* 62 */ s16 mUnk_62;
-    /* 64 */ s16 mUnk_64;
-    /* 66 */ s16 mUnk_66;
-    /* 68 */ s16 mUnk_68;
-    /* 6a */ s16 mUnk_6a;
-    /* 6c */ u8 mUnk_6c[14];
-    /* 7a */ u8 mUnk_7a;
-    /* 7b */ u8 mUnk_7b;
-    /* 7c */ u8 mUnk_7c;
-};
-
 struct Unkov002_020e3700 {
     /* 0000 */ u8 pad_00[0x1f2c];
     /* 1f2c */ s32 mUnk_1f2c;
@@ -356,13 +292,13 @@ struct Unkov002_020e3700 {
 void CFieldToFreeSkyState::func_v1(CFieldContext *a1, s32 a2) {
     struct Unkov002_020e3700 *p1 = (struct Unkov002_020e3700 *) a1;
     s32 v1;
-    struct Unk0203f478B_2 *v2;
+    struct Unk0203f478B *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
     v1 = data_020bd508.mUnk_02;
-    v2 = (struct Unk0203f478B_2 *) data_020b7954.func_0203f478(p1->mUnk_1f30);
+    v2 = (struct Unk0203f478B *) data_020b7954.func_0203f478(p1->mUnk_1f30);
     v3 = v2->mUnk_20;
     v4 = v2->mUnk_1e;
     data_020bd508.mUnk_00 = 0;

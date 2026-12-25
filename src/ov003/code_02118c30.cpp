@@ -100,14 +100,9 @@ void CStaffrollContext::func_v2() {
     func_v7();
 }
 
-struct Unkov003_02101ef8_2 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unkov003_02118e48 {
     /* 0000 */ u8 pad_00[0xcfc];
-    /* 0cfc */ struct Unkov003_02101ef8_2 mUnk_cfc;
+    /* 0cfc */ struct Unkov003_02101ef8 mUnk_cfc;
     /* 0d0c */ u8 pad_d0c[0x148];
     /* 0e54 */ struct Unkov003_02118e48E **mUnk_e54;
     /* 0e58 */ struct Unkov003_02118e48F **mUnk_e58;

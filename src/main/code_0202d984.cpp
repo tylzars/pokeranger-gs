@@ -1057,13 +1057,8 @@ struct Unk0202ef24X {
     /* c8 */ u16 mUnk_c8;
 };
 
-struct Unk0202ef24W_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
 struct Unk0202ef24V_2 {
-    /* 00 */ struct Unk0202ef24W_2 mUnk_00[1];
+    /* 00 */ struct Unk0202ef24W mUnk_00[1];
     /* 04 */ u8 pad_04[0x2];
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 pad_08[0x2];

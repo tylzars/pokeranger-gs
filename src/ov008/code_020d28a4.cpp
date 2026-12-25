@@ -77,22 +77,9 @@ void CBrowserScene::func_ov008_020d2a84(s32 a1) {
     mUnk_2b94 = mUnk_2b8c;
 }
 
-struct Unk0205f4b0_2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
 void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
     for (s32 v1 = 0; v1 < mUnk_2b84; v1++) {
-        struct Unk0205f4b0_2 *v4 = (struct Unk0205f4b0_2 *) data_020bd46c.func_0205f4b0(v1);
+        struct Unk0205f4b0 *v4 = (struct Unk0205f4b0 *) data_020bd46c.func_0205f4b0(v1);
         switch (data_020bd32c.func_0205eb40()) {
             case 1: {
                 s32 v6 = *(u8 *) func_0205d9b8(&data_020bd32c,

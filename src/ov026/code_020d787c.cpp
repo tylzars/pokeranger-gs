@@ -27,20 +27,11 @@
 #include "main/code_0200148c.h"
 #include "gx_inlines.h"
 
-struct Unk02042074_3 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 mUnk_08;
-};
-
 void func_ov026_020d787c(CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     Unk020bd32c *v1;
     s32 v2;
     s32 v6;
-    struct Unk02042074_3 *v7;
+    struct Unk02042074 *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -83,7 +74,7 @@ void func_ov026_020d787c(CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3, s32 
     }
     func_ov026_020d7cb0(a0, 2, ((Unk020bd32c *) v1)->func_0205e138(v2), a4);
     v6 = (s32) data_020bd4c0.func_0205f578(v2);
-    v7 = (struct Unk02042074_3 *) func_02042074(data_020b7ca4, func_02041f84((u16) a1, 7));
+    v7 = (struct Unk02042074 *) func_02042074(data_020b7ca4, func_02041f84((u16) a1, 7));
     v8 = func_ov026_020d7d48((struct Unkov026_020d7d48 *) v6, a4);
     v9 = v7->mUnk_04 << 4;
     v10 = (s32) (((s64) (v8 << 7) * v9 + 0x800) >> 12) >> 0xc;

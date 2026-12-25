@@ -16,6 +16,7 @@
 #include "code_020792f0.h"
 #include "code_02070dfc.h"
 #include "code_02076170.h"
+#include "ov002/code_021125c8.h"
 
 s32 CG2DCell::func_0200b4c0(s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk0200b300B *a5, s32 a6) {
     struct Unk0200b4c0Y v1;
@@ -284,17 +285,13 @@ void func_0200bb40(struct Unk0200b91c *a0) {
 
 struct Unk0200b91c data_020aa7d4[2];
 
-struct Unk020a2368_2 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
 void func_0200bb78(struct Unk0200bb78Z *a0, struct Unk0200bb78Y *a1, s32 a2) {
-    struct Unk020a2368_2 *v1;
+    struct Unk020a2368 *v1;
 
     if (a1) {
         a0->mUnk_04 = a1->mUnk_04;
         a0->mUnk_10 = (int) (a1->mUnk_14);
-        v1 = (Unk020a2368_2 *) (a1->mUnk_10);
+        v1 = (Unk020a2368 *) (a1->mUnk_10);
     } else {
         v1 = 0;
         a0->mUnk_04 = (int) (v1);

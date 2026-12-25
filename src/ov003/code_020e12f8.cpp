@@ -61,14 +61,6 @@ void func_ov003_020e12f8(struct Unkov003_020dd790 *a0) {
     a0->mUnk_2720 = 1;
 }
 
-struct Unkov003_020d114c_7 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x3];
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 pad_06[0xe];
-};
-
 struct Unkov003_020e0cdc_7 {
     /* 00 */ u8 pad_00[0x1];
     /* 01 */ u8 mUnk_01;
@@ -84,7 +76,7 @@ struct Unkov003_0211df3c_7 {
     /* 007 */ u8 mUnk_07;
     /* 008 */ struct Unkov003_020e0cdc_7 mUnk_08[4];
     /* 038 */ u8 pad_38[0x6];
-    /* 03e */ struct Unkov003_020d114c_7 mUnk_3e[7];
+    /* 03e */ struct Unkov003_020d114c mUnk_3e[7];
     /* 0ca */ u8 pad_ca[0xe];
     /* 0d8 */ u8 mUnk_d8[4];
     /* 0dc */ struct Unkov003_020d0bac *mUnk_dc;

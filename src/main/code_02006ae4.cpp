@@ -14,6 +14,7 @@
 #include "array_delete.h"
 #include "code_0206bbd8.h"
 #include "main/code_02006cf8.h"
+#include "main/code_0200b4c0.h"
 
 struct Unk02006ae4Z {
     /* 00 */ s32 pad_00[2];
@@ -268,7 +269,7 @@ struct Unk02006cf8_4 {
 COBJText::COBJText() {}
 
 struct Unk0200b8f8_12 {
-    /* 00 */ struct Unk0201eb90_7 *mUnk_00;
+    /* 00 */ struct Unk0201eb90 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 pad_0c[0x1c];
@@ -282,29 +283,14 @@ struct Unk0200b8f8_12 {
     /* 84 */ s32 mUnk_84;
 };
 
-struct Unk0201eb90_7 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ u8 mUnk_1c[0x14];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u8 pad_34[0x4];
-    /* 38 */ u8 mUnk_38[0x14];
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u8 pad_50[0x4];
-    /* 54 */ u8 mUnk_54[0x14];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ u8 pad_6c[0xc];
-};
-
 struct Unk0201e4f0_7 {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Unk0201eb90_7 mUnk_10;
-    /* 088 */ struct Unk0201eb90_7 mUnk_88;
-    /* 100 */ struct Unk0201eb90_7 mUnk_100;
+    /* 010 */ struct Unk0201eb90 mUnk_10;
+    /* 088 */ struct Unk0201eb90 mUnk_88;
+    /* 100 */ struct Unk0201eb90 mUnk_100;
     /* 178 */ u8 pad_178[0x78];
     /* 1f0 */ struct Unk0200b8f8_12 mUnk_1f0;
     /* 278 */ struct Unk0200b8f8_12 mUnk_278;
@@ -355,16 +341,6 @@ struct Unk0200724c_4 {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ struct Unk0200724cB *mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
-
-struct Unk0200b874_5 {
-    /* 00 */ struct Unkov030_020d5294B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x70];
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ u8 pad_84[0x4];
 };
 
 struct Unk02007b08_6 {
@@ -432,8 +408,8 @@ struct Unk02006d08_4 {
     /* 053c */ s32 mUnk_53c;
     /* 0540 */ struct Unk0201dcc0_4 mUnk_540;
     /* 05c8 */ u8 pad_5c8[0x1b8];
-    /* 0780 */ struct Unk0200b874_5 mUnk_780;
-    /* 0808 */ struct Unk0200b874_5 mUnk_808;
+    /* 0780 */ struct Unk0200b874 mUnk_780;
+    /* 0808 */ struct Unk0200b874 mUnk_808;
     /* 0890 */ s32 mUnk_890;
     /* 0894 */ s32 mUnk_894;
     /* 0898 */ s32 mUnk_898;
