@@ -124,3 +124,4 @@ alias func_02071fe8 MTX_PerspectiveW 0
 alias func_0208921c MBi_MakeBlockInfoTable 0
 
 alias func_02070df0 SetScaleMatrix2x2 0
+alias data_020aa084_end data_020aa084 0

@@ -1,0 +1,20 @@
+#pragma once
+
+#include "types.h"
+
+struct Unk02095268;
+
+struct Unk02095268 {
+    /* 0 */ s32 (*mUnk_00)(...);
+    /* 4 */ s32 (*mUnk_04)(...);
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 func_02095268(void);
+
+#ifdef __cplusplus
+}
+#endif

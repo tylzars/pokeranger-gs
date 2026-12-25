@@ -2134,6 +2134,12 @@ libs/msl/src/code_0208dc20.c:
     .exceptix   start:0x02095704 end:0x0209571c
 
 // provisional: file name and boundaries
+libs/msl/src/code_0208ddf8.c:
+    complete
+    .text       start:0x0208ddf8 end:0x0208e0a8
+    .exceptix   start:0x0209571c end:0x02095728
+
+// provisional: file name and boundaries
 libs/msl/src/stream_write_and_wide_string_conversion.c:
     complete
     .text       start:0x0208e0a8 end:0x0208e190
@@ -2144,6 +2150,11 @@ libs/msl/src/code_0208e190.c:
     complete
     .text       start:0x0208e190 end:0x0208e290
     .exceptix   start:0x02095734 end:0x0209574c
+
+// provisional: file name and boundaries
+libs/msl/src/code_0208e290.c:
+    complete
+    .text       start:0x0208e290 end:0x0208e2dc
 
 // provisional: file name and boundaries
 libs/msl/src/code_0208e2f0.c:
@@ -2192,9 +2203,19 @@ libs/msl/src/code_02090620.c:
     .exceptix   start:0x020957ac end:0x020957d0
 
 // provisional: file name and boundaries
+libs/msl/src/code_020906a0.c:
+    complete
+    .text       start:0x020906a0 end:0x02090724
+
+// provisional: file name and boundaries
 libs/msl/src/string.c:
     complete
     .text       start:0x02090854 end:0x02090988
+
+// provisional: file name and boundaries
+libs/msl/src/code_02090988.c:
+    complete
+    .text       start:0x02090988 end:0x02090b00
 
 // provisional: file name and boundaries
 libs/msl/src/code_02090b00.c:
@@ -2202,10 +2223,20 @@ libs/msl/src/code_02090b00.c:
     .text       start:0x02090b00 end:0x02090b3c
 
 // provisional: file name and boundaries
+libs/msl/src/code_02090b3c.c:
+    complete
+    .text       start:0x02090b3c end:0x02090ba8
+
+// provisional: file name and boundaries
 libs/msl/src/code_02090f90.c:
     complete
     .text       start:0x02090f90 end:0x0209106c
     .exceptix   start:0x020957e8 end:0x02095800
+
+// provisional: file name and boundaries
+libs/msl/src/code_0209106c.c:
+    complete
+    .text       start:0x0209106c end:0x020910e0
 
 // provisional: file name and boundaries
 libs/msl/src/code_020910e0.c:
@@ -2362,6 +2393,12 @@ libs/msl/src/array_delete.c:
     .exceptix   start:0x02095944 end:0x02095950
 
 // provisional: file name and boundaries
+libs/msl/src/code_02095268.c:
+    complete
+    .text       start:0x02095268 end:0x02095280
+    .exceptix   start:0x020959bc end:0x020959c8
+
+// provisional: file name and boundaries
 libs/msl/src/global_object_destructor_registration.c:
     complete
     .text       start:0x02095280 end:0x020952a0
@@ -2382,6 +2419,11 @@ libs/msl/src/exception_record_header_skip.c:
     complete
     .text       start:0x0209556c end:0x0209559c
     .exceptix   start:0x020959d4 end:0x020959e0
+
+// provisional: file name and boundaries
+libs/msl/src/code_02083980.s:
+    complete
+    .text       start:0x0209559c end:0x020955cc
 
 // provisional: file name and boundaries
 libs/msl/src/exception_rethrow.s:
