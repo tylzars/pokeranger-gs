@@ -77,7 +77,7 @@ void func_02070068(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
         v2->mCommandCount--;
         FreeCommandBuffer((LoadCommand *) v1);
     }
-    v1 = (struct Unk020702e4 *) func_0206ff60();
+    v1 = (struct Unk020702e4 *) AllocLoadCommand();
     v1->mUnk_08 = (struct Unk020702e4B *) v2;
     v1->mUnk_0c = a0;
     v1->mUnk_10 = a1;
@@ -95,16 +95,16 @@ void func_02070068(s32 a0, s32 a1, void *a2[], u32 a3, u32 a4, void *a5) {
 }
 
 static inline void func_0206ffcc_inline(void) {
-    func_02077ed4(&data_020c5ca8);
+    OS_LockMutex(&data_020c5ca8);
     if (data_020c5630.mUnk_04) {
-        func_02077ed4(&data_020c5630.mUnk_04->mUnk_4c8);
+        OS_LockMutex(&data_020c5630.mUnk_04->mUnk_4c8);
     }
 }
 
 static inline void func_0206ffcc_inline2(void) {
-    func_02077f58(&data_020c5ca8);
+    OS_UnlockMutex(&data_020c5ca8);
     if (data_020c5630.mUnk_04) {
-        func_02077f58(&data_020c5630.mUnk_04->mUnk_4c8);
+        OS_UnlockMutex(&data_020c5630.mUnk_04->mUnk_4c8);
     }
 }
 

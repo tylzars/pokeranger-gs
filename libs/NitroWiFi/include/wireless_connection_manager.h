@@ -14,11 +14,6 @@ typedef struct WCMConfig {
 extern "C" {
 #endif
 
-s32 WCM_Init(WCMWork *buf, u32 len);
-BOOL WCM_Finish(void);
-s32 WCM_StartupAsync(WCMConfig *config, void (*notify)(WCMNotice *));
-s32 WCM_CleanupAsync(void);
-s32 WCM_SearchAsync(const void *bssid, const u8 *essid, u32 option);
 
 #ifdef __cplusplus
 }

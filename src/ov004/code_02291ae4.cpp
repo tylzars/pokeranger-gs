@@ -35,7 +35,7 @@ BOOL func_ov004_02291ae4(void (*a0)(u32)) {
         } while (data_ov004_022f1a98->mUnk_13b8 != 2);
         *(struct Unk02291ae4B *) ((u8 *) data_ov004_022f1a98 + 0x1374) = data_ov004_022afdec;
         data_ov004_022f1a98->mUnk_1374.mScanBuf = data_ov004_022f1a98->mUnk_f00;
-        data_ov004_022f1a98->mUnk_1374.mMaxChannelTime = func_020854c0();
+        data_ov004_022f1a98->mUnk_1374.mMaxChannelTime = WM_GetDispersionScanPeriod();
         OS_GetOwnerInfo(&b0);
         MI_CpuCopy8(data_ov004_022afde0, data_ov004_022f1a98->mUnk_1374.mSsid, 8);
         data_ov004_022f1a98->mUnk_1374.mSsid[9] = 1;

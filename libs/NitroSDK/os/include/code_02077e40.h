@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_02077ed4(OSMutex *a0);
-void func_02077f58(OSMutex *a0);
+void OS_LockMutex(OSMutex *a0);
+void OS_UnlockMutex(OSMutex *a0);
 
 #ifdef __cplusplus
 }

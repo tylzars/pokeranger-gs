@@ -289,11 +289,11 @@ s32 func_ov004_02299068(void) {
 void func_ov004_02299080(void) {}
 
 void func_ov004_02299084(void) {
-    func_02077ed4(&data_ov004_022f2414);
+    OS_LockMutex(&data_ov004_022f2414);
 }
 
 void func_ov004_02299098(void) {
-    func_02077f58(&data_ov004_022f2414);
+    OS_UnlockMutex(&data_ov004_022f2414);
 }
 
 s32 func_ov004_022990ac(s32 a0, s32 a1) {

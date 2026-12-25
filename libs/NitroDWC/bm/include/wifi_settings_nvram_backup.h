@@ -13,7 +13,6 @@ typedef struct DWCWiFiInfo {
 extern "C" {
 #endif
 
-void DWCi_BM_GetWiFiInfo(DWCWiFiInfo *buf);
 
 #ifdef __cplusplus
 }

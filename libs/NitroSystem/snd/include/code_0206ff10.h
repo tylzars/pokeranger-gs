@@ -21,7 +21,7 @@ struct Unk0206ff10Z {
 };
 
 struct Unk0206ff10Y *func_0206ff10(NNSFndList *a0);
-void *func_0206ff60(void);
+void *AllocLoadCommand(void);
 
 #ifdef __cplusplus
 }

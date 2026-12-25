@@ -9,6 +9,7 @@
 #include "code_020790cc.h"
 #include "code_0208105c.h"
 #include "code_02081170.h"
+#include "code_02274288.h"
 
 const u8 data_ov004_022acc1c[8] = {1, 2, 0, 4, 3, 5, 6, 7};
 const u8 data_ov004_022acc24[16] = {5, 9, 1, 0xe, 0xc, 2, 0xa, 0, 0xb, 0xd, 3, 4, 8, 6, 0xf, 7};

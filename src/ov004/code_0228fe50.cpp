@@ -32,6 +32,6 @@ s32 func_ov004_0228fe84(void) {
     } while (gApScan->mStatus.mUnk_000 != 2);
     *(struct Unkov004_022afd5c *) ((u8 *) gApScan + 0x1648) = data_ov004_022afd5c;
     gApScan->mScanParam.mScanBuf = gApScan->mScanBuf;
-    gApScan->mScanParam.mMaxChannelTime = func_020854c0();
+    gApScan->mScanParam.mMaxChannelTime = WM_GetDispersionScanPeriod();
     return StartApScan() != 0;
 }

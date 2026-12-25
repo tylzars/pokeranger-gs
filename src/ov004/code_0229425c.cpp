@@ -117,7 +117,7 @@ void func_ov004_0229440c(struct Unkov004_0229440cZ *a0) {
 }
 
 s32 func_ov004_022944e4(s32 (*a0)(...), s32 a1) {
-    return func_020873dc(a0, 3, 0x11, a1, 0x1e);
+    return WM_MeasureChannel((WMCallback) a0, 3, 0x11, a1, 0x1e);
 }
 
 u16 func_ov004_02294504(void) {

@@ -22,6 +22,7 @@
 #include "code_0208e190.h"
 #include "code_0208e2f0.h"
 #include "string.h"
+#include "code_022a9fb4.h"
 
 #pragma thumb on
 
@@ -424,9 +425,9 @@ void *func_ov004_0227a05c(s32 a0, s32 a1) {
     void *v1;
 
     if (a1 > 0) {
-        func_02077ed4(&data_ov004_022f04a4);
+        OS_LockMutex(&data_ov004_022f04a4);
         v1 = data_ov004_022f0410.mUnk_04(a1);
-        func_02077f58(&data_ov004_022f04a4);
+        OS_UnlockMutex(&data_ov004_022f04a4);
         return v1;
     }
     return 0;
@@ -434,9 +435,9 @@ void *func_ov004_0227a05c(s32 a0, s32 a1) {
 
 void func_ov004_0227a08c(s32 a0, void *a1, s32 a2) {
     if (a1 != NULL && a2 > 0) {
-        func_02077ed4(&data_ov004_022f04a4);
+        OS_LockMutex(&data_ov004_022f04a4);
         data_ov004_022f0410.mUnk_0c(a1);
-        func_02077f58(&data_ov004_022f04a4);
+        OS_UnlockMutex(&data_ov004_022f04a4);
     }
 }
 

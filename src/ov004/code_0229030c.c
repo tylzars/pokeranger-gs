@@ -7,7 +7,7 @@
 #include "code_02079d64.h"
 
 extern struct ApStore *gApStore;
-int func_02076ecc(char *dst, const char *fmt, ...);
+int OS_SPrintf(char *dst, const char *fmt, ...);
 extern char gAddressTextFormat[13];
 void ParseAddressText(const char *input, u8 *output);
 s32 GetStringLengthWithLimit(const u8 *bytes, s32 limit);
@@ -104,7 +104,7 @@ void FormatApWorkIpText(char *output) {
     const char *format = gAddressTextFormat;
     u32 firstByte = (addressBytes[0]);
     u32 secondByte = (addressBytes[1]);
-    u32 length = func_02076ecc(output, format, firstByte, secondByte, thirdByte, fourthByte);
+    u32 length = OS_SPrintf(output, format, firstByte, secondByte, thirdByte, fourthByte);
 }
 
 void FormatApWorkNetmaskText(char *output) {
@@ -114,7 +114,7 @@ void FormatApWorkNetmaskText(char *output) {
     const char *format = gAddressTextFormat;
     u32 firstByte = (addressBytes[0]);
     u32 secondByte = (addressBytes[1]);
-    u32 length = func_02076ecc(output, format, firstByte, secondByte, thirdByte, fourthByte);
+    u32 length = OS_SPrintf(output, format, firstByte, secondByte, thirdByte, fourthByte);
 }
 
 void FormatApWorkGatewayText(char *output) {
@@ -124,7 +124,7 @@ void FormatApWorkGatewayText(char *output) {
     const char *format = gAddressTextFormat;
     u32 firstByte = (addressBytes[0]);
     u32 secondByte = (addressBytes[1]);
-    u32 length = func_02076ecc(output, format, firstByte, secondByte, thirdByte, fourthByte);
+    u32 length = OS_SPrintf(output, format, firstByte, secondByte, thirdByte, fourthByte);
 }
 
 void FormatApWorkDnsFirstText(char *output) {
@@ -134,7 +134,7 @@ void FormatApWorkDnsFirstText(char *output) {
     const char *format = gAddressTextFormat;
     u32 firstByte = (addressBytes[0]);
     u32 secondByte = (addressBytes[1]);
-    u32 length = func_02076ecc(output, format, firstByte, secondByte, thirdByte, fourthByte);
+    u32 length = OS_SPrintf(output, format, firstByte, secondByte, thirdByte, fourthByte);
 }
 
 void FormatApWorkDnsSecondText(char *output) {
@@ -144,7 +144,7 @@ void FormatApWorkDnsSecondText(char *output) {
     const char *format = gAddressTextFormat;
     u32 firstByte = (addressBytes[0]);
     u32 secondByte = (addressBytes[1]);
-    u32 length = func_02076ecc(output, format, firstByte, secondByte, thirdByte, fourthByte);
+    u32 length = OS_SPrintf(output, format, firstByte, secondByte, thirdByte, fourthByte);
 }
 
 u8 GetApEntrySetType(int entryIndex) {

@@ -13,8 +13,6 @@ typedef struct WCMWepDesc {
 extern "C" {
 #endif
 
-s32 WCM_ConnectAsync(WMBssDesc *bssDesc, WCMWepDesc *wepDesc, u32 option);
-s32 WCM_DisconnectAsync(void);
 
 #ifdef __cplusplus
 }

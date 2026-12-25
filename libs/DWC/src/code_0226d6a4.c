@@ -1,6 +1,7 @@
 #include "code_0226d6a4.h"
 #include "code_022aa5b0.h"
 #include "wireless_connection_manager.h"
+#include "code_022a9fb4.h"
 
 void DWCi_AC_SetError(u32 error);
 u32 WCM_GetPhase(void);

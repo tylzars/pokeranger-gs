@@ -46,6 +46,7 @@
 #define reg_G2S_DB_BG2CNT (*(vu16 *) 0x0400100c)
 #define reg_G2S_DB_BG3CNT (*(vu16 *) 0x0400100e)
 #define reg_G2S_DB_BG0OFS (*(vu32 *) 0x04001010)
+#define reg_G2S_DB_BG1OFS (*(vu32 *) 0x04001014)
 #define reg_G2S_DB_WIN0H (*(vu16 *) 0x04001040)
 #define reg_G2S_DB_WIN1H (*(vu16 *) 0x04001042)
 #define reg_G2S_DB_WIN0V (*(vu16 *) 0x04001044)

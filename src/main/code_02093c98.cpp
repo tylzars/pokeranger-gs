@@ -1,7 +1,8 @@
 #include "main/code_02093c98.h"
 #include "code_020939f0.h"
 #include "main/code_02094020.h"
-#include "main/code_020952a0.h"
+#include "code_020952a0.h"
+#include "exception_frame_record_parse.h"
 #include "types.h"
 #include "unwind_action_code_read.h"
 
@@ -16,12 +17,12 @@ s32 func_02093c98(UnwindWalk *a0) {
     while (TRUE) {
         v1 = a0->mInfo.mAction;
         if (v1 == 0 || (*v1 & 0x80)) {
-            func_02093b74(func_02095450((struct Unk02095450 *) &a0->mState, (struct Unk020954ac *) a0, (s32) v1),
+            func_02093b74(RestoreFrameRegistersFromStack((Unk020954acC *) &a0->mState, (Unk020954acD *) a0, v1),
                           (struct Unk020954ac *) a0);
             if (a0->mInfo.mFrameHeader == 0) {
                 return 0xff;
             }
-            func_020954ac((struct Unk020948d0 *) &a0->mState, (struct Unk020954ac *) a0);
+            ParseExceptionFrameRecord((Unk020954acC *) &a0->mState, (Unk020954acD *) a0);
             if (a0->mInfo.mAction == 0) {
                 continue;
             }
@@ -30,42 +31,42 @@ s32 func_02093c98(UnwindWalk *a0) {
                 case 2: {
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(v1 + 1, &b0) + 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(v1 + 1, &b0) + 4;
                     break;
                 }
                 case 3: {
                     s32 b1;
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(func_020939f8(v1 + 1, &b0), &b1) + 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0), &b1) + 4;
                     break;
                 }
                 case 4: {
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(v1 + 1, &b0) + 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(v1 + 1, &b0) + 4;
                     break;
                 }
                 case 5: {
-                    s32 b2;
-                    s32 b1;
+                    u32 b2;
+                    u32 b1;
                     s32 b0;
 
-                    a0->mInfo.mAction = func_02093a84(func_02093a84(func_020939f8(v1 + 1, &b0), &b1), &b2) + 4;
+                    a0->mInfo.mAction = ReadUnsignedVariableLengthValue(ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0), &b1), &b2) + 4;
                     break;
                 }
                 case 6: {
                     s32 b1;
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(func_020939f8(v1 + 1, &b0), &b1) + 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0), &b1) + 4;
                     break;
                 }
                 case 7: {
                     s32 b1;
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(func_020939f8(v1 + 1, &b0), &b1) + 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0), &b1) + 4;
                     break;
                 }
                 case 8: {
@@ -73,51 +74,51 @@ s32 func_02093c98(UnwindWalk *a0) {
                     s32 b1;
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(func_020939f8(func_020939f8(v1 + 1, &b0), &b1), &b2) + 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0), &b1), &b2) + 4;
                     break;
                 }
                 case 9: {
-                    s32 b3;
-                    s32 b2;
+                    u32 b3;
+                    u32 b2;
                     s32 b1;
                     s32 b0;
 
                     a0->mInfo.mAction =
-                        func_02093a84(func_02093a84(func_020939f8(func_020939f8(v1 + 1, &b0), &b1), &b2), &b3) + 4;
+                        ReadUnsignedVariableLengthValue(ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0), &b1), &b2), &b3) + 4;
                     break;
                 }
                 case 10: {
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(v1 + 1, &b0) + 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(v1 + 1, &b0) + 4;
                     break;
                 }
                 case 11: {
                     s32 b1;
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(func_020939f8(v1 + 1, &b0), &b1) + 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0), &b1) + 4;
                     break;
                 }
                 case 12: {
                     s32 b1;
-                    s32 b0;
+                    u32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(func_02093a84(v1 + 5, &b0), &b1);
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b0), &b1);
                     break;
                 }
                 case 13: {
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(v1 + 1, &b0);
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(v1 + 1, &b0);
                     break;
                 }
                 case 15: {
                     s32 b2;
-                    s32 b1;
-                    s32 b0;
+                    u32 b1;
+                    u32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(func_02093a84(func_02093a84(v1 + 1, &b0), &b1), &b2) + b0 * 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 1, &b0), &b1), &b2) + b0 * 4;
                     break;
                 }
                 case 16: {
@@ -126,9 +127,9 @@ s32 func_02093c98(UnwindWalk *a0) {
                     s32 b1;
                     s32 b0;
 
-                    v2 = func_020939f8(func_020939f8(v1 + 1, &b0), &b1);
+                    v2 = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0), &b1);
                     b3 = func_02093c98_inline(v2);
-                    a0->mInfo.mAction = func_020939f8(v2 + 4, &b2) + 4;
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(v2 + 4, &b2) + 4;
                     break;
                 }
                 case 17: {
@@ -138,21 +139,21 @@ s32 func_02093c98(UnwindWalk *a0) {
                     s32 b0;
 
                     a0->mInfo.mAction =
-                        func_020939f8(func_020939f8(func_020939f8(func_020939f8(v1 + 1, &b0), &b2) + 1, &b1), &b3) + 4;
+                        ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0), &b2) + 1, &b1), &b3) + 4;
                     break;
                 }
                 case 18: {
-                    s32 b2;
+                    u32 b2;
                     s32 b1;
                     s32 b0;
 
-                    a0->mInfo.mAction = func_02093a84(func_020939f8(func_020939f8(v1 + 1, &b0) + 1, &b1), &b2) + 4;
+                    a0->mInfo.mAction = ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(v1 + 1, &b0) + 1, &b1), &b2) + 4;
                     break;
                 }
                 case 19: {
                     s32 b0;
 
-                    a0->mInfo.mAction = func_020939f8(v1 + 1, &b0);
+                    a0->mInfo.mAction = ReadSignedVariableLengthValue(v1 + 1, &b0);
                     break;
                 }
                 default:
@@ -165,7 +166,7 @@ s32 func_02093c98(UnwindWalk *a0) {
     while ((*v1 & 0x1f) == 1) {
         s32 b0;
 
-        func_020939f8(v1 + 1, &b0);
+        ReadSignedVariableLengthValue(v1 + 1, &b0);
         a0->mInfo.mAction += b0;
         v1 = a0->mInfo.mAction;
     }

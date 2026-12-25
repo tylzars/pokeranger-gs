@@ -57,12 +57,12 @@ void func_ov004_022959c0(void) {
     gDwcArchive->mTables = func_ov004_022975e8(v5, 4);
     func_0207cee0(&gDwcArchive->mArchive, gDwcArchive->mTables, v5);
     gDwcArchive->mStack = CreateFilledPointerStack(0x20, gDwcArchive->mStackStorage, 4);
-    func_02076ecc(v1, data_ov004_022b2ca8, data_ov004_022afef4);
-    func_0207d760(v1);
+    OS_SPrintf(v1, data_ov004_022b2ca8, data_ov004_022afef4);
+    FS_ChangeDir(v1);
 }
 
 void ReleaseDwcArchive(void) {
-    func_0207d760(data_ov004_022b2cb0);
+    FS_ChangeDir(data_ov004_022b2cb0);
     func_0207d004(&gDwcArchive->mArchive);
     FS_UnloadArchive(&gDwcArchive->mArchive);
     func_0207cd2c(&gDwcArchive->mArchive);

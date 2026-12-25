@@ -13,7 +13,7 @@ u32 func_0207444c(void);
 extern u32 gSavedBankSettings[13];
 u32 func_020743c0(void);
 u32 func_02074350(void);
-void func_02073df8(s32 arm7);
+void GX_SetBankForARM7(s32 arm7);
 u32 func_02074424(void);
 u32 func_020743ac(void);
 
@@ -31,6 +31,6 @@ void SaveBankSettingsAndClearVram(void) {
     gSavedBankSettings[10] = func_0207444c();
     gSavedBankSettings[11] = func_020743d4();
     gSavedBankSettings[12] = func_020743e8();
-    func_02073df8(gSavedBankSettings[11]);
+    GX_SetBankForARM7(gSavedBankSettings[11]);
     _Z19func_ov004_022985e8v();
 }

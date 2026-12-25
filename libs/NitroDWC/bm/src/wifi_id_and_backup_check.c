@@ -1,5 +1,6 @@
 #include "wifi_id_and_backup_check.h"
 #include "wifi_settings_nvram_backup.h"
+#include "code_02274288.h"
 
 BOOL func_ov004_02274360(const DWCWiFiInfo *info, u8 *work);
 

@@ -154,7 +154,7 @@ void func_020702e4(struct Unk020702e4 *v1) {
                 u32 v18;
                 u32 v19 = v7 + v9;
                 if (v2->mUnk_0c0 == 2) {
-                    func_02077ed4(&data_020c5648);
+                    OS_LockMutex(&data_020c5648);
                     v16 = data_020c5630.mUnk_08;
                 }
                 v18 = v2->mUnk_16c(v2, v16, v11, v8 + i * v6);
@@ -164,7 +164,7 @@ void func_020702e4(struct Unk020702e4 *v1) {
                     v3 = 0;
                     v2->mUnk_110_5 = 1;
                     if (v2->mUnk_0c0 == 2) {
-                        func_02077f58(&data_020c5648);
+                        OS_UnlockMutex(&data_020c5648);
                     }
                     break;
                 }
@@ -192,7 +192,7 @@ void func_020702e4(struct Unk020702e4 *v1) {
                     if (v22 < v19) {
                         *v17 = func_020702e4_inline(v15, *v21 & 15);
                     }
-                    func_02077f58(&data_020c5648);
+                    OS_UnlockMutex(&data_020c5648);
                 }
             } else if (v2->mUnk_110_6) {
                 MI_CpuFill8(v16, 0, v10);

@@ -1,8 +1,8 @@
 #include "code_02091bb8.h"
 #include "code_02091614.h"
 #include "code_02091de0.h"
+#include "double_to_decimal_digits.h"
 
-void SetDigitsFromU64(DecDigits *d, unsigned long long v);
 double scalbn(double x, int n);
 double frexp(double value, int *exponentOut);
 
@@ -36,7 +36,7 @@ void DoubleToDigits(DecDigits *out, double value) {
     bits = *(unsigned long long *) &t | 0x0010000000000000ULL;
     n = 53 - PopCount64((bits & -bits) - 1);
     SetDigitsPow2(&powerOfTwo, binaryExponent - n);
-    SetDigitsFromU64(&iv, scalbn(mantissa, n));
+    DigitsFromU64(&iv, scalbn(mantissa, n));
     MultiplyDigits(out, &iv, &powerOfTwo);
     out->sign = sign;
 }

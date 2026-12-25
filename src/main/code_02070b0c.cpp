@@ -23,15 +23,15 @@ void func_02070ca4(void *a0) {
     while (TRUE) {
         OS_SleepThread(&v1->mUnk_4c0);
         while (TRUE) {
-            func_02077ed4(&v1->mUnk_4c8);
+            OS_LockMutex(&v1->mUnk_4c8);
             v2 = func_0206ff10(&v1->mUnk_4e0);
             if (!v2) {
-                func_02077f58(&v1->mUnk_4c8);
+                OS_UnlockMutex(&v1->mUnk_4c8);
                 break;
             }
             func_020702e4((struct Unk020702e4 *) v2);
             FreeCommandBuffer((LoadCommand *) v2);
-            func_02077f58(&v1->mUnk_4c8);
+            OS_UnlockMutex(&v1->mUnk_4c8);
         }
     }
 }

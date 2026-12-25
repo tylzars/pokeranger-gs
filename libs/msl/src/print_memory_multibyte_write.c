@@ -1,6 +1,6 @@
 #include "print_memory_multibyte_write.h"
 
-int func_0208e0a8(FILE *stream);
+int fflush(FILE *stream);
 extern FILE gStdioFiles[3];
 
 int FflushAll(void) {
@@ -13,7 +13,7 @@ int FflushAll(void) {
     stream = gStdioFiles;
     do {
         if (stream->mKind != FILE_KIND_NONE) {
-            if (func_0208e0a8(stream) != 0) {
+            if (fflush(stream) != 0) {
                 result = -1;
             }
         }

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-BOOL func_0207d760(const char *a0);
+BOOL FS_ChangeDir(const char *a0);
 
 #ifdef __cplusplus
 }
