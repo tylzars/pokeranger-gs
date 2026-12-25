@@ -76,6 +76,11 @@ libs/NitroSystem/fnd/src/code_02068e10.c:
     .text       start:0x02068e10 end:0x02068e38
 
 // provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_02068e84.c:
+    complete
+    .text       start:0x02068e84 end:0x02068ea4
+
+// provisional: file name and boundaries
 libs/NitroSystem/gfd/src/vram_transfer_queue.c:
     complete
     .text       start:0x02068ea4 end:0x02068ed0
