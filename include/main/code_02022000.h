@@ -4,6 +4,7 @@
 
 class UnkStruct_020b617c {
 public:
+    void func_02021c30(s32 a1);
     void func_02021d6c(s32 a1);
     void func_0202208c(s32 a1);
     void func_020218b4();

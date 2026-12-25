@@ -3,3 +3,7 @@
     .ctor       start:0x020d206c end:0x020d206c kind:rodata align:4
     .data       start:0x020d2080 end:0x020d21a0 kind:data align:32
     .bss        start:0x020d21a0 end:0x020d21a0 kind:bss align:32
+
+// provisional: file name and boundaries
+src/ov016/code_020d0b0c.cpp:
+    .text       start:0x020d0b0c end:0x020d19b0

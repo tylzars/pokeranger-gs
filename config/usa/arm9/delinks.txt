@@ -46,9 +46,17 @@ src/main/code_020096d4.c:
     .text       start:0x020096d4 end:0x020096fc
 
 // provisional: file name and boundaries
+src/main/code_020422a4.cpp:
+    .text       start:0x020422a4 end:0x02043018
+
+// provisional: file name and boundaries
 src/main/code_02049d20.c:
     complete
     .text       start:0x02049d20 end:0x02049d54
+
+// provisional: file name and boundaries
+src/main/code_02065a80.cpp:
+    .text       start:0x02065a80 end:0x02066778
 
 // provisional: file name and boundaries
 src/main/code_02067d74.cpp:

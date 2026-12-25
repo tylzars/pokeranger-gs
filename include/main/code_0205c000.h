@@ -67,6 +67,7 @@ class Unk020bd32c {
 public:
     s32 func_0205c3a4(s32 a1);
     s32 func_0205c418(s32 a1);
+    void func_0205c43c(s32 a1, s32 a2);
     void func_0205c4b0(s32 a1, s32 a2);
     s32 func_0205d7a0();
     s32 func_0205d804();
@@ -89,7 +90,6 @@ public:
     s32 func_0205c3a4_inline5() {
         return func_0205c3a4_inline()->mUnk_34 ^ func_0205c3a4_inline()->mUnk_1dc8;
     }
-    void func_0205c43c(s32 a1, s32 a2);
     void func_0205c588(char *a1);
     void func_0205c5c8();
     void func_0205c668();
