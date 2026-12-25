@@ -1424,6 +1424,11 @@ libs/NitroSDK/rtc/src/code_0208105c.c:
     .text       start:0x0208105c end:0x02081158
 
 // provisional: file name and boundaries
+libs/NitroSDK/rtc/src/code_02081158.c:
+    complete
+    .text       start:0x02081158 end:0x02081170
+
+// provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_02081170.c:
     complete
     .text       start:0x02081170 end:0x02081290
