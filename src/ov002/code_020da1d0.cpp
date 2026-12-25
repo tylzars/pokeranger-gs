@@ -470,14 +470,14 @@ void func_ov002_020da430(struct Unkov002_020da430V *a0) {
             v8 = a0->mUnk_1f44;
         }
     }
-    for (v11 = 0; v11 < (*(struct Unkov002_020da430U *) &data_ov002_0212981c).mUnk_0c; v11++) {
+    for (v11 = 0; v11 < data_ov002_0212981c.mUnk_0c; v11++) {
         v12 = func_02012dd0((struct Unk02012dd0Z *) ((struct Unkov002_020da430U *) &data_ov002_0212981c), v11);
         if (v12 != 0) {
             func_02011558((struct Unk020114d4 *) (v12 + 0x148));
         }
     }
     v13 = 0;
-    for (; v13 < (*(struct Unkov002_020da430T *) &data_ov002_02129858).mUnk_0c; v13++) {
+    for (; v13 < data_ov002_02129858.mUnk_0c; v13++) {
         v14 = func_02012dd0((struct Unk02012dd0Z *) ((struct Unkov002_020da430T *) &data_ov002_02129858), v13);
         if (v14 != 0) {
             func_02011558((struct Unk020114d4 *) (v14 + 0x148));

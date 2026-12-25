@@ -1392,8 +1392,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
 
     v1 = (struct Unkov002_02117438_16 *) func_0205f25c(&data_020bd37c, a0);
     v2 = v1->mUnk_32;
-    if (!(struct Unkov003_0211e230_33 *) func_ov003_020d40cc(
-            (CCaptureContext *) (*(struct Unkov003_0211e224_28 *) &data_ov003_0211e224).mUnk_00) &&
+    if (!(struct Unkov003_0211e230_33 *) func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00) &&
         v2 == 0x11) {
         v2 = 3;
     }

@@ -1279,8 +1279,7 @@ void func_ov003_020f4a14(struct Unkov003_020f0fa4_5 *a0, struct Unkov003_020f4a1
             sp0.mUnk_00 = a1->mUnk_00;
             sp0.mUnk_02 = a1->mUnk_08 & 0x3f;
             sp0.mUnk_03 = 0;
-            if (func_ov003_020d40cc(
-                    (CCaptureContext *) (*(struct Unkov003_0211e224_13 *) &data_ov003_0211e224).mUnk_00)) {
+            if (func_ov003_020d40cc((CCaptureContext *) data_ov003_0211e224.mUnk_00)) {
                 sp0.mUnk_04 = a1->mUnk_0a;
             } else {
                 sp0.mUnk_04 = 0;

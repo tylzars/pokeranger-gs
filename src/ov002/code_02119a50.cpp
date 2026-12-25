@@ -1210,24 +1210,13 @@ s32 func_ov002_0211a4e0(s32 a0) {
     return 0;
 }
 
-struct Unkov002_02129980_7 {
-    /* 00 */ struct Unkov002_020d4140D *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk02000ff0 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 s32 func_ov002_0211a510(void) {
-    (*(struct Unkov002_02129980_7 *) &data_ov002_02129980).mUnk_18 = 1;
+    data_ov002_02129980.mUnk_18 = 1;
     return 0;
 }
 
 s32 func_ov002_0211a528(void) {
-    (*(struct Unkov002_02129980_7 *) &data_ov002_02129980).mUnk_18 = 0;
+    data_ov002_02129980.mUnk_18 = 0;
     return 0;
 }
 

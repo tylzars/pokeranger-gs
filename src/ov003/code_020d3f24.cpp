@@ -931,8 +931,7 @@ s32 func_ov003_020d4160(CCaptureContext *a0) {
     }
     v3 = a0->mUnk_10;
     if ((v3 == 1 || v3 == 6 || v3 == 0) && func_ov003_020f3ac0((s32) v1) != 0 &&
-        func_ov003_020e4ecc(
-            (struct Unkov003_020e4eccZ **) (*(struct Unkov003_0211e224_16 *) &data_ov003_0211e224).mUnk_0c) == 0) {
+        func_ov003_020e4ecc((struct Unkov003_020e4eccZ **) data_ov003_0211e224.mUnk_0c) == 0) {
         return 1;
     }
     return 0;

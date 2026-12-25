@@ -123,7 +123,7 @@ struct Unkov004_022f1998_2 *func_ov004_02296aa8(void) {
     for (v1 = 0; v1 < 2; v1++) {
         DeleteLoadedFile((void *) (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_674[v1]);
     }
-    func_ov004_022965c8((PointerStack *) (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_670);
+    func_ov004_022965c8((PointerStack *) data_ov004_022f1ac4->mUnk_670);
     return ((struct Unkov004_022f1998_2 * (*) (...))
                 FreeExpHeapBlockAndClearPointer)(((struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4));
 }
@@ -157,7 +157,7 @@ struct Unkov004_02296af4Y *func_ov004_02296af4(s32 a0, s32 a1, s32 a2, s32 a3, s
 
 void func_ov004_02296bd0(struct Unkov004_02296af4Y *a0) {
     DeleteObjCharRange((ObjCharRange *) a0->mUnk_28);
-    PushPointerStack((PointerStack *) (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_670, (void *) a0);
+    PushPointerStack((PointerStack *) data_ov004_022f1ac4->mUnk_670, (void *) a0);
 }
 
 static inline u16 *func_ov004_02296bfc_inline(s32 a0) {

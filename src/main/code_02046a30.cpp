@@ -252,7 +252,7 @@ void func_02046b28(struct Unk02045bb4_2 *a0) {
 
     v1 = (*(struct Unk020b99f4_7 *) &data_020b99f4).mUnk_04;
     v2 = v1->mUnk_00->mUnk_74(v1);
-    if (((UnkStruct_020422a4 *) ((*(struct Unk020b99f4_7 *) &data_020b99f4).mUnk_04))->func_020449d8() != 0) {
+    if (((UnkStruct_020422a4 *) (data_020b99f4.mUnk_04))->func_020449d8() != 0) {
         (*(struct Unk020b974c_14 *) &data_020b974c).mUnk_194 = 4;
     }
     if (func_020462dc((struct Unk0204537c *) a0) != 0) {
@@ -268,7 +268,7 @@ void func_02046b28(struct Unk02045bb4_2 *a0) {
         (*(struct Unk020b974c_14 *) &data_020b974c).mUnk_194 = 4;
         return;
     }
-    if (((UnkStruct_020422a4 *) ((*(struct Unk020b99f4_7 *) &data_020b99f4).mUnk_04))->func_02043d20(v2) != 4) {
+    if (((UnkStruct_020422a4 *) (data_020b99f4.mUnk_04))->func_02043d20(v2) != 4) {
         func_02043f14(v2, 0, 0);
         func_02043c74(4, 0);
         return;

@@ -201,14 +201,13 @@ s32 func_ov004_022768f0(s32 (*a0)(), s32 a1, s32 a2) {
     v1 = (struct Unkov004_022ef47c_2 *) func_ov004_022765cc(0xa80, 0x20);
     (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c) = v1;
     v1->mUnk_48 = 0;
-    MI_CpuFill8((*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c), 0, 0xa80);
-    (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c)->mUnk_00 = (int (*)(...))(a0);
-    strncpy((char *) (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c)->mUnk_08, (const char *) a1, 0x1f);
-    strncpy((char *) (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c)->mUnk_28, (const char *) a2, 0x1f);
-    if (func_ov004_02276378((char *) data_ov004_022b17b0,
-                            (s32) (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c)->mUnk_4c) == 0) {
+    MI_CpuFill8(data_ov004_022ef47c, 0, 0xa80);
+    data_ov004_022ef47c->mUnk_00 = (int (*)(...))(a0);
+    strncpy((char *) data_ov004_022ef47c->mUnk_08, (const char *) a1, 0x1f);
+    strncpy((char *) data_ov004_022ef47c->mUnk_28, (const char *) a2, 0x1f);
+    if (func_ov004_02276378((char *) data_ov004_022b17b0, (s32) data_ov004_022ef47c->mUnk_4c) == 0) {
         func_ov004_022765e4((struct Unkov004_022ef47c *) (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c));
-        (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c) = 0;
+        data_ov004_022ef47c = 0;
         return 0;
     }
     v2 = (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c);

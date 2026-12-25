@@ -73,8 +73,8 @@ struct Unkov004_022f1998_4 *func_ov004_022987bc(void) {
     s32 v1;
 
     for (v1 = 0; v1 < 2; v1++) {
-        func_ov004_02297f20((void *) (*(struct Unkov004_022f1b28_3 **) &data_ov004_022f1b28)[v1].mUnk_08);
-        func_ov004_022965c8((PointerStack *) (*(struct Unkov004_022f1b28_3 **) &data_ov004_022f1b28)[v1].mUnk_00);
+        func_ov004_02297f20((void *) data_ov004_022f1b28[v1].mUnk_08);
+        func_ov004_022965c8((PointerStack *) data_ov004_022f1b28[v1].mUnk_00);
     }
     return ((struct Unkov004_022f1998_4 * (*) (...))
                 FreeExpHeapBlockAndClearPointer)(((struct Unkov004_022f1b28_3 **) &data_ov004_022f1b28));
@@ -144,7 +144,7 @@ void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1) {
 }
 
 void func_ov004_0229895c(u32 a0, TaskEntry *a1) {
-    PushPointerStack((PointerStack *) (*(struct Unkov004_022f1b28_3 **) &data_ov004_022f1b28)[a0].mUnk_04, (void *) a1);
+    PushPointerStack((PointerStack *) data_ov004_022f1b28[a0].mUnk_04, (void *) a1);
 }
 
 void func_ov004_0229897c(s32 a0, void *a1) {

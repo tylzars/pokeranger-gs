@@ -427,11 +427,6 @@ void func_ov027_020d7834(struct Unkov027_020d7834Z *a0) {
     }
 }
 
-struct Unkov027_020eacbc_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void func_ov027_020d79bc(struct Unkov027_020d69c8 *a0) {
     if (a0->mUnk_14 != 0) {
         a0->mUnk_14--;
@@ -447,13 +442,12 @@ void func_ov027_020d79bc(struct Unkov027_020d69c8 *a0) {
             a0->mUnk_11e = 4;
             break;
         case 4:
-            if (func_ov027_020d0c00() == func_ov027_020d0c18() &&
-                (*(struct Unkov027_020eacbc_3 *) &data_ov027_020eacbc).mUnk_04 == 3) {
+            if (func_ov027_020d0c00() == func_ov027_020d0c18() && data_ov027_020eacbc.mUnk_04 == 3) {
                 a0->mUnk_11e = 0xb;
                 func_ov027_020d07e8();
                 break;
             }
-            if ((*(struct Unkov027_020eacbc_3 *) &data_ov027_020eacbc).mUnk_04 == 5 || a0->mUnk_14 == 0) {
+            if (data_ov027_020eacbc.mUnk_04 == 5 || a0->mUnk_14 == 0) {
                 func_ov027_020d7d80(a0, 1);
                 break;
             }
@@ -472,7 +466,7 @@ void func_ov027_020d79bc(struct Unkov027_020d69c8 *a0) {
             }
             break;
         case 0xb: {
-            s32 state = (*(struct Unkov027_020eacbc_3 *) &data_ov027_020eacbc).mUnk_04;
+            s32 state = data_ov027_020eacbc.mUnk_04;
             if (state == 4 || state == 6) {
                 func_ov027_020d0c84((void *) a0->mUnk_1c, (void *) a0->mUnk_1c);
                 ((CRangerNetScene *) a0->mUnk_00)->func_ov027_020db608(0x62, 0);

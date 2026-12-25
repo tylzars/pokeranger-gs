@@ -113,7 +113,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             a1->mUnk_9c = a0->mUnk_3c;
             func_0203f0f0((struct Unk0203f0bc *) ((struct Unkov030_020d3a38T *) &data_020b6d20), a0->mUnk_3c, 0);
             ((void (*)(...)) func_ov030_020d3fa0)(a0);
-            v4 = (*(struct Unkov030_020d3a38T *) &data_020b6d20).mUnk_c08;
+            v4 = data_020b6d20.mUnk_c08;
             MIi_CpuCopy32((const void *) data_020b6d20.mUnk_0c, (void *) a0->mUnk_4c, v4 << 3);
             a0->mUnk_c48 = v4;
             func_ov030_020d5088((struct Unkov030_020d5088 *) a0->mUnk_40);
@@ -428,8 +428,7 @@ void CSignMemoOverwriteState::func_v11(struct Unkov030_020d44f4Y *a1) {
     mUnk_c90.mUnk_c2c = 0x40000;
     mUnk_c90.mUnk_c30 = 0x67000;
     v2 = a1->mUnk_9c;
-    v3 = (*(struct Unkov030_020d44f4X *) &data_020bd32c).mUnk_00 +
-         ((*(struct Unkov030_020d44f4X *) &data_020bd32c).mUnk_04 << 2);
+    v3 = (*(struct Unkov030_020d44f4X *) &data_020bd32c).mUnk_00 + (data_020bd32c.mUnk_04 << 2);
     func_ov030_020d5038((struct Unkov030_020d5038 *) &mUnk_c90, (struct Unkov030_020d5038B *) (v3 + 0x1f0c + (v2 << 9)),
                         *(u8 *) ((u8 *) v3 + v2 + 0x5d0c));
     func_ov030_020d5088((struct Unkov030_020d5088 *) &mUnk_c90);

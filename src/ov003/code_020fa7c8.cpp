@@ -1775,7 +1775,7 @@ s32 func_ov003_020fb218(struct Unkov003_020fb218_2 *a0, struct Unkov003_020d2284
                         if (v4 > 0) {
                             data_020b617c.func_0202208c(0x16f);
                             a1->mUnk_88 = 1;
-                            func_0205a3a4((struct Unk0205a3a4Z *) (*(struct Unk020b617c_12 **) &data_020bd31c), 2);
+                            func_0205a3a4((struct Unk0205a3a4Z *) data_020bd31c, 2);
                             func_0200b0dc(a0->mUnk_48, 0xa55);
                             func_0200b0dc(a0->mUnk_64, 0xa56);
                             func_0200b0dc(&a0->mUnk_10, 0xa57);

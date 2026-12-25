@@ -1325,8 +1325,7 @@ void func_ov002_020f5ad8(struct Unkov002_020f5ad8Z *a0, s32 a1, s32 a2, s32 a3, 
     a0->mUnk_7c4 = 0x4cc;
     a0->mUnk_7c8 = 0x4cc;
     a0->mUnk_928 = 0;
-    if ((*(struct Unkov002_020f5ad8X *) &data_020bd32c)
-            .mUnk_00->mUnk_1df4[(*(struct Unkov002_020f5ad8X *) &data_020bd32c).mUnk_04] <= a0->mUnk_85c) {
+    if ((*(struct Unkov002_020f5ad8X *) &data_020bd32c).mUnk_00->mUnk_1df4[data_020bd32c.mUnk_04] <= a0->mUnk_85c) {
         a0->mUnk_924 = a0->mUnk_860;
     } else {
         a0->mUnk_924 = 0;

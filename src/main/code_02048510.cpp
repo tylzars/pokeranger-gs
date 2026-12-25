@@ -23,11 +23,6 @@ CCommuWireless::CCommuWireless() {}
 
 CCommuWireless::~CCommuWireless() {}
 
-struct Unk0204856cX {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-};
-
 extern s32 data_020b7cc4;
 extern s32 data_020b7cc8;
 extern s32 data_020b99b8[];
@@ -45,7 +40,7 @@ void CCommuWireless::func_v19() {
     v1 = 0;
     mUnk_0a = v1;
     mUnk_244 = v1;
-    (*(struct Unk0204856cX *) &data_020b874c).mUnk_01 = v1;
+    data_020b874c.mUnk_01 = v1;
     while (v1 < 0xe) {
         MI_CpuFill8(&data_020b7ccc[v1], 0, 0xc0);
         data_020b99b8[v1] = 0;

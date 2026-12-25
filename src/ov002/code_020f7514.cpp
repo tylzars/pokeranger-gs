@@ -699,8 +699,7 @@ void func_ov002_020f7a40(struct Unkov002_020f7a40Y *a0, s32 a1, s32 a2) {
     v5 = a0->mUnk_7b6;
     v6 = -1;
     if (v4 == 0) {
-        v7 = (struct Unkov002_020f7a40V *) data_020b7954.func_0203f478(
-            (*(struct Unkov002_020f7a40W **) &data_ov002_021260e0)->mUnk_1f30);
+        v7 = (struct Unkov002_020f7a40V *) data_020b7954.func_0203f478(data_ov002_021260e0->mUnk_1f30);
         if (v3 != 0) {
             v2 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v3,
                                func_02040df8((CMapPlacementDataLayerFloorAttribute *) v3,

@@ -2180,7 +2180,7 @@ s32 func_02064640(struct Unk02064640_2 *a0) {
 
     v1 = a0->mUnk_04 << 0xc;
     sp0.mUnk_00 = a0->mUnk_00 << 0xc;
-    v2 = (Unk02012e2c_3 *) ((*(struct Unk020c15a8_27 *) &data_020c15a8).mUnk_14);
+    v2 = (Unk02012e2c_3 *) (data_020c15a8.mUnk_14);
     sp0.mUnk_04 = v1;
     v2->mUnk_00->mUnk_28(v2, &sp0);
     return 0;

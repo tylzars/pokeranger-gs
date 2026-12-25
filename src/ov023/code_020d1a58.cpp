@@ -18,20 +18,6 @@
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
 
-struct Unkov023_020da470_3 {
-    /* 000 */ u8 pad_00[0x854];
-    /* 854 */ s32 mUnk_854;
-    /* 858 */ u8 pad_858[0x8];
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ struct Unk020c15a8_11 *mUnk_864;
-    /* 868 */ struct Unk020c15a8_11 *mUnk_868;
-    /* 86c */ struct Unkov023_020d2220B *mUnk_86c;
-    /* 870 */ u8 pad_870[0x260];
-    /* ad0 */ s32 mUnk_ad0;
-    /* ad4 */ s32 mUnk_ad4;
-    /* ad8 */ s32 mUnk_ad8;
-};
-
 u8 data_ov023_020d8e58[8] = "main";
 
 s32 func_ov023_020d1a58(s32 *a0) {
@@ -674,8 +660,8 @@ s32 func_ov023_020d1ff0(void) {
     s32 t1;
 
     t1 = 0;
-    t0 = (*(struct Unkov023_020da470_3 *) &data_ov023_020da470).mUnk_854 | 0x10;
-    (*(struct Unkov023_020da470_3 *) &data_ov023_020da470).mUnk_854 = t0;
+    t0 = data_ov023_020da470.mUnk_854 | 0x10;
+    data_ov023_020da470.mUnk_854 = t0;
     (*(struct Unkov023_020d9470_4 *) &data_ov023_020d9470).mUnk_14.mUnk_340 = t1;
     return 0;
 }
@@ -685,8 +671,8 @@ s32 func_ov023_020d2018(void) {
     s32 t1;
 
     t1 = 4;
-    t0 = (*(struct Unkov023_020da470_3 *) &data_ov023_020da470).mUnk_854 & ~0x10;
-    (*(struct Unkov023_020da470_3 *) &data_ov023_020da470).mUnk_854 = t0;
+    t0 = data_ov023_020da470.mUnk_854 & ~0x10;
+    data_ov023_020da470.mUnk_854 = t0;
     (*(struct Unkov023_020d9470_4 *) &data_ov023_020d9470).mUnk_14.mUnk_340 = t1;
     return 0;
 }

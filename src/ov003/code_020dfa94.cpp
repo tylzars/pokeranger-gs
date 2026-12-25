@@ -1278,8 +1278,7 @@ s32 func_ov003_020e00f8(struct Unkov003_020dd790_3 *a0, s32 a1) {
     a0->mUnk_20[a0->mUnk_1e].mUnk_0c = v1->mUnk_4b;
     a0->mUnk_20[a0->mUnk_1e].mUnk_02 = 0;
     a0->mUnk_20[a0->mUnk_1e].mUnk_0d = 0;
-    v2 = (struct Unkov003_020ffa44_4 *) func_ov003_020ffa44(
-        (struct Unkov003_020d2284 *) (*(struct Unkov003_0211e224_15 *) &data_ov003_0211e224).mUnk_00);
+    v2 = (struct Unkov003_020ffa44_4 *) func_ov003_020ffa44((struct Unkov003_020d2284 *) data_ov003_0211e224.mUnk_00);
     v3 = func_0202272c((struct Unk0202272c *) &data_020bd4c0);
     for (v4 = 0; v4 < v3; v4++) {
         v5 = (s32 *) func_0205f578((struct Unk0202272c *) &data_020bd4c0, v4);

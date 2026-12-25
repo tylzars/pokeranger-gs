@@ -1309,7 +1309,7 @@ void func_ov002_020d5b44(struct Unkov002_020d5aac_2 *a0) {
     struct Unkov002_020d5b44J **v9;
 
     if ((((CFieldContext *) a0)->func_v16() & 8) != 0) {
-        struct Unk020d5b44Keys *k = (struct Unk020d5b44Keys *) (*(struct Unk020bd32c_15 *) &data_020bd32c).mUnk_00;
+        struct Unk020d5b44Keys *k = (struct Unk020d5b44Keys *) data_020bd32c.mUnk_00;
         s32 i = data_020bd32c.mUnk_04;
         if ((k[i].b1 != 0 || a0->mUnk_22b8 == 0xa) && (v3 = a0->mUnk_12c) && (u32) (v3->mUnk_04 << 0x1f) >> 0x1f != 0 &&
             k[i].b15 == 0) {
@@ -1318,7 +1318,7 @@ void func_ov002_020d5b44(struct Unkov002_020d5aac_2 *a0) {
     }
     v4 = ((CFieldContext *) a0)->func_v16();
     if ((v4 & 0x20) != 0 && (v4 = a0->mUnk_22b8) != 6 && v4 != 5 && v4 != 0xb) {
-        struct Unk020d5b44Keys *q = (struct Unk020d5b44Keys *) (*(struct Unk020bd32c_15 *) &data_020bd32c).mUnk_00;
+        struct Unk020d5b44Keys *q = (struct Unk020d5b44Keys *) data_020bd32c.mUnk_00;
         s32 j = data_020bd32c.mUnk_04;
         if (q[j].b8 == 0 && q[j].b9 == 0) {
             (*(struct Unk020c15a8_19 *) &data_ov002_0212981c)

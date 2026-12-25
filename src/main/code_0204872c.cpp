@@ -79,44 +79,6 @@ struct Unk0204856c_2 {
     /* 24c */ s32 mUnk_24c;
 };
 
-struct Unk020b974c_8 {
-    /* 000 */ u8 pad_00[0x20];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x2c];
-    /* 058 */ u8 mUnk_58;
-    /* 059 */ u8 pad_59[0x76];
-    /* 0cf */ u8 mUnk_cf;
-    /* 0d0 */ u8 mUnk_d0;
-    /* 0d1 */ u8 pad_d1[0x9e];
-    /* 16f */ u8 mUnk_16f;
-    /* 170 */ u8 pad_170[0x8];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ s32 mUnk_17c;
-    /* 180 */ s32 mUnk_180;
-    /* 184 */ u8 pad_184[0xc];
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ u8 mUnk_198;
-    /* 199 */ s8 mUnk_199;
-    /* 19a */ u8 pad_19a[0x2];
-    /* 19c */ s32 mUnk_19c;
-    /* 1a0 */ s32 mUnk_1a0;
-    /* 1a4 */ s32 mUnk_1a4;
-    /* 1a8 */ s32 mUnk_1a8;
-    /* 1ac */ u8 pad_1ac[0x18];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ s32 mUnk_1cc;
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0x8e];
-    /* 26a */ u8 mUnk_26a;
-    /* 26b */ u8 mUnk_26b;
-};
-
 struct Unkov002_02114a78D_5 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 pad_01[0xb];
@@ -173,16 +135,6 @@ struct Unk020b874c_6 {
     /* 14c */ s32 mUnk_14c[54];
 };
 
-struct Unk020b9ac0_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unk0204856cB {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -228,15 +180,14 @@ s32 func_020487d8(struct Unk0204856c_2 *a0) {
                         func_020487c8((struct Unk0204856c *) a0, 1);
                         break;
                     }
-                    (*(struct Unk020b9ac0_2 *) &data_020b9ac0).mUnk_02 = WM_GetNextTgid();
+                    data_020b9ac0.mUnk_02 = WM_GetNextTgid();
                     func_0204b1a4((s32(*)(...)) func_0204970c);
                     (*(s32 *) &data_020b7cc8) = 1;
                     func_02044650((struct Unk0204856c *) a0, (s8 *) func_02044630((struct Unk0204856c *) a0));
-                    (*(struct Unk020b974c_8 *) &data_020b974c).mUnk_cf = v4;
-                    (*(struct Unk020b974c_8 *) &data_020b974c).mUnk_d0 =
-                        ((struct Unk020b874c_6 *) &data_020b874c)[0].mUnk_20;
+                    data_020b974c.mUnk_cf = v4;
+                    data_020b974c.mUnk_d0 = ((struct Unk020b874c_6 *) &data_020b874c)[0].mUnk_20;
                     func_0204a9a8(((u8 *) &data_020b97fc), 0x24);
-                    func_0204af64(4, (*(struct Unk020b9ac0_2 *) &data_020b9ac0).mUnk_02, v4);
+                    func_0204af64(4, data_020b9ac0.mUnk_02, v4);
                     func_020487c8((struct Unk0204856c *) a0, 3);
                     break;
             }
@@ -354,26 +305,14 @@ struct Unk02048b3cY {
     /* 04 */ u8 mUnk_04[188];
 };
 
-struct Unk02048b3cX {
-    /* 000 */ s32 pad_00[101];
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ u8 pad_198[0xd3];
-    /* 26b */ u8 mUnk_26b;
-};
-
-struct Unk02048b3cW {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-};
-
 s32 CCommuWireless::func_v8(u8 *a1) {
     s32 v1;
     s32 i;
 
     func_0204adb4();
-    (*(struct Unk02048b3cX *) &data_020b974c).mUnk_194 = 0;
-    (*(struct Unk02048b3cX *) &data_020b974c).mUnk_26b = 0;
-    (*(struct Unk02048b3cW *) &data_020b9ac0).mUnk_0c = 0;
+    data_020b974c.mUnk_194 = 0;
+    data_020b974c.mUnk_26b = 0;
+    data_020b9ac0.mUnk_0c = 0;
     for (v1 = 0; v1 < 0xe; v1++) {
         for (i = 0; i < 6; i++) {
             if (((struct Unk02048b3cY *) &data_020b7ccc)[v1].mUnk_04[i] != a1[i]) {
@@ -546,14 +485,14 @@ s32 CCommuWireless::func_v17() {
     s32 v1;
 
     if (func_v29() == 0) {
-        if ((*(struct Unk020b974c_8 *) &data_020b974c).mUnk_28 == 0 || func_v2() == 0) {
+        if (data_020b974c.mUnk_28 == 0 || func_v2() == 0) {
             v1 = 1;
         } else {
             v1 = (WM_GetConnectedAIDs() & 0xff) | 1;
         }
     } else {
         v1 = 1;
-        if ((*(struct Unk020b974c_8 *) &data_020b974c).mUnk_28 != 0) {
+        if (data_020b974c.mUnk_28 != 0) {
             if (func_v12() == 0) {
                 v1 = ((struct Unk020b874c_6 *) &data_020b874c)[0].mUnk_69;
             }

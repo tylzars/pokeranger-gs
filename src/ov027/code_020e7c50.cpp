@@ -452,8 +452,7 @@ void func_ov027_020e84f8(struct Unkov027_020e84e0 *a0, s32 a1, s32 a2) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2;
     G2x_SetBlendAlpha_((vu16 *) &reg_G2S_DB_BLDCNT, 6, 8, 4, 0xc);
-    a0->mUnk_08 =
-        (s32) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_00, 1, 0xd96, 0xd95, 0xd97, 0xd98, 1, 1);
+    a0->mUnk_08 = (s32) func_02018cb0((struct Unk02018cb0X *) a0->mUnk_00, 1, 0xd96, 0xd95, 0xd97, 0xd98, 1, 1);
     func_02016f68((struct Unk02016c84Y *) a0->mUnk_00, 1, 1, (void *) a0->mUnk_08, 0);
     func_ov027_020e8c50(a0, 0);
 }
@@ -614,8 +613,7 @@ void func_ov027_020e8b88(struct Unkov027_020e8b88Z *a0) {
                   0x64, 3, 1, 0);
     OS_SPrintf((char *) sp14, (const char *) ((u8 *) &data_ov027_020eac28),
                (s32) func_0200918c((void *) a0->mUnk_04, (struct Unk02026704Y *) 0x10000f9, 0x3d),
-               (*(struct Unkov027_020e8b88Y *) &data_020bd32c).mUnk_00 +
-                   ((*(struct Unkov027_020e8b88Y *) &data_020bd32c).mUnk_04 << 2) + 4);
+               (*(struct Unkov027_020e8b88Y *) &data_020bd32c).mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4);
     func_02016750((struct Unk02016750 *) a0->mUnk_00, 1, 0, (void *) sp14, 8, 0x84, 1, 0, 0);
 }
 

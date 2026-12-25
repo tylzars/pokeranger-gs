@@ -179,9 +179,7 @@ struct Unkov002_02119094X {
 };
 
 s32 func_ov002_02119094(s32 *a0) {
-    (*(struct Unkov002_02119094X *) &data_020bd32c)
-        .mUnk_00->mUnk_47[(*(struct Unkov002_02119094X *) &data_020bd32c).mUnk_04]
-        .mUnk_00 = *a0;
+    (*(struct Unkov002_02119094X *) &data_020bd32c).mUnk_00->mUnk_47[data_020bd32c.mUnk_04].mUnk_00 = *a0;
     return 0;
 }
 

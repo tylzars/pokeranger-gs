@@ -390,11 +390,8 @@ void CReleaseScene::func_v10() {
     } while (v3 < 8);
     func_0201620c((struct Unk020161dc_5 *) &mUnk_64, 1, 0);
     ((Unk0205f6d4 *) &mUnk_23ec)->func_0205f88c();
-    v6 = ((*(struct Unkov002_02116704S *) &data_020bd32c)
-              .mUnk_00->mUnk_3d[(*(struct Unkov002_02116704S *) &data_020bd32c).mUnk_04]
-              .mUnk_00 ^
-          *(u8 *) ((u8 *) (*(struct Unkov002_02116704S *) &data_020bd32c).mUnk_00 +
-                   ((*(struct Unkov002_02116704S *) &data_020bd32c).mUnk_04 << 2) + 0x1ded)) &
+    v6 = ((*(struct Unkov002_02116704S *) &data_020bd32c).mUnk_00->mUnk_3d[data_020bd32c.mUnk_04].mUnk_00 ^
+          *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x1ded)) &
          0xff;
     v7 = ((Unk020bd32c *) (((struct Unkov002_02116704S *) &data_020bd32c)))->func_0205d7a0();
     func_02057a94(0);

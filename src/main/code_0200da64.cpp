@@ -34,12 +34,6 @@ struct Unk020aa0c8_4 {
     /* 1c */ s32 mUnk_1c;
 };
 
-struct Unk020c20bc_16 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -68,9 +62,7 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     v6 = 0;
     while (v6 < v2) {
         v6++;
-        (*(struct Unk020c20bc_16 *) &data_020c20bc).mUnk_00 =
-            (*(struct Unk020c20bc_16 *) &data_020c20bc).mUnk_04 * (*(struct Unk020c20bc_16 *) &data_020c20bc).mUnk_00 +
-            (*(struct Unk020c20bc_16 *) &data_020c20bc).mUnk_08;
+        data_020c20bc.mUnk_00 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
     }
     func_020785c8(0, func_02003234(0x20) << 4, 0x10);
     if (a1 != 0) {
