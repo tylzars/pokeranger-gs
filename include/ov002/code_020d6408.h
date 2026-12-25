@@ -2,6 +2,7 @@
 
 #include "main/code_02009000.h"
 #include "main/code_02010000.h"
+#include "main/code_02023f64.h"
 #include "main/code_0205c000.h"
 #include "main/code_0205f000.h"
 #include "types.h"
@@ -35,12 +36,6 @@ struct UnkStruct_0200e724 {
 };
 
 struct UnkStruct_020fb4f0B;
-struct Unk020c20bc {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-};
-
 struct UnkStruct_0200c704;
 struct UnkStruct_0200cdcc;
 struct UnkStruct_020f8854;
@@ -603,7 +598,6 @@ extern UnkStruct_02002960 *data_020aa2d4;
 extern struct UnkStruct_0200c704 data_020ab020;
 extern struct UnkStruct_0200cdcc data_020ab240;
 extern struct UnkStruct_02026ee0 data_020b6468;
-extern struct Unk020c20bc data_020c20bc;
 extern const s32 data_ov002_0211f9f0[];
 extern s32 data_ov002_02129914;
 extern s32 data_ov002_02129918;

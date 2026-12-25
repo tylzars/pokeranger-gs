@@ -188,4 +188,4 @@ void func_ov004_0229a610(void) {
 }
 
 struct Unkov004_022f252c data_ov004_022f252c;
-char data_ov004_022f2574[9];
+char data_ov004_022f2574[0x400];

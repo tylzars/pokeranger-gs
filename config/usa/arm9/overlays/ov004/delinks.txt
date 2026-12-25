@@ -1433,6 +1433,10 @@ src/ov004/code_0229a2b4.cpp:
     .text       start:0x0229a2b4 end:0x0229a670
 
 // provisional: file name and boundaries
+src/ov004/code_0229a670.cpp:
+    .text       start:0x0229a670 end:0x0229b970
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229db68.c:
     complete
     .text       start:0x0229db68 end:0x0229dc6c
