@@ -1,7 +1,7 @@
 #include "model_texture_bind.h"
 
 OSIntrMode OS_DisableInterrupts(void);
-u32 func_0207916c(u32 bitmap);
+u32 OsCountZeroBits(u32 bitmap);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 extern u16 OSi_vramLockId[9];
 extern u32 gVramLockedBanks;
@@ -16,7 +16,7 @@ u32 OSi_TryLockVram(u32 bank, u16 lockId) {
     enabled = OS_DisableInterrupts();
     remainingBanks = bank & gVramLockedBanks;
     while (1) {
-        bankIndex = 31 - func_0207916c(remainingBanks);
+        bankIndex = 31 - OsCountZeroBits(remainingBanks);
         if (bankIndex < 0) {
             break;
         }
@@ -28,7 +28,7 @@ u32 OSi_TryLockVram(u32 bank, u16 lockId) {
     }
     remainingBanks = bank & 0x1ff;
     while (1) {
-        bankIndex = 31 - func_0207916c(remainingBanks);
+        bankIndex = 31 - OsCountZeroBits(remainingBanks);
         if (bankIndex < 0) {
             break;
         }
@@ -50,7 +50,7 @@ void OSi_UnlockVram(u32 bank, u16 lockId) {
     enabled = OS_DisableInterrupts();
     remainingBanks = bank & gVramLockedBanks & 0x1ff;
     while (1) {
-        bankIndex = 31 - func_0207916c(remainingBanks);
+        bankIndex = 31 - OsCountZeroBits(remainingBanks);
         if (bankIndex < 0) {
             break;
         }

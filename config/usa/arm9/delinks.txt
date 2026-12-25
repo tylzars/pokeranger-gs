@@ -8,6 +8,10 @@
     .bss        start:0x020aa0a0 end:0x020d00c0 kind:bss align:32
 
 // provisional: file name and boundaries
+src/main/bios_calls.s:
+    .text       start:0x02000000 end:0x02000800
+
+// provisional: file name and boundaries
 src/main/entry.s:
     complete
     .text       start:0x02000800 end:0x02000954
@@ -463,9 +467,17 @@ libs/NitroSDK/fx/src/matrix_4x3_basic.s:
     .text       start:0x02070fb4 end:0x02070fdc
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/matrix_4x3_scale.s:
+    .text       start:0x02071088 end:0x020710a0
+
+// provisional: file name and boundaries
 libs/NitroSDK/fx/src/matrix_4x3_basic_2.c:
     complete
     .text       start:0x020710a0 end:0x020710d4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/matrix_4x3_rotation.s:
+    .text       start:0x020710d4 end:0x0207112c
 
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/code_0207178c.c:
@@ -906,6 +918,10 @@ libs/NitroSDK/os/src/reset_request_and_mac_address.c:
 libs/NitroSDK/os/src/code_020790cc.c:
     complete
     .text       start:0x020790cc end:0x0207916c
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/leading_zero_bit_count.s:
+    .text       start:0x0207916c end:0x02079174
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/vram_lock_init_and_release.c:
@@ -1786,6 +1802,10 @@ libs/msl/src/double_compare.s:
 libs/msl/src/float_greater_compare.s:
     complete
     .text       start:0x02092d80 end:0x02092ddc
+
+// provisional: file name and boundaries
+libs/msl/src/float_less_compare.s:
+    .text       start:0x02092ddc end:0x02092e38
 
 // provisional: file name and boundaries
 libs/msl/src/float_divide_and_to_int.s:
