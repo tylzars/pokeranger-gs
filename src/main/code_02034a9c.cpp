@@ -636,7 +636,7 @@ void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_fc = p1->mUnk_14;
     a0->mUnk_74 = a0->mUnk_f8->mUnk_06;
     ::func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) p1->mUnk_00[0], p1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) p1->mUnk_10);
+    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0 *) p1->mUnk_10);
     ((UnkVirtuals *) a0)->func_v27(1);
     a0->mUnk_170 = 0;
     a0->mUnk_3c8 = 1;

@@ -93,7 +93,7 @@ void CWaterInfoState::func_v0(struct Unkov023_020d2654 *a1) {
     (&mUnk_08)->func_v6();
     func_ov023_020d5f00(&a1->mUnk_994);
     func_ov023_020d0f40((CWaterContext *) a1, 0x100010f);
-    func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
+    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
     ((CBGText *) &mUnk_1dc)->func_02006544(1, 2, 5);
     ((CBGText *) &mUnk_1dc)->func_v2(1);
     ((CBGText *) &mUnk_1dc)->func_02006818(0, 0x20, 0xc, 0, 0xa, 1, 0, 0, 0xf, 0x1000113, 0);
@@ -1159,7 +1159,7 @@ void CWaterGameOverState::func_v0(struct Unkov023_020d2654 *param_1) {
     a1->mUnk_1874 = 0;
     func_ov023_020d5f00((struct Unkov023_020d5ed8 *) &a1->mUnk_14.mUnk_980);
     func_ov023_020d0f40((CWaterContext *) a1, 0x100010f);
-    func_02008e30((struct Unk02008e30_2 *) ((struct Unk020aa714_4 *) ((struct Unk020aa714_4 *) &data_020aa714)), 0, 0,
+    func_02008e30((struct Unk02008e30 *) ((struct Unk020aa714_4 *) ((struct Unk020aa714_4 *) &data_020aa714)), 0, 0,
                   0xf, 0x1000116);
     *(vu16 *) 0x5000000 = 0;
     ((CBGText *) &a0->mUnk_08)->func_02006544(2, 4, 6);

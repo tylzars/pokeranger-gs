@@ -615,7 +615,7 @@ void CEnvEffectRoar::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_fc = p1->mUnk_14;
     ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     ::func_02029624((struct Unk02029624 *) a0, (struct Unk02029624B *) p1->mUnk_00, p1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) p1->mUnk_10);
+    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0 *) p1->mUnk_10);
     for (v1 = 0; v1 < 4; v1++) {
         v2 = p1->mUnk_2c[v1];
         if (v2) {

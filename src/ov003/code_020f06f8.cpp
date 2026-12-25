@@ -175,7 +175,7 @@ s32 func_ov003_020f06f8(s32 a0) {
                 p->mUnk_3a78.func_02010668(v7, 0);
                 ((CActor *) &p->mUnk_3a78)->func_v6();
                 func_ov003_020f85e4((CActor *) &p->mUnk_2fe4,
-                                    (struct Unkov003_0211e4dc_28 *) ((CCaptureActorDataManage *) &data_ov003_0211e4dc));
+                                    (struct Unkov003_0211e4dc *) ((CCaptureActorDataManage *) &data_ov003_0211e4dc));
                 p->mUnk_2c3c.func_02010668(
                     (void *) func_0200e61c((struct Unkov003_0211e4dc_70 *) m, 0x18d9, 0xff, 0x45), 0);
                 v10 = ((CCaptureContext *) v2)->func_ov003_020d4088() != 0

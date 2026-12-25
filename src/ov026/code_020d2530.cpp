@@ -125,8 +125,8 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     v1 = (struct Unkov026_020d2660Z **) new COBJText();
     a0->mUnk_2474 = v1;
     ((UnkVirtuals *) a0->mUnk_2474)->func_v2(0xa);
-    func_02008e30((struct Unk02008e30_2 *) ((u8 *) &data_020aa714), 1, 1, 0xe, 0x1000117);
-    func_02008e30((struct Unk02008e30_2 *) ((u8 *) &data_020aa714), 1, 1, 0xf, 0x1000116);
+    func_02008e30((struct Unk02008e30 *) ((u8 *) &data_020aa714), 1, 1, 0xe, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) ((u8 *) &data_020aa714), 1, 1, 0xf, 0x1000116);
     ((CMultiPlayQuestDictionaryScene *) a0)->func_ov026_020d289c();
     ::func_ov026_020d29ec((struct Unkov026_020d29ecY *) a0);
     func_02016dfc((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x17, 1);

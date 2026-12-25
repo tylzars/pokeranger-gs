@@ -102,7 +102,7 @@ s32 func_02064728(struct Unk02064728 *a0) {
     sp0.mUnk_04 = a0->mUnk_04 << 0xc;
     sp0.mUnk_00 = (v1 << 0xc);
     s32 v2 = a0->mUnk_0c;
-    func_02064068((CTutorialObject *) func_020645c8(0), (struct Unkov002_020ec5d8_36 *) &sp0, (v3 = a0->mUnk_08 << 0xc),
+    func_02064068((CTutorialObject *) func_020645c8(0), (struct Unkov002_020ec5d8 *) &sp0, (v3 = a0->mUnk_08 << 0xc),
                   v2);
     return 0;
 }
@@ -284,7 +284,7 @@ s32 func_02064a08(struct Unk02064a08Z *a0) {
     v4 = a0->mUnk_0c << 0xc;
     v5 = (Unk020645c8 *) (func_020645c8(v1));
     if (v5) {
-        func_02064068((CTutorialObject *) v5, (struct Unkov002_020ec5d8_36 *) &sp0, v4, v3);
+        func_02064068((CTutorialObject *) v5, (struct Unkov002_020ec5d8 *) &sp0, v4, v3);
     }
     return 0;
 }

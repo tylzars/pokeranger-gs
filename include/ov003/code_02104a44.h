@@ -5,7 +5,7 @@
 
 struct Unkov003_02110478_11;
 
-struct Unkov002_020e98a4_58;
+struct Unkov002_020e98a4;
 
 struct Unkov003_02105838;
 struct Unk01ff8050B;
@@ -111,5 +111,5 @@ s32 func_ov003_021053b0(s32 *a0);
 s32 func_ov003_021053d0(void);
 s32 func_ov003_02105448(void);
 s32 func_ov003_021054a8(void);
-s32 func_ov003_0210553c(struct Unkov002_020e98a4_58 *a0);
+s32 func_ov003_0210553c(struct Unkov002_020e98a4 *a0);
 s32 func_ov003_02105588(struct Unkov003_02110478_11 *a0);

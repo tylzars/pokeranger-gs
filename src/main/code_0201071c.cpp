@@ -490,14 +490,14 @@ void CActor::func_v5(s32 a1, s32 a2) {
         a0->mUnk_10 = (int) (struct Unk0200fe6cB_3 *) func_0200fe6c((struct Unk0200fe6c_2 *) v1, a1);
         v2 = (struct Unk0200fe6cB_3 *) a0->mUnk_10;
         if (v2) {
-            func_02011884((struct Unk02011884_11 *) &a0->mUnk_20, (struct Unk02011884B *) v2);
+            func_02011884((struct Unk02011884 *) &a0->mUnk_20, (struct Unk02011884B *) v2);
             a0->mUnk_18 = -1;
         }
     } else {
         a0->mUnk_10 = 0;
     }
     if (!a0->mUnk_10) {
-        func_02011884((struct Unk02011884_11 *) &a0->mUnk_20, 0);
+        func_02011884((struct Unk02011884 *) &a0->mUnk_20, 0);
         a0->mUnk_18 = -1;
     }
     a0->mUnk_0c = a1;
@@ -520,7 +520,7 @@ void func_02010938(struct Unk02010938_2 *a0) {
     if (v1 == 0 || (v2 = a0->mUnk_10) == 0) {
         return;
     }
-    func_02011884((struct Unk02011884_11 *) &a0->mUnk_20, (struct Unk02011884B *) v2);
+    func_02011884((struct Unk02011884 *) &a0->mUnk_20, (struct Unk02011884B *) v2);
     a0->mUnk_18 = -1;
 }
 

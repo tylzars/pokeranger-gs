@@ -5,7 +5,7 @@
 class CWaterActor;
 class CWaterEnemyObject;
 struct Unkov023_020d63d4Y;
-struct Unkov023_020d60ec_2;
+struct Unkov023_020d60ec;
 struct Unk0201071c_2;
 struct Unkov023_020d5b18_2;
 struct Unkov023_020d5a44Y;
@@ -52,7 +52,7 @@ void func_ov023_020d5f58(struct Unkov023_020d5ed8 *a0);
 void func_ov023_020d5f94(struct Unkov023_020d5ed8 *a0);
 void func_ov023_020d5fc8(struct Unkov023_020d5ed8 *a0);
 void func_ov023_020d5fcc(struct Unkov023_020d5fcc_2 *a0);
-void func_ov023_020d60ec(struct Unkov023_020d60ec_2 *a0);
+void func_ov023_020d60ec(struct Unkov023_020d60ec *a0);
 void func_ov023_020d6160(struct Unkov023_020d6160 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d63bc(struct Unkov023_020d63bc *a0, s32 a1, s32 a2);
 s32 func_ov023_020d63d4(s32 a0, struct Unkov023_020d63d4Y *a1, s32 a2, s32 a3);

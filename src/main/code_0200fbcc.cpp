@@ -638,7 +638,7 @@ void func_02010668(void *p0, void *p1, s32 a2) {
     a0->mUnk_1c = a1;
     v1 = &a0->mUnk_148;
     if (a1 && (a1 = a1->mUnk_2c)) {
-        func_02011414((struct Unk02011414 *) v1, (struct Unk0200bb78_5 *) a1, (struct Unk0200bb78_5 *) a2);
+        func_02011414((struct Unk02011414 *) v1, (struct Unk0200bb78 *) a1, (struct Unk0200bb78 *) a2);
     } else {
         func_02011480((struct Unk02011480 *) v1);
         if (!a0->mUnk_1c) {

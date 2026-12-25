@@ -244,8 +244,8 @@ void func_ov003_0211929c(struct Unkov003_0211929c *a0, struct Unk02009370 *a1) {
 
     a0->mUnk_98 = (s32) a1;
     a0->mUnk_a8 = func_02009370((struct Unk02009370 *) a1);
-    func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xc, 0x1000117);
-    func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 1, 0xc, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xc, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 1, 0xc, 0x1000117);
     ((CBGText *) a0)->func_02006544(3, 5, 1);
     ((UnkVirtuals *) a0)->func_v2(1);
     ((CBGText *) a0)->func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);

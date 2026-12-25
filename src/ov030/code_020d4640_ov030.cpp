@@ -63,8 +63,8 @@ void CSignMemoOverwriteState::func_v17() {
     s32 v9;
 
     v1 = &data_020aa770;
-    func_02008e30((struct Unk02008e30_2 *) ((struct Unk020aa714_7 *) &data_020aa714), 0, 0, 0xe, 0x1000117);
-    func_02008e30((struct Unk02008e30_2 *) ((struct Unk020aa714_7 *) &data_020aa714), 0, 0, 0xf, 0x1000116);
+    func_02008e30((struct Unk02008e30 *) ((struct Unk020aa714 *) &data_020aa714), 0, 0, 0xe, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) ((struct Unk020aa714 *) &data_020aa714), 0, 0, 0xf, 0x1000116);
     v3 = new CBGText();
     ((CBGText *) v3)->func_02006544(2, 6, 3);
     v3->func_v2(1);

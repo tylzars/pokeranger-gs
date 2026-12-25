@@ -479,7 +479,7 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
     if (a1 >= v17->mUnk_10) {
         return;
     }
-    v17->mUnk_08[a1].mUnk_38 = func_02009008((struct Unk02009008_2 *) &data_020aa750, a12) < 2 ? 0 : 1;
+    v17->mUnk_08[a1].mUnk_38 = func_02009008((struct Unk02009008 *) &data_020aa750, a12) < 2 ? 0 : 1;
     v17->mUnk_04 = func_02008fb8(&data_020aa750, a12);
     v17->mUnk_0c[a1].mUnk_18 = a13;
     v17->mUnk_0c[a1].mUnk_1c = a11;

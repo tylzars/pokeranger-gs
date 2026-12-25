@@ -127,7 +127,7 @@ void func_ov003_020f8eac(struct Unkov003_020f8eacT_2 *a0) {
     }
     v10 = &a0->mUnk_210;
     ((COBJText *) v10)->func_v2(3);
-    func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 1, 0, 0xf, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) &data_020aa714, 1, 0, 0xf, 0x1000117);
     v11 = 0;
     v12 = 0x50;
     v13 = 0x10c;

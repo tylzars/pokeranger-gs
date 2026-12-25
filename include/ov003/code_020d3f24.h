@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov002/code_020da1d0.h"
 
-struct Unkov003_020d1578B_2;
+struct Unkov003_020d1578B;
 struct Unkov003_020d3f24;
 struct Unk0205b1f8;
 class CCaptureContext;
@@ -56,7 +56,7 @@ struct Unkov003_020d43e4 {
     /* 4 */ s32 mUnk_04;
 };
 
-s32 func_ov003_020d3f24(struct Unkov003_020d3f24 *a0, struct Unkov003_020d1578B_2 *a1);
+s32 func_ov003_020d3f24(struct Unkov003_020d3f24 *a0, struct Unkov003_020d1578B *a1);
 void func_ov003_020d3fd8(struct Unkov003_020d2284 *a0, s32 a1);
 void func_ov003_020d3fe8(void *a0);
 struct Unkov003_0211e230 *func_ov003_020d40cc(CCaptureContext *a0);

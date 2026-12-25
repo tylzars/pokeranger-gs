@@ -78,9 +78,9 @@ void func_0201c65c(void *b0, s32 a1, s32 a2, s32 a3) {
     s32 j;
 
     v2 = data_020aa2d4->mUnk_08;
-    func_02008e30((Unk02008e30_2 *) ((struct Unk02008e30 *) &data_020aa714), (s32) 1, (s32) 0, (s32) 0xe,
+    func_02008e30((Unk02008e30 *) ((struct Unk02008e30 *) &data_020aa714), (s32) 1, (s32) 0, (s32) 0xe,
                   (s32) 0x1000117);
-    func_02008e30((Unk02008e30_2 *) ((struct Unk02008e30 *) &data_020aa714), (s32) 1, (s32) 0, (s32) 0xf,
+    func_02008e30((Unk02008e30 *) ((struct Unk02008e30 *) &data_020aa714), (s32) 1, (s32) 0, (s32) 0xf,
                   (s32) 0x1000116);
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(v2, data_020a2ed8, 0x5a, data_020a2e70);
     v1 = &a0->mUnk_50;

@@ -8,7 +8,7 @@
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
 
-struct Unkov002_020ec5d8_36;
+struct Unkov002_020ec5d8;
 
 struct Unk02063814Z;
 struct Unk02063180;
@@ -517,7 +517,7 @@ struct Unk02064684Z {
 extern CTutorialManage data_020c15a8;
 
 void func_02063f00(struct Unk02063f00Z *a0);
-void func_02064068(CTutorialObject *a0, struct Unkov002_020ec5d8_36 *a1, s32 a2, s32 a3);
+void func_02064068(CTutorialObject *a0, struct Unkov002_020ec5d8 *a1, s32 a2, s32 a3);
 void func_02064154(CTutorialObject *a0);
 void func_02064210(CTutorialObject *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_020642e0(struct Unk020642e0Z *a0, s32 a1, s32 a2);
@@ -531,4 +531,4 @@ s32 func_020645f8(void);
 s32 func_02064610(void);
 s32 func_02064628(void);
 s32 func_02064684(struct Unk02064684Z *a0);
-s32 func_02064640(struct Unkov002_020ec5d8_36 *a0);
+s32 func_02064640(struct Unkov002_020ec5d8 *a0);

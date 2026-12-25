@@ -134,7 +134,7 @@ s32 func_ov003_02104bf0(s32 a0) {
     struct S02104bf0 *t = (struct S02104bf0 *) a0;
     R02104bf0 r;
     func_ov003_02104bf0_inline(&r, t->mUnk_04, t->mUnk_08, t->mUnk_0c, t->mUnk_10);
-    func_ov003_021162cc((struct Unkov003_0212653c_2 *) data_ov003_02123148->mUnk_2228, t->mUnk_00, r, t->mUnk_14,
+    func_ov003_021162cc((struct Unkov003_0212653c *) data_ov003_02123148->mUnk_2228, t->mUnk_00, r, t->mUnk_14,
                         t->mUnk_18);
     return 0;
 }
@@ -181,7 +181,7 @@ static inline void func_ov003_02104d0c_inline(s32 a0, s32 a1, s32 a2, s32 a3, s3
     b0.x = a1;
     b0.y = a2;
     b0.z = a3;
-    func_ov003_02116348((struct Unkov003_0212653c_2 *) data_ov003_02123148->mUnk_2228, a0, b0, a4, a5);
+    func_ov003_02116348((struct Unkov003_0212653c *) data_ov003_02123148->mUnk_2228, a0, b0, a4, a5);
 }
 
 static inline void func_ov003_02104d0c_inline_j(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -190,7 +190,7 @@ static inline void func_ov003_02104d0c_inline_j(s32 a0, s32 a1, s32 a2, s32 a3, 
     b0.x = a1;
     b0.y = a2;
     b0.z = a3;
-    func_ov003_02116348((struct Unkov003_0212653c_2 *) data_ov003_02123148->mUnk_2228, a0, b0, a4, a5);
+    func_ov003_02116348((struct Unkov003_0212653c *) data_ov003_02123148->mUnk_2228, a0, b0, a4, a5);
 }
 
 s32 func_ov003_02104d0c(struct Unkov003_02104d0cA *a0) {

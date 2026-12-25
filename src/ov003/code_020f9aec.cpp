@@ -42,7 +42,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
 
     data_020aa770.func_0200910c(0x1000000);
     data_020aa770.func_0200910c(0x100010c);
-    func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xf, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xf, 0x1000117);
     a = new CBGText;
     ((CBGText *) a)->func_02006544(2, 1, 3);
     a->func_v2(1);

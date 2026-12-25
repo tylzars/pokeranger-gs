@@ -8,7 +8,7 @@ class UnkStruct_0201c520;
 
 struct Unk0201e4f0_2;
 struct Unk0201eb90W;
-struct Unk0201e56c_2;
+struct Unk0201e56c;
 struct Unk0200b2c0;
 struct Unk0201e4f0;
 struct Unk0201eb90;
@@ -77,7 +77,7 @@ s32 func_0201e44c(struct Unk0201e4f0 *a0);
 s32 func_0201e4ac(struct Unk0201e4f0 *a0);
 void func_0201e4ec(s32 a0);
 void func_0201e4f0(struct Unk0201e4f0 *a0);
-void func_0201e56c(struct Unk0201e56c_2 *a0);
+void func_0201e56c(struct Unk0201e56c *a0);
 void func_0201e5cc(struct Unk0201e4f0 *a0, s32 a1);
 void func_0201e620(struct Unk0201e4f0 *a0);
 void func_0201e65c(struct Unk0201e4f0 *a0);

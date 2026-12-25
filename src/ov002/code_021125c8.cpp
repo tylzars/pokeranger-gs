@@ -454,7 +454,7 @@ void CCommuTextPrimitive::func_v4() {
     func_0208cf44((void *) a0->mUnk_78,
                   (const void *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000112, v1));
     a0->mUnk_d0 = (int) ((struct Unk02008fb8B_2 *) func_02008fb8(&data_020aa750, (s32) 0x1000115));
-    func_ov002_02113408((struct Unkov002_02112ca0_2 *) a0);
+    func_ov002_02113408((struct Unkov002_02112ca0 *) a0);
     func_ov002_02113460((struct Unkov002_02113460W *) a0);
     ::func_ov002_02113628((s32) a0, (s32) 0);
     a0->mUnk_3c = (int) (a0->mUnk_fc);
@@ -476,7 +476,7 @@ void CCommuTextPrimitive::func_v4() {
     a0->mUnk_60.mUnk_0e = 0x10;
     a0->mUnk_70 = 0x80;
     a0->mUnk_72 = 0x10;
-    ::func_ov002_02113304((struct Unkov002_02112ca0_2 *) a0, (struct Unkov002_02113304_3 *) &a0->mUnk_60);
+    ::func_ov002_02113304((struct Unkov002_02112ca0 *) a0, (struct Unkov002_02113304 *) &a0->mUnk_60);
     a0->mUnk_04 = 0xf80;
 }
 

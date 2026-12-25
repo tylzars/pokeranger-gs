@@ -78,7 +78,7 @@ void func_ov003_020d5610(struct Unkov003_020d5610 *a0) {
     func_0205b3b4((struct Unk0205b3b4 *) &a0->mUnk_3a8, 3);
     func_0205afe4((struct Unk0205afe4X *) &a0->mUnk_3a8, (s32) 0x18f9,
                   (s32) ((CCaptureActorDataManage *) &data_ov003_0211e4dc), (s32) 0x65);
-    func_0205b4b8(&a0->mUnk_3a8, 1);
+    func_0205b4b8((struct Unk0205b3b4 *) &a0->mUnk_3a8, 1);
     func_0205b294((struct Unk0205b294 *) &a0->mUnk_3a8, 0x1001);
     v1 = (struct Unk02010668_26 *) func_0200e61c(
         (struct Unkov003_0211e4dc_70 *) ((CCaptureActorDataManage *) &data_ov003_0211e4dc), 0x1000163, 1, 0x45);

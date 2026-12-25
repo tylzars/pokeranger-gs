@@ -6,7 +6,6 @@
 
 class IDrawableListener;
 struct Unkov028_020d7b08Y;
-struct Unkov028_020d795c_2;
 struct Unk02002150Z;
 struct Unk02003040B;
 struct Unk020291bcB;
@@ -201,6 +200,6 @@ void func_ov028_020d78c4(s32 a0);
 void func_ov028_020d78e0(s32 a0, s8 *a1);
 void func_ov028_020d7910(s32 a0, s8 *a1);
 void func_ov028_020d7938(s32 a0, s8 *a1);
-s32 func_ov028_020d795c(struct Unkov028_020d795c_2 *a0);
+s32 func_ov028_020d795c(struct Unkov028_020d795c *a0);
 void func_ov028_020d7a1c(struct Unkov028_020d79e8 *a0);
 void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2);

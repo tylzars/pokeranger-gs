@@ -359,7 +359,6 @@ struct Unkov002_0212669c {
     /* a0 */ s32 mUnk_a0;
 };
 
-
 s32 func_ov002_0211e680(void);
 s32 func_ov002_0211e698(struct Unkov002_0211e698B **a0);
 s32 func_ov002_0211e6a8(struct Unkov002_0211e6a8B **a0);
@@ -423,7 +422,6 @@ struct Unkov002_0211e80c;
 struct Unkov002_0211e924;
 struct Unkov002_0211e9c8B;
 struct Unkov002_0211ea04;
-struct Unkov002_0211eda8_2;
 struct Unkov002_0211ede4;
 struct Unkov002_0211ee24;
 struct Unkov002_0211ee40;
@@ -446,7 +444,7 @@ void func_ov002_0211e9c8(struct Unkov002_0211e9c8B **a0);
 s32 func_ov002_0211ea04(struct Unkov002_0211ea04 *a0);
 s32 func_ov002_0211eb58(u32 a0);
 s32 func_ov002_0211ecd4(void);
-s32 func_ov002_0211eda8(struct Unkov002_0211eda8_2 *a0);
+s32 func_ov002_0211eda8(struct Unkov002_0211eda8 *a0);
 s32 func_ov002_0211ede4(struct Unkov002_0211ede4 *a0);
 s32 func_ov002_0211ee24(struct Unkov002_0211ee24 *a0);
 s32 func_ov002_0211ee40(struct Unkov002_0211ee40 *a0);

@@ -152,11 +152,11 @@ void func_02016468(struct Unk02016468 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 
 void func_020164b0(struct Unk0201633cX *a0, s32 a1) {
     if (data_020aa2d4->mUnk_08 == 0) {
-        func_02008e30((struct Unk02008e30_2 *) (&data_020aa714), 1, a1, 0xe, 0x1000117);
-        func_02008e30((struct Unk02008e30_2 *) (&data_020aa714), 1, a1, 0xf, 0x1000116);
+        func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, a1, 0xe, 0x1000117);
+        func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, a1, 0xf, 0x1000116);
         return;
     }
-    func_02008e30((struct Unk02008e30_2 *) (&data_020aa714), 1, a1, 0xe, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, a1, 0xe, 0x1000117);
 }
 
 s32 func_02016538(struct Unk02016538Z *a0) {
@@ -167,7 +167,7 @@ s32 func_02016538(struct Unk02016538Z *a0) {
         case 0:
             if (func_02008e9c(&data_020aa714) != 0) {
                 a0->mUnk_270 = 1;
-                func_02008e30((struct Unk02008e30_2 *) (&data_020aa714), 1, a0->mUnk_254, 0xf, 0x1000116);
+                func_02008e30((struct Unk02008e30 *) (&data_020aa714), 1, a0->mUnk_254, 0xf, 0x1000116);
             }
             return 0;
         case 1:
@@ -183,11 +183,11 @@ s32 func_02016538(struct Unk02016538Z *a0) {
 
 void func_020165d8(s32 a0, s32 a1) {
     if (data_020aa2d4->mUnk_08 == 0) {
-        func_02008e30((struct Unk02008e30_2 *) (&data_020aa714), 0, a1, 0xe, 0x1000117);
-        func_02008e30((struct Unk02008e30_2 *) (&data_020aa714), 0, a1, 0xf, 0x1000116);
+        func_02008e30((struct Unk02008e30 *) (&data_020aa714), 0, a1, 0xe, 0x1000117);
+        func_02008e30((struct Unk02008e30 *) (&data_020aa714), 0, a1, 0xf, 0x1000116);
         return;
     }
-    func_02008e30((struct Unk02008e30_2 *) (&data_020aa714), 0, a1, 0xe, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) (&data_020aa714), 0, a1, 0xe, 0x1000117);
 }
 
 s32 func_02016660(struct Unk02016660Z *a0) {
@@ -198,7 +198,7 @@ s32 func_02016660(struct Unk02016660Z *a0) {
         case 0:
             if (func_02008e9c(&data_020aa714) != 0) {
                 a0->mUnk_270 = 1;
-                func_02008e30((struct Unk02008e30_2 *) (&data_020aa714), 0, a0->mUnk_254, 0xf, 0x1000116);
+                func_02008e30((struct Unk02008e30 *) (&data_020aa714), 0, a0->mUnk_254, 0xf, 0x1000116);
             }
             return 0;
         case 1:

@@ -44,7 +44,7 @@
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
 
-struct Unkov002_02112ca0_2 {
+struct Unkov002_02112ca0 {
     /* 0000 */ u8 pad_00[0x4];
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ u8 pad_08[0x4];
@@ -124,7 +124,7 @@ u8 data_ov002_02125620[16] = "ReleaseResource";
 u8 data_ov002_02125688[24] = "CommuWaitingRoom.cpp";
 
 // non-matching: frame, regs, order
-void func_ov002_021131dc(struct Unkov002_02112ca0_2 *a0, struct Unkov002_021131dc *a1) {
+void func_ov002_021131dc(struct Unkov002_02112ca0 *a0, struct Unkov002_021131dc *a1) {
     struct Unkov002_021131dcB *v1;
     struct Unkov002_021131dcC *v2;
     u8 sp14[20];
@@ -147,7 +147,7 @@ void func_ov002_021131dc(struct Unkov002_02112ca0_2 *a0, struct Unkov002_021131d
     DC_FlushRange((const void *) a0->mUnk_10, 0x20);
 }
 
-void func_ov002_02113304(struct Unkov002_02112ca0_2 *a0, struct Unkov002_02113304 *a1) {
+void func_ov002_02113304(struct Unkov002_02112ca0 *a0, struct Unkov002_02113304 *a1) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -182,7 +182,7 @@ struct Unkov002_02113408B {
     /* 04 */ s32 (*mUnk_04)(...);
 };
 
-void func_ov002_02113408(struct Unkov002_02112ca0_2 *a0) {
+void func_ov002_02113408(struct Unkov002_02112ca0 *a0) {
     struct Unkov002_02113408 *v1;
     s32 v2;
 

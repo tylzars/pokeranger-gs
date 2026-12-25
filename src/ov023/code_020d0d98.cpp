@@ -50,7 +50,7 @@ void CWaterContext::func_v0() {
     if ((a0->mUnk_1874 & 0x1000) == 0) {
         return;
     }
-    func_ov023_020d60ec((struct Unkov023_020d60ec_2 *) &a0->mUnk_994);
+    func_ov023_020d60ec((struct Unkov023_020d60ec *) &a0->mUnk_994);
 }
 
 class UnkStruct_02065970;

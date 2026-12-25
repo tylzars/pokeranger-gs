@@ -714,7 +714,7 @@ void CDemoSignState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             }
             break;
         case 0:
-            if (func_ov028_020d795c((struct Unkov028_020d795c_2 *) &a1->mUnk_1e0) == 2) {
+            if (func_ov028_020d795c((struct Unkov028_020d795c *) &a1->mUnk_1e0) == 2) {
                 a1->mUnk_1c4 = 3;
                 return;
             }
@@ -839,7 +839,7 @@ void CDemoWaterState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
     v3 = mUnk_04;
     switch (v3) {
         case 0:
-            if (func_ov028_020d795c((struct Unkov028_020d795c_2 *) &a1->mUnk_1e0) == 2) {
+            if (func_ov028_020d795c((struct Unkov028_020d795c *) &a1->mUnk_1e0) == 2) {
                 a1->mUnk_1c4 = 4;
                 return;
             }
@@ -956,7 +956,7 @@ void CDemoSkyState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
     v1 = mUnk_04;
     switch (v1) {
         case 0:
-            if (func_ov028_020d795c((struct Unkov028_020d795c_2 *) &a1->mUnk_1e0) == 2) {
+            if (func_ov028_020d795c((struct Unkov028_020d795c *) &a1->mUnk_1e0) == 2) {
                 mUnk_04 = 1;
                 return;
             }
@@ -1050,7 +1050,7 @@ void CDemoTitleState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
     v1 = mUnk_04;
     switch (v1) {
         case 0:
-            if (func_ov028_020d795c((struct Unkov028_020d795c_2 *) &a1->mUnk_1e0) == 2) {
+            if (func_ov028_020d795c((struct Unkov028_020d795c *) &a1->mUnk_1e0) == 2) {
                 a1->mUnk_1c8 &= ~0x10;
                 a1->mUnk_1c8 &= ~0x20;
                 func_ov028_020d91f4(a1);

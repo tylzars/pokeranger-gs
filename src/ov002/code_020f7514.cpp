@@ -351,7 +351,7 @@ void CFieldActor::func_v3() {
     }
     for (s32 i = 0; i < 4; i++) {
         if (a0->mUnk_5b0[i]) {
-            func_ov002_020db374((struct Unk02012e70_13 *) &v1->mUnk_2fc.mUnk_2000, a0->mUnk_5b0[i], 1);
+            func_ov002_020db374((struct Unk02012e70 *) &v1->mUnk_2fc.mUnk_2000, a0->mUnk_5b0[i], 1);
         }
     }
 }

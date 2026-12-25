@@ -7,7 +7,6 @@ struct Unk0205aab0;
 #include "main/code_02012314.h"
 
 class IDrawableListener;
-struct Unk0205b3b4_2;
 struct Unk0205b46c;
 struct Unk0205b424Z;
 struct Unk0205b2d0;
@@ -132,7 +131,7 @@ void func_0205b3bc(struct Unk0205b3bc *a0, s32 a1);
 void func_0205b3ec(struct Unk0205b3ec *a0, s32 a1, s32 a2);
 void func_0205b424(struct Unk0205b424Z *a0, s32 a1, s32 a2);
 void func_0205b46c(struct Unk0205b46c *a0, s32 a1);
-void func_0205b4b8(struct Unk0205b3b4_2 *a0, s32 a1);
+void func_0205b4b8(struct Unk0205b3b4 *a0, s32 a1);
 void func_0205b4f0(u8 *a0, s32 a1, s32 a2, s32 a3, s16 a4);
 void func_0205b61c(void);
 void func_0205b620(struct Unkov002_0210d3ecD *a0, s32 a1);

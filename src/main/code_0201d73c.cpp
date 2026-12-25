@@ -433,7 +433,7 @@ void func_0201dd18(struct Unk0201dd18 *a0) {
     s32 v5;
 
     if (a0->mUnk_8bc.mUnk_04 != 0) {
-        func_0201e56c((struct Unk0201e56c_2 *) &a0->mUnk_8bc);
+        func_0201e56c((struct Unk0201e56c *) &a0->mUnk_8bc);
         return;
     }
     if (a0->mUnk_3d4 == 0) {

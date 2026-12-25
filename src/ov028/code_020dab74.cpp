@@ -368,8 +368,8 @@ void func_ov028_020db38c(s32 a0) {
     void *v4;
     s32 i;
 
-    func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
-    func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 1, 0xe, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xe, 0x1000117);
+    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 1, 0xe, 0x1000117);
     v1 = new CBGText();
     ((CBGText *) v1)->func_02006544(2, 2, 1);
     v1->func_v2(1);

@@ -6,8 +6,8 @@
 #include "ov002/code_020eccb0.h"
 
 struct Unkov002_02113460W;
-struct Unkov002_02112ca0_2;
-struct Unkov002_02113304_3;
+struct Unkov002_02112ca0;
+struct Unkov002_02113304;
 struct Unkov002_0211393cY;
 
 class CCommuFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListener, public IFieldButtonInputListener {
@@ -34,7 +34,7 @@ struct Unkov002_0211393cY {
     /* 199 */ u8 mUnk_199;
 };
 
-void func_ov002_02113304(struct Unkov002_02112ca0_2 *a0, struct Unkov002_02113304_3 *a1);
-void func_ov002_02113408(struct Unkov002_02112ca0_2 *a0);
+void func_ov002_02113304(struct Unkov002_02112ca0 *a0, struct Unkov002_02113304 *a1);
+void func_ov002_02113408(struct Unkov002_02112ca0 *a0);
 void func_ov002_02113460(struct Unkov002_02113460W *a0);
 void func_ov002_02113628(s32 a0, s32 a1);

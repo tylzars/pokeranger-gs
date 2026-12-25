@@ -120,7 +120,7 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
             mUnk_14c += mUnk_144;
             mUnk_150 += mUnk_148;
             if (mUnk_fc == 1) {
-                func_02031304((struct Unk02031304_3 *) &mUnk_1d0, 1);
+                func_02031304((struct Unk02031304 *) &mUnk_1d0, 1);
                 mUnk_150 -= mUnk_1d0.mUnk_04;
             }
             if (mUnk_e8 == 1) {

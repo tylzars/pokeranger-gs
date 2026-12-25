@@ -6,7 +6,7 @@
 #include "ov002/code_020d3a54.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk02012e70_13;
+struct Unk02012e70;
 struct Unk0205ae88Z;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db044Y;
@@ -102,6 +102,6 @@ struct Unkov002_020dfaa8Y {
     /* 1f64 */ s32 mUnk_1f64;
 };
 
-void func_ov002_020db248(struct Unk02012e70_13 *a0, UnkStruct_02051784 *a1, s32 a2);
-void func_ov002_020db310(struct Unk02012e70_13 *a0, UnkStruct_02051784 *a1, s32 a2);
-void func_ov002_020db374(struct Unk02012e70_13 *a0, s32 a1, s32 a2);
+void func_ov002_020db248(struct Unk02012e70 *a0, UnkStruct_02051784 *a1, s32 a2);
+void func_ov002_020db310(struct Unk02012e70 *a0, UnkStruct_02051784 *a1, s32 a2);
+void func_ov002_020db374(struct Unk02012e70 *a0, s32 a1, s32 a2);

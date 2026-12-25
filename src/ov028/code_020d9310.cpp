@@ -265,7 +265,7 @@ void CDemoGameTitleState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
     if (mUnk_04 != 0) {
         return;
     }
-    if (func_ov028_020d795c((struct Unkov028_020d795c_2 *) &a1->mUnk_1e0) != 2) {
+    if (func_ov028_020d795c((struct Unkov028_020d795c *) &a1->mUnk_1e0) != 2) {
         return;
     }
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x20;
