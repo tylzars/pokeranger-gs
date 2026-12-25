@@ -1,6 +1,7 @@
 #pragma once
 
 #include "code_02274d3c_types.h"
+#include "code_022a02d8.h"
 #include "ov004/code_02299604.h"
 #include "types.h"
 
@@ -18,7 +19,6 @@ struct Unk022a0224Z {
 };
 
 s32 func_022a0224(struct Unk022a0224Z *a0, u32 a1, s64 a2);
-s32 func_022a02d8(s32 a0, struct Unkov004_0229a0acB *a1);
 
 #ifdef __cplusplus
 }

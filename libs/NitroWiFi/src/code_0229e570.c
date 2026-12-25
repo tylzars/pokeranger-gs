@@ -1,8 +1,8 @@
 #include "code_0229e570.h"
+#include "code_0229e60c.h"
+#include "code_0229ea30.h"
 
 s32 SOCLi_ConsumeBuffer(SOCLSocket *socket);
-s32 func_ov004_0229e60c(SOCLSocket *socket, void *buffer, s32 length, u16 *remotePort, u32 *peerAddr, s32 isBlocking);
-s32 func_ov004_0229ea30(SOCLSocket *socket, void *buffer, s32 length, u16 *remotePort, u32 *peerAddr, s32 isBlocking);
 
 s32 SOCLi_ReadAndConsumeBuffer(SOCLSocket *socket, void *buffer, s32 length, u16 *remotePort, u32 *remoteIp,
                                s32 isBlocking, s32 flags) {

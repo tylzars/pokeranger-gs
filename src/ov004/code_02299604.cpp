@@ -458,9 +458,9 @@ s32 func_ov004_0229a0ac(struct Unkov004_02298de8 *a0) {
     v1 = SOC_Socket(2, 1, 0);
     if (v1 >= 0 && a0->mUnk_08 != 0) {
         func_ov004_0229a08c();
-        a0->mUnk_20->mUnk_814 = a0->mUnk_1c;
+        a0->mUnk_20->mUnk_814 = (struct CPSCaInfo **) a0->mUnk_1c;
         a0->mUnk_20->mUnk_818 = a0->mUnk_18;
-        a0->mUnk_20->mUnk_810 = (s32(*)(...)) func_ov004_0229a080;
+        a0->mUnk_20->mUnk_810 = (s32(*)(s32)) func_ov004_0229a080;
         if (func_022a02d8(v1, a0->mUnk_20) < 0) {
             func_0229ff2c(v1);
             v1 = -1;

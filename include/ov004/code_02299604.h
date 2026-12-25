@@ -10,13 +10,14 @@ struct Unkov004_0229a0acB;
 struct Unkov004_0229cd9c;
 struct Unkov004_02298cacB;
 struct Unk02077c44;
+struct CPSCaInfo;
 
 struct Unkov004_0229a0acB {
     /* 000 */ u8 pad_00[0x800];
     /* 800 */ char *mUnk_800;
     /* 804 */ u8 pad_804[0xc];
-    /* 810 */ s32 (*mUnk_810)(...);
-    /* 814 */ u8 *mUnk_814;
+    /* 810 */ s32 (*mUnk_810)(s32);
+    /* 814 */ struct CPSCaInfo **mUnk_814;
     /* 818 */ s32 mUnk_818;
     /* 81c */ u8 pad_81c[0x14];
 };

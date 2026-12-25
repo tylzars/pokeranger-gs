@@ -1438,9 +1438,24 @@ libs/NitroWiFi/src/code_0229db68.c:
     .text       start:0x0229db68 end:0x0229dc6c
 
 // provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229dc6c.c:
+    complete
+    .text       start:0x0229dc6c end:0x0229dcac
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229dcac.c:
     complete
     .text       start:0x0229dcac end:0x0229dccc
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229dccc.c:
+    complete
+    .text       start:0x0229dccc end:0x0229dd2c
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229dd44.c:
+    complete
+    .text       start:0x0229dd44 end:0x0229ddb4
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229ddb4.c:
@@ -1451,6 +1466,11 @@ libs/NitroWiFi/src/code_0229ddb4.c:
 libs/NitroWiFi/src/code_0229de9c.c:
     complete
     .text       start:0x0229de9c end:0x0229df4c
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229df4c.c:
+    complete
+    .text       start:0x0229df4c end:0x0229dfb4
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229dfb4.c:
@@ -1478,14 +1498,29 @@ libs/NitroWiFi/src/code_0229e1f4.c:
     .text       start:0x0229e1f4 end:0x0229e3a4
 
 // provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229e3a4.c:
+    complete
+    .text       start:0x0229e3a4 end:0x0229e570
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229e570.c:
     complete
     .text       start:0x0229e570 end:0x0229e60c
 
 // provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229e60c.c:
+    complete
+    .text       start:0x0229e60c end:0x0229e7fc
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/socket_runtime.c:
     complete
     .text       start:0x0229e7fc end:0x0229e848
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229e848.c:
+    complete
+    .text       start:0x0229e848 end:0x0229e998
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229e998.c:
@@ -1498,14 +1533,34 @@ libs/NitroWiFi/src/code_0229e9f4.c:
     .text       start:0x0229e9f4 end:0x0229ea30
 
 // provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229ea30.c:
+    complete
+    .text       start:0x0229ea30 end:0x0229ec88
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229ec88.c:
     complete
     .text       start:0x0229ec88 end:0x0229ed9c
 
 // provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229ed9c.c:
+    complete
+    .text       start:0x0229ed9c end:0x0229eea0
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229ef24.c:
     complete
     .text       start:0x0229ef24 end:0x0229ef48
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229ef48.c:
+    complete
+    .text       start:0x0229ef48 end:0x0229f0bc
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229f1ec.c:
+    complete
+    .text       start:0x0229f1ec end:0x0229f290
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229f290.c:
@@ -1523,9 +1578,19 @@ libs/NitroWiFi/src/code_0229f3d4.c:
     .text       start:0x0229f3d4 end:0x0229f438
 
 // provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229f438.c:
+    complete
+    .text       start:0x0229f438 end:0x0229f508
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229f508.c:
     complete
     .text       start:0x0229f508 end:0x0229f6a0
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229f6a0.c:
+    complete
+    .text       start:0x0229f6a0 end:0x0229f740
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229f740.c:
@@ -1533,9 +1598,19 @@ libs/NitroWiFi/src/code_0229f740.c:
     .text       start:0x0229f740 end:0x0229f8c8
 
 // provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229f8c8.c:
+    complete
+    .text       start:0x0229f8c8 end:0x0229f9f4
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229f9f4.c:
     complete
     .text       start:0x0229f9f4 end:0x0229fbac
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229fbac.c:
+    complete
+    .text       start:0x0229fbac end:0x0229fbf4
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_0229fbf4.c:
@@ -1573,9 +1648,19 @@ libs/NitroWiFi/src/code_0229ff38.c:
     .text       start:0x0229ff38 end:0x0229ffdc
 
 // provisional: file name and boundaries
+libs/NitroWiFi/src/code_0229ffdc.c:
+    complete
+    .text       start:0x0229ffdc end:0x022a01a8
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/code_022a01b4.c:
     complete
     .text       start:0x022a01b4 end:0x022a0224
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_022a02d8.c:
+    complete
+    .text       start:0x022a02d8 end:0x022a0358
 
 // provisional: file name and boundaries
 libs/CPS/src/code_022a0814.c:
@@ -1925,9 +2010,19 @@ libs/NitroWiFi/src/code_022ab1a8.s:
     .text       start:0x022ab1a8 end:0x022ab1b0
 
 // provisional: file name and boundaries
+libs/NitroWiFi/src/code_022ab1b0.c:
+    complete
+    .text       start:0x022ab1b0 end:0x022ab20c
+
+// provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ab20c.c:
     complete
     .text       start:0x022ab20c end:0x022ab284
+
+// provisional: file name and boundaries
+libs/NitroWiFi/src/code_022ab284.c:
+    complete
+    .text       start:0x022ab284 end:0x022ac120
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ac120.c:

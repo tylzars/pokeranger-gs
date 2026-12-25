@@ -14,13 +14,13 @@
 #include "code_02086570.h"
 #include "code_02087184.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_022ab284.h"
 
 extern WCMWork *gWcmWork;
 void WcmSetPhase(u32 phase);
 s32 func_020848b4(void);
 void func_ov004_022ab284(WirelessMessage *a0);
 WMStatus *func_02084f80(void);
-void func_ov004_022abdf4(struct Unk022a9fb4 *a0);
 void func_ov004_022abcd8(WirelessMessage *callback);
 void func_ov004_022ab540(WMStartScanExCallback *callback);
 void WcmEditScanExParam(const void *bssid, const u8 *essid, u32 option);
