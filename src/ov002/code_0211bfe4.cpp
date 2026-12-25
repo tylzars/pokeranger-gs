@@ -943,7 +943,7 @@ extern u8 data_ov002_02125844[];
 extern u8 data_ov002_02125d1c[];
 
 void func_ov002_0211cb88(s32 *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
 
     v1 = *a0;

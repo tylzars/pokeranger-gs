@@ -89,7 +89,7 @@ void CEnvEffectEmitter::func_v5(class UnkStruct_02023088 *a1, struct Unk020268d4
     struct Unk0202f1a4 *a0 = (struct Unk0202f1a4 *) this;
     struct Unk0202f1a4B *b1 = (struct Unk0202f1a4B *) a1;
     struct Unk0202f1a4C *b2 = (struct Unk0202f1a4C *) a2;
-    Unk0202f1a4E *v1 __attribute__((aligned(4)));
+    Unk0202f1a4E *v1;
     s32 v2 __attribute__((aligned(4)));
     s32 v3;
 

@@ -225,7 +225,7 @@ struct Unkov002_020deab0Y_2 {
 };
 
 void func_ov002_020deab0(struct Unkov002_020deab0Y_2 *a0, s32 a1, s32 a2) {
-    void *v1 __attribute__((aligned(4)));
+    void *v1;
     s32 v2;
     s32 v3;
     s32 ks;

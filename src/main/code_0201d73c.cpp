@@ -88,7 +88,7 @@ extern u8 data_020a2e94[];
 
 void func_0201d94c(s32 obj) {
     UnkStruct_0201c520 *a0 = (UnkStruct_0201c520 *) obj;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = data_020aa2d4->mUnk_08;
     data_020aa2d4->func_02002960(0, (void *) (((u8 *) &data_020a2ed8)), 0x37a, (void *) data_020a2e94);

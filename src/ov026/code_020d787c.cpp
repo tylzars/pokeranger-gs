@@ -668,7 +668,7 @@ void func_ov026_020d90ec(CMultiPlayLevelUpScene *a0) {
 }
 
 void func_ov026_020d915c(CMultiPlayLevelUpScene *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;

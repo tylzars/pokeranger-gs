@@ -113,7 +113,7 @@ void CCapturePokemon::func_v3() {
 
 s32 func_ov003_020f06f8(s32 a0) {
     CCapturePokemon *p = (CCapturePokemon *) a0;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     CCaptureActorDataManage *m;
     s32 v2;
     Unk02010668 *v3;

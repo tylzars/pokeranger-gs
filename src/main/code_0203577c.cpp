@@ -24,7 +24,7 @@ const u8 data_0209c13c[10] = {3, 0, 0, 0, 0, 1, 0, 2, 0, 4};
 const u8 data_0209c146[10] = {3, 0, 0, 0, 0, 1, 0, 4, 0, 0xc};
 
 void CEnvEffectVolcano::func_v8(u32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = 0;
     for (;;) {
@@ -441,7 +441,7 @@ extern const u8 data_0209c146[];
 
 void CEnvEffectRuinThunderFilter::func_v27() {
     struct Unk02036048 *a0 = (struct Unk02036048 *) this;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     u32 v2;
     s32 v3;
     u32 v4;

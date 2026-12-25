@@ -323,7 +323,7 @@ void func_020499a0(struct Unk020499a0 *a0) {
 }
 
 s32 func_02049b5c(void) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
 
     v1 = data_020ba620.mUnk_20;
@@ -346,7 +346,7 @@ static inline s32 WhStartDataSharing(void) {
 }
 
 void func_02049bf0(WirelessMessage *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v3;
     s32 v4;
 

@@ -797,7 +797,7 @@ struct Unkov003_020d0958Z {
 };
 
 void func_ov003_020d0958(struct Unkov003_0211df3c_21 *a0, struct Unkov003_020d0bac_3 *a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     func_ov003_020d0848(a0);
     v1 = 0;

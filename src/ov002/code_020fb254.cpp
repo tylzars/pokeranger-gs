@@ -1870,7 +1870,7 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
             mUnk_bc5 = 3;
             mUnk_bc8 = mUnk_838->mUnk_2a;
             if (mUnk_838->mUnk_1a == 5) {
-                UnkStruct_02023088 b __attribute__((aligned(4)));
+                UnkStruct_02023088 b;
                 b.mUnk_02 = 0xf;
                 Unk020031ac *p = func_v11();
                 b.mUnk_34.mUnk_00 = p->mUnk_00;

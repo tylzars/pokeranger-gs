@@ -119,7 +119,7 @@ s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0) {
 }
 
 void func_ov003_020ed870(struct Unkov003_020ed91c *a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -178,7 +178,7 @@ void func_ov003_020ed91c(struct Unkov003_020ed91c *a0) {
 void func_ov003_020ed964(void) {}
 
 void func_ov003_020ed968(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     u8 *v3;
     s32 v5;

@@ -163,7 +163,7 @@ struct Unk027e0000_2 {
 };
 
 extern void func_0200de38(void) {
-    s32 *v1 __attribute__((aligned(4)));
+    s32 *v1;
 
     data_020aa2d4->func_02002ea4();
     v1 = (s32 *) &data_020ab588.mUnk_97fc;

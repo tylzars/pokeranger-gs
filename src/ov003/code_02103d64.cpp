@@ -274,7 +274,7 @@ struct Unkov003_021041f8Y {
 };
 
 s32 func_ov003_021041f8(struct Unkov003_021041f8Z *a0) {
-    u16 v1 __attribute__((aligned(4)));
+    u16 v1;
     s32 v2;
     struct Unkov003_021041f8Y **v3;
     struct Unk020031ac sp4;
@@ -415,7 +415,7 @@ static inline void func_ov003_02104418_inline_j(struct Unkov003_02104418A_j *a0,
 
 s32 func_ov003_02104418(void) {
     struct Unkov003_02104418A_j *v1 = (struct Unkov003_02104418A_j *) data_ov003_02123148;
-    Unk020031ac b0 __attribute__((aligned(4))) = v1->mUnk_6b0;
+    Unk020031ac b0 = v1->mUnk_6b0;
     Unk020031ac b1 __attribute__((aligned(4))) = v1->mUnk_6b8;
 
     func_ov003_02104418_inline_j(v1, b0, b1, -0x3c);

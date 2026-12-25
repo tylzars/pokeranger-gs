@@ -483,7 +483,7 @@ extern u8 data_ov002_02120ea4[];
 
 void CFieldNormalState::func_v2(CFieldContext *a1, s32 a2) {
     struct Unkov002_020db7fcY *p1 = (struct Unkov002_020db7fcY *) a1;
-    struct Unkov002_020db7fcY *v1 __attribute__((aligned(4)));
+    struct Unkov002_020db7fcY *v1;
     s32 v2;
     struct Unkov002_020db7fcY *v3;
     struct Unkov002_020db7fcY *v4;

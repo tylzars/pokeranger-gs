@@ -804,7 +804,7 @@ void CCommuFieldTargetClearState::func_ov002_021120e0() {
 }
 
 s32 func_ov002_021120fc(CCommuFieldTargetClearState *a0, CCommuContext *a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     CFieldPokemon *v3;
     s32 v4;

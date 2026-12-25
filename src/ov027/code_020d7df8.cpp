@@ -462,7 +462,7 @@ struct Unkov027_020d8860Z {
 };
 
 void func_ov027_020d8860(s32 a0, s32 a1, s32 a2) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;

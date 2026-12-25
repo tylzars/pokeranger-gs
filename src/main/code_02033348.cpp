@@ -165,7 +165,7 @@ s32 func_02029298(...);
 s32 func_02033c28(...);
 
 void func_02033348(struct Unk02033348 *a0, Unk02033348B *a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s64 v2;
     s32 v3;
     s32 v4;
@@ -553,7 +553,7 @@ void CEnvEffectFilterBase::func_v3(IDrawableListener *a1) {
 void CEnvEffectFilterBase::func_v8(u32 a1) {
     CEnvEffectFilterBase *a0 = this;
     s32 b1 = (s32) a1;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = 0;
     for (;;) {

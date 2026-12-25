@@ -329,7 +329,7 @@ void func_ov026_020e3ffc(CMultiPlayTradeScene *a0) {
 }
 
 void func_ov026_020e4104(CMultiPlayTradeScene *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v4;
 

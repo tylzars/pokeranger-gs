@@ -1154,7 +1154,7 @@ CTouchEmulation::CTouchEmulation() {}
 
 void CTouchEmulation::func_v2(s32 a1) {
     s32 b1 = (s32) a1;
-    struct Unk020aa272 *v1 __attribute__((aligned(4)));
+    struct Unk020aa272 *v1;
     s32 v2;
     u32 v3;
 

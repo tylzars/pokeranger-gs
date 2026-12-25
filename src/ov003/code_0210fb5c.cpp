@@ -1028,7 +1028,7 @@ static inline void set478(s32 *d, struct Unkov003_02110478_3 v) {
     d[2] = v.mUnk_08;
 }
 s32 func_ov003_02110478(struct Unkov003_0210a16c_4 *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     Unkov003_021007a8 *v2;
     s32 v3;
     s32 v4;

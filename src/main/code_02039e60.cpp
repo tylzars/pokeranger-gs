@@ -467,7 +467,7 @@ struct Unk0203a810Y {
 
 void CEnvEffectEventSign::func_v6() {
     struct Unk0203a810Y *a0 = (struct Unk0203a810Y *) this;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
     v1 = 0;

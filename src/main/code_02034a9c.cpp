@@ -485,7 +485,7 @@ void CEnvEffectVolcano::func_v30(s32 a1) {
 }
 
 void CEnvEffectVolcano::func_v6() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     CEnvEffectBase::func_v6();
     v1 = 0;

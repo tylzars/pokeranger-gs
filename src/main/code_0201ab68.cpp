@@ -540,7 +540,7 @@ struct Unk0201b624Y {
 
 void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                    s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v3;
     s32 v4;
     s32 v6;

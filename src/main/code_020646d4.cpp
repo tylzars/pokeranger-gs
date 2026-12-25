@@ -568,7 +568,7 @@ s32 func_02064ec4(struct Unk02064640 *a0) {
 }
 
 Unk02064f0cZ::Unk02064f0cZ() {
-    u32 v1 __attribute__((aligned(4)));
+    u32 v1;
 
     mUnk_00[0] = -1;
     mUnk_04 = -1;

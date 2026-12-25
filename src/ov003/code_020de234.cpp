@@ -57,7 +57,7 @@ void func_ov003_020de234(s32 a0) {
     if (((CCaptureContext *) p->mUnk_44c8)->func_ov003_020d4088() != 0) {
         return;
     }
-    s32 v1 __attribute__((aligned(4))) = p->mUnk_1e;
+    s32 v1 = p->mUnk_1e;
     v2 = 0;
     v3 = 0;
     if (v1 > 0) {

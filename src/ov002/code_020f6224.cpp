@@ -147,7 +147,7 @@ struct Unkov002_020f6bd8Y {
 };
 
 void CFieldActor::func_v4() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v5;
 
     CActor::func_v4();

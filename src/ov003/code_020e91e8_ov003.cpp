@@ -74,7 +74,7 @@ s32 CCapturePokeAssist::func_v10() {
 }
 
 Unkov003_020e92ac::Unkov003_020e92ac() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = 0;
     do {
@@ -225,7 +225,7 @@ struct Unkov003_020e94d4X_2 {
 };
 
 CCapturePokeAssistMaelstrom *func_ov003_020e94d4(struct Unkov003_020e94d4X_2 *a0, s32 a1, s32 a2) {
-    CCapturePokeAssistMaelstrom *v1 __attribute__((aligned(4)));
+    CCapturePokeAssistMaelstrom *v1;
     s32 v5;
 
     v1 = 0;

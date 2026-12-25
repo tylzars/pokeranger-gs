@@ -801,7 +801,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d597c() {
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d5a04() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v3;
     s32 v4;
 

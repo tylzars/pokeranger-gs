@@ -258,7 +258,7 @@ void func_ov002_020d3d10(s32 a0) {
 }
 
 void CFieldTargetLineHandle::func_ov002_020d3f64() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = 0;
     mUnk_20 = v1;

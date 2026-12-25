@@ -978,7 +978,7 @@ void func_0205b4b8(struct Unk0205b3b4 *a0, s32 a1) {
 }
 
 void func_0205b4f0(u8 *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
 
     func_02074ea8((void *) a0, 1);

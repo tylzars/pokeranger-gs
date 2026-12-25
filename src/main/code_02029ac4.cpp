@@ -716,7 +716,7 @@ CEnvEffectStorm::CEnvEffectStorm() {
 }
 
 void CEnvEffectStorm::func_v6() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     CEnvEffectBase::func_v6();
     v1 = 0;
@@ -758,7 +758,7 @@ struct Unk0202ab78X {
 };
 
 void func_0202ab78(CEnvEffectStorm *a0, struct Unk0202ab18 *a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     struct Unk0202ab78Y sp3c;
@@ -1090,7 +1090,7 @@ struct Unk0202b27cB {
 };
 
 void func_0202b27c(struct Unk0202b27cZ *a0, struct Unk0202b27cY *a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     u32 v2;
     s32 v3;
     s32 v4;

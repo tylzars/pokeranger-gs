@@ -238,7 +238,7 @@ void func_0205c260(s32 a0, s32 a1) {
 }
 
 void Unk020bd32c::func_0205c2d8() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = 0;
     do {
@@ -248,7 +248,7 @@ void Unk020bd32c::func_0205c2d8() {
 }
 
 void Unk020bd32c::func_0205c310() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = 0;
     do {

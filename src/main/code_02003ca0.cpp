@@ -216,7 +216,7 @@ s32 CBackupBase::func_02004148() {
 }
 
 s32 func_02004228(struct Unk020b6208 *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
 
     v1 = OS_GetLockID();

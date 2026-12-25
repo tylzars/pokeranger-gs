@@ -100,7 +100,7 @@ struct Unkov002_020eaa3cW {
 };
 
 s32 func_ov002_020eaa3c(struct Unkov002_020eaa3cW *a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     u32 v2;
     u32 v3;
     CFieldPokemon *v4;

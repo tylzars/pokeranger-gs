@@ -254,7 +254,7 @@ struct Unkov003_020f4768 {
 extern u16 data_ov003_0211bcf4[];
 
 void func_ov003_020f4768(struct Unkov003_020f4768 *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
 

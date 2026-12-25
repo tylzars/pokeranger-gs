@@ -661,7 +661,7 @@ s32 func_ov003_020e27f8(s32 a0, s32 a1) {
     Unkov003_020e27f8E *v3;
     Unk02042074 *v5;
     s32 v6;
-    Unk02042074 *v1 __attribute__((aligned(4)));
+    Unk02042074 *v1;
     u32 v9;
     s32 v10;
     s32 t5;

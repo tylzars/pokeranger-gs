@@ -60,7 +60,7 @@ s32 func_020307c4(struct Unk020305c4B *a0, s32 a1) {
     s32 v6;
     s32 v7;
 
-    s32 v1 __attribute__((aligned(4))) = 0;
+    s32 v1 = 0;
     v2 = 0;
     for (;;) {
         if (v2 == data_020b6d0c) {

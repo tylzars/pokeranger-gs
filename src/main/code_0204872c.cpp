@@ -362,7 +362,7 @@ struct Unk020b7ccc_3 {
 };
 
 void CCommuWireless::func_v9() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     struct Unk020b7ccc_3 *v2;
 
     v1 = 0;

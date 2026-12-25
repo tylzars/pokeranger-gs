@@ -313,7 +313,7 @@ static inline s32 WhStartDataSharing(void) {
 }
 
 void func_0204a658(WirelessMessage *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v4;
 
     v1 = a0->mResultCode;

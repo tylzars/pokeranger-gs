@@ -117,7 +117,7 @@ extern u8 data_ov028_020dcddc[];
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 void CDemoScene::func_v10() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = data_020b4d94 != 0 ? *data_020b4d94 : 0;
     s32 h;

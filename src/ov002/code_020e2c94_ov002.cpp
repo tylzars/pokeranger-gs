@@ -59,7 +59,7 @@ s32 func_ov002_02106860(...);
 #include "ov002/code_020e18b4.h"
 void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     struct Unkov002_020e2cd0W *a1 = (struct Unkov002_020e2cd0W *) param_1;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     struct Unkov002_020e2cd0Z *v2;
     Unk020bd32c *v3;
     s32 v4;

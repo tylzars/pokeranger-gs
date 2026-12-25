@@ -341,9 +341,9 @@ void CCommuFieldUpperNormal::func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     v3 = a4 / v2;
     v4 = a5 / v2;
     if (a2 >= 0) {
-        ((s32(*)(...)) func_0204d45c)(this, a1, pD[a2].mUnk_00 & 0x7f, a2,
-                                      ((Unk020b8a92 *) (&data_020b8a92[a2]))->mUnk_04 / v2,
-                                      ((Unk020b8a92 *) (&data_020b8a92[a2]))->mUnk_06 / v2, v3, v4, a3, v1);
+        func_0204d45c((struct Unk0204d45cY *) this, a1, pD[a2].mUnk_00 & 0x7f, a2,
+                      ((Unk020b8a92 *) (&data_020b8a92[a2]))->mUnk_04 / v2,
+                      ((Unk020b8a92 *) (&data_020b8a92[a2]))->mUnk_06 / v2, v3, v4, a3, v1);
         if (a1 > 0) {
             v6 = ((Unk020b8a92 *) (&data_020b8a92[a2]))->mUnk_00;
             v8 = v6 & 0x7f;
@@ -382,7 +382,7 @@ struct Unk0204d45cW {
 };
 
 // non-matching: regs, sched
-void func_0204d45c(struct Unk0204d45cY *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+void func_0204d45c(struct Unk0204d45cY *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, void *a9) {
     s32 v1;
     s32 v2;
     s32 v3;

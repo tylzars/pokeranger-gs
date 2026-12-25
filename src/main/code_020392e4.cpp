@@ -206,7 +206,7 @@ void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     w = a1->mUnk_54;
     a1->mUnk_14 = MUL_FIXED12_ROUNDED(w, cos);
 
-    struct Unk020031ac rot __attribute__((aligned(4)));
+    struct Unk020031ac rot;
     struct Unk020031ac at __attribute__((aligned(4)));
     struct Unk020031ac pos = *(struct Unk020031ac *) &a1->mUnk_10;
     u8 mtx[48];

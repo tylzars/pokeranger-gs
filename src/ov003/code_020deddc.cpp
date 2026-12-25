@@ -1009,7 +1009,7 @@ struct Unkov003_020e43ecC {
 typedef s32 (*FN)(...);
 
 void func_ov003_020df718(struct Unkov003_020dd790 *a0) {
-    u32 v1 __attribute__((aligned(4)));
+    u32 v1;
     s32 v2;
     s32 v3;
     s32 v4;

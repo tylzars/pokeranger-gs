@@ -184,7 +184,7 @@ void func_ov026_020e2c94(s32 a0) {
 }
 
 void func_ov026_020e2cb0(CMultiPlaySealInfo *a0, UnkStruct_02016094 *a1, s32 *a2, s32 a3) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
 
     a0->mUnk_04 = a1;

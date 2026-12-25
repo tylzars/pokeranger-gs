@@ -301,7 +301,7 @@ struct Unk02046cc4U {
 };
 
 void func_02046cc4(void *a0) {
-    struct Unk02046cc4Z **v1 __attribute__((aligned(4)));
+    struct Unk02046cc4Z **v1;
     s32 v2;
     struct Unk020b8878 *v3;
     struct Unk02046cc4X *v4;
@@ -335,7 +335,7 @@ s32 func_02046d68(CCommuScene *a0) {
 typedef s32 (*FN)(...);
 
 void func_02046dac(s32 a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v4;
     u8 sp4[16];
@@ -359,7 +359,7 @@ void func_02046dac(s32 a0, s32 a1) {
 }
 
 void func_02046e7c(s32 a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     u8 sp4[16];
 
     if (a1 == 0) {

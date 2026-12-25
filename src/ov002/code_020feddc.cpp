@@ -395,7 +395,7 @@ struct Unkov003_020f6bdc {
 };
 
 s32 func_ov002_020ff014(struct Unk020108b8_6 *a0, s32 a1, s32 a2, u8 *a3, s32 a4) {
-    Unk020031ac *v1 __attribute__((aligned(4)));
+    Unk020031ac *v1;
 
     struct R6Pair {
         s32 x;

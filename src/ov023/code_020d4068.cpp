@@ -29,7 +29,7 @@ CWaterShotObjectManage::CWaterShotObjectManage() {
 }
 
 s32 CWaterShotObjectManage::func_ov023_020d40b8() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     u32 v2;
     u32 v3;
     CActorEffect *v5;

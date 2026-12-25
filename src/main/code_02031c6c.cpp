@@ -383,7 +383,7 @@ struct Unk02032498Y {
 
 void CEnvEffectGimickStorm::func_v6() {
     struct Unk02032498Y *a0 = (struct Unk02032498Y *) this;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
     v1 = 0;

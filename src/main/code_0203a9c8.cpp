@@ -272,7 +272,7 @@ struct Unk0203ae5cY {
 
 void CEnvEffectPokemonTeleport::func_v6() {
     struct Unk0203ae5cY *a0 = (struct Unk0203ae5cY *) this;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
     v1 = 0;

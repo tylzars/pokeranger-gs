@@ -616,7 +616,7 @@ struct Unkov003_0210c9dcY {
 };
 
 s32 func_ov003_0210c9dc(struct Unkov003_0210c9dcZ *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v7;

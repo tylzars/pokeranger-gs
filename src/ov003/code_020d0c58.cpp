@@ -572,7 +572,7 @@ struct Unkov003_020d1110 {
 };
 
 void func_ov003_020d1110(struct Unkov003_020d1110 *a0, s32 a1) {
-    struct Unkov003_020d1110B *v1 __attribute__((aligned(4)));
+    struct Unkov003_020d1110B *v1;
     s32 v2;
 
     v1 = &a0->mUnk_38[a1];

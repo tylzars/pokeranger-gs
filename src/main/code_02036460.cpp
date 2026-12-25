@@ -432,7 +432,7 @@ CEnvEffMassEmitter::~CEnvEffMassEmitter() {
 }
 
 void CEnvEffMassEmitter::func_v6() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     CEnvEffectBase::func_v6();
     v1 = 0;
@@ -446,7 +446,7 @@ void CEnvEffMassEmitter::func_v6() {
 }
 
 void CEnvEffMassEmitter::func_02036c80() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
 
@@ -511,7 +511,7 @@ void CEnvEffMassEmitter::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEffMassEmitter::func_v9() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     void *v2;
     void *v3;
 

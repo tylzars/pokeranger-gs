@@ -118,7 +118,7 @@ void func_0201c65c(void *b0, s32 a1, s32 a2, s32 a3) {
 extern u8 data_020a2e84[];
 
 void func_0201c9b0(UnkStruct_020b4da4 *a0, s32 a1, s32 a2) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     a0->mUnk_434 = a1;
     v1 = data_020aa2d4->mUnk_08;

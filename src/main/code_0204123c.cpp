@@ -350,7 +350,7 @@ struct Unk020418d4Y {
 };
 
 void func_020418d4(struct Unk020418d4Y *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
 
     v1 = 0;
@@ -416,7 +416,7 @@ s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     CBinaryFileLoadManage *v2;
     s32 v3;
     s32 v4;
-    s32 v5 __attribute__((aligned(4)));
+    s32 v5;
 
     func_02041adc();
     v2 = data_020aa2d4;

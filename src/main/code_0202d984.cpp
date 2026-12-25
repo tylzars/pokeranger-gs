@@ -58,7 +58,7 @@ CEnvEffectStormSmoke::CEnvEffectStormSmoke() {
 }
 
 void CEnvEffectStormSmoke::func_v6() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     CEnvEffectBase::func_v6();
     v1 = 0;
@@ -199,7 +199,7 @@ struct Unk0202dae4X {
 };
 
 void CEnvEffectStormSmoke::func_0202dae4(struct Unk0202dae4Z *a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     struct Unk0202dae4Y sp3c;

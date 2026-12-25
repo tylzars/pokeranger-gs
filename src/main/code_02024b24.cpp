@@ -35,7 +35,7 @@ s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
 
 s32 func_02024bb0(void *a0, s32 a1, s32 a2) {
     UnkStruct_020287f4 *t = (UnkStruct_020287f4 *) a0;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;

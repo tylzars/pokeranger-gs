@@ -550,16 +550,16 @@ struct Unk020b617c {
 };
 
 void CCapturePichuSupport::func_v7() {
-    s32 v1 __attribute__((aligned(4)));
-
     if ((mUnk_1e8 & 1) != 0) {
         data_020b617c.func_020220ac(0x1aa, 0);
         data_020b617c.func_020220ac(0x1ab, 0);
         data_020b617c.func_020220ac(0x1ac, 0);
         data_020b617c.func_020220ac(0x1ad, 0);
-        v1 = mUnk_1e4;
-        if (v1 == 2 || v1 == 3) {
-            func_ov003_020dbfcc(this);
+        switch (mUnk_1e4) {
+            case 2:
+            case 3:
+                func_ov003_020dbfcc(this);
+                break;
         }
     }
     data_020b617c.func_02021c60(0x7f, 1);

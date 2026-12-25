@@ -299,7 +299,7 @@ void CSignMemoListState::func_v4() {
 }
 
 void CSignMemoListState::func_ov030_020d1564() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;

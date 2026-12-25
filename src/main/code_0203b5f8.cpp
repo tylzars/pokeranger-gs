@@ -666,7 +666,7 @@ void CEnvEffectRoar::func_v9() {
 }
 
 void CEnvEffectRoar::func_v8(u32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = 0;
     for (;;) {

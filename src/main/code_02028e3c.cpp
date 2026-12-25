@@ -139,7 +139,7 @@ void CEnvEffectBase::func_v6() {
 }
 
 void CEnvEffectBase::func_v9() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s32 v3;
 

@@ -842,7 +842,7 @@ void CDemoTitleState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
 
 void CDemoTitleState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
     Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = mUnk_04;
     switch (v1) {

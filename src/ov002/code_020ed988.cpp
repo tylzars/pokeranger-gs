@@ -225,7 +225,7 @@ void CFieldTargetObject::func_v0(CFieldActor *a1, s32 a2) {
 }
 
 void CFieldTargetObject::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     CActor *v2;
     s32 v3;
     CActor *v4;

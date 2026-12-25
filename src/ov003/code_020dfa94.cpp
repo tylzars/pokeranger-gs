@@ -722,7 +722,7 @@ void func_ov003_020dfb58(CCapturePlayer *a0, s32 a1, s32 a2, s32 a3) {
     CActor *v6;
     CActor *v7;
     s32 v8;
-    CActor *v10 __attribute__((aligned(4)));
+    CActor *v10;
 
     v1 = a2;
     v2 = a3;

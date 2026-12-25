@@ -719,7 +719,7 @@ struct Unkov002_0210c334Z {
 void func_ov002_0210c520(void *a0, UnkStruct_0210c978 *a1);
 
 void func_ov002_0210c334(CCommuPokemonManage *a0, s32 a1, s32 a2) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     u32 v2;
     s32 v4;
     struct Unkov002_0210c334Z *v6;

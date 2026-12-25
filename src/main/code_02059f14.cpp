@@ -847,7 +847,7 @@ struct Unk0205aa00Z {
 };
 
 void CPlayerGauge::func_0205aa00() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     u32 v3;
     s32 v5;

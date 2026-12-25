@@ -208,7 +208,7 @@ void CEnvEffectRain::func_v9() {
 }
 
 void CEnvEffectRain::func_v8(u32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     v1 = 0;
     for (;;) {
@@ -509,7 +509,7 @@ struct Unk0202cf6cC {
 extern const struct Unk0209bdb8 data_0209bf68;
 
 void func_0202d8d0(struct Unk0202cf6c *a0, s32 a1, s32 a2) {
-    s32 v3 __attribute__((aligned(4)));
+    s32 v3;
     struct Unk0202cf6cC *v2;
     s32 v1;
 

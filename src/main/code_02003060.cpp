@@ -73,7 +73,7 @@ s32 func_020030c4(void *a0, s32 a1) {
 }
 
 s32 func_02003108(s32 a0, s32 a1) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
     s64 v3;
     s32 v4;
