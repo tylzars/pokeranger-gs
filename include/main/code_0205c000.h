@@ -61,6 +61,12 @@ struct Unk020bd32cA {
     /* 1dee */ u8 mUnk_1dee;
     /* 1def */ u8 pad_1def[0x1];
     /* 1df0 */ u32 mUnk_1df0;
+    /* 1df4 */ u8 pad_1df4[0x8];
+    /* 1dfc */ u16 mUnk_1dfc;
+    /* 1dfe */ u8 pad_1dfe[0x2];
+    /* 1e00 */ s32 mUnk_1e00;
+    /* 1e04 */ s32 mUnk_1e04;
+    /* 1e08 */ s32 mUnk_1e08;
 };
 
 class Unk020bd32c {

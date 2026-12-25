@@ -52,6 +52,4 @@ void func_ov002_020f6224(struct UnkStruct_020f6224 *a);
 s32 func_ov002_020f6258(struct UnkStruct_020f6224 *a, struct UnkStruct_0200e724 *b, s32 c, s32 d, s32 e, s32 f, s32 g,
                         s32 h, s32 i, s32 j, s32 k);
 s32 func_ov002_020f62f8(struct UnkStruct_020f6224 *a);
-s32 func_ov002_020f88ac(struct UnkStruct_020f8854 *a, struct Unk020031ac *b, struct Unk020031ac *c, s32 d, s32 e, s32 f,
-                        s32 g, s32 h, s32 i);
 void func_ov002_020fa110(UnkStruct_020f97d4 *a);

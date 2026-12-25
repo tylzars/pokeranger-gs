@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct Unk02018cb0;
+
 class UnkStruct_02016094 {
 public:
     UnkStruct_02016094();
@@ -16,6 +18,7 @@ public:
     void func_02016c84(s32 a1, s32 a2, s32 a3);
     void func_02016d6c(s32 a1, s32 a2, s32 a3);
     void func_02016dfc(s32 a1, s32 a2, s32 a3);
+    void func_02016f68(s32 a1, s32 a2, Unk02018cb0 *a3, s32 a4);
     void func_0201734c(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_02017408(s32 a1, s32 a2);
     s32 func_020174a8(s32 a1, s32 a2);
@@ -28,6 +31,9 @@ public:
     void func_02017d00(s32 a1, s32 a2);
     void func_02017f4c(s32 a1);
     void func_02018354(s32 a1, u32 a2, u32 a3, u32 a4, s32 a5, s32 a6, s32 a7);
+    BOOL func_0201849c();
+    Unk02018cb0 *func_02018cb0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    BOOL func_02018fc4();
 
     inline void func_ov016_020d0b0c_inline3(s32 a, s32 b, s32 c, s32 d) {
         s32 e = func_02017408(a, b);

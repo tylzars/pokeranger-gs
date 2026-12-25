@@ -1,4 +1,5 @@
 #include "ov002/code_020e71a8.h"
+#include "ov002/code_020f88ac.h"
 
 static inline s32 func_ov002_020e71a8_inline2(s32 a) {
     return (a << 12) / 64;
@@ -10,8 +11,8 @@ static inline BOOL func_ov002_020e71a8_inline() {
 }
 
 static inline BOOL func_ov002_020e71a8_inline3(UnkStruct_020d3fe4 *a, UnkStruct_020f63c8 *b, struct Unk020031ac *c) {
-    struct UnkStruct_020f8854 *d = a->mUnk_1df4;
-    return func_ov002_020f88ac(d, a->func_v11(-1)->func_v11(), c, b->mUnk_800, 6, 0, 0, 0, 1);
+    UnkStruct_020f8854 *d = a->mUnk_1df4;
+    return d->func_ov002_020f88ac(a->func_v11(-1)->func_v11(), c, b->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
 
 void UnkStruct_ov002_02121510::func_v1(UnkStruct_020d3fe4 *a) {

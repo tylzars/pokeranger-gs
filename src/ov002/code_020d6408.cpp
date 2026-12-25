@@ -92,7 +92,7 @@ void UnkStruct_020d3fe4::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 
     s32 x1;
     s32 y1;
 
-    data_ov002_0212991c = data_ov002_02129914 = data_ov002_02129918 = 0;
+    data_ov002_0212991c.mUnk_00 = data_ov002_02129914.mUnk_00 = data_ov002_02129918 = 0;
     mUnk_22b8 = a->mUnk_72;
     mUnk_22ba = a->mUnk_74;
     if (a->mUnk_62 != 0xffff) {
