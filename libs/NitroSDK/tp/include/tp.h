@@ -5,6 +5,7 @@
 #include "code_020781a8.h"
 #include "os_reset.h"
 #include "code_0206ef2c.h"
+#include "code_0207b834.h"
 
 // A touch sample: coordinates, whether the pen is down, and a validity code.
 typedef struct {
@@ -61,7 +62,6 @@ typedef struct {
     /* 3a */ vu16 busy;
 } TPWork;
 
-int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 
 static inline BOOL TpSendFifo(u32 data) {
     return PXI_SendWordByFifo(TP_PXI_TAG, data, 0) >= 0;

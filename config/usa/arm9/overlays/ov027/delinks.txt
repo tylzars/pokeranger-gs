@@ -7,3 +7,8 @@
 // provisional: file name and boundaries
 src/ov027/code_020d949c.cpp:
     .text       start:0x020d949c end:0x020da180
+
+// provisional: file name and boundaries
+libs/NitroSDK/tp/src/code_020daf90.c:
+    complete
+    .text       start:0x020daf90 end:0x020dafac
