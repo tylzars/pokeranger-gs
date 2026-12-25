@@ -721,20 +721,6 @@ struct Unk020b617c_17 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unk020b61b0_8 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 void CCommuFieldToCaptureState::func_ov002_02111950() {
     ((s32(*)(...)) func_02022538)(&data_020b61b0, 0, 0xf, 1);
     ((s32(*)(...)) func_02022538)(&data_020b61b0, 1, 0xf, 1);
@@ -761,7 +747,7 @@ void CCommuFieldAreaChangeState::func_v4(CFieldContext *a1) {}
 
 void CCommuFieldAreaChangeState::func_v1(CFieldContext *a1, s32 a2) {
     UnkStruct_020422a4 *v1 = data_020b99f8;
-    struct Unk020b61b0_8 *p = (struct Unk020b61b0_8 *) &data_020b61b0;
+    UnkStruct_020b61b0 *p = (UnkStruct_020b61b0 *) &data_020b61b0;
     s32 v3 = v1->vfunc_74();
 
     switch (mUnk_04) {

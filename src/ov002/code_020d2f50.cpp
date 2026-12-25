@@ -296,7 +296,7 @@ s32 CFieldScene::func_v2() {
         func_02064f0c((struct Unk02064f0cZ *) &data_020c1c74);
     }
     if (r != -2) {
-        func_ov002_020da5d4((struct Unkov002_020da5d4 *) mUnk_14);
+        func_ov002_020da5d4((CFieldContext *) mUnk_14);
     }
     return r;
 }

@@ -97,7 +97,8 @@ struct Unkov003_020f26f4B {
     /* 47 */ u8 mUnk_47;
     /* 48 */ u8 pad_48[0x1];
     /* 49 */ s8 mUnk_49;
-    /* 4a */ u8 pad_4a[0x2];
+    /* 4a */ u8 mUnk_4a;
+    /* 4b */ u8 pad_4b[0x1];
 };
 
 class CCapturePokemon : public CCaptureActor {

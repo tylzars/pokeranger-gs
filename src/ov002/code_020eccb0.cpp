@@ -239,14 +239,9 @@ struct Unk0204c220B_2 {
 };
 
 struct Unk020b99f4_5 {
-    /* 00 */ struct Unk02046a30_3 *mUnk_00;
+    /* 00 */ Unk0204c220Z *mUnk_00;
     /* 04 */ struct Unk020b99f8 *mUnk_04;
     /* 08 */ struct Unkov026_020dc350 *mUnk_08;
-};
-
-struct Unk02046a30_3 {
-    /* 00 */ struct Unk02046a30B *mUnk_00;
-    /* 04 */ struct Unk0204be18D *mUnk_04;
 };
 
 struct Unkov002_020ed57c_2 {
@@ -281,7 +276,7 @@ void func_ov002_020ed57c(struct Unkov002_020ed510_2 *a0, struct Unk01ff8050B **a
     }
     v1 = 0;
     v2 = 0;
-    struct Unk02046a30_3 *v3 = (struct Unk02046a30_3 *) data_020b99f4.mUnk_00;
+    Unk0204c220Z *v3 = (Unk0204c220Z *) data_020b99f4.mUnk_00;
     for (; v2 < a0->mUnk_04; v2++) {
         v4 = a0->mUnk_08[v2];
         if (v4 && (u32) (v4->mUnk_04 << 0x1f) >> 0x1f != 0) {
@@ -289,15 +284,15 @@ void func_ov002_020ed57c(struct Unkov002_020ed510_2 *a0, struct Unk01ff8050B **a
             ((CFieldTargetObject *) v4)->func_v29(func_02043e98((s32) a1, (s32) v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
-                v7 = (struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v1);
+                v7 = (struct Unk0204c220B_2 *) func_0204c220(v3, v1);
                 v7->mUnk_00 = ((CActor *) v4)->func_v11()->mUnk_00 >> 0xc;
-                v8 = (struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v1);
+                v8 = (struct Unk0204c220B_2 *) func_0204c220(v3, v1);
                 v8->mUnk_02 = ((CActor *) v4)->func_v11()->mUnk_04 >> 0xc;
                 v9 = v1;
                 if (v4->mUnk_876 == 0x20) {
-                    ((struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v9))->mUnk_04 = 0x1000;
+                    ((struct Unk0204c220B_2 *) func_0204c220(v3, v9))->mUnk_04 = 0x1000;
                 } else {
-                    ((struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v9))->mUnk_04 = v5;
+                    ((struct Unk0204c220B_2 *) func_0204c220(v3, v9))->mUnk_04 = v5;
                 }
                 v1++;
             }

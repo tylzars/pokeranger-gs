@@ -71,7 +71,7 @@ void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
-    func_ov030_020d08a8((struct Unkov030_020d08a8Z *) data_ov030_020d5e20, 0x100010c);
+    func_ov030_020d08a8((Unkov030_020d05e0 *) data_ov030_020d5e20, 0x100010c);
     mUnk_08 = 0;
     mUnk_1b1f0 = a1->mUnk_94;
     mUnk_1b1fc = a1->mUnk_98;

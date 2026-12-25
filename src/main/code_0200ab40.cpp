@@ -375,11 +375,6 @@ struct Unk0200b300X {
     /* 04 */ s32 pad_04[1];
 };
 
-struct Unk0200b300V {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct At0_ {
     u32 a : 14;
     u32 mode : 2;
@@ -403,7 +398,7 @@ s32 CG2DCell::func_0200b300(s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, str
     v1 = 0;
     func_0200b908();
     if (mUnk_00 != 0) {
-        struct Unk0200b300V sp14 = *(struct Unk0200b300V *) a5;
+        Unk0200b300B sp14 = *(Unk0200b300B *) a5;
         v4 = mUnk_04;
         switch (v4) {
             case 1:

@@ -9,7 +9,6 @@ struct Unkov002_020de3a8;
 struct Unkov002_020de2b0;
 struct Unkov002_020ddf3c_m;
 struct Unkov002_020ddbd0U_2;
-struct Unkov002_020ddb80;
 struct Unk01ff8050B;
 class CFieldToCaptureState;
 struct Unkov002_020ddf3c;
@@ -69,7 +68,7 @@ struct Unkov002_020de514B {
     /* 2e */ u16 mUnk_2e;
 };
 
-void func_ov002_020ddb80(struct Unkov002_020ddb80 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_ov002_020ddb80(CFieldToCaptureState *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov002_020ddbd0(struct Unkov002_020ddbd0U_2 *a0, s32 a1, s32 a2);
 extern const u16 data_ov002_0211fa38[];
 extern const u16 data_ov002_0211fa40[];

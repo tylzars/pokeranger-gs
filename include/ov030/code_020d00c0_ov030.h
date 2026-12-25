@@ -4,8 +4,6 @@
 #include "main/code_0200ce30.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unkov030_020d08a8Z;
-
 struct Unk02026704Y;
 struct Unkov030_020d05acZ;
 struct Unkov030_020d05e0;
@@ -89,7 +87,8 @@ struct Unkov030_020d0790 {
 };
 
 struct Unkov030_020d1564Y {
-    /* 00 */ s32 pad_00[22];
+    /* 00 */ struct Unkov030_020d05e0 *mUnk_00;
+    /* 04 */ u8 pad_04[0x54];
     /* 58 */ s32 mUnk_58;
 };
 
@@ -150,7 +149,7 @@ void func_ov030_020d06d8(s32 a0);
 void func_ov030_020d06dc(struct Unkov030_020d06dc *a0);
 void func_ov030_020d0700(CSignMemoContext *a0);
 void func_ov030_020d0790(struct Unkov030_020d0790 *a0);
-s32 func_ov030_020d08a8(struct Unkov030_020d08a8Z *a0, s32 a1);
+s32 func_ov030_020d08a8(Unkov030_020d05e0 *a0, s32 a1);
 void func_ov030_020d0958(struct Unkov030_020d55c4 **a0);
 s32 func_ov030_020d0968(u8 *a0, s32 a1);
 s32 func_ov030_020d09ac(u8 *a0, s32 a1);

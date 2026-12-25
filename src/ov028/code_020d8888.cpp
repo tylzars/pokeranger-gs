@@ -77,28 +77,12 @@ struct Unkov003_0211e4dc_26 {
     /* 34 */ s32 mUnk_34;
 };
 
-struct Unkov028_020d2c7c_10 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0xc];
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0x16];
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u8 pad_46[0x2];
-};
-
 struct Unkov028_020d2924_5 {
     /* 000 */ u8 pad_00[0x8];
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0x110];
-    /* 120 */ struct Unkov028_020d2c7c_10 mUnk_120;
+    /* 120 */ Unkov028_020d2c7c mUnk_120;
     /* 168 */ u8 pad_168[0x4];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x8];
@@ -173,14 +157,14 @@ u8 data_ov028_020dd43c[12] = "title_scene";
 
 void CDemoSignState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d2924_5 *a1 = (struct Unkov028_020d2924_5 *) param_1;
-    struct Unkov028_020d2c7c_10 *v1;
+    Unkov028_020d2c7c *v1;
     s32 v2;
 
     a1->mUnk_1dc = 3;
     v1 = &a1->mUnk_120;
     v1->mUnk_2c = 0;
     v1->mUnk_44 = 0;
-    func_ov028_020d2c7c((struct Unkov028_020d2c7c *) v1, 0x1f, 0x1f, 0, 0x10000);
+    func_ov028_020d2c7c(v1, 0x1f, 0x1f, 0, 0x10000);
     if (data_020b61b0.func_02022610(0) != 0) {
         data_020b61b0.func_020224f0(0, 1, 0);
     }
@@ -912,15 +896,8 @@ struct Unkov028_020d795c_3 {
     /* 454 */ s32 mUnk_454;
 };
 
-struct Unkov028_020d8a0cB {
-    /* 000 */ u8 pad_00[0x1c4];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ u8 pad_1c8[0x18];
-    /* 1e0 */ struct Unkov028_020d795c_3 mUnk_1e0;
-};
-
 void CDemoSignState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
-    struct Unkov028_020d8a0cB *a1 = (struct Unkov028_020d8a0cB *) param_1;
+    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     s32 v1;
 
     (*(struct Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_18(((struct Unk020c15a8_13 *) &data_020c15a8), a2);
@@ -1030,20 +1007,10 @@ struct Unkov028_020d5e64_2 {
     /* e214 */ s32 mUnk_e214;
 };
 
-struct Unkov028_020d8c34B {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x1b8];
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x14];
-    /* 1e0 */ u8 mUnk_1e0[0x4];
-};
-
 extern u8 data_ov028_020dd3a0[];
 
 void CDemoWaterState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
-    struct Unkov028_020d8c34B *a1 = (struct Unkov028_020d8c34B *) param_1;
+    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     u32 pl0;
 
     mUnk_0c.mUnk_04 = 0x80000000;
@@ -1059,20 +1026,9 @@ void CDemoWaterState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     mUnk_04 = 0;
 }
 
-struct Unkov028_020d8d04B {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x1b4];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x14];
-    /* 1e0 */ struct Unkov028_020d795c_3 mUnk_1e0;
-};
-
 // non-matching: sched
 void CDemoWaterState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
-    struct Unkov028_020d8d04B *a1 = (struct Unkov028_020d8d04B *) param_1;
+    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     s32 v2;
     s32 v3;
 
@@ -1191,16 +1147,8 @@ void CDemoSkyState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     mUnk_04 = 0;
 }
 
-struct Unkov028_020d8f14B_2 {
-    /* 000 */ u8 pad_00[0x1c4];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x14];
-    /* 1e0 */ struct Unkov028_020d795c_3 mUnk_1e0;
-};
-
 void CDemoSkyState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
-    struct Unkov028_020d8f14B_2 *a1 = (struct Unkov028_020d8f14B_2 *) param_1;
+    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     s32 v1;
 
     v1 = mUnk_04;
@@ -1248,7 +1196,7 @@ struct Unkov028_020d9020B_2 {
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0x110];
-    /* 120 */ struct Unkov028_020d2c7c_10 mUnk_120;
+    /* 120 */ Unkov028_020d2c7c mUnk_120;
     /* 168 */ u8 pad_168[0x4];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x8];
@@ -1273,7 +1221,7 @@ static inline void SetVisiblePlane_inline(s32 p) {
 // non-matching: regs, order
 void CDemoTitleState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d9020B_2 *a1 = (struct Unkov028_020d9020B_2 *) param_1;
-    struct Unkov028_020d2c7c_10 *v1;
+    Unkov028_020d2c7c *v1;
 
     a1->mUnk_1dc = 0x3f;
     a1->mUnk_08 = 0x80000;
@@ -1286,25 +1234,15 @@ void CDemoTitleState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     data_020b61b0.func_020225d8(1);
     v1 = &a1->mUnk_120;
     v1->mUnk_44 = v1->mUnk_2c = 0;
-    func_ov028_020d2c7c((struct Unkov028_020d2c7c *) v1, 0, 0, 0, 0x10000);
+    func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;
     func_ov028_020d7910((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd434);
     func_ov028_020d78e0((s32) a1->mUnk_1e0, (s8 *) data_ov028_020dd43c);
     mUnk_04 = 0;
 }
 
-struct Unkov028_020d9108B {
-    /* 000 */ u8 pad_00[0x1c4];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x14];
-    /* 1e0 */ struct Unkov028_020d795c_3 mUnk_1e0;
-    /* 638 */ u8 pad_638[0x28];
-    /* 660 */ s32 mUnk_660;
-};
-
 void CDemoTitleState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
-    struct Unkov028_020d9108B *a1 = (struct Unkov028_020d9108B *) param_1;
+    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     s32 v1 __attribute__((aligned(4)));
 
     v1 = mUnk_04;
@@ -1313,7 +1251,7 @@ void CDemoTitleState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             if (func_ov028_020d795c((struct Unkov028_020d795c_2 *) &a1->mUnk_1e0) == 2) {
                 a1->mUnk_1c8 &= ~0x10;
                 a1->mUnk_1c8 &= ~0x20;
-                func_ov028_020d91f4((struct Unkov028_020d8fd8Z *) a1);
+                func_ov028_020d91f4(a1);
                 a1->mUnk_1c4 = 2;
                 return;
             }
@@ -1406,7 +1344,7 @@ struct Unkov028_020db9d8_4 {
 
 struct Unkov028_020d9248B {
     /* 000 */ u8 pad_00[0x120];
-    /* 120 */ struct Unkov028_020d2c7c_10 mUnk_120;
+    /* 120 */ Unkov028_020d2c7c mUnk_120;
     /* 168 */ u8 pad_168[0x4];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x58];
@@ -1415,7 +1353,7 @@ struct Unkov028_020d9248B {
 
 void CDemoMenuState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     struct Unkov028_020d9248B *a1 = (struct Unkov028_020d9248B *) param_1;
-    struct Unkov028_020d2c7c_10 *v1;
+    Unkov028_020d2c7c *v1;
 
     func_02074180();
     GX_SetBankForTex(1);
@@ -1423,7 +1361,7 @@ void CDemoMenuState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     func_02073708(2);
     v1 = &a1->mUnk_120;
     v1->mUnk_44 = v1->mUnk_2c = 0;
-    func_ov028_020d2c7c((struct Unkov028_020d2c7c *) v1, 0, 0, 0, 0x10000);
+    func_ov028_020d2c7c(v1, 0, 0, 0, 0x10000);
     mUnk_0c.func_ov028_020db9d8();
     func_ov028_020db9e4(&mUnk_0c);
     mUnk_0c.mUnk_00 = mUnk_0c.mUnk_00 | 1;

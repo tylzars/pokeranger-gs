@@ -102,8 +102,8 @@ s32 func_02064728(struct Unk02064728 *a0) {
     sp0.mUnk_04 = a0->mUnk_04 << 0xc;
     sp0.mUnk_00 = (v1 << 0xc);
     s32 v2 = a0->mUnk_0c;
-    func_02064068((struct Unk02064068 *) func_020645c8(0), (struct Unkov002_020ec5d8_36 *) &sp0,
-                  (v3 = a0->mUnk_08 << 0xc), v2);
+    func_02064068((CTutorialObject *) func_020645c8(0), (struct Unkov002_020ec5d8_36 *) &sp0, (v3 = a0->mUnk_08 << 0xc),
+                  v2);
     return 0;
 }
 
@@ -130,13 +130,13 @@ s32 func_020647c0(struct Unk02064728 *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk02064210Y_2 *v5;
+    CTutorialObject *v5;
 
     v3 = a0->mUnk_00 << 0xc;
     v1 = (a0->mUnk_04 << 16) / 360;
     v2 = (a0->mUnk_08 << 16) / 360;
     v4 = a0->mUnk_0c;
-    v5 = (struct Unk02064210Y_2 *) func_020645c8(0);
+    v5 = (CTutorialObject *) func_020645c8(0);
     func_02064210(v5, v3, v1, v2, v4);
     return 0;
 }
@@ -284,7 +284,7 @@ s32 func_02064a08(struct Unk02064a08Z *a0) {
     v4 = a0->mUnk_0c << 0xc;
     v5 = (Unk020645c8 *) (func_020645c8(v1));
     if (v5) {
-        func_02064068((struct Unk02064068 *) v5, (struct Unkov002_020ec5d8_36 *) &sp0, v4, v3);
+        func_02064068((CTutorialObject *) v5, (struct Unkov002_020ec5d8_36 *) &sp0, v4, v3);
     }
     return 0;
 }
@@ -328,7 +328,7 @@ s32 func_02064af0(struct Unk02064af0Z *a0) {
     s32 v5;
     s32 v6;
     s32 v1;
-    struct Unk02064210Y_2 *v7;
+    CTutorialObject *v7;
     s32 v4;
     s32 v3;
     s32 v2;
@@ -339,7 +339,7 @@ s32 func_02064af0(struct Unk02064af0Z *a0) {
     v4 = a0->mUnk_04 << 0xc;
     v5 = (v1 << 0x10) / 0x168;
     v6 = (v2 << 0x10) / 0x168;
-    v7 = (struct Unk02064210Y_2 *) func_020645c8(a0->mUnk_00);
+    v7 = (CTutorialObject *) func_020645c8(a0->mUnk_00);
     if (v7 != 0) {
         func_02064210(v7, v4, v5, v6, v3);
     }

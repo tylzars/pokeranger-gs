@@ -135,11 +135,6 @@ struct Unk020b874cSlot {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x3c];
 };
-struct Unk020b874cB {
-    /* 000 */ u8 pad_000[0x9bc];
-    /* 9bc */ Unk020b874cSlot mUnk_9bc[11];
-};
-
 void CCommuDataManager::func_v19() {
     s32 v1;
     s32 v2;
@@ -153,7 +148,7 @@ void CCommuDataManager::func_v19() {
         ((Unk020b874cA *) &data_020b874c)->mUnk_12c[i].mUnk_222 = 0x4000;
     }
     for (s32 i = 0; i < 0xb; i++) {
-        ((Unk020b874cB *) &data_020b874c)->mUnk_9bc[i].mUnk_00 = -1;
+        ((Unk020b874c *) &data_020b874c)->mUnk_9bc[i].mUnk_00 = -1;
     }
     data_020b7cc0.mUnk_a8c.mUnk_08 = 0;
     data_020b7cc0.mUnk_a8c.mUnk_09 = 0;

@@ -31,7 +31,9 @@ struct Unk020b99fcB {
 struct Unk020b99fc {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x14];
+    /* 08 */ u8 pad_08[0x8];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 pad_14[0x8];
     /* 1c */ struct Unk020b99fcB *mUnk_1c;
 };
 

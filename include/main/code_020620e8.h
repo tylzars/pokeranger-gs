@@ -4,6 +4,7 @@
 #include "main/code_02022000.h"
 #include "mi_memory.h"
 
+class CMultiPlayMenuScene;
 struct Unk02004360;
 struct Unk02062414Z;
 struct Unk02062474Z;
@@ -124,8 +125,7 @@ void func_02062400(CMultiPlayQuestSelectMemberScene *a0, s32 a1, s32 a2, s32 a3)
 void func_020624d0(struct Unk020624d0Z *a0, s32 a1);
 s32 func_02062524(struct Unk02062524Z *a0);
 s32 func_02062540(struct Unk02062540Z *a0);
-struct Unk02062658Z;
-void func_02062658(struct Unk02062658Z *a0);
+void func_02062658(CMultiPlayMenuScene *a0);
 s32 func_02062760(s32 a0);
 s32 func_02062810(s32 a0);
 s32 func_02062858(s32 a0);

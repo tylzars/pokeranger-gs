@@ -382,18 +382,6 @@ struct Unkov003_02111650Z {
     /* 60 */ s32 mUnk_60;
 };
 
-struct Unkov003_02111650Y {
-    /* 000 */ s32 pad_00[118];
-    /* 1d8 */ struct Unkov003_02111650Z *mUnk_1d8;
-    /* 1dc */ s32 pad_1dc[3];
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 pad_1f8[5];
-    /* 20c */ s32 mUnk_20c;
-};
-
 struct Unkov003_02111650U {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 pad_04[1];
@@ -401,7 +389,7 @@ struct Unkov003_02111650U {
     /* 0c */ s32 pad_0c[1];
 };
 
-s32 func_ov003_02111650(struct Unkov003_02111650Y *a0) {
+s32 func_ov003_02111650(CSkyEnemyObject *a0) {
     CSkyContext *v1;
     Unk020031ac *v3;
     s32 v4;

@@ -13,13 +13,6 @@
 #include "os_interrupt.h"
 #include "code_02077a90.h"
 
-struct Unkov004_022f1acc_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unkov004_02297854 *mUnk_04;
-};
-
 #pragma push
 #pragma opt_dead_assignments off
 void func_ov004_02297854(void) {
@@ -215,31 +208,31 @@ BOOL func_ov004_02297d38(u16 *output) {
 }
 #pragma pop
 
-struct Unkov004_022f1acc_3 *func_ov004_02297da0(void) {
-    struct Unkov004_022f1acc_3 *v1;
-    struct Unkov004_022f1acc_3 *v2;
-    struct Unkov004_022f1acc_3 *v3;
-    struct Unkov004_022f1acc_3 *v4;
+Unkov004_022f1acc *func_ov004_02297da0(void) {
+    Unkov004_022f1acc *v1;
+    Unkov004_022f1acc *v2;
+    Unkov004_022f1acc *v3;
+    Unkov004_022f1acc *v4;
 
     if (data_ov004_022f1acc.mUnk_00 != 0) {
-        v1 = (Unkov004_022f1acc_3 *) ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf);
+        v1 = (Unkov004_022f1acc *) ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf);
         if (v1) {
             return v1;
         }
-        v2 = (Unkov004_022f1acc_3 *) (PM_SetLCDPower(1));
+        v2 = (Unkov004_022f1acc *) (PM_SetLCDPower(1));
         if (!v2) {
             return v2;
         }
         data_ov004_022f1acc.mUnk_00 = 0;
-        return (Unkov004_022f1acc_3 *) (&data_ov004_022f1acc);
+        return (Unkov004_022f1acc *) (&data_ov004_022f1acc);
     }
-    v3 = (Unkov004_022f1acc_3 *) ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf);
+    v3 = (Unkov004_022f1acc *) ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf);
     if (!v3) {
         return v3;
     }
-    v4 = (Unkov004_022f1acc_3 *) (PM_SetLCDPower(0));
+    v4 = (Unkov004_022f1acc *) (PM_SetLCDPower(0));
     if (v4) {
-        v4 = (Unkov004_022f1acc_3 *) (&data_ov004_022f1acc);
+        v4 = (Unkov004_022f1acc *) (&data_ov004_022f1acc);
         v4->mUnk_00 = 1;
     }
     return v4;

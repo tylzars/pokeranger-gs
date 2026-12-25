@@ -134,7 +134,9 @@ struct Unk0203f478B {
 };
 
 struct Unk0203f4a8 {
-    /* 00 */ u8 pad_00[0x50];
+    /* 00 */ u8 pad_00[0x48];
+    /* 48 */ s32 mUnk_48;
+    /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ u16 mUnk_54;
     /* 56 */ u8 mUnk_56;

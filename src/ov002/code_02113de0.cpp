@@ -258,17 +258,6 @@ struct Unkov002_02114490X {
     /* 0a */ u8 pad_0a[0x21a];
 };
 
-struct Unkov002_02114490W {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x222];
-};
-
-struct Unkov002_02114490V {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-};
-
 // non-matching: regs, order
 void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
     struct Unkov002_02114490Z_2 **v1;
@@ -295,9 +284,9 @@ void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
     v5->mUnk_06 = v4 + 0x14a;
     v5->mUnk_08 = 0x4000;
     func_02044308((s32) v1, (s32) v2);
-    v6 = func_0205f640(((u8 *) &data_020bd4e8), ((struct Unkov002_02114490V *) &data_020b97ee)[v2].mUnk_00);
-    ((struct Unkov002_02114490W *) &data_020b8a94)[v2].mUnk_01 = v6;
-    ((struct Unkov002_02114490W *) &data_020b8a94)[v2].mUnk_00 = v6 & 0xff;
+    v6 = func_0205f640(((u8 *) &data_020bd4e8), ((Unk020b97ee *) &data_020b97ee)[v2].mUnk_00);
+    ((Unk020b8a94 *) &data_020b8a94)[v2].mUnk_01 = v6;
+    ((Unk020b8a94 *) &data_020b8a94)[v2].mUnk_00 = v6 & 0xff;
     data_020b874c.mUnk_d8[v2] = -1;
 }
 

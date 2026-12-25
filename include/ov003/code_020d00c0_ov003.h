@@ -260,7 +260,8 @@ struct Unkov003_0211df3c {
     /* 006 */ u8 mUnk_06;
     /* 007 */ u8 mUnk_07;
     /* 008 */ struct Unkov003_020e0cdc mUnk_08[4];
-    /* 038 */ u8 pad_38[0x6];
+    /* 038 */ u8 mUnk_38[0x4];
+    /* 03c */ u8 pad_3c[0x2];
     /* 03e */ struct Unkov003_020d114c mUnk_3e[7];
     /* 0ca */ u8 pad_ca[0xe];
     /* 0d8 */ u8 mUnk_d8[4];

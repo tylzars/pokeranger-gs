@@ -308,20 +308,6 @@ struct Unk020b6208_7 {
     /* 248 */ s32 mUnk_248;
 };
 
-struct Unk020b61b0_34 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 s32 CMultiPlayToFieldScene::func_v2() {
     s32 v1;
 
@@ -330,13 +316,13 @@ s32 CMultiPlayToFieldScene::func_v2() {
     switch (v1) {
         case 0:
             if (func_02022800((u16 *) (struct Unk020b6208_7 *) func_020227d8()) == 0) {
-                ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_34 *) &data_020b61b0), 0, 0x1e, 1);
-                ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_34 *) &data_020b61b0), 1, 0x1e, 1);
+                ((s32(*)(...)) func_02022538)(((UnkStruct_020b61b0 *) &data_020b61b0), 0, 0x1e, 1);
+                ((s32(*)(...)) func_02022538)(((UnkStruct_020b61b0 *) &data_020b61b0), 1, 0x1e, 1);
                 mUnk_68 = 1;
             }
             break;
         case 1:
-            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_34 *) &data_020b61b0), 0) == 0) {
+            if (func_02022664((struct Unk02022610 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0) == 0) {
                 return 1;
             }
             break;

@@ -52,19 +52,8 @@ struct Unkov003_020d6958V {
     /* 24c */ struct Unkov003_020d6958U *mUnk_24c;
 };
 
-struct Unkov003_020d6958W {
-    /* 0000 */ u8 pad_00[0x24a8];
-    /* 24a8 */ s32 mUnk_24a8;
-    /* 24ac */ u8 pad_24ac[0x14];
-    /* 24c0 */ u16 mUnk_24c0[4];
-    /* 24c8 */ u16 mUnk_24c8[4];
-    /* 24d0 */ s32 mUnk_24d0[4];
-    /* 24e0 */ u8 pad_24e0[0x54];
-    /* 2534 */ struct Unk02012f04B *mUnk_2534;
-};
-
 void func_ov003_020d6958(CCaptureUpperNormalScreen *p) {
-    struct Unkov003_020d6958W *a0 = (struct Unkov003_020d6958W *) p;
+    CCaptureUpperNormalScreen *a0 = (CCaptureUpperNormalScreen *) p;
     s32 v1;
     void *v3;
     s32 v5;

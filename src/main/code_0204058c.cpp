@@ -55,17 +55,8 @@ s32 CMapPlacementDataLayerEventRect::func_v0() {
     return 4;
 }
 
-struct Unk02040710 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 *mUnk_14;
-};
-
 s32 CMapPlacementDataLayerWallAttribute::func_v3(u8 *a1) {
-    struct Unk02040710 *a0 = (struct Unk02040710 *) this;
+    CMapPlacementDataLayerWallAttribute *a0 = this;
     s32 v2;
     s32 v4;
     s32 sp10;
@@ -152,10 +143,10 @@ s32 CMapPlacementDataLayerWallAttribute::func_020408e0(struct Unk02040d48C *a1) 
 s32 CMapPlacementDataLayerWallAttribute::func_02040910(struct Unk02040860 *a1) {
     struct Unk02040d48C b0;
 
-    if (((CMapPlacementDataLayerWallAttribute *) this)->func_02040860(a1, &b0) == 0) {
+    if (func_02040860(a1, &b0) == 0) {
         return -1;
     }
-    return ((CMapPlacementDataLayerWallAttribute *) this)->func_020408e0(&b0);
+    return func_020408e0(&b0);
 }
 
 s32 func_02040948(s32 a0) {
@@ -186,15 +177,6 @@ s32 func_0204099c(s32 a0) {
     return 0;
 }
 
-struct Unk020400b0_6 {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020400b0B *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 *mUnk_14;
-};
-
 struct Unk020409c4Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -218,7 +200,7 @@ struct Unk020409c4W {
 };
 
 // non-matching: size, frame
-s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1) {
+s32 func_020409c4(CMapPlacementDataLayerWallAttribute *a0, struct Unk020409c4W a1) {
     struct Unk020409c4Z sp10;
     struct Unk020409c4Y spc;
     struct Unk020409c4X sp8;
@@ -231,16 +213,12 @@ s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1) {
     }
     s32 w = (sp10.mUnk_00 + (a1.mUnk_08 << 1) >> 0xc) / a0->mUnk_10 - (sp10.mUnk_00 >> 0xc) / a0->mUnk_10 + 1;
     s32 h = (sp10.mUnk_04 + (a1.mUnk_08 << 1) >> 0xc) / a0->mUnk_10 - (sp10.mUnk_04 >> 0xc) / a0->mUnk_10 + 1;
-    ((CMapPlacementDataLayerWallAttribute *) a0)
-        ->func_02040860((struct Unk02040860 *) &sp10, (struct Unk02040d48C *) &spc);
+    (a0)->func_02040860((struct Unk02040860 *) &sp10, (struct Unk02040d48C *) &spc);
     for (s32 y = 0; y < h; y++) {
         for (s32 x = 0; x < w; x++) {
             sp8.mUnk_00 = spc.mUnk_00 + x;
             sp8.mUnk_02 = spc.mUnk_02 + y;
-            s32 tile =
-                ((CMapPlacementDataLayerWallAttribute *) a0)
-                    ->func_02040834(
-                        ((CMapPlacementDataLayerWallAttribute *) a0)->func_020408e0((struct Unk02040d48C *) &sp8));
+            s32 tile = (a0)->func_02040834(a0->func_020408e0((struct Unk02040d48C *) &sp8));
             s32 hit = 0;
             if (a1.mUnk_0c & 1) {
                 hit |= func_02040948(tile);
@@ -263,17 +241,8 @@ s32 CMapPlacementDataLayerWallAttribute::func_v0() {
     return 9;
 }
 
-struct Unk02040bf8 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 *mUnk_14;
-};
-
 s32 CMapPlacementDataLayerFloorAttribute::func_v3(u8 *a1) {
-    struct Unk02040bf8 *a0 = (struct Unk02040bf8 *) this;
+    CMapPlacementDataLayerFloorAttribute *a0 = this;
     s32 v2;
     s32 v4;
     s32 sp10;
@@ -360,10 +329,10 @@ s32 CMapPlacementDataLayerFloorAttribute::func_02040dc8(struct Unk02040d48C *a1)
 s32 CMapPlacementDataLayerFloorAttribute::func_02040df8(struct Unk02040860 *a1) {
     struct Unk02040d48C b0;
 
-    if (((CMapPlacementDataLayerFloorAttribute *) this)->func_02040d48(a1, &b0) == 0) {
+    if (func_02040d48(a1, &b0) == 0) {
         return -1;
     }
-    return ((CMapPlacementDataLayerFloorAttribute *) this)->func_02040dc8(&b0);
+    return func_02040dc8(&b0);
 }
 
 s32 CMapPlacementDataLayerFloorAttribute::func_v0() {

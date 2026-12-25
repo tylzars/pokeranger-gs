@@ -220,50 +220,8 @@ struct Unkov028_020d2c7c_3 {
     /* 46 */ u8 pad_46[0x2];
 };
 
-struct Unkov028_020d2924_2 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x110];
-    /* 120 */ struct Unkov028_020d2c7c_3 mUnk_120;
-    /* 168 */ u8 pad_168[0x4];
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ u8 pad_170[0x8];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ struct Unkov003_0211e4dc_13 mUnk_17c;
-    /* 1b4 */ u8 mUnk_1b4[0x10];
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ s32 mUnk_1c8;
-    /* 1cc */ u8 pad_1cc[0x4];
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 pad_1d4[0x4];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 mUnk_1e0[0x47c];
-    /* 65c */ s32 mUnk_65c;
-    /* 660 */ s32 mUnk_660;
-    /* 664 */ s32 mUnk_664;
-    /* 668 */ u8 pad_668[0x4];
-    /* 66c */ s32 mUnk_66c;
-    /* 670 */ s32 mUnk_670;
-};
-
-struct Unk020b61b0_20 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 void CDemoLogoState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
-    struct Unkov028_020d2924_2 *a1 = (struct Unkov028_020d2924_2 *) param_1;
+    Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     s32 v1;
 
     func_ov028_020d8798(1, 0x2566, 0);
@@ -276,8 +234,8 @@ void CDemoLogoState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
     func_ov028_020d2924((struct Unkov028_020d2924_4 *) a1, 1, 0, 1);
     v1 = func_0207331c((vu16 *) 0x400006c) > 0 ? 2 : 1;
-    func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, v1);
-    func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, v1);
+    func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 0, 0x1e, v1);
+    func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 1, 0x1e, v1);
     mUnk_04 = 1;
 }
 
@@ -324,7 +282,7 @@ void CDemoLogoState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
         case 0:
             break;
         case 1:
-            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
+            if (func_02022664((struct Unk02022610 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0) != 0) {
                 return;
             }
             mUnk_08 = 0;
@@ -336,23 +294,23 @@ void CDemoLogoState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             if (v4 < 0x78) {
                 return;
             }
-            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, 2);
-            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, 2);
+            ((s32(*)(...)) func_02022538)(((UnkStruct_020b61b0 *) &data_020b61b0), 0, 0x1e, 2);
+            ((s32(*)(...)) func_02022538)(((UnkStruct_020b61b0 *) &data_020b61b0), 1, 0x1e, 2);
             mUnk_04 = 3;
             break;
         case 3:
-            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
+            if (func_02022664((struct Unk02022610 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0) != 0) {
                 return;
             }
-            func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, 0);
-            func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, 0);
+            func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 0, 0x1e, 0);
+            func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 1, 0x1e, 0);
             func_ov028_020d8798(1, 0x2569, 1);
             *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
             mUnk_08 = 0;
             mUnk_04 = 4;
             break;
         case 4:
-            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
+            if (func_02022664((struct Unk02022610 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0) != 0) {
                 return;
             }
             mUnk_08 = 0;
@@ -371,8 +329,8 @@ void CDemoLogoState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
                 v6 = -v6;
             }
             v7 = 0x10 - v6 << 1;
-            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_20 *) &data_020b61b0), 0, v7, 1);
-            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_20 *) &data_020b61b0), 1, v7, 1);
+            ((s32(*)(...)) func_02022538)(((UnkStruct_020b61b0 *) &data_020b61b0), 0, v7, 1);
+            ((s32(*)(...)) func_02022538)(((UnkStruct_020b61b0 *) &data_020b61b0), 1, v7, 1);
             mUnk_04 = 7;
             break;
         case 7:
@@ -380,7 +338,7 @@ void CDemoLogoState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
             if (v8 != 0) {
                 return;
             }
-            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
+            if (func_02022664((struct Unk02022610 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0) != 0) {
                 return;
             }
             v9 = a1->mUnk_664;

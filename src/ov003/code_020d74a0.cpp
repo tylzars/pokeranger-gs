@@ -1251,20 +1251,6 @@ struct Unkov003_020df8bc_3 {
     /* 44bc */ struct Unk020b617c_37 *mUnk_44bc;
 };
 
-struct Unk020b61b0_25 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 s32 CCaptureUpperResultScreen::func_v7() {
     struct Unkov003_020d7df0_2 *a0 = (struct Unkov003_020d7df0_2 *) this;
     s32 v1;
@@ -1275,7 +1261,7 @@ s32 CCaptureUpperResultScreen::func_v7() {
     v2 = a0->mUnk_243c;
     switch (v1) {
         case 0:
-            if (func_02022664((struct Unk02022610 *) (struct Unk02022610 *) ((struct Unk020b61b0_25 *) &data_020b61b0),
+            if (func_02022664((struct Unk02022610 *) (struct Unk02022610 *) ((UnkStruct_020b61b0 *) &data_020b61b0),
                               1) == 0) {
                 a0->mUnk_23a8 = 1;
                 a0->mUnk_23ac = 0;
@@ -1297,7 +1283,7 @@ s32 CCaptureUpperResultScreen::func_v7() {
                     func_ov003_020d9744((struct Unkov003_020d9744 *) a0, 0);
                 }
             }
-            ::func_ov003_020d8cc8((struct Unkov003_020d7df0 *) a0);
+            ::func_ov003_020d8cc8((CCaptureUpperResultScreen *) a0);
             break;
         case 3:
             v2->mUnk_f4 = 1;

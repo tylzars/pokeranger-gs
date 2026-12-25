@@ -15,7 +15,6 @@ struct Unk020291bcB;
 struct Unkov002_020d4140_117;
 struct Unkov002_020da304Z;
 struct Unkov002_020d94d0;
-struct Unkov002_020da5d4;
 struct Unkov002_020db5b4Y;
 
 class CFieldContextP : public CFieldContext {
@@ -58,7 +57,7 @@ struct Unkov002_020da370 {
 void func_ov002_020da1d0(struct Unkov002_021260e0_21 *a0);
 void func_ov002_020da258(struct Unkov002_021260e0_21 *a0);
 s32 func_ov002_020da370(s32 a0, struct Unk01ff8050B **a1);
-void func_ov002_020da5d4(struct Unkov002_020da5d4 *a0);
+void func_ov002_020da5d4(CFieldContext *a0);
 void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2);
 
 struct Unkov002_02120b84B {

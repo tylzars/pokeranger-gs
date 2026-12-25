@@ -515,12 +515,6 @@ s32 func_02021c7c(...);
 s32 func_020219b4(...);
 s32 func_02021b1c(...);
 
-struct Unk020aa7d4_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-};
-
 struct Unkov003_02109d30 {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;
@@ -543,15 +537,14 @@ void CSkyCaptureAddBrowserState::func_v3() {
     struct Unkov003_02109d30 *a0 = (struct Unkov003_02109d30 *) this;
     struct Unkov003_02109d30C **v1;
     struct Unkov003_02109d30Z sp0;
-    struct Unk020aa7d4_2 *pD = (struct Unk020aa7d4_2 *) &data_020aa7d4;
+    Unk0200b91c *pD = (Unk0200b91c *) &data_020aa7d4;
 
     if (a0->mUnk_10 == 0) {
         return;
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    func_0200b95c((struct Unk0200b95c *) a0->mUnk_90, reg_GX_DISPCNT & 0x300010, (struct Unk0200b91c *) pD,
-                  (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) a0->mUnk_90, reg_GX_DISPCNT & 0x300010, pD, (void *) &sp0);
     v1 = a0->mUnk_94;
     (*v1)->mUnk_28(v1, 0);
 }

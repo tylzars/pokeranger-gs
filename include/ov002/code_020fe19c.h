@@ -5,7 +5,6 @@
 #include "ov002/code_020d6408.h"
 
 struct Unkov002_020fecacY;
-struct Unkov002_020febf0X;
 struct Unkov002_020febf0Y;
 struct Unkov002_020fe73c_2;
 struct Unk020108b8_2_j;
@@ -20,7 +19,9 @@ struct Unkov002_020feb38Y;
 struct Unkov002_0211eaecZ;
 
 struct Unkov002_020fe6f0Z {
-    /* 000 */ s32 pad_00[746];
+    /* 000 */ u8 pad_00[0x24];
+    /* 024 */ s32 mUnk_24;
+    /* 028 */ u8 pad_28[0xb80];
     /* ba8 */ s32 mUnk_ba8;
 };
 
@@ -52,7 +53,7 @@ struct Unkov002_020feb38Y {
     /* bd0 */ u8 mUnk_bd0;
 };
 
-void func_ov002_020febf0(struct Unkov002_020febf0Y *a0, struct Unkov002_020febf0X *a1, s32 a2);
+void func_ov002_020febf0(struct Unkov002_020febf0Y *a0, Unk020031ac *a1, s32 a2);
 
 void func_ov002_020fe19c(struct Unk020108b8_2_j *a0);
 void func_ov002_020fe6f0(struct Unkov002_020fe6f0Z *a0, s32 a1);

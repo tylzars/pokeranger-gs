@@ -19,6 +19,7 @@
 #include "main/code_02011414.h"
 #include "main/code_02012214.h"
 #include "main/code_02013b3c.h"
+#include "ov002/code_02118d84.h"
 
 struct Unk0200fbcc {
     /* 00 */ u8 pad_00[0x24];
@@ -574,7 +575,7 @@ void func_0201046c(struct Unk0201046cY *a0, s32 a1) {
                         v5 = 0x7ff0;
                     }
                 }
-                func_02012214((struct Unk02012314 *) a0->mUnk_20, v5);
+                func_02012214((Unk02012214 *) a0->mUnk_20, v5);
                 a0->mUnk_124 = v5;
             }
         }
@@ -582,7 +583,7 @@ void func_0201046c(struct Unk0201046cY *a0, s32 a1) {
         a0->mUnk_134 = a0->mUnk_138 = 0;
     }
     if (a0->mUnk_120 == 2 && (v11 = a0->mUnk_140)) {
-        ((CActor *) a0)->func_02010980((struct Unk02010980_2 *) v11->func_v11());
+        ((CActor *) a0)->func_02010980((Unk02010980 *) v11->func_v11());
     }
     if ((a0->mUnk_f0 & 0x80000000) != 0) {
         func_02013b3c((struct Unk02013b3c_2 *) &a0->mUnk_f0, a1);

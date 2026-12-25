@@ -350,23 +350,6 @@ void func_02033348(struct Unk02033348 *a0, struct Unk02033348B_2 *a1) {
     a0->mUnk_e8 = 0;
 }
 
-struct Unk020336f0 {
-    /* 000 */ struct Unk020336f0B *mUnk_00;
-    /* 004 */ u8 pad_04[0x70];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ u8 pad_78[0x30];
-    /* 0a8 */ struct Unk02029298B_6 mUnk_a8;
-    /* 0cc */ u8 pad_cc[0x1c];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ u8 pad_ec[0x4c];
-    /* 138 */ s32 mUnk_138;
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 mUnk_140;
-    /* 144 */ u8 pad_144[0x2];
-    /* 146 */ u16 mUnk_146;
-    /* 148 */ struct Unk02030ad0B_4 mUnk_148;
-};
-
 struct Unk020336f0B {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 (*mUnk_10)(...);
@@ -385,7 +368,7 @@ void CEnvEffectPrimTri::func_v9() {
 }
 
 void CEnvEffectPrimTri::func_v8(u32 a1) {
-    struct Unk020336f0 *a0 = (struct Unk020336f0 *) this;
+    CEnvEffectPrimTri *a0 = this;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -455,19 +438,13 @@ void CEnvEffectPrimTri::func_v8(u32 a1) {
 
 void CEnvEffectPrimTri::func_v19() {}
 
-struct Unk02033924 {
-    /* 00 */ struct Unk02033924B *mUnk_00;
-    /* 04 */ u8 pad_04[0xe4];
-    /* e8 */ s32 mUnk_e8;
-};
-
 struct Unk02033924B {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
 void CEnvEffectPrimTri::func_v20() {
-    struct Unk02033924 *a0 = (struct Unk02033924 *) this;
+    CEnvEffectPrimTri *a0 = this;
     s32 v1;
 
     v1 = ((UnkVirtuals *) a0)->func_v4();
@@ -647,19 +624,10 @@ s32 CEnvEffectPrimTri::func_02033c38(s32 a1) {
     return data_0209c0fa[a1];
 }
 
-struct Unk02033c4c {
-    /* 000 */ u8 pad_00[0x74];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ u8 pad_78[0x70];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ u8 pad_ec[0x5c];
-    /* 148 */ struct Unk02030ad0B_4 mUnk_148;
-};
-
 extern const u8 data_0209c0e6[];
 
 void CEnvEffectPrimTri::func_v23(s32 a1) {
-    struct Unk02033c4c *a0 = (struct Unk02033c4c *) this;
+    CEnvEffectPrimTri *a0 = this;
     s32 b1 = (s32) a1;
     if (a0->mUnk_e8 != 5) {
         return;
@@ -714,21 +682,13 @@ void CEnvEffectFilterBase::func_v3(IDrawableListener *a1) {
     a1->func_v0();
 }
 
-struct Unk02033d94 {
-    /* 000 */ struct Unk02033d94B *mUnk_00;
-    /* 004 */ u8 pad_04[0x9a];
-    /* 09e */ u16 mUnk_9e;
-    /* 0a0 */ u8 pad_a0[0x9c];
-    /* 13c */ struct Unk02030ad0B_4 mUnk_13c;
-};
-
 struct Unk02033d94B {
     /* 00 */ u8 pad_00[0x6c];
     /* 6c */ s32 (*mUnk_6c)(...);
 };
 
 void CEnvEffectFilterBase::func_v8(u32 a1) {
-    struct Unk02033d94 *a0 = (struct Unk02033d94 *) this;
+    CEnvEffectFilterBase *a0 = this;
     s32 b1 = (s32) a1;
     s32 v1 __attribute__((aligned(4)));
 
@@ -738,7 +698,7 @@ void CEnvEffectFilterBase::func_v8(u32 a1) {
             break;
         }
         ((UnkVirtuals *) a0)->func_v27();
-        a0->mUnk_9e = ((CEnvEffectFilterBase *) a0)->func_02033ff8();
+        a0->mUnk_9e = a0->func_02033ff8();
         v1++;
     }
 }

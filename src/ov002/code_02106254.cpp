@@ -328,11 +328,6 @@ void CFieldUpper::func_ov002_02106884() {
     }
 }
 
-struct Unk020aa0c8_5 {
-    /* 00 */ s32 mUnk_00[7];
-    /* 1c */ s32 mUnk_1c;
-};
-
 struct Unk02000ff0 {
     /* 0000 */ struct Unkov002_02106970 *mUnk_00;
     /* 0004 */ s32 mUnk_04;
@@ -368,7 +363,7 @@ struct Unk020b61b0_10 {
 // non-matching: regs, order
 void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
-    struct Unk020aa0c8_5 *v3;
+    Unk020011cc *v3;
     s32 v4;
     struct Unk020b61b0_10 *v5;
 
@@ -391,11 +386,11 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     a0->mUnk_08 = a1;
     if (a4 != 0) {
-        v3 = ((struct Unk020aa0c8_5 *) &data_020aa0c8);
+        v3 = ((Unk020011cc *) &data_020aa0c8);
         v4 = v3->mUnk_1c;
         func_02000ff0((struct Unk020aa0c8 *) v3, 1);
         func_ov002_02106970((struct Unkov002_02129980_4 *) a0, 1);
-        func_02000ff0((struct Unk020aa0c8 *) ((struct Unk020aa0c8_5 *) &data_020aa0c8), v4);
+        func_02000ff0((struct Unk020aa0c8 *) ((Unk020011cc *) &data_020aa0c8), v4);
         return;
     }
     a0->mUnk_10 = 1;

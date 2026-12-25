@@ -31,22 +31,16 @@ struct Unk02011414 {
     /* 89 */ u8 mUnk_89;
 };
 
-struct Unk020ab014_4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 void func_02011414(struct Unk02011414 *a0, struct Unk0200bb78_5 *a1, struct Unk0200bb78_5 *a2) {
     struct Unk0200bb78_5 *v1;
     s32 v2;
-    struct Unk020ab014_4 *v3;
+    Unk020ab014 *v3;
 
     v1 = a1;
     v2 = a0->mUnk_89;
-    v3 = ((struct Unk020ab014_4 *) &data_020ab014);
+    v3 = ((Unk020ab014 *) &data_020ab014);
     if (v2 != 0 && (a1 = (Unk0200bb78_5 *) (a0->mUnk_34))) {
-        func_0200c37c((struct Unk020ab014 *) v3, (u32) a1);
+        func_0200c37c(v3, (u32) a1);
     }
     a0->mUnk_89 = 0;
     if (a2) {
@@ -54,7 +48,7 @@ void func_02011414(struct Unk02011414 *a0, struct Unk0200bb78_5 *a1, struct Unk0
         a0->mUnk_89 = 0;
         return;
     }
-    a0->mUnk_34 = (int) ((struct Unk0200bb78_5 *) func_0200c14c((struct Unk020ab014 *) v3, (s32) v1, (s32) 0, (s32) 1));
+    a0->mUnk_34 = (int) ((struct Unk0200bb78_5 *) func_0200c14c(v3, (s32) v1, (s32) 0, (s32) 1));
     a0->mUnk_89 = 1;
 }
 
@@ -318,14 +312,9 @@ struct Unk02011820 {
     /* ec */ s32 mUnk_ec;
 };
 
-struct Unk02011820B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CActor::func_v10(Unk020031ac *a1) {
     struct Unk02011820 *a0 = (struct Unk02011820 *) this;
-    struct Unk02011820B *p1 = (struct Unk02011820B *) a1;
+    Unk020031ac *p1 = (Unk020031ac *) a1;
     s32 v1;
     s32 v2;
 

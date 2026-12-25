@@ -29,11 +29,6 @@
 #include "main/code_0200fbcc.h"
 #include "code_02076810.h"
 
-struct Unk020aa0c8_4 {
-    /* 00 */ s32 mUnk_00[7];
-    /* 1c */ s32 mUnk_1c;
-};
-
 void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -81,7 +76,7 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
             } else {
                 v12 = new CHeapP;
             }
-            func_02001038((struct Unk020aa0c8 *) ((struct Unk020aa0c8_4 *) &data_020aa0c8), v7, (void *) v12);
+            func_02001038((struct Unk020aa0c8 *) ((Unk020011cc *) &data_020aa0c8), v7, (void *) v12);
             v7++;
         } while (v7 < 4);
     }

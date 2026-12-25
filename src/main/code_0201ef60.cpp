@@ -687,57 +687,7 @@ struct Unk0201eb90_8 {
     /* 6c */ u8 pad_6c[0xc];
 };
 
-struct Unk0201e4f0_8 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Unk0201eb90_8 mUnk_10;
-    /* 088 */ struct Unk0201eb90_8 mUnk_88;
-    /* 100 */ struct Unk0201eb90_8 mUnk_100;
-    /* 178 */ u8 pad_178[0x78];
-    /* 1f0 */ struct Unk0200b8f8_18 mUnk_1f0;
-    /* 278 */ struct Unk0200b8f8_18 mUnk_278;
-    /* 300 */ struct Unk0200b8f8_18 mUnk_300;
-    /* 388 */ struct Unk0200b8f8_18 mUnk_388;
-    /* 410 */ struct Unk0200b8f8_18 mUnk_410;
-    /* 498 */ struct Unk0200b8f8_18 mUnk_498;
-    /* 520 */ struct Unk0200b8f8_18 mUnk_520;
-    /* 5a8 */ struct Unk0200b8f8_18 mUnk_5a8;
-    /* 630 */ struct Unk0200b8f8_18 mUnk_630;
-    /* 6b8 */ struct Unk0200b8f8_18 mUnk_6b8;
-    /* 740 */ struct Unk0200b8f8_18 mUnk_740;
-    /* 7c8 */ struct Unk0200b8f8_18 mUnk_7c8;
-    /* 850 */ u8 pad_850[0x220];
-    /* a70 */ s32 mUnk_a70;
-    /* a74 */ s32 mUnk_a74;
-    /* a78 */ s32 mUnk_a78;
-    /* a7c */ s32 mUnk_a7c;
-    /* a80 */ s32 mUnk_a80;
-    /* a84 */ s32 mUnk_a84;
-    /* a88 */ s32 mUnk_a88;
-    /* a8c */ s32 mUnk_a8c;
-    /* a90 */ s32 mUnk_a90;
-    /* a94 */ s32 mUnk_a94;
-    /* a98 */ s32 mUnk_a98;
-    /* a9c */ s32 mUnk_a9c;
-    /* aa0 */ s32 mUnk_aa0;
-    /* aa4 */ s32 mUnk_aa4;
-    /* aa8 */ s32 mUnk_aa8;
-    /* aac */ s32 mUnk_aac;
-    /* ab0 */ s32 mUnk_ab0;
-    /* ab4 */ s32 mUnk_ab4;
-    /* ab8 */ s32 mUnk_ab8;
-    /* abc */ s32 mUnk_abc;
-    /* ac0 */ s32 mUnk_ac0;
-    /* ac4 */ s32 mUnk_ac4;
-    /* ac8 */ s32 mUnk_ac8;
-    /* acc */ s32 mUnk_acc;
-    /* ad0 */ u8 pad_ad0[0x20];
-    /* af0 */ s32 mUnk_af0;
-};
-
-void func_0201ef60(struct Unk0201e4f0_8 *a0) {
+void func_0201ef60(Unk0201e4f0 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -769,7 +719,7 @@ void func_0201ef60(struct Unk0201e4f0_8 *a0) {
         if (v4 == 0) {
             return;
         }
-        func_0201ea34((struct Unk0201e4f0 *) a0);
+        func_0201ea34(a0);
         a0->mUnk_af0 = 1;
         return;
     }

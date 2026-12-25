@@ -4,7 +4,7 @@
 #include "main/code_0200910c.h"
 #include "ov003/code_020f3408.h"
 
-struct Unkov003_020f4d64X;
+struct Unkov003_020f26f4B;
 struct Unkov003_020f4d64Z;
 struct Unkov003_020f0fa4_5;
 struct Unkov003_020f4a14;
@@ -434,5 +434,5 @@ s32 func_ov003_020f49f0(void *a0, struct Unkov003_020f49f0Z **a1, struct Unkov00
 void func_ov003_020f4a14(struct Unkov003_020f0fa4_5 *a0, struct Unkov003_020f4a14 *a1);
 void func_ov003_020f4cc0(struct Unk020108b8 *a0);
 s32 func_ov003_020f4cf0(struct Unkov003_020f4cf0 *a0);
-s32 func_ov003_020f4d64(struct Unkov003_020f4d64Z *a0, struct Unkov003_020f4d64Z *a1, struct Unkov003_020f4d64X *a2,
-                        s32 a3, s32 a4, s32 a5);
+s32 func_ov003_020f4d64(struct Unkov003_020f4d64Z *a0, struct Unkov003_020f4d64Z *a1, Unkov003_020f26f4B *a2, s32 a3,
+                        s32 a4, s32 a5);

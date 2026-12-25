@@ -39,8 +39,7 @@ struct Unkov002_020d8794 {
     /* 2268 */ struct Unkov002_020d8794B mUnk_2268[8];
 };
 
-struct Unk020a1e78_40;
-extern struct Unk020a1e78_40 data_ov002_02121764;
+extern Unk020a1e78 data_ov002_02121764;
 
 class CFieldPartyManage : public CActorManage {
 public:

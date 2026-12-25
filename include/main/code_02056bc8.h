@@ -4,7 +4,6 @@
 #include "main/code_0201c000.h"
 
 class CActorEffectPokemonSkill;
-struct Unk02056fa4;
 struct Unk01ff8050B;
 struct Unk02021700B;
 struct Unk020228ec;

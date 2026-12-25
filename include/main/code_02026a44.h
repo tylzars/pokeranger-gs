@@ -146,7 +146,7 @@ struct Unk02033348B {
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
-    /* 34 */ u8 pad_34[0x4];
+    /* 34 */ s32 mUnk_34;
     /* 38 */ u16 mUnk_38;
     /* 3a */ s16 mUnk_3a;
     /* 3c */ u16 mUnk_3c;

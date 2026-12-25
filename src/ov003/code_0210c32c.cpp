@@ -85,7 +85,7 @@ void func_ov003_0210c32c(CSkyPlayer *a0) {
     }
     func_ov003_0210dea8((struct Unkov003_0210a16c *) a0);
     func_ov003_0210c534(a0);
-    func_ov003_0210dd68((struct Unkov003_0210dd68Z *) a0);
+    func_ov003_0210dd68((CSkyPlayer *) a0);
 }
 
 struct Unkov003_0210c3ecZ {
@@ -857,40 +857,6 @@ struct Unkov003_0210d198_7 {
     /* 274 */ struct Unkov003_02113f94B_7 mUnk_274;
 };
 
-struct Unkov003_02100a38_6 {
-    /* 0000 */ u8 mUnk_00[0x18];
-    /* 0018 */ struct Unkov003_0210d198_7 mUnk_18;
-    /* 1f6c */ u8 pad_1f6c[0x2bc];
-    /* 2228 */ struct Unkov003_0212653c *mUnk_2228;
-    /* 222c */ s32 mUnk_222c;
-    /* 2230 */ u8 pad_2230[0x20];
-    /* 2250 */ s32 mUnk_2250;
-    /* 2254 */ u8 pad_2254[0x20];
-    /* 2274 */ s32 mUnk_2274;
-    /* 2278 */ s32 mUnk_2278;
-    /* 227c */ s16 mUnk_227c;
-    /* 227e */ s16 mUnk_227e;
-    /* 2280 */ s32 mUnk_2280;
-    /* 2284 */ u8 pad_2284[0x80];
-    /* 2304 */ s32 mUnk_2304;
-    /* 2308 */ s32 mUnk_2308;
-    /* 230c */ s32 mUnk_230c;
-    /* 2310 */ struct Unkov003_02102f1cB_7 mUnk_2310[4];
-    /* 2330 */ s32 mUnk_2330;
-    /* 2334 */ s32 mUnk_2334;
-    /* 2338 */ u8 pad_2338[0x78];
-    /* 23b0 */ struct Unkov003_02116990B *mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-    /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ s32 mUnk_23cc;
-    /* 23d0 */ u8 pad_23d0[0xac];
-    /* 247c */ s32 mUnk_247c;
-};
-
 struct Unkov003_0210df78_2 {
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ struct Unkov003_0210df78B *mUnk_0c;
@@ -935,7 +901,7 @@ struct Unkov003_0210caf0_2 {
 };
 
 struct Unkov003_02123148_8 {
-    /* 00 */ struct Unkov003_02100a38_6 *mUnk_00;
+    /* 00 */ CSkyContext *mUnk_00;
     /* 04 */ u8 pad_04[0xc];
     /* 10 */ struct Unkov003_0211c94c *mUnk_10;
 };
@@ -947,7 +913,7 @@ struct Unkov003_0210caf0B {
 
 void func_ov003_0210caf0(struct Unkov003_0210caf0_2 *a0) {
     struct Unkov003_0210a16c_8 *v1;
-    struct Unkov003_02100a38_6 *v2;
+    CSkyContext *v2;
 
     a0->mUnk_1e8 = a0->mUnk_1e8 | 0x80000000;
     v1 = a0->mUnk_2bc;
@@ -964,7 +930,7 @@ void func_ov003_0210caf0(struct Unkov003_0210caf0_2 *a0) {
     a0->mUnk_2a8 = 0x14;
     a0->mUnk_2a4 = 0;
     a0->mUnk_258 = 5;
-    v2 = (struct Unkov003_02100a38_6 *) data_ov003_02123148;
+    v2 = (CSkyContext *) data_ov003_02123148;
     v2->mUnk_222c = v2->mUnk_222c & -0x80000001;
 }
 

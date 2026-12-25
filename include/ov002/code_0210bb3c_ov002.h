@@ -10,8 +10,6 @@
 #include "ov002/code_0211192c.h"
 #include "ov002/code_0210ff64.h"
 
-struct Unkov002_0210c444Z;
-struct Unkov002_0210c334;
 struct Unk01ff8050B;
 struct Unk020031ac;
 struct Unk02022d24Y;
@@ -238,5 +236,5 @@ void func_ov002_0210c1e8(struct Unkov002_0210c1e8Z *a0, struct Unkov002_020ffa38
 void func_ov002_0210c204(struct Unkov002_0210c204Z *a0, s32 a1);
 void func_ov002_0210c220(struct Unkov002_0210c220Z *a0, s32 a1);
 void func_ov002_0210c23c(void *a0);
-void func_ov002_0210c334(struct Unkov002_0210c334 *a0, s32 a1, s32 a2);
-void func_ov002_0210c444(struct Unkov002_0210c444Z *a0, s32 a1, s32 a2);
+void func_ov002_0210c334(CCommuPokemonManage *a0, s32 a1, s32 a2);
+void func_ov002_0210c444(CCommuPokemonManage *a0, s32 a1, s32 a2);

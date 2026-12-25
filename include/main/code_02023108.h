@@ -2,12 +2,9 @@
 
 #include "types.h"
 
-struct Unk02023088_7;
-struct Unk02023a98;
 struct Unk020b6468_11;
 class UnkStruct_02023088;
 class UnkStruct_020287f4;
-struct Unk020232c8_2;
 struct Unk0202ef24V;
 struct Unk020268d4;
 struct Unk0202f1a4E;
@@ -94,12 +91,10 @@ extern const struct Unk02096c58 data_02096c76[];
 extern const struct Unk02096c58 data_02096c82[];
 extern const struct Unk02096c58 data_02096cac[];
 
-void func_020232c8(struct Unk020232c8_2 *a0, s32 a1);
+void func_020232c8(UnkStruct_020287f4 *a0, s32 a1);
 s32 func_020237fc(struct Unk020b6468_11 *a0, UnkStruct_02023088 *a1);
-struct Unk020232c8_2;
-struct Unk0202359cZ;
-void func_0202359c(struct Unk0202359cZ *a0);
-s32 func_02023a98(struct Unk02023a98 *a0, struct Unk02023088_7 *a1);
+void func_0202359c(UnkStruct_020287f4 *a0);
+s32 func_02023a98(UnkStruct_020287f4 *a0, UnkStruct_02023088 *a1);
 
 struct Unk0209704c {
     /* 00 */ u16 mUnk_00;

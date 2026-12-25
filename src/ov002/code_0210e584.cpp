@@ -127,11 +127,6 @@ void CCommuContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
     ((UnkStruct_020422a4 *) a1)->func_02044308(a2);
 }
 
-struct Unkov002_021298b0_12 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-};
-
 struct Unk0204b7b4B_15 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -151,12 +146,6 @@ struct Unk0204b7b4_16 {
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ s32 mUnk_08;
     /* 0c */ struct Unk0204b7b4B_15 mUnk_0c[1];
-};
-
-struct Unkov002_0210e89cB {
-    /* 00 */ struct Unkov002_0210e89cD *mUnk_00;
-    /* 04 */ u8 pad_04[0xf8];
-    /* fc */ struct Unk0204b7b4_16 mUnk_fc;
 };
 
 struct Unkov002_0212c268 {
@@ -203,7 +192,7 @@ struct Unkov002_0210e89cY {
     /* 72 */ u16 mUnk_72;
     /* 74 */ u16 mUnk_74;
     /* 76 */ u8 pad_76[0x6];
-    /* 7c */ struct Unkov002_0210e89cB *mUnk_7c;
+    /* 7c */ UnkStruct_020422a4 *mUnk_7c;
     /* 80 */ u8 mUnk_80;
     /* 81 */ u8 pad_81[0x3];
 };
@@ -213,7 +202,7 @@ struct Unkov002_0212c268 data_ov002_0212c5ac[32];
 
 // non-matching: size, frame
 void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
-    struct Unkov002_0210e89cB *a3 = (struct Unkov002_0210e89cB *) param_3;
+    UnkStruct_020422a4 *a3 = (UnkStruct_020422a4 *) param_3;
     CFieldPlayer *v7;
     CFieldPartyManage *v6;
     s32 v5;
@@ -223,12 +212,12 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     struct Unk0204b7b4B_15 *v1;
     struct Unkov002_0210e89cY sp0;
 
-    func_ov002_020ec858((struct Unkov002_020ec858 *) ((struct Unkov002_021298b0_12 *) &data_ov002_021298b0));
+    func_ov002_020ec858((struct Unkov002_020ec858 *) ((Unkov002_021298b0 *) &data_ov002_021298b0));
     func_ov002_020eccd4((struct Unkov002_020eccd4 *) ((u8 *) &data_ov002_021298dc));
     func_v10();
     MIi_CpuClearFast(0, &sp0, 0x84);
     sp0.mUnk_7c = a3;
-    sp0.mUnk_80 = ((UnkStruct_020422a4 *) a3)->vfunc_74();
+    sp0.mUnk_80 = a3->vfunc_74();
     v1 = (struct Unk0204b7b4B_15 *) ((UnkStruct_0204b7b4 *) &a3->mUnk_fc)->func_0204b7b4(a1);
     sp0.mUnk_54 = a1;
     sp0.mUnk_56 = 1;
@@ -258,7 +247,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     sp0.mUnk_48 = v1->mUnk_02 + 0x20000000;
     func_v9((struct Unk02022d24Y *) &sp0);
     for (v5 = 0; v5 < 4; v5++) {
-        if (((UnkStruct_020422a4 *) a3)->vfunc_48(v5) != 0) {
+        if (a3->vfunc_48(v5) != 0) {
             v6 = func_v39(v5);
             v7 = func_v11(v5);
             func_ov002_020ea78c((struct Unkov002_020ea78c *) v6, (struct Unk020031ac *) ((CActor *) v7)->func_v11());

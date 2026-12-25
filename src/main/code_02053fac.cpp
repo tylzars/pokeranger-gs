@@ -1108,21 +1108,6 @@ s32 func_02054708(struct Unk02054708 *a0) {
     return a0->mUnk_85;
 }
 
-struct Unk02054710 {
-    /* 000 */ u8 pad_00[0x19];
-    /* 019 */ u8 mUnk_19;
-    /* 01a */ u8 pad_1a[0x52];
-    /* 06c */ u8 mUnk_6c;
-    /* 06d */ u8 pad_6d[0x113];
-    /* 180 */ struct Unk02054710E *mUnk_180;
-    /* 184 */ struct Unk02054710D *mUnk_184;
-    /* 188 */ u8 pad_188[0x4];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ u8 pad_194[0xc];
-    /* 1a0 */ struct Unk02054710G *mUnk_1a0;
-};
-
 struct Unk02054710G {
     /* 00 */ u8 pad_00[0x24];
     /* 24 */ s32 (*mUnk_24)(...);
@@ -1143,7 +1128,7 @@ struct Unk02054710H {
         };
     };
 };
-void func_02054710(struct Unk02054710 *a0, void *a1, void *a2) {
+void func_02054710(CPokemonSkill *a0, void *a1, void *a2) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -1151,45 +1136,44 @@ void func_02054710(struct Unk02054710 *a0, void *a1, void *a2) {
     CActorEffect *v6;
     s32 v7;
 
-    CPokemonSkill *o = (CPokemonSkill *) a0;
     struct Unk02054710H *p = (struct Unk02054710H *) a1;
 
     p->mUnk_271 = 0;
     p->mUnk_270 = 0;
-    if ((o->mUnk_6c & 1) != 0) {
+    if ((a0->mUnk_6c & 1) != 0) {
         p->b1 = 0;
         ((CActorEffect *) a1)->func_v24();
     } else {
         p->b1 = 1;
         ((CActorEffect *) a1)->func_v24();
     }
-    if ((o->mUnk_6c & 1) != 0) {
+    if ((a0->mUnk_6c & 1) != 0) {
         p->b4 = 1;
     }
-    v2 = o->mUnk_180->mUnk_0c;
+    v2 = a0->mUnk_180->mUnk_0c;
     UnkStruct_020b617c *pD = &data_020b617c;
     if (v2 != 0) {
         pD->func_0202208c(v2);
     }
     v3 = 0;
-    o->mUnk_19 |= 1;
-    o->mUnk_6c = v3;
+    a0->mUnk_19 |= 1;
+    a0->mUnk_6c = v3;
     if (a2) {
-        v3 = (s32) o->mUnk_184;
+        v3 = (s32) a0->mUnk_184;
         if (v3 != 0) {
             v4 = ((struct Unk02055da8C *) v3)->mUnk_12;
             if (v4 != 0) {
-                v5 = &o->mUnk_1a0;
+                v5 = &a0->mUnk_1a0;
                 v5->func_v9(((Unk020031ac *) a2)->mUnk_00, ((Unk020031ac *) a2)->mUnk_04);
-                v6 = &o->mUnk_1a0;
+                v6 = &a0->mUnk_1a0;
                 v6->func_v22(0, 0xa, 0);
             }
         }
     }
-    v7 = o->mUnk_190 + 1;
-    o->mUnk_190 = v7;
-    if (v7 == o->mUnk_18c) {
-        o->mUnk_190 = 0;
+    v7 = a0->mUnk_190 + 1;
+    a0->mUnk_190 = v7;
+    if (v7 == a0->mUnk_18c) {
+        a0->mUnk_190 = 0;
     }
 }
 

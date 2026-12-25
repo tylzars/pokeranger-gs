@@ -73,17 +73,16 @@ void CFieldToCaptureState::func_ov002_020e2fbc(u8 *a1) {
 CFieldAuthoringEventState::~CFieldAuthoringEventState() {}
 
 void CFieldToSignState::func_v1(CFieldContext *a1, s32 a2) {
-    CFieldContext *g = (CFieldContext *) a1;
 
     switch (mUnk_04) {
         case 0:
-            g->func_v11(-1)->func_02010968(0x4000);
+            a1->func_v11(-1)->func_02010968(0x4000);
             if (!((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])
                      ->func_ov002_020e3114_inline()) {
-                func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_14, (u8 *) &g->mUnk_1ea4, 0x6ab, 0x6001, 5, 0,
+                func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_14, (u8 *) &a1->mUnk_1ea4, 0x6ab, 0x6001, 5, 0,
                                     0, 0, 0, 0, 0);
             } else {
-                func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_14, (u8 *) &g->mUnk_1ea4, 0x6b6, 0x6001, 5, 0,
+                func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_14, (u8 *) &a1->mUnk_1ea4, 0x6b6, 0x6001, 5, 0,
                                     0, 0, 0, 0, 0);
             }
             mUnk_04 = 1;
@@ -99,14 +98,14 @@ void CFieldToSignState::func_v1(CFieldContext *a1, s32 a2) {
             mUnk_10 = (CFieldActor *) (struct Unk01ff8050B **) func_02012934(
                 (struct Unk02012934B *) &data_ov002_02126138, NULL, 1);
 
-            struct Unk020031ac *p = g->func_v11(-1)->func_v11();
+            struct Unk020031ac *p = a1->func_v11(-1)->func_v11();
 
-            mUnk_10->func_v9(p->mUnk_00, g->func_v11(-1)->func_v11()->mUnk_04);
+            mUnk_10->func_v9(p->mUnk_00, a1->func_v11(-1)->func_v11()->mUnk_04);
             mUnk_10->func_02010668(mUnk_0c, 0);
             mUnk_10->func_v5(1, 0);
             mUnk_10->func_02010968(0x4000);
             mUnk_10->func_v6();
-            g->func_v11(-1)->func_v7();
+            a1->func_v11(-1)->func_v7();
             data_020b617c.func_02021d6c(0xea);
             data_020b617c.func_0202208c(0x23);
             mUnk_08 = !((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])
@@ -141,9 +140,9 @@ void CFieldToSignState::func_v1(CFieldContext *a1, s32 a2) {
                 break;
             }
             ((CActorManage *) &data_ov002_02126138)->func_v5((struct Unk01ff8050B **) mUnk_10);
-            func_0200e978((struct Unk0200e724Z *) &g->mUnk_1ea4);
-            if (g->mUnk_1f2c < 0) {
-                g->mUnk_1f2c = 7;
+            func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
+            if (a1->mUnk_1f2c < 0) {
+                a1->mUnk_1f2c = 7;
             }
             break;
     }
@@ -246,21 +245,15 @@ void CFieldToTitleState::func_v4(CFieldContext *a1) {
     data_020bd32c.func_0205e93c();
 }
 
-struct Unkov002_020e3594 {
-    /* 0000 */ u8 pad_00[0x1f2c];
-    /* 1f2c */ s32 mUnk_1f2c;
-};
-
 void CFieldToTitleState::func_v1(CFieldContext *a1, s32 a2) {
-    struct Unkov002_020e3594 *p1 = (struct Unkov002_020e3594 *) a1;
     if (data_020b61b0.func_02022664(0) != 0) {
         return;
     }
     if (data_020b61b0.func_02022664(0) != 0) {
         return;
     }
-    if (p1->mUnk_1f2c < 0) {
-        p1->mUnk_1f2c = 0x25;
+    if (a1->mUnk_1f2c < 0) {
+        a1->mUnk_1f2c = 0x25;
     }
 }
 
@@ -268,20 +261,13 @@ void CFieldToTitleState::func_v3() {}
 
 CFieldMenuState::CFieldMenuState() {}
 
-struct Unkov002_020e35f4 {
-    /* 0000 */ u8 pad_00[0x1f48];
-    /* 1f48 */ struct Unkov002_020e35f4B *mUnk_1f48;
-    /* 1f4c */ u8 pad_1f4c[0x18];
-    /* 1f64 */ s32 mUnk_1f64;
-};
-
 struct Unkov002_020e35f4B {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ s32 mUnk_18;
 };
 
 void CFieldMenuState::func_v0(CFieldContext *param_1) {
-    struct Unkov002_020e35f4 *a1 = (struct Unkov002_020e35f4 *) param_1;
+    CFieldContext *a1 = (CFieldContext *) param_1;
     a1->mUnk_1f48->mUnk_18 = 0;
     data_020b61b0.func_02022538(0, 0x1e, 1);
     if (data_020b61b0.func_02022580(1) != 1) {
@@ -300,13 +286,8 @@ void CFieldMenuState::func_v4(CFieldContext *param_1) {
     ((UnkStruct_020bd2ac *) &data_020bd2ac)->func_0204efdc(((CFieldContext *) a1)->func_v20());
 }
 
-struct Unkov002_020e3684 {
-    /* 0000 */ u8 pad_00[0x1f2c];
-    /* 1f2c */ s32 mUnk_1f2c;
-};
-
 void CFieldMenuState::func_v1(CFieldContext *param_1, s32 a2) {
-    struct Unkov002_020e3684 *a1 = (struct Unkov002_020e3684 *) param_1;
+    CFieldContext *a1 = (CFieldContext *) param_1;
     if (data_020b61b0.func_02022664(0) != 0) {
         return;
     }
@@ -442,15 +423,9 @@ void CFieldToEventSkyState::func_v0(CFieldContext *a1) {}
 
 void CFieldToEventSkyState::func_v4(CFieldContext *a1) {}
 
-struct Unkov002_020e37a0 {
-    /* 0000 */ u8 pad_00[0x1f2c];
-    /* 1f2c */ s32 mUnk_1f2c;
-};
-
 void CFieldToEventSkyState::func_v1(CFieldContext *a1, s32 a2) {
-    struct Unkov002_020e37a0 *p1 = (struct Unkov002_020e37a0 *) a1;
-    if (p1->mUnk_1f2c < 0) {
-        p1->mUnk_1f2c = 0x18;
+    if (a1->mUnk_1f2c < 0) {
+        a1->mUnk_1f2c = 0x18;
     }
 }
 
@@ -463,12 +438,6 @@ u8 data_ov002_02121368[12] = "c%03d_start";
 void CFieldToEventSkyState::func_v3() {}
 
 void CFieldChapterJumpState::func_v0(CFieldContext *a1) {}
-
-struct Unkov002_020e37c0Z {
-    /* 0000 */ s32 pad_00[1990];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-};
 
 struct Unkov002_020e37c0Y {
     /* 00 */ s32 pad_00[2];
@@ -495,7 +464,6 @@ extern u8 data_ov002_0212134c[];
 extern u8 data_ov002_02121368[];
 
 void CFieldChapterJumpState::func_v1(CFieldContext *a1, s32 a2) {
-    struct Unkov002_020e37c0Z *p1 = (struct Unkov002_020e37c0Z *) a1;
     s32 v1;
     struct Unkov002_020e37c0Y *v2;
     u8 sp4[32];
@@ -506,13 +474,13 @@ void CFieldChapterJumpState::func_v1(CFieldContext *a1, s32 a2) {
     v1 = ((struct Unkov002_020e37c0W *) data_020bd32c.mUnk_00)->mUnk_32[data_020bd32c.mUnk_04].mUnk_00;
     v2 = (struct Unkov002_020e37c0Y *) func_0205f364(data_020bd3f4, v1);
     data_020bd32c.func_0205c310();
-    func_ov002_020d832c((struct Unkov002_020d4140_4 *) p1, v1);
+    func_ov002_020d832c(a1, v1);
     ((CBinaryFileLoadManage *) data_020aa2d4)
         ->func_02002960(1, (void *) data_ov002_0212134c, 0x2e, (void *) data_ov002_021212fc);
     OS_SPrintf((char *) sp4, (const char *) data_ov002_02121368, v2->mUnk_08);
-    func_ov002_020d8568((struct Unkov002_020d8568Z *) p1, (u8 *) sp4, 1, 0);
-    p1->mUnk_1f18 = 7;
-    p1->mUnk_1f1c = 0;
+    func_ov002_020d8568((struct Unkov002_020d8568Z *) a1, (u8 *) sp4, 1, 0);
+    a1->mUnk_1f18 = 7;
+    a1->mUnk_1f1c = 0;
 }
 
 void CFieldChapterJumpState::func_v4(CFieldContext *a1) {}
@@ -535,21 +503,15 @@ void CFieldRestartState::func_v0(CFieldContext *a1) {
 
 void CFieldRestartState::func_v4(CFieldContext *a1) {}
 
-struct Unkov002_020e3928 {
-    /* 0000 */ u8 pad_00[0x1f2c];
-    /* 1f2c */ s32 mUnk_1f2c;
-};
-
 void CFieldRestartState::func_v1(CFieldContext *a1, s32 a2) {
-    struct Unkov002_020e3928 *p1 = (struct Unkov002_020e3928 *) a1;
     if (data_020b61b0.func_02022664(0) != 0) {
         return;
     }
     if (data_020b61b0.func_02022664(1) != 0) {
         return;
     }
-    if (p1->mUnk_1f2c < 0) {
-        p1->mUnk_1f2c = 1;
+    if (a1->mUnk_1f2c < 0) {
+        a1->mUnk_1f2c = 1;
     }
 }
 
@@ -564,13 +526,6 @@ struct Unkov002_020e39b4Z {
     /* 31 */ u8 mUnk_31;
 };
 
-struct Unkov002_020e39b4Y {
-    /* 000 */ s32 pad_00[526];
-    /* 838 */ struct Unkov002_020e39b4Z *mUnk_838;
-    /* 83c */ s32 pad_83c[8];
-    /* 85c */ s16 mUnk_85c;
-};
-
 struct Unkov002_020e39b4W {
     /* 00 */ s32 pad_00[21];
     /* 54 */ s32 (*mUnk_54)(...);
@@ -582,35 +537,29 @@ struct Unkov002_020e39b4V {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unkov002_020e39b4U {
-    /* 0000 */ s32 pad_00[1413];
-    /* 1614 */ s32 mUnk_1614;
-    /* 1618 */ s32 mUnk_1618;
-};
-
 struct Unkov002_020e39b4T {
     /* 0000 */ struct Unkov002_020e39b4W *mUnk_00;
     /* 0004 */ s32 pad_04[1990];
-    /* 1f1c */ struct Unkov002_020e39b4Y *mUnk_1f1c;
+    /* 1f1c */ CFieldPokemon *mUnk_1f1c;
     /* 1f20 */ s32 pad_1f20[10];
     /* 1f48 */ struct Unkov002_020e39b4V *mUnk_1f48;
     /* 1f4c */ s32 pad_1f4c[6];
     /* 1f64 */ s32 mUnk_1f64;
     /* 1f68 */ s32 pad_1f68[135];
-    /* 2184 */ struct Unkov002_020e39b4U *mUnk_2184;
+    /* 2184 */ Unk0205a3a4Z *mUnk_2184;
 };
 
 void CFieldChargeState::func_v0(CFieldContext *param_1) {
     struct Unkov002_020e39b4T *a1 = (struct Unkov002_020e39b4T *) param_1;
-    struct Unkov002_020e39b4Y *v1;
-    struct Unkov002_020e39b4Y *v2;
+    CFieldPokemon *v1;
+    CFieldPokemon *v2;
     s32 v3;
     u32 v4;
     u32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unkov002_020e39b4U *v9;
+    Unk0205a3a4Z *v9;
 
     u8 *d;
 
@@ -618,9 +567,9 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     mUnk_0c = 0;
     a1->mUnk_1f64 = 0xcbaff;
     v1 = a1->mUnk_1f1c;
-    mUnk_64 = (CFieldPokemon *) v1;
+    mUnk_64 = v1;
     func_ov002_020f7764((struct Unkov002_020f7764Z *) v1, 0x7fca, -1);
-    v2 = (struct Unkov002_020e39b4Y *) mUnk_64;
+    v2 = (CFieldPokemon *) mUnk_64;
     v3 = v2 ? v2->mUnk_838->mUnk_31 : 1;
     mUnk_08 = v3;
     func_0201df04((UnkStruct_020b4da4 *) d, 0, a1->mUnk_1f1c->mUnk_838->mUnk_2e);
@@ -644,7 +593,7 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
         return;
     }
     v9->mUnk_1618 = 0;
-    func_0205a3a4((struct Unk0205a3a4Z *) v9, 4);
+    func_0205a3a4(v9, 4);
 }
 
 struct Unkov002_020ea54cB_4 {
@@ -747,16 +696,6 @@ struct Unkov003_0211e4dc_32 {
     /* 34 */ s32 mUnk_34;
 };
 
-struct Unkov002_020e3b44B {
-    /* 0000 */ struct Unkov002_020e3b44C *mUnk_00;
-    /* 0004 */ u8 pad_04[0x1e30];
-    /* 1e34 */ struct Unkov003_0211e4dc_32 mUnk_1e34;
-    /* 1e6c */ u8 pad_1e6c[0x38];
-    /* 1ea4 */ struct Unkov003_0211e4dc_32 mUnk_1ea4;
-    /* 1edc */ u8 pad_1edc[0x6c];
-    /* 1f48 */ struct Unkov002_02129980 *mUnk_1f48;
-};
-
 struct Unkov002_0210d3ecD_5 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -784,14 +723,14 @@ struct Unkov002_02126138B_2 {
 };
 
 void CFieldChargeState::func_v4(CFieldContext *param_1) {
-    struct Unkov002_020e3b44B *a1 = (struct Unkov002_020e3b44B *) param_1;
+    CFieldContext *a1 = (CFieldContext *) param_1;
     struct Unkov002_020ea54cB_4 *v1;
     s32 v2;
     s32 v3;
 
     if (mUnk_64 && mUnk_0c != 0) {
         s32 v3 = ((struct Unkov002_020ea54cB_4 *) mUnk_64)->mUnk_1c;
-        func_ov002_020ea54c((s32) ((CFieldContext *) a1)->func_v13(-1), (s32) mUnk_64);
+        func_ov002_020ea54c((s32) a1->func_v13(-1), (s32) mUnk_64);
         func_0205ca38((&data_020bd32c), mUnk_64->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5((struct Unk01ff8050B **) mUnk_64);

@@ -15,7 +15,6 @@ struct Unkov003_0210d198X;
 struct Unkov003_0210d198Y;
 struct Unkov003_0210d1f0Y;
 struct Unkov003_0210d338Y;
-struct Unkov003_0210d4b4Z;
 struct Unkov003_0210d938Y;
 struct Unkov003_0210d938Z;
 struct Unkov003_0210d99c;
@@ -125,7 +124,7 @@ struct Unkov003_0210daacZ {
 };
 
 struct Unkov003_0210d288B;
-s32 func_ov003_0210d4b4(struct Unkov003_0210d4b4Z *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+s32 func_ov003_0210d4b4(Unkov003_0210dbccZ *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003_0211e4dc *a2);
 s32 func_ov003_0210d938(struct Unkov003_0210d938Y *a0, struct Unkov003_0210d938Z *a1, s32 a2);
 struct Unkov003_0210d198_5 *func_ov003_0210d978(struct Unkov003_0210d198_5 *a0, struct Unkov003_0210a16c_7 *a1);

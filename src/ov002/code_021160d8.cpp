@@ -297,15 +297,6 @@ struct Unk020aa2d4_7 {
     /* 26c */ struct Unk02002190_7 mUnk_26c;
 };
 
-struct Unk020ab4a0 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-};
-
 extern u8 data_ov002_021257d0[];
 extern u8 data_ov002_02125830[];
 
@@ -327,7 +318,7 @@ void CReleaseScene::func_v9() {
     *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 1;
     *(vu16 *) 0x400000a = *(vu16 *) 0x400000a & ~3;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
-    func_0200ce64((struct Unk0200ce64 *) ((struct Unk020ab4a0 *) &data_020ab4a0));
+    func_0200ce64((struct Unk0200ce64 *) ((Unk0200ce64 *) &data_020ab4a0));
     func_0201c65c(((u8 *) &data_020b4da4), 1, 1, 1);
     func_02009db0(((s32 *) &data_020aa7a0));
     func_0205f6dc((s32) &mUnk_23ec);

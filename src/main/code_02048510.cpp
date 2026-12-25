@@ -77,63 +77,12 @@ struct Unkov002_02114a78D_9 {
     /* 01 */ u8 pad_01[0xb];
 };
 
-struct Unk020b874c_10 {
-    /* 000 */ u8 pad_00[0x1];
-    /* 001 */ u8 mUnk_01;
-    /* 002 */ u8 pad_02[0x2];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08;
-    /* 009 */ u8 pad_09[0x1];
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ u8 pad_0c[0x2];
-    /* 00e */ u16 mUnk_0e;
-    /* 010 */ u8 pad_10[0x4];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ u8 pad_1c[0x4];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x10];
-    /* 034 */ struct Unkov002_02114a78D_9 mUnk_34[3];
-    /* 058 */ u8 pad_58[0x8];
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ u16 mUnk_64;
-    /* 066 */ u8 pad_66[0x3];
-    /* 069 */ u8 mUnk_69;
-    /* 06a */ u8 pad_6a[0x2a];
-    /* 094 */ s32 mUnk_94;
-    /* 098 */ s32 mUnk_98;
-    /* 09c */ u8 pad_9c[0x10];
-    /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ u8 pad_b0[0x14];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 mUnk_cc;
-    /* 0d0 */ s32 mUnk_d0;
-    /* 0d4 */ u8 pad_d4[0x4];
-    /* 0d8 */ s32 mUnk_d8[6];
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ u8 pad_f8[0x24];
-    /* 11c */ u8 mUnk_11c[8];
-    /* 124 */ u8 mUnk_124;
-    /* 125 */ u8 pad_125[0x1];
-    /* 126 */ u16 mUnk_126;
-    /* 128 */ u16 mUnk_128;
-    /* 12a */ u16 mUnk_12a;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u16 mUnk_134;
-    /* 136 */ u8 mUnk_136;
-    /* 137 */ u8 pad_137[0x15];
-    /* 14c */ s32 mUnk_14c[54];
-};
-
 void CCommuWireless::func_v5() {
     func_v4();
     if (func_v2() == 0) {
         return;
     }
-    ((struct Unk020b874c_10 *) &data_020b874c)[0].mUnk_04 = 1;
+    ((Unk020b874c *) &data_020b874c)[0].mUnk_04 = 1;
     func_0204872c((struct Unk0204856c *) this);
 }
 

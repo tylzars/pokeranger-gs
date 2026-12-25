@@ -15,19 +15,10 @@ struct E190c {
 struct T190c {
     E190c m[8][2];
 };
-struct Unkov018_020d190cY {
-    /* 0000 */ u8 pad_00[0x14];
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ u8 pad_1c[0x14];
-    /* 0030 */ u8 mUnk_30[0x238c];
-    /* 23bc */ void *mUnk_23bc;
-};
-
 void CStylerCustomScene::func_ov018_020d190c(s32 a1, s32 a2) {
     s32 v1;
     s32 v4;
-    struct Unkov018_020d190cY *self = (struct Unkov018_020d190cY *) this;
+    CStylerCustomScene *self = this;
 
     v1 = self->mUnk_18;
     T190c t = {190, 31, 219, 31, 190, 47,  219, 47,  190, 63,  219, 63,  190, 79,  219, 79,
@@ -89,17 +80,6 @@ struct Unkov018_020d1be0B {
     struct Unkov018_020d1be0A mUnk_00[7];
 };
 
-struct Unkov018_020d1be0 {
-    /* 0000 */ u8 pad_00[0x14];
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ u8 pad_1c[0x8];
-    /* 0024 */ s32 mUnk_24;
-    /* 0028 */ s32 mUnk_28;
-    /* 002c */ u8 pad_2c[0x238c];
-    /* 23b8 */ class UnkStruct_020b617c *mUnk_23b8;
-};
-
 static inline BOOL func_ov018_020d1be0_inline(const struct Unkov018_020d1be0A *a0, s32 x, s32 y) {
     if (x >= a0->mUnk_00 && x < a0->mUnk_00 + a0->mUnk_08 && y >= a0->mUnk_04 && y < a0->mUnk_04 + a0->mUnk_0c) {
         return TRUE;
@@ -108,7 +88,7 @@ static inline BOOL func_ov018_020d1be0_inline(const struct Unkov018_020d1be0A *a
 }
 
 // non-matching: regs, sched
-s32 func_ov018_020d1be0(struct Unkov018_020d1be0 *a0) {
+s32 func_ov018_020d1be0(CStylerCustomScene *a0) {
     UnkStruct_020aa0f4 *k = &data_020aa0f4;
     struct Unk02001d9c *t = (struct Unk02001d9c *) func_02001d9c((s32) &data_020aa19c);
 
@@ -181,6 +161,6 @@ s32 func_ov018_020d1be0(struct Unkov018_020d1be0 *a0) {
         return 0;
     }
     a0->mUnk_23b8->func_0202208c(0xf2);
-    ((CStylerCustomScene *) a0)->func_ov018_020d190c(v1, v2);
+    a0->func_ov018_020d190c(v1, v2);
     return 1;
 }

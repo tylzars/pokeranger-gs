@@ -13,6 +13,7 @@
 #include "main/code_0203271c.h"
 #include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
+#include "main/code_02013b3c.h"
 
 struct Unk0203b5f8 {
     /* 000 */ u8 pad_000[0x1c];
@@ -579,14 +580,9 @@ struct Unk020291bc {
     /* 3cc */ s32 mUnk_3cc;
 };
 
-struct Unk020291bcB_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 s32 CEnvEffectEmitPrim::func_v2(s32 a1, struct Unk020291bcB *a2) {
     struct Unk020291bc *a0 = (struct Unk020291bc *) this;
-    struct Unk020291bcB_2 *p2 = (struct Unk020291bcB_2 *) a2;
+    Unk020291bcB *p2 = (Unk020291bcB *) a2;
     struct R6Pair {
         s32 x;
         s32 y;
@@ -596,7 +592,7 @@ s32 CEnvEffectEmitPrim::func_v2(s32 a1, struct Unk020291bcB *a2) {
     a0->mUnk_100.mUnk_7a = rp.y >> 0xc;
     a0->mUnk_100.mUnk_78 = a0->mUnk_100.mUnk_78 - 0x80;
     a0->mUnk_100.mUnk_7a = a0->mUnk_100.mUnk_7a - 0x60;
-    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v2(a1, (struct Unk020291bcB *) p2);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v2(a1, p2);
 }
 
 void CEnvEffectEmitPrim::func_v19() {

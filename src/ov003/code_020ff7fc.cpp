@@ -97,72 +97,6 @@ struct Unkov003_021178d4_22 {
     /* 1d8 */ s32 mUnk_1d8;
 };
 
-struct Unkov003_020d2a30_21 {
-    /* 000 */ struct Unkov003_020fcd54 *mUnk_00;
-    /* 004 */ u32 mUnk_04;
-    /* 008 */ struct Unkov003_020d5c54 *mUnk_08;
-    /* 00c */ u8 pad_0c[0x4];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u8 pad_18[0x4];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x4];
-    /* 028 */ u16 mUnk_28;
-    /* 02a */ u8 mUnk_2a;
-    /* 02b */ u8 mUnk_2b;
-    /* 02c */ u8 mUnk_2c;
-    /* 02d */ u8 mUnk_2d;
-    /* 02e */ u8 mUnk_2e;
-    /* 02f */ u8 mUnk_2f;
-    /* 030 */ u8 mUnk_30;
-    /* 031 */ u8 mUnk_31;
-    /* 032 */ u8 mUnk_32;
-    /* 033 */ u8 mUnk_33;
-    /* 034 */ u8 mUnk_34;
-    /* 035 */ u8 mUnk_35;
-    /* 036 */ u8 mUnk_36;
-    /* 037 */ u8 mUnk_37;
-    /* 038 */ u8 mUnk_38;
-    /* 039 */ u8 mUnk_39;
-    /* 03a */ u8 mUnk_3a;
-    /* 03b */ u8 mUnk_3b;
-    /* 03c */ u16 mUnk_3c;
-    /* 03e */ u8 pad_3e[0x6];
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 mUnk_48;
-    /* 04c */ u8 mUnk_4c;
-    /* 04d */ u8 mUnk_4d;
-    /* 04e */ u8 mUnk_4e;
-    /* 04f */ u8 mUnk_4f;
-    /* 050 */ struct Unkov003_020e0ebcB **mUnk_50;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ u16 mUnk_5c;
-    /* 05e */ u8 pad_5e[0x2];
-    /* 060 */ struct Unkov003_020d52bc_23 mUnk_60;
-    /* 088 */ u8 mUnk_88;
-    /* 089 */ u8 mUnk_89;
-    /* 08a */ u8 pad_8a[0x22];
-    /* 0ac */ u8 mUnk_ac;
-    /* 0ad */ u8 pad_ad[0x3];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ u16 mUnk_b4;
-    /* 0b6 */ u16 mUnk_b6[4];
-    /* 0be */ u16 mUnk_be;
-    /* 0c0 */ u16 mUnk_c0;
-    /* 0c2 */ u8 mUnk_c2;
-    /* 0c3 */ u8 mUnk_c3;
-    /* 0c4 */ u8 mUnk_c4;
-    /* 0c5 */ u8 mUnk_c5;
-    /* 0c6 */ u8 pad_c6[0x2c2];
-    /* 388 */ struct Unkov003_021178d4_22 mUnk_388;
-    /* 564 */ u8 mUnk_564[0x14];
-    /* 578 */ s32 mUnk_578;
-    /* 57c */ u8 pad_57c[0x1c];
-    /* 598 */ s32 mUnk_598;
-};
-
 struct Unkov003_0211e230_31 {
     /* 00 */ struct Unkov003_020de054 *mUnk_00[4];
     /* 10 */ s32 mUnk_10;
@@ -312,7 +246,7 @@ struct Unkov003_0211e22c_16 {
 };
 
 struct Unkov003_0211e224_26 {
-    /* 00 */ struct Unkov003_020d2a30_21 *mUnk_00;
+    /* 00 */ CCommuCaptureContext *mUnk_00;
     /* 04 */ struct Unkov003_0211e228_5 *mUnk_04;
     /* 08 */ struct Unkov003_0211e22c_16 *mUnk_08;
     /* 0c */ struct Unkov003_0211e230_31 *mUnk_0c;
@@ -390,7 +324,7 @@ void CCommuCaptureContext::func_v10() {
                             (struct Unkov003_020dcb58A *) new CCommuCapturePlayer);
     }
     mUnk_4f = 1;
-    ((struct Unkov003_0211e224_26 *) &data_ov003_0211e224)->mUnk_00 = ((struct Unkov003_020d2a30_21 *) this);
+    ((struct Unkov003_0211e224_26 *) &data_ov003_0211e224)->mUnk_00 = (this);
 }
 
 void CCommuCaptureContext::func_ov003_020ff8a8(s32 a1) {
@@ -476,13 +410,6 @@ struct Unkov003_020d2284_5 {
     /* 22c */ s32 mUnk_22c;
 };
 
-struct Unk020b8780_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x8];
-};
-
 struct Unkov003_020ffa44_6 {
     /* 000 */ struct Unkov003_020ff4b8B_2 *mUnk_00;
     /* 004 */ u8 pad_04[0xfb];
@@ -531,7 +458,7 @@ s32 CCommuCaptureContext::func_ov003_020ff918() {
              ->vfunc_74();
     v3 = 0;
     v4 = 0;
-    v5 = (((struct Unk020b8780_3 *) &data_020b8780)[v2].mUnk_02 >> 8) & 0xff;
+    v5 = (((Unk020b8780 *) &data_020b8780)[v2].mUnk_02 >> 8) & 0xff;
     for (; v4 < 4; v4++) {
         s32 self = v2;
         if (v4 != self) {
@@ -882,17 +809,11 @@ s32 CCommuCapturePlayer::func_v8() {
     return 0;
 }
 
-struct Unk020b8a94_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x222];
-};
-
 void CCommuCapturePlayer::func_v5(s32 a1) {
     struct Unk020b99f8_6 *v1;
 
     v1 = (struct Unk020b99f8_6 *) data_020b99f8;
-    ((struct Unk020b8a94_2 *) &data_020b8a94)[((UnkStruct_020422a4 *) v1)->vfunc_74()].mUnk_01 = a1;
+    ((Unk020b8a94 *) &data_020b8a94)[((UnkStruct_020422a4 *) v1)->vfunc_74()].mUnk_01 = a1;
 }
 
 void CCommuCapturePlayer::func_v3(s32 a1) {

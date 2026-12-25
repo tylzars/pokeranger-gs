@@ -1155,25 +1155,6 @@ struct Unk020c15a8_5 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
-struct Unk020b6468_9 {
-    /* 000 */ struct Unk02025d04 *mUnk_00[32];
-    /* 080 */ s32 mUnk_80[26];
-    /* 0e8 */ u8 mUnk_e8[0x700];
-    /* 7e8 */ struct Unk02025d04C **mUnk_7e8;
-    /* 7ec */ u8 mUnk_7ec;
-    /* 7ed */ u8 mUnk_7ed;
-    /* 7ee */ u8 mUnk_7ee;
-    /* 7ef */ u8 mUnk_7ef;
-    /* 7f0 */ struct Unkov003_020f2674 *mUnk_7f0;
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ u8 pad_7f8[0x7c];
-    /* 874 */ struct Unk0202815cB *mUnk_874;
-    /* 878 */ s32 mUnk_878;
-    /* 87c */ s32 mUnk_87c;
-    /* 880 */ s32 mUnk_880;
-    /* 884 */ s32 mUnk_884;
-};
-
 struct Unkov003_02123148_6 {
     /* 00 */ struct Unkov003_02100a38 *mUnk_00;
     /* 04 */ u8 pad_04[0xc];
@@ -1211,7 +1192,7 @@ void CSkyContext::func_v5() {
     func_02057ad0();
     func_02056808((s32) ((struct Unk020b7c7c_8 *) &data_020bd2c4));
     func_ov003_02105708((s32) &mUnk_1fd0);
-    ((UnkStruct_020287f4 *) (((struct Unk020b6468_9 *) &data_020b6468)))->func_02023108();
+    ((UnkStruct_020287f4 *) (((UnkStruct_020287f4 *) &data_020b6468)))->func_02023108();
     func_ov003_0211621c((struct Unkov003_0211618c *) mUnk_2228);
     v6 = mUnk_23b0;
     if (v6) {
@@ -1262,7 +1243,7 @@ void CSkyContext::func_v1(s32 a1) {
         }
         func_ov003_0210bc98((s32) &mUnk_d24, a1);
     }
-    func_020232c8((struct Unk020232c8_2 *) &data_020b6468, a1);
+    func_020232c8((UnkStruct_020287f4 *) &data_020b6468, a1);
     ((CSkyUpper *) &mUnk_df4)->func_v5();
     if (mUnk_222c & 0x1000) {
         func_ov003_02113f94((struct Unkov003_02113f94 *) &mUnk_e60, a1);
@@ -1291,7 +1272,7 @@ void CSkyContext::func_v2() {
     if ((mUnk_222c & 0x200) && (mUnk_e48 & 4)) {
         func_02059f14((struct Unk020b617c_3 *) data_020bd31c);
     }
-    func_0202359c((struct Unk0202359cZ *) &data_020b6468);
+    func_0202359c((UnkStruct_020287f4 *) &data_020b6468);
     ((CTutorialManage *) &data_020c15a8)->func_v3();
     func_v7();
 }

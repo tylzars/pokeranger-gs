@@ -295,20 +295,6 @@ struct Unk0203f0f0_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk020b6d20_2 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ struct Unk0203f0f0_2 mUnk_0c[383];
-    /* c04 */ u8 pad_c04[0x4];
-    /* c08 */ u32 mUnk_c08;
-    /* c0c */ s32 mUnk_c0c;
-    /* c10 */ u8 pad_c10[0x4];
-    /* c14 */ u16 mUnk_c14;
-    /* c16 */ u8 pad_c16[0xe];
-    /* c24 */ s32 mUnk_c24;
-};
-
 struct Unk02020b80_2 {
     /* 0000 */ u8 pad_00[0x3470];
     /* 3470 */ s32 mUnk_3470;
@@ -329,7 +315,7 @@ void func_02020b80(struct Unk02020b80_2 *a0) {
     if (a0->mUnk_3470 == 0) {
         return;
     }
-    func_0203ed2c((struct Unk0200cef8 *) ((struct Unk020b6d20_2 *) &data_020b6d20));
+    func_0203ed2c((struct Unk0200cef8 *) ((CFieldCaptureLine *) &data_020b6d20));
 }
 
 s32 UnkStruct_0201fd68::func_02020bbc() {

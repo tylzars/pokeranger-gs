@@ -15,6 +15,7 @@
 #include "registers.h"
 #include "g3_inlines.h"
 #include "main/code_0200ce30.h"
+#include "main/code_02026a44.h"
 
 inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
 
@@ -107,17 +108,17 @@ void CEnvEffectVolcano::func_v29() {
         if (i % 8 == phase) {
             if (v->mUnk_0c < -8) {
                 v->mUnk_14 = y + ((MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff) % 0x10 + 0xc8) << 0xc;
-                ::func_02035dcc((struct Unk020357b0 *) a0, (struct Unk02035dcc_2 *) &a0->mUnk_3d4->mUnk_00[i], 0);
+                ::func_02035dcc((CEnvEffectVolcano *) a0, (struct Unk02035dcc_2 *) &a0->mUnk_3d4->mUnk_00[i], 0);
             } else if (v->mUnk_0c > 0xc8) {
                 v->mUnk_14 = y + (-8 - (MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff) % 0x10) << 0xc;
-                ::func_02035dcc((struct Unk020357b0 *) a0, (struct Unk02035dcc_2 *) &a0->mUnk_3d4->mUnk_00[i], 0);
+                ::func_02035dcc((CEnvEffectVolcano *) a0, (struct Unk02035dcc_2 *) &a0->mUnk_3d4->mUnk_00[i], 0);
             }
             if (v->mUnk_08 < -8) {
                 v->mUnk_10 = x + ((MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff) % 0x10 + 0x108) << 0xc;
-                ::func_02035dcc((struct Unk020357b0 *) a0, (struct Unk02035dcc_2 *) &a0->mUnk_3d4->mUnk_00[i], 0);
+                ::func_02035dcc((CEnvEffectVolcano *) a0, (struct Unk02035dcc_2 *) &a0->mUnk_3d4->mUnk_00[i], 0);
             } else if (v->mUnk_08 > 0x108) {
                 v->mUnk_10 = x + (-8 - (MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff) % 0x10) << 0xc;
-                ::func_02035dcc((struct Unk020357b0 *) a0, (struct Unk02035dcc_2 *) &a0->mUnk_3d4->mUnk_00[i], 0);
+                ::func_02035dcc((CEnvEffectVolcano *) a0, (struct Unk02035dcc_2 *) &a0->mUnk_3d4->mUnk_00[i], 0);
             }
             if (v->mUnk_04 != 0) {
                 v->mUnk_04--;
@@ -356,7 +357,7 @@ void CEnvEffectVolcano::func_v27(s32 a1) {
                 v13 = -MUL_FIXED12_ROUNDED_S64((v9 + 1) << 0xc, 0x800);
             }
             v1->mUnk_18 = v13;
-            ::func_02035dcc((struct Unk020357b0 *) this, (struct Unk02035dcc_2 *) (mUnk_3d4 + v2 * 0x3c), a1);
+            ::func_02035dcc(this, (struct Unk02035dcc_2 *) (mUnk_3d4 + v2 * 0x3c), a1);
             v1++;
         }
     }
@@ -373,27 +374,6 @@ void CEnvEffectVolcano::func_v27(s32 a1) {
     mUnk_170 = 1;
 }
 
-struct Unk020357b0 {
-    /* 000 */ struct Unk02035dccB *mUnk_00;
-    /* 004 */ u8 pad_04[0x9a];
-    /* 09e */ u16 mUnk_9e;
-    /* 0a0 */ u8 pad_a0[0x54];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ u8 pad_f8[0x6c];
-    /* 164 */ struct Unk02030ad0B_8 mUnk_164;
-    /* 170 */ u8 pad_170[0x4];
-    /* 174 */ s32 mUnk_174;
-    /* 178 */ u8 pad_178[0xc];
-    /* 184 */ s32 mUnk_184;
-    /* 188 */ u8 pad_188[0x8];
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ u8 pad_198[0x230];
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ u8 pad_3cc[0x8];
-    /* 3d4 */ struct Unk020357b0B *mUnk_3d4;
-};
-
 struct Unk02035dccB {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 (*mUnk_10)(...);
@@ -401,7 +381,7 @@ struct Unk02035dccB {
 
 extern const u8 data_0209c130[];
 
-void func_02035dcc(struct Unk020357b0 *a0, struct Unk02035dcc_2 *a1, s32 a2) {
+void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2) {
     u32 v1;
     u32 v2;
 
@@ -539,34 +519,16 @@ struct Unk02033dd8_2 {
     /* 18c */ struct Unk02030620_3 mUnk_18c[1];
 };
 
-struct Unk02033dd8B_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
-
 extern const u8 data_0209c13c[];
 
 void CEnvEffectRuinThunderFilter::func_v7(struct Unk02033348B *a1) {
     struct Unk02033dd8_2 *a0 = (struct Unk02033dd8_2 *) this;
-    struct Unk02033dd8B_2 *b1 = (struct Unk02033dd8B_2 *) a1;
+    Unk02033348B *b1 = (Unk02033348B *) a1;
     a0->mUnk_7c = b1->mUnk_28;
     func_02030dc8((struct Unk0209bdb8 *) data_0209c13c, (struct Unk02030ad0B *) &a0->mUnk_130);
     a0->mUnk_a8.mUnk_18 = 1;
     a0->mUnk_a8.mUnk_20 = 0x7fff;
-    CEnvEffectFilterBase::func_v28((struct Unk02033348B *) b1);
+    CEnvEffectFilterBase::func_v28(b1);
     if (b1->mUnk_24 == 5) {
         a0->mUnk_e8 = 3;
     } else {
@@ -674,7 +636,7 @@ CEnvEffectVolcanoFilter::CEnvEffectVolcanoFilter() {}
 
 void CEnvEffectVolcanoFilter::func_v7(struct Unk02033348B *a1) {
     struct Unk02033dd8_2 *a0 = (struct Unk02033dd8_2 *) this;
-    struct Unk02033dd8B_2 *b1 = (struct Unk02033dd8B_2 *) a1;
+    Unk02033348B *b1 = (Unk02033348B *) a1;
     s32 v1;
 
     a0->mUnk_e8 = b1->mUnk_24;
@@ -684,7 +646,7 @@ void CEnvEffectVolcanoFilter::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_a8.mUnk_20 = b1->mUnk_34;
     v1 = b1->mUnk_20;
     a0->mUnk_9c = a0->mUnk_a8.mUnk_18 = v1;
-    CEnvEffectFilterBase::func_v28((struct Unk02033348B *) b1);
+    CEnvEffectFilterBase::func_v28(b1);
     a0->mUnk_a8.mUnk_08 = 3;
     a0->mUnk_a8.mUnk_0c = 0;
     func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);

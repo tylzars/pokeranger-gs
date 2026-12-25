@@ -50,17 +50,6 @@ void func_ov004_0228327c(void) {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
 
-struct Unkov004_02296dfc_3 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ struct Unkov004_022970dc *mUnk_14;
-    /* 18 */ struct Unkov004_02296dfc_3 *mUnk_18;
-    /* 1c */ struct Unkov004_02296bfc *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
 struct Unkov004_022832fcZ {
     /* 00 */ s32 mUnk_00[1];
     /* 04 */ s32 mUnk_04;
@@ -89,7 +78,7 @@ s64 _ll_udiv(...);
 
 // non-matching: frame, regs, order
 void func_ov004_022832fc(void) {
-    struct Unkov004_02296dfc_3 *v1;
+    Unkov004_02296dfc *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -104,12 +93,12 @@ void func_ov004_022832fc(void) {
     u8 sp2e[42];
     u8 sp1a[20];
 
-    v1 = (struct Unkov004_02296dfc_3 *) func_ov004_02296bfc(0, 0);
+    v1 = (Unkov004_02296dfc *) func_ov004_02296bfc(0, 0);
     OS_GetMacAddress(&sp14);
     func_02076f0c(sp1a, 0x14, data_ov004_022b1ff8, sp14.mUnk_00, sp14.mUnk_01, sp14.mUnk_02, sp14.mUnk_03,
                   *(u8 *) ((u8 *) &sp14 + 4), *(u8 *) ((u8 *) &sp14 + 5));
     func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
-    func_ov004_0229701c((struct Unkov004_02296dfc *) v1, 8, 0x40, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
+    func_ov004_0229701c(v1, 8, 0x40, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
     DWCi_BM_GetWiFiInfo((DWCWiFiInfo *) &sp68);
     v2 = sp68.mUnk_04;
     v3 = sp68.mUnk_00;
@@ -132,7 +121,7 @@ void func_ov004_022832fc(void) {
         func_02076f0c(sp1a, 0x14, data_ov004_022b202c, 0);
         func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     }
-    func_ov004_0229701c((struct Unkov004_02296dfc *) v1, 8, 0x78, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
+    func_ov004_0229701c(v1, 8, 0x78, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
     func_ov004_02297188((struct Unkov004_02296dfc_4 *) v1);
 }
 

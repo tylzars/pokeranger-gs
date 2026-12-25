@@ -307,17 +307,12 @@ void CDemoActor::func_ov028_020d548c(s32 a1) {
 struct Unk0200fe58C_7 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ struct Unk0201071cF_5 **mUnk_08;
+    /* 08 */ Unk0201071cF **mUnk_08;
     /* 0c */ s32 *mUnk_0c;
 };
 
-struct Unk0201071cF_5 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-};
-
 // non-matching: regs
-static inline struct Unk0201071cF_5 *func_ov028_020d54d8_inline2(struct Unk0200fe58C_7 *a0, s32 a1) {
+static inline Unk0201071cF *func_ov028_020d54d8_inline2(struct Unk0200fe58C_7 *a0, s32 a1) {
     return a0->mUnk_08[a1];
 }
 
@@ -329,7 +324,7 @@ void CDemoActor::func_v3() {
     s32 v1;
     struct Unk0200fe58C_7 *v2;
     s32 v3;
-    struct Unk0201071cF_5 *v5;
+    Unk0201071cF *v5;
     s32 v6;
     Unk020031ac *v7;
     s32 v8;
@@ -365,7 +360,7 @@ void CDemoActor::func_v3() {
         func_02011598((Unk02011598Y *) &mUnk_148, (s32) v8, (s32) v9, (s32) (func_v21()), (s32) v5, (s32) v6,
                       (s32) mUnk_144);
         v10 = mUnk_148.mUnk_18;
-        func_ov028_020d5664(&mUnk_200, v8, v9, v10, (struct Unk0201071cF *) v5, func_v21());
+        func_ov028_020d5664(&mUnk_200, v8, v9, v10, v5, func_v21());
         v11 = mUnk_13c;
         v12 = mUnk_20.mUnk_48;
         if (v11 < 0x1f) {

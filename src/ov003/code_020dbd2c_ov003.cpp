@@ -26,20 +26,6 @@
 #include "ov003/code_020f37b8.h"
 #include "main/code_02010000.h"
 
-struct Unkov003_020dbd2cZ {
-    /* 000 */ s32 pad_00[88];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ u8 pad_164[0x82];
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 pad_1e7[0x31];
-    /* 218 */ s32 mUnk_218;
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 pad_224[19];
-    /* 270 */ u8 mUnk_270;
-    /* 271 */ u8 pad_271[0x3];
-};
-
 struct Unkov003_020dbd2cY {
     /* 00 */ s32 pad_00[5];
     /* 14 */ s32 (*mUnk_14)(...);
@@ -96,7 +82,7 @@ struct Unk020dbd2cItem {
     /* 010 */ u8 pad_10[0x17c];
     /* 18c */ s32 mUnk_18c;
     /* 190 */ u8 pad_190[8];
-    /* 198 */ struct Unkov003_020dbd2cZ *mUnk_198;
+    /* 198 */ Unk02056c28 *mUnk_198;
     /* 19c */ u8 pad_19c[0x270];
 };
 
@@ -124,13 +110,13 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
             s32 j;
             s32 n = self->mUnk_3d0[i].mUnk_18c;
             for (j = 0; j < n; j++) {
-                struct Unkov003_020dbd2cZ *v9 = j < self->mUnk_3d0[i].mUnk_18c ? &self->mUnk_3d0[i].mUnk_198[j] : 0;
+                Unk02056c28 *v9 = j < self->mUnk_3d0[i].mUnk_18c ? &self->mUnk_3d0[i].mUnk_198[j] : 0;
                 s32 v8 = 0;
                 s32 v10 = v9->mUnk_1e6;
                 if (v10 != 0 && v10 != 4) {
                     v8 = 1;
                 }
-                if (v8 != 0 && func_02056c28((struct Unk02056c28 *) v9, 0) != 0 && v9->mUnk_270 == 0) {
+                if (v8 != 0 && func_02056c28(v9, 0) != 0 && v9->mUnk_270 == 0) {
                     struct Unkov003_020dbd2cS sp18;
                     s32 y = v9->mUnk_21c;
                     sp18.mUnk_00 = v9->mUnk_218;
@@ -196,12 +182,7 @@ struct Unkov003_020dbfccW {
     /* 19c */ s32 pad_19c[156];
 };
 
-struct Unkov003_020dbfccV {
-    /* 000 */ s32 pad_00[244];
-    /* 3d0 */ struct Unkov003_020dbfccW mUnk_3d0[4];
-};
-
-void func_ov003_020dbfcc(struct Unkov003_020dbfccV *a0) {
+void func_ov003_020dbfcc(CCapturePichuSupport *a0) {
     for (s32 i = 0; i < 4; i++) {
         a0->mUnk_3d0[i].mUnk_74 = -0x100000;
         a0->mUnk_3d0[i].mUnk_78 = 0xf0000;
@@ -891,7 +872,7 @@ void CCapturePichuSupport::func_v7() {
         ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_020220ac(0x1ad, 0);
         v1 = mUnk_1e4;
         if (v1 == 2 || v1 == 3) {
-            func_ov003_020dbfcc((struct Unkov003_020dbfccV *) this);
+            func_ov003_020dbfcc(this);
         }
     }
     ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_02021c60(0x7f, 1);
@@ -922,24 +903,6 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
     mUnk_128 = 1;
     mUnk_130 = 0x1028;
 }
-
-struct Unkov003_020dc3b0 {
-    /* 000 */ struct Unkov003_020dc3b0B *mUnk_00;
-    /* 004 */ u8 pad_04[0x20];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x88];
-    /* 0b0 */ u8 mUnk_b0[0x40];
-    /* 0f0 */ struct Unk02013d90_2 mUnk_f0;
-    /* 110 */ u8 pad_110[0x50];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ s32 mUnk_164;
-    /* 168 */ u8 pad_168[0x70];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-};
 
 void CCapturePichuSupportBigIcon::func_v3() {
     if ((mUnk_1d8 & 1) == 0) {
@@ -1057,7 +1020,7 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
 }
 
 void CCapturePichuSupportBigIcon::func_ov003_020dc808(s32 a1) {
-    CCapturePichuSupportBigIcon *icon = (CCapturePichuSupportBigIcon *) this;
+    CCapturePichuSupportBigIcon *icon = this;
     Unk020031ac sp0;
 
     icon->func_v9(0xc0000, 0xf0000);
@@ -1085,14 +1048,13 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc8ac() {
     func_v12(&sp0, 0x8000);
 }
 
-void func_ov003_020dc90c(struct Unkov003_020dc3b0 *a0) {
-    CCapturePichuSupportBigIcon *icon = (CCapturePichuSupportBigIcon *) a0;
+void func_ov003_020dc90c(CCapturePichuSupportBigIcon *a0) {
     s32 v1;
 
-    v1 = icon->mUnk_1dc;
+    v1 = a0->mUnk_1dc;
     if (!(v1 == 0 || v1 == 8 || v1 == 9)) {
-        ((CCapturePichuSupportBigIcon *) icon)->func_ov003_020dc8ac();
-        icon->mUnk_1dc = 9;
+        ((CCapturePichuSupportBigIcon *) a0)->func_ov003_020dc8ac();
+        a0->mUnk_1dc = 9;
     }
 }
 

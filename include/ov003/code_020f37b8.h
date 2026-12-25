@@ -4,6 +4,8 @@
 #include "main/code_02012314.h"
 
 class IDrawableListener;
+struct Unk020b7988;
+
 struct Unkov003_020f4354X;
 struct Unkov003_020f4300_2;
 struct Unkov003_020f4288X;
@@ -12,7 +14,6 @@ struct Unkov003_0211e22c_17;
 struct Unkov003_020f3968W;
 struct Unkov003_020f3968Z;
 struct Unkov003_020f37b8V;
-struct Unkov003_020f37b8Z;
 
 typedef s32 (*FN)(...);
 
@@ -113,7 +114,7 @@ struct Unkov003_020f7904Z {
     /* 70 */ s32 (*mUnk_70)(...);
 };
 
-struct Unkov003_020f37b8V *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, struct Unkov003_020f37b8Z *a3, FN **a4);
+struct Unkov003_020f37b8V *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, Unk020b7988 *a3, FN **a4);
 struct Unkov003_020f3968W *func_ov003_020f3968(s32 a0, s32 a1, s32 a2, struct Unkov003_020f3968Z *a3, FN **a4, s32 a5);
 s32 func_ov003_020f3ac0(s32 a0);
 s32 func_ov003_020f3b38(void *a0);

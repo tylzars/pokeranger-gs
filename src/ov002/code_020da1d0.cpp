@@ -410,16 +410,6 @@ struct Unkov002_020da430V {
     /* 1f44 */ struct Unkov002_020da430W *mUnk_1f44;
 };
 
-struct Unkov002_020da430U {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u32 mUnk_0c;
-};
-
-struct Unkov002_020da430T {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u32 mUnk_0c;
-};
-
 void CFieldContext::func_ov002_020da430() {
     struct Unkov002_020da430V *a0 = (struct Unkov002_020da430V *) this;
     s32 v1;
@@ -473,36 +463,19 @@ void CFieldContext::func_ov002_020da430() {
         }
     }
     for (v11 = 0; v11 < data_ov002_0212981c.mUnk_0c; v11++) {
-        v12 = func_02012dd0((struct Unk02012dd0Z *) ((struct Unkov002_020da430U *) &data_ov002_0212981c), v11);
+        v12 = func_02012dd0((struct Unk02012dd0Z *) ((CFieldPartyManage *) &data_ov002_0212981c), v11);
         if (v12 != 0) {
             func_02011558((struct Unk020114d4 *) (v12 + 0x148));
         }
     }
     v13 = 0;
     for (; v13 < data_ov002_02129858.mUnk_0c; v13++) {
-        v14 = func_02012dd0((struct Unk02012dd0Z *) ((struct Unkov002_020da430T *) &data_ov002_02129858), v13);
+        v14 = func_02012dd0((struct Unk02012dd0Z *) ((CFieldPartyNpcManage *) &data_ov002_02129858), v13);
         if (v14 != 0) {
             func_02011558((struct Unk020114d4 *) (v14 + 0x148));
         }
     }
 }
-
-struct Unkov002_020da5d4 {
-    /* 0000 */ struct Unkov002_020e16a4C *mUnk_00;
-    /* 0004 */ u8 pad_04[0xac];
-    /* 00b0 */ struct Unk0200d1d4_27 mUnk_b0;
-    /* 0128 */ u8 pad_128[0x1e08];
-    /* 1f30 */ s32 mUnk_1f30;
-    /* 1f34 */ u8 pad_1f34[0x4];
-    /* 1f38 */ struct Unk020c15a8 *mUnk_1f38;
-    /* 1f3c */ u8 pad_1f3c[0x8];
-    /* 1f44 */ s32 mUnk_1f44;
-    /* 1f48 */ struct Unkov002_020e16a4D *mUnk_1f48;
-    /* 1f4c */ u8 pad_1f4c[0x18];
-    /* 1f64 */ s32 mUnk_1f64;
-    /* 1f68 */ u8 pad_1f68[0x244];
-    /* 21ac */ s32 mUnk_21ac;
-};
 
 struct Unkov002_020da5d4E {
     u8 mUnk_00[0x214];
@@ -516,13 +489,13 @@ struct Unkov002_020da5d4S {
     /* 5d64 */ struct Unkov002_020da5d4E mUnk_5d64[0x16];
 };
 
-void func_ov002_020da5d4(struct Unkov002_020da5d4 *a0) {
+void func_ov002_020da5d4(CFieldContext *a0) {
     s32 v3;
     s32 v2;
     s32 v1;
     s32 v4;
 
-    v1 = (s32) ((CFieldContext *) a0)->mUnk_1f38;
+    v1 = (s32) a0->mUnk_1f38;
     v3 = ((CFieldActorManage *) v1)->mUnk_0c;
     if (v3 > 0x16) {
         v3 = 0x16;
@@ -537,26 +510,19 @@ void func_ov002_020da5d4(struct Unkov002_020da5d4 *a0) {
         }
     }
     ((struct Unkov002_020da5d4S *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_5d60 =
-        ((CFieldContext *) a0)->mUnk_1f30;
+        a0->mUnk_1f30;
     ((struct Unkov002_020da5d4S *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_5d5d = 1;
 }
 
-struct Unkov002_020da68c {
-    /* 0000 */ u8 pad_00[0x1f30];
-    /* 1f30 */ s32 mUnk_1f30;
-    /* 1f34 */ u8 pad_1f34[0x4];
-    /* 1f38 */ struct Unk020c15a8 *mUnk_1f38;
-};
-
-void func_ov002_020da68c(struct Unkov002_020da68c *a0) {
+void func_ov002_020da68c(CFieldContext *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    s32 v1 = (s32) ((CFieldContext *) a0)->mUnk_1f38;
+    s32 v1 = (s32) a0->mUnk_1f38;
     if (((struct Unkov002_020da5d4S *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_5d5d != 0) {
-        v2 = ((CFieldContext *) a0)->mUnk_1f30;
+        v2 = a0->mUnk_1f30;
         ((struct Unkov002_020da5d4S *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_5d60 = v2;
         if (v2 != 0) {
             v3 = ((CFieldActorManage *) v1)->mUnk_0c;
@@ -664,17 +630,10 @@ s32 CFieldColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-struct Unkov002_020dad00 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-};
-
 typedef s32 (*FN)(...);
 
 void CFieldColorFilter::func_v3(IDrawableListener *param_1) {
-    struct Unkov002_020dad00 *a0 = (struct Unkov002_020dad00 *) this;
+    CFieldColorFilter *a0 = this;
     *(volatile s32 *) 0x40004a8 = 0;
     *(volatile s32 *) 0x40004a4 = (a0->mUnk_14 >> 0xc << 0x10) | 0xc0;
     *(volatile s32 *) 0x4000480 = a0->mUnk_10;

@@ -367,17 +367,8 @@ void func_0200bbbc(struct Unk0200bbbcZ *a0, struct Unk0200bbbcY *a1, s32 a2) {
 
 inline CTextureBase::~CTextureBase() {}
 
-struct Unk0200bcd8 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 mUnk_1c;
-};
-
 void CTexture::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk0200bcd8 *a0 = (struct Unk0200bcd8 *) this;
+    CTexture *a0 = this;
     if (a0->mUnk_0c != 0) {
         return;
     }
@@ -406,17 +397,8 @@ void func_0200bd90(void *a0, struct Unk0200bb78Y *a1, s32 a2) {
     func_0200bb78((struct Unk0200bb78Z *) a0, a1, a2);
 }
 
-struct Unk0200bd9c {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 mUnk_1c;
-};
-
 void CTexture1D::func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk0200bd9c *a0 = (struct Unk0200bd9c *) this;
+    CTexture1D *a0 = this;
     s32 v1;
 
     v1 = a3;

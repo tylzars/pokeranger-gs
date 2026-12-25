@@ -94,7 +94,7 @@ void CSkyObjMessage::func_v2(s32 a1) {
     ::func_0201046c((struct Unk0201046cY *) this, a1);
     Unk020031ac p = *func_v11();
 
-    func_ov003_02115e80((struct Unkov003_02115bac_3 *) this, (struct Unkov003_02115e80_2 *) &p);
+    func_ov003_02115e80((struct Unkov003_02115bac_3 *) this, (Unk020031ac *) &p);
 }
 
 void CSkyObjMessage::func_v3() {
@@ -164,15 +164,10 @@ void func_ov003_02115e28(struct Unkov003_02115bac *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_b8 = v1;
     a0->mUnk_ec = 0;
     a0->mUnk_e8 = 0;
-    func_ov003_02115e80((struct Unkov003_02115bac_3 *) a0, (struct Unkov003_02115e80_2 *) &b0);
+    func_ov003_02115e80((struct Unkov003_02115bac_3 *) a0, (Unk020031ac *) &b0);
 }
 
-struct Unkov003_02115e80_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-void func_ov003_02115e80(struct Unkov003_02115bac_3 *a0, struct Unkov003_02115e80_2 *a1) {
+void func_ov003_02115e80(struct Unkov003_02115bac_3 *a0, Unk020031ac *a1) {
     ((COBJText *) &a0->mUnk_1d4)->func_02007228(0, (a1->mUnk_00 >> 0xc) + a0->mUnk_228, (a1->mUnk_04 >> 0xc) + 1);
 }
 
@@ -267,21 +262,16 @@ Unkov003_0211617c::Unkov003_0211617c() {
 }
 
 Unkov003_0211617c::~Unkov003_0211617c() {
-    func_ov003_021161e0((struct Unkov003_0211618c_2 *) this);
+    func_ov003_021161e0(this);
 }
 
 void func_ov003_021161a0(struct Unkov003_0211618c *a0, s32 a1) {
-    func_ov003_021161e0((struct Unkov003_0211618c_2 *) a0);
+    func_ov003_021161e0((Unkov003_0211617c *) a0);
     a0->mUnk_00 = a1;
     a0->mUnk_04 = func_02094f20(a1, 0x264, 8, (s32(*)(...)) func_ov003_021163f4, (s32(*)(...)) func_ov003_02116448);
 }
 
-struct Unkov003_0211618c_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-void func_ov003_021161e0(struct Unkov003_0211618c_2 *a0) {
+void func_ov003_021161e0(Unkov003_0211617c *a0) {
     s32 v1;
 
     v1 = a0->mUnk_04;
@@ -293,7 +283,7 @@ void func_ov003_021161e0(struct Unkov003_0211618c_2 *a0) {
 }
 
 void func_ov003_0211621c(struct Unkov003_0211618c *a0) {
-    func_ov003_021161e0((struct Unkov003_0211618c_2 *) a0);
+    func_ov003_021161e0((Unkov003_0211617c *) a0);
 }
 
 struct Unkov003_02101e64_4 {

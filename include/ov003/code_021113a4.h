@@ -4,6 +4,7 @@
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
 
+class CSkyEnemyObject;
 struct Unkov003_02111e08;
 struct Unkov003_02111e08B_2;
 struct Unkov003_02111d68Z;
@@ -15,7 +16,6 @@ struct Unkov003_02109db8A;
 struct Unkov003_02109db8B;
 struct Unkov003_0210a16c;
 struct Unkov003_0210a16c_6;
-struct Unkov003_02111650Y;
 struct Unkov003_02111e4cW;
 struct Unkov003_02111e4cY;
 struct Unkov003_0210a90c;
@@ -242,7 +242,7 @@ void func_ov003_02111ac8(struct Unkov003_0210a16c_6 *a0);
 void func_ov003_02111b78(struct Unkov003_0210a16c *a0, s32 a1, s32 a2);
 void func_ov003_02111bb8(struct Unkov003_0210a16c *a0);
 s32 func_ov003_02111d68(struct Unkov003_02111d68Z *a0);
-s32 func_ov003_02111650(struct Unkov003_02111650Y *a0);
+s32 func_ov003_02111650(CSkyEnemyObject *a0);
 void func_ov003_0211175c(struct Unkov003_0210a16c_6 *a0);
 struct Unkov003_02111e08B_2 *func_ov003_02111e08(struct Unkov003_02111e08 *a0);
 struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Unk020031ac a1, Unk020031ac a2, s32 a3,

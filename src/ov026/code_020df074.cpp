@@ -128,13 +128,8 @@ struct Unkov026_020df464Y {
     /* 1dbc */ s32 mUnk_1dbc[1];
 };
 
-struct Unkov026_020df464X {
-    /* 00 */ struct Unkov026_020df464Y *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CMultiPlayQuestExperience::func_ov026_020df464() {
-    struct Unkov026_020df464X *v1;
+    Unk020bd32c *v1;
     void *v2;
     s32 v3;
     s32 v4;
@@ -152,7 +147,7 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
     s32 v17;
     s32 v18;
 
-    v1 = (Unkov026_020df464X *) (&data_020bd32c);
+    v1 = (Unk020bd32c *) (&data_020bd32c);
     v2 = data_020bd4e8;
     struct Unkov026_020df464Y *b = (struct Unkov026_020df464Y *) ((s32) v1->mUnk_00 + (v1->mUnk_04 << 2));
     v3 = b->mUnk_1af4[0] ^ b->mUnk_1dbc[0];

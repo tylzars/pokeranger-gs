@@ -438,7 +438,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 p->mUnk_08 = v2;
                 p->mUnk_85c = e->mUnk_06;
                 p->mUnk_838 = d;
-                func_ov002_020f9f84((struct Unkov002_020f9f84 *) p);
+                func_ov002_020f9f84((CFieldPokemon *) p);
                 if (a->mUnk_72 == 1) {
                     p->mUnk_5e0.func_v7();
                 } else {
@@ -611,7 +611,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
         }
     }
     if (k == 0) {
-        func_ov002_02105978((struct Unkov002_02105924_7 *) &mUnk_1f98);
+        func_ov002_02105978((UnkStruct_02105938 *) &mUnk_1f98);
     }
     if (mUnk_22b8 != 10) {
         func_v35(1);

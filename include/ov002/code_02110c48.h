@@ -3,7 +3,6 @@
 #include "types.h"
 #include "ov002/code_020df450.h"
 
-struct Unkov002_02110c74;
 struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
@@ -108,4 +107,4 @@ struct Unkov002_02111620Z {
     /* 1f6e */ u16 mUnk_1f6e;
 };
 
-void func_ov002_02110f48(struct Unkov002_02110c74 *a0);
+void func_ov002_02110f48(CCommuFieldMapJumpState *a0);

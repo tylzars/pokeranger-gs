@@ -63,8 +63,7 @@ s32 func_ov003_020e3fb4(s32 a0, s32 a1) {
         return 0;
     }
     v8 = (s32) data_ov003_0211e234;
-    func_02012f04((struct Unk02012f04_2 *) spc,
-                  (struct Unk02012f04B_2 *) data_ov003_0211e22c);
+    func_02012f04((struct Unk02012f04_2 *) spc, (struct Unk02012f04B_2 *) data_ov003_0211e22c);
     v9 = func_02012f54((struct Unk02012f04_2 *) spc);
     switch (v9) {
         case 0:
@@ -99,23 +98,6 @@ struct Unkov003_020e0cdc_16 {
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 pad_03[0x9];
-};
-
-struct Unkov003_0211df3c_16 {
-    /* 000 */ struct Unkov003_020deff8_11 *mUnk_00;
-    /* 004 */ u8 mUnk_04;
-    /* 005 */ u8 mUnk_05;
-    /* 006 */ u8 mUnk_06;
-    /* 007 */ u8 mUnk_07;
-    /* 008 */ struct Unkov003_020e0cdc_16 mUnk_08[4];
-    /* 038 */ u8 pad_38[0x6];
-    /* 03e */ struct Unkov003_020d114c_16 mUnk_3e[7];
-    /* 0ca */ u8 pad_ca[0xe];
-    /* 0d8 */ u8 mUnk_d8[4];
-    /* 0dc */ struct Unkov003_020d0bac *mUnk_dc;
-    /* 0e0 */ s32 mUnk_e0[8];
-    /* 100 */ u8 mUnk_100[232];
-    /* 1e8 */ s32 mUnk_1e8;
 };
 
 struct Unkov003_0211e230_24 {
@@ -193,7 +175,7 @@ struct Unkov003_020e413cY {
 // non-matching: regs
 s32 func_ov003_020e413c(struct Unkov003_020e27c0 *a0, struct Unkov003_020e27c0B *a1) {
     s32 v1 __attribute__((aligned(4)));
-    struct Unkov003_0211df3c_16 *v2;
+    CCaptureCommandManage *v2;
     struct Unkov003_0211e22c_12 *v3;
     struct Unk02042074_4 *v4;
     s32 v5;
@@ -208,12 +190,12 @@ s32 func_ov003_020e413c(struct Unkov003_020e27c0 *a0, struct Unkov003_020e27c0B 
     s32 v16;
     s32 v17;
     u16 v18;
-    struct Unkov003_0211df3c_16 *v19;
+    CCaptureCommandManage *v19;
     u8 spc[8];
 
     if (func_ov003_020d1634()) {
         v1 = a1->mUnk_00;
-        v2 = (*(struct Unkov003_0211df3c_16 **) &data_ov003_0211e234);
+        v2 = (*(CCaptureCommandManage **) &data_ov003_0211e234);
         v3 = (*(struct Unkov003_0211e22c_12 **) &data_ov003_0211e22c);
         v4 = (struct Unk02042074_4 *) func_02042074((void *) ((u8 *) &data_020b7ca4), v1);
         v5 = v4->mUnk_08;
@@ -222,7 +204,7 @@ s32 func_ov003_020e413c(struct Unkov003_020e27c0 *a0, struct Unkov003_020e27c0B 
             (v5 == 1 || v5 == 4)) {
             v7 = v4->mUnk_07;
             v6 = ((struct Unk02042074_4 *) func_02042080((struct Unk0202272c *) ((u8 *) &data_020b7ca4), v4->mUnk_06,
-                                                                    v7 / 0xa * 0xa + 7))
+                                                         v7 / 0xa * 0xa + 7))
                      ->mUnk_02;
         }
         if (!(struct Unkov003_0211e230_24 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) && v5 == 3) {
@@ -260,7 +242,7 @@ s32 func_ov003_020e413c(struct Unkov003_020e27c0 *a0, struct Unkov003_020e27c0B 
                         }
                     }
                     v19 = v2;
-                    ((CCaptureCommandManage *) v19)->func_v5(v13, (s16) v18, v16, v6);
+                    v19->func_v5(v13, (s16) v18, v16, v6);
                 }
                 v11 = (struct Unkov003_020e413cY *) func_02012f54((struct Unk02012f04_2 *) spc);
             } while (v11);
@@ -283,7 +265,7 @@ struct Unkov003_020e433cZ {
 };
 
 s32 func_ov003_020e433c(s32 a0, struct Unkov003_020e433c *a1) {
-    struct Unkov003_0211df3c_16 *v1;
+    CCaptureCommandManage *v1;
     s32 v2;
     u16 v3;
     s32 v4;
@@ -293,7 +275,7 @@ s32 func_ov003_020e433c(s32 a0, struct Unkov003_020e433c *a1) {
     u8 sp4[8];
 
     if (func_ov003_020d1634()) {
-        v1 = (*(struct Unkov003_0211df3c_16 **) &data_ov003_0211e234);
+        v1 = (*(CCaptureCommandManage **) &data_ov003_0211e234);
         v2 = a1->mUnk_07;
         v3 = a1->mUnk_04;
         v4 = a1->mUnk_02;
@@ -305,7 +287,7 @@ s32 func_ov003_020e433c(s32 a0, struct Unkov003_020e433c *a1) {
             do {
                 v8 = v5->mUnk_08 & 0xff;
                 if ((a1->mUnk_06 & (1 << v8)) != 0) {
-                    ((CCaptureCommandManage *) v1)->func_v5(v8, v6, v2, v3);
+                    v1->func_v5(v8, v6, v2, v3);
                 }
                 v5 = (struct Unkov003_020e433cZ *) func_02012f54((struct Unk02012f04_2 *) sp4);
             } while (v5);

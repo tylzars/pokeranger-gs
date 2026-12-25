@@ -221,7 +221,7 @@ struct Unk02012214_5 {
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 pad_0c[0x8];
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk02012314 *mUnk_18;
+    /* 18 */ Unk02012214 *mUnk_18;
     /* 1c */ u8 pad_1c[0x6];
     /* 22 */ u16 mUnk_22;
     /* 24 */ s32 mUnk_24;
@@ -536,7 +536,7 @@ s32 func_ov002_021194d0(struct Unkov002_02119644 *a0) {
     v2 = func_ov002_02118414((u32) a0->mUnk_00, 1);
     v3 = func_ov002_02118414(v1, 1);
     if (v2 && v3) {
-        ((CActor *) v2)->func_02010980((struct Unk02010980_2 *) v3->func_v11());
+        ((CActor *) v2)->func_02010980((Unk02010980 *) v3->func_v11());
     }
     return 0;
 }
@@ -579,8 +579,8 @@ s32 func_ov002_02119594(struct Unkov002_02119594 *a0) {
     v2 = (struct Unk0201046c_4 *) func_ov002_02118414(a0->mUnk_00, 1);
     v3 = (struct Unk0201046c_4 *) func_ov002_02118414(v1, 1);
     if (v2 && v3) {
-        ((CActor *) v2)->func_02010980((struct Unk02010980_2 *) ((CActor *) v3)->func_v11());
-        ((CActor *) v3)->func_02010980((struct Unk02010980_2 *) ((CActor *) v2)->func_v11());
+        ((CActor *) v2)->func_02010980((Unk02010980 *) ((CActor *) v3)->func_v11());
+        ((CActor *) v3)->func_02010980((Unk02010980 *) ((CActor *) v2)->func_v11());
     }
     return 0;
 }
@@ -597,7 +597,7 @@ s32 func_ov002_02119604(struct Unkov002_02119644 *a0) {
     if (v3) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
-        ((CActor *) v3)->func_02010980((struct Unk02010980_2 *) &b0);
+        ((CActor *) v3)->func_02010980((Unk02010980 *) &b0);
     }
     return 0;
 }

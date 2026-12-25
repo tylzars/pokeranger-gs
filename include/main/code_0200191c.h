@@ -6,7 +6,6 @@
 #include "ov002/code_020d6408_types.h"
 
 struct Unk02002218;
-struct Unk02001efc;
 struct Unk02001854_2;
 struct Unk01ff8050B;
 struct Unk02001854;
@@ -293,7 +292,7 @@ void func_02001e44(s32 a0, s32 a1);
 void func_02001e7c(s32 a0, s32 a1);
 void func_02001ec4(void);
 void func_02001ee0(void);
-struct Unk02001efc *func_02001efc(struct Unk02001efc *a0);
+CBinaryFileLoadManage *func_02001efc(CBinaryFileLoadManage *a0);
 void func_02001f6c(struct Unk02001f6c *a0);
 struct Unk0200bb78 **func_0200200c(struct Unk0200200cZ *a0, struct Unk0200bb78 **a1, s32 a2, s32 a3);
 void func_02002038(struct Unk02002038Z *a0);

@@ -146,7 +146,12 @@ struct Unkov003_0210dbccZ {
     /* 000 */ s32 pad_00[8];
     /* 020 */ u8 mUnk_20[0x1c8];
     /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 pad_1ec[53];
+    /* 1ec */ u8 pad_1ec[0x90];
+    /* 27c */ s32 mUnk_27c;
+    /* 280 */ u8 pad_280[0x2c];
+    /* 2ac */ s32 mUnk_2ac;
+    /* 2b0 */ s32 mUnk_2b0;
+    /* 2b4 */ u8 pad_2b4[0xc];
     /* 2c0 */ u8 mUnk_2c0[0x4];
 };
 

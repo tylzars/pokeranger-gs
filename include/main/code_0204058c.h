@@ -4,7 +4,6 @@
 #include "main/code_02009e6c.h"
 #include "main/code_0203ed84.h"
 
-struct Unk020400b0_6;
 struct Unk020409c4W;
 struct Unk01ff8050B;
 class CMapPlacementDataLayerWallAttribute;
@@ -136,7 +135,7 @@ s32 func_02040948(s32 a0);
 s32 func_02040964(s32 a0);
 s32 func_02040980(s32 a0);
 s32 func_0204099c(s32 a0);
-s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1);
+s32 func_020409c4(CMapPlacementDataLayerWallAttribute *a0, struct Unk020409c4W a1);
 s32 func_020411ac(void);
 void func_020411b4(struct Unk01ff8050B **a0);
 void func_020411b8(struct Unk020418ac *a0);

@@ -509,8 +509,7 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     func_02041998((struct Unk02041998 *) (&data_020b797c), (u16) *a0, 0, 0, 0);
     struct Unk020b7988 *pD = (struct Unk020b7988 *) &data_020b797c.mUnk_0c;
     v2 = (struct Unkov003_020edb9c_3 *) new CCapturePokemonNormalState;
-    v3 = (struct Unkov003_020f0fa4_6 *) func_ov003_020f37b8((s32) v1, (s32) 0, (s32) 1,
-                                                            (struct Unkov003_020f37b8Z *) pD, (FN **) v2);
+    v3 = (struct Unkov003_020f0fa4_6 *) func_ov003_020f37b8((s32) v1, (s32) 0, (s32) 1, (Unk020b7988 *) pD, (FN **) v2);
     v3->mUnk_4c.mUnk_1c6 = v3->mUnk_4c.mUnk_1c6 | 4;
     v4 = data_ov003_0211e224.mUnk_00->mUnk_08->mUnk_0c;
     func_ov003_020d6958((CCaptureUpperNormalScreen *) v4);
@@ -1477,24 +1476,14 @@ struct Unkov003_020fe76cU {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-struct Unkov003_020fe76cT {
-    /* 00 */ struct Unkov003_020fe76cU *mUnk_00;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ struct Unkov003_020e0cdc_19 mUnk_08;
-    /* 14 */ s32 pad_14[9];
-    /* 38 */ u8 mUnk_38[0x4];
-};
-
 void func_ov003_020fe76c(void) {
     struct Unkov003_020fe76cY *v3;
     struct Unkov003_020fe590W **v5;
     struct Unkov003_020e0cdc_19 *v6;
     struct Unkov003_020fe590W **v7;
-    struct Unkov003_020fe76cT *v8;
-    struct Unkov003_020fe76cT *v9;
-    struct Unkov003_020fe76cT *v10;
+    Unkov003_0211df3c *v8;
+    Unkov003_0211df3c *v9;
+    Unkov003_0211df3c *v10;
 
     s32 v1;
     for (v1 = 0; v1 < 4; v1++) {
@@ -1511,14 +1500,14 @@ void func_ov003_020fe76c(void) {
                 func_ov003_020feb84();
                 v3 = &((struct Unkov003_020fe76cY *) &data_020b940c)[v1];
                 if (v3->mUnk_05 != 0) {
-                    v8 = (Unkov003_020fe76cT *) (data_ov003_0211e234);
-                    v8->mUnk_00->mUnk_08(v8, v3->mUnk_04, 1);
+                    v8 = (Unkov003_0211df3c *) (data_ov003_0211e234);
+                    v8->func_v2(v3->mUnk_04, 1);
                     func_ov003_020feb84();
-                    v9 = (Unkov003_020fe76cT *) (data_ov003_0211e234);
+                    v9 = (Unkov003_0211df3c *) (data_ov003_0211e234);
                     v9->mUnk_06 = v3->mUnk_06;
                     v9->mUnk_07 = v3->mUnk_07;
                 }
-                v10 = (Unkov003_020fe76cT *) (data_ov003_0211e234);
+                v10 = (Unkov003_0211df3c *) (data_ov003_0211e234);
                 func_ov003_020feb84();
                 MI_CpuCopy8(((struct Unkov003_020fe76cX *) &data_020b9426)[v1].mUnk_02, v10->mUnk_38, 0x14);
             }

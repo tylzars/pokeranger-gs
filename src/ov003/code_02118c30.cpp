@@ -198,7 +198,7 @@ struct Unkov003_02118e20B {
 };
 
 void CStaffrollContext::func_v2() {
-    func_0202359c((struct Unk0202359cZ *) &data_020b6468);
+    func_0202359c((UnkStruct_020287f4 *) &data_020b6468);
     func_v7();
 }
 
@@ -535,7 +535,7 @@ void CStaffrollContext::func_v1(s32 a1) {
         if (mUnk_222c & 0x40) {
             ((UnkVirtuals *) mUnk_e54)->func_v6(a1);
         }
-        func_020232c8((struct Unk020232c8_2 *) &data_020b6468, a1);
+        func_020232c8((UnkStruct_020287f4 *) &data_020b6468, a1);
         func_ov003_0210bc98((s32) (struct Unkov003_0210bcb4 *) &mUnk_d24, a1);
         func_ov003_021193f4((struct Unkov003_021193f4_2 *) &mUnk_23d0, a1);
         func_ov003_02100394((struct Unkov003_02100394_2 *) data_ov003_02122cd8, a1);

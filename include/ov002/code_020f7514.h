@@ -7,7 +7,6 @@
 struct Unkov002_020eed90;
 struct Unkov002_020eec50;
 struct Unkov002_020eeb10;
-struct Unk02010b3c_2;
 struct Unkov002_020f7d84_2;
 struct Unkov002_020f7a40Y;
 struct Unkov002_020f78bc;

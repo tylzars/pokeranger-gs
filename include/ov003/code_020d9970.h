@@ -156,7 +156,9 @@ struct Unkov003_020da348 {
     /* 0004 */ CCapturePichuSupport mUnk_04;
     /* 1610 */ CCapturePichuSupportBigIcon mUnk_1610;
     /* 17fc */ s32 mUnk_17fc;
-    /* 1800 */ u8 pad_1800[0xc];
+    /* 1800 */ s32 mUnk_1800;
+    /* 1804 */ s32 mUnk_1804;
+    /* 1808 */ s32 mUnk_1808;
     /* 180c */ s32 mUnk_180c;
 };
 

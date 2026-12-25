@@ -28,15 +28,6 @@ struct Unkov002_020ddb80B {
     /* 18 */ u8 pad_18[0x10];
 };
 
-struct Unkov002_020ddb80 {
-    /* 000 */ u8 pad_00[0x54];
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ u8 pad_58[0x20];
-    /* 078 */ struct Unkov002_020ddbd0 *mUnk_78[182];
-    /* 350 */ u8 mUnk_350[0x58];
-    /* 3a8 */ struct Unkov002_020ddb80B mUnk_3a8[1];
-};
-
 const u16 data_ov002_0211fa38[4] = {0x50, 0x78, 0x3c, 0};
 const u16 data_ov002_0211fa40[4] = {8, 0x10, 0x20, 0};
 
@@ -57,7 +48,7 @@ struct Unkov002_020ddb80O {
     /* 000 */ u8 pad_000[0x350];
     /* 350 */ struct Unkov002_020ddb80S mUnk_350;
 };
-void func_ov002_020ddb80(struct Unkov002_020ddb80 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void func_ov002_020ddb80(CFieldToCaptureState *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unkov002_020ddb80S *s = &((struct Unkov002_020ddb80O *) a0)->mUnk_350;
 
     if (a4 == 1) {
@@ -1171,20 +1162,10 @@ struct Unk020b6468_22 {
     /* 884 */ s32 mUnk_884;
 };
 
-struct Unk0202a30c_2 {
-    /* 000 */ struct Unkov002_020de528B_2 *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x11c];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-};
-
 struct Unkov002_020de528 {
     /* 000 */ u8 pad_00[0x7d4];
     /* 7d4 */ s32 mUnk_7d4;
-    /* 7d8 */ struct Unk0202a30c_2 *mUnk_7d8[1];
+    /* 7d8 */ CActor *mUnk_7d8[1];
 };
 
 struct Unkov002_020de528B_2 {
@@ -1199,24 +1180,24 @@ void func_ov002_020de528(struct Unkov002_020de528 *a0) {
     s32 v3;
     s32 v4;
     s32 v2;
-    struct Unk0202a30c_2 *v6;
+    CActor *v6;
 
     v1 = (struct Unk020b6468_22 *) ((struct Unk020b6468_22 *) &data_020b6468);
     v3 = (s32) func_02024c78((s32) v1, (s32) 0x10d);
     v4 = 0x1000;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = (struct Unk0202a30c_2 *) func_0202a30c((struct Unk0202a30cZ *) &(&v1->mUnk_e8)->mUnk_400);
+        v6 = (CActor *) func_0202a30c((struct Unk0202a30cZ *) &(&v1->mUnk_e8)->mUnk_400);
         func_02010668((void *) v6, (void *) v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
-            ((CActor *) v6)->func_v5(1, 0);
+            v6->func_v5(1, 0);
             v4 += 0x100;
         } else {
-            ((CActor *) v6)->func_v5(2, 0);
+            v6->func_v5(2, 0);
         }
         v6->mUnk_128 = 1;
         v6->mUnk_130 = v4;
-        ((CActor *) v6)->func_v7();
+        v6->func_v7();
         if (a0->mUnk_7d4 == 0) {
             a0->mUnk_7d8[0] = v6;
         } else {

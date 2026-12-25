@@ -279,13 +279,7 @@ void *CSignMemoContext::func_v0(s32 a1) {
     return 0;
 }
 
-struct Unkov030_020d08a8Z {
-    /* 00 */ s32 pad_00[27];
-    /* 6c */ s32 mUnk_6c[8];
-    /* 8c */ s32 mUnk_8c;
-};
-
-s32 func_ov030_020d08a8(struct Unkov030_020d08a8Z *a0, s32 a1) {
+s32 func_ov030_020d08a8(Unkov030_020d05e0 *a0, s32 a1) {
     s32 v2;
     s32 v3;
     s32 v1;

@@ -467,15 +467,11 @@ void func_0206394c(s32 a0, s8 *a1);
 void *func_020639a4(void *a0, s32 a1);
 
 struct Unk020643f0;
-struct Unk0206435c;
 struct Unkov003_0211e4dc_81;
-struct Unk02064154Z;
-struct Unk02064068;
 struct Unk02063f00Z;
 struct Unk01ff8050B;
 struct Unk02063a0cB;
 struct Unk02064210Y;
-struct Unk02064210Y_2;
 struct Unk020642e0Z;
 struct Unk02064434Z;
 struct Unk02064684X;
@@ -521,11 +517,11 @@ struct Unk02064684Z {
 extern CTutorialManage data_020c15a8;
 
 void func_02063f00(struct Unk02063f00Z *a0);
-void func_02064068(struct Unk02064068 *a0, struct Unkov002_020ec5d8_36 *a1, s32 a2, s32 a3);
-void func_02064154(struct Unk02064154Z *a0);
-void func_02064210(struct Unk02064210Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_02064068(CTutorialObject *a0, struct Unkov002_020ec5d8_36 *a1, s32 a2, s32 a3);
+void func_02064154(CTutorialObject *a0);
+void func_02064210(CTutorialObject *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_020642e0(struct Unk020642e0Z *a0, s32 a1, s32 a2);
-void func_0206435c(struct Unk0206435c *a0, struct Unkov003_0211e4dc_81 *a1, s32 a2, s32 a3, s32 a4);
+void func_0206435c(CTutorialObject *a0, struct Unkov003_0211e4dc_81 *a1, s32 a2, s32 a3, s32 a4);
 void func_020643f0(struct Unk020643f0 *a0, s32 a1);
 void func_02064434(struct Unk02064434Z *a0, s32 a1, s32 a2);
 void func_02064558(struct Unk02063a0cB *a0);

@@ -113,18 +113,12 @@ void func_0201c65c(void *b0, s32 a1, s32 a2, s32 a3) {
     if (a1 < 0) {
         return;
     }
-    func_0201c9b0((Unk0201c9b0Z *) a0, (s32) a1, (s32) a3);
+    func_0201c9b0(a0, (s32) a1, (s32) a3);
 }
-
-struct Unk0201c9b0Z {
-    /* 000 */ s32 pad_00[247];
-    /* 3dc */ struct Unk0200a910 mUnk_3dc;
-    /* 434 */ s32 mUnk_434;
-};
 
 extern u8 data_020a2e84[];
 
-void func_0201c9b0(struct Unk0201c9b0Z *a0, s32 a1, s32 a2) {
+void func_0201c9b0(UnkStruct_020b4da4 *a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
 
     a0->mUnk_434 = a1;

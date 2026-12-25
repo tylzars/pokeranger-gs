@@ -14,6 +14,7 @@
 #include "main/code_0200e724.h"
 #include "main/code_02053858.h"
 #include "main/code_0205f000.h"
+#include "ov003/code_020d3f24.h"
 
 struct CPlayerGauge *data_020bd31c;
 
@@ -23,11 +24,6 @@ struct Unk020126e4B_4 {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
-};
-
-struct Unk02054710C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
 };
 
 struct Unk02055f40 {
@@ -93,36 +89,13 @@ struct Unk02056300_21 {
     /* 0dc */ u8 pad_dc[0xb0];
     /* 18c */ s32 mUnk_18c;
     /* 190 */ u8 pad_190[0x8];
-    /* 198 */ struct Unk02056c28_2 *mUnk_198;
+    /* 198 */ Unk02056c28 *mUnk_198;
 };
 
 struct Unk02056300B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-};
-
-struct Unk02056c28_2 {
-    /* 000 */ struct Unkov003_020dbfccC *mUnk_00;
-    /* 004 */ u8 pad_04[0x15c];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ u8 pad_164[0x82];
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 pad_1e7[0x21];
-    /* 208 */ s32 mUnk_208;
-    /* 20c */ s32 mUnk_20c;
-    /* 210 */ s32 mUnk_210;
-    /* 214 */ s32 mUnk_214;
-    /* 218 */ s32 mUnk_218;
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ u8 pad_224[0x1e];
-    /* 242 */ u16 mUnk_242;
-    /* 244 */ u8 pad_244[0x28];
-    /* 26c */ struct Unk02056c70 *mUnk_26c;
-    /* 270 */ u8 mUnk_270;
-    /* 271 */ u8 mUnk_271;
-    /* 272 */ u8 pad_272[0x2];
 };
 
 struct Unk02056300Z {
@@ -133,7 +106,7 @@ struct Unk02056300Z {
     /* 10 */ s32 mUnk_10;
 };
 
-s32 func_02055f40(struct Unk02055f40 *a0, struct Unk02054710C *a1) {
+s32 func_02055f40(struct Unk02055f40 *a0, Unk020031ac *a1) {
     struct Unk020126e4B_4 *v2;
 
     if (a0->mUnk_180->mUnk_19 == 0) {
@@ -176,7 +149,7 @@ s32 func_02055f40(struct Unk02055f40 *a0, struct Unk02054710C *a1) {
     return 1;
 }
 
-s32 func_020560d4(struct Unk02054fe4 *a0, struct Unk02054710C *a1) {
+s32 func_020560d4(struct Unk02054fe4 *a0, Unk020031ac *a1) {
     struct Unk020126e4B_4 *v2;
     struct Unk020126e4B_4 *v10;
 
@@ -228,10 +201,10 @@ s32 func_020560d4(struct Unk02054fe4 *a0, struct Unk02054710C *a1) {
 }
 
 // non-matching: sched
-struct Unk02056c28_2 *func_02056300(struct Unk02056300_21 *a0, struct Unk02056300B *a1) {
+Unk02056c28 *func_02056300(struct Unk02056300_21 *a0, struct Unk02056300B *a1) {
     s32 v2;
     s32 v1;
-    struct Unk02056c28_2 *v3;
+    Unk02056c28 *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -253,7 +226,7 @@ struct Unk02056c28_2 *func_02056300(struct Unk02056300_21 *a0, struct Unk0205630
                 v4 = 1;
             }
             if (v4 != 0) {
-                v6 = func_02056c28((struct Unk02056c28 *) v3, 0);
+                v6 = func_02056c28(v3, 0);
                 if (v6 != 0) {
                     v7 = v3->mUnk_242;
                     if (v7 != 7) {
@@ -379,7 +352,7 @@ void func_0205651c(struct Unk0205651cW *a0, s32 a1) {
         if (!v3) {
             return;
         }
-        ((CActorEffectPokemonSkill *) v3)->func_02056fa4((struct Unk02056fa4 *) v4);
+        ((CActorEffectPokemonSkill *) v3)->func_02056fa4((Unk02056f20B *) v4);
         if (v3->mUnk_04_0 != 0) {
             ((CPokemonSkill *) a0)->func_v13((struct Unk02055da8B *) v3);
             a0->mUnk_0f = 1;
@@ -392,37 +365,6 @@ void func_0205651c(struct Unk0205651cW *a0, s32 a1) {
 s32 CCapturePokemonSkill::func_v14(s32 a1) {
     func_020567a0((s32) (&data_020bd2c4), a1, 1);
 }
-
-struct Unk020b7c7c_4 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk0200bb78 *mUnk_1c;
-    /* 20 */ struct Unk02041b64 *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 mUnk_2c[0xc];
-    /* 38 */ struct Unk020a1e78 *mUnk_38;
-    /* 3c */ u8 pad_3c[0x14];
-    /* 50 */ s32 mUnk_50;
-};
-
-struct Unkov003_0211e4dc_54 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0xc];
-    /* 28 */ struct Unkov002_020f6cf8 *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 pad_30[0x4];
-    /* 34 */ s32 mUnk_34;
-};
 
 struct Unk020567a0 {
     /* 00 */ u8 pad_00[0x6];
@@ -442,7 +384,7 @@ struct Unk02056878_2 {
     /* 190d */ u8 mUnk_190d[0x4];
 };
 
-void func_020565c4(s32 a0, struct Unkov003_0211e4dc_54 *a1) {
+void func_020565c4(s32 a0, CCaptureActorDataManage *a1) {
     struct Unk02056878_2 *v1;
     struct Unk02056878_2 *v2;
     s32 v3;
@@ -450,7 +392,7 @@ void func_020565c4(s32 a0, struct Unkov003_0211e4dc_54 *a1) {
     s32 v5;
 
     v1 = (struct Unk02056878_2 *) func_020567c0(
-        (s32) ((struct Unk020b7c7c_4 *) &data_020bd2c4),
+        (s32) ((Unk020b7c7c *) &data_020bd2c4),
         (s32) ((struct Unk020567a0 *) func_020567a0((s32) &data_020bd2c4, a0, 1))->mUnk_06);
     v2 = v1;
     if (v2) {

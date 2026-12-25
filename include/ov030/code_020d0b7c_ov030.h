@@ -70,7 +70,10 @@ struct Unkov030_020d05e0 {
     /* 58 */ s32 mUnk_58;
     /* 5c */ u8 pad_5c[0x4];
     /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x30];
+    /* 64 */ u8 pad_64[0x8];
+    /* 6c */ s32 mUnk_6c[8];
+    /* 8c */ s32 mUnk_8c;
+    /* 90 */ u8 pad_90[0x4];
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;
     /* 9c */ s32 mUnk_9c;

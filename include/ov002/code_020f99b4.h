@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-struct Unkov002_020fa338Z;
-struct Unkov002_020fa160Z;
-struct Unkov002_020f9f84;
 struct Unk01ff8050B;
 struct Unk0204f3a8X;
 struct Unk0204f3a8Y;
@@ -84,9 +81,9 @@ struct Unkov002_020fa0f4Z {
 };
 
 void func_ov002_020f99b4(struct Unkov002_020f99b4Z *a0);
-s32 func_ov002_020f9f84(struct Unkov002_020f9f84 *a0);
-s32 func_ov002_020f9ff8(struct Unkov002_020f9f84 *a0);
+s32 func_ov002_020f9f84(CFieldPokemon *a0);
+s32 func_ov002_020f9ff8(CFieldPokemon *a0);
 s32 func_ov002_020fa070(s32 a0, s32 a1);
 void func_ov002_020fa0f4(struct Unkov002_020fa0f4Z *a0, s32 a1);
-void func_ov002_020fa160(struct Unkov002_020fa160Z *a0, s32 a1);
-void func_ov002_020fa338(struct Unkov002_020fa338Z *a0, s32 a1);
+void func_ov002_020fa160(CFieldPokemon *a0, s32 a1);
+void func_ov002_020fa338(CFieldPokemon *a0, s32 a1);

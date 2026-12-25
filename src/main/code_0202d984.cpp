@@ -836,7 +836,7 @@ struct Unk0202ed8c_2 {
 };
 
 struct Unk0202e800B {
-    /* 00 */ struct Unk0202ea08 *mUnk_00;
+    /* 00 */ Unk020292c4B *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -844,25 +844,15 @@ struct Unk0202e800B {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unk0202ea08 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x10];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
 void CEnvEffectStormEdge::func_v7(struct Unk02033348B *a1) {
     struct Unk0202e800B *p1 = (struct Unk0202e800B *) a1;
-    struct Unk0202ea08 *v1 __attribute__((aligned(4)));
+    Unk020292c4B *v1 __attribute__((aligned(4)));
     u32 v2;
     s32 v3;
     s32 v4;
 
     v1 = p1->mUnk_00;
-    mUnk_a0 = (struct Unk020292c4B *) v1;
+    mUnk_a0 = v1;
     mUnk_a4 = (struct Unk020292c4C *) (p1->mUnk_04);
     v2 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
     data_020c20bc.mUnk_00 = v2;
@@ -928,7 +918,7 @@ struct Unk0202ea08C_2 {
 
 void func_0202ea08(CEnvEffectStormEdge *a0) {
     struct Unk0202ea08B *v1;
-    struct Unk0202ea08 *v2;
+    Unk020292c4B *v2;
     s32 v3;
     struct Unk0202ea08C_2 *v4;
     s32 v5;
@@ -942,7 +932,7 @@ void func_0202ea08(CEnvEffectStormEdge *a0) {
     func_02074cc8(sp18, 0x7fff);
     v1 = (Unk0202ea08B *) a0->mUnk_a4;
     func_02074e70(sp18, (u16) v1->mUnk_04 << 3, v1->mUnk_00);
-    v2 = (struct Unk0202ea08 *) a0->mUnk_a0;
+    v2 = (Unk020292c4B *) a0->mUnk_a0;
     func_02074e1c(sp18, v2->mUnk_04, 1, v2->mUnk_20, v2->mUnk_24, 3, 0, 1, (u16) v2->mUnk_0c << 3);
     func_02074ea8(sp18, 3);
     func_02074cec(sp18, 0, 0);

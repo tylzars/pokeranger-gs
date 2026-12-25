@@ -32,24 +32,6 @@ struct Unk02001994C {
     /* 04 */ u8 pad_04[0xc];
 };
 
-struct Unk02001994 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk02001994C mUnk_18[2];
-    /* 38 */ s32 mUnk_38[2];
-    /* 40 */ u8 mUnk_40;
-    /* 41 */ u8 pad_41[0x4b];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ u8 pad_90[0x2];
-    /* 92 */ u8 mUnk_92;
-};
-
-struct Unk02001994B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
 struct Unk02001994Z_2 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -58,8 +40,8 @@ struct Unk02001994Z_2 {
 };
 
 s32 CTouchPanelDirect::func_v3(struct Unk02001994X *a1) {
-    struct Unk02001994 *a0 = (struct Unk02001994 *) this;
-    struct Unk02001994B *b1 = (struct Unk02001994B *) a1;
+    CTouchPanelDirect *a0 = this;
+    Unk02001994X *b1 = (Unk02001994X *) a1;
     struct Unk02001994Z_2 *v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk02001994Z_2 sp0;
@@ -174,24 +156,9 @@ CTouchPanelEmulator::CTouchPanelEmulator() {}
 
 CTouchPanelEmulator::~CTouchPanelEmulator() {}
 
-struct Unk02001c6c {
-    /* 00 */ u8 pad_00[0x42];
-    /* 42 */ u16 mUnk_42;
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ u16 mUnk_48;
-};
-
-struct Unk02001c6cB {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
 s32 CTouchPanelEmulator::func_v3(struct Unk02001994X *a1) {
-    struct Unk02001c6c *a0 = (struct Unk02001c6c *) this;
-    struct Unk02001c6cB *b1 = (struct Unk02001c6cB *) a1;
+    CTouchPanelEmulator *a0 = this;
+    Unk02001994X *b1 = (Unk02001994X *) a1;
     b1->mUnk_00 = a0->mUnk_42;
     b1->mUnk_02 = a0->mUnk_44;
     b1->mUnk_04 = a0->mUnk_46;
@@ -339,36 +306,29 @@ void func_02001ee0(void) {
         (*(struct Unk027e0000_3 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 | 2;
 }
 
-struct Unk02001efc {
-    /* 000 */ struct Unk02001efcB *mUnk_00;
-    /* 004 */ u8 pad_04[0x664];
-    /* 668 */ u16 mUnk_668;
-    /* 66a */ u16 mUnk_66a;
-};
-
 struct Unk02001efcB {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-struct Unk02001efc *func_02001efc(struct Unk02001efc *a0) {
-    struct Unk02001efc *v1;
-    struct Unk02001efc *v2;
-    struct Unk02001efc *v3;
+CBinaryFileLoadManage *func_02001efc(CBinaryFileLoadManage *a0) {
+    CBinaryFileLoadManage *v1;
+    CBinaryFileLoadManage *v2;
+    CBinaryFileLoadManage *v3;
 
     if (!a0) {
         return a0;
     }
-    v1 = (Unk02001efc *) (a0->mUnk_668 != a0->mUnk_66a);
+    v1 = (CBinaryFileLoadManage *) (a0->mUnk_668 != a0->mUnk_66a);
     if (!v1) {
         return v1;
     }
     do {
-        v2 = (Unk02001efc *) (((CBinaryFileLoadManage *) a0)->func_v2());
+        v2 = (CBinaryFileLoadManage *) (a0->func_v2());
         if (v2) {
             return v2;
         }
-        v3 = (Unk02001efc *) (a0->mUnk_668 != a0->mUnk_66a);
+        v3 = (CBinaryFileLoadManage *) (a0->mUnk_668 != a0->mUnk_66a);
     } while (v3);
     return v3;
 }

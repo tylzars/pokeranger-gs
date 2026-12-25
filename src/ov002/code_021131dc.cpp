@@ -218,28 +218,14 @@ struct Unkov002_02113460Z {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-struct Unkov002_02113460Y_2 {
-    /* 00 */ struct Unkov002_02113460Z *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
 struct Unkov002_02113460X {
     /* 00 */ s32 pad_00[1];
 };
 
 struct Unkov002_02113460W {
     /* 0000 */ s32 pad_00[63];
-    /* 00fc */ struct Unkov002_02113460Y_2 *mUnk_fc;
-    /* 0100 */ struct Unkov002_02113460Y_2 *mUnk_100;
+    /* 00fc */ Unkov002_02113460Y *mUnk_fc;
+    /* 0100 */ Unkov002_02113460Y *mUnk_100;
     /* 0104 */ s32 pad_104[512];
     /* 0904 */ struct Unkov002_02113460X mUnk_904;
     /* 0908 */ s32 pad_908[511];
@@ -264,14 +250,14 @@ struct Unkov002_02113460U_2 {
 };
 
 void func_ov002_02113460(struct Unkov002_02113460W *a0) {
-    struct Unkov002_02113460Y_2 *v1 __attribute__((aligned(4)));
+    Unkov002_02113460Y *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
-    struct Unkov002_02113460Y_2 *v4;
+    Unkov002_02113460Y *v4;
     struct Unkov002_02113460V sp14;
     struct Unkov002_02113460U_2 sp4;
 
-    v1 = (struct Unkov002_02113460Y_2 *) ::new CTexture;
+    v1 = (Unkov002_02113460Y *) ::new CTexture;
     sp14.mUnk_02 = 0x10;
     sp14.mUnk_00 = 2;
     sp14.mUnk_04 = 3;
@@ -293,7 +279,7 @@ void func_ov002_02113460(struct Unkov002_02113460W *a0) {
         }
     }
     DC_FlushAll();
-    v4 = (struct Unkov002_02113460Y_2 *) operator new(0x18);
+    v4 = (Unkov002_02113460Y *) operator new(0x18);
     if (v4) {
         v4->mUnk_00 = 0;
         v4->mUnk_04 = 0;
@@ -307,8 +293,8 @@ void func_ov002_02113460(struct Unkov002_02113460W *a0) {
     sp4.mUnk_04 = 0;
     sp4.mUnk_08 = 0x20;
     sp4.mUnk_0c = a0->mUnk_1104;
-    func_0200c710((struct Unkov002_02113460Y *) v4, (struct Unkov002_02113460U *) &sp4);
-    func_0200c738((struct Unkov002_02113460Y *) v4, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
+    func_0200c710(v4, (struct Unkov002_02113460U *) &sp4);
+    func_0200c738(v4, (u8 *) &data_020ab234.mUnk_0c, 0, 0, 0);
     a0->mUnk_100 = v4;
     func_020697b0();
 }
@@ -1271,15 +1257,6 @@ struct Unkov002_02113cf8 {
     /* 14 */ struct Unkov002_02113cf8E **mUnk_14;
 };
 
-struct Unk020b8a92_6 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01[3];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x21a];
-};
-
 struct Unkov002_02113cf8D {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 (*mUnk_10)(...);
@@ -1296,7 +1273,7 @@ extern u8 data_ov002_02125688[];
 void CCommuWaitingRoom::func_v12() {
     struct Unkov002_02113cf8 *a0 = (struct Unkov002_02113cf8 *) this;
     s32 v4;
-    struct Unk020b8a92_6 *v3;
+    Unk020b8a92 *v3;
     struct Unkov002_02113cf8E **v2;
     struct Unkov002_02113cf8D **v1;
 
@@ -1315,7 +1292,7 @@ void CCommuWaitingRoom::func_v12() {
     data_020b617c.func_02021c30(0x14);
     func_0201da34((s32) &data_020b4da4);
     func_ov002_020d3fac();
-    v3 = ((struct Unk020b8a92_6 *) &data_020b8a92);
+    v3 = ((Unk020b8a92 *) &data_020b8a92);
     v4 = 0;
     data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
     do {

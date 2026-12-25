@@ -19,6 +19,7 @@
 #include "ov003/code_020eb170.h"
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_020ebd18.h"
+#include "main/code_020096fc.h"
 
 struct Unkov003_0211e22c_14 {
     /* 00 */ struct Unkov003_020feb94B *mUnk_00;
@@ -258,12 +259,6 @@ struct Unkov003_020ecd08_2 {
     /* 650 */ u8 pad_650[0x1d0];
 };
 
-struct Unk020aa7d4_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-};
-
 struct Unkov003_020ecd08E {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 (*mUnk_0c)(...);
@@ -285,7 +280,7 @@ struct Unkov003_020ecd08Z {
 };
 
 void func_ov003_020ecd08(struct Unkov003_020ecd08_2 *a0) {
-    struct Unk020aa7d4_5 *v1;
+    Unk0200b91c *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -297,26 +292,23 @@ void func_ov003_020ecd08(struct Unkov003_020ecd08_2 *a0) {
     struct Unkov003_020ecd08Z sp8;
     struct Unkov003_020ecd08Z sp0;
 
-    v1 = ((struct Unk020aa7d4_5 *) &data_020aa7d4);
+    v1 = ((Unk0200b91c *) &data_020aa7d4);
     v2 = a0->mUnk_294;
     sp10.mUnk_00 = a0->mUnk_290;
     sp10.mUnk_04 = v2;
     v3 = a0->mUnk_28c;
     if (v3 != 0) {
-        func_0200b95c((struct Unk0200b95c *) v3, GX_GetOBJVRamModeChar(), (struct Unk0200b91c *) v1, (void *) &sp10);
+        func_0200b95c((struct Unk0200b95c *) v3, GX_GetOBJVRamModeChar(), v1, (void *) &sp10);
     }
     v4 = a0->mUnk_294 + 0x3000;
     sp8.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp8.mUnk_04 = v4;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_7c, GX_GetOBJVRamModeChar(), (struct Unk0200b91c *) v1,
-                  (void *) &sp8);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_7c, GX_GetOBJVRamModeChar(), v1, (void *) &sp8);
     v5 = a0->mUnk_294 + 0x16000;
     sp0.mUnk_00 = a0->mUnk_290 + 0x3000;
     sp0.mUnk_04 = v5;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_17c, GX_GetOBJVRamModeChar(), (struct Unk0200b91c *) v1,
-                  (void *) &sp0);
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_204, GX_GetOBJVRamModeChar(), (struct Unk0200b91c *) v1,
-                  (void *) &sp10);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_17c, GX_GetOBJVRamModeChar(), v1, (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_204, GX_GetOBJVRamModeChar(), v1, (void *) &sp10);
     if ((a0->mUnk_2a1 & 1) != 0) {
         v6 = &a0->mUnk_2a4;
         ((CActor *) v6)->func_v3();

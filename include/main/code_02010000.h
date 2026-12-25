@@ -13,7 +13,8 @@ class CActor;
 #include "fx_sincos.h"
 
 class IDrawableListener;
-struct Unk02010980_2;
+struct Unk02010980;
+
 struct Unk020031ac {
     s32 func_020031ac();
 
@@ -242,7 +243,7 @@ public:
         mUnk_148.mUnk_1c = a2;
     }
     void func_ov003_020d5604();
-    void func_02010980(struct Unk02010980_2 *a1);
+    void func_02010980(Unk02010980 *a1);
     void func_ov003_0210b824(s32 a1);
 
     /* 004 */ u32 mUnk_04_0 : 1;
@@ -269,7 +270,7 @@ public:
     /* 134 */ s32 mUnk_134;
     /* 138 */ s32 mUnk_138;
     /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x4];
+    /* 140 */ s32 mUnk_140;
     /* 144 */ s32 mUnk_144;
     /* 148 */ CDrawImp mUnk_148;
 };

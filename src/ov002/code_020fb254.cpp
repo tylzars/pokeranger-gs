@@ -1504,7 +1504,7 @@ void func_ov002_020fbb40(struct Unkov002_020fbb40X *a0, s32 a1) {
             a0->mUnk_bc8 = a0->mUnk_838->mUnk_2a;
             break;
         case 2:
-            func_ov002_020ff110((struct Unkov002_020ff110X *) a0, 0, 1);
+            func_ov002_020ff110((CFieldWildPokemon *) a0, 0, 1);
             v13 = a0->mUnk_bc8;
             if (v13 < 0) {
                 return;
@@ -2165,7 +2165,7 @@ void func_ov002_020fc708(struct Unkov002_020fc708X *a0, s32 a1) {
                 return;
             }
             for (v11 = 0; v11 < ((CFieldContext *) v1)->func_ov002_020da0e0(); v11++) {
-                func_ov002_020ff110((struct Unkov002_020ff110X *) a0, v11, a0->mUnk_838->mUnk_44);
+                func_ov002_020ff110((CFieldWildPokemon *) a0, v11, a0->mUnk_838->mUnk_44);
             }
             if ((a0->mUnk_838->mUnk_1c == 0 ? a0->mUnk_bc8 <= 0 : ((UnkVirtuals *) a0)->func_v13() == 0) == 0) {
                 return;
@@ -3586,7 +3586,7 @@ void func_ov002_020fd02c(struct Unk020108b8_13 *a0, s32 a1) {
             }
             break;
         case 2:
-            func_ov002_020ff110((struct Unkov002_020ff110X *) a0, 0, a0->mUnk_838->mUnk_44);
+            func_ov002_020ff110((CFieldWildPokemon *) a0, 0, a0->mUnk_838->mUnk_44);
             s32 v4 = (a0->mUnk_f0.mUnk_00 & 0x80000000) != 0;
             if (v4 != 0) {
                 return;

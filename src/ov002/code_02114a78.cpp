@@ -137,19 +137,9 @@ void CCommuWaitingRoomContext::func_v17() {
     v3->func_v8();
 }
 
-struct Unk02114e48_Rec {
-    u8 mUnk_00;
-    u8 mUnk_01;
-    u8 pad_02[2];
-    s16 mUnk_04;
-    s16 mUnk_06;
-    u16 mUnk_08;
-    u8 pad_0a[0x224 - 0xa];
-};
-
 void CCommuWaitingRoomContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
     CFieldPlayer *v1 = func_v11(-1);
-    struct Unk02114e48_Rec *v2 = (struct Unk02114e48_Rec *) &data_020b8a92[a2];
+    Unk020b8a92 *v2 = (Unk020b8a92 *) &data_020b8a92[a2];
     u8 v4;
 
     u8 t = v1->mUnk_7f4;
@@ -167,9 +157,9 @@ void CCommuWaitingRoomContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) 
             v2->mUnk_06 = v1->func_v11()->mUnk_04 >> 0xc;
             break;
         default:
-            ((struct Unk02114e48_Rec *) data_020b8a92)[a2].mUnk_08 = v1->mUnk_124;
+            ((Unk020b8a92 *) data_020b8a92)[a2].mUnk_08 = v1->mUnk_124;
             v2->mUnk_04 = v1->mUnk_b0.mUnk_14 >> 0xc;
-            ((struct Unk02114e48_Rec *) data_020b8a92)[a2].mUnk_06 = v1->mUnk_b0.mUnk_18 >> 0xc;
+            ((Unk020b8a92 *) data_020b8a92)[a2].mUnk_06 = v1->mUnk_b0.mUnk_18 >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {

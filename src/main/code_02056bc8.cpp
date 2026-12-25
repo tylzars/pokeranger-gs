@@ -148,21 +148,7 @@ void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
     a1->mUnk_1c = mUnk_20.mUnk_88;
 }
 
-struct Unk02056fa4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-void CActorEffectPokemonSkill::func_02056fa4(struct Unk02056fa4 *a1) {
+void CActorEffectPokemonSkill::func_02056fa4(Unk02056f20B *a1) {
     s32 v2;
 
     mUnk_1d4 = a1->mUnk_00;
@@ -252,17 +238,17 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             func_02054d8c((struct Unk02054900_m *) v2, a0->mUnk_08);
             break;
         case 0xd:
-            (void) func_02055370((struct Unk02055370 *) v2, a0->mUnk_08);
+            (void) func_02055370((Unk020570ecW *) v2, a0->mUnk_08);
             break;
         case 0x28:
             (void) ((CPokemonSkill *) v2)->func_020555d0(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);
             break;
         case 0x29:
-            (void) func_02055830((struct Unk02055830 *) v2, a0->mUnk_08, a0->mUnk_0c, (u16) a0->mUnk_10, a0->mUnk_14,
+            (void) func_02055830((CPokemonSkill *) v2, a0->mUnk_08, a0->mUnk_0c, (u16) a0->mUnk_10, a0->mUnk_14,
                                  a0->mUnk_18, (u16) a0->mUnk_1c);
             break;
         case 0xf:
-            func_020559c0((struct Unk020559c0 *) v2, a0->mUnk_08, (s16) a0->mUnk_0c);
+            func_020559c0((CPokemonSkill *) v2, a0->mUnk_08, (s16) a0->mUnk_0c);
             break;
         case 0xe:
             b20.mUnk_00 = a0->mUnk_08;
@@ -276,8 +262,8 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
                           a0->mUnk_18);
             break;
         case 0x10:
-            func_02055b04((struct Unk02055b04 *) v2, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14,
-                          (u16) a0->mUnk_18, (u16) a0->mUnk_1c);
+            func_02055b04((CPokemonSkill *) v2, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, (u16) a0->mUnk_18,
+                          (u16) a0->mUnk_1c);
             break;
         case 0x27:
             ((CPokemonSkill *) v2)->func_02055bec(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, (u16) a0->mUnk_14);

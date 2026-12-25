@@ -17,6 +17,7 @@
 #include "ov002/code_020fa5ac.h"
 #include "main/code_0201071c.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_0211e628.h"
 
 struct Unkov003_020f8770_2 {
     /* 000 */ struct Unkov003_020f8770B *mUnk_00;
@@ -500,7 +501,7 @@ struct Unk02012e70_2 {
 
 struct Unk0203fdd8_2 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk020400b0_2 **mUnk_04;
+    /* 04 */ CMapPlacementDataLayerRunawayPoint **mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
 
@@ -652,15 +653,6 @@ struct Unkov002_021260e0_2 {
     /* 2434 */ struct Unkov002_020f51d0B *mUnk_2434;
     /* 2438 */ u8 pad_2438[0x2bc8];
     /* 5000 */ struct Unkov002_020f4670_2 mUnk_5000;
-};
-
-struct Unk020400b0_2 {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020400b0B *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 *mUnk_14;
 };
 
 static inline s32 func_ov002_020fe1ec_inline(s32 a, s32 b) {
@@ -1161,9 +1153,9 @@ void func_ov002_020fe19c(struct Unk020108b8_2_j *a0) {
     if (a0->mUnk_bd3 < 0) {
         return;
     }
-    struct Unk020400b0_2 *v1 = (struct Unk020400b0_2 *) func_0203fdd8(
+    CMapPlacementDataLayerRunawayPoint *v1 = (CMapPlacementDataLayerRunawayPoint *) func_0203fdd8(
         (struct Unk0203f8f4Z *) &((struct Unkov002_021260e0_2 *) data_ov002_021260e0)->mUnk_2fc.mUnk_1c78, 6);
-    ((CMapPlacementDataLayerRunawayPoint *) v1)->func_020403a0(a0->mUnk_bd2, a0->mUnk_bd3);
+    v1->func_020403a0(a0->mUnk_bd2, a0->mUnk_bd3);
     a0->mUnk_bd3 = -1;
 }
 
@@ -1589,7 +1581,7 @@ void CFieldWildPokemon::func_v20(struct Unk02010a20T *a1) {
     a0->mUnk_bd4 = p1->mUnk_1e4;
     a0->mUnk_bd8 = p1->mUnk_1e8;
     a0->mUnk_c00 = p1->mUnk_210;
-    if (func_ov002_020ff2dc((struct Unkov002_020f7d84_4 *) a0) != 0) {
+    if (func_ov002_020ff2dc((Unkov002_020f7d84 *) a0) != 0) {
         ((CFieldWildPokemon *) a0)->func_v7();
     } else {
         v7 = a0->mUnk_bc0;
@@ -1696,17 +1688,12 @@ struct Unkov002_020febf0Y {
     /* bb6 */ u16 mUnk_bb6;
 };
 
-struct Unkov002_020febf0X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unkov002_020febf0W {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov002_020febf0(struct Unkov002_020febf0Y *a0, struct Unkov002_020febf0X *a1, s32 a2) {
+void func_ov002_020febf0(struct Unkov002_020febf0Y *a0, Unk020031ac *a1, s32 a2) {
     struct Unkov002_020febf0W *v1;
     s32 v2;
     s32 v3;

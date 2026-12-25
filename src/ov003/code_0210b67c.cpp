@@ -43,15 +43,6 @@ struct Unk0200fe58C_4 {
     /* 0c */ s32 *mUnk_0c;
 };
 
-struct Unk020ab4a0_7 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-};
-
 struct Unk0201071cF_2 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 mUnk_08;
@@ -122,7 +113,7 @@ void CActor::func_ov003_0210b824(s32 a1) {
     s32 y = v15 + 0x60;
     func_02011598((struct Unk02011598Y *) &mUnk_148, (s32) (v14 + 0x80), y, func_v21(), (s32) v4, (s32) v5,
                   (s32) mUnk_144);
-    func_0200ce9c((struct Unk0200ce64 *) ((struct Unk020ab4a0_7 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_148);
+    func_0200ce9c((struct Unk0200ce64 *) ((Unk0200ce64 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_148);
 }
 
 void func_ov003_0210b998(struct Unkov003_0210b998 *a0, s32 a1, s32 a2) {

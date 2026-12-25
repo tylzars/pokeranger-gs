@@ -781,17 +781,6 @@ struct Unk02002190_14 {
     /* 6400 */ struct Unk02002190B_14 mUnk_6400;
 };
 
-struct Unk020aa2d4_14 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x50];
-    /* 060 */ struct Unk02002330_15 mUnk_60[4];
-    /* 240 */ u8 pad_240[0x2c];
-    /* 26c */ struct Unk02002190_14 mUnk_26c;
-};
-
 struct Unk0200925cData {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u32 mUnk_04;
@@ -813,7 +802,7 @@ void func_0200925c(struct Unk020bd31c *a0, s32 a1, struct Unk0200bb78 **a2) {
         func_02002150((struct Unk02002150Z *) &a0->mUnk_0c);
     }
     CBinaryFileLoadManage *v0 = data_020aa2d4;
-    if (((struct Unk020aa2d4_14 *) v0)->mUnk_08 == 0) {
+    if (((CBinaryFileLoadManage *) v0)->mUnk_08 == 0) {
         v0->func_v0(&a0->mUnk_0c, a1, (s32) a2, 0);
         f->mUnk_24 = *(struct Unk0200925cData **) ((u8 *) a0 + 0x18);
         for (u32 i = 0; i < f->mUnk_24->mUnk_04; i++) {

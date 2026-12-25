@@ -114,18 +114,6 @@ void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3) {
     GXS_EndLoadBGExtPltt();
 }
 
-struct Unk020ab014_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unk020ab234_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 void func_0200998c(s32 *a0) {
     (*(s32 *) &GXi_DmaId) = 3;
     func_02073038();
@@ -138,8 +126,8 @@ void func_0200998c(s32 *a0) {
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x800000;
     *a0 = (s32) OS_AllocFromArenaLo((OSArenaId) 4, (u32) 0xc00, (u32) 4);
     func_02069250((void *) (*a0), 0xc0);
-    func_0200bf90((struct Unk020ab014 *) ((struct Unk020ab014_3 *) &data_020ab014), 0xf);
-    func_0200c840((struct Unk020ab234 *) ((struct Unk020ab234_2 *) &data_020ab234), 0x40);
+    func_0200bf90((struct Unk020ab014 *) ((Unk020ab014 *) &data_020ab014), 0xf);
+    func_0200c840((struct Unk020ab234 *) ((Unk020ab234 *) &data_020ab234), 0x40);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 8;
     *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;

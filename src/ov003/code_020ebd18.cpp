@@ -131,44 +131,6 @@ struct Unkov003_0211e4dc_27 {
     /* 34 */ s32 mUnk_34;
 };
 
-struct Unkov003_020ea02c_5 {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ u8 pad_06[0x2];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u16 mUnk_10;
-    /* 012 */ u8 mUnk_12;
-    /* 013 */ u8 mUnk_13;
-    /* 014 */ u8 mUnk_14;
-    /* 015 */ u8 mUnk_15;
-    /* 016 */ u8 pad_16[0xc];
-    /* 022 */ u8 mUnk_22;
-    /* 023 */ u8 mUnk_23;
-    /* 024 */ u16 mUnk_24;
-    /* 026 */ u8 mUnk_26;
-    /* 027 */ u8 mUnk_27;
-    /* 028 */ u8 mUnk_28;
-    /* 029 */ u8 pad_29[0xab];
-    /* 0d4 */ s32 mUnk_d4;
-    /* 0d8 */ u8 mUnk_d8[0x1c];
-    /* 0f4 */ struct Unk02052da4 *mUnk_f4;
-    /* 0f8 */ CActor mUnk_f8;
-    /* 2cc */ s32 mUnk_2cc;
-    /* 2d0 */ s32 mUnk_2d0;
-    /* 2d4 */ s32 mUnk_2d4;
-    /* 2d8 */ s32 mUnk_2d8;
-    /* 2dc */ CActor *mUnk_2dc;
-    /* 2e0 */ struct Unkov003_020eaed4B *mUnk_2e0;
-    /* 2e4 */ u8 pad_2e4[0x1d0];
-    /* 4b4 */ struct Unkov003_0211e4dc_27 mUnk_4b4;
-    /* 4ec */ struct Unkov003_020eb4f4 *mUnk_4ec;
-    /* 4f0 */ struct Unkov003_020eae54_2 *mUnk_4f0;
-    /* 4f4 */ struct Unkov003_020ea02cB *mUnk_4f4;
-    /* 4f8 */ u16 *mUnk_4f8;
-};
-
 struct Unkov003_020ead48_4 {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -184,7 +146,7 @@ struct Unkov003_020ead48_4 {
     /* ec4 */ CActor *mUnk_ec4;
     /* ec8 */ struct Unkov003_020ea0b8 *mUnk_ec8;
     /* ecc */ u8 pad_ecc[0x4];
-    /* ed0 */ struct Unkov003_020ea02c_5 *mUnk_ed0;
+    /* ed0 */ Unkov003_020ea56cV *mUnk_ed0;
     /* ed4 */ u8 pad_ed4[0x1];
     /* ed5 */ u8 mUnk_ed5;
     /* ed6 */ s8 mUnk_ed6;
@@ -211,7 +173,7 @@ static inline s32 func_ov003_020ebe90_inline(CActor *a0) {
 }
 
 void func_ov003_020ebe90(struct Unkov003_020ead48_4 *a0, s32 a1) {
-    struct Unkov003_020ea02c_5 *v1;
+    Unkov003_020ea56cV *v1;
     CActor *v2;
     s32 v3;
     CActor *v4;
@@ -582,7 +544,7 @@ void func_ov003_020ec714(struct Unkov003_020ec714Z *a0) {
 }
 
 void func_ov003_020ec748(struct Unkov003_020ead48_4 *a0, struct Unkov003_020ead48_4 *a1, s32 a2) {
-    struct Unkov003_020ea02c_5 *v1;
+    Unkov003_020ea56cV *v1;
     CActor *v2;
     CActor *v3;
 
@@ -591,7 +553,7 @@ void func_ov003_020ec748(struct Unkov003_020ead48_4 *a0, struct Unkov003_020ead4
     a0->mUnk_10 = a2;
     v1 = a0->mUnk_ed0;
     if (v1) {
-        func_ov003_020ead48((struct Unkov003_020ea56cV *) v1, (struct Unkov003_020ead48 *) a1, a2);
+        func_ov003_020ead48(v1, (struct Unkov003_020ead48 *) a1, a2);
         v2 = a0->mUnk_ec0;
         v2->func_v9(a0->mUnk_00, a0->mUnk_04);
         func_02010968(a0->mUnk_ec0, a2);

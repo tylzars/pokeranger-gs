@@ -46,7 +46,7 @@ void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1) {
             if (v2 != 0) {
                 a0->mUnk_180c = 0;
             }
-            if (func_ov003_020da8bc((struct Unkov003_020da4c8 *) a0) == 1) {
+            if (func_ov003_020da8bc(a0) == 1) {
                 ((CCapturePichuSupportBigIcon *) &a0->mUnk_1610)->func_ov003_020dc884();
                 a0->mUnk_00 = 2;
                 a0->mUnk_17fc |= 0x40;
@@ -204,19 +204,6 @@ struct Unkov003_020db394_2 {
     /* 1428 */ u8 pad_1428[0x4];
     /* 142c */ s32 mUnk_142c;
     /* 1430 */ s32 mUnk_1430;
-};
-
-struct Unkov003_020da4c8 {
-    /* 0000 */ u8 mUnk_00;
-    /* 0001 */ u8 pad_01[0x3];
-    /* 0004 */ struct Unkov003_020db394_2 mUnk_04;
-    /* 1438 */ u8 pad_1438[0x1d8];
-    /* 1610 */ struct Unkov003_020dc3b0_2 mUnk_1610;
-    /* 17fc */ s32 mUnk_17fc;
-    /* 1800 */ s32 mUnk_1800;
-    /* 1804 */ s32 mUnk_1804;
-    /* 1808 */ s32 mUnk_1808;
-    /* 180c */ s32 mUnk_180c;
 };
 
 struct Unkov002_0210b5bc_25 {
@@ -925,7 +912,7 @@ void func_ov003_020da888(struct Unkov003_020da888 *a0, s32 a1) {
     a0->mUnk_17fc = a0->mUnk_17fc | 4;
 }
 
-s32 func_ov003_020da8bc(struct Unkov003_020da4c8 *a0) {
+s32 func_ov003_020da8bc(Unkov003_020da348 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -1026,7 +1013,7 @@ s32 func_ov003_020daa50(struct Unkov003_020daa50 *a0) {
         return 8;
     }
     ((CCapturePichuSupport *) &a0->mUnk_04)->func_ov003_020db504();
-    func_ov003_020dc90c((struct Unkov003_020dc3b0 *) &a0->mUnk_1610);
+    func_ov003_020dc90c((CCapturePichuSupportBigIcon *) &a0->mUnk_1610);
     a0->mUnk_00 = 9;
     return 9;
 }

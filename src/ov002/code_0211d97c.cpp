@@ -706,7 +706,7 @@ s32 func_ov002_0211dbb0(struct Unkov002_0211dbb0 *a0) {
     if (v1) {
         func_02010a04((CSkyCapturePokemon *) v1, 1, 0);
         v1->func_v5(2, 0);
-        func_ov002_020febf0((struct Unkov002_020febf0Y *) v1, (struct Unkov002_020febf0X *) &sp0, v2);
+        func_ov002_020febf0((struct Unkov002_020febf0Y *) v1, (Unk020031ac *) &sp0, v2);
     }
     return 0;
 }

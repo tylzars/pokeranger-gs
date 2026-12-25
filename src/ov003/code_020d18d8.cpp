@@ -575,18 +575,6 @@ struct Unkov003_020d1ca0 {
     /* 50 */ s32 mUnk_50;
 };
 
-struct Unkov003_0211e4dc_16 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ s32 mUnk_34;
-};
-
 struct Unk02002330_11 {
     /* 00 */ u8 pad_00[0x70];
     /* 70 */ s32 mUnk_70;
@@ -632,7 +620,7 @@ extern u8 data_ov003_0211e4a4[];
 void CCaptureContext::func_v2(s32 a1) {
     mUnk_50 = a1;
     func_v10();
-    func_0200e4f0((struct Unk0200e724Z *) ((struct Unkov003_0211e4dc_16 *) &data_ov003_0211e4dc), 0x80);
+    func_0200e4f0((struct Unk0200e724Z *) ((CCaptureActorDataManage *) &data_ov003_0211e4dc), 0x80);
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e4a4, 0x40);
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e46c, 8);
     ((CCaptureContext *) this)->func_ov003_020d1d38();
@@ -856,11 +844,6 @@ static inline struct Unkov003_020d2320B *func_ov003_020d2320_inline(s32 a) {
     return (struct Unkov003_020d2320B *) (a + 0x13c);
 }
 
-struct Unkov003_020d2320 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-};
-
 void CCaptureContext::func_ov003_020d2320() {
     struct Unkov003_020d2320B *p = func_ov003_020d2320_inline((s32) &data_020b797c);
 
@@ -880,9 +863,9 @@ void CCaptureContext::func_ov003_020d2320() {
         data_020bd31c->mUnk_2228 = 1;
     }
     {
-        struct Unkov003_020d2320 *v6 = (struct Unkov003_020d2320 *) &data_020b7b38;
+        CCaptureBG *v6 = (CCaptureBG *) &data_020b7b38;
 
-        ((CCaptureBG *) v6)->func_02041e98(p->mUnk_02);
+        v6->func_02041e98(p->mUnk_02);
         v6->mUnk_04 = -0x200;
     }
     if (p->mUnk_04 != 0) {

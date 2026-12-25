@@ -835,72 +835,6 @@ struct Unk02056d9cB_2 {
     /* 00 */ struct Unk02056d9cD_2 mUnk_00;
 };
 
-struct Unk02010b3c_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ struct Unk02010b3cB_2 mUnk_24;
-    /* 34 */ u8 pad_34[0x4];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u16 mUnk_74;
-    /* 76 */ u8 pad_76[0x2];
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s16 mUnk_80;
-    /* 82 */ u8 pad_82[0x2];
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ u8 mUnk_98;
-    /* 99 */ u8 mUnk_99;
-    /* 9a */ u8 mUnk_9a;
-    /* 9b */ u8 pad_9b[0x1];
-    /* 9c */ u16 mUnk_9c;
-    /* 9e */ u16 mUnk_9e;
-    /* a0 */ u16 mUnk_a0;
-    /* a2 */ u8 pad_a2[0x2];
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ struct Unk02056d9c_2 mUnk_bc;
-    /* d8 */ u16 mUnk_d8;
-    /* da */ u16 mUnk_da;
-    /* dc */ s32 mUnk_dc;
-    /* e0 */ s32 mUnk_e0;
-    /* e4 */ u8 mUnk_e4;
-    /* e5 */ u8 pad_e5[0x3];
-    /* e8 */ struct Unk02056d9cB_2 mUnk_e8;
-    /* f4 */ u8 mUnk_f4;
-    /* f5 */ u8 pad_f5[0x3];
-    /* f8 */ u8 mUnk_f8;
-    /* f9 */ u8 mUnk_f9;
-};
-
 struct Unkov002_020fe91c {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ s32 (*mUnk_18)(...);
@@ -987,7 +921,7 @@ struct Unkov002_020f7d84_2 {
 // non-matching: frame, order
 void CFieldActor::func_v20(struct Unk02010a20T *param_1) {
     struct Unkov002_020f7d84_2 *a0 = (struct Unkov002_020f7d84_2 *) this;
-    struct Unk02010b3c_2 *a1 = (struct Unk02010b3c_2 *) param_1;
+    Unk02010a20T *a1 = (Unk02010a20T *) param_1;
     struct Unkov002_020d3894B_6 *v1;
     s32 v2;
     s32 v3;
@@ -997,7 +931,7 @@ void CFieldActor::func_v20(struct Unk02010a20T *param_1) {
     s32 (*v6)(...);
     struct Unkov002_020f7d84Y sp0;
 
-    ((CActor *) a0)->CActor::func_v20((struct Unk02010a20T *) a1);
+    ((CActor *) a0)->CActor::func_v20(a1);
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f == 0) {
         return;
     }

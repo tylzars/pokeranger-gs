@@ -463,15 +463,6 @@ struct Unk0200fe58C_3 {
     /* 0c */ s32 *mUnk_0c;
 };
 
-struct Unk020ab4a0_6 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-};
-
 void CSkyEnvEffect::func_v3() {
     struct Unk0200fe58C_3 *v1;
     s32 v2;
@@ -514,7 +505,7 @@ void CSkyEnvEffect::func_v3() {
     func_02011598((struct Unk02011598Y *) &mUnk_148, *(s32 *) sp10, *(s32 *) spc, CActor::func_v21(), v4, v5, 1);
     func_ov003_0210f5f0((struct Unkov003_0210f5f0 *) &mUnk_1f4, *(s32 *) sp10, *(s32 *) spc, v7, CActor::func_v21(),
                         (struct Unk0201071cF *) v4, 0);
-    func_0200ce9c((struct Unk0200ce64 *) ((struct Unk020ab4a0_6 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_1f4);
+    func_0200ce9c((struct Unk0200ce64 *) ((Unk0200ce64 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_1f4);
 }
 
 s32 func_ov003_0210f5c8(struct Unk020106e8 *a0, struct Unk0207178c *a1) {

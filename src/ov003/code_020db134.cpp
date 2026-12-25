@@ -174,7 +174,7 @@ void CCapturePichuSupport::func_ov003_020db504() {
         case 2:
         case 3:
             data_020b617c.func_02021c60(0x7f, 0x1e);
-            func_ov003_020dbfcc((struct Unkov003_020dbfccV *) this);
+            func_ov003_020dbfcc(this);
             sp0.mUnk_00 = 0x40000;
             sp0.mUnk_04 = 0xe0000;
             func_v12(&sp0, 0x2000);
@@ -305,7 +305,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                 return;
             }
             mUnk_1f0 = v15;
-            ((CCapturePichuSupport *) this)->func_ov003_020db6ac();
+            func_ov003_020db6ac();
             break;
         }
         case 4:
@@ -316,7 +316,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
             if (v3 > 0) {
                 return;
             }
-            ((CCapturePichuSupport *) this)->func_ov003_020db4ec();
+            func_ov003_020db4ec();
             return;
     }
 }
@@ -352,7 +352,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
                 return;
             }
             mUnk_1f0 = v5;
-            ((CCapturePichuSupport *) this)->func_ov003_020db6ac();
+            func_ov003_020db6ac();
             break;
         }
         case 4:
@@ -363,7 +363,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
             if (v3 > 0) {
                 return;
             }
-            ((CCapturePichuSupport *) this)->func_ov003_020db4ec();
+            func_ov003_020db4ec();
             return;
     }
 }
@@ -399,7 +399,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
                 return;
             }
             mUnk_1f0 = v5;
-            ((CCapturePichuSupport *) this)->func_ov003_020db6ac();
+            func_ov003_020db6ac();
             break;
         }
         case 4:
@@ -410,7 +410,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
             if (v3 > 0) {
                 return;
             }
-            ((CCapturePichuSupport *) this)->func_ov003_020db4ec();
+            func_ov003_020db4ec();
             return;
     }
 }
@@ -445,7 +445,7 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
             if (v3 > 0) {
                 return;
             }
-            ((CCapturePichuSupport *) this)->func_ov003_020db4ec();
+            func_ov003_020db4ec();
             break;
     }
 }

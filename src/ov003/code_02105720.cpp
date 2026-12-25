@@ -740,12 +740,6 @@ struct Unkov003_0210e2d0 {
     /* 24 */ s32 mUnk_24;
 };
 
-struct Unkov003_021058a0 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov003_0210e2d0 mUnk_08;
-};
-
 struct Unkov003_0210d99c_2 {
     /* 000 */ u8 pad_00[0x1e8];
     /* 1e8 */ s32 mUnk_1e8;
@@ -816,18 +810,9 @@ struct Unkov003_02114a88_3 {
     /* cdc */ s32 mUnk_cdc;
 };
 
-struct Unkov003_021058a0B_2 {
-    /* 0000 */ u8 pad_00[0x18];
-    /* 0018 */ struct Unkov003_0210d99c_2 mUnk_18;
-    /* 08cc */ u8 pad_8cc[0x57c];
-    /* 0e48 */ s32 mUnk_e48;
-    /* 0e4c */ u8 pad_e4c[0x440];
-    /* 128c */ struct Unkov003_02114a88_3 mUnk_128c;
-};
-
 void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
-    struct Unkov003_021058a0 *a0 = (struct Unkov003_021058a0 *) this;
-    struct Unkov003_021058a0B_2 *a1 = (struct Unkov003_021058a0B_2 *) param_1;
+    CSkyNormalState *a0 = this;
+    CStaffrollContext *a1 = (CStaffrollContext *) param_1;
     struct Unk020b617c_46 *v1;
 
     ::func_ov003_0210e2d0((struct Unkov003_0210e2d0Y *) &a0->mUnk_08, (struct Unkov003_0210e2d0X *) a1);
@@ -877,63 +862,6 @@ CSkyNormalState::~CSkyNormalState() {}
 
 CSkyCaptureState::CSkyCaptureState() {}
 
-struct Unk020c15a8_9 {
-    /* 000 */ struct Unkov002_0210d3ecD *mUnk_00;
-    /* 004 */ u32 mUnk_04;
-    /* 008 */ struct Unk0200e470 **mUnk_08;
-    /* 00c */ u32 mUnk_0c;
-    /* 010 */ s32 *mUnk_10;
-    /* 014 */ struct Unk0200e470 *mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x4];
-    /* 028 */ struct Unk0200e470 *mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ u8 mUnk_30[0xc];
-    /* 03c */ u8 mUnk_3c[0x10];
-    /* 04c */ s32 mUnk_4c;
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 pad_6c[0x3c0];
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
-    /* 434 */ s32 mUnk_434[8];
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ u8 mUnk_45c[0x10];
-    /* 46c */ s32 mUnk_46c;
-    /* 470 */ s32 mUnk_470;
-    /* 474 */ u8 mUnk_474[0x24];
-    /* 498 */ u8 mUnk_498[0x204];
-    /* 69c */ s8 mUnk_69c;
-    /* 69d */ u8 pad_69d[0x1f];
-    /* 6bc */ s32 mUnk_6bc;
-};
-
-struct Unkov003_02105a68 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-};
-
 struct Unkov003_02105a68B {
     /* 0000 */ u8 pad_00[0x2c4];
     /* 02c4 */ s32 mUnk_2c4;
@@ -953,7 +881,7 @@ struct Unkov003_02105a68C {
 extern u8 data_ov003_0211ce70[];
 
 void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
-    struct Unkov003_02105a68 *a0 = (struct Unkov003_02105a68 *) this;
+    CSkyCaptureState *a0 = this;
     struct Unkov003_02105a68B *a1 = (struct Unkov003_02105a68B *) param_1;
     struct Unk020b617c_46 *v1 __attribute__((aligned(4)));
     struct Unk020b617c_46 *v2;
@@ -980,7 +908,7 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     if ((a1->mUnk_e48 & 0x800) != 0) {
         *(u32 *) &a1->mUnk_e48 &= ~0x400;
         *(u32 *) &a1->mUnk_e48 &= ~0x800;
-        func_02063894((CTutorialManage *) ((struct Unk020c15a8_9 *) &data_020c15a8), (u8 *) data_ov003_0211ce70);
+        func_02063894((CTutorialManage *) ((CTutorialManage *) &data_020c15a8), (u8 *) data_ov003_0211ce70);
     }
     func_ov003_020d0b9c();
     a0->mUnk_0c = 1;

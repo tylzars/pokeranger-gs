@@ -514,7 +514,7 @@ void func_ov003_020e0ebc(struct Unkov003_020dd790 *a0) {
                 a0->mUnk_170.mUnk_48 = 1;
                 a0->mUnk_170.mUnk_4a = 0;
                 func_ov003_020e2e08((struct Unkov003_020e2e08 *) a0, 0x218);
-                func_ov003_020df904((struct Unkov003_020df904 *) a0, 1);
+                func_ov003_020df904((Unkov003_020dd790 *) a0, 1);
             }
         }
     } else {

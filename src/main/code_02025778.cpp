@@ -115,13 +115,7 @@ struct Unk02025d04X {
     /* 28 */ s32 (*mUnk_28)(...);
 };
 
-struct Unk02025d04W {
-    /* 000 */ struct Unk02025d04Y *mUnk_00[64];
-    /* 100 */ struct Unk02025d04Y *mUnk_100[442];
-    /* 7e8 */ struct Unk02025d04X **mUnk_7e8;
-};
-
-void func_02025d04(struct Unk02025d04W *a0, s32 a1, void *a2, s32 a3) {
+void func_02025d04(UnkStruct_020287f4 *a0, s32 a1, void *a2, s32 a3) {
     if (a0->mUnk_7e8) {
         ((CEnvEffectBase *) a0->mUnk_7e8)->func_v10((struct Unk0202ba6cW *) a2, 0);
     }
