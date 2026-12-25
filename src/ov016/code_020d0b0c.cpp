@@ -1,4 +1,5 @@
 #include "ov016/code_020d0b0c.h"
+#include "ov016/code_020d19b0_ov016.h"
 #include "types.h"
 #include "main/code_0200148c.h"
 #include "main/code_0200910c.h"
@@ -6,7 +7,7 @@
 #include "main/code_02022580.h"
 #include "main/code_0205c43c.h"
 
-s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
+s32 CFieldMenuScene::func_v2() {
     struct Unk02001d9c *p = data_020aa19c.func_02001d9c();
     UnkStruct_020aa770 *r = &data_020aa770;
     UnkStruct_020b617c *t = &data_020b617c;
@@ -45,7 +46,7 @@ s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
             t->func_0202208c(0xf2);
             mUnk_250c = mUnk_2508;
             mUnk_2508 = a;
-            func_ov016_020d19e0();
+            func_ov016_020d19e0((s32) this);
             return -2;
         }
         struct Unk020d0b0c f[9] = {
@@ -62,7 +63,7 @@ s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
                     mUnk_2504 = i;
                     mUnk_250c = mUnk_2508;
                     mUnk_2508 = i;
-                    func_ov016_020d19e0();
+                    func_ov016_020d19e0((s32) this);
                     break;
                 }
             }

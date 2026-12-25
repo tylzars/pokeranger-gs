@@ -9,6 +9,7 @@ class CFieldMenuScene : public CScene {
 public:
     CFieldMenuScene();
     virtual ~CFieldMenuScene();
+    virtual s32 func_v2();
     virtual s32 func_v13();
     virtual void func_v9();
     virtual void func_v10();
@@ -17,8 +18,18 @@ public:
     virtual void func_v5();
     virtual void func_v7(s32 a1);
 
-    /* 0010 */ u8 pad_10[0x4];
+    /* 0010 */ s32 mUnk_10;
     /* 0014 */ UnkStruct_02016094 mUnk_14;
     /* 239c */ UnkStruct_0205f6c8 mUnk_239c;
-    /* 24e4 */ u8 pad_24e4[0x2c];
+    /* 24e4 */ s32 mUnk_24e4;
+    /* 24e8 */ s32 mUnk_24e8;
+    /* 24ec */ s32 mUnk_24ec;
+    /* 24f0 */ s32 mUnk_24f0;
+    /* 24f4 */ s32 mUnk_24f4;
+    /* 24f8 */ s32 mUnk_24f8;
+    /* 24fc */ s32 mUnk_24fc;
+    /* 2500 */ s32 mUnk_2500;
+    /* 2504 */ s32 mUnk_2504;
+    /* 2508 */ s32 mUnk_2508;
+    /* 250c */ s32 mUnk_250c;
 };
