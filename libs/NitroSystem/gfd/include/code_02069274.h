@@ -2,6 +2,11 @@
 
 #include "types.h"
 
+#define FRM_TEX_REGION_FULL_END 0x20000
+#define FRM_TEX_REGION_HALF_END 0x10000
+#define FRM_TEX_REGION_4X4_FIRST 0
+#define FRM_TEX_REGION_4X4_SECOND 3
+
 // A VRAM transfer task: the type that selects the transfer function, the source, the destination and the size.
 typedef struct NNSGfdVramTransferTask {
     /* 00 */ u32 mType;

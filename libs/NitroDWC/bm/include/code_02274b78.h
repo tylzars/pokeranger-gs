@@ -3,6 +3,11 @@
 #include "types.h"
 #include "os_reset.h"
 
+#define NVRAM_STATE_PAGE_WRITE 3
+#define NVRAM_STATE_CHECK_WRITE_ENABLED 4
+#define NVRAM_STATE_WAIT_WRITE_DONE 5
+#define NVRAM_STATE_WRITE_FAILED 6
+
 #define NVRAM_STATE_READ 1
 
 #define NVRAM_STATE_WRITE_ENABLE 2

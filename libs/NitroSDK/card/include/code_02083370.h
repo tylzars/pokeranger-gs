@@ -3,6 +3,11 @@
 #include "types.h"
 #include "code_02068e10.h"
 
+#define BACKUP_DEVICE_LARGE_SECTOR_SIZE 0x10000
+#define ACCESS_TASK_THREAD_PRIORITY 4
+#define ROM_READ_PAGE_SIZE 0x200
+#define ROM_CARD_LAST_DMA_CHANNEL 3
+
 typedef struct CardCommandArg {
     /* 00 */ s32 mResult;
     /* 04 */ s32 mType;

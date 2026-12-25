@@ -6,6 +6,8 @@
 #include "code_02068e10.h"
 #include "code_0206ef2c.h"
 
+#define ARCHIVE_SYNC_COMMAND_BITS_MASK 0x1fc
+
 typedef struct UnkStruct_020c84e8 {
     /* 00 */ FSArchive *mUnk_00;
     /* 04 */ FileCommandData mUnk_04;

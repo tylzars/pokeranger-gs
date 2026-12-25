@@ -3,6 +3,8 @@
 #include "types.h"
 #include "code_020680f0.h"
 
+#define FRM_HEAP_BODY(heap) ((NNSiFndFrmHeapHead *) (1 + (heap)))
+
 // A state recorded in a frame heap: the tag name and both allocation positions, chained through mPrevState.
 typedef struct NNSiFndFrmHeapState {
     /* 00 */ u32 mTagName;

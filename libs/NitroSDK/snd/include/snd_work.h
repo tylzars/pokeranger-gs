@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#define KEY_SPLIT_ARRAY_LENGTH 8
+
 typedef struct {
     /* 00 */ s16 variable[16];
     /* 20 */ u32 tickCounter;

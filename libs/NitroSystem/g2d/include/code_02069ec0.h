@@ -3,6 +3,14 @@
 #include "types.h"
 #include "code_020680f0.h"
 
+#define CELL_ANIM_PLAY_FROM_SEQUENCE 0
+#define CELL_ANIM_PLAY_ONCE 1
+#define CELL_ANIM_PLAY_REPEAT 2
+#define CELL_ANIM_PLAY_BOUNCE_ONCE 3
+#define CELL_ANIM_PLAY_BOUNCE_REPEAT 4
+#define CELL_ANIM_TYPE_MASK 0xff
+#define FONT_FILE_MAGIC 0x4e465452
+
 // Element of an animation sequence: mPContent is the address of the record of the frame, mFrames how long it lasts.
 typedef struct NNSG2dAnimFrameData {
     /* 00 */ u32 mPContent;

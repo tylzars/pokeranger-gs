@@ -7,6 +7,8 @@
 #include "code_02068e10.h"
 #include "code_0206ef2c.h"
 
+#define ACCESS_FLAG_INITIALIZED 0x1
+
 #define ACCESS_FLAG_REQUEST_SETUP_STARTED 0x2
 
 #define ACCESS_FLAG_REQUEST_PENDING 0x20

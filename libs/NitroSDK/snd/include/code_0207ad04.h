@@ -6,6 +6,10 @@
 #include "sound_main_init_and_channel_locks.h"
 #include "code_0206ef2c.h"
 
+#define SOUND_COMMAND_ID_PASS_WORK_POINTER 0x1d
+#define SND_PXI_PROC 1
+#define SND_COMMAND_POOL_SIZE 256
+
 typedef struct UnkStruct_020c6920 {
     /* 00 */ SNDCommand *mUnk_00;
     /* 04 */ u32 mUnk_04;

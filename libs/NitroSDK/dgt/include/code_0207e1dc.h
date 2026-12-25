@@ -3,6 +3,8 @@
 #include "types.h"
 #include "code_0207e01c.h"
 
+#define HASH_BLOCK_BIT_COUNT_OFFSET 0x38
+
 // The running state of a hash: five mWords, the bit count (mBitCountLow, mBitCountHigh), the number of buffered bytes
 // (mBufferLen) and the 64-byte mMessageBlock they sit in.
 typedef struct DGTHash2Context {

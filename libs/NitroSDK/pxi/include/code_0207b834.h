@@ -7,6 +7,8 @@
 #include "code_02068e10.h"
 #include "code_0206ef2c.h"
 
+#define TEST_BIT(v, n) (((1 << (n)) & (v)) != 0)
+
 #define FILE_STAT_BUSY 0x01
 
 #define FS_FILE_CANCEL_REQUESTED 0x02

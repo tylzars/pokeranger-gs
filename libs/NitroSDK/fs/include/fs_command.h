@@ -9,6 +9,10 @@
 #include "code_02068e10.h"
 #include "code_0206ef2c.h"
 
+#define ARCHIVE_NAME_SINGLE_CHAR_MAX 0xff
+#define ARCHIVE_NAME_DOUBLE_CHAR_MAX 0xff00
+#define FILE_DIR_ID_MASK 0xfff
+
 #define FS_NAME_MAX 0x7f
 
 #define ARCHIVE_COMMAND_MOVE_DIR_CURSOR 2

@@ -4,6 +4,12 @@
 #include "code_02076c40.h"
 #include "code_02076f40.h"
 
+#define SYSTEM_BUTTON_XY_CLOSED 0x8000
+#define gBootInfo (&SYSTEM_WORK->mWmBootBuf)
+#define OS_ARENA_INFO_BASE 0x27ffda0
+#define BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD 2
+#define SYSTEM_WORK ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
+
 typedef struct CARDRomRegion {
     /* 00 */ u32 mOffset;
     /* 04 */ u32 mLength;

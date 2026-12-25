@@ -3,6 +3,17 @@
 #include "types.h"
 #include "formatted_text_to_buffer.h"
 
+#define FILE_MODE_READ 0x1
+#define FILE_MODE_WRITE 0x2
+#define FILE_BUFFER_MODE_NONE 0
+#define FILE_BUFFER_MODE_LINE 1
+#define FILE_BUFFER_MODE_FULL 2
+#define FILE_KIND_WITH_WRITE_HOOK 2
+#define FILE_STATE_IDLE 0
+#define FILE_STATE_WRITING 1
+#define FILE_STATE_READING 2
+#define FILE_STATE_READING_EXTRA_FIRST 3
+
 typedef struct FormatPutTarget {
     /* 00 */ char *mBuffer;
     /* 04 */ size_t mSize;

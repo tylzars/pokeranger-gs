@@ -4,6 +4,9 @@
 #include "os_reset.h"
 #include "code_0207f908.h"
 
+#define MICROPHONE_BUFFER_ALIGNMENT_MASK 0x1f
+#define MICROPHONE_MIN_SAMPLING_RATE 0x400
+
 #define PM_PXI_TAG 8
 
 // Words in shared memory: a frame counter the other processor advances, and a status word.

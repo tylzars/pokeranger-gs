@@ -6,6 +6,13 @@
 #include "code_020788a0.h"
 #include "code_0206ef2c.h"
 
+#define MEM_REGION_MAIN_RAM 0
+#define MEM_REGION_MAIN_RAM_EXTRA 2
+#define MEM_REGION_ITCM 3
+#define MEM_REGION_DTCM 4
+#define MEM_REGION_SHARED 5
+#define MEM_REGION_WRAM 6
+
 #define reg_OS_TM1CNT_L (*(vu16 *) 0x04000104)
 
 #define reg_OS_TM1CNT_H (*(vu16 *) 0x04000106)

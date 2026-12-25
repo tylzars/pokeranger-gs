@@ -2,6 +2,9 @@
 
 #include "code_020910e0.h"
 
+#define DIGIT_RECORD_MAX_DIGITS 32
+#define DOUBLE_HIGH_MANTISSA_MASK 0xfffff
+
 #define FP_NAN 1
 
 #define FP_INFINITE 2

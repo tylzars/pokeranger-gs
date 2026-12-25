@@ -2,6 +2,30 @@
 
 #include "types.h"
 
+#define FORMAT_MAX_LENGTH 0x1fd
+#define FORMAT_SPEC_INVALID 0xff
+#define FORMAT_FLOAT_DEFAULT_PRECISION 6
+#define FORMAT_HEX_FLOAT_DEFAULT_PRECISION 0xd
+#define FORMAT_POINTER_DIGITS 8
+#define RAISE_HANDLER_IGNORE ((RaiseHandlerFunc) 1)
+#define SCAN_SPEC_INVALID 0xff
+#define FORMAT_WIDE_MAX_LENGTH 0x1fd
+#define FORMAT_WIDE_SPEC_INVALID 0xffff
+#define FORMAT_WIDE_FLOAT_DEFAULT_PRECISION 6
+#define FORMAT_WIDE_POINTER_DIGITS 8
+#define offsetof(type, member) ((size_t) & ((type *) 0)->member)
+#define SWAP_BYTES(x, y, sz)                                                                                           \
+    do {                                                                                                               \
+        size_t k = (sz);                                                                                               \
+        char *sy = (y);                                                                                                \
+        char *sx = (x);                                                                                                \
+        for (; k != 0; k--) {                                                                                          \
+            char t = *sx;                                                                                              \
+            *sx++ = *sy;                                                                                               \
+            *sy++ = t;                                                                                                 \
+        }                                                                                                              \
+    } while (0)
+
 // One function of the exception table; bit 0 of mSizeFlags: the frame data follows the entry.
 typedef struct UnwindEntry {
     /* 00 */ u32 mFunction;

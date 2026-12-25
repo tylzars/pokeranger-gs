@@ -4,6 +4,12 @@
 #include "code_02068e10.h"
 #include "code_02274d3c_types.h"
 
+#define HEAP_FLAG_ALLOC_HOOK 0x400
+#define HEAP_FLAG_FREE_HOOK 0x800
+#define HEAP_FLAG_LOCK_ANY_PROC_MODE 0x2000
+#define HEAP_FLAG_HALT_ON_ZERO_RESULT 0x4000
+#define RES (mgr->mRenderStateEmitter->mResource->mEmitterSettings)
+
 struct Unk022a09c8 {
     /* 000 */ u8 mUnk_00;
     /* 001 */ u8 mUnk_01;

@@ -3,6 +3,8 @@
 #include "types.h"
 #include "code_02074f54.h"
 
+#define G3X_MTXMODE_POSITION_VECTOR 2
+
 // 4x4 matrix, row-major.
 typedef struct {
     fx32 _[16];

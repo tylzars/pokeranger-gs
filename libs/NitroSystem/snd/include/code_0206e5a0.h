@@ -4,6 +4,13 @@
 #include "code_020680f0.h"
 #include "code_0206ca58.h"
 
+#define SOUND_OUTPUT_EFFECT_NONE 0
+#define SOUND_OUTPUT_EFFECT_SURROUND 1
+#define SOUND_OUTPUT_EFFECT_HEADPHONE 2
+#define SOUND_OUTPUT_EFFECT_MONO 3
+#define SOUND_CAPTURE_CHANNEL_BITS 0xa
+#define SOUND_CAPTURE_UNIT_BITS 0x3
+
 typedef struct Unk0206e5a0 {
     /* 00 */ u8 mUnk_00[8];
     /* 08 */ s32 mUnk_08;

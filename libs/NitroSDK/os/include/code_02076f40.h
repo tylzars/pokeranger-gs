@@ -3,6 +3,8 @@
 #include "types.h"
 #include "code_02068e10.h"
 
+#define IRQ_STACK_BOTTOM (HW_DTCM + 0x3f80 - (u32) SDK_IRQ_STACKSIZE)
+
 #define OS_IRQ_MODE 0x12
 
 // The thread switch callback type.

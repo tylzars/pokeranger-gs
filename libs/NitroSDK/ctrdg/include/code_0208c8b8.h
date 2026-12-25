@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+#define CARTRIDGE_NO_ID_HALFWORD 0xffff
+#define CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD 0x96
+
 typedef struct CTRDGWork {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;

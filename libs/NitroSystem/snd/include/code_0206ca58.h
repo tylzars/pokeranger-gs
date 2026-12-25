@@ -3,6 +3,9 @@
 #include "types.h"
 #include "code_020680f0.h"
 
+#define SOUND_SEQ_TYPE_NONE 0
+#define SOUND_SEQ_TYPE_ARCHIVE 2
+
 typedef struct NNSSndPlayer NNSSndPlayer;
 
 typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;

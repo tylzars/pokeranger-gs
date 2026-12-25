@@ -3,6 +3,12 @@
 #include "registers.h"
 #include "types.h"
 
+#define G3_CMD_LOAD_MTX44 0x16
+#define G3_CMD_LOAD_MTX43 0x17
+#define G3_CMD_MULT_MTX33 0x1a
+#define GX_DISPCNT_MODE_OFF 0
+#define INT_TO_Q12(x) ((x) << 12)
+
 #define TO_FIXED12(x) ((x) << 12)
 
 typedef enum { GX_BGMODE_0, GX_BGMODE_1, GX_BGMODE_2, GX_BGMODE_3, GX_BGMODE_4, GX_BGMODE_5, GX_BGMODE_6 } GXBGMode;
