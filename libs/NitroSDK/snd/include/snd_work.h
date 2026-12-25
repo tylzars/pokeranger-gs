@@ -24,6 +24,7 @@ typedef struct {
 extern "C" {
 #endif
 
+u32 SND_GetPlayerStatus(void);
 u32 SNDi_GetFinishedCommandTag(void);
 void SNDi_InitSharedWork(SNDSharedWork *work);
 

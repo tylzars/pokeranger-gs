@@ -12,6 +12,21 @@ asm void MI_CpuFill8(void *dest, u8 data, u32 size);
 u16 WM_GetAID(void);
 u16 WM_GetConnectedAIDs(void);
 
+s32 WM_SetIndCallback(WirelessMessageCallback callback) {
+    u32 e;
+    s32 r;
+
+    e = OS_DisableInterrupts();
+    r = WMi_CheckInitialized();
+    if (r != 0) {
+        OS_RestoreInterrupts(e);
+        return r;
+    }
+    func_02084ab0()->mUnk_0c8 = callback;
+    OS_RestoreInterrupts(e);
+    return 0;
+}
+
 int WM_SetPortCallback(u32 port, WMCallback callback, void *arg) {
     WMInd enabled;
     u32 e;

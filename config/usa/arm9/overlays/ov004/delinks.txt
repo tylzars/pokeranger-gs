@@ -1238,7 +1238,7 @@ src/ov004/code_0229768c.cpp:
 // provisional: file name and boundaries
 src/ov004/code_02297ef4.c:
     complete
-    .text       start:0x02297ef4 end:0x02297f20
+    .text       start:0x02297ecc end:0x02297f20
 
 // provisional: file name and boundaries
 src/ov004/code_02297f20.cpp:

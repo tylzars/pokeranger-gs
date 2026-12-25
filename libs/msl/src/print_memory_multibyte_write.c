@@ -1,7 +1,6 @@
 #include "print_memory_multibyte_write.h"
 
 int fflush(FILE *stream);
-extern FILE gStdioFiles[3];
 
 int FflushAll(void) {
     int result;

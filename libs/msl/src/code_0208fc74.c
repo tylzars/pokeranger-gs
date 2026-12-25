@@ -15,7 +15,7 @@ void *memchr(const void *source, s32 value, u32 total);
 char *strchr(const char *s, int c);
 
 /* format engine: hands each piece of output to cb(arg, text, length) and returns the total length, -1 on failure */
-size_t FormatOutput(int (*cb)(void *, const char *, size_t), void *arg, const char *fmt, char *ap) {
+size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const char *fmt, char *ap) {
     int count, v, len, n;
     FmtSpec spec;
     long long ll;
@@ -270,7 +270,7 @@ size_t FormatOutput(int (*cb)(void *, const char *, size_t), void *arg, const ch
     return total;
 }
 
-void *FormatPutFwrite(void *file, const char *text, u32 count) {
+void *FormatPutFwrite(void *file, const char *text, size_t count) {
     if (count != func_0208ddf8(text, 1, count, file)) {
         file = 0;
     }
@@ -278,7 +278,7 @@ void *FormatPutFwrite(void *file, const char *text, u32 count) {
 }
 
 /* formatter output callback: appends to a bounded buffer */
-int AppendToBuffer(void *arg, const char *src, size_t n) {
+void *AppendToBuffer(void *arg, const char *src, size_t n) {
     FormatPutTarget *c = arg;
     size_t pos = c->mWrittenCount;
     size_t size = c->mSize;
@@ -287,5 +287,5 @@ int AppendToBuffer(void *arg, const char *src, size_t n) {
     }
     memcpy(c->mBuffer + pos, src, n);
     c->mWrittenCount += n;
-    return 1;
+    return (void *) 1;
 }

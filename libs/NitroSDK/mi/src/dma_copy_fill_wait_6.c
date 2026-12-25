@@ -2,7 +2,7 @@
 
 extern MIiGXDmaParams MIi_GXDmaParams;
 
-void MIi_DMAFastCallback(u32 arg) {
+void MIi_DMAFastCallback(void *arg) {
     u32 b;
     MIi_GXDmaParams.mIsBusy = 0;
     b = MIi_GXDmaParams.mArg;

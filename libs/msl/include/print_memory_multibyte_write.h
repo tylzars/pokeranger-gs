@@ -44,6 +44,8 @@ typedef struct FILE {
 extern "C" {
 #endif
 
+extern FILE gStdioFiles[3];
+
 int FflushAll(void);
 
 #ifdef __cplusplus

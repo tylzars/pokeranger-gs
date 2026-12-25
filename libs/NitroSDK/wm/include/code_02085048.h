@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02084568.h"
 #include "code_0206ef2c.h"
+#include "code_02085794.h"
 
 // Indication block (0x44 bytes) handed to the indication callbacks.
 typedef struct {
@@ -26,6 +27,7 @@ typedef struct {
 extern "C" {
 #endif
 
+s32 WM_SetIndCallback(WirelessMessageCallback callback);
 int WM_SetPortCallback(u32 port, WMCallback callback, void *arg);
 int WM_ReadStatus(void *statusBuf);
 int WM_GetMPSendBufferSize(void);

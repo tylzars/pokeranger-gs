@@ -54,6 +54,7 @@
 #define reg_G3X_FOG_TABLE_0 (*(vu32 *) 0x04000360)
 #define reg_G3X_GXFIFO (*(vu32 *) 0x04000400)
 #define reg_G3_MTX_MULT_3x3 (*(vu32 *) 0x04000468)
+#define reg_G3X_GXSTAT (*(vu32 *) 0x04000600)
 #define reg_GXS_DB_DISPCNT (*(vu32 *) 0x04001000)
 #define reg_G2S_DB_BG0CNT (*(vu16 *) 0x04001008)
 #define reg_G2S_DB_BG1CNT (*(vu16 *) 0x0400100a)

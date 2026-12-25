@@ -10,14 +10,14 @@ typedef struct MIiGXDmaParams {
     /* 10 */ void (*mCallback)(u32 a);
     /* 14 */ u32 mArg;
     /* 18 */ u32 mFifoCond;
-    /* 1c */ void (*mFifoFunc)(u32 a);
+    /* 1c */ void (*mFifoFunc)(void);
 } MIiGXDmaParams;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void MIi_DMAFastCallback(u32 arg);
+void MIi_DMAFastCallback(void *arg);
 
 #ifdef __cplusplus
 }

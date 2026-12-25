@@ -1,22 +1,97 @@
 #include "code_020885f0.h"
 #include "code_020880d8.h"
 #include "mi_memory.h"
+#include "code_020892e8.h"
+#include "code_02089514.h"
+#include "code_0208bdf4.h"
+#include "multiboot_data_pieces.h"
+#include "code_020792f0.h"
 
-extern Unk020885f0 *mbc;
 extern u32 gNextSendBlockSetMask;
 s32 func_02088118(void);
-s32 MBi_CommParentSendBlock(void);
+void func_020882b0(DataRangeLoadJob *a0);
+u32 func_0208bb94(MBiCacheList *a0, s32 a1, void *a2, u32 a3);
+void func_0208be0c(WorkerTask *a, void *b, void (*c)(void), u32 d);
+
+s32 MBi_CommParentSendBlock(void) {
+    ParentMessage m;
+    MB_BlockInfo o;
+    void *p;
+    u32 addr;
+    MBiCacheList *q;
+    DataRangeLoadJob *t;
+    MBiCacheInfo *best;
+    MBiCacheInfo *v1;
+    s32 k;
+    u8 i;
+
+    if (mbc->mEntryCount == 0) {
+        return 21;
+    }
+    i = 0;
+    do {
+        mbc->mCurFileid = (mbc->mCurFileid + 1) % 16;
+        if (mbc->mUnk_1788[mbc->mCurFileid].mUnk_5ca != 0 && mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c4 != 0) {
+            break;
+        }
+        i++;
+    } while (i < 16);
+    if (i == 16) {
+        return 21;
+    }
+    MBi_calc_sendblock(mbc->mCurFileid);
+    if (MBi_get_blockinfo(&o, &mbc->mUnk_1788[mbc->mCurFileid].mUnk_5a4, mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c0,
+                          &mbc->mUnk_1788[mbc->mCurFileid]) == 0) {
+        return 21;
+    }
+    m.mKind = PARENT_MESSAGE_BEGIN_SEND;
+    m.mFid = mbc->mCurFileid;
+    m.mSeqno = mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c0;
+    p = MBi_MakeParentSendBuffer(&m, mbc->mSendBuffer);
+    addr = (o.mOffset - ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mUnk_1788[0].mUnk_5a4.mUnk_00[o.mSegmentNo]) +
+           ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mUnk_1788[0].mUnk_5d0[o.mSegmentNo];
+    q = ((MB_CommPWork *) ((u8 *) mbc + mbc->mCurFileid * sizeof(struct Unk02087454E)))->mUnk_1788[0].mUnk_5cc;
+    if (func_0208bb94(q, addr, p, o.mSize) == 0) {
+        t = &mbc->mCurTask;
+        if (MBi_IsTaskBusy(&t->mTask) == 0) {
+            if (q->mLifetime != 0) {
+                q->mLifetime = q->mLifetime - 1;
+            } else {
+                v1 = q->mList;
+                best = 0;
+                for (k = 0; k < 4; k++) {
+                    if (v1[k].mState == 2) {
+                        if (best == 0 || best->mSrc > v1[k].mSrc) {
+                            best = &v1[k];
+                        }
+                    }
+                }
+                if (best == 0) {
+                    func_020793c0();
+                }
+                q->mLifetime = 2;
+                best->mState = 1;
+                best->mSrc = addr & ~31;
+                t->mDataRange = best;
+                t->mDataRangeTable = q;
+                func_0208be0c(&t->mTask, func_020882b0, 0, 4);
+            }
+        }
+        return 21;
+    }
+    return MBi_BlockHeaderEnd(o.mSize + 6, mbc->mUnk_1788[mbc->mCurFileid].mUnk_5c4, mbc);
+}
 
 s32 MBi_CommParentSendData(void) {
     u16 f[5];
     u16 i;
-    Unk020885f0 *p;
+    MB_CommPWork *p;
     s32 r;
 
     MIi_CpuClear16(0, f, 10);
     p = mbc;
     for (i = 1; i <= 15; i++) {
-        switch (p->mChildState[i - 1]) {
+        switch (p->mPCommState[i - 1]) {
         case 2:
             f[0] |= 1 << i;
             break;
@@ -56,25 +131,25 @@ s32 MBi_CommParentSendData(void) {
 void MBi_calc_sendblock(u32 a) {
     u16 t;
     u16 s;
-    Unk020885f0 *e;
+    MB_CommPWork *e;
 
     if (!(gNextSendBlockSetMask & (1 << a))) {
         return;
     }
-    e = (Unk020885f0 *) ((u8 *) mbc + a * 0x5d4);
-    if (e->mEntries[0].mUnk_5ca == 0) {
+    e = (MB_CommPWork *) ((u8 *) mbc + a * 0x5d4);
+    if (e->mUnk_1788[0].mUnk_5ca == 0) {
         return;
     }
-    if (e->mEntries[0].mUnk_5c4 == 0) {
+    if (e->mUnk_1788[0].mUnk_5c4 == 0) {
         return;
     }
-    s = e->mEntries[0].mUnk_5c0;
-    t = e->mEntries[0].mUnk_5c2;
+    s = e->mUnk_1788[0].mUnk_5c0;
+    t = e->mUnk_1788[0].mUnk_5c2;
     if (t <= s) {
         if (s <= t + 2) {
-            e->mEntries[0].mUnk_5c0 = s + 1;
+            e->mUnk_1788[0].mUnk_5c0 = s + 1;
             return;
         }
     }
-    e->mEntries[0].mUnk_5c0 = t;
+    e->mUnk_1788[0].mUnk_5c0 = t;
 }

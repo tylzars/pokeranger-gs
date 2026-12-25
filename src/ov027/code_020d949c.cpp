@@ -10,7 +10,7 @@
 #include "multiboot_communication.h"
 #include "code_02079d64.h"
 #include "code_020790cc.h"
-#include "code_02084fd4.h"
+#include "code_02085048.h"
 #include "code_02085554.h"
 #include "code_02085794.h"
 #include "code_020792f0.h"
@@ -319,7 +319,7 @@ void func_ov027_020d9a78(WirelessMessage *a0) {
 }
 
 s32 func_ov027_020d9ab0(void) {
-    if (func_02085004(func_ov027_020d8c7c) == 0) {
+    if (WM_SetIndCallback(func_ov027_020d8c7c) == 0) {
         return 1;
     }
     func_ov027_020da4ec(4);

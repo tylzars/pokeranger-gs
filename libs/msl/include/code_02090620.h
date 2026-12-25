@@ -24,6 +24,7 @@ typedef struct FormatPutTarget {
 extern "C" {
 #endif
 
+int printf(const char *format, ...);
 int vsnprintf(char *buffer, size_t size, const char *format, u8 *args);
 int vsprintf(char *buf, const char *format, char *args);
 

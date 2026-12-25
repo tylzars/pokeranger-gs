@@ -1,7 +1,37 @@
 #include "code_02090620.h"
+#include "code_0208fc74.h"
+#include "code_0208dc20.h"
+#include "code_02077ff0.h"
+#include "thread_sync_and_console_info.h"
+#include "code_02084924.h"
 
-size_t FormatOutput(int (*cb)(void *, const char *, size_t), void *arg, const char *fmt, char *ap);
-int AppendToBuffer(void *arg, const char *src, size_t n);
+extern ThreadSystem OSi_ThreadInfo;
+int func_0209106c(FILE *a0, int a1);
+
+int printf(const char *format, ...) {
+    va_list args;
+    int result;
+    if (func_0209106c(&gStdioFiles[1], -1) >= 0) {
+        return -1;
+    }
+    if (OS_TryLockMutex(&data_020cfca8[3]) == 0) {
+        data_020cfc60[3] = OSi_ThreadInfo.mCurrentThread->mId;
+        data_020cfc84[3] = 1;
+    } else if (data_020cfc60[3] == OSi_ThreadInfo.mCurrentThread->mId) {
+        data_020cfc84[3] = data_020cfc84[3] + 1;
+    } else {
+        OS_LockMutex(&data_020cfca8[3]);
+        data_020cfc60[3] = OSi_ThreadInfo.mCurrentThread->mId;
+        data_020cfc84[3] = 1;
+    }
+    va_start(args, format);
+    result = FormatOutput(FormatPutFwrite, &gStdioFiles[1], format, args);
+    data_020cfc84[3] = data_020cfc84[3] - 1;
+    if (data_020cfc84[3] == 0) {
+        OS_UnlockMutex(&data_020cfca8[3]);
+    }
+    return result;
+}
 
 int vsnprintf(char *buffer, size_t size, const char *format, u8 *args) {
     FormatPutTarget target;

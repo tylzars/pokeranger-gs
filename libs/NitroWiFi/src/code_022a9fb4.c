@@ -6,7 +6,7 @@
 #include "code_02078b38.h"
 #include "code_02079d64.h"
 #include "code_02084568.h"
-#include "code_02084fd4.h"
+#include "code_02085048.h"
 #include "code_02085380.h"
 #include "code_02085794.h"
 #include "code_020858dc.h"
@@ -144,7 +144,7 @@ s32 WCM_StartupAsync(WCMConfig *config, void (*notify)(WCMNotice *)) {
         OS_RestoreInterrupts(savedInterrupts);
         return 5;
     }
-    if (func_02085004(WcmWmcbIndication) != WIRELESS_RESULT_SUCCEEDED) {
+    if (WM_SetIndCallback(WcmWmcbIndication) != WIRELESS_RESULT_SUCCEEDED) {
         WcmSetPhase(WIFI_LINK_PHASE_FAILED);
         OS_RestoreInterrupts(savedInterrupts);
         return 7;

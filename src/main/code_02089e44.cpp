@@ -1,6 +1,6 @@
 #include "multiboot_communication.h"
 #include "main/code_02089e44.h"
-#include "code_02084fd4.h"
+#include "code_02085048.h"
 #include "main/code_02089f38.h"
 #include "code_0208b770.h"
 #include "types.h"
@@ -20,7 +20,7 @@ void func_02089ef4(void *a0) {
 }
 
 void func_02089ea4(void) {
-    func_0208bae0(0x80, func_02085004((WirelessMessageCallback) func_02089f38));
+    func_0208bae0(0x80, WM_SetIndCallback((WirelessMessageCallback) func_02089f38));
     func_0208bae0(0x1d, WM_SetLifeTime((WirelessMessageCallback) func_02089f38, data_020a9b64.mUnk_06,
                                        data_020a9b64.mUnk_02, data_020a9b64.mUnk_00, data_020a9b64.mUnk_04));
 }

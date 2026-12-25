@@ -21,9 +21,9 @@ typedef struct FmtSpec {
 extern "C" {
 #endif
 
-size_t FormatOutput(int (*cb)(void *, const char *, size_t), void *arg, const char *fmt, char *ap);
-void *FormatPutFwrite(void *file, const char *text, u32 count);
-int AppendToBuffer(void *arg, const char *src, size_t n);
+size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const char *fmt, char *ap);
+void *FormatPutFwrite(void *file, const char *text, size_t count);
+void *AppendToBuffer(void *arg, const char *src, size_t n);
 
 #ifdef __cplusplus
 }

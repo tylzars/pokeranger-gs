@@ -4,6 +4,11 @@ void DC_FlushRange(const void *addr, u32 size);
 void DC_InvalidateRange(void *addr, u32 size);
 extern SNDSharedWork *SNDi_SharedWork;
 
+u32 SND_GetPlayerStatus(void) {
+    DC_InvalidateRange(&SNDi_SharedWork->playerStatus, 4);
+    return SNDi_SharedWork->playerStatus;
+}
+
 // Reads the finished command tag of the shared work area after invalidating its cache line.
 u32 SNDi_GetFinishedCommandTag(void) {
     DC_InvalidateRange(SNDi_SharedWork, 4);

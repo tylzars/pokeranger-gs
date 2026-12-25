@@ -3,7 +3,7 @@
 
 s32 func_0208bdc4(void);
 extern Unk0208bf70B *mbi_task_work;
-void func_0208be0c(Unk0208bf70 *a, void *b, void (*c)(void), u32 d);
+void func_0208be0c(WorkerTask *a, void *b, void (*c)(void), u32 d);
 
 void MBi_EndTaskThread(void (*a)(void)) {
     u32 b;
