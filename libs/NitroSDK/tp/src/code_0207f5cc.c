@@ -1,0 +1,106 @@
+#include "code_0207f5cc.h"
+
+extern TPWork gTouchPanelState;
+OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
+OSIntrMode OS_DisableInterrupts(void);
+
+int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
+                          u16 dx2, u16 dy2) {
+    u32 e;
+    s32 r, dy, ty;
+    u16 lx2, lpx2, lpy2, lpy1, ly2;
+    if (!(rawX1 < 0x1000 && rawY1 < 0x1000 && rawX2 < 0x1000 && rawY2 < 0x1000)) {
+        return 1;
+    }
+    if (!(dx1 < 0x100 && dx2 < 0x100 && dy1 < 0xc0 && dy2 < 0xc0)) {
+        return 1;
+    }
+    if (dx1 == dx2 || dy1 == dy2 || rawX1 == rawX2 || rawY1 == rawY2) {
+        return 1;
+    }
+    e = OS_DisableInterrupts();
+    lx2 = rawX2;
+    lpx2 = dx2;
+    lpy2 = dy2;
+    lpy1 = dy1;
+    ly2 = rawY2;
+    reg_CP_DIVCNT = 0;
+    reg_CP_DIV_NUMER_L = (rawX1 - lx2) << 8;
+    reg_CP_DIV_DENOM = (u32) (dx1 - lpx2);
+    ty = rawY1 - ly2;
+    dy = lpy1 - lpy2;
+    while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
+    }
+    r = reg_CP_DIV_RESULT_L;
+    reg_CP_DIVCNT = 0;
+    reg_CP_DIV_NUMER_L = ty << 8;
+    *(u64 *) 0x04000298 = (u32) dy;
+    if (r >= 0x8000 || r < -0x8000) {
+        OS_RestoreInterrupts(e);
+        return 1;
+    }
+    calibrate->xDotSize = r;
+    // Offsets are narrowed to 16 bits and range-checked.
+    {
+        s32 value = (s16) ((((rawX1 + lx2) << 8) - calibrate->xDotSize * (dx1 + lpx2)) >> 7);
+        if (value >= 0x8000 || value < -0x8000) {
+            OS_RestoreInterrupts(e);
+            return 1;
+        }
+        calibrate->x0 = value;
+    }
+    while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
+    }
+    r = reg_CP_DIV_RESULT_L;
+    OS_RestoreInterrupts(e);
+    if (r >= 0x8000 || r < -0x8000) {
+        return 1;
+    }
+    calibrate->yDotSize = r;
+    {
+        s32 value = (s16) ((((rawY1 + ly2) << 8) - calibrate->yDotSize * (lpy1 + lpy2)) >> 7);
+        if (value >= 0x8000 || value < -0x8000) {
+            return 1;
+        }
+        calibrate->y0 = value;
+    }
+    return 0;
+}
+
+// Converts the raw sample to screen coordinates, clamped to the screen; copies it unchanged when not calibrated.
+void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
+    s32 *calibration;
+    s32 v;
+    if (!gTouchPanelState.calibrate) {
+        *disp = *raw;
+        return;
+    }
+    calibration = &gTouchPanelState.cal.x0;
+    disp->touch = raw->touch;
+    disp->validity = raw->validity;
+    if (raw->touch == 0) {
+        disp->x = 0;
+        disp->y = 0;
+        return;
+    }
+    disp->x = ((s64) calibration[2] * ((s64) (raw->x << 2) - calibration[0])) >> 22;
+    v = (s16) disp->x;
+    if (v < 0) {
+        disp->x = 0;
+    } else if (v > 0xff) {
+        disp->x = 0xff;
+    }
+    disp->y = ((s64) calibration[5] * ((s64) (raw->y << 2) - calibration[3])) >> 22;
+    v = (s16) disp->y;
+    if (v < 0) {
+        disp->y = 0;
+    } else if (v > 0xbf) {
+        disp->y = 0xbf;
+    }
+}
+
+// Spins until none of the busy bits in commandFlgs is set.
+void TP_WaitBusy(u32 commandFlgs) {
+    while ((gTouchPanelState.busy & commandFlgs) != 0) {
+    }
+}
