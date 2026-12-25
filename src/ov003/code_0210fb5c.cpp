@@ -1529,24 +1529,18 @@ struct Unkov003_021105c4Y {
     /* 27a */ u16 mUnk_27a;
 };
 
-// non-matching: regs
 void func_ov003_021105c4(struct Unkov003_021105c4Z *a0) {
     s32 v1;
     s32 v2;
-    s32 v3;
-    s32 v4;
 
     a0->mUnk_74c = a0->mUnk_1dc;
     a0->mUnk_750 = a0->mUnk_1e0;
     a0->mUnk_754 = a0->mUnk_1e4;
     v1 = a0->mUnk_76c * 0x1e;
     v2 = (*(struct Unkov003_021105c4Y **) &data_ov003_02123148)->mUnk_27a >> 4 << 1;
-    s16 *tb = (s16 *) &FX_SinCosTable_;
-    v3 = tb[v2];
-    v4 = tb[v2 + 1];
-    a0->mUnk_758 = a0->mUnk_1dc - (s32) ((v3 * (s64) v1 + 0x800) >> 12);
+    a0->mUnk_758 = a0->mUnk_1dc - (s32) ((FX_SinCosTable_[v2] * (s64) v1 + 0x800) >> 12);
     a0->mUnk_75c = a0->mUnk_1e0 - 0x80000;
-    a0->mUnk_760 = a0->mUnk_1e4 - (s32) (((s64) v1 * v4 + 0x800) >> 12);
+    a0->mUnk_760 = a0->mUnk_1e4 - (s32) (((s64) v1 * FX_SinCosTable_[v2 + 1] + 0x800) >> 12);
     a0->mUnk_750 = a0->mUnk_1e0 - (SIN_OF_ANGLE(DEG_TO_ANGLE(90 << 12)) << 6);
     a0->mUnk_764 = 0x3c;
     a0->mUnk_768 = 0;

@@ -455,7 +455,6 @@ static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s3
     *(volatile s32 *) 0x40004a4 = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }
 
-// non-matching: regs
 void func_ov003_020e7488(struct Unkov003_020e7488 *a0, FN **a1) {
     *(volatile s32 *) 0x40004a8 = 0;
     func_ov003_020e7488_inline0(0, 0, 3, a0->mUnk_20, a0->mUnk_24, 0);
@@ -467,13 +466,13 @@ void func_ov003_020e7488(struct Unkov003_020e7488 *a0, FN **a1) {
     s32 dx = d[0].mUnk_00;
     func_ov003_020e7488_vtx16((p[0].a.mUnk_00 + (dx << 1)) >> 0xc, (p[0].a.mUnk_04 - (dy << 1)) >> 0xc, 0);
     func_ov003_020e7488_vtxXY((p[0].a.mUnk_00 - (dx << 1)) >> 0xc, (p[0].a.mUnk_04 + (dy << 1)) >> 0xc);
-    for (u32 i = 0; i < a0->mUnk_18; i++) {
+    for (u32 i = 0; i < (dx = a0->mUnk_18); i++) {
         struct Unkov003_020e7488F_2 *q = &a0->mUnk_10->mUnk_00[i];
         struct Unkov003_020de9c0 *t = &a0->mUnk_14[i];
         s32 ey = t->mUnk_04;
-        s32 ex = t->mUnk_00;
+        u32 ex = t->mUnk_00;
         func_ov003_020e7488_vtxXY((q->b.mUnk_00 + (ex << 1)) >> 0xc, (q->b.mUnk_04 - (ey << 1)) >> 0xc);
-        func_ov003_020e7488_vtxXY((q->b.mUnk_00 - (ex << 1)) >> 0xc, (q->b.mUnk_04 + (ey << 1)) >> 0xc);
+        func_ov003_020e7488_vtxXY((q->b.mUnk_00 - (ex * 2)) >> 0xc, (q->b.mUnk_04 + (ey << 1)) >> 0xc);
     }
     *(volatile s32 *) 0x4000504 = 0;
     if (a1) {
