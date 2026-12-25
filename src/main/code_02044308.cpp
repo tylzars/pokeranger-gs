@@ -20,7 +20,7 @@
 #include "main/code_020422a4.h"
 #include "ov002/code_0210e584.h"
 
-const char data_020a4e14[20] = "WVR Trans VRAM-C.\n";
+char data_020a4e14[20] = "WVR Trans VRAM-C.\n";
 u8 data_020b9700[24];
 u8 data_020b9820[124];
 u8 data_020b989c[31];

@@ -35,7 +35,7 @@ public:
     /* 544 */ s32 mUnk_544;
 };
 
-extern const char data_020a4e14[];
+extern char data_020a4e14[];
 extern struct Unk020b97ec data_020b97ec[];
 extern u8 data_020b97fc[];
 extern u8 data_020b9820[];

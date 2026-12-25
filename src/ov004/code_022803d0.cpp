@@ -14,7 +14,7 @@
 #include "ov004/sound_data.h"
 #include "types.h"
 
-Rect data_ov004_022aff10 = {0, 0, 0x100, 0xc0};
+const Rect data_ov004_022aff10 = {0, 0, 0x100, 0xc0};
 
 const struct Unkov004_022af474 data_ov004_022af808[2] = {{0x72, 0x91}, {0x92, 0x91}};
 const struct Unkov004_022af474 data_ov004_022af810[2] = {{4, 0xaa}, {0x84, 0xaa}};

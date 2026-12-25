@@ -12,8 +12,8 @@ struct Unkov027_020e9e80 {
 extern "C" {
 #endif
 
-extern struct Unkov027_020e9e80 data_ov027_020e9e80[21];
-extern struct Unkov027_020e9e80 data_ov027_020e9f7c[2];
+extern const struct Unkov027_020e9e80 data_ov027_020e9e80[21];
+extern const struct Unkov027_020e9e80 data_ov027_020e9f7c[2];
 
 s32 func_ov027_020d0f8c(s32 a0, s32 a1, s32 a2);
 

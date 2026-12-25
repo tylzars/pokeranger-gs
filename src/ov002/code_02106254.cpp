@@ -55,7 +55,9 @@ struct Unkov002_02106254U {
 
 char data_ov002_02124744[12] = "Touch%03d";
 u8 data_ov002_02124798[24] = "BinaryFileLoadManage.h";
+#pragma explicit_zero_data on
 u8 data_ov002_021247b0[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data reset
 
 s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {

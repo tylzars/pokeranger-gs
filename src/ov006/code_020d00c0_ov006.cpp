@@ -48,8 +48,10 @@ struct Unkov006_020d0144Z {
 };
 
 u8 data_ov006_020d0648[24] = "BinaryFileLoadManage.h";
+#pragma explicit_zero_data on
 u8 data_ov006_020d0660[32] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+#pragma explicit_zero_data reset
 
 void func_ov006_020d0144(void) {
     u8 sp20[32];

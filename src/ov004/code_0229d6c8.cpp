@@ -23,7 +23,9 @@
 #include "code_022a4f1c.h"
 #include "code_0226e72c.h"
 
+#pragma explicit_zero_data on
 struct SOCLConfig *SOCLiConfigPtr = NULL;
+#pragma explicit_zero_data reset
 
 const u64 data_ov004_022b0048[16] = {0x2386f26fc10000, 0x38d7ea4c68000, 0x5af3107a4000, 0x9184e72a000,
                                      0xe8d4a51000,     0x174876e800,    0x2540be400,    0x3b9aca00,

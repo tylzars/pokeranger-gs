@@ -181,7 +181,7 @@ void DoTransfer_(NNSGfdVramTransferTask *a0) {
        ((struct Unk02069170 *) a0)->mUnk_0c);
 }
 
-s32 (*data_0209c900[36])(...) = {
+s32 (*const data_0209c900[36])(...) = {
     (s32(*)(...)) func_02068ed0, (s32(*)(...)) func_02068efc, (s32(*)(...)) func_02068f28, (s32(*)(...)) func_02068f4c,
     (s32(*)(...)) func_02068f70, (s32(*)(...)) func_02068f7c, (s32(*)(...)) func_02068f88, (s32(*)(...)) func_02068f94,
     (s32(*)(...)) func_02068fa0, (s32(*)(...)) func_02068fac, (s32(*)(...)) func_02068fb8, (s32(*)(...)) func_02068fc4,
