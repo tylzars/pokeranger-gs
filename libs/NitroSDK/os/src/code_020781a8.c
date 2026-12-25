@@ -12,7 +12,7 @@ void OS_InitLock(void);
 void OS_InitVAlarm(void);
 void func_020771f8(void);
 void CARD_Init(void);
-void func_0207fa50(void);
+void PM_Init(void);
 void OS_InitIrqTable(void);
 void OSi_InitVramExclusive(void);
 void OS_InitReset(void);
@@ -54,7 +54,7 @@ void OS_Init(void) {
     OS_InitReset();
     CTRDG_Init();
     CARD_Init();
-    func_0207fa50();
+    PM_Init();
     OSi_WaitVCount0();
 }
 

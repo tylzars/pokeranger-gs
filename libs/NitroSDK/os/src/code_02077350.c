@@ -1,4 +1,5 @@
 #include "code_02077350.h"
+#include "os_thread.h"
 
 extern OSThreadSys data_020c6560;
 void func_020793c0(void);
@@ -10,7 +11,6 @@ void OSi_RemoveThreadFromList(OSThread *thread);
 OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread);
 void OS_RescheduleThread(void);
 OSIntrMode OS_DisableInterrupts(void);
-void func_02077b10(OSThread *a0, u32 a1, u32 a2);
 void OS_LoadContext(OSThread *context);
 u32 OSi_GetUnusedThreadId(void);
 asm void func_02079c2c(u32 data, void *dest, u32 size);
@@ -35,7 +35,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     thread->mStackTop[-1] = STACK_CHECK_BOTTOM;
     *thread->mStackBottom = STACK_CHECK_TOP;
     thread->mExitQueue.mHead = thread->mExitQueue.mTail = NULL;
-    func_02077b10(thread, (u32) func, (u32) stack - 4);
+    OS_InitContext(thread, (u32) func, (u32) stack - 4);
     thread->mR0 = (u32) arg;
     thread->mLr = OS_ExitThread;
     func_02079c2c(0, (void *) (stackTop + 4), stackSize - 8);
@@ -57,7 +57,7 @@ void OS_ExitThread(void) {
 
 void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg) {
     if (data_020c6560.exitStack != 0) {
-        func_02077b10(thread, (u32) OSi_ExitThread, data_020c6560.exitStack);
+        OS_InitContext(thread, (u32) OSi_ExitThread, data_020c6560.exitStack);
         thread->mR0 = (u32) arg;
         thread->mCpsr |= 0x80;
         thread->mState = THREAD_STATE_RUNNABLE;

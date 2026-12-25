@@ -483,6 +483,11 @@ libs/NitroSDK/os/src/lock_id_allocate.s:
     .text       start:0x02076e1c end:0x02076e84
 
 // provisional: file name and boundaries
+libs/NitroSDK/os/src/code_02076ecc.c:
+    complete
+    .text       start:0x02076ecc end:0x02076ef4
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/formatted_text_to_buffer.c:
     complete
     .text       start:0x02076ef4 end:0x02076f0c
@@ -518,6 +523,11 @@ libs/NitroSDK/os/src/code_02077aa0.c:
     .text       start:0x02077aa0 end:0x02077b10
 
 // provisional: file name and boundaries
+libs/NitroSDK/os/src/os_thread.c:
+    complete
+    .text       start:0x02077b10 end:0x02077b94
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/thread_context_save_and_load.s:
     complete
     .text       start:0x02077b94 end:0x02077c24
@@ -538,9 +548,24 @@ libs/NitroSDK/os/src/code_02077ebc.c:
     .text       start:0x02077ebc end:0x02077ed4
 
 // provisional: file name and boundaries
+libs/NitroSDK/os/src/thread_sync_and_console_info.c:
+    complete
+    .text       start:0x02077ed4 end:0x02077fb4
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02077fb4.c:
     complete
     .text       start:0x02077fb4 end:0x02077ff0
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/code_02077ff0.c:
+    complete
+    .text       start:0x02077ff0 end:0x02078064
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/thread_sync_and_console_info_7.c:
+    complete
+    .text       start:0x02078064 end:0x020780ac
 
 // provisional: file name and boundaries
 libs/NitroSDK/dc/src/cache_flush_and_invalidate.s:
@@ -556,6 +581,11 @@ libs/NitroSDK/os/src/code_020781a8.c:
 libs/NitroSDK/os/src/code_02078534.c:
     complete
     .text       start:0x02078534 end:0x0207855c
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/memory_arena_bounds_and_init.c:
+    complete
+    .text       start:0x0207855c end:0x020785c8
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/memory_protection.c:
@@ -631,6 +661,11 @@ libs/NitroSDK/os/src/asm_020673c8.s:
 libs/NitroSDK/os/src/os_reset.c:
     complete
     .text       start:0x02078f40 end:0x02078fe4
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/reset_request_and_mac_address.c:
+    complete
+    .text       start:0x02078fe4 end:0x02079010
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020790cc.c:
