@@ -74,6 +74,12 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "2.0/sp1p5",
+    "src/ov004/": "2.0/sp1p5",
+    "src/ov004/code_0226": "2.0/sp2p2",
+    "src/ov004/code_02270": "2.0/sp2p2",
+    "src/ov004/code_02271": "2.0/sp2p2",
+    "src/ov004/code_02272": "2.0/sp2p2",
+    "src/ov004/code_02273": "2.0/sp2p2",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
@@ -268,6 +274,8 @@ def tcm_module(addr: int):
 # Constants the linker script must define for the game's code (tools/lcf_force_active.py adds them). Read their
 # values from the original's literal pools; the overlay ids (SDK_OVERLAY_OVnnn_ID) are added automatically.
 LCF_SYMBOLS = {
+    "SDK_IRQ_STACKSIZE": "0x800",  # pool word in OS_SetIrqStackChecker
+    "gStaticInitializers": "0x20a1b6c",  # pool word in __call_static_initializers
     # "SDK_IRQ_STACKSIZE": "0x1000",
     # "SDK_SYS_STACKSIZE": "0",
 }

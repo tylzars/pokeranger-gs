@@ -4,6 +4,7 @@
 | Code | Compiler | Flags | Proof |
 | --- | --- | --- | --- |
 | Game code (`src/`) | 2.0/sp2p2 | `-O4,p -ipa file -inline on,noauto -str reuse -RTTI on` | 6,276 of 6,278 overlay functions have the habits of a 2.0 build, 132 of 134 64-bit products the short form that starts with 2.0/sp2p2 |
+| Wi-Fi setup program (`src/ov004/`) | 2.0/sp1p5 | as game code | 651 of 651 functions from 0x02274d3c to 0x0229d7ac that tell builds apart match with 2.0/sp1 to sp1p5 |
 | NitroSDK | 2.0/sp1p5 | `-O4,p -inline on,noauto` | 131 of 132 functions that tell builds apart (2.0/base 125, no 1.2 build) |
 | NitroSystem | 2.0/sp1p5 | `-O4,p -inline on,noauto` | 52 of 52 with every 2.0 build (1.2/sp3 21) |
 | C runtime (`libs/msl/`) | 2.0/sp1p5 | `-O4,p -inline on,noauto`, exceptions on | 39 of 39 (2.0/sp1p2 38) |
@@ -29,7 +30,8 @@
   the same string: `-str reuse`.
 
 ## Not Separated
-- Game code: 2.0/sp2p2, sp2p3 and sp2p4; sp2p2 is in use. No function of this game's own code is proven yet.
+- Game code: not told apart from 2.0/sp2p3 and sp2p4; sp2p2 is in use, also for the files of overlay 4 before 0x02274000.
+- Wi-Fi setup program: 2.0/sp1, sp1p2 and sp1p5; sp1p5 is in use.
 - NitroSDK: 2.0/sp1 to sp2p4; sp1p5 is in use.
 - NitroSystem: every 2.0 build; sp1p5 is in use.
 - C runtime: 2.0/sp1p5 to sp2p4; sp1p5 is in use.
