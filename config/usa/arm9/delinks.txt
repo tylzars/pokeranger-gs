@@ -173,6 +173,36 @@ libs/NitroSystem/snd/src/sound_fader.c:
     .text       start:0x02070da8 end:0x02070dd8
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/identity_and_scale_matrices.s:
+    complete
+    .text       start:0x02070dd8 end:0x02070df0
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/matrix_3x3_basic_2.s:
+    complete
+    .text       start:0x02070f20 end:0x02070f38
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/matrix_4x4_basic.s:
+    complete
+    .text       start:0x02071934 end:0x02071960
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fixed_vector_math.c:
+    complete
+    .text       start:0x0207235c end:0x02072390
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fx_cp.c:
+    complete
+    .text       start:0x020723f8 end:0x02072484
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_020724c8.c:
+    complete
+    .text       start:0x020724c8 end:0x02072594
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020766f0.c:
     complete
     .text       start:0x020766f0 end:0x02076764

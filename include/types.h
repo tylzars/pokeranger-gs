@@ -43,3 +43,9 @@ typedef struct UnsignedHalfwordPair {
     /* 00 */ u16 mFirst;
     /* 02 */ u16 mSecond;
 } UnsignedHalfwordPair;
+
+typedef volatile s64 vs64;
+
+typedef s32 fx32;
+
+typedef s64 fx64;
