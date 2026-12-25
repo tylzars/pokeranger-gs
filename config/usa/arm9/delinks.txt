@@ -1514,9 +1514,19 @@ libs/NitroSDK/wm/src/code_02084ac0.c:
     .text       start:0x02084ac0 end:0x02084bb8
 
 // provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_02084bb8.c:
+    complete
+    .text       start:0x02084bb8 end:0x02084f64
+
+// provisional: file name and boundaries
 libs/NitroSDK/wm/src/wireless_library_init_and_messaging.c:
     complete
     .text       start:0x02084f64 end:0x02084f80
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_02084f80.c:
+    complete
+    .text       start:0x02084f80 end:0x02084fa4
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/wm_api.c:
@@ -1559,14 +1569,29 @@ libs/NitroSDK/wm/src/code_02085aec.c:
     .text       start:0x02085aec end:0x02085c18
 
 // provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_02085c18.c:
+    complete
+    .text       start:0x02085c18 end:0x02085d68
+
+// provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_02085d68.c:
     complete
     .text       start:0x02085d68 end:0x02085f5c
 
 // provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_02085f5c.c:
+    complete
+    .text       start:0x02085f5c end:0x02085fe8
+
+// provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_02085fe8.c:
     complete
     .text       start:0x02085fe8 end:0x02086158
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_02086158.c:
+    complete
+    .text       start:0x02086158 end:0x020861fc
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_020861fc.c:
@@ -1577,6 +1602,11 @@ libs/NitroSDK/wm/src/code_020861fc.c:
 libs/NitroSDK/wm/src/code_02086394.c:
     complete
     .text       start:0x02086394 end:0x02086404
+
+// provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_02086404.c:
+    complete
+    .text       start:0x02086404 end:0x020864a4
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_020864a4.c:
