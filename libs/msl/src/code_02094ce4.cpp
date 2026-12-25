@@ -1,0 +1,51 @@
+#include "code_02094ce4.h"
+#include "code_020939f8.h"
+#include "code_02093b74.h"
+#include "code_020951a8.h"
+#include "code_020952a0.h"
+#include "code_0209559c.h"
+#include "exception_frame_record_parse.h"
+#include "code_02094020.h"
+#include "code_020948c8.h"
+
+void func_02094ce4(ThrowState *a0, s32 a1, s32 a2) {
+    struct Unk02094020 *v1;
+
+    v1 = (struct Unk02094020 *) (a0->mFramePointer + a1);
+    v1->mUnk_00 = a0->mObject;
+    v1->mUnk_04 = a0->mTypeName;
+    v1->mUnk_08 = a0->mDestructor;
+    if (*a0->mTypeName == 0x2a) {
+        v1->mUnk_0c = &v1->mUnk_10;
+        v1->mUnk_10 = *(s32 *) a0->mObject + a2;
+    } else {
+        v1->mUnk_0c = (s32 *) (a0->mObject + a2);
+    }
+}
+
+void func_02094d40(ThrowState *a0) {
+    u8 *v1;
+    UnwindInfo b16;
+    struct Unk02094d40W b4;
+    u32 b0;
+
+    func_02093b74(a0->mReturnAddress, (struct Unk020954ac *) &b16);
+    if (b16.mFrameHeader == NULL) {
+        func_02095268();
+    }
+    ParseExceptionFrameRecord((Unk020954acC *) a0, (Unk020954acD *) &b16);
+    if (a0->mTypeName != NULL) {
+        a0->mCatchRecord = NULL;
+    } else {
+        a0->mCatchRecord = func_020948d0(a0, &b16);
+        if (a0->mCatchRecord == NULL) {
+            func_02095268();
+        }
+    }
+    v1 = func_02094b08(a0, &b16, &b0);
+    b4.mUnk_00 = v1[1] | (v1[2] << 8) | (v1[3] << 0x10) | (v1[4] << 0x18);
+    ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b4.mUnk_04), &b4.mUnk_08);
+    func_02094020(a0, &b16, v1);
+    func_02094ce4(a0, b4.mUnk_08, b0);
+    func_0209559c(a0, &b16, b16.mFunction + b4.mUnk_04);
+}

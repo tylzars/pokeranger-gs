@@ -21,6 +21,7 @@
 #include "registers.h"
 #include "types.h"
 #include "vram_load_2d_graphics.h"
+#include "code_02075988.h"
 
 char data_ov004_022b239c[24] = "char/jbBgStep3.ncg.l";
 char data_ov004_022b23b4[24] = "char/ybBgStep3.ncl.l";

@@ -1,0 +1,30 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_02005e20.h"
+
+struct Unk0200696cB;
+struct Unk0200724cB;
+
+class UnkStruct_02006cf8 {
+public:
+    UnkStruct_02006cf8();
+    virtual ~UnkStruct_02006cf8();
+    virtual void func_v2(s32 a1);
+    virtual void func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const char *a5, s32 a6);
+    virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    virtual void func_v5(s32 a1, s32 a2, s32 a3);
+    virtual s32 func_v6(s32 a1, void *a2);
+    virtual void func_v7(s32 a1, s32 a2);
+    virtual void func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual s32 func_v9(s32 a1);
+    virtual void func_v10(s32 a1);
+    virtual void func_v11(s32 a1, s32 a2);
+    virtual void func_v12(s32 a1);
+
+    /* 04 */ NNSG2dFont *mUnk_04;
+    /* 08 */ struct Unk0200696cB *mUnk_08;
+    /* 0c */ struct Unk0200724cB *mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 mUnk_14[0x34];
+};

@@ -1,8 +1,8 @@
-func_01ff8000 kind:function(arm,size=0x50) addr:0x01ff8000
-func_01ff8050 kind:function(arm,size=0x1c) addr:0x01ff8050
-func_01ff806c kind:function(arm,size=0x80) addr:0x01ff806c
-func_01ff80ec kind:function(arm,size=0x3c) addr:0x01ff80ec
-func_01ff8128 kind:function(arm,size=0xc) addr:0x01ff8128
+_Z13func_01ff8000P11Unk0200ce0ciii kind:function(arm,size=0x50) addr:0x01ff8000
+_Z13func_01ff8050PPPFizE kind:function(arm,size=0x1c) addr:0x01ff8050
+_Z13func_01ff806cP18UnkStruct_0200ce30i kind:function(arm,size=0x80) addr:0x01ff806c
+_Z13func_01ff80ecP18UnkStruct_0200ce30 kind:function(arm,size=0x3c) addr:0x01ff80ec
+_ZN18UnkStruct_0200ce307func_v0Ev kind:function(arm,size=0xc) addr:0x01ff8128
 OS_IrqHandler kind:function(arm,size=0x68) addr:0x01ff8134
 OS_IrqHandler_ThreadSwitch kind:function(arm,size=0x17c) addr:0x01ff819c
 WaitForResetThenReadCardAndBoot kind:function(arm,size=0x34) addr:0x01ff8318

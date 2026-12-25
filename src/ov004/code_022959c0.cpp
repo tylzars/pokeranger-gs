@@ -18,6 +18,7 @@
 #include "code_0207d19c.h"
 #include "code_0207d4d8.h"
 #include "code_02068e10.h"
+#include "code_02076ecc.h"
 
 const char data_ov004_022afef4[4] = "dwc";
 char data_ov004_022b2c90[24] = "rom:/dwc/utility.bin";

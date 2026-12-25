@@ -8,15 +8,15 @@
 #include "code_020790cc.h"
 #include "code_02085380.h"
 
-extern "C" void SetWhGgid(u32 a0) {
+void SetWhGgid(u32 a0) {
     gWhPrintFunction.mUnk_04->mUnk_08 = a0;
 }
 
-extern "C" u16 GetWhConnectedMask(void) {
+u16 GetWhConnectedMask(void) {
     return gWhPrintFunction.mUnk_04->mUnk_52;
 }
 
-extern "C" u32 GetWhState(void) {
+u32 GetWhState(void) {
     return gWhPrintFunction.mUnk_04->mUnk_40;
 }
 

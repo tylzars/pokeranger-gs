@@ -104,10 +104,7 @@ typedef struct WMBssDesc {
     /* 02 */ u16 mRssi;
     /* 04 */ u8 mBssid[6];
     /* 0a */ u16 mSsidLength;
-    /* 0c */ union {
-        u8 mSsid[WIRELESS_SSID_MAX_LENGTH];
-        u16 mSsidHalfwords[16];
-    };
+    /* 0c */ u8 mSsid[WIRELESS_SSID_MAX_LENGTH];
     /* 2c */ u16 mCapaInfo;
     /* 2e */ struct {
         u16 mBasic;

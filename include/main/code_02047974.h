@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200da64.h"
 #include "main/code_020422a4.h"
 
 struct Unk02047974 {
@@ -26,7 +27,9 @@ struct Unk020b99fcB {
 };
 
 struct Unk020b99fc {
-    /* 00 */ u8 pad_00[0x1c];
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x14];
     /* 1c */ struct Unk020b99fcB *mUnk_1c;
 };
 
@@ -44,30 +47,20 @@ struct Unkov003_0211de04 {
     /* 20 */ s32 mUnk_20[3];
 };
 
-class UnkStruct_020478e0 {
+class UnkStruct_020478e0 : public UnkStruct_020a2738 {
 public:
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual void vfunc_0c();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1c();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2c();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
+    UnkStruct_020478e0();
+    virtual ~UnkStruct_020478e0();
+    virtual s32 func_v13();
     virtual void func_02047974();
 
-    /* 004 */ u8 pad_004[0x334];
+    /* 010 */ u8 pad_10[0x328];
     /* 338 */ struct Unk02047974F *mUnk_338;
     /* 33c */ s32 mUnk_33c;
     /* 340 */ s32 mUnk_340;
     /* 344 */ u8 pad_344[0x568];
     /* 8ac */ u8 mUnk_8ac;
+    /* 8ad */ u8 pad_8ad[0x25b];
 };
 
 extern const char data_020a4f24[];
@@ -76,5 +69,4 @@ extern const char data_020a4f60[];
 extern struct Unk020b99fc *data_020b99fc;
 extern struct Unkov003_0211de04 data_ov003_0211de04;
 
-void func_020474c0(const char *a, ...);
 struct Unk0212282c *func_02048510(void);

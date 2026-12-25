@@ -360,7 +360,6 @@ s32 func_ov027_020d9b4c(void) {
     return v1 + (func_ov027_020d9b44() << 1) + 0x100;
 }
 
-// non-matching: regs, sched: bit field stores build the word in r2 vs r1
 void func_ov027_020d9b6c(struct Unkov027_020d9b6cZ *a0, void *a1) {
     s32 v1;
     struct Unkov027_020eacdc *v2;
@@ -379,7 +378,7 @@ void func_ov027_020d9b6c(struct Unkov027_020d9b6cZ *a0, void *a1) {
     u8 b0[8];
 
     v1 = (s32) a1;
-    func_ov027_020da4c4();
+    ((s32(*)(...)) func_ov027_020da4c4)(v10);
     v2 = func_ov027_020da4d0();
     v3 = v1 & 0x1f;
     if (v3 != 0) {

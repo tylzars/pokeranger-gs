@@ -9,18 +9,21 @@ public:
     UnkStruct_ov017_020d00c0();
     virtual ~UnkStruct_ov017_020d00c0();
     virtual s32 func_v2();
-    virtual s32 func_v3();
+    virtual void func_v3();
     virtual void func_v5();
     virtual void func_v7(s32 a1);
     virtual void func_v9();
     virtual void func_v10();
     virtual void func_v12();
     virtual s32 func_v13();
+    void func_ov017_020d181c();
+    void func_ov017_020d1898();
+    void func_ov017_020d1ab8();
+    void func_ov017_020d1b34();
     void func_ov017_020d17c8(u16 a1, u16 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
     s32 func_ov017_020d1df8(s32 a1, s32 a2);
     s32 func_ov017_020d1e34(s32 a1, s32 a2);
 
-    /* 000c */ u8 pad_0c[0x4];
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ UnkStruct_02016094 mUnk_14;
     /* 239c */ u8 mUnk_239c[0x14];

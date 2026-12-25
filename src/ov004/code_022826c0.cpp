@@ -18,6 +18,7 @@
 #include "registers.h"
 #include "types.h"
 #include "vram_load_2d_graphics.h"
+#include "code_02075988.h"
 
 struct Unkov004_022f19dc data_ov004_022f19dc;
 

@@ -2,8 +2,8 @@
 #include "code_0206abb0.h"
 #include "code_0206c660.h"
 #include "code_02079c48.h"
+#include "code_0206abf8.h"
 
-NNSG2dCharWidths *func_0206abf8(NNSG2dFont *a0, u32 a1);
 s32 func_0206adf8(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
 void func_0206af0c(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, s32 a6) {

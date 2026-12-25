@@ -1,7 +1,8 @@
 #include "ov016/code_020d0b0c.h"
 #include "types.h"
+#include "main/code_0200148c.h"
 
-// non-matching: size, frame: 20 bytes smaller (0xe90 vs 0xea4); 197 words differ (first +0x0)
+// non-matching: size, frame: 12 bytes smaller (0xe98 vs 0xea4); 222 words differ (first +0x0)
 s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
     struct Unk02001d9c *p = data_020aa19c.func_02001d9c();
     UnkStruct_020aa770 *r = &data_020aa770;
@@ -36,7 +37,7 @@ s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
         } else if (data_020aa0f4.func_ov016_020d0b0c_inline(0x10) || data_020aa0f4.func_ov016_020d0b0c_inline2(0x10)) {
             a = e[mUnk_2508];
         }
-        if (a >= 0) {
+        if (a > -1) {
             t->func_0202208c(0xf2);
             mUnk_250c = mUnk_2508;
             mUnk_2508 = a;

@@ -35,6 +35,7 @@
 #include "registers.h"
 #include "types.h"
 #include "vram_load_2d_graphics.h"
+#include "code_02075988.h"
 
 const s8 data_ov004_022afc86[2][4][4] = {{{-1, -2, -1, -2}, {3, 0, 3, 0}, {-1, -1, -1, -1}, {1, 0, 1, 0}},
                                          {{-1, -2, -1, -2}, {3, 0, 2, 0}, {1, 0, 3, 0}, {2, 0, 1, 0}}};
@@ -154,7 +155,6 @@ void func_ov004_0228d5f4(void) {
     func_ov004_02296364(data_ov004_022f1a4c.mUnk_04->mUnk_10[v1], -1, 3);
 }
 
-// non-matching: order: mUnk_10[v1] and -1 set before the two table reads of the second func_ov004_02296274 call vs
 // after them
 void func_ov004_0228d684(void) {
     s32 v1;
@@ -163,8 +163,6 @@ void func_ov004_0228d684(void) {
     v1 = data_ov004_022f1a4c.mUnk_00 - 4;
     v2 = GetMessageBoxResult();
     switch (v2) {
-        default:
-            return;
         case 1:
             StartSoundSeq(0xe);
             ResetApEntry(v1);
@@ -182,6 +180,8 @@ void func_ov004_0228d684(void) {
                                 data_ov004_022afbda[v1 + 3].mUnk_02);
             func_ov004_02296364(data_ov004_022f1a4c.mUnk_04->mUnk_10[v1], -1, 3);
             break;
+        default:
+            return;
     }
     CloseMessageBox();
     func_ov004_02281b5c(func_ov004_0228d7f0);

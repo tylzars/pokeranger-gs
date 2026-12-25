@@ -1,3 +1,4 @@
+#include "ov002/code_020e4224.h"
 #include "ov002/code_020e457c.h"
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020f88ac.h"
@@ -16,7 +17,7 @@ static inline void func_ov002_020e457c_inline2(UnkStruct_020f63c8 *a, struct Unk
 }
 
 static inline s32 func_ov002_020e457c_inline3(UnkStruct_020d3fe4 *a, struct Unk020031ac *b) {
-    UnkStruct_020f63c8 *c = a->func_v11(-1);
+    UnkStruct_020ffee4 *c = a->func_v11(-1);
     UnkStruct_020f8854 *d = a->mUnk_1df4;
     return d->func_ov002_020f88ac(a->func_v11(-1)->func_v11(), b, c->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
@@ -47,7 +48,7 @@ static inline void func_ov002_020e457c_inline8(Unk020b61b0 *a, s32 b, s32 c, s32
     }
 }
 
-void UnkStruct_020e4298::func_ov002_020e457c(UnkStruct_020d3fe4 *a, s32 b) {
+void UnkStruct_020e4298::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
     UnkStruct_020b4da4 *p = &data_020b4da4;
     Unk020b61b0 *q = &data_020b61b0;
 

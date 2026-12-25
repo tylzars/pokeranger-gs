@@ -15,20 +15,20 @@
 
 struct Unkov004_022f1a9cB *gMessageBox;
 
-extern "C" void InitMultiBootParent(u8 *a0) {
+void InitMultiBootParent(u8 *a0) {
     data_ov004_022f1aa0 = (struct Unkov004_022f1aa0 *) a0;
     func_ov004_022939c8(&data_ov004_022f1aa0->mUnk_1b160);
     data_ov004_022f1aa0->mUnk_1b140 = 0;
     data_ov004_022f1aa0->mUnk_1b144 = 0;
 }
 
-extern "C" void AdvanceMessageBoxRelease(TaskEntry *task, void *arg) {
+void AdvanceMessageBoxRelease(TaskEntry *task, void *arg) {
     s32 i;
 
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     func_ov004_022960bc(gMessageBox->mUnk_00);
     func_ov004_022960bc(gMessageBox->mUnk_04);
-    for (i = 0; i < ((u8 *) data_ov004_022afeec)[gMessageBox->mUnk_1c]; i++) {
+    for (i = 0; i < data_ov004_022afeec[gMessageBox->mUnk_1c]; i++) {
         if (gMessageBox->mUnk_08[i]) {
             func_ov004_022960bc(gMessageBox->mUnk_08[i]);
         }

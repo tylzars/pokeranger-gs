@@ -1,5 +1,6 @@
 #include "ov002/code_020e71a8.h"
 #include "ov002/code_020f88ac.h"
+#include "main/code_0204e55c.h"
 
 static inline s32 func_ov002_020e71a8_inline2(s32 a) {
     return (a << 12) / 64;
@@ -10,7 +11,7 @@ static inline BOOL func_ov002_020e71a8_inline() {
     return func_02029d1c(&data_020b6950, a) == 1 && func_02029f84(&data_020b6950, a + 1) == 1;
 }
 
-static inline BOOL func_ov002_020e71a8_inline3(UnkStruct_020d3fe4 *a, UnkStruct_020f63c8 *b, struct Unk020031ac *c) {
+static inline BOOL func_ov002_020e71a8_inline3(UnkStruct_020d3fe4 *a, UnkStruct_020ffee4 *b, struct Unk020031ac *c) {
     UnkStruct_020f8854 *d = a->mUnk_1df4;
     return d->func_ov002_020f88ac(a->func_v11(-1)->func_v11(), c, b->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
@@ -39,7 +40,7 @@ void UnkStruct_ov002_02121510::func_v1(UnkStruct_020d3fe4 *a) {
             UnkStruct_020f97d4 *f =
                 (UnkStruct_020f97d4 *) func_02012934(&data_ov002_0212981c, a->func_ov002_020da190(mUnk_64), 0);
             f->func_ov002_020f99b4();
-            f->mUnk_860 |= 2;
+            f->mUnk_860_1 = 1;
             f->mUnk_08 = 0x58010fff;
             f->mUnk_838 = c;
             f->mUnk_85c = mUnk_50;

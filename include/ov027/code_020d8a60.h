@@ -98,6 +98,7 @@ extern "C" {
 #endif
 
 s32 func_ov027_020d8a60(void);
+s32 func_ov027_020d8a74(u8 *a0);
 s32 func_ov027_020d8a98(void);
 struct Unkov027_020d8ad8 *func_ov027_020d8ad8(s32 a0);
 s32 func_ov027_020d8b08(void);

@@ -1,0 +1,60 @@
+#pragma once
+
+#include "types.h"
+
+struct Unk01ff8050B;
+struct Unk0200ac1c;
+struct Unk02019218;
+struct Unk0201973c;
+struct Unk02019b54Z;
+struct Unk02019ba4;
+struct Unk02019bec;
+struct Unk02019d1c;
+struct Unk02019d7c;
+struct Unk02019dd4;
+struct Unk02019dd4C;
+struct Unk020a2ab8;
+
+struct Unk02019ba4 {
+    /* 00 */ u8 pad_00[0x5c];
+    /* 5c */ s32 mUnk_5c;
+    /* 60 */ s32 *mUnk_60;
+};
+
+struct Unk02019bec {
+    /* 00 */ u8 pad_00[0x64];
+    /* 64 */ void *mUnk_64;
+};
+
+struct Unk02019dd4 {
+    /* 00 */ u8 pad_00[0x5c];
+    /* 5c */ s32 mUnk_5c;
+    /* 60 */ struct Unk02019dd4C **mUnk_60;
+};
+
+struct Unk02019dd4C {
+    /* 00 */ struct Unk01ff8050B *mUnk_00;
+    /* 04 */ u8 pad_04[0xc];
+    /* 10 */ s32 mUnk_10;
+};
+
+struct Unk020a2ab8 {
+    /* 000 */ s32 mUnk_00[77];
+    /* 134 */ s32 mUnk_134;
+};
+
+extern struct Unk020a2ab8 data_020a2ab8;
+extern s32 data_020a2bec[];
+
+void func_02019218(struct Unk02019218 *a0, s32 a1, struct Unk0200ac1c *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+struct Unk0200ac1c *func_02019348(struct Unk0201973c *a0, s32 a1, u32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+s32 func_0201973c(struct Unk0201973c *a0);
+s32 func_02019abc(s32 a0);
+struct Unk02019b54Z *func_02019b54(struct Unk02019b54Z *a0);
+void *func_02019b88(void *a0);
+void func_02019ba4(struct Unk02019ba4 *a0, u32 a1);
+void func_02019bec(struct Unk02019bec *a0);
+void func_02019c38(void *a0);
+void func_02019d1c(struct Unk02019d1c *a0, s32 a1);
+void func_02019d7c(struct Unk02019d7c *a0);
+void func_02019dd4(struct Unk02019dd4 *a0);

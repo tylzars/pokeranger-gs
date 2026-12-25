@@ -4,6 +4,7 @@
 #include "code_02079c48.h"
 #include "code_02079d64.h"
 #include "code_0208cf44.h"
+#include "main/code_02046f1c.h"
 
 static inline u8 func_02047974_inline3(struct Unk020422a4A *a) {
     return (a->mUnk_04 >> 4) & 0xf;

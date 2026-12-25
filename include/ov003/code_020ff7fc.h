@@ -1,0 +1,158 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_0200ce30.h"
+#include "matrix_4x3_basic_2.h"
+#include "g3_util.h"
+#include "ov003/code_020d0c58.h"
+#include "ov003/code_020dd640.h"
+
+struct Unk01ff8050B;
+struct Unk0200d080;
+struct Unk0207178c;
+struct Unk0207182c;
+struct Unk02072638;
+class UnkStruct_0211dda0;
+struct Unkov003_020d2284;
+struct Unkov003_020ffa44;
+struct Unkov003_02100078Z;
+struct Unkov003_02100174W;
+struct Unkov003_02100174X;
+struct Unkov003_02100314Z;
+struct Unkov003_02100394;
+struct Unkov003_02100394_2;
+struct Unkov003_0210041c;
+struct Unkov003_021007a8;
+struct Unkov003_021062b0X;
+struct Vec3;
+
+struct Unk02072638 {
+    /* 0 */ struct Unkov003_021007a8 *mUnk_00;
+    /* 4 */ struct Unk01ff8050B **mUnk_04;
+    /* 8 */ s32 mUnk_08;
+};
+
+struct Unk0207178c {
+    /* 0 */ struct Vec3 mUnk_00;
+    /* c */ struct Unk02072638 mUnk_0c;
+};
+
+struct Unk0207182c {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+};
+
+class UnkStruct_020ffc50 : public UnkStruct_020d08f0 {
+public:
+    virtual ~UnkStruct_020ffc50();
+};
+
+class UnkStruct_020ffca0 : public UnkStruct_020dcb58 {
+public:
+    virtual ~UnkStruct_020ffca0();
+    virtual s32 func_v2();
+    virtual void func_v3(s32 a1);
+    virtual s32 func_v4();
+    virtual void func_v5(s32 a1);
+    virtual s32 func_v6();
+    virtual void func_v7(s32 a1);
+    virtual s32 func_v8();
+    virtual void func_v9(s32 a1);
+    virtual void func_v14();
+};
+
+class UnkStruct_0211cde4 {
+public:
+    virtual void func_v0(UnkStruct_0211dda0 *a1) = 0;
+    virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2) = 0;
+    virtual void func_v2();
+    virtual void func_v3() = 0;
+    virtual void func_v4();
+    virtual void func_v5() = 0;
+    virtual void func_v6();
+};
+
+struct Unkov003_020ffa44 {
+    /* 000 */ struct Unk01ff8050B *mUnk_00;
+    /* 004 */ u8 pad_04[0xfb];
+    /* 0ff */ u8 mUnk_ff;
+    /* 100 */ u8 pad_100[0x4];
+    /* 104 */ s32 mUnk_104;
+};
+
+struct Unkov003_02100078Z {
+    /* 0000 */ s32 (**mUnk_00)(...);
+    /* 0004 */ s32 pad_04[912];
+    /* 0e44 */ s32 mUnk_e44;
+    /* 0e48 */ s32 pad_e48[1282];
+    /* 2250 */ s32 mUnk_2250;
+};
+
+struct Unkov003_02100174W {
+    /* 000 */ struct Unkov003_02100174X *mUnk_00;
+    /* 004 */ s32 pad_04[911];
+    /* e40 */ s32 mUnk_e40;
+    /* e44 */ s32 mUnk_e44;
+    /* e48 */ s32 pad_e48[1];
+    /* e4c */ s32 mUnk_e4c;
+};
+
+struct Unkov003_02100174X {
+    /* 00 */ s32 pad_00[1];
+    /* 04 */ s32 (*mUnk_04)(...);
+    /* 08 */ s32 pad_08[4];
+    /* 18 */ s32 (*mUnk_18)(...);
+};
+
+struct Unkov003_02100314Z {
+    /* 0 */ s32 pad_00[3];
+    /* c */ s32 (*mUnk_0c)(...);
+};
+
+struct Unkov003_02100394 {
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ u8 pad_04[0x18];
+    /* 01c */ s32 mUnk_1c;
+    /* 020 */ s32 mUnk_20;
+    /* 024 */ struct Vec3 mUnk_24;
+    /* 030 */ struct Unk0207178c mUnk_30;
+    /* 048 */ struct Unk02072638 mUnk_48;
+    /* 054 */ s32 mUnk_54;
+    /* 058 */ struct Vec3 mUnk_58;
+    /* 064 */ MtxFx44 mUnk_64;
+    /* 0a4 */ struct Unk0207182c mUnk_a4;
+    /* 0d4 */ MtxFx43 mUnk_d4;
+    /* 104 */ struct Unk0207178c *mUnk_104;
+    /* 108 */ struct Vec3 mUnk_108;
+    /* 114 */ s32 mUnk_114;
+    /* 118 */ s32 mUnk_118;
+};
+
+struct Unkov003_0210041c {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ struct Unk0200d080 mUnk_04;
+    /* 18 */ s32 mUnk_18;
+};
+
+extern const char data_ov003_0211c784[];
+extern u8 data_ov003_0211c8c0[];
+extern u8 data_ov003_0211c910[];
+
+void *func_ov003_020ffa44(struct Unkov003_020d2284 *a0);
+void func_ov003_02100378(struct Unkov003_02122cd8 *a0, s32 a1, s32 a2, void *a3);
+void func_ov003_02100394(struct Unkov003_02100394_2 *a0, s32 a1);
+struct Unkov003_0210041c *func_ov003_0210041c(struct Unkov003_0210041c *a0);
+void func_ov003_02100444(void);
+void *func_ov003_02100448(void *a0);
+struct Unkov003_02100394_2;
+void func_ov003_02100394(struct Unkov003_02100394_2 *a0, s32 a1);

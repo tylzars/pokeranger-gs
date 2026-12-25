@@ -23,7 +23,7 @@ extern "C" void PlaceMessageBox(s32 a0) {
     func_ov004_02296274(gMessageBox->mUnk_04, -1, data_ov004_022afe8c[gMessageBox->mUnk_1c][0] + 8, a0 + 8);
     ClipOamRangeAboveY(gMessageBox->mUnk_00, a0);
     ClipOamRangeAboveY(gMessageBox->mUnk_04, a0);
-    for (i = 0; i < ((u8 *) data_ov004_022afeec)[gMessageBox->mUnk_1c]; i++) {
+    for (i = 0; i < data_ov004_022afeec[gMessageBox->mUnk_1c]; i++) {
         v1 = data_ov004_022afe42[gMessageBox->mUnk_1c].mUnk_00[i];
         func_ov004_02296274(gMessageBox->mUnk_08[i], -1, data_ov004_022afebc[gMessageBox->mUnk_1c].mUnk_00[v1].mUnk_00,
                             a0 + data_ov004_022afebc[gMessageBox->mUnk_1c].mUnk_00[v1].mUnk_02 -

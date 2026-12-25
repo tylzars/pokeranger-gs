@@ -20,6 +20,7 @@
 #include "registers.h"
 #include "types.h"
 #include "vram_load_2d_graphics.h"
+#include "code_02075988.h"
 
 char data_ov004_022b1e34[] = "msg/jap.bmg.l";
 char data_ov004_022b1e24[] = "msg/spa.bmg.l";

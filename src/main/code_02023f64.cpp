@@ -1,5 +1,12 @@
 #include "main/code_02023f64.h"
 #include "main/code_02022000.h"
+#include "main/code_02022580.h"
+#include "main/code_0202a70c.h"
+#include "main/code_0202b3ec.h"
+#include "main/code_02033ff8.h"
+#include "main/code_02034a9c.h"
+#include "main/code_0203a9c8.h"
+#include "main/code_0203b5f8.h"
 #include "types.h"
 
 static inline u16 func_02023f64_inline(u32 a) {
@@ -117,8 +124,8 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             f.mUnk_08 = b->mUnk_34.mUnk_00 >> 12;
             f.mUnk_0c = b->mUnk_34.mUnk_04 >> 12;
             e = new UnkStruct_0203bfec();
-            e->vfunc_18();
-            e->vfunc_1c(&f);
+            e->func_v6();
+            e->func_v7((struct Unk02033348B *) &f);
             e->mUnk_04 = 0x809;
             break;
         }
@@ -138,11 +145,11 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             f.mUnk_08 = b->mUnk_34.mUnk_00 >> 12;
             f.mUnk_0c = b->mUnk_34.mUnk_04 >> 12;
             e = new UnkStruct_0203ae3c();
-            e->vfunc_18();
+            e->func_v6();
             e->mUnk_78 = b->mUnk_6c;
-            e->vfunc_1c(&f);
+            e->func_v7((struct Unk02033348B *) &f);
             e->mUnk_04 = f.mUnk_80;
-            e->vfunc_14(a);
+            e->func_v5(a);
             break;
         }
         case 0x8b:
@@ -182,8 +189,8 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             f.mUnk_04 = mUnk_4e8.func_02029a30(0x201a);
             f.mUnk_20 = -1;
             e = new UnkStruct_0202b244();
-            e->vfunc_18();
-            e->vfunc_1c(&f);
+            e->func_v6();
+            e->func_v7((struct Unk02033348B *) &f);
             e->mUnk_04 = 0x100a;
             break;
         }
@@ -202,8 +209,8 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             f.mUnk_04 = mUnk_4e8.func_02029a30(0x205a);
             f.mUnk_20 = -1;
             e = new UnkStruct_0202b244();
-            e->vfunc_18();
-            e->vfunc_1c(&f);
+            e->func_v6();
+            e->func_v7((struct Unk02033348B *) &f);
             e->mUnk_04 = 0x816;
             break;
         }
@@ -246,9 +253,9 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             struct Unk020270cc f;
             func_020270cc(a, &f);
             e = new UnkStruct_020347d0();
-            e->vfunc_18();
-            e->vfunc_14(a);
-            e->vfunc_1c(&f);
+            e->func_v6();
+            e->func_v5(a);
+            e->func_v7((struct Unk02033348B *) &f);
             e->mUnk_04 = b->mUnk_30;
             break;
         }
@@ -256,9 +263,9 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             struct Unk020270cc f;
             func_020270cc(a, &f);
             e = new UnkStruct_0203550c();
-            e->vfunc_18();
-            e->vfunc_1c(&f);
-            e->vfunc_14(a);
+            e->func_v6();
+            e->func_v7((struct Unk02033348B *) &f);
+            e->func_v5(a);
             e->mUnk_04 = b->mUnk_30;
             break;
         }
@@ -268,9 +275,9 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             func_020270cc(a, &f);
             f.mUnk_4e = b->mUnk_12;
             e = new UnkStruct_0203550c();
-            e->vfunc_18();
-            e->vfunc_1c(&f);
-            e->vfunc_14(a);
+            e->func_v6();
+            e->func_v7((struct Unk02033348B *) &f);
+            e->func_v5(a);
             e->mUnk_04 = 0x1000;
             break;
         }
@@ -278,8 +285,8 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             struct Unk020270cc f;
             func_020270cc(a, &f);
             e = new UnkStruct_0202cce0();
-            e->vfunc_18();
-            e->vfunc_1c(&f);
+            e->func_v6();
+            e->func_v7((struct Unk02033348B *) &f);
             e->mUnk_04 = b->mUnk_30;
             break;
         }
@@ -287,9 +294,9 @@ UnkStruct_0202902c *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 
             struct Unk020270cc f;
             func_020270cc(a, &f);
             e = new UnkStruct_020347d0();
-            e->vfunc_18();
-            e->vfunc_14(0x16);
-            e->vfunc_1c(&f);
+            e->func_v6();
+            e->func_v5(0x16);
+            e->func_v7((struct Unk02033348B *) &f);
             e->mUnk_04 = b->mUnk_30;
             break;
         }

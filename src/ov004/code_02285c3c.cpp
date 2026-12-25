@@ -35,6 +35,7 @@
 #include "registers.h"
 #include "types.h"
 #include "code_020724c8.h"
+#include "code_02075988.h"
 
 const Rect data_ov004_022af9b4[5] = {{7, 0x32, 0xd0, 0x4c},
                                      {7, 0x4e, 0xd0, 0x68},

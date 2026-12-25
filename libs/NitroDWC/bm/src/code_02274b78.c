@@ -1,10 +1,10 @@
 #include "code_02274b78.h"
+#include "code_0227470c.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0207b834.h"
 #include "code_0208e2f0.h"
 #include "ov004/code_02274d3c_2.h"
 
-BOOL func_ov004_0227470c(u32 nv_state, u32 addr, u16 size, u8 *srcp);
 void WaitByLoop(u32 count);
 void DC_StoreRange(const void *addr, u32 size);
 

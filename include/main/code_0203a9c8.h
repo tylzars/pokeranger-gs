@@ -1,0 +1,49 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_02022580.h"
+#include "main/code_02025fc4.h"
+#include "main/code_0202bfd0.h"
+
+struct Unk020291bcB;
+struct Unk02030ad0B;
+struct Unk02033348B;
+struct Unk0203ad40B;
+struct Unk0203b020Z;
+struct Unk0209bdb8;
+
+struct Unk0203ad40B {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u8 pad_14[0x40];
+    /* 54 */ struct Unk02030ad0B mUnk_54;
+};
+
+struct Unk0203b020Z {
+    /* 0 */ u8 pad_00[0xc];
+    /* c */ u16 mUnk_0c;
+    /* e */ u8 pad_0e[0x52];
+};
+
+class UnkStruct_0203ae3c : public UnkStruct_02032de4 {
+public:
+    UnkStruct_0203ae3c();
+    virtual ~UnkStruct_0203ae3c();
+    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v6();
+    virtual void func_v7(struct Unk02033348B *a1);
+    virtual void func_v8(u32 a1);
+    virtual void func_v9();
+    virtual void func_v20();
+    virtual void func_v27(s32 a1);
+    virtual void func_v28();
+    virtual void func_v29();
+};
+
+extern struct Unk0209bdb8 data_0209c274;
+extern struct Unk0209bdb8 data_0209c27e;

@@ -1,0 +1,41 @@
+#pragma once
+
+#include "types.h"
+#include "ov002/code_020d6408_types.h"
+#include "main/code_020023ac.h"
+
+struct Unk02010668;
+struct Unk02021350Y;
+struct Unk02021700B;
+struct Unk02021814Z;
+
+struct Unk02021814Z {
+    /* 00 */ s32 pad_00[1];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+};
+
+extern u8 data_020a2f18[];
+
+struct Unk02010668 *func_020212f8(s32 a0, s32 a1, s32 a2);
+s32 func_02021334(s32 a0);
+struct Unk02021350Y *func_02021350(struct Unk02021350Y *a0);
+s32 func_02021658(void);
+s32 func_02021660(void);
+s32 func_02021668(void);
+s32 func_02021670(void);
+void func_02021678(s32 a0);
+void func_02021694(void);
+void **func_02021698(void **a0);
+void *func_020216b8(void *a0);
+struct Unk02021700B *func_02021700(void *a0);
+void func_0202172c(s32 *a0);
+s32 *func_02021738(s32 *a0);
+void func_02021814(struct Unk02021814Z *a0);

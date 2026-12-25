@@ -76,6 +76,7 @@ PATH_COMPILERS = {
     "src/ov004/code_022a885c.cpp": "2.0/sp2p2",
     "src/main/code_02067d74.cpp": "1.2/sp2p3",
     "libs/": "2.0/sp1p5",
+    "libs/NitroSDK/": "2.0/sp1p2",  # func_0208d194 matches with 2.0/base to sp1p2 only (docs/compiler.md)
     "src/ov004/": "2.0/sp1p5",
     "src/ov004/code_0226": "2.0/sp2p2",
     "src/ov004/code_02270": "2.0/sp2p2",

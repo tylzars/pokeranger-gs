@@ -3,6 +3,10 @@
 #include "main/code_02065000.h"
 #include "types.h"
 
+struct Unk01ff8050B;
+
+struct Unk01ff8050B *func_02065998(const char *a0, ...);
+
 typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
 
 union Unk02065a80A {
@@ -15,5 +19,3 @@ union Unk02065a80A {
 };
 
 extern Unk020c20cc *data_020c20cc[64];
-
-void func_02065998(const char *a, ...);

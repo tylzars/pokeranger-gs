@@ -1,0 +1,98 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_0200c14c.h"
+
+struct Unk02009dfc;
+struct Unk02009e34;
+struct Unk0200b91c;
+struct Unk020ab014;
+struct Unk020ab234;
+
+struct Unk02009dfc {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ u8 mUnk_02;
+    /* 3 */ u8 mUnk_03;
+    /* 4 */ u8 mUnk_04;
+};
+
+struct Unk02009e34 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+};
+
+struct Unk0200b91c {
+    /* 000 */ u8 pad_00[0x400];
+    /* 400 */ s32 mUnk_400;
+    /* 404 */ s32 mUnk_404;
+    /* 408 */ s32 mUnk_408;
+    /* 40c */ s32 mUnk_40c;
+    /* 410 */ s32 mUnk_410;
+    /* 414 */ s32 mUnk_414;
+};
+
+struct Unk020ab014 {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ void *mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ struct Unk0200c6a8 mUnk_0c;
+};
+
+struct Unk020ab234 {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ void *mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ struct Unk0200cd78 mUnk_0c;
+};
+
+extern s32 (*data_020a2144[])(...);
+extern s32 (*data_020a2154[])(...);
+extern s32 (*data_020a216c[])(...);
+extern s32 (*data_020a2174[])(...);
+extern s32 (*data_020a217c[])(...);
+extern s32 (*data_020a21bc[])(...);
+extern s32 (*data_020a21dc[])(...);
+extern struct Unk020ab014 data_020ab014;
+extern struct Unk020ab234 data_020ab234;
+
+void func_020096fc(s32 a0, s32 a1);
+void func_02009724(s32 a0, s32 a1);
+void func_0200974c(s32 a0, s32 a1);
+void func_02009774(s32 a0, s32 a1);
+void func_0200979c(s32 a0, s32 a1);
+void func_020097c4(s32 a0, s32 a1, s32 a2);
+void func_020097e4(s32 a0, s32 a1);
+void func_020097f8(s32 a0, s32 a1);
+void func_0200980c(s32 a0, s32 a1);
+void func_02009820(s32 a0, s32 a1);
+void func_02009834(s32 a0, s32 a1, s32 a2, s32 a3);
+void func_02009858(s32 a0, u16 *a1, s32 a2, s32 a3);
+void func_0200987c(s32 a0, s32 a1, s32 a2, s32 a3);
+void func_020098a0(s32 a0, struct Unk0200b91c *a1, s32 a2, s32 a3);
+void func_020098c4(s32 a0, s32 a1, s32 a2, s32 a3);
+void func_020098e8(s32 a0, s32 a1, s32 a2, s32 a3);
+void func_0200990c(void *a0, s32 a1, s32 a2);
+void func_02009918(void *a0, s32 a1, s32 a2);
+void func_02009924(void *a0, s32 a1, s32 a2);
+void func_02009930(void *a0, s32 a1, s32 a2);
+void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3);
+void func_0200998c(s32 *a0);
+s32 func_02009aa0(s32 *a0);
+void func_02009bb0(s32 *a0, s32 a1);
+void func_02009db0(s32 *a0);
+void func_02009dd0(s32 *a0, s32 a1);
+void func_02009de4(s32 *a0, s32 a1);
+void func_02009df8(void);
+struct Unk02009dfc *func_02009dfc(struct Unk02009dfc *a0);
+void func_02009e10(void);
+void func_02009e14(struct Unk02009dfc *a0);
+void func_02009e34(struct Unk02009e34 *a0);
+void func_02009e60(u8 *a0);
+void func_02009e64(struct Unk02009e34 *a0, s32 a1);

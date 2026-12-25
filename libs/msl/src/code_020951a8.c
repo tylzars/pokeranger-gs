@@ -1,0 +1,59 @@
+#include "types.h"
+#include "code_0208da10.h"
+#include "code_02095268.h"
+
+void func_020951a8(void) {}
+
+s32 func_020951ac(s32 a0) {
+    func_020951a8();
+    return a0;
+}
+
+struct Unk02009064_92 {
+    /* 00 */ u8 pad_00[0x28];
+    /* 28 */ struct Unk02009064_92 *mUnk_28;
+    /* 2c */ struct Unk02009064_92 *mUnk_2c;
+};
+
+struct Unk02009064_92 *_Z13func_0200119cPv();
+
+s32 func_020951c0(s32 a0) {
+    func_020951a8();
+    _Z13func_0200119cPv(a0);
+    return a0;
+}
+
+s32 func_020951dc(s32 a0) {
+    func_020951a8();
+    return a0;
+}
+
+s32 func_020951f0(s32 a0) {
+    func_020951dc(a0);
+    return a0;
+}
+
+s32 func_02095204(s32 a0) {
+    func_020951dc(a0);
+    _Z13func_0200119cPv(a0);
+    return a0;
+}
+
+s32 func_02095220(s32 a0) {
+    func_020951dc(a0);
+    return a0;
+}
+
+s32 func_02095234(s32 a0) {
+    func_020951dc(a0);
+    _Z13func_0200119cPv(a0);
+    return a0;
+}
+
+void func_02095250(void) {
+    func_0208da10();
+}
+
+void func_0209525c(void) {
+    func_02095268();
+}

@@ -9,8 +9,8 @@
 // The allocator (mAlloc, called with a name and a size) and the release function (mFree, called with a name, the block
 // and 0) a network check is created with; mBmworkarea is only ever set to 0.
 typedef struct DWCNetcheckParam {
-    /* 00 */ void *(*mAlloc)();
-    /* 04 */ void (*mFree)();
+    /* 00 */ void *(*mAlloc)(char *, s32);
+    /* 04 */ void (*mFree)(char *, void *, s32);
     /* 08 */ u32 mBmworkarea;
 } DWCNetcheckParam;
 

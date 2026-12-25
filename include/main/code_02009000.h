@@ -2,7 +2,19 @@
 
 #include "types.h"
 
-class UnkStruct_020aa770 {
+struct Unk02009354B;
+
+struct Unk02009064 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0x8];
+    /* 0c */ u8 mUnk_0c[0x18];
+    /* 24 */ struct Unk02009354B *mUnk_24;
+    /* 28 */ struct Unk02009064 *mUnk_28;
+    /* 2c */ struct Unk02009064 *mUnk_2c;
+};
+
+// the head node of the list of Unk02009064
+class UnkStruct_020aa770 : public Unk02009064 {
 public:
     void func_0200910c(u32 a1);
     const char *func_0200918c(u32 a1, s32 a2);

@@ -2,6 +2,10 @@
     .bss        start:0x01ff8780 end:0x01ff8780 kind:bss align:32
 
 // provisional: file name and boundaries
+src/itcm/code_01ff8000.cpp:
+    .text       start:0x01ff8000 end:0x01ff8134
+
+// provisional: file name and boundaries
 libs/itcm/src/interrupt_handler.s:
     complete
     .text       start:0x01ff8134 end:0x01ff8318
@@ -15,6 +19,10 @@ libs/itcm/src/dma_transfer_start_and_card_reboot.c:
 libs/itcm/src/boot_jump.s:
     complete
     .text       start:0x01ff834c end:0x01ff8418
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01ff8418.cpp:
+    .text       start:0x01ff8418 end:0x01ff8434
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ff8434.c:

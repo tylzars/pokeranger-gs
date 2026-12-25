@@ -26,6 +26,7 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02079d64.h"
 #include "code_0208e2f0.h"
+#include "code_02075988.h"
 
 u8 data_ov004_022b21c8[4] = "  0";
 char data_ov004_022b21cc[20] = "char/ybObjKb.ncl.l";

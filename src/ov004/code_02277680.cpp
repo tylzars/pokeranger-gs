@@ -7,7 +7,7 @@
 
 #pragma thumb on
 
-char data_ov004_022b181c[12] = "ESSID-AOSS";
+u8 data_ov004_022b181c[12] = "ESSID-AOSS";
 u8 data_ov004_022ef4a4[28];
 u8 data_ov004_022ef4c0[640];
 struct Unkov004_02277fc8 data_ov004_022efb48;
@@ -155,10 +155,9 @@ s32 func_ov004_02277950(struct Unkov004_02278e54 *a0) {
         v5 = 0x40;
     }
     for (v6 = 0; v6 < v5; v6++) {
-        if ((1 & a0->mUnk_04[v6].mUnk_50) != 0 &&
-            a0->mUnk_04[v6].mUnk_00 == func_ov004_02278d0c((u8 *) data_ov004_022b181c) &&
-            func_ov004_02278bb8(a0->mUnk_04[v6].mUnk_04, (u8 *) data_ov004_022b181c,
-                                func_ov004_02278d0c((u8 *) data_ov004_022b181c)) == 0) {
+        if ((1 & a0->mUnk_04[v6].mUnk_50) != 0 && a0->mUnk_04[v6].mUnk_00 == func_ov004_02278d0c(data_ov004_022b181c) &&
+            func_ov004_02278bb8(a0->mUnk_04[v6].mUnk_04, data_ov004_022b181c,
+                                func_ov004_02278d0c(data_ov004_022b181c)) == 0) {
             v3++;
         }
     }
@@ -174,15 +173,15 @@ s32 func_ov004_02277950(struct Unkov004_02278e54 *a0) {
 s32 func_ov004_022779cc(struct Unkov004_022779cc *a0) {
     u32 v1;
 
-    a0->mUnk_00 = func_ov004_02278d0c((u8 *) data_ov004_022b181c);
-    func_ov004_02278bd8(&a0->mUnk_04, (u8 *) data_ov004_022b181c, a0->mUnk_00);
+    a0->mUnk_00 = func_ov004_02278d0c(data_ov004_022b181c);
+    func_ov004_02278bd8(&a0->mUnk_04, data_ov004_022b181c, a0->mUnk_00);
     a0->mUnk_24 = 1;
-    a0->mUnk_28 = func_ov004_02278d0c((u8 *) data_ov004_022b1828);
+    a0->mUnk_28 = func_ov004_02278d0c(data_ov004_022b1828);
     v1 = a0->mUnk_28;
     if (v1 > 0xd) {
         return -1;
     }
-    func_ov004_02278bd8(a0->mUnk_2c, (u8 *) data_ov004_022b1828, v1);
+    func_ov004_02278bd8(a0->mUnk_2c, data_ov004_022b1828, v1);
     return 0;
 }
 
@@ -392,8 +391,7 @@ s32 func_ov004_02277d64(struct Unkov004_02277a6cC *a0) {
 
     v2 = (struct Unkov004_02277d64 *) (a0 + 1);
     func_ov004_02278bd8(&v1, &a0->mUnk_10, 8);
-    if (func_ov004_02278a10(&v1, 8, (u8 *) data_ov004_022b1828, func_ov004_02278d0c((u8 *) data_ov004_022b1828)) ==
-        -1) {
+    if (func_ov004_02278a10(&v1, 8, data_ov004_022b1828, func_ov004_02278d0c(data_ov004_022b1828)) == -1) {
         func_ov004_0227771c(2);
         return -100;
     }
@@ -459,7 +457,7 @@ s32 func_ov004_02277e9c(struct Unkov004_02277e9c *a0, struct Unkov004_02277e9c *
     s32 v2;
 
     v1 = 0;
-    func_ov004_02278a10(a1, 8, (u8 *) data_ov004_022b1828, func_ov004_02278d0c((u8 *) data_ov004_022b1828));
+    func_ov004_02278a10(a1, 8, data_ov004_022b1828, func_ov004_02278d0c(data_ov004_022b1828));
     if (func_ov004_02278bb8(a0->mUnk_00, a1->mUnk_00, 6) != 0) {
         v1--;
     } else {
@@ -661,5 +659,5 @@ s32 func_ov004_022781d4(struct Unkov004_0227811c *a0, void *a1) {
 
 #pragma thumb off
 
-char data_ov004_022b1828[] = "MELCO";
+u8 data_ov004_022b1828[] = "MELCO";
 struct Unkov004_02277e9c data_ov004_022f01e0;

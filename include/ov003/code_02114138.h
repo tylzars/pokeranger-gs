@@ -6,6 +6,7 @@
 class UnkStruct_ov003_02114138 {
 public:
     UnkStruct_ov003_02114138();
+    void func_ov003_02115198();
 
     /* 000 */ UnkStruct_020103f4 mUnk_00;
     /* 1d4 */ UnkStruct_020103f4 mUnk_1d4;
@@ -14,10 +15,10 @@ public:
     /* 750 */ UnkStruct_020103f4 mUnk_750;
     /* 924 */ UnkStruct_020103f4 mUnk_924;
     /* af8 */ UnkStruct_020103f4 mUnk_af8;
-    /* ccc */ u8 pad_ccc[0x4];
+    /* ccc */ s32 mUnk_ccc;
     /* cd0 */ s32 mUnk_cd0;
-    /* cd4 */ u8 pad_cd4[0x4];
+    /* cd4 */ u32 mUnk_cd4;
     /* cd8 */ s32 mUnk_cd8;
     /* cdc */ s32 mUnk_cdc;
-    /* ce0 */ u8 pad_ce0[0x4];
+    /* ce0 */ s32 mUnk_ce0;
 };

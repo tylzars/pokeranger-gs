@@ -16,6 +16,7 @@
 #include "vram_load_2d_graphics.h"
 #include "mi_memory.h"
 #include "code_020790cc.h"
+#include "code_02075988.h"
 
 char data_ov004_022b2558[24] = "char/jbBgStep3.ncg.l";
 char data_ov004_022b2570[24] = "char/ybBgStep3.ncl.l";

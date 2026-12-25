@@ -4,3 +4,67 @@
     .ctor       start:0x020dcd8c end:0x020dcdbc kind:rodata align:4
     .data       start:0x020dcdc0 end:0x020dd700 kind:data align:32
     .bss        start:0x020dd700 end:0x020eea00 kind:bss align:32
+
+// provisional: file name and boundaries
+src/ov028/code_020d1b80_ov028.cpp:
+    .text       start:0x020d1b80 end:0x020d2854
+
+// provisional: file name and boundaries
+src/ov028/code_020d2854.cpp:
+    .text       start:0x020d2854 end:0x020d34e4
+
+// provisional: file name and boundaries
+src/ov028/code_020d34e4.cpp:
+    .text       start:0x020d34e4 end:0x020d41a8
+
+// provisional: file name and boundaries
+src/ov028/code_020d41a8.cpp:
+    .text       start:0x020d41a8 end:0x020d4e70
+
+// provisional: file name and boundaries
+src/ov028/code_020d4e70.cpp:
+    .text       start:0x020d4e70 end:0x020d5ac4
+
+// provisional: file name and boundaries
+src/ov028/code_020d5ac4_ov028.cpp:
+    .text       start:0x020d5ac4 end:0x020d6780
+
+// provisional: file name and boundaries
+src/ov028/code_020d6780.cpp:
+    .text       start:0x020d6780 end:0x020d7418
+
+// provisional: file name and boundaries
+src/ov028/code_020d7418.cpp:
+    .text       start:0x020d7418 end:0x020d7cac
+
+// provisional: file name and boundaries
+src/ov028/code_020d7cac.cpp:
+    .text       start:0x020d7cac end:0x020d8888
+
+// provisional: file name and boundaries
+src/ov028/code_020d8888.cpp:
+    .text       start:0x020d8888 end:0x020d9310
+
+// provisional: file name and boundaries
+src/ov028/code_020d9310.cpp:
+    .text       start:0x020d9310 end:0x020d9e90
+
+// provisional: file name and boundaries
+src/ov028/code_020d9e90.cpp:
+    .text       start:0x020d9e90 end:0x020dab74
+
+// provisional: file name and boundaries
+src/ov028/code_020dab74.cpp:
+    .text       start:0x020dab74 end:0x020db7a4
+
+// provisional: file name and boundaries
+src/ov028/code_020db7a4.cpp:
+    .text       start:0x020db7a4 end:0x020dc33c
+
+// provisional: file name and boundaries
+src/ov028/code_020dc33c.cpp:
+    .text       start:0x020dc33c end:0x020dc938
+
+// provisional: file name and boundaries
+src/ov028/code_020dca80.cpp:
+    .init       start:0x020dca80 end:0x020dcd8c

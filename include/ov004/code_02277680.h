@@ -102,8 +102,8 @@ struct Unkov004_022ef4a0 {
     /* 1d */ s8 mUnk_1d;
 };
 
-extern char data_ov004_022b181c[];
-extern char data_ov004_022b1828[];
+extern u8 data_ov004_022b181c[];
+extern u8 data_ov004_022b1828[];
 extern struct Unkov004_022ef4a0 data_ov004_022ef4a0;
 extern u8 data_ov004_022ef4a4[];
 extern u8 data_ov004_022ef4c0[];

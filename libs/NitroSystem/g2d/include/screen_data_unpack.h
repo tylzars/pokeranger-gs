@@ -18,10 +18,21 @@ typedef struct NNSG2dBinaryBlockHeader {
     /* 04 */ u32 mSize;
 } NNSG2dBinaryBlockHeader;
 
+struct Unk0206a054 {
+    /* 0 */ u32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ u32 mUnk_08;
+    /* c */ void *mUnk_0c;
+};
+
+struct Unk0200bb78Y;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+u32 func_0206a008(NNSG2dBinaryFileHeader *a0, struct Unk0200bb78Y **a1);
+u32 func_0206a054(NNSG2dBinaryFileHeader *a0, struct Unk0206a054 **a1);
 u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, NNSG2dBinaryBlockHeader **ppScrData);
 NNSG2dBinaryBlockHeader *FindPartByTag(NNSG2dBinaryFileHeader *file, u32 tag);
 

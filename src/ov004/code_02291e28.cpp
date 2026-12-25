@@ -70,7 +70,7 @@ void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4) {
     func_ov004_02296274(gMessageBox->mUnk_00, -1, 0x100, 0);
     func_ov004_02296364(gMessageBox->mUnk_00, -1, 0);
     v10 = 0;
-    v11 = ((u8 *) data_ov004_022afeec)[a1];
+    v11 = data_ov004_022afeec[a1];
     if (v11 > 0) {
         v12 = (u8 *) data_ov004_022afe56[a1];
         v13 = 0;

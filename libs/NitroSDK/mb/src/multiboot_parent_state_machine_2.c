@@ -1,8 +1,8 @@
 #include "multiboot_parent_state_machine_2.h"
+#include "code_02087b48.h"
 
 extern Unk020885f0 *mbc;
 extern u32 gNextSendBlockSetMask;
-void func_02087b48(u8 *childData, u32 child);
 WMMpRecvData *func_0208529c(WMMpRecvHeader *header, u32 aid);
 
 void MBi_CommParentRecvData(void *header) {

@@ -1,0 +1,13 @@
+#include "types.h"
+#include "code_0229dccc.h"
+
+struct Unkov004_0229dce0 {
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ struct Unk02077c44 *mUnk_08;
+    /* 0c */ u8 pad_0c[0x1];
+    /* 0d */ s8 mUnk_0d;
+};
+
+void func_ov004_0229dd2c(s32 a0, struct Unkov004_0229dce0 *a1) {
+    ((s32(*)()) func_ov004_0229dce0)(((s32(*)()) func_ov004_0229dccc)(a0), a1);
+}

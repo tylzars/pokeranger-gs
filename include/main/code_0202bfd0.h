@@ -1,0 +1,58 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_02025fc4.h"
+
+struct Unk0202cadcB;
+struct Unk0202c210Z;
+struct Unk0209bdb8;
+class UnkStruct_0202bd88;
+
+struct Unk0202c210Z {
+    /* 0 */ s32 mUnk_00[3];
+};
+
+struct Unk0202cadcE {
+    /* 00 */ Vec3 mUnk_00;
+    /* 0c */ u8 pad_0c[0xc];
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u8 pad_1a[0x12];
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ u8 pad_38[0x4];
+    /* 3c */ s32 mUnk_3c;
+    /* 40 */ u8 pad_40[0x8];
+    /* 48 */ s32 mUnk_48;
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ struct Unk020305c4B mUnk_50;
+    /* 90 */ struct Unk02030ad0B mUnk_90;
+};
+
+struct Unk0202cadcB {
+    /* 000 */ u8 pad_00[0x8];
+    /* 008 */ struct Unk0202cadcE mUnk_08[11];
+    /* 6bc */ u8 pad_6bc[0x2];
+    /* 6be */ u16 mUnk_6be;
+    /* 6c0 */ u16 mUnk_6c0;
+    /* 6c2 */ u16 mUnk_6c2;
+};
+
+struct Unk0209bdb8 {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u8 pad_02[0x2];
+    /* 4 */ s16 mUnk_04;
+    /* 6 */ s16 mUnk_06;
+    /* 8 */ s16 mUnk_08;
+};
+
+extern "C" s32 MTX_Identity43_(void *a0, ...);
+extern "C" void MTX_Identity44_(void *a0);
+extern "C" s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
+extern "C" s32 MTX_RotY43_(void *a0, s32 a1, s32 a2);
+extern "C" s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
+extern struct Unk0202c210Z data_0209be58;
+extern struct Unk0209bdb8 data_0209be7a;
+extern struct Unk0209bdb8 data_0209be84;
+
+void func_0202ca60(UnkStruct_0202bd88 *a0);

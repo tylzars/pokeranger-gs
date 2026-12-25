@@ -29,7 +29,7 @@ void func_ov004_0229269c(TaskEntry *a0, void *a1) {
 
     v1 = 0;
     v2 = gMessageBox->mUnk_1c;
-    v3 = ((u8 *) data_ov004_022afeec)[v2];
+    v3 = data_ov004_022afeec[v2];
     if (v3 > 0) {
         do {
             ComputeRectFromOriginAndSize(&data_ov004_022afebc[v2].mUnk_00[data_ov004_022afe42[v2].mUnk_00[v1]].mUnk_00,
@@ -40,7 +40,7 @@ void func_ov004_0229269c(TaskEntry *a0, void *a1) {
             }
             v1++;
             v2 = gMessageBox->mUnk_1c;
-            v5 = ((u8 *) data_ov004_022afeec)[v2];
+            v5 = data_ov004_022afeec[v2];
         } while (v1 < v5);
     }
     if (AreKeysPressed(1)) {
@@ -53,7 +53,7 @@ void func_ov004_0229269c(TaskEntry *a0, void *a1) {
     }
     v8 = gMessageBox;
     v9 = 0;
-    v10 = ((u8 *) data_ov004_022afeec)[v8->mUnk_1c];
+    v10 = data_ov004_022afeec[v8->mUnk_1c];
     if (v10 > 0) {
         v11 = v8->mUnk_1b;
         do {
@@ -62,7 +62,7 @@ void func_ov004_0229269c(TaskEntry *a0, void *a1) {
                 return;
             }
             v9++;
-            v12 = ((u8 *) data_ov004_022afeec)[v8->mUnk_1c];
+            v12 = data_ov004_022afeec[v8->mUnk_1c];
         } while (v9 < v12);
     }
     v8->mUnk_1b = -1;

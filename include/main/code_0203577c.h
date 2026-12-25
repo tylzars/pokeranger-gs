@@ -1,0 +1,35 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_02033348.h"
+
+struct Unk020291bcB;
+struct Unk02033348B;
+
+class UnkStruct_02035fd0 : public UnkStruct_02033cd0 {
+public:
+    virtual ~UnkStruct_02035fd0();
+    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v7(struct Unk02033348B *a1);
+    virtual void func_v19();
+    virtual void func_v27();
+
+    /* 148 */ u8 pad_148[0x4];
+    /* 14c */ s32 mUnk_14c;
+};
+
+class UnkStruct_02036274 : public UnkStruct_02033cd0 {
+public:
+    virtual ~UnkStruct_02036274();
+    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+    virtual void func_v7(struct Unk02033348B *a1);
+    virtual void func_v23(s32 a1);
+    virtual void func_v24(s32 a1);
+    virtual void func_v27();
+
+    /* 148 */ s32 mUnk_148;
+    /* 14c */ s32 mUnk_14c;
+    /* 150 */ s32 mUnk_150;
+};

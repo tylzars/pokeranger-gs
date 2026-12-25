@@ -23,3 +23,5 @@ void UpdateConnectRelease(void);
 #ifdef __cplusplus
 }
 #endif
+
+void func_ov004_0228e420(s32 a0);

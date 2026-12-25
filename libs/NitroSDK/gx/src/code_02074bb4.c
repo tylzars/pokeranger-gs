@@ -1,0 +1,13 @@
+#include "types.h"
+#include "code_02074a94.h"
+#include "code_02074b58.h"
+
+void func_02074bb4(s32 a0) {
+    func_02074a94(a0, 0);
+    func_02074b58((struct Unk02074ddc *) a0, 0);
+}
+
+void func_02074bd4(void *a0, s32 a1) {
+    func_02074ab8((struct Unk02074ddc *) a0, 0x10, a1);
+    func_02074b58((struct Unk02074ddc *) a0, 1);
+}

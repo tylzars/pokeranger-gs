@@ -23,6 +23,7 @@
 #include "registers.h"
 #include "types.h"
 #include "vram_load_2d_graphics.h"
+#include "code_02075988.h"
 
 const u8 data_ov004_022afbb8[4] = {0x13, 0x14, 0x12, 0x56};
 char data_ov004_022b23e0[20] = "char/ybObjWay.ncl.l";

@@ -1,0 +1,21 @@
+#pragma once
+
+#include "main/code_02010000.h"
+#include "main/code_02052d68.h"
+#include "types.h"
+
+class UnkStruct_02053858 : public UnkStruct_020507c0 {
+public:
+    BOOL func_02053858_inline() {
+        return mUnk_1e6 != 0 && mUnk_1e6 != 4;
+    }
+    BOOL func_02053858_inline3() {
+        return (mUnk_271 & 0x10) != 0;
+    }
+
+    virtual s32 func_v2(s32 a1);
+
+    /* 26c */ u8 pad_26c[0x5];
+    /* 271 */ u8 mUnk_271;
+    /* 272 */ u8 pad_272[0x2];
+};

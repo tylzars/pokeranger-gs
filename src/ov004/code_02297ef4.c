@@ -11,15 +11,11 @@ void TaskVBlankIrqHandler(void) {
     IRQ_CHECK_FLAGS |= 1;
 }
 
-void *CreateNodeList(void) {
-    u32 header = ((u32) _Z19func_ov004_022975e8ji(0x10u, 0x4u));
-    u32 firstEndNode;
-    u32 lastEndNode;
-    *(u32 *) ((header) + (0)) = 0x0u;
-    firstEndNode = ((header) + (0x0u));
-    lastEndNode = ((firstEndNode) + (0x8u));
-    *(u32 *) ((header) + (4)) = lastEndNode;
-    *(u32 *) ((header) + (8)) = header;
-    *(u32 *) ((header) + (12)) = 0x0u;
-    return (void *) header;
+ListNode *CreateNodeList(void) {
+    ListNode *list = (ListNode *) _Z19func_ov004_022975e8ji(sizeof(ListNode) * 2, 4);
+    list[0].mPrev = 0;
+    list[0].mNext = &list[1];
+    list[1].mPrev = list;
+    list[1].mNext = 0;
+    return list;
 }

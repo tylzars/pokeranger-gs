@@ -1,13 +1,5 @@
 #include "ov002/code_020d1cec.h"
-
-inline UnkStruct_020d3fe4::UnkStruct_020d3fe4()
-    : mUnk_128(0), mUnk_1df4(0), mUnk_1df8(0), mUnk_1f14(0), mUnk_1f18(0), mUnk_1f20(0), mUnk_1f24(-1), mUnk_1f2c(-1),
-      mUnk_1f38(0), mUnk_1f3c(0), mUnk_1f40(0), mUnk_1f44(0), mUnk_2184(0), mUnk_2188(-1), mUnk_21bc(1), mUnk_2264(0),
-      mUnk_22a8(0), mUnk_2338(0), mUnk_233c(0), mUnk_2340(0), mUnk_2344(0), mUnk_2370(0), mUnk_2374(0) {
-    for (s32 i = 0; i < 32; i++) {
-        mUnk_218c[i] = 0;
-    }
-}
+#include "main/code_0204e55c.h"
 
 static inline BOOL func_ov002_020d1cec_inline6(s32 a) {
     BOOL b = a != 0;

@@ -9,6 +9,7 @@
 #include "ov004/menu_pair_loading.h"
 #include "registers.h"
 #include "vram_load_2d_graphics.h"
+#include "code_02075988.h"
 
 extern "C" void LoadRecordSavedFilesAndSetBgCnt(void) {
     LoadFileToVram(data_ov004_022b22d8, func_02075c28);

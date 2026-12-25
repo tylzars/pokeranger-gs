@@ -1,10 +1,11 @@
 #include "main/code_02093c98.h"
 #include "code_020939f0.h"
-#include "main/code_02094020.h"
+#include "code_02094020.h"
 #include "code_020952a0.h"
 #include "exception_frame_record_parse.h"
 #include "types.h"
 #include "unwind_action_code_read.h"
+#include "code_02093b74.h"
 
 static inline u32 func_02093c98_inline(const u8 *a0) {
     return a0[0] | (a0[1] << 8) | (a0[2] << 0x10) | (a0[3] << 0x18);

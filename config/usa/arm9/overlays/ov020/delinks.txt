@@ -3,3 +3,23 @@
     .ctor       start:0x020d2b2c end:0x020d2b2c kind:rodata align:4
     .data       start:0x020d2b40 end:0x020d2be0 kind:data align:32
     .bss        start:0x020d2be0 end:0x020d2be0 kind:bss align:32
+
+// provisional: file name and boundaries
+src/ov020/code_020d00c0_ov020.cpp:
+    .text       start:0x020d00c0 end:0x020d0aa8
+
+// provisional: file name and boundaries
+src/ov020/code_020d0aa8.cpp:
+    .text       start:0x020d0aa8 end:0x020d11f0
+
+// provisional: file name and boundaries
+src/ov020/code_020d11f0.cpp:
+    .text       start:0x020d11f0 end:0x020d14cc
+
+// provisional: file name and boundaries
+src/ov020/code_020d14cc.cpp:
+    .text       start:0x020d14cc end:0x020d2178
+
+// provisional: file name and boundaries
+src/ov020/code_020d2178.cpp:
+    .text       start:0x020d2178 end:0x020d25c0

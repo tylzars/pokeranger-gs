@@ -54,6 +54,7 @@ NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(s32 seqNo);
 NNSSndArcSeqArcInfo *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
 NNSSndArcBankInfo *NNS_SndArcGetBankInfo(s32 bankNo);
 NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
+void func_0206e3d4(FSFileID *a0);
 
 #ifdef __cplusplus
 }
@@ -62,4 +63,3 @@ NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
 void *func_0206e12c(s32 a0);
 u32 func_0206e2bc(u32 a0);
 s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3);
-void func_0206e3d4(FSFileID *a0);

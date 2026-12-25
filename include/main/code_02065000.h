@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02065970 {
+struct Unk02065970B {
     /* 0 */ void *mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
@@ -32,11 +32,11 @@ public:
     void func_02065970();
     struct Unk020659f4 *func_020659f4(s32 a);
     s32 func_02065a80(s32 a);
-    void func_020667e0(void *a1, const char *a2);
+    s32 func_020667e0(void *a1, const char *a2);
 
-    Unk02065970 *func_02065970_inline() {
+    Unk02065970B *func_02065970_inline() {
         mUnk_04 -= 2;
-        return (Unk02065970 *) mUnk_04;
+        return (Unk02065970B *) mUnk_04;
     }
 
     inline void func_02065a80_inline(s32 a) {

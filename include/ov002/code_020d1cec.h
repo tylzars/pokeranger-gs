@@ -6,6 +6,7 @@
 #include "code_02079c48.h"
 #include "main/code_02009000.h"
 #include "main/code_02022000.h"
+#include "main/code_0204e55c.h"
 #include "main/code_0203f000.h"
 #include "main/code_0205c000.h"
 #include "main/code_0205f000.h"
@@ -13,12 +14,6 @@
 #include "ov002/code_020e457c.h"
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
-
-class UnkStruct_020bd2ac {
-public:
-    s32 func_0204efd4();
-    s32 func_0204eff4();
-};
 
 class UnkStruct_ov002_02120ab0 : public UnkStruct_020d3fe4 {
 public:
@@ -52,7 +47,6 @@ public:
     /* 14 */ UnkStruct_020d3fe4 *mUnk_14;
 };
 
-extern UnkStruct_020bd2ac data_020bd2ac;
 extern char data_ov002_02120898[];
 extern char data_ov002_02120908[];
 extern char data_ov002_02120918[];
@@ -61,7 +55,6 @@ extern char data_ov002_02120934[];
 extern char data_ov002_02120940[];
 extern char data_ov002_02120950[];
 extern char data_ov002_02120960[];
-extern UnkStruct_020d3fe4 *data_ov002_021260e0;
 
 void *operator new(unsigned long a);
 void func_0208cf78(char *a, const char *b, u32 c);

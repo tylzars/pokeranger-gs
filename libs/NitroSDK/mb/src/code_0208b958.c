@@ -1,8 +1,6 @@
 #include "code_0208b958.h"
 #include "code_0208b90c.h"
-
-void func_0208a800(WirelessMessage *a0);
-extern struct Unk0208b958C data_020cf500 __attribute__((aligned(32)));
+#include "code_0208a800.h"
 
 int MBi_SendMP(void *data, u32 size, u32 childMask) {
     struct Unk0208b958B *v1;

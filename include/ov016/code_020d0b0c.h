@@ -1,57 +1,14 @@
 #pragma once
 
+#include "main/code_0200148c.h"
+#include "main/code_02001000.h"
 #include "main/code_02009000.h"
 #include "main/code_02016000.h"
 #include "main/code_02022000.h"
 #include "main/code_0205c000.h"
+#include "main/code_02060000.h"
+#include "ov016/code_020d0b0c_types.h"
 #include "types.h"
-
-struct Unk02001d9c {
-    /* 0 */ u8 pad_00[4];
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 pad_08[4];
-    /* c */ u8 mUnk_0c;
-};
-
-class UnkStruct_02001d9c {
-public:
-    struct Unk02001d9c *func_02001d9c();
-};
-
-class UnkStruct_0206003c {
-public:
-    s32 func_0206003c();
-};
-
-class UnkStruct_020aa0f4 {
-public:
-    inline u16 func_ov016_020d0b0c_inline(u16 a) {
-        return mUnk_06 & a;
-    }
-    inline u16 func_ov016_020d0b0c_inline2(u16 a) {
-        return mUnk_0a & a;
-    }
-
-    /* 0 */ u8 pad_00[6];
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 pad_08[2];
-    /* a */ u16 mUnk_0a;
-};
-
-struct Unk020d0b0c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-
-    inline BOOL func_ov016_020d0b0c_inline4(s32 a, s32 b) {
-        if (a >= mUnk_00 && a < mUnk_00 + mUnk_08 && b >= mUnk_04 && b < mUnk_04 + mUnk_0c) {
-            return TRUE;
-        }
-        return FALSE;
-    }
-};
 
 class UnkStruct_ov016_020d0b0c {
 public:
@@ -75,6 +32,3 @@ public:
     /* 2508 */ s32 mUnk_2508;
     /* 250c */ s32 mUnk_250c;
 };
-
-extern class UnkStruct_020aa0f4 data_020aa0f4;
-extern class UnkStruct_02001d9c data_020aa19c;

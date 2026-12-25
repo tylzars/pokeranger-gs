@@ -1,0 +1,15 @@
+#pragma once
+
+#include "types.h"
+
+struct Unk01ff8050B;
+class UnkStruct_02115a64;
+struct Unkov002_021160d8;
+struct Unk020031ac;
+class UnkStruct_020422a4;
+
+s32 func_ov002_021160d8(UnkStruct_02115a64 *a0, struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2);
+s32 func_ov002_02116170(UnkStruct_02115a64 *a0, UnkStruct_020422a4 *a1);
+void func_ov002_02116240(UnkStruct_02115a64 *a0, s32 a1);
+s32 func_ov002_02116294(UnkStruct_02115a64 *a0, struct Unk020031ac a1, s32 a2, s32 a3);
+void func_ov002_02116414(void);

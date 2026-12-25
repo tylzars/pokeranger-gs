@@ -1,7 +1,6 @@
 #include "code_0207fc3c.h"
 #include "code_0208007c.h"
-
-void func_0207fb7c(u32 *cmd, int n);
+#include "code_0207fb7c.h"
 
 // Locks the command, sends the handshake word and waits for its reply, switches the screens off with the LED set to 2,
 // then sends the sleep word (trigger) and the key word (keyIntrData). Returns 1 when busy.

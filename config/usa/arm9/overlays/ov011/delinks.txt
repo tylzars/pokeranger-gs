@@ -5,6 +5,14 @@
     .bss        start:0x020d16c0 end:0x020d16c0 kind:bss align:32
 
 // provisional: file name and boundaries
+src/ov011/code_020d00c0_ov011.cpp:
+    .text       start:0x020d00c0 end:0x020d0454
+
+// provisional: file name and boundaries
 src/ov011/code_020d0454.cpp:
     .text       start:0x020d0454 end:0x020d0f7c
     .rodata     start:0x020d13a0 end:0x020d1498
+
+// provisional: file name and boundaries
+src/ov011/code_020d0f7c_ov011.cpp:
+    .text       start:0x020d0f7c end:0x020d13a0

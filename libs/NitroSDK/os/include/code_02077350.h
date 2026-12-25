@@ -17,6 +17,7 @@
 extern "C" {
 #endif
 
+void func_020778d4(OSThread *a0, u32 a1);
 void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
 void OS_ExitThread(void);
 void OSi_ExitThread_ArgSpecified(OSThread *thread, void *arg);

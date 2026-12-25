@@ -22,7 +22,11 @@ struct Unk0208b958B {
     /* 014 */ u16 mUnk_14;
     /* 016 */ u16 mUnk_16;
     /* 018 */ u16 mUnk_18;
-    /* 01a */ u8 pad_1a[0x26];
+    /* 01a */ u8 pad_1a[0x18];
+    /* 032 */ u16 mUnk_32;
+    /* 034 */ u16 mUnk_34;
+    /* 036 */ u16 mUnk_36;
+    /* 038 */ u8 pad_38[0x8];
     /* 040 */ u8 mUnk_40[0x400];
     /* 440 */ u8 mUnk_440[0xc0];
     /* 500 */ u16 mUnk_500;
@@ -56,12 +60,19 @@ struct Unk0208b958B {
 
 struct Unk0208b958C {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
+    /* 02 */ u8 pad_02[0x2];
+    /* 04 */ void *mUnk_04;
     /* 08 */ struct Unk0208b958B *mUnk_08;
     /* 0c */ struct MB_CommPWork *mUnk_0c;
     /* 10 */ u8 pad_10[0x10];
     /* 20 */ ScanParam mUnk_20;
 };
+
+extern struct Unk0208b958C data_020cf500
+#ifndef __cplusplus
+    __attribute__((aligned(32)))
+#endif
+    ;
 
 #ifdef __cplusplus
 extern "C" {

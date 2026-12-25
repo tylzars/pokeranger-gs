@@ -1,4 +1,5 @@
 #include "ov002/code_020f88ac.h"
+#include "ov002/code_020d6408.h"
 
 static inline s32 func_ov002_020f88ac_inline2(s32 a, s32 b) {
     return MUL_FIXED12_ROUNDED(a, b);

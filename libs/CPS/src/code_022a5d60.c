@@ -1,4 +1,5 @@
 #include "code_022a5d60.h"
+#include "code_022a5554.h"
 #include "code_02079d64.h"
 #include "code_0208e2f0.h"
 
@@ -6,7 +7,6 @@ s32 func_ov004_022a5274(struct HttpsState *a0);
 s32 func_ov004_022a5bec(struct HttpsState *a0);
 s32 func_ov004_022a5a44(struct HttpsState *a0, struct CPSCaInfo *a1);
 RTCResult func_020808dc(RTCDate *date);
-BOOL func_ov004_022a5554(struct HttpsState *a0, u8 **a1, s32 a2, s32 a3, s32 a4);
 s32 func_ov004_022a5cf4(s8 *a0, s8 *a1);
 
 void func_ov004_022a5d60(HttpsState *a0, u8 *a1) {
