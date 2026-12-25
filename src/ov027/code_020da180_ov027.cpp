@@ -81,7 +81,7 @@ struct Unkov027_020da658_2 {
     /* 1c */ u8 mUnk_1c;
 };
 
-void func_ov027_020da280(s32 a0, s32 a1, s32 a2) {
+void func_ov027_020da280(void *a0, s32 a1, s32 a2) {
     struct Unkov027_020da658_2 *v1;
 
     v1 = (Unkov027_020da658_2 *) (func_ov027_020da658());
@@ -90,8 +90,8 @@ void func_ov027_020da280(s32 a0, s32 a1, s32 a2) {
     }
     v1->mUnk_18 = 1;
     v1->mUnk_19 = 0;
-    v1->mUnk_00 = a0;
-    v1->mUnk_04 = a0;
+    v1->mUnk_00 = (s32) a0;
+    v1->mUnk_04 = (s32) a0;
     v1->mUnk_10 = a1;
     v1->mUnk_14 = a1;
     v1->mUnk_1a = 0x78;

@@ -1,5 +1,7 @@
 #include "types.h"
 #include "code_0206933c.h"
+#include "code_0206969c.h"
+#include "code_02069360.h"
 
 struct Unk020c221c_3 {
     /* 00 */ struct Unk020694ecB_3 *mUnk_00;
@@ -36,7 +38,7 @@ void func_0206969c(struct Unk020c221c_3 *a0, struct Unk020694ecB_3 **a1) {
     do {
         sp0.mUnk_00 = v1->mUnk_00;
         sp0.mUnk_04 = v1->mUnk_00 + v1->mUnk_04;
-        if (((s32(*)()) func_02069360)(a0, a1, v2) == 0) {
+        if (func_02069360((struct Unk020c221c_2 *) a0, (struct Unk020694ecB_2 **) a1, (struct Unk02069360_2 *) v2) == 0) {
             v1 = v1->mUnk_0c;
         } else {
             v1->mUnk_00 = sp0.mUnk_00;
@@ -59,7 +61,7 @@ s32 func_02069720(struct Unk020c221c_3 *a0, struct Unk020694ecB_3 **a1, s32 a2, 
 
     sp0.mUnk_00 = a2;
     sp0.mUnk_04 = a2 + a3;
-    ((s32(*)()) func_02069360)(a0, a1, &sp0);
+    func_02069360((struct Unk020c221c_2 *) a0, (struct Unk020694ecB_2 **) a1, (struct Unk02069360_2 *) &sp0);
     v1 = *a1;
     if (v1) {
         *a1 = v1->mUnk_0c;

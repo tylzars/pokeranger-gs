@@ -12,9 +12,10 @@
 #include "code_022a746c.h"
 #include "string.h"
 #include "thread_sync_and_console_info.h"
+#include "code_02076f0c.h"
+#include "code_022a3454.h"
 
 extern char data_ov004_022b049c[];
-int func_02076f0c(void *a0, size_t a1, const char *a2, ...);
 char *func_02090b3c(const char *a0, const char *a1);
 extern char data_ov004_022b0574[12];
 void *func_0208e290(void *dst, const void *src, u32 count);
@@ -33,7 +34,6 @@ s32 func_ov004_022a3d1c(const void *a0, s32 a1);
 void func_ov004_022a53a4(CPSCaInfo **a0, s32 a1);
 void func_ov004_022a80ac(s32 a0);
 extern struct CPSCaInfo *data_ov004_022b0428[];
-void func_ov004_022a3454(int ownPort, u16 remotePort, int remoteAddress);
 extern u32 CPSMyIp;
 void func_ov004_022a36bc(void);
 s32 func_ov004_02271c68(s32 a0);

@@ -1,4 +1,7 @@
 #include "ov027/code_020db65c.h"
+#include "code_020d1654.h"
+#include "ov027/code_020d68c0.h"
+#include "ov027/code_020d7130.h"
 
 void UnkStruct_020dae58::func_ov027_020db65c(s32 a) {
     switch (a) {
@@ -214,7 +217,7 @@ void UnkStruct_020dae58::func_ov027_020db65c(s32 a) {
             func_ov027_020df474(9);
             return;
         case 32:
-            func_ov027_020d1654();
+            ((s32(*)(...)) func_ov027_020d1654)();
             mUnk_241c->func_ov027_020e92e0();
             func_ov027_020df73c(0);
             mUnk_23ec->func_ov027_020e381c();
@@ -444,7 +447,7 @@ void UnkStruct_020dae58::func_ov027_020db65c(s32 a) {
             func_ov027_020df474(13);
             return;
         case 81:
-            func_ov027_020d1654();
+            ((s32(*)(...)) func_ov027_020d1654)();
             func_ov027_020df73c(0);
             mUnk_23ec->func_ov027_020e381c();
             mUnk_23f4->func_ov027_020e2c8c(0);

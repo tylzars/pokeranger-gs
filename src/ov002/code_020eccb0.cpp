@@ -18,6 +18,7 @@
 #include "main/code_0204e55c.h"
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
+#include "main/code_02043bdc.h"
 
 void func_ov002_020eccb0(void **a0) {
     void *v1;
@@ -265,7 +266,6 @@ struct Unkov002_020ed57cB {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-s32 func_02043e98(...);
 
 void func_ov002_020ed57c(struct Unkov002_020ed510_2 *a0, struct Unk01ff8050B **a1) {
     s32 v1;
@@ -287,7 +287,7 @@ void func_ov002_020ed57c(struct Unkov002_020ed510_2 *a0, struct Unk01ff8050B **a
         v4 = a0->mUnk_08[v2];
         if (v4 && (u32) (v4->mUnk_04 << 0x1f) >> 0x1f != 0) {
             v5 = v4->mUnk_08;
-            ((UnkVirtuals *) v4)->func_v29(func_02043e98(a1, v5));
+            ((UnkVirtuals *) v4)->func_v29(func_02043e98((s32) a1, (s32) v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
                 v7 = (struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v1);
@@ -296,9 +296,9 @@ void func_ov002_020ed57c(struct Unkov002_020ed510_2 *a0, struct Unk01ff8050B **a
                 v8->mUnk_02 = *(s32 *) ((u8 *) ((UnkVirtuals *) v4)->func_v11() + 4) >> 0xc;
                 v9 = v1;
                 if (v4->mUnk_876 == 0x20) {
-                    ((struct Unk0204c220B_2 * (*) (...)) func_0204c220)(v3, v9)->mUnk_04 = 0x1000;
+                    ((struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v9))->mUnk_04 = 0x1000;
                 } else {
-                    ((struct Unk0204c220B_2 * (*) (...)) func_0204c220)(v3, v9)->mUnk_04 = v5;
+                    ((struct Unk0204c220B_2 *) func_0204c220((struct Unk0204c220Z *) v3, v9))->mUnk_04 = v5;
                 }
                 v1++;
             }

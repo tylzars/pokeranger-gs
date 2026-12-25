@@ -9,6 +9,7 @@
 #include "ov009/code_020d219c.h"
 #include "main/code_02022000.h"
 #include "main/code_0200148c.h"
+#include "ov009/code_020d00c0_ov009.h"
 
 void func_ov009_020d0ca8(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
     s32 i;
@@ -59,7 +60,7 @@ void func_ov009_020d0e58(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
     func_02016878((struct Unk02016750 *) &a0->mUnk_20, 0, 0xd, 0);
     switch (a1) {
         case 0:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 5);
+            ((s32(*)(...)) func_02016c84)((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 5);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 6, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 7, 4);
             func_02016750((struct Unk02016750 *) &a0->mUnk_20, 0, 0xb,
@@ -70,7 +71,7 @@ void func_ov009_020d0e58(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
                           func_0200918c(v1, (struct Unk02026704Y *) 0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 1:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 4);
+            ((s32(*)(...)) func_02016c84)((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 6, 5);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 7, 4);
             func_02016750((struct Unk02016750 *) &a0->mUnk_20, 0, 0xb,
@@ -81,7 +82,7 @@ void func_ov009_020d0e58(UnkStruct_ov009_020d00c0 *a0, s32 a1) {
                           func_0200918c(v1, (struct Unk02026704Y *) 0x10000df, 3), 0x20, 3, 7, 1, 0);
             break;
         case 2:
-            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 4);
+            ((s32(*)(...)) func_02016c84)((struct Unk02016c84Y *) &a0->mUnk_20, 0, 5, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 6, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_20, 0, 7, 5);
             func_02016750((struct Unk02016750 *) &a0->mUnk_20, 0, 0xb,
@@ -101,8 +102,8 @@ static inline void func_ov009_020d1218_inline(UnkStruct_ov009_020d00c0 *a0) {
         a0->mUnk_23a8[i] = 0;
     }
     for (s32 i = 0; i < 8; i++) {
-        func_ov009_020d0b1c(a0, i, i);
-        func_ov009_020d0bdc(a0, i, i);
+        func_ov009_020d0b1c((struct Unkov009_020d0b1cZ *) a0, i, i);
+        func_ov009_020d0bdc((struct Unkov009_020d0bdcZ *) a0, i, i);
     }
 }
 

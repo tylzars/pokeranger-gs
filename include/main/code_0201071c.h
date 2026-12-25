@@ -4,10 +4,13 @@
 
 #include "main/code_0200fbcc.h"
 
+struct Unk02010980_2;
+struct Unk02010938_2;
+struct Unk020108b8_8;
+struct Unk0201071c_4;
 struct Unk02010938;
 struct Unk0200fe6c;
 struct Unk0200fe6cB;
-struct Unk0201071c;
 struct Unk020108b8;
 struct Unk02010980;
 struct Unk020109d8Z;
@@ -119,11 +122,11 @@ struct Unk02010a20T {
     /* f9 */ u8 mUnk_f9;
 };
 
-void func_0201071c(struct Unk0201071c *a0);
-void func_020108b8(struct Unk020108b8 *a0, s32 a1, s32 a2);
-void func_02010938(struct Unk02010938 *a0);
+void func_0201071c(struct Unk0201071c_4 *a0);
+void func_020108b8(struct Unk020108b8_8 *a0, s32 a1, s32 a2);
+void func_02010938(struct Unk02010938_2 *a0);
 void func_02010968(void *a0, s32 a1);
-void func_02010980(UnkStruct_020103f4 *a0, struct Unk02010980 *a1);
+void func_02010980(UnkStruct_020103f4 *a0, struct Unk02010980_2 *a1);
 s32 func_020109d8(struct Unk020109d8Z *a0, s32 a1);
 void func_02010b3c(UnkStruct_020103f4 *a0, struct Unk02010a20T *a1);
-void func_02010a04(UnkStruct_0211d980 *a0, s32 a1, UnkStruct_020103f4 *a2);
+void func_02010a04(UnkStruct_0211d980 *p, s32 a1, UnkStruct_020103f4 *a2);

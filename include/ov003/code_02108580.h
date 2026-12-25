@@ -4,6 +4,7 @@
 #include "ov003/code_021018e4.h"
 #include "ov003/code_02105720.h"
 
+struct Unkov003_02108dc0;
 struct Unk0200650cZ;
 class UnkStruct_021082c8;
 struct Unkov003_0210884cB;
@@ -11,11 +12,6 @@ struct Unkov003_0210884cB;
 struct Unk0200650cZ {
     /* 0 */ s32 pad_00[1];
     /* 4 */ void *mUnk_04;
-};
-
-struct Unkov003_02108d38Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unkov003_0210884cB {
@@ -37,4 +33,4 @@ extern s8 data_ov003_0211d098[];
 s32 func_ov003_02108580(UnkStruct_021082c8 *a0);
 void func_ov003_0210884c(UnkStruct_021082c8 *a0, struct Unkov003_0210884cB *a1);
 s32 func_ov003_02109000(UnkStruct_021082c8 *a0);
-void func_ov003_02108dc0(UnkStruct_021082c8 *a0);
+void func_ov003_02108dc0(struct Unkov003_02108dc0 *a0);

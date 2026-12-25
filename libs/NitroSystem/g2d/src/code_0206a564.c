@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_0206a574.h"
+#include "code_0206a564.h"
 
 struct Unk0206a524_2 {
     /* 00 */ s32 mUnk_00;
@@ -13,5 +14,5 @@ struct Unk0206a524_2 {
 
 void func_0206a564(struct Unk0206a524_2 *a0, s32 a1) {
     a0->mUnk_00 = a1;
-    ((s32(*)()) func_0206a574)(a0);
+    func_0206a574((NNSG2dSRTControl *) a0);
 }

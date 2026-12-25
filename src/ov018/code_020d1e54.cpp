@@ -15,10 +15,6 @@ struct Unkov018_020d1e54Z {
 };
 
 extern u8 data_ov018_020d5220[];
-s32 func_02001d9c(...);
-s32 func_ov018_020d2a0c(...);
-s32 func_ov018_020d2cd4(...);
-s32 func_0202208c(...);
 
 struct R020d1e54 {
     s32 x, y, w, h;
@@ -57,23 +53,23 @@ s32 func_ov018_020d1e54(s32 a0) {
     if (o->m2428 == 0) {
         if ((u16) (p[3] & 1)) {
             if (o->m18 < 7) {
-                func_ov018_020d2a0c(a0);
+                func_ov018_020d2a0c((struct Unkov018_020d2a0cY *) a0);
                 return 1;
             }
-            func_ov018_020d2cd4(a0);
+            func_ov018_020d2cd4((struct Unkov018_020d2cd4Z *) a0);
             return 1;
         }
-        if ((u16) (p[3] & 2) && ((s32(*)(...)) func_02016db0)((s32) a0 + 0x30, 0, 0) == 1) {
-            func_0202208c(o->m23b8, 0xe7);
-            ((s32(*)(...)) func_02016c84)((s32) a0 + 0x30, 0, 0, 1);
+        if ((u16) (p[3] & 2) && func_02016db0((struct Unk02016db0Y *) ((s32) a0 + 0x30), 0, 0) == 1) {
+            ((UnkStruct_020b617c *) o->m23b8)->func_0202208c(0xe7);
+            func_02016c84((struct Unk02016c84Y *) ((s32) a0 + 0x30), 0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
             o->m10 = 5;
             return 1;
         }
-        if (((s32(*)(...)) func_0201692c)((s32) a0 + 0x30, 1) == 0) {
-            func_0202208c(o->m23b8, 0xe7);
-            ((s32(*)(...)) func_02016c84)((s32) a0 + 0x30, 0, 0, 1);
+        if (func_0201692c((struct Unk020169a8Z *) ((s32) a0 + 0x30), 1) == 0) {
+            ((UnkStruct_020b617c *) o->m23b8)->func_0202208c(0xe7);
+            func_02016c84((struct Unk02016c84Y *) ((s32) a0 + 0x30), 0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
             o->m10 = 5;
@@ -102,13 +98,13 @@ s32 func_ov018_020d1e54(s32 a0) {
                         return 0;
                     }
                     if (o->m14 != j || o->m18 != i) {
-                        ((s32(*)(...)) func_ov018_020d190c)(a0, j, i);
+                        func_ov018_020d190c((void *) a0, j, i);
                     }
                     if (o->m18 < 7) {
-                        func_ov018_020d2a0c(a0);
+                        func_ov018_020d2a0c((struct Unkov018_020d2a0cY *) a0);
                         return 1;
                     }
-                    func_ov018_020d2cd4(a0);
+                    func_ov018_020d2cd4((struct Unkov018_020d2cd4Z *) a0);
                     return 1;
                 }
             }

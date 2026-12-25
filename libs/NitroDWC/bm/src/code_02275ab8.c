@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_02275a28.h"
+#include "code_02275ab8.h"
 
 struct Unkov004_02275a40 {
     /* 00 */ u8 pad_00[0x4];
@@ -13,7 +14,7 @@ struct Unkov004_022ef468 {
 
 extern struct Unkov004_022ef468 data_ov004_022ef468;
 
-s32 func_ov004_02275ab8(s32 a0, s32 a1, s32 a2) {
+s32 func_ov004_02275ab8(s32 a0, void *a1, s32 a2) {
     struct Unkov004_02275a40 *v1;
 
     if (a1 == 0) {

@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ov004/code_0226c000.h"
 #include "code_02079d64.h"
+#include "code_0226c980.h"
 
 struct Unkov004_022ef340_6 {
     /* 00 */ struct Unkov004_022f464c *mUnk_00;
@@ -23,7 +24,6 @@ struct Unkov004_0226c210B_4 {
     /* 18 */ u8 mUnk_18[0x4];
 };
 
-s32 func_ov004_0226c980();
 
 s32 func_ov004_0226c4f4(void) {
     s32 v1;
@@ -43,14 +43,14 @@ struct Unkov004_022f2d06_23 {
     /* 08 */ struct Unkov004_022f2d06_23 *mUnk_08;
 };
 
-s32 func_ov004_0226c524(s32 a0) {
+s32 func_ov004_0226c524(u8 *a0) {
     s32 v1;
     u32 v2;
     struct Unkov004_0226c210B_4 *v3;
     s32 v4;
 
     v1 = 0;
-    v2 = ((s32(*)()) func_ov004_0226c980)();
+    v2 = func_ov004_0226c980();
     if (v2 >= 0xa && v2 <= 0x10) {
         v3 = (*(struct Unkov004_022ef340_6 *) &data_ov004_022ef340).mUnk_0c;
         v4 = v3->mUnk_17;

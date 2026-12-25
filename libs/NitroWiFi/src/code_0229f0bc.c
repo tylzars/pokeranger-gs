@@ -3,6 +3,7 @@
 #include "code_0229f290.h"
 #include "code_022a3c48.h"
 #include "code_020776b4.h"
+#include "code_022a3454.h"
 
 void func_ov004_022a36bc(void);
 

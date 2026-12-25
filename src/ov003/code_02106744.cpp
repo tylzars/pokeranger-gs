@@ -16,6 +16,8 @@
 #include "ov003/code_02102428.h"
 #include "ov003/code_02107494.h"
 #include "ov003/code_0210b67c.h"
+#include "ov003/code_021159bc.h"
+#include "ov003/code_02117324.h"
 
 static inline struct Unk020bd320A *func_v0_inline(Unk020bd32c *a) {
     return (struct Unk020bd320A *) &((s32 *) a->mUnk_00)[a->mUnk_04];
@@ -57,10 +59,10 @@ void UnkStruct_021066e4::func_v0(UnkStruct_0211dda0 *a1) {
     a->mUnk_e54->mUnk_18 = 0x1000;
     UnkStruct_02012764::func_v3(4);
     struct Unk0200e61cY *o = (struct Unk0200e61cY *) a->mUnk_e08;
-    void *b = func_0200e61c(o, 0x100011b, -1, 5);
+    void *b = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) o, 0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
         UnkStruct_0210b67c *c = new UnkStruct_0210b67c;
-        func_02012934((UnkStruct_0211d438 *) &(UnkStruct_02012764 &) *this, (struct Unk01ff8050B **) c, 1);
+        func_02012934((struct Unk02012934B *) (UnkStruct_0211d438 *) &(UnkStruct_02012764 &) *this, (struct Unk02012934_2 *) c, 1);
         func_02010668(c, b, 0);
         c->func_v5(1, 0);
         c->mUnk_128 = 1;
@@ -131,8 +133,8 @@ void UnkStruct_021066e4::func_v0(UnkStruct_0211dda0 *a1) {
         mUnk_270[1] = n;
     }
     mUnk_2c.func_ov003_02115c60(o);
-    func_ov003_02115bac(&mUnk_2c, 0x1000115, 0);
-    func_ov003_02117438(a->mUnk_23b0);
+    func_ov003_02115bac((struct Unkov003_02115bac_3 *) &mUnk_2c, 0x1000115, 0);
+    func_ov003_02117438((struct Unkov003_02117438Y *) a->mUnk_23b0);
     data_020b617c.func_020219b4(0x55);
     data_020b617c.func_02021b1c(0x54, 0);
     mUnk_20 = SYSTEM_WORK_PTR->mVblankCount;

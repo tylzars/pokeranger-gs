@@ -9,8 +9,8 @@
 #include "ov002/code_020d4f3c.h"
 
 void func_ov002_0210dc4c(UnkStruct_020d3fe4 *a0, UnkStruct_020422a4 *a1) {
-    func_ov002_020ed57c((struct Unkov002_020ed510 *) a0->mUnk_1f3c, (struct Unk01ff8050B **) a1);
-    func_ov002_020ed7fc((struct Unkov002_020ed510 *) a0->mUnk_1f3c, (s32) &a0->mUnk_b0);
+    func_ov002_020ed57c((struct Unkov002_020ed510_2 *) a0->mUnk_1f3c, (struct Unk01ff8050B **) a1);
+    func_ov002_020ed7fc((struct Unkov002_020ed510_2 *) a0->mUnk_1f3c, (s32) &a0->mUnk_b0);
 }
 
 struct Unkov003_02115bac_36 {

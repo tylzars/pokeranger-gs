@@ -4,6 +4,12 @@
 #include "main/code_02022580.h"
 #include "main/code_02025fc4.h"
 
+struct Unk0202b27cY;
+struct Unk0202b27cZ;
+struct Unk0202a97c;
+struct Unk0202a830W;
+struct Unk0202a830Y;
+struct Unk0202a830Z;
 struct Unk01ff8050B;
 struct Unk020291bcB;
 struct Unk02029298;
@@ -210,7 +216,10 @@ struct Unk0202b048 {
     /* 234 */ struct Unk0202b048A mUnk_234[48];
 };
 
+void func_0202a830(struct Unk0202a830Z *a0, struct Unk0202a830Y *a1, struct Unk0202a830W *a2);
+void func_0202a97c(struct Unk0202a97c *a0, s32 a1);
 void func_0202b048(struct Unk0202b048 *a0);
 void func_0202ab18(struct Unk02029298 *a0, struct Unk0202ab18 *a1);
 void func_0202b130(struct Unk02029298 *a0, s32 a1, struct Unk0202b130 *a2, s32 a3);
 void func_0202b204(struct Unk02029298 *a0, s32 a1, u8 *a2);
+void func_0202b27c(struct Unk0202b27cZ *a0, struct Unk0202b27cY *a1);

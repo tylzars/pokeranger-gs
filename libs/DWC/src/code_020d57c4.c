@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_020d56fc.h"
 #include "ov027/code_020d57fc.h"
+#include "code_020d57c4.h"
 
 struct Unkov027_020d57c4_2 {
     /* 00 */ u8 pad_00[0x2];
@@ -133,7 +134,7 @@ s32 func_ov027_020d57fc(void) {
     DC_FlushRange(&v1->mUnk_198, 4);
     v2 = func_02085adc(func_ov027_020d5894);
     if (v2 != 2) {
-        ((s32(*)()) func_ov027_020d5758)(v2);
+        func_ov027_020d5758(v2);
         return 0;
     }
     data_ov027_020eacb4->mUnk_1348 = 0;

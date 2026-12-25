@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_0207a6f4.h"
+#include "code_0206cccc.h"
 
 struct Unk0206ccccB {
     /* 00 */ u8 pad_00[0x3c];

@@ -788,7 +788,7 @@ s32 func_ov002_020d337c(struct Unkov002_020d337cY *a0, struct Unkov002_020d337cW
 
     s32 v1 = a1->mUnk_21bc;
     v2 = -2;
-    ((s32(*)(...)) func_ov002_020d5d8c)(a1, 0);
+    func_ov002_020d5d8c((struct Unkov002_020d5d8cZ *) a1, 0);
     a1->mUnk_2334 &= ~1;
     a1->mUnk_2334 &= ~2;
     a1->mUnk_2334 &= ~4;
@@ -806,7 +806,7 @@ s32 func_ov002_020d337c(struct Unkov002_020d337cY *a0, struct Unkov002_020d337cW
     if (v3) {
         ((UnkVirtuals *) v3)->func_v5(a1, v1);
     }
-    ((s32(*)(...)) func_ov002_020d5170)(a1, v1);
+    func_ov002_020d5170((struct Unkov002_020d5d8cZ *) a1, v1);
     v4 = a0->mUnk_10;
     if (v4) {
         ((UnkVirtuals *) v4)->func_v1(a1, v1);
@@ -840,8 +840,8 @@ s32 func_ov002_020d337c(struct Unkov002_020d337cY *a0, struct Unkov002_020d337cW
         }
         a1->mUnk_1f18 = 0;
         a1->mUnk_1f1c = 0;
-        ((s32(*)(...)) func_ov002_020ec858)(((u8 *) &data_ov002_021298b0));
-        ((s32(*)(...)) func_ov002_020eccd4)(((u8 *) &data_ov002_021298dc));
+        func_ov002_020ec858((struct Unkov002_020ec858 *) ((u8 *) &data_ov002_021298b0));
+        func_ov002_020eccd4((struct Unkov002_020eccd4 *) ((u8 *) &data_ov002_021298dc));
     }
     v10 = a1->mUnk_1f2c;
     if (v10 >= 0) {
@@ -1083,7 +1083,6 @@ struct Unkov026_020df464_11 {
     /* 1e08 */ s32 mUnk_1e08[1];
 };
 
-s32 func_ov002_020d3660(...);
 
 void func_ov002_020d3568(struct Unkov002_020d3568 *a0) {
     struct Unkov002_020d3568B *v1;
@@ -1101,7 +1100,7 @@ void func_ov002_020d3568(struct Unkov002_020d3568 *a0) {
         }
     }
     func_ov002_020d3660(a0);
-    ((s32(*)(...)) func_0201dd18)(((u8 *) &data_020b4da4));
+    func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
     v3 = 0;
     v4 = (*(struct Unk020bd32c_18 *) &data_020bd32c).mUnk_00->mUnk_1a8[data_020bd32c.mUnk_04];
     v5 = func_0205d16c((&data_020bd32c));
@@ -1363,5 +1362,5 @@ void func_ov002_020d3894(struct Unk0200d1d4_26 *a0, s32 a1) {
     v17 = a0->mUnk_6c - 1;
     a0->mUnk_6c = v17;
     a0->mUnk_64 = v17 == 0 ? a0->mUnk_66 : (u16) (a0->mUnk_64 + (u16) v2);
-    ((s32(*)(...)) func_0200d1d4)(a0, a0->mUnk_64);
+    func_0200d1d4((struct Unk0200d080 *) a0, a0->mUnk_64);
 }

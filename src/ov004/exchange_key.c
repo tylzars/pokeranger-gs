@@ -1,11 +1,11 @@
 #include "ov004/exchange_key.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void ClearDispcntBits(int screen, u32 bits);
 extern u8 gExchangeKeyShowNext;
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 void ReleaseAnimatedIcon(void);
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_0228c024(void);
 void func_ov004_0228d8e4(void);
 void func_ov004_02281b6c(u32 first, u32 second);

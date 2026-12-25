@@ -125,6 +125,5 @@ void func_ov027_020d5cc4(struct Unkov027_020d5cc4 *a0);
 s32 func_ov027_020d5ce8(void);
 void func_ov027_020d5d18(struct Unkov027_020d5d18 *a0);
 s32 func_ov027_020d6068(s32 a0);
-s32 func_ov027_020d61c4(void (*a0)(...), s32 a1);
 s32 func_ov027_020d641c(void);
 void func_ov027_020d6464(struct Unkov027_020d6464 *a0);

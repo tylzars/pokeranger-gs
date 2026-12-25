@@ -1,4 +1,5 @@
 #include "types.h"
+#include "code_0206a008.h"
 
 struct Unk0206a0d4 {
     /* 00 */ s32 mUnk_00;

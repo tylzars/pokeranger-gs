@@ -1,4 +1,5 @@
 #include "types.h"
+#include "code_020d0d4c.h"
 
 s32 func_ov027_020d0d4c(void) {
     return 0x401190;

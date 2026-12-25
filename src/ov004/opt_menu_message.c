@@ -1,8 +1,8 @@
 #include "ov004/opt_menu_message.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_0227dc24(u32 variant);
 void func_ov004_0228460c(void);
 

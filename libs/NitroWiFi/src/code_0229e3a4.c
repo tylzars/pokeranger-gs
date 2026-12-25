@@ -3,10 +3,10 @@
 #include "code_0229e570.h"
 #include "code_0229fcb8.h"
 #include "thread_sync_and_console_info.h"
+#include "code_022a3454.h"
 
 u32 OS_GetProcMode(void);
 s32 func_ov004_022a35f0(void);
-void func_ov004_022a3454(int ownPort, u16 remotePort, int remoteAddress);
 
 s32 func_ov004_0229e3a4(SOCLiCommandPacket *a0) {
     SOCLSocket *v1;

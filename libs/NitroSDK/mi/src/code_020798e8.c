@@ -5,6 +5,7 @@
 #include "code_02076810.h"
 #include "dma_copy_fill_wait.h"
 #include "code_0207699c.h"
+#include "code_020798e8.h"
 
 struct Unk020c68e0 {
     /* 00 */ s32 mUnk_00;

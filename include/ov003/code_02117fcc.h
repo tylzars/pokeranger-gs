@@ -2,14 +2,14 @@
 
 #include "types.h"
 
+struct Unkov003_02118b80;
+struct Unkov003_02118a58;
 struct Unk01ff8050B;
 class UnkStruct_021185b8;
 struct Unkov003_0210cf10;
 struct Unkov003_0211806cB;
 struct Unkov003_02118a6cW;
 struct Unkov003_02118a6cX;
-struct Unkov003_02118a6cY;
-struct Unkov003_02118a6cZ;
 struct Unkov003_02118bf8Z;
 struct Unkov003_02118c10Z;
 
@@ -73,20 +73,6 @@ struct Unkov003_02118a6cX {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-struct Unkov003_02118a6cY {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ struct Unkov003_02118a6cZ **mUnk_10;
-};
-
-struct Unkov003_02118a6cZ {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 pad_0c[2];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
 struct Unkov003_02118bf8Z {
     /* 0 */ s32 pad_00[3];
     /* c */ s32 (*mUnk_0c)(...);
@@ -100,5 +86,5 @@ struct Unkov003_02118c10Z {
 extern u8 data_ov003_0211dcf4[];
 extern u8 data_ov003_0211dd58[];
 
-s32 func_ov003_02118a6c(struct Unkov003_02118a6cY *a0, struct Unkov003_02118a6cW *a1, s32 a2);
-void func_ov003_02118b80(UnkStruct_021185b8 *a0);
+s32 func_ov003_02118a6c(struct Unkov003_02118a58 *a0, struct Unkov003_02118a6cW *a1, s32 a2);
+void func_ov003_02118b80(struct Unkov003_02118b80 *a0);

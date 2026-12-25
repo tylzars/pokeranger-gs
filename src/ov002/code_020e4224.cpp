@@ -12,6 +12,9 @@
 #include "ov002/code_02106254.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020e9be0.h"
+#include "main/code_0200e724.h"
+#include "main/code_02028e3c.h"
 
 struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0) {
     struct Unkov002_020e4224Z *v1 = 0;
@@ -325,10 +328,6 @@ struct Unkov002_02126138B_5 {
 };
 
 extern struct Unkov002_02126138B_5 *data_ov002_02126138;
-s32 func_ov002_020ea54c(...);
-s32 func_0200e920(...);
-s32 func_0200e978(...);
-s32 func_02028fb4(...);
 
 // non-matching: regs: 15 words differ (first +0x4)
 void func_ov002_020e449c(struct Unkov002_020e449c *a0, struct Unkov002_020e449cB *a1) {
@@ -341,19 +340,19 @@ void func_ov002_020e449c(struct Unkov002_020e449c *a0, struct Unkov002_020e449cB
         v2 = a0->mUnk_08;
         if (v2 != 0) {
             v3 = v1->mUnk_1c;
-            func_ov002_020ea54c(((UnkVirtuals *) a1)->func_v13(-1), v1);
-            ((s32(*)(...)) func_0205ca38)((&data_020bd32c), a0->mUnk_58->mUnk_08);
+            func_ov002_020ea54c((s32) ((UnkVirtuals *) a1)->func_v13(-1), (s32) v1);
+            func_0205ca38((&data_020bd32c), a0->mUnk_58->mUnk_08);
             (*(struct Unk020c15a8_31 *) &data_ov002_0212981c)
                 .mUnk_00->mUnk_14(((struct Unk020c15a8_31 *) &data_ov002_0212981c), a0->mUnk_58);
-            func_0200e920(&a1->mUnk_1e34, v3);
+            func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct Unk0200e61cZ *) v3);
         }
     }
     a0->mUnk_58 = 0;
-    ((s32(*)(...)) func_02012ae0)(&data_ov002_02126138);
-    func_0200e978(&a1->mUnk_1ea4);
+    func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
+    func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
     if (a0->mUnk_6c != 0) {
-        func_02028fb4(((struct Unk020b6468_23 *) &data_020b6468), 0x7e);
+        func_02028fb4((struct Unk02028fb4_2 *) ((struct Unk020b6468_23 *) &data_020b6468), 0x7e);
         a0->mUnk_6c = 0;
     }
-    ((s32(*)(...)) func_ov002_021068a8)(a1->mUnk_1f48, 1, 0, 1, 0);
+    func_ov002_021068a8((UnkStruct_02106564 *) a1->mUnk_1f48, 1, 0, 1, 0);
 }

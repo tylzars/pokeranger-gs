@@ -2,6 +2,7 @@
 #include "code_02090988.h"
 #include "search_list_build.h"
 #include "code_02079d64.h"
+#include "code_0226da84.h"
 
 extern const u8 data_ov004_022acb30[];
 extern const u8 data_ov004_022acb38[];

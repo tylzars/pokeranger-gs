@@ -29,12 +29,12 @@ u8 data_ov004_022f3cc0[2048];
 s32 func_ov004_022a0358(s32 a0, s32 a1) {
     struct Unkov004_022a0358Z *v1;
 
-    v1 = ((struct Unkov004_022a0358Z * (*) ()) func_ov004_0229dc6c)(func_ov004_022a0394, a0, 1);
+    v1 = (struct Unkov004_022a0358Z *) func_ov004_0229dc6c(func_ov004_022a0394, (SOCLSocket *) a0, 1);
     if (!v1) {
         return -0x21;
     }
     v1->mUnk_10 = a1;
-    return ((s32(*)()) SOCLi_ExecCommandPacketInRecvPipe)(a0, v1);
+    return SOCLi_ExecCommandPacketInRecvPipe((SOCLSocket *) a0, (SOCLiCommandPacket *) v1);
 }
 
 struct Unkov004_022a0394 {
@@ -83,7 +83,7 @@ s32 func_ov004_022a0394(struct Unkov004_022a0394 *a0) {
     v1 = a0->mUnk_04;
     v2 = v1->mUnk_64;
     v3 = v2->mUnk_c4;
-    ((s32(*)()) OS_LockMutex)(&v2->mUnk_e0);
+    OS_LockMutex((OSMutex *) &v2->mUnk_e0);
     v4 = a0->mUnk_10;
     if (v4 != 0) {
         v3->mUnk_0c = v4;
@@ -94,7 +94,7 @@ s32 func_ov004_022a0394(struct Unkov004_022a0394 *a0) {
         func_ov004_022a80ac(0);
         v3->mUnk_0c = 0;
     }
-    ((s32(*)()) OS_UnlockMutex)(&v2->mUnk_e0);
+    OS_UnlockMutex((OSMutex *) &v2->mUnk_e0);
     return 0;
 }
 
@@ -209,10 +209,10 @@ void func_ov004_022a04fc(void) {
 
     v1 = (*(struct Unkov004_022f2c7c_3 *) &gSendFailed).mUnk_24;
     if (v1 == 0) {
-        ((s32(*)()) func_0207781c)();
+        func_0207781c();
         return;
     }
-    ((s32(*)()) func_020779a0)(v1);
+    func_020779a0(v1);
 }
 
 void func_ov004_022a0524(void) {}
@@ -286,16 +286,16 @@ s32 func_ov004_022a076c(void) {
     s32 v2;
     s32 v3;
 
-    v1 = ((s32(*)()) OS_DisableInterrupts)();
-    v2 = ((s32(*)()) OS_IsThreadTerminated)(data_ov004_022f2e24);
+    v1 = OS_DisableInterrupts();
+    v2 = OS_IsThreadTerminated((OSThread *) data_ov004_022f2e24);
     if (v2 == 0) {
         v3 = (*(struct Unkov004_022f2c7c_3 *) &gSendFailed).mUnk_44;
         if (v3 == 0) {
             (*(struct Unkov004_022f2c7c_3 *) &gSendFailed).mUnk_44 = 1;
-            ((s32(*)()) OS_WakeupThreadDirect)(data_ov004_022f2e24);
+            OS_WakeupThreadDirect((OSThread *) data_ov004_022f2e24);
         }
     }
-    ((s32(*)()) OS_RestoreInterrupts)(v1);
+    OS_RestoreInterrupts(v1);
     return v2;
 }
 
@@ -365,8 +365,8 @@ extern struct Unk020c6594_5 gTcpipThread;
 
 void func_ov004_022a07cc(void) {
     ((s32(*)()) func_ov004_022a076c)();
-    ((s32(*)()) OS_JoinThread)(((u8 *) &data_ov004_022f2e24));
-    ((s32(*)()) func_0207755c)(&gTcpipThread);
+    OS_JoinThread((OSThread *) ((u8 *) &data_ov004_022f2e24));
+    func_0207755c((OSThread *) &gTcpipThread);
     (*(struct Unkov004_022f2c7c_3 *) &gSendFailed).mUnk_54 = 0;
     ((s32(*)()) func_ov004_022a03f8)(0);
     (*(struct Unkov004_022f2c7c_3 *) &gSendFailed).mUnk_58 = 0;

@@ -5,7 +5,6 @@
 #include "code_02069444.h"
 #include "code_020694a0.h"
 
-struct Unk02069360;
 struct Unk02069464;
 struct Unk020694ecB;
 struct Unk020c221c;
@@ -13,11 +12,6 @@ struct Unk020c221c;
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-struct Unk02069360 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk02069464 {
     /* 0 */ s32 mUnk_00;
@@ -44,8 +38,6 @@ struct Unk020c221c {
 };
 
 s32 func_0206933c(void);
-s32 func_02069360(struct Unk020c221c *a0, struct Unk020694ecB **a1, struct Unk02069360 *a2);
-void func_02069494(struct Unk020c221c *a0);
 
 #ifdef __cplusplus
 }

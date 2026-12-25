@@ -5,6 +5,9 @@
 #include "code_02068e10.h"
 #include "ov002/code_020d6408_types.h"
 
+struct Unk02002218;
+struct Unk02001efc;
+struct Unk02001854_2;
 struct Unk01ff8050B;
 struct Unk02001854;
 struct Unk02001994X;
@@ -254,10 +257,16 @@ extern UnkStruct_02001de8 data_020aa2c4;
 extern UnkStruct_02002190 *volatile data_020aa2d4;
 
 void func_02001ab8(struct Unk02001854 *a0);
+void func_02001b34(void);
 void func_02001d10(struct Unk02001854 *a0, s32 a1);
+void func_02001d64(struct Unk02001854_2 *a0);
 s32 func_02001d9c(s32 a0);
 void func_02001e10(s32 *a0);
-void func_02001e44(s32 *a0, void (*a1)(void));
+void func_02001e44(s32 a0, s32 a1);
+void func_02001e7c(s32 a0, s32 a1);
+void func_02001ec4(void);
+void func_02001ee0(void);
+struct Unk02001efc *func_02001efc(struct Unk02001efc *a0);
 void func_02001f6c(struct Unk02001f6c *a0);
 struct Unk0200bb78 **func_0200200c(struct Unk0200200cZ *a0, struct Unk0200bb78 **a1, s32 a2, s32 a3);
 void func_02002038(struct Unk02002038Z *a0);
@@ -268,5 +277,5 @@ void func_02002150(struct Unk02002150Z *a0);
 void func_02002190(s32 a0);
 void **func_020021e8(void **a0);
 void func_02002218(UnkStruct_02002190 *a0);
-void func_02002254(UnkStruct_02002190 *a0, u32 a1, char *a2, s32 a3);
+s32 func_02002254(struct Unk02002218 *a0, u32 a1, char *a2, s32 a3);
 void func_02002330(UnkStruct_02002190 *a0, s32 a1);

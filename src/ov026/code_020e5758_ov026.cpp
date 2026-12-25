@@ -175,7 +175,6 @@ struct Unkov026_020e5b24Z {
 };
 
 typedef s32 (*FN)(...);
-s32 func_ov026_020e38c4(...);
 
 // non-matching: frame, regs, order: 29 words differ (first +0x0)
 void func_ov026_020e5b24(s32 a0) {
@@ -192,7 +191,7 @@ void func_ov026_020e5b24(s32 a0) {
 
     v1 = (s32) sp34;
     do {
-        ((s32(*)(...)) func_ov026_020d1f9c)(v1);
+        func_ov026_020d1f9c((struct Unkov026_020d1f9c *) v1);
         v1 += 8;
     } while (v1 < ((s32) sp74));
     v3 = 0;
@@ -227,8 +226,8 @@ void func_ov026_020e5b24(s32 a0) {
     if (((s32(*)(...)) func_ov026_020e37c0)(a0, *(struct Unkov026_020e5b24Z *) ((u8 *) sp34)) == 0) {
         return;
     }
-    if (((s32(*)(...)) func_02062540)(a0) == 0) {
+    if (func_02062540((struct Unk02062540Z *) a0) == 0) {
         return;
     }
-    func_ov026_020e38c4(a0, 1);
+    func_ov026_020e38c4((struct Unkov026_020e38c4 *) a0, 1);
 }

@@ -8,6 +8,7 @@
 #include "fs_file_seek.h"
 #include "main/code_02000b98.h"
 #include "unk_virtuals.h"
+#include "code_020778d4.h"
 
 struct Unk02012ae0_11 {
     /* 00 */ struct Unk02029964 *mUnk_00;
@@ -224,7 +225,7 @@ s32 func_020023ac(struct Unk020023ac *a0, struct Unk02001fa4_11 *a1, u32 a2, s32
     v5 = a3;
     v6 = v5 != 0;
     v4 = v2->mUnk_60 & 1;
-    v8 = ((s32(*)(...)) func_020029a0)(a0, v1);
+    v8 = func_020029a0((struct Unk020029a0 *) a0, v1);
     if (a0->mUnk_04 == 0) {
         return 0;
     }
@@ -235,48 +236,48 @@ s32 func_020023ac(struct Unk020023ac *a0, struct Unk02001fa4_11 *a1, u32 a2, s32
     if (v9 != 0) {
         ((s32(*)(...)) MIi_CpuCopyFast)(v9 + v3 * v8, &sp4, 0xc);
     } else {
-        ((s32(*)(...)) FS_SeekFile)(&v2->mUnk_08, v3 * v8 + v2->mUnk_54, 0);
-        ((s32(*)(...)) func_0207d6e4)(&v2->mUnk_08, &sp4, 0xc);
+        FS_SeekFile((FSFile *) &v2->mUnk_08, v3 * v8 + v2->mUnk_54, 0);
+        func_0207d6e4((FSFile *) &v2->mUnk_08, (void *) &sp4, 0xc);
     }
     if (v4 == 0) {
         sp4.mUnk_08 = 0;
     }
     if (sp4.mUnk_08 != 0) {
         if (v5 == 0) {
-            v5 = (a4 & 1) != 0 ? ((s32(*)(...)) func_020010ec)(sp4.mUnk_04, -4)
-                               : ((s32(*)(...)) func_020010ec)(sp4.mUnk_04, 4);
+            v5 = (a4 & 1) != 0 ? (s32) func_020010ec(sp4.mUnk_04, -4)
+                               : (s32) func_020010ec(sp4.mUnk_04, 4);
         }
-        ((s32(*)(...)) FS_SeekFile)(&v2->mUnk_08, v2->mUnk_58 + sp4.mUnk_00, 0);
-        ((s32(*)(...)) func_02002ea8)(&sp10, &v2->mUnk_08, sp4.mUnk_08, v5, 0x400);
+        FS_SeekFile((FSFile *) &v2->mUnk_08, v2->mUnk_58 + sp4.mUnk_00, 0);
+        func_02002ea8((struct Unk02002ea8Z *) &sp10, (FSFile *) &v2->mUnk_08, sp4.mUnk_08, (struct Unk0200bb78 **) v5, 0x400);
         switch (sp10.mUnk_0c) {
             case 0x10:
                 while (sp10.mUnk_230 == 1) {
-                    ((s32(*)(...)) func_02002f38)(&sp10);
+                    func_02002f38((struct Unk02002ea8Z *) &sp10);
                 }
                 break;
             case 0x20:
                 while (sp10.mUnk_230 == 1) {
-                    ((s32(*)(...)) func_02002f8c)(&sp10);
+                    func_02002f8c((struct Unk02002ea8Z *) &sp10);
                 }
                 break;
             case 0x30:
                 while (sp10.mUnk_230 == 1) {
-                    ((s32(*)(...)) func_02002fec)(&sp10);
+                    func_02002fec((struct Unk02002ea8Z *) &sp10);
                 }
                 break;
         }
     } else {
         if (v5 == 0) {
             if ((a4 & 1) != 0) {
-                v5 = ((s32(*)(...)) func_020010ec)(sp4.mUnk_04, -4);
+                v5 = (s32) func_020010ec(sp4.mUnk_04, -4);
             } else {
-                v5 = ((s32(*)(...)) func_020010ec)(sp4.mUnk_04, 4);
+                v5 = (s32) func_020010ec(sp4.mUnk_04, 4);
             }
         }
-        ((s32(*)(...)) FS_SeekFile)(&v2->mUnk_08, v2->mUnk_58 + sp4.mUnk_00, 0);
-        ((s32(*)(...)) func_0207d6e4)(&v2->mUnk_08, v5, sp4.mUnk_04);
+        FS_SeekFile((FSFile *) &v2->mUnk_08, v2->mUnk_58 + sp4.mUnk_00, 0);
+        func_0207d6e4((FSFile *) &v2->mUnk_08, (void *) v5, sp4.mUnk_04);
     }
-    ((s32(*)(...)) func_0200200c)(a1, v5, sp4.mUnk_04, v6);
+    func_0200200c((struct Unk0200200cZ *) a1, (struct Unk0200bb78 **) v5, sp4.mUnk_04, v6);
     v12 = a1;
     ((UnkVirtuals *) v12)->func_v2();
     a1->mUnk_14 = 5;
@@ -320,7 +321,7 @@ s32 func_02002618(struct Unk020023ac *a0, struct Unk02001fa4_11 *a1, u32 a2, s32
     v4 = v3 != 0;
     v5 = a2 & -0xff000001;
     v6 = v2->mUnk_60 & 1;
-    v7 = ((s32(*)(...)) func_020029a0)(a0, v1);
+    v7 = func_020029a0((struct Unk020029a0 *) a0, v1);
     if (a0->mUnk_04 == 0) {
         return 0;
     }
@@ -333,22 +334,22 @@ s32 func_02002618(struct Unk020023ac *a0, struct Unk02001fa4_11 *a1, u32 a2, s32
             return 0;
         }
         v9 = func_02002618_inline1(a0, v8);
-        ((s32(*)(...)) func_02002150)(a1);
+        func_02002150((struct Unk02002150Z *) a1);
         v10 = v2->mUnk_70;
         if (v10 != 0) {
             ((s32(*)(...)) MIi_CpuCopyFast)(v10 + v5 * v7, &spc, 0xc);
         } else {
-            ((s32(*)(...)) FS_SeekFile)(&v2->mUnk_08, v5 * v7 + v2->mUnk_54, 0);
-            ((s32(*)(...)) func_0207d6e4)(&v2->mUnk_08, &spc, 0xc);
+            FS_SeekFile((FSFile *) &v2->mUnk_08, v5 * v7 + v2->mUnk_54, 0);
+            func_0207d6e4((FSFile *) &v2->mUnk_08, (void *) &spc, 0xc);
         }
         if (v6 == 0) {
             spc.mUnk_08 = 0;
         }
         if (v3 == 0) {
-            v3 = (a4 & 1) != 0 ? ((s32(*)(...)) func_020010ec)(spc.mUnk_04, -4)
-                               : ((s32(*)(...)) func_020010ec)(spc.mUnk_04, 4);
+            v3 = (a4 & 1) != 0 ? (s32) func_020010ec(spc.mUnk_04, -4)
+                               : (s32) func_020010ec(spc.mUnk_04, 4);
         }
-        ((s32(*)(...)) func_0200200c)(a1, v3, spc.mUnk_04, v4);
+        func_0200200c((struct Unk0200200cZ *) a1, (struct Unk0200bb78 **) v3, spc.mUnk_04, v4);
         ((s32(*)(...)) MIi_CpuCopyFast)(&spc, v9->mUnk_54, 0xc);
         v9->mUnk_00 = v5;
         v9->mUnk_08 = v2;
@@ -492,7 +493,7 @@ s32 func_020029bc(s32 a0, s32 a1, s32 a2, s32 a3) {
     sp8.mUnk_04 = a2;
     v1->mUnk_0c = 0;
     sp8.mUnk_08 = a3;
-    ((s32(*)(...)) OS_CreateThread)(a0 + 0x872c, func_02001f6c, v1, a0 + 0x97ec, 0x1000, 0xf);
+    OS_CreateThread((OSThread *) (a0 + 0x872c), (void (*)(void *)) func_02001f6c, (void *) v1, (void *) (a0 + 0x97ec), 0x1000, 0xf);
     OS_WakeupThreadDirect((OSThread *) (a0 + 0x872c));
     return sp8.mUnk_0c;
 }
@@ -671,13 +672,13 @@ s32 func_02002a34(struct Unk02002a34 *a0, struct Unk02002a34B *a1) {
         case 1:
             ((s32(*)(...)) MIi_CpuCopyFast)(a1->mUnk_54, &a0->mUnk_420, 0xc);
             if (a0->mUnk_428 != 0) {
-                ((s32(*)(...)) FS_SeekFile)(&a1->mUnk_0c, v3->mUnk_58 + a0->mUnk_420, 0);
-                ((s32(*)(...)) func_02002ea8)(&a0->mUnk_434, &a1->mUnk_0c, a0->mUnk_428, v1->mUnk_0c, 0x80);
+                FS_SeekFile((FSFile *) &a1->mUnk_0c, v3->mUnk_58 + a0->mUnk_420, 0);
+                func_02002ea8((struct Unk02002ea8Z *) &a0->mUnk_434, (FSFile *) &a1->mUnk_0c, a0->mUnk_428, (struct Unk0200bb78 **) v1->mUnk_0c, 0x80);
                 v4 = 2;
             } else {
                 a0->mUnk_42c = a0->mUnk_424;
                 a0->mUnk_430 = v1->mUnk_0c;
-                ((s32(*)(...)) FS_SeekFile)(&a1->mUnk_0c, v3->mUnk_58 + a0->mUnk_420, 0);
+                FS_SeekFile((FSFile *) &a1->mUnk_0c, v3->mUnk_58 + a0->mUnk_420, 0);
                 v4 = 4;
             }
             v1->mUnk_14 = v4;
@@ -692,17 +693,17 @@ s32 func_02002a34(struct Unk02002a34 *a0, struct Unk02002a34B *a1) {
                 case 0x10:
                     ((s32(*)(...)) OS_CreateThread)(&a0->mUnk_872c, func_02002f80, &a0->mUnk_434, a0->mUnk_97ec, 0x1000,
                                                     0xf);
-                    ((s32(*)(...)) OS_WakeupThreadDirect)(&a0->mUnk_872c);
+                    OS_WakeupThreadDirect((OSThread *) &a0->mUnk_872c);
                     break;
                 case 0x20:
                     ((s32(*)(...)) OS_CreateThread)(&a0->mUnk_872c, func_02002fe0, &a0->mUnk_434, a0->mUnk_97ec, 0x1000,
                                                     0xf);
-                    ((s32(*)(...)) OS_WakeupThreadDirect)(&a0->mUnk_872c);
+                    OS_WakeupThreadDirect((OSThread *) &a0->mUnk_872c);
                     break;
                 case 0x30:
                     ((s32(*)(...)) OS_CreateThread)(&a0->mUnk_872c, func_02003034, &a0->mUnk_434, a0->mUnk_97ec, 0x1000,
                                                     0xf);
-                    ((s32(*)(...)) OS_WakeupThreadDirect)(&a0->mUnk_872c);
+                    OS_WakeupThreadDirect((OSThread *) &a0->mUnk_872c);
                     break;
                 default:
                     return 0;
@@ -795,13 +796,11 @@ struct Unk02002e10 {
     /* 872c */ u8 mUnk_872c[0x4];
 };
 
-s32 func_02001efc(...);
-s32 func_020778d4(...);
 
 s32 func_02002e10(struct Unk02002e10 *a0) {
     if (a0->mUnk_668 != a0->mUnk_66a && OS_IsThreadTerminated((OSThread *) &a0->mUnk_666c) != 0) {
-        ((s32(*)(...)) OS_CreateThread)(&a0->mUnk_666c, func_02001efc, a0, a0->mUnk_872c, 0x2000, 0x18);
-        func_020778d4(&a0->mUnk_666c, 0x100);
+        OS_CreateThread((OSThread *) &a0->mUnk_666c, (void (*)(void *)) func_02001efc, (void *) a0, (void *) a0->mUnk_872c, 0x2000, 0x18);
+        func_020778d4((struct Unk020778d4 *) &a0->mUnk_666c, 0x100);
         OS_WakeupThreadDirect((OSThread *) &a0->mUnk_666c);
     }
     return OS_IsThreadTerminated((OSThread *) &a0->mUnk_666c);
@@ -820,13 +819,13 @@ void func_02002ea8(struct Unk02002ea8Z *a0, FSFile *a1, s32 a2, struct Unk0200bb
     a0->mUnk_0c = v1;
     switch (v1) {
         case 0x10:
-            func_0207a2a8(a0->mUnk_14, a0->mUnk_04, &a0->mUnk_10);
+            ((s32(*)(...)) func_0207a2a8)(a0->mUnk_14, a0->mUnk_04, &a0->mUnk_10);
             break;
         case 0x20:
-            func_0207a2f0((struct Unk0207a2f0 *) a0->mUnk_14, a0->mUnk_04, (struct Unk020aa2e0 *) (&a0->mUnk_10));
+            ((s32(*)(...)) func_0207a2f0)((struct Unk0207a2f0 *) a0->mUnk_14, a0->mUnk_04, (struct Unk020aa2e0 *) (&a0->mUnk_10));
             break;
         case 0x30:
-            func_0207a280(a0->mUnk_14, a0->mUnk_04, &a0->mUnk_10);
+            ((s32(*)(...)) func_0207a280)(a0->mUnk_14, a0->mUnk_04, &a0->mUnk_10);
             break;
     }
     a0->mUnk_230 = 1;
@@ -839,7 +838,7 @@ void func_02002f38(struct Unk02002ea8Z *a0) {
     if (v1 <= 0) {
         a0->mUnk_230 = 0;
     }
-    if (func_0207a3ec((struct Unk0207a3ecZ *) a0->mUnk_14, (u8 *) (&data_020aa2e0), v1) == 0) {
+    if (func_0207a3ec((struct Unk0207a3ecZ_2 *) a0->mUnk_14, (u8 *) (&data_020aa2e0), v1) == 0) {
         a0->mUnk_230 = 2;
     }
 }

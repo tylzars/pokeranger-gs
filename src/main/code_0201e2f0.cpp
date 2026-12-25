@@ -35,7 +35,7 @@ void func_0201e2f0(s32 a0) {
     func_0200b0dc((void *) (a0 + 0x454), 0x1906);
     DC_StoreAll();
     func_0200ac1c((struct Unk0200ac1c *) (a0 + 0x438), 0, 0, 0, 0);
-    ((s32(*)(...)) func_0200aca8)(a0 + 0x438, 0, 0, 0, 0x60);
+    func_0200aca8((struct Unk0200aca8Z *) (a0 + 0x438), 0, 0, 0, 0x60);
     func_0200abe0((void *) (a0 + 0x438));
     func_0200abec(a0 + 0x438);
     func_0200b0dc((void *) (a0 + 0x470), 0x1907);
@@ -79,7 +79,7 @@ void func_0201e4f0(struct Unk0201e4f0 *a0) {
             func_0201f838(a0);
             break;
         default:
-            func_0201ef60(a0);
+            ((s32(*)(...)) func_0201ef60)(a0);
             break;
     }
     if (a0->mUnk_af0 == 0) {
@@ -88,7 +88,7 @@ void func_0201e4f0(struct Unk0201e4f0 *a0) {
     v2 = &a0->mUnk_1f0;
     v3 = 0;
     do {
-        func_0200b2c0(v2);
+        func_0200b2c0((struct Unk0200b2c0_2 *) v2);
         v3++;
         v2++;
     } while (v3 < 0x10);
@@ -241,7 +241,7 @@ void func_0201e788(struct Unk0201e4f0 *a0) {
         a0->mUnk_af0 = 0;
         return;
     }
-    func_0201eb90(a0);
+    func_0201eb90((struct Unk0201eb90W *) a0);
     a0->mUnk_af0 = 1;
 }
 
@@ -271,15 +271,13 @@ void func_0201e9a8(struct Unk0201e4f0 *a0) {
         a0->mUnk_af0 = 0;
         return;
     }
-    func_0201eea0(a0);
+    func_0201eea0((struct Unk0201e4f0_2 *) a0);
     a0->mUnk_af0 = 1;
 }
 
-s32 func_02021968(...);
-s32 func_02021b1c(...);
 
 // non-matching: regs: 6 words differ (first +0x98)
-void func_0201ea34(s32 a0) {
+void func_0201ea34(struct Unk0201e4f0 *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -291,26 +289,26 @@ void func_0201ea34(s32 a0) {
     s32 v10;
     s32 v11;
 
-    ((s32(*)(...)) DC_StoreAll)();
+    DC_StoreAll();
     v1 = 0;
     v2 = 0;
     v3 = 0;
     v4 = (s32) a0 + 0x10;
     do {
-        v1 += ((s32(*)(...)) func_0200ac1c)(v4, 0, 0, v1, 0);
-        v2 += ((s32(*)(...)) func_0200aca8)(v4, 0, 0, v2, 0x60);
+        v1 += func_0200ac1c((struct Unk0200ac1c *) v4, 0, 0, v1, 0);
+        v2 += func_0200aca8((struct Unk0200aca8Z *) v4, 0, 0, v2, 0x60);
         v4 += 0x78;
         v3++;
     } while (v3 < 3);
     s32 v5 = (s32) a0 + 0x10;
     v6 = 0;
     do {
-        ((s32(*)(...)) func_0200abe0)(v5);
-        ((s32(*)(...)) func_0200abec)(v5);
+        func_0200abe0((void *) v5);
+        func_0200abec(v5);
         v6++;
         v5 += 0x78;
     } while (v6 < 3);
-    v7 = a0;
+    v7 = (s32) a0;
     v8 = (s32) a0 + 0x10;
     v9 = 0;
     do {
@@ -331,12 +329,12 @@ void func_0201ea34(s32 a0) {
     *(s32 *) ((u8 *) a0 + 0xa8c) = 0xc0000;
     v11 = (s32) a0 + 0x1f0;
     do {
-        ((s32(*)(...)) func_0200b888)(v11, 0, 0x1000, 0);
+        func_0200b888((struct Unk0200b888 *) v11, 0, 0x1000, 0);
         v10++;
         v11 += 0x88;
     } while (v10 < 4);
-    func_02021968((s32) ((u8 *) &data_020b617c), 0x53);
-    func_02021b1c((s32) ((u8 *) &data_020b617c), 0x52, 0);
+    ((UnkStruct_020b617c *) (s32) ((u8 *) &data_020b617c))->func_02021968(0x53);
+    ((UnkStruct_020b617c *) (s32) ((u8 *) &data_020b617c))->func_02021b1c(0x52, 0);
     *(s32 *) ((u8 *) a0 + 4) = 2;
 }
 
@@ -435,7 +433,7 @@ void func_0201eb90(struct Unk0201eb90W *a0) {
     v4 = &a0->mUnk_10;
     do {
         v1 += func_0200ac1c((struct Unk0200ac1c *) v4, 0, 0, v1, 0);
-        v2 += ((s32(*)(...)) func_0200aca8)(v4, 0, 0, v2, 0x60);
+        v2 += func_0200aca8((struct Unk0200aca8Z *) v4, 0, 0, v2, 0x60);
         v4++;
         v3++;
     } while (v3 < 3);
@@ -1276,7 +1274,7 @@ void func_0201eea0(struct Unk0201e4f0_2 *a0) {
 
     DC_StoreAll();
     func_0200ac1c((struct Unk0200ac1c *) &a0->mUnk_10, 0, 0, 0, 0);
-    ((s32(*)(...)) func_0200aca8)(&a0->mUnk_10, 0, 0, 0, 0x40);
+    func_0200aca8((struct Unk0200aca8Z *) &a0->mUnk_10, 0, 0, 0, 0x40);
     func_0200abe0(&a0->mUnk_10);
     func_0200abec((s32) &a0->mUnk_10);
     v1 = &a0->mUnk_10;

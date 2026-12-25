@@ -1,6 +1,10 @@
 #include "ov016/code_020d0b0c.h"
 #include "types.h"
 #include "main/code_0200148c.h"
+#include "main/code_0200910c.h"
+#include "main/code_02016094.h"
+#include "main/code_02022580.h"
+#include "main/code_0205c43c.h"
 
 s32 UnkStruct_ov016_020d0b0c::func_ov016_020d0b0c() {
     struct Unk02001d9c *p = data_020aa19c.func_02001d9c();

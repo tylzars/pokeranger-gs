@@ -3,6 +3,7 @@
 #include "main/code_0200da64.h"
 #include "main/code_0200e724.h"
 #include "main/code_02059f14.h"
+#include "main/code_0200fbcc.h"
 
 BOOL func_02058ddc(struct Unk02058ddc *a0) {
     s32 i;
@@ -29,51 +30,51 @@ BOOL func_02058ddc(struct Unk02058ddc *a0) {
         a0->mUnk_221c->mUnk_128 = 1;
         a0->mUnk_221c->mUnk_148.mUnk_8a = 0x26;
     }
-    struct Unk0200e61cZ *v2 = func_0200e61c(a0->mUnk_04, 0x18f4, 0xffff, 0x45);
+    struct Unk0200e61cZ *v2 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18f4, 0xffff, 0x45);
     if (v2 == NULL) {
         return FALSE;
     }
     switch (a0->mUnk_1604) {
         case 0:
-            a0->mUnk_08[0] = func_0200e61c(a0->mUnk_04, 0x18e8, 0xff, 0x45);
+            a0->mUnk_08[0] = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18e8, 0xff, 0x45);
             if (a0->mUnk_08[0] == NULL) {
                 return FALSE;
             }
-            a0->mUnk_08[1] = func_0200e61c(a0->mUnk_04, 0x18ea, 0xff, 0x45);
+            a0->mUnk_08[1] = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18ea, 0xff, 0x45);
             if (a0->mUnk_08[1] == NULL) {
                 return FALSE;
             }
-            a0->mUnk_08[2] = func_0200e61c(a0->mUnk_04, 0x18eb, 0xff, 0x45);
+            a0->mUnk_08[2] = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18eb, 0xff, 0x45);
             if (a0->mUnk_08[2] == NULL) {
                 return FALSE;
             }
             break;
         case 2:
-            a0->mUnk_08[0] = func_0200e61c(a0->mUnk_04, 0x18ed, 0xff, 0x45);
+            a0->mUnk_08[0] = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18ed, 0xff, 0x45);
             if (a0->mUnk_08[0] == NULL) {
                 return FALSE;
             }
-            a0->mUnk_08[1] = func_0200e61c(a0->mUnk_04, 0x18ee, 0xff, 0x45);
+            a0->mUnk_08[1] = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18ee, 0xff, 0x45);
             if (a0->mUnk_08[1] == NULL) {
                 return FALSE;
             }
             break;
         case 1:
-            a0->mUnk_08[0] = func_0200e61c(a0->mUnk_04, 0x18e9, 0xff, 0x45);
+            a0->mUnk_08[0] = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18e9, 0xff, 0x45);
             if (a0->mUnk_08[0] == NULL) {
                 return FALSE;
             }
-            a0->mUnk_08[1] = func_0200e61c(a0->mUnk_04, 0x18ec, 0xff, 0x45);
+            a0->mUnk_08[1] = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18ec, 0xff, 0x45);
             if (a0->mUnk_08[1] == NULL) {
                 return FALSE;
             }
             break;
     }
-    struct Unk0200e61cZ *v3 = func_0200e61c(a0->mUnk_04, 0x18f5, -1, 0x45);
+    struct Unk0200e61cZ *v3 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18f5, -1, 0x45);
     if (v3 == NULL) {
         return FALSE;
     }
-    struct Unk0200e61cZ *v4 = func_0200e61c(a0->mUnk_04, 0x18f8, -1, 0x45);
+    struct Unk0200e61cZ *v4 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_04, 0x18f8, -1, 0x45);
     if (v4 == NULL) {
         return FALSE;
     }
@@ -135,7 +136,7 @@ BOOL func_02058ddc(struct Unk02058ddc *a0) {
     a0->mUnk_1430.func_v5(1, 1);
     a0->mUnk_1430.mUnk_128 = 1;
     a0->mUnk_2b54.mUnk_128 = 1;
-    func_0205a828(a0, 0);
+    func_0205a828((struct Unk0205a828_2 *) a0, 0);
     func_0205a400(a0, a0->mUnk_1608);
     a0->mUnk_14[9].func_02010668(v3, 0);
     a0->mUnk_14[9].func_v5(0x400, 0);

@@ -198,7 +198,7 @@ void UnkStruct_ov020_020d00c0::func_ov020_020d04e4() {
     }
     func_ov020_020d2100(this);
     func_ov020_020d1d4c(this);
-    func_ov020_020d1dc4(this);
+    func_ov020_020d1dc4((struct Unkov020_020d1dc4 *) this);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 0x19, 0x1a, 5);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
@@ -207,6 +207,6 @@ void UnkStruct_ov020_020d00c0::func_ov020_020d04e4() {
 }
 
 void func_ov020_020d0a8c(UnkStruct_ov020_020d00c0 *a0) {
-    func_02017d5c((struct Unk02017d5cU *) &a0->mUnk_14);
+    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_14);
     func_02009094(&data_020aa770);
 }

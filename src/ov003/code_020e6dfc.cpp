@@ -581,7 +581,7 @@ void func_ov003_020e78b8(struct Unkov003_020e78b8Z *a0) {
 }
 
 void func_ov003_020e78c8(struct Unkov003_020e78c8Z *a0) {
-    a0->mUnk_28 = func_0200e61c((struct Unk0200e61cY *) (&data_ov003_0211e4dc), 0x18ff, 0xff, 0x65);
+    a0->mUnk_28 = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) (&data_ov003_0211e4dc), 0x18ff, 0xff, 0x65);
 }
 
 void func_ov003_020e78f4(void *a0) {

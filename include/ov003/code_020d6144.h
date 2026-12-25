@@ -27,6 +27,5 @@ struct Unkov003_020d6144Z {
     /* 24c8 */ u16 mUnk_24c8[4];
 };
 
-void func_ov003_020d6958(UnkStruct_ov003_020d5eb8 *a0);
 void func_ov003_020d6a84(UnkStruct_ov003_020d5eb8 *a0);
 void func_ov003_020d73f8(UnkStruct_ov003_020d5eb8 *a0, s32 a1);

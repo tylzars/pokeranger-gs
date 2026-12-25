@@ -1,6 +1,7 @@
 #include "types.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020680f0.h"
+#include "code_0206ff10.h"
 
 struct Unk02068134_3 {
     /* 00 */ s32 mUnk_00;
@@ -24,13 +25,13 @@ struct Unk0206ff10 *func_0206ff10(struct Unk02068134_3 *a0) {
     struct Unk0206ff10 *v2;
     struct Unk0206ff10B *v3;
 
-    v1 = ((s32(*)()) OS_DisableInterrupts)();
-    v2 = ((struct Unk0206ff10 * (*) ()) NNS_FndGetNextListObject)(a0, 0);
+    v1 = OS_DisableInterrupts();
+    v2 = (struct Unk0206ff10 *) NNS_FndGetNextListObject((NNSFndList *) a0, 0);
     if (v2) {
-        ((s32(*)()) NNS_FndRemoveListObject)(a0, v2);
+        NNS_FndRemoveListObject((NNSFndList *) a0, (void *) v2);
         v3 = v2->mUnk_08;
         v3->mUnk_11c = v3->mUnk_11c - 1;
     }
-    ((s32(*)()) OS_RestoreInterrupts)(v1);
+    OS_RestoreInterrupts(v1);
     return v2;
 }

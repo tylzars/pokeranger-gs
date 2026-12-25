@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_02009e6c.h"
 
+struct Unk020400b0_6;
+struct Unk020409c4W;
 struct Unk01ff8050B;
 class UnkStruct_02040b98;
 class UnkStruct_02040e30;
@@ -120,6 +122,7 @@ s32 func_02040948(s32 a0);
 s32 func_02040964(s32 a0);
 s32 func_02040980(s32 a0);
 s32 func_0204099c(s32 a0);
+s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1);
 s32 func_02040d1c(UnkStruct_02040e30 *a0, s32 a1);
 s32 func_02040d48(UnkStruct_02040e30 *a0, struct Unk02040860 *a1, struct Unk02040d48C *a2);
 s32 func_02040dc8(UnkStruct_02040e30 *a0, struct Unk02040d48C *a1);

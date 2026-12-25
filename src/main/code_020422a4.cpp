@@ -1,6 +1,7 @@
 #include "main/code_020422a4.h"
 #include "types.h"
 #include "code_02079c48.h"
+#include "main/code_02043bdc.h"
 
 u8 data_020b98bb;
 s32 data_020b98c8;

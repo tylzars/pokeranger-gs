@@ -5,6 +5,8 @@
 #include "main/code_0200910c.h"
 #include "ov023/code_020d59f4.h"
 
+struct Unkov023_020d2464Y;
+struct Unkov023_020d2464Z;
 struct Unk01ff8050B;
 struct Unk020114d4;
 struct Unkov023_020d0ff8;
@@ -40,8 +42,6 @@ struct Unkov023_020d5ed8;
 struct Unkov023_020d6160;
 struct Unkov023_020d63bc;
 struct Unkov023_020d7254;
-struct Unkov023_020d7280;
-struct Unkov023_020d7280C;
 struct Unkov023_020d734cB;
 struct Unkov023_020d9d70;
 
@@ -273,24 +273,10 @@ struct Unkov023_020d7254 {
     /* 924 */ s32 mUnk_924;
 };
 
-struct Unkov023_020d7280C {
-    /* 000 */ u8 pad_00[0xc0];
-    /* 0c0 */ s32 mUnk_c0;
-    /* 0c4 */ u8 pad_c4[0x748];
-    /* 80c */ s32 mUnk_80c;
-};
-
-struct Unkov023_020d7280 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ u8 pad_04[0x114];
-    /* 118 */ struct Unkov023_020d7280C mUnk_118;
-    /* 928 */ u8 pad_928[0x28];
-    /* 950 */ s32 mUnk_950;
-};
-
 struct Unkov023_020d9d70 {
     /* 00 */ u8 pad_00[0x64];
     /* 64 */ u16 mUnk_64;
+    /* 66 */ u8 pad_66[6];
 };
 
 struct Unkov023_020d2390 {
@@ -378,3 +364,4 @@ s32 func_ov023_020d2044(s32 *a0);
 s32 func_ov023_020d2098(s32 *a0);
 s32 func_ov023_020d212c(s32 *a0);
 s32 func_ov023_020d215c(void);
+s32 func_ov023_020d2464(struct Unkov023_020d2464Z *a0, struct Unkov023_020d2464Y *a1);

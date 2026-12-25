@@ -10,6 +10,9 @@
 #include "main/code_02009e6c.h"
 #include "main/code_02029ac4.h"
 
+struct Unkov003_0210bd90Y;
+struct Unkov003_0210bcb4_2;
+struct Unkov003_0210bb3c_2;
 struct Unk01ff8050B;
 class UnkStruct_0210b67c;
 struct Unkov003_0210b998;
@@ -141,13 +144,13 @@ void func_ov003_0210b998(struct Unkov003_0210b998 *a0, s32 a1, s32 a2);
 void func_ov003_0210b9c4(UnkStruct_0210b67c *a0);
 void func_ov003_0210ba24(struct Unkov003_0210b998 *a0, s32 a1, s32 a2);
 void func_ov003_0210ba50(UnkStruct_0210b67c *a0);
-void func_ov003_0210bb3c(struct Unkov003_0210bcb4 *a0);
+void func_ov003_0210bb3c(struct Unkov003_0210bb3c_2 *a0);
 void func_ov003_0210bc7c(u8 *a0);
 void func_ov003_0210bc88(s32 a0);
-void func_ov003_0210bc98(s32 a0);
-void func_ov003_0210bcb4(struct Unkov003_0210bcb4 *a0);
-void func_ov003_0210bdd8(struct Unkov003_0210bdd8 *a0);
 void func_ov003_0210bc98(s32 a0, s32 a1);
+void func_ov003_0210bcb4(struct Unkov003_0210bcb4_2 *a0);
+s32 func_ov003_0210bd90(s32 a0, struct Unkov003_0210bd90Y *a1, s32 a2, s32 a3);
+void func_ov003_0210bdd8(struct Unkov003_0210bdd8 *a0);
 void func_ov003_0210be38(struct Unkov003_0210be38Z *a0, s32 a1, s32 a2);
 void func_ov003_0210be70(u8 *a0);
 void func_ov003_0210bea8(s32 a0);

@@ -45,23 +45,11 @@ public:
     /* 3a0 */ s32 mUnk_3a0;
 };
 
-struct Unkov002_020e2fe4 {
-    ~Unkov002_020e2fe4();
-
-    /* 0 */ UnkStruct_02121170 mUnk_00;
-};
-
 extern char data_ov002_02121188[];
 extern char data_ov002_021211a0[];
 extern char data_ov002_021211a4[];
 extern struct Unkov002_02128bfc data_ov002_02128bfc;
 extern class UnkStruct_02106564 data_ov002_02129980;
 
-struct Unk02012e2cZ *func_02012e2c(UnkStruct_020eb9ec *a, s32 b);
-struct Unk02021700B *func_02021700(void *a);
-void func_ov002_020d3bb0(struct UnkStruct_020d3894 *a0, const struct Unk020031ac &a1, s32 a2);
-void func_ov002_020ea78c(struct UnkStruct_02012934 *a, struct Unk020031ac *b);
-void func_ov002_020eb454(struct UnkStruct_02012934 *a, struct Unk020031ac *b);
 void func_ov002_020ebef0(UnkStruct_020f63c8 *a, s8 *b);
-void func_ov002_0210107c(UnkStruct_020f63c8 *a);
 void func_ov002_0210779c(struct Unkov002_02106884B *a, s32 b);

@@ -1,9 +1,9 @@
 #include "ov004/child_wait.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void StopSoundSeq(void);
 void StartSoundSeq(u32 index);
-void func_ov004_02281b5c(void (*callback)(void));
 void SetChildWaitCallback(void *callback);
 extern u8 gChildWaitResult;
 void ClearDispcntBits(int screen, u32 bits);

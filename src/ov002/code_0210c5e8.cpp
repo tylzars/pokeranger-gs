@@ -20,6 +20,7 @@
 #include "ov002/code_020f80d0.h"
 #include "ov002/code_02105590.h"
 #include "main/code_0203ed84.h"
+#include "main/code_02012fe8.h"
 
 void func_ov002_0210c5e8(UnkStruct_02124f90 *a0, struct Unk020b99f8 *a1, UnkStruct_02124e60 *a2, s32 a3) {
     u16 v2;
@@ -151,9 +152,9 @@ void UnkStruct_02124f90::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s32
         }
         case 3:
             a2->func_v50(0);
-            func_ov002_020fecac(a2, a2->func_v11());
+            func_ov002_020fecac((struct Unkov002_020fecacY *) a2, (struct Unk020031ac *) a2->func_v11());
             if (a2->mUnk_1d8.mUnk_3b4 != 4) {
-                func_0204f3a8((struct Unk0204f3a8X *) &a2->mUnk_1d8, 4);
+                func_0204f3a8((struct Unk0204f2c4_41 *) &a2->mUnk_1d8, 4);
             }
             break;
         case 4: {
@@ -251,7 +252,7 @@ void UnkStruct_02124f90::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s32
 }
 
 void func_ov002_0210cd4c(UnkStruct_02124f90 *a0, s32 a1, struct Unk020bd31c *a2) {
-    func_ov002_020fb938(a2);
+    func_ov002_020fb938((struct Unk020b617c_11 *) a2);
 }
 
 typedef s32 (*FN)(...);
@@ -271,7 +272,7 @@ struct Unk02009064_11 {
 };
 
 struct Unk020127bc_2 *func_ov002_0210cd5c(struct Unk020127bc_2 *a0) {
-    ((struct Unk020127bc_2 * (*) (...)) func_020127bc)(a0);
+    func_020127bc((struct Unk020127bc_4 *) a0);
     func_0200119c(a0);
     return a0;
 }
@@ -282,7 +283,7 @@ UnkStruct_02124f90::~UnkStruct_02124f90() {}
 
 static inline void func_ov002_0210cd90_inline(UnkStruct_0204ba58 *a) {
     if (a) {
-        func_0204ba88(a);
+        func_0204ba88((struct Unk0204ba88Y *) a);
         func_0200119c(a);
     }
 }

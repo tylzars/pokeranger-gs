@@ -328,7 +328,7 @@ void func_ov004_0228b050(s32 a0) {
                     data_ov004_022f1a2c.mUnk_02--;
                 } else {
                     StartSoundSeq(0x13);
-                    data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228aca8, 0, 0x78);
+                    data_ov004_022f1a2c.mUnk_08->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0228aca8, 0, (u32) 0x78);
                     return;
                 }
             } else if (a0 == 3) {
@@ -336,7 +336,7 @@ void func_ov004_0228b050(s32 a0) {
                     data_ov004_022f1a2c.mUnk_02++;
                 } else {
                     StartSoundSeq(0x13);
-                    data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228ad70, 0, 0x78);
+                    data_ov004_022f1a2c.mUnk_08->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0228ad70, 0, (u32) 0x78);
                     return;
                 }
             } else {

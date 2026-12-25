@@ -2,14 +2,16 @@
 #include "ov004/edit_addr_keyboard.h"
 #include "types.h"
 
+struct Unkov004_02298954;
+void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1);
+
 extern struct EditAddrKeyboard *gEditAddrKeyboard;
-void func_ov004_02298954(TaskEntry *taskEntry, TaskCallback function);
 void AdvanceEditAddrKeyboardSlideOutRow4(TaskEntry *task, void *arg);
 void func_ov004_022960bc(OamRange *range);
 
 void StartEditAddrKeyboardSlideOut(void) {
     func_ov004_022960bc(gEditAddrKeyboard->mCursor);
-    func_ov004_02298954(gEditAddrKeyboard->mStepTask, AdvanceEditAddrKeyboardSlideOutRow4);
+    func_ov004_02298954((struct Unkov004_02298954 *) gEditAddrKeyboard->mStepTask, (s32) AdvanceEditAddrKeyboardSlideOutRow4);
 }
 
 u8 GetEditAddrKeyboardInput(void) {

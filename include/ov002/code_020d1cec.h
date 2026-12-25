@@ -57,10 +57,7 @@ extern char data_ov002_02120950[];
 extern char data_ov002_02120960[];
 
 void *operator new(unsigned long a);
-void func_0208cf78(char *a, const char *b, u32 c);
 u32 func_ov000_020d0460(void (*a)(), void (*b)(), s32 c);
 u32 func_ov000_020d0514(void (*a)(), void (*b)(), s32 c);
 u32 func_ov000_020d0550(void (*a)(), void (*b)(), s32 c);
-void func_ov002_020d1b80();
 void func_ov002_020d3758();
-void func_ov002_020d3778();

@@ -80,21 +80,21 @@ void func_02019218(struct Unk02019218_2 *a0, s32 a1, struct Unk0200ac1c_2 *a2, s
     v8 = 0;
     do {
         if (v6 == a2) {
-            ((s32(*)(...)) func_0200abfc)(v6);
-            ((s32(*)(...)) func_0200ac0c)(v6);
-            ((s32(*)(...)) func_0200b0dc)(v6->mUnk_38, v4);
-            ((s32(*)(...)) func_0200b0dc)(v6->mUnk_54, v2);
-            ((s32(*)(...)) func_0200b0dc)(v6, v3);
-            ((s32(*)(...)) func_0200b0dc)(&v6->mUnk_1c, v5);
-            v9 = ((s32(*)(...)) func_0200d2e4)(v6);
-            ((s32(*)(...)) DC_FlushRange)(v9, ((s32(*)(...)) func_0200d2f8)(v6));
-            ((s32(*)(...)) func_0200ac1c)(v6, a1, 0, v1->mUnk_f18[v8], 0);
+            func_0200abfc((s32) v6);
+            func_0200ac0c((s32) v6);
+            func_0200b0dc(v6->mUnk_38, v4);
+            func_0200b0dc(v6->mUnk_54, v2);
+            func_0200b0dc(v6, v3);
+            func_0200b0dc(&v6->mUnk_1c, v5);
+            v9 = func_0200d2e4((struct Unk0200ac1c *) v6);
+            DC_FlushRange((const void *) v9, func_0200d2f8((struct Unk0200ac1c *) v6));
+            func_0200ac1c((struct Unk0200ac1c *) v6, a1, 0, v1->mUnk_f18[v8], 0);
             if (a7 > 0) {
-                ((s32(*)(...)) DC_FlushRange)(((s32(*)(...)) func_0200d3f4)(&v6->mUnk_1c), v7);
-                ((s32(*)(...)) func_0200aca8)(v6, a1, 0, v1->mUnk_f78[v8], v7);
+                DC_FlushRange((const void *) func_0200d3f4((struct Unk0200d3f4 *) &v6->mUnk_1c), v7);
+                func_0200aca8((struct Unk0200aca8Z *) v6, a1, 0, v1->mUnk_f78[v8], v7);
             }
-            ((s32(*)(...)) func_0200abe0)(v6);
-            ((s32(*)(...)) func_0200abec)(v6);
+            func_0200abe0(v6);
+            func_0200abec((s32) v6);
         }
         v8++;
         v6++;
@@ -126,7 +126,7 @@ struct Unk0200ac1c *func_02019348(struct Unk0201973c *a0, s32 a1, u32 a2, s32 a3
             if (a7 > 0) {
                 v4 = a7 << 5;
                 DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
-                func_0200aca8(v2, a1, 0, v1->mUnk_f78[a2], v4);
+                func_0200aca8((struct Unk0200aca8Z *) v2, a1, 0, v1->mUnk_f78[a2], v4);
             }
         } else {
             func_0200b0dc(v2->mUnk_38, a3);
@@ -144,18 +144,18 @@ struct Unk0200ac1c *func_02019348(struct Unk0201973c *a0, s32 a1, u32 a2, s32 a3
                 v1->mUnk_f78[a2] = (v5 & 0xf0) >> 4 << 5;
                 v4 = (u32) (v5 << 28) >> 23;
                 DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
-                func_0200aca8(v2, a0->mUnk_cc[a2], 0, v1->mUnk_f78[a2], v4);
+                func_0200aca8((struct Unk0200aca8Z *) v2, a0->mUnk_cc[a2], 0, v1->mUnk_f78[a2], v4);
             } else if (v5 >= 0) {
                 DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v5 << 5);
                 v1->mUnk_f78[a2] = v1->mUnk_3d4;
-                v1->mUnk_3d4 += func_0200aca8(v2, a0->mUnk_cc[a2], 0, v1->mUnk_3d4, a0->mUnk_12c[a2] << 5);
+                v1->mUnk_3d4 += func_0200aca8((struct Unk0200aca8Z *) v2, a0->mUnk_cc[a2], 0, v1->mUnk_3d4, a0->mUnk_12c[a2] << 5);
             } else {
                 v5 = -v5;
                 v4 = v5 << 5;
                 DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
                 v1->mUnk_3d4 -= v5 << 5;
                 v1->mUnk_f78[a2] = v1->mUnk_3d4;
-                v1->mUnk_3d4 += func_0200aca8(v2, a0->mUnk_cc[a2], 0, v1->mUnk_3d4, v4);
+                v1->mUnk_3d4 += func_0200aca8((struct Unk0200aca8Z *) v2, a0->mUnk_cc[a2], 0, v1->mUnk_3d4, v4);
             }
             a0->mUnk_1ec[a2] = 2;
         }
@@ -220,14 +220,14 @@ s32 func_0201973c(struct Unk0201973c *a0) {
                     if (v3 >= 0x100) {
                         v4 = (v3 & 0xf) << 5;
                         DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
-                        func_0200aca8(v2, a0->mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
+                        func_0200aca8((struct Unk0200aca8Z *) v2, a0->mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
                     } else if (v3 >= 0) {
                         DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v3 << 5);
-                        func_0200aca8(v2, a0->mUnk_cc[i], 0, v1->mUnk_f78[i], a0->mUnk_12c[i] << 5);
+                        func_0200aca8((struct Unk0200aca8Z *) v2, a0->mUnk_cc[i], 0, v1->mUnk_f78[i], a0->mUnk_12c[i] << 5);
                     } else {
                         v3 = -v3;
                         DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v3 << 5);
-                        func_0200aca8(v2, a0->mUnk_cc[i], 0, v1->mUnk_f78[i], v3 << 5);
+                        func_0200aca8((struct Unk0200aca8Z *) v2, a0->mUnk_cc[i], 0, v1->mUnk_f78[i], v3 << 5);
                     }
                 } else {
                     v1->mUnk_f18[i] = v1->mUnk_3c8;
@@ -238,17 +238,17 @@ s32 func_0201973c(struct Unk0201973c *a0) {
                         v4 = (v3 & 0xf) << 5;
                         v1->mUnk_f78[i] = ((v3 & 0xf0) >> 4) << 5;
                         DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v4);
-                        func_0200aca8(v2, a0->mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
+                        func_0200aca8((struct Unk0200aca8Z *) v2, a0->mUnk_cc[i], 0, v1->mUnk_f78[i], v4);
                     } else if (v3 >= 0) {
                         DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v3 << 5);
                         v1->mUnk_f78[i] = v1->mUnk_3d4;
-                        v1->mUnk_3d4 += func_0200aca8(v2, a0->mUnk_cc[i], 0, v1->mUnk_3d4, a0->mUnk_12c[i] << 5);
+                        v1->mUnk_3d4 += func_0200aca8((struct Unk0200aca8Z *) v2, a0->mUnk_cc[i], 0, v1->mUnk_3d4, a0->mUnk_12c[i] << 5);
                     } else {
                         v3 = -v3;
                         DC_FlushRange((void *) func_0200d3f4(&v2->mUnk_1c), v3 << 5);
                         v1->mUnk_3d4 -= v3 << 5;
                         v1->mUnk_f78[i] = v1->mUnk_3d4;
-                        v1->mUnk_3d4 += func_0200aca8(v2, a0->mUnk_cc[i], 0, v1->mUnk_3d4, v3 << 5);
+                        v1->mUnk_3d4 += func_0200aca8((struct Unk0200aca8Z *) v2, a0->mUnk_cc[i], 0, v1->mUnk_3d4, v3 << 5);
                     }
                 }
                 func_0200abe0(v2);

@@ -1,10 +1,10 @@
 #include "ov004/yb5_multi.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void StartSoundSeq(u32 index);
 extern u8 gYb5MultiShowNext;
 int GetMessageBoxResult(void);
-void func_ov004_02281b5c(void (*callback)(void));
 void CloseMessageBox(void);
 void func_ov004_02282ffc(void);
 

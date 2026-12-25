@@ -3,6 +3,11 @@
 #include "main/code_0205c000.h"
 #include "main/code_0205f000.h"
 #include "registers.h"
+#include "main/code_0200910c.h"
+#include "main/code_02016094.h"
+#include "main/code_02016d6c.h"
+#include "main/code_020179ac.h"
+#include "main/code_0205ea50.h"
 
 // non-matching: regs, order: moveq/movne at +0x2fc: r2 vs r9; str, stmib at +0x304 vs stm at +0x30c; moveq/movne at
 // +0x38c: r2 vs r8; str, stmib at +0x394 vs stm at +0x39c

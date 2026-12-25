@@ -4,6 +4,8 @@
 #include "main/code_02010000.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+struct Unkov003_020fc130;
+struct Unkov003_020fc6b8W;
 struct Unk0200b874;
 class UnkStruct_ov003_0211aa30;
 struct Unkov003_020d2284;
@@ -141,4 +143,6 @@ extern u8 data_ov003_0211c504[];
 extern u8 data_ov003_0211c558[];
 extern u8 data_ov003_0211c5a8[];
 
+s32 func_ov003_020fc6b8(struct Unkov003_020fc6b8W *a0);
+s32 func_ov003_020fc9fc(struct Unkov003_020fc130 *a0);
 void func_ov003_020fcbec(UnkStruct_020fcbec *a0);

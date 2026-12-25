@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ov027/code_020d0d58.h"
+#include "code_020d1654.h"
 
 s32 _Z13func_02067bb8PFivEi();
 

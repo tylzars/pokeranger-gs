@@ -10,7 +10,6 @@
 #include "code_020d2664.h"
 
 struct Unkov027_020d14c8;
-struct Unkov027_020d1e04;
 struct Unkov027_020d1f60Z;
 struct Unkov027_020d2124;
 struct Unkov027_020d2124B;
@@ -136,7 +135,4 @@ struct Unkov027_020eaca0 {
 
 extern struct Unkov027_020eaca0 *data_ov027_020eaca0;
 
-void func_ov027_020d1a78(u32 a0);
-struct Unkov027_020d1e04 *func_ov027_020d1e04(void);
 void func_ov027_020d1edc(s32 a0);
-void func_ov027_020d261c(struct Unkov027_020d215c *a0, s32 a1, u8 *a2);

@@ -4,6 +4,8 @@
 #include "code_0206933c.h"
 #include "code_020694a0.h"
 #include "linked_vram_block_pool.h"
+#include "code_02069494.h"
+#include "code_0206969c.h"
 
 struct Unk02069948Z_2 {
     /* 00 */ s32 mUnk_00;
@@ -93,40 +95,40 @@ void func_02069948(void) {
         v9++;
         v8 += 0;
     } while (v9 < 4);
-    ((s32(*)()) func_02069494)(((struct Unk02069948W *) &gTexVramManager));
-    ((s32(*)()) func_02069494)(((u8 *) &data_020c2204));
+    func_02069494((struct Unk020c221c_6 *) ((struct Unk02069948W *) &gTexVramManager));
+    func_02069494((struct Unk020c221c_6 *) ((u8 *) &data_020c2204));
     v11 = sp0.mUnk_00.mUnk_08;
-    (*(struct Unk02069948W *) &gTexVramManager).mUnk_08 = ((s32(*)()) func_020694a0)(
+    (*(struct Unk02069948W *) &gTexVramManager).mUnk_08 = func_020694a0(
         (*(struct Unk02069948W *) &gTexVramManager).mUnk_14, (*(struct Unk02069948W *) &gTexVramManager).mUnk_18 >> 4);
     if (v11 != 0) {
-        ((s32(*)()) NNSi_GfdAddNewFreeBlock)(((u8 *) &data_020c2204), ((u8 *) &data_020c2208), 0, v11);
+        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2204), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208), 0, v11);
     }
     v12 = sp0.mUnk_00.mUnk_04;
     v13 = sp0.mUnk_00.mUnk_08;
     if (v12 != 0) {
-        ((s32(*)()) NNSi_GfdAddNewFreeBlock)(((struct Unk02069948W *) &gTexVramManager), ((u8 *) &data_020c2208), v13,
+        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk02069948W *) &gTexVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208), v13,
                                              v12);
     }
     v14 = sp0.mUnk_00.mUnk_20;
     if (v14 != 0) {
-        ((s32(*)()) NNSi_GfdAddNewFreeBlock)(((u8 *) &data_020c2204), ((u8 *) &data_020c2208), 0x40000, v14);
+        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2204), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208), 0x40000, v14);
     }
     v15 = sp0.mUnk_00.mUnk_1c;
     v16 = sp0.mUnk_00.mUnk_20;
     if (v15 != 0) {
-        ((s32(*)()) NNSi_GfdAddNewFreeBlock)(((struct Unk02069948W *) &gTexVramManager), ((u8 *) &data_020c2208),
+        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk02069948W *) &gTexVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208),
                                              v16 + 0x40000, v15);
     }
     v17 = sp0.mUnk_00.mUnk_28;
     if (v17 != 0) {
-        ((s32(*)()) NNSi_GfdAddNewFreeBlock)(((struct Unk02069948W *) &gTexVramManager), ((u8 *) &data_020c2208),
+        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk02069948W *) &gTexVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208),
                                              0x60000, v17);
     }
     v18 = sp0.mUnk_00.mUnk_10;
     if (v18 != 0) {
-        ((s32(*)()) NNSi_GfdAddNewFreeBlock)(((struct Unk02069948W *) &gTexVramManager), ((u8 *) &data_020c2208),
+        NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk02069948W *) &gTexVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2208),
                                              v5 + 0x20000, v18);
     }
-    ((s32(*)()) func_0206969c)(((struct Unk02069948W *) &gTexVramManager), ((u8 *) &data_020c2208));
-    ((s32(*)()) func_0206969c)(((u8 *) &data_020c2204), ((u8 *) &data_020c2208));
+    func_0206969c((struct Unk020c221c_3 *) ((struct Unk02069948W *) &gTexVramManager), (struct Unk020694ecB_3 **) ((u8 *) &data_020c2208));
+    func_0206969c((struct Unk020c221c_3 *) ((u8 *) &data_020c2204), (struct Unk020694ecB_3 **) ((u8 *) &data_020c2208));
 }

@@ -26,7 +26,7 @@ s32 func_ov000_020d0d90(s32 a0, s32 a1, s32 a2) {
     b[2] = a2 ^ (((u32) a0 << 16) | ((u32) a0 >> 16));
     b[3] = a2 ^ (((u32) a0 << 24) | ((u32) a0 >> 8));
     a1 -= 0x1600;
-    ((s32(*)(...)) func_ov000_020d1a18)((u8 *) b, a1, a1, a2);
+    func_ov000_020d1a18((u8 *) b, (u8 *) a1, (u8 *) a1, a2);
     func_ov000_020d0ba4(a1, a2);
     return a0 + base;
 }
@@ -218,17 +218,17 @@ s32 func_ov000_020d12d0(s32 a0) {
     s32 off = 0x1000;
     u32 crc[7];
     u32 buf[0x80];
-    u16 lock = ((s32(*)(...)) OS_GetLockID)();
-    ((s32(*)(...)) CARD_LockRom)(lock);
+    u16 lock = OS_GetLockID();
+    CARD_LockRom(lock);
     for (s32 i = 0; i < 3; i++) {
         func_ov000_020d1258(buf, off, 0x200);
         crc[i] = func_ov000_020d1294(buf, 0x200);
-        ((s32(*)(...)) CARDi_ReadRom)(-1, off + 0x7000, buf, 0x200, 0, 0, 0);
+        CARDi_ReadRom(-1, off + 0x7000, buf, 0x200, 0, 0, 0);
         crc[i + 3] = func_ov000_020d1294(buf, 0x200);
         off += 0x200;
     }
-    ((s32(*)(...)) CARD_UnlockRom)(lock);
-    ((s32(*)(...)) func_02076e84)(lock);
+    CARD_UnlockRom(lock);
+    func_02076e84(lock);
     s32 v;
     u32 x = crc[3];
     s32 i;
@@ -254,17 +254,17 @@ s32 func_ov000_020d13e8(s32 a0) {
     s32 off = 0x1000;
     u32 crc[7];
     u32 buf[0x80];
-    u16 lock = ((s32(*)(...)) OS_GetLockID)();
-    ((s32(*)(...)) CARD_LockRom)(lock);
+    u16 lock = OS_GetLockID();
+    CARD_LockRom(lock);
     for (s32 i = 0; i < 3; i++) {
         func_ov000_020d1258(buf, off, 0x200);
         crc[i] = func_ov000_020d1294(buf, 0x200);
-        ((s32(*)(...)) CARDi_ReadRom)(-1, off + 0x7000, buf, 0x200, 0, 0, 0);
+        CARDi_ReadRom(-1, off + 0x7000, buf, 0x200, 0, 0, 0);
         crc[i + 3] = func_ov000_020d1294(buf, 0x200);
         off += 0x200;
     }
-    ((s32(*)(...)) CARD_UnlockRom)(lock);
-    ((s32(*)(...)) func_02076e84)(lock);
+    CARD_UnlockRom(lock);
+    func_02076e84(lock);
     s32 v;
     u32 x = crc[3];
     s32 i;

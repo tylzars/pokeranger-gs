@@ -4,6 +4,10 @@
 #include "main/code_0200910c.h"
 #include "main/code_02055f40.h"
 
+struct Unkov002_020f7d84_3;
+struct Unkov002_020fab50;
+struct Unk020108b8_4;
+struct Unkov002_020fa5acZ;
 struct Unk01ff8050B;
 class UnkStruct_020fb120;
 struct Unkov002_020e914c;
@@ -91,6 +95,9 @@ struct Unkov002_020fb074 {
     /* 858 */ s32 mUnk_858;
 };
 
+void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0);
+void func_ov002_020fa76c(struct Unk020108b8_4 *a0, s32 a1);
+void func_ov002_020fab50(struct Unkov002_020f7d84_3 *a0, struct Unkov002_020fab50 *a1);
 void func_ov002_020fb074(struct Unkov002_020fb074 *a0);
 void func_ov002_020fb0c8(struct Unkov002_020e914c *a0, s32 a1);
 

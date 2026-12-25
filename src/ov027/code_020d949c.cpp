@@ -14,6 +14,9 @@
 #include "code_02085554.h"
 #include "code_02085794.h"
 #include "code_020792f0.h"
+#include "ov027/code_020da458.h"
+#include "code_020da840.h"
+#include "ov027/code_020d8ad8.h"
 
 s32 func_ov027_020d949c(void) {
     s32 v1;
@@ -111,7 +114,7 @@ void func_ov027_020d95e0(WirelessMessage *a0) {
         return;
     }
     func_ov027_020daaa0(v1->mUnk_0c);
-    if (func_ov027_020daa4c(v1->mUnk_0c) != 0 && v2->mUnk_08_8 != 1) {
+    if (func_ov027_020daa4c((struct Unkov027_020da9fc_2 *) v1->mUnk_0c) != 0 && v2->mUnk_08_8 != 1) {
         v1->mUnk_19 = 2;
         return;
     }
@@ -192,7 +195,7 @@ void func_ov027_020d9788(WirelessMessage *a0) {
     }
     func_ov027_020daaa0(v1->mUnk_0c);
     v1->mUnk_19 = 0;
-    if (func_ov027_020daa4c(v1->mUnk_0c) != 0) {
+    if (func_ov027_020daa4c((struct Unkov027_020da9fc_2 *) v1->mUnk_0c) != 0) {
         if (v4->mUnk_08_0 == 0xfd) {
             func_ov027_020d96a0(a0);
         } else {
@@ -319,7 +322,7 @@ void func_ov027_020d9a78(WirelessMessage *a0) {
 }
 
 s32 func_ov027_020d9ab0(void) {
-    if (WM_SetIndCallback(func_ov027_020d8c7c) == 0) {
+    if (WM_SetIndCallback((void(*)(WirelessMessage *)) func_ov027_020d8c7c) == 0) {
         return 1;
     }
     func_ov027_020da4ec(4);

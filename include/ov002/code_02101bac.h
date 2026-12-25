@@ -93,5 +93,3 @@ public:
     /* 74 */ s32 mUnk_74;
     /* 78 */ Unk020031ac mUnk_78;
 };
-
-s32 func_02003108(s32 a, s32 b);

@@ -3,6 +3,7 @@
 #include "string.h"
 #include "code_02271c74.h"
 #include "code_02076f0c.h"
+#include "code_02273d24.h"
 
 struct Unkov004_02271db4C_2 {
     /* 00 */ u8 pad_00[0x1];
@@ -113,7 +114,7 @@ s32 func_ov004_02271ad4(struct Unkov004_02270170 *object, char *a1, const void *
     v5 = v2 + (strlen(v3) - 2 + strlen(a1));
     v4 = v1->mUnk_08 - v1->mUnk_04;
     if (v5 > v4) {
-        if (((s32(*)()) func_ov004_02271d0c)(a0, v1, v5 - v4 + 1) == 0) {
+        if (func_ov004_02271d0c((struct Unkov004_02270170 *) a0, (struct Unkov004_02271be0B *) v1, v5 - v4 + 1) == 0) {
             return 1;
         }
         v4 = v1->mUnk_08 - v1->mUnk_04;

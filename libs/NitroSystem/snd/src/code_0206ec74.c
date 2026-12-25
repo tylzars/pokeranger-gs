@@ -106,9 +106,9 @@ struct Unk0206e3f4 *func_0206ee24(s32 fileId, s32 heap, s32 bSetAddr) {
     u32 v3;
     s32 v4;
 
-    v1 = ((struct Unk0206e3f4 * (*) ()) NNS_SndArcGetFileAddress)(fileId);
+    v1 = NNS_SndArcGetFileAddress(fileId);
     if (v1 == 0) {
-        if (((s32(*)()) func_0206e30c)(fileId, &data_020c55f4, 0x3c, 0) != 0x3c) {
+        if (func_0206e30c(fileId, &data_020c55f4, 0x3c, 0) != 0x3c) {
             return 0;
         }
         v3 = data_020c55f4.mUnk_38 * 4;
@@ -116,11 +116,11 @@ struct Unk0206e3f4 *func_0206ee24(s32 fileId, s32 heap, s32 bSetAddr) {
         if (heap == 0) {
             return 0;
         }
-        v1 = NNS_SndHeapAlloc(heap, v2 + 0x20, WaveArcTableDisposeCallback, bSetAddr ? ((s32(*)()) func_0206df8c)() : 0, fileId);
+        v1 = NNS_SndHeapAlloc(heap, v2 + 0x20, WaveArcTableDisposeCallback, bSetAddr ? func_0206df8c() : 0, fileId);
         if (v1 == 0) {
             return 0;
         }
-        v4 = ((s32(*)()) func_0206e30c)(fileId, v1, v3 + 0x3c, 0);
+        v4 = func_0206e30c(fileId, v1, v3 + 0x3c, 0);
         if (v4 != v3 + 0x3c) {
             return 0;
         }
@@ -128,7 +128,7 @@ struct Unk0206e3f4 *func_0206ee24(s32 fileId, s32 heap, s32 bSetAddr) {
         MI_CpuFill8((u32 *) &v1->mUnk_3c, 0, v3);
         DC_StoreRange(v1, v2);
         if (bSetAddr != 0) {
-            ((s32(*)()) NNS_SndArcSetFileAddress)(fileId, v1);
+            NNS_SndArcSetFileAddress(fileId, v1);
         }
     }
     return v1;

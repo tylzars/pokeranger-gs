@@ -34,7 +34,7 @@ void func_020578f4(void) {
 }
 
 s32 func_02057908(void) {
-    func_0201cec8(&data_020b4da4);
+    func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
     return 0;
 }
 

@@ -3,6 +3,11 @@
 #include "types.h"
 #include "main/code_020652dc.h"
 
+struct Unkov023_020d0ca8;
+struct Unkov023_020d09d8V;
+struct Unkov023_020d053c;
+struct Unkov023_020d0420;
+struct Unkov023_020d0434;
 struct Unk01ff8050B;
 class UnkStruct_ov023_020d00c0;
 struct Unkov023_020d0b34U;
@@ -30,8 +35,9 @@ struct Unkov023_020d0b34U {
 extern u8 data_ov023_020d8bac[];
 extern u8 data_ov023_020d8bfc[];
 
-s32 func_ov023_020d0434(UnkStruct_ov023_020d00c0 *a0, struct Unkov023_020d0b34U *a1, s32 a2);
-void func_ov023_020d053c(UnkStruct_ov023_020d00c0 *a0);
-void func_ov023_020d09d8(s32 a0);
+s32 func_ov023_020d0434(struct Unkov023_020d0420 *a0, struct Unkov023_020d0434 *a1, s32 a2);
+void func_ov023_020d053c(struct Unkov023_020d053c *a0);
+void func_ov023_020d09d8(struct Unkov023_020d09d8V *a0);
+void func_ov023_020d0ca8(struct Unkov023_020d0ca8 *a0);
 void func_ov023_020d0d94(void);
 extern Unk020c20cc data_ov023_020d8c80[97];

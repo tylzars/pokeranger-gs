@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov003/code_020d55cc.h"
 
+struct Unkov003_020d7698_2;
 struct Unk02001fa4;
 class UnkStruct_020d7914;
 struct Unkov003_020d7698;
@@ -99,4 +100,4 @@ struct Unkov003_020d7698 {
 };
 
 void func_ov003_020d7670(struct Unkov003_020d7698 *a0);
-void func_ov003_020d7698(struct Unkov003_020d7698 *a0, s32 a1);
+void func_ov003_020d7698(struct Unkov003_020d7698_2 *a0, s32 a1);

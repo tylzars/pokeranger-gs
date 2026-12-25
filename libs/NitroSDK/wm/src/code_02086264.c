@@ -5,6 +5,9 @@
 #include "code_02084ac0.h"
 #include "code_020781a8.h"
 
+void DC_InvalidateRange(void *addr, u32 size);
+void DC_StoreRange(const void *addr, u32 size);
+
 int WM_SetMPDataToPortEx(WMCallback a0, void *a1, void *a2, u16 a3, u16 a4, u16 a5, u16 a6) {
     u16 ok = 1;
     WMStatus *st = func_02084ab0()->st;

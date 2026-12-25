@@ -299,7 +299,7 @@ static inline BOOL func_02038614_inline(struct Unk02038614W *a) {
 
 void func_02038614(struct Unk02038614Y *a0, struct Unk02038614X *a1, struct Unk02038614W *a2) {
     if (a1->mUnk_68 == 0) {
-        if (((s32(*)(...)) func_02030e3c)(a2->mUnk_98, 0) == 1) {
+        if (func_02030e3c((struct Unk02030ad0B *) a2->mUnk_98, 0) == 1) {
             if (a1->mUnk_40 != 0) {
                 a2->mUnk_9c = 1;
                 a1->mUnk_40 = a1->mUnk_40 - 1;
@@ -316,8 +316,8 @@ void func_02038614(struct Unk02038614Y *a0, struct Unk02038614X *a1, struct Unk0
                 p.mUnk_04 = a1->mUnk_04 + a1->mUnk_14;
                 *(Unk020031ac *) &a2->mUnk_38 = p;
                 s32 v19 = MATH_Rand16_i2(&data_020c20bc, 4);
-                ((s32(*)(...)) func_02030fe4)(a0->mUnk_104[v19], a2->mUnk_48);
-                ((s32(*)(...)) func_02030ad0)(a0->mUnk_104[v19], a2->mUnk_98, 0);
+                func_02030fe4((struct Unk02030ad0 *) a0->mUnk_104[v19], (struct Unk02030fe4 *) a2->mUnk_48);
+                func_02030ad0((struct Unk02030ad0 *) a0->mUnk_104[v19], (struct Unk02030ad0B *) a2->mUnk_98, 0);
                 a2->mUnk_00 = a2->mUnk_9c;
                 a2->mUnk_58 = 0;
                 a2->mUnk_06 = v19;

@@ -1,8 +1,8 @@
 #include "access_point_connect.h"
+#include "code_0226da84.h"
 
 s32 DWCi_AC_CheckNintendoSSID(WMBssDesc *bssdesc);
 int func_02090acc(const char *left, const char *right, u32 count);
-u32 func_ov004_0226da84(WMBssDesc *bssDesc);
 
 u8 GetConnectType(ACWORK *work) {
     WMBssDesc *bssDesc;

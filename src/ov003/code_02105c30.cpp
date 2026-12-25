@@ -25,6 +25,8 @@
 #include "ov003/code_02112084.h"
 #include "ov003/code_02116654.h"
 #include "main/code_0200148c.h"
+#include "ov003/code_020e2908.h"
+#include "main/code_0201c47c.h"
 
 u8 data_ov003_0211ce24[8] = "Proc";
 u8 data_ov003_0211ce78[20] = "SkyCaptureState.cpp";
@@ -80,10 +82,10 @@ void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 4:
-            if (func_02022610((struct Unk02022610 *) &data_020b61b0, 0) != 0) {
+            if (func_02022610((struct Unk02022610_2 *) &data_020b61b0, 0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
-            func_ov003_020e2fa4(func_ov003_02105c30_inline());
+            func_ov003_020e2fa4((struct Unkov003_020de054_8 *) func_ov003_02105c30_inline());
             data_020b617c.func_020219b4(0x57);
             data_020b617c.func_02021b1c(0x56, 0);
             a1->mUnk_23b0->mUnk_10 = 2;
@@ -187,7 +189,7 @@ void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
             }
             break;
         case 6:
-            if (func_02022610((struct Unk02022610 *) &data_020b61b0, 0) != 0) {
+            if (func_02022610((struct Unk02022610_2 *) &data_020b61b0, 0) != 0) {
                 data_020b61b0.func_020224f0(0, 1, 0);
             }
             data_020b797c.mUnk_15c = 3;
@@ -199,9 +201,9 @@ void UnkStruct_02105a58::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
         mUnk_08 = 0;
         v1 = a1->mUnk_23b0;
         v1->mUnk_388.mUnk_1d4 &= ~8;
-        func_ov003_021178d4(&v1->mUnk_388);
+        func_ov003_021178d4((struct Unkov003_021178d4_25 *) &v1->mUnk_388);
         void *v4 = *(void **) func_ov003_020d0fc4();
         func_ov003_02116a60((s32) v4);
-        func_ov003_020dfa94(v4);
+        func_ov003_020dfa94((struct Unkov003_020de9c0_3 *) v4);
     }
 }

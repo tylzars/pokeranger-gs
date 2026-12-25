@@ -2,6 +2,7 @@
 #include "code_020792f0.h"
 #include "ov004/code_02275b70.h"
 #include "ov004/code_02276410.h"
+#include "code_022758f0.h"
 
 u8 data_ov027_020eac74[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -59,7 +60,7 @@ BOOL UnkStruct_ov027_020e8de0::func_ov027_020e9dc4() {
     if (func_ov004_02276300() != 0) {
         return 1;
     }
-    if (func_ov004_022758f0(b4, &b0) != 0) {
+    if (func_ov004_022758f0((s32 *) b4, (s32 *) &b0) != 0) {
         return 1;
     }
     return b0 != 0;

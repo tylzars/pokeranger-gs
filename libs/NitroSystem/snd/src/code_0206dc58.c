@@ -3,6 +3,7 @@
 #include "code_0207d19c.h"
 #include "code_0207d4d8.h"
 #include "sound_archive_load.h"
+#include "code_0206dc58.h"
 
 struct Unk0207d590_5 {
     /* 00 */ struct Unk0207bb44 *mUnk_00;
@@ -48,23 +49,23 @@ struct Unkov004_022f1a8c_4 {
 };
 
 // non-matching: order: 3 words differ (first +0x3c)
-void func_0206dc58(struct Unkov004_022f1a8c_4 *a0, s32 a1, s32 a2, s32 a3) {
+void func_0206dc58(struct Unkov004_022f1a8c_4 *a0, void *a1, void *a2, s32 a3) {
     struct Unk0206dc58_4 *v1;
 
     a0->mUnk_8c = 0;
     a0->mUnk_84 = 0;
     a0->mUnk_88 = 0;
     a0->mUnk_90 = 0;
-    if (((s32(*)()) FS_ConvertPathToFileID)(&a0->mUnk_7c, a1) == 0) {
+    if ((s32) FS_ConvertPathToFileID((FSFileID *) &a0->mUnk_7c, (const char *) a1) == 0) {
         return;
     }
-    ((s32(*)()) FS_InitFile)(&a0->mUnk_34);
+    FS_InitFile((FSFile *) &a0->mUnk_34);
     v1 = &a0->mUnk_7c;
     if (((s32(*)()) FS_OpenFileFast)(&a0->mUnk_34, v1->mUnk_00, v1->mUnk_04) == 0) {
         return;
     }
     a0->mUnk_30 = 1;
-    if (((s32(*)()) NNS_SndArcSetup)(a0, a2, a3) != 0) {
+    if (NNS_SndArcSetup((NNSSndArc *) a0, (void *) a2, a3) != 0) {
         (*(struct Unkov004_022f1a8c_4 **) &sCurrent) = a0;
     }
 }

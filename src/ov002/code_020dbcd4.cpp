@@ -135,8 +135,8 @@ void UnkStruct_020dbab8::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
             func_ov002_020dc53c();
             func_ov002_020dd0b8(this, (s32) a1);
             *(u16 *) (data_020b6b68 + 0x94) = 0;
-            func_02012ae0((struct Unk02012ae0Y *) data_020b6be8);
-            func_ov002_020d3f64((struct Unkov002_020d3f64Y *) &mUnk_7b0);
+            func_02012ae0((struct Unk02012ae0_8 *) data_020b6be8);
+            func_ov002_020d3f64((struct Unkov002_020d3f64Y_2 *) &mUnk_7b0);
             UnkStruct_02106564 *v6 = a1->mUnk_1f48;
             switch (v6->mUnk_04) {
                 case 2:

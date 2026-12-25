@@ -12,7 +12,6 @@ struct Unk020a1e78;
 class UnkStruct_0211dda0;
 struct Unkov003_021062b0X;
 struct Unkov003_02106bbc_108;
-struct Unkov003_02115d3c;
 
 class UnkStruct_0211d858 : public UnkStruct_020a29a4 {
 public:
@@ -77,13 +76,6 @@ public:
     /* 270 */ struct Unk02009370 *mUnk_270[2];
     /* 278 */ s32 mUnk_278;
     /* 27c */ s32 mUnk_27c;
-};
-
-struct Unkov003_02115d3c {
-    /* 000 */ u8 pad_00[0x1d4];
-    /* 1d4 */ struct Unk01ff8050B *mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x4c];
-    /* 224 */ s32 mUnk_224;
 };
 
 struct Unkov003_02107af8 {

@@ -4,6 +4,7 @@
 #include "main/code_02022580.h"
 #include "main/code_02025fc4.h"
 
+struct Unk020317d4_2;
 struct Unk020291bcB;
 struct Unk020305c4;
 struct Unk020305c4B;
@@ -148,5 +149,5 @@ public:
 
 extern struct Unk020a38f4 data_020a38f4;
 
-void func_020320b8(void *a0);
+void func_020320b8(struct Unk020317d4_2 *a0);
 s32 func_02032314(struct Unk020317d4 *a0, s32 a1, s32 a2, s32 a3);

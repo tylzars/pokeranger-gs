@@ -236,7 +236,7 @@ s32 func_ov030_020d226c(UnkStruct_ov030_020d0a8c *a0, struct Unkov030_020d226cX 
     v33 = a0->mUnk_1b1f0;
     if (v33 != v6) {
         func_ov030_020d1f18((struct Unkov030_020d1f18W *) a0, v33);
-        func_ov030_020d21e8(a0);
+        func_ov030_020d21e8((struct Unkov030_020d21e8Y *) a0);
     }
     a1->mUnk_9c = a0->mUnk_c50[a0->mUnk_1b1f0].mUnk_c3c;
     a1->mUnk_94 = a0->mUnk_1b1f0;
@@ -389,7 +389,7 @@ void func_ov030_020d2ad0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
 }
 
 s32 func_ov030_020d2b4c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    s32 v1 = ((s32(*)(...)) func_0200d52c)(a1 + 0x20);
+    s32 v1 = (s32) func_0200d52c((struct Unk0200d52c *) (a1 + 0x20));
     u16 *s = (u16 *) v1 + (a2 + (a3 << 5));
     u16 *d = (u16 *) v1 + ((a5 << 5) + a4);
     for (s32 i = 0; i < a7; i++) {

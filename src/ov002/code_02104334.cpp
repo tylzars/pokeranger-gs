@@ -9,6 +9,7 @@
 #include "ov002/code_021006d4.h"
 #include "ov002/code_0210132c.h"
 #include "ov002/code_020d3a54.h"
+#include "ov002/code_020ffa8c.h"
 
 static inline s32 func_ov002_02104334_inline(struct Unk020031ac a) {
     return func_02003108(a.mUnk_00, a.mUnk_04);

@@ -45,7 +45,7 @@ s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0
                 v5 = &b24;
                 if (v1->mUnk_1c == 0) {
                     v6 =
-                        (a4 || a6) ? func_0200327c(v5, &v1->mUnk_08, &b16, a5) : func_0200327c(v5, &v1->mUnk_08, 0, a5);
+                        (a4 || a6) ? func_0200327c((struct Unk0200327c *) v5, (struct Unk0200327cB_3 *) &v1->mUnk_08, (struct Unk0200327cC_2 *) &b16, (struct Unk0200327cD_2 *) a5) : func_0200327c((struct Unk0200327c *) v5, (struct Unk0200327cB_3 *) &v1->mUnk_08, 0, (struct Unk0200327cD_2 *) a5);
                     if (v6 != 0) {
                         if (a4) {
                             a4->mUnk_00 = b16.mUnk_00;
@@ -134,7 +134,7 @@ s32 func_ov002_020f83c4(struct Unkov002_020f83c4D **a0, struct Unkov002_020f83c4
         for (struct Unkov002_020f83c4D *v4 = *a0; v4; v4 = v4->mUnk_00) {
             s32 v8 = (v4->mUnk_18 & 2) != 0;
             if (v8 != 0) {
-                s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, &v4->mUnk_08, &pt, (struct Unk0200327cD *) &n)
+                s32 v9 = v4->mUnk_1c == 0 ? func_0200327c((struct Unk0200327c *) &b32, (struct Unk0200327cB_3 *) &v4->mUnk_08, (struct Unk0200327cC_2 *) &pt, (struct Unk0200327cD_2 *) &n)
                                           : func_02003670(&b32, &v4->mUnk_08, &pt, (struct Unk0200327cD *) &n);
                 if (v9 != 0) {
                     hit = 1;

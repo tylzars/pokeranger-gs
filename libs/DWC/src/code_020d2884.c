@@ -3,6 +3,7 @@
 #include "code_02079d64.h"
 #include "code_020d5344.h"
 #include "ov027/code_020d0d58.h"
+#include "code_020d0d4c.h"
 
 struct Unkov027_020eaca4B_2 {
     /* 00 */ u8 pad_00[0x8];
@@ -42,6 +43,6 @@ void func_ov027_020d2884(s32 a0) {
     (*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4)->mUnk_31 = 0;
     (*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4)->mUnk_3c = 0;
     (*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4)->mUnk_33 = a0;
-    ((s32(*)()) func_ov027_020d53b8)((*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4)->mUnk_08);
-    ((s32(*)()) func_ov027_020d0d58)(0, 0, 0);
+    func_ov027_020d53b8((struct Unkov027_020d1f44B *) (*(struct Unkov027_020eaca4B_2 **) &data_ov027_020eaca4)->mUnk_08);
+    func_ov027_020d0d58(0, 0, 0);
 }

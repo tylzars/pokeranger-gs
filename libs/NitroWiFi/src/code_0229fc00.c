@@ -1,5 +1,6 @@
 #include "types.h"
 #include "socket_api_calls.h"
+#include "code_0229fc00.h"
 
 struct Unkov004_022f2bfc {
     /* 00 */ u8 pad_00[0x8];
@@ -22,5 +23,5 @@ struct Unkov004_022f2bfc {
 extern struct Unkov004_022f2bfc *SOCLiSocketList;
 
 void func_ov004_0229fc00(s32 a0) {
-    ((s32(*)()) SOCLi_SocketRegisterList)(&SOCLiSocketList, a0);
+    SOCLi_SocketRegisterList((SOCLSocket **) &SOCLiSocketList, (SOCLSocket *) a0);
 }

@@ -74,7 +74,7 @@ public:
 void func_ov003_020fd240(struct Unkov003_020fd240 *a0);
 void func_ov003_020fd260(struct Unkov003_020fd260 *a0, struct Unkov003_020f8eacT *a1, s32 a2, struct Unk0200b874 *a3,
                          Unk020031ac a4, Unk020031ac a5);
-void func_ov003_020fd2c8(struct Unkov003_020fd260 *a0, s32 a1);
+void func_ov003_020fd2c8(struct Unkov003_020fd260_2 *a0, s32 a1);
 s32 func_ov003_020fd2b4(s32 *a0);
 void func_ov003_020fd36c(struct Unkov003_020fd260_2 *a0);
 void func_ov003_020fd454(struct Unkov003_020fd454 *a0);

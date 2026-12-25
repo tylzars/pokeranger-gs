@@ -1,7 +1,7 @@
 #include "code_022a02d8.h"
 #include "code_0229fcb8.h"
+#include "code_022a0358.h"
 
-s32 func_ov004_022a0358(SOCLSocket *a0, struct Unkov004_0229a0acB *a1);
 
 s32 func_022a02d8(s32 a0, struct Unkov004_0229a0acB *a1) {
     s32 v1;

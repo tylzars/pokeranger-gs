@@ -5,44 +5,10 @@
 
 struct Unk02016c84Y;
 struct Unkov027_020e12dc;
-struct Unkov027_020e3ac0Y;
-struct Unkov027_020e3ac0Z;
 struct Unkov027_020e3becZ;
 struct Unkov027_020e3bf4;
-struct Unkov027_020e41d4Z;
 struct Unkov027_020e537c;
 class UnkStruct_020dae58;
-
-struct Unkov027_020e3ac0Y {
-    /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ struct Unkov027_020e3ac0Z **mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 pad_34[1];
-    /* 38 */ u32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-};
-
-struct Unkov027_020e3ac0Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov027_020e41d4Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unk02016c84Y *mUnk_04;
-    /* 08 */ s32 pad_08[2];
-    /* 10 */ s32 mUnk_10;
-};
 
 struct Unkov027_020e537c {
     /* 0 */ UnkStruct_020dae58 *mUnk_00;

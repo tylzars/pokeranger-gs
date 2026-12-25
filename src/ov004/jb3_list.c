@@ -1,12 +1,12 @@
 #include "ov004/code_0228ca8c.h"
 #include "ov004/jb3_list.h"
 #include "types.h"
+#include "ov004/code_022898a8.h"
 
 void StartSoundSeq(u32 index);
 u32 func_ov004_0228a9cc(void);
 BOOL IsJb3ListIdEnabled(u32 listId);
 void SetJb3ListSelectedId(u32 listId);
-void func_ov004_022898a8(u32 listId);
 void func_ov004_0228b3c8(void);
 ApWorkCopy *GetApWorkCopy(void);
 

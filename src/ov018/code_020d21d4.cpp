@@ -2,6 +2,9 @@
 #include "ov018/code_020d2a0c.h"
 #include "types.h"
 #include "main/code_0200148c.h"
+#include "main/code_0200910c.h"
+#include "main/code_02016094.h"
+#include "main/code_02016d6c.h"
 
 void UnkStruct_ov018_020d00c0::func_ov018_020d21d4() {
     UnkStruct_020aa0f4 *v1 = &data_020aa0f4;

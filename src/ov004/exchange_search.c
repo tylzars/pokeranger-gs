@@ -1,9 +1,9 @@
 #include "ov004/exchange_search.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void func_ov004_0228c3e4(void);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_0227dc24(u32 variant);
 void StartExchangeWithStatusRecord(void);
 

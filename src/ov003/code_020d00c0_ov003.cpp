@@ -120,7 +120,6 @@ struct Unkov003_020d02dcB {
     /* 38 */ s32 (*mUnk_38)(...);
 };
 
-s32 func_ov003_020d0304(...);
 
 void func_ov003_020d02dc(struct Unkov003_020d02dc *a0) {
     func_ov003_020d00c0();
@@ -963,7 +962,6 @@ struct Unkov003_0211df3c_21 {
     /* 1e8 */ s32 mUnk_1e8;
 };
 
-s32 func_ov003_020d05c4(...);
 
 s32 func_ov003_020d0544(struct Unkov003_020d0520 *a0) {
     struct Unkov003_02122498B **v1;

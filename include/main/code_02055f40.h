@@ -6,14 +6,19 @@
 #include "main/code_02022580.h"
 #include "main/code_02052d68.h"
 
+struct Unkov003_0211e4dc_54;
+struct Unk0205651cW;
+struct Unk0205646c_4;
+struct Unk02056300B;
+struct Unk02056300_21;
+struct Unk02056c28_2;
+struct Unk02054fe4;
+struct Unk02054710C;
+struct Unk02055f40;
 struct Unk01ff8050B;
 struct Unk02010a20T;
 struct Unk020031ac;
 struct Unk02053768V;
-struct Unk02055f40V;
-struct Unk02055f40W;
-struct Unk020560d4V;
-struct Unk020560d4W;
 struct Unk02056440;
 struct Unk020564c0Z;
 struct Unk02056878;
@@ -179,9 +184,13 @@ struct Unkov002_020fe7dcV {
     /* 1 */ u8 mUnk_01;
 };
 
-s32 func_02055f40(struct Unk02055f40W *a0, struct Unk02055f40V *a1);
-s32 func_020560d4(struct Unk020560d4W *a0, struct Unk020560d4V *a1);
+s32 func_02055f40(struct Unk02055f40 *a0, struct Unk02054710C *a1);
+s32 func_020560d4(struct Unk02054fe4 *a0, struct Unk02054710C *a1);
+struct Unk02056c28_2 *func_02056300(struct Unk02056300_21 *a0, struct Unk02056300B *a1);
+void func_0205646c(struct Unk0205646c_4 *a0, s32 a1);
 void func_020564c0(struct Unk020564c0Z *a0, struct Unkov002_020fe7dcV *a1);
+void func_0205651c(struct Unk0205651cW *a0, s32 a1);
+void func_020565c4(s32 a0, struct Unkov003_0211e4dc_54 *a1);
 void **func_02056704(void **a0);
 void func_02056734(struct Unk020b7c7c *a0);
 void func_02056738(struct Unk020b7c7c *a0);

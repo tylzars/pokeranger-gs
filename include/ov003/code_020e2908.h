@@ -2,6 +2,12 @@
 
 #include "types.h"
 
+struct Unkov003_020df8bc_4;
+struct Unkov003_020de054_8;
+struct Unkov003_020e2e08;
+struct Unkov003_020de158_7;
+struct Unkov003_020e2d90;
+struct Unkov003_020e2afc;
 struct Unkov003_020dd790;
 struct Unkov003_020e26e8Z;
 struct Unkov003_020e2908Y;
@@ -34,9 +40,14 @@ struct Unkov003_020e2accZ {
 };
 
 s32 func_ov003_020e2908(void *a0, struct Unkov003_020e2908Z *a1);
+s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2);
 s32 func_ov003_020e2acc(struct Unkov003_020e2accY *a0);
-void func_ov003_020e2d90(void *a0, s32 a1);
-void func_ov003_020e2dcc(struct Unkov003_020dd790 *a0, s32 a1);
-void func_ov003_020e2e08(struct Unkov003_020dd790 *a0, s32 a1);
+s32 func_ov003_020e2afc(struct Unkov003_020e2afc *a0, s32 a1, s32 a2, s32 a3);
+void func_ov003_020e2d90(struct Unkov003_020e2d90 *a0, s32 a1);
+void func_ov003_020e2dcc(struct Unkov003_020de158_7 *a0, s32 a1);
+void func_ov003_020e2e08(struct Unkov003_020e2e08 *a0, s32 a1);
 void func_ov003_020e2e48(struct Unkov003_020dd790 *a0, s32 a1);
 void func_ov003_020e2e68(struct Unkov003_020e26e8Z *a0);
+void func_ov003_020e2fa4(struct Unkov003_020de054_8 *a0);
+void func_ov003_020e3164(struct Unkov003_020df8bc_4 *a0);
+s32 func_ov003_020e3298(struct Unkov003_020df8bc_4 *a0);

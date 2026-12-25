@@ -138,17 +138,6 @@ void func_ov026_020d1db8(struct Unkov026_020d1e50Z *a0, s32 a1) {
     a0->mUnk_20 = a0->mUnk_20 + 1;
 }
 
-struct Unkov026_020d1898W {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-};
-
-struct Unkov026_020d1898W *func_02001d9c(...);
-
 struct Unkov026_020d1de0Z {
     /* 00 */ s32 mUnk_00[1];
     /* 04 */ s32 mUnk_04[7];
@@ -205,7 +194,7 @@ void func_ov026_020d1e74(struct Unkov026_020d1e50Z *a0, struct Unkov026_020d1e50
             func_ov026_020d1db8(a0, v2);
         }
         while (v3 < func_ov026_020d1f64(a0, v2)) {
-            func_ov026_020d1de0(a0, v2);
+            func_ov026_020d1de0((struct Unkov026_020d1de0Z *) a0, v2);
         }
         v1++;
     } while (v1 < func_ov026_020d1f34(a1));

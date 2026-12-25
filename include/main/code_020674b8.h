@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct Unk02067818B_2;
+struct Unk02067818_2;
 struct Unk01ff8050B;
 struct Unk02067730;
 struct Unk02067818;
@@ -63,14 +65,15 @@ void func_02067768(s32 (****a0)(...));
 void func_020677a8(struct Unk01ff8050B ***a0);
 void func_020677c0(struct Unk01ff8050B ***a0);
 void func_02067800(struct Unk01ff8050B ***a0);
-struct Unk02067818B *func_02067818(struct Unk02067818 *a0, u8 *a1);
+struct Unk02067818B_2 *func_02067818(struct Unk02067818_2 *a0, s32 a1);
 struct Unk020678a4 *func_020678a4(struct Unk02067818 *a0, s32 a1);
 s32 func_02067948(struct Unk02067818 *a0, s32 a1);
-s32 func_0206797c(s32 a0, s32 (*a1)(...), s32 a2);
-s32 func_02067bb8(s32 (*a0)(...), s32 a1);
+s32 func_0206797c(s32 a0, s32 (*a1)(), s32 a2);
+s32 func_02067bb8(s32 (*a0)(), s32 a1);
 void func_02067d70(void);
 void func_02067780(struct Unk02067780C ***a0, s32 a1);
 void func_020677d8(struct Unk020677d8 *a0, s32 a1);
 s32 func_020674e8(s32 *a0);
 s32 func_02067520(s32 *a0);
 s32 func_0206756c(s32 *a0);
+void func_02067c98(s32 a0, s32 a1);

@@ -61,8 +61,8 @@ void func_ov030_020d1864(struct Unkov030_020d1864 *a0) {
 
     func_ov030_020d08a8((struct Unkov030_020d08a8Z *) (*(struct Unkov030_020d5e20 *) &data_ov030_020d5e20).mUnk_00,
                         0x1000104);
-    ((s32(*)(...)) func_02008e30)(((struct Unk020aa714_3 *) &data_020aa714), 0, 0, 0xe, 0x1000117);
-    ((s32(*)(...)) func_02008e30)(((struct Unk020aa714_3 *) &data_020aa714), 0, 0, 0xf, 0x1000116);
+    func_02008e30((struct Unk02008e30_2 *) ((struct Unk020aa714_3 *) &data_020aa714), 0, 0, 0xe, 0x1000117);
+    func_02008e30((struct Unk02008e30_2 *) ((struct Unk020aa714_3 *) &data_020aa714), 0, 0, 0xf, 0x1000116);
     func_02006544((UnkStruct_020064ac *) &a0->mUnk_1acc0, 2, 4, 3);
     v1 = &a0->mUnk_1acc0;
     ((UnkVirtuals *) v1)->func_v2(1);
@@ -81,7 +81,7 @@ void func_ov030_020d1864(struct Unkov030_020d1864 *a0) {
 
 static inline void func_ov030_020d1ad0_inline2(UnkStruct_0200ab40 *a0, s32 *a1, s32 *a2, s32 a3) {
     s32 b = func_0200ac1c((struct Unk0200ac1c *) a0, 0, 0, *a1, 0);
-    s32 c = func_0200aca8((struct Unk0200ac1c *) a0, 0, 0, *a2, a3);
+    s32 c = func_0200aca8((struct Unk0200aca8Z *) a0, 0, 0, *a2, a3);
     *a1 += b;
     func_0200abe0(a0);
     func_0200abec((s32) a0);
@@ -119,7 +119,7 @@ void func_ov030_020d1ad0(UnkStruct_ov030_020d0a8c *a0) {
     func_ov030_020d1ad0_inline2(&a0->mUnk_1a900[0], &v1, &v2, 0x40);
     func_ov030_020d1ad0_inline2(&a0->mUnk_1a900[1], &v1, &v2, 0x20);
     func_0200ac1c((struct Unk0200ac1c *) &a0->mUnk_1a900[2], 0, 0, v1, 0);
-    func_0200aca8((struct Unk0200ac1c *) &a0->mUnk_1a900[2], 0, 0, 0x1e0, 0x20);
+    func_0200aca8((struct Unk0200aca8Z *) &a0->mUnk_1a900[2], 0, 0, 0x1e0, 0x20);
     func_0200abe0(&a0->mUnk_1a900[2]);
     func_0200abec((s32) &a0->mUnk_1a900[2]);
     a0->mUnk_1adb0[0].mUnk_04.mUnk_00 = (struct Unk0200ad34 *) &a0->mUnk_1a900[0];

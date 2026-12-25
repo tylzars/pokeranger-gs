@@ -6,6 +6,7 @@
 #include "sound_archive_stream.h"
 #include "main/code_02000b98.h"
 
+struct Unk020064c4_2;
 struct Unk02005e20X;
 struct Unk02005e20Y;
 struct Unk02005fc4Z;
@@ -150,9 +151,8 @@ void func_02006434(struct Unk02005fc4Z *a0);
 s32 func_02006448(s8 *a0, u8 *a1, s32 a2);
 UnkStruct_020064ac *func_020064ac(UnkStruct_020064ac *a0);
 void **func_020064c4(void **a0);
-void func_0200650c(struct Unk0200650cZ *a0);
+void func_0200650c(struct Unk020064c4_2 *a0);
 void func_02006544(UnkStruct_020064ac *a0, s32 a1, s32 a2, s32 a3);
 void func_02006540(void);
-void func_02006544(UnkStruct_020064ac *a0, s32 a1, s32 a2, s32 a3);
 void func_02006818(UnkStruct_020064ac *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                    s32 a10, s32 a11);

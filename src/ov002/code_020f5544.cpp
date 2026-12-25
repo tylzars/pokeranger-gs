@@ -11,6 +11,7 @@
 #include "ov002/code_02101bac.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020d8404_ov002.h"
+#include "main/code_0201071c.h"
 
 struct Unkov002_0211fb68B_10 {
     /* 00 */ struct Unkov002_02118414 *mUnk_00[8];
@@ -1038,14 +1039,13 @@ struct Unkov002_020f56b0B {
 };
 
 extern s32 data_ov002_02123c90[];
-s32 func_02010938(...);
 
 s32 func_ov002_020f56b0(struct Unkov002_020f56b0B **a0, s32 a1) {
     struct Unkov002_021260e0_10 *v1;
     s32 v2;
 
     ((UnkVirtuals *) a0)->func_v6(a1);
-    func_02010938(a0);
+    func_02010938((struct Unk02010938_2 *) a0);
     ((UnkVirtuals *) a0)->func_v5(0x20 << a1, 0);
     v1 = (*(struct Unkov002_021260e0_10 **) &data_ov002_021260e0);
     v2 = func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) v1,
@@ -1081,7 +1081,7 @@ UnkStruct_020f57c8::UnkStruct_020f57c8() : mUnk_924(0) {}
 s32 func_ov002_020f5808(struct Unkov002_020f5808Z *a0) {
     s32 v1;
 
-    v1 = func_ov002_020edc20(a0);
+    v1 = func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0);
     if (v1 == 0) {
         return v1;
     }
@@ -1197,7 +1197,6 @@ struct Unkov002_020f5834_108 {
     /* 00 */ struct Unkov002_020f5834D mUnk_00;
 };
 
-struct Unk0202208c_5 *func_0202208c(...);
 
 struct P020f5834 {
     s32 x, y;
@@ -1254,7 +1253,7 @@ void func_ov002_020f5834(struct Unkov002_020f5834 *a0, struct Unkov002_020f5834B
                     a0->mUnk_928 = 1;
                     a0->mUnk_f4 = a0->mUnk_864 << 0xc;
                     ((UnkVirtuals *) a0)->func_v35(-1);
-                    func_0202208c(pD, 0x1c2);
+                    pD->func_0202208c(0x1c2);
                 }
             }
         }
@@ -1404,7 +1403,7 @@ s32 func_ov002_020f5bc4(struct Unkov002_020edc20_2 *a0, s32 a1, s32 a2) {
     struct Unkov002_020efc54B_2 **v3;
     struct Unkov002_020efc54B_2 **v4;
 
-    v1 = ((s32(*)(...)) func_ov002_020ee290)(a0, a1, a2);
+    v1 = func_ov002_020ee290((struct Unkov002_020edc20_4 *) a0, a1, a2);
     if (v1 != 0) {
         v2 = a0->mUnk_858;
         switch (v2) {
@@ -1435,7 +1434,7 @@ UnkStruct_020f5c98::UnkStruct_020f5c98() : mUnk_924(0), mUnk_928(0) {}
 s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0) {
     s32 v1;
 
-    v1 = func_ov002_020edc20(a0);
+    v1 = func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0);
     if (v1 == 0) {
         return v1;
     }

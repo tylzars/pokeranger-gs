@@ -113,7 +113,7 @@ void PrintEditText(void) {
         b4.mUnk_00 = data_ov004_022afa28[v2];
         func_ov004_0229701c(gEdit->mBgTextCanvas, b4.mUnk_00, b4.mUnk_02, b4.mUnk_04, b4.mUnk_06, 2, 0x480, &b0);
     }
-    func_ov004_02297188(gEdit->mBgTextCanvas);
+    func_ov004_02297188((struct Unkov004_02296dfc_4 *) gEdit->mBgTextCanvas);
 }
 
 static inline void PlaceEditTextCursor_inline(OamEntry *a0, s32 a1, s32 a2) {

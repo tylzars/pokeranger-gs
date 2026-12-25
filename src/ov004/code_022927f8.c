@@ -3,9 +3,11 @@
 #include "ov004/code_022927f8.h"
 #include "types.h"
 
+struct Unkov004_02297f74_2;
+struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+void func_ov004_0229895c(u32 a0, TaskEntry *a1);
+
 extern MessageBox *gMessageBox;
-TaskEntry *func_ov004_022988b4(u32 listIndex, TaskCallback function, void *arg, u32 priority);
-void func_ov004_0229895c(u32 listIndex, TaskEntry *entry);
 void AdvanceMessageBoxCloseWait(TaskEntry *taskEntry, void *arg);
 
 void AdvanceMessageBoxTimed(TaskEntry *task, void *arg) {
@@ -13,6 +15,6 @@ void AdvanceMessageBoxTimed(TaskEntry *task, void *arg) {
     gMessageBox->mTimedFrames++;
     if (gMessageBox->mTimedFrames >= MESSAGE_BOX_TIMED_FRAMES) {
         func_ov004_0229895c(0, task);
-        gMessageBox->mTask = func_ov004_022988b4(1, AdvanceMessageBoxCloseWait, NULL, 0x78);
+        gMessageBox->mTask = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceMessageBoxCloseWait, NULL, (u32) 0x78);
     }
 }

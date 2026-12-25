@@ -1,8 +1,15 @@
 #include "types.h"
+#include "code_02083a80.h"
+#include "os_thread.h"
+#include "cache_flush_and_invalidate.h"
 #include "code_02079d64.h"
 #include "card_rom_backup_access.h"
 #include "code_02084300.h"
 #include "processor_interrupt_flags_and_halt.h"
+
+void DC_WaitWriteBufferEmpty(void);
+void OS_WakeupThread(OSThreadQueue *queue);
+void OS_WakeupThreadDirect(OSThread *thread);
 
 extern BuildInfoLayout BuildInfo;
 

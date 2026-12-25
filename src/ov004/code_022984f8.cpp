@@ -10,13 +10,14 @@
 #include "code_02074328.h"
 #include "vram_bank_assign_reset_and_disable.h"
 #include "registers.h"
+#include "ov004/code_022985e8.h"
 
 void func_ov004_022984f8(void) {
     func_02074328();
     func_0207433c();
     func_020743fc();
     func_02074410();
-    _Z19func_ov004_022985e8v();
+    func_ov004_022985e8();
     GX_SetBankForBG(gSavedBankSettings.mUnk_00);
     func_02073708(gSavedBankSettings.mUnk_04);
     func_02073858(gSavedBankSettings.mUnk_08);

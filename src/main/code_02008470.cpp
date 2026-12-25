@@ -122,7 +122,7 @@ s32 func_02008600(s32 a0) {
     v3 = func_02008c90((struct Unk02008c84 *) a0, *(u8 *) ((u8 *) (*(s32 *) ((u8 *) a0 + 0x74))) & 0xf);
     *(s32 *) ((u8 *) a0 + 0x74) += 1;
     *(s32 *) ((u8 *) a0 + 0x74) = (*(s32 *) ((u8 *) a0 + 0x74)) + 1;
-    ((s32(*)(...)) OS_SPrintf)((s32) a0 + 0x80, (s32) data_020a2120, v3);
+    OS_SPrintf((char *) ((s32) a0 + 0x80), (const char *) data_020a2120, v3);
     *(s32 *) ((u8 *) a0 + 0x78) = *(s32 *) ((u8 *) a0 + 0x74);
     ks = (s32) a0;
     ks += 0x80;
@@ -379,8 +379,6 @@ struct Unk02007c64 {
     /* dc */ s32 mUnk_dc;
 };
 
-s32 func_02008c24(...);
-s32 func_02008bc4(...);
 
 void func_02008a74(struct Unk02007c64 *a0) {
     s32 v1;
@@ -402,7 +400,7 @@ void func_02008a74(struct Unk02007c64 *a0) {
             }
             a0->mUnk_9c = 4;
             a0->mUnk_dc = 0;
-        } else if (func_02008bc4(a0) != 0) {
+        } else if (((s32(*)(...)) func_02008bc4)(a0) != 0) {
             a0->mUnk_9c = 4;
             a0->mUnk_dc = 0;
         }
@@ -420,7 +418,7 @@ void func_02008a74(struct Unk02007c64 *a0) {
         a0->mUnk_dc = 0;
         return;
     }
-    if (func_02008bc4(a0) == 0) {
+    if (((s32(*)(...)) func_02008bc4)(a0) == 0) {
         return;
     }
     a0->mUnk_9c = 8;
@@ -565,14 +563,14 @@ Unk020aa714::~Unk020aa714() {}
 
 typedef s32 (*FN)(...);
 
-void func_02008dd8(s32 a0, s32 a1, s32 a2) {
+void func_02008dd8(struct Unk020aa714 *a0, s32 a1, s32 a2) {
     s32 v1;
     FN **v2;
 
     v1 = func_02001154();
     func_0200113c(0);
     v2 = (int (***)(...))((*(UnkStruct_02002190 **) &data_020aa2d4));
-    ((UnkVirtuals *) v2)->func_v0(a0 + a1 * 0x1c, a2, 0, 0);
+    ((UnkVirtuals *) v2)->func_v0((s32) a0 + a1 * 0x1c, a2, 0, 0);
     func_0200113c(v1);
 }
 

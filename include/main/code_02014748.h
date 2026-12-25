@@ -4,6 +4,8 @@
 #include "main/code_02012314.h"
 #include "ov002/code_020d6408_types.h"
 
+struct Unk02014adcY;
+struct Unk02013fc4_2;
 struct Unk01ff8050B;
 struct Unk02015258Z;
 struct Unk02015308;
@@ -64,7 +66,7 @@ struct Unk020291bcB {
     /* 4 */ s32 mUnk_04;
 };
 
-void func_02014748(struct UnkStruct_0201461c *a0);
+void func_02014748(struct Unk02013fc4_2 *a0);
 struct Unk0201489cB {
     /* 0 */ u8 pad_00[0x8];
     /* 8 */ u8 mUnk_08[6];
@@ -73,7 +75,7 @@ struct Unk0201489cB {
 
 void func_02014890(struct UnkStruct_0201461c *a0);
 void func_0201489c(struct UnkStruct_0201461c *a0, s32 a1, s32 a2);
-void func_02014adc(struct UnkStruct_0201461c *a0, s32 a1, s32 a2);
+void func_02014adc(struct Unk02014adcY *a0, s32 a1, s32 a2);
 void func_02014fac(struct UnkStruct_0201461c *a0);
 void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02015308(struct Unk02015308 *a0, s32 a1, s32 a2, s32 a3);

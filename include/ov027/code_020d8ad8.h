@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct Unkov027_020d8c7c;
 struct Unkov027_020da558;
 
 struct Unkov027_020da558 {
@@ -17,3 +18,4 @@ struct Unkov027_020da558 {
 };
 
 s32 func_ov027_020d8c10(void);
+void func_ov027_020d8c7c(struct Unkov027_020d8c7c *a0);

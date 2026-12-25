@@ -1,6 +1,7 @@
 #include "code_020daf90.h"
 
-void func_02005f88(u32 commandFlgs);
+void func_02005f88(u32 a0);
+
 int func_02061e80(TPData *result);
 
 int TP_WaitCalibratedResult(TPData *result) {

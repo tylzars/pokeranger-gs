@@ -14,6 +14,7 @@
 #include "code_02077ebc.h"
 #include "code_02084924.h"
 #include "code_02068e10.h"
+#include "ov004/code_0229bd28.h"
 
 struct Unkov004_022f1b50 data_ov004_022f1b50;
 
@@ -121,7 +122,7 @@ s32 func_ov004_02298d24(struct Unkov004_02298de8 *a0, char *a1, s32 a2) {
     s32 v1;
     s32 v2;
 
-    if (func_ov004_0229bd98(a1, a2, &a0->mUnk_44[2], 0x12) < 0) {
+    if (func_ov004_0229bd98((s8 *) a1, a2, (char *) &a0->mUnk_44[2], 0x12) < 0) {
         return 1;
     }
     for (v1 = 0x13; v1 >= 2; v1--) {
@@ -132,7 +133,7 @@ s32 func_ov004_02298d24(struct Unkov004_02298de8 *a0, char *a1, s32 a2) {
             if (v2 == data_ov004_022aff1c[v1]) {
                 break;
             }
-            if (func_ov004_0229bd98(a1, a2, &a0->mUnk_44[2], 0x12) < 0) {
+            if (func_ov004_0229bd98((s8 *) a1, a2, (char *) &a0->mUnk_44[2], 0x12) < 0) {
                 return 1;
             }
         }

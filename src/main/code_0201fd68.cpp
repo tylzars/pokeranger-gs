@@ -6,6 +6,8 @@
 #include "fixed_arctangent.h"
 #include "fixed_vector_math.h"
 #include "types.h"
+#include "main/code_0200191c.h"
+#include "main/code_0205b768.h"
 
 static inline void func_0201fd68_inline(Unk020812e8B *a0, u16 a1, u16 a2) {
     a0->mUnk_00[a0->mUnk_04].mUnk_00 = a1;

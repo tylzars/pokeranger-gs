@@ -11,6 +11,8 @@ extern u8 sArenaState[];
 
 void *OS_GetInitArenaLo(OSArenaId a0);
 
+s32 func_020783a8(s32 a0);
+
 #ifdef __cplusplus
 }
 #endif

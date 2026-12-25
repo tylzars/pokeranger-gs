@@ -5,6 +5,7 @@
 #include "main/code_0200191c.h"
 #include "main/code_0200da64.h"
 
+struct Unk02027504Y;
 struct Unk02022d24Z;
 struct Unk02029a60;
 struct Unk0202a34c;
@@ -92,6 +93,8 @@ struct Unk02027a38C {
 };
 
 extern struct Unk020a3090 data_020a3090[];
+void func_02027504(struct Unk02027504Y *a0, s32 a1);
+void func_02027848(s32 a0, s32 a1, s32 a2);
 void func_02027a38(struct Unk02027a38 *a0, struct Unk02027a38B *a1, struct Unk02027a38C *a2);
 
 void func_02027cac(struct Unk02022d24Z *a0, s32 a1);

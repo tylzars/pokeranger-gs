@@ -48,9 +48,9 @@ void func_ov004_0227de98(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_ov004_0227df88(void);
 void func_ov004_0227dfc8(void);
 #ifndef __cplusplus
-void _Z19func_ov004_0227ddc4v(void);
-void _Z19func_ov004_0227dddciiii(s32 a0, s32 a1, s32 a2, s32 a3);
-void _Z19func_ov004_0227de98iiii(s32 a0, s32 a1, s32 a2, s32 a3);
-void _Z19func_ov004_0227df88v(void);
-void _Z19func_ov004_0227dfc8v(void);
+void func_ov004_0227ddc4(void);
+void func_ov004_0227dddc(s32 a0, s32 a1, s32 a2, s32 a3);
+void func_ov004_0227de98(s32 a0, s32 a1, s32 a2, s32 a3);
+void func_ov004_0227df88(void);
+void func_ov004_0227dfc8(void);
 #endif

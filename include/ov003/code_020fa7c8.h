@@ -4,6 +4,7 @@
 #include "main/code_0200ab40.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+struct Unkov003_020fb218_2;
 class UnkStruct_020fb070;
 class UnkStruct_ov003_0211aa30;
 struct Unkov003_020d2284;
@@ -66,17 +67,6 @@ public:
     virtual void func_v4(struct Unkov003_020f953cY *a1);
 };
 
-struct Unkov003_020fa7c8A {
-    Unkov003_020fa7c8A() {
-        func_0200ab40(this);
-    }
-    ~Unkov003_020fa7c8A() {
-        func_0200ab6c((s32) this);
-    }
-
-    /* 00 */ u8 mUnk_00[0x78];
-};
-
 class UnkStruct_020fb070 : public UnkStruct_0211c1f8 {
 public:
     UnkStruct_020fb070();
@@ -124,5 +114,5 @@ public:
     /* 0 */ u8 pad_00[0x10];
 };
 
-s32 func_ov003_020fb218(UnkStruct_020fb070 *a0, struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3,
-                        struct Unkov003_020fb218B *a4);
+s32 func_ov003_020fb218(struct Unkov003_020fb218_2 *a0, struct Unkov003_020d2284 *a1, s32 a2,
+                        struct Unkov003_0211df3c *a3, struct Unkov003_020fb218B *a4);

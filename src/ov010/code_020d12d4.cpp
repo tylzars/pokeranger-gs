@@ -1,4 +1,7 @@
 #include "ov010/code_020d12d4.h"
+#include "main/code_0200910c.h"
+#include "main/code_02016094.h"
+#include "main/code_02016d6c.h"
 
 s32 UnkStruct_ov010_020d00c0::func_ov010_020d12d4() {
     if (mUnk_245c == 0) {

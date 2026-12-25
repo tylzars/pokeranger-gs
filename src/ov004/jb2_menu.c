@@ -1,10 +1,10 @@
 #include "ov004/jb2_menu.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void func_ov004_02282a74(void);
 int func_ov004_0227d4c8(void);
 void StartSoundSeq(u32 index);
-void func_ov004_02281b5c(void (*callback)(void));
 void RequestJb2MenuPaletteRowCopy(void);
 void StartMainFadeOut(void);
 

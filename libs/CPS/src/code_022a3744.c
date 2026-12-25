@@ -2,11 +2,10 @@
 #include "code_020776b4.h"
 #include "code_022a1f1c.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_022a7bd8.h"
 
 extern OSThreadInfo OSi_ThreadInfo;
-void func_ov004_022a7cb0(u32 a0, CPSSoc *a1);
 void *func_0208e290(void *dst, const void *src, u32 count);
-u8 *func_ov004_022a7bd8(s32 *a0, CPSSoc *a1);
 void func_0207781c(void);
 
 u8 *func_ov004_022a3744(u32 *a0, CPSSoc *a1) {
@@ -51,7 +50,7 @@ const u8 *func_ov004_022a3814(s32 *a0) {
             return (func_ov004_022a3744(a0, v1));
         }
         if (v1->mUseHttps != 0) {
-            return func_ov004_022a7bd8(a0, v1);
+            return (u8 *) func_ov004_022a7bd8((s32 *) a0, (struct Unkov004_022a7bd8Y *) v1);
         }
         return ((func_ov004_022a3798(a0, v1)));
     }
@@ -92,7 +91,7 @@ void CPS_SocConsume(u32 a0) {
         return;
     }
     if (v1->mUseHttps != 0) {
-        func_ov004_022a7cb0(a0, v1);
+        func_ov004_022a7cb0(a0, (struct Unkov004_022a6e84 *) v1);
         return;
     }
     func_ov004_022a3878(a0, v1);

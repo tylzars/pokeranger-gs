@@ -26,6 +26,9 @@
 #include "ov027/code_020da180.h"
 #include "code_020da500.h"
 #include "unk_virtuals.h"
+#include "ov027/code_020db65c.h"
+#include "code_020d1654.h"
+#include "code_0208e2dc.h"
 
 struct Unkov027_020d7df8 *func_ov027_020d7df8(struct Unkov027_020d7df8 *a0) {
     void *v1;
@@ -58,7 +61,6 @@ struct Unkov027_020eacbc_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov027_020db608(...);
 
 s32 data_ov027_020eaa1c[6] = {0x9c0, 0x9c1, 0x9c2, 0x9c3, 0x9c4, 0x9c5};
 struct Unkov027_020d8940Y data_ov027_020eaa34[11] = {{1, {0x51, 0}}, {0x52, {0xa1, 0}}, {0xa2, {0xdf, 0}}, {0xe1, {0x11, 1}}, {0x121, {0x5e, 1}}, {0x15f, {0x9e, 1}}, {0x1a9, {0xdd, 1}}, {0, {0, 0}}, {0, {0, 0}}, {0, {0, 0}}, {0, {0, 0}}};
@@ -75,10 +77,10 @@ s32 func_ov027_020d7e38(struct Unkov027_020d7e38 *a0) {
     switch (v1) {
         case 0:
             a0->mUnk_0c = 1;
-            ((s32(*)(...)) func_ov027_020d1600)();
+            func_ov027_020d1600();
             break;
         case 1:
-            if (((s32(*)(...)) func_ov027_020d08a4)(a0->mUnk_08, func_ov027_020d7f98, a0->mUnk_04) == 0) {
+            if (func_ov027_020d08a4((u8 *) a0->mUnk_08, (void (*)(s32)) func_ov027_020d7f98, a0->mUnk_04) == 0) {
                 a0->mUnk_0c = 0x19;
             } else {
                 a0->mUnk_0c = 3;
@@ -94,7 +96,7 @@ s32 func_ov027_020d7e38(struct Unkov027_020d7e38 *a0) {
                     v3 = gp->mUnk_00;
                     a0->mUnk_0c = 4;
                     if ((u32) (v3 - 2) <= 1) {
-                        func_ov027_020db608(a0->mUnk_00, 0xd7, 0);
+                        ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(0xd7, 0);
                         a0->mUnk_0c = 0x19;
                     } else if (v3 == 5 || (a0->mUnk_0e = a0->mUnk_0e - 1) == 0) {
                         a0->mUnk_0c = 0x19;
@@ -105,20 +107,20 @@ s32 func_ov027_020d7e38(struct Unkov027_020d7e38 *a0) {
         case 4:
             v3 = gp->mUnk_00;
             if ((u32) (v3 - 2) <= 1) {
-                func_ov027_020db608(a0->mUnk_00, 0xd7, 0);
+                ((UnkStruct_020dae58 *) a0->mUnk_00)->func_ov027_020db608(0xd7, 0);
                 a0->mUnk_0c = 0x19;
             } else if (v3 == 5 || (a0->mUnk_0e = a0->mUnk_0e - 1) == 0) {
                 a0->mUnk_0c = 0x19;
             }
             break;
         case 0x19:
-            ((s32(*)(...)) func_ov027_020d07e8)();
+            func_ov027_020d07e8();
             a0->mUnk_0c = 0x18;
             break;
         case 0x18:
             v4 = gp->mUnk_00;
             if (v4 == 4 || v4 == 5 || v4 == 6) {
-                ((s32(*)(...)) func_ov027_020d1654)();
+                func_ov027_020d1654();
                 a0->mUnk_0c = 0x1a;
             }
             break;
@@ -442,7 +444,6 @@ struct Unkov027_020d8110B {
 };
 
 s32 func_ov027_020de0ac(...);
-s32 func_ov027_020d8860(...);
 s32 func_ov027_020de128(...);
 s32 func_ov027_020de13c(...);
 
@@ -452,8 +453,6 @@ struct Unkov027_020d876cZ {
 
 typedef s32 (*FN)(...);
 extern struct Unkov027_020d876cZ data_ov027_020e9fd8;
-s32 func_02067d74(...);
-s32 func_02067e9c(...);
 
 s32 func_ov027_020d876c(s32 a0, s32 a1) {
     s32 v7;
@@ -462,11 +461,11 @@ s32 func_ov027_020d876c(s32 a0, s32 a1) {
     ((s32(*)(...)) MI_CpuFill8)(a0 + 4, 0, 0x3a8);
     UnkStruct_02002078 sp14;
     ((UnkVirtuals *) data_020aa2d4)->func_v0(&sp14, a1, 0, 1);
-    ((s32(*)(...)) memcpy)(a0 + 4, sp14.mUnk_0c, 0x3a8);
+    memcpy((void *) (a0 + 4), (const void *) sp14.mUnk_0c, 0x3a8);
     struct Unkov027_020d876cZ sp4 = data_ov027_020e9fd8;
-    func_02067d74(sp2c, &sp4, 0x10);
+    ((UnkStruct_02067d74 *) sp2c)->func_02067d74((const u8 *) &sp4, 0x10);
     v7 = a0 + 4;
-    func_02067e9c(sp2c, v7, 0x3a8, v7);
+    ((UnkStruct_02067d74 *) sp2c)->func_02067e9c((u8 *) v7, 0x3a8, (u8 *) v7);
     return a0 + 4;
 }
 
@@ -496,13 +495,13 @@ void func_ov027_020d8860(s32 a0, s32 a1, s32 a2) {
     s32 v7;
     struct Unkov027_020d8860Z sp0;
 
-    v1 = ((s32(*)(...)) func_020010ec)(0x200, 4);
-    ((s32(*)(...)) MATHi_CRC16InitTableRev)(v1, 0xa001);
-    v2 = ((s32(*)(...)) MATH_CalcCRC16)(v1, a1, 0x50);
+    v1 = (s32) func_020010ec(0x200, 4);
+    MATHi_CRC16InitTableRev((u16 *) v1, 0xa001);
+    v2 = (s32) MATH_CalcCRC16((const u16 *) v1, (const void *) a1, 0x50);
     if (v1 != 0) {
-        ((s32(*)(...)) func_02001124)(v1);
+        func_02001124((void *) v1);
     }
-    ((s32(*)(...)) OS_GetMacAddress)(&sp0);
+    OS_GetMacAddress(&sp0);
     v3 = 0xd679;
     v4 = 0;
     sp0.mUnk_06 = sp0.mUnk_02;
@@ -513,13 +512,13 @@ void func_ov027_020d8860(s32 a0, s32 a1, s32 a2) {
         *(u16 *) ((u8 *) (&sp0) + v6) = v3 ^ *(u16 *) ((u8 *) (&sp0) + v6);
         v3 = *(u16 *) ((u8 *) (&sp0) + v6);
     } while (v4 < 4);
-    v7 = ((s32(*)(...)) func_020010ec)(0x104, 4);
-    ((s32(*)(...)) func_02067e0c)(v7, &sp0, 8);
-    ((s32(*)(...)) func_02068078)(v7, a1 + 0x50, 0x358, a2);
+    v7 = (s32) func_020010ec(0x104, 4);
+    func_02067e0c((struct Unk02067e0cZ *) v7, (u8 *) &sp0, 8);
+    func_02068078((void *) v7, (u8 *) (a1 + 0x50), 0x358, (u8 *) a2);
     if (v7 == 0) {
         return;
     }
-    ((s32(*)(...)) func_02001124)(v7);
+    func_02001124((void *) v7);
 }
 
 // non-matching: regs, order: 47 words differ (first +0x28)

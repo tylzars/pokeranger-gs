@@ -4,6 +4,7 @@
 #include "code_0207d490.h"
 #include "code_0207d6e4.h"
 #include "code_0207d4d8.h"
+#include "code_020882b0.h"
 
 struct Unk020882b0 {
     /* 00 */ u8 pad_00[0x10];
@@ -43,18 +44,18 @@ void func_020882b0(struct Unk020882b0 *a0) {
 
     v1 = a0->mUnk_14;
     v2 = a0->mUnk_10;
-    v3 = ((struct Unk0207cc78 * (*) ()) FS_FindArchive)(v1->mUnk_10, v1->mUnk_14);
+    v3 = (struct Unk0207cc78 *) FS_FindArchive((const u8 *) v1->mUnk_10, v1->mUnk_14);
     v4 = sp4;
     if (!v3) {
         v3 = v1->mUnk_18;
     }
-    ((s32(*)()) FS_InitFile)(v4);
+    FS_InitFile(v4);
     v5 = v2->mUnk_00;
-    if (((s32(*)()) func_0207d490)(sp4, v3, v5, v5 + v2->mUnk_04, -1) != 0) {
-        if (v2->mUnk_04 == ((s32(*)()) func_0207d6e4)(sp4, v2->mUnk_08, v2->mUnk_04)) {
+    if (func_0207d490((FSFile *) sp4, (FSArchive *) v3, v5, v5 + v2->mUnk_04, -1) != 0) {
+        if (v2->mUnk_04 == func_0207d6e4((FSFile *) sp4, (void *) v2->mUnk_08, v2->mUnk_04)) {
             v2->mUnk_0c = 2;
         }
-        ((s32(*)()) FS_CloseFile)(sp4);
+        FS_CloseFile((FSFile *) sp4);
     }
     if (v2->mUnk_0c == 2) {
         return;

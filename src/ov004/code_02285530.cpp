@@ -83,7 +83,7 @@ void func_ov004_022856e8(void) {
     if (func_ov004_0227d4c8() == -2) {
         return;
     }
-    gValueRecordsShowNext.mUnk_04 = func_ov004_022988b4(1, (TaskCallback) UpdateValueRecordsDuringRequest, 0, 0x78);
+    gValueRecordsShowNext.mUnk_04 = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) (TaskCallback) UpdateValueRecordsDuringRequest, 0, (u32) 0x78);
     func_ov004_02281b5c(func_ov004_02285730);
 }
 

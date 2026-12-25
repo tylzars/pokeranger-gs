@@ -7,6 +7,7 @@
 #include "code_02087454.h"
 #include "code_02079d64.h"
 #include "code_02085794.h"
+#include "ov004/code_02292d70.h"
 
 extern ChildWaitSessionView *gChildWaitSessionView;
 u16 GetWhConnectedMask(void);
@@ -24,7 +25,6 @@ BOOL AreMultiBootChildrenBootable(void);
 u16 func_ov004_022937cc(u32 maskIndex);
 u16 func_ov004_022937b8(void);
 void func_ov004_02293344(void);
-void func_ov004_02292d70(u32 ggid, u32 tgid);
 void StartWhResetOrFail(void);
 BOOL func_ov004_02294298(void);
 void func_020793c0(void);

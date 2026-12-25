@@ -29,4 +29,5 @@ UnkStruct_ov027_020d801c *func_ov027_020d8068(UnkStruct_ov027_020d801c *a0);
 void func_ov027_020d8090(UnkStruct_ov027_020d801c *a0);
 void func_ov027_020d86c0(void);
 void func_ov027_020d86d4(void);
+void func_ov027_020d8860(s32 a0, s32 a1, s32 a2);
 s32 func_ov027_020d8a84(s32 a0);

@@ -5,6 +5,7 @@
 #include "main/code_0200da64.h"
 #include "main/code_02022000.h"
 
+struct Unk0200d114;
 struct Unk01ff8050B;
 struct Unk0200ac1c;
 struct Unk0200ce64;
@@ -173,41 +174,6 @@ struct Unk02002330_3 {
     /* 74 */ u8 pad_74[0x4];
 };
 
-struct Unk02002190C {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x58];
-};
-
-struct Unk02002190_2 {
-    /* 0000 */ u8 pad_00[0x3fc];
-    /* 03fc */ u16 mUnk_3fc;
-    /* 03fe */ u16 mUnk_3fe;
-    /* 0400 */ struct Unk02002190C mUnk_400;
-    /* 0460 */ u8 pad_460[0x5fa0];
-    /* 6400 */ struct Unk02002190C mUnk_6400;
-};
-
-struct Unk020aa2d4_2 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x50];
-    /* 060 */ struct Unk02002330_3 mUnk_60[4];
-    /* 240 */ u8 pad_240[0x2c];
-    /* 26c */ struct Unk02002190_2 mUnk_26c;
-};
-
-struct Unk0200d5ec {
-    /* 0000 */ void *mUnk_00;
-    /* 0004 */ struct Unk020aa2d4_2 mUnk_04;
-    /* 66d0 */ u8 pad_66d0[0x3124];
-    /* 97f4 */ s32 mUnk_97f4;
-    /* 97f8 */ u8 pad_97f8[0x4];
-    /* 97fc */ s32 mUnk_97fc;
-};
-
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
 extern char data_020a26d8[];
@@ -232,6 +198,7 @@ void func_0200d018(struct Unk0200ce64 *a0);
 void func_0200d078(void);
 void func_0200d080(struct Unk0200d080 *a0);
 void func_0200d0a8(struct Unk0200d0a8 *a0);
+void func_0200d114(struct Unk0200d114 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2);
 void func_0200d140(struct Unk0200d140 *a0, struct Unk0200d140B *a1, struct Unk0200d140C *a2);
 s32 func_0200d16c(struct Unk0200d140 *a0, struct Unk0200d140B *a1, s32 a2);
 void func_0200d1d4(struct Unk0200d080 *a0, u16 a1);

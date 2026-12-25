@@ -1,4 +1,7 @@
 #include "ov002/code_02101bac.h"
+#include "main/code_02003060.h"
+#include "main/code_0203f8f4.h"
+#include "main/code_0204058c.h"
 
 static inline s32 func_ov002_02101bac_inline3(s32 a, s32 b, s32 c) {
     if (a < b) {
@@ -32,11 +35,11 @@ s32 UnkStruct_0210132c::func_ov002_02101bac(UnkStruct_020d3fe4 *a) {
     s32 e = 0;
     s32 f = a->mUnk_21bc;
     s32 g = 0xffff;
-    UnkStruct_02040d1c *h = (UnkStruct_02040d1c *) func_0203fdd8(&a->mUnk_1f74, 8);
+    UnkStruct_02040d1c *h = (UnkStruct_02040d1c *) func_0203fdd8((struct Unk0203f8f4Z *) &a->mUnk_1f74, 8);
     if (h != NULL) {
         e = h->func_02040d1c(h->func_02040df8(mUnk_08->func_v11()));
     }
-    UnkStruct_02040834 *i = (UnkStruct_02040834 *) func_0203fdd8(&a->mUnk_1f74, 9);
+    UnkStruct_02040834 *i = (UnkStruct_02040834 *) func_0203fdd8((struct Unk0203f8f4Z *) &a->mUnk_1f74, 9);
     if (i != NULL) {
         i->func_02040834(i->func_02040910(mUnk_08->func_v11()));
     }

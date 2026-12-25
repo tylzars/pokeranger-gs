@@ -1,7 +1,7 @@
 #include "ov004/connect_done.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_02281bbc(s32 *first, s32 *second);
 void StartMainFadeOut(void);
 u32 func_ov004_02281bf4(void);

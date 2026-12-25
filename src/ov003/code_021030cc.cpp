@@ -19,6 +19,7 @@
 #include "ov003/code_02102428.h"
 #include "unk_virtuals.h"
 #include "main/code_02003060.h"
+#include "ov003/code_02116654.h"
 
 s32 func_ov003_021030cc(struct Unkov003_02102e28 *a0) {
     s32 v1;
@@ -589,7 +590,7 @@ struct Unkov003_02123148_12 {
 s32 func_ov003_0210333c(s32 *a0) {
     struct Unkov003_0210a16c_10 *v1;
 
-    v1 = ((struct Unkov003_0210a16c_10 * (*) (...)) func_ov003_0210227c)(*a0);
+    v1 = (struct Unkov003_0210a16c_10 *) func_ov003_0210227c(*a0);
     if (v1) {
         if ((*(struct Unkov003_02123148_12 *) &data_ov003_02123148).mUnk_00->mUnk_2250 != 0) {
             return -v1->mUnk_1dc.z >> 0xc;
@@ -618,7 +619,7 @@ s32 func_ov003_02103380(struct Unkov003_02103380 *a0) {
 
 void UnkStruct_02109db8::func_v5(s32 a1, s32 a2) {
     mUnk_228 = a1;
-    func_020108b8((struct Unk020108b8 *) this, a1, a2);
+    func_020108b8((struct Unk020108b8_8 *) this, a1, a2);
 }
 
 s32 func_ov003_021033c4(s32 *a0) {
@@ -761,7 +762,6 @@ struct Unkov003_0210360cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov003_02116774(...);
 
 // non-matching: size, frame: 8 bytes larger (0x90 vs 0x88); 8 words differ (first +0x4)
 s32 func_ov003_0210360c(struct Unkov003_0210360c *a0) {
@@ -1169,9 +1169,9 @@ s32 func_ov003_02103c38(struct Unkov003_02103c38 *a0) {
     sp0.mUnk_00 = a0->mUnk_04 << 0xc;
     sp0.mUnk_04 = v2;
     v3 = a0->mUnk_0c;
-    v4 = ((struct Unkov003_0210a16c_10 * (*) (...)) func_ov003_0210227c)(v1);
+    v4 = (struct Unkov003_0210a16c_10 *) func_ov003_0210227c(v1);
     if (v4) {
-        ((s32(*)(...)) func_ov003_021008d8)(v4->mUnk_1d8, &sp0, v3, &sp14);
+        func_ov003_021008d8((struct Unkov003_02100394 *) v4->mUnk_1d8, (struct Unkov003_021008d8 *) &sp0, v3, (struct Unk0207178c *) &sp14);
         func_ov003_021031a8_setPos(v4, sp14);
     }
     return 0;

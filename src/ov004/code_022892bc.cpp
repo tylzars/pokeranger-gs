@@ -19,9 +19,9 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
 #include "registers.h"
+#include "ov004/code_02298698.h"
+#include "ov004/code_0228a9cc.h"
 
-s32 _Z19func_ov004_02281b5cPFvvE(...);
-s32 _Z19func_ov004_02289594v(...);
 
 struct Unkov004_022892bc {
     /* 00 */ u8 mUnk_00[23];
@@ -97,7 +97,7 @@ void func_ov004_02289560(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    _Z19func_ov004_02281b5cPFvvE(_Z19func_ov004_02289594v);
+    func_ov004_02281b5c(func_ov004_02289594);
 }
 
 void func_ov004_02289594(void) {
@@ -164,12 +164,6 @@ struct Unkov004_02297a70_4 {
     /* 59 */ u8 mUnk_59;
 };
 
-struct Unkov004_02297a30_2 *_Z19func_ov004_022898a8j(...);
-s32 _Z19func_ov004_02289d28v(...);
-struct Unkov004_02297a30_2 *_Z19func_ov004_022988b4iiii(...);
-s32 _Z19func_ov004_0228ad70P9TaskEntryPv(...);
-s32 _Z19func_ov004_0228aca8P9TaskEntryPv(...);
-struct Unkov004_02297a30_2 *_Z19func_ov004_0228b050i(...);
 
 struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
     struct Unkov004_02297a30_2 *v1;
@@ -197,12 +191,12 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         return v3;
     }
     if (((s32(*)(...)) AreKeysPressed)(1) != 0) {
-        return _Z19func_ov004_022898a8j((*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_00);
+        return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_022898a8)((*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_00);
     }
     if (((s32(*)(...)) AreKeysPressed)(2) != 0) {
         StartSoundSeq(7);
         (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08->mUnk_40 = 0xd;
-        return ((struct Unkov004_02297a30_2 * (*) (...)) _Z19func_ov004_02281b5cPFvvE)(_Z19func_ov004_02289d28v);
+        return ((struct Unkov004_02297a30_2 * (*) (...)) func_ov004_02281b5c)(func_ov004_02289d28);
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x200)) {
         if ((*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_04 == 0x91) {
@@ -216,7 +210,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
             return v5;
         }
         StartSoundSeq(0x13);
-        v6 = _Z19func_ov004_022988b4iiii(0, _Z19func_ov004_0228ad70P9TaskEntryPv, 0, 0x78);
+        v6 = (struct Unkov004_02297a30_2 *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0228ad70, 0, (u32) 0x78);
         (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08->mUnk_38 = v6;
         return v6;
     }
@@ -237,7 +231,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
             return v9;
         }
         StartSoundSeq(0x13);
-        v10 = _Z19func_ov004_022988b4iiii(0, _Z19func_ov004_0228aca8P9TaskEntryPv, 0, 0x78);
+        v10 = (struct Unkov004_02297a30_2 *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0228aca8, 0, (u32) 0x78);
         (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08->mUnk_38 = v10;
         return v10;
     }
@@ -247,7 +241,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         return v11;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x40)) {
-        return _Z19func_ov004_0228b050i(1);
+        return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_0228b050)(1);
     }
     if (((struct Unkov004_02297a70_4 * (*) (...)) AreKeysReleased)(0x40)) {
         v12 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
@@ -255,7 +249,7 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         return v12;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x80)) {
-        return _Z19func_ov004_0228b050i(3);
+        return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_0228b050)(3);
     }
     if (((struct Unkov004_02297a70_4 * (*) (...)) AreKeysReleased)(0x80)) {
         v13 = (*(struct Unkov004_022f1a2c_2 *) &data_ov004_022f1a2c).mUnk_08;
@@ -263,11 +257,11 @@ struct Unkov004_02297a30_2 *func_ov004_022895a4(void) {
         return v13;
     }
     if (((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x20)) {
-        return _Z19func_ov004_0228b050i(0);
+        return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_0228b050)(0);
     }
     v14 = ((struct Unkov004_02297a30_2 * (*) (...)) AreKeysPressedOrRepeated)(0x10);
     if (!v14) {
         return v14;
     }
-    return _Z19func_ov004_0228b050i(2);
+    return ((struct Unkov004_02297a30_2 *(*)(...)) func_ov004_0228b050)(2);
 }

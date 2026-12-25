@@ -5,6 +5,10 @@
 #include "main/code_02022580.h"
 #include "linked_texture_vram_alloc.h"
 
+struct Unk0202a34c_2;
+struct Unk02029ff4Y;
+struct Unk02029e9cX;
+struct Unk02029c04W;
 struct Unk01ff8050B;
 void func_ov003_02101ffc(u8 *a0);
 void func_ov003_02102000(s32 a0);
@@ -82,7 +86,9 @@ struct Unkov003_02102004 {
 
 class UnkStruct_0211d438 : public UnkStruct_02012764 {
 public:
-    UnkStruct_0211d438() : mUnk_14(0xa), mUnk_18(0), mUnk_1c(0x200000), mUnk_20(0), mUnk_24(0x80000), mUnk_30(-0x80000), mUnk_34(0), mUnk_40(0) {}
+    UnkStruct_0211d438()
+        : mUnk_14(0xa), mUnk_18(0), mUnk_1c(0x200000), mUnk_20(0), mUnk_24(0x80000), mUnk_30(-0x80000), mUnk_34(0),
+          mUnk_40(0) {}
     void func_ov003_0210ee24();
     void func_ov003_0210ee84();
     virtual ~UnkStruct_0211d438();
@@ -121,12 +127,12 @@ void DC_FlushAll(void);
 #endif
 
 s32 func_02029ac4(void *a0, s32 a1);
-void func_02029c04(struct Unk0202a34c *a0, s32 a1);
+s32 func_02029c04(struct Unk02029c04W *a0, s32 a1);
 s32 func_02029d1c(void *a0, s32 a1);
 s32 func_02029d8c(struct Unk0202a34c *a0, s32 a1);
-void func_02029e9c(struct Unk0202a34c *a0, s32 a1);
+s32 func_02029e9c(struct Unk02029e9cX *a0, s32 a1);
 s32 func_02029f84(void *a0, s32 a1);
-s32 func_02029ff4(struct Unk0202a34c *a0, s32 a1);
+s32 func_02029ff4(struct Unk02029ff4Y *a0, s32 a1);
 s32 func_0202a09c(struct Unk0202a34c *a0, s32 a1);
 void func_0202a130(struct Unk0202a34c *a0, s32 a1);
 void func_0202a160(struct Unk0202a34c *a0, s32 a1);
@@ -137,4 +143,4 @@ void func_0202a23c(struct Unk0202a34c *a0, s32 a1);
 void func_0202a290(struct Unk0202a34c *a0, s32 a1);
 void func_0202a2e0(struct Unk0202a34c *a0, s32 a1);
 struct Unk01ff8050B **func_0202a30c(struct Unk0202a30cZ *a0);
-s32 func_0202a34c(struct Unk0202a34c *a0, s32 a1, s32 a2);
+s32 func_0202a34c(struct Unk0202a34c_2 *a0, s32 a1, s32 a2);

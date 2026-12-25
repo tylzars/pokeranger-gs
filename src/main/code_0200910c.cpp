@@ -808,7 +808,7 @@ void func_0200925c(struct Unk020bd31c *a0, s32 a1, struct Unk0200bb78 **a2) {
     struct Unk0200925cFile *f = (struct Unk0200925cFile *) a0;
 
     if (f->mUnk_24 != 0) {
-        ((s32(*)(...)) func_02002150)(&a0->mUnk_0c);
+        func_02002150((struct Unk02002150Z *) &a0->mUnk_0c);
     }
     UnkStruct_02002190 *v0 = data_020aa2d4;
     if (((struct Unk020aa2d4_14 *) v0)->mUnk_08 == 0) {

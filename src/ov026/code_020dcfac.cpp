@@ -18,6 +18,7 @@
 #include "main/code_020620e8.h"
 #include "ov026/code_020d0d84_ov026.h"
 #include "registers.h"
+#include "main/code_0200fbcc.h"
 
 // non-matching: regs, sched: 18 words differ (first +0x10c)
 void UnkStruct_020dcc04::func_v22() {

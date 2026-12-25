@@ -145,21 +145,21 @@ s32 func_02009aa0(s32 *a0) {
     s32 v2;
     s32 v3;
 
-    ((s32(*)(...)) func_02074110)();
-    ((s32(*)(...)) func_02074124)();
-    ((s32(*)(...)) func_02074138)();
-    ((s32(*)(...)) func_0207415c)();
-    ((s32(*)(...)) func_02074180)();
-    ((s32(*)(...)) func_02074194)();
-    ((s32(*)(...)) func_020741a8)();
-    ((s32(*)(...)) func_020741d0)();
-    ((s32(*)(...)) func_020741e4)();
-    ((s32(*)(...)) func_020741f8)();
-    ((s32(*)(...)) func_02074220)();
-    ((s32(*)(...)) func_020741bc)();
-    ((s32(*)(...)) GX_SetBankForLCDC)(0x1ff);
+    func_02074110();
+    func_02074124();
+    func_02074138();
+    func_0207415c();
+    func_02074180();
+    func_02074194();
+    func_020741a8();
+    func_020741d0();
+    func_020741e4();
+    func_020741f8();
+    func_02074220();
+    func_020741bc();
+    GX_SetBankForLCDC(0x1ff);
     ((s32(*)(...)) MIi_CpuClearFast)(0, 0x6800000, 0xa4000);
-    ((s32(*)(...)) func_020743e8)();
+    func_020743e8();
     ((s32(*)(...)) MIi_CpuClearFast)(0xc0, 0x7000000, 0x400);
     ((s32(*)(...)) MIi_CpuClearFast)(0, 0x5000000, 0x400);
     v1 = 0;
@@ -265,11 +265,11 @@ void func_02009db0(s32 *a0) {
 }
 
 void func_02009dd0(s32 *a0, s32 a1) {
-    func_0200c54c(&data_020ab014, a1);
+    func_0200c54c((struct Unk0200c54cZ *) &data_020ab014, a1);
 }
 
 void func_02009de4(s32 *a0, s32 a1) {
-    func_0200c8b0(&data_020ab234, a1);
+    func_0200c8b0((struct Unk0200c8b0Z *) &data_020ab234, a1);
 }
 
 UnkStruct_02009df8::~UnkStruct_02009df8() {}

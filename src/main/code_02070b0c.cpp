@@ -24,7 +24,7 @@ void func_02070ca4(void *a0) {
         OS_SleepThread(&v1->mUnk_4c0);
         while (TRUE) {
             OS_LockMutex(&v1->mUnk_4c8);
-            v2 = func_0206ff10(&v1->mUnk_4e0);
+            v2 = (struct Unk0206ff10Y *) func_0206ff10((struct Unk02068134_3 *) &v1->mUnk_4e0);
             if (!v2) {
                 OS_UnlockMutex(&v1->mUnk_4c8);
                 break;

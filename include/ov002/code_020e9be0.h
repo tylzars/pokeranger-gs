@@ -5,6 +5,11 @@
 #include "main/code_02012314.h"
 #include "ov002/code_020ea39c.h"
 
+struct Unkov002_020ea78c;
+struct Unkov002_020ea270;
+struct Unkov002_020ea29c;
+struct Unkov002_020e98a4_2;
+struct Unkov002_020e9fd8;
 struct Unk01ff8050B;
 struct Unk020031ac;
 struct Unk02010668;
@@ -82,7 +87,11 @@ struct Unkov002_020ea354 {
     /* 9d4 */ struct Unk01ff8050B **mUnk_9d4;
 };
 
+void func_ov002_020e9fd8(struct Unkov002_020e9fd8 *a0, struct Unkov002_020e98a4_2 *a1);
 void func_ov002_020ea140(struct Unkov002_020ea140 *a0);
+void func_ov002_020ea29c(struct Unkov002_020ea270 *a0, UnkStruct_020ffee4 *a1, struct Unkov002_020ea29c *a2);
 void func_ov002_020ea354(struct Unkov002_020ea354 *a0);
-void func_ov002_020ea670(struct Unkov002_020ea354 *a0);
+void func_ov002_020ea54c(s32 a0, s32 a1);
+void func_ov002_020ea670(struct Unkov002_020ea270 *a0);
 s32 func_ov002_020ea714(struct Unkov002_020ea354 *a0, struct Unkov002_020ea670 *a1);
+s32 func_ov002_020ea78c(struct Unkov002_020ea78c *a0, struct Unk020031ac *a1);

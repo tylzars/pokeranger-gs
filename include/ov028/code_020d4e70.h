@@ -5,7 +5,10 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02009e6c.h"
 
-struct Unk0201071c;
+struct Unkov028_020d5954;
+struct Unkov028_020d57d8Z;
+struct Unk02012ae0;
+struct Unk0201071c_4;
 struct Unk0201071cF;
 struct Unk020291bcB;
 struct Unkov028_020d3228;
@@ -15,7 +18,6 @@ struct Unkov028_020d548cY;
 struct Unkov028_020d5664;
 struct Unkov028_020d5684B;
 struct Unkov028_020d56c4B;
-struct Unkov028_020d576cZ;
 struct Unkov028_020d57a4Z;
 struct Unkov028_020d59a0Z;
 struct Unkov028_020d59fcZ;
@@ -91,10 +93,13 @@ void func_ov028_020d4f94(struct Unkov028_020d3228 *a0, s32 a1, s32 a2);
 void func_ov028_020d5168(struct Unkov028_020d5168Y *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov028_020d5238(struct Unkov028_020d5238 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov028_020d548c(struct Unkov028_020d548cY *a0, s32 a1);
-void func_ov028_020d54d8(struct Unk0201071c *a0);
+void func_ov028_020d54d8(struct Unk0201071c_4 *a0);
 void func_ov028_020d5664(struct Unkov028_020d5664 *a0, s32 a1, s32 a2, s32 a3, struct Unk0201071cF *a4, s32 a5);
-void func_ov028_020d576c(struct Unkov028_020d576cZ *a0, s32 a1);
+void func_ov028_020d576c(struct Unk02012ae0 *a0, s32 a1);
 void func_ov028_020d57a4(struct Unkov028_020d57a4Z *a0);
+s32 func_ov028_020d57d8(struct Unkov028_020d57d8Z *a0, s32 a1);
+struct Unkov028_020d59a0Z *func_ov028_020d5854(s32 a0, s32 a1);
+s32 *func_ov028_020d5954(struct Unkov028_020d5954 *a0, s32 a1);
 void func_ov028_020d59a0(struct Unkov028_020d59fcZ *a0, struct Unkov028_020d59a0Z *a1);
 void func_ov028_020d59fc(struct Unkov028_020d59fcZ *a0);
 void func_ov028_020d5a64(u8 *a0);

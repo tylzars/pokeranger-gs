@@ -22,7 +22,7 @@ void func_02041f4c(s32 a0) {
 }
 
 void *func_02041f5c(s32 a0, s32 a1) {
-    return func_02022754((struct Unk0202272c *) (a0 + 4), a1);
+    return func_02022754((struct Unk020bcf34_2 *) (a0 + 4), a1);
 }
 
 UnkStruct_020b7c78::~UnkStruct_020b7c78() {}
@@ -72,7 +72,7 @@ void func_02042040(u8 *a0) {
 }
 
 void *func_02042074(void *a0, s32 a1) {
-    return func_02022754((struct Unk0202272c *) a0, a1);
+    return func_02022754((struct Unk020bcf34_2 *) a0, a1);
 }
 
 struct Unk02042074 *func_02042080(struct Unk0202272c *a0, s32 a1, s32 a2) {

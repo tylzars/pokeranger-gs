@@ -7,6 +7,9 @@
 #include "code_0207178c.h"
 #include "matrix_4x3_basic_2.h"
 
+struct Unk02038614W;
+struct Unk02038614X;
+struct Unk02038614Y;
 struct Unk020305c4;
 struct Unk020305c4B;
 struct Unk02030ad0;
@@ -140,8 +143,10 @@ void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
 s32 func_02037f34(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);
 void func_0203812c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020392e4X *a2);
 void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020382f0C *a2);
+void func_02038614(struct Unk02038614Y *a0, struct Unk02038614X *a1, struct Unk02038614W *a2);
 
-// turns `a` by `b` degrees and adds the point of a1: the pair comes in by value (its copy is the dead 8 bytes on the stack)
+// turns `a` by `b` degrees and adds the point of a1: the pair comes in by value (its copy is the dead 8 bytes on the
+// stack)
 static inline void func_02037c78_inline(Unk020031ac *a0, struct Unk020382f0B *a1, Unk020031ac a, s32 b) {
     struct Vec3 d;
     struct Vec3 c;

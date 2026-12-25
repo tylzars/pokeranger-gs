@@ -3,6 +3,9 @@
 #include "types.h"
 #include "main/code_02012314.h"
 
+struct Unk020108b8_11;
+struct Unk020c15a8_12;
+struct Unkov025_020d1404Z_2;
 struct Unk01ff8050B;
 class UnkStruct_0211d980;
 class UnkStruct_020eb9ec;
@@ -73,7 +76,7 @@ s32 func_ov025_020d1374(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d1390(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d13ac(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d13cc(struct Unkov025_020d0b0c *a0);
-UnkStruct_0211d980 *func_ov025_020d1520(UnkStruct_020eb9ec *a0, s32 a1, s32 a2);
+struct Unk020108b8_11 *func_ov025_020d1520(struct Unk020c15a8_12 *a0, s32 a1, s32 a2);
 void func_ov025_020d17a8(UnkStruct_ov025_020d15fc *a0);
 
 struct Unkov025_020d0e30;
@@ -85,3 +88,4 @@ s32 func_ov025_020d0e70(s32 *a0);
 s32 func_ov025_020d0eb8(s32 *a0);
 s32 func_ov025_020d0f00(struct Unkov025_020d0f00 *a0);
 s32 func_ov025_020d0f34(s32 *a0);
+void func_ov025_020d1404(struct Unkov025_020d1404Z_2 *a0);

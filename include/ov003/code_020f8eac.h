@@ -5,6 +5,11 @@
 #include "ov002/code_020da1d0.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+struct Unkov003_020f92a4;
+struct Unkov003_020f9254;
+struct Unkov003_020f91e0_2;
+struct Unkov003_020f91ac;
+struct Unkov003_020f8eacT_2;
 struct Unk0200b874;
 class UnkStruct_020f9344;
 class UnkStruct_ov003_0211aa30;
@@ -72,12 +77,14 @@ extern char data_ov003_0211c2d0[];
 extern char data_ov003_0211c2d4[];
 
 void func_ov003_020f91dc(void);
-void func_ov003_020f91e0(struct Unkov003_020f91e0 *a0);
+void func_ov003_020f91e0(struct Unkov003_020f91e0_2 *a0);
 struct Unkov003_020f9210 *func_ov003_020f9210(struct Unkov003_020f9210 *a0);
-void func_ov003_020f8eac(struct Unkov003_020f8eacT *a0);
-void func_ov003_020f91ac(struct Unkov003_020f9224 *a0, s32 a1);
+void func_ov003_020f8eac(struct Unkov003_020f8eacT_2 *a0);
+void func_ov003_020f91ac(struct Unkov003_020f91ac *a0, s32 a1);
 void func_ov003_020f9224(struct Unkov003_020f9224 *a0, s32 a1, s32 a2);
+void func_ov003_020f9254(struct Unkov003_020f9254 *a0);
 s32 func_ov003_020f928c(struct Unkov003_020f8eacT *a0);
 struct Unk0200b874 *func_ov003_020f9294(struct Unkov003_020f8eacT *a0, s32 a1);
+void func_ov003_020f92a4(struct Unkov003_020f92a4 *a0, s32 a1, s32 a2);
 s32 func_ov003_020f9330(struct Unkov003_020f8eacT *a0);
 void func_ov003_020f99f0(UnkStruct_020f9344 *a0, UnkStruct_ov003_0211aa30 *a1);

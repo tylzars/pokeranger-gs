@@ -278,7 +278,7 @@ struct Unk02067818B_2 *func_02067818(struct Unk02067818_2 *a0, s32 a1) {
             do {
                 v4 = &v3[v2 + (v1 >> 1)];
                 v5 = v1 >> 1;
-                v6 = ((s32(*)(...)) func_020909b8)(v4->mUnk_04, a1);
+                v6 = func_020909b8((const char *) v4->mUnk_04, (const char *) a1);
                 if (v6 > 0) {
                     v1 = v5;
                 } else {
@@ -291,7 +291,7 @@ struct Unk02067818B_2 *func_02067818(struct Unk02067818_2 *a0, s32 a1) {
             } while (v1 > 1);
         }
         v7 = &a0->mUnk_00[v2];
-        if (((s32(*)(...)) func_020909b8)(v7->mUnk_04, a1) == 0) {
+        if (func_020909b8((const char *) v7->mUnk_04, (const char *) a1) == 0) {
             return v7;
         }
     }
@@ -343,7 +343,7 @@ s32 func_02067948(struct Unk02067818 *a0, s32 a1) {
     if (!v1) {
         return 0;
     }
-    return *(s32 *) (v1->mUnk_04 + func_02067818(v1->mUnk_00, data_020a97fc)->mUnk_00);
+    return *(s32 *) (v1->mUnk_04 + func_02067818((struct Unk02067818_2 *) v1->mUnk_00, (s32) data_020a97fc)->mUnk_00);
 }
 
 struct Unk020c21d0 {
@@ -354,7 +354,6 @@ struct Unk020c21d0 {
 };
 
 extern struct Unk020c21d0 data_020c21d0;
-s32 func_02067c98(...);
 
 s32 func_0206797c(s32 a0, s32 (*a1)(), s32 a2) {
     s32 v1;

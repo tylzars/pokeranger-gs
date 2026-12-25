@@ -1,8 +1,8 @@
 #include "code_02069f6c.h"
 #include "code_02069ec0.h"
 #include "code_02069f44.h"
+#include "code_02069ef8.h"
 
-void func_02069ef8(struct Unk02069f6cB *a0);
 
 void func_02069f6c(NNSG2dCellDataBank *a0) {
     s32 v1;

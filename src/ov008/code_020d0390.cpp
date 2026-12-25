@@ -5,6 +5,12 @@
 #include "main/code_0205f000.h"
 #include "types.h"
 #include "code_02076ecc.h"
+#include "main/code_0200910c.h"
+#include "main/code_02016094.h"
+#include "main/code_020179ac.h"
+#include "main/code_02022580.h"
+#include "main/code_0205b768.h"
+#include "main/code_0205c43c.h"
 
 void UnkStruct_ov008_020d00c0::func_v10() {
     UnkStruct_020aa770 *v1;

@@ -14,7 +14,7 @@ void OS_InitLock(void) {
     }
     v1 = TRUE;
     lockp->mLockFlag = 0;
-    func_02076c30(0x7e, lockp, 0);
+    ((void(*)()) func_02076c30)(0x7e, lockp, 0);
     while (lockp->mExtension != 0) {
         WaitByLoop(0x400);
     }
@@ -24,5 +24,5 @@ void OS_InitLock(void) {
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
     func_02076cb4(0x7e, lockp, 0);
-    func_02076c30(0x7f, lockp, 0);
+    ((void(*)()) func_02076c30)(0x7f, lockp, 0);
 }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "main/code_0200da64.h"
 
 struct Unkov026_020dd6a4O {
     virtual ~Unkov026_020dd6a4O();
@@ -12,7 +13,6 @@ struct Unkov026_020dd6a4X {
     /* 2478 */ Unkov026_020dd6a4O *mUnk_2478[4];
 };
 
-s32 _Z13func_0200e588P12Unk0200e724Z(...);
 
 void func_ov026_020dd6a4(struct Unkov026_020dd6a4X *a0) {
     s32 i;
@@ -21,7 +21,7 @@ void func_ov026_020dd6a4(struct Unkov026_020dd6a4X *a0) {
         delete a0->mUnk_2428;
         a0->mUnk_2428 = 0;
     }
-    _Z13func_0200e588P12Unk0200e724Z(a0->mUnk_2440);
+    func_0200e588((struct Unk0200e724Z *) a0->mUnk_2440);
     for (i = 0; i < 4; i++) {
         if (a0->mUnk_2478[i]) {
             delete a0->mUnk_2478[i];

@@ -67,7 +67,7 @@ struct Unkov027_020e9e80 data_ov027_020e9e80[21] = {
     {func_ov027_020d56cc, func_ov027_020d56f4, 0},
     {func_ov027_020d56fc, func_ov027_020d5738, 0}};
 
-void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, s32 a3) {
+void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3) {
     s32 (*v1)();
     struct Unkov027_020d0e0cX *v2;
     struct Unkov027_020d0e0cX *v3;

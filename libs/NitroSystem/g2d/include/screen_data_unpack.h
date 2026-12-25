@@ -31,8 +31,6 @@ struct Unk0200bb78Y;
 extern "C" {
 #endif
 
-u32 func_0206a008(NNSG2dBinaryFileHeader *a0, struct Unk0200bb78Y **a1);
-u32 func_0206a054(NNSG2dBinaryFileHeader *a0, struct Unk0206a054 **a1);
 u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, NNSG2dBinaryBlockHeader **ppScrData);
 NNSG2dBinaryBlockHeader *FindPartByTag(NNSG2dBinaryFileHeader *file, u32 tag);
 

@@ -2,9 +2,9 @@
 #include "code_0206cdac.h"
 #include "code_0207a7c0.h"
 #include "sound_main_init_and_channel_locks.h"
+#include "code_0206ca24.h"
 
 void func_0206c91c(void);
-struct Unk0206c9bc *func_0206ca24(void);
 void func_02080714(PMSleepCallbackInfo *info);
 void func_0206d9e4(void);
 extern struct Unk0206c82c data_020c2240;

@@ -38,6 +38,9 @@
 #include "ov004/code_0227fe90.h"
 #include "ov004/code_02290a00.h"
 #include "ov004/code_022969a4.h"
+#include "code_0226f19c.h"
+#include "ov004/code_02290e18.h"
+#include "ov004/code_02297854.h"
 
 struct Unkov004_022f2d06_2 {
     /* 00 */ u16 mUnk_00;
@@ -151,7 +154,7 @@ void func_ov004_022814c4(void) {
     data_ov004_022f19a4.mUnk_04->mUnk_10c = -1;
     data_ov004_022f19a4.mUnk_04->mUnk_10e = -1;
     OS_GetMacAddress(data_ov004_022f19a4.mUnk_04->mUnk_110);
-    if (((s32(*)(...)) func_ov004_02278e8c)(func_ov004_02281684, func_ov004_02281694) == 0) {
+    if (func_ov004_02278e8c((s32 (*)(...)) func_ov004_02281684, (s32 (*)(...)) func_ov004_02281694) == 0) {
         return;
     }
     func_020793c0();
@@ -180,13 +183,6 @@ void func_ov004_02281694(void *a0) {
     FreeExpHeapBlock(a0);
 }
 
-struct Unkov004_022f1acc_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unkov004_02297854 *mUnk_04;
-};
-
 struct Unkov004_022f19ac_2 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -201,14 +197,6 @@ struct Unkov004_022f19ac_2 {
 };
 
 extern u8 data_ov004_022b1d54[];
-s32 func_ov004_02281748(...);
-s32 func_ov004_0226fc88(...);
-s32 func_ov004_0226fc78(...);
-s32 func_ov004_022817c4(...);
-s32 func_ov004_0228188c(...);
-s32 func_ov004_02290e18(...);
-struct Unkov004_022f1acc_2 *func_ov004_02297da0(...);
-s32 func_ov004_02281b04(...);
 
 s32 func_ov004_022816a0(void *a0, s32 a1, s32 a2) {
     s32 v1;
@@ -218,7 +206,7 @@ s32 func_ov004_022816a0(void *a0, s32 a1, s32 a2) {
         return -1;
     }
     v1 = func_ov004_0226fc88();
-    func_ov004_0226fc78(data_ov004_022b1d54);
+    func_ov004_0226fc78((s32) data_ov004_022b1d54);
     data_ov004_022f19ac.mUnk_01 = 0;
     func_ov004_022817c4();
     func_ov004_0228188c();
@@ -267,8 +255,6 @@ struct Unkov004_022f1998 {
     /* 08 */ s8 mUnk_08;
 };
 
-s32 func_ov004_02297e1c(...);
-
 struct Unkov004_022f1998 *func_ov004_022817c4(void) {
     s32 v1;
     s32 v2;
@@ -303,17 +289,15 @@ struct Unkov004_022f1998 *func_ov004_022817c4(void) {
     return ((struct Unkov004_022f1998 * (*) (...)) FreeExpHeapBlockAndClearPointer)(&sp0);
 }
 
-s32 func_ov004_022969a4(...);
-
 // non-matching: regs, sched: 14 words differ (first +0xe4)
 s32 func_ov004_0228188c(void) {
-    ((s32(*)(...)) GX_VBlankIntr)(0);
-    ((s32(*)(...)) GX_SetBankForBG)(1);
-    ((s32(*)(...)) func_02073708)(2);
-    ((s32(*)(...)) GX_SetGraphicsMode)(1, 0, 0);
+    GX_VBlankIntr(0);
+    GX_SetBankForBG(1);
+    func_02073708(2);
+    GX_SetGraphicsMode(1, 0, 0);
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
-    ((s32(*)(...)) GXx_SetMasterBrightness_)(0x400006c, 0);
+    GXx_SetMasterBrightness_((vu16 *) 0x400006c, 0);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10 | 0x200000;
     *(vu16 *) 0x4000008 = *(vu16 *) 0x4000008 & ~0x40;
     *(vu16 *) 0x400000a = *(vu16 *) 0x400000a & ~0x40;
@@ -323,13 +307,13 @@ s32 func_ov004_0228188c(void) {
     *(volatile s32 *) 0x4000014 = 0;
     *(volatile s32 *) 0x4000018 = 0;
     *(volatile s32 *) 0x400001c = 0;
-    ((s32(*)(...)) G2x_SetBlendBrightness_)(0x4000050, 0x3f, 0x10);
-    ((s32(*)(...)) GX_SetBankForSubBG)(0x80);
-    ((s32(*)(...)) func_02073f6c)(0x100);
+    G2x_SetBlendBrightness_((vu16 *) 0x4000050, 0x3f, 0x10);
+    GX_SetBankForSubBG(0x80);
+    func_02073f6c(0x100);
     ((s32(*)(...)) GXS_SetGraphicsMode)(0);
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1f00;
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
-    ((s32(*)(...)) GXx_SetMasterBrightness_)(0x400106c, 0);
+    GXx_SetMasterBrightness_((vu16 *) 0x400106c, 0);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
     *(vu16 *) 0x4001008 = *(vu16 *) 0x4001008 & ~0x40;
     *(vu16 *) 0x400100a = *(vu16 *) 0x400100a & ~0x40;
@@ -339,7 +323,7 @@ s32 func_ov004_0228188c(void) {
     *(volatile s32 *) 0x4001014 = 0;
     *(volatile s32 *) 0x4001018 = 0;
     *(volatile s32 *) 0x400101c = 0;
-    ((s32(*)(...)) G2x_SetBlendBrightness_)(0x4001050, 0x3f, 0x10);
+    G2x_SetBlendBrightness_((vu16 *) 0x4001050, 0x3f, 0x10);
     *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & 0x43) | 0xc00;
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x108 | 0xc00;
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0xe10;
@@ -352,18 +336,13 @@ s32 func_ov004_0228188c(void) {
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x7000000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     func_ov004_022969a4();
-    ((s32(*)(...)) func_ov004_02297fc4)();
-    ((s32(*)(...)) InitObjCharRanges)();
-    ((s32(*)(...)) InitOamRanges)();
-    ((s32(*)(...)) GX_DispOn)();
+    func_ov004_02297fc4();
+    InitObjCharRanges();
+    InitOamRanges();
+    GX_DispOn();
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x10000;
-    return ((s32(*)(...)) GX_VBlankIntr)(1);
+    return GX_VBlankIntr(1);
 }
-
-s32 func_ov004_02297e90(...);
-s32 func_ov004_02290ee8(...);
-s32 func_ov004_02296aa8(...);
-s32 func_ov004_022987bc(...);
 
 void func_ov004_02281b04(void) {
     GX_DispOff();

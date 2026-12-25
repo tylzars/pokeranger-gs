@@ -3,6 +3,18 @@
 #include "types.h"
 #include "main/code_02012314.h"
 
+struct Unkov003_020f4354X;
+struct Unkov003_020f4300_2;
+struct Unkov003_020f4288X;
+struct Unkov003_020f40f4_2;
+struct Unkov003_0211e22c_17;
+struct Unkov003_020f3968W;
+struct Unkov003_020f3968Z;
+struct Unkov003_020f37b8V;
+struct Unkov003_020f37b8Z;
+
+typedef s32 (*FN)(...);
+
 struct Unk020031ac;
 struct Unk02012f04B;
 struct Unkov003_020eb170C;
@@ -100,15 +112,31 @@ struct Unkov003_020f7904Z {
     /* 70 */ s32 (*mUnk_70)(...);
 };
 
+struct Unkov003_020f37b8V *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, struct Unkov003_020f37b8Z *a3, FN **a4);
+struct Unkov003_020f3968W *func_ov003_020f3968(s32 a0, s32 a1, s32 a2, struct Unkov003_020f3968Z *a3, FN **a4, s32 a5);
+s32 func_ov003_020f3ac0(s32 a0);
 s32 func_ov003_020f3b38(void *a0);
 s32 func_ov003_020f3bb0(struct Unk02012f04B *a0);
 s32 func_ov003_020f3c0c(struct Unk02012f04B *a0);
 s32 func_ov003_020f3c80(struct Unk02012f04B *a0, struct Unkov003_020eb170C *a1);
 s32 func_ov003_020f3d04(struct Unk02012f04B *a0, struct Unk020031ac *a1, struct Unkov003_020eb170D *a2, s32 a3);
 s32 func_ov003_020f3da0(struct Unk02012f04B *a0, s32 a1);
+void func_ov003_020f3e28(struct Unkov003_0211e22c_17 *a0);
 void func_ov003_020f3e94(struct Unk02012f04B *a0, s32 a1);
 s32 func_ov003_020f3ef4(struct Unk02012f04B *a0);
+void func_ov003_020f3f4c(s32 a0);
 s32 func_ov003_020f3fa0(struct Unk02012f04B *a0);
 void func_ov003_020f3ff8(struct Unk02012f04B *a0);
 void func_ov003_020f404c(void *a0, s32 a1, struct Unkov003_020f727cB *a2);
+void func_ov003_020f40f4(struct Unkov003_020f40f4_2 *a0, s32 a1, s32 a2, s32 a3, u16 a4);
+void func_ov003_020f4288(struct Unkov003_020f4288X *a0);
+void func_ov003_020f4300(struct Unkov003_020f4300_2 *a0, s32 a1);
+void func_ov003_020f4354(struct Unkov003_020f4354X *a0);
 void func_ov003_020f4404(struct Unkov003_020f4404 *a0, s32 a1);
+
+struct Unkov003_020f37b8T {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+extern struct Unkov003_020f37b8T data_ov003_02122194[1];

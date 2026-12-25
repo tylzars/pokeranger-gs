@@ -17,3 +17,5 @@ struct Unkov004_02293480 {
 };
 
 extern struct Unkov004_022f1aa0 *data_ov004_022f1aa0;
+
+void func_ov004_02292d70(s32 a0, s32 a1);

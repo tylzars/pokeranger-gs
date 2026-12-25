@@ -32,7 +32,7 @@ void func_ov004_022803d0(TaskEntry *a0, void *a1) {
     }
     func_ov004_02280d6c(1, 0x63);
     func_ov004_02280d6c(2, 0xc0);
-    func_ov004_02298954(a0, func_ov004_02280454);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_02280454);
 }
 
 void func_ov004_02280454(TaskEntry *a0, void *a1) {
@@ -47,7 +47,7 @@ void func_ov004_02280454(TaskEntry *a0, void *a1) {
     }
     func_ov004_02280d6c(2, 0x7a);
     func_ov004_02280d6c(3, 0xc0);
-    func_ov004_02298954(a0, func_ov004_022804d8);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_022804d8);
 }
 
 void func_ov004_022804d8(TaskEntry *a0, void *a1) {
@@ -62,7 +62,7 @@ void func_ov004_022804d8(TaskEntry *a0, void *a1) {
     }
     func_ov004_02280d6c(3, 0x91);
     func_ov004_02280d6c(4, 0xc0);
-    func_ov004_02298954(a0, func_ov004_0228055c);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_0228055c);
 }
 
 void func_ov004_0228055c(TaskEntry *a0, void *a1) {
@@ -77,7 +77,7 @@ void func_ov004_0228055c(TaskEntry *a0, void *a1) {
     }
     func_ov004_02280d6c(4, 0xaa);
     func_ov004_02281094();
-    func_ov004_02298954(a0, (TaskCallback) func_ov004_022805d0);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) (TaskCallback) func_ov004_022805d0);
 }
 
 void func_ov004_022805d0(void) {

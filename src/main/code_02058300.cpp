@@ -7,12 +7,12 @@
 #include "main/code_02011414.h"
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
+#include "main/code_020594f0.h"
 
 typedef s32 (*FN)(...);
 extern u8 data_020a28f4[];
 extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
-s32 _Znwm(...);
 s32 func_0205b578(...);
 
 void UnkStruct_0205a4dc::func_02058300(s32 a, struct UnkStruct_020dad98 *b, s32 c) {
@@ -1034,10 +1034,4 @@ struct Unk02059f14B_2 {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-s32 func_020595a0(...);
-s32 func_020594f0(...);
-s32 func_0205a4f4(...);
-s32 func_0205b2d0(...);
-s32 func_0205b08c(...);
-s32 func_0205aa00(...);
 s32 func_020596a0(...);

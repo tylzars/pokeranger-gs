@@ -1,10 +1,10 @@
 #include "code_022ac924.h"
 #include "code_020776b4.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_022aac50.h"
 
 extern u8 gWcmRssiIndex;
 extern u8 gWcmRssi[16];
-WCMWork *func_ov004_022aac50(void);
 void OS_IrqHandler(void);
 
 BOOL WcmCpsifTryLockMutexInIRQ(OSMutex *a0) {
@@ -50,7 +50,7 @@ u32 WCM_GetLinkLevel(void) {
     u32 level;
 
     savedInterrupts = OS_DisableInterrupts();
-    work = func_ov004_022aac50();
+    work = (WCMWork *) func_ov004_022aac50();
     level = 0;
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED) {
         level = WcmGetLinkLevel();

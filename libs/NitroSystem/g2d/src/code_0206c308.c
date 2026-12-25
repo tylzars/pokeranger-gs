@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_0206acf0.h"
 #include "code_0206c0ec.h"
+#include "code_0206c308.h"
 
 static inline NNSG2dTextRect func_0206c308_inline(Unk0206c42c *a0, u8 *a1) {
     NNSG2dTextRect v1;

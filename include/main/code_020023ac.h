@@ -6,6 +6,7 @@
 #include "main/code_0200191c.h"
 #include "code_02068e10.h"
 
+struct Unk02002e10;
 struct Unk02002150Z;
 struct Unk020028bcY;
 struct Unk02002960Z;
@@ -18,7 +19,6 @@ struct Unk0200bb78;
 struct Unk0201406c;
 struct Unk0207a2f0;
 struct Unk0207a2f0B;
-struct Unk0207a3ecZ;
 struct Unk0207d590;
 struct Unk020aa2e0;
 class UnkStruct_02002190;
@@ -91,17 +91,6 @@ struct Unk0207a2f0 {
     /* 1d */ u8 pad_1d[0x3];
 };
 
-struct Unk0207a3ecZ {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x3];
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-};
-
 struct Unk020aa2e0 {
     /* 000 */ u32 mUnk_00;
     /* 004 */ struct Unk0207a2f0 mUnk_04;
@@ -112,11 +101,12 @@ struct Unk020aa2e0 {
 
 extern struct Unk020aa2e0 data_020aa2e0;
 
-void func_02002800(UnkStruct_02002190 *a0, struct Unk02002150Z *a1);
+void func_02002800(s32 a0, s32 a1);
 void func_020028bc(struct Unk020028bcY *a0);
-s32 func_02002960(void *a0, s32 a1, void *a2, s32 a3, void *a4);
+s32 func_02002960(void *p, s32 a1, void *a2, s32 a3, void *a4);
 s32 func_020029a0(struct Unk020029a0 *a0, s32 a1);
 s32 func_02002d14(struct Unk020028bcY *a0, struct Unk02002d14Y *a1);
+s32 func_02002e10(struct Unk02002e10 *a0);
 void func_02002ea8(struct Unk02002ea8Z *a0, FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s32 a4);
 void func_02002f38(struct Unk02002ea8Z *a0);
 void func_02002f80(struct Unk02002ea8Z *a0);

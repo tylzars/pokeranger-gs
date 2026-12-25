@@ -7,8 +7,6 @@
 extern "C" {
 #endif
 
-void func_0206dc58(void *a0, void *a1, void *a2, s32 a3);
-
 #ifdef __cplusplus
 }
 #endif

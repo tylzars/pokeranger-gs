@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_020848b4.h"
 
+struct Unk020846d0V;
 struct Unk02084f80Y;
 struct Unk02084f80Z;
 
@@ -21,6 +22,8 @@ struct Unk02084f80Z {
 };
 
 extern struct Unk02084f80Y wmInitialized;
+
+s32 func_020846d0(struct Unk020846d0V *a0, u16 a1, u32 a2);
 
 #ifdef __cplusplus
 }

@@ -1,8 +1,8 @@
 #include "ov004/code_02282610.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_02281b6c(u32 first, u32 second);
 u32 func_ov004_02281bf4(void);
 void func_ov004_0228cba4(void);

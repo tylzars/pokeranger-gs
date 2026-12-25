@@ -5,6 +5,11 @@
 #include "main/code_02009e6c.h"
 #include "main/code_02060000.h"
 
+struct Unkov003_020d5ca0X;
+struct Unkov003_0211e524;
+struct Unkov003_020d5860;
+struct Unkov003_020d5830_2;
+struct Unkov003_020d56f4X;
 struct Unk02012f04B;
 struct Unk020a1e78;
 class UnkStruct_020103f4;
@@ -158,9 +163,12 @@ struct Unkov003_0211acbc {
 };
 
 void func_ov003_020d5604(UnkStruct_020103f4 *a0);
-void func_ov003_020d5c00(void *a0, s32 a1);
-void func_ov003_020d56f4(UnkStruct_020103f4 *a0, s32 a1);
+void func_ov003_020d5c00(struct Unkov003_0211e524 *a0, s32 a1);
+s32 func_ov003_020d56f4(struct Unkov003_020d56f4X *a0, s32 a1);
 void func_ov003_020d5c54(struct Unkov003_020d5c54 *a0, s32 a1);
 u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3);
 struct Unkov003_020d5610;
 void func_ov003_020d5610(struct Unkov003_020d5610 *a0);
+void func_ov003_020d5830(struct Unkov003_020d5830_2 *a0);
+void func_ov003_020d5860(struct Unkov003_020d5860 *a0, s32 a1);
+void func_ov003_020d5ca0(struct Unkov003_020d5ca0X *a0);

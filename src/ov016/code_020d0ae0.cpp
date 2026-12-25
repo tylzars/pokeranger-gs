@@ -6,7 +6,7 @@
 #include "main/code_02060010.h"
 
 void func_ov016_020d0ae0(s32 a0) {
-    func_02017d5c((struct Unk02017d5cU *) (a0 + 0x14));
+    func_02017d5c((struct Unk02017d5cU_2 *) (a0 + 0x14));
     func_02060010((u8 *) (a0 + 0x239c));
     func_02009094(&data_020aa770);
 }

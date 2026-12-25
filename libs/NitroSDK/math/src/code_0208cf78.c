@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_0208d024.h"
+#include "code_0208cf78.h"
 
 void func_0208cf78(u8 *a0, s8 *a1, s32 a2) {
     s32 v1;

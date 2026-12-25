@@ -5,6 +5,7 @@
 #include "code_022736a4.h"
 #include "code_02090f90.h"
 #include "code_02079d64.h"
+#include "code_02273d24.h"
 
 struct Unkov004_02273d24Z {
     /* 00 */ s32 mUnk_00;
@@ -35,47 +36,47 @@ s32 func_ov004_02273d24(void) {
     s8 sp0;
 
     v1 = data_ov004_022ef418;
-    if (((s32(*)()) func_ov004_0227205c)(v1->mUnk_08, 0) == 0) {
-        ((s32(*)()) func_ov004_02275a28)(0x10, 0xffff9df3);
+    if (func_ov004_0227205c((struct Unkov004_02270170 *) v1->mUnk_08, 0) == 0) {
+        func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
-    v2 = ((s32(*)()) func_ov004_022722fc)(v1->mUnk_08, data_ov004_022b093c);
+    v2 = (s32) func_ov004_022722fc((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b093c);
     if (v2 != 0) {
-        ((s32(*)()) func_ov004_022736e8)(v2);
+        func_ov004_022736e8(v2);
     }
-    v3 = ((s32(*)()) func_ov004_022722fc)(v1->mUnk_08, data_ov004_022b0944);
+    v3 = (s32) func_ov004_022722fc((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b0944);
     if (v3 == 0) {
-        ((s32(*)()) func_ov004_02275a28)(0x10, 0xffff9df3);
+        func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
-    v4 = ((s32(*)()) StrtolBase10)(v3);
+    v4 = StrtolBase10(v3);
     if ((*(s32 *) &gLibErrorCode) == 0x22) {
-        ((s32(*)()) func_ov004_02275a28)(0x10, 0xffff9df3);
+        func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
     if (v4 != 0xc8) {
-        ((s32(*)()) func_ov004_02275a28)(0x10, 0xffff9e58 - v4);
+        func_ov004_02275a28(0x10, 0xffff9e58 - v4);
         return 0;
     }
-    if (((s32(*)()) func_ov004_02272354)(v1->mUnk_08, data_ov004_022b0950, &sp0, 4) <= 0) {
-        ((s32(*)()) func_ov004_02275a28)(0x10, 0xffff9df3);
+    if (func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b0950, (char *) &sp0, 4) <= 0) {
+        func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
-    v5 = ((s32(*)()) StrtolBase10)(&sp0);
+    v5 = StrtolBase10(&sp0);
     if ((*(s32 *) &gLibErrorCode) == 0x22) {
-        ((s32(*)()) func_ov004_02275a28)(0x10, 0xffff9df3);
+        func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
     if (v5 >= 0x64) {
-        ((s32(*)()) func_ov004_02275a28)(0x10, 0xffffa240 - v5);
+        func_ov004_02275a28(0x10, 0xffffa240 - v5);
         return 0;
     }
-    if (((s32(*)()) func_ov004_02272354)(v1->mUnk_08, data_ov004_022b095c,
-                                         (void *) ((u8 *) data_ov004_022ef418->mUnk_1c1c + 4), 0x40) < 0 ||
-        ((s32(*)()) func_ov004_02272354)(v1->mUnk_08, data_ov004_022b0964, data_ov004_022ef418->mUnk_1c1c->mUnk_45,
+    if (func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b095c,
+                                         (char *) ((u8 *) data_ov004_022ef418->mUnk_1c1c + 4), 0x40) < 0 ||
+        func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b0964, (char *) data_ov004_022ef418->mUnk_1c1c->mUnk_45,
                                          0x12c) < 0 ||
-        ((s32(*)()) func_ov004_02272354)(v1->mUnk_08, data_ov004_022b0974, &sp0, 1) < 0) {
-        ((s32(*)()) func_ov004_02275a28)(0x10, 0xffff9df3);
+        func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b0974, (char *) &sp0, 1) < 0) {
+        func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
     data_ov004_022ef418->mUnk_1c1c->mUnk_00 = sp0 == 0x59;

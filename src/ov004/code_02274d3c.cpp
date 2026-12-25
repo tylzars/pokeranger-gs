@@ -13,6 +13,7 @@
 #include "code_02079d64.h"
 #include "mi_memory.h"
 #include "code_0208e2f0.h"
+#include "code_0227443c.h"
 
 const u8 data_ov004_022acc18[4] = {0, 0, 0, 0};
 u8 data_ov004_022ef42e[6];
@@ -53,7 +54,7 @@ s32 func_ov004_02274e38(void *a0) {
 
     v1 = (struct Unkov004_02274e38C *) a0;
     MI_CpuFill8(v1, 0, 0x700);
-    if (func_ov004_0227443c(v1) == 0) {
+    if (func_ov004_0227443c((struct Unkov004_02274e38 *) v1) == 0) {
         return -0x2711;
     }
     MATHi_CRC16InitTableRev(v1->mUnk_500, 0xa001);

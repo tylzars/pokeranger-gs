@@ -6,6 +6,7 @@
 #include "code_02077aa0.h"
 #include "code_02077c6c.h"
 #include "code_0229dcac.h"
+#include "code_0229ddd4.h"
 
 s32 func_ov004_0229ddd4(s32 a0, s32 a1) {
     return func_ov004_0229dd44(func_ov004_0229dccc(a0), a1);

@@ -9,6 +9,10 @@
 #include "ov028/code_020d4e70.h"
 #include "ov028/code_020dab74.h"
 
+struct Unkov028_020d2410Y;
+struct Unkov028_020d21cc;
+struct Unkov028_020d20b8X;
+struct Unkov028_020d20b8Y;
 struct Unk01ff8050B;
 struct Unk0207178c;
 struct Unk0207182c;
@@ -24,7 +28,6 @@ struct Unkov028_020d27fcZ;
 struct Unkov028_020d29d4Z;
 struct Unkov028_020d2c7c;
 struct Unkov028_020d2e74;
-struct Unkov028_020d576cZ;
 struct Unkov028_020d6460;
 struct Unkov028_020d6becC;
 struct Unkov028_020d8e0cZ;
@@ -266,12 +269,6 @@ struct Unkov028_020d2e74 {
     /* 118 */ s32 mUnk_118;
 };
 
-struct Unkov028_020d576cZ {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ void *mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 struct Unkov028_020da8ac {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -345,13 +342,13 @@ extern u8 data_ov028_020ecdcc[];
 extern u8 data_ov028_020ecde8[];
 
 s32 func_ov028_020d1b80(s32 a0);
-s32 func_ov028_020d20b8(UnkStruct_ov028_020d1b98 *a0, struct Unkov028_020d29d4Z *a1, s32 a2);
-void func_ov028_020d21cc(UnkStruct_ov028_020d1b98 *a0);
+s32 func_ov028_020d20b8(struct Unkov028_020d20b8Y *a0, struct Unkov028_020d20b8X *a1, s32 a2);
+void func_ov028_020d21cc(struct Unkov028_020d21cc *a0);
 void func_ov028_020d22f0(void);
 void func_ov028_020d230c(s32 a0, s32 (*a1)(...));
 void func_ov028_020d233c(struct Unkov028_020d233c *a0);
 void func_ov028_020d23c0(struct Unkov028_020d233c *a0);
-void func_ov028_020d2410(s32 a0);
+void func_ov028_020d2410(struct Unkov028_020d2410Y *a0);
 void func_ov028_020d24f0(struct Unkov028_020d29d4Z *a0, s32 a1, s32 a2);
 void func_ov028_020d257c(struct Unkov028_020d257c *a0);
 struct Unkov028_020d25c0 *func_ov028_020d25c0(struct Unkov028_020d25c0 *a0);

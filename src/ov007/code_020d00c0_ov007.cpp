@@ -32,11 +32,11 @@
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
 #include "main/code_02012314.h"
+#include "main/code_0205b768.h"
 
 extern struct Unk020a1e78 data_020a29bc;
 
 extern u8 data_ov007_020d2514[];
-s32 func_02016094(...);
 
 u8 data_ov007_020d24fc[16] = "LoadResource";
 u8 data_ov007_020d254c[20] = {0x53, 0x69, 0x67, 0x6e, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0};
@@ -249,7 +249,7 @@ void func_ov007_020d0a70(struct Unkov007_020d0a70Y *a0) {
     }
     func_0201fd58((UnkStruct_0201fa34 *) a0->mUnk_10);
     func_0201fcec((struct Unk0201fcec_2 *) a0->mUnk_10);
-    func_02017d5c((struct Unk02017d5cU *) a0->mUnk_3558);
+    func_02017d5c((struct Unk02017d5cU_2 *) a0->mUnk_3558);
     func_02041adc((struct Unk02041adcZ *) ((u8 *) &data_020b7b38));
     v2 = &a0->mUnk_5a24;
     ((UnkVirtuals *) v2)->func_v4();

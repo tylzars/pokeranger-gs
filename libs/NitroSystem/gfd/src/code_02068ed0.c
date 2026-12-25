@@ -10,6 +10,7 @@
 #include "code_020761cc.h"
 #include "code_0207638c.h"
 #include "vram_load_2d_graphics.h"
+#include "code_02076170.h"
 
 void func_02068ed0(void *a0, s32 a1, s32 a2) {
     func_02076170();

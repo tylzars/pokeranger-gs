@@ -1,11 +1,11 @@
 #include "code_020d5344.h"
 #include "code_02080988.h"
+#include "code_020d4d08.h"
 
 extern struct Unkov027_020d4a3cB data_ov027_020eaca8;
 RTCResult func_020808dc(RTCDate *date);
 void func_ov027_020d1e70(void);
 s32 func_ov027_020d52f0(void);
-s32 func_ov027_020d4d08(s32 a0, u8 *a1);
 s32 func_ov027_020d1e48(void);
 s32 func_ov027_020d37dc(void);
 u32 func_ov027_020d14e8(u16 a0);

@@ -4,10 +4,24 @@
 #include "main/code_02000b98.h"
 #include "main/code_02025fc4.h"
 
+struct Unk02001fa4_46;
+struct Unk02029808X;
+struct Unk02029678;
+struct Unk02029624;
+struct Unk02029624B;
+struct Unk020293ecB_11;
+struct Unk02029424;
+struct Unk02029298B_15;
+struct Unk02029238;
+
+typedef s32 (*FN)(...);
+
+struct Unk02029150Y;
+struct Unk02028fb4_2;
+struct Unk02028f20Z;
 struct Unk01ff8050B;
 class UnkStruct_020287f4;
 struct Unk02028fb4;
-struct Unk02029150Z;
 struct Unk02029290;
 struct Unk02029298B;
 struct Unk02023f64;
@@ -384,17 +398,22 @@ extern struct Unk020a1e78 data_020a27b4;
 extern struct Unk020a1e78 data_020a29bc;
 
 s32 func_02028e3c(UnkStruct_020287f4 *a0, s32 a1);
+s32 func_02028f20(struct Unk02028f20Z *a0, s32 a1);
 s32 func_020291bc(UnkStruct_0202902c *a0, s32 a1, struct Unk02023f64 *a2);
-void func_02028fb4(struct Unk02028fb4 *a0, s32 a1);
-struct Unk02029150Z *func_02029150(UnkStruct_0202902c *a0);
-void func_020292c4(struct Unk020292c4 *a0, struct Unk02029298B *a1);
+void func_02028fb4(struct Unk02028fb4_2 *a0, s32 a1);
+void func_02029150(struct Unk02029150Y *a0);
+void func_02029238(struct Unk02029238 *a0, FN **a1);
+void func_020292c4(struct Unk020292c4 *a0, struct Unk02029298B_15 *a1);
 struct Unk020296f4 {
     /* 00 */ u8 pad_00[0xa8];
     /* a8 */ struct Unk02029298B mUnk_a8;
 };
 void func_020296f4(struct Unk020296f4 *a0, s32 a1, s32 a2, s32 a3);
 void func_020293ec(struct Unk02029290 *a0, struct Unk020293ecB *a1, s32 a2);
-void func_02029808(UnkStruct_02029a00 *a0, s32 a1, s32 a2);
+void func_02029424(struct Unk02029424 *a0, struct Unk020293ecB_11 *a1, s32 a2);
+void func_02029624(struct Unk02029624 *a0, struct Unk02029624B *a1, s32 a2);
+void func_02029678(struct Unk02029678 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
+void func_02029808(struct Unk02029808X *a0, s32 a1, s32 a2);
 void func_02029958(u8 *a0);
-void func_02029964(u8 *a0);
+void func_02029964(struct Unk02001fa4_46 *a0);
 void *func_02029a94(struct Unk02029a94Y *a0, s32 a1);

@@ -1,8 +1,8 @@
 #include "code_022a2380.h"
 #include "code_02078944.h"
 #include "code_022a1f1c.h"
+#include "code_022a2244.h"
 
-void func_ov004_022a2244(IpHeader *v1, TcpHeader *v2, u32 v3, u16 v4);
 
 void func_ov004_022a2380(IpHeader *a0, TcpHeader *a1, CPSSoc *a2) {
     a2->mState = SOCKET_STATE_SYN_RECEIVED;
@@ -30,7 +30,7 @@ BOOL func_ov004_022a246c(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length) {
             v1->mSeqNo--;
             func_ov004_022a2380(ipHeader, tcpHeader, v1);
         } else {
-            func_ov004_022a2244(ipHeader, tcpHeader, length, 0);
+            func_ov004_022a2244((struct Unkov004_022a24f4_3 *) ipHeader, (struct Unkov004_022a24f4B *) tcpHeader, length, 0);
         }
         return 1;
     }

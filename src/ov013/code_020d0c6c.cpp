@@ -65,7 +65,7 @@ struct Unk02009064_41 {
 };
 
 void func_ov013_020d0c6c(struct Unkov013_020d0c6c *a0) {
-    ((s32(*)(...)) func_02017d5c)(&a0->mUnk_14);
+    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_14);
     func_02009094(&data_020aa770);
     if (a0->mUnk_2454 == 0) {
         return;
@@ -84,8 +84,6 @@ struct Unkov013_020d0ca8Y {
     /* 06 */ u16 mUnk_06;
 };
 
-s32 func_ov013_020d0e44(...);
-s32 func_0202208c(...);
 
 s32 func_ov013_020d0ca8(struct Unkov013_020d0ca8Z *a0) {
     void *v1;
@@ -97,7 +95,7 @@ s32 func_ov013_020d0ca8(struct Unkov013_020d0ca8Z *a0) {
     }
     func_02017f4c((struct Unk02017f7cY *) a0->mUnk_14, 0x1000);
     if (a0->mUnk_10 == 0) {
-        func_ov013_020d0e44(a0);
+        func_ov013_020d0e44((s32) a0);
         if (func_0201692c((struct Unk020169a8Z *) a0->mUnk_14, 1) == 0xa) {
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, 0xa, 1);
@@ -128,7 +126,7 @@ void UnkStruct_ov013_020d00c0::func_v3() {
 void UnkStruct_ov013_020d00c0::func_v5() {}
 
 void UnkStruct_ov013_020d00c0::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320 *) ((s32) this + 0x14));
+    func_02018320((struct Unk02018320_2 *) ((s32) this + 0x14));
 }
 
 struct Unkov013_020d0e44Z {
@@ -140,7 +138,6 @@ struct Unkov013_020d0e44Y {
 };
 
 extern u8 data_ov013_020d10e4[];
-s32 func_0203f478(...);
 
 // non-matching: size, frame: 12 bytes larger (0x238 vs 0x22c); 66 words differ (first +0x0)
 struct Unkov013_020d0e44E {
@@ -163,13 +160,13 @@ void func_ov013_020d0e44(s32 a0) {
     struct Unkov013_020d0e44S *p = (struct Unkov013_020d0e44S *) a0;
     void *snd = &data_020b617c;
     void *msg = &data_020aa770;
-    s32 v2 = ((s32(*)(...)) func_0201692c)(a0 + 0x14, 1);
+    s32 v2 = func_0201692c((struct Unk020169a8Z *) (a0 + 0x14), 1);
     s32 v3 = -1;
     struct Unkov013_020d0e44T t = *(const struct Unkov013_020d0e44T *) data_ov013_020d10e4;
     if (v2 >= 3 && v2 <= 9) {
         s32 v5 = v2 - 3;
         if (*(s32 *) ((u8 *) a0 + (v5 + 0x17 << 2) + 0x23c8) == 1 && p->m23b0 != v5) {
-            ((s32(*)(...)) func_0202208c)(snd, 0xf2);
+            ((UnkStruct_020b617c *) snd)->func_0202208c(0xf2);
             p->m23b4 = v5;
             v3 = t.e[v5].mUnk_00;
         }
@@ -177,20 +174,20 @@ void func_ov013_020d0e44(s32 a0) {
     if (p->m23b0 != p->m23b4 && p->m23b4 >= 0) {
         if (p->m23b0 >= 0) {
             s32 v7 = p->m23b0;
-            ((s32(*)(...)) func_02016c84)(a0 + 0x14, 0, t.e[v7].mUnk_04, *(s32 *) ((u8 *) a0 + (v7 << 2) + 0x2458));
+            func_02016c84((struct Unk02016c84Y *) (a0 + 0x14), 0, t.e[v7].mUnk_04, *(s32 *) ((u8 *) a0 + (v7 << 2) + 0x2458));
         }
-        ((s32(*)(...)) func_02016c84)(a0 + 0x14, 0, t.e[p->m23b4].mUnk_04, t.e[p->m23b4].mUnk_14);
+        func_02016c84((struct Unk02016c84Y *) (a0 + 0x14), 0, t.e[p->m23b4].mUnk_04, t.e[p->m23b4].mUnk_14);
         p->m23b0 = p->m23b4;
     }
     if (v3 < 0) {
         return;
     }
-    s32 v9 = *(u16 *) ((u8 *) ((u8 * (*) (...)) func_0203f478)(&data_020b7954, v3) + 0x1c);
-    s32 v10 = *(u16 *) ((u8 *) ((u8 * (*) (...)) func_0203f478)(&data_020b7954, v3) + 0x1a);
-    ((s32(*)(...)) func_02016878)(a0 + 0x14, 0, 0xb, 0);
-    ((s32(*)(...)) func_02016878)(a0 + 0x14, 0, 0xc, 0);
-    ((s32(*)(...)) func_02016750)(a0 + 0x14, 0, 0xb, ((s32(*)(...)) func_0200918c)(msg, 0x100010a, v10), 0x34, 6, 7, 1,
+    s32 v9 = *(u16 *) ((u8 *) data_020b7954.func_0203f478(v3) + 0x1c);
+    s32 v10 = *(u16 *) ((u8 *) data_020b7954.func_0203f478(v3) + 0x1a);
+    func_02016878((struct Unk02016750 *) (a0 + 0x14), 0, 0xb, 0);
+    func_02016878((struct Unk02016750 *) (a0 + 0x14), 0, 0xc, 0);
+    func_02016750((struct Unk02016750 *) (a0 + 0x14), 0, 0xb, (void *) (s32) func_0200918c((void *) msg, (struct Unk02026704Y *) 0x100010a, v10), 0x34, 6, 7, 1,
                                   0);
-    ((s32(*)(...)) func_02016750)(a0 + 0x14, 0, 0xc, ((s32(*)(...)) func_0200918c)(msg, 0x100010a, v9 + 0xd), 0x34, 6,
+    func_02016750((struct Unk02016750 *) (a0 + 0x14), 0, 0xc, (void *) ((s32) func_0200918c((void *) msg, (struct Unk02026704Y *) 0x100010a, v9 + 0xd)), 0x34, 6,
                                   1, 1, 0);
 }

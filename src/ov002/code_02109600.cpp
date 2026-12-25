@@ -16,7 +16,7 @@
 #include "main/code_02009488.h"
 
 void UnkStruct_02108b04::func_v6() {
-    func_02017d5c((struct Unk02017d5cU *) &mUnk_08);
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_08);
 }
 
 s32 UnkStruct_02108b04::func_v7() {
@@ -33,7 +33,7 @@ void UnkStruct_02108b04::func_v9() {
 }
 
 void UnkStruct_02108b04::func_v10() {
-    func_02018320((struct Unk02018320 *) &mUnk_08);
+    func_02018320((struct Unk02018320_2 *) &mUnk_08);
 }
 
 void UnkStruct_02108b04::func_ov002_02109658(s32 a1, s32 a2) {

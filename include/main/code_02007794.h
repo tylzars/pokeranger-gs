@@ -3,6 +3,17 @@
 #include "types.h"
 #include "code_0206abb0.h"
 
+struct Unk0200840c;
+struct Unk020083a8;
+struct Unk02008368Z;
+struct Unk020082a8;
+struct Unk02007b08_3;
+struct Unk02008230_2;
+struct Unk020081c8;
+struct Unk02007a30;
+struct Unk0200747cB_3;
+struct Unk0200747c_3;
+struct Unk02007694;
 struct Unk01ff8050B;
 struct Unk020078c8Z;
 struct Unk02007ae8;
@@ -151,8 +162,11 @@ struct Unk020078f0B {
 };
 
 void func_02007794(void *a0);
+void func_020077f4(struct Unk0200747c_3 *a0, struct Unk0200747cB_3 *a1, s32 a2, s32 a3, s32 a4, s32 a5,
+                   struct Unk02007694 *a6);
 void func_020078c8(struct Unk020078c8Z *a0);
 void func_020078f0(u8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+u8 *func_02007a30(s32 a0, struct Unk02007a30 *a1, const s8 *str, s32 target);
 void func_02007ae8(struct Unk02007ae8 *a0, s32 a1, s32 a2);
 s32 func_02007af4(struct Unk02007af4 *a0, s32 a1);
 void func_02007b08(struct Unk02007b08 *a0, struct Unk02007b08B *a1, s32 a2, s32 a3);
@@ -160,6 +174,14 @@ void func_02007b9c(struct Unk02007b9c *a0, s32 a1, s32 a2);
 s32 func_02007c64(s32 a0);
 void func_02007ba8(struct Unk02007b08 *a0, s32 a1, s32 a2, s32 a3, void *a4);
 void func_02007c28(struct Unk02007b08 *a0);
+s32 func_02007f78(s32 a0, s32 a1);
 s32 func_0200810c(struct Unk0200810c *a0);
 s32 func_02008174(struct Unk02008174 *a0);
 s32 func_020081b8(struct Unk020081b8 *a0);
+s32 func_020081c8(struct Unk020081c8 *a0);
+s32 func_02008230(struct Unk02008230_2 *a0);
+s32 func_0200827c(struct Unk02007b08_3 *a0);
+s32 func_020082a8(struct Unk020082a8 *a0);
+s32 func_02008368(struct Unk02008368Z *a0);
+s32 func_020083a8(struct Unk020083a8 *a0);
+s32 func_0200840c(struct Unk0200840c *a0);

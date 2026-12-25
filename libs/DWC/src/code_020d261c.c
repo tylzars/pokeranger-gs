@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_02079d64.h"
+#include "code_020d261c.h"
 
 struct Unkov027_020d215c_2 {
     /* 00 */ s32 mUnk_00;
@@ -20,7 +21,7 @@ struct Unkov027_020d215cB_2 {
 
 struct Unkov027_020d215cB_2 *_Z13func_020010ecii();
 
-void func_ov027_020d261c(struct Unkov027_020d215c_2 *a0, s32 a1, s32 a2) {
+void func_ov027_020d261c(struct Unkov027_020d215c_2 *a0, s32 a1, u8 *a2) {
     s32 v1;
     struct Unkov027_020d215cB_2 *v2;
 

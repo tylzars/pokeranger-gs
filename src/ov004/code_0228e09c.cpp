@@ -98,5 +98,5 @@ void func_ov004_0228e1d0(void) {
     if (v2 != 0 && sp0 == 0) {
         DWCi_AC_InsertApInfo(v1->mEntryIndex, v1);
     }
-    ((s32(*)(...)) func_ov004_022988b4)(0, func_ov004_0228e420, 0, 0x78);
+    func_ov004_022988b4((u32) 0, (s32) func_ov004_0228e420, 0, (u32) 0x78);
 }

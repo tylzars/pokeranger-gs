@@ -7,6 +7,8 @@
 #include "main/code_0205ea50.h"
 #include "ov015/code_020d145c.h"
 #include "types.h"
+#include "main/code_02016094.h"
+#include "main/code_0205b768.h"
 
 char data_ov015_020d1d4c[20] = "%02d";
 

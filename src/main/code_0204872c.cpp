@@ -34,7 +34,7 @@ void func_0204872c(struct Unk0204856c *a0) {
         case 0xa:
             break;
         case 6:
-            func_020487d8(a0);
+            func_020487d8((struct Unk0204856c_2 *) a0);
             break;
         case 7:
             func_020488ec(a0);
@@ -225,7 +225,7 @@ s32 func_020487d8(struct Unk0204856c_2 *a0) {
                         return ((s32(*)(...)) func_020487c8)(a0, 1);
                     }
                     (*(struct Unk020b9ac0_2 *) &data_020b9ac0).mUnk_02 = WM_GetNextTgid();
-                    ((s32(*)(...)) func_0204b1a4)(func_0204970c);
+                    func_0204b1a4((s32 (*)(...)) func_0204970c);
                     (*(s32 *) &data_020b7cc8) = 1;
                     func_02044650((struct Unk0204856c *) a0, (s8 *) func_02044630((struct Unk0204856c *) a0));
                     (*(struct Unk020b974c_8 *) &data_020b974c).mUnk_cf = v4;
@@ -252,7 +252,7 @@ void func_020488ec(struct Unk0204856c *a0) {
     v1 = a0->mUnk_248;
     switch (v1) {
         case 0:
-            ((s32(*)(...)) func_02049e84)(func_02049388, data_0209c3a4, 0);
+            func_02049e84((s32 (*)(...)) func_02049388, (struct Unk02049e84 *) data_0209c3a4, 0);
             a0->mUnk_248 = 1;
             break;
         case 1:
@@ -370,7 +370,7 @@ s32 func_02048b3c(struct Unk02048b3cZ *a0, u8 *a1) {
     s32 v1;
     s32 i;
 
-    ((s32(*)(...)) func_0204adb4)();
+    func_0204adb4();
     (*(struct Unk02048b3cX *) &data_020b974c).mUnk_194 = 0;
     (*(struct Unk02048b3cX *) &data_020b974c).mUnk_26b = 0;
     (*(struct Unk02048b3cW *) &data_020b9ac0).mUnk_0c = 0;
@@ -388,7 +388,7 @@ s32 func_02048b3c(struct Unk02048b3cZ *a0, u8 *a1) {
         return 0;
     }
     a0->mUnk_24c = v1;
-    ((s32(*)(...)) func_020487c8)(a0, 8);
+    func_020487c8((struct Unk0204856c *) a0, 8);
     return 1;
 }
 
@@ -563,7 +563,7 @@ s32 func_02048ff4(struct Unk02048ff4B **a0) {
         if ((*(struct Unk020b974c_8 *) &data_020b974c).mUnk_28 == 0 || ((UnkVirtuals *) a0)->func_v2() == 0) {
             v1 = 1;
         } else {
-            v1 = (((s32(*)(...)) WM_GetConnectedAIDs)() & 0xff) | 1;
+            v1 = (WM_GetConnectedAIDs() & 0xff) | 1;
         }
     } else {
         v1 = 1;
@@ -610,19 +610,19 @@ void func_020490b0(void) {
         case 0xa:
             break;
         case 3:
-            ((s32(*)(...)) func_0204ad64)();
+            func_0204ad64();
             (*(s32 *) &data_020b99f0) = 4;
             break;
         case 4:
-            v2 = ((s32(*)(...)) func_0204a9bc)();
+            v2 = func_0204a9bc();
             switch (v2) {
                 case 9:
                     break;
                 default:
                     return;
                 case 1:
-                    ((s32(*)(...)) func_0204a998)(((s32(*)(...)) func_02049728)());
-                    if (((s32(*)(...)) WM_SetLifeTime)(func_02049360, 0xffff, 0x14, 5, 0x14) == 2) {
+                    ((s32(*)(...)) func_0204a998)(func_02049728());
+                    if ((s32) WM_SetLifeTime((WirelessMessageCallback) func_02049360, (u32) 0xffff, (u32) 0x14, (u32) 5, (u16) 0x14) == 2) {
                         (*(s32 *) &data_020b99f0) = 2;
                         return;
                     }
@@ -631,27 +631,27 @@ void func_020490b0(void) {
             (*(s32 *) &data_020b99f0) = 0xa;
             break;
         case 5:
-            if (((s32(*)(...)) func_02042298)() != 0) {
+            if (func_02042298() != 0) {
                 return;
             }
             (*(s32 *) &data_020b99f0) = 6;
         case 6:
-            if (((s32(*)(...)) func_0204a9bc)() != 1) {
+            if (func_0204a9bc() != 1) {
                 return;
             }
-            ((s32(*)(...)) func_0204b3c0)();
-            ((s32(*)(...)) func_0204b1a4)(0);
+            func_0204b3c0();
+            func_0204b1a4(0);
             (*(s32 *) &data_020b99f0) = 7;
             break;
         case 7:
-            v3 = ((s32(*)(...)) func_0204a9bc)();
+            v3 = func_0204a9bc();
             if (v3 != 0) {
                 if (v3 == 9) {
                     (*(s32 *) &data_020b99f0) = 0xa;
                 }
                 return;
             }
-            ((s32(*)(...)) func_02067bb8)(func_02049374, 0);
+            func_02067bb8((s32 (*)()) func_02049374, 0);
             (*(s32 *) &data_020b99f0) = 8;
             break;
     }

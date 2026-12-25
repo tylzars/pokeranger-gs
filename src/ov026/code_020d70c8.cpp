@@ -8,6 +8,11 @@
 #include "main/code_020620e8.h"
 #include "ov026/code_020d00c0_ov026.h"
 #include "ov026/code_020d787c.h"
+#include "main/code_02016094.h"
+#include "main/code_02016d6c.h"
+#include "main/code_02019218.h"
+#include "main/code_0205dd9c.h"
+#include "main/code_0205ea50.h"
 
 void Unkov026_020d67a0::func_ov026_020d70c8(s32 a1, s32 a2) {
     mUnk_04->func_02016878(1, 2, 0);

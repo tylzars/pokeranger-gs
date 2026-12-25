@@ -6,6 +6,8 @@
 #include "main/code_02012fcc.h"
 #include "main/code_020596a0.h"
 
+struct Unkov003_020d4d38;
+struct Unkov003_020d4d38B_2;
 struct Unk020291bcB;
 struct Unk0205b1f8;
 struct Unkov003_020d4d38B;
@@ -74,7 +76,7 @@ extern s32 data_ov003_0211abac[];
 
 void func_ov003_020d4908(struct Unk0205b1f8 *a0, s32 a1);
 void func_ov003_020d4cd4(struct Unk0205b1f8 *a0);
-struct Unkov003_020d4d38B *func_ov003_020d4d38(struct Unk0205b1f8 *a0, s32 a1, s32 a2);
+struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s32 a1, s32 a2);
 void func_ov003_020d4e48(struct Unk0205b1f8 *a0, s32 a1);
 void func_ov003_020d4e5c(struct Unk0205b1f8 *a0);
 s32 func_ov003_020d52a8(struct Unkov003_020d52a8 *a0, s32 a1);

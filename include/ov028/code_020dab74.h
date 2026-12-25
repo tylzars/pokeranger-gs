@@ -5,6 +5,9 @@
 #include "ov028/code_020d34e4.h"
 #include "main/code_02012fcc.h"
 
+struct Unkov028_020db744;
+struct Unkov028_020db270_3;
+struct Unkov028_020dae4cY;
 struct Unk01ff8050B;
 struct Unk020291bcB;
 struct Unkov028_020daed0;
@@ -74,10 +77,12 @@ struct Unkov028_020db270 {
     /* 130 */ s32 mUnk_130;
 };
 
+void func_ov028_020dae4c(struct Unkov028_020dae4cY *a0);
 void func_ov028_020daed0(struct Unkov028_020daed0 *a0);
 void func_ov028_020db270(struct Unkov028_020db270 *a0);
 void func_ov028_020db288(s32 *a0);
+void func_ov028_020db290(struct Unkov028_020db270_3 *a0);
 void func_ov028_020db37c(struct Unkov028_020db37c *a0);
 void func_ov028_020db38c(s32 a0);
 void func_ov028_020db740(s32 a0);
-void func_ov028_020db744(struct Vec3 *a0, s32 a1);
+void func_ov028_020db744(struct Unkov028_020db744 *a0, s32 a1);

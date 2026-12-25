@@ -68,43 +68,43 @@ s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
     v1 = data_020a4750;
     if (a0 != v1) {
         if (v1 != -1) {
-            ((s32(*)(...)) FS_UnloadOverlay)(0, v1);
+            FS_UnloadOverlay(0, v1);
             data_020a4750 = -1;
         }
-        if (a0 != -1 && ((s32(*)(...)) FS_LoadOverlay)(0, a0) != 0) {
+        if (a0 != -1 && FS_LoadOverlay(0, a0) != 0) {
             data_020a4750 = a0;
         }
     }
     if (data_020a4750 != -1) {
-        if (((s32(*)(...)) FS_LoadOverlayInfo)((&sp2c), 0, a0) != 0) {
+        if ((s32) FS_LoadOverlayInfo((FSOverlayInfo *) (&sp2c), 0, a0) != 0) {
             v3 = (sp2c.mUnk_04 + (sp2c.mUnk_08 + sp2c.mUnk_0c) + 0xf) & ~0xf;
-        } else if (((s32(*)(...)) FS_LoadOverlayInfo)(&sp2c, 0, 0) != 0) {
+        } else if ((s32) FS_LoadOverlayInfo((FSOverlayInfo *) &sp2c, 0, 0) != 0) {
             v3 = (sp2c.mUnk_04 + 0xf) & ~0xf;
         } else {
-            v3 = (((s32(*)(...)) OS_GetArenaLo)(0) + 0xf) & ~0xf;
+            v3 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
         }
-    } else if (((s32(*)(...)) FS_LoadOverlayInfo)((&sp2c), 0, 0) != 0) {
+    } else if ((s32) FS_LoadOverlayInfo((FSOverlayInfo *) (&sp2c), 0, 0) != 0) {
         v3 = (sp2c.mUnk_04 + 0xf) & ~0xf;
     } else {
-        v3 = (((s32(*)(...)) OS_GetArenaLo)(0) + 0xf) & ~0xf;
+        v3 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
     }
     u32 id = (u32) SDK_OVERLAY_OV004_ID;
     if (a3 != 0) {
         if (data_020b6d10 == 0) {
-            ((s32(*)(...)) FS_LoadOverlay)(0, id);
+            FS_LoadOverlay(0, id);
             data_020b6d10 = 1;
         }
-        if (((s32(*)(...)) FS_LoadOverlayInfo)(&sp0, 0, id) != 0) {
+        if ((s32) FS_LoadOverlayInfo((FSOverlayInfo *) &sp0, 0, id) != 0) {
             v4 = sp0.mUnk_04 & ~0xf;
         } else {
-            v4 = ((s32(*)(...)) OS_GetArenaHi)(0) & ~0xf;
+            v4 = (s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf;
         }
     } else {
         if (data_020b6d10 != 0) {
-            ((s32(*)(...)) FS_UnloadOverlay)(0, id);
+            FS_UnloadOverlay(0, id);
             data_020b6d10 = 0;
         }
-        v4 = ((s32(*)(...)) OS_GetArenaHi)(0) & ~0xf;
+        v4 = (s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf;
     }
     *a1 = v3;
     *a2 = v4;

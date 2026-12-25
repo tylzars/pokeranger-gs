@@ -608,7 +608,6 @@ struct Unk02044c24W {
     /* 0c */ u8 mUnk_0c;
 };
 
-struct Unk02044c24W *func_02001d9c(...);
 
 s32 UnkStruct_02044be0::func_v2() {
     struct Unk02044c24Y *a0 = (struct Unk02044c24Y *) this;
@@ -649,14 +648,14 @@ s32 UnkStruct_02044be0::func_v2() {
             a0->mUnk_2e0 = -1;
             return -1;
         }
-        v5 = func_02001d9c(((u8 *) &data_020aa19c));
+        v5 = (struct Unk02044c24W *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
         if (v5->mUnk_0c != 0) {
             v6 = v5->mUnk_06;
             v7 = v5->mUnk_04;
             v6 = v6 / 8 - 2;
             v8 = v6;
             if (v8 < a0->mUnk_2d8 && v7 > 0x18) {
-                if (v7 < ((s32(*)(...)) GetStringLength)(&a0->mUnk_08[v8]) + 3 << 3) {
+                if (v7 < GetStringLength(&a0->mUnk_08[v8]) + 3 << 3) {
                     return a0->mUnk_08[v8].mUnk_20;
                 }
             }
@@ -691,7 +690,7 @@ void UnkStruct_02044d90::func_v3() {
     u8 b0[84];
 
     OS_GetOwnerInfo((OSOwnerInfo *) b0);
-    func_0206797c(4, (s32(*)(...)) func_02044ec8, 0);
+    func_0206797c(4, (s32 (*)()) (s32(*)(...)) func_02044ec8, 0);
     func_0204b440((s32(*)(...)) func_02044efc);
 }
 

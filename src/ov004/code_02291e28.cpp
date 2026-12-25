@@ -97,10 +97,10 @@ void func_ov004_022921c8(u32 a0, s32 a1, u8 a2, u32 a3, u32 a4) {
     PlaceMessageBox(0xc0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x6000;
     if (a2 != 0) {
-        gMessageBox->mUnk_14 = func_ov004_022988b4(1, AdvanceMessageBoxBrightnessDown, 0, 0x78);
+        gMessageBox->mUnk_14 = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceMessageBoxBrightnessDown, 0, (u32) 0x78);
         return;
     }
-    gMessageBox->mUnk_14 = func_ov004_022988b4(1, AdvanceMessageBoxSlideIn, 0, 0x78);
+    gMessageBox->mUnk_14 = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceMessageBoxSlideIn, 0, (u32) 0x78);
 }
 
 void func_ov004_0229208c(TaskEntry *a0, void *a1) {

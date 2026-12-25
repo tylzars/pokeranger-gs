@@ -87,11 +87,11 @@ s32 func_ov003_02108580(UnkStruct_021082c8 *a0) {
     b = 0x2000;
     c = 0x100;
     b += func_0200ac1c((struct Unk0200ac1c *) &a0->mUnk_100[0], 0, 0, b, 0);
-    c += func_0200aca8((struct Unk0200ac1c *) &a0->mUnk_100[0], 0, 0, c, 0x20);
+    c += func_0200aca8((struct Unk0200aca8Z *) &a0->mUnk_100[0], 0, 0, c, 0x20);
     func_0200abe0(&a0->mUnk_100[0]);
     func_0200abec((s32) &a0->mUnk_100[0]);
     func_0200ac1c((struct Unk0200ac1c *) &a0->mUnk_100[1], 0, 0, b, 0);
-    func_0200aca8((struct Unk0200ac1c *) &a0->mUnk_100[1], 0, 0, c, 0x20);
+    func_0200aca8((struct Unk0200aca8Z *) &a0->mUnk_100[1], 0, 0, c, 0x20);
     func_0200abe0(&a0->mUnk_100[1]);
     func_0200abec((s32) &a0->mUnk_100[1]);
     a0->mUnk_1f0[0].mUnk_00 = (struct Unk0200ad34 *) &a0->mUnk_100[0];
@@ -115,7 +115,7 @@ void func_ov003_0210884c(UnkStruct_021082c8 *a0, struct Unkov003_0210884cB *a1) 
             }
             break;
         case 1:
-            if (func_ov003_0210919c(a0, 0, a0->mUnk_0c << 4, 10) == 1) {
+            if (func_ov003_0210919c((struct Unkov003_0210919cX *) a0, 0, a0->mUnk_0c << 4, 10) == 1) {
                 a0->mUnk_08 &= ~4;
                 a0->mUnk_04 = 2;
             }
@@ -152,7 +152,7 @@ void func_ov003_0210884c(UnkStruct_021082c8 *a0, struct Unkov003_0210884cB *a1) 
             }
             break;
         case 6:
-            if (func_ov003_0210919c(a0, a0->mUnk_0c << 4, 0, 10) == 1) {
+            if (func_ov003_0210919c((struct Unkov003_0210919cX *) a0, a0->mUnk_0c << 4, 0, 10) == 1) {
                 a0->mUnk_b0.func_v7(0, 0);
                 a0->mUnk_08 &= ~6;
                 a1->mUnk_23b4 = -1;
@@ -181,7 +181,7 @@ void func_ov003_0210884c(UnkStruct_021082c8 *a0, struct Unkov003_0210884cB *a1) 
         case 8:
             func_ov003_021092d0(a0, a0->mUnk_0c << 4, 16, 10);
             if (func_0201ceac((struct Unk0201ceacY *) a) == 0 && func_0201cfa4((UnkStruct_020b4da4 *) a) == 0) {
-                func_0201cec8(a);
+                func_0201cec8((struct Unk02006d08 *) a);
                 if (func_0201d5ac((UnkStruct_020b4da4 *) a) == 1) {
                     data_020bd518 = a0->mUnk_10[a0->mUnk_fc].mUnk_08;
                     data_020b617c.func_0202208c(0x1c8);
@@ -209,7 +209,7 @@ void func_ov003_0210884c(UnkStruct_021082c8 *a0, struct Unkov003_0210884cB *a1) 
         return;
     }
     for (s32 i = 0; i < 2; i++) {
-        func_0200b2c0((struct Unk0200b2c0 *) &a0->mUnk_1f0[i]);
+        func_0200b2c0((struct Unk0200b2c0_2 *) &a0->mUnk_1f0[i]);
     }
 }
 
@@ -231,7 +231,7 @@ void UnkStruct_021082c8::func_v5() {
     *(volatile s32 *) 0x400001c = 0;
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
     func_ov003_02108c90_inline2(func_ov003_02108c90_inline() & ~8);
-    func_0200650c((struct Unk0200650cZ *) &mUnk_b0);
+    func_0200650c((struct Unk020064c4_2 *) &mUnk_b0);
     ((struct Unk0200a910 *) &mUnk_300)->func_0200a8f0();
     for (s32 i = 0; i < 2; i++) {
         func_0200abfc((s32) &mUnk_100[i]);
@@ -913,9 +913,7 @@ struct Unk020b617c_6 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unk0202208c_5 *func_0202208c(...);
-s32 func_ov003_0210919c(...);
-s32 func_ov003_021092d0(...);
+s32 func_0202208c(...);
 
 struct Unkov003_02108dc0B {
     /* 00 */ u8 pad_00[0x100];
@@ -943,14 +941,14 @@ void func_ov003_02108dc0(struct Unkov003_02108dc0 *a0) {
     u32 pl0;
     u32 pl1;
 
-    ((s32(*)(...)) MI_StopDma)(2);
+    MI_StopDma(2);
     if ((a0->mUnk_08 & 4) != 0) {
         *(vu16 *) 0x4000048 = (*(vu16 *) 0x4000048 & ~0x3f) | 0x3f;
         *(vu16 *) 0x400004a = (*(vu16 *) 0x400004a & ~0x3f) | 0x37;
         SetMainWnd0Position(0, a0->mUnk_96c, 0xff, a0->mUnk_970);
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
         v3 = a0->mUnk_360;
-        ((s32(*)(...)) WaitAndStartDmaTransfer)(2, &a0->mUnk_364[v3 + (v3 << 1)], 0x400001c, 4);
+        WaitAndStartDmaTransfer(2, (const void *) &a0->mUnk_364[v3 + (v3 << 1)], (void *) 0x400001c, 4);
         a0->mUnk_360 = a0->mUnk_360 ^ 1;
     } else {
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;

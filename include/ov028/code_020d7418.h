@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_02012314.h"
 
+struct Unkov028_020d7b08Y;
+struct Unkov028_020d795c_2;
 struct Unk02002150Z;
 struct Unk02003040B;
 struct Unk020291bcB;
@@ -191,11 +193,12 @@ s32 func_ov028_020d7418(struct Unkov028_020d7418 *a0, s32 a1, struct Unkov028_02
 void func_ov028_020d76f0(struct Unkov028_020d76f0 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov028_020d7720(struct Unkov028_020d5e64 *a0, s32 a1);
 s32 func_ov028_020d776c(struct Unkov028_020d776cZ *a0, s32 a1, void *a2);
+void func_ov028_020d7884(s32 a0, s32 a1);
 void func_ov028_020d78b8(struct Unk02002150Z *a0);
 void func_ov028_020d78c4(s32 a0);
 void func_ov028_020d78e0(s32 a0, s8 *a1);
 void func_ov028_020d7910(s32 a0, s8 *a1);
 void func_ov028_020d7938(s32 a0, s8 *a1);
-s32 func_ov028_020d795c(struct Unkov028_020d795c *a0);
+s32 func_ov028_020d795c(struct Unkov028_020d795c_2 *a0);
 void func_ov028_020d7a1c(struct Unkov028_020d79e8 *a0);
-void func_ov028_020d7b08(UnkStruct_020d7998 *a0, s32 a1, s32 a2);
+void func_ov028_020d7b08(struct Unkov028_020d7b08Y *a0, s32 a1, s32 a2);

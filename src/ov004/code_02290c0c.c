@@ -3,10 +3,10 @@
 #include "code_0208cacc.h"
 #include "code_02090f90.h"
 #include "ov004/exp_heap.h"
+#include "code_022744ac.h"
 
 void *_Z19func_ov004_022975e8ji(u32 size, s32 alignment);
 extern struct ApStore *gApStore;
-BOOL func_ov004_022744ac(struct ApStore *a0, s32 *a1, void *a2);
 
 void WriteApEntryToNvram(s32 entryIndex) {
     u32 setType = gApStore->mPages[entryIndex].mEntry.mSetType;

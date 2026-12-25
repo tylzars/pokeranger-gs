@@ -449,7 +449,7 @@ s32 func_ov003_0210291c(struct Unkov003_02102e28 *a0) {
     v3 = a0->mUnk_08 << 0xc;
     b0.mUnk_00 = a0->mUnk_04 << 0xc;
     b0.mUnk_04 = v3;
-    func_02025dfc(&data_020b6468, v1, v2, &b0);
+    func_02025dfc((struct Unk020b6468_2 *) &data_020b6468, v1, v2, (void *) &b0);
     func_02025e2c(&data_020b6468, v1, v2, 0xb01);
     return 0;
 }
@@ -521,14 +521,14 @@ s32 func_ov003_02102a88(struct Unkov003_02102e28 *a0) {
     v3 = a0->mUnk_0c;
     if (v1 == 0) {
         v4 = func_02023648(&data_020b6468, 0xf3);
-        func_02025dfc(&data_020b6468, 0xf3, v4, &b0);
+        func_02025dfc((struct Unk020b6468_2 *) &data_020b6468, 0xf3, v4, (void *) &b0);
         func_02025e2c(&data_020b6468, 0xf3, v4, v3);
     }
     return 0;
 }
 
 s32 func_ov003_02102afc(s32 *a0) {
-    func_0201df40((u8 *) &data_020b4da4, *a0);
+    func_0201df40((struct Unk0201df40 *) &data_020b4da4, *a0);
     return 0;
 }
 
@@ -956,12 +956,11 @@ struct Unkov003_02102e44Z {
     /* e48 */ s32 mUnk_e48;
 };
 
-s32 func_02063814(...);
 
 s32 func_ov003_02102e44(s32 *a0) {
     struct Unkov003_02102e44Z *v1;
 
-    func_02063814(((u8 *) &data_020c15a8), *a0);
+    func_02063814((struct Unk02063814Z *) ((u8 *) &data_020c15a8), *a0);
     v1 = (*(struct Unkov003_02102e44Z **) &data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 | 0x800;
     return 0;
@@ -1278,7 +1277,7 @@ s32 func_ov003_02102f88(struct Unkov003_02102e28 *a0) {
         b0.x = a0->mUnk_04 << 0xc;
         b0.y = a0->mUnk_08 << 0xc;
         b0.z = v2->mUnk_1dc.z;
-        func_ov003_02111408(v2, &b0, v1);
+        func_ov003_02111408((struct Unkov003_0210a16c_6 *) v2, (struct Unkov003_02111408 *) &b0, v1);
     }
     return 0;
 }
@@ -1553,7 +1552,7 @@ s32 func_ov003_02102fe0(struct Unkov003_02102fe0 *a0) {
             sp0.mUnk_04 = a0->mUnk_08 << 0xc;
         }
         sp0.mUnk_08 = -(a0->mUnk_0c << 0xc);
-        ((s32(*)(...)) func_ov003_02111408)(v2, &sp0, v1);
+        func_ov003_02111408((struct Unkov003_0210a16c_6 *) v2, (struct Unkov003_02111408 *) &sp0, v1);
     }
     return 0;
 }

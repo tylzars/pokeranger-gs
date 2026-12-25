@@ -80,9 +80,9 @@ extern "C" void AdvanceMessageBoxSlideIn(TaskEntry *a0, void *a1) {
     }
     PlaceMessageBox(data_ov004_022afe8c[gMessageBox->mUnk_1c][1]);
     if (gMessageBox->mUnk_1c == 5) {
-        gMessageBox->mUnk_14 = func_ov004_022988b4(0, AdvanceMessageBoxTimed, 0, 0x78);
+        gMessageBox->mUnk_14 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) AdvanceMessageBoxTimed, 0, (u32) 0x78);
     } else {
-        gMessageBox->mUnk_14 = func_ov004_022988b4(0, func_ov004_0229269c, 0, 0x78);
+        gMessageBox->mUnk_14 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0229269c, 0, (u32) 0x78);
     }
     func_ov004_0229895c(1, a0);
 }

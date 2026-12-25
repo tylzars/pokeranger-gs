@@ -1,4 +1,5 @@
 #include "types.h"
+#include "code_0207a280.h"
 
 struct Unk0207a280 {
     /* 00 */ s32 mUnk_00;
@@ -79,7 +80,7 @@ void func_0207a2a8(struct Unk0207a2a8 *a0, s32 a1, struct Unk020aa2e0_3 *a2) {
     a0->mUnk_12 = v1;
 }
 
-void func_0207a2f0(struct Unk0207a2f0_3 *a0, s32 a1, struct Unk020aa2e0_3 *a2) {
+void func_0207a2f0(struct Unk0207a2f0_3 *a0, void *a1, struct Unk020aa2e0_3 *a2) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2->mUnk_00 >> 8;
     a0->mUnk_18 = ((struct { u32 f : 4; } *) &a2->mUnk_00)->f;

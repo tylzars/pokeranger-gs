@@ -27,5 +27,3 @@ s32 func_ov027_020dadd4(void);
 s32 func_ov027_020dae00(void);
 s32 func_ov027_020dae2c(void);
 ParentParameter *func_ov027_020da4c4(void);
-struct Unkov027_020eacdc *func_ov027_020da4d0(void);
-u32 func_ov027_020da4dc(void);

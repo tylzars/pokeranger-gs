@@ -291,7 +291,6 @@ void UnkStruct_020d105c::func_ov026_020d11a4() {
     func_ov026_020d1110();
 }
 
-s32 _Znwm(...);
 
 UnkStruct_020d11c0::UnkStruct_020d11c0(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                                        s32 a10) {
@@ -392,7 +391,6 @@ struct Unkov026_020d14a8_2 {
 };
 
 extern u8 data_ov026_020e62b0[];
-s32 func_ov026_020d1674(...);
 
 struct Unkov026_020d14a8_2 *func_ov026_020d14a8(struct Unkov026_020d14a8_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
                                                 s32 a6, s32 a7, s32 a8) {
@@ -409,7 +407,7 @@ struct Unkov026_020d14a8_2 *func_ov026_020d14a8(struct Unkov026_020d14a8_2 *a0, 
     a0->mUnk_30 = a8;
     a0->mUnk_1c = func_02017408((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c);
     a0->mUnk_20 = func_020174a8((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c);
-    func_ov026_020d1674(a0);
+    func_ov026_020d1674((struct Unkov026_020d1674Z *) a0);
     return a0;
 }
 
@@ -475,16 +473,16 @@ struct Unkov026_020d1544Z {
 // non-matching: size, frame: 28 bytes larger (0x144 vs 0x128); 54 words differ (first +0x0)
 static inline void Unkov026_020d1544SetScale(struct Unkov026_020d1544Z *a0, s32 x, s32 y) {
     if (a0->mUnk_30 != 0) {
-        ((s32(*)(...)) func_02016ffc)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
+        func_02016ffc((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
     } else {
-        ((s32(*)(...)) func_02016d1c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
+        func_02016d1c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
     }
 }
 static inline void Unkov026_020d1544SetMode(struct Unkov026_020d1544Z *a0, s32 m) {
     if (a0->mUnk_30 != 0) {
-        ((s32(*)(...)) func_02016fb8)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, m);
+        func_02016fb8((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, m);
     } else {
-        ((s32(*)(...)) func_02016d6c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, m);
+        func_02016d6c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, m);
     }
 }
 void func_ov026_020d1544(struct Unkov026_020d1544Z *a0) {
@@ -493,7 +491,7 @@ void func_ov026_020d1544(struct Unkov026_020d1544Z *a0) {
     }
     if (a0->mUnk_10 >= a0->mUnk_14) {
         Unkov026_020d1544SetScale(a0, 0x1000, 0x1000);
-        ((struct Unk0201a5f8_17 * (*) (...)) func_0201734c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c,
+        func_0201734c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_1c,
                                                             a0->mUnk_20);
         a0->mUnk_18 = 1;
         return;
@@ -506,7 +504,7 @@ void func_ov026_020d1544(struct Unkov026_020d1544Z *a0) {
     Unkov026_020d1544SetScale(a0, v, v);
     s32 x = a0->mUnk_1c - (((v * a0->mUnk_28) >> 0xc) - a0->mUnk_28) / 2;
     s32 y = a0->mUnk_20 - (((v * a0->mUnk_2c) >> 0xc) - a0->mUnk_2c) / 2;
-    ((struct Unk0201a5f8_17 * (*) (...)) func_0201734c)(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
+    func_0201734c((struct Unk02016c84Y *) a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, x, y);
     a0->mUnk_10++;
 }
 

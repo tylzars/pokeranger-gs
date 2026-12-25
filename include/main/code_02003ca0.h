@@ -4,6 +4,8 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0205c000.h"
 
+struct Unk02003a90_3;
+struct Unk02003ca0_2;
 struct Unk02003dd8;
 struct Unk02003e50;
 struct Unk02004304;
@@ -244,6 +246,7 @@ extern struct Unk020bd358 data_020bd358;
 extern u8 data_020bd35c[];
 extern struct Unk0206297c data_020bd52c;
 
+s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90_3 *a3);
 s32 func_02003dd8(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1);
 s32 func_02003e50(struct Unk02003dd8 *a0, struct Unk02003dd8 *a1, struct Unk02003e50 *a2);
 s32 func_02004228(struct Unk020b6208 *a0);

@@ -4,6 +4,8 @@
 #include "main/code_020179ac.h"
 #include "main/code_0203e6e4.h"
 
+struct Unk02062400_3;
+struct Unkov026_020db858Y;
 struct Unk01ff8050B;
 struct Unk02010668;
 struct Unk02016538;
@@ -30,8 +32,8 @@ struct Unk02062474 {
 };
 
 void func_ov026_020db554(s32 a0);
-void func_ov026_020db858(void *a0, s32 a1);
+void func_ov026_020db858(struct Unkov026_020db858Y *a0, s32 a1);
 void func_ov026_020dbaac(UnkStruct_020dc1ec *a0);
-s32 func_ov026_020dbbc0(struct Unk02062474 *a0, s32 a1);
+s32 func_ov026_020dbbc0(struct Unk02062400_3 *a0, s32 a1);
 void func_ov026_020dbc54(s32 a0, s32 a1, s32 a2);
 void func_ov026_020dbcc0(s32 a0, s32 a1, s32 a2);

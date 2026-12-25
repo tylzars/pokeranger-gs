@@ -3,6 +3,7 @@
 #include "ov004/edit.h"
 #include "ov004/code_0228756c.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void PrintEditText(void);
 extern struct Edit *gEdit;
@@ -11,7 +12,6 @@ BOOL func_ov004_02287bc0(void);
 void SetEditKeyboardRemoveCharEnabled(u8 canRemove);
 void func_ov004_02287730(void);
 void StartSoundSeq(u32 index);
-void func_ov004_02281b5c(void (*callback)(void));
 void SetEditKeyboardAddCharEnabled(u8 canAdd);
 u8 GetEditKeyboardInput(void);
 

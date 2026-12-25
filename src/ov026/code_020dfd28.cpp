@@ -27,6 +27,9 @@
 #include "registers.h"
 #include "main/code_02016094.h"
 #include "main/code_02016d6c.h"
+#include "main/code_0200fbcc.h"
+#include "main/code_02011414.h"
+#include "main/code_02012fe8.h"
 
 struct Unk02009064_2 {
     /* 00 */ u8 pad_00[0x28];
@@ -52,10 +55,9 @@ struct Unkov026_020dfd88Z {
     /* 23c4 */ s32 mUnk_23c4;
 };
 
-s32 func_0206255c(...);
 
 void func_ov026_020dfd88(struct Unkov026_020dfd88Z *a0) {
-    func_0206255c(a0);
+    ((UnkStruct_02061d18 *) a0)->UnkStruct_02061d18::func_v5();
     func_0201831c(a0->mUnk_23c4);
 }
 
@@ -68,7 +70,7 @@ s32 func_0206256c(...);
 
 void func_ov026_020dfda4(struct Unkov026_020dfda4 *a0) {
     func_0206256c(a0);
-    func_02018320(a0->mUnk_23c4);
+    func_02018320((struct Unk02018320_2 *) a0->mUnk_23c4);
 }
 
 void func_ov026_020dfdc0(UnkStruct_020dfbb0 *a0, s32 a1) {
@@ -290,21 +292,12 @@ struct Unkov026_020dff28Y {
 
 s32 func_020624e4(...);
 s32 func_020445fc(...);
-s32 _Znwm(...);
-s32 func_02016094(...);
 s32 func_ov026_020e0d40(...);
 
 typedef s32 (*FN)(...);
 extern u8 data_020a28f4[];
 extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
-s32 G2x_SetBlendAlpha_(...);
-s32 G3X_SetClearColor(...);
-s32 func_0200e724(...);
-s32 func_02011854(...);
-s32 func_02013730(...);
-s32 func_02011524(...);
-s32 func_02010668(...);
 
 void UnkStruct_020dfbb0::func_v23() {
     s32 v1;
@@ -316,7 +309,7 @@ void UnkStruct_020dfbb0::func_v23() {
             mUnk_24f0[v1] = NULL;
         }
     }
-    func_02017d5c((struct Unk02017d5cU *) mUnk_23c4);
+    func_02017d5c((struct Unk02017d5cU_2 *) mUnk_23c4);
     if (mUnk_23c4 != NULL) {
         delete mUnk_23c4;
         mUnk_23c4 = NULL;

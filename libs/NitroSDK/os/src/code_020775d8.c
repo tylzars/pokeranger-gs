@@ -5,6 +5,10 @@
 #include "code_0207769c.h"
 #include "code_02076f40.h"
 #include "os_thread.h"
+#include "code_020775d8.h"
+
+OSIntrMode OS_DisableInterrupts(void);
+OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
 struct Unk02077058_10 {
     /* 00 */ struct Unk020cfca8 *mUnk_00;

@@ -23,6 +23,7 @@
 #include "main/code_0200e724.h"
 #include "main/code_0204f000.h"
 #include "main/code_02065000.h"
+#include "code_02070dfc.h"
 
 struct Unkov025_020d1fc8 data_ov025_020d2b50;
 u8 data_ov025_020d2c60[688];
@@ -48,7 +49,7 @@ s32 func_ov025_020d0dbc(s32 *a0) {
 
     v1 = func_ov025_020d0a98(*a0);
     if (v1 != 0) {
-        func_ov025_020d1f4c(v1, 2);
+        func_ov025_020d1f4c((struct Unkov025_020d1f4c *) v1, 2);
     }
     return 0;
 }
@@ -198,7 +199,7 @@ s32 func_ov025_020d0f70(struct Unkov025_020d0b0c *a0) {
     UnkStruct_0211d980 *v2;
 
     v1 = a0->mUnk_08;
-    v2 = func_ov025_020d1520(data_ov025_020d2b10.mUnk_148, a0->mUnk_00, a0->mUnk_04);
+    v2 = (UnkStruct_0211d980 *) func_ov025_020d1520((struct Unk020c15a8_12 *) data_ov025_020d2b10.mUnk_148, (s32) a0->mUnk_00, (s32) a0->mUnk_04);
     if (v2 != 0) {
         v2->mUnk_130 = v1;
     }
@@ -217,7 +218,7 @@ s32 func_ov025_020d0fb0(struct Unkov025_020d0fb0Z *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov025_020d0a98(a0->mUnk_00);
     if (v2 != 0) {
-        v3 = func_02021700(data_ov025_020d2c60);
+        v3 = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) data_ov025_020d2c60);
         func_02065940(&v2->mUnk_5e4, v2->mUnk_608, 0x80);
         func_02065970((UnkStruct_02065970 *) &v2->mUnk_5e4);
         func_020667e0(&v2->mUnk_5e4, v3, v1);
@@ -514,8 +515,8 @@ void func_ov025_020d1404(struct Unkov025_020d1404Z_2 *a0) {
     s32 v1 = 1;
     v2 = 0;
     while (v2 < a0->mUnk_04) {
-        v3 = ((struct Unkov025_020d1404X * (*) (...)) func_02012934)(a0, 0, 1);
-        ((s32(*)(...)) func_ov025_020d17a8)(v3);
+        v3 = (struct Unkov025_020d1404X *) func_02012934((struct Unk02012934B *) a0, 0, 1);
+        func_ov025_020d17a8((UnkStruct_ov025_020d15fc *) v3);
         ((UnkVirtuals *) v3)->func_v7();
         v3->mUnk_08 = 0;
         v3->mUnk_08 |= v2 | 0x10000000;

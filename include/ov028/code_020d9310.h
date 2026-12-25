@@ -141,6 +141,5 @@ public:
     /* 0 */ u8 pad_00[0x10];
 };
 
-s32 func_ov028_020d2b2c(struct Unkov028_020d98e8B *a0);
 void func_ov028_020d97d0(UnkStruct_020d9224 *a0, struct Unkov028_020d8fd8Z *a1);
 void func_ov028_020d9950(UnkStruct_020d982c *a0, struct Unkov028_020d98e8B *a1);

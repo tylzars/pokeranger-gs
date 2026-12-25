@@ -5,6 +5,7 @@
 #include "main/code_02012314.h"
 #include "ov028/code_020d4e70.h"
 
+struct Unkov028_020d3e2cZ;
 struct Unk01ff8050B;
 struct Unk020031ac;
 class UnkStruct_0211d438;
@@ -203,7 +204,7 @@ s32 func_ov028_020d3d9c(s32 a0);
 s32 func_ov028_020d3db8(s32 a0);
 s32 func_ov028_020d3dd4(s32 a0);
 s32 func_ov028_020d3df4(s32 a0);
-void func_ov028_020d3e2c(UnkStruct_0211d438 *a0);
+s32 func_ov028_020d3e2c(struct Unkov028_020d3e2cZ *a0);
 s32 func_ov028_020d34e4(struct Unkov028_020d34e4 *a0);
 s32 func_ov028_020d35e4(struct Unkov028_020d35e4 *a0);
 s32 func_ov028_020d3624(s32 *a0);

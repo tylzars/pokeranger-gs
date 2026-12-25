@@ -6,6 +6,15 @@ struct Unk020b617c_33;
 struct Unk0205aab0;
 #include "main/code_02012314.h"
 
+struct Unk0205b3b4_2;
+struct Unk0205b46c;
+struct Unk0205b424Z;
+struct Unk0205b2d0;
+struct R6Part_2;
+struct Unk0205b1f8_2;
+struct Unk0205b08c_2;
+struct Unk0205afe4X;
+struct Unk0205af14X;
 struct Unk020291bcB;
 struct Unk0205ac44;
 struct Unk0205ae88Z;
@@ -104,17 +113,27 @@ public:
     /* 523 */ u8 pad_523[0x1];
 };
 
-s32 func_0205ac44(struct Unk020bd31c *a0, struct Unk0205ac44 *a1, s32 a2);
+s32 func_0205ac44(struct Unk020b617c_33 *a0, struct Unk0205ac44 *a1, s32 a2);
 s32 func_0205adb4(struct Unk020bd31c *a0, s32 a1, s32 a2, s32 a3);
-void func_0205add8(void *a0, s32 a1);
+void func_0205add8(struct Unk020b617c_33 *a0, s32 a1);
 s32 func_0205aab0(struct Unk020b617c_33 *a0, struct Unk0205aab0 *a1, s32 a2);
-s32 func_0205ae88(struct Unk0205ae88Z *a0);
+s32 func_0205ae88(struct Unk020b617c_33 *a0);
 void func_0205aea4(struct Unk0205aea4 *a0, s32 a1);
 void func_0205aec4(struct Unk0205aec4Y *a0);
+s32 func_0205af14(struct Unk0205af14X *a0, s32 a1, s32 a2, s32 a3);
+s32 func_0205afe4(struct Unk0205afe4X *a0, s32 a1, s32 a2, s32 a3);
+void func_0205b08c(struct Unk0205b08c_2 *a0, s32 a1);
+void func_0205b16c(s32 a0);
+void func_0205b1f8(struct Unk0205b1f8_2 *a0, s32 a1, s32 a2, s32 a3);
+void func_0205b270(s32 a0, R6Part_2 a1, s32 a2);
 void func_0205b294(struct Unk0205b294 *a0, s32 a1);
+void func_0205b2d0(struct Unk0205b2d0 *a0, s32 a1, s32 a2);
 void func_0205b3b4(struct Unk0205b3b4 *a0, s32 a1);
 void func_0205b3bc(struct Unk0205b3bc *a0, s32 a1);
 void func_0205b3ec(struct Unk0205b3ec *a0, s32 a1, s32 a2);
+void func_0205b424(struct Unk0205b424Z *a0, s32 a1, s32 a2);
+void func_0205b46c(struct Unk0205b46c *a0, s32 a1);
+void func_0205b4b8(struct Unk0205b3b4_2 *a0, s32 a1);
 void func_0205b4f0(u8 *a0, s32 a1, s32 a2, s32 a3, s16 a4);
 void func_0205b61c(void);
 void func_0205b620(struct Unkov002_0210d3ecD *a0, s32 a1);

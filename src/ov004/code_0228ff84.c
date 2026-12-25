@@ -6,6 +6,8 @@
 #include "code_02079d64.h"
 #include "code_02085554.h"
 
+void _Z19func_ov004_0229007cP15WirelessMessage(WirelessMessage *a0);
+
 struct Unkov004_0228fe84 {
     /* 00 */ u8 pad_00[0x1];
 };

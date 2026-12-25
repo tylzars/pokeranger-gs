@@ -555,7 +555,6 @@ void func_02012ae0(struct Unk02012ae0_8 *a0) {
 extern u8 data_020a28f4[];
 extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
-s32 _Znwm(...);
 
 void UnkStruct_02012764::func_v6(s32 a1) {
     u32 i;
@@ -832,7 +831,7 @@ struct Unk02012e70_6 {
     /* 20 */ s32 *mUnk_20;
 };
 
-s32 func_02012e70(struct Unk02012e70_6 *a0, s32 a1) {
+s32 func_02012e70(struct Unk02012e70_6 *a0, struct Unk02051784Z *a1) {
     u32 v2;
     s32 v91;
 
@@ -841,7 +840,7 @@ s32 func_02012e70(struct Unk02012e70_6 *a0, s32 a1) {
     }
     for (v2 = 0; v2 < a0->mUnk_04; v2++) {
         v91 = a0->mUnk_08[v2];
-        if (v91 == a1) {
+        if (v91 == (s32) a1) {
             return v2;
         }
     }

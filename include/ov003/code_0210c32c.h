@@ -2,6 +2,11 @@
 
 #include "types.h"
 
+struct Unkov003_0210cf10Y;
+struct Unkov003_0210cbb4W;
+struct Unkov003_0210caf0_2;
+struct Unkov003_0210c9dcZ;
+struct Unkov003_0210c91cZ;
 struct Unk01ff8050B;
 class UnkStruct_0210bee0;
 struct Unkov003_0210a16c;
@@ -43,9 +48,13 @@ struct Unkov003_0210d338Y {
 
 void func_ov003_0210c32c(UnkStruct_0210bee0 *a0);
 void func_ov003_0210c534(UnkStruct_0210bee0 *a0);
-void func_ov003_0210caf0(struct Unkov003_0210caf0 *a0);
+void func_ov003_0210caf0(struct Unkov003_0210caf0_2 *a0);
 void func_ov003_0210c6e4(struct Unkov003_0210a16c *a0, s32 a1);
 void func_ov003_0210c870(s32 a0, s32 a1);
+void func_ov003_0210c91c(struct Unkov003_0210c91cZ *a0);
+s32 func_ov003_0210c9dc(struct Unkov003_0210c9dcZ *a0);
+s32 func_ov003_0210cbb4(struct Unkov003_0210cbb4W *a0);
+void func_ov003_0210cf10(struct Unkov003_0210cf10Y *a0, s32 a1);
 
 /* pairs, one list per entry of the two tables below */
 struct Unkov003_0210c870 {

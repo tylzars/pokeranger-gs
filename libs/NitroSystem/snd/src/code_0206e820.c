@@ -1,6 +1,6 @@
 #include "code_0206e820.h"
+#include "code_0206ec74.h"
 
-SNDWaveArc *func_0206ee24(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
 NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo);
 SNDWaveArc *func_0206edb8(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
 void *NNS_SndArcGetFileAddress(u32 fileId);
@@ -169,7 +169,7 @@ NNSSndArcLoadResult NNSi_SndArcLoadWaveArc(s32 waveArcNo, u32 loadFlag, NNSSndHe
     }
     if (loadFlag & 4) {
         if (waveEntry->mFlags & 1) {
-            loadedWaveArc = func_0206ee24(waveEntry->mFileId, heap, bSetAddr);
+            loadedWaveArc = (SNDWaveArc *) func_0206ee24(waveEntry->mFileId, heap, bSetAddr);
         } else {
             loadedWaveArc = func_0206edb8(waveEntry->mFileId, heap, bSetAddr);
         }

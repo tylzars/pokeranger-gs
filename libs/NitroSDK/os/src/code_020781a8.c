@@ -1,12 +1,13 @@
 #include "code_020781a8.h"
 
+s32 func_020783a8(s32 a0);
+
 asm void OS_SetProtectionRegion1(u32 param);
 void OS_SetArenaLo(OSArenaId id, void *newLo);
 void OS_SetArenaHi(OSArenaId id, void *newHi);
 void *OS_GetInitArenaLo(OSArenaId id);
 extern ArenaState sArenaState;
 u32 OS_GetConsoleType(void);
-void *func_020783a8(OSArenaId id);
 asm void OS_SetProtectionRegion2(u32 param);
 void OS_InitLock(void);
 void OS_InitVAlarm(void);

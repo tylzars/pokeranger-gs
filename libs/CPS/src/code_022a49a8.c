@@ -3,6 +3,8 @@
 #include "code_022a33fc.h"
 #include "code_022a3c48.h"
 #include "code_022a4400.h"
+#include "code_022a49a8.h"
+#include "code_022a3454.h"
 
 struct Unk02077058_8 {
     /* 00 */ struct Unk020cfca8 *mUnk_00;
@@ -107,7 +109,6 @@ struct Unkov004_022f2c7c_8 {
 };
 
 extern struct Unkov004_022f2c7c_8 gSendFailed;
-s32 func_ov004_022a3454();
 s32 func_ov004_022a4600();
 s32 func_ov004_022a44f8();
 
@@ -168,12 +169,12 @@ s32 func_ov004_022a4aa4(void) {
     void *v1;
     u8 *v2;
 
-    ((s32(*)()) CPS_SocUse)();
-    ((s32(*)()) CPS_SocDatagramMode)();
-    ((s32(*)()) func_ov004_022a3454)(0x44, 0x43, (*(struct Unkov004_022a4aa4Z *) &gSendFailed).mUnk_20);
+    CPS_SocUse();
+    CPS_SocDatagramMode();
+    func_ov004_022a3454(0x44, 0x43, (*(struct Unkov004_022a4aa4Z *) &gSendFailed).mUnk_20);
     v1 = data_ov004_022f31d2;
     v2 = func_ov004_022a4274(v1, 7, 0);
     *v2 = 0xff;
-    ((s32(*)()) func_ov004_022a3d1c)(v1, ((s32(*)()) pad_mem)(0, 0x12c, v2 + 1, v2 + 1 - (s32) v1) - (s32) v1);
+    func_ov004_022a3d1c(v1, pad_mem(0, 0x12c, v2 + 1, v2 + 1 - (s32) v1) - (s32) v1);
     return ((s32(*)()) CPS_SocRelease)();
 }

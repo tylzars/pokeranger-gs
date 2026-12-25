@@ -10,6 +10,13 @@
 #include "os_reset.h"
 #include "code_0208c304.h"
 #include "ctrdg_init.h"
+#include "code_0207699c.h"
+#include "code_020793dc.h"
+
+void DC_InvalidateRange(void *addr, u32 size);
+void DC_FlushAll(void);
+void MIi_CpuCopy32(const void *src, void *dest, u32 size);
+void WaitByLoop(u32 count);
 
 u8 data_020cf584[188];
 struct Unk020cf640 data_020cf640;

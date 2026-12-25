@@ -5,6 +5,7 @@
 #include "main/code_02010000.h"
 #include "main/code_02012314.h"
 
+struct Unkov023_020d2f58;
 struct Unk01ff8050B;
 struct Unkov023_020d2654;
 struct Unkov023_020d3288B;
@@ -60,4 +61,4 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
-void func_ov023_020d2f58(UnkStruct_020d2768 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov023_020d2f58(struct Unkov023_020d2f58 *a0, s32 a1, s32 a2, s32 a3);

@@ -1,9 +1,9 @@
 #include "code_022a4950.h"
+#include "code_022a3454.h"
+#include "code_022a4434.h"
 
 void CPS_SocRelease(void);
-void func_ov004_022a3454(int ownPort, u16 remotePort, int remoteAddress);
 s32 func_ov004_022a4600(u32 queryId, s32 retry);
-u32 func_ov004_022a4434(void);
 void CPS_SocUse(void);
 void CPS_SocDatagramMode(void);
 

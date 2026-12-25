@@ -33,15 +33,13 @@ void func_ov004_02283214(void) {
     PM_ForceToPowerOff();
 }
 
-s32 func_ov004_022832fc(...);
-s32 func_ov004_02283500(...);
 
 void func_ov004_02283248(void) {
     func_ov004_0228327c();
     LoadHlScr(0x11);
     func_ov004_0227da28(0x3a, -1, 0);
     func_ov004_022832fc();
-    ((s32(*)(...)) func_ov004_02281b5c)(func_ov004_02283500);
+    func_ov004_02281b5c(func_ov004_02283500);
 }
 
 void func_ov004_0228327c(void) {
@@ -107,13 +105,13 @@ void func_ov004_022832fc(void) {
     u8 sp2e[42];
     struct Unkov004_022832fcX sp68;
 
-    v1 = ((struct Unkov004_02296dfc_3 * (*) (...)) func_ov004_02296bfc)(0, 0);
-    ((s32(*)(...)) OS_GetMacAddress)(&sp14);
-    ((s32(*)(...)) func_02076f0c)(sp1a, 0x14, data_ov004_022b1ff8, sp14.mUnk_00, sp14.mUnk_01, sp14.mUnk_02,
+    v1 = (struct Unkov004_02296dfc_3 *) func_ov004_02296bfc(0, 0);
+    OS_GetMacAddress(&sp14);
+    func_02076f0c(sp1a, 0x14, data_ov004_022b1ff8, sp14.mUnk_00, sp14.mUnk_01, sp14.mUnk_02,
                                   sp14.mUnk_03, *(u8 *) ((u8 *) &sp14 + 4), *(u8 *) ((u8 *) &sp14 + 5));
-    ((s32(*)(...)) func_ov004_022983fc)(sp2e, sp1a, 0x14);
-    ((s32(*)(...)) func_ov004_0229701c)(v1, 8, 0x40, 0xf0, 0x1c, 2, 0x480, sp2e);
-    ((s32(*)(...)) DWCi_BM_GetWiFiInfo)(&sp68);
+    func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
+    func_ov004_0229701c((struct Unkov004_02296dfc *) v1, 8, 0x40, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
+    DWCi_BM_GetWiFiInfo((DWCWiFiInfo *) &sp68);
     v2 = sp68.mUnk_04;
     v3 = sp68.mUnk_00;
     if (v2 != 0 || v3 != 0) {
@@ -129,15 +127,15 @@ void func_ov004_022832fc(void) {
             v7 = (s32) v10;
             v8 = (s32) (v10 >> 32);
         }
-        ((s32(*)(...)) func_02076f0c)(sp1a, 0x14, data_ov004_022b2018, sp58.mUnk_00[0], sp58.mUnk_04, sp58.mUnk_08,
+        func_02076f0c(sp1a, 0x14, data_ov004_022b2018, sp58.mUnk_00[0], sp58.mUnk_04, sp58.mUnk_08,
                                       sp58.mUnk_0c);
-        ((s32(*)(...)) func_ov004_022983fc)(sp2e, sp1a, 0x14);
+        func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     } else {
-        ((s32(*)(...)) func_02076f0c)(sp1a, 0x14, data_ov004_022b202c, 0);
-        ((s32(*)(...)) func_ov004_022983fc)(sp2e, sp1a, 0x14);
+        func_02076f0c(sp1a, 0x14, data_ov004_022b202c, 0);
+        func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     }
-    ((s32(*)(...)) func_ov004_0229701c)(v1, 8, 0x78, 0xf0, 0x1c, 2, 0x480, sp2e);
-    ((s32(*)(...)) func_ov004_02297188)(v1);
+    func_ov004_0229701c((struct Unkov004_02296dfc *) v1, 8, 0x78, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
+    func_ov004_02297188((struct Unkov004_02296dfc_4 *) v1);
 }
 
 void func_ov004_02283500(void) {

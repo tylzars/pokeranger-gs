@@ -28,11 +28,11 @@ void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
     v1 = v0->mUnk_00;
     if (v1 == 0x20000000) {
-        func_02065100(data_020a95b0, v1, a2, a3);
+        func_02065100((s32) data_020a95b0, (s32) v1, (s32) a2, (s32) a3);
         return;
     }
     if (v1 != 0x20) {
-        func_02065100(data_020a95cc, v1, a2, a3);
+        func_02065100((s32) data_020a95cc, (s32) v1, (s32) a2, (s32) a3);
         return;
     }
     v0->mUnk_00 = v1 + a0;

@@ -78,7 +78,6 @@ public:
 
 struct UnkStruct_020fb4f0B;
 struct UnkStruct_0200c704;
-struct UnkStruct_0200cdcc;
 struct UnkStruct_020f8854;
 struct Unk02010668;
 struct Unkov002_020f9f3cB;

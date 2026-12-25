@@ -177,7 +177,7 @@ s32 func_0200a59c(s32 a0, struct Unk0200a084 *a1);
 s32 func_0200a6e4(s32 a0, struct Unk0200a084 *a1);
 void *func_0200a82c(void *a0);
 void *func_0200a854(void *a0);
-void func_0200a894(s32 a0);
+void func_0200a894(struct Unk0200a910 *a0);
 s32 func_0200a8b8(void *a0, void *a1, s32 a2, u8 *a3);
 void func_0200a8e0(void *a0);
 void func_0200a8f0(void *a0);

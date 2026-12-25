@@ -5,6 +5,9 @@
 #include "code_022a0a28.h"
 #include "code_02078944.h"
 #include "code_020779a0.h"
+#include "code_022a0ae8.h"
+
+s32 func_ov004_022a0988(s32 a0);
 
 struct Unkov004_022f2d06_10 {
     /* 00 */ u16 mUnk_00;

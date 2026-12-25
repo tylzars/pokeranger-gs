@@ -8,6 +8,7 @@
 #include "ov003/code_02112084.h"
 #include "main/code_0200ab40.h"
 
+struct Unkov003_0210919cX;
 struct Unkov003_020d2284;
 class UnkStruct_021082c8;
 class UnkStruct_02109598;
@@ -52,11 +53,6 @@ struct Unkov003_02109744V {
     /* 23b0 */ struct Unkov003_020d2284 *mUnk_23b0;
 };
 
-struct Unkov003_02109c6cZ {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 (*mUnk_04)(...);
-};
-
 struct Unkov003_02109744Z {
     /* 00 */ s16 mUnk_00[16];
     /* 20 */ u8 mUnk_20;
@@ -71,7 +67,7 @@ struct Unkov003_02109598 {
     /* 94 */ s32 mUnk_94;
 };
 
-s32 func_ov003_0210919c(UnkStruct_021082c8 *a0, s32 a1, s32 a2, s32 a3);
+s32 func_ov003_0210919c(struct Unkov003_0210919cX *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov003_021092d0(UnkStruct_021082c8 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_0210945c(s32 a0);
 s32 func_ov003_02109744(UnkStruct_02109598 *a0, struct Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4);

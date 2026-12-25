@@ -34,7 +34,7 @@ void UnkStruct_020507c0::func_v2(s32 a1) {
         func_v7();
         return;
     }
-    func_02050c00(this, a1);
+    func_02050c00((struct Unk02050bd8_2 *) this, a1);
 }
 
 struct Unk02056d9c_3 {
@@ -110,7 +110,6 @@ struct Unk02050bd8_2 {
     /* 272 */ u8 pad_272[0x2];
 };
 
-s32 func_0205167c(...);
 
 void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
     s32 v1;
@@ -207,7 +206,7 @@ void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
     }
     func_02050f2c(a0);
     ((UnkVirtuals *) a0)->func_v25(a1);
-    func_0205167c(a0, a1);
+    ((s32(*)(...)) func_0205167c)(a0, a1);
     if (a0->mUnk_242 == 7) {
         return;
     }

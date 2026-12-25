@@ -1,5 +1,6 @@
 #include "code_0226e72c.h"
 #include "code_022a0034.h"
+#include "code_0226c980.h"
 
 void MakeSOCConfig(const ACHOLD *hold, ACWORK *work, SOCConfig *config);
 void DWCi_AC_SetError(u32 error);
@@ -7,7 +8,6 @@ void *func_ov004_0226c8c8(u32 name);
 extern u32 SOCLiYieldWait;
 s32 func_ov004_0226e9c8(void);
 u32 WCM_GetPhase(void);
-u8 func_ov004_0226c980(void);
 s32 ConnectTestEnd(const ACWORK *work);
 u32 GetIPAddress(ACWORK *work);
 u32 ConnectTestCreate(void);

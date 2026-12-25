@@ -1,5 +1,7 @@
 #include "types.h"
 #include "main/code_02022000.h"
+#include "main/code_0201ef60.h"
+#include "main/code_0201e2f0.h"
 
 struct Unk02056300_63 {
     /* 000 */ struct Unkov002_020fb5a0B *mUnk_00;
@@ -735,8 +737,6 @@ struct Unk0201e4f0_8 {
     /* af0 */ s32 mUnk_af0;
 };
 
-s32 _Z13func_0201ea34i(...);
-s32 _ZN18UnkStruct_020b617c13func_02021c7cEi(...);
 
 // non-matching: size: 4 bytes larger (0x24c vs 0x248); 5 words differ (first +0x94)
 void func_0201ef60(struct Unk0201e4f0_8 *a0) {
@@ -771,7 +771,7 @@ void func_0201ef60(struct Unk0201e4f0_8 *a0) {
         if (v4 == 0) {
             return;
         }
-        _Z13func_0201ea34i(a0);
+        func_0201ea34((struct Unk0201e4f0 *) a0);
         a0->mUnk_af0 = 1;
         return;
     }
@@ -839,7 +839,7 @@ void func_0201ef60(struct Unk0201e4f0_8 *a0) {
             a0->mUnk_04 = 5;
             return;
         case 6:
-            v12 = _ZN18UnkStruct_020b617c13func_02021c7cEi(&data_020b617c, 0x52);
+            v12 = data_020b617c.func_02021c7c(0x52);
             if (v12 != 0) {
                 return;
             }

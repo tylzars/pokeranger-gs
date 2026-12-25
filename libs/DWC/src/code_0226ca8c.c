@@ -4,6 +4,7 @@
 #include "code_0226ddf8.h"
 #include "code_0226ccd0.h"
 #include "code_0226cde0.h"
+#include "code_0226c980.h"
 
 struct Unkov004_022ef340_2 {
     /* 00 */ struct Unkov004_022f464c *mUnk_00;
@@ -47,7 +48,6 @@ s32 func_ov004_0226cac4(void) {
 }
 
 s32 func_ov004_0226c8c8();
-s32 func_ov004_0226c980();
 
 void func_ov004_0226cb64(WMBssDesc *a0) {
     s32 v3;

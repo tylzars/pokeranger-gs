@@ -30,7 +30,7 @@ TaskEntry *func_ov004_0227d1c8(s32 a0) {
     v4->mAttr2 = (v4->mAttr2 & ~0xf000) | (v2 << 0xc);
     v5 = data_ov004_022f1944->mUnk_04;
     v5->mAttr01 = (v5->mAttr01 & 0xfe00ff00) | 0x8b | 0xe60000;
-    v6 = func_ov004_022988b4(1, func_ov004_0227d2d4, 0, 0x78);
+    v6 = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) func_ov004_0227d2d4, 0, (u32) 0x78);
     data_ov004_022f1944->mUnk_00 = v6;
     return v6;
 }

@@ -2,10 +2,12 @@
 #include "ov004/child_wait_session_object.h"
 #include "types.h"
 
+struct Unkov004_02297f74_2;
+struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+void func_ov004_0229895c(u32 a0, TaskEntry *a1);
+
 extern ChildWaitSession *gChildWaitSession;
-void func_ov004_0229895c(u32 listIndex, TaskEntry *entry);
 BOOL func_ov004_02294c58(void);
-TaskEntry *func_ov004_022988b4(u32 listIndex, TaskCallback function, void *arg, u32 priority);
 
 void StartChildWaitStop(void) {
     func_ov004_022988b4(0, &AdvanceChildWaitStop, NULL, 0x78);

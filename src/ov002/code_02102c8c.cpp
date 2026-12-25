@@ -2,6 +2,8 @@
 #include "ov002/code_02101bac.h"
 #include "fixed_arctangent.h"
 #include "ov002/code_020d3a54.h"
+#include "main/code_0201071c.h"
+#include "ov002/code_020ffa8c.h"
 
 void UnkStruct_0210132c::func_ov002_02102c8c(BOOL a1, UnkStruct_020d3fe4 *a2, Unk020031ac *a3, s32 a4, s32 a5) {
     s32 v1;

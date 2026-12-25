@@ -104,4 +104,3 @@ struct Unkov027_020d8ad8 *func_ov027_020d8ad8(s32 a0);
 s32 func_ov027_020d8b08(void);
 s32 func_ov027_020d8b60(void);
 s32 func_ov027_020d8bc8(void);
-void func_ov027_020d8c7c(WirelessMessage *a0);

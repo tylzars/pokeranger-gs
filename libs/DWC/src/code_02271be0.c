@@ -1,7 +1,7 @@
 #include "code_02271be0.h"
 #include "string.h"
+#include "code_02076f0c.h"
 
-int func_02076f0c(void *a0, size_t a1, const char *a2, ...);
 extern char data_ov004_022b058c[4];
 s32 func_ov004_02271d0c(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B *a1, s32 a2);
 

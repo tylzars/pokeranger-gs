@@ -1,11 +1,12 @@
 #include "types.h"
 #include "socket_api_calls.h"
 #include "code_0229fc58.h"
+#include "code_0229fc28.h"
 
 extern s32 SOCLiSocketListTrash;
 
 void func_ov004_0229fc28(s32 a0) {
-    ((s32(*)()) SOCLi_SocketRegisterList)(&SOCLiSocketListTrash, a0);
+    SOCLi_SocketRegisterList((SOCLSocket **) &SOCLiSocketListTrash, (SOCLSocket *) a0);
 }
 
 struct Unkov004_022f2bfc_2 {
@@ -29,5 +30,5 @@ struct Unkov004_022f2bfc_2 {
 extern struct Unkov004_022f2bfc_2 *SOCLiSocketList;
 
 void func_ov004_0229fc40(s32 a0) {
-    ((s32(*)()) SOCLi_SocketUnregisterList)(&SOCLiSocketList, a0);
+    SOCLi_SocketUnregisterList((SOCLSocket **) &SOCLiSocketList, (SOCLSocket *) a0);
 }

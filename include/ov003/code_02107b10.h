@@ -9,6 +9,7 @@
 #include "ov003/code_020ff7fc.h"
 #include "main/code_0200ab40.h"
 
+struct Unkov003_02108344;
 struct Unk01ff8050B;
 struct Unk020a1e78;
 class UnkStruct_021082c8;
@@ -115,4 +116,4 @@ public:
 extern struct Unkov003_0211e228 *data_ov003_0211e228;
 
 struct Unkov003_0211e228 *func_ov003_02107e10(void);
-void func_ov003_02108424(UnkStruct_021082c8 *a0);
+void func_ov003_02108424(struct Unkov003_02108344 *a0);

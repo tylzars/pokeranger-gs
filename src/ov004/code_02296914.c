@@ -3,8 +3,10 @@
 #include "ov004/code_02296914.h"
 #include "types.h"
 
-void func_ov004_0229895c(u32 listIndex, TaskEntry *entry);
-TaskEntry *func_ov004_022988b4(u32 listIndex, TaskCallback function, void *arg, u32 priority);
+struct Unkov004_02297f74_2;
+struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+void func_ov004_0229895c(u32 a0, TaskEntry *a1);
+
 extern BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
 
 u32 StartBlendBrightnessFadeWait(u16 frameCount) {
@@ -13,7 +15,7 @@ u32 StartBlendBrightnessFadeWait(u16 frameCount) {
     if (slot->mEnabled != 0) {
         return 0;
     }
-    slot->mTask = func_ov004_022988b4(1, AdvanceBlendBrightnessFadeWait, slot, 200);
+    slot->mTask = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) AdvanceBlendBrightnessFadeWait, (void *) slot, (u32) 200);
     slot->mFrames = 0;
     slot->mFrameCount = frameCount;
     slot->mEnabled = 1;

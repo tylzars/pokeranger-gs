@@ -1,4 +1,6 @@
 #include "types.h"
+#include "main/code_02012214.h"
+#include "main/code_02012314.h"
 
 struct Unk02012314 {
     /* 00 */ u8 pad_00[0x4];
@@ -19,7 +21,6 @@ struct Unk02012314 {
     /* 40 */ s32 mUnk_40;
 };
 
-s32 _Z13func_02012314P11Unk02012214j(...);
 
 // non-matching: size: 4 bytes smaller (0xfc vs 0x100); 12 words differ (first +0xc)
 void func_02012214(struct Unk02012314 *a0, u32 a1) {
@@ -52,7 +53,7 @@ void func_02012214(struct Unk02012314 *a0, u32 a1) {
         return;
     }
     if (a0->mUnk_18) {
-        a0->mUnk_22 = _Z13func_02012314P11Unk02012214j(a0, a1);
+        a0->mUnk_22 = func_02012314((struct Unk02012214 *) a0, a1);
     }
     a0->mUnk_14 = a1;
     a0->mUnk_24 = a0->mUnk_28 = 0;

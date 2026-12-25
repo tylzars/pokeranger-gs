@@ -1,12 +1,12 @@
 #include "ov004/code_0228f1e8.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void ClearDispcntBits(int screen, u32 bits);
 void ReleaseAnimatedIcon(void);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 void func_ov004_0228e9b0(void);
 extern u8 gUsbExitKind;
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_02281b6c(u32 first, u32 second);
 BOOL func_ov004_0227d510(void);
 BOOL HideSubScreenMessage(void);

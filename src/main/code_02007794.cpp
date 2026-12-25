@@ -25,7 +25,7 @@ void func_02007794(void *a0) {
     v0->mUnk_00++;
     v0->mUnk_00++;
     v0->mUnk_04 = v0->mUnk_00;
-    v0->mUnk_00 = (u8 *) ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x100010b, v4);
+    v0->mUnk_00 = (u8 *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x100010b, v4);
     v0->mUnk_08 = 1;
 }
 
@@ -93,12 +93,12 @@ void func_020077f4(struct Unk0200747c_3 *a0, struct Unk0200747cB_3 *a1, s32 a2, 
         }
         if (v4 == 0x5b) {
             if (v3(a0) == 0x45) {
-                ((s32(*)(...)) func_020078c8)(a0);
+                func_020078c8((struct Unk020078c8Z *) a0);
             }
         } else {
             {
                 s32 x = a0->mUnk_1c +
-                        ((s32(*)(...)) func_0206bab4)(a1->mUnk_00, v2, a0->mUnk_18, a0->mUnk_1c, a0->mUnk_20, v4);
+                        func_0206bab4((Unk0206af0cC *) a1->mUnk_00, (NNSG2dFont *) v2, a0->mUnk_18, a0->mUnk_1c, a0->mUnk_20, v4);
                 x += v1;
                 a0->mUnk_1c = x;
             }
@@ -280,8 +280,6 @@ struct Unk02007c64Z {
 
 typedef s32 (*FN)(...);
 extern u8 data_02096b7c[];
-s32 func_02008a74(...);
-s32 func_02007f78(...);
 
 // non-matching: size: 12 bytes smaller (0x308 vs 0x314); 28 words differ (first +0x78)
 s32 func_02007c64(s32 a0) {
@@ -312,7 +310,7 @@ s32 func_02007c64(s32 a0) {
     if (v1 == 0) {
         return v1;
     }
-    func_02008a74(a0);
+    func_02008a74((struct Unk02007c64 *) a0);
     v2 = *(s32 *) ((u8 *) a0 + 0x9c);
     switch (v2) {
         case 0:
@@ -332,7 +330,7 @@ s32 func_02007c64(s32 a0) {
                         v6 = *(s32 *) ((u8 *) a0 + 0x20);
                         v7 = *(s32 *) ((u8 *) v6 + (v4 << 3) + 4);
                         if (v7 == *(s32 *) ((u8 *) a0 + 0xcc) + *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0) + 0x2c) << 0xc) {
-                            ((s32(*)(...)) func_0200b8f8)(v5);
+                            func_0200b8f8((struct Unk0200b2c0 *) v5);
                         } else {
                             *(s32 *) ((u8 *) v6 + v4 * 8) = *(s32 *) ((u8 *) v6 + (v4 << 3));
                             *(s32 *) ((u8 *) v6 + v4 * 8 + 4) = v7 - 0x8000;
@@ -390,7 +388,7 @@ s32 func_02007c64(s32 a0) {
                 }
             } else {
                 v20 = *(s32 *) ((u8 *) a0 + 0xd0) +
-                      ((s32(*)(...)) func_0206bab4)(*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 8)), v16,
+                      func_0206bab4((Unk0206af0cC *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 8))), (NNSG2dFont *) v16,
                                                     *(s32 *) ((u8 *) a0 + 0xd0), *(s32 *) ((u8 *) a0 + 0xd4),
                                                     *(s32 *) ((u8 *) a0 + 0xd8), v18);
                 *(s32 *) ((u8 *) a0 + 0xd0) = v20;
@@ -413,24 +411,6 @@ s32 func_02007c64(s32 a0) {
     return *(s32 *) ((u8 *) a0 + 0x9c);
 }
 
-s32 func_020081c8(...);
-s32 func_02008230(...);
-s32 func_0200827c(...);
-s32 func_020082a8(...);
-s32 func_02008368(...);
-s32 func_020083a8(...);
-s32 func_0200840c(...);
-s32 func_02008470(...);
-s32 func_020084d4(...);
-s32 func_02008538(...);
-s32 func_0200859c(...);
-s32 func_02008600(...);
-s32 func_02008668(...);
-s32 func_020086f0(...);
-s32 func_02008778(...);
-s32 func_02008800(...);
-s32 func_02008888(...);
-s32 func_02008910(...);
 
 s32 func_02007f78(s32 a0, s32 a1) {
     switch (a1) {
@@ -441,41 +421,41 @@ s32 func_02007f78(s32 a0, s32 a1) {
         case 0x51:
             return func_020081b8((struct Unk020081b8 *) a0);
         case 0x43:
-            return func_020081c8(a0);
+            return func_020081c8((struct Unk020081c8 *) a0);
         case 0x57:
-            return func_02008230(a0);
+            return func_02008230((struct Unk02008230_2 *) a0);
         case 0x44:
-            return func_0200827c(a0);
+            return func_0200827c((struct Unk02007b08_3 *) a0);
         case 0x4f:
-            return func_020082a8(a0);
+            return func_020082a8((struct Unk020082a8 *) a0);
         case 0x4d:
-            return func_02008368(a0);
+            return func_02008368((struct Unk02008368Z *) a0);
         case 0x50:
-            return func_020083a8(a0);
+            return func_020083a8((struct Unk020083a8 *) a0);
         case 0x4e:
-            return func_0200840c(a0);
+            return func_0200840c((struct Unk0200840c *) a0);
         case 0x46:
-            return func_02008470(a0);
+            return func_02008470((struct Unk02008470 *) a0);
         case 0x54:
-            return func_020084d4(a0);
+            return func_020084d4((struct Unk020084d4 *) a0);
         case 0x5a:
-            return func_02008538(a0);
+            return func_02008538((struct Unk02008538 *) a0);
         case 0x58:
-            return func_0200859c(a0);
+            return func_0200859c((struct Unk0200859c *) a0);
         case 0x4b:
             return func_02008600(a0);
         case 0x70:
-            return func_02008668(a0);
+            return func_02008668((struct Unk02008668 *) a0);
         case 0x6e:
-            return func_020086f0(a0);
+            return func_020086f0((struct Unk020086f0 *) a0);
         case 0x66:
-            return func_02008778(a0);
+            return func_02008778((struct Unk02008778 *) a0);
         case 0x74:
-            return func_02008800(a0);
+            return func_02008800((struct Unk02008800 *) a0);
         case 0x7a:
-            return func_02008888(a0);
+            return func_02008888((struct Unk02008888 *) a0);
         case 0x78:
-            return func_02008910(a0);
+            return func_02008910((struct Unk02008910 *) a0);
         default:
             return 1;
     }
@@ -566,8 +546,8 @@ s32 func_02008230(struct Unk02008230_2 *a0) {
     v = (*hi & 0xf) * 0xa + (*lo++ & 0xf);
     a0->mUnk_74 = lo;
     a0->mUnk_74++;
-    ((s32(*)(...)) func_02008a48)(a0, v);
-    ((s32(*)(...)) func_020089d8)(a0);
+    func_02008a48((struct Unk02008230 *) a0, v);
+    func_020089d8((struct Unk02008230 *) a0);
     return 1;
 }
 
@@ -695,11 +675,11 @@ s32 func_020083a8(struct Unk020083a8 *a0) {
     s32 v4;
 
     a0->mUnk_74++;
-    v4 = ((s32(*)(...)) func_02008c90)(a0, *a0->mUnk_74 & 0xf);
+    v4 = func_02008c90((struct Unk02008c84 *) a0, *a0->mUnk_74 & 0xf);
     a0->mUnk_74++;
     a0->mUnk_74++;
     a0->mUnk_78 = a0->mUnk_74;
-    a0->mUnk_74 = (u8 *) ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x100010c, v4);
+    a0->mUnk_74 = (u8 *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x100010c, v4);
     a0->mUnk_7c = 1;
     return 0;
 }
@@ -715,11 +695,11 @@ s32 func_0200840c(struct Unk0200840c *a0) {
     s32 v4;
 
     a0->mUnk_74++;
-    v4 = ((s32(*)(...)) func_02008c90)(a0, *a0->mUnk_74 & 0xf);
+    v4 = func_02008c90((struct Unk02008c84 *) a0, *a0->mUnk_74 & 0xf);
     a0->mUnk_74++;
     a0->mUnk_74++;
     a0->mUnk_78 = a0->mUnk_74;
-    a0->mUnk_74 = (u8 *) ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x100010b, v4);
+    a0->mUnk_74 = (u8 *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x100010b, v4);
     a0->mUnk_7c = 1;
     return 0;
 }

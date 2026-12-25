@@ -3,7 +3,7 @@
 extern struct Unkov027_020d63ec *data_ov027_020eacb4;
 s32 func_ov027_020d5740(s32 a0);
 s32 func_ov027_020d5758(s32 a0);
-s32 func_ov027_020d6068(u16 a0);
+s32 func_ov027_020d6068(s32 a0);
 
 void func_ov027_020d6104(WirelessMessage *a0) {
     u16 v1;
@@ -25,7 +25,7 @@ void func_ov027_020d6104(WirelessMessage *a0) {
     } else if (data_ov027_020eacb4->mUnk_135a == v2) {
         data_ov027_020eacb4->mUnk_135c = data_ov027_020eacb4->mUnk_135c | (1 << (v1 - 1));
     }
-    v7 = func_ov027_020d6068(v1 + 1);
+    v7 = func_ov027_020d6068((u16) (v1 + 1));
     if (v7 == 0x18) {
         func_ov027_020d5740(7);
         return;

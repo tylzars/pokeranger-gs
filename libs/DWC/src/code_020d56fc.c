@@ -1,9 +1,9 @@
 #include "code_020d56fc.h"
 #include "code_02079d64.h"
 #include "code_020858dc.h"
+#include "code_020d57c4.h"
 
 extern struct Unkov027_020d63ec *data_ov027_020eacb4;
-void func_ov027_020d57c4(WirelessMessage *a0);
 extern struct Unkov027_020d56fcB *data_ov027_020eacb0;
 
 void func_ov027_020d56fc(s32 a0, s32 a1, u8 *a2) {
@@ -34,7 +34,7 @@ s32 func_ov027_020d577c(void) {
     s32 v1;
 
     func_ov027_020d5740(3);
-    v1 = WM_SetParentParameter(func_ov027_020d57c4, &data_ov027_020eacb4->mUnk_f20);
+    v1 = WM_SetParentParameter((void(*)(WirelessMessage *)) func_ov027_020d57c4, &data_ov027_020eacb4->mUnk_f20);
     if (v1 == 2) {
         return 1;
     }

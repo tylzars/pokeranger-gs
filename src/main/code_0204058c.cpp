@@ -26,7 +26,7 @@ s32 func_0204058c(struct Unk0204058c *a0, s32 a1) {
 
     ((struct Unkov004_022f2d06 * (*) (...)) MI_CpuCopy8)(a1, &sp0, 4);
     a1 += 4;
-    a0->mUnk_08 = ((s32(*)(...)) func_020010ec)(sp0 * 0xa, 4);
+    a0->mUnk_08 = (s32) func_020010ec(sp0 * 0xa, 4);
     v2 = 0;
     a0->mUnk_04 = sp0;
     for (; v2 < sp0; a1 += 0xa, v2++) {
@@ -254,21 +254,21 @@ s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1) {
     }
     s32 w = (sp10.mUnk_00 + (a1.mUnk_08 << 1) >> 0xc) / a0->mUnk_10 - (sp10.mUnk_00 >> 0xc) / a0->mUnk_10 + 1;
     s32 h = (sp10.mUnk_04 + (a1.mUnk_08 << 1) >> 0xc) / a0->mUnk_10 - (sp10.mUnk_04 >> 0xc) / a0->mUnk_10 + 1;
-    ((s32(*)(...)) func_02040860)(a0, &sp10, &spc);
+    func_02040860((UnkStruct_02040b98 *) a0, (struct Unk02040860 *) &sp10, (struct Unk02040d48C *) &spc);
     for (s32 y = 0; y < h; y++) {
         for (s32 x = 0; x < w; x++) {
             sp8.mUnk_00 = spc.mUnk_00 + x;
             sp8.mUnk_02 = spc.mUnk_02 + y;
-            s32 tile = ((s32(*)(...)) func_02040834)(a0, ((s32(*)(...)) func_020408e0)(a0, &sp8));
+            s32 tile = func_02040834((UnkStruct_02040b98 *) a0, func_020408e0((UnkStruct_02040b98 *) a0, (struct Unk02040d48C *) &sp8));
             s32 hit = 0;
             if (a1.mUnk_0c & 1) {
-                hit |= ((s32(*)(...)) func_02040948)(tile);
+                hit |= func_02040948(tile);
             }
             if (a1.mUnk_0c & 2) {
-                hit |= ((s32(*)(...)) func_02040964)(tile);
+                hit |= func_02040964(tile);
             }
             if (a1.mUnk_0c & 4) {
-                hit |= ((s32(*)(...)) func_0204099c)(tile);
+                hit |= func_0204099c(tile);
             }
             if (hit != 0) {
                 return 1;
@@ -484,7 +484,6 @@ struct Unk02040ff8 {
     /* ac */ s32 mUnk_ac;
 };
 
-s32 func_020417fc(...);
 
 static inline s32 isDone02040ff8(s32 x) {
     return x == 5;
@@ -496,26 +495,26 @@ s32 func_02040ff8(struct Unk02040ff8 *a0, s32 a1, s32 a2, s32 a3) {
     switch (v1) {
         case 0:
             a0->mUnk_04 = a2 | (a1 * 0x4);
-            ((s32(*)(...)) func_0200a8b8)(&a0->mUnk_04, a0->mUnk_08, 0x234d, 0);
+            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a8b8((void *) a0->mUnk_08, 0x234d, 0);
             a0->mUnk_a4 = 1;
         case 1:
             if (!isDone02040ff8(a0->mUnk_1c)) {
                 break;
             }
-            ((s32(*)(...)) func_0200a8b8)(&a0->mUnk_04, a0->mUnk_40, 0x234c, 0);
+            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a8b8((void *) a0->mUnk_40, 0x234c, 0);
             a0->mUnk_a4 = 2;
         case 2:
             if (!isDone02040ff8(a0->mUnk_54)) {
                 break;
             }
-            ((s32(*)(...)) DC_StoreAll)();
+            DC_StoreAll();
             a0->mUnk_94 = a3;
-            ((s32(*)(...)) func_0200a910)(&a0->mUnk_04, 0, 0, 0);
-            ((s32(*)(...)) func_0200aa00)(&a0->mUnk_04, 0, a3 * 0x20, 0x80);
-            ((s32(*)(...)) func_0200a8e0)(&a0->mUnk_04);
-            ((s32(*)(...)) func_0200a900)(&a0->mUnk_04);
+            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a910(0, 0, 0);
+            ((Unk0200a910 *) &a0->mUnk_04)->func_0200aa00(0, a3 * 0x20, 0x80);
+            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a8e0();
+            ((Unk0200a910 *) &a0->mUnk_04)->func_0200a900();
             a0->mUnk_a4 = 3;
-            func_020417fc(a0, a0->mUnk_a8, a0->mUnk_ac);
+            ((UnkStruct_02040e90 *) a0)->func_020417fc(a0->mUnk_a8, a0->mUnk_ac);
             a0->mUnk_a0 = -1;
         case 3:
             return 1;

@@ -6,6 +6,10 @@
 #include "main/code_0205f000.h"
 #include "ov016/code_020d0b0c.h"
 #include "registers.h"
+#include "main/code_0201c47c.h"
+#include "main/code_02022580.h"
+#include "main/code_0205dd9c.h"
+#include "main/code_0205ea50.h"
 
 s32 UnkStruct_ov007_020d00c0::func_v2() {
     struct Unk02001d9c *p = data_020aa19c.func_02001d9c();

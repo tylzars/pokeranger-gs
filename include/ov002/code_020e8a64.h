@@ -6,6 +6,7 @@
 #include "ov002/code_020d9e58.h"
 #include "ov002/code_020e8ff8.h"
 
+struct Unkov002_020e8f30;
 struct Unk02028fb4;
 struct Unk02028fb4B;
 struct Unkov002_020d8568Z;
@@ -72,12 +73,6 @@ public:
     /* 73 */ u8 pad_73[0x1];
 };
 
-struct Unkov002_020e8ad0 {
-    ~Unkov002_020e8ad0();
-
-    /* 0 */ UnkStruct_02121510 mUnk_00;
-};
-
 class UnkStruct_02121648 : public UnkStruct_020e8ff8 {
 public:
     virtual void func_v0();
@@ -118,5 +113,7 @@ struct Unkov002_020e8ef8 {
     /* 584 */ struct Unkov002_020e8ff8 mUnk_584;
 };
 
+void func_ov002_020e8f30(struct Unkov002_020e8f30 *a0);
 void func_ov002_020e8f80(struct Unkov002_020e8ef8 *a0, struct Unk020bd31c *a1);
 struct Unkov002_020e8ff8 *func_ov002_020e8fa8(struct Unkov002_020e8ef8 *a0);
+void func_ov002_020e8ff8(struct Unkov002_020e8ff8 *a0);

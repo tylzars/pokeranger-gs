@@ -1,8 +1,8 @@
 #include "code_0226d804.h"
+#include "code_0226c9c0.h"
+#include "code_0226d8e0.h"
 
-s32 func_ov004_0226d8e0(ACHOLD *object);
 void *func_ov004_0226c8c8(u32 name);
-u32 func_ov004_0226c9c0(void);
 u32 DWCi_AC_CloseNetwork(u8 *phase);
 
 u8 DWCi_AC_Error(void) {
@@ -30,7 +30,7 @@ u32 DWCi_AC_GetResult(void) {
     if (error == 5) {
         return GetNotFoundAP(hold);
     }
-    return func_ov004_0226d8e0(hold);
+    return func_ov004_0226d8e0((struct Unkov004_0226d8e0 *) hold);
 }
 
 s32 GetProgramaError(u32 error) {

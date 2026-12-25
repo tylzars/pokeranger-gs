@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ov004/code_0226c000.h"
+#include "code_0226c980.h"
 
 struct Unkov004_022ef340_7 {
     /* 00 */ struct Unkov004_022f464c *mUnk_00;

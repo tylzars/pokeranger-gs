@@ -6,6 +6,8 @@
 #include "code_022a4950.h"
 #include "code_020776b4.h"
 #include "code_02274d3c_types.h"
+#include "code_022a8074.h"
+#include "code_022a49a8.h"
 
 struct Unkov004_022f2c7c_2 {
     /* 000 */ u8 mUnk_00;
@@ -104,8 +106,6 @@ extern struct Unkov004_022f2fa4 data_ov004_022f2fa4[];
 extern u8 data_ov004_022f31a8[];
 extern u8 data_ov004_022f3328[];
 BOOL func_ov004_022a49a8(u32 *a0, s32 a1);
-void func_ov004_022a80dc(u32 a0);
-void func_ov004_022a4aa4(void);
 BOOL dhcp_discover_server(void);
 void CPS_SocRegister(void *socket);
 void CPS_SocUnRegister(void);

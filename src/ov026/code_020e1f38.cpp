@@ -3,6 +3,7 @@
 #include "code_020744a4.h"
 #include "registers.h"
 #include "main/code_0200148c.h"
+#include "main/code_02016d6c.h"
 
 static inline u16 func_ov026_020e1f38_inline(UnkStruct_020aa0f4 *a, u16 b) {
     return a->mUnk_06 & b;
@@ -136,7 +137,7 @@ void UnkStruct_020e0d54::func_ov026_020e1f38() {
             }
             break;
         case 13:
-            func_020624f8((struct Unk020624bcZ *) this, 0x174);
+            ((s32(*)(...)) func_020624f8)((struct Unk020624bcZ *) this, 0x174);
             func_ov026_020e1f38_inline2(this)->func_02016c84(0, 32, 1);
             func_ov026_020e1cc4(14, 0, 0);
             break;

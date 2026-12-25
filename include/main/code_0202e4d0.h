@@ -4,6 +4,10 @@
 #include "main/code_02022580.h"
 #include "main/code_02023108.h"
 
+struct Unk0202ef24V_2;
+struct Unk0202ef24X;
+struct Unk0202e800;
+struct Unk0202e4d0;
 class UnkStruct_02023088;
 struct Unk02029290;
 struct Unk020292c4;
@@ -22,6 +26,7 @@ struct Unk0202f5f4 {
 struct Unk0202f070;
 struct Unk0202f5f4_2;
 struct Unk02023088_12;
+void func_0202e4d0(s32 a0, struct Unk0202e4d0 *a1);
 void func_0202f5f4(struct Unk0202f070 *a0, struct Unk0202f5f4_2 *a1, struct Unk02023088_12 *a2);
 struct Unk0202e8fcW;
 struct Unk0202ea08C;
@@ -125,5 +130,7 @@ extern struct Unk0202e8fcW data_020a0344;
 
 void func_0202e69c(UnkStruct_0202d9c8 *a0, s32 a1, u8 *a2);
 s32 func_0202e6f0(struct Unk020292c4 *a0, struct Unk0202ed8c *a1, s32 a2);
+void func_0202ea08(struct Unk0202e800 *a0);
+void func_0202ed8c(s32 a0, s32 a1, s32 a2);
 s32 func_0202ede0(UnkStruct_0202e7b0 *a0, struct Unk0202ed8c *a1, s32 a2);
-void func_0202ef24(UnkStruct_0202ee94 *a0, struct Unk0202ef24V *a1);
+void func_0202ef24(struct Unk0202ef24X *a0, struct Unk0202ef24V_2 *a1);

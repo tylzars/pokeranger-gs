@@ -1,6 +1,7 @@
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/value_records.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void func_ov004_02297740(void);
 void func_ov004_02285840(void);
@@ -11,7 +12,6 @@ void ReleaseValueRecordsRequest(int succeeded);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 void ClearDispcntBits(int screen, u32 bits);
 extern u8 gValueRecordsShowNext;
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_02285aec(void);
 void func_ov004_0228d8e4(void);
 void func_ov004_02281b6c(u32 first, u32 second);

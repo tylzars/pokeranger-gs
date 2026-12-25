@@ -2,15 +2,15 @@
 #include "code_022a7a88.h"
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
+#include "code_022a74dc.h"
+#include "code_022a4f1c.h"
+#include "code_022a353c.h"
 
-s32 func_ov004_022a353c(CPSSoc *a0);
 u8 func_ov004_022a719c(CPSSoc *connection);
 void func_ov004_022a77c8(CPSSoc *a0);
-void func_ov004_022a74dc(CPSSoc *a0);
 void func_ov004_022a6534(HttpsState *a0);
 void func_ov004_022a7634(CPSSoc *a0);
 void func_ov004_022a6594(HttpsState *a0);
-void func_ov004_022a5188(struct HttpsState *a0, s32 a1, s32 a2);
 
 s32 func_ov004_022a7ab8(CPSSoc *a0) {
     HttpsState *v1;
@@ -29,7 +29,7 @@ s32 func_ov004_022a7ab8(CPSSoc *a0) {
         if (ReadRecordsExpectingStates7And6(a0) != 0) {
             return 1;
         }
-        func_ov004_022a74dc(a0);
+        func_ov004_022a74dc((struct Unkov004_022a74dc *) a0);
     } else {
         func_ov004_022a77c8(a0);
         func_ov004_022a6534(v1);
@@ -37,7 +37,7 @@ s32 func_ov004_022a7ab8(CPSSoc *a0) {
             func_ov004_022a5188(v1, a0->mRemoteIp, a0->mRemotePort);
         }
         func_ov004_022a6594(v1);
-        func_ov004_022a74dc(a0);
+        func_ov004_022a74dc((struct Unkov004_022a74dc *) a0);
         if (ReadRecordsExpectingStates7And6(a0) != 0) {
             return 1;
         }
@@ -50,7 +50,7 @@ s32 func_ov004_022a7b84(CPSSoc *a0) {
     HttpsState *v1;
 
     v1 = a0->mHttpsState;
-    if (a0->mState != 4 && func_ov004_022a353c(a0) != 0) {
+    if (a0->mState != 4 && func_ov004_022a353c((struct Unkov004_022a353cZ *) a0) != 0) {
         return 1;
     }
     v1->mSetupState = 0;

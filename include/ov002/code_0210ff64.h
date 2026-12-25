@@ -46,3 +46,5 @@ struct Unkov002_02106254W {
     /* 1f14 */ s32 mUnk_1f14;
     /* 1f18 */ s32 mUnk_1f18;
 };
+
+s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3);

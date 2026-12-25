@@ -3,7 +3,7 @@
 
 extern NNSSndArc *sCurrent;
 
-StrmInfo *_Z13func_0206e12ci(s32 a0) {
+StrmInfo *func_0206e12c(s32 a0) {
     NNSSndArc *a = sCurrent;
     Unk0206e258 *t;
 

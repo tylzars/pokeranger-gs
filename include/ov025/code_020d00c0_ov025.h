@@ -6,6 +6,10 @@
 #include "ov025/code_020d1a34_ov025.h"
 #include "main/code_02012fcc.h"
 
+struct Unkov025_020d06a0Y_2;
+struct Unkov025_020d2b10_m;
+struct Unkov025_020d0588Y_2;
+struct Unkov025_020d03f4;
 struct Unk01ff8050B;
 struct Unk020291bcB;
 class UnkStruct_020eb9ec;
@@ -85,10 +89,10 @@ extern UnkStruct_020d0890 data_ov025_020d2b28;
 extern struct Unk0200e724Z data_ov025_020d2c04;
 
 s32 func_ov025_020d03bc(UnkStruct_ov025_020d00c0 *a0, UnkStruct_020d284c *a1, s32 a2);
-void func_ov025_020d03f4(UnkStruct_ov025_020d00c0 *a0);
-void func_ov025_020d0588(UnkStruct_020d284c *a0);
-void func_ov025_020d05e4(UnkStruct_020d284c *a0);
-void func_ov025_020d06a0(UnkStruct_020d284c *a0);
+void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0);
+void func_ov025_020d0588(struct Unkov025_020d0588Y_2 *a0);
+void func_ov025_020d05e4(struct Unkov025_020d2b10_m *a0);
+void func_ov025_020d06a0(struct Unkov025_020d06a0Y_2 *a0);
 void func_ov025_020d0728(UnkStruct_020d284c *a0, s32 a1);
 void func_ov025_020d0788(UnkStruct_020d284c *a0);
 void func_ov025_020d07b8(void);

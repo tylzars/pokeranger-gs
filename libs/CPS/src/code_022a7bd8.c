@@ -3,6 +3,7 @@
 #include "code_022a6e84.h"
 #include "code_022a3744.h"
 #include "code_02079d64.h"
+#include "code_022a7bd8.h"
 
 struct Unkov004_022a7bd8Z {
     /* 000 */ u8 pad_00[0x456];
@@ -27,19 +28,19 @@ s32 func_ov004_022a7bd8(s32 *a0, struct Unkov004_022a7bd8Y *a1) {
     v2 = v1->mUnk_824;
     if (v2 != 0 && v1->mUnk_456 == 0) {
         v3 = v1->mUnk_82c;
-        if (((s32(*)()) ReadExactReceivedBytes)(v2 + v3, v1->mUnk_828 - v3, a1) != 0) {
+        if ((s32) ReadExactReceivedBytes((u8 *) (v2 + v3), v1->mUnk_828 - v3, (CPSSoc *) a1) != 0) {
             (*(s32(**)()) & data_ov004_022f2cbc)(v1->mUnk_824);
             v1->mUnk_824 = 0;
             *a0 = 0;
             return 0;
         }
-        ((s32(*)()) func_ov004_022a6f1c)(v1, v1->mUnk_824);
+        func_ov004_022a6f1c((HttpsState *) v1, (u8 *) v1->mUnk_824);
         if (v1->mUnk_456 == 0) {
             v1->mUnk_824 = 0;
         }
     }
     while (v1->mUnk_824 == 0) {
-        if (((s32(*)()) func_ov004_022a719c)(a1) == 9) {
+        if ((s32) func_ov004_022a719c((CPSSoc *) a1) == 9) {
             *a0 = 0;
             return 0;
         }

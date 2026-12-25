@@ -1,12 +1,12 @@
 #include "ov004/code_02288ffc.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void func_ov004_022890c0(void);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 void func_ov004_02281ba8(u32 third, u32 fourth);
 void ClearDispcntBits(int screen, u32 bits);
 void func_ov004_02281bbc(s32 *first, s32 *second);
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_02281b6c(u32 first, u32 second);
 void SetJb3ListMode(u8 mode);
 BOOL HideSubScreenMessage(void);

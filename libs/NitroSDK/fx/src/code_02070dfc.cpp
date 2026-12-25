@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_02070df0.h"
+#include "code_02070dfc.h"
 
 #pragma thumb on
 void *func_02070dfc(void *a0, s32 a1, s32 a2) {

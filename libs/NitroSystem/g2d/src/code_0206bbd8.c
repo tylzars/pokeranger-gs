@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_0206af0c.h"
 #include "count_leading_zeros.h"
+#include "code_0206bbd8.h"
 
 extern const struct Unk0206af0cD data_0209ca08;
 extern const struct Unk0206af0cD data_0209ca14;
@@ -16,7 +17,7 @@ const struct Unk0206af0cD data_0209ca08 = {func_0206b284, func_0206b62c, func_02
 
 const struct Unk0206af0cD data_0209ca14 = {func_0206b41c, func_0206b62c, func_0206b898};
 
-void func_0206bbd8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void func_0206bbd8(void *a0, u8 *a1, s32 a2, s32 a3, s32 a4) {
     func_0206ba8c((Unk0206af0cC *) a0, (u8 *) a1, a2, a3, a4, &data_0209ca08, a2);
 }
 

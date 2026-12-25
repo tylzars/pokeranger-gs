@@ -1,7 +1,7 @@
 #include "ov004/edit_addr.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
-void func_ov004_02281b5c(void (*callback)(void));
 u8 GetEditAddrKeyboardInput(void);
 void func_ov004_022880ec(void);
 void SetEditAddrKeyboardAddCharEnabled(u8 canAdd);

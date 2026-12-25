@@ -50,14 +50,11 @@ s32 func_ov004_0226c524(u8 *a0);
 s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_ov004_0226f7c0(u8 *a0, s32 a1);
 s32 func_ov004_0226f830(s32 a0);
-s32 func_ov004_0226fb68(void);
-s32 func_ov004_0226fb84(void);
 s32 func_ov004_02275ab8(s32 a0, void *a1, s32 a2);
 s32 func_ov004_022a5314(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_ov004_02275af4(DWCInetControl *, u16, u32, u32);
 #ifdef __cplusplus
 }
 #endif

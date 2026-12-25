@@ -5,10 +5,10 @@
 #include "code_022a2aa8.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "tcp_ip_stack.h"
+#include "code_022a2244.h"
 
 extern OSThreadInfo OSi_ThreadInfo;
 void func_ov004_022a29dc(IpHeader *v1, TcpHeader *v2, u32 v3);
-void func_ov004_022a2244(IpHeader *v1, TcpHeader *v2, u32 v3, u16 v4);
 void func_ov004_022a25cc(IpHeader *v1, TcpHeader *v2, u32 v3);
 void func_ov004_022a26c4(IpHeader *v1, TcpHeader *v2, u32 v3);
 
@@ -42,7 +42,7 @@ void func_ov004_022a2ae4(IpHeader *a0, TcpHeader *a1, s32 a2) {
                 dt_rst(a0, a1);
                 return;
             }
-            func_ov004_022a2244(a0, a1, a2, 0);
+            func_ov004_022a2244((struct Unkov004_022a24f4_3 *) a0, (struct Unkov004_022a24f4B *) a1, a2, 0);
             return;
     }
 }

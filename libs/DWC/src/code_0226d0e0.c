@@ -1,9 +1,9 @@
 #include "code_0226d0e0.h"
 #include "code_02079d64.h"
+#include "code_0226c980.h"
 
 u32 func_ov004_0226d5b8(struct ACWORK *object, u32 type, WCMWepDesc *out);
 u8 GetConnectType(ACWORK *work);
-u8 func_ov004_0226c980(void);
 u32 func_ov004_0226d2a8(ACWORK *work);
 void *func_ov004_0226c8c8(u32 name);
 void func_ov004_0226cb64(WMBssDesc *bssdesc);

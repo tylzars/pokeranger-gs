@@ -12,6 +12,11 @@
 #include "code_020858dc.h"
 #include "code_02085720.h"
 #include "code_020792f0.h"
+#include "code_020da840.h"
+#include "ov027/code_020da640.h"
+
+struct Unkov027_020da5a8_4;
+struct Unkov027_020da5a8_4 *func_ov027_020da5a8(void);
 
 struct Unkov004_022f2d06_15 {
     /* 00 */ u16 mUnk_00;
@@ -47,7 +52,6 @@ struct Unkov027_020da9fc {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk020da840C *func_ov027_020da6d8();
 s32 func_ov027_020da7bc();
 u32 GetCRC16();
 s32 func_ov027_020da7b4();
@@ -149,7 +153,7 @@ void _Z19func_ov027_020daa80i() {}
 
 void _Z19func_ov027_020daa84i() {}
 
-void func_ov027_020daa88(s32 a0) {
+void func_ov027_020daa88(struct Unkov027_020da5a8 *a0) {
     DC_InvalidateRange(a0, 0xc0);
 }
 
@@ -329,7 +333,7 @@ s32 func_ov027_020daba4(void) {
     struct Unkov027_020da6d8_2 *v2;
 
     v1 = _Z19func_ov027_020da4c4v();
-    v2 = ((struct Unkov027_020da6d8_2 * (*) ()) func_ov027_020da6d8)();
+    v2 = func_ov027_020da6d8();
     v1->mUnk_32 = func_ov027_020da634()->mUnk_10;
     v1->mUnk_00 = v2;
     v1->mUnk_04 = func_ov027_020da6d0();
@@ -343,7 +347,7 @@ s32 func_ov027_020daba4(void) {
 s32 _Z19func_ov027_020d8e40P17Unkov027_020d8e40();
 
 s32 func_ov027_020dabf8(void) {
-    if (((s32(*)()) func_02085adc)(_Z19func_ov027_020d8e40P17Unkov027_020d8e40) == 2) {
+    if (func_02085adc((void (*)(...)) _Z19func_ov027_020d8e40P17Unkov027_020d8e40) == 2) {
         return 1;
     }
     ((s32(*)()) _Z19func_ov027_020daa80i)();
@@ -365,7 +369,7 @@ s32 _Z19func_ov027_020dac20v(void) {
 }
 
 s32 func_ov027_020dac50(void) {
-    if (((s32(*)()) WM_EndScan)(_Z19func_ov027_020d9358P17Unkov027_020d9358) == 2) {
+    if (WM_EndScan((WirelessMessageCallback) _Z19func_ov027_020d9358P17Unkov027_020d9358) == 2) {
         return 1;
     }
     ((s32(*)()) _Z19func_ov027_020daa80i)();
@@ -382,13 +386,12 @@ struct Unkov027_020da5a8_3 {
 
 s32 func_ov027_020da6e8();
 s32 _Z19func_ov027_020d93ccP17Unkov027_020d93cc();
-struct Unkov027_020da5a8_3 *func_ov027_020da5a8();
 
 s32 func_ov027_020dac78(void) {
     s32 v1;
 
     v1 = func_ov027_020da6e8();
-    if (((s32(*)()) WM_StartConnectEx)(_Z19func_ov027_020d93ccP17Unkov027_020d93cc, func_ov027_020da5a8(), v1, 1, 0) ==
+    if ((s32) WM_StartConnectEx((WMCallback) _Z19func_ov027_020d93ccP17Unkov027_020d93cc, (u16 *) (struct Unkov027_020da5a8_3 *) func_ov027_020da5a8(), (void *) v1, (BOOL) 1, (u16) 0) ==
         2) {
         return 1;
     }
@@ -399,7 +402,7 @@ s32 func_ov027_020dac78(void) {
 s32 _Z19func_ov027_020d9514P15WirelessMessage();
 
 s32 func_ov027_020daccc(s32 a0) {
-    if (((s32(*)()) func_02085f5c)(_Z19func_ov027_020d9514P15WirelessMessage, a0) == 2) {
+    if (func_02085f5c((WirelessMessageCallback) _Z19func_ov027_020d9514P15WirelessMessage, (s32) a0) == 2) {
         return 1;
     }
     ((s32(*)()) _Z19func_ov027_020daa80i)();
@@ -419,7 +422,7 @@ s32 func_ov027_020dacf8(void) {
     s32 v3;
     s32 v4;
 
-    if (((s32(*)()) WM_SetPortCallback)(4, _Z19func_ov027_020d98b8P15WirelessMessage, 0) != 0) {
+    if ((s32) WM_SetPortCallback((u32) 4, (WMCallback) _Z19func_ov027_020d98b8P15WirelessMessage, 0) != 0) {
         ((s32(*)()) _Z19func_ov027_020daa80i)();
         return 0;
     }
@@ -427,8 +430,8 @@ s32 func_ov027_020dacf8(void) {
     v2 = func_ov027_020da598();
     v3 = func_ov027_020da578();
     v4 = func_ov027_020da588();
-    if (((s32(*)()) WM_StartMP)(_Z19func_ov027_020d9568P15WirelessMessage, v2, (u16) v3, v4,
-                                (u16) func_ov027_020da568(), (u16) v1) == 2) {
+    if ((s32) WM_StartMP((WMCallback) _Z19func_ov027_020d9568P15WirelessMessage, (u32) v2, (u32) (u16) v3, (u32) v4,
+                                (u16) (u16) func_ov027_020da568(), (u16) (u16) v1) == 2) {
         return 1;
     }
     ((s32(*)()) _Z19func_ov027_020daa80i)();
@@ -438,7 +441,7 @@ s32 func_ov027_020dacf8(void) {
 s32 _Z19func_ov027_020d998cP15WirelessMessage();
 
 s32 func_ov027_020dadac(void) {
-    if (((s32(*)()) WM_PowerOn)(_Z19func_ov027_020d998cP15WirelessMessage) == 2) {
+    if (WM_PowerOn((WirelessMessageCallback) _Z19func_ov027_020d998cP15WirelessMessage) == 2) {
         return 1;
     }
     ((s32(*)()) _Z19func_ov027_020daa80i)();

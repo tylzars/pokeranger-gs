@@ -5,6 +5,7 @@
 #include "code_022a8ee4.h"
 #include "code_022a9448.h"
 #include "code_022a9720.h"
+#include "code_022a6258.h"
 
 struct Unkov004_022a6258 {
     /* 00 */ s32 mUnk_00;

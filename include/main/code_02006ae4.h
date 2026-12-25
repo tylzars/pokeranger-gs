@@ -6,6 +6,7 @@
 #include "main/code_02008470.h"
 #include "main/code_02009000.h"
 
+struct Unk02006d08_4;
 struct Unk02006c4c;
 struct Unk0200724cB;
 struct Unk0200726cX;
@@ -99,7 +100,6 @@ struct Unk02096b44 {
 
 extern struct Unk0200726cX data_02096b14;
 extern struct Unk02096b44 data_02096b44;
-s32 func_0206bc04(Unk0206af0cC *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_0206bdf4(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
 void *func_02006b38(void *a0, s32 a1);
@@ -107,7 +107,7 @@ u16 *func_02006bac(void *a0, s32 a1);
 void func_02006c4c(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void **func_02006cf8(void **a0);
 void **func_02006d08(void **a0);
-void func_02006d98(void *a0);
+void func_02006d98(struct Unk02006d08_4 *a0);
 void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
                    s32 a12, s32 a13, s32 a14);
 void func_02007228(UnkStruct_02006cf8 *a0, s32 a1, s32 a2, s32 a3);

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_02074110.h"
+#include "code_02076170.h"
 
 struct Unk020c64dc {
     /* 00 */ s32 mUnk_00;

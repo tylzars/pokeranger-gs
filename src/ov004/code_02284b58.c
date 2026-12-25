@@ -1,10 +1,10 @@
 #include "ov004/code_02284b58.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 int func_ov004_0227d4c8(void);
 BOOL IsChildWaitSessionReleased(void);
 void func_ov004_02284b8c(void);
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_0227d53c(void);
 
 void UpdateChildWaitMessageButtonsIn(void) {

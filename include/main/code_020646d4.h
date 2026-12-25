@@ -298,7 +298,7 @@ void func_02064f7c(void);
 void func_0206502c(struct Unk020c1ca8 *a0);
 void func_02065098(char *a0, void *a1);
 void func_020650d4(char *a0, char *a1);
-void func_02065100(u8 *a0, s32 a1, s32 a2, s32 a3);
+void func_02065100(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_02065120(char *a0, struct Unk0206741cB *a1);
 void func_0206512c(void);
 void func_0206515c(void);

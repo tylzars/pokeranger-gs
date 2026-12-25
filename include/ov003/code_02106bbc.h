@@ -156,7 +156,4 @@ extern char data_ov003_0211cf38[];
 extern char data_ov003_0211cf3c[];
 extern struct UnkStruct_0200e61c data_ov003_0211e4dc;
 
-BOOL func_0200937c(struct UnkStruct_0200937c *a);
-struct Unk02010668 *func_0200e61c(struct UnkStruct_0200e61c *a, s32 b, s32 c, s32 d);
 void func_ov003_020d351c(UnkStruct_ov003_0211aa30 *a, s32 b);
-void func_ov003_0210fb5c(struct UnkStruct_0210fb5c *a);

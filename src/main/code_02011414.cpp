@@ -281,11 +281,6 @@ struct Unk02011668 {
     /* 7ee */ u16 mUnk_7ee;
 };
 
-struct Unk0209cb44_11 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};
-
 void func_02011668(struct Unk02011668 *a0) {
     UnkStruct_020103f4 *p = (UnkStruct_020103f4 *) a0;
 

@@ -19,5 +19,4 @@ extern UnkStruct_02012934 data_ov002_02129960;
 extern UnkStruct_02124f90 data_ov002_0212c590;
 extern UnkStruct_02012934 data_ov002_0212c968;
 
-void func_02000eb8(class UnkStruct_02000d58 *a, s32 b);
 void func_02052d50(void);

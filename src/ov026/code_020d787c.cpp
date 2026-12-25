@@ -20,6 +20,7 @@
 #include "unk_virtuals.h"
 #include "code_02079d64.h"
 #include "ov026/code_020d6390.h"
+#include "ov026/code_020d8c58.h"
 
 struct Unkov026_020d70c8 {
     /* 00 */ u8 pad_00[0x4];
@@ -281,7 +282,6 @@ struct Unk020bd4c0_3 {
     /* 01 */ u8 mUnk_01[0x4];
 };
 
-s32 func_ov026_020d7cb0(...);
 
 void func_ov026_020d787c(struct Unkov026_020d70c8 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     Unk020bd32c *v1;
@@ -506,7 +506,6 @@ struct Unkov026_020d7f4cV {
 };
 
 extern s32 data_ov026_020e6d60;
-s32 func_ov026_020d915c(...);
 
 void func_ov026_020d7f4c(struct Unkov026_020d7f4cY *a0, s32 a1) {
     switch (a1) {
@@ -521,7 +520,7 @@ void func_ov026_020d7f4c(struct Unkov026_020d7f4cY *a0, s32 a1) {
                 func_ov026_020da128((struct Unkov026_020da128Z *) a0);
                 a0->mUnk_245c = 0;
                 a0->mUnk_2468 = 1;
-                func_ov026_020d915c(a0);
+                func_ov026_020d915c((struct Unkov026_020d915cY *) a0);
                 ((UnkStruct_020d7e0c *) a0)->func_ov026_020d9754();
                 ((Unkov026_020d67a0 *) a0->mUnk_23cc)->func_ov026_020d70c8(1, a0->mUnk_23c4);
                 return;
@@ -537,7 +536,7 @@ void func_ov026_020d7f4c(struct Unkov026_020d7f4cY *a0, s32 a1) {
             if (a0->mUnk_24a0 == 0) {
                 a0->mUnk_245c = 0;
                 a0->mUnk_2468 = 1;
-                ((s32(*)(...)) func_ov026_020d9e00)(a0);
+                func_ov026_020d9e00((struct Unkov026_020d9e00Y *) a0);
                 ((UnkStruct_020d7e0c *) a0)->func_ov026_020d9754();
                 return;
             }

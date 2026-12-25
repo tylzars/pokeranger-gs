@@ -5,6 +5,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_0226ebe8.h"
 #include "code_02079d64.h"
+#include "code_0226c9c0.h"
 
 struct Unkov004_022ef340_5 {
     /* 00 */ struct Unkov004_022f464c *mUnk_00;
@@ -49,10 +50,10 @@ void func_ov004_0226c9d4(s32 a0) {
         v1 = ((s32(*)()) DWCi_ConvConnectAPType)(a0);
     }
     *(u8 *) ((u8 *) (*(struct Unkov004_0226c9d4Z *) &data_ov004_022ef340).mUnk_0c + 0x17) = v1;
-    v2 = ((s32(*)()) WCM_GetApEssid)(0);
+    v2 = WCM_GetApEssid(0);
     if (v2 != 0) {
-        ((s32(*)()) DC_InvalidateRange)(v2, 0x20);
-        ((s32(*)()) DWCi_AC_GetPostalCode)(v2, (*(struct Unkov004_0226c9d4Z *) &data_ov004_022ef340).mUnk_0c + 0x18);
+        DC_InvalidateRange(v2, 0x20);
+        DWCi_AC_GetPostalCode(v2, (*(struct Unkov004_0226c9d4Z *) &data_ov004_022ef340).mUnk_0c + 0x18);
     }
     v3 = 0;
     v4 = (*(struct Unkov004_0226c9d4Z *) &data_ov004_022ef340).mUnk_0c;

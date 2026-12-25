@@ -3,17 +3,12 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk02026704X;
+struct Unkov002_0211bfe4Z;
 struct Unk02026704Y;
 struct Unk020b6950;
 struct Unkov002_02119068;
 struct Unkov002_02119644;
 struct Unkov003_020f2674;
-
-struct Unk02026704X {
-    /* 000 */ struct Unk02026704Y *mUnk_00[64];
-    /* 100 */ struct Unk02026704Y *mUnk_100[1];
-};
 
 struct Unk020b6950 {
     /* 00 */ u8 pad_00[0x18];
@@ -30,9 +25,7 @@ struct UnkStruct_020eb058;
 
 extern struct Unk020b6950 data_020b6950;
 
-struct Unkov002_0211bfe4U;
-
-s32 func_ov002_0211bfe4(struct Unkov002_0211bfe4U *a0);
+s32 func_ov002_0211bfe4(struct Unkov002_0211bfe4Z *a0);
 s32 func_ov002_0211c11c(s32 *a0);
 s32 func_ov002_0211c20c(void);
 s32 func_ov002_0211c270(void);

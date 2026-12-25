@@ -4,6 +4,7 @@
 #include "code_02078944.h"
 #include "code_022a3744.h"
 #include "code_022a0abc.h"
+#include "code_022a4434.h"
 
 struct Unkov004_022a4434Z {
     /* 00 */ u8 mUnk_00;

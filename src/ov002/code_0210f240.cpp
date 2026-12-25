@@ -18,8 +18,8 @@
 #include "main/code_020422a4.h"
 
 void UnkStruct_0210cd90::func_v10() {
-    func_02012ae0((struct Unk02012ae0Y *) mUnk_237c);
-    func_ov002_020d7d20((struct Unkov002_020d7d20 *) this);
+    func_02012ae0((struct Unk02012ae0_8 *) mUnk_237c);
+    func_ov002_020d7d20((struct Unkov002_020d7d20_2 *) this);
 }
 
 s32 UnkStruct_0210cd90::func_v18() {

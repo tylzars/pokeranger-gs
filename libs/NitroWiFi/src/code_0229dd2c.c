@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_0229dccc.h"
+#include "code_0229dd2c.h"
 
 struct Unkov004_0229dce0 {
     /* 00 */ u8 pad_00[0x8];
@@ -9,5 +10,5 @@ struct Unkov004_0229dce0 {
 };
 
 void func_ov004_0229dd2c(s32 a0, struct Unkov004_0229dce0 *a1) {
-    ((s32(*)()) func_ov004_0229dce0)(((s32(*)()) func_ov004_0229dccc)(a0), a1);
+    func_ov004_0229dce0((SOCLiSocketCommandPipe *) (s32) func_ov004_0229dccc((SOCLSocket *) a0), (SOCLiCommandPacket *) a1);
 }

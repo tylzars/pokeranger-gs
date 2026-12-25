@@ -17,6 +17,7 @@
 #include "ov026/code_020d1898_ov026.h"
 #include "ov026/code_020db200.h"
 #include "code_02079d64.h"
+#include "main/code_02022580.h"
 
 void func_ov026_020dc6d0(UnkStruct_020dc1ec *a0, s32 a1) {
     if (a1 == a0->mUnk_241c) {
@@ -169,7 +170,6 @@ struct Unkov026_020dcd8cB {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-s32 func_020225a0(...);
 
 void func_ov026_020dcd8c(struct Unkov026_020dcd8cB **a0) {
     func_02009bb0(((s32 *) &data_020aa7a0), 0);
@@ -181,7 +181,7 @@ void func_ov026_020dcd8c(struct Unkov026_020dcd8cB **a0) {
     ((UnkVirtuals *) a0)->func_v19();
     OS_WaitVBlankIntr();
     func_02009db0(((s32 *) &data_020aa7a0));
-    func_020225a0(((struct Unk020b61b0_13 *) &data_020b61b0), 0);
+    func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_13 *) &data_020b61b0), 0);
     func_020224f0(((struct Unk020b61b0_13 *) &data_020b61b0), 0, 0x1e, 1);
 }
 
@@ -237,7 +237,7 @@ struct Unkov026_020dce38B {
 };
 
 void func_ov026_020dce38(struct Unkov026_020dce38 *a0) {
-    ((s32(*)(...)) func_02017d5c)(&a0->mUnk_10);
+    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_10);
     func_020091b0(a0->mUnk_2398, 0x10000f4);
     ((UnkVirtuals *) a0)->func_v23();
 }

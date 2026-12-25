@@ -60,7 +60,5 @@ struct Unkov003_02106744D {
     /* 7c */ u8 pad_7c[0xc];
 };
 
-void func_ov003_02115bac(void *a0, s32 a1, s32 a2);
 void func_ov003_02117258(void *a0);
 void func_ov003_02117388(void *a0, s32 a1, s32 a2);
-void func_ov003_02117438(void *a0);

@@ -1,10 +1,10 @@
 #include "ov004/code_0228c4b4.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
 extern u8 gExchangeSearchShowNext;
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_0228c528(void);
 void func_ov004_0227d498(void);
 

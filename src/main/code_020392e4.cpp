@@ -171,81 +171,6 @@ void UnkStruct_02036bb8::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     } while (v2 < mUnk_3ec);
 }
 
-struct Unk02039924 {
-    /* 00 */ u8 pad_00[0x9e];
-    /* 9e */ u16 mUnk_9e;
-};
-
-struct Unk02039924B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x22];
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u8 pad_3e[0x2];
-    /* 40 */ u8 mUnk_40;
-    /* 41 */ u8 pad_41[0x3];
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ u16 mUnk_48;
-    /* 4a */ s16 mUnk_4a;
-    /* 4c */ u8 pad_4c[0x4];
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ s16 mUnk_52;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 pad_58[0xc];
-    /* 64 */ s16 mUnk_64;
-};
-
-struct Unk02030ad0B_5 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
-
-struct Unk0203068c_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk020305c4B_3 {
-    /* 00 */ struct Unk0203068c_3 mUnk_00;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
-
-struct Unk02039924C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x36];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u8 pad_40[0x18];
-    /* 58 */ struct Unk020305c4B_3 mUnk_58;
-    /* 98 */ struct Unk02030ad0B_5 mUnk_98;
-};
-
 struct Unk02012ae0_15 {
     /* 00 */ struct Unk02029964 *mUnk_00;
     /* 04 */ u32 mUnk_04;
@@ -410,7 +335,7 @@ struct Unk020c20bc_6 {
 
 extern const u8 data_0209c1d4[];
 extern const u8 data_0209c1e8[];
-struct Unk02023088_3 *func_02023088(...);
+s32 func_02023088(...);
 
 // non-matching: size, frame: 16 bytes smaller (0x338 vs 0x348); 113 words differ (first +0x0)
 static inline void func_02039924_inline(Unk020031ac &e, Unk020031ac a, s32 b) {

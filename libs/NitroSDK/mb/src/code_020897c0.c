@@ -144,8 +144,8 @@ s32 func_020898e0(void) {
 
     v1 = (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_18;
     if (v1 == 0) {
-        v3 = ((s32(*)()) func_0208ba38)();
-        ((s32(*)()) WM_SetGameInfo)(0, data_020c9aa0, 0x70, v3, ((s32(*)()) func_0208ba4c)(), 8);
+        v3 = func_0208ba38();
+        WM_SetGameInfo(0, data_020c9aa0, 0x70, v3, func_0208ba4c(), 8);
         return 0;
     }
     v2 = (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_1c;
@@ -153,7 +153,7 @@ s32 func_020898e0(void) {
         v1 = (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_18;
     }
     (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_1c = v1;
-    ((s32(*)()) func_02089830)();
+    func_02089830();
     (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_26 = (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_1c->mUnk_4b4;
     (*(struct Unk020c9a60 *) &data_020c9a60).mUnk_24 = 2;
     return 1;

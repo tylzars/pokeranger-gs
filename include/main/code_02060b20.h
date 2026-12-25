@@ -2,11 +2,12 @@
 
 #include "types.h"
 
+struct Unk020601d4_3;
 struct Unk02060e54Z;
 
 extern char data_020a8c88[];
 
-void func_02060b20(void *a0);
+void func_02060b20(struct Unk020601d4_3 *a0);
 void func_02060bfc(void *a0);
 void func_02060d7c(s32 *a0);
 void func_02060e54(struct Unk02060e54Z *a0);

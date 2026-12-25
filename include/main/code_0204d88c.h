@@ -4,6 +4,8 @@
 #include "main/code_02009e6c.h"
 #include "main/code_02022580.h"
 
+struct Unk0204e1ccY;
+struct Unk0204de5c;
 struct Unk01ff8050B;
 struct Unk0200ac1c;
 struct Unk0201973c;
@@ -48,13 +50,15 @@ extern struct Unk020b97ee data_020b97ee[];
 extern struct Unk0202272c data_020bcf34;
 
 void func_0204d88c(struct Unk0204d278 *a0, s32 a1, s32 a2, s32 a3);
-void func_0204de5c(s32 a0, s32 a1);
+void func_0204de5c(struct Unk0204de5c *a0, s32 a1);
 s32 func_0204decc(struct Unk01ff8050B **a0);
 struct Unk0204cd84_2;
 struct Unk0204e2d8Z;
 
 void func_0204da00(struct Unk0204cd84_2 *a0);
+void func_0204dcd0(struct Unk0204cd84_2 *a0, s32 a1);
 void func_0204e2d8(s32 a0, struct Unk0204e2d8Z **a1);
 s32 func_0204df20(UnkStruct_0204c264 *a0);
 void func_0204df28(s32 a0);
 s32 func_0204e0f8(UnkStruct_0204c264 *a0, s32 a1);
+void func_0204e1cc(struct Unk0204e1ccY *a0, s32 a1, s32 a2);

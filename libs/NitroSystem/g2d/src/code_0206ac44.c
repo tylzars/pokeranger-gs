@@ -1,7 +1,7 @@
 #include "code_0206ac44.h"
 #include "code_0206abb0.h"
+#include "code_0206abf8.h"
 
-NNSG2dCharWidths *func_0206abf8(NNSG2dFont *a0, u32 a1);
 
 s32 func_0206ac44(NNSG2dFont *a0, s32 a1, const u8 *a2, const u8 **a3) {
     const u8 *v1 = a2;
@@ -21,7 +21,7 @@ s32 func_0206ac44(NNSG2dFont *a0, s32 a1, const u8 *a2, const u8 **a3) {
         if (v5 == 0xffff) {
             v5 = a0->mPRes->mAlterCharIndex;
         }
-        v2 += a1 + func_0206abf8(a0, v5)->mCharWidth;
+        v2 += a1 + ((NNSG2dCharWidths *) func_0206abf8((void *) a0, v5))->mCharWidth;
         v4 = v3(&v1);
     }
     if (a3 != 0) {

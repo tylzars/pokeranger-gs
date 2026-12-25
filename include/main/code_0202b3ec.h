@@ -5,7 +5,6 @@
 #include "main/code_02025fc4.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk02029150Z;
 struct Unk020291bcB;
 struct Unk0202b684Y;
 struct Unk0202b684Z;
@@ -13,10 +12,6 @@ struct Unk0202cadcB;
 struct Unk02030960;
 struct Unk02033348B;
 struct Vec3;
-
-struct Unk02029150Z {
-    /* 0 */ s32 pad_00[1];
-};
 
 struct Unk02030960 {
     /* 00 */ u8 mUnk_00;

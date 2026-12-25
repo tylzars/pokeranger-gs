@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+struct Unk0201b624Y;
+struct Unk0201b328Y;
+struct Unk0201ad44;
+struct Unk0201acb0;
 struct Unk0201b7f8Y;
 struct Unk02016fb8X;
 struct Unk02017b80;
@@ -88,10 +92,10 @@ void DC_StoreAll(void);
 
 void func_0201ab94(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_0201ac14(struct Unk0201ad20 *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_0201acb0(struct Unk0201ad20 *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+void func_0201acb0(struct Unk0201acb0 *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_0201acf4(struct Unk0201ad20 *a0, void *a1, s32 a2);
 void func_0201ad20(struct Unk0201ad20 *a0, s32 a1);
-void func_0201ad44(struct Unk0201ad20 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_0201ad44(struct Unk0201ad44 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 struct Unk0201ad8c *func_0201ad8c(struct Unk0201ad8c *a0, s32 a1);
 void func_0201ad9c(struct Unk0201ad20 *a0, s32 a1, s32 a2);
 void func_0201adb4(struct Unk0201ad20 *a0, struct Unk0201adb4B *a1, s32 a2, s32 a3, s32 a4);
@@ -103,11 +107,12 @@ void func_0201b054(struct Unk02016fb8X *a0);
 void func_0201b060(struct Unk0201a5f8 *a0, s32 a1, s32 a2, s32 a3);
 void func_0201b154(s32 a0);
 void func_0201b19c(struct Unk0201b19cY *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s32 func_0201b328(struct Unk0201b328Y *a0);
 void func_0201b440(struct Unk0201b440 *a0);
 void func_0201b46c(s32 a0);
 void func_0201b470(struct Unk0201b470 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
 void func_0201b5a8(struct Unk0201b5a8 *a0);
 struct Unk0201b7f8Y *func_0201b614(struct Unk0201b7f8Y *a0);
 void func_0201b620(void *a0);
-void func_0201b624(struct Unk0201b7f8Y *a0, struct Unk02017b80 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+void func_0201b624(struct Unk0201b624Y *a0, struct Unk02017b80 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                    s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13);

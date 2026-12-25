@@ -4,6 +4,9 @@
 #include "ov002/code_021125c8.h"
 #include "ov002/code_021006d4.h"
 
+struct Unkov002_0210ba14;
+struct Unk020b617c_31;
+struct Unkov002_0210b420;
 struct Unk020031ac;
 struct Unk020bd31c;
 struct Unkov002_02100678Y;
@@ -70,11 +73,12 @@ struct Unkov002_0210ba04Z {
     /* 1254 */ s32 mUnk_1254;
 };
 
+void func_ov002_0210b420(struct Unkov002_0210b420 *a0);
 void func_ov002_0210b72c(struct Unkov002_02100678Y *a0);
 void func_ov002_0210b764(s32 a0);
 void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1);
 void func_ov002_0210b994(struct Unkov002_0210b994Z *a0, s32 a1);
-void func_ov002_0210b9d0(struct Unkov002_0210b9f4Z *a0);
+void func_ov002_0210b9d0(struct Unk020b617c_31 *a0);
 void func_ov002_0210b9f4(struct Unkov002_0210b9f4Z *a0);
 void func_ov002_0210ba04(struct Unkov002_0210ba04Z *a0);
-void func_ov002_0210ba14(UnkStruct_020ffee4 *a0, s32 a1);
+void func_ov002_0210ba14(struct Unkov002_0210ba14 *a0, s32 a1);

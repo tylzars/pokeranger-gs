@@ -157,7 +157,7 @@ s32 func_ov028_020d7720(struct Unkov028_020d5e64 *a0, s32 a1) {
     }
     b0 = 0;
     func_02003058(&b0, a0->mUnk_e20c);
-    return func_02003094(&b0, a1);
+    return func_02003094((struct Unk0201025c **) &b0, a1);
 }
 
 s32 func_ov028_020d776c(struct Unkov028_020d776cZ *a0, s32 a1, void *a2) {
@@ -171,7 +171,7 @@ s32 func_ov028_020d776c(struct Unkov028_020d776cZ *a0, s32 a1, void *a2) {
         func_02003058(&b0, a0->mUnk_e20c);
         v1 = (s32 *) func_02003060((s32 *) &b0, a1);
         v2 = func_020030c4(&b0, a1);
-        v3 = func_02003094(&b0, a1);
+        v3 = func_02003094((struct Unk0201025c **) &b0, a1);
         if (v2 != 0) {
             if ((*v1 & 0xf0) == 0x10) {
                 func_02079fa8(v1, (struct Unk0200bb78 **) a2);
@@ -216,15 +216,15 @@ void func_ov028_020d78c4(s32 a0) {
 
 void func_ov028_020d78e0(s32 a0, s8 *a1) {
     func_02065970((UnkStruct_02065970 *) (a0 + 0x30));
-    func_020667e0((void *) (a0 + 0x30), func_02021700((void *) a0), a1);
+    func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1);
 }
 
 void func_ov028_020d7910(s32 a0, s8 *a1) {
-    func_02066e08((u8 *) (a0 + 0x30), func_02021700((void *) a0), a1, 0);
+    func_02066e08((u8 *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1, 0);
 }
 
 void func_ov028_020d7938(s32 a0, s8 *a1) {
-    func_020667e0((void *) (a0 + 0x30), func_02021700((void *) a0), a1);
+    func_020667e0((void *) (a0 + 0x30), (struct Unk02021700B *) func_02021700((struct Unk02021700 *) a0), a1);
 }
 
 struct Unkov028_020d795c_2 {
@@ -277,7 +277,7 @@ void UnkStruct_020d7998::func_ov028_020d7a74(s32 a1) {
     v1 = 2;
     v2 = data_020aa19c.func_02001d9c();
     if (v2->mUnk_0d != 0) {
-        func_ov028_020d7b08(this, v2->mUnk_04 - 0x80 << 0xc, v2->mUnk_06 - 0x60 << 0xc);
+        func_ov028_020d7b08((struct Unkov028_020d7b08Y *) this, v2->mUnk_04 - 0x80 << 0xc, v2->mUnk_06 - 0x60 << 0xc);
         v1 = 1;
     }
     v3 = mUnk_0c + v1;

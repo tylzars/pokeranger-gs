@@ -2,8 +2,8 @@
 #include "ov004/code_0228b48c.h"
 #include "code_022746e0.h"
 #include "types.h"
+#include "code_0227467c.h"
 
-BOOL func_ov004_0227467c(const u8 *ip, const u8 *mask);
 ApWorkCopy *GetApWorkCopy(void);
 
 BOOL IsJb3ListRecordValid(void) {

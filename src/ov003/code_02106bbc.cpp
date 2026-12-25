@@ -4,6 +4,11 @@
 #include "main/code_0205f000.h"
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020e457c.h"
+#include "ov003/code_0210fb5c.h"
+#include "main/code_02025fc4.h"
+#include "main/code_0200da64.h"
+#include "main/code_0205ea50.h"
+#include "ov003/code_02112084.h"
 
 // non-matching: frame, regs, order: ldr at +0x250: r6 vs r2; ldr at +0x254: r2 vs r1; add at +0x270: r1 vs r6; str of
 // the second struct at +0x27c and +0x284 vs +0x280 and +0x284; ldm at +0x288: r1 vs r6
@@ -11,7 +16,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
     UnkStruct_02115eac *p;
 
     for (u32 i = 0; i < 2; i++) {
-        if (mUnk_270[i] != NULL && func_0200937c(mUnk_270[i]) == TRUE) {
+        if (mUnk_270[i] != NULL && func_0200937c((struct Unk02009370 *) mUnk_270[i]) == TRUE) {
             mUnk_270[i] = NULL;
         }
     }
@@ -52,7 +57,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
             if (data_020b61b0.func_02022664(0) == 0) {
                 func_ov003_02107494(a);
                 a->mUnk_222c = 0x3000c3;
-                func_ov003_0210fb5c(a->mUnk_e58);
+                func_ov003_0210fb5c((struct Unk020c15a8_4 *) a->mUnk_e58);
                 func_020266dc(&data_020b6468, 5, -1);
                 mUnk_1c = 0;
                 mUnk_18 = 6;
@@ -151,7 +156,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
                 data_020b617c.func_0202208c(0x75);
                 data_020b61b0.func_020224f0(0, 1, 0);
                 a->mUnk_cfc.func_ov003_02101e2c(31, 31, 0, 0x10000);
-                k = func_0200e61c(&data_ov003_0211e4dc, data_ov003_02126550.mUnk_10, 0xffff, 5);
+                k = (struct Unk02010668 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, data_ov003_02126550.mUnk_10, 0xffff, 5);
                 for (s32 i = 2; i < 4; i++) {
                     UnkStruct_020103f4 *q = mUnk_04.func_02012dd0(i);
 

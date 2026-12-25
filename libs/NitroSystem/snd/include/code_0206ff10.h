@@ -4,6 +4,8 @@
 #include "code_020680f0.h"
 #include "code_0206ff60.h"
 
+struct Unk02068134_3;
+struct Unk0206ff10;
 struct Unk0206ff10Y;
 struct Unk0206ff10Z;
 
@@ -21,7 +23,7 @@ struct Unk0206ff10Z {
     /* 11c */ s32 mUnk_11c;
 };
 
-struct Unk0206ff10Y *func_0206ff10(NNSFndList *a0);
+struct Unk0206ff10 *func_0206ff10(struct Unk02068134_3 *a0);
 
 #ifdef __cplusplus
 }

@@ -12,6 +12,7 @@
 #include "main/code_02008470.h"
 #include "main/code_0200910c.h"
 #include "array_delete.h"
+#include "code_0206bbd8.h"
 
 struct Unk02006ae4Z {
     /* 00 */ s32 pad_00[2];
@@ -447,7 +448,7 @@ struct Unk02006d08_4 {
 };
 
 UnkStruct_02006cf8::~UnkStruct_02006cf8() {
-    func_02006d98(this);
+    func_02006d98((struct Unk02006d08_4 *) this);
 }
 
 void UnkStruct_02006cf8::func_v2(s32 a1) {
@@ -465,14 +466,14 @@ void func_02006d98(struct Unk02006d08_4 *a0) {
 
     v1 = a0->mUnk_08;
     if (v1 != 0) {
-        ((s32(*)(...)) __cxa_vec_delete)(v1, 0x3c, 8, func_02006540);
+        __cxa_vec_delete((void *) v1, 0x3c, 8, (void (*)(void *)) func_02006540);
         a0->mUnk_08 = 0;
     }
     v2 = a0->mUnk_0c;
     if (v2 == 0) {
         return;
     }
-    ((s32(*)(...)) func_020011b4)(v2);
+    func_020011b4((void *) v2);
     a0->mUnk_0c = 0;
 }
 
@@ -500,8 +501,8 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
     if (a1 >= v17->mUnk_10) {
         return;
     }
-    v17->mUnk_08[a1].mUnk_38 = func_02009008(&data_020aa750, a12) < 2 ? 0 : 1;
-    v17->mUnk_04 = func_02008fb8(&data_020aa750, a12);
+    v17->mUnk_08[a1].mUnk_38 = func_02009008((struct Unk02009008_2 *) &data_020aa750, a12) < 2 ? 0 : 1;
+    v17->mUnk_04 = (NNSG2dFont *) func_02008fb8((s32) &data_020aa750, (s32) a12);
     v17->mUnk_0c[a1].mUnk_18 = a13;
     v17->mUnk_0c[a1].mUnk_1c = a11;
     v17->mUnk_0c[a1].mUnk_08 = a2;
@@ -638,7 +639,6 @@ struct Unk020070e0B {
     /* 38 */ s32 mUnk_38;
 };
 
-s32 func_020077f4(...);
 
 void func_020070e0(struct Unk020070e0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unk020070e0B *v1;
@@ -648,10 +648,10 @@ void func_020070e0(struct Unk020070e0 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     }
     v1 = &a0->mUnk_08[a1];
     if (v1->mUnk_38 == 0) {
-        ((s32(*)(...)) func_0200747c)(&a0->mUnk_14, &v1->mUnk_18, v1->mUnk_30 << 3, a2, a3, a4, a5, a6);
+        func_0200747c((struct Unk0200747c *) &a0->mUnk_14, (struct Unk0200747cB *) &v1->mUnk_18, v1->mUnk_30 << 3, a2, a3, a4, (u8 *) a5, a6);
         return;
     }
-    func_020077f4(&a0->mUnk_14, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, a5, a6);
+    ((s32(*)(...)) func_020077f4)(&a0->mUnk_14, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, a5, a6);
 }
 
 void UnkStruct_02006cf8::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
@@ -668,14 +668,13 @@ struct Unk020071e0 {
     /* 14 */ u8 mUnk_14[0x4];
 };
 
-s32 func_02007a30(...);
 
 void func_020071e0(struct Unk020071e0 *a0, s32 a1, s32 a2, s32 a3) {
-    func_02007a30(a0->mUnk_14, a1 * 0x3c + a0->mUnk_08 + 0x18, a2, a3);
+    func_02007a30((s32) a0->mUnk_14, (struct Unk02007a30 *) (a1 * 0x3c + a0->mUnk_08 + 0x18), (const s8 *) a2, (s32) a3);
 }
 
 s32 UnkStruct_02006cf8::func_v6(s32 a1, void *a2) {
-    return func_0206ac44(func_02008fb8(&data_020aa750, a1), 0, (u8 *) a2, 0);
+    return func_0206ac44((NNSG2dFont *) func_02008fb8((s32) &data_020aa750, (s32) a1), 0, (u8 *) a2, 0);
 }
 
 void func_02007228(UnkStruct_02006cf8 *a0, s32 a1, s32 a2, s32 a3) {

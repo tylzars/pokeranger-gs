@@ -1,15 +1,14 @@
 #include "code_0229f508.h"
 #include "code_020776b4.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_0229fc28.h"
+#include "code_0229fca0.h"
 
 extern struct SOCLConfig *SOCLiConfigPtr;
-void func_ov004_0229fca0(SOCLSocket *a0);
 void func_ov004_0229f6a0(SOCLiSocketCommandPipe *a0);
-void func_ov004_0229fc40(SOCLSocket *a0);
 void func_ov004_022a36bc(void);
 void func_ov004_022a3680(void);
 s32 func_ov004_0229dce0(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
-void func_ov004_0229fc28(SOCLSocket *socket);
 void CPS_SocRelease(void);
 void CPS_SocUnRegister(void);
 

@@ -3,8 +3,8 @@
 #include "code_02079d64.h"
 #include "code_022a1f1c.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_022a2244.h"
 
-void func_ov004_022a2244(IpHeader *v1, TcpHeader *v2, u32 v3, u16 v4);
 void func_0207781c(void);
 
 void func_ov004_022a25cc(IpHeader *v1, TcpHeader *v2, u32 v3) {
@@ -12,7 +12,7 @@ void func_ov004_022a25cc(IpHeader *v1, TcpHeader *v2, u32 v3) {
 
     v4 = find_socket(v1, v2);
     if (v4 == NULL || v4->mState != SOCKET_STATE_SYN_SENT) {
-        func_ov004_022a2244(v1, v2, v3, 0);
+        func_ov004_022a2244((struct Unkov004_022a24f4_3 *) v1, (struct Unkov004_022a24f4B *) v2, v3, 0);
         return;
     }
     func_0207781c();
@@ -42,7 +42,7 @@ void func_ov004_022a26c4(IpHeader *v1, TcpHeader *v2, u32 v3) {
 
     v4 = find_socket(v1, v2);
     if (v4 == NULL) {
-        func_ov004_022a2244(v1, v2, v3, 0);
+        func_ov004_022a2244((struct Unkov004_022a24f4_3 *) v1, (struct Unkov004_022a24f4B *) v2, v3, 0);
         return;
     }
     v7 = v2->mAckNoLow;
@@ -61,7 +61,7 @@ void func_ov004_022a26c4(IpHeader *v1, TcpHeader *v2, u32 v3) {
     switch (v4->mState) {
         case SOCKET_STATE_CLOSED:
         case SOCKET_STATE_SYN_SENT:
-            func_ov004_022a2244(v1, v2, v3, 0);
+            ((s32(*)()) func_ov004_022a2244)(v1, v2, v3, 0);
             break;
         case SOCKET_STATE_SYN_RECEIVED:
             v4->mState = SOCKET_STATE_ESTABLISHED;
@@ -172,7 +172,7 @@ void func_ov004_022a29dc(IpHeader *v1, TcpHeader *v2, u32 v3) {
             v4->mState = SOCKET_STATE_LAST_ACK;
             return;
         default:
-            func_ov004_022a2244(v1, v2, v3, 0);
+            ((s32(*)()) func_ov004_022a2244)(v1, v2, v3, 0);
             return;
     }
 }

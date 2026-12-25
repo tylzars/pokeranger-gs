@@ -138,11 +138,9 @@ extern struct Unkov027_020eac8cB *data_ov027_020eac8c;
 extern struct Unkov027_020eac90 *data_ov027_020eac90;
 extern struct Unkov027_020eac94 data_ov027_020eac94;
 
-void func_ov027_020d0d58(struct Unkov027_020d0e0c *a0, s32 a1, s32 a2);
 void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3);
 s32 func_ov027_020d0ea0(s32 a0);
 s32 func_ov027_020d0f30(s32 a0);
-s32 func_ov027_020d0f8c(s32 a0, s32 a1, s32 a2);
 s32 func_ov027_020d0fec(void);
 s32 func_ov027_020d0ff4(void);
 s32 func_ov027_020d0ffc(void);
@@ -151,5 +149,4 @@ void func_ov027_020d110c(void);
 struct Unkov027_020d14c8 *func_ov027_020d1484(s32 a0);
 u32 func_ov027_020d14e8(u16 a0);
 void func_ov027_020d15ec(void);
-void func_ov027_020d1654(void);
 void func_ov027_020d1960(void);

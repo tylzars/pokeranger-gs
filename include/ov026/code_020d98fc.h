@@ -3,6 +3,9 @@
 #include "types.h"
 #include "main/code_02022580.h"
 
+struct Unkov026_020d9e00Y;
+struct Unkov026_020d9a88Z;
+struct Unkov026_020d99a0Z;
 class UnkStruct_020d7e0c;
 struct Unkov026_020d9b04Y;
 struct Unkov026_020d9b04Z;
@@ -65,10 +68,13 @@ public:
     /* 00 */ UnkStruct_020a3014 mUnk_00;
 };
 
+s32 func_ov026_020d99a0(struct Unkov026_020d99a0Z *a0, s32 a1);
+void func_ov026_020d9a24(struct Unkov026_020d9b04Y *a0);
+void func_ov026_020d9a88(struct Unkov026_020d9a88Z *a0);
 s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0);
 s32 func_ov026_020d9bbc(void *a0);
 s32 func_ov026_020d9d1c(s32 a0);
-void func_ov026_020d9e00(UnkStruct_020d7e0c *a0);
+void func_ov026_020d9e00(struct Unkov026_020d9e00Y *a0);
 s32 func_ov026_020da01c(void *a0);
 s32 func_ov026_020da038(void *a0, s32 a1);
 void func_ov026_020da128(struct Unkov026_020da128Z *a0);

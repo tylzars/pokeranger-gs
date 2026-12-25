@@ -68,3 +68,10 @@ void func_ov003_0210579c(s32 a0, s8 *a1);
 void func_ov003_021057f0(s32 a0, s8 *a1);
 s32 func_ov003_02105838(struct Unkov003_02105838 *a0);
 void func_ov003_02105954(struct Unkov003_02105954A *a0, UnkStruct_0211c94c *a1);
+
+struct Unkov003_02126564 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0x84];
+};
+
+extern struct Unkov003_02126564 data_ov003_02126564[1];

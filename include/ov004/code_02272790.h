@@ -8,12 +8,6 @@
 #include "code_02271c74.h"
 #include "code_022736a4.h"
 
-struct Unkov004_02272790X {
-    /* 0 */ char *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 pad_08[3];
-};
-
 extern struct Unkov004_022710d0B data_ov004_022b01f8;
 extern char *data_ov004_022b06b4;
 extern char data_ov004_022b0710[];
@@ -40,7 +34,6 @@ extern char data_ov004_022b085c[];
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 extern struct Unkov004_022710d0B data_ov004_022ef3a0;
 extern struct Unkov004_0226fc98C data_ov004_022ef3bc;
-s32 func_ov004_02270d84(struct Unkov004_02270170 *a0, struct Unkov004_022705fcB *a1, s32 a2);
 s32 func_ov004_02271ad4(struct Unkov004_02270170 *a0, char *a1, const void *a2, s32 a3);
 extern s32 gLibErrorCode;
 

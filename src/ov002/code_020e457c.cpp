@@ -3,15 +3,24 @@
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020f88ac.h"
 #include "types.h"
+#include "ov002/code_020ea8c0.h"
+#include "main/code_02026a44.h"
+#include "ov002/code_020f6224.h"
+#include "ov002/code_020f99b4.h"
+#include "main/code_02025fc4.h"
+#include "main/code_0200e724.h"
+#include "main/code_02028e3c.h"
+#include "main/code_0201071c.h"
+#include "main/code_0201c47c.h"
 
 char data_ov002_021213f8[8] = "Proc";
 char data_ov002_02121480[24] = "FieldTeleportState.cpp";
 
 static inline void func_ov002_020e457c_inline(s32 a) {
     if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_1) {
-        func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, a, 7);
+        func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, a, 7);
     } else {
-        func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, a, 3);
+        func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, a, 3);
     }
 }
 
@@ -82,22 +91,22 @@ void UnkStruct_020e4298::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
         case 2:
             func_ov002_020e457c_inline(1);
             func_02026ee0(&data_020b6468, 0x7e, 1);
-            func_ov002_020f6224(&mUnk_0c);
-            if (func_ov002_020f6258(&mUnk_0c, &a->mUnk_1ea4, *mUnk_58->mUnk_1c, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
+            func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_0c);
+            if (func_ov002_020f6258((struct Unkov002_020f6258Z *) &mUnk_0c, (u8 *) &a->mUnk_1ea4, *mUnk_58->mUnk_1c, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_04 = 3;
             }
             data_020b617c.func_02021d6c(0x152);
             a->func_v11(-1)->func_02010968(0x4000);
             break;
         case 3:
-            if (func_ov002_020f62f8(&mUnk_0c) == 0) {
+            if (func_ov002_020f62f8((struct Unkov002_020f6224_3 *) &mUnk_0c) == 0) {
                 return;
             }
             mUnk_50 = mUnk_0c.mUnk_24;
             mUnk_04 = 4;
             break;
         case 4:
-            mUnk_54 = (UnkStruct_020f63c8 *) func_02012934(&data_ov002_02126138, NULL, 1);
+            mUnk_54 = (UnkStruct_020f63c8 *) (struct Unk01ff8050B **) func_02012934((struct Unk02012934B *) &data_ov002_02126138, NULL, 1);
             mUnk_54->func_v10(a->func_v11(-1)->func_v11());
             mUnk_54->mUnk_f0.mUnk_04 = mUnk_58->mUnk_f0.mUnk_04 + mUnk_58->mUnk_f0.mUnk_08;
             func_02010668(mUnk_54, mUnk_50, 0);
@@ -114,7 +123,7 @@ void UnkStruct_020e4298::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
             s32 y;
             s32 x;
 
-            if (func_ov002_020eb1e8((struct UnkStruct_020eb058 *) &data_ov002_0212981c) != 0) {
+            if (func_ov002_020eb1e8((struct Unkov002_020eb1e8Z *) &data_ov002_0212981c) != 0) {
                 return;
             }
             v = a->func_v11(-1)->func_v11();
@@ -221,13 +230,13 @@ void UnkStruct_020e4298::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
             s32 y;
             s32 x;
 
-            func_020028bc(data_020aa2d4);
+            func_020028bc((struct Unk020028bcY *) data_020aa2d4);
             func_02002960(data_020aa2d4, 0, data_ov002_02121480, 0x1f3, data_ov002_021213f8);
-            func_02012ae0(&data_ov002_02126138);
-            func_0200e978(&a->mUnk_1ea4);
+            func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
+            func_0200e978((struct Unk0200e724Z *) &a->mUnk_1ea4);
             a->func_v7(mUnk_5c, mUnk_60, 0);
-            mUnk_50 = func_0200e724(&a->mUnk_1ea4, *mUnk_58->mUnk_1c, 0x3b, 5, 0, 0, 0, 0, 0, 0);
-            mUnk_54 = (UnkStruct_020f63c8 *) func_02012934(&data_ov002_02126138, NULL, 1);
+            mUnk_50 = func_0200e724((struct Unk0200e724Z *) &a->mUnk_1ea4, *mUnk_58->mUnk_1c, 0x3b, 5, 0, 0, 0, 0, 0, 0);
+            mUnk_54 = (UnkStruct_020f63c8 *) (struct Unk01ff8050B **) func_02012934((struct Unk02012934B *) &data_ov002_02126138, NULL, 1);
             mUnk_54->mUnk_f0.mUnk_04 = mUnk_58->mUnk_f0.mUnk_04 + mUnk_58->mUnk_f0.mUnk_08;
             func_02010668(mUnk_54, mUnk_50, 0);
             mUnk_54->func_v5(0x10, 0);
@@ -271,7 +280,7 @@ void UnkStruct_020e4298::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
             }
             mUnk_54->func_v10(&w);
             mUnk_54->func_v6();
-            if (func_02028f20(&data_020b6468, 0x7e) == 0) {
+            if (func_02028f20((struct Unk02028f20Z *) &data_020b6468, 0x7e) == 0) {
                 func_02026ee0(&data_020b6468, 0x7e, 0);
                 mUnk_6c = 1;
             }

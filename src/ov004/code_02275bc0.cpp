@@ -11,6 +11,8 @@
 #include "wifi_stack_bridge.h"
 #include "cache_flush_and_invalidate.h"
 #include "string.h"
+#include "code_0226f19c.h"
+#include "code_02275ab8.h"
 
 struct Unkov004_02275b58_2 {
     /* 00 */ s32 mUnk_00;
@@ -196,8 +198,8 @@ s32 func_ov004_02275e44(void) {
         case 2:
             return 2;
         case 3:
-            ((s32(*)(...)) func_ov004_02275d28)();
-            ((s32(*)(...)) func_ov004_02275a28)(5, (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_00);
+            func_ov004_02275d28();
+            func_ov004_02275a28(5, (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_00);
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_04 = 7;
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_10 = 4;
             return 7;
@@ -210,7 +212,7 @@ s32 func_ov004_02275e44(void) {
     if (v3 == 1) {
         return v3;
     }
-    v4 = ((s32(*)(...)) DWC_AC_GetStatus)();
+    v4 = DWC_AC_GetStatus();
     if (v4 == 5) {
         (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_04 = 4;
         (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_06 = 1;
@@ -220,18 +222,18 @@ s32 func_ov004_02275e44(void) {
     if (v4 < 0) {
         if (v4 >= -0xa) {
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_0c = 1;
-            ((s32(*)(...)) func_ov004_02275a28)(9, 0xffff3be9);
+            func_ov004_02275a28(9, 0xffff3be9);
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_04 = 8;
             return 8;
         }
         v5 = (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04;
         if (((*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04)->mUnk_0c == 0) {
             v6 = v5->mUnk_08;
-            v7 = ((s32(*)(...)) func_ov004_022a5314)();
+            v7 = func_ov004_022a5314();
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_00 = v4;
-            ((s32(*)(...)) func_ov004_02276018)();
-            ((s32(*)(...)) func_ov004_02275af4)(v5, v6, 1, (u16) v7);
-            ((s32(*)(...)) func_ov004_0226f7c0)((*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_14,
+            func_ov004_02276018();
+            func_ov004_02275af4((struct Unkov004_02275b58_3 *) v5, v6, 1, (u16) v7);
+            func_ov004_0226f7c0((*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_14,
                                                 1);
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_10 = 1;
             (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_00 = 0;
@@ -241,7 +243,7 @@ s32 func_ov004_02275e44(void) {
         if (v8 < v4) {
             v4 = v8;
         }
-        ((s32(*)(...)) func_ov004_02275a28)(5, v4);
+        func_ov004_02275a28(5, v4);
         (*(struct Unkov004_02275e44Y *) &data_ov004_022ef470).mUnk_04->mUnk_04 = 7;
         return 7;
     }
@@ -265,7 +267,7 @@ void func_ov004_02276018(void) {
     }
     if (v1->mUnk_04 == 1) {
         if (v1->mUnk_10 == 1) {
-            v2 = func_ov004_0226fb68();
+            v2 = (s32) func_ov004_0226fb68();
             do {
                 v2 = func_ov004_0226f830(v2) - 2;
             } while (v2 > 2);
@@ -414,7 +416,7 @@ s32 func_ov004_02276300(void) {
 s32 func_ov004_02276378(char *a0, s32 a1) {
     s32 v1;
 
-    if (((s32(*)(...)) func_ov004_02273904)(func_ov004_02275a74, func_ov004_02275ab8) == 0) {
+    if (func_ov004_02273904((void *(*)(char *, s32)) func_ov004_02275a74, (void (*)(char *, void *, s32)) func_ov004_02275ab8) == 0) {
         return 0;
     }
     v1 = (s32) strlen((const char *) a0) == 0

@@ -2,12 +2,12 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020792f0.h"
 #include "code_02079d64.h"
+#include "code_0207e930.h"
 
 s32 func_0207d9f0(FSOverlayInfo *a0);
 extern Unk0207dcf4 data_020aa084_end[];
 extern Unk0207dcf4 data_020aa084[];
 void MIi_UncompressBackward(void *bottom);
-void func_0207e930(void *a0, const void *a1, s32 a2, const u8 *a3, s32 a4);
 extern Unk020a9834 data_020a9834;
 
 u32 func_0207dcf4(const Unk0207dcf4 *v1, const u8 *v2, u32 v3) {
@@ -18,7 +18,7 @@ u32 func_0207dcf4(const Unk0207dcf4 *v1, const u8 *v2, u32 v3) {
 
     MI_CpuFill8(d, 0, sizeof(d));
     MI_CpuCopy8(data_020a9834.mUnk_00, e, data_020a9834.mUnk_04);
-    func_0207e930(d, v2, v3, e, data_020a9834.mUnk_04);
+    func_0207e930((s32) d, (s32) v2, (s32) v3, (s32) e, (s32) data_020a9834.mUnk_04);
     f = 0;
     g = d;
     do {

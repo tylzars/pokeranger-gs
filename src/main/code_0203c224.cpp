@@ -148,7 +148,7 @@ void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
                 a0->mUnk_27c[0].mUnk_18 = v1->mUnk_48;
                 a0->mUnk_27c[0].mUnk_14 = v1->mUnk_08;
-                func_020292c4((struct Unk020292c4 *) a0, &a0->mUnk_27c[0]);
+                func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_27c[0]);
                 MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
                 ((UnkStruct_0202902c *) a0)->func_02029424(&a0->mUnk_330[0], 0);
                 func_0203c2fc_inline(v1->mUnk_0c, v1->mUnk_10, 0);
@@ -170,7 +170,7 @@ void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
             if (v1->mUnk_04 == 0 && v1->mUnk_06 != 0) {
                 a0->mUnk_27c[1].mUnk_18 = v1->mUnk_48;
                 a0->mUnk_27c[1].mUnk_14 = v1->mUnk_08;
-                func_020292c4((struct Unk020292c4 *) a0, &a0->mUnk_27c[1]);
+                func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_27c[1]);
                 MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
                 ((UnkStruct_0202902c *) a0)->func_02029424(&a0->mUnk_330[1], 1);
                 v1->mUnk_2c += v1->mUnk_24;
@@ -311,7 +311,7 @@ struct Unk020a1e78_6 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-struct Unk020a1e78_6 **func_02029100(...);
+s32 func_02029100(...);
 
 UnkStruct_0203bfec::~UnkStruct_0203bfec() {}
 

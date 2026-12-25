@@ -16,6 +16,8 @@
 #include "ov002/code_0210e584.h"
 #include "main/code_02003060.h"
 #include "unk_virtuals.h"
+#include "main/code_0201071c.h"
+#include "main/code_02012fe8.h"
 
 struct Unkov002_0210ff64Z {
     /* 00 */ s32 pad_00[11];
@@ -174,13 +176,13 @@ void UnkStruct_0210cd90::func_ov002_021100d8(s32 a1) {
     Unk02012f04B *j = (Unk02012f04B *) mUnk_237c;
     s32 c = b->vfunc_74();
     Unk02012f04 d;
-    func_02012f04(&d, j);
+    func_02012f04((struct Unk02012f04_2 *) &d, (struct Unk02012f04B_2 *) j);
     UnkStruct_020ffee4 *e = func_v11(-1);
     BOOL f = FALSE;
     BOOL g = FALSE;
 
     while (d.func_02012f04_inline()) {
-        h = (UnkStruct_021100d8 *) func_02012f54(&d);
+        h = (UnkStruct_021100d8 *) (void *) func_02012f54((struct Unk02012f04_2 *) &d);
         switch (h->mUnk_7f0) {
             case 0xfe:
                 if (func_ov002_021100d8_inline5(e, h->func_v11()->mUnk_00, h->func_v11()->mUnk_04, 0x20000, 0x18000)) {
@@ -328,7 +330,6 @@ struct Unkov002_021100d8_114 {
 };
 
 s32 func_0202208c(...);
-s32 func_ov002_0211050c(...);
 
 struct Unkov002_0211050cZ {
     /* 00 */ s32 pad_00[18];
@@ -366,7 +367,6 @@ struct Unkov002_0211050cU {
     /* 0c */ s32 mUnk_0c;
 };
 
-s32 func_02043d20(...);
 
 // non-matching: regs: 7 words differ (first +0xc)
 s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
@@ -386,7 +386,7 @@ s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     v8 = v6->mUnk_01[v5].mUnk_00 & 0xf;
     for (v7 = 0; v7 < 4; v7++) {
         if (v7 != v5 && ((UnkVirtuals *) v2)->func_v18(v7) != 0 &&
-            (func_02043d20(v2, v7 & 0xff) == 2 || v8 != (v6->mUnk_01[v7].mUnk_00 & 0xf))) {
+            (((UnkStruct_020422a4 *) v2)->func_02043d20(v7 & 0xff) == 2 || v8 != (v6->mUnk_01[v7].mUnk_00 & 0xf))) {
             break;
         }
     }
@@ -397,9 +397,9 @@ s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
         if (((UnkVirtuals *) v2)->func_v18(v10) != 0) {
             v11 = ((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_02 * 0x1000) - v4;
-            if (((s32(*)(...)) func_02003228)(
+            if (func_02003228(
                     ((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_00 * 0x1000) - v9) > a2 ||
-                ((s32(*)(...)) func_02003228)(v11) > a3) {
+                func_02003228(v11) > a3) {
                 return 0;
             }
         }

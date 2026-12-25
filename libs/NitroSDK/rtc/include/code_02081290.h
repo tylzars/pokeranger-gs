@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct Unk02081344_2;
+struct Unk02081384_2;
 struct Unk020812ac;
 struct Unk020812acB;
 struct Unk020812e8;
@@ -142,6 +144,7 @@ void func_02081290(void);
 void func_020812ac(struct Unk020812e8B *a0, struct Unk020812acB *a1, struct Unk020812ac *a2);
 BOOL func_020812e8(struct Unk020812e8B *a0, struct Unk020812e8B *a1);
 s32 func_02081344(struct Unk02081344 *a0, s32 a1, s32 a2, s32 a3);
+s32 func_02081384(struct Unk02081384_2 *a0, s32 a1, struct Unk02081344_2 *a2, s32 a3, s32 a4);
 s32 func_02081454(s32 a0, s32 a1);
 s32 func_02081460(struct Unk02081460 *a0, s32 a1, void *a2, s32 a3, s32 a4, void *a5);
 void func_020814fc(struct Unk02082174 *a0, void *a1);

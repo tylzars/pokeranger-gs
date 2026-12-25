@@ -3,6 +3,12 @@
 #include "main/code_0204ac88.h"
 #include "main/code_02000b98.h"
 #include "unk_virtuals.h"
+#include "code_02079d64.h"
+
+struct Unk0204856c;
+void func_0204872c(struct Unk0204856c *a0);
+void func_020487c8(struct Unk0204856c *a0, s32 a1);
+void func_020497f0(int a0);
 
 u8 data_020b9ce0[448];
 u8 data_020ba260[960];
@@ -122,29 +128,25 @@ extern u8 data_020b9b20[];
 extern u8 data_020b9ce0[];
 extern u8 data_020b9ea0[];
 extern u8 data_020ba260[];
-s32 func_020487c8(...);
-s32 MI_CpuFill8(...);
-s32 func_020421d0(...);
-s32 func_020497f0(...);
 
 // non-matching: order: 2 words differ (first +0xfc)
 void func_0204856c(struct Unk0204856cY *a0) {
     s32 v1 __attribute__((aligned(4)));
 
-    func_020487c8(a0, 0);
+    func_020487c8((struct Unk0204856c *) a0, 0);
     v1 = 0;
     a0->mUnk_0a = v1;
     a0->mUnk_244 = v1;
     (*(struct Unk0204856cX *) &data_020b874c).mUnk_01 = v1;
     while (v1 < 0xe) {
-        MI_CpuFill8(((u8(*)[0xc0]) data_020b7ccc)[v1], 0, 0xc0);
+        ((s32 (*)(...)) MI_CpuFill8)(((u8(*)[0xc0]) data_020b7ccc)[v1], 0, 0xc0);
         data_020b99b8[v1] = 0;
         v1++;
     }
-    MI_CpuFill8(data_020b9b20, 0, 0x1c0);
-    MI_CpuFill8(data_020b9ce0, 0, 0x1c0);
-    MI_CpuFill8(data_020b9ea0, 0, 0x3c0);
-    MI_CpuFill8(data_020ba260, 0, 0x3c0);
+    ((s32 (*)(...)) MI_CpuFill8)(data_020b9b20, 0, 0x1c0);
+    ((s32 (*)(...)) MI_CpuFill8)(data_020b9ce0, 0, 0x1c0);
+    ((s32 (*)(...)) MI_CpuFill8)(data_020b9ea0, 0, 0x3c0);
+    ((s32 (*)(...)) MI_CpuFill8)(data_020ba260, 0, 0x3c0);
     ((UnkVirtuals *) a0)->func_v24(0);
     ((UnkVirtuals *) a0)->func_v27(0);
     v1 = 0;
@@ -157,8 +159,8 @@ void func_0204856c(struct Unk0204856cY *a0) {
     data_020b9ac0.mUnk_00 = 0;
     data_020b9ac0.mUnk_08 = 0;
     data_020b7cc4 = 0;
-    func_020421d0(a0);
-    ((s32(*)(...)) func_0204b1a4)(0);
+    ((UnkStruct_02042108 *) a0)->UnkStruct_02042108::func_v19();
+    func_0204b1a4(0);
     data_020b7cc8 = 0;
     func_020497f0(0);
     data_020b9ac0.mUnk_0c = 0;
@@ -247,7 +249,6 @@ struct Unk0204856cB_2 {
     /* 6c */ s32 (*mUnk_6c)(...);
 };
 
-s32 func_0204872c(...);
 
 void func_020486e4(struct Unk0204856c_3 *a0) {
     ((UnkVirtuals *) a0)->func_v4();
@@ -255,5 +256,5 @@ void func_020486e4(struct Unk0204856c_3 *a0) {
         return;
     }
     ((struct Unk020b874c_10 *) &data_020b874c)[0].mUnk_04 = 1;
-    func_0204872c(a0);
+    func_0204872c((struct Unk0204856c *) a0);
 }

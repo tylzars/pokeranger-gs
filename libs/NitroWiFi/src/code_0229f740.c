@@ -1,6 +1,7 @@
 #include "code_0229f740.h"
 #include "code_020779a0.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_022a0358.h"
 
 extern struct SOCLSocket *SOCLiSocketList;
 extern struct SOCLSocket *SOCLiSocketListTrash;
@@ -8,7 +9,6 @@ extern struct SOCLSocket *SOCLiUDPSendSocket;
 s32 func_ov004_0229f438(SOCLSocket *a0);
 extern u32 SOCLiRequestedIP;
 s32 SOCLi_CleanupCommandPacketQueue(void);
-void func_ov004_022a07bc(void (*callback)(void));
 extern u32 CPSMyIp;
 void func_ov004_022a07cc(void);
 s32 func_ov004_0229f8c8(void);

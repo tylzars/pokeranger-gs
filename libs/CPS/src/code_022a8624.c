@@ -1,8 +1,8 @@
 #include "code_022a8624.h"
 #include "code_02079d64.h"
+#include "code_022a81d8.h"
 
 extern u8 gMd5PaddingBytes[64];
-void func_ov004_022a81d8(void *a0, const void *a1, u32 a2);
 void func_ov004_022a8208(CPSMd5Ctx *a0, const u8 *a1);
 
 void CPSi_md5_init(CPSMd5Ctx *context) {

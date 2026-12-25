@@ -4,6 +4,8 @@
 #include "main/code_02012314.h"
 #include "ov028/code_020d1b80_ov028.h"
 
+struct Unkov028_020d6460Y;
+struct Unkov028_020d5e64_3;
 struct Unk01ff8050B;
 struct Unk020291bcB;
 class UnkStruct_020d5b8c;
@@ -48,5 +50,7 @@ extern s32 (*data_020a980c)(...);
 
 void func_ov028_020d5ac4(u8 *a0);
 void func_ov028_020d5ebc(s32 a0, void *a1);
+void func_ov028_020d6184(struct Unkov028_020d5e64_3 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_ov028_020d63a8(UnkStruct_020d5b8c *a0);
+void func_ov028_020d6460(struct Unkov028_020d6460Y *a0, s32 a1, s32 a2);
 void func_ov028_020d65e0(struct Unkov028_020d65e0Y *a0, s32 a1, s32 a2);

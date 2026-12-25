@@ -1,4 +1,5 @@
 #include "types.h"
+#include "code_0206a700.h"
 
 struct Unk0206a700Z {
     /* 00 */ u16 mUnk_00[4];

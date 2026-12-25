@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unkov030_020d313c;
+struct Unkov030_020d313c_3;
 struct Unkov030_020d3690Z;
 struct Unkov030_020d4494B;
 struct Unkov030_020d44f4Y;
@@ -60,4 +60,4 @@ struct Unkov030_020d2c44_3 {
 };
 
 s32 func_ov030_020d3334(struct Unkov030_020d3334A *a0);
-void func_ov030_020d313c(struct Unkov030_020d313c *a0);
+void func_ov030_020d313c(struct Unkov030_020d313c_3 *a0);

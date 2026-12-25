@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_0207112c(const MtxFx43 *a0, MtxFx43 *a1);
+s32 func_0207112c(const MtxFx43 *src, MtxFx43 *dst);
 
 #ifdef __cplusplus
 }

@@ -26,7 +26,7 @@ void func_ov004_02281d94(void (*a0)(s32)) {
     if (StartChildWaitSession() == 0) {
         func_020793c0();
     }
-    gChildWaitSession->mStepTask = func_ov004_022988b4(0, func_ov004_02281f34, 0, 0x78);
+    gChildWaitSession->mStepTask = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_02281f34, 0, (u32) 0x78);
 }
 
 ChildWaitSession *gChildWaitSession;

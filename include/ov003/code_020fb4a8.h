@@ -7,6 +7,8 @@
 #include "main/code_0200b4c0.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+struct Unkov003_020d2a30_8;
+struct Unkov003_020fb218;
 class UnkStruct_020fb070;
 class UnkStruct_020fb758;
 class UnkStruct_ov003_0211aa30;
@@ -222,3 +224,6 @@ extern u8 data_ov003_0211c4e8[];
 
 s32 func_ov003_020fb8a8(UnkStruct_020fb758 *a0, struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3,
                         struct Unkov003_020fb8a8B *a4);
+
+void func_ov003_020fb4a8(struct Unkov003_020fb218 *a0);
+void func_ov003_020fb5f8(struct Unkov003_020fb218 *a0, struct Unkov003_020d2a30_8 *a1);

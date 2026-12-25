@@ -8,6 +8,7 @@
 #include "ov002/code_020e1638.h"
 #include "ov002/code_020f6224.h"
 #include "ov002/code_020f88ac.h"
+#include "main/code_0205ea50.h"
 
 void UnkStruct_021210e0::func_v4(UnkStruct_020d3fe4 *a1) {}
 

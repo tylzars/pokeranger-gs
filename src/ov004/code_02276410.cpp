@@ -10,6 +10,7 @@
 #include "ov004/code_0229bd28.h"
 #include "ov004/code_0229c9f4.h"
 #include "string.h"
+#include "code_02273d24.h"
 
 char data_ov004_022b1788[20] = "https:///download";
 u8 data_ov004_022b179c[20] = "https://%s/download";
@@ -147,12 +148,12 @@ void func_ov004_02276738(void) {
             }
             func_02076f0c(b1, 0x100, data_ov004_022b179c, (s32) v1->mUnk_50);
             v1 = data_ov004_022ef47c;
-            if (func_ov004_02273f6c(v1->mUnk_91, strlen((char *) v1->mUnk_91), b2, 0x190) < 0) {
+            if (func_ov004_02273f6c((const u8 *) v1->mUnk_91, strlen((char *) v1->mUnk_91), (char *) b2, 0x190) < 0) {
                 func_ov004_022765fc(0, 8, -1);
                 return;
             }
-            if (func_ov004_0229c2d4(func_ov004_022765cc, func_ov004_022765e4, b1, b2, data_ov004_022ef47c->mUnk_08,
-                                    data_ov004_022ef47c->mUnk_28, func_ov004_022765fc) == 0) {
+            if (func_ov004_0229c2d4((s32) func_ov004_022765cc, (s32 (*)()) func_ov004_022765e4, (s32) b1, (s32) b2, (s32) data_ov004_022ef47c->mUnk_08,
+                                    (s32) data_ov004_022ef47c->mUnk_28, (s32) func_ov004_022765fc) == 0) {
                 func_ov004_022765fc(0, 8, -1);
                 return;
             }
@@ -208,7 +209,7 @@ s32 func_ov004_022768f0(s32 (*a0)(), s32 a1, s32 a2) {
         return 0;
     }
     v2 = (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c);
-    ((s32(*)(...)) OS_CreateThread)(v2->mUnk_9c0, func_ov004_02276738, 0, v2->mUnk_9c0, 0x800, 0x10);
+    OS_CreateThread((OSThread *) v2->mUnk_9c0, (void (*)(void *)) func_ov004_02276738, 0, (void *) v2->mUnk_9c0, 0x800, 0x10);
     OS_WakeupThreadDirect((OSThread *) (*(struct Unkov004_022ef47c_2 **) &data_ov004_022ef47c)->mUnk_9c0);
     return 1;
 }
@@ -224,7 +225,7 @@ s32 func_ov004_02276a08(s32 (*a0)(...)) {
     if (data_ov004_022ef47c->mUnk_48 == 0) {
         func_ov004_022766f4();
     } else {
-        func_ov004_0229c4c0(func_ov004_022766f4);
+        func_ov004_0229c4c0((s32 (*)()) func_ov004_022766f4);
     }
     return 1;
 }

@@ -221,9 +221,9 @@ void func_020612e8(u8 *a0) {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
 
-    ((s32(*)(...)) func_02009e34)(sp1c);
-    ((s32(*)(...)) GXS_SetGraphicsMode)(0);
-    ((s32(*)(...)) GX_SetBankForSubBG)(0x80);
+    func_02009e34((struct Unk02009e34 *) sp1c);
+    GXS_SetGraphicsMode(0);
+    GX_SetBankForSubBG(0x80);
     ((s32(*)(...)) func_02073f6c)(0x100);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
     ((s32(*)(...)) func_02009e64)(sp1c, 4);
@@ -234,7 +234,7 @@ void func_020612e8(u8 *a0) {
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 0;
     sp0.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
+    func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 5);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
@@ -243,7 +243,7 @@ void func_020612e8(u8 *a0) {
     sp0.mUnk_04 = 2;
     sp0.mUnk_08 = 1;
     sp0.mUnk_0c = 1;
-    ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
+    func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 6);
     sp0.func_02009e6c_inline();
     sp0.mUnk_14 = 0;
@@ -253,7 +253,7 @@ void func_020612e8(u8 *a0) {
     sp0.mUnk_08 = 2;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
+    func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
     ((s32(*)(...)) func_02009e64)(sp1c, 7);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
@@ -262,11 +262,11 @@ void func_020612e8(u8 *a0) {
     sp0.mUnk_08 = 4;
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
-    ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
-    ((s32(*)(...)) func_020094f8)(4, 0);
-    ((s32(*)(...)) func_020094f8)(5, 1);
-    ((s32(*)(...)) func_020094f8)(6, 2);
-    ((s32(*)(...)) func_020094f8)(7, 3);
+    func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
+    func_020094f8(4, 0);
+    func_020094f8(5, 1);
+    func_020094f8(6, 2);
+    func_020094f8(7, 3);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1d00;
-    ((s32(*)(...)) func_02009e60)(sp1c);
+    func_02009e60(sp1c);
 }

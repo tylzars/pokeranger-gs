@@ -1,10 +1,10 @@
 #include "code_0226ddf8.h"
 #include "code_022aa5b0.h"
 #include "code_022a9fb4.h"
+#include "code_0226c980.h"
 
 void *func_ov004_0226c8c8(u32 name);
 u32 WCM_GetPhase(void);
-u8 func_ov004_0226c980(void);
 u32 SearchEndCheck(ACWORK *work, u32 phase);
 u32 SearchAround(ACWORK *work);
 u32 SearchStart(ACWORK *work);

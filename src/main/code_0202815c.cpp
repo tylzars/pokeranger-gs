@@ -233,7 +233,6 @@ typedef s32 (*FN)(...);
 s32 func_02029a60(...);
 s32 func_02029a00(...);
 s32 func_02029a30(...);
-s32 _Znwm(...);
 
 struct Unk020287a0 {
     /* 000 */ u8 pad_00[0x814];
@@ -609,7 +608,7 @@ struct Unk020289b8C {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-struct Unk02023088 *func_02023088(...);
+s32 func_02023088(...);
 
 struct Unk02025d04_2 {
     /* 000 */ struct Unk020a1e78_13 *mUnk_00;
@@ -701,7 +700,7 @@ s32 func_02028af4(UnkStruct_020287f4 *a0, s32 a1, s32 a2) {
     v3 = v2 >> 0x10;
     v4 = a2;
     while (v1 < 2) {
-        v2 = ((s32(*)(...)) func_020267c4)(a0, 0xeb, v1, 0);
+        v2 = func_020267c4(a0, 0xeb, v1, 0);
         if (v2 != -1) {
             v5 = (Unk02025d04_2 *) (a0->mUnk_00[v2]);
             v2 = v5->mUnk_00->mUnk_64(v5, v3, v4);
@@ -790,7 +789,7 @@ struct Unk02026468B {
     /* 48 */ s32 (*mUnk_48)(...);
 };
 
-void func_02028d10(struct Unk020b6468_3 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_02028d10(struct Unk020b6468_3 *a0, struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     struct Unk02026468B **v2;
     struct Unk02026468B **v3;
@@ -803,7 +802,7 @@ void func_02028d10(struct Unk020b6468_3 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32
 
     for (v1 = 0; v1 < 0x14; v1++) {
         v2 = a0->mUnk_e8.mUnk_30c[v1];
-        if (v2 && a1 == ((UnkVirtuals *) v2)->func_v2()) {
+        if (v2 && (s32) a1 == ((UnkVirtuals *) v2)->func_v2()) {
             v3 = a0->mUnk_e8.mUnk_30c[v1];
             if (a2 == ((UnkVirtuals *) v3)->func_v3()) {
                 v4 = a0->mUnk_e8.mUnk_30c[v1];
@@ -813,14 +812,14 @@ void func_02028d10(struct Unk020b6468_3 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32
     }
     for (v5 = 0; v5 < 0x54; v5++) {
         v6 = a0->mUnk_e8.mUnk_18[v5];
-        if (v6 && a1 == ((UnkVirtuals *) v6)->func_v4()) {
+        if (v6 && (s32) a1 == ((UnkVirtuals *) v6)->func_v4()) {
             v7 = a0->mUnk_e8.mUnk_18[v5];
             if (a2 == v7->mUnk_78) {
                 ((UnkVirtuals *) v7)->func_v26(a3, a5, a4);
             }
         }
     }
-    v8 = func_020267c4((UnkStruct_020287f4 *) a0, a1, a2, 0);
+    v8 = func_020267c4((UnkStruct_020287f4 *) a0, (s32) a1, a2, 0);
     if (v8 == -1) {
         return;
     }

@@ -17,6 +17,7 @@
 #include "main/code_0200148c.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0201071c.h"
+#include "main/code_02060010.h"
 
 struct Unkov002_02117438Z {
     /* 00 */ s32 pad_00[5];
@@ -74,7 +75,7 @@ void func_ov002_02117438(struct Unkov002_02117438W *a0, s32 a1, s32 a2, struct U
         a0->mUnk_25b4[a1] = (s32) func_ov002_02117598((UnkStruct_02116418 *) a0, a2, 3);
     }
     a0->mUnk_25fc[a1].mUnk_0c = 0x6000;
-    v2 = ((struct Unkov002_02117438Y * (*) (...)) func_02012934)(a0->mUnk_25e8, 0, 1);
+    v2 = (struct Unkov002_02117438Y *) func_02012934((struct Unk02012934B *) a0->mUnk_25e8, 0, 1);
     if (v2) {
         func_02010668((void *) v2, (void *) a0->mUnk_25b4[a1], 0);
         v3 = func_ov002_02117e00(a0, a1);
@@ -137,7 +138,7 @@ void UnkStruct_02116418::func_ov002_021175d4() {
         s32 v9 = v7 + 0x40;
 
         if (v2 > v6 && v2 < v8 && v4 > v7 && v4 < v9) {
-            func_0201cec8(&data_020b4da4);
+            func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
             if (mUnk_24[v3] == 0) {
                 mUnk_20++;
                 func_ov002_021175d4_inline(this, mUnk_1c - mUnk_20);
@@ -264,10 +265,6 @@ void UnkStruct_02116418::func_ov002_02117a58() {
     }
 }
 
-struct Unkov002_02117c34Z {
-    /* 00 */ s32 mUnk_00[4];
-};
-
 typedef s32 (*FN)(...);
 extern u8 data_ov002_0211fd2c[];
 
@@ -296,9 +293,9 @@ void func_ov002_02117c34(UnkStruct_02116418 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
     if (a2 >= 0x14) {
         i = a2 - 0x14;
     }
-    p = (UnkStruct_020103f4 *) ((s32(*)(...)) func_02012934)((u8 *) a0 + 0x25e8, 0, 1);
+    p = (UnkStruct_020103f4 *) (s32) func_02012934((struct Unk02012934B *) ((u8 *) a0 + 0x25e8), 0, 1);
     if (p != 0) {
-        ((s32(*)(...)) func_02010668)(p, *(s32 *) ((u8 *) a0 + (a1 << 2) + 0x25b4), 0);
+        func_02010668((void *) p, (void *) (*(s32 *) ((u8 *) a0 + (a1 << 2) + 0x25b4)), 0);
         if (i > 7) {
             p->func_v9(t.mUnk_00[i].mUnk_00 << 0xc, t.mUnk_00[i].mUnk_04 << 0xc);
         } else {
@@ -363,7 +360,6 @@ struct Unkov002_02116a40 {
     /* 2730 */ s32 mUnk_2730;
 };
 
-s32 func_02060148(...);
 
 void func_ov002_02117d90(struct Unkov002_02116a40 *a0) {
     s32 v1;
@@ -377,9 +373,9 @@ void func_ov002_02117d90(struct Unkov002_02116a40 *a0) {
         if (a0->mUnk_24[v1] >= 0) {
             v4 = v1;
             if (a0->mUnk_24[v1] > 0) {
-                func_02060148(&(&a0->mUnk_3ec)->mUnk_2000, v4, 1);
+                func_02060148((struct Unk02060148 *) &(&a0->mUnk_3ec)->mUnk_2000, v4, 1);
             } else {
-                func_02060148(&(&a0->mUnk_3ec)->mUnk_2000, v4, 0);
+                func_02060148((struct Unk02060148 *) &(&a0->mUnk_3ec)->mUnk_2000, v4, 0);
             }
         }
         v1++;

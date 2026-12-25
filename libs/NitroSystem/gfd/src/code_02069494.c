@@ -1,4 +1,5 @@
 #include "types.h"
+#include "code_02069494.h"
 
 struct Unk020c221c_6 {
     /* 00 */ struct Unk020694ecB *mUnk_00;

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct Unkov028_020db9d8_3;
+struct Unkov028_020db7a4_2;
 struct Unkov028_020db7a4;
 struct Unkov028_020db960;
 struct Unkov028_020db9d8;
@@ -24,8 +26,9 @@ extern struct Unkov028_020dbef0C data_ov028_020dc970[];
 extern struct Unkov028_020dbef0C data_ov028_020dc980[];
 extern char data_ov028_020dd63c[];
 
-void func_ov028_020db7a4(struct Unkov028_020db7a4 *a0);
+s32 func_ov028_020db7a4(struct Unkov028_020db7a4_2 *a0);
 void func_ov028_020db9e4(struct Unkov028_020db9d8 *a0);
-void func_ov028_020dba64(struct Unkov028_020db9d8 *a0);
+void func_ov028_020dba64(struct Unkov028_020db9d8_3 *a0);
 s32 func_ov028_020dbc7c(struct Unkov028_020db9d8 *a0);
 void func_ov028_020dbf40(struct Unkov028_020db9d8 *a0, char *a1);
+void func_ov028_020dc1f0(struct Unkov028_020db9d8_3 *a0);

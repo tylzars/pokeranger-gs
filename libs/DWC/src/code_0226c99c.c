@@ -1,6 +1,6 @@
 #include "code_0226c99c.h"
+#include "code_0226c980.h"
 
-u8 func_ov004_0226c980(void);
 void *func_ov004_0226c8c8(u32 name);
 
 void DWCi_AC_SetError(u32 error) {

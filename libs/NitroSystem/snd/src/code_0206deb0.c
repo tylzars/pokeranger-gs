@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_0206df8c.h"
 #include "code_02079c48.h"
+#include "code_0206deb0.h"
 
 struct Unk0207d590_4 {
     /* 00 */ struct Unk0207bb44 *mUnk_00;

@@ -16,17 +16,13 @@ struct Unk022a0530 {
     /* 2c */ s32 mUnk_2c;
 };
 
-struct Unk022a0530C {
-    /* 00 */ u64 mUnk_00;
-    /* 08 */ u64 mUnk_08;
-    /* 10 */ u64 mUnk_10;
-};
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+s32 func_ov004_022a0358(s32 a0, s32 a1);
 void func_ov004_022a0530(struct Unk022a0530 *a0);
+void func_ov004_022a07bc(s32 (*a0)());
 
 #ifdef __cplusplus
 }

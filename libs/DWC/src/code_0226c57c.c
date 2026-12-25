@@ -1,6 +1,6 @@
 #include "code_0226c57c.h"
+#include "code_0226c980.h"
 
-u8 func_ov004_0226c980(void);
 u32 DWCi_AC_CloseNetwork(u8 *phase);
 void func_ov004_0226c7a4(void);
 void DWCi_AC_SetPhase(u8 phase);

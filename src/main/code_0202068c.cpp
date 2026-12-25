@@ -262,9 +262,6 @@ struct Unk0201fd68O {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-s32 func_02020d10(...);
-s32 func_02020d30(...);
-s32 func_02020aa8(...);
 
 void func_02020abc(struct Unk0201fd68_3 *a0) {
     struct Unk0201fd68I *v1;
@@ -275,8 +272,8 @@ void func_02020abc(struct Unk0201fd68_3 *a0) {
     a0->mUnk_3000.mUnk_500 = a0->mUnk_3000.mUnk_534 = 0;
     v1 = a0->mUnk_3000.mUnk_4fc;
     ((UnkVirtuals *) v1)->func_v5(1 << a0->mUnk_3000.mUnk_500, 0);
-    func_02020d10(a0, 0);
-    func_02020d30(a0, 0);
+    ((UnkStruct_0201fd68 *) a0)->func_02020d10(0);
+    ((UnkStruct_0201fd68 *) a0)->func_02020d30(0);
     v2 = a0->mUnk_3000.mUnk_4fc;
     ((UnkVirtuals *) v2)->func_v7();
     v3 = a0->mUnk_3000.mUnk_50c;
@@ -287,7 +284,7 @@ void func_02020abc(struct Unk0201fd68_3 *a0) {
     a0->mUnk_3000.mUnk_484 = 1;
     a0->mUnk_3000.mUnk_470 = 4;
     a0->mUnk_3000.mUnk_474 = -1;
-    func_02020aa8(a0);
+    ((UnkStruct_0201fd68 *) a0)->func_02020aa8();
 }
 
 void UnkStruct_0201fd68::func_02020b70() {

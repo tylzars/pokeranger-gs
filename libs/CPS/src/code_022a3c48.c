@@ -1,13 +1,12 @@
 #include "code_022a3c48.h"
+#include "code_022a12dc.h"
 
 extern OSThreadInfo OSi_ThreadInfo;
 s32 func_ov004_022a7e44(CPSSoc *a0);
 void *func_0208e290(void *dst, const void *src, u32 count);
 s32 func_ov004_022a3a40(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
 s32 func_ov004_022a7ec0(const u8 *a0, u32 a1, const u8 *a2, u32 a3, CPSSoc *a4);
-void func_ov004_022a16ac(void *a0, s32 a1, CPSSoc *a2);
 extern u8 gSendFailed;
-void func_ov004_022a15fc(void *a0, u32 a1, CPSSoc *a2);
 
 s32 func_ov004_022a3c48(const u8 *v2, s32 v3, const u8 *v4, s32 v5) {
     CPSSoc *v6;
@@ -19,18 +18,18 @@ s32 func_ov004_022a3c48(const u8 *v2, s32 v3, const u8 *v4, s32 v5) {
         v7 = v6->mState;
         if (v7 == 10) {
             if (v3 != 0) {
-                func_ov004_022a16ac(v2, v3, v6);
+                func_ov004_022a16ac((void *) v2, v3, (struct Unkov004_022a16acX *) v6);
             }
             if (v5 != 0) {
-                func_ov004_022a16ac(v4, v5, v6);
+                func_ov004_022a16ac((void *) v4, v5, (struct Unkov004_022a16acX *) v6);
             }
             v1 = v3 + v5;
         } else if (v7 == 11) {
             if (v3 != 0) {
-                func_ov004_022a15fc(v2, v3, v6);
+                func_ov004_022a15fc(v2, v3, (struct Unkov004_022a15fc *) v6);
             }
             if (v5 != 0) {
-                func_ov004_022a15fc(v4, v5, v6);
+                func_ov004_022a15fc(v4, v5, (struct Unkov004_022a15fc *) v6);
             }
             v1 = v3 + v5;
         } else if (v6->mUseHttps != 0) {

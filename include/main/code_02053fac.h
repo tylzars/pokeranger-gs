@@ -6,9 +6,11 @@
 #include "main/code_02011414.h"
 #include "ov003/code_020edb9c.h"
 
+struct Unk02054710;
+struct Unk020542f0;
+struct Unk02053facW_2;
 struct Unk01ff8050B;
 struct Unk02003a90B;
-struct Unk02003ca0;
 struct Unk0200e61cY;
 struct Unk02010a20T;
 struct Unk02021700B;
@@ -33,10 +35,6 @@ class UnkStruct_020b617c;
 class UnkStruct_02052d68;
 class UnkStruct_0211d980;
 struct Unkov003_020dbfccX;
-struct Unkov003_020f83d0;
-struct Unkov003_020f85d8;
-struct Unkov003_020f8bf8B;
-struct Unkov003_020f8c98B;
 struct Unkov003_02107494W;
 
 struct Unk02053facY {
@@ -205,9 +203,10 @@ struct Unkov003_020dbfccX {
     /* 0 */ struct Unk02056c28 mUnk_00[1];
 };
 
-void func_020542f0(UnkStruct_02052d68 *a0, UnkStruct_0211d980 *a1);
+s32 func_02053fac(struct Unk02053facW_2 *a0);
+void func_020542f0(struct Unk020542f0 *a0, UnkStruct_0211d980 *a1);
 void func_02054620(struct Unk02054620 *a0);
 void func_02054640(struct Unk02054640V *a0);
 void func_020546c4(UnkStruct_02052d68 *a0);
 s32 func_02054708(struct Unk02054708 *a0);
-void func_02054710(void *a0, void *a1, void *a2);
+void func_02054710(struct Unk02054710 *a0, void *a1, void *a2);

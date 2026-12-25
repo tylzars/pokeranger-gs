@@ -14,7 +14,7 @@
 #include "ov027/code_020db13c.h"
 
 void UnkStruct_020dae58::func_v12() {
-    func_02061ef8((struct Unk02061ef8 *) this);
+    func_02061ef8((struct Unk02061ef8_2 *) this);
     func_02005f88(0);
 }
 

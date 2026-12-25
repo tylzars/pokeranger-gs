@@ -30,5 +30,5 @@ void func_ov004_0228034c(TaskEntry *a0, void *a1) {
     }
     func_ov004_02280d6c(0, 0x4c);
     func_ov004_02280d6c(1, 0xc0);
-    func_ov004_02298954(a0, func_ov004_022803d0);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_022803d0);
 }

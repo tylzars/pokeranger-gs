@@ -8,6 +8,13 @@ struct Unk0201046cY;
 
 struct UnkStruct_020ea134;
 #include "main/code_0200c14c.h"
+
+struct Unk020106e8_2;
+struct Unk0200fe6cB_2;
+struct Unk0200fe6c_2;
+struct Unk0200fbcc;
+struct Unk0200fbccB;
+struct Unk0200fbccE;
 class UnkStruct_0201032c;
 struct Unk01ff8050B;
 struct Unk02003040B;
@@ -131,11 +138,13 @@ public:
     /* 34 */ s32 mUnk_34;
 };
 
-s32 func_0200fbcc(struct Unk0200ed34 *a0, struct Unk02003040B **a1, struct Unk0200ee10 *a2, s32 a3, s32 a4, s32 a5,
-                  s32 *a6, s32 *a7, s32 a8, s32 a9);
+s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a3, s32 a4, s32 a5, s32 *a6, s32 *a7,
+                  struct Unk0200fbccE *a8, s32 a9);
 struct Unk0200fe58C *func_0200fe58(struct Unk0200fe58 *a0, struct Unk0200fe58Y *a1);
-struct Unk0200fe6cB *func_0200fe6c(struct Unk0200fe6c *a0, s32 a1);
+struct Unk0200fe6cB_2 *func_0200fe6c(struct Unk0200fe6c_2 *a0, s32 a1);
+s32 func_0200feac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 void func_0201006c(struct Unk0200ed34 *a0);
+s32 func_0201009c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void *func_0201025c(struct Unk02003040B **a0, u32 a1);
 void func_0201027c(s32 *a0, struct Unk0200bb78Y *a1, s32 a2);
 void func_0201029c(s32 *a0);
@@ -144,4 +153,5 @@ void func_020102e8(struct Unk0200f478 *a0);
 void **func_020103f4(void **a0);
 void **func_02010448(void **a0);
 void func_0201046c(struct Unk0201046cY *a0, s32 a1);
-void func_02010668(void *a0, void *a1, s32 a2);
+void func_02010668(void *p0, void *p1, s32 a2);
+s32 func_020106e8(struct Unk020106e8_2 *a0);

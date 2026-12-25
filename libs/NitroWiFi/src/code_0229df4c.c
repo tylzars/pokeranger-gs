@@ -3,8 +3,8 @@
 #include "code_0229dfb4.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "socket_commands.h"
+#include "code_0229fc00.h"
 
-void func_ov004_0229fc00(SOCLSocket *a0);
 extern struct SOCLConfig *SOCLiConfigPtr;
 
 SOCLSocket *func_ov004_0229df4c(SOCLSocketParam *param) {

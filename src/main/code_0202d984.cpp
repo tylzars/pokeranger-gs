@@ -15,7 +15,6 @@
 #include "mi_dma_itcm.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-s32 func_0202dae4(...);
 
 const u8 data_0209bf74[1] = {0};
 const u8 data_0209bf75[1] = {0x50};
@@ -83,7 +82,7 @@ struct Unk020a1e78_7 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-struct Unk020a1e78_7 **func_02029100(...);
+s32 func_02029100(...);
 
 UnkStruct_0202cce0::~UnkStruct_0202cce0() {}
 
@@ -115,12 +114,11 @@ struct Unk0202da2cY {
     /* 118 */ s32 mUnk_118;
 };
 
-s32 func_02029128(...);
 
 void func_0202da2c(struct Unk0202da2cY *a0) {
     s32 v1 __attribute__((aligned(4)));
 
-    func_02029128(a0);
+    ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v6();
     v1 = 0;
     a0->mUnk_70 = v1;
     a0->mUnk_80 = v1;
@@ -228,7 +226,7 @@ void UnkStruct_0202d9c8::func_v7(struct Unk02033348B *a1) {
             }
             v1->mUnk_0c[j].mUnk_08 = 0;
             func_0202e69c(this, 0, v1->mUnk_0c[j].mUnk_80);
-            func_0202dae4(this, &v1->mUnk_0c[j]);
+            func_0202dae4((UnkStruct_0202d9c8 *) this, (struct Unk0202dae4Z *) &v1->mUnk_0c[j]);
         }
         v1++;
     }
@@ -286,7 +284,6 @@ void func_0202dae4(UnkStruct_0202d9c8 *a0, struct Unk0202dae4Z *a1) {
     a1->mUnk_14 = a1->mUnk_14 + a1->mUnk_16;
 }
 
-s32 func_02029678(...);
 s32 func_02029298(...);
 s32 func_0202da6c(...);
 
@@ -337,13 +334,12 @@ struct Unk02029150 {
     /* 4c8 */ s32 mUnk_4c8;
 };
 
-s32 func_02029288(...);
 
 void func_0202df38(struct Unk02029150 *a0) {
     s32 v1;
 
-    func_02029288(a0, 0, -1);
-    ((void (*)(...)) func_02029150)(a0);
+    ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(0, -1);
+    func_02029150((struct Unk02029150Y *) a0);
     v1 = a0->mUnk_114;
     if (v1 != 0) {
         func_0200119c((void *) v1);
@@ -375,7 +371,6 @@ struct Unk0202df80 {
     /* 11c */ struct Unk0202df80D *mUnk_11c[1];
 };
 
-s32 func_0202e4d0(...);
 
 struct Unk0202df80E {
     /* 00 */ u8 pad_00[0x4];
@@ -420,7 +415,7 @@ void func_0202df80(struct Unk0202df80 *a0) {
         *(s32 *) ((u8 *) a0 + 0x100) = 1;
         *(s32 *) ((u8 *) a0 + 0x74) = 0x50;
         *(s32 *) ((u8 *) a0 + 0x70) = 0;
-        ((s32(*)(...)) func_02029288)(a0, 1, -1);
+        ((UnkStruct_0202902c *) a0)->UnkStruct_0202902c::func_v18(1, -1);
         return;
     }
     n = 0;
@@ -433,7 +428,7 @@ void func_0202df80(struct Unk0202df80 *a0) {
                 continue;
             }
             if (*(s32 *) ((u8 *) a0 + 0xe8) == 0xff) {
-                func_0202e4d0(a0, e->mUnk_40);
+                func_0202e4d0((s32) a0, (struct Unk0202e4d0 *) e->mUnk_40);
             }
             u32 t = e->mUnk_08;
             if (e->mUnk_06 <= t) {
@@ -459,22 +454,22 @@ void func_0202df80(struct Unk0202df80 *a0) {
             } else {
                 e->mUnk_08 = t + 1;
             }
-            ((s32(*)(...)) func_0202e6f0)(a0, e->mUnk_80, 0);
+            func_0202e6f0((struct Unk020292c4 *) a0, (struct Unk0202ed8c *) e->mUnk_80, 0);
             e->mUnk_0c = MUL_FIXED12_ROUNDED(e->mUnk_88, 0x1f000) >> 0xc;
             if (e->mUnk_0c == 0) {
                 e->mUnk_0c = 1;
             }
             if (*(s32 *) ((u8 *) a0 + 0x74) == 8) {
-                ((s32(*)(...)) func_0202e69c)(a0, 1, g->mUnk_0c[i].mUnk_80);
+                func_0202e69c((UnkStruct_0202d9c8 *) a0, 1, (u8 *) g->mUnk_0c[i].mUnk_80);
             }
-            ((s32(*)(...)) func_0202dae4)(a0, e);
+            func_0202dae4((UnkStruct_0202d9c8 *) a0, (struct Unk0202dae4Z *) e);
             g->mUnk_46c[i].mUnk_08 = g->mUnk_0c[i].mUnk_24 << 0xc;
             g->mUnk_46c[i].mUnk_0c = e;
             ((struct Unk0202df80R **) ((u8 *) a0 + 0x11c))[n] = &g->mUnk_46c[i];
             n++;
         }
     }
-    ((s32(*)(...)) func_0208cbbc)(a0->mUnk_11c, n, 4, func_0202e204, 0);
+    func_0208cbbc((u16 *) a0->mUnk_11c, n, 4, (s32 (*)(...)) func_0202e204, 0);
     *(s32 *) ((u8 *) a0 + 0x118) = n;
     *(s32 *) ((u8 *) a0 + 0x58) = n;
     *(s32 *) ((u8 *) a0 + 0x70) += 0x800;
@@ -563,8 +558,8 @@ void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
                     *(volatile s32 *) 0x4000440 = 1;
                     a0->mUnk_bc = 0x20;
                     a0->mUnk_c0 = v5->mUnk_0c;
-                    ((s32(*)(...)) func_020292c4)(a0, a0->mUnk_a8);
-                    ((s32(*)(...)) MI_SendGXCommand)(3, a0->mUnk_1c, a0->mUnk_24);
+                    func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) a0->mUnk_a8);
+                    MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
                     *(volatile s32 *) 0x4000444 = 0;
                     s32 w = a0->mUnk_98 << 0xc;
                     s32 h = a0->mUnk_9a << 0xc;
@@ -573,10 +568,10 @@ void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
                     func_0202e22c_inline0(0x4000470, v5->mUnk_20 + (v5->mUnk_2c >> 0xc),
                                           v5->mUnk_24 + (v5->mUnk_30 >> 0xc), 0);
                     s32 angle = (u16) a0->mUnk_70 >> 4;
-                    ((s32(*)(...)) G3_RotZ)(((s16 *) &data_0209cb44)[angle * 2], ((s16 *) &data_0209cb44)[angle * 2 + 1]);
+                    G3_RotZ(((s16 *) &data_0209cb44)[angle * 2], ((s16 *) &data_0209cb44)[angle * 2 + 1]);
                     func_0202e22c_inline0(0x4000470, -w, -h, 0);
                     func_0202e22c_inline0(0x400046c, v5->mUnk_4c, v5->mUnk_50, 0x1000);
-                    ((s32(*)(...)) MI_SendGXCommand)(3, a0->mUnk_28, a0->mUnk_3c);
+                    MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
                     *(volatile s32 *) 0x4000448 = 1;
                 }
             }

@@ -1,4 +1,6 @@
 #include "types.h"
+#include "code_022ac32c.h"
+#include "code_022aac50.h"
 
 struct Unkov004_022ac4e4 {
     /* 00 */ u8 mUnk_00;
@@ -25,7 +27,6 @@ struct Unkov004_022ac32cY {
     /* 2274 */ s32 mUnk_2274;
 };
 
-struct Unkov004_022ac32cY *func_ov004_022aac50();
 
 #pragma push
 #pragma opt_strength_reduction off
@@ -40,7 +41,7 @@ struct Unkov004_022ac4e4 *func_ov004_022ac32c(void) {
     struct Unkov004_022ac4e4 *v8;
     struct Unkov004_022ac4e4 *v9;
 
-    v1 = func_ov004_022aac50();
+    v1 = (struct Unkov004_022ac32cY *) func_ov004_022aac50();
     v2 = v1->mUnk_2270;
     v3 = 0;
     if (!v2) {

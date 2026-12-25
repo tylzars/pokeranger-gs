@@ -8,6 +8,8 @@
 #include "ov027/code_020df994.h"
 #include "main/code_0201ab68.h"
 
+struct Unk02018320_2;
+struct Unk02017d5cU_2;
 struct Unk01ff8050B;
 struct Unk0200ac1c;
 struct Unk02013730;
@@ -642,7 +644,7 @@ s32 func_02017cc0(struct Unk02017cc0 *a0);
 void func_02017d00(struct Unk02017c30Z *a0, s32 a1, s32 a2);
 s32 func_02017d1c(struct Unk02017d1c *a0);
 s32 func_02017d3c(struct Unk02017d3c *a0);
-void func_02017d5c(struct Unk02017d5cU *a0);
+void func_02017d5c(struct Unk02017d5cU_2 *a0);
 void func_02017f4c(struct Unk02017f7cY *a0, s32 a1);
 void func_02017f7c(struct Unk02017f7cY *a0, s32 a1);
 void func_02017fe0(struct Unk02017fe0Y *a0);
@@ -650,7 +652,7 @@ void func_0201803c(s32 a0);
 void func_02018248(s32 a0);
 s32 func_020182e8(u8 *a0);
 void func_0201831c(s32 a0);
-void func_02018320(struct Unk02018320 *a0);
+void func_02018320(struct Unk02018320_2 *a0);
 void func_02018354(struct Unk02018354Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 s32 func_0201849c(struct Unk0201849cZ *a0);
 struct Unk02018574Z *func_02018574(struct Unk02018574X *a0, s32 a1, s32 a2);

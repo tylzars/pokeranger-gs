@@ -51,6 +51,3 @@ public:
 
 extern char data_ov002_02121498[];
 extern char data_ov002_021214e4[];
-
-void func_0200d114(struct UnkStruct_020d3894 *a, struct Unk020031ac *b, struct Unk020031ac *c);
-void func_ov002_020d3800(struct Unk0200d1d4_26 *a, const struct Unk020031ac &a1, s32 c);

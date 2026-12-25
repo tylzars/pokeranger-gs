@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct Unk0204537c;
 struct Unk01ff8050B;
 struct Unk02046a30;
 struct Unk0204be18D;
@@ -71,5 +72,7 @@ struct Unk020b99f4 {
 extern struct Unk020b974c data_020b974c;
 extern struct Unk020b99f4 data_020b99f4;
 
+s32 func_020462dc(struct Unk0204537c *a0);
 s32 func_020463cc(void);
+s32 func_02046444(struct Unk0204537c *a0, s32 a1);
 void func_02046500(s32 a0, s32 a1);

@@ -7,6 +7,8 @@
 #include "code_02090f90.h"
 #include "string.h"
 #include "thread_sync_and_console_info.h"
+#include "code_0208086c.h"
+#include "code_02270ad4.h"
 
 extern struct Unkov004_022736a4D *data_ov004_022ef418;
 void func_ov004_02271884(struct Unkov004_02270170 *a0);
@@ -21,7 +23,6 @@ extern char data_ov004_022b0930[8];
 s32 func_ov004_022711ec(struct Unkov004_02270170 *a0);
 extern char data_ov004_022b0938[4];
 extern char data_ov004_022b0908[32];
-s32 func_ov004_02270d84(struct Unkov004_02270170 *a0, struct Unkov004_022705fcB *a1, s32 a2);
 void func_ov004_02271284(struct Unkov004_02270170 *a0, s32 a1);
 extern OSThreadInfo OSi_ThreadInfo;
 extern struct Unkov004_022710d0B data_ov004_022b01f8;
@@ -31,7 +32,6 @@ extern char data_ov004_022b08c8[32];
 extern struct Unkov004_022736a4B data_ov004_022ef404;
 extern int gLibErrorCode;
 extern char *data_ov004_022b0898[12];
-RTCResult func_02080a3c(RTCDate *a0, RTCTime *a1);
 extern struct Unkov004_022736a4G data_ov004_022ef388;
 
 void func_ov004_022736a4(s32 a0) {
@@ -53,7 +53,7 @@ s32 func_ov004_022736e8(char *a0) {
         a0[22] != ':' || a0[25] != ' ') {
         goto fail;
     }
-    if (func_02080a3c(&v3, &v2) != 0) {
+    if ((RTCResult) func_02080a3c((struct Unk020811d4 *) &v3, (struct Unk02080a74 *) &v2) != 0) {
         goto fail;
     }
     v4 = RTC_ConvertDateTimeToSecond(&v3, &v2);
@@ -168,7 +168,7 @@ s32 func_ov004_022739e8(const char *a0, void *a1) {
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;
     }
-    if (func_ov004_02270aac(&v2) == 0 || func_ov004_02270d84(&data_ov004_022ef418->mUnk_08, &v2, 0) == 0) {
+    if (func_ov004_02270aac(&v2) == 0 || func_ov004_02270d84((struct Unkov004_022708c4 *) &data_ov004_022ef418->mUnk_08, (struct Unkov004_022705fcB *) &v2, 0) == 0) {
         func_ov004_02271884(&data_ov004_022ef418->mUnk_08);
         func_ov004_02275a28(9, 0xffffa1dc);
         return 0;

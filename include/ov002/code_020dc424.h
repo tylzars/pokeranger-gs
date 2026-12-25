@@ -6,8 +6,6 @@ struct Unk0204f508X;
 struct Unk0204f508Y;
 struct Unk0204f508Z;
 class UnkStruct_020dbab8;
-struct Unkov002_020d3f64Y;
-struct Unkov002_020d3f64Z;
 struct Unkov002_0211fa60;
 
 struct Unk0204f508Y {
@@ -28,19 +26,6 @@ struct Unk0204f508X {
 struct Unk0204f508Z {
     /* 00 */ s32 pad_00[7];
     /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-struct Unkov002_020d3f64Z {
-    /* 0 */ s32 pad_00[1];
-};
-
-struct Unkov002_020d3f64Y {
-    /* 00 */ struct Unkov002_020d3f64Z mUnk_00[8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 pad_2c[31];
-    /* a8 */ s32 mUnk_a8;
 };
 
 struct Unkov002_0211fa60 {

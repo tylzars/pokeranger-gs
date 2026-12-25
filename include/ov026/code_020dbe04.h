@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov026/code_020d1898_ov026.h"
 
+struct Unkov026_020dbe04;
 struct Unkov026_020dc350;
 struct Unkov026_020dc368Z;
 struct Unkov026_020dc3b0Z;
@@ -25,6 +26,7 @@ struct Unkov026_020dc3b0Z {
     /* 266c */ s32 mUnk_266c;
 };
 
+void func_ov026_020dc144(struct Unkov026_020dbe04 *a0);
 void func_ov026_020dc350(struct Unkov026_020dc350 *a0);
 void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, struct Unkov026_020dc368Z *a1);
 void func_ov026_020dc3b0(struct Unkov026_020dc3b0Z *a0, s32 a1);

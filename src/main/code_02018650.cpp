@@ -51,7 +51,7 @@ struct Unk0200ac1c *func_02018650(struct Unk02018650X *a0, s32 a1, s32 a2, s32 a
                 v2->mUnk_3c8 = v2->mUnk_3c8 + func_0200ac1c(v7, a1, 0, v2->mUnk_3c8, 0);
                 v10 = a6 * 0x20;
                 DC_FlushRange((void *) func_0200d3f4(&v7->mUnk_1c), v10);
-                v2->mUnk_3d4 = v2->mUnk_3d4 + func_0200aca8(v7, a1, 0, v2->mUnk_3d4, v10);
+                v2->mUnk_3d4 = v2->mUnk_3d4 + func_0200aca8((struct Unk0200aca8Z *) v7, a1, 0, v2->mUnk_3d4, v10);
                 func_0200abe0(v7);
                 func_0200abec((s32) v7);
                 return v7;
@@ -110,7 +110,7 @@ s32 func_020188bc(struct Unk020188bc *a0) {
                     v4->mUnk_3c8 = v4->mUnk_3c8 + func_0200ac1c(v5, a0->mUnk_28[v3], 0, v4->mUnk_3c8, 0);
                     DC_FlushRange((void *) func_0200d3f4(&v5->mUnk_1c), a0->mUnk_48[v3] << 5);
                     v4->mUnk_3d4 =
-                        v4->mUnk_3d4 + func_0200aca8(v5, a0->mUnk_28[v3], 0, v4->mUnk_3d4, a0->mUnk_48[v3] << 5);
+                        v4->mUnk_3d4 + func_0200aca8((struct Unk0200aca8Z *) v5, a0->mUnk_28[v3], 0, v4->mUnk_3d4, a0->mUnk_48[v3] << 5);
                     func_0200abe0(v5);
                     func_0200abec((s32) v5);
                     a0->mUnk_08[v1] = -1;
@@ -190,16 +190,16 @@ struct Unk02018cb0Z *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2, s32 
                 if (a6 >= 0x100) {
                     u32 n = (a6 & 0xf) * 0x20;
                     DC_FlushRange((void *) func_0200d3f4(&z->mUnk_1c), n);
-                    func_0200aca8((struct Unk0200ac1c *) z, a1, 0, ((a6 & 0xf0) >> 4) * 0x20, n);
+                    func_0200aca8((struct Unk0200aca8Z *) z, a1, 0, ((a6 & 0xf0) >> 4) * 0x20, n);
                 } else if (a6 >= 0) {
                     s32 n = a6 * 0x20;
                     DC_FlushRange((void *) func_0200d3f4(&z->mUnk_1c), n);
-                    y->mUnk_3d4 += func_0200aca8((struct Unk0200ac1c *) z, a1, 0, y->mUnk_3d4, n);
+                    y->mUnk_3d4 += func_0200aca8((struct Unk0200aca8Z *) z, a1, 0, y->mUnk_3d4, n);
                 } else {
                     s32 n = -a6 * 0x20;
                     DC_FlushRange((void *) func_0200d3f4(&z->mUnk_1c), n);
                     y->mUnk_3d4 -= -a6 * 0x20;
-                    y->mUnk_3d4 += func_0200aca8((struct Unk0200ac1c *) z, a1, 0, y->mUnk_3d4, n);
+                    y->mUnk_3d4 += func_0200aca8((struct Unk0200aca8Z *) z, a1, 0, y->mUnk_3d4, n);
                 }
                 func_0200abe0(z);
                 func_0200abec((s32) z);
@@ -275,17 +275,17 @@ s32 func_02018fc4(struct Unk02018fc4 *a0) {
                         v5->mUnk_f78[v4] = v15;
                         v16 = (u32) (v12 << 0x1c) >> 0x17;
                         DC_FlushRange((void *) func_0200d3f4(&v6->mUnk_1c), v16);
-                        func_0200aca8(v6, a0->mUnk_cc[v4], 0, v15, v16);
+                        func_0200aca8((struct Unk0200aca8Z *) v6, a0->mUnk_cc[v4], 0, v15, v16);
                     } else if (v12 >= 0) {
                         DC_FlushRange((void *) func_0200d3f4(&v6->mUnk_1c), v12 << 5);
                         v5->mUnk_3d4 =
-                            v5->mUnk_3d4 + func_0200aca8(v6, a0->mUnk_cc[v4], 0, v5->mUnk_3d4, a0->mUnk_12c[v4] << 5);
+                            v5->mUnk_3d4 + func_0200aca8((struct Unk0200aca8Z *) v6, a0->mUnk_cc[v4], 0, v5->mUnk_3d4, a0->mUnk_12c[v4] << 5);
                     } else {
                         v13 = -v12;
                         v14 = v13 << 5;
                         DC_FlushRange((void *) func_0200d3f4(&v6->mUnk_1c), v14);
                         v5->mUnk_3d4 = v5->mUnk_3d4 - (v13 << 5);
-                        v5->mUnk_3d4 = v5->mUnk_3d4 + func_0200aca8(v6, a0->mUnk_cc[v4], 0, v5->mUnk_3d4, v14);
+                        v5->mUnk_3d4 = v5->mUnk_3d4 + func_0200aca8((struct Unk0200aca8Z *) v6, a0->mUnk_cc[v4], 0, v5->mUnk_3d4, v14);
                     }
                     func_0200abe0(v6);
                     func_0200abec((s32) v6);

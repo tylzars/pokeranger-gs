@@ -276,7 +276,7 @@ void func_ov027_020e24fc(struct Unkov027_020e24fcZ *a0) {
     func_ov027_020e2584(a0, 1);
     a0->mUnk_08 = 0;
     a0->mUnk_04 = 3;
-    func_ov027_020e25d4(a0);
+    func_ov027_020e25d4((struct Unkov027_020e24ec_2 *) a0);
 }
 
 void func_ov027_020e2528(struct Unkov027_020e2528Z *a0) {
@@ -297,7 +297,7 @@ void func_ov027_020e2544(struct Unkov027_020e2544Z *a0) {
     }
     a0->mUnk_08 = 0;
     func_ov027_020e25bc((struct Unkov027_020e25bcZ *) a0);
-    func_ov027_020e25d4(a0);
+    func_ov027_020e25d4((struct Unkov027_020e24ec_2 *) a0);
 }
 
 void func_ov027_020e2584(void *a0, s32 a1) {

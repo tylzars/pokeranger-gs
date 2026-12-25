@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_02074a94.h"
 #include "code_02074b58.h"
+#include "code_02074bb4.h"
 
 void func_02074bb4(s32 a0) {
     func_02074a94(a0, 0);

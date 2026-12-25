@@ -4,6 +4,9 @@
 #include "main/code_0201f814.h"
 #include "main/code_0205c000.h"
 #include "ov007/code_020d0b1c.h"
+#include "main/code_02016094.h"
+#include "main/code_02016d6c.h"
+#include "main/code_020179ac.h"
 
 void UnkStruct_ov007_020d00c0::func_ov007_020d1ebc() {
     mUnk_3558.func_0201620c(1, 0);

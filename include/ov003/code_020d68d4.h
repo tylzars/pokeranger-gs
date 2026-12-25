@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct Unkov003_020d6c44W;
 struct Unkov003_020d6da4W;
 struct Unkov003_020d67f0;
 
@@ -44,7 +45,8 @@ struct Unkov003_0211ad9c {
 
 extern struct Unkov003_0211ad9c data_ov003_0211ad9c[4];
 
+void func_ov003_020d6958(UnkStruct_ov003_020d5eb8 *p);
 void func_ov003_020d6b74(UnkStruct_ov003_020d5eb8 *a0);
-void func_ov003_020d6c44(UnkStruct_ov003_020d5eb8 *a0);
+void func_ov003_020d6c44(struct Unkov003_020d6c44W *a0);
 s32 func_ov003_020d6da4(struct Unkov003_020d6da4W *a0);
 void func_ov003_020d6ee8(struct Unkov003_020d67f0 *a0);

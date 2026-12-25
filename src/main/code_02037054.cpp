@@ -14,7 +14,6 @@
 #include "main/code_0203271c.h"
 
 typedef s32 (*FN)(...);
-s32 func_02029424(...);
 
 void UnkStruct_02036bb8::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 a0 = (s32) this;
@@ -54,8 +53,8 @@ void UnkStruct_02036bb8::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                 } else {
                     *(s32 *) ((u8 *) a0 + v8 * 0x24 + 0x294) = v6;
                 }
-                ((s32(*)(...)) func_020292c4)(a0, v4 + *(u16 *) ((u8 *) v2 + 6) * 0x24);
-                ((s32(*)(...)) MI_SendGXCommand)(3, *(s32 *) ((u8 *) a0 + 0x1c), *(s32 *) ((u8 *) a0 + 0x24));
+                func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) (v4 + *(u16 *) ((u8 *) v2 + 6) * 0x24));
+                MI_SendGXCommand(3, (const void *) *(s32 *) ((u8 *) a0 + 0x1c), *(s32 *) ((u8 *) a0 + 0x24));
                 v9 = v5;
                 *(u16 *) ((u8 *) a0 + 0x1c * 0 + 0x33a) = *(u16 *) ((u8 *) v2 + 0x50);
                 *(u16 *) ((u8 *) a0 + 0x1c * 0 + 0x338) = *(u16 *) ((u8 *) v2 + 0x52);
@@ -64,7 +63,7 @@ void UnkStruct_02036bb8::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                 *(volatile s32 *) 0x4000470 = *(s32 *) ((u8 *) v2 + 8);
                 *(volatile s32 *) 0x4000470 = v10;
                 *(volatile s32 *) 0x4000470 = 0;
-                ((s32(*)(...)) G3_RotZ)(*(s32 *) ((u8 *) v2 + 0x30), *(s32 *) ((u8 *) v2 + 0x34));
+                G3_RotZ(*(s32 *) ((u8 *) v2 + 0x30), *(s32 *) ((u8 *) v2 + 0x34));
                 v11 = *(s32 *) ((u8 *) v2 + 0x14);
                 *(volatile s32 *) 0x4000470 = *(s32 *) ((u8 *) v2 + 0x10);
                 *(volatile s32 *) 0x4000470 = v11;
@@ -73,7 +72,7 @@ void UnkStruct_02036bb8::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                 *(volatile s32 *) 0x400046c = *(s32 *) ((u8 *) v2 + 0x64);
                 *(volatile s32 *) 0x400046c = v12;
                 *(volatile s32 *) 0x400046c = 0x1000;
-                ((s32(*)(...)) MI_SendGXCommand)(3, *(s32 *) ((u8 *) a0 + 0x28), *(s32 *) ((u8 *) a0 + 0x3c));
+                MI_SendGXCommand(3, (const void *) *(s32 *) ((u8 *) a0 + 0x28), *(s32 *) ((u8 *) a0 + 0x3c));
             }
             *(volatile s32 *) 0x4000448 = 1;
             v2 += 0xa4;
@@ -448,12 +447,12 @@ void UnkStruct_02036bb8::func_v27(s32 a1) {
         p.y = v5->mUnk_04 + v5->mUnk_14;
         *(Unk020379e0P *) &v3->mUnk_38 = p;
         func_020379e0_inline(v3, *(Unk020379e0P *) &v3->mUnk_38);
-        ((s32(*)(...)) func_02030fe4)(a0->mUnk_104, v3->mUnk_48);
-        ((s32(*)(...)) func_02031054)(v3->mUnk_48, 0x10);
-        ((s32(*)(...)) func_020305c4)(a0->mUnk_114, &v3->mUnk_58);
-        ((s32(*)(...)) func_0203068c)(&v3->mUnk_58, 0x100);
+        func_02030fe4((struct Unk02030ad0 *) a0->mUnk_104, (struct Unk02030fe4 *) v3->mUnk_48);
+        func_02031054((struct Unk02030fe4 *) v3->mUnk_48, 0x10);
+        func_020305c4((struct Unk020305c4 *) a0->mUnk_114, (struct Unk020305c4B *) &v3->mUnk_58);
+        func_0203068c((struct Unk020305c4B *) &v3->mUnk_58, 0x100);
         v3->mUnk_58 = 1;
-        ((s32(*)(...)) func_02030ad0)(a0->mUnk_104, v3->mUnk_98, 0);
+        func_02030ad0((struct Unk02030ad0 *) a0->mUnk_104, (struct Unk02030ad0B *) v3->mUnk_98, 0);
         v3->mUnk_30 = v1;
         v3->mUnk_34 = v2;
         v3->mUnk_06 = 0;

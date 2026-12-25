@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0203ed84.h"
 
+struct Unk02040268;
 struct Unk0203f5b8X;
 struct Unk0203f5b8Y;
 struct Unk0203f8f4X;
@@ -170,7 +171,7 @@ struct Unk02040068B *func_02040068(struct Unk02040068 *a0, s32 a1);
 struct Unk020400b0B *func_020400b0(struct Unk020400b0 *a0, s32 a1);
 s32 func_020400f8(UnkStruct_02040268 *a0, s32 a1);
 s32 func_020401ac(UnkStruct_02040268 *a0, s32 a1);
-UnkStruct_02040268 *func_02040268(UnkStruct_02040268 *a0);
+struct Unk02040268 *func_02040268(struct Unk02040268 *a0);
 void func_02040338(UnkStruct_02040268 *a0, s32 a1);
 void func_020403a0(UnkStruct_02040268 *a0, s32 a1, s32 a2);
 void func_020403d0(UnkStruct_02040268 *a0, s32 a1, s32 a2);

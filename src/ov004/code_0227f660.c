@@ -3,8 +3,10 @@
 #include "ov004/code_0227f660.h"
 #include "types.h"
 
+struct Unkov004_02298954;
+void func_ov004_02298954(struct Unkov004_02298954 *a0, s32 a1);
+
 void func_ov004_0227f360(u32 page, s32 row, u32 yPos);
-void func_ov004_02298954(TaskEntry *taskEntry, TaskCallback function);
 extern EditKeyboard *gEditKeyboard;
 void func_ov004_0227fe90(TaskEntry *task, void *arg);
 OamEntry *GetOamRangeEntry(OamRange *range, int index);
@@ -211,7 +213,7 @@ void AdvanceEditKeyboardSlideOutRow4(TaskEntry *task, void *arg) {
     yPos += 12;
     func_ov004_0227f360(gEditKeyboard->mPage, 4, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, AdvanceEditKeyboardSlideOutRow3);
+        func_ov004_02298954((struct Unkov004_02298954 *) task, (s32) AdvanceEditKeyboardSlideOutRow3);
     }
 }
 
@@ -222,7 +224,7 @@ void AdvanceEditKeyboardSlideOutRow3(TaskEntry *task, void *arg) {
     yPos += 12;
     func_ov004_0227f360(gEditKeyboard->mPage, 3, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, AdvanceEditKeyboardSlideOutRow2);
+        func_ov004_02298954((struct Unkov004_02298954 *) task, (s32) AdvanceEditKeyboardSlideOutRow2);
     }
 }
 
@@ -233,7 +235,7 @@ void AdvanceEditKeyboardSlideOutRow2(TaskEntry *task, void *arg) {
     yPos += 12;
     func_ov004_0227f360(gEditKeyboard->mPage, 2, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, AdvanceEditKeyboardSlideOutRow1);
+        func_ov004_02298954((struct Unkov004_02298954 *) task, (s32) AdvanceEditKeyboardSlideOutRow1);
     }
 }
 
@@ -244,7 +246,7 @@ void AdvanceEditKeyboardSlideOutRow1(TaskEntry *task, void *arg) {
     yPos += 12;
     func_ov004_0227f360(gEditKeyboard->mPage, 1, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, AdvanceEditKeyboardSlideOutRow0);
+        func_ov004_02298954((struct Unkov004_02298954 *) task, (s32) AdvanceEditKeyboardSlideOutRow0);
     }
 }
 
@@ -255,6 +257,6 @@ void AdvanceEditKeyboardSlideOutRow0(TaskEntry *task, void *arg) {
     yPos += 12;
     func_ov004_0227f360(gEditKeyboard->mPage, 0, yPos);
     if (yPos >= 0xc0) {
-        func_ov004_02298954(task, func_ov004_0227fe90);
+        func_ov004_02298954((struct Unkov004_02298954 *) task, (s32) func_ov004_0227fe90);
     }
 }

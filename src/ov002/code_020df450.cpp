@@ -19,6 +19,7 @@
 #include "main/code_0205d0e8.h"
 #include "ov002/code_020dbab8.h"
 #include "ov002/code_020db61c.h"
+#include "ov002/code_020de7f0.h"
 
 inline UnkStruct_020a47b4::~UnkStruct_020a47b4() {}
 
@@ -27,7 +28,6 @@ struct func_ov002_020df450_pair {
     u16 mUnk_02;
 };
 extern const struct func_ov002_020df450_pair data_ov002_0211fa48[];
-s32 func_ov002_020df30c(...);
 
 const struct func_ov002_020df450_pair data_ov002_0211fa48[6] = {{2, 0xd4}, {4, 0xd3}, {6, 0xcf}, {5, 0xd0}, {3, 0xd1}, {7, 0xce}};
 u8 data_ov002_0212104c[8] = "Proc";
@@ -326,7 +326,7 @@ void UnkStruct_02121080::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
             if (p->func_ov002_020dfacc_inline() != q->func_ov002_020dfacc_inline()) {
                 ((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])->mUnk_00_8 = 0;
                 if (((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])->mUnk_00_9 == 0) {
-                    func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, 0, 1);
+                    func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 0, 1);
                 }
             }
             func_02002960((struct Unk02002960Z *) data_020aa2d4, 1, data_ov002_02121098, 0x8d, data_ov002_0212104c);
@@ -410,12 +410,7 @@ struct Unkov002_020dfaccU {
 
 extern u8 data_ov002_0212104c[];
 extern u8 data_ov002_02121098[];
-struct Unkov002_020dfaccV *func_0203f478(...);
-s32 func_ov002_020eb058(...);
-s32 func_0205c588(...);
-s32 func_0205c5c8(...);
-s32 func_020224f0(...);
-s32 func_02022538(...);
+s32 func_0203f478(...);
 s32 func_020220ac(...);
 
 void UnkStruct_02121080::func_v4(UnkStruct_020d3fe4 *a1) {

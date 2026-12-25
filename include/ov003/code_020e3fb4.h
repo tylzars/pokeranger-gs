@@ -108,7 +108,7 @@ struct Unkov003_020e8750Y {
 void func_ov003_020e43ec(struct Unkov003_020e43ecV *a0);
 void func_ov003_020e4614(struct Unkov003_0211e230 *a0, s32 a1, struct Unkov003_020dcb58A *a2);
 void func_ov003_020e472c(struct Unkov003_020e472cY *a0);
-void func_ov003_020e47c0(s32 a0);
+void func_ov003_020e47c0(struct Unkov003_0211e230_24 *a0);
 struct Unkov003_020d6144Y **func_ov003_020e4820(struct Unkov003_020d6144Y **a0);
 void func_ov003_020e4824(struct Unkov003_020e4824C **a0, s32 a1, struct Unkov003_020e4824B *a2, s32 a3);
 void func_ov003_020e461c(struct Unkov003_0211e230_24 *a0, s32 a1, s32 a2, s32 a3);

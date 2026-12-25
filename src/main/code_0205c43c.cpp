@@ -6,6 +6,7 @@
 #include "main/code_02022580.h"
 #include "main/code_0203ed84.h"
 #include "main/code_0205b768.h"
+#include "code_0208cf78.h"
 
 void func_0205c43c(Unk020bd32c *a0, s32 a1, s32 a2) {
     func_0205bd10_inline()->mUnk_1b04[a1] = a2;
@@ -28,7 +29,7 @@ void func_0205c4d4(Unk020bd32c *a0, char *a1, s32 a2) {
     u32 v3;
 
     if (a1 != 0) {
-        func_0208cf78(func_0205bd10_inline()->mUnk_49, a1, 0x20);
+        func_0208cf78((u8 *) func_0205bd10_inline()->mUnk_49, (s8 *) a1, 0x20);
         v1 = func_0205bd10_inline();
         v1->mUnk_00_2 = a2;
         v3 = 0;
@@ -269,7 +270,7 @@ s32 func_0205ccf0(void *a0, s32 a1, s32 a2) {
 void func_0205cd84(s32 a0, s32 a1, s32 a2, s32 a3, const char *a4) {
     func_0205bd10_inline()->mUnk_15c[a1] = a2;
     func_0205bd10_inline()->mUnk_160[a1] = a3;
-    func_0208cf78(func_0205bd10_inline()->mUnk_168[a1], a4, 0x20);
+    func_0208cf78((u8 *) func_0205bd10_inline()->mUnk_168[a1], (s8 *) a4, 0x20);
 }
 
 s32 func_0205cde0(Unk020bd32c *a0, s32 a1) {

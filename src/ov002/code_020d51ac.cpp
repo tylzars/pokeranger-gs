@@ -13,14 +13,13 @@
 #include "ov002/code_020d4a24.h"
 #include "ov002/code_020dcee0.h"
 #include "unk_virtuals.h"
+#include "ov002/code_02105590.h"
+#include "ov002/code_020d9e58.h"
+#include "main/code_02025778.h"
+#include "ov002/code_020d8404_ov002.h"
 
 u8 data_ov002_02120b40[12] = "sToCapture";
 
-s32 func_ov002_021059b4(struct UnkStruct_02105938 *a0, UnkStruct_020d3fe4 *a1, Unk020031ac *a2);
-s32 func_ov002_02105bc4(struct UnkStruct_02105a74 *a0);
-s32 func_ov002_020d9ef4(UnkStruct_020d3fe4 *a0);
-void func_02025d04(UnkStruct_020287f4 *a0, s32 a1, Unk020031ac *a2, s32 a3);
-void func_02025ef8(UnkStruct_020287f4 *a0, s32 a1, Unk020031ac *a2, s32 a3);
 
 static inline BOOL func_ov002_020d51ac_inline(UnkStruct_020d3fe4 *a) {
     BOOL ret = TRUE;
@@ -100,10 +99,10 @@ void UnkStruct_020d3fe4::func_v4(s32 a, UnkStruct_020422a4 *b) {
             data_ov002_02126138.func_v6(a);
         }
         if (func_v16() & 0x4000) {
-            func_ov002_021059b4(&mUnk_1f98, this, func_v11(-1)->func_v11());
+            func_ov002_021059b4((struct Unkov002_021059b4 *) &mUnk_1f98, (s32) this, (s32) func_v11(-1)->func_v11());
         }
         if (func_v16() & 0x10000) {
-            func_ov002_02105bc4(&mUnk_2048);
+            func_ov002_02105bc4((struct Unkov002_02105bc4 *) &mUnk_2048);
         }
         if (mUnk_1f48 != NULL) {
             mUnk_1f48->func_v5(a);
@@ -112,11 +111,11 @@ void UnkStruct_020d3fe4::func_v4(s32 a, UnkStruct_020422a4 *b) {
     func_ov002_020d5920(a);
     if (mUnk_22ba == 1) {
         Unk020031ac d = *mUnk_128->func_v11();
-        Unk020031acB e(func_ov002_020d9ef4(this) << 12, func_ov002_020d9ef4(this) << 12);
+        Unk020031acB e(((s32(*)(...)) func_ov002_020d9ef4)(this) << 12, ((s32(*)(...)) func_ov002_020d9ef4)(this) << 12);
 
         d.mUnk_04 -= 0xc000;
-        func_02025d04(&data_020b6468, 0xe8, &d, 0);
-        func_02025ef8(&data_020b6468, 0xe8, &e, 0);
+        func_02025d04((struct Unk02025d04W *) &data_020b6468, (struct Unk02025d04Y *) 0xe8, (s32) &d, (s32) 0);
+        func_02025ef8((struct Unk02025ef8X *) &data_020b6468, (struct Unk02025ef8Y *) 0xe8, (s32) &e, (s32) 0);
     }
     if ((mUnk_1f24 & 2) && mUnk_1f18 == 0 && mUnk_1f14 == 1 && func_v22(-1) && mUnk_1f28) {
         struct Unk020b797c *q = &data_020b797c;

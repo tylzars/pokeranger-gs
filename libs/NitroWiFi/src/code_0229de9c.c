@@ -1,4 +1,5 @@
 #include "code_0229de9c.h"
+#include "code_0229ddd4.h"
 
 void CPS_SocDup(OSThread *thread);
 void CPS_SocDatagramMode(void);
@@ -7,7 +8,6 @@ s32 func_ov004_0229eb74(void *data, u32 length, SOCLSocket *socket);
 void CPS_SocUse(void);
 void CPS_SetUdpCallback(ConnectionReceiveFn callback);
 SOCLSocket *func_ov004_0229df4c(SOCLSocketParam *param);
-s32 func_ov004_0229ddd4(SOCLSocket *socket, SOCLiCommandPacket *packet);
 SOCLiCommandPacket *func_ov004_0229dc6c(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
 s32 SOCL_CreateSocket(SOCLSocketParam *param) {

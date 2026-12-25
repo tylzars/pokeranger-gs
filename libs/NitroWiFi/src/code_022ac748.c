@@ -5,6 +5,7 @@
 #include "code_020864a4.h"
 #include "code_022ac8d0.h"
 #include "code_020776b4.h"
+#include "code_022aac50.h"
 
 struct Unkov004_022ac748Z {
     /* 0000 */ s32 pad_00[960];
@@ -22,7 +23,6 @@ struct Unkov004_022ac748Y {
 extern u8 data_ov004_022f4654[];
 extern u8 data_ov004_022f465c[];
 extern struct Unkov004_022ac748Y gWcmCpsifWork;
-struct Unkov004_022ac748Z *func_ov004_022aac50();
 
 s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v3;
@@ -36,7 +36,7 @@ s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         return -1;
     }
     ((void (*)(void *)) OS_LockMutex)(data_ov004_022f465c);
-    v2 = func_ov004_022aac50();
+    v2 = (struct Unkov004_022ac748Z *) func_ov004_022aac50();
     if (v2 == 0) {
         ((void (*)(void *)) OS_UnlockMutex)(data_ov004_022f465c);
         OS_RestoreInterrupts(v1);
@@ -52,7 +52,7 @@ s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         ((void (*)(s32, void *, s32)) MI_CpuCopy8)(a3, v2->mUnk_f00 + a2, a4);
     }
     v4 = a2 + a4;
-    v3 = ((s32(*)()) WM_SetDCFData)(WcmCpsifWmCallback, a0, v2->mUnk_f00, (u16) v4);
+    v3 = WM_SetDCFData(WcmCpsifWmCallback, a0, v2->mUnk_f00, (u16) v4);
     switch (v3) {
         case 0:
         case 1:

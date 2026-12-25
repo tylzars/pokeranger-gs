@@ -220,7 +220,6 @@ struct Unkov002_020d9e58Y {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov002_020d9ef4(...);
 
 // non-matching: regs, sched: 11 words differ (first +0xc)
 s32 func_ov002_020d9e58(struct Unkov002_021260e0_28 *a0, struct Unkov002_020d9e58Y a1) {
@@ -239,7 +238,7 @@ s32 func_ov002_020d9e58(struct Unkov002_021260e0_28 *a0, struct Unkov002_020d9e5
         v4 = v3->mUnk_00;
         v5 = v3->mUnk_04 - 0xc000;
         v6 = ((s32(*)(...)) func_02003108)(a1.mUnk_00 - v4, v1 - v5, v5, v4, v4, v5);
-        v7 = func_ov002_020d9ef4(a0);
+        v7 = ((s32(*)(...)) func_ov002_020d9ef4)(a0);
         return v6 >= v7 / 2 << 0xc;
     }
     return 0;

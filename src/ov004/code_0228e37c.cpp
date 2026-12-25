@@ -19,11 +19,10 @@ struct Unkov004_0228e420Z {
 };
 
 extern struct Unkov004_0228e420Z data_ov004_022f1a5c;
-s32 _Z19func_ov004_022890b0j(...);
-s32 _Z19func_ov004_02281b5cPFvvE(...);
-s32 _Z19func_ov004_0228e330v(...);
 #include "ov004/code_0228e4d8.h"
-s32 _Z19func_ov004_0229895cii(...);
+#include "ov004/code_022890b0.h"
+#include "ov004/code_02298698.h"
+#include "ov004/code_0228e2dc.h"
 
 void UpdateConnectRelease(void) {
     struct ApStore *v1 = func_ov004_02290b10();
@@ -64,9 +63,9 @@ void func_ov004_0228e420(s32 a0) {
         if (v3 >= -0xa) {
             v3 = 0xffff3be9;
         }
-        _Z19func_ov004_022890b0j(v3);
+        func_ov004_022890b0(v3);
         StartSoundSeq(0x12);
     }
-    _Z19func_ov004_02281b5cPFvvE(_Z19func_ov004_0228e330v);
-    _Z19func_ov004_0229895cii(0, a0);
+    func_ov004_02281b5c(func_ov004_0228e330);
+    func_ov004_0229895c(0, (TaskEntry *) a0);
 }

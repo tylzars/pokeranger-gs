@@ -237,7 +237,6 @@ struct Unkov026_020df6a0Y {
     /* 0c */ u8 mUnk_0c;
 };
 
-struct Unkov026_020df6a0Y *func_02001d9c(...);
 
 s32 UnkStruct_020decec::func_ov026_020df6a0() {
     struct Unkov026_020df6a0Y *v1;
@@ -247,7 +246,7 @@ s32 UnkStruct_020decec::func_ov026_020df6a0() {
     s32 v6;
 
     if (func_02016db0((struct Unk02016db0Y *) mUnk_08, mUnk_10, 0x28) != 0) {
-        v1 = func_02001d9c(((u8 *) &data_020aa19c));
+        v1 = (struct Unkov026_020df6a0Y *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
         if (v1->mUnk_0c != 0) {
             v4 = v1->mUnk_06;
             v2 = v1->mUnk_04;

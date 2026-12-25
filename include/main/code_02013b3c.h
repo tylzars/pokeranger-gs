@@ -3,6 +3,9 @@
 #include "types.h"
 #include "ov002/code_020d6408_types.h"
 
+struct Unk020141a8;
+struct Unk02013d90_24;
+struct Unk02013b3c_2;
 struct Unk01ff8050B;
 struct Unk02013b3c;
 struct Unk02013d90;
@@ -13,8 +16,6 @@ struct Unk02022d24Y;
 class UnkStruct_020422a4;
 class UnkStruct_020d3fe4;
 class UnkStruct_020fb120;
-struct Unkov002_020d4140_115;
-struct Unkov002_020d8b90Z;
 struct Unkov002_020f8854;
 struct Unkov002_02105590;
 
@@ -93,11 +94,13 @@ extern char data_020a2a98[];
 extern char data_020a2aac[];
 extern u32 (*data_020a9808)(s32 szByte, s32 is4pltt, s32 opt);
 
-void func_02013d90(void *a0, s32 a1, s32 a2, s32 a3);
+void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1);
+void func_02013d90(struct Unk02013d90_24 *a0, s32 a1, s32 a2, s32 a3);
+void func_02013df8(struct Unk02013d90_24 *a0);
 void func_02013e24(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3);
 void func_02013e58(struct Unk02013d90 *a0, s32 a1, s32 a2);
 void func_02013e78(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02013ea8(struct Unk02013b3c *a0, s32 a1, s32 a2, s32 a3);
 void func_0201406c(struct Unk020141a8Y *a0, char *a1, s32 a2);
-void func_020141a8(struct Unk020141a8Y *a0, void *a1, s32 a2);
+void func_020141a8(struct Unk020141a8 *a0, void *a1, s32 a2);
 void func_020142d0(struct Unk020141a8Y *a0, struct Unk0201461cZ *a1, s32 a2);

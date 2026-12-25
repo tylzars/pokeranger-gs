@@ -1,21 +1,9 @@
 #include "ov004/code_02298444.h"
 #include "code_02074328.h"
 
-u32 func_02074328(void);
-u32 func_0207433c(void);
-u32 func_020743d4(void);
 void _Z19func_ov004_022985e8v(void);
-u32 func_02074398(void);
-u32 func_020743fc(void);
-u32 func_02074374(void);
-u32 func_02074410(void);
-u32 func_0207444c(void);
 extern u32 gSavedBankSettings[13];
-u32 func_020743c0(void);
-u32 func_02074350(void);
 void GX_SetBankForARM7(s32 arm7);
-u32 func_02074424(void);
-u32 func_020743ac(void);
 
 void SaveBankSettingsAndClearVram(void) {
     gSavedBankSettings[0] = func_02074328();

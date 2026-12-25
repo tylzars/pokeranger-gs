@@ -1,8 +1,11 @@
 #include "linked_texture_vram_alloc.h"
+#include "code_0206969c.h"
 
-s32 func_02069720(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 a2, u32 a3);
+struct Unk020694ecB_4;
+struct Unk020c221c_5;
+s32 func_02069548(struct Unk020c221c_5 *a0, struct Unk020694ecB_4 **a1, s32 *a2, s32 a3);
+
 extern NNS_GfdLnkTexVramManager gTexVramManager;
-s32 func_02069548(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 *a2, u32 a3);
 void func_02069948(void);
 
 void NNS_GfdInitLnkTexVramManager(u32 szByte, u32 szByteFor4x4, void *pManagementWork, u32 szByteManagementWork,
@@ -32,9 +35,9 @@ u32 NNS_GfdAllocLnkTexVram(u32 szByte, s32 is4x4comp, u32 opt) {
         return 0;
     }
     if (is4x4comp != 0) {
-        result = func_02069548(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, &addr, size);
+        result = func_02069548((struct Unk020c221c_5 *) &gTexVramManager.mMgr4x4, (struct Unk020694ecB_4 **) &gTexVramManager.mBlockList, (s32 *) &addr, size);
     } else {
-        result = func_02069548(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, &addr, size);
+        result = func_02069548((struct Unk020c221c_5 *) &gTexVramManager.mMgrNrm, (struct Unk020694ecB_4 **) &gTexVramManager.mBlockList, (s32 *) &addr, size);
     }
     if (result == 0) {
         return 0;
@@ -53,9 +56,9 @@ s32 NNS_GfdFreeLnkTexVram(u32 texKey) {
     is4x4 = (texKey & 0x80000000) >> 31;
     if (size != 0) {
         if (is4x4 != 0) {
-            result = func_02069720(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList, addr, size);
+            result = func_02069720((struct Unk020c221c_3 *) &gTexVramManager.mMgr4x4, (struct Unk020694ecB_3 **) &gTexVramManager.mBlockList, addr, size);
         } else {
-            result = func_02069720(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, addr, size);
+            result = func_02069720((struct Unk020c221c_3 *) &gTexVramManager.mMgrNrm, (struct Unk020694ecB_3 **) &gTexVramManager.mBlockList, addr, size);
         }
         if (result != 0) {
             return 0;

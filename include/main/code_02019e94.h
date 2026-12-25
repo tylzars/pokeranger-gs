@@ -2,6 +2,13 @@
 
 #include "types.h"
 
+struct Unk0201a694_2;
+struct Unk0201adb4_2;
+struct Unk0201a5f8Y;
+struct Unk0201a5f8Z;
+struct Unk0201a4d0;
+struct Unk0201a190W;
+struct Unk0201a190Y;
 struct Unk02016fb8X;
 struct Unk02018624;
 struct Unk02018624B;
@@ -9,7 +16,6 @@ struct Unk02019f44;
 struct Unk0201a574;
 struct Unk0201a574B;
 struct Unk0201a5f8;
-struct Unk0201a694;
 struct Unk0201a6e0;
 struct Unk0201a73cB;
 struct Unk0201a940;
@@ -69,13 +75,18 @@ struct Unk0201b5a8 {
     /* 12 */ u16 mUnk_12;
 };
 
+void func_02019e94(struct Unk02019f44 *a0, s32 a1);
 s32 func_02019f44(struct Unk02019f44 *a0);
+void func_0201a0e0(struct Unk02019f44 *a0, u32 a1, s32 a2);
+void func_0201a190(struct Unk0201a190Y *a0, struct Unk0201a190W *a1);
 s32 func_0201a248(struct Unk02019f44 *a0);
+void func_0201a264(s32 a0, s32 a1);
+void func_0201a4d0(struct Unk02019f44 *a0, struct Unk0201a4d0 *a1);
 s32 func_0201a574(struct Unk0201a574 *a0, struct Unk02018624B *a1);
 struct Unk02018624B *func_0201a5cc(struct Unk0201a574 *a0, s32 a1, s32 a2);
-struct Unk02016fb8X *func_0201a5f8(struct Unk02016fb8X *a0, s32 a1);
+struct Unk0201a5f8Z *func_0201a5f8(struct Unk0201a5f8Y *a0, s32 a1);
 s32 func_0201a644(struct Unk02016fb8X *a0, u32 a1);
-struct Unk0201ad20 *func_0201a694(struct Unk0201a694 *a0, s32 a1);
+struct Unk0201adb4_2 *func_0201a694(struct Unk0201a694_2 *a0, s32 a1);
 void func_0201a6e0(struct Unk0201a6e0 *a0, s32 a1);
 void func_0201a940(struct Unk0201a940 *a0, s32 a1, s32 a2);
 void func_0201a96c(struct Unk02016fb8X *a0, s32 a1);

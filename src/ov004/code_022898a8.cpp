@@ -143,10 +143,10 @@ void func_ov004_02289acc(void) {
                 break;
             }
             if (v6 < 0x10) {
-                data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228aca8, 0, 0x78);
+                data_ov004_022f1a2c.mUnk_08->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0228aca8, 0, (u32) 0x78);
                 break;
             }
-            data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228ad70, 0, 0x78);
+            data_ov004_022f1a2c.mUnk_08->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0228ad70, 0, (u32) 0x78);
             break;
         case 4:
             if (data_ov004_022f1a2c.mUnk_04 == 0) {
@@ -158,7 +158,7 @@ void func_ov004_02289acc(void) {
                 break;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228aca8, 0, 0x78);
+            data_ov004_022f1a2c.mUnk_08->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0228aca8, 0, (u32) 0x78);
             break;
         case 6:
             if (data_ov004_022f1a2c.mUnk_04 == 0x91) {
@@ -170,7 +170,7 @@ void func_ov004_02289acc(void) {
                 break;
             }
             StartSoundSeq(0x13);
-            data_ov004_022f1a2c.mUnk_08->mUnk_38 = func_ov004_022988b4(0, func_ov004_0228ad70, 0, 0x78);
+            data_ov004_022f1a2c.mUnk_08->mUnk_38 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0228ad70, 0, (u32) 0x78);
             break;
         case 5:
         case 7:

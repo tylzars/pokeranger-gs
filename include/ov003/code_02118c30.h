@@ -5,7 +5,6 @@
 
 struct Unk02009370;
 struct Unkov003_02119264;
-struct Unkov003_021193f4;
 struct Unkov003_0211929c;
 struct Unkov003_021193f4_2;
 
@@ -26,7 +25,6 @@ struct Unkov003_02119264 {
 extern u8 data_ov003_0211dd6c[];
 extern u8 data_ov003_0211ddc4[];
 
-void func_ov003_0211929c(struct Unkov003_021193f4 *a0, struct Unk02009370 *a1);
+void func_ov003_0211929c(struct Unkov003_0211929c *a0, struct Unk02009370 *a1);
 void func_ov003_021193dc(s32 a0);
-void func_ov003_0211929c(struct Unkov003_0211929c *a0, s32 a1);
 void func_ov003_021193f4(struct Unkov003_021193f4_2 *a0, s32 a1);

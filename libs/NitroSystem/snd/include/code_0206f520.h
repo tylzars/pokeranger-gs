@@ -47,7 +47,7 @@ struct Unk0206f858Z {
 
 extern struct Unk0206f858Z data_020c5ccc;
 
-void func_0206f520(s32 a0, NNSSndHeap *a1);
+void func_0206f520(s32 a0, s32 a1);
 
 #ifdef __cplusplus
 }

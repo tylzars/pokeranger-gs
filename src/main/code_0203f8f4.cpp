@@ -12,6 +12,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02023f64.h"
 #include "fx_mtx44.h"
+#include "code_02070dfc.h"
 
 u8 data_020a4954[4] = "MPK";
 u8 data_020a4958[4] = "MLY";
@@ -177,7 +178,7 @@ struct Unk0203fb18Y *func_0203fb18(struct Unk0203f8f4Z *a0, s32 a1) {
                 v8 = (struct Unk0203fb18Y *) func_02001164(0x10);
                 v1 = v8;
                 if (v1) {
-                    v1 = (struct Unk0203fb18Y *) func_02040268((UnkStruct_02040268 *) v8);
+                    v1 = (struct Unk0203fb18Y *) func_02040268((struct Unk02040268 *) v8);
                 }
                 v9 = v1;
                 ((UnkVirtuals *) v9)->func_v3(a1 + 4);

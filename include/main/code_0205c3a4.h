@@ -17,7 +17,7 @@ struct Unk020bd32cB {
     /* 0 */ char mUnk_00[0x20];
 };
 
-struct Unk020bd32cPair {
+struct Unk020bd32cP {
     u16 x;
     u16 y;
     void Set(s32 a, s32 b) {
@@ -104,7 +104,7 @@ struct Unk020bd32cA {
     /* 1def */ u8 mUnk_1def;
     /* 1df0 */ u32 mUnk_1df0;
     /* 1df4 */ s32 mUnk_1df4;
-    /* 1df8 */ Unk020bd32cPair mUnk_1df8;
+    /* 1df8 */ Unk020bd32cP mUnk_1df8;
     /* 1dfc */ u16 mUnk_1dfc;
     /* 1dfe */ u8 pad_1dfe[0x2];
     /* 1e00 */ s32 mUnk_1e00;

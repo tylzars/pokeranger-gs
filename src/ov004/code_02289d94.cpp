@@ -33,11 +33,12 @@
 #include "code_02074f54.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02079d64.h"
+#include "code_0208e2dc.h"
 
 const u16 data_ov004_022afaee[9] = {0, 0x60, 0xe0, 0x140, 0x1c0, 0x240, 0x2a0, 0x320, 0x3a0};
 char data_ov004_022b22b0[24] = "char/ybObjMain.ncl.l";
 
-void UpdateJb3ListRelease(void) {
+extern "C" void UpdateJb3ListRelease(void) {
     s32 i;
     ApWorkCopy *v1;
     s32 v2;
@@ -128,7 +129,7 @@ void UpdateJb3ListRelease(void) {
     FreeExpHeapBlockAndClearPointer(&data_ov004_022f1a2c.mUnk_08);
 }
 
-struct Unkov004_02297a30 *func_ov004_0228a088(void) {
+void func_ov004_0228a088(void) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -151,8 +152,8 @@ struct Unkov004_02297a30 *func_ov004_0228a088(void) {
         v1++;
     } while (v4 < 5);
     RequestBg2ScrUpload();
-    func_ov004_02297188(data_ov004_022f1a2c.mUnk_08->mUnk_14);
-    return func_ov004_0228a7bc();
+    func_ov004_02297188((struct Unkov004_02296dfc_4 *) data_ov004_022f1a2c.mUnk_08->mUnk_14);
+    func_ov004_0228a7bc();
 }
 
 void func_ov004_0228a148(s32 a0, s32 a1) {
@@ -225,7 +226,7 @@ void func_ov004_0228a148(s32 a0, s32 a1) {
     }
 }
 
-s32 func_ov004_0228a2e4(s32 a0, s32 a1) {
+void func_ov004_0228a2e4(s32 a0, s32 a1) {
     struct Unkov004_02297a30 *v11;
     s32 v10;
     s32 v9;
@@ -303,5 +304,5 @@ s32 func_ov004_0228a2e4(s32 a0, s32 a1) {
             v3 = 2;
             break;
     }
-    return func_ov004_0228a4cc(v2, v3, a1);
+    func_ov004_0228a4cc(v2, v3, a1);
 }

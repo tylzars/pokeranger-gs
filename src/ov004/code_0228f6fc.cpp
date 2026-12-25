@@ -19,7 +19,7 @@ const u8 data_ov004_022afd48[4] = {0x10, 0xf, 0xe, 0};
 
 void func_ov004_0228f6fc(void *a0) {
     gBg2ScrBuffer.mUnk_04 = a0;
-    func_ov004_022988b4(1, func_ov004_0228f728, 0, 0x78);
+    func_ov004_022988b4((u32) 1, (s32) func_ov004_0228f728, 0, (u32) 0x78);
 }
 
 void func_ov004_0228f728(TaskEntry *a0, void *a1) {
@@ -39,7 +39,7 @@ void func_ov004_0228f758(s32 a0, s32 a1, u16 a2, u16 a3, s32 a4) {
     gScrollBar->mUnk_00 = CreateOamRangeFromNceImage(0, data_ov004_022afd48[a0], 1);
     func_ov004_02296274(gScrollBar->mUnk_00, -1, a2, a3 + a4);
     func_ov004_02296364(gScrollBar->mUnk_00, -1, 1);
-    gScrollBar->mUnk_0c = func_ov004_022988b4(0, AdvanceScrollBar, 0, 0x80);
+    gScrollBar->mUnk_0c = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) AdvanceScrollBar, 0, (u32) 0x80);
 }
 
 void func_ov004_0228f830(void) {

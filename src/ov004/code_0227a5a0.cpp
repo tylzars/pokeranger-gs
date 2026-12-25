@@ -19,6 +19,7 @@
 #include "code_0208e190.h"
 #include "code_0208e2f0.h"
 #include "string.h"
+#include "code_0208e2dc.h"
 
 char data_ov004_022b1920[5] = "WARP";
 

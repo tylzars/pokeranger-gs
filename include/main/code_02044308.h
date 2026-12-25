@@ -4,6 +4,7 @@
 #include "main/code_020422a4.h"
 #include "code_02085554.h"
 
+struct Unk020b99f8_13;
 struct Unk01ff8050B;
 struct Unk0204856c;
 class UnkStruct_020422a4;
@@ -42,9 +43,11 @@ extern u8 data_020b989c[];
 extern u8 data_020b98bc[];
 extern s32 data_020b99f0;
 
+void func_02044308(s32 a0, s32 a1);
 void func_02044350(UnkStruct_020422a4 *a0);
 void func_0204438c(UnkStruct_020422a4 *a0);
 s32 func_020443e8(UnkStruct_020422a4 *a0, s32 a1);
+s32 func_02044408(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 func_020445a8(void *a0, s32 a1);
 s32 func_020445c4(void *a0, s32 a1);
 s32 func_020445e0(void *a0, s32 a1);
@@ -52,6 +55,7 @@ void *func_02044630(struct Unk0204856c *a0);
 u8 *func_0204467c(void *a0, s32 a1);
 u8 *func_0204463c(s32 a0, s8 *a1);
 void func_02044650(struct Unk0204856c *a0, s8 *a1);
+s32 func_02044694(struct Unk020b99f8_13 *a0);
 void func_020446f4(UnkStruct_020422a4 *a0);
 s32 func_02044720(UnkStruct_020422a4 *a0, s32 a1);
 s32 func_02044758(void *a0, s32 a1);

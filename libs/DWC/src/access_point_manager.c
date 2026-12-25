@@ -1,8 +1,8 @@
 #include "access_point_manager.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_0226c980.h"
 
 u32 DWCi_AC_GetResult(void);
-u8 func_ov004_0226c980(void);
 u8 DWCi_AC_Error(void);
 s32 func_ov004_0226cac4(void);
 u32 DWCi_AC_ConnectTest(void);
@@ -18,7 +18,7 @@ s32 DWC_AC_Process(void) {
     u32 interruptState;
     s32 duplicateResult;
 
-    phase = func_ov004_0226c980();
+    phase = ((u8(*)()) func_ov004_0226c980)();
     if (phase == AC_PHASE_START) {
         phase = DWCi_AC_Start();
     } else if (phase < AC_PHASE_CONNECT_START) {

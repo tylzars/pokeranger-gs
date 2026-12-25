@@ -1,7 +1,7 @@
 #include "linked_palette_vram_alloc.h"
+#include "code_0206969c.h"
 
 extern NNS_GfdLnkPlttVramManager gPlttVramManager;
-s32 func_02069720(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 a2, u32 a3);
 s32 func_0206955c(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 *outAddr,
                                 u32 size, u32 alignment);
 void func_02069ccc(void);
@@ -33,7 +33,7 @@ u32 NNS_GfdAllocLnkPlttVram(u32 szByte, s32 b4Pltt, u32 opt) {
     if (b4Pltt != 0) {
         result = func_0206955c(&gPlttVramManager.mMgr, &gPlttVramManager.mBlockList, &addr, size, 8);
         if (addr + size > 0x10000) {
-            func_02069720(&gPlttVramManager.mMgr, &gPlttVramManager.mBlockList, addr, size);
+            func_02069720((struct Unk020c221c_3 *) &gPlttVramManager.mMgr, (struct Unk020694ecB_3 **) &gPlttVramManager.mBlockList, addr, size);
             return 0;
         }
     } else {
@@ -46,6 +46,6 @@ u32 NNS_GfdAllocLnkPlttVram(u32 szByte, s32 b4Pltt, u32 opt) {
 }
 
 s32 NNS_GfdFreeLnkPlttVram(u32 plttKey) {
-    return func_02069720(&gPlttVramManager.mMgr, &gPlttVramManager.mBlockList, (plttKey & 0xffff) << 3,
+    return func_02069720((struct Unk020c221c_3 *) &gPlttVramManager.mMgr, (struct Unk020694ecB_3 **) &gPlttVramManager.mBlockList, (plttKey & 0xffff) << 3,
                                ((plttKey & -0x10000) >> 0x10) << 3) == 0;
 }

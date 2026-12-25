@@ -12,7 +12,7 @@ s32 func_020783a8(s32 a0) {
         case 0:
             return 0x23e0000;
         case 2:
-            if (*(s32 *) ((u8 *) ((u8 *) &sArenaState) + 4) == 0 || (((s32(*)()) OS_GetConsoleType)() & 3) == 1) {
+            if (*(s32 *) ((u8 *) ((u8 *) &sArenaState) + 4) == 0 || (OS_GetConsoleType() & 3) == 1) {
                 return 0;
             }
             return 0x2700000;

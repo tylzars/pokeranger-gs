@@ -2,6 +2,8 @@
 #include "code_02079d64.h"
 #include "code_020da510.h"
 #include "ov027/code_020da180.h"
+#include "ov027/code_020da640.h"
+#include "ov027/code_020da458.h"
 
 void func_ov027_020da640(void) {
     MI_CpuFill8(func_ov027_020da634(), 0, 0x14);
@@ -46,22 +48,21 @@ struct Unk020da68c {
     u32 mUnk_00_0 : 8;
 };
 
-struct Unkov027_020eacdc_5 *_Z19func_ov027_020da4d0v(...);
 
 s32 func_ov027_020da67c(void) {
-    return _Z19func_ov027_020da4d0v()->mUnk_04;
+    return func_ov027_020da4d0()->mUnk_04;
 }
 
 s32 func_ov027_020da68c(void) {
-    return ((struct Unk020da68c *) &_Z19func_ov027_020da4d0v()->mUnk_40)->mUnk_00_0;
+    return ((struct Unk020da68c *) &func_ov027_020da4d0()->mUnk_40)->mUnk_00_0;
 }
 
 s32 func_ov027_020da6a4(void) {
-    return (u32) (_Z19func_ov027_020da4d0v()->mUnk_40 << 0x14) >> 0x1c;
+    return (u32) (((struct Unkov027_020eacdc_5 *) func_ov027_020da4d0())->mUnk_40 << 0x14) >> 0x1c;
 }
 
 s32 func_ov027_020da6bc(void) {
-    return _Z19func_ov027_020da4d0v()->mUnk_44 >> 0x10;
+    return ((struct Unkov027_020eacdc_5 *) func_ov027_020da4d0())->mUnk_44 >> 0x10;
 }
 
 s32 func_ov027_020da6d0(void) {
@@ -69,9 +70,9 @@ s32 func_ov027_020da6d0(void) {
 }
 
 s32 func_ov027_020da6d8(void) {
-    return (s32) ((u8 *) _Z19func_ov027_020da4d0v() + 0x40);
+    return (s32) ((u8 *) func_ov027_020da4d0() + 0x40);
 }
 
 s32 func_ov027_020da6e8(void) {
-    return (s32) ((u8 *) _Z19func_ov027_020da4d0v() + 0x78);
+    return (s32) ((u8 *) func_ov027_020da4d0() + 0x78);
 }

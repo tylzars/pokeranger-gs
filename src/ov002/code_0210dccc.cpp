@@ -2,6 +2,8 @@
 #include "main/code_02055f40.h"
 #include "ov002/code_020f489c.h"
 #include "main/code_02045bb4.h"
+#include "main/code_0201071c.h"
+#include "ov002/code_020ebfe0.h"
 
 static inline u8 func_ov002_0210dccc_inline(struct Unk020422a4B *a) {
     return a->mUnk_01 & 0xf;

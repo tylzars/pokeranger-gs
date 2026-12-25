@@ -4,6 +4,8 @@
 #include "code_02084924.h"
 #include "ov004/code_02299604.h"
 
+struct Unkov004_0229d38cY;
+struct Unkov004_0229c698;
 struct Unkov004_02298de8;
 struct Unkov004_0229cd9c;
 struct Unkov004_022f29a8;
@@ -66,11 +68,14 @@ extern OSMutex data_ov004_022f2b60;
 extern OSMutex data_ov004_022f2b78;
 
 s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 **a1, u8 *a2, u8 *a3, s32 a4, s8 *a5);
-s32 func_ov004_0229cd9c(struct Unkov004_0229cd9c *a0, struct Unkov004_02298de8 *a1);
+s32 func_ov004_0229cd9c(struct Unkov004_0229cd9c *a0, s32 a1);
 s32 func_ov004_0229cdfc(struct Unkov004_022f29a8 *a0);
 s32 func_ov004_0229ce78(void *a0, s32 a1, s32 a2);
 s32 func_ov004_0229d13c(s8 *a0, u8 *a1, u32 a2, s8 *a3);
 s32 func_ov004_0229d300(s32 a0, s32 a1);
+s32 func_ov004_0229d30c(s32 a0, struct Unkov004_0229c698 *a1);
+s32 func_ov004_0229d360(s32 a0, struct Unkov004_0229c698 *a1);
+s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1);
 s32 func_ov004_0229d610(void);
 s32 func_ov004_0229d628(s32 a0);
 void func_ov004_0229d62c(void);

@@ -19,6 +19,7 @@
 #include "code_0206cb24.h"
 #include "ov004/code_022963c4.h"
 #include "ov004/code_02291188.h"
+#include "code_0206deb0.h"
 
 struct Unk0207d590_2 {
     /* 00 */ struct Unk0207bb44 *mUnk_00;
@@ -88,7 +89,6 @@ struct Unk020bd52c_5 {
 
 extern u8 data_ov004_022b25ac[];
 struct Unkov004_022f1a8c_2 *data_ov004_022f1a8c;
-s32 func_0206deb0(...);
 
 u8 data_ov004_022b25ac[24] = "sound/sound_data.sdat.l";
 
@@ -102,15 +102,15 @@ void func_ov004_02290e18(void) {
         (int) ((struct Unk020bd52c_5 *) LoadFile((const u8 *) data_ov004_022b25ac, (u32 *) sp0, 0x20));
     func_0206c82c();
     v1 = data_ov004_022f1a8c;
-    func_0206deb0(v1, v1->mUnk_98);
+    func_0206deb0((struct Unkov004_022f1a8c_3 *) v1, (void *) v1->mUnk_98);
     NNS_SndArcPlayerSetup(0);
-    ((s32(*)(...)) func_0206cb98)(&data_ov004_022f1a8c->mUnk_94);
+    func_0206cb98((struct Unk020c4664_3 **) &data_ov004_022f1a8c->mUnk_94);
     for (v2 = 0; v2 < 0x20; v2++) {
         NNS_SndPlayerSetPlayerVolume(v2, 0x7f);
         NNS_SndPlayerSetPlayableSeqCount(v2, 1);
         NNS_SndPlayerSetAllocatableChannel(v2, 0);
     }
-    data_ov004_022f1a8c->mUnk_9c = ((s32(*)(...)) func_ov004_022988b4)(0, func_ov004_02290f9c, 0, 0xc8);
+    data_ov004_022f1a8c->mUnk_9c = (s32) func_ov004_022988b4((u32) 0, (s32) func_ov004_02290f9c, 0, (u32) 0xc8);
 }
 
 struct Unkov004_022f1998_3 {
@@ -160,27 +160,26 @@ struct Unkov004_02290fa8X {
     /* 04 */ struct Unkov004_02290fa8Y *mUnk_04;
 };
 
-s32 func_ov004_022910a4(...);
 
 void func_ov004_02290fa8(s32 a0) {
     s32 i;
 
     (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04 =
-        ((struct Unkov004_02290fa8Y * (*) (...)) func_ov004_022975e8)(0x1c, 4);
+        (struct Unkov004_02290fa8Y *) func_ov004_022975e8(0x1c, 4);
     for (i = 0; i < 5; i++) {
         (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i] =
-            ((s32(*)(...)) CreateOamRangeFromNceImage)(1, ((u8(*)[5]) data_ov004_022afda4)[a0][i], 1);
-        ((s32(*)(...)) func_ov004_02296364)((*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
+            (s32) CreateOamRangeFromNceImage(1, ((u8(*)[5]) data_ov004_022afda4)[a0][i], 1);
+        func_ov004_02296364((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
                                             -1, 0);
-        ((s32(*)(...)) func_ov004_02296274)((*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
+        func_ov004_02296274((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
                                             -1, -0x2a, ((struct Unkov004_02290fa8Z *) &data_ov004_022afdc2)[i].mUnk_02);
-        ((s32(*)(...)) func_ov004_022961f4)((*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
+        func_ov004_022961f4((OamRange *) (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
                                             -1, 0, ((u8(*)[5]) data_ov004_022afdb3)[a0][i]);
     }
     (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_14 =
-        ((s32(*)(...)) func_ov004_022988b4)(0, func_ov004_022910a4, 0, 0x78);
-    ((s32(*)(...)) LoadMenuPairScreenMap)(a0);
-    ((s32(*)(...)) StartSoundSeq)(0xd);
+        (s32) func_ov004_022988b4((u32) 0, (s32) func_ov004_022910a4, 0, (u32) 0x78);
+    LoadMenuPairScreenMap(a0);
+    StartSoundSeq(0xd);
 }
 
 struct Unkov004_022910a4Z {
@@ -216,5 +215,5 @@ void func_ov004_022910a4(s32 a0) {
         func_ov004_02296274((OamRange *) (*(struct Unkov004_022910a4Y *) &gMenuPairScreenMap).mUnk_04[v3], -1, sp4,
                             ((struct Unkov004_022910a4Z *) &data_ov004_022afdc2)[v3].mUnk_02);
     }
-    ((s32(*)(...)) func_ov004_02298954)(a0, func_ov004_02291188);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_02291188);
 }

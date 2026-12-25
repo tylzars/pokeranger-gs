@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_02033348.h"
 
+struct Unk020357b0;
+struct Unk02035dcc_2;
 struct Unk020291bcB;
 struct Unk02033348B;
 
@@ -35,3 +37,5 @@ public:
     /* 14c */ s32 mUnk_14c;
     /* 150 */ s32 mUnk_150;
 };
+
+void func_02035dcc(struct Unk020357b0 *a0, struct Unk02035dcc_2 *a1, s32 a2);

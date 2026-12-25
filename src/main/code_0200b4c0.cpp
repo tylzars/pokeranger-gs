@@ -14,6 +14,8 @@
 #include "main/code_02010000.h"
 #include "code_020761cc.h"
 #include "code_020792f0.h"
+#include "code_02070dfc.h"
+#include "code_02076170.h"
 
 s32 func_0200b4c0(struct Unk0200b300 *a0, s32 a1, struct Unk0200b91c *a2, s32 a3, s32 a4, struct Unk0200b300B *a5,
                   s32 a6) {
@@ -76,7 +78,7 @@ s32 func_0200b4c0(struct Unk0200b300 *a0, s32 a1, struct Unk0200b91c *a2, s32 a3
         }
         if (v5 != 0) {
             v13 = &((struct Unk0200ad34B *) a2)[a3];
-            v4 = func_0200af00(a0->mUnk_00, a1, v10, v13, a4 - a3, &v3, &v2, a6, v6, a0->mUnk_7c, a0->mUnk_80,
+            v4 = func_0200af00((struct Unk0200ad34 *) a0->mUnk_00, a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct Unk0200b300B *) &v3, (struct Unk0200b4c0Y *) &v2, a6, v6, a0->mUnk_7c, a0->mUnk_80,
                                a0->mUnk_84);
             v14 = &((struct Unk0200b4c0B *) a2)[a6];
             v14->mUnk_06 = v1.mUnk_00.mUnk_00[0] >> 4;
@@ -85,7 +87,7 @@ s32 func_0200b4c0(struct Unk0200b300 *a0, s32 a1, struct Unk0200b91c *a2, s32 a3
             v14->mUnk_1e = v1.mUnk_00.mUnk_00[3] >> 4;
         } else {
             v13 = &((struct Unk0200ad34B *) a2)[a3];
-            v4 = func_0200ad34(a0->mUnk_00, a1, v10, v13, a4 - a3, &v3, a0->mUnk_7c, a0->mUnk_80, a0->mUnk_84);
+            v4 = func_0200ad34((struct Unk0200ad34 *) a0->mUnk_00, a1, v10, (struct Unk0200ad34_2 *) v13, a4 - a3, (struct Unk0200b300B *) &v3, a0->mUnk_7c, a0->mUnk_80, a0->mUnk_84);
         }
         a0->mUnk_6b = v5 != 0;
         a0->mUnk_6a = v4;
@@ -174,7 +176,7 @@ void func_0200b908(struct Unk0200b300 *a0) {
 s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3) {
     s32 v1;
 
-    v1 = func_0200b300((struct Unk0200b300 *) a0, a1, (struct Unk0200ad34B *) a2, a2->mUnk_400, 0x80 - a2->mUnk_410,
+    v1 = func_0200b300((struct Unk0200b300 *) a0, a1, (struct Unk0200b300X *) a2, a2->mUnk_400, 0x80 - a2->mUnk_410,
                        (struct Unk0200b300B *) a3);
     func_0200ba70(a2, v1);
     return v1;
@@ -215,8 +217,6 @@ void func_0200ba08(struct Unk0200b91c *a0) {
     func_0200ba24(a0, 1);
 }
 
-s32 func_0200af00(...);
-s32 func_0200ad34(...);
 
 void func_0200ba24(struct Unk0200b91c *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
@@ -383,16 +383,16 @@ void func_0200bcd8(struct Unk0200bcd8 *a0, s32 a1, s32 a2, s32 a3) {
         a0->mUnk_1c = 1;
     }
     if (a3 != 0) {
-        ((s32(*)(...)) DC_StoreRange)(a0->mUnk_10, a0->mUnk_14);
+        DC_StoreRange((const void *) a0->mUnk_10, a0->mUnk_14);
         if (a2 != 0) {
-            ((s32(*)(...)) NNS_GfdRegisterNewVramTransferTask)(0, (u16) a3 << 3, a0->mUnk_10, a0->mUnk_14);
+            NNS_GfdRegisterNewVramTransferTask(0, (u16) a3 << 3, (void *) a0->mUnk_10, a0->mUnk_14);
         } else {
-            ((s32(*)(...)) func_02076170)();
-            ((s32(*)(...)) func_020761cc)(a0->mUnk_10, (u16) a3 << 3, a0->mUnk_14);
-            ((s32(*)(...)) func_0207630c)();
+            func_02076170();
+            func_020761cc((const void *) a0->mUnk_10, (u16) a3 << 3, a0->mUnk_14);
+            func_0207630c();
         }
     } else {
-        ((s32(*)(...)) func_020793c0)();
+        func_020793c0();
     }
     a0->mUnk_0c = a3;
 }
@@ -425,13 +425,13 @@ void func_0200bd9c(struct Unk0200bd9c *a0, s32 a1, s32 a2, s32 a3) {
         a0->mUnk_1c = 0;
     }
     if (v1 != 0) {
-        ((s32(*)(...)) DC_StoreRange)(a0->mUnk_10, a0->mUnk_14);
+        DC_StoreRange((const void *) a0->mUnk_10, a0->mUnk_14);
         if (a2 != 0) {
-            ((s32(*)(...)) NNS_GfdRegisterNewVramTransferTask)(0, (u16) v1 << 3, a0->mUnk_10, a0->mUnk_14);
+            NNS_GfdRegisterNewVramTransferTask(0, (u16) v1 << 3, (void *) a0->mUnk_10, a0->mUnk_14);
         } else {
-            ((s32(*)(...)) func_02076170)();
-            ((s32(*)(...)) func_020761cc)(a0->mUnk_10, (u16) v1 << 3, a0->mUnk_14);
-            ((s32(*)(...)) func_0207630c)();
+            func_02076170();
+            func_020761cc((const void *) a0->mUnk_10, (u16) v1 << 3, a0->mUnk_14);
+            func_0207630c();
         }
     }
     a0->mUnk_0c = v1;

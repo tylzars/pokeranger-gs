@@ -4,6 +4,7 @@
 #include "main/code_02016000.h"
 #include "ov002/code_02106254.h"
 
+struct Unkov002_02107ebcZ;
 class UnkStruct_02106cc4;
 struct Unkov002_02106884B;
 
@@ -29,4 +30,8 @@ public:
     /* 23a0 */ s32 mUnk_23a0;
 };
 
+void func_ov002_02107bb0(s32 a0, s32 a1, s32 a2, s32 a3);
+void func_ov002_02107cd8(s32 a0);
+void func_ov002_02107ebc(struct Unkov002_02107ebcZ *a0);
+void func_ov002_02107f5c(s32 a0);
 s32 func_ov002_02108184(UnkStruct_02106cc4 *a0);

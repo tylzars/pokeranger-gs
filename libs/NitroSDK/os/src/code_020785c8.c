@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_020781a8.h"
 #include "code_02078534.h"
+#include "code_020785c8.h"
 
 // non-matching: regs: 1 word differs (first +0x34)
 s32 func_020785c8(s32 a0, s32 a1, s32 a2) {

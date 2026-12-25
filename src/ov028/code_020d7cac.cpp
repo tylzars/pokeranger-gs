@@ -8,6 +8,9 @@
 #include "code_0207331c.h"
 #include "main/code_020218b4.h"
 #include "main/code_0200148c.h"
+#include "ov028/code_020d2854.h"
+#include "main/code_02022580.h"
+#include "ov028/code_020d5ac4_ov028.h"
 
 static inline void func_ov028_020d7cac_inline(s32 a0, s32 a1, s32 a2) {
     *(volatile s32 *) 0x400048c = (u16) a0 | (u16) a1 << 0x10;
@@ -254,23 +257,22 @@ struct Unk020b61b0_20 {
     /* 40 */ s32 mUnk_40;
 };
 
-s32 func_ov028_020d2924(...);
 
 void func_ov028_020d83d0(struct Unkov028_020d83d0 *a0, struct Unkov028_020d2924_2 *a1) {
     s32 v1;
 
-    ((s32(*)(...)) func_ov028_020d8798)(a0, 1, 0x2566, 0);
-    ((s32(*)(...)) func_ov028_020d8798)(a0, 1, 0x2563, 1);
+    func_ov028_020d8798((UnkStruct_ov028_020d83c0 *) a0, 1, 0x2566, 0);
+    func_ov028_020d8798((UnkStruct_ov028_020d83c0 *) a0, 1, 0x2563, 1);
     *(vu16 *) 0x5000000 = 0x7fff;
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x200;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
-    func_ov028_020d2924(a1, 1, 0, 1);
-    v1 = ((s32(*)(...)) func_0207331c)(0x400006c) > 0 ? 2 : 1;
-    ((s32(*)(...)) func_020224f0)(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, v1);
-    ((s32(*)(...)) func_020224f0)(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, v1);
+    func_ov028_020d2924((struct Unkov028_020d2924_4 *) a1, 1, 0, 1);
+    v1 = func_0207331c((u16 *) 0x400006c) > 0 ? 2 : 1;
+    func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, v1);
+    func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, v1);
     a0->mUnk_04 = 1;
 }
 
@@ -314,8 +316,6 @@ struct Unk020aa19c_6 {
 };
 
 extern struct Unk020aa19c_6 data_020aa19c;
-s32 func_02022664(...);
-s32 func_ov028_020d5ac4(...);
 
 void func_ov028_020d84cc(struct Unkov028_020d84cc *a0, struct Unkov028_020d84ccB_2 *a1) {
     s32 v2;
@@ -349,7 +349,7 @@ void func_ov028_020d84cc(struct Unkov028_020d84cc *a0, struct Unkov028_020d84ccB
         case 0:
             break;
         case 1:
-            if (func_02022664(((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
+            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
                 return;
             }
             a0->mUnk_08 = 0;
@@ -366,18 +366,18 @@ void func_ov028_020d84cc(struct Unkov028_020d84cc *a0, struct Unkov028_020d84ccB
             a0->mUnk_04 = 3;
             break;
         case 3:
-            if (func_02022664(((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
+            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
                 return;
             }
-            ((s32(*)(...)) func_020224f0)(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, 0);
-            ((s32(*)(...)) func_020224f0)(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, 0);
-            ((s32(*)(...)) func_ov028_020d8798)(a0, 1, 0x2569, 1);
+            func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, 0);
+            func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, 0);
+            func_ov028_020d8798((UnkStruct_ov028_020d83c0 *) a0, 1, 0x2569, 1);
             *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
             a0->mUnk_08 = 0;
             a0->mUnk_04 = 4;
             break;
         case 4:
-            if (func_02022664(((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
+            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
                 return;
             }
             a0->mUnk_08 = 0;
@@ -391,7 +391,7 @@ void func_ov028_020d84cc(struct Unkov028_020d84cc *a0, struct Unkov028_020d84ccB
             }
             break;
         case 6:
-            v6 = ((s32(*)(...)) func_0207331c)(0x400006c);
+            v6 = func_0207331c((u16 *) 0x400006c);
             if (v6 < 0) {
                 v6 = -v6;
             }
@@ -405,7 +405,7 @@ void func_ov028_020d84cc(struct Unkov028_020d84cc *a0, struct Unkov028_020d84ccB
             if (v8 != 0) {
                 return;
             }
-            if (func_02022664(((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
+            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_20 *) &data_020b61b0), 0) != 0) {
                 return;
             }
             v9 = a1->mUnk_664;

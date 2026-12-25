@@ -8,6 +8,7 @@
 #include "ov023/code_020d70bc.h"
 #include "ov023/code_020d7d58.h"
 
+struct Unkov023_020d9470_5;
 struct Unkov023_020d2654;
 struct Unk020291bcB;
 class UnkStruct_020eb9ec;
@@ -353,7 +354,7 @@ s8 *func_ov023_020d0e74(s32 a0);
 void func_ov023_020d0e80(s32 a0);
 void func_ov023_020d0e9c(struct Unkov023_020d0e9cZ *a0);
 void func_ov023_020d0eec(struct Unkov023_020d0eecZ *a0);
-s32 func_ov023_020d0f40(struct Unkov023_020d2654 *a0, s32 a1);
+s32 func_ov023_020d0f40(struct Unkov023_020d9470_5 *a0, s32 a1);
 void func_ov023_020d0fbc(struct Unkov023_020d0fbc *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d0ff8(struct Unkov023_020d0ff8 *a0);
 void func_ov023_020d1108(struct Unkov023_020d1108 *a0, s32 a1, s32 a2, s32 a3, s32 a4);

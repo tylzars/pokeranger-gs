@@ -14,6 +14,8 @@
 #include "ov003/code_020d3f24.h"
 #include "ov003/code_020d55cc.h"
 #include "ov003/code_020d25ac.h"
+#include "ov003/code_020d68d4.h"
+#include "main/code_0205ea50.h"
 
 static inline struct Unkov003_020d6144Y *func_ov003_020d6144_inline() {
     s32 i;
@@ -33,22 +35,22 @@ s32 UnkStruct_ov003_020d5eb8::func_v5() {
 
     switch (a->mUnk_24a8) {
         case 0:
-            if (func_0200937c(a->mUnk_24a0) != 0 && func_0200937c(a->mUnk_24a4) != 0) {
+            if (func_0200937c((struct Unk02009370 *) a->mUnk_24a0) != 0 && func_0200937c((struct Unk02009370 *) a->mUnk_24a4) != 0) {
                 mUnk_2530 = data_ov003_0211e224.mUnk_00;
                 mUnk_2534 = data_ov003_0211e22c;
                 mUnk_2538 = func_ov003_020d6144_inline();
-                func_ov003_020d6958(this);
-                func_0200a894((s32) &a->mUnk_2390);
+                func_ov003_020d6958((UnkStruct_ov003_020d5eb8 *) this);
+                func_0200a894((struct Unk0200a910 *) &a->mUnk_2390);
                 a->mUnk_2390 = 7;
                 ((struct Unk0200a910 *) &a->mUnk_2390)->func_0200a8b8(a->mUnk_2394, 0x1ab4, 0);
                 ((struct Unk0200a910 *) &a->mUnk_2390)->func_0200a8b8(a->mUnk_23b0, 0x1ab3, 0);
                 ((struct Unk0200a910 *) &a->mUnk_2390)->func_0200a8b8(a->mUnk_23cc, 0x1ab5, 0);
-                func_0200a894((s32) &a->mUnk_23e8);
+                func_0200a894((struct Unk0200a910 *) &a->mUnk_23e8);
                 a->mUnk_23e8 = 5;
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_23ec, 0x1000238, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_2408, 0x100023a, 0);
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_2424, 0x1000239, 0);
-                func_0201620c((struct Unk0201620cY *) &a->mUnk_08, 1,
+                func_0201620c((struct Unk020161dc_5 *) &a->mUnk_08, 1,
                               func_ov003_020d4088((struct Unkov003_020d4088Y *) data_ov003_0211e224.mUnk_00));
                 func_02018354((struct Unk02018354Y_2 *) &a->mUnk_08, 1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
                 a->mUnk_24a8 = 1;

@@ -8,6 +8,8 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020e9044.h"
 
+struct Unkov002_0210bdc4B;
+struct Unkov002_02111d28;
 struct Unk01ff8050B;
 struct Unk020114d4;
 struct Unk0203f870;
@@ -216,4 +218,5 @@ struct Unkov002_02112280 {
 
 void func_ov002_021119a8(void);
 void func_ov002_021120e0(struct Unkov002_02112024 *a0);
+s32 func_ov002_021120fc(struct Unkov002_02111d28 *a0, struct Unkov002_0210bdc4B *a1);
 s32 func_ov002_021124b0(struct Unkov002_02112280 *a0);

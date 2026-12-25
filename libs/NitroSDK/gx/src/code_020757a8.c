@@ -3,8 +3,9 @@
 #include "code_020744a4.h"
 #include "code_020793dc.h"
 #include "mi_memory.h"
+#include "code_020757a8.h"
 
-void func_020757a8(s32 a0, s32 a1, u32 a2) {
+void func_020757a8(void *a0, s32 a1, u32 a2) {
     s32 v1;
     s32 v2;
 
@@ -17,7 +18,7 @@ void func_020757a8(s32 a0, s32 a1, u32 a2) {
     MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void func_02075808(s32 a0, s32 a1, u32 a2) {
+void func_02075808(const void *a0, s32 a1, u32 a2) {
     s32 v1;
     s32 v2;
 
@@ -30,7 +31,7 @@ void func_02075808(s32 a0, s32 a1, u32 a2) {
     MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void func_02075868(s32 a0, s32 a1, u32 a2) {
+void func_02075868(const void *a0, s32 a1, u32 a2) {
     s32 v1;
     s32 v2;
 
@@ -43,7 +44,7 @@ void func_02075868(s32 a0, s32 a1, u32 a2) {
     MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void func_020758c8(s32 a0, s32 a1, u32 a2) {
+void func_020758c8(const void *a0, s32 a1, u32 a2) {
     s32 v1;
     s32 v2;
 
@@ -56,7 +57,7 @@ void func_020758c8(s32 a0, s32 a1, u32 a2) {
     MIi_CpuCopy16(a0, v1 + a1, a2);
 }
 
-void func_02075928(s32 a0, s32 a1, u32 a2) {
+void func_02075928(const void *a0, s32 a1, u32 a2) {
     s32 v1;
     s32 v2;
 

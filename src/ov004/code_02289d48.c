@@ -1,9 +1,9 @@
 #include "ov004/code_02289d48.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 u32 StartBlendBrightnessFade(s32 kind, s32 screen, u32 plane, u16 frameCount);
-void func_ov004_02281b5c(void (*callback)(void));
 void UpdateJb3ListRelease(void);
 
 void UpdateJb3ListFadeOut(void) {

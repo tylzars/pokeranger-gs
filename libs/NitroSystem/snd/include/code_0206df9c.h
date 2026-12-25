@@ -60,6 +60,5 @@ void func_0206e3d4(FSFileID *a0);
 }
 #endif
 
-void *func_0206e12c(s32 a0);
 u32 func_0206e2bc(u32 a0);
 s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3);

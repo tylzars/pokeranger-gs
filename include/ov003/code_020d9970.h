@@ -6,6 +6,7 @@
 #include "main/code_02053fac.h"
 #include "ov003/code_020d55cc.h"
 
+struct Unkov003_020da43c;
 struct Unk01ff8050B;
 struct Unk020b7ab8;
 class UnkStruct_020dc1b4;
@@ -160,3 +161,4 @@ extern struct Unkov003_0211e538 data_ov003_0211e538;
 
 void func_ov003_020da39c(struct Unkov003_020da39c *a0);
 void func_ov003_020da414(u8 *a0);
+void func_ov003_020da43c(struct Unkov003_020da43c *a0);

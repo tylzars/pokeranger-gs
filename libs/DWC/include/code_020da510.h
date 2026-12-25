@@ -29,7 +29,6 @@ s32 func_ov027_020da6a4(void);
 s32 func_ov027_020da7b4(void);
 void func_ov027_020da840(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3, s32 a4);
 void func_ov027_020da9fc(struct Unkov027_020da9fc *a0);
-s32 func_ov027_020daa4c(struct Unkov027_020da9fc *a0);
 
 #ifdef __cplusplus
 }

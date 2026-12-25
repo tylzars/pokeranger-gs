@@ -6,6 +6,7 @@
 #include "ov003/code_020d25ac.h"
 #include "main/code_02012314.h"
 
+struct Unkov003_020e7e10Y;
 struct Unk020291bcB;
 class UnkStruct_0211b5fc;
 class UnkStruct_ov003_020dcc84;
@@ -17,12 +18,6 @@ struct Unkov003_020e7fa8;
 struct Unkov003_020e8028Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 mUnk_04;
-};
-
-struct Unkov003_020e82b0A {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 pad_05[0x3];
 };
 
 struct Unkov003_021196c4 {
@@ -85,7 +80,7 @@ struct Unkov003_020e7fa8 {
 
 s32 func_ov003_020e7b3c(UnkStruct_ov003_020dcc84 *a0, Unk020031ac *a1, Unk020031ac *a2);
 void func_ov003_020e7bac(UnkStruct_0211b5fc *a0, Unk020031ac *a1, s32 a2);
-void func_ov003_020e7e10(UnkStruct_0211b5fc *a0);
+void func_ov003_020e7e10(struct Unkov003_020e7e10Y *a0);
 void func_ov003_020e8028(UnkStruct_0211b5fc *a0);
 void func_ov003_020e8154(UnkStruct_0211b5fc *a0);
 void func_ov003_020e82b0(UnkStruct_0211b5fc *a0);

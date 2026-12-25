@@ -5,6 +5,8 @@
 #include "code_0206933c.h"
 #include "linked_vram_block_pool.h"
 #include "code_02069548.h"
+#include "code_02069494.h"
+#include "code_0206969c.h"
 
 struct Unk020c221c_4 {
     /* 00 */ struct Unk020694ecB *mUnk_00;
@@ -19,10 +21,10 @@ struct Unk020c221c_4 {
 // non-matching: size: 8 bytes smaller (0x54 vs 0x5c); 13 words differ (first +0x20)
 void func_02069ccc(void) {
     (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_04 =
-        ((s32(*)()) func_020694a0)((*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_0c,
+        func_020694a0((*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_0c,
                                    (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_10 >> 4);
-    ((s32(*)()) func_02069494)(((struct Unk020c221c_4 *) &gPlttVramManager));
-    ((s32(*)()) NNSi_GfdAddNewFreeBlock)(((struct Unk020c221c_4 *) &gPlttVramManager), ((u8 *) &data_020c2220), 0,
+    func_02069494((struct Unk020c221c_6 *) ((struct Unk020c221c_4 *) &gPlttVramManager));
+    NNSi_GfdAddNewFreeBlock((NNSiGfdLnkVramBlock **) ((struct Unk020c221c_4 *) &gPlttVramManager), (NNSiGfdLnkVramBlock **) ((u8 *) &data_020c2220), 0,
                                          (*(struct Unk020c221c_4 *) &gPlttVramManager).mUnk_08);
-    ((s32(*)()) func_0206969c)(((struct Unk020c221c_4 *) &gPlttVramManager), ((u8 *) &data_020c2220));
+    func_0206969c((struct Unk020c221c_3 *) ((struct Unk020c221c_4 *) &gPlttVramManager), (struct Unk020694ecB_3 **) ((u8 *) &data_020c2220));
 }

@@ -6,6 +6,10 @@
 #include "main/code_0205ea50.h"
 #include "main/code_0205f000.h"
 #include "types.h"
+#include "main/code_02016094.h"
+#include "main/code_02016d6c.h"
+#include "main/code_02022580.h"
+#include "main/code_0205b768.h"
 
 void UnkStruct_ov012_020d00c0::func_v10() {
     mUnk_10 = 0;

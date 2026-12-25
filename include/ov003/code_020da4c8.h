@@ -3,6 +3,11 @@
 #include "types.h"
 #include "main/code_0200910c.h"
 
+struct Unkov003_020daef8X;
+struct Unkov003_020daae4;
+struct Unkov003_020daa50;
+struct Unkov003_020da4c8;
+struct Unkov003_020da83c;
 struct Unk02052d68A;
 class UnkStruct_ov003_020dab64;
 struct Unkov003_020da348;
@@ -78,11 +83,14 @@ struct Unkov003_020daff8Z {
 extern struct Unkov003_0211e4dc data_ov003_0211e4dc;
 
 void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1);
-void func_ov003_020da83c(struct Unkov003_020da888 *a0);
+s32 func_ov003_020da83c(struct Unkov003_020da83c *a0);
 void func_ov003_020da888(struct Unkov003_020da888 *a0, s32 a1);
-s32 func_ov003_020da8bc(struct Unkov003_020da348 *a0);
+s32 func_ov003_020da8bc(struct Unkov003_020da4c8 *a0);
 s32 func_ov003_020daa18(struct Unkov003_020daa18 *a0);
+s32 func_ov003_020daa50(struct Unkov003_020daa50 *a0);
+void func_ov003_020daae4(struct Unkov003_020daae4 *a0);
 void func_ov003_020dab1c(struct Unkov003_020dab1c *a0);
 void func_ov003_020dab38(struct Unkov003_020dab38 *a0);
+void func_ov003_020daef8(struct Unkov003_020daef8X *a0);
 s32 func_ov003_020dafcc(s32 a0);
 void func_ov003_020daff8(struct Unkov003_020daff8W *a0);

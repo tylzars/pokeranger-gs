@@ -2,6 +2,7 @@
 #include "code_022a6ef0.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020776b4.h"
+#include "code_022a8074.h"
 
 struct Unkov004_022a8f38_4 {
     /* 00 */ s32 mUnk_00;

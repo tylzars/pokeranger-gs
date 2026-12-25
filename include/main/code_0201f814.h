@@ -9,7 +9,6 @@ struct Unk02012764Z;
 struct Unk0201e4f0;
 struct Unk02021350Y;
 struct Unk02021350Z;
-struct Unk02021394Z;
 class UnkStruct_0201fa34;
 
 struct Unk02012764Z {
@@ -63,6 +62,7 @@ public:
 
 s32 func_0201f814(struct Unk0201e4f0 *a0);
 void func_0201f838(struct Unk0201e4f0 *a0);
+void func_0201fa20(s32 *a0);
 UnkStruct_0201fa34 *func_0201fa34(UnkStruct_0201fa34 *a0);
 s32 func_0201faa4(s32 a0);
 void func_0201fd58(UnkStruct_0201fa34 *a0);

@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_0201c000.h"
 
+struct Unk02050bd8;
+struct Unk02056fa4;
 struct Unk01ff8050B;
 struct Unk02021700B;
 struct Unk020228ec;
@@ -132,10 +134,10 @@ struct Unk02057784 {
     /* 8 */ s32 mUnk_08;
 };
 
-
 s32 func_02056c28(struct Unk02056c28 *a0, s32 a1);
 s32 func_02056c70(struct Unk02056c28 *a0);
 void func_02056f20(struct Unk02056f20 *a0, struct Unk02056f20B *a1);
+void func_02056fa4(struct Unk02050bd8 *a0, struct Unk02056fa4 *a1);
 s32 func_020570ec(struct Unk020570ecV *a0);
 s32 func_02057630(struct Unk02057630 *a0);
 void func_02057684(s32 *a0);

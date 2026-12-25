@@ -2,6 +2,9 @@
 #include "ov003/code_02114138.h"
 #include "ov003/code_02114dc4.h"
 #include "unk_virtuals.h"
+#include "ov003/code_02113810.h"
+#include "ov003/code_021018e4.h"
+#include "ov003/code_0210b67c.h"
 
 struct Unkov003_02114090_2 {
     /* 000 */ u8 pad_00[0x1d4];
@@ -63,8 +66,6 @@ struct Unkov003_021010acI {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-s32 _Z19func_ov003_02114090P17Unkov003_02114090(...);
-s32 _Z19func_ov003_02101ef8P17Unkov003_02101ef8(...);
 
 void func_ov003_021010ac(struct Unkov003_021010ac *a0) {
     struct Unkov003_021010acF **v1;
@@ -88,13 +89,13 @@ void func_ov003_021010ac(struct Unkov003_021010ac *a0) {
         func_ov003_02115114((UnkStruct_ov003_02114138 *) &a0->mUnk_128c);
     }
     if ((a0->mUnk_222c & 0x2000) != 0) {
-        _Z19func_ov003_02114090P17Unkov003_02114090(&a0->mUnk_e60);
+        func_ov003_02114090((struct Unkov003_02114090 *) &a0->mUnk_e60);
     }
     v4 = a0->mUnk_23b0;
     if (v4) {
         (*v4)->mUnk_20(v4);
     }
-    _Z19func_ov003_02101ef8P17Unkov003_02101ef8(&a0->mUnk_cfc);
+    func_ov003_02101ef8((struct Unkov003_02101ef8 *) &a0->mUnk_cfc);
 }
 
 struct Unkov003_02101174 {
@@ -134,16 +135,14 @@ struct Unkov003_02101190C {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-s32 _Z19func_ov003_021140a8i(...);
-s32 _Z19func_ov003_0210bcb4P19Unkov003_0210bcb4_2(...);
 
 void func_ov003_02101190(struct Unkov003_02101190 *a0) {
     struct Unkov003_02101190C **v1;
 
     if ((a0->mUnk_222c & 0x2000) != 0) {
-        _Z19func_ov003_021140a8i(a0->mUnk_e60);
+        func_ov003_021140a8((s32) a0->mUnk_e60);
     }
-    _Z19func_ov003_0210bcb4P19Unkov003_0210bcb4_2(&a0->mUnk_d24);
+    func_ov003_0210bcb4((struct Unkov003_0210bcb4_2 *) &a0->mUnk_d24);
     v1 = &a0->mUnk_df4;
     ((UnkVirtuals *) v1)->func_v8();
 }

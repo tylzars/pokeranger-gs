@@ -6,7 +6,7 @@
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020d0c58.h"
 
-extern "C" s32 _ZN18UnkStruct_0206597013func_02065a80Ei(void *a0, s32 a1);
+extern "C" s32 func_02065a80(void *a0, s32 a1);
 
 void UnkStruct_0211d980::func_ov003_020f0650(s32 a1) {
     s32 v1;
@@ -21,7 +21,7 @@ void UnkStruct_0211d980::func_ov003_020f0650(s32 a1) {
         v2 = v1 - 1;
         *(u8 *) ((u8 *) this + 0x21c) = v2;
         if ((v2 & 0xff) == 0) {
-            func_ov003_020d14ec((s32) data_ov003_0211e234, *(s32 *) ((u8 *) this + 8) & 0xff);
+            func_ov003_020d14ec((struct Unkov003_0211df3c_4 *) data_ov003_0211e234, *(s32 *) ((u8 *) this + 8) & 0xff);
         }
     }
     v3 = *(u8 *) ((u8 *) this + 0x21d);
@@ -34,12 +34,12 @@ void UnkStruct_020edb9c::func_v29() {
     if ((*(s32 *) ((u8 *) this + 0x294)) == 0) {
         return;
     }
-    _ZN18UnkStruct_0206597013func_02065a80Ei(((u8 *) ((u8 *) this + 0x2bc)), 0xfffff);
+    func_02065a80(((u8 *) ((u8 *) this + 0x2bc)), 0xfffff);
     if (((*(u8 *) ((u8 *) this + 0x212)) & 4) == 0) {
         return;
     }
     if (!func_ov003_020d1634()) {
         return;
     }
-    _ZN18UnkStruct_0206597013func_02065a80Ei(((u8 *) ((u8 *) this + 0x298)), 0xfffff);
+    func_02065a80(((u8 *) ((u8 *) this + 0x298)), 0xfffff);
 }

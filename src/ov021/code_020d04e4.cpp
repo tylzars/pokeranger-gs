@@ -7,6 +7,8 @@
 #include "ov021/code_020d1b78.h"
 #include "code_020744a4.h"
 #include "registers.h"
+#include "main/code_02016094.h"
+#include "main/code_02016d6c.h"
 
 static inline u8 func_ov021_020d04e4_inline() {
     return data_020bd32c.func_0205c3a4_inline2();

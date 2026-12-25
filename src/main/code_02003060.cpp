@@ -37,7 +37,7 @@ s32 func_02003094(struct Unk0201025c **a0, s32 a1) {
     if (!v1) {
         return 0;
     }
-    return *(s32 *) (v1->mUnk_04 + a1 * ((s32(*)(...)) func_02003040)(a0) + ((u8 *) v1 + 4));
+    return *(s32 *) (v1->mUnk_04 + a1 * func_02003040((struct Unk02003040B **) a0) + ((u8 *) v1 + 4));
 }
 
 s32 func_020030c4(void *a0, s32 a1) {
@@ -165,8 +165,7 @@ struct Unk0200327cD_2 {
 };
 
 // non-matching: regs
-s32 func_0200327c(struct Unk0200327c *a0, struct Unk0200327cB_3 *a1, struct Unk0200327cC_2 *a2,
-                  struct Unk0200327cD_2 *a3) {
+s32 func_0200327c(struct Unk0200327c *a0, struct Unk0200327cB_3 *a1, struct Unk0200327cC_2 *a2, struct Unk0200327cD_2 *a3) {
     s32 left = a1->mUnk_00;
     s32 x = a0->mUnk_00;
     s32 dx = 0;
@@ -482,12 +481,6 @@ s32 func_02003108_j(s32 a0, s32 a1) {
     return v1 + (s32) ((((s64) v4 * 0x6dd) + 0x800) >> 12);
 }
 
-struct Unk0200327c_j {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 static inline s32 func_02003908_len(struct Unk02003908Z v) {
     return func_02003108_j(v.mUnk_00, v.mUnk_04);
 }
@@ -588,11 +581,11 @@ s32 func_02003be4(void *a0, struct Unk02003a90_2 *a1) {
     struct Unk02003be4Z sp0;
     s32 result __attribute__((aligned(4)));
 
-    ((s32(*)(...)) func_02003a90)(&sp0, a0, a1);
+    func_02003a90((struct Unk02003a90 *) &sp0, (struct Unk02003a90B *) a0, (struct Vec3 *) a1);
     v2 = a1->mUnk_00 - sp0.mUnk_00;
     v3 = a1->mUnk_04 - sp0.mUnk_04;
     s32 v1 = a1->mUnk_08;
-    if (v1 >= ((s32(*)(...)) func_02003228)(v2) && v1 >= ((s32(*)(...)) func_02003228)(v3)) {
+    if (v1 >= func_02003228(v2) && v1 >= func_02003228(v3)) {
         v4 = a1->mUnk_08;
         result = 1;
         if ((s32) (((s64) v4 * v4 + 0x800) >> 12) <

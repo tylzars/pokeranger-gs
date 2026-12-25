@@ -74,7 +74,7 @@ void func_ov027_020e7060(struct Unkov027_020e7060Z *a0, s32 a1, s32 a2) {
             func_ov027_020e3f70(v5);
             v6 = func_ov027_020e3bec((struct Unkov027_020e3becZ *) v5);
             if ((v6 >= 0x7b && v6 <= 0x7d) || v6 == 0x81) {
-                v7 = ((s32(*)(...)) func_ov027_020e3c40)(v5);
+                v7 = func_ov027_020e3c40((struct Unkov027_020e3a00_4 *) v5);
                 v8 = v3 != 0 ? 0 : 4;
                 v3 = v3 == 0;
                 func_ov027_020e3f00(v5, v7 - 8 + v8, 0xa);

@@ -7,10 +7,10 @@
 #include "multiboot_beacon_and_game_info.h"
 #include "code_020897c0.h"
 #include "code_0208bd44.h"
+#include "code_0208bdc4.h"
 
 extern u8 data_020c9a44;
 s32 func_0208bdc4(void);
-void func_0208bde0(DataRangeLoadJob *a0);
 
 s32 func_02088da0(MBGameRegistry *a0, SegmentBuffer *a1) {
     u8 v1 = 0xff;

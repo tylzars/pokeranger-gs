@@ -25,5 +25,5 @@ void func_ov004_02297fc4(void) {
     for (i = 0; i < 2; i++) {
         gOamBuffers->mFreeEntries[i] = CreateFilledPointerStack(0x40, gOamBuffers->mBuffers[i], sizeof(OamEntry));
     }
-    gOamBuffers->mUploadTask = func_ov004_022988b4(1, UploadOamBuffers, 0, 0xc8);
+    gOamBuffers->mUploadTask = (TaskEntry *) func_ov004_022988b4((u32) 1, (s32) UploadOamBuffers, 0, (u32) 0xc8);
 }

@@ -5,6 +5,7 @@
 #include "ov004/code_0229030c.h"
 #include "types.h"
 #include "code_02079d64.h"
+#include "code_02076ecc.h"
 
 extern struct ApStore *gApStore;
 int OS_SPrintf(char *dst, const char *fmt, ...);

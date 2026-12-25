@@ -19,9 +19,11 @@
 #include "main/code_0205ea50.h"
 #include "main/code_02060010.h"
 #include "ov017/code_020d1b34.h"
+#include "main/code_02022580.h"
+#include "main/code_0205c43c.h"
 
 void UnkStruct_ov017_020d00c0::func_v12() {
-    func_02017d5c((struct Unk02017d5cU *) &mUnk_14);
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_14);
     func_02009094(&data_020aa770);
     func_0205f410(&data_020bd444);
 }
@@ -108,7 +110,7 @@ void UnkStruct_ov017_020d00c0::func_v3() {
 void UnkStruct_ov017_020d00c0::func_v5() {}
 
 void UnkStruct_ov017_020d00c0::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320 *) &mUnk_14);
+    func_02018320((struct Unk02018320_2 *) &mUnk_14);
 }
 
 void func_ov017_020d17c8(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {

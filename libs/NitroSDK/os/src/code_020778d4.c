@@ -1,4 +1,5 @@
 #include "types.h"
+#include "code_020778d4.h"
 
 struct Unk020778d4 {
     /* 00 */ u8 pad_00[0x90];

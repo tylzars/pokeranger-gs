@@ -4,6 +4,7 @@
 #include "main/code_0200910c.h"
 #include "ov027/code_020df994.h"
 
+struct Unkov027_020e3a00;
 struct Unk02026704Y;
 struct Unkov027_020e3ac0;
 struct Unkov027_020e42c0Z;
@@ -42,7 +43,9 @@ extern u8 data_ov027_020eabe0[];
 extern u8 data_ov027_020eabfc[];
 extern s32 data_ov027_020eadd4;
 
+void func_ov027_020e4220(struct Unkov027_020e3a00 *a0, s32 a1, s32 a2);
 void func_ov027_020e42c0(struct Unkov027_020e42c0Z *a0, s32 a1);
+void func_ov027_020e4350(struct Unkov027_020e3a00 *a0, s32 a1);
 void func_ov027_020e4408(struct Unkov027_020dfe50 *a0, struct Unkov027_020e4408B *a1, s32 a2);
 void func_ov027_020e44a8(struct Unkov027_020dfe50 *a0, u32 a1);
 void func_ov027_020e4984(struct Unkov027_020e4984 *a0, s32 a1, s32 a2);

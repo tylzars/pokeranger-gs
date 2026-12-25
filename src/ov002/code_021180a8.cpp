@@ -76,7 +76,7 @@ void UnkStruct_02116418::func_ov002_021180a8() {
 
                     if (((*p)->mUnk_134 > 0 && (*p)->func_v11()->mUnk_00 - mUnk_2574.mUnk_00 >= 0x60000) ||
                         ((*p)->mUnk_134 < 0 && mUnk_2574.mUnk_00 - (*p)->func_v11()->mUnk_00 >= 0x60000)) {
-                        func_02013d90(&(*p)->mUnk_f0, 0x40000, 0x20, 0x40000);
+                        func_02013d90((struct Unk02013d90_24 *) &(*p)->mUnk_f0, 0x40000, 0x20, 0x40000);
                         mUnk_2534[i] = 2;
                     }
                     break;
@@ -140,33 +140,33 @@ UnkStruct_020f63c8 *func_ov002_02118414(u32 a0, s32 a1) {
             switch ((a0 >> 0x1c) & 0xf) {
                 case 1:
                     if (a1 != 0) {
-                        v = (s32) func_02012e2c((UnkStruct_020eb9ec *) &data_ov002_0212981c, a0);
+                        v = (s32) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) &data_ov002_0212981c, (s32 (*)()) a0);
                     }
                     if (v == 0 && p->mUnk_1f38 != 0) {
-                        v = (s32) func_02012e2c((UnkStruct_020eb9ec *) p->mUnk_1f38, a0);
+                        v = (s32) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) p->mUnk_1f38, (s32 (*)()) a0);
                     }
                     break;
                 case 2:
                     if (p->mUnk_1f3c != 0) {
-                        v = (s32) func_02012e2c((UnkStruct_020eb9ec *) p->mUnk_1f3c, a0);
+                        v = (s32) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) p->mUnk_1f3c, (s32 (*)()) a0);
                     }
                     break;
                 case 3:
                     if (p->mUnk_1f44 != 0) {
-                        v = (s32) func_02012e2c((UnkStruct_020eb9ec *) p->mUnk_1f44, a0);
+                        v = (s32) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) p->mUnk_1f44, (s32 (*)()) a0);
                     }
                     break;
                 case 6:
-                    v = (s32) func_02012e2c((UnkStruct_020eb9ec *) &data_ov002_02129858, a0);
+                    v = (s32) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) &data_ov002_02129858, (s32 (*)()) a0);
                     break;
                 case 5:
-                    v = (s32) func_02012e2c((UnkStruct_020eb9ec *) &data_ov002_0212981c, a0);
+                    v = (s32) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) &data_ov002_0212981c, (s32 (*)()) a0);
                     if (v == 0) {
-                        v = (s32) func_02012e2c((UnkStruct_020eb9ec *) &data_ov002_0212981c, a0);
+                        v = (s32) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) &data_ov002_0212981c, (s32 (*)()) a0);
                     }
                     break;
                 default:
-                    v = (s32) func_02012e2c((UnkStruct_020eb9ec *) &data_ov002_02126138, (u16) a0 | 0x40000000);
+                    v = (s32) ((struct Unk02012e2cZ *(*)(...)) func_02012e2c)((UnkStruct_020eb9ec *) &data_ov002_02126138, (u16) a0 | 0x40000000);
                     break;
             }
             break;

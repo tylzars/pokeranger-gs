@@ -26,7 +26,6 @@ struct Unkov004_022ef478 {
 
 extern struct Unkov004_022ef478 *data_ov004_022ef478;
 extern struct Unkov004_022ef47c *data_ov004_022ef47c;
-s32 func_ov004_02273f6c(u8 *a0, s32 a1, u8 *a2, s32 a3);
 s32 func_ov004_02275a0c(void);
 
 s32 func_ov004_02276410(void);
@@ -36,6 +35,7 @@ void func_ov004_022765e4(struct Unkov004_022ef47c *a0);
 void func_ov004_022765fc(s32 a0, s32 a1, s32 a2);
 void func_ov004_022766f4(void);
 void func_ov004_02276738(void);
+s32 func_ov004_022768f0(s32 (*a0)(), s32 a1, s32 a2);
 s32 func_ov004_02276a08(s32 (*a0)(...));
 s32 func_ov004_02276a54(u8 *a0, u8 *a1, u8 *a2);
 s32 func_ov004_02276a88(struct Unkov004_022f29a8 *a0);

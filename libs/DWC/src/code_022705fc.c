@@ -4,8 +4,8 @@
 #include "code_02274288.h"
 #include "string.h"
 #include "thread_sync_and_console_info.h"
+#include "code_02270ad4.h"
 
-s32 func_ov004_02270ad4(struct Unkov004_022705fcB *a0, DWCWiFiInfo *a1);
 extern struct Unkov004_02270170B data_ov004_022ef364;
 s32 func_ov004_02271ad4(struct Unkov004_02270170 *a0, char *a1, const void *a2, s32 a3);
 extern s32 data_ov004_022ef38c;
@@ -14,7 +14,6 @@ extern char data_ov004_022b0308[8];
 extern char data_ov004_022b0300[8];
 extern char data_ov004_022b0310[4];
 extern char data_ov004_022b02f8[8];
-s32 func_ov004_02270d84(struct Unkov004_02270170 *a0, struct Unkov004_022705fcB *a1, s32 a2);
 extern char data_ov004_022b031c[12];
 extern char data_ov004_022b02ec[12];
 extern char data_ov004_022b0298[8];
@@ -102,10 +101,10 @@ s32 func_ov004_022708c4(struct Unkov004_02270170 *a0, char *a1, u16 *a2) {
             return 8;
         }
     }
-    if (func_ov004_02270ad4(&b0, &data_ov004_022ef364.mUnk_0c) == 0) {
+    if (func_ov004_02270ad4((struct Unkov004_02270aac *) &b0, (struct Unkov004_02274288 *) &data_ov004_022ef364.mUnk_0c) == 0) {
         return 5;
     }
-    if (func_ov004_02270d84(a0, &b0, data_ov004_022ef38c) == 0) {
+    if (func_ov004_02270d84((struct Unkov004_022708c4 *) a0, (struct Unkov004_022705fcB *) &b0, data_ov004_022ef38c) == 0) {
         return 8;
     }
     if (data_ov004_022ef364.mUnk_04 == 1) {
@@ -131,5 +130,5 @@ s32 func_ov004_02270aac(struct Unkov004_022705fcB *a0) {
     DWCWiFiInfo b0;
 
     DWCi_BM_GetWiFiInfo(&b0);
-    return func_ov004_02270ad4(a0, &b0);
+    return func_ov004_02270ad4((struct Unkov004_02270aac *) a0, (struct Unkov004_02274288 *) &b0);
 }

@@ -24,7 +24,6 @@ extern struct Unkov004_022f1af4 gSavedBankSettings;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void _Z19func_ov004_022985e8v(void);
 #ifdef __cplusplus
 }
 #endif

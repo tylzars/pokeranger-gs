@@ -18,6 +18,8 @@
 #include "wifi_stack_bridge.h"
 #include "code_022a0814.h"
 #include "code_0229f740.h"
+#include "code_022a0358.h"
+#include "code_022a0ae8.h"
 
 const u64 data_ov004_022b0048[16] = {0x2386f26fc10000, 0x38d7ea4c68000, 0x5af3107a4000, 0x9184e72a000, 0xe8d4a51000, 0x174876e800, 0x2540be400, 0x3b9aca00, 0x5f5e100, 0x989680, 0xf4240, 0x186a0, 0x2710, 0x3e8, 0x64, 0xa};
 SOCLSocketParam data_ov004_022b3028 = {2, 0, 0, 0, 0x5ea, 0, 0, 0x6eb, 0, {0, 0, 0}, {0x800, 0xd, 0x20}};
@@ -192,9 +194,6 @@ struct Unkov004_022b2ff0B {
 
 extern struct Unkov004_022b3010 SOCLSocketParamTCP;
 extern struct Unkov004_022f2ba0 SOCLiCPSConfig;
-s32 func_ov004_022a0d38(...);
-s32 func_ov004_022a07bc(...);
-s32 func_ov004_022a0530(...);
 
 // non-matching: size: 4 bytes larger (0x160 vs 0x15c); 47 words differ (first +0x20)
 s32 func_ov004_0229d970(void) {
@@ -259,10 +258,10 @@ s32 func_ov004_0229d970(void) {
     if (v11 == 0) {
         v11 = 0xb;
     }
-    ((s32(*)(...)) func_ov004_022a0814)(v11);
-    ((s32(*)(...)) WCM_SetRecvDCFCallback)(func_ov004_022a0d38);
-    func_ov004_022a07bc(SOCLi_TrashSocket);
-    return func_ov004_022a0530(v1);
+    func_ov004_022a0814(v11);
+    WCM_SetRecvDCFCallback(func_ov004_022a0d38);
+    func_ov004_022a07bc((s32 (*)()) SOCLi_TrashSocket);
+    return ((s32(*)(...)) func_ov004_022a0530)(v1);
 }
 
 void func_ov004_0229dacc(void) {

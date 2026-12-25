@@ -27,7 +27,7 @@ void func_0201f1a8(struct Unk0201e4f0 *a0) {
         if (!func_0201f1a8_inline(a0->mUnk_100.mUnk_68)) {
             return;
         }
-        func_0201eb90(a0);
+        func_0201eb90((struct Unk0201eb90W *) a0);
         a0->mUnk_af0 = 1;
         return;
     }

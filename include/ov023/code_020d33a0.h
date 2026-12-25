@@ -6,6 +6,11 @@
 #include "code_02079d64.h"
 #include "main/code_02012fcc.h"
 
+struct Unkov023_020d3e08;
+struct Unkov023_020d3e08B;
+struct Unkov023_020d3d70_2;
+struct Unkov023_020d34acY;
+struct Unkov023_020d33a0Z;
 struct Unk01ff8050B;
 struct Unk02012dd0Z;
 struct Unk0204f230;
@@ -120,8 +125,11 @@ struct Unkov023_020d5a7cZ {
     /* 1e4 */ s32 mUnk_1e4;
 };
 
-UnkStruct_0211d980 *func_ov023_020d34ac(struct Unk02012dd0Z *a0, s32 a1, s32 a2);
+void func_ov023_020d33a0(struct Unkov023_020d33a0Z *a0);
+struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2);
 void func_ov023_020d3d70(struct Unkov023_020d3d70Z *a0);
+void func_ov023_020d3de0(struct Unkov023_020d3d70_2 *a0);
+void func_ov023_020d3e08(struct Unkov023_020d3e08 *a0, struct Unkov023_020d3e08B *a1, s32 a2, s32 a3);
 void func_ov023_020d3ed0(struct Unkov023_020d3ed0Y *a0, s32 a1, s32 a2);
 void func_ov023_020d3f14(struct Unkov023_020d3f14Z *a0, s32 a1, s32 a2, s32 a3);
 void func_ov023_020d3f94(struct Unkov023_020d3f94Z *a0, s32 a1, s32 a2, s32 a3);

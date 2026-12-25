@@ -1,7 +1,7 @@
 #include "code_0226e88c.h"
 #include "code_02078944.h"
+#include "code_0226c9c0.h"
 
-void func_ov004_0226c9d4(u8 apType);
 u32 func_ov004_022726f0(void);
 u8 DWCi_ConvConnectAPType(u8 apType);
 u32 func_ov004_022726b0(void);

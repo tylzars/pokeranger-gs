@@ -1,5 +1,11 @@
 #include "types.h"
 #include "unk_virtuals.h"
+#include "main/code_0203f8f4.h"
+#include "main/code_0201071c.h"
+#include "ov002/code_020f99b4.h"
+
+struct Unk020108b8_2_j;
+void func_ov002_020fe19c(struct Unk020108b8_2_j *a0);
 
 struct Unkov003_020f1e6c_81 {
     /* 00 */ u8 mUnk_00;
@@ -665,13 +671,6 @@ struct Unkov002_020fe060Z {
 };
 
 extern struct Unkov002_021260e0_12 *data_ov002_021260e0;
-struct Unk020400b0_7 *_Z13func_0203fdd8P12Unk0203f8f4Zi(...);
-s32 _Z19func_ov002_020fe19cP13Unk020108b8_2(...);
-s32 _Z13func_020401acP18UnkStruct_02040268i(...);
-s32 _Z13func_02040338P18UnkStruct_02040268i(...);
-s32 _Z13func_020403f8P11Unk020400b0iiPsS1_(...);
-s32 _Z13func_02010a04P13Unk020108b8_8ii(...);
-s32 _Z19func_ov002_020fa110P18UnkStruct_020f97d4(...);
 
 void func_ov002_020fe060(struct Unk020108b8_12 *a0, s32 a1, s32 a2) {
     struct Unk020400b0_7 *v1;
@@ -682,20 +681,20 @@ void func_ov002_020fe060(struct Unk020108b8_12 *a0, s32 a1, s32 a2) {
     s16 sp6;
     s16 sp4;
 
-    v1 = _Z13func_0203fdd8P12Unk0203f8f4Zi(&data_ov002_021260e0->mUnk_2fc.mUnk_1c78, 6);
-    _Z19func_ov002_020fe19cP13Unk020108b8_2(a0);
-    v2 = _Z13func_020401acP18UnkStruct_02040268i(v1, a1);
+    v1 = (struct Unk020400b0_7 *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_2fc.mUnk_1c78, 6);
+    func_ov002_020fe19c((struct Unk020108b8_2_j *) a0);
+    v2 = func_020401ac((UnkStruct_02040268 *) v1, a1);
     if (v2 < 0) {
-        _Z13func_02040338P18UnkStruct_02040268i(v1, a1);
-        v2 = _Z13func_020401acP18UnkStruct_02040268i(v1, a1);
+        func_02040338((UnkStruct_02040268 *) v1, a1);
+        v2 = func_020401ac((UnkStruct_02040268 *) v1, a1);
     }
     a0->mUnk_bd2 = a1;
     a0->mUnk_bd3 = v2;
-    _Z13func_020403f8P11Unk020400b0iiPsS1_(v1, a0->mUnk_bd2, v2, &sp6, &sp4);
+    func_020403f8((struct Unk020400b0 *) v1, a0->mUnk_bd2, v2, (s16 *) &sp6, (s16 *) &sp4);
     v3 = sp4 * 0x1000;
     sp8.mUnk_00 = sp6 * 0x1000;
     sp8.mUnk_04 = v3;
-    _Z13func_02010a04P13Unk020108b8_8ii(a0, 1, 0);
+    func_02010a04((UnkStruct_0211d980 *) a0, 1, 0);
     v4 = (a0->mUnk_7dc & 4) != 0;
     if (v4 == 0) {
         ((UnkVirtuals *) a0)->func_v5(2, 0);
@@ -708,5 +707,5 @@ void func_ov002_020fe060(struct Unk020108b8_12 *a0, s32 a1, s32 a2) {
         return;
     }
     a0->mUnk_1020 = 1;
-    _Z19func_ov002_020fa110P18UnkStruct_020f97d4(a0);
+    func_ov002_020fa110((UnkStruct_020f97d4 *) a0);
 }

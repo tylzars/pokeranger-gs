@@ -1,11 +1,11 @@
 #include "ov004/code_0228e874.h"
 #include "ov004/code_02291e28.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void func_ov004_0228e938(void);
 void StartSoundSeq(u32 index);
 int GetMessageBoxResult(void);
-void func_ov004_02281b5c(void (*callback)(void));
 void CloseMessageBox(void);
 void UpdateConnectMessageClose(void);
 void func_ov004_0228e93c(void);

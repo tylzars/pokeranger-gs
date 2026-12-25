@@ -46,10 +46,10 @@ s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90_3
     struct Unk02003ca0Z sp0;
 
     v1 = a3->mUnk_08 + a2;
-    ((s32(*)(...)) func_02003a90)(&sp0, a1, a3);
+    func_02003a90((struct Unk02003a90 *) &sp0, (struct Unk02003a90B *) a1, (struct Vec3 *) a3);
     v2 = sp0.mUnk_00 - a3->mUnk_00;
     v3 = sp0.mUnk_04 - a3->mUnk_04;
-    if (v1 >= ((s32(*)(...)) func_02003228)(v2) && v1 >= ((s32(*)(...)) func_02003228)(v3)) {
+    if (v1 >= func_02003228(v2) && v1 >= func_02003228(v3)) {
         if ((s32) (((s64) v1 * v1 + 0x800) >> 12) <
             (s32) (((s64) v2 * v3 + 0x800) >> 12) + (s32) (((s64) v3 * v3 + 0x800) >> 12)) {
             return 0;

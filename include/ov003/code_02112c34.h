@@ -5,6 +5,7 @@
 #include "ov003/code_020d55cc.h"
 #include "main/code_0200ab40.h"
 
+struct Unkov003_02112c34Y;
 struct Unkov003_02113290X;
 struct Unkov003_02113290Y;
 struct Unkov003_02113450;
@@ -53,6 +54,7 @@ struct Unkov003_02113450 {
     /* 5d8 */ struct Unk0200a910 mUnk_5d8;
 };
 
+void func_ov003_02112c34(struct Unkov003_02112c34Y *a0);
 void func_ov003_02113450(struct Unkov003_02113450 *a0, s32 a1);
 void func_ov003_02113520(s32 a0, s32 a1, s32 a2);
 void func_ov003_02113688(s32 a0);

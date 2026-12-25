@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov002/code_020ed988.h"
 
+struct Unkov002_020f489c;
 struct Unkov002_020f5808Z;
 struct Unkov002_020f5cdcZ;
 struct Unkov002_020f61b8Z;
@@ -76,7 +77,7 @@ struct Unkov002_020f61b8Z {
     /* 858 */ s32 mUnk_858;
 };
 
-s32 func_ov002_020f5544(void *a0);
+s32 func_ov002_020f5544(struct Unkov002_020f489c *a0);
 s32 func_ov002_020f56a8(void);
 s32 func_ov002_020f5750(void);
 s32 func_ov002_020f5758(void);
@@ -88,7 +89,3 @@ void func_ov002_020f5830(void);
 s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0);
 void func_ov002_020f5d04(void);
 s32 func_ov002_020f61b8(struct Unkov002_020f61b8Z *a0, s32 a1);
-
-struct Unkov002_020eef28_2;
-struct Unkov002_020f57c8Z;
-struct Unkov002_020f5c98Z;

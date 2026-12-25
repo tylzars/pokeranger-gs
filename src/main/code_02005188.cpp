@@ -156,7 +156,7 @@ s32 func_02005188(struct Unk02004304 *a0) {
 extern s32 data_020aa6e4;
 
 s32 func_0200565c(struct Unk02004304 *a0, s32 a1) {
-    ((s32(*)(...)) func_020044f8)(a0, a1);
+    func_020044f8(a0, a1);
     switch (a0->mUnk_58) {
         case 0:
         case 0xb:

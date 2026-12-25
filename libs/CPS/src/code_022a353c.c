@@ -3,6 +3,7 @@
 #include "code_022a1f1c.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020776b4.h"
+#include "code_022a353c.h"
 
 struct Unkov004_022a353cZ {
     /* 00 */ s32 pad_00[1];
@@ -31,14 +32,14 @@ s32 func_ov004_022a353c(struct Unkov004_022a353cZ *a0) {
     for (v2 = 0; v2 < 3; v2++) {
         a0->mUnk_28 = v1;
         a0->mUnk_08 = 2;
-        a0->mUnk_10 = (s32) (((s64(*)()) OS_GetTick)() >> 16);
-        ((s32(*)()) tcp_send_handshake)(a0, 2, 0x18);
-        v3 = ((s32(*)()) OS_DisableInterrupts)();
+        a0->mUnk_10 = (s32) (OS_GetTick() >> 16);
+        tcp_send_handshake((CPSSoc *) a0, 2, 0x18);
+        v3 = OS_DisableInterrupts();
         if (a0->mUnk_08 == 2 && gSendFailed.mUnk_50 != 0) {
             a0->mUnk_04 = 1;
-            ((s32(*)()) OS_SleepThread)(0);
+            OS_SleepThread(0);
         }
-        ((s32(*)()) OS_RestoreInterrupts)(v3);
+        OS_RestoreInterrupts(v3);
         if (a0->mUnk_08 == 4) {
             return 0;
         }

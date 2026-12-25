@@ -1,8 +1,8 @@
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/edit.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
-void func_ov004_02281b5c(void (*callback)(void));
 u8 GetEditKeyboardInput(void);
 void func_ov004_0228755c(void);
 void func_ov004_0227e2c4(void);

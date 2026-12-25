@@ -3,9 +3,9 @@
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
 #include "string.h"
+#include "code_022a6258.h"
+#include "code_022a4f1c.h"
 
-void func_ov004_022a5188(struct HttpsState *a0, s32 a1, s32 a2);
-void func_ov004_022a6258(u8 *a0, u8 *a1, CPSPrivateKey *a2);
 extern u8 data_ov004_022b30b8[4];
 extern char data_ov004_022b30bc[4];
 extern char data_ov004_022b30c0[4];
@@ -99,7 +99,7 @@ void func_ov004_022a6594(HttpsState *a0) {
 }
 
 void func_ov004_022a6760(HttpsState *a0, u8 *a1) {
-    func_ov004_022a6258(a0->mMasterSecret, a1, a0->mPrivateKey);
+    func_ov004_022a6258((u8 *) a0->mMasterSecret, (u8 *) a1, (struct Unkov004_022a6258 *) a0->mPrivateKey);
     func_ov004_022a6534(a0);
     func_ov004_022a5188(a0, 0, 0);
     func_ov004_022a6594(a0);

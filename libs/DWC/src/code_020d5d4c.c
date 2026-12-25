@@ -1,12 +1,12 @@
 #include "code_020d5d4c.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020790cc.h"
+#include "main/code_020674b8.h"
 
 extern struct Unkov027_020d63ec *data_ov027_020eacb4;
 s32 func_ov027_020d5740(s32 a0);
 s32 func_ov027_020d5758(s32 a0);
-s32 func_ov027_020d6068(u16 a0);
-s32 func_02067bb8(void (*a0)(void), s32 a1);
+s32 func_ov027_020d6068(s32 a0);
 int WM_SetMPDataToPortEx(WMCallback callback, void *arg, void *sendData, u16 size, u16 x, u16 port, u16 prio);
 
 s32 func_ov027_020d5d4c(void *a0, u16 a1, s32 a2, void *a3) {

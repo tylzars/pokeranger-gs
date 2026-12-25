@@ -3,12 +3,15 @@
 #include "types.h"
 #include "main/code_0203ed84.h"
 
+struct Unkov002_020d3f64Y_2;
+struct Unkov002_020d3c7c;
+struct Unkov002_020d3c7cB;
+struct UnkStruct_020d3894;
 class UnkStruct_020103f4;
 class UnkStruct_020d3fe4;
 struct Unkov002_020d3bb0;
 struct Unkov002_020d3bb0B;
 struct Unkov002_020d3be8Z;
-struct Unkov002_020d3f64Y;
 struct Unkov002_020ec880Y;
 struct Unkov002_020ec880Z;
 struct Unkov002_021298b0;
@@ -125,10 +128,12 @@ struct Unkov002_021298b0 {
 
 extern struct Unkov002_021298b0 data_ov002_021298b0;
 
-void func_ov002_020d3bb0(struct Unkov002_020d3bb0 *a0, struct Unkov002_020d3bb0B *a1, s32 a2);
+void func_ov002_020d3bb0(struct UnkStruct_020d3894 *a0, const struct Unk020031ac &a1, s32 a2);
 void func_ov002_020d3bc8(struct UnkStruct_020d3894 *a0);
 void func_ov002_020d3be8(struct Unkov002_020d3be8Z *a0, s32 a1, s32 a2, s32 a3);
+void func_ov002_020d3c7c(struct Unkov002_020d3c7c *a0, struct Unkov002_020d3c7cB *a1);
 void func_ov002_020d3cf0(s32 a0);
-void func_ov002_020d3f64(struct Unkov002_020d3f64Y *a0);
+void func_ov002_020d3d10(s32 a0);
+void func_ov002_020d3f64(struct Unkov002_020d3f64Y_2 *a0);
 void func_ov002_020d3f9c(s32 a0);
 void func_ov002_020d3fac(void);

@@ -4,6 +4,12 @@
 #include "main/code_02013b3c.h"
 #include "main/code_02053fac.h"
 
+struct Unkov003_020dbc04W;
+struct Unkov003_020dbab0W;
+struct Unkov003_020db958W;
+struct Unkov003_020db71cW;
+struct Unkov003_020db620;
+struct Unkov003_020db394_3;
 struct Unk01ff8050B;
 struct Unk02013b3c;
 struct Unk02054708;
@@ -38,12 +44,14 @@ struct Unkov003_020db394 {
     /* 1430 */ s32 mUnk_1430;
 };
 
-void func_ov003_020db394(void *a0, s32 a1, s32 a2);
+void func_ov003_020db394(struct Unkov003_020db394_3 *a0, s32 a1, s32 a2);
+void func_ov003_020db440(struct Unkov003_020db394_3 *a0);
 void func_ov003_020db4ec(struct Unkov003_020db394 *a0);
-void func_ov003_020db504(void *a0);
+void func_ov003_020db504(struct Unkov003_020db394_3 *a0);
+void func_ov003_020db620(struct Unkov003_020db620 *a0);
 void func_ov003_020db6ac(struct Unkov003_020db394 *a0);
 void func_ov003_020db6d4(struct Unkov003_020db394 *a0);
-void func_ov003_020db71c(struct Unkov003_020db394 *a0);
-void func_ov003_020db958(struct Unkov003_020db394 *a0);
-void func_ov003_020dbab0(struct Unkov003_020db394 *a0);
-void func_ov003_020dbc04(struct Unkov003_020db394 *a0);
+void func_ov003_020db71c(struct Unkov003_020db71cW *a0);
+void func_ov003_020db958(struct Unkov003_020db958W *a0);
+void func_ov003_020dbab0(struct Unkov003_020dbab0W *a0);
+void func_ov003_020dbc04(struct Unkov003_020dbc04W *a0);

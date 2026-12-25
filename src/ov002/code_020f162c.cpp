@@ -98,7 +98,7 @@ void func_ov002_020f17bc(struct Unkov002_020ee100Y *a0, s32 a1, s32 a2, s32 a3, 
     if (a2 == 0xffff) {
         a2 = 0x78;
     }
-    func_ov002_020ee100(a0, a1, a2, a3, a4, a5, a6);
+    func_ov002_020ee100((struct Unkov002_020ee100 *) a0, a1, a2, a3, a4, a5, a6);
 }
 
 s32 func_ov002_020f17f4(struct Unkov002_020ee290Y *a0, s32 a1, s32 a2) {
@@ -106,7 +106,7 @@ s32 func_ov002_020f17f4(struct Unkov002_020ee290Y *a0, s32 a1, s32 a2) {
     s32 v2;
     __typeof__(data_020b617c) *gp;
 
-    v1 = func_ov002_020ee290(a0, a1, a2);
+    v1 = func_ov002_020ee290((struct Unkov002_020edc20_4 *) a0, a1, a2);
     gp = &data_020b617c;
     if (v1 != 0) {
         v2 = *(s32 *) ((u8 *) a0 + 0x858);
@@ -241,7 +241,7 @@ void func_ov002_020f1a00(struct Unkov002_020f1a00B **a0, s32 a1, s32 a2) {
 }
 
 void func_ov002_020f1a84(s32 a0, s32 a1) {
-    func_ov002_020f1a90(a0, a1);
+    func_ov002_020f1a90((struct Unkov002_020f1a90C **) a0, (struct Unkov002_020f1a90B *) a1);
 }
 
 struct Unkov002_020f1a90B {
@@ -264,61 +264,6 @@ struct Unkov002_020f1a90D {
     /* 2c */ s32 (*mUnk_2c)(...);
     /* 30 */ u8 pad_30[0x4];
     /* 34 */ s32 (*mUnk_34)(...);
-};
-
-struct Unkov002_020f1a90Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f1a90Y {
-    /* 00 */ struct Unkov002_020f1a90Z *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f1a90X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f1a90W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f1a90V {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f1a90U {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f1a90T {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f1a90S {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f1a90_108 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f1a90_109 {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f1a90_110 {
-    /* 00 */ struct Unkov002_020f1a90_109 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
 };
 
 struct Unkov002_020f1a90_111 {
@@ -350,13 +295,13 @@ void func_ov002_020f1a90(struct Unkov002_020f1a90C **a0, struct Unkov002_020f1a9
     s32 found = 0;
     if (v1 != 0) {
         struct Unkov002_020f1a90_111 sp18;
-        ((s32(*)(...)) func_02012f04)(&sp18, v1);
+        func_02012f04((struct Unk02012f04_2 *) &sp18, (struct Unk02012f04B_2 *) v1);
         while (has020f1a(&sp18)) {
-            O020f1a *v5 = ((O020f1a * (*) (...)) func_02012f54)(&sp18);
+            O020f1a *v5 = (O020f1a *) func_02012f54((struct Unk02012f04_2 *) &sp18);
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p = *(P020f1a *) ((UnkVirtuals *) v5)->func_v11();
                 sub020f1a(p, self);
-                if (((s32(*)(...)) func_02003108)(p.x, p.y) <= 0xc000) {
+                if (func_02003108(p.x, p.y) <= 0xc000) {
                     found = 1;
                     break;
                 }
@@ -365,14 +310,14 @@ void func_ov002_020f1a90(struct Unkov002_020f1a90C **a0, struct Unkov002_020f1a9
     } else {
         P020f1a p = *(P020f1a *) ((UnkVirtuals *) ((UnkVirtuals *) a1)->func_v11(-1))->func_v11();
         sub020f1a(p, self);
-        if (((s32(*)(...)) func_02003108)(p.x, p.y) <= 0xc000) {
+        if (func_02003108(p.x, p.y) <= 0xc000) {
             found = 1;
         } else {
             O020f1a *v5 = *(O020f1a **) ((u8 *) ((UnkVirtuals *) a1)->func_v13(-1) + 4);
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p2 = *(P020f1a *) ((UnkVirtuals *) v5)->func_v11();
                 sub020f1a(p2, self);
-                if (((s32(*)(...)) func_02003108)(p2.x, p2.y) <= 0xc000) {
+                if (func_02003108(p2.x, p2.y) <= 0xc000) {
                     found = 1;
                 }
             }
@@ -417,7 +362,7 @@ void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0) {
 s32 func_ov002_020f1de4(struct Unkov002_020ee290Y *a0, s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = func_ov002_020ee290(a0, a1, a2);
+    v1 = func_ov002_020ee290((struct Unkov002_020edc20_4 *) a0, a1, a2);
     if (v1 != 0 && (a1 == 2 || a1 == 4 || a1 == 6)) {
         func_ov002_020f1cb8(a0);
     }
@@ -449,7 +394,7 @@ void func_ov002_020f1e74(s32 a0) {
 }
 
 void func_ov002_020f1ec4(struct Unkov002_020f1ec4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((struct Unkov002_020ee100Y *) a0, a1, a2, a3, a4, a5, a6);
+    func_ov002_020ee100((struct Unkov002_020ee100 *) a0, a1, a2, a3, a4, a5, a6);
     a0->mUnk_13c = 0x16;
 }
 
@@ -474,7 +419,7 @@ void func_ov002_020f1ef8(s32 a0) {
 }
 
 void func_ov002_020f1f48(struct Unkov002_020f1f48Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((struct Unkov002_020ee100Y *) a0, a1, a2, a3, a4, a5, a6);
+    func_ov002_020ee100((struct Unkov002_020ee100 *) a0, a1, a2, a3, a4, a5, a6);
     a0->mUnk_13c = 0x16;
 }
 
@@ -504,66 +449,6 @@ struct Unkov002_020f202cD {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-struct Unkov002_020f202cZ {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f202cY {
-    /* 00 */ struct Unkov002_020f202cZ *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f202cX {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f202cW {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f202cV {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f202cU {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f202cT {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f202cS {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f202c_108 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f202c_109 {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020f202c_110 {
-    /* 00 */ struct Unkov002_020f202c_109 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020f202c_111 {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-};
-
 void func_ov002_020f202c(struct Unkov002_020f202cC **a0, struct Unkov002_020f202cB *a1) {
     UnkVirtuals *self = (UnkVirtuals *) a0;
     if (self->func_v37(a1) != 0) {
@@ -573,13 +458,13 @@ void func_ov002_020f202c(struct Unkov002_020f202cC **a0, struct Unkov002_020f202
     s32 found = 0;
     if (v1 != 0) {
         struct Unkov002_020f1a90_111 sp18;
-        ((s32(*)(...)) func_02012f04)(&sp18, v1);
+        func_02012f04((struct Unk02012f04_2 *) &sp18, (struct Unk02012f04B_2 *) v1);
         while (has020f1a(&sp18)) {
-            O020f1a *v5 = ((O020f1a * (*) (...)) func_02012f54)(&sp18);
+            O020f1a *v5 = (O020f1a *) func_02012f54((struct Unk02012f04_2 *) &sp18);
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p = *(P020f1a *) ((UnkVirtuals *) v5)->func_v11();
                 sub020f1a(p, self);
-                if (((s32(*)(...)) func_02003108)(p.x, p.y) <= 0xc000) {
+                if (func_02003108(p.x, p.y) <= 0xc000) {
                     found = 1;
                     break;
                 }
@@ -588,14 +473,14 @@ void func_ov002_020f202c(struct Unkov002_020f202cC **a0, struct Unkov002_020f202
     } else {
         P020f1a p = *(P020f1a *) ((UnkVirtuals *) ((UnkVirtuals *) a1)->func_v11(-1))->func_v11();
         sub020f1a(p, self);
-        if (((s32(*)(...)) func_02003108)(p.x, p.y) <= 0xc000) {
+        if (func_02003108(p.x, p.y) <= 0xc000) {
             found = 1;
         } else {
             O020f1a *v5 = *(O020f1a **) ((u8 *) ((UnkVirtuals *) a1)->func_v13(-1) + 4);
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p2 = *(P020f1a *) ((UnkVirtuals *) v5)->func_v11();
                 sub020f1a(p2, self);
-                if (((s32(*)(...)) func_02003108)(p2.x, p2.y) <= 0xc000) {
+                if (func_02003108(p2.x, p2.y) <= 0xc000) {
                     found = 1;
                 }
             }

@@ -6,6 +6,9 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022a0abc.h"
 #include "code_022a12dc.h"
+#include "code_022a0ae8.h"
+
+void func_ov004_022a10d0(u8 *a0, u32 a1, u32 a2);
 
 struct Unkov004_022f2d06_9 {
     /* 00 */ u16 mUnk_00;
@@ -291,7 +294,6 @@ void func_ov004_022a16ac(void *a0, s32 a1, struct Unkov004_022a16acX *a2) {
     func_ov004_022a1404(v3, 8, a0, a1, a2->mUnk_1c, 0x11);
 }
 
-void func_ov004_022a0ae8(void *a0, s32 a1, s32 a2, s32 a3);
 
 // non-matching: size, frame: 4 bytes larger (0xac vs 0xa8); 25 words differ (first +0x0)
 static inline u16 func_ov004_022a17e8_inline(u16 a0) {

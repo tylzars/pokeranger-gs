@@ -5,6 +5,10 @@
 #include "main/code_02009e6c.h"
 #include "screen_data_unpack.h"
 
+struct Unk0200b300X;
+struct Unk0200b2c0_2;
+struct Unk0200ad34_2;
+struct Unk0200aca8Z;
 struct Unk01ff8050B;
 struct Unk0200ac1c;
 struct Unk0200ad34;
@@ -189,15 +193,16 @@ void func_0200abec(s32 a0);
 void func_0200abfc(s32 a0);
 void func_0200ac0c(s32 a0);
 s32 func_0200ac1c(struct Unk0200ac1c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-s32 func_0200aca8(struct Unk0200ac1c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-s32 func_0200ad34(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34B *a3, s32 a4, struct Unk0200b300B *a5,
+s32 func_0200aca8(struct Unk0200aca8Z *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+s32 func_0200ad34(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct Unk0200b300B *a5,
                   s32 a6, s32 a7, s32 a8);
-s32 func_0200af00(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34B *a3, s32 a4, struct Unk0200b300B *a5,
+s32 func_0200af00(struct Unk0200ad34 *a0, s32 a1, s32 a2, struct Unk0200ad34_2 *a3, s32 a4, struct Unk0200b300B *a5,
                   struct Unk0200b4c0Y *a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
 s32 func_0200b0dc(void *a0, s32 a1);
+s32 func_0200b110(s32 a0, s32 a1, struct Unk0200ad34_2 *a2, s32 a3);
 struct Unk0200b248Z *func_0200b248(struct Unk0200b248Z *a0);
 void func_0200b294(void *a0);
 void func_0200b298(void **a0);
 void func_0200b29c(struct Unk0200b29cZ *a0);
-void func_0200b2c0(struct Unk0200b2c0 *a0);
-s32 func_0200b300(struct Unk0200b300 *a0, s32 a1, struct Unk0200ad34B *a2, s32 a3, s32 a4, struct Unk0200b300B *a5);
+void func_0200b2c0(struct Unk0200b2c0_2 *a0);
+s32 func_0200b300(struct Unk0200b300 *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5);

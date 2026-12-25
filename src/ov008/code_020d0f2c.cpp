@@ -5,6 +5,9 @@
 #include "main/code_0205c000.h"
 #include "ov008/code_020d1644_ov008.h"
 #include "main/code_0200148c.h"
+#include "main/code_02016094.h"
+#include "main/code_02022580.h"
+#include "main/code_0205c43c.h"
 
 s32 UnkStruct_ov008_020d00c0::func_v2() {
     UnkStruct_020b617c *a = &data_020b617c;

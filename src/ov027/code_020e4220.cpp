@@ -53,10 +53,10 @@ void func_ov027_020e4220(struct Unkov027_020e3a00 *a0, s32 a1, s32 a2) {
 
     v1 = data_ov027_020ea2ec[(a1 << 1) + 1];
     v2 = data_ov027_020ea2ec[a1 << 1];
-    ((s32(*)(...)) func_020175b4)(a0->mUnk_04, 0, a0->mUnk_0c, v2, v1, a2);
-    ((s32(*)(...)) func_020175b4)(a0->mUnk_04, 0, a0->mUnk_14, v2 + 0xc0, v1 + 4, a2);
-    ((s32(*)(...)) func_020175b4)(a0->mUnk_04, 0, a0->mUnk_18, v2 + 0xc0, v1 + 4, a2);
-    ((s32(*)(...)) func_020175b4)(a0->mUnk_04, 0, a0->mUnk_1c, v2 + 0xb8, v1 + 8, a2);
+    func_020175b4((struct Unk02016c84Y *) a0->mUnk_04, 0, a0->mUnk_0c, v2, v1, a2);
+    func_020175b4((struct Unk02016c84Y *) a0->mUnk_04, 0, a0->mUnk_14, v2 + 0xc0, v1 + 4, a2);
+    func_020175b4((struct Unk02016c84Y *) a0->mUnk_04, 0, a0->mUnk_18, v2 + 0xc0, v1 + 4, a2);
+    func_020175b4((struct Unk02016c84Y *) a0->mUnk_04, 0, a0->mUnk_1c, v2 + 0xb8, v1 + 8, a2);
 }
 
 void func_ov027_020e42c0(struct Unkov027_020e42c0Z *a0, s32 a1) {
@@ -336,7 +336,7 @@ void func_ov027_020e44a8(struct Unkov027_020dfe50 *a0, u32 a1) {
         s32 *v2 = a0->mUnk_08.mUnk_00[a0->mUnk_08.mUnk_04];
         a0->mUnk_08.func_ov027_020dec64_inline13(Unkov027_020dfe50C());
         a0->mUnk_08.func_ov027_020dec64_inline12() = v2;
-        func_ov027_020e00fc(&a0->mUnk_08, 0);
+        ((void(*)(...)) func_ov027_020e00fc)(&a0->mUnk_08, 0);
     }
     if (v1 == 0) {
         return;
@@ -350,19 +350,19 @@ void func_ov027_020e44a8(struct Unkov027_020dfe50 *a0, u32 a1) {
         for (; v1 != 0; --v1) {
             s32 *v4 = func_ov027_020e44a8_inline2();
             a0->mUnk_08.func_ov027_020dec64_inline12() = v4;
-            func_ov027_020e00fc(&a0->mUnk_08, 0);
+            ((void(*)(...)) func_ov027_020e00fc)(&a0->mUnk_08, 0);
         }
         return;
     }
     Unkov027_020dfe50 v5;
     Unkov027_020dec64 &v7 = v5.mUnk_08;
-    func_ov027_020dffa0(
+    ((void(*)(...)) func_ov027_020dffa0)(
         &v7, func_ov027_020e02bc_inline(a0->mUnk_08.func_ov027_020dec64_inline5() * 2, v1 + a0->mUnk_08.mUnk_08 + 1));
-    func_ov027_020e00fc(&v7, 0);
+    ((void(*)(...)) func_ov027_020e00fc)(&v7, 0);
     for (; v1 != 0; --v1) {
         s32 *v4 = func_ov027_020e44a8_inline2();
         v7.func_ov027_020dec64_inline12() = v4;
-        func_ov027_020e00fc(&v7, 0);
+        ((void(*)(...)) func_ov027_020e00fc)(&v7, 0);
     }
     if (a0->mUnk_08.mUnk_08 != 0) {
         func_ov027_020e44a8_inline6(&v7, &a0->mUnk_08);

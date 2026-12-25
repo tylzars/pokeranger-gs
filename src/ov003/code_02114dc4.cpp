@@ -271,7 +271,7 @@ Unkov003_02115698::Unkov003_02115698() {
 Unkov003_02115698::~Unkov003_02115698() {}
 
 void func_ov003_021156d8(s32 a0) {
-    func_0200650c((struct Unk0200650cZ *) (a0 + 0x10));
+    func_0200650c((struct Unk020064c4_2 *) (a0 + 0x10));
 }
 
 struct Unkov003_021156e8 {
@@ -280,7 +280,7 @@ struct Unkov003_021156e8 {
 };
 
 void func_ov003_021156e8(struct Unkov003_021156e8 *a0) {
-    func_02008e30((struct Unk02008e30 *) &data_020aa714, 0, 0, 0xc, 0x1000116);
+    func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xc, 0x1000116);
     func_02006544((UnkStruct_020064ac *) &a0->mUnk_10, 3, 5, 1);
     ((UnkStruct_020064ac *) &a0->mUnk_10)->func_v2(1);
 }

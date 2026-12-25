@@ -127,23 +127,23 @@ void func_ov018_020d0e5c(struct Unkov018_020d0e5cY *a0) {
     v1 = 0;
     v2 = a0->mUnk_1c - a0->mUnk_20;
     do {
-        if (((s32(*)(...)) func_ov018_020d1350)(a0, v1) != -1 && ((s32(*)(...)) func_ov018_020d1350)(a0, v1) <= v2) {
+        if (func_ov018_020d1350((UnkStruct_ov018_020d00c0 *) a0, v1) != -1 && func_ov018_020d1350((UnkStruct_ov018_020d00c0 *) a0, v1) <= v2) {
             v3 = v1 + 1;
-            ((s32(*)(...)) func_02016d6c)(&a0->mUnk_30, 0, v3, 1);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v3, 1);
         } else {
             v3 = v1 + 1;
-            ((s32(*)(...)) func_02016d6c)(&a0->mUnk_30, 0, v3, 0);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v3, 0);
         }
         v4 = v1 + 8;
         v5 = &a0->mUnk_30;
         if (a0->mUnk_23dc[v1] > a0->mUnk_23c0[v1]) {
-            ((s32(*)(...)) func_02016d6c)(v5, 0, v4, 1);
+            func_02016d6c((struct Unk02016c84Y *) v5, 0, v4, 1);
         } else {
-            ((s32(*)(...)) func_02016d6c)(v5, 0, v4, 0);
+            func_02016d6c((struct Unk02016c84Y *) v5, 0, v4, 0);
         }
         if (v1 >= 3 && a0->mUnk_24 == 0) {
-            ((s32(*)(...)) func_02016d6c)(&a0->mUnk_30, 0, v3, 0);
-            ((s32(*)(...)) func_02016d6c)(&a0->mUnk_30, 0, v4, 0);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v3, 0);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_30, 0, v4, 0);
         }
         v1++;
     } while (v1 < 7);

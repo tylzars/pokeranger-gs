@@ -1,4 +1,5 @@
 #include "types.h"
+#include "code_0226d8e0.h"
 
 struct Unkov004_0226d8e0 {
     /* 00 */ u8 pad_00[0x10];

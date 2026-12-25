@@ -9,6 +9,8 @@
 #include "main/code_02051c24.h"
 #include "ov002/code_020d2f50_types.h"
 
+struct Unk0200d1d4_26;
+struct Unkov002_020d3568;
 struct Unk01ff8050B;
 struct Unk02001fa4;
 struct Unk020064c4;
@@ -384,6 +386,7 @@ struct Unkov002_020d31d4C {
 struct Unkov002_020d337cY;
 struct Unkov002_020d337cW;
 s32 func_ov002_020d337c(struct Unkov002_020d337cY *a0, struct Unkov002_020d337cW *a1, s32 a2);
+void func_ov002_020d3660(struct Unkov002_020d3568 *a0);
 
 class UnkStruct_020daedc : public UnkStruct_020522c0 {
 public:
@@ -663,3 +666,5 @@ extern UnkStruct_020d3fe4 *data_ov002_021260e0;
 
 void func_ov002_020d3758(void);
 void func_ov002_020d3778(s32 a0, s32 (*a1)(...));
+void func_ov002_020d3800(struct Unk0200d1d4_26 *a0, const struct Unk020031ac &a1, s32 a2);
+void func_ov002_020d3894(struct Unk0200d1d4_26 *a0, s32 a1);

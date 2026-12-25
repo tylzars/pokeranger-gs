@@ -1,7 +1,7 @@
 #include "code_022a8208.h"
+#include "code_022a81d8.h"
 
 extern u32 data_ov004_022b3154[64];
-void func_ov004_022a81f0(void *a0, const void *a1, u32 a2);
 extern u8 data_ov004_022b30d4[64];
 
 void func_ov004_022a8208(CPSMd5Ctx *a0, const u8 *a1) {
@@ -17,7 +17,7 @@ void func_ov004_022a8208(CPSMd5Ctx *a0, const u8 *a1) {
     v2 = a0->mStateB;
     v3 = a0->mStateC;
     v4 = a0->mStateD;
-    func_ov004_022a81f0(b, a1, 0x40);
+    func_ov004_022a81f0((s32) b, (s32) a1, (s32) 0x40);
     v5 = 0;
     for (i = 0; i < 4; i++) {
         v1 += (v4 ^ (v2 & (v3 ^ v4))) + b[data_ov004_022b30d4[v5]] + data_ov004_022b3154[v5];

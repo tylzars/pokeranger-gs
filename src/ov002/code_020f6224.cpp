@@ -8,6 +8,7 @@
 #include "main/code_02011414.h"
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
+#include "main/code_0200da64.h"
 
 void func_ov002_020f6224(struct Unkov002_020f6224Z *a0) {
     a0->mUnk_00 = 0;
@@ -99,7 +100,6 @@ struct Unkov002_020f6224_3 {
     /* 40 */ struct Unk0200e688 *mUnk_40;
 };
 
-s32 func_0200e688(...);
 
 s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
     s32 v1;
@@ -111,7 +111,7 @@ s32 func_ov002_020f62f8(struct Unkov002_020f6224_3 *a0) {
         case 1:
             v2 = a0->mUnk_20 == 5;
             if (v2 != 0) {
-                a0->mUnk_24 = func_0200e688(a0->mUnk_40, &a0->mUnk_0c, a0->mUnk_04, a0->mUnk_08 | 0x10, a0->mUnk_28,
+                a0->mUnk_24 = func_0200e688((struct Unk0200e688_2 *) a0->mUnk_40, (struct Unk0200e688B_6 *) &a0->mUnk_0c, a0->mUnk_04, a0->mUnk_08 | 0x10, a0->mUnk_28,
                                             a0->mUnk_2c, a0->mUnk_30, a0->mUnk_34, a0->mUnk_38, a0->mUnk_3c);
                 func_02002150((struct Unk02002150Z *) &a0->mUnk_0c);
                 a0->mUnk_00 = 2;
@@ -191,7 +191,6 @@ struct Unkov002_020f6bd8W {
     /* 38 */ s32 mUnk_38;
 };
 
-s32 func_02011668(...);
 
 void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0) {
     s32 v1 __attribute__((aligned(4)));
@@ -200,7 +199,7 @@ void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0) {
     s32 v4;
     s32 v5;
 
-    func_02011668(a0);
+    func_02011668((struct Unk02011668 *) a0);
     a0->mUnk_04 = a0->mUnk_04 | 2;
     a0->mUnk_7dc = 0;
     a0->mUnk_7da = 0x7fff;
@@ -214,7 +213,7 @@ void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0) {
     a0->mUnk_7d0 = 0;
     v1 = (*(struct Unkov002_020f6bd8W *) &data_ov002_021260f0).mUnk_38;
     if (v1 != 0) {
-        ((s32(*)(...)) func_02010668)(&a0->mUnk_5e0, v1, 0);
+        func_02010668((void *) &a0->mUnk_5e0, (void *) v1, 0);
         v2 = &a0->mUnk_5e0;
         ((UnkVirtuals *) v2)->func_v6();
         v3 = &a0->mUnk_5e0;

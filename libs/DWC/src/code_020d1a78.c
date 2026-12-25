@@ -11,6 +11,7 @@
 #include "code_02085554.h"
 #include "code_020d2c04.h"
 #include "code_020d64b4.h"
+#include "code_020d1a78.h"
 
 struct Unkov027_020d1a78Z {
     /* 000 */ s32 pad_00[870];
@@ -47,10 +48,10 @@ void func_ov027_020d1a78(u32 a0) {
     s32 v14;
     struct Unkov027_020d1a78Z *v15;
 
-    v1 = ((s32(*)()) func_ov027_020d5f50)();
-    ((s32(*)()) func_ov027_020d1400)();
-    ((s32(*)()) func_ov027_020d1a14)();
-    if (((s32(*)()) func_ov027_020d6778)() == 0 && ((s32(*)()) func_ov027_020d1da4)() == 0) {
+    v1 = func_ov027_020d5f50();
+    func_ov027_020d1400();
+    func_ov027_020d1a14();
+    if (func_ov027_020d6778() == 0 && func_ov027_020d1da4() == 0) {
         v2 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
         v3 = v2->mUnk_da1;
         if ((u32) (v3 << 0x1d) >> 0x1f != 0) {
@@ -66,8 +67,8 @@ void func_ov027_020d1a78(u32 a0) {
     if ((u32) (v6 << 0x1e) >> 0x1f != 0 && v5->mUnk_d9a > a0) {
         v5->mUnk_da1 = (v6 & ~1) | 1;
     }
-    if (((s32(*)()) func_ov027_020d5f68)() == 0x19) {
-        ((s32(*)()) func_ov027_020d2ce4)(0);
+    if (func_ov027_020d5f68() == 0x19) {
+        func_ov027_020d2ce4(0);
     }
     switch (v1) {
         case 8:
@@ -77,7 +78,7 @@ void func_ov027_020d1a78(u32 a0) {
             v7 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
             v8 = v7->mUnk_d9e;
             if (v8 == 1) {
-                ((s32(*)()) func_ov027_020d190c)();
+                func_ov027_020d190c();
                 return;
             }
             if (v8 == 2) {
@@ -86,7 +87,7 @@ void func_ov027_020d1a78(u32 a0) {
             return;
         case 1:
             if ((*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_d9e == 1 &&
-                ((s32(*)()) func_ov027_020d6744)() != 0) {
+                func_ov027_020d6744() != 0) {
                 return;
             }
             if ((*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_d9e != 2) {
@@ -94,7 +95,7 @@ void func_ov027_020d1a78(u32 a0) {
             }
             return;
         case 7:
-            v9 = ((s32(*)()) func_ov027_020d61e4)();
+            v9 = func_ov027_020d61e4();
             v10 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
             v11 = v10->mUnk_d9d;
             if (v11 != 0) {
@@ -106,13 +107,13 @@ void func_ov027_020d1a78(u32 a0) {
             v12 = (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08;
             v13 = v12->mUnk_d98;
             if ((u32) (v12->mUnk_da1 << 0x1c) >> 0x1f != 0) {
-                (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_00 = ((s32(*)()) WM_GetNextTgid)();
+                (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_00 = WM_GetNextTgid();
             }
-            ((s32(*)()) func_ov027_020d1960)();
-            v14 = ((s32(*)()) func_ov027_020d14e8)((u16) ((s32(*)()) func_ov027_020d2cac)());
-            ((s32(*)()) func_ov027_020d64b4)(
+            func_ov027_020d1960();
+            v14 = func_ov027_020d14e8((u16) func_ov027_020d2cac());
+            func_ov027_020d64b4(
                 0, (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_00, v13, v14,
-                ((s32(*)()) func_ov027_020d1dd4)((u16) ((s32(*)()) func_ov027_020d2cac)()),
+                func_ov027_020d1dd4((u16) func_ov027_020d2cac()),
                 (u32) ((*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_da1 << 0x1a) >> 0x1f);
             (*(struct Unkov027_020d1a78Y *) &data_ov027_020eac94).mUnk_08->mUnk_d9c = v13;
             return;

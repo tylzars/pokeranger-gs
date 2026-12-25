@@ -3,6 +3,9 @@
 #include "types.h"
 #include "ov003/code_020d00c0_ov003.h"
 
+struct Unkov003_020ff4b8Y;
+struct Unkov003_020d2284_2;
+struct Unkov003_020fee4c;
 struct Unkov003_0211de04;
 struct Unkov003_0211de30;
 
@@ -59,4 +62,7 @@ public:
 extern const char data_ov003_0211c778[];
 extern struct Unkov003_0211de04 data_ov003_0211de04;
 
+void func_ov003_020fee4c(struct Unkov003_020d2284_2 *a0, struct Unkov003_020fee4c *a1, s32 a2);
+void func_ov003_020feef4(struct Unkov003_020d2284_2 *a0);
 s32 func_ov003_020ff4a0(s32 a0);
+s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *a0);

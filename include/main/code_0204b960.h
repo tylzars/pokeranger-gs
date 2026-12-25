@@ -3,6 +3,12 @@
 #include "types.h"
 #include "main/code_02009e6c.h"
 
+struct Unk0204c16c;
+struct Unk0204bbf4;
+struct Unk0204bb5cY;
+struct Unk0204bb00_2;
+struct Unk0204ba88Y;
+struct Unk0204ba58Z;
 struct Unk01ff8050B;
 struct Unk02016538;
 struct Unk02016704;
@@ -188,14 +194,18 @@ public:
     /* 314 */ u8 pad_314[0x8];
 };
 
+void func_0204b974(s32 a0, s32 a1);
 struct Unk0204b9a8 *func_0204b9a8(struct Unk0202272c *a0, s32 a1);
 s32 func_0204b9b4(u8 *a0, s32 a1);
-UnkStruct_0204ba58 *func_0204ba88(UnkStruct_0204ba58 *a0);
+struct Unk0204ba58Z *func_0204ba58(struct Unk0204ba58Z *a0);
+struct Unk0204ba88Y *func_0204ba88(struct Unk0204ba88Y *a0);
 void func_0204baec(struct Unk0204baecZ *a0, s32 a1);
 void func_0204bb00(struct Unk0204bb00 *a0, s32 a1, s32 a2);
-void func_0204bb14(struct Unk0204bb00 *a0);
+void func_0204bb14(struct Unk0204bb00_2 *a0);
+void func_0204bb5c(struct Unk0204bb5cY *a0);
+void func_0204bbf4(struct Unk0204bbf4 *a0);
 void func_0204bf30(struct Unk0204bf30 *a0);
-void func_0204c16c(struct Unk0204c1c8 *a0, s32 a1, s32 a2);
+void func_0204c16c(struct Unk0204c16c *a0, s32 a1, s32 a2);
 void func_0204c1c8(struct Unk0204c1c8 *a0);
 void func_0204c1e4(struct Unk0204c1e4 *a0);
 s32 func_0204c1fc(struct Unk0204c1fcZ *a0, s32 a1);

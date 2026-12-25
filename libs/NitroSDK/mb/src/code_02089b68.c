@@ -1,4 +1,6 @@
 #include "types.h"
+#include "code_02089514.h"
+#include "code_02087184.h"
 
 struct Unk02089b68 {
     /* 00 */ u8 pad_00[0x16];
@@ -55,8 +57,6 @@ extern struct Unk020c9a60 data_020c9a60 __attribute__((aligned(32)));
 void func_02089b38(void);
 void MIi_CpuClear16(u16 value, void *dest, u32 size);
 void MIi_CpuCopy16(const void *src, void *dest, u32 size);
-u16 MBi_calc_cksum(u16 *data, s32 length);
-void WM_SetGameInfo(void *callback, void *info, u16 size, u32 ggid, u16 tgid, u8 attribute);
 
 u8 data_020c9ab0[88];
 

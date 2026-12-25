@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0203e6e4.h"
 
+struct Unk02061ef8_2;
 struct Unk0201620cY;
 struct Unk0201620cZ;
 struct Unk02061940B;
@@ -12,7 +13,6 @@ struct Unk02061c38W;
 struct Unk02061c38X;
 struct Unk02061c38Y;
 struct Unk02061c38Z;
-struct Unk02061ef8;
 struct Unk02061fc0Z;
 struct Unk020b797c;
 struct Unkov003_020d1d38T;
@@ -165,4 +165,4 @@ extern struct Unk020b797c data_020b797c;
 extern struct Unkov003_020d1d38T data_020b7ad8;
 extern s32 data_020bd518;
 
-void func_02061ef8(struct Unk02061ef8 *a0);
+void func_02061ef8(struct Unk02061ef8_2 *a0);

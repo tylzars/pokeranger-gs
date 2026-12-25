@@ -153,7 +153,7 @@ void UnkStruct_020507c0::func_v3() {
     if ((u32) ((*(u8 *) ((u8 *) this + 0x1e6) + 0xff) & 0xff) > 2) {
         return;
     }
-    func_0201071c((struct Unk0201071c *) this);
+    func_0201071c((struct Unk0201071c_4 *) this);
 }
 
 s32 func_02051784(struct Unk02051784Z *a0, s32 a1, void *a2) {

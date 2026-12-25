@@ -16,7 +16,7 @@
 #include "ov003/code_020d68d4.h"
 
 void UnkStruct_ov003_020d5eb8::func_v6() {
-    func_02017d5c((struct Unk02017d5cU *) &mUnk_08);
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_08);
     func_020091b0(&data_020aa770, 0x10000ea);
     func_020091b0(&data_020aa770, 0x100010c);
     GXS_SetGraphicsMode(0);

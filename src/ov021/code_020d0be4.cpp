@@ -5,6 +5,10 @@
 #include "ov021/code_020d1b78.h"
 #include "registers.h"
 #include "main/code_0200148c.h"
+#include "main/code_0200910c.h"
+#include "main/code_02016094.h"
+#include "main/code_02016d6c.h"
+#include "main/code_02022580.h"
 
 s32 UnkStruct_ov021_020d00c0::func_v2() {
     UnkStruct_020b617c *t = &data_020b617c;

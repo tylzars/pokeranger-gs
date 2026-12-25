@@ -5,6 +5,8 @@
 #include "code_02075988.h"
 #include "code_020757a8.h"
 
+void _Z19func_ov004_0227df88v(void);
+
 void *_Z19func_ov004_022975e8ji(u32 a0, s32 a1);
 void _Z19func_ov004_022960bcP8OamRange(OamRange *a0);
 void _Z19func_ov004_02296274P8OamRangeijj(OamRange *a0, s32 a1, u32 a2, u32 a3);

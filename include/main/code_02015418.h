@@ -5,6 +5,7 @@
 #include "main/code_0200910c.h"
 #include "code_02079c48.h"
 
+struct Unk02015bc4;
 struct Unk01ff8050B;
 struct Unk02003040B;
 struct Unk02006cf8A;
@@ -279,6 +280,7 @@ void func_02016078(void);
 
 struct Unk0201582c;
 void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+void func_02015bc4(struct Unk02015bc4 *a0, s32 a1);
 
 struct Unk02015bfcC {
     /* 00 */ u8 pad_00[0x8];
@@ -308,4 +310,3 @@ struct Unk02015bfcB {
     /* 0c */ fx32 mUnk_0c;
     /* 10 */ u16 mUnk_10;
 };
-

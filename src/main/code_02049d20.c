@@ -1,9 +1,9 @@
 #include "main/code_02049d20.h"
 #include "code_0208712c.h"
+#include "main/code_02049388.h"
 
 extern WMDataSharing gWhKeySharing;
 void func_0204978c(int state);
-void func_020497f0(int error);
 
 BOOL WhStartParentKeyShare(void) {
     int result;

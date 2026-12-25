@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_02074110.h"
 #include "code_02074248.h"
+#include "code_02074328.h"
 
 s32 func_02074328(void) {
     return disableBankForX_(data_020c64a6);
@@ -55,7 +56,7 @@ struct Unk020c64a4 {
 extern struct Unk020c64a4 gVramBankMasks;
 
 s32 func_020743e8(void) {
-    return ((s32(*)()) disableBankForX_)(&gVramBankMasks);
+    return (s32) disableBankForX_((u16 *) &gVramBankMasks);
 }
 
 s32 func_020743fc(void) {

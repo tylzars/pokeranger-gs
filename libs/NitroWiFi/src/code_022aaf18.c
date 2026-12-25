@@ -2,9 +2,9 @@
 #include "code_02078b38.h"
 #include "code_02078ce0.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "code_022ab16c.h"
 
 extern WCMWork *gWcmWork;
-void func_ov004_022ab16c(void *arg);
 
 void WcmInitOption(void) {
     gWcmWork->mOption = WIFI_LINK_OPTION_SCAN_ROUND_NO_NOTICE | WIFI_LINK_OPTION_SCAN_TYPE_1 |
@@ -62,7 +62,7 @@ void WcmSetPhase(u32 phase) {
         gWcmWork->mPhase = phase;
     }
     if (phase == WIFI_LINK_PHASE_CONNECTED) {
-        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, func_ov004_022ab16c, NULL);
+        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, (void(*)(void *)) func_ov004_022ab16c, NULL);
     }
     OS_RestoreInterrupts(savedInterrupts);
 }
@@ -73,7 +73,7 @@ void WCMi_ResetKeepAliveAlarm(void) {
     savedInterrupts = OS_DisableInterrupts();
     OS_CancelAlarm(&gWcmWork->mKeepAliveAlarm);
     if (gWcmWork->mPhase == WIFI_LINK_PHASE_CONNECTED) {
-        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, func_ov004_022ab16c, NULL);
+        OS_SetAlarm(&gWcmWork->mKeepAliveAlarm, 0x22f5341, (void(*)(void *)) func_ov004_022ab16c, NULL);
     }
     OS_RestoreInterrupts(savedInterrupts);
 }

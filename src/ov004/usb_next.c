@@ -1,10 +1,10 @@
 #include "ov004/usb_next.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void ClearDispcntBits(int screen, u32 bits);
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
 void func_ov004_02281ba8(u32 third, u32 fourth);
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_02281b6c(u32 first, u32 second);
 void func_ov004_0228e75c(void);
 BOOL HideSubScreenMessage(void);

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "count_leading_zeros.h"
+#include "code_0206adf8.h"
 
 struct Unk0206aef0 {
     /* 00 */ u8 mUnk_00;

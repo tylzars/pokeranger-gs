@@ -4,20 +4,8 @@
 #include "code_020d2f00.h"
 #include "code_020d37dc.h"
 
-struct Unkov027_020d4738;
-struct Unkov027_020d4848;
 struct Unkov027_020d56fc;
 struct Unkov027_020eacb0;
-
-struct Unkov027_020d4848 {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unkov027_020d4738 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ struct Unkov027_020d4848 mUnk_01;
-    /* 2 */ u8 pad_02[0x24];
-};
 
 struct Unkov027_020d56fc {
     /* 0 */ u8 pad_00[0x46];

@@ -1,6 +1,6 @@
 #include "ov004/jb4_error.h"
+#include "ov004/code_02281b5c.h"
 
-void func_ov004_02281b5c(void (*callback)(void));
 void func_ov004_02288aa0(void);
 void func_ov004_02288b20(void);
 void func_ov004_02288e94(void);

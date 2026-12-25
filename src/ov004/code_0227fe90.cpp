@@ -98,6 +98,6 @@ void func_ov004_0227ff70(void) {
     gEditAddrKeyboard->mCursor = CreateOamRangeFromNceImage(0, 0x44, 1);
     func_ov004_02296150(gEditAddrKeyboard->mCursor, -1, 0x200, 0);
     func_ov004_02296364(gEditAddrKeyboard->mCursor, -1, 2);
-    gEditAddrKeyboard->mStepTask = func_ov004_022988b4(0, func_ov004_0228034c, 0, 0x78);
+    gEditAddrKeyboard->mStepTask = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0228034c, 0, (u32) 0x78);
     func_ov004_02280d6c(0, 0xc0);
 }

@@ -6,6 +6,8 @@
 #include "code_022a9f14.h"
 #include "code_022a5324.h"
 #include "code_022a9900.h"
+#include "code_022a74dc.h"
+#include "code_022a4f1c.h"
 
 struct Unkov004_022f2d06_4 {
     /* 00 */ u16 mUnk_00;
@@ -116,13 +118,13 @@ void func_ov004_022a74dc(struct Unkov004_022a74dc *a0) {
     v2->mUnk_0d = 0;
     v2->mUnk_0e = 0x24;
     ((struct Unkov004_022f2d06_4 * (*) ()) MI_CpuCopy8)(v1->mUnk_3a4, &v1->mUnk_3fc, 0x58);
-    ((s32(*)()) func_ov004_022a679c)(v1, v2->mUnk_0f, 0);
+    func_ov004_022a679c((HttpsState *) v1, (u8 *) v2->mUnk_0f, 0);
     ((struct Unkov004_022f2d06_4 * (*) ()) MI_CpuCopy8)(&v1->mUnk_3fc, v1->mUnk_3a4, 0x58);
     ((struct Unkov004_022f2d06_4 * (*) ()) MI_CpuCopy8)(v1->mUnk_2ec, &v1->mUnk_348, 0x5c);
-    ((s32(*)()) func_ov004_022a6878)(v1, v2->mUnk_1f, 0);
+    func_ov004_022a6878((HttpsState *) v1, (u8 *) v2->mUnk_1f, 0);
     ((struct Unkov004_022f2d06_4 * (*) ()) MI_CpuCopy8)(&v1->mUnk_348, v1->mUnk_2ec, 0x5c);
-    ((s32(*)()) func_ov004_022a6ef0)(v1, &v2->mUnk_0b, 0x28);
-    func_ov004_022a3a40((const u8 *) v2, ((s32(*)()) func_ov004_022a6c80)(v1, &v2->mUnk_06) + 6, 0, 0, (CPSSoc *) a0);
+    func_ov004_022a6ef0((HttpsState *) v1, (u8 *) &v2->mUnk_0b, 0x28);
+    func_ov004_022a3a40((const u8 *) v2, func_ov004_022a6c80((HttpsState *) v1, (u8 *) &v2->mUnk_06) + 6, 0, 0, (CPSSoc *) a0);
     (*(s32(**)()) & data_ov004_022f2cbc)(v2);
 }
 
@@ -185,7 +187,6 @@ struct Unkov004_022a7634X {
 };
 
 extern struct Unkov004_022b306c data_ov004_022b306c;
-void func_ov004_022a50e8(HttpsState *a0, s32 a1, s32 a2);
 
 void func_ov004_022a7634(CPSSoc *a0) {
     HttpsState *v1 = a0->mHttpsState;
@@ -211,7 +212,7 @@ void func_ov004_022a7634(CPSSoc *a0) {
     v1->mOfferBlock[3] = v5;
     func_ov004_022a733c(&v1->mOfferBlock[4], 0x1c);
     MI_CpuCopy8(v1->mOfferBlock, v3 + 2, sizeof(v1->mOfferBlock));
-    func_ov004_022a50e8(v1, a0->mRemoteIp, a0->mRemotePort);
+    func_ov004_022a50e8((struct Unkov004_022a50e8_2 *) v1, a0->mRemoteIp, a0->mRemotePort);
     if (v1->mReusedEntry != 0) {
         v3[0x22] = 0x20;
         MI_CpuCopy8(v1->mDerivedBytes, v3 + 0x23, 0x20);

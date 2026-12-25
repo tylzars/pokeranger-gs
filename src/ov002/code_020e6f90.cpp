@@ -37,7 +37,7 @@ void UnkStruct_020e5780::func_v4(UnkStruct_020d3fe4 *a1) {
         func_02001124(v4);
         mUnk_18 = 0;
     }
-    v5 = (struct Unkov002_020e6f94W **) func_02012e2c(((struct Unkov002_020e6f94X *) a1)->mUnk_1f44, 0x30d10002);
+    v5 = (struct Unkov002_020e6f94W **) (struct Unk02012e2cZ *) func_02012e2c((struct Unk020c15a8_4 *) ((struct Unkov002_020e6f94X *) a1)->mUnk_1f44, (s32 (*)()) 0x30d10002);
     (*v5)->mUnk_18(v5);
 }
 

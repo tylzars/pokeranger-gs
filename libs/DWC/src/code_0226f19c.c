@@ -9,6 +9,7 @@
 #include "code_02275a28.h"
 #include "code_02078944.h"
 #include "ov004/code_02272790.h"
+#include "code_0226f19c.h"
 
 const u8 data_ov004_022acc14[4] = {0x21, 0x53, 0x44, 0x57};
 u8 data_ov004_022ef354[4];
@@ -223,7 +224,7 @@ s32 func_ov004_0226f540(s32 a0) {
     }
     (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a90 = 3;
     (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354) = 0;
-    v1 = ((s32(*)()) WM_End)(a0);
+    v1 = WM_End(a0);
     if (v1 == 2) {
         v1 = 0;
     }
@@ -260,7 +261,7 @@ s32 func_ov004_0226f648(s32 a0) {
         return -1;
     }
     (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a90 = 2;
-    v1 = ((s32(*)()) WM_EndScan)(a0);
+    v1 = WM_EndScan(a0);
     if (v1 == 2) {
         v1 = 0;
     }
@@ -333,7 +334,7 @@ struct Unkov004_0226f7c0Y {
 
 extern struct Unkov004_0226f7c0Y data_ov004_022ef358;
 
-s32 func_ov004_0226f7c0(s32 a0, s32 a1) {
+s32 func_ov004_0226f7c0(u8 *a0, s32 a1) {
     struct Unkov004_0226f7c0Z *v1;
 
     data_ov004_022ef358.mUnk_04 = func_ov004_02275a74(1, func_ov004_0226f49c());
@@ -400,7 +401,7 @@ s32 func_ov004_0226f830(s32 a0) {
             if (func_ov004_0226f580(func_ov004_0226fc28) == 0) {
                 v5 = *(s32 *) ((u8 *) ((struct Unkov004_0226f830Z *) &data_ov004_022ef358));
                 if (*(u64 *) ((u8 *) v5 + 4) == 0) {
-                    v6 = ((s64(*)()) OS_GetTick)();
+                    v6 = OS_GetTick();
                     v7 = *(s32 *) ((u8 *) ((struct Unkov004_0226f830Z *) &data_ov004_022ef358));
                     *(s64 *) ((u8 *) v7 + 4) = v6;
                 }
@@ -409,7 +410,7 @@ s32 func_ov004_0226f830(s32 a0) {
             }
             break;
         case 4:
-            v8 = ((s64(*)()) OS_GetTick)();
+            v8 = OS_GetTick();
             v9 = *(s32 *) ((u8 *) ((struct Unkov004_0226f830Z *) &data_ov004_022ef358));
             if (((u64) v8 - *(u64 *) ((u8 *) v9 + 4)) * 64 / 0x82ea < 0xbb8) {
                 *(s32 *) ((u8 *) ((struct Unkov004_0226f830Z *) &data_ov004_022ef358) + 8) = 2;

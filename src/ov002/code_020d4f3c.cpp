@@ -1103,7 +1103,7 @@ void func_ov002_020d4f3c(struct Unkov002_020d4140_5 *a0) {
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_30);
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_48);
     func_02002150((struct Unk02002150Z *) a0->mUnk_1fd0.mUnk_60);
-    func_ov002_02105978(&a0->mUnk_1f98);
+    func_ov002_02105978((struct Unkov002_02105924_7 *) &a0->mUnk_1f98);
 }
 
 struct Unk020a20ec_17 {
@@ -1207,6 +1207,6 @@ void func_ov002_020d5170(struct Unkov002_020d5d8cZ *a0, s32 a1) {
     if ((a0->mUnk_1f24 & 1) == 0) {
         return;
     }
-    func_ov002_020ec92c((struct Unkov002_020ec92cX *) &data_ov002_021298b0, (s32) a0);
+    func_ov002_020ec92c((struct Unkov002_020ec92cX_2 *) &data_ov002_021298b0, (s32) a0);
     func_ov002_020ecd9c((struct Unkov002_020ecd9cX *) data_ov002_021298dc, a0);
 }

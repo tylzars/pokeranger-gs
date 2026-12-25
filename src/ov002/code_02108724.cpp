@@ -23,6 +23,9 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
+struct Unk02022610;
+s32 func_02022664(struct Unk02022610 *a0, s32 a1);
+
 struct Unkov002_02108724Z {
     /* 0000 */ s32 pad_00[2];
     /* 0008 */ u8 mUnk_08[0x238c];
@@ -48,7 +51,6 @@ struct Unkov002_02108724W {
 };
 
 extern struct Unkov002_02108724W data_020bd32c;
-s32 func_02022664(...);
 
 s32 func_ov002_02108724(struct Unkov002_02108724Z *a0) {
     s32 v1;
@@ -58,7 +60,7 @@ s32 func_ov002_02108724(struct Unkov002_02108724Z *a0) {
 
     func_02017f4c((struct Unk02017f7cY *) a0->mUnk_08, 0x1000);
     if (a0->mUnk_2394 == 6) {
-        if (a0->mUnk_239c == 0 && func_02022664(((u8 *) &data_020b61b0), 1) == 0) {
+        if (a0->mUnk_239c == 0 && func_02022664((struct Unk02022610 *) ((u8 *) &data_020b61b0), 1) == 0) {
             v1 = a0->mUnk_2398;
             if (v1 >= 0) {
                 func_02016c84((struct Unk02016c84Y *) a0->mUnk_08, 1, v1, 1);
@@ -115,7 +117,7 @@ void UnkStruct_021081e0::func_v9() {
 }
 
 void UnkStruct_021081e0::func_v10() {
-    func_02018320((struct Unk02018320 *) &mUnk_08);
+    func_02018320((struct Unk02018320_2 *) &mUnk_08);
 }
 
 UnkStruct_021089d0::UnkStruct_021089d0() {
@@ -131,16 +133,16 @@ void UnkStruct_021089d0::func_v3() {
 }
 
 void UnkStruct_021089d0::func_v4() {
-    func_0201620c((struct Unk0201620cY *) &mUnk_40, 1, 0);
+    func_0201620c((struct Unk020161dc_5 *) &mUnk_40, 1, 0);
     func_0206038c((struct Unk0206038cZ *) &mUnk_08);
 }
 
 s32 UnkStruct_021089d0::func_v5() {
-    func_02060444((struct Unk020601d4 *) &mUnk_08);
+    func_02060444((struct Unk020601d4_2 *) &mUnk_08);
 }
 
 void UnkStruct_021089d0::func_v6() {
-    func_02017d5c((struct Unk02017d5cU *) &mUnk_40);
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_40);
 }
 
 s32 UnkStruct_021089d0::func_v7() {
@@ -157,7 +159,7 @@ void UnkStruct_021089d0::func_v9() {
 }
 
 void UnkStruct_021089d0::func_v10() {
-    func_02018320((struct Unk02018320 *) &mUnk_40);
+    func_02018320((struct Unk02018320_2 *) &mUnk_40);
 }
 
 UnkStruct_02108b04::UnkStruct_02108b04() {}

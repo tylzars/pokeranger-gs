@@ -43,7 +43,7 @@ void func_ov004_0227e6b4(TaskEntry *a0, void *a1) {
     }
     func_ov004_0227f360(gEditKeyboard->mUnk_11d, 0, 0x51);
     func_ov004_0227f360(gEditKeyboard->mUnk_11d, 1, 0xc0);
-    func_ov004_02298954(a0, func_ov004_0227e748);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_0227e748);
 }
 
 void func_ov004_0227e748(TaskEntry *a0, void *a1) {
@@ -58,7 +58,7 @@ void func_ov004_0227e748(TaskEntry *a0, void *a1) {
     }
     func_ov004_0227f360(gEditKeyboard->mUnk_11d, 1, 0x67);
     func_ov004_0227f360(gEditKeyboard->mUnk_11d, 2, 0xc0);
-    func_ov004_02298954(a0, func_ov004_0227e7dc);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_0227e7dc);
 }
 
 void func_ov004_0227e7dc(TaskEntry *a0, void *a1) {
@@ -73,7 +73,7 @@ void func_ov004_0227e7dc(TaskEntry *a0, void *a1) {
     }
     func_ov004_0227f360(gEditKeyboard->mUnk_11d, 2, 0x7d);
     func_ov004_0227f360(gEditKeyboard->mUnk_11d, 3, 0xc0);
-    func_ov004_02298954(a0, func_ov004_0227e870);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_0227e870);
 }
 
 void func_ov004_0227e870(TaskEntry *a0, void *a1) {
@@ -88,7 +88,7 @@ void func_ov004_0227e870(TaskEntry *a0, void *a1) {
     }
     func_ov004_0227f360(gEditKeyboard->mUnk_11d, 3, 0x93);
     func_ov004_0227f360(gEditKeyboard->mUnk_11d, 4, 0xc0);
-    func_ov004_02298954(a0, func_ov004_0227e904);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_0227e904);
 }
 
 void func_ov004_0227e904(TaskEntry *a0, void *a1) {
@@ -103,7 +103,7 @@ void func_ov004_0227e904(TaskEntry *a0, void *a1) {
     }
     func_ov004_0227f360(gEditKeyboard->mUnk_11d, 4, 0xaa);
     PlaceEditKeyboardCursor();
-    func_ov004_02298954(a0, func_ov004_0227e990);
+    func_ov004_02298954((struct Unkov004_02298954 *) a0, (s32) func_ov004_0227e990);
 }
 
 void func_ov004_0227e990(TaskEntry *a0, void *a1) {

@@ -16,6 +16,9 @@
 #include "main/code_02005188.h"
 #include "ov027/code_020d7df8.h"
 #include "ov027/code_020db65c_types.h"
+#include "ov027/code_020e8844.h"
+#include "ov027/code_020d68c0.h"
+#include "code_020d1654.h"
 
 struct Unkov027_020de7cc {
     /* 0000 */ u8 pad_00[0x23c4];
@@ -39,25 +42,10 @@ struct Unkov027_020de7cc {
     /* 2424 */ s32 mUnk_2424;
 };
 
-struct Unkov027_020e8e28 {
-    /* 000 */ u8 pad_00[0x8bc];
-    /* 8bc */ s32 mUnk_8bc;
-};
-
 struct Unk02009064_22 {
     /* 00 */ u8 pad_00[0x28];
     /* 28 */ struct Unk02009064_22 *mUnk_28;
     /* 2c */ struct Unk02009064_22 *mUnk_2c;
-};
-
-struct Unkov027_020d6944_2 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
 };
 
 struct Unkov027_020d7df8_2 {
@@ -65,10 +53,6 @@ struct Unkov027_020d7df8_2 {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
-
-struct Unkov027_020e8e28 *func_ov027_020e8e28(...);
-struct Unkov027_020d6944_2 *func_ov027_020d6944(...);
-s32 func_ov027_020d1654(...);
 
 void func_ov027_020de7cc(struct Unkov027_020de7cc *a0) {
     s32 v1;
@@ -187,7 +171,7 @@ void func_ov027_020de7cc(struct Unkov027_020de7cc *a0) {
     v14 = a0->mUnk_241c;
     if (v14 != 0) {
         if (v14 != 0) {
-            func_ov027_020e8e28(v14);
+            ((UnkStruct_ov027_020e8de0 *) v14)->UnkStruct_ov027_020e8de0::~UnkStruct_ov027_020e8de0();
             func_0200119c((void *) v14);
         }
         a0->mUnk_241c = 0;
@@ -195,7 +179,7 @@ void func_ov027_020de7cc(struct Unkov027_020de7cc *a0) {
     v15 = a0->mUnk_2420;
     if (v15 != 0) {
         if (v15 != 0) {
-            func_ov027_020d6944(v15);
+            func_ov027_020d6944((struct Unkov027_020d6944_3 *) v15);
             func_0200119c((void *) v15);
         }
         a0->mUnk_2420 = 0;

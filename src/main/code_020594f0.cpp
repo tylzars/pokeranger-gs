@@ -1,4 +1,6 @@
 #include "types.h"
+#include "main/code_020594f0.h"
+#include "main/code_02059f14.h"
 
 struct Unk02056300_65 {
     /* 000 */ struct Unkov002_020fb5a0B *mUnk_00;
@@ -654,8 +656,6 @@ struct Unk020b617c_63 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-s32 _Z13func_0205a828P13Unk0205a828_2i(...);
-s32 _Z13func_0205a3a4P12Unk0205a3a4Zi(...);
 
 void func_020594f0(struct Unk020b617c_63 *a0) {
     s32 v1;
@@ -675,10 +675,10 @@ void func_020594f0(struct Unk020b617c_63 *a0) {
     if (v1 == 5) {
         a0->mUnk_165c = 0x20000;
         if (a0->mUnk_1000.mUnk_61c != 0) {
-            _Z13func_0205a828P13Unk0205a828_2i(a0, 1);
+            func_0205a828((struct Unk0205a828_2 *) a0, 1);
             return;
         }
-        _Z13func_0205a3a4P12Unk0205a3a4Zi(a0, 2);
+        func_0205a3a4((struct Unk0205a3a4Z *) a0, 2);
         return;
     }
     if (v1 > 0xa && v1 < 0xe) {
@@ -693,7 +693,7 @@ void func_020594f0(struct Unk020b617c_63 *a0) {
         return;
     }
     a0->mUnk_165c = 0;
-    _Z13func_0205a3a4P12Unk0205a3a4Zi(a0, 3);
+    func_0205a3a4((struct Unk0205a3a4Z *) a0, 3);
 }
 
 // non-matching: size: 4 bytes smaller (0xfc vs 0x100); 15 words differ (first +0x8)
@@ -715,7 +715,7 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
         }
         if (v1 == 5) {
             a0->mUnk_165c = 0x20000;
-            _Z13func_0205a828P13Unk0205a828_2i(a0, 0);
+            func_0205a828((struct Unk0205a828_2 *) a0, 0);
             return;
         }
         if (v1 >= 0xa && v1 < 0xe) {
@@ -726,14 +726,14 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
             return;
         }
         a0->mUnk_165c = 0;
-        _Z13func_0205a3a4P12Unk0205a3a4Zi(a0, 1);
+        func_0205a3a4((struct Unk0205a3a4Z *) a0, 1);
         return;
     }
     a0->mUnk_1000.mUnk_618++;
     v1 = a0->mUnk_1000.mUnk_618;
     if (v1 == 1) {
         a0->mUnk_165c = 0x20000;
-        _Z13func_0205a828P13Unk0205a828_2i(a0, 0);
+        func_0205a828((struct Unk0205a828_2 *) a0, 0);
         return;
     }
     if (v1 >= 1 && v1 < 5) {
@@ -748,5 +748,5 @@ void func_020595a0(struct Unk020b617c_63 *a0) {
         return;
     }
     a0->mUnk_165c = 0;
-    _Z13func_0205a3a4P12Unk0205a3a4Zi(a0, 1);
+    func_0205a3a4((struct Unk0205a3a4Z *) a0, 1);
 }

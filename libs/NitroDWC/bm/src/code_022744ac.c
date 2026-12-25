@@ -2,6 +2,7 @@
 #include "code_02273c50.h"
 #include "code_02274b78.h"
 #include "code_0208cacc.h"
+#include "code_022744ac.h"
 
 struct Unkov004_022744acZ {
     /* 00 */ s32 pad_00[2];
@@ -47,12 +48,12 @@ s32 func_ov004_02274534(u8 *a0) {
     v1 = (*(struct Unkov004_02274534X *) &data_ov004_022ef41c).mUnk_08;
     p = a0;
     for (i = 0; i < 4; i++) {
-        ((struct Unk02274534 *) a0)[i].mUnk_fe = ((u32(*)()) MATH_CalcCRC16)(a0 + 0x500, p, 0xfe);
+        ((struct Unk02274534 *) a0)[i].mUnk_fe = MATH_CalcCRC16(a0 + 0x500, p, 0xfe);
         do {
-            ((s32(*)()) writeNvram)(v1, 0x100, p);
-        } while (((s32(*)()) verify)(p, v1, 0x100, a0 + 0x400) == 0);
+            writeNvram(v1, 0x100, p);
+        } while (verify(p, v1, 0x100, a0 + 0x400) == 0);
         p += 0x100;
         v1 += 0x100;
     }
-    return ((s32(*)()) writeDisable)() != 0;
+    return writeDisable() != 0;
 }

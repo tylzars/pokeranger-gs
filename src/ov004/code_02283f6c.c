@@ -1,10 +1,10 @@
 #include "ov004/code_02283f6c.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 void StopSoundSeq(void);
 void StartSoundSeq(u32 index);
 void func_ov004_02290b5c(void);
-void func_ov004_02281b5c(void (*callback)(void));
 void SetChildWaitCallback(void *callback);
 void func_ov004_02283f44(void);
 void StartChildWaitStop(void);

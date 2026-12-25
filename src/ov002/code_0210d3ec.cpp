@@ -2,6 +2,12 @@
 #include "main/code_02000b98.h"
 #include "main/code_02045bb4.h"
 #include "main/code_02047974.h"
+#include "ov002/code_020da1d0.h"
+#include "main/code_0200e724.h"
+#include "main/code_0201071c.h"
+#include "main/code_0204b960.h"
+#include "main/code_02058300.h"
+#include "main/code_02059f14.h"
 
 static inline BOOL func_ov002_0210d3ec_inline2(s8 *a) {
     return *a == 1;
@@ -32,7 +38,7 @@ void UnkStruct_0210cd90::func_v2(struct Unk020d6408G *a) {
     }
     mUnk_569c = new UnkStruct_0204ba58;
     struct Unk020d4140B v1 = data_ov002_0211fb94;
-    func_ov002_020dad98(&data_ov002_021260f0, 1);
+    func_ov002_020dad98((struct Unkov002_020dad98 *) &data_ov002_021260f0, 1);
     mUnk_2184 = new UnkStruct_021137c0;
     mUnk_2184->func_02058300(2, &data_ov002_021260f0, 1);
     mUnk_2184->func_020586c8();
@@ -63,9 +69,9 @@ void UnkStruct_0210cd90::func_v2(struct Unk020d6408G *a) {
     mUnk_237c->func_v3(9);
     s32 v4 = a->mUnk_80;
     struct UnkStruct_0200e470 *v5 = &mUnk_1dfc;
-    struct Unk02010668 *v6 = func_0200e724(v5, 0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
-    struct Unk02010668 *v7 = func_0200e724(v5, 0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
-    struct Unk02010668 *v8 = func_0200e724(v5, 0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct Unk02010668 *v6 = func_0200e724((struct Unk0200e724Z *) v5, 0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
+    struct Unk02010668 *v7 = func_0200e724((struct Unk0200e724Z *) v5, 0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct Unk02010668 *v8 = func_0200e724((struct Unk0200e724Z *) v5, 0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
     struct UnkStruct_0200e470 *v9 = &mUnk_1e6c;
     *v5 = *v9;
     s32 *v10 = &data_020b974c.mUnk_178;
@@ -73,7 +79,7 @@ void UnkStruct_0210cd90::func_v2(struct Unk020d6408G *a) {
     s8 *v12 = &data_020b974c.mUnk_199;
     for (s32 i = 0; i < 4; i++) {
         func_v39(i)->func_v3(1);
-        UnkStruct_0210b5bc *p = (UnkStruct_0210b5bc *) func_02012934(&data_ov002_0212c838, NULL, 1);
+        UnkStruct_0210b5bc *p = (UnkStruct_0210b5bc *) (struct Unk01ff8050B **) func_02012934((struct Unk02012934B *) &data_ov002_0212c838, NULL, 1);
         p->mUnk_8aa = i;
         p->func_ov002_0210b994(i);
         if (mUnk_5698 != NULL) {
@@ -144,7 +150,7 @@ void UnkStruct_0210cd90::func_v2(struct Unk020d6408G *a) {
     mUnk_569c->func_0204bbf4();
     mUnk_569c->func_0204bb5c();
     mUnk_2184->func_0205a6a4(1, 0);
-    func_02000eb8(func_0200104c((struct Unk020aa0c8 *) &data_020aa0c8, 2), 0);
+    func_02000eb8((struct Unk02000eb8 *) func_0200104c((struct Unk020aa0c8 *) &data_020aa0c8, 2), 0);
     mUnk_2184->mUnk_2228 = 1;
     mUnk_23a0 = 1;
     mUnk_23a8 = 0;

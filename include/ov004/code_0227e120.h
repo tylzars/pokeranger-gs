@@ -70,7 +70,7 @@ extern struct Unkov004_022f199c *gEditKeyboard;
 
 void func_ov004_0227e120(s32 a0);
 #ifndef __cplusplus
-void _Z19func_ov004_0227e120i(s32 a0);
+void func_ov004_0227e120(s32 a0);
 #endif
 #ifdef __cplusplus
 extern "C" {

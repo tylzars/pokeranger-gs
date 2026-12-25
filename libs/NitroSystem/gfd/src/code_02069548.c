@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_0206955c.h"
+#include "code_02069548.h"
 
 struct Unk020c221c_5 {
     /* 00 */ struct Unk020694ecB_4 *mUnk_00;
@@ -19,5 +20,5 @@ struct Unk020694ecB_4 {
 };
 
 s32 func_02069548(struct Unk020c221c_5 *a0, struct Unk020694ecB_4 **a1, s32 *a2, s32 a3) {
-    return ((s32(*)()) func_0206955c)(a0, a1, a2, a3, 0);
+    return func_0206955c((NNSiGfdLnkVramBlock **) a0, (NNSiGfdLnkVramBlock **) a1, (u32 *) a2, a3, 0);
 }

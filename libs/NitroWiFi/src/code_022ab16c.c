@@ -1,6 +1,7 @@
 #include "types.h"
 #include "wifi_stack_bridge.h"
 #include "code_022aaf18.h"
+#include "code_022ab16c.h"
 
 struct Unkov004_022ac614_2 {
     /* 0000 */ u8 pad_00[0x260];

@@ -2,6 +2,7 @@
 #include "code_02076ecc.h"
 #include "code_02090988.h"
 #include "code_020d0ddc.h"
+#include "ov004/code_02276410.h"
 
 char data_ov027_020eac3c[8] = "B3RE";
 char data_ov027_020eac44[20] = "wTsHgjBDqKmdyNhW";
@@ -42,7 +43,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
         case 0:
             data_ov027_020eadd8.mUnk_00 = 0;
             data_ov027_020eadd8.mUnk_08 = 0;
-            if (!func_ov004_022768f0(func_ov027_020e9d28, data_ov027_020eac3c, data_ov027_020eac44)) {
+            if (!(BOOL) func_ov004_022768f0((s32 (*)()) func_ov027_020e9d28, (s32) data_ov027_020eac3c, (s32) data_ov027_020eac44)) {
                 return 8;
             }
             mUnk_8b0 = 1;
@@ -68,7 +69,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             func_ov027_020e9d68();
             data_ov027_020eadd8.mUnk_00 = 0;
             data_ov027_020eadd8.mUnk_08 = 0;
-            if (!func_ov004_02276a88(&mUnk_8ac)) {
+            if (!(BOOL) func_ov004_02276a88((struct Unkov004_022f29a8 *) &mUnk_8ac)) {
                 return 8;
             }
             mUnk_8b0 = 4;
@@ -195,7 +196,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
             }
             data_ov027_020eadd8.mUnk_00 = 0;
             data_ov027_020eadd8.mUnk_08 = 0;
-            if (!func_ov004_02276af4(&mUnk_0c[mUnk_8b8], mUnk_8bc, mUnk_0c[mUnk_8b8].mUnk_ac)) {
+            if (!(BOOL) func_ov004_02276af4((s8 *) &mUnk_0c[mUnk_8b8], (u8 *) mUnk_8bc, mUnk_0c[mUnk_8b8].mUnk_ac)) {
                 return 8;
             }
             mUnk_08 = 0;
@@ -220,7 +221,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 s32 v0;
                 s32 v1;
 
-                if (func_ov004_02276b2c(&v0, &v1) == TRUE && mUnk_8d0 != v0) {
+                if ((BOOL) func_ov004_02276b2c((s32) &v0, (s32) &v1) == TRUE && mUnk_8d0 != v0) {
                     mUnk_8d0 = v0;
                     mUnk_8cc = 0;
                 } else {
@@ -246,7 +247,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 mUnk_8b0 = 16;
                 mUnk_8c0 = 120;
                 data_ov027_020eadd8.mUnk_04 = 0;
-                if (!func_ov004_02276a08(func_ov027_020e9d44)) {
+                if (!(BOOL) func_ov004_02276a08((s32 (*)(...)) func_ov027_020e9d44)) {
                     data_ov027_020eadd8.mUnk_04 = 1;
                 }
             }

@@ -5,6 +5,7 @@
 #include "main/code_0200da64.h"
 #include "main/code_02044308.h"
 
+struct Unk02045bb4;
 struct Unk02047974F;
 
 class UnkStruct_02044f34 : public UnkStruct_020a2738 {
@@ -33,3 +34,10 @@ public:
     /* 890 */ u8 pad_890[0x8];
     /* 898 */ s32 mUnk_898;
 };
+
+s32 func_020456b4(struct Unk02045bb4 *a0);
+void func_020459d8(void);
+s32 func_02045a3c(struct Unk02045bb4 *a0, s32 a1);
+void func_02045a74(struct Unk02045bb4 *a0);
+void func_02045acc(struct Unk02045bb4 *a0);
+void func_02045b08(struct Unk02045bb4 *a0);

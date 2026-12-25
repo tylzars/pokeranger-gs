@@ -5,7 +5,7 @@
 #include "main/code_020652dc.h"
 #include "main/code_02066778.h"
 
-extern "C" s32 _ZN18UnkStruct_0206597013func_02065a80Ei(void *a0, s32 a1);
+extern "C" s32 func_02065a80(void *a0, s32 a1);
 
 u8 data_020a97f0[4] = "%s";
 
@@ -30,7 +30,7 @@ s32 func_02066db4(struct Unk02066778 *a0, s32 a1, s32 a2, s32 a3) {
     v2 = a0->mUnk_20;
     func_02066778(a0, a1, a2);
     while (a0->mUnk_00 != v1) {
-        if ((_ZN18UnkStruct_0206597013func_02065a80Ei(a0, 1) & 3) != 0) {
+        if ((func_02065a80(a0, 1) & 3) != 0) {
             return -2;
         }
     }
@@ -55,7 +55,7 @@ s32 func_020673e0(void) {
 }
 
 s32 func_020673e8(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    func_02065100(data_020a97f0, *a0, a2, a3);
+    func_02065100((s32) data_020a97f0, (s32) *a0, (s32) a2, (s32) a3);
     return 0;
 }
 

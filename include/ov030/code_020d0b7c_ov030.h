@@ -10,6 +10,7 @@
 #include "main/code_02012fcc.h"
 #include "main/code_0203e6e4.h"
 
+struct Unkov030_020d1564Z;
 struct Unk0200a910;
 struct Unk0200d3f4;
 struct Unk0200e470A;
@@ -18,9 +19,6 @@ class UnkStruct_0201fd68;
 class UnkStruct_ov030_020d0a8c;
 struct Unkov030_020d05e0;
 struct Unkov030_020d0f5c;
-struct Unkov030_020d1ad0B;
-struct Unkov030_020d1ad0C;
-struct Unkov030_020d1ad0D;
 struct Unkov030_020d1ecc;
 struct Unkov030_020d1f18W;
 struct Unkov030_020d1f18Z;
@@ -247,6 +245,6 @@ struct Unkov030_020d5294Y {
 
 extern u8 data_ov030_020d5ed0[];
 
-void func_ov030_020d1564(UnkStruct_ov030_020d0a8c *a0);
+void func_ov030_020d1564(struct Unkov030_020d1564Z *a0);
 void func_ov030_020d17ac(UnkStruct_ov030_020d0a8c *a0, struct Unk0200a910 *a1, s32 a2, s32 a3, s32 a4);
 void func_ov030_020d17f8(UnkStruct_ov030_020d0a8c *a0, struct Unk0200a910 *a1);

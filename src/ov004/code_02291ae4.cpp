@@ -41,7 +41,7 @@ BOOL func_ov004_02291ae4(void (*a0)(u32)) {
         data_ov004_022f1a98->mUnk_1374.mSsid[9] = 1;
         MI_CpuCopy8(b0.nickName, &data_ov004_022f1a98->mUnk_1374.mSsid[12], b0.nickNameLength << 1);
         if (func_ov004_02291c68()) {
-            data_ov004_022f1a98->mUnk_1b90 = func_ov004_022988b4(0, func_ov004_0229208c, 0, 0x78);
+            data_ov004_022f1a98->mUnk_1b90 = (TaskEntry *) func_ov004_022988b4((u32) 0, (s32) func_ov004_0229208c, 0, (u32) 0x78);
             return 1;
         }
     }

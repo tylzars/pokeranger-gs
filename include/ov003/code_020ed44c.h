@@ -5,6 +5,7 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_02010000.h"
 
+struct Unkov003_020ed9f4_2;
 struct Unk0200b95c;
 struct Unkov003_020ecd08;
 struct Unkov003_020ed91c;
@@ -62,7 +63,8 @@ s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0);
 void func_ov003_020ed870(struct Unkov003_020ed91c *a0, s32 a1);
 void func_ov003_020ed91c(struct Unkov003_020ed91c *a0);
 void func_ov003_020ed964(void);
-void func_ov003_020ed9f4(struct Unkov003_020ed9f4 *a0);
+void func_ov003_020ed968(s32 a0);
+void func_ov003_020ed9f4(struct Unkov003_020ed9f4_2 *a0);
 void func_ov003_020eda50(struct Unkov003_020ed9f4 *a0);
 s32 func_ov003_020eda68(struct Unkov003_020ed91c *a0, s32 a1, s32 a2);
 s32 func_ov003_020edb24(s32 a0, s32 a1);

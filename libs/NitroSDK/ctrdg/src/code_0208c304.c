@@ -1,9 +1,9 @@
 #include "code_0208c304.h"
+#include "code_02076d5c.h"
 
 void OS_UnLockCartridge(u16 lockID);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
-s32 func_02076d5c(u16 a0);
 void WaitByLoop(u32 count);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 extern struct Unk0208c304B data_020cf558;

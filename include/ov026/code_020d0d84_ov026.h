@@ -4,6 +4,8 @@
 #include "ov016/code_020d0b0c_types.h"
 #include "ov026/code_020d00c0_ov026.h"
 
+struct Unkov026_020d1674Z;
+struct Unkov026_020d14a8_2;
 struct Unk01ff8050B;
 struct Unk02016c84Y;
 struct Unkov026_020d0498Z;
@@ -106,110 +108,6 @@ struct Unkov026_020d0ee4Z {
     /* 8 */ UnkStruct_ov026_020d0448 *mUnk_08;
 };
 
-struct Unkov026_020d0facZ {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov026_020d1014Z {
-    /* 00 */ s32 pad_00[9];
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov026_020d101cZ {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 pad_20[1];
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov026_020d1040Z {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov026_020d1110Z {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov026_020d1178Z {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov026_020d1180Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[1];
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov026_020d11a4Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov026_020d133cZ {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov026_020d139cZ {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ void *mUnk_18;
-};
-
-struct Unkov026_020d1418Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov026_020d1420Z {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ void *mUnk_18;
-};
-
-struct Unkov026_020d1458Z {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov026_020d1478Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ UnkStruct_ov026_020d0448 *mUnk_14[1];
-};
-
-struct Unkov026_020d166c {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov026_020d1720 {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unkov026_020d1728Z {
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 mUnk_04;
@@ -256,6 +154,9 @@ struct Unkov026_020d1cd4Z {
 void func_ov026_020d0d84(struct Unkov026_020d0d84Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 void func_ov026_020d0e24(struct Unkov026_020d0e24Z *a0, s32 a1, s32 a2);
 void func_ov026_020d0ee4(struct Unkov026_020d0ee4Z *a0, s32 a1);
+struct Unkov026_020d14a8_2 *func_ov026_020d14a8(struct Unkov026_020d14a8_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
+                                                s32 a6, s32 a7, s32 a8);
+void func_ov026_020d1674(struct Unkov026_020d1674Z *a0);
 struct Unkov026_020d1728Z *func_ov026_020d1728(struct Unkov026_020d1728Z *a0);
 void func_ov026_020d178c(void *a0);
 void func_ov026_020d1790(struct Unkov026_020d1cd4Z *a0, void *a1, struct Unk02016c84Y *a2, s32 a3, s32 a4, s32 a5);

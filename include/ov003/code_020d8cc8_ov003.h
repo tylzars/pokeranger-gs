@@ -3,6 +3,10 @@
 #include "types.h"
 #include "ov003/code_020d55cc.h"
 
+struct Unkov003_020d9744;
+struct Unkov003_020d9594;
+struct Unkov003_020d9518;
+struct Unkov003_020d7df0;
 struct Unk02009370;
 class UnkStruct_020d7914;
 class UnkStruct_020d98c8;
@@ -49,5 +53,9 @@ struct Unkov003_020d8ee0Z {
     /* 8 */ u8 mUnk_08;
 };
 
+void func_ov003_020d8cc8(struct Unkov003_020d7df0 *a0);
 void func_ov003_020d8ee0(UnkStruct_020d7914 *a0);
+void func_ov003_020d9518(struct Unkov003_020d9518 *a0);
+void func_ov003_020d9594(struct Unkov003_020d9594 *a0);
 void func_ov003_020d96ec(UnkStruct_020d7914 *a0);
+void func_ov003_020d9744(struct Unkov003_020d9744 *a0, s32 a1);

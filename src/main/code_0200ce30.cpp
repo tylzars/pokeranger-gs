@@ -35,6 +35,7 @@
 #include "code_02069ccc.h"
 #include "unk_virtuals.h"
 #include "main/code_0200ab40.h"
+#include "code_020778d4.h"
 
 char data_020a26d8[12] = "InitSystem";
 char data_020a2704[12] = "%s/%s.acf";
@@ -407,7 +408,7 @@ struct Unk0200d5ac {
 s32 func_0200d5ac(struct Unk0200d5ac *a0) {
     s32 v1;
 
-    if (((s32(*)(...)) func_02069d64)(a0->mUnk_0c, &a0->mUnk_18) == 0) {
+    if (func_02069d64((NNSG2dBinaryFileHeader *) a0->mUnk_0c, (s32 *) &a0->mUnk_18) == 0) {
         v1 = 0;
         a0->mUnk_18 = v1;
     } else {
@@ -464,7 +465,7 @@ void UnkStruct_0200d5ec::func_0200d668(struct Unk0200d668 *a1) {
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 0);
     func_0200998c((s32 *) &data_020aa7a0);
     func_02001e10((s32 *) &data_020aa2c4);
-    func_02001e44((s32 *) &data_020aa2c4, func_0200de38);
+    func_02001e44((s32) &data_020aa2c4, (s32) func_0200de38);
     func_02009aa0((s32 *) &data_020aa7a0);
     OS_WaitVBlankIntr();
     func_02009db0((s32 *) &data_020aa7a0);
@@ -477,7 +478,7 @@ void UnkStruct_0200d5ec::func_0200d668(struct Unk0200d668 *a1) {
     for (v2 = 0; v2 < a1->mUnk_08; v2++) {
         if (a1->mUnk_0c[v2] != 0) {
             OS_SPrintf(v1, data_020a2704, a1->mUnk_10, a1->mUnk_0c[v2]);
-            func_02002254((UnkStruct_02002190 *) &mUnk_04, v2, v1, 0);
+            func_02002254((struct Unk02002218 *) &mUnk_04, v2, (char *) v1, 0);
         }
     }
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, (u8 *) data_020a2710, 0x145, (u8 *) data_020a26d8);
@@ -493,7 +494,7 @@ void UnkStruct_0200d5ec::func_0200d668(struct Unk0200d668 *a1) {
     func_02008dd8(&data_020aa714, 1, 0x1000117);
     func_02009080(&data_020aa770);
     func_0204efcc(&data_020bd2ac, -1);
-    func_02022848(func_020227d8());
+    func_02022848((struct Unk02022848Z *) func_020227d8());
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);
     func_02022474((UnkStruct_020b61b0 *) &data_020b61b0);
     data_020b61b0.func_020225d8(0);
@@ -503,7 +504,7 @@ void UnkStruct_0200d5ec::func_0200d668(struct Unk0200d668 *a1) {
     func_02005f98((s32) func_0200da20);
     OS_CreateThread(&data_020ab4c8, (void (*)(void *)) func_0200dec4, &data_020ab588, (u8 *) data_020ab4b8 + 0x200,
                     0x200, 2);
-    func_020778d4(&data_020ab4c8, 0x40);
+    func_020778d4((struct Unk020778d4 *) &data_020ab4c8, 0x40);
 }
 
 void func_0200da20(void) {

@@ -1,10 +1,10 @@
 #include "code_0229f438.h"
 #include "code_0229f508.h"
 #include "code_0229fcb8.h"
+#include "code_0229dd2c.h"
 
 s32 func_ov004_0229dce0(SOCLiSocketCommandPipe *pipe, SOCLiCommandPacket *packet);
 SOCLiCommandPacket *func_ov004_0229dc6c(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
-void func_ov004_0229dd2c(SOCLSocket *a0, SOCLiCommandPacket *a1);
 
 s32 func_ov004_0229f438(SOCLSocket *a0) {
     s32 v1;
@@ -43,6 +43,6 @@ s32 func_ov004_0229f438(SOCLSocket *a0) {
     }
     v4 = func_ov004_0229dc6c(SOCLi_CloseCallBack, a0, 1);
     v4->mResponse = 0;
-    func_ov004_0229dd2c(a0, v4);
+    func_ov004_0229dd2c(a0, (struct Unkov004_0229dce0 *) v4);
     return 0;
 }

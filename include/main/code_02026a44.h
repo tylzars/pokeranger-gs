@@ -298,4 +298,4 @@ public:
 
 UnkStruct_0203329c *func_02026a44(UnkStruct_020287f4 *a0, struct Unk02026a44 *a1);
 void func_02026cac(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_02026ee0(UnkStruct_020287f4 *a0, s32 a1, s32 a2);
+s32 func_02026ee0(UnkStruct_020287f4 *p, s32 a1, s32 a2);

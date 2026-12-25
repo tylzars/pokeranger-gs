@@ -1,5 +1,9 @@
 #include "ov002/code_02116a40.h"
 #include "main/code_0200148c.h"
+#include "main/code_0201c47c.h"
+#include "main/code_0205aab0.h"
+#include "main/code_0205c43c.h"
+#include "main/code_0205d0e8.h"
 
 s32 UnkStruct_02116418::func_v2() {
     data_020aa0f4.func_0200148c();

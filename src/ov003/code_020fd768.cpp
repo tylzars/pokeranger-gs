@@ -6,6 +6,7 @@
 #include "ov003/code_020edb9c.h"
 #include "ov003/code_020f26f4.h"
 #include "ov003/code_020f752c.h"
+#include "main/code_02013b3c.h"
 
 #pragma push
 #pragma opt_propagation off

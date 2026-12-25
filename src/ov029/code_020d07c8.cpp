@@ -35,21 +35,21 @@ void func_ov029_020d07c8(void) {
     struct Unk02009e34 sp20;
     Unk02009e6c sp4;
 
-    ((s32(*)(...)) func_02009aa0)(((s32 *) &data_020aa7a0));
-    ((s32(*)(...)) GX_SetGraphicsMode)(1, 0, 1);
-    ((s32(*)(...)) func_02009dd0)(((s32 *) &data_020aa7a0), 3);
-    ((s32(*)(...)) func_02009de4)(((s32 *) &data_020aa7a0), 0x40);
-    ((s32(*)(...)) func_02073708)(0x10);
-    ((s32(*)(...)) GX_SetBankForBG)(0x20);
-    ((s32(*)(...)) GX_SetBankForSubBG)(4);
+    func_02009aa0(((s32 *) &data_020aa7a0));
+    GX_SetGraphicsMode(1, 0, 1);
+    func_02009dd0(((s32 *) &data_020aa7a0), 3);
+    func_02009de4(((s32 *) &data_020aa7a0), 0x40);
+    func_02073708(0x10);
+    GX_SetBankForBG(0x20);
+    GX_SetBankForSubBG(4);
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x400;
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1200;
-    ((s32(*)(...)) G2x_SetBlendAlpha_)(0x4000050, 0, 0, 0, 0);
-    ((s32(*)(...)) G3X_SetClearColor)(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
+    G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
+    G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     *(volatile s32 *) 0x4000580 = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
-    ((s32(*)(...)) func_02009db0)(((s32 *) &data_020aa7a0));
-    ((s32(*)(...)) func_020094f8)(1, 1);
+    func_02009db0(((s32 *) &data_020aa7a0));
+    func_020094f8(1, 1);
     func_02009e34(&sp20);
     func_02009e64(&sp20, 4);
     sp4.func_02009e6c_inline();
@@ -60,7 +60,7 @@ void func_ov029_020d07c8(void) {
     sp4.mUnk_10 = 0;
     func_02009e6c(&sp20, &sp4);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
-    ((s32(*)(...)) func_02009e60)(&sp20);
+    func_02009e60((u8 *) &sp20);
 }
 
 void UnkStruct_ov029_020d1098::func_v12() {
@@ -115,17 +115,11 @@ s32 func_ov029_020d0960(struct Unkov029_020d0960 *a0) {
 }
 
 void UnkStruct_ov029_020d1098::func_v3() {
-    func_0201dd18((struct Unk0201d6b4 *) &data_020b4da4);
+    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
 
 void UnkStruct_ov029_020d1098::func_v7(s32 a1) {
     func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }
-
-struct Unk02009064_68 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_68 *mUnk_28;
-    /* 2c */ struct Unk02009064_68 *mUnk_2c;
-};
 
 UnkStruct_ov029_020d1098::~UnkStruct_ov029_020d1098() {}

@@ -6,6 +6,10 @@
 #include "registers.h"
 #include "types.h"
 #include "main/code_0200148c.h"
+#include "main/code_0200910c.h"
+#include "main/code_02016094.h"
+#include "main/code_02016d6c.h"
+#include "main/code_02022580.h"
 
 s32 UnkStruct_ov020_020d00c0::func_v2() {
     UnkStruct_020b617c *v1 = &data_020b617c;
@@ -48,7 +52,7 @@ s32 UnkStruct_ov020_020d00c0::func_v2() {
                 func_ov020_020d2100(this);
                 v1->func_0202208c(0xe7);
             }
-            func_ov020_020d1fe4(this, mUnk_23a0, -1, -1);
+            func_ov020_020d1fe4((struct Unkov020_020d1fe4_2 *) this, mUnk_23a0, -1, -1);
             mUnk_23a4 = -1;
         }
     } else if (mUnk_10 == 1) {

@@ -1,10 +1,9 @@
 #include "types.h"
 #include "code_0207e9c4.h"
+#include "code_0207e5e0.h"
+#include "code_0207e930.h"
 
 extern const struct Unk0207e9c4 data_020a18f4[3];
-void DGT_Hash2Reset(void *context);
-void func_0207e5e0(void *context, const void *input, s32 length);
-void func_0207e734(void *context, void *digest);
 
 const struct Unk0207e9c4 data_020a18f4[3] = {{0x14, 0x40, NULL, NULL, NULL, NULL, NULL}, {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}, {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
 
@@ -18,8 +17,8 @@ void func_0207e930(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     v1->mUnk_00 = data_020a18f4[0];
     sp8.mUnk_00.mUnk_08 = sp38;
     sp8.mUnk_00.mUnk_0c = sp24;
-    sp8.mUnk_00.mUnk_10 = DGT_Hash2Reset;
-    sp8.mUnk_00.mUnk_14 = func_0207e5e0;
-    sp8.mUnk_00.mUnk_18 = func_0207e734;
+    sp8.mUnk_00.mUnk_10 = (void (*)(void *)) DGT_Hash2Reset;
+    sp8.mUnk_00.mUnk_14 = (void (*)(void *, const void *, s32)) func_0207e5e0;
+    sp8.mUnk_00.mUnk_18 = (void (*)(void *, void *)) func_0207e734;
     func_0207e9c4((void *) a0, (const void *) a1, a2, (const u8 *) a3, a4, v1);
 }

@@ -1,8 +1,8 @@
 #include "ov004/link_message_update.h"
 #include "types.h"
+#include "ov004/code_02281b5c.h"
 
 u8 IsBlendBrightnessFadeSlotBusy(int screen);
-void func_ov004_02281b5c(void (*callback)(void));
 void SetChildWaitCallback(void *callback);
 void LinkMessageResultCallback(int callbackResult);
 void func_ov004_02283f2c(void);

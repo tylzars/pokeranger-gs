@@ -137,7 +137,7 @@ struct Unk0206149cW {
 };
 
 extern s32 data_020a8c90[];
-struct Unk0206149cW *func_0203f478(...);
+s32 func_0203f478(...);
 
 struct Unk02009064_3 {
     /* 00 */ u8 pad_00[0x28];
@@ -146,7 +146,7 @@ struct Unk02009064_3 {
 };
 
 s32 func_02061928(s32 a0) {
-    ((struct Unk02009064_3 * (*) (...)) func_0200119c)(a0);
+    func_0200119c((void *) a0);
     return a0;
 }
 
@@ -272,7 +272,7 @@ UnkStruct_020a91cc::~UnkStruct_020a91cc() {}
 void func_02061d00(void) {}
 
 s32 func_02061d04(s32 a0) {
-    ((struct Unk02009064_3 * (*) (...)) func_0200119c)(a0);
+    func_0200119c((void *) a0);
     return a0;
 }
 
@@ -309,7 +309,7 @@ void UnkStruct_02061d18::func_v9() {
 void UnkStruct_02061d18::func_v10() {
     func_02002960((struct Unk02002960Z *) (*(s32 *) ((u8 *) &data_020aa2d4)), 0, (u8 *) data_020a92f0, 0x2f,
                   (u8 *) data_020a9250);
-    func_0201620c((struct Unk0201620cY *) ((s32) this + 0x10), 1, 0);
+    func_0201620c((struct Unk020161dc_5 *) ((s32) this + 0x10), 1, 0);
     mUnk_239c->func_0202210c();
     func_v22();
     mUnk_23a8 = 1;
@@ -367,8 +367,8 @@ struct Unk02061ef8B {
 };
 
 void func_02061ef8(struct Unk02061ef8_2 *a0) {
-    ((s32(*)(...)) func_02017d5c)(&a0->mUnk_10);
-    ((struct Unk02009064_3 * (*) (...)) func_02009094)(a0->mUnk_2398);
+    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_10);
+    func_02009094((struct Unk02009064 *) a0->mUnk_2398);
     ((UnkVirtuals *) a0)->func_v23();
 }
 

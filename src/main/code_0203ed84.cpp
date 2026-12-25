@@ -170,14 +170,8 @@ void func_0203f0f0(struct Unk0203f0bc *a0, s32 a1, s32 a2) {
 
 UnkStruct_020b6d20::~UnkStruct_020b6d20() {}
 
-struct Unk02009064_82 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_82 *mUnk_28;
-    /* 2c */ struct Unk02009064_82 *mUnk_2c;
-};
-
 s32 func_0203f1d4(s32 a0) {
-    ((struct Unk02009064_82 * (*) (...)) func_0200119c)(a0);
+    func_0200119c((void *) a0);
     return a0;
 }
 
@@ -233,7 +227,7 @@ void UnkStruct_0203f3b8::func_0203f420() {
 
 void *UnkStruct_0203f3b8::func_0203f478(s32 a1) {
     if (mUnk_04 != 0 && a1 < mUnk_08) {
-        return func_02022754((struct Unk0202272c *) &mUnk_0c, a1);
+        return func_02022754((struct Unk020bcf34_2 *) &mUnk_0c, a1);
     }
     return 0;
 }

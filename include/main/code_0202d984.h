@@ -4,6 +4,7 @@
 #include "main/code_02022580.h"
 #include "main/code_02028e3c.h"
 
+struct Unk0202dae4Z;
 class UnkStruct_0202d9c8;
 struct Unk020291bcB;
 struct Unk02029290;
@@ -119,6 +120,6 @@ public:
     /* 1f8 */ u8 pad_1f8[0x50];
 };
 
-void func_0202dae4(UnkStruct_0202d9c8 *a0, struct Unk0202da6cB *a1);
+void func_0202dae4(UnkStruct_0202d9c8 *a0, struct Unk0202dae4Z *a1);
 s32 func_0202e204(struct Unk0202e204C **a0, struct Unk0202e204D **a1);
 void func_0202e3fc(UnkStruct_0202d9c8 *a0, s32 a1, struct Unk0202e3fc *a2, s32 a3);

@@ -1,4 +1,5 @@
 #include "code_0206f00c.h"
+#include "code_0206cccc.h"
 
 void func_0206cd80(NNSSndHandle *handle, s32 archive, s32 index);
 void func_0206cc8c(NNSSndHandle *handle, s32 volume);
@@ -6,7 +7,6 @@ void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, void *data, u32 offset, SNDBan
 void func_0206d05c(NNSSndSeqPlayer *seq);
 NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority);
 void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq);
-void func_0206cccc(NNSSndHandle *handle, s32 priority);
 NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, SNDBankData **pData);
 void func_0206cd5c(NNSSndHandle *a0, s32 a1);
 NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, NNSSndSeqData **pData);

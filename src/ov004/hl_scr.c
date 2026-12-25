@@ -6,11 +6,13 @@
 #include "types.h"
 #include "code_02079c48.h"
 
+struct Unkov004_02297f74_2;
+struct Unkov004_02297f74_2 *func_ov004_022988b4(u32 a0, s32 a1, void *a2, u32 a3);
+void func_ov004_0229895c(u32 a0, TaskEntry *a1);
+
 extern void *gHlScr;
-void func_ov004_0229895c(u32 listIndex, TaskEntry *entry);
 ApWorkCopy *GetApWorkCopy(void);
 void MIi_CpuCopyFast(const void *src, void *dest, u32 size);
-TaskEntry *func_ov004_022988b4(u32 listIndex, TaskCallback function, void *arg, u32 priority);
 u8 *BuildFilePathWithLanguage(const char *path);
 void *LoadFile(const u8 *path, u32 *outSize, s32 alignment);
 void DeleteLoadedFile(void *block, ...);
@@ -22,7 +24,7 @@ void LoadHlScr(int scrIndex) {
     file = LoadFile(BuildFilePathWithLanguage(gHlNscNames[scrIndex]), NULL, 4);
     MIi_CpuCopyFast(file, gHlScr, 0xc0);
     DeleteLoadedFile(file);
-    func_ov004_022988b4(1, UploadHlScr, NULL, 0x78);
+    func_ov004_022988b4((u32) 1, (s32) UploadHlScr, NULL, (u32) 0x78);
 }
 
 void LoadHlSetScr(void) {

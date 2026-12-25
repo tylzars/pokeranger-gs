@@ -2,6 +2,7 @@
 #include "main/code_02023f64.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "unk_virtuals.h"
+#include "ov003/code_020f67e4.h"
 
 struct Unk02013d90_78 {
     /* 00 */ s32 mUnk_00;

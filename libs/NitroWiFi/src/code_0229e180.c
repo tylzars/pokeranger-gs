@@ -4,8 +4,8 @@
 #include "code_02077c2c.h"
 #include "code_02077ebc.h"
 #include "code_0229dfb4.h"
+#include "code_0229ddd4.h"
 
-void func_ov004_0229ddec(void *queueArgument);
 
 u8 *SOCLi_InitCommandPipe(u8 *messages, SOCLiSocketCommandPipe *pipe, SOCLSocketCommandPipeParam *param) {
     u8 *stackBottom;
@@ -13,7 +13,7 @@ u8 *SOCLi_InitCommandPipe(u8 *messages, SOCLiSocketCommandPipe *pipe, SOCLSocket
     stackBottom = messages + SOCLi_GetSizeCommandPipe(param);
     OS_InitMessageQueue(&pipe->mQueue, (void **) messages, param->mQueueMax);
     OS_InitMutex(&pipe->mInUse);
-    OS_CreateThread(&pipe->mThread, func_ov004_0229ddec, pipe, stackBottom, param->mStackSize, param->mPriority);
+    OS_CreateThread(&pipe->mThread, (void(*)(void *)) func_ov004_0229ddec, pipe, stackBottom, param->mStackSize, param->mPriority);
     OS_WakeupThreadDirect(&pipe->mThread);
     return stackBottom;
 }

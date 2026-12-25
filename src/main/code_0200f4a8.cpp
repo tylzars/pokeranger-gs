@@ -32,7 +32,7 @@ UnkStruct_0201032c **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B *
     d += a2->mUnk_0a * 4;
     for (u32 i = 0; i < a2->mUnk_0a; i++) {
         if (a4 & a2->mUnk_1c[i].mUnk_00) {
-            d += func_02003094(a1, b + i);
+            d += func_02003094((struct Unk0201025c **) a1, b + i);
         }
     }
     NNSG2dCellDataBank **e = (NNSG2dCellDataBank **) func_020010ec(d, -4);
@@ -81,7 +81,7 @@ UnkStruct_0201032c **func_0200f4a8(struct Unk0200ed34 *a0, struct Unk02003040B *
                         func_0200c4c4(&data_020ab014, a0->mUnk_20[m].mUnk_00, (a5 & 0x10) != 0, 0, 0);
                     }
                 }
-                g += func_02003094(a1, b + i);
+                g += func_02003094((struct Unk0201025c **) a1, b + i);
                 a7[i] = k;
                 k++;
             }

@@ -1,5 +1,11 @@
 #include "ov002/code_020d1cec.h"
 #include "main/code_0204e55c.h"
+#include "code_0208cf78.h"
+#include "main/code_0205b768.h"
+#include "ov002/code_020d1b80_ov002.h"
+#include "ov002/code_020d2f50.h"
+#include "ov002/code_020d8404_ov002.h"
+#include "ov002/code_020f99b4.h"
 
 char data_ov002_02120898[16] = "LoadResource";
 char data_ov002_02120918[16] = "sGameOverSea";
@@ -20,14 +26,14 @@ static inline BOOL func_ov002_020d1cec_inline6(s32 a) {
 void UnkStruct_ov002_021208d0::func_v10() {
     s32 a = 0xdeff4d;
     FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
-    a += (~(u32) func_ov002_020d3758 == func_ov000_020d0460(func_ov002_020d1b80, func_ov002_020d3758, 0)) * 0x3a1;
+    a += (~(u32) func_ov002_020d3758 == func_ov000_020d0460((void(*)(void)) func_ov002_020d1b80, func_ov002_020d3758, 0)) * 0x3a1;
     func_02002960(data_020aa2d4, 0, data_ov002_02120908, 233, data_ov002_02120898);
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x100010a);
-    a -= (~(u32) func_ov002_020d3778 == func_ov000_020d0514(func_ov002_020d1b80, func_ov002_020d3778, 0)) * 0x40d9a;
+    a -= (~(u32) func_ov002_020d3778 == func_ov000_020d0514((void(*)(void)) func_ov002_020d1b80, (void(*)(void)) func_ov002_020d3778, 0)) * 0x40d9a;
     data_020aa770.func_0200910c(0x10000e4);
     data_020aa770.func_0200910c(0x1000106);
-    a += (~(u32) func_ov002_020d3758 == func_ov000_020d0550(func_ov002_020d1b80, func_ov002_020d3758, 0)) * 0xf43;
+    a += (~(u32) func_ov002_020d3758 == func_ov000_020d0550((void(*)(void)) func_ov002_020d1b80, func_ov002_020d3758, 0)) * 0xf43;
     data_020aa770.func_0200910c(0x1000109);
     data_020aa770.func_0200910c(0x100003d);
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
@@ -52,9 +58,9 @@ void UnkStruct_ov002_021208d0::func_v10() {
     BOOL h = u->mUnk_00_2;
     if (u->func_ov002_020d1cec_inline4() == 0 && !e->mUnk_08_3) {
         if (c->mUnk_05 == 1 || (u->mUnk_2e == 2 && u->mUnk_00_7)) {
-            func_0208cf78(f, data_ov002_02120918, 32);
+            func_0208cf78((u8 *) f, (s8 *) data_ov002_02120918, 32);
         } else {
-            func_0208cf78(f, data_ov002_02120928, 32);
+            func_0208cf78((u8 *) f, (s8 *) data_ov002_02120928, 32);
             data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
         }
         h = TRUE;

@@ -61,7 +61,7 @@ void func_ov004_02288620(void) {
         b20.mX = v3;
         func_ov004_0229701c(gEditAddr->mBgTextCanvas, v3, b20.mY, b20.mWidth, b20.mHeight, 2, 0x480, b16);
     }
-    func_ov004_02297188(gEditAddr->mBgTextCanvas);
+    func_ov004_02297188((struct Unkov004_02296dfc_4 *) gEditAddr->mBgTextCanvas);
 }
 
 static inline void func_ov004_022886e4_inline(OamEntry *a0, s32 a1, s32 a2) {

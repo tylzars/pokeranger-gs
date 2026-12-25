@@ -8,6 +8,7 @@
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
 #include "unk_virtuals.h"
+#include "main/code_02013b3c.h"
 
 extern UnkStruct_020d3fe4 *data_ov002_021260e0;
 
@@ -111,7 +112,7 @@ void UnkStruct_020f63c8::func_v2(s32 a1) {
     if (func_ov002_020e9be0_inline(1) && func_v24()) {
         v9 = (*(s32 *) ((u8 *) this + 0xa8) >> 12) % func_v25();
         if (mUnk_7b9 != 0 && v9 == 0) {
-            func_ov002_020f7a40(this, 1, 1);
+            func_ov002_020f7a40((struct Unkov002_020f7a40Y *) this, 1, 1);
         }
         mUnk_7b9 = v9;
     } else {

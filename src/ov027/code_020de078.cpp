@@ -24,6 +24,8 @@
 #include "ov027/code_020e7c50.h"
 #include "ov027/code_020e8844.h"
 #include "vram_bank_assign_reset_and_disable.h"
+#include "ov027/code_020d68c0.h"
+#include "main/code_02016d6c.h"
 
 s32 UnkStruct_020dae58::func_ov027_020de078() {
     return mUnk_2418;
@@ -185,7 +187,7 @@ void UnkStruct_020dae58::func_v22() {
     mUnk_241c->func_ov027_020e92e0();
     UnkStruct_ov027_020d68c0 *v14 = (UnkStruct_ov027_020d68c0 *) func_02001164(0x16c);
     if (v14 != 0) {
-        v14 = func_ov027_020d68c0(v14, this);
+        v14 = (UnkStruct_ov027_020d68c0 *) func_ov027_020d68c0((struct Unkov027_020d68c0 *) v14, (s32) this);
     }
     mUnk_2420 = (UnkStruct_ov027_020d68c0 *) v14;
     UnkStruct_ov027_020d801c *v15 = (UnkStruct_ov027_020d801c *) func_02001164(0x408);

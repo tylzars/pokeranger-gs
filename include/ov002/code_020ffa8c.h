@@ -4,6 +4,7 @@
 #include "main/code_02012314.h"
 #include "ov002/code_020d6408_types.h"
 
+struct Unkov002_02100188Y;
 class UnkStruct_020f80d0;
 struct Unkov002_020ffb2c_2;
 
@@ -113,6 +114,7 @@ void func_ov002_02100678(struct Unkov002_02100678Y *a0);
 void func_ov002_020ffb2c(struct Unkov002_020ffb2c_2 *a0);
 struct Unkov002_020ffae4_8;
 s32 func_ov002_020ffbe0(struct Unkov002_020ffae4_8 *a0);
+void func_ov002_02100188(struct Unkov002_02100188Y *a0, s32 a1);
 
 struct UnkStruct_020ffbc8 {
     UnkStruct_020ffbc8();

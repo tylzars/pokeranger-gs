@@ -6,6 +6,12 @@
 #include "main/code_0204f000.h"
 #include "ov002/code_020d6408_types.h"
 
+struct Unkov025_020d25f8_2;
+struct Unkov025_020d24b4Y;
+struct Unkov025_020d2060_2;
+struct Unkov025_020d1f4c;
+struct Unkov025_020d1bf4;
+struct Unkov025_020d1bf4B;
 struct Unk020031ac;
 
 class UnkStruct_ov025_020d2a84 : public UnkStruct_020103f4 {
@@ -98,20 +104,23 @@ struct Unkov025_020d25f8 {
 extern u8 data_ov025_020d2adc[];
 extern s8 data_ov025_020d2ae4[];
 
+void func_ov025_020d1bf4(struct Unkov025_020d1bf4 *a0, struct Unkov025_020d1bf4B *a1, s32 a2, s32 a3);
 void func_ov025_020d1d0c(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
 void func_ov025_020d1d50(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
 void func_ov025_020d1dd4(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
 void func_ov025_020d1e60(UnkStruct_ov025_020d15fc *a0, s32 a1, s32 a2);
-void func_ov025_020d1f4c(UnkStruct_ov025_020d15fc *a0, s32 a1);
+void func_ov025_020d1f4c(struct Unkov025_020d1f4c *a0, s32 a1);
 void func_ov025_020d1ff0(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d2028(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d205c(struct Unkov025_020d1fc8 *a0);
-void func_ov025_020d2060(struct Unkov025_020d1fc8 *a0);
+void func_ov025_020d2060(struct Unkov025_020d2060_2 *a0);
 void func_ov025_020d2168(struct Unkov025_020d1fc8 *a0);
 void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov025_020d2454(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov025_020d2470(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+s32 func_ov025_020d24b4(s32 a0, struct Unkov025_020d24b4Y *a1, s32 a2, s32 a3);
+void func_ov025_020d253c(s32 a0, s32 a1);
 void func_ov025_020d2570(struct Unkov025_020d25f8 *a0);
 void func_ov025_020d257c(struct Unkov025_020d25f8 *a0);
 void func_ov025_020d25c8(struct Unkov025_020d25f8 *a0, s8 *a1);
-s32 func_ov025_020d25f8(struct Unkov025_020d25f8 *a0);
+s32 func_ov025_020d25f8(struct Unkov025_020d25f8_2 *a0);
