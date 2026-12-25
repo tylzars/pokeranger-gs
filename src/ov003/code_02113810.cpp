@@ -125,7 +125,7 @@ s32 CSkyUpperEventFlight::func_v7() {
     s32 v2 = v1 + 0x178;
     v3 = 0;
     do {
-        if (*(s32 *) ((u8 *) v1 + 0x174) == 1) {
+        if (((CSkyUpperEventFlight *) v1)->mUnk_174[0].mUnk_00 == 1) {
             func_0200b2c0((struct Unk0200b2c0_2 *) v2);
         }
         v3++;
@@ -147,17 +147,17 @@ void CSkyUpperFreeMap::func_v3() {
     GXS_SetGraphicsMode(0);
     func_02073f6c(0x100);
     GX_SetBankForSubBG(0x80);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xe00;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
 }
 
 void CSkyUpperFreeMap::func_v4() {
-    (*(s32 *) ((u8 *) this + 0x60)) = 0;
+    mUnk_60 = 0;
 }
 
 struct Unkov003_02113c1c {

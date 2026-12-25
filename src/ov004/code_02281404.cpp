@@ -41,6 +41,7 @@
 #include "code_0226f19c.h"
 #include "ov004/code_02290e18.h"
 #include "ov004/code_02297854.h"
+#include "registers.h"
 
 struct Unkov004_022f2d06_2 {
     /* 00 */ u16 mUnk_00;
@@ -133,7 +134,7 @@ void func_ov004_022814c4(void) {
     MIi_CpuClear16(0, &sp0, 0x104);
     *(u8 *) &sp0.mUnk_00 = 0x50;
     sp0.mUnk_02 = 0xc;
-    ((struct Unkov004_022f2d06_2 * (*) (...)) MI_CpuCopy8)(data_ov004_022af8d8, sp4, 0xc);
+    MI_CpuCopy8(data_ov004_022af8d8, sp4, 0xc);
     v1 = &sp0;
     data_ov004_022f19a4.mUnk_04->mUnk_00 = 3;
     struct Unkov004_022814c4_2 *v2 = data_ov004_022f19a4.mUnk_04;
@@ -259,22 +260,23 @@ struct Unkov004_022f1998 *func_ov004_022817c4(void) {
     s32 v2;
     s32 sp0;
 
-    v1 = *(vu16 *) 0x4000208;
-    *(vu16 *) 0x4000208 = 0;
-    ((s32(*)(...)) GX_DispOff)(0, v1);
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x10000;
+    v1 = reg_OS_IME;
+    reg_OS_IME = 0;
+    GX_DispOff();
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x10000;
     if (func_02078934() == 0) {
         func_020793c0();
     }
     if (func_02078b28() == 0) {
         func_020793c0();
     }
-    ((s32(*)(...)) func_02072fbc)(GX_VBlankIntr(0));
+    GX_VBlankIntr(0);
+    func_02072fbc();
     FS_Init(-1);
     TP_Init();
     RTC_Init();
     GX_DispOff();
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x10000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x10000;
     SaveBankSettingsAndClearVram();
     CreateExpHeapOverBuffer((void *) (*(struct Unkov004_022f19ac_2 *) &data_ov004_022f19ac).mUnk_04);
     func_ov004_02297e1c();
@@ -293,58 +295,58 @@ s32 func_ov004_0228188c(void) {
     GX_SetBankForBG(1);
     func_02073708(2);
     GX_SetGraphicsMode(1, 0, 0);
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     GXx_SetMasterBrightness_((vu16 *) 0x400006c, 0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10 | 0x200000;
-    *(vu16 *) 0x4000008 = *(vu16 *) 0x4000008 & ~0x40;
-    *(vu16 *) 0x400000a = *(vu16 *) 0x400000a & ~0x40;
-    *(vu16 *) 0x400000c = *(vu16 *) 0x400000c & ~0x40;
-    *(vu16 *) 0x400000e = *(vu16 *) 0x400000e & ~0x40;
-    *(volatile s32 *) 0x4000010 = 0;
-    *(volatile s32 *) 0x4000014 = 0;
-    *(volatile s32 *) 0x4000018 = 0;
-    *(volatile s32 *) 0x400001c = 0;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10 | 0x200000;
+    reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
+    reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
+    reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
+    reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
+    reg_G2_BG0OFS = 0;
+    reg_G2_BG1OFS = 0;
+    reg_G2_BG2OFS = 0;
+    reg_G2_BG3OFS = 0;
     G2x_SetBlendBrightness_((vu16 *) 0x4000050, 0x3f, 0x10);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
     ((s32(*)(...)) GXS_SetGraphicsMode)(0);
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1f00;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     GXx_SetMasterBrightness_((vu16 *) 0x400106c, 0);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
-    *(vu16 *) 0x4001008 = *(vu16 *) 0x4001008 & ~0x40;
-    *(vu16 *) 0x400100a = *(vu16 *) 0x400100a & ~0x40;
-    *(vu16 *) 0x400100c = *(vu16 *) 0x400100c & ~0x40;
-    *(vu16 *) 0x400100e = *(vu16 *) 0x400100e & ~0x40;
-    *(volatile s32 *) 0x4001010 = 0;
-    *(volatile s32 *) 0x4001014 = 0;
-    *(volatile s32 *) 0x4001018 = 0;
-    *(volatile s32 *) 0x400101c = 0;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
+    reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
+    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+    reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
+    reg_G2S_DB_BG0OFS = 0;
+    reg_G2S_DB_BG1OFS = 0;
+    reg_G2S_DB_BG2OFS = 0;
+    reg_G2S_DB_BG3OFS = 0;
     G2x_SetBlendBrightness_((vu16 *) 0x4001050, 0x3f, 0x10);
-    *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & 0x43) | 0xc00;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x108 | 0xc00;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0xe10;
-    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | 0xf10;
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & 0x43) | 0xc00;
-    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & 0x43) | 0xd00;
-    *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & 0x43) | 0xe00;
-    *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & 0x43) | 0xf00;
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x38000000;
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x7000000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0xc00;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x108 | 0xc00;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xe10;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0xf10;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc00;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0xd00;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xe00;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0xf00;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_ov004_022969a4();
     func_ov004_02297fc4();
     InitObjCharRanges();
     InitOamRanges();
     GX_DispOn();
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x10000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x10000;
     return GX_VBlankIntr(1);
 }
 
 void func_ov004_02281b04(void) {
     GX_DispOff();
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x10000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x10000;
     func_ov004_02298698();
     PM_SetLCDPower(1);
     ReleaseKeyTouchInput();

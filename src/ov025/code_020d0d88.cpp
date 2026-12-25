@@ -19,7 +19,6 @@
 #include "main/code_02012fe8.h"
 #include "fixed_arctangent.h"
 #include "code_02070df0.h"
-#include "unk_virtuals.h"
 #include "main/code_0200e724.h"
 #include "main/code_0204f000.h"
 #include "code_02070dfc.h"
@@ -114,13 +113,13 @@ struct Unkov025_020d0cdcB_2 {
 s32 func_ov025_020d0e30(struct Unkov025_020d0e30 *a0) {
     s32 v1;
     s32 v2;
-    struct Unkov025_020d0a98_3 *v3;
+    CDoubleScreenObject *v3;
 
     v1 = a0->mUnk_04 << 0xc;
     v2 = a0->mUnk_08 << 0xc;
-    v3 = (Unkov025_020d0a98_3 *) (func_ov025_020d0a98(a0->mUnk_00));
+    v3 = (CDoubleScreenObject *) (func_ov025_020d0a98(a0->mUnk_00));
     if (v3) {
-        ((UnkVirtuals *) v3)->func_v9(v1, v2);
+        v3->func_v9(v1, v2);
     }
     return 0;
 }
@@ -168,12 +167,12 @@ struct Unkov025_020d0f00 {
 
 s32 func_ov025_020d0f00(struct Unkov025_020d0f00 *a0) {
     s32 v1;
-    struct Unkov025_020d0a98_3 *v2;
+    CDoubleScreenObject *v2;
 
     v1 = a0->mUnk_04;
-    v2 = (Unkov025_020d0a98_3 *) (func_ov025_020d0a98(a0->mUnk_00));
+    v2 = (CDoubleScreenObject *) (func_ov025_020d0a98(a0->mUnk_00));
     if (v2) {
-        ((UnkVirtuals *) v2)->func_v5(v1, 0);
+        v2->func_v5(v1, 0);
     }
     return 0;
 }
@@ -514,7 +513,7 @@ void func_ov025_020d1404(struct Unkov025_020d1404Z_2 *a0) {
     while (v2 < a0->mUnk_04) {
         v3 = (struct Unkov025_020d1404X *) func_02012934((struct Unk02012934B *) a0, 0, 1);
         ((CDoubleScreenObject *) v3)->func_ov025_020d17a8();
-        ((UnkVirtuals *) v3)->func_v7();
+        ((CDoubleScreenObject *) v3)->func_v7();
         v3->mUnk_08 = 0;
         v3->mUnk_08 |= v2 | 0x10000000;
         v3->mUnk_1d2 = v1;
@@ -1089,8 +1088,8 @@ struct Unk020108b8_11 *func_ov025_020d1520(struct Unk020c15a8_12 *a0, s32 a1, s3
                       (void *) (struct Unk02010668_25 *) func_0200e724(
                           (struct Unk0200e724Z *) &data_ov025_020d2b10.mUnk_f4, a2, -1, 5, 0, 0, 0, 0, 0, 0),
                       0);
-        ((UnkVirtuals *) v1)->func_v6();
-        ((UnkVirtuals *) v1)->func_v5(1, 0);
+        ((CDoubleScreenObject *) v1)->func_v6();
+        ((CDoubleScreenObject *) v1)->func_v5(1, 0);
         v1->mUnk_1d4 = 1;
         v1->mUnk_1d8.mUnk_00 = 0;
         func_02010a04((CSkyCapturePokemon *) v1, 0, 0);

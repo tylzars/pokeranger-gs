@@ -470,7 +470,7 @@ void CEnvEffectBase::func_v17(s32 a1) {
     mUnk_14 = a1;
 }
 
-void CEnvEffectBase::func_v13(s32 a1) {}
+void CEnvEffectBase::func_v13(s32 a1, s32 a2) {}
 
 void CEnvEffectBase::func_v5(s32 a1) {
     mUnk_7c = a1;

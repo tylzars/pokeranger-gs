@@ -194,8 +194,7 @@ void CSkyObjMessage::func_ov003_02115eac(struct Unkov003_02106bbc_108 *a1, s32 a
 s32 func_ov003_02115ef0(struct Unkov003_02115bac_3 *a0, s32 a1) {
     s32 v1;
 
-    return func_0206ac44((NNSG2dFont *) func_02008fb8((s32) &data_020aa750, a0->mUnk_220), (v1 = a0->mUnk_230),
-                         (const u8 *) a1, 0);
+    return func_0206ac44(func_02008fb8(&data_020aa750, a0->mUnk_220), (v1 = a0->mUnk_230), (const u8 *) a1, 0);
 }
 
 s32 N14CSkyObjMessage11CDrawWindowE::func_v2(s32 a1, struct Unk020291bcB *a2) {
@@ -451,41 +450,19 @@ struct Unkov003_02104b60B_2 {
     /* 00 */ struct Unkov003_02104b60C_2 mUnk_00[1];
 };
 
-struct Unkov003_021162ccZ {
-    /* 00 */ s32 pad_00[4];
-};
-
-struct Unkov003_021162ccX {
-    /* 00 */ struct Unkov003_021162ccZ mUnk_00;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-s32 func_ov003_021162cc(struct Unkov003_0212653c_2 *a0, s32 a1, struct Unkov003_021162ccX a2) {
+s32 func_ov003_021162cc(struct Unkov003_0212653c_2 *a0, s32 a1, struct R02104bf0 a2, s32 a3, s32 a4) {
     if (a1 >= a0->mUnk_00) {
         return -1;
     }
-    ((void (*)(void *, s32, struct Unkov003_021162ccZ, s32, s32)) func_ov003_021165e8)(&a0->mUnk_04[a1], a1, a2.mUnk_00,
-                                                                                       a2.mUnk_10, a2.mUnk_14);
+    ((void (*)(void *, s32, struct R02104bf0, s32, s32)) func_ov003_021165e8)(&a0->mUnk_04[a1], a1, a2, a3, a4);
     return a1;
 }
 
-struct Unkov003_02116348Z {
-    /* 00 */ s32 pad_00[3];
-};
-
-struct Unkov003_02116348X {
-    /* 00 */ struct Unkov003_02116348Z mUnk_00;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-s32 func_ov003_02116348(struct Unkov003_0212653c_2 *a0, s32 a1, struct Unkov003_02116348X a2) {
+s32 func_ov003_02116348(struct Unkov003_0212653c_2 *a0, s32 a1, struct Vec3 a2, s32 a3, s32 a4) {
     if (a1 >= a0->mUnk_00) {
         return -1;
     }
-    ((void (*)(void *, s32, struct Unkov003_02116348Z, s32, s32)) func_ov003_02116654)(&a0->mUnk_04[a1], a1, a2.mUnk_00,
-                                                                                       a2.mUnk_0c, a2.mUnk_10);
+    ((void (*)(void *, s32, struct Vec3, s32, s32)) func_ov003_02116654)(&a0->mUnk_04[a1], a1, a2, a3, a4);
     return a1;
 }
 
@@ -499,17 +476,17 @@ s32 func_ov003_021163c4(struct Unkov003_0212653c *a0, s32 a1, s32 a2, s32 a3) {
 
 void func_ov003_021163f4(s32 a0) {
     s32 v1;
-    struct Unkov003_021162ccZ b0;
+    struct R02104bf0 b0;
 
     v1 = (s32) &b0;
-    ((struct Unkov003_021162ccZ *) v1)->pad_00[0] = 0;
-    ((struct Unkov003_021162ccZ *) v1)->pad_00[1] = 0;
-    ((struct Unkov003_021162ccZ *) v1)->pad_00[2] = 0;
-    ((struct Unkov003_021162ccZ *) v1)->pad_00[3] = 0;
+    ((struct R02104bf0 *) v1)->x = 0;
+    ((struct R02104bf0 *) v1)->y = 0;
+    ((struct R02104bf0 *) v1)->w = 0;
+    ((struct R02104bf0 *) v1)->h = 0;
     ((struct Unkov003_0211644c *) a0)->mUnk_00 = 0;
-    ((struct Unkov003_0211644c *) a0)->mUnk_04 = b0.pad_00[1];
-    ((struct Unkov003_0211644c *) a0)->mUnk_08 = b0.pad_00[2];
-    ((struct Unkov003_0211644c *) a0)->mUnk_0c = b0.pad_00[3];
+    ((struct Unkov003_0211644c *) a0)->mUnk_04 = b0.y;
+    ((struct Unkov003_0211644c *) a0)->mUnk_08 = b0.w;
+    ((struct Unkov003_0211644c *) a0)->mUnk_0c = b0.h;
     ((struct Unkov003_0211644c *) a0)->mUnk_10 = 0;
     ((struct Unkov003_0211644c *) a0)->mUnk_14 = 0;
     ((struct Unkov003_0211644c *) a0)->mUnk_250 = 2;

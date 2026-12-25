@@ -146,7 +146,7 @@ s32 func_ov020_020d17f4(struct Unkov020_020d17f4 *a0) {
     s32 v1;
     s32 v2;
 
-    func_02001d9c((s32) ((struct Unk020aa19c_5 *) &data_020aa19c));
+    data_020aa19c.func_02001d9c();
     v1 = a0->mUnk_23a8;
     v2 = func_0201692c((struct Unk020169a8Z *) a0->mUnk_14, 1);
     if (v2 >= 0xc && v2 < 0x4c) {
@@ -992,14 +992,14 @@ s32 func_ov020_020d1c00(s32 a0, s32 a1) {
     struct Unkov020_020d1c00B sp0 = {0,  2,  14, 26, 38, 50, 3,  15, 27, 39, 51, 4,  16,
                                      28, 40, 52, 6,  18, 30, 42, 54, 6,  18, 30, 42, 54};
 
-    v5 = *(s32 *) ((u8 *) a0 + 0x23a4);
+    v5 = ((CNameEntryScene *) a0)->mUnk_23a4;
     if (v5 == -1) {
         return 0;
     }
-    if (*(s32 *) ((u8 *) a0 + (v5 << 3) + 0x23b0) > 1) {
+    if (((CNameEntryScene *) a0)->mUnk_23b0[v5].mUnk_00 > 1) {
         return 0;
     }
-    v6 = *(s32 *) ((u8 *) a0 + (v5 << 3) + 0x23b4);
+    v6 = ((CNameEntryScene *) a0)->mUnk_23b0[v5].mUnk_04;
     if (v6 > 0x3c) {
         if (a1 == 0 && v6 > 0x50) {
             return v6 - 5;
@@ -1131,11 +1131,11 @@ void CNameEntryScene::func_ov020_020d2100() {
 
     v1 = mUnk_239c;
     for (v2 = 0; v2 < v1; v2++) {
-        func_02016c84((struct Unk02016c84Y *) (&(*(struct Unkov020_020d2100Z *) ((u8 *) this + 0x14))), 0, v2 + 1, 2);
+        func_02016c84((struct Unk02016c84Y *) &mUnk_14, 0, v2 + 1, 2);
         v1 = mUnk_239c;
     }
     v3 = mUnk_23a0;
-    v4 = &(*(struct Unkov020_020d2100Z *) ((u8 *) this + 0x14));
+    v4 = (struct Unkov020_020d2100Z *) &mUnk_14;
     if (v1 == v3) {
         func_02016c84((struct Unk02016c84Y *) v4, 0, v3, 3);
         return;

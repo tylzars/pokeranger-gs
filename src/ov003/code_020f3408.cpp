@@ -14,6 +14,7 @@
 #include "main/code_0201071c.h"
 #include "ov003/code_020f4420.h"
 #include "ov003/code_020d3f24.h"
+#include "ov003/code_020edb9c.h"
 #include "unk_virtuals.h"
 #include "ov003/code_020ef41c.h"
 #include "ov003/code_020d18d8.h"
@@ -123,8 +124,8 @@ void CCapturePokemonManage::func_v6(s32 a1) {
         if (v1->mUnk_21a == 2) {
             func_ov003_020f1d14((struct Unkov003_020f0fa4Z *) v1);
             v3 = v1;
-            ((UnkVirtuals *) v3)->func_v27();
-            ((UnkVirtuals *) this)->func_v5(v1);
+            ((CCapturePokemon *) v3)->func_v27();
+            func_v5((struct Unk01ff8050B **) v1);
         }
         v1 = (struct Unkov003_020f352cY *) func_02012f54((struct Unk02012f04_2 *) v2);
     } while (v1);
@@ -211,18 +212,18 @@ struct Unkov003_020f360cV *func_ov003_020f360c(CSkyEnvEffectManage *a0, struct U
         }
     }
     v7 = (struct Unkov003_020f360cV *) func_02012934((struct Unk02012934B *) a0, (struct Unk02012934_2 *) v1, 0);
-    ((UnkVirtuals *) v7)->func_v26();
+    ((CCapturePokemon *) v7)->func_v26();
     v7->mUnk_1e6 = a1->mUnk_04;
     v7->mUnk_08 = a1->mUnk_00;
     func_ov003_020f0fa4((struct Unkov003_020f0fa4Z_2 *) v7, a1->mUnk_04);
     func_ov003_020f125c((struct Unkov003_020f125cY *) v7);
     ((UnkVirtuals *) a2)->func_v0();
     func_ov003_020f158c((struct Unkov003_020f158cZ *) v7, (CCapturePokemon *) a2);
-    ((UnkVirtuals *) v7)->func_v9(a1->mUnk_08 << 0xc, a1->mUnk_0a << 0xc);
+    ((CCapturePokemon *) v7)->func_v9(a1->mUnk_08 << 0xc, a1->mUnk_0a << 0xc);
     func_02010968(v7, 0x6000);
     v7->mUnk_1ea = a1->mUnk_06;
     func_ov003_020f217c((struct Unkov003_020f0fa4_8 *) v7, a1->mUnk_01, 0);
-    ((UnkVirtuals *) v7)->func_v6();
+    ((CCapturePokemon *) v7)->func_v6();
     if (v3->mUnk_48 == 3) {
         v8 = v7->mUnk_1ea;
         func_ov003_020f4504((struct Unkov003_020f4504 *) v7->mUnk_720, 3, v8,

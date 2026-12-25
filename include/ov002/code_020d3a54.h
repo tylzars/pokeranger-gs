@@ -18,9 +18,9 @@ public:
     virtual s32 func_v0(s32 a1, s32 a2) = 0;
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(CFieldContext *a1);
-    virtual void func_v4(CFieldContext *a1);
-    virtual void func_v5(CFieldContext *a1);
+    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v4(CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
 };
 
 class IFieldButtonInputListener {
@@ -60,7 +60,7 @@ public:
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(CFieldContext *a1);
+    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
     void func_ov002_020d3cf0();
     void func_ov002_020d3f64();
 

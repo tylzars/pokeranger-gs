@@ -20,6 +20,7 @@
 #include "code_02073f6c.h"
 #include "main/code_02009488.h"
 #include "main/code_02060000.h"
+#include "registers.h"
 
 struct Unk020601d4_3 {
     /* 00 */ struct Unk02016900 *mUnk_00;
@@ -90,7 +91,7 @@ void func_02060b20(struct Unk020601d4_3 *a0) {
     struct Unkov002_02117438_9 *v1;
     s32 v2;
 
-    v1 = (struct Unkov002_02117438_9 *) func_0205f25c(&data_020bd37c, a0->mUnk_14);
+    v1 = (struct Unkov002_02117438_9 *) data_020bd37c.func_0205f25c(a0->mUnk_14);
     a0->mUnk_18 = v1->mUnk_2e;
     v2 = v1->mUnk_40;
     if (v2 == 0xffff) {
@@ -225,7 +226,7 @@ void func_020612e8(u8 *a0) {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     ((s32(*)(...)) func_02073f6c)(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     ((s32(*)(...)) func_02009e64)(sp1c, 4);
     sp0.mUnk_0c = 1;
     sp0.mUnk_14 = 0;
@@ -254,7 +255,7 @@ void func_020612e8(u8 *a0) {
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
     func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
-    ((s32(*)(...)) func_02009e64)(sp1c, 7);
+    func_02009e64((struct Unk02009e34 *) sp1c, 7);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;
@@ -267,6 +268,6 @@ void func_020612e8(u8 *a0) {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1d00;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
     func_02009e60(sp1c);
 }

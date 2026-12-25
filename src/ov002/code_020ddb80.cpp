@@ -248,7 +248,7 @@ void func_ov002_020ddd6c(CFieldToCaptureState *a0, s32 a1, s32 a2) {
     v0->mUnk_350.mUnk_f0[a1].mUnk_02 = 0;
 }
 
-void func_ov002_020ddf20(CFieldToCaptureState *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_ov002_020ddf20(CFieldToCaptureState *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_3c0[a1].mUnk_00 = a2 << 0xc;
     a0->mUnk_3c0[a1].mUnk_04 = a3 << 0xc;
 }

@@ -59,8 +59,8 @@ void func_0201acb0(struct Unk0201ad20 *a0, void *a1, s32 a2, s32 a3, s32 a4, s32
     a0->mUnk_34->func_v4(a0->mUnk_38, a2, a3, a4, a1, a5, a6);
 }
 
-void func_0201acf4(struct Unk0201ad20 *a0, void *a1, s32 a2) {
-    a0->mUnk_34->func_v5(a0->mUnk_38, a1, a2);
+s8 *func_0201acf4(struct Unk0201ad20 *a0, void *a1, s32 a2) {
+    return a0->mUnk_34->func_v5(a0->mUnk_38, a1, a2);
 }
 
 void func_0201ad20(struct Unk0201ad20 *a0, s32 a1) {

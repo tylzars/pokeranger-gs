@@ -1041,10 +1041,10 @@ void func_ov003_020df100(struct Unkov003_020de158_4 *a0, s32 a1) {
     if (a0->mUnk_2730 != 1) {
         return;
     }
-    ((s32(*)(...)) func_ov003_020df11c)(a0, a1);
+    func_ov003_020df11c(a0, a1);
 }
 
-void func_ov003_020df11c(struct Unkov003_020de158_4 *a0) {
+void func_ov003_020df11c(struct Unkov003_020de158_4 *a0, s32 a1) {
     CActor *v1;
     s32 v2;
 

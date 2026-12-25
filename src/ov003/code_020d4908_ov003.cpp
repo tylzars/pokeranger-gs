@@ -1,3 +1,4 @@
+#include "main/code_02010000.h"
 #include "ov003/code_020d4908_ov003.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200ce30.h"
@@ -14,6 +15,7 @@
 #include "main/code_0205d0e8.h"
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_02105c30.h"
+#include "registers.h"
 
 s32 data_ov003_0211abac[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8, 9,
                                0xa, 0xa, 1, 3, 5, 3, 1, 2, 3, 1, 3, 1, 0xa, 1, 1};
@@ -150,7 +152,7 @@ struct Unkov003_020d4d38B_2 *func_ov003_020d4d38(struct Unkov003_020d4d38 *a0, s
     a0->mUnk_152c = 0;
     if (a1 == 2) {
         v1 = &a0->mUnk_1000.mUnk_350;
-        ((UnkVirtuals *) v1)->func_v9(-0x4a000, 0x18000);
+        ((CActor *) v1)->func_v9(-0x4a000, 0x18000);
         sp0.mUnk_00 = 0;
         sp0.mUnk_04 = 0x18000;
         func_020139a0((struct Unk020139a0 *) a0->mUnk_1000.mUnk_400, (struct Unk020139a0B *) &sp0, 7);
@@ -202,15 +204,15 @@ s32 CCaptureParticle::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_MTX_RESTORE = 0;
     v1 = mUnk_10;
-    *(volatile s32 *) 0x4000470 = mUnk_0c >> 0xc;
-    *(volatile s32 *) 0x4000470 = v1 >> 0xc;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    reg_G3_MTX_TRANS = mUnk_0c >> 0xc;
+    reg_G3_MTX_TRANS = v1 >> 0xc;
+    reg_G3_MTX_TRANS = a1 + 1;
     v2 = mUnk_28;
-    *(volatile s32 *) 0x400046c = mUnk_24;
-    *(volatile s32 *) 0x400046c = v2;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    reg_G3_MTX_SCALE = mUnk_24;
+    reg_G3_MTX_SCALE = v2;
+    reg_G3_MTX_SCALE = 0x1000;
     return 1;
 }
 
@@ -221,16 +223,16 @@ struct Unkov003_020d4f24 {
 
 void CCaptureParticle::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     FN **p1 = (FN **) a1;
-    *(volatile s32 *) 0x40004a8 = 0;
-    *(volatile s32 *) 0x40004a4 = 0x1f1f00c0;
-    *(volatile s32 *) 0x4000480 = mUnk_2c;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x400048c = 0xfffefffe;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x4000494 = 0x10002fffe;
-    *(volatile s32 *) 0x4000494 = -0xfffdfffe;
-    *(volatile s32 *) 0x4000494 = 0xfffe0002;
-    *(volatile s32 *) 0x4000504 = 0;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_POLYGON_ATTR = 0x1f1f00c0;
+    reg_G3_COLOR = mUnk_2c;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_VTX_16 = 0xfffefffe;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = 0x10002fffe;
+    reg_G3_VTX_XY = -0xfffdfffe;
+    reg_G3_VTX_XY = 0xfffe0002;
+    reg_G3_END_VTXS = 0;
     if (!p1) {
         return;
     }

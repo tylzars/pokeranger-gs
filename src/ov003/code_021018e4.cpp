@@ -40,6 +40,7 @@
 #include "code_02069274.h"
 #include "unk_virtuals.h"
 #include "ov002/code_0211ccb8.h"
+#include "registers.h"
 
 struct Unkov003_02125534 *CSkyContext::func_v6(s32 a1) {
     switch (a1) {
@@ -893,7 +894,7 @@ void func_ov003_02101ba4(struct Unkov003_02101ba4 *a0) {
     if (v1 <= 0) {
         return;
     }
-    func_0205d3ac(&data_020bd32c, v1 & 0xff);
+    data_020bd32c.func_0205d3ac(v1 & 0xff);
 }
 
 void func_ov003_02101bc8(CSkyContext *a0) {
@@ -999,13 +1000,13 @@ void func_ov003_02101ef8(struct Unkov003_02101ef8 *a0) {
 }
 
 s32 CSkyColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x400046c = 0x1000000;
-    *(volatile s32 *) 0x400046c = 0x1000000;
-    *(volatile s32 *) 0x400046c = 0x1000;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_SCALE = 0x1000000;
+    reg_G3_MTX_SCALE = 0x1000000;
+    reg_G3_MTX_SCALE = 0x1000;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = a1 + 1;
     return 1;
 }
 
@@ -1023,17 +1024,17 @@ void CSkyColorFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (mUnk_14 >> 0xc == 0) {
         return;
     }
-    *(volatile s32 *) 0x40004a8 = 0;
-    *(volatile s32 *) 0x40004a4 = (mUnk_14 >> 0xc << 0x10) | 0xc0;
-    *(volatile s32 *) 0x4000480 = mUnk_10;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x4000494 = 0xc00000;
-    *(volatile s32 *) 0x4000494 = 0xc00100;
-    *(volatile s32 *) 0x4000494 = 0x100;
-    *(volatile s32 *) 0x4000504 = 0;
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_POLYGON_ATTR = (mUnk_14 >> 0xc << 0x10) | 0xc0;
+    reg_G3_COLOR = mUnk_10;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = 0xc00000;
+    reg_G3_VTX_XY = 0xc00100;
+    reg_G3_VTX_XY = 0x100;
+    reg_G3_END_VTXS = 0;
+    reg_G3_MTX_RESTORE = 0;
     if (!p1) {
         return;
     }
@@ -1070,7 +1071,7 @@ struct Unkov003_02102004Y {
     /* 54 */ s32 mUnk_54;
 };
 
-void func_ov003_02102004(struct Unkov003_02102004Y *a0) {
+void func_ov003_02102004(struct Unkov003_02102004Y *a0, s32 a1) {
     if ((*(s32 *) ((u8 *) a0) & 1) == 0) {
         return;
     }
@@ -1188,7 +1189,7 @@ s32 func_ov003_0210229c(s32 *a0) {
 }
 
 s32 func_ov003_021022d4(struct Unkov003_02102e28 *a0) {
-    func_020224f0(&data_020b61b0, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 

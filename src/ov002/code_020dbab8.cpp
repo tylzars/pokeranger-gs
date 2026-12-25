@@ -171,13 +171,13 @@ void CFieldTargetClearState::func_v0(CFieldContext *a1) {
 
     func_ov002_020dd878();
     func_02056818((s32) &data_020bd2c4);
-    *(s32 *) ((u8 *) this + 0x7a8) = *(s32 *) ((u8 *) ((s32) a1) + 0x1f20);
-    *(s32 *) ((u8 *) this + 0x574) = 0;
+    mUnk_7a8 = a1->mUnk_1f20;
+    mUnk_574 = 0;
     v1 = this;
     if (this != 0) {
         v1 = (CFieldTargetClearState *) ((s32) this + 4);
     }
-    *(s32 *) ((u8 *) ((s32) a1) + 0x1df8) = (s32) v1;
+    a1->mUnk_1df8 = v1;
     func_ov002_020de528();
-    *(s32 *) ((u8 *) ((s32) a1) + 0x1f64) = 0x1cbeff;
+    a1->mUnk_1f64 = 0x1cbeff;
 }

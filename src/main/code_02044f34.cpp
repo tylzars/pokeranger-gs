@@ -32,6 +32,7 @@
 #include "main/code_02046f1c.h"
 #include "ov026/code_020dbe04.h"
 #include "main/code_02046510.h"
+#include "registers.h"
 
 CCommuScene::CCommuScene() {
     mUnk_330 = -1;
@@ -80,7 +81,7 @@ void CCommuScene::func_v9() {
     func_02073708(0x10);
     GX_SetBankForSubBG(0x180);
     func_02073f6c(0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     func_02009e34((struct Unk02009e34 *) sp1c);
     func_02009e64((struct Unk02009e34 *) sp1c, 2);
     sp0.mUnk_14 = 0;
@@ -99,7 +100,7 @@ void CCommuScene::func_v9() {
     func_020094f8(5, 2);
     func_020094f8(6, 1);
     func_020094f8(7, 0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1c00;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1c00;
     func_02009e64((struct Unk02009e34 *) sp1c, 7);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
@@ -109,8 +110,8 @@ void CCommuScene::func_v9() {
     sp0.mUnk_0c = 0;
     sp0.mUnk_10 = 0;
     func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0xc00;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xc00;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     func_02009db0((s32 *) &data_020aa7a0);
     func_02001e44((s32) &data_020aa2c4, (s32) func_02046510);
@@ -419,7 +420,7 @@ s32 CCommuScene::func_v2() {
             return -2;
         }
         func_0200e218((struct Unk0200e018 *) &a0->mUnk_334);
-        ((s32(*)(...)) func_020472ec)(a0);
+        func_020472ec((CCommuScene *) a0);
         return 0x30;
     }
     if (func_02046444((struct Unk0204537c *) a0, v5) != -2) {
@@ -605,15 +606,15 @@ s32 func_020456b4(struct Unk02045bb4 *a0) {
                     }
                     break;
                 case 0x2e:
-                    ((s32(*)(...)) func_02046dac)(a0, v5);
+                    func_02046dac((s32) a0, (s32) v5);
                     break;
                 case 0x2f:
-                    ((s32(*)(...)) func_02046e7c)(a0, v5);
+                    func_02046e7c((s32) a0, (s32) v5);
                     v6 = (UnkStruct_020422a4 *) (*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04;
                     v6->vfunc_2c();
                     break;
                 case 0x27:
-                    ((s32(*)(...)) func_02046f1c)(a0, v5);
+                    func_02046f1c((s32) a0, (s32) v5);
                     break;
                 case 0x28:
                     if (func_02047264((s32) a0, (s32) v5) == 0) {
@@ -676,7 +677,7 @@ void CCommuScene::func_v3() {
     if (a0->mUnk_88c != 0) {
         return;
     }
-    ((s32(*)(...)) func_0200e2d0)(&a0->mUnk_334);
+    func_0200e2d0((struct Unk0200e018_3 *) &a0->mUnk_334);
     func_0200e320((struct Unk0200e018_3 *) &a0->mUnk_334);
 }
 

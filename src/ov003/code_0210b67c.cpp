@@ -1144,7 +1144,7 @@ void func_ov003_0210bc88(s32 a0) {
 }
 
 void func_ov003_0210bc98(s32 a0, s32 a1) {
-    func_ov003_02102004((struct Unkov003_02102004Y *) (a0 + 0x5c));
+    func_ov003_02102004((struct Unkov003_02102004Y *) (a0 + 0x5c), a1);
     func_ov003_0210bdd8((struct Unkov003_0210bdd8 *) a0);
 }
 

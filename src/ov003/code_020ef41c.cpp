@@ -768,7 +768,7 @@ void func_ov003_020ef740(s32 a0, s32 a1) {
 
     func_ov003_020efbd8((struct Unkov003_020efbd8 *) a0);
     func_ov003_020ef970((struct Unkov003_020ef970_2 *) a0, a1);
-    ((void (*)(s32, s32)) func_ov003_020efaf4)(a0, a1);
+    func_ov003_020efaf4((struct Unkov003_020efaf4 *) a0, a1);
     obj->func_ov003_020ef91c(a1);
     func_ov003_020f724c((struct Unkov003_020f724c *) a0);
     if (obj->mUnk_2c3c.mUnk_04_0 != 0) {
@@ -924,7 +924,7 @@ struct Unkov003_020efaf4 {
     /* 3ff4 */ s32 mUnk_3ff4;
 };
 
-void func_ov003_020efaf4(struct Unkov003_020efaf4 *p0) {
+void func_ov003_020efaf4(struct Unkov003_020efaf4 *p0, s32 a1) {
     CCapturePokemon *a0 = (CCapturePokemon *) p0;
     s32 v10;
     s32 v9;

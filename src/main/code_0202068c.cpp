@@ -1,9 +1,9 @@
+#include "main/code_02010000.h"
 #include "main/code_0202068c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0205b768.h"
-#include "unk_virtuals.h"
 
 void UnkStruct_0201fd68::func_0202068c() {
     s32 v1;
@@ -15,13 +15,13 @@ void UnkStruct_0201fd68::func_0202068c() {
     s32 v7;
     s32 v8;
 
-    v1 = func_0205c3a4(&data_020bd32c, 0xb);
-    v2 = func_0205c3a4(&data_020bd32c, 0x11);
-    v3 = func_0205c3a4(&data_020bd32c, 0xf);
-    v4 = func_0205c3a4(&data_020bd32c, 0x10);
-    v5 = func_0205c3a4(&data_020bd32c, 0x12);
-    v6 = func_0205c3a4(&data_020bd32c, 0x13);
-    v7 = func_0205c3a4(&data_020bd32c, 0x1e);
+    v1 = data_020bd32c.func_0205c3a4(0xb);
+    v2 = data_020bd32c.func_0205c3a4(0x11);
+    v3 = data_020bd32c.func_0205c3a4(0xf);
+    v4 = data_020bd32c.func_0205c3a4(0x10);
+    v5 = data_020bd32c.func_0205c3a4(0x12);
+    v6 = data_020bd32c.func_0205c3a4(0x13);
+    v7 = data_020bd32c.func_0205c3a4(0x1e);
     v8 = mUnk_3474;
     if (v8 == -1) {
         return;
@@ -263,22 +263,22 @@ struct Unk0201fd68O {
 };
 
 void func_02020abc(struct Unk0201fd68_3 *a0) {
-    struct Unk0201fd68I *v1;
-    struct Unk0201fd68I *v2;
-    struct Unk0201fd68N **v3;
-    struct Unk0201fd68O **v4;
+    CActor *v1;
+    CActor *v2;
+    CActor *v3;
+    CActor *v4;
 
     a0->mUnk_3000.mUnk_500 = a0->mUnk_3000.mUnk_534 = 0;
-    v1 = a0->mUnk_3000.mUnk_4fc;
-    ((UnkVirtuals *) v1)->func_v5(1 << a0->mUnk_3000.mUnk_500, 0);
+    v1 = (CActor *) a0->mUnk_3000.mUnk_4fc;
+    v1->func_v5(1 << a0->mUnk_3000.mUnk_500, 0);
     ((UnkStruct_0201fd68 *) a0)->func_02020d10(0);
     ((UnkStruct_0201fd68 *) a0)->func_02020d30(0);
-    v2 = a0->mUnk_3000.mUnk_4fc;
-    ((UnkVirtuals *) v2)->func_v7();
-    v3 = a0->mUnk_3000.mUnk_50c;
-    ((UnkVirtuals *) v3)->func_v7();
-    v4 = a0->mUnk_3000.mUnk_51c;
-    ((UnkVirtuals *) v4)->func_v7();
+    v2 = (CActor *) a0->mUnk_3000.mUnk_4fc;
+    v2->func_v7();
+    v3 = (CActor *) a0->mUnk_3000.mUnk_50c;
+    v3->func_v7();
+    v4 = (CActor *) a0->mUnk_3000.mUnk_51c;
+    v4->func_v7();
     a0->mUnk_3000.mUnk_544 = 0;
     a0->mUnk_3000.mUnk_484 = 1;
     a0->mUnk_3000.mUnk_470 = 4;
@@ -322,10 +322,10 @@ struct Unk02020b80C {
 };
 
 void func_02020b80(struct Unk02020b80_2 *a0) {
-    struct Unk02020b80C **v1;
+    CActor *v1;
 
-    v1 = &a0->mUnk_34e8;
-    ((UnkVirtuals *) v1)->func_v7();
+    v1 = (CActor *) &a0->mUnk_34e8;
+    v1->func_v7();
     if (a0->mUnk_3470 == 0) {
         return;
     }

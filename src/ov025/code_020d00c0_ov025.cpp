@@ -78,24 +78,24 @@ void CDoubleScreenScene::func_v9() {
     ((s32(*)(...)) GX_SetBankForBG)(2);
     ((s32(*)(...)) func_02073858)(0x40);
     ((s32(*)(...)) func_02073708)(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     ((s32(*)(...)) GX_SetBankForLCDC)(8);
-    *(vu16 *) 0x4000008 = *(vu16 *) 0x4000008 & ~3;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 1;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 2;
-    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 3;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x100;
+    reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
     ((s32(*)(...)) GXS_SetGraphicsMode)(5);
-    *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & 0x43) | 0x84 | 0x4000;
-    *(vu16 *) 0x400100c = *(vu16 *) 0x400100c & ~3;
-    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & ~3) | 2;
-    *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & ~3) | 3;
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 1;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1f00;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
+    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
 struct Unkov025_020d0290 {
@@ -187,8 +187,8 @@ void CDoubleScreenScene::func_v10() {
                   data_ov025_020d27ac);
     a0->mUnk_14 = ((struct Unkov025_020d2b10_m *) &data_ov025_020d2b10);
     ((CDoubleScreenScene *) a0)->func_ov025_020d0310();
-    func_020224f0(((struct Unk020b61b0_29 *) &data_020b61b0), 0, 0x1e, 0);
-    func_020224f0(((struct Unk020b61b0_29 *) &data_020b61b0), 1, 0x1e, 0);
+    data_020b61b0.func_020224f0(0, 0x1e, 0);
+    data_020b61b0.func_020224f0(1, 0x1e, 0);
 }
 
 void CDoubleScreenScene::func_ov025_020d0310() {
@@ -285,11 +285,11 @@ void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0) {
     func_0200cf88((struct Unk0200ce64 *) v1);
     *((Unk020031ac *) &v2->mUnk_04) = old;
     func_0200cef8((struct Unk0200ce64 *) v1);
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CDoubleScreenScene::func_v4() {
-    ((s32(*)(...)) func_ov025_020d07b8)(*(s32 *) ((u8 *) (s32) this + 0x14));
+    func_ov025_020d07b8(mUnk_14);
 }
 
 void CDoubleScreenScene::func_v7(s32 a1) {
@@ -397,11 +397,11 @@ void func_ov025_020d06a0(struct Unkov025_020d06a0Y_2 *a0) {
     (*(s32 *) &data_ov025_020d2b00) = v2;
     if (a0->mUnk_3d8 > 0) {
         do {
-            func_020091b0(&data_020aa770, a0->mUnk_3b8[v2]);
+            data_020aa770.func_020091b0(a0->mUnk_3b8[v2]);
             v2++;
         } while (v2 < a0->mUnk_3d8);
     }
-    *(vu16 *) 0x4000050 = 0;
+    reg_G2_BLDCNT = 0;
 }
 
 void CDoubleScreenContext::func_ov025_020d0728(s32 a1) {
@@ -435,7 +435,7 @@ void CDoubleScreenContext::func_ov025_020d0788() {
     ((CDoubleScreenColorFilter *) &mUnk_18)->func_ov025_020d0994();
 }
 
-void func_ov025_020d07b8(void) {
+void func_ov025_020d07b8(struct Unkov025_020d04acZ *a0) {
     func_ov025_020d07c4();
 }
 
@@ -510,7 +510,7 @@ void CDoubleScreenColorFilter::func_ov025_020d0994() {
 }
 
 s32 CDoubleScreenColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    *(volatile s32 *) 0x4000454 = 0;
+    reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_SCALE = 0x1000000;
     reg_G3_MTX_SCALE = 0x1000000;
     reg_G3_MTX_SCALE = 0x1000;
@@ -534,17 +534,17 @@ void CDoubleScreenColorFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (mUnk_14 >> 0xc == 0) {
         return;
     }
-    *(volatile s32 *) 0x40004a8 = 0;
-    *(volatile s32 *) 0x40004a4 = (mUnk_14 >> 0xc << 0x10) | 0xc0;
-    *(volatile s32 *) 0x4000480 = mUnk_10;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x4000494 = 0xc00000;
-    *(volatile s32 *) 0x4000494 = 0xc00100;
-    *(volatile s32 *) 0x4000494 = 0x100;
-    *(volatile s32 *) 0x4000504 = 0;
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_TEXIMAGE_PARAM = 0;
+    reg_G3_POLYGON_ATTR = (mUnk_14 >> 0xc << 0x10) | 0xc0;
+    reg_G3_COLOR = mUnk_10;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = 0xc00000;
+    reg_G3_VTX_XY = 0xc00100;
+    reg_G3_VTX_XY = 0x100;
+    reg_G3_END_VTXS = 0;
+    reg_G3_MTX_RESTORE = 0;
     if (!p1) {
         return;
     }
@@ -569,7 +569,7 @@ s32 func_ov025_020d0ab8(s32 *a0) {
 }
 
 s32 func_ov025_020d0af0(struct Unkov025_020d0b0c *a0) {
-    func_020224f0(&data_020b61b0, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
@@ -624,7 +624,7 @@ s32 func_ov025_020d0ba8(s32 *a0) {
 
     v1 = *a0;
     (*(struct Unkov025_020d2b10_m *) &data_ov025_020d2b10).mUnk_13c = 0x1a;
-    (*(s32 *) &data_020bd518) = v1;
+    (*&data_020bd518) = v1;
     return 0;
 }
 

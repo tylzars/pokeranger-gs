@@ -12,7 +12,6 @@
 #include "main/code_02013b3c.h"
 #include "fixed_arctangent.h"
 #include "main/code_0204e55c.h"
-#include "unk_virtuals.h"
 #include "main/code_02022580.h"
 #include "main/code_02023108.h"
 #include "main/code_0203f8f4.h"
@@ -65,11 +64,11 @@ static inline BOOL done020fa5ac(s32 a) {
     return a == 0;
 }
 void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0) {
-    struct Unkov002_020fa5acY **v1 = (*(struct Unkov002_020fa5acY ***) &data_ov002_021260e0);
+    CFieldContext *v1 = data_ov002_021260e0;
     struct Unk020fa5acPos cur = *(struct Unk020fa5acPos *) &a0->mUnk_83c;
     struct Unk020fa5acPos dst = *(struct Unk020fa5acPos *) &a0->mUnk_b4;
-    struct Unkov002_020fa5acX **v6 = (Unkov002_020fa5acX **) (((UnkVirtuals *) v1)->func_v11(0));
-    struct Unk020fa5acPos pos = *(struct Unk020fa5acPos *) (((UnkVirtuals *) v6)->func_v11());
+    CFieldPlayer *v6 = v1->func_v11(0);
+    struct Unk020fa5acPos pos = *(struct Unk020fa5acPos *) (v6->func_v11());
 
     dist020fa5ac(dst, pos);
     switch (a0->mUnk_844) {
@@ -895,7 +894,7 @@ void CFieldPokemon::func_v20(struct Unk02010a20T *a1) {
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f == 0) {
         return;
     }
-    v1 = (Unkov002_020fab50Z *) (((UnkVirtuals *) a0)->func_v11());
+    v1 = (Unkov002_020fab50Z *) func_v11();
     v2 = v1->mUnk_00 + a0->mUnk_44;
     v3 = v1->mUnk_04;
     sp0.mUnk_00 = v2 + a0->mUnk_7cc;
@@ -1296,7 +1295,7 @@ struct Unkov002_020fb120 {
 };
 
 CFieldWildPokemon::CFieldWildPokemon() {
-    ((UnkVirtuals *) this)->func_v4();
+    this->func_v4();
     mUnk_c04 = 0;
 }
 

@@ -574,7 +574,7 @@ void func_02052e78(struct Unk02052e78X_2 *a0, u32 a1, u8 *a2) {
     func_02010668(a0->mUnk_1a0, 0, 0);
     a0->mUnk_90 = 0;
     func_02065940((struct Unk02065940 *) a0->mUnk_94, (u8 *) a0->mUnk_b8, 0x30);
-    ((s32(*)(...)) func_02052a7c)(a0->mUnk_88);
+    func_02052a7c((struct Unk02052a1c_58 *) a0->mUnk_88);
     a0->mUnk_85 = 0;
 }
 

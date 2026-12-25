@@ -202,7 +202,7 @@ void func_ov003_020f91ac(struct Unkov003_020f91ac *a0, s32 a1) {
     }
 }
 
-void func_ov003_020f91dc(void) {}
+void func_ov003_020f91dc(s32 a0) {}
 
 struct Unkov003_020f91e0_2 {
     /* 000 */ u8 pad_00[0x210];

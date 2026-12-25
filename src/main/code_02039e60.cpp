@@ -19,6 +19,7 @@
 #include "main/code_02028e3c.h"
 #include "unk_virtuals.h"
 #include "main/code_0203271c.h"
+#include "registers.h"
 
 const struct Unk0209bdb8 data_0209c1f2 = {1, {0, 0}, 0, 0x400, 0x1000};
 const struct Unk0209bdb8 data_0209c260 = {1, {0, 0}, 0, 0x100, 0x4d0};
@@ -374,21 +375,21 @@ void CEnvEffectWaterGameFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
 
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
+        reg_G3_MTX_MODE = 3;
+        reg_G3_MTX_IDENTITY = 0;
         v1 = mUnk_14c;
-        *(volatile s32 *) 0x400046c = mUnk_148;
-        *(volatile s32 *) 0x400046c = v1;
-        *(volatile s32 *) 0x400046c = 0;
+        reg_G3_MTX_SCALE = mUnk_148;
+        reg_G3_MTX_SCALE = v1;
+        reg_G3_MTX_SCALE = 0;
         v2 = mUnk_150;
-        *(volatile s32 *) 0x4000470 = 0;
-        *(volatile s32 *) 0x4000470 = v2;
-        *(volatile s32 *) 0x4000470 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        reg_G3_MTX_TRANS = 0;
+        reg_G3_MTX_TRANS = v2;
+        reg_G3_MTX_TRANS = 0;
+        reg_G3_MTX_MODE = 1;
         MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        reg_G3_MTX_MODE = 3;
+        reg_G3_MTX_IDENTITY = 0;
+        reg_G3_MTX_MODE = 1;
     }
     if (a1 != 0) {
         ((UnkStruct_020a29a4B *) a1)->func_v0();
@@ -454,7 +455,9 @@ struct Unk0203a810Y {
     /* 078 */ s32 mUnk_78;
     /* 07c */ s32 pad_7c[33];
     /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 pad_104[28];
+    /* 104 */ s32 mUnk_104[4];
+    /* 114 */ s32 mUnk_114[4];
+    /* 124 */ s32 pad_124[20];
     /* 174 */ s32 mUnk_174;
     /* 178 */ s32 pad_178[8];
     /* 198 */ s32 mUnk_198;
@@ -470,8 +473,8 @@ void CEnvEffectEventSign::func_v6() {
     a0->mUnk_78 = v1;
     a0->mUnk_100 = v1;
     do {
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 0x104) = 0;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 0x114) = 0;
+        a0->mUnk_104[v1] = 0;
+        a0->mUnk_114[v1] = 0;
         v1++;
     } while (v1 < 4);
     a0->mUnk_174 = 1;
@@ -506,7 +509,8 @@ struct Unk0203a884X {
     /* 0f8 */ struct Unk0203a884Y *mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 pad_104[8];
+    /* 104 */ s32 mUnk_104[4];
+    /* 114 */ s32 mUnk_114[4];
     /* 124 */ u8 mUnk_124[0x40];
     /* 164 */ u8 mUnk_164[0x4];
 };
@@ -520,7 +524,9 @@ struct Unk0203a884W {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 pad_18[4];
     /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 pad_2c[18];
+    /* 2c */ s32 mUnk_2c[4];
+    /* 3c */ s32 mUnk_3c[4];
+    /* 4c */ s32 pad_4c[10];
     /* 74 */ s32 mUnk_74;
 };
 
@@ -528,17 +534,13 @@ void CEnvEffectEventSign::func_v7(struct Unk02033348B *a1) {
     struct Unk0203a884X *a0 = (struct Unk0203a884X *) this;
     struct Unk0203a884W *p1 = (struct Unk0203a884W *) a1;
     s32 v1 __attribute__((aligned(4)));
-    s32 *v2;
-    struct Unk0203a884Z **v3;
 
     a0->mUnk_100 = p1->mUnk_28;
     v1 = 0;
     while (v1 < 4) {
-        v2 = &p1->mUnk_00[v1];
-        v3 = &a0->mUnk_00[v1];
-        *(s32 *) ((u8 *) v3 + 0x104) = *(s32 *) ((u8 *) v2 + 0x2c);
+        a0->mUnk_104[v1] = p1->mUnk_2c[v1];
+        a0->mUnk_114[v1] = p1->mUnk_3c[v1];
         v1++;
-        *(s32 *) ((u8 *) v3 + 0x114) = *(s32 *) ((u8 *) v2 + 0x3c);
     }
     ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     a0->mUnk_f8 = p1->mUnk_10;

@@ -1360,7 +1360,7 @@ s32 CFieldPokemon::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPokemon::func_v3(CFieldContext *a1) {
+s32 CFieldPokemon::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     struct Unk01ff8050B **v1;
 
     v1 = (struct Unk01ff8050B **) mUnk_804;
@@ -1370,7 +1370,7 @@ s32 CFieldPokemon::func_v3(CFieldContext *a1) {
     return 0;
 }
 
-void CFieldPokemon::func_v5(CFieldContext *a1) {
+void CFieldPokemon::func_v5(CFieldContext *a1, s32 a2, s32 a3) {
     struct Unk01ff8050B **v1;
 
     v1 = (struct Unk01ff8050B **) mUnk_804;

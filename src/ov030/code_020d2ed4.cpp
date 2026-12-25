@@ -195,7 +195,7 @@ void CSignMemoInputState::func_v3() {
     v6->func_v3();
     ((CCaptureBG *) (((struct Unk020b7b38_6 *) &data_020b7b38)))->func_02041d28();
     func_02020b80((struct Unk02020b80_2 *) mUnk_0c);
-    ((s32(*)(...)) func_ov030_020d0700)(((struct Unkov030_020d5e30_4 *) &data_ov030_020d5e30));
+    func_ov030_020d0700(&data_ov030_020d5e30.mUnk_00);
 }
 
 void CSignMemoInputState::func_v4() {

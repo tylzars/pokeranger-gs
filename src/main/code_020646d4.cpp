@@ -487,7 +487,7 @@ void func_02064c98(struct Unk02064a08Z *a0) {
 }
 
 s32 func_02064ca4(struct Unk02064ca4Z *a0) {
-    func_0201ccb8((struct Unk0201ccb8Z *) &data_020b4da4, a0->mUnk_00, a0->mUnk_04);
+    data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
@@ -507,11 +507,11 @@ s32 func_02064d3c(struct Unk02064640 *a0) {
 }
 
 void func_02064d7c(void) {
-    func_0201ceac((struct Unk0201ceacY *) &data_020b4da4);
+    data_020b4da4.func_0201ceac();
 }
 
 s32 func_02064d90(void) {
-    func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+    data_020b4da4.func_0201cec8();
     return 0;
 }
 

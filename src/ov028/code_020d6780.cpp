@@ -23,6 +23,7 @@
 #include "code_02074eec.h"
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
+#include "registers.h"
 
 s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Unk020291bcB *a2) {
     struct Unkov028_020d6780 *a0 = (struct Unkov028_020d6780 *) this;
@@ -211,10 +212,10 @@ void CDemoLargeBmpMap::func_ov028_020d6cb0(struct Unkov028_020d6cb0 *a1) {
     R6Pair rp = *(R6Pair *) &a1->mUnk_00;
     rp.x -= 0xa0000;
     rp.y -= 0x100000;
-    ((s32(*)(...)) func_ov028_020d6ce4)(this, rp.x >> 0xc, rp.y >> 0xc, rp.y);
+    func_ov028_020d6ce4(this, rp.x >> 0xc, rp.y >> 0xc, rp.y);
 }
 
-void func_ov028_020d6ce4(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_ov028_020d6ce4(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3) {
     s32 v3;
     s32 v5;
     s32 v1 __attribute__((aligned(4)));
@@ -327,16 +328,16 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020291bcB *a2) {
 }
 
 void CDemoLargeBmpMapLayerPlane::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
-    *(volatile s32 *) 0x4000444 = 0;
+    reg_G3_MTX_PUSH = 0;
     MI_SendGXCommand(3, mUnk_0c, mUnk_c6f0);
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
-    *(volatile s32 *) 0x4000470 = -0x280;
-    *(volatile s32 *) 0x4000470 = 0x200;
-    *(volatile s32 *) 0x4000470 = 0;
+    reg_G3_MTX_TRANS = -0x280;
+    reg_G3_MTX_TRANS = 0x200;
+    reg_G3_MTX_TRANS = 0;
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
     MI_SendGXCommand(3, mUnk_6c, mUnk_c6f4);
-    *(volatile s32 *) 0x4000448 = 1;
+    reg_G3_MTX_POP = 1;
     if (a1 != 0) {
         ((UnkStruct_020a29a4B *) a1)->func_v0();
     }

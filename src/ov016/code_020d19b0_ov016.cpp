@@ -101,7 +101,7 @@ void CFieldMenuSuspendScene::func_v9() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_02009db0((s32 *) (&data_020aa7a0));
     func_020094f8(1, 1);
@@ -832,8 +832,8 @@ void CFieldMenuSuspendScene::func_v10() {
     ((struct Unkov016_020d1c20 *) this)->mUnk_24e0 = 0;
     func_02002960((*(struct Unk020aa2d4_17 **) &data_020aa2d4), 0, data_ov016_020d217c, 0x79, data_ov016_020d2110);
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
-    func_0200910c(&data_020aa770, 0x100010e);
-    func_0200910c(&data_020aa770, 0x10000eb);
+    data_020aa770.func_0200910c(0x100010e);
+    data_020aa770.func_0200910c(0x10000eb);
     data_020b617c.func_02021c8c();
     func_02009db0(((s32 *) &data_020aa7a0));
     func_0201620c((struct Unk020161dc_5 *) ((struct Unkov016_020d1c20 *) this)->mUnk_10, 1, 0);
@@ -841,10 +841,10 @@ void CFieldMenuSuspendScene::func_v10() {
     data_020bd32c.func_0205e43c(0, 0);
     func_020228ec((struct Unk020228ec *) (struct Unk020b6208_8 *) func_020227d8(), 0x41);
     func_02002960((*(struct Unk020aa2d4_17 **) &data_020aa2d4), v1, data_ov016_020d217c, 0x9b, data_ov016_020d2110);
-    func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_35 *) &data_020b61b0), 0);
-    func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_35 *) &data_020b61b0), 1);
-    func_020224f0(((struct Unk020b61b0_35 *) &data_020b61b0), 0, 0x1e, 1);
-    func_020224f0(((struct Unk020b61b0_35 *) &data_020b61b0), 1, 0x1e, 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
+    data_020b61b0.func_020224f0(0, 0x1e, 1);
+    data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
 void CFieldMenuSuspendScene::func_v12() {
@@ -867,10 +867,10 @@ s32 CFieldMenuSuspendScene::func_v2() {
 
     func_02017f4c((struct Unk02017f7cY *) a0->mUnk_10, 0x1000);
     func_0206003c((s32) a0->mUnk_2398);
-    func_0201d5b4(((u8 *) &data_020b4da4));
+    data_020b4da4.func_0201d5b4();
     v1 = a0->mUnk_24e0;
     if (v1 == 0) {
-        if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_35 *) &data_020b61b0), 0) == 0) {
+        if (data_020b61b0.func_02022664(0) == 0) {
             a0->mUnk_24e0 = 1;
             return -2;
         }
@@ -879,13 +879,13 @@ s32 CFieldMenuSuspendScene::func_v2() {
             if (func_02022800((u16 *) (struct Unk020b6208_8 *) func_020227d8()) != 0) {
                 return -2;
             }
-            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_35 *) &data_020b61b0), 0, 0x1e, 1);
-            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_35 *) &data_020b61b0), 1, 0x1e, 1);
+            data_020b61b0.func_02022538(0, 0x1e, 1);
+            data_020b61b0.func_02022538(1, 0x1e, 1);
             a0->mUnk_24e0 = 2;
             return -2;
         }
-        if (v1 == 2 && func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_35 *) &data_020b61b0), 0) == 0) {
-            func_0205c4b0(&data_020bd32c, 0, 8);
+        if (v1 == 2 && data_020b61b0.func_02022664(0) == 0) {
+            data_020bd32c.func_0205c4b0(0, 8);
             return 0x14;
         }
     }

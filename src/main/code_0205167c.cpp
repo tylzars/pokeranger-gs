@@ -151,7 +151,7 @@ void func_0205167c(struct Unk02050bd8_3 *a0) {
 }
 
 void CActorEffect::func_v3() {
-    if ((u32) ((*(u8 *) ((u8 *) this + 0x1e6) + 0xff) & 0xff) > 2) {
+    if ((u32) ((mUnk_1e6 + 0xff) & 0xff) > 2) {
         return;
     }
     CActor::func_v3();
@@ -337,34 +337,34 @@ void CActorEffect::func_v27() {
     void *v5;
     void *v6;
 
-    v1 = *(u8 *) ((u8 *) this + 0x1e6);
+    v1 = mUnk_1e6;
     switch (v1) {
         case 1:
-            v2 = (void *) (*(s32 *) ((u8 *) this + 0x260));
+            v2 = (void *) mUnk_260[0];
             if (v2 != 0) {
                 func_02010668(v2, 0);
                 return;
             }
-            v3 = (void *) (*(s32 *) ((u8 *) this + 0x264));
+            v3 = (void *) mUnk_260[1];
             if (v3 == 0) {
                 return;
             }
             func_02010668(v3, 0);
             break;
         case 2:
-            v4 = (void *) (*(s32 *) ((u8 *) this + 0x264));
+            v4 = (void *) mUnk_260[1];
             if (v4 == 0) {
                 return;
             }
             func_02010668(v4, 0);
             break;
         case 3:
-            v5 = (void *) (*(s32 *) ((u8 *) this + 0x268));
+            v5 = (void *) mUnk_260[2];
             if (v5 != 0) {
                 func_02010668(v5, 0);
                 return;
             }
-            v6 = (void *) (*(s32 *) ((u8 *) this + 0x264));
+            v6 = (void *) mUnk_260[1];
             if (v6 == 0) {
                 return;
             }

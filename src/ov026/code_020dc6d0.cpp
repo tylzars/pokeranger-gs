@@ -554,10 +554,7 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                 } else {
                     OS_SPrintf(b1, data_ov026_020e6aac, v2, data_ov026_020e6a94, a4, v3, data_ov026_020e6a98);
                 }
-                mUnk_241c = func_0206ac44(((NNSG2dFont * (*) (...)) func_02008fb8)(&data_020aa750, 0x1000115), -1,
-                                          (u8 *) b1, 0) /
-                                2 +
-                            0x60;
+                mUnk_241c = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 7, mUnk_241c, 0xc4, 1);
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 9, mUnk_241c, 0xc4, 1);
                 OS_SPrintf(a1, data_ov026_020e6ab8, b1);
@@ -576,18 +573,13 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                     s32 v4;
 
                     OS_SPrintf(b1, data_ov026_020e6a84, v2, data_ov026_020e6a94, a4, v3, v1, data_ov026_020e6a98);
-                    v4 = func_0206ac44(((NNSG2dFont * (*) (...)) func_02008fb8)(&data_020aa750, 0x1000115), -1,
-                                       (u8 *) b1, 0);
+                    v4 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0);
                     OS_SPrintf(b2, data_ov026_020e6ab8, v1);
-                    mUnk_241c = v4 / 2 + 0x60 -
-                                func_0206ac44(((NNSG2dFont * (*) (...)) func_02008fb8)(&data_020aa750, 0x1000115), -1,
-                                              (u8 *) b2, 0);
+                    mUnk_241c =
+                        v4 / 2 + 0x60 - func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b2, 0);
                 } else {
                     OS_SPrintf(b1, data_ov026_020e6aac, v2, data_ov026_020e6a94, a4, v3, data_ov026_020e6a98);
-                    mUnk_241c = func_0206ac44(((NNSG2dFont * (*) (...)) func_02008fb8)(&data_020aa750, 0x1000115), -1,
-                                              (u8 *) b1, 0) /
-                                    2 +
-                                0x60;
+                    mUnk_241c = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
                 }
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 7, mUnk_241c, 0xc4, 1);
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 9, mUnk_241c, 0xc4, 1);
@@ -605,18 +597,13 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                     s32 v4;
 
                     OS_SPrintf(b1, data_ov026_020e6a84, v2, data_ov026_020e6a94, a4, v3, v1, data_ov026_020e6a98);
-                    v4 = func_0206ac44(((NNSG2dFont * (*) (...)) func_02008fb8)(&data_020aa750, 0x1000115), -1,
-                                       (u8 *) b1, 0);
+                    v4 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0);
                     OS_SPrintf(b2, data_ov026_020e6ab8, v1);
-                    mUnk_241c = v4 / 2 + 0x60 -
-                                func_0206ac44(((NNSG2dFont * (*) (...)) func_02008fb8)(&data_020aa750, 0x1000115), -1,
-                                              (u8 *) b2, 0);
+                    mUnk_241c =
+                        v4 / 2 + 0x60 - func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b2, 0);
                 } else {
                     OS_SPrintf(b1, data_ov026_020e6aac, v2, data_ov026_020e6a94, a4, v3, data_ov026_020e6a98);
-                    mUnk_241c = func_0206ac44(((NNSG2dFont * (*) (...)) func_02008fb8)(&data_020aa750, 0x1000115), -1,
-                                              (u8 *) b1, 0) /
-                                    2 +
-                                0x60;
+                    mUnk_241c = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
                 }
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 7, mUnk_241c, 0xc4, 1);
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 9, mUnk_241c, 0xc4, 1);

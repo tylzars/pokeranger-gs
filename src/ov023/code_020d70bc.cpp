@@ -22,7 +22,6 @@
 #include "main/code_02012fe8.h"
 #include "code_02079d64.h"
 #include "main/code_02023f64.h"
-#include "unk_virtuals.h"
 #include "main/code_02023108.h"
 #include "main/code_0200e724.h"
 #include "main/code_02022580.h"
@@ -95,9 +94,9 @@ struct Unkov023_020d70bcB {
 
 void func_ov023_020d70bc(struct Unkov023_020d9488_2 *a0) {
     struct Unk02010668_17 *v1;
-    struct Unkov023_020d70bcB **v2;
-    struct Unkov023_020d70bcB **v3;
-    struct Unkov023_020d70bcB **v4;
+    CActor *v2;
+    CActor *v3;
+    CActor *v4;
 
     v1 = (struct Unk02010668_17 *) func_0200e61c(
         (struct Unkov003_0211e4dc_70 *) ((u8 *) &data_ov023_020d9470.mUnk_1814), 0x18d6, -1, 5);
@@ -105,12 +104,12 @@ void func_ov023_020d70bc(struct Unkov023_020d9488_2 *a0) {
         return;
     }
     func_02010668(&a0->mUnk_740, v1, 0);
-    v2 = &a0->mUnk_740;
-    ((UnkVirtuals *) v2)->func_v5(1, 1);
-    v3 = &a0->mUnk_740;
-    ((UnkVirtuals *) v3)->func_v10(((UnkVirtuals *) a0)->func_v11());
-    v4 = &a0->mUnk_740;
-    ((UnkVirtuals *) v4)->func_v6();
+    v2 = (CActor *) &a0->mUnk_740;
+    v2->func_v5(1, 1);
+    v3 = (CActor *) &a0->mUnk_740;
+    v3->func_v10(((CActor *) a0)->func_v11());
+    v4 = (CActor *) &a0->mUnk_740;
+    v4->func_v6();
 }
 
 void func_ov023_020d7144(struct Unkov023_020d7144Z *a0, s32 a1) {
@@ -436,10 +435,10 @@ void func_ov023_020d7280(struct Unkov023_020d7280_2 *a0) {
     a0->mUnk_118.mUnk_c0 = a0->mUnk_118.mUnk_c0 | 0x400000;
     ((UnkStruct_02023088B *) &sp0)->func_02023088();
     sp0.mUnk_02 = 0x1e;
-    v2 = (Unkov023_020d7280Z *) (((UnkVirtuals *) a0)->func_v11());
+    v2 = (Unkov023_020d7280Z *) (((CActor *) a0)->func_v11());
     sp0.mUnk_34 = v2->mUnk_00;
     sp0.mUnk_38 = v2->mUnk_04;
-    a0->mUnk_950 = func_020237f0((UnkStruct_020287f4 *) &data_020b6468, (UnkStruct_02023088 *) &sp0);
+    a0->mUnk_950 = func_020237f0(&data_020b6468, (UnkStruct_02023088 *) &sp0);
 }
 
 void func_ov023_020d72f4(struct Unkov023_020d7254 *a0) {
@@ -497,7 +496,7 @@ struct Unkov023_020d7408X {
 
 s32 func_ov023_020d7408(struct Unkov023_020d7408Y *a0) {
     struct Unkov023_020d7408X *v1 __attribute__((aligned(4))) =
-        (struct Unkov023_020d7408X *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+        (struct Unkov023_020d7408X *) data_020aa19c.func_02001d9c();
     s32 moved = 0;
     if (v1->mUnk_0d != 0) {
         Unk020031ac pos = *a0->mUnk_04->func_v11();
@@ -594,7 +593,7 @@ void func_ov023_020d76e4(void *a0) {
 s32 CWaterGauge::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_MTX_RESTORE = 0;
     v1 = mUnk_24 - mUnk_28;
     reg_G3_MTX_TRANS = mUnk_20 >> 0xc;
     reg_G3_MTX_TRANS = v1 >> 0xc;
@@ -615,8 +614,8 @@ void CWaterGauge::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v2;
     s16 v1;
 
-    *(volatile s32 *) 0x40004a8 = 0x20000000;
-    *(volatile s32 *) 0x40004a4 = 0x3f1f08c0;
+    reg_G3_TEXIMAGE_PARAM = 0x20000000;
+    reg_G3_POLYGON_ATTR = 0x3f1f08c0;
     v1 = (mUnk_30 << 0x10) / mUnk_2c >> 0xc;
     if (v1 != 0) {
         v1 -= 8;
@@ -624,31 +623,31 @@ void CWaterGauge::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         if ((mUnk_0c & 1) != 0) {
             v2 = 0x7f75;
         }
-        *(volatile s32 *) 0x4000480 = v2;
-        *(volatile s32 *) 0x4000500 = 1;
-        *(volatile s32 *) 0x400048c = 0xfffbfff8;
-        *(volatile s32 *) 0x400048c = 2;
-        *(volatile s32 *) 0x4000494 = -0x50000 | (u16) v1;
-        *(volatile s32 *) 0x4000494 = -0x10000 | (u16) v1;
-        *(volatile s32 *) 0x4000494 = -8;
-        *(volatile s32 *) 0x4000504 = 0;
+        reg_G3_COLOR = v2;
+        reg_G3_BEGIN_VTXS = 1;
+        reg_G3_VTX_16 = 0xfffbfff8;
+        reg_G3_VTX_16 = 2;
+        reg_G3_VTX_XY = -0x50000 | (u16) v1;
+        reg_G3_VTX_XY = -0x10000 | (u16) v1;
+        reg_G3_VTX_XY = -8;
+        reg_G3_END_VTXS = 0;
     }
-    *(volatile s32 *) 0x4000480 = 0x1f;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x400048c = 0xfffbfff8;
-    *(volatile s32 *) 0x400048c = 1;
-    *(volatile s32 *) 0x4000494 = 0xfffb0008;
-    *(volatile s32 *) 0x4000494 = 0xffff0008;
-    *(volatile s32 *) 0x4000494 = 0xfffffff8;
-    *(volatile s32 *) 0x4000504 = 0;
-    *(volatile s32 *) 0x4000480 = mUnk_34;
-    *(volatile s32 *) 0x4000500 = 1;
-    *(volatile s32 *) 0x400048c = 0xfffafff7;
-    *(volatile s32 *) 0x400048c = 0;
-    *(volatile s32 *) 0x4000494 = 0xfffa0009;
-    *(volatile s32 *) 0x4000494 = 9;
-    *(volatile s32 *) 0x4000494 = 0xfff7;
-    *(volatile s32 *) 0x4000504 = 0;
+    reg_G3_COLOR = 0x1f;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_VTX_16 = 0xfffbfff8;
+    reg_G3_VTX_16 = 1;
+    reg_G3_VTX_XY = 0xfffb0008;
+    reg_G3_VTX_XY = 0xffff0008;
+    reg_G3_VTX_XY = 0xfffffff8;
+    reg_G3_END_VTXS = 0;
+    reg_G3_COLOR = mUnk_34;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_VTX_16 = 0xfffafff7;
+    reg_G3_VTX_16 = 0;
+    reg_G3_VTX_XY = 0xfffa0009;
+    reg_G3_VTX_XY = 9;
+    reg_G3_VTX_XY = 0xfff7;
+    reg_G3_END_VTXS = 0;
 }
 
 void func_ov023_020d7878(struct Unkov023_020d7668 *a0, s32 a1, s32 a2) {
@@ -768,10 +767,10 @@ void CWaterEnvEffectManage::func_v6(s32 a1) {
         if (v2) {
             s32 y = a0->mUnk_18 > 0 ? -0x8000 : 0x108000;
             s32 x = (MATH_Rand16_i(&data_020c20bc, 0xb8) << 12) + 0x4000;
-            ((UnkVirtuals *) v2)->func_v6();
-            ((UnkVirtuals *) v2)->func_v9(x, y);
+            ((CActor *) v2)->func_v6();
+            ((CActor *) v2)->func_v9(x, y);
             v2->mUnk_1f0 = a0->mUnk_18;
-            ((UnkVirtuals *) v2)->func_v5(1 << MATH_Rand16_i(&data_020c20bc, 3), 0);
+            ((CActor *) v2)->func_v5(1 << MATH_Rand16_i(&data_020c20bc, 3), 0);
             v2->mUnk_1e4 = 0x4000;
         }
     }

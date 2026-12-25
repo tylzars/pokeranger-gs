@@ -23,7 +23,7 @@ void UnkStruct_020b617c::func_020218b4() {
 void UnkStruct_020b617c::func_02021900(s32 a1) {
     s32 v1;
 
-    if (func_0205c3a4(&data_020bd32c, 6) != 0) {
+    if (data_020bd32c.func_0205c3a4(6) != 0) {
         return;
     }
     v1 = data_020bd32c.func_0205d980();
@@ -89,15 +89,15 @@ s32 func_02021a6c(struct Unk02021a6c *a0) {
 void UnkStruct_020b617c::func_02021a8c() {
     func_020061a0((struct Unk02005fc4Z *) mUnk_00, 0);
     func_020060c4((struct Unk02005fc4Z *) mUnk_00);
-    func_0200611c((struct Unk02005fc4Z *) mUnk_00, func_0205c3a4(&data_020bd32c, 7));
+    func_0200611c((struct Unk02005fc4Z *) mUnk_00, data_020bd32c.func_0205c3a4(7));
 }
 
 void UnkStruct_020b617c::func_02021ac8(s32 a1) {
-    func_02006154((struct Unk02005fc4Z *) mUnk_00, func_0205c3a4(&data_020bd32c, 8), a1);
+    func_02006154((struct Unk02005fc4Z *) mUnk_00, data_020bd32c.func_0205c3a4(8), a1);
 }
 
 BOOL UnkStruct_020b617c::func_02021af8() {
-    return func_0205c3a4((void *) ((s32) &data_020bd32c), 6) == 1;
+    return data_020bd32c.func_0205c3a4(6) == 1;
 }
 
 void UnkStruct_020b617c::func_02021b1c(s32 a1, s32 a2) {
@@ -105,21 +105,21 @@ void UnkStruct_020b617c::func_02021b1c(s32 a1, s32 a2) {
 }
 
 void UnkStruct_020b617c::func_02021b2c() {
-    func_0205c43c(&data_020bd32c, 6, 1);
-    func_0205c43c(&data_020bd32c, 7, mUnk_00->mUnk_b8 & 0xff);
-    func_0205c43c(&data_020bd32c, 8, mUnk_00->mUnk_bc & 0xff);
+    data_020bd32c.func_0205c43c(6, 1);
+    data_020bd32c.func_0205c43c(7, mUnk_00->mUnk_b8 & 0xff);
+    data_020bd32c.func_0205c43c(8, mUnk_00->mUnk_bc & 0xff);
 }
 
 void UnkStruct_020b617c::func_02021b7c() {
-    func_0205c43c(&data_020bd32c, 6, 0);
+    data_020bd32c.func_0205c43c(6, 0);
 }
 
 void UnkStruct_020b617c::func_02021b98() {
-    func_0205c43c(&data_020bd32c, 0x1a, 1);
+    data_020bd32c.func_0205c43c(0x1a, 1);
 }
 
 void UnkStruct_020b617c::func_02021bb4() {
-    func_0205c43c(&data_020bd32c, 0x1a, 0);
+    data_020bd32c.func_0205c43c(0x1a, 0);
 }
 
 void UnkStruct_020b617c::func_02021bd0(s32 a1) {
@@ -130,7 +130,7 @@ void UnkStruct_020b617c::func_02021bd0(s32 a1) {
 }
 
 BOOL UnkStruct_020b617c::func_02021c0c() {
-    return func_0205c3a4(&data_020bd32c, 0x1a) == 1;
+    return data_020bd32c.func_0205c3a4(0x1a) == 1;
 }
 
 void UnkStruct_020b617c::func_02021c30(s32 a1) {

@@ -124,7 +124,7 @@ s32 CFieldPlayerControl::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPlayerControl::func_v3(CFieldContext *a1) {
+s32 CFieldPlayerControl::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     mUnk_24.mUnk_10 = 0;
     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, 0);
     mUnk_60 = 0;
@@ -4429,11 +4429,11 @@ s32 CFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPlayerGauge::func_v3(CFieldContext *a1) {
+s32 CFieldPlayerGauge::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-void CFieldPlayerGauge::func_v5(CFieldContext *a1) {}
+void CFieldPlayerGauge::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
 
 s32 CFieldPlayerGauge::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;

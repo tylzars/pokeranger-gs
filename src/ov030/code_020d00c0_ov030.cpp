@@ -214,17 +214,17 @@ void func_ov030_020d06d4(s32 a0, s32 a1, s32 a2) {}
 
 void func_ov030_020d06d8(s32 a0) {}
 
-struct Unkov030_020d06dc *func_ov030_020d06dc(struct Unkov030_020d06dc *a0) {
+void func_ov030_020d06dc(struct Unkov030_020d06dc *a0) {
     if ((a0->mUnk_58 & 4) == 0) {
-        return a0;
+        return;
     }
     if (a0->mUnk_90 != 0) {
-        return a0;
+        return;
     }
-    func_ov030_020d0700();
+    func_ov030_020d0700((CSignMemoContext *) a0);
 }
 
-void func_ov030_020d0700(void) {
+void func_ov030_020d0700(CSignMemoContext *a0) {
     struct Unk020aa7d4 *p;
     s32 n = 0;
     s32 y, x;

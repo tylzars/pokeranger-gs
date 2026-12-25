@@ -74,12 +74,12 @@ void func_0201d7e4(s32 obj) {
     v5 = &a0->mUnk_438;
     a0->mUnk_780[0].mUnk_00 = (struct Unk0200ad34 *) v5;
     a0->mUnk_780[1].mUnk_00 = (struct Unk0200ad34 *) v5;
-    func_0200910c(&data_020aa770, 0x100010b);
-    func_0200910c(&data_020aa770, 0x100010c);
-    func_0200910c(&data_020aa770, 0x100010a);
-    func_0200910c(&data_020aa770, 0x100010d);
-    func_0200910c(&data_020aa770, 0x1000108);
-    func_0200910c(&data_020aa770, 0x1000107);
+    data_020aa770.func_0200910c(0x100010b);
+    data_020aa770.func_0200910c(0x100010c);
+    data_020aa770.func_0200910c(0x100010a);
+    data_020aa770.func_0200910c(0x100010d);
+    data_020aa770.func_0200910c(0x1000108);
+    data_020aa770.func_0200910c(0x1000107);
     func_02002960(data_020aa2d4, v1, ((u8 *) &data_020a2ed8), 0x36b, data_020a2e78);
     *(s32 *) ((u8 *) a0 + 0x13b0) = 0;
 }
@@ -109,12 +109,12 @@ void func_0201da34(s32 obj) {
     func_0201e620((struct Unk0201e4f0 *) &a0->mUnk_8bc);
     func_02006d98((struct Unk02006d08_4 *) &a0->mUnk_50);
     func_02006d98((struct Unk02006d08_4 *) a0);
-    func_020091b0(&data_020aa770, 0x100010b);
-    func_020091b0(&data_020aa770, 0x100010c);
-    func_020091b0(&data_020aa770, 0x100010a);
-    func_020091b0(&data_020aa770, 0x100010d);
-    func_020091b0(&data_020aa770, 0x1000108);
-    func_020091b0(&data_020aa770, 0x1000107);
+    data_020aa770.func_020091b0(0x100010b);
+    data_020aa770.func_020091b0(0x100010c);
+    data_020aa770.func_020091b0(0x100010a);
+    data_020aa770.func_020091b0(0x100010d);
+    data_020aa770.func_020091b0(0x1000108);
+    data_020aa770.func_020091b0(0x1000107);
 }
 
 struct Unk0201dad8E {
@@ -425,7 +425,7 @@ struct Unk020aa7d4_3 {
 };
 
 static inline s32 GetObjCharVramMode() {
-    return (s32) (*(volatile u32 *) 0x4000000 & 0x300010);
+    return (s32) (reg_GX_DISPCNT & 0x300010);
 }
 void func_0201dd18(struct Unk0201dd18 *a0) {
     struct Unk020aa7d4_3 *v1;

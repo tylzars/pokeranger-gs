@@ -24,6 +24,7 @@
 #include "main/code_0205d0e8.h"
 #include "unk_virtuals.h"
 #include "ov026/code_020d3204.h"
+#include "registers.h"
 
 void CMultiPlayQuestDictionaryScene::func_v16() {
     GX_SetBankForTex(0);
@@ -31,10 +32,10 @@ void CMultiPlayQuestDictionaryScene::func_v16() {
     GX_SetBankForBG(3);
     func_02073708(0x70);
     GX_SetBankForLCDC(0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     GX_SetBankForSubBG(4);
     func_02073f6c(8);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
 }
 
 struct Unk02074914_4 {
@@ -80,7 +81,7 @@ void CMultiPlayQuestDictionaryScene::func_v18() {
     sp18.mUnk_08 = 0;
     sp18.mUnk_0c = 0;
     func_02009e6c((struct Unk02009e34 *) sp34, (struct Unk02009e6c *) &sp18);
-    *(volatile s32 *) 0x400101c = 0;
+    reg_G2S_DB_BG3OFS = 0;
     sp8.mUnk_04 = 0;
     sp8.mUnk_08 = 0;
     sp8.mUnk_00 = 0x1000;
@@ -90,7 +91,7 @@ void CMultiPlayQuestDictionaryScene::func_v18() {
 }
 
 void CMultiPlayQuestDictionaryScene::func_v21() {
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1800;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
 }
 
 struct Unkov026_020d2660Z {
@@ -201,12 +202,12 @@ void func_ov026_020d29ec(struct Unkov026_020d29ecY *a0) {
     v2 = v1 << 2;
     a0->mUnk_23dc = v1;
     a0->mUnk_23d8->mUnk_00 = (s32) func_020010ec(v2, 4);
-    ((s32(*)(...)) MIi_CpuClearFast)(0, a0->mUnk_23d8->mUnk_00, v2);
+    MIi_CpuClearFast(0, (void *) a0->mUnk_23d8->mUnk_00, v2);
     func_ov026_020d2ba4((struct Unkov026_020d29ec *) a0);
     a0->mUnk_23e0 = func_02009200((struct Unk02009064 *) a0->mUnk_2398, 0x10000f4);
     v4 = a0->mUnk_23e0 << 2;
     a0->mUnk_23d8->mUnk_04 = (s32) func_020010ec(v4, 4);
-    ((s32(*)(...)) MIi_CpuClearFast)(0, a0->mUnk_23d8->mUnk_04, v4);
+    MIi_CpuClearFast(0, (void *) a0->mUnk_23d8->mUnk_04, v4);
     func_ov026_020d2b34((struct Unkov026_020d29ec *) a0);
     func_02017b80((struct Unk02017b80 *) a0->mUnk_10, 8, a0->mUnk_23e8, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
     func_02017c30((struct Unk02017c30Z *) a0->mUnk_10, 2, 1, 0, 5, 4, 3);
@@ -336,11 +337,11 @@ s32 func_ov026_020d2ddc(struct Unkov026_020d2ddcZ *a0, s32 a1, s32 a2) {
         a0->mUnk_23cc = a1;
         switch (a1) {
             case 0:
-                ((s32(*)(...)) func_02016c84)(a0->mUnk_10, 0, 0x17, 5);
+                func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x17, 5);
                 func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x18, 4);
                 break;
             case 1:
-                ((s32(*)(...)) func_02016c84)(a0->mUnk_10, 0, 0x17, 4);
+                func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x17, 4);
                 func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x18, 5);
                 break;
         }
@@ -348,7 +349,7 @@ s32 func_ov026_020d2ddc(struct Unkov026_020d2ddcZ *a0, s32 a1, s32 a2) {
         if (a2 != 0) {
             func_02017c1c((struct Unk02017c1cZ *) a0->mUnk_10, a0->mUnk_23e4[a0->mUnk_23cc]);
             for (v1 = 0; v1 < 8; v1++) {
-                ((s32(*)(...)) func_ov026_020d2c14)(a0, v1, v1);
+                func_ov026_020d2c14((struct Unkov026_020d2c14Z *) a0, v1, v1);
             }
             func_02017d00((struct Unk02017c30Z *) a0->mUnk_10, a0->mUnk_23ec, a0->mUnk_23f0);
             a0->mUnk_23ec = 0;

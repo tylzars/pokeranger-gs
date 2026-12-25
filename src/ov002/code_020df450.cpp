@@ -13,7 +13,6 @@
 #include "code_02094ec4.h"
 #include "main/code_02055f40.h"
 #include "main/code_02020bd4.h"
-#include "unk_virtuals.h"
 #include "ov003/code_020d9970.h"
 #include "main/code_0204e55c.h"
 #include "main/code_0205d0e8.h"
@@ -334,13 +333,13 @@ void CFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
 
             char s[0x20];
 
-            func_0205c588(&data_020bd32c, s);
+            data_020bd32c.func_0205c588(s);
             if (s[0] != 0) {
                 g->func_ov002_020d8568(
                     s, ((struct Unkov002_020dfaccA *) &data_020bd32c.mUnk_00[data_020bd32c.mUnk_04])->mUnk_00_2, 0);
                 g->func_ov002_020dfacc_inline(7, 0);
                 mUnk_04 = 6;
-                func_0205c5c8(&data_020bd32c);
+                data_020bd32c.func_0205c5c8();
             } else {
                 g->mUnk_1f48->mUnk_18 = 1;
                 f->func_020224f0(0, 16, 1);

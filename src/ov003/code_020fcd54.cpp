@@ -25,7 +25,6 @@
 #include "ov003/code_020d3f24.h"
 #include "ov003/code_020e2908.h"
 #include "ov003/code_020f37b8.h"
-#include "unk_virtuals.h"
 #include "ov003/code_020e4864.h"
 
 s32 CCaptureIntrusionState::func_v2() {
@@ -68,8 +67,8 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, str
             break;
         case 1:
             if (mUnk_08 >= 10) {
-                *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1200;
-                *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
+                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
+                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
                 reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x12;
                 reg_G2_WINOUT = reg_G2_WINOUT & ~0x3f;
                 reg_G2_WIN0H = 0xff;
@@ -135,8 +134,8 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, str
             break;
         case 6:
             if (mUnk_08 >= 7) {
-                *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1100;
-                *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
+                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1100;
+                reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
                 func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) a1, 1);
             }
             break;
@@ -147,7 +146,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, str
     } else if (mUnk_14 > 0x100) {
         mUnk_14 -= 0x100;
     }
-    *(volatile s32 *) 0x4000014 = mUnk_14 & 0x1ff;
+    reg_G2_BG1OFS = mUnk_14 & 0x1ff;
     return 0;
 }
 
@@ -893,7 +892,7 @@ void CCaptureIntrusionState::func_v3() {
     struct Unkov003_020fd1ec *a0 = (struct Unkov003_020fd1ec *) this;
     s32 v1;
 
-    ((s32(*)(...)) func_ov003_020f91dc)((*(CCaptureContext **) &data_ov003_0211e224)->mUnk_54);
+    func_ov003_020f91dc((s32) (*(CCaptureContext **) &data_ov003_0211e224)->mUnk_54);
     for (s32 i = 0; i < a0->mUnk_20; i++) {
         func_ov003_020fd454((struct Unkov003_020fd454 *) (a0->mUnk_1c + i * 0x30));
     }
@@ -1032,8 +1031,7 @@ void func_ov003_020fd454(struct Unkov003_020fd454 *a0) {
     if (a0->mUnk_00 == 0) {
         return;
     }
-    func_0200b95c(a0->mUnk_0c, *(volatile s32 *) 0x4000000 & 0x300010, (struct Unk0200b91c *) data_020aa7d4,
-                  a0->mUnk_20);
+    func_0200b95c(a0->mUnk_0c, reg_GX_DISPCNT & 0x300010, (struct Unk0200b91c *) data_020aa7d4, a0->mUnk_20);
 }
 
 void func_ov003_020fd494(struct Unkov003_020fd260 *a0, s32 a1) {
@@ -1060,7 +1058,7 @@ s32 func_ov003_020fd4e0(CCaptureIntrusionState *a0, struct Unkov003_020fd4e0Z *a
 CCaptureDataChangeState::CCaptureDataChangeState() {}
 
 void CCaptureDataChangeState::func_v0(CCaptureContext *a1) {
-    func_02022538((s32) &data_020b61b0, 0, 5, 2);
+    data_020b61b0.func_02022538(0, 5, 2);
     mUnk_08 = 0;
     mUnk_0a = 0;
 }
@@ -1098,9 +1096,8 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
                 v2 = (*(struct Unkov003_020fd550X **) &data_020aa2d4);
                 v3 = v2->mUnk_668 != v2->mUnk_66a;
                 if (v3 == 0) {
-                    ((UnkVirtuals *) a1)->func_v4();
-                    if (((struct Unkov003_020fd550W * *(*) (...)) func_ov003_020d40cc)(a1) &&
-                        (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230)) {
+                    a1->func_v4();
+                    if (func_ov003_020d40cc(a1) && (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230)) {
                         func_ov003_020e2e68(
                             (struct Unkov003_020e26e8Z *) *(*(struct Unkov003_020fd550W ***) &data_ov003_0211e230));
                         func_ov003_020e4a8c((s32 *) (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230));
@@ -1111,8 +1108,7 @@ s32 func_ov003_020fd550(CCaptureDataChangeState *a0, CCaptureContext *a1) {
                     ((UnkStruct_020b617c *) v5)->func_02021d6c(0x7f);
                     ((UnkStruct_020b617c *) v5)->func_02021d6c(0x73);
                     ((UnkStruct_020b617c *) v5)->func_02021d6c(0x8f);
-                    if (((struct Unkov003_020fd550W * *(*) (...)) func_ov003_020d40cc)(a1) &&
-                        (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230) &&
+                    if (func_ov003_020d40cc(a1) && (*(struct Unkov003_020fd550W ***) &data_ov003_0211e230) &&
                         (*(*(struct Unkov003_020fd550W ***) &data_ov003_0211e230))->mUnk_33b0 != 0) {
                         ((UnkStruct_020b617c *) v5)->func_02021d6c(0xd2);
                         ((UnkStruct_020b617c *) v5)->func_02021d6c(0xbc);

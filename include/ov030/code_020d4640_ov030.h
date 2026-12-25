@@ -30,7 +30,7 @@ struct Unkov030_020d4cbcB {
     /* 9c */ s32 mUnk_9c;
 };
 
-void func_ov030_020d4cf4(void);
+void func_ov030_020d4cf4(s32 a0);
 void func_ov030_020d4fa0(struct Unkov030_020d4fa0Z *a0);
 void func_ov030_020d5038(struct Unkov030_020d5038 *a0, struct Unkov030_020d5038B *a1, s32 a2);
 void func_ov030_020d5088(struct Unkov030_020d5088 *a0);

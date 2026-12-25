@@ -372,7 +372,9 @@ struct Unk02032498Y {
     /* 07c */ s32 mUnk_7c;
     /* 080 */ s32 pad_80[31];
     /* 0fc */ s32 mUnk_fc;
-    /* 100 */ s32 pad_100[31];
+    /* 100 */ s32 mUnk_100[4];
+    /* 110 */ s32 mUnk_110[4];
+    /* 120 */ s32 pad_120[23];
     /* 17c */ s32 mUnk_17c;
     /* 180 */ s32 pad_180[6];
     /* 198 */ s32 mUnk_198;
@@ -389,8 +391,8 @@ void CEnvEffectGimickStorm::func_v6() {
     a0->mUnk_78 = v1;
     a0->mUnk_fc = v1;
     do {
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 0x100) = 0;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 0x110) = 0;
+        a0->mUnk_100[v1] = 0;
+        a0->mUnk_110[v1] = 0;
         v1++;
     } while (v1 < 4);
     a0->mUnk_17c = 0xa;
@@ -463,7 +465,8 @@ struct Unk02032514W {
     /* 0f4 */ struct Unk02032514X *mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
-    /* 100 */ s32 pad_100[8];
+    /* 100 */ s32 mUnk_100[4];
+    /* 110 */ s32 mUnk_110[4];
     /* 120 */ u8 mUnk_120[0x40];
     /* 160 */ u8 mUnk_160[0x20];
     /* 180 */ s32 mUnk_180;
@@ -479,14 +482,14 @@ struct Unk02032514V {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 pad_18[4];
     /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c[4];
+    /* 3c */ s32 mUnk_3c[4];
 };
 
 void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
     struct Unk02032514W *a0 = (struct Unk02032514W *) this;
     struct Unk02032514V *p1 = (struct Unk02032514V *) a1;
     s32 v1 __attribute__((aligned(4)));
-    struct Unk02032514Y_2 **v2;
-    struct Unk02032514Z *v3;
     struct Unk02032514X *v4;
     struct Unk02032514Y_2 *v5;
     struct Unk02032514X *v6;
@@ -495,11 +498,9 @@ void CEnvEffectGimickStorm::func_v7(struct Unk02033348B *a1) {
     v1 = 0;
     a0->mUnk_fc = p1->mUnk_28;
     while (v1 < 4) {
-        v2 = &p1->mUnk_00[v1];
-        v3 = &a0->mUnk_00[v1];
-        *(s32 *) ((u8 *) v3 + 0x100) = *(s32 *) ((u8 *) v2 + 0x2c);
+        a0->mUnk_100[v1] = p1->mUnk_2c[v1];
+        a0->mUnk_110[v1] = p1->mUnk_3c[v1];
         v1++;
-        *(s32 *) ((u8 *) v3 + 0x110) = *(s32 *) ((u8 *) v2 + 0x3c);
     }
     v4 = p1->mUnk_10;
     a0->mUnk_f4 = v4;

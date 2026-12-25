@@ -213,8 +213,8 @@ public:
     virtual s32 func_v25();
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(CFieldContext *a1);
-    virtual void func_v5(CFieldContext *a1);
+    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
     virtual void func_v35();
@@ -269,8 +269,8 @@ public:
     virtual void func_v4();
     virtual void func_v6();
     virtual void func_v7();
-    virtual s32 func_v3(CFieldContext *a1);
-    virtual void func_v5(CFieldContext *a1);
+    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
 
     /* 7f4 */ s32 mUnk_7f4;
     /* 7f8 */ s32 mUnk_7f8;
@@ -322,8 +322,8 @@ public:
     virtual void func_v0(s32 a1);
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(CFieldContext *a1);
-    virtual void func_v5(CFieldContext *a1);
+    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
     virtual u16 func_v0(u16 a1);
     virtual u16 func_v1(CFieldContext *a1, u16 a2);
@@ -385,8 +385,8 @@ public:
     virtual void func_v23();
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v3(CFieldContext *a1);
-    virtual void func_v5(CFieldContext *a1);
+    virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
+    virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
     virtual void func_v0(CFieldActor *a1, s32 a2);
     virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7);
     virtual void func_v35(s32 a1);

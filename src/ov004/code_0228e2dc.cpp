@@ -12,7 +12,7 @@ void func_ov004_0228e2dc(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228e310));
+    func_ov004_02281b5c(func_ov004_0228e310);
 }
 
 void func_ov004_0228e310(void) {
@@ -29,12 +29,12 @@ void func_ov004_0228e32c(void) {}
 
 void func_ov004_0228e330(void) {
     StartBlendBrightnessFade(3, 0, 0x15, 8);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228e358));
+    func_ov004_02281b5c(func_ov004_0228e358);
 }
 
 void func_ov004_0228e358(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
     }
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) UpdateConnectRelease));
+    func_ov004_02281b5c(UpdateConnectRelease);
 }

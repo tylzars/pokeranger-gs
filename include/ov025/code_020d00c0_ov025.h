@@ -102,7 +102,7 @@ void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0);
 void func_ov025_020d0588(struct Unkov025_020d0588Y_2 *a0);
 void func_ov025_020d05e4(struct Unkov025_020d2b10_m *a0);
 void func_ov025_020d06a0(struct Unkov025_020d06a0Y_2 *a0);
-void func_ov025_020d07b8(void);
+void func_ov025_020d07b8(struct Unkov025_020d04acZ *a0);
 void func_ov025_020d07c4(void);
 CDoubleScreenObject *func_ov025_020d0a98(s32 a0);
 s32 func_ov025_020d0af0(struct Unkov025_020d0b0c *a0);

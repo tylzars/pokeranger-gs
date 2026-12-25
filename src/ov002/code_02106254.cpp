@@ -105,11 +105,11 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldNpc::func_v3(CFieldContext *a1) {
+s32 CFieldNpc::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-void CFieldNpc::func_v5(CFieldContext *a1) {}
+void CFieldNpc::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
 
 s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
     struct Unk02021700B *v1;

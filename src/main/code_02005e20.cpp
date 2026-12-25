@@ -479,7 +479,7 @@ void CBGText::func_02006818(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 
     func_02006818_inline0(&mUnk_04[a1], a2, a3);
     func_02006818_inline1(&mUnk_04[a1], a4, a5);
     func_0206bbd8(&mUnk_04[a1], (u8 *) (v5 + (a6 << 5)), mUnk_04[a1].mUnk_30, mUnk_04[a1].mUnk_34, 4);
-    func_02006818_inline2(&mUnk_04[a1], (NNSG2dFont *) func_02008fb8((s32) d, (s32) a10), a7, a8);
+    func_02006818_inline2(&mUnk_04[a1], func_02008fb8(d, a10), a7, a8);
     struct Unk0200696cB *e = &mUnk_04[a1];
     NNS_G2dMapScrToCharText(func_02006bac(this, mUnk_08), e->mUnk_30, e->mUnk_34, e->mUnk_28, e->mUnk_2c, 0x20, a6, a9);
     func_v7(a1, a11);
@@ -557,7 +557,7 @@ void CBGText::func_v5(s32 a1, s32 a2, s32 a3) {
 }
 
 void CBGText::func_v6(s32 a1, void *a2) {
-    func_0206ac44((NNSG2dFont *) func_02008fb8((s32) &data_020aa750, (s32) a1), 0, (u8 *) a2, 0);
+    func_0206ac44(func_02008fb8(&data_020aa750, a1), 0, (u8 *) a2, 0);
 }
 
 struct Unk02006ab4Z {

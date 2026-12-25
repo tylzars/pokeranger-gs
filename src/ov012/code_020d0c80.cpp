@@ -89,8 +89,7 @@ s32 CSubMap002Scene::func_v2() {
     void *v1;
 
     v1 = ((u8 *) &data_020b617c);
-    if (a0->mUnk_10 == 0 &&
-        func_02022664((struct Unk02022610 *) (struct Unk02022610 *) ((u8 *) &data_020b61b0), 0) != 0) {
+    if (a0->mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
         func_02017f4c((struct Unk02017f7cY *) a0->mUnk_14, 0x1000);
         return -2;
     }
@@ -100,22 +99,21 @@ s32 CSubMap002Scene::func_v2() {
         if (func_0201692c((struct Unk020169a8Z *) a0->mUnk_14, 1) == 0xb) {
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, 0xb, 1);
-            ((s32(*)(...)) func_02022538)(((u8 *) &data_020b61b0), 0, 0x1e, 1);
-            ((s32(*)(...)) func_02022538)(((u8 *) &data_020b61b0), 1, 0x1e, 1);
+            data_020b61b0.func_02022538(0, 0x1e, 1);
+            data_020b61b0.func_02022538(1, 0x1e, 1);
             a0->mUnk_10 = 5;
             return -2;
         }
         if ((u16) (data_020aa0f4.func_0200148c()->mUnk_06 & 2) != 0) {
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, 0xb, 1);
-            ((s32(*)(...)) func_02022538)(((u8 *) &data_020b61b0), 0, 0x1e, 1);
-            ((s32(*)(...)) func_02022538)(((u8 *) &data_020b61b0), 1, 0x1e, 1);
+            data_020b61b0.func_02022538(0, 0x1e, 1);
+            data_020b61b0.func_02022538(1, 0x1e, 1);
             a0->mUnk_10 = 5;
             return -2;
         }
     }
-    if (a0->mUnk_10 == 5 &&
-        func_02022664((struct Unk02022610 *) (struct Unk02022610 *) ((u8 *) &data_020b61b0), 0) == 0) {
+    if (a0->mUnk_10 == 5 && data_020b61b0.func_02022664(0) == 0) {
         return 0xa;
     }
     return -2;

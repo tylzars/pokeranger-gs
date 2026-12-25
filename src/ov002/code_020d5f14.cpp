@@ -1,6 +1,5 @@
 #include "types.h"
 #include "main/code_02022000.h"
-#include "unk_virtuals.h"
 #include "main/code_0205dd9c.h"
 #include "main/code_0200e724.h"
 #include "ov002/code_021006d4.h"
@@ -1061,7 +1060,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
     data_ov002_0212991c.mUnk_00 = v2;
     v3 = a0->mUnk_22b8;
     if (v3 == 0xffff || !(conv020d5f14(v3) == conv020d5f14(p1->mUnk_72) && a0->mUnk_21b8 == 0)) {
-        if (*(s8 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11(-1) + 0x83c) < 0) {
+        if (*(s8 *) ((u8 *) func_v11(-1) + 0x83c) < 0) {
             func_ov002_020d8bd0((CFieldContext *) a0);
             v7 = p1->mUnk_72;
             v8 = -1;
@@ -1119,7 +1118,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
                                                                          0x40b9b, 0xc, 0, 0, 0, 0, 0, 0);
         func_ov002_0210107c((struct Unk020b617c_7 *) a0->mUnk_128);
         v14 = a0->mUnk_128;
-        ((UnkVirtuals *) v14)->func_v5(1, 0);
+        ((CActor *) v14)->func_v5(1, 0);
         if (p1->mUnk_72 == 1) {
             func_ov002_020f7724((CFieldActor *) a0->mUnk_128, 0x1cc, 0x40);
             v16 = a0->mUnk_128;
@@ -1133,7 +1132,7 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
         }
     }
     if (p1->mUnk_72 == 1) {
-        ((UnkVirtuals *) &a0->mUnk_128->mUnk_5e0)->func_v7();
+        ((CActor *) &a0->mUnk_128->mUnk_5e0)->func_v7();
     } else {
         func_ov002_020f6cf8((CFieldActor *) a0->mUnk_128);
     }
@@ -1161,19 +1160,19 @@ void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
     ((CFieldContext *) a0)->func_ov002_020d6408((struct Unk020d6408G *) p1, 0, 0);
     data_020b617c.func_02021d00();
     data_020b617c.func_02021d0c(-1);
-    v24 = *(s8 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11(-1) + 0x83c);
+    v24 = *(s8 *) ((u8 *) func_v11(-1) + 0x83c);
     switch (v24) {
         case 0:
-            func_02021d3c(&data_020b617c, 0xe7);
+            data_020b617c.func_02021d3c(0xe7);
             break;
         case 1:
-            func_02021d3c(&data_020b617c, 0xe6);
+            data_020b617c.func_02021d3c(0xe6);
             break;
         case 2:
-            func_02021d3c(&data_020b617c, 0xe8);
+            data_020b617c.func_02021d3c(0xe8);
             break;
         default:
-            func_02021d3c(&data_020b617c, -1);
+            data_020b617c.func_02021d3c(-1);
             v25 = (struct Unk020400b0_5 *) func_0203fdd8((struct Unk0203f8f4Z *) &data_ov002_021260e0->mUnk_1f74, 8);
             if (v25) {
                 v26 = a0->mUnk_128;

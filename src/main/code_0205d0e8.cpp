@@ -42,7 +42,7 @@ void func_0205d1cc(s32 a0, s32 a1) {
     func_0205bd10_inline()->mUnk_1414[a1 >> 3] |= 1 << (a1 & 7);
 }
 
-s32 func_0205d200(s32 a0, s32 a1) {
+s32 func_0205d200(class Unk020bd32c *a0, s32 a1) {
     s32 v1;
 
     v1 = 1;
@@ -63,7 +63,7 @@ void func_0205d234(s32 a0, s32 a1, s32 a2, s32 a3) {
     func_0205bd10_inline()->mUnk_1b4[a1][a2 >> 2] |= (a3 & 3) << v1;
 }
 
-s32 func_0205d2a4(s32 a0, s32 a1, s32 a2) {
+s32 func_0205d2a4(class Unk020bd32c *a0, s32 a1, s32 a2) {
     s32 r = 0;
     if (a1 < 0x188 && a2 < 0x20) {
         r = (func_0205bd10_inline()->mUnk_1b4[a1][a2 >> 2] >> ((u32) (a2 << 0x1e) >> 0x1d)) & 3;

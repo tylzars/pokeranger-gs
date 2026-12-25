@@ -72,11 +72,11 @@ s32 CFieldPlayer::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPlayer::func_v3(CFieldContext *a1) {
+s32 CFieldPlayer::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-void CFieldPlayer::func_v5(CFieldContext *a1) {}
+void CFieldPlayer::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
 
 static inline BOOL func_ov002_02100890_inline(s32 a) {
     return a != 0;

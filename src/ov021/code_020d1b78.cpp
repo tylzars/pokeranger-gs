@@ -12,6 +12,7 @@
 #include "code_02076ecc.h"
 #include "main/code_0205b768.h"
 #include "ov021/code_020d132c.h"
+#include "registers.h"
 
 struct Unkov021_020d1b78B {
     /* 00 */ s32 mUnk_00[60];
@@ -262,14 +263,14 @@ void func_ov021_020d20f8(struct Unkov021_020d20f8Y *a0) {
                       (void *) (s32) func_0200918c((void *) v3, (struct Unk02026704Y *) 0x10000ff, 5), 0x34, 6, 1, 1,
                       0);
         a0->mUnk_10 = 1;
-        ((s32(*)(...)) func_ov021_020d1f2c)(a0);
+        func_ov021_020d1f2c((s32) a0);
         a0->mUnk_26c8 = 0;
         a0->mUnk_26cc = 1;
         a0->mUnk_26d0 = 0xf;
         func_02016900((struct Unk02016900 *) a0->mUnk_14, 0, 2);
         func_02016900((struct Unk02016900 *) a0->mUnk_14, 0, 4);
         v7 = ((struct Unkov021_020d20f8X *) &data_020bd32c);
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
         v8 = (((struct Unkov021_020d20f8X *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
         OS_SPrintf((char *) sp14, (const char *) data_ov021_020d2768, v8 + 4,
                    (s32) func_0200918c((void *) v3, (struct Unk02026704Y *) 0x10000ff, 0xe));

@@ -15,6 +15,7 @@
 #include "code_020744a4.h"
 #include "ov026/code_020e4c9c.h"
 #include "ov026/code_020e35ac.h"
+#include "registers.h"
 
 struct Unkov026_020e4214C {
     /* 000 */ u8 pad_00[0x398];
@@ -106,7 +107,7 @@ void func_ov026_020e4214(struct Unkov026_020e4214 *a0) {
 
     n = func_ov026_020d1f34((struct Unkov026_020d1e50Z *) &a0->mUnk_b8.mUnk_2400);
     for (i = 0; i < n; i++) {
-        struct Unkov002_02117438_4 *v6 = ((struct Unkov002_02117438_4 * (*) (...)) func_0205f25c)(
+        struct Unkov002_02117438_4 *v6 = (struct Unkov002_02117438_4 *) func_0205f25c(
             &data_020bd37c, func_ov026_020d1f3c((struct Unkov026_020d1e50Z *) &a0->mUnk_b8.mUnk_2400, i));
         func_02016878((struct Unk02016750 *) a0->mUnk_10, 0, i + 0x1c, 0);
         func_02016fb8((struct Unk02016c84Y *) a0->mUnk_10, 0, i + 7, 1);
@@ -256,11 +257,11 @@ s32 func_ov026_020e4a28(struct Unkov026_020e4a28Z *a0, s32 a1, s32 a2) {
             if (v6 != 0) {
                 ((CMultiPlayTradeScene *) a0)->func_ov026_020e5ae0();
             }
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
             G2x_SetBlendAlpha_((vu16 *) 0x4000050, 3, 0xe, 9, 7);
         } else {
             ((CMultiPlayTradeScene *) a0)->func_ov026_020e5660(v5);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
             G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
         }
         func_ov026_020e38c4((struct Unkov026_020e38c4 *) a0, a2);

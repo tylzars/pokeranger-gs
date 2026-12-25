@@ -1,3 +1,4 @@
+#include "ov002/code_020ed988.h"
 #include "ov002/code_020d5920.h"
 #include "main/code_02000b98.h"
 #include "main/code_02022000.h"
@@ -11,7 +12,6 @@
 #include "main/code_0206149c.h"
 #include "ov002/code_020d4a24.h"
 #include "ov002/code_020dcee0.h"
-#include "unk_virtuals.h"
 #include "ov002/code_02105590.h"
 #include "ov002/code_020d9e58.h"
 #include "main/code_02025778.h"
@@ -57,10 +57,10 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
         if ((func_v16() & 0x10) && mUnk_22b8 != 6 && mUnk_22b8 != 5 && mUnk_22b8 != 0xb &&
             !data_020bd32c.func_0205c3a4_inline()->mUnk_00_8 && !data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 &&
             active) {
-            ((UnkVirtuals *) &data_ov002_0212981c)->func_v6(a);
+            ((CActorManage *) &data_ov002_0212981c)->func_v6(a);
         }
         if ((func_v16() & 0x40000) && !data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 && active) {
-            ((UnkVirtuals *) &data_ov002_02129858)->func_v6(a);
+            ((CActorManage *) &data_ov002_02129858)->func_v6(a);
         }
         if (func_v16() & 0x400) {
             mUnk_1f38->func_v6(a);
@@ -74,7 +74,7 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
             CActor *p = mUnk_1f3c->func_02012dd0(i);
 
             if (p != NULL) {
-                func_0205d234((s32) g, mUnk_1f30, i, ((UnkVirtuals *) p)->func_v52());
+                func_0205d234((s32) g, mUnk_1f30, i, ((CFieldTargetObject *) p)->func_v52());
                 ((Unk020bd32c *) g)->func_0205d2ec(mUnk_1f30, i, !p->mUnk_04_0);
             }
         }
@@ -109,12 +109,11 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     func_ov002_020d5920(a);
     if (mUnk_22ba == 1) {
         Unk020031ac d = *mUnk_128->func_v11();
-        Unk020031acB e(((s32(*)(...)) func_ov002_020d9ef4)(this) << 12, ((s32(*)(...)) func_ov002_020d9ef4)(this)
-                                                                            << 12);
+        Unk020031acB e(func_ov002_020d9ef4(this) << 12, func_ov002_020d9ef4(this) << 12);
 
         d.mUnk_04 -= 0xc000;
         func_02025d04((struct Unk02025d04W *) &data_020b6468, 0xe8, &d, 0);
-        func_02025ef8((struct Unk02025ef8X *) &data_020b6468, 0xe8, &e, 0);
+        func_02025ef8(&data_020b6468, 0xe8, (struct Unk0202bd34B *) &e, 0);
     }
     if ((mUnk_1f24 & 2) && mUnk_1f18 == 0 && mUnk_1f14 == 1 && func_v22(-1) && mUnk_1f28) {
         struct Unk020b797c *q = &data_020b797c;
@@ -146,6 +145,6 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
         data_020bd32c.func_0205c3a4_inline()->mUnk_1df4 += a;
         ((Unk020bd32c *) g)->func_0205d0e8(a);
     }
-    ((UnkVirtuals *) &data_020c15a8)->func_v6(a);
+    ((CActorManage *) &data_020c15a8)->func_v6(a);
     func_ov002_020d94d0();
 }

@@ -386,7 +386,7 @@ struct Unk02020f70Y {
     /* 08 */ s32 mUnk_08;
 };
 
-void func_02020f70(struct Unk02020f70 *a0) {
+void func_02020f70(struct Unk02020f70 *a0, s32 a1) {
     struct Unk02020f70Z *v5;
     s32 v1;
     struct Unk02020f70Z *sp10;

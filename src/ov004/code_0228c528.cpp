@@ -39,11 +39,11 @@ void func_ov004_0228c528(void) {
     if (gExchangeSearchShowNext == 0) {
         StopExchangeWithStatusRecord();
         func_ov004_02281b6c(2, 1);
-        func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228d8e4));
+        func_ov004_02281b5c(func_ov004_0228d8e4);
         return;
     }
     func_ov004_02281b6c(0, 0);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228b7dc));
+    func_ov004_02281b5c(func_ov004_0228b7dc);
 }
 
 void func_ov004_0228c5f0(void) {
@@ -55,7 +55,7 @@ void func_ov004_0228c5f0(void) {
             return;
         case 1:
             gExchangeSearchShowNext = 1;
-            func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228c494));
+            func_ov004_02281b5c(func_ov004_0228c494);
             return;
         case 4:
             gExchangeSearchShowNext = 0;
@@ -63,7 +63,7 @@ void func_ov004_0228c5f0(void) {
             StartSoundSeq(9);
             func_ov004_022921c8(0xd, 1, 1, -1, 0);
             func_ov004_0227d554();
-            func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228c674));
+            func_ov004_02281b5c(func_ov004_0228c674);
             return;
     }
 }
@@ -74,12 +74,12 @@ void func_ov004_0228c674(void) {
     }
     StartSoundSeq(6);
     CloseMessageBox();
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228c6a0));
+    func_ov004_02281b5c(func_ov004_0228c6a0);
 }
 
 void func_ov004_0228c6a0(void) {
     if (func_ov004_0229254c() != 0) {
         return;
     }
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228c494));
+    func_ov004_02281b5c(func_ov004_0228c494);
 }

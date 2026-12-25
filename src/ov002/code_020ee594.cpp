@@ -139,7 +139,7 @@ s32 CFieldTargetObject::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-void CFieldTargetObject::func_v4(CFieldContext *a1) {
+void CFieldTargetObject::func_v4(CFieldContext *a1, s32 a2, s32 a3) {
     s32 v1;
 
     v1 = mUnk_858;
@@ -149,14 +149,14 @@ void CFieldTargetObject::func_v4(CFieldContext *a1) {
     func_ov002_020dabcc((s32(****)(...)) & a1->mUnk_1df8, 1, this);
 }
 
-void CFieldTargetObject::func_v5(CFieldContext *a1) {
+void CFieldTargetObject::func_v5(CFieldContext *a1, s32 a2, s32 a3) {
     if (data_ov002_021298b0.mUnk_14 != (s32) &mUnk_804) {
         return;
     }
     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, 0);
 }
 
-s32 CFieldTargetObject::func_v3(CFieldContext *a1) {
+s32 CFieldTargetObject::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     if (data_ov002_021298b0.mUnk_14 != (s32) &mUnk_804) {
         return 0;
     }

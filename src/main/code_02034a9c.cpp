@@ -315,12 +315,12 @@ void CEnvEffectSnow::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         v2 = 0;
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = v2;
-        *(volatile s32 *) 0x4000440 = 1;
+        reg_G3_MTX_MODE = 3;
+        reg_G3_MTX_IDENTITY = v2;
+        reg_G3_MTX_MODE = 1;
         v3 = a0->mUnk_3d4;
         while (v2 < a0->mUnk_174) {
-            *(volatile s32 *) 0x4000444 = 0;
+            reg_G3_MTX_PUSH = 0;
             a0->mUnk_cc.mUnk_0a = v3->mUnk_30;
             a0->mUnk_cc.mUnk_08 = v3->mUnk_32;
             ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
@@ -334,22 +334,22 @@ void CEnvEffectSnow::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
             func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
             v6 = v3->mUnk_0c;
-            *(volatile s32 *) 0x4000470 = v3->mUnk_08;
-            *(volatile s32 *) 0x4000470 = v6;
-            *(volatile s32 *) 0x4000470 = 0;
+            reg_G3_MTX_TRANS = v3->mUnk_08;
+            reg_G3_MTX_TRANS = v6;
+            reg_G3_MTX_TRANS = 0;
             G3_RotZ(v3->mUnk_10, v3->mUnk_14);
             v7 = a0->mUnk_134;
-            *(volatile s32 *) 0x400046c = a0->mUnk_130;
-            *(volatile s32 *) 0x400046c = v7;
-            *(volatile s32 *) 0x400046c = 0x1000;
+            reg_G3_MTX_SCALE = a0->mUnk_130;
+            reg_G3_MTX_SCALE = v7;
+            reg_G3_MTX_SCALE = 0x1000;
             MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-            *(volatile s32 *) 0x4000448 = 1;
+            reg_G3_MTX_POP = 1;
             v3++;
             v2++;
         }
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        reg_G3_MTX_MODE = 3;
+        reg_G3_MTX_IDENTITY = 0;
+        reg_G3_MTX_MODE = 1;
     }
     v8 = v1;
     if (!v8) {
@@ -534,7 +534,9 @@ struct Unk0203555cY {
     /* 078 */ s32 mUnk_78;
     /* 07c */ s32 pad_7c[33];
     /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 pad_104[28];
+    /* 104 */ s32 mUnk_104[4];
+    /* 114 */ s32 mUnk_114[4];
+    /* 124 */ s32 pad_124[20];
     /* 174 */ s32 mUnk_174;
     /* 178 */ s32 pad_178[149];
     /* 3cc */ s32 mUnk_3cc;
@@ -551,8 +553,8 @@ void CEnvEffectVolcano::func_v6() {
     a0->mUnk_78 = v1;
     a0->mUnk_100 = v1;
     do {
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 0x104) = 0;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 0x114) = 0;
+        a0->mUnk_104[v1] = 0;
+        a0->mUnk_114[v1] = 0;
         v1++;
     } while (v1 < 4);
     a0->mUnk_174 = 0x20;
@@ -586,7 +588,8 @@ struct Unk020355d8X {
     /* 0f8 */ struct Unk020355d8Y *mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 pad_104[8];
+    /* 104 */ s32 mUnk_104[4];
+    /* 114 */ s32 mUnk_114[4];
     /* 124 */ u8 mUnk_124[0x40];
     /* 164 */ u8 mUnk_164[0xc];
     /* 170 */ s32 mUnk_170;
@@ -607,7 +610,9 @@ struct Unk020355d8W {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 pad_18[4];
     /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 pad_2c[0x22];
+    /* 2c */ s32 mUnk_2c[4];
+    /* 3c */ s32 mUnk_3c[4];
+    /* 4c */ u8 pad_4c[0x2];
     /* 4e */ u16 mUnk_4e;
 };
 
@@ -622,8 +627,8 @@ void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
         a0->mUnk_174 = 0x10;
     }
     for (v1 = 0; v1 < 4; v1++) {
-        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x104) = *(s32 *) ((u8 *) &p1->mUnk_00[v1] + 0x2c);
-        *(s32 *) ((u8 *) &a0->mUnk_00[v1] + 0x114) = *(s32 *) ((u8 *) &p1->mUnk_00[v1] + 0x3c);
+        a0->mUnk_104[v1] = p1->mUnk_2c[v1];
+        a0->mUnk_114[v1] = p1->mUnk_3c[v1];
     }
     ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
     a0->mUnk_f8 = p1->mUnk_10;

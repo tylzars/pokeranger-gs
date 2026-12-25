@@ -30,11 +30,11 @@ s32 func_020578b8(struct Unk02057784 *a0) {
 }
 
 void func_020578f4(void) {
-    func_0201ceac((struct Unk0201ceacY *) &data_020b4da4);
+    data_020b4da4.func_0201ceac();
 }
 
 s32 func_02057908(void) {
-    func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+    data_020b4da4.func_0201cec8();
     return 0;
 }
 
@@ -86,17 +86,17 @@ void func_020579f0(void) {
 }
 
 s32 func_02057a04(s32 a0) {
-    data_020b617c.func_02021968(*(s32 *) ((u8 *) a0));
+    data_020b617c.func_02021968(((s32 *) a0)[0]);
     return 0;
 }
 
 s32 func_02057a20(s32 a0) {
-    data_020b617c.func_02021b1c(*(s32 *) ((u8 *) a0), *(s32 *) ((u8 *) a0 + 4));
+    data_020b617c.func_02021b1c(((s32 *) a0)[0], ((s32 *) a0)[1]);
     return 0;
 }
 
 s32 func_02057a3c(s32 a0) {
-    data_020b617c.func_02021c30(*(s32 *) ((u8 *) a0));
+    data_020b617c.func_02021c30(((s32 *) a0)[0]);
     return 0;
 }
 
@@ -115,21 +115,21 @@ s32 func_02057a70(void) {
 
 void func_02057a94(s32 a0) {
     if (a0 != 0) {
-        *(s32 *) ((u8 *) &data_020bd31c) = a0;
+        data_020bd31c = (CPlayerGauge *) a0;
         return;
     }
-    *(s32 *) ((u8 *) &data_020bd31c) = (s32) new CPlayerGauge();
+    data_020bd31c = new CPlayerGauge();
 }
 
 void func_02057ad0(void) {
     CPlayerGauge *v1;
 
-    v1 = *(CPlayerGauge **) &data_020bd31c;
+    v1 = data_020bd31c;
     if (v1 == 0) {
         return;
     }
     delete v1;
-    *(s32 *) ((u8 *) &data_020bd31c) = 0;
+    data_020bd31c = 0;
 }
 
 CPlayerGauge::CPlayerGauge() : mUnk_160c(0), mUnk_160d(3), mUnk_2218(NULL), mUnk_221c(NULL) {}

@@ -15,9 +15,9 @@ public:
     CWaterInfoState();
     ~CWaterInfoState();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1(struct Unkov023_020d2654 *a1);
+    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4();
+    virtual void func_v4(struct Unkov023_020d2654 *a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ CActor mUnk_08;
@@ -31,9 +31,9 @@ public:
     CWaterGameOverState();
     ~CWaterGameOverState();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1(struct Unkov023_020d2654 *a1);
+    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4();
+    virtual void func_v4(struct Unkov023_020d2654 *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ CBGText mUnk_08;

@@ -16,6 +16,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "unk_virtuals.h"
 #include "code_02070dfc.h"
+#include "registers.h"
 
 CSkyActor::CSkyActor()
     : mUnk_1d4(0), mUnk_1d8(0), mUnk_1e8(0), mUnk_1f8(0), mUnk_1fc(0), mUnk_200(0), mUnk_204(0), mUnk_208(0),
@@ -629,7 +630,7 @@ s32 CSkyActor::CDrawPers::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v10;
 
     v1 = 0;
-    *(volatile s32 *) 0x4000450 = v1;
+    reg_G3_MTX_RESTORE = v1;
     v2 = a0->mUnk_18->mUnk_04;
     v3 = a0->mUnk_0c->mUnk_184;
     v4 = v2;
@@ -648,13 +649,13 @@ s32 CSkyActor::CDrawPers::func_v2(s32 a1, struct Unk020291bcB *a2) {
         v4 += v2 << 3;
     }
     v7 = a0->mUnk_14;
-    *(volatile s32 *) 0x4000470 = a0->mUnk_10;
-    *(volatile s32 *) 0x4000470 = v7;
-    *(volatile s32 *) 0x4000470 = a1 + v4;
+    reg_G3_MTX_TRANS = a0->mUnk_10;
+    reg_G3_MTX_TRANS = v7;
+    reg_G3_MTX_TRANS = a1 + v4;
     v8 = a0->mUnk_1c;
-    *(volatile s32 *) 0x400046c = v8;
-    *(volatile s32 *) 0x400046c = v8;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    reg_G3_MTX_SCALE = v8;
+    reg_G3_MTX_SCALE = v8;
+    reg_G3_MTX_SCALE = 0x1000;
     v9 = a0->mUnk_0c;
     if ((v9->mUnk_1e8 & 0x40) != 0 && (v10 = (u16) (0x2aaa - v9->mUnk_1d8->mUnk_58)) != 0) {
         MultRotationX(FX_SinCosTable_[v10 >> 4 << 1], FX_SinCosTable_[(v10 >> 4 << 1) + 1]);

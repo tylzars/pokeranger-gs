@@ -1415,9 +1415,9 @@ void func_ov003_02110f5c(struct Unkov003_02110f5cY *a0) {
             v11 = func_ov003_0210a634((struct Unkov003_0210a634 *) a0, (struct Unk0207178c *) a0->mUnk_1dc);
             sp0.mUnk_00 = v11;
             sp0.mUnk_04 = v11;
-            func_02025ef8((struct Unk02025ef8X *) &data_020b6468, 0xfb, &sp0, 0);
-            func_02025ef8((struct Unk02025ef8X *) &data_020b6468, 0xfc, &sp0, 0);
-            func_02025ef8((struct Unk02025ef8X *) &data_020b6468, 0xfa, &sp0, 0);
+            func_02025ef8(&data_020b6468, 0xfb, (struct Unk0202bd34B *) &sp0, 0);
+            func_02025ef8(&data_020b6468, 0xfc, (struct Unk0202bd34B *) &sp0, 0);
+            func_02025ef8(&data_020b6468, 0xfa, (struct Unk0202bd34B *) &sp0, 0);
             v12 = a0->mUnk_13c;
             func_02025fc4((struct Unk020b6468_17 *) &data_020b6468, 0xfb, v12, 0);
             func_02025fc4((struct Unk020b6468_17 *) &data_020b6468, 0xfc, v12, 0);

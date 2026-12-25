@@ -315,7 +315,7 @@ s32 func_ov002_020deb68(struct Unkov002_020deb68 *a0) {
 
     v1 = 0;
     if (a0->mUnk_350.mUnk_0a == 0 && func_ov002_020ded88(a0) == 1) {
-        func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+        data_020b4da4.func_0201cec8();
         if (a0->mUnk_74 > 0) {
             do {
                 v2 = a0->mUnk_78[v1];
@@ -844,7 +844,7 @@ void func_ov002_020dedf4(struct Unkov002_020dc6d4_3 *a) {
             s32 base = a0->mUnk_7ac->mUnk_f4 + a0->mUnk_7ac->mUnk_f8;
             pos.mUnk_04 = a0->mUnk_7ac->v11()->mUnk_04 - base + y;
             pos.mUnk_00 += (MATH_Rand16_i(&data_020c20bc, 0xc) - 6) << 0xc;
-            ((s32(*)(...)) func_ov002_020df30c)(a0, sub->mUnk_14[i - 1].mUnk_00, pos, 0);
+            func_ov002_020df30c((struct Unkov002_02126158_4 *) a0, sub->mUnk_14[i - 1].mUnk_00, pos, 0);
         }
         mask <<= 1;
     }

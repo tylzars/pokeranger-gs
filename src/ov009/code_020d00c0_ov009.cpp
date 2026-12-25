@@ -26,6 +26,7 @@
 #include "main/code_0205c43c.h"
 #include "ov009/code_020d1764.h"
 #include "main/code_0205c000.h"
+#include "registers.h"
 
 struct Unk02022610;
 s32 func_02022664(struct Unk02022610 *a0, s32 a1);
@@ -94,7 +95,7 @@ void CDictionaryScene::func_v9() {
     func_02073bdc(0);
     GX_SetBankForBG(3);
     func_02073708(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     func_02009e34((struct Unk02009e34 *) (sp34));
     func_02009e64((struct Unk02009e34 *) (sp34), 0);
     sp18.func_02009e6c_inline();
@@ -132,8 +133,8 @@ void CDictionaryScene::func_v9() {
     func_020094f8(0, 2);
     func_020094f8(2, 3);
     func_020094f8(3, 3);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GXS_SetGraphicsMode(3);
     GX_SetBankForSubBG(4);
     func_02073f6c(0x100);
@@ -152,7 +153,7 @@ void CDictionaryScene::func_v9() {
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
-    *(volatile s32 *) 0x400101c = 0;
+    reg_G2S_DB_BG3OFS = 0;
     sp8.mUnk_00 = 0x1000;
     sp8.mUnk_0c = 0x1000;
     sp8.mUnk_04 = 0;
@@ -164,10 +165,10 @@ void CDictionaryScene::func_v9() {
 }
 
 void CDictionaryScene::func_ov009_020d0450() {
-    func_0200910c(&data_020aa770, 0x10000de);
-    func_0200910c(&data_020aa770, 0x10000df);
-    func_0200910c(&data_020aa770, 0x10000e0);
-    func_0200910c(&data_020aa770, 0x10000e1);
+    data_020aa770.func_0200910c(0x10000de);
+    data_020aa770.func_0200910c(0x10000df);
+    data_020aa770.func_0200910c(0x10000e0);
+    data_020aa770.func_0200910c(0x10000e1);
     mUnk_10 = -1;
     mUnk_14 = 0;
     mUnk_18 = 0;
@@ -325,7 +326,7 @@ s32 CDictionaryScene::func_v2() {
     s32 v3;
 
     if (a0->mUnk_10 == -1) {
-        if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_3 *) &data_020b61b0), 0) != 0) {
+        if (data_020b61b0.func_02022664(0) != 0) {
             func_02017f4c((struct Unk02017f7cY *) a0->mUnk_20, 0x1000);
             return -2;
         }
@@ -356,8 +357,8 @@ s32 CDictionaryScene::func_v2() {
         func_02017f4c((struct Unk02017f7cY *) a0->mUnk_20, 0x1000);
         return ::func_ov009_020d1764((struct Unkov009_020d1764Z *) a0);
     }
-    if (v3 == 5 && func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_3 *) &data_020b61b0), 0) == 0) {
-        func_0205c4b0(&data_020bd32c, 0, 7);
+    if (v3 == 5 && data_020b61b0.func_02022664(0) == 0) {
+        data_020bd32c.func_0205c4b0(0, 7);
         return 0x14;
     }
     return -2;

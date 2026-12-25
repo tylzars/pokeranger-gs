@@ -50,10 +50,10 @@ struct Unkov023_020d9d70;
 class CWaterState {
 public:
     virtual void func_v0(struct Unkov023_020d2654 *a1) = 0;
-    virtual void func_v1(struct Unkov023_020d2654 *a1) = 0;
-    virtual void func_v2();
+    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2) = 0;
+    virtual void func_v2(struct Unkov023_020d2654 *a1, s32 a2);
     virtual void func_v3() = 0;
-    virtual void func_v4() = 0;
+    virtual void func_v4(struct Unkov023_020d2654 *a1) = 0;
 };
 
 class CWaterNormalState : public CWaterState {
@@ -62,9 +62,9 @@ public:
     s32 func_ov023_020d2464(void *a1);
     void func_ov023_020d25e8();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1(struct Unkov023_020d2654 *a1);
+    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4();
+    virtual void func_v4(struct Unkov023_020d2654 *a1);
 
     /* 04 */ CWaterPlayerControl mUnk_04;
     /* 28 */ s32 mUnk_28;
@@ -78,9 +78,9 @@ public:
     CWaterEventState();
     ~CWaterEventState();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1(struct Unkov023_020d2654 *a1);
+    virtual void func_v1(struct Unkov023_020d2654 *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4();
+    virtual void func_v4(struct Unkov023_020d2654 *a1);
 };
 
 struct Unkov023_020d1a58Z {

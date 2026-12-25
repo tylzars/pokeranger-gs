@@ -26,7 +26,7 @@ public:
     virtual void func_v2();
     virtual s32 func_v3(s32 a1, s32 a2, s32 a3, s32 a4, void *a5, s32 a6);
     virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, void *a5, s32 a6, s32 a7);
-    virtual void func_v5(s32 a1, void *a2, s32 a3);
+    virtual s8 *func_v5(s32 a1, void *a2, s32 a3);
     virtual void func_v6();
     virtual void func_v7(s32 a1, s32 a2);
     virtual void func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -99,7 +99,7 @@ void DC_StoreAll(void);
 void func_0201ab94(struct Unk0201ad20 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_0201ac14(struct Unk0201ad20 *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_0201acb0(struct Unk0201ad20 *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_0201acf4(struct Unk0201ad20 *a0, void *a1, s32 a2);
+s8 *func_0201acf4(struct Unk0201ad20 *a0, void *a1, s32 a2);
 void func_0201ad20(struct Unk0201ad20 *a0, s32 a1);
 void func_0201ad44(struct Unk0201ad20 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 struct Unk0201ad8c *func_0201ad8c(struct Unk0201ad8c *a0, s32 a1);

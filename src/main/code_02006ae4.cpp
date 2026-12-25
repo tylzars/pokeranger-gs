@@ -504,7 +504,7 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
         return;
     }
     v17->mUnk_08[a1].mUnk_38 = func_02009008((struct Unk02009008_2 *) &data_020aa750, a12) < 2 ? 0 : 1;
-    v17->mUnk_04 = (NNSG2dFont *) func_02008fb8((s32) &data_020aa750, (s32) a12);
+    v17->mUnk_04 = func_02008fb8(&data_020aa750, a12);
     v17->mUnk_0c[a1].mUnk_18 = a13;
     v17->mUnk_0c[a1].mUnk_1c = a11;
     v17->mUnk_0c[a1].mUnk_08 = a2;
@@ -679,7 +679,7 @@ void COBJText::func_v5(s32 a1, s32 a2, s32 a3) {
 }
 
 s32 COBJText::func_v6(s32 a1, void *a2) {
-    return func_0206ac44((NNSG2dFont *) func_02008fb8((s32) &data_020aa750, (s32) a1), 0, (u8 *) a2, 0);
+    return func_0206ac44(func_02008fb8(&data_020aa750, a1), 0, (u8 *) a2, 0);
 }
 
 void COBJText::func_02007228(s32 a1, s32 a2, s32 a3) {

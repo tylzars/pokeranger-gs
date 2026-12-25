@@ -29,6 +29,7 @@
 #include "code_02074110.h"
 #include "main/code_0205f000.h"
 #include "main/code_0203e000.h"
+#include "registers.h"
 
 void *func_0205f25c(void *a0, s32 a1);
 
@@ -101,15 +102,15 @@ void CSignMemoRegisterState::func_v0(struct Unkov030_020d05e0 *param_1) {
     struct Unkov030_020d48e4Y **v2;
 
     ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v0((struct Unkov030_020d05e0 *) a1);
-    a1->mUnk_9c = func_0205c3a4(((u8 *) &data_020bd32c), 0x1d);
-    func_0205c43c((Unk020bd32c *) ((u8 *) &data_020bd32c), (s32) 0xf,
-                  (s32) func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
+    a1->mUnk_9c = data_020bd32c.func_0205c3a4(0x1d);
+    data_020bd32c.func_0205c43c((s32) 0xf,
+                                (s32) func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
     v2 = (struct Unkov030_020d48e4Y **) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 1);
     (*v2)->mUnk_1c(v2);
-    ((s32(*)(...)) func_ov030_020d4cf4)(a0);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x200;
-    func_020224f0(((u8 *) &data_020b61b0), 0, 0x1e, 1);
-    func_020224f0(((u8 *) &data_020b61b0), 1, 0x1e, 1);
+    func_ov030_020d4cf4((s32) a0);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x200;
+    data_020b61b0.func_020224f0(0, 0x1e, 1);
+    data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
 struct Unkov030_020d4990Z {
@@ -184,12 +185,12 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
             if (v3 != 0) {
                 return;
             }
-            func_0203f0f0((struct Unk0203f0bc *) ((struct Unkov030_020d4990T *) &data_020b6d20), a1->mUnk_9c, 0);
+            data_020b6d20.func_0203f0f0(a1->mUnk_9c, 0);
             v4 = (*(struct Unkov030_020d4990T *) &data_020b6d20).mUnk_c08;
             MIi_CpuCopy32(data_020b6d20.mUnk_0c, a0->mUnk_4c, v4 << 3);
             a0->mUnk_c48 = v4;
             func_ov030_020d5088((struct Unkov030_020d5088 *) a0->mUnk_40);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x300;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
             func_020741e4();
             GX_SetBankForLCDC(8);
             v5 = a0->mUnk_08 | 1;
@@ -206,8 +207,8 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
             ((UnkVirtuals *) v7)->func_v7();
             ((UnkVirtuals *) a0)->func_v14();
             func_02020abc((struct Unk0201fd68_3 *) a0->mUnk_0c);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
             func_020224f0(v1, 0, 0xf, 2);
             func_020224f0(v1, 1, 0xf, 2);
             a0->mUnk_04 = 8;
@@ -219,8 +220,8 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
             }
             v9 = func_ov030_020d0968(((u8 *) &data_ov030_020d5ed0), a1->mUnk_9c);
             if (v9 > 0) {
-                func_0201df04(&data_020b4da4, 0,
-                              ((struct Unkov030_020d4990S *) func_0205f25c(&data_020bd37c, v9))->mUnk_2e);
+                data_020b4da4.func_0201df04(0,
+                                            ((struct Unkov030_020d4990S *) func_0205f25c(&data_020bd37c, v9))->mUnk_2e);
                 func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
                 func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
@@ -228,16 +229,16 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
             a0->mUnk_04 = 9;
             return;
         case 9:
-            v10 = func_0201ceac((struct Unk0201ceacY *) &data_020b4da4);
+            v10 = data_020b4da4.func_0201ceac();
             if (v10 != 0) {
                 return;
             }
-            v11 = (struct Unkov030_020d4990V *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+            v11 = (struct Unkov030_020d4990V *) data_020aa19c.func_02001d9c();
             v12 = data_020aa0f4.func_0200148c();
             if (v11->mUnk_0c == 0 && (v13 = (u16) (v12->mUnk_06 & 1)) == 0) {
                 return;
             }
-            func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+            data_020b4da4.func_0201cec8();
             func_02022538((s32) v1, (s32) 0, (s32) 0x1e, (s32) 1);
             func_02022538((s32) v1, (s32) 1, (s32) 0x1e, (s32) 1);
             a0->mUnk_04 = 6;
@@ -266,11 +267,11 @@ void CSignMemoRegisterState::func_v3() {
     CSignMemoInputState::func_v3();
 }
 
-void func_ov030_020d4cf4(void) {
+void func_ov030_020d4cf4(s32 a0) {
     s32 v1;
 
     struct Unk0200a910 b0;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 4;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     b0.mUnk_00 = 1;
     b0.func_0200a8b8(&b0.mUnk_04, 0x2599, 0);
     b0.func_0200a8b8(&b0.mUnk_3c, 0x259a, 0);
@@ -279,7 +280,7 @@ void func_ov030_020d4cf4(void) {
     b0.func_0200a910(0, 0, 0);
     b0.func_0200a988(0, 0, 0);
     b0.func_0200aa00(0, 0, 0);
-    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & 0x43) | 0x84;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x84;
     b0.mUnk_00 = 5;
     v1 = func_ov030_020d0a00(((u8 *) &data_ov030_020d5ed0),
                              (*(struct Unkov030_020d5e30_3 *) &data_ov030_020d5e30).mUnk_9c);
@@ -318,19 +319,19 @@ s32 CSignMemoObject::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v2;
     s32 v3;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_MTX_RESTORE = 0;
     v1 = mUnk_c30;
-    *(volatile s32 *) 0x4000470 = mUnk_c2c >> 0xc;
-    *(volatile s32 *) 0x4000470 = v1 >> 0xc;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    reg_G3_MTX_TRANS = mUnk_c2c >> 0xc;
+    reg_G3_MTX_TRANS = v1 >> 0xc;
+    reg_G3_MTX_TRANS = a1 + 1;
     v2 = mUnk_c28;
-    *(volatile s32 *) 0x400046c = v2;
-    *(volatile s32 *) 0x400046c = v2;
-    *(volatile s32 *) 0x400046c = 0x1000;
+    reg_G3_MTX_SCALE = v2;
+    reg_G3_MTX_SCALE = v2;
+    reg_G3_MTX_SCALE = 0x1000;
     v3 = (*(s32 *) ((u8 *) this + 0xc38));
-    *(volatile s32 *) 0x4000470 = (*(s32 *) ((u8 *) this + 0xc34)) >> 0xc;
-    *(volatile s32 *) 0x4000470 = v3 >> 0xc;
-    *(volatile s32 *) 0x4000470 = 0;
+    reg_G3_MTX_TRANS = (*(s32 *) ((u8 *) this + 0xc34)) >> 0xc;
+    reg_G3_MTX_TRANS = v3 >> 0xc;
+    reg_G3_MTX_TRANS = 0;
     return mUnk_c08 + 1;
 }
 
@@ -443,7 +444,7 @@ static inline void set020d51f0(struct Unkov030_020d51f0Z *p, s32 x, s32 y) {
     p->mUnk_04 = y;
 }
 static inline s32 mode020d51f0() {
-    return *(volatile s32 *) 0x4000000 & 0x300010;
+    return reg_GX_DISPCNT & 0x300010;
 }
 void func_ov030_020d51f0(struct Unkov030_020d51f0 *a0, struct Unkov030_020d51f0B *a1) {
     s32 v1;

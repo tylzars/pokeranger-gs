@@ -260,7 +260,7 @@ void func_020227bc(void) {}
 Unk020b6208::Unk020b6208() {}
 
 struct Unk020b6208 *func_020227d8(void) {
-    return (struct Unk020b6208 *) &data_020b6208;
+    return &data_020b6208;
 }
 
 Unk020b6208::~Unk020b6208() {

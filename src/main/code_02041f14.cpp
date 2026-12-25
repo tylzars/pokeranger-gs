@@ -6,7 +6,6 @@
 #include "main/code_02043bdc.h"
 #include "main/code_0204ac88.h"
 #include "main/code_0205ea50.h"
-#include "unk_virtuals.h"
 
 u8 data_020b7c78[4];
 u8 data_020b7ca4[28];
@@ -37,7 +36,7 @@ s32 func_02041f84(s32 a0, s32 a1) {
     s32 v7;
     s32 v8;
 
-    v1 = (struct Unkov002_02117438 *) func_0205f25c(&data_020bd37c, a0);
+    v1 = (struct Unkov002_02117438 *) data_020bd37c.func_0205f25c(a0);
     v2 = v1->mUnk_33;
     v3 = v1->mUnk_32;
     if (a1 != 0) {
@@ -156,16 +155,16 @@ void CCommuDataManager::func_v19() {
     for (s32 i = 0; i < 0xb; i++) {
         ((Unk020b874cB *) &data_020b874c)->mUnk_9bc[i].mUnk_00 = -1;
     }
-    *(u8 *) ((u8 *) &data_020b7cc0 + 0xa94) = 0;
-    *(u8 *) ((u8 *) &data_020b7cc0 + 0xa95) = 0;
+    data_020b7cc0.mUnk_a8c.mUnk_08 = 0;
+    data_020b7cc0.mUnk_a8c.mUnk_09 = 0;
     func_02043cb0(this);
     func_02043cd8((UnkStruct_020422a4 *) this);
-    *(s32 *) ((u8 *) &data_020b7cc0 + 0xa90) = 0;
-    *(s32 *) ((u8 *) &data_020b7cc0 + 0xb50) = 0;
-    *(s32 *) ((u8 *) &data_020b7cc0 + 0xb58) = 0;
-    *(s32 *) ((u8 *) &data_020b7cc0 + 0xb54) = 0;
-    *(s32 *) ((u8 *) &data_020b8cc0 + 0xab4) = 1;
-    *(s32 *) ((u8 *) this + 0x20) = 0;
+    data_020b7cc0.mUnk_a8c.mUnk_04 = 0;
+    data_020b7cc0.mUnk_a8c.mUnk_c4 = 0;
+    data_020b7cc0.mUnk_a8c.mUnk_cc = 0;
+    data_020b7cc0.mUnk_a8c.mUnk_c8 = 0;
+    data_020b8cc0.mUnk_ab4 = 1;
+    mUnk_20 = 0;
 }
 
 s32 func_02042298(void) {

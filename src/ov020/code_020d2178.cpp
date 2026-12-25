@@ -10,6 +10,7 @@
 #include "main/code_02022000.h"
 #include "main/code_02016d6c.h"
 #include "code_02076ecc.h"
+#include "registers.h"
 
 u8 data_ov020_020d2bc4[8] = "%s%s";
 
@@ -17,10 +18,7 @@ void CNameEntryScene::func_ov020_020d2178() {
     UnkStruct_020aa770 *pD = &data_020aa770;
 
     if (mUnk_23b0[0].mUnk_00 == -1) {
-        if (((u32) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2))
-                    << 0x1f) >>
-                 0x1f &
-             0xff) == 0) {
+        if (data_020bd32c.func_0205c3a4_inline2() == 0) {
             struct Unkov020_020d2178Z b60 = {1, 1, 1, 5, 28, 8};
             for (s32 i = 0; i < 3; i++) {
                 func_ov020_020d1fe4((struct Unkov020_020d1fe4_2 *) this, i, b60.mUnk_00[i], b60.mUnk_00[i + 3]);
@@ -58,8 +56,7 @@ void CNameEntryScene::func_ov020_020d2178() {
             v5++;
         } while (v5 < mUnk_23a0);
     }
-    func_0208cfc4((char *) (*(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 4),
-                  (const char *) b4, 0x1f);
+    func_0208cfc4(data_020bd32c.func_0205c3a4_inline()->mUnk_04, (const char *) b4, 0x1f);
 }
 
 struct Unkov020_020d2328X {
@@ -109,7 +106,7 @@ void CNameEntryScene::func_ov020_020d2328() {
         mUnk_14.func_02016900(0, 2);
         mUnk_14.func_02016900(0, 4);
         v7 = ((struct Unkov020_020d2328X *) &data_020bd32c);
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1f00;
         v8 = (((struct Unkov020_020d2328X *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
         OS_SPrintf((char *) sp14, (const char *) data_ov020_020d2bc4, v8 + 4,
                    (s32) func_0200918c((void *) v3, (struct Unk02026704Y *) 0x10000ff, 0xe));

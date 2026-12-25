@@ -14,6 +14,7 @@
 #include "main/code_0202f9c8.h"
 #include "main/code_0203271c.h"
 #include "unk_virtuals.h"
+#include "registers.h"
 
 const u8 data_0209c108[10] = {3, 0, 0, 0, 0, 0, 0x40, 0, 0, 8};
 const u8 data_0209c112[10] = {1, 0, 0, 0, 1, 0, 0, 8, 0, 0x10};
@@ -315,7 +316,7 @@ void CEnvEffectSpot::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     mUnk_8c = a1->mUnk_04 >> 0xc;
 }
 
-void CEnvEffectSpot::func_v11(struct Unk0202bd34B *a1) {
+void CEnvEffectSpot::func_v11(struct Unk0202bd34B *a1, s32 a2) {
     s32 v1;
 
     v1 = ((s64) a1->mUnk_00 & -0x1000) / mUnk_90;
@@ -501,9 +502,9 @@ struct Unk0209cb44_8 {
 typedef s32 (*FN)(...);
 
 static inline void TranslateMtx_inline(s32 x, s32 y, s32 z) {
-    *(volatile s32 *) 0x4000470 = x;
-    *(volatile s32 *) 0x4000470 = y;
-    *(volatile s32 *) 0x4000470 = z;
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
 }
 
 void CEnvEffectSpot::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
@@ -525,9 +526,9 @@ void CEnvEffectSpot::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (a0->mUnk_10 == 1) {
         if (a0->mUnk_3c != 0) {
             for (v2 = 0; v2 < 2; v2++) {
-                *(volatile s32 *) 0x4000440 = 3;
-                *(volatile s32 *) 0x4000454 = 0;
-                *(volatile s32 *) 0x4000440 = 1;
+                reg_G3_MTX_MODE = 3;
+                reg_G3_MTX_IDENTITY = 0;
+                reg_G3_MTX_MODE = 1;
                 a0->mUnk_a8.mUnk_00 = (Unk020292c4B *) (a0->mUnk_f8[v2]);
                 a0->mUnk_a8.mUnk_04 = (Unk020292c4C *) (a0->mUnk_100[v2]);
                 if (v2 == 0) {
@@ -540,7 +541,7 @@ void CEnvEffectSpot::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                 func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
                 DC_FlushRange((const void *) a0->mUnk_1c, a0->mUnk_24);
                 MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
-                *(volatile s32 *) 0x4000444 = 0;
+                reg_G3_MTX_PUSH = 0;
                 v3 = a0->mUnk_ec;
                 v4 = a0->mUnk_98 << 0xc;
                 v5 = a0->mUnk_9a << 0xc;
@@ -556,16 +557,16 @@ void CEnvEffectSpot::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                 TranslateMtx_inline(a0->mUnk_88 - v11, a0->mUnk_8c - v9, 0);
                 TranslateMtx_inline(v11, v9, 0);
                 TranslateMtx_inline(-v11, -v9, 0);
-                *(volatile s32 *) 0x400046c = v3;
-                *(volatile s32 *) 0x400046c = v3;
-                *(volatile s32 *) 0x400046c = 0x1000;
+                reg_G3_MTX_SCALE = v3;
+                reg_G3_MTX_SCALE = v3;
+                reg_G3_MTX_SCALE = 0x1000;
                 MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
-                *(volatile s32 *) 0x4000448 = 1;
+                reg_G3_MTX_POP = 1;
             }
         }
-        *(volatile s32 *) 0x4000440 = 3;
-        *(volatile s32 *) 0x4000454 = 0;
-        *(volatile s32 *) 0x4000440 = 1;
+        reg_G3_MTX_MODE = 3;
+        reg_G3_MTX_IDENTITY = 0;
+        reg_G3_MTX_MODE = 1;
     }
     v12 = v1;
     if (!v12) {

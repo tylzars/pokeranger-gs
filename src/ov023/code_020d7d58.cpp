@@ -28,6 +28,7 @@
 #include "ov023/code_020d59f4.h"
 #include "ov023/code_020d0d98.h"
 #include "main/code_02010000.h"
+#include "registers.h"
 
 struct Unkov023_020d5b18 {
     /* 000 */ struct Unkov023_020d7d58 *mUnk_00;
@@ -157,15 +158,15 @@ void func_ov023_020d800c(Unkov023_020d8004 *a0) {
     b0.func_0200a8b8(&b0.mUnk_20, 0xb2f, 0);
     b0.func_0200a8b8(&b0.mUnk_3c, 0xb31, 0);
     DC_StoreAll();
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & 0x43) | 0x700;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x700;
     b0.func_0200a910(0, 0, 0);
     b0.func_0200a988(0, 0, 0);
     b0.func_0200aa00(0, 0, 0);
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    pl0 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl0 | 1) << 8;
+    pl0 = (u32) (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl0 | 1) << 8;
 }
 
 void func_ov023_020d8110(s32 a0) {
@@ -227,17 +228,17 @@ struct Unkov023_020d82f8B {
 
 void func_ov023_020d82f8(struct Unkov023_020d82f8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_1d4 = a1;
-    ((UnkVirtuals *) a0)->func_v7();
+    ((CActor *) a0)->func_v7();
     func_02010668((void *) a0,
                   (void *) (struct Unk02010668_14 *) func_0200e724(
                       (struct Unk0200e724Z *) &data_ov023_020d9470.mUnk_1814, a0->mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0),
                   0);
-    ((UnkVirtuals *) a0)->func_v5(1, 0);
+    ((CActor *) a0)->func_v5(1, 0);
     a0->mUnk_128 = 1;
     a0->mUnk_130 = 0x10001;
     a0->mUnk_1d2 = 3;
-    ((UnkVirtuals *) a0)->func_v9(a2, a3);
-    ((UnkVirtuals *) a0)->func_v6();
+    ((CActor *) a0)->func_v9(a2, a3);
+    ((CActor *) a0)->func_v6();
 }
 
 Unkov023_020d83c0::Unkov023_020d83c0() {}
@@ -275,8 +276,8 @@ void func_ov023_020d83c8(s32 *a0) {
     v2->func_v2(2);
     ((CBGText *) v4)->func_02006544(7, 0xf, 1);
     v4->func_v2(2);
-    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | 0x304 | 0xc00;
-    *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & 0x43) | 0x304 | 0xc00;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x304 | 0xc00;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x304 | 0xc00;
     struct Unk0200a910 b0;
     b0.mUnk_00 = 7;
     b0.func_0200a8b8(&b0.mUnk_04, 0x250e, 0);
@@ -333,7 +334,7 @@ s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a
     s32 v3;
     s32 v4;
 
-    v1 = (struct Unk02008fb8B_2 *) func_02008fb8((s32) ((struct Unk020aa750_2 *) &data_020aa750), (s32) 0x1000114);
+    v1 = (struct Unk02008fb8B_2 *) func_02008fb8(&data_020aa750, 0x1000114);
     v2 = (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x100010f, a5);
     v4 = 0x60 - ((v3 = func_0206ac44((NNSG2dFont *) v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
     ((CBGText *) a1)->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);

@@ -451,7 +451,7 @@ struct Unk02012934_2 *func_02012934(struct Unk02012934B *a0, struct Unk02012934_
     for (u32 i = 0; i < n; i++) {
         if (!v1[i]) {
             if (!a1) {
-                a0->mUnk_08[i] = (Unk02012934_2 *) (((UnkVirtuals *) a0)->func_v8());
+                a0->mUnk_08[i] = (Unk02012934_2 *) (((CActorManage *) a0)->func_v8());
             } else {
                 v1[i] = a1;
                 ((UnkVirtuals *) a1)->func_v4();

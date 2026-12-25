@@ -76,7 +76,7 @@ extern char data_ov003_0211c2c4[];
 extern char data_ov003_0211c2d0[];
 extern char data_ov003_0211c2d4[];
 
-void func_ov003_020f91dc(void);
+void func_ov003_020f91dc(s32 a0);
 void func_ov003_020f91e0(struct Unkov003_020f91e0_2 *a0);
 struct Unkov003_020f9210 *func_ov003_020f9210(struct Unkov003_020f9210 *a0);
 void func_ov003_020f8eac(struct Unkov003_020f8eacT_2 *a0);

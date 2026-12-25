@@ -112,7 +112,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             }
             a1->mUnk_9c = a0->mUnk_3c;
             func_0203f0f0((struct Unk0203f0bc *) ((struct Unkov030_020d3a38T *) &data_020b6d20), a0->mUnk_3c, 0);
-            ((void (*)(...)) func_ov030_020d3fa0)(a0);
+            func_ov030_020d3fa0((CSignMemoNewState *) this);
             v4 = data_020b6d20.mUnk_c08;
             MIi_CpuCopy32((const void *) data_020b6d20.mUnk_0c, (void *) a0->mUnk_4c, v4 << 3);
             a0->mUnk_c48 = v4;
@@ -249,7 +249,7 @@ void CSignMemoNewState::func_v17() {
     delete v2;
 }
 
-void func_ov030_020d3fa0(void) {
+void func_ov030_020d3fa0(CSignMemoNewState *a0) {
     CSignMemoContext *v2;
     s32 v1;
     s32 v4;

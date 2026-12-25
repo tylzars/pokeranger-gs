@@ -598,7 +598,7 @@ s32 func_0204b41c(void) {
     return data_020ba620.mUnk_0a;
 }
 
-struct Unk020ba700 *func_0204b42c(s32 a0) {
+struct Unk020ba700 *func_0204b42c(u8 a0) {
     return &data_020ba700[a0];
 }
 

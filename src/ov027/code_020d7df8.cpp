@@ -25,7 +25,6 @@
 #include "code_020da4ec.h"
 #include "ov027/code_020da180.h"
 #include "code_020da500.h"
-#include "unk_virtuals.h"
 #include "ov027/code_020db65c.h"
 #include "code_020d1654.h"
 #include "code_0208e2dc.h"
@@ -434,9 +433,9 @@ s32 func_ov027_020d876c(s32 a0, s32 a1) {
     s32 v7;
     u8 sp2c[1032];
 
-    ((s32(*)(...)) MI_CpuFill8)(a0 + 4, 0, 0x3a8);
+    MI_CpuFill8((void *) (a0 + 4), 0, 0x3a8);
     CBinaryFile sp14;
-    ((UnkVirtuals *) data_020aa2d4)->func_v0(&sp14, a1, 0, 1);
+    data_020aa2d4->func_v0(&sp14, a1, 0, 1);
     memcpy((void *) (a0 + 4), (const void *) sp14.mUnk_0c, 0x3a8);
     struct Unkov027_020d876cZ sp4 = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
     ((UnkStruct_02067d74 *) sp2c)->func_02067d74((const u8 *) &sp4, 0x10);

@@ -24,6 +24,7 @@
 #include "main/code_02041f14.h"
 #include "main/code_0205ea50.h"
 #include "main/code_02019218.h"
+#include "registers.h"
 
 void CMultiPlayQuestResultScene::func_ov026_020e2a08() {
     func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x10), 0, 0xe, 1);
@@ -180,7 +181,7 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
 CMultiPlaySealInfo::~CMultiPlaySealInfo() {}
 
 void func_ov026_020e2c94(s32 a0) {
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1f00;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
 }
 
 struct Unkov026_020e2cb0Z {
@@ -500,10 +501,10 @@ void func_ov026_020e3504(struct Unkov026_020e3220 *a0) {
     } while (v1 < a0->mUnk_6c);
 }
 
-void func_ov026_020e3550(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+void func_ov026_020e3550(s32 a0, s32 a1, u16 a2, u16 a3) {
+    u16 v1;
 
-    v1 = (u16) ((a1 << 1) + 0x18);
-    ((s32(*)(...)) func_0201b470)(a0 + 0xc, 1, 3, 0, v1, 6, 2, a2, a3);
+    v1 = ((a1 << 1) + 0x18);
+    func_0201b470((struct Unk0201b470 *) (a0 + 0xc), 1, 3, 0, v1, 6, 2, a2, a3);
     func_0201b5a8((struct Unk0201b5a8 *) (a0 + 0xc));
 }

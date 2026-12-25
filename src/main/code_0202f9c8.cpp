@@ -238,7 +238,7 @@ void CEnvEfParamPrim::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     mUnk_8c = a1->mUnk_04 >> 0xc;
 }
 
-void CEnvEfParamPrim::func_v11(struct Unk0202bd34B *a1) {
+void CEnvEfParamPrim::func_v11(struct Unk0202bd34B *a1, s32 a2) {
     mUnk_164 = a1->mUnk_00;
     mUnk_168 = a1->mUnk_04;
 }

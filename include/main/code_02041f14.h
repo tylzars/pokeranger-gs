@@ -111,7 +111,9 @@ public:
     virtual s32 func_v33();
     virtual s32 func_v34();
 
-    /* 00c */ u8 pad_0c[0xf0];
+    /* 00c */ u8 pad_0c[0x14];
+    /* 020 */ s32 mUnk_20;
+    /* 024 */ u8 pad_24[0xd8];
     /* 0fc */ UnkStruct_0204b7b4 mUnk_fc;
     /* 1c8 */ s32 mUnk_1c8;
     /* 1cc */ s32 mUnk_1cc;

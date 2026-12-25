@@ -9,7 +9,7 @@ struct Unk020477a8 {
 
 void func_02046f1c(s32 a0, s32 a1);
 s32 func_02047264(s32 a0, s32 a1);
-void func_020472ec(void);
+void func_020472ec(class CCommuScene *a0);
 void func_020477a8(struct Unk020477a8 *a0, s32 a1);
 #include "main/code_020422a4.h"
 

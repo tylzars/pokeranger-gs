@@ -798,7 +798,7 @@ void func_0201fa20(s32 *a0) {
         s32 x;
         s32 y;
     };
-    ((s32(*)(...)) func_02020f70)(((R6Pair *) a0)->x, ((R6Pair *) a0)->y);
+    func_02020f70((struct Unk02020f70 *) (((R6Pair *) a0)->x), ((R6Pair *) a0)->y);
 }
 
 UnkStruct_0201fa34::UnkStruct_0201fa34() {}

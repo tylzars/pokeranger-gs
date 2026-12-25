@@ -138,12 +138,12 @@ void CReleaseScene::func_ov002_021175d4() {
         s32 v9 = v7 + 0x40;
 
         if (v2 > v6 && v2 < v8 && v4 > v7 && v4 < v9) {
-            func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+            data_020b4da4.func_0201cec8();
             if (mUnk_24[v3] == 0) {
                 mUnk_20++;
                 func_ov002_021175d4_inline(this, mUnk_1c - mUnk_20);
                 b1->func_0202208c(0xde);
-                mUnk_24[v3] = func_0205ccf0(&data_020bd32c, v5, -1);
+                mUnk_24[v3] = data_020bd32c.func_0205ccf0(v5, -1);
                 mUnk_25fc[v3 + 8].mUnk_00->func_v6();
                 mUnk_25fc[16].mUnk_00->func_v6();
                 func_ov002_02117838_inline(this, 0);

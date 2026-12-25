@@ -285,7 +285,7 @@ struct Unkov003_02100de4_3;
 void func_ov003_02101a88(struct Unkov003_02100de4_3 *a0);
 void func_ov003_02101e64(struct Unkov003_02101e64 *a0, s32 a1);
 void func_ov003_02101ef8(struct Unkov003_02101ef8 *a0);
-void func_ov003_02102004(struct Unkov003_02102004Y *a0);
+void func_ov003_02102004(struct Unkov003_02102004Y *a0, s32 a1);
 void func_ov003_02102180(struct Unkov003_02102180 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_021021f4(struct Unkov003_021021f4 *a0, s32 a1, s32 a2);
 void func_ov003_02102218(struct Unkov003_02102218_2 *a0, struct Unkov003_02102218B *a1, s32 a2);

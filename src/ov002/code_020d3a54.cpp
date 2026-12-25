@@ -185,7 +185,7 @@ void func_ov002_020d3c10(struct Unkov002_020d3c10 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_a8 = 1;
 }
 
-s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1) {
+s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
     mUnk_a8 = 0;
     func_ov002_020dabcc((s32(****)(...)) & a1->mUnk_1df8, 3, this);
     return 1;
@@ -271,9 +271,9 @@ void CFieldTargetLineHandle::func_ov002_020d3f64() {
     mUnk_a8 = 0;
 }
 
-void IFieldTouchInputListener::func_v5(CFieldContext *a1) {}
+void IFieldTouchInputListener::func_v5(CFieldContext *a1, s32 a2, s32 a3) {}
 
-void IFieldTouchInputListener::func_v4(CFieldContext *a1) {}
+void IFieldTouchInputListener::func_v4(CFieldContext *a1, s32 a2, s32 a3) {}
 
 void CFieldContext::func_ov002_020d3f9c() {
     data_ov002_021260e0 = this;

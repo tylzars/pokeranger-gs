@@ -180,7 +180,7 @@ void CSkyEnvEffectManage::func_v6(s32 a1) {
     }
     ((CFieldActorManage *) this)->CActorManage::func_v6(a1);
     mUnk_34 = 0;
-    ((s32(*)(...)) func_ov003_02102004)(&mUnk_4c, a1);
+    func_ov003_02102004((struct Unkov003_02102004Y *) &mUnk_4c, a1);
 }
 
 void CSkyEnvEffectManage::func_ov003_0210ee24() {

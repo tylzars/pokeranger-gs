@@ -15,6 +15,7 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "model_texture_bind.h"
 #include "unk_virtuals.h"
+#include "registers.h"
 
 extern "C" s32 func_02072b8c(s32 a0);
 extern "C" s32 func_02072c5c(s32 a0, s32 a1);
@@ -386,7 +387,7 @@ s32 func_0206797c(s32 a0, s32 (*a1)(), s32 a2) {
                 return 6;
             }
             data_020c21d0.mUnk_02 = 4;
-            *(vu8 *) 0x4000242 = 0x82;
+            reg_GX_VRAMCNT_C = 0x82;
             break;
         case 8:
             if (OSi_TryLockVram(8, data_020c21d0.mUnk_00) == 0) {
@@ -394,7 +395,7 @@ s32 func_0206797c(s32 a0, s32 (*a1)(), s32 a2) {
                 return 6;
             }
             data_020c21d0.mUnk_02 = 8;
-            *(vu8 *) 0x4000243 = 0x82;
+            reg_GX_VRAMCNT_D = 0x82;
             break;
         case 0xc:
             if (OSi_TryLockVram(0xc, data_020c21d0.mUnk_00) == 0) {
@@ -402,8 +403,8 @@ s32 func_0206797c(s32 a0, s32 (*a1)(), s32 a2) {
                 return 6;
             }
             data_020c21d0.mUnk_02 = 0xc;
-            *(vu8 *) 0x4000242 = 0x82;
-            *(vu8 *) 0x4000243 = 0x8a;
+            reg_GX_VRAMCNT_C = 0x82;
+            reg_GX_VRAMCNT_D = 0x8a;
             break;
         default:
             OS_RestoreInterrupts(v2);
@@ -437,7 +438,7 @@ s32 func_02067bb8(s32 (*a0)(), s32 a1) {
         return 2;
     }
     v1 = OS_DisableInterrupts();
-    if ((*(struct Unk020c21d0 *) &data_020c21d0).mUnk_08 != 0) {
+    if (data_020c21d0.mUnk_08 != 0) {
         OS_RestoreInterrupts(v1);
         return 5;
     }
@@ -445,13 +446,13 @@ s32 func_02067bb8(s32 (*a0)(), s32 a1) {
         PXI_SetFifoRecvCallback((int) 0xf, (PXIFifoCallback) func_02067c98);
     }
     if (a0 == 0) {
-        (*(struct Unk020c21d0 *) &data_020c21d0).mUnk_08 = (int (*)(...))(func_02067d70);
+        data_020c21d0.mUnk_08 = (int (*)(...))(func_02067d70);
     } else {
-        (*(struct Unk020c21d0 *) &data_020c21d0).mUnk_08 = (int (*)(...))(a0);
+        data_020c21d0.mUnk_08 = (int (*)(...))(a0);
     }
-    (*(struct Unk020c21d0 *) &data_020c21d0).mUnk_04 = a1;
+    data_020c21d0.mUnk_04 = a1;
     if (PXI_SendWordByFifo(0xf, 0x20000, 0) < 0) {
-        (*(struct Unk020c21d0 *) &data_020c21d0).mUnk_08 = 0;
+        data_020c21d0.mUnk_08 = 0;
         OS_RestoreInterrupts(v1);
         return 4;
     }
@@ -497,4 +498,3 @@ void func_02067c98(s32 a0, s32 a1) {
 }
 
 void func_02067d70(void) {}
-

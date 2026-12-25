@@ -468,7 +468,7 @@ static inline struct Unk020d8e40G func_ov027_020d8e40_inline(u8 *a0) {
 static inline struct Unk020d8e40H func_ov027_020d8e40_inline2(u8 *a0) {
     struct Unk020d8e40H v1;
 
-    v1.mUnk_00 = ((s32(*)(u8 *)) func_ov027_020d8a84)(a0);
+    v1.mUnk_00 = func_ov027_020d8a84((s32) a0);
     return v1;
 }
 
@@ -661,7 +661,7 @@ s32 func_ov027_020d9168(struct Unkov027_020d9168 *a0) {
             v6 = (Unkov027_020d9168Z_2 *) (func_ov027_020da628());
             v7 = *(u8 *) ((u8 *) v6 + 0x3a) + 1;
             *(u8 *) ((u8 *) v6 + 0x3a) = v7;
-            if ((u32) (v7 & 0xff) > 0x1c && ((s32(*)(...)) func_ov027_020dac50)(v6) == 0) {
+            if ((u32) (v7 & 0xff) > 0x1c && func_ov027_020dac50() == 0) {
                 func_ov027_020d8a60();
                 return 1;
             }
@@ -690,11 +690,11 @@ void func_ov027_020d92b8(struct Unkov027_020d9168 *a) {
         }
         switch (a0->mReplyState) {
             case 5:
-                if (((s32(*)(...)) func_ov027_020d9168)(a0) != 0) {
+                if (func_ov027_020d9168((struct Unkov027_020d9168 *) a0) != 0) {
                     return;
                 }
             case 4:
-                ((void (*)(...)) func_ov027_020d914c)();
+                func_ov027_020d914c();
                 return;
             default:
                 func_ov027_020daa80(a0->mResultCode);

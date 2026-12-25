@@ -119,7 +119,7 @@ void func_0204b234(void);
 void func_0204b27c(void);
 s32 func_0204b3c0(void);
 s32 func_0204b41c(void);
-struct Unk020ba700 *func_0204b42c(s32 a0);
+struct Unk020ba700 *func_0204b42c(u8 a0);
 void func_0204b440(s32 (*a0)(...));
 void func_0204b450(void);
 void func_0204b478(s32 a0);

@@ -10,7 +10,6 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d7cb4.h"
 #include "ov002/code_020daeac_ov002.h"
-#include "unk_virtuals.h"
 #include "main/code_0205c43c.h"
 #include "main/code_0205dd9c.h"
 #include "ov002/code_020f6224.h"
@@ -98,9 +97,9 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
     Unk020bd32c *v1;
     s32 v2;
     s32 v3;
-    struct Unkov002_020e7050Z **v4;
-    struct Unkov002_020e7050Y **v5;
-    struct Unkov002_020e7050X *v6;
+    CFieldPlayer *v4;
+    CFieldPlayer *v5;
+    Unk020031ac *v6;
 
     func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_0c);
     v1 = &data_020bd32c;
@@ -122,17 +121,17 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
         mUnk_70 = 0;
     } else if (((Unk020bd32c *) v1)->func_0205e970() != 0) {
         mUnk_70 = 2;
-    } else if (func_0205cbb4(&data_020bd32c, -1) >= 7) {
+    } else if (data_020bd32c.func_0205cbb4(-1) >= 7) {
         mUnk_70 = 1;
     } else {
         mUnk_70 = 3;
         mUnk_04 = 0;
     }
-    v4 = (Unkov002_020e7050Z **) (((UnkVirtuals *) a1)->func_v11(-1));
-    ((UnkVirtuals *) v4)->func_v35();
+    v4 = param_1->func_v11(-1);
+    v4->func_v35();
     mUnk_71 = 0;
-    v5 = (Unkov002_020e7050Y **) (((UnkVirtuals *) a1)->func_v11(-1));
-    v6 = (Unkov002_020e7050X *) (((UnkVirtuals *) v5)->func_v11());
+    v5 = param_1->func_v11(-1);
+    v6 = v5->func_v11();
     mUnk_68.mUnk_00 = v6->mUnk_00;
     mUnk_68.mUnk_04 = v6->mUnk_04;
     mUnk_72 = 0;

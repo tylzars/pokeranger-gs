@@ -148,7 +148,7 @@ struct Unk0204856cB {
     /* 6c */ s32 (*mUnk_6c)(...);
 };
 
-s32 func_020487d8(struct Unk0204856c_2 *a0) {
+void func_020487d8(struct Unk0204856c_2 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -156,21 +156,21 @@ s32 func_020487d8(struct Unk0204856c_2 *a0) {
 
     v1 = ((CCommuWireless *) a0)->func_v2();
     if (v1 == 0) {
-        return v1;
+        return;
     }
     v2 = a0->mUnk_248;
     switch (v2) {
         default:
-            return v2;
+            return;
         case 0:
             func_0204a9e0();
             a0->mUnk_248 = 1;
-            return 1;
+            return;
         case 1:
             v3 = func_0204a9bc();
             switch (v3) {
                 default:
-                    return v3;
+                    return;
                 case 9:
                     func_020487c8((struct Unk0204856c *) a0, 1);
                     break;

@@ -245,8 +245,8 @@ s32 func_ov023_020d0434(CWaterScene *a0, CWaterContext *a1, s32 a2) {
     CWaterState *v1;
     s32 v2;
     CWaterState *v3;
-    s32 v4;
     CWaterState *v5;
+    s32 v4;
     CWaterState *v6;
     CWaterState *v7;
     s32 v8;
@@ -254,12 +254,12 @@ s32 func_ov023_020d0434(CWaterScene *a0, CWaterContext *a1, s32 a2) {
     v1 = a0->mUnk_10;
     v2 = -2;
     if (v1) {
-        ((UnkVirtuals *) v1)->func_v1(a1, 1);
+        v1->func_v1((struct Unkov023_020d2654 *) a1, 1);
     }
     func_ov023_020d0b34(a1, 1, a2);
     v3 = a0->mUnk_10;
     if (v3) {
-        ((UnkVirtuals *) v3)->func_v2(a1, 1);
+        v3->func_v2((struct Unkov023_020d2654 *) a1, 1);
     }
     v4 = a1->mUnk_1850;
     if (v4 != 0) {
@@ -267,7 +267,7 @@ s32 func_ov023_020d0434(CWaterScene *a0, CWaterContext *a1, s32 a2) {
         v6 = a0->mUnk_10;
         if (v5 != v6) {
             if (v6) {
-                (*(s32(***)(...)) v6)[4](v6, a1);
+                v6->func_v4((struct Unkov023_020d2654 *) a1);
             }
             a0->mUnk_10 = v5;
             a1->mUnk_184c = v4;
@@ -285,7 +285,7 @@ s32 func_ov023_020d0434(CWaterScene *a0, CWaterContext *a1, s32 a2) {
     return v2;
 }
 
-void CWaterState::func_v2() {}
+void CWaterState::func_v2(struct Unkov023_020d2654 *a1, s32 a2) {}
 
 void CWaterScene::func_v3() {
     func_ov023_020d053c(this);
@@ -454,7 +454,7 @@ void func_ov023_020d09d8(CWaterContext *a0) {
 
     v1 = (CWaterState *) a0->func_v1(a0->mUnk_184c);
     if (v1) {
-        ((UnkVirtuals *) v1)->func_v4(a0);
+        v1->func_v4((struct Unkov023_020d2654 *) a0);
     }
     v2 = a0->mUnk_1864;
     v2->func_02012868();

@@ -1377,7 +1377,7 @@ void CFieldContext::func_v3() {
     }
     v6 = a0->mUnk_22b4;
     if (v6 != 0xffff) {
-        func_020091b0(&data_020aa770, v6);
+        data_020aa770.func_020091b0(v6);
         a0->mUnk_22b4 = 0xffff;
     }
     if (a0->mUnk_236c) {

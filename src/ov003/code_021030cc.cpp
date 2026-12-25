@@ -758,8 +758,9 @@ s32 func_ov003_0210360c(struct Unkov003_0210360c *a0) {
     if (v4) {
         v4->mUnk_1e8 = v4->mUnk_1e8 | 0x8000000;
         v5 = (Unkov003_0210360cZ *) (v4->mUnk_00->mUnk_2c(v4));
-        struct Unk020031ac w = *(struct Unk020031ac *) v5;
-        ((s32(*)(...)) func_ov003_02116774)(&data_ov003_02126550, v2, v1, v3, 0, w.mUnk_00, w.mUnk_04);
+        struct Unk020031ac w;
+        w = *(struct Unk020031ac *) v5;
+        func_ov003_02116774(&data_ov003_02126550, v2, v1, v3, 0, w);
     }
     return 0;
 }

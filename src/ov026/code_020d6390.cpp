@@ -18,7 +18,6 @@
 #include "ov026/code_020d00c0_ov026.h"
 #include "code_020744a4.h"
 #include "registers.h"
-#include "unk_virtuals.h"
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d6390() {
     s32 v1;
@@ -71,7 +70,7 @@ void func_ov026_020d645c(struct Unkov026_020d645cZ *a0, s32 a1) {
 
 s32 func_ov026_020d6584(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
-    s32 v2;
+    u16 v2;
 
     v1 = a5;
     if (a3 != 0) {
@@ -97,8 +96,8 @@ s32 func_ov026_020d6584(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5) {
         v2 = 0x1a;
         v1 = v1 != 0 ? 0x1e : 0x1f;
     }
-    ((s32(*)(...)) func_0201b470)(a0 + 0x23c8, 0, 2, v1, v2, 1, 2, a1, a2);
-    return ((s32(*)(...)) func_0201b5a8)(a0 + 0x23c8);
+    func_0201b470((struct Unk0201b470 *) (a0 + 0x23c8), 0, 2, v1, v2, 1, 2, a1, a2);
+    func_0201b5a8((struct Unk0201b5a8 *) (a0 + 0x23c8));
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d664c() {

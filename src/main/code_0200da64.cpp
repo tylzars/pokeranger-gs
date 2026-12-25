@@ -127,7 +127,7 @@ void func_0200dc70(s32 a0) {
         }
         func_0200e270((struct Unk0200e018 *) self->mUnk_97f0);
         self->mUnk_97f4 = func_0200e2a4((struct Unk0200e018 *) self->mUnk_97f0);
-        func_0200e2d0((struct Unk0200e018_3 *) self->mUnk_97f0, (s32) self + 0x9000);
+        func_0200e2d0((struct Unk0200e018_3 *) self->mUnk_97f0);
         func_0200e2f8((struct Unk0200e018_3 *) self->mUnk_97f0);
         func_0200e320((struct Unk0200e018_3 *) self->mUnk_97f0);
     }
@@ -379,7 +379,7 @@ struct Unk0200e218_2 {
     /* 70 */ s32 (*mUnk_70)(...);
 };
 
-void func_0200e2d0(struct Unk0200e018_3 *a0, s32 a1) {
+void func_0200e2d0(struct Unk0200e018_3 *a0) {
     struct Unkov026_020dc350_3 *v1;
     s32 v2;
 

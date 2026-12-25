@@ -490,12 +490,12 @@ void CEnvEffectEncounter::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     }
 }
 
-void CEnvEffectEncounter::func_v11(struct Unk0202bd34B *a1) {
+void CEnvEffectEncounter::func_v11(struct Unk0202bd34B *a1, s32 a2) {
     mUnk_fc = a1->mUnk_00;
     mUnk_100 = a1->mUnk_04;
 }
 
-void CEnvEffectEncounter::func_v12(s32 a1) {
+void CEnvEffectEncounter::func_v12(s32 a1, s32 a2) {
     mUnk_9e = a1;
 }
 

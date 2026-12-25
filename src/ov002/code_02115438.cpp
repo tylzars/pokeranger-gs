@@ -42,7 +42,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
         return 0;
     }
     g = data_020b99f8;
-    struct Unk020ba700 *k = func_0204b42c((u8) a1);
+    struct Unk020ba700 *k = func_0204b42c(a1);
 
     for (s32 i = 0; i < 6; i++) {
         mUnk_57cc[a1][i] = k->mUnk_00[i];
@@ -204,7 +204,7 @@ s32 func_ov002_02115970(s32 a0) {
             if (v5 != v6) {
                 s32 v9;
                 for (v9 = 0; v9 < 6; v9++) {
-                    if (o->mUnk_57cc[v6][v9] != ((u8 * (*) (u8)) func_0204b42c)(v6)[v9]) {
+                    if (o->mUnk_57cc[v6][v9] != ((u8 *) func_0204b42c(v6))[v9]) {
                         break;
                     }
                 }
@@ -388,7 +388,7 @@ s32 func_ov002_02115d40(CCommuWaitingRoomState *a0, void *a1, UnkStruct_020422a4
     if (a0->mUnk_9c != a2->vfunc_44() || v3 == 0) {
         (*(struct Unk020b974c_4 *) &data_020b974c).mUnk_17c = 0;
         a0->mUnk_98 = 0;
-        func_0201cec8((struct Unk02006d08 *) ((u8 *) &data_020b4da4));
+        data_020b4da4.func_0201cec8();
         return 0;
     }
     if (func_0201ceac((struct Unk0201ceacY *) v2) == 0 && ((UnkStruct_020b4da4 *) v2)->func_0201cfa4() == 0) {
@@ -417,13 +417,13 @@ s32 func_ov002_02115e64(CCommuWaitingRoomState *a0, CFieldContext *a1, UnkStruct
     v2 = data_020b98cc;
     if (*v2) {
         data_020b974c.mUnk_198 = a2->vfunc_44();
-        func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+        data_020b4da4.func_0201cec8();
         v2[v1] = 1;
         func_ov002_02116240(a0, 6);
         return 1;
     }
     if (!data_020b974c.mUnk_17c) {
-        func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+        data_020b4da4.func_0201cec8();
         a0->mUnk_98 = 0;
     }
     return 0;
@@ -452,10 +452,10 @@ s32 func_ov002_02115f34(CCommuWaitingRoomState *a0, void *a1, struct Unk01ff8050
 
 s32 func_ov002_02115fa8(CCommuWaitingRoomState *a0, struct Unkov002_02115fa8Z **a1) {
     func_ov002_021005e0((void *) (*a1)->mUnk_2c(a1, -1));
-    if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) != 0) {
+    if (data_020b4da4.func_0201ceac() != 0) {
         return 0;
     }
-    func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
+    data_020b4da4.func_0201cec8();
     func_ov002_02116240(a0, 0x2d);
     return 1;
 }

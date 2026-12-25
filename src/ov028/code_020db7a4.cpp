@@ -20,6 +20,7 @@
 #include "main/code_0200ce30.h"
 #include "main/code_02022000.h"
 #include "ov028/code_020dc33c.h"
+#include "registers.h"
 
 const struct Unkov028_020dbef0C data_ov028_020dc970[2] = {
     {48, 56, 160, 32},
@@ -106,32 +107,32 @@ s32 func_ov028_020db7a4(struct Unkov028_020db7a4_2 *a0) {
         v4 = (v2->mUnk_1c8 & 4) != 0;
         if (v4 == 1) {
             if (v2->mUnk_65c != 0) {
-                pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-                v5 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 & ~4) << 8;
-                *(volatile s32 *) 0x4000000 = v5;
+                pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+                v5 = (reg_GX_DISPCNT & ~0x1f00) | (pl0 & ~4) << 8;
+                reg_GX_DISPCNT = v5;
                 return v5;
             }
-            pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 | 4) << 8;
+            pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 4) << 8;
             v6 = a0->mUnk_08 & 0x1ff;
-            *(volatile s32 *) 0x4000018 = v6;
+            reg_G2_BG2OFS = v6;
             return v6;
         }
-        pl1 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl1 | 1) << 8;
+        pl1 = (u32) (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl1 | 1) << 8;
         v7 = a0->mUnk_08 & 0x1ff;
-        *(volatile s32 *) 0x4001010 = v7;
+        reg_G2S_DB_BG0OFS = v7;
         return v7;
     }
     v8 = (v1 & 2) != 0;
     if (v8 != 0) {
         return v8;
     }
-    pl2 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl2 & ~4) << 8;
-    pl2 = (u32) (*(volatile s32 *) 0x4001000 & 0x1f00) >> 8;
-    v9 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (pl2 & ~1) << 8;
-    *(volatile s32 *) 0x4001000 = v9;
+    pl2 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl2 & ~4) << 8;
+    pl2 = (u32) (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+    v9 = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl2 & ~1) << 8;
+    reg_GXS_DB_DISPCNT = v9;
     return v9;
 }
 
@@ -256,8 +257,7 @@ void func_ov028_020dbaf0(s32 a0) {
     }
     for (u32 i = 0; i < 2; i++) {
         if (self->mUnk_f4[i].mUnk_00 == 1) {
-            func_0200b91c(&self->mUnk_f4[i].mUnk_04, *(volatile s32 *) 0x4000000 & 0x300010, tex,
-                          &self->mUnk_f4[i].mUnk_8c);
+            func_0200b91c(&self->mUnk_f4[i].mUnk_04, reg_GX_DISPCNT & 0x300010, tex, &self->mUnk_f4[i].mUnk_8c);
         }
     }
 }
@@ -272,26 +272,26 @@ void func_ov028_020dbb7c(s32 *a0) {
     v1 = (Unkov028_020d233c_4 *) (data_ov028_020dd700.mUnk_00);
     if ((*a0 & 1) != 0) {
         if (v1->mUnk_65c == 0) {
-            pl0 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl0 | 0x18) << 8;
-            *(volatile s32 *) 0x4000018 = 0x1000000;
-            *(volatile s32 *) 0x400001c = 0x100;
+            pl0 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl0 | 0x18) << 8;
+            reg_G2_BG2OFS = 0x1000000;
+            reg_G2_BG3OFS = 0x100;
             return;
         }
-        pl1 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl1 & ~0x18) << 8;
-        *(volatile s32 *) 0x4000018 = 0x100;
+        pl1 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl1 & ~0x18) << 8;
+        reg_G2_BG2OFS = 0x100;
         return;
     }
-    *(volatile s32 *) 0x4000018 = 0x100;
-    *(volatile s32 *) 0x400001c = 0;
+    reg_G2_BG2OFS = 0x100;
+    reg_G2_BG3OFS = 0;
     if (v1->mUnk_65c != 0) {
-        pl2 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl2 & ~0x18 | 4) << 8;
+        pl2 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl2 & ~0x18 | 4) << 8;
         return;
     }
-    pl3 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (pl3 & ~4 | 0x18) << 8;
+    pl3 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (pl3 & ~4 | 0x18) << 8;
 }
 
 static inline BOOL func_ov028_020dbc7c_inline(struct Unkov028_020dbef0C *a0, s16 a1, s16 a2) {
@@ -1108,14 +1108,14 @@ void func_ov028_020dc1f0(struct Unkov028_020db9d8_3 *a0) {
     s32 v3;
     s32 v4;
 
-    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | 0x208 | 0x4400;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x208 | 0x4400;
     a0->mUnk_234.mUnk_00 = (Unk020b617c *) ((struct Unk020b617c_36 *) 0x3);
     ((Unk0200a910 *) &a0->mUnk_234)->func_0200a8b8((void *) &a0->mUnk_234.mUnk_04, 0x2572, 0);
     ((Unk0200a910 *) &a0->mUnk_234)->func_0200a8b8((void *) &a0->mUnk_234.mUnk_30.mUnk_0c, 0x2573, 0);
     ((s32(*)(...)) func_0200a8b8)(&a0->mUnk_234, &a0->mUnk_234.mUnk_20, (a0->mUnk_00 & 4) != 0 ? 0x2574 : 0x2575);
     DC_StoreAll();
     v1 = func_0200d3f4((struct Unk0200d3f4 *) &a0->mUnk_234.mUnk_30.mUnk_0c);
-    ((s32(*)(...)) MIi_CpuCopy16)(v1 + 0x60, v1 + 0x20, 0x20);
+    MIi_CpuCopy16((const void *) (v1 + 0x60), (void *) (v1 + 0x20), 0x20);
     v2 = func_0200d52c((struct Unk0200d52c *) &a0->mUnk_234.mUnk_20);
     for (v3 = 0; v3 < 0x300; v3++) {
         v4 = v2[v3];

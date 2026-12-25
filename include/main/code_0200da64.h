@@ -195,7 +195,7 @@ CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1);
 void func_0200e218(struct Unk0200e018 *a0);
 s32 func_0200e270(struct Unk0200e018 *a0);
 s32 func_0200e2a4(struct Unk0200e018 *a0);
-void func_0200e2d0(struct Unk0200e018_3 *a0, s32 a1);
+void func_0200e2d0(struct Unk0200e018_3 *a0);
 void func_0200e2f8(struct Unk0200e018_3 *a0);
 void func_0200e320(struct Unk0200e018_3 *a0);
 void func_0200e348(struct Unk0200e018_3 *a0);

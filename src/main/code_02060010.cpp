@@ -23,10 +23,11 @@
 #include "code_02073f6c.h"
 #include "main/code_02009488.h"
 #include "main/code_02060000.h"
+#include "registers.h"
 
 void func_02060010(u8 *a0) {
-    func_020091b0(&data_020aa770, 0x10000e4);
-    func_020091b0(&data_020aa770, 0x100010c);
+    data_020aa770.func_020091b0(0x10000e4);
+    data_020aa770.func_020091b0(0x100010c);
 }
 
 s32 func_0206003c(s32 a0) {
@@ -310,7 +311,7 @@ void func_020601dc(u8 *a0) {
     ((s32(*)(...)) GXS_SetGraphicsMode)(0);
     ((s32(*)(...)) GX_SetBankForSubBG)(0x80);
     ((s32(*)(...)) func_02073f6c)(0x100);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     ((s32(*)(...)) func_02009e64)(sp1c, 4);
     sp0.mUnk_0c = 1;
     sp0.mUnk_14 = 0;
@@ -339,7 +340,7 @@ void func_020601dc(u8 *a0) {
     sp0.mUnk_0c = 1;
     sp0.mUnk_10 = 0;
     func_02009e6c((struct Unk02009e34 *) sp1c, (struct Unk02009e6c *) &sp0);
-    ((s32(*)(...)) func_02009e64)(sp1c, 7);
+    func_02009e64((struct Unk02009e34 *) sp1c, 7);
     sp0.mUnk_14 = 0;
     sp0.mUnk_18 = 0;
     sp0.mUnk_00 = 2;
@@ -352,7 +353,7 @@ void func_020601dc(u8 *a0) {
     func_020094f8(5, 1);
     func_020094f8(6, 2);
     func_020094f8(7, 3);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1b00;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1b00;
     func_02009e60(sp1c);
 }
 
@@ -366,7 +367,7 @@ void func_0206038c(struct Unk0206038cZ *a0) {
         func_02060bfc(a0);
         return;
     }
-    a0->mUnk_14 = func_0205c418(&data_020bd32c, 0);
+    a0->mUnk_14 = data_020bd32c.func_0205c418(0);
     func_02060b20((struct Unk020601d4_3 *) a0);
     func_02018354((struct Unk02018354Y_2 *) a0->mUnk_00, 1, 0x136b, 0x1800, 0x1800, 0, 1, 0);
     a0->mUnk_04 = 0;
@@ -554,11 +555,11 @@ s32 func_02060aa8(struct Unk02060e54Z *a0, s32 a1) {
     s32 v3;
     s32 v2;
 
-    v1 = ((struct Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c, a1))->mUnk_2e;
+    v1 = ((struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(a1))->mUnk_2e;
     v2 = func_0202272c((struct Unk0202272c *) &data_020bd444);
     for (v3 = 0; v3 < v2; v3++) {
-        v4 = (struct Unk0205f450 *) func_0205f450(&data_020bd444, v3);
-        if (v1 == ((struct Unkov003_02106bbc_112 *) func_0205f25c(&data_020bd37c, v4->mUnk_02))->mUnk_2e) {
+        v4 = (struct Unk0205f450 *) data_020bd444.func_0205f450(v3);
+        if (v1 == ((struct Unkov003_02106bbc_112 *) data_020bd37c.func_0205f25c(v4->mUnk_02))->mUnk_2e) {
             return v4->mUnk_00;
         }
     }

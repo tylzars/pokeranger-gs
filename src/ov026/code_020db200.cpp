@@ -24,6 +24,7 @@
 #include "main/code_0200148c.h"
 #include "main/code_02001000.h"
 #include "main/code_0200191c.h"
+#include "registers.h"
 
 struct Unkov026_020db200Z {
     /* 00 */ s32 mUnk_00;
@@ -82,8 +83,8 @@ void CMultiPlayQuestSelectScene::func_v17() {
 }
 
 void CMultiPlayQuestSelectScene::func_v21() {
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1c00;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1c00;
 }
 
 void CMultiPlayQuestSelectScene::func_v22() {
@@ -188,7 +189,7 @@ void CMultiPlayQuestSelectScene::func_v24() {
         return;
     }
     func_ov026_020dbbc0((struct Unk02062400_3 *) this, func_0201692c((struct Unk020169a8Z *) &mUnk_10, 1));
-    if (((struct Unk02001d9c *) func_02001d9c((s32) &data_020aa19c))->mUnk_0c) {
+    if (((struct Unk02001d9c *) data_020aa19c.func_02001d9c())->mUnk_0c) {
         func_v34();
     }
 }
@@ -211,13 +212,13 @@ void func_ov026_020db858(struct Unkov026_020db858Y *a0, s32 a1) {
         case 0:
         case 1:
         case 2:
-            ((s32(*)(...)) func_02016d6c)(&a0->mUnk_10, 1, 0xa, v2);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_10, 1, 0xa, v2);
             break;
         case 3:
         case 4:
         case 5:
         case 6:
-            ((s32(*)(...)) func_02016d6c)(&a0->mUnk_10, 1, 0xa, 1);
+            func_02016d6c((struct Unk02016c84Y *) &a0->mUnk_10, 1, 0xa, 1);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_10, 1, 0xa, 6 - v1);
             v2 = 1;
             break;
@@ -401,10 +402,10 @@ void func_ov026_020dbc54(s32 a0, s32 a1, s32 a2) {
 }
 
 void func_ov026_020dbcc0(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
+    u16 v1;
 
-    v1 = (u16) (a1 << 1);
-    ((s32(*)(...)) func_0201b470)(a0 + 0x23d0, 0, 3, 0x3a, v1, 4, 2, 2, (u16) (a2 << 1));
+    v1 = (a1 << 1);
+    func_0201b470((struct Unk0201b470 *) (a0 + 0x23d0), 0, 3, 0x3a, v1, 4, 2, 2, (u16) (a2 << 1));
     func_0201b5a8((struct Unk0201b5a8 *) (a0 + 0x23d0));
 }
 

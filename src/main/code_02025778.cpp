@@ -374,10 +374,10 @@ void func_02025e44(struct Unk020b6468_2 *a0, s32 a1, s32 a2, s32 a3) {
     if (!v1) {
         return;
     }
-    ((UnkVirtuals *) v1)->func_v12(a3, -1);
+    ((CEnvEffectBase *) v1)->func_v12(a3, -1);
 }
 
-void CEnvEffectBase::func_v12(s32 a1) {}
+void CEnvEffectBase::func_v12(s32 a1, s32 a2) {}
 
 s32 func_02025e78(UnkStruct_020287f4 *a0, s32 a1, s32 a2) {
     CEnvEffectBase *v1;
@@ -388,14 +388,9 @@ s32 func_02025e78(UnkStruct_020287f4 *a0, s32 a1, s32 a2) {
     return 1;
 }
 
-struct Unk02025ea8Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void func_02025ea8(struct Unk020b6468_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unk02025d04 *v1;
-    struct Unk02025ea8Z sp0;
+    struct Unk0202bd34B sp0;
 
     if (a2 < 0) {
         return;
@@ -406,41 +401,23 @@ void func_02025ea8(struct Unk020b6468_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     sp0.mUnk_00 = a3;
     sp0.mUnk_04 = a4;
-    ((UnkVirtuals *) v1)->func_v11(&sp0, -1);
+    ((CEnvEffectBase *) v1)->func_v11(&sp0, -1);
 }
 
-void CEnvEffectBase::func_v11(struct Unk0202bd34B *a1) {}
+void CEnvEffectBase::func_v11(struct Unk0202bd34B *a1, s32 a2) {}
 
-struct Unk02025ef8Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 pad_14[6];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unk02025ef8Y {
-    /* 00 */ struct Unk02025ef8Z *mUnk_00;
-    /* 04 */ s32 pad_04[29];
-    /* 78 */ s32 mUnk_78;
-};
-
-struct Unk02025ef8X {
-    /* 000 */ struct Unk02025ef8Y *mUnk_00[64];
-    /* 100 */ struct Unk02025ef8Y *mUnk_100[1];
-};
-
-void func_02025ef8(struct Unk02025ef8X *a0, s32 a1, void *a2, s32 a3) {
+void func_02025ef8(UnkStruct_020287f4 *a0, s32 a1, struct Unk0202bd34B *a2, s32 a3) {
     for (s32 i = 0; i < 0x20; i++) {
         if (a0->mUnk_00[i]) {
-            if (a1 == (s32) ((CEnvEffectBase *) a0->mUnk_00[i])->func_v4() && a3 == a0->mUnk_00[i]->mUnk_78) {
-                ((UnkVirtuals *) a0->mUnk_00[i])->func_v11(a2, 0);
+            if (a1 == a0->mUnk_00[i]->func_v4() && a3 == a0->mUnk_00[i]->mUnk_78) {
+                a0->mUnk_00[i]->func_v11(a2, 0);
             }
         }
     }
     for (s32 i = 0; i < 0x54; i++) {
         if (a0->mUnk_100[i]) {
-            if (a1 == (s32) ((CEnvEffectBase *) a0->mUnk_100[i])->func_v4() && a3 == a0->mUnk_100[i]->mUnk_78) {
-                ((UnkVirtuals *) a0->mUnk_100[i])->func_v11(a2, 0);
+            if (a1 == a0->mUnk_100[i]->func_v4() && a3 == a0->mUnk_100[i]->mUnk_78) {
+                a0->mUnk_100[i]->func_v11(a2, 0);
             }
         }
     }

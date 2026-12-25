@@ -27,6 +27,7 @@
 #include "main/code_020620e8.h"
 #include "ov002/code_020d1b80_ov002.h"
 #include "unk_virtuals.h"
+#include "registers.h"
 
 u8 data_ov002_02124cc0[16] = "ReleaseResource";
 u8 data_ov002_02124d14[16] = "CommuField.cpp";
@@ -47,7 +48,7 @@ void func_ov002_0210a808(CFieldUpperLobby *a0) {
     struct Unkov002_0210a808B *v5;
 
     v2 = data_020bd32c.func_0205e3b0();
-    v3 = (struct Unkov002_0210a808E *) func_0205f25c(&data_020bd37c, v2);
+    v3 = (struct Unkov002_0210a808E *) data_020bd37c.func_0205f25c(v2);
     v4 = v3->mUnk_40;
     if (v4 == 0xffff) {
         v4 = 0;
@@ -76,7 +77,7 @@ void func_ov002_0210a808(CFieldUpperLobby *a0) {
     v1->mUnk_23c4 = v5[v4].mUnk_00_4;
     v1->mUnk_23c8 = v5[v4].mUnk_00_8;
     v1->mUnk_23cc = v5[v4].mUnk_00_c;
-    v2 = (s32) func_0205f578((struct Unk0202272c *) &data_020bd4c0, func_02062858(v2));
+    v2 = (s32) data_020bd4c0.func_0205f578(func_02062858(v2));
     v1->mUnk_23d0 = func_ov002_0210a808_inline_j()->mUnk_18c6;
     v1->mUnk_23d4 = func_ov002_0210aa40((s32) a0, (struct Unkov002_0210aa40 *) v2, v1->mUnk_23c8) * 100 / 60;
     if (v1->mUnk_23d4 > 999) {
@@ -125,11 +126,11 @@ void CCommuField::func_v9() {
     func_02009dd0((s32 *) &data_020aa7a0, 0xb);
     func_02009de4((s32 *) &data_020aa7a0, 0x40);
     func_02073708(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x100;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_02009e34(&v0);
     func_02009e64(&v0, 1);
     v1.mUnk_14 = 0;
@@ -144,8 +145,8 @@ void CCommuField::func_v9() {
     func_020094f8(1, 2);
     func_020094f8(2, 1);
     func_020094f8(3, 0);
-    v2 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (v2 | 8) << 8;
+    v2 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v2 | 8) << 8;
     func_02009db0((s32 *) &data_020aa7a0);
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);

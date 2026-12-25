@@ -33,9 +33,8 @@ struct Unkov003_020ed9f4 {
     /* 3a70 */ u8 mUnk_3a70;
 };
 
-
 s32 func_ov003_020deddc(struct Unkov003_020de158_4 *a0, s32 a1);
-void func_ov003_020df11c(struct Unkov003_020de158_4 *a0);
+void func_ov003_020df11c(struct Unkov003_020de158_4 *a0, s32 a1);
 void func_ov003_020df9b0(struct Unkov003_020de158_4 *a0, s32 a1, s32 a2);
 void func_ov003_020df1a8(struct Unkov003_020dd790 *a0);
 void func_ov003_020df718(struct Unkov003_020dd790 *a0);

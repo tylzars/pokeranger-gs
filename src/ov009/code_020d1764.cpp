@@ -164,25 +164,25 @@ s32 func_ov009_020d1764(struct Unkov009_020d1764Z *a0) {
             }
             break;
         case 1:
-            ((s32(*)(...)) func_02016c84)(a0->mUnk_20, 0, 0, 0);
+            func_02016c84((struct Unk02016c84Y *) a0->mUnk_20, 0, 0, 0);
             a0->mUnk_18 = 0;
             ((CDictionaryScene *) a0)->func_ov009_020d219c();
             a0->mUnk_25a4 = 0;
             break;
         case 2:
-            ((s32(*)(...)) func_ov009_020d1dbc)(a0);
+            func_ov009_020d1dbc((struct Unkov009_020d0450_2 *) a0);
             a0->mUnk_25a4 = 3;
             break;
         case 3:
-            ((s32(*)(...)) func_ov009_020d2054)(a0);
+            func_ov009_020d2054((struct Unkov009_020d2054Z *) a0);
             a0->mUnk_25a4 = 0;
             break;
         case 4:
-            ((s32(*)(...)) func_ov009_020d1a44)(a0);
+            func_ov009_020d1a44((struct Unkov009_020d0450_2 *) a0);
             a0->mUnk_25a4 = 5;
             break;
         case 5:
-            ((s32(*)(...)) func_ov009_020d1cc0)(a0);
+            func_ov009_020d1cc0((struct Unkov009_020d1cc0Z *) a0);
             a0->mUnk_25a4 = 0;
             break;
     }
@@ -193,7 +193,7 @@ void CDictionaryScene::func_ov009_020d19b0() {
     s32 v1;
 
     data_020b617c.func_0202208c(0xf1);
-    (*(s32 *) ((u8 *) this + 0x2534))++;
+    mUnk_2534++;
     func_02016c84((struct Unk02016c84Y *) ((s32) this + 0x20), 0, 8, 1);
     v1 = func_02017408((struct Unk02016c84Y *) ((s32) this + 0x20), 0, 0x10);
     func_0201734c((struct Unk02016c84Y *) ((s32) this + 0x20), 0, 0x10, v1,
@@ -318,12 +318,12 @@ void CDictionaryScene::func_ov009_020d1d04() {
     s32 v1;
 
     data_020b617c.func_0202208c(0xf1);
-    (*(s32 *) ((u8 *) this + 0x2534))--;
+    mUnk_2534--;
     func_02016c84((struct Unk02016c84Y *) ((s32) this + 0x20), 0, 9, 3);
     v1 = func_02017408((struct Unk02016c84Y *) ((s32) this + 0x20), 0, 0xf);
     func_0201734c((struct Unk02016c84Y *) ((s32) this + 0x20), 0, 0xf, v1,
                   func_020174a8((struct Unk02016c84Y *) ((s32) this + 0x20), 0, 0xf) + 1);
-    if (*(s32 *) ((u8 *) data_ov009_020d2df0 + ((*(s32 *) ((u8 *) this + 0x2530) << 1) + 1 << 2)) == 0) {
+    if (*(s32 *) ((u8 *) data_ov009_020d2df0 + ((mUnk_2530 << 1) + 1 << 2)) == 0) {
         return;
     }
     func_02016d6c((struct Unk02016c84Y *) ((s32) this + 0x20), 0, 8, 1);

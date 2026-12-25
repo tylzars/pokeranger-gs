@@ -44,6 +44,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 #include "ov003/code_021018e4.h"
+#include "registers.h"
 
 u8 data_ov003_0211dce4[16] = "LoadResource";
 u8 data_ov003_0211dcf4[16] = "ReleaseResource";
@@ -270,7 +271,7 @@ s32 func_ov003_02118410(struct Unkov003_02118410Y *a0) {
     s32 dx;
     s32 dy;
 
-    v1 = (struct Unkov003_02118410X *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+    v1 = (struct Unkov003_02118410X *) data_020aa19c.func_02001d9c();
     if (v1->mUnk_0d != 0) {
         v2 = a0->mUnk_04;
         Unk020031ac pos = *(Unk020031ac *) ((*v2)->mUnk_2c(v2));
@@ -309,8 +310,8 @@ s32 func_ov003_021184d4(struct Unkov003_021184d4Y *a0) {
 
     v1 = data_020aa0f4.func_0200148c()->mUnk_04 & 0xf0;
     if (v1 != 0) {
-        Unk020031ac pos = *(Unk020031ac *) (((UnkVirtuals *) a0->mUnk_04)->func_v11());
-        Unk020031ac to = *(Unk020031ac *) (((UnkVirtuals *) a0->mUnk_04)->func_v11());
+        Unk020031ac pos = *((CActor *) a0->mUnk_04)->func_v11();
+        Unk020031ac to = *((CActor *) a0->mUnk_04)->func_v11();
         if ((v1 & 0x10) != 0) {
             to.mUnk_00 += 0xa000;
         } else if ((v1 & 0x20) != 0) {
@@ -339,28 +340,28 @@ void CStaffrollScene::func_v9() {
     func_02009de4(((s32 *) &data_020aa7a0), 0x20);
     GX_SetBankForBG(8);
     func_02073708(0x10);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
-    *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 2;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 3;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 1;
-    *(vu16 *) 0x400000e = *(vu16 *) 0x400000e & ~3;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1500;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
+    reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1500;
     GXS_SetGraphicsMode(0);
     func_02073f6c(0x100);
     GX_SetBankForSubBG(4);
     GX_SetBankForSubBGExtPltt(0x80);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & 0x43) | 0xc;
-    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & 0x43) | 0x294;
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 3;
-    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & ~3) | 2;
-    *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & ~3) | 1;
-    *(vu16 *) 0x400100e = *(vu16 *) 0x400100e & ~3;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1f00;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0xc;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x294;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
+    reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~3;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
 struct Unk02002330_14 {
@@ -1328,7 +1329,7 @@ void func_ov003_02118b80(struct Unkov003_02118b80 *a0) {
     }
     func_0200cf88((struct Unk0200ce64 *) v1);
     func_0200cef8((struct Unk0200ce64 *) v1);
-    *(volatile s32 *) 0x4000540 = 1;
+    reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CStaffrollScene::func_v4() {

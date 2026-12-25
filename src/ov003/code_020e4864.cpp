@@ -1092,7 +1092,7 @@ void func_ov003_020e4864(struct Unkov003_0211e230_32 *a0, s32 a1) {
     }
     v6 = a0->mUnk_20;
     if (v6) {
-        ((s32(*)(...)) func_ov003_020e877c)(v6, a1);
+        func_ov003_020e877c((struct Unkov003_020e877cX *) v6, a1);
         v7 = a0->mUnk_1a;
         if (v7 != 0) {
             a0->mUnk_1a = v7 - 1;
@@ -1188,17 +1188,16 @@ void func_ov003_020e49e8(struct Unkov003_020e49e8Z **a0, s32 a1, s32 a2, s32 a3)
     }
 }
 
-struct Unkov003_020de054_14 *func_ov003_020e4a34(struct Unkov003_0211e230_32 *a0) {
+void func_ov003_020e4a34(struct Unkov003_0211e230_32 *a0) {
     s32 v1;
     struct Unkov003_020de054_14 *v2;
 
     for (v1 = 0; v1 < 4; v1++) {
         v2 = a0->mUnk_00[v1];
         if (v2) {
-            v2 = ((struct Unkov003_020de054_14 * (*) (...)) func_ov003_020dfd44)(v2);
+            func_ov003_020dfd44((CCapturePlayer *) v2);
         }
     }
-    return v2;
 }
 
 void func_ov003_020e4a60(s32 *a0) {
@@ -1223,14 +1222,14 @@ void func_ov003_020e4a8c(s32 *a0) {
     func_ov003_020dfdb4((CCapturePlayer *) v1);
 }
 
-s32 func_ov003_020e4abc(s32 *a0) {
+void func_ov003_020e4abc(s32 *a0) {
     s32 v1;
 
     v1 = (s32) func_ov003_020d40cc((CCaptureContext *) (*(s32 *) &data_ov003_0211e224));
     if (v1 == 0 || (v1 = *a0) == 0) {
-        return v1;
+        return;
     }
-    return ((s32(*)(...)) func_ov003_020dfdec)(v1);
+    func_ov003_020dfdec((CCapturePlayer *) v1);
 }
 
 struct Unkov003_020e4cb0 {
@@ -1648,13 +1647,6 @@ s32 func_ov003_020e4f88(struct Unkov003_020e4f88Z **a0) {
     return 0;
 }
 
-struct Pt5_ {
-    s32 x, y;
-};
-struct Sg5_ {
-    struct Pt5_ a, b;
-};
-
 s32 func_ov003_020e5000(struct Unkov003_020e5000Z a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     s32 v2;
@@ -1731,26 +1723,16 @@ s32 func_ov003_020e509c(struct Unkov003_020e509cZ a0) {
     return 1;
 }
 
-struct Unkov003_020e5194Y {
-    /* 00 */ struct Sg5_ s;
-    /* 10 */ struct Sg5_ t;
-};
-
-s32 func_ov003_020e5194(struct Unkov003_020e5194Y a0) {
-    if (((s32(*)(struct Sg5_, struct Sg5_)) func_ov003_020e509c)(((struct Unkov003_020e5194Y *) &a0)->s,
-                                                                 ((struct Unkov003_020e5194Y *) &a0)->t) == 0) {
+s32 func_ov003_020e5194(struct Sg5_ a0, struct Sg5_ a1) {
+    if (((s32(*)(struct Sg5_, struct Sg5_)) func_ov003_020e509c)(a0, a1) == 0) {
         return 0;
     }
-    s32 v = ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(((struct Unkov003_020e5194Y *) &a0)->s,
-                                                                     ((struct Unkov003_020e5194Y *) &a0)->t.a);
-    if ((s8) (v * ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(
-                      ((struct Unkov003_020e5194Y *) &a0)->s, ((struct Unkov003_020e5194Y *) &a0)->t.b)) > 0) {
+    s32 v = ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(a0, a1.a);
+    if ((s8) (v * ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(a0, a1.b)) > 0) {
         return 0;
     }
-    s32 w = ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(((struct Unkov003_020e5194Y *) &a0)->t,
-                                                                     ((struct Unkov003_020e5194Y *) &a0)->s.a);
-    return (s8) (w * ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(
-                         ((struct Unkov003_020e5194Y *) &a0)->t, ((struct Unkov003_020e5194Y *) &a0)->s.b)) <= 0;
+    s32 w = ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(a1, a0.a);
+    return (s8) (w * ((s32(*)(struct Sg5_, struct Pt5_)) func_ov003_020e5000)(a1, a0.b)) <= 0;
 }
 
 CCaptureStylerLine::CCaptureStylerLine() {

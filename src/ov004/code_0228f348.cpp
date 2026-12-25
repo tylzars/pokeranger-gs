@@ -22,25 +22,25 @@ void func_ov004_0228f348(u32 a0) {
             StartSoundSeq(0x12);
             func_ov004_022921c8(0x10, 1, 1, -1, 0);
             func_ov004_0227d554();
-            func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228f434));
+            func_ov004_02281b5c(func_ov004_0228f434);
             return;
         case 1:
             gUsbExitKind = 1;
             StopSoundSeq();
-            func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228f1c8));
+            func_ov004_02281b5c(func_ov004_0228f1c8);
             return;
         case 2:
             StopSoundSeq();
             SetUsbScanCallback(0);
             func_ov004_022921c8(0x11, 0, 1, -1, 0);
             func_ov004_0227d554();
-            func_ov004_02281b5c((void (*)(void))((s32(*)(...)) UpdateUsbChoiceMessageResult));
+            func_ov004_02281b5c(UpdateUsbChoiceMessageResult);
             return;
         case 3:
             gUsbExitKind = 2;
             StopSoundSeq();
             StartSoundSeq(9);
-            func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228f1c8));
+            func_ov004_02281b5c(func_ov004_0228f1c8);
             return;
     }
 }
@@ -51,12 +51,12 @@ void func_ov004_0228f434(void) {
     }
     StartSoundSeq(6);
     CloseMessageBox();
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228f460));
+    func_ov004_02281b5c(func_ov004_0228f460);
 }
 
 void func_ov004_0228f460(void) {
     if (func_ov004_0229254c() != 0) {
         return;
     }
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_0228f1c8));
+    func_ov004_02281b5c(func_ov004_0228f1c8);
 }

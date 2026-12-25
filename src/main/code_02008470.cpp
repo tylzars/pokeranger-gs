@@ -600,7 +600,7 @@ void func_02008f9c(struct Unk02008f0c *a0, s32 a1, s32 a2) {
     func_02008cdc(&a0->mUnk_04[a1], a2);
 }
 
-s32 func_02008fb8(s32 a0, s32 a1) {
+NNSG2dFont *func_02008fb8(struct Unk02009008 *a0, s32 a1) {
     s32 v2;
     s32 v4;
     s32 v3;
@@ -613,7 +613,7 @@ s32 func_02008fb8(s32 a0, s32 a1) {
         v4 = v3;
         do {
             if (a1 == *(s32 *) v4) {
-                return v3 + v2 * 0x24 + 0x1c;
+                return (NNSG2dFont *) (v3 + v2 * 0x24 + 0x1c);
             }
             v2++;
             v4 += 0x24;

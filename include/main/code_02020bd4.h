@@ -47,7 +47,7 @@ public:
 
 void func_02020d98(struct Unk02020d98Z *a0);
 void func_02020ed0(struct Unk0201fcec *a0);
-void func_02020f70(struct Unk02020f70 *a0);
+void func_02020f70(struct Unk02020f70 *a0, s32 a1);
 void func_02021070(struct Unk02021070W *a0);
 struct Unk02010668 *func_020212f8(s32 a0, s32 a1, s32 a2);
 s32 func_02021394(struct Unk02021394W *a0, s32 a1);

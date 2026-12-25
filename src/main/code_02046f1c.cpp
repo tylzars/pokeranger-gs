@@ -200,7 +200,7 @@ struct Unk020472ecW {
 };
 
 // non-matching: pool, regs, order
-void func_020472ec(void) {
+void func_020472ec(class CCommuScene *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

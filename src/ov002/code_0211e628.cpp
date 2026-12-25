@@ -1093,8 +1093,7 @@ s32 func_ov002_0211f160(struct Unkov002_0211f160 *a0) {
     if (v1 > 3 || v1 < 0) {
         v1 = 0;
     }
-    // the callee reads four arguments; the two words at sp are pos, not a4 and a5 of its declaration
-    ((void (*)(...)) func_ov002_020ddf20)(&data_ov002_021261ec, v1, x >> 0xc, y >> 0xc);
+    func_ov002_020ddf20((CFieldToCaptureState *) &data_ov002_021261ec, v1, x >> 0xc, y >> 0xc);
     return 0;
 }
 

@@ -5,8 +5,10 @@
 
 struct Unkov003_0211644c;
 struct Unkov003_0211644cB;
-struct Unkov003_02116348X;
-struct Unkov003_021162ccX;
+struct Vec3;
+struct R02104bf0 {
+    s32 x, y, w, h;
+};
 struct Unkov003_0212653c_2;
 struct Unkov003_0211618c_2;
 struct Unkov003_02115d3c_2;
@@ -116,6 +118,6 @@ void func_ov003_02115d64(struct Unkov003_02115bac *a0, u8 *a1, s32 a2);
 s32 func_ov003_02115ef0(struct Unkov003_02115bac_3 *a0, s32 a1);
 extern const s16 data_ov003_0211983c[];
 void func_ov003_02115f94(struct Unkov003_02115f94 *a0);
-s32 func_ov003_021162cc(struct Unkov003_0212653c_2 *a0, s32 a1, struct Unkov003_021162ccX a2);
-s32 func_ov003_02116348(struct Unkov003_0212653c_2 *a0, s32 a1, struct Unkov003_02116348X a2);
+s32 func_ov003_021162cc(struct Unkov003_0212653c_2 *a0, s32 a1, struct R02104bf0 a2, s32 a3, s32 a4);
+s32 func_ov003_02116348(struct Unkov003_0212653c_2 *a0, s32 a1, struct Vec3 a2, s32 a3, s32 a4);
 s32 func_ov003_0211644c(struct Unkov003_0211644c *a0, s32 a1, struct Unkov003_0211644cB *a2);

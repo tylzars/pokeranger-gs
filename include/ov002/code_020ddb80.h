@@ -75,7 +75,7 @@ extern const u16 data_ov002_0211fa38[];
 extern const u16 data_ov002_0211fa40[];
 
 void func_ov002_020ddd6c(CFieldToCaptureState *a0, s32 a1, s32 a2);
-void func_ov002_020ddf20(CFieldToCaptureState *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_ov002_020ddf20(CFieldToCaptureState *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov002_020ddf3c(struct Unkov002_020ddf3c *a0, s32 a1);
 s32 func_ov002_020ddfac(struct Unkov002_020ddf3c_m *a0);
 void func_ov002_020de2b0(struct Unkov002_020de2b0 *a0, s32 a1, s32 a2);

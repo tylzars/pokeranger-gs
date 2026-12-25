@@ -34,6 +34,7 @@ s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
 }
 
 s32 func_02024bb0(void *a0, s32 a1, s32 a2) {
+    UnkStruct_020287f4 *t = (UnkStruct_020287f4 *) a0;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -44,25 +45,24 @@ s32 func_02024bb0(void *a0, s32 a1, s32 a2) {
     v1 = -1;
     v2 = 0;
     do {
-        if (*(s32 *) ((u8 *) a0 + (v2 << 2)) == 0) {
-            v3 = (s32) ((UnkStruct_020287f4 *) a0)->func_02024ca4(a1, a2);
-            *(s32 *) ((u8 *) a0 + (v2 << 2)) = v3;
+        if (t->mUnk_00[v2] == 0) {
+            v3 = (s32) t->func_02024ca4(a1, a2);
+            t->mUnk_00[v2] = (CEnvEffectBase *) v3;
             if (v3 != 0) {
-                v4 = (s32) a0 + (v2 << 2);
                 v5 = -1;
-                *(s32 *) ((u8 *) v4 + 0x80) = a1;
-                if (a2 != v5) {
-                    v5 = *(s32 *) ((u8 *) a0 + (v2 << 2));
-                    *(s32 *) ((u8 *) v5 + 0x78) = a2;
+                t->mUnk_80[v2] = a1;
+                if (a2 != -1) {
+                    v5 = (s32) t->mUnk_00[v2];
+                    ((CEnvEffectBase *) v5)->mUnk_78 = a2;
                 }
                 if (a1 != 0xe9 && a1 != 0x104 && a1 != (v4 = 0x105) && a1 != (v5 = v4 + 1) && a1 != (v5 = v4 + 2) &&
                     a1 != 0xf0) {
-                    v6 = *(s32 *) ((u8 *) a0 + (v2 << 2));
-                    v5 = (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v6) + 0x48))(v6, 0, -1);
+                    v6 = (s32) t->mUnk_00[v2];
+                    ((CEnvEffectBase *) v6)->func_v18(0, -1);
                 }
                 v1 = v2;
-                v5 = a1 == 0xf1 ? *(s32 *) ((u8 *) a0 + (v2 << 2)) : 0;
-                *(s32 *) ((u8 *) a0 + 0x7e8) = v5;
+                v5 = a1 == 0xf1 ? (s32) t->mUnk_00[v2] : 0;
+                t->mUnk_7e8 = v5;
             }
             break;
         }

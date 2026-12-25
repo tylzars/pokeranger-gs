@@ -12,6 +12,7 @@
 #include "main/code_0201ab68.h"
 #include "main/code_02006cf8.h"
 #include "unk_virtuals.h"
+#include "registers.h"
 
 UnkStruct_02016094::UnkStruct_02016094() {
     s32 v1;
@@ -68,25 +69,25 @@ void func_0201620c(struct Unk020161dc_5 *a0, u32 a1, s32 a2) {
     a0->mUnk_236c = func_02016040;
     a0->mUnk_2370 = func_0201605c;
     a0->mUnk_2374 = func_02016078;
-    *(vu16 *) 0x4001040 = 0;
-    *(vu16 *) 0x4001044 = 0xc0;
-    *(vu16 *) 0x4001042 = 0;
-    *(vu16 *) 0x4001046 = 0xc0;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
-    *(vu16 *) 0x4000040 = 0;
-    *(vu16 *) 0x4000044 = 0xc0;
-    *(vu16 *) 0x4000042 = 0;
-    *(vu16 *) 0x4000046 = 0xc0;
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
+    reg_G2S_DB_WIN0H = 0;
+    reg_G2S_DB_WIN0V = 0xc0;
+    reg_G2S_DB_WIN1H = 0;
+    reg_G2S_DB_WIN1V = 0xc0;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+    reg_G2_WIN0H = 0;
+    reg_G2_WIN0V = 0xc0;
+    reg_G2_WIN1H = 0;
+    reg_G2_WIN1V = 0xc0;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     if (a0->mUnk_278 == 0) {
-        *(volatile s32 *) 0x4000010 = 0;
-        *(volatile s32 *) 0x4000014 = 0;
-        *(volatile s32 *) 0x4000018 = 0;
-        *(volatile s32 *) 0x400001c = 0;
-        *(volatile s32 *) 0x4001010 = 0;
-        *(volatile s32 *) 0x4001014 = 0;
-        *(volatile s32 *) 0x4001018 = 0;
-        *(volatile s32 *) 0x400101c = 0;
+        reg_G2_BG0OFS = 0;
+        reg_G2_BG1OFS = 0;
+        reg_G2_BG2OFS = 0;
+        reg_G2_BG3OFS = 0;
+        reg_G2S_DB_BG0OFS = 0;
+        reg_G2S_DB_BG1OFS = 0;
+        reg_G2S_DB_BG2OFS = 0;
+        reg_G2S_DB_BG3OFS = 0;
     }
     v1 = 0;
     v2 = &a0->mUnk_27c;
@@ -238,7 +239,7 @@ struct Unk02016808 {
 };
 
 s8 *func_02016808(struct Unk02016808 *a0, s32 a1, s32 a2, void *a3, s32 a4) {
-    return ((s8 * (*) (...)) func_0201acf4)(
+    return func_0201acf4(
         (struct Unk0201ad20 *) func_0201a694((struct Unk0201a694_2 *) (*a0->mUnk_1258[a1].mUnk_00), a2), a3, a4);
 }
 

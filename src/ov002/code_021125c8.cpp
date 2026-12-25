@@ -31,6 +31,7 @@
 #include "main/code_0200e724.h"
 #include "ov002/code_021131dc.h"
 #include "ov002/code_020dcee0.h"
+#include "registers.h"
 
 struct Unkov002_021125c8Y {
     /* 00 */ s32 pad_00[11];
@@ -64,7 +65,7 @@ void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     mUnk_48 = 1;
     a1->mUnk_1f64 = 0xcb2cf;
     func_02065940((struct Unk02065940 *) mUnk_58, (u8 *) mUnk_7c, 0x80);
-    func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 1, 0);
+    func_02010a04((CSkyCapturePokemon *) ((CFieldContext *) a1)->func_v11(-1), 1, 0);
     mUnk_54 = 0;
     v1 = (*(struct Unkov002_021125c8W ***) &data_020b99f8);
     v2 = (((UnkVirtuals *) v1)->func_v29() & 0xff) * 0x224;
@@ -250,7 +251,7 @@ void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     struct Unkov002_02112b80 *a1 = (struct Unkov002_02112b80 *) param_1;
     func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
     func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
-    func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
+    func_02010a04((CSkyCapturePokemon *) ((CFieldContext *) a1)->func_v11(-1), 0, 0);
 }
 
 CCommuFieldAuthoringEventState::~CCommuFieldAuthoringEventState() {}
@@ -342,7 +343,7 @@ CCommuTextPrimitive::CCommuTextPrimitive() {
 }
 
 CCommuTextPrimitive::~CCommuTextPrimitive() {
-    ((UnkVirtuals *) this)->func_v6();
+    this->func_v6();
 }
 
 struct Unk02009064_5 {
@@ -452,8 +453,7 @@ void CCommuTextPrimitive::func_v4() {
     a0->mUnk_30 = 0x1000;
     func_0208cf44((void *) a0->mUnk_78,
                   (const void *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000112, v1));
-    a0->mUnk_d0 = (int) ((struct Unk02008fb8B_2 *) func_02008fb8((s32) ((struct Unk020aa750_2 *) &data_020aa750),
-                                                                 (s32) 0x1000115));
+    a0->mUnk_d0 = (int) ((struct Unk02008fb8B_2 *) func_02008fb8(&data_020aa750, (s32) 0x1000115));
     func_ov002_02113408((struct Unkov002_02112ca0_2 *) a0);
     func_ov002_02113460((struct Unkov002_02113460W *) a0);
     ::func_ov002_02113628((s32) a0, (s32) 0);
@@ -618,11 +618,11 @@ void CCommuTextPrimitive::func_v5() {
 s32 CCommuTextPrimitive::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_MTX_RESTORE = 0;
     v1 = mUnk_20;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = (s32) a1 + v1;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = (s32) a1 + v1;
     return mUnk_20;
 }
 
@@ -651,14 +651,14 @@ static inline s32 mul3038(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 static inline void func_ov002_02113038_inline1(s32 x, s32 y, s32 z) {
-    *(volatile s32 *) 0x4000470 = x;
-    *(volatile s32 *) 0x4000470 = y;
-    *(volatile s32 *) 0x4000470 = z;
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
 }
 static inline void func_ov002_02113038_inline2(s32 x, s32 y, s32 z) {
-    *(volatile s32 *) 0x400046c = x;
-    *(volatile s32 *) 0x400046c = y;
-    *(volatile s32 *) 0x400046c = z;
+    reg_G3_MTX_SCALE = x;
+    reg_G3_MTX_SCALE = y;
+    reg_G3_MTX_SCALE = z;
 }
 void CCommuTextPrimitive::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unkov002_02113038 *a0 = (struct Unkov002_02113038 *) this;
@@ -676,9 +676,9 @@ void CCommuTextPrimitive::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
             MI_SendGXCommand(3, (const void *) v1, a0->mUnk_14);
         }
         if (a0->mUnk_1c != 0) {
-            *(volatile s32 *) 0x4000440 = 3;
-            *(volatile s32 *) 0x4000454 = 0;
-            *(volatile s32 *) 0x4000440 = 1;
+            reg_G3_MTX_MODE = 3;
+            reg_G3_MTX_IDENTITY = 0;
+            reg_G3_MTX_MODE = 1;
             v2 = mul3038(a0->mUnk_2c << 0xc, a0->mUnk_30) >> 0xc;
             v6 = mul3038(a0->mUnk_2e << 0xc, a0->mUnk_34) >> 0xc;
             func_ov002_02113038_inline1(a0->mUnk_24, a0->mUnk_28 - 0x26, 0);

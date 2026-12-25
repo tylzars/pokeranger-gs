@@ -19,6 +19,7 @@
 #include "ov026/code_020d00c0_ov026.h"
 #include "unk_virtuals.h"
 #include "code_02079d64.h"
+#include "registers.h"
 
 struct Unkov026_020d3e60Z {
     /* 00 */ s32 pad_00[3];
@@ -133,7 +134,7 @@ struct Unk02009064_29 {
 };
 
 void CMultiPlayPartnerSelectScene::func_v21() {
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1700;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1700;
 }
 
 struct Unkov026_020d4214Z {
@@ -162,7 +163,7 @@ void CMultiPlayPartnerSelectScene::func_v22() {
     a0->mUnk_23e4 = v1;
     v2 = v1 * 0x4;
     a0->mUnk_23e0 = (s32) func_020010ec(v2, 4);
-    ((s32(*)(...)) MIi_CpuClearFast)(0, a0->mUnk_23e0, v2);
+    MIi_CpuClearFast(0, (void *) a0->mUnk_23e0, v2);
     func_0200910c((void *) a0->mUnk_2398, 0x10000fe);
     func_0200910c((void *) a0->mUnk_2398, 0x100010c);
     func_0200910c((void *) a0->mUnk_2398, 0x1000106);
@@ -285,7 +286,7 @@ s32 func_ov026_020d453c(struct Unkov026_020d453cY *a0) {
         case 4:
             break;
     }
-    v4 = (struct Unkov026_020d453cX *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+    v4 = (struct Unkov026_020d453cX *) data_020aa19c.func_02001d9c();
     if (v4->mUnk_0c != 0) {
         v5 = v4->mUnk_04;
         v6 = v4->mUnk_06;
@@ -426,9 +427,9 @@ void CMultiPlayPartnerSelectScene::func_v24() {
             ((CMultiPlayPartnerSelectScene *) a0)->func_ov026_020d63c0();
             func_ov026_020d62d8((CMultiPlayPartnerSelectScene *) a0);
             func_02016878((struct Unk02016750 *) a0->mUnk_10, 0, 0x13, 0);
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1700;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1700;
         } else {
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1a00;
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1a00;
         }
         a0->mUnk_262c = 0;
     }
@@ -439,5 +440,5 @@ void CMultiPlayPartnerSelectScene::func_v24() {
         return;
     }
     func_ov026_020d4f2c((struct Unkov026_020d4f2cY *) a0, func_0201692c((struct Unk020169a8Z *) a0->mUnk_10, 1));
-    func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, ((s32(*)(...)) func_ov026_020d453c)(a0));
+    func_ov026_020d50d8((struct Unkov026_020d50d8Y *) a0, func_ov026_020d453c((struct Unkov026_020d453cY *) a0));
 }

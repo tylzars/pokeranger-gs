@@ -16,7 +16,7 @@ void func_ov004_022884a0(void) {}
 
 void func_ov004_022884a4(void) {
     StartBlendBrightnessFadeWait(8);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_022884c0));
+    func_ov004_02281b5c(func_ov004_022884c0);
 }
 
 void func_ov004_022884c0(void) {
@@ -25,7 +25,7 @@ void func_ov004_022884c0(void) {
     }
     StartEditAddrKeyboardSlideOut();
     StartSoundSeq(0x15);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_022884f0));
+    func_ov004_02281b5c(func_ov004_022884f0);
 }
 
 void func_ov004_022884f0(void) {
@@ -38,14 +38,14 @@ void func_ov004_022884f0(void) {
     }
     v2 = gEditAddr->mResult;
     if (v2 == 0) {
-        func_ov004_02281b5c((void (*)(void))((s32(*)(...)) ReleaseEditAddr));
+        func_ov004_02281b5c(ReleaseEditAddr);
         return;
     }
     if (v2 == 2) {
         func_ov004_022921c8(6, 3, 1, -1, 0);
-        func_ov004_02281b5c((void (*)(void))((s32(*)(...)) func_ov004_02288a14));
+        func_ov004_02281b5c(func_ov004_02288a14);
         return;
     }
     func_ov004_022921c8(0x47, 2, 1, -1, 0);
-    func_ov004_02281b5c((void (*)(void))((s32(*)(...)) UpdateEditAddrMessageResult));
+    func_ov004_02281b5c(UpdateEditAddrMessageResult);
 }

@@ -200,7 +200,7 @@ _ZN16CDemoLargeBmpMap19func_ov028_020d6930EiiP18Unkov028_020d6becCi kind:functio
 _ZN16CDemoLargeBmpMap19func_ov028_020d6becEiii kind:function(arm,size=0xb0) addr:0x020d6bec
 _Z19func_ov028_020d6c9cP16CDemoLargeBmpMapiiiii kind:function(arm,size=0x14) addr:0x020d6c9c
 _ZN16CDemoLargeBmpMap19func_ov028_020d6cb0EP17Unkov028_020d6cb0 kind:function(arm,size=0x34) addr:0x020d6cb0
-_Z19func_ov028_020d6ce4P16CDemoLargeBmpMapiiiii kind:function(arm,size=0xc8) addr:0x020d6ce4
+_Z19func_ov028_020d6ce4P16CDemoLargeBmpMapiii kind:function(arm,size=0xc8) addr:0x020d6ce4
 _ZN26CDemoLargeBmpMapLayerPlaneC1Ev kind:function(arm,size=0x24) addr:0x020d6dac
 _ZN26CDemoLargeBmpMapLayerPlaneD1Ev kind:function(arm,size=0x4) addr:0x020d6dd0
 _ZN26CDemoLargeBmpMapLayerPlaneD0Ev kind:function(arm,size=0x14) addr:0x020d6dd4

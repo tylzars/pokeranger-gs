@@ -195,10 +195,10 @@ void CDownloadMissionStartScene::func_v9() {
     func_02073708(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1200;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
+    reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_02009db0((s32 *) (&data_020aa7a0));
     func_020094f8(1, 1);
@@ -248,10 +248,10 @@ void CDownloadMissionRestartScene::func_v10() {
     func_0205f364(((u8 *) &data_020bd3f4), mUnk_14 + 0x2d);
     mUnk_10 = 0;
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
-    func_0200910c(&data_020aa770, 0x100010e);
-    func_0200910c(&data_020aa770, 0x10000eb);
-    func_0200910c(&data_020aa770, 0x10000e8);
-    func_0200910c(&data_020aa770, 0x10000f9);
+    data_020aa770.func_0200910c(0x100010e);
+    data_020aa770.func_0200910c(0x10000eb);
+    data_020aa770.func_0200910c(0x10000e8);
+    data_020aa770.func_0200910c(0x10000f9);
     data_020b617c.func_02021c8c();
     func_02009db0((s32 *) ((u8 *) &data_020aa7a0));
     func_0200a894((struct Unk0200a910 *) &mUnk_18);
@@ -315,7 +315,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
     v2 = mUnk_10;
     switch (v2) {
         case 0:
-            ((s32(*)(...)) func_02022a04)(func_020227d8(), mUnk_14 + 2);
+            func_02022a04((struct Unk020228b8 *) (func_020227d8()), mUnk_14 + 2);
             mUnk_10 = 1;
             break;
         case 1:
@@ -349,10 +349,10 @@ s32 CDownloadMissionRestartScene::func_v2() {
             data_020bd32c.func_0205e8b0();
             return 1;
         case 3:
-            ((s32(*)(...)) func_02022a6c)(func_020227d8(), mUnk_14 + 2);
+            func_02022a6c((struct Unk020228b8 *) (func_020227d8()), mUnk_14 + 2);
             func_0201cccc((void *) v1, (struct Unk02026704Y *) 0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
-            func_020224f0(((struct Unk020b61b0_21 *) &data_020b61b0), 0, 5, 0);
-            func_020224f0(((struct Unk020b61b0_21 *) &data_020b61b0), 1, 5, 0);
+            data_020b61b0.func_020224f0(0, 5, 0);
+            data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 4;
             break;
         case 4:
@@ -371,19 +371,18 @@ s32 CDownloadMissionRestartScene::func_v2() {
             mUnk_10 = 9;
             break;
         case 7:
-            ((s32(*)(...)) func_0201cccc)(v1, 0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
-            func_020224f0(((struct Unk020b61b0_21 *) &data_020b61b0), 0, 5, 0);
-            func_020224f0(((struct Unk020b61b0_21 *) &data_020b61b0), 1, 5, 0);
+            func_0201cccc(v1, (struct Unk02026704Y *) 0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            data_020b61b0.func_020224f0(0, 5, 0);
+            data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 8;
             break;
         case 9:
-            ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_21 *) &data_020b61b0), 0, 0x1e, 1);
-            func_02022538((s32) ((struct Unk020b61b0_21 *) &data_020b61b0), (s32) 1, (s32) 0x1e, (s32) 1);
+            data_020b61b0.func_02022538(0, 0x1e, 1);
+            data_020b61b0.func_02022538((s32) 1, (s32) 0x1e, (s32) 1);
             mUnk_10 = 0xa;
             break;
         case 0xa:
-            if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_21 *) &data_020b61b0), 0) == 0 &&
-                func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_21 *) &data_020b61b0), 1) == 0) {
+            if (data_020b61b0.func_02022664(0) == 0 && data_020b61b0.func_02022664(1) == 0) {
                 return 0x25;
             }
             break;
@@ -431,12 +430,12 @@ void CDownloadMissionRestartScene::func_v9() {
     func_02073708(0x10);
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x400;
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1200;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1200;
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
-    *(volatile s32 *) 0x4000580 = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_G3_VIEWPORT = 0xbfff0000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_02009db0(((s32 *) &data_020aa7a0));
     func_020094f8(1, 1);
     func_020094f8(1, 1);
@@ -453,7 +452,7 @@ void CDownloadMissionRestartScene::func_v9() {
     sp4.mUnk_0c = 0;
     sp4.mUnk_10 = 0;
     func_02009e6c((struct Unk02009e34 *) sp20, (struct Unk02009e6c *) &sp4);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
     func_02009e60(sp20);
 }
 
@@ -491,8 +490,8 @@ void CDownloadMissionEndScene::func_v10() {
     a0->mUnk_4230[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[2];
     a0->mUnk_4234 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
     func_0201c65c(&data_020b4da4, 1, 0, 1);
-    func_0200910c(&data_020aa770, 0x100010e);
-    func_0200910c(&data_020aa770, 0x10000eb);
+    data_020aa770.func_0200910c(0x100010e);
+    data_020aa770.func_0200910c(0x10000eb);
     data_020b617c.func_02021c8c();
     func_02009db0((s32 *) &data_020aa7a0);
     a0->mUnk_10 = 0;
@@ -515,6 +514,6 @@ void CDownloadMissionEndScene::func_v10() {
 void CDownloadMissionEndScene::func_v12() {
     func_0201da34((s32) ((u8 *) &data_020b4da4));
     func_02009094(&data_020aa770);
-    func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_21 *) &data_020b61b0), 0);
-    func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_21 *) &data_020b61b0), 1);
+    data_020b61b0.func_020225a0(0);
+    data_020b61b0.func_020225a0(1);
 }
