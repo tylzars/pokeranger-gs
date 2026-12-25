@@ -8,6 +8,7 @@
 #include "main/code_02013b3c.h"
 #include "unk_virtuals.h"
 #include "main/code_02051c24.h"
+#include "main/code_02010000.h"
 
 struct Unk02056d9c_4 {
     /* 00 */ u8 pad_00[0x1c];
@@ -153,7 +154,7 @@ void CActorEffect::func_v3() {
     if ((u32) ((*(u8 *) ((u8 *) this + 0x1e6) + 0xff) & 0xff) > 2) {
         return;
     }
-    func_0201071c((struct Unk0201071c_4 *) this);
+    CActor::func_v3();
 }
 
 s32 func_02051784(struct Unk02051784Z *a0, s32 a1, void *a2) {
@@ -231,7 +232,8 @@ struct Unk020519a0B {
     /* 68 */ s32 (*mUnk_68)(...);
 };
 
-s32 func_020519a0(struct Unk020519a0 *a0, s32 a1) {
+s32 CActorEffect::func_v23(s32 a1) {
+    struct Unk020519a0 *a0 = (struct Unk020519a0 *) this;
     s32 v1;
 
     v1 = a1 != 0 ? 3 : 4;

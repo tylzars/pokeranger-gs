@@ -167,5 +167,3 @@ extern u8 data_020a92f0[];
 extern struct Unk020b797c data_020b797c;
 extern struct Unkov003_020d1d38T data_020b7ad8;
 extern s32 data_020bd518;
-
-void func_02061ef8(struct Unk02061ef8_2 *a0);

@@ -1119,13 +1119,15 @@ void CCommuPokemon::func_v12(struct Unk020031ac *a1, s32 a2) {
     func_02010a04(1, 0);
 }
 
-void func_ov002_0210c080(struct Unkov002_0210c080Z *a0, s32 a1) {
-    func_ov002_020ff558((struct Unkov002_020ff558 *) a0, a1);
+void CFieldWildPokemon::func_v50(s32 a1) {
+    struct Unkov002_0210c080Z *a0 = (struct Unkov002_0210c080Z *) this;
+    ((CFieldWildPokemon *) a0)->CFieldWildPokemon::func_v50(a1);
     a0->mUnk_1024 = 0x81;
     a0->mUnk_1026 = a1;
 }
 
-void func_ov002_0210c0a4(struct Unkov002_0210c0a4Z *a0, s32 a1) {
+void CFieldWildPokemon::func_v51(s32 a1) {
+    struct Unkov002_0210c0a4Z *a0 = (struct Unkov002_0210c0a4Z *) this;
     func_ov002_020ff5c4((struct Unkov002_020ff5c4 *) a0, a1);
     a0->mUnk_1024 = 0x93;
 }

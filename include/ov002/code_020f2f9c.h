@@ -118,18 +118,12 @@ struct Unkov002_020f3dc4X {
 
 s32 func_ov002_020f2fc4(void);
 void func_ov002_020f2fcc(void);
-void func_ov002_020f2fd0(void *a0, struct Unkov002_020f3188X *a1);
 void func_ov002_020f2fdc(struct Unkov002_020f2fdcY *a0, struct Unkov002_020f3188X *a1);
 s32 func_ov002_020f3160(void *a0);
 s32 func_ov002_020f3188(struct Unkov002_020f2fdc *a0, struct Unkov002_020f3188 *a1, s32 a2);
 void func_ov002_020f32bc(struct Unkov002_020f32bcZ *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-s32 func_ov002_020f3308(struct Unkov002_020ee09c *a0, s32 a1);
 void func_ov002_020f331c(struct Unkov002_020f2fdc *a0, s32 a1, s32 a2);
-void func_ov002_020f3380(struct Unkov002_020ee09c *a0);
-void func_ov002_020f338c(struct Unkov002_020ee09c *a0);
-void func_ov002_020f3398(struct Unkov002_020ee09c *a0);
 void func_ov002_020f33a4(struct Unkov002_020ee09c *a0);
-s32 func_ov002_020f3534(void);
 void func_ov002_020f353c(void);
 s32 func_ov002_020f3690(struct Unkov002_020f3540 *a0, struct Unkov002_020f3540B *a1);
 s32 func_ov002_020f3980(void);

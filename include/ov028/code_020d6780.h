@@ -87,7 +87,6 @@ struct Unkov028_020d6780 {
     /* e1f4 */ s32 mUnk_e1f4;
 };
 
-s32 func_ov028_020d6780(struct Unkov028_020d6780 *a0, s32 a1, struct Unk020291bcB *a2);
 void func_ov028_020d692c(CDemoLargeBmpMap *a0);
 void func_ov028_020d6bec(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3);
 void func_ov028_020d6c9c(struct Unkov028_020d65e0Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);

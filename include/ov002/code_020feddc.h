@@ -48,12 +48,10 @@ void func_ov002_020ff078(struct Unkov002_020ff078 *a0, s32 a1, s32 a2, s32 a3, s
 s32 func_ov002_020ff110(struct Unkov002_020ff110X *a0, s32 a1, s32 a2);
 void func_ov002_020ff234(struct Unkov002_020e914c *a0, s32 a1);
 void func_ov002_020ff26c(struct Unkov002_020ff26c *a0, s32 a1, s32 a2);
-void func_ov002_020ff298(struct Unkov002_020e914c *a0, s32 a1);
 s32 func_ov002_020ff2dc(struct Unkov002_020f7d84_4 *a0);
 void func_ov002_020ff388(struct Unkov002_020f7d84 *a0);
 void func_ov002_020ff3d0(struct Unkov002_020f7d84 *a0);
 void func_ov002_020ff504(struct Unkov002_020ff504Z **a0, s32 a1, s32 a2);
-void func_ov002_020ff558(struct Unkov002_020ff558 *a0, s32 a1);
 void func_ov002_020ff5c4(struct Unkov002_020ff5c4 *a0, s32 a1);
 void func_ov002_020ff63c(struct Unkov002_020ff63cZ **a0);
 void func_ov002_020ff804(struct Unkov002_020ff804 *a0, struct Unkov002_020ff804B *a1);

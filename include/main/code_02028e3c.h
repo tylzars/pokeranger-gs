@@ -398,16 +398,13 @@ extern struct Unk020a1e78 data_020a29bc;
 
 s32 func_02028e3c(UnkStruct_020287f4 *a0, s32 a1);
 s32 func_02028f20(struct Unk02028f20Z *a0, s32 a1);
-s32 func_020291bc(CEnvEffectBase *a0, s32 a1, struct Unk02023f64 *a2);
 void func_02028fb4(struct Unk02028fb4_2 *a0, s32 a1);
-void func_02029150(struct Unk02029150Y *a0);
 void func_02029238(struct Unk02029238 *a0, FN **a1);
 void func_020292c4(struct Unk020292c4 *a0, struct Unk02029298B_15 *a1);
 struct Unk020296f4 {
     /* 00 */ u8 pad_00[0xa8];
     /* a8 */ struct Unk02029298B mUnk_a8;
 };
-void func_020296f4(struct Unk020296f4 *a0, s32 a1, s32 a2, s32 a3);
 void func_020293ec(struct Unk02029290 *a0, struct Unk020293ecB *a1, s32 a2);
 void func_02029424(struct Unk02029424 *a0, struct Unk020293ecB_11 *a1, s32 a2);
 void func_02029624(struct Unk02029624 *a0, struct Unk02029624B *a1, s32 a2);

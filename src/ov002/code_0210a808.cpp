@@ -113,7 +113,7 @@ CCommuField::CCommuField() : mUnk_1c(0) {}
 
 CCommuField::~CCommuField() {}
 
-void func_ov002_0210ab5c(void) {
+void CCommuField::func_v9() {
     struct Unk02009e34 v0;
     struct Unk02009e6c v1;
     u32 v2;

@@ -196,7 +196,7 @@ void CFieldActor::func_v4() {
     s32 v4;
     s32 v5;
 
-    func_02011668((struct Unk02011668 *) a0);
+    ((CActor *) a0)->CActor::func_v4();
     a0->mUnk_04 = a0->mUnk_04 | 2;
     a0->mUnk_7dc = 0;
     a0->mUnk_7da = 0x7fff;

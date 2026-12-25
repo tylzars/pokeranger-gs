@@ -122,9 +122,9 @@ struct Unkov002_0210b4d4B {
     /* 28 */ s32 (*mUnk_28)(...);
 };
 
-void func_ov002_0210b4d4(struct Unkov002_0210b4d4 *a0) {
-    ((UnkVirtuals *) a0)->func_v10();
-    a0->mUnk_08 = 1;
+void CCommuField::func_v11() {
+    func_v10();
+    mUnk_08 = 1;
 }
 
 s32 CCommuField::func_v2() {
@@ -170,7 +170,8 @@ struct Unkov002_0210b588B {
     /* 20 */ s32 mUnk_20;
 };
 
-void func_ov002_0210b588(struct Unkov002_020d36ec *a0, s32 a1) {
+void CCommuField::func_v7(s32 a1) {
+    struct Unkov002_020d36ec *a0 = (struct Unkov002_020d36ec *) this;
     ((CFieldScene *) a0)->CFieldScene::func_v7(a1);
     a0->mUnk_14->mUnk_21bc = a0->mUnk_20->mUnk_20;
     a0->mUnk_20->mUnk_20 = 0;

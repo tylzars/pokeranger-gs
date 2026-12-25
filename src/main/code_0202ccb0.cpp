@@ -99,7 +99,8 @@ struct Unk0202cd0cY {
     /* 3e4 */ s32 mUnk_3e4;
 };
 
-void func_0202cd0c(struct Unk0202cd0cY *a0) {
+void CEnvEffectRain::func_v6() {
+    struct Unk0202cd0cY *a0 = (struct Unk0202cd0cY *) this;
     s32 v1 __attribute__((aligned(4)));
     struct Unk0202cd0cZ *v2;
 
@@ -269,13 +270,14 @@ struct Unk02029150_5 {
     /* 4c8 */ s32 mUnk_4c8;
 };
 
-void func_0202cec0(struct Unk02029150_5 *a0) {
+void CEnvEffectRain::func_v9() {
+    struct Unk02029150_5 *a0 = (struct Unk02029150_5 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    func_02029150((struct Unk02029150Y *) a0);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v9();
     v1 = a0->mUnk_198;
     if (v1 != 0) {
         func_0200119c((void *) v1);
@@ -304,7 +306,7 @@ struct Unk0202cf38B {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-void func_0202cf38(struct Unk0202cf38B **a0, s32 a1) {
+void CEnvEffectRain::func_v8(u32 a1) {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = 0;
@@ -312,7 +314,7 @@ void func_0202cf38(struct Unk0202cf38B **a0, s32 a1) {
         if (v1 == a1) {
             break;
         }
-        ((UnkVirtuals *) a0)->func_v29();
+        func_v29();
         v1++;
     }
 }

@@ -155,7 +155,7 @@ struct Unkov026_020e394cZ {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_ov026_020e394c(void) {
+void CMultiPlayTradeScene::func_v17() {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
 
@@ -206,7 +206,7 @@ struct Unkov026_020e3a78Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_ov026_020e3a78(void) {
+void CMultiPlayTradeScene::func_v18() {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
 

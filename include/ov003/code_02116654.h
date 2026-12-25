@@ -100,8 +100,6 @@ void func_ov003_0211671c(struct Unkov003_02126550 *a0);
 void func_ov003_02116a60(s32 a0);
 void func_ov003_02117248(struct Unkov003_020d2284 *a0);
 void func_ov003_02116774(struct Unkov003_02126550 *a0, s32 a1, s32 a2, s32 a3, s32 a4, Unk020031ac a5);
-void func_ov003_02116e04(CSkyCaptureContext *a0, s32 a1);
-void func_ov003_021170d8(CSkyCaptureContext *a0);
 
 struct Unk0211da34E {
     /* 00 */ s32 mUnk_00;

@@ -128,7 +128,8 @@ struct Unk020329d8 {
     /* 4c */ s32 (*mUnk_4c)(...);
 };
 
-void func_020329d8(struct Unk0203271c *a0) {
+void CEnvEffectGimickStorm::func_v8(u32 a1) {
+    struct Unk0203271c *a0 = (struct Unk0203271c *) this;
     s32 v1;
 
     v1 = a0->mUnk_ec;
@@ -304,7 +305,8 @@ struct Unk02032d80 {
 
 extern const struct Unk0209bdb8 data_0209c0c8;
 
-void func_02032d80(struct Unk02032d80 *a0) {
+void CEnvEffectGimickStorm::func_v20() {
+    struct Unk02032d80 *a0 = (struct Unk02032d80 *) this;
     func_02030dc8((struct Unk0209bdb8 *) &data_0209c0c8, (struct Unk02030ad0B *) &a0->mUnk_16c);
     a0->mUnk_ec = 3;
     a0->mUnk_14 = 0;
@@ -580,7 +582,7 @@ void CEnvEffMassPrimBase::func_v9() {
     void *v1;
     void *v2;
 
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     v1 = mUnk_198;
     if (v1 != 0) {
         func_0200119c(v1);

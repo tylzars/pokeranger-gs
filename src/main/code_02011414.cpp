@@ -9,6 +9,7 @@
 #include "main/code_0200c14c.h"
 #include "code_02079d64.h"
 #include "main/code_02011948.h"
+#include "main/code_02010000.h"
 
 struct Unk0200bb78_5 {
     /* 00 */ struct Unk020a2310 *mUnk_00;
@@ -281,8 +282,8 @@ struct Unk02011668 {
     /* 7ee */ u16 mUnk_7ee;
 };
 
-void func_02011668(struct Unk02011668 *a0) {
-    CActor *p = (CActor *) a0;
+void CActor::func_v4() {
+    CActor *p = (CActor *) this;
 
     p->mUnk_04_0 = 0;
     p->mUnk_08 = -1;
@@ -395,12 +396,14 @@ struct Unk02011820B {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_02011820(struct Unk02011820 *a0, struct Unk02011820B *a1) {
+void CActor::func_v10(Unk020031ac *a1) {
+    struct Unk02011820 *a0 = (struct Unk02011820 *) this;
+    struct Unk02011820B *p1 = (struct Unk02011820B *) a1;
     s32 v1;
     s32 v2;
 
-    v2 = a1->mUnk_04;
-    v1 = a1->mUnk_00;
+    v2 = p1->mUnk_04;
+    v1 = p1->mUnk_00;
     a0->mUnk_b0 = 0;
     a0->mUnk_b4 = v1;
     a0->mUnk_b8 = v2;

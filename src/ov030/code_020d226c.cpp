@@ -518,12 +518,14 @@ struct Unkov002_0210d3ecD_7 {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void func_ov030_020d2e7c(struct Unkov030_020d2e7c_2 *a0, s32 a1, s32 a2) {
+void CSignMemoInputState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
+    struct Unkov030_020d2e7c_2 *a0 = (struct Unkov030_020d2e7c_2 *) this;
+    s32 p1 = (s32) a1;
     struct Unk020c15a8_15 *v1;
 
     func_0201d5b4((u8 *) &data_020b4da4);
     ((UnkVirtuals *) a0)->func_v12();
     v1 = &a0->mUnk_10;
     ((UnkVirtuals *) v1)->func_v6(a2);
-    ((UnkVirtuals *) a0)->func_v6(a1);
+    ((UnkVirtuals *) a0)->func_v6(p1);
 }

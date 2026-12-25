@@ -19,6 +19,7 @@
 #include "ov003/code_020ea688.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020fa5ac.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unkov003_020f8770_5 {
     /* 000 */ struct Unkov003_020f8770B *mUnk_00;
@@ -1448,7 +1449,8 @@ void func_ov002_020f9e9c(struct Unkov002_020e8f80 *a0, s32 a1, s32 a2, s32 a3, s
     func_ov002_020e8f80((struct Unkov002_020e8ef8 *) data_ov002_02129248, (struct Unk020bd31c *) a0);
 }
 
-void func_ov002_020f9f3c(struct Unkov002_020e914c *a0, struct Unkov002_020f9f3cB *a1, s32 a2) {
+void CFieldPokemon::func_v37(struct Unkov002_020f9f3cB *a1, s32 a2) {
+    struct Unkov002_020e914c *a0 = (struct Unkov002_020e914c *) this;
     s64 v1;
 
     v1 = ((s64) a2 * a2 + 0x800);
@@ -1458,8 +1460,8 @@ void func_ov002_020f9f3c(struct Unkov002_020e914c *a0, struct Unkov002_020f9f3cB
     a0->mUnk_800 = (s32) (v1 >> 12);
 }
 
-void func_ov002_020f9f70(struct Unk01ff8050B **a0) {
-    (*a0)->mUnk_18(a0);
+void CFieldPokemon::func_v35() {
+    func_v6();
 }
 
 struct Unkov002_020f9f84 {

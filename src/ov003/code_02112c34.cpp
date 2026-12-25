@@ -131,7 +131,8 @@ void CSkyUpperFreeFlight::func_v3() {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1300;
 }
 
-void func_ov003_021130dc(s32 a0) {
+void CSkyUpperFreeFlight::func_v4() {
+    s32 a0 = (s32) this;
     s32 v1;
 
     v1 = 0;
@@ -160,7 +161,8 @@ struct Unkov003_02113100D {
     u8 pad[0x2310];
     Unkov003_02113100P arr[4];
 };
-s32 func_ov003_02113100(s32 a0) {
+s32 CSkyUpperFreeFlight::func_v5() {
+    s32 a0 = (s32) this;
     switch (*(s32 *) ((u8 *) a0 + 0x630)) {
         case 0:
             ((s32(*)(...)) func_ov003_02113450)(a0, 0x251c);
@@ -267,7 +269,8 @@ struct Unkov003_02113290U {
     /* 04 */ s16 mUnk_04;
 };
 
-s32 func_ov003_02113290(struct Unkov003_02113290W *a0) {
+s32 CSkyUpperFreeFlight::func_v7() {
+    struct Unkov003_02113290W *a0 = (struct Unkov003_02113290W *) this;
     struct Unkov003_02113290V *v1;
     struct Unkov003_02113290U *v3;
     s32 v4;
@@ -319,8 +322,7 @@ void CSkyUpperFreeFlight::func_v8() {
     u8 *p = (u8 *) this + 0x200;
     for (s32 i = 0; i < 7; i++, p += 0x94) {
         if (mUnk_174[i].mUnk_00 == 1) {
-            func_0200b91c(&mUnk_174[i].mUnk_04, *(volatile u32 *) 0x4000000 & 0x300010,
-                          &data_020aa7d4[1], p);
+            func_0200b91c(&mUnk_174[i].mUnk_04, *(volatile u32 *) 0x4000000 & 0x300010, &data_020aa7d4[1], p);
         }
     }
 }

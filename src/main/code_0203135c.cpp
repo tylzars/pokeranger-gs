@@ -43,7 +43,8 @@ struct Unk02031390Y {
     /* 26c */ s32 mUnk_26c;
 };
 
-void func_02031390(struct Unk02031390Y *a0) {
+void CEnvEffectAvalanche::func_v6() {
+    struct Unk02031390Y *a0 = (struct Unk02031390Y *) this;
     s32 v1;
 
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
@@ -286,7 +287,7 @@ void CEnvEffectAvalanche::func_v9() {
     void *v3;
     void *v4;
 
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     v1 = mUnk_1e0;
     if (v1 != 0) {
         func_0200119c(v1);

@@ -13,6 +13,7 @@
 #include "main/code_0200910c.h"
 #include "array_delete.h"
 #include "code_0206bbd8.h"
+#include "main/code_02006cf8.h"
 
 struct Unk02006ae4Z {
     /* 00 */ s32 pad_00[2];
@@ -561,7 +562,8 @@ struct Unk0200705cW {
     /* 10 */ s32 mUnk_10;
 };
 
-void func_0200705c(struct Unk0200705cW *a0, s32 a1, s32 a2) {
+void COBJText::func_v7(s32 a1, s32 a2) {
+    struct Unk0200705cW *a0 = (struct Unk0200705cW *) this;
     struct Unk0200705cY *v1;
 
     if (a1 >= a0->mUnk_10) {
@@ -593,7 +595,8 @@ struct Unk0200708cW {
     /* 10 */ s32 mUnk_10;
 };
 
-void func_0200708c(struct Unk0200708cW *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void COBJText::func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    struct Unk0200708cW *a0 = (struct Unk0200708cW *) this;
     struct Unk0200708cY *v1;
 
     if (a1 >= a0->mUnk_10) {
@@ -668,7 +671,8 @@ struct Unk020071e0 {
     /* 14 */ u8 mUnk_14[0x4];
 };
 
-void func_020071e0(struct Unk020071e0 *a0, s32 a1, s32 a2, s32 a3) {
+void COBJText::func_v5(s32 a1, s32 a2, s32 a3) {
+    struct Unk020071e0 *a0 = (struct Unk020071e0 *) this;
     func_02007a30((s32) a0->mUnk_14, (struct Unk02007a30 *) (a1 * 0x3c + a0->mUnk_08 + 0x18), (const s8 *) a2,
                   (s32) a3);
 }

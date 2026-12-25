@@ -40,6 +40,7 @@
 #include "ov003/code_020d3254.h"
 #include "main/code_0205787c.h"
 #include "main/code_020596a0.h"
+#include "main/code_0203e6e4.h"
 
 void func_02057a94(s32 a0);
 void func_02057ad0(void);
@@ -324,7 +325,7 @@ struct Unk020ab4a0 {
 extern u8 data_ov002_021257d0[];
 extern u8 data_ov002_02125830[];
 
-void func_ov002_02116580(s32 a0) {
+void CReleaseScene::func_v9() {
     func_02002960((*(struct Unk020aa2d4_7 **) &data_020aa2d4), 0, data_ov002_02125830, 0x63, data_ov002_021257d0);
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 3, 1);
@@ -344,7 +345,7 @@ void func_ov002_02116580(s32 a0) {
     func_0200ce64((struct Unk0200ce64 *) ((struct Unk020ab4a0 *) &data_020ab4a0));
     func_0201c65c(((u8 *) &data_020b4da4), 1, 1, 1);
     func_02009db0(((s32 *) &data_020aa7a0));
-    func_0205f6dc(a0 + 0x23ec);
+    func_0205f6dc((s32) this + 0x23ec);
 }
 
 struct Unkov002_02116704Z {
@@ -379,7 +380,8 @@ struct Unkov002_02116704S {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov002_02116704(struct Unkov002_02116704Y *a0) {
+void CReleaseScene::func_v10() {
+    struct Unkov002_02116704Y *a0 = (struct Unkov002_02116704Y *) this;
     s32 v1 __attribute__((aligned(4)));
     struct Unkov002_02116704Z *v2;
     s32 v3;
@@ -1202,7 +1204,8 @@ struct Unkov002_021169c8C {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-void func_ov002_021169c8(struct Unkov002_021169c8 *a0) {
+void CReleaseScene::func_v12() {
+    struct Unkov002_021169c8 *a0 = (struct Unkov002_021169c8 *) this;
     struct Unkov002_021169c8C **v1;
 
     v1 = &a0->mUnk_25e8;

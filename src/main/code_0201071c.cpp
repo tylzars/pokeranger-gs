@@ -8,6 +8,7 @@
 #include "fixed_arctangent.h"
 #include "unk_virtuals.h"
 #include "main/code_02012214.h"
+#include "main/code_02010000.h"
 
 struct Unkov023_020d5ca0_4 {
     /* 000 */ u8 mUnk_00[0x10];
@@ -185,7 +186,8 @@ static inline s32 func_0201071c_inline(struct Unk0201071c_4 *a0) {
 }
 
 // non-matching: regs, order
-void func_0201071c(struct Unk0201071c_4 *a0) {
+void CActor::func_v3() {
+    struct Unk0201071c_4 *a0 = (struct Unk0201071c_4 *) this;
     struct Unk0200fe58C_2 *v3;
     struct Unk0201071cZ *v8;
     s32 v10;

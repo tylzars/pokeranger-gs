@@ -248,4 +248,3 @@ s32 func_0202e6f0(struct Unk020292c4 *a0, struct Unk0202ed8c *a1, s32 a2);
 void func_0202ea08(struct Unk0202e800 *a0);
 void func_0202ed8c(s32 a0, s32 a1, s32 a2);
 s32 func_0202ede0(CEnvEffectStormEdge *a0, struct Unk0202ed8c *a1, s32 a2);
-void func_0202ef24(struct Unk0202ef24X *a0, struct Unk0202ef24V_2 *a1);

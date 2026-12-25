@@ -44,7 +44,7 @@ struct Unk020db134 {
     /* 3d0 */ Unk020db134Item mUnk_3d0[4];
 };
 
-void func_ov003_020db134(s32 a0, s32 a1) {
+void CCapturePichuSupport::func_v2(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -65,7 +65,7 @@ void func_ov003_020db134(s32 a0, s32 a1) {
     s32 v18;
     u8 sp0[8];
 
-    v1 = a0;
+    v1 = (s32) this;
     func_0200eb58((struct Unk0200eb58X *) (s32) ((u8 *) &data_ov003_0211e4dc));
     ((CCaptureActor *) v1)->CCaptureActor::func_v2(a1);
     v2 = v1 + 0x1fc;
@@ -155,7 +155,8 @@ struct Unkov003_020db318G {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_ov003_020db318(struct Unkov003_020db318 *a0) {
+void CCapturePichuSupport::func_v3() {
+    struct Unkov003_020db318 *a0 = (struct Unkov003_020db318 *) this;
     s32 v1;
     struct Unkov003_020db318G **v2;
     struct Unkov003_020db318E **v3;

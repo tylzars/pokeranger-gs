@@ -7,6 +7,7 @@
 #include "ov002/code_0210f3c8.h"
 #include "main/code_0200191c.h"
 #include "ov002/code_020d4f3c.h"
+#include "ov002/code_0210bb3c_ov002.h"
 
 void func_ov002_0210dc4c(CFieldContext *a0, UnkStruct_020422a4 *a1) {
     func_ov002_020ed57c((struct Unkov002_020ed510_2 *) a0->mUnk_1f3c, (struct Unk01ff8050B **) a1);
@@ -280,7 +281,8 @@ struct Unkov002_0210dc74B_2 {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-void func_ov002_0210dc74(struct Unkov002_020d4140_8 *a0) {
+void CCommuContext::func_v3() {
+    struct Unkov002_020d4140_8 *a0 = (struct Unkov002_020d4140_8 *) this;
     struct Unkov002_0210dc74B_2 **v1;
 
     (*(struct Unk020c15a8_35 *) &data_ov002_0212c838)

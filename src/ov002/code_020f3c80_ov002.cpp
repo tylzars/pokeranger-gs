@@ -246,10 +246,10 @@ void func_ov002_020f3fb0(struct Unkov002_020f3fb0Z *a0, s32 a1, s32 a2, s32 a3, 
     a0->mUnk_94c = data_ov002_0211fae2[a0->mUnk_868];
 }
 
-s32 func_ov002_020f4098(struct Unkov002_020f4098Z *a0, s32 a1, s32 a2) {
-    if (a0->mUnk_858 != a1) {
-        a0->mUnk_858 = a1;
-        func_ov002_020ee218(a0, a2);
+s32 CFieldTargetObjectSpout::func_v53(s32 a1, s32 a2) {
+    if (mUnk_858 != a1) {
+        mUnk_858 = a1;
+        func_ov002_020ee218(((struct Unkov002_020f4098Z *) this), a2);
     }
     return 0;
 }
@@ -317,12 +317,12 @@ void func_ov002_020f40bc(struct Unkov002_020f3c80_2 *a0, s32 a1) {
     func_02023a98((struct Unk02023a98 *) &data_020b6468, (struct Unk02023088_7 *) &sp0);
 }
 
-void func_ov002_020f4178(struct Unkov002_020f3c80 *a0) {
-    func_ov002_020f4190(a0);
+s32 CFieldTargetObjectSpout::func_v35(s32 a1) {
+    func_ov002_020f4190(((struct Unkov002_020f3c80 *) this));
 }
 
-void func_ov002_020f4184(struct Unkov002_020f3c80 *a0) {
-    func_ov002_020f4190(a0);
+void CFieldTargetObjectSpout::func_v39() {
+    func_ov002_020f4190(((struct Unkov002_020f3c80 *) this));
 }
 
 struct Unkov002_020f4190X {
@@ -372,7 +372,7 @@ CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     mUnk_92c = 0;
 }
 
-void func_ov002_020f4308(struct Unk01ff8050B **a0, s32 a1) {
+void CFieldTargetObjectTreasureBox::func_v29(s32 a1) {
     s32 v1;
 
     switch (a1) {
@@ -390,7 +390,7 @@ void func_ov002_020f4308(struct Unk01ff8050B **a0, s32 a1) {
             v1 = 6;
             break;
     }
-    (*a0)->mUnk_d4(a0, v1, -1);
+    func_v53(v1, -1);
 }
 
 struct Unkov002_020f4358B {
@@ -646,7 +646,8 @@ static inline s32 height020f4380(struct Unkov002_020f4380C *c) {
     return c->mUnk_11 << 0xc;
 }
 // non-matching: size
-s32 func_ov002_020f4380(struct Unkov002_020f4380 *a0) {
+s32 CFieldTargetObjectTreasureBox::func_v30() {
+    struct Unkov002_020f4380 *a0 = (struct Unkov002_020f4380 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -719,11 +720,11 @@ s32 func_ov002_020f4380(struct Unkov002_020f4380 *a0) {
     return 0;
 }
 
-s32 func_ov002_020f45d8(struct Unkov002_020eddf0Z **a0, s32 a1) {
-    if (func_ov002_020eddf0(a0, -1) == 0) {
+s32 CFieldTargetObjectTreasureBox::func_v33(s32 a1) {
+    if (((CFieldTargetObject *) ((struct Unkov002_020eddf0Z **) this))->CFieldTargetObject::func_v33(-1) == 0) {
         return 0;
     }
-    func_ov002_020f4670((struct Unkov002_020eddf0 *) a0, a1);
+    func_ov002_020f4670((struct Unkov002_020eddf0 *) ((struct Unkov002_020eddf0Z **) this), a1);
     return 1;
 }
 
@@ -880,7 +881,7 @@ void func_ov002_020f4670(struct Unkov002_020eddf0 *a0, s32 a1) {
     a0->mUnk_874 = a0->mUnk_874 & ~2;
 }
 
-s32 func_ov002_020f4760(s32 a0, s32 a1) {
+s32 CFieldTargetObjectTreasureBox::func_v36(s32 a1) {
     switch (a1) {
         case 2:
         case 4:
@@ -890,10 +891,10 @@ s32 func_ov002_020f4760(s32 a0, s32 a1) {
     return 0;
 }
 
-s32 func_ov002_020f4780(struct Unkov002_020f4780Z *a0) {
+s32 CFieldTargetObjectTreasureBox::func_v38() {
     s32 v1;
 
-    v1 = a0->mUnk_858;
+    v1 = mUnk_858;
     switch (v1) {
         case 1:
         case 2:
@@ -906,8 +907,9 @@ s32 func_ov002_020f4780(struct Unkov002_020f4780Z *a0) {
     return 0;
 }
 
-s32 func_ov002_020f47bc(struct Unkov002_020f47bcZ *a0) {
-    if (func_ov002_020ede30((struct Unkov002_020ede30Z **) a0, -1) != 0) {
+s32 CFieldTargetObjectTreasureBox::func_v34(s32 a1) {
+    struct Unkov002_020f47bcZ *a0 = (struct Unkov002_020f47bcZ *) this;
+    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v34(-1) != 0) {
         if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
             a0->mUnk_830 = a0->mUnk_830 & ~2;
         }
@@ -922,7 +924,7 @@ s32 func_ov002_020f47bc(struct Unkov002_020f47bcZ *a0) {
 }
 
 s32 func_ov002_020f482c(struct Unkov002_020f482cZ *a0) {
-    if (func_ov002_020ede70((struct Unkov002_020ede70Z **) a0, -1) != 0) {
+    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v35(-1) != 0) {
         if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
             a0->mUnk_830 = a0->mUnk_830 & ~2;
         }

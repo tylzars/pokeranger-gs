@@ -202,14 +202,14 @@ struct Unkov026_020dcd8cB {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-void func_ov026_020dcd8c(struct Unkov026_020dcd8cB **a0) {
+void CMultiPlayQuestStartScene::func_v9() {
     func_02009bb0(((s32 *) &data_020aa7a0), 0);
-    ((UnkVirtuals *) a0)->func_v15();
-    ((UnkVirtuals *) a0)->func_v16();
-    ((UnkVirtuals *) a0)->func_v17();
-    ((UnkVirtuals *) a0)->func_v20();
-    ((UnkVirtuals *) a0)->func_v21();
-    ((UnkVirtuals *) a0)->func_v19();
+    func_v15();
+    func_v16();
+    func_v17();
+    func_v20();
+    func_v21();
+    func_v19();
     OS_WaitVBlankIntr();
     func_02009db0(((s32 *) &data_020aa7a0));
     func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_13 *) &data_020b61b0), 0);
@@ -267,10 +267,10 @@ struct Unkov026_020dce38B {
     /* 5c */ s32 (*mUnk_5c)(...);
 };
 
-void func_ov026_020dce38(struct Unkov026_020dce38 *a0) {
-    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_10);
-    func_020091b0(a0->mUnk_2398, 0x10000f4);
-    ((UnkVirtuals *) a0)->func_v23();
+void CMultiPlayQuestStartScene::func_v12() {
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_10);
+    func_020091b0(mUnk_2398, 0x10000f4);
+    func_v23();
 }
 
 void func_ov026_020dce70(struct Unkov026_020dce70 *a0, s32 a1) {
@@ -410,7 +410,8 @@ struct Unkov026_020dd6a4X {
     /* 2478 */ Unkov026_020dd6a4O *mUnk_2478[4];
 };
 
-void func_ov026_020dd6a4(struct Unkov026_020dd6a4X *a0) {
+void CMultiPlayQuestStartScene::func_v23() {
+    struct Unkov026_020dd6a4X *a0 = (struct Unkov026_020dd6a4X *) this;
     s32 i;
 
     if (a0->mUnk_2428) {
@@ -621,7 +622,8 @@ struct Unkov026_020ddbb4C {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_ov026_020ddbb4(struct Unkov026_020ddbb4 *a0) {
+void CMultiPlayQuestStartScene::func_v3() {
+    struct Unkov026_020ddbb4 *a0 = (struct Unkov026_020ddbb4 *) this;
     struct Unk020ab4a0_3 *v1;
     s32 v2;
     struct Unkov026_020ddbb4C **v3;

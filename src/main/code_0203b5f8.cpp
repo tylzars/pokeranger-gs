@@ -199,7 +199,7 @@ struct Unk02029150_3 {
 
 void CEnvEffectEmitPrim::func_v9() {
     struct Unk02029150_3 *a0 = (struct Unk02029150_3 *) this;
-    func_02029150((struct Unk02029150Y *) a0);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v9();
     a0->mUnk_70 = 0;
     a0->mUnk_80 = 0;
     a0->mUnk_84 = 0;
@@ -584,17 +584,19 @@ struct Unk020291bcB_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_0203be68(struct Unk020291bc *a0, s32 a1, struct Unk020291bcB_2 *a2) {
+s32 CEnvEffectEmitPrim::func_v2(s32 a1, struct Unk020291bcB *a2) {
+    struct Unk020291bc *a0 = (struct Unk020291bc *) this;
+    struct Unk020291bcB_2 *p2 = (struct Unk020291bcB_2 *) a2;
     struct R6Pair {
         s32 x;
         s32 y;
     };
-    R6Pair rp = *(R6Pair *) &a2->mUnk_00;
+    R6Pair rp = *(R6Pair *) &p2->mUnk_00;
     a0->mUnk_100.mUnk_78 = rp.x >> 0xc;
     a0->mUnk_100.mUnk_7a = rp.y >> 0xc;
     a0->mUnk_100.mUnk_78 = a0->mUnk_100.mUnk_78 - 0x80;
     a0->mUnk_100.mUnk_7a = a0->mUnk_100.mUnk_7a - 0x60;
-    ((s32(*)(...)) func_020291bc)(a0, a1, a2, &a0->mUnk_100);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v2(a1, (struct Unk020291bcB *) p2);
 }
 
 void CEnvEffectEmitPrim::func_v19() {
@@ -746,7 +748,7 @@ void func_0203c180(struct Unk02029150_3 *a0) {
     s32 v3;
     s32 v4;
 
-    func_02029150((struct Unk02029150Y *) a0);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v9();
     v1 = a0->mUnk_198;
     if (v1 != 0) {
         func_0200119c((void *) v1);

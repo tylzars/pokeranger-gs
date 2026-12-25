@@ -32,7 +32,8 @@ struct Unkov026_020e296cE {
 
 s32 _ZN19CMultiPlayMenuScene7func_v3Ev(...);
 
-void func_ov026_020e296c(struct Unkov026_020e296c *a0) {
+void CMultiPlayQuestResultScene::func_v3() {
+    struct Unkov026_020e296c *a0 = (struct Unkov026_020e296c *) this;
     struct Unk020ab4a0_21 *v1;
     struct Unkov026_020e296cD **v2;
     s32 v3;

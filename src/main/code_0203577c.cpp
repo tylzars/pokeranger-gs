@@ -26,7 +26,7 @@ const u8 data_0209c130[12] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0, 0, 0};
 const u8 data_0209c13c[10] = {3, 0, 0, 0, 0, 1, 0, 2, 0, 4};
 const u8 data_0209c146[10] = {3, 0, 0, 0, 0, 1, 0, 4, 0, 0xc};
 
-void func_0203577c(struct Unk0203577cB **a0, s32 a1) {
+void CEnvEffectVolcano::func_v8(u32 a1) {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = 0;
@@ -34,7 +34,7 @@ void func_0203577c(struct Unk0203577cB **a0, s32 a1) {
         if (v1 == a1) {
             break;
         }
-        ((UnkVirtuals *) a0)->func_v29();
+        func_v29();
         v1++;
     }
 }

@@ -16,10 +16,11 @@
 #include "ov002/code_0210bb3c_ov002.h"
 #include "ov002/code_020f489c.h"
 #include "main/code_020422a4.h"
+#include "ov002/code_020d6408_types.h"
 
 void CCommuContext::func_v10() {
     func_02012ae0((struct Unk02012ae0_8 *) mUnk_237c);
-    func_ov002_020d7d20((struct Unkov002_020d7d20_2 *) this);
+    CFieldContext::func_v10();
 }
 
 s32 CCommuContext::func_v18() {

@@ -335,7 +335,7 @@ CStaffrollScene::CStaffrollScene() {}
 
 CStaffrollScene::~CStaffrollScene() {}
 
-void func_ov003_021185e0(void) {
+void CStaffrollScene::func_v9() {
     func_0206512c();
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 1);
@@ -1204,7 +1204,8 @@ extern u8 data_ov003_0211dce4[];
 
 inline CSkyContext::~CSkyContext() {}
 
-void func_ov003_02118794(struct Unkov003_02118794 *a0) {
+void CStaffrollScene::func_v10() {
+    struct Unkov003_02118794 *a0 = (struct Unkov003_02118794 *) this;
     struct Unkov003_02118794B *v1;
 
     func_02002960((*(struct Unk020aa2d4_13 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211dd58), 0x94,

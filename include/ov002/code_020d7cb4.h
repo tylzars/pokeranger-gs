@@ -7,5 +7,4 @@
 struct Unkov002_020d4140_4;
 struct Unkov002_020d7d20_2;
 
-void func_ov002_020d7d20(struct Unkov002_020d7d20_2 *a0);
 void func_ov002_020d832c(struct Unkov002_020d4140_4 *a0, s32 a1);

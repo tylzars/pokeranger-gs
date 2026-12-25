@@ -14,7 +14,7 @@
 #include "ov027/code_020db13c.h"
 
 void CRangerNetScene::func_v12() {
-    func_02061ef8((struct Unk02061ef8_2 *) this);
+    CMultiPlayMenuScene::func_v12();
     func_02005f88(0);
 }
 

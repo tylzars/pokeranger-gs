@@ -41,6 +41,7 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_021018e4.h"
 #include "ov003/code_020ff7fc.h"
+#include "main/code_02010000.h"
 
 u8 data_ov003_0211dc28[16] = "LoadResource";
 u8 data_ov003_0211dc38[16] = "ReleaseResource";
@@ -315,7 +316,7 @@ void CSkyRatiButton::func_v3() {
     if ((*(s32 *) ((u8 *) this + 0x1d4) & 4) == 0) {
         return;
     }
-    func_0201071c((struct Unk0201071c_4 *) this);
+    CActor::func_v3();
 }
 
 struct Unkov003_0211784c {
@@ -452,7 +453,7 @@ CSkyGameScene::CSkyGameScene() {}
 
 CSkyGameScene::~CSkyGameScene() {}
 
-void func_ov003_02117a18(void) {
+void CSkyGameScene::func_v9() {
     func_0206512c();
     func_02009aa0((s32 *) (((s32 *) &data_020aa7a0)));
     GX_SetGraphicsMode(1, 0, 1);
@@ -1029,7 +1030,8 @@ struct Unkov003_020fff8cB {
 };
 
 extern u8 data_ov003_0211dc28[];
-void func_ov003_02117bc4(struct Unkov003_02117bc4 *a0) {
+void CSkyGameScene::func_v10() {
+    struct Unkov003_02117bc4 *a0 = (struct Unkov003_02117bc4 *) this;
     func_02002960((*(struct Unk020aa2d4_15 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211dc98), 0x8f,
                   data_ov003_0211dc28);
     a0->mUnk_14 = &data_ov003_02123158;

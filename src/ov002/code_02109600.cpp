@@ -66,7 +66,7 @@ CFieldUpperLobby::~CFieldUpperLobby() {}
 
 void CFieldUpperLobby::func_v2() {}
 
-void func_ov002_021097b8(void) {
+void CFieldUpperLobby::func_v3() {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
 

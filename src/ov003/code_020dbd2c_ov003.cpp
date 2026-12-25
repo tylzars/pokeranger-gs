@@ -24,6 +24,7 @@
 #include "ov003/code_020d0c58.h"
 #include "unk_virtuals.h"
 #include "ov003/code_020f37b8.h"
+#include "main/code_02010000.h"
 
 struct Unkov003_020dbd2cZ {
     /* 000 */ s32 pad_00[88];
@@ -1251,7 +1252,7 @@ void CCapturePichuSupportBigIcon::func_v3() {
     if ((mUnk_1d8 & 1) == 0) {
         return;
     }
-    func_0201071c((struct Unk0201071c_4 *) this);
+    CActor::func_v3();
 }
 
 void CCapturePichuSupportBigIcon::func_v2(s32 a1) {

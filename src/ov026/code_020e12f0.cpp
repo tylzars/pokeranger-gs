@@ -370,7 +370,8 @@ struct Unkov026_020e1f00Z {
     /* 23c4 */ s32 mUnk_23c4;
 };
 
-void func_ov026_020e1f00(struct Unkov026_020e1f00Z *a0) {
+void CMultiPlayQuestResultScene::func_v5() {
+    struct Unkov026_020e1f00Z *a0 = (struct Unkov026_020e1f00Z *) this;
     ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v5();
     func_0201831c(a0->mUnk_23c4);
 }
@@ -380,7 +381,7 @@ struct Unkov026_020e1f1c {
     /* 23c4 */ struct Unk02018320 *mUnk_23c4;
 };
 
-void func_ov026_020e1f1c(struct Unkov026_020e1f1c *a0, s32 a1) {
-    ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v7(a1);
-    func_02018320((struct Unk02018320_2 *) a0->mUnk_23c4);
+void CMultiPlayQuestResultScene::func_v7(s32 a1) {
+    ((CMultiPlayMenuScene *) this)->CMultiPlayMenuScene::func_v7(a1);
+    func_02018320((struct Unk02018320_2 *) mUnk_23c4);
 }

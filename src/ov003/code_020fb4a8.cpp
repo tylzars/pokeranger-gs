@@ -940,19 +940,19 @@ static inline s32 GetObjCharVramMode(void) {
     return (s32) (*(volatile s32 *) 0x4000000 & 0x300010);
 }
 
-void func_ov003_020fb6d0(struct Unkov003_020fb6d0 *a0) {
+void CCaptureResultState::func_v3() {
     struct Unkov003_020fb6d0Z sp0;
     struct Unk020aa7d4_3 *pD = (struct Unk020aa7d4_3 *) &data_020aa7d4;
 
-    if (a0->mUnk_04 < 2) {
+    if (mUnk_04 < 2) {
         return;
     }
-    if (a0->mUnk_0c == 0) {
+    if (mUnk_0c == 0) {
         return;
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_88, GetObjCharVramMode(), (struct Unk0200b91c *) pD, (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) &mUnk_88, GetObjCharVramMode(), (struct Unk0200b91c *) pD, (void *) &sp0);
 }
 
 CCaptureResultState::~CCaptureResultState() {}

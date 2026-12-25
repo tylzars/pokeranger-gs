@@ -72,10 +72,4 @@ struct Unkov002_020ef070Z {
     /* 874 */ u8 mUnk_874;
 };
 
-s32 func_ov002_020eef88(struct Unkov002_020eef88Z *a0);
-s32 func_ov002_020eefd0(struct Unkov002_020eefd0Z *a0);
-s32 func_ov002_020ef020(struct Unkov002_020ef020Z *a0);
-s32 func_ov002_020ef070(struct Unkov002_020ef070Z *a0);
-void func_ov002_020ef144(s32 a0, s32 a1);
-
 struct Unkov002_020eef28_4;

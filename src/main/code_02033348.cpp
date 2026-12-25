@@ -373,7 +373,7 @@ extern const u8 data_0209c0dc[];
 extern const u8 data_0209c0f0[];
 
 void CEnvEffectPrimTri::func_v9() {
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;

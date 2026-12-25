@@ -736,7 +736,7 @@ void CEnvEfParamPrim::func_v7(struct Unk02033348B *a1) {
 }
 
 void CEnvEfParamPrim::func_v9() {
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;

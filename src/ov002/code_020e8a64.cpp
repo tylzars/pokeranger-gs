@@ -362,13 +362,14 @@ extern u8 data_ov002_021215dc[];
 extern u8 data_ov002_021215ec[];
 
 // non-matching: size, frame
-void func_ov002_020e8d18(s32 a0, struct Unkov002_020e8d18Y *a1) {
+void CFieldToGameOverState::func_v1(CFieldContext *a1, s32 a2) {
+    struct Unkov002_020e8d18Y *p1 = (struct Unkov002_020e8d18Y *) a1;
     struct Unkov002_020e8d18W *v1;
     struct Unkov002_020e8d18V *v2;
     struct Unkov002_020e8d18U sp8;
 
-    if (*(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x7f4) == 3) {
-        v1 = (Unkov002_020e8d18W *) (((UnkVirtuals *) a1)->func_v11(-1));
+    if (*(s32 *) ((u8 *) ((UnkVirtuals *) p1)->func_v11(-1) + 0x7f4) == 3) {
+        v1 = (Unkov002_020e8d18W *) (((UnkVirtuals *) p1)->func_v11(-1));
         v2 = (Unkov002_020e8d18V *) (((UnkVirtuals *) v1)->func_v11());
         sp8.mUnk_00 = v2->mUnk_00 + v1->mUnk_834;
         sp8.mUnk_04 = v2->mUnk_04 + v1->mUnk_838;
@@ -376,10 +377,10 @@ void func_ov002_020e8d18(s32 a0, struct Unkov002_020e8d18Y *a1) {
             v1->mUnk_7f8 = 0xe00;
         }
         if (func_020109d8((struct Unk020109d8Z *) v1, v1->mUnk_84c) != 0) {
-            func_ov002_0210026c((struct Unkov002_0210026cY *) v1, a1->mUnk_1df4, (struct Unkov002_0210026cX *) (&sp8),
+            func_ov002_0210026c((struct Unkov002_0210026cY *) v1, p1->mUnk_1df4, (struct Unkov002_0210026cX *) (&sp8),
                                 v1->mUnk_84c, 1, 1);
         } else {
-            func_ov002_0210026c((struct Unkov002_0210026cY *) v1, a1->mUnk_1df4, (struct Unkov002_0210026cX *) (&sp8),
+            func_ov002_0210026c((struct Unkov002_0210026cY *) v1, p1->mUnk_1df4, (struct Unkov002_0210026cX *) (&sp8),
                                 1, 1, 1);
         }
         v1->mUnk_7f4 = 3;
@@ -390,19 +391,19 @@ void func_ov002_020e8d18(s32 a0, struct Unkov002_020e8d18Y *a1) {
     if (func_02022664((struct Unk02022610 *) ((u8 *) &data_020b61b0), 1) != 0) {
         return;
     }
-    if (a1->mUnk_22b8 == 1 || (*(s8 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x83c) == 2 &&
+    if (p1->mUnk_22b8 == 1 || (*(s8 *) ((u8 *) ((UnkVirtuals *) p1)->func_v11(-1) + 0x83c) == 2 &&
                                (u32) ((*(struct Unkov002_020e8d18T *) &data_020bd32c)
                                           .mUnk_00[(*(struct Unkov002_020e8d18T *) &data_020bd32c).mUnk_04]
                                       << 0x18) >>
                                        0x1f !=
                                    0)) {
-        func_ov002_020d8568((struct Unkov002_020d8568Z *) a1, (u8 *) data_ov002_021215dc, 1, 0);
+        func_ov002_020d8568((struct Unkov002_020d8568Z *) p1, (u8 *) data_ov002_021215dc, 1, 0);
     } else {
-        func_ov002_0210107c((struct Unk020b617c_7 *) ((UnkVirtuals *) a1)->func_v11(-1));
-        func_ov002_020d8568((struct Unkov002_020d8568Z *) a1, (u8 *) data_ov002_021215ec, 1, 1);
+        func_ov002_0210107c((struct Unk020b617c_7 *) ((UnkVirtuals *) p1)->func_v11(-1));
+        func_ov002_020d8568((struct Unkov002_020d8568Z *) p1, (u8 *) data_ov002_021215ec, 1, 1);
     }
-    a1->mUnk_1f18 = 7;
-    a1->mUnk_1f1c = 0;
+    p1->mUnk_1f18 = 7;
+    p1->mUnk_1f1c = 0;
 }
 
 void CFieldToGameOverState::func_v3() {}

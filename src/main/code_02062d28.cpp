@@ -34,6 +34,7 @@
 #include "code_02070df0.h"
 #include "main/code_02003060.h"
 #include "code_02070dfc.h"
+#include "main/code_02010000.h"
 
 struct Unkov004_02281cccC_2 {
     /* 00 */ u8 pad_00[0x1];
@@ -1685,7 +1686,7 @@ void func_02063e78(struct Unk0201071c_5 *a0) {
     struct Unk02063e78Z *v2;
 
     if ((a0->mUnk_1d8.mUnk_04.mUnk_38.mUnk_4c & 1) != 0) {
-        func_0201071c((struct Unk0201071c_4 *) a0);
+        ((CActor *) a0)->CActor::func_v3();
     }
     v1 = a0->mUnk_1d8.mUnk_04.mUnk_38.mUnk_4c;
     if ((v1 & 0x10) == 0) {

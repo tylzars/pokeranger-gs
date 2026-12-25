@@ -422,7 +422,8 @@ struct Unk0204c0e8C {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-void func_0204c0e8(struct Unk0204c0e8 *a0) {
+void CCommuFieldUpper::func_v6() {
+    struct Unk0204c0e8 *a0 = (struct Unk0204c0e8 *) this;
     struct Unk0204c0e8C **v1;
     s32 v2;
 
@@ -444,7 +445,8 @@ struct Unk0204c114C {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void func_0204c114(struct Unk0204c114 *a0) {
+void CCommuFieldUpper::func_v7() {
+    struct Unk0204c114 *a0 = (struct Unk0204c114 *) this;
     struct Unk0204c114C **v1;
     s32 v2;
 
@@ -466,7 +468,8 @@ struct Unk0204c140C {
     /* 28 */ s32 (*mUnk_28)(...);
 };
 
-void func_0204c140(struct Unk0204c140 *a0) {
+void CCommuFieldUpper::func_v8() {
+    struct Unk0204c140 *a0 = (struct Unk0204c140 *) this;
     struct Unk0204c140C **v1;
     s32 v2;
 

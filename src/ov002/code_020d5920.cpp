@@ -14,6 +14,7 @@
 #include "code_020744a4.h"
 #include "main/code_02003060.h"
 #include "ov002/code_020fe19c.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unkov002_020d3894B_21 {
     /* 00 */ s32 mUnk_00;
@@ -1279,7 +1280,8 @@ struct Unkov002_020d5b44J {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov002_020d5aac(struct Unkov002_020d5aac_2 *a0) {
+void CFieldContext::func_v5() {
+    struct Unkov002_020d5aac_2 *a0 = (struct Unkov002_020d5aac_2 *) this;
     struct Unkov002_020d5aacB *v1;
 
     if ((((UnkVirtuals *) a0)->func_v16() & 2) != 0) {

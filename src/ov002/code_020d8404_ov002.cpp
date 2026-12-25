@@ -29,6 +29,7 @@
 #include "main/code_0204058c.h"
 #include "main/code_0205c43c.h"
 #include "main/code_020620e8.h"
+#include "ov002/code_020d6408_types.h"
 
 u8 data_ov002_02128b18[20];
 u8 data_ov002_02128b94[20];
@@ -1268,7 +1269,8 @@ struct Unkov002_020d89dcZ {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-s32 func_ov002_020d89dc(struct Unkov002_020d89dc *a0) {
+s32 CFieldContext::func_v20() {
+    struct Unkov002_020d89dc *a0 = (struct Unkov002_020d89dc *) this;
     s32 v1;
     struct Unk0203f478B_3 *v2;
     struct Unk0203fdd8_34 *v3;

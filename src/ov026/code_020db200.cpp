@@ -36,7 +36,7 @@ struct Unkov026_020db200Z {
 };
 
 // non-matching: size, frame
-void func_ov026_020db200(void) {
+void CMultiPlayQuestSelectScene::func_v17() {
     u8 sp1c[32];
     struct Unkov026_020db200Z sp0;
 

@@ -705,7 +705,8 @@ struct Unkov002_02117208C {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov002_02117208(struct Unkov002_02117208 *a0) {
+void CReleaseScene::func_v3() {
+    struct Unkov002_02117208 *a0 = (struct Unkov002_02117208 *) this;
     struct Unkov002_02117208C **v1;
 
     func_020182e8(a0->mUnk_64);

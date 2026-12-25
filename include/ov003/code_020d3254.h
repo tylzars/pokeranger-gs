@@ -295,7 +295,6 @@ void func_ov003_020d37d0(struct Unkov003_020d37d0Z *a0);
 s32 func_ov003_020d382c(CCaptureContext *a0);
 s32 func_ov003_020d39bc(struct Unkov003_020d39bc *a0);
 s32 func_ov003_020d3a14(struct Unkov003_020d2284 *a0);
-void func_ov003_020d38b8(CCaptureContext *a0);
 void func_ov003_020d3a5c(CCaptureContext *a0);
 s32 func_ov003_020d3ca4(struct Unkov003_020d2284 *a0);
 s32 func_ov003_020d3d80(struct Unkov003_020d2a30_22 *a0, s32 a1);

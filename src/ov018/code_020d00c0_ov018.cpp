@@ -35,6 +35,7 @@
 #include "main/code_0205d0e8.h"
 #include "main/code_0205c43c.h"
 #include "ov018/code_020d1e54.h"
+#include "ov018/code_020d00c0.h"
 
 u8 data_ov018_020d594c[16] = "InitGraphics";
 u8 data_ov018_020d59b4[44] = {0x53, 0x74, 0x79, 0x6c, 0x65, 0x72, 0x43, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x53, 0x63, 0x65,
@@ -267,7 +268,8 @@ struct Unkov018_020d05a0Y {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov018_020d05a0(struct Unkov018_020d05a0Z *a0) {
+void CStylerCustomScene::func_v10() {
+    struct Unkov018_020d05a0Z *a0 = (struct Unkov018_020d05a0Z *) this;
     func_0200910c((void *) a0->mUnk_23bc, 0x10000e7);
     a0->mUnk_10 = 0;
     a0->mUnk_14 = -1;

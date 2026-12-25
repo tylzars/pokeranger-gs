@@ -248,12 +248,12 @@ struct Unk0200d2ac {
     /* 18 */ s32 mUnk_18;
 };
 
-s32 func_0200d2ac(struct Unk0200d2ac *a0) {
-    if (((CNCGRFile *) a0->mUnk_0c)->func_0200d218(&a0->mUnk_18) != 0) {
+s32 CNCGRFile::func_v2() {
+    if (((CNCGRFile *) mUnk_0c)->func_0200d218(&mUnk_18) != 0) {
         return 1;
     }
-    a0->mUnk_18 = 0;
-    func_02002150((struct Unk02002150Z *) a0);
+    mUnk_18 = 0;
+    func_02002150((struct Unk02002150Z *) this);
     return 0;
 }
 

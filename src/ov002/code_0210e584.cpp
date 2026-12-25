@@ -170,7 +170,8 @@ u8 data_ov002_0212c8c0[20];
 u8 data_ov002_0212c8e0[124];
 u8 data_ov002_0212c988[732];
 
-void func_ov002_0210e584(struct Unkov002_020d5aac_3 *a0) {
+void CCommuContext::func_v5() {
+    struct Unkov002_020d5aac_3 *a0 = (struct Unkov002_020d5aac_3 *) this;
     u32 v1;
     struct Unkov002_0210e584Z *v2;
     struct Unkov002_0210e584Y **v3;

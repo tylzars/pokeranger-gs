@@ -108,7 +108,7 @@ void CSkyObjMessage::func_v3() {
         func_0200ce9c((struct Unk0200ce64 *) ((s32) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) this + 0x234));
         return;
     }
-    func_0201071c((struct Unk0201071c_4 *) this);
+    CActor::func_v3();
 }
 
 struct Unkov003_02115d3c_2 {

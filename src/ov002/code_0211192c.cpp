@@ -839,20 +839,21 @@ struct Unk020a4cdc_9 {
     /* 88 */ s32 (*mUnk_88)(...);
 };
 
-void func_ov002_02111a20(struct Unkov002_02111a20 *a0, struct Unkov002_02111a20B *a1) {
+void CCommuFieldAreaChangeState::func_v1(CFieldContext *a1, s32 a2) {
+    struct Unkov002_02111a20B *p1 = (struct Unkov002_02111a20B *) a1;
     struct Unk020b99f8_7 *v1 = (*(struct Unk020b99f8_7 **) &data_020b99f8);
     struct Unk020b61b0_8 *p = (struct Unk020b61b0_8 *) &data_020b61b0;
     s32 v3 = ((UnkVirtuals *) v1)->func_v29();
 
-    switch (a0->mUnk_04) {
+    switch (mUnk_04) {
         case 0:
             ((s32(*)(...)) func_02022538)(p, 0, 0xf, 1);
             func_02022538((s32) p, (s32) 1, (s32) 0xf, (s32) 1);
-            a0->mUnk_04 = 1;
+            mUnk_04 = 1;
             break;
         case 1:
             if (func_02022664((struct Unk02022610 *) p, 0) == 0) {
-                a0->mUnk_04 = 7;
+                mUnk_04 = 7;
             }
             break;
         case 7:
@@ -861,10 +862,10 @@ void func_ov002_02111a20(struct Unkov002_02111a20 *a0, struct Unkov002_02111a20B
                 func_02047798(1);
                 break;
             }
-            a0->mUnk_04 = 8;
+            mUnk_04 = 8;
         case 8:
-            if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = 6;
+            if (p1->mUnk_1f2c < 0) {
+                p1->mUnk_1f2c = 6;
             }
             break;
     }

@@ -1328,7 +1328,8 @@ struct Unkov002_02126138B_3 {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov002_020d4ce4(struct Unkov002_020d4140_2 *a0) {
+void CFieldContext::func_v3() {
+    struct Unkov002_020d4140_2 *a0 = (struct Unkov002_020d4140_2 *) this;
     struct Unkov002_02129980_2 *v1;
     struct Unk020b617c_14 *v2;
     struct Unk020b617c_14 *v3;

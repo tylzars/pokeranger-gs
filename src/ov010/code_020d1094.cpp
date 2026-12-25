@@ -12,6 +12,7 @@
 #include "main/code_020218b4.h"
 #include "main/code_0205c43c.h"
 #include "main/code_0205c000.h"
+#include "ov010/code_020d00c0_ov010.h"
 
 struct Unk02022610;
 s32 func_02022664(struct Unk02022610 *a0, s32 a1);
@@ -67,10 +68,10 @@ struct Unkov010_020d1094 {
     /* 2458 */ s32 mUnk_2458;
 };
 
-void func_ov010_020d1094(struct Unkov010_020d1094 *a0) {
-    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_14);
+void CMapScene::func_v12() {
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_14);
     func_02009094(&data_020aa770);
-    if (a0->mUnk_2458 == 0) {
+    if (mUnk_2458 == 0) {
         return;
     }
     func_0205f410(((u8 *) &data_020bd444));

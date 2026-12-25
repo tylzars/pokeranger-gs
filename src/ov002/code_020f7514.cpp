@@ -16,6 +16,7 @@
 #include "main/code_0203f8f4.h"
 #include "ov002/code_020daeac_ov002.h"
 #include "main/code_0205c43c.h"
+#include "main/code_02010000.h"
 
 struct Unkov023_020d5ca0_2 {
     /* 000 */ u8 mUnk_00[0x10];
@@ -371,7 +372,7 @@ void CFieldActor::func_v3() {
     } else {
         a0->mUnk_148.mUnk_38 = a0->mUnk_7da;
     }
-    func_0201071c((struct Unk0201071c_4 *) a0);
+    ((CActor *) a0)->CActor::func_v3();
     func_0204f71c((struct Unk0204f71c_5 *) &a0->mUnk_1d8);
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f != 0) {
         s32 show = 1;

@@ -101,115 +101,116 @@ s32 func_ov003_02108580(CSkyMenuState *a0) {
     return 1;
 }
 
-void func_ov003_0210884c(CSkyMenuState *a0, struct Unkov003_0210884cB *a1) {
+void CSkyMenuState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
+    struct Unkov003_0210884cB *p1 = (struct Unkov003_0210884cB *) a1;
     u8 *a = (u8 *) &data_020b4da4;
     s32 b;
 
-    switch (a0->mUnk_04) {
+    switch (mUnk_04) {
         case 0:
-            if (func_ov003_02108580(a0) == 1) {
-                a0->mUnk_08 |= 6;
+            if (func_ov003_02108580(this) == 1) {
+                mUnk_08 |= 6;
                 data_020b617c.func_0202208c(1);
-                a0->mUnk_968 = 0;
-                a0->mUnk_04 = 1;
+                mUnk_968 = 0;
+                mUnk_04 = 1;
             }
             break;
         case 1:
-            if (func_ov003_0210919c((struct Unkov003_0210919cX *) a0, 0, a0->mUnk_0c << 4, 10) == 1) {
-                a0->mUnk_08 &= ~4;
-                a0->mUnk_04 = 2;
+            if (func_ov003_0210919c((struct Unkov003_0210919cX *) this, 0, mUnk_0c << 4, 10) == 1) {
+                mUnk_08 &= ~4;
+                mUnk_04 = 2;
             }
             break;
         case 2:
-            b = a0->mUnk_fc;
-            switch (func_ov003_02109000(a0)) {
+            b = mUnk_fc;
+            switch (func_ov003_02109000(this)) {
                 case 1:
-                    a0->mUnk_b0.func_v3(0, 0, a0->mUnk_fc * 16 + 1, 5,
-                                        (const char *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010a,
-                                                                     a0->mUnk_10[a0->mUnk_fc].mUnk_04),
-                                        0);
-                    a0->mUnk_978 = 20;
-                    a0->mUnk_04 = 7;
+                    mUnk_b0.func_v3(0, 0, mUnk_fc * 16 + 1, 5,
+                                    (const char *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010a,
+                                                                 mUnk_10[mUnk_fc].mUnk_04),
+                                    0);
+                    mUnk_978 = 20;
+                    mUnk_04 = 7;
                     break;
                 case -1:
-                    func_0200b888((struct Unk0200b888 *) &a0->mUnk_1f0[0], 1, 0x1000, 0);
-                    a0->mUnk_978 = 4;
-                    a0->mUnk_04 = 5;
+                    func_0200b888((struct Unk0200b888 *) &mUnk_1f0[0], 1, 0x1000, 0);
+                    mUnk_978 = 4;
+                    mUnk_04 = 5;
                     break;
             }
-            if (a0->mUnk_fc != b) {
+            if (mUnk_fc != b) {
                 data_020b617c.func_0202208c(0x1c);
             }
-            a1->mUnk_23b4 = a0->mUnk_10[a0->mUnk_fc].mUnk_00;
+            p1->mUnk_23b4 = mUnk_10[mUnk_fc].mUnk_00;
             break;
         case 5:
-            a0->mUnk_978--;
-            if (a0->mUnk_978 <= 0) {
-                func_ov003_02101e2c(&a1->mUnk_cfc, 0x18, 0, 10, 0x10000);
+            mUnk_978--;
+            if (mUnk_978 <= 0) {
+                func_ov003_02101e2c(&p1->mUnk_cfc, 0x18, 0, 10, 0x10000);
                 data_020b617c.func_0202208c(3);
-                a0->mUnk_968 = 0;
-                a0->mUnk_04 = 6;
+                mUnk_968 = 0;
+                mUnk_04 = 6;
             }
             break;
         case 6:
-            if (func_ov003_0210919c((struct Unkov003_0210919cX *) a0, a0->mUnk_0c << 4, 0, 10) == 1) {
-                a0->mUnk_b0.func_v7(0, 0);
-                a0->mUnk_08 &= ~6;
-                a1->mUnk_23b4 = -1;
-                a0->mUnk_04 = 3;
+            if (func_ov003_0210919c((struct Unkov003_0210919cX *) this, mUnk_0c << 4, 0, 10) == 1) {
+                mUnk_b0.func_v7(0, 0);
+                mUnk_08 &= ~6;
+                p1->mUnk_23b4 = -1;
+                mUnk_04 = 3;
             }
             break;
         case 3:
-            a1->mUnk_e48 |= 1;
-            a1->mUnk_e48 |= 0x200;
-            a1->mUnk_e44 = 1;
+            p1->mUnk_e48 |= 1;
+            p1->mUnk_e48 |= 0x200;
+            p1->mUnk_e44 = 1;
             break;
         case 4:
-            if (func_ov003_02105838(&a1->mUnk_1fd0) == 2) {
-                a1->mUnk_e44 = 6;
+            if (func_ov003_02105838(&p1->mUnk_1fd0) == 2) {
+                p1->mUnk_e44 = 6;
             }
             break;
         case 7:
-            a0->mUnk_978--;
-            if (a0->mUnk_978 <= 0) {
-                func_0201df04((UnkStruct_020b4da4 *) a, 0, a0->mUnk_10[a0->mUnk_fc].mUnk_04);
+            mUnk_978--;
+            if (mUnk_978 <= 0) {
+                func_0201df04((UnkStruct_020b4da4 *) a, 0, mUnk_10[mUnk_fc].mUnk_04);
                 func_0201cccc(a, (struct Unk02026704Y *) 0x100010e, 0x15, 0, 1, 0, 1, 1, 0);
-                a0->mUnk_968 = 0;
-                a0->mUnk_04 = 8;
+                mUnk_968 = 0;
+                mUnk_04 = 8;
             }
             break;
         case 8:
-            func_ov003_021092d0(a0, a0->mUnk_0c << 4, 16, 10);
+            func_ov003_021092d0(this, mUnk_0c << 4, 16, 10);
             if (func_0201ceac((struct Unk0201ceacY *) a) == 0 && func_0201cfa4((UnkStruct_020b4da4 *) a) == 0) {
                 func_0201cec8((struct Unk02006d08 *) a);
                 if (func_0201d5ac((UnkStruct_020b4da4 *) a) == 1) {
-                    data_020bd518 = a0->mUnk_10[a0->mUnk_fc].mUnk_08;
+                    data_020bd518 = mUnk_10[mUnk_fc].mUnk_08;
                     data_020b617c.func_0202208c(0x1c8);
-                    a1->mUnk_e50 = 0x1a;
-                    func_ov003_0210576c((u8 *) &a1->mUnk_1fd0, data_ov003_0211d098);
-                    a0->mUnk_04 = 4;
+                    p1->mUnk_e50 = 0x1a;
+                    func_ov003_0210576c((u8 *) &p1->mUnk_1fd0, data_ov003_0211d098);
+                    mUnk_04 = 4;
                 } else {
-                    a0->mUnk_b0.func_v3(0, 0, a0->mUnk_fc * 16 + 1, 1,
-                                        (const char *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010a,
-                                                                     a0->mUnk_10[a0->mUnk_fc].mUnk_04),
-                                        0);
-                    a0->mUnk_968 = 0;
-                    a0->mUnk_04 = 9;
+                    mUnk_b0.func_v3(0, 0, mUnk_fc * 16 + 1, 1,
+                                    (const char *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010a,
+                                                                 mUnk_10[mUnk_fc].mUnk_04),
+                                    0);
+                    mUnk_968 = 0;
+                    mUnk_04 = 9;
                 }
             }
             break;
         case 9:
-            if (func_ov003_021092d0(a0, 16, a0->mUnk_0c << 4, 10) == 1) {
-                a0->mUnk_08 &= ~4;
-                a0->mUnk_04 = 2;
+            if (func_ov003_021092d0(this, 16, mUnk_0c << 4, 10) == 1) {
+                mUnk_08 &= ~4;
+                mUnk_04 = 2;
             }
             break;
     }
-    if ((a0->mUnk_08 & 2) == 0) {
+    if ((mUnk_08 & 2) == 0) {
         return;
     }
     for (s32 i = 0; i < 2; i++) {
-        func_0200b2c0((struct Unk0200b2c0_2 *) &a0->mUnk_1f0[i]);
+        func_0200b2c0((struct Unk0200b2c0_2 *) &mUnk_1f0[i]);
     }
 }
 
@@ -934,7 +935,8 @@ static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
     *(vu16 *) 0x4000040 = (u16) (((x1 << 8) & 0xff00) | (x2 & 0xff));
     *(vu16 *) 0x4000044 = (u16) (((y1 << 8) & 0xff00) | (y2 & 0xff));
 }
-void func_ov003_02108dc0(struct Unkov003_02108dc0 *a0) {
+void CSkyMenuState::func_v4() {
+    struct Unkov003_02108dc0 *a0 = (struct Unkov003_02108dc0 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -968,7 +970,7 @@ static inline struct Unkov003_021166b8 *func_ov003_02108ee0_inline(struct Unkov0
     return a1 < a0->mUnk_00 ? (struct Unkov003_021166b8 *) a0->mUnk_04 + a1 : NULL;
 }
 
-// non-matching: regs, sched: ldrsh at +0x98 vs at +0x90, before the two ldr from data_020bd32c
+// non-matching: regs, sched
 void CSkyMenuState::func_ov003_02108ee0() {
     struct Unkov003_0211618c *a = data_ov003_02123148->mUnk_2228;
 
@@ -1005,7 +1007,7 @@ static inline u16 func_ov003_02109000_inline2(u16 a0, u16 a1) {
     return a0 & a1;
 }
 
-// non-matching: regs: 25 words differ (first +0x24)
+// non-matching: regs
 s32 func_ov003_02109000(CSkyMenuState *a0) {
     s32 a = 0;
     struct Unk02001d9c *b = data_020aa19c.func_02001d9c();

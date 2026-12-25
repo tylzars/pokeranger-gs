@@ -24,41 +24,41 @@ char data_ov003_0211bc74[] = "proc_AI";
 
 typedef s32 (*FN)(...);
 
-void func_ov003_020ef41c(CCapturePokemon *a0) {
+void CCapturePokemon::func_v28() {
     s32 *v1;
 
-    if (a0->mUnk_702 == 8) {
-        a0->func_v9(a0->mUnk_6f8, a0->mUnk_6fc);
+    if (mUnk_702 == 8) {
+        func_v9(mUnk_6f8, mUnk_6fc);
     }
-    a0->mUnk_700 = 0;
-    a0->mUnk_6e4 = 0;
-    v1 = &a0->mUnk_6e4;
+    mUnk_700 = 0;
+    mUnk_6e4 = 0;
+    v1 = &mUnk_6e4;
     *(u16 *) ((u8 *) v1 + 0x1e) = 0;
     *(u8 *) ((u8 *) v1 + 0x20) = 0;
-    a0->mUnk_148.mUnk_18 = 0x1000;
-    a0->mUnk_148.mUnk_1c = 0x1000;
-    a0->mUnk_13c = 0x1f;
-    if (a0->mUnk_2c38 != 0) {
-        func_ov003_020f8114((struct Unkov003_020f8084 *) a0->mUnk_2c38);
+    mUnk_148.mUnk_18 = 0x1000;
+    mUnk_148.mUnk_1c = 0x1000;
+    mUnk_13c = 0x1f;
+    if (mUnk_2c38 != 0) {
+        func_ov003_020f8114((struct Unkov003_020f8084 *) mUnk_2c38);
     }
-    if (a0->mUnk_2c3c.mUnk_04_0 != 0) {
-        a0->mUnk_2c3c.func_v7();
+    if (mUnk_2c3c.mUnk_04_0 != 0) {
+        mUnk_2c3c.func_v7();
     }
     if (func_ov003_020d1634() != 0) {
-        if (a0->mUnk_369f != 0) {
-            func_02065970(&a0->mUnk_298[0]);
-            a0->mUnk_298[0].func_02065a80_inline2((s32) a0);
-            func_020667e0(&a0->mUnk_298[0], (struct Unk02021700B *) a0->mUnk_294, (void *) data_ov003_0211bc74);
+        if (mUnk_369f != 0) {
+            func_02065970(&mUnk_298[0]);
+            mUnk_298[0].func_02065a80_inline2((s32) this);
+            func_020667e0(&mUnk_298[0], (struct Unk02021700B *) mUnk_294, (void *) data_ov003_0211bc74);
         }
     }
-    a0->mUnk_212 &= ~4;
-    a0->mUnk_1e0 = 1;
-    a0->mUnk_1e4 = 0;
-    a0->mUnk_216 = 0;
-    a0->mUnk_21d = 0;
-    a0->mUnk_21c = 0;
-    a0->mUnk_220 = 0;
-    func_ov003_020f4cc0((struct Unk020108b8 *) a0);
+    mUnk_212 &= ~4;
+    mUnk_1e0 = 1;
+    mUnk_1e4 = 0;
+    mUnk_216 = 0;
+    mUnk_21d = 0;
+    mUnk_21c = 0;
+    mUnk_220 = 0;
+    func_ov003_020f4cc0((struct Unk020108b8 *) this);
 }
 
 struct Unkov003_020d1634_9 {

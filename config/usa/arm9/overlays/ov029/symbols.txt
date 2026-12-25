@@ -1,7 +1,7 @@
 _ZN22CMultiPlayToFieldScene8func_v10Ev kind:function(arm,size=0x708) addr:0x020d00c0
-_Z19func_ov029_020d07c8v kind:function(arm,size=0x178) addr:0x020d07c8
+_ZN22CMultiPlayToFieldScene7func_v9Ev kind:function(arm,size=0x178) addr:0x020d07c8
 _ZN22CMultiPlayToFieldScene8func_v12Ev kind:function(arm,size=0x20) addr:0x020d0940
-_Z19func_ov029_020d0960P17Unkov029_020d0960 kind:function(arm,size=0x94) addr:0x020d0960
+_ZN22CMultiPlayToFieldScene7func_v2Ev kind:function(arm,size=0x94) addr:0x020d0960
 _ZN22CMultiPlayToFieldScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d09f4
 _ZN22CMultiPlayToFieldScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d0a08
 _ZN22CMultiPlayToFieldSceneD0Ev kind:function(arm,size=0x20) addr:0x020d0a1c

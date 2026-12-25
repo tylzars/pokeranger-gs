@@ -860,7 +860,8 @@ struct Unkov016_020d1d94 {
     /* 24e0 */ s32 mUnk_24e0;
 };
 
-s32 func_ov016_020d1d94(struct Unkov016_020d1d94 *a0) {
+s32 CFieldMenuSuspendScene::func_v2() {
+    struct Unkov016_020d1d94 *a0 = (struct Unkov016_020d1d94 *) this;
     s32 v1;
 
     func_02017f4c((struct Unk02017f7cY *) a0->mUnk_10, 0x1000);

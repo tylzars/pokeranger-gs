@@ -24,6 +24,8 @@
 #include "main/code_02012fe8.h"
 #include "main/code_02003060.h"
 #include "unk_virtuals.h"
+#include "ov003/code_020f88bc.h"
+#include "main/code_02010000.h"
 
 Unkov003_0211e228::~Unkov003_0211e228() {
     func_ov003_020f82d4(this);
@@ -470,7 +472,7 @@ void CCaptureActor::func_v2(s32 a1) {
 }
 
 void CCaptureActor::func_v3() {
-    func_0201071c((struct Unk0201071c_4 *) this);
+    CActor::func_v3();
 }
 
 struct Unkov003_020f8bf8 {
@@ -492,19 +494,20 @@ struct Unkov003_020f8bf8Z {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov003_020f8bf8(struct Unkov003_020f8bf8 *a0, struct Unkov003_020f8bf8B_2 *a1) {
+s32 CCaptureActor::func_v22(void *a1) {
+    struct Unkov003_020f8bf8B_2 *p1 = (struct Unkov003_020f8bf8B_2 *) a1;
     s32 v1;
     s32 v2;
     s32 v3;
     struct Unkov003_020f8bf8Z sp0;
 
-    if (a0->mUnk_1e0 == 0) {
+    if (mUnk_1e0 == 0) {
         return 0;
     }
-    sp0.mUnk_00 = func_02003228(a1->mUnk_00 - a0->mUnk_1d4);
-    v1 = func_02003228(a1->mUnk_04 - a0->mUnk_1d8);
+    sp0.mUnk_00 = func_02003228(p1->mUnk_00 - mUnk_1d4);
+    v1 = func_02003228(p1->mUnk_04 - mUnk_1d8);
     sp0.mUnk_04 = v1;
-    v2 = a1->mUnk_08 + a0->mUnk_1dc;
+    v2 = p1->mUnk_08 + mUnk_1dc;
     if (sp0.mUnk_00 > v2 || v1 > v2) {
         return 0;
     }
@@ -531,19 +534,20 @@ struct Unkov003_020f8c98Z {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov003_020f8c98(struct Unkov003_020f8c98 *a0, struct Unkov003_020f8c98B_2 *a1) {
+s32 CCaptureActor::func_v23(void *a1) {
+    struct Unkov003_020f8c98B_2 *p1 = (struct Unkov003_020f8c98B_2 *) a1;
     s32 v1;
     s32 v2;
     s32 v3;
     struct Unkov003_020f8c98Z sp0;
 
-    if (a0->mUnk_1e0 == 0) {
+    if (mUnk_1e0 == 0) {
         return 0;
     }
-    sp0.mUnk_00 = func_02003228(a1->mUnk_00 - a0->mUnk_1d4);
-    v1 = func_02003228(a1->mUnk_04 - a0->mUnk_1d8);
+    sp0.mUnk_00 = func_02003228(p1->mUnk_00 - mUnk_1d4);
+    v1 = func_02003228(p1->mUnk_04 - mUnk_1d8);
     sp0.mUnk_04 = v1;
-    v2 = a0->mUnk_1dc;
+    v2 = mUnk_1dc;
     if (sp0.mUnk_00 > v2 || v1 > v2) {
         return 0;
     }
@@ -566,13 +570,14 @@ struct Unkov003_020f8d30Z : public Unk020031ac {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 func_ov003_020f8d30(struct Unkov003_020f8d30 *a0, s32 a1, s32 a2) {
-    if (a0->mUnk_1e0 == 0) {
+s32 CCaptureActor::func_v24(void *a1, s32 a2) {
+    s32 p1 = (s32) a1;
+    if (mUnk_1e0 == 0) {
         return 0;
     }
-    Unkov003_020f8d30Z sp0(*(Unk020031ac *) &a0->mUnk_1d4);
-    sp0.mUnk_08 = a0->mUnk_1dc + a2;
-    return ((s32(*)(...)) func_02003be4)(a1, &sp0);
+    Unkov003_020f8d30Z sp0(*(Unk020031ac *) &mUnk_1d4);
+    sp0.mUnk_08 = mUnk_1dc + a2;
+    return ((s32(*)(...)) func_02003be4)(p1, &sp0);
 }
 
 struct Unkov003_020f8d80 {
@@ -589,13 +594,15 @@ struct Unkov003_020f8d80Z {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 func_ov003_020f8d80(struct Unkov003_020f8d80 *a0, s32 a1, s32 a2, s32 a3) {
-    if (a0->mUnk_1e0 == 0) {
+s32 CCaptureActor::func_v25(void *a1, void *a2, s32 a3) {
+    s32 p1 = (s32) a1;
+    s32 p2 = (s32) a2;
+    if (mUnk_1e0 == 0) {
         return 0;
     }
-    Unkov003_020f8d30Z sp0(*(Unk020031ac *) &a0->mUnk_1d4);
-    sp0.mUnk_08 = a0->mUnk_1dc;
-    return func_02003ca0((Unk02003ca0_2 *) a1, (s32) a2, (s32) a3, (Unk02003a90_3 *) &sp0);
+    Unkov003_020f8d30Z sp0(*(Unk020031ac *) &mUnk_1d4);
+    sp0.mUnk_08 = mUnk_1dc;
+    return func_02003ca0((Unk02003ca0_2 *) p1, (s32) p2, (s32) a3, (Unk02003a90_3 *) &sp0);
 }
 
 struct Unkov003_020f8dd4 {

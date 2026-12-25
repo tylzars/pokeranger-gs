@@ -414,7 +414,7 @@ CEnvEffectEmitterMap::~CEnvEffectEmitterMap() {
 }
 
 void CEnvEffectEmitterMap::func_v4(struct Unk0202ef24V *a1) {
-    func_0202ef24((struct Unk0202ef24X *) this, (struct Unk0202ef24V_2 *) a1);
+    CEnvEffectEmitterBase::func_v4((struct Unk0202ef24V *) ((struct Unk0202ef24V_2 *) a1));
     mUnk_cc = 0;
     mUnk_d0 = 0x2f;
     mUnk_dc = 0;

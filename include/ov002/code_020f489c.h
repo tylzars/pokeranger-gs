@@ -90,8 +90,5 @@ struct Unkov002_020f4cccZ {
     /* 858 */ s32 mUnk_858;
 };
 
-void func_ov002_020f489c(struct Unkov002_020f489cY *a0, s32 a1, s32 a2);
-void func_ov002_020f4994(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0X *a1);
 void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0X *a1);
 s32 func_ov002_020f4a64(struct Unkov002_020f4a64Y *a0, s32 a1, s32 a2);
-s32 func_ov002_020f4ccc(struct Unkov002_020f4cccZ *a0);

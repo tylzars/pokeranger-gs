@@ -84,19 +84,19 @@ static inline void set02113940(struct Unk02113940Elem *e, void *p) {
     setup02113940(&e->mUnk_04, p);
 }
 // non-matching: regs
-s32 func_ov003_02113940(s32 a0) {
-    struct Unk02113940This *t = (struct Unk02113940This *) a0;
+s32 CSkyUpperEventFlight::func_v5() {
+    struct Unk02113940This *t = (struct Unk02113940This *) (s32) this;
 
-    switch (*(s32 *) (a0 + 0x630)) {
+    switch (*(s32 *) ((s32) this + 0x630)) {
         case 0:
-            ((s32(*)(...)) func_ov003_02113450)(a0, 0x2524);
-            *(s32 *) (a0 + 0x630) = 1;
+            ((s32(*)(...)) func_ov003_02113450)((s32) this, 0x2524);
+            *(s32 *) ((s32) this + 0x630) = 1;
         case 1:
-            if (((CSkyUpperFreeFlight *) a0)->func_ov003_02113568() == 0) {
+            if (((CSkyUpperFreeFlight *) (s32) this)->func_ov003_02113568() == 0) {
                 break;
             }
-            func_ov003_02113688(a0);
-            func_ov003_02113810(a0);
+            func_ov003_02113688((s32) this);
+            func_ov003_02113810((s32) this);
             set02113940(&t->mUnk_174[0], t->mUnk_0c);
             s32 i;
             struct Unk02113940Data *d = *(struct Unk02113940Data **) &data_ov003_02123148;
@@ -110,7 +110,7 @@ s32 func_ov003_02113940(s32 a0) {
                     t->mUnk_174[i + 3].mUnk_00 = 1;
                 }
             }
-            *(s32 *) (a0 + 0x630) = 2;
+            *(s32 *) ((s32) this + 0x630) = 2;
         case 2:
             return 1;
     }

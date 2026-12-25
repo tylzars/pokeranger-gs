@@ -256,7 +256,7 @@ void CSignMemoListState::func_v5(struct Unkov030_020d05e0 *a1) {
 }
 
 // non-matching: pool, regs, order
-void func_ov030_020d1378(s32 a0) {
+void CSignMemoListState::func_v3() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -267,7 +267,7 @@ void func_ov030_020d1378(s32 a0) {
     s32 v9;
     u8 sp0[8];
 
-    v1 = a0;
+    v1 = (s32) this;
     if (*(s32 *) ((u8 *) ((u8 *) &data_ov030_020d5e30) + 0x90) != 0) {
         if (*(s32 *) ((u8 *) v1 + 0x1b1f0) >= *(s32 *) ((u8 *) v1 + 0x1b1ec)) {
             return;

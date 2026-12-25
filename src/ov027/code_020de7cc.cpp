@@ -53,7 +53,8 @@ struct Unkov027_020d7df8_2 {
     /* 08 */ s32 mUnk_08;
 };
 
-void func_ov027_020de7cc(struct Unkov027_020de7cc *a0) {
+void CRangerNetScene::func_v23() {
+    struct Unkov027_020de7cc *a0 = (struct Unkov027_020de7cc *) this;
     s32 v1;
     s32 v2;
     s32 v3;

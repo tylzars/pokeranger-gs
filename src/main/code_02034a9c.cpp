@@ -182,7 +182,8 @@ struct Unk02034a9cC {
 static inline s32 func_02034a9c_inline() {
     return MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff;
 }
-void func_02034a9c(struct Unk02034a9c *a0) {
+void CEnvEffectSnow::func_v29() {
+    struct Unk02034a9c *a0 = (struct Unk02034a9c *) this;
     struct Unk02034a9cB *w = a0->mUnk_3d0;
     for (s32 k = 0; k < a0->mUnk_3cc; k++, w++) {
         w->mUnk_00 = w->mUnk_00 + w->mUnk_02;
@@ -582,7 +583,8 @@ struct Unk0203555cY {
     /* 3d4 */ s32 mUnk_3d4;
 };
 
-void func_0203555c(struct Unk0203555cY *a0) {
+void CEnvEffectVolcano::func_v6() {
+    struct Unk0203555cY *a0 = (struct Unk0203555cY *) this;
     s32 v1 __attribute__((aligned(4)));
 
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
@@ -728,13 +730,14 @@ struct Unk02029150_2 {
     /* 4c8 */ s32 mUnk_4c8;
 };
 
-void func_02035704(struct Unk02029150_2 *a0) {
+void CEnvEffectVolcano::func_v9() {
+    struct Unk02029150_2 *a0 = (struct Unk02029150_2 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    func_02029150((struct Unk02029150Y *) a0);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v9();
     v1 = a0->mUnk_198;
     if (v1 != 0) {
         func_0200119c((void *) v1);

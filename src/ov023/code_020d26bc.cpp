@@ -45,32 +45,33 @@ struct Unkov023_020d0ff8_2 {
     /* 1878 */ struct Unkov023_020d7fc8_2 mUnk_1878;
 };
 
-void func_ov023_020d26bc(s32 a0, struct Unkov023_020d0ff8_2 *a1) {
+void CWaterEventState::func_v1(struct Unkov023_020d2654 *a1) {
+    struct Unkov023_020d0ff8_2 *p1 = (struct Unkov023_020d0ff8_2 *) a1;
     s32 v1;
 
-    v1 = a1->mUnk_185c;
+    v1 = p1->mUnk_185c;
     switch (v1) {
         default:
             break;
         case 1:
             break;
         case 0:
-            if (func_ov023_020d7fc8((struct Unkov023_020d7fc8_3 *) &a1->mUnk_1878) != 2) {
+            if (func_ov023_020d7fc8((struct Unkov023_020d7fc8_3 *) &p1->mUnk_1878) != 2) {
                 return;
             }
-            a1->mUnk_1850 = 1;
+            p1->mUnk_1850 = 1;
             break;
         case 2:
         case 4:
-            if (func_ov023_020d7fc8((struct Unkov023_020d7fc8_3 *) &a1->mUnk_1878) != 2) {
+            if (func_ov023_020d7fc8((struct Unkov023_020d7fc8_3 *) &p1->mUnk_1878) != 2) {
                 return;
             }
-            func_ov023_020d0ff8((struct Unkov023_020d0ff8 *) a1);
-            a1->mUnk_1850 = 3;
+            func_ov023_020d0ff8((struct Unkov023_020d0ff8 *) p1);
+            p1->mUnk_1850 = 3;
             break;
         case 3:
-            if (func_ov023_020d7fc8((struct Unkov023_020d7fc8_3 *) &a1->mUnk_1878) == 2) {
-                a1->mUnk_1850 = 4;
+            if (func_ov023_020d7fc8((struct Unkov023_020d7fc8_3 *) &p1->mUnk_1878) == 2) {
+                p1->mUnk_1850 = 4;
             }
             break;
     }

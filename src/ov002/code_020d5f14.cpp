@@ -12,6 +12,7 @@
 #include "ov002/code_020d2f50.h"
 #include "main/code_02022580.h"
 #include "ov002/code_020d6408.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
@@ -1014,7 +1015,9 @@ static inline s32 conv020d5f14(s32 v) {
     }
     return 0;
 }
-void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14T *a1) {
+void CFieldContext::func_v9(struct Unk02022d24Y *a1) {
+    struct Unkov002_020d5f14V *a0 = (struct Unkov002_020d5f14V *) this;
+    struct Unkov002_020d5f14T *p1 = (struct Unkov002_020d5f14T *) a1;
     struct Unkov002_020d5f14U *v1;
     s32 v2;
     s32 v3;
@@ -1051,16 +1054,16 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
     struct Unkov026_020df464_16 *v34;
     s32 v35;
 
-    v1 = a1->mUnk_a4;
+    v1 = p1->mUnk_a4;
     v2 = 0;
     data_ov002_02129918 = v2;
     data_ov002_02129914.mUnk_00 = v2;
     data_ov002_0212991c.mUnk_00 = v2;
     v3 = a0->mUnk_22b8;
-    if (v3 == 0xffff || !(conv020d5f14(v3) == conv020d5f14(a1->mUnk_72) && a0->mUnk_21b8 == 0)) {
+    if (v3 == 0xffff || !(conv020d5f14(v3) == conv020d5f14(p1->mUnk_72) && a0->mUnk_21b8 == 0)) {
         if (*(s8 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11(-1) + 0x83c) < 0) {
             func_ov002_020d8bd0((CFieldContext *) a0);
-            v7 = a1->mUnk_72;
+            v7 = p1->mUnk_72;
             v8 = -1;
             switch (v7) {
                 case 1:
@@ -1072,7 +1075,7 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
                     v8 = 0x6b;
                     break;
             }
-            v9 = a1->mUnk_72;
+            v9 = p1->mUnk_72;
             switch (v9) {
                 case 1:
                     v10 = 1;
@@ -1091,7 +1094,7 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
             a0->mUnk_21b8 = 0;
         }
     }
-    v11 = a1->mUnk_72 != 1
+    v11 = p1->mUnk_72 != 1
               ? ((u32) (((struct Unkov026_020df464_16 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04]
                         << 0x1f) >>
                      0x1f &
@@ -1117,7 +1120,7 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
         func_ov002_0210107c((struct Unk020b617c_7 *) a0->mUnk_128);
         v14 = a0->mUnk_128;
         ((UnkVirtuals *) v14)->func_v5(1, 0);
-        if (a1->mUnk_72 == 1) {
+        if (p1->mUnk_72 == 1) {
             func_ov002_020f7724((CFieldActor *) a0->mUnk_128, 0x1cc, 0x40);
             v16 = a0->mUnk_128;
             v16->mUnk_7b4 = 0;
@@ -1129,12 +1132,12 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
             v17->mUnk_7b5 = 0;
         }
     }
-    if (a1->mUnk_72 == 1) {
+    if (p1->mUnk_72 == 1) {
         ((UnkVirtuals *) &a0->mUnk_128->mUnk_5e0)->func_v7();
     } else {
         func_ov002_020f6cf8((CFieldActor *) a0->mUnk_128);
     }
-    func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, (struct Unk02022d24Y_2 *) a1);
+    func_02022d24((struct Unk02022d24Z_2 *) &data_020b6468, (struct Unk02022d24Y_2 *) p1);
     v20 = v1->mUnk_26;
     if (v20 >= 0) {
         data_020b617c.func_02021cd4(v20 + 0x30);
@@ -1155,7 +1158,7 @@ void func_ov002_020d5f14(struct Unkov002_020d5f14V *a0, struct Unkov002_020d5f14
     } else {
         data_020b617c.func_02021cf0(0x1b5);
     }
-    ((CFieldContext *) a0)->func_ov002_020d6408((struct Unk020d6408G *) a1, 0, 0);
+    ((CFieldContext *) a0)->func_ov002_020d6408((struct Unk020d6408G *) p1, 0, 0);
     data_020b617c.func_02021d00();
     data_020b617c.func_02021d0c(-1);
     v24 = *(s8 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11(-1) + 0x83c);

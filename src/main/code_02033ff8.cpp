@@ -453,7 +453,7 @@ void func_02034400(struct Unk02034310 *a0, struct Unk02034400 *a1) {
 #pragma opt_propagation reset
 
 void CEnvEffectSpot::func_v9() {
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     mUnk_70 = 0;
     mUnk_80 = 0;
     mUnk_84 = 0;
@@ -702,7 +702,7 @@ void CEnvEffectSnow::func_v9() {
     void *v3;
     void *v4;
 
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     v1 = mUnk_198;
     if (v1 != 0) {
         func_0200119c(v1);

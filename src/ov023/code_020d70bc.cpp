@@ -99,8 +99,8 @@ void func_ov023_020d70bc(struct Unkov023_020d9488_2 *a0) {
     struct Unkov023_020d70bcB **v3;
     struct Unkov023_020d70bcB **v4;
 
-    v1 = (struct Unk02010668_17 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) ((u8 *) &data_ov023_020d9470.mUnk_1814), 0x18d6,
-                                                 -1, 5);
+    v1 = (struct Unk02010668_17 *) func_0200e61c(
+        (struct Unkov003_0211e4dc_70 *) ((u8 *) &data_ov023_020d9470.mUnk_1814), 0x18d6, -1, 5);
     if (!v1) {
         return;
     }
@@ -769,7 +769,8 @@ struct Unkov023_020d7bd4D {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void func_ov023_020d7bd4(struct Unkov023_020d7bd4 *a0, s32 a1) {
+void CWaterEnvEffectManage::func_v6(s32 a1) {
+    struct Unkov023_020d7bd4 *a0 = (struct Unkov023_020d7bd4 *) this;
     if (--a0->mUnk_14 <= 0) {
         struct Unkov023_020d7bd4C *v2 = 0;
         a0->mUnk_14 = MATH_Rand16_i(&data_020c20bc, 8);

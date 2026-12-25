@@ -793,7 +793,8 @@ struct Unkov003_020d9a10 {
     /* 23e0 */ s32 mUnk_23e0;
 };
 
-s32 func_ov003_020d9a10(struct Unkov003_020d9a10 *a0) {
+s32 CCaptureUpperPokemonScreen::func_v5() {
+    struct Unkov003_020d9a10 *a0 = (struct Unkov003_020d9a10 *) this;
     if (a0->mUnk_23e0 == 0) {
         if (func_0200937c((struct Unk02009370 *) a0->mUnk_08) != 0 &&
             func_0200937c((struct Unk02009370 *) a0->mUnk_0c) != 0 &&

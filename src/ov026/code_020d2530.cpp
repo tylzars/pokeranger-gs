@@ -61,7 +61,7 @@ struct Unkov026_020d25a8Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-void func_ov026_020d25a8(void) {
+void CMultiPlayQuestDictionaryScene::func_v18() {
     u8 sp34[32];
     struct Unkov026_020d25a8Z sp18;
     struct Unkov026_020d25a8Y sp8 __attribute__((aligned(4)));

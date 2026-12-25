@@ -475,7 +475,8 @@ struct Unkov002_020fb548C {
     /* 30 */ s32 (*mUnk_30)(...);
 };
 
-void func_ov002_020fb548(struct Unk0201071c_3 *a0) {
+void CFieldWildPokemon::func_v3() {
+    struct Unk0201071c_3 *a0 = (struct Unk0201071c_3 *) this;
     struct Unkov002_020fb548C **v1;
 
     if (a0->mUnk_838->mUnk_3f == 1) {
@@ -488,8 +489,8 @@ void func_ov002_020fb548(struct Unk0201071c_3 *a0) {
     ((CFieldActor *) a0)->CFieldActor::func_v3();
 }
 
-s32 func_ov002_020fb594(struct Unkov002_020e914c *a0) {
-    return a0->mUnk_bd1;
+s32 CFieldWildPokemon::func_v38() {
+    return mUnk_bd1;
 }
 
 struct Unkov002_020fb5a0Z {

@@ -90,7 +90,7 @@ void func_0202bfd0(s32 a0, s32 a1) {
 void CEnvEffectLenzFlare::func_v9() {
     void *v1;
 
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     v1 = mUnk_4c8;
     if (v1 == 0) {
         return;

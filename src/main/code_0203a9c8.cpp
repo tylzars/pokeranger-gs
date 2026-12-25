@@ -215,7 +215,8 @@ struct Unk0203a9c8X {
 const struct Unk0209bdb8 data_0209c274 = {0, {0, 0}, 0x800, 0, 0};
 const struct Unk0209bdb8 data_0209c27e = {0, {0, 0}, 0xf00, 0, 0};
 
-void func_0203a9c8(struct Unk0203a9c8 *a0) {
+void CEnvEffectEventSign::func_v29() {
+    struct Unk0203a9c8 *a0 = (struct Unk0203a9c8 *) this;
     struct Unk0203a9c8C *v2;
     s32 v1 __attribute__((aligned(4)));
     s32 v3;
@@ -437,7 +438,7 @@ void CEnvEffectEventSign::func_v9() {
     void *v1;
     void *v2;
 
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     if (mUnk_198 != 0) {
         func_0200119c(mUnk_198);
         mUnk_198 = 0;
@@ -922,7 +923,7 @@ void CEnvEffectPokemonTeleport::func_v9() {
     void *v1;
     void *v2;
 
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     if (mUnk_198 != 0) {
         func_0200119c(mUnk_198);
         mUnk_198 = 0;

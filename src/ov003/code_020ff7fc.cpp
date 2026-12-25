@@ -607,15 +607,15 @@ struct Unk020b874c_2 {
 
 s32 func_020441a8(...);
 
-s32 func_ov003_020ff9d8(s32 a0) {
+s32 CCommuCaptureContext::func_v17() {
     s32 v1;
     s32 v2;
 
     v1 = 1;
-    func_ov003_020ffa44((struct Unkov003_020d2284 *) a0);
+    func_ov003_020ffa44((struct Unkov003_020d2284 *) (s32) this);
     v2 = (((struct Unk020b874c_2 *) &data_020b874c)[0].mUnk_d0 & 4) != 0;
     if (v2 == 0) {
-        func_ov003_020ffa44((struct Unkov003_020d2284 *) a0);
+        func_ov003_020ffa44((struct Unkov003_020d2284 *) (s32) this);
         if (func_020441a8() > 0) {
             v1 = 0;
         }
@@ -623,7 +623,7 @@ s32 func_ov003_020ff9d8(s32 a0) {
     return v1;
 }
 
-s32 func_ov003_020ffa24(void) {
+s32 CCommuCaptureContext::func_v16() {
     return !((struct Unkov003_020ffa44_6 * (*) (...)) func_ov003_020ffa44)()
                ? 0
                : ((struct Unk020b874c_2 *) &data_020b874c)[0].mUnk_64;
@@ -886,7 +886,7 @@ struct Unk020b8a94_2 {
     /* 02 */ u8 pad_02[0x222];
 };
 
-void func_ov003_020ffd38(s32 a0, s32 a1) {
+void CCommuCapturePlayer::func_v5(s32 a1) {
     struct Unk020b99f8_6 *v1;
 
     v1 = (*(struct Unk020b99f8_6 **) &data_020b99f8);
@@ -1461,7 +1461,8 @@ struct Unkov003_02113da0_3 {
 };
 
 extern u8 data_ov003_0211c8b0[];
-void func_ov003_020fff8c(struct Unkov003_020fff8c *a0) {
+void CSkyScene::func_v10() {
+    struct Unkov003_020fff8c *a0 = (struct Unkov003_020fff8c *) this;
     func_02002960((*(struct Unk020aa2d4_16 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211c910), 0x98,
                   data_ov003_0211c8b0);
     a0->mUnk_14 = &data_ov003_02123158;

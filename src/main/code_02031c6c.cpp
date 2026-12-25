@@ -379,7 +379,8 @@ struct Unk02032498Y {
     /* 19c */ s32 mUnk_19c;
 };
 
-void func_02032498(struct Unk02032498Y *a0) {
+void CEnvEffectGimickStorm::func_v6() {
+    struct Unk02032498Y *a0 = (struct Unk02032498Y *) this;
     s32 v1 __attribute__((aligned(4)));
 
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
@@ -549,7 +550,7 @@ void CEnvEffectGimickStorm::func_v9() {
     void *v1;
     void *v2;
 
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     v1 = mUnk_198;
     if (v1 != 0) {
         func_0200119c(v1);

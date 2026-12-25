@@ -64,10 +64,10 @@ struct Unk02009064_41 {
     /* 2c */ struct Unk02009064_41 *mUnk_2c;
 };
 
-void func_ov013_020d0c6c(struct Unkov013_020d0c6c *a0) {
-    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_14);
+void CSubMap003Scene::func_v12() {
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_14);
     func_02009094(&data_020aa770);
-    if (a0->mUnk_2454 == 0) {
+    if (mUnk_2454 == 0) {
         return;
     }
     func_0205f410(((u8 *) &data_020bd444));

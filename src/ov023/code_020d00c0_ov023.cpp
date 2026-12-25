@@ -622,8 +622,8 @@ void func_ov023_020d053c(struct Unkov023_020d053c *a0) {
     *(volatile s32 *) 0x4000540 = 1;
 }
 
-void func_ov023_020d0660(s32 a0) {
-    ((s32(*)(...)) func_ov023_020d0d94)(*(s32 *) ((u8 *) a0 + 0x14));
+void CWaterScene::func_v4() {
+    ((s32(*)(...)) func_ov023_020d0d94)(*(s32 *) ((u8 *) (s32) this + 0x14));
 }
 
 void CWaterScene::func_v7(s32 a1) {

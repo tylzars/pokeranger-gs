@@ -119,13 +119,13 @@ extern u8 data_020b9ea0[];
 extern u8 data_020ba260[];
 
 // non-matching: sched
-void func_0204856c(struct Unk0204856cY *a0) {
+void CCommuWireless::func_v19() {
     s32 v1 __attribute__((aligned(4)));
 
-    func_020487c8((struct Unk0204856c *) a0, 0);
+    func_020487c8((struct Unk0204856c *) this, 0);
     v1 = 0;
-    a0->mUnk_0a = v1;
-    a0->mUnk_244 = v1;
+    mUnk_0a = v1;
+    mUnk_244 = v1;
     (*(struct Unk0204856cX *) &data_020b874c).mUnk_01 = v1;
     while (v1 < 0xe) {
         ((s32(*)(...)) MI_CpuFill8)(&data_020b7ccc[v1], 0, 0xc0);
@@ -136,8 +136,8 @@ void func_0204856c(struct Unk0204856cY *a0) {
     ((s32(*)(...)) MI_CpuFill8)(data_020b9ce0, 0, 0x1c0);
     ((s32(*)(...)) MI_CpuFill8)(data_020b9ea0, 0, 0x3c0);
     ((s32(*)(...)) MI_CpuFill8)(data_020ba260, 0, 0x3c0);
-    ((UnkVirtuals *) a0)->func_v24(0);
-    ((UnkVirtuals *) a0)->func_v27(0);
+    func_v24(0);
+    func_v27(0);
     v1 = 0;
     data_020b9ac0.mUnk_04 = v1;
     data_020b9ac0.mUnk_02 = v1;
@@ -148,7 +148,7 @@ void func_0204856c(struct Unk0204856cY *a0) {
     data_020b9ac0.mUnk_00 = 0;
     data_020b9ac0.mUnk_08 = 0;
     data_020b7cc4 = 0;
-    ((CCommuDataManager *) a0)->CCommuDataManager::func_v19();
+    ((CCommuDataManager *) this)->CCommuDataManager::func_v19();
     func_0204b1a4(0);
     data_020b7cc8 = 0;
     func_020497f0(0);
@@ -238,13 +238,13 @@ struct Unk0204856cB_2 {
     /* 6c */ s32 (*mUnk_6c)(...);
 };
 
-void func_020486e4(struct Unk0204856c_3 *a0) {
-    ((UnkVirtuals *) a0)->func_v4();
-    if (((UnkVirtuals *) a0)->func_v2() == 0) {
+void CCommuWireless::func_v5() {
+    func_v4();
+    if (func_v2() == 0) {
         return;
     }
     ((struct Unk020b874c_10 *) &data_020b874c)[0].mUnk_04 = 1;
-    func_0204872c((struct Unk0204856c *) a0);
+    func_0204872c((struct Unk0204856c *) this);
 }
 
 s32 data_020b7cc8;

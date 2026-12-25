@@ -181,7 +181,8 @@ struct Unk020b61b0_29 {
 
 extern u8 data_ov025_020d27ac[];
 
-void func_ov025_020d0290(struct Unkov025_020d0290 *a0) {
+void CDoubleScreenScene::func_v10() {
+    struct Unkov025_020d0290 *a0 = (struct Unkov025_020d0290 *) this;
     func_02002960((*(struct Unk020aa2d4_12 **) &data_020aa2d4), 0, ((u8 *) &data_ov025_020d2824), 0x81,
                   data_ov025_020d27ac);
     a0->mUnk_14 = ((struct Unkov025_020d2b10_m *) &data_ov025_020d2b10);
@@ -287,8 +288,8 @@ void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0) {
     *(volatile s32 *) 0x4000540 = 1;
 }
 
-void func_ov025_020d049c(s32 a0) {
-    ((s32(*)(...)) func_ov025_020d07b8)(*(s32 *) ((u8 *) a0 + 0x14));
+void CDoubleScreenScene::func_v4() {
+    ((s32(*)(...)) func_ov025_020d07b8)(*(s32 *) ((u8 *) (s32) this + 0x14));
 }
 
 void CDoubleScreenScene::func_v7(s32 a1) {

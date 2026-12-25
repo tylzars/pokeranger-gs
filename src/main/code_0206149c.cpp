@@ -373,10 +373,10 @@ struct Unk02061ef8B {
     /* 5c */ s32 (*mUnk_5c)(...);
 };
 
-void func_02061ef8(struct Unk02061ef8_2 *a0) {
-    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_10);
-    func_02009094((struct Unk02009064 *) a0->mUnk_2398);
-    ((UnkVirtuals *) a0)->func_v23();
+void CMultiPlayMenuScene::func_v12() {
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_10);
+    func_02009094((struct Unk02009064 *) mUnk_2398);
+    func_v23();
 }
 
 void CMultiPlayMenuScene::func_v15() {

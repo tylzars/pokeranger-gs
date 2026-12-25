@@ -20,6 +20,7 @@
 #include "code_02085380.h"
 #include "main/code_0200148c.h"
 #include "ov027/code_020d68c0.h"
+#include "ov027/code_020db65c_types.h"
 
 void CRangerNetScene::func_v3() {
     CMultiPlayMenuScene::func_v3();
@@ -136,8 +137,8 @@ struct Unkov027_020df854Z {
     /* 2420 */ s32 mUnk_2420;
 };
 
-void func_ov027_020df854(struct Unkov027_020df854Z *a0) {
-    if (func_ov027_020d69bc((struct Unkov027_020d74e8Z *) a0->mUnk_2420) >= 0) {
+s32 CRangerNetScene::func_v26() {
+    if (func_ov027_020d69bc((struct Unkov027_020d74e8Z *) mUnk_2420) >= 0) {
         return;
     }
     WM_GetLinkLevel();

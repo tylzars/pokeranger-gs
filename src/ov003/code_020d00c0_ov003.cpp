@@ -122,10 +122,10 @@ struct Unkov003_020d02dcB {
     /* 38 */ s32 (*mUnk_38)(...);
 };
 
-void func_ov003_020d02dc(struct Unkov003_020d02dc *a0) {
+void CCaptureScene::func_v10() {
     func_ov003_020d00c0();
-    ((UnkVirtuals *) a0)->func_v14();
-    func_ov003_020d0304(a0);
+    func_v14();
+    func_ov003_020d0304(((struct Unkov003_020d02dc *) this));
 }
 
 struct Unk02002330_15 {

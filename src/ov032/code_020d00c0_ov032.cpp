@@ -239,21 +239,21 @@ struct Unkov032_020d0378W {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov032_020d0378(struct Unkov032_020d0378Z *a0) {
+void CDownloadMissionRestartScene::func_v10() {
     u32 v1;
 
-    a0->mUnk_10 = 0;
+    mUnk_10 = 0;
     v1 = (*(struct Unkov032_020d0378W *) &data_020bd32c)
              .mUnk_00->mUnk_32[(*(struct Unkov032_020d0378W *) &data_020bd32c).mUnk_04]
              .mUnk_00;
     if (v1 >= 0x2d && v1 <= 0x32) {
-        a0->mUnk_14 = v1 - 0x2d;
+        mUnk_14 = v1 - 0x2d;
     } else {
-        a0->mUnk_14 = -1;
+        mUnk_14 = -1;
         return;
     }
-    func_0205f364(((u8 *) &data_020bd3f4), a0->mUnk_14 + 0x2d);
-    a0->mUnk_10 = 0;
+    func_0205f364(((u8 *) &data_020bd3f4), mUnk_14 + 0x2d);
+    mUnk_10 = 0;
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
@@ -261,18 +261,18 @@ void func_ov032_020d0378(struct Unkov032_020d0378Z *a0) {
     func_0200910c(&data_020aa770, 0x10000f9);
     ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c8c();
     func_02009db0((s32 *) ((u8 *) &data_020aa7a0));
-    func_0200a894((struct Unk0200a910 *) &a0->mUnk_18);
-    a0->mUnk_18.mUnk_00 = 4;
-    a0->mUnk_18.func_0200a8b8(&a0->mUnk_18.mUnk_04, 0xb72, 0);
-    a0->mUnk_18.func_0200a8b8(&a0->mUnk_18.mUnk_20, 0xb71, 0);
-    a0->mUnk_18.func_0200a8b8(&a0->mUnk_18.mUnk_3c, 0xb73, 0);
+    func_0200a894((struct Unk0200a910 *) &mUnk_18);
+    mUnk_18.mUnk_00 = 4;
+    mUnk_18.func_0200a8b8(&mUnk_18.mUnk_04, 0xb72, 0);
+    mUnk_18.func_0200a8b8(&mUnk_18.mUnk_20, 0xb71, 0);
+    mUnk_18.func_0200a8b8(&mUnk_18.mUnk_3c, 0xb73, 0);
     DC_StoreAll();
-    a0->mUnk_18.func_0200a910(0, 0, 0);
-    a0->mUnk_18.func_0200a988(0, 0, 0);
-    a0->mUnk_18.func_0200aa00(0, 0, 0);
-    a0->mUnk_18.func_0200a8e0();
-    a0->mUnk_18.func_0200a8f0();
-    a0->mUnk_18.func_0200a900();
+    mUnk_18.func_0200a910(0, 0, 0);
+    mUnk_18.func_0200a988(0, 0, 0);
+    mUnk_18.func_0200aa00(0, 0, 0);
+    mUnk_18.func_0200a8e0();
+    mUnk_18.func_0200a8f0();
+    mUnk_18.func_0200a900();
 }
 
 void CDownloadMissionRestartScene::func_v12() {

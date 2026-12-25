@@ -103,7 +103,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     s32 v13;
 
     v1 = ((u8 *) &data_020b61b0);
-    func_ov030_020d2e7c((struct Unkov030_020d2e7c_2 *) a0, (s32) a1, (s32) a2);
+    ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v1((struct Unkov030_020d05e0 *) ((s32) a1), (s32) a2);
     v2 = a0->mUnk_04;
     switch (v2) {
         case 5:
@@ -220,7 +220,7 @@ s32 CSignMemoNewState::func_v8(struct Unkov030_020d4494B *a1) {
 }
 
 void CSignMemoNewState::func_v3() {
-    func_ov030_020d313c((struct Unkov030_020d313c_3 *) this);
+    CSignMemoInputState::func_v3();
 }
 
 void CSignMemoNewState::func_v16() {
@@ -437,7 +437,7 @@ void CSignMemoOverwriteState::func_v3() {
     if (v1 == 1) {
         func_0203ed2c((struct Unk0200cef8 *) &mUnk_c90);
     }
-    func_ov030_020d313c((struct Unkov030_020d313c_3 *) this);
+    CSignMemoInputState::func_v3();
 }
 
 struct Unkov030_020d44f4X {

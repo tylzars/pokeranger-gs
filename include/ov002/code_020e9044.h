@@ -81,7 +81,6 @@ struct Unkov002_020ffd3cB {
     /* 4 */ u8 mUnk_04[0x18];
 };
 
-s32 func_ov002_020e914c(struct Unkov002_020e914c *a0);
 void func_ov002_020e986c(s32 a0, struct Unk020b617c_13 *a1, s32 a2);
 void func_ov002_020e98a4(struct Unkov002_020e9214 *a0, struct Unk020b617c_13 *a1, struct Unkov002_020e98a4_15 *a2,
                          struct Unkov002_020e98a4_15 *a3);

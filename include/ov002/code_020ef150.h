@@ -183,11 +183,6 @@ struct Unkov002_020ef8e8Z {
 };
 
 void func_ov002_020ef150(struct Unkov002_020ef150C **a0, struct Unkov002_020ef150B *a1);
-s32 func_ov002_020ef430(struct Unkov002_020ef430Z *a0);
-s32 func_ov002_020ef478(struct Unkov002_020ef478Z *a0);
-s32 func_ov002_020ef4c8(struct Unkov002_020ef4c8Z *a0);
-s32 func_ov002_020ef518(struct Unkov002_020ef518Z *a0);
-void func_ov002_020ef5ec(s32 a0, s32 a1);
 void func_ov002_020ef5f8(struct Unkov002_020ef5f8C **a0, struct Unkov002_020ef5f8B *a1);
 s32 func_ov002_020ef8e8(struct Unkov002_020ef8e8Z *a0);
 s32 func_ov002_020ef930(struct Unkov002_020eddf0Z **a0);

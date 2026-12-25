@@ -981,7 +981,7 @@ struct Unkov002_021247b4 data_ov002_021247b4 = {0x42, 0xad};
 s32 data_ov002_021247bc[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
 s32 data_ov002_021247d8[7] = {0xb, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
 
-void func_ov002_02106f1c(struct Unkov002_02106f1cB **a0) {
+void CFieldUpperNormal::func_v14() {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
 
@@ -1033,7 +1033,7 @@ void func_ov002_02106f1c(struct Unkov002_02106f1cB **a0) {
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
-    ((UnkVirtuals *) a0)->func_v15();
+    func_v15();
     OS_WaitVBlankIntr();
     func_02009e60((u8 *) (sp1c));
 }
@@ -1447,7 +1447,8 @@ struct Unkov002_0210755cC {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-void func_ov002_0210755c(struct Unkov002_0210755c *a0, s32 a1, s32 a2) {
+void CFieldUpperNormal::func_v17(s32 a1, s32 a2) {
+    struct Unkov002_0210755c *a0 = (struct Unkov002_0210755c *) this;
     struct Unkov002_0210755cC **v1;
 
     a0->mUnk_23ec = a1;

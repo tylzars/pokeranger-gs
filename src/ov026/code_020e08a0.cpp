@@ -191,10 +191,10 @@ struct Unkov026_020e0c98Q {
     struct Unkov026_020e0c98Z *m[4];
 };
 
-void func_ov026_020e0c98(struct Unkov026_020e0c98X *a0) {
-    ((CMultiPlayMenuScene *) a0)->CMultiPlayMenuScene::func_v3();
-    ((s32(*)(...)) func_020182e8)(a0->mUnk_23c4);
-    if (a0->mUnk_2508 == 0) {
+void CMultiPlayQuestFailureScene::func_v3() {
+    ((CMultiPlayMenuScene *) this)->CMultiPlayMenuScene::func_v3();
+    ((s32(*)(...)) func_020182e8)(mUnk_23c4);
+    if (mUnk_2508 == 0) {
         return;
     }
     ((s32(*)(...)) G3X_Reset)();
@@ -202,9 +202,9 @@ void func_ov026_020e0c98(struct Unkov026_020e0c98X *a0) {
     ((s32(*)(...)) func_0200ce88)(v1);
     ((s32(*)(...)) func_0200cf88)(v1);
     for (s32 i = 0; i < 4; i++) {
-        Unkov026_020e0c98Q *q = (Unkov026_020e0c98Q *) a0;
+        Unkov026_020e0c98Q *q = (Unkov026_020e0c98Q *) this;
         if (q->m[i]) {
-            q->m[i]->mUnk_13c = a0->mUnk_2500;
+            q->m[i]->mUnk_13c = mUnk_2500;
             ((UnkVirtuals *) q->m[i])->func_v3();
         }
     }

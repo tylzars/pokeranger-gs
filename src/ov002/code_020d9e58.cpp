@@ -17,6 +17,7 @@
 #include "main/code_0205d0e8.h"
 #include "unk_virtuals.h"
 #include "main/code_02003060.h"
+#include "ov002/code_020ed988.h"
 
 struct Unkov002_0211fb68B_28 {
     /* 00 */ struct Unkov002_02118414 *mUnk_00[8];
@@ -568,7 +569,8 @@ struct Unkov002_020da07cC {
     /* 5c */ s32 (*mUnk_5c)(...);
 };
 
-void func_ov002_020da07c(struct Unkov002_020da07c *a0) {
+void CFieldTargetObject::func_v7() {
+    struct Unkov002_020da07c *a0 = (struct Unkov002_020da07c *) this;
     s32 v1;
     struct Unkov002_020da07cC **v2;
 

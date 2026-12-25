@@ -84,7 +84,7 @@ struct Unk020b61b0_26 {
     /* 40 */ s32 mUnk_40;
 };
 
-void func_ov028_020d1bd4(void) {
+void CDemoScene::func_v9() {
     func_0206512c();
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 1);
@@ -166,7 +166,8 @@ struct Unkov028_020d1f90Y {
     /* 14 */ struct Unkov028_020d1f90Z *mUnk_14;
 };
 
-void func_ov028_020d1f90(struct Unkov028_020d1f90Y *a0) {
+void CDemoScene::func_v14() {
+    struct Unkov028_020d1f90Y *a0 = (struct Unkov028_020d1f90Y *) this;
     FN **v1;
 
     func_02065930(0xe, ((u8 *) &data_ov028_020dceb4));

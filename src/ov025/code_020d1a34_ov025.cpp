@@ -28,6 +28,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02003060.h"
 #include "fixed_arctangent.h"
+#include "main/code_02010000.h"
 
 const u8 data_ov025_020d2634[4] = {0, 1, 0, 1};
 const u8 data_ov025_020d264c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};
@@ -85,7 +86,7 @@ class UnkStruct_02065970;
 
 void CDoubleScreenObject::func_v3() {
     func_0204f71c((struct Unk0204f71c_5 *) &mUnk_200);
-    func_0201071c((struct Unk0201071c_4 *) this);
+    CActor::func_v3();
 }
 
 struct Unkov025_020d1bf4 {
@@ -166,14 +167,16 @@ struct Unkov025_020d1cacZ {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov025_020d1cac(struct Unkov025_020d1cac *a0, struct Unkov025_020d1cacB *a1, s32 a2) {
+void CDoubleScreenObject::func_v12(struct Unk020031ac *a1, s32 a2) {
+    struct Unkov025_020d1cac *a0 = (struct Unkov025_020d1cac *) this;
+    struct Unkov025_020d1cacB *p1 = (struct Unkov025_020d1cacB *) a1;
     struct Unkov025_020d1cacZ *v1;
     s32 v2;
 
-    a0->mUnk_1e4 = a1->mUnk_00;
-    a0->mUnk_1e8 = a1->mUnk_04;
+    a0->mUnk_1e4 = p1->mUnk_00;
+    a0->mUnk_1e8 = p1->mUnk_04;
     v1 = (Unkov025_020d1cacZ *) (((UnkVirtuals *) a0)->func_v11());
-    v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
+    v2 = FX_Atan2Idx(p1->mUnk_04 - v1->mUnk_04, p1->mUnk_00 - v1->mUnk_00);
     a0->mUnk_1dc = a2;
     func_02013a88(a0->mUnk_b0, v2, a2);
     a0->mUnk_1d4 = 9;

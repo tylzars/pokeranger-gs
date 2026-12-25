@@ -1129,9 +1129,9 @@ struct Unkov003_0211290cB {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-void func_ov003_0211290c(struct Unkov003_0211290c *a0) {
-    ((UnkVirtuals *) a0)->func_v4();
-    a0->mUnk_10 = 0;
+void CSkyUpper::func_v9() {
+    func_v4();
+    mUnk_10 = 0;
 }
 
 s32 CSkyUpper::func_v3() {
@@ -1227,7 +1227,8 @@ struct Unkov003_02112ac4B {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-void func_ov003_02112ac4(struct Unkov003_02112ac4 *a0) {
+void CSkyUpper::func_v6() {
+    struct Unkov003_02112ac4 *a0 = (struct Unkov003_02112ac4 *) this;
     s32 v1;
 
     v1 = a0->mUnk_10;
@@ -1249,7 +1250,8 @@ struct Unkov003_02112af0B {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void func_ov003_02112af0(struct Unkov003_02112af0 *a0) {
+void CSkyUpper::func_v7() {
+    struct Unkov003_02112af0 *a0 = (struct Unkov003_02112af0 *) this;
     s32 v1;
 
     v1 = a0->mUnk_10;
@@ -1271,7 +1273,8 @@ struct Unkov003_02112b1cB {
     /* 28 */ s32 (*mUnk_28)(...);
 };
 
-void func_ov003_02112b1c(struct Unkov003_02112b1c *a0) {
+void CSkyUpper::func_v8() {
+    struct Unkov003_02112b1c *a0 = (struct Unkov003_02112b1c *) this;
     s32 v1;
 
     v1 = a0->mUnk_10;

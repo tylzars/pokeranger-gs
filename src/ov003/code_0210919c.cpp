@@ -538,7 +538,8 @@ struct Unkov003_02109d30Z {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov003_02109d30(struct Unkov003_02109d30 *a0) {
+void CSkyCaptureAddBrowserState::func_v3() {
+    struct Unkov003_02109d30 *a0 = (struct Unkov003_02109d30 *) this;
     struct Unkov003_02109d30C **v1;
     struct Unkov003_02109d30Z sp0;
     struct Unk020aa7d4_2 *pD = (struct Unk020aa7d4_2 *) &data_020aa7d4;

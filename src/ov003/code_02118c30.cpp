@@ -83,7 +83,8 @@ u8 data_ov003_0211dd6c[12] = "InitBase";
 u8 data_ov003_0211ddc4[28] = {0x53, 0x74, 0x61, 0x66, 0x66, 0x72, 0x6f, 0x6c, 0x6c, 0x43, 0x6f, 0x6e, 0x74, 0x65,
                               0x78, 0x74, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0};
 
-void func_ov003_02118c30(struct Unkov003_02118c30 *a0) {
+void CStaffrollContext::func_v5() {
+    struct Unkov003_02118c30 *a0 = (struct Unkov003_02118c30 *) this;
     struct Unkov003_02118c30E **v1;
     struct Unkov003_02118c30F **v2;
     struct Unkov003_02118c30G **v3;
@@ -196,9 +197,9 @@ struct Unkov003_02118e20B {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov003_02118e20(struct Unkov003_02118e20B **a0) {
+void CStaffrollContext::func_v2() {
     func_0202359c((struct Unk0202359cZ *) ((struct Unk020b6468_2 *) &data_020b6468));
-    ((UnkVirtuals *) a0)->func_v7();
+    func_v7();
 }
 
 struct Unkov003_02101ef8_2 {

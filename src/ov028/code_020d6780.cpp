@@ -24,7 +24,8 @@
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
 
-s32 func_ov028_020d6780(struct Unkov028_020d6780 *a0, s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Unk020291bcB *a2) {
+    struct Unkov028_020d6780 *a0 = (struct Unkov028_020d6780 *) this;
     a0->mUnk_e1f4 = a1 + (a0->mUnk_e1f0 = 5);
     for (s32 i = 0; (u32) i < 160; i++) {
         if (a0->mUnk_e19c[i >> 5] & (1 << (i & 0x1f))) {

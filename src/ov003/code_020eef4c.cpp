@@ -731,7 +731,8 @@ struct Unkov003_020f83d0_2 {
     /* 34 */ s32 mUnk_34;
 };
 
-void func_ov003_020ef2cc(struct Unkov003_020ef2cc *a0) {
+void CCapturePokemon::func_v26() {
+    struct Unkov003_020ef2cc *a0 = (struct Unkov003_020ef2cc *) this;
     s32 v2;
     struct Unkov003_020ef2ccB *v1;
 

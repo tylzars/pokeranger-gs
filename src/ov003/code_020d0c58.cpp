@@ -796,7 +796,7 @@ struct Unkov003_020d140c {
     /* 100 */ u8 mUnk_100[1];
 };
 
-void func_ov003_020d140c(struct Unkov003_020d140c *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
+void CCaptureCommandManage::func_v5(s32 a1, s32 a2, s32 a3, u16 a4) {
     struct Unkov003_020f0fa4_3 *v1;
     s32 v2;
     s32 v3;
@@ -812,16 +812,16 @@ void func_ov003_020d140c(struct Unkov003_020d140c *a0, s32 a1, s32 a2, s32 a3, u
     }
     v2 = v1->mUnk_4c.mUnk_19c;
     v3 = func_ov003_020f235c((struct Unkov003_020f0fa4_8 *) v1, a2, a3, a4);
-    v4 = a0->mUnk_100[a1];
+    v4 = mUnk_100[a1];
     if (v4 == 0) {
-        a0->mUnk_e0[a1] = (s16) v3;
-        a0->mUnk_100[a1] = 1;
+        mUnk_e0[a1] = (s16) v3;
+        mUnk_100[a1] = 1;
     } else if (v4 < 7) {
-        v5 = a0->mUnk_e0;
+        v5 = mUnk_e0;
         v5[a1] = v5[a1] + v3;
     }
     if (v2 != v1->mUnk_4c.mUnk_19c) {
-        a0->mUnk_100[a1] = 7;
+        mUnk_100[a1] = 7;
     }
 }
 

@@ -566,7 +566,8 @@ struct Unk020ab4a0_6 {
     /* 14 */ void *mUnk_14;
 };
 
-void func_ov003_0210f474(struct Unkov003_0210f474 *a0) {
+void CSkyEnvEffect::func_v3() {
+    struct Unkov003_0210f474 *a0 = (struct Unkov003_0210f474 *) this;
     struct Unk0200fe58C_3 *v1;
     s32 v2;
     s32 v3;

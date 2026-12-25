@@ -634,7 +634,8 @@ static inline struct Unkov003_020ddbf0X *func_ov003_020ddbf0_find(struct Unkov00
 }
 
 // non-matching: regs
-void func_ov003_020ddbf0(struct Unkov003_020ddbf0W *a0, s32 a1, s32 a2) {
+void CCapturePlayer::func_v12(s32 a1, s32 a2) {
+    struct Unkov003_020ddbf0W *a0 = (struct Unkov003_020ddbf0W *) this;
     s32 v1;
     struct Unkov003_020ddbf0Y *v2;
     s32 v3;

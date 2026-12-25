@@ -202,7 +202,7 @@ void func_0202b3ec(struct Unk0202b3ec *a0, struct Unk0202b3ecB *a1) {
 void CEnvEffectEncounter::func_v9() {
     void *v1;
 
-    func_02029150((struct Unk02029150Y *) this);
+    CEnvEffectBase::func_v9();
     v1 = mUnk_104;
     if (v1 != 0) {
         func_0200119c(v1);
@@ -614,7 +614,8 @@ extern const s32 data_0209bf10[];
 extern const s32 data_0209bf3c[];
 
 // non-matching: regs, sched
-void func_0202be24(struct Unk0202be24 *a0) {
+void CEnvEffectLenzFlare::func_v27(s32 a1) {
+    struct Unk0202be24 *a0 = (struct Unk0202be24 *) this;
     s32 v1;
     struct Unk0202be24D *v2;
     s32 v3;

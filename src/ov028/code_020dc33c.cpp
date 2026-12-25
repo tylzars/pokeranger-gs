@@ -167,7 +167,8 @@ extern u8 data_ov028_020dd6bc[];
 extern u8 data_ov028_020dd6d0[];
 extern u8 data_ov028_020dd6dc[];
 
-void func_ov028_020dc7f4(struct Unkov028_020dc7f4X *a0) {
+void CGameTitleScene::func_v10() {
+    struct Unkov028_020dc7f4X *a0 = (struct Unkov028_020dc7f4X *) this;
     func_02002960((void *) (*(s32 *) &data_020aa2d4), 0, (void *) data_ov028_020dd6bc, 0x36,
                   (void *) data_ov028_020dd654);
     CDemoContext *gp;

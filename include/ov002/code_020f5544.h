@@ -78,12 +78,8 @@ struct Unkov002_020f61b8Z {
 };
 
 s32 func_ov002_020f5544(struct Unkov002_020f489c *a0);
-s32 func_ov002_020f56a8(void);
-s32 func_ov002_020f5750(void);
-s32 func_ov002_020f5758(void);
 void func_ov002_020f5760(void);
 void func_ov002_020f5764(void);
-s32 func_ov002_020f5768(void);
 s32 func_ov002_020f5808(struct Unkov002_020f5808Z *a0);
 void func_ov002_020f5830(void);
 s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0);

@@ -18,6 +18,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0200c14c.h"
 #include "registers.h"
+#include "main/code_02010000.h"
 
 const u8 data_ov023_020d8884[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
 const u8 data_ov023_020d889c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};
@@ -763,7 +764,7 @@ void func_ov023_020d5b84(struct Unk0201071c_2 *a0) {
     s32 v7;
     s32 v8;
 
-    ((s32(*)(...)) func_0201071c)(a0);
+    ((CActor *) a0)->CActor::func_v3();
     if (((s32) a0->mUnk_1d8.mUnk_00 & 4) == 0) {
         return;
     }

@@ -250,9 +250,9 @@ struct Unk0201aee8B {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_0201aee8(struct Unk0201aee8B **a0) {
-    func_0200b2c0((struct Unk0200b2c0_2 *) (a0 + 13));
-    ((UnkVirtuals *) a0)->func_v3();
+void CMenuExtObj::func_v2() {
+    func_0200b2c0((struct Unk0200b2c0_2 *) (((struct Unk0201aee8B **) this) + 13));
+    func_v3();
 }
 
 void CMenuExtObj::func_v3() {

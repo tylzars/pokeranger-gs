@@ -154,6 +154,5 @@ void func_02011524(struct Unk02011524 *a0);
 void func_02011544(struct Unk020114d4 *a0, s32 a1);
 void func_02011558(struct Unk020114d4 *a0);
 void func_02011598(struct Unk02011598Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_02011668(struct Unk02011668 *a0);
 void func_02011854(struct Unk02011854 *a0);
 void func_02011884(struct Unk02011884_11 *a0, struct Unk02011884B *a1);

@@ -23,6 +23,7 @@
 #include "main/code_0201071c.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020ea8c0.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unk0200d140_2 {
     /* 00 */ s32 mUnk_00;
@@ -877,7 +878,8 @@ void func_ov002_020e9044(s32 a0, struct Unkov002_020da430 *a1, struct Unkov002_0
                         (s32) a2->mUnk_824);
 }
 
-s32 func_ov002_020e914c(struct Unkov002_020e914c *a0) {
+s32 CFieldPokemon::func_v38() {
+    struct Unkov002_020e914c *a0 = (struct Unkov002_020e914c *) this;
     return (s8) ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f);
 }
 

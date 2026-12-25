@@ -33,6 +33,7 @@
 #include "main/code_02059f14.h"
 #include "main/code_0205b768.h"
 #include "ov002/code_020d6408.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unkov002_02105924_7;
 struct Unkov002_02105abc_42;
@@ -945,7 +946,8 @@ struct Unkov002_020d7d20_2 {
 extern u8 data_ov002_02129248[];
 extern s32 data_ov002_02129918;
 
-void func_ov002_020d7d20(struct Unkov002_020d7d20_2 *a0) {
+void CFieldContext::func_v10() {
+    struct Unkov002_020d7d20_2 *a0 = (struct Unkov002_020d7d20_2 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -1178,19 +1180,19 @@ void func_ov002_020d7fd4(CFieldContext *a0) {
     func_ov002_020eccd4((struct Unkov002_020eccd4 *) data_ov002_021298dc);
 }
 
-void func_ov002_020d8200(struct Unkov002_020d4140_4 *a0, s32 a1, s32 a2) {
+void CFieldContext::func_v7(s32 a1, s32 a2, s32 a3) {
     struct Unkov002_020d8200Z *v1;
     s32 v2;
 
-    ((s32(*)(...)) func_ov002_020d7ed8)(a0, a1);
-    v1 = (Unkov002_020d8200Z *) (((UnkVirtuals *) a0)->func_v31());
+    ((s32(*)(...)) func_ov002_020d7ed8)(((struct Unkov002_020d4140_4 *) this), a1);
+    v1 = (Unkov002_020d8200Z *) (((UnkVirtuals *) this)->func_v31());
     ((s32(*)(...)) MIi_CpuClearFast)(0, v1, 0xac);
     (*(*(FN **) &data_020b7954))(((FN **) &data_020b7954), a1, a2, v1);
     v2 = a1 << 0x10;
     v1->mUnk_48 = v2 | 0x20000000;
     v1->mUnk_4c = v2 | 0x30000000;
-    ((UnkVirtuals *) a0)->func_v9(v1);
-    func_ov002_020d7fd4((CFieldContext *) a0);
+    ((UnkVirtuals *) this)->func_v9(v1);
+    func_ov002_020d7fd4((CFieldContext *) this);
 }
 
 struct Unkov002_020d828cZ {

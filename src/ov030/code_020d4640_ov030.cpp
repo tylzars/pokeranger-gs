@@ -176,7 +176,7 @@ void CSignMemoRegisterState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) 
     s32 v15;
 
     v1 = ((u8 *) &data_020b61b0);
-    func_ov030_020d2e7c((struct Unkov030_020d2e7c_2 *) a0, (s32) a1, (s32) a2);
+    ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v1((struct Unkov030_020d05e0 *) ((s32) a1), (s32) a2);
     v2 = a0->mUnk_04;
     switch (v2) {
         case 5:
@@ -263,7 +263,7 @@ s32 CSignMemoRegisterState::func_v8(struct Unkov030_020d4494B *a1) {
 }
 
 void CSignMemoRegisterState::func_v3() {
-    func_ov030_020d313c((struct Unkov030_020d313c_3 *) this);
+    CSignMemoInputState::func_v3();
 }
 
 void func_ov030_020d4cf4(void) {

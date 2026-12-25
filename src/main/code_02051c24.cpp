@@ -136,7 +136,8 @@ struct Unk020520d4 {
     /* 21c */ s32 mUnk_21c;
 };
 
-void func_020520d4(struct Unk020520d4 *a0) {
+void CActorEffect::func_v24() {
+    struct Unk020520d4 *a0 = (struct Unk020520d4 *) this;
     s32 v1;
 
     a0->mUnk_218 = ((CActor *) a0)->func_v11()->mUnk_00;
@@ -461,7 +462,7 @@ void CLineBase::func_v4(s32 a1, s32 a2) {
     p1->mUnk_04 = FX_SinCosTable_[(v7 << 1) + 1];
 }
 
-void func_0205282c(CLineBase *a0, s32 a1) {
+void CLineBase::func_v5(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -470,27 +471,27 @@ void func_0205282c(CLineBase *a0, s32 a1) {
 
     v1 = a1;
     v2 = v1 > 0;
-    v3 = a0->mUnk_08;
+    v3 = mUnk_08;
     if (v1 < 0) {
         v1 = -v1;
     }
     if (v3 < v1) {
-        a0->func_v6();
+        func_v6();
         return;
     }
     v4 = 0;
     while (v4 < v1) {
         if (v2 == 0) {
-            a0->mUnk_10 = a0->mUnk_10 - a0->func_v8(a0->mUnk_08 - 2);
+            mUnk_10 = mUnk_10 - func_v8(mUnk_08 - 2);
         } else {
-            a0->mUnk_10 = a0->mUnk_10 - a0->func_v8(0);
-            v6 = a0->mUnk_0c + 1;
-            a0->mUnk_0c = v6;
-            if (v6 >= a0->mUnk_04) {
-                a0->mUnk_0c = 0;
+            mUnk_10 = mUnk_10 - func_v8(0);
+            v6 = mUnk_0c + 1;
+            mUnk_0c = v6;
+            if (v6 >= mUnk_04) {
+                mUnk_0c = 0;
             }
         }
         v4++;
-        a0->mUnk_08 = a0->mUnk_08 - 1;
+        mUnk_08 = mUnk_08 - 1;
     }
 }

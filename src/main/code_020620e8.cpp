@@ -33,7 +33,7 @@ u8 data_020a9308[20] = "chapterex05%d.fsz";
 u8 data_020a931c[8] = "PRS:%s";
 
 // non-matching: size, frame
-void func_020620e8(void) {
+void CMultiPlayMenuScene::func_v18() {
     u8 sp1c[32];
     struct Unk02009e6c sp0;
 

@@ -171,7 +171,8 @@ struct Unkov002_020ffd74B {
     /* 30 */ s32 (*mUnk_30)(...);
 };
 
-void func_ov002_020ffd74(struct Unkov002_020f77c0 *a0) {
+void CFieldWildPokemonManage::func_v3() {
+    struct Unkov002_020f77c0 *a0 = (struct Unkov002_020f77c0 *) this;
     u32 v1;
     struct Unkov002_020f77c0C *v2;
     struct Unkov002_020ffd74B **v3;

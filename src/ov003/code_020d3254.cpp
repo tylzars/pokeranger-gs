@@ -1423,8 +1423,8 @@ s32 func_ov003_020d382c(CCaptureContext *a0) {
     return 0;
 }
 
-void func_ov003_020d38b8(CCaptureContext *a0) {
-    struct Unkov003_020d3254C *r = (struct Unkov003_020d3254C *) a0->func_v20();
+void CCaptureContext::func_v19() {
+    struct Unkov003_020d3254C *r = (struct Unkov003_020d3254C *) func_v20();
 
     r->mUnk_00 = func_ov003_020d1644();
     if (r->mUnk_00 == 0) {

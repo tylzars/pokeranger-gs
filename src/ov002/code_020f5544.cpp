@@ -492,7 +492,7 @@ s32 func_ov002_020f5670(struct Unkov002_020f5670 *a0, s32 a1) {
     return ((UnkVirtuals *) a0)->func_v7();
 }
 
-s32 func_ov002_020f56a8(void) {
+s32 CFieldTargetObjectTreasureEffect::func_v30() {
     return 0;
 }
 
@@ -1058,11 +1058,11 @@ s32 func_ov002_020f56b0(struct Unkov002_020f56b0B **a0, s32 a1) {
     return 0;
 }
 
-s32 func_ov002_020f5750(void) {
+s32 CFieldTargetObjectTreasureEffect::func_v34(s32 a1) {
     return 0;
 }
 
-s32 func_ov002_020f5758(void) {
+s32 CFieldTargetObjectTreasureEffect::func_v35(s32 a1) {
     return 0;
 }
 
@@ -1070,7 +1070,7 @@ void func_ov002_020f5760(void) {}
 
 void func_ov002_020f5764(void) {}
 
-s32 func_ov002_020f5768(void) {
+s32 CFieldTargetObjectTreasureEffect::func_v53(s32 a1, s32 a2) {
     return 0;
 }
 
@@ -1608,8 +1608,8 @@ struct Unkov002_020f6180B {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-void func_ov002_020f6180(struct Unkov002_020f6180B **a0) {
-    ((UnkVirtuals *) a0)->func_v53(0, -1);
+void CFieldTargetObjectFallVertical::func_v39() {
+    func_v53(0, -1);
 }
 
 struct Unkov002_020f619cB {
@@ -1617,8 +1617,8 @@ struct Unkov002_020f619cB {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-void func_ov002_020f619c(struct Unkov002_020f619cB **a0) {
-    ((UnkVirtuals *) a0)->func_v53(0, -1);
+void CFieldTargetObjectFallVertical::func_v40() {
+    func_v53(0, -1);
 }
 
 s32 func_ov002_020f61b8(struct Unkov002_020f61b8Z *a0, s32 a1) {

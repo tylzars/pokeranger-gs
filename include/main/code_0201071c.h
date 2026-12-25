@@ -122,7 +122,6 @@ struct Unk02010a20T {
     /* f9 */ u8 mUnk_f9;
 };
 
-void func_0201071c(struct Unk0201071c_4 *a0);
 void func_02010938(struct Unk02010938_2 *a0);
 void func_02010968(void *a0, s32 a1);
 void func_02010980(CActor *a0, struct Unk02010980_2 *a1);

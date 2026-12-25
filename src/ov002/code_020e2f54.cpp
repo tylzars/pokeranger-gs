@@ -538,15 +538,16 @@ struct Unkov002_020e3928 {
     /* 1f2c */ s32 mUnk_1f2c;
 };
 
-void func_ov002_020e3928(s32 a0, struct Unkov002_020e3928 *a1) {
+void CFieldRestartState::func_v1(CFieldContext *a1, s32 a2) {
+    struct Unkov002_020e3928 *p1 = (struct Unkov002_020e3928 *) a1;
     if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_5 *) &data_020b61b0), 0) != 0) {
         return;
     }
     if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_5 *) &data_020b61b0), 1) != 0) {
         return;
     }
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = 1;
+    if (p1->mUnk_1f2c < 0) {
+        p1->mUnk_1f2c = 1;
     }
 }
 

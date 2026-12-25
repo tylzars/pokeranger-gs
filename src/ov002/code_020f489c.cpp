@@ -20,40 +20,42 @@
 #include "ov002/code_0210f240.h"
 #include "unk_virtuals.h"
 
-void func_ov002_020f489c(struct Unkov002_020f489cY *a0, s32 a1, s32 a2) {
+void CFieldTargetObjectTreasureBox::func_v50(void *a1, s32 a2, s32 a3) {
+    s32 p1 = (s32) a1;
     s32 v1;
 
-    v1 = a0->mUnk_858;
+    v1 = mUnk_858;
     if (v1 == 2 || v1 == 6) {
-        ((CFieldTargetObjectTreasureBox *) a0)->func_ov002_020f4d20();
+        ((CFieldTargetObjectTreasureBox *) this)->func_ov002_020f4d20();
     }
-    if (a2 == ((UnkVirtuals *) a0)->func_v52()) {
+    if (a2 == ((UnkVirtuals *) this)->func_v52()) {
         return;
     }
     switch (a2) {
         case 0:
-            ((UnkVirtuals *) a0)->func_v35(-1);
+            ((UnkVirtuals *) this)->func_v35(-1);
             break;
         case 1:
-            if (((UnkVirtuals *) a0)->func_v52() == 2) {
+            if (((UnkVirtuals *) this)->func_v52() == 2) {
                 return;
             }
-            ((UnkVirtuals *) a0)->func_v33(func_ov002_020f5544((struct Unkov002_020f489c *) a0));
+            ((UnkVirtuals *) this)->func_v33(func_ov002_020f5544((struct Unkov002_020f489c *) this));
             break;
         case 2:
-            ((UnkVirtuals *) a0)->func_v34(-1);
+            ((UnkVirtuals *) this)->func_v34(-1);
             break;
         case 3:
-            if (((UnkVirtuals *) a0)->func_v52() == 2) {
+            if (((UnkVirtuals *) this)->func_v52() == 2) {
                 return;
             }
-            ((UnkVirtuals *) a0)->func_v62(func_ov002_020f5544((struct Unkov002_020f489c *) a0));
+            ((UnkVirtuals *) this)->func_v62(func_ov002_020f5544((struct Unkov002_020f489c *) this));
             break;
     }
 }
 
-void func_ov002_020f4994(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0X *a1) {
-    func_ov002_020f49a0(a0, a1);
+void CFieldTargetObjectTreasureBox::func_v49(void *a1, s32 a2) {
+    struct Unkov002_020f49a0X *p1 = (struct Unkov002_020f49a0X *) a1;
+    func_ov002_020f49a0(((struct Unkov002_020f49a0Y *) this), p1);
 }
 
 void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0X *a1) {
@@ -186,10 +188,10 @@ s32 func_ov002_020f4a64(struct Unkov002_020f4a64Y *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-s32 func_ov002_020f4ccc(struct Unkov002_020f4cccZ *a0) {
+s32 CFieldTargetObjectTreasureBox::func_v52() {
     s32 v1;
 
-    v1 = a0->mUnk_858;
+    v1 = mUnk_858;
     switch (v1) {
         case 0:
             return 0;

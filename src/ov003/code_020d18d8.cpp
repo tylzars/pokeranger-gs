@@ -629,14 +629,14 @@ extern u8 data_ov003_0211a870[];
 extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
 
-void func_ov003_020d1ca0(struct Unkov003_020d1ca0 *a0, s32 a1) {
-    a0->mUnk_50 = a1;
-    ((UnkVirtuals *) a0)->func_v10();
+void CCaptureContext::func_v2(s32 a1) {
+    mUnk_50 = a1;
+    func_v10();
     func_0200e4f0((struct Unk0200e724Z *) ((struct Unkov003_0211e4dc_16 *) &data_ov003_0211e4dc), 0x80);
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e4a4, 0x40);
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e46c, 8);
-    ((CCaptureContext *) a0)->func_ov003_020d1d38();
-    ((UnkVirtuals *) a0)->func_v11();
+    ((CCaptureContext *) this)->func_ov003_020d1d38();
+    func_v11();
     func_02002960((*(struct Unk020aa2d4_10 **) &data_020aa2d4), 1, data_ov003_0211aa88, 0xbb, data_ov003_0211a870);
 }
 

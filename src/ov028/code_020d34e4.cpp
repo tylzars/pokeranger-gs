@@ -912,7 +912,8 @@ struct Unkov028_020d40c8D {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-void func_ov028_020d40c8(struct Unkov028_020d40c8 *a0) {
+void CDemoObjectManage::func_v3() {
+    struct Unkov028_020d40c8 *a0 = (struct Unkov028_020d40c8 *) this;
     struct Unkov028_020d233c_7 *v1;
     u32 v2;
     u32 v7;

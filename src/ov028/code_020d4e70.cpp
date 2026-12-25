@@ -20,6 +20,7 @@
 #include "code_02079d64.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020d6408.h"
+#include "main/code_02010000.h"
 
 void func_ov028_020d4e70(struct Unkov028_020d3228 *a0, s32 a1, s32 a2) {
     if (a2 == 0) {
@@ -585,7 +586,7 @@ void func_ov028_020d54d8(struct Unk0201071c_4 *a0) {
         ((s32(*)(...)) func_0200ce9c)(((struct Unk020ab4a0_16 *) &data_020ab4a0), a0->mUnk_1d8.mUnk_04.mUnk_24);
         return;
     }
-    ((s32(*)(...)) func_0201071c)(a0);
+    ((CActor *) a0)->CActor::func_v3();
 }
 
 void func_ov028_020d5664(struct Unkov028_020d5664 *a0, s32 a1, s32 a2, s32 a3, struct Unk0201071cF *a4, s32 a5) {
@@ -796,7 +797,6 @@ struct Unkov028_020d5854Z {
     /* 00 */ s32 pad_00[2];
     /* 08 */ s32 (*mUnk_08)(...);
 };
-
 
 // non-matching: regs
 struct Unkov028_020d59a0Z *func_ov028_020d5854(s32 a0, s32 a1) {

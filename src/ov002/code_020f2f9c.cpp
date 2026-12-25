@@ -34,8 +34,9 @@ s32 func_ov002_020f2fc4(void) {
 
 void func_ov002_020f2fcc(void) {}
 
-void func_ov002_020f2fd0(void *a0, struct Unkov002_020f3188X *a1) {
-    func_ov002_020f2fdc((struct Unkov002_020f2fdcY *) a0, (struct Unkov002_020f3188X *) a1);
+void CFieldTargetObjectElectricFloor::func_v49(void *a1, s32 a2) {
+    struct Unkov002_020f3188X *p1 = (struct Unkov002_020f3188X *) a1;
+    func_ov002_020f2fdc((struct Unkov002_020f2fdcY *) this, (struct Unkov002_020f3188X *) p1);
 }
 
 struct Unkov002_020f2fdcZ {
@@ -128,9 +129,9 @@ void func_ov002_020f32bc(struct Unkov002_020f32bcZ *a0, s32 a1, s32 a2, s32 a3, 
     a0->mUnk_930 = 0;
 }
 
-s32 func_ov002_020f3308(struct Unkov002_020ee09c *a0, s32 a1) {
-    if (a0->mUnk_858 != a1) {
-        a0->mUnk_858 = a1;
+s32 CFieldTargetObjectElectricFloor::func_v53(s32 a1, s32 a2) {
+    if (mUnk_858 != a1) {
+        mUnk_858 = a1;
     }
     return 0;
 }
@@ -281,16 +282,16 @@ void func_ov002_020f331c(struct Unkov002_020f2fdc *a0, s32 a1, s32 a2) {
     func_02023a98((struct Unk02023a98 *) &data_020b6468, (struct Unk02023088_7 *) &sp0);
 }
 
-void func_ov002_020f3380(struct Unkov002_020ee09c *a0) {
-    func_ov002_020f33a4(a0);
+s32 CFieldTargetObjectElectricFloor::func_v35(s32 a1) {
+    func_ov002_020f33a4(((struct Unkov002_020ee09c *) this));
 }
 
-void func_ov002_020f338c(struct Unkov002_020ee09c *a0) {
-    func_ov002_020f33a4(a0);
+void CFieldTargetObjectElectricFloor::func_v39() {
+    func_ov002_020f33a4(((struct Unkov002_020ee09c *) this));
 }
 
-void func_ov002_020f3398(struct Unkov002_020ee09c *a0) {
-    func_ov002_020f33a4(a0);
+void CFieldTargetObjectElectricFloor::func_v40() {
+    func_ov002_020f33a4(((struct Unkov002_020ee09c *) this));
 }
 
 struct Unkov002_020f33a4X {
@@ -485,7 +486,7 @@ void CFieldTargetObjectThrowRock::func_v2(s32 a1) {
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) this) + 0x78))(this, a1);
 }
 
-s32 func_ov002_020f3534(void) {
+s32 CFieldTargetObjectThrowRock::func_v30() {
     return 0;
 }
 

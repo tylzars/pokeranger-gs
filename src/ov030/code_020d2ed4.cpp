@@ -228,7 +228,8 @@ struct Unkov030_020d313cC {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov030_020d313c(struct Unkov030_020d313c_3 *a0) {
+void CSignMemoInputState::func_v3() {
+    struct Unkov030_020d313c_3 *a0 = (struct Unkov030_020d313c_3 *) this;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;

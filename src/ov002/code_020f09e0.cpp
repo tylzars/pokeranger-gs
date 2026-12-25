@@ -976,7 +976,8 @@ void func_ov002_020f10c4(struct Unkov002_020f10c4 *a0, struct Unkov002_020f10c4E
     ((UnkVirtuals *) a0)->func_v33(0xb);
 }
 
-s32 func_ov002_020f11c4(struct Unkov002_020edc20 *a0, s32 a1, s32 a2) {
+s32 CFieldTargetObjectStayRock::func_v53(s32 a1, s32 a2) {
+    struct Unkov002_020edc20 *a0 = (struct Unkov002_020edc20 *) this;
     s32 r = func_ov002_020ee290((struct Unkov002_020edc20_4 *) a0, a1, a2);
     if (r == 0) {
         return r;

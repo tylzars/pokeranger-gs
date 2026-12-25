@@ -11,6 +11,7 @@
 #include "fixed_arctangent.h"
 #include "unk_virtuals.h"
 #include "main/code_0205d0e8.h"
+#include "main/code_02055f40.h"
 
 struct Unkov002_020feddcZ {
     /* 00 */ s32 pad_00[11];
@@ -842,7 +843,8 @@ void func_ov002_020ff26c(struct Unkov002_020ff26c *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_ov002_020ff298(struct Unkov002_020e914c *a0, s32 a1) {
+void CFieldWildPokemon::func_v36(s32 a1) {
+    struct Unkov002_020e914c *a0 = (struct Unkov002_020e914c *) this;
     s32 v1;
     s32 v2;
 
@@ -1403,7 +1405,8 @@ struct Unkov002_020ff558B {
     /* c0 */ s32 (*mUnk_c0)(...);
 };
 
-void func_ov002_020ff558(struct Unkov002_020ff558 *a0, s32 a1) {
+void CFieldWildPokemon::func_v50(s32 a1) {
+    struct Unkov002_020ff558 *a0 = (struct Unkov002_020ff558 *) this;
     s32 v1;
 
     v1 = (a0->mUnk_7dc & 4) != 0;

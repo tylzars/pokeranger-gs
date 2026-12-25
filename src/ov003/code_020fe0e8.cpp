@@ -1821,7 +1821,7 @@ void CCommuCaptureScene::func_v10() {
     CCaptureScene::func_v10();
 }
 
-void func_ov003_020fe56c(void) {
+void CCommuCaptureScene::func_v12() {
     func_ov003_020d0478();
 }
 
@@ -2266,7 +2266,8 @@ struct Unkov003_020feaf8B {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-void func_ov003_020feaf8(struct Unkov003_020d0734 *a0) {
+void CCommuCaptureScene::func_v3() {
+    struct Unkov003_020d0734 *a0 = (struct Unkov003_020d0734 *) this;
     struct Unkov003_020feaf8B **v1;
 
     ((CCaptureScene *) a0)->CCaptureScene::func_v3();
@@ -2278,8 +2279,8 @@ void func_ov003_020feaf8(struct Unkov003_020d0734 *a0) {
     (*v1)->mUnk_18(v1);
 }
 
-void func_ov003_020feb24(CCaptureScene *a0) {
-    a0->CCaptureScene::func_v4();
+void CCommuCaptureScene::func_v4() {
+    CCaptureScene::func_v4();
 }
 
 void CCommuCaptureScene::func_v7(s32 a1) {

@@ -106,14 +106,14 @@ struct Unkov003_020f352cY {
     /* 21a */ u8 mUnk_21a;
 };
 
-void func_ov003_020f352c(struct Unkov003_020f352c *a0, s32 a1) {
+void CCapturePokemonManage::func_v6(s32 a1) {
     void *v2;
     struct Unkov003_020f352cY *v3;
     u8 sp0[8];
 
-    a0->mUnk_1e = 0;
-    ((CFieldActorManage *) a0)->CActorManage::func_v6(a1);
-    func_02012f04((struct Unk02012f04_2 *) sp0, (struct Unk02012f04B_2 *) a0);
+    mUnk_1e = 0;
+    ((CFieldActorManage *) this)->CActorManage::func_v6(a1);
+    func_02012f04((struct Unk02012f04_2 *) sp0, (struct Unk02012f04B_2 *) this);
     struct Unkov003_020f352cY *v1 = (struct Unkov003_020f352cY *) func_02012f54((struct Unk02012f04_2 *) sp0);
     if (!v1) {
         return;
@@ -124,7 +124,7 @@ void func_ov003_020f352c(struct Unkov003_020f352c *a0, s32 a1) {
             func_ov003_020f1d14((struct Unkov003_020f0fa4Z *) v1);
             v3 = v1;
             ((UnkVirtuals *) v3)->func_v27();
-            ((UnkVirtuals *) a0)->func_v5(v1);
+            ((UnkVirtuals *) this)->func_v5(v1);
         }
         v1 = (struct Unkov003_020f352cY *) func_02012f54((struct Unk02012f04_2 *) v2);
     } while (v1);

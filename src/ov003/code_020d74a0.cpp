@@ -288,7 +288,7 @@ struct Unkov003_020d79acZ {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_ov003_020d79ac(void) {
+void CCaptureUpperResultScreen::func_v3() {
     u8 sp1c[32];
     struct Unkov003_020d79acZ sp0;
 
@@ -988,7 +988,8 @@ struct Unk020b617c_37 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-void func_ov003_020d7a90(struct Unkov003_020d7a90 *a0) {
+void CCaptureUpperResultScreen::func_v4() {
+    struct Unkov003_020d7a90 *a0 = (struct Unkov003_020d7a90 *) this;
     a0->mUnk_239c = 0;
     a0->mUnk_23a0 = 0;
     a0->mUnk_2394 = (int) (func_0200910c((void *) &data_020aa770, 0x10000e9));
@@ -1030,7 +1031,8 @@ struct Unkov003_020d7b54X {
     /* 2440 */ struct Unkov003_020d7b54Z *mUnk_2440;
 };
 
-s32 func_ov003_020d7b54(struct Unkov003_020d7b54X *a0) {
+s32 CCaptureUpperResultScreen::func_v5() {
+    struct Unkov003_020d7b54X *a0 = (struct Unkov003_020d7b54X *) this;
     s32 v1;
     s32 v3;
     struct Unkov003_020d7b54Y *v4;

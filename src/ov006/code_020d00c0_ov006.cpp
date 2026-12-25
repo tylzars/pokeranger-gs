@@ -171,7 +171,7 @@ struct Unk020b61b0_31 {
     /* 40 */ s32 mUnk_40;
 };
 
-s32 func_ov006_020d047c(struct Unkov006_020d047c *a0) {
+s32 CCommuErrorMessageScene::func_v2() {
     void *v1;
     struct Unk020b61b0_31 *v2;
     s32 v3;
@@ -179,25 +179,25 @@ s32 func_ov006_020d047c(struct Unkov006_020d047c *a0) {
     v1 = ((u8 *) &data_020b4da4);
     v2 = ((struct Unk020b61b0_31 *) &data_020b61b0);
     func_0201d5b4((u8 *) v1);
-    v3 = a0->mUnk_10;
+    v3 = mUnk_10;
     switch (v3) {
         case 0:
             ((s32(*)(...)) func_020224f0)(v2, 0, 0x1e, 1);
             func_020224f0(v2, 1, 0x1e, 1);
             func_0201cccc((void *) v1, (struct Unk02026704Y *) 0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
-            a0->mUnk_10 = 1;
+            mUnk_10 = 1;
             break;
         case 1:
             if (func_0201ceac((struct Unk0201ceacY *) v1) == 0) {
                 func_0201cec8((struct Unk02006d08 *) v1);
-                a0->mUnk_10 = 2;
+                mUnk_10 = 2;
                 func_02022538((s32) v2, (s32) 0, (s32) 0x1e, (s32) 1);
                 func_02022538((s32) v2, (s32) 1, (s32) 0x1e, (s32) 1);
             }
             break;
         case 2:
             if (func_02022664((struct Unk02022610 *) v2, 0) == 0) {
-                a0->mUnk_10 = 3;
+                mUnk_10 = 3;
             }
             break;
         case 3:

@@ -500,7 +500,8 @@ struct Unk02041140 {
     /* 98 */ s32 mUnk_98;
 };
 
-s32 func_02041140(struct Unk02041140 *a0) {
+s32 CFieldUpperMap::func_v9() {
+    struct Unk02041140 *a0 = (struct Unk02041140 *) this;
     s32 v1;
 
     v1 = a0->mUnk_38 == 5;

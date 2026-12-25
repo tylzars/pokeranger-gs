@@ -552,7 +552,8 @@ struct Unk02006a6c {
     /* 18 */ u8 mUnk_18[0x4];
 };
 
-void func_02006a6c(struct Unk02006a6c *a0, s32 a1, s32 a2, s32 a3) {
+void CBGText::func_v5(s32 a1, s32 a2, s32 a3) {
+    struct Unk02006a6c *a0 = (struct Unk02006a6c *) this;
     func_02007a30((s32) a0->mUnk_18, (struct Unk02007a30 *) (a1 * 0x3c + a0->mUnk_04 + 0x18), (const s8 *) a2,
                   (s32) a3);
 }
@@ -583,7 +584,8 @@ struct Unk02006ab4W {
     /* 14 */ s32 mUnk_14;
 };
 
-void func_02006ab4(struct Unk02006ab4W *a0, s32 a1, s32 a2) {
+void CBGText::func_v7(s32 a1, s32 a2) {
+    struct Unk02006ab4W *a0 = (struct Unk02006ab4W *) this;
     struct Unk02006ab4Y *v1;
 
     if (a1 >= a0->mUnk_14) {

@@ -153,7 +153,8 @@ struct Unk02029150Y {
     /* 50 */ s32 mUnk_50;
 };
 
-void func_02029150(struct Unk02029150Y *a0) {
+void CEnvEffectBase::func_v9() {
+    struct Unk02029150Y *a0 = (struct Unk02029150Y *) this;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -186,19 +187,20 @@ static inline void func_020291bc_inline(s32 a, s32 b, s32 c) {
     reg_G3_MTX_TRANS = c;
 }
 
-s32 func_020291bc(CEnvEffectBase *a0, s32 a1, struct Unk02023f64 *a2) {
+s32 CEnvEffectBase::func_v2(s32 a1, struct Unk020291bcB *p2) {
+    struct Unk02023f64 *a2 = (struct Unk02023f64 *) p2;
     struct Unk02023f64 v __attribute__((aligned(4)));
 
     reg_G3_MTX_RESTORE = 0;
-    if (a0->mUnk_18 == 1) {
+    if (mUnk_18 == 1) {
         s32 y = a2->mUnk_04;
         v.mUnk_00 = (a2->mUnk_00 >> 12) - 128;
         v.mUnk_04 = (y >> 12) - 96;
-        func_020291bc_inline(v.mUnk_00, v.mUnk_04, a1 + a0->mUnk_58);
+        func_020291bc_inline(v.mUnk_00, v.mUnk_04, a1 + mUnk_58);
     } else {
-        func_020291bc_inline(0, 0, a1 + a0->mUnk_58);
+        func_020291bc_inline(0, 0, a1 + mUnk_58);
     }
-    return a0->mUnk_58;
+    return mUnk_58;
 }
 
 struct Unk02029238 {
@@ -449,7 +451,8 @@ void func_02029678(struct Unk02029678 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5
     a0->mUnk_9a = a0->mUnk_94 / 2;
 }
 
-void func_020296f4(struct Unk020296f4 *a0, s32 a1, s32 a2, s32 a3) {
+void CEnvEffectBase::func_v26(s32 a1, s32 a2, s32 a3) {
+    struct Unk020296f4 *a0 = (struct Unk020296f4 *) this;
     if (a1 > 31 || a1 < 0) {
         a1 = 31;
     }

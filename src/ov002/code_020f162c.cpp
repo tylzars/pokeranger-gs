@@ -16,6 +16,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_02003060.h"
 #include "ov002/code_020f09e0.h"
+#include "ov002/code_020f22d8.h"
 
 u8 data_ov002_02122e4c[20] = "sFallCrumbledFloor";
 
@@ -195,16 +196,17 @@ s32 func_ov002_020f1914(struct Unkov002_020edc20_3 *a0, s32 a1) {
     return 0;
 }
 
-s32 func_ov002_020f1978(struct Unkov002_020eddf0Z **a0) {
-    return func_ov002_020eddf0(a0, 0x1e8) != 0;
+s32 CFieldTargetObjectPokeSwitch::func_v33(s32 a1) {
+    return ((CFieldTargetObject *) ((struct Unkov002_020eddf0Z **) this))->CFieldTargetObject::func_v33(0x1e8) != 0;
 }
 
-s32 func_ov002_020f1994(struct Unkov002_020ede30Z **a0) {
-    return func_ov002_020ede30(a0, -1) != 0;
+s32 CFieldTargetObjectPokeSwitch::func_v34(s32 a1) {
+    return ((CFieldTargetObject *) ((struct Unkov002_020ede30Z **) this))->CFieldTargetObject::func_v34(-1) != 0;
 }
 
-s32 func_ov002_020f19b0(struct Unkov002_020f19b0Z *a0) {
-    if (func_ov002_020ede70((struct Unkov002_020ede70Z **) a0, -1) != 0) {
+s32 CFieldTargetObjectPokeSwitch::func_v35(s32 a1) {
+    struct Unkov002_020f19b0Z *a0 = (struct Unkov002_020f19b0Z *) this;
+    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v35(-1) != 0) {
         if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
             a0->mUnk_830 = a0->mUnk_830 | 2;
         }
@@ -361,12 +363,12 @@ void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0) {
     }
 }
 
-s32 func_ov002_020f1de4(struct Unkov002_020ee290Y *a0, s32 a1, s32 a2) {
+s32 CFieldTargetObjectPokeSwitch::func_v53(s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = func_ov002_020ee290((struct Unkov002_020edc20_4 *) a0, a1, a2);
+    v1 = func_ov002_020ee290((struct Unkov002_020edc20_4 *) this, a1, a2);
     if (v1 != 0 && (a1 == 2 || a1 == 4 || a1 == 6)) {
-        func_ov002_020f1cb8(a0);
+        func_ov002_020f1cb8(((struct Unkov002_020ee290Y *) this));
     }
     return v1;
 }
@@ -409,12 +411,12 @@ struct Unkov002_020f1ef8Y {
     /* 1f14 */ s32 mUnk_1f14;
 };
 
-void func_ov002_020f1ef8(s32 a0) {
+void CFieldTargetObjectSuikunJump::func_v3() {
     struct Unkov002_020f1ef8Y *v1;
 
     v1 = (Unkov002_020f1ef8Y *) (data_ov002_021260e0);
     if (*(s8 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11(-1) + 0x83c) == 2 && v1->mUnk_1f14 == 1) {
-        ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v3();
+        ((CFieldTargetObject *) (s32) this)->CFieldTargetObject::func_v3();
     }
 }
 
@@ -449,12 +451,13 @@ struct Unkov002_020f202cD {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-void func_ov002_020f202c(struct Unkov002_020f202cC **a0, struct Unkov002_020f202cB *a1) {
-    UnkVirtuals *self = (UnkVirtuals *) a0;
-    if (self->func_v37(a1) != 0) {
+void CFieldTargetObjectDropItem::func_v49(void *a1, s32 a2) {
+    struct Unkov002_020f202cB *p1 = (struct Unkov002_020f202cB *) a1;
+    UnkVirtuals *self = (UnkVirtuals *) ((struct Unkov002_020f202cC **) this);
+    if (self->func_v37(p1) != 0) {
         return;
     }
-    s32 v1 = a1->mUnk_1f40;
+    s32 v1 = p1->mUnk_1f40;
     s32 found = 0;
     if (v1 != 0) {
         struct Unkov002_020f1a90_111 sp18;
@@ -471,12 +474,12 @@ void func_ov002_020f202c(struct Unkov002_020f202cC **a0, struct Unkov002_020f202
             }
         }
     } else {
-        P020f1a p = *(P020f1a *) ((UnkVirtuals *) ((UnkVirtuals *) a1)->func_v11(-1))->func_v11();
+        P020f1a p = *(P020f1a *) ((UnkVirtuals *) ((UnkVirtuals *) p1)->func_v11(-1))->func_v11();
         sub020f1a(p, self);
         if (func_02003108(p.x, p.y) <= 0xc000) {
             found = 1;
         } else {
-            O020f1a *v5 = *(O020f1a **) ((u8 *) ((UnkVirtuals *) a1)->func_v13(-1) + 4);
+            O020f1a *v5 = *(O020f1a **) ((u8 *) ((UnkVirtuals *) p1)->func_v13(-1) + 4);
             if (v5 && v5->mUnk_04_0 != 0) {
                 P020f1a p2 = *(P020f1a *) ((UnkVirtuals *) v5)->func_v11();
                 sub020f1a(p2, self);
@@ -500,19 +503,20 @@ struct Unkov002_020f2254B {
     /* d0 */ s32 (*mUnk_d0)(...);
 };
 
-void func_ov002_020f2254(struct Unkov002_020f2254B **a0, s32 a1, s32 a2) {
-    if (a2 == ((UnkVirtuals *) a0)->func_v52()) {
+void CFieldTargetObjectDropItem::func_v50(void *a1, s32 a2, s32 a3) {
+    s32 p1 = (s32) a1;
+    if (a2 == func_v52()) {
         return;
     }
     switch (a2) {
         case 0:
-            ((UnkVirtuals *) a0)->func_v35(-1);
+            func_v35(-1);
             break;
         case 1:
-            ((UnkVirtuals *) a0)->func_v33(-1);
+            func_v33(-1);
             break;
         case 2:
-            ((UnkVirtuals *) a0)->func_v34(-1);
+            func_v34(-1);
             break;
     }
 }

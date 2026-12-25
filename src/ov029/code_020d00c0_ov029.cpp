@@ -276,7 +276,7 @@ struct Unkov029_020d07c8Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_ov029_020d07c8(void) {
+void CMultiPlayToFieldScene::func_v9() {
     struct Unk02009e34 sp20;
     Unk02009e6c sp4;
 
@@ -337,17 +337,17 @@ struct Unk020b61b0_34 {
     /* 40 */ s32 mUnk_40;
 };
 
-s32 func_ov029_020d0960(struct Unkov029_020d0960 *a0) {
+s32 CMultiPlayToFieldScene::func_v2() {
     s32 v1;
 
     func_0201d5b4(((u8 *) &data_020b4da4));
-    v1 = a0->mUnk_68;
+    v1 = mUnk_68;
     switch (v1) {
         case 0:
             if (func_02022800((u16 *) (struct Unk020b6208_7 *) func_020227d8()) == 0) {
                 ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_34 *) &data_020b61b0), 0, 0x1e, 1);
                 ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_34 *) &data_020b61b0), 1, 0x1e, 1);
-                a0->mUnk_68 = 1;
+                mUnk_68 = 1;
             }
             break;
         case 1:

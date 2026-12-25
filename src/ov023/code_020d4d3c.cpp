@@ -11,6 +11,7 @@
 #include "ov023/code_020d641c_ov023.h"
 #include "unk_virtuals.h"
 #include "ov023/code_020d0d98.h"
+#include "ov023/code_020d33a0.h"
 
 CWaterLaser::CWaterLaser() {}
 
@@ -160,7 +161,8 @@ struct Unkov023_020d5194E {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_ov023_020d5194(struct Unkov023_020d5194 *a0) {
+void CWaterActor::func_v3() {
+    struct Unkov023_020d5194 *a0 = (struct Unkov023_020d5194 *) this;
     u32 v2;
     struct Unkov023_020d5194B *v3;
     struct Unkov023_020d5194E **v4;

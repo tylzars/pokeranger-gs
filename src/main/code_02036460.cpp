@@ -758,7 +758,7 @@ void CEnvEffMassEmitter::func_v9() {
     s32 v3;
     s32 v4;
 
-    func_02029150((struct Unk02029150Y *) a0);
+    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v9();
     v1 = 0;
     do {
         v2 = *(s32 *) ((u8 *) a0 + (v1 << 2) + 0x438);

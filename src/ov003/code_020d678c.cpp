@@ -56,7 +56,8 @@ struct Unkov003_020d67f0_2 {
     /* 252e */ s16 mUnk_252e;
 };
 
-s32 func_ov003_020d67f0(struct Unkov003_020d67f0_2 *a0) {
+s32 CCaptureUpperNormalScreen::func_v7() {
+    struct Unkov003_020d67f0_2 *a0 = (struct Unkov003_020d67f0_2 *) this;
     s32 v1;
     UnkStruct_020b61b0 *v2 = &data_020b61b0;
 
