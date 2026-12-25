@@ -323,9 +323,34 @@ libs/NitroSDK/fx/src/identity_and_scale_matrices.s:
     .text       start:0x02070dd8 end:0x02070df0
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/matrix_3x3_basic_3.c:
+    complete
+    .text       start:0x02070e60 end:0x02070f20
+
+// provisional: file name and boundaries
 libs/NitroSDK/fx/src/matrix_3x3_basic_2.s:
     complete
     .text       start:0x02070f20 end:0x02070f38
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/vector_by_matrix_multiply.c:
+    complete
+    .text       start:0x02070f38 end:0x02070fb4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/matrix_4x3_basic.s:
+    complete
+    .text       start:0x02070fb4 end:0x02070fdc
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/matrix_4x3_basic_2.c:
+    complete
+    .text       start:0x020710a0 end:0x020710d4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_0207178c.c:
+    complete
+    .text       start:0x0207178c end:0x0207182c
 
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/matrix_4x4_basic.s:
@@ -333,9 +358,19 @@ libs/NitroSDK/fx/src/matrix_4x4_basic.s:
     .text       start:0x02071934 end:0x02071960
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/fx_mtx44.c:
+    complete
+    .text       start:0x02072134 end:0x0207233c
+
+// provisional: file name and boundaries
 libs/NitroSDK/fx/src/fixed_vector_math.c:
     complete
     .text       start:0x0207235c end:0x02072390
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fixed_divide_and_square_root.c:
+    complete
+    .text       start:0x02072390 end:0x020723f8
 
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/fx_cp.c:
@@ -343,9 +378,34 @@ libs/NitroSDK/fx/src/fx_cp.c:
     .text       start:0x020723f8 end:0x02072484
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_02072484.c:
+    complete
+    .text       start:0x02072484 end:0x020724c8
+
+// provisional: file name and boundaries
 libs/NitroSDK/fx/src/code_020724c8.c:
     complete
     .text       start:0x020724c8 end:0x02072594
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fixed_vector_operations.c:
+    complete
+    .text       start:0x02072594 end:0x020726bc
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fx_vec.c:
+    complete
+    .text       start:0x020726bc end:0x020727d4
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_020727d4.c:
+    complete
+    .text       start:0x020727d4 end:0x020728ac
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/fixed_arctangent.c:
+    complete
+    .text       start:0x02072e14 end:0x02072fbc
 
 // provisional: file name and boundaries
 libs/NitroSDK/gx/src/code_020731b8.c:
