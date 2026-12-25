@@ -1,0 +1,42 @@
+func_ov016_020d00c0 kind:function(arm,size=0x80) addr:0x020d00c0
+func_ov016_020d0140 kind:function(arm,size=0x24) addr:0x020d0140
+func_ov016_020d0164 kind:function(arm,size=0x2c) addr:0x020d0164
+func_ov016_020d0190 kind:function(arm,size=0x1bc) addr:0x020d0190
+func_ov016_020d034c kind:function(arm,size=0x794) addr:0x020d034c
+func_ov016_020d0ae0 kind:function(arm,size=0x2c) addr:0x020d0ae0
+func_ov016_020d0b0c kind:function(arm,size=0xea4) addr:0x020d0b0c
+func_ov016_020d19b0 kind:function(arm,size=0x10) addr:0x020d19b0
+func_ov016_020d19c0 kind:function(arm,size=0x10) addr:0x020d19c0
+func_ov016_020d19d0 kind:function(arm,size=0x10) addr:0x020d19d0
+func_ov016_020d19e0 kind:function(arm,size=0xac) addr:0x020d19e0
+func_ov016_020d1a8c kind:function(arm,size=0x40) addr:0x020d1a8c
+func_ov016_020d1acc kind:function(arm,size=0x24) addr:0x020d1acc
+func_ov016_020d1af0 kind:function(arm,size=0x2c) addr:0x020d1af0
+func_ov016_020d1b1c kind:function(arm,size=0x104) addr:0x020d1b1c
+func_ov016_020d1c20 kind:function(arm,size=0x13c) addr:0x020d1c20
+func_ov016_020d1d5c kind:function(arm,size=0x38) addr:0x020d1d5c
+func_ov016_020d1d94 kind:function(arm,size=0x100) addr:0x020d1d94
+func_ov016_020d1e94 kind:function(arm,size=0x1c) addr:0x020d1e94
+func_ov016_020d1eb0 kind:function(arm,size=0x4) addr:0x020d1eb0
+func_ov016_020d1eb4 kind:function(arm,size=0x10) addr:0x020d1eb4
+func_ov016_020d1ec4 kind:function(arm,size=0x1c) addr:0x020d1ec4
+data_ov016_020d1ee0 kind:data(any) addr:0x020d1ee0
+data_ov016_020d1f04 kind:data(any) addr:0x020d1f04
+data_ov016_020d1f28 kind:data(any) addr:0x020d1f28
+data_ov016_020d1f4c kind:data(any) addr:0x020d1f4c
+data_ov016_020d1f70 kind:data(any) addr:0x020d1f70
+data_ov016_020d1f94 kind:data(any) addr:0x020d1f94
+data_ov016_020d1fdc kind:data(any) addr:0x020d1fdc
+data_ov016_020d2080 kind:data(any) addr:0x020d2080
+data_ov016_020d208c kind:data(any) addr:0x020d208c
+data_ov016_020d209c kind:data(any) addr:0x020d209c
+data_ov016_020d20b8 kind:data(any) addr:0x020d20b8
+data_ov016_020d20bc kind:data(any) addr:0x020d20bc ambiguous
+data_ov016_020d20f0 kind:data(any) addr:0x020d20f0
+data_ov016_020d20f8 kind:data(any) addr:0x020d20f8 ambiguous
+data_ov016_020d2104 kind:data(any) addr:0x020d2104
+data_ov016_020d2110 kind:data(any) addr:0x020d2110
+data_ov016_020d2120 kind:data(any) addr:0x020d2120
+data_ov016_020d2134 kind:data(any) addr:0x020d2134 ambiguous
+data_ov016_020d2144 kind:data(any) addr:0x020d2144
+data_ov016_020d217c kind:data(any) addr:0x020d217c
