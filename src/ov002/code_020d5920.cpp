@@ -1407,7 +1407,6 @@ struct Unk020d5d98 {
     struct Unk020d5d98List *mUnk_1f38;
 };
 
-// non-matching: regs
 s32 func_ov002_020d5d98(s32 a0) {
     struct Unk020d5d98 *self = (struct Unk020d5d98 *) a0;
     if (self->mUnk_1f38 != 0) {
@@ -1429,8 +1428,10 @@ s32 func_ov002_020d5d98(s32 a0) {
                 s32 dz = m->mUnk_f4 + m->mUnk_f8 - (e->mUnk_f4 + e->mUnk_f8);
                 u8 rx = e->mUnk_838->mUnk_19;
                 if (func_02003228(dx) < rx << 0xc) {
+                    dx = q.mUnk_00 - p.mUnk_00;
                     u8 ry = e->mUnk_838->mUnk_19;
                     if (func_02003228(dy) < ry << 0xc && func_02003228(dz) < 0x20000) {
+                        dy = q.mUnk_04 - p.mUnk_04;
                         u8 r = e->mUnk_838->mUnk_19;
                         if (func_02003108(dx, dy) < r << 0xc) {
                             return (s32) e;

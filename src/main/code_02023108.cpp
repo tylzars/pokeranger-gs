@@ -409,7 +409,6 @@ struct Unk020232c8I {
     /* 44 */ s32 (*mUnk_44)(...);
 };
 
-// non-matching: regs
 void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk020232c8C **v3;
@@ -425,7 +424,6 @@ void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
     struct Unk020232c8I **v13;
     struct Unk020232c8I **v14;
     struct Unk020232c8H **v15;
-    s32 v17;
     s32 v18;
     struct Unk020232c8D *v19;
     struct Unk020232c8D *v20;
@@ -459,7 +457,13 @@ void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
         }
         v1++;
     }
-    v9 = a0->mUnk_7ed == 0 ? v2 : a0->mUnk_7ec == 0 ? 0 : v2;
+    if (a0->mUnk_7ed == 0) {
+        v9 = v2;
+    } else if (a0->mUnk_7ec == 0) {
+        v9 = 0;
+    } else {
+        v9 = v2;
+    }
     for (v10 = 0; v10 < 0x14; v10++) {
         v11 = a0->mUnk_98.mUnk_3ac[v10];
         if (v11 != 0) {
@@ -475,18 +479,18 @@ void func_020232c8(struct Unk020232c8_2 *a0, s32 a1) {
         }
     }
     s32 *v16 = a0->mUnk_98.mUnk_1b8;
-    for (v17 = 0; v17 < 0x54; v17++) {
+    for (s32 i = 0; i < 0x54; i++) {
         v18 = *v16;
         if (v18 != 0) {
-            if (a0->mUnk_98.mUnk_68[v17]) {
-                ((UnkVirtuals *) a0->mUnk_98.mUnk_68[v17])->func_v8(v18 == 0x10b ? v9 : v2);
-                v20 = a0->mUnk_98.mUnk_68[v17];
+            if (a0->mUnk_98.mUnk_68[i]) {
+                ((UnkVirtuals *) a0->mUnk_98.mUnk_68[i])->func_v8(v18 == 0x10b ? v9 : v2);
+                v20 = a0->mUnk_98.mUnk_68[i];
                 if (v20->mUnk_00->mUnk_58(v20) == 1) {
-                    v21 = a0->mUnk_98.mUnk_68[v17];
+                    v21 = a0->mUnk_98.mUnk_68[i];
                     v21->mUnk_0c = 0;
                     v21->mUnk_100 = 1;
                     ((CEnvEffectBase *) v21)->CEnvEffectBase::func_v18(0, -1);
-                    a0->mUnk_98.mUnk_1b8[v17] = 0;
+                    a0->mUnk_98.mUnk_1b8[i] = 0;
                 }
             }
         }

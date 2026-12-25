@@ -469,7 +469,6 @@ struct Unk02012934_2 *func_02012934(struct Unk02012934B *a0, struct Unk02012934_
     return r;
 }
 
-// non-matching: regs
 void CActorManage::func_v5(struct Unk01ff8050B **a1) {
     s32 v2;
     s32 i;
@@ -483,7 +482,7 @@ void CActorManage::func_v5(struct Unk01ff8050B **a1) {
         if (v1 && v1 == (CActor *) a1) {
             v2 = i >> 5;
             if ((mUnk_10[v2] & (1 << (i & 0x1f))) != 0) {
-                v1->func_v4();
+                ((CActor *) mUnk_08[i])->func_v4();
                 mUnk_08[i] = 0;
                 mUnk_10[v2] &= ~(1 << (i & 0x1f));
             } else if (v1) {

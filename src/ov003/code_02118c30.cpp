@@ -522,7 +522,6 @@ struct Unkov003_021193f4D {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-// non-matching: size
 void CStaffrollContext::func_v1(s32 a1) {
     if (mUnk_e48 & 1) {
         if (mUnk_222c & 0x10) {
@@ -543,7 +542,8 @@ void CStaffrollContext::func_v1(s32 a1) {
     if (mUnk_2278 != 0 && func_0200937c(mUnk_2278) == 1) {
         mUnk_2278 = 0;
     }
-    if (func_ov003_02118cf8_inline((struct Unkov003_0211e4dc *) &mUnk_e08)) {
+    struct Unkov003_0211e4dc *v1 = (struct Unkov003_0211e4dc *) &mUnk_e08;
+    if (func_ov003_02118cf8_inline(v1)) {
         func_0200eb58((struct Unk0200eb58X *) &mUnk_e08);
     }
 }

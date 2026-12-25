@@ -377,18 +377,15 @@ u8 data_ov003_0211c8b0[16] = "LoadResource";
 u8 data_ov003_0211c8c0[16] = "ReleaseResource";
 u8 data_ov003_0211c910[16] = {0x53, 0x6b, 0x79, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
 
-// non-matching: pool, regs, order
 void func_ov003_020ff7fc(struct Unkov003_020d2a30_21 *a0) {
-    struct Unkov003_0211e230_31 **v1;
     s32 v2;
 
-    v1 = ((struct Unkov003_0211e230_31 **) &data_ov003_0211e230);
-    (*(struct Unkov003_0211df3c_18 **) &data_ov003_0211e234) = &data_ov003_02122ae0;
-    *v1 = ((struct Unkov003_0211e230_31 *) &data_ov003_0211e558);
+    (*(struct Unkov003_0211e230_31 **) &data_ov003_0211e230) = ((struct Unkov003_0211e230_31 *) &data_ov003_0211e558);
     (*(struct Unkov003_0211e22c_16 **) &data_ov003_0211e22c) = ((struct Unkov003_0211e22c_16 *) &data_ov003_02122174);
     (*(struct Unkov003_0211e228_5 **) &data_ov003_0211e228) = ((struct Unkov003_0211e228_5 *) &data_ov003_021222c0);
+    (*(struct Unkov003_0211df3c_18 **) &data_ov003_0211e234) = &data_ov003_02122ae0;
     for (v2 = 0; v2 < 4; v2++) {
-        func_ov003_020e4614((struct Unkov003_0211e230 *) *v1, v2,
+        func_ov003_020e4614((struct Unkov003_0211e230 *) (*(struct Unkov003_0211e230_31 **) &data_ov003_0211e230), v2,
                             (struct Unkov003_020dcb58A *) new CCommuCapturePlayer);
     }
     a0->mUnk_4f = 1;

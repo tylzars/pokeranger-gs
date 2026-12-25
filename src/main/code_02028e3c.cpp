@@ -186,14 +186,14 @@ static inline void func_020291bc_inline(s32 a, s32 b, s32 c) {
     reg_G3_MTX_TRANS = c;
 }
 
-// non-matching: frame, regs
 s32 func_020291bc(CEnvEffectBase *a0, s32 a1, struct Unk02023f64 *a2) {
     struct Unk02023f64 v __attribute__((aligned(4)));
 
     reg_G3_MTX_RESTORE = 0;
     if (a0->mUnk_18 == 1) {
+        s32 y = a2->mUnk_04;
         v.mUnk_00 = (a2->mUnk_00 >> 12) - 128;
-        v.mUnk_04 = (a2->mUnk_04 >> 12) - 96;
+        v.mUnk_04 = (y >> 12) - 96;
         func_020291bc_inline(v.mUnk_00, v.mUnk_04, a1 + a0->mUnk_58);
     } else {
         func_020291bc_inline(0, 0, a1 + a0->mUnk_58);

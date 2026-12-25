@@ -4,16 +4,15 @@
 #include "code_0207d6e4.h"
 #include "fs_file_seek.h"
 
-// non-matching: regs, sched
 s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3) {
     struct Unk0206e30cX *v1;
     s32 v2;
+    s32 v8;
     struct Unk0206e30cY *v3;
     s32 v4;
     s32 v5;
     struct Unk0206e30cZ *v6;
     struct Unk0206e30cZ *v7;
-    s32 v8;
     s32 v9;
     s32 v10;
     u32 v11;
@@ -28,10 +27,10 @@ s32 func_0206e30c(u32 a0, void *a1, s32 a2, s32 a3) {
     }
     v5 = v1->mUnk_90;
     v6 = &v3->mUnk_0c;
+    v7 = &v6[a0];
     if (v5 == 0) {
         v5 = a2;
     }
-    v7 = &v6[a0];
     v8 = 0;
     if (a2 > 0) {
         do {
