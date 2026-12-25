@@ -14,7 +14,7 @@ struct Unk0202272c;
 struct Unk0204d278;
 struct Unk0204dbd0Z;
 struct Unk020b97ee;
-class UnkStruct_0204c264;
+class CCommuFieldUpperNormal;
 
 struct Unk0201973cB {
     /* 000 */ u8 pad_00[0x3c8];
@@ -58,7 +58,7 @@ struct Unk0204e2d8Z;
 void func_0204da00(struct Unk0204cd84_2 *a0);
 void func_0204dcd0(struct Unk0204cd84_2 *a0, s32 a1);
 void func_0204e2d8(s32 a0, struct Unk0204e2d8Z **a1);
-s32 func_0204df20(UnkStruct_0204c264 *a0);
+s32 func_0204df20(CCommuFieldUpperNormal *a0);
 void func_0204df28(s32 a0);
-s32 func_0204e0f8(UnkStruct_0204c264 *a0, s32 a1);
+s32 func_0204e0f8(CCommuFieldUpperNormal *a0, s32 a1);
 void func_0204e1cc(struct Unk0204e1ccY *a0, s32 a1, s32 a2);

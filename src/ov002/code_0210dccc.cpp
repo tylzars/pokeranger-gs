@@ -55,7 +55,7 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
     if (*v3 == 0) {
         UnkStruct_02012f04 v4(&data_ov002_0212c838);
         for (u8 i = 0; i < 4; i++) {
-            UnkStruct_0210b5bc *p = (UnkStruct_0210b5bc *) v4.func_02012f54();
+            CCommuPlayer *p = (CCommuPlayer *) v4.func_02012f54();
             if (p == NULL) {
                 continue;
             }
@@ -96,7 +96,7 @@ void CCommuContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
                 p->func_v7();
             }
         }
-        UnkStruct_0210b5bc *o = (UnkStruct_0210b5bc *) data_ov002_0212c838.func_02012dd0(v1);
+        CCommuPlayer *o = (CCommuPlayer *) data_ov002_0212c838.func_02012dd0(v1);
         if (func_ov002_0210dccc_inline4()) {
             o->mUnk_7fc = 0x1e66;
         }

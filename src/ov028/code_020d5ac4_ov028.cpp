@@ -613,6 +613,5 @@ void func_ov028_020d65e0(struct Unkov028_020d65e0Y *a0, s32 a1, s32 a2) {
         return;
     }
     v18 = *(s32 *) ((u8 *) a0 + 0xe1c8);
-    func_ov028_020d6bec((CDemoLargeBmpMap *) ((UnkStruct_ov028_020d8c10 *) a0), (s32) (v18 / 0x20), (s32) (v4 / 0x20),
-                        (s32) 0);
+    func_ov028_020d6bec((CDemoLargeBmpMap *) ((CDemoWaterState *) a0), (s32) (v18 / 0x20), (s32) (v4 / 0x20), (s32) 0);
 }

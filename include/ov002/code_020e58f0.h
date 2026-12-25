@@ -26,10 +26,10 @@ struct Unkov002_020e58f0 {
     /* 1a */ s8 mUnk_1a;
 };
 
-class UnkStruct_020e5780 : public CFieldState {
+class CFieldPokePortState : public CFieldState {
 public:
-    UnkStruct_020e5780();
-    ~UnkStruct_020e5780();
+    CFieldPokePortState();
+    ~CFieldPokePortState();
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();

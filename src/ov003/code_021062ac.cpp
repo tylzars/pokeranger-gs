@@ -13,10 +13,10 @@
 #include "ov003/code_020f37b8.h"
 #include "ov003/code_020d68d4.h"
 
-void UnkStruct_02105a58::func_v5() {}
+void CSkyCaptureState::func_v5() {}
 
-// non-matching: regs: 19 words differ (first +0x18)
-s32 UnkStruct_02105a58::func_ov003_021062b0(struct Unkov003_021062b0X *a1) {
+// non-matching: regs
+s32 CSkyCaptureState::func_ov003_021062b0(struct Unkov003_021062b0X *a1) {
     s32 v1 = 1;
     s32 v3 = ((struct Unkov003_021062b0V *) func_ov003_020d0b9c())->mUnk_0c;
 
@@ -219,7 +219,7 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
     func_ov003_020d6b74((CCaptureUpperNormalScreen *) v28);
 }
 
-void func_ov003_021065f4(UnkStruct_02105a58 *a0, struct Unkov003_021062b0X *a1) {
+void func_ov003_021065f4(CSkyCaptureState *a0, struct Unkov003_021062b0X *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -256,6 +256,6 @@ void func_ov003_021065f4(UnkStruct_02105a58 *a0, struct Unkov003_021062b0X *a1) 
     *(s32 *) ((u8 *) v2 + 0x55c) |= 8;
 }
 
-void UnkStruct_02105a58::func_v3() {}
+void CSkyCaptureState::func_v3() {}
 
-UnkStruct_021066e4::UnkStruct_021066e4() : mUnk_1c(0) {}
+CSkyCaptureBeforeState::CSkyCaptureBeforeState() : mUnk_1c(0) {}

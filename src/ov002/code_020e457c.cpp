@@ -29,7 +29,7 @@ static inline void func_ov002_020e457c_inline2(CFieldActor *a, struct Unk020031a
 }
 
 static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Unk020031ac *b) {
-    UnkStruct_020ffee4 *c = a->func_v11(-1);
+    CFieldPlayer *c = a->func_v11(-1);
     UnkStruct_020f8854 *d = a->mUnk_1df4;
     return d->func_ov002_020f88ac(a->func_v11(-1)->func_v11(), b, c->mUnk_800, 6, NULL, NULL, NULL, 1);
 }

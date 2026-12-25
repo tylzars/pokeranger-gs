@@ -63,9 +63,9 @@ public:
     /* 04 */ s32 mUnk_04;
 };
 
-class UnkStruct_0211acfc : public UnkStruct_02112d98 {
+class CCaptureUpperClearScreen : public UnkStruct_02112d98 {
 public:
-    virtual ~UnkStruct_0211acfc();
+    virtual ~CCaptureUpperClearScreen();
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();

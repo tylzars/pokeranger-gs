@@ -49,10 +49,10 @@ public:
     /* 14 */ u8 pad_14[0x18];
 };
 
-class UnkStruct_021217b4 : public CActorManage {
+class CFieldPartyNpcManage : public CActorManage {
 public:
-    UnkStruct_021217b4() {}
-    virtual ~UnkStruct_021217b4();
+    CFieldPartyNpcManage() {}
+    virtual ~CFieldPartyNpcManage();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 };

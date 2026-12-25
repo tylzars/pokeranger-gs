@@ -162,11 +162,6 @@ struct Unkov002_02107ebcZ {
     /* 22d8 */ s32 mUnk_22d8;
 };
 
-struct Unkov002_02107ebcY {
-    /* 00 */ s32 pad_00[31];
-    /* 7c */ s32 (*mUnk_7c)(...);
-};
-
 struct Unkov002_02107ebcX {
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 mUnk_04;
@@ -177,20 +172,19 @@ struct Unkov002_02107ebcX {
 
 extern s32 data_ov002_021247f4[];
 
-// non-matching: order: 5 words differ (first +0x64)
+// non-matching: order
 void func_ov002_02107ebc(struct Unkov002_02107ebcZ *a0) {
-    struct Unkov002_02107ebcY **v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unkov002_02107ebcX *v3;
-    s32 v4;
+    s32 v4 __attribute__((aligned(4)));
     s32 v5;
     s32 v6;
 
-    v1 = (*(struct Unkov002_02107ebcY ***) &data_ov002_021260e0);
-    if (!v1) {
+    CFieldContext *ctx = data_ov002_021260e0;
+    if (!ctx) {
         return;
     }
-    v2 = *(u16 *) ((u8 *) (*v1)->mUnk_7c(v1) + 0x78);
+    v2 = *(u16 *) ((u8 *) ctx->func_v31() + 0x78);
     v3 = (struct Unkov002_02107ebcX *) func_0201a5f8((struct Unk0201a5f8Y *) a0->mUnk_22d8, 9);
     v4 = 1;
     if (v2 == 0 || v2 == 2 || v2 == 3) {
@@ -214,7 +208,7 @@ struct Unkov002_02107f5cZ {
 typedef s32 (*FN)(...);
 extern u8 data_ov002_0211fb68[];
 
-// non-matching: regs, order: 109 words differ (first +0x8)
+// non-matching: regs, order
 void func_ov002_02107f5c(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v3;

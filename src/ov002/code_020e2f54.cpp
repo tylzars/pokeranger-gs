@@ -39,7 +39,7 @@
 #include "ov002/code_020d7cb4.h"
 #include "ov002/code_020e9be0.h"
 
-void func_ov002_020e2f54(UnkStruct_02121170 *a0, struct Unk02026704Y *a1, s32 a2) {
+void func_ov002_020e2f54(CFieldAuthoringEventState *a0, struct Unk02026704Y *a1, s32 a2) {
     s32 v1;
     s32 v2;
 
@@ -69,9 +69,9 @@ void func_ov002_020e2fbc(CFieldToCaptureState *a0, u8 *a1) {
     func_ov002_020d8568((struct Unkov002_020d8568Z *) (*(s32 *) ((u8 *) &data_ov002_021260e0)), a1, 1, 0);
 }
 
-UnkStruct_02121170::~UnkStruct_02121170() {}
+CFieldAuthoringEventState::~CFieldAuthoringEventState() {}
 
-void UnkStruct_020e3004::func_v1(CFieldContext *a1, s32 a2) {
+void CFieldToSignState::func_v1(CFieldContext *a1, s32 a2) {
     CFieldContext *g = (CFieldContext *) a1;
 
     switch (mUnk_04) {
@@ -148,7 +148,7 @@ void UnkStruct_020e3004::func_v1(CFieldContext *a1, s32 a2) {
     }
 }
 
-UnkStruct_020e3004::UnkStruct_020e3004() {}
+CFieldToSignState::CFieldToSignState() {}
 
 struct Unkov002_020e3040 {
     /* 00 */ u8 pad_00[0x4];
@@ -393,9 +393,9 @@ void func_ov002_020e3114(struct Unkov002_020e3114X *a0, struct Unkov002_020e3114
     }
 }
 
-void UnkStruct_020e3004::func_v3() {}
+void CFieldToSignState::func_v3() {}
 
-UnkStruct_020e3004::~UnkStruct_020e3004() {}
+CFieldToSignState::~CFieldToSignState() {}
 
 CFieldToTitleState::CFieldToTitleState() {}
 
@@ -434,7 +434,7 @@ void func_ov002_020e3594(s32 a0, struct Unkov002_020e3594 *a1) {
 
 void CFieldToTitleState::func_v3() {}
 
-UnkStruct_020e35e4::UnkStruct_020e35e4() {}
+CFieldMenuState::CFieldMenuState() {}
 
 struct Unkov002_020e35f4 {
     /* 0000 */ u8 pad_00[0x1f48];
@@ -484,7 +484,7 @@ void func_ov002_020e3684(s32 a0, struct Unkov002_020e3684 *a1) {
     }
 }
 
-void UnkStruct_020e35e4::func_v3() {}
+void CFieldMenuState::func_v3() {}
 
 CFieldToFreeSkyState::CFieldToFreeSkyState() {}
 
@@ -718,7 +718,7 @@ void func_ov002_020e3928(s32 a0, struct Unkov002_020e3928 *a1) {
 
 void CFieldRestartState::func_v3() {}
 
-UnkStruct_020e3978::UnkStruct_020e3978() {}
+CFieldChargeState::CFieldChargeState() {}
 
 struct Unkov002_020e39b4Z {
     /* 00 */ u8 pad_00[0x2e];

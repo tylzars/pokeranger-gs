@@ -32,7 +32,7 @@ struct Unk0204c264A;
 struct Unk0204e640;
 class UnkStruct_020422a4;
 class UnkStruct_0204ba58;
-class UnkStruct_0204c264;
+class CCommuFieldUpperNormal;
 class CCommuFieldUpperMap;
 
 struct Unk0204b9a8 {
@@ -129,9 +129,9 @@ public:
     /* 8 */ s32 mUnk_08;
 };
 
-class UnkStruct_0204c264 {
+class CCommuFieldUpperNormal {
 public:
-    UnkStruct_0204c264();
+    CCommuFieldUpperNormal();
     s32 func_0204cf2c();
     void func_0204cfb8(s32 a1, s32 a2);
     void func_0204d550();
@@ -150,7 +150,7 @@ public:
     void func_0204e45c(UnkStruct_020422a4 *a1);
     virtual void func_v0(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5);
     virtual void func_v1();
-    virtual ~UnkStruct_0204c264();
+    virtual ~CCommuFieldUpperNormal();
     virtual void func_v4();
     virtual s32 func_v5();
     virtual void func_v6();

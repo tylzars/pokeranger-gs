@@ -988,7 +988,7 @@ void func_ov002_0211cb58(void) {
 }
 
 s32 func_ov002_0211cb6c(struct Unkov002_02119644 *a0) {
-    func_ov002_020e2f54((UnkStruct_02121170 *) (&data_ov002_02128c10), a0->mUnk_00, a0->mUnk_04);
+    func_ov002_020e2f54((CFieldAuthoringEventState *) (&data_ov002_02128c10), a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 

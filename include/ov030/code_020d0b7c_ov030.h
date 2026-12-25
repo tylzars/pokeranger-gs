@@ -90,10 +90,10 @@ public:
     /* c89 */ u8 pad_c89[0x3];
 };
 
-class UnkStruct_020d398c : public CSignMemoInputState {
+class CSignMemoNewState : public CSignMemoInputState {
 public:
-    UnkStruct_020d398c();
-    ~UnkStruct_020d398c();
+    CSignMemoNewState();
+    ~CSignMemoNewState();
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
     virtual void func_v1(struct Unkov030_020d226cX *a1, s32 a2);
     virtual void func_v3();

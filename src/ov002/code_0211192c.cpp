@@ -1641,6 +1641,6 @@ void func_ov002_02112558(struct Unkov002_02112558 *a0, struct Unkov002_02112558B
     a1->mUnk_1f1c = 0;
 }
 
-void UnkStruct_0210b44c::func_v4(s32 a1, s32 a2) {}
+void CCommuFieldPartnerPokemonState::func_v4(s32 a1, s32 a2) {}
 
-void UnkStruct_0210b44c::func_v5(s32 a1, s32 a2) {}
+void CCommuFieldPartnerPokemonState::func_v5(s32 a1, s32 a2) {}

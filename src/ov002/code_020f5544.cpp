@@ -1499,7 +1499,7 @@ void CFieldTargetObjectFallVertical::func_v49(void *a0, s32 a2) {
             if (!func_ov002_020f5d08_inline(mUnk_830)) {
                 return;
             }
-            UnkStruct_020ffee4 *f = a1->func_v11(-1);
+            CFieldPlayer *f = a1->func_v11(-1);
             if (f->mUnk_83c == 1 && f->mUnk_840 != 0) {
                 return;
             }

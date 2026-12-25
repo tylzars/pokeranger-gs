@@ -8,9 +8,9 @@ struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 
-class UnkStruct_021210e0 : public CFieldState {
+class CFieldRidePokemonState : public CFieldState {
 public:
-    ~UnkStruct_021210e0();
+    ~CFieldRidePokemonState();
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();

@@ -51,13 +51,12 @@ const s32 data_ov027_020ea35c[66] = {
     0x10000f1, 7, 0x10000f1, 8,    0x10000f1, 0,    0x10000f1, 0,    0x10000f1, 0,    0x10000f1, 1,    0x10000f1, 2,
     0x10000f1, 3, 0x10000f1, 4,    0x10000f1, 5,    0x10000f1, 6,    0x10000f1, 6};
 
-// non-matching: regs, sched: 5 words differ (first +0xc)
 void func_ov027_020e4220(struct Unkov027_020e3a00 *a0, s32 a1, s32 a2) {
     s32 v2;
     s32 v1;
 
-    v1 = data_ov027_020ea2ec[(a1 << 1) + 1];
     v2 = data_ov027_020ea2ec[a1 << 1];
+    v1 = data_ov027_020ea2ec[(a1 << 1) + 1];
     func_020175b4((struct Unk02016c84Y *) a0->mUnk_04, 0, a0->mUnk_0c, v2, v1, a2);
     func_020175b4((struct Unk02016c84Y *) a0->mUnk_04, 0, a0->mUnk_14, v2 + 0xc0, v1 + 4, a2);
     func_020175b4((struct Unk02016c84Y *) a0->mUnk_04, 0, a0->mUnk_18, v2 + 0xc0, v1 + 4, a2);
@@ -333,7 +332,7 @@ static inline void func_ov027_020e44a8_inline6(Unkov027_020dec64 *a, const Unkov
                         Unkov027_020dfe50C());
 }
 
-// non-matching: size, frame: 216 words differ (first +0x0)
+// non-matching: size, frame
 void func_ov027_020e44a8(struct Unkov027_020dfe50 *a0, u32 a1) {
     u32 v1 = a1 / 0x33 + (a1 % 0x33 ? 1 : 0);
 

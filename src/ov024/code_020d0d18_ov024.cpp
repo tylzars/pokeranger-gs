@@ -26,10 +26,10 @@ static inline BOOL func_ov024_020d0d18_inline(const struct Unkov024_020d1108 *r,
     return FALSE;
 }
 
-static inline s32 func_ov024_020d0d18_inline2(UnkStruct_ov024_020d00c0 *a0) {
+static inline s32 func_ov024_020d0d18_inline2(CPlayerSelectScene *a0) {
     return a0->mUnk_68;
 }
-s32 func_ov024_020d0d18(UnkStruct_ov024_020d00c0 *a0) {
+s32 func_ov024_020d0d18(CPlayerSelectScene *a0) {
     u32 i;
     struct Unk02001d9c *v1 = data_020aa19c.func_02001d9c();
     UnkStruct_020b617c *v5 = &data_020b617c;
@@ -73,7 +73,7 @@ s32 func_ov024_020d0d18(UnkStruct_ov024_020d00c0 *a0) {
     return v4;
 }
 
-s32 func_ov024_020d0eb8(UnkStruct_ov024_020d00c0 *a0) {
+s32 func_ov024_020d0eb8(CPlayerSelectScene *a0) {
     s32 v1 = 0;
 
     a0->mUnk_70++;

@@ -244,19 +244,19 @@ void func_ov028_020da130(struct Unkov028_020da130 *a0, struct Unkov028_020da130B
     func_0201d5b4(((u8 *) &data_020b4da4));
 }
 
-void UnkStruct_020d9e80::func_v5(struct Unkov028_020d8fd8Z *a1) {
+void CDemoErrorState::func_v5(struct Unkov028_020d8fd8Z *a1) {
     func_ov028_020da254(this, a1);
 }
 
-void UnkStruct_020d9e80::func_v3() {
+void CDemoErrorState::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
 
-void UnkStruct_020d9e80::func_v4() {
+void CDemoErrorState::func_v4() {
     func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }
 
-void func_ov028_020da254(UnkStruct_020d9e80 *a0, struct Unkov028_020d8fd8Z *a1) {
+void func_ov028_020da254(CDemoErrorState *a0, struct Unkov028_020d8fd8Z *a1) {
     func_0200e978((struct Unk0200e724Z *) &a1->mUnk_17c);
     func_ov028_020d59fc(&a1->mUnk_1b4);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
@@ -264,7 +264,7 @@ void func_ov028_020da254(UnkStruct_020d9e80 *a0, struct Unkov028_020d8fd8Z *a1) 
     func_0201da34((s32) &data_020b4da4);
 }
 
-UnkStruct_020d9e80::~UnkStruct_020d9e80() {}
+CDemoErrorState::~CDemoErrorState() {}
 
 extern u8 data_020a29a4[];
 extern u8 data_ov028_020dd108[];

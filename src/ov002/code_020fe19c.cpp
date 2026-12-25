@@ -1174,7 +1174,7 @@ BOOL CFieldWildPokemon::func_ov002_020fe1ec(Unk020031ac *a1) {
     s32 i;
     u16 g;
     UnkStruct_020f8854 *u = (UnkStruct_020f8854 *) data_ov002_021260e0->mUnk_1df4;
-    UnkStruct_020ffee4 *t = data_ov002_021260e0->func_v11(mUnk_bc4);
+    CFieldPlayer *t = data_ov002_021260e0->func_v11(mUnk_bc4);
 
     func_ov002_020fe1ec_inline3(v, *t->func_v11(), mUnk_b0.mUnk_04);
     r = func_02003108(v.mUnk_00, v.mUnk_04);

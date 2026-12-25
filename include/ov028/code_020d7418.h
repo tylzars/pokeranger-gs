@@ -75,10 +75,10 @@ public:
     /* a3c */ u8 pad_a3c[0x4];
 };
 
-class UnkStruct_020d8864 {
+class CDemoSignState {
 public:
-    UnkStruct_020d8864();
-    ~UnkStruct_020d8864();
+    CDemoSignState();
+    ~CDemoSignState();
     virtual void func_v0();
     virtual void func_v1();
     virtual void func_v2();

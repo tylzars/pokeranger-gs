@@ -7,7 +7,7 @@
 #include "fixed_arctangent.h"
 #include "unk_virtuals.h"
 
-// non-matching: size: 8 bytes smaller (0xc8 vs 0xd0); 15 words differ (first +0x54)
+// non-matching: size
 void func_02054830(void *a0, void *a1) {
     s32 v1;
     s32 v2;
@@ -168,14 +168,12 @@ struct Unk020570ecB {
     /* 124 */ u16 mUnk_124;
 };
 
-// non-matching: regs, order: 8 words differ (first +0x4c)
 void func_02054cbc(struct Unk02054cbcV *a0, s32 a1) {
     s32 v1;
     void *v2;
     struct Unk02054cbcZ **v3;
     struct Unk02054cbcW *v4;
     s32 v5;
-    s32 v6;
     s32 v7;
     struct Unk02054cbcW *v8;
     struct Unk02054cbcY **v9;
@@ -188,14 +186,10 @@ void func_02054cbc(struct Unk02054cbcV *a0, s32 a1) {
     ((UnkVirtuals *) v3)->func_v9(b0.mUnk_00, b0.mUnk_04);
     func_02010968((u8 *) v2 + v1, a1);
     v4 = a0->mUnk_180;
+    v7 = v4->mUnk_18 == 3;
     v5 = v4->mUnk_00;
-    v6 = v4->mUnk_18;
     a0->mUnk_42 = 1;
     a0->mUnk_24 = v5;
-    v7 = 0;
-    if (v6 == 3) {
-        v7 = 1;
-    }
     a0->mUnk_28 = a1;
     a0->mUnk_40 = v7;
     func_02054830(a0, (u8 *) v2 + v1);
@@ -221,7 +215,7 @@ struct Unk02054d8cX {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order: 22 words differ (first +0x54)
+// non-matching: regs, order
 void func_02054d8c(struct Unk02054900_m *a0, s32 a1) {
     s32 v1;
     void *v2;
@@ -267,7 +261,7 @@ void func_02054d8c(struct Unk02054900_m *a0, s32 a1) {
     func_02054710((struct Unk02054710 *) a0, (void *) ((u8 *) v2 + v1), (void *) &sp10);
 }
 
-// non-matching: frame, regs, order: 44 words differ (first +0x8)
+// non-matching: frame, regs, order
 void func_02054e98(struct Unk02054e98U *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -309,7 +303,7 @@ void func_02054fc4(struct Unk02054fc4Z *a0, s32 a1) {
     func_02054fe4((struct Unk02054fe4T *) a0, a1, *a0->mUnk_180, 0x3c000, 0x1e);
 }
 
-// non-matching: size, frame: 12 bytes larger (0x17c vs 0x170); 47 words differ (first +0x8)
+// non-matching: size, frame
 void func_02054fe4(struct Unk02054fe4T *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     struct Unk02054fe4U *v2;
@@ -478,7 +472,7 @@ struct Unk020552acE {
     /* 168 */ u8 pad_168[0x6c];
 };
 
-// non-matching: regs, order: 33 words differ (first +0xc)
+// non-matching: regs, order
 void func_020552ac(struct Unk020552ac *a0, struct Unk02054900 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     struct Unk020552acE *v2;

@@ -4,7 +4,7 @@
 #include "main/code_0200da64.h"
 #include "ov028/code_020d4e70.h"
 
-class UnkStruct_020d9010;
+class CDemoTitleState;
 struct Unkov028_020d42a8Y;
 struct Unkov028_020d42a8Z;
 struct Unkov028_020d8e0cZ;
@@ -13,10 +13,10 @@ struct Unkov028_020d8f14B;
 struct Unkov028_020d8fd8Z;
 struct Unkov028_020d9020B;
 
-class UnkStruct_020d8e68 {
+class CDemoSkyState {
 public:
-    UnkStruct_020d8e68();
-    ~UnkStruct_020d8e68();
+    CDemoSkyState();
+    ~CDemoSkyState();
     virtual void func_v0(struct Unkov028_020d8e78B *a1);
     virtual void func_v1(struct Unkov028_020d8f14B *a1);
     virtual void func_v2();
@@ -27,10 +27,10 @@ public:
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_020d9010 {
+class CDemoTitleState {
 public:
-    UnkStruct_020d9010();
-    ~UnkStruct_020d9010();
+    CDemoTitleState();
+    ~CDemoTitleState();
     virtual void func_v0(struct Unkov028_020d9020B *a1);
     virtual void func_v1(struct Unkov028_020d8fd8Z *a1);
     virtual void func_v2();
@@ -68,4 +68,4 @@ struct Unkov028_020d8fd8Z {
     /* 1d8 */ struct Unkov028_020d42a8Y *mUnk_1d8;
 };
 
-void func_ov028_020d91f4(UnkStruct_020d9010 *a0, struct Unkov028_020d8fd8Z *a1);
+void func_ov028_020d91f4(CDemoTitleState *a0, struct Unkov028_020d8fd8Z *a1);

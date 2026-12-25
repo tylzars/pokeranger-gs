@@ -215,7 +215,7 @@ void CCommuContext::func_v17() {
 }
 
 void CCommuContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
-    UnkStruct_020ffee4 *v1;
+    CFieldPlayer *v1;
     struct Unk020b8a92 *v2;
     s32 v3;
     s32 v4;
@@ -368,7 +368,7 @@ struct Unkov002_0210e89cY {
 extern s32 data_ov002_0212c5a8;
 struct Unkov002_0212c268 data_ov002_0212c5ac[32];
 
-// non-matching: size, frame: 4 bytes larger (0x1c4 vs 0x1c0); 29 words differ (first +0x7c)
+// non-matching: size, frame
 void func_ov002_0210e89c(struct Unkov002_0210e89cC **a0, s32 a1, s32 a2, struct Unkov002_0210e89cB *a3) {
     struct Unkov002_0210e89cZ **v7;
     s32 v6;

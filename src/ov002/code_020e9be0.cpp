@@ -223,7 +223,7 @@ struct Unkov002_020ea29cB {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-void func_ov002_020ea29c(struct Unkov002_020ea270 *a0, UnkStruct_020ffee4 *a1, struct Unkov002_020ea29c *a2) {
+void func_ov002_020ea29c(struct Unkov002_020ea270 *a0, CFieldPlayer *a1, struct Unkov002_020ea29c *a2) {
     struct Unkov002_020ea29c *v1;
     struct Unkov002_020ea29c *v2;
     struct Unkov002_020ea29c *v3;

@@ -218,7 +218,7 @@ s32 func_ov030_020d3d74(struct Unkov030_020d3d74 *a0) {
     return 0;
 }
 
-void UnkStruct_020d398c::func_v3() {
+void CSignMemoNewState::func_v3() {
     func_ov030_020d313c((struct Unkov030_020d313c_3 *) this);
 }
 
@@ -299,7 +299,7 @@ void func_ov030_020d3fa0(void) {
     }
 }
 
-UnkStruct_020d398c::~UnkStruct_020d398c() {}
+CSignMemoNewState::~CSignMemoNewState() {}
 
 void UnkStruct_020d4054::func_v1(struct Unkov030_020d226cX *a1, s32 a2) {
     UnkStruct_020b61b0 *v1 = &data_020b61b0;

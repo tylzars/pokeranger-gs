@@ -195,10 +195,10 @@ public:
     /* 10 */ s32 mUnk_10;
 };
 
-class UnkStruct_020ffee4 : public CFieldActor, public IFieldTouchInputListener {
+class CFieldPlayer : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::func_v5;
-    UnkStruct_020ffee4();
+    CFieldPlayer();
     void func_ov002_021005e0();
     void func_ov002_02100c18();
     void func_ov002_02100c6c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
@@ -441,12 +441,12 @@ public:
     /* 1c */ s32 mUnk_1c;
 };
 
-class UnkStruct_020dabec : public CDrawable {
+class CFieldColorFilter : public CDrawable {
 public:
-    UnkStruct_020dabec();
+    CFieldColorFilter();
     void func_ov002_020dac24(s32 a1);
     void func_ov002_020daca0();
-    virtual ~UnkStruct_020dabec();
+    virtual ~CFieldColorFilter();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -763,7 +763,7 @@ struct UnkStruct_020eb454 : public CFieldActorManage {
     void func_ov002_020eb454(struct Unk020031ac *a);
 };
 
-extern class UnkStruct_021217b4 data_ov002_02129858;
+extern class CFieldPartyNpcManage data_ov002_02129858;
 
 struct UnkStruct_020ed510B : public CFieldActorManage {
     void func_ov002_020ed6c0(s32 a, class CFieldContext *b, UnkStruct_020422a4 *c);
@@ -880,7 +880,7 @@ public:
     virtual void func_v8(s32 a, s32 b, s32 c, u16 d, s32 e);
     virtual void func_v9(struct Unk02022d24Y *a);
     virtual void func_v10();
-    virtual UnkStruct_020ffee4 *func_v11(s32 a);
+    virtual CFieldPlayer *func_v11(s32 a);
     virtual s32 func_v12(s32 a);
     virtual struct UnkStruct_020ea39c *func_v13(s32 a);
     virtual void *func_v14(s32 a);
@@ -951,11 +951,11 @@ public:
     /* 010c */ s32 mUnk_10c;
     /* 0110 */ u8 pad_110[0x10];
     /* 0120 */ struct Unk020031ac mUnk_120;
-    /* 0128 */ UnkStruct_020ffee4 *mUnk_128;
+    /* 0128 */ CFieldPlayer *mUnk_128;
     /* 012c */ CFieldPokemon *mUnk_12c;
     /* 0130 */ struct UnkStruct_020ea1a0 mUnk_130;
     /* 0c50 */ struct CLargeBmpMapBase mUnk_c50;
-    /* 1dcc */ UnkStruct_020dabec mUnk_1dcc;
+    /* 1dcc */ CFieldColorFilter mUnk_1dcc;
     /* 1df4 */ struct UnkStruct_020f8854 *mUnk_1df4;
     /* 1df8 */ class CFieldTargetClearState *mUnk_1df8;
     /* 1dfc */ struct CActorDataManage mUnk_1dfc;

@@ -4,7 +4,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020f88ac.h"
 
-inline UnkStruct_020dabec::~UnkStruct_020dabec() {}
+inline CFieldColorFilter::~CFieldColorFilter() {}
 
 inline UnkStruct_020db248::~UnkStruct_020db248() {}
 

@@ -81,7 +81,7 @@ void func_ov030_020d4640(void) {
 
 UnkStruct_020d4054::~UnkStruct_020d4054() {}
 
-UnkStruct_020d48c4::UnkStruct_020d48c4() {}
+CSignMemoRegisterState::CSignMemoRegisterState() {}
 
 struct Unkov030_020d48e4Z {
     /* 00 */ s32 pad_00[39];
@@ -255,12 +255,12 @@ s32 func_ov030_020d4990(struct Unkov030_020d4990Y *a0, struct Unkov030_020d4990X
     return v2;
 }
 
-s32 UnkStruct_020d48c4::func_v8(struct Unkov030_020d4494B *a1) {
+s32 CSignMemoRegisterState::func_v8(struct Unkov030_020d4494B *a1) {
     mUnk_0c->func_02020bc8();
     return mUnk_3c == ((struct Unkov030_020d4cbcB *) a1)->mUnk_9c;
 }
 
-void UnkStruct_020d48c4::func_v3() {
+void CSignMemoRegisterState::func_v3() {
     func_ov030_020d313c((struct Unkov030_020d313c_3 *) this);
 }
 
@@ -295,7 +295,7 @@ void func_ov030_020d4cf4(void) {
     b0.func_0200a900();
 }
 
-UnkStruct_020d48c4::~UnkStruct_020d48c4() {}
+CSignMemoRegisterState::~CSignMemoRegisterState() {}
 
 CSignMemoObject::CSignMemoObject() {
     mUnk_c28 = 0x1000;
@@ -332,7 +332,7 @@ s32 CSignMemoObject::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return mUnk_c08 + 1;
 }
 
-// non-matching: regs: 8 words differ (first +0x18); r2 and r3 swapped in the loop
+// non-matching: regs
 void func_ov030_020d5038(struct Unkov030_020d5038 *a0, struct Unkov030_020d5038B *a1, s32 a2) {
     a0->mUnk_c08 = a2 + 1;
     for (u32 i = 0; i < a0->mUnk_c08; i++) {

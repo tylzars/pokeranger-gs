@@ -208,11 +208,11 @@ void func_ov003_02107e20(s32 a0, s32 a1) {
     }
 }
 
-void UnkStruct_02107af8::func_v5() {}
+void CSkyCaptureAfterState::func_v5() {}
 
-void UnkStruct_02107af8::func_v3() {}
+void CSkyCaptureAfterState::func_v3() {}
 
-UnkStruct_02107af8::~UnkStruct_02107af8() {}
+CSkyCaptureAfterState::~CSkyCaptureAfterState() {}
 
 struct Unk020a1e78_9 {
     /* 00 */ s32 (*mUnk_00)(...);

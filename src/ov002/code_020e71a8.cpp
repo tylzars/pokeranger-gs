@@ -20,7 +20,7 @@ static inline BOOL func_ov002_020e71a8_inline() {
     return func_02029d1c(&data_020b6950, a) == 1 && func_02029f84(&data_020b6950, a + 1) == 1;
 }
 
-static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, UnkStruct_020ffee4 *b, struct Unk020031ac *c) {
+static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Unk020031ac *c) {
     UnkStruct_020f8854 *d = a->mUnk_1df4;
     return d->func_ov002_020f88ac(a->func_v11(-1)->func_v11(), c, b->mUnk_800, 6, NULL, NULL, NULL, 1);
 }

@@ -16,9 +16,9 @@
 #include "ov002/code_020f6224.h"
 #include "ov002/code_020e575c.h"
 
-void UnkStruct_020e5780::func_v3() {}
+void CFieldPokePortState::func_v3() {}
 
-void UnkStruct_020e5780::func_v4(CFieldContext *a1) {
+void CFieldPokePortState::func_v4(CFieldContext *a1) {
     s32 v1;
     struct Unkov002_020e58f0 *v2;
     struct Unkov002_020e58f0 *v3;
@@ -42,7 +42,7 @@ void UnkStruct_020e5780::func_v4(CFieldContext *a1) {
     (*v5)->mUnk_18(v5);
 }
 
-UnkStruct_020e5780::~UnkStruct_020e5780() {}
+CFieldPokePortState::~CFieldPokePortState() {}
 
 struct Unk0200e688B_8 {
     /* 00 */ u8 pad_00[0xc];

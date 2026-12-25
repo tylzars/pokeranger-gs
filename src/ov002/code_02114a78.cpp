@@ -114,7 +114,7 @@ struct Unkov002_02114a78_112 {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-// non-matching: order: 3 words differ (first +0x24)
+// non-matching: order
 void func_ov002_02114a78(struct Unkov002_02114a78U *a0, s32 a1, struct Unkov002_02114a78T **a2) {
     struct Unkov002_02114a78T **v1;
     s32 v2;
@@ -163,7 +163,7 @@ void func_ov002_02114a78(struct Unkov002_02114a78U *a0, s32 a1, struct Unkov002_
             }
         }
     }
-    ((UnkStruct_021256d0 *) a0)->func_ov002_021157f8();
+    ((CCommuWaitingRoomContext *) a0)->func_ov002_021157f8();
     if ((a0->mUnk_1f24 & 1) != 0) {
         func_ov002_020ec92c((struct Unkov002_020ec92cX_2 *) ((u8 *) &data_ov002_021298b0), (s32) a0);
     }
@@ -415,8 +415,8 @@ struct Unk02114e48_Dst {
     u8 mUnk_340[1];
 };
 
-// non-matching: regs: 5 words differ (first +0x20)
-void UnkStruct_021256d0::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
+// non-matching: regs
+void CCommuWaitingRoomContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
     CActor *v1 = (CActor *) func_v11(-1);
     struct Unk02114e48_Rec *v2 = &((struct Unk02114e48_Rec *) data_020b8a92)[a2];
     u8 v4;
@@ -609,7 +609,7 @@ void func_ov002_0211518c(struct Unkov002_0211518cY *a0, s32 a1, s32 a2) {
     *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v41(a1) + 0x148) = 0;
     func_ov002_020ea354((struct Unkov002_020ea354 *) ((UnkVirtuals *) a0)->func_v13(a1));
     v4 = ((UnkVirtuals *) a0)->func_v13(a1);
-    func_ov002_020ea29c((struct Unkov002_020ea270 *) v4, (UnkStruct_020ffee4 *) v3,
+    func_ov002_020ea29c((struct Unkov002_020ea270 *) v4, (CFieldPlayer *) v3,
                         (struct Unkov002_020ea29c *) ((UnkVirtuals *) a0)->func_v41(a1));
     v5 = (Unkov002_0211518cW **) (((UnkVirtuals *) a0)->func_v39(a1));
     ((UnkVirtuals *) v5)->func_v3(1);
@@ -626,10 +626,10 @@ void func_ov002_0211518c(struct Unkov002_0211518cY *a0, s32 a1, s32 a2) {
         return;
     }
     v7 = v2 != a1;
-    a0->mUnk_5798[a1] = (s32) func_ov002_02115308((UnkStruct_021256d0 *) a0, a1, a2, v7);
+    a0->mUnk_5798[a1] = (s32) func_ov002_02115308((CCommuWaitingRoomContext *) a0, a1, a2, v7);
 }
 
-struct Unk02010668 *func_ov002_02115308(UnkStruct_021256d0 *a0, s32 a1, s32 a2, s32 a3) {
+struct Unk02010668 *func_ov002_02115308(CCommuWaitingRoomContext *a0, s32 a1, s32 a2, s32 a3) {
     struct Unkov002_02115308Y *v1;
     s32 *v2;
     s32 v3;

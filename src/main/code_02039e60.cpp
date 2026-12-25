@@ -88,7 +88,7 @@ void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     a2->mUnk_00 = a2->mUnk_9c;
 }
 
-// non-matching: size, frame
+// non-matching: order
 void func_0203a14c(struct Unk0203a14cZ *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2) {
     if (a1->mUnk_40 != 0) {
         a2->mUnk_00 = 0;

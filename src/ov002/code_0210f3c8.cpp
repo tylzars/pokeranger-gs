@@ -42,7 +42,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
         return;
     }
     UnkStruct_020bd37c *g = &data_020bd37c;
-    UnkStruct_020ffee4 *q = func_v11(a1);
+    CFieldPlayer *q = func_v11(a1);
     BOOL t = a1 == v1->vfunc_74();
     ((struct Unkov002_0210f3c8Q *) func_v41(a1))->mUnk_148 = t;
     func_ov002_020ea29c((struct Unkov002_020ea270 *) func_v13(a1), q, (struct Unkov002_020ea29c *) func_v41(a1));
@@ -91,7 +91,7 @@ CFieldWildPokemon *CCommuContext::func_v34() {
     return new CCommuPokemon();
 }
 
-UnkStruct_020ffee4 *CCommuContext::func_v11(s32 a1) {
+CFieldPlayer *CCommuContext::func_v11(s32 a1) {
     func_02012dd0((struct Unk02012dd0Z *) ((s32) &data_ov002_0212c838), func_ov002_0210f358(a1));
 }
 

@@ -89,7 +89,7 @@ static inline void func_ov002_02112670_inline2(u8 a) {
     data_020b8a92[a].mUnk_00 &= 0x7f;
 }
 
-void UnkStruct_021254c0::func_v1(CFieldContext *a1, s32 a2) {
+void CCommuFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
     CCommuContext *b = (CCommuContext *) a1;
 
     b->func_v11(-1)->func_v11();
@@ -211,7 +211,7 @@ void UnkStruct_021254c0::func_v1(CFieldContext *a1, s32 a2) {
     }
 }
 
-void UnkStruct_021254c0::func_v3() {}
+void CCommuFieldAuthoringEventState::func_v3() {}
 
 typedef s32 (*FN)(...);
 extern u8 data_020b9718[];
@@ -262,7 +262,7 @@ void func_ov002_02112b80(s32 a0, struct Unkov002_02112b80 *a1) {
     func_02010a04((CSkyCapturePokemon *) ((UnkVirtuals *) a1)->func_v11(-1), 0, 0);
 }
 
-UnkStruct_021254c0::~UnkStruct_021254c0() {}
+CCommuFieldAuthoringEventState::~CCommuFieldAuthoringEventState() {}
 
 struct Unk020a1e78_3 {
     /* 00 */ s32 (*mUnk_00)(...);

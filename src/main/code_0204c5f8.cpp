@@ -40,7 +40,7 @@ static inline BOOL func_0204c5f8_inline3(struct Unk02016704 *a) {
 }
 
 // non-matching: regs, order
-s32 UnkStruct_0204c264::func_v5() {
+s32 CCommuFieldUpperNormal::func_v5() {
     s32 b;
     struct Unk02016fb8X *d;
     struct Unk02016704 *e;

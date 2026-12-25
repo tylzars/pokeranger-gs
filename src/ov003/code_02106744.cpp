@@ -53,7 +53,7 @@ static inline void func_ov003_02106744_inline(struct Unk020b7ab8 *p) {
     p->mUnk_18 = 1;
 }
 // non-matching: regs, order
-void UnkStruct_021066e4::func_v0(CStaffrollContext *a1) {
+void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     struct Unkov003_02106744 *a = (struct Unkov003_02106744 *) a1;
     a->mUnk_222c &= ~0x80000000;
     mUnk_1c = 0;

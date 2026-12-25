@@ -33,7 +33,7 @@ public:
     /* 9d */ u8 pad_9d[0x3];
 };
 
-class UnkStruct_02115438 : public UnkStruct_020ffee4 {
+class UnkStruct_02115438 : public CFieldPlayer {
 public:
     /* 890 */ u8 pad_890[0x4];
     /* 894 */ struct Unk020031ac mUnk_894;

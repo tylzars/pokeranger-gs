@@ -1203,18 +1203,18 @@ struct Unkov003_020e2ec4Z {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-struct Unkov003_020e2ec4Y_2 {
+struct Unkov003_020e2ec4T {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[1];
+    /* 04 */ s32 mUnk_04;
 };
 
 struct Unkov003_020e2ec4X {
     /* 00 */ struct Unkov003_020e2ec4Z *mUnk_00;
     /* 04 */ u8 pad_04[0x13];
     /* 17 */ u8 mUnk_17;
-    /* 18 */ s32 pad_18[33];
-    /* 9c */ struct Unkov003_020e2ec4Y_2 mUnk_9c;
-    /* a4 */ u8 pad_a4[0x43];
+    /* 18 */ u8 pad_18[0x80];
+    /* 98 */ struct Unkov003_020e2ec4T mUnk_98[8];
+    /* d8 */ u8 pad_d8[0xf];
     /* e7 */ u8 mUnk_e7;
 };
 
@@ -1236,9 +1236,8 @@ struct Unkov003_020e2ec4U {
     /* 24c */ struct Unkov003_020e2ec4V *mUnk_24c;
 };
 
-// non-matching: order
 void func_ov003_020e2ec4(struct Unkov003_020e2ec4X *a0, struct Unkov003_020e2ec4U *a1) {
-    u32 v1 __attribute__((aligned(4)));
+    u32 v1;
     s32 v3;
     s32 v6;
     s32 v7;
@@ -1251,13 +1250,13 @@ void func_ov003_020e2ec4(struct Unkov003_020e2ec4X *a0, struct Unkov003_020e2ec4
     }
     v3 = a1->mUnk_24c->mUnk_2e;
     for (s32 v2 = 0; v2 < 8; v2++) {
-        if (v3 == (*(s32 *) ((u8 *) a0 + (v2 << 3) + 0x98))) {
-            (&a0->mUnk_9c)[v2].mUnk_00 = (&a0->mUnk_9c)[v2].mUnk_00 + 1;
+        if (v3 == a0->mUnk_98[v2].mUnk_00) {
+            a0->mUnk_98[v2].mUnk_04++;
             break;
         }
-        if ((*(s32 *) ((u8 *) a0 + (v2 << 3) + 0x98)) == 0) {
-            *(s32 *) ((u8 *) a0 + (v2 << 3) + 0x98) = v3;
-            *(s32 *) ((u8 *) a0 + (v2 << 3) + 0x9c) = 1;
+        if (a0->mUnk_98[v2].mUnk_00 == 0) {
+            a0->mUnk_98[v2].mUnk_00 = v3;
+            a0->mUnk_98[v2].mUnk_04 = 1;
             break;
         }
     }

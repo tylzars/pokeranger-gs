@@ -23,9 +23,9 @@ s32 func_ov001_020d00dc(s32 a0) {
     return a0;
 }
 
-void UnkStruct_ov001_020d00c0::func_v10() {}
+void CStartScene::func_v10() {}
 
-s32 UnkStruct_ov001_020d00c0::func_v2() {
+s32 CStartScene::func_v2() {
     s32 v1;
 
     v1 = mUnk_10;

@@ -361,7 +361,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
     }
     *x = z | y;
     c = (CCommuContext *) data_ov002_021260e0;
-    UnkStruct_020ffee4 *d = c->func_v11(-1);
+    CFieldPlayer *d = c->func_v11(-1);
     s32 e = data_020b974c.mUnk_1e4[a];
     switch (e) {
         case 1:

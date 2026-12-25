@@ -111,7 +111,7 @@ struct Unkov003_02113da0_6 {
     /* 428 */ s32 mUnk_428;
 };
 
-UnkStruct_020e5780::UnkStruct_020e5780() {}
+CFieldPokePortState::CFieldPokePortState() {}
 
 struct Unkov002_020e57bcZ {
     /* 00 */ s32 pad_00[11];

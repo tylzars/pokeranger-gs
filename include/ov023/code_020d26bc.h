@@ -36,10 +36,10 @@ public:
     /* 278 */ s32 mUnk_278;
 };
 
-class UnkStruct_020d301c {
+class CWaterGameOverState {
 public:
-    UnkStruct_020d301c();
-    ~UnkStruct_020d301c();
+    CWaterGameOverState();
+    ~CWaterGameOverState();
     virtual void func_v0();
     virtual void func_v1(struct Unkov023_020d3288B *a1);
     virtual void func_v2();

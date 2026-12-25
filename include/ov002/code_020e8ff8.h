@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class UnkStruct_020ffee4;
+class CFieldPlayer;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020f7764Z;
 struct Unkov002_020f9ff8;
@@ -52,7 +52,7 @@ public:
     /* 02c */ u8 pad_2c[0xe8];
     /* 114 */ s32 mUnk_114;
     /* 118 */ u8 pad_118[0x4];
-    /* 11c */ UnkStruct_020ffee4 *mUnk_11c;
+    /* 11c */ CFieldPlayer *mUnk_11c;
     /* 120 */ s32 mUnk_120;
     /* 124 */ s32 mUnk_124;
     /* 128 */ s32 mUnk_128;

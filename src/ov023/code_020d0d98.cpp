@@ -77,7 +77,7 @@ void func_ov023_020d0d98(struct Unkov023_020d0d98 *a0) {
 
 class UnkStruct_02065970;
 
-void *UnkStruct_020d8c1c::func_v1(s32 a1) {
+void *CWaterContext::func_v1(s32 a1) {
     switch (a1) {
         case 1:
             mUnk_185c = 1;
@@ -961,7 +961,7 @@ void func_ov023_020d0ff8(struct Unkov023_020d0ff8 *a0) {
     func_0205d3ac(&data_020bd32c, v1 & 0xff);
 }
 
-UnkStruct_020d8c1c::~UnkStruct_020d8c1c() {}
+CWaterContext::~CWaterContext() {}
 
 CWaterColorFilter::CWaterColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;

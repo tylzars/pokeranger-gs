@@ -957,7 +957,7 @@ void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
         }
     }
     if ((a0->mUnk_1dcc.mUnk_0c & 1) != 0) {
-        ((UnkStruct_020dabec *) &a0->mUnk_1dcc)->func_ov002_020dac24(a1);
+        ((CFieldColorFilter *) &a0->mUnk_1dcc)->func_ov002_020dac24(a1);
     }
     v3 = a0->mUnk_2320;
     switch (v3) {
@@ -1353,7 +1353,7 @@ void func_ov002_020d5b44(struct Unkov002_020d5aac_2 *a0) {
             ((UnkVirtuals *) v8)->func_v7();
         }
     }
-    ((UnkStruct_020dabec *) &a0->mUnk_1dcc)->func_ov002_020daca0();
+    ((CFieldColorFilter *) &a0->mUnk_1dcc)->func_ov002_020daca0();
     v9 = &a0->mUnk_22fc;
     ((UnkVirtuals *) v9)->func_v7();
     if (a0->mUnk_21c4 != 0) {
@@ -1381,7 +1381,7 @@ void func_ov002_020d5d8c(struct Unkov002_020d5d8cZ *a0, s32 a1) {
 
 typedef s32 (*FN)(...);
 
-// non-matching: size, frame: 8 bytes smaller (0x168 vs 0x170); 56 words differ (first +0x4)
+// non-matching: size, frame
 struct Unk020d5d98Info {
     u8 pad_00[0x19];
     u8 mUnk_19;
@@ -1407,7 +1407,7 @@ struct Unk020d5d98 {
     struct Unk020d5d98List *mUnk_1f38;
 };
 
-// non-matching: regs: 14 words differ (first +0x80)
+// non-matching: regs
 s32 func_ov002_020d5d98(s32 a0) {
     struct Unk020d5d98 *self = (struct Unk020d5d98 *) a0;
     if (self->mUnk_1f38 != 0) {

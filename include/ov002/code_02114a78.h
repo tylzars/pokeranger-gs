@@ -7,20 +7,20 @@ struct Unk0200e61cZ;
 struct Unk02010668;
 struct Unk02022d24Y;
 class UnkStruct_020422a4;
-class UnkStruct_021256d0;
+class CCommuWaitingRoomContext;
 struct Unkov002_02114490Z;
 struct Unkov002_02115308Y;
 
-class UnkStruct_021256d0 : public CCommuContext {
+class CCommuWaitingRoomContext : public CCommuContext {
 public:
-    UnkStruct_021256d0() {
+    CCommuWaitingRoomContext() {
         mUnk_57a8 = 0;
         mUnk_57b4 = 0;
     }
     s32 func_ov002_02115438(s32 a1);
     void func_ov002_021157f8();
     s32 func_ov002_02115970();
-    virtual ~UnkStruct_021256d0();
+    virtual ~CCommuWaitingRoomContext();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4(s32 a1, UnkStruct_020422a4 *a2);
@@ -47,4 +47,4 @@ struct Unkov002_02115308Y {
     /* 0 */ s32 pad_00[14];
 };
 
-struct Unk02010668 *func_ov002_02115308(UnkStruct_021256d0 *a0, s32 a1, s32 a2, s32 a3);
+struct Unk02010668 *func_ov002_02115308(CCommuWaitingRoomContext *a0, s32 a1, s32 a2, s32 a3);

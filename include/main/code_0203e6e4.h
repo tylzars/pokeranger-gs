@@ -54,7 +54,7 @@ class CAnimatedQuadrupleDigitCounter;
 class CAnimatedTimeCounter;
 class CButtonStamper;
 class CActor;
-class UnkStruct_020ffee4;
+class CFieldPlayer;
 class CMultiPlayCaptureInfo;
 class CMultiPlayQuestExperience;
 struct Unkov002_020d5d8cZ;
@@ -128,9 +128,9 @@ struct Unk0205f88c {
     /* e4 */ struct Unk02016538 *mUnk_e4;
 };
 
-class UnkStruct_020a9144 : public CScene {
+class CSkyToFieldScene : public CScene {
 public:
-    virtual ~UnkStruct_020a9144();
+    virtual ~CSkyToFieldScene();
     virtual s32 func_v2();
     virtual s32 func_v13();
 };
@@ -163,9 +163,9 @@ public:
     /* 14 */ struct Unk01ff8050B **mUnk_14;
 };
 
-class UnkStruct_020d0844 : public CScene {
+class CRetryScene : public CScene {
 public:
-    virtual ~UnkStruct_020d0844();
+    virtual ~CRetryScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
@@ -179,9 +179,9 @@ public:
     /* 18 */ s32 mUnk_18;
 };
 
-class UnkStruct_020d14d4 : public CScene {
+class CDownloadMissionStartScene : public CScene {
 public:
-    virtual ~UnkStruct_020d14d4();
+    virtual ~CDownloadMissionStartScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
@@ -952,7 +952,7 @@ public:
     virtual s32 func_v13();
     virtual void func_v14();
 
-    /* 1c */ UnkStruct_020ffee4 *mUnk_1c;
+    /* 1c */ CFieldPlayer *mUnk_1c;
     /* 20 */ UnkStruct_020422a4 *mUnk_20;
 };
 
@@ -1069,10 +1069,10 @@ public:
     /* 14 */ struct Unkov003_02118a6cW *mUnk_14;
 };
 
-class UnkStruct_ov001_020d00c0 : public CScene {
+class CStartScene : public CScene {
 public:
-    UnkStruct_ov001_020d00c0();
-    virtual ~UnkStruct_ov001_020d00c0();
+    CStartScene();
+    virtual ~CStartScene();
     virtual s32 func_v2();
     virtual void func_v10();
     virtual s32 func_v13();
@@ -1289,11 +1289,11 @@ public:
     /* 14 */ struct Unkov023_020d0b34U *mUnk_14;
 };
 
-class UnkStruct_ov024_020d00c0 : public CScene, public CActorManage {
+class CPlayerSelectScene : public CScene, public CActorManage {
 public:
-    UnkStruct_ov024_020d00c0();
+    CPlayerSelectScene();
     void func_ov024_020d1030();
-    virtual ~UnkStruct_ov024_020d00c0();
+    virtual ~CPlayerSelectScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -1369,9 +1369,9 @@ public:
     /* 68 */ s32 mUnk_68;
 };
 
-class UnkStruct_ov031_020d0610 : public CScene {
+class CSaveBetweenChaptersScene : public CScene {
 public:
-    virtual ~UnkStruct_ov031_020d0610();
+    virtual ~CSaveBetweenChaptersScene();
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);

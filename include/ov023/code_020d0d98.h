@@ -82,9 +82,9 @@ public:
     /* 24 */ s32 mUnk_24;
 };
 
-class UnkStruct_020d8c1c {
+class CWaterContext {
 public:
-    ~UnkStruct_020d8c1c();
+    ~CWaterContext();
     virtual void func_v0();
     virtual void *func_v1(s32 a1);
 
@@ -339,7 +339,7 @@ struct Unkov023_020d9ddc {
 extern u8 data_020bd504[];
 extern u8 data_ov023_020d8c34[];
 extern u8 data_ov023_020d8c3c[];
-extern UnkStruct_020d8c1c data_ov023_020d9470;
+extern CWaterContext data_ov023_020d9470;
 extern struct Unkov023_020d9ddc data_ov023_020d9ddc;
 extern struct Unkov023_020d37d4X data_ov023_020da470;
 extern u8 data_ov023_020dac84[];

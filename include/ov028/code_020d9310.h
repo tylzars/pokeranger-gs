@@ -8,7 +8,7 @@
 #include "main/code_0200ab40.h"
 
 struct Unk0200a910;
-class UnkStruct_020d982c;
+class CDemoGameTitleState;
 struct Unkov028_020d42a8Y;
 struct Unkov028_020d795c;
 struct Unkov028_020d98e8B;
@@ -44,10 +44,10 @@ struct Unkov028_020db9d8 {
     /* 28c */ s32 mUnk_28c;
 };
 
-class UnkStruct_020d9224 {
+class CDemoMenuState {
 public:
-    UnkStruct_020d9224();
-    ~UnkStruct_020d9224();
+    CDemoMenuState();
+    ~CDemoMenuState();
     virtual void func_v0();
     virtual void func_v1(struct Unkov028_020d98e8B *a1, s32 a2);
     virtual void func_v2();
@@ -63,10 +63,10 @@ public:
     /* 2e0 */ s32 mUnk_2e0;
 };
 
-class UnkStruct_020d982c {
+class CDemoGameTitleState {
 public:
-    UnkStruct_020d982c();
-    ~UnkStruct_020d982c();
+    CDemoGameTitleState();
+    ~CDemoGameTitleState();
     virtual void func_v0(s32 a1);
     virtual void func_v1(struct Unkov028_020d98e8B *a1);
     virtual void func_v2();
@@ -77,10 +77,10 @@ public:
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_020d9958 {
+class CDemoContinueState {
 public:
-    UnkStruct_020d9958();
-    ~UnkStruct_020d9958();
+    CDemoContinueState();
+    ~CDemoContinueState();
     void func_ov028_020d9e38(struct Unkov028_020d8fd8Z *a1);
     virtual void func_v0(struct Unkov028_020d9968B *a1);
     virtual void func_v1(struct Unkov028_020d8fd8Z *a1);
@@ -141,5 +141,5 @@ public:
     /* 0 */ u8 pad_00[0x10];
 };
 
-void func_ov028_020d97d0(UnkStruct_020d9224 *a0, struct Unkov028_020d8fd8Z *a1);
-void func_ov028_020d9950(UnkStruct_020d982c *a0, struct Unkov028_020d98e8B *a1);
+void func_ov028_020d97d0(CDemoMenuState *a0, struct Unkov028_020d8fd8Z *a1);
+void func_ov028_020d9950(CDemoGameTitleState *a0, struct Unkov028_020d98e8B *a1);

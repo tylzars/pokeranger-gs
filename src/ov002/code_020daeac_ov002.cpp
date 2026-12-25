@@ -286,7 +286,7 @@ CFieldNormalStateBase::CFieldNormalStateBase() {}
 void CFieldNormalStateBase::func_v0(Unkov002_020dfaa8Y *a1) {
     CFieldContext *v1;
     struct Unk020daeacA *v2;
-    UnkStruct_020ffee4 *v3;
+    CFieldPlayer *v3;
 
     v1 = (CFieldContext *) a1;
     if (mUnk_04) {

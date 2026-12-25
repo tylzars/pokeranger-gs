@@ -359,7 +359,7 @@ void CDemoScene::func_v7(s32 a1) {
     func_ov028_020d2674(v2);
 }
 
-void UnkStruct_ov028_020d8c10::func_v4() {}
+void CDemoWaterState::func_v4() {}
 
 void func_ov028_020d22f0(void) {
     func_0200e418(data_020b4588.mUnk_7f0, 0);

@@ -364,7 +364,7 @@ void CCommuWaitingRoom::func_v14() {}
 
 // non-matching: regs
 void CCommuWaitingRoom::func_v10() {
-    CFieldContext *b = new UnkStruct_021256d0;
+    CFieldContext *b = new CCommuWaitingRoomContext;
     b->func_ov002_020d3f9c();
     mUnk_20 = data_020b99f8;
     data_020b974c.mUnk_199 = 1;
@@ -416,12 +416,12 @@ void CCommuWaitingRoom::func_v10() {
     func_020226a8();
 }
 
-void UnkStruct_021256d0::func_v2(s32 a1) {
+void CCommuWaitingRoomContext::func_v2(s32 a1) {
     CSkyEnvEffectManage *v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    UnkStruct_020ffee4 *v5;
+    CFieldPlayer *v5;
     struct CActorDataManage *v6;
     struct CActorDataManage *v7;
     struct Unk020b8878 *v8;
@@ -550,7 +550,7 @@ struct Unkov002_020ffae4_2 {
     /* 04 */ struct Unkov002_020ffbe0 *mUnk_04;
 };
 
-UnkStruct_021256d0::~UnkStruct_021256d0() {}
+CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
 struct Unkov002_021145d0Z {
     /* 00 */ s32 mUnk_00[12];

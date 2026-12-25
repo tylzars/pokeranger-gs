@@ -190,29 +190,19 @@ struct Unk02082730Y {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: order: 1 word differs (first +0x4c)
 s32 func_02082730(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a7, s32 a5, struct Unk02081844C *a6) {
     struct Unk02082730Y *a4 = (struct Unk02082730Y *) a7;
     s32 v1;
-    s32 v2;
-    u32 v3;
+    u16 i;
 
-    v1 = a4->mUnk_04;
-    if (v1 > a2) {
-        v1 = a2;
-    }
+    v1 = a4->mUnk_04 > a2 ? a2 : a4->mUnk_04;
     if (v1 < 2) {
         *a1 = 0;
     } else {
-        v2 = 0;
-        if (v1 > 0) {
-            do {
-                v3 = v2 + 1 << 0x10;
-                a0[v2] = v2;
-                v2 = v3 >> 0x10;
-            } while (v1 > v3 >> 0x10);
+        for (i = 0; i < v1; i++) {
+            a0[i] = i;
         }
-        *a1 = v2;
+        *a1 = i;
         if (a4->mUnk_00[v1 - 1].mUnk_00 != -1) {
             func_02082678((u16 *) a0, (s32 *) a1, a2, (struct Unk02082678Z **) a4);
         }
@@ -230,7 +220,7 @@ struct Unk02082678_2 {
     /* 02 */ u16 mUnk_02[1];
 };
 
-// non-matching: size, frame: 4 bytes larger (0x1ac vs 0x1a8); 42 words differ (first +0x4)
+// non-matching: size, frame
 s32 func_020827bc(u16 *a8, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a7, s32 a5, struct Unk02081844C *a6) {
     struct Unk02082678_2 *a0 = (struct Unk02082678_2 *) a8;
     struct Unk02081844_2 *a4 = (struct Unk02081844_2 *) a7;
@@ -332,7 +322,7 @@ struct Unk02082964Y {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size, frame: 16 bytes larger (0x300 vs 0x2f0); 109 words differ (first +0x0)
+// non-matching: size, frame
 s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct Unk02081844 *a7, s32 a5, struct Unk02081844C *a6) {
     struct Unk02082964Y *a4 = (struct Unk02082964Y *) a7;
     struct Unk02082964Y *v1;

@@ -31,9 +31,9 @@ struct Unk02028fb4 {
     /* 874 */ s32 mUnk_874;
 };
 
-class UnkStruct_020e8af0 : public CFieldState {
+class CFieldPartyAbsorbState : public CFieldState {
 public:
-    UnkStruct_020e8af0();
+    CFieldPartyAbsorbState();
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();

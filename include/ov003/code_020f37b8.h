@@ -33,9 +33,9 @@ struct Unkov003_020f72cc;
 struct Unkov003_020f7904Y;
 struct Unkov003_020f7904Z;
 
-class UnkStruct_0211bd24 : public CDrawable {
+class CCapturePokemonHPBar : public CDrawable {
 public:
-    virtual ~UnkStruct_0211bd24();
+    virtual ~CCapturePokemonHPBar();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 

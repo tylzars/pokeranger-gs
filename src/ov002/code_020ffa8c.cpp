@@ -236,7 +236,7 @@ static inline s32 func_ov002_020fffb4_inline_j(s32 a) {
 
 struct Unkov002_02100188Y;
 
-void UnkStruct_020ffee4::func_v2(s32 a1) {
+void CFieldPlayer::func_v2(s32 a1) {
     struct Unkov002_020fffb4_j *a0 = (struct Unkov002_020fffb4_j *) this;
     s32 v1;
     CMapPlacementDataLayerFloorAttribute *v2;
@@ -287,7 +287,7 @@ void UnkStruct_020ffee4::func_v2(s32 a1) {
 
 CFieldWildPokemonManage::~CFieldWildPokemonManage() {}
 
-UnkStruct_020ffee4::UnkStruct_020ffee4()
+CFieldPlayer::CFieldPlayer()
     : mUnk_7f4(0), mUnk_7f8(0x1ccc), mUnk_7fc(0x1ccc), mUnk_800(0x7000), mUnk_804(0x14000), mUnk_828(0), mUnk_830(0),
       mUnk_83c(-1), mUnk_840(0) {
     mUnk_808.mUnk_04 = this;

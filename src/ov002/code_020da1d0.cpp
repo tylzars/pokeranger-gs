@@ -606,11 +606,11 @@ void func_ov002_020dabcc(s32 (****a0)(...), s32 a1, void *a2) {
     (*(*v1))(v1, a1, a2);
 }
 
-UnkStruct_020dabec::UnkStruct_020dabec() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+CFieldColorFilter::CFieldColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }
 
-void UnkStruct_020dabec::func_ov002_020dac24(s32 a1) {
+void CFieldColorFilter::func_ov002_020dac24(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -632,14 +632,14 @@ void UnkStruct_020dabec::func_ov002_020dac24(s32 a1) {
     }
 }
 
-void UnkStruct_020dabec::func_ov002_020daca0() {
+void CFieldColorFilter::func_ov002_020daca0() {
     if ((mUnk_0c & 1) == 0) {
         return;
     }
     func_0200ce9c((struct Unk0200ce64 *) ((s32) &data_020ab4a0), (struct Unk0200cef8 *) this);
 }
 
-s32 UnkStruct_020dabec::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CFieldColorFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000454 = 0;
     *(volatile s32 *) 0x400046c = 0x1000000;
     *(volatile s32 *) 0x400046c = 0x1000000;

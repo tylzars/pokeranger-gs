@@ -183,17 +183,17 @@ void func_ov032_020d00c0(struct Unkov032_020d00c0Z *a0) {
     func_0205c43c((&data_020bd32c), 0x1a, 0);
 }
 
-void UnkStruct_020d14d4::func_v12() {}
+void CDownloadMissionStartScene::func_v12() {}
 
-s32 UnkStruct_020d14d4::func_v2() {
+s32 CDownloadMissionStartScene::func_v2() {
     return 1;
 }
 
-void UnkStruct_020d14d4::func_v3() {}
+void CDownloadMissionStartScene::func_v3() {}
 
-void UnkStruct_020d14d4::func_v7(s32 a1) {}
+void CDownloadMissionStartScene::func_v7(s32 a1) {}
 
-void UnkStruct_020d14d4::func_v9() {
+void CDownloadMissionStartScene::func_v9() {
     func_02009aa0((s32 *) (&data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 1);
     func_02009dd0((s32 *) (&data_020aa7a0), 0xf);

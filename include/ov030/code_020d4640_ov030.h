@@ -15,10 +15,10 @@ struct Unkov030_020d4fa0Z;
 struct Unkov030_020d5038;
 struct Unkov030_020d5038B;
 
-class UnkStruct_020d48c4 : public CSignMemoInputState {
+class CSignMemoRegisterState : public CSignMemoInputState {
 public:
-    UnkStruct_020d48c4();
-    ~UnkStruct_020d48c4();
+    CSignMemoRegisterState();
+    ~CSignMemoRegisterState();
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
     virtual void func_v1(struct Unkov030_020d226cX *a1, s32 a2);
     virtual void func_v3();

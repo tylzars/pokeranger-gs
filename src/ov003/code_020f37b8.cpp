@@ -621,7 +621,7 @@ void func_ov003_020f40f4(struct Unkov003_020f40f4_2 *a0, s32 a1, s32 a2, s32 a3,
     a0->mUnk_04 = 0x84a;
 }
 
-s32 UnkStruct_0211bd24::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCapturePokemonHPBar::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000450 = 0;
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000470 = 0;

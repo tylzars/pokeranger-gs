@@ -31,7 +31,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_0205ea50.h"
 
-s32 UnkStruct_021256d0::func_ov002_02115438(s32 a1) {
+s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     s32 b;
     s32 c;
     UnkStruct_020422a4 *g;
@@ -126,12 +126,12 @@ s32 UnkStruct_021256d0::func_ov002_02115438(s32 a1) {
     return 1;
 }
 
-static inline s32 func_ov002_021157f8_inline(UnkStruct_021256d0 *a0, s32 a1) {
+static inline s32 func_ov002_021157f8_inline(CCommuWaitingRoomContext *a0, s32 a1) {
     return (a0->mUnk_57b5 & (1 << a1)) != 0;
 }
 
-// non-matching: regs: 8 words differ (first +0x60)
-void UnkStruct_021256d0::func_ov002_021157f8() {
+// non-matching: regs
+void CCommuWaitingRoomContext::func_ov002_021157f8() {
     s32 v5;
     UnkStruct_020422a4 *v1;
     s32 v2;
@@ -291,7 +291,7 @@ s32 func_ov002_02115b1c(void *a0, void *a1x, void *a2) {
     struct Unkov002_02115b1c_2 *a1 = (struct Unkov002_02115b1c_2 *) a1x;
     s32 v1;
     void *v3;
-    UnkStruct_020ffee4 *v2;
+    CFieldPlayer *v2;
     s32 v5;
     s32 *v4;
 
@@ -376,7 +376,7 @@ struct Unk020b974c_4 {
     /* 26b */ u8 mUnk_26b;
 };
 
-// non-matching: regs: 2 words differ (first +0x40)
+// non-matching: regs
 s32 func_ov002_02115d40(CCommuWaitingRoomState *a0, void *a1, UnkStruct_020422a4 *a2) {
     s32 v1;
     void *v2;

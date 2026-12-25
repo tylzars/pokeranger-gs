@@ -1416,7 +1416,7 @@ void func_ov030_020d3918(s32 a0) {
     ((UnkVirtuals *) v5)->func_v10(&sp0);
 }
 
-UnkStruct_020d398c::UnkStruct_020d398c() {}
+CSignMemoNewState::CSignMemoNewState() {}
 
 struct Unkov030_020d05e0_3 {
     /* 00 */ u8 pad_00[0x4];

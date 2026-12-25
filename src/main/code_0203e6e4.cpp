@@ -107,7 +107,7 @@ s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
     return v3;
 }
 
-s32 UnkStruct_ov001_020d00c0::func_v13() {
+s32 CStartScene::func_v13() {
     return 0;
 }
 
@@ -211,7 +211,7 @@ s32 CDoubleScreenScene::func_v13() {
     return 0x19;
 }
 
-s32 UnkStruct_020a9144::func_v13() {
+s32 CSkyToFieldScene::func_v13() {
     return 0x1a;
 }
 
@@ -219,7 +219,7 @@ s32 CCaptureToFieldScene::func_v13() {
     return 0x1b;
 }
 
-s32 UnkStruct_ov024_020d00c0::func_v13() {
+s32 CPlayerSelectScene::func_v13() {
     return 0x1c;
 }
 
@@ -311,7 +311,7 @@ s32 CSignListScene::func_v13() {
     return 0x32;
 }
 
-s32 UnkStruct_ov031_020d0610::func_v13() {
+s32 CSaveBetweenChaptersScene::func_v13() {
     return 0x33;
 }
 
@@ -319,7 +319,7 @@ s32 CSignRegisterScene::func_v13() {
     return 0x34;
 }
 
-s32 UnkStruct_020d14d4::func_v13() {
+s32 CDownloadMissionStartScene::func_v13() {
     return 0x35;
 }
 
@@ -335,7 +335,7 @@ s32 CCommuErrorMessageScene::func_v13() {
     return 0x38;
 }
 
-s32 UnkStruct_020d0844::func_v13() {
+s32 CRetryScene::func_v13() {
     return 0x39;
 }
 

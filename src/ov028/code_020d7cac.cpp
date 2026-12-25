@@ -54,7 +54,7 @@ static inline struct Unkov028_020d7cacZ *func_ov028_020d7cac_inline7(struct Unko
     return 0;
 }
 
-// non-matching: frame, regs, order: 295 words differ (first +0x18)
+// non-matching: frame, regs, order
 void CDemoLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (mUnk_a10 >= 2) {
         struct Unkov028_020d7cacX *v1 = mUnk_a38;
@@ -180,7 +180,7 @@ void CDemoLine::func_ov028_020d8350() {
     mUnk_a1c = v3;
 }
 
-UnkStruct_ov028_020d83c0::UnkStruct_ov028_020d83c0() {}
+CDemoLogoState::CDemoLogoState() {}
 
 struct Unkov003_0211e4dc_13 {
     /* 00 */ u8 pad_00[0x4];
@@ -260,8 +260,8 @@ struct Unk020b61b0_20 {
 void func_ov028_020d83d0(struct Unkov028_020d83d0 *a0, struct Unkov028_020d2924_2 *a1) {
     s32 v1;
 
-    func_ov028_020d8798((UnkStruct_ov028_020d83c0 *) a0, 1, 0x2566, 0);
-    func_ov028_020d8798((UnkStruct_ov028_020d83c0 *) a0, 1, 0x2563, 1);
+    func_ov028_020d8798((CDemoLogoState *) a0, 1, 0x2566, 0);
+    func_ov028_020d8798((CDemoLogoState *) a0, 1, 0x2563, 1);
     *(vu16 *) 0x5000000 = 0x7fff;
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
@@ -370,7 +370,7 @@ void func_ov028_020d84cc(struct Unkov028_020d84cc *a0, struct Unkov028_020d84ccB
             }
             func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 0, 0x1e, 0);
             func_020224f0(((struct Unk020b61b0_20 *) &data_020b61b0), 1, 0x1e, 0);
-            func_ov028_020d8798((UnkStruct_ov028_020d83c0 *) a0, 1, 0x2569, 1);
+            func_ov028_020d8798((CDemoLogoState *) a0, 1, 0x2569, 1);
             *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x1f00;
             a0->mUnk_08 = 0;
             a0->mUnk_04 = 4;
@@ -429,13 +429,13 @@ void func_ov028_020d84cc(struct Unkov028_020d84cc *a0, struct Unkov028_020d84ccB
     }
 }
 
-void UnkStruct_ov028_020d83c0::func_v5() {}
+void CDemoLogoState::func_v5() {}
 
-void UnkStruct_ov028_020d83c0::func_v3() {}
+void CDemoLogoState::func_v3() {}
 
-void UnkStruct_ov028_020d83c0::func_v4() {}
+void CDemoLogoState::func_v4() {}
 
-void func_ov028_020d8798(UnkStruct_ov028_020d83c0 *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov028_020d8798(CDemoLogoState *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk0200a910 b0;
 
     b0.mUnk_00 = a1 | (a3 << 2);
@@ -451,6 +451,6 @@ void func_ov028_020d8798(UnkStruct_ov028_020d83c0 *a0, s32 a1, s32 a2, s32 a3) {
     b0.func_0200a900();
 }
 
-UnkStruct_ov028_020d83c0::~UnkStruct_ov028_020d83c0() {}
+CDemoLogoState::~CDemoLogoState() {}
 
-UnkStruct_020d8864::UnkStruct_020d8864() {}
+CDemoSignState::CDemoSignState() {}

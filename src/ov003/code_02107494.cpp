@@ -340,23 +340,23 @@ s32 func_ov003_02107998(struct Unkov003_02107998Y *a0) {
     return r;
 }
 
-void UnkStruct_021066e4::func_v5() {
+void CSkyCaptureBeforeState::func_v5() {
     data_020aa770.func_020091b0(0x1000000);
     CActorManage::func_02012868();
     func_ov003_02115c50((s32) &mUnk_2c);
 }
 
-void UnkStruct_021066e4::func_v3() {
+void CSkyCaptureBeforeState::func_v3() {
     CActorManage::func_v3();
     mUnk_2c.func_v3();
 }
 
-void UnkStruct_021066e4::func_v4() {
+void CSkyCaptureBeforeState::func_v4() {
     func_ov003_02115d3c((struct Unkov003_02115d3c_2 *) &mUnk_2c);
 }
 
-UnkStruct_021066e4::~UnkStruct_021066e4() {}
+CSkyCaptureBeforeState::~CSkyCaptureBeforeState() {}
 
-UnkStruct_02107af8::UnkStruct_02107af8() {
+CSkyCaptureAfterState::CSkyCaptureAfterState() {
     mUnk_08 = 0;
 }

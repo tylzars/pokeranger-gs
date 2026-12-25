@@ -1462,7 +1462,14 @@ struct Unkov003_02113da0_3 {
 };
 
 struct Unkov003_02123158_2 {
-    /* 0000 */ struct Unkov003_020fff8cB_2 *mUnk_00;
+    virtual void func_v0();
+    virtual void func_v1();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual void func_v5();
+    virtual s32 **func_v6(s32 a1);
+
     /* 0004 */ u8 pad_04[0xcf8];
     /* 0cfc */ struct Unkov003_02101df4_3 mUnk_cfc;
     /* 0d14 */ u8 pad_d14[0x10];
@@ -1495,21 +1502,14 @@ struct Unkov003_02123158_2 {
     /* 23b0 */ s32 mUnk_23b0;
 };
 
-struct Unkov003_020fff8cB_2 {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ u8 pad_04[0x14];
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
 extern u8 data_ov003_0211c8b0[];
 extern struct Unkov003_02123158_2 data_ov003_02123158;
 
-// non-matching: regs, order
 void func_ov003_020fff8c(struct Unkov003_020fff8c *a0) {
     func_02002960((*(struct Unk020aa2d4_16 **) &data_020aa2d4), 0, ((u8 *) &data_ov003_0211c910), 0x98,
                   data_ov003_0211c8b0);
     a0->mUnk_14 = &data_ov003_02123158;
-    a0->mUnk_10 = (int **) (data_ov003_02123158.mUnk_00->mUnk_18(&data_ov003_02123158, 1));
+    a0->mUnk_10 = a0->mUnk_14->func_v6(1);
     a0->mUnk_14->mUnk_e40 = 1;
     func_0201c65c(&data_020b4da4, 2, 0, 1);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 5, 0xb, 0x1d, 2);

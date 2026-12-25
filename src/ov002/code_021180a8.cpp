@@ -26,8 +26,7 @@
 #include "main/code_0200ce30.h"
 #include "ov002/code_0211bfe4.h"
 
-// non-matching: size, frame: sub sp #36 vs #32; a0 and i in sl, r9 vs r6, r5; an add of mUnk_25fc before the loop vs
-// none; 8 bytes larger (0x35c vs 0x354)
+// non-matching: size, frame
 void CReleaseScene::func_ov002_021180a8() {
     s32 i;
     struct Unk020031ac pos = *(struct Unk020031ac *) data_020ab4a0.mUnk_14;
@@ -183,12 +182,13 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
 }
 
 s32 func_ov002_02118680(struct Unkov002_02119644 *a0) {
-    func_ov002_020e2ec8((UnkStruct_02121170 *) (&data_ov002_02128c10), (s32) a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    func_ov002_020e2ec8((CFieldAuthoringEventState *) (&data_ov002_02128c10), (s32) a0->mUnk_00, a0->mUnk_04,
+                        a0->mUnk_08);
     return 0;
 }
 
 s32 func_ov002_0211869c(void) {
-    return func_ov002_020e2eb4((UnkStruct_02121170 *) (&data_ov002_02128c10)) == 0;
+    return func_ov002_020e2eb4((CFieldAuthoringEventState *) (&data_ov002_02128c10)) == 0;
 }
 
 s32 func_ov002_021186bc(s32 *a0) {
@@ -385,7 +385,7 @@ s32 func_ov002_021188d4(s32 *a0) {
 
 s32 func_ov002_02118914(void) {
     CFieldContext *v1;
-    UnkStruct_020ffee4 *v2;
+    CFieldPlayer *v2;
 
     v1 = (CFieldContext *) *(s32 *) ((u8 *) &data_ov002_021260e0);
     v2 = v1->func_v11(-1);
@@ -394,7 +394,7 @@ s32 func_ov002_02118914(void) {
 
 s32 func_ov002_0211894c(void) {
     CFieldContext *v1;
-    UnkStruct_020ffee4 *v2;
+    CFieldPlayer *v2;
 
     v1 = (CFieldContext *) *(s32 *) ((u8 *) &data_ov002_021260e0);
     v2 = v1->func_v11(-1);

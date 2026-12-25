@@ -122,7 +122,7 @@ void UnkStruct_0206149c::func_0206149c(s32 a1) {
 }
 
 #include "main/code_0205c3a4.h"
-s32 UnkStruct_020a9144::func_v2() {
+s32 CSkyToFieldScene::func_v2() {
     const struct Unk0209c53c *e = &data_0209c53c[*(s32 *) ((u8 *) &data_020bd518)];
     data_020bd32c.func_0205c3a4_inline()->mUnk_2c = e->mUnk_00;
     Unk020031ac p;

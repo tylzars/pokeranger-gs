@@ -19,9 +19,9 @@ struct Unkov002_02128bfc {
     /* 4 */ s32 mUnk_04;
 };
 
-class UnkStruct_02121170 : public CFieldState {
+class CFieldAuthoringEventState : public CFieldState {
 public:
-    ~UnkStruct_02121170();
+    ~CFieldAuthoringEventState();
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();

@@ -110,9 +110,9 @@ public:
     /* 1106 */ u8 pad_1106[0x2];
 };
 
-class UnkStruct_021254c0 : public CFieldState {
+class CCommuFieldAuthoringEventState : public CFieldState {
 public:
-    ~UnkStruct_021254c0();
+    ~CCommuFieldAuthoringEventState();
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();

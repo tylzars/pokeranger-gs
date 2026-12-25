@@ -13,7 +13,7 @@ CScene *func_0203dee0(s32 a0) {
 
     switch (a0) {
         case 0:
-            a = new UnkStruct_ov001_020d00c0();
+            a = new CStartScene();
             break;
         case 1:
             a = new CFieldScene();
@@ -95,13 +95,13 @@ CScene *func_0203dee0(s32 a0) {
             a = new CDoubleScreenScene();
             break;
         case 0x1a:
-            a = new UnkStruct_020a9144();
+            a = new CSkyToFieldScene();
             break;
         case 0x1b:
             a = new CCaptureToFieldScene();
             break;
         case 0x1c:
-            a = new UnkStruct_ov024_020d00c0();
+            a = new CPlayerSelectScene();
             break;
         case 0x1d:
             a = new CNameEntryScene();
@@ -170,13 +170,13 @@ CScene *func_0203dee0(s32 a0) {
             a = new CSignListScene();
             break;
         case 0x33:
-            a = new UnkStruct_ov031_020d0610();
+            a = new CSaveBetweenChaptersScene();
             break;
         case 0x34:
             a = new CSignRegisterScene();
             break;
         case 0x35:
-            a = new UnkStruct_020d14d4();
+            a = new CDownloadMissionStartScene();
             break;
         case 0x36:
             a = new CDownloadMissionRestartScene();
@@ -188,7 +188,7 @@ CScene *func_0203dee0(s32 a0) {
             a = new CCommuErrorMessageScene();
             break;
         case 0x39:
-            a = new UnkStruct_020d0844();
+            a = new CRetryScene();
             break;
     }
     return a;

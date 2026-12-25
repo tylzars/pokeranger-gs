@@ -4,13 +4,13 @@
 #include "ov002/code_020d3a54.h"
 #include "ov002/code_020d6408_types.h"
 
-class UnkStruct_020ffee4;
+class CFieldPlayer;
 struct Unkov002_02104704Z;
 struct Unkov002_021244c8;
 
-class UnkStruct_02124524 : public IFieldTouchInputListener, public IFieldButtonInputListener {
+class CFieldPlayerControl : public IFieldTouchInputListener, public IFieldButtonInputListener {
 public:
-    UnkStruct_02124524() : mUnk_08(0) {
+    CFieldPlayerControl() : mUnk_08(0) {
         mUnk_40 = 0;
         mUnk_4c.mUnk_00 = 0;
         mUnk_4c.mUnk_04 = 0;
@@ -40,7 +40,7 @@ public:
     virtual u16 func_v1(CFieldContext *a1, u16 a2);
     virtual void func_v9(s32 a1);
 
-    /* 08 */ UnkStruct_020ffee4 *mUnk_08;
+    /* 08 */ CFieldPlayer *mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ CFieldTouchable mUnk_10;
     /* 24 */ CFieldButtonable mUnk_24;

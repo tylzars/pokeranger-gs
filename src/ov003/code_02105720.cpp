@@ -68,7 +68,7 @@ s32 func_ov003_02105838(struct Unkov003_02105838 *a0) {
     return v2;
 }
 
-UnkStruct_02105874::UnkStruct_02105874() {}
+CSkyNormalState::CSkyNormalState() {}
 
 struct Unkov002_0210b5bc_46 {
     /* 000 */ void *mUnk_00;
@@ -864,9 +864,9 @@ void func_ov003_021058a0(struct Unkov003_021058a0 *a0, struct Unkov003_021058a0B
     a0->mUnk_04 = 0;
 }
 
-void UnkStruct_02105874::func_v5() {}
+void CSkyNormalState::func_v5() {}
 
-void UnkStruct_02105874::func_v3() {}
+void CSkyNormalState::func_v3() {}
 
 void func_ov003_02105954(struct Unkov003_02105954A *a0, CSkyContext *a1) {
     switch (a0->mUnk_04) {
@@ -888,9 +888,9 @@ void func_ov003_02105954(struct Unkov003_02105954A *a0, CSkyContext *a1) {
     func_02026448(&data_020b6468, 5, (u16) b0.z, -1);
 }
 
-UnkStruct_02105874::~UnkStruct_02105874() {}
+CSkyNormalState::~CSkyNormalState() {}
 
-UnkStruct_02105a58::UnkStruct_02105a58() {}
+CSkyCaptureState::CSkyCaptureState() {}
 
 struct Unk020c15a8_9 {
     /* 000 */ struct Unkov002_0210d3ecD *mUnk_00;

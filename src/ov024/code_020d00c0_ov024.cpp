@@ -41,7 +41,7 @@ u8 data_ov024_020d1294[44] = {0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x53, 0x65, 0x
                               0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0,    0,    0,    0,    0,    0,    0,    0,    0,
                               0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-UnkStruct_ov024_020d00c0::UnkStruct_ov024_020d00c0() {
+CPlayerSelectScene::CPlayerSelectScene() {
     mUnk_68 = -1;
     mUnk_6c = 0;
 }
@@ -146,7 +146,7 @@ struct Unk02001fa4_4 {
     /* 6c */ u8 pad_6c[0x74];
 };
 
-UnkStruct_ov024_020d00c0::~UnkStruct_ov024_020d00c0() {}
+CPlayerSelectScene::~CPlayerSelectScene() {}
 
 struct Unk020b61b0_11 {
     /* 00 */ struct Unk0200da20 *mUnk_00;
@@ -1009,14 +1009,14 @@ const struct Unkov024_020d05a4Z data_ov024_020d1118[10] = {
     {0x6ac, 0x80000, 0x64000, 0, 1},       {0, 0, 0, 0, 0},
 };
 
-void UnkStruct_ov024_020d00c0::func_v12() {
+void CPlayerSelectScene::func_v12() {
     func_0206515c();
     func_0200e588((struct Unk0200e724Z *) &mUnk_24);
     func_020091b0(&data_020aa770, 0x10000e8);
     func_0201da34((s32) &data_020b4da4);
 }
 
-s32 UnkStruct_ov024_020d00c0::func_v2() {
+s32 CPlayerSelectScene::func_v2() {
     switch (mUnk_6c) {
         case 0:
             if (data_020b61b0.func_02022664(0) == 0) {
@@ -1214,7 +1214,7 @@ struct Unk0200ce64_4 {
     /* 14 */ void *mUnk_14;
 };
 
-void UnkStruct_ov024_020d00c0::func_v3() {
+void CPlayerSelectScene::func_v3() {
     G3X_Reset();
     func_0200ce88((struct Unk0200ce64 *) ((struct Unk020ab4a0_4 *) &data_020ab4a0));
     CActorManage::func_v3();
@@ -1224,8 +1224,8 @@ void UnkStruct_ov024_020d00c0::func_v3() {
     *(volatile s32 *) 0x4000540 = 1;
 }
 
-void UnkStruct_ov024_020d00c0::func_v4() {}
+void CPlayerSelectScene::func_v4() {}
 
-void UnkStruct_ov024_020d00c0::func_v7(s32 a1) {
+void CPlayerSelectScene::func_v7(s32 a1) {
     func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }

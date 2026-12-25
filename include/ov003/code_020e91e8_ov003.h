@@ -51,10 +51,10 @@ public:
     /* 54 */ u8 pad_54[0x4];
 };
 
-class UnkStruct_0211b694 : public CCapturePokeAssist {
+class CCapturePokeAssistMaelstrom : public CCapturePokeAssist {
 public:
-    UnkStruct_0211b694() {}
-    virtual ~UnkStruct_0211b694();
+    CCapturePokeAssistMaelstrom() {}
+    virtual ~CCapturePokeAssistMaelstrom();
     virtual void func_v2();
     virtual void func_v3();
     virtual s32 func_v4();

@@ -268,7 +268,7 @@ struct Unk020b61b0_10 {
     /* 40 */ s32 mUnk_40;
 };
 
-UnkStruct_020fab88::UnkStruct_020fab88() {}
+CCaptureWinState::CCaptureWinState() {}
 
 struct Unkov002_0210b5bc_12 {
     /* 000 */ void *mUnk_00;
@@ -957,7 +957,7 @@ void func_ov003_020fab98(struct Unkov003_020fab98 *a0, struct Unkov003_020fab98B
     a0->mUnk_08 = 0;
 }
 
-void UnkStruct_020fab88::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
+void CCaptureWinState::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
     u8 b4[12];
 
     func_ov003_020fac58(a1, a2, data_ov003_0211e234, b4);
@@ -993,9 +993,9 @@ s32 func_ov003_020fac58(struct Unkov003_020fac58 *a0, struct Unkov003_020d2a30_7
     return 0;
 }
 
-void UnkStruct_020fab88::func_v3() {}
+void CCaptureWinState::func_v3() {}
 
-void UnkStruct_020fab88::func_v4(struct Unkov003_020f953cY *a1) {}
+void CCaptureWinState::func_v4(struct Unkov003_020f953cY *a1) {}
 
 CCaptureLoseState::CCaptureLoseState() {}
 
@@ -1158,7 +1158,7 @@ void CCaptureRunawayState::func_v4(struct Unkov003_020f953cY *a1) {}
 
 void CCaptureRunawayState::func_v3() {}
 
-UnkStruct_020faf6c::UnkStruct_020faf6c() {}
+CCaptureRewardState::CCaptureRewardState() {}
 
 struct Unkov003_020faf7c {
     /* 00 */ u8 pad_00[0x8];
@@ -1173,7 +1173,7 @@ void func_ov003_020faf7c(struct Unkov003_020faf7c *a0) {
     data_020b617c.func_02021b1c(0x58, 0);
 }
 
-void UnkStruct_020faf6c::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
+void CCaptureRewardState::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
     u8 b4[12];
 
     func_ov003_020fafd8(a1, a2, data_ov003_0211e234, b4);
@@ -1206,9 +1206,9 @@ s32 func_ov003_020fafd8(struct Unkov003_020fafd8 *a0, struct Unkov003_020d2a30_7
     return 0;
 }
 
-void UnkStruct_020faf6c::func_v4(struct Unkov003_020f953cY *a1) {}
+void CCaptureRewardState::func_v4(struct Unkov003_020f953cY *a1) {}
 
-void UnkStruct_020faf6c::func_v3() {}
+void CCaptureRewardState::func_v3() {}
 
 CCaptureResultState::CCaptureResultState() {}
 

@@ -732,11 +732,9 @@ CDemoTextureDataManage::~CDemoTextureDataManage() {
     func_ov028_020d57a4((struct Unkov028_020d57a4Z *) this);
 }
 
-// non-matching: regs
 void func_ov028_020d576c(struct Unk02012ae0 *a0, s32 a1) {
     func_ov028_020d57a4((struct Unkov028_020d57a4Z *) a0);
-    a0->mUnk_08 = (Unk0200ac1c *) (a1);
-    if (!a1) {
+    if (!(a0->mUnk_08 = (Unk0200ac1c *) a1)) {
         return;
     }
     a0->mUnk_04 = (struct Unkov028_020dd188_4 *) func_02001180(a1 << 2);

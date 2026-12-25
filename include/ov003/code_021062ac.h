@@ -3,16 +3,16 @@
 #include "types.h"
 #include "ov003/code_020ff7fc.h"
 
-class UnkStruct_02105a58;
+class CSkyCaptureState;
 class CStaffrollContext;
 struct Unkov003_020d2284;
 struct Unkov003_021062b0V;
 struct Unkov003_021062b0W;
 struct Unkov003_021062b0X;
 
-class UnkStruct_02105a58 : public CSkyState {
+class CSkyCaptureState : public CSkyState {
 public:
-    UnkStruct_02105a58();
+    CSkyCaptureState();
     s32 func_ov003_021062b0(struct Unkov003_021062b0X *a1);
     void func_ov003_02106360(struct Unkov003_021062b0X *a1);
     virtual void func_v0(CStaffrollContext *a1);
@@ -59,4 +59,4 @@ struct Unkov003_021062b0X {
     /* 23b0 */ struct Unkov003_020d2284 *mUnk_23b0;
 };
 
-void func_ov003_021065f4(UnkStruct_02105a58 *a0, struct Unkov003_021062b0X *a1);
+void func_ov003_021065f4(CSkyCaptureState *a0, struct Unkov003_021062b0X *a1);

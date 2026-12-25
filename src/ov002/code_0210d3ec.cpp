@@ -79,7 +79,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     s8 *v12 = &data_020b974c.mUnk_199;
     for (s32 i = 0; i < 4; i++) {
         func_v39(i)->func_v3(1);
-        UnkStruct_0210b5bc *p = (UnkStruct_0210b5bc *) (struct Unk01ff8050B **) func_02012934(
+        CCommuPlayer *p = (CCommuPlayer *) (struct Unk01ff8050B **) func_02012934(
             (struct Unk02012934B *) &data_ov002_0212c838, NULL, 1);
         p->mUnk_8aa = i;
         p->func_ov002_0210b994(i);
@@ -123,7 +123,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
         p->mUnk_8a8 = p->mUnk_124;
         p->mUnk_148.mUnk_21 = i;
         if (v4 == i) {
-            mUnk_128 = (UnkStruct_020ffee4 *) p;
+            mUnk_128 = (CFieldPlayer *) p;
             p->mUnk_7c0 = &mUnk_b0;
             if (data_020b99fc != NULL && *v10 == 0 && data_020b99fc->mUnk_04 == 4) {
                 p->mUnk_848 = 120;

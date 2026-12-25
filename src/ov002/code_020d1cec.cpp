@@ -187,7 +187,7 @@ void UnkStruct_ov002_021208d0::func_v10() {
     o = mUnk_14->mUnk_1f44;
     p = mUnk_14->mUnk_1f3c;
     if (e->mUnk_08_0) {
-        ((UnkStruct_020ffee4 *) mUnk_14->func_v11(-1))->func_v34(0, 0, 0, 0, 60, 16);
+        ((CFieldPlayer *) mUnk_14->func_v11(-1))->func_v34(0, 0, 0, 0, 60, 16);
         e->mUnk_08_0 = 0;
     }
     if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_3) {

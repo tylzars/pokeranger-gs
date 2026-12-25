@@ -40,7 +40,7 @@ void UnkStruct_02121510::func_v3() {}
 
 UnkStruct_02121510::~UnkStruct_02121510() {}
 
-UnkStruct_020e8af0::UnkStruct_020e8af0() {}
+CFieldPartyAbsorbState::CFieldPartyAbsorbState() {}
 
 struct Unkov002_020e8b00 {
     /* 00 */ u8 pad_00[0x4];
@@ -297,9 +297,9 @@ void func_ov002_020e8bd0(struct Unkov002_020e8bd0 *a0, struct Unkov002_020e8bd0B
     v2->mUnk_00[v3] = v2->mUnk_00[v3] | 0x100;
 }
 
-void UnkStruct_020e8af0::func_v3() {}
+void CFieldPartyAbsorbState::func_v3() {}
 
-void UnkStruct_020e8af0::func_v4(CFieldContext *a1) {}
+void CFieldPartyAbsorbState::func_v4(CFieldContext *a1) {}
 
 CFieldToGameOverState::CFieldToGameOverState() {}
 
@@ -372,7 +372,7 @@ struct Unkov002_020e8d18T {
 extern u8 data_ov002_021215dc[];
 extern u8 data_ov002_021215ec[];
 
-// non-matching: size, frame: 4 bytes smaller (0x1d8 vs 0x1dc)
+// non-matching: size, frame
 void func_ov002_020e8d18(s32 a0, struct Unkov002_020e8d18Y *a1) {
     struct Unkov002_020e8d18W *v1;
     struct Unkov002_020e8d18V *v2;

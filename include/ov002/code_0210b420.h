@@ -20,9 +20,9 @@ struct UnkStruct_0210b5bcB {
     /* 134 */ u8 pad_134[0x4];
 };
 
-class UnkStruct_0210b5bc : public UnkStruct_020ffee4 {
+class CCommuPlayer : public CFieldPlayer {
 public:
-    UnkStruct_0210b5bc();
+    CCommuPlayer();
     void func_ov002_021005e0();
     void func_ov002_02100678();
     void func_ov002_0210b72c();

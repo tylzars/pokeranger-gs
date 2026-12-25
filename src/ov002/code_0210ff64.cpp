@@ -193,7 +193,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     s32 c = b->vfunc_74();
     Unk02012f04 d;
     func_02012f04((struct Unk02012f04_2 *) &d, (struct Unk02012f04B_2 *) j);
-    UnkStruct_020ffee4 *e = func_v11(-1);
+    CFieldPlayer *e = func_v11(-1);
     BOOL f = FALSE;
     BOOL g = FALSE;
 
@@ -458,7 +458,7 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
     BOOL c = data_020b98c4 == 0;
 
     for (u32 i = 0; i < 4; i++) {
-        UnkStruct_0210b5bc *d = (UnkStruct_0210b5bc *) func_02012dd0(i);
+        CCommuPlayer *d = (CCommuPlayer *) func_02012dd0(i);
         if (d != NULL && d->mUnk_04_0) {
             if (!func_ov002_02110668_inline2() || func_ov002_02110668_inline3()) {
                 if (i != b) {
@@ -563,7 +563,7 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
 }
 
 s32 CCommuPlayerManage::func_v8() {
-    return (s32) new UnkStruct_0210b5bc();
+    return (s32) new CCommuPlayer();
 }
 
 CCommuPlayerManage::~CCommuPlayerManage() {}
@@ -571,7 +571,7 @@ CCommuPlayerManage::~CCommuPlayerManage() {}
 void CCommuPlayerManage::func_v6(s32 a1) {}
 
 void CCommuPlayerControl::func_v9(s32 a1) {
-    UnkStruct_02124524::func_v9(a1);
+    CFieldPlayerControl::func_v9(a1);
 }
 
 u16 CCommuPlayerControl::func_v0(u16 a1) {
@@ -1285,7 +1285,7 @@ void CCommuFieldToCaptureState::func_v1(CFieldContext *a1, s32 a2) {
                 struct Unkov002_02111658F *g = &d->mUnk_13c;
                 g->mUnk_02 = a1->func_v20();
                 g->mUnk_00 = ((UnkVirtuals *) a1)->func_v37();
-                ((UnkStruct_0210b5bc *) a1->func_v11(-1))->func_ov002_02100678();
+                ((CCommuPlayer *) a1->func_v11(-1))->func_ov002_02100678();
                 break;
             }
             if (a1->mUnk_1f2c < 0) {

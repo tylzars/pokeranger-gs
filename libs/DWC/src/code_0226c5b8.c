@@ -17,15 +17,14 @@ struct Unkov004_0226c5b8Z {
 struct Unkov004_0226c5b8Z *func_ov004_0226c8c8();
 void func_ov004_0226c61c(const u8 *a0, const u8 *a1, s32 a2);
 
-// non-matching: sched: 4 words differ (first +0x24)
 s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unkov004_0226c5b8Z *v1;
 
     v1 = func_ov004_0226c8c8(1);
     if (a3 != 0) {
-        ((struct Unkov004_022f2d06_19 * (*) ()) MI_CpuCopy8)(a3, v1->mUnk_18, 0xa);
+        MI_CpuCopy8((void *) a3, v1->mUnk_18, 0xa);
     } else {
-        ((s32(*)()) MI_CpuFill8)(v1->mUnk_18, 0);
+        MI_CpuFill8(v1->mUnk_18, 0, 0xa);
     }
     v1->mUnk_22 = a4;
     return ((s32(*)()) func_ov004_0226c61c)(a0, a1, a2);

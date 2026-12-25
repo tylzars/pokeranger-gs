@@ -2,14 +2,14 @@
 
 #include "types.h"
 
-class UnkStruct_ov028_020d83c0;
+class CDemoLogoState;
 struct Unkov028_020d82a0;
 struct Unkov028_020d84ccB;
 
-class UnkStruct_ov028_020d83c0 {
+class CDemoLogoState {
 public:
-    UnkStruct_ov028_020d83c0();
-    ~UnkStruct_ov028_020d83c0();
+    CDemoLogoState();
+    ~CDemoLogoState();
     virtual void func_v0(void *a1);
     virtual void func_v1(struct Unkov028_020d84ccB *a1);
     virtual void func_v2();
@@ -48,4 +48,4 @@ struct Unkov028_020d8864 {
 
 void func_ov028_020d82a0(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2);
 void func_ov028_020d8324(struct Unkov028_020d82a0 *a0, s32 a1, s32 a2);
-void func_ov028_020d8798(UnkStruct_ov028_020d83c0 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov028_020d8798(CDemoLogoState *a0, s32 a1, s32 a2, s32 a3);

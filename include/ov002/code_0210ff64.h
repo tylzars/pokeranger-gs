@@ -30,7 +30,7 @@ public:
     virtual void func_v9(s32 a1, UnkStruct_020422a4 *a2);
 };
 
-class CCommuPlayerControl : public UnkStruct_02124524 {
+class CCommuPlayerControl : public CFieldPlayerControl {
 public:
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v3(CFieldContext *a1);

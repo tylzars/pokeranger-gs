@@ -27,7 +27,7 @@ char data_ov003_0211c2c4[12] = "%s%s%s%s%s";
 char data_ov003_0211c2d0[4] = " ";
 char data_ov003_0211c2d4[4] = ", ";
 
-void func_ov003_020f9aec(UnkStruct_020f9344 *a0, CCaptureContext *a1) {
+void func_ov003_020f9aec(CCaptureBeforeState *a0, CCaptureContext *a1) {
     u16 c;
     UnkStruct_020aa770 *g;
     struct Unk02012f04B *b;
@@ -122,7 +122,7 @@ void func_ov003_020f9aec(UnkStruct_020f9344 *a0, CCaptureContext *a1) {
     delete a;
 }
 
-static inline CActor *func_ov003_020f9fd4_inline(UnkStruct_020f9344 *a0, u32 a1) {
+static inline CActor *func_ov003_020f9fd4_inline(CCaptureBeforeState *a0, u32 a1) {
     return a0->func_02012dd0(a1);
 }
 
@@ -135,7 +135,7 @@ static inline s32 func_ov003_020f9fd4_inline3(CActor *a0) {
     return a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08;
 }
 
-void func_ov003_020f9fd4(UnkStruct_020f9344 *a0, struct Unkov003_020f93e4Y *a1) {
+void func_ov003_020f9fd4(CCaptureBeforeState *a0, struct Unkov003_020f93e4Y *a1) {
     struct Unk02010668 *b;
     struct Unk0200e61cZ *b2;
     struct Unk02012f04B *c;
@@ -214,7 +214,7 @@ void func_ov003_020f9fd4(UnkStruct_020f9344 *a0, struct Unkov003_020f93e4Y *a1) 
     }
 }
 
-s32 UnkStruct_020f9344::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CCaptureBeforeState::func_v2(s32 a1, struct Unk020291bcB *a2) {
     *(volatile s32 *) 0x4000450 = 0;
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000470 = 0;
@@ -222,7 +222,7 @@ s32 UnkStruct_020f9344::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return 1;
 }
 
-void UnkStruct_020f9344::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CCaptureBeforeState::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     *(volatile s32 *) 0x40004a8 = 0;
     *(volatile s32 *) 0x40004a4 = 0x1f00c0;
     *(volatile s32 *) 0x4000480 = 0;
@@ -249,6 +249,6 @@ s32 CCaptureState::func_v5() {
     return 1;
 }
 
-UnkStruct_020f9344::~UnkStruct_020f9344() {}
+CCaptureBeforeState::~CCaptureBeforeState() {}
 
 CCaptureNormalState::CCaptureNormalState() {}

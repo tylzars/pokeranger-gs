@@ -35,10 +35,10 @@ struct Unkov002_021120fcW;
 struct Unkov002_021120fcY;
 struct Unkov002_02112280;
 
-class UnkStruct_0210b44c : public CFieldPartnerPokemonState {
+class CCommuFieldPartnerPokemonState : public CFieldPartnerPokemonState {
 public:
-    UnkStruct_0210b44c();
-    ~UnkStruct_0210b44c();
+    CCommuFieldPartnerPokemonState();
+    ~CCommuFieldPartnerPokemonState();
     virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
     virtual void func_v4(s32 a1, s32 a2);
     virtual void func_v5(s32 a1, s32 a2);

@@ -651,7 +651,7 @@ struct Unk020127bc_6 *func_ov002_020eb418(struct Unk020127bc_6 *a0) {
     return a0;
 }
 
-s32 UnkStruct_021217b4::func_v8() {
+s32 CFieldPartyNpcManage::func_v8() {
     new CFieldPartyNpc;
 }
 
@@ -692,7 +692,7 @@ void func_ov002_020eb454(struct CFieldActorManage *a0, struct Unk020031ac *a1) {
     func_ov002_020eb56c((void *) a0, (struct Unkov002_020e98a4_20 *) a1);
 }
 
-void UnkStruct_021217b4::func_v6(s32 a1) {
+void CFieldPartyNpcManage::func_v6(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;

@@ -331,9 +331,9 @@ s32 func_ov003_020f9330(struct Unkov003_020f8eacT *a0) {
     return v1;
 }
 
-UnkStruct_020f9344::UnkStruct_020f9344() {}
+CCaptureBeforeState::CCaptureBeforeState() {}
 
-void UnkStruct_020f9344::func_v0(CCaptureContext *a1) {
+void CCaptureBeforeState::func_v0(CCaptureContext *a1) {
     struct Unk0205f0d0Z *v1;
     s32 v2;
 
@@ -352,7 +352,7 @@ void UnkStruct_020f9344::func_v0(CCaptureContext *a1) {
     GX_SetBankForBG(0x10);
     func_ov003_020f99f0(this, a1);
     func_ov003_020f9aec(this, a1);
-    func_ov003_020f9fd4((UnkStruct_020f9344 *) this, (struct Unkov003_020f93e4Y *) a1);
+    func_ov003_020f9fd4((CCaptureBeforeState *) this, (struct Unkov003_020f93e4Y *) a1);
     func_02002960((void *) data_020aa2d4, v2, (void *) data_ov003_0211c2ac, 0x70, (void *) data_ov003_0211c1b8);
     G2x_SetBlendAlpha_((vu16 *) &reg_G2_BLDCNT, 1, 3, 0x1d, 2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
@@ -363,7 +363,7 @@ void UnkStruct_020f9344::func_v0(CCaptureContext *a1) {
     CCaptureState::mUnk_04 = 0;
 }
 
-void UnkStruct_020f9344::func_v4(struct Unkov003_020f953cY *a1) {
+void CCaptureBeforeState::func_v4(struct Unkov003_020f953cY *a1) {
     u8 b32[32];
     struct Unk02009e6c b4;
 
@@ -1272,14 +1272,14 @@ void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_
     ((CActorManage *) a0->mUnk_08)->CActorManage::func_v6(a2);
 }
 
-void UnkStruct_020f9344::func_v3() {
+void CCaptureBeforeState::func_v3() {
     if (mUnk_70 != 0) {
         func_0200ce9c((struct Unk0200ce64 *) ((s32) &data_020ab4a0), (struct Unk0200cef8 *) (CDrawable *) this);
     }
     CActorManage::func_v3();
 }
 
-s32 UnkStruct_020f9344::func_v2() {
+s32 CCaptureBeforeState::func_v2() {
     s32 v1;
     s32 v2;
 
@@ -1290,7 +1290,7 @@ s32 UnkStruct_020f9344::func_v2() {
     return v2;
 }
 
-void func_ov003_020f99f0(UnkStruct_020f9344 *a0, CCaptureContext *a1) {
+void func_ov003_020f99f0(CCaptureBeforeState *a0, CCaptureContext *a1) {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0xc;
     struct Unk0200a910 b0;

@@ -26,9 +26,9 @@ public:
     /* 8 */ u16 mUnk_08;
 };
 
-class UnkStruct_020fab88 : public CCaptureState {
+class CCaptureWinState : public CCaptureState {
 public:
-    UnkStruct_020fab88();
+    CCaptureWinState();
     s32 func_ov003_020fac58(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
     virtual void func_v0(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);
@@ -63,9 +63,9 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_020faf6c : public CCaptureState {
+class CCaptureRewardState : public CCaptureState {
 public:
-    UnkStruct_020faf6c();
+    CCaptureRewardState();
     s32 func_ov003_020fafd8(struct Unkov003_020d2284 *a1, s32 a2, struct Unkov003_0211df3c *a3, u8 *a4);
     virtual void func_v0(CCaptureContext *a1);
     virtual void func_v1(struct Unkov003_020d2284 *a1, s32 a2);

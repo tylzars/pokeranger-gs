@@ -9,10 +9,10 @@ struct Unkov002_020d8568Z;
 struct Unkov002_020db5b4Y;
 struct Unkov002_020dfaa8Y;
 
-class UnkStruct_020e3978 : public CFieldState {
+class CFieldChargeState : public CFieldState {
 public:
-    UnkStruct_020e3978();
-    ~UnkStruct_020e3978();
+    CFieldChargeState();
+    ~CFieldChargeState();
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();

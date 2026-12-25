@@ -57,7 +57,7 @@ public:
     virtual void func_v2(CFieldContext *a1);
     virtual void func_v4(CFieldContext *a1);
 
-    /* 8 */ UnkStruct_02124524 mUnk_08;
+    /* 8 */ CFieldPlayerControl mUnk_08;
 };
 
 struct Unkov002_020db044Y {

@@ -20,7 +20,7 @@
 #include "main/code_0203f8f4.h"
 #include "main/code_02059f14.h"
 
-s32 UnkStruct_020ffee4::func_v0(s32 a1, s32 a2) {
+s32 CFieldPlayer::func_v0(s32 a1, s32 a2) {
     s32 x;
     s32 y;
     s32 d;
@@ -46,7 +46,7 @@ s32 UnkStruct_020ffee4::func_v0(s32 a1, s32 a2) {
     }
 }
 
-s32 UnkStruct_020ffee4::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayer::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if (mUnk_83c < 0) {
             if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
@@ -67,21 +67,21 @@ s32 UnkStruct_020ffee4::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 UnkStruct_020ffee4::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayer::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 UnkStruct_020ffee4::func_v3(CFieldContext *a1) {
+s32 CFieldPlayer::func_v3(CFieldContext *a1) {
     return 0;
 }
 
-void UnkStruct_020ffee4::func_v5(CFieldContext *a1) {}
+void CFieldPlayer::func_v5(CFieldContext *a1) {}
 
 static inline BOOL func_ov002_02100890_inline(s32 a) {
     return a != 0;
 }
 
-s32 UnkStruct_020ffee4::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     CFieldContext *g = data_ov002_021260e0;
     if (mUnk_7f4 != 3 && mUnk_7f4 != 6 && g->func_v22(-1) != 0 && !func_ov002_02100890_inline(mUnk_848) &&
         (mUnk_83c != 2 || mUnk_840 == 0)) {
@@ -1104,7 +1104,7 @@ struct Unkov002_02100c6cW {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: frame, regs, order: 106 words differ (first +0x0)
+// non-matching: frame, regs, order
 s32 func_ov002_02100c6c(struct Unk020b617c_7 *a0, s32 a1, s32 a2, struct Unkov002_020e9214B_2 *a3, s32 a4, s32 a5,
                         s32 a6, s32 a7, s32 a8, s32 a9) {
     s32 v1 __attribute__((aligned(4)));
@@ -1372,7 +1372,7 @@ void func_ov002_021010e4(struct Unk020b617c_7 *a0) {
     ((UnkVirtuals *) v6)->func_v5(1, 0);
 }
 
-s32 UnkStruct_020ffee4::func_v24() {
+s32 CFieldPlayer::func_v24() {
     s32 *v1;
     s32 v2;
     s32 v3;
@@ -1395,7 +1395,7 @@ s32 UnkStruct_020ffee4::func_v24() {
     return (v2 & mUnk_0c) != 0;
 }
 
-s32 UnkStruct_020ffee4::func_v25() {
+s32 CFieldPlayer::func_v25() {
     s32 v1;
 
     v1 = mUnk_0c;

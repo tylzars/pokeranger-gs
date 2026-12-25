@@ -20,10 +20,10 @@ struct Unkov003_0210a16c;
 struct Unkov003_0211e228;
 struct Unkov003_02122cd8;
 
-class UnkStruct_02107af8 : public CSkyState {
+class CSkyCaptureAfterState : public CSkyState {
 public:
-    UnkStruct_02107af8();
-    ~UnkStruct_02107af8();
+    CSkyCaptureAfterState();
+    ~CSkyCaptureAfterState();
     virtual void func_v0(CStaffrollContext *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);
     virtual void func_v3();

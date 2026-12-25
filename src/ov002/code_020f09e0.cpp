@@ -55,7 +55,7 @@ void CFieldTargetObjectFallRock::func_v49(void *a1, s32 a2) {
     }
     mUnk_f0.mUnk_04 = h << 12;
     if (h > -24 && h < 48) {
-        UnkStruct_020ffee4 *e = g->func_v11(-1);
+        CFieldPlayer *e = g->func_v11(-1);
 
         if (e->mUnk_83c == 1 && e->mUnk_840 != 0) {
             return;

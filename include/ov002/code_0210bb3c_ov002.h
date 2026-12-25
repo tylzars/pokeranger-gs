@@ -102,7 +102,7 @@ public:
     virtual void func_v7(s32 a1, s32 a2, s32 a3);
     virtual void func_v9(struct Unk02022d24Y *a1);
     virtual void func_v10();
-    virtual UnkStruct_020ffee4 *func_v11(s32 a1);
+    virtual CFieldPlayer *func_v11(s32 a1);
     virtual s32 func_v12(s32 a1);
     virtual struct UnkStruct_020ea39c *func_v13(s32 a1);
     virtual void *func_v14(s32 a1);
@@ -148,7 +148,7 @@ public:
     /* 2434 */ UnkStruct_0204c1c8 *mUnk_2434;
     /* 2438 */ struct UnkStruct_020ea1a0 mUnk_2438[4];
     /* 50b8 */ CFieldPartyManage mUnk_50b8[4];
-    /* 5168 */ UnkStruct_0210b44c mUnk_5168[4];
+    /* 5168 */ CCommuFieldPartnerPokemonState mUnk_5168[4];
     /* 5698 */ CFieldTargetObjectManage *mUnk_5698;
     /* 569c */ UnkStruct_0204ba58 *mUnk_569c;
     /* 56a0 */ CScriptData mUnk_56a0;

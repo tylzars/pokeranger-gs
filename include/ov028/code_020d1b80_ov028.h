@@ -126,10 +126,10 @@ public:
     /* e214 */ s32 mUnk_e214;
 };
 
-class UnkStruct_ov028_020d8c10 {
+class CDemoWaterState {
 public:
-    UnkStruct_ov028_020d8c10();
-    ~UnkStruct_ov028_020d8c10();
+    CDemoWaterState();
+    ~CDemoWaterState();
     virtual void func_v0();
     virtual void func_v1(void *a1, s32 a2);
     virtual void func_v2();
@@ -332,7 +332,7 @@ extern struct Unkov028_020dd700 data_ov028_020dd700;
 extern u8 data_ov028_020dddb0[];
 extern u8 data_ov028_020dddd4[];
 extern u8 data_ov028_020dddec[];
-extern UnkStruct_ov028_020d8c10 data_ov028_020de848;
+extern CDemoWaterState data_ov028_020de848;
 extern u8 data_ov028_020eca6c[];
 extern u8 data_ov028_020eca8c[];
 extern u8 data_ov028_020ecaa4[];

@@ -11,10 +11,10 @@ struct Unkov003_02105838;
 struct Unkov003_021058a0B;
 struct Unkov003_021062b0X;
 
-class UnkStruct_02105874 : public CSkyState {
+class CSkyNormalState : public CSkyState {
 public:
-    UnkStruct_02105874();
-    ~UnkStruct_02105874();
+    CSkyNormalState();
+    ~CSkyNormalState();
     void func_ov003_0210e2d0(struct Unkov003_021058a0B *a1);
     virtual void func_v0(CStaffrollContext *a1);
     virtual void func_v1(struct Unkov003_021062b0X *a1, s32 a2);

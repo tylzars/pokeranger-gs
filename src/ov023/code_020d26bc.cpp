@@ -486,7 +486,7 @@ void func_ov023_020d2f58(struct Unkov023_020d2f58 *a0, s32 a1, s32 a2, s32 a3) {
 
 CWaterInfoState::~CWaterInfoState() {}
 
-UnkStruct_020d301c::UnkStruct_020d301c() {}
+CWaterGameOverState::CWaterGameOverState() {}
 
 struct Unkov002_0210b5bc_13 {
     /* 000 */ void *mUnk_00;
@@ -1223,13 +1223,13 @@ void func_ov023_020d3288(struct Unkov023_020d3288 *a0, struct Unkov023_020d3288B
     }
 }
 
-void UnkStruct_020d301c::func_v4() {
+void CWaterGameOverState::func_v4() {
     func_0200650c((struct Unk020064c4_2 *) ((struct Unk0200650cZ *) (((s32) this) + 8)));
 }
 
-void UnkStruct_020d301c::func_v3() {}
+void CWaterGameOverState::func_v3() {}
 
-UnkStruct_020d301c::~UnkStruct_020d301c() {}
+CWaterGameOverState::~CWaterGameOverState() {}
 
 s32 CWaterEnemyObjectManage::func_v8() {
     return (s32) new CWaterEnemyObject;

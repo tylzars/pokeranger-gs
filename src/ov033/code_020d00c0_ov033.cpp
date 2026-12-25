@@ -25,7 +25,7 @@
 #include "code_02074f54.h"
 #include "main/code_02009488.h"
 
-s32 UnkStruct_020d0844::func_v2() {
+s32 CRetryScene::func_v2() {
     UnkStruct_020b4da4 *v1 = &data_020b4da4;
     s32 v2;
 
@@ -972,11 +972,11 @@ struct Unkov033_020d0298Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void UnkStruct_020d0844::func_v3() {
+void CRetryScene::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
 
-void UnkStruct_020d0844::func_v7(s32 a1) {
+void CRetryScene::func_v7(s32 a1) {
     func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }
 

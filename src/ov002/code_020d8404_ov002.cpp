@@ -1369,7 +1369,7 @@ CFieldWildPokemon *CFieldContext::func_v34() {
 
 inline CFieldPartyManage::~CFieldPartyManage() {}
 
-inline UnkStruct_021217b4::~UnkStruct_021217b4() {}
+inline CFieldPartyNpcManage::~CFieldPartyNpcManage() {}
 
 void func_ov002_020d8bd0(CFieldContext *a0) {
     func_ov002_020ea670((struct Unkov002_020ea270 *) a0->func_v13(-1));
@@ -1380,7 +1380,7 @@ void func_ov002_020d8bd0(CFieldContext *a0) {
     a0->mUnk_12c->func_v7();
     func_0200e978((struct Unk0200e724Z *) &a0->mUnk_1e34);
     {
-        UnkStruct_021217b4 b0;
+        CFieldPartyNpcManage b0;
         func_02012ae0((struct Unk02012ae0_8 *) func_ov002_020d4cd8());
     }
     a0->func_ov002_020da31c();
