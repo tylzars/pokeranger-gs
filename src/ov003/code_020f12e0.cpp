@@ -34,18 +34,6 @@
 struct Unkov003_020d2284;
 void *func_ov003_020ffa44(struct Unkov003_020d2284 *a0);
 
-struct Unkov003_020d52bc_21 {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ s32 mUnk_24;
-};
-
-struct Unkov003_021178d4_20 {
-    /* 000 */ struct Unkov003_021178d4B *mUnk_00;
-    /* 004 */ u8 pad_04[0x1d0];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-};
-
 struct Unk0200b95c_15 {
     /* 00 */ u8 pad_00[0x6b];
     /* 6b */ u8 mUnk_6b;

@@ -14,9 +14,7 @@ CBinaryFileLoadManage *volatile data_020aa2d4;
 struct Unk020aa2e0 data_020aa2e0;
 
 struct Unk020023ac;
-struct Unk02002a34;
 struct Unk02002a34B;
-struct Unk02002e10;
 
 struct Unk020023acZ {
     /* 000 */ s32 pad_00[3];

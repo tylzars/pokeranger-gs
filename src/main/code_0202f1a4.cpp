@@ -211,11 +211,6 @@ struct Unk02023088_12 {
     /* 78 */ s32 mUnk_78;
 };
 
-struct Unk0202f5f4B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
 static inline u16 func_0202f304_inline(u16 a0) {
     u32 v1;
 

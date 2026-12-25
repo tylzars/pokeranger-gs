@@ -26,12 +26,6 @@ CTouchPanelDirect::~CTouchPanelDirect() {
     data_020aa18c = 0;
 }
 
-struct Unk02001994C {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0xc];
-};
-
 struct Unk02001994Z_2 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -305,11 +299,6 @@ void func_02001ee0(void) {
     (*(struct Unk027e0000_3 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 =
         (*(struct Unk027e0000_3 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 | 2;
 }
-
-struct Unk02001efcB {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
 
 CBinaryFileLoadManage *func_02001efc(CBinaryFileLoadManage *a0) {
     CBinaryFileLoadManage *v1;

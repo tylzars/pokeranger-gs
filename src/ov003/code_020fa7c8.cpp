@@ -960,33 +960,10 @@ void CCaptureLoseState::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
     func_ov003_020fada0(a1, a2, data_ov003_0211e234, b4);
 }
 
-struct Unkov003_020d114c_8 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x3];
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 pad_06[0xe];
-};
-
-struct Unkov003_020e0cdc_8 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x9];
-};
-
 struct Unkov003_020fada0 {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov003_020deff8_5 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
 };
 
 s32 func_ov003_020fada0(struct Unkov003_020fada0 *a0, s32 a1, s32 a2, UnkStruct_ov003_0211df3c *a3,
@@ -1471,32 +1448,6 @@ struct Unk020a1e78_6 {
     /* cc */ struct Unk020c4664 *mUnk_cc;
     /* d0 */ u8 pad_d0[0x4];
     /* d4 */ s32 (*mUnk_d4)(...);
-};
-
-struct Unkov026_020dcfac_4 {
-    /* 00 */ u8 mUnk_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ COBJText *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ s8 mUnk_21;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u8 pad_40[0x49];
-    /* 89 */ u8 mUnk_89;
-    /* 8a */ u8 mUnk_8a;
-    /* 8b */ u8 pad_8b[0x1];
 };
 
 extern u8 data_ov003_0211c424[];

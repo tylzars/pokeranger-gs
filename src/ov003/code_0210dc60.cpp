@@ -267,30 +267,6 @@ s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return v2;
 }
 
-struct Unkov003_0210e190Z {
-    /* 000 */ s32 pad_00[118];
-    /* 1d8 */ s32 mUnk_1d8;
-};
-
-struct Unkov003_0210e190Y {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
-struct Unkov003_0210e190X {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ struct Unkov003_0210e190Z *mUnk_0c;
-    /* 10 */ struct Unkov003_0210e190Y **mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unkov003_0210e190W {
-    /* 000 */ struct Unkov003_0210e190X mUnk_00[17];
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ s32 pad_19c[2];
-    /* 1a4 */ s32 mUnk_1a4;
-};
-
 void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
     Unkov003_0210dfd4A *p = (Unkov003_0210dfd4A *) this;
     s32 i;
@@ -352,11 +328,6 @@ struct Unkov003_0210e2d0W {
 struct Unkov003_0210e2d0V {
     /* 00 */ s32 pad_00[12];
     /* 30 */ struct Unkov003_0210e2d0W mUnk_30[1];
-};
-
-struct Unkov003_0210e2d0U {
-    /* 00 */ struct Unkov003_0210e2d0V *mUnk_00;
-    /* 04 */ s32 mUnk_04;
 };
 
 void func_ov003_0210e2d0(struct Unkov003_0210e2d0Y *a0, struct Unkov003_0210e2d0X *a1) {

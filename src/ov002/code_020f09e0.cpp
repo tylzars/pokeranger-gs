@@ -761,11 +761,6 @@ struct Unk020b617c_4 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unk0202208c {
-    /* 000 */ u8 pad_00[0x159];
-    /* 159 */ u8 mUnk_159;
-};
-
 s32 func_0202208c(...);
 
 void CFieldTargetObjectFallRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
@@ -803,49 +798,6 @@ void CFieldTargetObjectFallRockGround::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, 
     ((CFieldTargetObjectFallRock *) this)->CFieldTargetObjectFallRock::func_v48(a1, a2, a3, a4, a5, a6);
     mUnk_92c = 1;
 }
-
-struct Unkov002_020edc20 {
-    /* 000 */ struct Unkov002_020edc20B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x1c];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x104];
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ u8 pad_130[0x4b0];
-    /* 5e0 */ struct Unkov002_020efc54B *mUnk_5e0;
-    /* 5e4 */ u8 pad_5e4[0x220];
-    /* 804 */ struct Unkov002_020ec880B_5 mUnk_804;
-    /* 814 */ u8 pad_814[0xc];
-    /* 820 */ s32 mUnk_820;
-    /* 824 */ s32 mUnk_824;
-    /* 828 */ s32 mUnk_828;
-    /* 82c */ s32 mUnk_82c;
-    /* 830 */ s32 mUnk_830;
-    /* 834 */ s32 mUnk_834;
-    /* 838 */ u8 pad_838[0x8];
-    /* 840 */ s32 mUnk_840;
-    /* 844 */ s32 mUnk_844;
-    /* 848 */ s32 mUnk_848;
-    /* 84c */ s32 mUnk_84c;
-    /* 850 */ s32 mUnk_850;
-    /* 854 */ s32 mUnk_854;
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 mUnk_85c[6];
-    /* 874 */ u8 mUnk_874;
-    /* 875 */ u8 mUnk_875;
-    /* 876 */ u16 mUnk_876;
-    /* 878 */ u8 pad_878[0xa8];
-    /* 920 */ struct Unkov002_020edc20C *mUnk_920;
-    /* 924 */ u8 pad_924[0x4];
-    /* 928 */ s32 mUnk_928;
-    /* 92c */ s32 mUnk_92c;
-};
-
-struct Unkov002_020efc54B {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
 
 s32 CFieldTargetObjectFallRock::func_v53(s32 a1, s32 a2) {
     s32 v1;
@@ -894,13 +846,6 @@ s32 CFieldTargetObjectStayRock::func_v30(s32 a1) {
 }
 
 void CFieldTargetObjectStayRock::func_v50(void *a1, s32 a2, s32 a3) {}
-
-struct Unk0200327cB_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
 
 struct Unkov002_020f10c4W {
     /* 00 */ s32 mUnk_00;

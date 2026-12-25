@@ -377,11 +377,6 @@ void func_ov003_0211159c(struct Unkov003_0211159cZ *a0, s32 a1, s32 a2) {
     a0->mUnk_1d4 = 0xe;
 }
 
-struct Unkov003_02111650Z {
-    /* 00 */ s32 pad_00[24];
-    /* 60 */ s32 mUnk_60;
-};
-
 struct Unkov003_02111650U {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 pad_04[1];

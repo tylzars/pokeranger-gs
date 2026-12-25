@@ -301,25 +301,6 @@ void UnkStruct_020287f4::func_02023108() {
     o->mUnk_7ed = 1;
 }
 
-struct Unk020289b8_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk020289b8B *mUnk_10;
-};
-
-struct Unk02028980_2 {
-    /* 000 */ u8 pad_00[0x68];
-    /* 068 */ struct Unk020232c8D *mUnk_68[84];
-    /* 1b8 */ s32 mUnk_1b8[84];
-    /* 308 */ struct Unk020232c8H **mUnk_308[21];
-    /* 35c */ struct Unk020232c8I **mUnk_35c[20];
-    /* 3ac */ s32 mUnk_3ac[21];
-    /* 400 */ struct Unk020289b8_2 mUnk_400;
-};
-
 struct Unk020232c8D {
     /* 000 */ struct Unk020232c8G *mUnk_00;
     /* 004 */ u8 pad_04[0x8];

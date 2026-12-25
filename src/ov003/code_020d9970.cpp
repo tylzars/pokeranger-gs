@@ -862,53 +862,6 @@ void func_ov003_020d9b80(struct Unkov003_020d9b80Z *a0) {
     a0->mUnk_148 = 0;
 }
 
-struct Unkov003_020d9cf8 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04[16];
-    /* 044 */ s32 mUnk_44[8];
-    /* 064 */ s32 mUnk_64[8];
-    /* 084 */ s32 mUnk_84[8];
-    /* 0a4 */ s32 mUnk_a4[16];
-    /* 0e4 */ struct Unk02016900 *mUnk_e4;
-    /* 0e8 */ s32 mUnk_e8[8];
-    /* 108 */ s32 mUnk_108[8];
-    /* 128 */ s32 mUnk_128[8];
-    /* 148 */ u8 mUnk_148;
-    /* 149 */ u8 pad_149[0x3];
-    /* 14c */ s32 mUnk_14c;
-    /* 150 */ s32 mUnk_150;
-};
-
-struct Unk0200d3f4_6 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 **mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov026_020defc4 **mUnk_0c;
-    /* 10 */ struct Unkov026_020defc4C **mUnk_10;
-    /* 14 */ struct Unkov026_020defc4C **mUnk_14;
-    /* 18 */ struct Unk0200d3f4B *mUnk_18;
-};
-
-struct Unk0200ac1c_2 {
-    /* 00 */ struct Unk02012ae0C **mUnk_00;
-    /* 04 */ struct Unk02016900 *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0200d2f8 *mUnk_18;
-    /* 1c */ struct Unk0200d3f4_6 mUnk_1c;
-    /* 38 */ u8 mUnk_38[0x10];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u8 pad_50[0x4];
-    /* 54 */ u8 mUnk_54[0x14];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ u8 pad_6c[0x4];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-};
-
 s32 func_02060044(...);
 
 CCaptureUpperPartyScreen::CCaptureUpperPartyScreen() {
@@ -916,12 +869,6 @@ CCaptureUpperPartyScreen::CCaptureUpperPartyScreen() {
 }
 
 CCaptureUpperPartyScreen::~CCaptureUpperPartyScreen() {}
-
-struct Unk02009064_13 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_13 *mUnk_28;
-    /* 2c */ struct Unk02009064_13 *mUnk_2c;
-};
 
 void CCaptureUpperPartyScreen::func_v2() {}
 
@@ -1323,12 +1270,6 @@ struct Unk020108b8_4 {
 struct Unkov003_020da43c {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ struct Unk020108b8_4 mUnk_04;
-};
-
-struct Unk02061940B_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x6];
 };
 
 void func_ov003_020da43c(struct Unkov003_020da43c *a0) {

@@ -290,11 +290,6 @@ void UnkStruct_0201fd68::func_02020b70() {
     mUnk_3540 = 1;
 }
 
-struct Unk0203f0f0_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk02020b80_2 {
     /* 0000 */ u8 pad_00[0x3470];
     /* 3470 */ s32 mUnk_3470;

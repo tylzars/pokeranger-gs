@@ -218,12 +218,6 @@ struct Unkov002_021260e0_9 {
     /* 5000 */ struct Unkov002_020f4670_9 mUnk_5000;
 };
 
-struct Unkov002_020df420B_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-};
-
 u8 data_ov002_02125d00[24] = "BinaryFileLoadManage.h";
 u8 data_ov002_02125d18[4] = {0, 0, 0, 0};
 

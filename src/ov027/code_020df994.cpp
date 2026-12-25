@@ -125,18 +125,6 @@ void Unkov027_020dfe50::func_ov027_020dfe50(s32 a1, Unkov027_020dfe50C a2) {
     }
 }
 
-struct Unkov027_020e1254_2 {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unk02009064_3 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_3 *mUnk_28;
-    /* 2c */ struct Unk02009064_3 *mUnk_2c;
-};
-
 struct Unkov027_020dfef4Tag {};
 
 static inline void func_ov027_020dfef4_inline(struct Unkov027_020dfef4 *self, Unkov027_020dfef4Tag tag) {

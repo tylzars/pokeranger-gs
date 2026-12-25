@@ -15,18 +15,6 @@ void CFieldActor::func_v17(s32 a1) {
     mUnk_7da = a1;
 }
 
-struct Unk0201157c {
-    /* 00 */ u8 pad_00[0x38];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u8 pad_3a[0x2];
-    /* 3c */ s32 mUnk_3c;
-};
-
-struct Unkov002_020e2ca0B {
-    /* 00 */ u8 pad_00[0x44];
-    /* 44 */ s32 (*mUnk_44)(...);
-};
-
 void CFieldActor::func_v16() {
     CFieldActor *a0 = this;
     ((CActor::CDrawImp *) &a0->mUnk_148)->func_0201157c();

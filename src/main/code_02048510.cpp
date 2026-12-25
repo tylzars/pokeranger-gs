@@ -72,11 +72,6 @@ s32 CCommuWireless::func_v29() {
     return func_0204b41c() & 0xff;
 }
 
-struct Unkov002_02114a78D_9 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0xb];
-};
-
 void CCommuWireless::func_v5() {
     func_v4();
     if (func_v2() == 0) {

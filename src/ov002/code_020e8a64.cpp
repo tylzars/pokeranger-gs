@@ -42,39 +42,6 @@ CMultiPlayPartnerAddFieldPartyState::~CMultiPlayPartnerAddFieldPartyState() {}
 
 CFieldPartyAbsorbState::CFieldPartyAbsorbState() {}
 
-struct Unkov003_02115bac_24 {
-    /* 000 */ struct Unk02012e2c *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08[0xc];
-    /* 014 */ u8 mUnk_14[0x10];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ s32 mUnk_34;
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ u8 pad_44[0x6c];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ s32 mUnk_b4;
-    /* 0b8 */ s32 mUnk_b8;
-    /* 0bc */ u8 pad_bc[0x2c];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ u8 pad_f0[0x4c];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x94];
-    /* 1d4 */ struct Unkov003_02115d64B *mUnk_1d4;
-    /* 1d8 */ u8 pad_1d8[0x44];
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 mUnk_224;
-    /* 228 */ s32 mUnk_228;
-    /* 22c */ s32 mUnk_22c;
-    /* 230 */ s32 mUnk_230;
-};
-
 struct Unk020bd32c_17 {
     /* 00 */ struct Unkov026_020df464_10 *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -87,11 +54,6 @@ struct Unk020bd32c_17 {
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
-};
-
-struct Unkov002_020e8b00C {
-    /* 00 */ u8 pad_00[0x40];
-    /* 40 */ s32 (*mUnk_40)(...);
 };
 
 struct Unkov002_020d4140E_9 {
@@ -209,11 +171,6 @@ void CFieldPartyAbsorbState::func_v0(CFieldContext *param_1) {
     a1->mUnk_1f64 = param_1->func_v16() & ~0x20;
     a1->mUnk_1f64 = param_1->func_v16() | 0x10;
 }
-
-struct Unkov002_020e8bd0C {
-    /* 00 */ u8 pad_00[0x40];
-    /* 40 */ s32 (*mUnk_40)(...);
-};
 
 void CFieldPartyAbsorbState::func_v1(CFieldContext *param_1, s32 a2) {
     CFieldContext *a1 = (CFieldContext *) param_1;

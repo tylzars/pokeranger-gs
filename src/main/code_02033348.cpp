@@ -350,13 +350,6 @@ void func_02033348(struct Unk02033348 *a0, struct Unk02033348B_2 *a1) {
     a0->mUnk_e8 = 0;
 }
 
-struct Unk020336f0B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ u8 pad_14[0x58];
-    /* 6c */ s32 (*mUnk_6c)(...);
-};
-
 extern const u8 data_0209c0dc[];
 extern const u8 data_0209c0f0[];
 
@@ -437,11 +430,6 @@ void CEnvEffectPrimTri::func_v8(u32 a1) {
 }
 
 void CEnvEffectPrimTri::func_v19() {}
-
-struct Unk02033924B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
 
 void CEnvEffectPrimTri::func_v20() {
     CEnvEffectPrimTri *a0 = this;
@@ -681,11 +669,6 @@ void CEnvEffectFilterBase::func_v3(IDrawableListener *a1) {
     }
     a1->func_v0();
 }
-
-struct Unk02033d94B {
-    /* 00 */ u8 pad_00[0x6c];
-    /* 6c */ s32 (*mUnk_6c)(...);
-};
 
 void CEnvEffectFilterBase::func_v8(u32 a1) {
     CEnvEffectFilterBase *a0 = this;

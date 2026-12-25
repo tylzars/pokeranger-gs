@@ -192,34 +192,6 @@ void CDemoLine::func_ov028_020d8350() {
 
 CDemoLogoState::CDemoLogoState() {}
 
-struct Unkov003_0211e4dc_13 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ s32 mUnk_34;
-};
-
-struct Unkov028_020d2c7c_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0xc];
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0x16];
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u8 pad_46[0x2];
-};
-
 void CDemoLogoState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     s32 v1;

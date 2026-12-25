@@ -97,24 +97,6 @@ s32 UnkStruct_020287f4::func_02025778(s32 a1) {
     return 1;
 }
 
-struct Unk02025d04Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 pad_14[5];
-    /* 28 */ s32 (*mUnk_28)(...);
-};
-
-struct Unk02025d04Y {
-    /* 00 */ struct Unk02025d04Z *mUnk_00;
-    /* 04 */ s32 pad_04[29];
-    /* 78 */ s32 mUnk_78;
-};
-
-struct Unk02025d04X {
-    /* 00 */ s32 pad_00[10];
-    /* 28 */ s32 (*mUnk_28)(...);
-};
-
 void func_02025d04(UnkStruct_020287f4 *a0, s32 a1, void *a2, s32 a3) {
     if (a0->mUnk_7e8) {
         ((CEnvEffectBase *) a0->mUnk_7e8)->func_v10((struct Unk0202ba6cW *) a2, 0);

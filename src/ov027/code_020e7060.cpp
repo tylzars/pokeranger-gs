@@ -4,15 +4,6 @@
 #include "ov027/code_020e3550_ov027.h"
 #include "ov027/code_020e57a4.h"
 
-struct Unkov027_020e4984_4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov027_020e3ac0 **mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-};
-
 struct Unkov027_020e7060Z {
     /* 00 */ s32 pad_00[3];
     /* 0c */ Unkov027_020e7710Z mUnk_0c;

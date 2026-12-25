@@ -760,27 +760,6 @@ struct Unk020b617c_40 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unk02002330_15 {
-    /* 00 */ u8 pad_00[0x70];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-};
-
-struct Unk02002190B_14 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x58];
-};
-
-struct Unk02002190_14 {
-    /* 0000 */ u8 pad_00[0x3fc];
-    /* 03fc */ u16 mUnk_3fc;
-    /* 03fe */ u16 mUnk_3fe;
-    /* 0400 */ struct Unk02002190B_14 mUnk_400;
-    /* 0460 */ u8 pad_460[0x5fa0];
-    /* 6400 */ struct Unk02002190B_14 mUnk_6400;
-};
-
 struct Unk0200925cData {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u32 mUnk_04;

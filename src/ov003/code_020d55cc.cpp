@@ -104,13 +104,6 @@ struct Unkov003_020d56f4Z {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-struct Unkov003_020d56f4Y {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 pad_0c[6];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
 struct Unkov003_020d56f4X {
     /* 000 */ struct Unkov003_020d56f4Z *mUnk_00;
     /* 004 */ s32 pad_04[59];

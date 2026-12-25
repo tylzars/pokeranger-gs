@@ -131,10 +131,6 @@ struct Unk020b874cA {
     /* 000 */ u8 pad_000[0x12c];
     /* 12c */ Unk020b874cEntry mUnk_12c[4];
 };
-struct Unk020b874cSlot {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x3c];
-};
 void CCommuDataManager::func_v19() {
     s32 v1;
     s32 v2;

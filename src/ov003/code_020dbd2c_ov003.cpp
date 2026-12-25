@@ -167,21 +167,6 @@ s32 func_ov003_020dbd2c(struct Unkov003_020dbd2cW *a0) {
     return 0;
 }
 
-struct Unkov003_020dbfccW {
-    /* 000 */ u8 pad_00[0xf];
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ s32 pad_10[11];
-    /* 03c */ u8 mUnk_3c[0x38];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ s32 mUnk_78;
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ s32 pad_80[67];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ s32 pad_190[2];
-    /* 198 */ UnkStruct_02053858 *mUnk_198;
-    /* 19c */ s32 pad_19c[156];
-};
-
 void func_ov003_020dbfcc(CCapturePichuSupport *a0) {
     for (s32 i = 0; i < 4; i++) {
         a0->mUnk_3d0[i].mUnk_74 = -0x100000;

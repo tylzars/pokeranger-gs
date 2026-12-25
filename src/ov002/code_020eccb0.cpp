@@ -238,12 +238,6 @@ struct Unk0204c220B_2 {
     /* 04 */ u16 mUnk_04;
 };
 
-struct Unk020b99f4_5 {
-    /* 00 */ Unk0204c220Z *mUnk_00;
-    /* 04 */ struct Unk020b99f8 *mUnk_04;
-    /* 08 */ struct Unkov026_020dc350 *mUnk_08;
-};
-
 struct Unkov002_020ed57c_2 {
     /* 000 */ struct Unkov002_020ed57cB *mUnk_00;
     /* 004 */ s32 mUnk_04;

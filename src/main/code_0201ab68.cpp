@@ -241,12 +241,6 @@ void CMenuExtObj::func_v3() {
     mUnk_18 = v3 >> 0xc;
 }
 
-struct Unk020aa7d4_4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-};
-
 struct Unk0200b95c_4 {
     /* 00 */ u8 pad_00[0x6b];
     /* 6b */ u8 mUnk_6b;
