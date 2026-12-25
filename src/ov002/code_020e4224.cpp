@@ -21,7 +21,7 @@ struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0) {
 
     if (((struct Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_32[data_020bd32c.mUnk_04].mUnk_00 >= 0x2a &&
         a0 == 0x21) {
-        v1 = data_ov002_0212147a;
+        v1 = &data_ov002_02121444[9];
     } else {
         for (u32 i = 0; i < 0xa; i++) {
             if (a0 == data_ov002_02121444[i].mUnk_00) {
@@ -35,11 +35,11 @@ struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0) {
 
 CFieldTeleportState::CFieldTeleportState() {}
 
-struct Unkov002_020e4224Z data_ov002_02121444[9] = {
+struct Unkov002_020e4224Z data_ov002_02121444[10] = {
     {5, {0x19, 0, 0, 0}},    {0xb, {0x45, 0, 1, 0}},  {0xf, {0x64, 0, 2, 0}},
     {0x11, {0x73, 0, 1, 0}}, {0x17, {0xb2, 0, 1, 0}}, {0x1a, {0xec, 0, 1, 0}},
-    {0x1e, {0xfb, 0, 1, 0}}, {0x1f, {0x1f, 1, 0, 0}}, {0x21, {0x56, 1, 1, 0}}};
-struct Unkov002_020e4224Z data_ov002_0212147a[1] = {{0x21, {0x52, 1, 0, 0}}};
+    {0x1e, {0xfb, 0, 1, 0}}, {0x1f, {0x1f, 1, 0, 0}}, {0x21, {0x56, 1, 1, 0}},
+    {0x21, {0x52, 1, 0, 0}}};
 
 void CFieldTeleportState::func_v0(CFieldContext *a1) {
     struct Unkov002_020f7764Z *v1;
@@ -332,7 +332,7 @@ struct Unkov002_02126138B_5 {
 
 extern struct Unkov002_02126138B_5 *data_ov002_02126138;
 
-// non-matching: regs: 15 words differ (first +0x4)
+// non-matching: regs
 void func_ov002_020e449c(struct Unkov002_020e449c *a0, struct Unkov002_020e449cB *a1) {
     struct Unkov002_020ea54cB_6 *v1;
     s32 v2;

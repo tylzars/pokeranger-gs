@@ -2320,8 +2320,8 @@ data_ov002_021213b8 kind:data(any) addr:0x021213b8
 data_ov002_021213c4 kind:data(any) addr:0x021213c4
 data_ov002_021213e0 kind:data(any) addr:0x021213e0
 data_ov002_021213f8 kind:data(any) addr:0x021213f8
-_ZTI19CFieldTeleportState kind:data(any) addr:0x02121400
-_ZTS19CFieldTeleportState kind:data(any) addr:0x0212140c
+_ZTI19CFieldTeleportState kind:data(any) addr:0x02121400 weak
+_ZTS19CFieldTeleportState kind:data(any) addr:0x0212140c weak
 _ZTV19CFieldTeleportState kind:data(any) addr:0x02121424
 data_ov002_0212142c kind:data(any) addr:0x0212142c
 data_ov002_02121444 kind:data(any) addr:0x02121444

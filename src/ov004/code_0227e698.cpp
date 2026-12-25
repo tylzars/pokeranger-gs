@@ -14,8 +14,8 @@
 #include "ov004/sound_data.h"
 #include "types.h"
 
-u16 data_ov004_022af51c[2] = {0x78, 0x12};
-u16 data_ov004_022af520[2] = {0x11, 0x12};
+const u16 data_ov004_022af51c[2] = {0x78, 0x12};
+const u16 data_ov004_022af520[2] = {0x11, 0x12};
 const struct Unkov004_022af474 data_ov004_022af534[2] = {{4, 0xaa}, {0x84, 0xaa}};
 
 s32 data_ov004_022b1b88[4] = {0, 0, 0, 2};

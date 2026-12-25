@@ -26,7 +26,11 @@
 #include "code_0206bbd8.h"
 #include "code_0206c308.h"
 
+const char *data_ov004_022b2cbc[2] = {"msg/kc_m.NFTR.l", "msg/lc_s.NFTR.l"};
+const u16 data_ov004_022aff04[2] = {0, 0x180};
+const u16 data_ov004_022aff08[2][2] = {{0x20, 0x18}, {0x20, 0xc}};
 struct Unkov004_02296d74Z *data_ov004_022f1ac4;
+const char *data_ov004_022b2cc4[2] = {"msg/lc_m.NFTR.l", "msg/lc_s.NFTR.l"};
 
 struct Unkov004_02281cccC_5 {
     /* 00 */ u8 pad_00[0x1];
@@ -79,13 +83,6 @@ struct Unkov004_022f1ac4B {
     /* 67c */ u8 mUnk_67c;
     /* 67d */ u8 mUnk_67d;
 };
-
-const char *data_ov004_022b2cbc[2] = {"msg/kc_m.NFTR.l", "msg/lc_s.NFTR.l"};
-const char *data_ov004_022b2cc4[2] = {"msg/lc_m.NFTR.l", "msg/lc_s.NFTR.l"};
-
-const u16 data_ov004_022aff04[2] = {0, 0x180};
-const u16 data_ov004_022aff08[1] = {0x20};
-const u16 data_ov004_022aff0a[3] = {0x18, 0x20, 0xc};
 
 void func_ov004_022969a4(void) {
     struct Unkov004_022f1ac4B *v1;
@@ -171,8 +168,8 @@ static inline u16 *func_ov004_02296bfc_inline(s32 a0) {
 }
 
 struct Unkov004_02296dfc *func_ov004_02296bfc(s32 a0, s32 a1) {
-    u16 v1 = data_ov004_022aff0a[a0 * 2];
-    u16 v2 = data_ov004_022aff08[a0 * 2];
+    u16 v1 = data_ov004_022aff08[a0][1];
+    u16 v2 = data_ov004_022aff08[a0][0];
     struct Unkov004_02296dfc *v3 = (struct Unkov004_02296dfc *) data_ov004_022f1ac4->mUnk_610 + a0;
 
     v3->mUnk_28 = func_ov004_022975e8(v2 * v1 << 5, 0x20);

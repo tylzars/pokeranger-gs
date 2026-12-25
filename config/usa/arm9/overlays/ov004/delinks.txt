@@ -1621,6 +1621,9 @@ src/ov004/code_02296914.c:
 // provisional: file name and boundaries
 src/ov004/code_022969a4.cpp:
     .text       start:0x022969a4 end:0x022971ac
+    .rodata     start:0x022aff04 end:0x022aff10
+    .data       start:0x022b2cbc end:0x022b2cfc
+    .bss        start:0x022f1ac4 end:0x022f1ac8
 
 // provisional: file name and boundaries
 src/ov004/code_022971ac.c:

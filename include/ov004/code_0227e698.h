@@ -13,8 +13,8 @@ struct Unkov004_022af54c {
     /* 2 */ u16 mUnk_02;
 };
 
-extern u16 data_ov004_022af51c[];
-extern u16 data_ov004_022af520[];
+extern const u16 data_ov004_022af51c[];
+extern const u16 data_ov004_022af520[];
 extern const struct Unkov004_022af474 data_ov004_022af534[];
 extern const struct Unkov004_022af474 data_ov004_022af53c[];
 extern struct Unkov004_022af54c data_ov004_022af54c[];

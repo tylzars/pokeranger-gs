@@ -161,6 +161,5 @@ struct Unk020020a4_9 {
 };
 
 extern struct Unkov002_020e4224Z data_ov002_02121444[];
-extern struct Unkov002_020e4224Z data_ov002_0212147a[];
 
 struct Unkov002_020e4224Z *func_ov002_020e4224(s32 a0);
