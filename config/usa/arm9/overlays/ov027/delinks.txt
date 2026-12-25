@@ -237,3 +237,7 @@ libs/DWC/src/code_020da7bc.c:
 libs/NitroSDK/tp/src/code_020daf90.c:
     complete
     .text       start:0x020daf90 end:0x020dafac
+
+// provisional: file name and boundaries
+src/ov027/code_020db65c.cpp:
+    .text       start:0x020db65c end:0x020de078
