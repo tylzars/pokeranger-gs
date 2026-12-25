@@ -808,9 +808,29 @@ libs/NitroSDK/mi/src/code_020793dc.c:
     .text       start:0x020793dc end:0x02079788
 
 // provisional: file name and boundaries
+libs/NitroSDK/mi/src/mi_dma.c:
+    complete
+    .text       start:0x02079788 end:0x020797b0
+
+// provisional: file name and boundaries
 libs/NitroSDK/mi/src/code_020797b0.c:
     complete
     .text       start:0x020797b0 end:0x02079888
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/dma_busy_and_transfer_wait.c:
+    complete
+    .text       start:0x02079888 end:0x020798e8
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/dma_copy_fill_wait.c:
+    complete
+    .text       start:0x020799e0 end:0x02079a8c
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/dma_copy_fill_wait_6.c:
+    complete
+    .text       start:0x02079ba4 end:0x02079bd0
 
 // provisional: file name and boundaries
 libs/NitroSDK/mi/src/mi_memory.c:
