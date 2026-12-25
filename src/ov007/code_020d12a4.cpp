@@ -1275,16 +1275,13 @@ struct Unkov007_020d1ab4T {
     /* 00 */ struct Unkov007_020d1ab4V mUnk_00;
 };
 
-extern struct Unkov007_020d1ab4T data_ov007_020d23e0;
-
 void func_ov007_020d1ab4(struct Unkov007_020d1ab4W *a0) {
     struct Unkov007_020d1ab4Z **v2;
     struct Unkov007_020d1ab4X_2 *v3;
     struct Unkov007_020d1ab4X_2 *v4;
     struct Unkov007_020d1ab4X_2 *v5;
-    struct Unkov007_020d1ab4U sp0;
+    struct Unkov007_020d1ab4U sp0 = {9016, 6383, 6386, -1};
 
-    sp0.mUnk_00 = data_ov007_020d23e0.mUnk_00;
     ((UnkVirtuals *) (&a0->mUnk_5a24))->func_v4();
     func_0200e588((struct Unk0200e724Z *) a0->mUnk_59e0);
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_59e0, 0x20);

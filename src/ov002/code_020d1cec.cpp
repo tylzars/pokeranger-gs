@@ -7,6 +7,8 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_020f99b4.h"
 
+char data_ov002_02120908[] = "FieldScene.cpp";
+
 char data_ov002_02120898[16] = "LoadResource";
 char data_ov002_02120918[16] = "sGameOverSea";
 char data_ov002_02120928[12] = "sGameOver";

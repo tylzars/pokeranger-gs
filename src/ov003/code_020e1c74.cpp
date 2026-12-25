@@ -180,7 +180,7 @@ s32 func_ov003_020e20b8(void) {
 typedef s32 (*FN)(...);
 s32 func_ov003_020e1af8(...);
 
-// non-matching: size 0x10c vs 0x108, 9 words apart
+// non-matching: size
 struct Unk020e20c0Pos {
     s32 x, y;
 };
@@ -259,7 +259,7 @@ struct Unkov003_020e21c8F {
     /* 240 */ struct Unkov003_020e21c8G mUnk_240[0x14];
 };
 
-// non-matching: size, frame: 8 bytes smaller (0x104 vs 0x10c); 44 words differ (first +0x0)
+// non-matching: size, frame
 void CCapturePlayer::func_ov003_020e21c8(struct Unk020031ac *a1, CCaptureCircle *a2, s32 a3, u16 a4, s32 a5, u8 a6) {
     struct Unk020031ac b0;
     struct Unk020031ac *v1;
@@ -1436,9 +1436,7 @@ struct Unkov003_020e27f8Z {
     /* 00 */ s32 mUnk_00[7];
 };
 
-extern u8 data_ov003_02119638[];
-
-// non-matching: regs, order: 18 words differ (first +0x8)
+// non-matching: regs, order
 s32 func_ov003_020e27f8(s32 a0, s32 a1) {
     u32 v7;
     s32 v2;
@@ -1449,15 +1447,14 @@ s32 func_ov003_020e27f8(s32 a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     u32 v9;
     s32 v10;
-    u8 sp0[28];
     s32 t5;
 
     v1 = ((s32(*)(...)) func_02042074)((s32) ((u8 *) &data_020b7ca4), *(u16 *) ((u8 *) a1));
     v3 = ((s32(*)(...)) func_ov003_020df8ec)(a0);
-    v4 = (s32) sp0;
     v2 = *(u8 *) ((u8 *) v1 + 7);
     v5 = ((s32(*)(...)) func_02042080)((s32) ((u8 *) &data_020b7ca4), *(u8 *) ((u8 *) v1 + 6), v2 / 0xa * 0xa + 1);
-    *(struct Unkov003_020e27f8Z *) ((u8 *) v4) = *(struct Unkov003_020e27f8Z *) ((u8 *) data_ov003_02119638);
+    s32 sp0[7] = {0, 8, 15, 25, 40, 70, 70};
+    v4 = (s32) sp0;
     v6 = *(u16 *) ((u8 *) a1 + 2);
     v7 = (u16) (*(s32 *) ((u8 *) v4 + (v6 << 2)) + ((s16) * (s16 *) ((u8 *) a0 + 0xe) * 0xccd >> 0xc));
     v1 = *(u16 *) ((u8 *) v1 + 4);

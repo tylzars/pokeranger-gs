@@ -8,6 +8,14 @@
 #include "ov027/code_020e1048_ov027.h"
 #include "code_02090620.h"
 
+s32 data_ov027_020eadd0;
+
+#pragma explicit_zero_data on
+u32 data_ov027_020eaaa4 = 0;
+#pragma explicit_zero_data reset
+
+u8 data_ov027_020eaae8[] = "Memory allocation failure";
+
 void func_ov027_020e03e4(struct Unkov027_020dec64 *a0, struct Unkov027_020e1298 a1, struct Unkov027_020e12dc a2,
                          struct Unkov027_020e12dc a3, struct Unkov027_020dfe50C a4) {
     u32 v1 = func_ov027_020e03e4_inline2(a2, a3);

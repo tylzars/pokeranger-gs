@@ -9,9 +9,9 @@ _ZN15CSubMap001Scene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d1130
 _ZN15CSubMap001Scene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d1140
 _ZN15CSubMap001Scene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d1144
 _Z19func_ov011_020d1154i kind:function(arm,size=0x24c) addr:0x020d1154
-@2976 kind:data(any) addr:0x020d13a0 local
-@2997 kind:data(any) addr:0x020d13dc local
-@2984 kind:data(any) addr:0x020d1420 local
+@3089 kind:data(any) addr:0x020d13a0 local
+@3110 kind:data(any) addr:0x020d13dc local
+@3097 kind:data(any) addr:0x020d1420 local
 data_ov011_020d1498 kind:data(any) addr:0x020d1498 local
 data_ov011_020d14d4 kind:data(any) addr:0x020d14d4 ambiguous
 data_ov011_020d154c kind:data(any) addr:0x020d154c ambiguous

@@ -65,6 +65,8 @@ src/ov028/code_020dab74.cpp:
 // provisional: file name and boundaries
 src/ov028/code_020db7a4.cpp:
     .text       start:0x020db7a4 end:0x020dc33c
+    .rodata     start:0x020dc970 end:0x020dc998
+    .data       start:0x020dd63c end:0x020dd648
 
 // provisional: file name and boundaries
 src/ov028/code_020dc33c.cpp:

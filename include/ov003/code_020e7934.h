@@ -24,8 +24,6 @@ struct Unkov003_021196c4 {
     /* 00 */ s32 mUnk_00[4][3];
 };
 
-extern struct Unkov003_021196c4 data_ov003_021196c4;
-
 struct Unkov003_020e82b0B {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ struct Unkov003_020de9c0 mUnk_1c[4];

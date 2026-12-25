@@ -37,7 +37,7 @@ _Z19func_ov008_020d3f9cP18Unkov008_020d3f9cZ kind:function(arm,size=0x22c) addr:
 _ZN13CBrowserScene19func_ov008_020d41c8Ev kind:function(arm,size=0xdc) addr:0x020d41c8
 data_ov008_020d42a4 kind:data(any) addr:0x020d42a4
 data_ov008_020d42cc kind:data(any) addr:0x020d42cc
-data_ov008_020d42f4 kind:data(any) addr:0x020d42f4
+@2740 kind:data(any) addr:0x020d42f4 local
 data_ov008_020d4320 kind:data(any) addr:0x020d4320
 data_ov008_020d4368 kind:data(any) addr:0x020d4368
 _ZTI13CBrowserScene kind:data(any) addr:0x020d43c0

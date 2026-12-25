@@ -1425,22 +1425,6 @@ struct Unk020aa2d4_9 {
     /* 26c */ struct Unk02002190_9 mUnk_26c;
 };
 
-struct Unkov003_02122160 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk02012934 *mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ struct Unk020a1e78 *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 pad_30[0x4];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-};
-
 struct Unkov003_0211e134_3 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -1525,12 +1509,12 @@ void func_ov003_020d273c(struct Unkov003_020d273c *a0) {
     v4 = (Unkov003_0211e22c_8 *) ((*(struct Unkov003_0211e224_12 *) &data_ov003_0211e224).mUnk_08);
     v4->mUnk_00->mUnk_10(v4);
     if (func_ov003_020d4088((struct Unkov003_020d4088Y *) a0) == 0) {
-        v5 = (*(s32 *) &data_ov003_02122164);
+        v5 = (s32) data_ov003_02122164;
         if (v5 != 0) {
             __cxa_vec_delete((void *) v5, 0x3ff8, 8, (void (*)(void *)) _ZN15CCapturePokemonD1Ev);
-            (*(s32 *) &data_ov003_02122164) = 0;
+            data_ov003_02122164 = 0;
         }
-        (*(struct Unkov003_02122160 *) &data_ov003_02122160).mUnk_00 = 0;
+        data_ov003_02122160 = 0;
     }
     func_ov003_020f82d4((*(struct Unkov003_0211e224_12 *) &data_ov003_0211e224).mUnk_04);
     func_0200e588((struct Unk0200e724Z *) data_ov003_0211e46c);

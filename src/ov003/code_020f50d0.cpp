@@ -81,6 +81,8 @@ struct Unkov003_020f50d0Z {
     /* 06 */ u8 pad_06[0x6];
 };
 
+struct Unkov003_0211df3c *data_ov003_0211e234;
+
 void func_ov003_020f50d0(struct Unkov003_020f508c *a0, s32 a1) {
     struct Unkov003_0211df3c *v1;
     s32 v2;

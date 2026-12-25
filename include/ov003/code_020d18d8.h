@@ -67,13 +67,8 @@ struct Unkov003_020f360cY {
     /* 08 */ s32 pad_08[4092];
 };
 
-struct Unkov003_020f360cU {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov003_020f360cY *mUnk_04;
-};
-
-extern struct Unkov003_020f360cU data_ov003_02122160;
-extern void *data_ov003_02122164;
+extern s32 data_ov003_02122160;
+extern struct Unkov003_020f360cY *data_ov003_02122164;
 
 void func_ov003_020d18d8(struct Unkov003_020d18d8Z *a0, s32 a1);
 void func_ov003_020d19c8(struct Unkov003_020d19c8Z *a0);

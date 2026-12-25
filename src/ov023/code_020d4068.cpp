@@ -21,6 +21,8 @@
 #include "unk_virtuals.h"
 #include "main/code_0205167c.h"
 
+struct Unkov023_020d0690V *data_ov023_020d9460;
+
 struct Unk020a1e78_15 {
     /* 00 */ s32 (*mUnk_00)(...);
     /* 04 */ s32 (*mUnk_04)(...);

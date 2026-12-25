@@ -35,6 +35,11 @@
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 
+const struct Unkov030_020d226cU data_ov030_020d5738[12] = {
+    {230, 2, 24, 24},  {236, 40, 16, 16}, {236, 136, 16, 16}, {80, 166, 96, 18}, {24, 40, 40, 48},  {72, 40, 40, 56},
+    {120, 40, 40, 56}, {168, 40, 40, 56}, {24, 96, 40, 56},   {72, 96, 40, 56},  {120, 96, 40, 56}, {168, 96, 40, 56},
+};
+
 // non-matching: size, frame
 s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
     struct Unk02001d9c *v1;
@@ -84,7 +89,7 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
         do {
             v12 = data_ov030_020d5738[v9].mUnk_00;
             if (v10 >= v12) {
-                v13 = &data_ov030_020d5738[v9];
+                v13 = (struct Unkov030_020d226cU *) &data_ov030_020d5738[v9];
                 if (v10 < (s16) (v12 + v13->mUnk_04)) {
                     v14 = v13->mUnk_02;
                     if (v8 >= v14 && v8 < (s16) (v14 + v13->mUnk_06)) {

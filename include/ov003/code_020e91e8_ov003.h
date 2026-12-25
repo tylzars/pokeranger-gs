@@ -139,7 +139,7 @@ struct Unkov003_020e99d0Z {
     /* 4000 */ s32 mUnk_4000;
 };
 
-extern u8 data_ov003_021196f4[];
+extern const s32 data_ov003_021196f4[7][4];
 
 void func_ov003_020e9210(void **a0);
 void func_ov003_020e921c(void **a0);

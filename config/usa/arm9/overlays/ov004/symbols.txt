@@ -2446,9 +2446,9 @@ data_ov004_022b2cb0 kind:data(any) addr:0x022b2cb0
 gLzFileSuffix kind:data(any) addr:0x022b2cb8
 data_ov004_022b2cbc kind:data(any) addr:0x022b2cbc
 data_ov004_022b2cc4 kind:data(any) addr:0x022b2cc4
-@1854 kind:data(any) addr:0x022b2ccc local
-@1853 kind:data(any) addr:0x022b2cdc local
-@1855 kind:data(any) addr:0x022b2cec local
+@1864 kind:data(any) addr:0x022b2ccc local
+@1863 kind:data(any) addr:0x022b2cdc local
+@1865 kind:data(any) addr:0x022b2cec local
 @974 kind:data(any) addr:0x022b2cfc local
 @975 kind:data(any) addr:0x022b2d04 local
 @1086 kind:data(any) addr:0x022b2d10 local
@@ -2760,5 +2760,6 @@ gWcmWork kind:bss addr:0x022f464c
 gWcmCpsifWork kind:bss addr:0x022f4650
 data_ov004_022f4654 kind:bss addr:0x022f4654
 data_ov004_022f465c kind:bss addr:0x022f465c
+data_ov004_022f4674 kind:bss addr:0x022f4674
 gWcmRssiIndex kind:bss addr:0x022f467c
 gWcmRssi kind:bss addr:0x022f4680

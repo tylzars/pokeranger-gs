@@ -89,7 +89,7 @@ static inline void init0140(struct Unkov022_020d0140Z *p) {
     p->mUnk_18 = 0;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x2a4 vs 0x2a8); 53 words differ (first +0xd0)
+// non-matching: size, frame
 void func_ov022_020d0140(void) {
     u8 sp20[32];
     struct Unkov022_020d0140Z sp4;
@@ -951,7 +951,8 @@ s32 CBossProduceScene::func_v2() {
                 break;
             }
             case 2: {
-                struct Unkov022_020d0b60 a = data_ov022_020d0b60;
+                struct Unkov022_020d0b60 a = {243, 154, 244, 160, 6,   245, 157, 445, 380, 381, 376, 250, 132,
+                                              486, 169, 150, 146, 145, 144, 249, 485, 251, 487, 493, -1};
                 if (++mUnk_18 == 0x3c) {
                     mUnk_10 = 3;
                     mUnk_18 = 0;

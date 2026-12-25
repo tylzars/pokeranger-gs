@@ -19,6 +19,8 @@
 #include "main/code_02025fc4.h"
 #include "main/code_02022000.h"
 
+char data_ov003_0211bc74[] = "proc_AI";
+
 typedef s32 (*FN)(...);
 
 void func_ov003_020ef41c(CCapturePokemon *a0) {

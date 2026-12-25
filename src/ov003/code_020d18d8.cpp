@@ -51,6 +51,10 @@
 #include "ov003/code_02103d64.h"
 #include "ov003/code_02104a44.h"
 
+void *data_ov003_0211e658[1];
+
+u8 data_ov003_0211aa88[] = "CaptureContext.cpp";
+
 Unk020c20cc data_ov003_0211c608[2] = {
     (Unk020c20cc) func_ov003_020fd768,
     (Unk020c20cc) func_ov003_020fde3c,
@@ -622,7 +626,6 @@ struct Unkov003_020d1ca0B {
 };
 
 extern u8 data_ov003_0211a870[];
-extern u8 data_ov003_0211aa88[];
 extern u8 data_ov003_0211e46c[];
 extern u8 data_ov003_0211e4a4[];
 
@@ -685,17 +688,17 @@ void CCaptureContext::func_ov003_020d1d38() {
             if (v5 == 0) {
                 v5 = 1;
             }
-            data_ov003_02122164 =
-                func_02094f20(v5, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
-            data_ov003_02122160.mUnk_00 = v5;
+            data_ov003_02122164 = (struct Unkov003_020f360cY *) func_02094f20(
+                v5, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
+            data_ov003_02122160 = v5;
             data_ov003_0211e224.mUnk_08->mUnk_00->mUnk_0c(data_ov003_0211e224.mUnk_08, v5);
         } else {
             data_ov003_0211e224.mUnk_08->mUnk_00->mUnk_0c(data_ov003_0211e224.mUnk_08, 8);
         }
     } else {
-        data_ov003_02122164 =
-            func_02094f20(1, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
-        data_ov003_02122160.mUnk_00 = 1;
+        data_ov003_02122164 = (struct Unkov003_020f360cY *) func_02094f20(
+            1, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
+        data_ov003_02122160 = 1;
         data_ov003_0211e224.mUnk_08->mUnk_00->mUnk_0c(data_ov003_0211e224.mUnk_08, 1);
     }
     func_0200ba08((struct Unk0200b91c *) data_020aa7d4);

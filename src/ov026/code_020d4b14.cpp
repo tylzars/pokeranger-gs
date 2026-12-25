@@ -270,7 +270,7 @@ struct Unkov026_020d5314Z {
     /* 25ec */ s32 mUnk_25ec;
 };
 
-extern s32 data_ov026_020e6d60;
+s32 data_ov026_020e6d60;
 
 void func_ov026_020d5314(struct Unkov026_020d5314Z *a0) {
     void *v1;

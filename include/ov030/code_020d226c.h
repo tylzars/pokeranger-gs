@@ -22,7 +22,7 @@ struct Unkov030_020d226cU {
     /* 6 */ s16 mUnk_06;
 };
 
-extern struct Unkov030_020d226cU data_ov030_020d5738[];
+extern const struct Unkov030_020d226cU data_ov030_020d5738[];
 
 s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1);
 void func_ov030_020d27dc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);

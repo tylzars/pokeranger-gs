@@ -13,7 +13,7 @@
 
 u8 data_ov020_020d2bc4[8] = "%s%s";
 
-// non-matching: order: 3 words differ (first +0xf4)
+// non-matching: order
 void CNameEntryScene::func_ov020_020d2178() {
     UnkStruct_020aa770 *pD = &data_020aa770;
 
@@ -22,12 +22,12 @@ void CNameEntryScene::func_ov020_020d2178() {
                     << 0x1f) >>
                  0x1f &
              0xff) == 0) {
-            struct Unkov020_020d2178Z b60 = *(struct Unkov020_020d2178Z *) data_ov020_020d25d8;
+            struct Unkov020_020d2178Z b60 = {1, 1, 1, 5, 28, 8};
             for (s32 i = 0; i < 3; i++) {
                 func_ov020_020d1fe4((struct Unkov020_020d1fe4_2 *) this, i, b60.mUnk_00[i], b60.mUnk_00[i + 3]);
             }
         } else {
-            struct Unkov020_020d2178Z b36 = *(struct Unkov020_020d2178Z *) data_ov020_020d25c0;
+            struct Unkov020_020d2178Z b36 = {1, 1, 1, 19, 5, 19};
             for (s32 i = 0; i < 3; i++) {
                 func_ov020_020d1fe4((struct Unkov020_020d1fe4_2 *) this, i, b36.mUnk_00[i], b36.mUnk_00[i + 3]);
             }

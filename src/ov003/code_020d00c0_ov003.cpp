@@ -21,6 +21,8 @@
 #include "code_02079d64.h"
 #include "registers.h"
 
+struct Unkov003_0211dde0B *data_ov003_0211dde0;
+
 struct Unkov003_021195b8 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -31,7 +33,6 @@ struct Unkov003_020d00c0Z {
     /* 02 */ u16 mUnk_02;
 };
 
-extern struct Unkov003_021195b8 data_ov003_021195b8;
 extern u8 data_ov003_0211de34[];
 
 u8 data_ov003_0211a77c[16] = "ReleaseResource";
@@ -44,11 +45,10 @@ u8 data_ov003_0211de34[252];
 struct T6 {
     struct Unkov003_020d00c0Z p[6];
 };
-// non-matching: sched
 void func_ov003_020d00c0(void) {
     func_ov003_020d0838(&data_ov003_0211de30);
     data_ov003_0211de30.mUnk_00 = 1;
-    T6 sp0 = *(T6 *) &data_ov003_021195b8;
+    T6 sp0 = {0x0100, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0};
     MIi_CpuCopyFast(&sp0, data_ov003_0211de34, 0x18);
 }
 

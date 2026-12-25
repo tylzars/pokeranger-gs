@@ -19,6 +19,9 @@
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_020d25ac.h"
 
+struct Unkov003_020f360cY *data_ov003_02122164;
+s32 data_ov003_02122160;
+
 struct Unkov003_020f0fa4 *func_ov003_020f3408(void *a0, s32 a1) {
     struct Unkov003_020f0fa4 *v1;
     void *v2;
@@ -201,9 +204,9 @@ struct Unkov003_020f360cV *func_ov003_020f360c(CSkyEnvEffectManage *a0, struct U
 
     v3 = (struct Unkov003_020f360cX *) func_02041f5c((s32) ((u8 *) &data_020b7c78), (s32) a1->mUnk_04);
     v1 = 0;
-    for (v4 = 0; v4 < data_ov003_02122160.mUnk_00; v4++) {
-        if ((u32) (data_ov003_02122160.mUnk_04[v4].mUnk_04 << 0x1f) >> 0x1f == 0) {
-            v1 = &data_ov003_02122160.mUnk_04[v4];
+    for (v4 = 0; v4 < data_ov003_02122160; v4++) {
+        if ((u32) (data_ov003_02122164[v4].mUnk_04 << 0x1f) >> 0x1f == 0) {
+            v1 = &data_ov003_02122164[v4];
             break;
         }
     }

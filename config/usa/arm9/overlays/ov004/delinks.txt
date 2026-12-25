@@ -2577,7 +2577,7 @@ libs/NitroWiFi/src/wifi_stack_bridge.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ac748.c:
     .text       start:0x022ac748 end:0x022ac8d0
-    .bss        start:0x022f4654 end:0x022f467c
+    .bss        start:0x022f4654 end:0x022f4674
 
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ac8d0.c:

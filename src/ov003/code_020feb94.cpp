@@ -1,4 +1,5 @@
 #include "ov003/code_020feb94.h"
+#include "main/code_02047974.h"
 #include "main/code_02000b98.h"
 #include "main/code_02001000.h"
 #include "main/code_0200191c.h"
@@ -26,6 +27,10 @@
 #include "ov003/code_020fe0e8.h"
 #include "unk_virtuals.h"
 #include "ov003/code_020d18d8.h"
+
+struct Unkov003_0211de04 data_ov003_0211de04;
+
+char data_ov003_0211c778[] = "TERM_END!\n";
 
 struct Unkov003_020feb94Z {
     /* 00 */ s32 pad_00[10];

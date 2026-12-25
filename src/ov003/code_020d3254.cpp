@@ -48,22 +48,19 @@ struct Unkov003_020d3254Z {
     /* 00 */ s32 mUnk_00[4];
 };
 
-extern u8 data_ov003_021195d0[];
-
 void func_ov003_020d3254(s32 a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    u8 sp0[16];
 
     v1 = *(u16 *) ((u8 *) a0 + 0x5c);
     if (v1 == 0) {
         func_02041eb4((struct Unk02041eb4 *) (s32) ((u8 *) &data_020b7b38), 0, 0);
         return;
     }
+    s32 sp0[4] = {-4096, 0, 4096, 0};
     v2 = (s32) sp0;
-    *(struct Unkov003_020d3254Z *) ((u8 *) v2) = *(struct Unkov003_020d3254Z *) ((u8 *) data_ov003_021195d0);
     v3 = *(s32 *) ((u8 *) v2 + ((v1 & 3) << 2));
     v4 = *(s32 *) ((u8 *) a0 + 0x58);
     func_02041eb4((struct Unk02041eb4 *) (s32) ((u8 *) &data_020b7b38), 0, (s32) (((s64) v3 * v4 + 0x800) >> 12));

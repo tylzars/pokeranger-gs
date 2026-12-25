@@ -101,7 +101,7 @@ void CFieldContext::func_v2(struct Unk020d6408G *a) {
     mUnk_1f40 = NULL;
     mUnk_1f44 = &data_ov002_02129960;
     {
-        struct Unk020d4140B e = data_ov002_0211fa00;
+        struct Unk020d4140B e = {4, 8, 4, 16, 64, 64, 128, 32, 32, 32, 32, 64};
 
         func_ov002_020d4ae8(&e);
     }

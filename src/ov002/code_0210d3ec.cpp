@@ -37,7 +37,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
         mUnk_5698->func_v3(4);
     }
     mUnk_569c = new CCommuIcon;
-    struct Unk020d4140B v1 = data_ov002_0211fb94;
+    struct Unk020d4140B v1 = {4, 4, 0, 0, 64, 64, 34, 2, 32, 32, 5, 32};
     func_ov002_020dad98((struct Unkov002_020dad98 *) &data_ov002_021260f0, 1);
     mUnk_2184 = new CCommuFieldPlayerGauge;
     mUnk_2184->func_02058300(2, &data_ov002_021260f0, 1);

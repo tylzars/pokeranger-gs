@@ -333,7 +333,7 @@ static inline void func_ov003_020e82b0_inline3(struct Unkov003_020e82b0B *a0, s3
 
 // non-matching: regs, order
 void func_ov003_020e82b0(CCaptureDeltaPolygon *a0) {
-    struct Unkov003_021196c4 b0 = data_ov003_021196c4;
+    struct Unkov003_021196c4 b0 = {1, 2, 3, 2, 3, 0, 3, 0, 1, 0, 1, 2};
     s32 v1;
     s32 v2;
     s32 v3;

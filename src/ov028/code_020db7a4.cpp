@@ -21,6 +21,19 @@
 #include "main/code_02022000.h"
 #include "ov028/code_020dc33c.h"
 
+const struct Unkov028_020dbef0C data_ov028_020dc970[2] = {
+    {48, 56, 160, 32},
+    {48, 88, 160, 40},
+};
+
+const struct Unkov028_020dbef0C data_ov028_020dc980[3] = {
+    {48, 8, 160, 88},
+    {48, 96, 160, 32},
+    {48, 128, 160, 40},
+};
+
+char data_ov028_020dd63c[] = "%3d%s%02d";
+
 struct Unkov028_020d2c7c_5 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x4];
@@ -399,7 +412,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
     if (mUnk_00 & 4) {
         for (i = 0; i < 3; i++) {
             mUnk_21c[i].mUnk_00 = 1;
-            mUnk_21c[i].mUnk_04 = &data_ov028_020dc980[i];
+            mUnk_21c[i].mUnk_04 = (struct Unkov028_020dbef0C *) &data_ov028_020dc980[i];
         }
         func_0200b0dc(&mUnk_04[1].mUnk_38, 0x9fd);
         func_0200b0dc(&mUnk_04[1].mUnk_54, 0x9fe);
@@ -424,7 +437,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
         mUnk_21c[0].mUnk_00 = 0;
         for (i = 1; i < 3; i++) {
             mUnk_21c[i].mUnk_00 = 1;
-            mUnk_21c[i].mUnk_04 = &data_ov028_020dc970[i - 1];
+            mUnk_21c[i].mUnk_04 = (struct Unkov028_020dbef0C *) &data_ov028_020dc970[i - 1];
         }
         mUnk_28c = 1;
     }

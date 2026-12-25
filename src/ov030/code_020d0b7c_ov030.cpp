@@ -30,6 +30,8 @@
 #include "registers.h"
 #include "main/code_020218b4.h"
 
+struct Unkov030_020d1564Y *data_ov030_020d5e20;
+
 // non-matching: size, frame
 void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
     s32 v1 __attribute__((aligned(4)));

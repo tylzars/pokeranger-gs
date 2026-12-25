@@ -67,12 +67,9 @@ struct Unkov016_020d19e0X {
     s32 mUnk_00[9];
 };
 
-extern u8 data_ov016_020d1ee0[];
-extern u8 data_ov016_020d1f94[];
-
 void func_ov016_020d19e0(s32 a0) {
-    struct Unkov016_020d19e0Y sp28 = *(struct Unkov016_020d19e0Y *) data_ov016_020d1f94;
-    struct Unkov016_020d19e0X sp4 = *(struct Unkov016_020d19e0X *) data_ov016_020d1ee0;
+    struct Unkov016_020d19e0Y sp28 = {7, 15, 127, 31, 7, 63, 127, 63, 7, 95, 127, 95, 7, 127, 127, 127, 78, 164};
+    struct Unkov016_020d19e0X sp4 = {0, 1, 1, 1, 1, 1, 1, 1, 2};
 
     func_0201734c((struct Unk02016c84Y *) ((s32) a0 + 0x14), 0, 0xa, sp28.mUnk_00[*(s32 *) ((u8 *) a0 + 0x2508)][0],
                   sp28.mUnk_00[*(s32 *) ((u8 *) a0 + 0x2508)][1]);

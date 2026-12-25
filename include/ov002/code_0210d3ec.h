@@ -13,7 +13,6 @@
 
 struct Unk020aa0c8;
 
-extern const struct Unk020d4140B data_ov002_0211fb94;
 extern UnkStruct_020ed510B data_ov002_021298fc;
 extern CFieldActorManage data_ov002_02129960;
 extern CCommuPokemonManage data_ov002_0212c590;

@@ -60,8 +60,6 @@ struct Unkov003_020e29a8Z {
     /* 00 */ s32 mUnk_00[4];
 };
 
-extern u8 data_ov003_02119628[];
-
 // non-matching: size
 s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2) {
     s32 v1;
@@ -72,12 +70,11 @@ s32 func_ov003_020e29a8(s32 a0, s32 a1, s32 a2) {
     s32 v6;
     s32 v7;
     s32 v8;
-    u8 sp0[16];
 
     v1 = a1;
     v2 = a2;
     if ((s32) func_ov003_020d40cc((CCaptureContext *) *(s32 *) ((u8 *) a0 + 0x44c8)) != 0) {
-        *(struct Unkov003_020e29a8Z *) ((u8 *) sp0) = *(struct Unkov003_020e29a8Z *) ((u8 *) data_ov003_02119628);
+        s32 sp0[4] = {0, 20, 40, 50};
         if (v2 > 3) {
             v2 = 3;
         }

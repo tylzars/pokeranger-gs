@@ -15,6 +15,10 @@
 #include "main/code_020620e8.h"
 #include "ov027/code_020d68c0.h"
 
+struct Unkov027_020eacbc data_ov027_020eacbc;
+
+extern u16 data_ov027_020ea9e8[];
+
 u8 data_ov027_020ea9f4[12] = {0x82, 0xa9, 0x82, 0xab, 0x82, 0xad, 0x82, 0xaf, 0x82, 0xb1, 0, 0};
 u8 data_ov027_020eaa00[28] = "chapter_archive_%02d.fsa";
 
@@ -224,7 +228,6 @@ struct Unkov027_020d7130_m {
     /* 18 */ u16 mUnk_18[1];
 };
 
-extern u16 data_ov027_020ea9e8[];
 s32 func_ov027_020db608(...);
 s32 func_ov027_020de0ac(...);
 s32 func_ov027_020de128(...);
@@ -262,7 +265,8 @@ struct Unkov027_020d7534V {
     /* 00 */ struct Unkov027_020d7534X mUnk_00;
 };
 
-extern struct Unkov027_020d7534V data_ov027_020e9fcc;
+extern const struct Unkov027_020d7534V data_ov027_020e9fcc;
+const struct Unkov027_020d7534V data_ov027_020e9fcc = {1376534, 0, 0};
 extern u8 data_ov027_020ea9f4[];
 
 // non-matching: size
@@ -278,7 +282,7 @@ s32 func_ov027_020d7534(struct Unkov027_020d7534Z *a0) {
     struct Unkov027_020d7534W sp8;
     s32 sp4;
     s32 sp0;
-    __typeof__(data_ov027_020e9fcc) *gp;
+    const struct Unkov027_020d7534V *gp;
 
     gp = &data_ov027_020e9fcc;
 

@@ -16,6 +16,13 @@
 #include "main/code_0205ea50.h"
 #include "main/code_0200ab40.h"
 
+struct Unkov003_0211ad9c data_ov003_0211ad9c[4] = {
+    {{1, 9}, 10, {35, 39, 43, 47}},
+    {{2, 11}, 12, {36, 40, 44, 48}},
+    {{3, 13}, 14, {37, 41, 45, 49}},
+    {{4, 15}, 16, {38, 42, 46, 50}},
+};
+
 void CCaptureUpperNormalScreen::func_v10() {
     s32 v1;
     s32 v2;

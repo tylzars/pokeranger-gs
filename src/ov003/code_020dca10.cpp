@@ -21,6 +21,15 @@
 #include "main/code_020528fc.h"
 #include "ov003/code_020e6dfc.h"
 
+const s16 data_ov003_021195e0[4] = {1, 20, 180, 50};
+
+const struct Unkov003_021195e8 data_ov003_021195e8[4] = {
+    {0, 120, 3276, 3276, 60},
+    {0, 120, 1228, 1228, 60},
+    {3, 120, 819, 819, 60},
+    {259, 120, 8192, 8192, 60},
+};
+
 void CCapturePichuSupportBigIcon::func_ov003_020dca10() {
     mUnk_1e4 = 0x8000;
     mUnk_1e8 = 0x800;
@@ -754,8 +763,8 @@ void func_ov003_020dcadc(struct Unkov003_020dcadc *a0) {
 }
 
 Unkov003_020dcb38::Unkov003_020dcb38() {
-    mUnk_00 = data_ov003_021195e8;
-    mUnk_04 = data_ov003_021195e0;
+    mUnk_00 = (u8 *) data_ov003_021195e8;
+    mUnk_04 = (u8 *) data_ov003_021195e0;
 }
 
 Unkov003_020dcb38::~Unkov003_020dcb38() {}

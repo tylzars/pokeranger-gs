@@ -7,6 +7,19 @@
 #include "ov027/code_020e03e4.h"
 #include "ov027/code_020e1048_ov027.h"
 
+s32 data_ov027_020eadc8;
+
+#pragma explicit_zero_data on
+u32 data_ov027_020eaaa8 = 0;
+#pragma explicit_zero_data reset
+
+#pragma explicit_zero_data on
+#pragma explicit_zero_data reset
+
+u8 data_ov027_020eaacc[] = "Memory allocation failure";
+u8 data_ov027_020eab7c[] = "deque:: length error";
+u8 data_ov027_020eab94[] = "cdeque length error";
+
 static inline u32 func_ov027_020df994_inline() {
     s32 v1 = data_ov027_020eadcc;
 
@@ -34,7 +47,7 @@ static inline void func_ov027_020df994_inline6(Unkov027_020dec64 *a, const Unkov
         Unkov027_020dfe50C());
 }
 
-// non-matching: size, frame: 229 words differ (first +0x0)
+// non-matching: size, frame
 void func_ov027_020df994(struct Unkov027_020dfe50 *a0, u32 a1) {
     u32 v1 = a1 / 0x100 + (a1 % 0x100 ? 1 : 0);
 
@@ -118,16 +131,13 @@ struct Unkov027_020e1254_2 {
     /* 08 */ s32 mUnk_08;
 };
 
-extern u8 data_ov027_020eaacc[];
-extern u8 data_ov027_020eab7c[];
-
 struct Unk02009064_3 {
     /* 00 */ u8 pad_00[0x28];
     /* 28 */ struct Unk02009064_3 *mUnk_28;
     /* 2c */ struct Unk02009064_3 *mUnk_2c;
 };
 
-// non-matching: size, frame: 20 bytes smaller (0x88 vs 0x9c); 28 words differ (first +0x0)
+// non-matching: size, frame
 Unkov027_020dfef4::~Unkov027_020dfef4() {
     s32 v1 __attribute__((aligned(4)));
     u32 v2;
@@ -168,7 +178,7 @@ void func_ov027_020dff90(u8 *a0) {
     func_0208da10();
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x154 vs 0x15c); 50 words differ (first +0x4)
+// non-matching: size, frame
 void func_ov027_020dffa0(struct Unkov027_020dec64 *a0, u32 a1) {
     s32 v1 __attribute__((aligned(4)));
     u32 v2;
@@ -266,7 +276,7 @@ struct Unkov027_020e00fcX {
     /* 0c */ struct Unkov027_020e00fcC_2 *mUnk_0c;
 };
 
-// non-matching: size, frame: 32 bytes smaller (0x1a0 vs 0x1c0); 57 words differ (first +0x60)
+// non-matching: size, frame
 void func_ov027_020e00fc(struct Unkov027_020e00fc *a0, s32 *a1) {
     s32 v1 __attribute__((aligned(4)));
     u32 v2;

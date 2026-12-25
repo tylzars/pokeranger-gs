@@ -136,9 +136,7 @@ struct Unkov013_020d0e44Y {
     /* 00 */ s32 mUnk_00[2];
 };
 
-extern u8 data_ov013_020d10e4[];
-
-// non-matching: size, frame: 12 bytes larger (0x238 vs 0x22c); 66 words differ (first +0x0)
+// non-matching: size, frame
 struct Unkov013_020d0e44E {
     s32 mUnk_00;
     s32 mUnk_04;
@@ -161,7 +159,8 @@ void func_ov013_020d0e44(s32 a0) {
     void *msg = &data_020aa770;
     s32 v2 = func_0201692c((struct Unk020169a8Z *) (a0 + 0x14), 1);
     s32 v3 = -1;
-    struct Unkov013_020d0e44T t = *(const struct Unkov013_020d0e44T *) data_ov013_020d10e4;
+    struct Unkov013_020d0e44T t = {207, 3, -1,  2, -1, 8, 218, 4, 0,   6, 0, 10, 219, 5,  1,   6, 2,  10, 237, 6, -1, 4,
+                                   -1,  9, 220, 7, -1, 4, -1,  9, 249, 8, 2, 6,  4,   10, 251, 9, -1, 4,  -1,  9};
     if (v2 >= 3 && v2 <= 9) {
         s32 v5 = v2 - 3;
         if (*(s32 *) ((u8 *) a0 + (v5 + 0x17 << 2) + 0x23c8) == 1 && p->m23b0 != v5) {

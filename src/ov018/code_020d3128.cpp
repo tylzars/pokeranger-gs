@@ -39,10 +39,6 @@ struct Unkov018_020d34bcY {
     /* 00 */ s32 mUnk_00[3];
 };
 
-extern u8 data_ov018_020d5108[];
-extern u8 data_ov018_020d5114[];
-extern u8 data_ov018_020d5120[];
-
 void func_ov018_020d34bc(CStylerCustomScene *a0) {
     s32 v1;
     s32 v2;
@@ -76,7 +72,7 @@ void func_ov018_020d34bc(CStylerCustomScene *a0) {
     func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 7,
                   *(u8 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
                            (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x42));
-    struct Unkov018_020d34bcZ sp18 = *(const struct Unkov018_020d34bcZ *) data_ov018_020d5120;
+    struct Unkov018_020d34bcZ sp18 = {0, 20, 40, 50};
     v6 = *(s32 *) ((u8 *) &sp18 + (*(u8 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
                                             (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x43)
                                    << 2));
@@ -87,7 +83,7 @@ void func_ov018_020d34bc(CStylerCustomScene *a0) {
         func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 8, v6 / 0xa);
     }
     func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 9, v6 % 0xa);
-    struct Unkov018_020d34bcY spc = *(const struct Unkov018_020d34bcY *) data_ov018_020d5114;
+    struct Unkov018_020d34bcY spc = {166, 133, 100};
     v8 = *(s32 *) ((u8 *) &spc + (*(u8 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
                                            (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x44)
                                   << 2));
@@ -98,7 +94,7 @@ void func_ov018_020d34bc(CStylerCustomScene *a0) {
     func_02016c84((struct Unk02016c84Y *) ((u8 *) a0 + 0x30), 1, 0xf,
                   *(u8 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
                            (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x45));
-    struct Unkov018_020d34bcY sp0 = *(const struct Unkov018_020d34bcY *) data_ov018_020d5108;
+    struct Unkov018_020d34bcY sp0 = {0, 20, 40};
     v11 = *(s32 *) ((u8 *) &sp0 + (*(u8 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) +
                                             (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) + 0x46)
                                    << 2));

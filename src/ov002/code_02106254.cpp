@@ -1732,9 +1732,6 @@ struct Unkov002_02107bb0Z {
     /* 00 */ s32 mUnk_00[7];
 };
 
-extern u8 data_ov002_0211fb30[];
-extern u8 data_ov002_0211fb4c[];
-
 s32 data_ov002_021247f4[124] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0x25, 0x60, 0x23, 0x5d, 0x27, 0x5e, 0x2c, 0x53, 0x24, 0x53,
     0x24, 0x4f, 0x32, 0x56, 0x2f, 0x5b, 0x2f, 0x5b, 0x37, 0x53, 0x37, 0x52, 0x37, 0x4f, 0x31, 0x4f, 0x2a, 0x4d,
@@ -1754,8 +1751,8 @@ void func_ov002_02107bb0(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unkov002_02107bb0Z sp1c = *(struct Unkov002_02107bb0Z *) data_ov002_0211fb30;
-    struct Unkov002_02107bb0Z sp0 = *(struct Unkov002_02107bb0Z *) data_ov002_0211fb4c;
+    struct Unkov002_02107bb0Z sp1c = {29, 30, 31, 32, 33, 34, 35};
+    struct Unkov002_02107bb0Z sp0 = {2, 3, 4, 5, 6, 7, 8};
 
     v2 = func_ov002_02107bb0_inline(a0);
     v3 = (s32) func_0201a5f8((struct Unk0201a5f8Y *) v2, sp1c.mUnk_00[a1]);
@@ -1912,7 +1909,6 @@ struct Unkov002_02107f5cZ {
 };
 
 typedef s32 (*FN)(...);
-extern u8 data_ov002_0211fb68[];
 
 // non-matching: regs, order
 void func_ov002_02107f5c(s32 a0) {
@@ -1936,10 +1932,9 @@ void func_ov002_02107f5c(s32 a0) {
     s32 v18;
     s32 v19;
     s32 v20;
-    u8 sp10[32];
 
+    s32 sp10[8] = {36, 37, 38, 39, 40, 41, 42, 43};
     v1 = (s32) sp10;
-    *(struct Unkov002_02107f5cZ *) ((u8 *) v1) = *(struct Unkov002_02107f5cZ *) ((u8 *) data_ov002_0211fb68);
     v2 = *(s32 *) ((u8 *) a0 + 0x22d8);
     if (v2 == 0) {
         return;

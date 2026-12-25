@@ -30,6 +30,9 @@
 #include "ov002/code_020de7f0.h"
 #include "ov002/code_020e9be0.h"
 
+s8 *data_ov002_02120f04[5] = {(s8 *) "init", (s8 *) "before_act", (s8 *) "target_clear", (s8 *) "after_act",
+                              (s8 *) "terminate"};
+
 struct Unkov002_020dcee0Z {
     /* 00 */ s32 pad_00[11];
     /* 2c */ s32 (*mUnk_2c)(...);
@@ -542,12 +545,10 @@ struct Unk02021700B_2 {
     /* 00 */ struct Unk02021700B_2 *mUnk_00;
 };
 
-extern s8 *data_ov002_02120f04[];
 extern u8 data_ov002_02120fa8[];
 extern u8 data_ov002_02120fc0[];
 s32 func_02065a80(...);
 
-extern s8 *data_ov002_02120f04[];
 extern u8 data_ov002_02120fa8[];
 extern u8 data_ov002_02120fc0[];
 s32 func_02065a80(...);

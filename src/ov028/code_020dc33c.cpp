@@ -75,8 +75,6 @@ void func_ov028_020dc33c(s32 a0) {
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x204 | 0xc000;
 }
 
-extern u8 data_ov028_020dc9e0[];
-
 s32 func_ov028_020dc530(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct func_ov028_020dc530_entry {
         s16 mUnk_00, mUnk_02, mUnk_04, mUnk_06;
@@ -84,7 +82,16 @@ s32 func_ov028_020dc530(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct func_ov028_020dc530_names {
         char m[5][32];
     };
-    struct func_ov028_020dc530_names names = *(struct func_ov028_020dc530_names *) data_ov028_020dc9e0;
+    struct func_ov028_020dc530_names names = {0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0x75, 0x65, 0, 0, 0, 0, 0, 0, 0, 0,
+                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                              0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0x75, 0x65, 0, 0, 0, 0, 0, 0, 0, 0,
+                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                              0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                              0x50, 0x72, 0x6f, 0x6c, 0x6f, 0x67, 0x6f, 0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0,
+                                              0x50, 0x72, 0xc3, 0xb3, 0x6c, 0x6f, 0x67, 0x6f, 0, 0, 0, 0, 0, 0, 0, 0,
+                                              0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0};
     struct func_ov028_020dc530_entry *e = (struct func_ov028_020dc530_entry *) a2;
     s32 v9;
     s32 v10;

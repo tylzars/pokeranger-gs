@@ -22,8 +22,8 @@ struct Unkov028_020dbef0C {
     /* 6 */ s16 mUnk_06;
 };
 
-extern struct Unkov028_020dbef0C data_ov028_020dc970[];
-extern struct Unkov028_020dbef0C data_ov028_020dc980[];
+extern const struct Unkov028_020dbef0C data_ov028_020dc970[];
+extern const struct Unkov028_020dbef0C data_ov028_020dc980[];
 extern char data_ov028_020dd63c[];
 
 s32 func_ov028_020db7a4(struct Unkov028_020db7a4_2 *a0);

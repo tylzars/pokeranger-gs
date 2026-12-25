@@ -14,6 +14,15 @@
 #include "main/code_02016d6c.h"
 #include "ov027/code_020df994.h"
 
+s32 data_ov027_020eadd4;
+
+#pragma explicit_zero_data on
+u32 data_ov027_020eabdc = 0;
+#pragma explicit_zero_data reset
+
+u8 data_ov027_020eabe0[] = "Memory allocation failure";
+u8 data_ov027_020eabfc[] = "deque:: length error";
+
 struct Unkov027_020e4984_2 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

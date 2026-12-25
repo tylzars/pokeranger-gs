@@ -266,7 +266,6 @@ void CReleaseScene::func_ov002_02117a58() {
 }
 
 typedef s32 (*FN)(...);
-extern u8 data_ov002_0211fd2c[];
 
 struct Unk02117c34T {
     Unk020031ac mUnk_00[12];
@@ -285,7 +284,8 @@ struct Unk02117c34A {
 };
 
 void func_ov002_02117c34(CReleaseScene *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    Unk02117c34T t = *(Unk02117c34T *) data_ov002_0211fd2c;
+    Unk02117c34T t = {32,  60,  96,  60,  160, 60,  224, 60, 32, 121, 96,  121,
+                      160, 121, 224, 121, 72,  160, 16,  4,  34, 4,   230, 2};
     s32 i;
     CActor *p;
 

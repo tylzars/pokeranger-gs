@@ -41,6 +41,8 @@
 #include "ov003/code_020e2908.h"
 #include "ov003/code_020fb4a8.h"
 
+struct Unk02012f04B *data_ov003_0211e22c;
+
 u8 data_ov003_0211c424[8] = "Init";
 u8 data_ov003_0211c42c[12] = "ProcMain";
 u8 data_ov003_0211c47c[24] = {0x43, 0x61, 0x70, 0x74, 0x75, 0x72, 0x65, 0x52, 0x65, 0x73, 0x75, 0x6c,

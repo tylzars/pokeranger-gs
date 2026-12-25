@@ -262,8 +262,9 @@ struct Unkov009_020d0450_2 {
 extern s32 data_ov009_020d37a0[];
 extern s32 data_ov009_020d4238[];
 extern u8 data_ov009_020d4934[];
+u8 data_ov009_020d4934[0xc] = "%d";
 
-// non-matching: regs, order: 10 words differ (first +0x140)
+// non-matching: regs, order
 void func_ov009_020d1a44(struct Unkov009_020d0450_2 *a0) {
     UnkStruct_020aa770 *v1;
     s32 v2;
@@ -331,7 +332,7 @@ void CDictionaryScene::func_ov009_020d1d04() {
 extern s32 data_ov009_020d2fe0[];
 extern s32 data_ov009_020d3d70[];
 
-// non-matching: regs: 8 words differ (first +0x158): r2 and r3 swapped between the table base and the doubled index
+// non-matching: regs
 void func_ov009_020d1dbc(struct Unkov009_020d0450_2 *a0) {
     UnkStruct_020aa770 *v1;
     s32 v2;

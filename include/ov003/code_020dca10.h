@@ -33,8 +33,16 @@ struct UnkStruct_020dce30 {
     /* 200 */ s32 mUnk_200;
 };
 
-extern u8 data_ov003_021195e0[];
-extern u8 data_ov003_021195e8[];
+struct Unkov003_021195e8 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
+extern const s16 data_ov003_021195e0[4];
+extern const struct Unkov003_021195e8 data_ov003_021195e8[4];
 
 s32 func_ov003_020dca70(CCapturePichuSupportBigIcon *a0);
 void func_ov003_020dcb38(struct Unkov003_020dcb38 *a0);

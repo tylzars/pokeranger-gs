@@ -66,7 +66,7 @@ struct Unkov027_020d8940Y data_ov027_020eaa34[11] = {
     {1, {0x51, 0}},     {0x52, {0xa1, 0}}, {0xa2, {0xdf, 0}}, {0xe1, {0x11, 1}}, {0x121, {0x5e, 1}}, {0x15f, {0x9e, 1}},
     {0x1a9, {0xdd, 1}}, {0, {0, 0}},       {0, {0, 0}},       {0, {0, 0}},       {0, {0, 0}}};
 
-// non-matching: size: 64 bytes larger (0x1a0 vs 0x160); 36 words differ (first +0x98)
+// non-matching: size
 s32 func_ov027_020d7e38(struct Unkov027_020d7e38 *a0) {
     s32 v1;
     s32 v2;
@@ -453,7 +453,6 @@ struct Unkov027_020d876cZ {
 };
 
 typedef s32 (*FN)(...);
-extern struct Unkov027_020d876cZ data_ov027_020e9fd8;
 
 s32 func_ov027_020d876c(s32 a0, s32 a1) {
     s32 v7;
@@ -463,7 +462,7 @@ s32 func_ov027_020d876c(s32 a0, s32 a1) {
     CBinaryFile sp14;
     ((UnkVirtuals *) data_020aa2d4)->func_v0(&sp14, a1, 0, 1);
     memcpy((void *) (a0 + 4), (const void *) sp14.mUnk_0c, 0x3a8);
-    struct Unkov027_020d876cZ sp4 = data_ov027_020e9fd8;
+    struct Unkov027_020d876cZ sp4 = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
     ((UnkStruct_02067d74 *) sp2c)->func_02067d74((const u8 *) &sp4, 0x10);
     v7 = a0 + 4;
     ((UnkStruct_02067d74 *) sp2c)->func_02067e9c((u8 *) v7, 0x3a8, (u8 *) v7);
@@ -522,7 +521,7 @@ void func_ov027_020d8860(s32 a0, s32 a1, s32 a2) {
     func_02001124((void *) v7);
 }
 
-// non-matching: regs, order: 47 words differ (first +0x28)
+// non-matching: regs, order
 void UnkStruct_ov027_020d801c::func_ov027_020d8940() {
     u16 *v1;
     u8 *v2;

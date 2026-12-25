@@ -732,7 +732,7 @@ data_ov027_020e9f7c kind:data(any) addr:0x020e9f7c
 @7 kind:data(any) addr:0x020e9f94 local
 data_ov027_020e9fb0 kind:data(any) addr:0x020e9fb0
 data_ov027_020e9fcc kind:data(any) addr:0x020e9fcc
-data_ov027_020e9fd8 kind:data(any) addr:0x020e9fd8
+@3570 kind:data(any) addr:0x020e9fd8 local
 data_ov027_020e9fe8 kind:data(any) addr:0x020e9fe8
 data_ov027_020ea004 kind:data(any) addr:0x020ea004
 data_ov027_020ea01c kind:data(any) addr:0x020ea01c
@@ -804,7 +804,7 @@ data_ov027_020eac38 kind:data(any) addr:0x020eac38
 data_ov027_020eac3c kind:data(any) addr:0x020eac3c
 data_ov027_020eac44 kind:data(any) addr:0x020eac44
 data_ov027_020eac58 kind:data(any) addr:0x020eac58
-@1446 kind:data(any) addr:0x020eac74 local
+@2912 kind:data(any) addr:0x020eac74 local
 data_ov027_020eac80 kind:bss addr:0x020eac80
 data_ov027_020eac8c kind:bss addr:0x020eac8c
 data_ov027_020eac90 kind:bss addr:0x020eac90

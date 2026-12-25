@@ -50,6 +50,8 @@
 #include "main/code_0201c47c.h"
 #include "unk_virtuals.h"
 
+struct Unkov003_0211e230 *data_ov003_0211e230;
+
 struct Unkov003_020d114c_18 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;

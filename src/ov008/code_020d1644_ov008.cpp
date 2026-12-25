@@ -1087,15 +1087,13 @@ struct Unkov008_020d1a7cZ {
     /* 00 */ struct Unkov008_020d42f4B mUnk_00;
 };
 
-extern struct Unkov008_020d42f4 data_ov008_020d42f4;
-
 s32 func_ov008_020d1a7c(struct Unkov008_020d0f2c *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unkov008_020d1a7cZ sp14 = *(struct Unkov008_020d1a7cZ *) &data_ov008_020d42f4;
+    struct Unkov008_020d1a7cZ sp14 = {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11};
     UnkStruct_020b617c *pS = &data_020b617c;
 
     v2 = a0->mUnk_28;

@@ -1559,6 +1559,8 @@ struct Unk0209cb44_4 {
 
 #include "unk_virtuals.h"
 #include "ov003/code_020ef41c.h"
+
+struct Unkov003_0211e228 *data_ov003_0211e228;
 struct V9_ {
     s32 x, y;
 };

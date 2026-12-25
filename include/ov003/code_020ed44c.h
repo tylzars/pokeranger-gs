@@ -56,7 +56,6 @@ struct Unkov003_0211b6c0 {
     /* 0 */ s32 mUnk_00[18];
 };
 
-extern struct Unkov003_020edb3cZ data_ov003_02119778;
 extern struct Unkov003_0211b6c0 data_ov003_0211b6c0[];
 
 s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0);

@@ -133,8 +133,10 @@ struct Unkov021_020d1f2cY {
     /* 00 */ s32 mUnk_00[12];
 };
 
-extern u8 data_ov021_020d2388[];
-extern u8 data_ov021_020d23c0[];
+extern const struct Unkov021_020d1f2cZ data_ov021_020d2388;
+extern const struct Unkov021_020d1f2cY data_ov021_020d23c0;
+const struct Unkov021_020d1f2cZ data_ov021_020d2388 = {0, 1, 1, 2, 5, 19};
+const struct Unkov021_020d1f2cY data_ov021_020d23c0 = {0, 1, 1, 1, 1, 1, 29, 31, 18, 18, 5, 28};
 
 struct P1f2c {
     s32 id, arg;
@@ -145,7 +147,7 @@ struct A1f2c {
     u8 pad2[0xc];
     struct P1f2c e[6];
 };
-// non-matching: order: 3 words differ (first +0x110); add r9, sp, #4 before the ble vs after ldr r6 past it
+// non-matching: order
 void func_ov021_020d1f2c(s32 a0) {
     s32 v2;
     s32 v4;
@@ -162,14 +164,14 @@ void func_ov021_020d1f2c(s32 a0) {
     if (self->e[0].id == -1) {
         if ((u8) ((struct Unk020bd320A *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))->mUnk_00_0 ==
             0) {
-            x = *(struct Unkov021_020d1f2cZ *) data_ov021_020d2388;
+            x = data_ov021_020d2388;
             for (v2 = 0; v2 < 3; v2++) {
                 func_ov021_020d1d98((struct Unkov021_020d1d98 *) a0, v2, ((s32 *) &x)[v2], ((s32 *) &x)[v2 + 3]);
             }
             *(s32 *) ((u8 *) a0 + 0x23a0) = 3;
             func_ov021_020d1eb4((CNameEntryUsScene *) a0);
         } else {
-            y = *(struct Unkov021_020d1f2cY *) data_ov021_020d23c0;
+            y = data_ov021_020d23c0;
             for (v4 = 0; v4 < 6; v4++) {
                 func_ov021_020d1d98((struct Unkov021_020d1d98 *) a0, v4, ((s32 *) &y)[v4], ((s32 *) &y)[v4 + 6]);
             }

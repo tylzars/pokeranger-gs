@@ -974,10 +974,10 @@ void func_ov003_020d4230(s32 a0) {
         __cxa_vec_delete(data_ov003_02122164, 0x3ff8, 8, (void (*)(void *)) _ZN15CCapturePokemonD1Ev);
         data_ov003_02122164 = 0;
     }
-    data_ov003_02122160.mUnk_00 = 0;
-    data_ov003_02122164 =
-        func_02094f20(3, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4, (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
-    data_ov003_02122160.mUnk_00 = 3;
+    data_ov003_02122160 = 0;
+    data_ov003_02122164 = (struct Unkov003_020f360cY *) func_02094f20(3, 0x3ff8, 8, (s32(*)(...)) func_ov003_020ee5d4,
+                                                                      (s32(*)(...)) _ZN15CCapturePokemonD1Ev);
+    data_ov003_02122160 = 3;
     data_ov003_0211e224.mUnk_08->mUnk_00->mUnk_0c(data_ov003_0211e224.mUnk_08, 3);
 }
 

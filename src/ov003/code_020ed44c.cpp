@@ -277,9 +277,8 @@ s32 func_ov003_020edb24(s32 a0, s32 a1) {
 }
 
 s32 func_ov003_020edb3c(s32 a0, s32 a1) {
-    struct Unkov003_020edb3cZ b0;
+    struct Unkov003_020edb3cZ b0 = {2048, 4096, 6144, 8192};
 
-    b0 = data_ov003_02119778;
     return b0.mUnk_00[func_ov003_020edb24(a0, a1)];
 }
 

@@ -21,6 +21,8 @@
 #include "unk_virtuals.h"
 #include "ov002/code_0211ccb8.h"
 
+CSkyContext *data_ov003_02123148;
+
 struct Unkov003_02103d64Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

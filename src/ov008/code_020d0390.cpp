@@ -12,6 +12,8 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205c43c.h"
 
+char data_ov008_020d4440[] = "%03d";
+
 void CBrowserScene::func_v10() {
     UnkStruct_020aa770 *v1;
     s32 v2;
