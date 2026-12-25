@@ -332,14 +332,15 @@ s32 CSignMemoObject::func_v2(s32 a1, struct Unk020291bcB *a2) {
     return mUnk_c08 + 1;
 }
 
-// non-matching: regs
 void func_ov030_020d5038(struct Unkov030_020d5038 *a0, struct Unkov030_020d5038B *a1, s32 a2) {
+    u32 a;
     a0->mUnk_c08 = a2 + 1;
     for (u32 i = 0; i < a0->mUnk_c08; i++) {
         s32 x = ((u8 *) a1)[i * 2];
         s32 y = ((u8 *) a1)[i * 2 + 1];
+        a = y << 0xc;
         a0->mUnk_0c[i].mUnk_00 = x << 0xc;
-        a0->mUnk_0c[i].mUnk_04 = y << 0xc;
+        a0->mUnk_0c[i].mUnk_04 = a;
     }
 }
 

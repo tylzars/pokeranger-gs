@@ -416,7 +416,6 @@ struct Unk02114e48_Dst {
     u8 mUnk_340[1];
 };
 
-// non-matching: regs
 void CCommuWaitingRoomContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
     CActor *v1 = (CActor *) func_v11(-1);
     struct Unk02114e48_Rec *v2 = &((struct Unk02114e48_Rec *) data_020b8a92)[a2];
@@ -437,9 +436,9 @@ void CCommuWaitingRoomContext::func_v42(struct Unkov002_02114490Z **a1, s32 a2) 
             v2->mUnk_06 = v1->func_v11()->mUnk_04 >> 0xc;
             break;
         default:
-            v2->mUnk_08 = *(u16 *) ((u8 *) v1 + 0x124);
+            ((struct Unk02114e48_Rec *) data_020b8a92)[a2].mUnk_08 = *(u16 *) ((u8 *) v1 + 0x124);
             v2->mUnk_04 = *(s32 *) ((u8 *) v1 + 0xc4) >> 0xc;
-            v2->mUnk_06 = *(s32 *) ((u8 *) v1 + 0xc8) >> 0xc;
+            ((struct Unk02114e48_Rec *) data_020b8a92)[a2].mUnk_06 = *(s32 *) ((u8 *) v1 + 0xc8) >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {

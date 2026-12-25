@@ -360,7 +360,6 @@ void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
 
 void CCommuWaitingRoom::func_v14() {}
 
-// non-matching: regs
 void CCommuWaitingRoom::func_v10() {
     CFieldContext *b = new CCommuWaitingRoomContext;
     b->func_ov002_020d3f9c();
@@ -397,8 +396,8 @@ void CCommuWaitingRoom::func_v10() {
         x = data_020b8a92[i].mUnk_04;
         y = data_020b8a92[i].mUnk_06;
         x <<= 12;
+        y = (s32) (y << 12);
         ((Unk02113de0A *) &a)[i].mUnk_08.mUnk_00 = x;
-        y <<= 12;
         ((Unk02113de0A *) &a)[i].mUnk_08.mUnk_04 = y;
         ((Unk02113de0A *) &a)[i].mUnk_04 = data_020b8878[i].mUnk_08;
     }

@@ -1197,7 +1197,6 @@ struct Unkov002_020f2a98V {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched
 s32 func_ov002_020f2a98(struct Unk020b617c_29 *a0, struct Unkov002_020f2898 *a1) {
     struct Unkov002_020f2a98Z *v1;
     struct Unkov002_020f2a98X *v2;
@@ -1210,7 +1209,9 @@ s32 func_ov002_020f2a98(struct Unk020b617c_29 *a0, struct Unkov002_020f2898 *a1)
     s32 v9;
 
     v1 = (Unkov002_020f2a98Z *) (((UnkVirtuals *) a0)->func_v11(a1));
-    if (func_02003108(a0->mUnk_904.mUnk_24 - v1->mUnk_00, a0->mUnk_904.mUnk_28 - v1->mUnk_04) > a0->mUnk_85c << 0xc) {
+    s32 y = a0->mUnk_904.mUnk_28;
+    y -= v1->mUnk_04;
+    if (func_02003108(a0->mUnk_904.mUnk_24 - v1->mUnk_00, y) > a0->mUnk_85c << 0xc) {
         return 1;
     }
     v2 = (Unkov002_020f2a98X *) (((UnkVirtuals *) a1)->func_v11(-1));

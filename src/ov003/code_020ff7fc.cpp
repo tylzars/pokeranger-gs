@@ -520,13 +520,12 @@ struct Unkov003_020ff918Z {
 
 s32 func_ov003_020ff8a8(...);
 
-// non-matching: regs
 s32 CCommuCaptureContext::func_ov003_020ff918() {
     struct Unkov003_020ffa44_6 *v1;
     s32 v4;
     s32 v3;
-    s32 v2;
-    s32 v5;
+    u32 v2;
+    u8 v5;
     struct Unkov003_020ff918Z *v6;
 
     v2 = ((UnkVirtuals *) (v1 = (struct Unkov003_020ffa44_6 *) func_ov003_020ffa44((struct Unkov003_020d2284 *) this)))
@@ -535,7 +534,8 @@ s32 CCommuCaptureContext::func_ov003_020ff918() {
     v4 = 0;
     v5 = (((struct Unk020b8780_3 *) &data_020b8780)[v2].mUnk_02 >> 8) & 0xff;
     for (; v4 < 4; v4++) {
-        if (v4 != v2) {
+        s32 self = v2;
+        if (v4 != self) {
             v6 = (Unkov003_020ff918Z *) (func_v20());
             if ((v5 & ((1 << v4) & 0xff)) != 0 && v6[v4].mUnk_05 == 0) {
                 func_ov003_020ff8a8(v4);

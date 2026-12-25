@@ -386,7 +386,6 @@ struct At0_ {
     u32 c : 14;
     u32 size : 2;
 };
-// non-matching: sched
 s32 func_0200b300(struct CG2DCell *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, s32 a4, struct Unk0200b300B *a5) {
     s32 v1;
     s32 v2;
@@ -400,12 +399,11 @@ s32 func_0200b300(struct CG2DCell *a0, s32 a1, struct Unk0200b300X *a2, s32 a3, 
     s32 v10;
     s32 v11;
     s32 v12;
-    struct Unk0200b300V sp14;
 
     v1 = 0;
     func_0200b908(a0);
     if (a0->mUnk_00 != 0) {
-        sp14 = *(struct Unk0200b300V *) a5;
+        struct Unk0200b300V sp14 = *(struct Unk0200b300V *) a5;
         v4 = a0->mUnk_04;
         switch (v4) {
             case 1:

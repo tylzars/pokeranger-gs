@@ -2075,7 +2075,6 @@ struct Unkov003_020fe76cS {
     /* 02 */ u16 mUnk_02;
 };
 
-// non-matching: regs, sched
 void func_ov003_020fe76c(void) {
     struct Unkov003_020fe76cY *v3;
     struct Unkov003_020fe76cW **v5;
@@ -2088,11 +2087,12 @@ void func_ov003_020fe76c(void) {
     s32 v1;
     for (v1 = 0; v1 < 4; v1++) {
         v5 = (Unkov003_020fe76cW **) (func_ov003_020feb84());
+        struct Unkov003_020fe76cZ *b = &((struct Unkov003_020fe76cZ *) &data_020b9414)[v1];
         if (v1 != (*v5)->mUnk_74(v5) && (func_ov003_020feb84())->func_02043d20(v1 & 0xff) == 2) {
             func_ov003_020feb84();
             v6 = (Unkov003_020fe76cV *) (&data_ov003_0211e234->mUnk_08);
             func_ov003_020feb84();
-            MI_CpuCopy8(((struct Unkov003_020fe76cZ *) &data_020b9414)[v1].mUnk_06, &v6[v1], 0xc);
+            MI_CpuCopy8(b->mUnk_06, &v6[v1], 0xc);
             func_ov003_020feb84();
             v7 = (Unkov003_020fe76cW **) (func_ov003_020feb84());
             if (v1 == (func_ov003_020fe6a8((*v7)->mUnk_74(v7))->mUnk_02 & 0xff)) {

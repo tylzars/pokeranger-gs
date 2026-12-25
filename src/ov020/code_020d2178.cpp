@@ -13,7 +13,6 @@
 
 u8 data_ov020_020d2bc4[8] = "%s%s";
 
-// non-matching: order
 void CNameEntryScene::func_ov020_020d2178() {
     UnkStruct_020aa770 *pD = &data_020aa770;
 
@@ -38,19 +37,26 @@ void CNameEntryScene::func_ov020_020d2178() {
     u8 b4[32];
     s8 *d;
     s32 v5;
-    for (v5 = 0, d = (s8 *) b4; v5 < mUnk_23a0; v5++) {
-        s8 *s = (s8 *) (s32) func_02016808(
-            (struct Unk02016808 *) &mUnk_14, 0, 0x4e,
-            (void *) (void *) func_0200918c((void *) pD, (struct Unk02026704Y *) 0x10000ff, mUnk_23b0[v5].mUnk_00 + 8),
-            mUnk_23b0[v5].mUnk_04);
-        for (s32 j = 0;;) {
-            if (s[j] == 0) {
-                break;
+    v5 = 0;
+    d = (s8 *) b4;
+    if (v5 < mUnk_23a0) {
+        d = (s8 *) b4;
+        do {
+            s8 *s = (s8 *) (s32) func_02016808((struct Unk02016808 *) &mUnk_14, 0, 0x4e,
+                                               (void *) (void *) func_0200918c((void *) pD,
+                                                                               (struct Unk02026704Y *) 0x10000ff,
+                                                                               mUnk_23b0[v5].mUnk_00 + 8),
+                                               mUnk_23b0[v5].mUnk_04);
+            for (s32 j = 0;;) {
+                if (s[j] == 0) {
+                    break;
+                }
+                *d++ = s[j];
+                j++;
             }
-            *d++ = s[j];
-            j++;
-        }
-        *d = 0;
+            *d = 0;
+            v5++;
+        } while (v5 < mUnk_23a0);
     }
     func_0208cfc4((char *) (*(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 4),
                   (const char *) b4, 0x1f);

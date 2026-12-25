@@ -132,7 +132,6 @@ struct Unkov003_020f5114Y {
     /* 0a */ u16 mUnk_0a;
 };
 
-// non-matching: regs
 void func_ov003_020f5114(struct Unkov003_020f508c *a0, s32 a1, s32 a2, s32 a3) {
     s32 v2;
     struct Unkov003_0211df3c *v3;
@@ -158,7 +157,8 @@ void func_ov003_020f5114(struct Unkov003_020f508c *a0, s32 a1, s32 a2, s32 a3) {
     v6 = (a0->mUnk_213 & 2) != 0;
     sp10.mUnk_00 = v5;
     sp10.mUnk_01 = 6;
-    v7 = v4 >> v6;
+    v4 >>= v6;
+    v7 = v4;
     if (func_ov003_020f4d64((struct Unkov003_020f4d64Z *) &sp8,
                             (struct Unkov003_020f4d64Y *) ((UnkVirtuals *) a0)->func_v11(),
                             (struct Unkov003_020f4d64X *) v1, v2, v7, a0->mUnk_213 & 0x80) == 0) {

@@ -1725,7 +1725,6 @@ struct Unk02063f00Y {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs
 void func_02063f00(struct Unk02063f00Z *a0) {
     s32 v1;
     s32 v2;
@@ -1760,8 +1759,10 @@ void func_02063f00(struct Unk02063f00Z *a0) {
     v11 = sp0.mUnk_08;
     v12 = sp0.mUnk_04;
     v13 = sp0.mUnk_0c;
-    v14 = a0->mUnk_268 + ((s32) (((s64) v10 * v7 + 0x800) >> 12) + (s32) (((s64) v11 * v8 + 0x800) >> 12));
-    v15 = a0->mUnk_26c + ((s32) (((s64) v12 * v7 + 0x800) >> 12) + (s32) (((s64) v13 * v8 + 0x800) >> 12));
+    v14 = a0->mUnk_268;
+    v15 = a0->mUnk_26c;
+    v14 += MUL_FIXED12_ROUNDED(v10, v7) + MUL_FIXED12_ROUNDED(v11, v8);
+    v15 += MUL_FIXED12_ROUNDED(v12, v7) + MUL_FIXED12_ROUNDED(v13, v8);
     a0->mUnk_b0 = 1;
     a0->mUnk_c4 = v14;
     a0->mUnk_c8 = v15;

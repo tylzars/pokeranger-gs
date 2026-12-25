@@ -112,13 +112,12 @@ struct Unkov006_020d02bcX {
 extern u8 data_ov006_020d0648[];
 extern u8 data_ov006_020d0660[];
 
-// non-matching: regs: 5 words differ (first +0x20)
 void func_ov006_020d02bc(struct Unkov006_020d02bcY *a0) {
     s32 v2;
 
     ((UnkVirtuals *) a0)->func_v9();
     struct Unkov006_020d02bcX *v1 = (*(struct Unkov006_020d02bcX **) &data_020aa2d4);
-    v2 = v1->mUnk_08;
+    v2 = (s64) v1->mUnk_08;
     func_02002960(v1, 0, data_ov006_020d0648, 0x18a, data_ov006_020d0660);
     func_0200a894((struct Unk0200a910 *) &a0->mUnk_14);
     a0->mUnk_14 = 4;

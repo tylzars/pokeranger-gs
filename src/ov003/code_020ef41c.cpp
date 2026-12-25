@@ -1078,7 +1078,6 @@ struct Unkov003_020efaf4 {
     /* 3ff4 */ s32 mUnk_3ff4;
 };
 
-// non-matching: size
 void func_ov003_020efaf4(struct Unkov003_020efaf4 *a0) {
     s32 v10;
     s32 v9;
@@ -1105,13 +1104,14 @@ void func_ov003_020efaf4(struct Unkov003_020efaf4 *a0) {
     a0->mUnk_211--;
     v5 = (a0->mUnk_211 << 0xc) / 0x3c;
     if (a0->mUnk_1e8 == 1) {
-        s32 a = v5 << 6 >> 0xc;
         s32 c = 0x1000 - v5;
+        s32 a = v5 << 6 >> 0xc;
         c *= 3;
         if (a > 0x1f) {
             a = 0x1f;
         }
-        a0->mUnk_3f84 = a0->mUnk_3f80 = c;
+        a0->mUnk_3f80 = c;
+        a0->mUnk_3f84 = c;
         a0->mUnk_3f5c = a;
     } else {
         s32 a = (0x1000 - v5) << 6 >> 0xc;

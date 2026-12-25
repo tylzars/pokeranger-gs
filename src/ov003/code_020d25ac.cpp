@@ -1258,8 +1258,8 @@ struct Unkov003_020d2644Y {
     /* 20 */ struct Unkov003_020d2644Z mUnk_20;
 };
 
-// non-matching: pool, regs, order
 void func_ov003_020d2644(struct Unkov003_020d2284_3 *a0) {
+    struct Unkov003_020d2644Z *a;
     struct Unkov003_020d2644Y *v1;
     u32 v2;
     struct Unk020b7988 *v3;
@@ -1280,8 +1280,9 @@ void func_ov003_020d2644(struct Unkov003_020d2284_3 *a0) {
                 func_ov003_020f37b8((s32) (*(struct Unkov003_0211e224_12 *) &data_ov003_0211e224).mUnk_08, (s32) v2,
                                     (s32) v1->mUnk_1c, (struct Unkov003_020f37b8Z *) v3, (FN **) v5);
             } else {
+                a = &v1->mUnk_20;
                 v7 = (struct Unkov003_020edb9c *) new CCapturePokemonNormalState;
-                func_ov003_020d37a4((struct Unkov003_020d2284 *) a0, (s32) &v4[v2], (void *) v7);
+                func_ov003_020d37a4((struct Unkov003_020d2284 *) a0, (s32) &a[v2], (void *) v7);
             }
             v3++;
             v2++;
