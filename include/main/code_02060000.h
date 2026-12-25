@@ -13,3 +13,10 @@ public:
 
     /* 00 */ u8 mUnk_00[0x38];
 };
+
+class UnkStruct_0206149c {
+public:
+    void func_0206149c(s32 a1);
+
+    /* 00 */ u8 mUnk_00[0xa0];
+};

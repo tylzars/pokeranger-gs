@@ -58,8 +58,10 @@ struct Unk0205f30c {
 };
 
 struct Unk0205f450 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u8 pad_04[0x4];
+    /* 08 */ u64 mUnk_08;
 };
 
 class UnkStruct_020bd37c : public UnkStruct_0202272c {
