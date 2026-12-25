@@ -12,6 +12,8 @@
 #include "string.h"
 #include "code_02273d24.h"
 
+u8 data_ov004_022b1784[4] = {0, 0, 0, 0};
+
 char data_ov004_022b1788[20] = "https:///download";
 u8 data_ov004_022b179c[20] = "https://%s/download";
 u8 data_ov004_022b17b0[8] = "9000";

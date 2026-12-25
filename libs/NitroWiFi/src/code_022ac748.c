@@ -7,6 +7,10 @@
 #include "code_020776b4.h"
 #include "code_022aac50.h"
 
+u8 data_ov004_022f465c[0x20];
+
+u8 data_ov004_022f4654[8];
+
 struct Unkov004_022ac748Z {
     /* 0000 */ s32 pad_00[960];
     /* 0f00 */ u8 mUnk_f00[0x1360];
@@ -20,8 +24,6 @@ struct Unkov004_022ac748Y {
     /* 24 */ s32 mUnk_24;
 };
 
-extern u8 data_ov004_022f4654[];
-extern u8 data_ov004_022f465c[];
 extern struct Unkov004_022ac748Y gWcmCpsifWork;
 
 s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {

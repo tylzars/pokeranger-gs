@@ -4,6 +4,25 @@
 #include "address_convert.h"
 #include "code_0226eb0c.h"
 
+const SOCConfig data_ov004_022acb80 = {{0, 0, 0, 1},
+                                       NULL,
+                                       NULL,
+                                       1,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0,
+                                       0x1000,
+                                       0x1000,
+                                       0,
+                                       0,
+                                       {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+                                       "NINTENDO-DS",
+                                       4,
+                                       0,
+                                       0};
+
 void MakeSOCConfig(const ACHOLD *hold, ACWORK *work, SOCConfig *config) {
     DWCMemPage *v1;
 

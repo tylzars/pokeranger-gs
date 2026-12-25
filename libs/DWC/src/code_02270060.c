@@ -88,7 +88,7 @@ struct Unkov004_022705fcB_2 {
 extern struct Unk020c6584_2 OSi_ThreadInfo;
 extern u8 data_ov004_022b025c[];
 extern struct Unkov004_022ef364 data_ov004_022ef364;
-extern struct Unkov004_022ef370 data_ov004_022ef370;
+struct Unkov004_022ef370 data_ov004_022ef370;
 
 u8 data_ov004_022b025c[32] = "https://nas.nintendowifi.net/ac";
 

@@ -27,6 +27,8 @@
 #include "code_02274288.h"
 #include "code_02075988.h"
 
+struct Unkov004_022f19e8 data_ov004_022f19e8;
+
 const Rect data_ov004_022af952[3] = {{8, 0x24, 0xf8, 0x44}, {8, 0x50, 0xf8, 0x70}, {8, 0x7c, 0xf8, 0x9c}};
 char data_ov004_022b2040[24] = "char/jbBgOption.ncg.l";
 char data_ov004_022b2058[24] = "char/jb5OptMenu.nsc.l";

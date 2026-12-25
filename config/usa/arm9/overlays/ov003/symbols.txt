@@ -2657,7 +2657,7 @@ data_ov003_02122df4 kind:bss addr:0x02122df4
 data_ov003_02122f10 kind:bss addr:0x02122f10
 data_ov003_0212302c kind:bss addr:0x0212302c
 data_ov003_02123148 kind:bss addr:0x02123148
-data_ov003_0212314c kind:bss addr:0x0212314c
+@5077 kind:bss addr:0x0212314c local
 data_ov003_02123158 kind:bss addr:0x02123158
 data_ov003_0212315c kind:bss addr:0x0212315c
 data_ov003_02123170 kind:bss addr:0x02123170

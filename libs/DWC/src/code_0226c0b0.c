@@ -9,7 +9,9 @@
 #include "ov004/code_02275b70.h"
 #include "ov004/code_0226c000.h"
 
-// non-matching: regs: the state read for the switch is in r0, not r1, 4 words differ
+struct Unkov004_022ef340 data_ov004_022ef340;
+
+// non-matching: regs
 s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0) {
     u8 b0[60];
 

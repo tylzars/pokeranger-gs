@@ -2,6 +2,8 @@
 #include "ov004/code_02281404.h"
 #include "types.h"
 
+struct Unkov004_022f19ac data_ov004_022f19ac;
+
 void func_ov004_02281b5c(void (*a0)(void)) {
     data_ov004_022f19ac.mUnk_0c = a0;
 }

@@ -4,7 +4,6 @@
 
 struct Unkov004_0229b970;
 struct Unkov004_0229b9d8;
-struct Unkov004_0229bbe8Z;
 struct Unkov004_0229c4e8Z;
 
 struct Unkov004_0229b970 {
@@ -18,16 +17,10 @@ struct Unkov004_0229b9d8 {
     /* 2 */ u8 mUnk_02;
 };
 
-struct Unkov004_0229bbe8Z {
-    /* 0 */ u32 mUnk_00[9];
-};
-
 struct Unkov004_0229c4e8Z {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
 };
-
-extern struct Unkov004_0229bbe8Z data_ov004_022affa8;
 
 s32 func_ov004_0229b970(s8 *a0);
 s32 func_ov004_0229b9d8(struct Unkov004_0229b9d8 *a0, s32 a1);

@@ -8,6 +8,8 @@
 #include "code_022a12dc.h"
 #include "code_022a0ae8.h"
 
+u8 CPSMyMac[6];
+
 void func_ov004_022a10d0(u8 *a0, u32 a1, u32 a2);
 
 struct Unkov004_022f2d06_9 {
@@ -81,7 +83,6 @@ struct Unkov004_022b304c {
     /* 02 */ u8 mUnk_02;
 };
 
-extern u8 CPSMyMac[];
 extern struct Unkov004_022b304c data_ov004_022b304c;
 extern struct Unkov004_022f2c7c_4 gSendFailed;
 void func_ov004_022a0b44(const void *a0, const void *a1, u8 *a2, u32 a3, void *a4, u32 a5);
@@ -207,7 +208,7 @@ extern struct Unk020c6584 OSi_ThreadInfo;
 extern u8 gTcpipThread[];
 extern u8 data_ov004_022f318e[];
 
-// non-matching: regs, order: 20 words differ (first +0x18)
+// non-matching: regs, order
 void func_ov004_022a15fc(s32 a0, s32 a1, struct Unkov004_022a15fc *a2) {
     struct Unkov004_022a15fcB *v1;
     s32 v2;
@@ -294,7 +295,7 @@ void func_ov004_022a16ac(void *a0, s32 a1, struct Unkov004_022a16acX *a2) {
     func_ov004_022a1404(v3, 8, a0, a1, a2->mUnk_1c, 0x11);
 }
 
-// non-matching: size, frame: 4 bytes larger (0xac vs 0xa8); 25 words differ (first +0x0)
+// non-matching: size, frame
 static inline u16 func_ov004_022a17e8_inline(u16 a0) {
     return (a0 >> 8) | (a0 << 8);
 }

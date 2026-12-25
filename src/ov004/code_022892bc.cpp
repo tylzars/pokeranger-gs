@@ -22,43 +22,27 @@
 #include "ov004/code_02298698.h"
 #include "ov004/code_0228a9cc.h"
 
-struct Unkov004_022892bc {
-    /* 00 */ u8 mUnk_00[23];
-};
-
-struct Unkov004_022892bcB {
-    /* 00 */ u8 mUnk_00[21];
-};
-
-struct Unkov004_022892bcC {
-    /* 00 */ u8 mUnk_00[22];
-};
-
-extern struct Unkov004_022892bc data_ov004_022afb2b;
-extern struct Unkov004_022892bcB data_ov004_022afb00;
-extern struct Unkov004_022892bcC data_ov004_022afb15;
-
 char data_ov004_022b2258[20] = "char/ybObjKb.ncl.l";
 char data_ov004_022b226c[24] = "char/jbBgStep2.ncg.l";
 char data_ov004_022b2284[24] = "char/jbBgStep21.ncg.l";
 char data_ov004_022b229c[20] = "char/jb3List.nsc.l";
 
 void func_ov004_022892bc(void) {
-    struct Unkov004_022892bc s1 = data_ov004_022afb2b;
-    struct Unkov004_022892bcB s2 = data_ov004_022afb00;
-    struct Unkov004_022892bcC s3 = data_ov004_022afb15;
+    char s1[] = "char/jb3ListBack.nsc.l";
+    char s2[] = "char/ybBgStep2.ncl.l";
+    char s3[] = "char/ybBgStep21.ncl.l";
 
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x218 | 0xc00;
     LoadFileToVram(data_ov004_022b2258, GX_LoadOBJPltt);
     LoadFileToVram(data_ov004_022b226c, func_02075ce8);
     LoadFileToVram(data_ov004_022b2284, func_02075c28);
-    LoadFileToVram((const char *) s2.mUnk_00, GX_LoadBGPltt);
+    LoadFileToVram(s2, GX_LoadBGPltt);
     LoadFileToVram(data_ov004_022b229c, func_020759e8);
-    data_ov004_022f1a2c.mUnk_08->mUnk_08 = (u8 *) LoadFile(BuildFilePathWithLanguage((const char *) s1.mUnk_00), 0, 4);
+    data_ov004_022f1a2c.mUnk_08->mUnk_08 = (u8 *) LoadFile(BuildFilePathWithLanguage(s1), 0, 4);
     CreateBg2ScrBuffer(data_ov004_022f1a2c.mUnk_08->mUnk_08);
     RequestBg2ScrUpload();
-    data_ov004_022f1a2c.mUnk_08->mUnk_0c = LoadFile(BuildFilePathWithLanguage((const char *) s2.mUnk_00), 0, 4);
-    data_ov004_022f1a2c.mUnk_08->mUnk_10 = LoadFile(BuildFilePathWithLanguage((const char *) s3.mUnk_00), 0, 4);
+    data_ov004_022f1a2c.mUnk_08->mUnk_0c = LoadFile(BuildFilePathWithLanguage(s2), 0, 4);
+    data_ov004_022f1a2c.mUnk_08->mUnk_10 = LoadFile(BuildFilePathWithLanguage(s3), 0, 4);
     *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 3;
     *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & ~3) | 3;
     *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 3;

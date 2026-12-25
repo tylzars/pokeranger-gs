@@ -163,9 +163,9 @@ struct Unkov004_022f44c8 {
     /* 5b */ u8 pad_5b[0x1];
 };
 
-extern struct Unkov004_022f44c8 gHttpsEntries[4];
+struct Unkov004_022f44c8 gHttpsEntries[4];
 
-// non-matching: sched: the shift of max and the last store of the second draw swap places (7 words, first +0x48)
+// non-matching: sched
 u32 func_ov004_022a4f1c(const char *name) {
     u32 v3;
     u8 v1[2];

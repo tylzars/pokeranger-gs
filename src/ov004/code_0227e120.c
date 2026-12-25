@@ -4,10 +4,19 @@
 #include "ov004/code_0229650c.h"
 #include "ov004/code_022980f4.h"
 
-extern u16 data_ov004_022b1c28[50];
-extern u16 data_ov004_022b1c8c[50];
-extern u16 data_ov004_022b1cf0[50];
 #include "ov004/exp_heap.h"
+
+u16 data_ov004_022b1cf0[50] = {'1',  '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'Q',  'W', 'E', 'R', 'T',
+                               'Y',  'U', 'I', 'O', 'P', '[', ']', 'A', 'S', 'D', 'F', 'G', 'H',  'J', 'K', 'L', ';',
+                               '\'', '`', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', '\\', ' ', 0,   0};
+
+u16 data_ov004_022b1c8c[50] = {'!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '_', '+', 'Q', 'W', 'E', 'R', 'T',
+                               'Y', 'U', 'I', 'O', 'P', '{', '}', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ':',
+                               '"', '~', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '<', '>', '?', '|', ' ', 0,   0};
+
+u16 data_ov004_022b1c28[50] = {'1',  '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'q',  'w', 'e', 'r', 't',
+                               'y',  'u', 'i', 'o', 'p', '[', ']', 'a', 's', 'd', 'f', 'g', 'h',  'j', 'k', 'l', ';',
+                               '\'', '`', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', '\\', ' ', 0,   0};
 
 struct Unkov004_022f1998_5 {
     /* 00 */ struct Unkov004_022980f4 *mUnk_00;
@@ -165,8 +174,7 @@ static inline void func_ov004_0227e2c4_inline(struct Unkov004_0227e2c4Z_2 *a0) {
     a0->mUnk_06 = 0x12;
 }
 
-// non-matching: sched: mov r3, #17 and the strh of 0 to b28.mUnk_06 and b28.mUnk_00 come in another order around the
-// two mov of the call arguments; 5 words differ (first +0x14).
+// non-matching: sched
 void func_ov004_0227e2c4(void) {
     struct Unkov004_022f199c_2 *v2;
     s32 v3;

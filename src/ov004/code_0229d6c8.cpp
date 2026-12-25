@@ -21,6 +21,8 @@
 #include "code_022a0358.h"
 #include "code_022a0ae8.h"
 
+struct SOCLConfig *SOCLiConfigPtr = NULL;
+
 const u64 data_ov004_022b0048[16] = {0x2386f26fc10000, 0x38d7ea4c68000, 0x5af3107a4000, 0x9184e72a000,
                                      0xe8d4a51000,     0x174876e800,    0x2540be400,    0x3b9aca00,
                                      0x5f5e100,        0x989680,        0xf4240,        0x186a0,
@@ -73,9 +75,7 @@ s32 func_ov004_0229d7b8(struct Unkov004_0229c4e8Z *a0, s32 a1) {
     return func_ov004_0229bbe8(a0, a1);
 }
 
-// non-matching: size: mov r0, #0 and mla r1, r0, r6, r1 after the umull vs no such pair; mov r7, #0 vs mov r5, #0; ldr
-// r5, [r1, #4] and ldr r6, [r1, r4, lsl #3] vs ldr r6, [r1, #4] and ldr r7, [r1, r4, lsl #3]; 8 bytes larger (0xe0 vs
-// 0xd8)
+// non-matching: size
 s32 func_ov004_0229d7c4(u8 *a0, u64 a1, s32 a2) {
     s32 i;
     s32 v1 = 0;
@@ -198,7 +198,7 @@ struct Unkov004_022b2ff0B {
 extern struct Unkov004_022b3010 SOCLSocketParamTCP;
 extern struct Unkov004_022f2ba0 SOCLiCPSConfig;
 
-// non-matching: size: 4 bytes larger (0x160 vs 0x15c); 47 words differ (first +0x20)
+// non-matching: size
 s32 func_ov004_0229d970(void) {
     struct Unkov004_022f2ba0 *v1;
     struct Unkov004_022b2ff0B *v2;

@@ -18,11 +18,12 @@ struct Unk022acbdb {
     u8 mUnk_00[24];
 };
 
-extern const struct Unk022acbdb data_ov004_022acbdb[];
-extern struct Unk022b0178B data_ov004_022b0178;
+struct Unk022b0178B data_ov004_022b0178 = {"38g6zxjk20gvmv]6^=j&%vY1", "gwi'6&fs=0Nf~", "952uybjnpmu903bia@bk5m[-",
+                                           "%(egEr)ag(s&m"};
 
 void func_ov004_0226ecc8(const u8 *a0, u8 *a1) {
-    struct Unk022acbdb v1;
+    struct Unk022acbdb v1 = {{0x17, 0x14, 0x11, 0x0d, 0x0b, 6, 0x0f, 0x0e, 9, 0x15, 0x0c, 4,
+                              2,    1,    0x12, 0x10, 5,    3, 0x13, 0x0a, 7, 8,    0,    0x16}};
     s32 v2;
     s32 v3;
     s32 v4;
@@ -31,7 +32,6 @@ void func_ov004_0226ecc8(const u8 *a0, u8 *a1) {
     u32 v7;
     u8 *v8;
 
-    v1 = data_ov004_022acbdb[0];
     func_ov004_0226f034(a0, a1, 32, 24);
     for (v2 = 0; v2 < 24; v2++) {
         a1[v2] ^= data_ov004_022b0178.mUnk_08[v2];

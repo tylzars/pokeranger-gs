@@ -21,6 +21,8 @@
 #include "code_0206ef2c.h"
 #include "code_022a9fb4.h"
 
+u8 data_ov004_022f03f0[32];
+
 #pragma thumb on
 
 void *data_ov004_022f0270[4];
@@ -776,3 +778,5 @@ s32 func_ov004_02279928(void (*a0)(s32, s32), s32 a1, s32 a2) {
 }
 
 #pragma thumb off
+
+u8 data_ov004_022f03e8[8];

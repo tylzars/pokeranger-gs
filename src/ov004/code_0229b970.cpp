@@ -125,17 +125,16 @@ s32 func_ov004_0229bbe8(struct Unkov004_0229c4e8Z *a0, s32 a1) {
     s32 v5;
     u32 v7;
     u32 v8;
-    struct Unkov004_0229bbe8Z b0;
+    s32 b0[9] = {1000000000, 100000000, 10000000, 1000000, 100000, 10000, 1000, 100, 10};
 
     v2 = a1;
-    b0 = data_ov004_022affa8;
     v3 = 0;
     v4 = 0;
     v5 = 0;
     for (; v4 < 9; v4++) {
-        if (v2 >= b0.mUnk_00[v4]) {
-            v7 = v2 / b0.mUnk_00[v4];
-            v8 = v7 * b0.mUnk_00[v4];
+        if (v2 >= b0[v4]) {
+            v7 = v2 / b0[v4];
+            v8 = v7 * b0[v4];
             v5 = 1;
             if (a0 != 0) {
                 ((u8 *) a0)[v3] = v7 + 0x30;
@@ -170,8 +169,7 @@ static inline s32 func_ov004_0229bca4_inline3(s32 a0) {
     return func_ov004_0229bca4_inline(v1) ? v1 + 0x20 : v1;
 }
 
-// non-matching: regs, order: 6 words differ (first +0x38): the first ldrsb of *a0 before the cmp of *a1 with 0x41, and
-// cmp r6, r4 vs cmp r4, r6
+// non-matching: regs, order
 s32 func_ov004_0229bca4(char *a0, char *a1) {
     char v1;
 

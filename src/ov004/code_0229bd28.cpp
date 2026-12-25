@@ -10,6 +10,14 @@
 #include "wifi_settings_nvram_backup.h"
 #include "ov004/code_02298698.h"
 
+u8 data_ov004_022f2a28[0x34];
+
+char data_ov004_022f29fc[0x24];
+
+u8 data_ov004_022f29e0[0x1c];
+
+u8 data_ov004_022f29a8[0xc];
+
 struct Unkov004_022f2a20 data_ov004_022f2a20;
 
 const s8 data_ov004_022affcc[68] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
@@ -170,7 +178,7 @@ s32 func_ov004_0229c04c(s32 a0) {
     return v1 / 3 << 2;
 }
 
-// non-matching: regs, order: 38 words differ (first +0x4)
+// non-matching: regs, order
 s32 func_ov004_0229c068(struct Unkov004_022f29a8 *a0, void *a1, s32 a2) {
     s32 v1;
     s8 *v2;
@@ -305,10 +313,8 @@ struct Unkov004_0229c2d4Z {
     /* 30 */ s32 mUnk_30;
 };
 
-extern u8 data_ov004_022f29a8[];
 extern u8 data_ov004_022f29b4[];
 extern u8 data_ov004_022f29c8[];
-extern u8 data_ov004_022f29e0[];
 
 s32 func_ov004_0229c2d4(s32 a0, s32 (*a1)(), s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v1;
@@ -388,9 +394,8 @@ s32 func_ov004_0229c4e8(struct Unkov004_022f29a8 *a0) {
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unkov004_022b0010 b0;
+    struct Unkov004_022b0010 b0 = {{'0', '0', ':', '0', '0', '0', '0', '0', '0', '0', '-', '0', '0'}};
 
-    b0 = data_ov004_022b0010;
     if (func_ov004_022761a0(&data_ov004_022f2a20) != 0) {
         v6 = data_ov004_022f2a20.mUnk_00;
         if (v6 >= 0 && v6 < 0xa) {
@@ -404,7 +409,7 @@ s32 func_ov004_0229c4e8(struct Unkov004_022f29a8 *a0) {
             if (v8 >= 0 && v8 < 0xa) {
                 b0.mUnk_00[3] = v8 + 0x30;
             }
-            func_ov004_0229d794(&b0.mUnk_00[4], data_ov004_022f2a28, 9);
+            func_ov004_0229d794((u8 *) &b0.mUnk_00[4], data_ov004_022f2a28, 9);
         }
         func_ov004_0229c068(a0, &b0, 0xd);
         return 1;

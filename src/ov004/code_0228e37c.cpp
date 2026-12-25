@@ -18,7 +18,7 @@ struct Unkov004_0228e420Z {
     /* 04 */ s32 mUnk_04;
 };
 
-extern struct Unkov004_0228e420Z data_ov004_022f1a5c;
+struct Unkov004_0228e420Z data_ov004_022f1a5c;
 #include "ov004/code_0228e4d8.h"
 #include "ov004/code_022890b0.h"
 #include "ov004/code_02298698.h"

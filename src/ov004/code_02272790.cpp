@@ -13,6 +13,27 @@
 #include "wifi_settings_nvram_backup.h"
 #include "code_02270ad4.h"
 
+char *data_ov004_022b06b4 = "http://conntest.nintendowifi.net/";
+char data_ov004_022b0760[] = "ALLOC DWCnetcheck->body_302";
+char data_ov004_022b077c[] = "ALLOC url";
+char data_ov004_022b0788[] = "ALLOC data_len";
+char data_ov004_022b0798[] = "ALLOC wait_len";
+char data_ov004_022b07a8[] = "ALLOC DWCnetcheck->body_wayport";
+char data_ov004_022b07c8[] = "httpresult";
+char data_ov004_022b07d4[] = "https://nas.nintendowifi.net/ac";
+char data_ov004_022b07f4[] = "action";
+char data_ov004_022b07fc[] = "message";
+char data_ov004_022b0804[] = "HotSpotResponse";
+char data_ov004_022b0814[] = "parse";
+char data_ov004_022b081c[] = "HTML";
+char data_ov004_022b0824[] = "returncd";
+char data_ov004_022b0830[] = "url";
+char data_ov004_022b0834[] = "data";
+char data_ov004_022b083c[] = "wait";
+char data_ov004_022b0844[] = "FREE url";
+char data_ov004_022b0850[] = "FREE data";
+char data_ov004_022b085c[] = "FREE wait";
+
 extern "C" OSThreadInfo OSi_ThreadInfo;
 
 static inline void func_ov004_02272790_inline(char *a0, s32 a1, s32 a2, void *(*a3)(char *, s32),

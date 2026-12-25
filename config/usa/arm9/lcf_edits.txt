@@ -11319,3 +11319,4 @@ alias data_ov030_020d5af4 _ZTV19CSignMemoInputState 8
 alias data_ov030_020d5bd4 _ZTV23CSignMemoOverwriteState 8
 alias data_ov032_020d154c _ZTV28CDownloadMissionRestartScene 8
 alias data_ov032_020d15b4 _ZTV24CDownloadMissionEndScene 8
+alias data_ov025_020d29b0 _ZTV25CDoubleScreenObjectManage 8

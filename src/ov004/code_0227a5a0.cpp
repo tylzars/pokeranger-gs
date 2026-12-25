@@ -21,6 +21,10 @@
 #include "string.h"
 #include "code_0208e2dc.h"
 
+struct Unkov004_0227b024D data_ov004_022f0860;
+
+u32 data_ov004_022f0764[11];
+
 char data_ov004_022b1920[5] = "WARP";
 
 u8 data_ov004_022f05a4[4][0x20];

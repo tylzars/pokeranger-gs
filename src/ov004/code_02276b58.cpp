@@ -1,6 +1,8 @@
 #include "ov004/code_02276b58.h"
 #include "types.h"
 
+s32 (*data_ov004_022f026c)(...);
+
 #pragma thumb on
 
 u8 *func_ov004_02276b58(s32 a0) {

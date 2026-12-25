@@ -9,6 +9,8 @@
 #include "code_020744a4.h"
 #include "display_blend_affine_setup.h"
 
+BlendBrightnessFadeSlot *gBlendBrightnessFadeSlots;
+
 const struct Unkov004_022afef8 data_ov004_022afef8 = {{{0, -16, 0, 0x10}}, {{0x11, 0x10, 1, 0}}, {{-16, 0, 0x10, 0}}};
 
 void func_ov004_022967ec(TaskEntry *a0, BlendBrightnessFadeSlot *a1) {

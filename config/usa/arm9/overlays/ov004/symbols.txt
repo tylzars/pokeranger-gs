@@ -1842,6 +1842,7 @@ data_ov004_022acb38 kind:data(any) addr:0x022acb38
 data_ov004_022acb40 kind:data(any) addr:0x022acb40
 data_ov004_022acb4c kind:data(any) addr:0x022acb4c
 data_ov004_022acb80 kind:data(any) addr:0x022acb80
+data_ov004_022acbd8 kind:data(any) addr:0x022acbd8
 data_ov004_022acbdb kind:data(any) addr:0x022acbdb
 data_ov004_022acbf4 kind:data(any) addr:0x022acbf4
 data_ov004_022acc04 kind:data(any) addr:0x022acc04
@@ -2022,7 +2023,7 @@ data_ov004_022aff1c kind:data(any) addr:0x022aff1c
 data_ov004_022aff2f kind:data(any) addr:0x022aff2f
 data_ov004_022aff34 kind:data(any) addr:0x022aff34
 data_ov004_022aff5c kind:data(any) addr:0x022aff5c
-data_ov004_022affa8 kind:data(any) addr:0x022affa8
+@134 kind:data(any) addr:0x022affa8 local
 data_ov004_022affcc kind:data(any) addr:0x022affcc
 data_ov004_022b0010 kind:data(any) addr:0x022b0010
 data_ov004_022b0020 kind:data(any) addr:0x022b0020
@@ -2035,7 +2036,7 @@ WCM_Essid_Any kind:data(any) addr:0x022b00d8
 __sinit_ov004_022b00f8 kind:function(arm,size=0x50) addr:0x022b00f8
 .p__sinit_ov004_022b00f8 kind:data(word) addr:0x022b0148
 data_ov004_022b0160 kind:data(any) addr:0x022b0160
-data_ov004_022b016c kind:data(any) addr:0x022b016c
+@74 kind:data(any) addr:0x022b016c local
 data_ov004_022b0178 kind:data(any) addr:0x022b0178
 data_ov004_022b0188 kind:data(any) addr:0x022b0188
 data_ov004_022b0198 kind:data(any) addr:0x022b0198

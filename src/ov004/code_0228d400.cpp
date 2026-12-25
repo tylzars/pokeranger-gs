@@ -39,6 +39,9 @@
 
 const s8 data_ov004_022afc86[2][4][4] = {{{-1, -2, -1, -2}, {3, 0, 3, 0}, {-1, -1, -1, -1}, {1, 0, 1, 0}},
                                          {{-1, -2, -1, -2}, {3, 0, 2, 0}, {1, 0, 3, 0}, {2, 0, 1, 0}}};
+const Rect data_ov004_022afcf0[2][4] = {
+    {{6, 0x1e, 0xea, 0x4e}, {6, 0x62, 0x70, 0x92}, {0, 0, 0, 0}, {0x80, 0x62, 0xea, 0x92}},
+    {{6, 0x1e, 0xea, 0x4e}, {6, 0x62, 0x56, 0x92}, {0x66, 0x62, 0xb6, 0x92}, {0xc6, 0x62, 0xea, 0x92}}};
 const Rect data_ov004_022afcb0[2][4] = {
     {{8, 0x20, 0xf8, 0x5c}, {8, 0x64, 0x7e, 0xa0}, {0, 0, 0, 0}, {0x83, 0x64, 0xf8, 0xa0}},
     {{8, 0x20, 0xf8, 0x5c}, {8, 0x64, 0x64, 0xa0}, {0x68, 0x64, 0xc4, 0xa0}, {0xc8, 0x64, 0xf8, 0xa0}}};
@@ -195,7 +198,7 @@ void func_ov004_0228d7f0(void) {
     func_ov004_02281b5c(func_ov004_0228cee0);
 }
 
-// non-matching: order: initial values of b4 and b0 at .rodata+8 and +4 vs data_ov004_022afbbc+0 and +4
+// non-matching: order
 void func_ov004_0228d814(void) {
     u8 b4[4] = {3, 4, 5, 7};
     u8 b0[4] = {0xa, 9, 0xb, 6};
@@ -240,10 +243,10 @@ void func_ov004_0228d8e4(void) {
     LoadHlSetScr();
     func_ov004_0227da28(0x32, data_ov004_022afca8[func_ov004_02281be4()], v1->mEntryIndex + 1);
     func_ov004_0227dbd4(1);
-    func_ov004_0227de98(data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][0],
-                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][2],
-                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][1],
-                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][3]);
+    func_ov004_0227de98(data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mX,
+                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mRight,
+                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mY,
+                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mBottom);
     func_ov004_02281b5c(func_ov004_0228daf4);
 }
 
@@ -300,10 +303,10 @@ void func_ov004_0228dbc0(void) {
         if (IsTouchPressedInRect(&data_ov004_022afcb0[func_ov004_02281c0c(1)][v1])) {
             func_ov004_0227d4dc(1);
             data_ov004_022f1a54.mUnk_01 = v1;
-            func_ov004_0227de98(data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][0],
-                                data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][2],
-                                data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][1],
-                                data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][3]);
+            func_ov004_0227de98(data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mX,
+                                data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mRight,
+                                data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mY,
+                                data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mBottom);
             return;
         }
     }
@@ -432,10 +435,10 @@ void func_ov004_0228df50(s32 a0) {
         data_ov004_022f1a54.mUnk_01 = v2;
     }
     StartSoundSeq(8);
-    func_ov004_0227de98(data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][0],
-                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][2],
-                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][1],
-                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01][3]);
+    func_ov004_0227de98(data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mX,
+                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mRight,
+                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mY,
+                        data_ov004_022afcf0[func_ov004_02281c0c(1)][data_ov004_022f1a54.mUnk_01].mBottom);
 }
 
 void func_ov004_0228e044(void) {

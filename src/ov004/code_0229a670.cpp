@@ -6,6 +6,8 @@
 #include "ov004/code_0229b970.h"
 #include "types.h"
 
+struct Unkov004_02298cacB *data_ov004_022f1b3c;
+
 const char data_ov004_022aff34[] = "Content-Disposition: form-data; name=\"";
 const char data_ov004_022aff5c[] = "Content-Type: application/octet-stream\r\nContent-Transfer-Encoding: binary\r\n";
 

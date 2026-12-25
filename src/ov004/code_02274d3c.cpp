@@ -15,6 +15,8 @@
 #include "code_0208e2f0.h"
 #include "code_0227443c.h"
 
+struct Unkov004_022ef41c data_ov004_022ef41c;
+
 const u8 data_ov004_022acc18[4] = {0, 0, 0, 0};
 u8 data_ov004_022ef42e[6];
 

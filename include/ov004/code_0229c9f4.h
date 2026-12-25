@@ -20,13 +20,13 @@ struct Unkov004_0229d38cZ {
     /* ac */ s32 mUnk_ac;
 };
 
-extern u8 data_ov004_022b002c[];
-extern u8 data_ov004_022b0038[];
+extern const u8 data_ov004_022b002c[];
+extern const u8 data_ov004_022b0038[];
 extern u8 data_ov004_022b2fc8[];
 extern u8 data_ov004_022b2fd0[];
 extern u8 data_ov004_022b2fd4[];
 
-extern u8 data_ov004_022b0020[];
+extern const u8 data_ov004_022b0020[];
 struct Unkov004_022b2e34 {
     /* 00 */ const char *mUnk_00;
     /* 04 */ s32 mUnk_04;

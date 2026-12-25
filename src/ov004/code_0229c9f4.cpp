@@ -8,10 +8,55 @@
 #include "ov004/code_0229d6c8.h"
 #include "thread_sync_and_console_info.h"
 
+const u8 data_ov004_022b0020[12] = "Y291bnQ*";
+const u8 data_ov004_022b002c[12] = "bGlzdA**";
+const u8 data_ov004_022b0038[16] = "Y29udGVudHM*";
+char data_ov004_022b2f50[] = "User-Agent";
+char data_ov004_022b2f5c[] = "gamecd";
+char data_ov004_022b2f64[] = "rhgamecd";
+char data_ov004_022b2f70[] = "passwd";
+char data_ov004_022b2f78[] = "token";
+char data_ov004_022b2f80[] = "userid";
+char data_ov004_022b2f88[] = "macadr";
+char data_ov004_022b2f90[] = "action";
+char data_ov004_022b2f98[] = "attr1";
+char data_ov004_022b2fa0[] = "attr2";
+char data_ov004_022b2fa8[] = "attr3";
+char data_ov004_022b2fb0[] = "apinfo";
+char data_ov004_022b2fb8[] = "optionallogdata";
+u8 data_ov004_022b2fc8[] = "offset";
+u8 data_ov004_022b2fd0[] = "num";
+u8 data_ov004_022b2fd4[] = "contents";
+u8 data_ov004_022b2e98[128] = {
+    0xb3, 0xcd, 0x79, 0x97, 0x77, 0x5d, 0x8a, 0xaf, 0x86, 0xa8, 0xe8, 0xd7, 0x73, 0x1c, 0x77, 0xdf, 0x10, 0x90, 0x1f,
+    0x81, 0xf8, 0x41, 0x9e, 0x21, 0x55, 0xdf, 0xbc, 0xfc, 0x63, 0xfb, 0x19, 0x43, 0xf1, 0xf6, 0xc4, 0x72, 0x42, 0x49,
+    0xbd, 0xad, 0x44, 0x68, 0x4e, 0xf3, 0xda, 0x1d, 0xe6, 0x4d, 0xd8, 0xf9, 0x59, 0x88, 0xdc, 0xae, 0x3e, 0x9b, 0x38,
+    0x09, 0xca, 0x7f, 0xff, 0xdc, 0x24, 0xa2, 0x44, 0x78, 0x78, 0x49, 0x93, 0xd4, 0x84, 0x40, 0x10, 0xb8, 0xec, 0x3e,
+    0xdb, 0x2d, 0x93, 0xc8, 0x11, 0xc8, 0xfd, 0x78, 0x2d, 0x61, 0xad, 0x31, 0xae, 0x86, 0x26, 0xb0, 0xfd, 0x5a, 0x3f,
+    0xa1, 0x3d, 0xbf, 0xe2, 0x4b, 0x49, 0xec, 0xce, 0x66, 0x98, 0x58, 0x26, 0x12, 0xc0, 0xfb, 0xf4, 0x77, 0x65, 0x1b,
+    0xea, 0xfb, 0xcb, 0x7f, 0xe0, 0x8c, 0xcb, 0x02, 0xa3, 0x4e, 0x5e, 0x8c, 0xea, 0x9b};
+u8 data_ov004_022b2e30[4] = {0x01, 0x00, 0x01, 0x00};
+struct Unkov004_022b2e34 data_ov004_022b2e34 = {
+    "US, Washington, Nintendo of America Inc, NOA, Nintendo CA, ca@noa.nintendo.com", 0x80, data_ov004_022b2e98, 3,
+    data_ov004_022b2e30};
 struct Unkov004_022b2e34 *data_ov004_022b2f30[1] = {&data_ov004_022b2e34};
 char data_ov004_022f2a5c[0xc];
 char data_ov004_022f2a68[0x18];
 #include "ov004/code_0229a2b4.h"
+
+OSMutex data_ov004_022f2b78;
+
+OSMutex data_ov004_022f2b60;
+
+u8 data_ov004_022f2adc[0x80];
+
+u8 data_ov004_022f2a80[0x5c];
+
+u8 data_ov004_022f29c8[0x18];
+
+u8 data_ov004_022f29b4[0x14];
+
+s32 data_ov004_022f2978;
 
 s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 **a1, u8 *a2, u8 *a3, s32 a4, s8 *a5) {
     struct Unkov004_0229cd9c *v1;
@@ -79,18 +124,9 @@ fail:
     return 0;
 }
 
-extern s32 data_ov004_022f2978;
-extern u8 data_ov004_022f29b4[];
-extern u8 data_ov004_022f29c8[];
-extern u8 data_ov004_022f2a80[];
-
 extern s32 data_ov004_022f2998;
 
-extern s32 data_ov004_022f2978;
 extern s32 (*data_ov004_022f298c)(...);
-extern u8 data_ov004_022f29b4[];
-extern u8 data_ov004_022f29c8[];
-extern u8 data_ov004_022f2a80[];
 
 s32 func_ov004_0229cd9c(struct Unkov004_0229cd9c *a0, s32 a1) {
     s32 v1;
@@ -112,7 +148,7 @@ s32 func_ov004_0229cdfc(struct Unkov004_022f29a8 *a0) {
     struct Unkov004_0229cd9c *b12;
     struct Unkov004_02298de8 *b8;
 
-    if (func_ov004_0229c9f4(&b12, &b8, data_ov004_022b0020, data_ov004_022f2adc, 0x80, 0) == 0) {
+    if (func_ov004_0229c9f4(&b12, &b8, (u8 *) data_ov004_022b0020, data_ov004_022f2adc, 0x80, 0) == 0) {
         return 0;
     }
     b12->mUnk_04 = 1;
@@ -206,7 +242,7 @@ s32 func_ov004_0229d13c(s8 *a0, u8 *a1, u32 a2, s8 *a3) {
         data_ov004_022f2990 = 1;
         return 0;
     }
-    if (func_ov004_0229c9f4(&v1, (struct Unkov004_02298de8 **) &v2, data_ov004_022b0038, a1,
+    if (func_ov004_0229c9f4(&v1, (struct Unkov004_02298de8 **) &v2, (u8 *) data_ov004_022b0038, a1,
                             ((struct Unkov004_0229d38cZ *) a0)->mUnk_ac, a3) == 0) {
         data_ov004_022f2994(v5);
         return 0;
@@ -273,9 +309,9 @@ struct Unkov004_0229d38cX {
     /* 01 */ s8 mUnk_01;
 };
 
-extern u8 data_ov004_022b2fe0[];
+u8 data_ov004_022b2fe0[] = "Content-Length";
 
-// non-matching: size, frame: 104 bytes larger (0x2ec vs 0x284); 77 words differ (first +0x0)
+// non-matching: size, frame
 s32 func_ov004_0229d38c(s32 a0, struct Unkov004_0229d38cY *a1) {
     struct Unkov004_0229d38cY *v1;
     s32 v2;

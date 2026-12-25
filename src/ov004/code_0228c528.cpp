@@ -17,6 +17,8 @@
 #include "ov004/sub_screen_message.h"
 #include "types.h"
 
+u8 gExchangeSearchShowNext;
+
 void func_ov004_0228c528(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;

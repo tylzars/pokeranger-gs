@@ -19,12 +19,6 @@ struct Unkov004_02273d24Y {
     /* 1c1c */ struct Unkov004_02273d24Z *mUnk_1c1c;
 };
 
-extern u8 data_ov004_022b093c[];
-extern u8 data_ov004_022b0944[];
-extern u8 data_ov004_022b0950[];
-extern u8 data_ov004_022b095c[];
-extern u8 data_ov004_022b0964[];
-extern u8 data_ov004_022b0974[];
 extern struct Unkov004_02273d24Y *data_ov004_022ef418;
 
 s32 func_ov004_02273d24(void) {
@@ -40,11 +34,11 @@ s32 func_ov004_02273d24(void) {
         func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
-    v2 = (s32) func_ov004_022722fc((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b093c);
+    v2 = (s32) func_ov004_022722fc((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) "Date");
     if (v2 != 0) {
         func_ov004_022736e8(v2);
     }
-    v3 = (s32) func_ov004_022722fc((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b0944);
+    v3 = (s32) func_ov004_022722fc((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) "httpresult");
     if (v3 == 0) {
         func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
@@ -58,8 +52,8 @@ s32 func_ov004_02273d24(void) {
         func_ov004_02275a28(0x10, 0xffff9e58 - v4);
         return 0;
     }
-    if (func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b0950, (char *) &sp0,
-                            4) <= 0) {
+    if (func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) "returncd", (char *) &sp0, 4) <=
+        0) {
         func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
@@ -72,12 +66,12 @@ s32 func_ov004_02273d24(void) {
         func_ov004_02275a28(0x10, 0xffffa240 - v5);
         return 0;
     }
-    if (func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b095c,
+    if (func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) "svchost",
                             (char *) ((u8 *) data_ov004_022ef418->mUnk_1c1c + 4), 0x40) < 0 ||
-        func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b0964,
+        func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) "servicetoken",
                             (char *) data_ov004_022ef418->mUnk_1c1c->mUnk_45, 0x12c) < 0 ||
-        func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) data_ov004_022b0974, (char *) &sp0,
-                            1) < 0) {
+        func_ov004_02272354((struct Unkov004_02270170 *) v1->mUnk_08, (const char *) "statusdata", (char *) &sp0, 1) <
+            0) {
         func_ov004_02275a28(0x10, 0xffff9df3);
         return 0;
     }
@@ -105,7 +99,7 @@ struct Unkov004_02273f6cZ {
     /* 03 */ u8 pad_03[0x1];
 };
 
-extern const char *data_ov004_022b0980;
+const char *data_ov004_022b0980 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
 
 s32 func_ov004_02273f6c(const u8 *a0, u32 a1, char *a2, u32 a3) {
     s32 v2;

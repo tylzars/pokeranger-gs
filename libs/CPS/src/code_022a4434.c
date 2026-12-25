@@ -6,6 +6,8 @@
 #include "code_022a0abc.h"
 #include "code_022a4434.h"
 
+u8 data_ov004_022f31d2[0x156];
+
 struct Unkov004_022a4434Z {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -20,7 +22,6 @@ struct Unkov004_022a4434Y {
     /* 34 */ u32 mUnk_34;
 };
 
-extern u8 data_ov004_022f31d2[];
 extern struct Unkov004_022a4434Y gSendFailed;
 u8 *func_ov004_022a4274();
 

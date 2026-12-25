@@ -29,6 +29,10 @@ struct Unkov004_022b1874 data_ov004_022b1874 = {
     data_ov004_022b18d4, {4, 0, 0}};
 #include "code_022a9fb4.h"
 
+u8 data_ov004_022f094c[0x7f8];
+
+char data_ov004_022b18d4[] = "NINTENDO-DS";
+
 #pragma thumb on
 
 char data_ov004_022b18cc[8] = "******";
@@ -500,7 +504,7 @@ void func_ov004_0227a144(void *a0) {
     func_ov004_0227a114((s32) a0, 0);
 }
 
-// non-matching: regs, order: the data address loaded at each use vs held in r6; mvns of 31 vs -32 made from the 31
+// non-matching: regs, order
 s32 func_ov004_0227a150(s32 a0) {
     enum Unk0227a150 { UNK0213F4F0_0 } v6;
     s32 v1;

@@ -17,6 +17,10 @@
 #include "code_022a32a0.h"
 #include "code_022a3e64.h"
 
+u8 data_ov004_022f2e24[0xc0];
+
+u32 data_ov004_022b3040 = 0x10;
+
 struct Unkov004_022a0358Z {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 mUnk_10;
@@ -126,7 +130,7 @@ struct Unkov004_022a03f8F {
 struct Unkov004_022f2c7c_3;
 extern struct Unkov004_022a03f8I OSi_ThreadInfo;
 extern u8 data_ov004_022f2cfc[];
-extern struct Unkov004_022a03f8F data_ov004_022f2fa4[];
+struct Unkov004_022a03f8F data_ov004_022f2fa4[8];
 
 struct Unkov004_022f2c7c_3 {
     /* 000 */ u8 mUnk_00;
@@ -164,7 +168,7 @@ struct Unkov004_022f2c7c_3 {
 
 extern struct Unkov004_022f2c7c_3 gSendFailed;
 
-// non-matching: sched: the store of the reason comes after the compare instead of before it (3 words, first +0x10)
+// non-matching: sched
 void func_ov004_022a03f8(u32 a0) {
     BOOL v1;
     struct Unkov004_022a03f8T *v2;
@@ -221,11 +225,9 @@ s32 func_ov004_022a0528(void) {
     return 1;
 }
 
-extern u8 data_ov004_022f2e24[];
 extern u8 data_ov004_022f3cc0[];
 extern u8 gRandomByteStateMixed[];
 extern u8 CPSMyMac[];
-extern u32 data_ov004_022b3040;
 struct Unk020c6594_5;
 extern struct Unk020c6594_5 gTcpipThread;
 

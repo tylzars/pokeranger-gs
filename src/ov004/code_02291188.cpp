@@ -11,6 +11,8 @@
 #include "ov004/nce_oam.h"
 #include "types.h"
 
+const u16 data_ov004_022afdc2[5][2] = {{0x20, 0x21}, {0x50, 0x30}, {0x68, 0x21}, {0x98, 0x30}, {0xb0, 0x21}};
+
 void func_ov004_02291188(TaskEntry *a0, void *a1) {
     s32 v1;
     s32 b0;
