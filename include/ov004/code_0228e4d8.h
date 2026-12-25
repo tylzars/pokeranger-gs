@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-extern char data_ov004_022b24d8[];
 extern u8 gConnectDoneFrames;
 
 void func_ov004_0228e4d8(s32 a0, void *a1);

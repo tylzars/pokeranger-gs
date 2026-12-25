@@ -2,10 +2,6 @@
 
 #include "types.h"
 
-extern char data_ov004_022b2344[];
-extern char data_ov004_022b2358[];
-extern char data_ov004_022b2370[];
-extern char data_ov004_022b2388[];
 extern u8 data_ov004_022f1a40;
 extern u8 gExchangeSearchShowNext;
 

@@ -35,7 +35,6 @@ const Rect data_ov004_022afc2a[7] = {{6, 0x1e, 0x46, 0x48},   {0x58, 0x1e, 0x98,
                                      {6, 0x76, 0xea, 0x92},   {9, 0x54, 0x43, 0x70},    {0x5b, 0x54, 0x95, 0x70},
                                      {0xad, 0x54, 0xe7, 0x70}};
 const s8 data_ov004_022afc64[8] = {3, 0x2d, 0x27, 0x1d, 0x32, 0x30, 6, 0};
-char data_ov004_022b2438[24] = "char/ybObjMain.ncl.l";
 
 void func_ov004_0228cee0(void) {
     func_ov004_0228cef4();
@@ -187,7 +186,7 @@ void func_ov004_0228d1e0(void) {
     func_ov004_0227df88();
     HideSubScreenMessage();
     DeleteLoadedFile(data_ov004_022f1a4c.mUnk_04->mUnk_00);
-    LoadFileToVram(data_ov004_022b2438, GX_LoadOBJPltt);
+    LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
     ClearDispcntBits(1, 1);
     ClearDispcntBits(0, 0x14);
     if (data_ov004_022f1a4c.mUnk_04->mUnk_1d == 2) {

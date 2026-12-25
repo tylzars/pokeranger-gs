@@ -4,16 +4,13 @@
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
 
-char data_ov004_022b30cc[] = "CLNT";
-char data_ov004_022b30c4[] = "SRVR";
-
 void func_ov004_022a679c(HttpsState *a0, u8 *a1, u32 a2) {
     u8 b0[0x30];
 
     if ((a0->mReceivesOfferRecord ^ a2) != 0) {
-        CPSi_md5_calc(&a0->mMessageHash16, data_ov004_022b30c4, 4);
+        CPSi_md5_calc(&a0->mMessageHash16, "SRVR", 4);
     } else {
-        CPSi_md5_calc(&a0->mMessageHash16, data_ov004_022b30cc, 4);
+        CPSi_md5_calc(&a0->mMessageHash16, "CLNT", 4);
     }
     CPSi_md5_calc(&a0->mMessageHash16, a0->mMasterSecret, 0x30);
     MI_CpuFill8(b0, 0x36, 0x30);
@@ -31,9 +28,9 @@ void func_ov004_022a6878(HttpsState *a0, u8 *a1, u32 a2) {
     u8 b0[0x28];
 
     if ((a0->mReceivesOfferRecord ^ a2) != 0) {
-        CPSi_sha1_calc(&a0->mMessageHash20, data_ov004_022b30c4, 4);
+        CPSi_sha1_calc(&a0->mMessageHash20, "SRVR", 4);
     } else {
-        CPSi_sha1_calc(&a0->mMessageHash20, data_ov004_022b30cc, 4);
+        CPSi_sha1_calc(&a0->mMessageHash20, "CLNT", 4);
     }
     CPSi_sha1_calc(&a0->mMessageHash20, a0->mMasterSecret, 0x30);
     MI_CpuFill8(b0, 0x36, 0x28);

@@ -18,10 +18,6 @@
 #include "code_020790cc.h"
 #include "code_02075988.h"
 
-char data_ov004_022b2558[24] = "char/jbBgStep3.ncg.l";
-char data_ov004_022b2570[24] = "char/ybBgStep3.ncl.l";
-char data_ov004_022b2588[20] = "char/jb4Usb.nsc.l";
-
 BOOL func_ov004_0228ef48(void) {
     return (*(vu16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xf != 0;
 }
@@ -45,9 +41,9 @@ void func_ov004_0228ef68(void) {
 }
 
 void func_ov004_0228effc(void) {
-    LoadFileToVram(data_ov004_022b2558, func_02075c28);
-    LoadFileToVram(data_ov004_022b2570, GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b2588, func_02075928);
+    LoadFileToVram("char/jbBgStep3.ncg.l", func_02075c28);
+    LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/jb4Usb.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

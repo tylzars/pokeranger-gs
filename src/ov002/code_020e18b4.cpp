@@ -15,9 +15,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_0205ea50.h"
 
-char data_ov002_02121188[24] = "BinaryFileLoadManage.h";
 char data_ov002_021211a0[4] = {0, 0, 0, 0};
-char data_ov002_021211a4[12] = "sToCapture";
 struct Unkov002_02128bfc data_ov002_02128bfc;
 
 static inline Unk020bd32cA *func_ov002_020e18b4_inline(Unk020bd32c *a) {
@@ -54,7 +52,7 @@ static inline void func_ov002_020e18b4_inline6(CFieldActor *a, s32 b) {
 }
 
 static inline void func_ov002_020e18b4_inline7(s32 a) {
-    data_020aa2d4->func_02002960(a, (void *) data_ov002_02121188, 0x18a, (void *) data_ov002_021211a0);
+    data_020aa2d4->func_02002960(a, (void *) "BinaryFileLoadManage.h", 0x18a, (void *) data_ov002_021211a0);
 }
 
 static inline void func_ov002_020e18b4_inline8(Unk020bd32c *a, u32 b) {
@@ -176,7 +174,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                 !func_ov002_020e18b4_inline3((*(CBinaryFileLoadManage **) &data_020aa2d4))) {
                 CBinaryFileLoadManage *m = data_020aa2d4;
                 s32 o = m->mUnk_08;
-                m->func_02002960(0, (void *) data_ov002_02121188, 0x18a, (void *) data_ov002_021211a0);
+                m->func_02002960(0, (void *) "BinaryFileLoadManage.h", 0x18a, (void *) data_ov002_021211a0);
                 for (s32 i = 0; i < 2; i++) {
                     if (mUnk_d0[i] != -1) {
                         s32 c;
@@ -446,7 +444,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
             data_020b617c.func_02021b1c(0x54, 0);
             void *p = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &a1->mUnk_2000);
             if (p) {
-                ((UnkStruct_02065970 *) mUnk_17c)->func_020667e0(p, data_ov002_021211a4);
+                ((UnkStruct_02065970 *) mUnk_17c)->func_020667e0(p, "sToCapture");
             }
             mUnk_174 = 0;
             mUnk_cc = 7;

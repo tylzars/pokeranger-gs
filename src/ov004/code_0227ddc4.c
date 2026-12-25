@@ -23,7 +23,6 @@ void _Z19func_ov004_02296364P8OamRangeij(OamRange *a0, s32 a1, u32 a2);
 u32 _Z19func_ov004_02281bf4v(void);
 
 const u8 data_ov004_022af4f0[6][2] = {{0xa, 0xb}, {4, 5}, {2, 3}, {0xc, 0xd}, {0xe5, 0}, {0x26, 0}};
-char data_ov004_022b1b5c[20] = "char/jbBgHl.ncg.l";
 
 void _Z19func_ov004_0227ddc4v(void) {
     _Z19func_ov004_0227df88v();
@@ -70,7 +69,7 @@ void _Z19func_ov004_0227df88v(void) {
 
 void _Z19func_ov004_0227dfc8v(void) {
     gHlScr = _Z19func_ov004_022975e8ji(0xc0, 4);
-    LoadFileToVram(data_ov004_022b1b5c, func_02075b68);
+    LoadFileToVram("char/jbBgHl.ncg.l", func_02075b68);
     switch (_Z19func_ov004_02281bf4v()) {
         case 0:
             LoadFileToVram(gHlNscNames[0], func_02075868);

@@ -13,9 +13,6 @@ struct Unkov004_022f19dc {
 
 extern const Rect data_ov004_022af8e6[];
 extern const Rect data_ov004_022af8f6[];
-extern char data_ov004_022b1f78[];
-extern char data_ov004_022b1f90[];
-extern char data_ov004_022b1fa8[];
 extern struct Unkov004_022f19dc data_ov004_022f19dc;
 #ifdef __cplusplus
 extern "C" {

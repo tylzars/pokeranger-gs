@@ -2,10 +2,6 @@
 
 #include "types.h"
 
-extern char data_ov004_022b239c[];
-extern char data_ov004_022b23b4[];
-extern char data_ov004_022b23cc[];
-
 void func_ov004_0228c6c0(void);
 void func_ov004_0228c728(void);
 void func_ov004_0228c7d0(void);

@@ -182,8 +182,6 @@ void func_ov002_02106654(CFieldUpper *a0, s32 a1);
 void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1);
 
-extern char data_ov002_02124744[];
-
 class CFieldUpperNormal;
 void func_ov002_02107a0c(CFieldUpperNormal *a0);
 

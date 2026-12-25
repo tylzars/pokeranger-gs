@@ -23,9 +23,6 @@
 struct Unkov004_022f19dc data_ov004_022f19dc;
 
 const Rect data_ov004_022af8e6[2] = {{8, 0x20, 0xac, 0xa0}, {0xb4, 0x20, 0xf8, 0xa0}};
-char data_ov004_022b1f78[24] = "char/jbBgStep1.ncg.l";
-char data_ov004_022b1f90[24] = "char/jbBgStep1.ncl.l";
-char data_ov004_022b1fa8[20] = "char/jb2Menu.nsc.l";
 
 void func_ov004_022826c0(void) {
     func_ov004_0228273c();
@@ -41,9 +38,9 @@ void func_ov004_022826c0(void) {
 void func_ov004_0228273c(void) {
     char b0[] = "char/ybBgStep11.ncl.l";
 
-    LoadFileToVram(data_ov004_022b1f78, func_02075c28);
-    LoadFileToVram(data_ov004_022b1f90, GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b1fa8, func_02075928);
+    LoadFileToVram("char/jbBgStep1.ncg.l", func_02075c28);
+    LoadFileToVram("char/jbBgStep1.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/jb2Menu.nsc.l", func_02075928);
     data_ov004_022f19dc.mUnk_04 = LoadFile(BuildFilePathWithLanguage(b0), 0, 4);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;

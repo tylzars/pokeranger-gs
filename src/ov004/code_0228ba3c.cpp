@@ -27,8 +27,6 @@
 #include "registers.h"
 #include "types.h"
 
-char data_ov004_022b2330[20] = "char/xb4Multi.nsc.l";
-
 void func_ov004_0228ba3c(void) {
     if (IsBlendBrightnessFadeSlotBusy(0) != 0) {
         return;
@@ -110,7 +108,7 @@ void func_ov004_0228bbf4(void) {
 s32 func_ov004_0228bc30(void) {
     s32 v1;
 
-    LoadFileToVram(data_ov004_022b2330, func_02075928);
+    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

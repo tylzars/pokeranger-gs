@@ -48,7 +48,6 @@ struct Unkov002_021125c8X {
 
 const u8 data_ov002_0211fbc4[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
 
-char data_ov002_021254fc[12] = "sToCapture";
 s32 data_ov002_0212cc64[2];
 
 void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
@@ -188,7 +187,7 @@ void CCommuFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
             data_020b617c.func_02021b1c(0x54, 0);
             struct Unk02021700B *e = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &b->mUnk_2000);
             if (e != NULL) {
-                func_020667e0(mUnk_58, e, data_ov002_021254fc);
+                func_020667e0(mUnk_58, e, (void *) "sToCapture");
             }
             mUnk_50 = 0;
             mUnk_48 = 5;

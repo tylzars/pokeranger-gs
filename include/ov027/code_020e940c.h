@@ -15,9 +15,6 @@ BOOL func_ov004_02276410();
 s32 func_ov004_022764d4();
 }
 
-extern char data_ov027_020eac3c[];
-extern char data_ov027_020eac44[];
-extern char data_ov027_020eac58[];
 struct Unk020eadd8 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;

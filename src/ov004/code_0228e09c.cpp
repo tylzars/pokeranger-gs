@@ -21,10 +21,6 @@
 #include "ov004/code_0228e37c.h"
 #include "mi_memory.h"
 
-char data_ov004_022b2494[24] = "char/jbBgStep3.ncg.l";
-char data_ov004_022b24ac[24] = "char/ybBgStep3.ncl.l";
-char data_ov004_022b24c4[20] = "char/xb4Multi.nsc.l";
-
 void func_ov004_0228e09c(void) {
     s32 sp0;
 
@@ -47,9 +43,9 @@ void func_ov004_0228e09c(void) {
 }
 
 void func_ov004_0228e128(void) {
-    LoadFileToVram(data_ov004_022b2494, (void *) func_02075c28);
-    LoadFileToVram(data_ov004_022b24ac, (void *) GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b24c4, (void *) func_02075928);
+    LoadFileToVram("char/jbBgStep3.ncg.l", (void *) func_02075c28);
+    LoadFileToVram("char/ybBgStep3.ncl.l", (void *) GX_LoadBGPltt);
+    LoadFileToVram("char/xb4Multi.nsc.l", (void *) func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

@@ -19,7 +19,6 @@
 #include "main/code_020422a4.h"
 #include "ov002/code_0210e584.h"
 
-char data_020a4e14[20] = "WVR Trans VRAM-C.\n";
 u8 data_020b9700[24];
 u8 data_020b9820[124];
 u8 data_020b989c[31];
@@ -625,7 +624,7 @@ void func_02044ec8(s32 a0, s32 a1) {
     if (a1 != 0) {
         func_020793c0();
     } else {
-        func_020474c0(data_020a4e14);
+        func_020474c0("WVR Trans VRAM-C.\n");
     }
     data_020b99f0 = 3;
 }

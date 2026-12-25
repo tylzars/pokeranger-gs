@@ -16,8 +16,6 @@
 #include "ov004/code_02283214.h"
 #include "ov004/code_0227d2d4.h"
 
-char data_ov004_022b1fd0[20] = "char/yb5Multi.nsc.l";
-
 void func_ov004_02282ffc(void) {
     if (func_ov004_0229254c() != 0) {
         return;
@@ -33,7 +31,7 @@ void func_ov004_0228301c(void) {
 }
 
 void func_ov004_02283040(void) {
-    LoadFileToVram(data_ov004_022b1fd0, (void *) func_02075928);
+    LoadFileToVram("char/yb5Multi.nsc.l", (void *) func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

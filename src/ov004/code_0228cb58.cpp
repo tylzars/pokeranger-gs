@@ -26,10 +26,6 @@
 #include "code_02075988.h"
 
 const u8 data_ov004_022afbb8[4] = {0x13, 0x14, 0x12, 0x56};
-char data_ov004_022b23e0[20] = "char/ybObjWay.ncl.l";
-char data_ov004_022b23f4[24] = "char/jbBgStep1.ncg.l";
-char data_ov004_022b240c[24] = "char/jbBgStep1.ncl.l";
-char data_ov004_022b2424[20] = "char/jb2Ap.nsc.l";
 
 void func_ov004_0228cb58(void) {
     if (GetMessageBoxResult() != 0) {
@@ -65,10 +61,10 @@ void func_ov004_0228cba4(void) {
 void func_ov004_0228cc04(void) {
     char b0[] = "char/ybBgStep11.ncl.l";
 
-    LoadFileToVram(data_ov004_022b23e0, GX_LoadOBJPltt);
-    LoadFileToVram(data_ov004_022b23f4, func_02075c28);
-    LoadFileToVram(data_ov004_022b240c, GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b2424, func_02075928);
+    LoadFileToVram("char/ybObjWay.ncl.l", GX_LoadOBJPltt);
+    LoadFileToVram("char/jbBgStep1.ncg.l", func_02075c28);
+    LoadFileToVram("char/jbBgStep1.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/jb2Ap.nsc.l", func_02075928);
     data_ov004_022f1a4c.mUnk_04->mUnk_00 = LoadFile(BuildFilePathWithLanguage(b0), 0, 4);
     CombineDispcntBits(1, 0x10);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;

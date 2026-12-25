@@ -33,7 +33,6 @@ struct Unkov004_02297a30 {
 extern void *gHlScr;
 extern OamRange **gSelectionObjects;
 extern const u8 data_ov004_022af4f0[][2];
-extern char data_ov004_022b1b5c[];
 extern const char *gHlNscNames[];
 #ifdef __cplusplus
 extern "C" {

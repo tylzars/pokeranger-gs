@@ -33,8 +33,6 @@ const struct Unkov028_020dbef0C data_ov028_020dc980[3] = {
     {48, 128, 160, 40},
 };
 
-char data_ov028_020dd63c[] = "%3d%s%02d";
-
 struct Unkov028_020d2c7c_5 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x4];
@@ -377,7 +375,7 @@ void func_ov028_020dbf40(struct Unkov028_020db9d8 *a0, char *a1) {
         v1 = 0x3e7;
         v2 = 0x3b;
     }
-    OS_SPrintf(a1, data_ov028_020dd63c, v1, func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x10000e8, 0xa), v2);
+    OS_SPrintf(a1, "%3d%s%02d", v1, func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x10000e8, 0xa), v2);
 }
 
 // non-matching: size, frame

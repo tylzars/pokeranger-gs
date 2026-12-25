@@ -24,22 +24,17 @@
 
 struct Unkov004_022f1a2c data_ov004_022f1a2c;
 
-char data_ov004_022b2258[20] = "char/ybObjKb.ncl.l";
-char data_ov004_022b226c[24] = "char/jbBgStep2.ncg.l";
-char data_ov004_022b2284[24] = "char/jbBgStep21.ncg.l";
-char data_ov004_022b229c[20] = "char/jb3List.nsc.l";
-
 void func_ov004_022892bc(void) {
     char s1[] = "char/jb3ListBack.nsc.l";
     char s2[] = "char/ybBgStep2.ncl.l";
     char s3[] = "char/ybBgStep21.ncl.l";
 
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x218 | 0xc00;
-    LoadFileToVram(data_ov004_022b2258, GX_LoadOBJPltt);
-    LoadFileToVram(data_ov004_022b226c, func_02075ce8);
-    LoadFileToVram(data_ov004_022b2284, func_02075c28);
+    LoadFileToVram("char/ybObjKb.ncl.l", GX_LoadOBJPltt);
+    LoadFileToVram("char/jbBgStep2.ncg.l", func_02075ce8);
+    LoadFileToVram("char/jbBgStep21.ncg.l", func_02075c28);
     LoadFileToVram(s2, GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b229c, func_020759e8);
+    LoadFileToVram("char/jb3List.nsc.l", func_020759e8);
     data_ov004_022f1a2c.mUnk_08->mUnk_08 = (u8 *) LoadFile(BuildFilePathWithLanguage(s1), 0, 4);
     CreateBg2ScrBuffer(data_ov004_022f1a2c.mUnk_08->mUnk_08);
     RequestBg2ScrUpload();

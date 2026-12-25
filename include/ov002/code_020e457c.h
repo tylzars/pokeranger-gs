@@ -14,8 +14,5 @@ struct UnkStruct_02029d1c {
     /* 1c */ u8 pad_1c[0x1fc];
 };
 
-extern char data_ov002_021213f8[];
-extern char data_ov002_02121480[];
-
 s32 func_02029d1c(void *a0, s32 a1);
 s32 func_02029f84(void *a0, s32 a1);

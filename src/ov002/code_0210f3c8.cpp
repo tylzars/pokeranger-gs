@@ -27,9 +27,6 @@
 #include "ov002/code_020f99b4.h"
 #include "main/code_02044308.h"
 
-char data_ov002_02125088[12] = "endquest";
-char data_ov002_02125094[8] = "main";
-
 struct Unkov002_0210f3c8Q {
     /* 000 */ u8 pad_00[0x148];
     /* 148 */ s32 mUnk_148;
@@ -563,7 +560,7 @@ void func_ov002_0210fc08(CCommuContext *a0) {
         }
         if (!func_ov002_0210fc08_inline(data_020b874c.mUnk_d0, 4) && a0->mUnk_2384 == 0 &&
             !func_ov002_0210fc08_inline(data_020b874c.mUnk_d0, 8)) {
-            a0->func_ov002_020d8568(data_ov002_02125088, 1, 0);
+            a0->func_ov002_020d8568("endquest", 1, 0);
             a0->mUnk_1f18 = 0x19;
             a0->mUnk_1f1c = 0;
             data_020b974c.mUnk_20 = v1->func_020441a8();
@@ -579,7 +576,7 @@ void func_ov002_0210fc08(CCommuContext *a0) {
     }
     if (func_ov002_0210fc08_inline2(data_020b874c.mUnk_ec[0].mUnk_04, 0x2000000000000)) {
         data_020b974c.mUnk_178 = 1;
-        a0->func_ov002_020d8568(data_ov002_02125094, 1, 0);
+        a0->func_ov002_020d8568("main", 1, 0);
         a0->mUnk_1f18 = 0x19;
         a0->mUnk_1f1c = 0;
     }

@@ -12,9 +12,6 @@ extern "C" {
 
 extern DwcArchive *gDwcArchive;
 extern const char data_ov004_022afef4[];
-extern char data_ov004_022b2c90[];
-extern char data_ov004_022b2ca8[];
-extern char data_ov004_022b2cb0[];
 
 void func_ov004_022959c0(void);
 extern "C" void ReleaseDwcArchive(void);

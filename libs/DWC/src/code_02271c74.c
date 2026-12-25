@@ -21,7 +21,6 @@ int func_02090acc(const char *left, const char *right, u32 count);
 extern char data_ov004_022b049c[];
 extern char data_ov004_022b04cc[];
 char *func_02090b3c(const char *a0, const char *a1);
-char data_ov004_022b05a4[] = "FREE buf->buffer";
 
 u32 func_ov004_02271c74(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B *a1, s32 a2) {
     void *(*v1)(char *, s32) = a0->mUnk_1004.mUnk_0c;
@@ -43,7 +42,7 @@ void func_ov004_02271ccc(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B
     void (*v1)(char *, void *, s32) = a0->mUnk_1004.mUnk_10;
 
     if (a1->mUnk_00 != NULL) {
-        v1(data_ov004_022b05a4, a1->mUnk_00, 0);
+        v1("FREE buf->buffer", a1->mUnk_00, 0);
     }
     MI_CpuFill8(a1, 0, sizeof(*a1));
 }
@@ -61,7 +60,7 @@ s32 func_ov004_02271d0c(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B 
         return 0;
     }
     MI_CpuCopy8(a1->mUnk_00, v3, a1->mUnk_0c);
-    v1(data_ov004_022b05a4, a1->mUnk_00, 0);
+    v1("FREE buf->buffer", a1->mUnk_00, 0);
     if (v3 == NULL) {
         return 0;
     }

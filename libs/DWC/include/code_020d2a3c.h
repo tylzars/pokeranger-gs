@@ -33,7 +33,6 @@ extern "C" {
 #endif
 extern u8 data_ov027_020ea9d8[6];
 extern u8 data_ov027_020ea9d0[6];
-extern char data_ov027_020ea9c8[6];
 #ifdef __cplusplus
 }
 #endif

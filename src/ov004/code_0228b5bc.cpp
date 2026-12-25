@@ -12,18 +12,14 @@
 #include "code_02075988.h"
 
 extern "C" void LoadRecordSavedFilesAndSetBgCnt(void) {
-    LoadFileToVram(data_ov004_022b22d8, func_02075c28);
-    LoadFileToVram(data_ov004_022b22f0, GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b2308, func_02075928);
+    LoadFileToVram("char/jbBgStep3.ncg.l", func_02075c28);
+    LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/xb4None.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
 }
-
-char data_ov004_022b22d8[24] = "char/jbBgStep3.ncg.l";
-char data_ov004_022b22f0[24] = "char/ybBgStep3.ncl.l";
-char data_ov004_022b2308[20] = "char/xb4None.nsc.l";
 
 void func_ov004_0228b650(void) {
     StartBlendBrightnessFade(2, 1, 1, 8);

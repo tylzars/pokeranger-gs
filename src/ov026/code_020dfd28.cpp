@@ -30,9 +30,6 @@
 #include "main/code_02012fe8.h"
 #include "gx_inlines.h"
 
-char data_ov026_020e6bd0[8] = "%s%s%s";
-char data_ov026_020e6bd8[4] = " ";
-
 CMultiPlayQuestFailureScene::~CMultiPlayQuestFailureScene() {}
 
 s32 CMultiPlayQuestFailureScene::func_v2() {
@@ -166,10 +163,10 @@ void CMultiPlayQuestFailureScene::func_v22() {
                 case 2:
                 case 4:
                 case 5:
-                    OS_SPrintf(b1, data_ov026_020e6bd0, v5, data_ov026_020e6bd8, v4);
+                    OS_SPrintf(b1, "%s%s%s", v5, " ", v4);
                     break;
                 default:
-                    OS_SPrintf(b1, data_ov026_020e6bd0, v4, data_ov026_020e6bd8, v5);
+                    OS_SPrintf(b1, "%s%s%s", v4, " ", v5);
                     break;
             }
             mUnk_10.func_02016750(1, 0, b1, 0, 0, 1, 0, 0);

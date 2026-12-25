@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-extern char data_ov004_022b1fd0[];
-
 void func_ov004_02283040(void);
 s32 func_ov004_0228317c(s32 a0);
 

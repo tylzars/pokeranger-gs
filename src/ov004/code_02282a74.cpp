@@ -24,8 +24,6 @@
 #include "registers.h"
 #include "types.h"
 
-char data_ov004_022b1fbc[20] = "char/yb5Multi.nsc.l";
-
 void func_ov004_02282a74(void) {
     func_ov004_0227d554();
     StartBlendBrightnessFadeWait(8);
@@ -99,7 +97,7 @@ void func_ov004_02282c38(void) {
 }
 
 void func_ov004_02282c80(void) {
-    LoadFileToVram(data_ov004_022b1fbc, func_02075928);
+    LoadFileToVram("char/yb5Multi.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

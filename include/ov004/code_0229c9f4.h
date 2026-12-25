@@ -37,19 +37,6 @@ struct Unkov004_022b2e34 {
 
 extern struct Unkov004_022b2e34 data_ov004_022b2e34;
 extern struct Unkov004_022b2e34 *data_ov004_022b2f30[1];
-extern char data_ov004_022b2f50[];
-extern char data_ov004_022b2f5c[];
-extern char data_ov004_022b2f64[];
-extern char data_ov004_022b2f70[];
-extern char data_ov004_022b2f78[];
-extern char data_ov004_022b2f80[];
-extern char data_ov004_022b2f88[];
-extern char data_ov004_022b2f90[];
-extern char data_ov004_022b2f98[];
-extern char data_ov004_022b2fa0[];
-extern char data_ov004_022b2fa8[];
-extern char data_ov004_022b2fb0[];
-extern char data_ov004_022b2fb8[];
 extern s32 data_ov004_022f2978;
 extern u8 *data_ov004_022f297c;
 extern char *data_ov004_022f2984;

@@ -76,9 +76,7 @@ struct Unkov004_022b1874 {
     /* 4c */ u32 mUnk_4c[3];
 };
 
-extern char data_ov004_022b18d4[];
 extern struct Unkov004_022b1874 data_ov004_022b1874;
-extern char data_ov004_022b18cc[];
 
 void func_ov004_022799e0(WCMNotice *a0);
 s32 func_ov004_02279cec(void);

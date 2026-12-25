@@ -22,7 +22,6 @@
 #include "main/code_02000b98.h"
 #include "main/code_020023ac.h"
 
-char data_ov028_020dd26c[20] = "data/mapz/%s.acz";
 u8 data_ov028_020dd280[12] = "%c%03d_%02d";
 
 void func_ov028_020d5ac4(u8 *a0) {
@@ -64,8 +63,6 @@ CDemoLargeBmpMap::~CDemoLargeBmpMap() {
     func_ov028_020d62ac();
 }
 
-extern char data_ov028_020dd26c[];
-
 #pragma opt_propagation off
 // non-matching: order
 void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
@@ -85,8 +82,8 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
     u8 b92[540];
     char b28[64];
 
-    OS_SPrintf(b28, data_ov028_020dd26c, a1);
-    OS_SPrintf(b28, data_ov028_020dd26c, a1);
+    OS_SPrintf(b28, "data/mapz/%s.acz", a1);
+    OS_SPrintf(b28, "data/mapz/%s.acz", a1);
     FS_InitFile(&b632);
     FS_OpenFile(&b632, b28);
     struct Unk020aa2e0 *p = &data_020aa2e0;

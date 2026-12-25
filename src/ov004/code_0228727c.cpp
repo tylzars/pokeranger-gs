@@ -20,11 +20,6 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
 
-char data_ov004_022b2158[20] = "char/ybObjKb.ncl.l";
-char data_ov004_022b216c[24] = "char/jbBgStep3.ncg.l";
-char data_ov004_022b2184[24] = "char/ybBgStep3.ncl.l";
-char data_ov004_022b219c[20] = "char/xb4Edit.nsc.l";
-
 void func_ov004_0228727c(void) {
     OamEntry *v2;
     u8 b0[2] = {data_ov004_022afa0c.mUnk_00, data_ov004_022afa0c.mUnk_01};
@@ -55,10 +50,10 @@ void func_ov004_0228727c(void) {
 }
 
 void func_ov004_022873b0(void) {
-    LoadFileToVram(data_ov004_022b2158, GX_LoadOBJPltt);
-    LoadFileToVram(data_ov004_022b216c, func_02075c28);
-    LoadFileToVram(data_ov004_022b2184, GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b219c, func_02075928);
+    LoadFileToVram("char/ybObjKb.ncl.l", GX_LoadOBJPltt);
+    LoadFileToVram("char/jbBgStep3.ncg.l", func_02075c28);
+    LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/xb4Edit.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;

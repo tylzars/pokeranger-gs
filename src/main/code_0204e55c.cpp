@@ -25,14 +25,6 @@
 struct Unk0202272c;
 void *func_0204b8b8(struct Unk0202272c *a0, s32 a1);
 
-char data_020a7eb4[16] = "            ";
-char data_020a7ec4[16] = "%s%s%d%s%s%s";
-char data_020a7ed4[4] = " ";
-char data_020a7ed8[4] = "!";
-char data_020a7edc[16] = "%s%s%d%s%s%s%s";
-char data_020a7eec[12] = "%s%s%d%s%s";
-char data_020a7ef8[4] = "%s";
-char data_020a7efc[12] = "%s%d%s%s%s";
 u8 data_020b9960[64];
 
 CCommuFieldUpperMap::~CCommuFieldUpperMap() {}
@@ -88,54 +80,54 @@ void func_0204e650(struct Unk0204e650Z *a0, char *a1, s32 a2, s32 a3, s32 a4) {
 
     v4 = &data_020aa770;
     v1 = v4->func_0200918c(0x1000112, 8);
-    v2 = data_020a7eb4;
+    v2 = "            ";
     v3 = a3 == 0 ? v4->func_0200918c(0x1000112, a2 + 5) : v4->func_0200918c(0x1000112, a2 + 2);
     switch (data_020bd32c.func_0205eb40()) {
         case 1:
         case 3:
             if (a3 == 0) {
-                OS_SPrintf(a1, data_020a7ec4, v1, data_020a7ed4, a4, data_020a7ed4, v3, data_020a7ed8);
+                OS_SPrintf(a1, "%s%s%d%s%s%s", v1, " ", a4, " ", v3, "!");
             } else {
                 if (a2 != 0) {
-                    OS_SPrintf(v6, data_020a7edc, v1, data_020a7ed4, a4, data_020a7ed4, v3, v2, data_020a7ed8);
+                    OS_SPrintf(v6, "%s%s%d%s%s%s%s", v1, " ", a4, " ", v3, v2, "!");
                 } else {
-                    OS_SPrintf(v6, data_020a7eec, v1, data_020a7ed4, a4, v2, data_020a7ed8);
+                    OS_SPrintf(v6, "%s%s%d%s%s", v1, " ", a4, v2, "!");
                 }
                 a0->mUnk_60 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v6, 0) - 32;
-                OS_SPrintf(a1, data_020a7ef8, v6);
+                OS_SPrintf(a1, "%s", v6);
             }
             break;
         case 2:
         case 4:
             if (a3 == 0) {
-                OS_SPrintf(a1, data_020a7ec4, v1, data_020a7ed4, a4, data_020a7ed4, v3, data_020a7ed8);
+                OS_SPrintf(a1, "%s%s%d%s%s%s", v1, " ", a4, " ", v3, "!");
             } else {
                 if (a2 != 0) {
-                    OS_SPrintf(v7, data_020a7ec4, v1, data_020a7ed4, a4, v2, v3, data_020a7ed8);
+                    OS_SPrintf(v7, "%s%s%d%s%s%s", v1, " ", a4, v2, v3, "!");
                     v5 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v7, 0);
-                    OS_SPrintf(v8, data_020a7ef8, v3);
+                    OS_SPrintf(v8, "%s", v3);
                     a0->mUnk_60 = v5 - 32 - func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v8, 0);
                 } else {
-                    OS_SPrintf(v7, data_020a7eec, v1, data_020a7ed4, a4, v2, data_020a7ed8);
+                    OS_SPrintf(v7, "%s%s%d%s%s", v1, " ", a4, v2, "!");
                     a0->mUnk_60 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v7, 0) - 32;
                 }
-                OS_SPrintf(a1, data_020a7ef8, v7);
+                OS_SPrintf(a1, "%s", v7);
             }
             break;
         case 5:
             if (a3 == 0) {
-                OS_SPrintf(a1, data_020a7efc, v1, a4, data_020a7ed4, v3, data_020a7ed8);
+                OS_SPrintf(a1, "%s%d%s%s%s", v1, a4, " ", v3, "!");
             } else {
                 if (a2 != 0) {
-                    OS_SPrintf(v9, data_020a7ec4, v1, data_020a7ed4, a4, v2, v3, data_020a7ed8);
+                    OS_SPrintf(v9, "%s%s%d%s%s%s", v1, " ", a4, v2, v3, "!");
                     v5 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v9, 0);
-                    OS_SPrintf(v10, data_020a7ef8, v3);
+                    OS_SPrintf(v10, "%s", v3);
                     a0->mUnk_60 = v5 - 32 - func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v10, 0);
                 } else {
-                    OS_SPrintf(v9, data_020a7eec, v1, data_020a7ed4, a4, v2, data_020a7ed8);
+                    OS_SPrintf(v9, "%s%s%d%s%s", v1, " ", a4, v2, "!");
                     a0->mUnk_60 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) v9, 0) - 32;
                 }
-                OS_SPrintf(a1, data_020a7ef8, v9);
+                OS_SPrintf(a1, "%s", v9);
             }
             break;
     }

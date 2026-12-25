@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-extern char data_ov004_022b1fbc[];
 extern u8 gYb5MultiShowNext;
 
 #ifdef __cplusplus

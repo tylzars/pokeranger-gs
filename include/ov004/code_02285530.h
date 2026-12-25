@@ -4,10 +4,6 @@
 #include "types.h"
 #include "ov004/value_records.h"
 
-extern char data_ov004_022b20e8[];
-extern char data_ov004_022b2100[];
-extern char data_ov004_022b2118[];
-
 s32 func_ov004_02285530(void);
 void func_ov004_02285550(void);
 s32 func_ov004_022855b0(void);

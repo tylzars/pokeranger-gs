@@ -17,12 +17,10 @@
 #include "registers.h"
 #include "types.h"
 
-char data_ov004_022b231c[20] = "char/xb4Multi.nsc.l";
-
 s32 func_ov004_0228b818(void) {
     s32 v1;
 
-    LoadFileToVram(data_ov004_022b231c, func_02075928);
+    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

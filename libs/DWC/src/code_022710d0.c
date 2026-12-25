@@ -20,7 +20,6 @@ u32 CPSMyIp;
 
 char data_ov004_022b049c[] = "\r\n\r\n";
 char *func_02090b3c(const char *a0, const char *a1);
-char data_ov004_022b0574[] = "%s: %s\r\n";
 void *func_0208e290(void *dst, const void *src, u32 count);
 s32 func_ov004_02271d0c(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B *a1, s32 a2);
 u32 func_ov004_02271c74(struct Unkov004_02270170 *a0, struct Unkov004_02271be0B *a1, s32 a2);
@@ -56,7 +55,6 @@ void func_ov004_022a3e24(void);
 const u8 *func_ov004_022a3814(s32 *a0);
 s32 func_ov004_022a3db4(void);
 char data_ov004_022b04cc[] = "\r\n";
-char data_ov004_022b04b8[] = "Content-Length: ";
 u32 func_ov004_022a4f1c(const char *name);
 extern s32 data_ov004_022ef384;
 s32 func_ov004_02271db4(struct Unkov004_02270170 *a0, const char *a1);
@@ -181,11 +179,11 @@ s32 func_ov004_02271480(struct Unkov004_02270170 *a0) {
     OS_LockMutex(&a0->mUnk_1a18);
     a0->mUnk_1a34 = v2->mUnk_04 - v1;
     OS_UnlockMutex(&a0->mUnk_1a18);
-    v3 = func_02090b3c(v2->mUnk_00, data_ov004_022b04b8);
+    v3 = func_02090b3c(v2->mUnk_00, "Content-Length: ");
     if (!v3) {
         return 1;
     }
-    n = strlen(data_ov004_022b04b8);
+    n = strlen("Content-Length: ");
     v4 = func_02090b3c(v3 + n, data_ov004_022b04cc);
     c = *v4;
     *v4 = 0;
@@ -363,7 +361,7 @@ s32 func_ov004_022719f8(struct Unkov004_02270170 *a0, const char *a1, const char
 
     v1 = &a0->mUnk_19f8;
     v2 = strlen(a2);
-    v3 = strlen(data_ov004_022b0574);
+    v3 = strlen("%s: %s\r\n");
     v2 += v3 - 4 + strlen(a1);
     v4 = v1->mUnk_08 - v1->mUnk_04;
     if (v2 + 1 > v4) {
@@ -375,7 +373,7 @@ s32 func_ov004_022719f8(struct Unkov004_02270170 *a0, const char *a1, const char
     v5 = v7 + 2;
     v6 = v7[2];
     func_0208e290(v5 + v2, v5, strlen(v5) + 1);
-    v4 = func_02076f0c(v5, v2 + 1, data_ov004_022b0574, a1, a2);
+    v4 = func_02076f0c(v5, v2 + 1, "%s: %s\r\n", a1, a2);
     v5[v4] = v6;
     v1->mUnk_04 += v2;
     return 0;

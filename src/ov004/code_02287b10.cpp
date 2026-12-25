@@ -29,10 +29,6 @@
 #include "code_02075988.h"
 
 u8 data_ov004_022b21c8[4] = "  0";
-char data_ov004_022b21cc[20] = "char/ybObjKb.ncl.l";
-char data_ov004_022b21f8[24] = "char/ybBgStep3.ncl.l";
-char data_ov004_022b2210[24] = "char/xb4EditAddr.nsc.l";
-char data_ov004_022b21e0[24] = "char/jbBgStep3.ncg.l";
 
 void func_ov004_02287b10(void) {
     s32 (*b4[2])(...) = {data_ov004_022afa0c.mUnk_10, data_ov004_022afa0c.mUnk_14};
@@ -110,8 +106,7 @@ void func_ov004_02287d78(void) {
     func_ov004_02281b5c(UpdateEditFadeIn);
 }
 
-// non-matching: order: the byte array at +0 vs +8 of its pool address (data_ov004_022afa38), waits for the unit's
-// constant data; 5 words differ (first +0x20)
+// non-matching: order
 void func_ov004_02287dbc(void) {
     void (*b12[5])(char *) = {FormatApWorkIpText, FormatApWorkNetmaskText, FormatApWorkGatewayText,
                               FormatApWorkDnsFirstText, FormatApWorkDnsSecondText};
@@ -141,10 +136,10 @@ void func_ov004_02287dbc(void) {
 }
 
 void func_ov004_02287f30(void) {
-    LoadFileToVram(data_ov004_022b21cc, GX_LoadOBJPltt);
-    LoadFileToVram(data_ov004_022b21e0, func_02075c28);
-    LoadFileToVram(data_ov004_022b21f8, GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b2210, func_02075928);
+    LoadFileToVram("char/ybObjKb.ncl.l", GX_LoadOBJPltt);
+    LoadFileToVram("char/jbBgStep3.ncg.l", func_02075c28);
+    LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/xb4EditAddr.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;

@@ -14,10 +14,6 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
 
-char data_ov004_022b2514[24] = "char/jbBgStep2.ncg.l";
-char data_ov004_022b252c[24] = "char/ybBgStep2.ncl.l";
-char data_ov004_022b2544[20] = "char/xb3Multi.nsc.l";
-
 void func_ov004_0228eb88(void) {
     s32 v1;
 
@@ -40,9 +36,9 @@ void func_ov004_0228ebbc(void) {
 }
 
 void func_ov004_0228ec0c(void) {
-    LoadFileToVram(data_ov004_022b2514, func_02075c28);
-    LoadFileToVram(data_ov004_022b252c, GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b2544, func_02075928);
+    LoadFileToVram("char/jbBgStep2.ncg.l", func_02075c28);
+    LoadFileToVram("char/ybBgStep2.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/xb3Multi.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

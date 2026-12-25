@@ -38,9 +38,6 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-char data_020a26d8[12] = "InitSystem";
-char data_020a2704[12] = "%s/%s.acf";
-char data_020a2710[16] = "GameSystem.cpp";
 struct Unk0200d07c data_020ab48c;
 void *data_020ab4b8;
 
@@ -439,11 +436,11 @@ void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     ((CBinaryFileLoadManage *) &mUnk_04)->func_02002218();
     for (v2 = 0; v2 < a1->mUnk_08; v2++) {
         if (a1->mUnk_0c[v2] != 0) {
-            OS_SPrintf(v1, data_020a2704, a1->mUnk_10, a1->mUnk_0c[v2]);
+            OS_SPrintf(v1, "%s/%s.acf", a1->mUnk_10, a1->mUnk_0c[v2]);
             func_02002254((struct Unk02002218 *) &mUnk_04, v2, (char *) v1, 0);
         }
     }
-    data_020aa2d4->func_02002960(0, (void *) ((u8 *) data_020a2710), 0x145, (void *) ((u8 *) data_020a26d8));
+    data_020aa2d4->func_02002960(0, (void *) ((u8 *) "GameSystem.cpp"), 0x145, (void *) ((u8 *) "InitSystem"));
     data_020aa0c8.func_02000ff0(0);
     func_0205bcd4();
     func_0205eb50();

@@ -19,9 +19,6 @@
 #include "main/code_0205c43c.h"
 #include "main/code_0205ea50.h"
 
-char data_ov002_02121498[8] = "Proc";
-char data_ov002_021214e4[24] = "FieldPokePortState.cpp";
-
 static inline s32 func_ov002_020e58f0_inline(CFieldContext *a) {
     return a->mUnk_b0.mUnk_34 == 0;
 }
@@ -128,7 +125,7 @@ void CFieldPokePortState::func_v1(CFieldContext *a1, s32 a2) {
             mUnk_08 = 10;
             return;
         case 10: {
-            data_020aa2d4->func_02002960(0, (void *) data_ov002_021214e4, 0xdc, (void *) data_ov002_02121498);
+            data_020aa2d4->func_02002960(0, (void *) "FieldPokePortState.cpp", 0xdc, (void *) "Proc");
             for (s32 i = 0; i < mUnk_0c; i++) {
                 s32 k = data_020bd32c.func_0205dd58(i);
                 s32 m = data_020bd494.func_0205f518(k)->mUnk_04;
@@ -166,7 +163,7 @@ void CFieldPokePortState::func_v1(CFieldContext *a1, s32 a2) {
             mUnk_14->func_02010968(0);
             mUnk_14->mUnk_5e0.func_v7();
             mUnk_14->func_v6();
-            data_020aa2d4->func_02002960(1, (void *) data_ov002_021214e4, 0x112, (void *) data_ov002_02121498);
+            data_020aa2d4->func_02002960(1, (void *) "FieldPokePortState.cpp", 0x112, (void *) "Proc");
             a1->mUnk_1f64 = 0xcb2cf;
             func_ov002_020d3800((struct Unk0200d1d4_26 *) &a1->mUnk_b0, Unk020031acB(0x19a000, 0x82000), 0x14);
             a1->func_v11(-1)->mUnk_b0.func_020139a0(&Unk020031acB(0x140000, 0xaa000), 0x14);
@@ -386,7 +383,7 @@ void CFieldPokePortState::func_v1(CFieldContext *a1, s32 a2) {
                     }
                 }
             } else {
-                data_020aa2d4->func_02002960(0, (void *) data_ov002_021214e4, 0x239, (void *) data_ov002_02121498);
+                data_020aa2d4->func_02002960(0, (void *) "FieldPokePortState.cpp", 0x239, (void *) "Proc");
                 for (s32 i = 0; i < mUnk_0c - mUnk_10; i++) {
                     for (s32 j = 0; j < mUnk_0c; j++) {
                         if (!mUnk_18[j].mUnk_00 && i == mUnk_18[j].mUnk_1a) {
@@ -423,7 +420,7 @@ void CFieldPokePortState::func_v1(CFieldContext *a1, s32 a2) {
                         }
                     }
                 }
-                data_020aa2d4->func_02002960(1, (void *) data_ov002_021214e4, 0x279, (void *) data_ov002_02121498);
+                data_020aa2d4->func_02002960(1, (void *) "FieldPokePortState.cpp", 0x279, (void *) "Proc");
             }
             func_ov002_021068a8(a1->mUnk_1f48, 1, 0, 1, 0);
             mUnk_6c = mUnk_70;

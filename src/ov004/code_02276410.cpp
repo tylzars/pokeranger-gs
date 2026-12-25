@@ -14,7 +14,6 @@
 
 u8 data_ov004_022b1784[4] = {0, 0, 0, 0};
 
-char data_ov004_022b1788[20] = "https:///download";
 u8 data_ov004_022b179c[20] = "https://%s/download";
 u8 data_ov004_022b17b0[8] = "9000";
 struct Unkov004_022ef47c *data_ov004_022ef47c;
@@ -144,7 +143,7 @@ void func_ov004_02276738(void) {
             u8 b2[0x190];
 
             v1 = data_ov004_022ef47c;
-            if (strlen(v1->mUnk_50) + strlen(data_ov004_022b1788) > 0xff) {
+            if (strlen(v1->mUnk_50) + strlen("https:///download") > 0xff) {
                 func_ov004_022765fc(0, 8, -1);
                 return;
             }

@@ -53,7 +53,6 @@ struct Unkov002_02106254U {
     /* 0c */ s32 mUnk_0c;
 };
 
-char data_ov002_02124744[12] = "Touch%03d";
 u8 data_ov002_02124798[24] = "BinaryFileLoadManage.h";
 #pragma explicit_zero_data on
 u8 data_ov002_021247b0[4] = {0, 0, 0, 0};
@@ -121,7 +120,7 @@ s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
             v1 = (struct Unk02021700B *) func_02021700((struct Unk02021700 *) &a1->mUnk_2018);
             if (v1) {
                 *--mUnk_844 = mUnk_08;
-                OS_SPrintf(v2, data_ov002_02124744, mUnk_83c);
+                OS_SPrintf(v2, "Touch%03d", mUnk_83c);
                 func_02066e08((u8 *) &mUnk_840, v1, v2, 1);
             }
         }

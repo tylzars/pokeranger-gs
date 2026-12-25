@@ -76,15 +76,6 @@ public:
     /* 2928 */ u8 pad_2928[0x4];
 };
 
-extern char data_020a7eb4[];
-extern char data_020a7ec4[];
-extern char data_020a7ed4[];
-extern char data_020a7ed8[];
-extern char data_020a7edc[];
-extern char data_020a7eec[];
-extern char data_020a7ef8[];
-extern char data_020a7efc[];
-
 struct Unk02016704 *func_0204e5d0(struct Unk02016704 *a0);
 void func_0204e5d4(struct Unk02016704 *a0);
 void func_0204e5d8(struct Unk02016704 *a0, struct Unk02016704 *a1, struct Unk01ff8050B **a2);

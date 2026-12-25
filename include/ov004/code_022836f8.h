@@ -16,8 +16,6 @@ struct Unkov004_022f19e8 {
 
 extern const Rect data_ov004_022af952[];
 extern const Rect data_ov004_022af96a[];
-extern char data_ov004_022b2040[];
-extern char data_ov004_022b2058[];
 extern struct Unkov004_022f19e8 data_ov004_022f19e8;
 
 void func_ov004_022836f8(void);

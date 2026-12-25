@@ -16,7 +16,6 @@
 #include "vram_load_2d_graphics.h"
 
 const u8 data_ov004_022afa78[4][3] = {{0x31, 0x3d, 0x49}, {0x5a, 0x66, 0x72}, {0x83, 0x8f, 0x9b}, {0xac, 0xb8, 0xc4}};
-char data_ov004_022b2228[24] = "char/ybObjMain.ncl.l";
 
 EditAddr *gEditAddr;
 
@@ -26,7 +25,7 @@ void ReleaseEditAddr(void) {
     HideSubScreenMessage();
     DeleteOamEntry(gEditAddr->mOamEntry);
     func_ov004_02296e60(0);
-    LoadFileToVram(data_ov004_022b2228, GX_LoadOBJPltt);
+    LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
     ClearDispcntBits(1, 1);
     ClearDispcntBits(0, 0x15);
     func_ov004_02281bbc(&b0, 0);
@@ -39,8 +38,7 @@ void ReleaseEditAddr(void) {
     FreeExpHeapBlockAndClearPointer(&gEditAddr);
 }
 
-// non-matching: order: the first two halfwords of the constant rectangle at +0 and +2 vs +14 and +16 of its pool
-// address (data_ov004_022afa38), waits for the unit's constant data
+// non-matching: order
 void func_ov004_02288620(void) {
     s32 w = 0xb;
     s32 h = 0x10;

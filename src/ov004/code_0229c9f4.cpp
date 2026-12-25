@@ -11,19 +11,6 @@
 const u8 data_ov004_022b0020[12] = "Y291bnQ*";
 const u8 data_ov004_022b002c[12] = "bGlzdA**";
 const u8 data_ov004_022b0038[16] = "Y29udGVudHM*";
-char data_ov004_022b2f50[] = "User-Agent";
-char data_ov004_022b2f5c[] = "gamecd";
-char data_ov004_022b2f64[] = "rhgamecd";
-char data_ov004_022b2f70[] = "passwd";
-char data_ov004_022b2f78[] = "token";
-char data_ov004_022b2f80[] = "userid";
-char data_ov004_022b2f88[] = "macadr";
-char data_ov004_022b2f90[] = "action";
-char data_ov004_022b2f98[] = "attr1";
-char data_ov004_022b2fa0[] = "attr2";
-char data_ov004_022b2fa8[] = "attr3";
-char data_ov004_022b2fb0[] = "apinfo";
-char data_ov004_022b2fb8[] = "optionallogdata";
 u8 data_ov004_022b2fc8[] = "offset";
 u8 data_ov004_022b2fd0[] = "num";
 u8 data_ov004_022b2fd4[] = "contents";
@@ -90,18 +77,17 @@ s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 
     *a0 = v1;
     *a1 = v2;
     if (func_ov004_02298e5c(v2, (u8 *) data_ov004_022b2f30, 1) == 0 ||
-        func_ov004_02298dc4(v2, data_ov004_022b2f50, data_ov004_022f29fc) == 0 ||
-        func_ov004_02298de8(v2, data_ov004_022b2f5c, data_ov004_022f29a8) == 0 ||
-        func_ov004_02298de8(v2, data_ov004_022b2f64, data_ov004_022f2a5c) == 0 ||
-        func_ov004_02298de8(v2, data_ov004_022b2f70, data_ov004_022f29e0) == 0 ||
-        func_ov004_02298de8(v2, data_ov004_022b2f78, data_ov004_022f297c) == 0 ||
-        func_ov004_02298de8(v2, data_ov004_022b2f80, data_ov004_022f2a68) == 0 ||
-        func_ov004_02298de8(v2, data_ov004_022b2f88, data_ov004_022f29b4) == 0 ||
-        func_ov004_02298de8(v2, data_ov004_022b2f90, a2) == 0 ||
-        (data_ov004_022f299c[0] != 0 && func_ov004_02298de8(v2, data_ov004_022b2f98, data_ov004_022f299c[0]) == 0) ||
-        (data_ov004_022f299c[1] != 0 && func_ov004_02298de8(v2, data_ov004_022b2fa0, data_ov004_022f299c[1]) == 0) ||
-        (data_ov004_022f299c[2] != 0 && func_ov004_02298de8(v2, data_ov004_022b2fa8, data_ov004_022f299c[2]) == 0) ||
-        (data_ov004_022f2978 != 0 && func_ov004_02298de8(v2, data_ov004_022b2fb0, data_ov004_022f29c8) == 0)) {
+        func_ov004_02298dc4(v2, "User-Agent", data_ov004_022f29fc) == 0 ||
+        func_ov004_02298de8(v2, "gamecd", data_ov004_022f29a8) == 0 ||
+        func_ov004_02298de8(v2, "rhgamecd", data_ov004_022f2a5c) == 0 ||
+        func_ov004_02298de8(v2, "passwd", data_ov004_022f29e0) == 0 ||
+        func_ov004_02298de8(v2, "token", data_ov004_022f297c) == 0 ||
+        func_ov004_02298de8(v2, "userid", data_ov004_022f2a68) == 0 ||
+        func_ov004_02298de8(v2, "macadr", data_ov004_022f29b4) == 0 || func_ov004_02298de8(v2, "action", a2) == 0 ||
+        (data_ov004_022f299c[0] != 0 && func_ov004_02298de8(v2, "attr1", data_ov004_022f299c[0]) == 0) ||
+        (data_ov004_022f299c[1] != 0 && func_ov004_02298de8(v2, "attr2", data_ov004_022f299c[1]) == 0) ||
+        (data_ov004_022f299c[2] != 0 && func_ov004_02298de8(v2, "attr3", data_ov004_022f299c[2]) == 0) ||
+        (data_ov004_022f2978 != 0 && func_ov004_02298de8(v2, "apinfo", data_ov004_022f29c8) == 0)) {
         goto fail;
     }
     if (a5 != 0) {
@@ -113,7 +99,7 @@ s32 func_ov004_0229c9f4(struct Unkov004_0229cd9c **a0, struct Unkov004_02298de8 
         }
         func_ov004_0229d780((struct Unkov004_0229c5e8Z *) data_ov004_022f2a80, 0x59);
         func_ov004_0229c068((struct Unkov004_022f29a8 *) data_ov004_022f2a80, a5, v3);
-        if (func_ov004_02298de8(v2, data_ov004_022b2fb8, data_ov004_022f2a80) == 0) {
+        if (func_ov004_02298de8(v2, "optionallogdata", data_ov004_022f2a80) == 0) {
             goto fail;
         }
     }

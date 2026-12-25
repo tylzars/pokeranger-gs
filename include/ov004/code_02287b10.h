@@ -4,10 +4,6 @@
 #include "types.h"
 
 extern u8 data_ov004_022b21c8[];
-extern char data_ov004_022b21cc[];
-extern char data_ov004_022b21e0[];
-extern char data_ov004_022b21f8[];
-extern char data_ov004_022b2210[];
 extern EditAddr *gEditAddr;
 
 void func_ov004_02287b10(void);

@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-extern char data_ov004_022b2098[];
 extern u8 data_ov004_022f19fc;
 
 void func_ov004_0228460c(void);

@@ -85,8 +85,6 @@ struct Unkov002_02117438_9 {
     /* 53 */ u8 mUnk_53;
 };
 
-char data_020a8c88[8] = "%03d";
-
 void func_02060b20(struct Unk020601d4_3 *a0) {
     struct Unkov002_02117438_9 *v1;
     s32 v2;
@@ -176,7 +174,7 @@ void func_02060e54(struct Unk02060e54Z *a0) {
         v2 -= 0x12d;
         func_02016750(a0->mUnk_00, 1, 7, func_0200918c(v1, (struct Unk02026704Y *) 0x10000e4, 7), 0xe, 0, 7, 0, 0);
     }
-    OS_SPrintf(b20, data_020a8c88, v2);
+    OS_SPrintf(b20, "%03d", v2);
     func_02016750(a0->mUnk_00, 1, 7, b20, 0x1b, 0, 7, 0, 0);
     if (a0->mUnk_14 >= 0x1f4) {
         func_02016750(a0->mUnk_00, 1, 0xa, func_0200918c(v1, (struct Unk02026704Y *) 0x100003d, 0x1f1), 4, 1, 0xb, 0,

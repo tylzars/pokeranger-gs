@@ -17,7 +17,6 @@
 #include "ov004/code_022971ac.h"
 #include "ov004/jb5_info.h"
 
-char data_ov004_022b1fe4[20] = "char/jb5Info.nsc.l";
 u8 data_ov004_022b1ff8[32] = "%02X-%02X-%02X-%02X-%02X-%02X";
 u8 data_ov004_022b2018[20] = "%04d-%04d-%04d-%04d";
 u8 data_ov004_022b202c[20] = "-------------------";
@@ -42,7 +41,7 @@ void func_ov004_02283248(void) {
 }
 
 void func_ov004_0228327c(void) {
-    LoadFileToVram(data_ov004_022b1fe4, (void *) func_02075928);
+    LoadFileToVram("char/jb5Info.nsc.l", (void *) func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

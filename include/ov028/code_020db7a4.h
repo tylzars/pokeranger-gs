@@ -24,7 +24,6 @@ struct Unkov028_020dbef0C {
 
 extern const struct Unkov028_020dbef0C data_ov028_020dc970[];
 extern const struct Unkov028_020dbef0C data_ov028_020dc980[];
-extern char data_ov028_020dd63c[];
 
 s32 func_ov028_020db7a4(struct Unkov028_020db7a4_2 *a0);
 void func_ov028_020db9e4(struct Unkov028_020db9d8 *a0);

@@ -28,10 +28,6 @@ struct Unkov004_022f1a4c {
 
 extern const u8 data_ov004_022afbb8[];
 extern const struct Unkov004_022afbda data_ov004_022afbda[];
-extern char data_ov004_022b23e0[];
-extern char data_ov004_022b23f4[];
-extern char data_ov004_022b240c[];
-extern char data_ov004_022b2424[];
 extern struct Unkov004_022f1a4c data_ov004_022f1a4c;
 
 void func_ov004_0228cb58(void);

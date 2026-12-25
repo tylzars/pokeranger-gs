@@ -19,8 +19,6 @@
 #include "registers.h"
 #include "types.h"
 
-char data_ov004_022b2098[20] = "char/yb5Multi.nsc.l";
-
 void func_ov004_0228460c(void) {
     if (func_ov004_0227d4c8() == -2) {
         return;
@@ -122,7 +120,7 @@ void func_ov004_02284810(void) {
 }
 
 void func_ov004_02284840(void) {
-    LoadFileToVram(data_ov004_022b2098, func_02075928);
+    LoadFileToVram("char/yb5Multi.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;

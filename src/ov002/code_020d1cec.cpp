@@ -11,14 +11,6 @@
 
 char data_ov002_02120908[] = "FieldScene.cpp";
 
-char data_ov002_02120898[16] = "LoadResource";
-char data_ov002_02120918[16] = "sGameOverSea";
-char data_ov002_02120928[12] = "sGameOver";
-char data_ov002_02120934[12] = "sRideRatys";
-char data_ov002_02120940[16] = "sSecSign%02d";
-char data_ov002_02120950[16] = "sLegSign%02d";
-char data_ov002_02120960[12] = "sRetNoSign";
-
 static inline BOOL func_ov002_020d1cec_inline6(s32 a) {
     BOOL b = a != 0;
     if (b) {
@@ -38,7 +30,7 @@ void CFieldScene::func_v10() {
     a += (~(u32) func_ov002_020d3758 ==
           func_ov000_020d0460((void (*)(void)) func_ov002_020d1b80, func_ov002_020d3758, 0)) *
          0x3a1;
-    data_020aa2d4->func_02002960(0, (void *) data_ov002_02120908, 233, (void *) data_ov002_02120898);
+    data_020aa2d4->func_02002960(0, (void *) data_ov002_02120908, 233, (void *) "LoadResource");
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x100010a);
     a -= (~(u32) func_ov002_020d3778 ==
@@ -73,9 +65,9 @@ void CFieldScene::func_v10() {
     BOOL h = u->mUnk_00_2;
     if (u->func_ov002_020d1cec_inline4() == 0 && !e->mUnk_08_3) {
         if (c->mUnk_05 == 1 || (u->mUnk_2e == 2 && u->mUnk_00_7)) {
-            func_0208cf78((u8 *) f, (s8 *) data_ov002_02120918, 32);
+            func_0208cf78((u8 *) f, (s8 *) "sGameOverSea", 32);
         } else {
-            func_0208cf78((u8 *) f, (s8 *) data_ov002_02120928, 32);
+            func_0208cf78((u8 *) f, (s8 *) "sGameOver", 32);
             data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
         }
         h = TRUE;
@@ -100,7 +92,7 @@ void CFieldScene::func_v10() {
             case 3:
                 v = data_020bd2ac.func_0204eff4();
                 data_020bd32c.func_0205c3a4_inline()->mUnk_30 = v;
-                mUnk_14->func_ov002_020d8568(data_ov002_02120934, FALSE, 0);
+                mUnk_14->func_ov002_020d8568("sRideRatys", FALSE, 0);
                 func_ov002_020d1cec_inline(7);
                 break;
             case 24:
@@ -110,17 +102,17 @@ void CFieldScene::func_v10() {
                 if (data_020bd2ac.func_0204efd4() >= 10) {
                     char j[32];
                     v = data_020bd2ac.func_0204efd4() - 10;
-                    OS_SPrintf(j, data_ov002_02120940, v);
+                    OS_SPrintf(j, "sSecSign%02d", v);
                     mUnk_14->func_ov002_020d8568(j, FALSE, 0);
                     func_ov002_020d1cec_inline(7);
                 } else if (data_020bd2ac.func_0204efd4() >= 5) {
                     char k[32];
                     v = data_020bd2ac.func_0204efd4() - 5;
-                    OS_SPrintf(k, data_ov002_02120950, v);
+                    OS_SPrintf(k, "sLegSign%02d", v);
                     mUnk_14->func_ov002_020d8568(k, FALSE, 0);
                     func_ov002_020d1cec_inline(7);
                 } else {
-                    mUnk_14->func_ov002_020d8568(data_ov002_02120960, FALSE, 0);
+                    mUnk_14->func_ov002_020d8568("sRetNoSign", FALSE, 0);
                     func_ov002_020d1cec_inline(7);
                 }
                 break;

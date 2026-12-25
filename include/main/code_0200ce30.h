@@ -180,9 +180,6 @@ struct Unk02002330_3 {
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
-extern char data_020a26d8[];
-extern char data_020a2704[];
-extern char data_020a2710[];
 extern struct Unk0200d07c data_020ab48c;
 extern void *data_020ab4b8;
 extern OSThread data_020ab4c8;

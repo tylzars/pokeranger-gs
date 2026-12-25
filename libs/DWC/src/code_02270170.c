@@ -6,9 +6,7 @@
 #include "wifi_id_and_backup_check.h"
 #include "code_0226fc98.h"
 
-char data_ov004_022b028c[] = "FREE bmwork";
 s32 func_ov004_022705fc(void);
-char data_ov004_022b027c[] = "ALLOC bmwork";
 BOOL func_ov004_022756e0(DWCWiFiInfo *a0);
 s32 func_ov004_0227205c(struct Unkov004_02270170 *a0, s32 a1);
 void func_ov004_02270a68(s32 a0);
@@ -109,17 +107,17 @@ s32 func_ov004_02270424(void) {
     }
     if (data_ov004_022ef364.mUnk_08->mUnk_1008 < 0x4e84) {
         if (data_ov004_022ef364.mUnk_08->mUnk_1008 == 0x4e22) {
-            p = f(data_ov004_022b027c, 0x71f);
+            p = f("ALLOC bmwork", 0x71f);
             if (p == NULL) {
                 data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e84;
                 return 2;
             }
             if (DWCi_AUTH_UpDateWiFiID(&data_ov004_022ef364.mUnk_0c, (u8 *) (((u32) p + 31) & ~31)) != 1) {
-                g(data_ov004_022b028c, p, 0);
+                g("FREE bmwork", p, 0);
                 data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e84;
                 return 15;
             }
-            g(data_ov004_022b028c, p, 0);
+            g("FREE bmwork", p, 0);
         }
         return 21;
     } else {
@@ -129,13 +127,13 @@ s32 func_ov004_02270424(void) {
                 data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e88;
                 return 16;
             case 0x4e8c:
-                p = f(data_ov004_022b027c, 0x700);
+                p = f("ALLOC bmwork", 0x700);
                 if (p == NULL) {
                     data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e8c;
                     return 17;
                 }
                 WriteNewWiFiInfoToNvram((void *) (((u32) p + 31) & ~31));
-                g(data_ov004_022b028c, p, 0);
+                g("FREE bmwork", p, 0);
                 data_ov004_022ef364.mUnk_08->mUnk_1008 = 0x4e8c;
                 return 17;
         }

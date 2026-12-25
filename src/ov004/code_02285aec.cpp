@@ -12,8 +12,6 @@
 #include "registers.h"
 #include "types.h"
 
-char data_ov004_022b212c[20] = "char/xb4Multi.nsc.l";
-
 void func_ov004_02285aec(void) {
     data_ov004_022f1a14 = 0;
     func_ov004_02285b28();
@@ -26,7 +24,7 @@ void func_ov004_02285aec(void) {
 s32 func_ov004_02285b28(void) {
     s32 v1;
 
-    LoadFileToVram(data_ov004_022b212c, func_02075928);
+    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;

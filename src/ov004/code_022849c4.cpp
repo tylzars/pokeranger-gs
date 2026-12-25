@@ -10,8 +10,6 @@
 #include "registers.h"
 #include "types.h"
 
-char data_ov004_022b20ac[20] = "char/yb5Multi.nsc.l";
-
 void func_ov004_022849c4(void) {
     s32 v1;
 
@@ -31,7 +29,7 @@ void func_ov004_022849f8(void) {
 }
 
 void func_ov004_02284a34(void) {
-    LoadFileToVram(data_ov004_022b20ac, func_02075928);
+    LoadFileToVram("char/yb5Multi.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

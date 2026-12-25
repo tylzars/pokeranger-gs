@@ -30,8 +30,6 @@
 struct Unkov004_022f19e8 data_ov004_022f19e8;
 
 const Rect data_ov004_022af952[3] = {{8, 0x24, 0xf8, 0x44}, {8, 0x50, 0xf8, 0x70}, {8, 0x7c, 0xf8, 0x9c}};
-char data_ov004_022b2040[24] = "char/jbBgOption.ncg.l";
-char data_ov004_022b2058[24] = "char/jb5OptMenu.nsc.l";
 
 void func_ov004_022836f8(void) {
     OamEntry *v1;
@@ -62,8 +60,8 @@ void func_ov004_022837c0(void) {
     s32 v12;
     u8 *v11;
 
-    LoadFileToVram(data_ov004_022b2040, func_02075c28);
-    LoadFileToVram(data_ov004_022b2058, func_02075928);
+    LoadFileToVram("char/jbBgOption.ncg.l", func_02075c28);
+    LoadFileToVram("char/jb5OptMenu.nsc.l", func_02075928);
     data_ov004_022f19e8.mUnk_04 = LoadFile(BuildFilePathWithLanguage(b20), 0, 4);
     v11 = (u8 *) LoadFile(BuildFilePathWithLanguage(b43), 0, 4);
     DWCi_BM_GetWiFiInfo(&b0);

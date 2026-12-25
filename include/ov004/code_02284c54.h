@@ -16,8 +16,6 @@ struct Unkov004_022f1a04 {
     /* 1 */ u8 mUnk_01;
 };
 
-extern char data_ov004_022b20c0[];
-extern char data_ov004_022b20d4[];
 extern struct Unkov004_022f1a04 data_ov004_022f1a04;
 extern u8 gChildWaitResult;
 

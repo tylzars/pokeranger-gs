@@ -137,6 +137,5 @@ public:
 };
 
 extern s32 data_ov002_0212cc64[];
-extern char data_ov002_021254fc[];
 
 void func_ov002_02113020(struct Unk0200cef8 *a0);

@@ -129,7 +129,3 @@ public:
     /* 278 */ s32 mUnk_278;
     /* 27c */ s32 mUnk_27c;
 };
-
-extern char data_ov003_0211cf2c[];
-extern char data_ov003_0211cf38[];
-extern char data_ov003_0211cf3c[];

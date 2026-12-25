@@ -27,8 +27,6 @@
 #include "types.h"
 #include "mi_memory.h"
 
-char data_ov004_022b20c0[20] = "char/jb5Move.nsc.l";
-char data_ov004_022b20d4[20] = "char/yb5Multi.nsc.l";
 struct Unkov004_022f1a04 data_ov004_022f1a04;
 
 void func_ov004_02284c54(void) {
@@ -95,7 +93,7 @@ void func_ov004_02284d60(void) {
 }
 
 void func_ov004_02284e30(void) {
-    LoadFileToVram(data_ov004_022b20c0, func_02075928);
+    LoadFileToVram("char/jb5Move.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
@@ -218,7 +216,7 @@ void func_ov004_02285158(void) {
 }
 
 void func_ov004_022851a4(void) {
-    LoadFileToVram(data_ov004_022b20d4, func_02075928);
+    LoadFileToVram("char/yb5Multi.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

@@ -23,7 +23,6 @@
 const u8 data_ov004_022afa24[4] = " 1";
 const u8 data_ov004_022afa28[16] = {8,    0x17, 0x26, 0x35, 0x44, 0x53, 0x62, 0x71,
                                     0x80, 0x8f, 0x9e, 0xad, 0xbc, 0xcb, 0xda, 0xe9};
-char data_ov004_022b21b0[24] = "char/ybObjMain.ncl.l";
 
 Edit *gEdit;
 
@@ -59,7 +58,7 @@ void func_ov004_02287854(void) {
     HideSubScreenMessage();
     DeleteOamEntry(gEdit->mOamEntry);
     func_ov004_02296e60(0);
-    LoadFileToVram(data_ov004_022b21b0, GX_LoadOBJPltt);
+    LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
     ClearDispcntBits(1, 1);
     ClearDispcntBits(0, 0x15);
     func_ov004_02281bbc(&b4, &b0);

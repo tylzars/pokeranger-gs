@@ -94,10 +94,6 @@ struct Unkov003_02107494W_2 *func_ov003_02107494(s32 a0, struct Unkov003_0210749
     return v9;
 }
 
-char data_ov003_0211cf2c[12] = "%s%s%s%s%s";
-char data_ov003_0211cf38[4] = " ";
-char data_ov003_0211cf3c[4] = ", ";
-
 void UnkStruct_02107494::func_ov003_021075b4() {
     struct Unkov003_02126550 *v1 = &data_ov003_02126550;
     s32 v2;
@@ -125,54 +121,44 @@ void UnkStruct_02107494::func_ov003_021075b4() {
     switch (data_020bd32c.func_0205eb40()) {
         case 1:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v4, data_ov003_0211cf38, v5, data_ov003_0211cf38,
-                           v3->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(b12, "%s%s%s%s%s", v4, " ", v5, " ", v3->func_0200918c(0x1000000, 0x10));
             } else {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v4, data_ov003_0211cf38, v5, data_ov003_0211cf38,
-                           v3->func_0200918c(0x1000000, 0xf));
+                OS_SPrintf(b12, "%s%s%s%s%s", v4, " ", v5, " ", v3->func_0200918c(0x1000000, 0xf));
             }
             break;
         case 2:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v5, data_ov003_0211cf38, v4, data_ov003_0211cf38,
-                           v3->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v3->func_0200918c(0x1000000, 0x10));
             } else {
                 v6 = v3->func_0200918c(0x1000000, 0xf);
                 if (v1->mUnk_08 == 10 || v1->mUnk_08 == 11) {
-                    OS_SPrintf(b12, data_ov003_0211cf2c, v5, data_ov003_0211cf3c, v4, data_ov003_0211cf38, v6);
+                    OS_SPrintf(b12, "%s%s%s%s%s", v5, ", ", v4, " ", v6);
                 } else {
-                    OS_SPrintf(b12, data_ov003_0211cf2c, v5, data_ov003_0211cf38, v4, data_ov003_0211cf38, v6);
+                    OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v6);
                 }
             }
             break;
         case 3:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v5, data_ov003_0211cf38, v4, data_ov003_0211cf38,
-                           v3->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v3->func_0200918c(0x1000000, 0x10));
             } else {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v5, data_ov003_0211cf38, v4, data_ov003_0211cf38,
-                           v3->func_0200918c(0x1000000, 0xf));
+                OS_SPrintf(b12, "%s%s%s%s%s", v5, " ", v4, " ", v3->func_0200918c(0x1000000, 0xf));
             }
             break;
         case 4:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v3->func_0200918c(0x1000000, 0x10), data_ov003_0211cf38, v5,
-                           data_ov003_0211cf38, v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0x10), " ", v5, " ", v4);
             } else {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v3->func_0200918c(0x1000000, 0xf), data_ov003_0211cf38, v5,
-                           data_ov003_0211cf38, v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0xf), " ", v5, " ", v4);
             }
             break;
         case 5:
             if (v1->mUnk_14[0].mUnk_00 > 1) {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v3->func_0200918c(0x1000000, 0x10), data_ov003_0211cf38, v5,
-                           data_ov003_0211cf38, v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0x10), " ", v5, " ", v4);
             } else if (v1->mUnk_08 == 10 || v1->mUnk_08 == 11) {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v3->func_0200918c(0x1000000, 0xf), data_ov003_0211cf38, v5,
-                           data_ov003_0211cf3c, v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0xf), " ", v5, ", ", v4);
             } else {
-                OS_SPrintf(b12, data_ov003_0211cf2c, v3->func_0200918c(0x1000000, 0xf), data_ov003_0211cf38, v5,
-                           data_ov003_0211cf38, v4);
+                OS_SPrintf(b12, "%s%s%s%s%s", v3->func_0200918c(0x1000000, 0xf), " ", v5, " ", v4);
             }
             break;
     }

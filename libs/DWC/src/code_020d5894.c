@@ -29,7 +29,7 @@ void func_ov027_020d5894(WirelessMessage *a0) {
         case 7:
             if (data_ov027_020eacb4->mUnk_135f == 1 || data_ov027_020eacb4->mUnk_135e == 1 ||
                 func_ov027_020d5f04() >= data_ov027_020eacb4->mUnk_1350 || a0->mPeerBytes[0] != func_ov027_020d2cac() ||
-                memcmp(data_ov027_020ea9e4, &a0->mPeerBytes[1], 3) != 0) {
+                memcmp("DP", &a0->mPeerBytes[1], 3) != 0) {
                 v12 = WM_Disconnect(0, a0->mLength);
                 if (v12 == 2) {
                     return;
@@ -58,5 +58,3 @@ void func_ov027_020d5894(WirelessMessage *a0) {
             break;
     }
 }
-
-char data_ov027_020ea9e4[4] = "DP";

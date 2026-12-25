@@ -21,9 +21,6 @@
 #include "code_02076ecc.h"
 
 const char data_ov004_022afef4[4] = "dwc";
-char data_ov004_022b2c90[24] = "rom:/dwc/utility.bin";
-char data_ov004_022b2ca8[8] = "%s:/";
-char data_ov004_022b2cb0[8] = "rom:/";
 
 DwcArchive *gDwcArchive;
 
@@ -37,7 +34,7 @@ void func_ov004_022959c0(void) {
 
     gDwcArchive = (DwcArchive *) func_ov004_022975e8(sizeof(DwcArchive), 4);
     FS_InitFile(&v6);
-    if (FS_OpenFile(&v6, data_ov004_022b2c90) == 0) {
+    if (FS_OpenFile(&v6, "rom:/dwc/utility.bin") == 0) {
         func_020793c0();
     }
     gDwcArchive->mLockId = OS_GetLockID();
@@ -58,12 +55,12 @@ void func_ov004_022959c0(void) {
     gDwcArchive->mTables = func_ov004_022975e8(v5, 4);
     func_0207cee0(&gDwcArchive->mArchive, gDwcArchive->mTables, v5);
     gDwcArchive->mStack = CreateFilledPointerStack(0x20, gDwcArchive->mStackStorage, 4);
-    OS_SPrintf(v1, data_ov004_022b2ca8, data_ov004_022afef4);
+    OS_SPrintf(v1, "%s:/", data_ov004_022afef4);
     FS_ChangeDir(v1);
 }
 
 void ReleaseDwcArchive(void) {
-    FS_ChangeDir(data_ov004_022b2cb0);
+    FS_ChangeDir("rom:/");
     func_0207d004(&gDwcArchive->mArchive);
     FS_UnloadArchive(&gDwcArchive->mArchive);
     func_0207cd2c(&gDwcArchive->mArchive);

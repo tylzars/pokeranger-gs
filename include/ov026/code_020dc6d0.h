@@ -78,14 +78,6 @@ struct Unkov026_020de3ac {
 };
 
 extern s32 data_ov026_020e69c4[];
-extern char data_ov026_020e6a74[];
-extern char data_ov026_020e6a84[];
-extern char data_ov026_020e6a94[];
-extern char data_ov026_020e6a98[];
-extern char data_ov026_020e6a9c[];
-extern char data_ov026_020e6aac[];
-extern char data_ov026_020e6ab8[];
-extern char data_ov026_020e6abc[];
 
 void func_ov026_020de358(CMultiPlayCaptureInfo *a0);
 void func_ov026_020de35c(struct Unkov026_020de35cY *a0, struct Unkov026_020de35cX a1);

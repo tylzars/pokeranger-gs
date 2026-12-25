@@ -332,14 +332,6 @@ void CMultiPlayQuestStartScene::func_v23() {
 }
 
 s32 data_ov026_020e69c4[7] = {0x42, 0x62, 0x62, 0x62, 0x62, 0x62, 0x62};
-char data_ov026_020e6a74[16] = "            ";
-char data_ov026_020e6a84[16] = "%s%s%d%s%s%s";
-char data_ov026_020e6a94[4] = " ";
-char data_ov026_020e6a98[4] = "!";
-char data_ov026_020e6a9c[16] = "%s%s%d%s%s%s%s";
-char data_ov026_020e6aac[12] = "%s%s%d%s%s";
-char data_ov026_020e6ab8[4] = "%s";
-char data_ov026_020e6abc[12] = "%s%d%s%s%s";
 
 void CMultiPlayQuestStartScene::func_v24() {
     UnkStruct_020422a4 *v1;
@@ -482,7 +474,7 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
     char *v3;
 
     v2 = func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x1000112, 8);
-    v3 = data_ov026_020e6a74;
+    v3 = "            ";
     if (a3 == 0) {
         v1 = func_0200918c(mUnk_2398, (struct Unk02026704Y *) 0x1000112, a2 + 5);
         func_02016fb8((struct Unk02016c84Y *) &mUnk_10, 0, 7, 0);
@@ -502,28 +494,25 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
         case 1:
         case 3:
             if (a3 == 0) {
-                OS_SPrintf(a1, data_ov026_020e6a84, v2, data_ov026_020e6a94, a4, data_ov026_020e6a94, v1,
-                           data_ov026_020e6a98);
+                OS_SPrintf(a1, "%s%s%d%s%s%s", v2, " ", a4, " ", v1, "!");
             } else {
                 char b1[128];
 
                 if (a2 != 0) {
-                    OS_SPrintf(b1, data_ov026_020e6a9c, v2, data_ov026_020e6a94, a4, data_ov026_020e6a94, v1, v3,
-                               data_ov026_020e6a98);
+                    OS_SPrintf(b1, "%s%s%d%s%s%s%s", v2, " ", a4, " ", v1, v3, "!");
                 } else {
-                    OS_SPrintf(b1, data_ov026_020e6aac, v2, data_ov026_020e6a94, a4, v3, data_ov026_020e6a98);
+                    OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
                 }
                 mUnk_241c = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 7, mUnk_241c, 0xc4, 1);
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 9, mUnk_241c, 0xc4, 1);
-                OS_SPrintf(a1, data_ov026_020e6ab8, b1);
+                OS_SPrintf(a1, "%s", b1);
             }
             break;
         case 2:
         case 4:
             if (a3 == 0) {
-                OS_SPrintf(a1, data_ov026_020e6a84, v2, data_ov026_020e6a94, a4, data_ov026_020e6a94, v1,
-                           data_ov026_020e6a98);
+                OS_SPrintf(a1, "%s%s%d%s%s%s", v2, " ", a4, " ", v1, "!");
             } else {
                 char b1[128];
 
@@ -531,23 +520,23 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                     char b2[128];
                     s32 v4;
 
-                    OS_SPrintf(b1, data_ov026_020e6a84, v2, data_ov026_020e6a94, a4, v3, v1, data_ov026_020e6a98);
+                    OS_SPrintf(b1, "%s%s%d%s%s%s", v2, " ", a4, v3, v1, "!");
                     v4 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0);
-                    OS_SPrintf(b2, data_ov026_020e6ab8, v1);
+                    OS_SPrintf(b2, "%s", v1);
                     mUnk_241c =
                         v4 / 2 + 0x60 - func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b2, 0);
                 } else {
-                    OS_SPrintf(b1, data_ov026_020e6aac, v2, data_ov026_020e6a94, a4, v3, data_ov026_020e6a98);
+                    OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
                     mUnk_241c = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
                 }
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 7, mUnk_241c, 0xc4, 1);
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 9, mUnk_241c, 0xc4, 1);
-                OS_SPrintf(a1, data_ov026_020e6ab8, b1);
+                OS_SPrintf(a1, "%s", b1);
             }
             break;
         case 5:
             if (a3 == 0) {
-                OS_SPrintf(a1, data_ov026_020e6abc, v2, a4, data_ov026_020e6a94, v1, data_ov026_020e6a98);
+                OS_SPrintf(a1, "%s%d%s%s%s", v2, a4, " ", v1, "!");
             } else {
                 char b1[128];
 
@@ -555,18 +544,18 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
                     char b2[128];
                     s32 v4;
 
-                    OS_SPrintf(b1, data_ov026_020e6a84, v2, data_ov026_020e6a94, a4, v3, v1, data_ov026_020e6a98);
+                    OS_SPrintf(b1, "%s%s%d%s%s%s", v2, " ", a4, v3, v1, "!");
                     v4 = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0);
-                    OS_SPrintf(b2, data_ov026_020e6ab8, v1);
+                    OS_SPrintf(b2, "%s", v1);
                     mUnk_241c =
                         v4 / 2 + 0x60 - func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b2, 0);
                 } else {
-                    OS_SPrintf(b1, data_ov026_020e6aac, v2, data_ov026_020e6a94, a4, v3, data_ov026_020e6a98);
+                    OS_SPrintf(b1, "%s%s%d%s%s", v2, " ", a4, v3, "!");
                     mUnk_241c = func_0206ac44(func_02008fb8(&data_020aa750, 0x1000115), -1, (u8 *) b1, 0) / 2 + 0x60;
                 }
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 7, mUnk_241c, 0xc4, 1);
                 func_020175b4((struct Unk02016c84Y *) &mUnk_10, 0, 9, mUnk_241c, 0xc4, 1);
-                OS_SPrintf(a1, data_ov026_020e6ab8, b1);
+                OS_SPrintf(a1, "%s", b1);
             }
             break;
     }

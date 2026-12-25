@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-extern char data_ov004_022b2330[];
 extern u8 gExchangeKeyShowNext;
 
 void func_ov004_0228ba3c(void);

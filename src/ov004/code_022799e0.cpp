@@ -26,16 +26,13 @@
 struct Unkov004_022b1874 data_ov004_022b1874 = {
     0x01000000,          func_ov004_0227a05c,
     func_ov004_0227a08c, {0, 0xb000a8c0, 0x00ffffff, 0xc800a8c0, 0x2000a8c0, 0, 0x1000, 0x1000},
-    data_ov004_022b18d4, {4, 0, 0}};
+    "NINTENDO-DS",       {4, 0, 0}};
 #include "code_022a9fb4.h"
 
 u8 data_ov004_022f094c[0x7f8];
 
-char data_ov004_022b18d4[] = "NINTENDO-DS";
-
 #pragma thumb on
 
-char data_ov004_022b18cc[8] = "******";
 void (*data_ov004_022f0490)(s32 a0, s32 a1);
 s32 data_ov004_022f0494[4];
 OSMutex data_ov004_022f04a4;
@@ -736,7 +733,7 @@ s32 func_ov004_0227a3d4(struct Unkov004_0227a3d4 *a0, struct Unkov004_0227a3d4 *
         for (i = 0; i < a1->mUnk_00; i++, e2++) {
             memcpy(b2, e2->mUnk_04, 0x20);
             b2[e2->mUnk_00] = 0;
-            if (memcmp(b2, data_ov004_022b18cc, strlen(data_ov004_022b18cc)) == 0 && e2->mUnk_2e == 0) {
+            if (memcmp(b2, "******", strlen("******")) == 0 && e2->mUnk_2e == 0) {
                 v5 = 1;
                 break;
             }
@@ -744,8 +741,8 @@ s32 func_ov004_0227a3d4(struct Unkov004_0227a3d4 *a0, struct Unkov004_0227a3d4 *
         for (v3 = 0; v3 < a0->mUnk_00; v3++, e1++) {
             memcpy(b2, e1->mUnk_04, 0x20);
             b2[e1->mUnk_00] = 0;
-            if (strlen((char *) b2) == strlen(data_ov004_022b18cc) &&
-                memcmp(b2, data_ov004_022b18cc, strlen(data_ov004_022b18cc)) == 0 && e1->mUnk_2e == 0) {
+            if (strlen((char *) b2) == strlen("******") && memcmp(b2, "******", strlen("******")) == 0 &&
+                e1->mUnk_2e == 0) {
                 v4 = 1;
                 break;
             }

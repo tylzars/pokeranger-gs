@@ -48,6 +48,3 @@ public:
     /* 6c */ CFieldActor *mUnk_6c;
     /* 70 */ CFieldActor *mUnk_70;
 };
-
-extern char data_ov002_02121498[];
-extern char data_ov002_021214e4[];

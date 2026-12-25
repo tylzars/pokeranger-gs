@@ -9,10 +9,6 @@
 
 s32 func_ov004_02271ad4(struct Unkov004_02270170 *a0, char *a1, const void *a2, s32 a3);
 s32 data_ov004_022ef38c;
-char data_ov004_022b0300[] = "login";
-char data_ov004_022b0310[] = "Y";
-char data_ov004_022b02f8[] = "action";
-char data_ov004_022b02ec[] = "acctcreate";
 s32 func_ov004_022736e8(char *a0);
 s32 func_ov004_02272354(struct Unkov004_02270170 *a0, const char *a1, char *a2, u32 a3);
 char *func_ov004_022722fc(struct Unkov004_02270170 *a0, const char *a1);
@@ -78,11 +74,11 @@ s32 func_ov004_022708c4(struct Unkov004_02270170 *a0, char *a1, u16 *a2) {
     struct Unkov004_022705fcB b0;
 
     if (data_ov004_022ef364.mUnk_0c.mAttestedUserId == 0) {
-        if (func_ov004_02271ad4(a0, data_ov004_022b02f8, data_ov004_022b02ec, strlen(data_ov004_022b02ec)) != 0) {
+        if (func_ov004_02271ad4(a0, "action", "acctcreate", strlen("acctcreate")) != 0) {
             return 8;
         }
     } else {
-        if (func_ov004_02271ad4(a0, data_ov004_022b02f8, data_ov004_022b0300, strlen(data_ov004_022b0300)) != 0) {
+        if (func_ov004_02271ad4(a0, "action", "login", strlen("login")) != 0) {
             return 8;
         }
         if (func_ov004_02271ad4(a0, "gsbrcd", a1, strlen(a1)) != 0) {
@@ -98,7 +94,7 @@ s32 func_ov004_022708c4(struct Unkov004_02270170 *a0, char *a1, u16 *a2) {
         return 8;
     }
     if (data_ov004_022ef364.mUnk_04 == 1) {
-        if (func_ov004_02271ad4(a0, "iswfc", data_ov004_022b0310, strlen(data_ov004_022b0310)) != 0) {
+        if (func_ov004_02271ad4(a0, "iswfc", "Y", strlen("Y")) != 0) {
             return 8;
         }
     }

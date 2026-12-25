@@ -23,10 +23,6 @@
 #include "vram_load_2d_graphics.h"
 #include "code_02075988.h"
 
-char data_ov004_022b239c[24] = "char/jbBgStep3.ncg.l";
-char data_ov004_022b23b4[24] = "char/ybBgStep3.ncl.l";
-char data_ov004_022b23cc[20] = "char/xb4Multi.nsc.l";
-
 void func_ov004_0228c6c0(void) {
     gApScanKind.mUnk_02 = 0;
     gApScanKind.mUnk_00 = 0;
@@ -43,9 +39,9 @@ void func_ov004_0228c6c0(void) {
 }
 
 void func_ov004_0228c728(void) {
-    LoadFileToVram(data_ov004_022b239c, func_02075c28);
-    LoadFileToVram(data_ov004_022b23b4, GX_LoadBGPltt);
-    LoadFileToVram(data_ov004_022b23cc, func_02075928);
+    LoadFileToVram("char/jbBgStep3.ncg.l", func_02075c28);
+    LoadFileToVram("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    LoadFileToVram("char/xb4Multi.nsc.l", func_02075928);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;

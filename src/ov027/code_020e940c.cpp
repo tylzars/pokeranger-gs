@@ -7,10 +7,6 @@
 
 Unk020eadd8 data_ov027_020eadd8;
 
-char data_ov027_020eac3c[8] = "B3RE";
-char data_ov027_020eac44[20] = "wTsHgjBDqKmdyNhW";
-char data_ov027_020eac58[28] = "chapter_archive_%02d.fsa";
-
 s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
     if (mUnk_8d4 != 0) {
         mUnk_8d4 = 0;
@@ -46,8 +42,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
         case 0:
             data_ov027_020eadd8.mUnk_00 = 0;
             data_ov027_020eadd8.mUnk_08 = 0;
-            if (!(BOOL) func_ov004_022768f0((s32(*)()) func_ov027_020e9d28, (s32) data_ov027_020eac3c,
-                                            (s32) data_ov027_020eac44)) {
+            if (!(BOOL) func_ov004_022768f0((s32(*)()) func_ov027_020e9d28, (s32) "B3RE", (s32) "wTsHgjBDqKmdyNhW")) {
                 return 8;
             }
             mUnk_8b0 = 1;
@@ -128,7 +123,7 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
                 Unk020e8de0B *p;
                 s32 n;
 
-                OS_SPrintf(v, data_ov027_020eac58, i + 1);
+                OS_SPrintf(v, "chapter_archive_%02d.fsa", i + 1);
                 n = mUnk_8ac;
                 j = 0;
                 if (n > 0) {

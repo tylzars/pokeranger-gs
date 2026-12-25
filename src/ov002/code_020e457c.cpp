@@ -14,9 +14,6 @@
 #include "main/code_0201c47c.h"
 #include "main/code_02022580.h"
 
-char data_ov002_021213f8[8] = "Proc";
-char data_ov002_02121480[24] = "FieldTeleportState.cpp";
-
 static inline void func_ov002_020e457c_inline(s32 a) {
     if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_1) {
         func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, a, 7);
@@ -234,7 +231,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
             s32 x;
 
             data_020aa2d4->func_020028bc();
-            data_020aa2d4->func_02002960(0, (void *) data_ov002_02121480, 0x1f3, (void *) data_ov002_021213f8);
+            data_020aa2d4->func_02002960(0, (void *) "FieldTeleportState.cpp", 0x1f3, (void *) "Proc");
             func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);
             func_0200e978((struct Unk0200e724Z *) &a->mUnk_1ea4);
             a->func_v7(mUnk_5c, mUnk_60, 0);
@@ -293,7 +290,7 @@ void CFieldTeleportState::func_v1(CFieldContext *a, s32 b) {
                                         a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
             data_020b617c.func_02021d6c(0x152);
-            data_020aa2d4->func_02002960(1, (void *) data_ov002_02121480, 0x251, (void *) data_ov002_021213f8);
+            data_020aa2d4->func_02002960(1, (void *) "FieldTeleportState.cpp", 0x251, (void *) "Proc");
             mUnk_64 = 0;
             mUnk_04 = 14;
             break;

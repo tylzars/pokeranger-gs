@@ -36,7 +36,6 @@
 #include "code_0208e2dc.h"
 
 const u16 data_ov004_022afaee[9] = {0, 0x60, 0xe0, 0x140, 0x1c0, 0x240, 0x2a0, 0x320, 0x3a0};
-char data_ov004_022b22b0[24] = "char/ybObjMain.ncl.l";
 
 extern "C" void UpdateJb3ListRelease(void) {
     s32 i;
@@ -68,7 +67,7 @@ extern "C" void UpdateJb3ListRelease(void) {
     for (i = 0; i < 2; i++) {
         DeleteLoadedFile((&data_ov004_022f1a2c.mUnk_08->mUnk_0c)[i]);
     }
-    LoadFileToVram(data_ov004_022b22b0, GX_LoadOBJPltt);
+    LoadFileToVram("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
     ClearDispcntBits(1, 1);
     ClearDispcntBits(0, 0x1d);
     reg_G2_BG0OFS = 0;

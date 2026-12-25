@@ -16,10 +16,6 @@ struct Unkov004_022afa0c {
 };
 
 extern const struct Unkov004_022afa0c data_ov004_022afa0c;
-extern char data_ov004_022b2158[];
-extern char data_ov004_022b216c[];
-extern char data_ov004_022b2184[];
-extern char data_ov004_022b219c[];
 extern Edit *gEdit;
 
 void func_ov004_0228727c(void);

@@ -26,10 +26,6 @@
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
 
-char data_ov003_0211c2c4[12] = "%s%s%s%s%s";
-char data_ov003_0211c2d0[4] = " ";
-char data_ov003_0211c2d4[4] = ", ";
-
 void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     u16 c;
     UnkStruct_020aa770 *g;
@@ -69,55 +65,45 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     switch (data_020bd32c.func_0205eb40()) {
         case 1:
             if (func_ov003_020f3c0c(b) > 1) {
-                OS_SPrintf(f, data_ov003_0211c2c4, d, data_ov003_0211c2d0, e, data_ov003_0211c2d0,
-                           g->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->func_0200918c(0x1000000, 0x10));
             } else {
-                OS_SPrintf(f, data_ov003_0211c2c4, d, data_ov003_0211c2d0, e, data_ov003_0211c2d0,
-                           g->func_0200918c(0x1000000, 0xf));
+                OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->func_0200918c(0x1000000, 0xf));
             }
             break;
         case 2:
             if (func_ov003_020f3c0c(b) > 1) {
-                OS_SPrintf(f, data_ov003_0211c2c4, e, data_ov003_0211c2d0, d, data_ov003_0211c2d0,
-                           g->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->func_0200918c(0x1000000, 0x10));
             } else {
                 const char *k = g->func_0200918c(0x1000000, 0xf);
 
                 if (h->mUnk_18 == 10 || h->mUnk_18 == 11) {
-                    OS_SPrintf(f, data_ov003_0211c2c4, e, data_ov003_0211c2d4, d, data_ov003_0211c2d0, k);
+                    OS_SPrintf(f, "%s%s%s%s%s", e, ", ", d, " ", k);
                 } else {
-                    OS_SPrintf(f, data_ov003_0211c2c4, e, data_ov003_0211c2d0, d, data_ov003_0211c2d0, k);
+                    OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", k);
                 }
             }
             break;
         case 3:
             if (func_ov003_020f3c0c(b) > 1) {
-                OS_SPrintf(f, data_ov003_0211c2c4, e, data_ov003_0211c2d0, d, data_ov003_0211c2d0,
-                           g->func_0200918c(0x1000000, 0x10));
+                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->func_0200918c(0x1000000, 0x10));
             } else {
-                OS_SPrintf(f, data_ov003_0211c2c4, e, data_ov003_0211c2d0, d, data_ov003_0211c2d0,
-                           g->func_0200918c(0x1000000, 0xf));
+                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->func_0200918c(0x1000000, 0xf));
             }
             break;
         case 4:
             if (func_ov003_020f3c0c(b) > 1) {
-                OS_SPrintf(f, data_ov003_0211c2c4, g->func_0200918c(0x1000000, 0x10), data_ov003_0211c2d0, e,
-                           data_ov003_0211c2d0, d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0x10), " ", e, " ", d);
             } else {
-                OS_SPrintf(f, data_ov003_0211c2c4, g->func_0200918c(0x1000000, 0xf), data_ov003_0211c2d0, e,
-                           data_ov003_0211c2d0, d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0xf), " ", e, " ", d);
             }
             break;
         case 5:
             if (func_ov003_020f3c0c(b) > 1) {
-                OS_SPrintf(f, data_ov003_0211c2c4, g->func_0200918c(0x1000000, 0x10), data_ov003_0211c2d0, e,
-                           data_ov003_0211c2d0, d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0x10), " ", e, " ", d);
             } else if (h->mUnk_18 == 10 || h->mUnk_18 == 11) {
-                OS_SPrintf(f, data_ov003_0211c2c4, g->func_0200918c(0x1000000, 0xf), data_ov003_0211c2d0, e,
-                           data_ov003_0211c2d4, d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0xf), " ", e, ", ", d);
             } else {
-                OS_SPrintf(f, data_ov003_0211c2c4, g->func_0200918c(0x1000000, 0xf), data_ov003_0211c2d0, e,
-                           data_ov003_0211c2d0, d);
+                OS_SPrintf(f, "%s%s%s%s%s", g->func_0200918c(0x1000000, 0xf), " ", e, " ", d);
             }
             break;
     }

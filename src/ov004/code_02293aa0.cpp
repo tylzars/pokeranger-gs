@@ -19,7 +19,6 @@
 u8 data_ov004_022b2a98[44] = "StartParent - new child (aid %x) connected\n";
 u8 data_ov004_022b2ac4[44] = "StartParent - child (aid %x) disconnected\n";
 u8 data_ov004_022b2b10[48] = "DWCi_MOV_WH_StateInStartParentKeyShare failed\n";
-char data_ov004_022b2af0[] = "unknown indicate, state = %d\n";
 
 s32 func_ov004_02293aa0(void) {
     s32 v1;
@@ -171,7 +170,7 @@ void func_ov004_02293c50(struct Unkov004_02293c50 *a0) {
             if (v11 == 0) {
                 return;
             }
-            v11(0x8000000, (const char *) data_ov004_022b2af0, v4);
+            v11(0x8000000, "unknown indicate, state = %d\n", v4);
             return;
     }
 }
@@ -244,7 +243,7 @@ void func_ov004_02293e58(struct Unkov004_02293e58 *a0) {
         case 13:
         default:
             if (gWhPrintFunction.mUnk_00 != 0) {
-                gWhPrintFunction.mUnk_00(0x8000000, (const char *) data_ov004_022b2af0, v5);
+                gWhPrintFunction.mUnk_00(0x8000000, "unknown indicate, state = %d\n", v5);
             }
             return;
     }
