@@ -29,19 +29,19 @@ void func_ov015_020d145c(CQuestScene *a0, s32 a1) {
                   3, 1, 0);
     switch (a1) {
         case 0:
-            ((s32(*)(...)) func_02016c84)((struct Unk02016c84Y *) &a0->mUnk_18, 0, 0, 0);
+            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 0, 0);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 1, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 2, 7);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 4, 9);
             break;
         case 1:
-            ((s32(*)(...)) func_02016c84)((struct Unk02016c84Y *) &a0->mUnk_18, 0, 0, 1);
+            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 0, 1);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 1, 3);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 2, 7);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 4, 0xa);
             break;
         case 2:
-            ((s32(*)(...)) func_02016c84)((struct Unk02016c84Y *) &a0->mUnk_18, 0, 0, 1);
+            func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 0, 1);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 1, 4);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 2, 6);
             func_02016c84((struct Unk02016c84Y *) &a0->mUnk_18, 0, 4, 0xb);
@@ -248,23 +248,23 @@ void func_ov015_020d15f8(struct Unkov015_020d15f8 *a0) {
     v1 = a0->mUnk_18.mUnk_74.mUnk_14.mUnk_20.mUnk_23e4;
     switch (v1) {
         case 2:
-            ((s32(*)(...)) func_02016900)(&a0->mUnk_18, 1, 3);
+            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 3);
             func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 4);
             break;
         case 3:
-            ((s32(*)(...)) func_02016900)(&a0->mUnk_18, 1, 7);
+            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 7);
             break;
         case 4:
-            ((s32(*)(...)) func_02016900)(&a0->mUnk_18, 1, 9);
+            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 9);
             break;
         case 5:
-            ((s32(*)(...)) func_02016900)(&a0->mUnk_18, 1, 0xb);
+            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0xb);
             break;
         case 6:
-            ((s32(*)(...)) func_02016900)(&a0->mUnk_18, 1, 0xd);
+            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0xd);
             break;
         case 7:
-            ((s32(*)(...)) func_02016900)(&a0->mUnk_18, 1, 0xf);
+            func_02016900((struct Unk02016900 *) &a0->mUnk_18, 1, 0xf);
             break;
         case 9:
             break;
@@ -465,5 +465,5 @@ void func_ov015_020d1800(struct Unkov015_020d1800 *a0) {
                   (void *) (s32) func_0200918c((void *) v1, (struct Unk02026704Y *) 0x100010b, v2->mUnk_00), 0x23, 1, 1,
                   1, 0);
     a0->mUnk_24a4 = ((struct Unk0203f478B_2 *) data_020b7954.func_0203f478(v2->mUnk_04))->mUnk_1a;
-    ((s32(*)(...)) func_ov015_020d15f8)(a0);
+    func_ov015_020d15f8((struct Unkov015_020d15f8 *) a0);
 }

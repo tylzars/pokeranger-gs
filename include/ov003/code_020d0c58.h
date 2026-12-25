@@ -113,7 +113,8 @@ public:
     /* a */ u8 mUnk_0a;
     /* b */ u8 mUnk_0b;
     /* c */ u8 mUnk_0c;
-    /* d */ u8 pad_0d[0x3];
+    /* d */ u8 pad_0d[0x1];
+    /* e */ s16 mUnk_0e;
 };
 
 struct Unkov003_020d0c58 {

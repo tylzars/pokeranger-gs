@@ -353,7 +353,7 @@ void func_0200c738(struct Unkov002_02113460Y *a0, u8 *a1, s32 a2, s32 a3, s32 a4
     if (a3 != 0) {
         a0->mUnk_14 = 0;
     } else {
-        a3 = (*(s32(**)(...)) & data_020a9808)(a0->mUnk_0c, 0, 0);
+        a3 = data_020a9808(a0->mUnk_0c, 0, 0);
         a0->mUnk_14 = 1;
     }
     if (a3 != 0) {
@@ -458,29 +458,14 @@ void func_0200c8b0(struct Unk0200c8b0Z *a0, s32 a1) {
     (*(s32 *) &data_020ab224) = func_0200c9e4((struct Unk020ab234 *) a0, (s32) &sp4, (s32) 1);
 }
 
-s32 func_0200c988(s32 a0) {
-    u32 v2;
-
-    u32 v1 = a0;
-    v2 = (s32) a0 + 0x600;
-    do {
-        *(s32 *) ((u8 *) v1) = 0;
-        *(s32 *) ((u8 *) v1 + 4) = 0;
-        *(s32 *) ((u8 *) v1 + 8) = 0;
-        *(s32 *) ((u8 *) v1 + 0xc) = 0;
-        *(u16 *) ((u8 *) v1 + 0x10) = 0;
-        *(u16 *) ((u8 *) v1 + 0x12) = 0;
-        *(s32 *) ((u8 *) v1 + 0x14) = 0;
-        v1 += 0x18;
-    } while (v1 < v2);
-    *(s32 *) ((u8 *) a0 + 0x600) = 0;
-    *(s32 *) ((u8 *) a0 + 0x604) = 0;
-    ((s32(*)(...)) MI_CpuFill8)((s32) a0 + 0x608, 0, 8);
-    return a0;
-}
-
 struct Unk0200c9e4I {
-    u8 pad_00[0x18];
+    s32 mUnk_00;
+    s32 mUnk_04;
+    s32 mUnk_08;
+    s32 mUnk_0c;
+    u16 mUnk_10;
+    u16 mUnk_12;
+    s32 mUnk_14;
 };
 struct Unk0200c9e4B {
     struct Unk0200c9e4I mUnk_00[0x40];
@@ -488,6 +473,28 @@ struct Unk0200c9e4B {
     struct Unk0200c9e4B *mUnk_a04;
     u32 mUnk_a08[2];
 };
+
+s32 func_0200c988(s32 a0) {
+    u32 v2;
+
+    u32 v1 = a0;
+    v2 = (s32) a0 + 0x600;
+    do {
+        ((struct Unk0200c9e4I *) v1)->mUnk_00 = 0;
+        ((struct Unk0200c9e4I *) v1)->mUnk_04 = 0;
+        ((struct Unk0200c9e4I *) v1)->mUnk_08 = 0;
+        ((struct Unk0200c9e4I *) v1)->mUnk_0c = 0;
+        ((struct Unk0200c9e4I *) v1)->mUnk_10 = 0;
+        ((struct Unk0200c9e4I *) v1)->mUnk_12 = 0;
+        ((struct Unk0200c9e4I *) v1)->mUnk_14 = 0;
+        v1 += 0x18;
+    } while (v1 < v2);
+    ((struct Unk0200c9e4B *) a0)->mUnk_a00 = 0;
+    ((struct Unk0200c9e4B *) a0)->mUnk_a04 = 0;
+    MI_CpuFill8(((struct Unk0200c9e4B *) a0)->mUnk_a08, 0, 8);
+    return a0;
+}
+
 struct Unk0200c9e4P {
     struct Unk0200c9e4B *mUnk_00;
     struct Unk0200c9e4B *mUnk_04;

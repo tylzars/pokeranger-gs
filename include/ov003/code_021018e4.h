@@ -247,7 +247,14 @@ struct Unkov003_02102e28 {
 };
 
 struct Unkov003_02125534 {
-    /* 0 */ u8 pad_00[0x8];
+    virtual void func_v0();
+    virtual void func_v1();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual void func_v5(CSkyContext *a1);
+
+    /* 4 */ u8 pad_04[0x4];
     /* 8 */ s32 mUnk_08;
 };
 

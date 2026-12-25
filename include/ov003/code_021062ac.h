@@ -27,7 +27,12 @@ public:
     /* 14 */ u8 pad_14[0x8];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x38];
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ u8 pad_38[0x24];
 };
 
 struct Unkov003_021062b0V {

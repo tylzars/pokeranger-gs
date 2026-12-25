@@ -110,17 +110,19 @@ public:
     /* 008 */ s32 mUnk_08;
     /* 00c */ UnkStruct_0201fd68 *mUnk_0c;
     /* 010 */ CActorManage mUnk_10;
-    /* 024 */ u8 pad_24[0x4];
+    /* 024 */ s32 mUnk_24;
     /* 028 */ s32 mUnk_28;
     /* 02c */ s32 mUnk_2c;
     /* 030 */ s32 mUnk_30;
-    /* 034 */ u8 pad_34[0x8];
+    /* 034 */ s32 mUnk_34;
+    /* 038 */ s32 mUnk_38;
     /* 03c */ s32 mUnk_3c;
     /* 040 */ CSignMemoObject mUnk_40;
     /* c80 */ struct Unk0200e61cZ *mUnk_c80;
     /* c84 */ s32 mUnk_c84;
     /* c88 */ u8 mUnk_c88;
     /* c89 */ u8 pad_c89[0x3];
+    /* c8c */ s32 mUnk_c8c;
 };
 
 class CSignMemoNewState : public CSignMemoInputState {
@@ -147,7 +149,6 @@ public:
     virtual void func_v16();
     virtual void func_v17();
 
-    /* 0c8c */ u8 pad_c8c[0x4];
     /* 0c90 */ CSignMemoObject mUnk_c90;
 };
 

@@ -23,7 +23,6 @@
 #include "array_delete.h"
 #include "main/code_02012fe8.h"
 #include "main/code_02003060.h"
-#include "unk_virtuals.h"
 #include "ov003/code_020f88bc.h"
 #include "main/code_02010000.h"
 
@@ -61,12 +60,12 @@ void func_ov003_020f82d4(struct Unkov003_0211e228 *a0) {
         v2++;
         v1 += 0x38;
     } while (v2 < 8);
-    v3 = *(s32 *) ((u8 *) a0 + 0x1c0);
+    v3 = a0->mUnk_1c0;
     if (v3 != 0) {
         delete[] (CPokemonSkill *) v3;
-        *(s32 *) ((u8 *) a0 + 0x1c0) = 0;
+        a0->mUnk_1c0 = 0;
     }
-    *(s32 *) ((u8 *) a0 + 0x1c4) = 0;
+    a0->mUnk_1c4 = 0;
 }
 
 void func_ov003_020f833c(struct Unkov003_0211e228 *a0) {
@@ -224,7 +223,7 @@ void func_ov003_020f8588(struct Unkov003_020f8508 *a0) {
 }
 
 void CCapturePokemon::func_ov003_020f85d8() {
-    (*(u8 *) ((u8 *) this + 0x534)) = 0;
+    mUnk_534 = 0;
 }
 
 struct Unk02010668_27 {
@@ -271,9 +270,9 @@ void func_ov003_020f85e4(struct Unkov003_020f85e4 *a0, struct Unkov003_0211e4dc_
         func_02010668(v3, v2, 0);
         v3++;
     }
-    ((UnkVirtuals *) a0)->func_v5(1, 0);
+    ((CActor *) a0)->func_v5(1, 0);
     v4 = a0 + 1;
-    ((UnkVirtuals *) v4)->func_v5(2, 0);
+    ((CActor *) v4)->func_v5(2, 0);
 }
 
 struct Unkov003_020f8668 {
@@ -310,7 +309,6 @@ void func_ov003_020f8668(struct Unkov003_020f8668 *a0, s32 a1) {
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unkov003_020f8668D **v9;
 
     v1 = a0->mUnk_534;
     if (v1 == 0) {
@@ -331,9 +329,8 @@ void func_ov003_020f8668(struct Unkov003_020f8668 *a0, s32 a1) {
                 a0->mUnk_338 = v8;
                 a0->mUnk_530 = a0->mUnk_530 - 1;
             }
-            ((UnkVirtuals *) a0)->func_v2(a1);
-            v9 = &a0->mUnk_1d4;
-            ((UnkVirtuals *) v9)->func_v2(a1);
+            ((CActor *) a0)->func_v2(a1);
+            ((CActor *) &a0->mUnk_1d4)->func_v2(a1);
             break;
         case 2:
             break;
@@ -361,7 +358,6 @@ struct Unkov003_020f872cD {
 
 void func_ov003_020f872c(struct Unkov003_020f872c_2 *a0) {
     s32 v1;
-    struct Unkov003_020f872cD **v2;
 
     v1 = a0->mUnk_534;
     if (v1 == 0) {
@@ -369,9 +365,8 @@ void func_ov003_020f872c(struct Unkov003_020f872c_2 *a0) {
     }
     switch (v1) {
         case 1:
-            ((UnkVirtuals *) a0)->func_v3();
-            v2 = &a0->mUnk_1d4;
-            ((UnkVirtuals *) v2)->func_v3();
+            ((CActor *) a0)->func_v3();
+            ((CActor *) &a0->mUnk_1d4)->func_v3();
             break;
         case 2:
             break;
@@ -441,14 +436,14 @@ void func_ov003_020f8770(struct Unkov003_020f8770X *a0, struct Unkov003_020f8770
     a0->mUnk_534 = 1;
     a0->mUnk_530 = a2;
     a0->mUnk_532 = a2;
-    s32 *v1 = (s32 *) ((UnkVirtuals *) a1)->func_v11();
-    ((UnkVirtuals *) a0)->func_v9(*v1, ((s32 *) ((UnkVirtuals *) a1)->func_v11())[1]);
+    Unk020031ac *v1 = ((CActor *) a1)->func_v11();
+    ((CActor *) a0)->func_v9(v1->mUnk_00, ((CActor *) a1)->func_v11()->mUnk_04);
     Vec3 v = func_ov003_020f8770_pos(a1);
     a0->mUnk_528 = v.z + 0x8000;
     struct Unk020031ac p = func_ov003_020f8770_xy(func_ov003_020f8770_pos(a1));
-    ((UnkVirtuals *) &a0->mUnk_1d4)->func_v9(p.mUnk_00, p.mUnk_04);
-    ((UnkVirtuals *) &a0->mUnk_1d4)
-        ->func_v9(((s32 *) ((UnkVirtuals *) a1)->func_v11())[0], ((s32 *) ((UnkVirtuals *) a1)->func_v11())[1] + 0x199);
+    ((CActor *) &a0->mUnk_1d4)->func_v9(p.mUnk_00, p.mUnk_04);
+    ((CActor *) &a0->mUnk_1d4)
+        ->func_v9(((CActor *) a1)->func_v11()->mUnk_00, ((CActor *) a1)->func_v11()->mUnk_04 + 0x199);
     a0->mUnk_300 = 0x10;
     a0->mUnk_2c8 = a1->mUnk_f4 + a1->mUnk_f8 + 0x8000;
     a0->mUnk_3a6 = 0x26;
@@ -577,7 +572,7 @@ s32 CCaptureActor::func_v24(void *a1, s32 a2) {
     }
     Unkov003_020f8d30Z sp0(*(Unk020031ac *) &mUnk_1d4);
     sp0.mUnk_08 = mUnk_1dc + a2;
-    return ((s32(*)(...)) func_02003be4)(p1, &sp0);
+    return func_02003be4((void *) p1, (struct Unk02003a90_2 *) &sp0);
 }
 
 struct Unkov003_020f8d80 {
@@ -626,9 +621,7 @@ struct Unkov003_020f8dd4Z {
 };
 
 void func_ov003_020f8dd4(struct Unkov003_020f8dd4 *a0, s32 a1, s32 a2) {
-    struct Unkov003_020f8dd4Z *v1;
-
-    v1 = (Unkov003_020f8dd4Z *) (((UnkVirtuals *) a0)->func_v11(a1, a2));
+    Unk020031ac *v1 = ((CActor *) a0)->func_v11();
     a0->mUnk_1d4 = v1->mUnk_00;
     a0->mUnk_1d8 = v1->mUnk_04;
     a0->mUnk_1d4 = a0->mUnk_1d4 + a1;

@@ -48,7 +48,7 @@ public:
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14[0x10];
-    /* 54 */ u8 pad_54[0x4];
+    /* 54 */ struct Unkov003_020e9580D *mUnk_54;
 };
 
 class CCapturePokeAssistMaelstrom : public CCapturePokeAssist {

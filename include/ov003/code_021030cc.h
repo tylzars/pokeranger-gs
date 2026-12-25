@@ -130,7 +130,9 @@ struct Unkov003_0210a90c {
     /* 748 */ s32 mUnk_748;
     /* 74c */ u8 pad_74c[0x20];
     /* 76c */ s32 mUnk_76c;
-    /* 770 */ u8 pad_770[0x254];
+    /* 770 */ u8 pad_770[0x30];
+    /* 7a0 */ u8 mUnk_7a0[0x24];
+    /* 7c4 */ u8 mUnk_7c4[0x200];
     /* 9c4 */ u16 mUnk_9c4;
     /* 9c6 */ u16 mUnk_9c6;
     /* 9c8 */ u8 mUnk_9c8[0x38];

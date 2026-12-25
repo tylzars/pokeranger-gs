@@ -60,16 +60,13 @@ CSignListScene::CSignListScene() {}
 CSignListScene::~CSignListScene() {}
 
 void CSignListScene::func_v15() {
-    s32 v1;
-
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0x1fc);
     data_020b617c.func_02021d6c(0x1fb);
-    func_ov030_020d05e0((struct Unkov030_020d05e0Z *) (*(s32 *) ((u8 *) this + 0x14)));
-    *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x14) + 0x64) = *(s32 *) ((u8 *) this + 4);
-    v1 = *(s32 *) ((u8 *) this + 0x10);
-    ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1)))(v1, *(s32 *) ((u8 *) this + 0x14));
-    *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x14) + 0x54) = 0;
+    func_ov030_020d05e0((struct Unkov030_020d05e0Z *) mUnk_14);
+    mUnk_14->mUnk_64 = (s32) mUnk_04;
+    mUnk_10->func_v0((struct Unkov030_020d05e0 *) mUnk_14);
+    mUnk_14->mUnk_54 = 0;
 }
 
 CSignRegisterScene::CSignRegisterScene() {}
@@ -77,26 +74,22 @@ CSignRegisterScene::CSignRegisterScene() {}
 CSignRegisterScene::~CSignRegisterScene() {}
 
 void CSignRegisterScene::func_v10() {
-    func_02002960((struct Unk02002960Z *) (*(s32 *) ((u8 *) &data_020aa2d4)), 0, (u8 *) data_ov030_020d5dfc, 0x2f,
+    func_02002960(data_020aa2d4, 0, (u8 *) data_ov030_020d5dfc, 0x2f,
                   (u8 *) data_ov030_020d5d88);
-    *(s32 *) ((u8 *) this + 0x14) = (s32) (struct Unkov030_020d5e30 *) &data_ov030_020d5e30;
-    *(s32 *) ((u8 *) this + 0x10) = ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov030_020d5e30)))(
-        (s32) (struct Unkov030_020d5e30 *) &data_ov030_020d5e30, 4);
-    *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x14) + 0x50) = 4;
+    mUnk_14 = (struct Unkov030_020d06dc *) &data_ov030_020d5e30;
+    mUnk_10 = (CSignMemoState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(4);
+    mUnk_14->mUnk_50 = 4;
     func_v15();
 }
 
 void CSignRegisterScene::func_v15() {
-    s32 v1;
-
     data_020b617c.func_02021c8c();
     data_020b617c.func_02021d6c(0x1fc);
     data_020b617c.func_02021d6c(0x1fb);
     data_020b617c.func_02021968(0x2f);
     data_020b617c.func_02021b1c(0x2e, 0);
-    func_ov030_020d05e0((struct Unkov030_020d05e0Z *) (*(s32 *) ((u8 *) this + 0x14)));
-    *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x14) + 0x64) = *(s32 *) ((u8 *) this + 4);
-    v1 = *(s32 *) ((u8 *) this + 0x10);
-    ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1)))(v1, *(s32 *) ((u8 *) this + 0x14));
-    *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x14) + 0x54) = 0;
+    func_ov030_020d05e0((struct Unkov030_020d05e0Z *) mUnk_14);
+    mUnk_14->mUnk_64 = (s32) mUnk_04;
+    mUnk_10->func_v0((struct Unkov030_020d05e0 *) mUnk_14);
+    mUnk_14->mUnk_54 = 0;
 }

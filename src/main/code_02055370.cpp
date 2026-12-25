@@ -10,7 +10,6 @@
 #include "main/code_02054830.h"
 #include "main/code_02055f40.h"
 #include "main/code_0201071c.h"
-#include "unk_virtuals.h"
 #include "main/code_02052d68.h"
 #include "main/code_02053858.h"
 
@@ -125,60 +124,58 @@ struct Unk02055370W {
 };
 
 struct Unk02055370D *func_02055370(struct Unk02055370 *a0, s32 a1) {
+    CPokemonSkill *o = (CPokemonSkill *) a0;
     s32 v1;
-    void *v2;
-    struct Unk02055370Z **v3;
+    u8 *v2;
     s32 v4;
     u16 v5;
     u16 v6;
-    struct Unk02055370C *v7;
-    struct Unk02055370Y **v8;
-    struct Unk02055370D *v9;
-    struct Unk02055370H **v10;
-    struct Unk02055370C *v11;
-    struct Unk02055370H **v12;
+    struct Unk02053650 *v7;
+    struct Unk02055da8C *v9;
+    struct Unk02053650 *v11;
     struct Unk02055370X sp8;
     struct Unk02055370W sp0;
     s32 t5;
+    CActorEffect *v10;
+    CActorEffect *v12;
 
-    v1 = a0->mUnk_190 * 0x274;
-    v2 = a0->mUnk_198;
+    v1 = o->mUnk_190 * sizeof(UnkStruct_02053858);
+    v2 = (u8 *) o->mUnk_198;
     sp8.mUnk_00[0] = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_28;
     sp8.mUnk_02 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_2a;
     sp8.mUnk_04 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_2c;
     sp8.mUnk_06 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_2e;
     func_02055f40((struct Unk02055f40 *) a0, (struct Unk02054710C *) &sp0);
-    v3 = (struct Unk02055370Z **) ((u8 *) v2 + v1);
-    ((UnkVirtuals *) v3)->func_v9(sp0.mUnk_00, sp0.mUnk_04);
-    v4 = a0->mUnk_16;
+    ((UnkStruct_02053858 *) (v2 + v1))->func_v9(sp0.mUnk_00, sp0.mUnk_04);
+    v4 = o->mUnk_16;
     switch (v4) {
         case 0:
-            t5 = sp8.mUnk_00[a0->mUnk_188->mUnk_124 >> 0xe];
+            t5 = sp8.mUnk_00[o->mUnk_188->mUnk_124 >> 0xe];
             v5 = t5 + (u16) ((a1 << 0x10) / 0x168);
-            func_02010968((u8 *) v2 + v1, v5);
-            a0->mUnk_42 = 7;
-            a0->mUnk_24 = sp0.mUnk_00;
-            a0->mUnk_28 = sp0.mUnk_04;
-            a0->mUnk_2c = 0;
-            a0->mUnk_38 = v5;
-            a0->mUnk_30 = 0x199;
-            a0->mUnk_34 = 0x3800;
-            a0->mUnk_3a = 0;
-            a0->mUnk_40 = 1;
+            ((UnkStruct_02053858 *) (v2 + v1))->func_02010968(v5);
+            o->mUnk_42 = 7;
+            o->mUnk_24 = sp0.mUnk_00;
+            o->mUnk_28 = sp0.mUnk_04;
+            o->mUnk_2c = 0;
+            o->mUnk_38 = v5;
+            o->mUnk_30 = 0x199;
+            o->mUnk_34 = 0x3800;
+            o->mUnk_3a = 0;
+            o->mUnk_40 = 1;
             break;
         case 3:
-            t5 = sp8.mUnk_00[a0->mUnk_188->mUnk_124 >> 0xe];
+            t5 = sp8.mUnk_00[o->mUnk_188->mUnk_124 >> 0xe];
             v6 = t5 + (u16) ((a1 << 0x10) / 0x168);
-            func_02010968((u8 *) v2 + v1, v6);
-            a0->mUnk_42 = 7;
-            a0->mUnk_24 = sp0.mUnk_00;
-            a0->mUnk_28 = sp0.mUnk_04;
-            a0->mUnk_2c = 0;
-            a0->mUnk_38 = v6;
-            a0->mUnk_30 = 0x199;
-            a0->mUnk_34 = 0x3800;
-            a0->mUnk_3a = 0;
-            a0->mUnk_40 = 1;
+            ((UnkStruct_02053858 *) (v2 + v1))->func_02010968(v6);
+            o->mUnk_42 = 7;
+            o->mUnk_24 = sp0.mUnk_00;
+            o->mUnk_28 = sp0.mUnk_04;
+            o->mUnk_2c = 0;
+            o->mUnk_38 = v6;
+            o->mUnk_30 = 0x199;
+            o->mUnk_34 = 0x3800;
+            o->mUnk_3a = 0;
+            o->mUnk_40 = 1;
             break;
         case 1:
         case 2:
@@ -186,21 +183,20 @@ struct Unk02055370D *func_02055370(struct Unk02055370 *a0, s32 a1) {
         case 5:
             break;
     }
-    func_02054830(a0, (u8 *) v2 + v1);
-    v7 = a0->mUnk_180;
-    v8 = (struct Unk02055370Y **) ((u8 *) v2 + v1);
-    ((UnkVirtuals *) v8)->func_v22(v7->mUnk_10, v7->mUnk_12, v7->mUnk_14);
-    ((UnkVirtuals *) a0)->func_v13((u8 *) v2 + v1);
-    func_02054710((struct Unk02054710 *) a0, (void *) ((u8 *) v2 + v1), 0);
-    v9 = a0->mUnk_184;
-    if (!v9 || !(v9 = (Unk02055370D *) (v9->mUnk_12))) {
-        return v9;
+    func_02054830(a0, (UnkStruct_02053858 *) (v2 + v1));
+    v7 = o->mUnk_180;
+    ((UnkStruct_02053858 *) (v2 + v1))->func_v22(v7->mUnk_10, v7->mUnk_12, v7->mUnk_14);
+    o->func_v13((struct Unk02055da8B *) (v2 + v1));
+    func_02054710((struct Unk02054710 *) a0, v2 + v1, 0);
+    v9 = o->mUnk_184;
+    if (!v9 || !(v9 = (Unk02055da8C *) (v9->mUnk_12))) {
+        return (struct Unk02055370D *) v9;
     }
-    v10 = &a0->mUnk_1a0;
-    ((UnkVirtuals *) v10)->func_v9(sp0.mUnk_00, sp0.mUnk_04);
-    v11 = a0->mUnk_180;
-    v12 = &a0->mUnk_1a0;
-    return (Unk02055370D *) (((UnkVirtuals *) v12)->func_v22(v11->mUnk_10, v11->mUnk_12, 0));
+    v10 = &o->mUnk_1a0;
+    v10->func_v9(sp0.mUnk_00, sp0.mUnk_04);
+    v11 = o->mUnk_180;
+    v12 = &o->mUnk_1a0;
+    return (Unk02055370D *) (v12->func_v22(v11->mUnk_10, v11->mUnk_12, 0));
 }
 
 struct Unk020555d0 {
@@ -278,7 +274,7 @@ struct Unk02055becT {
 };
 
 s32 func_020555d0(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
-    struct Unk02055becT angles = *(struct Unk02055becT *) ((u8 *) &data_0209c49c + 0x30);
+    struct Unk02055becT angles = *(struct Unk02055becT *) &((struct Unk0209c49c_2 *) &data_0209c49c)->mUnk_30;
     Unk020031ac pos;
     UnkStruct_02053858 *actor = &a0->mUnk_198[a0->mUnk_190];
     func_02055f40((struct Unk02055f40 *) a0, (struct Unk02054710C *) &pos);
@@ -395,34 +391,33 @@ struct Unk02055830Y {
 };
 
 struct Unk02055830D *func_02055830(struct Unk02055830 *a0, s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6) {
+    CPokemonSkill *o = (CPokemonSkill *) a0;
     s32 v1 __attribute__((aligned(4)));
-    void *v2;
-    struct Unk02055830Z **v3;
+    u8 *v2;
     s32 v4;
-    struct Unk02055830C *v5;
-    struct Unk02055830Y **v6;
-    struct Unk02055830D *v7;
-    struct Unk02055830G **v8;
-    struct Unk02055830C *v9;
-    struct Unk02055830G **v10;
+    struct Unk02053650 *v5;
+    struct Unk02055da8C *v7;
+    struct Unk02053650 *v9;
 
-    v1 = a0->mUnk_190 * 0x274;
-    v2 = a0->mUnk_198;
-    v3 = (struct Unk02055830Z **) ((u8 *) v2 + v1);
-    ((UnkVirtuals *) v3)->func_v9(a1, a2, a3);
-    v4 = a0->mUnk_16;
+    CActorEffect *v8;
+    CActorEffect *v10;
+
+    v1 = o->mUnk_190 * sizeof(UnkStruct_02053858);
+    v2 = (u8 *) o->mUnk_198;
+    ((UnkStruct_02053858 *) (v2 + v1))->func_v9(a1, a2);
+    v4 = o->mUnk_16;
     switch (v4) {
         case 0:
-            ((s32(*)(...)) func_02010968)((u8 *) v2 + v1, a3);
-            a0->mUnk_42 = 7;
-            a0->mUnk_24 = a1;
-            a0->mUnk_28 = a2;
-            a0->mUnk_2c = 0;
-            a0->mUnk_38 = a3;
-            a0->mUnk_30 = a4;
-            a0->mUnk_34 = a5;
-            a0->mUnk_3a = a6;
-            a0->mUnk_40 = 1;
+            ((UnkStruct_02053858 *) (v2 + v1))->func_02010968(a3);
+            o->mUnk_42 = 7;
+            o->mUnk_24 = a1;
+            o->mUnk_28 = a2;
+            o->mUnk_2c = 0;
+            o->mUnk_38 = a3;
+            o->mUnk_30 = a4;
+            o->mUnk_34 = a5;
+            o->mUnk_3a = a6;
+            o->mUnk_40 = 1;
             break;
         case 1:
         case 2:
@@ -430,33 +425,32 @@ struct Unk02055830D *func_02055830(struct Unk02055830 *a0, s32 a1, s32 a2, u16 a
         case 5:
             break;
         case 3:
-            ((s32(*)(...)) func_02010968)((u8 *) v2 + v1, a3);
-            a0->mUnk_42 = 7;
-            a0->mUnk_24 = a1;
-            a0->mUnk_28 = a2;
-            a0->mUnk_2c = 0;
-            a0->mUnk_38 = a3;
-            a0->mUnk_30 = a4;
-            a0->mUnk_34 = a5;
-            a0->mUnk_3a = a6;
-            a0->mUnk_40 = 1;
+            ((UnkStruct_02053858 *) (v2 + v1))->func_02010968(a3);
+            o->mUnk_42 = 7;
+            o->mUnk_24 = a1;
+            o->mUnk_28 = a2;
+            o->mUnk_2c = 0;
+            o->mUnk_38 = a3;
+            o->mUnk_30 = a4;
+            o->mUnk_34 = a5;
+            o->mUnk_3a = a6;
+            o->mUnk_40 = 1;
             break;
     }
-    func_02054830(a0, (u8 *) v2 + v1);
-    v5 = a0->mUnk_180;
-    v6 = (struct Unk02055830Y **) ((u8 *) v2 + v1);
-    ((UnkVirtuals *) v6)->func_v22(v5->mUnk_10, v5->mUnk_12, v5->mUnk_14);
-    ((UnkVirtuals *) a0)->func_v13((u8 *) v2 + v1);
-    func_02054710((struct Unk02054710 *) a0, (void *) ((u8 *) v2 + v1), 0);
-    v7 = a0->mUnk_184;
-    if (!v7 || !(v7 = (Unk02055830D *) (v7->mUnk_12))) {
-        return v7;
+    func_02054830(a0, (UnkStruct_02053858 *) (v2 + v1));
+    v5 = o->mUnk_180;
+    ((UnkStruct_02053858 *) (v2 + v1))->func_v22(v5->mUnk_10, v5->mUnk_12, v5->mUnk_14);
+    o->func_v13((struct Unk02055da8B *) (v2 + v1));
+    func_02054710((struct Unk02054710 *) a0, v2 + v1, 0);
+    v7 = o->mUnk_184;
+    if (!v7 || !(v7 = (Unk02055da8C *) (v7->mUnk_12))) {
+        return (struct Unk02055830D *) v7;
     }
-    v8 = &a0->mUnk_1a0;
-    ((UnkVirtuals *) v8)->func_v9(a1, a2);
-    v9 = a0->mUnk_180;
-    v10 = &a0->mUnk_1a0;
-    return (Unk02055830D *) (((UnkVirtuals *) v10)->func_v22(v9->mUnk_10, v9->mUnk_12, 0));
+    v8 = &o->mUnk_1a0;
+    v8->func_v9(a1, a2);
+    v9 = o->mUnk_180;
+    v10 = &o->mUnk_1a0;
+    return (Unk02055830D *) (v10->func_v22(v9->mUnk_10, v9->mUnk_12, 0));
 }
 
 struct Unk020559c0 {
@@ -522,45 +516,42 @@ struct Unk020559c0W {
 
 // non-matching: size
 void func_020559c0(struct Unk020559c0 *a0, s32 a1, s16 a2) {
+    CPokemonSkill *o = (CPokemonSkill *) a0;
     s32 v1;
-    void *v2;
-    struct Unk020559c0Z **v3;
+    u8 *v2;
     s32 v4;
     u16 v5;
-    struct Unk020559c0C *v6;
+    struct Unk02053650 *v6;
     s32 v7;
     s32 v8;
-    struct Unk020559c0C *v9;
-    struct Unk020559c0Y **v10;
+    struct Unk02053650 *v9;
     struct Unk020559c0X sp8;
     struct Unk020559c0W sp0;
 
-    v1 = a0->mUnk_190 * 0x274;
-    v2 = a0->mUnk_198;
+    v1 = o->mUnk_190 * sizeof(UnkStruct_02053858);
+    v2 = (u8 *) o->mUnk_198;
     sp8.mUnk_00[0] = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_40;
     sp8.mUnk_02 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_42;
     sp8.mUnk_04 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_44;
     sp8.mUnk_06 = (*(struct Unk0209c49c_2 *) &data_0209c49c).mUnk_46;
     func_02055f40((struct Unk02055f40 *) a0, (struct Unk02054710C *) &sp0);
-    v3 = (struct Unk020559c0Z **) ((u8 *) v2 + v1);
-    ((UnkVirtuals *) v3)->func_v9(sp0.mUnk_00, sp0.mUnk_04);
-    v4 = a0->mUnk_188->mUnk_124;
+    ((UnkStruct_02053858 *) (v2 + v1))->func_v9(sp0.mUnk_00, sp0.mUnk_04);
+    v4 = o->mUnk_188->mUnk_124;
     v5 = sp8.mUnk_00[v4 >> 0xe] + (u16) ((a1 << 0x10) / 0x168);
-    func_02010968((u8 *) v2 + v1, v4);
-    v6 = a0->mUnk_180;
+    ((UnkStruct_02053858 *) (v2 + v1))->func_02010968(v4);
+    v6 = o->mUnk_180;
     v7 = v6->mUnk_18;
     v8 = v6->mUnk_00;
-    a0->mUnk_42 = 4;
-    a0->mUnk_24 = v8;
-    a0->mUnk_28 = v5;
-    a0->mUnk_2a = a2;
-    a0->mUnk_40 = v7 == 3;
-    func_02054830(a0, (u8 *) v2 + v1);
-    v9 = a0->mUnk_180;
-    v10 = (struct Unk020559c0Y **) ((u8 *) v2 + v1);
-    ((UnkVirtuals *) v10)->func_v22(v9->mUnk_10, v9->mUnk_12, v9->mUnk_14);
-    ((UnkVirtuals *) a0)->func_v13((u8 *) v2 + v1);
-    func_02054710((struct Unk02054710 *) a0, (void *) ((u8 *) v2 + v1), (void *) &sp0);
+    o->mUnk_42 = 4;
+    o->mUnk_24 = v8;
+    o->mUnk_28h = v5;
+    o->mUnk_2a = a2;
+    o->mUnk_40 = v7 == 3;
+    func_02054830(a0, (UnkStruct_02053858 *) (v2 + v1));
+    v9 = o->mUnk_180;
+    ((UnkStruct_02053858 *) (v2 + v1))->func_v22(v9->mUnk_10, v9->mUnk_12, v9->mUnk_14);
+    o->func_v13((struct Unk02055da8B *) (v2 + v1));
+    func_02054710((struct Unk02054710 *) a0, v2 + v1, (void *) &sp0);
 }
 
 struct Unk02055b04 {
@@ -619,41 +610,34 @@ struct Unk02055b04X_2 {
 };
 
 void func_02055b04(struct Unk02055b04 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6) {
-    struct Unk02055b04F **v1;
+    CPokemonSkill *o = (CPokemonSkill *) a0;
+    UnkStruct_02053858 *actor;
     s32 v2;
-    void *v3;
-    struct Unk02055b04X_2 *v4;
-    struct Unk02055b04Z **v7;
+    Unk020031ac *v4;
     s32 v8;
-    struct Unk02055b04C *v10;
-    struct Unk02055b04Y **v11;
+    struct Unk02053650 *v10;
 
-    v1 = a0->mUnk_188;
-    v2 = a0->mUnk_190 * 0x274;
-    v3 = a0->mUnk_198;
-    v4 = (Unk02055b04X_2 *) (((UnkVirtuals *) v1)->func_v11());
-    struct Unk020031ac w = *(struct Unk020031ac *) v4;
-    v7 = (struct Unk02055b04Z **) ((u8 *) v3 + v2);
+    actor = &o->mUnk_198[o->mUnk_190];
+    v4 = o->mUnk_188->func_v11();
+    struct Unk020031ac w = *v4;
     v8 = w.mUnk_00;
-    ((UnkVirtuals *) v7)->func_v9(w.mUnk_00, w.mUnk_04);
-    a0->mUnk_42 = 9;
-    a0->mUnk_24 = v8;
-    a0->mUnk_28 = w.mUnk_04;
-    a0->mUnk_2c = a1;
-    a0->mUnk_30 = a2;
-    a0->mUnk_34 = a3;
-    a0->mUnk_38 = a4;
-    a0->mUnk_3c = a5;
-    a0->mUnk_3e = a6;
-    func_02054830(a0, (u8 *) v3 + v2);
-    v10 = a0->mUnk_180;
-    v11 = (struct Unk02055b04Y **) ((u8 *) v3 + v2);
-    ((UnkVirtuals *) v11)->func_v22(v10->mUnk_10, v10->mUnk_12, v10->mUnk_14);
-    ((UnkVirtuals *) a0)->func_v13((u8 *) v3 + v2);
-    func_02054710((struct Unk02054710 *) a0, (void *) ((u8 *) v3 + v2), 0);
+    actor->func_v9(w.mUnk_00, w.mUnk_04);
+    o->mUnk_42 = 9;
+    o->mUnk_24 = v8;
+    o->mUnk_28 = w.mUnk_04;
+    o->mUnk_2c = a1;
+    o->mUnk_30 = a2;
+    o->mUnk_34 = a3;
+    o->mUnk_38w = a4;
+    o->mUnk_3c = a5;
+    o->mUnk_3e = a6;
+    func_02054830(a0, actor);
+    v10 = o->mUnk_180;
+    actor->func_v22(v10->mUnk_10, v10->mUnk_12, v10->mUnk_14);
+    o->func_v13((struct Unk02055da8B *) actor);
+    func_02054710((struct Unk02054710 *) a0, actor, 0);
 }
 
-typedef s32 (*FN)(...);
 
 static inline void func_02055bec_move(CPokemonSkill *o, s32 a, s32 b, s32 c, u16 d, u16 e, s32 f) {
     o->mUnk_42 = 0xa;
@@ -667,7 +651,7 @@ static inline void func_02055bec_move(CPokemonSkill *o, s32 a, s32 b, s32 c, u16
 void func_02055bec(CPokemonSkill *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     UnkStruct_02053858 *actor = &a0->mUnk_198[a0->mUnk_190];
     CActor *owner = a0->mUnk_188;
-    struct Unk02055becT angles = *(struct Unk02055becT *) ((u8 *) &data_0209c49c + 0x38);
+    struct Unk02055becT angles = *(struct Unk02055becT *) &((struct Unk0209c49c_2 *) &data_0209c49c)->mUnk_38;
     Unk020031ac pos = *owner->func_v11();
     actor->func_v9(pos.mUnk_00, pos.mUnk_04);
     u16 base = angles.mUnk_00[a0->mUnk_188->mUnk_124 >> 0xe];

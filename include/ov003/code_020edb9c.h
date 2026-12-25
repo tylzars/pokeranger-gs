@@ -81,7 +81,8 @@ struct Unkov003_020f26f4B {
     /* 00 */ struct Unk020108b8 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x14];
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u8 pad_0e[0x12];
     /* 20 */ u16 mUnk_20;
     /* 22 */ u8 pad_22[0x12];
     /* 34 */ u16 mUnk_34;
@@ -216,7 +217,9 @@ public:
     /* 028c */ CCapturePokemonScriptManage mUnk_28c;
     /* 0294 */ void *mUnk_294;
     /* 0298 */ UnkStruct_02065970 mUnk_298[2];
-    /* 02e0 */ u8 pad_2e0[0x400];
+    /* 02e0 */ u8 pad_2e0[0x254];
+    /* 0534 */ u8 mUnk_534;
+    /* 0535 */ u8 pad_535[0x1ab];
     /* 06e0 */ s32 mUnk_6e0;
     /* 06e4 */ s32 mUnk_6e4;
     /* 06e8 */ s32 mUnk_6e8;

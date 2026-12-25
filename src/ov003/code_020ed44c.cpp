@@ -124,34 +124,34 @@ void func_ov003_020ed870(struct Unkov003_020ed91c *a0, s32 a1) {
     s32 v3;
     s32 v4;
 
-    v1 = *(u8 *) ((u8 *) a0 + 4);
+    v1 = a0->mUnk_04;
     switch (v1) {
         case 0:
             return;
         case 1:
-            if (((s32(*)(...)) func_ov003_020ed44c)(a0, a1, v1) != 0) {
-                *(u8 *) ((u8 *) a0 + 4) = 2;
+            if (func_ov003_020ed44c(a0) != 0) {
+                a0->mUnk_04 = 2;
             }
             return;
         case 3:
-            if (*(u16 *) ((u8 *) a0 + (*(u8 *) ((u8 *) a0 + 0x3a70) - 1) * 0x820 + 0x428) == 0) {
-                *(u8 *) ((u8 *) a0 + 4) = 4;
+            if (a0->mUnk_190[a0->mUnk_3a70 - 1].mUnk_298 == 0) {
+                a0->mUnk_04 = 4;
             }
             break;
         case 4:
             break;
     }
     v2 = 0;
-    v3 = *(u8 *) ((u8 *) a0 + 0x3a70);
+    v3 = a0->mUnk_3a70;
     if (v3 <= 0) {
         return;
     }
-    v4 = (s32) a0 + 0x190;
+    v4 = (s32) &a0->mUnk_190[0];
     do {
         func_ov003_020ecba4((struct Unkov003_020ecba4 *) v4, a1);
         v2++;
         v4 += 0x820;
-    } while (v2 < *(u8 *) ((u8 *) a0 + 0x3a70));
+    } while (v2 < a0->mUnk_3a70);
 }
 
 void func_ov003_020ed91c(struct Unkov003_020ed91c *a0) {
@@ -180,31 +180,33 @@ void func_ov003_020ed964(void) {}
 void func_ov003_020ed968(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
-    s32 v3;
+    u8 *v3;
     s32 v5;
     s32 v4;
     s32 v6;
 
+    struct Unkov003_020ed91c *p = (struct Unkov003_020ed91c *) a0;
+
     v1 = 0;
-    v2 = *(u8 *) ((u8 *) a0 + 0x3a70);
+    v2 = p->mUnk_3a70;
     if (v2 > 0) {
-        v3 = a0;
-        v4 = (s32) a0 + 0x190;
+        v3 = (u8 *) a0;
+        v4 = (s32) &p->mUnk_190[0];
         v5 = 5;
         do {
-            if (*(s32 *) ((u8 *) v3 + 0x42c) != 0) {
-                *(u16 *) ((u8 *) v3 + 0x428) = v5;
+            if (((struct Unkov003_020ed91c *) v3)->mUnk_190[0].mUnk_29c != 0) {
+                ((struct Unkov003_020ed91c *) v3)->mUnk_190[0].mUnk_298 = v5;
                 func_ov003_020ece40((struct Unkov003_020ece40 *) v4, 0x100000, 0x94000);
             }
             v1++;
             v3 += 0x820;
-            v6 = *(u8 *) ((u8 *) a0 + 0x3a70);
+            v6 = p->mUnk_3a70;
             v5 += 2;
             v4 += 0x820;
         } while (v1 < v6);
     }
     *(vu16 *) 0x4000050 = 0;
-    *(u8 *) ((u8 *) a0 + 4) = 3;
+    p->mUnk_04 = 3;
 }
 
 struct Unkov003_020ed9f4B_2 {

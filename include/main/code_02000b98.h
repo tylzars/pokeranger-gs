@@ -329,6 +329,12 @@ struct Unk02001798 {
     /* 18 */ Unk02001798A mUnk_18[2][4];
     /* 38 */ s32 mUnk_38[2];
     /* 40 */ u8 mUnk_40;
+    /* 41 */ u8 pad_41[0x1];
+    /* 42 */ u16 mUnk_42[9][4];
+    /* 8a */ u8 pad_8a[0x2];
+    /* 8c */ s32 mUnk_8c;
+    /* 90 */ u16 mUnk_90;
+    /* 92 */ u8 mUnk_92;
 };
 
 extern u8 data_020bd36c[];

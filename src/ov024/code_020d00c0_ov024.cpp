@@ -28,7 +28,6 @@
 #include "main/code_020218b4.h"
 #include "main/code_0201cfa4.h"
 #include "main/code_0205b768.h"
-#include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200e724.h"
 #include "main/code_02022580.h"
@@ -945,14 +944,6 @@ struct Unkov024_020d05a4Y {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-struct Unkov024_020d05a4X {
-    /* 000 */ struct Unkov024_020d05a4Y *mUnk_00;
-    /* 004 */ s32 pad_04[73];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 pad_12c[1];
-    /* 130 */ s32 mUnk_130;
-};
-
 struct Unkov024_020d05a4W {
     /* 00 */ s32 pad_00[6];
     /* 18 */ s32 (*mUnk_18)(...);
@@ -960,22 +951,16 @@ struct Unkov024_020d05a4W {
     /* 3c */ s32 (*mUnk_3c)(...);
 };
 
-struct Unkov024_020d05a4V {
-    /* 000 */ struct Unkov024_020d05a4W *mUnk_00;
-    /* 004 */ s32 pad_04[78];
-    /* 13c */ s32 mUnk_13c;
-};
-
 void func_ov024_020d05a4(s32 a0) {
     s32 v1;
     const struct Unkov024_020d05a4Z *v2;
     s32 v3;
-    struct Unkov024_020d05a4X *v4;
-    struct Unkov024_020d05a4V *v5;
-    struct Unkov024_020d05a4V *v6;
-    struct Unkov024_020d05a4V *v7;
+    CActor *v4;
+    CActor *v5;
+    CActor *v6;
+    CActor *v7;
     s32 v8;
-    struct Unkov024_020d05a4V *v9;
+    CActor *v9;
 
     func_0200e4f0((struct Unk0200e724Z *) (a0 + 0x24), 8);
     ((CActorManage *) (a0 + 0x10))->CActorManage::func_v3(9);
@@ -983,24 +968,24 @@ void func_ov024_020d05a4(s32 a0) {
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
         v3 = (s32) func_0200e724((struct Unk0200e724Z *) (a0 + 0x24), v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-        v4 = (struct Unkov024_020d05a4X *) func_02012934((struct Unk02012934B *) (a0 + 0x10), 0, 1);
+        v4 = (CActor *) func_02012934((struct Unk02012934B *) (a0 + 0x10), 0, 1);
         func_02010668((void *) v4, (void *) v3, 0);
-        ((UnkVirtuals *) v4)->func_v5(v2->mUnk_10, 0);
+        v4->func_v5(v2->mUnk_10, 0);
         v4->mUnk_128 = 1;
         v4->mUnk_130 = v2->mUnk_0c;
-        ((UnkVirtuals *) v4)->func_v9(v2->mUnk_04, v2->mUnk_08);
+        v4->func_v9(v2->mUnk_04, v2->mUnk_08);
         v2++;
     }
-    v5 = (struct Unkov024_020d05a4V *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 0);
-    ((UnkVirtuals *) v5)->func_v6();
-    v6 = (struct Unkov024_020d05a4V *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 1);
-    ((UnkVirtuals *) v6)->func_v6();
-    v7 = (struct Unkov024_020d05a4V *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 2);
-    ((UnkVirtuals *) v7)->func_v15(0x7fff);
+    v5 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 0);
+    v5->func_v6();
+    v6 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 1);
+    v6->func_v6();
+    v7 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), 2);
+    v7->func_v15(0x7fff);
     v8 = 3;
     do {
-        v9 = (struct Unkov024_020d05a4V *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), v8);
-        ((UnkVirtuals *) v9)->func_v15(0x7f20);
+        v9 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) (a0 + 0x10), v8);
+        v9->func_v15(0x7f20);
         v8++;
         v9->mUnk_13c = 0;
     } while (v8 <= 6);
@@ -1370,31 +1355,19 @@ struct Unkov024_020d077c {
     /* 10 */ struct Unk020c15a8_14 mUnk_10;
 };
 
-struct Unkov024_020d1030Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
-struct Unkov024_020d1030Y {
-    /* 000 */ struct Unkov024_020d1030Z *mUnk_00;
-    /* 004 */ s32 pad_04[78];
-    /* 13c */ s32 mUnk_13c;
-};
-
 void func_ov024_020d1030(struct Unkov024_020d077c *a0) {
-    struct Unkov024_020d1030Y *v1;
+    CActor *v1;
     s32 v2;
-    struct Unkov024_020d1030Y *v3;
+    CActor *v3;
 
-    v1 = (struct Unkov024_020d1030Y *) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 2);
-    ((UnkVirtuals *) v1)->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
+    v1 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 2);
+    v1->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
     v1->mUnk_13c = 0;
-    ((UnkVirtuals *) v1)->func_v6();
+    v1->func_v6();
     for (v2 = 3; v2 <= 6; v2++) {
-        v3 = (struct Unkov024_020d1030Y *) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, v2);
-        ((UnkVirtuals *) v3)->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
+        v3 = (CActor *) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, v2);
+        v3->func_v5(1 << a0->mUnk_10.mUnk_58, 0);
         v3->mUnk_13c = 0;
-        ((UnkVirtuals *) v3)->func_v6();
+        v3->func_v6();
     }
 }

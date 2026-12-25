@@ -78,6 +78,10 @@ public:
     union {
         /* 028 */ s32 mUnk_28;
         /* 028 */ u16 mUnk_28h;
+        struct {
+            /* 028 */ u8 pad_28[0x2];
+            /* 02a */ u16 mUnk_2a;
+        };
     };
     union {
         /* 02c */ s32 mUnk_2c;
@@ -88,9 +92,15 @@ public:
         /* 030 */ u16 mUnk_30h[2];
     };
     /* 034 */ s32 mUnk_34;
-    /* 038 */ u16 mUnk_38;
-    /* 03a */ u16 mUnk_3a;
-    /* 03c */ u8 pad_3c[0x4];
+    union {
+        /* 038 */ s32 mUnk_38w;
+        struct {
+            /* 038 */ u16 mUnk_38;
+            /* 03a */ u16 mUnk_3a;
+        };
+    };
+    /* 03c */ u16 mUnk_3c;
+    /* 03e */ u16 mUnk_3e;
     /* 040 */ u16 mUnk_40;
     /* 042 */ u16 mUnk_42;
     /* 044 */ s32 mUnk_44;

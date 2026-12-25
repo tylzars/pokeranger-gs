@@ -27,7 +27,6 @@
 #include "ov003/code_02104a44.h"
 #include "main/code_02023108.h"
 #include "ov003/code_021159bc.h"
-#include "unk_virtuals.h"
 #include "main/code_0200e724.h"
 #include "main/code_02059f14.h"
 #include "code_0207112c.h"
@@ -412,7 +411,6 @@ void CSkyContext::func_v0(s32 a1) {
     struct Unkov003_02100a38W **v2;
     struct Unkov003_02100a38V **v3;
     u32 v4;
-    struct Unkov003_02100a38Y *v5;
 
     func_02065930(7, (u8 *) data_ov003_0211c9c8);
     ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_02021c8c();
@@ -425,11 +423,11 @@ void CSkyContext::func_v0(s32 a1) {
     (*(struct Unkov003_02100a38U **) &data_ov003_02123148) = a0;
     func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_e08, 0x80);
     v1 = a0->mUnk_e54;
-    (*v1)->mUnk_0c(v1, 0x80);
+    ((CActorManage *) v1)->func_v3(0x80);
     v2 = a0->mUnk_e58;
-    (*v2)->mUnk_0c(v2, 0x20);
+    ((CActorManage *) v2)->func_v3(0x20);
     v3 = a0->mUnk_e5c;
-    (*v3)->mUnk_0c(v3, 0x20);
+    ((CActorManage *) v3)->func_v3(0x20);
     a0->mUnk_e48 = 0x4bd;
     a0->mUnk_d00 = -1;
     a0->mUnk_e4c = -1;
@@ -448,17 +446,16 @@ void CSkyContext::func_v0(s32 a1) {
     a0->mUnk_23c8 = 0x269ec3;
     a0->mUnk_23cc = v4;
     do {
-        v5 = &a0->mUnk_00[v4];
-        *(s32 *) ((u8 *) v5 + 0x2310) = 0;
+        ((CSkyContext *) a0)->mUnk_2310[v4][0] = 0;
+        ((CSkyContext *) a0)->mUnk_2310[v4][1] = 0;
         v4++;
-        *(s32 *) ((u8 *) v5 + 0x2314) = 0;
     } while (v4 < 4);
     func_ov003_02100378((struct Unkov003_02122cd8 *) ((struct Unkov003_02100a38T *) &data_ov003_02122cd8), 0, 0x38e,
                         (void *) a0->mUnk_298);
     func_ov003_02100378((struct Unkov003_02122cd8 *) ((struct Unkov003_02100a38T *) &data_ov003_02122cd8), 1, 0, 0);
     (*(struct Unkov003_02100a38T *) &data_ov003_02122cd8).mUnk_11c =
         (*(struct Unkov003_02100a38T *) &data_ov003_02122cd8).mUnk_11c | 0xa;
-    ((UnkVirtuals *) a0)->func_v8(a1);
+    ((CSkyContext *) a0)->func_v8(a1);
     func_ov003_02100394((struct Unkov003_02100394_2 *) ((struct Unkov003_02100a38T *) &data_ov003_02122cd8), 1);
 }
 
@@ -1245,54 +1242,51 @@ struct Unkov003_02100bfcZ {
 };
 
 void CSkyContext::func_v5() {
-    struct Unkov003_02100bfc *a0 = (struct Unkov003_02100bfc *) this;
-    struct Unkov003_02100bfcZ **v1;
-    struct Unkov003_02100bfcI **v2;
-    struct Unkov003_02100bfcJ **v3;
-    struct Unkov003_02100bfcK **v4;
-    struct Unkov003_02100bfcH **v5;
-    struct Unkov003_02100bfcL **v6;
-    struct Unkov003_02100bfcL **v7;
+    Unkov003_02125534 *v1;
+    CActorManage *v2;
+    CActorManage *v3;
+    CActorManage *v4;
+    CSkyUpper *v5;
+    CSkyCaptureContext *v6;
+    CSkyCaptureContext *v7;
     s32 v8;
 
-    v1 = (Unkov003_02100bfcZ **) (((UnkVirtuals *) a0)->func_v6(a0->mUnk_e40));
+    v1 = func_v6(mUnk_e40);
     if (v1) {
-        ((UnkVirtuals *) v1)->func_v5(a0);
+        v1->func_v5(this);
     }
-    v2 = a0->mUnk_e54;
-    ((UnkVirtuals *) v2)->func_v4();
-    v3 = a0->mUnk_e58;
-    ((UnkVirtuals *) v3)->func_v4();
-    v4 = a0->mUnk_e5c;
-    ((UnkVirtuals *) v4)->func_v4();
-    func_0200e588((struct Unk0200e724Z *) a0->mUnk_e08);
-    func_ov003_0210bc7c(a0->mUnk_d24);
-    v5 = &a0->mUnk_df4;
-    ((UnkVirtuals *) v5)->func_v9();
-    func_ov003_02113f74((s32) a0->mUnk_e60);
-    func_ov003_02114aac(a0->mUnk_128c);
-    func_ov003_021156d8((s32) a0->mUnk_1f70);
+    v2 = (CActorManage *) mUnk_e54;
+    v2->func_02012868();
+    v3 = (CActorManage *) mUnk_e58;
+    v3->func_02012868();
+    v4 = (CActorManage *) mUnk_e5c;
+    v4->func_02012868();
+    func_0200e588((struct Unk0200e724Z *) &mUnk_e08);
+    func_ov003_0210bc7c((u8 *) &mUnk_d24);
+    v5 = &mUnk_df4;
+    v5->func_v9();
+    func_ov003_02113f74((s32) &mUnk_e60);
+    func_ov003_02114aac((u8 *) &mUnk_128c);
+    func_ov003_021156d8((s32) &mUnk_1f70);
     ((CPlayerGauge *) (*(struct Unk020b617c_40 **) &data_020bd31c))->func_02058584();
     func_02057ad0();
     func_02056808((s32) ((struct Unk020b7c7c_8 *) &data_020bd2c4));
-    func_ov003_02105708((s32) a0->mUnk_1fd0);
+    func_ov003_02105708((s32) &mUnk_1fd0);
     func_02023108((struct Unk020b6468_11 *) ((struct Unk020b6468_9 *) &data_020b6468));
-    func_ov003_0211621c((struct Unkov003_0211618c *) a0->mUnk_2228);
-    v6 = a0->mUnk_23b0;
+    func_ov003_0211621c((struct Unkov003_0211618c *) mUnk_2228);
+    v6 = mUnk_23b0;
     if (v6) {
-        ((UnkVirtuals *) v6)->func_v3();
-        v7 = a0->mUnk_23b0;
+        v6->func_v3();
+        v7 = mUnk_23b0;
         if (v7) {
-            if (v7) {
-                ((UnkVirtuals *) v7)->func_v1();
-            }
-            a0->mUnk_23b0 = 0;
+            delete v7;
+            mUnk_23b0 = 0;
         }
     }
-    for (v8 = 0; v8 < a0->mUnk_2274; v8++) {
-        func_020091b0(&data_020aa770, a0->mUnk_2254[v8]);
+    for (v8 = 0; v8 < mUnk_2274; v8++) {
+        func_020091b0(&data_020aa770, mUnk_2254[v8]);
     }
-    func_ov003_02101c50((CSkyContext *) a0);
+    func_ov003_02101c50(this);
     func_02063264((s32) ((struct Unk020c15a8_5 *) &data_020c15a8));
     func_ov003_0210bea8((s32) ((u8 *) &data_ov003_02126308));
     (*(struct Unkov003_02123148_6 *) &data_ov003_02123148).mUnk_00 = 0;
@@ -1307,13 +1301,13 @@ void CSkyContext::func_v1(s32 a1) {
         ((CTutorialManage *) &data_020c15a8)->func_v6(a1);
         func_ov003_02100394((struct Unkov003_02100394_2 *) &data_ov003_02122cd8, a1);
         if (mUnk_222c & 1) {
-            ((UnkVirtuals *) &mUnk_18)->func_v2(a1);
+            ((CActor *) &mUnk_18)->func_v2(a1);
         }
         if (mUnk_222c & 0x10) {
-            ((UnkVirtuals *) mUnk_e58)->func_v6(a1);
+            ((CActorManage *) mUnk_e58)->func_v6(a1);
         }
         if (mUnk_222c & 4) {
-            ((UnkVirtuals *) mUnk_e5c)->func_v6(a1);
+            ((CActorManage *) mUnk_e5c)->func_v6(a1);
         }
         if (mUnk_222c & 0x10000) {
             func_ov003_02115748(&mUnk_1f70, a1);
@@ -1322,15 +1316,15 @@ void CSkyContext::func_v1(s32 a1) {
             func_ov003_02116228((struct Unkov003_02116228 *) mUnk_2228, (struct Unkov003_02100de4_2 *) this);
         }
         if (mUnk_222c & 0x40) {
-            ((UnkVirtuals *) mUnk_e54)->func_v6(a1);
+            ((CActorManage *) mUnk_e54)->func_v6(a1);
         }
         if (mUnk_23b0) {
-            ((UnkVirtuals *) mUnk_23b0)->func_v5(a1);
+            mUnk_23b0->func_v5(a1);
         }
-        ((void (*)(s32, s32)) func_ov003_0210bc98)((s32) &mUnk_d24, a1);
+        func_ov003_0210bc98((s32) &mUnk_d24, a1);
     }
     func_020232c8((struct Unk020232c8_2 *) &data_020b6468, a1);
-    ((UnkVirtuals *) &mUnk_df4)->func_v5();
+    ((CSkyUpper *) &mUnk_df4)->func_v5();
     if (mUnk_222c & 0x1000) {
         func_ov003_02113f94((struct Unkov003_02113f94 *) &mUnk_e60, a1);
     }
@@ -1338,7 +1332,7 @@ void CSkyContext::func_v1(s32 a1) {
         func_ov003_02114dc4((UnkStruct_ov003_02114138 *) &mUnk_128c, a1);
     }
     if ((mUnk_222c & 0x100) && (mUnk_e48 & 4)) {
-        ((UnkVirtuals *) data_020bd31c)->func_v0(a1);
+        data_020bd31c->func_v0(a1);
     }
     func_ov003_02101e64((struct Unkov003_02101e64 *) &mUnk_cfc, a1);
     ::func_ov003_02101a88((struct Unkov003_02100de4_3 *) this);
@@ -1353,7 +1347,7 @@ void CSkyContext::func_v1(s32 a1) {
 
 void CSkyContext::func_v2() {
     if (mUnk_222c & 2) {
-        ((UnkVirtuals *) &mUnk_18)->func_v3();
+        ((CActor *) &mUnk_18)->func_v3();
     }
     if ((mUnk_222c & 0x200) && (mUnk_e48 & 4)) {
         func_02059f14((struct Unk020b617c_3 *) data_020bd31c);

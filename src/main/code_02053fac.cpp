@@ -1,4 +1,5 @@
 #include "main/code_02053fac.h"
+#include "main/code_02053858.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200e724.h"
@@ -14,7 +15,6 @@
 #include "main/code_0205167c.h"
 #include "main/code_02022000.h"
 #include "main/code_020667e0.h"
-#include "unk_virtuals.h"
 
 struct Unk02053facZ_2 {
     /* 00 */ s32 pad_00[3];
@@ -169,7 +169,7 @@ extern "C" s32 func_02065a80(void *a0, s32 a1);
 s32 CPokemonSkill::func_v11(s32 a1) {
     s32 v1;
 
-    if ((*(s32 *) ((u8 *) this + 0x90)) == 0) {
+    if (mUnk_90 == 0) {
         return 0;
     }
     if (func_02065a80(mUnk_94, 0xfffff) == 2) {
@@ -181,33 +181,21 @@ s32 CPokemonSkill::func_v11(s32 a1) {
     return v1;
 }
 
-struct Unk02054244C : public UnkVirtuals {
-    /* 004 */ u8 pad_004[0x1e2];
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 pad_1e7[0x8d];
-};
-
-struct Unk02054244D : public UnkVirtuals {
-    /* 004 */ u8 pad_004[0x15c];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ u8 pad_164[0x70];
-};
-
 void CPokemonSkill::func_v12() {
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_18c; v1++) {
-        ((struct Unk02054244C *) mUnk_198)[v1].func_v3();
-        if (mUnk_19c && ((struct Unk02054244C *) mUnk_198)[v1].mUnk_1e6 == 1) {
-            if (((struct Unk02054244D *) mUnk_19c)[v1].mUnk_160 > 0) {
-                ((struct Unk02054244D *) mUnk_19c)[v1].func_v3();
+        mUnk_198[v1].func_v3();
+        if (mUnk_19c && mUnk_198[v1].mUnk_1e6 == 1) {
+            if (mUnk_19c[v1].mUnk_148.mUnk_18 > 0) {
+                mUnk_19c[v1].func_v3();
             }
         }
     }
     if (!mUnk_184 || !mUnk_184->mUnk_12) {
         return;
     }
-    ((UnkVirtuals *) &mUnk_1a0)->func_v3();
+    ((CActor *) &mUnk_1a0)->func_v3();
 }
 
 struct Unkov002_0210b5bc_19 {
@@ -959,8 +947,8 @@ void func_020542f0(struct Unk020542f0 *a0, CSkyCapturePokemon *a1) {
             z9 = 0;
             v2 = a0->mUnk_198;
             v3 = &v2[v1];
-            ((UnkVirtuals *) v3)->func_v23(0);
-            *(u8 *) ((u8 *) a0->mUnk_198 + v1 * 0x274 + 0x270) = z9;
+            ((CActorEffect *) v3)->func_v23(0);
+            ((UnkStruct_02053858 *) a0->mUnk_198)[v1].mUnk_270 = z9;
             a0->mUnk_80[v1] = z9;
             v1++;
         } while (v1 < a0->mUnk_18c);
@@ -1157,48 +1145,49 @@ void func_02054710(struct Unk02054710 *a0, void *a1, void *a2) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk02054710G **v5;
-    struct Unk02054710G **v6;
+    CActor *v5;
+    CActorEffect *v6;
     s32 v7;
 
+    CPokemonSkill *o = (CPokemonSkill *) a0;
     struct Unk02054710H *p = (struct Unk02054710H *) a1;
 
     p->mUnk_271 = 0;
     p->mUnk_270 = 0;
-    if ((a0->mUnk_6c & 1) != 0) {
+    if ((o->mUnk_6c & 1) != 0) {
         p->b1 = 0;
-        ((UnkVirtuals *) a1)->func_v24();
+        ((CActorEffect *) a1)->func_v24();
     } else {
         p->b1 = 1;
-        ((UnkVirtuals *) a1)->func_v24();
+        ((CActorEffect *) a1)->func_v24();
     }
-    if ((a0->mUnk_6c & 1) != 0) {
+    if ((o->mUnk_6c & 1) != 0) {
         p->b4 = 1;
     }
-    v2 = *(u16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x180) + 0xc);
+    v2 = o->mUnk_180->mUnk_0c;
     UnkStruct_020b617c *pD = &data_020b617c;
     if (v2 != 0) {
         pD->func_0202208c(v2);
     }
     v3 = 0;
-    *(u8 *) ((u8 *) a0 + 0x19) |= 1;
-    *(u8 *) ((u8 *) a0 + 0x6c) = v3;
+    o->mUnk_19 |= 1;
+    o->mUnk_6c = v3;
     if (a2) {
-        v3 = *(s32 *) ((u8 *) a0 + 0x184);
+        v3 = (s32) o->mUnk_184;
         if (v3 != 0) {
-            v4 = *(u16 *) ((u8 *) v3 + 0x12);
+            v4 = ((struct Unk02055da8C *) v3)->mUnk_12;
             if (v4 != 0) {
-                v5 = &a0->mUnk_1a0;
-                ((UnkVirtuals *) v5)->func_v9(*(s32 *) ((u8 *) a2), *(s32 *) ((u8 *) a2 + 4));
-                v6 = &a0->mUnk_1a0;
-                ((UnkVirtuals *) v6)->func_v22(0, 0xa, 0);
+                v5 = &o->mUnk_1a0;
+                v5->func_v9(((Unk020031ac *) a2)->mUnk_00, ((Unk020031ac *) a2)->mUnk_04);
+                v6 = &o->mUnk_1a0;
+                v6->func_v22(0, 0xa, 0);
             }
         }
     }
-    v7 = *(s32 *) ((u8 *) a0 + 0x190) + 1;
-    *(s32 *) ((u8 *) a0 + 0x190) = v7;
-    if (v7 == *(s32 *) ((u8 *) a0 + 0x18c)) {
-        *(s32 *) ((u8 *) a0 + 0x190) = 0;
+    v7 = o->mUnk_190 + 1;
+    o->mUnk_190 = v7;
+    if (v7 == o->mUnk_18c) {
+        o->mUnk_190 = 0;
     }
 }
 

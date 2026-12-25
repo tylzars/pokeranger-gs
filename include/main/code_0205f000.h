@@ -7,18 +7,21 @@ struct Unk0205f2b4;
 
 struct Unk0205f25c {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x4];
     /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0x2];
+    /* 0e */ u16 mUnk_0e;
     /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
+    /* 12 */ u16 mUnk_12;
     /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 pad_16[0x3];
+    /* 16 */ u16 mUnk_16;
+    /* 18 */ u8 pad_18[0x1];
     /* 19 */ u8 mUnk_19;
     /* 1a */ u8 mUnk_1a;
     /* 1b */ u8 mUnk_1b;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x3];
+    /* 20 */ u16 mUnk_20;
+    /* 22 */ u8 pad_22[0x1];
     /* 23 */ s8 mUnk_23;
     /* 24 */ s8 mUnk_24;
     /* 25 */ s8 mUnk_25;

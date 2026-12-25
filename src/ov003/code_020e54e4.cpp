@@ -18,7 +18,6 @@
 #include "ov003/code_020dd640.h"
 #include "fixed_arctangent.h"
 #include "main/code_02003060.h"
-#include "unk_virtuals.h"
 #include "ov003/code_020e6dfc.h"
 #include "main/code_02012fe8.h"
 #include "mi_dma_itcm.h"
@@ -141,7 +140,7 @@ void func_ov003_020e5580(struct Unkov003_020e5580Y *a0, struct Unkov003_020e5580
         a1->mUnk_1c = 0;
     }
     func_ov003_020e7300((struct Unkov003_020e5580B_2 *) a1);
-    ((UnkVirtuals *) a0)->func_v5(-a0->mUnk_44);
+    ((CLineBase *) a0)->func_v5(-a0->mUnk_44);
 }
 
 // non-matching: regs
@@ -188,7 +187,7 @@ void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
     a1->mUnk_18 = mUnk_44 + v4 + 1;
     a1->mUnk_1c = 2;
     func_ov003_020e7300((struct Unkov003_020e5580B_2 *) a1);
-    ((UnkVirtuals *) this)->func_v5(mUnk_44);
+    ((CLineBase *) this)->func_v5(mUnk_44);
 }
 
 // non-matching: size
@@ -232,7 +231,7 @@ s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
         v6 = (s32) (((s64) v3 << 12) / 0x8000) >> 12;
         for (s32 i = 0; i < v6; i++) {
             while (mUnk_10 + 0x8000 > mUnk_50) {
-                ((UnkVirtuals *) this)->func_v5(1);
+                ((CLineBase *) this)->func_v5(1);
                 if (mUnk_60 != 0) {
                     ((CCaptureStylerLine *) mUnk_60)->mUnk_60 = 0;
                     mUnk_60 = 0;
@@ -404,21 +403,22 @@ struct Unkov003_020e5ee8Z {
 };
 
 s32 func_ov003_020e5ee8(s32 a0, s32 a1, s32 a2) {
+    struct Unkov003_020e54e4R *line = (struct Unkov003_020e54e4R *) a0;
     s32 v1;
     s32 v2;
     u32 v5;
 
-    v1 = *(s32 *) ((u8 *) a0 + 8);
-    for (v2 = a2 < 2; v2 < *(s32 *) ((u8 *) a0 + 8) - 1; v2++) {
-        v5 = v2 + *(s32 *) ((u8 *) a0 + 0xc);
-        if (v5 >= (*(s32 *) ((u8 *) a0 + 4))) {
-            v5 -= (*(s32 *) ((u8 *) a0 + 4));
+    v1 = line->mUnk_08;
+    for (v2 = a2 < 2; v2 < line->mUnk_08 - 1; v2++) {
+        v5 = v2 + line->mUnk_0c;
+        if (v5 >= (line->mUnk_04)) {
+            v5 -= (line->mUnk_04);
         }
         if (((s32(*)(struct Unkov003_020e5ee8Z, struct Unkov003_020e5ee8Z)) func_ov003_020e5194)(
                 *(struct Unkov003_020e5ee8Z *) a1,
-                *(struct Unkov003_020e5ee8Z *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x20) + (v5 * 0x10))) != 0) {
-            *(s32 *) ((u8 *) a0 + 0x40) = v2;
-            *(s32 *) ((u8 *) a0 + 0x44) = v2 + 1;
+                *(struct Unkov003_020e5ee8Z *) &line->mUnk_20[v5]) != 0) {
+            line->mUnk_40 = v2;
+            line->mUnk_44 = v2 + 1;
             return 1;
         }
     }
@@ -451,13 +451,13 @@ void func_ov003_020e5f84(struct Unkov003_020e5f84 *a0, s32 a1) {
     v2 = a0->mUnk_0c;
     v3 = a0->mUnk_04;
     if ((u32) (v2 + v1) <= v3) {
-        ((s32(*)(...)) MIi_CpuCopyFast)(a0->mUnk_20 + (v2 << 4), a1, v1 << 4);
+        MIi_CpuCopyFast((const void *) (a0->mUnk_20 + (v2 << 4)), (void *) a1, v1 << 4);
     } else {
         v5 = v3 - v2;
-        ((s32(*)(...)) MIi_CpuCopyFast)(a0->mUnk_20 + (v2 << 4), a1, v5 << 4);
-        ((s32(*)(...)) MIi_CpuCopyFast)(a0->mUnk_20, a1 + (v5 << 4), v1 - v5 << 4);
+        MIi_CpuCopyFast((const void *) (a0->mUnk_20 + (v2 << 4)), (void *) a1, v5 << 4);
+        MIi_CpuCopyFast((const void *) a0->mUnk_20, (void *) (a1 + (v5 << 4)), v1 - v5 << 4);
     }
-    ((UnkVirtuals *) a0)->func_v5(a0->mUnk_44);
+    ((CLineBase *) a0)->func_v5(a0->mUnk_44);
 }
 
 struct Unkov003_020e5dec_8 {

@@ -103,8 +103,8 @@ struct Unk020b61b0_6 {
 };
 
 void func_ov002_02116240(CCommuWaitingRoomState *a0, s32 a1) {
-    ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_6 *) &data_020b61b0), 0, 0x1e, 1);
-    ((s32(*)(...)) func_02022538)(((struct Unk020b61b0_6 *) &data_020b61b0), 1, 0x1e, 1);
+    data_020b61b0.func_02022538(0, 0x1e, 1);
+    data_020b61b0.func_02022538(1, 0x1e, 1);
     a0->mUnk_90 = 1;
     a0->mUnk_94 = a1;
     a0->mUnk_98 = 5;
@@ -342,7 +342,7 @@ void CReleaseScene::func_v9() {
     func_0200ce64((struct Unk0200ce64 *) ((struct Unk020ab4a0 *) &data_020ab4a0));
     func_0201c65c(((u8 *) &data_020b4da4), 1, 1, 1);
     func_02009db0(((s32 *) &data_020aa7a0));
-    func_0205f6dc((s32) this + 0x23ec);
+    func_0205f6dc((s32) &mUnk_23ec);
 }
 
 struct Unkov002_02116704Z {
@@ -378,12 +378,9 @@ struct Unkov002_02116704S {
 };
 
 void CReleaseScene::func_v10() {
-    struct Unkov002_02116704Y *a0 = (struct Unkov002_02116704Y *) this;
     s32 v1 __attribute__((aligned(4)));
-    struct Unkov002_02116704Z *v2;
     s32 v3;
     s32 v4;
-    struct Unkov002_02116704Z *v5;
     s32 v6;
     s32 v7;
     CPlayerGauge *v8;
@@ -396,23 +393,22 @@ void CReleaseScene::func_v10() {
     if (data_020b7b38.mUnk_12e == 3) {
         func_02041b64((CCaptureBG *) &data_020b7b38);
     }
-    a0->mUnk_1c = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
+    mUnk_1c = 0;
+    mUnk_20 = 0;
+    mUnk_18 = 0;
+    mUnk_10 = 0;
+    mUnk_14 = 0;
     func_0200910c(&data_020aa770, 0x10000e3);
     v1 = 0;
     do {
-        v2 = &a0->mUnk_00[v1];
-        *(s32 *) ((u8 *) v2 + 0x24) = 0;
+        mUnk_24[v1] = 0;
+        mUnk_44[v1] = 0;
         v1++;
-        *(s32 *) ((u8 *) v2 + 0x44) = 0;
     } while (v1 < 8);
-    ((s32(*)(...)) func_ov002_021172d0)(a0, 0);
-    ((CReleaseScene *) a0)->func_ov002_0211734c();
-    ((CReleaseScene *) a0)->func_ov002_02117a58();
-    if (a0->mUnk_1c > 0) {
+    func_ov002_021172d0((struct Unkov002_02116704 *) this);
+    func_ov002_0211734c();
+    func_ov002_02117a58();
+    if (mUnk_1c > 0) {
         func_0201cccc((void *) ((u8 *) &data_020b4da4), (struct Unk02026704Y *) 0x10000e3, 1, 0, 1, 0, 0, 1, 0);
     } else {
         func_0201cccc((void *) ((u8 *) &data_020b4da4), (struct Unk02026704Y *) 0x10000e3, 3, 0, 1, 0, 0, 1, 0);
@@ -420,12 +416,11 @@ void CReleaseScene::func_v10() {
     v3 = 0;
     do {
         v4 = func_0205cc5c((Unk020bd32c *) ((struct Unkov002_02116704S *) &data_020bd32c), v3, -1);
-        v5 = &a0->mUnk_00[v3];
+        mUnk_44[v3] = v4;
         v3++;
-        *(s32 *) ((u8 *) v5 + 0x44) = v4;
     } while (v3 < 8);
-    func_0201620c((struct Unk020161dc_5 *) a0->mUnk_64, 1, 0);
-    ((Unk0205f6d4 *) a0->mUnk_23ec)->func_0205f88c();
+    func_0201620c((struct Unk020161dc_5 *) &mUnk_64, 1, 0);
+    ((Unk0205f6d4 *) &mUnk_23ec)->func_0205f88c();
     v6 = ((*(struct Unkov002_02116704S *) &data_020bd32c)
               .mUnk_00->mUnk_3d[(*(struct Unkov002_02116704S *) &data_020bd32c).mUnk_04]
               .mUnk_00 ^
@@ -434,7 +429,7 @@ void CReleaseScene::func_v10() {
          0xff;
     v7 = func_0205d7a0((Unk020bd32c *) ((struct Unkov002_02116704S *) &data_020bd32c));
     func_02057a94(0);
-    data_020bd31c->func_02058300(0, (struct UnkStruct_020dad98 *) a0->mUnk_257c, 0);
+    data_020bd31c->func_02058300(0, (struct UnkStruct_020dad98 *) &mUnk_257c, 0);
     func_020586c8((struct Unk020586c8Z *) data_020bd31c);
     func_0205a2a8(data_020bd31c, v6, 0);
     v8 = data_020bd31c;
@@ -1203,11 +1198,11 @@ struct Unkov002_021169c8C {
 
 void CReleaseScene::func_v12() {
     struct Unkov002_021169c8 *a0 = (struct Unkov002_021169c8 *) this;
-    struct Unkov002_021169c8C **v1;
+    CActorManage *v1;
 
-    v1 = &a0->mUnk_25e8;
-    ((UnkVirtuals *) v1)->func_v4();
-    func_0200e588((struct Unk0200e724Z *) &a0->mUnk_257c);
+    v1 = &mUnk_25e8;
+    v1->func_02012868();
+    func_0200e588((struct Unk0200e724Z *) &mUnk_257c);
     func_02041adc((CCaptureBG *) ((struct Unk020b7b38_2 *) &data_020b7b38));
     func_0201da34((s32) ((u8 *) &data_020b4da4));
     func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_64);

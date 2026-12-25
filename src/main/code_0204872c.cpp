@@ -14,7 +14,7 @@
 #include "code_02079d64.h"
 #include "wm_api.h"
 #include "main/code_020674b8.h"
-#include "unk_virtuals.h"
+#include "main/code_02048510.h"
 #include "main/code_020422a4.h"
 #include "mi_memory.h"
 
@@ -202,7 +202,7 @@ s32 func_020487d8(struct Unk0204856c_2 *a0) {
     s32 v3;
     s32 v4;
 
-    v1 = ((UnkVirtuals *) a0)->func_v2();
+    v1 = ((CCommuWireless *) a0)->func_v2();
     if (v1 == 0) {
         return v1;
     }
@@ -220,11 +220,13 @@ s32 func_020487d8(struct Unk0204856c_2 *a0) {
                 default:
                     return v3;
                 case 9:
-                    return ((s32(*)(...)) func_020487c8)(a0, 1);
+                    func_020487c8((struct Unk0204856c *) a0, 1);
+                    break;
                 case 7:
                     v4 = func_0204ac28();
                     if (v4 == 0) {
-                        return ((s32(*)(...)) func_020487c8)(a0, 1);
+                        func_020487c8((struct Unk0204856c *) a0, 1);
+                        break;
                     }
                     (*(struct Unk020b9ac0_2 *) &data_020b9ac0).mUnk_02 = WM_GetNextTgid();
                     func_0204b1a4((s32(*)(...)) func_0204970c);
@@ -235,7 +237,8 @@ s32 func_020487d8(struct Unk0204856c_2 *a0) {
                         ((struct Unk020b874c_6 *) &data_020b874c)[0].mUnk_20;
                     func_0204a9a8(((u8 *) &data_020b97fc), 0x24);
                     func_0204af64(4, (*(struct Unk020b9ac0_2 *) &data_020b9ac0).mUnk_02, v4);
-                    return ((s32(*)(...)) func_020487c8)(a0, 3);
+                    func_020487c8((struct Unk0204856c *) a0, 3);
+                    break;
             }
             break;
     }
@@ -248,7 +251,7 @@ void func_020488ec(struct Unk0204856c *a0) {
     s32 v2;
     s32 v3;
 
-    if (((UnkVirtuals *) a0)->func_v2() == 0) {
+    if (((CCommuWireless *) a0)->func_v2() == 0) {
         return;
     }
     v1 = a0->mUnk_248;
@@ -444,12 +447,12 @@ void CCommuWireless::func_v9() {
     struct Unk020b7ccc_3 *v2;
 
     v1 = 0;
-    *(s32 *) ((u8 *) this + 0x248) = v1;
+    mUnk_248 = v1;
     v2 = ((struct Unk020b7ccc_3 *) &data_020b7ccc);
-    *(s32 *) ((u8 *) ((s32 *) &data_020b7cc4)) = v1;
+    *(s32 *) &data_020b7cc4 = v1;
     do {
-        ((s32(*)(...)) MI_CpuFill8)(v2, 0, 0xc0);
-        *(s32 *) ((u8 *) ((struct Unk020b99b8 *) &data_020b99b8) + (v1 << 2)) = 0;
+        MI_CpuFill8(v2, 0, 0xc0);
+        ((s32 *) &data_020b99b8)[v1] = 0;
         v1++;
         v2++;
     } while (v1 < 0xe);
@@ -623,7 +626,7 @@ void CCommuWireless::func_v4() {
                 default:
                     return;
                 case 1:
-                    ((s32(*)(...)) func_0204a998)(func_02049728());
+                    func_0204a998(func_02049728());
                     if ((s32) WM_SetLifeTime((WirelessMessageCallback) func_02049360, (u32) 0xffff, (u32) 0x14, (u32) 5,
                                              (u16) 0x14) == 2) {
                         (*(s32 *) &data_020b99f0) = 2;

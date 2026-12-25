@@ -19,7 +19,6 @@
 #include "registers.h"
 #include "ov030/code_020d4640_ov030.h"
 #include "main/code_0201ab68.h"
-#include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 #include "code_02073f6c.h"
 #include "main/code_020218b4.h"
@@ -113,13 +112,13 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             }
             a1->mUnk_9c = a0->mUnk_3c;
             func_0203f0f0((struct Unk0203f0bc *) ((struct Unkov030_020d3a38T *) &data_020b6d20), a0->mUnk_3c, 0);
-            ((s32(*)(...)) func_ov030_020d3fa0)(a0);
+            ((void (*)(...)) func_ov030_020d3fa0)(a0);
             v4 = (*(struct Unkov030_020d3a38T *) &data_020b6d20).mUnk_c08;
-            ((s32(*)(...)) MIi_CpuCopy32)(data_020b6d20.mUnk_0c, a0->mUnk_4c, v4 << 3);
+            MIi_CpuCopy32((const void *) data_020b6d20.mUnk_0c, (void *) a0->mUnk_4c, v4 << 3);
             a0->mUnk_c48 = v4;
             func_ov030_020d5088((struct Unkov030_020d5088 *) a0->mUnk_40);
-            ((UnkVirtuals *) a0)->func_v16();
-            ((UnkVirtuals *) a0)->func_v17();
+            ((CSignMemoNewState *) a0)->func_v16();
+            ((CSignMemoNewState *) a0)->func_v17();
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x700;
             func_020741e4();
             GX_SetBankForLCDC(8);
@@ -133,8 +132,8 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             }
             func_02073f6c(8);
             v7 = (struct Unkov030_020d3a38W **) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_10, 1);
-            ((UnkVirtuals *) v7)->func_v7();
-            ((UnkVirtuals *) a0)->func_v14();
+            ((CActor *) v7)->func_v7();
+            ((CSignMemoInputState *) a0)->func_v14();
             func_02020abc((struct Unk0201fd68_3 *) a0->mUnk_0c);
             *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
             *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
@@ -241,16 +240,13 @@ void CSignMemoNewState::func_v17() {
     func_02008e30((struct Unk02008e30_2 *) &data_020aa714, 0, 0, 0xf, 0x1000116);
     v2 = new CBGText();
     func_02006544((CBGText *) v2, 2, 6, 3);
-    ((UnkVirtuals *) v2)->func_v2(1);
+    v2->func_v2(1);
     func_02006818((CBGText *) v2, 0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
     v4 = (s32) func_0200918c(
         (void *) msg, (struct Unk02026704Y *) 0x1000104,
         func_ov030_020d09ac((u8 *) ((u8 *) &data_ov030_020d5ed0), data_ov030_020d5e30.mUnk_00.mUnk_9c));
-    ((UnkVirtuals *) v2)->func_v3(0, 0x80, 0, 1, v4, 1);
-    if (!v2) {
-        return;
-    }
-    ((UnkVirtuals *) v2)->func_v1();
+    v2->func_v3(0, 0x80, 0, 1, (const void *) v4, 1);
+    delete v2;
 }
 
 void func_ov030_020d3fa0(void) {

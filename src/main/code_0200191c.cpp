@@ -19,7 +19,6 @@
 #include "code_0207d19c.h"
 #include "code_0207d4d8.h"
 #include "fs_file_seek.h"
-#include "unk_virtuals.h"
 
 CTouchPanelDirect::~CTouchPanelDirect() {
     func_02001afc();
@@ -135,15 +134,15 @@ void func_02001b34(void) {
     s32 v10;
     u8 sp0[8];
 
-    v1 = *(s32 *) ((u8 *) ((struct Unk020aa18c **) &data_020aa18c));
-    if ((*(s32 *) ((u8 *) ((struct Unk020aa18c **) &data_020aa18c))) == 0) {
+    v1 = *(s32 *) &data_020aa18c;
+    if ((*(s32 *) &data_020aa18c) == 0) {
         return;
     }
-    if (*(u8 *) ((u8 *) v1 + 0x92) != 1) {
+    if (((struct Unk02001798 *) v1)->mUnk_92 != 1) {
         return;
     }
-    v2 = *(u8 *) ((u8 *) v1 + 0x40) ^ 1;
-    if (*(s32 *) ((u8 *) v1 + 0x8c) == 0) {
+    v2 = ((struct Unk02001798 *) v1)->mUnk_40 ^ 1;
+    if (((struct Unk02001798 *) v1)->mUnk_8c == 0) {
         func_02001798((struct Unk02001798 *) v1, v2);
     }
     v4 = func_0207f5bc();
@@ -157,17 +156,17 @@ void func_02001b34(void) {
             v9 += 9;
         }
         v10 = (v1 + 0x42) + (v9 << 3);
-        if (*(u16 *) ((u8 *) v10 + 6) == 0 && *(u16 *) ((u8 *) v10 + 4) != 0) {
+        if (((TPData *) v10)->validity == 0 && ((TPData *) v10)->touch != 0) {
             TP_GetCalibratedPoint((TPData *) sp0, (const TPData *) v10);
             v3++;
-            *(u16 *) ((u8 *) v6) = *(u16 *) ((u8 *) sp0);
-            *(u16 *) ((u8 *) v6 + 2) = *(u16 *) ((u8 *) sp0 + 2);
+            ((Unk02001798A *) v6)->mUnk_00 = ((TPData *) sp0)->x;
+            ((Unk02001798A *) v6)->mUnk_02 = ((TPData *) sp0)->y;
             v6 += 4;
         }
         v5++;
     } while (v5 < 4);
-    *(s32 *) ((u8 *) v1 + (v2 << 2) + 0x38) = v3;
-    *(s32 *) ((u8 *) v1 + 0x8c) = 1;
+    ((struct Unk02001798 *) v1)->mUnk_38[v2] = v3;
+    ((struct Unk02001798 *) v1)->mUnk_8c = 1;
 }
 
 CTouchPanelEmulator::CTouchPanelEmulator() {}
@@ -261,29 +260,24 @@ struct Unk02001d64E {
 };
 
 void func_02001d64(struct Unk02001854_2 *a0) {
-    struct Unk02001d64D **v1;
-    struct Unk02001d64E **v2;
-
-    ((UnkVirtuals *) a0)->func_v2();
-    v1 = &a0->mUnk_94;
-    ((UnkVirtuals *) v1)->func_v2();
-    v2 = &a0->mUnk_e0;
-    ((UnkVirtuals *) v2)->func_v2();
+    ((CTouchPanel *) a0)->func_v2();
+    ((CTouchPanel *) &a0->mUnk_94)->func_v2();
+    ((CTouchPanel *) &a0->mUnk_e0)->func_v2();
 }
 
 s32 func_02001d9c(s32 a0) {
     s32 v1;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x124);
+    v1 = ((struct Unk020aa18c *) a0)->mUnk_124;
     switch (v1) {
         case 0:
             return a0;
         default:
             return a0;
         case 1:
-            return (s32) a0 + 0x94;
+            return (s32) &((struct Unk020aa18c *) a0)->mUnk_94;
         case 2:
-            return (s32) a0 + 0xe0;
+            return (s32) &((struct Unk020aa18c *) a0)->mUnk_e0;
     }
 }
 
@@ -369,7 +363,7 @@ struct Unk02001efc *func_02001efc(struct Unk02001efc *a0) {
         return v1;
     }
     do {
-        v2 = (Unk02001efc *) (((UnkVirtuals *) a0)->func_v2());
+        v2 = (Unk02001efc *) (((CBinaryFileLoadManage *) a0)->func_v2());
         if (v2) {
             return v2;
         }
@@ -641,7 +635,7 @@ s32 func_02002254(struct Unk02002218 *a0, u32 a1, char *a2, s32 a3) {
         return 0;
     }
     FS_InitFile((FSFile *) &v2->mUnk_08);
-    ((s32(*)(...)) FS_OpenFileFast)(&v2->mUnk_08, v2->mUnk_00, v2->mUnk_04);
+    FS_OpenFileFast((FSFile *) &v2->mUnk_08, *(FSFileID *) &v2->mUnk_00);
     func_0207d6e4((FSFile *) &v2->mUnk_08, (void *) v2->mUnk_50, 0x20);
     if (a3 != 0) {
         v3 = v2->mUnk_5c * func_020029a0((struct Unk020029a0 *) a0, a1);

@@ -805,11 +805,11 @@ struct Unk02009064_11 {
 };
 
 void CMultiPlayCaptureInfo::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) {
-    *(s32 *) ((u8 *) this + 4) = (s32) a1;
-    *(s32 *) ((u8 *) this + 0x5c) = a2;
-    func_0200910c((void *) (*(s32 *) ((u8 *) this + 8)), 0x100010c);
-    func_0200910c((void *) (*(s32 *) ((u8 *) this + 8)), 0x10000f6);
-    func_02018354((struct Unk02018354Y_2 *) (*(s32 *) ((u8 *) this + 4)), 1, 0x1387, 0x1500, 0x800, 0, 1, 0);
+    mUnk_04 = a1;
+    mUnk_5c.mUnk_00 = a2;
+    func_0200910c((void *) mUnk_08, 0x100010c);
+    func_0200910c((void *) mUnk_08, 0x10000f6);
+    func_02018354((struct Unk02018354Y_2 *) mUnk_04, 1, 0x1387, 0x1500, 0x800, 0, 1, 0);
     func_ov026_020de3d0(this);
     func_ov026_020de3ec();
     func_ov026_020de4c0();
@@ -818,12 +818,12 @@ void CMultiPlayCaptureInfo::func_ov026_020de274(UnkStruct_02016094 *a1, s32 a2) 
         func_ov026_020de66c();
     }
     func_ov026_020de84c();
-    func_02016dfc((struct Unk02016c84Y *) (*(s32 *) ((u8 *) this + 4)), 1, 0, 1);
-    *(s32 *) ((u8 *) this + 0xc) = 0x48;
-    *(s32 *) ((u8 *) this + 0x10) = 0xa4;
-    *(s32 *) ((u8 *) this + 0x14) = 0x70;
-    *(s32 *) ((u8 *) this + 0x18) = 0x18;
-    *(s32 *) ((u8 *) this + 0xb4) = 0;
+    func_02016dfc((struct Unk02016c84Y *) mUnk_04, 1, 0, 1);
+    mUnk_0c = 0x48;
+    mUnk_10 = 0xa4;
+    mUnk_14 = 0x70;
+    mUnk_18 = 0x18;
+    mUnk_b4 = 0;
 }
 
 void func_ov026_020de358(CMultiPlayCaptureInfo *a0) {}

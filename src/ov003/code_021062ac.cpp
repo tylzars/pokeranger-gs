@@ -9,7 +9,10 @@
 #include "ov003/code_02102428.h"
 #include "ov003/code_02105720.h"
 #include "main/code_02028e3c.h"
-#include "unk_virtuals.h"
+#include "ov003/code_02116654.h"
+#include "ov003/code_02117324.h"
+#include "ov003/code_021018e4.h"
+#include "ov003/code_020dd640.h"
 #include "ov003/code_02107494.h"
 #include "ov003/code_020f4420.h"
 #include "ov003/code_020f37b8.h"
@@ -174,7 +177,7 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
         pos.x = v22 * v23[v24 >> 4 << 1] + 0x80000;
         pos.y = v22 * v23[(v24 >> 4 << 1) + 1] + 0x60000;
     }
-    ((UnkVirtuals *) v4)->func_v9(pos.x + 0x100000, pos.y);
+    ((CActor *) v4)->func_v9(pos.x + 0x100000, pos.y);
     v4->mUnk_21a = 1;
     v4->mUnk_4000 = v4->mUnk_4000 | 2;
     v26 = a0->mUnk_14 + 1;
@@ -194,40 +197,40 @@ void func_ov003_02106360(struct Unkov003_02106360Z *a0, struct Unkov003_02106360
 }
 
 void func_ov003_021065f4(CSkyCaptureState *a0, struct Unkov003_021062b0X *a1) {
-    s32 v1;
-    s32 v2;
+    CCapturePlayer *v1;
+    CSkyCaptureContext *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = *(s32 *) ((u8 *) func_ov003_020d0fc4());
-    if ((*(u16 *) ((u8 *) &data_020bd508 + 2) & 1) != 0) {
+    v1 = (CCapturePlayer *) ((struct Unkov003_0211e230 *) func_ov003_020d0fc4())->mUnk_00[0];
+    if ((data_020bd508.mUnk_02 & 1) != 0) {
         return;
     }
-    if ((*(s32 *) ((u8 *) a1 + 0xe48) & 0x400) == 0) {
+    if ((((CSkyContext *) a1)->mUnk_e48 & 0x400) == 0) {
         return;
     }
-    v2 = *(s32 *) ((u8 *) a1 + 0x23b0);
-    v3 = (*(s32 *) ((u8 *) v2 + 0x55c) & 8) != 0;
+    v2 = ((CSkyContext *) a1)->mUnk_23b0;
+    v3 = (v2->mUnk_388.mUnk_1d4 & 8) != 0;
     if (v3 != 0) {
         return;
     }
-    v4 = *(s32 *) ((u8 *) v1 + 0x3390) != 0;
+    v4 = v1->mUnk_273c.mUnk_c54 != 0;
     if (v4 != 0) {
         return;
     }
-    v5 = *(s32 *) ((u8 *) a0 + 0x34);
+    v5 = a0->mUnk_34;
     if (v5 != 0) {
-        *(s32 *) ((u8 *) a0 + 0x34) = v5 - 1;
+        a0->mUnk_34 = v5 - 1;
         return;
     }
-    *(s32 *) ((u8 *) a0 + 0x34) = 0xb4;
-    if ((s32) data_020c20bc_inline(*(s32 *) ((u8 *) a0 + 0x28)) >= *(s32 *) ((u8 *) a0 + 0x30)) {
+    a0->mUnk_34 = 0xb4;
+    if ((s32) data_020c20bc_inline(a0->mUnk_28) >= a0->mUnk_30) {
         return;
     }
-    *(s32 *) ((u8 *) a0 + 0x28) = *(s32 *) ((u8 *) a0 + 0x24);
-    *(s32 *) ((u8 *) a0 + 0x30) = *(s32 *) ((u8 *) a0 + 0x2c);
-    *(s32 *) ((u8 *) v2 + 0x55c) |= 8;
+    a0->mUnk_28 = a0->mUnk_24;
+    a0->mUnk_30 = a0->mUnk_2c;
+    v2->mUnk_388.mUnk_1d4 |= 8;
 }
 
 void CSkyCaptureState::func_v3() {}

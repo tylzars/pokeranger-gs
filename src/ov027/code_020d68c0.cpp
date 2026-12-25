@@ -189,13 +189,13 @@ s32 func_ov027_020d69e0(struct Unkov027_020d7130_2 *a0) {
     v2 = a0->mUnk_11c;
     switch (v2) {
         case 0xe:
-            ((s32(*)(...)) func_ov027_020d6b70)(a0);
+            func_ov027_020d6b70((struct Unkov027_020d7130_2 *) a0);
             break;
         case 0x10:
-            ((s32(*)(...)) func_ov027_020d6edc)(a0);
+            func_ov027_020d6edc((struct Unkov027_020d7130_2 *) a0);
             break;
         case 0x11:
-            ((s32(*)(...)) func_ov027_020d7130)(a0);
+            func_ov027_020d7130((struct Unkov027_020d7130 *) a0);
             break;
         case 0x12:
             if (a0->mUnk_38 == 0 || func_ov027_020da4b4() != 0) {
@@ -204,16 +204,16 @@ s32 func_ov027_020d69e0(struct Unkov027_020d7130_2 *a0) {
             }
             break;
         case 2:
-            ((s32(*)(...)) func_ov027_020d76c8)(a0);
+            func_ov027_020d76c8((struct Unkov027_020d74e8Z *) a0);
             break;
         case 3:
             func_ov027_020d7834((struct Unkov027_020d7834Z *) a0);
             break;
         case 4:
-            ((s32(*)(...)) func_ov027_020d79bc)(a0);
+            func_ov027_020d79bc((struct Unkov027_020d69c8 *) a0);
             break;
         case 7:
-            ((s32(*)(...)) func_ov027_020d7b78)(a0);
+            func_ov027_020d7b78((struct Unkov027_020d69c8 *) a0);
             break;
         case 0x14:
             func_ov027_020db608(a0->mUnk_00, a0->mUnk_08, 0);
@@ -362,18 +362,18 @@ void func_ov027_020d6b70(struct Unkov027_020d7130_2 *a0) {
             if (a0->mUnk_0c != 0) {
                 return;
             }
-            ((s32(*)(...)) MIi_CpuClear16)(0, a0->mUnk_2c, 4);
+            MIi_CpuClear16(0, (void *) a0->mUnk_2c, 4);
             func_ov027_020da324(a0->mUnk_2c);
             a0->mUnk_11e = 0xa;
             break;
         case 0xa:
-            ((s32(*)(...)) func_ov027_020d74e8)(a0, 0x10);
+            func_ov027_020d74e8((struct Unkov027_020d74e8Z *) a0, 0x10);
             break;
         case 0xb:
             a0->mUnk_11e = 0xc;
             break;
         case 0xc:
-            ((s32(*)(...)) func_ov027_020d750c)(a0);
+            func_ov027_020d750c((struct Unkov027_020d74e8Z *) a0);
             break;
     }
 }
@@ -480,7 +480,7 @@ void func_ov027_020d6edc(struct Unkov027_020d7130_2 *a0) {
             }
             break;
         case 0xa:
-            ((s32(*)(...)) func_ov027_020d74e8)(a0, 0x11);
+            func_ov027_020d74e8((struct Unkov027_020d74e8Z *) a0, 0x11);
             break;
         case 0xb:
             if (a0->mUnk_38 != 0) {
@@ -490,7 +490,7 @@ void func_ov027_020d6edc(struct Unkov027_020d7130_2 *a0) {
             break;
         case 0xc:
         case 0x19:
-            ((s32(*)(...)) func_ov027_020d750c)(a0);
+            func_ov027_020d750c((struct Unkov027_020d74e8Z *) a0);
             break;
     }
 }

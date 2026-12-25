@@ -70,57 +70,53 @@ extern u8 data_ov022_020d0bec[];
 extern u8 data_ov022_020d0c50[];
 
 void CBossProduceScene::func_v9() {
-    u8 sp20[32];
+    struct Unk02009e34 sp20;
     struct Unk02009e6c screen;
 
     func_02002960((*(struct Unk020aa2d4_2Y **) &data_020aa2d4), 0, data_ov022_020d0c50, 0x34, data_ov022_020d0bec);
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 5, 0);
-    ((s32(*)(...)) GX_SetBankForTex)(0);
-    ((s32(*)(...)) func_02073bdc)(0);
-    ((s32(*)(...)) GX_SetBankForBG)(3);
-    ((s32(*)(...)) func_02073708)(0x10);
+    GX_SetBankForTex(0);
+    func_02073bdc(0);
+    GX_SetBankForBG(3);
+    func_02073708(0x10);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
-    ((s32(*)(...)) func_02009e34)(sp20);
-    ((s32(*)(...)) func_02009e64)(sp20, 1);
-    screen.mUnk_14 = 0;
-    screen.mUnk_18 = 0;
+    func_02009e34(&sp20);
+    func_02009e64(&sp20, 1);
+    screen.func_02009e6c_inline();
     screen.mUnk_00 = 2;
     screen.mUnk_04 = 2;
     screen.mUnk_08 = 0x1c;
     screen.mUnk_0c = 0;
     screen.mUnk_10 = 1;
-    func_02009e6c((struct Unk02009e34 *) sp20, &screen);
-    ((s32(*)(...)) func_02009e64)(sp20, 2);
-    screen.mUnk_08 = 0;
+    func_02009e6c(&sp20, &screen);
+    func_02009e64(&sp20, 2);
     screen.func_02009e6c_inline();
     screen.mUnk_00 = 4;
     screen.mUnk_04 = 2;
     screen.mUnk_08 = 0x1d;
     screen.mUnk_0c = 0;
     screen.mUnk_10 = 1;
-    func_02009e6c((struct Unk02009e34 *) sp20, &screen);
-    ((s32(*)(...)) func_02009e64)(sp20, 3);
-    screen.mUnk_14 = 0;
-    screen.mUnk_18 = 0;
-    screen.mUnk_04 = 2;
+    func_02009e6c(&sp20, &screen);
+    func_02009e64(&sp20, 3);
+    screen.func_02009e6c_inline();
     screen.mUnk_00 = 4;
     screen.mUnk_04 = 2;
     screen.mUnk_08 = 0x1e;
     screen.mUnk_0c = 0;
     screen.mUnk_10 = 1;
-    func_02009e6c((struct Unk02009e34 *) sp20, &screen);
-    ((s32(*)(...)) func_020094f8)(2, 0);
-    ((s32(*)(...)) func_020094f8)(3, 1);
-    ((s32(*)(...)) func_020094f8)(1, 2);
-    ((s32(*)(...)) func_020094f8)(0, 3);
+    func_02009e6c(&sp20, &screen);
+    func_020094f8(2, 0);
+    func_020094f8(3, 1);
+    func_020094f8(1, 2);
+    func_020094f8(0, 3);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x600;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     GXS_SetGraphicsMode(0);
-    ((s32(*)(...)) GX_SetBankForSubBG)(0x80);
-    ((s32(*)(...)) func_02073f6c)(0x100);
+    GX_SetBankForSubBG(0x80);
+    func_02073f6c(0x100);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
-    ((s32(*)(...)) func_02009e64)(sp20, 7);
+    func_02009e64(&sp20, 7);
     screen.mUnk_00 = 0;
     screen.func_02009e6c_inline();
     screen.mUnk_00 = 2;
@@ -128,16 +124,16 @@ void CBossProduceScene::func_v9() {
     screen.mUnk_08 = 3;
     screen.mUnk_0c = 1;
     screen.mUnk_10 = 0;
-    func_02009e6c((struct Unk02009e34 *) sp20, &screen);
-    ((s32(*)(...)) func_020094f8)(4, 0);
-    ((s32(*)(...)) func_020094f8)(5, 1);
-    ((s32(*)(...)) func_020094f8)(6, 2);
-    ((s32(*)(...)) func_020094f8)(7, 3);
+    func_02009e6c(&sp20, &screen);
+    func_020094f8(4, 0);
+    func_020094f8(5, 1);
+    func_020094f8(6, 2);
+    func_020094f8(7, 3);
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
     *(volatile s32 *) 0x400101c = 0;
-    ((s32(*)(...)) OS_WaitVBlankIntr)();
-    ((s32(*)(...)) func_02009db0)(((s32 *) &data_020aa7a0));
-    ((s32(*)(...)) func_02009e60)(sp20);
+    OS_WaitVBlankIntr();
+    func_02009db0(((s32 *) &data_020aa7a0));
+    func_02009e60((u8 *) &sp20);
 }
 
 struct Unkov002_0210b5bc_9 {
@@ -884,7 +880,7 @@ void CBossProduceScene::func_v10() {
 }
 
 void CBossProduceScene::func_v12() {
-    func_02017d5c((struct Unk02017d5cU_2 *) ((struct Unk02017d5cU *) (((s32) this) + 0x28)));
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_28);
 }
 
 s32 CBossProduceScene::func_v2() {
@@ -1028,11 +1024,11 @@ s32 CBossProduceScene::func_v2() {
 }
 
 void CBossProduceScene::func_v3() {
-    func_020182e8((u8 *) (((s32) this) + 0x28));
+    func_020182e8((u8 *) &mUnk_28);
 }
 
 void CBossProduceScene::func_v5() {}
 
 void CBossProduceScene::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320_2 *) ((s32) this + 0x28));
+    func_02018320((struct Unk02018320_2 *) &mUnk_28);
 }

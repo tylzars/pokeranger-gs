@@ -229,7 +229,7 @@ struct Unkov002_020ec5a4Y *func_ov002_020ec5a4(s32 a0, struct Unkov002_020ec5a4X
         case 1:
             return &a1->mUnk_b4;
     }
-    return (Unkov002_020ec5a4Y *) (((UnkVirtuals *) a1)->func_v11());
+    return (Unkov002_020ec5a4Y *) (((CActor *) a1)->func_v11());
 }
 
 static inline Unk020031acB func_ov002_020ec5d8_inline(const Unk020031ac &a, const Unk020031ac &b) {
@@ -265,7 +265,7 @@ s32 func_ov002_020ec5d8(struct Unkov002_020ec5d8Z *a0, struct Unkov002_020ec5a4X
             }
         }
     }
-    ((UnkVirtuals *) a1)->func_v12(&v3, a2);
+    ((CActor *) a1)->func_v12(&v3, a2);
     return 0;
 }
 
@@ -445,12 +445,12 @@ void func_ov002_020ec92c(struct Unkov002_020ec92cX_2 *a0, s32 a1) {
         s32 x = sp4.mUnk_00;
         s32 y = sp4.mUnk_04;
         if (a0->mUnk_14) {
-            struct Unkov002_020ec92cZ **o = a0->mUnk_14->mUnk_04;
+            IFieldTouchInputListener *o = (IFieldTouchInputListener *) a0->mUnk_14->mUnk_04;
             if (o) {
                 if (v1->mUnk_0c != 0) {
-                    ((UnkVirtuals *) o)->func_v1(a1, x, y);
+                    o->func_v1((CFieldContext *) a1, x, y);
                 } else if (v1->mUnk_0d != 0) {
-                    ((UnkVirtuals *) o)->func_v2(a1, x, y);
+                    o->func_v2((CFieldContext *) a1, x, y);
                 } else if (v1->mUnk_0e != 0 || v3 != 0) {
                     ((UnkVirtuals *) o)->func_v3(a1, x, y);
                 }
@@ -460,15 +460,15 @@ void func_ov002_020ec92c(struct Unkov002_020ec92cX_2 *a0, s32 a1) {
             struct Unkov002_020ec92cY_2 *v16 = a0->mUnk_10;
             struct Unkov002_020ec92cY_2 *v17 = 0;
             while (v16) {
-                struct Unkov002_020ec92cZ **o = v16->mUnk_04;
+                IFieldTouchInputListener *o = (IFieldTouchInputListener *) v16->mUnk_04;
                 if (o) {
-                    if (((UnkVirtuals *) o)->func_v0(x, y) != 0) {
+                    if (o->func_v0(x, y) != 0) {
                         s32 r = 0;
                         if (o) {
                             if (v1->mUnk_0c != 0 && !v1->mUnk_16_1) {
-                                r = ((UnkVirtuals *) o)->func_v1(a1, x, y);
+                                r = o->func_v1((CFieldContext *) a1, x, y);
                             } else if (v1->mUnk_0d != 0 && (!v1->mUnk_16_1 || v16->mUnk_10 != 0)) {
-                                r = ((UnkVirtuals *) o)->func_v2(a1, x, y);
+                                r = o->func_v2((CFieldContext *) a1, x, y);
                                 if (v17 == 0 || r != 0) {
                                     v17 = v16;
                                 }

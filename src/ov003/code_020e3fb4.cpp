@@ -15,12 +15,14 @@
 #include "main/code_02041f14.h"
 #include "ov003/code_020e2908.h"
 #include "ov003/code_020ed44c.h"
-#include "unk_virtuals.h"
+#include "ov003/code_020edb9c.h"
 #include "ov003/code_020dd640.h"
 
 typedef s32 (*FN)(...);
 
 s32 func_ov003_020e3fb4(s32 a0, s32 a1) {
+    CCapturePlayer *p = (CCapturePlayer *) a0;
+    u8 *args = (u8 *) a1;
     s32 v1;
     s32 v3;
     s32 v2;
@@ -34,7 +36,7 @@ s32 func_ov003_020e3fb4(s32 a0, s32 a1) {
     s32 v11;
     u8 spc[8];
 
-    v1 = *(u8 *) ((u8 *) a1);
+    v1 = args[0];
     v2 = -1;
     v3 = v1 & 0xf;
     if ((u32) (v3 - 1) <= 1) {
@@ -46,37 +48,36 @@ s32 func_ov003_020e3fb4(s32 a0, s32 a1) {
             }
         }
     }
-    if (*(u8 *) ((u8 *) a1 + 2) == 0) {
+    if (args[2] == 0) {
         return 0;
     }
-    if ((s32) func_ov003_020d40cc((CCaptureContext *) *(s32 *) ((u8 *) a0 + 0x44c8)) != 0) {
-        v6 = *(u16 *) ((u8 *) a0 + 0x92);
+    if ((s32) func_ov003_020d40cc(p->mUnk_44c8) != 0) {
+        v6 = p->mUnk_92;
         func_ov003_020e26e8((struct Unkov003_020e26e8Z *) a0, (u16) (v6 + 1));
-        v7 = *(u16 *) ((u8 *) a0 + 0x92);
+        v7 = p->mUnk_92;
         if (v6 < 0x63) {
-            func_ov003_020d4d38((struct Unkov003_020d4d38 *) *(s32 *) ((u8 *) a0 + 0x33a8), v7, 0);
+            func_ov003_020d4d38((struct Unkov003_020d4d38 *) p->mUnk_33a8, v7, 0);
         }
     }
     if (func_ov003_020d1634() == 0) {
         return 0;
     }
-    v8 = *(s32 *) ((u8 *) ((u8 *) &data_ov003_0211e234));
+    v8 = (s32) data_ov003_0211e234;
     func_02012f04((struct Unk02012f04_2 *) spc,
-                  (struct Unk02012f04B_2 *) *(s32 *) ((u8 *) ((u8 *) &data_ov003_0211e22c)));
+                  (struct Unk02012f04B_2 *) data_ov003_0211e22c);
     v9 = func_02012f54((struct Unk02012f04_2 *) spc);
     switch (v9) {
         case 0:
             break;
         default:
             do {
-                v10 = *(s32 *) ((u8 *) v9 + 8) & 0xff;
-                if ((*(u8 *) ((u8 *) a1 + 2) & (1 << v10)) != 0) {
+                v10 = ((CCapturePokemon *) v9)->mUnk_08 & 0xff;
+                if ((args[2] & (1 << v10)) != 0) {
                     v11 = func_ov003_020e2afc((struct Unkov003_020e2afc *) a0, v9, v3, v2);
-                    if (*(u8 *) ((u8 *) a1 + 1) != 0) {
+                    if (args[1] != 0) {
                         v11 = (s16) v11 * 0x1334 << 4 >> 0x10;
                     }
-                    ((UnkVirtuals *) v8)
-                        ->func_v4(v10, 1, v11, 0, *(u16 *) ((u8 *) a0 + 0x92) & 0xff, *(u8 *) ((u8 *) a0 + 0x1b8));
+                    ((CCaptureCommandManage *) v8)->func_v4(v10, 1, v11, 0, p->mUnk_92 & 0xff, p->mUnk_170.mUnk_48);
                 }
                 v9 = func_02012f54((struct Unk02012f04_2 *) spc);
             } while (v9 != 0);
@@ -220,8 +221,8 @@ s32 func_ov003_020e413c(struct Unkov003_020e27c0 *a0, struct Unkov003_020e27c0B 
         if (!(struct Unkov003_0211e230_24 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) &&
             (v5 == 1 || v5 == 4)) {
             v7 = v4->mUnk_07;
-            v6 = ((struct Unk02042074_4 * (*) (...)) func_02042080)(((u8 *) &data_020b7ca4), v4->mUnk_06,
-                                                                    v7 / 0xa * 0xa + 7)
+            v6 = ((struct Unk02042074_4 *) func_02042080((struct Unk0202272c *) ((u8 *) &data_020b7ca4), v4->mUnk_06,
+                                                                    v7 / 0xa * 0xa + 7))
                      ->mUnk_02;
         }
         if (!(struct Unkov003_0211e230_24 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) && v5 == 3) {
@@ -259,7 +260,7 @@ s32 func_ov003_020e413c(struct Unkov003_020e27c0 *a0, struct Unkov003_020e27c0B 
                         }
                     }
                     v19 = v2;
-                    ((UnkVirtuals *) v19)->func_v5(v13, (s16) v18, v16, v6);
+                    ((CCaptureCommandManage *) v19)->func_v5(v13, (s16) v18, v16, v6);
                 }
                 v11 = (struct Unkov003_020e413cY *) func_02012f54((struct Unk02012f04_2 *) spc);
             } while (v11);
@@ -284,7 +285,7 @@ struct Unkov003_020e433cZ {
 s32 func_ov003_020e433c(s32 a0, struct Unkov003_020e433c *a1) {
     struct Unkov003_0211df3c_16 *v1;
     s32 v2;
-    s32 v3;
+    u16 v3;
     s32 v4;
     struct Unkov003_020e433cZ *v5;
     s16 v6;
@@ -304,7 +305,7 @@ s32 func_ov003_020e433c(s32 a0, struct Unkov003_020e433c *a1) {
             do {
                 v8 = v5->mUnk_08 & 0xff;
                 if ((a1->mUnk_06 & (1 << v8)) != 0) {
-                    ((UnkVirtuals *) v1)->func_v5(v8, v6, v2, v3);
+                    ((CCaptureCommandManage *) v1)->func_v5(v8, v6, v2, v3);
                 }
                 v5 = (struct Unkov003_020e433cZ *) func_02012f54((struct Unk02012f04_2 *) sp4);
             } while (v5);
