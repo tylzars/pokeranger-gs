@@ -1,0 +1,42 @@
+#include "code_02069d70.h"
+
+void func_02069d70(AnimBank *v1) {
+    s32 v9;
+    u16 i;
+    u16 j;
+    NNSG2dAnimSequenceData *v2;
+    NNSG2dAnimFrameData *v3;
+    u32 v8;
+    Unk02069d70B *v5;
+    u32 k;
+    u32 l;
+
+    v1->mPSequenceArrayHead = OFFSET_PTR(NNSG2dAnimSequenceData, v1->mPSequenceArrayHead, (u32) v1);
+    v1->mPFrameArrayHead = OFFSET_PTR(NNSG2dAnimFrameData, v1->mPFrameArrayHead, (u32) v1);
+    v1->mPAnimContents = OFFSET_PTR(NNSG2dAnimDataSRT, v1->mPAnimContents, (u32) v1);
+    v2 = v1->mPSequenceArrayHead;
+    v8 = (u32) v1->mPAnimContents;
+    v3 = v1->mPFrameArrayHead;
+    for (i = 0; i < v1->mNumSequences; i++) {
+        v9 = (s32) v2[i].mPAnmFrameArray;
+        v2[i].mPAnmFrameArray = OFFSET_PTR(NNSG2dAnimFrameData, v3, v9);
+        for (j = 0; j < v2[i].mNumFrames; j++) {
+            v2[i].mPAnmFrameArray[j].mPContent =
+                (u32) OFFSET_PTR(void, v8, (u32) v2[i].mPAnmFrameArray[(u32) j].mPContent);
+        }
+    }
+    if (v1->mUnk_14 == NULL) {
+        return;
+    }
+    v1->mUnk_14 = OFFSET_PTR(void, v1->mUnk_14, (u32) v1);
+    v5 = OFFSET_PTR(Unk02069d70B, v1->mUnk_14, 8);
+    v5->mUnk_04 = OFFSET_PTR(Unk02069d70, v5->mUnk_04, (u32) v5);
+    for (k = 0; k < v5->mUnk_00; k++) {
+        Unk02069d70 *v7 = &v5->mUnk_04[k];
+        v7->mUnk_04 = OFFSET_PTR(void, v7->mUnk_04, (u32) v5);
+        v7->mUnk_08 = OFFSET_PTR(u32, v7->mUnk_08, (u32) v5);
+        for (l = 0; l < v7->mUnk_00; l++) {
+            *(u32 *) ((u8 *) v7->mUnk_08 + l * 4) += (u32) v5;
+        }
+    }
+}
