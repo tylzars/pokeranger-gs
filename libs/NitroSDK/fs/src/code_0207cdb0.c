@@ -3,7 +3,7 @@
 u32 func_0207d090(FSArchive *a0);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
-u32 func_0207d12c(FSArchive *a0);
+u32 FS_ResumeArchive(FSArchive *a0);
 void FSi_ReleaseCommand(FSFile *file, FSResult result);
 FSResult FSi_WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
 FSResult FSi_ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
@@ -44,7 +44,7 @@ u32 FS_UnloadArchive(FSArchive *archive) {
         }
         archive->mList.mNext = 0;
         if (v4 != 0) {
-            func_0207d12c(archive);
+            FS_ResumeArchive(archive);
         }
         archive->mBase = 0;
         archive->mFat = 0;

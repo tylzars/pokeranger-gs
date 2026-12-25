@@ -778,6 +778,11 @@ libs/NitroSDK/fs/src/fs_archive.c:
     .text       start:0x0207c6d0 end:0x0207c764
 
 // provisional: file name and boundaries
+libs/NitroSDK/fs/src/archive_register_load_and_command_queue.c:
+    complete
+    .text       start:0x0207c764 end:0x0207c77c
+
+// provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207c77c.c:
     complete
     .text       start:0x0207c77c end:0x0207cd2c
@@ -786,6 +791,11 @@ libs/NitroSDK/fs/src/code_0207c77c.c:
 libs/NitroSDK/fs/src/code_0207cdb0.c:
     complete
     .text       start:0x0207cdb0 end:0x0207cee0
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/archive_load_and_table_reading.c:
+    complete
+    .text       start:0x0207d12c end:0x0207d19c
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207d19c.c:
@@ -798,9 +808,19 @@ libs/NitroSDK/fs/src/code_0207d4d8.c:
     .text       start:0x0207d4d8 end:0x0207d68c
 
 // provisional: file name and boundaries
+libs/NitroSDK/fs/src/file_archive_access_7.c:
+    complete
+    .text       start:0x0207d6d4 end:0x0207d6e4
+
+// provisional: file name and boundaries
 libs/NitroSDK/fs/src/fs_file_seek.c:
     complete
     .text       start:0x0207d6f4 end:0x0207d760
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207d760.c:
+    complete
+    .text       start:0x0207d760 end:0x0207d7b8
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/fs_rom.c:
@@ -821,6 +841,11 @@ libs/NitroSDK/fs/src/code_0207d8a8.c:
 libs/NitroSDK/fs/src/overlay_rom_loader.c:
     complete
     .text       start:0x0207da0c end:0x0207da70
+
+// provisional: file name and boundaries
+libs/NitroSDK/fs/src/code_0207da70.c:
+    complete
+    .text       start:0x0207da70 end:0x0207db68
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0207db68.c:

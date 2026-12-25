@@ -3,7 +3,7 @@
 BOOL FSi_SendCommand(FSFile *file, FSCommandType command);
 BOOL FS_WaitAsync(FSFile *file);
 FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
-extern FileCommandData data_020c84ec;
+extern FileCommandData current_dir_pos;
 extern int is_init;
 void FSi_InitRom(u32 dmaNo);
 void FSi_ExecuteAsyncCommand(FSFile *file);
@@ -70,12 +70,12 @@ BOOL FSi_FindPath(FSFile *p_dir, const u8 *path, FSFileID *fileID, FileCommandDa
     int i;
     if (path[0] == '/' || path[0] == '\\') {
         pos.h.mOwnId = 0;
-        pos.h.mArc = data_020c84ec.h.mArc;
+        pos.h.mArc = current_dir_pos.h.mArc;
         pos.h.mPos = 0;
         pos.h.mIndex = 0;
         path++;
     } else {
-        pos = data_020c84ec;
+        pos = current_dir_pos;
         for (i = 0; i <= 3; i++) {
             u32 c = path[i];
             if (c == 0 || c == '/' || c == '\\') {
