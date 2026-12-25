@@ -1,0 +1,15 @@
+#pragma once
+
+#include "types.h"
+#include "code_0206a11c.h"
+#include "code_0206a574.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_0206a6e0(struct Unk0206a6e0 *a0, s32 a1);
+
+#ifdef __cplusplus
+}
+#endif

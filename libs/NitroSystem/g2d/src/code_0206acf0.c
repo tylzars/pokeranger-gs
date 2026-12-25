@@ -1,6 +1,5 @@
 #include "code_0206acf0.h"
-
-s32 func_0206ac44(NNSG2dFont *pFont, s32 hSpace, u8 *str, u8 **pPos);
+#include "code_0206ac44.h"
 
 s32 NNSi_G2dFontGetTextHeight(NNSG2dFont *pFont, s32 vSpace, u8 *txt) {
     u8 *pos = txt;
