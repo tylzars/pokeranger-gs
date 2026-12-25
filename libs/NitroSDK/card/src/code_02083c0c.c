@@ -4,7 +4,7 @@
 
 s32 func_020842f4(void);
 void CARD_InitPulledOutCallback(void);
-extern u8 data_020c8cc0[0x20];
+u8 data_020c8cc0[0x20];
 void CARDi_InitCommon(void);
 void MI_StopDma(u32 dmaNo);
 void CARDi_SetTask(void (*task)(CARDiCommon *));
@@ -13,11 +13,11 @@ void func_020842e8(void);
 void func_020832fc(void);
 OSIntrMode OS_DisableInterrupts(void);
 void OS_SleepThread(OSThreadQueue *queue);
-extern CARDRomStat data_020c8ce0 __attribute__((aligned(32)));
+CARDRomStat data_020c8ce0 __attribute__((aligned(32)));
 void OS_WakeupThreadDirect(OSThread *thread);
 void CARDi_CheckPulledOutCore(u32 id);
 void OS_WakeupThread(OSThreadQueue *queue);
-extern CARDRomHeader *data_020a9b50;
+CARDRomHeader *data_020a9b50 = (CARDRomHeader *) 0x027ffe00;
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(void));
 void DC_StoreRange(const void *addr, u32 size);

@@ -25,8 +25,8 @@ struct Unk0206a700Z {
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unk0206a700Z data_0209c9c0[];
-extern struct Unk0206a700Z data_0209c9d8[];
+extern const struct Unk0206a700Z data_0209c9c0[];
+extern const struct Unk0206a700Z data_0209c9d8[];
 #ifdef __cplusplus
 }
 #endif

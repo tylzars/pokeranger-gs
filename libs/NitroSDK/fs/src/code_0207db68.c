@@ -10,8 +10,8 @@ s32 func_0207d9f0(FSOverlayInfo *a0);
 void FS_InitFile(FSFile *file);
 extern FSArchive fsi_arc_rom;
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
-extern CARDRomRegion data_020c8504;
-extern CARDRomRegion data_020c850c;
+CARDRomRegion data_020c8504;
+CARDRomRegion data_020c850c;
 
 u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     FSFile d;

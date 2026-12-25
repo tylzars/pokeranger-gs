@@ -2,8 +2,8 @@
 #include "code_020680f0.h"
 #include "code_0206c928.h"
 
-extern s32 sStrmListInitialized;
-extern NNSFndList sStrmList;
+s32 sStrmListInitialized;
+NNSFndList sStrmList;
 void StopStrmForSleep(NNSSndStrm *stream);
 void RestartStrmAfterSleep(NNSSndStrm *stream);
 

@@ -6,11 +6,11 @@
 #include "wireless_library_init_and_messaging.h"
 #include "code_02084568.h"
 
-extern u8 data_020c8f84[16];
-extern u8 data_020c8f70[20];
+u8 data_020c8f84[16];
+u8 data_020c8f70[20];
 s32 func_020848b4(void);
 void DC_StoreRange(const void *addr, u32 size);
-extern u8 data_020c8f94[44];
+u8 data_020c8f94[44];
 
 void func_02084bb8(int a0, u32 a1, int a2) {
     WirelessMessage *v1 = (WirelessMessage *) a1;

@@ -1,5 +1,7 @@
 #include "code_0208c8b8.h"
 
+CTRDGWork data_020cf560;
+
 void CTRDGi_SendtoPxi(u32 data);
 void func_020793c0(void);
 

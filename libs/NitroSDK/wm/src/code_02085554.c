@@ -1,6 +1,6 @@
 #include "code_02085554.h"
 
-extern u32 tgid_bak;
+u32 tgid_bak = 0x10000;
 RTCResult func_02080988(RTCTime *a0);
 void RTC_Init(void);
 

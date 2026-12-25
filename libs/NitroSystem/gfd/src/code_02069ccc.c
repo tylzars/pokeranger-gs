@@ -9,6 +9,8 @@
 #include "code_0206969c.h"
 #include "linked_palette_vram_alloc.h"
 
+u8 data_020c2220[0x10];
+
 struct Unk020c221c_4 {
     /* 00 */ struct Unk020694ecB *mUnk_00;
     /* 04 */ s32 mUnk_04;

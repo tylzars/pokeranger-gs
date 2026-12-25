@@ -2,10 +2,10 @@
 #include "code_02079d64.h"
 #include "multiboot_file_register.h"
 
-extern u32 MBi_defaultLoadSegList[];
+extern const u32 MBi_defaultLoadSegList[];
 
 void MBi_MakeDownloadFileInfo(Unk02089030 *record, SegmentBuffer *source) {
-    u32 *t;
+    const u32 *t;
     u32 limit;
     MbSegmentInfo *s;
     s32 i;

@@ -10,6 +10,8 @@
 #include "main/code_0203068c.h"
 #include "matrix_4x3_basic_2.h"
 
+const struct Unk0209bdb8 data_0209c206 = {2, {0, 0}, 4096, -128, 0};
+
 void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2) {
     s32 v1;
     s32 v2;

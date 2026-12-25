@@ -4,7 +4,7 @@
 #include "multiboot_data_pieces.h"
 #include "code_020892e8.h"
 
-extern u8 data_020a9b58;
+u8 data_020a9b58 = 0xff;
 
 s32 func_02088118(void) {
     ParentMessage b0;

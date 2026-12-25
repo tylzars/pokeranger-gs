@@ -1,6 +1,9 @@
 #include "types.h"
 #include "code_0206a700.h"
 
+const struct Unk0206a700Z data_0209c9c0[3] = {{{8, 16, 32, 64}}, {{8, 8, 16, 32}}, {{16, 32, 32, 64}}};
+const struct Unk0206a700Z data_0209c9d8[3] = {{{8, 16, 32, 64}}, {{16, 32, 32, 64}}, {{8, 8, 16, 32}}};
+
 struct Unk0206a700Y {
     union {
         /* 00 */ u32 mUnk_00;

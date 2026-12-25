@@ -1,7 +1,9 @@
 #include "code_0207a7c0.h"
 #include "code_0207aaf8.h"
 
-extern BOOL sSndInitialized;
+OSMutex sSndMutex;
+
+BOOL sSndInitialized;
 void SND_CommandInit(void);
 void OS_InitMutex(OSMutex *mutex);
 void SND_AlarmInit(void);

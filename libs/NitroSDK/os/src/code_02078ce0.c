@@ -2,7 +2,7 @@
 #include "code_02078b38.h"
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-extern struct Unk02078ce0B sVAlarmState;
+struct Unk02078ce0B sVAlarmState;
 void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire);
 OSTick OS_GetTick(void);
 void OSi_SetTimer(OSAlarm *alarm);

@@ -4,6 +4,8 @@
 #include "main/code_02005188.h"
 #include "unk_virtuals.h"
 
+s8 *data_020a1f10 = (s8 *) "DSRASA";
+
 s32 func_02004774(struct Unk02004304 *a0, s32 a1) {
     s32 v1 = 0;
 

@@ -1,6 +1,8 @@
 #include "code_02084300.h"
 #include "code_02083370.h"
 
+CardPullout data_020c8f00;
+
 void func_020793c0(void);
 void CARD_TerminateForPulledOut(void);
 void func_0207b828(void);

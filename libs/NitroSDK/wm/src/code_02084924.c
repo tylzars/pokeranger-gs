@@ -1,6 +1,8 @@
 #include "code_02084924.h"
 #include "code_02084568.h"
 
+OSMessageQueue bufMsgQ;
+
 BOOL OS_SendMessage(OSMessageQueue *queue, void *message, s32 flags);
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);

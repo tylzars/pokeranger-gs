@@ -67,3 +67,8 @@ void *memcpy(void *dst, const void *s, size_t count) {
     }
     return dst;
 }
+
+extern unsigned char data_020a9c94[];
+extern unsigned char data_020a9c84[];
+extern CharConv data_020a9c7c;
+Locale data_020a9d80 = {data_020a9c94, data_020a9c84, &data_020a9c7c};

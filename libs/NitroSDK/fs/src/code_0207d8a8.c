@@ -1,10 +1,11 @@
 #include "code_0207d8a8.h"
 
 FSResult func_0207d824(FSArchive *archive, const void *src, u32 dst, u32 len);
-extern FSArchive fsi_arc_rom;
+FSArchive fsi_arc_rom;
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 int OS_GetLockID(void);
-BOOL FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fat_size, u32 fnt, u32 fnt_size, FS_ARCHIVE_READ_FUNC read_func, FS_ARCHIVE_WRITE_FUNC write_func);
+BOOL FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fat_size, u32 fnt, u32 fnt_size,
+                    FS_ARCHIVE_READ_FUNC read_func, FS_ARCHIVE_WRITE_FUNC write_func);
 BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen);
 void FS_InitArchive(FSArchive *archive);
 void CARD_Init(void);
@@ -12,7 +13,7 @@ FSResult func_0207d898(FSArchive *archive, void *dst, u32 src, u32 len);
 FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 void FS_SetArchiveProc(FSArchive *archive, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
 FSResult func_0207d8a0(FSFile *file, FSCommandType command);
-extern char gRomArchiveLabel[];
+char gRomArchiveLabel[] = "rom";
 extern FSRomWork data_020c84fc;
 
 // Registers the "rom" archive and loads its tables as the card header describes them.

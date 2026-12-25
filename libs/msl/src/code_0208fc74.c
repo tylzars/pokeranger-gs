@@ -5,10 +5,8 @@ u32 func_0208ddf8(const char *data, u32 itemSize, u32 itemCount, FILE *stream);
 size_t strlen(const char *string);
 size_t wcstombs(char *dst, const wchar_t *src, size_t count);
 char *FormatHexFloat(double x, char *end, FmtSpec spec);
-extern char data_020a9ec4[4];
 const char *ParseFormatSpec(const char *fmt, char **ap, FmtSpec *out);
 char *FormatInt(int val, char *end, FmtSpec spec);
-extern wchar_t data_020a9ec0[2];
 char *FormatLongLong(long long val, char *end, FmtSpec spec);
 char *FormatFloat(double x, char *end, FmtSpec spec);
 void *memchr(const void *source, s32 value, u32 total);
@@ -156,7 +154,7 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
                 if (spec.len == 5) {
                     const void *w = *(const void **) ((ap += 4) - 4);
                     if (w == 0) {
-                        w = data_020a9ec0;
+                        w = L"";
                     }
                     if ((int) wcstombs(buf, w, 512) < 0) {
                         goto bad;
@@ -166,7 +164,7 @@ size_t FormatOutput(void *(*cb)(void *, const char *, size_t), void *arg, const 
                     s = *(char **) ((ap += 4) - 4);
                 }
                 if (s == 0) {
-                    s = data_020a9ec4;
+                    s = "";
                 }
                 if (spec.alt) {
                     len = (unsigned char) *s++;

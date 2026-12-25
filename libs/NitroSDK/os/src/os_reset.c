@@ -1,5 +1,7 @@
 #include "os_reset.h"
 
+struct Unk02078f40 sResetState;
+
 void func_020793c0(void);
 void func_0207b828(void);
 void PXI_SetFifoRecvCallback(int fifotag, PXIFifoCallback callback);

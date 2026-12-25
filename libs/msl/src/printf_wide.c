@@ -9,7 +9,6 @@ extern char data_020a9eb8[];
 extern char data_020a9eb0[];
 extern char data_020a9ebc[];
 char *FormatInt(int val, char *end, FmtSpec spec);
-extern char data_020a9e88[];
 extern char data_020a9ea0[];
 extern char data_020a9e98[];
 
@@ -32,7 +31,7 @@ char *FormatHexFloat(double x, char *end, FmtSpec spec) {
     DoubleToAsciiDigits(&f, ld, &d);
     if (0.0 == fabs(x)) {
         p = end - 6;
-        __memcpy(p, data_020a9e88, 6);
+        __memcpy(p, "0x0p0", 6);
         return p;
     }
     if (d.text[0] == 'I') {

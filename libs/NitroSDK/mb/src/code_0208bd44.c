@@ -6,6 +6,8 @@
 #include "code_0208bdc4.h"
 #include "code_02087454.h"
 
+WorkerQueue *mbi_task_work;
+
 void func_0208bd44(WorkerQueue *a0, u32 a1) {
     u32 v1;
     u32 v2;

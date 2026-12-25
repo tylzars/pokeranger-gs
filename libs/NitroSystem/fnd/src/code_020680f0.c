@@ -1,7 +1,7 @@
 #include "code_020680f0.h"
 
-extern u32 gHeapListInitialized;
-extern NNSFndList sRootList;
+u32 gHeapListInitialized;
+NNSFndList sRootList;
 
 // Empties list and sets the offset of the links in its elements.
 void NNS_FndInitList(NNSFndList *list, u16 offset) {

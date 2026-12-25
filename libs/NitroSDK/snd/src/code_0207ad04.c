@@ -1,6 +1,8 @@
 #include "code_0207ad04.h"
 
-extern AlarmCallbackInfo sCallbackTable[8];
+UnkStruct_020c6920 sCommandFreeList;
+
+AlarmCallbackInfo sCallbackTable[8];
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 u32 func_02077c24(void);

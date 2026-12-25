@@ -1,7 +1,7 @@
 #include "code_020792f0.h"
 #include "code_02078944.h"
 
-extern vu64 data_020c689c;
+vu64 data_020c689c;
 
 void func_020792f0(void *a0) {
     u16 v1;

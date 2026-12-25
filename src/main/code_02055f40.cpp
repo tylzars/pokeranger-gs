@@ -15,6 +15,8 @@
 #include "unk_virtuals.h"
 #include "main/code_0205f000.h"
 
+struct CPlayerGauge *data_020bd31c;
+
 inline CCsv2BinData::~CCsv2BinData() {}
 
 struct Unk020126e4B_4 {

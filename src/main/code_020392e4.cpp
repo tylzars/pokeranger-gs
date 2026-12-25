@@ -14,6 +14,8 @@
 #include "matrix_4x3_basic_2.h"
 #include "main/code_02023108.h"
 
+const struct Unk0209bdb8 data_0209c1de = {2, {0, 0}, 2048, -256, 0};
+
 const u8 data_0209c1d4[10] = {1, 0, 0, 0, 0x80, 0xa, 0x40, 0, 0x68, 0xd};
 const u8 data_0209c1e8[10] = {2, 0, 0, 0, 0, 0xd, 0x80, 0xff, 0, 0xb};
 

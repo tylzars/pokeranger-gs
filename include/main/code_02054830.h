@@ -440,7 +440,7 @@ public:
     /* 19c */ CActor *mUnk_19c;
 };
 
-extern struct Unk020555d0_110 data_0209c49c;
+extern const u16 data_0209c49c[9][4];
 
 void func_02054830(void *a0, void *a1);
 void func_02054900(struct Unk020570ecW *a0, s32 a1);

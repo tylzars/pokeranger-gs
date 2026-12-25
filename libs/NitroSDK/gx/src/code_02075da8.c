@@ -4,6 +4,8 @@
 #include "code_02079c48.h"
 #include "code_02075988.h"
 
+struct Unk02076130 gSubBgExtPaletteLoadBankMask;
+
 s32 func_0207415c(void);
 void func_02073858(s32 a0);
 s32 func_02074138(void);

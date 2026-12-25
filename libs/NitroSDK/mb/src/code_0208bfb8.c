@@ -1,7 +1,7 @@
 #include "code_0208bfb8.h"
 #include "code_02079d64.h"
 
-extern struct Unk0208c0d0B data_020cf544;
+struct Unk0208c0d0B data_020cf544;
 
 void func_0208bfb8(s32 a0) {
     s32 v1;

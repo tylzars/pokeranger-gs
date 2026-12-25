@@ -7,6 +7,8 @@
 #include "code_02085794.h"
 #include "code_02087184.h"
 
+struct Unk02089f38W data_020a9b64 = {5, 40, 40, 0xffff, (u16 *) L"multiboot", 1};
+
 void func_02089ef4(void *a0) {
     void (*v1)(u32, void *);
 

@@ -3,6 +3,12 @@
 #include "code_0206df8c.h"
 #include "code_0206f624.h"
 
+NNSFndList sFreeCommandList;
+
+struct Unk020c5630 data_020c5630;
+
+NNSSndStrmPlayer data_020c5ccc[4];
+
 struct Unk020cfca8_7 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

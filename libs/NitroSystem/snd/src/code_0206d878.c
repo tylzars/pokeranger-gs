@@ -3,9 +3,9 @@
 #include "code_0207ad04.h"
 #include "processor_interrupt_flags_and_halt.h"
 
-extern NNSSndStrmChannel sStrmChannel[16];
+NNSSndStrmChannel sStrmChannel[16];
 s32 _u32_div_f(s32 a, s32 b);
-extern void *sStrmBufferPtrs[16];
+void *sStrmBufferPtrs[16];
 
 // Has the stream callback fill the next block and steps the block index.
 void FillStrmBuffer(NNSSndStrm *stream, s32 status) {

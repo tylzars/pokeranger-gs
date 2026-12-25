@@ -2,7 +2,7 @@
 #include "code_0208712c.h"
 #include "main/code_02049388.h"
 
-extern WMDataSharing gWhKeySharing;
+WMDataSharing gWhKeySharing;
 void func_0204978c(int state);
 
 BOOL WhStartParentKeyShare(void) {

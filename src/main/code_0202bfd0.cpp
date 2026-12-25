@@ -17,6 +17,9 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 
+extern const struct Unk0202c210Z data_0209be58;
+const struct Unk0202c210Z data_0209be58 = {{0, 0, -4096}};
+
 typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);

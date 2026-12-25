@@ -1,5 +1,7 @@
 #include "snd_work.h"
 
+SNDSharedWork *SNDi_SharedWork;
+
 void DC_FlushRange(const void *addr, u32 size);
 void DC_InvalidateRange(void *addr, u32 size);
 

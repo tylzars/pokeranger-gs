@@ -1,5 +1,10 @@
 #include "code_020731b8.h"
 #include "code_02073038.h"
+#include "code_02075988.h"
+
+u16 data_020a9810 = 1;
+u32 GXi_DmaId = 3;
+u16 gSavedDispMode;
 
 u16 GX_VBlankIntr(BOOL enable) {
     u16 previous = reg_GX_DISPSTAT & GX_DISPSTAT_VBLANK_IRQ;

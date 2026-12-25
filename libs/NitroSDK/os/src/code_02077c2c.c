@@ -1,6 +1,6 @@
 #include "code_02077c2c.h"
 
-extern u32 data_020a9828;
+u32 data_020a9828 = 0xffffffff;
 
 u32 OS_GetConsoleType(void) {
     data_020a9828 = 0x82000001;

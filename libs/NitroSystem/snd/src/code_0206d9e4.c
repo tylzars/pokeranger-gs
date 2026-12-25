@@ -8,10 +8,10 @@
 #include "sound_channel_alarm_and_capture_locks.h"
 #include "sound_fader.h"
 
-extern struct Unk0206d9e4B data_020c503c;
+struct Unk0206d9e4B data_020c503c;
 extern struct Unk0206d9e4 data_020c4ff4;
 void func_0206c970(u32 channels);
-extern OSMessageQueue data_020c4ffc;
+OSMessageQueue data_020c4ffc;
 void func_0206ca04(s32 alarm);
 
 void func_0206d9e4(void) {

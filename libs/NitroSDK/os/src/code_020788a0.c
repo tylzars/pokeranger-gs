@@ -8,7 +8,7 @@ extern struct {
 void OSi_CountUpTick(void);
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(void));
 OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
-extern u16 OSi_TimerReserved;
+u16 OSi_TimerReserved;
 
 void OSi_SetTimerReserved(u32 timerNum) {
     OSi_TimerReserved |= 1 << timerNum;

@@ -1,6 +1,8 @@
 #include "wm_api.h"
 #include "code_02084568.h"
 
+WMState wmInitialized;
+
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 

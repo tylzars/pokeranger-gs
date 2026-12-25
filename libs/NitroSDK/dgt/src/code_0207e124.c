@@ -3,7 +3,7 @@
 #include "code_0207e01c.h"
 #include "code_0207e1dc.h"
 
-extern u8 data_020a983c[4];
+u8 data_020a983c[4] = {0x80, 0, 0, 0};
 
 void func_0207e124(void *digest, DGTHash1Context *ctx) {
     u64 e;

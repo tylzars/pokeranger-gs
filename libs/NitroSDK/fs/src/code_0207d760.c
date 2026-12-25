@@ -1,7 +1,7 @@
 #include "code_0207d760.h"
 #include "code_0207d19c.h"
 
-extern FileCommandData current_dir_pos;
+FileCommandData current_dir_pos;
 
 BOOL FS_ChangeDir(const char *path) {
     FSFile b;

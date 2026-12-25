@@ -8,6 +8,8 @@
 #include "code_020798e8.h"
 #include "dma_copy_fill_wait_6.h"
 
+MIiGXDmaParams MIi_GXDmaParams;
+
 void func_020798e8(s32 a0, s32 a1, s32 a2, s32 (*a3)(), s32 a4) {
     s32 v1;
 

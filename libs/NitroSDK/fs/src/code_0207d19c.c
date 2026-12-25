@@ -4,7 +4,7 @@ BOOL FSi_SendCommand(FSFile *file, FSCommandType command);
 BOOL FS_WaitAsync(FSFile *file);
 FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
 extern FileCommandData current_dir_pos;
-extern int is_init;
+int is_init;
 void FSi_InitRom(u32 dmaNo);
 void FSi_ExecuteAsyncCommand(FSFile *file);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);

@@ -4,7 +4,7 @@ int WMi_SendCommand(u32 id, u16 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, WMCallback callback);
 int WMi_CheckIdle(void);
 int WMi_CheckStateEx(int paramNum, ...);
-extern u8 tmpUserGameInfoBuf[0x80];
+u8 tmpUserGameInfoBuf[0x80];
 asm void MIi_CpuCopy16(const void *src, void *dest, u32 size);
 void DC_StoreRange(const void *addr, u32 size);
 

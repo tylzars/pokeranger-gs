@@ -15,6 +15,8 @@
 #include "unk_virtuals.h"
 #include "ov026/code_020e5758_ov026.h"
 
+class UnkStruct_020422a4 *data_020b99f8;
+
 struct Unk02046f1cZ {
     /* 00 */ s32 mUnk_00[4];
 };

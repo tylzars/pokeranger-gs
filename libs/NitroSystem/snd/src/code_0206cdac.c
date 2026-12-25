@@ -1,11 +1,13 @@
 #include "code_0206cdac.h"
 #include "code_0206cb98.h"
 
-extern NNSFndList sFreeList;
+NNSFndList sPrioList;
+
+NNSFndList sFreeList;
 void NNS_FndInitList(NNSFndList *list, u16 offset);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
-extern NNSSndPlayer sPlayer[32];
-extern NNSSndSeqPlayer sSeqPlayer[16];
+NNSSndPlayer sPlayer[32];
+NNSSndSeqPlayer sSeqPlayer[16];
 
 // Sets up the lists of busy and free sequence players, and the player objects.
 void NNSi_SndPlayerInit(void) {

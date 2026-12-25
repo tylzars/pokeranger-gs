@@ -1,6 +1,6 @@
 #include "code_02074248.h"
 
-extern u16 gVramLockId;
+u16 gVramLockId;
 void OSi_UnlockVram(u32 bank, u16 lockId);
 
 u32 disableBankForX_(u16 *group) {

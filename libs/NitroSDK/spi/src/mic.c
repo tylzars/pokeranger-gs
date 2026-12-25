@@ -1,6 +1,6 @@
 #include "mic.h"
 
-extern MICWork gMicrophoneCommand;
+MICWork gMicrophoneCommand;
 
 // Waits while a request is still pending (spins on gMicrophoneCommand.busy).
 // clang-format off

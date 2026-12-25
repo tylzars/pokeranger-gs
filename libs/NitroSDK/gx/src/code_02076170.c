@@ -2,6 +2,8 @@
 #include "code_02074110.h"
 #include "code_02076170.h"
 
+struct Unk020c64dc data_020c64dc[1];
+
 extern const u16 data_020a0d5c[16][3];
 
 s32 func_02076170(void) {

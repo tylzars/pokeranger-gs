@@ -23,7 +23,7 @@ struct Unk020846d0V {
 };
 
 extern u8 data_020c8f48[];
-extern u16 data_020c8fc0[10][0x80] __attribute__((aligned(32)));
+u16 data_020c8fc0[10][0x80] __attribute__((aligned(32)));
 s32 OS_DisableInterrupts();
 s32 OS_RestoreInterrupts();
 s32 func_0207b828();

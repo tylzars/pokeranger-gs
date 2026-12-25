@@ -1,26 +1,5 @@
 #include "code_02091614.h"
 
-extern char data_020a9ec8[48];
-extern char data_020a9f7c[4];
-extern char data_020a9f94[4];
-extern char data_020a9f84[4];
-extern char data_020a9f80[4];
-extern char data_020a9f70[4];
-extern char data_020a9f20[24];
-extern char data_020a9f50[8];
-extern char data_020a9f90[4];
-extern char data_020a9f68[4];
-extern char data_020a9f88[4];
-extern char data_020a9f60[8];
-extern char data_020a9ef8[40];
-extern char data_020a9f74[4];
-extern char data_020a9f58[8];
-extern char data_020a9f98[4];
-extern char data_020a9f48[8];
-extern char data_020a9f38[16];
-extern char data_020a9f78[4];
-extern char data_020a9f8c[4];
-extern char data_020a9f6c[4];
 void func_020914b8(DecDigits *a0, int a1);
 
 // Multiplies two digit strings and keeps up to 32 digits, rounded to nearest even.
@@ -124,67 +103,67 @@ void SetDigitsPow2(DecDigits *d, int n) {
     DecDigits b, a;
     switch (n) {
         case -64:
-            SetDigitsFromString(d, data_020a9ec8, -20);
+            SetDigitsFromString(d, "542101086242752217003726400434970855712890625", -20);
             return;
         case -53:
-            SetDigitsFromString(d, data_020a9ef8, -16);
+            SetDigitsFromString(d, "11102230246251565404236316680908203125", -16);
             return;
         case -32:
-            SetDigitsFromString(d, data_020a9f20, -10);
+            SetDigitsFromString(d, "23283064365386962890625", -10);
             return;
         case -16:
-            SetDigitsFromString(d, data_020a9f38, -5);
+            SetDigitsFromString(d, "152587890625", -5);
             return;
         case -8:
-            SetDigitsFromString(d, data_020a9f48, -3);
+            SetDigitsFromString(d, "390625", -3);
             return;
         case -7:
-            SetDigitsFromString(d, data_020a9f50, -3);
+            SetDigitsFromString(d, "78125", -3);
             return;
         case -6:
-            SetDigitsFromString(d, data_020a9f58, -2);
+            SetDigitsFromString(d, "15625", -2);
             return;
         case -5:
-            SetDigitsFromString(d, data_020a9f60, -2);
+            SetDigitsFromString(d, "3125", -2);
             return;
         case -4:
-            SetDigitsFromString(d, data_020a9f68, -2);
+            SetDigitsFromString(d, "625", -2);
             return;
         case -3:
-            SetDigitsFromString(d, data_020a9f6c, -1);
+            SetDigitsFromString(d, "125", -1);
             return;
         case -2:
-            SetDigitsFromString(d, data_020a9f70, -1);
+            SetDigitsFromString(d, "25", -1);
             return;
         case -1:
-            SetDigitsFromString(d, data_020a9f74, -1);
+            SetDigitsFromString(d, "5", -1);
             return;
         case 0:
-            SetDigitsFromString(d, data_020a9f78, 0);
+            SetDigitsFromString(d, "1", 0);
             return;
         case 1:
-            SetDigitsFromString(d, data_020a9f7c, 0);
+            SetDigitsFromString(d, "2", 0);
             return;
         case 2:
-            SetDigitsFromString(d, data_020a9f80, 0);
+            SetDigitsFromString(d, "4", 0);
             return;
         case 3:
-            SetDigitsFromString(d, data_020a9f84, 0);
+            SetDigitsFromString(d, "8", 0);
             return;
         case 4:
-            SetDigitsFromString(d, data_020a9f88, 1);
+            SetDigitsFromString(d, "16", 1);
             return;
         case 5:
-            SetDigitsFromString(d, data_020a9f8c, 1);
+            SetDigitsFromString(d, "32", 1);
             return;
         case 6:
-            SetDigitsFromString(d, data_020a9f90, 1);
+            SetDigitsFromString(d, "64", 1);
             return;
         case 7:
-            SetDigitsFromString(d, data_020a9f94, 2);
+            SetDigitsFromString(d, "128", 2);
             return;
         case 8:
-            SetDigitsFromString(d, data_020a9f98, 2);
+            SetDigitsFromString(d, "256", 2);
             return;
     }
     SetDigitsPow2(&b, (n + (int) ((n & 0x80000000) >> 31)) >> 1);
@@ -192,9 +171,9 @@ void SetDigitsPow2(DecDigits *d, int n) {
     if (n & 1) {
         a = *d;
         if (n > 0) {
-            SetDigitsFromString(&b, data_020a9f7c, 0);
+            SetDigitsFromString(&b, "2", 0);
         } else {
-            SetDigitsFromString(&b, data_020a9f74, -1);
+            SetDigitsFromString(&b, "5", -1);
         }
         MultiplyDigits(d, &a, &b);
     }

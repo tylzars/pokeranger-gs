@@ -3,7 +3,6 @@
 FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command);
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 void FS_InitFile(FSFile *file);
-extern char data_020a982c[];
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
 void OS_SleepThread(OSThreadQueue *queue);
@@ -328,7 +327,7 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
         }
         MI_CpuCopy8(&arc->mName, buf, len);
         off += len;
-        MI_CpuCopy8(data_020a982c, buf + off, 2);
+        MI_CpuCopy8(":/", buf + off, 2);
     }
     FSi_SeekDirDirect(&tmp, dir);
     if (target != FS_NO_DIR) {

@@ -3,9 +3,9 @@
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 OSIntrMode OS_DisableInterrupts(void);
 void OS_WakeupThread(OSThreadQueue *queue);
-extern PXIFifoCallback pxiCallback[PXI_TAG_COUNT];
+PXIFifoCallback pxiCallback[PXI_TAG_COUNT];
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
-extern vu16 pxiInitialized;
+vu16 pxiInitialized;
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(void));
 OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 

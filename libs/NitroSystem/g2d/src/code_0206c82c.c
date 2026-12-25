@@ -7,7 +7,7 @@
 void func_0206c91c(void);
 void func_02080714(PMSleepCallbackInfo *info);
 void func_0206d9e4(void);
-extern struct Unk0206c82c data_020c2240;
+struct Unk0206c82c data_020c2240;
 void func_0208072c(PMSleepCallbackInfo *info);
 
 void func_0206c82c(void) {

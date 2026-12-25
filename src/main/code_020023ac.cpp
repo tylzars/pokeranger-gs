@@ -10,6 +10,10 @@
 #include "unk_virtuals.h"
 #include "code_020778d4.h"
 
+CBinaryFileLoadManage *volatile data_020aa2d4;
+
+struct Unk020aa2e0 data_020aa2e0;
+
 struct Unk02012ae0_11 {
     /* 00 */ struct Unk02029964 *mUnk_00;
     /* 04 */ u32 mUnk_04;

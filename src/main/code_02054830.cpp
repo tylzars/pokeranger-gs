@@ -7,6 +7,17 @@
 #include "fixed_arctangent.h"
 #include "unk_virtuals.h"
 
+extern const u16 data_0209c49c[9][4];
+const u16 data_0209c49c[9][4] = {{3, 0x201, 3, 0x201},
+                                 {0x1800, 0x6800, 0x9800, 0xe800},
+                                 {0x1800, 0x6800, 0x9800, 0xe800},
+                                 {0x1800, 0x6800, 0x9800, 0xe800},
+                                 {0x1800, 0x6800, 0x9800, 0xe800},
+                                 {0x1800, 0x6800, 0x9800, 0xe800},
+                                 {0x1800, 0x6800, 0x9800, 0xe800},
+                                 {0x1800, 0x6800, 0x9800, 0xe800},
+                                 {0x1800, 0x6800, 0x9800, 0xe800}};
+
 // non-matching: size
 void func_02054830(void *a0, void *a1) {
     s32 v1;

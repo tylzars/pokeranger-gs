@@ -15,6 +15,8 @@
 #include "main/code_02274d3c_types.h"
 #include "main/code_020620e8.h"
 
+struct Unk02005054Z data_020a1f14[2] = {{(void *(*) (...)) func_020042f8, 0x4000}, {0, 1}};
+
 struct Unk02003a90_3 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
