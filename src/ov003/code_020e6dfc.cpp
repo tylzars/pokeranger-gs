@@ -455,7 +455,9 @@ static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s3
     *(volatile s32 *) 0x40004a4 = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }
 
-void func_ov003_020e7488(struct Unkov003_020e7488 *a0, FN **a1) {
+void CCaptureCircle::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unkov003_020e7488 *a0 = (struct Unkov003_020e7488 *) this;
+    FN **p1 = (FN **) a1;
     *(volatile s32 *) 0x40004a8 = 0;
     func_ov003_020e7488_inline0(0, 0, 3, a0->mUnk_20, a0->mUnk_24, 0);
     *(volatile s32 *) 0x4000480 = a0->mUnk_38;
@@ -475,8 +477,8 @@ void func_ov003_020e7488(struct Unkov003_020e7488 *a0, FN **a1) {
         func_ov003_020e7488_vtxXY((q->b.mUnk_00 - (ex * 2)) >> 0xc, (q->b.mUnk_04 + (ey << 1)) >> 0xc);
     }
     *(volatile s32 *) 0x4000504 = 0;
-    if (a1) {
-        ((UnkVirtuals *) a1)->func_v0();
+    if (p1) {
+        ((UnkVirtuals *) p1)->func_v0();
     }
 }
 

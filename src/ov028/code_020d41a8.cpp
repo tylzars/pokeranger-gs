@@ -1086,7 +1086,8 @@ struct Unkov028_020d4bf4Z {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov028_020d4bf4(struct Unk0201071c_3 *a0) {
+void CDemoObject::func_v3() {
+    struct Unk0201071c_3 *a0 = (struct Unk0201071c_3 *) this;
     s32 v3;
     s32 v4;
     struct Unkov028_020d4bf4Z *v1;
@@ -1186,14 +1187,16 @@ struct Unkov028_020d4d48Z {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov028_020d4d48(struct Unkov028_020d4d48 *a0, struct Unkov028_020d4d48B *a1, s32 a2) {
+void CDemoObject::func_v12(struct Unk020031ac *a1, s32 a2) {
+    struct Unkov028_020d4d48 *a0 = (struct Unkov028_020d4d48 *) this;
+    struct Unkov028_020d4d48B *p1 = (struct Unkov028_020d4d48B *) a1;
     struct Unkov028_020d4d48Z *v1;
     s32 v2;
 
-    a0->mUnk_1e4 = a1->mUnk_00;
-    a0->mUnk_1e8 = a1->mUnk_04;
+    a0->mUnk_1e4 = p1->mUnk_00;
+    a0->mUnk_1e8 = p1->mUnk_04;
     v1 = (Unkov028_020d4d48Z *) (((UnkVirtuals *) a0)->func_v11());
-    v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
+    v2 = FX_Atan2Idx(p1->mUnk_04 - v1->mUnk_04, p1->mUnk_00 - v1->mUnk_00);
     a0->mUnk_1dc = a2;
     func_02013a88(a0->mUnk_b0, v2, a2);
     a0->mUnk_1d4 = 9;

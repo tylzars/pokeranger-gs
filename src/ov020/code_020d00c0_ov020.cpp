@@ -41,7 +41,7 @@ CNameEntryScene::CNameEntryScene() {
 
 CNameEntryScene::~CNameEntryScene() {}
 
-void func_ov020_020d0144(void) {
+void CNameEntryScene::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
 
@@ -214,7 +214,7 @@ void CNameEntryScene::func_ov020_020d04e4() {
     data_020b61b0.func_020224f0(1, 0x1e, 1);
 }
 
-void func_ov020_020d0a8c(CNameEntryScene *a0) {
-    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_14);
+void CNameEntryScene::func_v12() {
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_14);
     func_02009094(&data_020aa770);
 }

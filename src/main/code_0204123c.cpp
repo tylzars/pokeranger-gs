@@ -554,15 +554,16 @@ struct Unk02041e30 {
     /* 128 */ s32 mUnk_128;
 };
 
-void func_02041e30(struct Unk02041e30 *a0, FN **a1) {
+void CCaptureBG::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    FN **p1 = (FN **) a1;
     *(volatile s32 *) 0x4000444 = 0;
-    MI_SendGXCommand(3, a0->mUnk_54, a0->mUnk_124);
-    MI_SendGXCommand(3, a0->mUnk_a4, a0->mUnk_128);
+    MI_SendGXCommand(3, mUnk_54, mUnk_124);
+    MI_SendGXCommand(3, mUnk_a4, mUnk_128);
     *(volatile s32 *) 0x4000448 = 1;
-    if (!a1) {
+    if (!p1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    ((UnkVirtuals *) p1)->func_v0();
 }
 
 void func_02041e98(struct Unk020419e8Z *a0, s32 a1) {

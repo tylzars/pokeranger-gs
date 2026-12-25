@@ -460,7 +460,8 @@ void func_ov032_020d0840(void) {
 CDownloadMissionRestartScene::~CDownloadMissionRestartScene() {}
 
 // non-matching: regs
-void func_ov032_020d09f4(struct Unkov032_020d09f4 *a0) {
+void CDownloadMissionEndScene::func_v10() {
+    struct Unkov032_020d09f4 *a0 = (struct Unkov032_020d09f4 *) this;
     Unk020bd32c *v2 = &data_020bd32c;
 
     a0->mUnk_14 = v2->func_0205c3a4_inline5();

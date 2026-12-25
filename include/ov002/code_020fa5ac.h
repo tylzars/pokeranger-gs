@@ -97,7 +97,6 @@ struct Unkov002_020fb074 {
 
 void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0);
 void func_ov002_020fa76c(struct Unk020108b8_4 *a0, s32 a1);
-void func_ov002_020fab50(struct Unkov002_020f7d84_3 *a0, struct Unkov002_020fab50 *a1);
 void func_ov002_020fb074(struct Unkov002_020fb074 *a0);
 
 struct Unkov002_020fac80 {

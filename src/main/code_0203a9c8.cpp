@@ -795,7 +795,9 @@ struct Unk0203b1acX {
     /* 19c */ struct Unk0203b1acY *mUnk_19c;
 };
 
-void func_0203b1ac(struct Unk0203b1acX *a0, FN **a1) {
+void CEnvEffectPokemonTeleport::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk0203b1acX *a0 = (struct Unk0203b1acX *) this;
+    FN **p1 = (FN **) a1;
     FN **v1 __attribute__((aligned(4)));
     struct Unk0203b1acY *v3;
     struct Unk0203b1acZ *v4;
@@ -811,7 +813,7 @@ void func_0203b1ac(struct Unk0203b1acX *a0, FN **a1) {
     s32 v13;
     FN **v14;
 
-    v1 = a1;
+    v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         *(volatile s32 *) 0x4000440 = 3;
         v2 = 0;

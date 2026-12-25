@@ -69,7 +69,7 @@ CDoubleScreenScene::CDoubleScreenScene() {}
 CDoubleScreenScene::~CDoubleScreenScene() {}
 
 // non-matching: regs, sched
-void func_ov025_020d00e8(void) {
+void CDoubleScreenScene::func_v9() {
     func_0206512c();
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 1);

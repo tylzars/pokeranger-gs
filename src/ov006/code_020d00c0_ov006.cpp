@@ -53,7 +53,7 @@ u8 data_ov006_020d0660[32] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 #pragma explicit_zero_data reset
 
-void func_ov006_020d0144(void) {
+void CCommuErrorMessageScene::func_v9() {
     u8 sp20[32];
     struct Unkov006_020d0144Z sp4;
 

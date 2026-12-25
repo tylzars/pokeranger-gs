@@ -1103,7 +1103,8 @@ struct Unkov007_020d17dcC {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov007_020d17dc(struct Unkov007_020d17dc *a0) {
+void CSignScene::func_v3() {
+    struct Unkov007_020d17dc *a0 = (struct Unkov007_020d17dc *) this;
     struct Unkov007_020d17dcC **v1;
 
     func_0200ce88((struct Unk0200ce64 *) ((struct Unk020ab4a0_9 *) &data_020ab4a0));

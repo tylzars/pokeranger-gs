@@ -85,8 +85,9 @@ static inline void func_ov028_020dabd8_vtx(s16 x, s16 y, s16 z) {
 }
 
 // non-matching: size, frame
-void func_ov028_020dabd8(s32 a0, FN **a1) {
-    struct Unkov028_020dabd8W *p = (struct Unkov028_020dabd8W *) a0;
+void CDemoWave::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    FN **p1 = (FN **) a1;
+    struct Unkov028_020dabd8W *p = (struct Unkov028_020dabd8W *) (s32) this;
     struct Unkov028_020dabd8X *v1 = p->mUnk_8dc;
     if (!v1) {
         return;
@@ -112,8 +113,8 @@ void func_ov028_020dabd8(s32 a0, FN **a1) {
         *(volatile s32 *) 0x4000504 = 0;
         t += 0x10000;
     }
-    if (a1) {
-        ((UnkVirtuals *) a1)->func_v0();
+    if (p1) {
+        ((UnkVirtuals *) p1)->func_v0();
     }
 }
 

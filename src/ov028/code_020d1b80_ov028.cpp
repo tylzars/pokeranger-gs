@@ -130,7 +130,7 @@ typedef s32 (*FN)(...);
 extern u8 data_ov028_020dcddc[];
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
-void func_ov028_020d1e34(s32 a0) {
+void CDemoScene::func_v10() {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = *(s32 *) ((u8 *) ((u8 *) &data_020b4d94)) != 0 ? *(s32 *) ((u8 *) *(s32 *) ((u8 *) ((u8 *) &data_020b4d94)))
@@ -142,14 +142,14 @@ void func_ov028_020d1e34(s32 a0) {
     v1 += ((s32) func_ov000_020d0550((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d22f0, 0) == h) << 7;
     func_02002960((void *) *(s32 *) ((u8 *) ((u8 *) &data_020aa2d4)), 0, (void *) (s32) ((u8 *) &data_ov028_020dce40),
                   0xc5, (void *) data_ov028_020dcddc);
-    *(s32 *) ((u8 *) a0 + 0x14) = (s32) &data_ov028_020dd710;
-    *(s32 *) ((u8 *) a0 + 0x10) = (s32) data_ov028_020dd710.mUnk_00.func_v0(1);
-    *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x14) + 0x1c0) = 1;
-    ((UnkVirtuals *) a0)->func_v14();
+    *(s32 *) ((u8 *) (s32) this + 0x14) = (s32) &data_ov028_020dd710;
+    *(s32 *) ((u8 *) (s32) this + 0x10) = (s32) data_ov028_020dd710.mUnk_00.func_v0(1);
+    *(s32 *) ((u8 *) *(s32 *) ((u8 *) (s32) this + 0x14) + 0x1c0) = 1;
+    func_v14();
     v1 *= ((s32(*)(...)) func_ov000_020d0514)((s32) func_ov028_020d1b80, (s32) func_ov028_020d230c, 0) ==
           ~(s32) func_ov028_020d230c;
-    func_ov028_020d7884(*(s32 *) ((u8 *) a0 + 0x14) + 0x1e0, 0x69f);
-    func_ov028_020d78c4(*(s32 *) ((u8 *) a0 + 0x14) + 0x1e0);
+    func_ov028_020d7884(*(s32 *) ((u8 *) (s32) this + 0x14) + 0x1e0, 0x69f);
+    func_ov028_020d78c4(*(s32 *) ((u8 *) (s32) this + 0x14) + 0x1e0);
     v1 += (((s32(*)(...)) func_ov000_020d0460)((s32) func_ov028_020d1b80, (s32) func_ov028_020d22f0, 0) == h) << 7;
     FS_UnloadOverlay(0, id);
     func_0200e3c0((s32) data_020ab588.mUnk_97f0, (void (*)(...)) v1);

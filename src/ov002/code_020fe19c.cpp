@@ -16,6 +16,7 @@
 #include "main/code_0203f8f4.h"
 #include "ov002/code_020fa5ac.h"
 #include "main/code_0201071c.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unkov003_020f8770_2 {
     /* 000 */ struct Unkov003_020f8770B *mUnk_00;
@@ -1551,7 +1552,7 @@ void func_ov002_020fe91c(struct Unkov002_020fe91cV *a0, struct Unkov002_020fe91c
     struct Unkov002_020fe91cX *v2;
     struct Unkov002_020fe91cU_2 *v1;
 
-    func_ov002_020fab50((struct Unkov002_020f7d84_3 *) a0, (struct Unkov002_020fab50 *) a1);
+    ((CFieldPokemon *) a0)->CFieldPokemon::func_v20((struct Unk02010a20T *) ((struct Unkov002_020fab50 *) a1));
     v1 = &a1->mUnk_b0;
     v2 = &a0->mUnk_aa0;
     v3 = 0x82;

@@ -1822,7 +1822,7 @@ void CCommuCaptureScene::func_v10() {
 }
 
 void CCommuCaptureScene::func_v12() {
-    func_ov003_020d0478();
+    CCaptureScene::func_v12();
 }
 
 void CCommuCaptureScene::func_v14() {

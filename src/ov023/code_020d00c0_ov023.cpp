@@ -170,7 +170,7 @@ struct Unk020b61b0_24 {
     /* 40 */ s32 mUnk_40;
 };
 
-void func_ov023_020d00e8(void) {
+void CWaterScene::func_v9() {
     func_0206512c();
     func_02009aa0((s32 *) (((s32 *) &data_020aa7a0)));
     GX_SetGraphicsMode(1, 0, 1);
@@ -402,7 +402,8 @@ struct Unk020aa2d4_11 {
 
 extern u8 data_ov023_020d8b8c[];
 
-void func_ov023_020d0294(struct Unkov023_020d0294 *a0) {
+void CWaterScene::func_v10() {
+    struct Unkov023_020d0294 *a0 = (struct Unkov023_020d0294 *) this;
     func_02002960((*(struct Unk020aa2d4_11 **) &data_020aa2d4), 0, ((u8 *) &data_ov023_020d8bfc), 0x90,
                   data_ov023_020d8b8c);
     a0->mUnk_14 = ((struct Unkov023_020d9470_3 *) &data_ov023_020d9470);

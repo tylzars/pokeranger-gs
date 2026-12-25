@@ -1,13 +1,13 @@
 _ZN15CNameEntrySceneC1Ev kind:function(arm,size=0x4c) addr:0x020d00c0
 _ZN15CNameEntrySceneD1Ev kind:function(arm,size=0x18) addr:0x020d010c
 _ZN15CNameEntrySceneD0Ev kind:function(arm,size=0x20) addr:0x020d0124
-_Z19func_ov020_020d0144v kind:function(arm,size=0x3a0) addr:0x020d0144
+_ZN15CNameEntryScene7func_v9Ev kind:function(arm,size=0x3a0) addr:0x020d0144
 _ZN15CNameEntryScene19func_ov020_020d04e4Ev kind:function(arm,size=0x5a8) addr:0x020d04e4
-_Z19func_ov020_020d0a8cP15CNameEntryScene kind:function(arm,size=0x1c) addr:0x020d0a8c
+_ZN15CNameEntryScene8func_v12Ev kind:function(arm,size=0x1c) addr:0x020d0a8c
 _ZN15CNameEntryScene7func_v2Ev kind:function(arm,size=0x748) addr:0x020d0aa8
 _ZN15CNameEntryScene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d11f0
 _ZN15CNameEntryScene7func_v5Ev kind:function(arm,size=0x4) addr:0x020d1200
-_Z19func_ov020_020d1204i kind:function(arm,size=0x10) addr:0x020d1204
+_ZN15CNameEntryScene7func_v7Ei kind:function(arm,size=0x10) addr:0x020d1204
 _Z19func_ov020_020d1214P18Unkov020_020d1214Z kind:function(arm,size=0x1d8) addr:0x020d1214
 _Z19func_ov020_020d13ecP17Unkov020_020d13eci kind:function(arm,size=0xe0) addr:0x020d13ec
 _ZN15CNameEntryScene19func_ov020_020d14ccEv kind:function(arm,size=0x328) addr:0x020d14cc

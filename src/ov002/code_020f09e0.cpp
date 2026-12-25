@@ -891,7 +891,7 @@ CFieldTargetObjectStayRock::CFieldTargetObjectStayRock() {}
 
 s32 CFieldTargetObjectStayRock::func_v30() {
     void *a0 = (void *) this;
-    func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0);
+    ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30();
 }
 
 void func_ov002_020f10c0(void) {}
@@ -1186,7 +1186,7 @@ CFieldTargetObjectStayRockExplosion::~CFieldTargetObjectStayRockExplosion() {}
 CFieldTargetObjectClumbleFloor::CFieldTargetObjectClumbleFloor() : mUnk_924(0) {}
 
 void func_ov002_020f161c(void *a0) {
-    func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0);
+    ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30();
 }
 
 void func_ov002_020f1628(void) {}

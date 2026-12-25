@@ -81,7 +81,7 @@ struct Unkov009_020d014cY {
 extern u8 data_ov009_020d2d8c[];
 extern u8 data_ov009_020d4920[];
 
-void func_ov009_020d014c(void) {
+void CDictionaryScene::func_v9() {
     u8 sp34[32];
     struct Unk02009e6c sp18;
     struct Unkov009_020d014cY sp8;
@@ -271,7 +271,8 @@ struct Unkov009_020d0900C {
     /* 04 */ s32 (*mUnk_04)(...);
 };
 
-void func_ov009_020d0900(struct Unkov009_020d0900 *a0) {
+void CDictionaryScene::func_v12() {
+    struct Unkov009_020d0900 *a0 = (struct Unkov009_020d0900 *) this;
     struct Unkov009_020d0900C **v1;
 
     func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_20);

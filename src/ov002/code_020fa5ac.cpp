@@ -869,7 +869,9 @@ struct Unkov002_020fab50Y {
 };
 
 // non-matching: frame, order
-void func_ov002_020fab50(struct Unkov002_020f7d84_3 *a0, struct Unkov002_020fab50 *a1) {
+void CFieldPokemon::func_v20(struct Unk02010a20T *a1) {
+    struct Unkov002_020f7d84_3 *a0 = (struct Unkov002_020f7d84_3 *) this;
+    struct Unkov002_020fab50 *p1 = (struct Unkov002_020fab50 *) a1;
     struct Unkov002_020fab50Z *v1;
     s32 v2;
     s32 v3;
@@ -879,17 +881,17 @@ void func_ov002_020fab50(struct Unkov002_020f7d84_3 *a0, struct Unkov002_020fab5
     s32 (*v6)(...);
     struct Unkov002_020fab50Y sp0;
 
-    ((CFieldActor *) a0)->CFieldActor::func_v20((struct Unk02010a20T *) a1);
-    a0->mUnk_83c = a1->mUnk_88;
-    a0->mUnk_840 = a1->mUnk_8c;
-    a0->mUnk_844 = a1->mUnk_90;
-    a0->mUnk_848 = a1->mUnk_94;
-    a0->mUnk_84c = a1->mUnk_98;
-    a0->mUnk_850 = a1->mUnk_9c;
-    a0->mUnk_854 = a1->mUnk_a0;
-    a0->mUnk_858 = a1->mUnk_a4;
-    a0->mUnk_808 = a1->mUnk_a8;
-    a0->mUnk_80c = a1->mUnk_ac;
+    ((CFieldActor *) a0)->CFieldActor::func_v20((struct Unk02010a20T *) p1);
+    a0->mUnk_83c = p1->mUnk_88;
+    a0->mUnk_840 = p1->mUnk_8c;
+    a0->mUnk_844 = p1->mUnk_90;
+    a0->mUnk_848 = p1->mUnk_94;
+    a0->mUnk_84c = p1->mUnk_98;
+    a0->mUnk_850 = p1->mUnk_9c;
+    a0->mUnk_854 = p1->mUnk_a0;
+    a0->mUnk_858 = p1->mUnk_a4;
+    a0->mUnk_808 = p1->mUnk_a8;
+    a0->mUnk_80c = p1->mUnk_ac;
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f == 0) {
         return;
     }

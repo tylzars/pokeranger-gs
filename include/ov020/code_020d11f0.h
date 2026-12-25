@@ -37,6 +37,9 @@ public:
     virtual void func_v3();
     virtual void func_v5();
     virtual s32 func_v13();
+    virtual void func_v7(s32 a1);
+    virtual void func_v9();
+    virtual void func_v12();
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ UnkStruct_02016094 mUnk_14;
@@ -53,5 +56,3 @@ public:
     /* 27bc */ s32 mUnk_27bc;
     /* 27c0 */ s32 mUnk_27c0;
 };
-
-void func_ov020_020d1204(s32 a0);

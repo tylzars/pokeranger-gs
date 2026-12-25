@@ -69,7 +69,7 @@ struct Unk020aa2d4_2Y {
 extern u8 data_ov022_020d0bec[];
 extern u8 data_ov022_020d0c50[];
 
-void func_ov022_020d0140(void) {
+void CBossProduceScene::func_v9() {
     u8 sp20[32];
     struct Unk02009e6c screen;
 
@@ -836,7 +836,8 @@ struct Unkov022_020d03e8Z {
     /* 0c */ s32 mUnk_0c;
 };
 
-void func_ov022_020d03e8(struct Unkov022_020d03e8 *a0) {
+void CBossProduceScene::func_v10() {
+    struct Unkov022_020d03e8 *a0 = (struct Unkov022_020d03e8 *) this;
     struct Unkov022_020d03e8Z sp20;
     struct Unkov022_020d03e8Z sp10;
 

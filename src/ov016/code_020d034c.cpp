@@ -11,6 +11,7 @@
 #include "main/code_0205f88c.h"
 #include "main/code_0205c000.h"
 #include "main/code_02022000.h"
+#include "ov016/code_020d00c0_ov016.h"
 
 struct Unk02022414;
 void func_020224f0(void *a0, s32 a1, s32 a2, s32 a3);
@@ -818,7 +819,8 @@ extern u8 data_ov016_020d20f0[];
 u8 data_ov016_020d208c[16] = "LoadResource";
 u8 data_ov016_020d20f0[8] = {0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x65, 0x6e};
 
-void func_ov016_020d034c(struct Unkov016_020d034c *a0) {
+void CFieldMenuScene::func_v10() {
+    struct Unkov016_020d034c *a0 = (struct Unkov016_020d034c *) this;
     UnkStruct_020aa770 *v1;
     s32 v2;
     Unk020bd32c *v3;

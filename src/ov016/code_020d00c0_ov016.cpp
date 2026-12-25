@@ -31,7 +31,7 @@ CFieldMenuScene::CFieldMenuScene() {
 
 CFieldMenuScene::~CFieldMenuScene() {}
 
-void func_ov016_020d0190(s32 a0) {
+void CFieldMenuScene::func_v9() {
     u8 b28[32];
     struct Unk02009e6c b0;
 
@@ -73,7 +73,7 @@ void func_ov016_020d0190(s32 a0) {
     func_020094f8(2, 2);
     func_020094f8(3, 3);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1d00;
-    func_0205f6dc(a0 + 0x239c);
+    func_0205f6dc((s32) this + 0x239c);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     func_02009db0((s32 *) (&data_020aa7a0));

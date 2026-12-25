@@ -563,7 +563,7 @@ CFieldTargetObjectFallRock::CFieldTargetObjectFallRock() : mUnk_924(0) {}
 s32 CFieldTargetObjectFallRock::func_v30() {
     s32 v1;
 
-    v1 = func_ov002_020edc20((struct Unkov002_020edc20_4 *) this);
+    v1 = CFieldTargetObject::func_v30();
     if (v1 == 0) {
         return v1;
     }

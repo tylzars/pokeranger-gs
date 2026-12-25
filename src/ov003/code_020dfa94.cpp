@@ -27,6 +27,7 @@
 #include "ov003/code_020ed44c.h"
 #include "main/code_0205c000.h"
 #include "main/code_0205f000.h"
+#include "ov003/code_020dd640.h"
 
 struct Unk0202272c;
 s32 func_0202272c(struct Unk0202272c *a0);
@@ -1072,8 +1073,8 @@ static inline u8 *func_ov003_020dfe24_get(struct Unkov003_020dfe24L *p, s32 i) {
 }
 
 // non-matching: frame, regs, order
-s32 func_ov003_020dfe24(s32 a0, s32 a1, s32 a2) {
-    struct Unkov003_020dfe24A *p = (struct Unkov003_020dfe24A *) a0;
+s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
+    struct Unkov003_020dfe24A *p = (struct Unkov003_020dfe24A *) (s32) this;
     if (p->mUnk_44c8 == 0) {
         return 0;
     }
@@ -1092,7 +1093,8 @@ s32 func_ov003_020dfe24(s32 a0, s32 a1, s32 a2) {
         p->e[p->mUnk_1e].mUnk_04 = *(u16 *) ((u8 *) v2 + 0x3c);
         if (a2 == 2) {
             func_ov003_020ec24c((struct Unkov003_020ec24cW *) p->mUnk_33ac, p->e[p->mUnk_1e].mUnk_00,
-                                *(u8 *) ((u8 *) func_ov003_020df8ec((struct Unkov003_020dd790 *) a0) + 0x1d) != 0);
+                                *(u8 *) ((u8 *) func_ov003_020df8ec((struct Unkov003_020dd790 *) (s32) this) + 0x1d) !=
+                                    0);
         } else {
             func_ov003_020ec24c((struct Unkov003_020ec24cW *) p->mUnk_33ac, p->e[p->mUnk_1e].mUnk_00, 0);
         }
@@ -1108,7 +1110,7 @@ s32 func_ov003_020dfe24(s32 a0, s32 a1, s32 a2) {
             if (*(s32 *) ((u8 *) v11) == a1) {
                 u16 v12 = v6;
                 s32 v13 = p->mUnk_1e;
-                if (*(u8 *) ((u8 *) func_ov003_020df8ec((struct Unkov003_020dd790 *) a0) + 0x1d) != 0) {
+                if (*(u8 *) ((u8 *) func_ov003_020df8ec((struct Unkov003_020dd790 *) (s32) this) + 0x1d) != 0) {
                     v12++;
                 }
                 u16 v14 = *(u16 *) ((u8 *) v11 + (v7 << 1) + 0xc);
@@ -1125,7 +1127,8 @@ s32 func_ov003_020dfe24(s32 a0, s32 a1, s32 a2) {
                                             *(u16 *) (func_ov003_020dfe24_get(p->mUnk_33ac, p->mUnk_1e) + 2)) +
                  6);
     if ((s32) func_ov003_020d40cc(p->mUnk_44c8) != 0) {
-        func_ov003_020ed3e0((struct Unkov003_020ed3e0 *) (s32) func_ov003_020e0518((void *) a0), (u16) a1, a2 != 0);
+        func_ov003_020ed3e0((struct Unkov003_020ed3e0 *) (s32) func_ov003_020e0518((void *) (s32) this), (u16) a1,
+                            a2 != 0);
     }
     p->mUnk_1e++;
     return 1;
@@ -1544,8 +1547,8 @@ static inline BOOL func_ov003_020e02a8_isTwo(struct Unkov003_020e02a8U *p) {
     return p->mUnk_04 >= 2;
 }
 
-s32 func_ov003_020e02a8(s32 a0) {
-    struct Unkov003_020e02a8A *self = (struct Unkov003_020e02a8A *) a0;
+s32 CCapturePlayer::func_v16() {
+    struct Unkov003_020e02a8A *self = (struct Unkov003_020e02a8A *) (s32) this;
     struct Unkov003_020e02a8W **v1;
     s32 v2;
     s32 v3;

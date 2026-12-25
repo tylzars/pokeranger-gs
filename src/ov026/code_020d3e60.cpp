@@ -340,7 +340,8 @@ struct Unkov026_020d4908 {
     /* 25f4 */ struct Unkov026_020d6a10_2 mUnk_25f4;
 };
 
-void func_ov026_020d4908(struct Unkov026_020d4908 *a0) {
+void CMultiPlayPartnerSelectScene::func_v23() {
+    struct Unkov026_020d4908 *a0 = (struct Unkov026_020d4908 *) this;
     s32 v1;
 
     func_ov026_020d6a10((struct Unkov026_020d6a10 *) &a0->mUnk_25f4);

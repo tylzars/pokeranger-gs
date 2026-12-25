@@ -282,7 +282,6 @@ extern class CCaptureContext data_ov003_0211e244;
 
 void func_ov003_020d01a4(void *a0);
 void func_ov003_020d0304(struct Unkov003_020d02dc *a0);
-void func_ov003_020d0478(void);
 s32 func_ov003_020d0544(struct Unkov003_020d0520 *a0);
 void func_ov003_020d05c4(struct Unkov003_020d0520 *a0);
 void func_ov003_020d0838(struct Unkov003_0211de30 *a0);

@@ -1276,7 +1276,7 @@ CFieldTargetObjectFlyingPlate::~CFieldTargetObjectFlyingPlate() {}
 CFieldTargetObjectFallFloor::CFieldTargetObjectFallFloor() : mUnk_924(0) {}
 
 s32 CFieldTargetObjectFallFloor::func_v30() {
-    func_ov002_020edc20((struct Unkov002_020edc20_4 *) this);
+    CFieldTargetObject::func_v30();
 }
 
 void func_ov002_020f2cf4(void) {}

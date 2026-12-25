@@ -351,7 +351,9 @@ struct Unk0202b87cC_2 {
 typedef s32 (*FN)(...);
 
 // non-matching: regs, sched
-void func_0202b87c(struct Unk0202b87c *a0, FN **a1) {
+void CEnvEffectEncounter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk0202b87c *a0 = (struct Unk0202b87c *) this;
+    FN **p1 = (FN **) a1;
     FN **v1 __attribute__((aligned(4)));
     struct Unk0202b87cC_2 *v2;
     s32 v3;
@@ -367,7 +369,7 @@ void func_0202b87c(struct Unk0202b87c *a0, FN **a1) {
     s32 v14;
     FN **v15;
 
-    v1 = a1;
+    v1 = p1;
     if (a0->mUnk_3c != 0) {
         v2 = a0->mUnk_104;
         for (v3 = a0->mUnk_f0 - 1; v3 >= 0; v3--) {

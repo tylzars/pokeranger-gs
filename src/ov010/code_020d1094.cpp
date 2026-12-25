@@ -90,7 +90,8 @@ struct Unkov010_020d10d0Y {
     /* 06 */ u16 mUnk_06;
 };
 
-s32 func_ov010_020d10d0(struct Unkov010_020d10d0Z *a0) {
+s32 CMapScene::func_v2() {
+    struct Unkov010_020d10d0Z *a0 = (struct Unkov010_020d10d0Z *) this;
     void *v1;
 
     v1 = ((u8 *) &data_020b617c);

@@ -203,7 +203,7 @@ struct Unkov032_020d12d0Z {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_ov032_020d12d0(void) {
+void CDownloadMissionEndScene::func_v9() {
     u8 sp20[32];
     struct Unkov032_020d12d0Z sp4;
 

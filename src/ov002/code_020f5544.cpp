@@ -1081,7 +1081,7 @@ CFieldTargetObjectFallIcicle::CFieldTargetObjectFallIcicle() : mUnk_924(0) {}
 s32 func_ov002_020f5808(struct Unkov002_020f5808Z *a0) {
     s32 v1;
 
-    v1 = func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0);
+    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30();
     if (v1 == 0) {
         return v1;
     }
@@ -1433,7 +1433,7 @@ CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mUnk_924(0), 
 s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0) {
     s32 v1;
 
-    v1 = func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0);
+    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30();
     if (v1 == 0) {
         return v1;
     }

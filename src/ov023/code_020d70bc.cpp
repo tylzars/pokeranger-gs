@@ -611,17 +611,17 @@ struct Unkov023_020d773c {
     /* 34 */ u16 mUnk_34;
 };
 
-void func_ov023_020d773c(struct Unkov023_020d773c *a0) {
+void CWaterGauge::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v2;
     s16 v1;
 
     *(volatile s32 *) 0x40004a8 = 0x20000000;
     *(volatile s32 *) 0x40004a4 = 0x3f1f08c0;
-    v1 = (a0->mUnk_30 << 0x10) / a0->mUnk_2c >> 0xc;
+    v1 = (mUnk_30 << 0x10) / mUnk_2c >> 0xc;
     if (v1 != 0) {
         v1 -= 8;
         v2 = 0x3e0;
-        if ((a0->mUnk_0c & 1) != 0) {
+        if ((mUnk_0c & 1) != 0) {
             v2 = 0x7f75;
         }
         *(volatile s32 *) 0x4000480 = v2;
@@ -641,7 +641,7 @@ void func_ov023_020d773c(struct Unkov023_020d773c *a0) {
     *(volatile s32 *) 0x4000494 = 0xffff0008;
     *(volatile s32 *) 0x4000494 = 0xfffffff8;
     *(volatile s32 *) 0x4000504 = 0;
-    *(volatile s32 *) 0x4000480 = a0->mUnk_34;
+    *(volatile s32 *) 0x4000480 = mUnk_34;
     *(volatile s32 *) 0x4000500 = 1;
     *(volatile s32 *) 0x400048c = 0xfffafff7;
     *(volatile s32 *) 0x400048c = 0;

@@ -1018,13 +1018,14 @@ struct Unkov003_02101f58 {
 
 typedef s32 (*FN)(...);
 
-void func_ov003_02101f58(struct Unkov003_02101f58 *a0, FN **a1) {
-    if (a0->mUnk_14 >> 0xc == 0) {
+void CSkyColorFilter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    FN **p1 = (FN **) a1;
+    if (mUnk_14 >> 0xc == 0) {
         return;
     }
     *(volatile s32 *) 0x40004a8 = 0;
-    *(volatile s32 *) 0x40004a4 = (a0->mUnk_14 >> 0xc << 0x10) | 0xc0;
-    *(volatile s32 *) 0x4000480 = a0->mUnk_10;
+    *(volatile s32 *) 0x40004a4 = (mUnk_14 >> 0xc << 0x10) | 0xc0;
+    *(volatile s32 *) 0x4000480 = mUnk_10;
     *(volatile s32 *) 0x4000500 = 1;
     *(volatile s32 *) 0x400048c = 0;
     *(volatile s32 *) 0x400048c = 0;
@@ -1033,10 +1034,10 @@ void func_ov003_02101f58(struct Unkov003_02101f58 *a0, FN **a1) {
     *(volatile s32 *) 0x4000494 = 0x100;
     *(volatile s32 *) 0x4000504 = 0;
     *(volatile s32 *) 0x4000450 = 0;
-    if (!a1) {
+    if (!p1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    ((UnkVirtuals *) p1)->func_v0();
 }
 
 Unkov003_02102004::Unkov003_02102004() {}

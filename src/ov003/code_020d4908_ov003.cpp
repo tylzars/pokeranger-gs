@@ -219,10 +219,11 @@ struct Unkov003_020d4f24 {
     /* 2c */ u16 mUnk_2c;
 };
 
-void func_ov003_020d4f24(struct Unkov003_020d4f24 *a0, FN **a1) {
+void CCaptureParticle::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    FN **p1 = (FN **) a1;
     *(volatile s32 *) 0x40004a8 = 0;
     *(volatile s32 *) 0x40004a4 = 0x1f1f00c0;
-    *(volatile s32 *) 0x4000480 = a0->mUnk_2c;
+    *(volatile s32 *) 0x4000480 = mUnk_2c;
     *(volatile s32 *) 0x4000500 = 1;
     *(volatile s32 *) 0x400048c = 0xfffefffe;
     *(volatile s32 *) 0x400048c = 0;
@@ -230,10 +231,10 @@ void func_ov003_020d4f24(struct Unkov003_020d4f24 *a0, FN **a1) {
     *(volatile s32 *) 0x4000494 = -0xfffdfffe;
     *(volatile s32 *) 0x4000494 = 0xfffe0002;
     *(volatile s32 *) 0x4000504 = 0;
-    if (!a1) {
+    if (!p1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    ((UnkVirtuals *) p1)->func_v0();
 }
 
 static inline struct Unkov003_020dd790 *func_ov003_020d4fc0_inline() {

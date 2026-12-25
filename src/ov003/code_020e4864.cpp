@@ -1827,7 +1827,7 @@ struct Unk02052688_2 {
     /* 60 */ struct Unkov003_020e53f0 *mUnk_60;
 };
 
-void func_ov003_020e53f0(struct Unk02052688_2 *a0, s32 a1, s32 a2) {
+void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     u32 v3;
@@ -1840,19 +1840,19 @@ void func_ov003_020e53f0(struct Unk02052688_2 *a0, s32 a1, s32 a2) {
     s32 v10;
     s32 v12;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0xc);
-    ((CLineBase *) a0)->CLineBase::func_v4(a1, a2);
-    v2 = *(s32 *) ((u8 *) a0 + 8);
+    v1 = *(s32 *) ((u8 *) this + 0xc);
+    ((CLineBase *) this)->CLineBase::func_v4(a1, a2);
+    v2 = *(s32 *) ((u8 *) this + 8);
     if (v2 < 2) {
         return;
     }
-    v3 = v2 - 2 + *(s32 *) ((u8 *) a0 + 0xc);
-    v4 = *(s32 *) ((u8 *) a0 + 4);
-    v5 = *(s32 *) ((u8 *) a0 + 0x18);
+    v3 = v2 - 2 + *(s32 *) ((u8 *) this + 0xc);
+    v4 = *(s32 *) ((u8 *) this + 4);
+    v5 = *(s32 *) ((u8 *) this + 0x18);
     if (v3 >= v4) {
         v3 -= v4;
     }
-    v6 = *(s32 *) ((u8 *) a0 + 0x20);
+    v6 = *(s32 *) ((u8 *) this + 0x20);
     *(s32 *) ((u8 *) v6 + (v3 << 4)) = *(s32 *) ((u8 *) v5 + (v3 << 3));
     v7 = v6 + (v3 << 4);
     *(s32 *) ((u8 *) v7 + 4) = *(s32 *) ((u8 *) v5 + (v3 << 3) + 4);
@@ -1861,15 +1861,15 @@ void func_ov003_020e53f0(struct Unk02052688_2 *a0, s32 a1, s32 a2) {
     v8 = FX_Atan2Idx(a2 - *(s32 *) ((u8 *) v7 + 4), *(s32 *) ((u8 *) v7 + 8) - *(s32 *) ((u8 *) v6 + (v3 << 4))) >>
          4 << 1;
     v9 = *(s16 *) ((u8 *) FX_SinCosTable_ + (v8 << 1));
-    v10 = *(s32 *) ((u8 *) a0 + 0x24);
+    v10 = *(s32 *) ((u8 *) this + 0x24);
     *(s32 *) ((u8 *) v10 + (v3 << 3)) = v9;
     *(s32 *) ((u8 *) v10 + (v3 << 3) + 4) = (*(s16 *) ((u8 *) FX_SinCosTable_ + (v8 + 1 << 1)));
-    v12 = *(s32 *) ((u8 *) a0 + 0xc);
+    v12 = *(s32 *) ((u8 *) this + 0xc);
     if (v1 != v12) {
-        v9 = *(s32 *) ((u8 *) a0 + 0x60);
+        v9 = *(s32 *) ((u8 *) this + 0x60);
         if (v9 != 0) {
             *(s32 *) ((u8 *) v9 + 0x60) = 0;
-            *(s32 *) ((u8 *) a0 + 0x60) = 0;
+            *(s32 *) ((u8 *) this + 0x60) = 0;
         }
     }
 }

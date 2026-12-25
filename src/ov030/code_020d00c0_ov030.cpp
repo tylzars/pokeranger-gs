@@ -42,7 +42,7 @@ CSignMemoScene::CSignMemoScene() {}
 
 CSignMemoScene::~CSignMemoScene() {}
 
-void func_ov030_020d00fc(void) {
+void CSignMemoScene::func_v9() {
     func_0206512c();
     func_02009aa0((s32 *) &data_020aa7a0);
     GX_SetGraphicsMode(1, 0, 1);
@@ -145,16 +145,16 @@ void CSignMemoScene::func_v3() {
     func_v16();
 }
 
-void func_ov030_020d052c(CSignMemoScene *a0) {
+void CSignMemoScene::func_v16() {
     struct Unk0200ce64 *v1;
 
     v1 = &data_020ab4a0;
     G3X_Reset();
     func_0200ce88(v1);
-    func_0200cee4(v1, (struct Unk0200d0a8 *) ((s32) a0->mUnk_14 + 4));
-    func_ov030_020d06d8((s32) a0->mUnk_14);
-    if (a0->mUnk_10) {
-        a0->mUnk_10->func_v3();
+    func_0200cee4(v1, (struct Unk0200d0a8 *) ((s32) mUnk_14 + 4));
+    func_ov030_020d06d8((s32) mUnk_14);
+    if (mUnk_10) {
+        mUnk_10->func_v3();
     }
     func_0200cf88(v1);
     func_0200cef8(v1);

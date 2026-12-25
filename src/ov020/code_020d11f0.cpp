@@ -15,8 +15,8 @@ void CNameEntryScene::func_v3() {
 
 void CNameEntryScene::func_v5() {}
 
-void func_ov020_020d1204(s32 a0) {
-    func_02018320((struct Unk02018320_2 *) (a0 + 0x14));
+void CNameEntryScene::func_v7(s32 a1) {
+    func_02018320((struct Unk02018320_2 *) ((s32) this + 0x14));
 }
 
 struct Unkov020_020d1214Z {

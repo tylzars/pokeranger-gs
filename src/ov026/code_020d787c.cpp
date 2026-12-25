@@ -683,7 +683,8 @@ struct A8404 {
     UnkVirtuals *a[3];
     UnkVirtuals *b[3];
 };
-void func_ov026_020d8404(struct Unkov026_020d8404V *a0) {
+void CMultiPlayLevelUpScene::func_v23() {
+    struct Unkov026_020d8404V *a0 = (struct Unkov026_020d8404V *) this;
     struct Unkov026_020d8404X **v1;
     struct Unkov026_020d8404W **v2;
     s32 v3;

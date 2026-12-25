@@ -828,7 +828,7 @@ void func_ov002_020eef60(struct Unkov002_020eef60B **a0, s32 a1) {
 
 s32 CFieldTargetObjectSwitchOnce::func_v30() {
     struct Unkov002_020eef88Z *a0 = (struct Unkov002_020eef88Z *) this;
-    if (func_ov002_020edc20((struct Unkov002_020edc20_4 *) a0) != 0) {
+    if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30() != 0) {
         if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
             a0->mUnk_830 = a0->mUnk_830 & ~2;
         }

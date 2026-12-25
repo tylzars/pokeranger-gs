@@ -199,7 +199,9 @@ struct Unk02032a60C {
 
 typedef s32 (*FN)(...);
 
-void func_02032a60(struct Unk02032a60 *a0, FN **a1) {
+void CEnvEffectGimickStorm::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk02032a60 *a0 = (struct Unk02032a60 *) this;
+    FN **p1 = (FN **) a1;
     FN **v1 __attribute__((aligned(4)));
     struct Unk02032a60C *v3;
     s32 v2;
@@ -209,7 +211,7 @@ void func_02032a60(struct Unk02032a60 *a0, FN **a1) {
     s32 v7;
     FN **v8;
 
-    v1 = a1;
+    v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         v2 = 0;
         *(volatile s32 *) 0x4000440 = 3;

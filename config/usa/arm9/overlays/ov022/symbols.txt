@@ -1,8 +1,8 @@
 _ZN17CBossProduceSceneC1Ev kind:function(arm,size=0x30) addr:0x020d00c0
 _ZN17CBossProduceSceneD1Ev kind:function(arm,size=0x24) addr:0x020d00f0
 _ZN17CBossProduceSceneD0Ev kind:function(arm,size=0x2c) addr:0x020d0114
-_Z19func_ov022_020d0140v kind:function(arm,size=0x2a8) addr:0x020d0140
-_Z19func_ov022_020d03e8P17Unkov022_020d03e8 kind:function(arm,size=0x294) addr:0x020d03e8
+_ZN17CBossProduceScene7func_v9Ev kind:function(arm,size=0x2a8) addr:0x020d0140
+_ZN17CBossProduceScene8func_v10Ev kind:function(arm,size=0x294) addr:0x020d03e8
 _ZN17CBossProduceScene8func_v12Ev kind:function(arm,size=0x10) addr:0x020d067c
 _ZN17CBossProduceScene7func_v2Ev kind:function(arm,size=0x4b0) addr:0x020d068c
 _ZN17CBossProduceScene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d0b3c

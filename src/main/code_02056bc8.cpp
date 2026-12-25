@@ -241,41 +241,43 @@ struct Unk0209cb44_3 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-void func_02056d9c(struct Unk02050bd8 *a0, struct Unk02010b3c *a1) {
+void CActorEffectPokemonSkill::func_v20(struct Unk02010a20T *a1) {
+    struct Unk02050bd8 *a0 = (struct Unk02050bd8 *) this;
+    struct Unk02010b3c *p1 = (struct Unk02010b3c *) a1;
     u16 v4;
 
-    a0->mUnk_1d4 = a1->mUnk_88;
-    a0->mUnk_1d8 = a1->mUnk_8c;
-    a0->mUnk_1dc = a1->mUnk_90;
-    a0->mUnk_1e0 = a1->mUnk_94;
-    a0->mUnk_1e6 = a1->mUnk_98;
-    a0->mUnk_1e7 = a1->mUnk_99;
-    a0->mUnk_1e9 = a1->mUnk_9a;
-    a0->mUnk_1ea = a1->mUnk_9c;
-    a0->mUnk_1ec = a1->mUnk_9e;
-    a0->mUnk_1f0 = a1->mUnk_a4;
-    a0->mUnk_1f4 = a1->mUnk_a8;
-    a0->mUnk_1f8 = a1->mUnk_ac;
-    a0->mUnk_1fc = a1->mUnk_b0;
-    a0->mUnk_200 = a1->mUnk_b4;
-    a0->mUnk_204 = a1->mUnk_b8;
-    a0->mUnk_224 = a1->mUnk_bc;
-    a0->mUnk_240 = a1->mUnk_d8;
-    a0->mUnk_242 = a1->mUnk_da;
-    a0->mUnk_244 = a1->mUnk_dc;
-    a0->mUnk_248 = a1->mUnk_e0;
-    a0->mUnk_24c = a1->mUnk_e4;
-    a0->mUnk_250 = *(struct Unk02056d9cC *) &a1->mUnk_e8;
-    a0->mUnk_25c = a1->mUnk_f4;
-    a0->mUnk_271 = a1->mUnk_f8;
-    if (a1->mUnk_f9 != 0) {
+    a0->mUnk_1d4 = p1->mUnk_88;
+    a0->mUnk_1d8 = p1->mUnk_8c;
+    a0->mUnk_1dc = p1->mUnk_90;
+    a0->mUnk_1e0 = p1->mUnk_94;
+    a0->mUnk_1e6 = p1->mUnk_98;
+    a0->mUnk_1e7 = p1->mUnk_99;
+    a0->mUnk_1e9 = p1->mUnk_9a;
+    a0->mUnk_1ea = p1->mUnk_9c;
+    a0->mUnk_1ec = p1->mUnk_9e;
+    a0->mUnk_1f0 = p1->mUnk_a4;
+    a0->mUnk_1f4 = p1->mUnk_a8;
+    a0->mUnk_1f8 = p1->mUnk_ac;
+    a0->mUnk_1fc = p1->mUnk_b0;
+    a0->mUnk_200 = p1->mUnk_b4;
+    a0->mUnk_204 = p1->mUnk_b8;
+    a0->mUnk_224 = p1->mUnk_bc;
+    a0->mUnk_240 = p1->mUnk_d8;
+    a0->mUnk_242 = p1->mUnk_da;
+    a0->mUnk_244 = p1->mUnk_dc;
+    a0->mUnk_248 = p1->mUnk_e0;
+    a0->mUnk_24c = p1->mUnk_e4;
+    a0->mUnk_250 = *(struct Unk02056d9cC *) &p1->mUnk_e8;
+    a0->mUnk_25c = p1->mUnk_f4;
+    a0->mUnk_271 = p1->mUnk_f8;
+    if (p1->mUnk_f9 != 0) {
         ((UnkVirtuals *) a0)->func_v6();
         ((UnkVirtuals *) a0)->func_v27();
-        v4 = a1->mUnk_a0;
+        v4 = p1->mUnk_a0;
         a0->mUnk_16a = v4;
         a0->mUnk_16c = FX_SinCosTable_[(v4 >> 4) * 2];
         a0->mUnk_170 = FX_SinCosTable_[(a0->mUnk_16a >> 4) * 2 + 1];
-        ((CActor *) a0)->CActor::func_v20((struct Unk02010a20T *) a1);
+        ((CActor *) a0)->CActor::func_v20((struct Unk02010a20T *) p1);
         func_02050f2c((struct Unk02050bd8_2 *) a0);
         func_02056a44((struct Unk02056a44X *) a0);
         return;

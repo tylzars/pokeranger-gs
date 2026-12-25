@@ -1131,18 +1131,19 @@ void func_0202ec20(struct Unk0202e800 *a0) {
 
 typedef s32 (*FN)(...);
 
-void func_0202ed28(s32 a0, FN **a1) {
+void CEnvEffectStormEdge::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    FN **p1 = (FN **) a1;
     *(volatile s32 *) 0x4000440 = 3;
     *(volatile s32 *) 0x4000454 = 0;
     *(volatile s32 *) 0x4000440 = 1;
-    func_02029238((struct Unk02029238 *) a0, 0);
+    func_02029238((struct Unk02029238 *) (s32) this, 0);
     *(volatile s32 *) 0x4000440 = 3;
     *(volatile s32 *) 0x4000454 = 0;
     *(volatile s32 *) 0x4000440 = 1;
-    if (!a1) {
+    if (!p1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    ((UnkVirtuals *) p1)->func_v0();
 }
 
 extern const u8 data_0209bff8[];

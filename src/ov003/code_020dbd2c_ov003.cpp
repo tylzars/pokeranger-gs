@@ -911,25 +911,25 @@ struct Unkov003_020dc0dcB {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-void func_ov003_020dc0dc(struct Unkov003_020dc0dc *a0) {
+void CCapturePichuSupport::func_v7() {
     s32 v1 __attribute__((aligned(4)));
 
-    if ((a0->mUnk_1e8 & 1) != 0) {
+    if ((mUnk_1e8 & 1) != 0) {
         ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_020220ac(0x1aa, 0);
         ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_020220ac(0x1ab, 0);
         ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_020220ac(0x1ac, 0);
         ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_020220ac(0x1ad, 0);
-        v1 = a0->mUnk_1e4;
+        v1 = mUnk_1e4;
         if (v1 == 2 || v1 == 3) {
-            func_ov003_020dbfcc((struct Unkov003_020dbfccV *) a0);
+            func_ov003_020dbfcc((struct Unkov003_020dbfccV *) this);
         }
     }
     ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_02021c60(0x7f, 1);
-    a0->mUnk_1e8 = 0;
-    func_02013d90((struct Unk02013d90_24 *) &a0->mUnk_f0, 0, 0, 0);
-    ((UnkVirtuals *) a0)->func_v8(0x40000, 0xe0000, 0);
-    ((CCaptureActor *) a0)->CCaptureActor::func_v2(1);
-    a0->mUnk_1e4 = 0;
+    mUnk_1e8 = 0;
+    func_02013d90((struct Unk02013d90_24 *) &mUnk_f0, 0, 0, 0);
+    func_v8(0x40000, 0xe0000, 0);
+    ((CCaptureActor *) this)->CCaptureActor::func_v2(1);
+    mUnk_1e4 = 0;
 }
 
 CCapturePichuSupportBigIcon::CCapturePichuSupportBigIcon() {}

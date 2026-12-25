@@ -23,5 +23,3 @@ struct Unkov032_020d09f4 {
     /* 4234 */ s32 mUnk_4234;
     /* 4238 */ struct Unk0200a910 mUnk_4238;
 };
-
-void func_ov032_020d09f4(struct Unkov032_020d09f4 *a0);

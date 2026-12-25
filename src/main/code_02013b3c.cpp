@@ -43,6 +43,7 @@
 #include "code_02074eec.h"
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unk02013b3c_2 {
     /* 00 */ s32 mUnk_00;
@@ -1525,7 +1526,8 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *p2) {
 }
 
 // non-matching: regs, sched
-void func_02015d5c(s32 a0, s32 a1) {
+void CLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    s32 p1 = (s32) a1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -1543,8 +1545,9 @@ void func_02015d5c(s32 a0, s32 a1) {
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000440 = 1;
-    *(volatile s32 *) 0x40004a4 = (*(u8 *) ((u8 *) a0 + 0x1c) << 0x18) | 0xc0 | (*(u8 *) ((u8 *) a0 + 0x1d) << 0x10);
-    v2 = *(s32 *) ((u8 *) a0 + 0xc);
+    *(volatile s32 *) 0x40004a4 =
+        (*(u8 *) ((u8 *) (s32) this + 0x1c) << 0x18) | 0xc0 | (*(u8 *) ((u8 *) (s32) this + 0x1d) << 0x10);
+    v2 = *(s32 *) ((u8 *) (s32) this + 0xc);
     switch (v2) {
         case 0:
             break;
@@ -1552,11 +1555,12 @@ void func_02015d5c(s32 a0, s32 a1) {
             while (v2 != 0) {
                 v3 = *(s16 *) ((u8 *) v2 + 0xc);
                 v4 = *(s16 *) ((u8 *) v2 + 0xe);
-                *(volatile s32 *) 0x40004ac = (u32) (*(s32 *) ((u8 *) a0 + 0x20) + (*(s32 *) ((u8 *) v2 + 4) << 5)) >>
-                                              4 - (*(s32 *) ((u8 *) a0 + 0x18) == 2);
+                *(volatile s32 *) 0x40004ac =
+                    (u32) (*(s32 *) ((u8 *) (s32) this + 0x20) + (*(s32 *) ((u8 *) v2 + 4) << 5)) >>
+                    4 - (*(s32 *) ((u8 *) (s32) this + 0x18) == 2);
                 v5 = (s16) (v4 + 0x20);
-                *(volatile s32 *) 0x40004a8 =
-                    0x1200000 | (*(s32 *) ((u8 *) a0 + 0x18) << 0x1a) | (u32) * (s32 *) ((u8 *) v2) >> 3 | 0x60000000;
+                *(volatile s32 *) 0x40004a8 = 0x1200000 | (*(s32 *) ((u8 *) (s32) this + 0x18) << 0x1a) |
+                                              (u32) * (s32 *) ((u8 *) v2) >> 3 | 0x60000000;
                 *(volatile s32 *) 0x4000500 = 1;
                 v6 = (s16) v3;
                 v7 = (s16) v4;
@@ -1575,9 +1579,9 @@ void func_02015d5c(s32 a0, s32 a1) {
             }
             break;
     }
-    *(s32 *) ((u8 *) a0 + 0xc) = 0;
+    *(s32 *) ((u8 *) (s32) this + 0xc) = 0;
     *(volatile s32 *) 0x4000448 = 1;
-    v9 = a1;
+    v9 = p1;
     if (v9 == 0) {
         return;
     }

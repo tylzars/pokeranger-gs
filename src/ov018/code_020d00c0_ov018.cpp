@@ -371,9 +371,9 @@ struct Unkov018_020d0838 {
     /* 23bc */ struct Unk02009064_14 *mUnk_23bc;
 };
 
-void func_ov018_020d0838(struct Unkov018_020d0838 *a0) {
-    func_02017d5c((struct Unk02017d5cU_2 *) &a0->mUnk_30);
-    func_02009094((struct Unk02009064 *) a0->mUnk_23bc);
+void CStylerCustomScene::func_v12() {
+    func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_30);
+    func_02009094((struct Unk02009064 *) mUnk_23bc);
     func_0201da34((s32) ((u8 *) &data_020b4da4));
 }
 

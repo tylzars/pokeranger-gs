@@ -998,16 +998,17 @@ struct Unkov028_020d2dc8 {
 
 typedef s32 (*FN)(...);
 
-void func_ov028_020d2dc8(struct Unkov028_020d2dc8 *a0, FN **a1) {
+void N16CDemoColorFilter5CDrawE::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    FN **p1 = (FN **) a1;
     s32 t5;
 
-    if (a0->mUnk_10 >> 0xc == 0) {
+    if (mUnk_10 >> 0xc == 0) {
         return;
     }
     *(volatile s32 *) 0x40004a8 = 0;
-    t5 = (a0->mUnk_0c << 0x18) | 0xc0;
-    *(volatile s32 *) 0x40004a4 = (a0->mUnk_10 >> 0xc << 0x10) | t5;
-    *(volatile s32 *) 0x4000480 = a0->mUnk_14;
+    t5 = (mUnk_0c << 0x18) | 0xc0;
+    *(volatile s32 *) 0x40004a4 = (mUnk_10 >> 0xc << 0x10) | t5;
+    *(volatile s32 *) 0x4000480 = mUnk_14;
     *(volatile s32 *) 0x4000500 = 1;
     *(volatile s32 *) 0x400048c = 0;
     *(volatile s32 *) 0x400048c = 0;
@@ -1016,10 +1017,10 @@ void func_ov028_020d2dc8(struct Unkov028_020d2dc8 *a0, FN **a1) {
     *(volatile s32 *) 0x4000494 = 0x100;
     *(volatile s32 *) 0x4000504 = 0;
     *(volatile s32 *) 0x4000450 = 0;
-    if (!a1) {
+    if (!p1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    ((UnkVirtuals *) p1)->func_v0();
 }
 
 void func_ov028_020d2e74(struct Unkov028_020d2e74 *a0, s32 a1, struct Unk0207178c *a2) {

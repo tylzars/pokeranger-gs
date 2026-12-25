@@ -137,7 +137,8 @@ static inline void func_0203c2fc_inline2(s32 a0, s32 a1, s32 a2) {
     reg_G3_MTX_SCALE = a2;
 }
 
-void func_0203c2fc(struct Unk0203c2fc *a0, s32 (***a1)(...)) {
+void CEnvEffectRoar::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk0203c2fc *a0 = (struct Unk0203c2fc *) this;
     s32 (***v3)(...) __attribute__((aligned(4)));
     struct Unk0203c2fcB *v1;
     s32 v2;

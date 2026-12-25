@@ -232,7 +232,8 @@ struct Unkov007_020d0a70Y {
     /* 5a24 */ struct Unkov007_020d0a70Z *mUnk_5a24;
 };
 
-void func_ov007_020d0a70(struct Unkov007_020d0a70Y *a0) {
+void CSignScene::func_v12() {
+    struct Unkov007_020d0a70Y *a0 = (struct Unkov007_020d0a70Y *) this;
     void *v1;
     struct Unkov007_020d0a70Z **v2;
 

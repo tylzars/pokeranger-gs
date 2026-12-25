@@ -168,7 +168,7 @@ struct Unk020b61b0_11 {
     /* 40 */ s32 mUnk_40;
 };
 
-void func_ov024_020d0194(void) {
+void CPlayerSelectScene::func_v9() {
     func_0206512c();
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 1);
@@ -899,7 +899,7 @@ struct Unk020ab4a0_4 {
 extern u8 data_ov024_020d11e0[];
 extern u8 data_ov024_020d1294[];
 
-void func_ov024_020d0340(s32 a0) {
+void CPlayerSelectScene::func_v10() {
     struct Unk0200a910 b0;
     func_02002960((*(struct Unk020aa2d4_5 **) &data_020aa2d4), 0, data_ov024_020d1294, 0x8f, data_ov024_020d11e0);
     b0.mUnk_00 = 2;
@@ -926,7 +926,7 @@ void func_ov024_020d0340(s32 a0) {
     b0.func_0200a8f0();
     b0.func_0200a900();
     func_0200910c(&data_020aa770, 0x10000e8);
-    func_ov024_020d05a4(a0);
+    func_ov024_020d05a4((s32) this);
     ((UnkStruct_020b617c *) ((struct Unk020b617c_11 *) &data_020b617c))->func_02021968(0x33);
     ((UnkStruct_020b617c *) ((struct Unk020b617c_11 *) &data_020b617c))->func_02021b1c(0x32, 0);
     ((UnkStruct_020b617c *) ((struct Unk020b617c_11 *) &data_020b617c))->func_02021d7c();

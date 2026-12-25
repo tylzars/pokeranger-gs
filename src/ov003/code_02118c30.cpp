@@ -233,7 +233,8 @@ struct Unkov003_02118e48G {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov003_02118e48(struct Unkov003_02118e48 *a0) {
+void CStaffrollContext::func_v7() {
+    struct Unkov003_02118e48 *a0 = (struct Unkov003_02118e48 *) this;
     struct Unkov003_02118e48E **v1;
     struct Unkov003_02118e48F **v2;
     struct Unkov003_02118e48G **v3;

@@ -900,7 +900,7 @@ struct Unk020b617c_50 {
 
 extern u8 data_ov003_0211a77c[];
 
-void func_ov003_020d0478(void) {
+void CCaptureScene::func_v12() {
     struct Unkov003_0211dde0B_2 *v1;
 
     v1 = (*(struct Unkov003_0211dde0B_2 **) &data_ov003_0211dde0);
