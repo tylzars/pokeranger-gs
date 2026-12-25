@@ -108,7 +108,7 @@ s32 CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6b
     struct Unkov028_020d6becD *v4 = a3->mUnk_00;
     u32 v5 = v4->mUnk_00;
     u8 *v6 = v4->mUnk_10;
-    s32 v7 = ((u8 *) mUnk_3c)[8] == 3 ? 0x80 : 0x100;
+    s32 v7 = mUnk_3c->mUnk_08[0] == 3 ? 0x80 : 0x100;
 
     for (s32 i = 0; i < 4; i++) {
         if (v5 & (1 << i)) {
@@ -163,7 +163,7 @@ s32 CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6b
                 NNS_GfdRegisterNewVramTransferTask(0, mUnk_e1e0 + v15, v4->mUnk_10 + v19, v14);
             }
             func_ov028_020d76f0((struct Unkov028_020d76f0 *) &mUnk_a8, v2 * 2 + m + v12 * 32,
-                                mUnk_e1e4 + ((u8 *) v4)[v13 + 4] * 32, ((u8 *) mUnk_3c)[8]);
+                                mUnk_e1e4 + ((u8 *) v4)[v13 + 4] * 32, mUnk_3c->mUnk_08[0]);
         }
     }
 }
@@ -199,7 +199,7 @@ void func_ov028_020d6bec(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3) {
     func_0207630c();
 }
 
-void func_ov028_020d6c9c(struct Unkov028_020d65e0Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_ov028_020d6c9c(CDemoLargeBmpMap *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     func_ov028_020d65e0(a0, a2 - 0xa0, a3 - 0x100);
 }
 

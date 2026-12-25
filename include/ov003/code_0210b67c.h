@@ -28,11 +28,14 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
-    /* 1d4 */ u8 pad_1d4[0x4];
+    /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0xa];
-    /* 1e6 */ u16 mUnk_1e6;
-    /* 1e8 */ u8 pad_1e8[0x4];
+    /* 1dc */ s32 mUnk_1dc;
+    /* 1e0 */ s32 mUnk_1e0;
+    /* 1e4 */ s16 mUnk_1e4;
+    /* 1e6 */ s16 mUnk_1e6;
+    /* 1e8 */ s16 mUnk_1e8;
+    /* 1ea */ s16 mUnk_1ea;
 };
 
 struct Unkov003_0210bec8 {
@@ -108,7 +111,7 @@ public:
     /* 6b8 */ CActor mUnk_6b8;
     /* 88c */ u8 pad_88c[0x4];
     /* 890 */ s32 mUnk_890;
-    /* 894 */ u8 pad_894[0x4];
+    /* 894 */ s32 mUnk_894;
     /* 898 */ s32 mUnk_898;
     /* 89c */ s32 mUnk_89c;
     /* 8a0 */ s32 mUnk_8a0;

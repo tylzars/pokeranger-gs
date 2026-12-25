@@ -717,7 +717,7 @@ void func_ov003_020f12e0(CCapturePokemon *a0, s32 a1, s32 a2) {
             a0->mUnk_211 = 0x3c;
         }
         if (a0->mUnk_369f != 0) {
-            func_0204f3a8((struct Unk0204f2c4_41 *) &a0->mUnk_36a0, 2);
+            func_0204f3a8(&a0->mUnk_36a0, 2);
         }
         v6 = (struct Unkov003_020d2a30_19 *) data_ov003_0211e224.mUnk_00;
         if (func_ov003_020d4088((struct Unkov003_020d4088Y *) v6) == 0) {
@@ -750,7 +750,7 @@ void func_ov003_020f12e0(CCapturePokemon *a0, s32 a1, s32 a2) {
     if (a0->mUnk_369f == 0) {
         return;
     }
-    func_0204f508((struct Unk0204f2c4_41 *) &a0->mUnk_36a0);
+    func_0204f508(&a0->mUnk_36a0);
 }
 
 static inline void func_020f147c_set(struct Unkov003_020f147c *a0, Unk020031ac p, Unk020031ac d, s32 h) {

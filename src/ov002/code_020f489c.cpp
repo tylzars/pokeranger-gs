@@ -370,7 +370,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 1:
         case 2:
         case 3:
-            ((s32(*)(...)) func_0204f3a8)((struct Unk0204f3a8X *) &d->mUnk_1d8, e * 30 + 300);
+            func_0204f3a8((CActorIcon *) &d->mUnk_1d8, e * 30 + 300);
             if (c->mUnk_2434 != NULL) {
                 func_0204ef0c(c->mUnk_2434->mUnk_04->mUnk_16c, 15);
             }
@@ -380,7 +380,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 5:
         case 6: {
             s32 f = (e - 3) * 20;
-            func_0204f3a8((struct Unk0204f2c4_41 *) &d->mUnk_1d8, f + 200);
+            func_0204f3a8((CActorIcon *) &d->mUnk_1d8, f + 200);
             struct Unk020b8a94 *g = &data_020b8a94[b->vfunc_74()];
             u8 i = g->mUnk_00;
             u8 h = g->mUnk_01;

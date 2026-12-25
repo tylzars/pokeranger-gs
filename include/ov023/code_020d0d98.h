@@ -11,7 +11,10 @@
 struct Unkov023_020d9470_5;
 struct Unkov023_020d2654;
 struct Unk020291bcB;
-class CFieldPartyNpc;
+class CWaterEnemyObjectManage;
+class CWaterShotObjectManage;
+class CWaterEnvEffectManage;
+struct CPlayerGauge;
 struct Unkov023_020d0e9cY;
 struct Unkov023_020d0e9cZ;
 struct Unkov023_020d0eecY;
@@ -97,22 +100,26 @@ public:
     /* 180c */ u8 pad_180c[0x4];
     /* 1810 */ struct Unkov023_020d83c0 mUnk_1810;
     /* 1814 */ CActorDataManage mUnk_1814;
-    /* 184c */ u8 pad_184c[0x8];
+    /* 184c */ s32 mUnk_184c;
+    /* 1850 */ s32 mUnk_1850;
     /* 1854 */ s32 mUnk_1854;
-    /* 1858 */ u8 pad_1858[0x4];
+    /* 1858 */ s32 mUnk_1858;
     /* 185c */ s32 mUnk_185c;
     /* 1860 */ s32 mUnk_1860;
-    /* 1864 */ class CFieldPartyNpc *mUnk_1864;
-    /* 1868 */ struct Unk020c15a8_11 *mUnk_1868;
-    /* 186c */ struct Unkov023_020d2220Z *mUnk_186c;
-    /* 1870 */ void *mUnk_1870;
+    /* 1864 */ CWaterEnemyObjectManage *mUnk_1864;
+    /* 1868 */ CWaterShotObjectManage *mUnk_1868;
+    /* 186c */ CWaterEnvEffectManage *mUnk_186c;
+    /* 1870 */ CPlayerGauge *mUnk_1870;
     /* 1874 */ s32 mUnk_1874;
     /* 1878 */ struct Unkov023_020d7dfc mUnk_1878;
     /* 1acc */ u8 pad_1acc[0x4];
     /* 1ad0 */ s32 mUnk_1ad0;
     /* 1ad4 */ s32 mUnk_1ad4;
     /* 1ad8 */ s32 mUnk_1ad8;
-    /* 1adc */ u8 pad_1adc[0x48];
+    /* 1adc */ s32 mUnk_1adc;
+    /* 1ae0 */ s32 mUnk_1ae0[8];
+    /* 1b00 */ s32 mUnk_1b00;
+    /* 1b04 */ u8 pad_1b04[0x20];
 };
 
 struct Unkov023_020d0e9cZ {

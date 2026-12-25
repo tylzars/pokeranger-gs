@@ -72,7 +72,8 @@ class CStaffrollContext;
 struct Unkov003_02118a6cW;
 class COBJText;
 struct Unkov021_020d1eb4Z;
-struct Unkov023_020d0b34U;
+class CWaterContext;
+class CWaterState;
 struct Unkov025_020d04acZ;
 struct Unkov026_020d036c;
 class CDoubleDigitCounter;
@@ -1270,8 +1271,8 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
 
-    /* 10 */ class UnkVirtuals *mUnk_10;
-    /* 14 */ struct Unkov023_020d0b34U *mUnk_14;
+    /* 10 */ CWaterState *mUnk_10;
+    /* 14 */ CWaterContext *mUnk_14;
 };
 
 class CPlayerSelectScene : public CScene, public CActorManage {

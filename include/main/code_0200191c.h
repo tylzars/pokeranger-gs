@@ -24,6 +24,7 @@ struct Unk0207d590;
 struct Unk020a2310;
 struct Unk020b7c7c;
 class CBinaryFileLoadManage;
+class CBinaryFile;
 
 struct Unk02001854 {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
@@ -105,7 +106,14 @@ struct Unk0207d590 {
 };
 
 struct Unk02002330 {
-    /* 00 */ u8 pad_00[0x70];
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ struct Unk0207d590 mUnk_08;
+    /* 44 */ u8 pad_44[0x10];
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ s32 mUnk_58;
+    /* 5c */ u32 mUnk_5c;
+    /* 60 */ s32 mUnk_60;
+    /* 64 */ u8 pad_64[0xc];
     /* 70 */ void *mUnk_70;
     /* 74 */ u8 pad_74[0x4];
 };
@@ -216,8 +224,10 @@ public:
 
 struct E02002190 {
     s32 mUnk_00;
-    s32 mUnk_04;
-    u8 pad_08[0x58];
+    CBinaryFile *mUnk_04;
+    struct Unk02002330 *mUnk_08;
+    u8 mUnk_0c[0x48];
+    u8 mUnk_54[0xc];
 };
 
 class CBinaryFileLoadManage {
@@ -235,7 +245,12 @@ public:
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ u8 pad_10[0x50];
     /* 0060 */ struct Unk02002330 mUnk_60[8];
-    /* 0420 */ u8 pad_420[0x248];
+    /* 0420 */ s32 mUnk_420;
+    /* 0424 */ s32 mUnk_424;
+    /* 0428 */ s32 mUnk_428;
+    /* 042c */ s32 mUnk_42c;
+    /* 0430 */ s32 mUnk_430;
+    /* 0434 */ u8 mUnk_434[0x234];
     /* 0668 */ u16 mUnk_668;
     /* 066a */ u16 mUnk_66a;
     /* 066c */ E02002190 mUnk_66c[256];

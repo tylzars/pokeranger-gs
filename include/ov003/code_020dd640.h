@@ -121,7 +121,8 @@ public:
     /* 008c */ u8 mUnk_8c;
     /* 008d */ u8 pad_8d[0x1];
     /* 008e */ u16 mUnk_8e;
-    /* 0090 */ u8 pad_90[0x4];
+    /* 0090 */ u8 pad_90[0x2];
+    /* 0092 */ u16 mUnk_92;
     /* 0094 */ u16 mUnk_94;
     /* 0096 */ u16 mUnk_96;
     /* 0098 */ u8 pad_98[0x4];
@@ -168,7 +169,8 @@ public:
     /* 2728 */ s32 mUnk_2728;
     /* 272c */ s32 mUnk_272c;
     /* 2730 */ s32 mUnk_2730;
-    /* 2734 */ u8 pad_2734[0x8];
+    /* 2734 */ s32 mUnk_2734;
+    /* 2738 */ u8 pad_2738[0x4];
     /* 273c */ struct Unkov003_020e92ac mUnk_273c;
     /* 33a8 */ struct Unk0205b1f8 *mUnk_33a8;
     /* 33ac */ struct Unkov003_020ead48 *mUnk_33ac;

@@ -406,7 +406,7 @@ s32 CCapturePlayer::func_ov003_020e0dac() {
     if (v1 == 1) {
         if (mUnk_96 == 2) {
             mUnk_96 = 3;
-            func_ov003_020dfa94((struct Unkov003_020de9c0_3 *) this);
+            func_ov003_020dfa94(this);
         }
         return 1;
     }

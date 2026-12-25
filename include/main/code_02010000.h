@@ -384,6 +384,7 @@ public:
     virtual void func_v3();
     virtual s32 func_v8();
     CActor *func_02012dd0(u32 a1);
+    CActor *func_02012e2c(s32 a1);
 
     /* 04 */ u32 mUnk_04;
     /* 08 */ s32 *mUnk_08;

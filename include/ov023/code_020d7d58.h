@@ -50,7 +50,7 @@ void func_ov023_020d7efc(struct Unkov023_020d7dfc *a0, s8 *a1);
 void func_ov023_020d7f2c(struct Unkov023_020d7dfc *a0, s8 *a1);
 void func_ov023_020d7f80(struct Unkov023_020d7dfc *a0, s8 *a1);
 s32 func_ov023_020d7fc8(struct Unkov023_020d7fc8_3 *a0);
-void func_ov023_020d800c(void);
+void func_ov023_020d800c(Unkov023_020d8004 *a0);
 void func_ov023_020d8110(s32 a0);
 void func_ov023_020d811c(void);
 void func_ov023_020d8120(u8 *a0, s32 a1);

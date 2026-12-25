@@ -121,10 +121,10 @@ void func_ov023_020d7144(struct Unkov023_020d7144Z *a0, s32 a1) {
     }
     v1 = (struct Unk020126e4B *) func_020126e4((struct Unk02012214 *) a0->mUnk_20, 0);
     if (v1) {
-        func_0204f2c4((struct Unk0204f2c4X *) a0->mUnk_340, v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+        func_0204f2c4((CActorIcon *) a0->mUnk_340, v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
     a0->mUnk_1d8 = a0->mUnk_1d8 | 0x4000000;
-    func_0204f3a8((struct Unk0204f2c4_41 *) a0->mUnk_340, a1);
+    func_0204f3a8((CActorIcon *) a0->mUnk_340, a1);
 }
 
 struct Unk02052a1c_59 {
@@ -330,7 +330,7 @@ void func_ov023_020d71b0(struct Unkov023_020d71b0 *a0) {
         return;
     }
     *(u32 *) &a0->mUnk_1d8 = *(u32 *) &a0->mUnk_1d8 & ~0xc000000;
-    func_0204f508((struct Unk0204f2c4_41 *) &a0->mUnk_340);
+    func_0204f508((CActorIcon *) &a0->mUnk_340);
 }
 
 void func_ov023_020d71d8(struct Unkov023_020d7144Z *a0, s32 a1, s32 a2) {

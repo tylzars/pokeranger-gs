@@ -13,7 +13,7 @@ public:
 
     /* 004 */ CActor mUnk_04[2];
     /* 3ac */ s32 mUnk_3ac;
-    /* 3b0 */ struct Unk0204f230 *mUnk_3b0;
+    /* 3b0 */ CActor *mUnk_3b0;
     /* 3b4 */ s32 mUnk_3b4;
     /* 3b8 */ s32 mUnk_3b8;
     /* 3bc */ s32 mUnk_3bc;

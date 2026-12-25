@@ -3,22 +3,10 @@
 #include "types.h"
 #include "ov003/code_021030cc.h"
 
-struct Unkov003_0210b448Y;
-struct Unkov003_0210b358X;
-struct Unkov003_0210b0e4;
-struct Unkov003_0210b02c;
-struct Unkov003_0210afcc;
-struct Unkov003_0210af2c;
-struct Unkov003_0210acc8_7;
-struct Unkov003_0210ab70;
 struct Unk01ff8050B;
 struct Unk0200e61cY;
 class CSkyActorIcon;
-struct Unkov003_0210a90c;
 struct Unkov003_0210aaecB;
-struct Unkov003_0210af2cB;
-struct Unkov003_0210b3a8;
-struct Unkov003_0210b3c4;
 struct Unkov003_02111e08B;
 struct Unkov003_02122df4;
 
@@ -39,7 +27,7 @@ public:
     virtual void func_v0(s32 a1);
 
     /* 004 */ CSkyActor mUnk_04[2];
-    /* 4b4 */ struct Unkov003_0210af2cB *mUnk_4b4;
+    /* 4b4 */ CSkyActor *mUnk_4b4;
     /* 4b8 */ struct Unk0200e61cY *mUnk_4b8;
     /* 4bc */ s32 mUnk_4bc;
     /* 4c0 */ s32 mUnk_4c0;
@@ -57,19 +45,8 @@ public:
     virtual ~CSkyShadow();
     virtual void func_v2(s32 a1);
 
-    /* 258 */ s32 mUnk_258;
+    /* 258 */ CSkyActor *mUnk_258;
     /* 25c */ s32 mUnk_25c;
-};
-
-struct Unkov003_0210af2cB {
-    /* 000 */ u8 pad_00[0x214];
-    /* 214 */ s32 mUnk_214;
-};
-
-struct Unkov003_0210b3a8 {
-    /* 000 */ u8 pad_00[0x1dc];
-    /* 1dc */ void *mUnk_1dc;
-    /* 1e0 */ u8 pad_1e0[0x78];
 };
 
 struct Unkov003_02111e08B {
@@ -99,17 +76,17 @@ struct Unkov003_02111e08B {
     /* 2a4 */ struct Unkov003_0210a90c mUnk_2a4;
 };
 
-void func_ov003_0210aba8(void *a0, s32 a1, struct Unkov003_02111e08B *a2, s32 a3, s32 a4, s32 a5);
+void func_ov003_0210aba8(CSkyActorIcon *a0, s32 a1, struct Unkov003_02111e08B *a2, s32 a3, s32 a4, s32 a5);
 void func_ov003_0210abf0(CSkyActorIcon *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_0210ac00(struct Unkov003_0210ab70 *a0);
-void func_ov003_0210ac68(struct Unkov003_0210ab70 *a0, s32 a1);
-void func_ov003_0210acc8(struct Unkov003_0210acc8_7 *a0);
-void func_ov003_0210af2c(struct Unkov003_0210af2c *a0);
-void func_ov003_0210afcc(struct Unkov003_0210afcc *a0);
-void func_ov003_0210b02c(struct Unkov003_0210b02c *a0);
-void func_ov003_0210b0e4(struct Unkov003_0210b0e4 *a0, s32 a1);
-void func_ov003_0210b358(struct Unkov003_0210b358X *a0);
-void func_ov003_0210b3a8(struct Unkov003_0210b3a8 *a0, void *a1);
-void func_ov003_0210b3c4(struct Unkov003_0210b3c4 *a0, s32 a1);
-void func_ov003_0210b448(struct Unkov003_0210b448Y *a0, struct Unkov003_02111e08B *a1, struct Unkov003_02122df4 *a2);
-void func_ov003_0210b4e0(struct Unkov003_0210a90c *a0, s32 a1);
+void func_ov003_0210ac00(CSkyActorIcon *a0);
+void func_ov003_0210ac68(CSkyActorIcon *a0, s32 a1);
+void func_ov003_0210acc8(CSkyActorIcon *a0);
+void func_ov003_0210af2c(CSkyActorIcon *a0, s32 a1);
+void func_ov003_0210afcc(CSkyActorIcon *a0, s32 a1);
+void func_ov003_0210b02c(CSkyActorIcon *a0, s32 a1);
+void func_ov003_0210b0e4(CSkyActorIcon *a0, s32 a1);
+void func_ov003_0210b358(CSkyActorIcon *a0);
+void func_ov003_0210b3a8(CSkyActorIcon *a0, void *a1);
+void func_ov003_0210b3c4(CSkyActorIcon *a0, s32 a1);
+void func_ov003_0210b448(CSkyShadow *a0, struct Unkov003_02111e08B *a1, struct Unkov003_02122df4 *a2);
+void func_ov003_0210b4e0(CSkyShadow *a0, s32 a1);

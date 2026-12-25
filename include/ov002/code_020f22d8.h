@@ -43,7 +43,9 @@ public:
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
 
-    /* 924 */ u8 pad_924[0xc];
+    /* 924 */ s32 mUnk_924;
+    /* 928 */ u32 mUnk_928;
+    /* 92c */ u32 mUnk_92c;
 };
 
 class CFieldTargetObjectFlyingPlate : public CFieldTargetObject {
@@ -57,7 +59,9 @@ public:
     virtual void func_v49(void *a1, s32 a2);
     virtual void func_v50(void *a1, s32 a2, s32 a3);
 
-    /* 924 */ u8 pad_924[0xc];
+    /* 924 */ u8 pad_924[0x4];
+    /* 928 */ s32 mUnk_928;
+    /* 92c */ s32 mUnk_92c;
 };
 
 class CFieldTargetObjectFallFloor : public CFieldTargetObject {
@@ -86,7 +90,10 @@ public:
     virtual void func_v50(void *a1, s32 a2, s32 a3);
     virtual s32 func_v53(s32 a1, s32 a2);
 
-    /* 924 */ u8 pad_924[0x10];
+    /* 924 */ s32 mUnk_924;
+    /* 928 */ u32 mUnk_928;
+    /* 92c */ u32 mUnk_92c;
+    /* 930 */ s32 mUnk_930;
 };
 
 struct Unkov002_020f2584X {
@@ -147,18 +154,18 @@ struct Unkov002_020f28bcZ {
 
 s32 func_ov002_020f2454(void);
 void func_ov002_020f245c(void);
-void func_ov002_020f2460(struct Unkov002_020f2584Y *a0, struct Unkov002_020f2584X **a1);
-void func_ov002_020f246c(struct Unkov002_020f246cY *a0, struct Unkov002_020f2584X **a1);
-s32 func_ov002_020f255c(struct Unkov002_020f2584Y *a0);
-s32 func_ov002_020f2584(struct Unkov002_020f246c *a0, struct Unkov002_020f2584B **a1);
-void func_ov002_020f26d8(struct Unkov002_020f26d8Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-void func_ov002_020f2728(s32 a0);
-s32 func_ov002_020f2734(struct Unkov002_020f2734Y *a0);
+void func_ov002_020f2460(CFieldTargetObjectSplinterFloor *a0, CFieldContext *a1);
+void func_ov002_020f246c(CFieldTargetObjectSplinterFloor *a0, CFieldContext *a1);
+s32 func_ov002_020f255c(CFieldTargetObjectSplinterFloor *a0);
+s32 func_ov002_020f2584(CFieldTargetObjectSplinterFloor *a0, CFieldContext *a1);
+void func_ov002_020f26d8(CFieldTargetObjectSplinterFloor *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+void func_ov002_020f2728(CFieldTargetObjectSplinterFloor *a0);
+s32 func_ov002_020f2734(CFieldTargetObjectSplinterFloor *a0);
 s32 func_ov002_020f288c(void);
 void func_ov002_020f2894(void);
-void func_ov002_020f2898(struct Unkov002_020f28bcY *a0, struct Unkov002_020f28bcX **a1);
-void func_ov002_020f28bc(struct Unk020b617c_29 *a0, struct Unkov002_020f28bcX **a1);
-s32 func_ov002_020f2a0c(struct Unk020b617c_29 *a0, struct Unkov002_020f2898 *a1);
-s32 func_ov002_020f2a98(struct Unk020b617c_29 *a0, struct Unkov002_020f2898 *a1);
+void func_ov002_020f2898(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1);
+void func_ov002_020f28bc(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1);
+s32 func_ov002_020f2a0c(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1);
+s32 func_ov002_020f2a98(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1);
 void func_ov002_020f2cf4(void);
-void func_ov002_020f2ee4(struct Unkov002_020ee100Y *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+void func_ov002_020f2ee4(CFieldTargetObjectFallFloor *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);

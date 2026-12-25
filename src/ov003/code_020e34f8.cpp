@@ -321,7 +321,7 @@ void func_ov003_020e3610(struct Unkov003_020de9c0_5 *a0, struct Unkov003_020e361
             func_ov003_020e23b8((struct Unkov003_020e23b8Y *) a0);
         }
         if (a0->mUnk_23d != 0 && a0->mUnk_1c != ((a1->mUnk_02 >> 3) & 7)) {
-            func_ov003_020dfa94((struct Unkov003_020de9c0_3 *) a0);
+            func_ov003_020dfa94((CCapturePlayer *) a0);
         }
         if (((s32) a1->mUnk_01 & 0x20) != 0) {
             func_ov003_020ec814((struct Unkov003_020ead48 *) a0->mUnk_33ac);

@@ -1119,7 +1119,7 @@ s32 func_ov003_02103c0c(struct Unkov003_02102e28 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov003_0210227c(a0->mUnk_00);
     if (v2) {
-        func_ov003_0210b4e0((struct Unkov003_0210a90c *) (&v2->mUnk_a30), v1);
+        func_ov003_0210b4e0((CSkyShadow *) (&v2->mUnk_a30), v1);
     }
     return 0;
 }

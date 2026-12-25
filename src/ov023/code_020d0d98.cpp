@@ -1,4 +1,5 @@
 #include "ov023/code_020d0d98.h"
+#include "ov023/code_020d26bc.h"
 #include "main/code_02096684.h"
 #include "code_0208d024.h"
 #include "main/code_02000b98.h"

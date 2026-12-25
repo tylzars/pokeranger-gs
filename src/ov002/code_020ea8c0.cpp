@@ -676,7 +676,7 @@ void func_ov002_020eb454(struct CFieldActorManage *a0, struct Unk020031ac *a1) {
     if (v1 != 0) {
         do {
             v3 = (struct Unkov002_020eb454X *) func_02012f54((struct Unk02012f04_2 *) (&sp0));
-            ((CFieldPartyNpc *) a0)->func_ov002_020eb798((void *) v3);
+            ((CFieldPartyNpc *) a0)->func_ov002_020eb798((CFieldPartyNpc *) v3);
             ((UnkVirtuals *) v3)->func_v10(a1);
             func_02010968((void *) v3, 0x4000);
             v3->mUnk_a20 = v3->mUnk_a20 | 4;

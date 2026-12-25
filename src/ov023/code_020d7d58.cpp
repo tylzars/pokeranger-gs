@@ -148,7 +148,7 @@ Unkov023_020d8004::Unkov023_020d8004() {}
 
 Unkov023_020d8004::~Unkov023_020d8004() {}
 
-void func_ov023_020d800c(void) {
+void func_ov023_020d800c(Unkov023_020d8004 *a0) {
     u32 pl0;
 
     struct Unk0200a910 b0;

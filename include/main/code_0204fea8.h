@@ -20,11 +20,11 @@ struct Unk0200e61cY {
 };
 
 void func_0204fea8(struct Unk0204fea8 *a0, s32 a1);
-void func_0204ff24(struct Unk0204f550 *a0);
+void func_0204ff24(struct Unk0204f550 *a0, s32 a1);
 void func_0204ff58(struct Unk0204fea8 *a0, s32 a1);
-void func_0204ffd4(struct Unk0204f550 *a0);
+void func_0204ffd4(struct Unk0204f550 *a0, s32 a1);
 void func_02050008(struct Unk0204fea8 *a0, s32 a1);
-void func_02050084(struct Unk0204f550 *a0);
+void func_02050084(struct Unk0204f550 *a0, s32 a1);
 void func_020500b8(struct Unk0204fea8 *a0, s32 a1);
 void func_02050204(void *a0, s32 a1);
 void func_02050310(struct Unk0204fea8 *a0, s32 a1);

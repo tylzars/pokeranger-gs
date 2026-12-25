@@ -60,10 +60,10 @@ static inline void func_ov003_020d0c58_inline4(CCaptureCommandManage *a, s32 e, 
             a->func_v3(&v, 1);
         } else if (e == i) {
             if (k == g->mUnk_1c && g->mUnk_178 != 0) {
-                func_ov003_020dfa94((struct Unkov003_020de9c0_3 *) g);
+                func_ov003_020dfa94((CCapturePlayer *) g);
             }
         } else if (e == j && l == h->mUnk_1c && h->mUnk_178 != 0) {
-            func_ov003_020dfa94((struct Unkov003_020de9c0_3 *) h);
+            func_ov003_020dfa94((CCapturePlayer *) h);
         }
     }
 }

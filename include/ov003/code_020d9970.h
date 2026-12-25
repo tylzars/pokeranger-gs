@@ -81,6 +81,12 @@ public:
     /* 1e8 */ s32 mUnk_1e8;
 };
 
+struct Unkov003_020db134Z {
+    /* 00 */ u8 pad_00[0x4a];
+    /* 4a */ s8 mUnk_4a;
+    /* 4b */ s8 mUnk_4b;
+};
+
 class CCapturePichuSupport : public CCaptureActor {
 public:
     CCapturePichuSupport();
@@ -91,12 +97,21 @@ public:
 
     /* 01e4 */ s32 mUnk_1e4;
     /* 01e8 */ s32 mUnk_1e8;
-    /* 01ec */ u8 pad_1ec[0x10];
+    /* 01ec */ s32 mUnk_1ec;
+    /* 01f0 */ u16 mUnk_1f0;
+    /* 01f2 */ u16 mUnk_1f2;
+    /* 01f4 */ u16 mUnk_1f4;
+    /* 01f6 */ u16 mUnk_1f6;
+    /* 01f8 */ struct Unkov003_020db134Z *mUnk_1f8;
     /* 01fc */ CActor mUnk_1fc;
     /* 03d0 */ CCapturePokemonSkill mUnk_3d0[4];
-    /* 1400 */ u8 pad_1400[0x34];
+    /* 1400 */ u8 pad_1400[0x24];
+    /* 1424 */ s32 mUnk_1424;
+    /* 1428 */ u8 pad_1428[0x4];
+    /* 142c */ s32 mUnk_142c;
+    /* 1430 */ s32 mUnk_1430;
     /* 1434 */ CActor mUnk_1434;
-    /* 1608 */ u8 pad_1608[0x4];
+    /* 1608 */ s32 mUnk_1608;
 };
 
 struct Unkov003_020d1d38W {

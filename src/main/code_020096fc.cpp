@@ -1,4 +1,5 @@
 #include "main/code_020096fc.h"
+#include "code_02079c48.h"
 #include "code_020731b8.h"
 #include "code_02074110.h"
 #include "code_02074328.h"
@@ -163,10 +164,10 @@ s32 func_02009aa0(s32 *a0) {
     func_02074220();
     func_020741bc();
     GX_SetBankForLCDC(0x1ff);
-    ((s32(*)(...)) MIi_CpuClearFast)(0, 0x6800000, 0xa4000);
+    MIi_CpuClearFast(0, (void *) 0x6800000, 0xa4000);
     func_020743e8();
-    ((s32(*)(...)) MIi_CpuClearFast)(0xc0, 0x7000000, 0x400);
-    ((s32(*)(...)) MIi_CpuClearFast)(0, 0x5000000, 0x400);
+    MIi_CpuClearFast(0xc0, (void *) 0x7000000, 0x400);
+    MIi_CpuClearFast(0, (void *) 0x5000000, 0x400);
     v1 = 0;
     *(vu16 *) 0x4001040 = v1;
     *(vu16 *) 0x4001044 = 0xc0;

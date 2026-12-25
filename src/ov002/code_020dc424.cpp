@@ -291,7 +291,7 @@ void func_ov002_020dc588(CFieldTargetClearState *a0) {
         v2 = a0->mUnk_78[v1];
         if (v2 != 0) {
             v2->mUnk_148.func_02011558();
-            func_0204f508((struct Unk0204f2c4_41 *) ((u8 *) a0->mUnk_78[v1] + 0x1d8));
+            func_0204f508((CActorIcon *) ((u8 *) a0->mUnk_78[v1] + 0x1d8));
         }
     }
     v3 = a0->mUnk_7a8;

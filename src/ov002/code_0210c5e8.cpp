@@ -158,7 +158,7 @@ void CCommuPokemonManage::func_ov002_0210c978(s32 a1, UnkStruct_0210c978 *a2, s3
             a2->func_v50(0);
             func_ov002_020fecac((struct Unkov002_020fecacY *) a2, (struct Unk020031ac *) a2->func_v11());
             if (a2->mUnk_1d8.mUnk_3b4 != 4) {
-                func_0204f3a8((struct Unk0204f2c4_41 *) &a2->mUnk_1d8, 4);
+                func_0204f3a8((CActorIcon *) &a2->mUnk_1d8, 4);
             }
             break;
         case 4: {

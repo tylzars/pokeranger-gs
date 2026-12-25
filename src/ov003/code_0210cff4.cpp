@@ -535,7 +535,7 @@ void func_ov003_0210d62c(CSkyPlayer *a0, s32 a1, s32 a2, s32 a3) {
     a0->func_ov003_0210c724(a1, a2, a3);
     func_ov003_0210d69c(a0);
     if ((a0->mUnk_1e8 & 0x40000000) != 0) {
-        func_0204f71c((struct Unk0204f71c_5 *) &a0->mUnk_2c0);
+        func_0204f71c((CActorIcon *) &a0->mUnk_2c0);
     }
     if (a0->mUnk_6b8.mUnk_04_0) {
         v1 = &a0->mUnk_6b8;
@@ -640,19 +640,19 @@ void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003
         actor->mUnk_280.x = p.x * 0x2200 / 0x100 - 0x1100 << 0xc;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = p.y * 0x1980 / 0xc0 - 0xcc0 << 0xc;
-        func_ov003_0210b448((struct Unkov003_0210b448Y *) &actor->mUnk_8b4, (struct Unkov003_02111e08B *) actor,
+        func_ov003_0210b448((CSkyShadow *) &actor->mUnk_8b4, (struct Unkov003_02111e08B *) actor,
                             (struct Unkov003_02122df4 *) a1);
     } else {
         actor->mUnk_280.x = 0;
         actor->mUnk_280.y = 0;
         actor->mUnk_280.z = 0;
-        func_ov003_0210b448((struct Unkov003_0210b448Y *) &actor->mUnk_8b4, (struct Unkov003_02111e08B *) actor,
+        func_ov003_0210b448((CSkyShadow *) &actor->mUnk_8b4, (struct Unkov003_02111e08B *) actor,
                             (struct Unkov003_02122df4 *) &data_ov003_02122cd8[1]);
         actor->mUnk_8b4.mUnk_1e8 |= 0x80000000;
     }
-    func_ov003_0210b4e0((struct Unkov003_0210a90c *) &actor->mUnk_8b4, 0x20);
+    func_ov003_0210b4e0((CSkyShadow *) &actor->mUnk_8b4, 0x20);
     actor->mUnk_1e8 |= 0x80;
-    func_0204f230((CActorIcon *) actor->mUnk_2c0, (s32) &v2->mUnk_e08, (struct Unk0204f230 *) actor, 0, 0, 0x20000);
+    func_0204f230((CActorIcon *) actor->mUnk_2c0, (s32) &v2->mUnk_e08, (CActor *) actor, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = actor->GetIconActor(i);
         p->mUnk_128 = 1;
@@ -916,10 +916,10 @@ void func_ov003_0210dbcc(struct Unkov003_0210dbccZ *a0, s32 a1) {
     }
     v1 = (struct Unk020126e4B *) func_020126e4((struct Unk02012214 *) a0->mUnk_20, 0);
     if (v1) {
-        func_0204f2c4((struct Unk0204f2c4X *) a0->mUnk_2c0, v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+        func_0204f2c4((CActorIcon *) a0->mUnk_2c0, v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
     a0->mUnk_1e8 = a0->mUnk_1e8 | 0x2000000;
-    func_0204f3a8((struct Unk0204f2c4_41 *) a0->mUnk_2c0, a1);
+    func_0204f3a8((CActorIcon *) a0->mUnk_2c0, a1);
 }
 
 void func_ov003_0210dc38(struct Unkov003_0210dc38Z *a0) {
@@ -927,5 +927,5 @@ void func_ov003_0210dc38(struct Unkov003_0210dc38Z *a0) {
         return;
     }
     *(u32 *) &a0->mUnk_1e8 = *(u32 *) &a0->mUnk_1e8 & ~0x42000000;
-    func_0204f508((struct Unk0204f2c4_41 *) a0->mUnk_2c0);
+    func_0204f508((CActorIcon *) a0->mUnk_2c0);
 }

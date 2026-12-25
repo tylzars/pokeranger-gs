@@ -252,7 +252,7 @@ void CFieldContext::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 c) {
                 p->mUnk_7cc.mUnk_04 = y1;
                 p->mUnk_875 = 0;
                 p->mUnk_875 |= d->mUnk_12;
-                func_ov002_020edf6c((struct Unkov002_020edf6cY *) p, d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11,
+                func_ov002_020edf6c((CFieldTargetObject *) p, d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11,
                                     d->mUnk_0d);
                 p->mUnk_870 = e->mUnk_06;
                 p->func_v48(d->mUnk_04, e->mUnk_0e, e->mUnk_10, e->mUnk_12, e->mUnk_14, e->mUnk_16);

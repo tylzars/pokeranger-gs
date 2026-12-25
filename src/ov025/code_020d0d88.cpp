@@ -1106,7 +1106,7 @@ s32 func_0204f158(...);
 CDoubleScreenObject::CDoubleScreenObject() : mUnk_5e0(0), mUnk_5e2(0), mUnk_81c(0), mUnk_82a(0) {}
 
 void func_ov025_020d17a8(CDoubleScreenObject *a0) {
-    func_0204f230(&a0->mUnk_200, (s32) &data_ov025_020d2b00->mUnk_f4, (struct Unk0204f230 *) a0, 0, 0, 0x20000);
+    func_0204f230(&a0->mUnk_200, (s32) &data_ov025_020d2b00->mUnk_f4, (CActor *) a0, 0, 0, 0x20000);
 }
 
 void CDoubleScreenObject::func_v2(s32 a1) {

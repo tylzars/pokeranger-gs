@@ -373,7 +373,7 @@ void CFieldActor::func_v3() {
         a0->mUnk_148.mUnk_38 = a0->mUnk_7da;
     }
     ((CActor *) a0)->CActor::func_v3();
-    func_0204f71c((struct Unk0204f71c_5 *) &a0->mUnk_1d8);
+    func_0204f71c((CActorIcon *) &a0->mUnk_1d8);
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f != 0) {
         s32 show = 1;
         struct Unk020400b0_3 *v8 =

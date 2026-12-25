@@ -65,7 +65,7 @@ struct Unk0204f550D {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-void func_0204ff24(struct Unk0204f550 *a0) {
+void func_0204ff24(struct Unk0204f550 *a0, s32 a1) {
     struct Unk0204f550B *v1;
 
     v1 = &a0->mUnk_04;
@@ -85,7 +85,7 @@ void func_0204ff58(struct Unk0204fea8 *a0, s32 a1) {
     a0->mUnk_1d8.func_v7();
 }
 
-void func_0204ffd4(struct Unk0204f550 *a0) {
+void func_0204ffd4(struct Unk0204f550 *a0, s32 a1) {
     struct Unk0204f550B *v1;
 
     v1 = &a0->mUnk_04;
@@ -105,7 +105,7 @@ void func_02050008(struct Unk0204fea8 *a0, s32 a1) {
     a0->mUnk_1d8.func_v7();
 }
 
-void func_02050084(struct Unk0204f550 *a0) {
+void func_02050084(struct Unk0204f550 *a0, s32 a1) {
     struct Unk0204f550B *v1;
 
     v1 = &a0->mUnk_04;
@@ -170,7 +170,7 @@ void func_02050204(void *param_1, s32 a1) {
         ((UnkVirtuals *) &a0->mUnk_1d8)->func_v8(a0->mUnk_3c4 - 0x8000, a0->mUnk_3c8, a0->mUnk_3cc + (v1 << 0xc));
     }
     if (a0->mUnk_3d4 > 0x3c) {
-        func_0204f508((struct Unk0204f2c4_41 *) a0);
+        func_0204f508((CActorIcon *) a0);
     }
 }
 
@@ -230,7 +230,7 @@ void func_0205045c(void *param_1, s32 a1) {
         ((UnkVirtuals *) &a0->mUnk_1d8)->func_v8(a0->mUnk_3c4 - 0x8000, a0->mUnk_3c8, a0->mUnk_3cc + (v1 << 0xc));
     }
     if (a0->mUnk_3d4 > 0x3c) {
-        func_0204f508((struct Unk0204f2c4_41 *) a0);
+        func_0204f508((CActorIcon *) a0);
     }
 }
 
@@ -290,7 +290,7 @@ void func_020506b4(void *param_1, s32 a1) {
         ((UnkVirtuals *) &a0->mUnk_1d8)->func_v8(a0->mUnk_3c4 - 0x8000, a0->mUnk_3c8, a0->mUnk_3cc + (v1 << 0xc));
     }
     if (a0->mUnk_3d4 > 0x3c) {
-        func_0204f508((struct Unk0204f2c4_41 *) a0);
+        func_0204f508((CActorIcon *) a0);
     }
 }
 

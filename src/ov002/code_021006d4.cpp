@@ -108,7 +108,7 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
             data_020b617c.func_0202208c(0x25);
         }
         if (d > 0) {
-            func_0204f3a8((struct Unk0204f2c4_41 *) &mUnk_1d8, d + 100);
+            func_0204f3a8((CActorIcon *) &mUnk_1d8, d + 100);
         }
         mUnk_f0.mUnk_04 = 0;
         UnkStruct_02040d1c *m = (UnkStruct_02040d1c *) func_0203fdd8((struct Unk0203f8f4Z *) &g->mUnk_1f74, 8);
@@ -1219,7 +1219,7 @@ void CFieldPlayer::func_v35() {
     a0->mUnk_880 = 0;
     ((UnkVirtuals *) a0)->func_v17(0x7fff);
     a0->mUnk_13c = 0x1f;
-    func_0204f508((struct Unk0204f2c4_41 *) &a0->mUnk_1d8);
+    func_0204f508((CActorIcon *) &a0->mUnk_1d8);
     ((UnkVirtuals *) a0)->func_v16();
     func_ov002_021005e0();
 }
@@ -1248,7 +1248,7 @@ void CFieldPlayer::func_v36() {
     a0->mUnk_848 = 0;
     ((UnkVirtuals *) a0)->func_v17(0x7fff);
     a0->mUnk_13c = 0x1f;
-    func_0204f508((struct Unk0204f2c4_41 *) &a0->mUnk_1d8);
+    func_0204f508((CActorIcon *) &a0->mUnk_1d8);
     ((UnkVirtuals *) a0)->func_v16();
 }
 

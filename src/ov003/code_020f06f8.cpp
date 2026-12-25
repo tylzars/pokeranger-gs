@@ -105,7 +105,7 @@ void CCapturePokemon::func_v3() {
         mUnk_2c3c.func_v3();
     }
     if (mUnk_1e8 != 0 && !b) {
-        func_0204f71c((struct Unk0204f71c_5 *) &mUnk_36a0);
+        func_0204f71c((CActorIcon *) &mUnk_36a0);
     }
     if (mUnk_211 != 0) {
         mUnk_3e20.func_v3();
@@ -267,16 +267,16 @@ s32 func_ov003_020f06f8(s32 a0) {
                 *(s32 *) ((u8 *) a0 + 0x2f4c) = 0x10;
                 ((UnkVirtuals *) (a0 + 0x2e10))->func_v9(-0x80000, -0x80000);
                 func_0204f230((CActorIcon *) (a0 + 0x36a0), (s32) ((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc),
-                              (struct Unk0204f230 *) a0, (s32) 0, (s32) 0, (s32) 0x20000);
+                              (CActor *) a0, (s32) 0, (s32) 0, (s32) 0x20000);
                 v14 = *(u16 *) ((u8 *) a0 + 0x1e8);
                 switch (v14) {
                     case 0:
                         break;
                     case 1:
-                        ((s32(*)(...)) func_0204f3a8)(a0 + 0x36a0, 2);
+                        func_0204f3a8((CActorIcon *) (a0 + 0x36a0), 2);
                         break;
                     case 2:
-                        ((s32(*)(...)) func_0204f3a8)(a0 + 0x36a0, 3);
+                        func_0204f3a8((CActorIcon *) (a0 + 0x36a0), 3);
                         break;
                 }
                 v15 = *(u8 *) ((u8 *) a0 + 0x213);

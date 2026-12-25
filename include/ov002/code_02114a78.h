@@ -9,7 +9,6 @@ struct Unk02022d24Y;
 class UnkStruct_020422a4;
 class CCommuWaitingRoomContext;
 struct Unkov002_02114490Z;
-struct Unkov002_02115308Y;
 
 class CCommuWaitingRoomContext : public CCommuContext {
 public:
@@ -41,10 +40,6 @@ public:
     /* 57b8 */ s32 mUnk_57b8[4];
     /* 57c8 */ s32 mUnk_57c8;
     /* 57cc */ u8 mUnk_57cc[4][6];
-};
-
-struct Unkov002_02115308Y {
-    /* 0 */ s32 pad_00[14];
 };
 
 struct Unk02010668 *func_ov002_02115308(CCommuWaitingRoomContext *a0, s32 a1, s32 a2, s32 a3);

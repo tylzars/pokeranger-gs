@@ -536,5 +536,5 @@ CActorIcon::CActorIcon() {
 }
 
 CActorIcon::~CActorIcon() {
-    func_0204f340((struct Unk0204f1f8_20 *) this);
+    func_0204f340((CActorIcon *) this);
 }

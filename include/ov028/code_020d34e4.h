@@ -1,5 +1,7 @@
 #pragma once
 
+struct Unk0201071cF;
+
 #include "types.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
@@ -30,6 +32,8 @@ public:
     /* 14 */ s32 mUnk_14;
 };
 
+struct Unkov028_020d5294D;
+
 class CDemoActor : public CActor {
 public:
     class CDraw : public CDrawable {
@@ -54,9 +58,14 @@ public:
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ u8 pad_1e0[0x10];
+    /* 1e0 */ s32 mUnk_1e0;
+    /* 1e4 */ s32 mUnk_1e4;
+    /* 1e8 */ s32 mUnk_1e8;
+    /* 1ec */ s32 mUnk_1ec;
     /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ u8 pad_1f4[0xc];
+    /* 1f4 */ s32 mUnk_1f4;
+    /* 1f8 */ s32 mUnk_1f8;
+    /* 1fc */ s32 mUnk_1fc;
     /* 200 */ CDraw mUnk_200;
 };
 
@@ -70,7 +79,10 @@ public:
         virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
         /* 0c */ CActor *mUnk_0c;
-        /* 10 */ u8 pad_10[0x10];
+        /* 10 */ s32 mUnk_10;
+        /* 14 */ s32 mUnk_14;
+        /* 18 */ struct Unkov028_020d5294D *mUnk_18;
+        /* 1c */ s32 mUnk_1c;
         /* 20 */ s32 mUnk_20;
     };
 
@@ -90,12 +102,36 @@ public:
     virtual s32 func_v21();
 
     /* 220 */ s32 mUnk_220;
-    /* 224 */ u8 pad_224[0x4];
+    /* 224 */ s32 mUnk_224;
     /* 228 */ u16 mUnk_228;
     /* 22a */ u16 mUnk_22a;
-    /* 22c */ u8 pad_22c[0x270];
+    /* 22c */ u8 pad_22c[0x224];
+    /* 450 */ s32 mUnk_450;
+    /* 454 */ s32 mUnk_454;
+    /* 458 */ s32 mUnk_458;
+    /* 45c */ s32 mUnk_45c;
+    /* 460 */ s32 mUnk_460;
+    /* 464 */ s32 mUnk_464;
+    /* 468 */ s32 mUnk_468;
+    /* 46c */ s32 mUnk_46c;
+    /* 470 */ s16 mUnk_470;
+    /* 472 */ s16 mUnk_472;
+    /* 474 */ s16 mUnk_474;
+    /* 476 */ s16 mUnk_476;
+    /* 478 */ s32 mUnk_478;
+    /* 47c */ s32 mUnk_47c;
+    /* 480 */ s32 mUnk_480;
+    /* 484 */ s32 mUnk_484;
+    /* 488 */ s32 mUnk_488;
+    /* 48c */ s32 mUnk_48c;
+    /* 490 */ s32 mUnk_490;
+    /* 494 */ s32 mUnk_494;
+    /* 498 */ s32 mUnk_498;
     /* 49c */ CDraw mUnk_49c;
 };
+
+void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, struct Unk0201071cF *a4, s32 a5);
 
 struct Unkov028_020d38c4Z {
     /* 0 */ s32 mUnk_00;

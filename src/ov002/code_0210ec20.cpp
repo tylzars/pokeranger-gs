@@ -159,7 +159,7 @@ void CCommuContext::func_v9(struct Unk02022d24Y *a1) {
             p->mUnk_875 = 0;
             p->mUnk_875 |= d->mUnk_12;
             p->mUnk_920 = d;
-            func_ov002_020edf6c((struct Unkov002_020edf6cY *) p, d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11,
+            func_ov002_020edf6c((CFieldTargetObject *) p, d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11,
                                 d->mUnk_0d);
             p->mUnk_870 = 0x10c;
             p->func_02010968(0);

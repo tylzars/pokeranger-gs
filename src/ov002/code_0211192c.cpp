@@ -1120,7 +1120,7 @@ void CCommuFieldTargetClearState::func_ov002_021120a0() {
     v1 = mUnk_08;
     if (v1 != 0) {
         func_02011558((struct Unk020114d4 *) &v1->mUnk_148);
-        func_0204f508((struct Unk0204f2c4_41 *) ((struct Unk0204f508X *) &mUnk_08->mUnk_1d8));
+        func_0204f508((CActorIcon *) &mUnk_08->mUnk_1d8);
     }
     v2 = mUnk_0c;
     if (v2 == 0) {
@@ -1244,7 +1244,7 @@ void CCommuFieldTargetClearState::func_ov002_0211234c() {
     v1 = mUnk_08;
     if (v1 != 0) {
         func_02011558((struct Unk020114d4 *) &v1->mUnk_148);
-        func_0204f508((struct Unk0204f2c4_41 *) ((struct Unk0204f508X *) &mUnk_08->mUnk_1d8));
+        func_0204f508((CActorIcon *) &mUnk_08->mUnk_1d8);
     }
     func_ov002_021124c8();
     mUnk_bc = 0xb;

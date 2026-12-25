@@ -1134,12 +1134,12 @@ s32 func_ov003_020e23f4(struct Unkov003_020de9c0_2 *a0, s32 a1) {
         return 0;
     }
     if (v4 == 1) {
-        func_ov003_020dfa94((struct Unkov003_020de9c0_3 *) a0);
+        func_ov003_020dfa94((CCapturePlayer *) a0);
         return 0;
     }
     v5 = func_ov003_020e88ec((struct Unkov003_020e88ec_3 *) v2, a0->mUnk_158, a1);
     if (v5 == 0) {
-        func_ov003_020dfa94((struct Unkov003_020de9c0_3 *) a0);
+        func_ov003_020dfa94((CCapturePlayer *) a0);
         a0->mUnk_23c = 0;
         return 0;
     }

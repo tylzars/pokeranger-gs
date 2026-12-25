@@ -666,7 +666,7 @@ s32 func_ov002_0211eb10(struct Unkov002_0211eb10Y *a0) {
 }
 
 s32 func_ov002_0211eb20(struct Unkov002_0211eb20Z *a0) {
-    func_0204f3a8((struct Unk0204f2c4_41 *) (a0->mUnk_00 + 0x1d8), a0->mUnk_04);
+    func_0204f3a8((CActorIcon *) (a0->mUnk_00 + 0x1d8), a0->mUnk_04);
     return 0;
 }
 

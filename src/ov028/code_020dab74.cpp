@@ -397,7 +397,7 @@ void CDemoSky::func_v3() {
     if (data_ov028_020dd700.mUnk_00->mUnk_65c != 1) {
         return;
     }
-    func_ov028_020d54d8((struct Unk0201071c_4 *) this);
+    func_ov028_020d54d8(this);
 }
 
 Unkov028_020db374::Unkov028_020db374() {}

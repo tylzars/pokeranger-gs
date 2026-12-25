@@ -91,10 +91,10 @@ void CFieldActor::func_v2(s32 a1) {
     if (func_v2_inline2(*(s32 *) ((u8 *) this + 0x58c), -1)) {
         v7 = func_020126e4((struct Unk02012214 *) &mUnk_20, 0);
         if (v7) {
-            func_0204f2c4((struct Unk0204f2c4X *) &mUnk_1d8, ((s16 *) v7)[0] << 4, 0,
+            func_0204f2c4((CActorIcon *) &mUnk_1d8, ((s16 *) v7)[0] << 4, 0,
                           (((s16 *) v7)[2] - ((s16 *) v7)[1]) << 4);
         } else {
-            func_0204f2c4((struct Unk0204f2c4X *) &mUnk_1d8, 0, 0, 0x20000);
+            func_0204f2c4((CActorIcon *) &mUnk_1d8, 0, 0, 0x20000);
         }
     }
     ((UnkVirtuals *) &mUnk_1d8)->func_v0(a1);

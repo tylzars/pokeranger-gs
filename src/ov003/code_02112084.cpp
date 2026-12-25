@@ -806,10 +806,10 @@ void func_ov003_021125a0(struct Unkov003_021125a0 *a0) {
     a0->mUnk_1e8 = 0;
     a0->mUnk_1e8 |= 0x100;
     a0->mUnk_290 = 0;
-    func_ov003_0210b448((struct Unkov003_0210b448Y *) &a0->mUnk_2a4, (struct Unkov003_02111e08B *) a0,
+    func_ov003_0210b448((CSkyShadow *) &a0->mUnk_2a4, (struct Unkov003_02111e08B *) a0,
                         (struct Unkov003_02122df4 *) &data_ov003_02122cd8[1]);
     a0->mUnk_2a4.mUnk_1e8 = a0->mUnk_2a4.mUnk_1e8 | 0x80000000;
-    func_ov003_0210b4e0((struct Unkov003_0210a90c *) &a0->mUnk_2a4, 0x20);
+    func_ov003_0210b4e0((CSkyShadow *) &a0->mUnk_2a4, 0x20);
 }
 
 struct Unkov003_021125ecZ {

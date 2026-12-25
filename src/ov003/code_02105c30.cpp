@@ -202,6 +202,6 @@ void CSkyCaptureState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
         func_ov003_021178d4((struct Unkov003_021178d4_25 *) &v1->mUnk_388);
         void *v4 = *(void **) func_ov003_020d0fc4();
         func_ov003_02116a60((s32) v4);
-        func_ov003_020dfa94((struct Unkov003_020de9c0_3 *) v4);
+        func_ov003_020dfa94((CCapturePlayer *) v4);
     }
 }

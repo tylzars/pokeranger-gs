@@ -60,6 +60,11 @@ struct UnkStruct_020edb9cC {
 
     /* 000 */ CActor mUnk_00[2];
     /* 3a8 */ CCaptureParticle mUnk_3a8[8];
+    /* 528 */ u8 pad_528[0x8];
+    /* 530 */ u16 mUnk_530;
+    /* 532 */ u8 pad_532[0x2];
+    /* 534 */ u8 mUnk_534;
+    /* 535 */ u8 pad_535[0x3];
 };
 
 struct UnkStruct_020edb9cD {
@@ -75,14 +80,19 @@ struct Unk020108b8;
 struct Unkov003_020f26f4B {
     /* 00 */ struct Unk020108b8 *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x2c];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 pad_0c[0x14];
+    /* 20 */ u16 mUnk_20;
+    /* 22 */ u8 pad_22[0x12];
     /* 34 */ u16 mUnk_34;
     /* 36 */ u16 mUnk_36;
     /* 38 */ u16 mUnk_38;
     /* 3a */ u16 mUnk_3a;
     /* 3c */ u8 pad_3c[0x2];
     /* 3e */ u16 mUnk_3e;
-    /* 40 */ u8 pad_40[0x9];
+    /* 40 */ u8 pad_40[0x7];
+    /* 47 */ u8 mUnk_47;
+    /* 48 */ u8 pad_48[0x1];
     /* 49 */ s8 mUnk_49;
     /* 4a */ u8 pad_4a[0x2];
 };
@@ -226,7 +236,6 @@ public:
     /* 2c3c */ CActor mUnk_2c3c;
     /* 2e10 */ CActor mUnk_2e10;
     /* 2fe4 */ UnkStruct_020edb9cC mUnk_2fe4;
-    /* 350c */ u8 pad_350c[0x10];
     /* 351c */ CCaptureParticle mUnk_351c[8];
     /* 369c */ u16 mUnk_369c;
     /* 369e */ u8 mUnk_369e;

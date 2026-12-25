@@ -116,7 +116,7 @@ void CDemoErrorState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     s32 v4;
 
     func_0200e978((struct Unk0200e724Z *) &a1->mUnk_17c);
-    func_ov028_020d59fc((struct Unkov028_020d59fcZ *) a1->mUnk_1b4);
+    func_ov028_020d59fc((CDemoTextureDataManage *) a1->mUnk_1b4);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
     func_ov028_020da7e0((s32 *) a1->mUnk_178);
     a1->mUnk_16c &= ~3;
@@ -248,7 +248,7 @@ void CDemoErrorState::func_v4() {
 
 void func_ov028_020da254(CDemoErrorState *a0, struct Unkov028_020d8fd8Z *a1) {
     func_0200e978((struct Unk0200e724Z *) &a1->mUnk_17c);
-    func_ov028_020d59fc(&a1->mUnk_1b4);
+    func_ov028_020d59fc((CDemoTextureDataManage *) &a1->mUnk_1b4);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
     func_0201da34((s32) &data_020b4da4);
@@ -319,10 +319,10 @@ s32 func_ov028_020da564(struct Unkov028_020da564Z *a0) {
     } while (v2 < 2);
     func_ov028_020db290((struct Unkov028_020db270_3 *) a0->mUnk_19c8);
     for (v4 = 0; v4 < 2; v4++) {
-        func_ov028_020d57d8((struct Unkov028_020d57d8Z *) (v3 + 0x1b4), data_ov028_020dc938[v4]);
+        func_ov028_020d57d8(&((CDemoContext *) v3)->mUnk_1b4, data_ov028_020dc938[v4]);
     }
-    a0->mUnk_8e0 = (s32) func_ov028_020d5954((struct Unkov028_020d5954 *) (v3 + 0x1b4), 0x257f);
-    a0->mUnk_19c0 = (s32) func_ov028_020d5954((struct Unkov028_020d5954 *) (v3 + 0x1b4), 0x257d);
+    a0->mUnk_8e0 = (s32) func_ov028_020d5954(&((CDemoContext *) v3)->mUnk_1b4, 0x257f);
+    a0->mUnk_19c0 = (s32) func_ov028_020d5954(&((CDemoContext *) v3)->mUnk_1b4, 0x257d);
     v5 = (a0->mUnk_00 & 8) != 0;
     if (v5 == 1) {
         func_02025e2c((UnkStruct_020287f4 *) &data_020b6468, 5, func_02023648((UnkStruct_020287f4 *) &data_020b6468, 5),
@@ -334,7 +334,7 @@ s32 func_ov028_020da564(struct Unkov028_020da564Z *a0) {
         return ((s32(*)(...)) func_02026448)(&data_020b6468, 5, 0, -1);
     }
     for (v6 = 0; v6 < 0xa; v6++) {
-        v7 = func_ov028_020d57d8((struct Unkov028_020d57d8Z *) (v3 + 0x1b4), data_ov028_020dc948[v6]);
+        v7 = (s32) func_ov028_020d57d8(&((CDemoContext *) v3)->mUnk_1b4, data_ov028_020dc948[v6]);
     }
     return v7;
 }

@@ -20,7 +20,6 @@
 #include "ov003/code_020e8508.h"
 #include "ov003/code_020d3f24.h"
 #include "fixed_arctangent.h"
-#include "unk_virtuals.h"
 #include "main/code_02023f64.h"
 #include "ov003/code_020e1c74.h"
 
@@ -1087,7 +1086,7 @@ void func_ov003_020e4864(struct Unkov003_0211e230_32 *a0, s32 a1) {
         if (v4) {
             v5 = v4->mUnk_159;
             if (v5 != 0) {
-                ((UnkVirtuals *) v4)->func_v11(a1);
+                ((CCapturePlayer *) v4)->func_v11(a1);
             }
         }
     }
@@ -1209,7 +1208,7 @@ void func_ov003_020e4a60(s32 *a0) {
     for (v1 = 0; v1 < 4; v1++) {
         v2 = (struct Unkov003_020dfd7cZ *) a0[v1];
         if (v2 != 0) {
-            func_ov003_020dfd7c((struct Unkov003_020dfd7c *) v2);
+            func_ov003_020dfd7c((CCapturePlayer *) v2);
         }
     }
 }
@@ -1221,7 +1220,7 @@ void func_ov003_020e4a8c(s32 *a0) {
     if (v1 == 0 || (v1 = *a0) == 0) {
         return;
     }
-    func_ov003_020dfdb4((struct Unkov003_020dfdb4 *) v1);
+    func_ov003_020dfdb4((CCapturePlayer *) v1);
 }
 
 s32 func_ov003_020e4abc(s32 *a0) {
@@ -1465,7 +1464,7 @@ void func_ov003_020e4cf4(struct Unkov003_020e4cf4_2 *a0, s32 a1) {
         }
         break;
     }
-    func_ov003_020dfa94((struct Unkov003_020de9c0_3 *) v2);
+    func_ov003_020dfa94((CCapturePlayer *) v2);
     a0->mUnk_18 = 0x46;
     a0->mUnk_1a = 0x154;
 }
@@ -1792,7 +1791,7 @@ struct Unk0205256cB {
 };
 
 void func_ov003_020e5388(struct Unk0205256c *a0, s32 a1) {
-    ((UnkVirtuals *) a0)->func_v3(a1);
+    ((CLineBase *) a0)->func_v3();
     ((CLineBase *) a0)->CLineBase::func_v2(a1);
     a0->mUnk_48 = 0;
     a0->mUnk_34 = -1;
@@ -1812,21 +1811,6 @@ void func_ov003_020e53e8(struct Unkov003_020e53e8Z *a0, s32 a1) {
     a0->mUnk_58 = a1;
 }
 
-struct Unk02052688_2 {
-    /* 00 */ struct Unk02052688B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk02052688C *mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ struct Unk02052688E *mUnk_20;
-    /* 24 */ struct Unk02052688F *mUnk_24;
-    /* 28 */ u8 pad_28[0x38];
-    /* 60 */ struct Unkov003_020e53f0 *mUnk_60;
-};
-
 void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -1840,36 +1824,36 @@ void CCaptureStylerLine::func_v4(s32 a1, s32 a2) {
     s32 v10;
     s32 v12;
 
-    v1 = *(s32 *) ((u8 *) this + 0xc);
-    ((CLineBase *) this)->CLineBase::func_v4(a1, a2);
-    v2 = *(s32 *) ((u8 *) this + 8);
+    v1 = CLineBase::mUnk_0c;
+    CLineBase::func_v4(a1, a2);
+    v2 = CLineBase::mUnk_08;
     if (v2 < 2) {
         return;
     }
-    v3 = v2 - 2 + *(s32 *) ((u8 *) this + 0xc);
-    v4 = *(s32 *) ((u8 *) this + 4);
-    v5 = *(s32 *) ((u8 *) this + 0x18);
+    v3 = v2 - 2 + CLineBase::mUnk_0c;
+    v4 = CLineBase::mUnk_04;
+    v5 = (s32) CLineBase::mUnk_18;
     if (v3 >= v4) {
         v3 -= v4;
     }
-    v6 = *(s32 *) ((u8 *) this + 0x20);
+    v6 = (s32) CLineBase::mUnk_20;
     *(s32 *) ((u8 *) v6 + (v3 << 4)) = *(s32 *) ((u8 *) v5 + (v3 << 3));
-    v7 = v6 + (v3 << 4);
+    v7 = (s32) &((struct Sg5_ *) v6)[v3];
     *(s32 *) ((u8 *) v7 + 4) = *(s32 *) ((u8 *) v5 + (v3 << 3) + 4);
-    *(s32 *) ((u8 *) v7 + 8) = a1;
-    *(s32 *) ((u8 *) v7 + 0xc) = a2;
-    v8 = FX_Atan2Idx(a2 - *(s32 *) ((u8 *) v7 + 4), *(s32 *) ((u8 *) v7 + 8) - *(s32 *) ((u8 *) v6 + (v3 << 4))) >>
+    ((struct Sg5_ *) v7)->b.x = a1;
+    ((struct Sg5_ *) v7)->b.y = a2;
+    v8 = FX_Atan2Idx(a2 - ((struct Sg5_ *) v7)->a.y, ((struct Sg5_ *) v7)->b.x - ((struct Sg5_ *) v6)[v3].a.x) >>
          4 << 1;
-    v9 = *(s16 *) ((u8 *) FX_SinCosTable_ + (v8 << 1));
-    v10 = *(s32 *) ((u8 *) this + 0x24);
+    v9 = FX_SinCosTable_[v8];
+    v10 = (s32) CLineBase::mUnk_24;
     *(s32 *) ((u8 *) v10 + (v3 << 3)) = v9;
     *(s32 *) ((u8 *) v10 + (v3 << 3) + 4) = (*(s16 *) ((u8 *) FX_SinCosTable_ + (v8 + 1 << 1)));
-    v12 = *(s32 *) ((u8 *) this + 0xc);
+    v12 = CLineBase::mUnk_0c;
     if (v1 != v12) {
-        v9 = *(s32 *) ((u8 *) this + 0x60);
+        v9 = *(s32 *) &mUnk_60;
         if (v9 != 0) {
-            *(s32 *) ((u8 *) v9 + 0x60) = 0;
-            *(s32 *) ((u8 *) this + 0x60) = 0;
+            ((struct Unkov003_020e54b8 *) v9)->mUnk_60 = 0;
+            mUnk_60 = 0;
         }
     }
 }

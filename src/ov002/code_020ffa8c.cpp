@@ -354,7 +354,7 @@ void func_ov002_02100188(struct Unkov002_02100188Y *a0, s32 a1) {
         a0->mUnk_82c = v1;
         if (v1 <= 0) {
             func_ov002_021005e0(a0);
-            func_0204f508((struct Unk0204f2c4_41 *) a0->mUnk_1d8);
+            func_0204f508((CActorIcon *) a0->mUnk_1d8);
             a0->mUnk_82c = 0;
             ((UnkVirtuals *) a0)->func_v16();
         } else if ((v1 & 4) != 0) {

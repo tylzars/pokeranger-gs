@@ -111,6 +111,7 @@ public:
     virtual void func_v20();
     virtual void func_v21();
     virtual void func_v22(s32 a, s32 b, s32 c);
+    virtual void func_v23(s32 a);
 
     /* 004 */ u8 pad_04[0x124];
     /* 128 */ s32 mUnk_128;
@@ -295,18 +296,17 @@ public:
 class CFieldPartyNpc : public CFieldNpc {
 public:
     CFieldPartyNpc();
-    void func_ov002_020eb798(void *a1);
+    void func_ov002_020eb798(CFieldPartyNpc *a1);
     virtual void func_v2(s32 a1);
     virtual void func_v4();
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
 
     /* 8e4 */ char mUnk_8e4[0x20];
-    /* 904 */ u8 pad_904[0x80];
-    /* 984 */ u8 pad_984[0x80];
+    /* 904 */ u8 mUnk_904[0x100];
     /* a04 */ s32 mUnk_a04;
     /* a08 */ u8 pad_a08[0x4];
-    /* a0c */ s32 mUnk_a0c;
-    /* a10 */ s32 mUnk_a10;
+    /* a0c */ CActor *mUnk_a0c;
+    /* a10 */ CActor *mUnk_a10;
     /* a14 */ s32 mUnk_a14;
     /* a18 */ s32 mUnk_a18;
     /* a1c */ s32 mUnk_a1c;
@@ -395,7 +395,7 @@ public:
 
     /* 07f4 */ s32 mUnk_7f4;
     /* 07f8 */ s32 mUnk_7f8;
-    /* 07fc */ u8 pad_7fc[0x4];
+    /* 07fc */ s32 mUnk_7fc;
     /* 0800 */ s32 mUnk_800;
     /* 0804 */ struct UnkStruct_020ea134 *mUnk_804;
     /* 0808 */ s32 mUnk_808;
@@ -404,10 +404,14 @@ public:
     /* 0814 */ struct Unkov002_020f97d4Z mUnk_814;
     /* 0824 */ CFieldTouchable mUnk_824;
     /* 0838 */ struct Unk0205f25c *mUnk_838;
-    /* 083c */ u16 mUnk_83c;
-    /* 083e */ u8 pad_83e[0x1e];
+    /* 083c */ Unk020031ac mUnk_83c;
+    /* 0844 */ s32 mUnk_844;
+    /* 0848 */ s32 mUnk_848;
+    /* 084c */ Unk020031ac mUnk_84c;
+    /* 0854 */ s32 mUnk_854;
+    /* 0858 */ s32 mUnk_858;
     /* 085c */ u16 mUnk_85c;
-    /* 085e */ u8 pad_85e[0x1];
+    /* 085e */ u8 mUnk_85e;
     /* 085f */ s8 mUnk_85f;
     /* 0860 */ u32 mUnk_860_0 : 1;
     /* 0860 */ u32 mUnk_860_1 : 1;

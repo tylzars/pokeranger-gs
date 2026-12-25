@@ -664,7 +664,7 @@ s32 func_ov002_0211973c(struct Unkov002_0211973cZ *a0) {
 
     v1 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v1 != 0) {
-        func_0204f3a8((struct Unk0204f2c4_41 *) &v1->mUnk_1d8, a0->mUnk_04);
+        func_0204f3a8((CActorIcon *) &v1->mUnk_1d8, a0->mUnk_04);
     }
     return 0;
 }
@@ -674,7 +674,7 @@ s32 func_ov002_0211976c(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        func_0204f508((struct Unk0204f2c4_41 *) &v1->mUnk_1d8);
+        func_0204f508((CActorIcon *) &v1->mUnk_1d8);
     }
     return 0;
 }

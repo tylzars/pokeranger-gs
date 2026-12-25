@@ -932,7 +932,7 @@ s32 func_ov003_021049b4(void) {
 }
 
 s32 func_ov003_021049d4(s32 a0) {
-    func_ov003_0210b4e0((struct Unkov003_0210a90c *) (*(s32 *) ((u8 *) &data_ov003_02123148) + 0x8cc),
+    func_ov003_0210b4e0((CSkyShadow *) (*(s32 *) ((u8 *) &data_ov003_02123148) + 0x8cc),
                         *(s32 *) ((u8 *) a0));
     return 0;
 }

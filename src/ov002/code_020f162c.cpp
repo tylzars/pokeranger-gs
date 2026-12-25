@@ -101,7 +101,7 @@ void func_ov002_020f17bc(struct Unkov002_020ee100Y *a0, s32 a1, s32 a2, s32 a3, 
     if (a2 == 0xffff) {
         a2 = 0x78;
     }
-    func_ov002_020ee100((struct Unkov002_020ee100 *) a0, a1, a2, a3, a4, a5, a6);
+    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
 }
 
 s32 CFieldTargetObjectClumbleFloor::func_v53(s32 a1, s32 a2) {
@@ -109,7 +109,7 @@ s32 CFieldTargetObjectClumbleFloor::func_v53(s32 a1, s32 a2) {
     s32 v2;
     __typeof__(data_020b617c) *gp;
 
-    v1 = func_ov002_020ee290((struct Unkov002_020edc20_4 *) this, a1, a2);
+    v1 = func_ov002_020ee290(this, a1, a2);
     gp = &data_020b617c;
     if (v1 != 0) {
         v2 = *(s32 *) ((u8 *) this + 0x858);
@@ -371,7 +371,7 @@ void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0) {
 s32 CFieldTargetObjectPokeSwitch::func_v53(s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = func_ov002_020ee290((struct Unkov002_020edc20_4 *) this, a1, a2);
+    v1 = func_ov002_020ee290((CFieldTargetObject *) this, a1, a2);
     if (v1 != 0 && (a1 == 2 || a1 == 4 || a1 == 6)) {
         func_ov002_020f1cb8(((struct Unkov002_020ee290Y *) this));
     }
@@ -401,7 +401,7 @@ void CFieldTargetObjectRaikouJump::func_v3() {
 }
 
 void func_ov002_020f1ec4(struct Unkov002_020f1ec4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((struct Unkov002_020ee100 *) a0, a1, a2, a3, a4, a5, a6);
+    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
     a0->mUnk_13c = 0x16;
 }
 
@@ -426,7 +426,7 @@ void CFieldTargetObjectSuikunJump::func_v3() {
 }
 
 void func_ov002_020f1f48(struct Unkov002_020f1f48Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((struct Unkov002_020ee100 *) a0, a1, a2, a3, a4, a5, a6);
+    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
     a0->mUnk_13c = 0x16;
 }
 

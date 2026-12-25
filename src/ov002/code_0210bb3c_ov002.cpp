@@ -1382,7 +1382,7 @@ void func_ov002_0210c520(void *a0, UnkStruct_0210c978 *a1) {
     func_ov002_020febf0((struct Unkov002_020febf0Y *) a1, (struct Unkov002_020febf0X *) a1->func_v11(), 1);
     a1->func_v48(3);
     a1->mUnk_80c = 3;
-    func_0204f3a8((struct Unk0204f2c4_41 *) &a1->mUnk_1d8, 4);
+    func_0204f3a8((CActorIcon *) &a1->mUnk_1d8, 4);
 }
 
 void func_ov002_0210c444(struct Unkov002_0210c444Z *a0, s32 a1, s32 a2) {

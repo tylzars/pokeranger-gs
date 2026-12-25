@@ -49,7 +49,7 @@ public:
     virtual s32 func_v34(s32 a1);
     virtual s32 func_v35(s32 a1);
     virtual s32 func_v36(s32 a1);
-    virtual void func_v37();
+    virtual s32 func_v37();
     virtual s32 func_v38();
     virtual void func_v39();
     virtual void func_v40();
@@ -140,7 +140,7 @@ struct Unkov002_020f10c4D {
     /* d */ u8 mUnk_0d;
 };
 
-void func_ov002_020edf6c(struct Unkov002_020edf6cY *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void func_ov002_020ee100(struct Unkov002_020ee100 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
+void func_ov002_020edf6c(CFieldTargetObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_ov002_020ee100(CFieldTargetObject *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 void func_ov002_020ee218(void *a0, s32 a1);
-s32 func_ov002_020ee290(struct Unkov002_020edc20_4 *a0, s32 a1, s32 a2);
+s32 func_ov002_020ee290(CFieldTargetObject *a0, s32 a1, s32 a2);
