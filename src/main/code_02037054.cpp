@@ -181,33 +181,23 @@ static inline u16 func_020374e8_inline(s32 a0) {
     return (data_020c20bc.mUnk_00 >> 16) * max >> 16;
 }
 
-// non-matching: regs
 void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
-    s32 v2;
-    s32 v3;
-    struct Unk02037244X *v4;
-    struct Unk020398bcC *v5;
-    u16 v7;
     s32 v8 __attribute__((aligned(4)));
     s32 v11;
-    s32 v26;
-    s32 v27;
-    s32 sin;
-    s32 w;
 
     s32 v1 = a1->mUnk_78;
     if (mUnk_3d8 == 5) {
         mUnk_424 = a1->mUnk_b8 + 0x10;
     }
     mUnk_74 = -1;
-    for (v2 = 0; v2 < 1; v2++) {
-        v4 = (&mUnk_438)[v2];
+    for (s32 v2 = 0; v2 < 1; v2++) {
+        struct Unk02037244X *v4 = (&mUnk_438)[v2];
         mUnk_41c = v4;
-        v5 = (&mUnk_428)[v2];
+        struct Unk020398bcC *v5 = (&mUnk_428)[v2];
         mUnk_418 = v5;
-        for (v3 = 0; v3 < (&mUnk_3ec)[v2]; v3++) {
+        for (s32 v3 = 0; v3 < (&mUnk_3ec)[v2]; v3++) {
             v5->mUnk_30 = a1->mUnk_00;
-            v7 = v1;
+            u16 v7 = v1;
             v5->mUnk_34 = a1->mUnk_04;
             v5->mUnk_00 = v5->mUnk_30 << 0xc;
             v5->mUnk_04 = v5->mUnk_34 << 0xc;
@@ -237,9 +227,9 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
                     v5->mUnk_6a = a1->mUnk_86;
                     v5->mUnk_40 = a1->mUnk_6b;
                     v5->mUnk_4e = a1->mUnk_6c;
-                    sin = FX_SinCosTable_[(a1->mUnk_84 >> 4) * 2];
+                    s32 sin = FX_SinCosTable_[(a1->mUnk_84 >> 4) * 2];
                     v5->mUnk_18 = 0;
-                    w = a1->mUnk_8c;
+                    s32 w = a1->mUnk_8c;
                     v5->mUnk_1c = (s32) (((s64) w * sin + 0x800) >> 12);
                     v5->mUnk_41 = 1;
                     break;
@@ -307,7 +297,7 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
                     v5->mUnk_1c = (s32) (((s64) w * sin + 0x800) >> 12);
                     v5->mUnk_68 = 0;
                     v4->mUnk_00 = 0;
-                    v26 = mUnk_3d8;
+                    s32 v26 = mUnk_3d8;
                     if (v26 == 0xa) {
                         v5->mUnk_41 = 0xd;
                     } else if (v26 == 0xb) {
@@ -330,7 +320,7 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
                     v5->mUnk_41 = 0;
                     break;
             }
-            v27 = mUnk_3d8;
+            s32 v27 = mUnk_3d8;
             if (v27 == 1 || v27 == 0xc || v27 == 8 || v27 == 0xd || v27 == 0xe || v27 == 0xf || v27 == 3) {
                 v1 = (u16) (v1 - a1->mUnk_74);
             } else {

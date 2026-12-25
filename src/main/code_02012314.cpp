@@ -496,19 +496,21 @@ void CActorManage::func_v5(struct Unk01ff8050B **a1) {
     }
 }
 
+struct Unk02012ae0E;
+
 struct Unk02012ae0_8 {
     /* 00 */ struct Unk02029964 *mUnk_00;
     /* 04 */ u32 mUnk_04;
-    /* 08 */ struct Unk02012ae0E ***mUnk_08;
+    /* 08 */ struct Unk02012ae0E **mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 *mUnk_10;
 };
 
 struct Unk02012ae0E {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 (*mUnk_10)(...);
+    virtual ~Unk02012ae0E();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
 };
 
 // non-matching: regs
@@ -524,13 +526,11 @@ void func_02012ae0(struct Unk02012ae0_8 *a0) {
         v2 = v1 >> 5;
         v3 = v1 & 0x1f;
         if ((a0->mUnk_10[v2] & (1 << v3)) != 0) {
-            (*a0->mUnk_08[v1])->mUnk_10(a0->mUnk_08[v1]);
+            a0->mUnk_08[v1]->func_v4();
             a0->mUnk_08[v1] = 0;
             a0->mUnk_10[v2] = a0->mUnk_10[v2] & ~(1 << v3);
         } else if (a0->mUnk_08[v1]) {
-            if (a0->mUnk_08[v1]) {
-                (*a0->mUnk_08[v1])->mUnk_04(a0->mUnk_08[v1]);
-            }
+            delete a0->mUnk_08[v1];
             a0->mUnk_08[v1] = 0;
         }
     }

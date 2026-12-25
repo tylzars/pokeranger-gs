@@ -11,13 +11,12 @@
 
 struct Unkov004_022ef340 data_ov004_022ef340;
 
-// non-matching: regs
 s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0) {
     u8 b0[60];
 
     switch (a0->mUnk_00) {
         case 0:
-            if (func_ov004_0226c040() == 3) {
+            if (func_ov004_0226c040(a0) == 3) {
                 return 1;
             }
             DWC_InitInet(&a0->mUnk_04);

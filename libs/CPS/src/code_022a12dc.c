@@ -149,22 +149,22 @@ struct Unkov004_022a15fcB {
 
 extern u8 data_ov004_022f318e[];
 
-// non-matching: regs, order
+// non-matching: order
 void func_ov004_022a15fc(s32 a0, s32 a1, struct Unkov004_022a15fc *a2) {
     struct Unkov004_022a15fcB *v1;
-    s32 v2;
+    u16 v2;
     s32 v3;
 
     v1 = a2->mUnk_4c;
     v1->mUnk_22 = 8;
     v2 = gSendFailed.mUnk_04;
     v1->mUnk_26 = OSi_ThreadInfo.mCurrentThread;
-    v1->mUnk_24 = 0;
     a2->mUnk_0a = v2;
     gSendFailed.mUnk_04 = v2 + 1;
     v1->mUnk_28 = v2;
+    v1->mUnk_24 = 0;
     v3 = invert_checksum((u16) calc_checksum_do(a0, a1, calc_checksum_do(&v1->mUnk_22, 8, 0)));
-    v1->mUnk_24 = (v3 << 8) | (v3 >> 8);
+    v1->mUnk_24 = (v3 >> 8) | (v3 << 8);
     func_ov004_022a1404(&v1->mUnk_22, 8, a0, a1, a2->mUnk_1c, 1);
 }
 

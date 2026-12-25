@@ -13,5 +13,5 @@ s32 func_ov002_021160d8(CCommuWaitingRoomState *a0, struct Unkov002_021160d8 *a1
 s32 func_ov002_02116170(CCommuWaitingRoomState *a0, UnkStruct_020422a4 *a1);
 void func_ov002_02116240(CCommuWaitingRoomState *a0, s32 a1);
 s32 func_ov002_02116294(CCommuWaitingRoomState *a0, struct Unk020031ac a1, s32 a2, s32 a3);
-s32 func_ov002_0211635c(s32 a0, struct Unkov002_02115b1c_3 *a1);
+s32 func_ov002_0211635c(CCommuWaitingRoomState *a0, struct Unkov002_02115b1c_3 *a1);
 

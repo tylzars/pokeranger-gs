@@ -44,6 +44,7 @@
 #include "code_02074bb4.h"
 #include "code_02074c1c.h"
 #include "ov002/code_020d6408_types.h"
+#include "g3_inlines.h"
 
 struct Unk02013b3c_2 {
     /* 00 */ s32 mUnk_00;
@@ -67,7 +68,17 @@ struct Unk0209cb44_7 {
 char data_020a2a98[20] = "data/mapz/%s.acz";
 char data_020a2aac[12] = "%c%03d_%02d";
 
-// non-matching: sched
+static inline u16 StepAngle(struct Unk02013b3c_2 *a0, s32 flags) {
+    if (a0->mUnk_10 <= 0) {
+        return 0;
+    }
+    if (a0->mUnk_10 >= a0->mUnk_0c) {
+        u16 angle = a0->mUnk_1c;
+        a0->mUnk_00 = flags & -0x80000001;
+        return angle;
+    }
+    return (u32) (a0->mUnk_1c * a0->mUnk_10) / (u32) a0->mUnk_0c;
+}
 void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -114,19 +125,7 @@ void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
         case 7:
             break;
         case 1:
-            v5 = a0->mUnk_10;
-            if (v5 <= 0) {
-                v6 = 0;
-            } else {
-                v7 = a0->mUnk_0c;
-                if (v5 >= v7) {
-                    v8 = a0->mUnk_1c;
-                    a0->mUnk_00 = v3 & -0x80000001;
-                    v6 = (v8 << 0x10) >> 0x10;
-                } else {
-                    v6 = (u16) ((u32) (a0->mUnk_1c * v5) / (u32) v7);
-                }
-            }
+            v6 = StepAngle(a0, v3);
             v9 = ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[v6 >> 4].mUnk_00;
             v10 = a0->mUnk_14;
             a0->mUnk_08 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
@@ -165,19 +164,7 @@ void func_02013b3c(struct Unk02013b3c_2 *a0, s32 a1) {
             a0->mUnk_00 = a0->mUnk_00 & -0x80000001;
             break;
         case 8:
-            v17 = a0->mUnk_10;
-            if (v17 <= 0) {
-                v18 = 0;
-            } else {
-                v19 = a0->mUnk_0c;
-                if (v17 >= v19) {
-                    a0->mUnk_00 = v3 & -0x80000001;
-                    v20 = a0->mUnk_1c << 0x10;
-                    v18 = v20 >> 0x10;
-                } else {
-                    v18 = (u16) ((u32) (a0->mUnk_1c * v17) / (u32) v19);
-                }
-            }
+            v18 = StepAngle(a0, v3);
             v21 = a0->mUnk_18;
             s32 tV86 = a0->mUnk_14;
             v22 = 0x1000 - ((struct Unk0209cb44_7 *) &FX_SinCosTable_)[v18 >> 4].mUnk_00;
@@ -1072,7 +1059,6 @@ void func_02014fb0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     }
 }
 
-// non-matching: regs
 void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
     s32 end;
     s32 i;
@@ -1085,11 +1071,8 @@ void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
     if (a2 >= (s32) ((u32) v1->mUnk_02 >> 5)) {
         return;
     }
-    end = mUnk_48;
     i = a1 < 0 ? -a1 : 0;
-    if (a1 + end >= (s32) ((u32) v1->mUnk_00 >> 5)) {
-        end = (s32) ((u32) v1->mUnk_00 >> 5) - a1;
-    }
+    end = a1 + mUnk_48 >= (s32) ((u32) v1->mUnk_00 >> 5) ? (s32) ((u32) v1->mUnk_00 >> 5) - a1 : mUnk_48;
     if (a3 != 0) {
         func_02076170();
     }
@@ -1102,7 +1085,6 @@ void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
     func_0207630c();
 }
 
-// non-matching: regs
 void func_02015308(struct Unk02015308 *a0, s32 a1, s32 a2, s32 a3) {
     s32 end;
     s32 i;
@@ -1115,11 +1097,8 @@ void func_02015308(struct Unk02015308 *a0, s32 a1, s32 a2, s32 a3) {
     if (a1 >= (s32) ((u32) v1->mUnk_00 >> 5)) {
         return;
     }
-    end = a0->mUnk_4c;
     i = a2 < 0 ? -a2 : 0;
-    if (a2 + end >= (s32) ((u32) v1->mUnk_02 >> 5)) {
-        end = ((s32) ((u32) v1->mUnk_02 >> 5)) - a2;
-    }
+    end = a2 + a0->mUnk_4c >= (s32) ((u32) v1->mUnk_02 >> 5) ? (s32) ((u32) v1->mUnk_02 >> 5) - a2 : a0->mUnk_4c;
     if (a3 != 0) {
         func_02076170();
     }
@@ -1545,8 +1524,7 @@ void CLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000470 = 0;
     *(volatile s32 *) 0x4000440 = 1;
-    *(volatile s32 *) 0x40004a4 =
-        (*(u8 *) ((u8 *) (s32) this + 0x1c) << 0x18) | 0xc0 | (*(u8 *) ((u8 *) (s32) this + 0x1d) << 0x10);
+    G3_PolygonAttr(0, 0, 3, *(u8 *) ((u8 *) (s32) this + 0x1c), *(u8 *) ((u8 *) (s32) this + 0x1d), 0);
     v2 = *(s32 *) ((u8 *) (s32) this + 0xc);
     switch (v2) {
         case 0:
@@ -1560,7 +1538,7 @@ void CLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                     4 - (*(s32 *) ((u8 *) (s32) this + 0x18) == 2);
                 v5 = (s16) (v4 + 0x20);
                 *(volatile s32 *) 0x40004a8 = 0x1200000 | (*(s32 *) ((u8 *) (s32) this + 0x18) << 0x1a) |
-                                              (u32) * (s32 *) ((u8 *) v2) >> 3 | 0x60000000;
+                                              ((u32) * (s32 *) ((u8 *) v2) >> 3) | 0x60000000;
                 *(volatile s32 *) 0x4000500 = 1;
                 v6 = (s16) v3;
                 v7 = (s16) v4;

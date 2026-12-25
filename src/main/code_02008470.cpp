@@ -131,10 +131,10 @@ s32 func_02008600(s32 a0) {
     return 0;
 }
 
-static inline s32 ReadScriptNibble(u8 **p) {
-    s32 r = **p & 0xf;
+static inline u8 ReadScriptNibble(u8 **p) {
+    u8 r = **p;
     (*p)++;
-    return r;
+    return r & 0xf;
 }
 
 struct Unk02008668 {
@@ -144,20 +144,18 @@ struct Unk02008668 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched
+// non-matching: regs
 s32 func_02008668(struct Unk02008668 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
-    u8 v3;
-    u8 v4;
-    s32 v8;
+    s32 v;
 
     s->mUnk_74++;
-    v3 = ReadScriptNibble(&s->mUnk_74);
-    v4 = ReadScriptNibble(&s->mUnk_74);
-    v8 = ReadScriptNibble(&s->mUnk_74);
+    v = ReadScriptNibble(&s->mUnk_74);
+    v = v * 100 + (s16) ReadScriptNibble(&s->mUnk_74) * 10;
+    v += ReadScriptNibble(&s->mUnk_74);
     s->mUnk_74++;
     s->mUnk_78 = s->mUnk_74;
-    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010c, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010c, v);
     s->mUnk_7c = 1;
     return 0;
 }
@@ -169,20 +167,18 @@ struct Unk020086f0 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched
+// non-matching: regs
 s32 func_020086f0(struct Unk020086f0 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
-    u8 v3;
-    u8 v4;
-    s32 v8;
+    s32 v;
 
     s->mUnk_74++;
-    v3 = ReadScriptNibble(&s->mUnk_74);
-    v4 = ReadScriptNibble(&s->mUnk_74);
-    v8 = ReadScriptNibble(&s->mUnk_74);
+    v = ReadScriptNibble(&s->mUnk_74);
+    v = v * 100 + (s16) ReadScriptNibble(&s->mUnk_74) * 10;
+    v += ReadScriptNibble(&s->mUnk_74);
     s->mUnk_74++;
     s->mUnk_78 = s->mUnk_74;
-    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010b, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010b, v);
     s->mUnk_7c = 1;
     return 0;
 }
@@ -194,20 +190,18 @@ struct Unk02008778 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched
+// non-matching: regs
 s32 func_02008778(struct Unk02008778 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
-    u8 v3;
-    u8 v4;
-    s32 v8;
+    s32 v;
 
     s->mUnk_74++;
-    v3 = ReadScriptNibble(&s->mUnk_74);
-    v4 = ReadScriptNibble(&s->mUnk_74);
-    v8 = ReadScriptNibble(&s->mUnk_74);
+    v = ReadScriptNibble(&s->mUnk_74);
+    v = v * 100 + (s16) ReadScriptNibble(&s->mUnk_74) * 10;
+    v += ReadScriptNibble(&s->mUnk_74);
     s->mUnk_74++;
     s->mUnk_78 = s->mUnk_74;
-    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010a, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010a, v);
     s->mUnk_7c = 1;
     return 0;
 }
@@ -219,20 +213,18 @@ struct Unk02008800 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched
+// non-matching: regs
 s32 func_02008800(struct Unk02008800 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
-    u8 v3;
-    u8 v4;
-    s32 v8;
+    s32 v;
 
     s->mUnk_74++;
-    v3 = ReadScriptNibble(&s->mUnk_74);
-    v4 = ReadScriptNibble(&s->mUnk_74);
-    v8 = ReadScriptNibble(&s->mUnk_74);
+    v = ReadScriptNibble(&s->mUnk_74);
+    v = v * 100 + (s16) ReadScriptNibble(&s->mUnk_74) * 10;
+    v += ReadScriptNibble(&s->mUnk_74);
     s->mUnk_74++;
     s->mUnk_78 = s->mUnk_74;
-    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010d, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010d, v);
     s->mUnk_7c = 1;
     return 0;
 }
@@ -244,20 +236,18 @@ struct Unk02008888 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched
+// non-matching: regs
 s32 func_02008888(struct Unk02008888 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
-    u8 v3;
-    u8 v4;
-    s32 v8;
+    s32 v;
 
     s->mUnk_74++;
-    v3 = ReadScriptNibble(&s->mUnk_74);
-    v4 = ReadScriptNibble(&s->mUnk_74);
-    v8 = ReadScriptNibble(&s->mUnk_74);
+    v = ReadScriptNibble(&s->mUnk_74);
+    v = v * 100 + (s16) ReadScriptNibble(&s->mUnk_74) * 10;
+    v += ReadScriptNibble(&s->mUnk_74);
     s->mUnk_74++;
     s->mUnk_78 = s->mUnk_74;
-    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000108, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000108, v);
     s->mUnk_7c = 1;
     return 0;
 }
@@ -269,20 +259,18 @@ struct Unk02008910 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, sched
+// non-matching: regs
 s32 func_02008910(struct Unk02008910 *a0) {
     struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
-    u8 v3;
-    u8 v4;
-    s32 v8;
+    s32 v;
 
     s->mUnk_74++;
-    v3 = ReadScriptNibble(&s->mUnk_74);
-    v4 = ReadScriptNibble(&s->mUnk_74);
-    v8 = ReadScriptNibble(&s->mUnk_74);
+    v = ReadScriptNibble(&s->mUnk_74);
+    v = v * 100 + (s16) ReadScriptNibble(&s->mUnk_74) * 10;
+    v += ReadScriptNibble(&s->mUnk_74);
     s->mUnk_74++;
     s->mUnk_78 = s->mUnk_74;
-    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000107, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000107, v);
     s->mUnk_7c = 1;
     return 0;
 }

@@ -781,24 +781,19 @@ struct Unkov002_02126138B_2 {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-// non-matching: regs
 void CFieldChargeState::func_v4(CFieldContext *param_1) {
     struct Unkov002_020e3b44B *a1 = (struct Unkov002_020e3b44B *) param_1;
     struct Unkov002_020ea54cB_4 *v1;
     s32 v2;
     s32 v3;
 
-    v1 = (struct Unkov002_020ea54cB_4 *) mUnk_64;
-    if (v1) {
-        v2 = mUnk_0c;
-        if (v2 != 0) {
-            v3 = v1->mUnk_1c;
-            func_ov002_020ea54c((s32) ((UnkVirtuals *) a1)->func_v13(-1), (s32) v1);
-            func_0205ca38((&data_020bd32c), mUnk_64->mUnk_08);
-            (*(struct Unk020c15a8_10 *) &data_ov002_0212981c)
-                .mUnk_00->mUnk_14(((struct Unk020c15a8_10 *) &data_ov002_0212981c), mUnk_64);
-            func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct Unk0200e61cZ *) v3);
-        }
+    if (mUnk_64 && mUnk_0c != 0) {
+        s32 v3 = ((struct Unkov002_020ea54cB_4 *) mUnk_64)->mUnk_1c;
+        func_ov002_020ea54c((s32) ((UnkVirtuals *) a1)->func_v13(-1), (s32) mUnk_64);
+        func_0205ca38((&data_020bd32c), mUnk_64->mUnk_08);
+        CActorManage *manage = &data_ov002_0212981c;
+        manage->func_v5((struct Unk01ff8050B **) mUnk_64);
+        func_0200e920((struct Unk0200e724Z *) &a1->mUnk_1e34, (struct Unk0200e61cZ *) v3);
     }
     mUnk_64 = 0;
     func_02012ae0((struct Unk02012ae0_8 *) ((

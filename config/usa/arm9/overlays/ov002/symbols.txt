@@ -1485,7 +1485,7 @@ _Z19func_ov002_02116170P22CCommuWaitingRoomStateP18UnkStruct_020422a4 kind:funct
 _Z19func_ov002_02116240P22CCommuWaitingRoomStatei kind:function(arm,size=0x50) addr:0x02116240
 _ZN22CCommuWaitingRoomState7func_v2EP13CFieldContext kind:function(arm,size=0x4) addr:0x02116290
 _Z19func_ov002_02116294P22CCommuWaitingRoomState11Unk020031acii kind:function(arm,size=0xc8) addr:0x02116294
-_Z19func_ov002_0211635ciP19Unkov002_02115b1c_3 kind:function(arm,size=0xb8) addr:0x0211635c
+_Z19func_ov002_0211635cP22CCommuWaitingRoomStateP19Unkov002_02115b1c_3 kind:function(arm,size=0xb8) addr:0x0211635c
 _ZN22CCommuWaitingRoomStateD1Ev kind:function(arm,size=0x4) addr:0x02116414
 _ZN13CReleaseSceneC1Ev kind:function(arm,size=0xe8) addr:0x02116418
 _ZN13CReleaseSceneD1Ev kind:function(arm,size=0x3c) addr:0x02116500

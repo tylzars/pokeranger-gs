@@ -199,7 +199,6 @@ s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02
     return 0;
 }
 
-// non-matching: regs, sched
 void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk02013568X *a2, s32 a3) {
     s32 v10;
     s32 v9;
@@ -208,7 +207,6 @@ void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk0
     u32 v5;
     u32 v4;
     u16 *v3;
-    u32 v6;
     u32 *v1;
     s32 v2;
 
@@ -217,15 +215,14 @@ void func_02013568(struct Unk02013568Z *a0, struct Unk02013568Y *a1, struct Unk0
     v3 = a2->mUnk_08;
     v4 = a1->mUnk_0c << 0x10;
     v5 = a2->mUnk_04;
-    v6 = 0;
     if (a3 != 0) {
-        for (; v6 < v5; v6++, v3++) {
+        for (u32 v6 = 0; v6 < v5; v6++, v3++) {
             *v1 = (*v1 & ~0xffff) | (u32) (v2 + (v4 >> 0xd)) >> 3;
             v2 += 1 << ((*v3 >> 0xc) + 5);
             v1 += v6 == 0 ? 0xf : 0xe;
         }
     } else {
-        for (; v6 < v5; v6++, v3++) {
+        for (u32 v6 = 0; v6 < v5; v6++, v3++) {
             *v1 = (*v1 & ~0xffff) | (u32) (v2 + (v4 >> 0xd)) >> 3;
             v2 += 1 << ((*v3 >> 0xc) + 5);
             v1 += v6 == 0 ? 0x10 : 0xf;
@@ -304,113 +301,60 @@ void func_02013760(struct Unk02013730 *a0) {
     a0->mUnk_3c = 0;
 }
 
-// non-matching: sched
-s32 func_02013794(struct Unk02013730 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-
-    if (a0->mUnk_38 > 0) {
-        v1 = a0->mUnk_3c + a1;
-        a0->mUnk_3c = v1;
-        v2 = a0->mUnk_38;
-        if (v1 > v2) {
-            a0->mUnk_3c = v2;
+static inline s16 FX_CosIdx(s32 idx) {
+    return FX_SinCosTable_[((idx >> 4) << 1) + 1];
+}
+static inline s16 FX_SinIdx(s32 idx) {
+    return FX_SinCosTable_[(idx >> 4) << 1];
+}
+static inline s32 FX_MulRounded(s32 a, s32 b) {
+    return MUL_FIXED12_ROUNDED(a, b);
+}
+static inline s32 LerpClamped(s32 from, s32 to, s32 t, s32 max) {
+    if (t > 0) {
+        if (t >= max) {
+            from = to;
+        } else {
+            s32 d = to - from;
+            from += (s32) (((s64) MUL_FIXED12_ROUNDED(d, t << 0xc) << 0xc) / (max << 0xc));
         }
     }
-    v3 = a0->mUnk_00;
-    switch (v3) {
+    return from;
+}
+
+void func_02013794(struct Unk02013730 *a0, s32 a1) {
+    if (a0->mUnk_38 > 0) {
+        a0->mUnk_3c += a1;
+        if (a0->mUnk_3c > a0->mUnk_38) {
+            a0->mUnk_3c = a0->mUnk_38;
+        }
+    }
+    switch (a0->mUnk_00) {
         case 1:
-            v3 = 0;
             a0->mUnk_04 = a0->mUnk_14;
             a0->mUnk_08 = a0->mUnk_18;
-            a0->mUnk_00 = v3;
+            a0->mUnk_00 = 0;
             break;
         case 2:
-            v5 = a0->mUnk_38;
-            v4 = a0->mUnk_3c;
-            v6 = a0->mUnk_14;
-            v7 = a0->mUnk_0c;
-            if (v4 > 0) {
-                if (v4 >= v5) {
-                    v7 = v6;
-                } else {
-                    v8 = v6 - v7;
-                    v9 = v4 * 0x1000;
-                    v10 = MUL_FIXED12_ROUNDED(v8, v9);
-                    v11 = v5 << 0xc;
-                    v7 += (s32) ((((s64) v10 << 0xc) / (s64) v11));
-                }
-            }
-            a0->mUnk_04 = v7;
-            v12 = a0->mUnk_3c;
-            v3 = a0->mUnk_38;
-            v13 = a0->mUnk_18;
-            v14 = a0->mUnk_10;
-            if (v12 > 0) {
-                if (v12 >= v3) {
-                    v14 = v13;
-                } else {
-                    v15 = v13 - v14;
-                    v16 = v12 << 0xc;
-                    v17 = MUL_FIXED12_ROUNDED(v15, v16);
-                    v18 = v3 << 0xc;
-                    v3 = (s32) ((((s64) v17 << 0xc) / (s64) v18));
-                    v14 += v3;
-                }
-            }
-            a0->mUnk_08 = v14;
+            a0->mUnk_04 = LerpClamped(a0->mUnk_0c, a0->mUnk_14, a0->mUnk_3c, a0->mUnk_38);
+            a0->mUnk_08 = LerpClamped(a0->mUnk_10, a0->mUnk_18, a0->mUnk_3c, a0->mUnk_38);
             break;
         case 3:
-            a0->mUnk_04 = a0->mUnk_1c * a1 + a0->mUnk_04;
-            v3 = a0->mUnk_20;
-            a0->mUnk_08 = v3 * a1 + a0->mUnk_08;
+            a0->mUnk_04 += a0->mUnk_1c * a1;
+            a0->mUnk_08 += a0->mUnk_20 * a1;
             break;
         case 4:
-            a0->mUnk_34 = a0->mUnk_34 + a0->mUnk_36;
-            v20 = FX_SinCosTable_[(a0->mUnk_34 >> 4 << 1) + 1];
-            v21 = a0->mUnk_2c;
-            a0->mUnk_04 = a0->mUnk_24 + MUL_FIXED12_ROUNDED(v20, v21);
-            v22 = FX_SinCosTable_[a0->mUnk_34 >> 4 << 1];
-            v23 = a0->mUnk_30;
-            v3 = a0->mUnk_28 + MUL_FIXED12_ROUNDED(v22, v23);
-            a0->mUnk_08 = v3;
+            a0->mUnk_34 += a0->mUnk_36;
+            a0->mUnk_04 = a0->mUnk_24 + FX_MulRounded(FX_CosIdx(a0->mUnk_34), a0->mUnk_2c);
+            a0->mUnk_08 = a0->mUnk_28 + FX_MulRounded(FX_SinIdx(a0->mUnk_34), a0->mUnk_30);
             break;
         case 5:
         case 6:
             break;
     }
-    v24 = a0->mUnk_38;
-    if (v24 <= 0) {
-        return v3;
+    if (a0->mUnk_38 > 0 && a0->mUnk_3c >= a0->mUnk_38) {
+        a0->mUnk_00 = 0;
     }
-    v25 = a0->mUnk_3c;
-    if (v25 >= v24) {
-        v25 = 0;
-        a0->mUnk_00 = v25;
-    }
-    return v25;
 }
 
 void func_020139a0(struct Unk020139a0 *a0, struct Unk020139a0B *a1, s32 a2) {

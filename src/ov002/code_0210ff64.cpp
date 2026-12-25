@@ -383,7 +383,6 @@ struct Unkov002_0211050cU {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs
 s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
@@ -394,14 +393,14 @@ s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     u32 v10;
     s32 v11;
 
-    struct Unkov002_0211050cZ **v2 = (*(struct Unkov002_0211050cZ ***) &data_020b99f8);
+    UnkStruct_020422a4 *v2 = data_020b99f8;
     v4 = a1.mUnk_04;
-    v5 = ((UnkVirtuals *) v2)->func_v29();
+    v5 = v2->vfunc_74();
     v6 = ((struct Unkov002_0211050cX *) &data_020b8a92);
     v8 = v6->mUnk_01[v5].mUnk_00 & 0xf;
     for (v7 = 0; v7 < 4; v7++) {
-        if (v7 != v5 && ((UnkVirtuals *) v2)->func_v18(v7) != 0 &&
-            (((UnkStruct_020422a4 *) v2)->func_02043d20(v7 & 0xff) == 2 || v8 != (v6->mUnk_01[v7].mUnk_00 & 0xf))) {
+        if (v7 != v5 && v2->vfunc_48(v7) != 0 &&
+            (v2->func_02043d20(v7 & 0xff) == 2 || v8 != (v6->mUnk_01[v7].mUnk_00 & 0xf))) {
             break;
         }
     }
@@ -410,7 +409,7 @@ s32 func_ov002_0211050c(s32 a0, struct Unk020031ac a1, s32 a2, s32 a3) {
     }
     v9 = a1.mUnk_00;
     for (v10 = 0; v10 < 4; v10 = (v10 + 1) & 0xff) {
-        if (((UnkVirtuals *) v2)->func_v18(v10) != 0) {
+        if (v2->vfunc_48(v10) != 0) {
             v11 = ((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_02 * 0x1000) - v4;
             if (func_02003228(((*(struct Unkov002_0211050cV *) &data_020b874c).mUnk_34a[v10].mUnk_00 * 0x1000) - v9) >
                     a2 ||

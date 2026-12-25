@@ -329,25 +329,17 @@ struct Unkov002_02126138B_5 {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-// non-matching: regs
 void CFieldTeleportState::func_v4(CFieldContext *a1) {
     struct Unkov002_020e449c *a0 = (struct Unkov002_020e449c *) this;
     struct Unkov002_020e449cB *p1 = (struct Unkov002_020e449cB *) a1;
-    struct Unkov002_020ea54cB_6 *v1;
-    s32 v2;
-    s32 v3;
 
-    v1 = a0->mUnk_58;
-    if (v1) {
-        v2 = a0->mUnk_08;
-        if (v2 != 0) {
-            v3 = v1->mUnk_1c;
-            func_ov002_020ea54c((s32) ((UnkVirtuals *) p1)->func_v13(-1), (s32) v1);
-            func_0205ca38((&data_020bd32c), a0->mUnk_58->mUnk_08);
-            (*(struct Unk020c15a8_31 *) &data_ov002_0212981c)
-                .mUnk_00->mUnk_14(((struct Unk020c15a8_31 *) &data_ov002_0212981c), a0->mUnk_58);
-            func_0200e920((struct Unk0200e724Z *) &p1->mUnk_1e34, (struct Unk0200e61cZ *) v3);
-        }
+    if (a0->mUnk_58 && a0->mUnk_08 != 0) {
+        s32 v3 = a0->mUnk_58->mUnk_1c;
+        func_ov002_020ea54c((s32) ((UnkVirtuals *) p1)->func_v13(-1), (s32) a0->mUnk_58);
+        func_0205ca38((&data_020bd32c), a0->mUnk_58->mUnk_08);
+        CActorManage *manage = &data_ov002_0212981c;
+        manage->func_v5((struct Unk01ff8050B **) a0->mUnk_58);
+        func_0200e920((struct Unk0200e724Z *) &p1->mUnk_1e34, (struct Unk0200e61cZ *) v3);
     }
     a0->mUnk_58 = 0;
     func_02012ae0((struct Unk02012ae0_8 *) &data_ov002_02126138);

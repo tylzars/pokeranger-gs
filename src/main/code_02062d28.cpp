@@ -1910,7 +1910,17 @@ struct Unk02064210W {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size
+static inline s32 FX_MulRounded(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
+
+static inline void SetTarget(struct Unk02064210Y_2 *a0, s32 x, s32 y) {
+    a0->mUnk_b0 = 1;
+    a0->mUnk_c4 = x;
+    a0->mUnk_c8 = y;
+}
+
+// non-matching: regs, sched
 void func_02064210(struct Unk02064210Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
@@ -1918,28 +1928,21 @@ void func_02064210(struct Unk02064210Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v4;
     s32 v5;
     struct Unk02064210W *v6;
-    s32 v7;
-    s32 v8;
 
     a0->mUnk_278 = a1;
     a0->mUnk_2b0 = a2;
     a0->mUnk_2b4 = a3;
     a0->mUnk_284 = a4;
     a0->mUnk_280 = 0;
-    v1 = (u16) a2 >> 4;
+    v1 = ((u16) a2 >> 4) << 1;
     v2 = a0->mUnk_278;
-    v3 = (Unk02064210X *) (((UnkVirtuals *) a0)->func_v11(v1));
-    v4 = ((s16 *) &FX_SinCosTable_)[v1 << 1];
-    v5 = v3->mUnk_04;
-    a0->mUnk_268 = v3->mUnk_00 - (s32) (((s64) ((s16 *) &FX_SinCosTable_)[(v1 << 1) + 1] * v2 + 0x800) >> 12);
-    a0->mUnk_26c = v5 - (s32) (((s64) v4 * v2 + 0x800) >> 12);
+    v3 = (Unk02064210X *) (((UnkVirtuals *) a0)->func_v11((u16) a2 >> 4));
+    v4 = FX_MulRounded(((s16 *) &FX_SinCosTable_)[v1], v2);
+    a0->mUnk_268 = v3->mUnk_00 - FX_MulRounded(((s16 *) &FX_SinCosTable_)[v1 + 1], v2);
+    a0->mUnk_26c = v3->mUnk_04 - v4;
     a0->mUnk_25c = 4;
     v6 = (Unk02064210W *) (((UnkVirtuals *) a0)->func_v11());
-    v7 = v6->mUnk_00;
-    v8 = v6->mUnk_04;
-    a0->mUnk_b0 = 1;
-    a0->mUnk_c4 = v7;
-    a0->mUnk_c8 = v8;
+    SetTarget(a0, v6->mUnk_00, v6->mUnk_04);
 }
 
 void func_020642e0(struct Unk020642e0Z *a0, s32 a1, s32 a2) {

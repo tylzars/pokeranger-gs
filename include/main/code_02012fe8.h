@@ -113,7 +113,7 @@ struct Unk0201366c *func_0201366c(struct Unk0201366c *a0, u16 *a1);
 s32 func_020136c4(struct Unk020136c4 *a0, struct Unk020136c4B *a1, struct Unk0200beb4 *a2);
 struct Unk02013730 *func_02013730(struct Unk02013730 *a0);
 void func_02013760(struct Unk02013730 *a0);
-s32 func_02013794(struct Unk02013730 *a0, s32 a1);
+void func_02013794(struct Unk02013730 *a0, s32 a1);
 void func_020139a0(struct Unk020139a0 *a0, struct Unk020139a0B *a1, s32 a2);
 void func_020139d8(struct Unk020139d8 *a0, struct Unk020031ac *a1, s32 a2);
 void func_02013a88(void *a0, s32 a1, s32 a2);

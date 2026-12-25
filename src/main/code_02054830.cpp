@@ -20,7 +20,16 @@ const u16 data_0209c49c[9][4] = {{3, 0x201, 3, 0x201},
                                  {0x1800, 0x6800, 0x9800, 0xe800},
                                  {0x1800, 0x6800, 0x9800, 0xe800}};
 
-// non-matching: size
+static inline void SetBits0c(u8 *flags, BOOL set4, BOOL set8) {
+    *flags &= ~0xc;
+    if (set4) {
+        *flags |= 4;
+    }
+    if (set8) {
+        *flags |= 8;
+    }
+}
+
 void func_02054830(void *a0, void *a1) {
     s32 v1;
     s32 v2;
@@ -35,14 +44,8 @@ void func_02054830(void *a0, void *a1) {
         *(s32 *) ((u8 *) a1 + 0x170) = FX_SinCosTable_[(*(u16 *) ((u8 *) a1 + 0x16a) >> 4 << 1) + 1];
     }
     v3 = *(u8 *) ((u8 *) a0 + 0x6c);
-    v4 = (s32) a1 + 0x71;
-    *(u8 *) ((u8 *) a1 + 0x271) &= ~0xc;
-    if ((v3 & 0x10) != 0) {
-        *(u8 *) ((u8 *) v4 + 0x200) |= 4;
-    }
-    if ((v3 & 0x20) != 0) {
-        *(u8 *) ((u8 *) a1 + 0x271) |= 8;
-    }
+    v4 = v3 & 0x20;
+    SetBits0c((u8 *) a1 + 0x271, v3 & 0x10, v4);
     func_02051794((s32) a1, (void *) ((s32) a0 + 0x24));
     func_020517b0((s32) a1, (void *) ((s32) a0 + 0x44));
     func_020517cc((s32) a1, (void *) ((s32) a0 + 0x50));
@@ -228,18 +231,20 @@ struct Unk02054d8cX {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order
+static inline void SetMoveState(struct Unk02054900_m *a0, s32 anim, struct Unk020031ac from, struct Unk020031ac to,
+                                BOOL loop) {
+    a0->mUnk_42 = 2;
+    a0->mUnk_24 = anim;
+    *(struct Unk020031ac *) &a0->mUnk_28 = to;
+    a0->mUnk_30 = FX_Atan2Idx(to.mUnk_04 - from.mUnk_04, to.mUnk_00 - from.mUnk_00);
+    a0->mUnk_40 = loop;
+}
+
 void func_02054d8c(struct Unk02054900_m *a0, s32 a1) {
     s32 v1;
     void *v2;
     struct Unk02054d8cZ **v3;
     struct Unk02054d8c *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
     struct Unk02054d8c *v11;
     struct Unk02054d8cY **v12;
     struct Unk02054d8cX sp10;
@@ -254,18 +259,8 @@ void func_02054d8c(struct Unk02054900_m *a0, s32 a1) {
     v3 = (struct Unk02054d8cZ **) ((u8 *) v2 + v1);
     ((UnkVirtuals *) v3)->func_v9(sp10.mUnk_00, sp10.mUnk_04);
     v4 = a0->mUnk_180;
-    v5 = a0->mUnk_74;
-    v6 = sp10.mUnk_00;
-    v7 = a0->mUnk_78;
-    v8 = v4->mUnk_18;
-    v9 = sp10.mUnk_04;
-    v10 = v4->mUnk_00;
-    a0->mUnk_42 = 2;
-    a0->mUnk_24 = v10;
-    a0->mUnk_28 = v5;
-    a0->mUnk_2c = v7;
-    a0->mUnk_30 = ((s32(*)(...)) FX_Atan2Idx)(v7 - v9, v5 - v6, v9, v6, v5, v7, v6, v9);
-    a0->mUnk_40 = v8 == 3;
+    SetMoveState(a0, v4->mUnk_00, *(struct Unk020031ac *) &sp10, *(struct Unk020031ac *) &a0->mUnk_74,
+                 v4->mUnk_18 == 3);
     func_02054830(a0, (u8 *) v2 + v1);
     v11 = a0->mUnk_180;
     v12 = (struct Unk02054d8cY **) ((u8 *) v2 + v1);

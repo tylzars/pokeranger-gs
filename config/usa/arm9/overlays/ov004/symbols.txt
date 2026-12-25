@@ -1,7 +1,7 @@
 _ZN17Unkov004_0226c034C1Ev kind:function(arm,size=0x14) addr:0x0226c000
 _ZN17Unkov004_0226c034D1Ev kind:function(arm,size=0x20) addr:0x0226c014
 _Z19func_ov004_0226c034P17Unkov004_0226c034 kind:function(arm,size=0xc) addr:0x0226c034
-_Z19func_ov004_0226c040v kind:function(arm,size=0x64) addr:0x0226c040
+_Z19func_ov004_0226c040Pv kind:function(arm,size=0x64) addr:0x0226c040
 func_ov004_0226c0a4 kind:function(arm,size=0xc) addr:0x0226c0a4
 func_ov004_0226c0b0 kind:function(arm,size=0xd4) addr:0x0226c0b0
 func_ov004_0226c184 kind:function(arm,size=0x3c) addr:0x0226c184

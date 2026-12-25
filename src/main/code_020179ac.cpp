@@ -402,47 +402,33 @@ void func_02017fe0(struct Unk02017fe0Y *a0) {
     func_02018248((s32) a0);
 }
 
-// non-matching: size
 void func_0201803c(s32 a0) {
-    s32 v2;
-    s32 v3;
     s32 v4;
     s32 v1;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+    s32 v2;
+    struct Unk02017fe0Z *v3;
 
     v1 = 0;
-    v2 = 0;
-    v3 = a0 + 0x27c;
-    do {
-        v4 = 0;
-        v5 = v3;
-        do {
-            if (*(s32 *) ((u8 *) v5 + 0xfe4) == 1) {
-                v6 = *(s32 *) ((u8 *) v5 + 0x1004);
-                if (v6 > 0) {
-                    *(s32 *) ((u8 *) v5 + 0x1004) = v6 - 1;
+    v3 = &((struct Unk02017fe0Y *) a0)->mUnk_27c;
+    for (v2 = 0; v2 < 2; v2++) {
+        for (v4 = 0; v4 < 4; v4++) {
+            if (v3->mUnk_fe4[v4].mUnk_00 == 1) {
+                if (v3->mUnk_fe4[v4].mUnk_20 > 0) {
+                    v3->mUnk_fe4[v4].mUnk_20--;
                 } else {
-                    *(s32 *) ((u8 *) v5 + 0xff0) += *(s32 *) ((u8 *) v5 + 0xff8);
-                    *(s32 *) ((u8 *) v5 + 0xff4) += *(s32 *) ((u8 *) v5 + 0xffc);
-                    v7 = *(s32 *) ((u8 *) v5 + 0x1000);
-                    if (v7 != 0) {
-                        *(s32 *) ((u8 *) v5 + 0x1000) = v7 - 1;
+                    v3->mUnk_fe4[v4].mUnk_0c += v3->mUnk_fe4[v4].mUnk_14;
+                    v3->mUnk_fe4[v4].mUnk_10 += v3->mUnk_fe4[v4].mUnk_18;
+                    if (v3->mUnk_fe4[v4].mUnk_1c != 0) {
+                        v3->mUnk_fe4[v4].mUnk_1c--;
                     }
-                    if (*(s32 *) ((u8 *) v5 + 0x1000) == 0) {
-                        *(s32 *) ((u8 *) v5 + 0xfe4) = 0;
-                        *(s32 *) ((u8 *) v5 + 0xff0) = *(s32 *) ((u8 *) v5 + 0xfe8);
-                        *(s32 *) ((u8 *) v5 + 0xff4) = *(s32 *) ((u8 *) v5 + 0xfec);
+                    if (v3->mUnk_fe4[v4].mUnk_1c == 0) {
+                        v3->mUnk_fe4[v4].mUnk_00 = 0;
+                        v3->mUnk_fe4[v4].mUnk_0c = v3->mUnk_fe4[v4].mUnk_04;
+                        v3->mUnk_fe4[v4].mUnk_10 = v3->mUnk_fe4[v4].mUnk_08;
                     }
-                    v8 = v4 + v1;
-                    v9 = *(s32 *) ((u8 *) v5 + 0xff0);
-                    v10 = *(s32 *) ((u8 *) v5 + 0xff4) >> 0xc;
-                    switch (v8) {
+                    s32 v9 = v3->mUnk_fe4[v4].mUnk_0c;
+                    s32 v10 = v3->mUnk_fe4[v4].mUnk_10 >> 0xc;
+                    switch (v4 + v1) {
                         case 0:
                             *(volatile s32 *) 0x4000010 = (0x1ff & (v9 >> 0xc)) | (v10 << 0x10) & 0x1ff0000;
                             break;
@@ -470,14 +456,10 @@ void func_0201803c(s32 a0) {
                     }
                 }
             }
-            v5 += 0x24;
-            v4++;
-        } while (v4 < 4);
+        }
         v1 += 4;
-        v11 = v2 + 1;
-        v2 = v11;
-        v3 += 0x1074;
-    } while (v11 < 2);
+        v3++;
+    }
 }
 
 void func_02018248(s32 a0) {

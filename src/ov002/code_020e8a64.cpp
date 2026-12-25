@@ -361,18 +361,20 @@ struct Unkov002_020e8d18T {
 extern u8 data_ov002_021215dc[];
 extern u8 data_ov002_021215ec[];
 
-// non-matching: size, frame
+static inline void AddPos(struct Unk020031ac *r, const struct Unk020031ac &p, const struct Unk020031ac &q) {
+    r->mUnk_00 = p.mUnk_00 + q.mUnk_00;
+    r->mUnk_04 = p.mUnk_04 + q.mUnk_04;
+}
+
 void CFieldToGameOverState::func_v1(CFieldContext *a1, s32 a2) {
     struct Unkov002_020e8d18Y *p1 = (struct Unkov002_020e8d18Y *) a1;
-    struct Unkov002_020e8d18W *v1;
-    struct Unkov002_020e8d18V *v2;
     struct Unkov002_020e8d18U sp8;
 
     if (*(s32 *) ((u8 *) ((UnkVirtuals *) p1)->func_v11(-1) + 0x7f4) == 3) {
-        v1 = (Unkov002_020e8d18W *) (((UnkVirtuals *) p1)->func_v11(-1));
-        v2 = (Unkov002_020e8d18V *) (((UnkVirtuals *) v1)->func_v11());
-        sp8.mUnk_00 = v2->mUnk_00 + v1->mUnk_834;
-        sp8.mUnk_04 = v2->mUnk_04 + v1->mUnk_838;
+        struct Unkov002_020e8d18W *v1 = (Unkov002_020e8d18W *) (((UnkVirtuals *) p1)->func_v11(-1));
+        const Unk020031ac &off = *(const Unk020031ac *) &v1->mUnk_834;
+        struct Unkov002_020e8d18V *v2 = (Unkov002_020e8d18V *) (((UnkVirtuals *) v1)->func_v11());
+        AddPos((struct Unk020031ac *) &sp8, *(const struct Unk020031ac *) v2, off);
         if (v1->mUnk_834 != 0 || v1->mUnk_838 != 0) {
             v1->mUnk_7f8 = 0xe00;
         }

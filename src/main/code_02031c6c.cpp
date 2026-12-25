@@ -58,11 +58,11 @@ void CEnvEffectAvalanche::func_02031c6c() {
             u16 dir = data_020c20bc_inline(0x20) * 0x40 + 0x3c00;
             s64 cos = FX_SinCosTable_[(dir >> 4 << 1) + 1];
             s64 sin = FX_SinCosTable_[dir >> 4 << 1];
-            c->mUnk_20 = MUL_FIXED12_ROUNDED(cos, 0x1400);
-            c->mUnk_24 = MUL_FIXED12_ROUNDED(sin, 0x1400);
+            c->mUnk_20 = MUL_FIXED12_ROUNDED(0x1400, cos);
+            c->mUnk_24 = MUL_FIXED12_ROUNDED(0x1400, sin);
             s32 speed = MUL_FIXED12_ROUNDED((data_020c20bc_inline(0) & 0x7fff) >> 3, 0x200) + 0x40;
-            c->mUnk_28 = MUL_FIXED12_ROUNDED(speed, cos);
-            c->mUnk_2c = MUL_FIXED12_ROUNDED(speed, sin);
+            c->mUnk_28 = MUL_FIXED12_ROUNDED(cos, speed);
+            c->mUnk_2c = MUL_FIXED12_ROUNDED(sin, speed);
         }
         c->mUnk_08 = data_020c20bc_inline(0x40);
         b->mUnk_1c = b->mUnk_0c << 0xc;

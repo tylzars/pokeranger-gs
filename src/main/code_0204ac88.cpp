@@ -679,7 +679,6 @@ struct Unk020a7250 data_020a7250[128] = {{0x1e1b, 0x1c2e, 0, 0, 0x244d},    {0x1
                                          {0x1fbd, 0x1caa, 6, 5, 0x24cc},    {0x1fc1, 0x1cab, 6, 6, 0x24cd},
                                          {0x1fc2, 0x1cac, 6, 7, 0x24ce},    {0x1fc3, 0, 6, 7, 0}};
 
-// non-matching: size
 void func_0204b484(UnkStruct_0204b7b4 *a0, s32 a1, s32 a2, s32 a3) {
     s32 i;
     s32 j;
@@ -703,13 +702,15 @@ void func_0204b484(UnkStruct_0204b7b4 *a0, s32 a1, s32 a2, s32 a3) {
             n = func_0204b698(a0, a0->mUnk_00, i);
             v = *(s32 *) func_0204b854(v1, n + (a2 < func_0204b72c(a0, n) ? a2 : 0) + 1);
         }
-        a0->mUnk_0c[i].mUnk_0c = v + 0x1e1b;
+        v += 0x1e1b;
+        a0->mUnk_0c[i].mUnk_0c = v;
         for (k = 0; k < 0x80; k++) {
-            if (data_020a7250[k].mUnk_00 > a0->mUnk_0c[i].mUnk_0c) {
+            if (data_020a7250[k].mUnk_00 > v) {
                 break;
             }
         }
-        a0->mUnk_0c[i].mUnk_08 = data_020a7250[k - 1].mUnk_04 - 0x1c2e;
+        a0->mUnk_0c[i].mUnk_08 = data_020a7250[k - 1].mUnk_04;
+        a0->mUnk_0c[i].mUnk_08 -= 0x1c2e;
         a0->mUnk_0c[i].mUnk_00 = data_020a7250[k - 1].mUnk_08;
         a0->mUnk_0c[i].mUnk_01 = data_020a7250[k - 1].mUnk_0c;
         a0->mUnk_0c[i].mUnk_04 = data_020a7250[k - 1].mUnk_10;

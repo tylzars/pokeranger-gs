@@ -287,10 +287,22 @@ struct Unk02017f7cY {
     /* 2364 */ struct Unk0201b7f8Y *mUnk_2364;
 };
 
+struct Unk02017fe0Scroll {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+};
+
 struct Unk02017fe0Z {
     /* 000 */ s32 pad_00[1016];
     /* fe0 */ struct Unk02019d7c *mUnk_fe0;
-    /* fe4 */ s32 pad_fe4[36];
+    /* fe4 */ struct Unk02017fe0Scroll mUnk_fe4[4];
 };
 
 struct Unk02017fe0Y {

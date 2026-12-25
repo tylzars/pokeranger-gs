@@ -171,10 +171,7 @@ struct Unkov002_0211635cW {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 func_ov002_0211635c(s32 a0, struct Unkov002_02115b1c_3 *a1) {
-    struct V2 {
-        s32 x, y;
-    };
+s32 func_ov002_0211635c(CCommuWaitingRoomState *a0, struct Unkov002_02115b1c_3 *a1) {
     s32 v1;
     struct Unkov002_0211635cX *v3;
     struct Unkov002_0211635cW *v4;
@@ -188,7 +185,7 @@ s32 func_ov002_0211635c(s32 a0, struct Unkov002_02115b1c_3 *a1) {
             v3 = (struct Unkov002_0211635cX *) func_02012f54((struct Unk02012f04_2 *) (&sp4));
             if ((u32) (v3->mUnk_04 << 0x1f) >> 0x1f != 0) {
                 v4 = (Unkov002_0211635cW *) (v3->mUnk_00->mUnk_2c(v3));
-                if (((s32(*)(...)) func_ov002_02116294)(a0, *(V2 *) &v4->mUnk_00, 0x18000, 0x10000) != 0) {
+                if (func_ov002_02116294(a0, *(Unk020031ac *) &v4->mUnk_00, 0x18000, 0x10000) != 0) {
                     return 1;
                 }
             }

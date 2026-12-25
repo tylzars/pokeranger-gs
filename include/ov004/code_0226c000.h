@@ -147,7 +147,7 @@ void func_ov004_0226c7a4(void);
 #endif
 
 void func_ov004_0226c034(struct Unkov004_0226c034 *a0);
-s32 func_ov004_0226c040(void);
+s32 func_ov004_0226c040(void *a0);
 s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0);
 void *func_ov004_0226c184(s32 a0, s32 a1, s32 a2);
 void func_ov004_0226c1c0(s32 a0, struct Unk02000e68 *a1);
