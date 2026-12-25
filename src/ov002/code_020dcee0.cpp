@@ -15,7 +15,7 @@
 #include "main/code_0205f000.h"
 #include "ov002/code_020f7514.h"
 #include "main/code_02020bd4.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "main/code_020667e0.h"
 #include "main/code_0205c43c.h"
 #include "mi_memory.h"
@@ -27,7 +27,6 @@
 #include "main/code_02023108.h"
 #include "main/code_0201071c.h"
 #include "ov002/code_020f6224.h"
-#include "main/code_02065000.h"
 #include "ov002/code_020de7f0.h"
 #include "ov002/code_020e9be0.h"
 

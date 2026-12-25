@@ -2,7 +2,7 @@
 
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "main/code_020218b4.h"
 #include "main/code_02022580.h"
 #include "main/code_02044308.h"
@@ -12,5 +12,5 @@
 #include "main/code_02016094.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_020620e8.h"
-#include "ov026/code_020d0d84_ov026.h"
+#include "ov026/code_020d00c0_ov026.h"
 #include "types.h"

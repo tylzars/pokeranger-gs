@@ -40,6 +40,13 @@ public:
     CSignMemoObject();
     virtual ~CSignMemoObject();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+
+    /* c28 */ s32 mUnk_c28;
+    /* c2c */ s32 mUnk_c2c;
+    /* c30 */ s32 mUnk_c30;
+    /* c34 */ s32 mUnk_c34;
+    /* c38 */ s32 mUnk_c38;
+    /* c3c */ s32 mUnk_c3c;
 };
 
 class CSignMemoWindow : public CSignMemoObject, public CG2DCell {
@@ -52,16 +59,41 @@ public:
     /* d4c */ u8 pad_d4c[0x4];
 };
 
-class CSignMemoInputState {
+struct Unkov030_020d05e0 {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 pad_0c[0x48];
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ s32 mUnk_58;
+    /* 5c */ u8 pad_5c[0x4];
+    /* 60 */ s32 mUnk_60;
+    /* 64 */ u8 pad_64[0x30];
+    /* 94 */ s32 mUnk_94;
+    /* 98 */ s32 mUnk_98;
+    /* 9c */ s32 mUnk_9c;
+};
+
+class CSignMemoState {
+public:
+    virtual void func_v0(struct Unkov030_020d05e0 *a1) = 0;
+    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2) = 0;
+    virtual void func_v2(struct Unkov030_020d05e0 *a1, s32 a2) = 0;
+    virtual void func_v3() = 0;
+    virtual void func_v4() = 0;
+    virtual void func_v5(struct Unkov030_020d05e0 *a1) = 0;
+};
+
+class CSignMemoInputState : public CSignMemoState {
 public:
     CSignMemoInputState();
     ~CSignMemoInputState() {}
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
-    virtual void func_v1(struct Unkov030_020d226cX *a1, s32 a2);
-    virtual void func_v2(s32 a1, s32 a2);
+    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
+    virtual void func_v2(struct Unkov030_020d05e0 *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(s32 a1);
+    virtual void func_v5(struct Unkov030_020d05e0 *a1);
     virtual void func_v6(s32 a1);
     virtual s32 func_v7(s32 a1);
     virtual s32 func_v8(struct Unkov030_020d4494B *a1);
@@ -85,7 +117,7 @@ public:
     /* 03c */ s32 mUnk_3c;
     /* 040 */ CSignMemoObject mUnk_40;
     /* c80 */ struct Unk0200e61cZ *mUnk_c80;
-    /* c84 */ u8 pad_c84[0x4];
+    /* c84 */ s32 mUnk_c84;
     /* c88 */ u8 mUnk_c88;
     /* c89 */ u8 pad_c89[0x3];
 };
@@ -95,20 +127,19 @@ public:
     CSignMemoNewState();
     ~CSignMemoNewState();
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
-    virtual void func_v1(struct Unkov030_020d226cX *a1, s32 a2);
+    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
     virtual void func_v3();
     virtual s32 func_v8(struct Unkov030_020d4494B *a1);
     virtual void func_v16();
     virtual void func_v17();
 };
 
-class UnkStruct_020d4054 : public CSignMemoInputState {
+class CSignMemoOverwriteState : public CSignMemoInputState {
 public:
-    UnkStruct_020d4054();
-    ~UnkStruct_020d4054();
-    void func_ov030_020d5088();
+    CSignMemoOverwriteState();
+    ~CSignMemoOverwriteState();
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
-    virtual void func_v1(struct Unkov030_020d226cX *a1, s32 a2);
+    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
     virtual void func_v3();
     virtual s32 func_v8(struct Unkov030_020d4494B *a1);
     virtual void func_v11(struct Unkov030_020d44f4Y *a1);
@@ -128,16 +159,16 @@ struct Unkov030_020d0f5c {
     /* 8c */ struct Unk02013730 mUnk_8c;
 };
 
-class CSignMemoListState {
+class CSignMemoListState : public CSignMemoState {
 public:
     CSignMemoListState();
     ~CSignMemoListState();
-    virtual void func_v0(s32 a1);
-    virtual void func_v1(struct Unkov030_020d226cX *a1, s32 a2);
-    virtual void func_v2();
+    virtual void func_v0(struct Unkov030_020d05e0 *a1);
+    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
+    virtual void func_v2(struct Unkov030_020d05e0 *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5();
+    virtual void func_v5(struct Unkov030_020d05e0 *a1);
 
     /* 00004 */ s32 mUnk_04;
     /* 00008 */ u8 pad_08[0x4];
@@ -157,14 +188,6 @@ public:
     /* 1b1fc */ s32 mUnk_1b1fc;
     /* 1b200 */ s32 mUnk_1b200;
     /* 1b204 */ s32 mUnk_1b204;
-};
-
-struct Unkov030_020d05e0 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ struct Unk0200e470A mUnk_18;
 };
 
 struct Unkov030_020d5384 {

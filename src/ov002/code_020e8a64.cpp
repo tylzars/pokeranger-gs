@@ -26,7 +26,7 @@
 u8 data_ov002_021215dc[16] = "sGameOverSea";
 u8 data_ov002_021215ec[12] = "sGameOver";
 
-void UnkStruct_02121510::func_v4(CFieldContext *a1) {
+void CMultiPlayPartnerAddFieldPartyState::func_v4(CFieldContext *a1) {
     func_02012ae0((struct Unk02012ae0_8 *) (struct Unk02012ae0Y *) ((s32) &data_ov002_02126138));
     func_0200e978((struct Unk0200e724Z *) ((s32) ((s32) a1) + 0x1ea4));
     if (*(u8 *) ((u8 *) this + 0x72) != 0) {
@@ -36,9 +36,9 @@ void UnkStruct_02121510::func_v4(CFieldContext *a1) {
     func_ov002_021068a8((CFieldUpper *) (*(s32 *) ((u8 *) ((s32) a1) + 0x1f48)), 1, 0, 1, 0);
 }
 
-void UnkStruct_02121510::func_v3() {}
+void CMultiPlayPartnerAddFieldPartyState::func_v3() {}
 
-UnkStruct_02121510::~UnkStruct_02121510() {}
+CMultiPlayPartnerAddFieldPartyState::~CMultiPlayPartnerAddFieldPartyState() {}
 
 CFieldPartyAbsorbState::CFieldPartyAbsorbState() {}
 

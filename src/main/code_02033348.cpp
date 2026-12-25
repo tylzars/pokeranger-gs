@@ -4,11 +4,11 @@
 #include "code_0207638c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
 #include "main/code_02025fc4.h"
 #include "main/code_02026a44.h"
-#include "main/code_0202a70c.h"
+#include "main/code_02029ac4.h"
 #include "main/code_0203068c.h"
 #include "main/code_02033ff8.h"
 #include "main/code_02028e3c.h"
@@ -21,7 +21,7 @@ const u8 data_0209c0f0[10] = {2, 0, 0, 0, 0, 0x10, 0xf0, 0xff, 0, 0};
 const u16 data_0209c0fa[7] = {3, 4, 5, 6, 7, 8, 0};
 
 // it
-// non-matching: order: 5 words differ (first +0x244)
+// non-matching: order
 void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     struct Unk020292c4B *v1;
     s32 v2;

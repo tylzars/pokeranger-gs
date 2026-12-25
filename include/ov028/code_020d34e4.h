@@ -32,6 +32,20 @@ public:
 
 class CDemoActor : public CActor {
 public:
+    class CDraw : public CDrawable {
+    public:
+        CDraw(CActor *a1) : mUnk_0c((struct Unkov028_020d56c4B *) a1) {}
+        virtual ~CDraw() {}
+        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+
+        /* 0c */ struct Unkov028_020d56c4B *mUnk_0c;
+        /* 10 */ s32 mUnk_10;
+        /* 14 */ s32 mUnk_14;
+        /* 18 */ struct Unkov028_020d5684B *mUnk_18;
+        /* 1c */ s32 mUnk_1c;
+    };
+
     CDemoActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0), mUnk_200(this) {}
     virtual ~CDemoActor() {}
     virtual void func_v2(s32 a1);
@@ -43,22 +57,22 @@ public:
     /* 1e0 */ u8 pad_1e0[0x10];
     /* 1f0 */ s32 mUnk_1f0;
     /* 1f4 */ u8 pad_1f4[0xc];
-    /* 200 */ UnkStruct_020dd108 mUnk_200;
-};
-
-class UnkStruct_020dd06c : public CDrawable {
-public:
-    UnkStruct_020dd06c(CActor *a1) : mUnk_0c(a1) {}
-    virtual ~UnkStruct_020dd06c() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-
-    /* 0c */ CActor *mUnk_0c;
-    /* 10 */ u8 pad_10[0x14];
+    /* 200 */ CDraw mUnk_200;
 };
 
 class CDemoObject : public CDemoActor {
 public:
+    class CDraw : public CDrawable {
+    public:
+        CDraw(CActor *a1) : mUnk_0c(a1) {}
+        virtual ~CDraw() {}
+        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+
+        /* 0c */ CActor *mUnk_0c;
+        /* 10 */ u8 pad_10[0x14];
+    };
+
     CDemoObject();
     void func_ov028_020d48e4();
     void func_ov028_020d4a50();
@@ -79,7 +93,7 @@ public:
     /* 228 */ u16 mUnk_228;
     /* 22a */ u16 mUnk_22a;
     /* 22c */ u8 pad_22c[0x270];
-    /* 49c */ UnkStruct_020dd06c mUnk_49c;
+    /* 49c */ CDraw mUnk_49c;
 };
 
 struct Unkov028_020d38c4Z {

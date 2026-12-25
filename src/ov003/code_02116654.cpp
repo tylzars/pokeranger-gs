@@ -51,7 +51,7 @@
 #include "unk_virtuals.h"
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_020e4864.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "main/code_0204123c.h"
 
 u8 data_ov003_0211da08[20] = "LoadCapturePokemon";

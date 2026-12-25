@@ -1,7 +1,7 @@
 #include "ov021/code_020d04e4.h"
 #include "main/code_0205c000.h"
 #include "main/code_02009000.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02022000.h"
 #include "ov021/code_020d1b78.h"
@@ -14,8 +14,7 @@ static inline u8 func_ov021_020d04e4_inline() {
     return data_020bd32c.func_0205c3a4_inline2();
 }
 
-// non-matching: regs, order: 0 kept in r6 from +0xd8 to +0x124 vs mov #0 in r1, r3 and r8; mov of 1 at +0xe0: r1 vs r0;
-// mov at +0x124: r7 from r6 vs r7 from r8
+// non-matching: regs, order
 void CNameEntryUsScene::func_v10() {
     s32 v2[3][60] = {
         {6,  6,  6,  6,  6,  6,  6,  10, 10, 10, 6,  6,  8,  8,  8,  8,  8,  8,  8,  10,

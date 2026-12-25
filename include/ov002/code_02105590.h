@@ -18,7 +18,7 @@ struct Unkov002_02105590;
 struct Unkov002_021057e0;
 struct Unkov002_02105a28;
 
-class CFieldNpcManage : public CActorManage {
+class CFieldNpcManage : public CFieldActorManage {
 public:
     virtual ~CFieldNpcManage();
     virtual void func_v3();

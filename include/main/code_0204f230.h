@@ -12,7 +12,7 @@ struct Unk0204f2c4X;
 struct Unk0204f3a8X;
 struct Unk0204f508X;
 struct Unk0204f71c;
-class UnkStruct_0204f158;
+class CActorIcon;
 
 struct Unk0204f230 {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
@@ -33,7 +33,7 @@ struct Unk0204f2c4X {
     /* 3cc */ s32 mUnk_3cc;
 };
 
-void func_0204f230(UnkStruct_0204f158 *a0, s32 a1, struct Unk0204f230 *a2, s32 a3, s32 a4, s32 a5);
+void func_0204f230(CActorIcon *a0, s32 a1, struct Unk0204f230 *a2, s32 a3, s32 a4, s32 a5);
 void func_0204f2c4(struct Unk0204f2c4X *a0, s32 a1, s32 a2, s32 a3);
 void func_0204f340(struct Unk0204f1f8_20 *a0);
 void func_0204f3a8(struct Unk0204f2c4_41 *a0, s32 a1);

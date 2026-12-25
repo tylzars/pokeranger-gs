@@ -12,7 +12,7 @@
 #include "main/code_02031c6c.h"
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 #include "registers.h"
 
 #include "main/code_02023f64.h"

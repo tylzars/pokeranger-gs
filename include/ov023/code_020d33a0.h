@@ -23,18 +23,18 @@ struct Unkov023_020d3f94Z;
 struct Unkov023_020d5a7cY;
 struct Unkov023_020d5a7cZ;
 
-class UnkStruct_020d9184 : public CDrawable {
-public:
-    UnkStruct_020d9184(CActor *a1) : mUnk_0c(a1) {}
-    virtual ~UnkStruct_020d9184() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-
-    /* 0c */ CActor *mUnk_0c;
-};
-
 class CWaterActor : public CActor {
 public:
+    class CDrawBlur : public CDrawable {
+    public:
+        CDrawBlur(CActor *a1) : mUnk_0c(a1) {}
+        virtual ~CDrawBlur() {}
+        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+
+        /* 0c */ CActor *mUnk_0c;
+    };
+
     CWaterActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1e8(0), mUnk_1ec(0), mUnk_214(this), mUnk_32c(0), mUnk_338(0) {
         MI_CpuFill8(mUnk_224, 0, 0x100);
         mUnk_1dc = 0;
@@ -56,7 +56,7 @@ public:
     /* 1f4 */ u8 pad_1f4[0x10];
     /* 204 */ s32 mUnk_204;
     /* 208 */ u8 pad_208[0xc];
-    /* 214 */ UnkStruct_020d9184 mUnk_214;
+    /* 214 */ CDrawBlur mUnk_214;
     /* 224 */ u8 mUnk_224[0x100];
     /* 324 */ u8 pad_324[0x8];
     /* 32c */ s32 mUnk_32c;
@@ -85,7 +85,7 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
 
-    /* 33c */ UnkStruct_0204f158 mUnk_33c;
+    /* 33c */ CActorIcon mUnk_33c;
     /* 714 */ s32 mUnk_714;
     /* 718 */ u8 pad_718[0x4];
     /* 71c */ u16 mUnk_71c;

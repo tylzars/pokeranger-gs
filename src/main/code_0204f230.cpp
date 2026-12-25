@@ -6,7 +6,7 @@
 #include "main/code_0200da64.h"
 #include "unk_virtuals.h"
 
-void func_0204f230(UnkStruct_0204f158 *a0, s32 a1, struct Unk0204f230 *a2, s32 a3, s32 a4, s32 a5) {
+void func_0204f230(CActorIcon *a0, s32 a1, struct Unk0204f230 *a2, s32 a3, s32 a4, s32 a5) {
     struct Unk0204f230 *v1;
     struct Unk0204f230 *v2;
     struct Unk0204f230 *v3;
@@ -470,63 +470,63 @@ struct Unk0204f550E {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-void func_0204f550(struct Unk0204f550_2 *a0, s32 a1) {
-    struct Unk0204f550C *v1;
-    struct Unk0204f550C *v2;
-    struct Unk0204f550C *v3;
+void CActorIcon::func_v0(s32 a1) {
+    struct Unk0204f230 *v1;
+    struct Unk0204f230 *v2;
+    struct Unk0204f230 *v3;
     s32 v4;
     s32 v6;
-    struct Unk0204f550B_2 *v7;
+    CActor *v7;
 
-    if (a0->mUnk_3b4 == -1) {
+    if (mUnk_3b4 == -1) {
         return;
     }
-    v1 = a0->mUnk_3b0;
-    a0->mUnk_3c4 = a0->mUnk_3b8 + *(s32 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11());
-    v2 = a0->mUnk_3b0;
-    a0->mUnk_3c8 = a0->mUnk_3bc + *(s32 *) ((u8 *) ((UnkVirtuals *) v2)->func_v11() + 4);
-    v3 = a0->mUnk_3b0;
-    a0->mUnk_3cc = a0->mUnk_3c0 + (v3->mUnk_f4 + v3->mUnk_f8);
-    v4 = a0->mUnk_3b4;
+    v1 = mUnk_3b0;
+    mUnk_3c4 = mUnk_3b8 + *(s32 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11());
+    v2 = mUnk_3b0;
+    mUnk_3c8 = mUnk_3bc + *(s32 *) ((u8 *) ((UnkVirtuals *) v2)->func_v11() + 4);
+    v3 = mUnk_3b0;
+    mUnk_3cc = mUnk_3c0 + (v3->mUnk_f4 + v3->mUnk_f8);
+    v4 = mUnk_3b4;
     switch (v4) {
         case 0:
-            ((s32(*)(...)) func_0204f7d4)(a0, a1);
+            ((s32(*)(...)) func_0204f7d4)(this, a1);
             break;
         case 1:
-            ((s32(*)(...)) func_0204f8f8)(a0, a1);
+            ((s32(*)(...)) func_0204f8f8)(this, a1);
             break;
         case 2:
-            ((s32(*)(...)) func_0204fa04)(a0, a1);
+            ((s32(*)(...)) func_0204fa04)(this, a1);
             break;
         case 3:
-            ((s32(*)(...)) func_0204fb68)(a0, a1);
+            ((s32(*)(...)) func_0204fb68)(this, a1);
             break;
         case 4:
-            ((s32(*)(...)) func_0204fd24)(a0, a1);
+            ((s32(*)(...)) func_0204fd24)(this, a1);
             break;
         case 5:
-            ((s32(*)(...)) func_0204fe24)(a0, a1);
+            ((s32(*)(...)) func_0204fe24)(this, a1);
             break;
         case 7:
-            ((s32(*)(...)) func_0204ffd4)(a0, a1);
+            ((s32(*)(...)) func_0204ffd4)(this, a1);
             break;
         case 8:
-            ((s32(*)(...)) func_02050084)(a0, a1);
+            ((s32(*)(...)) func_02050084)(this, a1);
             break;
         case 6:
-            ((s32(*)(...)) func_0204ff24)(a0, a1);
+            ((s32(*)(...)) func_0204ff24)(this, a1);
             break;
         default:
             if (v4 >= 0x64 && v4 < 0xc8) {
-                func_02050204(a0, a1);
+                func_02050204(this, a1);
             } else if (v4 >= 0xc8 && v4 < 0x12c) {
-                func_0205045c(a0, a1);
+                func_0205045c(this, a1);
             } else if (v4 >= 0x12c) {
-                func_020506b4(a0, a1);
+                func_020506b4(this, a1);
             }
             break;
     }
-    struct Unk0204f550B_2 *v5 = &a0->mUnk_04;
+    CActor *v5 = mUnk_04;
     v6 = 0;
     do {
         v7 = v5;
@@ -534,7 +534,7 @@ void func_0204f550(struct Unk0204f550_2 *a0, s32 a1) {
         v6++;
         v5++;
     } while (v6 < 2);
-    a0->mUnk_3d4 = a0->mUnk_3d4 + a1;
+    mUnk_3d4 = mUnk_3d4 + a1;
 }
 
 struct Unkov023_020d5ca0_5 {

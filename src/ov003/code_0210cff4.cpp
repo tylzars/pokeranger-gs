@@ -21,7 +21,7 @@
 
 const u8 data_ov003_0211982c[16] = {0xa6, 6, 0, 0, 0xa9, 6, 0, 0, 0xb1, 6, 0, 0, 0xb4, 6, 0, 0};
 
-// non-matching: size: 4 bytes larger (0x64 vs 0x60); 8 words differ (first +0x1c)
+// non-matching: size
 void func_ov003_0210cff4(struct Unkov003_0210cff4 *a0, struct Unkov003_0210cff4Z a1, s32 a2, u8 *a3) {
     s32 v1 __attribute__((aligned(4)));
     s32 v3;
@@ -286,7 +286,7 @@ struct Unkov003_0210d338W {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs, sched: 31 words differ (first +0xdc)
+// non-matching: regs, sched
 void func_ov003_0210d338(struct Unkov003_0210d338Y_2 *a0) {
     s32 v1;
     s32 v2;
@@ -738,7 +738,7 @@ static inline struct El1d4_ *Get_(struct El1d4_ *p, s32 i) {
 struct P2_ {
     s32 x, y;
 };
-// non-matching: regs, order: 14 words differ
+// non-matching: regs, order
 void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003_0211e4dc *a2) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -785,7 +785,7 @@ void func_ov003_0210d70c(void *a0, struct Unkov003_02122cd8 *a1, struct Unkov003
     }
     func_ov003_0210b4e0((struct Unkov003_0210a90c *) ((s32) a0 + 0x8b4), 0x20);
     *(s32 *) ((u8 *) a0 + 0x1e8) |= 0x80;
-    func_0204f230((UnkStruct_0204f158 *) ((s32) a0 + 0x2c0), v2 + 0xe08, (struct Unk0204f230 *) a0, 0, 0, 0x20000);
+    func_0204f230((CActorIcon *) ((s32) a0 + 0x2c0), v2 + 0xe08, (struct Unk0204f230 *) a0, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         struct El1d4_ *p = Get_((struct El1d4_ *) ((u8 *) a0 + 0x2c4), i);
         p->mUnk_128 = 1;

@@ -11,7 +11,7 @@
 #include "main/code_02008470.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fe8.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
 #include "main/code_02027504.h"
 #include "main/code_0203f8f4.h"
@@ -84,7 +84,7 @@ void CFieldCaptureLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
             v1[v4].mUnk_04 = data_0209cb44[(v5 >> 4) * 2 + 1];
         }
         v1[mUnk_c08 - 1] = v1[mUnk_c08 - 2];
-        v7 = mUnk_c20;
+        v7 = (struct Unk0203ed84 *) mUnk_c20;
         v3 = func_0203ed84_inline(v7, 0);
         reg_G3_TEXIMAGE_PARAM = ((u16) v3->mUnk_0c & ~0xe0000000) | (v3->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
         func_0203ed84_inline4(v7->mUnk_18->mUnk_04, mUnk_c24, v7->mUnk_18->mUnk_00);
@@ -168,7 +168,7 @@ void func_0203f0f0(struct Unk0203f0bc *a0, s32 a1, s32 a2) {
     }
 }
 
-UnkStruct_020b6d20::~UnkStruct_020b6d20() {}
+CFieldCaptureLine::~CFieldCaptureLine() {}
 
 s32 func_0203f1d4(s32 a0) {
     func_0200119c((void *) a0);
@@ -278,8 +278,8 @@ void CMapPlacementDataLayerActor::func_v4() {
     mUnk_04 = 0;
 }
 
-s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, struct Unk0203f5b8Y *a1, struct Unk0203f5b8X *a2, s32 a3) {
-    u8 *v1 = (u8 *) a1;
+s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, u8 *a1, struct Unk0203f5b8X *a2, s32 a3) {
+    u8 *v1 = a1;
     s32 v2;
     s32 v4;
     u16 *v5;

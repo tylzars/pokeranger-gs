@@ -4,7 +4,7 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fe8.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
 #include "ov003/code_021030cc.h"
 #include "ov003/code_02103d64.h"
@@ -268,7 +268,7 @@ void func_ov003_0210dfd4(s32 a0, s32 a1, s32 a2) {
     p->mUnk_10[0].mUnk_08 = *(Vec3 *) a2;
 }
 
-s32 UnkStruct_0211d2f8::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CSkyPlayer::CDrawBlur::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
 

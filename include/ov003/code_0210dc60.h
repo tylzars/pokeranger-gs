@@ -24,25 +24,6 @@ struct Unkov003_0210e3a4B;
 struct Unkov003_0210e3a4C;
 struct Unkov003_0210e3a4D;
 
-class UnkStruct_0211d2f8 : public CDrawable {
-public:
-    UnkStruct_0211d2f8(CSkyPlayer *a1) {
-        mUnk_0c = a1;
-        mUnk_198 = 0;
-        MI_CpuFill8(&mUnk_10, 0, 0x180);
-    }
-    virtual ~UnkStruct_0211d2f8() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-
-    /* 00c */ CSkyPlayer *mUnk_0c;
-    /* 010 */ struct Unkov003_0210e164B *mUnk_10;
-    /* 014 */ u8 pad_14[0x184];
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ u8 pad_19c[0x8];
-    /* 1a4 */ s32 mUnk_1a4;
-};
-
 class CSkyPlayerControl {
 public:
     CSkyPlayerControl() : mUnk_04(0), mUnk_0c(0), mUnk_10(0) {}

@@ -34,7 +34,7 @@
 
 s32 func_ov028_020d9e38(...);
 
-void CDemoMenuState::func_v1(struct Unkov028_020d98e8B *a1, s32 a2) {
+void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
     switch (mUnk_04) {
         case 1:
             if (data_020b61b0.func_02022664(0) == 0) {
@@ -262,7 +262,7 @@ void func_ov028_020d983c(struct Unkov028_020d983c *a0, struct Unkov028_020d983cB
     a0->mUnk_04 = 0;
 }
 
-void CDemoGameTitleState::func_v1(struct Unkov028_020d98e8B *a1) {
+void CDemoGameTitleState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
     s32 v2;
     s32 v1;
 
@@ -284,13 +284,13 @@ void CDemoGameTitleState::func_v1(struct Unkov028_020d98e8B *a1) {
     }
 }
 
-void CDemoGameTitleState::func_v5() {}
+void CDemoGameTitleState::func_v5(struct Unkov028_020d8fd8Z *a1) {}
 
 void CDemoGameTitleState::func_v3() {}
 
 void CDemoGameTitleState::func_v4() {}
 
-void func_ov028_020d9950(CDemoGameTitleState *a0, struct Unkov028_020d98e8B *a1) {}
+void func_ov028_020d9950(CDemoGameTitleState *a0, struct Unkov028_020d8fd8Z *a1) {}
 
 CDemoGameTitleState::~CDemoGameTitleState() {}
 

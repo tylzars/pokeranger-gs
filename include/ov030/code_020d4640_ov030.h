@@ -20,7 +20,7 @@ public:
     CSignMemoRegisterState();
     ~CSignMemoRegisterState();
     virtual void func_v0(struct Unkov030_020d05e0 *a1);
-    virtual void func_v1(struct Unkov030_020d226cX *a1, s32 a2);
+    virtual void func_v1(struct Unkov030_020d05e0 *a1, s32 a2);
     virtual void func_v3();
     virtual s32 func_v8(struct Unkov030_020d4494B *a1);
 };

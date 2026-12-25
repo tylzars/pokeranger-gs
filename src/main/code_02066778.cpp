@@ -1,5 +1,5 @@
 #include "main/code_02066778.h"
-#include "main/code_02065000.h"
+#include "main/code_020646d4.h"
 
 void func_02066778(struct Unk02066778 *a0, s32 a1, s32 a2) {
     UnkStruct_02065970 *v1;

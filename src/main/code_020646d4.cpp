@@ -15,13 +15,13 @@
 #include "main/code_0202b3ec.h"
 #include "main/code_02056bc8.h"
 #include "main/code_02062d28.h"
-#include "main/code_02063a0c.h"
-#include "main/code_020652dc.h"
 #include "stream_write_and_wide_string_conversion.h"
 #include "code_0208dc20.h"
 #include "unk_virtuals.h"
 #include "main/code_020667e0.h"
 #include "main/code_020674b8.h"
+#include "main/code_02053fac.h"
+#include "types.h"
 
 struct Unk020645c8 {
     /* 000 */ struct Unk020646d4B *mUnk_00;
@@ -862,3 +862,535 @@ void (*data_020a96b0[80])(void) = {(void (*)(void)) func_020673e0,
                                    0,
                                    0,
                                    0};
+
+u8 data_020a95b0[28] = "fsc:script endian error\n";
+u8 data_020a95cc[32] = "fsc:script block header error\n";
+u8 data_020a95ec[28] = "fsc:symbol not found %s\n";
+
+s32 func_020652dc(struct Unk02065228 *a0, const s8 *a1) {
+    Unk020652dcB b0(a1);
+    struct Unk02065228B *v1;
+
+    v1 = func_02065228(a0, &b0);
+    return v1 ? v1->mUnk_08 : 0;
+}
+
+void func_0206588c(s32 a0, s32 a1, s32 a2, s32 a3) {
+    struct Unk0206588c *v0;
+    s32 v1;
+    u32 v2;
+
+    v0 = (struct Unk0206588c *) a0;
+    if (a0 == 0) {
+        return;
+    }
+    v1 = v0->mUnk_00;
+    if (v1 == 0x20000000) {
+        func_02065100((s32) data_020a95b0, (s32) v1, (s32) a2, (s32) a3);
+        return;
+    }
+    if (v1 != 0x20) {
+        func_02065100((s32) data_020a95cc, (s32) v1, (s32) a2, (s32) a3);
+        return;
+    }
+    v0->mUnk_00 = v1 + a0;
+    v0->mUnk_04 += a0;
+    v0->mUnk_08 += a0;
+    v0->mUnk_0c += a0;
+    v0->mUnk_10 = 0;
+    v2 = v0->mUnk_04;
+    if (v2 >= (u32) v0->mUnk_08) {
+        return;
+    }
+    do {
+        ((struct Unk0206588cB *) v2)->mUnk_08 = a0 + (((struct Unk0206588cB *) v2)->mUnk_08 << 2);
+        v2 += sizeof(struct Unk0206588cB);
+    } while (v2 < (u32) v0->mUnk_08);
+}
+
+s32 func_02065930(s32 a0, u8 *a1) {
+    data_020c20cc[a0] = (Unk020c20cc *) a1;
+    return a0;
+}
+
+void func_02065940(struct Unk02065940 *a0, u8 *a1, s32 a2) {
+    a0->mUnk_04 = 0;
+    a0->mUnk_08 = 0;
+    a0->mUnk_0c = 0;
+    a0->mUnk_10 = 0;
+    a0->mUnk_14 = 0;
+    a0->mUnk_20 = 0;
+    a0->mUnk_18 = a2;
+    a0->mUnk_1c = a1;
+    func_02065970((UnkStruct_02065970 *) a0);
+}
+
+void func_02065970(UnkStruct_02065970 *a0) {
+    a0->mUnk_00 = 0;
+    a0->mUnk_04 = a0->mUnk_1c + a0->mUnk_18;
+    a0->mUnk_08 = a0->mUnk_1c;
+    a0->mUnk_20 = 0;
+}
+
+struct Unk01ff8050B *func_02065998(const char *a0, ...) {
+    struct Unk01ff8050B *v1;
+    struct Unk02065998Z b0;
+
+    v1 = data_020c20c8.mUnk_04;
+    b0.mUnk_00 = (s32) a0;
+    b0.mUnk_04 = (void *) (&a0 + 1);
+    if (!v1) {
+        return v1;
+    }
+    return (struct Unk01ff8050B *) v1->mUnk_08(&b0, 1);
+}
+
+struct Unk020659f4Z {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
+struct Unk020659f4Y {
+    /* 00 */ struct Unk020659f4Z mUnk_00[1];
+};
+
+struct Unk020659f4X {
+    /* 00 */ s32 pad_00[2];
+    /* 08 */ struct Unk020659f4Y *mUnk_08;
+};
+
+struct Unk020659f4W {
+    /* 00 */ s32 pad_00[5];
+    /* 14 */ struct Unk020659f4X *mUnk_14;
+};
+
+struct Unk020659f4V {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+extern u8 data_020a95ec[];
+
+struct Unk020659f4Z *func_020659f4(struct Unk020659f4W *a0, s32 a1) {
+    struct Unk020659f4Z *v1;
+    s32 v2;
+    u8 v5[16];
+    s32 v3;
+    struct Unk020659f4V v4;
+
+    v1 = &a0->mUnk_14->mUnk_08->mUnk_00[a1];
+    if (v1->mUnk_0c != 0) {
+        return v1;
+    }
+    v4.mUnk_00 = v1->mUnk_00;
+    v4.mUnk_04 = v1->mUnk_04;
+    v2 = (s32) func_02065288((struct Unk020651c8 *) &v4, (struct Unk02065228_2 **) &v3);
+    if (v2 != 0) {
+        v1->mUnk_0c = v2;
+        v1->mUnk_08 = v3;
+        return v1;
+    }
+    func_020651c8((s32 *) &v4, (s32) v5);
+    func_02065998((const char *) data_020a95ec, v5);
+    return 0;
+}
+
+s32 UnkStruct_02065970::func_02065a80(s32 a) {
+    union Unk02065a80A w;
+
+    if (mUnk_20 != 0) {
+        mUnk_20--;
+        return 0x10;
+    }
+    while (a-- != 0) {
+        if (mUnk_00 == NULL) {
+            return 2;
+        }
+        w.mUnk_00_W = *mUnk_00++;
+        switch (w.mUnk_00_B.mUnk_00) {
+            case 0:
+                break;
+            case 2:
+                switch (w.mUnk_00_B.mUnk_01) {
+                    case 0:
+                        mUnk_20 = w.mUnk_00_B.mUnk_02;
+                        return 4;
+                    case 1:
+                        return 1;
+                    case 2:
+                        func_02065970();
+                        break;
+                    case 3:
+                        mUnk_20 = *mUnk_04++;
+                        return 4;
+                    case 4:
+                        if (*mUnk_04++) {
+                            mUnk_20 = *mUnk_04++ - 1;
+                            return 4;
+                        }
+                        break;
+                }
+                break;
+            case 8:
+                switch (w.mUnk_00_B.mUnk_01) {
+                    case 1:
+                        if (*mUnk_04++) {
+                            mUnk_00 += w.mUnk_00_B.mUnk_02;
+                        }
+                        break;
+                    case 2:
+                        if (!*mUnk_04++) {
+                            mUnk_00 += w.mUnk_00_B.mUnk_02;
+                        }
+                        break;
+                    case 3:
+                        if (*mUnk_04++) {
+                            mUnk_00 += w.mUnk_00_B.mUnk_02;
+                            return 4;
+                        }
+                        break;
+                    case 4:
+                        if (!*mUnk_04++) {
+                            mUnk_00 += w.mUnk_00_B.mUnk_02;
+                            return 4;
+                        }
+                        break;
+                    case 5:
+                        if (*mUnk_04++) {
+                            mUnk_00 += w.mUnk_00_B.mUnk_02;
+                            *--mUnk_04 = 1;
+                        }
+                        break;
+                    case 6:
+                        if (!*mUnk_04++) {
+                            mUnk_00 += w.mUnk_00_B.mUnk_02;
+                            *--mUnk_04 = 0;
+                        }
+                        break;
+                    case 7:
+                        if (mUnk_04[0] == mUnk_04[1]) {
+                            mUnk_00 += w.mUnk_00_B.mUnk_02;
+                            mUnk_04 += 2;
+                        } else {
+                            mUnk_04++;
+                        }
+                        break;
+                    default:
+                    case 0:
+                        mUnk_00 += w.mUnk_00_B.mUnk_02;
+                        break;
+                }
+                break;
+            case 10:
+                if (w.mUnk_00_B.mUnk_01 == *mUnk_04) {
+                    mUnk_00 += w.mUnk_00_B.mUnk_02;
+                    mUnk_04++;
+                }
+                break;
+            case 1: {
+                s32 c = w.mUnk_00_B.mUnk_02 & 0x3ff;
+                s32 d = (w.mUnk_00_B.mUnk_02 >> 10) & 0x3f;
+                s32 b = w.mUnk_00_B.mUnk_01;
+                Unk020c20cc *e = data_020c20cc[d];
+                if (e == NULL) {
+                    func_02065998("fsc:undef syscall page=%d\n", d, c);
+                } else {
+                    Unk020c20cc f = e[c];
+                    if (f == NULL) {
+                        func_02065998("fsc:undef syscall function page=%d id=%x\n", d, c);
+                    } else {
+                        mUnk_10 = f(mUnk_04, b);
+                    }
+                }
+                if (mUnk_00 != NULL) {
+                    mUnk_04 += b;
+                    a++;
+                }
+                break;
+            }
+            case 4: {
+                s32 b = *mUnk_00++;
+                func_02065a80_inline((s32) mUnk_00);
+                func_02065a80_inline((s32) mUnk_0c);
+                func_02065a80_inline((s32) mUnk_14);
+                mUnk_0c = mUnk_04;
+                mUnk_00 += b;
+                break;
+            }
+            case 3:
+                func_02065a80_inline((s32) mUnk_00);
+                func_02065a80_inline((s32) mUnk_0c);
+                func_02065a80_inline((s32) mUnk_14);
+                mUnk_0c = mUnk_04;
+                mUnk_00 += w.mUnk_00_B.mUnk_02;
+                break;
+            case 5: {
+                struct Unk020659f4 *b = func_020659f4(w.mUnk_00_B.mUnk_02);
+                if (b != NULL) {
+                    func_02065a80_inline((s32) mUnk_00);
+                    func_02065a80_inline((s32) mUnk_0c);
+                    func_02065a80_inline((s32) mUnk_14);
+                    mUnk_00 = b->mUnk_0c->mUnk_08;
+                    mUnk_14 = b->mUnk_08;
+                    mUnk_0c = mUnk_04;
+                }
+                break;
+            }
+            case 6:
+                mUnk_14 = (struct Unk02065a80B *) *--mUnk_08;
+                mUnk_0c = (s32 *) *--mUnk_08;
+                mUnk_00 = (s32 *) *--mUnk_08;
+                if (w.mUnk_00_B.mUnk_01) {
+                    a++;
+                    mUnk_10 = *mUnk_04++;
+                }
+                mUnk_04 += w.mUnk_00_B.mUnk_02;
+                break;
+            case 7:
+                mUnk_04 -= w.mUnk_00_B.mUnk_02;
+                break;
+            case 15:
+                mUnk_04 += w.mUnk_00_B.mUnk_02;
+                break;
+            case 13: {
+                s32 b = mUnk_04[w.mUnk_00_B.mUnk_02];
+                *--mUnk_04 = b;
+                break;
+            }
+            case 11: {
+                s32 b = mUnk_0c[w.mUnk_00_B.mUnk_02];
+                *--mUnk_04 = b;
+                break;
+            }
+            case 12:
+                switch (w.mUnk_00_B.mUnk_01) {
+                    case 0:
+                        mUnk_0c[w.mUnk_00_B.mUnk_02] = *mUnk_04++;
+                        break;
+                    case 1:
+                        mUnk_0c[w.mUnk_00_B.mUnk_02] += *mUnk_04++;
+                        break;
+                    case 2:
+                        mUnk_0c[w.mUnk_00_B.mUnk_02] -= *mUnk_04++;
+                        break;
+                }
+                break;
+            case 16:
+                *--mUnk_04 = w.mUnk_00_B.mUnk_02;
+                break;
+            case 17:
+                func_02065a80_inline2(*mUnk_00++);
+                break;
+            case 25:
+                *--mUnk_04 = (s32) (mUnk_00 + (w.mUnk_00_W >> 8));
+                break;
+            case 26: {
+                s32 b = 0;
+                s32 c = w.mUnk_00_B.mUnk_02;
+                s32 d;
+                if (w.mUnk_00_B.mUnk_01 & 0x10) {
+                    b = c * *mUnk_04++;
+                }
+                d = *mUnk_04++;
+                switch (c) {
+                    default:
+                        *--mUnk_04 = *(s32 *) (b + d);
+                        break;
+                    case 2:
+                        *--mUnk_04 = *(s16 *) (b + d);
+                        break;
+                    case 1:
+                        *--mUnk_04 = *(s8 *) (b + d);
+                        break;
+                }
+                break;
+            }
+            case 27: {
+                s32 b = 0;
+                s32 c = w.mUnk_00_B.mUnk_02;
+                s32 d;
+                s32 e;
+                if (w.mUnk_00_B.mUnk_01 & 0x10) {
+                    b = c * *mUnk_04++;
+                }
+                d = *mUnk_04++;
+                e = *mUnk_04++;
+                switch (w.mUnk_00_B.mUnk_01 & 0xf) {
+                    case 0:
+                        switch (c) {
+                            case 4:
+                                *(s32 *) (b + d) = e;
+                                break;
+                            case 2:
+                                *(s16 *) (b + d) = e;
+                                break;
+                            case 1:
+                                *(s8 *) (b + d) = e;
+                                break;
+                        }
+                        break;
+                    case 1:
+                        switch (c) {
+                            case 4:
+                                *(s32 *) (b + d) += e;
+                                break;
+                            case 2:
+                                *(s16 *) (b + d) += e;
+                                break;
+                            case 1:
+                                *(s8 *) (b + d) += e;
+                                break;
+                        }
+                        break;
+                    case 2:
+                        switch (c) {
+                            case 4:
+                                *(s32 *) (b + d) -= e;
+                                break;
+                            case 2:
+                                *(s16 *) (b + d) -= e;
+                                break;
+                            case 1:
+                                *(s8 *) (b + d) -= e;
+                                break;
+                        }
+                        break;
+                }
+                break;
+            }
+            case 18:
+                *--mUnk_04 = mUnk_10;
+                break;
+            case 19:
+                *--mUnk_04 = mUnk_14->mUnk_0c + (w.mUnk_00_W >> 8);
+                break;
+            case 20:
+                switch (w.mUnk_00_B.mUnk_02) {
+                    default:
+                    case 0: {
+                        s32 b = mUnk_04[1] + mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 2: {
+                        s32 b = mUnk_04[1] * mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 1: {
+                        s32 b = mUnk_04[1] - mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 3: {
+                        s32 b = mUnk_04[1] / mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 4: {
+                        s32 b = mUnk_04[1] % mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 5: {
+                        s32 b = mUnk_04[1] & mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 6: {
+                        s32 b = mUnk_04[1] | mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 7: {
+                        s32 b = mUnk_04[1] ^ mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 8:
+                        *mUnk_04 = ~*mUnk_04;
+                        break;
+                    case 9:
+                        *mUnk_04 = !*mUnk_04;
+                        break;
+                    case 10:
+                        *mUnk_04 = -*mUnk_04;
+                        break;
+                }
+                break;
+            case 21:
+                func_02065998("fsc:float operator not imprement\n");
+                break;
+            case 22:
+                switch (w.mUnk_00_B.mUnk_02) {
+                    default:
+                    case 11: {
+                        s32 b = mUnk_04[1] == mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 12: {
+                        s32 b = mUnk_04[1] != mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 13: {
+                        s32 b = mUnk_04[1] > mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 14: {
+                        s32 b = mUnk_04[1] < mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 15: {
+                        s32 b = mUnk_04[1] >= mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 16: {
+                        s32 b = mUnk_04[1] <= mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                }
+                break;
+            case 23:
+                func_02065998("fsc:float operator not imprement\n");
+                break;
+            case 24:
+                switch (w.mUnk_00_B.mUnk_02) {
+                    default:
+                    case 0: {
+                        s32 b = mUnk_04[1] << mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 1: {
+                        s32 b = mUnk_04[1] >> mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                    case 2: {
+                        s32 b = (u32) mUnk_04[1] >> mUnk_04[0];
+                        *++mUnk_04 = b;
+                        break;
+                    }
+                }
+                break;
+            case 28:
+                func_02065998("fsc:float operator not imprement\n");
+                break;
+            default:
+                func_02065998("fsc:unknown opcode %x\n", w.mUnk_00_W);
+                return 1;
+        }
+        if ((s32) mUnk_04 <= (s32) mUnk_08) {
+            func_02065998("fsc:stack overflow stacksize=%d\n", mUnk_18);
+        }
+    }
+    return 8;
+}

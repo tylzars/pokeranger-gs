@@ -12,7 +12,6 @@
 #include "main/code_0202068c.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_020646d4.h"
-#include "main/code_020652dc.h"
 #include "code_020792f0.h"
 #include "code_02081844.h"
 #include "code_02077c2c.h"
@@ -646,7 +645,7 @@ struct Unk020215a8Z {
 
 extern u8 data_020a2eec[];
 
-// non-matching: regs, sched: 5 words differ (first +0x60)
+// non-matching: regs, sched
 void func_020215a8(struct Unk020215a8Z *a0, s32 a1) {
     s8 *v4;
     s32 v2;

@@ -43,6 +43,25 @@ struct Unkov003_0210bec8 {
 
 class CSkyPlayer : public CSkyActor {
 public:
+    class CDrawBlur : public CDrawable {
+    public:
+        CDrawBlur(CSkyPlayer *a1) {
+            mUnk_0c = a1;
+            mUnk_198 = 0;
+            MI_CpuFill8(&mUnk_10, 0, 0x180);
+        }
+        virtual ~CDrawBlur() {}
+        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+
+        /* 00c */ CSkyPlayer *mUnk_0c;
+        /* 010 */ struct Unkov003_0210e164B *mUnk_10;
+        /* 014 */ u8 pad_14[0x184];
+        /* 198 */ s32 mUnk_198;
+        /* 19c */ u8 pad_19c[0x8];
+        /* 1a4 */ s32 mUnk_1a4;
+    };
+
     CSkyPlayer();
     void func_ov003_0210c2e8(s32 a1);
     void func_ov003_0210c3ec();
@@ -75,7 +94,7 @@ public:
     /* 2b4 */ s32 mUnk_2b4;
     /* 2b8 */ s32 mUnk_2b8;
     /* 2bc */ s32 mUnk_2bc;
-    /* 2c0 */ UnkStruct_0204f158 mUnk_2c0;
+    /* 2c0 */ CActorIcon mUnk_2c0;
     /* 698 */ s32 mUnk_698;
     /* 69c */ s32 mUnk_69c;
     /* 6a0 */ s32 mUnk_6a0;
@@ -96,7 +115,7 @@ public:
     /* 8b0 */ s32 mUnk_8b0;
     /* 8b4 */ CSkyShadow mUnk_8b4;
     /* b14 */ u8 pad_b14[0x28];
-    /* b3c */ UnkStruct_0211d2f8 mUnk_b3c;
+    /* b3c */ CDrawBlur mUnk_b3c;
 };
 
 struct Unkov003_0210b998 {

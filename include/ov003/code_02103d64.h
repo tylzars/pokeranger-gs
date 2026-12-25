@@ -35,7 +35,7 @@ public:
     virtual void func_v3();
     virtual s32 func_v21();
 
-    /* 258 */ UnkStruct_0210aaec mUnk_258;
+    /* 258 */ CSkyActorIcon mUnk_258;
     /* 734 */ u8 pad_734[0x18];
     /* 74c */ struct Vec3 mUnk_74c;
     /* 758 */ struct Vec3 mUnk_758;

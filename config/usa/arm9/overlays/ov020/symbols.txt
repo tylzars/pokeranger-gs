@@ -23,7 +23,7 @@ _ZN15CNameEntryScene19func_ov020_020d2178Ev kind:function(arm,size=0x1b0) addr:0
 _ZN15CNameEntryScene19func_ov020_020d2328Ev kind:function(arm,size=0x298) addr:0x020d2328
 data_ov020_020d25c0 kind:data(any) addr:0x020d25c0
 data_ov020_020d25d8 kind:data(any) addr:0x020d25d8
-@2290 kind:data(any) addr:0x020d25f0 local
+@2385 kind:data(any) addr:0x020d25f0 local
 data_ov020_020d25fc kind:data(any) addr:0x020d25fc ambiguous
 data_ov020_020d2610 kind:data(any) addr:0x020d2610
 data_ov020_020d2638 kind:data(any) addr:0x020d2638 ambiguous

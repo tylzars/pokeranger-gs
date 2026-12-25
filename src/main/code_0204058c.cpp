@@ -20,7 +20,7 @@ struct Unk0204058c {
     /* 08 */ s32 mUnk_08;
 };
 
-s32 CMapPlacementDataLayerEventRect::func_v3(s32 a1) {
+s32 CMapPlacementDataLayerEventRect::func_v3(u8 *a1) {
     struct Unk0204058c *a0 = (struct Unk0204058c *) this;
     s32 v2;
     s32 sp0;
@@ -70,7 +70,7 @@ struct Unk02040710 {
     /* 14 */ u16 *mUnk_14;
 };
 
-s32 CMapPlacementDataLayerWallAttribute::func_v3(s32 a1) {
+s32 CMapPlacementDataLayerWallAttribute::func_v3(u8 *a1) {
     struct Unk02040710 *a0 = (struct Unk02040710 *) this;
     s32 v2;
     s32 v4;
@@ -223,8 +223,7 @@ struct Unk020409c4W {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: size, frame: 8 bytes smaller (0x1cc vs 0x1d4): a1 x and y are not reloaded for the right and bottom
-// tests
+// non-matching: size, frame
 s32 func_020409c4(struct Unk020400b0_6 *a0, struct Unk020409c4W a1) {
     struct Unk020409c4Z sp10;
     struct Unk020409c4Y spc;
@@ -278,7 +277,7 @@ struct Unk02040bf8 {
     /* 14 */ u16 *mUnk_14;
 };
 
-s32 CMapPlacementDataLayerFloorAttribute::func_v3(s32 a1) {
+s32 CMapPlacementDataLayerFloorAttribute::func_v3(u8 *a1) {
     struct Unk02040bf8 *a0 = (struct Unk02040bf8 *) this;
     s32 v2;
     s32 v4;

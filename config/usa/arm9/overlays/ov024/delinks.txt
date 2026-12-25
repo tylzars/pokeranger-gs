@@ -6,9 +6,5 @@
 
 // provisional: file name and boundaries
 src/ov024/code_020d00c0_ov024.cpp:
-    .text       start:0x020d00c0 end:0x020d0d18
-
-// provisional: file name and boundaries
-src/ov024/code_020d0d18_ov024.cpp:
-    .text       start:0x020d0d18 end:0x020d1108
+    .text       start:0x020d00c0 end:0x020d1108
     .rodata     start:0x020d1108 end:0x020d1118

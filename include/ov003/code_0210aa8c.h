@@ -13,7 +13,7 @@ struct Unkov003_0210acc8_7;
 struct Unkov003_0210ab70;
 struct Unk01ff8050B;
 struct Unk0200e61cY;
-class UnkStruct_0210aaec;
+class CSkyActorIcon;
 struct Unkov003_0210a90c;
 struct Unkov003_0210aaecB;
 struct Unkov003_0210af2cB;
@@ -27,16 +27,16 @@ struct Unkov003_0210aaecB {
     /* 4 */ u8 pad_04[0x254];
 };
 
-class UnkStruct_0210aaec {
+class CSkyActorIcon {
 public:
-    UnkStruct_0210aaec();
-    ~UnkStruct_0210aaec();
+    CSkyActorIcon();
+    ~CSkyActorIcon();
     void func_ov003_0210af2c(s32 a1);
     void func_ov003_0210afcc(s32 a1);
     void func_ov003_0210b02c(s32 a1);
     void func_ov003_0210b238(s32 a1);
     void func_ov003_0210b2c8(s32 a1);
-    virtual void func_v0();
+    virtual void func_v0(s32 a1);
 
     /* 004 */ CSkyActor mUnk_04[2];
     /* 4b4 */ struct Unkov003_0210af2cB *mUnk_4b4;
@@ -100,7 +100,7 @@ struct Unkov003_02111e08B {
 };
 
 void func_ov003_0210aba8(void *a0, s32 a1, struct Unkov003_02111e08B *a2, s32 a3, s32 a4, s32 a5);
-void func_ov003_0210abf0(UnkStruct_0210aaec *a0, s32 a1, s32 a2, s32 a3);
+void func_ov003_0210abf0(CSkyActorIcon *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_0210ac00(struct Unkov003_0210ab70 *a0);
 void func_ov003_0210ac68(struct Unkov003_0210ab70 *a0, s32 a1);
 void func_ov003_0210acc8(struct Unkov003_0210acc8_7 *a0);

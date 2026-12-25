@@ -13,22 +13,23 @@ struct Unkov003_02103694Z;
 struct Unkov003_0210a90c;
 struct Unkov003_0211e4dc;
 
-struct Unkov003_0210a974 : public CDrawable {
-    Unkov003_0210a974(CActor *a1) : mUnk_0c(a1) {}
-    virtual ~Unkov003_0210a974() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-    void func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6);
-
-    /* 0c */ CActor *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0201071cF *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 class CSkyActor : public CActor {
 public:
+    class CDrawPers : public CDrawable {
+    public:
+        CDrawPers(CActor *a1) : mUnk_0c(a1) {}
+        virtual ~CDrawPers() {}
+        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+        void func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6);
+
+        /* 0c */ CActor *mUnk_0c;
+        /* 10 */ s32 mUnk_10;
+        /* 14 */ s32 mUnk_14;
+        /* 18 */ struct Unk0201071cF *mUnk_18;
+        /* 1c */ s32 mUnk_1c;
+    };
+
     CSkyActor();
     virtual ~CSkyActor() {}
     virtual void func_v2(s32 a1);
@@ -57,7 +58,7 @@ public:
     /* 228 */ s32 mUnk_228;
     /* 22c */ s32 mUnk_22c;
     /* 230 */ s32 mUnk_230;
-    /* 234 */ struct Unkov003_0210a974 mUnk_234;
+    /* 234 */ struct CDrawPers mUnk_234;
     /* 254 */ u8 pad_254[0x4];
 };
 

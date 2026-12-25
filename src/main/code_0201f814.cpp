@@ -884,7 +884,7 @@ void func_0201fad4(s32 a0, s32 a1, s32 a2) {
     o->mUnk_32e0 = 0;
     o->mUnk_32e4 = 0;
     func_0200ce64((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0));
-    ((UnkStruct_020b6d20 *) (s32) ((u8 *) &data_020b6d20))->func_0203eac0();
+    ((CFieldCaptureLine *) (s32) ((u8 *) &data_020b6d20))->func_0203eac0();
     *(s32 *) ((u8 *) ((u8 *) &data_020b6d20) + 4) = 0x1000;
     data_020b7920.mUnk_14 = 0x7fff;
     func_020697b0();

@@ -157,7 +157,7 @@ public:
         mUnk_7c8 = a1;
     }
 
-    /* 1d8 */ UnkStruct_0204f158 mUnk_1d8;
+    /* 1d8 */ CActorIcon mUnk_1d8;
     /* 5b0 */ UnkStruct_02051784 *mUnk_5b0[4];
     /* 5c0 */ s32 mUnk_5c0[4];
     /* 5d0 */ s32 mUnk_5d0[4];

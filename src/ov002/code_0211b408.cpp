@@ -16,13 +16,12 @@
 #include "ov002/code_021180a8.h"
 #include "ov002/code_0211a728.h"
 #include "ov002/code_02119a50.h"
-#include "ov002/code_02106f1c.h"
+#include "ov002/code_02106254.h"
 #include "main/code_02041f14.h"
 #include "main/code_02060010.h"
 #include "main/code_0205d0e8.h"
 #include "main/code_0205ea50.h"
 #include "main/code_0205b768.h"
-#include "ov002/code_02106254.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020e18b4.h"
 #include "ov002/code_020e9be0.h"
@@ -63,7 +62,7 @@ struct Unk020bd32c_22 {
     /* 28 */ s32 mUnk_28;
 };
 
-// non-matching: regs: 7 words differ (first +0x8)
+// non-matching: regs
 s32 func_ov002_0211b41c(void) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk02000ff0_2 *v2;
@@ -76,7 +75,7 @@ s32 func_ov002_0211b41c(void) {
     return 0;
 }
 
-// non-matching: regs: 7 words differ (first +0x8)
+// non-matching: regs
 s32 func_ov002_0211b464(void) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk02000ff0_2 *v2;

@@ -1115,7 +1115,7 @@ void CSignMemoInputState::func_v11(struct Unkov030_020d44f4Y *a1) {
 
     v1 = func_0200e724((struct Unk0200e724Z *) (((s32) a1) + 0x18), 0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
     func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_40);
-    ((UnkStruct_020b6d20 *) &mUnk_40)->func_0203ead4(v1);
+    ((CFieldCaptureLine *) &mUnk_40)->func_0203ead4(v1);
     mUnk_40.mUnk_c28 = 0x1000;
     mUnk_40.mUnk_c2c = 0x80000;
     mUnk_40.mUnk_c30 = 0x60000;

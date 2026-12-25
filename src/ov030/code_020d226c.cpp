@@ -36,7 +36,7 @@
 #include "main/code_0200148c.h"
 
 // non-matching: size, frame
-s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d226cX *a1) {
+s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
     struct Unk02001d9c *v1;
     struct Unk02044c24X *v2;
     s32 v3;

@@ -47,13 +47,22 @@ struct Unkov023_020d734cB;
 struct Unkov023_020d23b8B;
 struct Unkov023_020d9d70;
 
-class CWaterNormalState {
+class CWaterState {
+public:
+    virtual void func_v0(struct Unkov023_020d2654 *a1) = 0;
+    virtual void func_v1(struct Unkov023_020d2654 *a1) = 0;
+    virtual void func_v2() = 0;
+    virtual void func_v3() = 0;
+    virtual void func_v4() = 0;
+};
+
+class CWaterNormalState : public CWaterState {
 public:
     CWaterNormalState();
     s32 func_ov023_020d2464(void *a1);
     void func_ov023_020d25e8();
-    virtual void func_v0(struct Unkov023_020d23b8B *a1);
-    virtual void func_v1(s32 a1);
+    virtual void func_v0(struct Unkov023_020d2654 *a1);
+    virtual void func_v1(struct Unkov023_020d2654 *a1);
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -65,12 +74,12 @@ public:
     /* 34 */ s32 mUnk_34;
 };
 
-class CWaterEventState {
+class CWaterEventState : public CWaterState {
 public:
     CWaterEventState();
     ~CWaterEventState();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1(struct Unkov023_020d0ff8 *a1);
+    virtual void func_v1(struct Unkov023_020d2654 *a1);
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -180,15 +189,22 @@ struct Unkov023_020d2220Z {
 };
 
 struct Unkov023_020d2654 {
-    /* 0000 */ u8 pad_00[0x994];
+    /* 0000 */ u8 pad_00[0x18];
+    /* 0018 */ u8 mUnk_18[0x340];
+    /* 0358 */ u8 pad_358[0x3dc];
+    /* 0734 */ s32 mUnk_734;
+    /* 0738 */ u8 pad_738[0x25c];
     /* 0994 */ struct Unkov023_020d5ed8 mUnk_994;
     /* 1634 */ u8 pad_1634[0x1e0];
     /* 1814 */ struct Unk0200e724Z mUnk_1814;
-    /* 184c */ u8 pad_184c[0x10];
+    /* 184c */ u8 pad_184c[0x8];
+    /* 1854 */ s32 mUnk_1854;
+    /* 1858 */ u8 pad_1858[0x4];
     /* 185c */ s32 mUnk_185c;
     /* 1860 */ u8 pad_1860[0x14];
     /* 1874 */ s32 mUnk_1874;
-    /* 1878 */ u8 mUnk_1878[0x4];
+    /* 1878 */ u8 mUnk_1878[0x25c];
+    /* 1ad4 */ s32 mUnk_1ad4;
 };
 
 struct Unkov023_020d3f14Z {

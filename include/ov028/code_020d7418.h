@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov028/code_020dd2bc.h"
 #include "main/code_02012314.h"
 
 struct Unkov028_020d7b08Y;
@@ -75,16 +76,16 @@ public:
     /* a3c */ u8 pad_a3c[0x4];
 };
 
-class CDemoSignState {
+class CDemoSignState : public CDemoState {
 public:
     CDemoSignState();
     ~CDemoSignState();
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
+    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v2(struct Unkov028_020d8fd8Z *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v5(s32 a1);
+    virtual void func_v5(struct Unkov028_020d8fd8Z *a1);
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 pad_08[0x4];

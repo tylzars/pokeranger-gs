@@ -5,7 +5,6 @@
 
 struct Unk02040268;
 struct Unk0203f5b8X;
-struct Unk0203f5b8Y;
 struct Unk0203f8f4X;
 struct Unk0203f8f4Y;
 struct Unk0203fb18Y;
@@ -93,7 +92,7 @@ class CMapPlacementDataLayerObject : public CMapPlacementDataLayerActor {
 public:
     virtual s32 func_v0();
     virtual ~CMapPlacementDataLayerObject() {}
-    virtual s32 func_v3(struct Unk0203f5b8Y *a1);
+    virtual s32 func_v3(u8 *a1);
 };
 
 class CMapPlacementDataLayerStartPoint : public CMapPlacementDataLayerObject {
@@ -102,17 +101,21 @@ public:
     virtual ~CMapPlacementDataLayerStartPoint() {}
 };
 
-class CMapPlacementDataLayerWallAttribute {
+class CMapPlacementDataLayerWallAttribute : public CMapPlacementDataLayerBase {
 public:
-    CMapPlacementDataLayerWallAttribute() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    CMapPlacementDataLayerWallAttribute() {
+        mUnk_04 = 0;
+        mUnk_08 = 0;
+        mUnk_0c = 0;
+        mUnk_10 = 0;
+    }
     virtual s32 func_v0();
     virtual ~CMapPlacementDataLayerWallAttribute() {
         func_v4();
     }
-    virtual s32 func_v3(s32 a1);
+    virtual s32 func_v3(u8 *a1);
     virtual void func_v4();
 
-    /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -129,14 +132,14 @@ class CMapPlacementDataLayerNpc : public CMapPlacementDataLayerActor {
 public:
     virtual s32 func_v0();
     virtual ~CMapPlacementDataLayerNpc() {}
-    virtual s32 func_v3(struct Unk0203f5b8Y *a1);
+    virtual s32 func_v3(u8 *a1);
 };
 
 class CMapPlacementDataLayerEnemy : public CMapPlacementDataLayerActor {
 public:
     virtual s32 func_v0();
     virtual ~CMapPlacementDataLayerEnemy() {}
-    virtual s32 func_v3(struct Unk0203f5b8Y *a1);
+    virtual s32 func_v3(u8 *a1);
 };
 
 class CMapPlacementDataLayerRunawayPoint : public CMapPlacementDataLayerObject {
@@ -145,7 +148,7 @@ public:
     void func_02040360(s32 a1);
     virtual s32 func_v0();
     virtual ~CMapPlacementDataLayerRunawayPoint();
-    virtual s32 func_v3(struct Unk0203f5b8Y *a1);
+    virtual s32 func_v3(u8 *a1);
 
     /* 0c */ struct Unk020401acB *mUnk_0c;
 };

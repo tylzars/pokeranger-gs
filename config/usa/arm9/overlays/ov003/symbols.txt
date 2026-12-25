@@ -1541,7 +1541,7 @@ _Z19func_ov003_02109d30P17Unkov003_02109d30 kind:function(arm,size=0x70) addr:0x
 _ZN26CSkyCaptureAddBrowserStateD1Ev kind:function(arm,size=0x18) addr:0x02109da0
 _ZN9CSkyActorC2Ev kind:function(arm,size=0x1d8) addr:0x02109db8
 _ZN9CSkyActorC1Ev kind:function(arm,size=0x1d8) addr:0x02109f90
-_ZN17Unkov003_0210a974D1Ev kind:function(arm,size=0x4) addr:0x0210a168
+_ZN9CSkyActor9CDrawPersD1Ev kind:function(arm,size=0x4) addr:0x0210a168
 _ZN9CSkyActor7func_v2Ei kind:function(arm,size=0x94) addr:0x0210a16c
 _ZN9CSkyActor7func_v3Ev kind:function(arm,size=0x434) addr:0x0210a200
 _Z19func_ov003_0210a634P17Unkov003_0210a634P11Unk0207178c kind:function(arm,size=0x24) addr:0x0210a634
@@ -1551,26 +1551,26 @@ _Z19func_ov003_0210a6acP19Unkov003_0210a16c_2ii kind:function(arm,size=0x58) add
 _Z19func_ov003_0210a704P17Unkov003_0210a704 kind:function(arm,size=0x48) addr:0x0210a704
 _Z19func_ov003_0210a74cP18Unkov003_0210a74cYP18Unkov003_0210a74cXP18Unkov003_0210a74cW kind:function(arm,size=0x1c0) addr:0x0210a74c
 _Z19func_ov003_0210a90cP18Unkov003_0210a90cZP17Unkov003_0211e4dciii kind:function(arm,size=0x68) addr:0x0210a90c
-_ZN17Unkov003_0210a97419func_ov003_0210a974EiiiiP12Unk0201071cFi kind:function(arm,size=0x24) addr:0x0210a974
+_ZN9CSkyActor9CDrawPers19func_ov003_0210a974EiiiiP12Unk0201071cFi kind:function(arm,size=0x24) addr:0x0210a974
 _Z19func_ov003_0210a998P18Unkov003_0210a998Wi kind:function(arm,size=0xf4) addr:0x0210a998
 _Z19func_ov003_0210aa8cP17Unkov003_0210aa8ci kind:function(arm,size=0x1c) addr:0x0210aa8c
 _Z19func_ov003_0210aaa8i kind:function(arm,size=0x14) addr:0x0210aaa8
 _ZN9CSkyActorD1Ev kind:function(arm,size=0x14) addr:0x0210aabc
 _ZN9CSkyActorD0Ev kind:function(arm,size=0x1c) addr:0x0210aad0
-_ZN18UnkStruct_0210aaecC1Ev kind:function(arm,size=0x84) addr:0x0210aaec
-_ZN18UnkStruct_0210aaecD1Ev kind:function(arm,size=0x38) addr:0x0210ab70
+_ZN13CSkyActorIconC1Ev kind:function(arm,size=0x84) addr:0x0210aaec
+_ZN13CSkyActorIconD1Ev kind:function(arm,size=0x38) addr:0x0210ab70
 _Z19func_ov003_0210aba8PviP18Unkov003_02111e08Biii kind:function(arm,size=0x48) addr:0x0210aba8
-_Z19func_ov003_0210abf0P18UnkStruct_0210aaeciii kind:function(arm,size=0x10) addr:0x0210abf0
+_Z19func_ov003_0210abf0P13CSkyActorIconiii kind:function(arm,size=0x10) addr:0x0210abf0
 _Z19func_ov003_0210ac00P17Unkov003_0210ab70 kind:function(arm,size=0x68) addr:0x0210ac00
 _Z19func_ov003_0210ac68P17Unkov003_0210ab70i kind:function(arm,size=0x60) addr:0x0210ac68
 _Z19func_ov003_0210acc8P19Unkov003_0210acc8_7 kind:function(arm,size=0x58) addr:0x0210acc8
-_Z19func_ov003_0210ad20P18Unkov003_0210ad20Ti kind:function(arm,size=0x20c) addr:0x0210ad20
+_ZN13CSkyActorIcon7func_v0Ei kind:function(arm,size=0x20c) addr:0x0210ad20
 _Z19func_ov003_0210af2cP17Unkov003_0210af2c kind:function(arm,size=0xa0) addr:0x0210af2c
 _Z19func_ov003_0210afccP17Unkov003_0210afcc kind:function(arm,size=0x60) addr:0x0210afcc
 _Z19func_ov003_0210b02cP17Unkov003_0210b02c kind:function(arm,size=0xb8) addr:0x0210b02c
 _Z19func_ov003_0210b0e4P17Unkov003_0210b0e4i kind:function(arm,size=0x154) addr:0x0210b0e4
-_ZN18UnkStruct_0210aaec19func_ov003_0210b238Ei kind:function(arm,size=0x90) addr:0x0210b238
-_ZN18UnkStruct_0210aaec19func_ov003_0210b2c8Ei kind:function(arm,size=0x90) addr:0x0210b2c8
+_ZN13CSkyActorIcon19func_ov003_0210b238Ei kind:function(arm,size=0x90) addr:0x0210b238
+_ZN13CSkyActorIcon19func_ov003_0210b2c8Ei kind:function(arm,size=0x90) addr:0x0210b2c8
 _Z19func_ov003_0210b358P18Unkov003_0210b358X kind:function(arm,size=0x50) addr:0x0210b358
 _Z19func_ov003_0210b3a8P17Unkov003_0210b3a8Pv kind:function(arm,size=0x1c) addr:0x0210b3a8
 _Z19func_ov003_0210b3c4P17Unkov003_0210b3c4i kind:function(arm,size=0x24) addr:0x0210b3c4
@@ -1604,7 +1604,7 @@ _Z19func_ov003_0210bea8i kind:function(arm,size=0x10) addr:0x0210bea8
 _Z19func_ov003_0210beb8ii kind:function(arm,size=0x10) addr:0x0210beb8
 _ZN17Unkov003_0210bec8D1Ev kind:function(arm,size=0x18) addr:0x0210bec8
 _ZN10CSkyPlayerC1Ev kind:function(arm,size=0x2d0) addr:0x0210bee0
-_ZN18UnkStruct_0211d2f8D1Ev kind:function(arm,size=0x4) addr:0x0210c1b0
+_ZN10CSkyPlayer9CDrawBlurD1Ev kind:function(arm,size=0x4) addr:0x0210c1b0
 _ZN10CSkyPlayerD1Ev kind:function(arm,size=0x38) addr:0x0210c1b4
 _ZN10CSkyPlayerD0Ev kind:function(arm,size=0x40) addr:0x0210c1ec
 _Z19func_ov003_0210c22cP18Unkov003_0210c22cXi kind:function(arm,size=0xbc) addr:0x0210c22c
@@ -1651,9 +1651,9 @@ _Z19func_ov003_0210df34P17Unkov003_0210df34ii kind:function(arm,size=0x44) addr:
 _Z19func_ov003_0210df78P17Unkov003_0210df78iii kind:function(arm,size=0x40) addr:0x0210df78
 _Z19func_ov003_0210dfb8P19Unkov003_0210df78_3 kind:function(arm,size=0x1c) addr:0x0210dfb8
 _Z19func_ov003_0210dfd4iii kind:function(arm,size=0x190) addr:0x0210dfd4
-_ZN18UnkStruct_0211d2f87func_v2EiP12Unk020291bcB kind:function(arm,size=0x2c) addr:0x0210e164
+_ZN10CSkyPlayer9CDrawBlur7func_v2EiP12Unk020291bcB kind:function(arm,size=0x2c) addr:0x0210e164
 _Z19func_ov003_0210e190P18Unkov003_0210e190Wi kind:function(arm,size=0x12c) addr:0x0210e190
-_ZN18UnkStruct_0211d2f8D0Ev kind:function(arm,size=0x14) addr:0x0210e2bc
+_ZN10CSkyPlayer9CDrawBlurD0Ev kind:function(arm,size=0x14) addr:0x0210e2bc
 _Z19func_ov003_0210e2d0P18Unkov003_0210e2d0YP18Unkov003_0210e2d0X kind:function(arm,size=0xb4) addr:0x0210e2d0
 _ZN17CSkyPlayerControl7func_v0EP17Unkov003_0210e384 kind:function(arm,size=0x20) addr:0x0210e384
 _ZN17CSkyPlayerControl19func_ov003_0210e3a4EP17Unkov003_0210e384 kind:function(arm,size=0x71c) addr:0x0210e3a4
@@ -1676,11 +1676,11 @@ _Z19func_ov003_0210f248P18Unkov003_0210f248X kind:function(arm,size=0x22c) addr:
 _Z19func_ov003_0210f474P17Unkov003_0210f474 kind:function(arm,size=0x154) addr:0x0210f474
 _Z19func_ov003_0210f5c8P11Unk020106e8P11Unk0207178c kind:function(arm,size=0x28) addr:0x0210f5c8
 _Z19func_ov003_0210f5f0P17Unkov003_0210f5f0iiiiP12Unk0201071cFi kind:function(arm,size=0x24) addr:0x0210f5f0
-_ZN18UnkStruct_0211d48c7func_v2EiP12Unk020291bcB kind:function(arm,size=0x50) addr:0x0210f614
+_ZN13CSkyEnvEffect9CDrawPers7func_v2EiP12Unk020291bcB kind:function(arm,size=0x50) addr:0x0210f614
 _Z19func_ov003_0210f664P17Unkov003_0210f664i kind:function(arm,size=0x1c) addr:0x0210f664
 _ZN13CSkyEnvEffectD0Ev kind:function(arm,size=0x1c) addr:0x0210f680
 _ZN13CSkyEnvEffectD1Ev kind:function(arm,size=0x14) addr:0x0210f69c
-_Z19func_ov003_0210f6b0i kind:function(arm,size=0x14) addr:0x0210f6b0
+_ZN13CSkyEnvEffect9CDrawPersD0Ev kind:function(arm,size=0x14) addr:0x0210f6b0
 _ZN21CSkyEnemyObjectManage7func_v8Ev kind:function(arm,size=0x1c) addr:0x0210f6c4
 _Z19func_ov003_0210f6e0P18Unkov003_0210f6e0ZP17Unkov003_02122cd8 kind:function(arm,size=0xa4) addr:0x0210f6e0
 _ZN21CSkyEnemyObjectManage7func_v6Ei kind:function(arm,size=0x8c) addr:0x0210f784
@@ -1964,7 +1964,7 @@ data_ov003_02119688 kind:data(any) addr:0x02119688
 data_ov003_021196a4 kind:data(any) addr:0x021196a4
 data_ov003_021196c4 kind:data(any) addr:0x021196c4
 data_ov003_021196f4 kind:data(any) addr:0x021196f4
-@4848 kind:data(any) addr:0x02119764 local
+@5140 kind:data(any) addr:0x02119764 local
 data_ov003_02119770 kind:data(any) addr:0x02119770
 data_ov003_02119778 kind:data(any) addr:0x02119778
 data_ov003_02119788 kind:data(any) addr:0x02119788
@@ -2402,9 +2402,10 @@ data_ov003_0211d114 kind:data(any) addr:0x0211d114
 data_ov003_0211d134 kind:data(any) addr:0x0211d134
 _ZTV9CSkyActor kind:data(any) addr:0x0211d144
 data_ov003_0211d14c kind:data(any) addr:0x0211d14c
-data_ov003_0211d1a4 kind:data(any) addr:0x0211d1a4
+_ZTI13CSkyActorIcon kind:data(any) addr:0x0211d1a4 weak
+_ZTV13CSkyActorIcon kind:data(any) addr:0x0211d1ac
 data_ov003_0211d1b4 kind:data(any) addr:0x0211d1b4
-data_ov003_0211d1b8 kind:data(any) addr:0x0211d1b8
+_ZTS13CSkyActorIcon kind:data(any) addr:0x0211d1b8 weak
 _ZTI10CSkyShadow kind:data(any) addr:0x0211d1c8 weak
 _ZTS10CSkyShadow kind:data(any) addr:0x0211d1d4 weak
 _ZTV10CSkyShadow kind:data(any) addr:0x0211d1e4
@@ -2414,11 +2415,11 @@ _ZTS18CSkyDirectionActor kind:data(any) addr:0x0211d250
 _ZTV18CSkyDirectionActor kind:data(any) addr:0x0211d268
 data_ov003_0211d270 kind:data(any) addr:0x0211d270
 _ZTI10CSkyPlayer kind:data(any) addr:0x0211d2c8
-_ZTI18UnkStruct_0211d2f8 kind:data(any) addr:0x0211d2d4
+_ZTIN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2d4
 _ZTS10CSkyPlayer kind:data(any) addr:0x0211d2e0
-_ZTV18UnkStruct_0211d2f8 kind:data(any) addr:0x0211d2f0
+_ZTVN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d2f0
 data_ov003_0211d2f8 kind:data(any) addr:0x0211d2f8
-data_ov003_0211d308 kind:data(any) addr:0x0211d308
+_ZTSN10CSkyPlayer9CDrawBlurE kind:data(any) addr:0x0211d308
 data_ov003_0211d324 kind:data(any) addr:0x0211d324
 data_ov003_0211d350 kind:data(any) addr:0x0211d350
 _ZTV10CSkyPlayer kind:data(any) addr:0x0211d37c
@@ -2432,12 +2433,12 @@ _ZTI19CSkyEnvEffectManage kind:data(any) addr:0x0211d40c
 _ZTS19CSkyEnvEffectManage kind:data(any) addr:0x0211d418
 _ZTV19CSkyEnvEffectManage kind:data(any) addr:0x0211d430
 data_ov003_0211d438 kind:data(any) addr:0x0211d438
-_ZTI18UnkStruct_0211d48c kind:data(any) addr:0x0211d45c
+_ZTIN13CSkyEnvEffect9CDrawPersE kind:data(any) addr:0x0211d45c
 _ZTI13CSkyEnvEffect kind:data(any) addr:0x0211d468
 _ZTS13CSkyEnvEffect kind:data(any) addr:0x0211d474
-_ZTV18UnkStruct_0211d48c kind:data(any) addr:0x0211d484
+_ZTVN13CSkyEnvEffect9CDrawPersE kind:data(any) addr:0x0211d484
 data_ov003_0211d48c kind:data(any) addr:0x0211d48c
-data_ov003_0211d49c kind:data(any) addr:0x0211d49c
+_ZTSN13CSkyEnvEffect9CDrawPersE kind:data(any) addr:0x0211d49c
 _ZTV13CSkyEnvEffect kind:data(any) addr:0x0211d4b8
 data_ov003_0211d4c0 kind:data(any) addr:0x0211d4c0
 _ZTI21CSkyEnemyObjectManage kind:data(any) addr:0x0211d518 weak
@@ -2525,15 +2526,15 @@ _ZTV17CStaffrollContext kind:data(any) addr:0x0211dd98
 data_ov003_0211dda0 kind:data(any) addr:0x0211dda0
 data_ov003_0211ddc4 kind:data(any) addr:0x0211ddc4
 data_ov003_0211dde0 kind:bss addr:0x0211dde0
-@1308 kind:bss addr:0x0211dde4 local
+@1317 kind:bss addr:0x0211dde4 local
 data_ov003_0211ddf0 kind:bss addr:0x0211ddf0
 data_ov003_0211de04 kind:bss addr:0x0211de04
 data_ov003_0211de30 kind:bss addr:0x0211de30
 data_ov003_0211de34 kind:bss addr:0x0211de34
-@1292 kind:bss addr:0x0211df30 local
+@1301 kind:bss addr:0x0211df30 local
 data_ov003_0211df3c kind:bss addr:0x0211df3c
 data_ov003_0211e04c kind:bss addr:0x0211e04c
-@72 kind:bss addr:0x0211e128 local
+@169 kind:bss addr:0x0211e128 local
 data_ov003_0211e134 kind:bss addr:0x0211e134
 data_ov003_0211e14c kind:bss addr:0x0211e14c
 data_ov003_0211e1a0 kind:bss addr:0x0211e1a0
@@ -2544,12 +2545,12 @@ data_ov003_0211e228 kind:bss addr:0x0211e228
 data_ov003_0211e22c kind:bss addr:0x0211e22c
 data_ov003_0211e230 kind:bss addr:0x0211e230
 data_ov003_0211e234 kind:bss addr:0x0211e234
-@1198 kind:bss addr:0x0211e238 local
+@1207 kind:bss addr:0x0211e238 local
 data_ov003_0211e244 kind:bss addr:0x0211e244
 data_ov003_0211e310 kind:bss addr:0x0211e310
-@961 kind:bss addr:0x0211e448 local
-@963 kind:bss addr:0x0211e454 local
-@962 kind:bss addr:0x0211e460 local
+@1463 kind:bss addr:0x0211e448 local
+@1465 kind:bss addr:0x0211e454 local
+@1464 kind:bss addr:0x0211e460 local
 data_ov003_0211e46c kind:bss addr:0x0211e46c
 data_ov003_0211e488 kind:bss addr:0x0211e488
 data_ov003_0211e4a4 kind:bss addr:0x0211e4a4
@@ -2557,11 +2558,11 @@ data_ov003_0211e4c0 kind:bss addr:0x0211e4c0
 data_ov003_0211e4dc kind:bss addr:0x0211e4dc
 data_ov003_0211e4f8 kind:bss addr:0x0211e4f8
 data_ov003_0211e514 kind:bss addr:0x0211e514
-@1244 kind:bss addr:0x0211e518 local
+@1504 kind:bss addr:0x0211e518 local
 data_ov003_0211e524 kind:bss addr:0x0211e524
 data_ov003_0211e538 kind:bss addr:0x0211e538
-@1363 kind:bss addr:0x0211e540 local
-@976 kind:bss addr:0x0211e54c local
+@1372 kind:bss addr:0x0211e540 local
+@1478 kind:bss addr:0x0211e54c local
 data_ov003_0211e558 kind:bss addr:0x0211e558
 data_ov003_0211e57c kind:bss addr:0x0211e57c
 data_ov003_0211e588 kind:bss addr:0x0211e588
@@ -2578,7 +2579,7 @@ data_ov003_0211e67c kind:bss addr:0x0211e67c
 data_ov003_0211e684 kind:bss addr:0x0211e684
 data_ov003_0211e68c kind:bss addr:0x0211e68c
 data_ov003_0211e694 kind:bss addr:0x0211e694
-@1688 kind:bss addr:0x0211e698 local
+@1721 kind:bss addr:0x0211e698 local
 data_ov003_0211e6a4 kind:bss addr:0x0211e6a4
 data_ov003_02122160 kind:bss addr:0x02122160
 data_ov003_02122164 kind:bss addr:0x02122164
@@ -2623,16 +2624,16 @@ data_ov003_021222ac kind:bss addr:0x021222ac
 @42 kind:bss addr:0x021222b4 local
 data_ov003_021222c0 kind:bss addr:0x021222c0
 data_ov003_02122484 kind:bss addr:0x02122484
-@1273 kind:bss addr:0x0212248c local
+@1567 kind:bss addr:0x0212248c local
 data_ov003_02122498 kind:bss addr:0x02122498
 data_ov003_0212250c kind:bss addr:0x0212250c
 data_ov003_02122518 kind:bss addr:0x02122518
 data_ov003_02122524 kind:bss addr:0x02122524
 data_ov003_02122538 kind:bss addr:0x02122538
 data_ov003_02122544 kind:bss addr:0x02122544
-@1304 kind:bss addr:0x02122554 local
+@1313 kind:bss addr:0x02122554 local
 data_ov003_02122560 kind:bss addr:0x02122560
-@1742 kind:bss addr:0x02122674 local
+@1775 kind:bss addr:0x02122674 local
 data_ov003_02122680 kind:bss addr:0x02122680
 data_ov003_021227a0 kind:bss addr:0x021227a0
 data_ov003_021227ac kind:bss addr:0x021227ac
@@ -2646,10 +2647,10 @@ data_ov003_02122898 kind:bss addr:0x02122898
 data_ov003_021228a4 kind:bss addr:0x021228a4
 data_ov003_021228e8 kind:bss addr:0x021228e8
 data_ov003_02122970 kind:bss addr:0x02122970
-@3523 kind:bss addr:0x02122ad4 local
+@3835 kind:bss addr:0x02122ad4 local
 data_ov003_02122ae0 kind:bss addr:0x02122ae0
 data_ov003_02122bf0 kind:bss addr:0x02122bf0
-@3523 kind:bss addr:0x02122ccc local
+@3835 kind:bss addr:0x02122ccc local
 data_ov003_02122cd8 kind:bss addr:0x02122cd8
 data_ov003_02122d30 kind:bss addr:0x02122d30
 data_ov003_02122df4 kind:bss addr:0x02122df4
@@ -2660,32 +2661,32 @@ data_ov003_0212314c kind:bss addr:0x0212314c
 data_ov003_02123158 kind:bss addr:0x02123158
 data_ov003_0212315c kind:bss addr:0x0212315c
 data_ov003_02123170 kind:bss addr:0x02123170
-@3586 kind:bss addr:0x02125528 local
+@3880 kind:bss addr:0x02125528 local
 data_ov003_02125534 kind:bss addr:0x02125534
 data_ov003_02125564 kind:bss addr:0x02125564
-@3824 kind:bss addr:0x021255c0 local
+@4151 kind:bss addr:0x021255c0 local
 data_ov003_021255cc kind:bss addr:0x021255cc
-@3844 kind:bss addr:0x0212584c local
+@4171 kind:bss addr:0x0212584c local
 data_ov003_02125858 kind:bss addr:0x02125858
-@3785 kind:bss addr:0x02125864 local
+@4112 kind:bss addr:0x02125864 local
 data_ov003_02125870 kind:bss addr:0x02125870
 data_ov003_0212588c kind:bss addr:0x0212588c
 data_ov003_021258bc kind:bss addr:0x021258bc
-@3785 kind:bss addr:0x021258c4 local
-@3785 kind:bss addr:0x021258d0 local
+@4112 kind:bss addr:0x021258c4 local
+@4112 kind:bss addr:0x021258d0 local
 data_ov003_021258dc kind:bss addr:0x021258dc
 data_ov003_021260e0 kind:bss addr:0x021260e0 ambiguous
-@4063 kind:bss addr:0x02126258 local
+@4439 kind:bss addr:0x02126258 local
 data_ov003_02126264 kind:bss addr:0x02126264
-@831 kind:bss addr:0x021262fc local
+@840 kind:bss addr:0x021262fc local
 data_ov003_02126308 kind:bss addr:0x02126308
 data_ov003_0212630c kind:bss addr:0x0212630c
-@1661 kind:bss addr:0x02126328 local
+@1790 kind:bss addr:0x02126328 local
 data_ov003_02126334 kind:bss addr:0x02126334
 data_ov003_02126380 kind:bss addr:0x02126380
-@3579 kind:bss addr:0x021263f0 local
+@3891 kind:bss addr:0x021263f0 local
 data_ov003_021263fc kind:bss addr:0x021263fc
-@1163 kind:bss addr:0x02126414 local
+@1172 kind:bss addr:0x02126414 local
 data_ov003_02126420 kind:bss addr:0x02126420
 data_ov003_0212653c kind:bss addr:0x0212653c
 data_ov003_02126544 kind:bss addr:0x02126544

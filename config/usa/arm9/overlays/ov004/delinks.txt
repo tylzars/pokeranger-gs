@@ -884,11 +884,10 @@ src/ov004/code_02285aec.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_02285c3c.cpp:
-    .text       start:0x02285c3c end:0x02286854
-
-// provisional: file name and boundaries
-src/ov004/code_02286854.cpp:
-    .text       start:0x02286854 end:0x02287254
+    .text       start:0x02285c3c end:0x02287254
+    .rodata     start:0x022af984 end:0x022afa0c
+    .data       start:0x022b2140 end:0x022b2158
+    .bss        start:0x022f1a18 end:0x022f1a20
 
 // provisional: file name and boundaries
 src/ov004/value_records_next.c:

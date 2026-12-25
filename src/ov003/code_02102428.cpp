@@ -24,7 +24,7 @@
 #include "ov003/code_02114dc4.h"
 #include "ov002/code_0211ccb8.h"
 #include "main/code_0206149c.h"
-#include "main/code_02063a0c.h"
+#include "main/code_02062d28.h"
 #include "ov003/code_02116654.h"
 
 struct Unkov003_02122cd8_6 {

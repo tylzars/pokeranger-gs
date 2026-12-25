@@ -29,7 +29,7 @@ CWaterPlayer::CWaterPlayer() : mUnk_33c(0) {
 }
 
 void CWaterPlayer::func_v2(s32 a1) {
-    UnkStruct_0204f158 *v1;
+    CActorIcon *v1;
     CActor *v2;
     s32 v4;
 
@@ -65,7 +65,7 @@ void CWaterPlayer::func_v2(s32 a1) {
     s32 ty = mUnk_1ec + func_v11()->mUnk_04;
     mUnk_1e0 = ty + v4;
     func_ov023_020d7030((struct Unkov023_020d6758 *) this);
-    v1 = (UnkStruct_0204f158 *) ((u8 *) this + 0x340);
+    v1 = (CActorIcon *) ((u8 *) this + 0x340);
     v1->func_v0(a1);
     if (mUnk_1d8 & 0x4000000) {
         *(u32 *) &mUnk_1d8 = (*(volatile u32 *) &mUnk_1d8 & ~0x4000000) | 0x8000000;
@@ -612,7 +612,7 @@ void func_ov023_020d6eec(s32 a0, s32 a1, s32 a2) {
     *(s32 *) ((u8 *) a0 + 0x1e4) = 0x7000;
     *(s32 *) ((u8 *) a0 + 0x128) = 1;
     *(s32 *) ((u8 *) a0 + 0x130) = 0x100;
-    func_0204f230((UnkStruct_0204f158 *) (a0 + 0x340), (s32) ((u8 *) &data_ov023_020dac84), (struct Unk0204f230 *) a0,
+    func_0204f230((CActorIcon *) (a0 + 0x340), (s32) ((u8 *) &data_ov023_020dac84), (struct Unk0204f230 *) a0,
                   (s32) 0, (s32) 0, (s32) 0x20000);
     for (s32 i = 0; i < 2; i++) {
         struct El1d4_ *p = Get_((struct El1d4_ *) (a0 + 0x344), i);

@@ -51,9 +51,9 @@ public:
     virtual void func_v4(CFieldContext *a1);
 };
 
-class UnkStruct_02121510 : public CFieldState {
+class CMultiPlayPartnerAddFieldPartyState : public CFieldState {
 public:
-    ~UnkStruct_02121510();
+    ~CMultiPlayPartnerAddFieldPartyState();
     virtual void func_v0(CFieldContext *a1);
     virtual void func_v1(CFieldContext *a1, s32 a2);
     virtual void func_v3();
@@ -63,17 +63,15 @@ public:
     /* 08 */ s32 mUnk_08;
     /* 0c */ struct UnkStruct_020f6224 mUnk_0c;
     /* 50 */ s32 mUnk_50;
-    /* 54 */ void *mUnk_54;
-    /* 58 */ struct Unkov002_020e71a8W *mUnk_58;
-    /* 5c */ void *mUnk_5c;
-    /* 60 */ struct Unkov002_020e71a8W *mUnk_60;
+    /* 54 */ struct Unk02010668 *mUnk_54;
+    /* 58 */ CFieldActor *mUnk_58;
+    /* 5c */ struct Unk02010668 *mUnk_5c;
+    /* 60 */ CFieldActor *mUnk_60;
     /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 mUnk_70;
-    /* 71 */ u8 mUnk_71;
+    /* 68 */ struct Unk020031ac mUnk_68;
+    /* 70 */ s8 mUnk_70;
+    /* 71 */ s8 mUnk_71;
     /* 72 */ u8 mUnk_72;
-    /* 73 */ u8 pad_73[0x1];
 };
 
 class CFieldEnemyPokemonState : public CFieldPokemonState {

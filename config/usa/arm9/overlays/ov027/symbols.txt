@@ -804,7 +804,7 @@ data_ov027_020eac38 kind:data(any) addr:0x020eac38
 data_ov027_020eac3c kind:data(any) addr:0x020eac3c
 data_ov027_020eac44 kind:data(any) addr:0x020eac44
 data_ov027_020eac58 kind:data(any) addr:0x020eac58
-@1415 kind:data(any) addr:0x020eac74 local
+@1446 kind:data(any) addr:0x020eac74 local
 data_ov027_020eac80 kind:bss addr:0x020eac80
 data_ov027_020eac8c kind:bss addr:0x020eac8c
 data_ov027_020eac90 kind:bss addr:0x020eac90

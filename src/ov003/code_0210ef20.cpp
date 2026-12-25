@@ -5,7 +5,7 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_02011414.h"
 #include "main/code_02012314.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
 #include "main/code_02029ac4.h"
 #include "ov003/code_020ff7fc.h"
@@ -633,7 +633,7 @@ void func_ov003_0210f5f0(struct Unkov003_0210f5f0 *a0, s32 a1, s32 a2, s32 a3, s
     a0->mUnk_18 = a5;
 }
 
-s32 UnkStruct_0211d48c::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

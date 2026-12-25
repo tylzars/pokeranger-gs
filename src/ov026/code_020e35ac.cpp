@@ -13,7 +13,7 @@
 #include "registers.h"
 #include "ov026/code_020e4214.h"
 #include "main/code_020096fc.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "main/code_020620e8.h"
 #include "main/code_020422a4.h"
 #include "code_02079d64.h"

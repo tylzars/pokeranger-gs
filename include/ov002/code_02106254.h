@@ -4,7 +4,7 @@
 #include "main/code_0200ab40.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0201ab68.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 
 struct Unkov002_02129980_4;
 struct Unk02018cb0Z;
@@ -14,27 +14,33 @@ struct Unkov002_02106884B;
 struct Unkov002_02106970;
 struct Unkov002_02106cc4Z;
 
-class UnkStruct_02124a90 {
+class CUpperScreenBase {
 public:
-    UnkStruct_02124a90() : mUnk_04(0) {}
-    virtual ~UnkStruct_02124a90() {}
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13();
+    CUpperScreenBase() : mUnk_04(0) {}
+    virtual ~CUpperScreenBase() {}
+    virtual void func_v2() {}
+    virtual void func_v3() {}
+    virtual void func_v4() {}
+    virtual s32 func_v5() {
+        return 0;
+    }
+    virtual void func_v6() {}
+    virtual s32 func_v7() {
+        return 0;
+    }
+    virtual void func_v8() {}
+    virtual void func_v9() {}
+    virtual void func_v10() {}
+    virtual void func_v11() {}
+    virtual void func_v12() {}
+    virtual s32 func_v13() {
+        return 1;
+    }
 
     /* 04 */ s32 mUnk_04;
 };
 
-class CUpperScreenBaseReload : public UnkStruct_02124a90 {
+class CUpperScreenBaseReload : public CUpperScreenBase {
 public:
     CUpperScreenBaseReload() {
         mUnk_04 = 1;
@@ -94,7 +100,7 @@ public:
     /* 2898 */ void *mUnk_2898[7];
 };
 
-class CFieldUpperLobby : public UnkStruct_02124a90 {
+class CFieldUpperLobby : public CUpperScreenBase {
 public:
     CFieldUpperLobby();
     virtual ~CFieldUpperLobby();
@@ -178,3 +184,51 @@ void func_ov002_021068a8(CFieldUpper *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_ov002_02106970(struct Unkov002_02129980_4 *a0, s32 a1);
 
 extern char data_ov002_02124744[];
+
+struct Unkov002_0210783c;
+
+void func_ov002_02107a0c(s32 a0);
+
+struct Unkov002_021247b4;
+
+struct Unkov002_021247b4 {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
+
+extern struct Unkov002_021247b4 data_ov002_021247b4;
+
+void func_ov002_0210779c(struct Unkov002_02106884B *a0, s32 a1);
+s32 func_ov002_0210783c(struct Unkov002_0210783c *a0);
+
+struct Unkov002_02107ebcZ;
+class CFieldUpperNormal;
+struct Unkov002_02106884B;
+
+class CFieldUpperSingle : public CUpperScreenBase {
+public:
+    CFieldUpperSingle();
+    virtual ~CFieldUpperSingle();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual s32 func_v5();
+    virtual void func_v6();
+    virtual s32 func_v7();
+    virtual void func_v8();
+    virtual void func_v9();
+    virtual void func_v10();
+
+    /* 0008 */ UnkStruct_02016094 mUnk_08;
+    /* 2390 */ s32 mUnk_2390;
+    /* 2394 */ s32 mUnk_2394;
+    /* 2398 */ s32 mUnk_2398;
+    /* 239c */ s32 mUnk_239c;
+    /* 23a0 */ s32 mUnk_23a0;
+};
+
+void func_ov002_02107bb0(s32 a0, s32 a1, s32 a2, s32 a3);
+void func_ov002_02107cd8(s32 a0);
+void func_ov002_02107ebc(struct Unkov002_02107ebcZ *a0);
+void func_ov002_02107f5c(s32 a0);
+s32 func_ov002_02108184(CFieldUpperNormal *a0);

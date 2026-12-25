@@ -7,7 +7,7 @@
 #include "main/code_02025778.h"
 #include "main/code_02025fc4.h"
 #include "main/code_02028e3c.h"
-#include "main/code_0202a70c.h"
+#include "main/code_02029ac4.h"
 #include "main/code_0203068c.h"
 #include "main/code_0203271c.h"
 #include "mi_dma_itcm.h"

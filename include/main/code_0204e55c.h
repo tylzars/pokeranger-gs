@@ -15,7 +15,7 @@ struct Unk0204ef0c;
 struct Unk0204ef24Z;
 struct Unk0204efdc;
 class CActor;
-class UnkStruct_0204f158;
+class CActorIcon;
 
 struct Unk0204e9e8Y {
     /* 00 */ s32 mUnk_00;
@@ -104,4 +104,4 @@ s32 func_0204efe4(struct Unk0204efdc *a0);
 void func_0204efec(struct Unk0204efdc *a0, s32 a1);
 s32 func_0204eff4(struct Unk0204efdc *a0);
 CActor *func_0204effc(CActor *a0);
-UnkStruct_0204f158 *func_0204f1f8(UnkStruct_0204f158 *a0);
+CActorIcon *func_0204f1f8(CActorIcon *a0);

@@ -11,7 +11,7 @@
 #include "main/code_02051c24.h"
 #include "main/code_020528fc.h"
 #include "main/code_02062d28.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "ov002/code_0211b408.h"
 #include "ov003/code_020d00c0_ov003.h"
 #include "ov003/code_020d0c58.h"

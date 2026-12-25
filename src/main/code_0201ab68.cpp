@@ -9,7 +9,7 @@
 #include "main/code_02009e6c.h"
 #include "main/code_0200ab40.h"
 #include "main/code_0200b4c0.h"
-#include "main/code_02015418.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02016094.h"
 #include "main/code_020179ac.h"
 #include "main/code_02019e94.h"
@@ -317,7 +317,7 @@ struct Unk0201af9cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order: 9 words differ (first +0x18)
+// non-matching: regs, order
 void func_0201af9c(struct Unk0201af9c *a0, s32 a1, struct Unk020aa7d4_4 *a2) {
     s32 v1;
     s32 v2;

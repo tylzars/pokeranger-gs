@@ -1928,9 +1928,9 @@ data_ov004_022af96a kind:data(any) addr:0x022af96a
 data_ov004_022af96c kind:data(any) addr:0x022af96c
 data_ov004_022af96e kind:data(any) addr:0x022af96e
 data_ov004_022af970 kind:data(any) addr:0x022af970
-data_ov004_022af984 kind:data(any) addr:0x022af984
-data_ov004_022af985 kind:data(any) addr:0x022af985
-data_ov004_022af99b kind:data(any) addr:0x022af99b
+@1032 kind:data(any) addr:0x022af984 local
+@656 kind:data(any) addr:0x022af985 local
+@654 kind:data(any) addr:0x022af99b local
 data_ov004_022af9b4 kind:data(any) addr:0x022af9b4
 data_ov004_022af9dc kind:data(any) addr:0x022af9dc
 data_ov004_022af9de kind:data(any) addr:0x022af9de
@@ -2328,7 +2328,7 @@ data_ov004_022b20e8 kind:data(any) addr:0x022b20e8
 data_ov004_022b2100 kind:data(any) addr:0x022b2100
 data_ov004_022b2118 kind:data(any) addr:0x022b2118
 data_ov004_022b212c kind:data(any) addr:0x022b212c
-data_ov004_022b2140 kind:data(any) addr:0x022b2140
+@1196 kind:data(any) addr:0x022b2140 local
 data_ov004_022b2158 kind:data(any) addr:0x022b2158
 data_ov004_022b216c kind:data(any) addr:0x022b216c
 data_ov004_022b2184 kind:data(any) addr:0x022b2184
@@ -2445,9 +2445,9 @@ data_ov004_022b2cb0 kind:data(any) addr:0x022b2cb0
 gLzFileSuffix kind:data(any) addr:0x022b2cb8
 data_ov004_022b2cbc kind:data(any) addr:0x022b2cbc
 data_ov004_022b2cc4 kind:data(any) addr:0x022b2cc4
-@1821 kind:data(any) addr:0x022b2ccc local
-@1820 kind:data(any) addr:0x022b2cdc local
-@1822 kind:data(any) addr:0x022b2cec local
+@1854 kind:data(any) addr:0x022b2ccc local
+@1853 kind:data(any) addr:0x022b2cdc local
+@1855 kind:data(any) addr:0x022b2cec local
 @974 kind:data(any) addr:0x022b2cfc local
 @975 kind:data(any) addr:0x022b2d04 local
 @1086 kind:data(any) addr:0x022b2d10 local

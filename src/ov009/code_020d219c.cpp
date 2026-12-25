@@ -1,5 +1,5 @@
 #include "ov009/code_020d219c.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "main/code_0205c3a4.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0200910c.h"
@@ -149,7 +149,6 @@ struct Unkov009_020d2580Y {
 extern s32 data_ov009_020d33c0[];
 extern s32 data_ov009_020d3fd4[];
 
-#include "main/code_02016000.h"
 #include "main/code_0205c3a4.h"
 void func_ov009_020d2580(struct Unkov009_020d2580Z *a0) {
     s32 v1;

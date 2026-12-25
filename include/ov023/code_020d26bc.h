@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov023/code_020d1a58.h"
 #include "main/code_02005e20.h"
 #include "main/code_02010000.h"
 #include "main/code_02012314.h"
@@ -8,23 +9,13 @@
 struct Unkov023_020d2f58;
 struct Unk01ff8050B;
 struct Unkov023_020d2654;
-struct Unkov023_020d3288B;
-
-class CWaterState {
-public:
-    virtual void func_v0(struct Unkov023_020d2654 *a1) = 0;
-    virtual void func_v1() = 0;
-    virtual void func_v2() = 0;
-    virtual void func_v3() = 0;
-    virtual void func_v4() = 0;
-};
 
 class CWaterInfoState : public CWaterState {
 public:
     CWaterInfoState();
     ~CWaterInfoState();
     virtual void func_v0(struct Unkov023_020d2654 *a1);
-    virtual void func_v1();
+    virtual void func_v1(struct Unkov023_020d2654 *a1);
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();
@@ -36,12 +27,12 @@ public:
     /* 278 */ s32 mUnk_278;
 };
 
-class CWaterGameOverState {
+class CWaterGameOverState : public CWaterState {
 public:
     CWaterGameOverState();
     ~CWaterGameOverState();
-    virtual void func_v0();
-    virtual void func_v1(struct Unkov023_020d3288B *a1);
+    virtual void func_v0(struct Unkov023_020d2654 *a1);
+    virtual void func_v1(struct Unkov023_020d2654 *a1);
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();

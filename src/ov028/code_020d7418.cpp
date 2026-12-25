@@ -10,14 +10,13 @@
 #include "main/code_0200da64.h"
 #include "main/code_0200e724.h"
 #include "main/code_02012314.h"
-#include "main/code_02014748.h"
-#include "main/code_02015418.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02016094.h"
 #include "main/code_02020bd4.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02053fac.h"
 #include "main/code_02062d28.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "main/code_020667e0.h"
 #include "ov002/code_020d2f50.h"
 #include "ov028/code_020d1b80_ov028.h"
@@ -26,7 +25,6 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_02010000.h"
 #include "registers.h"
-#include "main/code_02065000.h"
 
 static inline void func_ov028_020d7418_inline(struct Unkov028_020d7418B *a0, s16 a1, s16 a2) {
     if (a0) {

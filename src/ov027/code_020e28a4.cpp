@@ -8,7 +8,7 @@
 #include "main/code_02016d6c.h"
 #include "ov027/code_020de078.h"
 #include "ov027/code_020e3550_ov027.h"
-#include "ov027/code_020e8844.h"
+#include "ov027/code_020e7c50.h"
 #include "string.h"
 #include "ov027/code_020db65c_types.h"
 
@@ -229,7 +229,7 @@ struct Unkov027_020e2c8c_2 {
     /* 2c */ s32 mUnk_2c;
 };
 
-// non-matching: order: 86 words differ (first +0x10)
+// non-matching: order
 struct Unkov027_020e2c8c_2 *func_ov027_020e2c8c(struct Unkov027_020e2c8c_2 *a0, s32 a1) {
     a0->mUnk_0c = a1;
     switch (a1) {

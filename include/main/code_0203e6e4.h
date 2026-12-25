@@ -10,13 +10,13 @@
 #include "main/code_0200ce30.h"
 #include "main/code_0200da64.h"
 #include "main/code_02012314.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_020179ac.h"
 #include "ov008/code_020d00c0.h"
-#include "ov010/code_020d0570.h"
+#include "ov010/code_020d00c0_ov010.h"
 #include "ov011/code_020d0454.h"
-#include "ov017/code_020d00c0.h"
+#include "ov017/code_020d00c0_ov017.h"
 #include "ov018/code_020d00c0.h"
 #include "ov027/code_020db65c_types.h"
 #include "ov021/code_020d0be4.h"
@@ -284,33 +284,6 @@ public:
     /* 2480 */ s32 mUnk_2480;
 };
 
-struct Unk0203ed84;
-
-class CFieldCaptureLine : public CDrawable {
-public:
-    CFieldCaptureLine() : mUnk_c08(0), mUnk_c10(0x400000), mUnk_c14(0x3ff) {
-        mUnk_04 = 0x7fffffff;
-    }
-    virtual ~CFieldCaptureLine();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-
-    /* 00c */ u8 pad_0c[0xbfc];
-    /* c08 */ s32 mUnk_c08;
-    /* c0c */ u8 pad_c0c[0x4];
-    /* c10 */ s32 mUnk_c10;
-    /* c14 */ u16 mUnk_c14;
-    /* c16 */ u8 pad_c16[0xa];
-    /* c20 */ struct Unk0203ed84 *mUnk_c20;
-    /* c24 */ s32 mUnk_c24;
-    /* c28 */ s32 mUnk_c28;
-    /* c2c */ s32 mUnk_c2c;
-    /* c30 */ s32 mUnk_c30;
-    /* c34 */ s32 mUnk_c34;
-    /* c38 */ s32 mUnk_c38;
-    /* c3c */ s32 mUnk_c3c;
-};
-
 class CSignMemoScene : public CScene {
 public:
     CSignMemoScene();
@@ -327,7 +300,7 @@ public:
     virtual void func_v15();
     virtual void func_v16();
 
-    /* 10 */ CSignMemoInputState *mUnk_10;
+    /* 10 */ class CSignMemoState *mUnk_10;
     /* 14 */ struct Unkov030_020d06dc *mUnk_14;
 };
 

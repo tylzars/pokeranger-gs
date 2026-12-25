@@ -13,7 +13,6 @@
 #include "main/code_0205c43c.h"
 #include "main/code_0205dd9c.h"
 #include "main/code_02062d28.h"
-#include "main/code_02063a0c.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d7cb4.h"
 #include "ov002/code_020d8404_ov002.h"
@@ -533,7 +532,7 @@ struct Unkov002_0211d084U {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs, order: 9 words differ (first +0x18)
+// non-matching: regs, order
 s32 func_ov002_0211d084(struct Unkov002_0211d084Z *a0) {
     s32 v1;
     struct Unkov002_0211d084X *v2;
@@ -797,11 +796,11 @@ struct Unk020bd508_3 {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: regs, order: 3 words differ (first +0x14)
+// non-matching: regs, order
 static inline s32 twice(u8 v) {
     return v << 1;
 }
-// non-matching: regs: 2 words differ (first +0x38)
+// non-matching: regs
 s32 func_ov002_0211d34c(s32 *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;

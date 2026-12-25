@@ -46,7 +46,7 @@ public:
     virtual void func_v3();
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);
 
-    /* 200 */ UnkStruct_0204f158 mUnk_200;
+    /* 200 */ CActorIcon mUnk_200;
     /* 5d8 */ s32 mUnk_5d8;
     /* 5dc */ s32 mUnk_5dc;
     /* 5e0 */ u16 mUnk_5e0;

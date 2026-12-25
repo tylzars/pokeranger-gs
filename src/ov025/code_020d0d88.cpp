@@ -12,7 +12,7 @@
 #include "main/code_0204f230.h"
 #include "main/code_02053fac.h"
 #include "main/code_02062d28.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "main/code_020667e0.h"
 #include "ov025/code_020d00c0_ov025.h"
 #include "ov025/code_020d1a34_ov025.h"
@@ -22,7 +22,6 @@
 #include "unk_virtuals.h"
 #include "main/code_0200e724.h"
 #include "main/code_0204f000.h"
-#include "main/code_02065000.h"
 #include "code_02070dfc.h"
 
 struct Unkov025_020d1fc8 data_ov025_020d2b50;
@@ -1115,7 +1114,7 @@ void func_ov025_020d17a8(CDoubleScreenObject *a0) {
 }
 
 void CDoubleScreenObject::func_v2(s32 a1) {
-    UnkStruct_0204f158 *v1;
+    CActorIcon *v1;
     s32 v2;
     s32 v3;
 
@@ -1144,7 +1143,7 @@ void CDoubleScreenObject::func_v2(s32 a1) {
             break;
     }
     func_0201046c(a1);
-    v1 = (UnkStruct_0204f158 *) ((u8 *) this + 0x200);
+    v1 = (CActorIcon *) ((u8 *) this + 0x200);
     v1->func_v0(a1);
     func_ov025_020d1d78();
     func_ov025_020d1e00();

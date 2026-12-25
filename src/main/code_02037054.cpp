@@ -1,7 +1,7 @@
 #include "main/code_02037054.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fe8.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02022580.h"
 #include "main/code_02025fc4.h"
 #include "main/code_02028e3c.h"
@@ -15,7 +15,7 @@
 
 typedef s32 (*FN)(...);
 
-// non-matching: size: 40 bytes smaller (0x190 vs 0x1b8); 62 words differ (first +0x4)
+// non-matching: size
 void CEnvEffMassEmitter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 a0 = (s32) this;
     s32 b1 = (s32) a1;
@@ -186,7 +186,7 @@ static inline u16 func_020374e8_inline(s32 a0) {
     return (data_020c20bc.mUnk_00 >> 16) * max >> 16;
 }
 
-// non-matching: regs: 12 words differ, the angle v1 r4 vs r3 and the counter v3 r3 vs r4
+// non-matching: regs
 void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
     s32 v2;
     s32 v3;
@@ -486,7 +486,7 @@ struct Unk02037b38 {
     /* 330 */ struct Unk020293ecB mUnk_330[5];
 };
 
-// non-matching: regs: 7 words differ
+// non-matching: regs
 void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     struct Unk02037b38 *v3;
     struct Unk02037b38 *v1 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x24);

@@ -118,72 +118,72 @@ struct UnkStruct_020126e4 {
     /* 8c */ s32 mUnk_8c;
 };
 
-class UnkStruct_020a28f4 : public CDrawable {
-public:
-    UnkStruct_020a28f4(CActor *a1)
-        : mUnk_0c(a1), mUnk_10(0), mUnk_14(0), mUnk_18(0x1000), mUnk_1c(0x1000), mUnk_20(0x1f), mUnk_21(-1), mUnk_2c(0),
-          mUnk_30(0), mUnk_34(0), mUnk_38(0x7fff), mUnk_3a(0x7fff), mUnk_3c(0), mUnk_89(0), mUnk_8a(0) {
-        mUnk_22 = 0;
-        mUnk_24 = data_0209cb44[(mUnk_22 >> 4) * 2];
-        mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
-        for (s32 i = 0; i < 8; i++) {
-            mUnk_40[i] = 0;
-            mUnk_60[i] = 0;
-        }
-        func_02011524();
-    }
-    virtual ~UnkStruct_020a28f4() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-    void func_ov003_0210a200_inline(u16 a1) {
-        mUnk_22 = a1;
-        mUnk_24 = data_0209cb44[(mUnk_22 >> 4) * 2];
-        mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
-    }
-    void func_02011524();
-    void func_02011544(s32 a1);
-    void func_02011558();
-    void func_02011568(s32 a1);
-    void func_0201157c();
-    void func_02011598(s32 a1, s32 a2, s32 a3, void *a4, void *a5, s32 a6);
-
-    inline void func_02011524_inline(s32 a1) {
-        mUnk_22 = a1;
-        mUnk_24 = data_0209cb44[(mUnk_22 >> 4) * 2];
-        mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
-    }
-
-    /* 0c */ CActor *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ s8 mUnk_21;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40[8];
-    /* 60 */ s32 mUnk_60[8];
-    /* 80 */ u8 mUnk_80;
-    /* 81 */ u8 mUnk_81;
-    /* 82 */ u8 mUnk_82;
-    /* 83 */ u8 pad_83[0x1];
-    /* 84 */ u16 mUnk_84;
-    /* 86 */ u16 mUnk_86;
-    /* 88 */ u8 mUnk_88;
-    /* 89 */ u8 mUnk_89;
-    /* 8a */ u8 mUnk_8a;
-};
-
 class CActor {
 public:
+    class CDrawImp : public CDrawable {
+    public:
+        CDrawImp(CActor *a1)
+            : mUnk_0c(a1), mUnk_10(0), mUnk_14(0), mUnk_18(0x1000), mUnk_1c(0x1000), mUnk_20(0x1f), mUnk_21(-1), mUnk_2c(0),
+              mUnk_30(0), mUnk_34(0), mUnk_38(0x7fff), mUnk_3a(0x7fff), mUnk_3c(0), mUnk_89(0), mUnk_8a(0) {
+            mUnk_22 = 0;
+            mUnk_24 = data_0209cb44[(mUnk_22 >> 4) * 2];
+            mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
+            for (s32 i = 0; i < 8; i++) {
+                mUnk_40[i] = 0;
+                mUnk_60[i] = 0;
+            }
+            func_02011524();
+        }
+        virtual ~CDrawImp() {}
+        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+        void func_ov003_0210a200_inline(u16 a1) {
+            mUnk_22 = a1;
+            mUnk_24 = data_0209cb44[(mUnk_22 >> 4) * 2];
+            mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
+        }
+        void func_02011524();
+        void func_02011544(s32 a1);
+        void func_02011558();
+        void func_02011568(s32 a1);
+        void func_0201157c();
+        void func_02011598(s32 a1, s32 a2, s32 a3, void *a4, void *a5, s32 a6);
+
+        inline void func_02011524_inline(s32 a1) {
+            mUnk_22 = a1;
+            mUnk_24 = data_0209cb44[(mUnk_22 >> 4) * 2];
+            mUnk_28 = data_0209cb44[(mUnk_22 >> 4) * 2 + 1];
+        }
+
+        /* 0c */ CActor *mUnk_0c;
+        /* 10 */ s32 mUnk_10;
+        /* 14 */ s32 mUnk_14;
+        /* 18 */ s32 mUnk_18;
+        /* 1c */ s32 mUnk_1c;
+        /* 20 */ u8 mUnk_20;
+        /* 21 */ s8 mUnk_21;
+        /* 22 */ u16 mUnk_22;
+        /* 24 */ s32 mUnk_24;
+        /* 28 */ s32 mUnk_28;
+        /* 2c */ s32 mUnk_2c;
+        /* 30 */ s32 mUnk_30;
+        /* 34 */ s32 mUnk_34;
+        /* 38 */ u16 mUnk_38;
+        /* 3a */ u16 mUnk_3a;
+        /* 3c */ s32 mUnk_3c;
+        /* 40 */ s32 mUnk_40[8];
+        /* 60 */ s32 mUnk_60[8];
+        /* 80 */ u8 mUnk_80;
+        /* 81 */ u8 mUnk_81;
+        /* 82 */ u8 mUnk_82;
+        /* 83 */ u8 pad_83[0x1];
+        /* 84 */ u16 mUnk_84;
+        /* 86 */ u16 mUnk_86;
+        /* 88 */ u8 mUnk_88;
+        /* 89 */ u8 mUnk_89;
+        /* 8a */ u8 mUnk_8a;
+    };
+
     CActor()
         : mUnk_04_0(0), mUnk_04_1(0), mUnk_08(-1), mUnk_0c(0), mUnk_10(0), mUnk_14(0x1000), mUnk_18(-1), mUnk_1c(0),
           mUnk_120(0), mUnk_124(0), mUnk_128(0), mUnk_12c(0), mUnk_130(0), mUnk_13c(0x1f), mUnk_144(1), mUnk_148(this) {
@@ -264,7 +264,7 @@ public:
     /* 13c */ s32 mUnk_13c;
     /* 140 */ u8 pad_140[0x4];
     /* 144 */ s32 mUnk_144;
-    /* 148 */ UnkStruct_020a28f4 mUnk_148;
+    /* 148 */ CDrawImp mUnk_148;
 };
 
 struct UnkStruct_020507c0B {

@@ -13,7 +13,7 @@
 #include "main/code_0205167c.h"
 #include "main/code_02053fac.h"
 #include "main/code_02062d28.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "main/code_020667e0.h"
 #include "ov002/code_020ef150.h"
 #include "ov025/code_020d00c0_ov025.h"
@@ -28,7 +28,6 @@
 #include "unk_virtuals.h"
 #include "main/code_02003060.h"
 #include "fixed_arctangent.h"
-#include "main/code_02065000.h"
 
 const u8 data_ov025_020d2634[4] = {0, 1, 0, 1};
 const u8 data_ov025_020d264c[24] = {0x80, 0, 0x80, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 2, 0, 2, 2, 0, 0, 4, 0, 4, 3, 0};

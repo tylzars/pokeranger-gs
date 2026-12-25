@@ -28,7 +28,6 @@
 #include "ov023/code_020d59f4.h"
 #include "main/code_0205787c.h"
 #include "main/code_02023108.h"
-#include "main/code_020652dc.h"
 #include "ov023/code_020d1a58.h"
 #include "main/code_0200e724.h"
 #include "ov023/code_020d641c_ov023.h"
@@ -761,7 +760,7 @@ struct Unk020bd504 {
 
 extern const u8 data_ov023_020d8878[];
 
-// non-matching: regs: 16 words differ (first +0x8)
+// non-matching: regs
 void func_ov023_020d08c0(struct Unkov023_020d9470_3 *a0) {
     s32 v1;
     struct Unkov023_020d08c0_3 *v2;

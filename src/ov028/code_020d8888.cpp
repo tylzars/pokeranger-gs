@@ -11,7 +11,6 @@
 #include "main/code_02012314.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02062d28.h"
-#include "main/code_02063a0c.h"
 #include "ov002/code_020d2f50.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "ov028/code_020d41a8.h"
@@ -970,10 +969,10 @@ void func_ov028_020d8a0c(struct Unkov028_020d8a0c *a0, struct Unkov028_020d8a0cB
     }
 }
 
-void CDemoSignState::func_v5(s32 a1) {
+void CDemoSignState::func_v5(struct Unkov028_020d8fd8Z *a1) {
     ((CTutorialManage *) &data_020c15a8)->func_02063264();
-    func_0200e978(&((struct Unkov028_020d8e0cZ *) a1)->mUnk_17c);
-    func_ov028_020d42a8((struct Unkov028_020d42a8 *) ((struct Unkov028_020d8e0cZ *) a1)->mUnk_1d8);
+    func_0200e978(&a1->mUnk_17c);
+    func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
 }
 
 void CDemoSignState::func_v3() {
@@ -1130,7 +1129,7 @@ void func_ov028_020d8d04(struct Unkov028_020d8d04 *a0, struct Unkov028_020d8d04B
     }
 }
 
-void CDemoWaterState::func_v5(struct Unkov028_020d8e0cZ *a1) {
+void CDemoWaterState::func_v5(struct Unkov028_020d8fd8Z *a1) {
     func_ov028_020d63a8(&mUnk_0c);
     func_0200e978(&a1->mUnk_17c);
     func_ov028_020d42a8((struct Unkov028_020d42a8 *) a1->mUnk_1d8);
@@ -1381,7 +1380,7 @@ void func_ov028_020d9108(struct Unkov028_020d9108 *a0, struct Unkov028_020d9108B
     }
 }
 
-void CDemoTitleState::func_v5() {}
+void CDemoTitleState::func_v5(struct Unkov028_020d8fd8Z *a1) {}
 
 void CDemoTitleState::func_v3() {}
 

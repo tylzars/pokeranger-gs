@@ -82,7 +82,7 @@ public:
     virtual void func_v3();
 
     /* 33c */ s32 mUnk_33c;
-    /* 340 */ UnkStruct_0204f158 mUnk_340;
+    /* 340 */ CActorIcon mUnk_340;
     /* 718 */ s32 mUnk_718;
     /* 71c */ s32 mUnk_71c;
     /* 720 */ s32 mUnk_720;

@@ -8,7 +8,7 @@
 #include "main/code_02055370.h"
 #include "ov003/code_020ea688.h"
 #include "unk_virtuals.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "ov003/code_020f752c.h"
 #include "main/code_0200e724.h"
 #include "main/code_02041f14.h"

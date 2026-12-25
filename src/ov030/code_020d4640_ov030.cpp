@@ -2,7 +2,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_0200ab40.h"
 #include "main/code_02012314.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 #include "main/code_0201f814.h"
 #include "main/code_0202068c.h"
 #include "main/code_0203e6e4.h"
@@ -52,7 +52,7 @@ struct Unk020aa714_7 {
     /* 38 */ s32 mUnk_38;
 };
 
-void func_ov030_020d4640(void) {
+void CSignMemoOverwriteState::func_v17() {
     UnkStruct_020aa770 *v1;
     CBGText *v3;
     s32 v5;
@@ -79,7 +79,7 @@ void func_ov030_020d4640(void) {
     delete v3;
 }
 
-UnkStruct_020d4054::~UnkStruct_020d4054() {}
+CSignMemoOverwriteState::~CSignMemoOverwriteState() {}
 
 CSignMemoRegisterState::CSignMemoRegisterState() {}
 
@@ -306,7 +306,7 @@ CSignMemoObject::CSignMemoObject() {
 CSignMemoObject::~CSignMemoObject() {}
 
 void func_ov030_020d4fa0(struct Unkov030_020d4fa0Z *a0) {
-    ((UnkStruct_020b6d20 *) a0)->func_0203eac0();
+    ((CFieldCaptureLine *) a0)->func_0203eac0();
     a0->mUnk_c14 = 0x7fff;
     a0->mUnk_04 = 0x1000;
 }

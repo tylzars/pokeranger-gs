@@ -749,7 +749,7 @@ struct Unkov023_020d5b84Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched: 9 words differ (first +0x64)
+// non-matching: regs, sched
 static inline s32 func_ov023_020d5b84_inline(struct Unk0201071c_2 *a0) {
     return a0->mUnk_4c;
 }
@@ -807,7 +807,7 @@ void func_ov023_020d5c8c(struct Unkov023_020d5c8c *a0) {
     v1->mUnk_1d8 = v1->mUnk_1d8 & ~4;
 }
 
-// non-matching: order: 15 words differ (first +0x2c)
+// non-matching: order
 void func_ov023_020d5ca0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -861,7 +861,7 @@ struct Unkov023_020d5d44B {
     /* 04 */ s32 mUnk_04;
 };
 
-s32 UnkStruct_020d9184::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CWaterActor::CDrawBlur::func_v2(s32 a1, struct Unk020291bcB *a2) {
     struct Unkov023_020d5d44 *a0 = (struct Unkov023_020d5d44 *) this;
     s32 v1;
     s32 v2;
@@ -920,9 +920,8 @@ static inline void func_ov023_020d5d88_inline3(s32 a0, s32 a1) {
     reg_G3_POLYGON_ATTR = a0 << 0x18 | 0xc0 | a1 << 0x10;
 }
 
-// non-matching: regs, order: the entry pointer at +0x3c: r1 vs r2; the three str at +0x6c: r1, r2, r3 vs r2, r3, r1;
-// the shift at +0x88..0xa4: ldr after cmp vs ldr before cmp; the alpha ldr at +0xc0: after orr vs before orr
-void UnkStruct_020d9184::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+// non-matching: regs, order
+void CWaterActor::CDrawBlur::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unkov023_020d5d88C *a0 = (struct Unkov023_020d5d88C *) this;
     struct Unkov023_020d5d88B *v2;
     s32 i;
@@ -1014,7 +1013,7 @@ struct Unk0209cb44_8 {
     /* 02 */ s16 mUnk_02[1];
 };
 
-// non-matching: regs, order: 45 words differ (first +0x8)
+// non-matching: regs, order
 void func_ov023_020d5fcc(struct Unkov023_020d5fcc_2 *a0) {
     struct Unkov023_020d5fccB_2 *v1;
     s32 v2;
@@ -1099,7 +1098,7 @@ struct Unkov023_020d6160Z {
     /* 04 */ u16 mUnk_04;
 };
 
-// non-matching: regs, sched: 19 words differ (first +0x10)
+// non-matching: regs, sched
 void func_ov023_020d6160(struct Unkov023_020d6160 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
     struct Unkov023_020d6160Z *v2;

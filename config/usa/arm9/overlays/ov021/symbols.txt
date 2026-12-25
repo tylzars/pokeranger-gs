@@ -21,7 +21,7 @@ _Z19func_ov021_020d1eb4P17CNameEntryUsScene kind:function(arm,size=0x78) addr:0x
 _Z19func_ov021_020d1f2ci kind:function(arm,size=0x1cc) addr:0x020d1f2c
 _Z19func_ov021_020d20f8P18Unkov021_020d20f8Y kind:function(arm,size=0x290) addr:0x020d20f8
 data_ov021_020d2388 kind:data(any) addr:0x020d2388
-@2287 kind:data(any) addr:0x020d23a0 local
+@2382 kind:data(any) addr:0x020d23a0 local
 data_ov021_020d23c0 kind:data(any) addr:0x020d23c0
 data_ov021_020d23f0 kind:data(any) addr:0x020d23f0
 data_ov021_020d25fc kind:data(any) addr:0x020d25fc ambiguous

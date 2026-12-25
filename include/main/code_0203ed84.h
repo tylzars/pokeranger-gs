@@ -13,7 +13,6 @@ struct Unk0203f3fcZ;
 struct Unk0203f478B;
 struct Unk0203f4a8;
 struct Unk0203f5b8X;
-struct Unk0203f5b8Y;
 struct Unk020400f8B;
 
 struct Unk0203f0bcC {
@@ -166,22 +165,29 @@ struct Unk0203f5b8X {
     /* 1 */ u8 mUnk_01;
 };
 
-struct Unk0203f5b8Y {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ u8 mUnk_04;
+class CMapPlacementDataLayerBase {
+public:
+    virtual s32 func_v0() = 0;
+    virtual ~CMapPlacementDataLayerBase() {}
+    virtual s32 func_v3(u8 *a1) = 0;
+    virtual void func_v4() = 0;
+
+    /* 4 */ s32 mUnk_04;
 };
 
-class CMapPlacementDataLayerActor {
+class CMapPlacementDataLayerActor : public CMapPlacementDataLayerBase {
 public:
-    CMapPlacementDataLayerActor() : mUnk_04(0), mUnk_08(0) {}
+    CMapPlacementDataLayerActor() {
+        mUnk_04 = 0;
+        mUnk_08 = 0;
+    }
     virtual s32 func_v0() = 0;
     virtual ~CMapPlacementDataLayerActor() {
         func_v4();
     }
-    virtual s32 func_v3(struct Unk0203f5b8Y *a1) = 0;
+    virtual s32 func_v3(u8 *a1) = 0;
     virtual void func_v4();
 
-    /* 4 */ s32 mUnk_04;
     /* 8 */ struct Unk020400f8B *mUnk_08;
 };
 
@@ -271,7 +277,7 @@ struct Unk020a1e78_52 {
 
 s32 func_0203f0bc(struct Unk0203f0bc *a0, struct Unk0203f0bcB *a1);
 void func_0203f0f0(struct Unk0203f0bc *a0, s32 a1, s32 a2);
-s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, struct Unk0203f5b8Y *a1, struct Unk0203f5b8X *a2, s32 a3);
+s32 func_0203f5b8(CMapPlacementDataLayerActor *a0, u8 *a1, struct Unk0203f5b8X *a2, s32 a3);
 struct Unk0203f8f4Z *func_0203f870(struct Unk0203f8f4Z *a0);
 struct Unk0203f8f4Z *func_0203f898(struct Unk0203f8f4Z *a0);
 s32 func_0203f8b4(struct Unk0203f8f4Z *a0, s32 a1);

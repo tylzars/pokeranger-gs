@@ -18,14 +18,13 @@
 #include "ov003/code_02116654.h"
 #include "code_0206ac44.h"
 #include "array_delete.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "main/code_020667e0.h"
 #include "main/code_02020bd4.h"
 #include "unk_virtuals.h"
 #include "main/code_02010000.h"
 #include "registers.h"
 #include "ov003/code_02113810.h"
-#include "main/code_02065000.h"
 
 extern u8 data_020a29a4[];
 

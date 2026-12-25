@@ -285,9 +285,9 @@ void CCommuPokemonManage::func_v6(s32 a1) {}
 
 CCommuPokemonManage::~CCommuPokemonManage() {}
 
-static inline void func_ov002_0210cd90_inline(UnkStruct_0204ba58 *a) {
+static inline void func_ov002_0210cd90_inline(CCommuIcon *a) {
     if (a) {
-        func_0204ba88((struct Unk0204ba88Y *) a);
+        a->~CCommuIcon();
         func_0200119c(a);
     }
 }

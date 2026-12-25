@@ -5,10 +5,10 @@
 
 struct Unk0204f230;
 
-class UnkStruct_0204f158 {
+class CActorIcon {
 public:
-    UnkStruct_0204f158();
-    ~UnkStruct_0204f158();
+    CActorIcon();
+    ~CActorIcon();
     virtual void func_v0(s32 a1);
 
     /* 004 */ CActor mUnk_04[2];

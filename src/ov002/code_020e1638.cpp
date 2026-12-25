@@ -5,7 +5,7 @@
 #include "main/code_02022580.h"
 #include "ov002/code_020d3a54.h"
 #include "main/code_020218b4.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "main/code_0201071c.h"
 #include "unk_virtuals.h"
 #include "ov002/code_02105590.h"

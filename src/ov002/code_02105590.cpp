@@ -12,7 +12,7 @@
 #include "ov002/code_0210496c.h"
 #include "main/code_02020bd4.h"
 #include "code_02076ecc.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "main/code_020667e0.h"
 #include "code_02094ec4.h"
 #include "array_delete.h"

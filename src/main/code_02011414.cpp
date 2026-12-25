@@ -136,12 +136,12 @@ void func_02011558(struct Unk020114d4 *a0) {
     a0->mUnk_3c = a0->mUnk_3c & ~1;
 }
 
-void UnkStruct_020a28f4::func_02011568(s32 a1) {
+void CActor::CDrawImp::func_02011568(s32 a1) {
     mUnk_3c = mUnk_3c | 0x10;
     mUnk_38 = a1;
 }
 
-void UnkStruct_020a28f4::func_0201157c() {
+void CActor::CDrawImp::func_0201157c() {
     mUnk_3c = mUnk_3c & ~0x10;
     mUnk_38 = 0x7fff;
 }

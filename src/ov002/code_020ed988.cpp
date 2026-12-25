@@ -13,7 +13,7 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_020f7514.h"
-#include "main/code_020652dc.h"
+#include "main/code_020646d4.h"
 #include "ov002/code_020d3a54.h"
 #include "main/code_02003060.h"
 #include "ov002/code_020ebfe0.h"

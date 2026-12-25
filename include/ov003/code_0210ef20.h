@@ -50,22 +50,22 @@ struct Unk020106e8 {
     /* 1e4 */ struct Unk0207178c mUnk_1e4;
 };
 
-class UnkStruct_0211d48c : public CDrawable {
-public:
-    UnkStruct_0211d48c(CActor *a1) : mUnk_0c((struct Unkov003_0210f664B *) a1) {}
-    virtual ~UnkStruct_0211d48c() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-
-    /* 0c */ struct Unkov003_0210f664B *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unkov003_0210f614B *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
 class CSkyEnvEffect : public CActor {
 public:
+    class CDrawPers : public CDrawable {
+    public:
+        CDrawPers(CActor *a1) : mUnk_0c((struct Unkov003_0210f664B *) a1) {}
+        virtual ~CDrawPers() {}
+        virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
+        virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
+
+        /* 0c */ struct Unkov003_0210f664B *mUnk_0c;
+        /* 10 */ s32 mUnk_10;
+        /* 14 */ s32 mUnk_14;
+        /* 18 */ struct Unkov003_0210f614B *mUnk_18;
+        /* 1c */ s32 mUnk_1c;
+    };
+
     CSkyEnvEffect() : mUnk_1e0(0), mUnk_1f0(0), mUnk_1f4(this) {}
     virtual ~CSkyEnvEffect();
     virtual void func_v2(s32 a1);
@@ -75,7 +75,7 @@ public:
     /* 1e0 */ s32 mUnk_1e0;
     /* 1e4 */ u8 pad_1e4[0xc];
     /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ UnkStruct_0211d48c mUnk_1f4;
+    /* 1f4 */ CDrawPers mUnk_1f4;
     /* 214 */ u8 pad_214[0x4];
 };
 

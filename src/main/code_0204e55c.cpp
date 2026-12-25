@@ -616,7 +616,7 @@ s32 func_0204eff4(struct Unk0204efdc *a0) {
     return a0->mUnk_04;
 }
 
-UnkStruct_0204f158::UnkStruct_0204f158() {
+CActorIcon::CActorIcon() {
     for (s32 i = 0; i < 2; i++) {
         mUnk_04[i].func_v7();
     }
@@ -633,6 +633,6 @@ UnkStruct_0204f158::UnkStruct_0204f158() {
     mUnk_3d4 = 0;
 }
 
-UnkStruct_0204f158::~UnkStruct_0204f158() {
+CActorIcon::~CActorIcon() {
     func_0204f340((struct Unk0204f1f8_20 *) this);
 }

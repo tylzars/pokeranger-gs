@@ -87,7 +87,16 @@ struct Unk0205e8b0Y {
     /* c */ s32 mUnk_0c;
 };
 
-class CBGText {
+class CTextBase {
+public:
+    virtual ~CTextBase() {}
+    virtual void func_v2(s32 a1) = 0;
+    virtual void func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) = 0;
+    virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) = 0;
+    virtual void func_v5(s32 a1, s32 a2, s32 a3) = 0;
+};
+
+class CBGText : public CTextBase {
 public:
     CBGText();
     virtual ~CBGText();

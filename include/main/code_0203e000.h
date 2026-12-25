@@ -5,12 +5,12 @@
 
 struct Unk02010668;
 
-class UnkStruct_020b6d20 : public CDrawable {
+class CFieldCaptureLine : public CDrawable {
 public:
-    UnkStruct_020b6d20() : mUnk_c08(0), mUnk_c10(0x400000), mUnk_c14(0x3ff) {
+    CFieldCaptureLine() : mUnk_c08(0), mUnk_c10(0x400000), mUnk_c14(0x3ff) {
         mUnk_04 = 0x7fffffff;
     }
-    virtual ~UnkStruct_020b6d20();
+    virtual ~CFieldCaptureLine();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     void func_0203eac0();
@@ -28,4 +28,4 @@ public:
     /* c24 */ s32 mUnk_c24;
 };
 
-extern UnkStruct_020b6d20 data_020b6d20;
+extern CFieldCaptureLine data_020b6d20;

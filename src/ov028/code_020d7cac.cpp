@@ -429,7 +429,7 @@ void func_ov028_020d84cc(struct Unkov028_020d84cc *a0, struct Unkov028_020d84ccB
     }
 }
 
-void CDemoLogoState::func_v5() {}
+void CDemoLogoState::func_v5(struct Unkov028_020d8fd8Z *a1) {}
 
 void CDemoLogoState::func_v3() {}
 

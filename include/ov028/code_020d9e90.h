@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov028/code_020dd2bc.h"
 #include "ov028/code_020d8888.h"
 
 struct Unkov028_020da8f4Z;
@@ -17,13 +18,13 @@ struct Unkov028_020da8ac;
 struct Unkov028_020da964;
 struct Unkov028_020daed0;
 
-class CDemoErrorState {
+class CDemoErrorState : public CDemoState {
 public:
     CDemoErrorState();
     ~CDemoErrorState();
-    virtual void func_v0(struct Unkov028_020d233c *a1);
-    virtual void func_v1(void *a1);
-    virtual void func_v2();
+    virtual void func_v0(struct Unkov028_020d8fd8Z *a1);
+    virtual void func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2);
+    virtual void func_v2(struct Unkov028_020d8fd8Z *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(struct Unkov028_020d8fd8Z *a1);

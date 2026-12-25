@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "types.h"
 
 struct Unk0205f6d4 {

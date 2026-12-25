@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02012314.h"
 #include "ov002/code_020f22d8.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unkov002_020ed510_2;
 class CFieldTargetObject;
@@ -15,7 +16,7 @@ struct Unkov002_020ecd9cW;
 struct Unkov002_020ecd9cX;
 struct Unkov002_020ed510;
 
-class CFieldTargetObjectManage : public CActorManage {
+class CFieldTargetObjectManage : public CFieldActorManage {
 public:
     using CActorManage::func_v3;
     virtual ~CFieldTargetObjectManage();

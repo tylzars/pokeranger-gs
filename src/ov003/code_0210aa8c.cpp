@@ -35,7 +35,7 @@ s32 func_ov003_0210aaa8(s32 a0) {
     return a0;
 }
 
-UnkStruct_0210aaec::UnkStruct_0210aaec() {
+CSkyActorIcon::CSkyActorIcon() {
     for (s32 i = 0; i < 2; i++) {
         mUnk_04[i].func_v7();
     }
@@ -69,20 +69,20 @@ struct Unkov003_0210ab70 {
     /* 4d8 */ s32 mUnk_4d8;
 };
 
-UnkStruct_0210aaec::~UnkStruct_0210aaec() {
+CSkyActorIcon::~CSkyActorIcon() {
     func_ov003_0210ac00((struct Unkov003_0210ab70 *) this);
 }
 
 void func_ov003_0210aba8(void *a0, s32 a1, struct Unkov003_02111e08B *a2, s32 a3, s32 a4, s32 a5) {
     func_ov003_0210ac00((struct Unkov003_0210ab70 *) a0);
     *(s32 *) ((u8 *) a0 + 0x4b4) = (s32) a2;
-    func_ov003_0210abf0((UnkStruct_0210aaec *) a0, a3, a4, a5);
+    func_ov003_0210abf0((CSkyActorIcon *) a0, a3, a4, a5);
     *(s32 *) ((u8 *) a0 + 0x4b8) = a1;
     *(s32 *) ((u8 *) a0 + 0x134) = 0xb01;
     *(s32 *) ((u8 *) a0 + 0x38c) = 0xb01;
 }
 
-void func_ov003_0210abf0(UnkStruct_0210aaec *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_0210abf0(CSkyActorIcon *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_4c0 = a1;
     a0->mUnk_4c8 = a3;
     a0->mUnk_4c4 = a2;
@@ -319,10 +319,9 @@ struct Unkov003_0210ad20T {
     /* 4d8 */ s32 mUnk_4d8;
 };
 
-s32 func_ov003_0210b238(...);
-s32 func_ov003_0210b2c8(...);
 
-void func_ov003_0210ad20(struct Unkov003_0210ad20T *a0, s32 a1) {
+void CSkyActorIcon::func_v0(s32 a1) {
+    struct Unkov003_0210ad20T *a0 = (struct Unkov003_0210ad20T *) this;
     s32 v1;
     s32 v2;
     struct Unkov003_0210ad20Y *v3;
@@ -359,22 +358,22 @@ void func_ov003_0210ad20(struct Unkov003_0210ad20T *a0, s32 a1) {
     v14 = a0->mUnk_4bc;
     switch (v14) {
         case 0:
-            ((s32(*)(...)) func_ov003_0210af2c)(a0, a1);
+            ((s32(*)(...)) ::func_ov003_0210af2c)(a0, a1);
             break;
         case 1:
-            ((s32(*)(...)) func_ov003_0210afcc)(a0, a1);
+            ((s32(*)(...)) ::func_ov003_0210afcc)(a0, a1);
             break;
         case 2:
-            ((s32(*)(...)) func_ov003_0210b02c)(a0, a1);
+            ((s32(*)(...)) ::func_ov003_0210b02c)(a0, a1);
             break;
         case 3:
-            ((s32(*)(...)) func_ov003_0210b0e4)(a0, a1);
+            ((s32(*)(...)) ::func_ov003_0210b0e4)(a0, a1);
             break;
         case 4:
-            func_ov003_0210b238(a0, a1);
+            func_ov003_0210b238(a1);
             break;
         case 5:
-            func_ov003_0210b2c8(a0, a1);
+            func_ov003_0210b2c8(a1);
             break;
     }
     a0->mUnk_4d8 = a0->mUnk_4d8 + a1;
@@ -407,7 +406,7 @@ struct Unkov003_0210af2cB_2 {
     /* 214 */ s32 mUnk_214;
 };
 
-// non-matching: regs: 7 words differ (first +0x34)
+// non-matching: regs
 void func_ov003_0210af2c(struct Unkov003_0210af2c *a0) {
     s32 v1;
     s32 v2;
@@ -453,7 +452,7 @@ struct Unkov003_0210afccB {
     /* 214 */ s32 mUnk_214;
 };
 
-// non-matching: regs: 8 words differ (first +0x20)
+// non-matching: regs
 void func_ov003_0210afcc(struct Unkov003_0210afcc *a0) {
     s32 v1;
     s32 v2;
@@ -616,7 +615,7 @@ void func_ov003_0210b0e4(struct Unkov003_0210b0e4 *a0, s32 a1) {
     } while (v14 < 2);
 }
 
-void UnkStruct_0210aaec::func_ov003_0210b238(s32 a1) {
+void CSkyActorIcon::func_ov003_0210b238(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -643,7 +642,7 @@ void UnkStruct_0210aaec::func_ov003_0210b238(s32 a1) {
     (*(s32 *) ((u8 *) this + 0x168)) = (s32) (v7 >> 12);
 }
 
-void UnkStruct_0210aaec::func_ov003_0210b2c8(s32 a1) {
+void CSkyActorIcon::func_ov003_0210b2c8(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;

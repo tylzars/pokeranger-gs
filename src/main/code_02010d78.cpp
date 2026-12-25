@@ -43,7 +43,7 @@ static inline s32 func_v3_inline8(UnkStruct_02010d78 *a) {
     return a->mUnk_04;
 }
 
-void UnkStruct_020a28f4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CActor::CDrawImp::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 i;
     BOOL v1 = (mUnk_3c & 2) != 0;
     BOOL b1 = (mUnk_3c & 1) != 0;

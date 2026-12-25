@@ -582,7 +582,7 @@ void func_ov003_0210a90c(struct Unkov003_0210a90cZ *a0, struct Unkov003_0211e4dc
     func_02010668(a0, func_0200e9cc(a0->mUnk_224, a0->mUnk_218, a0->mUnk_21c, a0->mUnk_220, 0, 0, 0, 0, 0, 0), 0);
 }
 
-void Unkov003_0210a974::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6) {
+void CSkyActor::CDrawPers::func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, struct Unk0201071cF *a5, s32 a6) {
     mUnk_04 = a4;
     mUnk_10 = a1;
     mUnk_14 = a2;

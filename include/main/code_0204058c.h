@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02009e6c.h"
+#include "main/code_0203ed84.h"
 
 struct Unk020400b0_6;
 struct Unk020409c4W;
@@ -34,31 +35,37 @@ struct Unk020418ac {
     /* b4 */ s32 mUnk_b4;
 };
 
-class CMapPlacementDataLayerEventRect {
+class CMapPlacementDataLayerEventRect : public CMapPlacementDataLayerBase {
 public:
-    CMapPlacementDataLayerEventRect() : mUnk_04(0), mUnk_08(0) {}
+    CMapPlacementDataLayerEventRect() {
+        mUnk_04 = 0;
+        mUnk_08 = 0;
+    }
     virtual s32 func_v0();
     virtual ~CMapPlacementDataLayerEventRect() {
         func_v4();
     }
-    virtual s32 func_v3(s32 a1);
+    virtual s32 func_v3(u8 *a1);
     virtual void func_v4();
 
-    /* 4 */ s32 mUnk_04;
     /* 8 */ void *mUnk_08;
 };
 
-class CMapPlacementDataLayerFloorAttribute {
+class CMapPlacementDataLayerFloorAttribute : public CMapPlacementDataLayerBase {
 public:
-    CMapPlacementDataLayerFloorAttribute() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    CMapPlacementDataLayerFloorAttribute() {
+        mUnk_04 = 0;
+        mUnk_08 = 0;
+        mUnk_0c = 0;
+        mUnk_10 = 0;
+    }
     virtual s32 func_v0();
     virtual ~CMapPlacementDataLayerFloorAttribute() {
         func_v4();
     }
-    virtual s32 func_v3(s32 a1);
+    virtual s32 func_v3(u8 *a1);
     virtual void func_v4();
 
-    /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;

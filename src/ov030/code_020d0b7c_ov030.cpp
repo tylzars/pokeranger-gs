@@ -31,7 +31,7 @@
 #include "main/code_020218b4.h"
 
 // non-matching: size, frame
-void CSignMemoListState::func_v0(s32 a1) {
+void CSignMemoListState::func_v0(struct Unkov030_020d05e0 *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk0200e724Z *v3;
@@ -54,7 +54,7 @@ void CSignMemoListState::func_v0(s32 a1) {
     s32 v20;
     s32 v21;
 
-    v1 = a1;
+    v1 = (s32) a1;
     func_02074110();
     func_02074124();
     GX_SetBankForBG(2);
@@ -93,7 +93,7 @@ void CSignMemoListState::func_v0(s32 a1) {
                        0x5d0c) != 0;
         if (v12 == 1 && func_ov030_020d0968((u8 *) ((s32) data_ov030_020d5ed0), v7) >= 0) {
             func_ov030_020d51a8((struct Unkov030_020d4fa0Z *) (v10 + *(s32 *) ((u8 *) this + 0x1b1ec) * 0xd50));
-            ((UnkStruct_020b6d20 *) (v10 + *(s32 *) ((u8 *) this + 0x1b1ec) * 0xd50))->func_0203ead4(v6);
+            ((CFieldCaptureLine *) (v10 + *(s32 *) ((u8 *) this + 0x1b1ec) * 0xd50))->func_0203ead4(v6);
             *(s32 *) ((u8 *) this + *(s32 *) ((u8 *) this + 0x1b1ec) * 0xd50 + 0x1878) = 0x2aa;
             v13 = *(s32 *) ((u8 *) this + 0x1b1ec);
             v14 = v13 & 3;
@@ -104,7 +104,7 @@ void CSignMemoListState::func_v0(s32 a1) {
             func_ov030_020d5038((struct Unkov030_020d5038 *) (v10 + *(s32 *) ((u8 *) this + 0x1b1ec) * 0xd50),
                                 (struct Unkov030_020d5038B *) (v16 + 0x1f0c + v7 * 0x200),
                                 *(u8 *) ((u8 *) v16 + v7 + 0x5d0c));
-            ((UnkStruct_020d4054 *) (v10 + *(s32 *) ((u8 *) this + 0x1b1ec) * 0xd50))->func_ov030_020d5088();
+            func_ov030_020d5088((struct Unkov030_020d5088 *) (v10 + *(s32 *) ((u8 *) this + 0x1b1ec) * 0xd50));
             *(s32 *) ((u8 *) this + *(s32 *) ((u8 *) this + 0x1b1ec) * 0xd50 + 0x1918) = v8;
             func_ov030_020d5294((struct Unkov030_020d5294Y *) (v10 + *(s32 *) ((u8 *) this + 0x1b1ec) * 0xd50), v9, v8,
                                 v7);
@@ -129,7 +129,7 @@ void CSignMemoListState::func_v0(s32 a1) {
     func_ov030_020d1ad0(this);
     func_ov030_020d1ecc((struct Unkov030_020d1ecc *) this, *(s32 *) ((u8 *) this + 0x1b1fc) << 2);
     func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) ((s32) this + 0x10));
-    ((UnkStruct_020b6d20 *) ((s32) this + 0x10))->func_0203ead4(v6);
+    ((CFieldCaptureLine *) ((s32) this + 0x10))->func_0203ead4(v6);
     *(s32 *) ((u8 *) this + 0xc38) = 0x1000;
     if (*(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) +
                  *(s32 *) ((u8 *) this + *(s32 *) ((u8 *) this + 0x1b1f0) * 0xd50 + 0x188c) + 0x5d0c) != 0) {
@@ -139,7 +139,7 @@ void CSignMemoListState::func_v0(s32 a1) {
     *(s32 *) ((u8 *) this + 4) = 0;
 }
 
-void CSignMemoListState::func_v1(struct Unkov030_020d226cX *a1, s32 a2) {
+void CSignMemoListState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
     UnkStruct_020b61b0 *v1 = &data_020b61b0;
     s32 v3;
     u32 v4;
@@ -225,7 +225,7 @@ void CSignMemoListState::func_v1(struct Unkov030_020d226cX *a1, s32 a2) {
 typedef s32 (*FN)(...);
 s32 func_0202208c(...);
 
-void CSignMemoListState::func_v5() {
+void CSignMemoListState::func_v5(struct Unkov030_020d05e0 *a1) {
     u32 v4;
     s32 v3;
     u32 v2;

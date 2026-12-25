@@ -8,7 +8,7 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fe8.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0205167c.h"
 #include "ov002/code_020d2f50.h"
@@ -233,7 +233,7 @@ static inline void func_ov028_020d5250_inline(s32 x, s32 y, s32 z) {
     *(volatile s32 *) 0x4000470 = z;
 }
 
-s32 UnkStruct_020dd06c::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoObject::CDraw::func_v2(s32 a1, struct Unk020291bcB *a2) {
     struct Unkov028_020d5250 *a0 = (struct Unkov028_020d5250 *) this;
     s32 v1;
 
@@ -289,7 +289,7 @@ static inline void func_ov028_020d5294_inline(s32 light, s32 mode, s32 cull, s32
 }
 
 // non-matching: regs, sched
-void UnkStruct_020dd06c::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+void CDemoObject::CDraw::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unkov028_020d5294 *a0 = (struct Unkov028_020d5294 *) this;
     struct Unkov028_020d5294D *v1;
     struct Unkov028_020d5294G *v2;
@@ -595,7 +595,7 @@ void func_ov028_020d5664(struct Unkov028_020d5664 *a0, s32 a1, s32 a2, s32 a3, s
     a0->mUnk_1c = a5;
 }
 
-s32 UnkStruct_020dd108::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 CDemoActor::CDraw::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

@@ -2,7 +2,6 @@
 #include "code_0207233c.h"
 #include "main/code_02012fe8.h"
 #include "main/code_020646d4.h"
-#include "main/code_020652dc.h"
 #include "main/code_02066778.h"
 
 extern "C" s32 func_02065a80(void *a0, s32 a1);

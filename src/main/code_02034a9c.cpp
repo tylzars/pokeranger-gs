@@ -15,7 +15,7 @@
 #include "main/code_0202f9c8.h"
 #include "unk_virtuals.h"
 #include "registers.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 
 void CEnvEffectSnow::func_v27(s32 a1) {
     switch (mUnk_7c) {

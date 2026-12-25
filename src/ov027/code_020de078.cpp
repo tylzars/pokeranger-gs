@@ -22,7 +22,6 @@
 #include "ov027/code_020e3550_ov027.h"
 #include "ov027/code_020e4ac4.h"
 #include "ov027/code_020e7c50.h"
-#include "ov027/code_020e8844.h"
 #include "vram_bank_assign_reset_and_disable.h"
 #include "ov027/code_020d68c0.h"
 #include "main/code_02016d6c.h"

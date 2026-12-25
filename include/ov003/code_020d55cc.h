@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02060000.h"
 
@@ -13,6 +13,33 @@ struct Unkov003_020d56f4X;
 struct Unk02012f04B;
 struct Unk020a1e78;
 class CActor;
+// CUpperScreenBase of the capture overlay; it has its own name because the menu overlay defines the same methods.
+class UnkStruct_02112d98 {
+public:
+    UnkStruct_02112d98() : mUnk_04(0) {}
+    virtual ~UnkStruct_02112d98() {}
+    virtual void func_v2() {}
+    virtual void func_v3() {}
+    virtual void func_v4() {}
+    virtual s32 func_v5() {
+        return 0;
+    }
+    virtual void func_v6() {}
+    virtual s32 func_v7() {
+        return 0;
+    }
+    virtual void func_v8() {}
+    virtual void func_v9() {}
+    virtual void func_v10() {}
+    virtual void func_v11() {}
+    virtual void func_v12() {}
+    virtual s32 func_v13() {
+        return 1;
+    }
+
+    /* 04 */ s32 mUnk_04;
+};
+
 class CCaptureUpperNormalScreen;
 struct Unkov003_020d5604;
 struct Unk0200ac1c;
@@ -41,26 +68,6 @@ public:
     /* 08 */ s32 mUnk_08;
     /* 0c */ struct Unkov003_020d5eb8A *mUnk_0c;
     /* 10 */ struct Unkov003_020d5eb8A *mUnk_10;
-};
-
-class UnkStruct_02112d98 {
-public:
-    UnkStruct_02112d98() : mUnk_04(0) {}
-    virtual ~UnkStruct_02112d98() {}
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13();
-
-    /* 04 */ s32 mUnk_04;
 };
 
 class CCaptureUpperClearScreen : public UnkStruct_02112d98 {

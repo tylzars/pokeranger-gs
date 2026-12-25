@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0204b960.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02055f40.h"
 #include "ov002/code_020d8404_ov002.h"
@@ -48,18 +49,6 @@ public:
     /* 08 */ CCommuPlayerControl mUnk_08;
     /* 88 */ u8 mUnk_88;
     /* 8c */ s32 mUnk_8c;
-};
-
-class UnkStruct_0204ba58 {
-public:
-    UnkStruct_0204ba58();
-    virtual void func_v0(s32 a);
-    void func_0204baec(struct UnkStruct_020dad98 *a);
-    void func_0204bb00(s32 a, s32 b);
-    void func_0204bb5c();
-    void func_0204bbf4();
-
-    /* 04 */ u8 pad_04[0x2c];
 };
 
 class UnkStruct_0204c1c8 {
@@ -150,7 +139,7 @@ public:
     /* 50b8 */ CFieldPartyManage mUnk_50b8[4];
     /* 5168 */ CCommuFieldPartnerPokemonState mUnk_5168[4];
     /* 5698 */ CFieldTargetObjectManage *mUnk_5698;
-    /* 569c */ UnkStruct_0204ba58 *mUnk_569c;
+    /* 569c */ CCommuIcon *mUnk_569c;
     /* 56a0 */ CScriptData mUnk_56a0;
 };
 

@@ -301,7 +301,66 @@ void func_ov030_020d3fa0(void) {
 
 CSignMemoNewState::~CSignMemoNewState() {}
 
-void UnkStruct_020d4054::func_v1(struct Unkov030_020d226cX *a1, s32 a2) {
+CSignMemoOverwriteState::CSignMemoOverwriteState() {}
+
+struct Unk020b61b0_12 {
+    /* 00 */ struct Unk0200da20 *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ u8 pad_10[0x4];
+    /* 14 */ void *mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ u8 pad_24[0x1c];
+    /* 40 */ s32 mUnk_40;
+};
+
+void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
+    func_020741d0();
+    func_020741e4();
+    func_02073f6c(8);
+    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
+    CSignMemoInputState::func_v0(a1);
+    mUnk_c84 = 2;
+    func_0205c43c((&data_020bd32c), 0xf, func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
+    func_020224f0((void *) ((struct Unk020b61b0_12 *) &data_020b61b0), 0, 0xf, 1);
+    func_020224f0((void *) ((struct Unk020b61b0_12 *) &data_020b61b0), 1, 0xf, 1);
+    mUnk_04 = 1;
+}
+
+struct Unk0203f0f0 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+struct Unk020b6d20 {
+    /* 000 */ u8 pad_00[0x4];
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ u8 pad_08[0x4];
+    /* 00c */ struct Unk0203f0f0 mUnk_0c[383];
+    /* c04 */ u8 pad_c04[0x4];
+    /* c08 */ u32 mUnk_c08;
+    /* c0c */ s32 mUnk_c0c;
+    /* c10 */ u8 pad_c10[0x4];
+    /* c14 */ u16 mUnk_c14;
+    /* c16 */ u8 pad_c16[0xe];
+    /* c24 */ s32 mUnk_c24;
+};
+
+struct Unk020b7920_m {
+    /* 00 */ u8 pad_00[0x14];
+    /* 14 */ u16 mUnk_14;
+};
+
+struct Unkov030_020d4120Z {
+    /* 00 */ s32 pad_00[6];
+    /* 18 */ s32 (*mUnk_18)(...);
+    /* 1c */ s32 (*mUnk_1c)(...);
+};
+
+void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
     UnkStruct_020b61b0 *v1 = &data_020b61b0;
     s32 v2;
     s32 v3;
@@ -321,7 +380,7 @@ void UnkStruct_020d4054::func_v1(struct Unkov030_020d226cX *a1, s32 a2) {
             v2 = data_020b6d20.mUnk_c08;
             MIi_CpuCopy32(&data_020b6d20.pad_0c[0], mUnk_40.pad_0c, v2 * 8);
             mUnk_40.mUnk_c08 = v2;
-            ((UnkStruct_020d4054 *) &mUnk_40)->func_ov030_020d5088();
+            func_ov030_020d5088((struct Unkov030_020d5088 *) &mUnk_40);
             func_v16();
             func_v17();
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x700;
@@ -394,348 +453,51 @@ void UnkStruct_020d4054::func_v1(struct Unkov030_020d226cX *a1, s32 a2) {
     }
 }
 
-UnkStruct_020d4054::UnkStruct_020d4054() {}
-
-struct Unkov030_020d05e0_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ u8 mUnk_18[0x74];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-};
-
-struct Unkov030_020d2c88 {
-    /* 000 */ struct Unkov030_020d2c88B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x20];
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ s32 mUnk_34;
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ u8 pad_3c[0xc44];
-    /* c80 */ s32 mUnk_c80;
-    /* c84 */ s32 mUnk_c84;
-    /* c88 */ u8 mUnk_c88;
-    /* c89 */ u8 pad_c89[0x3];
-    /* c8c */ s32 mUnk_c8c;
-};
-
-struct Unk020b61b0_12 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
-void func_ov030_020d407c(struct Unkov030_020d2c88 *a0, struct Unkov030_020d05e0_2 *a1) {
-    func_020741d0();
-    func_020741e4();
-    func_02073f6c(8);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
-    ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v0((struct Unkov030_020d05e0 *) a1);
-    a0->mUnk_c84 = 2;
-    func_0205c43c((&data_020bd32c), 0xf, func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
-    func_020224f0((void *) ((struct Unk020b61b0_12 *) &data_020b61b0), 0, 0xf, 1);
-    func_020224f0((void *) ((struct Unk020b61b0_12 *) &data_020b61b0), 1, 0xf, 1);
-    a0->mUnk_04 = 1;
-}
-
-struct Unk020c15a8 {
-    /* 000 */ struct Unkov002_0210d3ecD *mUnk_00;
-    /* 004 */ u32 mUnk_04;
-    /* 008 */ struct Unk0200e470 **mUnk_08;
-    /* 00c */ u32 mUnk_0c;
-    /* 010 */ s32 *mUnk_10;
-    /* 014 */ struct Unk0200e470 *mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x4];
-    /* 028 */ struct Unk0200e470 *mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ u8 mUnk_30[0xc];
-    /* 03c */ u8 mUnk_3c[0x10];
-    /* 04c */ s32 mUnk_4c;
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 pad_6c[0x3c0];
-    /* 42c */ s32 mUnk_42c;
-    /* 430 */ s32 mUnk_430;
-    /* 434 */ s32 mUnk_434[8];
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ u8 mUnk_45c[0x10];
-    /* 46c */ s32 mUnk_46c;
-    /* 470 */ s32 mUnk_470;
-    /* 474 */ u8 mUnk_474[0x24];
-    /* 498 */ u8 mUnk_498[0x204];
-    /* 69c */ s8 mUnk_69c;
-    /* 69d */ u8 pad_69d[0x1f];
-    /* 6bc */ s32 mUnk_6bc;
-};
-
-struct Unkov030_020d2e7c {
-    /* 000 */ struct Unkov030_020d3a38B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ struct Unk0201fd68 *mUnk_0c;
-    /* 010 */ struct Unk020c15a8 mUnk_10;
-    /* 6d0 */ u8 pad_6d0[0x578];
-    /* c48 */ s32 mUnk_c48;
-};
-
-struct Unkov030_020d4120 {
-    /* 00 */ u8 pad_00[0x54];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 pad_58[0x44];
-    /* 9c */ s32 mUnk_9c;
-};
-
-struct Unk0203f0f0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk020b6d20 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ struct Unk0203f0f0 mUnk_0c[383];
-    /* c04 */ u8 pad_c04[0x4];
-    /* c08 */ u32 mUnk_c08;
-    /* c0c */ s32 mUnk_c0c;
-    /* c10 */ u8 pad_c10[0x4];
-    /* c14 */ u16 mUnk_c14;
-    /* c16 */ u8 pad_c16[0xe];
-    /* c24 */ s32 mUnk_c24;
-};
-
-struct Unk020b7920_m {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u16 mUnk_14;
-};
-
-struct Unkov030_020d3a38B {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ u8 pad_1c[0x14];
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ u8 pad_34[0x4];
-    /* 38 */ s32 (*mUnk_38)(...);
-    /* 3c */ u8 pad_3c[0x4];
-    /* 40 */ s32 (*mUnk_40)(...);
-    /* 44 */ s32 (*mUnk_44)(...);
-};
-
-struct Unkov030_020d4120Z {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
-s32 func_ov030_020d4120(struct Unkov030_020d2e7c *a0, struct Unkov030_020d4120 *a1, s32 a2) {
-    struct Unk020b61b0_12 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Unkov030_020d4120Z **v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct Unkov030_020d4120Z **v13;
-
-    v1 = ((struct Unk020b61b0_12 *) &data_020b61b0);
-    func_ov030_020d2e7c((struct Unkov030_020d2e7c_2 *) a0, (s32) a1, (s32) a2);
-    v2 = a0->mUnk_04;
-    switch (v2) {
-        case 5:
-            v3 = func_02022664((struct Unk02022610 *) v1, 0);
-            if (v3 != 0) {
-                return v3;
-            }
-            v4 = (*(struct Unk020b6d20 *) &data_020b6d20).mUnk_c08;
-            ((s32(*)(...)) MIi_CpuCopy32)(((u8 *) &data_020b6d2c), a0->mUnk_10.mUnk_3c, v4 << 3);
-            a0->mUnk_c48 = v4;
-            func_ov030_020d5088((struct Unkov030_020d5088 *) a0->mUnk_10.mUnk_30);
-            ((UnkVirtuals *) a0)->func_v16();
-            ((UnkVirtuals *) a0)->func_v17();
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x700;
-            func_020741d0();
-            GX_SetBankForLCDC(4);
-            v5 = a0->mUnk_08 | 1;
-            a0->mUnk_08 = v5;
-            a0->mUnk_04 = 7;
-            return 7;
-        case 7:
-            v6 = (a0->mUnk_08 & 1) != 0;
-            if (v6 != 0) {
-                return v6;
-            }
-            GX_SetBankForSubBG(4);
-            v7 = (struct Unkov030_020d4120Z **) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 1);
-            ((UnkVirtuals *) v7)->func_v7();
-            *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x400;
-            (*(struct Unk020b7920_m *) &data_020b7920).mUnk_14 = 0x7fff;
-            func_020224f0((void *) v1, 0, 0xf, 1);
-            func_020224f0((void *) v1, 1, 0xf, 1);
-            a0->mUnk_04 = 8;
-            return 8;
-        case 8:
-            v8 = func_02022664((struct Unk02022610 *) v1, 0);
-            if (v8 != 0) {
-                return v8;
-            }
-            func_0201cccc((void *) ((u8 *) &data_020b4da4), (struct Unk02026704Y *) 0x1000104, 0x22, 0, 1, 0, 1, 1, 0);
-            a0->mUnk_04 = 9;
-            return 9;
-        case 9:
-            v9 = func_0201ceac((struct Unk0201ceacY *) ((u8 *) &data_020b4da4));
-            if (v9 != 0) {
-                return v9;
-            }
-            v10 = func_0201cfa4((UnkStruct_020b4da4 *) ((u8 *) &data_020b4da4));
-            if (v10 != 0) {
-                return v10;
-            }
-            v11 = func_0201d5ac((UnkStruct_020b4da4 *) ((u8 *) &data_020b4da4));
-            if (v11 == 0) {
-                return v11;
-            }
-            func_0201cec8((struct Unk02006d08 *) ((u8 *) &data_020b4da4));
-            if (v11 == 1) {
-                func_0203f0f0((struct Unk0203f0bc *) ((struct Unk020b6d20 *) &data_020b6d20), a1->mUnk_9c, 1);
-                func_02022538((s32) v1, (s32) 0, (s32) 0xf, (s32) 1);
-                func_02022538((s32) v1, (s32) 1, (s32) 0xf, (s32) 1);
-                a0->mUnk_04 = 6;
-                return 6;
-            }
-            func_02022538((s32) v1, (s32) 0, (s32) 0xf, (s32) 1);
-            func_02022538((s32) v1, (s32) 1, (s32) 0xf, (s32) 1);
-            a0->mUnk_04 = 0xa;
-            return 0xa;
-        case 0xa:
-            v12 = func_02022664((struct Unk02022610 *) v1, 0);
-            if (v12 != 0) {
-                return v12;
-            }
-            *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x1000;
-            func_02020abc((struct Unk0201fd68_3 *) a0->mUnk_0c);
-            v13 = (struct Unkov030_020d4120Z **) func_02012dd0((struct Unk02012dd0Z *) &a0->mUnk_10, 1);
-            ((UnkVirtuals *) v13)->func_v6();
-            func_020224f0((void *) v1, 0, 0xf, 1);
-            func_020224f0((void *) v1, 1, 0xf, 1);
-            a0->mUnk_04 = 1;
-            return 1;
-        case 6:
-            v2 = func_02022664((struct Unk02022610 *) v1, 0);
-            if (v2 == 0) {
-                v2 = 1;
-                a1->mUnk_54 = v2;
-            }
-            break;
-    }
-    return v2;
-}
-
-s32 UnkStruct_020d4054::func_v8(struct Unkov030_020d4494B *a1) {
+s32 CSignMemoOverwriteState::func_v8(struct Unkov030_020d4494B *a1) {
     mUnk_0c->func_02020bc8();
     return mUnk_3c == a1->mUnk_9c;
 }
 
-struct Unkov030_020d313c_2 {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ struct Unk02020b80 *mUnk_0c;
-    /* 010 */ struct Unkov030_020d313cC *mUnk_10;
-    /* 014 */ u8 pad_14[0x2c];
-    /* 040 */ u8 mUnk_40[0xc44];
-    /* c84 */ s32 mUnk_c84;
-    /* c88 */ u8 pad_c88[0x8];
-    /* c90 */ u8 mUnk_c90[0x4];
-};
-
-void func_ov030_020d44c0(struct Unkov030_020d313c_2 *a0) {
+void CSignMemoOverwriteState::func_v3() {
     s32 v1;
 
-    v1 = (a0->mUnk_08 & 1) != 0;
+    v1 = (mUnk_08 & 1) != 0;
     if (v1 == 1) {
-        func_0203ed2c((struct Unk0200cef8 *) a0->mUnk_c90);
+        func_0203ed2c((struct Unk0200cef8 *) &mUnk_c90);
     }
-    func_ov030_020d313c((struct Unkov030_020d313c_3 *) a0);
+    func_ov030_020d313c((struct Unkov030_020d313c_3 *) this);
 }
-
-struct Unkov030_020d44f4Z {
-    /* 0000 */ s32 pad_00[16];
-    /* 0040 */ u8 mUnk_40[0xc28];
-    /* 0c68 */ s32 mUnk_c68;
-    /* 0c6c */ s32 mUnk_c6c;
-    /* 0c70 */ s32 mUnk_c70;
-    /* 0c74 */ s32 pad_c74[7];
-    /* 0c90 */ u8 mUnk_c90[0xc28];
-    /* 18b8 */ s32 mUnk_18b8;
-    /* 18bc */ s32 mUnk_18bc;
-    /* 18c0 */ s32 mUnk_18c0;
-};
-
-struct Unkov030_020d44f4Y_2 {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ u8 mUnk_18[0x84];
-    /* 9c */ s32 mUnk_9c;
-};
 
 struct Unkov030_020d44f4X {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov030_020d44f4(struct Unkov030_020d44f4Z *a0, struct Unkov030_020d44f4Y_2 *a1) {
+void CSignMemoOverwriteState::func_v11(struct Unkov030_020d44f4Y *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
 
     v1 = (s32) func_0200e724((struct Unk0200e724Z *) a1->mUnk_18, 0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
-    func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) a0->mUnk_c90);
-    ((UnkStruct_020b6d20 *) a0->mUnk_c90)->func_0203ead4((struct Unk02010668 *) v1);
-    a0->mUnk_18b8 = 0x666;
-    a0->mUnk_18bc = 0x40000;
-    a0->mUnk_18c0 = 0x67000;
+    func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_c90);
+    mUnk_c90.func_0203ead4((struct Unk02010668 *) v1);
+    mUnk_c90.mUnk_c28 = 0x666;
+    mUnk_c90.mUnk_c2c = 0x40000;
+    mUnk_c90.mUnk_c30 = 0x67000;
     v2 = a1->mUnk_9c;
     v3 = (*(struct Unkov030_020d44f4X *) &data_020bd32c).mUnk_00 +
          ((*(struct Unkov030_020d44f4X *) &data_020bd32c).mUnk_04 << 2);
-    func_ov030_020d5038((struct Unkov030_020d5038 *) a0->mUnk_c90,
+    func_ov030_020d5038((struct Unkov030_020d5038 *) &mUnk_c90,
                         (struct Unkov030_020d5038B *) (v3 + 0x1f0c + (v2 << 9)), *(u8 *) ((u8 *) v3 + v2 + 0x5d0c));
-    func_ov030_020d5088((struct Unkov030_020d5088 *) a0->mUnk_c90);
-    func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) a0->mUnk_40);
-    ((UnkStruct_020b6d20 *) a0->mUnk_40)->func_0203ead4((struct Unk02010668 *) v1);
-    a0->mUnk_c68 = 0x666;
-    a0->mUnk_c6c = 0xc0000;
-    a0->mUnk_c70 = 0x67000;
+    func_ov030_020d5088((struct Unkov030_020d5088 *) &mUnk_c90);
+    func_ov030_020d4fa0((struct Unkov030_020d4fa0Z *) &mUnk_40);
+    mUnk_40.func_0203ead4((struct Unk02010668 *) v1);
+    mUnk_40.mUnk_c28 = 0x666;
+    mUnk_40.mUnk_c2c = 0xc0000;
+    mUnk_40.mUnk_c30 = 0x67000;
 }
 
-void func_ov030_020d45e0(void) {
+void CSignMemoOverwriteState::func_v16() {
     struct Unk0200a910 b0;
     b0.mUnk_00 = 1;
     b0.func_0200a8b8(&b0.mUnk_20, 0x259c, 0);

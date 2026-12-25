@@ -176,7 +176,7 @@ extern struct Unkov002_0212988c data_ov002_0212988c;
 extern struct Unkov002_02129894 data_ov002_02129894;
 extern struct Unkov002_0212989c data_ov002_0212989c;
 
-// non-matching: size: 4 bytes larger (0x230 vs 0x22c); 83 words differ (first +0x8)
+// non-matching: size
 s32 func_ov002_020eb56c(void *a0, struct Unkov002_020e98a4_20 *a1) {
     struct Unkov002_02129848 *v1;
     s32 v2;
@@ -677,7 +677,7 @@ CFieldPartyNpc::CFieldPartyNpc() {
     mUnk_a24 = 0;
 }
 
-// non-matching: size, frame: 4 bytes larger (0x348 vs 0x344); 36 words differ (first +0xdc)
+// non-matching: size, frame
 void CFieldPartyNpc::func_v2(s32 a1) {
     struct Unkov002_020eba48Y *a0 = (struct Unkov002_020eba48Y *) this;
     struct Unkov002_020eba48W *v1;
@@ -854,7 +854,7 @@ struct Unkov002_020ebf38B {
 };
 
 void func_ov002_020ebf38(struct Unkov002_020ebf38 *a0, s32 a1) {
-    ((UnkStruct_020a28f4 *) &a0->mUnk_148)->func_02011568(a1);
+    ((CActor::CDrawImp *) &a0->mUnk_148)->func_02011568(a1);
     ((UnkVirtuals *) a0)->func_v17(a1);
 }
 

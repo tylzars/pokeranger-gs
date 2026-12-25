@@ -6,7 +6,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02012fe8.h"
-#include "main/code_02015418.h"
+#include "main/code_02013b3c.h"
 #include "main/code_0202b3ec.h"
 #include "main/code_0203ed84.h"
 #include "main/code_0204058c.h"
@@ -211,7 +211,7 @@ s32 CMapPlacementDataLayerStartPoint::func_v0() {
     return 5;
 }
 
-s32 CMapPlacementDataLayerNpc::func_v3(struct Unk0203f5b8Y *a1) {
+s32 CMapPlacementDataLayerNpc::func_v3(u8 *a1) {
     func_0203f5b8(this, a1, (struct Unk0203f5b8X *) data_0209c358, 0xc);
 }
 
@@ -219,7 +219,7 @@ s32 CMapPlacementDataLayerNpc::func_v0() {
     return 2;
 }
 
-s32 CMapPlacementDataLayerEnemy::func_v3(struct Unk0203f5b8Y *a1) {
+s32 CMapPlacementDataLayerEnemy::func_v3(u8 *a1) {
     func_0203f5b8(this, a1, (struct Unk0203f5b8X *) data_0209c370, 0xe);
 }
 
@@ -227,7 +227,7 @@ s32 CMapPlacementDataLayerEnemy::func_v0() {
     return 1;
 }
 
-s32 CMapPlacementDataLayerObject::func_v3(struct Unk0203f5b8Y *a1) {
+s32 CMapPlacementDataLayerObject::func_v3(u8 *a1) {
     return func_0203f5b8(this, a1, (struct Unk0203f5b8X *) data_0209c38c, 0xb);
 }
 
@@ -282,7 +282,7 @@ s32 func_020400f8(CMapPlacementDataLayerRunawayPoint *a0, s32 a1) {
     return -1;
 }
 
-s32 CMapPlacementDataLayerRunawayPoint::func_v3(struct Unk0203f5b8Y *a1) {
+s32 CMapPlacementDataLayerRunawayPoint::func_v3(u8 *a1) {
     struct Unk020401acB *v1;
     s32 v2;
 

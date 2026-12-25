@@ -7,7 +7,7 @@
 #include "main/code_02009e6c.h"
 #include "main/code_0200ab40.h"
 #include "main/code_0200ce30.h"
-#include "main/code_02015418.h"
+#include "main/code_02013b3c.h"
 #include "main/code_020179ac.h"
 #include "main/code_0200ab40.h"
 #include "main/code_0200ce30.h"
@@ -69,7 +69,7 @@ s32 data_020a2bec[89] = {0xb8d, 0xb8e, 0xb8c, 0xb8f, 0xb92, 0xb6f, 0xb70, 0xb6e,
                          0xb7d, 0xb80, 0xb9f, 0xba0, 0xb9e, 0xba1, 0xba4, 0xd3b, 0xd3a, 0xd39, 0xd3c, 0xbfa, 0xbf9,
                          0xbf8, 0xbfb, 0xbc7, 0xbc6, 0xbc5, 0xbc8, 0xd35, 0xd34, 0xd33, 0xd36, 0};
 
-// non-matching: regs: 10 words differ (first +0x14)
+// non-matching: regs
 void func_02019218(struct Unk02019218_2 *a0, s32 a1, struct Unk0200ac1c_2 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     struct Unk02019218B_2 *v1 __attribute__((aligned(4)));
     s32 v2;

@@ -11,7 +11,7 @@
 #include "main/code_0200da64.h"
 #include "main/code_0200e724.h"
 #include "main/code_02010000.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0205c000.h"
 #include "ov027/code_020e1c48.h"
@@ -137,7 +137,7 @@ struct Unkov027_020e13f0W {
     /* 00 */ struct Unkov027_020e13f0Z mUnk_00;
 };
 
-// non-matching: size, frame: 60 bytes larger (0x1b4 vs 0x178); 67 words differ (first +0x0)
+// non-matching: size, frame
 void func_ov027_020e13f0(struct Unkov027_020dec64 *a0, const struct Unkov027_020e16e0 &a1,
                          const struct Unkov027_020e16e0 &a2, struct Unkov027_020dfe50C a3) {
     s32 v1;
@@ -223,7 +223,7 @@ void func_ov027_020e13f0(struct Unkov027_020dec64 *a0, const struct Unkov027_020
                                         *(s32 *) ((u8 *) (s32) a0));
 }
 
-// non-matching: frame, regs, sched: 17 words differ (first +0x10)
+// non-matching: frame, regs, sched
 s32 **func_ov027_020e1568(struct Unkov027_020e16e0 a0, struct Unkov027_020e16e0 a1, s32 **a2) {
     while (a0.mUnk_00 != a1.mUnk_00) {
         s32 v1 = (a0.mUnk_00 >= a0.mUnk_08) == (a1.mUnk_00 >= a1.mUnk_08) ? a1.mUnk_00 - a0.mUnk_00

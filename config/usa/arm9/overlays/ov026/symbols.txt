@@ -568,9 +568,9 @@ _ZTI21CMultiPlayPartnerInfo kind:data(any) addr:0x020e6534 weak
 _ZTV21CMultiPlayPartnerInfo kind:data(any) addr:0x020e653c
 data_ov026_020e6544 kind:data(any) addr:0x020e6544
 _ZTS21CMultiPlayPartnerInfo kind:data(any) addr:0x020e654c weak
-_ZTI22CMultiPlayLevelUpScene kind:data(any) addr:0x020e6564
+_ZTI22CMultiPlayLevelUpScene kind:data(any) addr:0x020e6564 weak
 data_ov026_020e6570 kind:data(any) addr:0x020e6570
-data_ov026_020e657c kind:data(any) addr:0x020e657c
+_ZTS22CMultiPlayLevelUpScene kind:data(any) addr:0x020e657c weak
 _ZTV22CMultiPlayLevelUpScene kind:data(any) addr:0x020e6598
 data_ov026_020e65a0 kind:data(any) addr:0x020e65a0
 _ZTI28CMultiPlayDeokisisCheckScene kind:data(any) addr:0x020e6610 weak
@@ -634,5 +634,5 @@ _ZTS20CMultiPlayTradeScene kind:data(any) addr:0x020e6cbc weak
 _ZTV20CMultiPlayTradeScene kind:data(any) addr:0x020e6cd4
 data_ov026_020e6cdc kind:data(any) addr:0x020e6cdc
 data_ov026_020e6d60 kind:bss addr:0x020e6d60
-@831 kind:bss addr:0x020e6d64 local
+@840 kind:bss addr:0x020e6d64 local
 data_ov026_020e6d70 kind:bss addr:0x020e6d70

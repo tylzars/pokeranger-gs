@@ -34,7 +34,7 @@ struct Unkov002_020e2ca0B {
 };
 
 void func_ov002_020e2ca0(struct Unkov002_020e2ca0 *a0) {
-    ((UnkStruct_020a28f4 *) &a0->mUnk_148)->func_0201157c();
+    ((CActor::CDrawImp *) &a0->mUnk_148)->func_0201157c();
     ((UnkVirtuals *) a0)->func_v17(0x7fff);
 }
 

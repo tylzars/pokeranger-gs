@@ -2,7 +2,7 @@
 #include "main/code_02023108.h"
 #include "main/code_02022580.h"
 #include "main/code_02025fc4.h"
-#include "main/code_0202e4d0.h"
+#include "main/code_0202d984.h"
 #include "mi_memory.h"
 
 static inline struct Unk02026a20 *func_02023c74_inline(struct Unk0202815cB *a, s32 b) {

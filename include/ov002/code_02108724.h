@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02060000.h"
 #include "ov002/code_02106254.h"
 
@@ -18,7 +18,7 @@ struct Unkov027_020e348c;
 struct Unkov027_020e8294;
 struct Unkov027_020e8de0;
 
-class CFieldUpperPokemon : public UnkStruct_02124a90 {
+class CFieldUpperPokemon : public CUpperScreenBase {
 public:
     CFieldUpperPokemon();
     virtual ~CFieldUpperPokemon();
@@ -36,7 +36,7 @@ public:
     /* 40 */ UnkStruct_02016094 mUnk_40;
 };
 
-class CFieldUpperTarget : public UnkStruct_02124a90 {
+class CFieldUpperTarget : public CUpperScreenBase {
 public:
     CFieldUpperTarget();
     virtual ~CFieldUpperTarget();

@@ -10,7 +10,7 @@
 #include "main/code_02005e20.h"
 #include "main/code_02009e6c.h"
 #include "main/code_0200ce30.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02022000.h"
 #include "main/code_0200ab40.h"
 #include "main/code_0200da64.h"
@@ -80,7 +80,7 @@ void func_ov030_020d00fc(void) {
 void CSignMemoScene::func_v10() {
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov030_020d5a2c, 0x85, data_ov030_020d59ac);
     mUnk_14 = (struct Unkov030_020d06dc *) &data_ov030_020d5e30;
-    mUnk_10 = (CSignMemoInputState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(1);
+    mUnk_10 = (CSignMemoState *) ((CSignMemoContext *) &data_ov030_020d5e30)->func_v0(1);
     mUnk_14->mUnk_50 = 1;
     func_v15();
 }
@@ -110,22 +110,22 @@ s32 CSignMemoScene::func_v2() {
 
 s32 CSignMemoScene::func_v14(s32 a1, s32 a2) {
     s32 v1 = -2;
-    CSignMemoInputState *v3;
+    CSignMemoState *v3;
     s32 v2;
 
     if (mUnk_10 != 0) {
-        mUnk_10->func_v1((struct Unkov030_020d226cX *) a1, 1);
+        mUnk_10->func_v1((struct Unkov030_020d05e0 *) a1, 1);
     }
     func_ov030_020d06d4(a1, 1, 0);
     if (mUnk_10 != 0) {
-        mUnk_10->func_v2(a1, 1);
+        mUnk_10->func_v2((struct Unkov030_020d05e0 *) a1, 1);
     }
     v2 = ((struct Unkov030_020d06dc *) a1)->mUnk_54;
     if (v2 != 0) {
-        v3 = (CSignMemoInputState *) ((CSignMemoContext *) a1)->func_v0(v2);
+        v3 = (CSignMemoState *) ((CSignMemoContext *) a1)->func_v0(v2);
         if (v3 != mUnk_10) {
             if (mUnk_10 != 0) {
-                mUnk_10->func_v5(a1);
+                mUnk_10->func_v5((struct Unkov030_020d05e0 *) a1);
             }
             mUnk_10 = v3;
             ((struct Unkov030_020d06dc *) a1)->mUnk_50 = v2;
@@ -197,12 +197,12 @@ void func_ov030_020d05e0(struct Unkov030_020d05e0Z *a0) {
 void func_ov030_020d0640(struct Unkov030_020d05e0Z *a0) {}
 
 void func_ov030_020d0644(s32 a0) {
-    CSignMemoInputState *v1;
+    CSignMemoState *v1;
     s32 v2;
 
-    v1 = (CSignMemoInputState *) ((CSignMemoContext *) a0)->func_v0(((struct Unkov030_020d06dc *) a0)->mUnk_50);
+    v1 = (CSignMemoState *) ((CSignMemoContext *) a0)->func_v0(((struct Unkov030_020d06dc *) a0)->mUnk_50);
     if (v1 != 0) {
-        v1->func_v5(a0);
+        v1->func_v5((struct Unkov030_020d05e0 *) a0);
     }
     func_0200e588((struct Unk0200e724Z *) (a0 + 0x18));
     data_ov030_020d5e20 = 0;

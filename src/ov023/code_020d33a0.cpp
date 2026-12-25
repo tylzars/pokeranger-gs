@@ -20,7 +20,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_0204e55c.h"
 #include "unk_virtuals.h"
-#include "main/code_02065000.h"
+#include "main/code_020646d4.h"
 #include "main/code_0204f000.h"
 #include "main/code_0200e724.h"
 #include "code_02070dfc.h"
@@ -331,7 +331,7 @@ static inline s32 func_ov023_020d37d4_inline2(s32 a, s32 b) {
 }
 
 void CWaterEnemyObject::func_v2(s32 a1) {
-    UnkStruct_0204f158 *v1;
+    CActorIcon *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -369,7 +369,7 @@ void CWaterEnemyObject::func_v2(s32 a1) {
         func_ov023_020d3ccc();
     }
     func_0201046c(a1);
-    v1 = (UnkStruct_0204f158 *) ((u8 *) this + 0x33c);
+    v1 = (CActorIcon *) ((u8 *) this + 0x33c);
     v1->func_v0(a1);
     mUnk_1dc = mUnk_1e8 + func_v11()->mUnk_00;
     mUnk_1e0 = func_ov023_020d37d4_inline2(mUnk_1ec + func_v11()->mUnk_04, mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);

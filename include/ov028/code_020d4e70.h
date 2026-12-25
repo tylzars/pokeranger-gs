@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov028/code_020dd2bc.h"
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 #include "main/code_02009e6c.h"
@@ -21,20 +22,6 @@ struct Unkov028_020d56c4B;
 struct Unkov028_020d57a4Z;
 struct Unkov028_020d59a0Z;
 struct Unkov028_020d59fcZ;
-
-class UnkStruct_020dd108 : public CDrawable {
-public:
-    UnkStruct_020dd108(CActor *a1) : mUnk_0c((struct Unkov028_020d56c4B *) a1) {}
-    virtual ~UnkStruct_020dd108() {}
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-
-    /* 0c */ struct Unkov028_020d56c4B *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unkov028_020d5684B *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
 
 struct Unkov028_020d5664 {
     /* 00 */ u8 pad_00[0x4];
@@ -63,12 +50,6 @@ struct Unkov028_020d59a0Z {
     /* 20 */ CNCLRFile mUnk_20;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;
-};
-
-struct Unkov028_020d59fcZ {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 *mUnk_04;
-    /* 8 */ u32 mUnk_08;
 };
 
 class CDemoTextureDataManage {

@@ -4,7 +4,7 @@
 #include "main/code_02012000.h"
 #include "main/code_02022000.h"
 #include "main/code_0204f000.h"
-#include "main/code_02065000.h"
+#include "main/code_020646d4.h"
 #include "ov003/code_020d4908_ov003.h"
 #include "ov003/code_020f79e8.h"
 #include "ov003/code_020f88bc.h"
@@ -223,7 +223,7 @@ public:
     /* 369c */ u16 mUnk_369c;
     /* 369e */ u8 pad_369e[0x1];
     /* 369f */ u8 mUnk_369f;
-    /* 36a0 */ UnkStruct_0204f158 mUnk_36a0;
+    /* 36a0 */ CActorIcon mUnk_36a0;
     /* 3a78 */ CActor mUnk_3a78;
     /* 3c4c */ CActor mUnk_3c4c;
     /* 3e20 */ CActor mUnk_3e20;

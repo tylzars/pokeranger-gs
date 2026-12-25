@@ -7,7 +7,7 @@
 #include "main/code_0200ce30.h"
 #include "main/code_0200da64.h"
 #include "main/code_02012314.h"
-#include "main/code_02014748.h"
+#include "main/code_02013b3c.h"
 #include "main/code_020179ac.h"
 #include "main/code_02018650.h"
 #include "main/code_0201f814.h"
@@ -339,13 +339,13 @@ s32 CRetryScene::func_v13() {
     return 0x39;
 }
 
-void UnkStruct_020b6d20::func_0203eac0() {
+void CFieldCaptureLine::func_0203eac0() {
     mUnk_c08 = 0;
     mUnk_c24 = 0;
     mUnk_c0c = 0;
 }
 
-void UnkStruct_020b6d20::func_0203ead4(struct Unk02010668 *a1) {
+void CFieldCaptureLine::func_0203ead4(struct Unk02010668 *a1) {
     mUnk_c20 = a1;
 }
 
@@ -382,7 +382,7 @@ s32 func_0203eadc(struct Unk0203eadc *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-s32 UnkStruct_020b6d20::func_0203eb9c(s32 a1, s32 a2) {
+s32 CFieldCaptureLine::func_0203eb9c(s32 a1, s32 a2) {
     struct Unk0203f0bcB v1;
     s32 v2;
     s32 v3;

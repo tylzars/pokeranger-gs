@@ -2,7 +2,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_02009e6c.h"
-#include "main/code_02016000.h"
+#include "main/code_02013b3c.h"
 #include "main/code_02016094.h"
 #include "main/code_02022580.h"
 #include "main/code_02045bb4.h"
@@ -84,24 +84,11 @@ s32 func_0204b9b4(u8 *a0, s32 a1) {
 
 UnkStruct_020bcf5c::~UnkStruct_020bcf5c() {}
 
-struct Unk0204ba58Z {
-    /* 00 */ void *mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-};
-
-extern u8 data_020a7c60[];
-
-struct Unk0204ba58Z *func_0204ba58(struct Unk0204ba58Z *a0) {
-    s32 v1 __attribute__((aligned(4)));
-
-    v1 = 0;
-    a0->mUnk_00[0] = data_020a7c60;
-    do {
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 8) = 0;
-        v1++;
-    } while (v1 < 4);
-    a0->mUnk_04 = 0;
-    return a0;
+CCommuIcon::CCommuIcon() {
+    for (s32 i = 0; i < 4; i++) {
+        mUnk_08[i] = 0;
+    }
+    mUnk_04 = 0;
 }
 
 struct Unk0204ba88Z {
@@ -109,30 +96,17 @@ struct Unk0204ba88Z {
     /* 04 */ s32 (*mUnk_04)(...);
 };
 
-struct Unk0204ba88Y {
-    /* 00 */ void *mUnk_00[1];
-};
-
-struct Unk0204ba88Y *func_0204ba88(struct Unk0204ba88Y *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    struct Unk0204ba88Z **v2;
-    void **v3;
-
-    v1 = 0;
-    a0->mUnk_00[0] = data_020a7c60;
-    do {
-        v2 = *(struct Unk0204ba88Z ***) ((u8 *) a0 + (v1 << 2) + 8);
+CCommuIcon::~CCommuIcon() {
+    for (s32 i = 0; i < 4; i++) {
+        struct Unk0204ba88Z **v2 = (struct Unk0204ba88Z **) mUnk_08[i];
         if (v2) {
             if (v2) {
                 (*v2)->mUnk_04(v2);
             }
-            *(struct Unk0204ba88Z ***) ((u8 *) a0 + (v1 << 2) + 8) = 0;
+            mUnk_08[i] = 0;
         }
-        v3 = &a0->mUnk_00[v1];
-        v1++;
-        *(s32 *) ((u8 *) v3 + 0x18) = 0;
-    } while (v1 < 4);
-    return a0;
+        mUnk_18[i] = 0;
+    }
 }
 
 void func_0204baec(struct Unk0204baecZ *a0, s32 a1) {
@@ -273,12 +247,6 @@ struct Unk020b99f8_10 {
     /* 1d4 */ struct Unk020bcf34 *mUnk_1d4;
 };
 
-struct Unk0204be18 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk0204be18C **mUnk_08[4];
-    /* 18 */ s32 mUnk_18[1];
-};
-
 struct Unk020b99f4_4 {
     /* 00 */ struct Unk02046a30_2 *mUnk_00;
     /* 04 */ struct Unk020b99f8_10 *mUnk_04;
@@ -334,7 +302,7 @@ struct Unk0204be18D_2 {
 };
 
 // non-matching: regs, order
-void func_0204be18(struct Unk0204be18 *a0) {
+void CCommuIcon::func_v0(s32 a1) {
     struct Unk020b99f8_10 *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -346,7 +314,7 @@ void func_0204be18(struct Unk0204be18 *a0) {
     v1 = (*(struct Unk020b99f8_10 **) &data_020b99f8);
     v1->mUnk_00->mUnk_74(v1);
     for (v2 = 0; v2 < 4; v2++) {
-        if (a0->mUnk_18[v2] == 0) {
+        if (mUnk_18[v2] == 0) {
             v3 = !(((*(u8 *) &data_020b97a4) & (1 << v2)) != 0) ? 0 : 1;
             if (v3 != 0) {
                 v4 = 0xb;
@@ -367,13 +335,13 @@ void func_0204be18(struct Unk0204be18 *a0) {
                 if (v5) {
                     func_0204ef0c((struct Unk0204ef0c *) v5->mUnk_04->mUnk_16c, v4);
                 }
-                v6 = a0->mUnk_08[v2];
+                v6 = mUnk_08[v2];
                 (*v6)->mUnk_14(v6, 1, 1);
-                func_02010968(a0->mUnk_08[v2], 0);
-                a0->mUnk_18[v2] = 1;
+                func_02010968(mUnk_08[v2], 0);
+                mUnk_18[v2] = 1;
             }
         }
-        v7 = a0->mUnk_08[v2];
+        v7 = mUnk_08[v2];
         (*v7)->mUnk_08(v7, 1);
     }
 }

@@ -6,7 +6,7 @@
 #include "main/code_02026a44.h"
 #include "main/code_02028e3c.h"
 #include "main/code_0202bfd0.h"
-#include "main/code_0202e4d0.h"
+#include "main/code_0202d984.h"
 #include "main/code_0203068c.h"
 #include "mi_dma_itcm.h"
 #include "code_0207638c.h"

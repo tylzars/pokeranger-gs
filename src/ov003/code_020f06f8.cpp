@@ -266,7 +266,7 @@ s32 func_ov003_020f06f8(s32 a0) {
                 *(u8 *) ((u8 *) a0 + 0x2fe2) = 0xb;
                 *(s32 *) ((u8 *) a0 + 0x2f4c) = 0x10;
                 ((UnkVirtuals *) (a0 + 0x2e10))->func_v9(-0x80000, -0x80000);
-                func_0204f230((UnkStruct_0204f158 *) (a0 + 0x36a0),
+                func_0204f230((CActorIcon *) (a0 + 0x36a0),
                               (s32) ((struct Unkov003_0211e4dc_4 *) &data_ov003_0211e4dc), (struct Unk0204f230 *) a0,
                               (s32) 0, (s32) 0, (s32) 0x20000);
                 v14 = *(u16 *) ((u8 *) a0 + 0x1e8);
