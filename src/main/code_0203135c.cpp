@@ -14,6 +14,8 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 
+const struct Unk0209bdb8 data_0209c0bc = {2, {0, 0}, 0xf00, -64, 0};
+
 CEnvEffectAvalanche::CEnvEffectAvalanche() {}
 
 void CEnvEffectAvalanche::func_v27() {
@@ -318,7 +320,7 @@ void CEnvEffectAvalanche::func_v8(u32 a1) {
     switch (v1) {
         case 1:
             CEnvEffectBase::func_v18(1, -1);
-            func_02030dc8(&data_0209c0bc, &mUnk_1cc);
+            func_02030dc8((struct Unk0209bdb8 *) &data_0209c0bc, &mUnk_1cc);
             mUnk_ec = 0;
             mUnk_f0 = 0x800;
             mUnk_f8 = 2;

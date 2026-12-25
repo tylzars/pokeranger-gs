@@ -12,6 +12,8 @@
 
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
+const Unk020888b0 data_020a1954[3] = {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}};
+
 const Unk020888b0 *data_020a9b5c = data_020a1954;
 
 u8 data_020a9b60[4] = "rom";

@@ -20,6 +20,10 @@
 #include "unk_virtuals.h"
 #include "main/code_0203271c.h"
 
+const struct Unk0209bdb8 data_0209c1f2 = {1, {0, 0}, 0, 0x400, 0x1000};
+const struct Unk0209bdb8 data_0209c260 = {1, {0, 0}, 0, 0x100, 0x4d0};
+const struct Unk0209bdb8 data_0209c26a = {2, {0, 0}, 0x4d0, -64, 0};
+
 inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
 
 // non-matching: size, frame
@@ -42,7 +46,7 @@ void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         func_020305c4(a0->mUnk_114, (struct Unk020305c4B *) (&a2->mUnk_58));
         func_02030fe4(a0->mUnk_104, (struct Unk02030fe4 *) a2->mUnk_48);
         func_02031054((struct Unk02030fe4 *) a2->mUnk_48, 0x10);
-        func_02030dc8(&data_0209c1f2, (struct Unk02030ad0B *) a2->mUnk_98);
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209c1f2, (struct Unk02030ad0B *) a2->mUnk_98);
         a2->mUnk_06 = 0;
         a1->mUnk_54 = a1->mUnk_50 + (u16) (s32) data_020c20bc_inline(a1->mUnk_52 - a1->mUnk_50) << 0xc;
         return;
@@ -104,7 +108,7 @@ void func_0203a14c(struct Unk0203a14cZ *a0, struct Unk020382f0B *a1, struct Unk0
         func_020305c4(a0->mUnk_114[n], (struct Unk020305c4B *) (&a2->mUnk_58));
         func_02030fe4(a0->mUnk_104[n], (struct Unk02030fe4 *) a2->mUnk_48);
         func_02031054((struct Unk02030fe4 *) a2->mUnk_48, 0x10);
-        func_02030dc8(&data_0209c1f2, (struct Unk02030ad0B *) a2->mUnk_98);
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209c1f2, (struct Unk02030ad0B *) a2->mUnk_98);
         a2->mUnk_06 = n;
         a1->mUnk_54 = a1->mUnk_50 + (u16) (s32) data_020c20bc_inline(a1->mUnk_52 - a1->mUnk_50) << 0xc;
         a1->mUnk_3a = 0;
@@ -149,7 +153,7 @@ void func_0203a14c(struct Unk0203a14cZ *a0, struct Unk020382f0B *a1, struct Unk0
             a1->mUnk_40 = a1->mUnk_42 + data_020c20bc_inline((u16) (s32) a1->mUnk_43);
         }
     } else if (a2->mUnk_4d - 1 == a2->mUnk_4c && (a2->mUnk_49 & 1) != 0) {
-        func_02030d34(&data_0209c1de, (struct Unk02030ad0B *) a2->mUnk_98, a2->mUnk_9c);
+        func_02030d34((struct Unk0209bdb8 *) &data_0209c1de, (struct Unk02030ad0B *) a2->mUnk_98, a2->mUnk_9c);
         a1->mUnk_3a = 1;
     } else {
         func_02030e3c((struct Unk02030ad0B *) a2->mUnk_98, 1);
@@ -398,11 +402,11 @@ struct Unk0203a750 {
     /* 140 */ u16 mUnk_140;
 };
 
-extern u8 data_0209c260[];
+extern const struct Unk0209bdb8 data_0209c260;
 
 void CEnvEffectWaterGameFilter::func_v19() {
     struct Unk0203a750 *a0 = (struct Unk0203a750 *) this;
-    func_02030dc8((struct Unk0209bdb8 *) data_0209c260, (struct Unk02030ad0B *) &a0->mUnk_130);
+    func_02030dc8((struct Unk0209bdb8 *) &data_0209c260, (struct Unk02030ad0B *) &a0->mUnk_130);
     a0->mUnk_140 = 0x1f;
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(1, -1);
     a0->mUnk_e8 = 1;
@@ -415,11 +419,11 @@ struct Unk0203a790 {
     /* 130 */ struct Unk02030ad0B_16 mUnk_130;
 };
 
-extern u8 data_0209c26a[];
+extern const struct Unk0209bdb8 data_0209c26a;
 
 void CEnvEffectWaterGameFilter::func_v20() {
     struct Unk0203a790 *a0 = (struct Unk0203a790 *) this;
-    func_02030dc8((struct Unk0209bdb8 *) data_0209c26a, (struct Unk02030ad0B *) &a0->mUnk_130);
+    func_02030dc8((struct Unk0209bdb8 *) &data_0209c26a, (struct Unk02030ad0B *) &a0->mUnk_130);
     a0->mUnk_e8 = 2;
 }
 

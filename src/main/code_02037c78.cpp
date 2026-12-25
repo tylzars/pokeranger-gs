@@ -228,7 +228,7 @@ void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
             v28 = a1->mUnk_54;
             v29 = data_0209cb44[v23 + 1];
             a1->mUnk_14 = MUL_FIXED12_ROUNDED(v28, v29);
-            func_02030dc8(&data_0209c206, v26);
+            func_02030dc8((struct Unk0209bdb8 *) &data_0209c206, v26);
             func_020305c4(a0->mUnk_114, &a2->mUnk_58);
         }
     }

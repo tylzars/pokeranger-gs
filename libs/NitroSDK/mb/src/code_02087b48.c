@@ -130,3 +130,5 @@ void func_02087b48(u8 *childData, u32 child) {
             break;
     }
 }
+
+u32 gNextSendBlockSetMask;

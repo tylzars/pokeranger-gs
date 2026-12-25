@@ -269,8 +269,8 @@ s32 func_0204cf2c(struct Unk0204cd84 *a0) {
 typedef s32 (*FN)(...);
 extern u8 data_020a7cf0[];
 extern u8 data_020a7cfc[];
-extern u8 data_020a7d38[];
-extern u8 data_020a7d48[];
+extern s32 data_020a7d38[];
+extern s32 data_020a7d48[];
 extern u8 data_020a7d68[];
 extern u8 data_020a7dbc[];
 
@@ -817,3 +817,6 @@ void func_0204d800(struct Unk0204d278 *a0, s32 a1, s32 a2, s32 a3) {
     func_0201a96c((struct Unk02016fb8X *) v2, v1);
     a0->mUnk_0c[a1]->mUnk_04 = 1;
 }
+
+s32 data_020a7d38[4] = {0x15, 0x17, 0x18, 0x19};
+s32 data_020a7d48[4] = {0x3b, 0x3e, 0x41, 0x44};

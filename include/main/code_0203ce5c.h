@@ -33,7 +33,7 @@ public:
     /* e2 */ u8 pad_e2[0x2];
 };
 
-extern struct Unk0209bdb8 data_0209c344[];
+extern const struct Unk0209bdb8 data_0209c344[];
 struct Unk0203d578;
 struct Unk0203d578B;
 struct Unk0203d578C;

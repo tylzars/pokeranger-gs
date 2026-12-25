@@ -79,3 +79,5 @@ void UnkStruct_020422a4::func_02043030() {
     data_020b7cc0.mUnk_a8c.mUnk_c8 = v4 & data_020b7cc0.mUnk_a8c.mUnk_c4;
     data_020b7cc0.mUnk_a8c.mUnk_d0 = v6 | data_020b7cc0.mUnk_a8c.mUnk_d0;
 }
+
+struct Unk020b87c0 data_020b87c0;

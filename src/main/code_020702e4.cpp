@@ -228,3 +228,5 @@ void func_020702e4(struct Unk020702e4 *v1) {
         v2->mUnk_118 = 1;
     }
 }
+
+OSMutex data_020c5648;

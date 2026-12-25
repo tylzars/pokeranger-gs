@@ -1210,7 +1210,6 @@ struct Unk0205aa00Z {
     /* 00 */ s32 mUnk_00[10];
 };
 
-extern const struct Unk0205aa00Z data_0209c4e4;
 
 void func_0205aa00(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
@@ -1227,7 +1226,7 @@ void func_0205aa00(s32 a0) {
     v3 = v2 & 0xff;
     *(u8 *) ((u8 *) a0 + 0x2224) = v2;
     if (v3 > 0x71) {
-        struct Unk0205aa00Z t = data_0209c4e4;
+        struct Unk0205aa00Z t = {4, 2, 0, -1, -2, -2, -1, 0, 0, 0};
         *(s32 *) ((u8 *) a0 + 0x2220) = t.mUnk_00[0x78 - v3] << 0xc;
         return;
     }

@@ -11,6 +11,8 @@
 #include "matrix_4x3_basic_2.h"
 #include "main/code_02023f64.h"
 
+const struct Unk0209bdb8 data_0209c1ca = {2, {0, 0}, 0x1000, -512, 0};
+
 void func_020388a0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2) {
     u32 v3;
 
@@ -212,7 +214,7 @@ void func_02038bcc(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         t = t + (t << 1) << 0xc;
         a1->mUnk_18 = -(s32) ((((s64) a1->mUnk_10 << 0xc) / (s64) t));
         a1->mUnk_1c = -(s32) ((((s64) a1->mUnk_14 << 0xc) / (s64) t));
-        func_02030dc8(&data_0209c206, (struct Unk02030ad0B *) a2->mUnk_98);
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209c206, (struct Unk02030ad0B *) a2->mUnk_98);
         func_020305c4(a0->mUnk_114, (struct Unk020305c4B *) a2->mUnk_58);
     }
     func_020307c4((struct Unk020305c4B *) a2->mUnk_58, 1);
@@ -289,7 +291,7 @@ void func_02038f5c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         s32 t = a1->mUnk_68 + 8 << 0xc;
         a1->mUnk_18 = -(s32) ((((s64) a1->mUnk_10 << 0xc) / (s64) t));
         a1->mUnk_1c = -(s32) ((((s64) a1->mUnk_14 << 0xc) / (s64) t));
-        func_02030dc8(&data_0209c1ca, (struct Unk02030ad0B *) a2->mUnk_98);
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209c1ca, (struct Unk02030ad0B *) a2->mUnk_98);
         func_020305c4(a0->mUnk_114, (struct Unk020305c4B *) a2->mUnk_58);
     }
     func_020307c4((struct Unk020305c4B *) a2->mUnk_58, 1);

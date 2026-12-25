@@ -139,4 +139,4 @@ public:
     /* 26c */ struct Unk02032314B *mUnk_26c;
 };
 
-extern struct Unk0209bdb8 data_0209c0bc;
+extern const struct Unk0209bdb8 data_0209c0bc;

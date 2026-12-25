@@ -35,7 +35,6 @@ struct Unk02069948Y {
     /* 0 */ struct Unk02069948Z mUnk_00;
 };
 
-extern struct Unk02069948X data_0209c990;
 extern u8 data_020c2204[];
 extern u8 data_020c2208[];
 extern struct Unk020c221c gPlttVramManager;

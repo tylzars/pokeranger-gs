@@ -20,6 +20,11 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "mi_dma_itcm.h"
 
+const struct Unk0209bdb8 data_0209c2de = {1, {0, 0}, 4, 0x100, 0x1000};
+const struct Unk0209bdb8 data_0209c2e8 = {1, {0, 0}, 4, 0x100, 0x1000};
+const struct Unk0209bdd8 data_0209c2f4 = {0x1000, 0x1000, 0, 0x666, 0x18000, 0x1000, 0x18000, 0x1000, 0, 0};
+const struct Unk0209bdd8 data_0209c31c = {0x1000, 0x1000, 0, 0xa3, 0x2666, 0x1000, 0x2666, 0x1000, 0, 0};
+
 void CEnvEffectRoar::func_v29() {
     struct Unk0203c61c *v1;
     s32 v2;
@@ -208,12 +213,9 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
     s32 v8;
     s32 v10;
     u32 v14;
-    u16 b4[3];
+    u16 b4[3] = {0, 0x000a, 0x000f};
 
     v1 = *(struct Unk0203c61c **) &mUnk_3c8;
-    b4[0] = data_0209c2d8[0];
-    b4[1] = data_0209c2d8[1];
-    b4[2] = data_0209c2d8[2];
     v2 = this;
     v3 = b4;
     v4 = 0;
@@ -224,8 +226,8 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v1->mUnk_06 = 0x3c;
         v1->mUnk_04 = v5;
         v1->mUnk_08 = a3 + v4 % 8;
-        func_02030dc8(&data_0209c2de, &v1->mUnk_44);
-        func_02030620(&data_0209c2f4, (struct Unk02030620 *) &v1->mUnk_50);
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209c2de, &v1->mUnk_44);
+        func_02030620((struct Unk0209bdd8 *) &data_0209c2f4, (struct Unk02030620 *) &v1->mUnk_50);
         v4++;
         v1++;
     } while (v4 < 3);
@@ -244,8 +246,8 @@ s32 CEnvEffectRoar::func_0203c61c(s32 a1, s32 a2, s32 a3) {
         v7->mUnk_2c = 0;
         v7->mUnk_30 = 0;
         v7->mUnk_08 = a3 + v8 % 8;
-        func_02030dc8(&data_0209c2e8, &v7->mUnk_44);
-        func_02030620(&data_0209c31c, (struct Unk02030620 *) &v7->mUnk_50);
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209c2e8, &v7->mUnk_44);
+        func_02030620((struct Unk0209bdd8 *) &data_0209c31c, (struct Unk02030620 *) &v7->mUnk_50);
         v14 = v6 + 0x2000 << 0x10;
         v6 = v14 >> 0x10;
         v7++;
@@ -401,7 +403,7 @@ void CEnvEffectMorpthPrimTri::func_v7(struct Unk02033348B *a1) {
     }
     mUnk_e8 = 8;
     mUnk_9e = mUnk_a8.mUnk_18;
-    func_02030d34(&data_0209c344, &mUnk_148, mUnk_9e);
+    func_02030d34((struct Unk0209bdb8 *) data_0209c344, &mUnk_148, mUnk_9e);
     if (mUnk_1ec == 0) {
         mUnk_154.mUnk_28 = 10;
         mUnk_148.mUnk_01 = 0;

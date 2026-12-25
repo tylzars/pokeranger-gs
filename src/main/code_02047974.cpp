@@ -263,3 +263,4 @@ void CCommuWirelessScene::func_02047974() {
     DC_FlushRange(data_020b99f8->vfunc_84(), sizeof(struct Unk020422a4N));
     data_020b99f8->vfunc_64();
 }
+

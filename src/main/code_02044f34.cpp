@@ -825,3 +825,5 @@ void func_02045b08(struct Unk02045bb4 *a0) {
     a0->mUnk_330 = 5;
     func_02045a3c(a0, 3);
 }
+
+u8 data_020b99a0[22];

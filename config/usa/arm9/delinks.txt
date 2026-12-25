@@ -59,6 +59,7 @@ src/main/code_02003ca0.cpp:
 // provisional: file name and boundaries
 src/main/code_02004774.cpp:
     .text       start:0x02004774 end:0x02005188
+    .bss        start:0x020aa6e8 end:0x020aa6ec
 
 // provisional: file name and boundaries
 src/main/code_02005188.cpp:
@@ -76,7 +77,7 @@ src/main/code_02006ae4.cpp:
 // provisional: file name and boundaries
 src/main/code_02007794.cpp:
     .text       start:0x02007794 end:0x02008470
-    .rodata     start:0x02096b60 end:0x02096b64
+    .rodata     start:0x02096b60 end:0x02096bac
 
 // provisional: file name and boundaries
 src/main/code_02008470.cpp:
@@ -119,6 +120,7 @@ src/main/code_020096fc.cpp:
 // provisional: file name and boundaries
 src/main/code_02009e6c.cpp:
     .text       start:0x02009e6c end:0x0200ab40
+    .rodata     start:0x02096c0c end:0x02096c28
     .data       start:0x020a227c end:0x020a229c
 
 // provisional: file name and boundaries
@@ -349,6 +351,7 @@ src/main/code_0202bfd0.cpp:
 // provisional: file name and boundaries
 src/main/code_0202ccb0.cpp:
     .text       start:0x0202ccb0 end:0x0202d984
+    .rodata     start:0x0209bf68 end:0x0209bf74
     .data       start:0x020a34e0 end:0x020a35a8
 
 // provisional: file name and boundaries
@@ -368,10 +371,13 @@ src/main/code_0202f9c8.cpp:
 // provisional: file name and boundaries
 src/main/code_0203068c.cpp:
     .text       start:0x0203068c end:0x0203135c
+    .rodata     start:0x0209c01c end:0x0209c0bc
+    .bss        start:0x020b6d0c end:0x020b6d10
 
 // provisional: file name and boundaries
 src/main/code_0203135c.cpp:
     .text       start:0x0203135c end:0x02031c6c
+    .rodata     start:0x0209c0bc end:0x0209c0c8
 
 // provisional: file name and boundaries
 src/main/code_02031c6c.cpp:
@@ -381,6 +387,7 @@ src/main/code_02031c6c.cpp:
 // provisional: file name and boundaries
 src/main/code_0203271c.cpp:
     .text       start:0x0203271c end:0x02033348
+    .rodata     start:0x0209c0c8 end:0x0209c0dc
     .data       start:0x020a3998 end:0x020a3ab4
 
 // provisional: file name and boundaries
@@ -487,6 +494,7 @@ src/main/code_020422a4.cpp:
 // provisional: file name and boundaries
 src/main/code_02043018.cpp:
     .text       start:0x02043018 end:0x0204322c
+    .bss        start:0x020b87c0 end:0x020b8824
 
 // provisional: file name and boundaries
 src/main/code_0204322c.cpp:
@@ -666,6 +674,7 @@ src/main/code_020596a0.cpp:
 // provisional: file name and boundaries
 src/main/code_02059f14.cpp:
     .text       start:0x02059f14 end:0x0205aab0
+    .rodata     start:0x0209c4e4 end:0x0209c50c
 
 // provisional: file name and boundaries
 src/main/code_0205aab0.cpp:
@@ -723,6 +732,7 @@ src/main/code_020620e8.cpp:
 // provisional: file name and boundaries
 src/main/code_02062d28.cpp:
     .text       start:0x02062d28 end:0x020646d4
+    .rodata     start:0x0209c8f0 end:0x0209c900
     .data       start:0x020a9324 end:0x020a957c
 
 // provisional: file name and boundaries
@@ -930,6 +940,7 @@ libs/NitroSystem/gfd/src/linked_texture_vram_alloc.c:
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_02069948.c:
     .text       start:0x02069948 end:0x02069b44
+    .rodata     start:0x0209c990 end:0x0209c9c0
     .bss        start:0x020c2200 end:0x020c221c
 
 // provisional: file name and boundaries
@@ -3113,6 +3124,7 @@ libs/NitroSDK/mb/src/code_020876a8.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_02087b48.c:
     .text       start:0x02087b48 end:0x0208802c
+    .bss        start:0x020c9a40 end:0x020c9a44
 
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/multiboot_parent_state_machine_2.c:
@@ -3161,6 +3173,7 @@ libs/NitroSDK/mb/src/code_02088830.c:
 // provisional: file name and boundaries
 libs/NitroSDK/mb/src/code_020888b0.c:
     .text       start:0x020888b0 end:0x02088d28
+    .rodata     start:0x020a1954 end:0x020a196c
     .data       start:0x020a9b5c end:0x020a9b64
 
 // provisional: file name and boundaries
@@ -3419,6 +3432,7 @@ libs/NitroSDK/os/src/code_0208da10.c:
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_0208da80.c:
     .text       start:0x0208da80 end:0x0208dba8
+    .bss        start:0x020cfc60 end:0x020cfc84
 
 // provisional: file name and boundaries
 libs/msl/src/print_memory_multibyte_write.c:

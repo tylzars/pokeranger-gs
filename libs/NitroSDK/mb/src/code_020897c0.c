@@ -176,7 +176,7 @@ void func_02089980(void) {
     *(u8 *) ((u8 *) data_020c9a60 + 0x24) = 3;
 }
 
-// non-matching: regs: 36 words differ (first +0x74)
+// non-matching: regs
 void func_020899d4(u32 a0, u16 a1, s32 a2) {
     u8 *v1 __attribute__((aligned(4)));
     struct Unk020897c0 *v2;
@@ -218,3 +218,7 @@ void func_02089b38(void) {
     *(u8 *) ((u8 *) data_020c9a60 + 0x26) = *(u8 *) ((u8 *) *(s32 *) ((u8 *) data_020c9a60 + 0x1c) + 0x4b4);
     *(u8 *) ((u8 *) data_020c9a60 + 0x24) = 5;
 }
+
+u8 data_020c9a60[64];
+u8 data_020c9aa0[8];
+u8 data_020c9aa8[6];

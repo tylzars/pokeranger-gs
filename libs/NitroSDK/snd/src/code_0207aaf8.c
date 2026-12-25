@@ -46,7 +46,7 @@ void SND_CommandInit(void) {
     SND_FlushCommand(1);
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x84)
+// non-matching: regs, sched
 const SNDCommand *SND_RecvCommandReply(u32 a0) {
     s32 v1;
     s32 v2;
@@ -87,3 +87,4 @@ const SNDCommand *SND_RecvCommandReply(u32 a0) {
     OS_RestoreInterrupts(v1);
     return (const SNDCommand *) (v4);
 }
+struct Unk020c8460B data_020c6980 __attribute__((aligned(32)));

@@ -1004,3 +1004,5 @@ void UnkStruct_0201fa34::func_0201fd40() {
 void func_0201fd58(UnkStruct_0201fa34 *a0) {
     a0->mUnk_3470 = 0;
 }
+
+u8 data_020b6158[8];

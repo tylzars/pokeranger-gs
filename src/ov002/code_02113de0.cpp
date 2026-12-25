@@ -425,7 +425,6 @@ void CCommuWaitingRoomContext::func_v2(s32 a1) {
     struct CActorDataManage *v6;
     struct CActorDataManage *v7;
     struct Unk020b8878 *v8;
-    struct Unk020d4140B b18;
 
     mUnk_128 = 0;
     mUnk_2434 = (UnkStruct_0204c1c8 *) data_020b99f4.mUnk_00;
@@ -439,7 +438,7 @@ void CCommuWaitingRoomContext::func_v2(s32 a1) {
         mUnk_5698 = 0;
     }
     mUnk_5698 = 0;
-    b18 = data_ov002_0211fbcc;
+    struct Unk020d4140B b18 = {4, 4, 0, 0, 0, 0, 8, 2, 2, 8, 4, 0};
     func_ov002_020dad98((struct Unkov002_020dad98 *) &data_ov002_021260f0, 1);
     mUnk_2184 = new CCommuFieldPlayerGauge();
     mUnk_2184->func_02058300(2, &data_ov002_021260f0, 0);

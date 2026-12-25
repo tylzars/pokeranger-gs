@@ -27,6 +27,8 @@ typedef s32 (*FN)(...);
 extern u8 data_020b96f8[];
 extern u8 data_020b9718[];
 
+u8 data_020b96f8[8];
+
 u8 data_020b95cc[216];
 
 // non-matching: regs, order
@@ -585,3 +587,5 @@ CCommuWirelessScene::CCommuWirelessScene() {
 }
 
 CCommuWirelessScene::~CCommuWirelessScene() {}
+
+u8 data_020b9718[52];

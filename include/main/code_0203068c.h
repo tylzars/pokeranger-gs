@@ -117,10 +117,10 @@ public:
     /* 1e4 */ u8 pad_1e4[0x20];
 };
 
-extern struct Unk0209bdb8 data_0209c01c;
-extern u16 data_0209c026[];
-extern struct Unk0209c03a data_0209c03a[];
-extern struct Unk0209c03a data_0209c076[];
+extern const struct Unk0209bdb8 data_0209c01c;
+extern const u16 data_0209c026[];
+extern const struct Unk0209c03a data_0209c03a[];
+extern const struct Unk0209c03a data_0209c076[];
 extern s32 data_020b6d0c;
 
 void func_0203068c(struct Unk020305c4B *a0, s32 a1);

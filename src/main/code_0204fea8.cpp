@@ -154,8 +154,8 @@ void func_020500b8(struct Unk0204fea8 *a0, s32 a1) {
 
 void func_02050204(void *param_1, s32 a1) {
     struct Unk0204f550 *a0 = (struct Unk0204f550 *) param_1;
-    struct Unk0209c3d4 b0 = data_0209c3d4;
-    struct Unk0209c3d4 b1 = data_0209c3fc;
+    struct Unk0209c3d4 b0 = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
+    struct Unk0209c3d4 b1 = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 v1 = 0;
     s32 v2 = v1;
 
@@ -214,8 +214,8 @@ void func_02050310(struct Unk0204fea8 *a0, s32 a1) {
 
 void func_0205045c(void *param_1, s32 a1) {
     struct Unk0204f550 *a0 = (struct Unk0204f550 *) param_1;
-    struct Unk0209c3d4 b0 = data_0209c424;
-    struct Unk0209c3d4 b1 = data_0209c44c;
+    struct Unk0209c3d4 b0 = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
+    struct Unk0209c3d4 b1 = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 v1 = 0;
     s32 v2 = v1;
 
@@ -274,8 +274,8 @@ void func_02050568(struct Unk0204fea8 *a0, s32 a1) {
 
 void func_020506b4(void *param_1, s32 a1) {
     struct Unk0204f550 *a0 = (struct Unk0204f550 *) param_1;
-    struct Unk0209c3d4 b0 = data_0209c474;
-    struct Unk0209c3d4 b1 = data_0209c3ac;
+    struct Unk0209c3d4 b0 = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
+    struct Unk0209c3d4 b1 = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 v1 = 0;
     s32 v2 = v1;
 

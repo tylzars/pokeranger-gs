@@ -4795,8 +4795,8 @@ data_02096714 kind:data(any) addr:0x02096714
 data_02096b14 kind:data(any) addr:0x02096b14
 data_02096b44 kind:data(any) addr:0x02096b44
 data_02096b60 kind:data(any) addr:0x02096b60 local
-data_02096b64 kind:data(any) addr:0x02096b64
-data_02096b7c kind:data(any) addr:0x02096b7c
+@2133 kind:data(any) addr:0x02096b64 local
+@2046 kind:data(any) addr:0x02096b7c local
 data_02096bac kind:data(any) addr:0x02096bac
 data_02096c0c kind:data(any) addr:0x02096c0c
 data_02096c28 kind:data(any) addr:0x02096c28
@@ -4844,7 +4844,7 @@ data_0209bebc kind:data(any) addr:0x0209bebc
 data_0209bee4 kind:data(any) addr:0x0209bee4
 data_0209bf10 kind:data(any) addr:0x0209bf10
 data_0209bf3c kind:data(any) addr:0x0209bf3c
-data_0209bf68 kind:data(any) addr:0x0209bf68
+data_0209bf68 kind:data(any) addr:0x0209bf68 local
 data_0209bf74 kind:data(any) addr:0x0209bf74
 data_0209bf75 kind:data(any) addr:0x0209bf75
 data_0209bf76 kind:data(any) addr:0x0209bf76
@@ -4870,7 +4870,7 @@ data_0209c026 kind:data(any) addr:0x0209c026
 data_0209c03a kind:data(any) addr:0x0209c03a
 data_0209c076 kind:data(any) addr:0x0209c076
 data_0209c0bc kind:data(any) addr:0x0209c0bc
-data_0209c0c8 kind:data(any) addr:0x0209c0c8
+data_0209c0c8 kind:data(any) addr:0x0209c0c8 local
 data_0209c0d2 kind:data(any) addr:0x0209c0d2
 data_0209c0dc kind:data(any) addr:0x0209c0dc
 data_0209c0e6 kind:data(any) addr:0x0209c0e6
@@ -4919,15 +4919,15 @@ data_0209c424 kind:data(any) addr:0x0209c424
 data_0209c44c kind:data(any) addr:0x0209c44c
 data_0209c474 kind:data(any) addr:0x0209c474
 data_0209c49c kind:data(any) addr:0x0209c49c
-data_0209c4e4 kind:data(any) addr:0x0209c4e4
+@1836 kind:data(any) addr:0x0209c4e4 local
 data_0209c50c kind:data(any) addr:0x0209c50c
 data_0209c51c kind:data(any) addr:0x0209c51c
 data_0209c524 kind:data(any) addr:0x0209c524
 data_0209c530 kind:data(any) addr:0x0209c530
 data_0209c53c kind:data(any) addr:0x0209c53c
-data_0209c8f0 kind:data(any) addr:0x0209c8f0
+@3186 kind:data(any) addr:0x0209c8f0 local
 data_0209c900 kind:data(any) addr:0x0209c900
-data_0209c990 kind:data(any) addr:0x0209c990
+@73 kind:data(any) addr:0x0209c990 local
 data_0209c9c0 kind:data(any) addr:0x0209c9c0
 data_0209c9d8 kind:data(any) addr:0x0209c9d8
 data_0209ca08 kind:data(any) addr:0x0209ca08
@@ -5518,7 +5518,7 @@ data_020a4e60 kind:data(any) addr:0x020a4e60
 data_020a4e9c kind:data(any) addr:0x020a4e9c
 data_020a4eac kind:data(any) addr:0x020a4eac
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc
-data_020a4ec8 kind:data(any) addr:0x020a4ec8
+_ZTS19CCommuWirelessScene kind:data(any) addr:0x020a4ec8
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
 data_020a4ee8 kind:data(any) addr:0x020a4ee8
 data_020a4f24 kind:data(any) addr:0x020a4f24

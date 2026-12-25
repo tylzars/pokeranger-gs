@@ -6,6 +6,8 @@
 #include "registers.h"
 #include "unk_virtuals.h"
 
+const u16 data_02096c0c[14] = {8, 0xa, 0, 0, 0x1008, 0x100a, 0, 0, 1, 0, 0, 0, 1, 0};
+
 s32 func_02009e6c(struct Unk02009e34 *a0, struct Unk02009e6c *a1) {
     s32 v1;
 

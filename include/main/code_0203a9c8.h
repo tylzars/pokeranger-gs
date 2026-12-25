@@ -45,5 +45,5 @@ public:
     virtual void func_v29();
 };
 
-extern struct Unk0209bdb8 data_0209c274;
-extern struct Unk0209bdb8 data_0209c27e;
+extern const struct Unk0209bdb8 data_0209c274;
+extern const struct Unk0209bdb8 data_0209c27e;

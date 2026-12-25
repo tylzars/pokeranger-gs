@@ -270,3 +270,5 @@ void UnkStruct_020422a4::func_020422a4() {
         }
     }
 }
+
+struct Unk020b874c data_020b874c;

@@ -791,3 +791,5 @@ void CEnvEffectVolcanoFilter::func_v23(s32 a1) {
 s32 CEnvEffectVolcanoFilter::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);
 }
+
+struct Unk020c20bc data_020c20bc;

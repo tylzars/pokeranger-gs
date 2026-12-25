@@ -653,7 +653,6 @@ struct Unkov007_020d0a70C {
 
 extern struct Unk020b4588 data_020b4588;
 extern s32 *data_020b4d94;
-extern u8 data_ov002_0211f9e0[];
 extern u8 data_ov002_02120880[];
 extern u8 data_ov002_021208b8[];
 extern char data_ov002_02120908[];

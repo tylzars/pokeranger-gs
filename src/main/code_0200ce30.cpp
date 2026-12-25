@@ -515,3 +515,5 @@ void func_0200da20(void) {
     ((struct Unk020b61b0V *) &data_020b61b0)->mUnk_40 = v2;
     data_020b61d4.mUnk_00->mUnk_0c(&data_020b61d4, v2);
 }
+
+OSThread data_020ab4c8;

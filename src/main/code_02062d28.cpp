@@ -70,7 +70,6 @@ struct Unk0209c8f0 {
     u8 mUnk_00[0x10];
 };
 
-extern struct Unk0209c8f0 data_0209c8f0;
 
 s32 func_02062d28(struct Unk02062904 *a0, void **a1) {
     if (a1) {
@@ -88,7 +87,7 @@ s32 func_02062d28(struct Unk02062904 *a0, void **a1) {
             return 2;
         }
     } while (v1 != 1);
-    struct Unk0209c8f0 key = data_0209c8f0;
+    struct Unk0209c8f0 key = {0xa0, 0x24, 0x13, 0x96, 0xb1, 0xc9, 0x56, 0x74, 0xa2, 0x9b, 0x6d, 0x3f, 0x43, 0x87, 0x54, 0x20};
     u8 work[1032];
     ((UnkStruct_02067d74 *) work)->func_02067d74((const u8 *) &key, 0x10);
     ((UnkStruct_02067d74 *) work)->func_02067e9c((u8 *) a0, 0x4000, (u8 *) a0);

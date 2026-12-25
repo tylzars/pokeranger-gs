@@ -477,7 +477,7 @@ void func_02006d98(struct Unk02006d08_4 *a0) {
     a0->mUnk_0c = 0;
 }
 
-// non-matching: size, frame: 4 bytes larger (0x27c vs 0x278); 84 words differ (first +0x0)
+// non-matching: size, frame
 void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
                    s32 a12, s32 a13, s32 a14) {
     COBJText *v17 = (COBJText *) a0;
@@ -711,7 +711,7 @@ void COBJText::func_v10(s32 a1) {
     mUnk_0c[a1].mUnk_0c = func_0206bdf4(mUnk_0c[a1].mUnk_00, v1->mUnk_30, v1->mUnk_34, v1->mUnk_28, v1->mUnk_2c, 0,
                                         mUnk_0c[a1].mUnk_10, mUnk_0c[a1].mUnk_04);
     if (mUnk_0c[a1].mUnk_14 == 1) {
-        struct Unk0200726cZ widths = data_02096b14.mUnk_00;
+        struct Unk0200726cZ widths = {8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32};
         s32 x = 0;
         s32 i;
         s32 j;
@@ -823,13 +823,9 @@ void func_02007660(struct Unk0200747c *a0) {
 }
 
 void func_02007694(struct Unk0200747c *a0) {
-    struct Unk02096b44 *v1;
-    struct Unk02096b44 b0;
-
-    v1 = &b0;
     a0->mUnk_00++;
-    v1->mUnk_00 = data_02096b44.mUnk_00;
-    a0->mUnk_20 = v1->mUnk_00.mUnk_00[*a0->mUnk_00 & 0xf];
+    s32 b0[7] = {1, 3, 5, 7, 9, 11, 13};
+    a0->mUnk_20 = b0[*a0->mUnk_00 & 0xf];
     a0->mUnk_00++;
     a0->mUnk_00++;
 }

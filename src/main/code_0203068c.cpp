@@ -7,6 +7,11 @@
 #include "main/code_0202bfd0.h"
 #include "main/code_02023f64.h"
 
+const struct Unk0209bdb8 data_0209c01c = {0, {0, 0}, 0, 0, 0};
+const u16 data_0209c026[10] = {1, 4, 8, 0x10, 0x20, 0x30, 0x40, 0x40, 0x60, 0x80};
+const struct Unk0209c03a data_0209c03a[6] = {{1, {0, 0, 0, 0x10}, 0, 0x1000}, {1, {0, 0, 0, 0}, 0x400, 0x1000}, {1, {0, 0, 0, 0}, 0x200, 0x1000}, {1, {0, 0, 0, 0}, 0x100, 0x1000}, {1, {0, 0, 0, 0}, 0x80, 0x1000}, {1, {0, 0, 0, 0}, 0x40, 0x1000}};
+const struct Unk0209c03a data_0209c076[7] = {{2, {0, 0, 0, 0x10}, 0, 0x1000}, {2, {0, 0, 0, 0x10}, -1024, 0}, {2, {0, 0, 0, 0x10}, -512, 0}, {2, {0, 0, 0, 0x10}, -256, 0}, {2, {0, 0, 0, 0x10}, -128, 0}, {2, {0, 0, 0, 0x10}, -64, 0}, {2, {0, 0, 0, 0x10}, -32, 0}};
+
 static inline s32 FX_Mul_i(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
@@ -247,11 +252,11 @@ void func_02030ad0(struct Unk02030ad0 *a0, struct Unk02030ad0B *a1, s32 a2) {
     if (a2 == 1) {
         v1 = a0->mUnk_0e;
         v2 = a0->mUnk_0d;
-        v3 = data_0209c03a;
+        v3 = (struct Unk0209c03a *) data_0209c03a;
     } else {
         v1 = a0->mUnk_10;
         v2 = a0->mUnk_0f;
-        v3 = data_0209c076;
+        v3 = (struct Unk0209c03a *) data_0209c076;
     }
     s32 v5 = Frames_i(v1);
     if (v2 == 0) {
@@ -308,7 +313,7 @@ void func_02030cc8(s32 a0, struct Unk02030ad0B *a1) {
     s32 v1;
     u32 v2;
 
-    func_02030dc8(&data_0209c01c, a1);
+    func_02030dc8((struct Unk0209bdb8 *) &data_0209c01c, a1);
     a1->mUnk_08 = a0 << 0xc;
     v1 = a1->mUnk_08;
     a1->mUnk_04 = (s32) ((((s64) v1 * 0x1f000) + 0x800) >> 12) >> 0xc;
@@ -560,3 +565,5 @@ s32 func_02031304(struct Unk02031304_3 *a0, s32 a1) {
     }
     return 0;
 }
+
+s32 data_020b6d0c;

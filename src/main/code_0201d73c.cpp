@@ -14,6 +14,8 @@
 #include "main/code_0200b4c0.h"
 #include "code_02069274.h"
 
+u8 data_020a2ed8[20] = "MessageWindow.cpp";
+
 u8 data_020a2e78[12] = "WindowInit";
 u8 data_020a2e94[16] = "WindowCharInit";
 u8 data_020a2eb4[16] = "LoadYesNoButton";
@@ -158,13 +160,12 @@ struct Unk0201dad8T {
     /* 00 */ struct Unk0201dad8E mUnk_00[2];
 };
 
-extern struct Unk0201dad8T data_02096c28;
 
 void func_0201dad8(s32 a0) {
     s32 v2;
     s32 v3;
 
-    struct Unk0201dad8T spc = data_02096c28;
+    struct Unk0201dad8T spc = {4, 4, 4, 156, 172, 156};
     v2 = spc.mUnk_00[*(s32 *) ((u8 *) a0 + 0x3b4)].mUnk_00 + 0x14;
     *(s32 *) ((u8 *) a0 + 0x538) = 0xf1000;
     *(s32 *) ((u8 *) a0 + 0x53c) = v2 << 0xc;

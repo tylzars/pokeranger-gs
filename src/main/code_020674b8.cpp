@@ -497,3 +497,4 @@ void func_02067c98(s32 a0, s32 a1) {
 }
 
 void func_02067d70(void) {}
+

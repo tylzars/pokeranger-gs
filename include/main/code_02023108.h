@@ -88,11 +88,11 @@ struct Unk02096c58 {
     /* 2 */ u16 mUnk_02;
 };
 
-extern struct Unk02096c58 data_02096c58[];
-extern struct Unk02096c58 data_02096c6a[];
-extern struct Unk02096c58 data_02096c76[];
-extern struct Unk02096c58 data_02096c82[];
-extern struct Unk02096c58 data_02096cac[];
+extern const struct Unk02096c58 data_02096c58[];
+extern const struct Unk02096c58 data_02096c6a[];
+extern const struct Unk02096c58 data_02096c76[];
+extern const struct Unk02096c58 data_02096c82[];
+extern const struct Unk02096c58 data_02096cac[];
 
 void func_02023108(struct Unk020b6468_11 *a0);
 s32 func_02023608(UnkStruct_020287f4 *a0, s32 a1, s32 a2);

@@ -137,7 +137,7 @@ struct Unk020392e4X {
     /* 9c */ u16 mUnk_9c;
 };
 
-extern struct Unk0209bdb8 data_0209c206;
+extern const struct Unk0209bdb8 data_0209c206;
 
 void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);
 s32 func_02037f34(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);

@@ -128,7 +128,7 @@ extern u8 data_020b9ce0[];
 extern u8 data_020b9ea0[];
 extern u8 data_020ba260[];
 
-// non-matching: sched: 2 words differ (first +0xfc)
+// non-matching: sched
 void func_0204856c(struct Unk0204856cY *a0) {
     s32 v1 __attribute__((aligned(4)));
 
@@ -256,3 +256,7 @@ void func_020486e4(struct Unk0204856c_3 *a0) {
     ((struct Unk020b874c_10 *) &data_020b874c)[0].mUnk_04 = 1;
     func_0204872c((struct Unk0204856c *) a0);
 }
+
+s32 data_020b7cc8;
+s32 data_020b9ad0[20];
+u8 data_020b9ea0[960];

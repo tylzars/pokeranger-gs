@@ -4,6 +4,13 @@
 #include "main/code_0200c14c.h"
 #include "registers.h"
 
+u8 data_020a2878[4] = {0xe, 0, 0, 0};
+u8 data_020a287c[4] = {0x10, 8, 0, 0};
+u8 data_020a2880[4] = {0x14, 0x10, 6, 0};
+u8 data_020a2884[4] = {0x16, 0x14, 0xc, 6};
+u8 data_020a2888[8] = {0x16, 0x14, 0x10, 0xc, 5, 0, 0, 0};
+u8 data_020a2890[8] = {0x18, 0x16, 0x10, 0xe, 0xa, 4, 0, 0};
+
 u8 *data_020a2904[8] = {data_020a2878, data_020a287c, data_020a2880, data_020a2884,
                         data_020a2888, data_020a2890, data_020a2898, data_020a28b0};
 
@@ -156,3 +163,5 @@ void CActor::CDrawImp::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         reg_G3_MTX_POP = 1;
     }
 }
+
+s32 data_020ab224;

@@ -343,3 +343,5 @@ s32 func_0200513c(void *a0, u8 *a1, s32 a2) {
 s32 func_0200516c(void *a0, u8 *a1, s32 a2, s32 a3) {
     return a3 == func_0200513c(a0, a1, a2);
 }
+
+u32 data_020aa6e8;

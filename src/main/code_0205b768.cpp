@@ -11,7 +11,7 @@
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
 
-s8 *data_020a8890[2] = {data_0209c530, data_0209c524};
+s8 *data_020a8890[2] = {(s8 *) data_0209c530, (s8 *) data_0209c524};
 
 const struct Unk0209c50c data_0209c50c = {{0xe0, 0x7f, 0x1f, 0, 0xa3, 3, 0xbf, 0xb}, 0x7fe0, 0x1f, 0x3a3, 0xbbf};
 
@@ -290,3 +290,9 @@ s32 func_0205c3ec(Unk020bd32c *a0, s32 a1, s32 a2) {
 s32 func_0205c418(Unk020bd32c *a0, s32 a1) {
     return func_0205bd10_inline()->mUnk_1c8a[a1];
 }
+
+u8 data_020bd504[4];
+u16 data_020bd51c;
+
+const s8 data_0209c524[0xc] = {-29, -125, -118, -29, -125, -124, -29, -125, -97, 0, 0, 0};
+const s8 data_0209c530[0xc] = {-29, -125, -118, -29, -125, -124, -29, -125, -92, 0, 0, 0};

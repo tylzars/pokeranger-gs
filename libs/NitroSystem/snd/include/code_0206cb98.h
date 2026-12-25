@@ -12,7 +12,7 @@ struct Unk020c4664_3;
 extern "C" {
 #endif
 
-extern s16 data_020a0ebc[];
+extern const s16 data_020a0ebc[];
 extern u8 sPrioList[];
 
 void func_0206cb98(struct Unk020c4664_3 **a0);

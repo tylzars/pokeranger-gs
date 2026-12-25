@@ -263,7 +263,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
             break;
         case 1:
             if (v1->mUnk_2a >= v1->mUnk_2e) {
-                func_02030d34(&data_0209c344[1], &mUnk_148, mUnk_9e);
+                func_02030d34((struct Unk0209bdb8 *) &data_0209c344[1], &mUnk_148, mUnk_9e);
                 func_0203d128_inline(&mUnk_148, data_0209c344[1].mUnk_04);
                 v1->mUnk_28 = 2;
             } else {
@@ -272,7 +272,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
             break;
         case 2:
             if (v1->mUnk_2a >= mUnk_154.mUnk_2c) {
-                func_02030d34(data_0209c344, &mUnk_148, mUnk_9e);
+                func_02030d34((struct Unk0209bdb8 *) data_0209c344, &mUnk_148, mUnk_9e);
                 func_0203d128_inline(&mUnk_148, data_0209c344[0].mUnk_04);
                 v1->mUnk_34 = 0;
                 v1->mUnk_2a = 0;
@@ -685,3 +685,5 @@ void CEnvEffectEmitterMap::func_v8() {
 }
 
 const u8 data_0209c34e[10] = {2, 0, 0, 0, 0, 0x10, 0x80, 0xff, 0, 0};
+
+const struct Unk0209bdb8 data_0209c344[2] = {{1, {0, 0}, 256, 256, 4096}, {2, {0, 0}, 4096, -128, 0}};

@@ -144,7 +144,7 @@ public:
     /* 43c */ u8 pad_43c[0xc];
 };
 
-extern struct Unk0209bdb8 data_0209c1c0;
-extern struct Unk0209bdb8 data_0209c1fc;
-extern struct Unk0209bdd8 data_0209c210;
-extern struct Unk0209bdd8 data_0209c238;
+extern const struct Unk0209bdb8 data_0209c1c0;
+extern const struct Unk0209bdb8 data_0209c1fc;
+extern const struct Unk0209bdd8 data_0209c210;
+extern const struct Unk0209bdd8 data_0209c238;

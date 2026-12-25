@@ -861,3 +861,6 @@ s32 func_0204b8c4(struct Unk0202272c *a0, s32 a1, s32 a2) {
     }
     return v1->mUnk_18[v10];
 }
+
+WMDataSharing data_020baa20;
+u8 data_020bba80[448] __attribute__((aligned(32)));

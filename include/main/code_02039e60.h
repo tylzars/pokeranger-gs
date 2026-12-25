@@ -54,7 +54,7 @@ public:
     virtual void func_v29();
 };
 
-extern struct Unk0209bdb8 data_0209c1f2;
+extern const struct Unk0209bdb8 data_0209c1f2;
 
 void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);
 void func_0203a14c(struct Unk0203a14cZ *a0, struct Unk020382f0B *a1, struct Unk02038960C *a2);

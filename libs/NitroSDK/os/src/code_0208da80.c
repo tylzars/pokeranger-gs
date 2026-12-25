@@ -139,3 +139,5 @@ s32 func_0208da80(s32 a0) {
     }
     return _Z13func_02095618i(((s32(*)()) fflush)(0));
 }
+
+s32 data_020cfc60[9];

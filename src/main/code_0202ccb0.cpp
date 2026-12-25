@@ -64,6 +64,8 @@ struct Unk020a1e78_25 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
+const struct Unk0209bdb8 data_0209bf68 = {2, {0, 0}, 0x800, -256, 0};
+
 CEnvEffectLenzFlare::~CEnvEffectLenzFlare() {}
 
 struct Unk02009064_43 {
@@ -316,7 +318,7 @@ void func_0202cf38(struct Unk0202cf38B **a0, s32 a1) {
 }
 
 void func_0202d8d0(struct Unk0202cf6c *a0, s32 a1, s32 a2);
-extern u8 data_0209bf68[];
+extern const struct Unk0209bdb8 data_0209bf68;
 
 static inline s32 func_0202cf6c_inline() {
     u32 v = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
@@ -620,7 +622,7 @@ void CEnvEffectRain::func_v27(s32 a1) {
         p->mUnk_28 = p->mUnk_2c = 0;
         p->mUnk_10 = p->mUnk_14 = 0x1000;
         func_02030fe4((struct Unk02030ad0 *) mUnk_104[1], &p->mUnk_30);
-        func_02030dc8((struct Unk0209bdb8 *) data_0209bf68, &p->mUnk_40);
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209bf68, &p->mUnk_40);
     }
     n = data_020c20bc_inline(16) + 0x80;
     for (i = 0; i < n; i++) {
@@ -723,7 +725,7 @@ struct Unk0202cf6cC {
     /* 40 */ struct Unk02030ad0B_11 mUnk_40;
 };
 
-extern u8 data_0209bf68[];
+extern const struct Unk0209bdb8 data_0209bf68;
 
 void func_0202d8d0(struct Unk0202cf6c *a0, s32 a1, s32 a2) {
     s32 v3 __attribute__((aligned(4)));
@@ -743,7 +745,7 @@ void func_0202d8d0(struct Unk0202cf6c *a0, s32 a1, s32 a2) {
             v2->mUnk_08 = v2->mUnk_20 >> 0xc;
             v2->mUnk_0c = v2->mUnk_24 >> 0xc;
             func_02030fe4((struct Unk02030ad0 *) a0->mUnk_108, (struct Unk02030fe4 *) &v2->mUnk_30);
-            func_02030dc8((struct Unk0209bdb8 *) data_0209bf68, (struct Unk02030ad0B *) &v2->mUnk_40);
+            func_02030dc8((struct Unk0209bdb8 *) &data_0209bf68, (struct Unk02030ad0B *) &v2->mUnk_40);
             v2->mUnk_00 = 0xf;
             v2->mUnk_04 = 1;
             return;

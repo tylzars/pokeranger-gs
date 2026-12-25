@@ -46,7 +46,6 @@ struct Unk02113de0 : Unk02113de0A {
     /* 80 */ u8 mUnk_80;
 };
 
-extern const struct Unk020d4140B data_ov002_0211fbcc;
 extern struct UnkStruct_020dad98 data_ov002_021260f0;
 extern struct UnkStruct_020ed510B data_ov002_021298fc;
 extern struct CFieldActorManage data_ov002_02129960;

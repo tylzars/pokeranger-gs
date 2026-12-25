@@ -722,3 +722,7 @@ s32 func_0200e688(struct Unk0200e688_2 *a0, struct Unk0200e688B_6 *a1, s32 a2, s
     }
     return 0;
 }
+
+struct Unk020aa7d4 data_020aabec[131];
+s32 *data_020b4d94;
+s32 *data_020b4d90;

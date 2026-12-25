@@ -141,3 +141,4 @@ s32 func_02058584(...);
 CPlayerGauge::~CPlayerGauge() {
     func_02058584();
 }
+

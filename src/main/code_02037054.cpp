@@ -15,6 +15,11 @@
 
 typedef s32 (*FN)(...);
 
+const struct Unk0209bdb8 data_0209c1c0 = {2, {0, 0}, 0x1000, -64, 0};
+const struct Unk0209bdb8 data_0209c1fc = {2, {0, 0}, 0x1000, -64, 0};
+const struct Unk0209bdd8 data_0209c210 = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
+const struct Unk0209bdd8 data_0209c238 = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
+
 // non-matching: size
 void CEnvEffMassEmitter::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 a0 = (s32) this;
@@ -118,8 +123,8 @@ void CEnvEffMassEmitter::func_v20() {
                 mUnk_3d9 = 1;
                 break;
             case 9:
-                func_02030dc8(&data_0209c1fc, &v3->mUnk_98);
-                func_02030620(&data_0209c210, (struct Unk02030620 *) v3->mUnk_58);
+                func_02030dc8((struct Unk0209bdb8 *) &data_0209c1fc, &v3->mUnk_98);
+                func_02030620((struct Unk0209bdd8 *) &data_0209c210, (struct Unk02030620 *) v3->mUnk_58);
                 v1->mUnk_68 = 0xb4;
                 v1->mUnk_44 = v2 % 4;
                 v1->mUnk_41 = 0xa;
@@ -138,11 +143,11 @@ void CEnvEffMassEmitter::func_v20() {
                 v1->mUnk_2c = MUL_FIXED12_ROUNDED_S64(v1->mUnk_2c, 0x1400);
                 v1->mUnk_20 = 0;
                 v1->mUnk_24 = 0;
-                func_02030dc8(&data_0209c1c0, &v3->mUnk_98);
+                func_02030dc8((struct Unk0209bdb8 *) &data_0209c1c0, &v3->mUnk_98);
                 break;
             case 0xf:
-                func_02030d34(&data_0209c1fc, &v3->mUnk_98, v3->mUnk_98.mUnk_04);
-                func_02030620(&data_0209c238, (struct Unk02030620 *) v3->mUnk_58);
+                func_02030d34((struct Unk0209bdb8 *) &data_0209c1fc, &v3->mUnk_98, v3->mUnk_98.mUnk_04);
+                func_02030620((struct Unk0209bdd8 *) &data_0209c238, (struct Unk02030620 *) v3->mUnk_58);
                 v1->mUnk_68 = 0x5a;
                 v1->mUnk_44 = v2 % 4 << 1;
                 v1->mUnk_41 = 0x11;

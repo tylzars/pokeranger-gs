@@ -127,3 +127,6 @@ void func_0206ffcc(void *a0, u32 a1, void *a2, u32 a3) {
     }
     func_0206ffcc_inline2();
 }
+
+OSMutex data_020c5ca8;
+NNSFndList data_020c5cc0;

@@ -689,3 +689,6 @@ void CCommuFieldUpperNormal::func_v11() {
     reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x3b;
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x6000;
 }
+
+s32 data_020b9794[4];
+u8 data_020b97a4;

@@ -34,9 +34,8 @@ struct Unk0203c61c {
     /* 50 */ struct Unk020305c4B mUnk_50;
 };
 
-extern u16 data_0209c2d8[3];
-extern struct Unk0209bdb8 data_0209c2de;
-extern struct Unk0209bdb8 data_0209c2e8;
-extern struct Unk0209bdd8 data_0209c2f4;
-extern struct Unk0209bdd8 data_0209c31c;
-extern struct Unk0209bdb8 data_0209c344;
+extern const struct Unk0209bdb8 data_0209c2de;
+extern const struct Unk0209bdb8 data_0209c2e8;
+extern const struct Unk0209bdd8 data_0209c2f4;
+extern const struct Unk0209bdd8 data_0209c31c;
+extern const struct Unk0209bdb8 data_0209c344[];

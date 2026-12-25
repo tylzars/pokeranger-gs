@@ -18,6 +18,8 @@
 #include "main/code_020422a4.h"
 #include "mi_memory.h"
 
+const u8 data_0209c3a4[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
+
 void func_0204872c(struct Unk0204856c *a0) {
     s32 v1;
 
@@ -239,7 +241,7 @@ s32 func_020487d8(struct Unk0204856c_2 *a0) {
     }
 }
 
-extern u8 data_0209c3a4[];
+extern const u8 data_0209c3a4[];
 
 void func_020488ec(struct Unk0204856c *a0) {
     s32 v1;
@@ -272,7 +274,7 @@ void func_020488ec(struct Unk0204856c *a0) {
     }
 }
 
-extern u8 data_0209c3a4[];
+extern const u8 data_0209c3a4[];
 
 void func_02048988(struct Unk0204856c *a0) {
     if (func_0204a9bc() == 2) {
@@ -736,3 +738,8 @@ void func_02049360(void) {
 void func_02049374(void) {
     data_020b99f0 = 9;
 }
+
+u8 data_020b97fc[36];
+s32 data_020b99f0;
+u8 data_020b9b20[448];
+u8 data_020b9768[4];

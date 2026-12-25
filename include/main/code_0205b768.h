@@ -187,8 +187,8 @@ struct Unk020bd320 {
 };
 
 extern const struct Unk0209c50c data_0209c50c;
-extern s8 data_0209c524[0xc];
-extern s8 data_0209c530[0xc];
+extern const s8 data_0209c524[0xc];
+extern const s8 data_0209c530[0xc];
 extern s8 *data_020a8890[2];
 extern struct Unk020bd320 data_020bd320;
 

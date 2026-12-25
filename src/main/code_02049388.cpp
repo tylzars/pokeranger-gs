@@ -14,6 +14,16 @@
 #include "main/code_0204872c.h"
 #include "main/code_02049d20.h"
 
+u8 data_020a57a0[32] = "unknown indicate, state = %d\n";
+
+u8 data_020a56f4[4] = "N/A";
+u8 data_020a56f8[8] = "%s -> ";
+u8 data_020a5700[4] = "%s\n";
+u8 data_020a5704[48] = "StartParent - new child (aid 0x%x) connected\n";
+u8 data_020a5734[48] = "StartParent - child (aid 0x%x) disconnected\n";
+u8 data_020a5764[60] = "StartParent - child (aid 0x%x) disconnected from myself\n";
+u8 data_020a57c0[40] = "WH_StateInStartParentKeyShare failed\n";
+
 const char *data_020a5600[34] = {"WH_SYSSTATE_STOP",
                                  "WH_SYSSTATE_IDLE",
                                  "WH_SYSSTATE_SCANNING",
@@ -395,3 +405,39 @@ void func_02049bf0(WirelessMessage *a0) {
             return;
     }
 }
+
+s32 data_020b7cc4;
+s8 data_020b99b6;
+s32 data_020b99b8[14];
+u8 data_020ba680[32];
+u8 data_020bbc40[960] __attribute__((aligned(32)));
+void *data_020a5688[27] = {
+    (void *) "WM_STATECODE_PARENT_START",
+    (void *) "N/A",
+    (void *) "WM_STATECODE_BEACON_SENT",
+    (void *) "WM_STATECODE_SCAN_START",
+    (void *) "WM_STATECODE_PARENT_NOT_FOUND",
+    (void *) "WM_STATECODE_PARENT_FOUND",
+    (void *) "WM_STATECODE_CONNECT_START",
+    (void *) "WM_STATECODE_CONNECTED",
+    (void *) "WM_STATECODE_BEACON_LOST",
+    (void *) "WM_STATECODE_DISCONNECTED",
+    (void *) "WM_STATECODE_MP_START",
+    (void *) "WM_STATECODE_MPEND_IND",
+    (void *) "WM_STATECODE_MP_IND",
+    (void *) "WM_STATECODE_MPACK_IND",
+    (void *) "WM_STATECODE_DCF_START",
+    (void *) "WM_STATECODE_DCF_IND",
+    (void *) "WM_STATECODE_BEACON_RECV",
+    (void *) "WM_STATECODE_DISASSOCIATE",
+    (void *) "WM_STATECODE_REASSOCIATE",
+    (void *) "WM_STATECODE_AUTHENTICATE",
+    (void *) "WM_STATECODE_PORT_SEND",
+    (void *) "WM_STATECODE_PORT_RECV",
+    (void *) "WM_STATECODE_FIFO_ERROR",
+    (void *) "WM_STATECODE_INFORMATION",
+    (void *) "WM_STATECODE_UNKNOWN",
+    (void *) "WM_STATECODE_PORT_INIT",
+    (void *) "WM_STATECODE_DISCONNECTED_FROM_MYSELF",
+};
+struct Unk020ba700 data_020ba700[16] __attribute__((aligned(32)));

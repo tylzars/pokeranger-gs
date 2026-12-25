@@ -610,3 +610,5 @@ s32 func_0204ac28(void) {
     }
     return data_020ba620.mUnk_06;
 }
+u8 data_020bba60[32] __attribute__((aligned(32)));
+WMBssDesc data_020ba760 __attribute__((aligned(32)));

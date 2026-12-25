@@ -28,7 +28,7 @@ struct Unk02069948W {
     /* 18 */ u32 mUnk_18;
 };
 
-// non-matching: size, frame: 16 bytes smaller (0x1ec vs 0x1fc); 70 words differ (first +0x0)
+// non-matching: size, frame
 static inline void func_02069948_inline(void *mgr, void *list, u32 offset, u32 szByte) {
     if (szByte != 0) {
         ((s32(*)()) NNSi_GfdAddNewFreeBlock)(mgr, list, offset, szByte);
@@ -40,7 +40,7 @@ void func_02069948(void) {
     u32 n;
     u32 z;
     u32 i;
-    struct Unk02069948Table t = *(struct Unk02069948Table *) &data_0209c990;
+    struct Unk02069948Table t = {131072, 0, 0, 131072, 0, 0, 131072, 0, 0, 131072, 0, 0};
     z = gTexVramManager.mUnk_10;
     h = z >> 1;
     n = gTexVramManager.mUnk_0c - (z + (z >> 1));

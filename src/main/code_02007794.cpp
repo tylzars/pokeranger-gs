@@ -279,9 +279,8 @@ struct Unk02007c64Z {
 };
 
 typedef s32 (*FN)(...);
-extern u8 data_02096b7c[];
 
-// non-matching: size: 12 bytes smaller (0x308 vs 0x314); 28 words differ (first +0x78)
+// non-matching: size
 s32 func_02007c64(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -304,7 +303,6 @@ s32 func_02007c64(s32 a0) {
     s32 v19;
     s32 v20;
     s32 v21;
-    u8 sp8[48];
 
     v1 = *(s32 *) ((u8 *) a0 + 0x9c);
     if (v1 == 0) {
@@ -337,8 +335,8 @@ s32 func_02007c64(s32 a0) {
                         }
                     }
                 }
+                s32 sp8[12] = {32, 128, 512, 2048, 64, 128, 256, 1024, 64, 128, 256, 1024};
                 v8 = (s32) sp8;
-                *(struct Unk02007c64Z *) ((u8 *) v8) = *(struct Unk02007c64Z *) ((u8 *) data_02096b7c);
                 v9 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 4));
                 v10 = 0;
                 if (*(s32 *) ((u8 *) a0 + 0x10) > 0) {
@@ -512,14 +510,11 @@ struct Unk020081c8Z {
     /* 00 */ struct Unk02096b64B mUnk_00;
 };
 
-extern struct Unk02096b64 data_02096b64;
 
 s32 func_020081c8(struct Unk020081c8 *a0) {
-    struct Unk020081c8Z sp0;
-
     a0->mUnk_74++;
-    sp0.mUnk_00 = data_02096b64.mUnk_00;
-    a0->mUnk_d8 = sp0.mUnk_00.mUnk_00[*a0->mUnk_74 & 0xf];
+    s32 b0[6] = {1, 1, 4, 7, 10, 13};
+    a0->mUnk_d8 = b0[*a0->mUnk_74 & 0xf];
     a0->mUnk_74++;
     a0->mUnk_74++;
     return 1;

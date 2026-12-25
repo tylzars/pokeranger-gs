@@ -693,3 +693,5 @@ void CBinaryFileLoadManage::func_0200236c() {
         v1++;
     } while (v1 < 8);
 }
+
+struct Unk020aa18c_2 *data_020aa18c;

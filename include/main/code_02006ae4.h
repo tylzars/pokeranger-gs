@@ -98,8 +98,6 @@ struct Unk02096b44 {
     /* 0 */ struct Unk02096b44B mUnk_00;
 };
 
-extern struct Unk0200726cX data_02096b14;
-extern struct Unk02096b44 data_02096b44;
 s32 func_0206bdf4(struct Unk02006c4c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 
 void *func_02006b38(void *a0, s32 a1);

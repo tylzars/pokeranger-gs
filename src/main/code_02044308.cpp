@@ -48,7 +48,7 @@ u8 data_020b9820[124];
 u8 data_020b989c[31];
 u8 data_020b98bc[8];
 
-// non-matching: regs, sched: 3 words differ (first +0x30)
+// non-matching: regs, sched
 void func_02044308(s32 a0, s32 a1) {
     struct Unk020b8a92_5 *v1;
     struct Unk020b8a92_5 *v2;
@@ -725,3 +725,6 @@ s32 CCommuConnectBase::func_v10() {
 }
 
 void CCommuConnectBase::func_v6() {}
+
+s32 data_020b98c4;
+s8 data_020b98e5;

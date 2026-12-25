@@ -74,7 +74,7 @@ void func_020392e4(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_18 = -(s32) ((((s64) v30 << 0xc) / (s64) v31));
         v32 = a1->mUnk_14;
         a1->mUnk_1c = -(s32) ((((s64) v32 << 0xc) / (s64) v31));
-        func_02030dc8(&data_0209c1de, (struct Unk02030ad0B *) a2->mUnk_98);
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209c1de, (struct Unk02030ad0B *) a2->mUnk_98);
         func_020305c4(a0->mUnk_114, (struct Unk020305c4B *) a2->mUnk_58);
     }
     func_020307c4((struct Unk020305c4B *) a2->mUnk_58, 1);
@@ -337,7 +337,7 @@ extern const u8 data_0209c1d4[];
 extern const u8 data_0209c1e8[];
 s32 func_02023088(...);
 
-// non-matching: size, frame: 16 bytes smaller (0x338 vs 0x348); 113 words differ (first +0x0)
+// non-matching: size, frame
 static inline void func_02039924_inline(Unk020031ac &e, Unk020031ac a, s32 b) {
     struct Vec3 d;
     struct Vec3 c;
@@ -354,7 +354,7 @@ static inline void func_02039924_inline(Unk020031ac &e, Unk020031ac a, s32 b) {
     e.mUnk_04 = c.z;
 }
 
-// non-matching: regs: 16 words differ
+// non-matching: regs
 void func_02039924(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020392e4X *a2) {
     u16 ia = a1->mUnk_46;
     s32 idx = ia >> 4;

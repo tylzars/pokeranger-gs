@@ -257,6 +257,12 @@ struct Unk02026468B_2 {
     /* 48 */ s32 (*mUnk_48)(...);
 };
 
+const struct Unk02096c58 data_02096c58[2] = {{0xf0, 1}, {0, 0}};
+const struct Unk02096c58 data_02096c6a[3] = {{0xe8, 1}, {0xe9, 1}, {0, 0}};
+const struct Unk02096c58 data_02096c76[3] = {{0xef, 1}, {0xf1, 1}, {0, 0}};
+const struct Unk02096c58 data_02096c82[4] = {{0x24, 1}, {0x84, 1}, {0x85, 1}, {0, 0}};
+const struct Unk02096c58 data_02096cac[7] = {{0xef, 1}, {0xf1, 1}, {0xea, 1}, {0xeb, 1}, {0xfb, 1}, {0xfc, 1}, {0, 0}};
+
 void func_02023108(struct Unk020b6468_11 *a0) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk02025d04_3 *v2;
@@ -558,19 +564,19 @@ s32 func_02023648(UnkStruct_020287f4 *a0, s32 a1) {
 
     if (a1 == 4) {
         v1 = 2;
-        v2 = data_02096c6a;
+        v2 = (struct Unk02096c58 *) data_02096c6a;
     } else if (a1 == 5) {
         v1 = 6;
-        v2 = data_02096cac;
+        v2 = (struct Unk02096c58 *) data_02096cac;
     } else if (a1 == 7) {
         v1 = 2;
-        v2 = data_02096c76;
+        v2 = (struct Unk02096c58 *) data_02096c76;
     } else if (a1 == 6) {
         v1 = 1;
-        v2 = data_02096c58;
+        v2 = (struct Unk02096c58 *) data_02096c58;
     } else if (a1 == 0xb) {
         v1 = 3;
-        v2 = data_02096c82;
+        v2 = (struct Unk02096c58 *) data_02096c82;
     } else {
         if ((u32) (a1 - 0xa2) <= 2) {
             v3 = func_020267c4(a0, a1, 0, 0);

@@ -426,3 +426,4 @@ void func_02046e7c(s32 a0, s32 a1) {
     func_ov026_020dfdd8((struct Unkov026_020dfdd8 *) a1, *(u8 *) ((u8 *) ((u8 *) &data_020b974c) + 0x198));
     func_ov026_020dfe38((CMultiPlayQuestFailureScene *) a1, *(s32 *) ((u8 *) ((u8 *) &data_020b974c) + 0x190));
 }
+

@@ -17,6 +17,9 @@
 
 #include "main/code_02023f64.h"
 
+const struct Unk0209bdb8 data_0209c0c8 = {2, {0, 0}, 0x800, -32, 0};
+const struct Unk0209bdb8 data_0209c0d2 = {1, {0, 0}, 0x200, 0x20, 0x800};
+
 static inline s32 func_0203271c_inline(void) {
     return MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff;
 }
@@ -66,7 +69,7 @@ s32 func_0203271c(CEnvEffectGimickStorm *a0) {
             if (a0->mUnk_14 == 0) {
                 v10->mUnk_00 = 0;
             }
-            func_02030dc8(&data_0209c0d2, &v10->mUnk_08);
+            func_02030dc8((struct Unk0209bdb8 *) &data_0209c0d2, &v10->mUnk_08);
             func_020305c4(a0->mUnk_f8, &v10->mUnk_14);
         } else {
             func_02030e3c(&v10->mUnk_08, 0);
@@ -272,7 +275,7 @@ void CEnvEffectGimickStorm::func_02032b74(s32 a1) {
         v7 = 0x7fff & (u16) (v6 >> 0x10);
         v2->mUnk_20 = (v7 % 8 << 0xa) + 0x4000;
         v2++;
-        func_02030dc8(&data_0209c0d2, &v3->mUnk_08);
+        func_02030dc8((struct Unk0209bdb8 *) &data_0209c0d2, &v3->mUnk_08);
         func_020305c4(mUnk_f8, &v3->mUnk_14);
         v3->mUnk_00 = 1;
         v3++;
@@ -298,10 +301,10 @@ struct Unk02032d80 {
     /* 16c */ struct Unk02030ad0B_15 mUnk_16c;
 };
 
-extern u8 data_0209c0c8[];
+extern const struct Unk0209bdb8 data_0209c0c8;
 
 void func_02032d80(struct Unk02032d80 *a0) {
-    func_02030dc8((struct Unk0209bdb8 *) data_0209c0c8, (struct Unk02030ad0B *) &a0->mUnk_16c);
+    func_02030dc8((struct Unk0209bdb8 *) &data_0209c0c8, (struct Unk02030ad0B *) &a0->mUnk_16c);
     a0->mUnk_ec = 3;
     a0->mUnk_14 = 0;
 }

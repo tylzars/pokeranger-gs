@@ -70,7 +70,7 @@ struct Unk02032f8cB {
     /* 24 */ s32 mUnk_24;
 };
 
-extern struct Unk0209bdb8 data_0209c0d2;
+extern const struct Unk0209bdb8 data_0209c0d2;
 
 s32 func_0203271c(CEnvEffectGimickStorm *a0);
 void func_02032e1c(struct Unk02032e1c *a0, struct Unk02030ad0_6 *a1);

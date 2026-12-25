@@ -606,12 +606,12 @@ struct Unk0202be24C {
     /* 6c4 */ u16 mUnk_6c4;
 };
 
-extern s16 data_0209be64[];
-extern u8 data_0209be8e[];
-extern u8 data_0209bebc[];
+extern const s16 data_0209be64[];
+extern const struct Unk0209bdb8 data_0209be8e;
+extern const struct Unk0209bdd8 data_0209bebc;
 extern s32 data_0209bee4[];
-extern s32 data_0209bf10[];
-extern s32 data_0209bf3c[];
+extern const s32 data_0209bf10[];
+extern const s32 data_0209bf3c[];
 
 // non-matching: regs, sched
 void func_0202be24(struct Unk0202be24 *a0) {
@@ -637,7 +637,7 @@ void func_0202be24(struct Unk0202be24 *a0) {
             if (a0->mUnk_3cc == 1) {
                 v2->mUnk_1a = 0x7fff;
                 v2->mUnk_48 = -0x4000;
-                func_02030620((struct Unk0209bdd8 *) data_0209bebc, (struct Unk02030620 *) &v2->mUnk_50);
+                func_02030620((struct Unk0209bdd8 *) &data_0209bebc, (struct Unk02030620 *) &v2->mUnk_50);
                 v2->mUnk_50.mUnk_00 = 1;
                 v3 = 0x1000;
             } else {
@@ -663,9 +663,15 @@ void func_0202be24(struct Unk0202be24 *a0) {
             v2->mUnk_04 = 0;
             v2->mUnk_08 = 0;
             v2->mUnk_34 = 0x1000;
-            func_02030dc8((struct Unk0209bdb8 *) data_0209be8e, (struct Unk02030ad0B *) &v2->mUnk_90);
+            func_02030dc8((struct Unk0209bdb8 *) &data_0209be8e, (struct Unk02030ad0B *) &v2->mUnk_90);
             v1++;
         } while (v1 < a0->mUnk_3f4);
     }
     ((UnkVirtuals *) a0)->func_v25(0, 0);
 }
+
+const s16 data_0209be64[11] = {0x18, 0x1e, 0x26, 0x2e, 0x48, 0x5c, 0x64, 0x70, 0x82, 0x94, 0xa0};
+const struct Unk0209bdb8 data_0209be8e = {2, {0, 0}, 0x20, -256, 0};
+const struct Unk0209bdd8 data_0209bebc = {0x1000, 0x1000, 0, 0xcc, 0x1199, 0x1000, 0x1199, 0x1000, 0, 0xcc};
+const s32 data_0209bf10[11] = {0x2a9c, 0x5b3f, 0x23e8, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x5210, 0x5210, 0x5210};
+const s32 data_0209bf3c[11] = {2, 1, 1, 1, 2, 2, 1, 1, 3, 0, 3};
