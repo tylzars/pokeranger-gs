@@ -1,6 +1,6 @@
 #include "code_02068be4.h"
+#include "frame_heap_alloc_and_archive_files.h"
 
-void *func_02068a14(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
 
 // Records both allocation positions under tagName in a 16-byte entry taken from the front; returns 0 when there is no
 // room for it.
@@ -11,7 +11,7 @@ BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
 
     frmHeap = FRAME_HEAP_HEAD(heap);
     oldHead = frmHeap->mHeadAllocator;
-    state = func_02068a14(frmHeap, 0x10, 4);
+    state = AllocFromHead_(frmHeap, 0x10, 4);
     if (state == 0) {
         return 0;
     }

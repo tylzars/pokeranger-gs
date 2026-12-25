@@ -71,9 +71,19 @@ libs/NitroSystem/fnd/src/code_02068928.c:
     .text       start:0x02068928 end:0x020689bc
 
 // provisional: file name and boundaries
+libs/NitroSystem/fnd/src/heap_expanded_allocator.c:
+    complete
+    .text       start:0x020689bc end:0x020689cc
+
+// provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_020689cc.c:
     complete
     .text       start:0x020689cc end:0x02068a14
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/frame_heap_alloc_and_archive_files.c:
+    complete
+    .text       start:0x02068a14 end:0x02068ac8
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/heap_frame_allocator.c:
@@ -86,14 +96,29 @@ libs/NitroSystem/fnd/src/code_02068b4c.c:
     .text       start:0x02068b4c end:0x02068bac
 
 // provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_02068bac.c:
+    complete
+    .text       start:0x02068bac end:0x02068be4
+
+// provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_02068be4.c:
     complete
     .text       start:0x02068be4 end:0x02068cc8
 
 // provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_02068cc8.c:
+    complete
+    .text       start:0x02068cc8 end:0x02068e10
+
+// provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_02068e10.c:
     complete
     .text       start:0x02068e10 end:0x02068e38
+
+// provisional: file name and boundaries
+libs/NitroSystem/fnd/src/code_02068e38.c:
+    complete
+    .text       start:0x02068e38 end:0x02068e64
 
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_02068e84.c:
