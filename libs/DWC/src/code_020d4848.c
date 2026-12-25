@@ -20,13 +20,13 @@ struct Unkov027_020d4980 {
     /* 5 */ u8 mUnk_05[0xbb];
 };
 
-// non-matching: order: the member address passed to the last writer is built in other registers, 3 words differ
 #pragma push
 #pragma opt_propagation off
 s32 func_ov027_020d4848(u8 *a0) {
     struct Unkov027_020d2510C v1;
     s32 v2;
     struct Unkov027_020d2510B *v3;
+    struct Unkov027_020d4a3cB *work;
 
     v2 = func_ov027_020d5344(func_ov027_020d2cac());
     func_ov027_020d14e8(func_ov027_020d2cac());
@@ -45,7 +45,8 @@ s32 func_ov027_020d4848(u8 *a0) {
             return 0;
         }
     } else {
-        v3 = &data_ov027_020eaca8.mUnk_04->mUnk_548;
+        work = &data_ov027_020eaca8;
+        v3 = &work->mUnk_04->mUnk_548;
         v1.mUnk_04 = v2 - 1;
         v1.mUnk_00 = a0 + 1;
         if (func_ov027_020d2544(v3, &v1, 1) == 0) {

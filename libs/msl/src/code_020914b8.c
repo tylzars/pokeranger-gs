@@ -25,5 +25,3 @@ void func_020914b8(DecDigits *a0, int a1) {
         v2--;
     }
 }
-
-void func_02091504(void) {}

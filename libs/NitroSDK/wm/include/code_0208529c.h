@@ -18,7 +18,7 @@ struct Unk0208529cB {
 
 struct Unk0208529c {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ volatile u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
     /* 8 */ u8 pad_08[0x2];
     /* a */ struct Unk0208529cB mUnk_0a;

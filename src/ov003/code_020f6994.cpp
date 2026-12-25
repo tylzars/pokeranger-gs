@@ -1724,15 +1724,13 @@ void func_ov003_020f7744(struct Unkov003_020ef63c_3 *a0) {
 }
 
 typedef s32 (*FN)(...);
-extern struct Unkov003_020f7744 data_ov003_0211bda8[8];
 
-// non-matching: size
 void func_ov003_020f7804(s32 a0, s32 a1) {
     CCapturePokemon *t = (CCapturePokemon *) a0;
     t->mUnk_242 = a1;
     t->mUnk_244 = 0;
     for (s32 i = 0; data_ov003_0211bda8[i].mUnk_00 != 0xffff; i++) {
-        if (t->mUnk_1e6 == data_ov003_0211bda8[i].mUnk_00) {
+        if (t->GetUnk1e6() == data_ov003_0211bda8[i].mUnk_00) {
             t->mUnk_244 = &data_ov003_0211bda8[i];
             break;
         }

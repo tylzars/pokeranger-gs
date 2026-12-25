@@ -188,7 +188,7 @@ void func_ov023_020d5194(struct Unkov023_020d5194 *a0) {
 
 typedef s32 (*FN)(...);
 
-// non-matching: size, frame: 24 bytes larger (0x2ec vs 0x2d4); 85 words differ (first +0x0)
+// non-matching: size, frame
 void func_ov023_020d5214(s32 a0, s32 a1, s32 a2, u8 a3[]) {
     s32 v1 __attribute__((aligned(4)));
     u32 v2;
@@ -323,7 +323,6 @@ void func_ov023_020d54e8(struct Unkov023_020d54e8T *a0) {
     }
 }
 
-// non-matching: regs: 5 words differ
 void func_ov023_020d5680(struct Unkov023_020d5680U *a0) {
     s32 i;
 
@@ -345,14 +344,14 @@ void func_ov023_020d5680(struct Unkov023_020d5680U *a0) {
     if ((a0->mUnk_1d8 & 0x80000000) == 0) {
         return;
     }
+    struct Unkov023_020d54e8_108 *limits = (struct Unkov023_020d54e8_108 *) data_ov023_020d9488;
     s32 y = a0->mUnk_2d54.mUnk_04;
-    s32 lim = ((struct Unkov023_020d54e8_108 *) data_ov023_020d9488)->mUnk_1e0;
     if (a0->mUnk_2d48->mUnk_0c < 0) {
-        if (y < lim) {
+        if (y < limits->mUnk_1e0) {
             *(volatile s32 *) &a0->mUnk_1d8 &= ~0x80000000;
         }
     } else {
-        if (y > lim) {
+        if (y > limits->mUnk_1e0) {
             *(volatile s32 *) &a0->mUnk_1d8 &= ~0x80000000;
         }
     }
@@ -892,7 +891,7 @@ struct Unk0204f75c {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-// non-matching: size: 36 bytes smaller (0x9c vs 0xc0); 20 words differ (first +0x4)
+// non-matching: size
 struct Unkov023_020d57e8V {
     s32 x, y;
 };
@@ -902,7 +901,7 @@ static inline struct Unkov023_020d57e8V mk_(s32 x, s32 y) {
     r.y = y;
     return r;
 }
-// non-matching: frame, regs, sched: 10 words differ (first +0x10)
+// non-matching: frame, regs, sched
 void func_ov023_020d57e8(struct Unk020108b8_5 *a0) {
     struct Unkov023_020d9488 *g = (struct Unkov023_020d9488 *) &data_ov023_020d9488;
     if (((s32) a0->mUnk_1d8.mUnk_00 & 0x80000000) != 0) {

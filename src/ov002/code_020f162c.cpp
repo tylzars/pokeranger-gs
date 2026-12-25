@@ -337,7 +337,6 @@ static inline void func_ov002_020f1cb8_inline2(struct Unk020b8838 *a, s32 b) {
     a->mUnk_0c |= 1 << b;
 }
 
-// non-matching: regs
 void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0) {
     if (((UnkVirtuals *) a0)->func_v37() == 0) {
         return;
@@ -352,7 +351,10 @@ void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0) {
             struct Unkov002_020f1cb8 *v3 = (struct Unkov002_020f1cb8 *) func_02012dd0(v2, a0->mUnk_85c[i]);
             if (!func_ov002_020f1cb8_inline(data_020b874c.mUnk_cc, v3->mUnk_08) &&
                 !func_ov002_020f1cb8_inline(data_020b874c.mUnk_c4, v3->mUnk_08)) {
-                func_ov002_020f1cb8_inline2(&data_020b8838[v1->vfunc_74()], v3->mUnk_08);
+                s32 v4 = v3->mUnk_08;
+                v4 = (u16) v4;
+                u32 v5 = v4;
+                func_ov002_020f1cb8_inline2(&data_020b8838[v1->vfunc_74()], v5);
                 func_ov002_020fe6f0((struct Unkov002_020fe6f0Z *) v3, v3->mUnk_ba4);
             }
         }

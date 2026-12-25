@@ -1125,7 +1125,7 @@ struct Unk02016900_10 {
     /* 74 */ struct Unkov026_020e1f38_10 mUnk_74;
 };
 
-// non-matching: frame, regs, order: 45 words differ (first +0x0)
+// non-matching: frame, regs, order
 struct Unkov027_020e3a00E {};
 
 void func_ov027_020e3a00(struct Unkov027_020e3a00_4 *a0, struct Unk02062598_3 *a1, struct Unk02016900_10 *a2,
@@ -1159,7 +1159,7 @@ struct Unkov027_020e3ac0_2 {
     /* 10 */ s32 mUnk_10;
 };
 
-// non-matching: size, frame: 28 bytes smaller (0xfc vs 0x118); 59 words differ (first +0x0)
+// non-matching: size, frame
 void func_ov027_020e3ac0(struct Unkov027_020e3a00_4 *a0) {
     s32 v1;
     u32 v2;
@@ -1328,14 +1328,18 @@ struct Unkov027_020e40a4Y {
 };
 void func_ov027_020e40a4(s32 a0, s32 a1, s32 a2, struct Unkov027_020e40a4Y a3);
 
-// non-matching: sched: 2 words differ (first +0x2c)
+enum Unk020e3de0Kind { UNK020E3DE0_KIND_0 };
+
 void func_ov027_020e3de0(void *a0, s32 a1, s32 a2, s32 a3) {
     struct Unkov027_020e3de0Y sp8;
 
     sp8.mUnk_00.mUnk_08 = a3;
     sp8.mUnk_00.mUnk_00 = a1;
     sp8.mUnk_00.mUnk_04 = a2;
-    func_ov027_020e40a4((s32) a0, 0, 1, *(Unkov027_020e40a4Y *) &sp8.mUnk_00);
+    enum Unk020e3de0Kind v1 = UNK020E3DE0_KIND_0;
+    s32 v2 = (s8) v1;
+
+    func_ov027_020e40a4((s32) a0, v2, 1, *(Unkov027_020e40a4Y *) &sp8.mUnk_00);
 }
 
 struct Unkov027_020e3e24Z {
@@ -1485,7 +1489,7 @@ struct Unkov027_020e40a4Z {
 
 struct Unkov027_020e40a4E {};
 
-// non-matching: regs: 9 words differ (first +0xc)
+// non-matching: regs
 void func_ov027_020e40a4(s32 a0, s32 a1, s32 a2, struct Unkov027_020e40a4Y a3) {
     struct Unkov027_020e40a4Z sp4;
 

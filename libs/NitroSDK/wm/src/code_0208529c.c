@@ -5,9 +5,7 @@
 #include "code_02085004.h"
 #include "multiboot_parent_state_machine_2.h"
 
-// non-matching: sched: 3 words differ (first +0x94)
 WMMpRecvData *func_0208529c(WMMpRecvHeader *a0, u32 a1) {
-    struct Unk0208529cB **v3;
     s32 v2;
     struct Unk02084ab0 *v1;
     struct Unk0208529cB *v4;
@@ -31,14 +29,13 @@ WMMpRecvData *func_0208529c(WMMpRecvHeader *a0, u32 a1) {
     }
     b0[0] = &v5->mUnk_0a;
     v2 = 0;
-    v3 = b0;
     do {
-        v4 = v3[v2];
+        v4 = b0[v2];
         if (a1 == v4->mUnk_04) {
             return (WMMpRecvData *) (v4);
         }
         v2++;
-        v3[v2] = (struct Unk0208529cB *) ((u32) v3[v2 - 1] + v5->mUnk_06);
+        b0[v2] = (struct Unk0208529cB *) ((u32) b0[v2 - 1] + v5->mUnk_06);
     } while (v2 < v5->mUnk_04);
     return (WMMpRecvData *) (0);
 }

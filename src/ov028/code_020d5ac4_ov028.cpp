@@ -109,7 +109,7 @@ extern char data_ov028_020dd26c[];
 void func_ov028_020d5e64(struct Unkov028_020d5e64_3 *a0, s32 a1);
 
 #pragma opt_propagation off
-// non-matching: regs, order
+// non-matching: order
 void func_ov028_020d5d20(struct Unkov028_020d5e64_3 *a0, void *a1) {
     struct Unk020aa2e0 **v9;
     FSFile *v10;
@@ -131,12 +131,13 @@ void func_ov028_020d5d20(struct Unkov028_020d5e64_3 *a0, void *a1) {
     OS_SPrintf(b28, data_ov028_020dd26c, a1);
     FS_InitFile(&b632);
     FS_OpenFile(&b632, b28);
+    struct Unk020aa2e0 *p = &data_020aa2e0;
     v3 = 0;
     v4 = b12;
-    struct Unk020aa2e0 *p = &data_020aa2e0;
     b20[1] = (struct Unk020aa2e0 *) ((u8 *) p + 0x200);
     b20[0] = p;
-    v4[1] = v4[0] = v3;
+    v4[1] = v3;
+    v4[0] = v3;
     v12 = 0x200;
     v5 = 1;
     func_0207d6e4(&b632, p, 4);

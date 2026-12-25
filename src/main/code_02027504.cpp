@@ -1018,7 +1018,6 @@ void CEnvEffectEmitterBase::func_v16(s32 a1) {
     mUnk_1c = a1;
 }
 
-// non-matching: regs, sched
 void func_02027a38(struct Unk02027a38 *a0, struct Unk02027a38B *a1, struct Unk02027a38C *a2) {
     s32 i;
     u16 v1;
@@ -1051,8 +1050,9 @@ void func_02027a38(struct Unk02027a38 *a0, struct Unk02027a38B *a1, struct Unk02
     Unk020031ac v7 __attribute__((aligned(4)));
 
     v2 = (u8) a1->mUnk_04 - 1;
-    v7.mUnk_04 = a2[v2].mUnk_02 << 12;
+    s32 y = a2[v2].mUnk_02 << 12;
     v7.mUnk_00 = a2[v2].mUnk_00 << 12;
+    v7.mUnk_04 = y;
     v6.mUnk_34.mUnk_00 = v7.mUnk_00;
     v6.mUnk_34.mUnk_04 = v7.mUnk_04;
     v6.mUnk_0a = 0;
@@ -1075,9 +1075,10 @@ void func_02027a38(struct Unk02027a38 *a0, struct Unk02027a38B *a1, struct Unk02
     v6.mUnk_00 = v1;
     v8 = a1->mUnk_07;
     if (v8 != 0xff) {
-        s32 tV51 = a1->mUnk_06;
+        s32 speedIdx = a1->mUnk_06;
         v6.mUnk_2c = 0;
-        v6.mUnk_30 = data_02096c94[tV51] + v8;
+        v6.mUnk_30 = data_02096c94[speedIdx];
+        v6.mUnk_30 += v8;
     }
     v6.mUnk_0a = DEG_TO_ANGLE(a1->mUnk_18 << 12);
     v6.mUnk_24 = a1->mUnk_1c;

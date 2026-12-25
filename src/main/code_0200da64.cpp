@@ -264,12 +264,11 @@ CSceneManage::~CSceneManage() {
     }
 }
 
-// non-matching: sched
 CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1) {
     s32 v1;
     CScene *v2;
-    void *v3;
-    void *v4;
+    void *lo;
+    void *hi;
 
     v1 = -1;
     if (a0->mUnk_04) {
@@ -301,19 +300,20 @@ CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1) {
     func_02000f98((struct Unk020aa0c8 *) &data_020aa0c8, 2);
     func_0200ba08((struct Unk0200b91c *) data_020aa7d4);
     func_0200ba08((struct Unk0200b91c *) data_020aabec);
-    v3 = 0;
-    v4 = 0;
-    if (data_020b4d88.mUnk_08 && *data_020b4d88.mUnk_08) {
-        ((void (*)(s32, void **, void **)) * data_020b4d88.mUnk_08)(a1, &v3, &v4);
+    lo = 0;
+    void (**arenaHook)(s32, void **, void **) = data_020b4d88.mUnk_08;
+    hi = 0;
+    if (arenaHook && *arenaHook) {
+        (*arenaHook)(a1, &lo, &hi);
     } else {
         OS_GetArenaLo((OSArenaId) 0);
-        v3 = (void *) (((u32) OS_GetArenaLo((OSArenaId) 0) + 15) & ~15);
-        v4 = (void *) ((u32) OS_GetArenaHi((OSArenaId) 0) & ~15);
+        lo = (void *) (((u32) OS_GetArenaLo((OSArenaId) 0) + 15) & ~15);
+        hi = (void *) ((u32) OS_GetArenaHi((OSArenaId) 0) & ~15);
     }
-    func_02000f64((struct Unk020aa0c8_3 *) &data_020aa0c8, 2, (s32) v3, (u8 *) v4 - (u8 *) v3);
+    func_02000f64((struct Unk020aa0c8_3 *) &data_020aa0c8, 2, (s32) lo, (u8 *) hi - (u8 *) lo);
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 2);
     func_02009e14(&data_020aa7b0);
-    v2 = ((CScene * (*) (s32)) * data_020b4d88.mUnk_0c)(a1);
+    v2 = (*data_020b4d88.mUnk_0c)(a1);
     a0->mUnk_04 = (struct Unkov026_020dc350 *) v2;
     v2->mUnk_04 = (struct Unk02016750 *) v1;
     ((CScene *) a0->mUnk_04)->func_v9();
@@ -475,10 +475,10 @@ void func_0200e3c0(s32 a0, void (*a1)(...)) {
     if (!data_020b4d88.mUnk_0c) {
         v1 = func_02001154();
         func_0200113c(0);
-        data_020b4d88.mUnk_0c = (s32 *) func_020010ec(4, 4);
+        data_020b4d88.mUnk_0c = (CScene * (**) (s32)) func_020010ec(4, 4);
         func_0200113c(v1);
     }
-    *data_020b4d88.mUnk_0c = (s32) a1;
+    *data_020b4d88.mUnk_0c = (CScene * (*) (s32)) a1;
 }
 
 void func_0200e418(s32 a0, s32 (*a1)(...)) {
@@ -487,10 +487,10 @@ void func_0200e418(s32 a0, s32 (*a1)(...)) {
     if (!data_020b4d88.mUnk_08) {
         v1 = func_02001154();
         func_0200113c(0);
-        data_020b4d88.mUnk_08 = (s32 *) func_020010ec(4, 4);
+        data_020b4d88.mUnk_08 = (void (**)(s32, void **, void **)) func_020010ec(4, 4);
         func_0200113c(v1);
     }
-    *data_020b4d88.mUnk_08 = (s32) a1;
+    *data_020b4d88.mUnk_08 = (void (*)(s32, void **, void **)) a1;
 }
 
 struct Unkov003_0211e4dc_70 {

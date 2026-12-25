@@ -1035,7 +1035,6 @@ struct Unkov002_0211ef40 {
 extern u8 data_ov002_021266a0[];
 extern u8 data_ov002_021266a4[];
 
-// non-matching: frame, order
 s32 func_ov002_0211ef40(struct Unkov002_0211ef40 *a0) {
     s32 v1;
 
@@ -1045,8 +1044,8 @@ s32 func_ov002_0211ef40(struct Unkov002_0211ef40 *a0) {
     w0.mUnk_00 = a0->mUnk_04 * 0x1000;
     w0.mUnk_04 = a0->mUnk_08 * 0x1000;
     struct Unk020031ac w1 = w0;
-    *(s32 *) ((u8 *) data_ov002_021266a0 + v1) = w1.mUnk_00;
-    *(s32 *) ((u8 *) data_ov002_021266a4 + v1) = w1.mUnk_04;
+    *(volatile s32 *) ((u8 *) data_ov002_021266a0 + v1) = w1.mUnk_00;
+    *(volatile s32 *) ((u8 *) data_ov002_021266a4 + v1) = w1.mUnk_04;
     return 0;
 }
 

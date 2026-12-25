@@ -18,7 +18,6 @@ struct Unk02091d38 {
 };
 
 void func_020914b8(DecDigits *a0, int a1);
-void func_02091504(void);
 
 #ifdef __cplusplus
 }

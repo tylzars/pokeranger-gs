@@ -549,6 +549,12 @@ static inline void func_0202e22c_inline0(u32 reg, s32 x, s32 y, s32 z) {
     *(volatile s32 *) reg = z;
 }
 
+static inline void func_0202e22c_inline1(u32 reg, const s32 *v, s32 z) {
+    *(volatile s32 *) reg = v[0];
+    *(volatile s32 *) reg = v[1];
+    *(volatile s32 *) reg = z;
+}
+
 // non-matching: regs, sched
 void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
@@ -575,7 +581,7 @@ void func_0202e22c(struct Unk0202e22cX *a0, FN **a1) {
                     s32 angle = (u16) a0->mUnk_70 >> 4;
                     G3_RotZ(((s16 *) &data_0209cb44)[angle * 2], ((s16 *) &data_0209cb44)[angle * 2 + 1]);
                     func_0202e22c_inline0(0x4000470, -w, -h, 0);
-                    func_0202e22c_inline0(0x400046c, v5->mUnk_4c, v5->mUnk_50, 0x1000);
+                    func_0202e22c_inline1(0x400046c, &v5->mUnk_4c, 0x1000);
                     MI_SendGXCommand(3, (const void *) a0->mUnk_28, a0->mUnk_3c);
                     *(volatile s32 *) 0x4000448 = 1;
                 }
@@ -1284,7 +1290,7 @@ struct Unk0202ef24V_2 {
     /* 54 */ struct Unk0202ef24Y *mUnk_54[4];
 };
 
-// non-matching: regs
+// non-matching: sched
 void func_0202ef24(struct Unk0202ef24X *a0, struct Unk0202ef24V_2 *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;

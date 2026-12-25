@@ -19,6 +19,7 @@ struct Unk0200d668;
 struct Unk0200de98B;
 struct Unk0200e018;
 struct Unk0200e3c0Z;
+class CScene;
 struct Unk0200e61cY;
 struct Unk0200e61cZ;
 struct Unk0200e724Z;
@@ -54,8 +55,8 @@ struct Unk0200e018 {
 
 struct Unk0200e3c0Z {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 *mUnk_08;
-    /* c */ s32 *mUnk_0c;
+    /* 8 */ void (**mUnk_08)(s32, void **, void **);
+    /* c */ CScene *(**mUnk_0c)(s32);
 };
 
 struct Unk0200e9ccZ {

@@ -62,27 +62,25 @@ struct Unk020bd32c_22 {
     /* 28 */ s32 mUnk_28;
 };
 
-// non-matching: regs
 s32 func_ov002_0211b41c(void) {
-    s32 v1 __attribute__((aligned(4)));
     struct Unk02000ff0_2 *v2;
+    struct Unkov002_02129980_5 *upper;
 
-    v1 = (*(struct Unkov002_02129980_5 *) &data_ov002_02129980).mUnk_04;
-    data_020bd32c.mUnk_08 = data_020bd32c.mUnk_08 | 2;
-    if (v1 == 1 && (v2 = (*(struct Unkov002_02129980_5 *) &data_ov002_02129980).mUnk_0c)) {
+    data_020bd32c.mUnk_08 |= 2;
+    upper = (struct Unkov002_02129980_5 *) &data_ov002_02129980;
+    if (upper->mUnk_04 == 1 && (v2 = upper->mUnk_0c)) {
         func_ov002_0210779c((struct Unkov002_02106884B *) v2, 1);
     }
     return 0;
 }
 
-// non-matching: regs
 s32 func_ov002_0211b464(void) {
-    s32 v1 __attribute__((aligned(4)));
     struct Unk02000ff0_2 *v2;
+    struct Unkov002_02129980_5 *upper;
 
-    v1 = (*(struct Unkov002_02129980_5 *) &data_ov002_02129980).mUnk_04;
-    data_020bd32c.mUnk_08 = data_020bd32c.mUnk_08 & ~2;
-    if (v1 == 1 && (v2 = (*(struct Unkov002_02129980_5 *) &data_ov002_02129980).mUnk_0c)) {
+    data_020bd32c.mUnk_08 &= ~2;
+    upper = (struct Unkov002_02129980_5 *) &data_ov002_02129980;
+    if (upper->mUnk_04 == 1 && (v2 = upper->mUnk_0c)) {
         func_ov002_0210779c((struct Unkov002_02106884B *) v2, 0);
     }
     return 0;

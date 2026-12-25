@@ -486,7 +486,6 @@ struct Unk02037b38 {
     /* 330 */ struct Unk020293ecB mUnk_330[5];
 };
 
-// non-matching: regs
 void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     struct Unk02037b38 *v3;
     struct Unk02037b38 *v1 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x24);
@@ -504,8 +503,8 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
         *(struct Unk02037b38B *) mUnk_a8 = *(struct Unk02037b38B *) &v1->mUnk_27c[0];
         func_02029298((struct Unk02029298B *) mUnk_a8);
     }
+    ((struct Unk02037b38 *) this)->mUnk_330[a1].mUnk_00 = 0;
     v3 = (struct Unk02037b38 *) ((u8 *) this + a1 * 0x1c);
-    v3->mUnk_330[0].mUnk_00 = 0;
     v3->mUnk_330[0].mUnk_02 = 0;
     v3->mUnk_330[0].mUnk_04 = 0x38;
     v3->mUnk_330[0].mUnk_14 = 0;
@@ -516,5 +515,5 @@ void CEnvEffMassEmitter::func_02037b38(s32 a1, struct Unk0202cd98C *a2) {
     v3->mUnk_330[0].mUnk_0e = mUnk_22c[a1];
     v3->mUnk_330[0].mUnk_10 = mUnk_1c8[a1];
     v3->mUnk_330[0].mUnk_12 = mUnk_1dc[a1];
-    func_020293ec((struct Unk02029290 *) this, (struct Unk020293ecB *) ((u8 *) this + 0x330 + a1 * 0x1c), a1);
+    func_020293ec((struct Unk02029290 *) this, &((struct Unk02037b38 *) this)->mUnk_330[a1], a1);
 }

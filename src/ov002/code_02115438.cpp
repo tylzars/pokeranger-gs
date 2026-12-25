@@ -130,7 +130,6 @@ static inline s32 func_ov002_021157f8_inline(CCommuWaitingRoomContext *a0, s32 a
     return (a0->mUnk_57b5 & (1 << a1)) != 0;
 }
 
-// non-matching: regs
 void CCommuWaitingRoomContext::func_ov002_021157f8() {
     s32 v5;
     UnkStruct_020422a4 *v1;
@@ -148,11 +147,11 @@ void CCommuWaitingRoomContext::func_ov002_021157f8() {
         v4 = (u8) (v3 & (u8) ~mUnk_57b4);
         for (v5 = 0; v5 < 4; v5++) {
             if (v5 != v2 && !func_ov002_021157f8_inline(this, v5)) {
-                if (v4 & (1 << v5)) {
+                if ((s32) v4 & (1 << v5)) {
                     if (v1->func_02043d20((u8) v5) == 4 && data_020b874c.mUnk_12c[v5].mUnk_04) {
                         func_v40(v5, data_020b874c.mUnk_12c[v5].mUnk_08);
                     }
-                } else if (!(v3 & (1 << v5))) {
+                } else if (!((s32) v3 & (1 << v5))) {
                     mUnk_57b4 = mUnk_57b4 & ~(1 << v5);
                 }
             }

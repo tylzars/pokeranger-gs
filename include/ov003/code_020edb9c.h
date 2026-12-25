@@ -152,6 +152,10 @@ public:
     void func_ov003_020f7944(s32 a1);
     void func_ov003_020f85d8();
 
+    u16 GetUnk1e6() {
+        return mUnk_1e6;
+    }
+
     void func_ov003_020f26f4_inline() {
         mUnk_298[1].func_02065970();
         Unk02065970B *v1 = mUnk_298[1].func_02065970_inline();
