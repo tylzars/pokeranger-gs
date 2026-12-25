@@ -444,22 +444,20 @@ struct Unkov025_020d21f8Z {
     /* 04 */ u16 mUnk_04;
 };
 
-// non-matching: regs, sched
 void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1 __attribute__((aligned(4)));
     struct Unkov025_020d21f8Z *v2;
     s32 v3;
-    s32 v4;
     s32 t5;
 
-    v1 = a2;
     struct Unk0200a910 b0;
+    v1 = a2;
     b0.func_0200a8b8(&b0.mUnk_04, v1, 0);
     b0.func_0200a8b8(&b0.mUnk_3c, v1 + 1, 0);
     b0.func_0200a8b8(&b0.mUnk_20, v1 + 2, 0);
     DC_StoreAll();
     v2 = (struct Unkov025_020d21f8Z *) b0.mUnk_20.mUnk_18;
-    v1 = v2->mUnk_04 != 0;
+    v1 = !v2->mUnk_04 ? 0 : 1;
     v3 = func_ov025_020d24b4((s32) a0, (struct Unkov025_020d24b4Y *) data_ov025_020d2634, (s32) v2->mUnk_00,
                              (s32) v2->mUnk_02);
     switch (a1) {
@@ -482,8 +480,8 @@ void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {
             break;
     }
     a0->mUnk_b0 = a0->mUnk_b0 + (func_0200d2f8((struct Unk0200ac1c *) &b0.mUnk_04) + 0x3fff >> 0xe);
-    v4 = a1 & 3;
-    b0.mUnk_00 = v4 | (a3 << 2);
+    a1 &= 3;
+    b0.mUnk_00 = a1 | (a3 << 2);
     b0.func_0200a910(0, 0, 0);
     b0.func_0200a988(0, 0, 0);
     if (v1 == 1 && func_02074494() != 0) {
@@ -494,7 +492,7 @@ void func_ov025_020d21f8(struct Unkov025_020d1fc8 *a0, s32 a1, s32 a2, s32 a3) {
     b0.func_0200a8e0();
     b0.func_0200a8f0();
     b0.func_0200a900();
-    t5 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8 | (1 << v4);
+    t5 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8 | (1 << a1);
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | t5 << 8;
 }
 

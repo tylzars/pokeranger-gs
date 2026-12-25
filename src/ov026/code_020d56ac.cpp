@@ -800,14 +800,12 @@ void func_ov026_020d5964(CMultiPlayPartnerSelectScene *a0) {
     func_ov026_020d5a04(a0);
 }
 
-// non-matching: order
 void func_ov026_020d597c(CMultiPlayPartnerSelectScene *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1 = a0->mUnk_2400 == 0 && a0->mUnk_23e8 > 0;
 
-    v1 = a0->mUnk_2400 == 0 && a0->mUnk_23e8 > 0;
-    if (v1 != 0) {
-        v1 = v1 != 0 &&
-             func_0205dff8((Unk020bd32c *) (&data_020bd32c), func_02062858(a0->mUnk_23e0[a0->mUnk_23dc])) != 0;
+    if (v1) {
+        u32 v2 = func_0205dff8((Unk020bd32c *) (&data_020bd32c), func_02062858(a0->mUnk_23e0[a0->mUnk_23dc]));
+        v1 = v1 && v2 != 0;
     }
     a0->mUnk_2634 = 1;
     a0->mUnk_2638 = v1;

@@ -17,15 +17,15 @@
 
 void CSkyCaptureState::func_v5() {}
 
-// non-matching: regs
 s32 CSkyCaptureState::func_ov003_021062b0(struct Unkov003_021062b0X *a1) {
     s32 v1 = 1;
     s32 v3 = ((struct Unkov003_021062b0V *) func_ov003_020d0b9c())->mUnk_0c;
+    struct Unkov003_02126550 *const v2 = &data_ov003_02126550;
 
     if (mUnk_10 != 0) {
         mUnk_10--;
     }
-    if (mUnk_0c < data_ov003_02126550.mUnk_04) {
+    if (mUnk_0c < v2->mUnk_04) {
         if (mUnk_10 <= 0) {
             if (mUnk_20 < 0) {
                 if (v3 == 0) {

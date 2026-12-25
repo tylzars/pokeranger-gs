@@ -162,10 +162,8 @@ struct Unk0201c9b0Y {
 
 extern u8 data_020a2e84[];
 
-// non-matching: pool, order
 void func_0201c9b0(struct Unk0201c9b0Z *a0, s32 a1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
-    s32 v2;
 
     a0->mUnk_434 = a1;
     v1 = (*(struct Unk0201c9b0Y **) &data_020aa2d4)->mUnk_08;
@@ -182,9 +180,8 @@ void func_0201c9b0(struct Unk0201c9b0Z *a0, s32 a1, s32 a2) {
     a0->mUnk_3dc.func_0200a8f0();
     a0->mUnk_3dc.func_0200a900();
     func_02002960((*(struct Unk0201c9b0Y **) &data_020aa2d4), v1, ((u8 *) &data_020a2ed8), 0xb3, data_020a2e84);
-    v2 = a0->mUnk_434;
     if (a2 != 0) {
-        switch (v2) {
+        switch (a0->mUnk_434) {
             case 0:
                 *(vu16 *) 0x4000008 = *(vu16 *) 0x4000008 & ~3;
                 *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 1;
@@ -207,7 +204,7 @@ void func_0201c9b0(struct Unk0201c9b0Z *a0, s32 a1, s32 a2) {
                 break;
         }
     } else {
-        switch (v2) {
+        switch (a0->mUnk_434) {
             case 0:
                 ((s32(*)(...)) G2x_SetBlendAlpha_)(0x4000050, 1, 2, 0x1d, 2);
                 break;

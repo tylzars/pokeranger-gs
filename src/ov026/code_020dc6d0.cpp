@@ -327,10 +327,10 @@ void CMultiPlayQuestStartScene::func_v21() {
     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
 }
 
-// non-matching: regs, sched
 void CMultiPlayQuestStartScene::func_v22() {
     char b28[128];
     s32 v1 = func_02001154();
+    s32 a;
 
     func_0200113c(1);
     func_0204b884(&data_020bcf34, 0x24e7);
@@ -341,7 +341,8 @@ void CMultiPlayQuestStartScene::func_v22() {
     func_0200910c(mUnk_2398, 0x1000112);
     func_0200910c(mUnk_2398, 0x10000f4);
     mUnk_10.func_02018354(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
-    MIi_CpuCopy32((void *) ((func_02062760(mUnk_23cc) << 5) + 0x5000000), (void *) 0x5000000, 0x20);
+    a = ((func_02062760(mUnk_23cc) << 1) * 4 << 2) + 0x5000000;
+    MIi_CpuCopy32((void *) a, (void *) 0x5000000, 0x20);
     mUnk_10.func_02016704(0, 5, 0, 0x1000115, -1, -1);
     mUnk_10.func_02016704(0, 6, 1, 0x1000115, -1, -1);
     mUnk_10.func_0201734c(0, 5, 0x28, 0x39);
