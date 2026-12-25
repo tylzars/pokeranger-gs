@@ -262,7 +262,6 @@ struct Unkov002_02113460U_2 {
     /* 0c */ u16 *mUnk_0c;
 };
 
-
 void func_ov002_02113460(struct Unkov002_02113460W *a0) {
     struct Unkov002_02113460Y_2 *v1 __attribute__((aligned(4)));
     s32 v2;
@@ -318,7 +317,6 @@ struct Unk02113628 {
     s8 mUnk_01;
 };
 
-// non-matching: regs
 void func_ov002_02113628(s32 a0, s32 a1) {
     s32 v7;
     s32 v5;
@@ -351,10 +349,11 @@ void func_ov002_02113628(s32 a0, s32 a1) {
         ((s32(*)(...)) func_0206c308)(a0 + 0xec, 0x40, 0, 1, 0x411, a1, d);
     }
     for (v5 = 0; v5 < 2; v5++) {
-        v7 = a0 + (v5 * 0x10 << 5);
         for (v6 = 0; v6 < 0x80; v6++) {
             v8 = v6 % 8;
             v9 = v6 ? v6 / 8 : 0;
+            v7 = a0;
+            v7 += v5 * 0x10 << 5;
             *(s32 *) ((u8 *) v7 + (v8 << 6) + (v9 << 2) + 0x904) = *(s32 *) ((u8 *) v7 + (v9 << 5) + (v8 << 2) + 0x104);
         }
     }

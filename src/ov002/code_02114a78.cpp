@@ -115,13 +115,12 @@ struct Unkov002_02114a78_112 {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-// non-matching: order
 void func_ov002_02114a78(struct Unkov002_02114a78U *a0, s32 a1, struct Unkov002_02114a78T **a2) {
     struct Unkov002_02114a78T **v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    u32 v5;
+    u8 v5;
     struct Unkov002_02114a78_108 *v6;
     s32 v7;
     s32 v8;
@@ -139,7 +138,10 @@ void func_ov002_02114a78(struct Unkov002_02114a78U *a0, s32 a1, struct Unkov002_
     v1 = a2;
     v2 = ((UnkVirtuals *) a2)->func_v29(a1);
     v3 = v2;
-    v4 = v2 != 0 ? func_020449d8((UnkStruct_020422a4 *) v1) : 0;
+    v4 = 0;
+    if (v2 != 0) {
+        v4 = func_020449d8((UnkStruct_020422a4 *) v1);
+    }
     for (v5 = 0; v5 < 4; v5 = (v5 + 1) & 0xff) {
         v6 = ((struct Unkov002_02114a78_108 * (*) (...))
                   func_02012dd0)(((struct Unkov002_02114a78_112 **) &data_ov002_0212c838), v5);
