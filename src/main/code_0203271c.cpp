@@ -16,6 +16,7 @@
 #include "registers.h"
 
 #include "main/code_02023f64.h"
+#include "g3_inlines.h"
 
 const struct Unk0209bdb8 data_0209c0c8 = {2, {0, 0}, 0x800, -32, 0};
 const struct Unk0209bdb8 data_0209c0d2 = {1, {0, 0}, 0x200, 0x20, 0x800};
@@ -449,7 +450,6 @@ void func_02032f8c(CEnvEffectRain *a0, s32 a1, struct Unk02032f8cB *a2, s32 a3) 
 struct Unk02032cb8P : public Unk020031ac {
     ~Unk02032cb8P() {}
 };
-// non-matching: size
 s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct Unk020291bcB *a2) {
     Unk02032cb8P v1;
 
@@ -460,9 +460,7 @@ s32 CEnvEffectGimickStorm::func_v2(s32 a1, struct Unk020291bcB *a2) {
     mUnk_194 = v1.mUnk_04 - 0x60;
     v1.mUnk_00 -= 0x80;
     v1.mUnk_04 -= 0x60;
-    reg_G3_MTX_TRANS = v1.mUnk_00;
-    reg_G3_MTX_TRANS = v1.mUnk_04;
-    reg_G3_MTX_TRANS = a1 + mUnk_58;
+    G3_Translate(v1.mUnk_00, v1.mUnk_04, a1 + mUnk_58);
     if (mUnk_10 == 0) {
         CEnvEffectBase::func_v18(1, -1);
         func_02032b74(0);

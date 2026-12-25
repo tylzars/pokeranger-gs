@@ -670,7 +670,6 @@ struct Unk020292c4B_6 {
 
 s32 func_02029298(...);
 
-// non-matching: regs, order
 void CEnvEfParamPrim::func_v7(struct Unk02033348B *a1) {
     struct Unk0202f7dc *a0 = (struct Unk0202f7dc *) this;
     struct Unk0202f7dcB *b1 = (struct Unk0202f7dcB *) a1;
@@ -688,14 +687,14 @@ void CEnvEfParamPrim::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_130 = b1->mUnk_40;
     a0->mUnk_140 = b1->mUnk_48;
     v2 = b1->mUnk_00;
-    if (!v2) {
-        a0->mUnk_84 = 0x10;
-        a0->mUnk_80 = 0x10;
-    } else {
-        a0->mUnk_a4 = b1->mUnk_04;
+    if (v2) {
         a0->mUnk_a0 = v2;
+        a0->mUnk_a4 = b1->mUnk_04;
         a0->mUnk_80 = 8 << a0->mUnk_a0->mUnk_20;
         a0->mUnk_84 = 8 << a0->mUnk_a0->mUnk_24;
+    } else {
+        a0->mUnk_84 = 0x10;
+        a0->mUnk_80 = 0x10;
     }
     a0->mUnk_a8.mUnk_00 = a0->mUnk_a0;
     a0->mUnk_a8.mUnk_04 = (Unk020292c4C *) (a0->mUnk_a4);

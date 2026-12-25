@@ -780,10 +780,9 @@ struct Unk0202a70cV {
 };
 
 static inline u32 func_0202a70c_pack_inline(s32 x, s32 y) {
-    return ((u32) (y << 16) >> 16 << 16) | ((u32) (x << 16) >> 16);
+    return ((u16) (s16) x) | ((u32) (y << 16) >> 16 << 16);
 }
 
-// non-matching: regs, order
 void func_0202a70c(struct Unk0202a70c *a0, FN **a1) {
     FN **v1 __attribute__((aligned(4)));
     s32 v5;

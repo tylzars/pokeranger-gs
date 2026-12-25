@@ -13,6 +13,7 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 #include "registers.h"
+#include "g3_inlines.h"
 
 inline CEnvEffectFilterBase::~CEnvEffectFilterBase() {}
 
@@ -443,22 +444,17 @@ void CEnvEffectVolcano::func_v23(s32 a1) {
     func_020330b8((struct Unk020292c4 *) this, 1, a1);
 }
 
-// non-matching: size
 s32 CEnvEffectVolcano::func_v2(s32 a1, struct Unk020291bcB *a2) {
     Unk020031ac v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
 
     reg_G3_MTX_RESTORE = 0;
     v1.mUnk_00 = a2->mUnk_00 >> 12;
     v1.mUnk_04 = a2->mUnk_04 >> 12;
-    mUnk_190 = v2 = v1.mUnk_00 - 128;
-    mUnk_194 = v3 = v1.mUnk_04 - 96;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = a1 + mUnk_58;
-    v1.mUnk_00 = v2;
-    v1.mUnk_04 = v3;
+    mUnk_190 = v1.mUnk_00 - 0x80;
+    mUnk_194 = v1.mUnk_04 - 0x60;
+    v1.mUnk_00 -= 0x80;
+    v1.mUnk_04 -= 0x60;
+    G3_Translate(v1.mUnk_00, v1.mUnk_04, a1 + mUnk_58);
     if (mUnk_170 == 0) {
         if (mUnk_f4 > 2) {
             CEnvEffectBase::func_v18(mUnk_e8, -1);
