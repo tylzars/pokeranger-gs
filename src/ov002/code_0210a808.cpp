@@ -120,11 +120,11 @@ void CCommuField::func_v9() {
     u32 v2;
 
     func_0206512c();
-    func_02009bb0((s32 *) &data_020aa7a0, 0);
+    data_020aa7a0.func_02009bb0(0);
     GX_SetGraphicsMode(1, 0, 1);
     GX_SetBankForBG(0x20);
-    func_02009dd0((s32 *) &data_020aa7a0, 0xb);
-    func_02009de4((s32 *) &data_020aa7a0, 0x40);
+    data_020aa7a0.func_02009dd0(0xb);
+    data_020aa7a0.func_02009de4(0x40);
     func_02073708(0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x100;
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
@@ -147,7 +147,7 @@ void CCommuField::func_v9() {
     func_020094f8(3, 0);
     v2 = (u32) (reg_GX_DISPCNT & 0x1f00) >> 8;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v2 | 8) << 8;
-    func_02009db0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009db0();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     func_02009e60((u8 *) &v0);

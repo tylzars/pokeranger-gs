@@ -184,10 +184,10 @@ void CDownloadMissionEndScene::func_v9() {
     u8 sp20[32];
     struct Unkov032_020d12d0Z sp4;
 
-    func_02009aa0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
-    func_02009dd0(((s32 *) &data_020aa7a0), 3);
-    func_02009de4(((s32 *) &data_020aa7a0), 0x40);
+    data_020aa7a0.func_02009dd0(3);
+    data_020aa7a0.func_02009de4(0x40);
     func_02073708(0x10);
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
@@ -197,7 +197,7 @@ void CDownloadMissionEndScene::func_v9() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
-    func_02009db0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_020094f8(1, 1);
     func_02009e34((struct Unk02009e34 *) sp20);
     func_02009e64((struct Unk02009e34 *) sp20, 4);

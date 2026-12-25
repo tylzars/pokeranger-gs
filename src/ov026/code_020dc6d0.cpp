@@ -169,7 +169,7 @@ CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
 CMultiPlayQuestStartScene::~CMultiPlayQuestStartScene() {}
 
 void CMultiPlayQuestStartScene::func_v9() {
-    func_02009bb0(((s32 *) &data_020aa7a0), 0);
+    data_020aa7a0.func_02009bb0(0);
     func_v15();
     func_v16();
     func_v17();
@@ -177,7 +177,7 @@ void CMultiPlayQuestStartScene::func_v9() {
     func_v21();
     func_v19();
     OS_WaitVBlankIntr();
-    func_02009db0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
     func_020224f0(&data_020b61b0, 0, 0x1e, 1);
 }
@@ -230,8 +230,8 @@ void CMultiPlayQuestStartScene::func_v15() {
 }
 
 void CMultiPlayQuestStartScene::func_v16() {
-    func_02009dd0((s32 *) (&data_020aa7a0), 1);
-    func_02009de4((s32 *) (&data_020aa7a0), 0x60);
+    data_020aa7a0.func_02009dd0(1);
+    data_020aa7a0.func_02009de4(0x60);
     GX_SetBankForBG(2);
     func_02073708(0x10);
     GX_SetBankForLCDC(0);

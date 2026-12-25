@@ -35,7 +35,7 @@ void CFieldMenuScene::func_v9() {
     u8 b28[32];
     struct Unk02009e6c b0;
 
-    func_02009aa0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
     func_02073bdc(0);
@@ -76,6 +76,6 @@ void CFieldMenuScene::func_v9() {
     func_0205f6dc((s32) this + 0x239c);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_02009e60(b28);
 }

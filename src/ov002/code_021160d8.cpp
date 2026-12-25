@@ -304,10 +304,10 @@ extern u8 data_ov002_02125830[];
 void CReleaseScene::func_v9() {
     ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_7 **) &data_020aa2d4)))
         ->func_02002960(0, (void *) data_ov002_02125830, 0x63, (void *) data_ov002_021257d0);
-    func_02009aa0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 3, 1);
-    func_02009dd0(((s32 *) &data_020aa7a0), 7);
-    func_02009de4(((s32 *) &data_020aa7a0), 0x40);
+    data_020aa7a0.func_02009dd0(7);
+    data_020aa7a0.func_02009de4(0x40);
     GX_SetBankForBG(8);
     *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x600;
     func_02073708(0x10);
@@ -321,7 +321,7 @@ void CReleaseScene::func_v9() {
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     func_0200ce64((struct Unk0200ce64 *) ((Unk0200ce64 *) &data_020ab4a0));
     func_0201c65c(((u8 *) &data_020b4da4), 1, 1, 1);
-    func_02009db0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_0205f6dc((s32) &mUnk_23ec);
 }
 

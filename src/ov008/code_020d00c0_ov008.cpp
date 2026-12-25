@@ -38,7 +38,7 @@ void CBrowserScene::func_v9() {
     struct Unk02009e6c b4;
 
     data_020aa2d4->func_02002960(0, (void *) data_ov008_020d442c, 0x48, (void *) data_ov008_020d43cc);
-    func_02009aa0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
     func_02073bdc(0);
@@ -87,6 +87,6 @@ void CBrowserScene::func_v9() {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020601dc((u8 *) &mUnk_2b98);
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009db0();
     func_02009e60((u8 *) &b32);
 }

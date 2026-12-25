@@ -26,10 +26,10 @@ CFieldScene::~CFieldScene() {}
 
 void CFieldScene::func_v9() {
     func_0206512c();
-    func_02009aa0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
-    func_02009dd0((s32 *) (&data_020aa7a0), 0xf);
-    func_02009de4((s32 *) (&data_020aa7a0), 0x40);
+    data_020aa7a0.func_02009dd0(0xf);
+    data_020aa7a0.func_02009de4(0x40);
     func_02073708(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
@@ -39,7 +39,7 @@ void CFieldScene::func_v9() {
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    func_02009db0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_020094f8(0, 3);
     func_020094f8(1, 2);
     func_020094f8(3, 0);

@@ -1193,10 +1193,10 @@ void CCommuWaitingRoom::func_v9() {
     UnkStruct_020422a4 *v1;
 
     func_0206512c();
-    func_02009bb0((s32 *) &data_020aa7a0, 0);
+    data_020aa7a0.func_02009bb0(0);
     GX_SetGraphicsMode(1, 0, 1);
-    func_02009dd0((s32 *) &data_020aa7a0, 0xb);
-    func_02009de4((s32 *) &data_020aa7a0, 0x40);
+    data_020aa7a0.func_02009dd0(0xb);
+    data_020aa7a0.func_02009de4(0x40);
     GX_SetBankForBG(0x20);
     func_02073708(0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
@@ -1210,7 +1210,7 @@ void CCommuWaitingRoom::func_v9() {
     func_020094f8(2, 1);
     func_020094f8(3, 0);
     GX_SetVisiblePlane(0x3);
-    func_02009db0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009db0();
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
     v1 = data_020b99f8;

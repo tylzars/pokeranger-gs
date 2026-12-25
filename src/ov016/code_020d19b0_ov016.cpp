@@ -90,10 +90,10 @@ struct Unk02009064_70 {
 };
 
 void CFieldMenuSuspendScene::func_v9() {
-    func_02009aa0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
-    func_02009dd0((s32 *) (&data_020aa7a0), 0xf);
-    func_02009de4((s32 *) (&data_020aa7a0), 0x40);
+    data_020aa7a0.func_02009dd0(0xf);
+    data_020aa7a0.func_02009de4(0x40);
     func_02073708(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
@@ -103,7 +103,7 @@ void CFieldMenuSuspendScene::func_v9() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    func_02009db0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_020094f8(1, 1);
 }
 
@@ -836,7 +836,7 @@ void CFieldMenuSuspendScene::func_v10() {
     data_020aa770.func_0200910c(0x100010e);
     data_020aa770.func_0200910c(0x10000eb);
     data_020b617c.func_02021c8c();
-    func_02009db0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_0201620c((struct Unk020161dc_5 *) ((struct Unkov016_020d1c20 *) this)->mUnk_10, 1, 0);
     ((Unk0205f6d4 *) ((struct Unkov016_020d1c20 *) this)->mUnk_2398)->func_0205f88c();
     data_020bd32c.func_0205e43c(0, 0);

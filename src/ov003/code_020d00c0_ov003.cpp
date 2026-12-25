@@ -59,9 +59,9 @@ CCaptureScene::~CCaptureScene() {}
 
 void CCaptureScene::func_v9() {
     func_0206512c();
-    func_02009aa0((s32 *) (&data_020aa7a0));
-    func_02009dd0((s32 *) (&data_020aa7a0), 0xf);
-    func_02009de4((s32 *) (&data_020aa7a0), 0x40);
+    data_020aa7a0.func_02009aa0();
+    data_020aa7a0.func_02009dd0(0xf);
+    data_020aa7a0.func_02009de4(0x40);
     func_ov003_020d01a4(this);
 }
 
@@ -106,7 +106,7 @@ void func_ov003_020d01a4(void *a0) {
     ((s32(*)(...)) G3X_SetClearColor)(0, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    func_02009db0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_02009e60(sp20);
 }
 

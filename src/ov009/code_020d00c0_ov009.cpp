@@ -89,7 +89,7 @@ void CDictionaryScene::func_v9() {
 
     ((CBinaryFileLoadManage *) (((*(struct Unk020aa2d4 **) &data_020aa2d4))))
         ->func_02002960(0, (void *) ((void *) (data_ov009_020d4920)), 0x48, (void *) ((void *) (data_ov009_020d2d8c)));
-    func_02009aa0((s32 *) (((s32 *) &data_020aa7a0)));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
     func_02073bdc(0);
@@ -160,7 +160,7 @@ void CDictionaryScene::func_v9() {
     sp8.mUnk_08 = 0;
     G2x_SetBGyAffine_((vu16 *) (0x4001030), (const s32 *) (&sp8), 0x80, 0x60, 0, 0);
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) (((s32 *) &data_020aa7a0)));
+    data_020aa7a0.func_02009db0();
     func_02009e60((u8 *) (sp34));
 }
 

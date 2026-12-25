@@ -71,7 +71,7 @@ void CCommuScene::func_v9() {
     u8 sp1c[32];
     struct Unk020451a8Z sp0;
 
-    func_02009aa0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 3, 0);
     GX_SetBankForTex(0);
     func_02073bdc(0);
@@ -113,7 +113,7 @@ void CCommuScene::func_v9() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xc00;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009db0();
     func_02001e44((s32) &data_020aa2c4, (s32) func_02046510);
     func_02009e60(sp1c);
 }

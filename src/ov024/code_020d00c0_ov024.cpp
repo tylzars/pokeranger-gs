@@ -57,10 +57,10 @@ CPlayerSelectScene::~CPlayerSelectScene() {}
 
 void CPlayerSelectScene::func_v9() {
     func_0206512c();
-    func_02009aa0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
-    func_02009dd0(((s32 *) &data_020aa7a0), 3);
-    func_02009de4(((s32 *) &data_020aa7a0), 0x20);
+    data_020aa7a0.func_02009dd0(3);
+    data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(8);
     func_02073708(0x10);
     GX_SetOBJVRamModeChar(0x10);
@@ -124,7 +124,7 @@ void CPlayerSelectScene::func_v10() {
     func_020224f0(&data_020b61b0, 0, 0x1e, 1);
     func_020224f0(&data_020b61b0, 1, 0x1e, 1);
     func_0200cee4((struct Unk0200ce64 *) &data_020ab4a0, 0);
-    func_02009db0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009db0();
 }
 
 void func_ov024_020d05a4(s32 a0) {

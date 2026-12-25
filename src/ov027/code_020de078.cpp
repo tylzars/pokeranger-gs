@@ -78,8 +78,8 @@ void CRangerNetScene::func_v15() {
 }
 
 void CRangerNetScene::func_v16() {
-    func_02009dd0((s32 *) (&data_020aa7a0), 1);
-    func_02009de4((s32 *) (&data_020aa7a0), 0x60);
+    data_020aa7a0.func_02009dd0(1);
+    data_020aa7a0.func_02009de4(0x60);
     GX_SetBankForBG(2);
     func_02073708(0x10);
     GX_SetBankForLCDC(0);

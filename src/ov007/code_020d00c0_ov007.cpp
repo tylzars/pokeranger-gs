@@ -53,10 +53,10 @@ void CSignScene::func_v9() {
 
     func_0206512c();
     func_02009e34((struct Unk02009e34 *) b32);
-    func_02009aa0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 3, 1);
-    func_02009dd0((s32 *) (&data_020aa7a0), 7);
-    func_02009de4((s32 *) (&data_020aa7a0), 0x40);
+    data_020aa7a0.func_02009dd0(7);
+    data_020aa7a0.func_02009de4(0x40);
     GX_SetBankForBG(8);
     func_02073708(0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x204 | 0xc00;
@@ -112,7 +112,7 @@ void CSignScene::func_v9() {
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     GXS_SetVisiblePlane(0x18);
-    func_02009db0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_02009e60(b32);
 }
 

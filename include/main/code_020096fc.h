@@ -64,8 +64,17 @@ struct Unk020ab234 {
 class UnkStruct_02009df8 {
 public:
     ~UnkStruct_02009df8();
-    /* 0 */ s32 mUnk_00;
+    void func_0200998c();
+    s32 func_02009aa0();
+    void func_02009bb0(s32 a1);
+    void func_02009db0();
+    void func_02009dd0(s32 a1);
+    void func_02009de4(s32 a1);
+
+    /* 0 */ void *mUnk_00;
 };
+
+extern UnkStruct_02009df8 data_020aa7a0;
 
 extern s32 (*data_020a2144[4])(...);
 extern s32 (*data_020a2154[6])(...);
@@ -98,12 +107,6 @@ void func_02009918(void *a0, s32 a1, s32 a2);
 void func_02009924(void *a0, s32 a1, s32 a2);
 void func_02009930(void *a0, s32 a1, s32 a2);
 void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3);
-void func_0200998c(s32 *a0);
-s32 func_02009aa0(s32 *a0);
-void func_02009bb0(s32 *a0, s32 a1);
-void func_02009db0(s32 *a0);
-void func_02009dd0(s32 *a0, s32 a1);
-void func_02009de4(s32 *a0, s32 a1);
 void func_02009e14(struct Unk02009dfc *a0);
 void func_02009e34(struct Unk02009e34 *a0);
 void func_02009e60(u8 *a0);

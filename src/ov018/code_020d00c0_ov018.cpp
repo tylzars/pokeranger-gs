@@ -49,7 +49,7 @@ void CStylerCustomScene::func_v9() {
 
     v1 = data_020aa2d4->mUnk_08;
     data_020aa2d4->func_02002960(0, (void *) data_ov018_020d59b4, 0x5a, (void *) data_ov018_020d594c);
-    func_02009aa0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
     func_02073bdc(0);
@@ -139,7 +139,7 @@ void CStylerCustomScene::func_v9() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
     func_0201c65c(&data_020b4da4, 0, 1, 1);
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009db0();
     data_020aa2d4->func_02002960(v1, (void *) data_ov018_020d59b4, 0xf5, (void *) data_ov018_020d594c);
     func_02009e60((u8 *) &b32);
 }

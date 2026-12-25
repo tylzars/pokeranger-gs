@@ -289,7 +289,7 @@ CMultiPlayMenuScene::CMultiPlayMenuScene(s32 a1) {
 CMultiPlayMenuScene::~CMultiPlayMenuScene() {}
 
 void CMultiPlayMenuScene::func_v9() {
-    func_02009bb0((s32 *) &data_020aa7a0, 1);
+    data_020aa7a0.func_02009bb0(1);
     func_v15();
     func_v16();
     func_v17();
@@ -298,7 +298,7 @@ void CMultiPlayMenuScene::func_v9() {
     func_v21();
     func_v19();
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009db0();
     func_020625b0();
 }
 

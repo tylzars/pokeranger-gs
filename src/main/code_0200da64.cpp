@@ -139,7 +139,7 @@ void func_0200dc70(s32 a0) {
     func_020224d8((s32) ((u8 *) &data_020b61b0));
     if (!self->mUnk_97fc.mUnk_00_1) {
         NNS_GfdDoVramTransfer();
-        func_02069250((void *) data_020aa7a0, 0xc0);
+        func_02069250(data_020aa7a0.mUnk_00, 0xc0);
         func_0200baa8((struct Unk0200b91c *) &data_020aa7d4);
         func_0200baa8(&data_020aa7d4[1]);
     }
@@ -192,7 +192,7 @@ s32 CGameSystem::func_0200de98() {
 void func_0200dec4(void) {
     while (TRUE) {
         NNS_GfdDoVramTransfer();
-        func_02069250(data_020aa7a0, 0xc0);
+        func_02069250(data_020aa7a0.mUnk_00, 0xc0);
         func_0200baa8((struct Unk0200b91c *) data_020aa7d4);
         func_0200baa8(&data_020aa7d4[1]);
         OS_SleepThread(0);

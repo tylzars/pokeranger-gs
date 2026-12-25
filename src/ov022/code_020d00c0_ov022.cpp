@@ -42,7 +42,7 @@ void CBossProduceScene::func_v9() {
     struct Unk02009e6c screen;
 
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov022_020d0c50, 0x34, data_ov022_020d0bec);
-    func_02009aa0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 5, 0);
     GX_SetBankForTex(0);
     func_02073bdc(0);
@@ -100,7 +100,7 @@ void CBossProduceScene::func_v9() {
     GXS_SetVisiblePlane(0x8);
     reg_G2S_DB_BG3OFS = 0;
     OS_WaitVBlankIntr();
-    func_02009db0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_02009e60((u8 *) &sp20);
 }
 

@@ -425,12 +425,12 @@ void CGameSystem::func_0200d668(struct Unk0200d668 *a1) {
     func_02078624();
     data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 0);
-    func_0200998c((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_0200998c();
     data_020aa2c4.func_02001e10();
     func_02001e44((s32) &data_020aa2c4, (s32) func_0200de38);
-    func_02009aa0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009aa0();
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) &data_020aa7a0);
+    data_020aa7a0.func_02009db0();
     func_0200b9f8((struct Unk0200b91c *) data_020aa7d4, 0);
     func_0200b9f8(&data_020aa7d4[1], 1);
     data_020aa19c.func_02001d10(1);

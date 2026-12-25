@@ -51,7 +51,7 @@ void CSubMap002Scene::func_v9() {
 
     v1 = data_020aa2d4->mUnk_08;
     data_020aa2d4->func_02002960(0, (void *) data_ov012_020d1210, 0x49, (void *) data_ov012_020d11ac);
-    func_02009aa0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
     func_02073bdc(0);
@@ -107,7 +107,7 @@ void CSubMap002Scene::func_v9() {
         func_020601dc((u8 *) &mUnk_2514);
     }
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     data_020aa2d4->func_02002960(v1, (void *) data_ov012_020d1210, 0xb5, (void *) data_ov012_020d11ac);
     func_02009e60((u8 *) &b32);
 }

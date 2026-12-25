@@ -71,10 +71,10 @@ CDoubleScreenScene::~CDoubleScreenScene() {}
 // non-matching: regs, sched
 void CDoubleScreenScene::func_v9() {
     func_0206512c();
-    func_02009aa0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
-    func_02009dd0(((s32 *) &data_020aa7a0), 1);
-    func_02009de4(((s32 *) &data_020aa7a0), 0x20);
+    data_020aa7a0.func_02009dd0(1);
+    data_020aa7a0.func_02009de4(0x20);
     ((s32(*)(...)) GX_SetBankForBG)(2);
     ((s32(*)(...)) func_02073858)(0x40);
     ((s32(*)(...)) func_02073708)(0x10);

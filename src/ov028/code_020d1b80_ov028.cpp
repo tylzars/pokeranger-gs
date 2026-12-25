@@ -72,10 +72,10 @@ CDemoScene::~CDemoScene() {}
 
 void CDemoScene::func_v9() {
     func_0206512c();
-    func_02009aa0(((s32 *) &data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 1);
-    func_02009dd0(((s32 *) &data_020aa7a0), 3);
-    func_02009de4(((s32 *) &data_020aa7a0), 0x20);
+    data_020aa7a0.func_02009dd0(3);
+    data_020aa7a0.func_02009de4(0x20);
     GX_SetBankForBG(0x10);
     func_02073708(0x40);
     GX_SetOBJVRamModeChar(0x10);

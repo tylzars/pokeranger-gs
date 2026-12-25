@@ -182,7 +182,6 @@ struct Unkov026_020dc350 {
     /* 2418 */ s32 mUnk_2418;
 };
 
-extern void *data_020aa7a0;
 extern struct Unk0200e3c0Z data_020b4d88;
 
 void func_0200dc38(struct Unk0200dc38 *a0, s32 (*a1)(...), s32 a2);

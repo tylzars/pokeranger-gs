@@ -114,7 +114,7 @@ void func_0200993c(s32 a0, void *a1, s32 a2, s32 a3) {
     GXS_EndLoadBGExtPltt();
 }
 
-void func_0200998c(s32 *a0) {
+void UnkStruct_02009df8::func_0200998c() {
     (*(s32 *) &GXi_DmaId) = 3;
     func_02073038();
     G3X_Init();
@@ -124,8 +124,8 @@ void func_0200998c(s32 *a0) {
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT | 0x800000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
-    *a0 = (s32) OS_AllocFromArenaLo((OSArenaId) 4, (u32) 0xc00, (u32) 4);
-    func_02069250((void *) (*a0), 0xc0);
+    mUnk_00 = OS_AllocFromArenaLo((OSArenaId) 4, (u32) 0xc00, (u32) 4);
+    func_02069250(mUnk_00, 0xc0);
     func_0200bf90((struct Unk020ab014 *) ((Unk020ab014 *) &data_020ab014), 0xf);
     func_0200c840((struct Unk020ab234 *) ((Unk020ab234 *) &data_020ab234), 0x40);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
@@ -134,7 +134,7 @@ void func_0200998c(s32 *a0) {
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
 }
 
-s32 func_02009aa0(s32 *a0) {
+s32 UnkStruct_02009df8::func_02009aa0() {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -176,7 +176,7 @@ s32 func_02009aa0(s32 *a0) {
     return v3;
 }
 
-void func_02009bb0(s32 *a0, s32 a1) {
+void UnkStruct_02009df8::func_02009bb0(s32 a1) {
     s32 *v1;
     s32 v2;
     s32 v3;
@@ -253,16 +253,16 @@ void func_02009bb0(s32 *a0, s32 a1) {
     } while (v5 < v4);
 }
 
-void func_02009db0(s32 *a0) {
+void UnkStruct_02009df8::func_02009db0() {
     GX_DispOn();
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x10000;
 }
 
-void func_02009dd0(s32 *a0, s32 a1) {
+void UnkStruct_02009df8::func_02009dd0(s32 a1) {
     func_0200c54c((struct Unk0200c54cZ *) &data_020ab014, a1);
 }
 
-void func_02009de4(s32 *a0, s32 a1) {
+void UnkStruct_02009df8::func_02009de4(s32 a1) {
     func_0200c8b0((struct Unk0200c8b0Z *) &data_020ab234, a1);
 }
 

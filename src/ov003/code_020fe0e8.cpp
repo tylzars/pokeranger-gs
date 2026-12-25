@@ -1279,9 +1279,9 @@ CCommuCaptureScene::~CCommuCaptureScene() {}
 
 void CCommuCaptureScene::func_v9() {
     func_0206512c();
-    func_02009bb0((s32 *) (&data_020aa7a0), 0);
-    func_02009dd0((s32 *) (&data_020aa7a0), 0xb);
-    func_02009de4((s32 *) (&data_020aa7a0), 0x40);
+    data_020aa7a0.func_02009bb0(0);
+    data_020aa7a0.func_02009dd0(0xb);
+    data_020aa7a0.func_02009de4(0x40);
     func_ov003_020d01a4(this);
     GX_SetVisiblePlane(0x11);
 }

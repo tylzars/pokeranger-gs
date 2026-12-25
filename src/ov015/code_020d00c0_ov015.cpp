@@ -35,7 +35,7 @@ void CQuestScene::func_v9() {
     struct Unk02009e6c b4;
 
     data_020aa2d4->func_02002960(0, (void *) data_ov015_020d1d3c, 0x46, (void *) data_ov015_020d1aec);
-    func_02009aa0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
     func_02073bdc(0);
@@ -124,6 +124,6 @@ void CQuestScene::func_v9() {
     func_020094f8(7, 3);
     GXS_SetVisiblePlane(0x1f);
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     func_02009e60((u8 *) &b32);
 }

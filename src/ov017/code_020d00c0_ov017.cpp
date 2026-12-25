@@ -59,7 +59,7 @@ void CPlayerStatusScene::func_v9() {
 
     v1 = data_020aa2d4->mUnk_08;
     data_020aa2d4->func_02002960(0, (void *) data_ov017_020d2554, 0x40, (void *) data_ov017_020d1e8c);
-    func_02009aa0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009aa0();
     GX_SetGraphicsMode(1, 0, 0);
     GX_SetBankForTex(0);
     func_02073bdc(0);
@@ -148,7 +148,7 @@ void CPlayerStatusScene::func_v9() {
     func_020094f8(7, 3);
     GXS_SetVisiblePlane(0x1f);
     OS_WaitVBlankIntr();
-    func_02009db0((s32 *) (&data_020aa7a0));
+    data_020aa7a0.func_02009db0();
     data_020aa2d4->func_02002960(v1, (void *) data_ov017_020d2554, 0xd6, (void *) data_ov017_020d1e8c);
     func_02009e60((u8 *) &b32);
 }
