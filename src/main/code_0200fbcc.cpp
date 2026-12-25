@@ -183,14 +183,7 @@ struct Unk0200fe58C *func_0200fe58(struct Unk0200fe58 *a0, struct Unk0200fe58Y *
     return (struct Unk0200fe58C *) (a1->mUnk_08 * 0x14 + a0->mUnk_24);
 }
 
-struct Unk0200fe6c_2 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u8 pad_18[0x10];
-    /* 28 */ Unk0200fe6cB *mUnk_28;
-};
-
-Unk0200fe6cB *func_0200fe6c(struct Unk0200fe6c_2 *a0, s32 a1) {
+Unk0200fe6cB *func_0200fe6c(struct Unk0200fe6c *a0, s32 a1) {
     u32 v1 __attribute__((aligned(4)));
     Unk0200fe6cB *v2;
 
@@ -470,17 +463,11 @@ void CActorDLCell::func_v2(s32 a1, s32 a2) {
 
     v1 = a2 != 0 ? mUnk_30 : 0;
     if (a1 != 0) {
-        func_01ff8000((struct Unk0200ce0c *) &mUnk_10, a1, v1, 1);
+        func_01ff8000(&mUnk_10, a1, v1, 1);
         return;
     }
-    func_0200ce0c((struct Unk0200ce0c *) &mUnk_10, v1);
+    func_0200ce0c(&mUnk_10, v1);
 }
-
-struct Unk02013568 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
 
 void CActorDLCell::func_v3(s32 a1) {
     func_02013568((struct Unk02013568Z *) &mUnk_10, (struct Unk02013568Y *) a1, (struct Unk02013568X *) this, mUnk_34);
@@ -582,16 +569,6 @@ Unk020031ac *CActor::func_v11() {
     return &mUnk_b0.mUnk_04;
 }
 
-struct Unk02010668_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ struct Unk02010668_5 *mUnk_2c;
-};
-
 struct Unk02010668D {
     /* 00 */ u8 pad_00[0x1];
 };
@@ -601,7 +578,7 @@ struct Unk02010668B {
     /* 004 */ u8 pad_04[0x8];
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0xc];
-    /* 01c */ struct Unk02010668_5 *mUnk_1c;
+    /* 01c */ Unk02010668 *mUnk_1c;
     /* 020 */ u8 pad_20[0x128];
     /* 148 */ struct Unk02010668D mUnk_148;
     /* 149 */ u8 pad_149[0x20];
@@ -615,14 +592,14 @@ struct Unk02010668C {
 
 void func_02010668(void *p0, void *p1, s32 a2) {
     struct Unk02010668B *a0 = (struct Unk02010668B *) p0;
-    struct Unk02010668_5 *a1 = (struct Unk02010668_5 *) p1;
+    Unk02010668 *a1 = (Unk02010668 *) p1;
     struct Unk02010668D *v1;
-    struct Unk02010668_5 *v2;
+    Unk02010668 *v2;
 
     a0->mUnk_1c = a1;
     v1 = &a0->mUnk_148;
     if (a1 && (a1 = a1->mUnk_2c)) {
-        func_02011414((struct Unk02011414 *) v1, (struct Unk0200bb78 *) a1, (struct Unk0200bb78 *) a2);
+        func_02011414((struct Unk02011480 *) v1, (struct Unk0200bb78 *) a1, (struct Unk0200bb78 *) a2);
     } else {
         func_02011480((struct Unk02011480 *) v1);
         if (!a0->mUnk_1c) {

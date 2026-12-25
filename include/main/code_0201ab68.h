@@ -19,6 +19,25 @@ struct Unk0201b5a8;
 struct Unk0201eb90;
 class CMenuExtObj;
 
+struct Unk0201adb4 {
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 pad_0c[0x2c];
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ u8 pad_3c[0x4];
+    /* 40 */ s32 mUnk_40;
+    /* 44 */ struct Unk0201adb4B *mUnk_44;
+    /* 48 */ s32 mUnk_48;
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ s32 mUnk_58;
+    /* 5c */ s32 mUnk_5c;
+    /* 60 */ s32 mUnk_60;
+    /* 64 */ s32 mUnk_64;
+    /* 68 */ s32 mUnk_68;
+};
+
 class UnkStruct_0201ac14 {
 public:
     virtual void func_v0();

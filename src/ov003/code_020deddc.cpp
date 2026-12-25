@@ -678,10 +678,10 @@ void func_ov003_020df904(Unkov003_020dd790 *a0, s32 a1) {
     v2 = 0;
     switch (a1) {
         case 0:
-            v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc_70 *) v1, 0x18fb, 0x1f, 0x45);
+            v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) v1, 0x18fb, 0x1f, 0x45);
             break;
         case 1:
-            v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc_70 *) v1, 0x18fe, 0x1f, 0x45);
+            v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) v1, 0x18fe, 0x1f, 0x45);
             break;
     }
     func_02010668(&a0->mUnk_33bc, v2, 0);

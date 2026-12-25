@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk020114d4_48;
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02010000.h"
@@ -10,10 +9,8 @@ struct Unk020114d4_48;
 struct Unk0200fe6cB;
 struct Unk02011884;
 struct Unk02011668;
-struct Unk02011598Y;
 struct Unk02011480;
 struct Unk0200bb78;
-struct Unk02011414;
 struct UnkStruct_020ea134;
 struct Unk0200beb4;
 struct Unk02010b3cC;
@@ -144,15 +141,14 @@ struct Unk0205f2b4;
 struct UnkStruct_020fb4f0B;
 class UnkStruct_02051784;
 
-void func_02011414(struct Unk02011414 *a0, struct Unk0200bb78 *a1, struct Unk0200bb78 *a2);
+void func_02011414(struct Unk02011480 *a0, struct Unk0200bb78 *a1, struct Unk0200bb78 *a2);
 void func_02011480(struct Unk02011480 *a0);
 s32 func_020114b8(struct Unk020114b8 *a0, void *a1, struct Unk020136c4B *a2);
-struct Unk020114d4_48;
-void func_020114d4(struct Unk020114d4_48 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_020114d4(Unk020114d4 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02011514(struct Unk020114d4 *a0, s32 a1);
 void func_02011524(struct Unk02011524 *a0);
 void func_02011544(struct Unk020114d4 *a0, s32 a1);
 void func_02011558(struct Unk020114d4 *a0);
-void func_02011598(struct Unk02011598Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+void func_02011598(Unk020114b8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_02011854(struct Unk02011854 *a0);
 void func_02011884(struct Unk02011884 *a0, Unk0200fe6cB *a1);

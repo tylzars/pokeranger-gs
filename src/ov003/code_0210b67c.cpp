@@ -108,7 +108,7 @@ void CActor::func_ov003_0210b824(s32 a1) {
     v14 = spc.mUnk_00 * v13 + spc.mUnk_08 * v12 >> 0xc;
     v15 = spc.mUnk_04 * v13 + spc.mUnk_0c * v12 >> 0xc;
     s32 y = v15 + 0x60;
-    func_02011598((Unk02011598Y *) &mUnk_148, (s32) (v14 + 0x80), y, func_v21(), (s32) v4, (s32) v5, (s32) mUnk_144);
+    func_02011598((Unk020114b8 *) &mUnk_148, (s32) (v14 + 0x80), y, func_v21(), (s32) v4, (s32) v5, (s32) mUnk_144);
     func_0200ce9c((Unk0200ce64 *) &data_020ab4a0, (Unk0200cef8 *) &mUnk_148);
 }
 
@@ -537,7 +537,7 @@ void func_ov003_0210bea8(s32 a0) {
 }
 
 void *func_ov003_0210beb8(s32 a0, s32 a1) {
-    return func_02022754((Unk020bcf34_2 *) (a0 + 4), a1);
+    return func_02022754((Unk020bcf34 *) (a0 + 4), a1);
 }
 
 inline CCsv2BinData::~CCsv2BinData() {}

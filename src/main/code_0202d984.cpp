@@ -223,53 +223,6 @@ void CEnvEffectStormSmoke::func_0202dae4(struct Unk0202dae4Z *a1) {
 s32 func_02029298(...);
 s32 func_0202da6c(...);
 
-struct Unk02029150 {
-    /* 000 */ s32 mUnk_00[4];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x8];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x28];
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ u8 pad_54[0x1c];
-    /* 070 */ s32 mUnk_70;
-    /* 074 */ u8 pad_74[0xc];
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 mUnk_84;
-    /* 088 */ u8 pad_88[0x7c];
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ u8 pad_10c[0x4];
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ u8 pad_118[0x80];
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ s32 mUnk_19c;
-    /* 1a0 */ s32 mUnk_1a0;
-    /* 1a4 */ s32 mUnk_1a4;
-    /* 1a8 */ u8 pad_1a8[0x4];
-    /* 1ac */ s32 mUnk_1ac;
-    /* 1b0 */ s32 mUnk_1b0;
-    /* 1b4 */ u8 pad_1b4[0x2c];
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ u8 pad_1e8[0x80];
-    /* 268 */ s32 mUnk_268;
-    /* 26c */ s32 mUnk_26c;
-    /* 270 */ u8 pad_270[0x158];
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ u8 pad_3d8[0x4];
-    /* 3dc */ s32 mUnk_3dc;
-    /* 3e0 */ u8 pad_3e0[0x4];
-    /* 3e4 */ s32 mUnk_3e4;
-    /* 3e8 */ u8 pad_3e8[0xe0];
-    /* 4c8 */ s32 mUnk_4c8;
-};
-
 void CEnvEffectStormSmoke::func_v9() {
     struct Unk02029150 *a0 = (struct Unk02029150 *) this;
     s32 v1;

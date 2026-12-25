@@ -16,6 +16,8 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02022580.h"
 #include "ov003/code_021018e4.h"
+#include "main/code_02003ca0.h"
+#include "main/code_0205c000.h"
 
 struct Unkov002_020d3894B_21 {
     /* 00 */ s32 mUnk_00;
@@ -55,17 +57,6 @@ struct Unk0200d1d4_21 {
     /* 70 */ struct Unkov002_020d3894B_21 mUnk_70;
 };
 
-struct Unkov002_020dac24_2 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
 struct Unk020153b8_2 {
     /* 00 */ u8 pad_00[0x50];
     /* 50 */ u16 mUnk_50;
@@ -79,7 +70,7 @@ struct Unkov002_020d5920_2 {
     /* 0128 */ u8 pad_128[0xb28];
     /* 0c50 */ struct Unk020153b8_2 mUnk_c50;
     /* 0ca4 */ u8 pad_ca4[0x1128];
-    /* 1dcc */ struct Unkov002_020dac24_2 mUnk_1dcc;
+    /* 1dcc */ CFieldColorFilter mUnk_1dcc;
     /* 1df4 */ u8 pad_1df4[0x130];
     /* 1f24 */ s32 mUnk_1f24;
     /* 1f28 */ u8 pad_1f28[0x25c];
@@ -124,17 +115,16 @@ void func_ov002_020d5920(struct Unkov002_020d5920_2 *a0, s32 a1) {
         ((CActorManage *) v1)->func_v6(a1);
         func_ov002_020d3894((struct Unk0200d1d4_26 *) &a0->mUnk_b0, a1);
         if (a0->mUnk_21c4 != 0) {
-            func_020232c8((UnkStruct_020287f4 *) (&data_020b6468), a1);
+            func_020232c8((&data_020b6468), a1);
         }
         if (a0->mUnk_22b8 != 0xa) {
-            ((CPlayerGauge *) a0->mUnk_2184)
-                ->func_0205a4dc(a0->mUnk_b0.mUnk_00 - 0x80000, a0->mUnk_b0.mUnk_04 - 0x60000);
+            (a0->mUnk_2184)->func_0205a4dc(a0->mUnk_b0.mUnk_00 - 0x80000, a0->mUnk_b0.mUnk_04 - 0x60000);
             v2 = a0->mUnk_2184;
             v2->func_v0(a1);
         }
     }
     if ((a0->mUnk_1dcc.mUnk_0c & 1) != 0) {
-        ((CFieldColorFilter *) &a0->mUnk_1dcc)->func_ov002_020dac24(a1);
+        a0->mUnk_1dcc.func_ov002_020dac24(a1);
     }
     v3 = a0->mUnk_2320;
     switch (v3) {
@@ -265,20 +255,6 @@ struct Unk020c15a8_19 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
-struct Unk020bd32c_15 {
-    /* 00 */ Unkov026_020df464 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-};
-
 struct Unkov002_0210d3ecD_7 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -289,12 +265,6 @@ struct Unkov002_0210d3ecD_7 {
     /* 1c */ s32 (*mUnk_1c)(...);
     /* 20 */ u8 pad_20[0x4];
     /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov002_020d4140E_8 {
-    /* 00 */ s8 mUnk_00;
-    /* 01 */ u8 pad_01[0x1];
-    /* 02 */ u16 mUnk_02;
 };
 
 struct Unkov002_020d5b44G {
@@ -357,8 +327,7 @@ void func_ov002_020d5b44(struct Unkov002_020d5aac_2 *a0) {
         }
     }
     if ((((CFieldContext *) a0)->func_v16() & 0x80000) != 0 &&
-        (u32) ((*(struct Unk020bd32c_15 *) &data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0xf) >> 0x1f ==
-            0) {
+        (u32) (((Unkov026_020df464 *) data_020bd32c.mUnk_00)->mUnk_00[data_020bd32c.mUnk_04] << 0xf) >> 0x1f == 0) {
         (*(struct Unk020c15a8_19 *) &data_ov002_02129858).mUnk_00->mUnk_1c(&data_ov002_02129858);
     }
     if ((((CFieldContext *) a0)->func_v16() & 0x800) != 0) {
@@ -379,7 +348,7 @@ void func_ov002_020d5b44(struct Unkov002_020d5aac_2 *a0) {
     v9 = &a0->mUnk_22fc;
     ((CActorManage *) v9)->func_v3();
     if (a0->mUnk_21c4 != 0) {
-        func_0202359c((UnkStruct_020287f4 *) (&data_020b6468));
+        func_0202359c((&data_020b6468));
     }
     if (a0->mUnk_22b8 == 0xa) {
         return;

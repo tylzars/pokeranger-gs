@@ -817,7 +817,7 @@ void Unk0202272c::func_0204b820(s32 a1) {
 }
 
 void *func_0204b854(struct Unk0202272c *a0, s32 a1) {
-    return func_02022754((struct Unk020bcf34_2 *) a0, a1);
+    return func_02022754((struct Unk020bcf34 *) a0, a1);
 }
 
 s32 func_0204b860(struct Unk0202272c *a0) {
@@ -833,7 +833,7 @@ void Unk0202272c::func_0204b884(s32 a1) {
 }
 
 void *func_0204b8b8(struct Unk0202272c *a0, s32 a1) {
-    return func_02022754((struct Unk020bcf34_2 *) a0, a1);
+    return func_02022754((struct Unk020bcf34 *) a0, a1);
 }
 
 s32 Unk0202272c::func_0204b8c4(s32 a1, s32 a2) {

@@ -9,6 +9,10 @@ struct Unk02026704Y;
 class UnkStruct_020b4da4;
 struct Unk02006d08_2;
 
+struct Unk0201dcc0 {
+    /* 00 */ u8 pad_00[0x88];
+};
+
 void func_0201d7e4(s32 a0);
 void func_0201d94c(s32 a0);
 void func_0201da34(s32 a0);

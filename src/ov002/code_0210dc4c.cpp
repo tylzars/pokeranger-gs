@@ -10,6 +10,7 @@
 #include "ov002/code_0210bb3c_ov002.h"
 #include "ov003/code_021018e4.h"
 #include "ov002/code_020e9be0.h"
+#include "ov002/code_02105590.h"
 
 void CFieldContext::func_ov002_0210dc4c(UnkStruct_020422a4 *a1) {
     func_ov002_020ed57c((Unkov002_020ed510 *) mUnk_1f3c, (struct Unk01ff8050B **) a1);
@@ -46,39 +47,6 @@ struct Unk020c15a8_35 {
     /* 69c */ s8 mUnk_69c;
     /* 69d */ u8 pad_69d[0x1f];
     /* 6bc */ s32 mUnk_6bc;
-};
-
-struct Unkov002_020ea29c_12 {
-    /* 000 */ struct Unkov002_020ea29cB *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x108];
-    /* 11c */ s32 mUnk_11c;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-};
-
-struct Unkov002_020ea270_12 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ u8 mUnk_04[0x20];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ Unkov002_020ea670 mUnk_34;
-    /* 168 */ u8 pad_168[0x86c];
-    /* 9d4 */ struct Unkov002_020ea29c_12 *mUnk_9d4;
-    /* 9d8 */ struct Unkov002_020ea29c_12 mUnk_9d8;
-};
-
-struct Unkov002_02105924_11 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
 };
 
 struct Unk02012ae0_58 {
@@ -150,7 +118,7 @@ struct Unkov002_020d4140_8 {
     /* 0004 */ u8 pad_04[0x124];
     /* 0128 */ struct Unk020b617c *mUnk_128;
     /* 012c */ struct Unk020b617c *mUnk_12c;
-    /* 0130 */ struct Unkov002_020ea270_12 mUnk_130;
+    /* 0130 */ struct Unkov002_020ea270 mUnk_130;
     /* 0c3c */ u8 pad_c3c[0x11c0];
     /* 1dfc */ Unkov003_0211e4dc mUnk_1dfc;
     /* 1e34 */ Unkov003_0211e4dc mUnk_1e34;
@@ -167,7 +135,7 @@ struct Unkov002_020d4140_8 {
     /* 1f44 */ struct Unkov002_02129960B **mUnk_1f44;
     /* 1f48 */ struct Unkov002_02129980 *mUnk_1f48;
     /* 1f4c */ u8 pad_1f4c[0x4c];
-    /* 1f98 */ struct Unkov002_02105924_11 mUnk_1f98;
+    /* 1f98 */ struct Unkov002_02105924 mUnk_1f98;
     /* 1fa0 */ u8 mUnk_1fa0[0x18];
     /* 1fb8 */ u8 mUnk_1fb8[0x18];
     /* 1fd0 */ struct Unk02001fa4_58 mUnk_1fd0;
@@ -198,7 +166,7 @@ struct Unkov002_020d4140_8 {
     /* 2370 */ struct Unk0200bb78 **mUnk_2370;
     /* 2374 */ struct Unk0200bb78 **mUnk_2374;
     /* 2378 */ struct Unk020b617c *mUnk_2378;
-    /* 237c */ struct Unkov002_0210dc74B_2 **mUnk_237c;
+    /* 237c */ struct Unkov002_0210dc74B **mUnk_237c;
     /* 2380 */ u8 pad_2380[0x3320];
     /* 56a0 */ u8 mUnk_56a0[0x4];
 };
@@ -215,14 +183,9 @@ struct Unkov002_0210d3ecD_13 {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-struct Unkov002_0210dc74B_2 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
 void CCommuContext::func_v3() {
     struct Unkov002_020d4140_8 *a0 = (struct Unkov002_020d4140_8 *) this;
-    struct Unkov002_0210dc74B_2 **v1;
+    struct Unkov002_0210dc74B **v1;
 
     (*(struct Unk020c15a8_35 *) &data_ov002_0212c838).mUnk_00->mUnk_10(&data_ov002_0212c838);
     func_02002150((struct Unk02002150Z *) a0->mUnk_56a0);

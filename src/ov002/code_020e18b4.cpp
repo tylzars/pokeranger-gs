@@ -108,8 +108,7 @@ void CFieldAuthoringEventState::func_v1(CFieldContext *a1, s32 a2) {
                 func_ov002_0210107c((struct Unk020b617c_7 *) a1->func_v11(-1));
                 a1->func_v11(-1)->func_v5(1, 1);
                 a1->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
-                func_ov002_020ea78c((struct Unkov002_020ea78c *) &data_ov002_0212981c,
-                                    (struct Unk020031ac *) a1->func_v11(-1)->func_v11());
+                func_ov002_020ea78c(&data_ov002_0212981c, (struct Unk020031ac *) a1->func_v11(-1)->func_v11());
                 func_ov002_020eb454((struct UnkStruct_020eb454 *) &data_ov002_02129858, a1->func_v11(-1)->func_v11());
                 func_ov002_020e18b4_inline(&data_020bd32c)->mUnk_2e = -1;
                 *(s8 *) &a1->func_v11(-1)->mUnk_83c = -1;

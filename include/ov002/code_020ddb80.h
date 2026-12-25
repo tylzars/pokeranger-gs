@@ -17,6 +17,13 @@ struct Unkov002_020de3d4B;
 struct Unkov002_020de514;
 struct Unkov002_020de514B;
 
+struct Unkov002_020ddfac {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0xe];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 pad_14[0x8];
+};
+
 struct Unkov002_020ddf3cB {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

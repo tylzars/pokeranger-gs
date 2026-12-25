@@ -293,7 +293,7 @@ void func_ov003_020d4774(s32 a0) {
     func_0205b424((struct Unk0205b424Z *) (&o->mUnk_00[1]), 0x28, 1);
     func_0205b424((struct Unk0205b424Z *) (&o->mUnk_00[2]), 0x28, 1);
     func_0205b46c((struct Unk0205b46c *) (&o->mUnk_00[2]), 0x7fff);
-    v3 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) ge4dc, 0x1000160, -1, 0x45);
+    v3 = (s32) func_0200e61c((Unkov003_0211e4dc *) ge4dc, 0x1000160, -1, 0x45);
     if (v3 != 0) {
         func_02010668(&o->mUnk_117c, (void *) v3, 0);
         v4 = (s32) &o->mUnk_117c;

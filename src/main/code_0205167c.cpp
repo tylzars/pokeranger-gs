@@ -173,31 +173,12 @@ void func_020517cc(s32 a0, void *a1) {
     MIi_CpuCopyFast(a1, (void *) (a0 + 0x250), 0x10);
 }
 
-struct Unk020517e8_2 {
-    /* 000 */ struct Unkov002_020f6de4C *mUnk_00;
-    /* 004 */ u8 pad_04[0x24];
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ u8 pad_2c[0x13e];
-    /* 16a */ u16 mUnk_16a;
-    /* 16c */ s32 mUnk_16c;
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ u8 pad_174[0x72];
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 pad_1e7[0x59];
-    /* 240 */ u16 mUnk_240;
-};
-
-struct Unk0209cb44_12 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};
-
-static inline void setAngle020517e8(struct Unk020517e8_2 *a0, u16 ang) {
+static inline void setAngle020517e8(struct Unk020517e8 *a0, u16 ang) {
     a0->mUnk_16a = ang;
     a0->mUnk_16c = ((s16 *) FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2];
     a0->mUnk_170 = ((s16 *) FX_SinCosTable_)[(a0->mUnk_16a >> 4) * 2 + 1];
 }
-void func_020517e8(struct Unk020517e8_2 *a0, s32 a1) {
+void func_020517e8(struct Unk020517e8 *a0, s32 a1) {
     func_02010968(a0, a1);
     if (a0->mUnk_240 != 0 && a0->mUnk_28 == 0) {
         setAngle020517e8(a0, a1 - 0x4000);

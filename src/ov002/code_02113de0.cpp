@@ -39,6 +39,7 @@
 #include "main/code_02044308.h"
 #include "ov002/code_020d4f3c.h"
 #include "main/code_02058300.h"
+#include "ov002/code_0210dc4c.h"
 
 extern u8 data_ov002_02120a18[];
 s32 func_ov002_020ea1a0(...);
@@ -173,30 +174,19 @@ struct Unkov002_02114490Y {
     /* 20 */ struct Unkov002_02114490Z **mUnk_20;
 };
 
-struct Unkov002_02114490X {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x21a];
-};
-
 // non-matching: regs, order
 void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
     struct Unkov002_02114490Z **v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unkov002_02114490X *v5;
+    Unk020b8a92 *v5;
     s32 v6;
 
     v1 = a0->mUnk_20;
     v2 = ((UnkVirtuals *) v1)->func_v29();
     v3 = 0xa0;
-    ((struct Unkov002_02114490X *) &data_020b8a92)[v2].mUnk_01 =
-        ((struct Unkov002_02114490X *) &data_020b8a92)[v2].mUnk_01 & 0xf0;
+    ((Unk020b8a92 *) &data_020b8a92)[v2].mUnk_01[0] = ((Unk020b8a92 *) &data_020b8a92)[v2].mUnk_01[0] & 0xf0;
     if ((v2 & 1) == 0) {
         v3 = 0;
     }
@@ -204,7 +194,7 @@ void func_ov002_02114490(struct Unkov002_02114490Y *a0) {
     if ((v2 & 2) == 0) {
         v4 = 0;
     }
-    v5 = (Unkov002_02114490X *) (&data_020b8a92[v2]);
+    v5 = &data_020b8a92[v2];
     v5->mUnk_04 = v3 + 0xc0;
     v5->mUnk_06 = v4 + 0x14a;
     v5->mUnk_08 = 0x4000;
@@ -224,7 +214,7 @@ void CCommuWaitingRoom::func_v10() {
     data_020b974c.mUnk_199 = 1;
     mUnk_14 = data_ov002_021260e0;
     mUnk_10 = (CFieldState *) data_ov002_0212cf00;
-    ((CFieldContext *) mUnk_14)->mUnk_1f14 = 26;
+    mUnk_14->mUnk_1f14 = 26;
     Unk02113de0 a;
     MIi_CpuClearFast(0, &a, sizeof(a));
     a.mUnk_7c = mUnk_20;
@@ -264,7 +254,7 @@ void CCommuWaitingRoom::func_v10() {
     func_ov002_020d2f70((s32) &a, TRUE);
     data_020b617c.func_02021968(0x4a);
     data_020b617c.func_02021b1c(0x49, 0);
-    mUnk_1c = ((CFieldContext *) mUnk_14)->func_v11(-1);
+    mUnk_1c = mUnk_14->func_v11(-1);
     data_020b61b0.func_020224f0(0, 30, 1);
     data_020b61b0.func_020224f0(1, 30, 1);
     func_020226a8();
@@ -298,13 +288,13 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     mUnk_2184->func_02058300(2, &data_ov002_021260f0, 0);
     mUnk_2184->func_020586c8();
     mUnk_2184->func_0205a3a4(1);
-    ((CPlayerGauge *) mUnk_2184)->func_0205a68c(0);
+    mUnk_2184->func_0205a68c(0);
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d4ae8(&b18);
     func_02000eb8((struct Unk02000eb8 *) data_020aa0c8.func_0200104c(2), 1);
     data_ov002_0212c838.func_v3(4);
-    ((struct CFieldActorManage *) mUnk_237c)->func_v3(1);
+    mUnk_237c->func_v3(1);
     v6 = &mUnk_1dfc;
     mUnk_57ac = func_0200e724((struct Unk0200e724Z *) v6, 0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     mUnk_57b0 = func_0200e724((struct Unk0200e724Z *) v6, 0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
@@ -344,39 +334,6 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
         }
     }
 }
-
-struct Unkov002_020ea29c_3 {
-    /* 000 */ struct Unkov002_020ea29cB *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x108];
-    /* 11c */ s32 mUnk_11c;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-};
-
-struct Unkov002_020ea270_3 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ u8 mUnk_04[0x20];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ Unkov002_020ea670 mUnk_34;
-    /* 168 */ u8 pad_168[0x86c];
-    /* 9d4 */ struct Unkov002_020ea29c_3 *mUnk_9d4;
-    /* 9d8 */ struct Unkov002_020ea29c_3 mUnk_9d8;
-};
-
-struct Unkov002_02105924_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
 
 struct Unkov002_020ffae4_2 {
     /* 00 */ void *mUnk_00;
@@ -518,7 +475,7 @@ struct Unkov002_020d4140 {
     /* 0004 */ u8 pad_04[0x124];
     /* 0128 */ struct Unk020b617c *mUnk_128;
     /* 012c */ struct Unk020b617c *mUnk_12c;
-    /* 0130 */ struct Unkov002_020ea270_3 mUnk_130;
+    /* 0130 */ struct Unkov002_020ea270 mUnk_130;
     /* 0c3c */ u8 pad_c3c[0x11c0];
     /* 1dfc */ Unkov003_0211e4dc mUnk_1dfc;
     /* 1e34 */ Unkov003_0211e4dc mUnk_1e34;
@@ -535,7 +492,7 @@ struct Unkov002_020d4140 {
     /* 1f44 */ struct Unkov002_02129960B **mUnk_1f44;
     /* 1f48 */ struct Unkov002_02129980 *mUnk_1f48;
     /* 1f4c */ u8 pad_1f4c[0x4c];
-    /* 1f98 */ struct Unkov002_02105924_2 mUnk_1f98;
+    /* 1f98 */ struct Unkov002_02105924 mUnk_1f98;
     /* 1fa0 */ u8 mUnk_1fa0[0x18];
     /* 1fb8 */ u8 mUnk_1fb8[0x18];
     /* 1fd0 */ struct Unk02001fa4_9 mUnk_1fd0;
@@ -581,11 +538,6 @@ struct Unkov002_0210d3ecD_2 {
     /* 1c */ s32 (*mUnk_1c)(...);
     /* 20 */ u8 pad_20[0x4];
     /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov002_0210dc74B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
 };
 
 void CCommuWaitingRoomContext::func_v3() {

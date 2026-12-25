@@ -28,6 +28,7 @@
 #include "main/code_02020bd4.h"
 #include "main/code_0200fbcc.h"
 #include "code_02076810.h"
+#include "main/code_0200191c.h"
 
 void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
@@ -152,16 +153,6 @@ void func_0200dc70(s32 a0) {
     func_02021840((s32) &data_020b617c);
 }
 
-struct Unk027e0000_2 {
-    /* 0000 */ s32 mUnk_00[3552];
-    /* 3780 */ s32 mUnk_3780;
-    /* 3784 */ u8 pad_3784[0x7f8];
-    /* 3f7c */ s32 mUnk_3f7c;
-    /* 3f80 */ Unk02076ae4 mUnk_3f80;
-    /* 3f81 */ u8 pad_3f81[0x77];
-    /* 3ff8 */ s32 mUnk_3ff8;
-};
-
 extern void func_0200de38(void) {
     s32 *v1;
 
@@ -171,7 +162,7 @@ extern void func_0200de38(void) {
         OS_WakeupThreadDirect(&data_020ab4c8);
         *v1 = *v1 & ~4;
     }
-    (*(struct Unk027e0000_2 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 |= 1;
+    (*(struct Unk027e0000 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 |= 1;
 }
 
 s32 CGameSystem::func_0200de98() {
@@ -337,40 +328,11 @@ s32 func_0200e2a4(struct Unk0200e018 *a0) {
 
 struct Unk0200e018_3 {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unkov026_020dc350_3 *mUnk_04;
-};
-
-struct Unkov026_020dc350_3 {
-    /* 0000 */ struct Unk0200e218_2 *mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ u8 pad_10[0x2404];
-    /* 2414 */ s32 mUnk_2414;
-    /* 2418 */ s32 mUnk_2418;
-};
-
-struct Unk0200e218_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ s32 (*mUnk_20)(...);
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ u8 pad_28[0x4];
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
-    /* 38 */ u8 pad_38[0x38];
-    /* 70 */ s32 (*mUnk_70)(...);
+    /* 04 */ struct Unkov026_020dc350 *mUnk_04;
 };
 
 void func_0200e2d0(struct Unk0200e018_3 *a0) {
-    struct Unkov026_020dc350_3 *v1;
+    struct Unkov026_020dc350 *v1;
     s32 v2;
 
     v1 = a0->mUnk_04;
@@ -381,7 +343,7 @@ void func_0200e2d0(struct Unk0200e018_3 *a0) {
 }
 
 void func_0200e2f8(struct Unk0200e018_3 *a0) {
-    struct Unkov026_020dc350_3 *v1;
+    struct Unkov026_020dc350 *v1;
     s32 v2;
 
     v1 = a0->mUnk_04;
@@ -392,7 +354,7 @@ void func_0200e2f8(struct Unk0200e018_3 *a0) {
 }
 
 void func_0200e320(struct Unk0200e018_3 *a0) {
-    struct Unkov026_020dc350_3 *v1;
+    struct Unkov026_020dc350 *v1;
     s32 v2;
 
     v1 = a0->mUnk_04;
@@ -403,7 +365,7 @@ void func_0200e320(struct Unk0200e018_3 *a0) {
 }
 
 void func_0200e348(struct Unk0200e018_3 *a0) {
-    struct Unkov026_020dc350_3 *v1;
+    struct Unkov026_020dc350 *v1;
     s32 v2;
 
     v1 = a0->mUnk_04;
@@ -414,7 +376,7 @@ void func_0200e348(struct Unk0200e018_3 *a0) {
 }
 
 void func_0200e370(struct Unk0200e018_3 *a0, s32 a1) {
-    struct Unkov026_020dc350_3 *v1;
+    struct Unkov026_020dc350 *v1;
     s32 v2;
 
     v1 = a0->mUnk_04;
@@ -425,7 +387,7 @@ void func_0200e370(struct Unk0200e018_3 *a0, s32 a1) {
 }
 
 void func_0200e398(struct Unk0200e018_3 *a0) {
-    struct Unkov026_020dc350_3 *v1;
+    struct Unkov026_020dc350 *v1;
     s32 v2;
 
     v1 = a0->mUnk_04;
@@ -458,21 +420,6 @@ void func_0200e418(s32 a0, s32 (*a1)(...)) {
     }
     *data_020b4d88.mUnk_08 = (void (*)(s32, void **, void **)) a1;
 }
-
-struct Unkov003_0211e4dc_70 {
-    /* 00 */ Unk020a1e78 *mUnk_00;
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccB *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0xc];
-    /* 28 */ struct Unkov002_020f6cf8 *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 pad_30[0x4];
-    /* 34 */ s32 mUnk_34;
-};
 
 CActorDataManage::~CActorDataManage() {
     func_0200e588((struct Unk0200e724Z *) this);
@@ -564,7 +511,7 @@ struct Unk02010668_6 {
     /* 2c */ struct Unk02010668_6 *mUnk_2c;
 };
 
-struct Unk02010668_6 *func_0200e61c(struct Unkov003_0211e4dc_70 *a0, s32 a1, s32 a2, s32 a3) {
+struct Unk02010668_6 *func_0200e61c(Unkov003_0211e4dc *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk02010668_6 *v1 __attribute__((aligned(4)));
     u32 v2;
     struct Unk02010668_6 **v3;

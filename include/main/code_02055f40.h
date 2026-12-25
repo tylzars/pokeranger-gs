@@ -9,7 +9,7 @@
 class CCaptureActorDataManage;
 struct Unk0205646c_4;
 struct Unk02056300B;
-struct Unk02056300_21;
+struct Unk02056300;
 struct Unk02054fe4;
 struct Unk02055f40;
 struct Unk01ff8050B;
@@ -198,7 +198,8 @@ struct Unkov002_020fe7dcV {
 };
 
 s32 func_02055f40(struct Unk02055f40 *a0, Unk020031ac *a1);
-Unk02056c28 *func_02056300(struct Unk02056300_21 *a0, struct Unk02056300B *a1);
+s32 func_020560d4(struct Unk02054fe4 *a0, Unk020031ac *a1);
+Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct Unk02056300B *a1);
 void func_0205646c(struct Unk0205646c_4 *a0, s32 a1);
 void func_020564c0(struct Unk020564c0Z *a0, struct Unkov002_020fe7dcV *a1);
 void func_020565c4(s32 a0, CCaptureActorDataManage *a1);

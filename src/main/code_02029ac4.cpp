@@ -1079,14 +1079,6 @@ struct Unk0202b27cY {
 extern const struct Unk0209bdb8 data_0209bdb8[3];
 extern const struct Unk0209bdd8 data_0209bdd8[3];
 
-struct Unk0202b27cA {
-    u8 pad[0x28];
-};
-
-struct Unk0202b27cB {
-    u8 pad[0xa];
-};
-
 void func_0202b27c(struct Unk0202b27cZ *a0, struct Unk0202b27cY *a1) {
     s32 v1;
     u32 v2;
@@ -1104,10 +1096,8 @@ void func_0202b27c(struct Unk0202b27cZ *a0, struct Unk0202b27cY *a1) {
     if (v3 == 0xf2 || (u32) (v3 - 0xf5) <= 1) {
         v1 = 2;
     }
-    func_02030620((struct Unk0209bdd8 *) &((struct Unk0202b27cA *) data_0209bdd8)[v1],
-                  (struct Unk02030620 *) a1->mUnk_88);
-    func_02030dc8((struct Unk0209bdb8 *) &((struct Unk0202b27cB *) data_0209bdb8)[v1],
-                  (struct Unk02030ad0B *) a1->mUnk_c8);
+    func_02030620(&((Unk0209bdd8 *) data_0209bdd8)[v1], (struct Unk02030620 *) a1->mUnk_88);
+    func_02030dc8(&((Unk0209bdb8 *) data_0209bdb8)[v1], (struct Unk02030ad0B *) a1->mUnk_c8);
     v4 = a0->mUnk_ec;
     if (v4 == 0xf7) {
         a1->mUnk_c4 = 0x800;

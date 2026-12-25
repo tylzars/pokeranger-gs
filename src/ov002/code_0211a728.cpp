@@ -296,7 +296,7 @@ s32 func_ov002_0211ab24(void) {
         v2->mUnk_148.func_02011524();
         v2->mUnk_148.func_02011558();
         func_ov002_020da1d0((struct Unkov002_021260e0_21 *) v1);
-        func_ov002_020ea78c((struct Unkov002_020ea78c *) &data_ov002_0212981c, v2->func_v11());
+        func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
         func_ov002_020eb454((struct CFieldActorManage *) &data_ov002_02129858, v2->func_v11());
         v4 = v1->mUnk_12c;
         if (v4) {
@@ -360,7 +360,7 @@ s32 func_ov002_0211ad20(void) {
             v7 = v6->mUnk_08;
             (v6)->func_02002960(0, (void *) data_ov002_02125d00, 0x18a, (void *) data_ov002_02125d18);
             func_ov002_020da1d0((struct Unkov002_021260e0_21 *) v1);
-            func_ov002_020ea78c((struct Unkov002_020ea78c *) &data_ov002_0212981c, v2->func_v11());
+            func_ov002_020ea78c(&data_ov002_0212981c, v2->func_v11());
             func_ov002_020eb454((struct CFieldActorManage *) &data_ov002_02129858, v2->func_v11());
             v8 = v1->mUnk_12c;
             if (v8) {
@@ -402,7 +402,7 @@ s32 func_ov002_0211afcc(void) {
     if (v1 == 0 && (*(s32 *) &data_ov002_0212cfa0) != 0) {
         v2 = data_ov002_021260e0;
         v3 = v2->func_v11(-1);
-        func_ov002_020ea78c((struct Unkov002_020ea78c *) &data_ov002_0212981c, v3->func_v11());
+        func_ov002_020ea78c(&data_ov002_0212981c, v3->func_v11());
         func_ov002_020eb454((struct CFieldActorManage *) &data_ov002_02129858, v3->func_v11());
         v4 = v2->mUnk_12c;
         if (v4) {

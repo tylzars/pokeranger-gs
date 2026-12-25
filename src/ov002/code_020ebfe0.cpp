@@ -385,21 +385,13 @@ struct Unkov002_020ec92cZ {
     /* 14 */ s32 (*mUnk_14)(...);
 };
 
-struct Unkov002_020ec92cY_2 {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unkov002_020ec92cZ **mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unkov002_020ec92cX_2 {
     /* 00 */ s32 pad_00[2];
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 pad_0c[1];
-    /* 10 */ struct Unkov002_020ec92cY_2 *mUnk_10;
-    /* 14 */ struct Unkov002_020ec92cY_2 *mUnk_14;
-    /* 18 */ struct Unkov002_020ec92cY_2 *mUnk_18;
+    /* 10 */ CFieldTouchable *mUnk_10;
+    /* 14 */ CFieldTouchable *mUnk_14;
+    /* 18 */ CFieldTouchable *mUnk_18;
     /* 1c */ s32 mUnk_1c;
 };
 
@@ -452,8 +444,8 @@ void func_ov002_020ec92c(struct Unkov002_020ec92cX_2 *a0, s32 a1) {
             }
             a0->mUnk_18 = a0->mUnk_14;
         } else {
-            struct Unkov002_020ec92cY_2 *v16 = a0->mUnk_10;
-            struct Unkov002_020ec92cY_2 *v17 = 0;
+            CFieldTouchable *v16 = a0->mUnk_10;
+            CFieldTouchable *v17 = 0;
             while (v16) {
                 IFieldTouchInputListener *o = (IFieldTouchInputListener *) v16->mUnk_04;
                 if (o) {
@@ -479,7 +471,7 @@ void func_ov002_020ec92c(struct Unkov002_020ec92cX_2 *a0, s32 a1) {
                         }
                     }
                 }
-                v16 = (Unkov002_020ec92cY_2 *) (v16->mUnk_08);
+                v16 = (CFieldTouchable *) (v16->mUnk_08);
             }
             if (v17 != a0->mUnk_18) {
                 if (a0->mUnk_18) {

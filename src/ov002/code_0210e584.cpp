@@ -239,7 +239,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
         if (a3->vfunc_48(v5) != 0) {
             v6 = func_v39(v5);
             v7 = func_v11(v5);
-            func_ov002_020ea78c((struct Unkov002_020ea78c *) v6, (struct Unk020031ac *) ((CActor *) v7)->func_v11());
+            func_ov002_020ea78c(v6, (struct Unk020031ac *) ((CActor *) v7)->func_v11());
         }
     }
 }

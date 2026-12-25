@@ -121,8 +121,7 @@ void CSkyActorIcon::func_v0(s32 a1) {
     if (v1 == -1) {
         return;
     }
-    if (mUnk_04[0].mUnk_1c == 0 &&
-        (v2 = func_0200e61c((struct Unkov003_0211e4dc_70 *) mUnk_4b8, v1 + 0x2340, -1, 5)) != 0) {
+    if (mUnk_04[0].mUnk_1c == 0 && (v2 = func_0200e61c((Unkov003_0211e4dc *) mUnk_4b8, v1 + 0x2340, -1, 5)) != 0) {
         mUnk_04[0].func_02010668(v2, 0);
         v3 = &mUnk_04[0];
         v3->func_v5(1, 0);

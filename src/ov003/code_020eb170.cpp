@@ -613,14 +613,14 @@ s32 func_ov003_020ebbd0(struct Unkov003_020ebbd0W *a0) {
     if (a0->mUnk_ed8 != 0) {
         return 1;
     }
-    if ((s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_eb8, 0x18df, 0xff, 0x45) == 0) {
+    if ((s32) func_0200e61c((Unkov003_0211e4dc *) a0->mUnk_eb8, 0x18df, 0xff, 0x45) == 0) {
         return 0;
     }
-    v2 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_eb8, 0x18dc, 1, 0x45);
+    v2 = (s32) func_0200e61c((Unkov003_0211e4dc *) a0->mUnk_eb8, 0x18dc, 1, 0x45);
     if (v2 == 0) {
         return 0;
     }
-    v3 = (s32) func_0200e61c((struct Unkov003_0211e4dc_70 *) a0->mUnk_eb8, 0x18d9, 0xff, 0x45);
+    v3 = (s32) func_0200e61c((Unkov003_0211e4dc *) a0->mUnk_eb8, 0x18d9, 0xff, 0x45);
     if (v3 == 0) {
         return 0;
     }

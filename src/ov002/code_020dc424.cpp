@@ -53,7 +53,7 @@ void CFieldTargetClearState::func_v3() {
     v1 = (s32) this;
     v2 = mUnk_4c;
     if ((v2 == 0 || v2 == 1) && (v3 = (s32) mUnk_7a8) != 0) {
-        ((CFieldTargetLineHandle *) &mUnk_7b0)->func_ov002_020d3c7c(((CActor *) v3)->func_v11());
+        mUnk_7b0.func_ov002_020d3c7c(((CActor *) v3)->func_v11());
     }
     v4 = mUnk_2c4;
     if (v4 != 6 && v4 != 0x12) {
@@ -82,7 +82,7 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     *(s32 *) &a1->mUnk_1df8 = 0;
     mUnk_2bc = 0;
     mUnk_7ac = 0;
-    ((CFieldTargetLineHandle *) &mUnk_7b0)->func_ov002_020d3f64();
+    mUnk_7b0.func_ov002_020d3f64();
     data_020b6468.mUnk_4e8.mUnk_2ac = 0;
     func_02012ae0((struct Unk02012ae0_8 *) &data_020b6468.mUnk_4e8.mUnk_298);
     func_02056808((s32) &data_020bd2c4);
@@ -185,7 +185,7 @@ struct Unk02052da4_2 {
     /* 370 */ s32 mUnk_370;
     /* 374 */ s32 mUnk_374;
     /* 378 */ u8 pad_378[0x1c];
-    /* 394 */ struct Unk02058a20L *mUnk_394;
+    /* 394 */ struct Unk02058a20K *mUnk_394;
     /* 398 */ u8 pad_398[0x1c];
     /* 3b4 */ struct Unkov003_020f217cC *mUnk_3b4;
     /* 3b8 */ u8 pad_3b8[0x2a];
@@ -209,18 +209,6 @@ struct Unk02052da4_2 {
     /* 406 */ s16 mUnk_406;
     /* 408 */ s16 mUnk_408;
     /* 40a */ u8 pad_40a[0x2];
-};
-
-struct Unkov002_020dc604C {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
 };
 
 struct Unkov002_020de6a4 {
@@ -371,8 +359,7 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
             if (func_ov002_020dd574() == 0) {
                 v3 = data_020aa2d4;
                 mUnk_2c8 = v3->mUnk_08;
-                ((CBinaryFileLoadManage *) v3)
-                    ->func_02002960(0, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
+                (v3)->func_02002960(0, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
                 mUnk_2d8 = 0;
                 mUnk_2c4 = 3;
             }
@@ -390,8 +377,7 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
                 }
             }
             if (v2 >= 10) {
-                ((CBinaryFileLoadManage *) v3)
-                    ->func_02002960(mUnk_2c8, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
+                (v3)->func_02002960(mUnk_2c8, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
                 mUnk_2c4 = 5;
             } else {
                 mUnk_2d8 = v2;
@@ -497,8 +483,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
             if (func_ov002_020dcee0(a1) == 1) {
                 v3 = data_020aa2d4;
                 mUnk_2c8 = v3->mUnk_08;
-                ((CBinaryFileLoadManage *) v3)
-                    ->func_02002960(0, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
+                (v3)->func_02002960(0, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
                 mUnk_2d8 = 0;
                 mUnk_2c4 = 14;
             }
@@ -516,8 +501,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
                 }
             }
             if (v2 >= 10) {
-                ((CBinaryFileLoadManage *) v3)
-                    ->func_02002960(mUnk_2c8, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
+                (v3)->func_02002960(mUnk_2c8, (void *) data_ov002_02120fa8, 0x18a, (void *) data_ov002_02120fc0);
                 mUnk_2c0 = 0;
                 mUnk_2d0 = 0;
                 mUnk_2c4 = 18;

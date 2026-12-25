@@ -11,6 +11,15 @@ struct Unkov002_020eefd0Z;
 struct Unkov002_020ef020Z;
 struct Unkov002_020ef070Z;
 
+struct Unkov002_020dd0dc;
+
+struct Unkov002_020ee594B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ struct Unkov002_020dd0dc *mUnk_08;
+    /* 0c */ struct Unkov002_020dd0dc *mUnk_0c;
+};
+
 class CFieldTargetObjectSwitchOnce : public CFieldTargetObject {
 public:
     CFieldTargetObjectSwitchOnce();

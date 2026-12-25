@@ -6,6 +6,12 @@
 struct Unk0200696cB;
 struct Unk0200724cB;
 
+struct Unk0200724c {
+    /* 00 */ u8 pad_00[0xc];
+    /* 0c */ struct Unk0200724cB *mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+};
+
 class COBJText : public CTextBase {
 public:
     COBJText();

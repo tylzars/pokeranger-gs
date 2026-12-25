@@ -4,6 +4,7 @@
 #include "main/code_02003ca0.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_0205b768.h"
+#include "main/code_0201fd68.h"
 
 void UnkStruct_0201fd68::func_0202068c() {
     s32 v1;
@@ -186,7 +187,7 @@ struct Unk0201fd68D_3 {
     /* 504 */ u8 pad_504[0x8];
     /* 50c */ struct Unk0201fd68N **mUnk_50c;
     /* 510 */ u8 pad_510[0xc];
-    /* 51c */ struct Unk0201fd68O **mUnk_51c;
+    /* 51c */ struct Unk0201fd68N **mUnk_51c;
     /* 520 */ u8 pad_520[0x14];
     /* 534 */ s32 mUnk_534;
     /* 538 */ s32 mUnk_538;
@@ -202,10 +203,6 @@ struct Unk020812acB_3 {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk0201fd68F_2 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
 struct Unk0201fd68G_2 {
     /* 00 */ u8 pad_00[0x1];
 };
@@ -213,7 +210,7 @@ struct Unk0201fd68G_2 {
 struct Unk0201fd68C_3 {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ u8 pad_04[0x100c];
-    /* 1010 */ struct Unk0201fd68F_2 mUnk_1010;
+    /* 1010 */ struct Unk0201fd68F mUnk_1010;
     /* 1011 */ u8 pad_1011[0x3];
     /* 1014 */ struct Unk0201fd68G_2 mUnk_1014;
     /* 1015 */ u8 pad_1015[0xaf];
@@ -247,14 +244,6 @@ struct Unk0201fd68M {
 };
 
 struct Unk0201fd68N {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk0201fd68O {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ s32 (*mUnk_18)(...);
     /* 1c */ s32 (*mUnk_1c)(...);

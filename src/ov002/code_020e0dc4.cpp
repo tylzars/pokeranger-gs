@@ -91,8 +91,7 @@ void CFieldGetoffPokemonState::func_v1(CFieldContext *a, s32 b) {
             a->func_v11(-1)->func_v5(1, 1);
             a->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
             a->func_v11(-1)->func_02010968(0x4000);
-            func_ov002_020ea78c((struct Unkov002_020ea78c *) &data_ov002_0212981c,
-                                (struct Unk020031ac *) a->func_v11(-1)->func_v11());
+            func_ov002_020ea78c(&data_ov002_0212981c, (struct Unk020031ac *) a->func_v11(-1)->func_v11());
             func_ov002_020eb454((struct UnkStruct_020eb454 *) &data_ov002_02129858, a->func_v11(-1)->func_v11());
             CActor *c = a->mUnk_12c;
             if (c != NULL) {

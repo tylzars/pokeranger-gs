@@ -55,8 +55,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
         c = 12;
     }
 
-    struct Unk0200e61cZ *r =
-        (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) p, mUnk_57b8[a1], b, c);
+    struct Unk0200e61cZ *r = (struct Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) p, mUnk_57b8[a1], b, c);
 
     if (r == NULL) {
         return 0;

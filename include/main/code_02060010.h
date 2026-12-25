@@ -4,7 +4,6 @@
 #include "main/code_02009e6c.h"
 
 struct Unk020601d4_2;
-struct Unk02060148;
 struct Unk0200ac1c;
 struct Unk02016750;
 struct Unk02018354Y;
@@ -17,6 +16,12 @@ struct Unk0206038cZ;
 struct Unk0206084cZ;
 struct Unk02060e54Z;
 struct Unkov003_02106bbc_112;
+
+struct Unk02060148 {
+    /* 00 */ u8 pad_00[0xc4];
+    /* c4 */ s32 mUnk_c4[8];
+    /* e4 */ struct Unk02016900 *mUnk_e4;
+};
 
 struct Unk02018354Z {
     /* 0 */ s32 pad_00[1];

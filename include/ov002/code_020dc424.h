@@ -8,6 +8,18 @@ struct Unk0204f508Z;
 class CFieldTargetClearState;
 struct Unkov002_0211fa60;
 
+struct Unkov002_020dc604C {
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u8 pad_0a[0x2];
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 pad_0e[0x2];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0x4];
+};
+
 struct Unk0204f508Y {
     /* 0 */ struct Unk0204f508Z *mUnk_00;
     /* 4 */ s32 pad_04[116];

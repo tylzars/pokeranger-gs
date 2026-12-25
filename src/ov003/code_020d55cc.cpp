@@ -55,16 +55,16 @@ void func_ov003_020d5610(Unkov003_020d5610 *a0) {
     Unk02010668 *v2;
 
     func_0205b3b4((Unk0205b3b4 *) &a0->mUnk_3a8, 3);
-    func_0205afe4((Unk0205afe4X *) &a0->mUnk_3a8, (s32) 0x18f9, (s32) &data_ov003_0211e4dc, (s32) 0x65);
+    func_0205afe4((Unk0205af14X *) &a0->mUnk_3a8, (s32) 0x18f9, (s32) &data_ov003_0211e4dc, (s32) 0x65);
     func_0205b4b8((Unk0205b3b4 *) &a0->mUnk_3a8, 1);
     func_0205b294((Unk0205b294 *) &a0->mUnk_3a8, 0x1001);
-    v1 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x1000163, 1, 0x45);
+    v1 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc, 0x1000163, 1, 0x45);
     if (v1) {
         func_02010668(a0, v1, 0);
         a0->mUnk_128 = 1;
         a0->mUnk_130 = 0x1000;
     }
-    v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18f9, -1, 0x65);
+    v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc, 0x18f9, -1, 0x65);
     if (v2) {
         func_02010668(a0->mUnk_1d4, v2, 0);
         a0->mUnk_33d = 1;

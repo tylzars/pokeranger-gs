@@ -727,7 +727,7 @@ void func_ov003_020dfb58(CCapturePlayer *a0, s32 a1, s32 a2, s32 a3) {
     v1 = a2;
     v2 = a3;
     v3 = a1 == 0 ? 0x18d8 : a1 < 0xa ? 0x18d5 : 0x18d6;
-    v4 = func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, v3, 1, 0x45);
+    v4 = func_0200e61c((struct Unkov003_0211e4dc *) &data_ov003_0211e4dc, v3, 1, 0x45);
     if (v4) {
         a0->mUnk_3938.func_02010668(v4, 0);
         v5 = &a0->mUnk_3938;
@@ -769,8 +769,7 @@ void CCapturePlayer::func_ov003_020dfc9c() {
     CActor *v2;
 
     func_ov003_020e2d90(0x166);
-    mUnk_33bc.func_02010668(func_0200e61c((struct Unkov003_0211e4dc_70 *) (&data_ov003_0211e4dc), 0x18fd, 0xf, 0x45),
-                            0);
+    mUnk_33bc.func_02010668(func_0200e61c((struct Unkov003_0211e4dc *) (&data_ov003_0211e4dc), 0x18fd, 0xf, 0x45), 0);
     v1 = &mUnk_33bc;
     v1->func_v5(1, 1);
     mUnk_33bc.mUnk_b0.func_020139a0_inline();

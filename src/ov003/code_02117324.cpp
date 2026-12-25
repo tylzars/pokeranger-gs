@@ -58,7 +58,7 @@ void CSkyCaptureContext::func_ov003_02117324() {
 
     for (v1 = 0; v1 < mUnk_204; v1++) {
         func_0200e920((Unk0200e724Z *) ge4dc,
-                      (Unk0200e61cZ *) ((s32) func_0200e61c((Unkov003_0211e4dc_70 *) ge4dc, mUnk_208[v1].mUnk_00,
+                      (Unk0200e61cZ *) ((s32) func_0200e61c((Unkov003_0211e4dc *) ge4dc, mUnk_208[v1].mUnk_00,
                                                             mUnk_208[v1].mUnk_04, mUnk_208[v1].mUnk_08)));
     }
     mUnk_204 = 0;

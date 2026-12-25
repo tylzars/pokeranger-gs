@@ -6,6 +6,10 @@
 
 struct Unk02010668;
 
+struct Unk0201fd68F {
+    /* 00 */ u8 pad_00[0x1];
+};
+
 class Unk0201fd68 {
 public:
     virtual ~Unk0201fd68();

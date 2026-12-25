@@ -2,13 +2,14 @@
 
 #include "types.h"
 
+struct Unk020108b8;
+
 class CWaterActor;
 
 class CWaterEnemyObject;
 struct Unkov023_020d63d4Y;
 struct Unkov023_020d60ec;
 struct Unk0201071c_2;
-struct Unk020108b8_6;
 struct Unkov023_020d3d70;
 struct Unkov023_020d5a44Y;
 struct Unkov023_020d5a7cY;

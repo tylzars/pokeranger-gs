@@ -73,7 +73,7 @@ void func_ov002_020ea974(CFieldPartyManage *a0) {
     CFieldPlayer *v2 = v1->func_v11(-1);
     v3 = v2->func_v11();
     if (a0->mUnk_28 == 0) {
-        func_ov002_020ea78c((struct Unkov002_020ea78c *) a0, v3);
+        func_ov002_020ea78c(a0, v3);
     }
     if (v2->mUnk_134 == 0 && v2->mUnk_138 == 0) {
         if (a0->mUnk_14 == 0) {

@@ -15,35 +15,7 @@
 #include "main/code_0204d88c.h"
 #include "array_delete.h"
 #include "unk_virtuals.h"
-
-struct Unk0200ac1c_2 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk0200d2f8 *mUnk_18;
-    /* 1c */ Unk0200d3f4 mUnk_1c;
-    /* 38 */ u8 mUnk_38[0x10];
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u8 pad_50[0x4];
-    /* 54 */ u8 mUnk_54[0x14];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ u8 pad_6c[0x4];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-};
-
-struct Unk02019218B_2 {
-    /* 000 */ u8 pad_00[0x3d8];
-    /* 3d8 */ struct Unk0200ac1c_2 mUnk_3d8;
-    /* 450 */ u8 pad_450[0xac8];
-    /* f18 */ s32 mUnk_f18[24];
-    /* f78 */ s32 mUnk_f78[63];
-};
-
-struct Unk02019218_2 {
-    /* 000 */ u8 pad_00[0x27c];
-    /* 27c */ struct Unk02019218B_2 mUnk_27c[1];
-};
+#include "main/code_02060010.h"
 
 s32 data_020a2ab8[77] = {0xa86, 0xa85, 0xa87, 0xa88, 0xa76, 0xa75, 0xa77, 0xa78, 0xa2e, 0xa2d, 0xa2f, 0xa30, 0xa1e,
                          0xa1d, 0xa1f, 0xa20, 0xa22, 0xa21, 0xa23, 0xa24, 0xace, 0xacd, 0xacf, 0xad0, 0xad6, 0xad5,
@@ -60,13 +32,13 @@ s32 data_020a2bec[89] = {0xb8d, 0xb8e, 0xb8c, 0xb8f, 0xb92, 0xb6f, 0xb70, 0xb6e,
                          0xbf8, 0xbfb, 0xbc7, 0xbc6, 0xbc5, 0xbc8, 0xd35, 0xd34, 0xd33, 0xd36, 0};
 
 // non-matching: regs
-void func_02019218(struct Unk02019218_2 *a0, s32 a1, struct Unk0200ac1c_2 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    struct Unk02019218B_2 *v1 __attribute__((aligned(4)));
+void func_02019218(struct Unk02019218 *a0, s32 a1, Unk0200ac1c *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    struct Unk02019218B *v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk0200ac1c_2 *v6;
+    Unk0200ac1c *v6;
     s32 v7;
     u32 v8;
     s32 v9;
@@ -87,11 +59,11 @@ void func_02019218(struct Unk02019218_2 *a0, s32 a1, struct Unk0200ac1c_2 *a2, s
             func_0200b0dc(v6->mUnk_54, v2);
             func_0200b0dc(v6, v3);
             func_0200b0dc(&v6->mUnk_1c, v5);
-            v9 = func_0200d2e4((struct Unk0200ac1c *) v6);
-            DC_FlushRange((const void *) v9, func_0200d2f8((struct Unk0200ac1c *) v6));
-            func_0200ac1c((struct Unk0200ac1c *) v6, a1, 0, v1->mUnk_f18[v8], 0);
+            v9 = func_0200d2e4(v6);
+            DC_FlushRange((const void *) v9, func_0200d2f8(v6));
+            func_0200ac1c(v6, a1, 0, v1->mUnk_f18[v8], 0);
             if (a7 > 0) {
-                DC_FlushRange((const void *) func_0200d3f4((struct Unk0200d3f4 *) &v6->mUnk_1c), v7);
+                DC_FlushRange((const void *) func_0200d3f4(&v6->mUnk_1c), v7);
                 func_0200aca8((struct Unk0200aca8Z *) v6, a1, 0, v1->mUnk_f78[v8], v7);
             }
             func_0200abe0(v6);

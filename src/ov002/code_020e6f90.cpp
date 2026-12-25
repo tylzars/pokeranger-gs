@@ -45,56 +45,8 @@ void CFieldPokePortState::func_v4(CFieldContext *a1) {
 
 CFieldPokePortState::~CFieldPokePortState() {}
 
-struct Unk0200e688B_8 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov002_020f6224_7 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk0200e688B_8 mUnk_0c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ struct Unk0200e688 *mUnk_40;
-};
-
-struct Unkov002_020e7050B {
-    /* 0000 */ struct Unkov002_020e7050C *mUnk_00;
-    /* 0004 */ u8 pad_04[0x1f60];
-    /* 1f64 */ s32 mUnk_1f64;
-};
-
-struct Unkov002_020e7050C {
-    /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020e7050Z {
-    /* 00 */ s32 pad_00[35];
-    /* 8c */ s32 (*mUnk_8c)(...);
-};
-
-struct Unkov002_020e7050Y {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020e7050X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
-    struct Unkov002_020e7050B *a1 = (struct Unkov002_020e7050B *) param_1;
+    CFieldContext *a1 = param_1;
     Unk020bd32c *v1;
     s32 v2;
     s32 v3;
@@ -104,23 +56,23 @@ void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
 
     func_ov002_020f6224((struct Unkov002_020f6224Z *) &mUnk_0c);
     v1 = &data_020bd32c;
-    mUnk_50 = ((Unk020bd32c *) v1)->func_0205e3b0();
+    mUnk_50 = v1->func_0205e3b0();
     v2 = 0;
     v3 = 0;
-    if (((Unk020bd32c *) v1)->func_0205cbb4(v2) > 0) {
+    if (v1->func_0205cbb4(v2) > 0) {
         do {
             if (func_0205ccf0(v1, v3, 0) == 0x58010fff) {
                 v2 = 1;
                 break;
             }
             v3++;
-        } while (v3 < ((Unk020bd32c *) v1)->func_0205cbb4(0));
+        } while (v3 < v1->func_0205cbb4(0));
     }
     a1->mUnk_1f64 = 0x4bac7;
     mUnk_04 = 2;
     if (v2 != 0) {
         mUnk_70 = 0;
-    } else if (((Unk020bd32c *) v1)->func_0205e970() != 0) {
+    } else if (v1->func_0205e970() != 0) {
         mUnk_70 = 2;
     } else if (data_020bd32c.func_0205cbb4(-1) >= 7) {
         mUnk_70 = 1;

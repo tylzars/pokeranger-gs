@@ -11,6 +11,10 @@ class CFieldPokemon;
 struct CFieldActorManage;
 struct Unkov003_020d6da4V;
 
+struct Unkov002_020dd3bc {
+    /* 00 */ u8 pad_00[0x1];
+};
+
 struct Unkov003_020d6da4V {
     /* 000 */ s32 pad_00[410];
     /* 668 */ u16 mUnk_668;

@@ -497,32 +497,6 @@ void CCommuFieldMapJumpState::func_v0(CFieldContext *a1) {
     ((struct Unkov002_02110c58Y *) a1)->mUnk_1f64 = 0xcbaff;
 }
 
-struct Unk02002190B_4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x58];
-};
-
-struct Unk02002190_4 {
-    /* 0000 */ u8 pad_00[0x3fc];
-    /* 03fc */ u16 mUnk_3fc;
-    /* 03fe */ u16 mUnk_3fe;
-    /* 0400 */ struct Unk02002190B_4 mUnk_400;
-    /* 0460 */ u8 pad_460[0x5fa0];
-    /* 6400 */ struct Unk02002190B_4 mUnk_6400;
-};
-
-struct Unk020aa2d4_4 {
-    /* 000 */ s32 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0x50];
-    /* 060 */ Unk02002330 mUnk_60[4];
-    /* 240 */ u8 pad_240[0x2c];
-    /* 26c */ struct Unk02002190_4 mUnk_26c;
-};
-
 struct Unkov002_0210ec20 {
     /* 000 */ u8 pad_00[0xe6c];
     /* e6c */ u8 mUnk_e6c[0xac];
@@ -580,11 +554,6 @@ struct Unkov002_02110c74X {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov002_02110c74W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 extern u8 data_ov002_02125160[];
 extern u8 data_ov002_021251b0[];
 s32 func_02043d20(...);
@@ -595,7 +564,7 @@ void CCommuFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
     UnkStruct_020422a4 *v2;
     s32 v4;
     struct Unkov002_02110c74X *v5;
-    struct Unkov002_02110c74W *v6;
+    struct Unkov002_02110c74X *v6;
     s32 v7;
     s32 *v8;
 
@@ -614,16 +583,15 @@ void CCommuFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
             }
             break;
         case 2:
-            ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_4 **) &data_020aa2d4)))->func_020028bc();
-            ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_4 **) &data_020aa2d4)))
-                ->func_02002960(0, (void *) data_ov002_021251b0, 0x55, (void *) data_ov002_02125160);
+            data_020aa2d4->func_020028bc();
+            (data_020aa2d4)->func_02002960(0, (void *) data_ov002_021251b0, 0x55, (void *) data_ov002_02125160);
             ((UnkVirtuals *) a1)->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
             ((CFieldContext *) a1)->func_ov002_0210dc4c(v2);
             v5 = (Unkov002_02110c74X *) (((UnkVirtuals *) v1)->func_v11());
             v1->mUnk_894 = v5->mUnk_00;
             v1->mUnk_898 = v5->mUnk_04;
-            v6 = (Unkov002_02110c74W *) (((UnkVirtuals *) v1)->func_v11());
+            v6 = (Unkov002_02110c74X *) (((UnkVirtuals *) v1)->func_v11());
             v1->mUnk_c4 = v6->mUnk_00;
             v1->mUnk_c8 = v6->mUnk_04;
             v7 = ((struct Unkov002_0210dc4c *) a1)->mUnk_2434;
@@ -633,8 +601,7 @@ void CCommuFieldMapJumpState::func_v1(CFieldContext *a1, s32 a2) {
                 func_0204c16c((struct Unk0204c16c *) v7, *v8 >> 0xc,
                               *(s32 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11() + 4) >> 0xc);
             }
-            ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_4 **) &data_020aa2d4)))
-                ->func_02002960(1, (void *) data_ov002_021251b0, 0x6c, (void *) data_ov002_02125160);
+            (data_020aa2d4)->func_02002960(1, (void *) data_ov002_021251b0, 0x6c, (void *) data_ov002_02125160);
             mUnk_10 = 3;
             break;
         case 3:

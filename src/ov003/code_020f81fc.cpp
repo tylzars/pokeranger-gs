@@ -216,7 +216,7 @@ void CActor::func_ov003_020f85e4(Unkov003_0211e4dc *a1) {
     CActor *v3;
     CActor *v4;
 
-    v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc_70 *) a1, 0x18df, 0xff, 0x45);
+    v2 = (Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) a1, 0x18df, 0xff, 0x45);
     v3 = this;
     for (v1 = 0; v1 < 2; v1++) {
         v3->func_02010668(v2, 0);

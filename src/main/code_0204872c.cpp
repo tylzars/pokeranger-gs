@@ -70,75 +70,6 @@ void CCommuWireless::func_020487c8(s32 a1) {
     }
 }
 
-struct Unkov002_02114a78D_5 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0xb];
-};
-
-struct Unk020b874c_6 {
-    /* 000 */ u8 pad_00[0x1];
-    /* 001 */ u8 mUnk_01;
-    /* 002 */ u8 pad_02[0x2];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08;
-    /* 009 */ u8 pad_09[0x1];
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ u8 pad_0c[0x2];
-    /* 00e */ u16 mUnk_0e;
-    /* 010 */ u8 pad_10[0x4];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ u8 pad_1c[0x4];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u8 pad_24[0x10];
-    /* 034 */ struct Unkov002_02114a78D_5 mUnk_34[3];
-    /* 058 */ u8 pad_58[0x8];
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ u16 mUnk_64;
-    /* 066 */ u8 pad_66[0x3];
-    /* 069 */ u8 mUnk_69;
-    /* 06a */ u8 pad_6a[0x2a];
-    /* 094 */ s32 mUnk_94;
-    /* 098 */ s32 mUnk_98;
-    /* 09c */ u8 pad_9c[0x10];
-    /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ u8 pad_b0[0x14];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 mUnk_cc;
-    /* 0d0 */ s32 mUnk_d0;
-    /* 0d4 */ u8 pad_d4[0x4];
-    /* 0d8 */ s32 mUnk_d8[6];
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ u8 pad_f8[0x24];
-    /* 11c */ u8 mUnk_11c[8];
-    /* 124 */ u8 mUnk_124;
-    /* 125 */ u8 pad_125[0x1];
-    /* 126 */ u16 mUnk_126;
-    /* 128 */ u16 mUnk_128;
-    /* 12a */ u16 mUnk_12a;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u16 mUnk_134;
-    /* 136 */ u8 mUnk_136;
-    /* 137 */ u8 pad_137[0x15];
-    /* 14c */ s32 mUnk_14c[54];
-};
-
-struct Unk0204856cB {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ u8 pad_14[0x40];
-    /* 54 */ s32 (*mUnk_54)(...);
-    /* 58 */ u8 pad_58[0x8];
-    /* 60 */ s32 (*mUnk_60)(...);
-    /* 64 */ u8 pad_64[0x8];
-    /* 6c */ s32 (*mUnk_6c)(...);
-};
-
 void func_020487d8(CCommuWireless *a0) {
     s32 v1;
     s32 v2;
@@ -176,7 +107,7 @@ void func_020487d8(CCommuWireless *a0) {
                     (*(s32 *) &data_020b7cc8) = 1;
                     func_02044650((struct Unk0204856c *) a0, (s8 *) func_02044630((struct Unk0204856c *) a0));
                     data_020b974c.mUnk_cf = v4;
-                    data_020b974c.mUnk_d0 = ((struct Unk020b874c_6 *) &data_020b874c)[0].mUnk_20;
+                    data_020b974c.mUnk_d0 = (&data_020b874c)[0].mUnk_20;
                     func_0204a9a8(((u8 *) &data_020b97fc), 0x24);
                     func_0204af64(4, data_020b9ac0.mUnk_02, v4);
                     a0->func_020487c8(3);
@@ -489,7 +420,7 @@ s32 CCommuWireless::func_v17() {
         v1 = 1;
         if (data_020b974c.mUnk_28 != 0) {
             if (func_v12() == 0) {
-                v1 = ((struct Unk020b874c_6 *) &data_020b874c)[0].mUnk_69;
+                v1 = (&data_020b874c)[0].mUnk_64[0].mUnk_05;
             }
         }
     }

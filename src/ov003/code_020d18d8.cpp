@@ -414,7 +414,7 @@ void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, struct Unkov003_020d1a14 
         return;
     }
     func_ov003_020d18d8((struct Unkov003_020d18d8Z *) a0, a1->mUnk_22);
-    func_02053168((struct Unk02053168 *) v1, (struct Unk02053168B *) a0->mUnk_00, (struct Unk02053168C *) a0->mUnk_04,
+    func_02053168((struct Unk02053168 *) v1, (struct Unk02053168D *) a0->mUnk_00, (struct Unk02053168D *) a0->mUnk_04,
                   (struct Unk02053168D *) a0->mUnk_08);
 }
 

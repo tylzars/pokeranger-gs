@@ -35,7 +35,7 @@ struct Unk02001994Z_2 {
 
 s32 CTouchPanelDirect::func_v3(struct Unk02001994X *a1) {
     CTouchPanelDirect *a0 = this;
-    Unk02001994X *b1 = (Unk02001994X *) a1;
+    Unk02001994X *b1 = a1;
     struct Unk02001994Z_2 *v1 __attribute__((aligned(4)));
     s32 v2;
     struct Unk02001994Z_2 sp0;
@@ -153,7 +153,7 @@ CTouchPanelEmulator::~CTouchPanelEmulator() {}
 
 s32 CTouchPanelEmulator::func_v3(struct Unk02001994X *a1) {
     CTouchPanelEmulator *a0 = this;
-    Unk02001994X *b1 = (Unk02001994X *) a1;
+    Unk02001994X *b1 = a1;
     b1->mUnk_00 = a0->mUnk_42;
     b1->mUnk_02 = a0->mUnk_44;
     b1->mUnk_04 = a0->mUnk_46;
@@ -182,21 +182,6 @@ void UnkStruct_02001d9c::func_02001d10(s32 a1) {
     }
     ((UnkStruct_02001d9c *) (((struct Unk02001854 *) this)))->func_02001854(-1);
 }
-
-struct Unk02001d64 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
-struct Unk02001d64D {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
-struct Unk02001d64E {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
 
 void UnkStruct_02001d9c::func_02001d64() {
     Unk02001854 *a0 = (Unk02001854 *) this;
@@ -254,24 +239,14 @@ void func_02001e7c(s32 a0, s32 a1) {
     GX_HBlankIntr(0);
 }
 
-struct Unk027e0000_3 {
-    /* 0000 */ s32 mUnk_00[3552];
-    /* 3780 */ s32 mUnk_3780;
-    /* 3784 */ u8 pad_3784[0x7f8];
-    /* 3f7c */ s32 mUnk_3f7c;
-    /* 3f80 */ struct Unk02076ae4 mUnk_3f80;
-    /* 3f81 */ u8 pad_3f81[0x77];
-    /* 3ff8 */ s32 mUnk_3ff8;
-};
-
 void func_02001ec4(void) {
-    (*(struct Unk027e0000_3 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 =
-        (*(struct Unk027e0000_3 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 | 1;
+    (*(struct Unk027e0000 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 =
+        (*(struct Unk027e0000 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 | 1;
 }
 
 void func_02001ee0(void) {
-    (*(struct Unk027e0000_3 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 =
-        (*(struct Unk027e0000_3 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 | 2;
+    (*(struct Unk027e0000 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 =
+        (*(struct Unk027e0000 *) &SDK_AUTOLOAD_DTCM_START).mUnk_3ff8 | 2;
 }
 
 CBinaryFileLoadManage *func_02001efc(CBinaryFileLoadManage *a0) {

@@ -8,6 +8,7 @@
 #include "unk_virtuals.h"
 #include "main/code_0205167c.h"
 #include "main/code_02062d28.h"
+#include "main/code_0200910c.h"
 
 void CPlayerGauge::func_02059f14() {
     if (mUnk_1620 != 2 || mUnk_1614 == 0) {
@@ -214,7 +215,7 @@ struct Unk02052da4_5 {
     /* 370 */ s32 mUnk_370;
     /* 374 */ s32 mUnk_374;
     /* 378 */ u8 pad_378[0x1c];
-    /* 394 */ struct Unk02058a20L *mUnk_394;
+    /* 394 */ struct Unk02058a20K *mUnk_394;
     /* 398 */ u8 pad_398[0x1c];
     /* 3b4 */ struct Unkov003_020f217cC *mUnk_3b4;
     /* 3b8 */ u8 pad_3b8[0x2a];
@@ -240,45 +241,8 @@ struct Unk02052da4_5 {
     /* 40a */ u8 pad_40a[0x2];
 };
 
-struct Unkov002_0210b5bc_3 {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x100];
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ u8 pad_118[0x4];
-    /* 11c */ s32 mUnk_11c;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-};
-
-struct Unk020114d4_6 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x1];
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 pad_2c[0xe];
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u8 pad_40[0x40];
-    /* 80 */ u8 mUnk_80;
-    /* 81 */ u8 pad_81[0x2];
-    /* 83 */ u8 mUnk_83;
-    /* 84 */ u16 mUnk_84;
-    /* 86 */ u8 pad_86[0x2];
-};
-
 struct Unk02058a20G_3 {
-    /* 00 */ struct Unk02058a20R *mUnk_00;
+    /* 00 */ struct Unk02058a20K *mUnk_00;
     /* 04 */ u8 pad_04[0x1d0];
 };
 
@@ -287,7 +251,7 @@ struct Unk0204f2c4_5 {
     /* 004 */ Unk0204f508 mUnk_04;
     /* 1d8 */ struct Unk02050568B *mUnk_1d8;
     /* 1dc */ u8 pad_1dc[0x8];
-    /* 1e4 */ struct Unk02058a20_21 *mUnk_1e4;
+    /* 1e4 */ struct Unk02058a20K *mUnk_1e4;
     /* 1e8 */ u8 pad_1e8[0x10];
     /* 1f8 */ struct Unk02052da4_5 mUnk_1f8;
 };
@@ -298,7 +262,7 @@ struct Unk020b617c_3 {
     /* 0008 */ struct Unk0204bb5cB **mUnk_08;
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;
-    /* 0014 */ struct Unk02058a20M *mUnk_14;
+    /* 0014 */ struct Unk02058a20K *mUnk_14;
     /* 0018 */ struct Unk0200925c *mUnk_18;
     /* 001c */ s32 *mUnk_1c;
     /* 0020 */ Unk020126e4 mUnk_20;
@@ -323,7 +287,7 @@ struct Unk020b617c_3 {
     /* 0138 */ s32 mUnk_138;
     /* 013c */ s32 mUnk_13c;
     /* 0140 */ u8 pad_140[0x8];
-    /* 0148 */ struct Unk020114d4_6 mUnk_148;
+    /* 0148 */ struct Unk020114d4 mUnk_148;
     /* 01d0 */ u8 pad_1d0[0x2];
     /* 01d2 */ u8 mUnk_1d2;
     /* 01d3 */ u8 pad_1d3[0x1];
@@ -391,7 +355,7 @@ struct Unk020b617c_3 {
     /* 0a98 */ s32 mUnk_a98;
     /* 0a9c */ s32 mUnk_a9c;
     /* 0aa0 */ u8 pad_aa0[0x6c];
-    /* 0b0c */ struct Unk02058a20N *mUnk_b0c;
+    /* 0b0c */ struct Unk02058a20K *mUnk_b0c;
     /* 0b10 */ u8 pad_b10[0x98];
     /* 0ba8 */ s32 mUnk_ba8;
     /* 0bac */ u8 pad_bac[0x20];
@@ -403,7 +367,7 @@ struct Unk020b617c_3 {
     /* 0e40 */ s32 mUnk_e40;
     /* 0e44 */ s32 mUnk_e44;
     /* 0e48 */ u8 pad_e48[0x6c];
-    /* 0eb4 */ struct Unk02058a20O *mUnk_eb4;
+    /* 0eb4 */ struct Unk02058a20K *mUnk_eb4;
     /* 0eb8 */ u8 pad_eb8[0x138];
     /* 0ff0 */ s32 mUnk_ff0;
     /* 0ff4 */ u8 pad_ff4[0xc];
@@ -470,54 +434,6 @@ struct Unk02058a20K {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-struct Unk02058a20L {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk02058a20M {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk02058a20N {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk02058a20O {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk02058a20Q {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk02058a20R {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
 struct Unk0205a3b0B {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);
@@ -526,50 +442,6 @@ struct Unk0205a3b0B {
     /* 24 */ s32 (*mUnk_24)(...);
     /* 28 */ u8 pad_28[0x30];
     /* 58 */ s32 (*mUnk_58)(...);
-};
-
-struct Unk02058a20_19 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk02058a20_21 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk02059f14 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ u8 pad_18[0xc];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk02058a20_22 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x14];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unk02059f14B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ u8 pad_18[0xc];
-    /* 24 */ s32 (*mUnk_24)(...);
 };
 
 void CPlayerGauge::func_0205a2a8(s32 a1, s32 a2) {
@@ -693,7 +565,7 @@ void func_0205a4f4(struct CPlayerGauge *a0, s32 a1) {
                     return;
                 }
                 func_02010668((void *) &a0->mUnk_125c, (void *) v1, 0);
-                if (((CPlayerGauge *) a0)->func_0205a7c0(1) != 0) {
+                if (a0->func_0205a7c0(1) != 0) {
                     (&a0->mUnk_125c)->func_v5(1, 1);
                     return;
                 }
@@ -705,7 +577,7 @@ void func_0205a4f4(struct CPlayerGauge *a0, s32 a1) {
                     return;
                 }
                 func_02010668((void *) &a0->mUnk_125c, (void *) v3, 0);
-                if (((CPlayerGauge *) a0)->func_0205a7c0(1) != 0) {
+                if (a0->func_0205a7c0(1) != 0) {
                     (&a0->mUnk_125c)->func_v5(1, 1);
                     return;
                 }

@@ -57,7 +57,7 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
             MI_SendGXCommand(3, (const void *) self->mUnk_1c, self->mUnk_24);
             draw->mUnk_330[group].mUnk_0a = *(u16 *) (particle + 0x50);
             draw->mUnk_330[group].mUnk_08 = *(u16 *) (particle + 0x52);
-            func_02029424((struct Unk02029424 *) self, (struct Unk020293ecB_11 *) &draw->mUnk_330[group], 0);
+            func_02029424((struct Unk02029424 *) self, &draw->mUnk_330[group], 0);
             func_02037054_inline2(*(s32 *) (particle + 8), *(s32 *) (particle + 0xc), 0);
             G3_RotZ(*(s32 *) (particle + 0x30), *(s32 *) (particle + 0x34));
             func_02037054_inline2(*(s32 *) (particle + 0x10), *(s32 *) (particle + 0x14), 0);

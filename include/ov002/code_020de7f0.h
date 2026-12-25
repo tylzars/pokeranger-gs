@@ -11,6 +11,11 @@ struct Unkov002_020deb68;
 struct Unkov002_020deab0Y_2;
 struct Unkov002_020dea04;
 
+struct Unkov002_020dedf4B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0x10];
+};
+
 void func_ov002_020de7f0(s32 a0);
 void func_ov002_020dea04(struct Unkov002_020dea04 *a0);
 s32 func_ov002_020ded88(struct Unkov002_020deb68 *a0);

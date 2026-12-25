@@ -17,12 +17,7 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unkov002_020d3894B_13 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020e3c00C_13 {
+struct Unkov002_020d3a54Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
@@ -35,7 +30,7 @@ struct Unk0200d1d4_13 {
     /* 10 */ u16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ struct Unkov002_020d3894C **mUnk_14;
-    /* 18 */ struct Unkov002_020d3894B_13 mUnk_18;
+    /* 18 */ struct Unkov002_020d3a54Z mUnk_18;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
@@ -57,12 +52,7 @@ struct Unk0200d1d4_13 {
     /* 66 */ u16 mUnk_66;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ struct Unkov002_020e3c00C_13 mUnk_70;
-};
-
-struct Unkov002_020d3a54Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 70 */ struct Unkov002_020d3a54Z mUnk_70;
 };
 
 void func_ov002_020d3a54(struct Unk0200d1d4_13 *a0, struct Unkov002_020d3a54Z a1) {

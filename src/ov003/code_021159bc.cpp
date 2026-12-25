@@ -75,7 +75,7 @@ void func_ov003_02115c50(s32 a0) {
 }
 
 void CSkyObjMessage::func_ov003_02115c60(Unk0200e61cY *a1) {
-    func_02010668((Unk02010668 *) (Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc_70 *) a1, 0x252c, -1, 5), 0);
+    func_02010668((Unk02010668 *) (Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) a1, 0x252c, -1, 5), 0);
     mUnk_128 = 1;
     mUnk_130 = 0x2000;
     mUnk_148.mUnk_8a = 4;

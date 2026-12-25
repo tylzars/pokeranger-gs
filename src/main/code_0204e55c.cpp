@@ -21,6 +21,7 @@
 #include "main/code_02043bdc.h"
 #include "main/code_020422a4.h"
 #include "main/code_0204d88c.h"
+#include "main/code_02022580.h"
 
 struct Unk0202272c;
 void *func_0204b8b8(struct Unk0202272c *a0, s32 a1);
@@ -133,27 +134,6 @@ void func_0204e650(struct Unk0204e650Z *a0, char *a1, s32 a2, s32 a3, s32 a4) {
     }
 }
 
-struct Unk0204b7b4B_2 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unk0204b7b4_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x2];
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk0204b7b4B_2 mUnk_0c[1];
-};
-
 struct Unk020b99f8_2 {
     /* 000 */ struct Unk020a4cdc *mUnk_00;
     /* 004 */ u8 pad_04[0x1c];
@@ -161,16 +141,11 @@ struct Unk020b99f8_2 {
     /* 024 */ u8 pad_24[0x58];
     /* 07c */ s32 mUnk_7c[22];
     /* 0d4 */ s32 mUnk_d4[10];
-    /* 0fc */ struct Unk0204b7b4_3 mUnk_fc;
+    /* 0fc */ Unk0204b7b4 mUnk_fc;
     /* 118 */ u8 pad_118[0xb0];
     /* 1c8 */ s32 mUnk_1c8;
     /* 1cc */ u8 pad_1cc[0x8];
     /* 1d4 */ struct Unk020bcf34 *mUnk_1d4;
-};
-
-struct Unk020bcf34 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk02022754B *mUnk_18;
 };
 
 struct Unk020a4cdc {
@@ -253,7 +228,7 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     v4 = &data_020b8838[v2];
     a0->mUnk_00 = a0->mUnk_00 & ~0x80;
     v5 = 0;
-    v6 = (*(u64 *) &v4->mUnk_04 & 0x1000000000000ULL) != 0;
+    v6 = (*&v4->mUnk_04 & 0x1000000000000ULL) != 0;
     v7 = -1;
     if (v6 == 0) {
         v8 = (Unk0204e9e8Z *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
@@ -270,7 +245,7 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
             }
         }
     } else {
-        v10 = (*(u64 *) &data_020b874c.mUnk_ec[0].mUnk_04 & 0x2000000000000ULL) != 0;
+        v10 = (data_020b874c.mUnk_ec[0].mUnk_04 & 0x2000000000000ULL) != 0;
         if (v10 != 0) {
             if (a0->mUnk_0c != 0) {
                 a0->mUnk_00 = (a0->mUnk_00 | 0x21) & ~0x52;

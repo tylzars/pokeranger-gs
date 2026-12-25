@@ -193,18 +193,13 @@ s32 CCsv2BinData::func_02022740() {
     return v1 != 0 ? v1 + 0x10 : 0;
 }
 
-struct Unk020bcf34_2 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk02022754B *mUnk_18;
-};
-
 struct Unk02022754B {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
 
-void *func_02022754(struct Unk020bcf34_2 *a0, s32 a1) {
+void *func_02022754(struct Unk020bcf34 *a0, s32 a1) {
     struct Unk02022754B *v1;
 
     v1 = a0->mUnk_18;
@@ -287,7 +282,7 @@ s32 func_020228ec(struct Unk020228ec *a0, s32 a1) {
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
     ((UnkStruct_02065970 *) a0->mUnk_0c)->func_02065970();
-    v2 = func_020667e0((void *) a0->mUnk_0c, (struct Unk02021700B *) a0->mUnk_08, (void *) data_020a3020);
+    v2 = func_020667e0((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a3020);
     if (v2 != 0) {
         a0->mUnk_00 = 1;
     }
@@ -307,7 +302,7 @@ s32 func_02022944(struct Unk020228ec *a0, s32 a1) {
     a0->mUnk_250 = 0;
     a0->mUnk_248 = a1;
     ((UnkStruct_02065970 *) a0->mUnk_0c)->func_02065970();
-    v2 = func_020667e0((void *) a0->mUnk_0c, (struct Unk02021700B *) a0->mUnk_08, (void *) data_020a302c);
+    v2 = func_020667e0((void *) a0->mUnk_0c, a0->mUnk_08, (void *) data_020a302c);
     if (v2 != 0) {
         a0->mUnk_00 = 1;
     }
@@ -462,26 +457,6 @@ struct Unkov003_02113da0B_8 {
     /* 8b */ u8 pad_8b[0x1];
 };
 
-struct Unk02013730_51 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
-
 struct Unkov003_02113da0_8 {
     /* 000 */ struct Unk020a20ec *mUnk_00;
     /* 004 */ struct Unk020b617c *mUnk_04;
@@ -502,7 +477,7 @@ struct Unkov003_02113da0_8 {
     /* 04e */ u8 mUnk_4e;
     /* 04f */ u8 mUnk_4f;
     /* 050 */ u8 pad_50[0x60];
-    /* 0b0 */ struct Unk02013730_51 mUnk_b0;
+    /* 0b0 */ struct Unk02013730 mUnk_b0;
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;

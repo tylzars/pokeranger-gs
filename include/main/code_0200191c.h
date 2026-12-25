@@ -4,6 +4,7 @@
 #include "types.h"
 #include "code_02068e10.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov004/code_02297bc0.h"
 
 struct Unk02002218;
 struct Unk01ff8050B;
@@ -24,7 +25,16 @@ struct Unk020b7c7c;
 class CBinaryFileLoadManage;
 class CBinaryFile;
 
-struct Unk02002d14Y;
+struct Unk027e0000 {
+    /* 0000 */ s32 mUnk_00[3552];
+    /* 3780 */ s32 mUnk_3780;
+    /* 3784 */ u8 pad_3784[0x7f8];
+    /* 3f7c */ s32 mUnk_3f7c;
+    /* 3f80 */ struct Unk02076ae4 mUnk_3f80;
+    /* 3f81 */ u8 pad_3f81[0x77];
+    /* 3ff8 */ s32 mUnk_3ff8;
+};
+
 struct Unk02001854 {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
     /* 04 */ u16 mUnk_04;

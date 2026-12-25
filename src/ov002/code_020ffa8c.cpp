@@ -201,10 +201,10 @@ struct Unkov002_020fffb4_j {
     /* 024 */ s32 mUnk_24;
     /* 028 */ u8 pad_28[0x5b8];
     /* 5e0 */ u8 mUnk_5e0[0x1c];
-    /* 5fc */ struct Unk02010668_5 *mUnk_5fc;
+    /* 5fc */ Unk02010668 *mUnk_5fc;
     /* 600 */ u8 pad_600[0x208];
     /* 808 */ u8 mUnk_808[0x1c];
-    /* 824 */ struct Unk02010668_5 *mUnk_824;
+    /* 824 */ Unk02010668 *mUnk_824;
     /* 828 */ u8 pad_828[0x8];
     /* 830 */ s32 mUnk_830;
     /* 834 */ u8 pad_834[0x8];
@@ -262,9 +262,8 @@ void CFieldPlayer::func_v2(s32 a1) {
             ((CActor *) a0->mUnk_5e0)->func_v5(1, 1);
         }
     } else {
-        if (a0->mUnk_5fc != (struct Unk02010668_5 *) data_ov002_021260f0.mUnk_38) {
-            ::func_02010668((struct Unk02010668B *) a0->mUnk_5e0, (struct Unk02010668_5 *) data_ov002_021260f0.mUnk_38,
-                            0);
+        if (a0->mUnk_5fc != data_ov002_021260f0.mUnk_38) {
+            ::func_02010668((struct Unk02010668B *) a0->mUnk_5e0, data_ov002_021260f0.mUnk_38, 0);
             ((CActor *) a0->mUnk_5e0)->func_v5(1, 1);
         }
     }

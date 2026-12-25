@@ -423,9 +423,9 @@ void UnkStruct_ov027_020e84e0::func_ov027_020e8598(s32 a1) {
                   (void *) ((s32) func_0200918c((void *) mUnk_04, (struct Unk02026704Y *) data_ov027_020ea4c4[a1 << 1],
                                                 data_ov027_020ea4c4[v1])),
                   0x70, 1, 3, 1, 0);
-    func_02019218((struct Unk02019218_2 *) mUnk_00, 1, (struct Unk0200ac1c_2 *) mUnk_08,
-                  data_ov027_020ea594[(a1 << 2) + 1], data_ov027_020ea594[a1 << 2], data_ov027_020ea594[(a1 << 2) + 2],
-                  data_ov027_020ea594[(a1 << 2) + 3], 1);
+    func_02019218((struct Unk02019218 *) mUnk_00, 1, (struct Unk0200ac1c *) mUnk_08, data_ov027_020ea594[(a1 << 2) + 1],
+                  data_ov027_020ea594[a1 << 2], data_ov027_020ea594[(a1 << 2) + 2], data_ov027_020ea594[(a1 << 2) + 3],
+                  1);
     func_02016750((struct Unk02016750 *) mUnk_00, 1, 0,
                   (void *) ((s32) func_0200918c((void *) mUnk_04, (struct Unk02026704Y *) data_ov027_020ea494[a1 << 1],
                                                 data_ov027_020ea494[v1])),

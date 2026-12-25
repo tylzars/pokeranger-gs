@@ -19,24 +19,6 @@
 #include "main/code_0201071c.h"
 #include "main/code_02060010.h"
 
-struct Unkov002_02117438Z {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 pad_1c[2];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov002_02117438Y {
-    /* 000 */ struct Unkov002_02117438Z *mUnk_00;
-    /* 004 */ s32 pad_04[4];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 pad_18[68];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 pad_12c[1];
-    /* 130 */ s32 mUnk_130;
-};
-
 struct Unkov002_02117438V {
     /* 00 */ u8 pad_00[0x2e];
     /* 2e */ u16 mUnk_2e;
@@ -60,7 +42,7 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, struct Unkov002_02117438
         mUnk_25b4[a1] = func_ov002_02117598(a2, 3);
     }
     mUnk_25fc[a1].mUnk_0c = 0x6000;
-    v2 = (CActor *) ((CActorManage *) &mUnk_25e8)->func_02012934(0, 1);
+    v2 = func_02012934((struct Unk02012934B *) &mUnk_25e8, 0, 1);
     if (v2) {
         func_02010668((void *) v2, (void *) mUnk_25b4[a1], 0);
         v3 = func_ov002_02117e00(a1);
@@ -286,15 +268,9 @@ void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_25fc[a2].mUnk_00->mUnk_14 = 0x1000;
 }
 
-struct Unk02060148_2 {
-    /* 00 */ u8 pad_00[0xc4];
-    /* c4 */ s32 mUnk_c4[8];
-    /* e4 */ struct Unk02016900 *mUnk_e4;
-};
-
 struct Unkov002_02116a40C {
     /* 0000 */ u8 pad_00[0x2000];
-    /* 2000 */ struct Unk02060148_2 mUnk_2000;
+    /* 2000 */ struct Unk02060148 mUnk_2000;
 };
 
 struct Unkov002_02117438B {
@@ -345,9 +321,9 @@ void func_ov002_02117d90(struct Unkov002_02116a40 *a0) {
         if (a0->mUnk_24[v1] >= 0) {
             v4 = v1;
             if (a0->mUnk_24[v1] > 0) {
-                func_02060148((struct Unk02060148 *) &(&a0->mUnk_3ec)->mUnk_2000, v4, 1);
+                func_02060148(&(&a0->mUnk_3ec)->mUnk_2000, v4, 1);
             } else {
-                func_02060148((struct Unk02060148 *) &(&a0->mUnk_3ec)->mUnk_2000, v4, 0);
+                func_02060148(&(&a0->mUnk_3ec)->mUnk_2000, v4, 0);
             }
         }
         v1++;

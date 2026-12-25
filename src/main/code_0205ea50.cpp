@@ -264,7 +264,7 @@ void UnkStruct_020bd37c::func_0205f228(s32 a1) {
 }
 
 void *func_0205f25c(void *a0, s32 a1) {
-    return func_02022754((struct Unk020bcf34_2 *) a0, a1);
+    return func_02022754((struct Unk020bcf34 *) a0, a1);
 }
 
 UnkStruct_020bd37c::~UnkStruct_020bd37c() {}
@@ -276,7 +276,7 @@ void UnkStruct_020bd3a4::func_0205f280(s32 a1) {
 }
 
 struct Unk0205f2b4 *UnkStruct_020bd3a4::func_0205f2b4(s32 a1) {
-    return (struct Unk0205f2b4 *) func_02022754((struct Unk020bcf34_2 *) this, a1);
+    return (struct Unk0205f2b4 *) func_02022754((struct Unk020bcf34 *) this, a1);
 }
 
 UnkStruct_020bd3a4::~UnkStruct_020bd3a4() {}
@@ -288,7 +288,7 @@ void UnkStruct_020bd3cc::func_0205f2d8(s32 a1) {
 }
 
 s32 *func_0205f30c(void *a0, s32 a1) {
-    return (s32 *) func_02022754((struct Unk020bcf34_2 *) a0, a1);
+    return (s32 *) func_02022754((struct Unk020bcf34 *) a0, a1);
 }
 
 UnkStruct_020bd3cc::~UnkStruct_020bd3cc() {}
@@ -300,7 +300,7 @@ void func_0205f330(u8 *a0, s32 a1) {
 }
 
 struct Unk0205f364 *func_0205f364(void *a0, s32 a1) {
-    return (struct Unk0205f364 *) func_02022754((struct Unk020bcf34_2 *) a0, a1);
+    return (struct Unk0205f364 *) func_02022754((struct Unk020bcf34 *) a0, a1);
 }
 
 UnkStruct_020bd3f4::~UnkStruct_020bd3f4() {}
@@ -314,7 +314,7 @@ void func_0205f390(u8 *a0, s32 a1) {
 }
 
 struct Unkov003_020e2fa4X *func_0205f3c4(void *a0, s32 a1) {
-    return (struct Unkov003_020e2fa4X *) func_02022754((struct Unk020bcf34_2 *) a0, a1);
+    return (struct Unkov003_020e2fa4X *) func_02022754((struct Unk020bcf34 *) a0, a1);
 }
 
 UnkStruct_020bd41c::~UnkStruct_020bd41c() {}
@@ -340,7 +340,7 @@ void func_0205f41c(u8 *a0, s32 a1) {
 }
 
 void *func_0205f450(void *a0, s32 a1) {
-    return func_02022754((struct Unk020bcf34_2 *) a0, a1);
+    return func_02022754((struct Unk020bcf34 *) a0, a1);
 }
 
 UnkStruct_020bd444::~UnkStruct_020bd444() {}
@@ -354,7 +354,7 @@ void func_0205f47c(u8 *a0, s32 a1) {
 }
 
 struct Unk0205f4b0 *UnkStruct_020bd46c::func_0205f4b0(s32 a1) {
-    return (struct Unk0205f4b0 *) func_02022754((struct Unk020bcf34_2 *) this, a1);
+    return (struct Unk0205f4b0 *) func_02022754((struct Unk020bcf34 *) this, a1);
 }
 
 UnkStruct_020bd46c::~UnkStruct_020bd46c() {}
@@ -368,7 +368,7 @@ void UnkStruct_020bd494::func_0205f4e0() {
 }
 
 void *func_0205f518(s32 a0, s32 a1) {
-    return func_02022754((struct Unk020bcf34_2 *) (a0 + 4), a1);
+    return func_02022754((struct Unk020bcf34 *) (a0 + 4), a1);
 }
 
 UnkStruct_020bd494::~UnkStruct_020bd494() {}
@@ -380,7 +380,7 @@ void UnkStruct_020bd4c0::func_0205f544(s32 a1) {
 }
 
 void *UnkStruct_020bd4c0::func_0205f578(s32 a1) {
-    return func_02022754((struct Unk020bcf34_2 *) this, a1);
+    return func_02022754((struct Unk020bcf34 *) this, a1);
 }
 
 s32 UnkStruct_020bd4c0::func_0205f584(s32 a1) {
@@ -410,7 +410,7 @@ void func_0205f600(u8 *a0, s32 a1) {
 }
 
 struct Unk0205f634 *func_0205f634(struct Unk0202272c *a0, s32 a1) {
-    return (struct Unk0205f634 *) func_02022754((struct Unk020bcf34_2 *) a0, a1);
+    return (struct Unk0205f634 *) func_02022754((struct Unk020bcf34 *) a0, a1);
 }
 
 s32 func_0205f640(u8 *a0, s32 a1) {

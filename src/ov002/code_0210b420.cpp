@@ -62,17 +62,6 @@ CCommuFieldPartnerPokemonState::CCommuFieldPartnerPokemonState() : mUnk_148(0) {
 
 CCommuFieldPartnerPokemonState::~CCommuFieldPartnerPokemonState() {}
 
-struct Unkov002_0210b4d4 {
-    /* 00 */ struct Unkov002_0210b4d4B *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov002_0210b4d4B {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ s32 (*mUnk_28)(...);
-};
-
 void CCommuField::func_v11() {
     func_v10();
     mUnk_08 = 1;
@@ -102,17 +91,6 @@ void CCommuField::func_v3() {
 void CCommuField::func_v4() {
     CFieldScene::func_v4();
 }
-
-struct Unkov002_0210b588 {
-    /* 0000 */ struct Unkov002_020d36ecB *mUnk_00;
-    /* 0004 */ u8 pad_04[0x21b8];
-    /* 21bc */ s32 mUnk_21bc;
-};
-
-struct Unkov002_0210b588B {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 mUnk_20;
-};
 
 void CCommuField::func_v7(s32 a1) {
     CCommuField *a0 = this;
@@ -177,7 +155,7 @@ struct Unkov003_020e3874B_32 {
 };
 
 struct Unk02058a20G_31 {
-    /* 00 */ struct Unk02058a20R *mUnk_00;
+    /* 00 */ struct Unk02058a20K *mUnk_00;
     /* 04 */ u8 pad_04[0x1d0];
 };
 
@@ -277,7 +255,7 @@ struct Unk02052da4_47 {
     /* 370 */ s32 mUnk_370;
     /* 374 */ s32 mUnk_374;
     /* 378 */ u8 pad_378[0x1c];
-    /* 394 */ struct Unk02058a20L *mUnk_394;
+    /* 394 */ struct Unk02058a20K *mUnk_394;
     /* 398 */ u8 pad_398[0x1c];
     /* 3b4 */ struct Unkov003_020f217cC *mUnk_3b4;
     /* 3b8 */ u8 pad_3b8[0x2a];
@@ -308,7 +286,7 @@ struct Unk0204f2c4_38 {
     /* 004 */ Unk0204f508 mUnk_04;
     /* 1d8 */ struct Unk02050568B *mUnk_1d8;
     /* 1dc */ u8 pad_1dc[0x8];
-    /* 1e4 */ struct Unk02058a20_21 *mUnk_1e4;
+    /* 1e4 */ struct Unk02058a20K *mUnk_1e4;
     /* 1e8 */ u8 pad_1e8[0x10];
     /* 1f8 */ struct Unk02052da4_47 mUnk_1f8;
 };
@@ -319,7 +297,7 @@ struct Unk020b617c_31 {
     /* 0008 */ struct Unk0204bb5cB **mUnk_08;
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;
-    /* 0014 */ struct Unk02058a20M *mUnk_14;
+    /* 0014 */ struct Unk02058a20K *mUnk_14;
     /* 0018 */ struct Unk0200925c *mUnk_18;
     /* 001c */ s32 *mUnk_1c;
     /* 0020 */ Unk020126e4 mUnk_20;
@@ -412,7 +390,7 @@ struct Unk020b617c_31 {
     /* 0a98 */ s32 mUnk_a98;
     /* 0a9c */ s32 mUnk_a9c;
     /* 0aa0 */ u8 pad_aa0[0x6c];
-    /* 0b0c */ struct Unk02058a20N *mUnk_b0c;
+    /* 0b0c */ struct Unk02058a20K *mUnk_b0c;
     /* 0b10 */ u8 pad_b10[0x98];
     /* 0ba8 */ s32 mUnk_ba8;
     /* 0bac */ u8 pad_bac[0x20];
@@ -424,7 +402,7 @@ struct Unk020b617c_31 {
     /* 0e40 */ s32 mUnk_e40;
     /* 0e44 */ s32 mUnk_e44;
     /* 0e48 */ u8 pad_e48[0x6c];
-    /* 0eb4 */ struct Unk02058a20O *mUnk_eb4;
+    /* 0eb4 */ struct Unk02058a20K *mUnk_eb4;
     /* 0eb8 */ u8 pad_eb8[0x138];
     /* 0ff0 */ s32 mUnk_ff0;
     /* 0ff4 */ u8 pad_ff4[0xc];
@@ -487,22 +465,17 @@ CCommuPlayer::CCommuPlayer() {
     ((CCommuTextPrimitive *) &mUnk_1248)->func_v4();
 }
 
-struct Unkov002_0210b698Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void CCommuPlayer::func_v2(s32 a1) {
     struct V2 {
         s32 x, y;
     };
-    struct Unkov002_0210b698Z *v1;
+    Unk020031ac *v1;
 
     CFieldPlayer::func_ov002_02100188(a1);
     if (!mUnk_04_0) {
         return;
     }
-    v1 = (struct Unkov002_0210b698Z *) func_v11();
+    v1 = func_v11();
     ((UnkVirtuals *) &mUnk_1248)->func_v9(*(V2 *) &v1->mUnk_00);
     ((UnkVirtuals *) &mUnk_1248)->func_v5(a1);
 }
@@ -536,16 +509,6 @@ void func_ov002_0210b774(struct Unkov002_0210b774 *a0, s32 a1) {
 struct Unkov002_0210b784Y {
     /* 00 */ s32 pad_00[29];
     /* 74 */ s32 (*mUnk_74)(...);
-};
-
-struct Unkov002_0210b784X {
-    /* 00 */ s32 pad_00[14];
-    /* 38 */ s32 (*mUnk_38)(...);
-};
-
-struct Unkov002_0210b784V {
-    /* 00 */ s32 pad_00[22];
-    /* 58 */ u8 mUnk_58;
 };
 
 static inline BOOL func_ov002_0210b784_inline() {
@@ -603,14 +566,9 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     return 0;
 }
 
-struct Unkov002_0210b91cB {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-};
-
 void CCommuPlayer::func_v12(struct Unk020031ac *param_1, s32 a2) {
     CCommuPlayer *a0 = this;
-    Unk020031ac *a1 = (Unk020031ac *) param_1;
+    Unk020031ac *a1 = param_1;
     func_020139d8((struct Unk020139d8 *) &a0->mUnk_b0, a1, a2);
     ((CActor *) a0)->func_v5(2, 0);
     a0->mUnk_7f4 = 0xa;
@@ -694,12 +652,6 @@ void func_ov002_0210ba14(struct Unkov002_0210ba14 *a0, s32 a1) {
     v2 = &a0->mUnk_1248;
     ((UnkVirtuals *) v2)->func_v7(v1, 0);
 }
-
-struct Unkov002_0210ba74B {
-    /* 00 */ u8 pad_00[0x40];
-    /* 40 */ s32 (*mUnk_40)(...);
-    /* 44 */ s32 (*mUnk_44)(...);
-};
 
 void CCommuPlayer::func_v35() {
     CCommuPlayer *a0 = this;

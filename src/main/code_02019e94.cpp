@@ -143,7 +143,7 @@ void func_0201a0e0(struct Unk02019f44 *a0, u32 a1, s32 a2) {
             break;
         case 0x59504353:
             a0->mUnk_18 = 5;
-            func_0201a4d0((struct Unk02019f44 *) a0, (struct Unk0201a4d0 *) a2);
+            func_0201a4d0(a0, (struct Unk0201a4d0 *) a2);
             break;
         default:
             a0->mUnk_18 = 5;
@@ -435,32 +435,13 @@ s32 func_0201a644(struct Unk02016fb8X *a0, u32 a1) {
 struct Unk0201a694_2 {
     /* 00 */ u8 pad_00[0x5c];
     /* 5c */ s32 mUnk_5c;
-    /* 60 */ struct Unk0201adb4_2 **mUnk_60;
+    /* 60 */ struct Unk0201adb4 **mUnk_60;
 };
 
-struct Unk0201adb4_2 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x2c];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ u8 pad_3c[0x4];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ struct Unk0201adb4B *mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-};
-
-struct Unk0201adb4_2 *func_0201a694(struct Unk0201a694_2 *a0, s32 a1) {
-    struct Unk0201adb4_2 *v4;
+struct Unk0201adb4 *func_0201a694(struct Unk0201a694_2 *a0, s32 a1) {
+    struct Unk0201adb4 *v4;
     u32 v3;
-    struct Unk0201adb4_2 **v1;
+    struct Unk0201adb4 **v1;
 
     v1 = a0->mUnk_60;
     if (v1) {
@@ -511,55 +492,6 @@ s32 CMenuComponent::func_v7(struct Unk0201a73cB *a1) {
 }
 
 void CMenuComponent::func_v5() {}
-
-struct Unk02006cf8_2 {
-    /* 000 */ struct Unk020a20ec *mUnk_00;
-    /* 004 */ struct Unkov026_020d065c *mUnk_04;
-    /* 008 */ struct Unkov026_020d065c *mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u16 **mUnk_10;
-    /* 014 */ struct Unkov026_020d065c *mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 mUnk_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x4];
-    /* 02c */ struct Unk0200b300C *mUnk_2c;
-    /* 030 */ u8 pad_30[0x28];
-    /* 058 */ s16 mUnk_58;
-    /* 05a */ s16 mUnk_5a;
-    /* 05c */ u8 pad_5c[0xc];
-    /* 068 */ u16 mUnk_68;
-    /* 06a */ u8 mUnk_6a;
-    /* 06b */ u8 mUnk_6b;
-    /* 06c */ s32 mUnk_6c;
-    /* 070 */ s32 mUnk_70;
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ u16 mUnk_78;
-    /* 07a */ u8 pad_7a[0x2];
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 mUnk_84;
-    /* 088 */ s32 mUnk_88;
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ u8 pad_90[0x20];
-    /* 0b0 */ Unk02013730 mUnk_b0;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ u8 pad_fc[0x24];
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ u16 mUnk_124;
-    /* 126 */ u8 pad_126[0x2];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x8];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x4];
-    /* 144 */ s32 mUnk_144;
-    /* 148 */ Unkov026_020dcfac mUnk_148;
-};
 
 CMenuButton::CMenuButton() {
     mUnk_0c = 1;
@@ -630,10 +562,10 @@ void CMenuButton::func_v4() {
     if (a0->mUnk_04 == 0) {
         return;
     }
-    Unk0200b91c *d = a0->mUnk_2c->mUnk_2c == 0 ? (Unk0200b91c *) &data_020aa7d4 : (Unk0200b91c *) &data_020aa7d4[1];
+    Unk0200b91c *d = a0->mUnk_2c->mUnk_2c == 0 ? (Unk0200b91c *) &data_020aa7d4 : &data_020aa7d4[1];
     Unk020031acB sp0(a0->mUnk_14 << 0xc, a0->mUnk_18 << 0xc);
     s32 m = reg_GX_DISPCNT & 0x300010;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_34, m, d, (void *) &sp0);
+    func_0200b95c(&a0->mUnk_34, m, d, (void *) &sp0);
 }
 
 void CMenuButton::func_v8() {}
@@ -667,29 +599,6 @@ void func_0201a9a8(struct Unk02016fb8X *a0) {
 void func_0201a9b4(struct Unk02016fb8X *a0) {
     a0->mUnk_b8 = 0;
 }
-
-struct Unk0200b8f8_10 {
-    /* 00 */ struct Unk0201eb90 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x1c];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ Unk0201a5f8 **mUnk_2c;
-    /* 30 */ u8 pad_30[0x40];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ u8 pad_78[0x8];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-};
-
-struct Unk02016a28_2 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ u8 pad_10[0xc];
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ s32 (*mUnk_20)(...);
-};
 
 void func_0201a9c0(struct Unk0201a5f8 *a0, s32 a1, s32 a2, s32 a3) {
     a3 = a3 > 0 ? a3 : 1;
@@ -740,7 +649,7 @@ void CMenuLabel::func_v3() {
         mUnk_54 = mUnk_4c;
         mUnk_58 = mUnk_50;
     }
-    ((COBJText *) mUnk_44)->func_02007228(mUnk_38, mUnk_54 >> 0xc, mUnk_58 >> 0xc);
+    mUnk_44->func_02007228(mUnk_38, mUnk_54 >> 0xc, mUnk_58 >> 0xc);
 }
 
 void CMenuLabel::func_v4() {}

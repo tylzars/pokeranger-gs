@@ -158,7 +158,7 @@ void CFieldActor::func_v2(s32 a1) {
         func_ov002_020db2ac((struct Unk02012e70 *) &v6->mUnk_22fc, (s32) mUnk_5b0[i], 1);
         switch (mUnk_5d0[i]) {
             case 1:
-                if (func_ov002_020d9e58((struct Unkov002_021260e0_28 *) v6, *(struct Unkov002_020d9e58Y *) &v5)) {
+                if (func_ov002_020d9e58((Unkov002_021260e0 *) v6, *(struct Unkov002_020d9e58Y *) &v5)) {
                     if (!func_v2_inline4((CActorEffect *) mUnk_5b0[i])) {
                         ((UnkVirtuals *) mUnk_5b0[i])->func_v22(v9, -1, 0);
                     }
@@ -170,7 +170,7 @@ void CFieldActor::func_v2(s32 a1) {
                 break;
             case 0:
             default:
-                func_020517e8((struct Unk020517e8_2 *) mUnk_5b0[i], (u16) (mUnk_124 + *(u16 *) &mUnk_7bc));
+                func_020517e8((struct Unk020517e8 *) mUnk_5b0[i], (u16) (mUnk_124 + *(u16 *) &mUnk_7bc));
                 break;
         }
         ((UnkVirtuals *) mUnk_5b0[i])->func_v2(a1);

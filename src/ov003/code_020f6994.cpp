@@ -1082,7 +1082,7 @@ void func_ov003_020f7efc(Unkov003_020f8084 *a0, s32 a1, u16 a2, s32 a3) {
     ((Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1] =
         (Unkov003_020f7efcZ *) func_ov003_020f8424((Unkov003_0211e228 *) &data_ov003_021222c0);
     ((Unkov003_020f7efcY_2 *) a0)->mUnk_00[a1] = a2;
-    v2 = (s32) func_0200e61c((Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18dc, 1, 0x45);
+    v2 = (s32) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc, 0x18dc, 1, 0x45);
     if (a3 != 0) {
         ((CPokemonSkill *) (((Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1]))->func_02053038(a2);
         v4 = ((Unkov003_020f7efcY_2 *) a0)->mUnk_18[a1];

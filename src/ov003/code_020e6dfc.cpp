@@ -455,7 +455,7 @@ void func_ov003_020e78b8(Unkov003_020e78b8Z *a0) {
 }
 
 void func_ov003_020e78c8(Unkov003_020e78c8Z *a0) {
-    a0->mUnk_28 = (Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc_70 *) (&data_ov003_0211e4dc), 0x18ff, 0xff, 0x65);
+    a0->mUnk_28 = (Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) (&data_ov003_0211e4dc), 0x18ff, 0xff, 0x65);
 }
 
 void func_ov003_020e78f4(void *a0) {

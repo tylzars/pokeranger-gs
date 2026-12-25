@@ -208,8 +208,7 @@ void func_ov003_020dc360(u8 *a0) {}
 void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
     ::func_02010668(
         (void *) this,
-        (void *) (Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc_70 *) (&data_ov003_0211e4dc), 0x1aae, 0xff, 0x4c),
-        0);
+        (void *) (Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) (&data_ov003_0211e4dc), 0x1aae, 0xff, 0x4c), 0);
     mUnk_128 = 1;
     mUnk_130 = 0x1028;
 }

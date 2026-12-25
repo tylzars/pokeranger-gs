@@ -4,11 +4,12 @@
 #include "main/code_0200910c.h"
 #include "main/code_02055f40.h"
 
+struct Unk020108b8;
+
 class CFieldPokemon;
 
 struct Unkov002_020f7d84_3;
 struct Unkov002_020fab50;
-struct Unk020108b8_4;
 struct Unkov002_020fa5acZ;
 struct Unk01ff8050B;
 class CFieldWildPokemon;
@@ -19,6 +20,11 @@ struct Unkov002_020faaec;
 struct Unkov002_020fe7dcC;
 struct Unkov002_020fe7dcD;
 struct Unkov002_021260e0;
+
+struct Unkov002_020fab50C {
+    /* 00 */ u8 pad_00[0x28];
+    /* 28 */ s32 (*mUnk_28)(...);
+};
 
 struct Unkov002_020ea78cC {
     /* 000 */ u8 pad_00[0x14];
@@ -72,7 +78,7 @@ struct Unkov002_020faaec {
 };
 
 void func_ov002_020fa5ac(struct Unkov002_020fa5acZ *a0);
-void func_ov002_020fa76c(struct Unk020108b8_4 *a0, s32 a1);
+void func_ov002_020fa76c(Unk020108b8 *a0, s32 a1);
 
 struct Unkov002_020fac80 {
     /* 00 */ s32 mUnk_00;

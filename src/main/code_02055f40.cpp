@@ -73,21 +73,6 @@ struct Unk02054fe4D {
     /* 19 */ u8 mUnk_19;
 };
 
-struct Unk02056300_21 {
-    /* 000 */ struct Unkov002_020fb5a0B *mUnk_00;
-    /* 004 */ u8 pad_04[0xb];
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ u8 pad_10[0x54];
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 pad_6c[0x6c];
-    /* 0d8 */ struct Unk02059f14 *mUnk_d8;
-    /* 0dc */ u8 pad_dc[0xb0];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ u8 pad_190[0x8];
-    /* 198 */ Unk02056c28 *mUnk_198;
-};
-
 struct Unk02056300B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -198,7 +183,7 @@ s32 CPokemonSkill::func_020560d4(Unk020031ac *a1) {
 }
 
 // non-matching: sched
-Unk02056c28 *func_02056300(struct Unk02056300_21 *a0, struct Unk02056300B *a1) {
+Unk02056c28 *func_02056300(struct Unk02056300 *a0, struct Unk02056300B *a1) {
     s32 v2;
     s32 v1;
     Unk02056c28 *v3;
@@ -401,13 +386,13 @@ void Unk020b7c7c::func_02056738() {
 
 void *func_020567a0(s32 a0, s32 a1, s32 a2) {
     if (a2 == 0) {
-        return func_02022754((struct Unk020bcf34_2 *) a0, a1);
+        return func_02022754((struct Unk020bcf34 *) a0, a1);
     }
-    return func_02022754((struct Unk020bcf34_2 *) (a0 + 0x1c), a1);
+    return func_02022754((struct Unk020bcf34 *) (a0 + 0x1c), a1);
 }
 
 struct Unk02053768V *func_020567c0(s32 a0, s32 a1) {
-    return (struct Unk02053768V *) func_02022754((struct Unk020bcf34_2 *) (a0 + 0x38), a1);
+    return (struct Unk02053768V *) func_02022754((struct Unk020bcf34 *) (a0 + 0x38), a1);
 }
 
 void Unk020b7c7c::func_020567d0() {

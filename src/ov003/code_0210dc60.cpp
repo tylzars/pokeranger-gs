@@ -117,7 +117,7 @@ struct Unkov003_0210de04X {
 void func_ov003_0210de04(Unkov003_0210de04X *a0) {
     s32 v1;
 
-    v1 = (s32) func_0200e61c((Unkov003_0211e4dc_70 *) &data_ov003_02123148->mUnk_e08, 0x18d7, -1, 5);
+    v1 = (s32) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_02123148->mUnk_e08, 0x18d7, -1, 5);
     if (v1 == 0) {
         return;
     }

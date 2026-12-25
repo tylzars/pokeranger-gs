@@ -68,7 +68,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     a->mUnk_e54->mUnk_18 = 0x1000;
     CActorManage::func_v3(4);
     struct Unk0200e61cY *o = (struct Unk0200e61cY *) a->mUnk_e08;
-    void *b = (struct Unk0200e61cZ *) func_0200e61c((struct Unkov003_0211e4dc_70 *) o, 0x100011b, -1, 5);
+    void *b = (struct Unk0200e61cZ *) func_0200e61c((Unkov003_0211e4dc *) o, 0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
         CSkyDirectionActor *c = new CSkyDirectionActor;
         ((CActorManage *) ((CSkyEnvEffectManage *) &(CActorManage &) *this))->func_02012934((CActor *) c, 1);

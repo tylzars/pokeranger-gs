@@ -67,11 +67,6 @@ struct Unkov002_020d3894B_27 {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov002_020e3c00C_27 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk0200d1d4_27 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -102,7 +97,7 @@ struct Unk0200d1d4_27 {
     /* 66 */ u16 mUnk_66;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ struct Unkov002_020e3c00C_27 mUnk_70;
+    /* 70 */ struct Unkov002_020d3894B_27 mUnk_70;
 };
 
 struct Unkov002_021260e0_21 {
@@ -308,25 +303,15 @@ struct Unkov002_020da430Y {
     /* 0c */ u32 mUnk_0c;
 };
 
-struct Unkov002_020da430X {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u32 mUnk_0c;
-};
-
-struct Unkov002_020da430W {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ u32 mUnk_0c;
-};
-
 struct Unkov002_020da430V {
     /* 0000 */ struct Unkov002_020da430Z *mUnk_00;
     /* 0004 */ s32 pad_04[74];
     /* 012c */ s32 mUnk_12c;
     /* 0130 */ s32 pad_130[1922];
     /* 1f38 */ struct Unkov002_020da430Y *mUnk_1f38;
-    /* 1f3c */ struct Unkov002_020da430X *mUnk_1f3c;
+    /* 1f3c */ struct Unkov002_020da430Y *mUnk_1f3c;
     /* 1f40 */ s32 pad_1f40[1];
-    /* 1f44 */ struct Unkov002_020da430W *mUnk_1f44;
+    /* 1f44 */ struct Unkov002_020da430Y *mUnk_1f44;
 };
 
 void CFieldContext::func_ov002_020da430() {
@@ -335,10 +320,10 @@ void CFieldContext::func_ov002_020da430() {
     struct Unkov002_020da430Y *v2;
     u32 v3;
     s32 v4;
-    struct Unkov002_020da430X *v5;
+    struct Unkov002_020da430Y *v5;
     u32 v6;
     s32 v7;
-    struct Unkov002_020da430W *v8;
+    struct Unkov002_020da430Y *v8;
     u32 v9;
     s32 v10;
     u32 v11;
@@ -591,8 +576,8 @@ void UnkStruct_020dad98::func_ov002_020dad98(s32 a1) {
     v1 = data_ov002_0211fa30[a1];
     func_0200e4f0((struct Unk0200e724Z *) a0, v1 + 0x14);
     for (u32 v2 = 0; v2 < data_ov002_0211fa30[a1]; v2++) {
-        v5 = (Unk02010668 *) func_0200e724((struct Unk0200e724Z *) a0, data_ov002_02120b84[a1][v2].mUnk_00, -1,
-                                           data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0, 0);
+        v5 = func_0200e724((struct Unk0200e724Z *) a0, data_ov002_02120b84[a1][v2].mUnk_00, -1,
+                           data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0, 0);
         if (data_ov002_02120b84[a1][v2].mUnk_00 == 0x18dc) {
             a0->mUnk_38 = (int) (v5);
         }

@@ -5,19 +5,16 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02051c24.h"
 
+struct Unk02021700B;
+
 class IDrawableListener;
 class CLineBase;
 struct Unk020532f0;
 struct Unk02053168;
-struct Unk02053168B;
-struct Unk02053168C;
 struct Unk02053168D;
 struct Unk02052da4_60;
 struct Unk02052e78X_2;
-struct Unk02021700B_6;
 struct Unk02052cc4;
-struct Unk02052bbc;
-struct Unk02052a1c_58;
 struct Unk02052954B;
 struct Unk02052954_2;
 struct Unk02052954;
@@ -138,9 +135,9 @@ extern void (*data_020a8730[2])(void);
 s32 func_02052954(struct Unk02052954B *a0, struct Unk02052954_2 *a1);
 s32 func_020529c4(s32 a0);
 s32 func_020529d4(s32 a0);
-s32 func_02052bbc(struct Unk02052bbc *a0, s32 a1, s32 a2);
-struct Unk02021700B_6 *func_02052cc4(struct Unk02052cc4 *a0, s32 a1);
+s32 func_02052bbc(CPokemonSkillScriptManage *a0, s32 a1, s32 a2);
+Unk02021700B *func_02052cc4(struct Unk02052cc4 *a0, s32 a1);
 void func_02052d50(void);
 void func_02052e78(struct Unk02052e78X_2 *a0, u32 a1, u8 *a2);
-void func_02053168(struct Unk02053168 *a0, struct Unk02053168B *a1, struct Unk02053168C *a2, struct Unk02053168D *a3);
+void func_02053168(struct Unk02053168 *a0, struct Unk02053168D *a1, struct Unk02053168D *a2, struct Unk02053168D *a3);
 void func_020532f0(struct Unk020532f0 *a0);

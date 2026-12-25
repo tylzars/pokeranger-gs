@@ -3,9 +3,8 @@
 #include "types.h"
 #include "print_memory_multibyte_write.h"
 
-struct Unk020651c8;
 struct Unk02065228_2;
-struct Unk02065228B_2;
+struct Unk02065228B;
 
 struct Unk01ff8050B;
 struct Unk02064210Y;
@@ -27,7 +26,6 @@ struct Unk02064f7cZ;
 struct Unk02064fccB;
 struct Unk02065160;
 struct Unk02065228;
-struct Unk02065228B;
 struct Unk020652dcB;
 struct Unk0206741cB;
 struct Unk020c1c74;
@@ -282,7 +280,7 @@ s32 func_02065160(struct Unk02065160 *a0, u32 a1);
 void func_02065204(void);
 struct Unk02065228B *func_02065228(struct Unk02065228 *a0, struct Unk020652dcB *a1);
 
-struct Unk02065228B_2 *func_02065288(struct Unk020651c8 *a0, struct Unk02065228_2 **a1);
+struct Unk02065228B *func_02065288(Unk020652dcB *a0, struct Unk02065228_2 **a1);
 void func_020651c8(s32 *a0, s32 a1);
 s32 func_020646d4(struct Unk020646d4 *a0);
 s32 func_02064728(struct Unk02064728 *a0);

@@ -523,21 +523,13 @@ struct Unk02044c24Y {
     /* 540 */ s32 mUnk_540;
 };
 
-struct Unk02044c24W {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ u8 mUnk_0c;
-};
-
 s32 CCommuMenu::func_v2() {
     struct Unk02044c24Y *a0 = (struct Unk02044c24Y *) this;
     UnkStruct_020aa0f4 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk02044c24W *v5;
+    Unk02001d9c *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -570,7 +562,7 @@ s32 CCommuMenu::func_v2() {
             a0->mUnk_2e0 = -1;
             return -1;
         }
-        v5 = (struct Unk02044c24W *) data_020aa19c.func_02001d9c();
+        v5 = data_020aa19c.func_02001d9c();
         if (v5->mUnk_0c != 0) {
             v6 = v5->mUnk_06;
             v7 = v5->mUnk_04;

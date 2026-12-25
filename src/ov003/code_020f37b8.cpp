@@ -526,7 +526,7 @@ struct Unkov003_020f4288X {
 };
 
 void func_ov003_020f4288(Unkov003_020f4288X *a0) {
-    s32 v3 = (s32) func_0200e61c((Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18f9, 0x3ff, 0x65);
+    s32 v3 = (s32) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc, 0x18f9, 0x3ff, 0x65);
     for (s32 v2 = 0; v2 < 4; v2++) {
         a0->mUnk_10[v2].func_02010668((void *) v3, 0);
         a0->mUnk_10[v2].func_v7();

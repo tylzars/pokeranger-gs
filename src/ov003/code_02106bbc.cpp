@@ -159,7 +159,7 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
                 data_020b617c.func_0202208c(0x75);
                 data_020b61b0.func_020224f0(0, 1, 0);
                 a->mUnk_cfc.func_ov003_02101e2c(31, 31, 0, 0x10000);
-                k = (struct Unk02010668 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc,
+                k = (struct Unk02010668 *) func_0200e61c((Unkov003_0211e4dc *) &data_ov003_0211e4dc,
                                                          data_ov003_02126550.mUnk_10, 0xffff, 5);
                 for (s32 i = 2; i < 4; i++) {
                     CActor *q = mUnk_04.func_02012dd0(i);

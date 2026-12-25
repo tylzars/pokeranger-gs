@@ -447,7 +447,7 @@ void Unk0202272c::func_ov026_020da420(s32 a1) {
 }
 
 void *Unk0202272c::func_ov026_020da454(s32 a1) {
-    return func_02022754((struct Unk020bcf34_2 *) this, a1);
+    return func_02022754((struct Unk020bcf34 *) this, a1);
 }
 
 UnkStruct_ov026_020e6d70::~UnkStruct_ov026_020e6d70() {}

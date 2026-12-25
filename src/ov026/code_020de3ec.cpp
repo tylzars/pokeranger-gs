@@ -77,11 +77,11 @@ void CMultiPlayCaptureInfo::func_ov026_020de66c() {
     func_02016fb8((struct Unk02016c84Y *) mUnk_04, 1, 0x15, 1);
     func_02016fb8((struct Unk02016c84Y *) mUnk_04, 1, 0x1e, 1);
     v3 = v2->mUnk_3c << 2;
-    func_02019218((struct Unk02019218_2 *) mUnk_04, 1, (struct Unk0200ac1c_2 *) mUnk_68[0], v3 + 0xe7a, v3 + 0xe79,
-                  v3 + 0xe7b, v3 + 0xe7c, 1);
+    func_02019218((struct Unk02019218 *) mUnk_04, 1, (Unk0200ac1c *) mUnk_68[0], v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b,
+                  v3 + 0xe7c, 1);
     v4 = v2->mUnk_32 << 2;
-    func_02019218((struct Unk02019218_2 *) mUnk_04, 1, (struct Unk0200ac1c_2 *) mUnk_8c[0], v4 + 0xe02, v4 + 0xe01,
-                  v4 + 0xe03, v4 + 0xe04, -2);
+    func_02019218((struct Unk02019218 *) mUnk_04, 1, (Unk0200ac1c *) mUnk_8c[0], v4 + 0xe02, v4 + 0xe01, v4 + 0xe03,
+                  v4 + 0xe04, -2);
     func_02016750((struct Unk02016750 *) mUnk_04, 1, 3,
                   func_0200918c(mUnk_08, (struct Unk02026704Y *) 0x100010c, v2->mUnk_2e), 3, 1, 1, 0, 1);
     func_02016750((struct Unk02016750 *) mUnk_04, 1, 0xc,
@@ -127,11 +127,11 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
                 func_02016fb8((struct Unk02016c84Y *) mUnk_04, 1, v3 + 0x15, 1);
                 func_02016fb8((struct Unk02016c84Y *) mUnk_04, 1, v3 + 0x1e, 1);
                 v10 = v9->mUnk_3c * 0x4;
-                func_02019218((struct Unk02019218_2 *) mUnk_04, 1, (struct Unk0200ac1c_2 *) mUnk_68[v3], v10 + 0xe7a,
-                              v10 + 0xe79, v10 + 0xe7b, v10 + 0xe7c, 1);
+                func_02019218((struct Unk02019218 *) mUnk_04, 1, (Unk0200ac1c *) mUnk_68[v3], v10 + 0xe7a, v10 + 0xe79,
+                              v10 + 0xe7b, v10 + 0xe7c, 1);
                 v11 = v9->mUnk_32 << 2;
-                func_02019218((struct Unk02019218_2 *) mUnk_04, 1, (struct Unk0200ac1c_2 *) mUnk_8c[v3], v11 + 0xe02,
-                              v11 + 0xe01, v11 + 0xe03, v11 + 0xe04, -2);
+                func_02019218((struct Unk02019218 *) mUnk_04, 1, (Unk0200ac1c *) mUnk_8c[v3], v11 + 0xe02, v11 + 0xe01,
+                              v11 + 0xe03, v11 + 0xe04, -2);
                 func_02016750((struct Unk02016750 *) mUnk_04, 1, v3 + 3,
                               func_0200918c(mUnk_08, (struct Unk02026704Y *) 0x100010c, v9->mUnk_2e), 3, 1, 1, 0, 1);
                 func_02016750((struct Unk02016750 *) mUnk_04, 1, v3 + 0xc, (void *) data_020b99f8->func_020445fc(v6), 9,

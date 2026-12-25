@@ -193,34 +193,6 @@ void CEnvEffectSnow::func_v29() {
     mUnk_f4 = mUnk_f4 + 1;
 }
 
-struct Unk02029298B_3 {
-    /* 00 */ struct Unk020292c4B *mUnk_00;
-    /* 04 */ struct Unk020292c4C *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-};
-
-struct Unk020293ecB_3 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 struct Unk02034d48 {
     /* 000 */ u8 pad_00[0x10];
     /* 010 */ s32 mUnk_10;
@@ -234,29 +206,15 @@ struct Unk02034d48 {
     /* 040 */ u8 pad_40[0x5e];
     /* 09e */ u16 mUnk_9e;
     /* 0a0 */ u8 pad_a0[0x8];
-    /* 0a8 */ struct Unk02029298B_3 mUnk_a8;
-    /* 0cc */ struct Unk020293ecB_3 mUnk_cc;
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ struct Unk020293ecB mUnk_cc;
     /* 0e8 */ u8 pad_e8[0x48];
     /* 130 */ s32 mUnk_130;
     /* 134 */ s32 mUnk_134;
     /* 138 */ u8 pad_138[0x3c];
     /* 174 */ s32 mUnk_174;
     /* 178 */ u8 pad_178[0x25c];
-    /* 3d4 */ struct Unk02034d48C_2 *mUnk_3d4;
-};
-
-struct Unk02034d48C_2 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x18];
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u8 pad_34[0x4];
+    /* 3d4 */ struct Unk02034d48C *mUnk_3d4;
 };
 
 typedef s32 (*FN)(...);
@@ -265,7 +223,7 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
     struct Unk02034d48 *a0 = (struct Unk02034d48 *) this;
     IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
-    struct Unk02034d48C_2 *v3;
+    struct Unk02034d48C *v3;
     s32 v2;
     u32 v4;
     u32 v5;
@@ -284,7 +242,7 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
             reg_G3_MTX_PUSH = 0;
             a0->mUnk_cc.mUnk_0a = v3->mUnk_30;
             a0->mUnk_cc.mUnk_08 = v3->mUnk_32;
-            ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
+            ::func_02029424((struct Unk02029424 *) a0, &a0->mUnk_cc, 0);
             v4 = v3->mUnk_02;
             v5 = a0->mUnk_9e;
             if (v4 > v5) {
@@ -319,63 +277,6 @@ void CEnvEffectSnow::func_v3(IDrawableListener *a1) {
     v8->func_v0();
 }
 
-struct Unk02034e8cZ {
-    /* 00 */ s32 pad_00[29];
-    /* 74 */ s32 (*mUnk_74)(...);
-};
-
-struct Unk02034e8cY {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk02034e8cX {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 mUnk_28[0x10];
-};
-
-struct Unk02034e8cW {
-    /* 000 */ struct Unk02034e8cZ *mUnk_00;
-    /* 004 */ s32 pad_04[30];
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ s32 pad_80[7];
-    /* 09c */ u16 mUnk_9c;
-    /* 09e */ u8 pad_9e[0x66];
-    /* 104 */ s32 mUnk_104[27];
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ s32 mUnk_174;
-    /* 178 */ s32 pad_178[6];
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ s32 pad_198[141];
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ struct Unk02034e8cY *mUnk_3d0;
-    /* 3d4 */ struct Unk02034e8cX *mUnk_3d4;
-};
-
-struct Unk02034e8cV {
-    /* 00 */ s16 mUnk_00[1];
-    /* 02 */ s16 mUnk_02[1];
-};
-
-struct Unk02034e8cU {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 void CEnvEffectSnow::func_v24(s32 a1) {
     func_020330b8(0, a1);
 }
@@ -385,56 +286,6 @@ void CEnvEffectSnow::func_v23(s32 a1) {
 }
 
 void CEnvEffectSnow::func_v28() {}
-
-struct Unk020a1e78_8 {
-    /* 00 */ s32 (*mUnk_00)(...);
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ s32 (*mUnk_08)(...);
-    /* 0c */ s32 (*mUnk_0c)(...);
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 (*mUnk_30)(...);
-    /* 34 */ s32 (*mUnk_34)(...);
-    /* 38 */ s32 (*mUnk_38)(...);
-    /* 3c */ s32 (*mUnk_3c)(...);
-    /* 40 */ s32 (*mUnk_40)(...);
-    /* 44 */ s32 (*mUnk_44)(...);
-    /* 48 */ u8 pad_48[0x4];
-    /* 4c */ s32 (*mUnk_4c)(...);
-    /* 50 */ s32 (*mUnk_50)(...);
-    /* 54 */ u8 pad_54[0x4];
-    /* 58 */ s32 (*mUnk_58)(...);
-    /* 5c */ s32 (*mUnk_5c)(...);
-    /* 60 */ s32 (*mUnk_60)(...);
-    /* 64 */ s32 (*mUnk_64)(...);
-    /* 68 */ s32 (*mUnk_68)(...);
-    /* 6c */ u8 pad_6c[0xc];
-    /* 78 */ s32 (*mUnk_78)(...);
-    /* 7c */ u8 pad_7c[0x10];
-    /* 8c */ s32 (*mUnk_8c)(...);
-    /* 90 */ s32 (*mUnk_90)(...);
-    /* 94 */ u8 pad_94[0xc];
-    /* a0 */ struct Unk0206e778 *mUnk_a0;
-    /* a4 */ struct Unk0206e778 *mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ struct Unk020c5ccc *mUnk_ac;
-    /* b0 */ struct Unk020c4664 *mUnk_b0;
-    /* b4 */ struct Unk020c4664 *mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ s32 mUnk_c0;
-    /* c4 */ s32 mUnk_c4;
-    /* c8 */ s32 mUnk_c8;
-    /* cc */ struct Unk020c4664 *mUnk_cc;
-    /* d0 */ u8 pad_d0[0x4];
-    /* d4 */ s32 (*mUnk_d4)(...);
-};
 
 s32 CEnvEffectSnow::func_v2(s32 a1, struct Unk020291bcB *a2) {
     reg_G3_MTX_RESTORE = 0;
@@ -465,12 +316,6 @@ s32 CEnvEffectSnow::func_v2(s32 a1, struct Unk020291bcB *a2) {
 }
 
 CEnvEffectSnow::~CEnvEffectSnow() {}
-
-struct Unk02009064_13 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_13 *mUnk_28;
-    /* 2c */ struct Unk02009064_13 *mUnk_2c;
-};
 
 CEnvEffectVolcano::CEnvEffectVolcano() {
     mUnk_3d0 = 0;
@@ -518,14 +363,6 @@ struct Unk020355d8W {
     /* 4e */ u16 mUnk_4e;
 };
 
-struct Unk020355d8Y {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x3];
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-};
-
 struct Unk020355d8X {
     /* 000 */ struct Unk020355d8Z *mUnk_00[22];
     /* 058 */ s32 mUnk_58;
@@ -534,7 +371,7 @@ struct Unk020355d8X {
     /* 078 */ s32 pad_78[30];
     /* 0f0 */ s32 mUnk_f0;
     /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ struct Unk020355d8Y *mUnk_f8;
+    /* 0f8 */ Unk02030ad0 *mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ s32 mUnk_100;
     /* 104 */ s32 mUnk_104[4];
@@ -565,18 +402,18 @@ void CEnvEffectVolcano::func_v7(struct Unk02033348B *a1) {
         a0->mUnk_114[v1] = p1->mUnk_3c[v1];
     }
     ::func_02029678((CEnvEffectBase *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
-    a0->mUnk_f8 = (Unk020355d8Y *) p1->mUnk_10;
+    a0->mUnk_f8 = p1->mUnk_10;
     a0->mUnk_fc = (s32) p1->mUnk_14;
     a0->mUnk_74 = a0->mUnk_f8->mUnk_06;
     ::func_02029624((CEnvEffectBase *) a0, (Unk020292c4B *) p1->mUnk_00[0], p1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0 *) p1->mUnk_10);
+    func_02032e1c((struct Unk02032e1c *) a0, p1->mUnk_10);
     ((UnkVirtuals *) a0)->func_v27(1);
     a0->mUnk_170 = 0;
     a0->mUnk_3c8 = 1;
     a0->mUnk_180 = 1;
     a0->mUnk_184 = 1;
     func_020305c4((struct Unk020305c4 *) a0->mUnk_fc, (struct Unk020305c4B *) a0->mUnk_124);
-    func_02030ad0((struct Unk02030ad0 *) a0->mUnk_f8, (struct Unk02030ad0B *) a0->mUnk_164, 1);
+    func_02030ad0(a0->mUnk_f8, (struct Unk02030ad0B *) a0->mUnk_164, 1);
     a0->mUnk_f0 = 0;
     a0->mUnk_f4 = 0;
     ((CEnvEffMassPrimBase *) (((s32) a0)))->func_02033214();

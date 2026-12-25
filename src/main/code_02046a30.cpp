@@ -12,6 +12,7 @@
 #include "main/code_0205c000.h"
 #include "main/code_0204d88c.h"
 #include "main/code_020422a4.h"
+#include "main/code_0200da64.h"
 
 struct Unk0204537c;
 s32 func_020462dc(struct Unk0204537c *a0);
@@ -87,16 +88,11 @@ void func_02046a30(struct Unk02046a30Z *a0) {
     func_02045a3c((struct Unk02045bb4 *) a0, 3);
 }
 
-struct Unk0200e218_4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk02047264 *mUnk_04;
-};
-
 struct Unk02045bb4_2 {
     /* 000 */ struct Unk02045518 *mUnk_00;
     /* 004 */ u8 pad_04[0x32c];
     /* 330 */ s32 mUnk_330;
-    /* 334 */ struct Unk0200e218_4 mUnk_334;
+    /* 334 */ struct Unk0200e218 mUnk_334;
     /* 33c */ struct Unk02047264 *mUnk_33c;
     /* 340 */ struct Unk02047264 *mUnk_340;
     /* 344 */ u8 pad_344[0x548];
@@ -232,7 +228,7 @@ void func_02046b28(struct Unk02045bb4_2 *a0) {
 
     v1 = (*(struct Unk020b99f4_7 *) &data_020b99f4).mUnk_04;
     v2 = v1->mUnk_00->mUnk_74(v1);
-    if (((UnkStruct_020422a4 *) (data_020b99f4.mUnk_04))->func_020449d8() != 0) {
+    if (data_020b99f4.mUnk_04->func_020449d8() != 0) {
         (*(struct Unk020b974c_14 *) &data_020b974c).mUnk_194 = 4;
     }
     if (func_020462dc((struct Unk0204537c *) a0) != 0) {
@@ -248,7 +244,7 @@ void func_02046b28(struct Unk02045bb4_2 *a0) {
         (*(struct Unk020b974c_14 *) &data_020b974c).mUnk_194 = 4;
         return;
     }
-    if (((UnkStruct_020422a4 *) (data_020b99f4.mUnk_04))->func_02043d20(v2) != 4) {
+    if (data_020b99f4.mUnk_04->func_02043d20(v2) != 4) {
         func_02043f14(v2, 0, 0);
         func_02043c74(4, 0);
         return;
