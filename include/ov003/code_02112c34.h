@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02010000.h"
 #include "main/code_02009e6c.h"
 #include "ov003/code_020d55cc.h"
 #include "main/code_0200ab40.h"
@@ -21,8 +22,7 @@ struct UnkStruct_ov003_02112f08 {
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CG2DCell mUnk_04;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
+    /* 8c */ Unk020031ac mUnk_8c;
 };
 
 class CSkyUpperFreeFlight : public UnkStruct_02112d98 {

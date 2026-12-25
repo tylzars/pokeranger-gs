@@ -187,7 +187,7 @@ s32 CSkyUpperFreeFlight::func_v5() {
                     func_0200b888((struct Unk0200b888 *) &((Unkov003_02113100E *) (a0 + 0x178))[i + 3], 0, 0x1000, 0);
                     Unkov003_02113100P p = d->arr[i];
                     *(Unkov003_02113100P *) &((CSkyUpperFreeFlight *) e)->mUnk_174[3].mUnk_8c = p;
-                    if (((CSkyUpperFreeFlight *) e)->mUnk_174[3].mUnk_8c > 0) {
+                    if (((CSkyUpperFreeFlight *) e)->mUnk_174[3].mUnk_8c.mUnk_00 > 0) {
                         ((CSkyUpperFreeFlight *) e)->mUnk_174[3].mUnk_00 = 1;
                     }
                 }

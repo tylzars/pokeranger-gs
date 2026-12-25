@@ -17,6 +17,7 @@
 #include "ov003/code_020f81fc.h"
 #include "ov003/code_020dbd2c_ov003.h"
 #include "main/code_02003060.h"
+#include "ov003/code_020e12f8.h"
 
 struct Unk020db134Rect {
     s32 mUnk_00;
@@ -28,13 +29,6 @@ struct Unk020db134Rect {
 struct Unkov003_020db394Z {
     /* 00 */ s32 pad_00[2];
     /* 08 */ u8 mUnk_08;
-};
-
-struct Unkov003_020db71cU {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
 };
 
 void CCapturePichuSupport::func_v2(s32 a1) {
@@ -235,7 +229,6 @@ void CCapturePichuSupport::func_ov003_020db6d4() {
     }
 }
 
-// non-matching: regs, sched
 void CCapturePichuSupport::func_ov003_020db71c() {
     s32 v1;
     CCapturePokemonSkill *v2;
@@ -251,7 +244,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
     s32 v14;
     s32 v15;
     s32 v16;
-    struct Unkov003_020db71cU sp0;
+    u8 sp0[8];
 
     v1 = mUnk_1f4;
     switch (v1) {
@@ -265,24 +258,20 @@ void CCapturePichuSupport::func_ov003_020db71c() {
         case 2: {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
                 v4 = 0x400000;
-                func_02012f04((struct Unk02012f04_2 *) &sp0, (CActorManage *) data_ov003_0211e22c);
-                v5 = (CCaptureActor *) func_02012f54((struct Unk02012f04_2 *) &sp0);
+                func_02012f04((struct Unk02012f04_2 *) sp0, (CActorManage *) data_ov003_0211e22c);
+                v5 = (CCaptureActor *) func_02012f54((struct Unk02012f04_2 *) sp0);
                 if (v5) {
                     do {
                         v7 = func_v11();
-                        v8 = v5->mUnk_1d4;
-                        v9 = v5->mUnk_1d8;
-                        v10 = v8 - v7->mUnk_00;
-                        v11 = v9 - v7->mUnk_04;
-                        sp0.mUnk_08 = v8;
-                        sp0.mUnk_0c = v9;
-                        sp0.mUnk_10 = v5->mUnk_1dc;
+                        Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v5->mUnk_1d4;
+                        v10 = pos.mUnk_00 - v7->mUnk_00;
+                        v11 = pos.mUnk_04 - v7->mUnk_04;
                         v13 = func_02003108(v10, v11);
                         if (v13 < v4) {
                             v4 = v13;
                             mUnk_1f6 = FX_Atan2Idx(v11, v10);
                         }
-                        v5 = (CCaptureActor *) func_02012f54((struct Unk02012f04_2 *) &sp0);
+                        v5 = (CCaptureActor *) func_02012f54((struct Unk02012f04_2 *) sp0);
                     } while (v5);
                 }
                 if (v4 >= 0x400000) {

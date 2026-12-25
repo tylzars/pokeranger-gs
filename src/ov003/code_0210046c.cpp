@@ -362,8 +362,8 @@ void CSkyContext::func_v0(s32 a1) {
     a0->mUnk_23c8 = 0x269ec3;
     a0->mUnk_23cc = v4;
     do {
-        ((CSkyContext *) a0)->mUnk_2310[v4][0] = 0;
-        ((CSkyContext *) a0)->mUnk_2310[v4][1] = 0;
+        ((CSkyContext *) a0)->mUnk_2310[v4].mUnk_00 = 0;
+        ((CSkyContext *) a0)->mUnk_2310[v4].mUnk_04 = 0;
         v4++;
     } while (v4 < 4);
     func_ov003_02100378((Unkov003_02122cd8 *) &data_ov003_02122cd8, 0, 0x38e, (void *) a0->mUnk_298);

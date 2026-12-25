@@ -45,43 +45,28 @@ struct Unkov003_02107494T {
 };
 
 // non-matching: regs
-struct Unkov003_02107494W *func_ov003_02107494(s32 a0, Unkov003_02107494Z *a1) {
-    struct Unkov003_02126550 *v1;
-    struct Unkov003_02107494W *v2;
-    s32 v3;
-    struct Unkov003_02107494 *v5;
-    s32 v4;
-    CSkyCapturePokemon *v7;
-    struct Unkov003_02107494U *v8;
-    struct Unkov003_02107494W *v9;
-    struct Unkov003_02107494T sp8;
+void func_ov003_02107494(s32 a0, Unkov003_02107494Z *a1) {
+    struct Unkov003_02126550 *data = &data_ov003_02126550;
+    void *context = func_ov003_020d0b9c();
+    s32 num = data->mUnk_14[0].mUnk_00;
 
-    v1 = &data_ov003_02126550;
-    v2 = (Unkov003_02107494W *) func_ov003_020d0b9c();
-    v3 = data_ov003_02126550.mUnk_14[0].mUnk_00;
-    v4 = 0;
-    if (v3 <= 0) {
-        return v2;
-    }
-    v5 = v1->mUnk_14[0].mUnk_08;
-    do {
-        sp8.mUnk_04 = v5->mUnk_04;
-        sp8.mUnk_06 = v5->mUnk_06;
+    for (s32 i = 0; i < num; i++) {
+        struct Unkov003_02107494 *entry = &data->mUnk_14[0].mUnk_08[i];
+        struct Unkov003_02107494T sp8;
+        sp8.mUnk_04 = entry->mUnk_04;
+        sp8.mUnk_06 = entry->mUnk_06;
         sp8.mUnk_08 = 0;
-        v7 = new CSkyCapturePokemon;
-        v8 = (Unkov003_02107494U *) new CCapturePokemonNormalState;
-        func_ov003_020f3968((s32) v2, (s32) v4, (s32) v3, (Unkov003_020f3968Z *) &sp8, (FN **) v8, (s32) v7);
-        v7->func_v10((Unk020031ac *) &v5->mUnk_08);
-        v9 = (Unkov003_02107494W *) func_02012e2c((Unk020c15a8_4 *) a1->mUnk_e58, (s32(*)())(v5->mUnk_00 | 0x10000000));
-        if (v9) {
-            func_02010968(v7, v9->mUnk_124);
-            v9 = &((Unkov003_02107494U *) v7)->mUnk_4000;
-            v9->mUnk_00 = v9->mUnk_00 | 4;
+        CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
+        CCapturePokemonNormalState *state = new CCapturePokemonNormalState;
+        func_ov003_020f3968((s32) context, i, num, (Unkov003_020f3968Z *) &sp8, (FN **) state, (s32) pokemon);
+        pokemon->func_v10((Unk020031ac *) &entry->mUnk_08);
+        struct Unkov003_02107494W *found = (Unkov003_02107494W *) func_02012e2c(
+            (Unk020c15a8_4 *) a1->mUnk_e58, (s32(*)())(entry->mUnk_00 | 0x10000000));
+        if (found) {
+            func_02010968(pokemon, found->mUnk_124);
+            ((Unkov003_02107494U *) pokemon)->mUnk_4000.mUnk_00 |= 4;
         }
-        v4++;
-        v5++;
-    } while (v4 < v3);
-    return v9;
+    }
 }
 
 void UnkStruct_02107494::func_ov003_021075b4() {

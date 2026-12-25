@@ -13,21 +13,8 @@
 #include "main/code_02003060.h"
 #include "main/code_02010000.h"
 #include "main/code_020528fc.h"
+#include "g3_inlines.h"
 
-static inline void func_ov003_020e8508_inline(s32 a0, s32 a1, s32 a2) {
-    reg_G3_VTX_16 = (u16) a1 << 0x10 | (u16) a0;
-    reg_G3_VTX_16 = (u16) a2;
-}
-
-static inline void func_ov003_020e8508_inline2(s32 a0, s32 a1) {
-    reg_G3_VTX_XY = (u16) a1 << 0x10 | (u16) a0;
-}
-
-static inline void func_ov003_020e8508_inline3(CCaptureDeltaPolygon *a0, s32 a1) {
-    func_ov003_020e8508_inline2(a0->mUnk_1c[a1].mUnk_00 << 4 >> 0x10, a0->mUnk_1c[a1].mUnk_04 << 4 >> 0x10);
-}
-
-// non-matching: regs, order
 void CCaptureDeltaPolygon::func_ov003_020e8508() {
     struct Unkov003_021196a4 b0 = {1, 2, 3, 0, 0, 1, 2, 3};
     s32 v2;
@@ -36,23 +23,21 @@ void CCaptureDeltaPolygon::func_ov003_020e8508() {
     v2 = (mUnk_44 & 2) ? 0 : 1;
     for (i = 0; i < 5; i++) {
         if (mUnk_48[i].mUnk_04 == 1) {
-            reg_G3_POLYGON_ATTR = (i + 0xa) << 0x18 | 0xc0 | mUnk_3f << 0x10;
-            reg_G3_MTX_PUSH = 0;
+            G3_PolygonAttr(0, 0, 3, i + 0xa, mUnk_3f, 0);
+            G3_PushMtx();
             s32 v5 = mUnk_48[i].mUnk_00;
-            reg_G3_MTX_SCALE = v5;
-            reg_G3_MTX_SCALE = v5;
-            reg_G3_MTX_SCALE = 0x1000;
-            reg_G3_BEGIN_VTXS = 0;
-            reg_G3_COLOR = 0x3ff;
-            func_ov003_020e8508_inline(mUnk_14.mUnk_00 << 4 >> 0x10, mUnk_14.mUnk_04 << 4 >> 0x10, 1);
-            func_ov003_020e8508_inline3(this, b0.mUnk_00[v2][0]);
-            func_ov003_020e8508_inline3(this, b0.mUnk_00[v2][1]);
-            reg_G3_COLOR = 0x3ff;
-            func_ov003_020e8508_inline(mUnk_14.mUnk_00 << 4 >> 0x10, mUnk_14.mUnk_04 << 4 >> 0x10, 1);
-            func_ov003_020e8508_inline3(this, b0.mUnk_00[v2][2]);
-            func_ov003_020e8508_inline3(this, b0.mUnk_00[v2][3]);
-            reg_G3_END_VTXS = 0;
-            reg_G3_MTX_POP = 1;
+            G3_Scale(v5, v5, 0x1000);
+            G3_Begin(0);
+            G3_Color(0x3ff);
+            G3_Vtx(mUnk_14.mUnk_00 >> 0xc, mUnk_14.mUnk_04 >> 0xc, 1);
+            G3_VtxXY(mUnk_1c[b0.mUnk_00[v2][0]].mUnk_00 >> 0xc, mUnk_1c[b0.mUnk_00[v2][0]].mUnk_04 >> 0xc);
+            G3_VtxXY(mUnk_1c[b0.mUnk_00[v2][1]].mUnk_00 >> 0xc, mUnk_1c[b0.mUnk_00[v2][1]].mUnk_04 >> 0xc);
+            G3_Color(0x3ff);
+            G3_Vtx(mUnk_14.mUnk_00 >> 0xc, mUnk_14.mUnk_04 >> 0xc, 1);
+            G3_VtxXY(mUnk_1c[b0.mUnk_00[v2][2]].mUnk_00 >> 0xc, mUnk_1c[b0.mUnk_00[v2][2]].mUnk_04 >> 0xc);
+            G3_VtxXY(mUnk_1c[b0.mUnk_00[v2][3]].mUnk_00 >> 0xc, mUnk_1c[b0.mUnk_00[v2][3]].mUnk_04 >> 0xc);
+            G3_End();
+            G3_PopMtx(1);
         }
     }
 }

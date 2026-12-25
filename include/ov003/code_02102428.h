@@ -105,7 +105,7 @@ s32 func_ov003_02102524(void);
 s32 func_ov003_021026bc(void);
 s32 func_ov003_021026f8(struct Unkov003_021026f8 *a0);
 s32 func_ov003_02102998(s32 *a0);
-void func_ov003_02102bec(struct Unkov003_02102becZ *a0);
+s32 func_ov003_02102bec(struct Unkov003_02102becZ *a0);
 s32 func_ov003_02102c3c(void);
 s32 func_ov003_02102c5c(void);
 s32 func_ov003_02102c7c(void);

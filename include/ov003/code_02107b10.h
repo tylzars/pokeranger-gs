@@ -70,6 +70,11 @@ struct Unkov003_0210884cC {
     /* c */ s32 mUnk_0c;
 };
 
+struct Unkov003_0210919cLine {
+    /* 0 */ s16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
+};
+
 class CSkyMenuState : public CSkyState {
 public:
     CSkyMenuState();
@@ -83,6 +88,7 @@ public:
     s32 func_ov003_02108580();
     s32 func_ov003_02109000();
     void func_ov003_02108424();
+    void func_ov003_0210945c();
     s32 func_ov003_021092d0(s32 a1, s32 a2, s32 a3);
     s32 func_ov003_0210919c(s32 a1, s32 a2, s32 a3);
 
@@ -97,7 +103,7 @@ public:
     /* 300 */ struct Unk0200a910 mUnk_300;
     /* 358 */ Unk020031ac mUnk_358;
     /* 360 */ s32 mUnk_360;
-    /* 364 */ u8 mUnk_364[0x600];
+    /* 364 */ struct Unkov003_0210919cLine mUnk_364[2][0xc0];
     /* 964 */ s32 mUnk_964;
     /* 968 */ s32 mUnk_968;
     /* 96c */ s32 mUnk_96c;

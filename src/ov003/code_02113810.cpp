@@ -52,65 +52,35 @@ void func_ov003_02113810(s32 a0) {
 
 CSkyUpperEventFlight::CSkyUpperEventFlight() {}
 
-struct Unk02113940Pos {
-    s32 x, y;
-};
-struct Unk02113940Sub {
-    void *mUnk_00;
-    u8 mUnk_04[0x84];
-};
-struct Unk02113940Elem {
-    s32 mUnk_00;
-    struct Unk02113940Sub mUnk_04;
-    struct Unk02113940Pos mUnk_8c;
-};
-struct Unk02113940Data {
-    u8 pad[0x2308];
-    struct Unk02113940Pos mUnk_2308;
-    struct Unk02113940Pos mUnk_2310[4];
-};
-struct Unk02113940This {
-    u8 pad00[0xc];
-    u8 mUnk_0c[0xf0];
-    u8 mUnk_fc[0x78];
-    struct Unk02113940Elem mUnk_174[7];
-};
-static inline void setup02113940(Unk02113940Sub *e, void *p) {
-    e->mUnk_00 = p;
-    func_0200b888((Unk0200b888 *) e, 0, 0x1000, 0);
+static inline void setup02113940(CG2DCell *cell, UnkStruct_0200ab40 *res) {
+    cell->mUnk_00 = (struct Unk0200ad34 *) res;
+    func_0200b888((Unk0200b888 *) cell, 0, 0x1000, 0);
 }
-static inline void set02113940(Unk02113940Elem *e, void *p) {
-    e->mUnk_00 = 1;
-    setup02113940(&e->mUnk_04, p);
-}
-// non-matching: regs
 s32 CSkyUpperEventFlight::func_v5() {
-    struct Unk02113940This *t = (Unk02113940This *) (s32) this;
-
-    switch (*(s32 *) ((s32) this + 0x630)) {
+    switch (mUnk_630) {
         case 0:
             func_ov003_02113450(0x2524);
-            *(s32 *) ((s32) this + 0x630) = 1;
+            mUnk_630 = 1;
         case 1:
-            if (((CSkyUpperFreeFlight *) (s32) this)->func_ov003_02113568() == 0) {
+            if (func_ov003_02113568() == 0) {
                 break;
             }
             func_ov003_02113688((s32) this);
             func_ov003_02113810((s32) this);
-            set02113940(&t->mUnk_174[0], t->mUnk_0c);
-            s32 i;
-            struct Unk02113940Data *d = *(Unk02113940Data **) &data_ov003_02123148;
-            struct Unk02113940Pos p = d->mUnk_2308;
-            t->mUnk_174[0].mUnk_8c = p;
-            for (i = 0; i < 4; i++) {
-                setup02113940(&t->mUnk_174[i + 3].mUnk_04, t->mUnk_fc);
-                struct Unk02113940Pos q = d->mUnk_2310[i];
-                t->mUnk_174[i + 3].mUnk_8c = q;
-                if (t->mUnk_174[i + 3].mUnk_8c.x > 0) {
-                    t->mUnk_174[i + 3].mUnk_00 = 1;
+            mUnk_174[0].mUnk_00 = 1;
+            setup02113940(&mUnk_174[0].mUnk_04, &mUnk_0c[0]);
+            CSkyContext *data = data_ov003_02123148;
+            Unk020031ac pos = data->mUnk_2308;
+            mUnk_174[0].mUnk_8c = pos;
+            for (s32 i = 0; i < 4; i++) {
+                setup02113940(&mUnk_174[i + 3].mUnk_04, &mUnk_0c[2]);
+                Unk020031ac next = data->mUnk_2310[i];
+                mUnk_174[i + 3].mUnk_8c = next;
+                if (mUnk_174[i + 3].mUnk_8c.mUnk_00 > 0) {
+                    mUnk_174[i + 3].mUnk_00 = 1;
                 }
             }
-            *(s32 *) ((s32) this + 0x630) = 2;
+            mUnk_630 = 2;
         case 2:
             return 1;
     }

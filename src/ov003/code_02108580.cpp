@@ -72,7 +72,7 @@ s32 CSkyMenuState::func_ov003_02108580() {
         }
     }
     DC_StoreAll();
-    func_ov003_0210945c((s32) this);
+    func_ov003_0210945c();
     ((Unk0200a910 *) &mUnk_300)->func_0200a910(0, 0, 0);
     ((Unk0200a910 *) &mUnk_300)->func_0200aa00(0x140, 0x140, 0x60);
     ((Unk0200a910 *) &mUnk_300)->func_0200a988(0, 0, 0);

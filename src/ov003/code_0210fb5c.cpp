@@ -25,6 +25,7 @@
 #include "code_02070dfc.h"
 #include "main/code_0205167c.h"
 #include "main/code_02022580.h"
+#include "fx_mtx44.h"
 
 struct Unk020c15a8_4 {
     /* 000 */ struct Unkov002_0210d3ecD *mUnk_00;
@@ -455,46 +456,29 @@ struct Unkov003_0211019cW {
 
 // non-matching: regs, sched
 void func_ov003_0211019c(Unkov003_0211019cY *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct Unkov003_0211019cX sp0;
-    struct Unkov003_0211019cW sp8;
+    struct Unkov003_0211019cX pos;
+    struct Unkov003_0211019cW mtx;
 
-    v1 = a0->mUnk_768 + 1;
-    a0->mUnk_768 = v1;
-    v2 = a0->mUnk_764;
-    if (v1 >= v2) {
-        a0->mUnk_768 = v2;
+    a0->mUnk_768++;
+    if (a0->mUnk_768 >= a0->mUnk_764) {
+        a0->mUnk_768 = a0->mUnk_764;
         a0->mUnk_1d4 = 1;
     }
-    v3 = a0->mUnk_760;
-    v4 = a0->mUnk_754;
-    if (v3 != v4 && (a0->mUnk_1e8 & 0x10000) == 0) {
-        a0->mUnk_1e4 = v4 + a0->mUnk_768 * (v3 - v4) / a0->mUnk_764;
-        v6 = (s32) (((s64) a0->mUnk_230 * ((CSkyActor *) a0)->func_ov003_0210a634((Unk0207178c *) a0->mUnk_1dc) +
-                     0x800) >>
-                    12);
-        a0->mUnk_214 = v6;
-        a0->mUnk_160 = v6;
-        a0->mUnk_164 = v6;
+    if (a0->mUnk_760 != a0->mUnk_754 && (a0->mUnk_1e8 & 0x10000) == 0) {
+        a0->mUnk_1e4 = a0->mUnk_754 + a0->mUnk_768 * (a0->mUnk_760 - a0->mUnk_754) / a0->mUnk_764;
+        fx32 scale = FX_Mul(a0->mUnk_230, ((CSkyActor *) a0)->func_ov003_0210a634((Unk0207178c *) a0->mUnk_1dc));
+        a0->mUnk_214 = scale;
+        a0->mUnk_160 = scale;
+        a0->mUnk_164 = scale;
     }
-    v7 = (u16) ((a0->mUnk_768 << 0xf) / a0->mUnk_764) >> 4 << 1;
-    v8 = -(s32) (((s64) ((s16 *) &FX_SinCosTable_)[v7 + 1] * a0->mUnk_794 + 0x800) >> 12);
-    v9 = (s32) (((s64) ((s16 *) &FX_SinCosTable_)[v7] * a0->mUnk_798 + 0x800) >> 12);
-    v10 = FX_Atan2Idx(a0->mUnk_75c - a0->mUnk_750, a0->mUnk_758 - a0->mUnk_74c) >> 4 << 1;
-    func_02070dfc(&sp8, ((s16 *) &FX_SinCosTable_)[v10], ((s16 *) &FX_SinCosTable_)[v10 + 1]);
-    sp0.mUnk_00 = a0->mUnk_74c +
-                  ((s32) (((s64) sp8.mUnk_00 * v8 + 0x800) >> 12) + (s32) (((s64) sp8.mUnk_08 * v9 + 0x800) >> 12));
-    sp0.mUnk_04 = a0->mUnk_750 +
-                  ((s32) ((v8 * (s64) sp8.mUnk_04 + 0x800) >> 12) + (s32) ((v9 * (s64) sp8.mUnk_0c + 0x800) >> 12));
-    ((CActor *) a0)->func_v10((Unk020031ac *) &sp0);
+    s32 phase = (u16) ((a0->mUnk_768 << 0xf) / a0->mUnk_764) >> 4 << 1;
+    fx32 x = -FX_Mul(((s16 *) &FX_SinCosTable_)[phase + 1], a0->mUnk_794);
+    fx32 y = FX_Mul(((s16 *) &FX_SinCosTable_)[phase], a0->mUnk_798);
+    s32 angle = FX_Atan2Idx(a0->mUnk_75c - a0->mUnk_750, a0->mUnk_758 - a0->mUnk_74c) >> 4 << 1;
+    func_02070dfc(&mtx, ((s16 *) &FX_SinCosTable_)[angle], ((s16 *) &FX_SinCosTable_)[angle + 1]);
+    pos.mUnk_00 = a0->mUnk_74c + (FX_Mul(mtx.mUnk_00, x) + FX_Mul(mtx.mUnk_08, y));
+    pos.mUnk_04 = a0->mUnk_750 + (FX_Mul(mtx.mUnk_04, x) + FX_Mul(mtx.mUnk_0c, y));
+    ((CActor *) a0)->func_v10((Unk020031ac *) &pos);
 }
 
 void func_ov003_02110380(Unkov003_0210a16c_4 *a0) {

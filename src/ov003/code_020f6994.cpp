@@ -347,7 +347,7 @@ struct Unkov003_020f724c {
     /* 6e4 */ s32 mUnk_6e4;
 };
 
-void func_ov003_020f724c(Unkov003_020f724c *a0) {
+void func_ov003_020f724c(Unkov003_020f724c *a0, s32 a1) {
     s32 v1;
     s32 v2;
 

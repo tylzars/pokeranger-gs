@@ -425,19 +425,15 @@ struct Unkov003_02102becY {
     /* b8 */ s32 mUnk_b8;
 };
 
-// non-matching: regs
-void func_ov003_02102bec(Unkov003_02102becZ *a0) {
-    struct Unkov003_02102becY *v1;
-    s32 v2;
-    s32 v3;
-
-    v2 = a0->mUnk_00;
-    v3 = a0->mUnk_04;
-    v1 = (Unkov003_02102becY *) (data_ov003_02123148->mUnk_e54);
+s32 func_ov003_02102bec(Unkov003_02102becZ *a0) {
+    s32 to = a0->mUnk_00 << 0xc;
+    s32 frames = a0->mUnk_04;
+    struct Unkov003_02102becY *v1 = (Unkov003_02102becY *) (data_ov003_02123148->mUnk_e54);
     v1->mUnk_ac = 0;
-    v1->mUnk_b0 = v3;
+    v1->mUnk_b0 = frames;
     v1->mUnk_b4 = v1->mUnk_30;
-    v1->mUnk_b8 = v2 * 0x1000;
+    v1->mUnk_b8 = to;
+    return 0;
 }
 
 s32 func_ov003_02102c24(void) {
@@ -528,8 +524,8 @@ s32 func_ov003_02102d48(Unkov003_02102becZ *a0) {
         v2 = rp.y << 0xc;
     }
     v7 = data_ov003_02123148;
-    v7->mUnk_2308 = v1 - 0x8000;
-    v7->mUnk_230c = v2 - 0x8000;
+    v7->mUnk_2308.mUnk_00 = v1 - 0x8000;
+    v7->mUnk_2308.mUnk_04 = v2 - 0x8000;
     return 0;
 }
 
@@ -621,8 +617,8 @@ s32 func_ov003_02102f1c(Unkov003_02102e28 *a0) {
     v3 = a0->mUnk_08 - 5 << 0xc;
     v4 = data_ov003_02123148;
     if (v1 < 4) {
-        v4->mUnk_2310[v1][0] = v2;
-        v4->mUnk_2310[v1][1] = v3;
+        v4->mUnk_2310[v1].mUnk_00 = v2;
+        v4->mUnk_2310[v1].mUnk_04 = v3;
     }
     return 0;
 }

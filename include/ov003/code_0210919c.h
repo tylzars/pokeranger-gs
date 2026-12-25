@@ -67,5 +67,3 @@ struct Unkov003_02109598 {
     /* 18 */ u8 mUnk_18[0x7c];
     /* 94 */ s32 mUnk_94;
 };
-
-void func_ov003_0210945c(s32 a0);

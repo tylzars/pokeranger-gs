@@ -21,6 +21,7 @@
 #include "main/code_02025fc4.h"
 #include "main/code_02022000.h"
 #include "ov003/code_020d9970.h"
+#include "ov003/code_020e12f8.h"
 
 char data_ov003_0211bc74[] = "proc_AI";
 
@@ -434,19 +435,14 @@ void func_ov003_020ef63c(Unkov003_020ef63c_2 *a0, u32 a1) {
     func_ov003_020ef740((s32) a0, (s32) a1);
 }
 
-static inline void func_ov003_020ef740_inline(s32 a0, Vec3 a1) {
-    Unk020031ac p;
-    p.mUnk_00 = a1.x;
-    p.mUnk_04 = a1.y;
-    ((CActor *) a0)->func_v9(p.mUnk_00, p.mUnk_04);
+static inline struct Unk020031ac func_ov003_020ef740_xy(Unkov003_020e16d0V v) {
+    return v;
 }
-
-static inline void func_ov003_020ef740_inline2(s32 a0, const Vec3 &a1) {
-    Vec3 v;
-    v.x = a1.x;
-    v.y = a1.y;
-    v.z = a1.z;
-    func_ov003_020ef740_inline(a0, v);
+static inline void func_ov003_020ef740_put(CActor *a, struct Unk020031ac p) {
+    a->func_v9(p.mUnk_00, p.mUnk_04);
+}
+static inline Unkov003_020e16d0V func_ov003_020ef740_pos(CCapturePokemon *a) {
+    return *(Unkov003_020e16d0V *) &a->mUnk_1d4;
 }
 
 // non-matching: frame, order
@@ -457,12 +453,13 @@ void func_ov003_020ef740(s32 a0, s32 a1) {
     ((CCapturePokemon *) a0)->func_ov003_020ef970(a1);
     ((CCapturePokemon *) a0)->func_ov003_020efaf4(a1);
     obj->func_ov003_020ef91c(a1);
-    func_ov003_020f724c((Unkov003_020f724c *) a0);
+    func_ov003_020f724c((Unkov003_020f724c *) a0, a1);
     if (obj->mUnk_2c3c.mUnk_04_0 != 0) {
         obj->mUnk_2c3c.func_v10(obj->func_v11());
         obj->mUnk_2c3c.func_v2(a1);
     }
-    func_ov003_020ef740_inline2((s32) &obj->mUnk_3e20, *(Vec3 *) &obj->mUnk_1d4);
+    Unkov003_020e16d0V w = func_ov003_020ef740_pos(obj);
+    func_ov003_020ef740_put((CActor *) &obj->mUnk_3e20, func_ov003_020ef740_xy(w));
     s16 *v8 = (s16 *) func_020126e4((Unk02012214 *) &obj->mUnk_20, 0);
     if (v8 != 0) {
         fx32 scale = obj->mUnk_228;

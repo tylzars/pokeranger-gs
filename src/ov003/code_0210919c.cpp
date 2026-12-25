@@ -48,11 +48,6 @@ struct Unkov003_0210919cY {
     /* fc */ s32 mUnk_fc;
 };
 
-struct Unkov003_0210919cLine {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
-
 struct Unkov003_0210919cX {
     /* 000 */ struct Unkov003_0210919cY mUnk_00[3];
     /* 300 */ s32 pad_300[24];
@@ -98,65 +93,56 @@ s32 func_ov003_0210919c(Unkov003_0210919cX *a0, s32 a1, s32 a2, s32 a3) {
 
 // non-matching: regs, sched
 s32 CSkyMenuState::func_ov003_021092d0(s32 a1, s32 a2, s32 a3) {
-    struct Unkov003_0210919cX *t = (Unkov003_0210919cX *) this;
-    s32 v1;
-    s32 v2;
+    s32 done = 0;
     s32 i;
-    s16 v11;
-    s32 v10;
 
-    v1 = t->mUnk_968;
-    v2 = 0;
-    if (v1 >= a3) {
-        t->mUnk_964 = a2;
-        v2 = 1;
+    if (mUnk_968 >= a3) {
+        mUnk_964 = a2;
+        done = 1;
     } else {
-        v1++;
-        t->mUnk_968 = v1;
-        t->mUnk_964 = a1 + v1 * (a2 - a1) / a3;
-        t->mUnk_00[0].mUnk_08 |= 4;
+        mUnk_968++;
+        mUnk_964 = a1 + mUnk_968 * (a2 - a1) / a3;
+        mUnk_08 |= 4;
     }
-    t->mUnk_96c = 8;
-    t->mUnk_970 = t->mUnk_964 + t->mUnk_96c + 0x10;
+    mUnk_96c = 8;
+    mUnk_970 = mUnk_964 + mUnk_96c + 0x10;
     for (i = 0; i < 0x10; i++) {
-        t->mUnk_364[t->mUnk_360][i].mUnk_00 = 0;
-        t->mUnk_364[t->mUnk_360][i].mUnk_02 = 0;
+        mUnk_364[mUnk_360][i].mUnk_00 = 0;
+        mUnk_364[mUnk_360][i].mUnk_02 = 0;
     }
-    v10 = (t->mUnk_00[0].mUnk_0c << 4) - t->mUnk_964;
-    v11 = v10;
-    if (v10 > t->mUnk_00[0].mUnk_fc << 4) {
-        v11 = t->mUnk_00[0].mUnk_fc << 4;
+    s16 scroll = (mUnk_0c << 4) - mUnk_964;
+    if ((mUnk_0c << 4) - mUnk_964 > mUnk_fc << 4) {
+        scroll = mUnk_fc << 4;
     }
-    for (i = 0x10; i < t->mUnk_964 + 0x10; i++) {
-        t->mUnk_364[t->mUnk_360][i].mUnk_00 = 0;
-        t->mUnk_364[t->mUnk_360][i].mUnk_02 = v11;
+    for (i = 0x10; i < mUnk_964 + 0x10; i++) {
+        mUnk_364[mUnk_360][i].mUnk_00 = 0;
+        mUnk_364[mUnk_360][i].mUnk_02 = scroll;
     }
-    v11 = (t->mUnk_00[0].mUnk_0c << 4) - t->mUnk_964;
+    scroll = (mUnk_0c << 4) - mUnk_964;
     for (; i < 0xc0; i++) {
-        t->mUnk_364[t->mUnk_360][i].mUnk_00 = 0;
-        t->mUnk_364[t->mUnk_360][i].mUnk_02 = v11;
+        mUnk_364[mUnk_360][i].mUnk_00 = 0;
+        mUnk_364[mUnk_360][i].mUnk_02 = scroll;
     }
-    return v2;
+    return done;
 }
 
-// non-matching: regs, order
-void func_ov003_0210945c(s32 a0) {
-    u16 *screen = (u16 *) func_0200d52c((Unk0200d52c *) (a0 + 0x320));
+void CSkyMenuState::func_ov003_0210945c() {
+    u16 *screen = (u16 *) func_0200d52c((Unk0200d52c *) &mUnk_300.mUnk_20);
     s32 i;
 
-    for (i = 0; i < *(s32 *) ((u8 *) a0 + 0xc); i++) {
-        u16 *src = *(s32 *) ((u8 *) a0 + (i << 4) + 0x1c) == 0 ? &screen[24 * 32] : &screen[24 * 32 + 2];
-        u16 *dst = screen + (i * 2 + 2) * 32 + 9;
+    for (i = 0; i < mUnk_0c; i++) {
+        u16 *dst = &screen[(i * 2 + 2) * 32 + 9];
+        u16 *src = mUnk_10[i].mUnk_0c == 0 ? &screen[24 * 32] : &screen[24 * 32 + 2];
         dst[0] = src[0];
         dst[1] = src[1];
         dst[32] = src[32];
         dst[33] = src[33];
     }
-    MIi_CpuCopy16(&screen[22 * 32], &screen[(*(s32 *) ((u8 *) a0 + 0xc) * 2 + 2) * 32], 0x40);
-    for (i = *(s32 *) ((u8 *) a0 + 0xc) * 2 + 3; i < 0x18; i++) {
-        MIi_CpuCopy16(screen, &screen[i * 32], 0x40);
+    MIi_CpuCopy16(&screen[22 * 32], &screen[(mUnk_0c * 2 + 2) * 32], 0x40);
+    for (s32 y = mUnk_0c * 2 + 3; y < 0x18; y++) {
+        MIi_CpuCopy16(screen, &screen[y * 32], 0x40);
     }
-    DC_FlushRange((const void *) screen, func_0200d540((Unk0200d540 *) (a0 + 0x320)));
+    DC_FlushRange((const void *) screen, func_0200d540((Unk0200d540 *) &mUnk_300.mUnk_20));
 }
 
 CSkyMenuState::~CSkyMenuState() {}

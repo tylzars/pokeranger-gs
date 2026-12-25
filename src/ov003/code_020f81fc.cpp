@@ -1,3 +1,4 @@
+#include "ov003/code_020e12f8.h"
 #include "ov003/code_020f81fc.h"
 #include "code_02094ec4.h"
 #include "main/code_02000b98.h"
@@ -348,31 +349,29 @@ struct Unkov003_020f8770V {
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
     /* 0fc */ s32 pad_fc[54];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
+    /* 1d4 */ struct Unkov003_020e16d0V mUnk_1d4;
 };
 
-static inline struct Unk020031ac func_ov003_020f8770_xy(Vec3 v) {
-    struct Unk020031ac r;
-    r.mUnk_00 = v.x;
-    r.mUnk_04 = v.y;
-    return r;
+static inline Unkov003_020e16d0V func_ov003_020f8770_pos(Unkov003_020f8770V *a) {
+    return a->mUnk_1d4;
 }
-static inline Vec3 func_ov003_020f8770_pos(Unkov003_020f8770V *a) {
-    return *(Vec3 *) &a->mUnk_1d4;
+static inline struct Unk020031ac func_ov003_020f8770_xy(Unkov003_020e16d0V v) {
+    return v;
 }
-// non-matching: size, frame
+static inline void func_ov003_020f8770_put(CActor *a, struct Unk020031ac p) {
+    a->func_v9(p.mUnk_00, p.mUnk_04);
+}
+// non-matching: frame, sched
 void func_ov003_020f8770(Unkov003_020f8770X *a0, Unkov003_020f8770V *a1, u16 a2) {
     a0->mUnk_534 = 1;
     a0->mUnk_530 = a2;
     a0->mUnk_532 = a2;
     Unk020031ac *v1 = ((CActor *) a1)->func_v11();
     ((CActor *) a0)->func_v9(v1->mUnk_00, ((CActor *) a1)->func_v11()->mUnk_04);
-    Vec3 v = func_ov003_020f8770_pos(a1);
-    a0->mUnk_528 = v.z + 0x8000;
-    struct Unk020031ac p = func_ov003_020f8770_xy(func_ov003_020f8770_pos(a1));
-    ((CActor *) &a0->mUnk_1d4)->func_v9(p.mUnk_00, p.mUnk_04);
+    Unkov003_020e16d0V v = func_ov003_020f8770_pos(a1);
+    a0->mUnk_528 = v.mUnk_08 + 0x8000;
+    Unkov003_020e16d0V w = func_ov003_020f8770_pos(a1);
+    func_ov003_020f8770_put((CActor *) &a0->mUnk_1d4, func_ov003_020f8770_xy(w));
     ((CActor *) &a0->mUnk_1d4)
         ->func_v9(((CActor *) a1)->func_v11()->mUnk_00, ((CActor *) a1)->func_v11()->mUnk_04 + 0x199);
     a0->mUnk_300 = 0x10;

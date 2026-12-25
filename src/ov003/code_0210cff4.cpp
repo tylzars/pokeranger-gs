@@ -23,27 +23,19 @@
 #include "ov003/code_0210b67c.h"
 #include "main/code_0205167c.h"
 #include "ov003/code_02113810.h"
+#include "fx_mtx44.h"
 
 const u8 data_ov003_0211982c[16] = {0xa6, 6, 0, 0, 0xa9, 6, 0, 0, 0xb1, 6, 0, 0, 0xb4, 6, 0, 0};
 
-// non-matching: size
 void CSkyPlayer::func_ov003_0210cff4(Unk020031ac a1, Unk020031ac a2, s32 a3) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    v1 = a3;
-    mUnk_2a8 = v1;
-    if (v1 >= 0) {
-        v1 = 0;
-        mUnk_2a4 = v1;
-    }
-    if (v1 < 0) {
-        mUnk_2a4 = -v1;
-        v4 = 0x1000;
+    mUnk_2a8 = a3;
+    if (a3 < 0) {
+        mUnk_2a4 = -a3;
+        mUnk_270 = 0x1000;
     } else {
-        v4 = mUnk_214;
+        mUnk_2a4 = 0;
+        mUnk_270 = mUnk_214;
     }
-    mUnk_270 = v4;
     mUnk_698 = a1.mUnk_00;
     mUnk_69c = a1.mUnk_04;
     mUnk_6a0 = a2.mUnk_00;
@@ -177,46 +169,22 @@ struct Unkov003_0210d338W {
 
 // non-matching: regs, sched
 void CSkyPlayer::func_ov003_0210d338() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v14;
-    s32 v15;
-    struct Unkov003_0210d054W sp0;
-    struct Unkov003_0210d338W sp8;
+    struct Unkov003_0210d054W pos;
+    struct Unkov003_0210d338W mtx;
 
-    v1 = mUnk_2a4 + 1;
-    mUnk_2a4 = v1;
-    v2 = mUnk_2a8;
-    if (v1 >= v2) {
-        mUnk_2a4 = v2;
+    mUnk_2a4++;
+    if (mUnk_2a4 >= mUnk_2a8) {
+        mUnk_2a4 = mUnk_2a8;
         mUnk_258 = 0;
     }
-    v3 = (u16) ((mUnk_2a4 << 0xf) / mUnk_2a8) >> 4 << 1;
-    v4 = FX_SinCosTable_[v3 + 1];
-    v5 = mUnk_b1c;
-    v6 = FX_SinCosTable_[v3];
-    v7 = mUnk_b20;
-    v8 = -(s32) (((s64) v4 * v5 + 0x800) >> 12);
-    v9 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
-    v10 = FX_Atan2Idx(mUnk_b30 - mUnk_b28, mUnk_b2c - mUnk_b24) >> 4 << 1;
-    func_02070dfc(&sp8, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v11 = sp8.mUnk_00;
-    v12 = sp8.mUnk_08;
-    v14 = sp8.mUnk_04;
-    sp0.mUnk_00 = mUnk_b24 + ((s32) (((s64) v11 * v8 + 0x800) >> 12) + (s32) (((s64) v12 * v9 + 0x800) >> 12));
-    v15 = sp8.mUnk_0c;
-    sp0.mUnk_04 = mUnk_b28 + ((s32) ((v8 * (s64) v14 + 0x800) >> 12) + (s32) (((s64) v15 * v9 + 0x800) >> 12));
-    func_v10((Unk020031ac *) &sp0);
+    s32 phase = (u16) ((mUnk_2a4 << 0xf) / mUnk_2a8) >> 4 << 1;
+    fx32 x = -FX_Mul(FX_SinCosTable_[phase + 1], mUnk_b1c);
+    fx32 y = FX_Mul(FX_SinCosTable_[phase], mUnk_b20);
+    s32 angle = FX_Atan2Idx(mUnk_b30 - mUnk_b28, mUnk_b2c - mUnk_b24) >> 4 << 1;
+    func_02070dfc(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
+    pos.mUnk_00 = mUnk_b24 + (FX_Mul(mtx.mUnk_00, x) + FX_Mul(mtx.mUnk_08, y));
+    pos.mUnk_04 = mUnk_b28 + (FX_Mul(mtx.mUnk_04, x) + FX_Mul(mtx.mUnk_0c, y));
+    func_v10((Unk020031ac *) &pos);
 }
 
 s32 func_ov003_0210d4b4(Unkov003_0210dbccZ *a0, s32 a1, s32 a2, s32 a3, s32 a4) {

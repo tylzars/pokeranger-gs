@@ -550,39 +550,34 @@ s32 func_ov003_020e5000(struct Unkov003_020e5000Z a0, s32 a1, s32 a2, s32 a3, s3
     return (s8) v8;
 }
 
-// non-matching: frame, regs, order
 s32 func_ov003_020e509c(struct Unk02013d90 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+    s32 dy;
+    s32 cy;
+    s32 ay;
+    s32 by;
+    s32 dx;
+    s32 ax;
+    s32 bx __attribute__((aligned(4)));
 
-    v1 = a0.mUnk_08;
-    v2 = a0.mUnk_00;
-    v3 = a0.mUnk_18;
-    v4 = a0.mUnk_0c;
-    v5 = a0.mUnk_04;
-    v6 = a0.mUnk_14;
-    v7 = a0.mUnk_1c;
-    if (v2 >= v1) {
-        if ((v2 < a0.mUnk_10 && v2 < v3)) {
+    bx = a0.mUnk_08;
+    ax = a0.mUnk_00;
+    dx = a0.mUnk_18;
+    by = a0.mUnk_0c;
+    ay = a0.mUnk_04;
+    cy = a0.mUnk_14;
+    dy = a0.mUnk_1c;
+    if (ax >= bx) {
+        if ((ax < a0.mUnk_10 && ax < dx) || (bx > a0.mUnk_10 && bx > dx)) {
             return 0;
         }
-        if ((v1 > a0.mUnk_10 && v1 > v3)) {
-            return 0;
-        }
-    } else if ((v1 < a0.mUnk_10 && v1 < v3) || ((v8 = a0.mUnk_00) > a0.mUnk_10 && v8 > v3)) {
+    } else if ((bx < a0.mUnk_10 && bx < dx) || (a0.mUnk_00 > a0.mUnk_10 && a0.mUnk_00 > dx)) {
         return 0;
     }
-    if (v5 >= v4) {
-        if ((v5 < v6 && v5 < v7) || (v4 > v6 && v4 > v7)) {
+    if (ay >= by) {
+        if ((ay < cy && ay < dy) || (by > cy && by > dy)) {
             return 0;
         }
-    } else if ((v4 < v6 && v4 < v7) || (v5 > v6 && v5 > v7)) {
+    } else if ((by < cy && by < dy) || (ay > cy && ay > dy)) {
         return 0;
     }
     return 1;
