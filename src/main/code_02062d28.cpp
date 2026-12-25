@@ -1303,18 +1303,20 @@ void func_02064068(CTutorialObject *a0, struct Unkov002_020ec5d8_36 *a1, s32 a2,
     a0->mUnk_b0.mUnk_18 = v5;
 }
 
-// non-matching: regs, order
+static inline void SetTarget(CTutorialObject *a0, s32 x, s32 y) {
+    a0->mUnk_b0.mUnk_00 = 1;
+    a0->mUnk_b0.mUnk_14 = x;
+    a0->mUnk_b0.mUnk_18 = y;
+}
+
+// non-matching: regs, sched
 void func_02064154(CTutorialObject *a0) {
     a0->mUnk_280++;
     u16 angle = (a0->mUnk_2b0 * (a0->mUnk_284 - a0->mUnk_280) + a0->mUnk_2b4 * a0->mUnk_280) / a0->mUnk_284;
     s32 v4 = a0->mUnk_278;
     s32 v5 = SIN_OF_ANGLE(angle);
     s32 v6 = COS_OF_ANGLE(angle);
-    s32 x = a0->mUnk_268 + MUL_FIXED12_ROUNDED(v4, v6);
-    s32 y = a0->mUnk_26c + MUL_FIXED12_ROUNDED(v4, v5);
-    a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14 = x;
-    a0->mUnk_b0.mUnk_18 = y;
+    SetTarget(a0, a0->mUnk_268 + MUL_FIXED12_ROUNDED(v4, v6), a0->mUnk_26c + MUL_FIXED12_ROUNDED(v4, v5));
     if (a0->mUnk_280 >= a0->mUnk_284) {
         a0->mUnk_25c = 1;
     }
@@ -1324,19 +1326,10 @@ static inline s32 FX_MulRounded(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-static inline void SetTarget(CTutorialObject *a0, s32 x, s32 y) {
-    a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14 = x;
-    a0->mUnk_b0.mUnk_18 = y;
-}
-
-// non-matching: regs, sched
 void func_02064210(CTutorialObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     Unk020031ac *v3;
-    s32 v4;
-    s32 v5;
     Unk020031ac *v6;
 
     a0->mUnk_278 = a1;
@@ -1347,9 +1340,11 @@ void func_02064210(CTutorialObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     v1 = ((u16) a2 >> 4) << 1;
     v2 = a0->mUnk_278;
     v3 = a0->func_v11();
-    v4 = FX_MulRounded(((s16 *) &FX_SinCosTable_)[v1], v2);
-    a0->mUnk_268 = v3->mUnk_00 - FX_MulRounded(((s16 *) &FX_SinCosTable_)[v1 + 1], v2);
-    a0->mUnk_26c = v3->mUnk_04 - v4;
+    Unk020031ac pos;
+    pos.mUnk_04 = v3->mUnk_04 - FX_MulRounded(((s16 *) &FX_SinCosTable_)[v1], v2);
+    pos.mUnk_00 = v3->mUnk_00 - FX_MulRounded(((s16 *) &FX_SinCosTable_)[v1 + 1], v2);
+    a0->mUnk_268 = pos.mUnk_00;
+    a0->mUnk_26c = pos.mUnk_04;
     a0->mUnk_25c = 4;
     v6 = a0->func_v11();
     SetTarget(a0, v6->mUnk_00, v6->mUnk_04);
@@ -1390,15 +1385,15 @@ void func_0206435c(CTutorialObject *a0, struct Unkov003_0211e4dc_81 *a1, s32 a2,
     CTutorialObject *self = a0;
     s32 v1;
 
-    self->mUnk_298 = a1;
-    self->mUnk_29c = a2;
-    self->mUnk_2a0 = a3;
-    self->mUnk_2a4 = a4;
-    v1 = (s32) func_0200e9cc((void *) self->mUnk_298, self->mUnk_29c, self->mUnk_2a0, self->mUnk_2a4, 0, 0, 0, 0, 0, 0);
+    a0->mUnk_298 = a1;
+    a0->mUnk_29c = a2;
+    a0->mUnk_2a0 = a3;
+    a0->mUnk_2a4 = a4;
+    v1 = (s32) func_0200e9cc((void *) a0->mUnk_298, a0->mUnk_29c, a0->mUnk_2a0, a0->mUnk_2a4, 0, 0, 0, 0, 0, 0);
     func_02010668((void *) a0, (void *) v1, 0);
-    self->func_v5(1, 1);
+    a0->func_v5(1, 1);
     if (v1 == 0) {
-        self->mUnk_260 = self->mUnk_260 | 2;
+        a0->mUnk_260 = a0->mUnk_260 | 2;
     }
 }
 

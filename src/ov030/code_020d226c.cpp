@@ -368,10 +368,7 @@ CSignMemoListState::~CSignMemoListState() {}
 
 CSignMemoInputState::CSignMemoInputState() {}
 
-// non-matching: pool, order
 void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
-    UnkStruct_0201fa34 *v1;
-
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -385,25 +382,24 @@ void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x318 | 0x400;
     func_0201c65c((void *) &data_020b4da4, 3, 0, 1);
-    *(s32 *) ((u8 *) this + 8) = 0;
-    *(s32 *) ((u8 *) this + 0x30) = 0;
-    *(s32 *) ((u8 *) this + 0x38) = 0;
-    *(s32 *) ((u8 *) this + 0x34) = 0;
-    *(s32 *) ((u8 *) this + 0xc80) = 0;
-    *(s32 *) ((u8 *) this + 0xc84) = 3;
+    mUnk_08 = 0;
+    mUnk_30 = 0;
+    mUnk_38 = 0;
+    mUnk_34 = 0;
+    mUnk_c80 = NULL;
+    mUnk_c84 = 3;
     *(s32 *) ((u8 *) a1 + 0x90) = 0;
     *(s32 *) ((u8 *) a1 + 0x58) &= ~4;
-    v1 = new UnkStruct_0201fa34();
-    *(s32 *) ((u8 *) this + 0xc) = (s32) v1;
-    v1->func_0201fad4(0x230f, 0x2310);
+    mUnk_0c = (UnkStruct_0201fd68 *) new UnkStruct_0201fa34();
+    ((UnkStruct_0201fa34 *) mUnk_0c)->func_0201fad4(0x230f, 0x2310);
     mUnk_0c->func_02020b70();
     func_v10(a1, 4);
     func_v11((struct Unkov030_020d44f4Y *) a1);
     func_ov030_020d08a8((Unkov030_020d05e0 *) a1, 0x1000104);
-    func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x21, 0, 1, 0, 1, 1, 0);
-    *(s32 *) ((u8 *) this + 0xc8c) = 1;
-    *(u8 *) ((u8 *) this + 0xc88) = data_020bd32c.func_0205c3a4(0xf);
-    *(s32 *) ((u8 *) this + 4) = 1;
+    data_020b4da4.func_0201cccc(0x1000104, 0x21, 0, 1, 0, 1, 1, 0);
+    mUnk_c8c = 1;
+    mUnk_c88 = data_020bd32c.func_0205c3a4(0xf);
+    mUnk_04 = 1;
 }
 
 struct Unk020c15a8_15 {

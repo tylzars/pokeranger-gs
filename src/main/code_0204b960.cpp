@@ -269,16 +269,11 @@ struct Unk0204be18D_2 {
     /* 16c */ s32 mUnk_16c;
 };
 
-static inline BOOL func_0204be18_inline(s32 i) {
-    return data_020b97a4 & (1 << i) ? 1 : 0;
-}
-
-// non-matching: regs
 void CCommuIcon::func_v0(s32 a1) {
-    struct Unk020b99f8_10 *v1 = (*(struct Unk020b99f8_10 **) &data_020b99f8);
-    v1->mUnk_00->mUnk_74(v1);
+    data_020b99f8->vfunc_74();
+    u8 *mask = (u8 *) &data_020b97a4;
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_18[i] == 0 && func_0204be18_inline(i)) {
+        if (mUnk_18[i] == 0 && (*mask & (1 << i) ? 1 : 0)) {
             s32 v4 = 0xb;
             switch (i) {
                 case 0:

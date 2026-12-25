@@ -235,7 +235,7 @@ void CCapturePichuSupport::func_ov003_020db6d4() {
     }
 }
 
-// non-matching: frame, regs, order
+// non-matching: regs, sched
 void CCapturePichuSupport::func_ov003_020db71c() {
     s32 v1;
     CCapturePokemonSkill *v2;
@@ -246,9 +246,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
     s32 v8;
     s32 v9;
     s32 v10;
-    struct Unkov003_020db71cU *v6;
     s32 v11;
-    s32 v12;
     s32 v13;
     s32 v14;
     s32 v15;
@@ -270,23 +268,21 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                 func_02012f04((struct Unk02012f04_2 *) &sp0, (struct Unk02012f04B_2 *) data_ov003_0211e22c);
                 v5 = (CCaptureActor *) func_02012f54((struct Unk02012f04_2 *) &sp0);
                 if (v5) {
-                    v6 = &sp0;
                     do {
                         v7 = func_v11();
                         v8 = v5->mUnk_1d4;
                         v9 = v5->mUnk_1d8;
                         v10 = v8 - v7->mUnk_00;
                         v11 = v9 - v7->mUnk_04;
-                        v12 = v5->mUnk_1dc;
                         sp0.mUnk_08 = v8;
                         sp0.mUnk_0c = v9;
-                        sp0.mUnk_10 = v12;
+                        sp0.mUnk_10 = v5->mUnk_1dc;
                         v13 = func_02003108(v10, v11);
                         if (v13 < v4) {
                             v4 = v13;
                             mUnk_1f6 = FX_Atan2Idx(v11, v10);
                         }
-                        v5 = (CCaptureActor *) func_02012f54((struct Unk02012f04_2 *) v6);
+                        v5 = (CCaptureActor *) func_02012f54((struct Unk02012f04_2 *) &sp0);
                     } while (v5);
                 }
                 if (v4 >= 0x400000) {

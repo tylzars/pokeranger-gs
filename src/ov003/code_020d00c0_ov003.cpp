@@ -1229,7 +1229,7 @@ void *func_ov003_020d0b9c(void) {
 
 // non-matching: regs
 void func_ov003_020d0bac(struct Unkov003_0211df3c *a0) {
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
 
     if (a0->mUnk_dc == 0) {
         return;

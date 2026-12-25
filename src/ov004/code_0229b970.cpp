@@ -169,11 +169,11 @@ static inline s32 func_ov004_0229bca4_inline3(s32 a0) {
     return func_ov004_0229bca4_inline(v1) ? v1 + 0x20 : v1;
 }
 
-// non-matching: regs, order
+// non-matching: order
 s32 func_ov004_0229bca4(char *a0, char *a1) {
     char v1;
 
-    while (v1 = *a0, (func_ov004_0229bca4_inline(v1) ? v1 + 0x20 : v1) == func_ov004_0229bca4_inline3(*a1)) {
+    while (v1 = *a0, func_ov004_0229bca4_inline3(*a1) == (func_ov004_0229bca4_inline(v1) ? v1 + 0x20 : v1)) {
         if (v1 == 0 || v1 == ' ') {
             return 0;
         }

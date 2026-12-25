@@ -9,8 +9,6 @@
 #include "main/code_020179ac.h"
 #include "main/code_0205ea50.h"
 
-// non-matching: regs, order: moveq/movne at +0x2fc: r2 vs r9; str, stmib at +0x304 vs stm at +0x30c; moveq/movne at
-// +0x38c: r2 vs r8; str, stmib at +0x394 vs stm at +0x39c
 void Unk0205f6d4::func_0205f88c() {
     UnkStruct_020aa770 *v1 = &data_020aa770;
 
@@ -59,14 +57,22 @@ void Unk0205f6d4::func_0205f88c() {
     }
     for (s32 i = 0; i < mUnk_00; i++) {
         s32 v = mUnk_64[i] * 4;
+        s32 n1 = v + 0xe4a;
+        s32 n2 = v + 0xe49;
+        s32 n3 = v + 0xe4b;
+        s32 n4 = v + 0xe4c;
         s32 w = i == 0 ? 2 : -2;
-        mUnk_108[i] = mUnk_e4->func_02018cb0(1, v + 0xe4a, v + 0xe49, v + 0xe4b, v + 0xe4c, w, 1);
+        mUnk_108[i] = mUnk_e4->func_02018cb0(1, n1, n2, n3, n4, w, 1);
         mUnk_e4->func_02016c84(1, i + 8, mUnk_84[i]);
     }
     for (s32 i = 0; i < mUnk_00; i++) {
         s32 v = mUnk_a4[i] * 4;
+        s32 n1 = v + 0xe02;
+        s32 n2 = v + 0xe01;
+        s32 n3 = v + 0xe03;
+        s32 n4 = v + 0xe04;
         s32 w = i == 0 ? 2 : -2;
-        mUnk_128[i] = mUnk_e4->func_02018cb0(1, v + 0xe02, v + 0xe01, v + 0xe03, v + 0xe04, w, 1);
+        mUnk_128[i] = mUnk_e4->func_02018cb0(1, n1, n2, n3, n4, w, 1);
     }
     for (s32 i = 0; i < mUnk_00; i++) {
         mUnk_e4->func_02016f68(1, i + 32, mUnk_e8[i], 0);

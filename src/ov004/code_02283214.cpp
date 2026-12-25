@@ -57,26 +57,15 @@ struct Unkov004_022832fcZ {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unkov004_022832fcY {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-};
-
 struct Unkov004_022832fcX {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ u64 mUnk_00;
     /* 08 */ s32 pad_08[3];
 };
 
 extern u8 data_ov004_022b1ff8[];
 extern u8 data_ov004_022b2018[];
 extern u8 data_ov004_022b202c[];
-s32 _ull_mod(...);
-s64 _ll_udiv(...);
 
-// non-matching: frame, regs, order
 void func_ov004_022832fc(void) {
     Unkov004_02296dfc *v1;
     s32 v2;
@@ -84,36 +73,27 @@ void func_ov004_022832fc(void) {
     s32 v4;
     s64 v5;
     s32 v7;
-    s32 v6;
     s32 v8;
     s64 v10;
-    struct Unkov004_022832fcY sp14;
+    u8 mac[6];
     struct Unkov004_022832fcX sp68;
     struct Unkov004_022832fcZ sp58;
     u8 sp2e[42];
     u8 sp1a[20];
 
     v1 = (Unkov004_02296dfc *) func_ov004_02296bfc(0, 0);
-    OS_GetMacAddress(&sp14);
-    func_02076f0c(sp1a, 0x14, data_ov004_022b1ff8, sp14.mUnk_00, sp14.mUnk_01, sp14.mUnk_02, sp14.mUnk_03,
-                  *(u8 *) ((u8 *) &sp14 + 4), *(u8 *) ((u8 *) &sp14 + 5));
+    OS_GetMacAddress(mac);
+    func_02076f0c(sp1a, 0x14, data_ov004_022b1ff8, mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
     func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);
     func_ov004_0229701c(v1, 8, 0x40, 0xf0, 0x1c, 2, 0x480, (void *) sp2e);
     DWCi_BM_GetWiFiInfo((DWCWiFiInfo *) &sp68);
-    v2 = sp68.mUnk_04;
-    v3 = sp68.mUnk_00;
-    if (v2 != 0 || v3 != 0) {
-        v4 = _ull_mod(v3, v2, 0xa, 0);
-        sp58.mUnk_0c = v4 * 0x3e8;
-        v5 = _ll_udiv(v3, v2, 0xa, 0);
-        v6 = 0;
-        v7 = (s32) v5;
-        v8 = (s32) (v5 >> 32);
-        for (; v6 < 3; v6++) {
-            (&sp58)->mUnk_00[2 - v6] = _ull_mod(v7, v8, 0x2710, 0);
-            v10 = _ll_udiv(v7, v8, 0x2710, 0);
-            v7 = (s32) v10;
-            v8 = (s32) (v10 >> 32);
+    u64 time = sp68.mUnk_00;
+    if (time != 0) {
+        sp58.mUnk_0c = time % 10 * 1000;
+        time /= 10;
+        for (s32 v6 = 0; v6 < 3; v6++) {
+            sp58.mUnk_00[2 - v6] = time % 10000;
+            time /= 10000;
         }
         func_02076f0c(sp1a, 0x14, data_ov004_022b2018, sp58.mUnk_00[0], sp58.mUnk_04, sp58.mUnk_08, sp58.mUnk_0c);
         func_ov004_022983fc((u16 *) sp2e, (u8 *) sp1a, 0x14);

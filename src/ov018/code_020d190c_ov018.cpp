@@ -92,8 +92,8 @@ s32 func_ov018_020d1be0(CStylerCustomScene *a0) {
     UnkStruct_020aa0f4 *k = &data_020aa0f4;
     struct Unk02001d9c *t = (struct Unk02001d9c *) func_02001d9c((s32) &data_020aa19c);
 
-    s32 v1 = -1;
     s32 v2 = -1;
+    s32 v1 = -1;
 
     if (k->func_ov016_020d0b0c_inline(0x40) || k->func_ov016_020d0b0c_inline2(0x40)) {
         if (a0->mUnk_18 > 0) {

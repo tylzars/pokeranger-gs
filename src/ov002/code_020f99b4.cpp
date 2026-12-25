@@ -1194,30 +1194,14 @@ struct Unkov002_020f6cf8_2 {
     /* 28 */ s32 (*mUnk_28)(...);
 };
 
-struct Unkov002_020f9a9cY {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ Unk020031ac mUnk_10;
-};
-
 s32 func_ov002_020fa14c(...);
 s32 func_ov002_020fa138(...);
 
-// non-matching: regs, order
 void CFieldPokemon::func_v2(s32 a1) {
     struct UnkStruct_020ea134 *v1 __attribute__((aligned(4)));
     struct Unk0205f25c *v2;
     s32 v4;
     struct Unkov002_021260e0_11 *v5;
-    struct Unkov002_020d3894B_14 *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    struct Unkov002_020f6cf8_2 **v12;
-    s32 (*v13)(...);
-    Unkov002_020f9a9cY sp0;
 
     v1 = mUnk_804;
     if (v1 && mUnk_860_0 == 0 && (mUnk_7e0 != 0) == 0) {
@@ -1264,9 +1248,9 @@ void CFieldPokemon::func_v2(s32 a1) {
     }
     if (mUnk_860_2 != 0) {
         v5 = (*(struct Unkov002_021260e0_11 **) &data_ov002_021260e0);
-        sp0.mUnk_10 = *(Unk020031ac *) &v5->mUnk_b0.mUnk_70;
-        if (func_02003228(sp0.mUnk_10.mUnk_00 - func_v11()->mUnk_00) < 0xc0000 &&
-            func_02003228(sp0.mUnk_10.mUnk_04 - func_v11()->mUnk_04) < 0xa0000) {
+        Unk020031ac p = *(Unk020031ac *) &v5->mUnk_b0.mUnk_70;
+        if (func_02003228(p.mUnk_00 - func_v11()->mUnk_00) < 0xc0000 &&
+            func_02003228(p.mUnk_04 - func_v11()->mUnk_04) < 0xa0000) {
             ::func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
                                   (struct Unkov002_020ec880Z *) &mUnk_824, 1);
         }
@@ -1274,18 +1258,13 @@ void CFieldPokemon::func_v2(s32 a1) {
     if (mUnk_5e0.mUnk_04_0 == 0) {
         return;
     }
-    v8 = (struct Unkov002_020d3894B_14 *) func_v11();
-    v9 = v8->mUnk_00;
-    v10 = v8->mUnk_04;
-    v9 += mUnk_20.mUnk_24.mUnk_00;
-    sp0.mUnk_00 = v9 + mUnk_7cc.mUnk_00;
-    v11 = v10 + mUnk_20.mUnk_24.mUnk_04;
-    v12 = (struct Unkov002_020f6cf8_2 **) &mUnk_5e0;
-    sp0.mUnk_04 = v11 + mUnk_7cc.mUnk_04;
-    v13 = (*v12)->mUnk_28;
-    sp0.mUnk_08 = v9;
-    sp0.mUnk_0c = v11;
-    v13(v12, &sp0);
+    Unk020031ac off = *func_v11();
+    Unk020031ac pos;
+    off.mUnk_00 += mUnk_20.mUnk_24.mUnk_00;
+    off.mUnk_04 += mUnk_20.mUnk_24.mUnk_04;
+    pos.mUnk_00 = off.mUnk_00 + mUnk_7cc.mUnk_00;
+    pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
+    mUnk_5e0.func_v10(&pos);
 }
 
 void CFieldPokemon::func_ov002_020f9d0c(s32 b, s32 c, s32 d, s32 e) {

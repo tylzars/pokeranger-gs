@@ -211,10 +211,10 @@ void CSkyActorIcon::func_ov003_0210afcc(s32 a1) {
 
     v1 = mUnk_4d8;
     v2 = mUnk_4c8;
-    v3 = mUnk_4c4 - (u16) (v1 >> 1 << 0xc);
+    v3 = mUnk_4c4 - (u16) ((v1 >> 1) << 0xc) - v2;
     mUnk_04[0].mUnk_200 =
         mUnk_4c0 + (((struct Unk0209cb44_10 *) &FX_SinCosTable_)[(u16) (v1 << 0xa) >> 4].mUnk_00 << 2);
-    mUnk_04[0].mUnk_204 = v3 - v2;
+    mUnk_04[0].mUnk_204 = v3;
     v4 = mUnk_4b4->mUnk_214;
     mUnk_04[0].mUnk_148.mUnk_18 = v4;
     mUnk_04[0].mUnk_148.mUnk_1c = v4;

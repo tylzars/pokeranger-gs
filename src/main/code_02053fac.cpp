@@ -927,10 +927,9 @@ struct Unk020542f0E {
     /* 5c */ s32 (*mUnk_5c)(...);
 };
 
-// non-matching: regs, order
 void CPokemonSkill::func_020542f0(CSkyCapturePokemon *a1) {
     struct Unk020542f0 *a0 = (struct Unk020542f0 *) this;
-    s32 v1 __attribute__((aligned(4)));
+    s32 v1;
     struct Unk020542f0D *v2;
     struct Unk020542f0D *v3;
     struct Unk020b617c_19 *v5;
@@ -938,12 +937,12 @@ void CPokemonSkill::func_020542f0(CSkyCapturePokemon *a1) {
 
     a0->mUnk_188 = (s32) a1;
     a0->mUnk_0f = 1;
-    v1 = 0;
-    a0->mUnk_6d = v1;
-    a0->mUnk_190 = v1;
+    a0->mUnk_6d = 0;
+    a0->mUnk_190 = 0;
     a0->mUnk_17 = a0->mUnk_17 & ~1;
-    a0->mUnk_6c = v1;
-    a0->mUnk_84 = v1;
+    a0->mUnk_6c = 0;
+    a0->mUnk_84 = 0;
+    v1 = 0;
     if (a0->mUnk_18c > 0) {
         do {
             z9 = 0;

@@ -445,35 +445,26 @@ struct Unk020552acE {
 
 // non-matching: regs, order
 void func_020552ac(struct Unk020552ac *a0, struct Unk02054900 *a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    struct Unk020552acE *v2;
-    struct Unk02054710B *v3;
-    struct Unk020552acE *v4;
-    s32 v5;
-    s32 v6;
-    struct Unk020552acD *v7;
-    struct Unk02054710B *v8;
-
-    v1 = a0->mUnk_190;
-    v2 = a0->mUnk_19c;
-    v3 = a0->mUnk_198;
-    if (v2) {
-        v4 = &v2[v1];
-        v4->mUnk_160 = 0;
-        v4->mUnk_164 = 0;
+    CPokemonSkill *skill = (CPokemonSkill *) a0;
+    s32 n = skill->mUnk_190;
+    CActor *shadows = skill->mUnk_19c;
+    UnkStruct_02053858 *actor = &skill->mUnk_198[n];
+    if (shadows) {
+        CActor *shadow = &shadows[n];
+        shadow->mUnk_148.mUnk_18 = 0;
+        shadow->mUnk_148.mUnk_1c = 0;
     }
-    v5 = a1->mUnk_00;
-    v6 = a1->mUnk_04;
-    a0->mUnk_42 = 8;
-    a0->mUnk_24 = v5;
-    a0->mUnk_28 = v6;
-    a0->mUnk_2c = a2;
-    a0->mUnk_30 = a3;
-    a0->mUnk_34 = a4;
-    ((s32(*)(...)) func_02054830)(a0, &v3[v1], a2, a3, v5, v6);
-    v7 = a0->mUnk_180;
-    v8 = &v3[v1];
-    v8->mUnk_00->mUnk_58(v8, a4, v7->mUnk_12, v7->mUnk_14);
-    a0->mUnk_00->mUnk_34(a0, &v3[v1]);
-    func_02054710((CPokemonSkill *) a0, (void *) &v3[v1], 0);
+    s32 x = a1->mUnk_00;
+    s32 y = a1->mUnk_04;
+    skill->mUnk_42 = 8;
+    skill->mUnk_24 = x;
+    skill->mUnk_28 = y;
+    skill->mUnk_2c = a2;
+    skill->mUnk_30 = a3;
+    skill->mUnk_34 = a4;
+    ((s32(*)(...)) func_02054830)(skill, actor, a2, a3, x, y);
+    struct Unk02053650 *data = skill->mUnk_180;
+    actor->func_v22(a4, data->mUnk_12, data->mUnk_14);
+    skill->func_v13((struct Unk02055da8B *) actor);
+    func_02054710(skill, (void *) actor, 0);
 }

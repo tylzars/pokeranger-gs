@@ -270,9 +270,9 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
             for (s32 i = 0; i < 3; i++) {
                 func_02016d6c((struct Unk02016c84Y *) self->mUnk_29c, 1, base + i, 0);
             }
-            s32 base2 = ((s32 *) data_020a7d68)[a1];
+            base = ((s32 *) data_020a7d68)[a1];
             for (s32 j = 0; j < 3; j++) {
-                func_02016d6c((struct Unk02016c84Y *) self->mUnk_29c, 1, base2 + j, 0);
+                func_02016d6c((struct Unk02016c84Y *) self->mUnk_29c, 1, base + j, 0);
             }
             return;
         }

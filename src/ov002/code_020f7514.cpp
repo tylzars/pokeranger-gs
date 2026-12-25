@@ -918,34 +918,21 @@ struct Unkov002_020f7d84_2 {
     /* c08 */ struct Unk0205646c mUnk_c08;
 };
 
-// non-matching: frame, order
 void CFieldActor::func_v20(struct Unk02010a20T *param_1) {
     struct Unkov002_020f7d84_2 *a0 = (struct Unkov002_020f7d84_2 *) this;
     Unk02010a20T *a1 = (Unk02010a20T *) param_1;
-    struct Unkov002_020d3894B_6 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unkov002_020fab50C **v5;
-
-    s32 (*v6)(...);
-    struct Unkov002_020f7d84Y sp0;
 
     ((CActor *) a0)->CActor::func_v20(a1);
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f == 0) {
         return;
     }
-    v1 = (Unkov002_020d3894B_6 *) (((CActor *) a0)->func_v11());
-    v2 = v1->mUnk_00 + a0->mUnk_44;
-    v3 = v1->mUnk_04;
-    sp0.mUnk_00 = v2 + a0->mUnk_7cc;
-    v4 = v3 + a0->mUnk_48;
-    v5 = &a0->mUnk_5e0;
-    sp0.mUnk_0c = v4;
-    sp0.mUnk_04 = v4 + a0->mUnk_7d0;
-    v6 = (*v5)->mUnk_28;
-    sp0.mUnk_08 = v2;
-    v6(v5, &sp0);
+    Unk020031ac off = *((CActor *) a0)->func_v11();
+    Unk020031ac pos;
+    off.mUnk_00 += a0->mUnk_44;
+    off.mUnk_04 += a0->mUnk_48;
+    pos.mUnk_00 = off.mUnk_00 + a0->mUnk_7cc;
+    pos.mUnk_04 = off.mUnk_04 + a0->mUnk_7d0;
+    ((CActor *) &a0->mUnk_5e0)->func_v10(&pos);
 }
 
 struct Unkov002_020f7e0c {
@@ -992,17 +979,8 @@ struct Unkov002_020eeb10 {
     /* 920 */ struct Unkov002_020eeb10C *mUnk_920;
 };
 
-// non-matching: frame, order
 void CFieldActor::func_v8(s32 a1, s32 a2, s32 a3) {
     struct Unkov002_020eeb10 *a0 = (struct Unkov002_020eeb10 *) this;
-    struct Unkov002_020d3894B_6 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unkov002_020fab50C **v5;
-
-    s32 (*v6)(...);
-    struct Unkov002_020f7d84Y sp0;
 
     a0->mUnk_b0 = 0;
     a0->mUnk_b4 = a1;
@@ -1013,17 +991,13 @@ void CFieldActor::func_v8(s32 a1, s32 a2, s32 a3) {
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f == 0) {
         return;
     }
-    v1 = (Unkov002_020d3894B_6 *) (((CActor *) a0)->func_v11());
-    v2 = v1->mUnk_00 + a0->mUnk_44;
-    v3 = v1->mUnk_04;
-    sp0.mUnk_00 = v2 + a0->mUnk_7cc;
-    v4 = v3 + a0->mUnk_48;
-    v5 = &a0->mUnk_5e0;
-    sp0.mUnk_0c = v4;
-    sp0.mUnk_04 = v4 + a0->mUnk_7d0;
-    v6 = (*v5)->mUnk_28;
-    sp0.mUnk_08 = v2;
-    v6(v5, &sp0);
+    Unk020031ac off = *((CActor *) a0)->func_v11();
+    Unk020031ac pos;
+    off.mUnk_00 += a0->mUnk_44;
+    off.mUnk_04 += a0->mUnk_48;
+    pos.mUnk_00 = off.mUnk_00 + a0->mUnk_7cc;
+    pos.mUnk_04 = off.mUnk_04 + a0->mUnk_7d0;
+    ((CActor *) &a0->mUnk_5e0)->func_v10(&pos);
 }
 
 struct Unkov002_020eec50 {
@@ -1063,17 +1037,8 @@ struct Unkov002_020eec50 {
     /* 920 */ struct Unkov002_020eec50C *mUnk_920;
 };
 
-// non-matching: frame, order
 void CFieldActor::func_v9(s32 a1, s32 a2) {
     struct Unkov002_020eec50 *a0 = (struct Unkov002_020eec50 *) this;
-    struct Unkov002_020d3894B_6 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unkov002_020fab50C **v5;
-
-    s32 (*v6)(...);
-    struct Unkov002_020f7d84Y sp0;
 
     a0->mUnk_b0 = 0;
     a0->mUnk_b4 = a1;
@@ -1083,17 +1048,13 @@ void CFieldActor::func_v9(s32 a1, s32 a2) {
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f == 0) {
         return;
     }
-    v1 = (Unkov002_020d3894B_6 *) (((CActor *) a0)->func_v11());
-    v2 = v1->mUnk_00 + a0->mUnk_44;
-    v3 = v1->mUnk_04;
-    sp0.mUnk_00 = v2 + a0->mUnk_7cc;
-    v4 = v3 + a0->mUnk_48;
-    v5 = &a0->mUnk_5e0;
-    sp0.mUnk_0c = v4;
-    sp0.mUnk_04 = v4 + a0->mUnk_7d0;
-    v6 = (*v5)->mUnk_28;
-    sp0.mUnk_08 = v2;
-    v6(v5, &sp0);
+    Unk020031ac off = *((CActor *) a0)->func_v11();
+    Unk020031ac pos;
+    off.mUnk_00 += a0->mUnk_44;
+    off.mUnk_04 += a0->mUnk_48;
+    pos.mUnk_00 = off.mUnk_00 + a0->mUnk_7cc;
+    pos.mUnk_04 = off.mUnk_04 + a0->mUnk_7d0;
+    ((CActor *) &a0->mUnk_5e0)->func_v10(&pos);
 }
 
 struct Unkov002_020eed90 {
@@ -1133,20 +1094,11 @@ struct Unkov002_020eed90 {
     /* 920 */ struct Unkov002_020eed90C *mUnk_920;
 };
 
-// non-matching: frame, order
 void CFieldActor::func_v10(struct Unk020031ac *param_1) {
     struct Unkov002_020eed90 *a0 = (struct Unkov002_020eed90 *) this;
     Unk020031ac *a1 = (Unk020031ac *) param_1;
     s32 v1;
     s32 v2;
-    struct Unkov002_020d3894B_6 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Unkov002_020fab50C **v7;
-
-    s32 (*v8)(...);
-    struct Unkov002_020f7d84Y sp0;
 
     v2 = a1->mUnk_04;
     v1 = a1->mUnk_00;
@@ -1158,17 +1110,13 @@ void CFieldActor::func_v10(struct Unk020031ac *param_1) {
     if ((u32) (a0->mUnk_5e4 << 0x1f) >> 0x1f == 0) {
         return;
     }
-    v3 = (Unkov002_020d3894B_6 *) (((CActor *) a0)->func_v11());
-    v4 = v3->mUnk_00 + a0->mUnk_44;
-    v5 = v3->mUnk_04;
-    sp0.mUnk_00 = v4 + a0->mUnk_7cc;
-    v6 = v5 + a0->mUnk_48;
-    v7 = &a0->mUnk_5e0;
-    sp0.mUnk_0c = v6;
-    sp0.mUnk_04 = v6 + a0->mUnk_7d0;
-    v8 = (*v7)->mUnk_28;
-    sp0.mUnk_08 = v4;
-    v8(v7, &sp0);
+    Unk020031ac off = *((CActor *) a0)->func_v11();
+    Unk020031ac pos;
+    off.mUnk_00 += a0->mUnk_44;
+    off.mUnk_04 += a0->mUnk_48;
+    pos.mUnk_00 = off.mUnk_00 + a0->mUnk_7cc;
+    pos.mUnk_04 = off.mUnk_04 + a0->mUnk_7d0;
+    ((CActor *) &a0->mUnk_5e0)->func_v10(&pos);
 }
 
 void func_ov002_020f7fdc(struct Unkov002_020f7fdc *a0) {

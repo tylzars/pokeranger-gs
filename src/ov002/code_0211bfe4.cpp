@@ -346,14 +346,10 @@ struct Unkov002_0211c37cZ {
     /* 64 */ s32 pad_64[6];
 };
 
-// non-matching: regs, order
 s32 func_ov002_0211c37c(struct Unkov002_0211c37c *a0) {
-    s32 v6;
-    s32 v7;
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
-    s32 v4;
     s32 v5;
     s32 v9;
     struct Unkov002_0211c37cZ sp0;
@@ -362,7 +358,6 @@ s32 func_ov002_0211c37c(struct Unkov002_0211c37c *a0) {
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
     ((UnkStruct_02023088B *) &sp0)->func_02023088();
-    v4 = v1 << 0xc;
     sp0.mUnk_02 = 0x33;
     sp0.mUnk_34 = (v1 << 0xc);
     sp0.mUnk_38 = v2 - 0xff << 0xc;
@@ -379,13 +374,11 @@ s32 func_ov002_0211c37c(struct Unkov002_0211c37c *a0) {
     sp0.mUnk_30 = v2 + 0xc;
     ((UnkStruct_020287f4 *) ((&data_020b6468)))->func_020237f0((UnkStruct_02023088 *) &sp0);
     v5 = 0;
-    v7 = v3 + 7;
-    v6 = v2 - 7 << 0xc;
     while (v5 < 3) {
-        sp0.mUnk_0e = v7 + (v5 << 3);
         sp0.mUnk_02 = 0x35;
         sp0.mUnk_34 = (v1 << 0xc);
-        sp0.mUnk_38 = v6;
+        sp0.mUnk_38 = v2 - 7 << 0xc;
+        sp0.mUnk_0e = v3 + 7 + (v5 << 3);
         sp0.mUnk_2c = 0;
         sp0.mUnk_30 = -0x100;
         ((UnkStruct_020287f4 *) ((&data_020b6468)))->func_020237f0((UnkStruct_02023088 *) &sp0);
@@ -656,31 +649,18 @@ struct Unkov002_0211c870 {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unkov002_021186bcB_2 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ u8 pad_28[0x4];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-// non-matching: frame, regs, sched
 s32 func_ov002_0211c870(struct Unkov002_0211c870 *a0) {
-    s32 v2 = a0->mUnk_08;
     s32 v1 = a0->mUnk_04;
+    s32 v2 = a0->mUnk_08;
     s32 v3 = a0->mUnk_0c;
     s32 v4 = a0->mUnk_10;
-    struct Unkov002_021186bcB_2 **v5 =
-        (struct Unkov002_021186bcB_2 **) func_ov002_021183fc((struct Unk02026704Y *) a0->mUnk_00);
+    CActor *v5 = (CActor *) func_ov002_021183fc((struct Unk02026704Y *) a0->mUnk_00);
     if (v5) {
-        struct Unk020031ac pos = *(struct Unk020031ac *) (*v5)->mUnk_2c(v5);
-        struct Unk020031ac start = pos;
-        start.mUnk_00 += v1 << 0xc;
-        start.mUnk_04 += v2 << 0xc;
-        struct Unk020031ac end;
+        Unk020031ac pos = *v5->func_v11();
+        Unk020031ac start;
+        Unk020031ac end;
+        start.mUnk_00 = pos.mUnk_00 + (v1 << 0xc);
+        start.mUnk_04 = pos.mUnk_04 + (v2 << 0xc);
         end.mUnk_00 = start.mUnk_00 + (v3 << 0xc);
         end.mUnk_04 = start.mUnk_04 + (v4 << 0xc);
         func_020287f4(&data_020b6468, start, end);

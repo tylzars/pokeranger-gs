@@ -320,8 +320,10 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     struct Unk020f4380Box box;
     box.h = height020f4380(mUnk_920);
     box.w = width020f4380(mUnk_920);
-    box.y = func_v11()->mUnk_04 + (mUnk_920->mUnk_0f << 0xc) - height020f4380(mUnk_920) / 2;
-    box.x = func_v11()->mUnk_00 + (mUnk_920->mUnk_0e << 0xc) - width020f4380(mUnk_920) / 2;
+    s32 y = func_v11()->mUnk_04 + (mUnk_920->mUnk_0f << 0xc) - height020f4380(mUnk_920) / 2;
+    s32 x = func_v11()->mUnk_00 + (mUnk_920->mUnk_0e << 0xc) - width020f4380(mUnk_920) / 2;
+    box.y = y;
+    box.x = x;
     *(struct Unk020f4380Box *) &mUnk_820 = box;
     mUnk_834 = mUnk_920->mUnk_0d;
     *(struct Unk020f4380Box *) &mUnk_840 = box;
