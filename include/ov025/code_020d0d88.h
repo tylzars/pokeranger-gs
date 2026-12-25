@@ -38,8 +38,6 @@ struct Unkov025_020d10b0Z {
 };
 
 extern class CDoubleScreenContext *data_ov025_020d2b00;
-extern struct Unkov025_020d1fc8 data_ov025_020d2b50;
-extern u8 data_ov025_020d2c60[];
 
 s32 func_ov025_020d0d88(struct Unkov025_020d0b0c *a0);
 s32 func_ov025_020d0dbc(s32 *a0);
