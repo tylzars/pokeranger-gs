@@ -9,7 +9,6 @@
 #include "main/code_02012fe8.h"
 #include "ov002/code_020ed988.h"
 
-// non-matching: regs
 s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0Y *a1, s32 a2, s32 a3,
                         struct Unkov002_020f80d0X *a4, struct Unk0200327cD *a5, s32 *a6) {
     struct Unkov002_020f83c4D *v1;
@@ -44,10 +43,13 @@ s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0
                 b24.z = v2;
                 v5 = &b24;
                 if (v1->mUnk_1c == 0) {
-                    v6 = (a4 || a6) ? func_0200327c((struct Unk0200327c *) v5, (struct Unk0200327cB_3 *) &v1->mUnk_08,
-                                                    (struct Unk0200327cC_2 *) &b16, (struct Unk0200327cD_2 *) a5)
-                                    : func_0200327c((struct Unk0200327c *) v5, (struct Unk0200327cB_3 *) &v1->mUnk_08,
-                                                    0, (struct Unk0200327cD_2 *) a5);
+                    if (a4 || a6) {
+                        v6 = func_0200327c((struct Unk0200327c *) v5, (struct Unk0200327cB_3 *) &v1->mUnk_08,
+                                           (struct Unk0200327cC_2 *) &b16, (struct Unk0200327cD_2 *) a5);
+                    } else {
+                        v6 = func_0200327c((struct Unk0200327c *) v5, (struct Unk0200327cB_3 *) &v1->mUnk_08, 0,
+                                           (struct Unk0200327cD_2 *) a5);
+                    }
                     if (v6 != 0) {
                         if (a4) {
                             a4->mUnk_00 = b16.mUnk_00;
@@ -69,7 +71,11 @@ s32 func_ov002_020f80d0(struct Unkov002_020f83c4D **a0, struct Unkov002_020f80d0
                         }
                     }
                 } else {
-                    v6 = (a4 || a6) ? func_02003670(v5, &v1->mUnk_08, &b8, a5) : func_02003670(v5, &v1->mUnk_08, 0, a5);
+                    if (a4 || a6) {
+                        v6 = func_02003670(v5, &v1->mUnk_08, &b8, a5);
+                    } else {
+                        v6 = func_02003670(v5, &v1->mUnk_08, 0, a5);
+                    }
                     if (v6 != 0) {
                         if (a4) {
                             a4->mUnk_00 = b8.mUnk_00;

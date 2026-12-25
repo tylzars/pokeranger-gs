@@ -794,10 +794,8 @@ static inline BOOL func_ov002_0211ad20_inline(struct Unkov002_0211ad20U *p) {
     return p->mUnk_668 != p->mUnk_66a;
 }
 
-// non-matching: regs
 s32 func_ov002_0211ad20(void) {
     struct Unkov002_0211ad20V *v2;
-    struct Unkov002_0211ad20X *v1 __attribute__((aligned(4)));
     s32 v3;
     struct Unkov002_0211ad20U *v6;
     s32 v7;
@@ -807,7 +805,8 @@ s32 func_ov002_0211ad20(void) {
     if ((*(struct Unkov002_0211ad20_109 *) &data_020bd32c)
             .mUnk_00->mUnk_2e[(*(struct Unkov002_0211ad20_109 *) &data_020bd32c).mUnk_04]
             .mUnk_00 >= 0) {
-        v1 = (*(struct Unkov002_0211ad20X **) &data_ov002_021260e0);
+        struct Unkov002_0211ad20X *v1 __attribute__((aligned(4))) =
+            (*(struct Unkov002_0211ad20X **) &data_ov002_021260e0);
         v2 = (Unkov002_0211ad20V *) (((UnkVirtuals *) v1)->func_v11(-1));
         (*(struct Unkov002_0211ad20_109 *) &data_020bd32c)
             .mUnk_00->mUnk_2e[(*(struct Unkov002_0211ad20_109 *) &data_020bd32c).mUnk_04]

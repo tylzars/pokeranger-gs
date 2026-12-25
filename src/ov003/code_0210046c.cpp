@@ -252,7 +252,6 @@ struct Unkov003_021007a8Z {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: regs, sched
 s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, s32 *a2, s32 *a3) {
     s32 v1;
     s32 v2;
@@ -285,7 +284,8 @@ s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, 
     v4 = a0->mUnk_70;
     v5 = sp0.mUnk_08;
     v6 = a0->mUnk_90;
-    FX_InvAsync((s32) ((((s64) v3 * v4 + (s64) v1 * v2) + (s64) v5 * v6) >> 12) + a0->mUnk_a0);
+    s32 w = (((s64) v3 * v4 + (s64) v1 * v2) + (s64) v5 * v6) >> 12;
+    FX_InvAsync(w + a0->mUnk_a0);
     v7 = sp0.mUnk_04;
     v8 = a0->mUnk_74;
     v9 = sp0.mUnk_00;
@@ -299,7 +299,8 @@ s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, 
     v16 = a0->mUnk_88;
     q5 = (s32) ((((s64) v9 * v15 + (s64) v7 * v10) + (s64) v11 * v16) >> 12);
     v17 = q5 + a0->mUnk_98;
-    v19 = ((v18 = FX_GetDivResultFx64c()) * v14 + 0x80000000);
+    v18 = FX_GetDivResultFx64c();
+    v19 = v18 * v14 + 0x80000000;
     q5 = (s32) (v19 >> 32);
     v20 = q5 + 0x1000 >> 1;
     *a2 = (v20 << 8) - v20 + 0x800 >> 0xc;
