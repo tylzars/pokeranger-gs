@@ -10,6 +10,7 @@
 #include "main/code_0203068c.h"
 #include "matrix_4x3_basic_2.h"
 #include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 const struct Unk0209bdb8 data_0209c206 = {2, {0, 0}, 4096, -128, 0};
 
@@ -193,8 +194,8 @@ void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         v6 = a1->mUnk_54;
         a1->mUnk_14 = FX_Mul(v6, v5);
         func_02037c78_inline((Unk020031ac *) &a2->mUnk_38, a1, *(Unk020031ac *) &a1->mUnk_10, a1->mUnk_3c);
-        a2->mUnk_30 = FX_SinCosTable_[a1->mUnk_44 >> 4 << 1];
-        a2->mUnk_34 = FX_SinCosTable_[(a1->mUnk_44 >> 4 << 1) + 1];
+        a2->mUnk_30 = FX_SinIdx(a1->mUnk_44);
+        a2->mUnk_34 = FX_CosIdx(a1->mUnk_44);
         a1->mUnk_00 += a1->mUnk_18;
         a1->mUnk_04 += a1->mUnk_1c;
         a1->mUnk_44 += 0x200;
@@ -324,8 +325,8 @@ void func_02038614(struct Unk02038614Y *a0, struct Unk02038614X *a1, struct Unk0
                     if (MATH_Rand16_i2(&data_020c20bc, 3) > 1) {
                         v24 = (u16) (v24 + 0x8000);
                     }
-                    a2->mUnk_30 = ((s16 *) &FX_SinCosTable_)[v24 >> 4 << 1];
-                    a2->mUnk_34 = ((s16 *) &FX_SinCosTable_)[(v24 >> 4 << 1) + 1];
+                    a2->mUnk_30 = FX_SinIdx(v24);
+                    a2->mUnk_34 = FX_CosIdx(v24);
                 }
             }
         }

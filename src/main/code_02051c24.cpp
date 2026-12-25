@@ -16,12 +16,13 @@
 #include "code_02094ec4.h"
 #include "fixed_arctangent.h"
 #include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 static inline void func_02051c24_inline(CActorEffect *a0, const u16 &a1) {
     if (a0->mUnk_240 != 0) {
         a0->mUnk_148.mUnk_22 = a1 - 0x4000;
-        a0->mUnk_148.mUnk_24 = FX_SinCosTable_[(a0->mUnk_148.mUnk_22 >> 4) * 2];
-        a0->mUnk_148.mUnk_28 = FX_SinCosTable_[(a0->mUnk_148.mUnk_22 >> 4) * 2 + 1];
+        a0->mUnk_148.mUnk_24 = FX_SinIdx(a0->mUnk_148.mUnk_22);
+        a0->mUnk_148.mUnk_28 = FX_CosIdx(a0->mUnk_148.mUnk_22);
     } else {
         func_02010968(a0, a1);
     }

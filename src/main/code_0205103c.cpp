@@ -3,13 +3,14 @@
 #include "main/code_02011414.h"
 #include "main/code_02012fe8.h"
 #include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 static inline s32 func_0205103c_inline5(u16 a) {
-    return ((const s16 *) FX_SinCosTable_)[(a >> 4) * 2];
+    return FX_SinIdx(a);
 }
 
 static inline s32 func_0205103c_inline6(u16 a) {
-    return ((const s16 *) FX_SinCosTable_)[(a >> 4) * 2 + 1];
+    return FX_CosIdx(a);
 }
 
 static inline void func_0205103c_inline(struct Unk0205103c *a, u16 b) {

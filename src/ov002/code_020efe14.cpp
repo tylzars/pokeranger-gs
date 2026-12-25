@@ -15,6 +15,7 @@
 #include "ov002/code_020ef150.h"
 #include "ov002/code_020f09e0.h"
 #include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 CFieldTargetObjectBossZone::~CFieldTargetObjectBossZone() {}
 
@@ -131,8 +132,7 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     sp24.mUnk_04 = v9;
     v7->mUnk_08 = 0;
     sp24.mUnk_00 = v8;
-    MTX_RotZ33_(sp30, ((s16 *) &FX_SinCosTable_)[(u16) (((v3 << 0x10) - v3) / 0x168) >> 4 << 1],
-                ((s16 *) &FX_SinCosTable_)[((u16) (((v3 << 0x10) - v3) / 0x168) >> 4 << 1) + 1]);
+    MTX_RotZ33_(sp30, FX_SinIdx((u16) (((v3 << 0x10) - v3) / 0x168)), FX_CosIdx((u16) (((v3 << 0x10) - v3) / 0x168)));
     MTX_MultVec33((const Vec3 *) &sp24, (const MtxFx33 *) sp30, (Vec3 *) &sp18);
     v10 = sp18.mUnk_00;
     v11 = 0;

@@ -15,6 +15,7 @@
 #include "mi_dma_itcm.h"
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
+#include "fx_sincos.h"
 
 const struct Unk02029424B data_0209c00c[1] = {{0x38, 0, 0, 0xffc8}};
 
@@ -270,8 +271,8 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
         v2 = data_020c20bc_inline(8) + 40;
     }
     mUnk_a8.mUnk_14 = v2;
-    s32 v4 = FX_SinCosTable_[(mUnk_11c >> 4) * 2 + 1];
-    s32 v5 = FX_SinCosTable_[(mUnk_11c >> 4) * 2];
+    s32 v4 = FX_CosIdx(mUnk_11c);
+    s32 v5 = FX_SinIdx(mUnk_11c);
     v1 = a1->mUnk_18;
     s32 x = FX_Mul(v1, v4);
     s32 y = FX_Mul(v1, v5);

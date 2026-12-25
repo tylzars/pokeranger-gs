@@ -20,6 +20,7 @@
 #include "main/code_02022580.h"
 #include "ov023/code_020d33a0.h"
 #include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 s32 func_0204f158(...);
 s32 func_ov023_020d7564(...);
@@ -52,7 +53,7 @@ void CWaterPlayer::func_v2(s32 a1) {
                 mUnk_738 = mUnk_71c;
                 mUnk_718 = 0;
             } else {
-                s32 s = FX_SinCosTable_[((u16) ((mUnk_724 << 0xe) / 0x28) >> 4) * 2];
+                s32 s = FX_SinIdx((u16) ((mUnk_724 << 0xe) / 0x28));
                 mUnk_718 = FX_Mul(s, mUnk_73c);
             }
             break;
@@ -215,10 +216,10 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         mUnk_724 = v1;
         func_v5(1, v1);
         v3 = mUnk_728;
-        v4 = FX_SinCosTable_[v3 >> 4 << 1];
+        v4 = FX_SinIdx(v3);
         mUnk_148.mUnk_22 = v3;
         mUnk_148.mUnk_24 = v4;
-        mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
+        mUnk_148.mUnk_28 = FX_CosIdx(mUnk_148.mUnk_22);
         v5 = mUnk_738 + mUnk_73c;
         mUnk_738 = v5;
         v6 = v5 - data_ov023_020da470.mUnk_ad4;
@@ -241,7 +242,7 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         mUnk_b0.mUnk_18 = v7;
     } else {
         v9 = v2 << 0xe;
-        v10 = FX_SinCosTable_[((u16) (v9 / 0x14) >> 4 << 1) + 1];
+        v10 = FX_CosIdx((u16) (v9 / 0x14));
         v11 = mUnk_73c;
         v12 = (s64) v10 * v11;
         mUnk_718 = (s32) ((v12 + 0x800) >> 12);
@@ -287,8 +288,8 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
         v1 = mUnk_1d8;
         if ((v1 & 0x40000000) != 0 && mUnk_72c > 0 && (v1 & 0x10000000) == 0) {
             mUnk_148.mUnk_22 = mUnk_728 + 0x8000;
-            mUnk_148.mUnk_24 = FX_SinCosTable_[mUnk_148.mUnk_22 >> 4 << 1];
-            mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
+            mUnk_148.mUnk_24 = FX_SinIdx(mUnk_148.mUnk_22);
+            mUnk_148.mUnk_28 = FX_CosIdx(mUnk_148.mUnk_22);
             mUnk_33c = 2;
             mUnk_724 = 0x14;
             mUnk_718 = 0;

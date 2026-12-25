@@ -8,6 +8,7 @@
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
 #include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 extern "C" void func_02074bb4(struct Unk02013018V *a0);
 extern "C" void func_02074da0(struct Unk02013018V *a0, s16 a1, s16 a2, s32 a3);
@@ -302,12 +303,6 @@ void func_02013760(struct Unk02013730 *a0) {
     a0->mUnk_3c = 0;
 }
 
-static inline s16 FX_CosIdx(s32 idx) {
-    return FX_SinCosTable_[((idx >> 4) << 1) + 1];
-}
-static inline s16 FX_SinIdx(s32 idx) {
-    return FX_SinCosTable_[(idx >> 4) << 1];
-}
 static inline s32 FX_MulRounded(s32 a, s32 b) {
     return FX_Mul(a, b);
 }

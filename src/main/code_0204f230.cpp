@@ -4,6 +4,7 @@
 #include "main/code_0204fea8.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0200da64.h"
+#include "fx_sincos.h"
 
 void CActorIcon::func_0204f230(s32 a1, CActor *a2, s32 a3, s32 a4, s32 a5) {
     CActor *v1;
@@ -253,8 +254,7 @@ void CActorIcon::func_0204f7d4(s32 a1) {
     v1 = mUnk_3d4;
     v2 = v1 % 0x78;
     v3 = &mUnk_04[0];
-    v3->func_v8(mUnk_3c4 + (FX_SinCosTable_[((u16) (v2 << 0xa) >> 4) * 2] << 1), mUnk_3c8,
-                mUnk_3cc + (u16) (v2 >> 3 << 0xc));
+    v3->func_v8(mUnk_3c4 + (FX_SinIdx((u16) (v2 << 0xa)) << 1), mUnk_3c8, mUnk_3cc + (u16) (v2 >> 3 << 0xc));
     v4 = 0x1000;
     if (v2 < 0x1e) {
         v4 = (v2 << 0xc) / 0x1e;
@@ -289,8 +289,7 @@ void CActorIcon::func_0204f8f8(s32 a1) {
 
     v1 = mUnk_3d4;
     v2 = &mUnk_04[0];
-    v2->func_v8(mUnk_3c4 + (FX_SinCosTable_[((u16) (v1 << 0xa) >> 4) * 2] << 2), mUnk_3c8,
-                mUnk_3cc + (u16) (v1 >> 1 << 0xc));
+    v2->func_v8(mUnk_3c4 + (FX_SinIdx((u16) (v1 << 0xa)) << 2), mUnk_3c8, mUnk_3cc + (u16) (v1 >> 1 << 0xc));
     mUnk_04[0].mUnk_148.mUnk_18 = 0x1000;
     mUnk_04[0].mUnk_148.mUnk_1c = 0x1000;
 }

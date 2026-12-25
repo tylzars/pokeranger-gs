@@ -26,6 +26,7 @@
 #include "main/code_02003060.h"
 #include "main/code_02053fac.h"
 #include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 struct Unkov023_020d33a0Z {
     /* 00 */ s32 pad_00[1];
@@ -300,7 +301,7 @@ void CWaterEnemyObject::func_ov023_020d3bcc() {
     Unk020031ac v1 = *func_v11();
 
     mUnk_71c += mUnk_71e;
-    v1.mUnk_00 = mUnk_204.mUnk_00 + FX_Mul(mUnk_714, FX_SinCosTable_[(mUnk_71c >> 4) * 2]);
+    v1.mUnk_00 = mUnk_204.mUnk_00 + FX_Mul(mUnk_714, FX_SinIdx(mUnk_71c));
     v1.mUnk_04 += mUnk_1f0;
     mUnk_b0.func_ov025_020d1a34_inline(&v1);
 }

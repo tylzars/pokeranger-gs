@@ -10,6 +10,7 @@
 #include "ov003/code_02102428.h"
 #include "main/code_0200ce30.h"
 #include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 void CSkyActor::CDrawPers::func_v3(IDrawableListener *param_1) {
     CActor::CDrawImp *v1;
@@ -201,7 +202,7 @@ void CSkyActorIcon::func_ov003_0210afcc(s32 a1) {
     s32 sine;
 
     v1 = mUnk_4d8;
-    sine = FX_SinCosTable_[(u16) (v1 << 0xa) >> 4 << 1];
+    sine = FX_SinIdx((u16) (v1 << 0xa));
     s32 x = mUnk_4c0;
     s32 y = mUnk_4c4;
     y -= (u32) ((v1 >> 1) << 0x1c) >> 0x10;

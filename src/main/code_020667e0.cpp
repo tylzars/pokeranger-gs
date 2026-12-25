@@ -4,6 +4,7 @@
 #include "main/code_020646d4.h"
 #include "main/code_02066778.h"
 #include "fx_mtx44.h"
+#include "fx_sincos.h"
 
 extern "C" s32 func_02065a80(void *a0, s32 a1);
 
@@ -88,9 +89,9 @@ void func_02067454(struct Unk02067730 *a0) {
 }
 
 s32 func_02067468(s32 *a0) {
-    return FX_SinCosTable_[((u16) *a0 >> 4) * 2];
+    return FX_SinIdx((u16) *a0);
 }
 
 s32 func_0206748c(s32 *a0) {
-    return FX_SinCosTable_[((u16) *a0 >> 4 << 1) + 1];
+    return FX_CosIdx((u16) *a0);
 }
