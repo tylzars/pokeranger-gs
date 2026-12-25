@@ -242,6 +242,8 @@ src/ov002/code_020f2f9c.cpp:
 // provisional: file name and boundaries
 src/ov002/code_020f3c80_ov002.cpp:
     .text       start:0x020f3c80 end:0x020f489c
+    .rodata     start:0x0211fadc end:0x0211fae8
+    .data       start:0x02123a14 end:0x02123b3c
 
 // provisional: file name and boundaries
 src/ov002/code_020f489c.cpp:

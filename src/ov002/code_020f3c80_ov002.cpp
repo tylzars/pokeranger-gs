@@ -50,8 +50,8 @@ struct Unkov002_020f3c80W {
     /* 04 */ s32 mUnk_04;
 };
 
-const s16 data_ov002_0211fadc[3] = {0x14, 0, 0x14};
 const s16 data_ov002_0211fae2[3] = {3, 4, 4};
+const s16 data_ov002_0211fadc[3] = {0x14, 0, 0x14};
 
 void func_ov002_020f3c80(struct Unkov002_020f3c80Y *a0, struct Unkov002_020f3dc4X **a1) {
     s32 v1;

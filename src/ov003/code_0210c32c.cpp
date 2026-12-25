@@ -21,25 +21,25 @@
 #include "ov003/code_02109db8.h"
 
 const struct Unkov003_0210c870 data_ov003_021197b0[2] = {{1, 0}, {20, 0}};
-const struct Unkov003_0210c870 data_ov003_021197b4[2] = {{1, 1}, {21, 3}};
-const struct Unkov003_0210c870 data_ov003_021197b8[2] = {{1, 0}, {19, 0}};
 const struct Unkov003_0210c870 data_ov003_021197bc[2] = {{1, 0}, {19, 0}};
+const struct Unkov003_0210c870 data_ov003_021197b8[2] = {{1, 0}, {19, 0}};
+const struct Unkov003_0210c870 data_ov003_021197b4[2] = {{1, 1}, {21, 3}};
 const struct Unkov003_0210c870 data_ov003_021197c0[2] = {{1, 1}, {21, 1}};
-const struct Unkov003_0210c870 data_ov003_021197c4[3] = {{2, 0}, {23, 3}, {24, 3}};
+const struct Unkov003_0210c870 data_ov003_0211980c[3] = {{2, 0}, {23, 1}, {24, 1}};
+const struct Unkov003_0210c870 data_ov003_021197fa[3] = {{2, 0}, {23, 1}, {19, 0}};
+const struct Unkov003_0210c870 data_ov003_02119806[3] = {{2, 0}, {23, 3}, {19, 0}};
+const struct Unkov003_0210c870 data_ov003_02119812[3] = {{2, 1}, {21, 1}, {22, 0}};
+const struct Unkov003_0210c870 data_ov003_021197f4[3] = {{2, 0}, {23, 1}, {19, 0}};
+const struct Unkov003_0210c870 data_ov003_021197ee[3] = {{2, 0}, {23, 3}, {19, 0}};
+const struct Unkov003_0210c870 data_ov003_021197e8[3] = {{2, 0}, {15, 1}, {20, 0}};
 const struct Unkov003_0210c870 data_ov003_021197ca[3] = {{2, 0}, {13, 1}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_021197d0[3] = {{2, 1}, {21, 3}, {22, 2}};
 const struct Unkov003_0210c870 data_ov003_021197d6[3] = {{2, 0}, {20, 1}, {19, 0}};
 const struct Unkov003_0210c870 data_ov003_021197dc[3] = {{2, 0}, {21, 3}, {20, 0}};
-const struct Unkov003_0210c870 data_ov003_021197e2[3] = {{2, 0}, {23, 1}, {24, 1}};
-const struct Unkov003_0210c870 data_ov003_021197e8[3] = {{2, 0}, {15, 1}, {20, 0}};
-const struct Unkov003_0210c870 data_ov003_021197ee[3] = {{2, 0}, {23, 3}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_021197f4[3] = {{2, 0}, {23, 1}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_021197fa[3] = {{2, 0}, {23, 1}, {19, 0}};
 const struct Unkov003_0210c870 data_ov003_02119800[3] = {{2, 0}, {23, 3}, {24, 3}};
-const struct Unkov003_0210c870 data_ov003_02119806[3] = {{2, 0}, {23, 3}, {19, 0}};
-const struct Unkov003_0210c870 data_ov003_0211980c[3] = {{2, 0}, {23, 1}, {24, 1}};
-const struct Unkov003_0210c870 data_ov003_02119812[3] = {{2, 1}, {21, 1}, {22, 0}};
 const struct Unkov003_0210c870 data_ov003_02119818[3] = {{2, 0}, {21, 3}, {22, 3}};
+const struct Unkov003_0210c870 data_ov003_021197c4[3] = {{2, 0}, {23, 3}, {24, 3}};
+const struct Unkov003_0210c870 data_ov003_021197d0[3] = {{2, 1}, {21, 3}, {22, 2}};
+const struct Unkov003_0210c870 data_ov003_021197e2[3] = {{2, 0}, {23, 1}, {24, 1}};
 const struct Unkov003_0210c870 data_ov003_0211981e[3] = {{2, 0}, {21, 1}, {20, 0}};
 const struct Unkov003_0210c870 data_ov003_02119824[4] = {{2, 0}, {21, 1}, {22, 1}, {0, 0}};
 const struct Unkov003_0210c870 *data_ov003_0211d324[11] = {

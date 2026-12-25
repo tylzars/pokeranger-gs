@@ -6297,6 +6297,7 @@ data_020c858c kind:bss addr:0x020c858c
 gPowerCommand kind:bss addr:0x020c85ac
 data_020c85c0 kind:bss addr:0x020c85c0
 data_020c85c4 kind:bss addr:0x020c85c4
+data_020c85c8 kind:bss addr:0x020c85c8
 gClockRequest kind:bss addr:0x020c85d8
 gMicrophoneCommand kind:bss addr:0x020c85e0
 data_020c85e4 kind:bss addr:0x020c85e4

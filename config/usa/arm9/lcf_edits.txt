@@ -11019,3 +11019,4 @@ alias data_ov029_020d1098 _ZTV22CMultiPlayToFieldScene 8
 alias data_ov030_020d5ab0 _ZTV18CSignMemoListState 8
 alias data_ov032_020d154c _ZTV28CDownloadMissionRestartScene 8
 alias data_ov032_020d15b4 _ZTV24CDownloadMissionEndScene 8
+alias data_ov002_02123a44 _ZTV23CFieldTargetObjectSpout 8

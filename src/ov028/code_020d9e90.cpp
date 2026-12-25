@@ -109,8 +109,8 @@ struct Unk020b61b0_23 {
     /* 40 */ s32 mUnk_40;
 };
 
-const s32 data_ov028_020dc938[2] = {0x257f, 0x257d};
 const s32 data_ov028_020dc940[2] = {0x2576, 0x257b};
+const s32 data_ov028_020dc938[2] = {0x257f, 0x257d};
 const s32 data_ov028_020dc948[10] = {0x10001d9, 0x10001db, 0x10001dd, 0x10001df, 0x10001e1,
                                      0x10001e3, 0x258b,    0x258d,    0x258f,    0x2591};
 

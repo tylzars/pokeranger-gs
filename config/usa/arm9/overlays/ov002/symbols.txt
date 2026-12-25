@@ -2551,8 +2551,8 @@ _ZTV28CFieldTargetObjectMagmaFloor kind:data(any) addr:0x02123914
 data_ov002_0212391c kind:data(any) addr:0x0212391c
 data_ov002_0212398c kind:data(any) addr:0x0212398c
 data_ov002_021239fc kind:data(any) addr:0x021239fc
-_ZTI23CFieldTargetObjectSpout kind:data(any) addr:0x02123a14
-_ZTS23CFieldTargetObjectSpout kind:data(any) addr:0x02123a20
+_ZTI23CFieldTargetObjectSpout kind:data(any) addr:0x02123a14 weak
+_ZTS23CFieldTargetObjectSpout kind:data(any) addr:0x02123a20 weak
 _ZTV23CFieldTargetObjectSpout kind:data(any) addr:0x02123a3c
 data_ov002_02123a44 kind:data(any) addr:0x02123a44
 data_ov002_02123ab4 kind:data(any) addr:0x02123ab4

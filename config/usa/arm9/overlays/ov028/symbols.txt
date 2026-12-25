@@ -369,9 +369,9 @@ _ZN15CGameTitleSceneD1Ev kind:function(arm,size=0x14) addr:0x020dc7c4
 _ZN15CGameTitleSceneD0Ev kind:function(arm,size=0x1c) addr:0x020dc7d8
 _Z19func_ov028_020dc7f4P18Unkov028_020dc7f4X kind:function(arm,size=0xf0) addr:0x020dc7f4
 _ZN15CGameTitleScene8func_v14Ev kind:function(arm,size=0x54) addr:0x020dc8e4
-data_ov028_020dc938 kind:data(any) addr:0x020dc938
-data_ov028_020dc940 kind:data(any) addr:0x020dc940
-data_ov028_020dc948 kind:data(any) addr:0x020dc948
+data_ov028_020dc938 kind:data(any) addr:0x020dc938 local
+data_ov028_020dc940 kind:data(any) addr:0x020dc940 local
+data_ov028_020dc948 kind:data(any) addr:0x020dc948 local
 data_ov028_020dc970 kind:data(any) addr:0x020dc970
 data_ov028_020dc980 kind:data(any) addr:0x020dc980
 data_ov028_020dc998 kind:data(any) addr:0x020dc998

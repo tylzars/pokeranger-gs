@@ -23,11 +23,11 @@
 #include "code_02075988.h"
 
 char data_ov004_022b1e34[] = "msg/jap.bmg.l";
-char data_ov004_022b1e24[] = "msg/spa.bmg.l";
+char data_ov004_022b1de4[] = "msg/eng.bmg.l";
 char data_ov004_022b1e14[] = "msg/fre.bmg.l";
 char data_ov004_022b1e04[] = "msg/ger.bmg.l";
 char data_ov004_022b1df4[] = "msg/ita.bmg.l";
-char data_ov004_022b1de4[] = "msg/eng.bmg.l";
+char data_ov004_022b1e24[] = "msg/spa.bmg.l";
 char data_ov004_022b1dd4[] = "msg/kor.bmg.l";
 const char *data_ov004_022b1e44[7] = {data_ov004_022b1e34, data_ov004_022b1de4, data_ov004_022b1e14,
                                       data_ov004_022b1e04, data_ov004_022b1df4, data_ov004_022b1e24,

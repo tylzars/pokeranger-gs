@@ -2249,7 +2249,7 @@ data_ov004_022b18cc kind:data(any) addr:0x022b18cc
 data_ov004_022b18d4 kind:data(any) addr:0x022b18d4
 data_ov004_022b18e0 kind:data(any) addr:0x022b18e0
 data_ov004_022b1920 kind:data(any) addr:0x022b1920
-data_ov004_022b1928 kind:data(any) addr:0x022b1928
+@650 kind:data(any) addr:0x022b1928 local
 data_ov004_022b193c kind:data(any) addr:0x022b193c
 data_ov004_022b1950 kind:data(any) addr:0x022b1950
 data_ov004_022b1964 kind:data(any) addr:0x022b1964
@@ -2294,19 +2294,19 @@ data_ov004_022b1e14 kind:data(any) addr:0x022b1e14
 data_ov004_022b1e24 kind:data(any) addr:0x022b1e24
 data_ov004_022b1e34 kind:data(any) addr:0x022b1e34
 data_ov004_022b1e44 kind:data(any) addr:0x022b1e44
-data_ov004_022b1e60 kind:data(any) addr:0x022b1e60
-data_ov004_022b1e70 kind:data(any) addr:0x022b1e70
-data_ov004_022b1e84 kind:data(any) addr:0x022b1e84
-data_ov004_022b1e98 kind:data(any) addr:0x022b1e98
-data_ov004_022b1eac kind:data(any) addr:0x022b1eac
-data_ov004_022b1ec0 kind:data(any) addr:0x022b1ec0
-data_ov004_022b1ed8 kind:data(any) addr:0x022b1ed8
-data_ov004_022b1ef0 kind:data(any) addr:0x022b1ef0
-data_ov004_022b1f08 kind:data(any) addr:0x022b1f08
-data_ov004_022b1f20 kind:data(any) addr:0x022b1f20
-data_ov004_022b1f38 kind:data(any) addr:0x022b1f38
-data_ov004_022b1f50 kind:data(any) addr:0x022b1f50
-data_ov004_022b1f64 kind:data(any) addr:0x022b1f64
+@264 kind:data(any) addr:0x022b1e60 local
+@265 kind:data(any) addr:0x022b1e70 local
+@266 kind:data(any) addr:0x022b1e84 local
+@267 kind:data(any) addr:0x022b1e98 local
+@268 kind:data(any) addr:0x022b1eac local
+@269 kind:data(any) addr:0x022b1ec0 local
+@270 kind:data(any) addr:0x022b1ed8 local
+@271 kind:data(any) addr:0x022b1ef0 local
+@272 kind:data(any) addr:0x022b1f08 local
+@273 kind:data(any) addr:0x022b1f20 local
+@274 kind:data(any) addr:0x022b1f38 local
+@275 kind:data(any) addr:0x022b1f50 local
+@276 kind:data(any) addr:0x022b1f64 local
 data_ov004_022b1f78 kind:data(any) addr:0x022b1f78
 data_ov004_022b1f90 kind:data(any) addr:0x022b1f90
 data_ov004_022b1fa8 kind:data(any) addr:0x022b1fa8

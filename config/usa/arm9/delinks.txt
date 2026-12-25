@@ -2774,6 +2774,7 @@ libs/NitroSDK/spi/src/code_020806ec.c:
 // provisional: file name and boundaries
 libs/NitroSDK/spi/src/code_02080714.c:
     .text       start:0x02080714 end:0x02080800
+    .bss        start:0x020c85c0 end:0x020c85c8
 
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_02080800.c:
