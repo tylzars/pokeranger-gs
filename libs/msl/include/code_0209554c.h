@@ -4,6 +4,9 @@
 
 struct Unk02093b74Z;
 
+extern char __exception_table_start__[];
+extern char __exception_table_end__[];
+
 #ifdef __cplusplus
 extern "C" {
 #endif

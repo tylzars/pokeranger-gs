@@ -172,7 +172,7 @@ s32 func_ov027_020d0ffc(void);
 void func_ov027_020d10f0(s32 a0);
 void func_ov027_020d110c(void);
 struct Unkov027_020d14c8 *func_ov027_020d1484(s32 a0);
-s32 func_ov027_020d14e8(s32 a0);
+u32 func_ov027_020d14e8(u16 a0);
 void func_ov027_020d15ec(void);
 void func_ov027_020d1654(void);
 void func_ov027_020d1960(void);

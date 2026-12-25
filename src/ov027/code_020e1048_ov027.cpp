@@ -24,6 +24,8 @@ s32 func_ov027_020e169c(...);
 
 s32 func_ov027_020e16e0(...);
 
+const s32 data_ov027_020e9fe8[7] = {0x973, 0x81e, 0x824, 0x7ac, 0x7ad, 0x7ae, 0x7af};
+
 void func_ov027_020e1048(struct Unkov027_020dec64 *a0, const struct Unkov027_020e1298 &a1,
                          const struct Unkov027_020e1298 &a2, struct Unkov027_020dfe50C a3) {
     s32 **v1 = a0->mUnk_00 + a0->mUnk_04;

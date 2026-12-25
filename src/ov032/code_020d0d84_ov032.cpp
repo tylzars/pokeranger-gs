@@ -28,7 +28,7 @@ static inline struct Unk020bd320A *func_ov032_020d0d84_inline() {
 }
 
 s32 UnkStruct_ov032_020d15b4::func_v2() {
-    u8 *v1 = data_020b4da4;
+    u8 *v1 = (u8 *) &data_020b4da4;
 
     func_0201d5b4(v1);
     switch (mUnk_10) {
@@ -162,11 +162,11 @@ s32 UnkStruct_ov032_020d15b4::func_v2() {
 }
 
 void UnkStruct_ov032_020d15b4::func_v3() {
-    func_0201dd18((struct Unk0201d6b4 *) ((s32) data_020b4da4));
+    func_0201dd18((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
 }
 
 void UnkStruct_ov032_020d15b4::func_v7(s32 a1) {
-    func_0201d6b4((struct Unk0201d6b4 *) ((s32) data_020b4da4));
+    func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
 }
 
 struct Unk020b6208_3 {

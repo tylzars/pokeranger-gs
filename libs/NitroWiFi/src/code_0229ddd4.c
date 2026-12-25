@@ -39,37 +39,28 @@ struct Unkov004_0229ddecY {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: regs, sched: 8 words differ (first +0xc)
 void func_ov004_0229ddec(struct Unk02077c44_2 *a0) {
-    struct Unkov004_0229ddecY **v1;
     struct Unkov004_0229ddecY *v2;
+    u32 v4;
     s32 v3;
-    s32 v4;
-    struct Unkov004_0229ddecZ *v5;
-    s32 v6;
-    struct Unkov004_0229ddecY *sp0;
 
-    v1 = &sp0;
     while (TRUE) {
-        ((s32(*)()) func_02077e40)(a0, v1, 1);
-        v2 = sp0;
+        func_02077e40((OSMessageQueue *) a0, (OSMessage *) &v2, 1);
         if (!v2) {
             break;
         }
         v3 = v2->mUnk_00(v2);
-        v4 = ((s32(*)()) OS_DisableInterrupts)();
-        ((s32(*)()) OS_DisableScheduler)();
-        ((s32(*)()) OS_ReceiveMessage)(a0, 0, 0);
-        v5 = sp0->mUnk_04;
-        if (v5) {
-            v5->mUnk_6c = v3;
+        v4 = OS_DisableInterrupts();
+        OS_DisableScheduler();
+        OS_ReceiveMessage((OSMessageQueue *) a0, 0, 0);
+        if (v2->mUnk_04) {
+            v2->mUnk_04->mUnk_6c = v3;
         }
-        v6 = sp0->mUnk_08;
-        if (v6 != 0) {
-            ((s32(*)()) OS_SendMessage)(v6, v3, 0);
+        if (v2->mUnk_08 != 0) {
+            OS_SendMessage((OSMessageQueue *) v2->mUnk_08, (void *) v3, 0);
         }
-        ((s32(*)()) SOCLi_FreeCommandPacket)(sp0);
-        ((s32(*)()) OS_EnableScheduler)();
-        ((s32(*)()) OS_RestoreInterrupts)(v4);
+        SOCLi_FreeCommandPacket((void *) v2);
+        OS_EnableScheduler();
+        OS_RestoreInterrupts(v4);
     }
 }

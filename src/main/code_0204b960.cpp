@@ -21,11 +21,11 @@
 #include "main/code_02009488.h"
 #include "os_reset.h"
 #include "unk_virtuals.h"
+#include "main/code_02023f64.h"
+#include "main/code_020961f8.h"
+#include "main/code_02096240.h"
 
-void **func_0204b960(void **a0) {
-    func_02002128(a0);
-    return a0;
-}
+Unk0204b960::~Unk0204b960() {}
 
 typedef s32 (*FN)(...);
 
@@ -52,15 +52,23 @@ struct Unk020c20bc_11 {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: size: 4 bytes smaller (0x8c vs 0x90); 11 words differ (first +0x30)
+static inline u32 data_020c20bc_inline_swapped(u16 m) {
+    u32 v = data_020c20bc.mUnk_00 * data_020c20bc.mUnk_04 + data_020c20bc.mUnk_08;
+
+    data_020c20bc.mUnk_00 = v;
+    v >>= 0x10;
+    if (m != 0) {
+        v = (u32) (v * m) >> 0x10;
+    }
+    return v;
+}
+// non-matching: regs, order: 9 words differ (first +0x30)
 s32 func_0204b9b4(u8 *a0, s32 a1) {
     struct Unk0204b9a8_2 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     u16 v5;
-    u32 v6;
-    s32 v7;
     s32 v8;
     u16 v9;
     s32 v10;
@@ -74,15 +82,8 @@ s32 func_0204b9b4(u8 *a0, s32 a1) {
         v2 += v4;
     } while (v3 < 3);
     v5 = v2;
-    v6 = (*(struct Unk020c20bc_11 *) &data_020c20bc).mUnk_04 * (*(struct Unk020c20bc_11 *) &data_020c20bc).mUnk_00 +
-         (*(struct Unk020c20bc_11 *) &data_020c20bc).mUnk_08;
-    (*(struct Unk020c20bc_11 *) &data_020c20bc).mUnk_00 = v6;
-    v7 = v6 >> 0x10;
-    if (v5 != 0) {
-        v7 = (u32) (v7 * v5) >> 0x10;
-    }
+    v9 = data_020c20bc_inline_swapped(v5);
     v8 = 0;
-    v9 = v7;
     for (v10 = 0; v10 < 2; v10++) {
         v8 += v1->mUnk_04[v10];
         if (v9 < v8) {
@@ -92,10 +93,7 @@ s32 func_0204b9b4(u8 *a0, s32 a1) {
     return v1->mUnk_0a[v10];
 }
 
-void **func_0204ba44(void **a0) {
-    func_02002128(a0);
-    return a0;
-}
+Unk0204ba44::~Unk0204ba44() {}
 
 struct Unk0204ba58Z {
     /* 00 */ void *mUnk_00[1];
@@ -406,37 +404,10 @@ void func_0204bf30(struct Unk0204bf30 *a0) {
     }
 }
 
-struct Unk0204bf6c {
-    /* 00 */ struct Unk020a7ca8 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
+UnkStruct_0204bf6c::UnkStruct_0204bf6c() : mUnk_04(0), mUnk_08(0) {}
 
-struct Unk020a7ca8 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
-extern struct Unk020a7ca8 data_020a7ca8;
-
-struct Unk0204bf6c *func_0204bf6c(struct Unk0204bf6c *a0) {
-    a0->mUnk_00 = &data_020a7ca8;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    return a0;
-}
-
-struct Unk020a7ca8 **func_0204bf88(struct Unk020a7ca8 **a0) {
-    *a0 = &data_020a7ca8;
-    ((UnkVirtuals *) a0)->func_v4();
-    return a0;
-}
-
-struct Unk020a7ca8 **func_0204bfb0(struct Unk020a7ca8 **a0) {
-    *a0 = &data_020a7ca8;
-    ((UnkVirtuals *) a0)->func_v4();
-    func_0200119c(a0);
-    return a0;
+UnkStruct_0204bf6c::~UnkStruct_0204bf6c() {
+    func_v4();
 }
 
 void UnkStruct_0204bf6c::func_v2() {
@@ -444,8 +415,8 @@ void UnkStruct_0204bf6c::func_v2() {
     struct Unk0204c264A *v2;
     struct Unk0204c264A *v3;
 
-    v1 = data_020aa0c8.mUnk_1c;
-    func_02000ff0(&data_020aa0c8, 1);
+    v1 = ((struct Unk020aa0c8 *) &data_020aa0c8)->mUnk_1c;
+    func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
     if (!mUnk_04) {
         v2 = (struct Unk0204c264A *) func_02001164(0x31c);
         if (v2) {
@@ -455,7 +426,7 @@ void UnkStruct_0204bf6c::func_v2() {
     }
     v3 = (struct Unk0204c264A *) mUnk_04;
     v3->mUnk_00->mUnk_10(v3);
-    func_02000ff0(&data_020aa0c8, v1);
+    func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, v1);
 }
 
 void UnkStruct_0204bf6c::func_v3() {
@@ -663,13 +634,12 @@ struct Unk020a7e28 {
 
 extern struct Unk020a7e28 data_020a7e28;
 
-struct Unk0204c264 *func_0204c264(struct Unk0204c264 *a0) {
-    a0->mUnk_00 = &data_020a7e28;
-    func_0200a82c(a0->mUnk_2a0);
-    a0->mUnk_304 = 0;
-    a0->mUnk_29c = 0;
-    a0->mUnk_08 = 0;
-    return a0;
+UnkStruct_0204c264::UnkStruct_0204c264() {
+    ((struct Unk0204c264 *) this)->mUnk_00 = &data_020a7e28;
+    func_0200a82c(((struct Unk0204c264 *) this)->mUnk_2a0);
+    ((struct Unk0204c264 *) this)->mUnk_304 = 0;
+    ((struct Unk0204c264 *) this)->mUnk_29c = 0;
+    ((struct Unk0204c264 *) this)->mUnk_08 = 0;
 }
 
 UnkStruct_0204c264::~UnkStruct_0204c264() {
@@ -697,36 +667,42 @@ struct Unk0204c338Y {
 };
 
 struct Unk0204c338X {
-    /* 00 */ struct Unk0204c338Y *mUnk_00;
-    /* 04 */ u8 pad_04[0x2];
+    /* 000 */ struct Unk0204c338Y *mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ u8 pad_08[0xd8];
+    /* 0e0 */ s32 mUnk_e0[4];
+    /* 0f0 */ s32 mUnk_f0[4];
+    /* 100 */ s32 mUnk_100;
+    /* 104 */ u8 pad_104[0x14];
+    /* 118 */ s32 mUnk_118[4];
+    /* 128 */ s32 mUnk_128[4];
+    /* 138 */ u8 pad_138[0xc];
+    /* 144 */ s32 mUnk_144;
+    /* 148 */ u8 mUnk_148;
+    /* 149 */ u8 mUnk_149;
+    /* 14a */ u8 pad_14a[0x13a];
+    /* 284 */ u8 mUnk_284[4][6];
 };
 
-// non-matching: order: 3 words differ (first +0x40)
 void func_0204c338(struct Unk0204c338X *a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v3;
+    s32 i;
+    s32 j;
 
     ((UnkVirtuals *) a0)->func_v1();
-    v1 = 0;
-    struct Unk0204c338X *v2 = a0;
-    do {
-        *(s32 *) ((u8 *) a0 + (v1 << 2) + 0xe0) = 0;
-        *(s32 *) ((u8 *) a0 + (v1 << 2) + 0xf0) = 0;
-        *(s32 *) ((u8 *) a0 + (v1 << 2) + 0x118) = -1;
-        v3 = 0;
-        *(s32 *) ((u8 *) a0 + (v1 << 2) + 0x128) = -1;
-        do {
-            v3++;
-            ((struct Unk0204c338Z *) ((u8 *) v2 + v3))->mUnk_284 = 0xff;
-        } while (v3 < 6);
-        v1++;
-        v2++;
-    } while (v1 < 4);
-    *(s32 *) ((u8 *) a0 + 0x100) = 0;
-    *(s32 *) ((u8 *) a0 + 0x144) = 0;
-    *(u8 *) ((u8 *) a0 + 0x148) = 0;
-    *(u8 *) ((u8 *) a0 + 0x149) = 0;
-    *(s32 *) ((u8 *) a0 + 4) = (int) (data_020b99f8);
+    for (i = 0; i < 4; i++) {
+        a0->mUnk_e0[i] = 0;
+        a0->mUnk_f0[i] = 0;
+        a0->mUnk_118[i] = -1;
+        a0->mUnk_128[i] = -1;
+        for (j = 0; j < 6; j++) {
+            a0->mUnk_284[i][j] = 0xff;
+        }
+    }
+    a0->mUnk_100 = 0;
+    a0->mUnk_144 = 0;
+    a0->mUnk_148 = 0;
+    a0->mUnk_149 = 0;
+    a0->mUnk_04 = (s32) data_020b99f8;
 }
 
 struct Unk0204c3c4Z {

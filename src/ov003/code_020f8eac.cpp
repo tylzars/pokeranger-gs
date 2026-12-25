@@ -97,6 +97,10 @@ struct Unkov003_020f8eacS {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
+u8 data_ov003_0211c1b0[8] = "%s%s";
+u8 data_ov003_0211c1b8[8] = "Init";
+u8 data_ov003_0211c2ac[24] = "CaptureBeforeState.cpp";
+
 // non-matching: size, frame: 8 bytes smaller (0x2f8 vs 0x300); 75 words differ (first +0x2c)
 void func_ov003_020f8eac(struct Unkov003_020f8eacT_2 *a0) {
     struct Unkov003_020f8eacS **v1;
@@ -419,28 +423,7 @@ extern u8 data_ov003_0211c240[];
 extern struct Unk020a1e78_11 data_ov003_0211c270;
 extern struct Unk020a1e78_11 data_ov003_0211c29c;
 
-struct Unkov003_020f9344 *func_ov003_020f9344(struct Unkov003_020f9344 *a0) {
-    a0->mUnk_00 = data_ov003_0211c1f8;
-    a0->mUnk_08 = ((struct Unk020a1e78_11 *) &data_020a29bc);
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = &data_020a29a4;
-    a0->mUnk_20 = 0;
-    a0->mUnk_24 = 0;
-    a0->mUnk_00 = data_ov003_0211c240;
-    a0->mUnk_08 = &data_ov003_0211c270;
-    a0->mUnk_1c = &data_ov003_0211c29c;
-    a0->mUnk_28 = ((struct Unk020a1e78_11 *) &data_020a27b4);
-    a0->mUnk_2c = 0;
-    a0->mUnk_30 = 0;
-    a0->mUnk_34 = 0;
-    a0->mUnk_40 = 0;
-    func_020020a4((struct Unk020b7c7c *) a0->mUnk_44);
-    a0->mUnk_5c = 0;
-    return a0;
-}
+UnkStruct_020f9344::UnkStruct_020f9344() {}
 
 void UnkStruct_020f9344::func_v0(UnkStruct_ov003_0211aa30 *a1) {
     struct Unk0205f0d0Z *v1;
@@ -451,7 +434,7 @@ void UnkStruct_020f9344::func_v0(UnkStruct_ov003_0211aa30 *a1) {
     func_02002960((struct Unk02002960Z *) v1, 0, data_ov003_0211c2ac, 0x5c, data_ov003_0211c1b8);
     a1->mUnk_28 = a1->mUnk_28 & ~4;
     if (func_ov003_020d40cc(a1) != 0) {
-        func_0201da34((s32) data_020b4da4);
+        func_0201da34((s32) &data_020b4da4);
     }
     mUnk_68 = (u32) (*(volatile s32 *) 0x4000000 & 0x1f00) >> 8;
     mUnk_60 = func_02074474();
@@ -500,7 +483,7 @@ void UnkStruct_020f9344::func_v4(struct Unkov003_020f953cY *a1) {
     func_020091b0(&data_020aa770, 0x1000000);
     func_020091b0(&data_020aa770, 0x100010c);
     if (func_ov003_020d40cc((UnkStruct_ov003_0211aa30 *) a1) != 0) {
-        func_0201c65c(data_020b4da4, 1, 2, 1);
+        func_0201c65c(&data_020b4da4, 1, 2, 1);
     }
     func_02009e60(b32);
 }

@@ -6,6 +6,17 @@
 #include "code_0208cf44.h"
 #include "main/code_02046f1c.h"
 
+char data_020a4f24[44] = {'-', '-', '-', '-', '-', '-', '-', '-', ' ', 'c', 'a', 'p', 't', 'u', 'r', 'e', ' ', 'p', 'a', 'r', 'e', 'n', 't', ' ', 'i', 'n', 'f', 'o', ' ', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', 0xa, 0, 0, 0};
+char data_020a4f50[16] = {'P', 'l', 'a', 'y', 'e', 'r', 'N', 'u', 'm', ' ', '=', ' ', '%', 'd', 0xa, 0};
+char data_020a4f60[16] = {'P', 'o', 'k', 'e', 'N', 'u', 'm', ' ', '=', ' ', '%', 'd', 0xa, 0, 0, 0};
+u8 data_020b940c[8];
+u8 data_020b9414[18];
+u8 data_020b9426[1];
+u8 data_020b9427[189];
+u8 data_020b97a5[7];
+s32 data_020b98cc[6];
+struct Unk020b99fc *data_020b99fc;
+
 static inline u8 func_02047974_inline3(struct Unk020422a4A *a) {
     return (a->mUnk_04 >> 4) & 0xf;
 }
@@ -79,7 +90,7 @@ void UnkStruct_020478e0::func_02047974() {
         }
         p->mUnk_00.mUnk_05 = data_020b99f8->vfunc_44();
     }
-    if (mUnk_338 != NULL && mUnk_338->mUnk_08 == 0) {
+    if (mUnk_334.mUnk_04 != NULL && mUnk_334.mUnk_04->mUnk_08 == 0) {
         return;
     }
     s32 t = data_020b99f8->func_02043d20(m);

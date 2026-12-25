@@ -307,16 +307,7 @@ struct Unk020a1e78_6 {
 
 struct Unk020a1e78_6 **func_02029100(...);
 
-struct Unk020a1e78_6 **func_0203c7c8(struct Unk020a1e78_6 **a0) {
-    func_02029100(a0);
-    return a0;
-}
-
-struct Unk020a1e78_6 **func_0203c7dc(struct Unk020a1e78_6 **a0) {
-    func_02029100(a0);
-    func_0200119c(a0);
-    return a0;
-}
+UnkStruct_0203bfec::~UnkStruct_0203bfec() {}
 
 struct Unk0203329c {
     /* 00 */ struct Unk020a3adc *mUnk_00;
@@ -373,10 +364,10 @@ void UnkStruct_0203c7f8::func_v7(struct Unk02033348B *a1) {
     s32 f = mUnk_f0;
     s32 g = func_02033c38(this, mUnk_a0->mUnk_20);
     s32 h = func_02033c38(this, mUnk_a0->mUnk_24);
-    mUnk_2c = func_020010ec(i, 4);
+    mUnk_28[1] = func_020010ec(i, 4);
     struct Unk0203d030B *d = a1->mUnk_48->mUnk_10;
     struct Unk0207638cB b __attribute__((aligned(4)));
-    func_020765e4(&b, mUnk_2c, i);
+    func_020765e4(&b, mUnk_28[1], i);
     func_02074ea8(&b, 0);
     for (s32 j = 0; j < c; j++) {
         func_02074cec(&b, d->mUnk_0c[0].mUnk_00 << g, d->mUnk_0c[0].mUnk_02 << h);
@@ -388,7 +379,7 @@ void UnkStruct_0203c7f8::func_v7(struct Unk02033348B *a1) {
         d++;
     }
     func_02074ecc(&b);
-    mUnk_40 = func_02076604(&b);
+    mUnk_3c[1] = func_02076604(&b);
     mUnk_154.mUnk_58 = 0;
     mUnk_154.mUnk_5c = 0;
     mUnk_154.mUnk_4c = 0;

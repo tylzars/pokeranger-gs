@@ -85,16 +85,9 @@ struct Unk020a1e78_15 {
 
 extern struct Unk020a1e78_15 data_ov023_020d9038;
 
-struct Unkov023_020d4068 *func_ov023_020d4068(struct Unkov023_020d4068 *a0) {
-    a0->mUnk_00 = (Unk020a1e78_15 *) (&data_020a29bc);
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_00 = &data_ov023_020d9038;
-    func_02079c2c(0, a0->mUnk_18, 0x160);
-    a0->mUnk_178 = 0;
-    return a0;
+UnkStruct_020d4068::UnkStruct_020d4068() {
+    func_02079c2c(0, mUnk_18, 0x160);
+    mUnk_178 = 0;
 }
 
 struct Unkov023_020d40b8Z {

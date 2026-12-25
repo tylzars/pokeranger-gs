@@ -25,10 +25,9 @@
 #include "main/code_02003060.h"
 #include "unk_virtuals.h"
 
-struct Unkov003_0211e228 *func_ov003_020f81fc(struct Unkov003_0211e228 *a0) {
-    func_ov003_020f82d4(a0);
-    func_02095118(a0, 8, 0x38, (s32(*)(...)) func_ov003_020f7d50);
-    return a0;
+Unkov003_020f81bc::~Unkov003_020f81bc() {
+    func_ov003_020f82d4((struct Unkov003_0211e228 *) this);
+    func_02095118((struct Unkov003_0211e228 *) this, 8, 0x38, (s32(*)(...)) func_ov003_020f7d50);
 }
 
 void func_ov003_020f8228(struct Unkov003_0211e228 *a0, void *a1) {
@@ -186,15 +185,10 @@ struct Unkov003_020f8508_2 {
     /* 2c38 */ struct Unkov003_020f7efc_3 *mUnk_2c38;
 };
 
-// non-matching: size: 28 bytes larger (0x9c vs 0x80); 8 words differ (first +0x4)
 void func_ov003_020f8508(struct Unkov003_020f8508_2 *a0, s32 a1, struct Unkov003_020f8508B *a2) {
     struct Unkov003_020f8508C_2 *v1;
     struct Unkov003_020f8508C_2 *v2;
     struct Unkov003_020f7efc_3 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
 
     v1 = &a0->mUnk_250;
     v2 = &v1[a1];
@@ -208,7 +202,7 @@ void func_ov003_020f8508(struct Unkov003_020f8508_2 *a0, s32 a1, struct Unkov003
     if (!v3) {
         return;
     }
-    ((s32(*)(...)) func_ov003_020f7efc)(v3, a1, v2->mUnk_00, 1, v4, v5, v6, v7);
+    ((s32(*)(...)) func_ov003_020f7efc)(v3, a1, v2->mUnk_00, 1);
     a0->mUnk_2c38->mUnk_0c[a1] = v2->mUnk_02;
 }
 
@@ -694,7 +688,7 @@ struct Unk02010448_11 *func_ov003_020f8bcc(struct Unk02010448_11 *a0) {
     return a0;
 }
 
-s32 UnkStruct_020f88bc::func_v2(s32 a1) {
+void UnkStruct_020f88bc::func_v2(s32 a1) {
     func_0201046c(a1);
 }
 

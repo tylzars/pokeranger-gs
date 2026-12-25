@@ -59,9 +59,16 @@ struct Unkov003_02109744Z {
     /* 20 */ u8 mUnk_20;
 };
 
+struct Unkov003_02109598 {
+    Unkov003_02109598();
+    ~Unkov003_02109598();
+    /* 00 */ void *mUnk_00;
+    /* 04 */ u8 pad_04[0x14];
+    /* 18 */ u8 mUnk_18[0x7c];
+    /* 94 */ s32 mUnk_94;
+};
+
 s32 func_ov003_0210919c(UnkStruct_021082c8 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov003_021092d0(UnkStruct_021082c8 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov003_0210945c(s32 a0);
-s32 func_ov003_02109548(s32 a0);
 s32 func_ov003_02109744(UnkStruct_02109598 *a0, struct Unkov003_02109744V *a1, s32 a2, s32 a3, s32 a4);
-s32 func_ov003_02109da0(s32 a0);

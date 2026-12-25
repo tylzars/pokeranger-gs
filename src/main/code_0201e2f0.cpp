@@ -19,6 +19,8 @@ struct Unk0201e2f0Z {
 extern u8 data_020a2ea4[];
 extern u8 data_020a2ed8[];
 
+u8 data_020a2ea4[16] = "LoadSaveButton";
+
 void func_0201e2f0(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;

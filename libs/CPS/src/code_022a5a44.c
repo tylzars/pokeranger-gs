@@ -41,94 +41,51 @@ struct Unk02078118_7 {
     /* b96 */ u8 pad_b96[0x2];
 };
 
-// non-matching: size, frame: 60 bytes larger (0x1e4 vs 0x1a8); 100 words differ (first +0x0)
-s32 func_ov004_022a5a44(s32 a0, s32 a1) {
+s32 func_ov004_022a5a44(HttpsState *a0, CPSCaInfo *a1) {
+    u16 *v2;
     s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    u16 *v3;
+    u16 *v4;
+    u16 *v5;
     s32 v6;
     s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
+    enum { UNK_0 } v8;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x5a4);
-    if (v1 != 0) {
-        v1 = *(s32 *) ((u8 *) a0 + 0x5a8);
-    }
-    if (v1 != 0 && v1 != 0) {
-        v1 = *(s32 *) ((u8 *) a1 + 0x10);
-    }
-    if (v1 != 0 && v1 != 0 && v1 != 0) {
-        v1 = *(s32 *) ((u8 *) a1 + 0xc);
-    }
-    if (v1 != 0 && v1 != 0 && v1 != 0 && v1 != 0) {
-        v1 = *(s32 *) ((u8 *) a1 + 8);
-    }
-    if (v1 != 0 && v1 != 0 && v1 != 0 && v1 != 0 && v1 != 0) {
-        v1 = *(s32 *) ((u8 *) a1 + 4);
-    }
-    if (v1 == 0 || v1 == 0 || v1 == 0 || v1 == 0 || v1 == 0 || v1 == 0) {
+    if (a0->mCheckedBytes == 0 || a0->mCheckedBytesLength == 0 || a1->mExponent == 0 || a1->mExponentLen == 0 ||
+        a1->mModulus == 0 || a1->mModulusLen == 0) {
         return 2;
     }
-    v2 = v1 << 1;
-    v3 = v2 / 2;
-    v4 = (*(s32(**)())((u8 *) &data_ov004_022f2c90))(v3 << 3);
-    if (v4 == 0) {
+    v1 = a1->mModulusLen * 2;
+    v1 = v1 / 2;
+    v2 = (u16 *) data_ov004_022f2c90(v1 * 8);
+    if (v2 == 0) {
         return 2;
     }
-    v5 = v4 + (v3 << 1) + (v3 << 1) + (v3 << 1);
-    CPSi_big_from_char(v4 + (v3 << 1), *(s32 *) ((u8 *) a0 + 0x5a4), *(s32 *) ((u8 *) a0 + 0x5a8), v3);
-    CPSi_big_from_char(v4 + (v3 << 1) + (v3 << 1), *(s32 *) ((u8 *) a1 + 0x10), *(s32 *) ((u8 *) a1 + 0xc), v3);
-    CPSi_big_from_char(v5, *(s32 *) ((u8 *) a1 + 8), *(s32 *) ((u8 *) a1 + 4), v3);
+    v3 = v2 + v1;
+    v4 = v3 + v1;
+    v5 = v4 + v1;
+    CPSi_big_from_char(v3, a0->mCheckedBytes, a0->mCheckedBytesLength, v1);
+    CPSi_big_from_char(v4, a1->mExponent, a1->mExponentLen, v1);
+    CPSi_big_from_char(v5, a1->mModulus, a1->mModulusLen, v1);
     v6 = func_ov004_022a5334();
-    CPSi_big_power(v4, v4 + (v3 << 1), v4 + (v3 << 1) + (v3 << 1), v3, v5);
+    CPSi_big_power(v2, v3, v4, v1, v5);
     func_ov004_022a5380(v6);
-    CPSi_char_from_big(v4 + (v3 << 1), v4, *(s32 *) ((u8 *) a1 + 4), v3);
+    CPSi_char_from_big((u8 *) v3, v2, a1->mModulusLen, v1);
     v7 = 0;
-    v8 = *(u8 *) ((u8 *) v4 + (v3 << 1));
-    if (v8 == 0) {
-        v9 = *(u8 *) ((u8 *) v4 + (v3 << 1) + 1);
-    }
-    if (v8 != 0 || v9 != 1) {
+    if (((u8 *) v3)[0] != 0 || ((u8 *) v3)[1] != 1) {
         v7 = 2;
     } else {
-        v10 = *(s32 *) ((u8 *) a1 + 4);
-        v11 = 2;
-        if (v10 > 2) {
-            while (*(u8 *) ((u8 *) v4 + (v3 << 1) + v11) == 0xff) {
-                v11++;
-                if (v11 < v10) {
-                    continue;
-                }
+        for (v8 = 2; v8 < a1->mModulusLen; v8++) {
+            if (((u8 *) v3)[v8] != 0xff) {
                 break;
             }
         }
-        v12 = v11 + 1;
-        if (v12 < v10) {
-            v13 = *(u8 *) ((u8 *) v4 + (v3 << 1) + v11);
-            if (v13 == 0) {
-                v14 = *(u8 *) ((u8 *) v4 + (v3 << 1) + v12);
-            }
-            if (v13 == 0 && v14 == 0x30) {
-                v15 = *(s32 *) ((u8 *) a0 + 0x47c);
-                if (memcmp(a0 + 0x468, v4 + (v3 << 1) + v10 - v15, v15)) {
-                    v7 = 2;
-                }
-            } else {
-                v7 = 2;
-            }
-        } else {
+        if (v8 + 1 >= a1->mModulusLen || ((u8 *) v3)[v8] != 0 || ((u8 *) v3)[v8 + 1] != 0x30 ||
+            memcmp(a0->mRangeDigest, (u8 *) v3 + a1->mModulusLen - a0->mRangeDigestLength, a0->mRangeDigestLength) !=
+                0) {
             v7 = 2;
         }
     }
-    (*(s32(**)())((u8 *) &data_ov004_022f2cbc))(v4);
+    data_ov004_022f2cbc(v2);
     return v7;
 }

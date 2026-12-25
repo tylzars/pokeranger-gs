@@ -24,6 +24,9 @@
 #include "ov017/code_020d00c0.h"
 
 extern u8 data_ov017_020d1ebc[];
+u8 data_ov017_020d1e8c[16] = "InitGraphics";
+u8 data_ov017_020d2554[44] = {0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 void **func_ov017_020d00c0(void **a0) {
     *a0 = data_ov017_020d1ebc;
     func_02016094((s32) (a0 + 5));

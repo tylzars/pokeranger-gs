@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_02078944.h"
+#include "code_02274d3c_types.h"
 
 struct Unkov004_022a8f38_5 {
     /* 00 */ s32 mUnk_00;
@@ -220,31 +221,20 @@ extern struct Unkov004_022f2c7c_10 gSendFailed;
 s32 func_ov004_022a8074();
 s32 func_ov004_022a04fc();
 
-// non-matching: order: 14 words differ (first +0x34)
 void func_ov004_022a36bc(void) {
-    struct Unkov004_022a6e84_4 *v1;
+    CPSSoc *v1;
     s32 v2;
-    s32 v3;
-    s32 v4;
 
-    v1 = OSi_ThreadInfo.mUnk_04->mUnk_a4;
+    v1 = (CPSSoc *) OSi_ThreadInfo.mUnk_04->mUnk_a4;
     if (!v1) {
         return;
     }
-    if (v1->mUnk_09 != 0) {
+    if (v1->mUseHttps != 0) {
         func_ov004_022a8074(v1);
     }
-    v2 = (s32) (OS_GetTick() >> 16);
-    while (TRUE) {
-        v3 = gSendFailed.mUnk_48();
-        if (v3 != 0) {
-            v4 = v1->mUnk_08;
-            if (v4 != 0 && (s32) (OS_GetTick() >> 16) - v2 < 0x27) {
-                func_ov004_022a04fc();
-                continue;
-            }
-        }
-        break;
+    v2 = OS_GetTick() >> 16;
+    while (gSendFailed.mUnk_48() != 0 && v1->mState != 0 && (s32) (OS_GetTick() >> 16) - v2 < 0x27) {
+        func_ov004_022a04fc();
     }
-    v1->mUnk_08 = 0;
+    v1->mState = 0;
 }

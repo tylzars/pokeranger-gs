@@ -23,6 +23,9 @@
 
 extern u8 data_ov015_020d1b14[];
 
+u8 data_ov015_020d1aec[16] = "InitGraphics";
+u8 data_ov015_020d1d3c[16] = "QuestScene.cpp";
+
 void **func_ov015_020d00c0(void **a0) {
     *a0 = data_ov015_020d1b14;
     func_02016094((s32) (a0 + 6));

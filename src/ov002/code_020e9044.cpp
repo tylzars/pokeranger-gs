@@ -1166,7 +1166,6 @@ struct Unkov002_020e96ccV {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order: 9 words differ (first +0xfc)
 void func_ov002_020e96cc(struct Unkov002_020e96ccZ *a0, struct Unkov002_020e96ccY *a1, s32 a2) {
     s32 v2;
     struct Unkov002_020e96ccX *v3;
@@ -1196,7 +1195,9 @@ void func_ov002_020e96cc(struct Unkov002_020e96ccZ *a0, struct Unkov002_020e96cc
             v5 = 0x1ccc;
         }
         ((s32(*)(...)) func_ov002_020ebfe0)(a0->mUnk_14, &a1->mUnk_b4, v1, v6, 0x1c000, (v5 + 0x800) * a2, 1);
-        if ((spc.mUnk_00 >> 0xc) - (a1->mUnk_b4 >> 0xc) != 0 || (spc.mUnk_04 >> 0xc) - (a1->mUnk_b8 >> 0xc) != 0) {
+        s32 dy = (spc.mUnk_04 >> 0xc) - (a1->mUnk_b8 >> 0xc);
+        s32 dx = (spc.mUnk_00 >> 0xc) - (a1->mUnk_b4 >> 0xc);
+        if (dx != 0 || dy != 0) {
             v7 = spc.mUnk_04;
             v8 = spc.mUnk_00;
             a1->mUnk_b0 = 1;

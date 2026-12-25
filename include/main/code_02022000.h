@@ -82,16 +82,7 @@ public:
     /* 24 */ s32 mUnk_24;
 };
 
-class Unk020b61b0 {
-public:
-    void func_020224f0(s32 a1, s32 a2, s32 a3);
-    void func_02022538(s32 a1, s32 a2, s32 a3);
-    s32 func_02022580(s32 a1);
-    void func_020225a0(s32 a1);
-    s32 func_02022610(s32 a1);
-    void func_020225d8(s32 a1);
-    s32 func_02022664(s32 a1);
-
+struct Unk020b61b0V {
     /* 00 */ struct Unk01ff8050B *mUnk_00;
     /* 04 */ void *mUnk_04;
     /* 08 */ void *mUnk_08;
@@ -111,4 +102,7 @@ public:
 };
 
 extern UnkStruct_020b617c data_020b617c;
-extern Unk020b61b0 data_020b61b0;
+class UnkStruct_020b61b0;
+extern UnkStruct_020b61b0 data_020b61b0;
+
+#include "main/code_020218b4.h"

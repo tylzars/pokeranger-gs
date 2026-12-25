@@ -25,6 +25,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02023108.h"
 #include "main/code_0200e724.h"
+#include "main/code_02022580.h"
 
 struct Unk02010668_17 {
     /* 00 */ s32 mUnk_00;
@@ -442,7 +443,6 @@ struct Unkov023_020d7280Y {
     /* 3c */ s32 pad_3c[16];
 };
 
-extern struct Unk020b6468_12 data_020b6468;
 struct Unk02023088 *func_02023088(...);
 
 // non-matching: order: 3 words differ (first +0xc)

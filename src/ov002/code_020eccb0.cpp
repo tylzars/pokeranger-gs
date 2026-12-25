@@ -742,17 +742,3 @@ struct Unk02010448_21 *func_ov002_020ed8f0(struct Unk02010448_21 *a0) {
     return a0;
 }
 
-struct Unk02010448_21 *func_ov002_020ed920(struct Unk02010448_21 *a0) {
-    func_020103f4((void **) &a0->mUnk_5e0);
-    ((struct Unk0204f1f8_23 * (*) (...)) func_0204f1f8)(&a0->mUnk_1d8);
-    func_02010448((void **) a0);
-    return a0;
-}
-
-struct Unk02010448_21 *func_ov002_020ed948(struct Unk02010448_21 *a0) {
-    func_020103f4((void **) &a0->mUnk_5e0);
-    ((struct Unk0204f1f8_23 * (*) (...)) func_0204f1f8)(&a0->mUnk_1d8);
-    func_02010448((void **) a0);
-    func_0200119c(a0);
-    return a0;
-}

@@ -5,151 +5,118 @@
 #include "code_022a4b10.h"
 #include "code_02079d64.h"
 
-typedef s32 (*FN)();
-extern u8 gSendFailed[];
+struct Unkov004_022a4b40Z {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u8 mUnk_0c[0x30];
+};
+
+struct Unkov004_022a4b40Y {
+    /* 00 */ u8 pad_00[0x48];
+    /* 48 */ s32 (*mUnk_48)(void);
+};
+
+extern struct Unkov004_022a4b40Y gSendFailed;
 s32 func_ov004_022a04fc();
 
-// non-matching: frame, regs, order: 150 words differ (first +0xc)
-s32 func_ov004_022a4b40(s32 a0, u32 a1, s32 a2, s32 a3, u32 a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s64 v11;
-    s32 v12;
-    s64 v13;
-    s32 v14;
-    u32 v15;
-    s32 v16;
-    s32 v17;
-    u32 v18;
-    u32 v19;
-    u16 v20;
-    s32 v21;
-    s32 v22;
-    u16 v23;
-    s32 v24;
-    s32 v25;
-    u8 sp0[4];
-    u8 sp4[12];
-    u8 sp10[48];
+#define SWAP16(a) ((u16) (((a) >> 8) | ((a) << 8)))
+#define READ16(p) ((u16) (((p)[0] << 8) | (p)[1]))
+#define READ32(p) ((u32) (READ16(p) << 16) | READ16((p) + 2))
 
-    *(u16 *) ((u8 *) sp4) = (s32) a2 << 8 | (s32) a2 >> 8;
-    v1 = 0;
-    *(u16 *) ((u8 *) sp4 + 6) = v1;
+s32 func_ov004_022a4b40(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
+    struct Unkov004_022a4b40Z packet;
+    u32 len;
+    u8 *label;
+    u8 *p;
+    s32 n;
+    s32 c;
+    s32 state;
+    s32 start;
+
+    packet.mUnk_00 = SWAP16(a2);
     if (a1 != 0x20) {
-        v2 = 1;
-        *(u16 *) ((u8 *) sp4 + 2) = v2;
+        packet.mUnk_02 = 1;
     } else {
-        v2 = 0x1001;
-        *(u16 *) ((u8 *) sp4 + 2) = v2;
+        packet.mUnk_02 = 0x1001;
     }
-    *(u16 *) ((u8 *) sp4 + 4) = 0x100;
-    v3 = (s32) sp10;
-    *(u16 *) ((u8 *) sp4 + 8) = v1;
-    *(u16 *) ((u8 *) sp4 + 0xa) = v1;
-    *(s32 *) ((u8 *) sp0) = v1;
-    v4 = *(u8 *) ((u8 *) a0);
-    v5 = (s32) a0 + 1;
-    v6 = v3 + 1;
-    if (v4 != 0) {
-        v7 = 0;
-        v8 = (s32) sp4;
-        do {
-            if (v4 != 0x2e) {
-                if (v6 - v8 >= 0x3c) {
-                    return -1;
-                }
-                v1 = v7 + 1;
-                v7 = v1;
-                *(s32 *) ((u8 *) sp0) = v1;
-                *(u8 *) ((u8 *) v6) = v4;
-                v6++;
-            } else {
-                *(u8 *) ((u8 *) v3) = v1;
-                v3 = v6;
-                v7 = 0;
-                v1 = 0;
-                *(s32 *) ((u8 *) sp0) = 0;
-                v6++;
+    packet.mUnk_04 = 0x100;
+    packet.mUnk_06 = 0;
+    packet.mUnk_08 = 0;
+    packet.mUnk_0a = 0;
+    label = packet.mUnk_0c;
+    p = label + 1;
+    n = len = 0;
+    while ((c = *a0++) != 0) {
+        if (c != '.') {
+            if (p - (u8 *) &packet >= 60) {
+                return -1;
             }
-            v4 = *(u8 *) ((u8 *) v5);
-            v5++;
-        } while (v4 != 0);
+            n = ++len;
+            *p++ = c;
+        } else {
+            *label = n;
+            label = p++;
+            n = len = 0;
+        }
     }
-    *(u8 *) ((u8 *) v3) = *(s32 *) ((u8 *) sp0);
-    *(u8 *) ((u8 *) v6) = 0;
-    *(u8 *) ((u8 *) v6 + 1) = a1 >> 8;
-    *(u8 *) ((u8 *) v6 + 2) = a1;
-    *(u8 *) ((u8 *) v6 + 3) = 0;
-    v9 = (s32) sp4;
-    *(u8 *) ((u8 *) v6 + 4) = 1;
-    func_ov004_022a3d1c(v9, v6 + 5 - v9);
-    v10 = 0;
-    v11 = OS_GetTick();
-    v12 = (s32) (v11 >> 16);
-    while (((FN) * (s32 *) ((u8 *) gSendFailed + 0x48))() != 0 && v10 == 0) {
-        v13 = OS_GetTick();
-        if ((s32) (v13 >> 16) - v12 < 0xf) {
-            if (func_ov004_022a3db4() == 0) {
-                func_ov004_022a04fc();
-            } else {
-                v14 = func_ov004_022a3814((s32) sp0);
-                v15 = *(s32 *) ((u8 *) sp0);
-                if (v15 > 0xc) {
-                    v16 = *(u16 *) ((u8 *) v14);
-                    if (a2 == (u16) ((v16 << 8) | (v16 >> 8))) {
-                        v17 = *(u8 *) ((u8 *) v14 + 3) & 0xf;
-                        if (v17 == 3) {
-                            v10 = -1;
-                        } else if (v17 == 0) {
-                            v18 = v14 + v15;
-                            v19 = v14 + 0xc;
-                            v20 = *(u8 *) ((u8 *) v14 + 5) | (*(u8 *) ((u8 *) v14 + 4) << 8);
-                            v21 = v20 - 1;
-                            if (v20 != 0) {
-                                do {
-                                    v19 = dns_skipname(v19) + 4;
-                                    v21--;
-                                } while (v21 != 0);
-                            }
-                            while (v19 < v18) {
-                                v22 = dns_skipname(v19);
-                                v23 = *(u8 *) ((u8 *) v22 + 9) | (*(u8 *) ((u8 *) v22 + 8) << 8);
-                                if (a1 == (u16) (*(u8 *) ((u8 *) v22 + 1) | (*(u8 *) ((u8 *) v22) << 8))) {
-                                    if (a1 != 0xc) {
-                                        v24 = v22 + 8;
-                                        v25 = v22 + 6;
-                                        v10 =
-                                            (u16) (*(u8 *) ((u8 *) v24 + v23 + 1) | (*(u8 *) ((u8 *) v24 + v23) << 8)) |
-                                            (u16) (*(u8 *) ((u8 *) v25 + v23 + 1) | (*(u8 *) ((u8 *) v25 + v23) << 8))
-                                                << 0x10;
-                                        break;
-                                    }
-                                    if (v23 > a4) {
-                                        v10 = 2;
-                                        break;
-                                    }
-                                    MI_CpuCopy8(v22 + 0xa, a3, v23);
-                                    v10 = 1;
-                                    break;
-                                }
-                                v19 = v22 + (v23 + 0xa);
-                            }
-                        }
-                    }
-                }
-                CPS_SocConsume(*(s32 *) ((u8 *) sp0));
-            }
+    *label = len;
+    *p++ = 0;
+    *p++ = a1 >> 8;
+    *p++ = a1;
+    *p++ = 0;
+    *p++ = 1;
+    func_ov004_022a3d1c(&packet, p - (u8 *) &packet);
+    state = 0;
+    start = OS_GetTick() >> 16;
+    while (gSendFailed.mUnk_48() != 0 && state == 0 && (s32) (OS_GetTick() >> 16) - start < 15) {
+        const u8 *msg;
+
+        if (func_ov004_022a3db4() == 0) {
+            func_ov004_022a04fc();
             continue;
         }
-        break;
+        msg = func_ov004_022a3814(&len);
+        if (len > 12 && a2 == SWAP16(*(u16 *) msg)) {
+            s32 code = msg[3] & 0xf;
+
+            if (code == 3) {
+                state = -1;
+            } else if (code == 0) {
+                s32 count = (u16) (msg[5] | (msg[4] << 8));
+                const u8 *end = msg + len;
+                const u8 *q = msg + 12;
+
+                while (count-- != 0) {
+                    q = dns_skipname(q) + 4;
+                }
+                while (q < end) {
+                    u32 size;
+
+                    q = dns_skipname(q);
+                    size = READ16(q + 8);
+                    if (a1 == READ16(q)) {
+                        if (a1 != 12) {
+                            const u8 *hi = q + 6;
+                            const u8 *lo = q + 8;
+
+                            state = (u32) (READ16(hi + size) << 16) | READ16(lo + size);
+                        } else if (size > a4) {
+                            state = 2;
+                        } else {
+                            MI_CpuCopy8(q + 10, a3, size);
+                            state = 1;
+                        }
+                        break;
+                    }
+                    q += size + 10;
+                }
+            }
+        }
+        CPS_SocConsume(len);
     }
-    return v10;
+    return state;
 }

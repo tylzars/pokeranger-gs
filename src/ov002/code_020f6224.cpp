@@ -193,7 +193,6 @@ struct Unkov002_020f6bd8W {
 
 s32 func_02011668(...);
 
-// non-matching: size: 4 bytes larger (0x124 vs 0x120); 10 words differ (first +0xd8)
 void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0) {
     s32 v1 __attribute__((aligned(4)));
     struct Unkov002_020f6bd8Y **v2;
@@ -215,7 +214,7 @@ void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0) {
     a0->mUnk_7d0 = 0;
     v1 = (*(struct Unkov002_020f6bd8W *) &data_ov002_021260f0).mUnk_38;
     if (v1 != 0) {
-        ((s32(*)(...)) func_02010668)(&a0->mUnk_5e0, v1, 0);
+        ((s32 (*)(...)) func_02010668)(&a0->mUnk_5e0, v1, 0);
         v2 = &a0->mUnk_5e0;
         ((UnkVirtuals *) v2)->func_v6();
         v3 = &a0->mUnk_5e0;
@@ -230,9 +229,9 @@ void func_ov002_020f6bd8(struct Unkov002_020f6bd8X *a0) {
     v5 = 0;
     a0->mUnk_7dc = a0->mUnk_7dc | 8;
     do {
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v5]) + 0x5b0) = 0;
+        *(s32 *)((u8 *)(&a0->mUnk_00[v5]) + 0x5b0) = 0;
+        *(s32 *)((u8 *)(&a0->mUnk_00[v5]) + 0x5c0) = -1;
         v5++;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v5]) + 0x5c0) = -1;
     } while (v5 < 4);
     a0->mUnk_7bc = 0;
     a0->mUnk_7bf = 0;

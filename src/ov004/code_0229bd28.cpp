@@ -11,34 +11,27 @@
 
 struct Unkov004_022f2a20 data_ov004_022f2a20;
 
-// non-matching: regs, order: 19 words differ (first +0x10)
+const s8 data_ov004_022affcc[68] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
+u8 data_ov004_022b2f18[24] = "Nitro WiFi SDK/%d.%d";
+u8 data_ov004_022b2f34[16] = "HTTPSTATUSCODE";
+u8 data_ov004_022b2f44[12] = "returncd";
+
 s32 func_ov004_0229bd28(char *a0, s32 a1) {
     s32 v4;
-    s32 v3;
     s32 v1;
 
     v1 = 0;
     s32 v2 = 0;
-    v3 = a1 - 1;
-    switch (a1) {
-        case 0:
-            break;
-        default:
-            do {
-                v4 = *a0;
-                if (v4 != 0x20 && v4 >= 0x30 && v4 <= 0x39) {
-                    v1++;
-                    v2 = v4 + v2 * 0xa - 0x30;
-                    if (v1 > 9) {
-                        return -1;
-                    }
-                }
-                a0++;
-                v3--;
-            } while (v3 != 0);
-            break;
-        case 1:
-            break;
+    while (a1--) {
+        v4 = *a0;
+        if (v4 != 0x20 && v4 >= 0x30 && v4 <= 0x39) {
+            v1++;
+            v2 = v4 + v2 * 0xa - 0x30;
+            if (v1 > 9) {
+                return -1;
+            }
+        }
+        a0++;
     }
     if (v1 == 0) {
         v2 = -1;
@@ -46,7 +39,6 @@ s32 func_ov004_0229bd28(char *a0, s32 a1) {
     return v2;
 }
 
-// non-matching: order: 7 words differ (first +0x2c)
 s32 func_ov004_0229bd98(s8 *a0, s32 a1, char *a2, s32 a3) {
     s32 v2;
     s32 v4;
@@ -60,21 +52,22 @@ s32 func_ov004_0229bd98(s8 *a0, s32 a1, char *a2, s32 a3) {
     v2 = 0;
     if (v1 > 0) {
         v3 = *a2;
-        for (; v2 < v1; v2++) {
+        do {
             if (v3 == a0[v2]) {
                 v4 = 1;
                 v5 = &a0[v2];
-                for (; v4 < a3;) {
-                    if (v5[v4] != a2[v4]) {
-                        break;
-                    }
-                    v4++;
+                if (a3 > 1) {
+                    do {
+                        if (v5[v4] != a2[v4]) {
+                            break;
+                        }
+                    } while (++v4 < a3);
                 }
                 if (v4 == a3) {
                     return 0;
                 }
             }
-        }
+        } while (++v2 < v1);
     }
     return -1;
 }
@@ -461,108 +454,83 @@ s32 func_ov004_0229d30c(...);
 s32 func_ov004_0229d38c(...);
 s32 func_ov004_0229d360(...);
 
-// non-matching: size, frame: 12 bytes smaller (0x324 vs 0x330); 47 words differ (first +0x4c)
 void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0229c698_2 *a2) {
     s32 (*v1)(...);
     s32 v2;
+    s32 v5;
     s32 v3;
     s32 v4;
-    s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
-    void *v10;
+    s32 v10;
     s32 v11;
-    s8 *v12;
-    s32 v13;
-    void *v14;
-    s32 v15;
-    s8 *v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    u8 *v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    u8 spc[4];
-    void *sp10;
-    s32 sp14;
+    s32 v9;
+    char *v13;
+    char *v12;
+    u8 b0[4];
 
     v1 = a2->mUnk_08;
-    v2 = a2->mUnk_04;
-    v3 = a2->mUnk_0c;
+    v2 = a2->mUnk_0c;
+    v3 = a2->mUnk_04;
     v4 = -1;
     switch (a0) {
         case 0:
-            if (((s32(*)(...)) func_ov004_02299f58)(a1, data_ov004_022b2f34, &sp14) != 3) {
+            if (((s32(*)(...)) func_ov004_02299f58)(a1, data_ov004_022b2f34, &v13) != 3) {
+                v5 = 3;
+                break;
+            }
+            v6 = ((s32(*)(...)) func_ov004_0229d7ac)(v13, 3);
+            if (v6 == 0x12e) {
+                v8 = 0;
+                v7 = ((s32(*)(...)) func_ov004_0229a05c)(a1, &v12);
+                if (v7 < 0) {
+                    v5 = 3;
+                    break;
+                }
+                for (v9 = 0; v9 < v7;) {
+                    v10 = v9;
+                    while (v12[v9] != '=' && v9 < v7) {
+                        v9++;
+                    }
+                    v11 = v9 - v10;
+                    v9++;
+                    if (v11 == 8) {
+                        v8 = !((s32(*)(...)) func_ov004_0229d774)(v12 + v10, data_ov004_022b2f44, 8);
+                    }
+                    v10 = v9;
+                    while (v12[v9] != '&' && v12[v9] != '\r' && v12[v9] != 0 && v9 < v7) {
+                        v9++;
+                    }
+                    v11 = v9 - v10;
+                    v9++;
+                    if (v8) {
+                        if (v11 == 4) {
+                            v11 = ((s32(*)(...)) func_ov004_0229c160)(b0, v12 + v10, v11);
+                            b0[v11] = 0;
+                            v4 = ((s32(*)(...)) func_ov004_0229d7ac)(b0, v11);
+                        }
+                        break;
+                    }
+                }
+                if (v4 < 0) {
+                    v5 = 3;
+                } else {
+                    v5 = 5;
+                }
+            } else if (v6 <= 0 || v6 != 200) {
                 v5 = 3;
             } else {
-                v6 = ((s32(*)(...)) func_ov004_0229d7ac)(sp14, 3);
-                if (v6 == 0x12e) {
-                    v7 = 0;
-                    v8 = ((s32(*)(...)) func_ov004_0229a05c)(a1, &sp10);
-                    if (v8 < 0) {
-                        v5 = 3;
-                    } else {
-                        v9 = 0;
-                        if (v8 > 0) {
-                            do {
-                                v10 = sp10;
-                                v11 = v9;
-                                v12 = (s8 *) ((u8 *) v10 + v9);
-                                while (*v12 != 0x3d && v9 < v8) {
-                                    v12++;
-                                    v9++;
-                                }
-                                v13 = v9 + 1;
-                                if (v9 - v11 == 8) {
-                                    v7 = ((s32(*)(...)) func_ov004_0229d774)((u8 *) v10 + v11, data_ov004_022b2f44,
-                                                                             8) == 0;
-                                }
-                                v14 = sp10;
-                                v15 = v13;
-                                v16 = (s8 *) ((u8 *) v14 + v13);
-                                while (TRUE) {
-                                    v17 = *v16;
-                                    if (v17 != 0x26 && v17 != 0xd && v17 != 0 && v13 < v8) {
-                                        v16++;
-                                        v13++;
-                                        continue;
-                                    }
-                                    break;
-                                }
-                                v18 = v13 - v15;
-                                v9 = v13 + 1;
-                                if (v7 != 0) {
-                                    if (v18 == 4) {
-                                        v19 = ((s32(*)(...)) func_ov004_0229c160)(spc, (u8 *) v14 + v15, v18);
-                                        v20 = spc;
-                                        v20[v19] = 0;
-                                        v4 = ((s32(*)(...)) func_ov004_0229d7ac)(v20, v19);
-                                        break;
-                                    }
-                                    break;
-                                }
-                            } while (v9 < v8);
-                        }
-                        v5 = v4 < 0 ? 3 : 5;
-                    }
-                } else if (v6 > 0 && v6 == 0xc8) {
-                    switch (v2) {
-                        case 1:
-                            v5 = func_ov004_0229d30c(a1, a2) != 0 ? 0 : 3;
-                            break;
-                        case 2:
-                            v5 = func_ov004_0229d38c(a1, a2) != 0 ? 0 : 3;
-                            break;
-                        case 3:
-                            v5 = func_ov004_0229d360(a1, a2) != 0 ? 0 : 3;
-                            break;
-                    }
-                } else {
-                    v5 = 3;
+                switch (v3) {
+                    case 1:
+                        v5 = func_ov004_0229d30c(a1, a2) ? 0 : 3;
+                        break;
+                    case 2:
+                        v5 = func_ov004_0229d38c(a1, a2) ? 0 : 3;
+                        break;
+                    case 3:
+                        v5 = func_ov004_0229d360(a1, a2) ? 0 : 3;
+                        break;
                 }
             }
             break;
@@ -576,39 +544,37 @@ void func_ov004_0229c698(s32 a0, struct Unkov004_0229946c *a1, struct Unkov004_0
             v5 = 3;
             break;
     }
-    switch (v2) {
+    switch (v3) {
+        case 1:
+            break;
         case 2:
-            v21 = a2->mUnk_20;
-            if (v21 != 0) {
-                (*(s32(**)(...)) & data_ov004_022f2994)(v21);
+            if (a2->mUnk_20) {
+                data_ov004_022f2994(a2->mUnk_20);
             }
-            v22 = a2->mUnk_1c;
-            if (v22 != 0) {
-                (*(s32(**)(...)) & data_ov004_022f2994)(v22);
+            if (a2->mUnk_1c) {
+                data_ov004_022f2994(a2->mUnk_1c);
             }
-            (*(s32(**)(...)) & data_ov004_022f2994)(a2->mUnk_18);
+            data_ov004_022f2994(a2->mUnk_18);
             break;
         case 3:
-            (*(s32(**)(...)) & data_ov004_022f2994)(a2->mUnk_10);
+            data_ov004_022f2994(a2->mUnk_10);
             break;
     }
     ((s32(*)(...)) func_ov004_0229d62c)();
     data_ov004_022f2998 = -1;
     ((s32(*)(...)) func_ov004_0229d640)();
     ((s32(*)(...)) func_ov004_02299dd4)(a1);
-    (*(s32(**)(...)) & data_ov004_022f2994)(a2);
+    data_ov004_022f2994(a2);
     ((s32(*)(...)) func_ov004_0229d6c8)();
-    if (v5 != 0) {
-        (*(s32 *) &data_ov004_022f2990) = v5;
+    if (v5) {
+        data_ov004_022f2990 = v5;
     }
-    if (v1 != 0) {
-        v1(v2, v5, v4);
+    if (v1) {
+        v1(v3, v5, v4);
     }
-    v23 = v3;
-    if (v23 == 0) {
-        return;
+    if (v2) {
+        ((s32(*)(...)) func_ov004_0229d6f4)(v2);
     }
-    ((s32(*)(...)) func_ov004_0229d6f4)(v23);
 }
 
 void func_ov004_0229c9c8(s32 a0, s32 a1) {

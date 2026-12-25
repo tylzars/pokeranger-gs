@@ -3,8 +3,11 @@
 #include "types.h"
 #include "main/code_02041f14.h"
 
+struct Unk0212282c;
+
 class UnkStruct_0204851c : public UnkStruct_02042108 {
 public:
+    UnkStruct_0204851c();
     virtual ~UnkStruct_0204851c();
     virtual void func_v4();
     virtual void func_v5();
@@ -35,6 +38,14 @@ public:
     /* 250 */ s32 mUnk_250;
 };
 
+struct Unk02048ce0 {
+    /* 00 */ u8 pad_00[0x1c];
+    /* 1c */ u64 mUnk_1c;
+    /* 24 */ u8 pad_24[0x4];
+    /* 28 */ u8 mUnk_28;
+    /* 29 */ u8 pad_29[0x3f];
+};
+
 extern u8 data_ov002_0212282c[];
 
-void *func_02048510(void);
+struct Unk0212282c *func_02048510(void);

@@ -846,7 +846,7 @@ s32 func_02002e10(struct Unk02002e10 *a0) {
     return OS_IsThreadTerminated((OSThread *) &a0->mUnk_666c);
 }
 
-void func_02002ea4(void) {}
+void UnkStruct_02002190::func_02002ea4() {}
 
 void func_02002ea8(struct Unk02002ea8Z *a0, FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s32 a4) {
     s32 v1;

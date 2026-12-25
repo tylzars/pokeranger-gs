@@ -1,5 +1,6 @@
 #include "types.h"
 #include "code_0207781c.h"
+#include "code_022a12dc.h"
 
 struct Unkov004_022f2dc0_5 {
     /* 00 */ s32 mUnk_00;
@@ -73,56 +74,49 @@ struct Unkov004_022f2c7c_11 {
 };
 
 extern struct Unkov004_022f2c7c_11 gSendFailed;
-s32 func_ov004_022a17e8();
 
-// non-matching: regs, sched: 24 words differ (first +0x8)
-s32 func_ov004_022a3940(s32 a0, s32 a1, struct Unkov004_022f2dc0_5 *a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    u32 v4;
+s32 func_ov004_022a3940(const u8 *a0, s32 a1, CPSSoc *a2, s32 a3) {
+    u32 v1;
+    u32 v2;
+    s32 v3;
+    s32 v4;
     s32 v5;
-    u32 v6;
-    u32 v7;
-    s32 v8;
-    s32 v9;
 
-    v1 = a2->mUnk_34;
-    v2 = a0;
-    v3 = a1;
-    v4 = a3 != 0 ? 1 : a2->mUnk_2c;
-    v5 = (v1 << 1) + 4;
-    while (v3 != 0 && a2->mUnk_08 == 4) {
-        v6 = a2->mUnk_2e;
-        v7 = gSendFailed.mUnk_02;
-        v8 = a2->mUnk_34;
-        if (v6 >= v4) {
-            v6 = v4;
+    if (a3 != 0) {
+        v2 = 1;
+    } else {
+        v2 = a2->mRemoteWin;
+    }
+    v3 = a2->mAckrcvd;
+    v4 = v3 * 2 + 4;
+    while (a1 != 0 && a2->mState == 4) {
+        v1 = a2->mRemoteMss;
+        if (v1 >= v2) {
+            v1 = v2;
         }
-        if (v7 < v6) {
-            v6 = v7;
+        if (gSendFailed.mUnk_02 < v1) {
+            v1 = gSendFailed.mUnk_02;
         }
         if (a3 == 0) {
-            v6 &= ~1;
+            v1 &= ~1;
         }
-        if (v3 < v6) {
-            v6 = v3;
+        if (a1 < v1) {
+            v1 = a1;
         }
-        v9 = v5 + (v8 - v1);
-        if (v9 == 0) {
-            v6 = 0;
+        v5 = v4 + (a2->mAckrcvd - v3);
+        v3 = a2->mAckrcvd;
+        v4 = v5 - 1;
+        if (v5 == 0) {
+            v1 = 0;
         }
-        v1 = v8;
-        v5 = v9 - 1;
-        if (v6 != 0) {
-            v4 -= v6;
-            func_ov004_022a17e8(v2, v6, a2, 0x18, 0);
-            func_0207781c();
-            v2 += v6;
-            v3 -= v6;
-            continue;
+        if (v1 == 0) {
+            break;
         }
-        break;
+        v2 -= v1;
+        func_ov004_022a17e8(a0, v1, a2, 0x18, 0);
+        func_0207781c();
+        a0 += v1;
+        a1 -= v1;
     }
-    return v6;
+    return v1;
 }

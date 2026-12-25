@@ -42,6 +42,12 @@ struct Unk020b8a92_5 {
 extern struct Unk020b8878_5 data_020b8878[];
 extern struct Unk020b8a92_5 data_020b8a92[];
 
+const char data_020a4e14[20] = "WVR Trans VRAM-C.\n";
+u8 data_020b9700[24];
+u8 data_020b9820[124];
+u8 data_020b989c[31];
+u8 data_020b98bc[8];
+
 // non-matching: regs, sched: 3 words differ (first +0x30)
 void func_02044308(s32 a0, s32 a1) {
     struct Unk020b8a92_5 *v1;
@@ -604,34 +610,9 @@ void UnkStruct_02042108::func_v21() {}
 
 void UnkStruct_02042108::func_v20() {}
 
-struct Unk02044be0 {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x2d0];
-    /* 2d8 */ s32 mUnk_2d8;
-    /* 2dc */ s32 mUnk_2dc;
-    /* 2e0 */ u8 pad_2e0[0x260];
-    /* 540 */ s32 mUnk_540;
-    /* 544 */ s32 mUnk_544;
-};
+UnkStruct_02044be0::UnkStruct_02044be0() : mUnk_04(0), mUnk_2d8(0), mUnk_2dc(0), mUnk_540(1), mUnk_544(1) {}
 
-extern u8 data_020a4db4[];
-
-void func_02044be0(struct Unk02044be0 *a0) {
-    a0->mUnk_00 = data_020a4db4;
-    a0->mUnk_04 = 0;
-    a0->mUnk_2d8 = 0;
-    a0->mUnk_2dc = 0;
-    a0->mUnk_540 = 1;
-    a0->mUnk_544 = 1;
-}
-
-void func_02044c0c(void) {}
-
-s32 func_02044c10(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_02044be0::~UnkStruct_02044be0() {}
 
 struct Unk02044c24Z {
     /* 00 */ s32 pad_00[8];
@@ -659,8 +640,8 @@ struct Unk02044c24W {
 
 struct Unk02044c24W *func_02001d9c(...);
 
-// non-matching: size: 8 bytes smaller (0x164 vs 0x16c); 8 words differ (first +0x114)
-s32 func_02044c24(struct Unk02044c24Y *a0) {
+s32 UnkStruct_02044be0::func_v2() {
+    struct Unk02044c24Y *a0 = (struct Unk02044c24Y *) this;
     UnkStruct_020aa0f4 *v1;
     s32 v2;
     s32 v3;
@@ -702,7 +683,8 @@ s32 func_02044c24(struct Unk02044c24Y *a0) {
         if (v5->mUnk_0c != 0) {
             v6 = v5->mUnk_06;
             v7 = v5->mUnk_04;
-            v8 = v6 / 8 - 2;
+            v6 = v6 / 8 - 2;
+            v8 = v6;
             if (v8 < a0->mUnk_2d8 && v7 > 0x18) {
                 if (v7 < ((s32(*)(...)) GetStringLength)(&a0->mUnk_08[v8]) + 3 << 3) {
                     return a0->mUnk_08[v8].mUnk_20;
@@ -714,20 +696,10 @@ s32 func_02044c24(struct Unk02044c24Y *a0) {
 }
 
 UnkStruct_02044d90::UnkStruct_02044d90() {
-    func_020420f8(((void **) this) + 1);
     data_020b99f0 = 0;
 }
 
-s32 func_02044dc4(s32 a0) {
-    func_020420fc(a0 + 4);
-    return a0;
-}
-
-s32 func_02044ddc(s32 a0) {
-    func_020420fc(a0 + 4);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_02044d90::~UnkStruct_02044d90() {}
 
 void UnkStruct_02044d90::func_v5() {
     func_v4();
@@ -751,6 +723,10 @@ void UnkStruct_02044d90::func_v3() {
     OS_GetOwnerInfo((OSOwnerInfo *) b0);
     func_0206797c(4, (s32(*)(...)) func_02044ec8, 0);
     func_0204b440((s32(*)(...)) func_02044efc);
+}
+
+s32 UnkStruct_02044d90::func_v18(s32 a1) {
+    return (func_v17() & (1 << a1)) ? 1 : 0;
 }
 
 void func_02044ec8(s32 a0, s32 a1) {

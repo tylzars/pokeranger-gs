@@ -31,7 +31,7 @@ public:
     void func_ov003_021118c8();
     void func_ov003_02111c24();
     virtual ~UnkStruct_0210fc5c();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v21();
 

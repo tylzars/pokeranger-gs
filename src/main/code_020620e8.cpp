@@ -21,6 +21,10 @@
 #include "registers.h"
 #include "main/code_020096fc.h"
 #include "main/code_0205ea50.h"
+#include "main/code_02016094.h"
+#include "main/code_02041f14.h"
+#include "ov004/code_02275b70.h"
+#include "code_02085380.h"
 
 struct Unk020620e8Z {
     /* 00 */ s32 mUnk_00;
@@ -31,6 +35,10 @@ struct Unk020620e8Z {
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
+
+u8 data_020a9304[4] = "PRS";
+u8 data_020a9308[20] = "chapterex05%d.fsz";
+u8 data_020a931c[8] = "PRS:%s";
 
 // non-matching: size, frame: 4 bytes smaller (0x124 vs 0x128); 31 words differ (first +0x9c)
 void func_020620e8(void) {
@@ -76,6 +84,51 @@ void func_020620e8(void) {
     sp0.mUnk_10 = 0;
     ((s32(*)(...)) func_02009e6c)(sp1c, &sp0);
     ((s32(*)(...)) func_02009e60)(sp1c);
+}
+
+s32 UnkStruct_02061d18::func_v2() {
+    s32 v1;
+
+    func_02017f4c((struct Unk02017f7cY *) &mUnk_10, 0x1000);
+    if (func_020626d0(this)) {
+        return -2;
+    }
+    if (mUnk_23b0 != -1) {
+        v1 = 0;
+        switch (mUnk_23b4) {
+            case 0:
+                v1 = func_02042298();
+                break;
+            case 1:
+                v1 = WM_GetLinkLevel();
+                break;
+            case 2:
+                v1 = 3 - func_ov004_02276194();
+                break;
+            case 3:
+                v1 = func_v26();
+                break;
+        }
+        func_02016c84((struct Unk02016c84Y *) &mUnk_10, mUnk_23ac, mUnk_23b0, v1);
+    }
+    if (mUnk_23a4 == 0) {
+        if (mUnk_23c0 == 0) {
+            func_v25();
+            mUnk_23c0 = 1;
+        }
+        func_v24();
+    }
+    if (mUnk_23a0 != -1 && !func_020626d0(this)) {
+        if (mUnk_23a4 != 0) {
+            if (mUnk_23a0 != -2) {
+                return mUnk_23a0;
+            }
+            func_020626e8((struct Unk020626e8Z *) this, -2);
+        } else {
+            ::func_02062658((struct Unk02062658Z *) this);
+        }
+    }
+    return -2;
 }
 
 void UnkStruct_02061d18::func_v25() {}
@@ -343,23 +396,21 @@ s32 func_02062858(s32 a0) {
     return -1;
 }
 
-struct Unk020628b4 *func_020628b4(struct Unk020628b4 *a0) {
-    a0->mUnk_4004 = 0;
-    return a0;
+Unk020628b4::Unk020628b4() {
+    mUnk_4004 = 0;
 }
 
-struct Unk020628c4 *func_020628c4(struct Unk020628c4 *a0) {
+Unk020628b4::~Unk020628b4() {
     struct Unk02004360 *v1;
 
-    v1 = a0->mUnk_4004;
+    v1 = (struct Unk02004360 *) mUnk_4004;
     if (v1 != 0) {
         if (v1 != 0) {
             func_02004360(v1);
             func_0200119c(v1);
         }
-        a0->mUnk_4004 = 0;
+        mUnk_4004 = 0;
     }
-    return a0;
 }
 
 void func_02062904(struct Unk02062904 *a0) {

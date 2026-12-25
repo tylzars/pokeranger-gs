@@ -16,6 +16,8 @@ struct Unk02009064 {
 // the head node of the list of Unk02009064
 class UnkStruct_020aa770 : public Unk02009064 {
 public:
+    UnkStruct_020aa770();
+    ~UnkStruct_020aa770();
     void func_0200910c(u32 a1);
     const char *func_0200918c(u32 a1, s32 a2);
     void func_020091b0(u32 a1);

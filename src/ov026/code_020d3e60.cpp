@@ -17,6 +17,7 @@
 #include "ov026/code_020d4b14.h"
 #include "ov026/code_020d00c0_ov026.h"
 #include "unk_virtuals.h"
+#include "code_02079d64.h"
 
 struct Unkov026_020d3e60Z {
     /* 00 */ s32 pad_00[3];
@@ -110,6 +111,29 @@ void func_ov026_020d3e60(struct Unkov026_020d3e60T *a0, s32 a1, s32 a2, s32 a3, 
     v14 = v2 + 4;
     v15 = a0->mUnk_2474;
     ((UnkVirtuals *) v15)->func_v8(v6, 1, 2, 2, v14, 0x10);
+}
+
+UnkStruct_020d40f0::UnkStruct_020d40f0() : UnkStruct_ov026_020d00c0(0) {
+    func_0201b440(&mUnk_23c8);
+    mUnk_23dc = 0;
+    mUnk_23e0 = 0;
+    mUnk_23e4 = 0;
+    mUnk_23e8 = 0;
+    mUnk_23ec = 0;
+    mUnk_23f0 = -1;
+    mUnk_23f4 = 6;
+    mUnk_23f8 = 0;
+    mUnk_23fc = 0;
+    mUnk_2400 = 6;
+    mUnk_25e4 = 0x1f;
+    mUnk_25e8 = 0;
+    mUnk_25ec = 0;
+    mUnk_25f0 = 0;
+    func_ov026_020d667c((struct Unkov026_020d667c *) &mUnk_25f4);
+    mUnk_262c = 0;
+    mUnk_2630 = 0;
+    mUnk_2634 = 1;
+    mUnk_2638 = 0;
 }
 
 struct Unkov026_020d66d0 {
@@ -214,7 +238,6 @@ struct Unkov026_020d4430Y {
     /* 2420 */ s32 mUnk_2420;
 };
 
-// non-matching: regs, sched: 16 words differ (first +0x64)
 void func_ov026_020d4430(struct Unkov026_020d4430Y *a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -233,21 +256,21 @@ void func_ov026_020d4430(struct Unkov026_020d4430Y *a0) {
     v1 = 0;
     do {
         v2 = v1 % 5 * 0x20;
-        v4 = v1 / 5 * 0x20;
         v3 = &a0->mUnk_00[v1];
+        *(s32 *)((u8 *)v3 + 0x2424) = v2 + 0x2c;
+        v4 = v1 / 5 * 0x20;
         v1++;
-        *(s32 *) ((u8 *) v3 + 0x2424) = v2 + 0x2c;
-        *(s32 *) ((u8 *) v3 + 0x2428) = v4 + 0x44;
-        *(s32 *) ((u8 *) v3 + 0x242c) = 0x18;
-        *(s32 *) ((u8 *) v3 + 0x2430) = 0x18;
+        *(s32 *)((u8 *)v3 + 0x2428) = v4 + 0x44;
+        *(s32 *)((u8 *)v3 + 0x242c) = 0x18;
+        *(s32 *)((u8 *)v3 + 0x2430) = 0x18;
     } while (v1 <= 8);
     v5 = 0;
     do {
+        *(s32 *)((u8 *)(&a0->mUnk_00[v5]) + 0x24c4) = (v5 % 6 * 0x20) + 0x1c;
+        *(s32 *)((u8 *)(&a0->mUnk_00[v5]) + 0x24c8) = (v5 / 6 * 0x18) + 0x3c;
+        *(s32 *)((u8 *)(&a0->mUnk_00[v5]) + 0x24cc) = 0x18;
+        *(s32 *)((u8 *)(&a0->mUnk_00[v5]) + 0x24d0) = 0x14;
         v5++;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v5]) + 0x24c4) = (v5 % 6 * 0x20) + 0x1c;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v5]) + 0x24c8) = (v5 / 6 * 0x18) + 0x3c;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v5]) + 0x24cc) = 0x18;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v5]) + 0x24d0) = 0x14;
     } while (v5 <= 0x11);
 }
 

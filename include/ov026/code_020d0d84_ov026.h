@@ -23,6 +23,7 @@ public:
     s32 func_ov026_020d1014();
     void func_ov026_020d101c();
     void func_ov026_020d1040();
+    UnkStruct_020d0f08(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     virtual ~UnkStruct_020d0f08();
 
     /* 18 */ s32 mUnk_18;
@@ -37,6 +38,7 @@ public:
     s32 func_ov026_020d1178();
     void func_ov026_020d1180();
     void func_ov026_020d11a4();
+    UnkStruct_020d105c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     virtual ~UnkStruct_020d105c();
 
     /* 0c */ s32 mUnk_0c;

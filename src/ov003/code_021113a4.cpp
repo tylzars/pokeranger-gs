@@ -824,7 +824,6 @@ void func_ov003_02111a94(struct Unkov003_0210a16c *a0, s32 a1, s32 a2) {
     func_ov003_02111ac8((struct Unkov003_0210a16c_6 *) a0);
 }
 
-// non-matching: sched: 2 words differ (first +0x58)
 void func_ov003_02111ac8(struct Unkov003_0210a16c_6 *a0) {
     s32 v1;
     s32 v2;
@@ -846,9 +845,9 @@ void func_ov003_02111ac8(struct Unkov003_0210a16c_6 *a0) {
         v4 = a0->mUnk_9f0;
         v3 = v4 + v1 * (a0->mUnk_9f4 - v4) / v2;
     }
-    v5 = a0->mUnk_1e8;
+    v5 = a0->mUnk_1e8 & 0x10000;
     a0->mUnk_230 = v3;
-    if ((v5 & 0x10000) == 0) {
+    if (v5 == 0) {
         if ((a0->mUnk_1e8 & 1) == 0) {
             v6 = ((s32(*)(...)) func_ov003_0210a634)(a0, &a0->mUnk_1dc);
             v3 = (s32) (((s64) v3 * v6 + 0x800) >> 12);
@@ -990,16 +989,9 @@ struct Unkov003_02111cf8 {
 
 extern struct Unk020a1e78_20 data_ov003_0211d614;
 
-struct Unkov003_02111cf8 *func_ov003_02111cf8(struct Unkov003_02111cf8 *a0) {
-    a0->mUnk_00 = (Unk020a1e78_20 *) (&data_020a29bc);
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_00 = &data_ov003_0211d614;
-    func_02079c2c(0, a0->mUnk_18, 0x100);
-    a0->mUnk_118 = 0;
-    return a0;
+UnkStruct_02111cf8::UnkStruct_02111cf8() {
+    func_02079c2c(0, mUnk_18, 0x100);
+    mUnk_118 = 0;
 }
 
 s32 UnkStruct_02111cf8::func_v8() {

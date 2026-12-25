@@ -15,7 +15,7 @@ public:
     virtual void func_v4(UnkStruct_020d3fe4 *a1);
 
     /* 04 */ u8 pad_04[0x10];
-    /* 14 */ u8 mUnk_14[0x44];
+    /* 14 */ struct UnkStruct_020f6224 mUnk_14;
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60;
@@ -28,4 +28,8 @@ public:
     /* 6f */ u8 pad_6f[0x1];
 };
 
-s32 func_ov002_020e0900(s32 a0);
+struct Unkov002_020e0900 {
+    ~Unkov002_020e0900();
+
+    /* 0 */ UnkStruct_021210e0 mUnk_00;
+};

@@ -9,7 +9,6 @@ struct Unkov002_020ebf08;
 struct Unkov002_02105514;
 struct Unkov002_02105590;
 struct Unkov002_021057e0;
-struct Unkov002_02105914;
 struct Unkov002_02105a28;
 
 class UnkStruct_02124674 : public UnkStruct_02012764 {
@@ -46,11 +45,6 @@ struct Unkov002_02105590 {
     /* 48 */ s32 mUnk_48;
 };
 
-struct Unkov002_02105914 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unkov002_02105a28 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unkov002_02105514 *mUnk_04;
@@ -62,11 +56,8 @@ void func_ov002_0210575c(struct Unkov002_02105514 *a0);
 void func_ov002_021057e0(struct Unkov002_021057e0 *a0);
 void func_ov002_02105850(struct Unkov002_02105514 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_ov002_021058f4(struct Unkov002_02105590 *a0);
-void func_ov002_02105914(struct Unkov002_02105914 *a0);
-u8 *func_ov002_02105924(u8 *a0);
 void func_ov002_02105978(void *a0);
 s32 func_ov002_02105a28(struct Unkov002_02105a28 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 func_ov002_02105aac(void *a0);
 void func_ov002_02105cac(struct Unk020c15a8_25 *a0);
-void func_ov002_02105eac(void *a0);
 void func_ov002_02106004(UnkStruct_020f63c8 *a0);

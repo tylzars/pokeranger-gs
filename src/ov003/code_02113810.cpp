@@ -88,7 +88,6 @@ struct Unkov003_02123148_9 {
     /* 10 */ struct Unkov003_0211c94c *mUnk_10;
 };
 
-s32 func_ov003_02113568(...);
 
 // non-matching: regs, order: 53 words differ (first +0x4)
 s32 func_ov003_02113940(s32 a0) {
@@ -116,7 +115,7 @@ s32 func_ov003_02113940(s32 a0) {
             *(s32 *) ((u8 *) a0 + 0x630) = 0;
             *(s32 *) ((u8 *) a0 + 0x630) |= 1;
         l15:;
-            if (func_ov003_02113568(a0) != 0) {
+            if (((UnkStruct_0211d728 *) a0)->func_ov003_02113568() != 0) {
                 ((s32(*)(...)) func_ov003_02113688)(a0);
                 ((s32(*)(...)) func_ov003_02113810)(a0);
                 *(s32 *) ((u8 *) a0 + 0x174) = 0;

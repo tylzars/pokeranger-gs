@@ -2,6 +2,9 @@
 #include "types.h"
 #include "code_02079c48.h"
 
+u8 data_020b98bb;
+s32 data_020b98c8;
+
 inline void UnkStruct_020422a4::func_020422a4_inline(s32 a, s32 b) {
     if (a < 0) {
         a = vfunc_74();

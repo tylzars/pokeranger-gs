@@ -58,6 +58,7 @@ public:
 
 class UnkStruct_020d9318 : public UnkStruct_02012764 {
 public:
+    UnkStruct_020d9318() : mUnk_14(0) {}
     virtual ~UnkStruct_020d9318();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
@@ -72,7 +73,7 @@ public:
     s32 func_ov023_020d6a74();
     void func_ov023_020d6c0c();
     virtual ~UnkStruct_ov023_020d641c();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
 
     /* 33c */ s32 mUnk_33c;

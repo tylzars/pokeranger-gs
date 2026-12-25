@@ -35,6 +35,8 @@
 #include "code_02074f54.h"
 #include "code_02079d64.h"
 
+const u8 data_ov004_022af984 = 2;
+
 const Rect data_ov004_022af9dc[5] = {{4, 0x2e, 0xdb, 0x3f},
                                      {4, 0x4a, 0xdb, 0x5b},
                                      {4, 0x66, 0xdb, 0x77},

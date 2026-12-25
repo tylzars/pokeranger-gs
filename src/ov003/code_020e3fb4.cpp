@@ -387,20 +387,19 @@ void func_ov003_020e43ec(struct Unkov003_020e43ecV *a0) {
     ((UnkStruct_020103f4 *) &a0->mUnk_3eb4)->func_v3();
 }
 
-void func_ov003_020e45d8(struct Unkov003_020e45d8 *a0) {
+Unkov003_020e45d8::Unkov003_020e45d8() {
     u32 v1;
 
     for (v1 = 0; v1 < 4; v1++) {
-        a0->mUnk_00[v1] = 0;
+        mUnk_00[v1] = 0;
     }
-    a0->mUnk_20 = 0;
-    a0->mUnk_1a = 0;
-    a0->mUnk_18 = 0;
+    mUnk_20 = 0;
+    mUnk_1a = 0;
+    mUnk_18 = 0;
 }
 
-struct Unkov003_020e472cY *func_ov003_020e4600(struct Unkov003_020e472cY *a0) {
-    func_ov003_020e472c(a0);
-    return a0;
+Unkov003_020e45d8::~Unkov003_020e45d8() {
+    func_ov003_020e472c((struct Unkov003_020e472cY *) this);
 }
 
 void func_ov003_020e4614(struct Unkov003_0211e230 *a0, s32 a1, struct Unkov003_020dcb58A *a2) {

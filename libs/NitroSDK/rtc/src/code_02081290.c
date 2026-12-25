@@ -224,6 +224,88 @@ s32 func_020815d0(s32 a0, s32 a1, s32 a2) {
 }
 #pragma opt_propagation reset
 
+#pragma opt_propagation off
+// non-matching: frame, regs: push of r3-r9 vs r4-r8; mla result r9 vs r8; the adds of a1 put the sum in r2 vs in the added register itself
+s32 func_02081604(struct Unk02081384Z *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    s32 o0;
+    s32 o1;
+    s32 o2;
+    s32 o3;
+    s32 o4;
+    s32 o5;
+    s32 o6;
+
+    o0 = 0;
+    o0 += a4 * 0x38;
+    a2++;
+    o1 = o0 + (a2 << 2);
+    o2 = o1 + (a3 << 2);
+    o3 = o2 + (a3 << 2);
+    o4 = o3 + (a3 << 2);
+    o5 = o4 + (a3 << 3);
+    o6 = o5 + (a2 << 1);
+    a2 = o6 + (a2 << 1);
+    a0->mUnk_00 = (struct Unk02081684B_2 *) a1;
+    o0 += a1;
+    a0->mUnk_04 = o0;
+    o1 += a1;
+    a0->mUnk_10 = o1;
+    o2 += a1;
+    a0->mUnk_14 = o2;
+    o3 += a1;
+    a0->mUnk_18 = o3;
+    o4 += a1;
+    a0->mUnk_20 = o4;
+    o5 += a1;
+    a0->mUnk_08 = o5;
+    o6 += a1;
+    a0->mUnk_0c = o6;
+    a1 += a2;
+    a0->mUnk_1c = a1;
+    return a2 + (a3 << 1);
+}
+#pragma opt_propagation reset
+
+// non-matching: regs, order: p, n, k, i in r4, r5, r7, r8 vs r8, r7, r5, r4
+s32 func_02081684(struct Unk02081384 *a0, u32 a1, s32 a2) {
+    struct Unk02081684 *p;
+    s32 n;
+    s32 j;
+    s32 k;
+    s32 i;
+    struct Unk02081684B *d;
+
+    j = 0;
+    n = a0->mUnk_3c->mUnk_04;
+    k = 0;
+    p = a0->mUnk_3c->mUnk_00;
+    d = a0->mUnk_00;
+    if (n > 0) {
+        for (i = 0; i < n; i++) {
+            if ((p->mUnk_00 != 0 || a2 == 0) && (p->mUnk_04 & a1) != 0) {
+                d->mUnk_34 = p;
+                d->mUnk_00 = p->mUnk_16;
+                d->mUnk_02 = p->mUnk_14;
+                d->mUnk_04 = (struct Unk02081d64B *) ((s32 *) a0->mUnk_3c->mUnk_08 + p->mUnk_10);
+                d->mUnk_08 = (s32 *) a0->mUnk_18 + j;
+                d->mUnk_0c = (s32 *) a0->mUnk_1c + j;
+                d->mUnk_1c = (s32 *) a0->mUnk_20 + j;
+                d->mUnk_20 = (u16 *) a0->mUnk_24 + j;
+                d->mUnk_28 = (struct Unk02081d64J *) a0->mUnk_28 + j;
+                d->mUnk_10 = (s32 *) a0->mUnk_08 + k;
+                d->mUnk_14 = (u16 *) a0->mUnk_0c + k;
+                d->mUnk_18 = (u16 *) a0->mUnk_10 + k;
+                func_02081d64(d);
+                k += p->mUnk_14;
+                j += p->mUnk_16;
+                d++;
+            }
+            p++;
+        }
+    }
+    return 1;
+}
+
 // non-matching: size: 12 bytes smaller (0x24 vs 0x30); 9 words differ (first +0x0)
 s32 func_0208179c(s32 a0, s32 a1) {
     s32 v1;

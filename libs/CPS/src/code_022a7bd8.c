@@ -202,59 +202,49 @@ struct Unkov004_022a3798 {
     /* 04 */ u8 mUnk_04;
 };
 
-// non-matching: regs, sched: 8 words differ (first +0x10)
-void func_ov004_022a7d00(struct Unkov004_022a6e84 *a0) {
-    struct Unkov004_022a6e84 *v1;
-    u32 v2;
-    struct Unkov004_022a3798 *v3;
-    u32 v4;
-    struct Unkov004_022a6a50 *v5;
-    struct Unkov004_022a3798 *v6;
-    u32 v7;
-    s32 v8;
-    u32 sp0;
+void func_ov004_022a7d00(CPSSoc *a0) {
+    HttpsState *v1;
+    u8 *v2;
+    u32 n;
+    s32 v3;
 
-    v1 = a0->mUnk_0c;
-    v2 = a0->mUnk_44;
-    if (!v1->mUnk_824) {
-        if (v2 < 5) {
+    v1 = a0->mHttpsState;
+    if (v1->mReceivedBlock == 0) {
+        if (a0->mReceiveBufferLength < 5) {
             return;
         }
-        v3 = ((struct Unkov004_022a3798 * (*) ()) func_ov004_022a3798)(&sp0, a0);
-        v4 = v3->mUnk_04 + (v3->mUnk_03 << 8) + 5;
-        sp0 = v4;
-        if (v4 > 0x4805) {
-            v1->mUnk_455 = 9;
+        v2 = func_ov004_022a3798(&n, a0);
+        n = (v2[3] << 8) + v2[4] + 5;
+        if (n > 0x4805) {
+            v1->mSetupState = 9;
             return;
         }
-        v5 = (*(s32(**)()) & data_ov004_022f2c90)(v4);
-        v1->mUnk_824 = v5;
-        if (!v5) {
-            v1->mUnk_455 = 9;
+        v1->mReceivedBlock = data_ov004_022f2c90(n);
+        if (v1->mReceivedBlock == 0) {
+            v1->mSetupState = 9;
             return;
         }
-        v1->mUnk_828 = sp0;
-        v1->mUnk_82c = 0;
+        v1->mReceivedBlockEnd = n;
+        v1->mReceivedBlockOffset = 0;
         v1->mUnk_456 = 0;
-    } else if (v2 == 0) {
+    } else if (a0->mReceiveBufferLength == 0) {
         return;
     }
-    v6 = ((struct Unkov004_022a3798 * (*) ()) func_ov004_022a3798)(&sp0, a0);
-    v7 = v1->mUnk_828 - v1->mUnk_82c;
-    if (sp0 >= v7) {
-        sp0 = v7;
-        v8 = 1;
+    v2 = func_ov004_022a3798(&n, a0);
+    if (n >= v1->mReceivedBlockEnd - v1->mReceivedBlockOffset) {
+        n = v1->mReceivedBlockEnd - v1->mReceivedBlockOffset;
+        v3 = 1;
     } else {
-        v8 = 0;
+        v3 = 0;
     }
-    ((struct Unkov004_022f2d06_17 * (*) ()) MI_CpuCopy8)(v6, (u8 *) v1->mUnk_824 + v1->mUnk_82c, sp0);
-    ((s32(*)()) func_ov004_022a3878)(sp0, a0);
-    if (v8 != 0) {
-        ((s32(*)()) func_ov004_022a6f1c)(v1, v1->mUnk_824);
+    MI_CpuCopy8(v2, v1->mReceivedBlock + v1->mReceivedBlockOffset, n);
+    func_ov004_022a3878(n, a0);
+    if (v3) {
+        func_ov004_022a6f1c(v1, v1->mReceivedBlock);
         if (v1->mUnk_456 == 0) {
-            v1->mUnk_824 = 0;
+            v1->mReceivedBlock = 0;
         }
-        return;
+    } else {
+        v1->mReceivedBlockOffset += n;
     }
-    v1->mUnk_82c = v1->mUnk_82c + sp0;
 }

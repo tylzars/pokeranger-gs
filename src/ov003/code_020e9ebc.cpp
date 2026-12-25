@@ -28,6 +28,8 @@
 #include "ov003/code_020d3f24.h"
 #include "ov003/code_020f26f4.h"
 
+u8 data_ov003_0211e1a0[24];
+
 void func_ov003_020e9ebc(struct Unkov003_020ea56cV *a0) {
     UnkStruct_02052d68 *v1;
 
@@ -145,7 +147,7 @@ void func_ov003_020ea1c8(struct Unkov003_020ea56cV *a0) {
     v1 = (struct Unk02010668 *) func_0200e61c((struct Unk0200e61cY *) &data_ov003_0211e4dc, 0x18dc, 1, 0x45);
     if (func_ov003_020d40cc(data_ov003_0211e224) != 0) {
         data_020b617c.func_02022058();
-        func_02000ff0(&data_020aa0c8, 3);
+        func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 3);
         func_0200e9cc(&a0->mUnk_4b4, a0->mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = (u16 *) a0->mUnk_4f8;
         if (v2) {

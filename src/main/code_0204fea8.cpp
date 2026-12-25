@@ -753,17 +753,7 @@ struct Unk02010448_19 {
     /* 3e20 */ struct Unk020a20ec_22 *mUnk_3e20;
 };
 
-struct Unk02010448_19 *func_02050ae0(struct Unk02010448_19 *a0) {
-    a0->mUnk_00 = ((struct Unk020a20ec_22 *) &data_020a7f50);
-    ((UnkStruct_020507c0 *) a0)->func_02050b9c();
-    func_02010448((void **) a0);
-    return a0;
+UnkStruct_020507c0::~UnkStruct_020507c0() {
+    func_02050b9c();
 }
 
-struct Unk02010448_19 *func_02050b08(struct Unk02010448_19 *a0) {
-    a0->mUnk_00 = ((struct Unk020a20ec_22 *) &data_020a7f50);
-    ((UnkStruct_020507c0 *) a0)->func_02050b9c();
-    func_02010448((void **) a0);
-    func_0200119c(a0);
-    return a0;
-}

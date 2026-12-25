@@ -25,6 +25,7 @@
 #include "code_02074f54.h"
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
+#include "code_02079d64.h"
 
 s32 func_ov026_020defc4(...);
 
@@ -237,6 +238,32 @@ void UnkStruct_020dfbb0::func_ov026_020e0d40(s32 a1) {
     mUnk_2450 = 0;
 }
 
+// non-matching: sched: 2 words differ (first +0x12c)
+UnkStruct_020e0d54::UnkStruct_020e0d54()
+    : UnkStruct_02061d18(1), mUnk_23c4(0), mUnk_23c8(0), mUnk_23dc(0), mUnk_23e0(0), mUnk_23e4(0), mUnk_23e8(1),
+      mUnk_23ec(6), mUnk_23f0(0), mUnk_242c(0) {
+    mUnk_25c0 = 0x19;
+    mUnk_25c4 = 0x19;
+    mUnk_25c8 = 0;
+    mUnk_25cc = 0;
+    mUnk_25d0 = 0;
+    mUnk_25d4 = 0;
+    mUnk_25d8 = 0;
+    mUnk_25dc = 0;
+    mUnk_25e0 = 0;
+    MI_CpuFill8(mUnk_2430, 0, 0x10);
+    MI_CpuFill8(mUnk_2440, 0, 0x20);
+    MI_CpuFill8(mUnk_2460, 0, 0x10);
+    mUnk_2440[0] = -0x28;
+    mUnk_2440[1] = -0xa;
+    mUnk_2440[2] = 0x28;
+    mUnk_2440[3] = -0xa;
+    mUnk_2440[4] = -0x48;
+    mUnk_2440[5] = -0x1a;
+    mUnk_2440[6] = 0x48;
+    mUnk_2440[7] = -0x1a;
+}
+
 UnkStruct_020e0d54::~UnkStruct_020e0d54() {}
 
 void func_ov026_020e0f3c(struct Unkov026_020e0f3c *a0, s32 a1, s32 a2) {
@@ -255,7 +282,7 @@ void func_ov026_020e0f3c(struct Unkov026_020e0f3c *a0, s32 a1, s32 a2) {
 }
 
 void func_ov026_020e0f8c(UnkStruct_020e0d54 *a0, struct Unkov026_020d201c a1) {
-    a0->mUnk_23cc = a1;
+    a0->mUnk_23cc.mUnk_00 = a1.mUnk_00;
 }
 
 void func_ov026_020e0fac(UnkStruct_020e0d54 *a0, s32 a1) {

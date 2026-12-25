@@ -24,6 +24,9 @@
 #include "main/code_0204f000.h"
 #include "main/code_02065000.h"
 
+struct Unkov025_020d1fc8 data_ov025_020d2b50;
+u8 data_ov025_020d2c60[688];
+
 class UnkStruct_02065970;
 
 s32 func_ov025_020d0d88(struct Unkov025_020d0b0c *a0) {
@@ -1111,7 +1114,7 @@ void func_ov025_020d17a8(UnkStruct_ov025_020d15fc *a0) {
     func_0204f230(&a0->mUnk_200, (s32) data_ov025_020d2b00->mUnk_f4, (struct Unk0204f230 *) a0, 0, 0, 0x20000);
 }
 
-s32 UnkStruct_ov025_020d15fc::func_v2(s32 a1) {
+void UnkStruct_ov025_020d15fc::func_v2(s32 a1) {
     UnkStruct_0204f158 *v1;
     s32 v2;
     s32 v3;

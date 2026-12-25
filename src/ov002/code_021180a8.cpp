@@ -1210,21 +1210,21 @@ s32 func_ov002_02118c3c(s32 *a0) {
 }
 
 s32 func_ov002_02118cac(struct Unkov002_02118cacZ *a0) {
-    func_0201ccb8((struct Unk0201ccb8Z *) data_020b4da4, a0->mUnk_00, a0->mUnk_04);
+    func_0201ccb8((struct Unk0201ccb8Z *) &data_020b4da4, a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_02118cc8(struct Unkov002_02119644 *a0) {
-    func_0201cccc(data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+    func_0201cccc(&data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
     return 0;
 }
 
 s32 func_ov002_02118d04(struct Unkov002_02119644 *a0) {
-    func_0201cccc(data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
+    func_0201cccc(&data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
     return 0;
 }
 
 s32 func_ov002_02118d44(struct Unkov002_02119644 *a0) {
-    func_0201cccc(data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
+    func_0201cccc(&data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
     return 0;
 }

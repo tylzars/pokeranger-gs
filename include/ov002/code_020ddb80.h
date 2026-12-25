@@ -65,8 +65,8 @@ struct Unkov002_020de514B {
 };
 
 void func_ov002_020ddbd0(struct Unkov002_020ddbd0U *a0, s32 a1, s32 a2);
-extern u16 data_ov002_0211fa38[];
-extern u16 data_ov002_0211fa40[];
+extern const u16 data_ov002_0211fa38[];
+extern const u16 data_ov002_0211fa40[];
 
 void func_ov002_020ddd6c(UnkStruct_ov002_020df740 *a0, s32 a1, s32 a2);
 void func_ov002_020ddf20(UnkStruct_ov002_020df740 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);

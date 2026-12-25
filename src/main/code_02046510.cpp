@@ -4,6 +4,8 @@
 #include "main/code_02043bdc.h"
 #include "main/code_02045bb4.h"
 
+u8 data_020b9930[48];
+
 static inline void func_02046510_inline(u64 *a, u64 b) {
     *a = (*a & 0xffff000000000000ULL) | (b & 0x0000ffffffffffffULL);
 }

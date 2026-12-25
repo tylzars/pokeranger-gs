@@ -116,6 +116,31 @@ extern u8 data_ov004_022b0340[];
 extern u8 data_ov004_022b034c[];
 extern u8 data_ov004_022b0368[];
 
+u8 data_ov004_022b0328[8] = "%013llu";
+u8 data_ov004_022b0330[8] = "%03u";
+u8 data_ov004_022b0338[8] = "%02x";
+u8 data_ov004_022b0340[12] = "%02x%02x";
+u8 data_ov004_022b034c[28] = "%02d%02d%02d%02d%02d%02d";
+u8 data_ov004_022b0368[16] = "%02d:0000000-00";
+u8 data_ov004_022b0378[12] = "%03d%03d";
+u8 data_ov004_022b0384[8] = "sdkver";
+u8 data_ov004_022b038c[8] = "userid";
+u8 data_ov004_022b0394[8] = "passwd";
+u8 data_ov004_022b039c[8] = "bssid";
+u8 data_ov004_022b03a4[8] = "apinfo";
+u8 data_ov004_022b03ac[8] = "gamecd";
+u8 data_ov004_022b03b4[8] = "makercd";
+u8 data_ov004_022b03bc[8] = "unitcd";
+u8 data_ov004_022b03c4[8] = "macadr";
+u8 data_ov004_022b03cc[8] = "lang";
+u8 data_ov004_022b03d4[8] = "birth";
+u8 data_ov004_022b03dc[8] = "devtime";
+u8 data_ov004_022b03e4[8] = "devname";
+u8 data_ov004_022b03ec[8] = "ssid";
+u8 data_ov004_022b03f4[24] = "Nitro WiFi SDK/%d.%d";
+u8 data_ov004_022b040c[12] = "User-Agent";
+u8 data_ov004_022b0418[16] = "HTTP_X_GAMECD";
+
 // non-matching: frame, regs, order: 40 words differ (first +0x0)
 s32 func_ov004_02270ad4(struct Unkov004_02270aac *a0, struct Unkov004_02274288 *a1) {
     s32 v1;

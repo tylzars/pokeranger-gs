@@ -1,4 +1,5 @@
 #include "ov002/code_0210dccc.h"
+#include "main/code_02055f40.h"
 #include "ov002/code_020f489c.h"
 #include "main/code_02045bb4.h"
 
@@ -119,10 +120,10 @@ void UnkStruct_0210cd90::func_v4(s32 a, UnkStruct_020422a4 *b) {
                 p->func_ov002_020f79e4(31, 30);
             }
             p->func_v6();
-            p->mUnk_bd1 = 1;
+            ((UnkStruct_020fb120 *) p)->mUnk_bd1 = 1;
         } else {
             p->func_v7();
-            p->mUnk_bd1 = 0;
+            ((UnkStruct_020fb120 *) p)->mUnk_bd1 = 0;
         }
     }
     if (mUnk_1f24 & 1) {
@@ -210,6 +211,6 @@ void UnkStruct_0210cd90::func_v4(s32 a, UnkStruct_020422a4 *b) {
     } else {
         v10->mUnk_520 = 0;
     }
-    func_v42(b, v1);
+    func_v42((struct Unkov002_02114490Z **) b, v1);
     b->func_02043cb0();
 }

@@ -777,7 +777,6 @@ struct Unk020b617c_21 {
 
 s32 func_02021b1c(...);
 
-// non-matching: order: 10 words differ (first +0x94)
 s32 func_0201f838(struct Unk0201e4f0_4 *a0) {
     s32 v1;
     s32 v2;
@@ -814,8 +813,6 @@ s32 func_0201f838(struct Unk0201e4f0_4 *a0) {
     }
     v5 = a0->mUnk_08;
     switch (v5) {
-        default:
-            return v5;
         case 0:
             return v5;
         case 1:
@@ -872,6 +869,8 @@ s32 func_0201f838(struct Unk0201e4f0_4 *a0) {
             a0->mUnk_0c = 0;
             a0->mUnk_04 = 5;
             return 5;
+        default:
+            return v5;
     }
 }
 
@@ -879,7 +878,8 @@ s32 func_02020f70(...);
 
 // non-matching: size: 4 bytes smaller (0x10 vs 0x14); 3 words differ (first +0x4)
 void func_0201fa20(s32 *a0) {
-    func_02020f70(*a0);
+    struct R6Pair { s32 x; s32 y; };
+    ((s32 (*)(...)) func_02020f70)(((R6Pair *) a0)->x, ((R6Pair *) a0)->y);
 }
 
 struct Unk0201fa34Z {

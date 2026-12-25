@@ -16,6 +16,7 @@
 #include "unk_virtuals.h"
 #include "ov026/code_020d1898_ov026.h"
 #include "ov026/code_020db200.h"
+#include "code_02079d64.h"
 
 void func_ov026_020dc6d0(UnkStruct_020dc1ec *a0, s32 a1) {
     if (a1 == a0->mUnk_241c) {
@@ -111,6 +112,26 @@ void func_ov026_020dcaec(UnkStruct_020dc1ec *a0) {
         a0->func_v32(i, i);
     }
     func_02017d00((struct Unk02017c30Z *) &a0->mUnk_10, v1, v2);
+}
+
+UnkStruct_020dcc04::UnkStruct_020dcc04()
+    : UnkStruct_ov026_020d0264(1), mUnk_23c8(0xa), mUnk_23cc(0), mUnk_23d0(0), mUnk_2420(0), mUnk_2422(0), mUnk_2424(0),
+      mUnk_2428(0) {
+    mUnk_2488 = 0;
+    mUnk_248c = 0;
+    MI_CpuFill8(mUnk_2478, 0, 0x10);
+    MI_CpuFill8(mUnk_23d4, 0, 0x10);
+    MI_CpuFill8(mUnk_23e4, 0, 0x28);
+    mUnk_23e4[0] = 0;
+    mUnk_23e8[0] = -0x10;
+    mUnk_23e8[1] = -mUnk_23e8[0];
+    mUnk_23f0[0] = -0x20;
+    mUnk_23f0[1] = 0;
+    mUnk_23f0[2] = -mUnk_23f0[0];
+    mUnk_23fc[0] = -0x30;
+    mUnk_23fc[1] = -0x10;
+    mUnk_23fc[2] = -mUnk_23fc[1];
+    mUnk_23fc[3] = -mUnk_23fc[0];
 }
 
 UnkStruct_020dcc04::~UnkStruct_020dcc04() {}

@@ -11,7 +11,8 @@
 #include "main/code_02016d6c.h"
 #include "code_02076ecc.h"
 
-// non-matching: size: 8 bytes larger (0x1b8 vs 0x1b0); 39 words differ (first +0x1c)
+u8 data_ov020_020d2bc4[8] = "%s%s";
+
 void UnkStruct_ov020_020d00c0::func_ov020_020d2178() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -21,10 +22,10 @@ void UnkStruct_ov020_020d00c0::func_ov020_020d2178() {
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
     u8 b4[32];
     u8 b36[24];
     u8 b60[24];
+    UnkStruct_020aa770 *pD = &data_020aa770;
 
     if (*(s32 *) ((u8 *) this + 0x23b0) == -1) {
         if (((u32) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2))
@@ -46,28 +47,23 @@ void UnkStruct_ov020_020d00c0::func_ov020_020d2178() {
         *(s32 *) ((u8 *) this + 0x23a0) = 3;
         func_ov020_020d2100(this);
     }
-    v5 = 0;
-    if (*(s32 *) ((u8 *) this + 0x23a0) > 0) {
-        v6 = (s32) b4;
-        do {
-            v7 = func_02016808((s32) this + 0x14, 0, 0x4e,
-                               func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x10000ff,
-                                             *(s32 *) ((u8 *) this + (v5 << 3) + 0x23b0) + 8),
-                               *(s32 *) ((u8 *) this + (v5 << 3) + 0x23b4));
-            v8 = 0;
-            while (TRUE) {
-                v9 = *(s8 *) ((u8 *) v7 + v8);
-                if (v9 != 0) {
-                    *(u8 *) ((u8 *) v6) = v9;
-                    v6++;
-                    v8++;
-                    continue;
-                }
-                break;
+    v6 = (s32) b4;
+    for (v5 = 0; v5 < *(s32 *) ((u8 *) this + 0x23a0); v5++) {
+        v7 = func_02016808((s32) this + 0x14, 0, 0x4e,
+                           func_0200918c(pD, (struct Unk02026704Y *) 0x10000ff,
+                                         *(s32 *) ((u8 *) this + (v5 << 3) + 0x23b0) + 8),
+                           *(s32 *) ((u8 *) this + (v5 << 3) + 0x23b4));
+        v8 = 0;
+        while (TRUE) {
+            if ((*(s8 *) ((u8 *) v7 + v8)) != 0) {
+                *(u8 *) ((u8 *) v6) = (*(s8 *) ((u8 *) v7 + v8));
+                v6++;
+                v8++;
+                continue;
             }
-            *(u8 *) ((u8 *) v6) = 0;
-            v5++;
-        } while (v5 < *(s32 *) ((u8 *) this + 0x23a0));
+            break;
+        }
+        *(u8 *) ((u8 *) v6) = 0;
     }
     func_0208cfc4((char *) (*(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 4),
                   (const char *) b4, 0x1f);
@@ -101,7 +97,6 @@ s32 func_0202208c(...);
 s32 func_ov020_020d1878(...);
 s32 func_ov020_020d2178(...);
 
-// non-matching: regs, sched: 11 words differ (first +0x168)
 void func_ov020_020d2328(struct Unkov020_020d2328Y *a0) {
     s32 v1;
     void *v2;
@@ -117,13 +112,13 @@ void func_ov020_020d2328(struct Unkov020_020d2328Y *a0) {
     v2 = ((u8 *) &data_020b617c);
     v3 = &data_020aa770;
     v4 = 0;
-    do {
+    while (v4 < 8) {
         v5 = a0->mUnk_23b4[v4].mUnk_00;
         v4++;
         if (v5 > 0) {
             v1++;
         }
-    } while (v4 < 8);
+    }
     if (v1 > 0 || a0->mUnk_23b4[0].mUnk_00 == -1) {
         func_0202208c(v2, 0xe5);
         ((s32(*)(...)) func_02016c84)(a0->mUnk_14, 0, 0x4c, 0x15);
@@ -144,7 +139,7 @@ void func_ov020_020d2328(struct Unkov020_020d2328Y *a0) {
         ((s32(*)(...)) func_02016900)(a0->mUnk_14, 0, 4);
         v7 = ((struct Unkov020_020d2328X *) &data_020bd32c);
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1f00;
-        v8 = v7->mUnk_00 + (v7->mUnk_04 << 2);
+        v8 = (((struct Unkov020_020d2328X *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
         ((s32(*)(...)) OS_SPrintf)(sp14, data_ov020_020d2bc4, v8 + 4,
                                    ((s32(*)(...)) func_0200918c)(v3, 0x10000ff, 0xe));
         ((s32(*)(...)) func_02016750)(a0->mUnk_14, 0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);

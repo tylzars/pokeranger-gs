@@ -53,12 +53,9 @@ s32 _Znwm(...);
 s32 func_020624e4(...);
 s32 func_ov026_020e1730(...);
 s32 func_ov026_020e1dd0(...);
-s32 func_ov026_020d0f08(...);
-s32 func_ov026_020d105c(...);
 s32 func_ov026_020d11c0(...);
 s32 func_ov026_020e1cc4(...);
 
-// non-matching: regs, sched: 4 words differ (first +0x20)
 void func_ov026_020e12f0(struct Unkov026_020e12f0Z *a0) {
     s32 v1;
     s32 v2;
@@ -70,7 +67,7 @@ void func_ov026_020e12f0(struct Unkov026_020e12f0Z *a0) {
         v1 = ((s32(*)(...)) func_02016094)(v1);
     }
     a0->mUnk_23c4 = v1;
-    ((s32(*)(...)) func_0201620c)(v1, 1, 0);
+    ((s32(*)(...)) func_0201620c)(a0->mUnk_23c4, 1, 0);
     func_020624e4(a0, 0xd1);
     ((s32(*)(...)) func_0200910c)(a0->mUnk_2398, 0x100010c);
     ((s32(*)(...)) func_0200910c)(a0->mUnk_2398, 0x10000f5);
@@ -82,15 +79,9 @@ void func_ov026_020e12f0(struct Unkov026_020e12f0Z *a0) {
     ((s32(*)(...)) func_ov026_020e1d1c)(a0);
     ((s32(*)(...)) func_ov026_020e1dcc)(a0);
     func_ov026_020e1dd0(a0);
-    v2 = _Znwm(0x28);
-    if (v2 != 0) {
-        v2 = func_ov026_020d0f08(v2, a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
-    }
+    v2 = (s32) new UnkStruct_020d0f08((s32) a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
     a0->mUnk_25c8 = v2;
-    v3 = _Znwm(0x1c);
-    if (v3 != 0) {
-        v3 = func_ov026_020d105c(v3, a0->mUnk_10, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);
-    }
+    v3 = (s32) new UnkStruct_020d105c((s32) a0->mUnk_10, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);
     a0->mUnk_25cc = v3;
     v4 = _Znwm(0x1c);
     if (v4 != 0) {

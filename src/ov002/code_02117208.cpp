@@ -709,7 +709,7 @@ void func_ov002_02117208(struct Unkov002_02117208 *a0) {
     struct Unkov002_02117208C **v1;
 
     func_020182e8(a0->mUnk_64);
-    func_0201dd18((struct Unk0201d6b4 *) data_020b4da4);
+    func_0201dd18((struct Unk0201d6b4 *) &data_020b4da4);
     func_0200ce88(&data_020ab4a0);
     G3X_Reset();
     func_0200cf88(&data_020ab4a0);
@@ -730,7 +730,7 @@ void UnkStruct_02116418::func_v5() {
 
 void UnkStruct_02116418::func_v7(s32 a1) {
     func_02018320((struct Unk02018320 *) (&mUnk_64));
-    func_0201d6b4((struct Unk0201d6b4 *) (data_020b4da4));
+    func_0201d6b4((struct Unk0201d6b4 *) (&data_020b4da4));
 }
 
 struct Unkov002_02117c34 {

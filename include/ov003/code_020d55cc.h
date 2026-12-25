@@ -15,6 +15,7 @@ struct Unkov003_0211acbc;
 
 class UnkStruct_020d5974 {
 public:
+    UnkStruct_020d5974();
     void func_ov003_020d59e4();
     void func_ov003_020d5a50(s32 a1);
     void func_ov003_020d5ca0();
@@ -36,7 +37,7 @@ public:
 
 class UnkStruct_02112d98 {
 public:
-    virtual ~UnkStruct_02112d98();
+    virtual ~UnkStruct_02112d98() {}
     virtual void func_v2();
     virtual void func_v3();
     virtual void func_v4();

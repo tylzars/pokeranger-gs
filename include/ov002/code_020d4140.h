@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_0200b4c0.h"
 #include "main/code_0205c000.h"
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020e457c.h"
@@ -11,25 +12,6 @@ void *operator new(unsigned long a);
 
 struct UnkStruct_0200c14c;
 
-class UnkStruct_020a2310 {
-public:
-    UnkStruct_020a2310();
-    void func_0200be4c(s32 a, s32 b);
-    virtual ~UnkStruct_020a2310();
-    virtual void func_v2(struct UnkStruct_0200c704 *a, s32 b, u32 c, s32 d);
-    virtual void func_v3();
-
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
 class UnkStruct_0200921c {
 public:
     UnkStruct_0200921c();
@@ -37,14 +19,6 @@ public:
     /* 00 */ u8 pad_00[0x24];
     /* 24 */ s32 mUnk_24;
     /* 28 */ u8 pad_28[0x8];
-};
-
-class UnkStruct_020f98c4 {
-public:
-    UnkStruct_020f98c4();
-    virtual ~UnkStruct_020f98c4();
-
-    /* 004 */ u8 pad_04[0x860];
 };
 
 extern struct UnkStruct_0200c14c data_020ab014;

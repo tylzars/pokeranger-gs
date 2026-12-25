@@ -1,0 +1,76 @@
+#pragma once
+
+#include "types.h"
+
+class UnkStruct_020ffee4;
+struct Unkov002_020db5b4Y;
+struct Unkov002_020f7764Z;
+struct Unkov002_020f9ff8;
+
+class UnkStruct_020e8ff8 {
+public:
+    UnkStruct_020e8ff8() : mUnk_04(0) {}
+    virtual void func_v0();
+    virtual void func_v1(s32 a1, void *a2) = 0;
+    virtual void func_v2();
+    virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
+    virtual void func_v4(s32 a1, s32 a2);
+    virtual void func_v5(s32 a1, s32 a2);
+    virtual void func_v6();
+    virtual void func_v7(s32 a1, struct Unkov002_020f9ff8 *a2);
+    virtual void func_v8();
+
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ s32 mUnk_10;
+    /* 014 */ s32 mUnk_14;
+    /* 018 */ u8 pad_18[0x10];
+    /* 028 */ s32 mUnk_28;
+    /* 02c */ u8 pad_2c[0xe8];
+    /* 114 */ s32 mUnk_114;
+    /* 118 */ u8 pad_118[0x4];
+    /* 11c */ UnkStruct_020ffee4 *mUnk_11c;
+    /* 120 */ s32 mUnk_120;
+    /* 124 */ s32 mUnk_124;
+    /* 128 */ s32 mUnk_128;
+    /* 12c */ s32 mUnk_12c;
+    /* 130 */ s32 mUnk_130;
+};
+
+class UnkStruct_021216c4 : public UnkStruct_020e8ff8 {
+public:
+    UnkStruct_021216c4() {
+        mUnk_08 = -0x8000;
+        mUnk_0c = -0x8000;
+        mUnk_10 = 0x8000;
+        mUnk_114 = 0;
+        mUnk_11c = 0;
+        mUnk_120 = 0;
+        mUnk_124 = 0;
+        mUnk_128 = 0;
+        mUnk_12c = 0;
+        mUnk_130 = 0;
+    }
+    ~UnkStruct_021216c4() {}
+    void func_ov002_020e946c(void *a1, s32 a2);
+    virtual void func_v0();
+    virtual void func_v1(s32 a1, void *a2);
+    virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
+};
+
+class UnkStruct_02121718 : public UnkStruct_021216c4 {
+public:
+    UnkStruct_02121718() : mUnk_138(0xc000), mUnk_13c(0xc000), mUnk_140(0x7000), mUnk_144(0) {}
+    void func_ov002_020e9fd8(void *a1);
+    virtual void func_v1(s32 a1, void *a2);
+    virtual void func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2);
+    virtual void func_v4(s32 a1, s32 a2);
+    virtual void func_v5(s32 a1, s32 a2);
+
+    /* 134 */ s32 mUnk_134;
+    /* 138 */ s32 mUnk_138;
+    /* 13c */ s32 mUnk_13c;
+    /* 140 */ s32 mUnk_140;
+    /* 144 */ s32 mUnk_144;
+};

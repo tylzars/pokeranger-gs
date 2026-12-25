@@ -1,155 +1,119 @@
 #include "types.h"
+#include "code_02090f90.h"
 
-extern u8 data_020a19ec[];
-extern u16 data_020a1a6c[];
+extern const u8 data_020a19ec[];
+const u8 data_020a19ec[128] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x5b, 0x5c, 0x5d, 0x5e, 0x5f, 0x60, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f};
 
-// non-matching: size, frame: 72 bytes larger (0x430 vs 0x3e8); 126 words differ (first +0x0)
-s32 func_02090ba8(s32 a0, s32 a1, s32 (*a2)(), s32 a3, s32 *a4, s32 *a5, s32 *a6) {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    u32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
+extern const u16 data_020a1a6c[];
 
-    v1 = a0;
-    a6 = a6;
-    a5 = a5;
-    v2 = a1;
-    *a6 = 0;
+// non-matching: size: 8 bytes smaller (0x3e0 vs 0x3e8); 34 words differ
+u32 func_02090ba8(int base, int maxChars, ScanReadCharFunc readChar, ScanStringSource *source, int *usedCount,
+                  int *negative, int *overflow) {
+    int v1;
+    int v2;
+    int v3;
+    int c;
+    u32 v4;
+    u32 v5;
+
     v3 = 0;
-    *a5 = 0;
-    v4 = 0;
-    v5 = 0;
-    v6 = 0;
-    a4 = a4;
-    v7 = 1;
-    if (v1 >= 0 && v1 != 1 && v1 <= 0x24 && v2 >= 1) {
-        v5 = 0 + 1;
-        v8 = a2(a3, 0, 0, 0);
+    *negative = *overflow = 0;
+    v2 = v3;
+    v4 = v3;
+    v1 = 1;
+    v5 = v3;
+    if (base < 0 || base == 1 || base > 36 || maxChars < 1) {
+        v1 = 0x40;
     } else {
-        v7 = 0x40;
+        v2++;
+        c = readChar(source, 0, 0);
     }
-    if (v1 != 0) {
-        v3 = 0xffffffff / (u32) v1;
+    if (base != 0) {
+        v5 = 0xffffffffU / base;
     }
-    while (v5 <= v2 && v8 != -1 && (v7 & 0x60) == 0) {
-        switch (v7) {
+    while (v2 <= maxChars && c != -1 && !(v1 & 0x60)) {
+        switch (v1) {
             case 1:
-                v9 = v8 < 0 || v8 >= 0x80 ? 0 : data_020a1a6c[v8] & 0x100;
-                if (v9 != 0) {
-                    v8 = a2(a3, 0, 0);
-                    v4++;
+                if (((c < 0 || c >= 128) ? 0 : (data_020a1a6c[c] & 0x100))) {
+                    c = readChar(source, 0, 0);
+                    v3++;
                 } else {
-                    if (v8 == 0x2b) {
-                        v5++;
-                        v8 = a2(a3, 0, 0);
-                    } else if (v8 == 0x2d) {
-                        v5++;
-                        v8 = a2(a3, 0, 0);
-                        *a5 = 1;
+                    if (c == '+') {
+                        v2++;
+                        c = readChar(source, 0, 0);
+                    } else if (c == '-') {
+                        v2++;
+                        c = readChar(source, 0, 0);
+                        *negative = 1;
                     }
-                    v7 = 2;
+                    v1 = 2;
                 }
                 break;
             case 2:
-                if ((v1 == 0 || v1 == 0x10) && v8 == 0x30) {
-                    v7 = 4;
-                    v5++;
-                    v8 = a2(a3, 0, 0);
+                if ((base == 0 || base == 16) && c == '0') {
+                    v1 = 4;
+                    v2++;
+                    c = readChar(source, 0, 0);
                 } else {
-                    v7 = 8;
+                    v1 = 8;
                 }
                 break;
             case 4:
-                if (v8 == 0x58 || v8 == 0x78) {
-                    v1 = 0x10;
-                    v7 = 8;
-                    v5++;
-                    v8 = a2(a3, 0, 0);
+                if (c == 'X' || c == 'x') {
+                    base = 16;
+                    v1 = 8;
+                    v2++;
+                    c = readChar(source, 0, 0);
                 } else {
-                    if (v1 == 0) {
-                        v1 = 8;
+                    if (base == 0) {
+                        base = 8;
                     }
-                    v7 = 0x10;
+                    v1 = 0x10;
                 }
                 break;
             case 8:
             case 0x10:
-                v10 = v3;
-                if (v1 == 0) {
-                    v1 = 0xa;
+                if (base == 0) {
+                    base = 10;
                 }
-                if (v10 == 0) {
-                    v3 = 0xffffffff / (u32) v1;
+                if (v5 == 0) {
+                    v5 = 0xffffffffU / base;
                 }
-                v11 = v8 < 0 || v8 >= 0x80 ? 0 : data_020a1a6c[v8] & 8;
-                if (v11 != 0) {
-                    v12 = v8 - 0x30;
-                    if (v12 >= v1) {
-                        v7 = v7 != 0x10 ? 0x40 : 0x20;
-                        v8 = v12 + 0x30;
-                    } else {
-                        v7 = 0x10;
-                        if (v6 > v3) {
-                            *a6 = 1;
-                        }
-                        v13 = v6 * v1;
-                        v14 = v13;
-                        if ((u32) v12 > (u32) (-1 - v13)) {
-                            *a6 = 1;
-                        }
-                        v6 = v14 + v12;
-                        v5++;
-                        v8 = a2(a3, 0, 0);
+                if (((c < 0 || c >= 128) ? 0 : (data_020a1a6c[c] & 8))) {
+                    c -= '0';
+                    if (c >= base) {
+                        v1 = v1 == 0x10 ? 0x20 : 0x40;
+                        c += '0';
+                        break;
                     }
                 } else {
-                    v15 = v8 < 0 || v8 >= 0x80 ? 0 : data_020a1a6c[v8] & 1;
-                    if (v15 != 0) {
-                        v16 = v8 < 0 || v8 >= 0x80 ? v8 : data_020a19ec[v8];
-                        if (v16 - 0x37 >= v1) {
-                            v7 = v7 != 0x10 ? 0x40 : 0x20;
-                        } else {
-                            if (v8 >= 0 && v8 < 0x80) {
-                                v8 = data_020a19ec[v8];
-                            }
-                            v12 = v8 - 0x37;
-                            v7 = 0x10;
-                            if (v6 > v3) {
-                                *a6 = 1;
-                            }
-                            v13 = v6 * v1;
-                            v14 = v13;
-                            if ((u32) v12 > (u32) (-1 - v13)) {
-                                *a6 = 1;
-                            }
-                            v6 = v14 + v12;
-                            v5++;
-                            v8 = a2(a3, 0, 0);
-                        }
-                    } else {
-                        v7 = v7 != 0x10 ? 0x40 : 0x20;
+                    if (!(((c < 0 || c >= 128) ? 0 : (data_020a1a6c[c] & 1)) &&
+                          ((c < 0 || c >= 128) ? c : data_020a19ec[c]) - 0x37 < base)) {
+                        v1 = v1 == 0x10 ? 0x20 : 0x40;
+                        break;
                     }
+                    c = (c < 0 || c >= 128) ? c : data_020a19ec[c];
+                    c -= 0x37;
                 }
+                if (v4 > v5) {
+                    *overflow = 1;
+                }
+                v4 *= base;
+                if (c > 0xffffffffU - v4) {
+                    *overflow = 1;
+                }
+                v4 += c;
+                v1 = 0x10;
+                v2++;
+                c = readChar(source, 0, 0);
                 break;
         }
     }
-    if ((v7 & 0x34) == 0) {
-        v6 = 0;
-        *a4 = v6;
+    if (!(v1 & 0x34)) {
+        *usedCount = v4 = 0;
     } else {
-        *a4 = v5 - 1 + v4;
+        *usedCount = v2 - 1 + v3;
     }
-    a2(a3, v8, 1);
-    return v6;
+    readChar(source, c, 1);
+    return v4;
 }

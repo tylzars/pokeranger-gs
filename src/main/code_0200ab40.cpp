@@ -11,21 +11,20 @@
 
 s32 func_0200ad34(...);
 
-struct Unk02016704 *func_0200ab40(void *a0) {
+UnkStruct_0200ab40::UnkStruct_0200ab40() {
     struct Unk0200ac1c *v1;
 
-    v1 = (struct Unk0200ac1c *) a0;
+    v1 = (struct Unk0200ac1c *) this;
     func_0200d254((UnkStruct_0200d254 *) v1);
     func_0200d358((UnkStruct_0200d358 *) &v1->mUnk_1c);
     func_0200d41c((UnkStruct_0200d41c *) v1->mUnk_38);
     func_0200d554((UnkStruct_0200d554 *) v1->mUnk_54);
-    return (struct Unk02016704 *) a0;
 }
 
-s32 func_0200ab6c(s32 a0) {
+UnkStruct_0200ab40::~UnkStruct_0200ab40() {
     struct Unk0200ac1c *v1;
 
-    v1 = (struct Unk0200ac1c *) a0;
+    v1 = (struct Unk0200ac1c *) this;
     func_02002150((struct Unk02002150Z *) v1);
     func_02002150((struct Unk02002150Z *) &v1->mUnk_1c);
     func_02002150((struct Unk02002150Z *) v1->mUnk_38);
@@ -34,7 +33,6 @@ s32 func_0200ab6c(s32 a0) {
     func_0200d444((void **) v1->mUnk_38);
     func_0200d380(&v1->mUnk_1c);
     func_0200d27c(v1);
-    return a0;
 }
 
 void func_0200abb8(s32 a0) {

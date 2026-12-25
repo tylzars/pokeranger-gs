@@ -403,11 +403,11 @@ libs/DWC/src/code_020da7bc.c:
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020da840.c:
-    .text       start:0x020da840 end:0x020daf40
+    .text       start:0x020da840 end:0x020dae58
 
 // provisional: file name and boundaries
-libs/DWC/src/code_020daf40.c:
-    .text       start:0x020daf40 end:0x020daf90
+src/ov027/code_020dae58.cpp:
+    .text       start:0x020dae58 end:0x020daf90
 
 // provisional: file name and boundaries
 libs/NitroSDK/tp/src/code_020daf90.c:

@@ -1,5 +1,7 @@
 #include "ov002/code_02109980.h"
 
+const struct Unk02109980E data_ov002_0211fb88 = {0x3c, {1, 0xb}};
+
 static inline u8 func_ov002_02109980_inline2(const Unk020bd32cA *a) {
     return a->mUnk_00_0;
 }

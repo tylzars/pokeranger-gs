@@ -388,6 +388,11 @@ s32 func_020291bc(UnkStruct_0202902c *a0, s32 a1, struct Unk02023f64 *a2);
 void func_02028fb4(struct Unk02028fb4 *a0, s32 a1);
 struct Unk02029150Z *func_02029150(UnkStruct_0202902c *a0);
 void func_020292c4(struct Unk020292c4 *a0, struct Unk02029298B *a1);
+struct Unk020296f4 {
+    /* 00 */ u8 pad_00[0xa8];
+    /* a8 */ struct Unk02029298B mUnk_a8;
+};
+void func_020296f4(struct Unk020296f4 *a0, s32 a1, s32 a2, s32 a3);
 void func_020293ec(struct Unk02029290 *a0, struct Unk020293ecB *a1, s32 a2);
 void *func_02029760(void *a0);
 s32 func_020297d4(s32 a0);

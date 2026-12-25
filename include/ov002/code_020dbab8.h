@@ -124,3 +124,9 @@ public:
     /* 0c68 */ u8 pad_c68[0x1c54];
     /* 28bc */ struct Unk0200e470A mUnk_28bc;
 };
+class UnkStruct_ov002_020dbab8 {
+public:
+    UnkStruct_ov002_020dbab8();
+    ~UnkStruct_ov002_020dbab8();
+    /* 0 */ u8 pad_00[0x78];
+};

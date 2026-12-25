@@ -1,4 +1,6 @@
+#include "ov004/code_0228ff84.h"
 #include "types.h"
+#include "code_020792f0.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0208e2f0.h"
 #include "code_02079d64.h"
@@ -41,10 +43,13 @@ struct Unkov004_022f1a84B {
 };
 
 extern struct Unkov004_022f1a84B *gApScan;
+extern const u8 data_ov004_022afd54[];
 s32 WM_ReadStatus();
 s32 WM_Reset();
-s32 _Z19func_ov004_0229007cP15WirelessMessage();
 s32 WM_End();
+
+const u8 data_ov004_022afd50[4] = {0, 0x50, 0xf2, 1};
+const u8 data_ov004_022afd54[8] = {0, 0, 0, 0, 0, 0, 0, 0};
 
 s32 func_ov004_0228ff84(void) {
     gApScan->mUnk_1e5c = 1;
@@ -63,95 +68,137 @@ s32 func_ov004_0228ff84(void) {
     return 1;
 }
 
-extern u8 data_ov004_022afd50[];
-extern u8 data_ov004_022afd54[];
+extern const u8 data_ov004_022afd50[];
 
-// non-matching: size, frame: 96 bytes larger (0x234 vs 0x1d4); 72 words differ (first +0x0)
-s32 func_ov004_022900e0(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+struct Unkov004_022900e0Msg;
+void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0);
+
+s32 _Z19func_ov004_02290020PP11ApScanEntry(ApScanEntry **a0) {
+    s32 n = 0;
+    s32 i;
+    ApScanEntry *e = (ApScanEntry *) &gApScan->mUnk_1300;
+
+    *a0 = e;
+    for (i = 0; i < 0x14; i++) {
+        if (memcmp(e->mBssid, data_ov004_022afd54, 6) != 0) {
+            n++;
+        }
+        e++;
+    }
+    return n;
+}
+
+void _Z19func_ov004_0229007cP15WirelessMessage(WirelessMessage *a0) {
+    if (a0->mResultCode != 0) {
+        return;
+    }
+    if (gApScan->mUnk_1e5c != 0 || a0->mCommand != 0x26) {
+        return;
+    }
+    switch (a0->mUnk_08_h[0]) {
+    case 5:
+        func_ov004_022900e0((struct Unkov004_022900e0Msg *) a0);
+        StartApScan();
+        break;
+    case 4:
+        StartApScan();
+        break;
+    default:
+        func_020793c0();
+        break;
+    }
+}
+
+struct Unkov004_022900e0Entry {
+    /* 00 */ u8 mSsid[0x20];
+    /* 20 */ u8 mBssid[6];
+    /* 26 */ u16 mLinkLevel;
+    /* 28 */ u8 mCapaLevel;
+    /* 29 */ u8 pad_29;
+};
+
+struct Unkov004_022900e0Desc {
+    /* 00 */ u16 pad_00[2];
+    /* 04 */ u8 mBssid[6];
+    /* 0a */ u16 mSsidLength;
+    /* 0c */ u8 mSsid[0x20];
+    /* 2c */ u16 mCapaInfo;
+    /* 2e */ u8 pad_2e[0xe];
+    /* 3c */ u16 mGameInfoLength;
+};
+
+struct Unkov004_022900e0Elem {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u8 *mUnk_04;
+};
+
+struct Unkov004_022900e0Elems {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ struct Unkov004_022900e0Elem mUnk_04[16];
+};
+
+struct Unkov004_022900e0Msg {
+    /* 00 */ u8 pad_00[0xe];
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ struct Unkov004_022900e0Desc *mUnk_10[16];
+    /* 50 */ u16 mUnk_50[1];
+};
+
+void func_ov004_022900e0(struct Unkov004_022900e0Msg *a0) {
+    struct Unkov004_022900e0Entry *v1 = (struct Unkov004_022900e0Entry *) ((u8 *) gApScan + 0x1300);
+    struct Unkov004_022900e0Elems v2;
+    struct Unkov004_022900e0Desc *v3;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    void *v13;
-    s32 v14;
-    s32 v15;
-    u8 sp4[132];
 
-    v1 = *(s32 *) ((u8 *) ((u8 *) &gApScan));
-    v2 = v1 + 0x1300;
-    ((s32(*)()) DC_InvalidateRange)(v1 + 0xf00, 0x400);
-    v3 = *(u16 *) ((u8 *) a0 + 0xe);
-    v4 = 0;
-    if (v3 <= 0) {
-        return v3;
-    }
-    do {
-        v5 = *(s32 *) ((u8 *) a0 + (v4 << 2) + 0x10);
-        if (*(u8 *) ((u8 *) v5 + 0xc) != 0 && *(u16 *) ((u8 *) v5 + 0x3c) == 0) {
-            v6 = v2;
-            v7 = 0;
-            while (((s32(*)()) memcmp)(v5 + 4, v6 + 0x20, 6) != 0) {
-                v7++;
-                v6 += 0x2a;
-                if (v7 < 0x14) {
-                    continue;
+    ((void (*)(void *, u32)) DC_InvalidateRange)((u8 *) gApScan + 0xf00, 0x400);
+    for (v5 = 0; v5 < a0->mUnk_0e; v5++) {
+        v3 = a0->mUnk_10[v5];
+        if (v3->mSsid[0] != 0 && v3->mGameInfoLength == 0) {
+            for (v6 = 0; v6 < 20; v6++) {
+                if (((s32(*)(const void *, const void *, u32)) memcmp)(v3->mBssid, v1[v6].mBssid, 6) == 0) {
+                    break;
                 }
-                break;
             }
-            if (v7 == 0x14) {
-                v8 = v2;
-                v7 = 0;
-                do {
-                    v9 = ((s32(*)()) memcmp)(v8 + 0x20, data_ov004_022afd54, 6);
-                    if (v9 == 0) {
+            if (v6 == 20) {
+                for (v6 = 0; v6 < 20; v6++) {
+                    if (((s32(*)(const void *, const void *, u32)) memcmp)(v1[v6].mBssid, data_ov004_022afd54, 6) ==
+                        0) {
                         break;
                     }
-                    v7++;
-                    v8 += 0x2a;
-                } while (v7 < 0x14);
-                if (v7 == 0x14) {
-                    return v9;
+                }
+                if (v6 == 20) {
+                    return;
                 }
             }
-            v10 = v2 + v7 * 0x2a;
-            ((s32(*)()) MI_CpuCopy8)(v5 + 4, v10 + 0x20, 6);
-            ((s32(*)()) MI_CpuCopy8)(v5 + 0xc, v10, 0x20);
-            *(u16 *) ((u8 *) v10 + 0x26) = *(u16 *) ((u8 *) a0 + (v4 << 1) + 0x50);
-            if ((*(u16 *) ((u8 *) v5 + 0x2c) & 0x10) == 0) {
-                *(u8 *) ((u8 *) v10 + 0x28) = 0;
+            ((void (*)(const void *, void *, u32)) MI_CpuCopy8)(v3->mBssid, v1[v6].mBssid, 6);
+            ((void (*)(const void *, void *, u32)) MI_CpuCopy8)(v3->mSsid, v1[v6].mSsid, 0x20);
+            v1[v6].mLinkLevel = a0->mUnk_50[v5];
+            if ((v3->mCapaInfo & 0x10) == 0) {
+                v1[v6].mCapaLevel = 0;
             } else {
-                *(u8 *) ((u8 *) v10 + 0x28) = 1;
-                ((s32(*)()) WM_GetOtherElements)(sp4, v5);
-                v11 = *(u8 *) ((u8 *) sp4);
-                v12 = 0;
-                if (v11 > 0) {
-                    v13 = sp4;
-                    do {
-                        v14 = *(u8 *) ((u8 *) v13 + (v12 << 3) + 4);
-                        if (v14 == 0x30) {
-                            *(u8 *) ((u8 *) v10 + 0x28) = 2;
-                            break;
-                        }
-                        if (v14 == 0xdd && (u32) * (u8 *) ((u8 *) v13 + (v12 << 3) + 5) >= 4 &&
-                            ((s32(*)()) memcmp)(*(s32 *) ((u8 *) v13 + (v12 << 3) + 8), data_ov004_022afd50, 4) == 0) {
-                            *(u8 *) ((u8 *) v10 + 0x28) = 2;
-                            break;
-                        }
-                        v12++;
-                    } while (v12 < v11);
+                v1[v6].mCapaLevel = 1;
+                ((void (*)(void *, void *)) WM_GetOtherElements)(&v2, v3);
+                v8 = v2.mUnk_00;
+                for (v7 = 0; v7 < v8; v7++) {
+                    if (v2.mUnk_04[v7].mUnk_00 == 0x30) {
+                        v1[v6].mCapaLevel = 2;
+                        break;
+                    }
+                    if (v2.mUnk_04[v7].mUnk_00 == 0xdd && v2.mUnk_04[v7].mUnk_01 >= 4 &&
+                        ((s32(*)(const void *, const void *, u32)) memcmp)(v2.mUnk_04[v7].mUnk_04, data_ov004_022afd50,
+                                                                           4) == 0) {
+                        v1[v6].mCapaLevel = 2;
+                        break;
+                    }
                 }
             }
         }
-        v15 = *(u16 *) ((u8 *) a0 + 0xe);
-        v4++;
-    } while (v4 < v15);
-    return v15;
+    }
 }

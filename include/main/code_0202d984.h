@@ -101,7 +101,8 @@ public:
     /* 0a8 */ struct Unk02029298B mUnk_a8;
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ u8 pad_ec[0x10];
+    /* 0ec */ s32 mUnk_ec;
+    /* 0f0 */ u8 pad_f0[0xc];
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ s32 mUnk_100;
     /* 104 */ s32 mUnk_104;
@@ -110,7 +111,12 @@ public:
     /* 110 */ s32 mUnk_110;
     /* 114 */ struct Unk0202dbbc *mUnk_114;
     /* 118 */ s32 mUnk_118;
-    /* 11c */ struct Unk0202e22cY *mUnk_11c[75];
+    /* 11c */ struct Unk0202e22cY *mUnk_11c[48];
+    /* 1dc */ s64 mUnk_1dc;
+    /* 1e4 */ s64 mUnk_1e4;
+    /* 1ec */ s32 mUnk_1ec;
+    /* 1f0 */ s64 mUnk_1f0;
+    /* 1f8 */ u8 pad_1f8[0x50];
 };
 
 void func_0202dae4(UnkStruct_0202d9c8 *a0, struct Unk0202da6cB *a1);

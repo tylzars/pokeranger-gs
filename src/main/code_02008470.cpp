@@ -14,6 +14,14 @@
 #include "code_0206ab68.h"
 #include "main/code_020023ac.h"
 #include "main/code_0200148c.h"
+#include "main/code_02009000.h"
+
+struct Unk02008470Script {
+    /* 00 */ u8 pad_00[0x74];
+    /* 74 */ u8 *mUnk_74;
+    /* 78 */ u8 *mUnk_78;
+    /* 7c */ s32 mUnk_7c;
+};
 
 struct Unk02008470 {
     /* 00 */ u8 pad_00[0x74];
@@ -22,23 +30,21 @@ struct Unk02008470 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: size, frame: 8 bytes smaller (0x5c vs 0x64); 17 words differ (first +0x0)
+u8 data_020a2120[4] = "%d";
+u8 data_020a2124[16] = "LoadFontFile";
+u8 data_020a2134[16] = "TextFont.cpp";
+
 s32 func_02008470(struct Unk02008470 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     s32 v4;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    v3 = v2 + 1;
-    v4 = ((s32(*)(...)) func_02008c90)(a0, *(u8 *) ((u8 *) v1) & 0xf);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    *(s32 *) ((u8 *) a0 + 0x74) = v3;
-    *(s32 *) ((u8 *) a0 + 0x78) = v3;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x100010a, v4);
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v4 = func_02008c90((struct Unk02008c84 *) a0, *s->mUnk_74 & 0xf);
+    s->mUnk_74++;
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010a, v4);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -49,23 +55,17 @@ struct Unk020084d4 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: size, frame: 8 bytes smaller (0x5c vs 0x64); 17 words differ (first +0x0)
 s32 func_020084d4(struct Unk020084d4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     s32 v4;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    v3 = v2 + 1;
-    v4 = ((s32(*)(...)) func_02008c90)(a0, *(u8 *) ((u8 *) v1) & 0xf);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    *(s32 *) ((u8 *) a0 + 0x74) = v3;
-    *(s32 *) ((u8 *) a0 + 0x78) = v3;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x100010d, v4);
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v4 = func_02008c90((struct Unk02008c84 *) a0, *s->mUnk_74 & 0xf);
+    s->mUnk_74++;
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010d, v4);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -76,23 +76,17 @@ struct Unk02008538 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: size, frame: 8 bytes smaller (0x5c vs 0x64); 17 words differ (first +0x0)
 s32 func_02008538(struct Unk02008538 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     s32 v4;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    v3 = v2 + 1;
-    v4 = ((s32(*)(...)) func_02008c90)(a0, *(u8 *) ((u8 *) v1) & 0xf);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    *(s32 *) ((u8 *) a0 + 0x74) = v3;
-    *(s32 *) ((u8 *) a0 + 0x78) = v3;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000108, v4);
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v4 = func_02008c90((struct Unk02008c84 *) a0, *s->mUnk_74 & 0xf);
+    s->mUnk_74++;
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000108, v4);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -103,23 +97,17 @@ struct Unk0200859c {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: size, frame: 8 bytes smaller (0x5c vs 0x64); 17 words differ (first +0x0)
 s32 func_0200859c(struct Unk0200859c *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
     s32 v4;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    v3 = v2 + 1;
-    v4 = ((s32(*)(...)) func_02008c90)(a0, *(u8 *) ((u8 *) v1) & 0xf);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    *(s32 *) ((u8 *) a0 + 0x74) = v3;
-    *(s32 *) ((u8 *) a0 + 0x78) = v3;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(&data_020aa770, 0x1000107, v4);
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v4 = func_02008c90((struct Unk02008c84 *) a0, *s->mUnk_74 & 0xf);
+    s->mUnk_74++;
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000107, v4);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -142,6 +130,12 @@ s32 func_02008600(s32 a0) {
     return 0;
 }
 
+static inline s32 ReadScriptNibble(u8 **p) {
+    s32 r = **p & 0xf;
+    (*p)++;
+    return r;
+}
+
 struct Unk02008668 {
     /* 00 */ u8 pad_00[0x74];
     /* 74 */ struct Unk02008668B *mUnk_74;
@@ -149,34 +143,21 @@ struct Unk02008668 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, order: 21 words differ (first +0xc)
+// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
 s32 func_02008668(struct Unk02008668 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
+    u8 v3;
+    u8 v4;
     s32 v8;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = v1 + 1;
-    v3 = *(u8 *) ((u8 *) v1);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    v4 = *(u8 *) ((u8 *) v2);
-    v5 = v2 + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v5;
-    v6 = v5 + 1;
-    v7 = v6 + 1;
-    v8 = *(u8 *) ((u8 *) v5);
-    *(s32 *) ((u8 *) a0 + 0x74) = v6;
-    *(s32 *) ((u8 *) a0 + 0x74) = v7;
-    *(s32 *) ((u8 *) a0 + 0x78) = v7;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(
-        &data_020aa770, 0x100010c, (v8 & 0xf) + ((v3 & 0xf) * 0x64 + (s16) (v4 & 0xf) * 0xa));
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v3 = ReadScriptNibble(&s->mUnk_74);
+    v4 = ReadScriptNibble(&s->mUnk_74);
+    v8 = ReadScriptNibble(&s->mUnk_74);
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010c, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -187,34 +168,21 @@ struct Unk020086f0 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, order: 21 words differ (first +0xc)
+// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
 s32 func_020086f0(struct Unk020086f0 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
+    u8 v3;
+    u8 v4;
     s32 v8;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = v1 + 1;
-    v3 = *(u8 *) ((u8 *) v1);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    v4 = *(u8 *) ((u8 *) v2);
-    v5 = v2 + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v5;
-    v6 = v5 + 1;
-    v7 = v6 + 1;
-    v8 = *(u8 *) ((u8 *) v5);
-    *(s32 *) ((u8 *) a0 + 0x74) = v6;
-    *(s32 *) ((u8 *) a0 + 0x74) = v7;
-    *(s32 *) ((u8 *) a0 + 0x78) = v7;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(
-        &data_020aa770, 0x100010b, (v8 & 0xf) + ((v3 & 0xf) * 0x64 + (s16) (v4 & 0xf) * 0xa));
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v3 = ReadScriptNibble(&s->mUnk_74);
+    v4 = ReadScriptNibble(&s->mUnk_74);
+    v8 = ReadScriptNibble(&s->mUnk_74);
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010b, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -225,34 +193,21 @@ struct Unk02008778 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, order: 21 words differ (first +0xc)
+// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
 s32 func_02008778(struct Unk02008778 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
+    u8 v3;
+    u8 v4;
     s32 v8;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = v1 + 1;
-    v3 = *(u8 *) ((u8 *) v1);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    v4 = *(u8 *) ((u8 *) v2);
-    v5 = v2 + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v5;
-    v6 = v5 + 1;
-    v7 = v6 + 1;
-    v8 = *(u8 *) ((u8 *) v5);
-    *(s32 *) ((u8 *) a0 + 0x74) = v6;
-    *(s32 *) ((u8 *) a0 + 0x74) = v7;
-    *(s32 *) ((u8 *) a0 + 0x78) = v7;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(
-        &data_020aa770, 0x100010a, (v8 & 0xf) + ((v3 & 0xf) * 0x64 + (s16) (v4 & 0xf) * 0xa));
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v3 = ReadScriptNibble(&s->mUnk_74);
+    v4 = ReadScriptNibble(&s->mUnk_74);
+    v8 = ReadScriptNibble(&s->mUnk_74);
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010a, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -263,34 +218,21 @@ struct Unk02008800 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, order: 21 words differ (first +0xc)
+// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
 s32 func_02008800(struct Unk02008800 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
+    u8 v3;
+    u8 v4;
     s32 v8;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = v1 + 1;
-    v3 = *(u8 *) ((u8 *) v1);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    v4 = *(u8 *) ((u8 *) v2);
-    v5 = v2 + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v5;
-    v6 = v5 + 1;
-    v7 = v6 + 1;
-    v8 = *(u8 *) ((u8 *) v5);
-    *(s32 *) ((u8 *) a0 + 0x74) = v6;
-    *(s32 *) ((u8 *) a0 + 0x74) = v7;
-    *(s32 *) ((u8 *) a0 + 0x78) = v7;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(
-        &data_020aa770, 0x100010d, (v8 & 0xf) + ((v3 & 0xf) * 0x64 + (s16) (v4 & 0xf) * 0xa));
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v3 = ReadScriptNibble(&s->mUnk_74);
+    v4 = ReadScriptNibble(&s->mUnk_74);
+    v8 = ReadScriptNibble(&s->mUnk_74);
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x100010d, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -301,34 +243,21 @@ struct Unk02008888 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, order: 21 words differ (first +0xc)
+// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
 s32 func_02008888(struct Unk02008888 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
+    u8 v3;
+    u8 v4;
     s32 v8;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = v1 + 1;
-    v3 = *(u8 *) ((u8 *) v1);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    v4 = *(u8 *) ((u8 *) v2);
-    v5 = v2 + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v5;
-    v6 = v5 + 1;
-    v7 = v6 + 1;
-    v8 = *(u8 *) ((u8 *) v5);
-    *(s32 *) ((u8 *) a0 + 0x74) = v6;
-    *(s32 *) ((u8 *) a0 + 0x74) = v7;
-    *(s32 *) ((u8 *) a0 + 0x78) = v7;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(
-        &data_020aa770, 0x1000108, (v8 & 0xf) + ((v3 & 0xf) * 0x64 + (s16) (v4 & 0xf) * 0xa));
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v3 = ReadScriptNibble(&s->mUnk_74);
+    v4 = ReadScriptNibble(&s->mUnk_74);
+    v8 = ReadScriptNibble(&s->mUnk_74);
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000108, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -339,34 +268,21 @@ struct Unk02008910 {
     /* 7c */ s32 mUnk_7c;
 };
 
-// non-matching: regs, order: 21 words differ (first +0xc)
+// non-matching: regs, sched: 6 words differ (first +0x18), the third byte is read before the multiply
 s32 func_02008910(struct Unk02008910 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    struct Unk02008470Script *s = (struct Unk02008470Script *) a0;
+    u8 v3;
+    u8 v4;
     s32 v8;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x74) + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v1;
-    v2 = v1 + 1;
-    v3 = *(u8 *) ((u8 *) v1);
-    *(s32 *) ((u8 *) a0 + 0x74) = v2;
-    v4 = *(u8 *) ((u8 *) v2);
-    v5 = v2 + 1;
-    *(s32 *) ((u8 *) a0 + 0x74) = v5;
-    v6 = v5 + 1;
-    v7 = v6 + 1;
-    v8 = *(u8 *) ((u8 *) v5);
-    *(s32 *) ((u8 *) a0 + 0x74) = v6;
-    *(s32 *) ((u8 *) a0 + 0x74) = v7;
-    *(s32 *) ((u8 *) a0 + 0x78) = v7;
-    *(s32 *) ((u8 *) a0 + 0x74) = ((s32(*)(...)) func_0200918c)(
-        &data_020aa770, 0x1000107, (v8 & 0xf) + ((v3 & 0xf) * 0x64 + (s16) (v4 & 0xf) * 0xa));
-    *(s32 *) ((u8 *) a0 + 0x7c) = 1;
+    s->mUnk_74++;
+    v3 = ReadScriptNibble(&s->mUnk_74);
+    v4 = ReadScriptNibble(&s->mUnk_74);
+    v8 = ReadScriptNibble(&s->mUnk_74);
+    s->mUnk_74++;
+    s->mUnk_78 = s->mUnk_74;
+    s->mUnk_74 = (u8 *) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000107, v3 * 100 + (s16) v4 * 10 + v8);
+    s->mUnk_7c = 1;
     return 0;
 }
 
@@ -593,50 +509,24 @@ struct Unk020aa19c {
 
 extern struct Unk020aa19c data_020aa19c;
 
-// non-matching: size: 8 bytes larger (0x68 vs 0x60); 6 words differ (first +0x44)
 s32 func_02008bc4(void) {
-    UnkStruct_020aa0f4 *v1;
-    s32 v2;
-    s32 v3;
-    __typeof__(data_020aa19c) *gp;
+    struct Unk020aa19c *gp = &data_020aa19c;
+    UnkStruct_020aa0f4 *v1 = &data_020aa0f4;
 
-    gp = &data_020aa19c;
-
-    v1 = &data_020aa0f4;
-    if ((u16) (v1->mUnk_06 & 1) == 0) {
-        v2 = v1->mUnk_06;
-        if ((u16) (v2 & 0x200) == 0) {
-            if (!((u16) (v2 & 2) == 0) || (v3 = gp->mUnk_0c) != 0) {
-                return 1;
-            }
-            return 0;
-        }
+    if ((u16) (v1->mUnk_06 & 1) || (u16) (v1->mUnk_06 & 0x200) || (u16) (v1->mUnk_06 & 2) || gp->mUnk_0c) {
         return 1;
     }
-    return 1;
+    return 0;
 }
 
-// non-matching: size: 8 bytes larger (0x68 vs 0x60); 6 words differ (first +0x44)
 s32 func_02008c24(void) {
-    UnkStruct_020aa0f4 *v1;
-    s32 v2;
-    s32 v3;
-    __typeof__(data_020aa19c) *gp;
+    struct Unk020aa19c *gp = &data_020aa19c;
+    UnkStruct_020aa0f4 *v1 = &data_020aa0f4;
 
-    gp = &data_020aa19c;
-
-    v1 = &data_020aa0f4;
-    if ((u16) (v1->mUnk_04 & 1) == 0) {
-        v2 = v1->mUnk_04;
-        if ((u16) (v2 & 0x200) == 0) {
-            if (!((u16) (v2 & 2) == 0) || (v3 = gp->mUnk_0d) != 0) {
-                return 1;
-            }
-            return 0;
-        }
+    if ((u16) (v1->mUnk_04 & 1) || (u16) (v1->mUnk_04 & 0x200) || (u16) (v1->mUnk_04 & 2) || gp->mUnk_0d) {
         return 1;
     }
-    return 1;
+    return 0;
 }
 
 void func_02008c84(struct Unk02008c84 *a0, s32 a1, s32 a2) {
@@ -671,20 +561,13 @@ void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1) {
     func_02002960((struct Unk02002960Z *) data_020aa2d4, v2, data_020a2134, 0x3f, data_020a2124);
 }
 
-struct Unk02008d74 {
-    /* 00 */ u8 pad_00[0x38];
-    /* 38 */ s32 mUnk_38;
-};
-
-struct Unk02008d74 *func_02008d74(struct Unk02008d74 *a0) {
-    ((s32(*)(...)) func_02094fd8)(a0, 2, 0x1c, func_0200d358, func_0200d380);
-    a0->mUnk_38 = 0;
-    return a0;
+Unk02008d74::Unk02008d74() {
+    ((s32(*)(...)) func_02094fd8)(this, 2, 0x1c, func_0200d358, func_0200d380);
+    mUnk_38 = 0;
 }
 
-void *func_02008db4(void *a0) {
-    func_02095118(a0, 2, 0x1c, (s32(*)(...)) func_0200d380);
-    return a0;
+Unk02008d74::~Unk02008d74() {
+    func_02095118((void *) this, 2, 0x1c, (s32(*)(...)) func_0200d380);
 }
 
 typedef s32 (*FN)(...);
@@ -747,9 +630,9 @@ void func_02008ea4(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     func_020098e8(a3, v3->mUnk_0c, a4 << 5, 0x20);
 }
 
-void func_02008f0c(struct Unk02008f0c *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
+Unk02008f0c::Unk02008f0c() {
+    mUnk_00 = 0;
+    mUnk_04 = 0;
 }
 
 struct Unk02008f1c {
@@ -757,15 +640,14 @@ struct Unk02008f1c {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk02008f1c *func_02008f1c(struct Unk02008f1c *a0) {
+Unk02008f0c::~Unk02008f0c() {
     s32 v1;
 
-    v1 = a0->mUnk_04;
+    v1 = ((struct Unk02008f1c *) this)->mUnk_04;
     if (v1 != 0) {
         ((s32(*)(...)) __cxa_vec_delete)(v1, 0x24, 8, func_02008cb4);
-        a0->mUnk_04 = 0;
+        ((struct Unk02008f1c *) this)->mUnk_04 = 0;
     }
-    return a0;
 }
 
 void func_02008f54(struct Unk02008f0c *a0, s32 a1) {
@@ -833,17 +715,15 @@ s32 func_02009008(struct Unk02009008_2 *a0, s32 a1) {
     return -1;
 }
 
-struct Unk02009064 *func_02009044(struct Unk02009064 *a0) {
-    func_0200921c(a0);
-    a0->mUnk_28 = 0;
-    a0->mUnk_2c = 0;
-    return a0;
+UnkStruct_020aa770::UnkStruct_020aa770() {
+    func_0200921c(this);
+    mUnk_28 = 0;
+    mUnk_2c = 0;
 }
 
-struct Unk02009064 *func_02009064(struct Unk02009064 *a0) {
-    func_02009094(a0);
-    func_0200923c((s32) a0);
-    return a0;
+UnkStruct_020aa770::~UnkStruct_020aa770() {
+    func_02009094(this);
+    func_0200923c((s32) this);
 }
 
 void func_02009080(struct Unk02009064 *a0) {

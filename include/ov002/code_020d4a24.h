@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0200191c.h"
 #include "ov002/code_020d2f50.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unk01ff8050B;
 struct Unk02001fa4;
@@ -115,12 +116,8 @@ struct Unkov026_020e6290 {
     /* 4 */ s32 (*mUnk_04)(...);
 };
 
-extern struct UnkStruct_020eb058 data_ov002_0212981c;
-extern struct UnkStruct_020eb454 data_ov002_02129858;
 
 struct UnkStruct_020eb058 *func_ov002_020d4ccc(void);
 struct UnkStruct_020eb454 *func_ov002_020d4cd8(void);
 
 void func_0200befc(void *a0);
-void func_ov002_020d4a4c(void *a0);
-void func_ov002_020d4a24(void *a0);

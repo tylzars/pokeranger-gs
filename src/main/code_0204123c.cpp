@@ -1,4 +1,5 @@
 #include "main/code_0204123c.h"
+#include "main/code_02012fcc.h"
 #include "code_020744a4.h"
 #include "code_02074a94.h"
 #include "code_02076130.h"
@@ -312,7 +313,7 @@ void UnkStruct_02040e90::func_020417fc(s32 a1, s32 a2) {
 void *UnkStruct_02040e90::func_02041830() {
     s32 v1;
 
-    v1 = mUnk_04;
+    v1 = mUnk_04.mUnk_00;
     switch (v1) {
         case 0:
             return G2_GetBG0ScrPtr();
@@ -577,19 +578,6 @@ void func_02041e98(struct Unk020419e8Z *a0, s32 a1) {
 void func_02041eb4(struct Unk02041eb4 *a0, s32 a1, s32 a2) {
     a0->mUnk_4c = a1;
     a0->mUnk_50 = a2;
-}
-
-s32 func_02041ec0(s32 a0) {
-    func_0200d380((void *) (a0 + 0x28));
-    func_0200d27c((void *) (a0 + 0xc));
-    func_0200119c((void *) a0);
-    return a0;
-}
-
-s32 func_02041ee8(s32 a0) {
-    func_0200d380((void *) (a0 + 0x28));
-    func_0200d27c((void *) (a0 + 0xc));
-    return a0;
 }
 
 void func_02041f08(s32 *a0) {

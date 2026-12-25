@@ -49,6 +49,8 @@ extern s32 data_020b99f8;
 extern struct Unkov002_020f22d8X **data_ov002_021260e0;
 s32 func_02044134(...);
 
+u8 data_ov002_02123678[20] = "sFallCrumbledFloor";
+
 s32 func_ov002_020f22d8(struct Unkov002_020f22d8Y *a0) {
     s32 v1;
     struct Unkov002_020f22d8X **v2;
@@ -710,7 +712,7 @@ struct Unkov002_020eef28_7 *func_ov002_020f2840(struct Unkov002_020eef28_7 *a0) 
     return a0;
 }
 
-s32 UnkStruct_020f2840::func_v2(s32 a1) {
+void UnkStruct_020f2840::func_v2(s32 a1) {
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) this) + 0x78))(this, a1);
 }
 

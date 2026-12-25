@@ -44,6 +44,21 @@
 #include "unk_virtuals.h"
 #include "code_0207df7c.h"
 
+u8 data_ov028_020dcddc[16] = "LoadResource";
+u8 data_ov028_020dcdec[16] = "ReleaseResource";
+u8 data_ov028_020dce40[16] = {0x44, 0x65, 0x6d, 0x6f, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0};
+u8 data_ov028_020dddb0[24];
+u8 data_ov028_020dddd4[12];
+u8 data_ov028_020dddec[12];
+u8 data_ov028_020de848[10134];
+u8 data_ov028_020eca6c[8];
+u8 data_ov028_020eca8c[12];
+u8 data_ov028_020ecaa4[740];
+u8 data_ov028_020ecd94[12];
+u8 data_ov028_020ecdac[20];
+u8 data_ov028_020ecdcc[16];
+u8 data_ov028_020ecde8[7192];
+
 s32 func_ov028_020d1b80(s32 a0) {
     if (a0 != 0) {
         ((s32(*)(...)) a0)();
@@ -51,18 +66,9 @@ s32 func_ov028_020d1b80(s32 a0) {
     return ~a0;
 }
 
-extern u8 data_ov028_020dce04[];
+UnkStruct_ov028_020d1b98::UnkStruct_ov028_020d1b98() {}
 
-void func_ov028_020d1b98(void **a0) {
-    *a0 = data_ov028_020dce04;
-}
-
-void func_ov028_020d1bb8(void) {}
-
-s32 func_ov028_020d1bbc(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_ov028_020d1b98::~UnkStruct_ov028_020d1b98() {}
 
 struct Unk020b61b0_26 {
     /* 00 */ struct Unk0200da20 *mUnk_00;

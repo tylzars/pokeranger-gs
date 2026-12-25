@@ -15,6 +15,7 @@
 #include "code_0208b958.h"
 #include "code_02089e44.h"
 #include "code_02085048.h"
+#include "code_020792f0.h"
 #include "code_02085d68.h"
 
 struct Unk0208a800B_2 {
@@ -176,7 +177,7 @@ struct Unk0208b454 {
     /* 7d1f */ u8 mUnk_7d1f[0x4];
 };
 
-s32 func_0208b8fc();
+void func_0208b8fc(u16 a0);
 
 s32 func_0208b2e8(u16 a0, u16 a1) {
     u32 e;
@@ -268,6 +269,11 @@ s32 func_0208b454(u16 a0) {
     return r;
 }
 
+s32 MB_StartParentFromIdle(u16 a0) {
+    data_020cf500.mUnk_0c->mIsStartedEx = 1;
+    return func_0208b454(a0);
+}
+
 s32 func_0208b65c(void) {
     s32 r;
 
@@ -309,10 +315,24 @@ s32 func_0208b6a0(void) {
 
 // non-matching: regs, sched: ldr r3 at +0x7c vs ldr ip; from +0x98 registers r6, r7, r2, ip vs r3, r2, r7, lr; sub for
 // -1 at +0xec vs at +0xdc
+void MB_EndToIdle(void) {
+    u32 v1;
+
+    v1 = OS_DisableInterrupts();
+    if (data_020cf500.mUnk_0c->mIsStartedEx == 0) {
+        func_020793c0();
+    }
+    func_0208b6a0();
+    OS_RestoreInterrupts(v1);
+}
+
 void func_0208b770(u32 a0) {
     u32 i;
-    s8 n;
+    s32 n;
+    u32 v1;
     u8 f;
+    u16 v4;
+    u32 v5;
 
     WM_Disconnect((WMCallback) func_02089f38, a0);
     if (a0 == 0 || a0 >= 16) {
@@ -326,15 +346,27 @@ void func_0208b770(u32 a0) {
     data_020cf500.mUnk_0c->mReq2child[i] = 0;
     n = data_020cf500.mUnk_0c->mChildEntryIndex[i];
     if (n != -1) {
-        f = n;
-        data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c6 = data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c6 & ~(1 << a0);
-        data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c8 = data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c8 | (1 << a0);
-        data_020cf500.mUnk_0c->mChildEntryIndex[a0 - 1] = -1;
-        data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c4 = data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c4 & ~(1 << a0);
+        s32 v7;
+        const s32 v8 = -1;
+
+        f = (u8) n;
+        v7 = 1;
+        v5 = ~(v7 << a0);
+        v4 = data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c6;
+        data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c6 = v4 & v5;
+        data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c8 = data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c8 | v7 << a0;
+        data_020cf500.mUnk_0c->mChildEntryIndex[a0 - 1] = v8;
+        v4 = data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c4;
+        data_020cf500.mUnk_0c->mUnk_1788[f].mUnk_5c4 = v4 & v5;
     }
-    if (data_020cf500.mUnk_0c->mChildEntryBmp & (1 << a0)) {
+    v1 = 1 << a0;
+    if (data_020cf500.mUnk_0c->mChildEntryBmp & v1) {
         data_020cf500.mUnk_0c->mChildNum--;
-        data_020cf500.mUnk_0c->mChildEntryBmp &= ~(1 << a0);
+        data_020cf500.mUnk_0c->mChildEntryBmp &= ~v1;
     }
     data_020cf500.mUnk_0c->mPCommState[i] = 0;
+}
+
+void func_0208b8fc(u16 a0) {
+    data_020cf500.mUnk_20.mMaxChannelTime = a0;
 }

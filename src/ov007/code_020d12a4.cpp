@@ -1133,7 +1133,7 @@ void UnkStruct_ov007_020d00c0::func_v5() {}
 
 void UnkStruct_ov007_020d00c0::func_v7(s32 a1) {
     func_02018320((struct Unk02018320 *) ((s32) this + 0x3558));
-    func_0201d6b4((struct Unk0201d6b4 *) ((s32) data_020b4da4));
+    func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
 }
 
 struct Unkov007_020d1898Z {

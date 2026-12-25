@@ -14,6 +14,9 @@
 #include "code_020744a4.h"
 #include "main/code_02022000.h"
 
+u8 data_020a2e70[8] = "Init";
+u8 data_020a2e84[16] = "InitGraphics";
+
 void func_0201c47c(struct Unk0201b7f8Y *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -41,30 +44,28 @@ s32 func_0201c518(struct Unk0201b7f8Y *a0) {
     return a0->mUnk_08;
 }
 
-s32 func_0201c520(s32 a0) {
-    ((s32(*)(...)) func_02006cf8)(a0);
-    ((s32(*)(...)) func_02006cf8)(a0 + 0x50);
-    ((s32(*)(...)) func_02094fd8)(a0 + 0x98, 3, 0x108, func_02007b00, func_02007b04);
-    func_0200a82c((void *) (a0 + 0x3dc));
-    func_0200ab40((void *) (a0 + 0x438));
-    func_0200b248((struct Unk0200b248Z *) (a0 + 0x4b0));
-    ((s32(*)(...)) func_02094fd8)(a0 + 0x540, 4, 0x88, func_0200b248, func_0200b294);
-    ((s32(*)(...)) func_02094fd8)(a0 + 0x780, 2, 0x88, func_0200b248, func_0200b294);
-    func_0201e44c((struct Unk0201e4f0 *) (a0 + 0x8bc));
-    return a0;
+UnkStruct_0201c520::UnkStruct_0201c520() {
+    ((s32(*)(...)) func_02006cf8)((s32) this);
+    ((s32(*)(...)) func_02006cf8)((s32) this + 0x50);
+    ((s32(*)(...)) func_02094fd8)((s32) this + 0x98, 3, 0x108, func_02007b00, func_02007b04);
+    func_0200a82c((void *) ((s32) this + 0x3dc));
+    func_0200ab40((void *) ((s32) this + 0x438));
+    func_0200b248((struct Unk0200b248Z *) ((s32) this + 0x4b0));
+    ((s32(*)(...)) func_02094fd8)((s32) this + 0x540, 4, 0x88, func_0200b248, func_0200b294);
+    ((s32(*)(...)) func_02094fd8)((s32) this + 0x780, 2, 0x88, func_0200b248, func_0200b294);
+    func_0201e44c((struct Unk0201e4f0 *) ((s32) this + 0x8bc));
 }
 
-s32 func_0201c5d0(s32 a0) {
-    func_0201e4ac((struct Unk0201e4f0 *) (a0 + 0x8bc));
-    func_02095118((void *) (a0 + 0x780), 2, 0x88, (s32(*)(...)) func_0200b294);
-    func_02095118((void *) (a0 + 0x540), 4, 0x88, (s32(*)(...)) func_0200b294);
-    func_0200b294((void *) (a0 + 0x4b0));
-    func_0200ab6c(a0 + 0x438);
-    func_0200a854((void *) (a0 + 0x3dc));
-    func_02095118((void *) (a0 + 0x98), 3, 0x108, (s32(*)(...)) func_02007b04);
-    func_02006d08((void **) (a0 + 0x50));
-    func_02006d08((void **) a0);
-    return a0;
+UnkStruct_0201c520::~UnkStruct_0201c520() {
+    func_0201e4ac((struct Unk0201e4f0 *) ((s32) this + 0x8bc));
+    func_02095118((void *) ((s32) this + 0x780), 2, 0x88, (s32(*)(...)) func_0200b294);
+    func_02095118((void *) ((s32) this + 0x540), 4, 0x88, (s32(*)(...)) func_0200b294);
+    func_0200b294((void *) ((s32) this + 0x4b0));
+    func_0200ab6c((s32) this + 0x438);
+    func_0200a854((void *) ((s32) this + 0x3dc));
+    func_02095118((void *) ((s32) this + 0x98), 3, 0x108, (s32(*)(...)) func_02007b04);
+    func_02006d08((void **) ((s32) this + 0x50));
+    func_02006d08((void **) this);
 }
 
 typedef s32 (*FN)(...);

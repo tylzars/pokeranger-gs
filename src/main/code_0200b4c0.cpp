@@ -194,16 +194,14 @@ s32 func_0200b95c(struct Unk0200b95c *a0, s32 a1, struct Unk0200b91c *a2, void *
     return v1;
 }
 
-struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0) {
-    a0->mUnk_410 = 0;
-    a0->mUnk_414 = 0;
-    func_0200ba24(a0, 1);
-    return a0;
+Unk0200b91c::Unk0200b91c() {
+    mUnk_410 = 0;
+    mUnk_414 = 0;
+    func_0200ba24(this, 1);
 }
 
-struct Unk0200b91c *func_0200b9e0(struct Unk0200b91c *a0) {
-    func_0200ba24(a0, 1);
-    return a0;
+Unk0200b91c::~Unk0200b91c() {
+    func_0200ba24(this, 1);
 }
 
 void func_0200b9f8(struct Unk0200b91c *a0, s32 a1) {
@@ -282,9 +280,7 @@ void func_0200bb40(struct Unk0200b91c *a0) {
     a0->mUnk_414 = 0;
 }
 
-void func_0200bb50(void) {
-    func_02095118(data_020aa7d4, 2, 0x418, (s32(*)(...)) func_0200b9e0);
-}
+struct Unk0200b91c data_020aa7d4[2];
 
 struct Unk020a2368_2 {
     /* 00 */ u8 pad_00[0x1];
@@ -482,10 +478,7 @@ void func_0200beb4(struct Unk0200beb4 *a0, void *a1, s32 a2, s32 a3) {
     NNS_GfdRegisterNewVramTransferTask(0, a3 + ((u16) a0->mUnk_0c << 3), a1, a2);
 }
 
-s32 func_0200bee0(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_020a2310::~UnkStruct_020a2310() {}
 
 s32 UnkStruct_020d4a74::func_v3() {
     return mUnk_20;
@@ -509,25 +502,24 @@ s32 func_0200bf24(s32 a0) {
     return a0;
 }
 
-void func_0200bf38(struct Unk020ab014 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c.mUnk_200 = 0;
+Unk020ab014::Unk020ab014() {
+    mUnk_00 = 0;
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_0c.mUnk_200 = 0;
 }
 
-struct Unk020ab014 *func_0200bf50(struct Unk020ab014 *a0) {
+Unk020ab014::~Unk020ab014() {
     void *v1;
 
-    func_0200c6a4(&a0->mUnk_0c);
-    a0->mUnk_08 = 0;
-    v1 = a0->mUnk_04;
+    func_0200c6a4(&mUnk_0c);
+    mUnk_08 = 0;
+    v1 = mUnk_04;
     if (v1 != 0) {
         func_020011b4(v1);
-        a0->mUnk_04 = 0;
+        mUnk_04 = 0;
     }
-    a0->mUnk_00 = 0;
-    return a0;
+    mUnk_00 = 0;
 }
 
 void func_0200bf90(struct Unk020ab014 *a0, s32 a1) {

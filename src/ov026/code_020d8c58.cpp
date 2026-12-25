@@ -16,6 +16,8 @@
 #include "ov026/code_020d98fc.h"
 #include "unk_virtuals.h"
 
+s32 data_ov026_020e6570[3] = {2, 5, 4};
+
 s32 UnkStruct_020d7e0c::func_ov026_020d8c58(s32 a1) {
     s32 v1;
 

@@ -145,6 +145,8 @@ struct Unk02025fc4_3 {
     /* 68 */ s32 (*mUnk_68)(...);
 };
 
+const u16 data_02096c60[5] = {0x1fca, 0x1fca, 0x2117, 0x1ff3, 0x2126};
+
 void func_02025fc4(struct Unk020b6468_17 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     struct Unk020260d0_3 *v2;
@@ -701,7 +703,6 @@ s32 func_02029e9c(...);
 s32 func_02029a00(...);
 s32 func_02029a30(...);
 
-// non-matching: size: 4 bytes smaller (0x148 vs 0x14c); 58 words differ (first +0x4)
 s32 func_020268d4(s32 a0, struct Unk020268d4 *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -711,15 +712,18 @@ s32 func_020268d4(s32 a0, struct Unk020268d4 *a1, s32 a2, s32 a3) {
     struct Unk02026a20 *v6;
     s32 v7;
     s32 v8;
+    s32 ks;
 
-    v1 = ((s32(*)(...)) func_02026a20)(a0, a1->mUnk_10);
+    v1 = ((s32 (*)(...)) func_02026a20)(a0, a1->mUnk_10);
     if (v1 != 0) {
         if (a2 == 1) {
-            v2 = a0 + 0xe8;
+            ks = a0;
+            ks += 0xe8;
+            v2 = ks;
             v3 = v1;
             if (a3 == 0) {
-                ((s32(*)(...)) func_02029ac4)(v2 + 0x400, v3);
-                ((s32(*)(...)) func_02029d8c)(a0 + 0x4e8, v1 + 1);
+                ((s32 (*)(...)) func_02029ac4)(v2 + 0x400, v3);
+                ((s32 (*)(...)) func_02029d8c)(a0 + 0x4e8, v1 + 1);
             } else {
                 func_02029c04(v2 + 0x400, v3);
                 func_02029e9c(a0 + 0x4e8, v1 + 1);
@@ -737,12 +741,12 @@ s32 func_020268d4(s32 a0, struct Unk020268d4 *a1, s32 a2, s32 a3) {
         a1->mUnk_50[v4] = 0;
         a1->mUnk_60[v4] = 0;
         v6 = a1->mUnk_2c[v4];
-        if (v6 != 0 && (v1 = ((s32(*)(...)) func_02026a20)(a0, v6)) != 0) {
+        if (v6 != 0 && (v1 = ((s32 (*)(...)) func_02026a20)(a0, v6)) != 0) {
             v7 = v1;
             v8 = v5 + 0x400;
             if (a3 == 0) {
-                ((s32(*)(...)) func_02029ac4)(v8, v7);
-                ((s32(*)(...)) func_02029d8c)(v5 + 0x400, v1 + 1);
+                ((s32 (*)(...)) func_02029ac4)(v8, v7);
+                ((s32 (*)(...)) func_02029d8c)(v5 + 0x400, v1 + 1);
             } else {
                 func_02029c04(v8, v7);
                 func_02029e9c(v5 + 0x400, v1 + 1);
@@ -755,7 +759,7 @@ s32 func_020268d4(s32 a0, struct Unk020268d4 *a1, s32 a2, s32 a3) {
     return v1;
 }
 
-extern u16 data_02096c60[];
+extern const u16 data_02096c60[];
 
 s32 func_02026a20(void *a0, struct Unk02026a20 *a1) {
     s32 ks;

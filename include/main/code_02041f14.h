@@ -52,6 +52,13 @@ struct Unk020b8cc0 {
     /* cf7 */ s8 mUnk_cf7;
 };
 
+struct UnkStruct_020420f8 {
+    UnkStruct_020420f8();
+    ~UnkStruct_020420f8();
+
+    /* 0 */ u8 pad_00[0x2];
+};
+
 class UnkStruct_02044d90 {
 public:
     UnkStruct_02044d90();
@@ -74,7 +81,7 @@ public:
     virtual s32 func_v17();
     virtual s32 func_v18(s32 a1);
 
-    /* 4 */ u8 pad_04[0x2];
+    /* 4 */ UnkStruct_020420f8 mUnk_04;
     /* 6 */ s16 mUnk_06;
     /* 8 */ s16 mUnk_08;
     /* a */ u16 mUnk_0a;
@@ -172,7 +179,5 @@ void func_02042040(u8 *a0);
 void *func_02042074(void *a0, s32 a1);
 struct Unk02042074 *func_02042080(struct Unk0202272c *a0, s32 a1, s32 a2);
 void **func_020420e4(void **a0);
-void func_020420f8(void **a0);
-void func_020420fc(s32 a0);
 s32 func_02042100(u8 *a0);
 s32 func_02042298(void);

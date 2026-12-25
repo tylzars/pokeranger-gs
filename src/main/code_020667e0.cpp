@@ -7,6 +7,8 @@
 
 extern "C" s32 _ZN18UnkStruct_0206597013func_02065a80Ei(void *a0, s32 a1);
 
+u8 data_020a97f0[4] = "%s";
+
 s32 func_020667e0(void *a0, struct Unk02021700B *a1, void *a2) {
     const s8 *v2 = (const s8 *) a2;
     Unk020652dcB b0(v2);
@@ -72,12 +74,11 @@ s32 func_0206741c(struct Unk0206741c *a0) {
     return 0;
 }
 
-// non-matching: size: 8 bytes larger (0x28 vs 0x20); 6 words differ (first +0x0)
 s32 func_02067434(struct Unk02067730 *a0) {
-    char *v1 __attribute__((aligned(4)));
+    s32 v1;
     s32 v2;
 
-    v1 = a0->mUnk_00;
+    v1 = (s32) (a0->mUnk_00);
     v2 = (s32) a0->mUnk_04;
     return (s32) (((s64) v1 * v2 + 0x800) >> 12);
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0201c000.h"
 
 struct Unk01ff8050B;
 struct Unk02021700B;
@@ -131,7 +132,6 @@ struct Unk02057784 {
     /* 8 */ s32 mUnk_08;
 };
 
-extern u8 data_020b4da4[];
 
 s32 func_02056c28(struct Unk02056c28 *a0, s32 a1);
 s32 func_02056c70(struct Unk02056c28 *a0);

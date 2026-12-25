@@ -48,6 +48,8 @@ struct Unkov002_020feb38Y {
 
 extern UnkStruct_020d3fe4 *data_ov002_021260e0;
 
+void func_ov002_020febf0(struct Unkov002_020febf0Y *a0, struct Unkov002_020febf0X *a1, s32 a2);
+
 void func_ov002_020fe19c(struct Unkov002_0211eaecZ *a0);
 void func_ov002_020fe6f0(struct Unkov002_020fe6f0Z *a0, s32 a1);
 void func_ov002_020fe6f8(struct Unkov002_020fe6f8Z *a0, s32 a1);

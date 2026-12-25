@@ -54,7 +54,7 @@ struct Unkov002_021244c8 {
     /* 18 */ s32 mUnk_18;
 };
 
-extern struct Unkov002_021244c8 data_ov002_021244c8;
+extern struct Unkov002_021244c8 data_ov002_021244c8[];
 
 void func_ov002_02101680(s32 a0);
 void func_ov002_02101b8c(s32 a0, s32 a1);

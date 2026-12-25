@@ -32,6 +32,8 @@ extern u8 data_020a29a4[];
 extern u8 data_ov003_0211d858[];
 extern u8 data_ov003_0211d890[];
 
+const s16 data_ov003_0211983c[4] = {7, 7, 6, 4};
+
 UnkStruct_021159bc::UnkStruct_021159bc() : mUnk_224(0), mUnk_228(0), mUnk_22c(0x80), mUnk_234(this) {}
 
 void func_ov003_02115b60(void) {}
@@ -679,14 +681,13 @@ s32 func_ov003_02116168(s32 a0) {
     return a0;
 }
 
-void func_ov003_0211617c(struct Unkov003_0211617c *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
+Unkov003_0211617c::Unkov003_0211617c() {
+    mUnk_00 = 0;
+    mUnk_04 = 0;
 }
 
-struct Unkov003_0211618c *func_ov003_0211618c(struct Unkov003_0211618c *a0) {
-    func_ov003_021161e0(a0);
-    return a0;
+Unkov003_0211617c::~Unkov003_0211617c() {
+    func_ov003_021161e0((struct Unkov003_0211618c *) this);
 }
 
 void func_ov003_021161a0(struct Unkov003_0211618c *a0, s32 a1) {

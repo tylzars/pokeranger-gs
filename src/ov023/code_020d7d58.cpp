@@ -50,22 +50,20 @@ struct Unkov023_020d7d58Z {
 
 s32 func_ov023_020d5b18(...);
 
-// non-matching: regs, order: 9 words differ (first +0x3c)
+u8 data_ov023_020d93bc[8] = "init";
+
 void func_ov023_020d7d58(struct Unkov023_020d5b18 *a0, s32 a1) {
     struct Unkov023_020d7d58Z *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
 
+    struct R6Pair { s32 x; s32 y; };
     if (func_ov023_020d5b18(a0, 0) == 1) {
         ((UnkVirtuals *) a0)->func_v7();
     } else {
         v2 = (Unkov023_020d7d58Z *) (((UnkVirtuals *) a0)->func_v11());
-        v3 = v2->mUnk_00;
-        v4 = v2->mUnk_04;
-        ((UnkVirtuals *) a0)->func_v9(v3, v4 + a0->mUnk_1f0, v5, v3, v4);
+        R6Pair rp = *(R6Pair *) &v2->mUnk_00;
+        ((UnkVirtuals *) a0)->func_v9(rp.x, rp.y + a0->mUnk_1f0);
     }
-    ((s32(*)(...)) func_0201046c)(a0, a1);
+    ((s32 (*)(...)) func_0201046c)(a0, a1);
 }
 
 struct Unkov003_020f7a00_4 {
@@ -402,7 +400,7 @@ struct Unk02010448_4 *func_ov023_020d82a0(struct Unk02010448_4 *a0) {
     return a0;
 }
 
-s32 UnkStruct_020d8124::func_v2(s32 a1) {
+void UnkStruct_020d8124::func_v2(s32 a1) {
     if (mUnk_04_0 == 0) {
         return;
     }

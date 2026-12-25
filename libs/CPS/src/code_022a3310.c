@@ -58,9 +58,7 @@ struct Unkov004_022f2c7c_9 {
     /* 05c */ u32 mUnk_5c;
     /* 060 */ s32 mUnk_60;
     /* 064 */ s32 mUnk_64;
-    /* 068 */ s64 mUnk_68;
-    /* 070 */ s64 mUnk_70;
-    /* 078 */ s64 mUnk_78;
+    /* 068 */ u64 mUnk_68[3];
     /* 080 */ u8 pad_80[0x9c];
     /* 11c */ s32 mUnk_11c;
     /* 120 */ void *mUnk_120;
@@ -121,15 +119,7 @@ s32 func_ov004_022a3310(void) {
     return gSendFailed.mUnk_08;
 }
 
-// non-matching: sched: 4 words differ (first +0x8)
 s32 func_ov004_022a33b8(void) {
-    s32 v1;
-    s32 v2;
-    s64 v3;
-
-    v1 = *(s32 *) ((u8 *) &gSendFailed + 0x70);
-    v2 = *(s32 *) ((u8 *) &gSendFailed + 0x68);
-    v3 = (gSendFailed.mUnk_78 + gSendFailed.mUnk_68 * gSendFailed.mUnk_70);
-    gSendFailed.mUnk_68 = v3;
-    return (s32) (v3 >> 32);
+    gSendFailed.mUnk_68[0] = gSendFailed.mUnk_68[2] + gSendFailed.mUnk_68[1] * gSendFailed.mUnk_68[0];
+    return gSendFailed.mUnk_68[0] >> 32;
 }

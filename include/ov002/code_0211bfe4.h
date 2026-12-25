@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unk02026704X;
 struct Unk02026704Y;
@@ -28,7 +29,6 @@ struct Unkov002_02119068 {
 struct UnkStruct_020eb058;
 
 extern struct Unk020b6950 data_020b6950;
-extern struct UnkStruct_020eb058 data_ov002_0212981c;
 
 struct Unkov002_0211bfe4U;
 

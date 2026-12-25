@@ -96,7 +96,14 @@ struct Unk02061fc0Z {
     /* 18 */ s32 mUnk_18;
 };
 
+struct Unk020418d4Y;
+void func_020418d4(struct Unk020418d4Y *a0);
+
 struct Unk020b797c {
+    Unk020b797c() {
+        func_020418d4((struct Unk020418d4Y *) this);
+    }
+
     /* 000 */ u32 mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ u8 mUnk_08;
@@ -152,6 +159,3 @@ extern struct Unkov003_020d1d38T data_020b7ad8;
 extern s32 data_020bd518;
 
 void func_02061ef8(struct Unk02061ef8 *a0);
-
-struct Unk02061d18Z;
-struct Unk02061d18Z *func_02061d18(struct Unk02061d18Z *a0, s32 a1);

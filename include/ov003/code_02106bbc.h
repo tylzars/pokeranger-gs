@@ -151,9 +151,9 @@ public:
 
 extern UnkStruct_021009ec data_ov003_02122cd8;
 extern struct Unk02126550 data_ov003_02126550;
-extern const char data_ov003_0211cf2c[];
-extern const char data_ov003_0211cf38[];
-extern const char data_ov003_0211cf3c[];
+extern char data_ov003_0211cf2c[];
+extern char data_ov003_0211cf38[];
+extern char data_ov003_0211cf3c[];
 extern struct UnkStruct_0200e61c data_ov003_0211e4dc;
 
 BOOL func_0200937c(struct UnkStruct_0200937c *a);

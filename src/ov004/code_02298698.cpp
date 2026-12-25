@@ -20,6 +20,8 @@
 
 struct Unkov004_022f1b28 *data_ov004_022f1b28;
 
+const u8 data_ov004_022aff18[4] = {0x80, 0x20, 0, 0};
+
 void func_ov004_02298698(void) {
     func_020805dc(1);
 }
@@ -178,7 +180,6 @@ s32 func_ov004_022989e4(void *a0) {
     return v1 != 0;
 }
 
-// non-matching: size: 4 bytes larger (0xcc vs 0xc8); 13 words differ (first +0x90)
 s32 func_ov004_02298a48(s32 (*a0)(), s32 (*a1)(), s32 a2) {
     s32 v1;
 
@@ -200,12 +201,12 @@ s32 func_ov004_02298a48(s32 (*a0)(), s32 (*a1)(), s32 a2) {
         func_ov004_02299080();
         return 0;
     }
-    if (func_ov004_022990ac(a2, v1) != 0) {
-        data_ov004_022f1b2c.mUnk_00 = 1;
-        return 1;
+    if (func_ov004_022990ac(a2, v1) == 0) {
+        data_ov004_022f1b2c.mUnk_04 = 9;
+        data_ov004_022f1b2c.mUnk_0c(data_ov004_022f1b2c.mUnk_18);
+        func_ov004_02299080();
+        return 0;
     }
-    data_ov004_022f1b2c.mUnk_04 = 9;
-    data_ov004_022f1b2c.mUnk_0c(data_ov004_022f1b2c.mUnk_18);
-    func_ov004_02299080();
-    return 0;
+    data_ov004_022f1b2c.mUnk_00 = 1;
+    return 1;
 }

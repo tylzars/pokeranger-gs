@@ -814,7 +814,7 @@ struct Unkov003_0211e4dc {
     /* 34 */ s32 mUnk_34;
 };
 
-extern struct Unk02096bac data_02096bac[];
+extern const struct Unk02096bac data_02096bac[];
 
 void *func_0200910c(void *a0, s32 a1);
 struct Unk020bd31c *func_0200916c(struct Unk02009064 *a0, struct Unk020bd31c *a1);

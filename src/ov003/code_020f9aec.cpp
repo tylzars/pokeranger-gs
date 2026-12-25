@@ -22,6 +22,10 @@
 #include "ov003/code_020f37b8.h"
 #include "ov003/code_020f8eac.h"
 
+char data_ov003_0211c2c4[12] = "%s%s%s%s%s";
+char data_ov003_0211c2d0[4] = " ";
+char data_ov003_0211c2d4[4] = ", ";
+
 void func_ov003_020f9aec(UnkStruct_020f9344 *a0, UnkStruct_ov003_0211aa30 *a1) {
     u16 c;
     UnkStruct_020aa770 *g;
@@ -249,6 +253,6 @@ UnkStruct_020f9344::~UnkStruct_020f9344() {}
 
 extern u8 data_ov003_0211c304[];
 
-void func_ov003_020fa7b8(void **a0) {
-    *a0 = data_ov003_0211c304;
+UnkStruct_ov003_020fa7b8::UnkStruct_ov003_020fa7b8() {
+    *(void **) this = data_ov003_0211c304;
 }

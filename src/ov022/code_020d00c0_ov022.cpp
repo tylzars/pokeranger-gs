@@ -25,6 +25,9 @@
 
 extern u8 data_ov022_020d0c18[];
 
+u8 data_ov022_020d0bec[16] = "InitGraphics";
+u8 data_ov022_020d0c50[48] = {0x42, 0x6f, 0x73, 0x73, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x65, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 void **func_ov022_020d00c0(void **a0) {
     *a0 = data_ov022_020d0c18;
     func_02016094((s32) (a0 + 10));
@@ -51,19 +54,13 @@ s32 func_ov022_020d0114(s32 a0) {
     return a0;
 }
 
-struct Unk02002330_3 {
-    /* 00 */ u8 pad_00[0x70];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-};
-
 struct Unk02002d14_2 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ struct Unk02002d14B *mUnk_04;
     /* 08 */ u8 pad_08[0x58];
 };
 
-struct Unk02002190_2 {
+struct Unk02002190_2Y {
     /* 0000 */ u8 pad_00[0x3fc];
     /* 03fc */ u16 mUnk_3fc;
     /* 03fe */ u16 mUnk_3fe;
@@ -72,7 +69,7 @@ struct Unk02002190_2 {
     /* 6400 */ struct Unk02002d14_2 mUnk_6400;
 };
 
-struct Unk020aa2d4_2 {
+struct Unk020aa2d4_2Y {
     /* 000 */ s32 *mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
@@ -80,7 +77,7 @@ struct Unk020aa2d4_2 {
     /* 010 */ u8 pad_10[0x50];
     /* 060 */ struct Unk02002330_3 mUnk_60[4];
     /* 240 */ u8 pad_240[0x2c];
-    /* 26c */ struct Unk02002190_2 mUnk_26c;
+    /* 26c */ struct Unk02002190_2Y mUnk_26c;
 };
 
 struct Unkov022_020d0140Z {
@@ -101,7 +98,7 @@ void func_ov022_020d0140(void) {
     u8 sp20[32];
     struct Unkov022_020d0140Z sp4;
 
-    ((s32(*)(...)) func_02002960)((*(struct Unk020aa2d4_2 **) &data_020aa2d4), 0, data_ov022_020d0c50, 0x34,
+    ((s32(*)(...)) func_02002960)((*(struct Unk020aa2d4_2Y **) &data_020aa2d4), 0, data_ov022_020d0c50, 0x34,
                                   data_ov022_020d0bec);
     ((s32(*)(...)) func_02009aa0)(((s32 *) &data_020aa7a0));
     ((s32(*)(...)) GX_SetGraphicsMode)(1, 5, 0);

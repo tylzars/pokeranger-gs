@@ -16,6 +16,18 @@
 
 s32 func_0202dae4(...);
 
+const u8 data_0209bf74[1] = {0};
+const u8 data_0209bf75[1] = {0x50};
+const u8 data_0209bf76[1] = {0};
+const u8 data_0209bf77[5] = {0, 0, 0x28, 1, 1};
+const u8 data_0209bf90[32] = {0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff, 0xff, 0xf4, 0xff, 0xff, 0xff, 0xfb, 0xff, 0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xe5, 0xff, 0xff, 0xff, 0xfb, 0xff, 0xff, 0xff};
+const u8 data_0209bfb0[32] = {0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0x99, 3, 0, 0, 0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x66, 8, 0, 0, 0x99, 3, 0, 0};
+const u8 data_0209bfd0[4] = {0, 0xa, 0, 0};
+const u8 data_0209bfd4[4] = {0, 0xa, 0, 0};
+const u8 data_0209bfd8[4] = {0, 0xa, 0, 0};
+const u8 data_0209bfdc[4] = {0x1b, 0, 0, 0};
+const u8 data_0209bfe0[24] = {0, 0, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0, 0x10, 0, 0, 0x1b, 0, 0, 0, 0, 0, 0, 0};
+
 void UnkStruct_0202cce0::func_v23(s32 a1) {
     func_020330b8((struct Unk020292c4 *) this, 1, a1);
 }
@@ -72,15 +84,18 @@ struct Unk020a1e78_7 {
 
 struct Unk020a1e78_7 **func_02029100(...);
 
-struct Unk020a1e78_7 **func_0202d998(struct Unk020a1e78_7 **a0) {
-    func_02029100(a0);
-    return a0;
-}
+UnkStruct_0202cce0::~UnkStruct_0202cce0() {}
 
-struct Unk020a1e78_7 **func_0202d9ac(struct Unk020a1e78_7 **a0) {
-    func_02029100(a0);
-    func_0200119c(a0);
-    return a0;
+// non-matching: sched: 2 words differ (first +0x24)
+UnkStruct_0202d9c8::UnkStruct_0202d9c8() {
+    mUnk_1dc = mUnk_1e4 = mUnk_1f0 = 0;
+    mUnk_1ec = 0;
+    mUnk_70 = 0;
+    mUnk_80 = 0;
+    mUnk_84 = 0;
+    mUnk_ec = 0;
+    mUnk_8c = 0;
+    mUnk_88 = 0;
 }
 
 struct Unk0202da2cZ {
@@ -621,17 +636,17 @@ void UnkStruct_0202d9c8::func_v20() {
     mUnk_74 = 0x3c;
 }
 
-extern u8 data_0209bf74[];
-extern u8 data_0209bf75[];
-extern u8 data_0209bf76[];
-extern u8 data_0209bf77[];
-extern u8 data_0209bf90[];
-extern u8 data_0209bfb0[];
-extern u8 data_0209bfd0[];
-extern u8 data_0209bfd4[];
-extern u8 data_0209bfd8[];
-extern u8 data_0209bfdc[];
-extern u8 data_0209bfe0[];
+extern const u8 data_0209bf74[];
+extern const u8 data_0209bf75[];
+extern const u8 data_0209bf76[];
+extern const u8 data_0209bf77[];
+extern const u8 data_0209bf90[];
+extern const u8 data_0209bfb0[];
+extern const u8 data_0209bfd0[];
+extern const u8 data_0209bfd4[];
+extern const u8 data_0209bfd8[];
+extern const u8 data_0209bfdc[];
+extern const u8 data_0209bfe0[];
 
 // non-matching: regs, order: 31 words differ (first +0xc)
 void func_0202e3fc(UnkStruct_0202d9c8 *a0, s32 a1, struct Unk0202e3fc *a2, s32 a3) {

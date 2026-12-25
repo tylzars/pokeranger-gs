@@ -55,6 +55,8 @@ struct Unkov003_020f4420C {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
+u16 data_ov003_0211bcf4[8] = {0x1f, 0x3e, 0x7d, 0x9c, 0xdb, 0xfa, 0x139, 0x158};
+
 void func_ov003_020f4420(struct Unkov003_020f4420 *a0, s32 a1) {
     s32 v1;
     s32 v3;

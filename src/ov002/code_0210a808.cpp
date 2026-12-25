@@ -27,6 +27,9 @@
 #include "ov002/code_020d1b80_ov002.h"
 #include "unk_virtuals.h"
 
+u8 data_ov002_02124cc0[16] = "ReleaseResource";
+u8 data_ov002_02124d14[16] = "CommuField.cpp";
+
 static inline struct Unkov002_0210a808D *func_ov002_0210a808_inline() {
     return (struct Unkov002_0210a808D *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2));
 }
@@ -107,12 +110,7 @@ struct Unkov002_020d1b98 {
 
 extern u8 data_ov002_02124cd8[];
 
-struct Unkov002_020d1b98 *func_ov002_0210aac8(struct Unkov002_020d1b98 *a0) {
-    func_ov002_020d1b98((struct Unkov002_020d1b98_2 *) a0);
-    a0->mUnk_00 = data_ov002_02124cd8;
-    a0->mUnk_1c = 0;
-    return a0;
-}
+UnkStruct_0210aac8::UnkStruct_0210aac8() : mUnk_1c(0) {}
 
 UnkStruct_0210aac8::~UnkStruct_0210aac8() {}
 
@@ -171,7 +169,7 @@ void UnkStruct_0210aac8::func_v12() {
     mUnk_14 = 0;
     func_0206515c();
     data_020b617c.func_02021c30(0x14);
-    func_0201da34((s32) data_020b4da4);
+    func_0201da34((s32) &data_020b4da4);
     func_ov002_020d3fac();
     *(s32 *) ((u8 *) &data_020b4588 + 0x7fc) = (*(s32 *) ((u8 *) &data_020b4588 + 0x7fc) & ~1) | 1;
 }

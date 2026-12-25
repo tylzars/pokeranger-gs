@@ -6,6 +6,8 @@
 #include "linked_texture_vram_alloc.h"
 
 struct Unk01ff8050B;
+void func_ov003_02101ffc(u8 *a0);
+void func_ov003_02102000(s32 a0);
 struct Unk0200e61cZ;
 struct Unk020291bcB;
 struct Unk0202a30cZ;
@@ -64,6 +66,13 @@ struct Unkov003_02102248 {
 };
 
 struct Unkov003_02102004 {
+    Unkov003_02102004() {
+        func_ov003_02101ffc((u8 *) this);
+    }
+    ~Unkov003_02102004() {
+        func_ov003_02102000((s32) this);
+    }
+
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ u16 *mUnk_08;
@@ -77,6 +86,7 @@ struct Unkov003_02102004 {
 
 class UnkStruct_0211d438 : public UnkStruct_02012764 {
 public:
+    UnkStruct_0211d438() : mUnk_14(0xa), mUnk_18(0), mUnk_1c(0x200000), mUnk_20(0), mUnk_24(0x80000), mUnk_30(-0x80000), mUnk_34(0), mUnk_40(0) {}
     void func_ov003_0210ee24();
     void func_ov003_0210ee84();
     virtual ~UnkStruct_0211d438();

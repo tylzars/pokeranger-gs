@@ -54,6 +54,7 @@ struct Unk0207182c {
 
 class UnkStruct_020ffc50 : public UnkStruct_020d08f0 {
 public:
+    UnkStruct_020ffc50();
     virtual ~UnkStruct_020ffc50();
 };
 
@@ -139,12 +140,22 @@ struct Unkov003_02100394 {
 };
 
 struct Unkov003_0210041c {
+    Unkov003_0210041c();
+    ~Unkov003_0210041c();
+
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct Unk0200d080 mUnk_04;
     /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 pad_1c[0x100];
 };
 
-extern const char data_ov003_0211c784[];
+struct Unkov003_02100448 {
+    ~Unkov003_02100448();
+
+    /* 000 */ Unkov003_0210041c mUnk_00[4];
+};
+
+extern char data_ov003_0211c784[];
 extern u8 data_ov003_0211c8c0[];
 extern u8 data_ov003_0211c910[];
 

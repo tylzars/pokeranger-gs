@@ -1,1 +1,121 @@
 #include "types.h"
+#include "code_0207112c.h"
+#include "code_020714b8.h"
+#include "code_020727d4.h"
+#include "fx_cp.h"
+
+extern "C" void MI_Copy48B(const void *a0, void *a1);
+
+void func_020714b8(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2) {
+    MtxFx43 b;
+    MtxFx43 *p;
+    s32 x0, x1, x2;
+    s32 y0, y1, y2;
+
+    if (a2 == a1) {
+        p = &b;
+    } else {
+        p = a2;
+    }
+    x0 = a0->mRows[0].x;
+    x1 = a0->mRows[0].y;
+    x2 = a0->mRows[0].z;
+    p->mRows[0].x =
+        DOT3_FIXED12(x0, a1->mRows[0].x, x1, a1->mRows[1].x, x2, a1->mRows[2].x);
+    p->mRows[0].y =
+        DOT3_FIXED12(x0, a1->mRows[0].y, x1, a1->mRows[1].y, x2, a1->mRows[2].y);
+    y0 = a1->mRows[0].z;
+    y1 = a1->mRows[1].z;
+    y2 = a1->mRows[2].z;
+    p->mRows[0].z =
+        DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    x0 = a0->mRows[1].x;
+    x1 = a0->mRows[1].y;
+    x2 = a0->mRows[1].z;
+    p->mRows[1].z =
+        DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    p->mRows[1].y =
+        DOT3_FIXED12(x0, a1->mRows[0].y, x1, a1->mRows[1].y, x2, a1->mRows[2].y);
+    y0 = a1->mRows[0].x;
+    y1 = a1->mRows[1].x;
+    y2 = a1->mRows[2].x;
+    p->mRows[1].x =
+        DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    x0 = a0->mRows[2].x;
+    x1 = a0->mRows[2].y;
+    x2 = a0->mRows[2].z;
+    p->mRows[2].x =
+        DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    p->mRows[2].y =
+        DOT3_FIXED12(x0, a1->mRows[0].y, x1, a1->mRows[1].y, x2, a1->mRows[2].y);
+    y0 = a1->mRows[0].z;
+    y1 = a1->mRows[1].z;
+    y2 = a1->mRows[2].z;
+    p->mRows[2].z =
+        DOT3_FIXED12(x0, y0, x1, y1, x2, y2);
+    x0 = a0->mRows[3].x;
+    x1 = a0->mRows[3].y;
+    x2 = a0->mRows[3].z;
+    p->mRows[3].z = a1->mRows[3].z + DOT3_FIXED12(x0, y0, x1, y1,
+                                                        x2, y2);
+    p->mRows[3].y = a1->mRows[3].y + DOT3_FIXED12(x0, a1->mRows[0].y, x1, a1->mRows[1].y,
+                                                        x2, a1->mRows[2].y);
+    p->mRows[3].x = a1->mRows[3].x + DOT3_FIXED12(x0, a1->mRows[0].x, x1, a1->mRows[1].x,
+                                                        x2, a1->mRows[2].x);
+    if (p == &b) {
+        *a2 = b;
+    }
+}
+
+s32 func_0207112c(const MtxFx43 *src, MtxFx43 *dst) {
+    MtxFx43 resultBuffer;
+    MtxFx43 *out;
+    s32 det;
+    s32 minor0, minor1, minor2;
+    s32 minor3, minor6, minor4, minor7;
+
+    if (src == dst) {
+        out = &resultBuffer;
+    } else {
+        out = dst;
+    }
+
+    minor0 = (s32) ((((s64) src->mRows[1].y * src->mRows[2].z - (s64) src->mRows[1].z * src->mRows[2].y) + (s64) 0x800) >> 12);
+    minor1 = (s32) ((((s64) src->mRows[1].x * src->mRows[2].z - (s64) src->mRows[1].z * src->mRows[2].x) + (s64) 0x800) >> 12);
+    minor2 = (s32) ((((s64) src->mRows[1].x * src->mRows[2].y - (s64) src->mRows[1].y * src->mRows[2].x) + (s64) 0x800) >> 12);
+
+    det = (s32) ((((s64) src->mRows[0].x * minor0 - (s64) src->mRows[0].y * minor1 + (s64) src->mRows[0].z * minor2) + (s64) 0x800) >> 12);
+
+    if (det == 0) {
+        return -1;
+    }
+
+    FX_InvAsync(det);
+
+    minor3 = (s32) (((s64) src->mRows[0].y * src->mRows[2].z - (s64) src->mRows[2].y * src->mRows[0].z) >> 12);
+    minor6 = (s32) (((s64) src->mRows[0].y * src->mRows[1].z - (s64) src->mRows[1].y * src->mRows[0].z) >> 12);
+    minor4 = (s32) (((s64) src->mRows[0].x * src->mRows[2].z - (s64) src->mRows[2].x * src->mRows[0].z) >> 12);
+    minor7 = (s32) (((s64) src->mRows[0].x * src->mRows[1].z - (s64) src->mRows[1].x * src->mRows[0].z) >> 12);
+
+    det = FX_GetDivResult();
+    out->mRows[0].x = MUL_FIXED12_NO_ROUND(det, minor0);
+    out->mRows[0].y = -MUL_FIXED12_NO_ROUND(det, minor3);
+    out->mRows[0].z = MUL_FIXED12_NO_ROUND(det, minor6);
+
+    out->mRows[1].x = -MUL_FIXED12_NO_ROUND(det, minor1);
+    out->mRows[1].y = MUL_FIXED12_NO_ROUND(det, minor4);
+    out->mRows[1].z = -MUL_FIXED12_NO_ROUND(det, minor7);
+
+    out->mRows[2].x = MUL_FIXED12_NO_ROUND(det, minor2);
+    out->mRows[2].y = -MUL_FIXED12_NO_ROUND(det, (s32) (((s64) src->mRows[0].x * src->mRows[2].y - (s64) src->mRows[2].x * src->mRows[0].y) >> 12));
+    out->mRows[2].z = MUL_FIXED12_NO_ROUND(det, (s32) (((s64) src->mRows[0].x * src->mRows[1].y - (s64) src->mRows[1].x * src->mRows[0].y) >> 12));
+
+    out->mRows[3].x = -(s32) (((s64) out->mRows[0].x * src->mRows[3].x + (s64) out->mRows[1].x * src->mRows[3].y + (s64) out->mRows[2].x * src->mRows[3].z) >> 12);
+    out->mRows[3].y = -(s32) (((s64) out->mRows[0].y * src->mRows[3].x + (s64) out->mRows[1].y * src->mRows[3].y + (s64) out->mRows[2].y * src->mRows[3].z) >> 12);
+    out->mRows[3].z = -(s32) (((s64) out->mRows[0].z * src->mRows[3].x + (s64) out->mRows[1].z * src->mRows[3].y + (s64) out->mRows[2].z * src->mRows[3].z) >> 12);
+
+    if (out == &resultBuffer) {
+        MI_Copy48B(&resultBuffer, dst);
+    }
+    return 0;
+}

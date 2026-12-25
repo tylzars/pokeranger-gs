@@ -11,6 +11,10 @@ extern u8 data_020c6588[];
 extern u8 data_020c6594[];
 extern u8 data_020c6654[];
 
+u8 data_020c656c[24];
+u8 data_020c6588[12];
+u8 data_020c6654[392];
+
 // non-matching: size: 56 bytes smaller (0x110 vs 0x148); 53 words differ (first +0x8)
 void func_020771f8(void) {
     s32 v1;

@@ -9,6 +9,13 @@
 #include "code_020779a0.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0207755c.h"
+#include "code_022a0358.h"
+#include "code_02077350.h"
+#include "code_02078944.h"
+#include "code_020790cc.h"
+#include "card_rom_backup_access.h"
+#include "code_022a32a0.h"
+#include "code_022a3e64.h"
 
 struct Unkov004_022a0358Z {
     /* 00 */ s32 pad_00[4];
@@ -16,6 +23,8 @@ struct Unkov004_022a0358Z {
 };
 
 s32 func_ov004_022a0394();
+
+u8 data_ov004_022f3cc0[2048];
 
 s32 func_ov004_022a0358(s32 a0, s32 a1) {
     struct Unkov004_022a0358Z *v1;
@@ -89,67 +98,35 @@ s32 func_ov004_022a0394(struct Unkov004_022a0394 *a0) {
     return 0;
 }
 
-typedef s32 (*FN)();
-extern u8 OSi_ThreadInfo[];
+struct Unkov004_022a03f8S {
+    /* 00 */ struct OSThread *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 mUnk_08;
+};
+
+struct Unkov004_022a03f8T {
+    /* 00 */ u8 pad_00[0x68];
+    /* 68 */ struct Unkov004_022a03f8T *mUnk_68;
+    /* 6c */ u8 pad_6c[0x38];
+    /* a4 */ struct Unkov004_022a03f8S *mUnk_a4;
+};
+
+struct Unkov004_022a03f8I {
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ struct Unkov004_022a03f8T *mUnk_08;
+};
+
+struct Unkov004_022a03f8F {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2e];
+    /* 34 */ void *mUnk_34;
+};
+
+struct Unkov004_022f2c7c_3;
+extern struct Unkov004_022a03f8I OSi_ThreadInfo;
 extern u8 data_ov004_022f2cfc[];
-extern u8 data_ov004_022f2fa4[];
-extern u8 gSendFailed[];
-
-// non-matching: regs, order: 27 words differ (first +0x8)
-void func_ov004_022a03f8(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-
-    v1 = *(s32 *) ((u8 *) gSendFailed + 0x50);
-    *(s32 *) ((u8 *) gSendFailed + 0xc) = a0;
-    *(s32 *) ((u8 *) gSendFailed + 0x50) = 0;
-    *(s32 *) ((u8 *) gSendFailed + 0x1c) = 0;
-    *(s32 *) ((u8 *) gSendFailed + 0x2c) = 0;
-    *(s32 *) ((u8 *) gSendFailed + 0x60) = 0;
-    *(s32 *) ((u8 *) gSendFailed + 0x64) = 0;
-    *(s32 *) ((u8 *) gSendFailed + 0x20) = 0;
-    if (v2 == (v1 != 0)) {
-        return;
-    }
-    MI_CpuFill8((s32) data_ov004_022f2cfc, 0, 0x60);
-    v2 = *(s32 *) ((u8 *) OSi_ThreadInfo + 8);
-    switch (v2) {
-        case 0:
-            break;
-        default:
-            do {
-                v3 = *(s32 *) ((u8 *) v2 + 0xa4);
-                if (v3 != 0 && *(s32 *) ((u8 *) v3) != 0) {
-                    v4 = *(u8 *) ((u8 *) v3 + 8);
-                    if (v4 != 0xa && v4 != 0xb) {
-                        *(u8 *) ((u8 *) v3 + 8) = 0;
-                    }
-                    if (*(s32 *) ((u8 *) v3 + 4) != 0) {
-                        *(s32 *) ((u8 *) v3 + 4) = 0;
-                        OS_WakeupThreadDirect(*(s32 *) ((u8 *) v3));
-                    }
-                }
-                v2 = *(s32 *) ((u8 *) v2 + 0x68);
-            } while (v2 != 0);
-            break;
-        case 1:
-            break;
-    }
-    v5 = 0;
-    v6 = (s32) data_ov004_022f2fa4;
-    for (; v5 < 8; v5++) {
-        if (*(u16 *) ((u8 *) v6 + 4) != 0) {
-            ((FN) * (s32 *) ((u8 *) gSendFailed + 0x40))(*(s32 *) ((u8 *) v6 + 0x34));
-            *(u16 *) ((u8 *) v6 + 4) = 0;
-        }
-        v6 += 0x38;
-    }
-    CPSi_SslCleanup();
-}
+extern struct Unkov004_022a03f8F data_ov004_022f2fa4[];
 
 struct Unkov004_022f2c7c_3 {
     /* 000 */ u8 mUnk_00;
@@ -161,8 +138,8 @@ struct Unkov004_022f2c7c_3 {
     /* 00a */ u8 pad_0a[0x2];
     /* 00c */ s32 mUnk_0c;
     /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 (*mUnk_14)();
-    /* 018 */ s32 (*mUnk_18)();
+    /* 014 */ void *(*mUnk_14)(u32 size);
+    /* 018 */ void (*mUnk_18)(void);
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u32 mUnk_20;
     /* 024 */ s32 mUnk_24;
@@ -172,28 +149,60 @@ struct Unkov004_022f2c7c_3 {
     /* 034 */ u32 mUnk_34;
     /* 038 */ u32 mUnk_38;
     /* 03c */ s32 (*mUnk_3c)();
-    /* 040 */ s32 (*mUnk_40)();
+    /* 040 */ void (*mUnk_40)(void *block);
     /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 (*mUnk_48)();
+    /* 048 */ u32 (*mUnk_48)(void);
     /* 04c */ u32 mUnk_4c;
     /* 050 */ u32 mUnk_50;
     /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
+    /* 058 */ u8 *mUnk_58;
     /* 05c */ u32 mUnk_5c;
     /* 060 */ s32 mUnk_60;
     /* 064 */ s32 mUnk_64;
-    /* 068 */ s64 mUnk_68;
-    /* 070 */ s64 mUnk_70;
-    /* 078 */ s64 mUnk_78;
-    /* 080 */ u8 pad_80[0x9c];
-    /* 11c */ s32 mUnk_11c;
-    /* 120 */ void *mUnk_120;
-    /* 124 */ u8 pad_124[0x4];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ void *mUnk_12c;
-    /* 130 */ u8 pad_130[0x30];
-    /* 160 */ s32 mUnk_160;
+    /* 068 */ u64 mUnk_68[3];
 };
+
+extern struct Unkov004_022f2c7c_3 gSendFailed;
+
+// non-matching: sched: the store of the reason comes after the compare instead of before it (3 words, first +0x10)
+void func_ov004_022a03f8(u32 a0) {
+    BOOL v1;
+    struct Unkov004_022a03f8T *v2;
+    struct Unkov004_022a03f8S *v3;
+    s32 i;
+
+    v1 = gSendFailed.mUnk_50 != 0;
+    gSendFailed.mUnk_0c = a0;
+    gSendFailed.mUnk_50 = 0;
+    gSendFailed.mUnk_1c = 0;
+    gSendFailed.mUnk_2c = 0;
+    gSendFailed.mUnk_60 = 0;
+    gSendFailed.mUnk_64 = 0;
+    gSendFailed.mUnk_20 = 0;
+    if (!v1) {
+        return;
+    }
+    MI_CpuFill8(data_ov004_022f2cfc, 0, 0x60);
+    for (v2 = OSi_ThreadInfo.mUnk_08; v2 != NULL; v2 = v2->mUnk_68) {
+        v3 = v2->mUnk_a4;
+        if (v3 != NULL && v3->mUnk_00 != NULL) {
+            if (v3->mUnk_08 != 10 && v3->mUnk_08 != 11) {
+                v3->mUnk_08 = 0;
+            }
+            if (v3->mUnk_04 != 0) {
+                v3->mUnk_04 = 0;
+                OS_WakeupThreadDirect(v3->mUnk_00);
+            }
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        if (data_ov004_022f2fa4[i].mUnk_04 != 0) {
+            gSendFailed.mUnk_40(data_ov004_022f2fa4[i].mUnk_34);
+            data_ov004_022f2fa4[i].mUnk_04 = 0;
+        }
+    }
+    CPSi_SslCleanup();
+}
 
 void func_ov004_022a04fc(void) {
     s32 v1;
@@ -213,6 +222,64 @@ s32 func_ov004_022a0528(void) {
 }
 
 extern u8 data_ov004_022f2e24[];
+extern u8 data_ov004_022f3cc0[];
+extern u8 gRandomByteStateMixed[];
+extern u8 CPSMyMac[];
+extern u32 data_ov004_022b3040;
+struct Unk020c6594_5;
+extern struct Unk020c6594_5 gTcpipThread;
+
+void func_ov004_022a0530(struct Unk022a0530 *a0) {
+    func_02000b9c(BuildInfo.mSsl + 0xc);
+    if (a0->mUnk_14 != 0) {
+        gSendFailed.mUnk_68[0] = a0->mUnk_14;
+        gSendFailed.mUnk_68[1] = 0x5d588b656c078965ULL;
+        gSendFailed.mUnk_68[2] = 0x269ec3;
+    } else {
+        gSendFailed.mUnk_68[0] = OS_GetTick();
+        gSendFailed.mUnk_68[1] = 0x5d588b656c078965ULL;
+        gSendFailed.mUnk_68[2] = 0x269ec3;
+    }
+    if (a0->mUnk_04 != 0 && a0->mUnk_08 != 0) {
+        gSendFailed.mUnk_14 = (void *(*) (u32)) a0->mUnk_04;
+        gSendFailed.mUnk_40 = (void (*)(void *)) a0->mUnk_08;
+    } else {
+        gSendFailed.mUnk_14 = (void *(*) (u32)) func_ov004_022a0524;
+        gSendFailed.mUnk_40 = (void (*)(void *)) func_ov004_022a0524;
+    }
+    gSendFailed.mUnk_10 = a0->mUnk_00;
+    if (a0->mUnk_24 != 0) {
+        gSendFailed.mUnk_02 = a0->mUnk_24;
+    } else {
+        gSendFailed.mUnk_02 = 0x5b4;
+    }
+    gSendFailed.mUnk_34 = a0->mUnk_28;
+    gSendFailed.mUnk_24 = a0->mUnk_2c;
+    if (a0->mUnk_0c != 0) {
+        gSendFailed.mUnk_18 = (void (*)(void)) a0->mUnk_0c;
+    } else {
+        gSendFailed.mUnk_18 = func_ov004_022a0524;
+    }
+    if (a0->mUnk_10 != 0) {
+        gSendFailed.mUnk_48 = (u32 (*)(void)) a0->mUnk_10;
+    } else {
+        gSendFailed.mUnk_48 = (u32 (*)(void)) func_ov004_022a0528;
+    }
+    gSendFailed.mUnk_58 = (u8 *) a0->mUnk_1c;
+    gSendFailed.mUnk_5c = a0->mUnk_20;
+    gSendFailed.mUnk_30 = 0;
+    gSendFailed.mUnk_28 = 0;
+    gSendFailed.mUnk_68[0] = gSendFailed.mUnk_68[1] * gSendFailed.mUnk_68[0] + gSendFailed.mUnk_68[2];
+    gSendFailed.mUnk_08 = (u32) ((gSendFailed.mUnk_68[0] >> 32) * 0xf88 >> 32) + 0x400;
+    OS_GetMacAddress(CPSMyMac);
+    gSendFailed.mUnk_01 = 0;
+    OS_CreateThread((OSThread *) &gTcpipThread, (void (*)(void *)) tcpip, 0, gRandomByteStateMixed, 0x800,
+                    data_ov004_022b3040);
+    OS_CreateThread((OSThread *) data_ov004_022f2e24, (void (*)(void *)) func_ov004_022a3f04, 0, data_ov004_022f3cc0,
+                    0x800, data_ov004_022b3040);
+    OS_WakeupThreadDirect((OSThread *) &gTcpipThread);
+    OS_WakeupThreadDirect((OSThread *) data_ov004_022f2e24);
+}
 
 s32 func_ov004_022a076c(void) {
     s32 v1;

@@ -14,7 +14,6 @@ s32 func_ov000_020d0bcc(u32 a0) {
     return 0;
 }
 
-// non-matching: regs, sched: 16 words differ (first +0x8)
 void func_ov000_020d0c08(struct Unkov000_020d0c08 *a0) {
     u32 *v2;
     s32 v3;
@@ -23,8 +22,7 @@ void func_ov000_020d0c08(struct Unkov000_020d0c08 *a0) {
     u32 *v5;
 
     v2 = (u32 *) a0 - 3;
-    v2[2] = 0;
-    v2[1] = 0;
+    v2[2] = v2[1] = 0;
     v2[0] = 0;
     do {
         v4 = (u32 *) (a0->mUnk_00 - 0x1600);

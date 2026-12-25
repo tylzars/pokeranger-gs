@@ -16,8 +16,8 @@
 #include "main/code_02025778.h"
 #include "main/code_02010000.h"
 #include "main/code_0204f000.h"
+#include "main/code_02022580.h"
 
-extern UnkStruct_020287f4 data_020b6468;
 
 extern u8 data_020a28f4[];
 extern u8 data_020a292c[];
@@ -581,7 +581,7 @@ s32 func_ov023_020d6cc8(void *a0, s32 a1, s32 a2) {
             *(s32 *) ((u8 *) a0 + 0x72c) = v3;
             if (v3 <= 0) {
                 *(s32 *) ((u8 *) a0 + 0x72c) = 0;
-                *(s32 *) ((u8 *) data_ov023_020d9470 + 0x1854) |= 8;
+                *(s32 *) ((u8 *) ((u8 *) &data_ov023_020d9470) + 0x1854) |= 8;
                 data_020b617c.func_0202208c(0x1e);
             } else {
                 data_020b617c.func_0202208c(0x1d);
@@ -596,7 +596,7 @@ s32 func_ov023_020d6cc8(void *a0, s32 a1, s32 a2) {
                     data_020b617c.func_0202208c(0x25);
                 }
             }
-            func_0205a2a8((void *) (*(s32 *) ((u8 *) data_ov023_020d9470 + 0x1870)), *(s32 *) ((u8 *) a0 + 0x72c), 1);
+            func_0205a2a8((void *) (*(s32 *) ((u8 *) ((u8 *) &data_ov023_020d9470) + 0x1870)), *(s32 *) ((u8 *) a0 + 0x72c), 1);
             return 1;
         }
     }

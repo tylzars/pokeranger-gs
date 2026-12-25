@@ -22,7 +22,6 @@ s32 func_ov003_020f8be0(...);
 s32 func_ov003_020db440(...);
 s32 func_ov003_020db620(...);
 
-// non-matching: size, frame: 12 bytes larger (0x1f0 vs 0x1e4); 44 words differ (first +0x24)
 void func_ov003_020db134(s32 a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -42,70 +41,66 @@ void func_ov003_020db134(s32 a0, s32 a1) {
     s32 v16;
     s32 v17;
     s32 v18;
-    s32 v19;
     u8 sp0[8];
     u8 sp8[16];
 
     v1 = a0;
-    ((s32(*)(...)) func_0200eb58)((s32) ((u8 *) &data_ov003_0211e4dc));
+    ((s32 (*)(...)) func_0200eb58)((s32)((u8 *) &data_ov003_0211e4dc));
     func_ov003_020f8be0(v1, a1);
     v2 = v1 + 0x1fc;
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v2) + 8))(v2, a1);
-    v3 = *(s32 *) ((u8 *) v1 + 0x1f8);
-    ((s32(*)(...)) func_ov003_020f8dd4)(v1, *(s8 *) ((u8 *) v3 + 0x4a) << 0xc, *(s8 *) ((u8 *) v3 + 0x4b) << 0xc);
-    v4 = *(s32 *) ((u8 *) v1 + 0x1e4);
+    ((UnkVirtuals *) v2)->func_v2(a1);
+    v3 = *(s32 *)((u8 *)v1 + 0x1f8);
+    ((s32 (*)(...)) func_ov003_020f8dd4)(v1, *(s8 *)((u8 *)v3 + 0x4a) << 0xc, *(s8 *)((u8 *)v3 + 0x4b) << 0xc);
+    v4 = *(s32 *)((u8 *)v1 + 0x1e4);
     switch (v4) {
-        case 1:
-            func_ov003_020db440(v1);
-            break;
-        case 2:
-        case 3:
-            ((s32(*)(...)) func_ov003_020db6d4)(v1);
-            break;
-        case 4:
-            func_ov003_020db620(v1);
-            break;
+    case 1:
+        func_ov003_020db440(v1);
+        break;
+    case 2:
+    case 3:
+        ((s32 (*)(...)) func_ov003_020db6d4)(v1);
+        break;
+    case 4:
+        func_ov003_020db620(v1);
+        break;
     }
-    if (*(s32 *) ((u8 *) v1 + 0x4c) < 0x60000) {
+    if (*(s32 *)((u8 *)v1 + 0x4c) < 0x60000) {
         v5 = v1;
-        v6 = ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v5) + 0x2c))(v5);
-        v7 = *(s32 *) ((u8 *) v6);
-        v8 = *(s32 *) ((u8 *) v6 + 4);
-        *(s32 *) ((u8 *) sp0) = v7;
-        *(s32 *) ((u8 *) sp0 + 4) = v8;
-        *(s32 *) ((u8 *) sp0) = v7 + *(s32 *) ((u8 *) v1 + 0x44);
+        v6 = ((UnkVirtuals *) v5)->func_v11();
+        v7 = *(s32 *)((u8 *)v6);
+        v8 = *(s32 *)((u8 *)v6 + 4);
+        *(s32 *)((u8 *)sp0) = v7;
+        *(s32 *)((u8 *)sp0 + 4) = v8;
+        *(s32 *)((u8 *)sp0) = v7 + *(s32 *)((u8 *)v1 + 0x44);
         v9 = v1 + 0x1434;
-        *(s32 *) ((u8 *) sp0 + 4) = v8 + *(s32 *) ((u8 *) v1 + 0x48);
-        ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v9) + 0x28))(v9, (s32) sp0);
-        v10 = 0x100000 - (*(s32 *) ((u8 *) v1 + 0xf4) + *(s32 *) ((u8 *) v1 + 0xf8) + *(s32 *) ((u8 *) v1 + 0x4c));
-        v11 = *(s32 *) ((u8 *) v1 + 0x1608);
-        v12 = (s32) ((((s64) v10 << 0xc) / 0x100000));
-        v13 = (s64) v11 * v12;
-        v14 = (u32) ((s32) v13 + 0x800) >> 0xc | (s32) ((v13 + 0x800) >> 32) << 0x14;
-        *(s32 *) ((u8 *) v1 + 0x1594) = v14;
-        *(s32 *) ((u8 *) v1 + 0x1598) = v14;
+        *(s32 *)((u8 *)sp0 + 4) = v8 + *(s32 *)((u8 *)v1 + 0x48);
+        ((UnkVirtuals *) v9)->func_v10((s32)sp0);
+        v10 = 0x100000 - (*(s32 *)((u8 *)v1 + 0xf4) + *(s32 *)((u8 *)v1 + 0xf8) + *(s32 *)((u8 *)v1 + 0x4c));
+        v11 = *(s32 *)((u8 *)v1 + 0x1608);
+        v12 = (s32)((((s64)v10 << 0xc) / 0x100000));
+        v13 = (s64)v11 * v12;
+        v14 = (s32) ((v13 + 0x800) >> 12);
+        *(s32 *)((u8 *)v1 + 0x1594) = v14;
+        *(s32 *)((u8 *)v1 + 0x1598) = v14;
     }
     v15 = v1 + 0x1434;
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v15) + 8))(v15, a1);
-    v16 = 0;
+    ((UnkVirtuals *) v15)->func_v2(a1);
     v17 = v1 + 0x3d0;
-    v18 = (s32) sp8;
-    do {
-        if (*(u8 *) ((u8 *) v1 + 0x3df) != 0) {
-            v19 = v17;
-            ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v19) + 0x28))(v19, a1);
+    v18 = (s32)sp8;
+    for (v16 = 0; v16 < 4; v16++) {
+        if (*(u8 *)((u8 *)v1 + 0x3df) != 0) {
+            ((UnkVirtuals *) v17)->func_v10(a1);
             if (v16 != 3) {
-                *(s32 *) ((u8 *) sp8) = 0;
-                *(s32 *) ((u8 *) sp8 + 4) = 0;
-                *(s32 *) ((u8 *) sp8 + 8) = 0x100000;
-                *(s32 *) ((u8 *) sp8 + 0xc) = 0xc0000;
-                ((s32(*)(...)) func_02055e5c)(v17, v18);
+                *(s32 *)((u8 *)sp8) = 0;
+                *(s32 *)((u8 *)sp8 + 4) = 0;
+                *(s32 *)((u8 *)sp8 + 8) = 0x100000;
+                *(s32 *)((u8 *)sp8 + 0xc) = 0xc0000;
+                ((s32 (*)(...)) func_02055e5c)(v17, v18);
             }
         }
-        v16++;
         v1 += 0x40c;
         v17 += 0x40c;
-    } while (v16 < 4);
+    }
 }
 
 struct Unkov003_020db318C {
@@ -961,7 +956,6 @@ s32 func_020220ac(...);
 s32 func_02021c60(...);
 s32 func_ov003_020dbfcc(...);
 
-// non-matching: size: 4 bytes smaller (0x118 vs 0x11c); 19 words differ (first +0x64)
 void func_ov003_020db504(struct Unkov003_020db394_3 *a0) {
     s32 v1;
     struct Unkov003_020db504Z sp0;
@@ -973,22 +967,22 @@ void func_ov003_020db504(struct Unkov003_020db394_3 *a0) {
     func_020220ac(&data_020b617c, 0x1ab, 0);
     func_020220ac(&data_020b617c, 0x1ac, 0);
     func_020220ac(&data_020b617c, 0x1ad, 0);
-    v1 = a0->mUnk_1e4;
-    if (v1 == 1) {
-        a0->mUnk_1e8 = a0->mUnk_1e8 | 8;
-    } else {
-        if (v1 != 2 && v1 != 3) {
-            return;
-        }
-        func_02021c60(&data_020b617c, 0x7f, 0x1e);
-        func_ov003_020dbfcc(a0);
-        sp0.mUnk_00 = 0x40000;
-        sp0.mUnk_04 = 0xe0000;
-        ((UnkVirtuals *) a0)->func_v12(&sp0, 0x2000);
-        a0->mUnk_14 = 0x1000;
-        ((UnkVirtuals *) a0)->func_v5(2, 0);
-        a0->mUnk_1f4 = 6;
-        a0->mUnk_1e4 = 4;
+    switch (a0->mUnk_1e4) {
+        case 1:
+            a0->mUnk_1e8 = a0->mUnk_1e8 | 8;
+            break;
+        case 2:
+        case 3:
+            func_02021c60(&data_020b617c, 0x7f, 0x1e);
+            func_ov003_020dbfcc(a0);
+            sp0.mUnk_00 = 0x40000;
+            sp0.mUnk_04 = 0xe0000;
+            ((UnkVirtuals *) a0)->func_v12(&sp0, 0x2000);
+            a0->mUnk_14 = 0x1000;
+            ((UnkVirtuals *) a0)->func_v5(2, 0);
+            a0->mUnk_1f4 = 6;
+            a0->mUnk_1e4 = 4;
+            break;
     }
 }
 

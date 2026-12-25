@@ -66,6 +66,17 @@ extern "C" {
 }
 #endif
 
+struct TaskEntry;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void ReleaseEditAddrKeyboard(struct TaskEntry *a0);
+void ReleaseValueRecordsRequest(s32 a0);
+#ifdef __cplusplus
+}
+#endif
+
 void func_ov004_022814c4(void);
 s32 func_ov004_02281624(void);
 

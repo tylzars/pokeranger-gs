@@ -27,7 +27,8 @@ struct Unkov004_022ac32cY {
 
 struct Unkov004_022ac32cY *func_ov004_022aac50();
 
-// non-matching: frame, regs, order: 20 words differ (first +0x0)
+#pragma push
+#pragma opt_strength_reduction off
 struct Unkov004_022ac4e4 *func_ov004_022ac32c(void) {
     struct Unkov004_022ac32cY *v1;
     struct Unkov004_022ac32cZ *v2;
@@ -58,19 +59,14 @@ struct Unkov004_022ac4e4 *func_ov004_022ac32c(void) {
         return v3;
     }
     v7 = 0;
-    if (v6 > 0) {
+    if (v7 < v6) {
         v8 = &v2->mUnk_0c;
-        while (TRUE) {
+        do {
             v3 = &v8[v7];
-            if (v8[v7].mUnk_00 != 0) {
-                v7++;
-                if (v7 < v6) {
-                    continue;
-                }
-                return v3;
+            if (v3->mUnk_00 == 0) {
+                break;
             }
-            break;
-        }
+        } while (++v7 < v6);
     }
     if (v7 >= v6) {
         return v3;
@@ -89,3 +85,4 @@ struct Unkov004_022ac4e4 *func_ov004_022ac32c(void) {
     v2->mUnk_00 = v2->mUnk_00 + 1;
     return v3;
 }
+#pragma pop

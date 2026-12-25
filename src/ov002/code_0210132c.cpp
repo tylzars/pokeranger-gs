@@ -52,7 +52,7 @@ s32 UnkStruct_02124524::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     struct Unkov002_020d3fe4E *v8;
 
     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, (s32) mUnk_10);
-    if (a1->func_v11(-1)->mUnk_7f8 >= data_ov002_021244c8.mUnk_08) {
+    if (a1->func_v11(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
         if (a1->func_v11(-1)->mUnk_7f4 != 0) {
             v3 = a2 - mUnk_08->func_v11()->mUnk_00;
             v6 = FX_Atan2Idx(a3 - mUnk_08->func_v11()->mUnk_04, v3);
@@ -209,7 +209,7 @@ u16 UnkStruct_02124524::func_v1(UnkStruct_020d3fe4 *a1, u16 a2) {
         if (a2 & 0x800) {
             UnkStruct_020ffee4 *c = (UnkStruct_020ffee4 *) mUnk_08;
             if (c->mUnk_828 != 0) {
-                if (c->mUnk_7f8 >= data_ov002_021244c8.mUnk_08 && c->mUnk_7f4 != 0) {
+                if (c->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && c->mUnk_7f4 != 0) {
                     mUnk_68 = 1;
                     return 0x800;
                 }
@@ -219,7 +219,7 @@ u16 UnkStruct_02124524::func_v1(UnkStruct_020d3fe4 *a1, u16 a2) {
                     return 0x800;
                 }
             } else if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
-                       a1->mUnk_22b8 != 11 && data_ov002_0212981c.mUnk_0c != 0) {
+                       a1->mUnk_22b8 != 11 && ((struct UnkStruct_020eb058 *) &data_ov002_0212981c)->mUnk_0c != 0) {
                 switch (c->mUnk_7f4) {
                     case 0:
                     case 1:

@@ -150,14 +150,21 @@ public:
     virtual void func_v19();
     virtual void func_v20();
 
-    /* 0a8 */ u8 pad_a8[0x50];
+    /* 0a8 */ u8 pad_a8[0x40];
+    /* 0e8 */ s32 mUnk_e8;
+    /* 0ec */ u8 pad_ec[0xc];
     /* 0f8 */ s32 mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ s32 mUnk_100;
     /* 104 */ u8 pad_104[0xc];
     /* 110 */ void *mUnk_110;
     /* 114 */ s32 mUnk_114;
-    /* 118 */ u8 pad_118[0x22c];
+    /* 118 */ u8 pad_118[0x100];
+    /* 218 */ s64 mUnk_218;
+    /* 220 */ s64 mUnk_220;
+    /* 228 */ s32 mUnk_228;
+    /* 22c */ s64 mUnk_22c;
+    /* 234 */ u8 pad_234[0x110];
 };
 
 class UnkStruct_0202b244 : public UnkStruct_0202902c {
@@ -189,6 +196,17 @@ public:
     /* 104 */ struct Unk0202b684Y *mUnk_104;
 };
 
+struct Unk0202b048A {
+    /* 0 */ s16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
+};
+
+struct Unk0202b048 {
+    /* 000 */ u8 pad_00[0x234];
+    /* 234 */ struct Unk0202b048A mUnk_234[48];
+};
+
+void func_0202b048(struct Unk0202b048 *a0);
 void func_0202ab18(struct Unk02029298 *a0, struct Unk0202ab18 *a1);
 void func_0202b130(struct Unk02029298 *a0, s32 a1, struct Unk0202b130 *a2, s32 a3);
 void func_0202b204(struct Unk02029298 *a0, s32 a1, u8 *a2);

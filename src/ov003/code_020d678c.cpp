@@ -58,7 +58,7 @@ struct Unkov003_020d67f0_2 {
 
 s32 func_ov003_020d67f0(struct Unkov003_020d67f0_2 *a0) {
     s32 v1;
-    Unk020b61b0 *v2 = &data_020b61b0;
+    UnkStruct_020b61b0 *v2 = &data_020b61b0;
 
     func_ov003_020d6da4((struct Unkov003_020d6da4W *) a0);
     v1 = a0->mUnk_24b4;

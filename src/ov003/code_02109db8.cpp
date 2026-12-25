@@ -2,6 +2,7 @@
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200ce30.h"
+#include "main/code_0200da64.h"
 #include "main/code_0200e724.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02011414.h"
@@ -29,7 +30,29 @@ UnkStruct_02109db8::UnkStruct_02109db8()
     mUnk_1f0 = 0;
 }
 
-void func_ov003_0210a168(void) {}
+struct Unkov003_0210a16cF {
+    /* 00 */ u8 pad_00[0x14];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0x1c];
+    /* 34 */ s32 mUnk_34;
+};
+
+static inline s32 func_ov003_0210a16c_inline(struct Unkov003_0210a16cF *a0) {
+    return a0->mUnk_14 != 0 || a0->mUnk_34 != 0;
+}
+
+void UnkStruct_02109db8::func_v2(s32 a1) {
+    if (mUnk_1c == 0 && (mUnk_1e8 & 0x200) == 0 &&
+        !func_ov003_0210a16c_inline((struct Unkov003_0210a16cF *) mUnk_224)) {
+        struct Unk0200e61cZ *v1 =
+            func_0200e61c((struct Unk0200e61cY *) mUnk_224, mUnk_218, mUnk_21c, mUnk_220);
+        s32 v2 = mUnk_228;
+
+        ::func_02010668(this, v1, 0);
+        func_v5(v2, 1);
+    }
+    ::func_0201046c((struct Unk0201046cY *) this, a1);
+}
 
 void UnkStruct_02109db8::func_v3() {
     if (mUnk_1c == 0 || mUnk_10 == 0) {
@@ -429,7 +452,7 @@ struct Unkov003_0210a6acZ {
 void func_ov003_0210a6ac(struct Unkov003_0210a16c_2 *a0, s32 a1, s32 a2) {
     struct Unkov003_0210a6acZ *v1;
 
-    v1 = (Unkov003_0210a6acZ *) (a0->mUnk_00->mUnk_2c(a0, a1, a2));
+    v1 = (Unkov003_0210a6acZ *) (((UnkVirtuals *) a0)->func_v11(a1, a2));
     a0->mUnk_1ec = v1->mUnk_00;
     a0->mUnk_1f0 = v1->mUnk_04;
     a0->mUnk_1ec = a0->mUnk_1ec + a1;

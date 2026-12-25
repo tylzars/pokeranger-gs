@@ -13,7 +13,7 @@ struct Unkov003_020e2fa4X {
     /* 8 */ s32 pad_08[9];
 };
 
-extern u8 data_0209c51c[];
+extern const u8 data_0209c51c[];
 extern u8 data_020bd41c[];
 
 void func_0205d0e8(Unk020bd32c *a0, s32 a1);

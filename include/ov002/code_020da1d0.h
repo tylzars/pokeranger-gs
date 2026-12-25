@@ -18,7 +18,6 @@ struct Unkov002_020db5b4Y;
 
 class UnkStruct_020da91c : public UnkStruct_020d3fe4 {
 public:
-    virtual ~UnkStruct_020da91c();
     virtual void *func_v14(s32 a1);
 };
 

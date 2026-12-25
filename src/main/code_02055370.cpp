@@ -813,39 +813,47 @@ struct Unk02055e5cZ_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size: 8 bytes larger (0xec vs 0xe4); 8 words differ (first +0x60)
-void func_02055e5c(struct Unk02055e5c *a0, struct Unk02055e5cB *a1) {
-    s32 v1;
-    struct Unk02055e5cD *v2;
-    struct Unk02055e5cZ_2 *v4;
-    s32 v5;
-    s32 v6;
-    s32 v9;
-    struct Unk02055e5cC *v10;
-    struct Unk02055e5cC *v11;
-    struct Unk02055e5cE *v12;
-    struct Unk02055e5cC *v13;
-    struct Unk02055e5cC *v14;
-    struct Unk02055e5cE *v15;
+struct Unk02055e5cV {
+    virtual void func_v0();
+    virtual void func_v1();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual void func_v5();
+    virtual void func_v6();
+    virtual void func_v7();
+    virtual void func_v8();
+    virtual void func_v9();
+    virtual void func_v10();
+    virtual struct Unk02055e5cZ_2 *func_v11();
+    virtual void func_v12();
+    virtual void func_v13();
+    virtual void func_v14();
+    virtual void func_v15();
+    virtual void func_v16();
+    virtual void func_v17();
+    virtual void func_v18();
+    virtual void func_v19();
+    virtual void func_v20();
+    virtual void func_v21();
+    virtual void func_v22();
+    virtual void func_v23(s32 a1);
+    u8 pad_00[0x270];
+};
 
-    v1 = 0;
-    for (; v1 < a0->mUnk_18c; v1++) {
-        v2 = &a0->mUnk_198->mUnk_00[v1];
+// non-matching: regs, order: 2 words differ (first +0x80): the compare of the point's y with the rect's top
+void func_02055e5c(struct Unk02055e5c *a0, struct Unk02055e5cB *a1) {
+    for (s32 i = 0; i < a0->mUnk_18c; i++) {
+        struct Unk02055e5cD *v2 = &a0->mUnk_198->mUnk_00[i];
         if ((u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0 && v2->mUnk_1e6 != 1) {
-            v4 = (Unk02055e5cZ_2 *) (v2->mUnk_00->mUnk_2c(v2));
-            v5 = a1->mUnk_00;
-            v6 = v4->mUnk_00;
-            v9 = v5 <= v6 && v6 < v5 + a1->mUnk_08 && a1->mUnk_04 <= v4->mUnk_04 &&
-                 v4->mUnk_04 < a1->mUnk_04 + a1->mUnk_0c;
+            struct Unk02055e5cZ_2 *v4 = ((struct Unk02055e5cV *) v2)->func_v11();
+            s32 v5 = a1->mUnk_00;
+            s32 v6 = v4->mUnk_00;
+            s32 v9 = v6 >= v5 && v6 < v5 + a1->mUnk_08 && a1->mUnk_04 <= v4->mUnk_04 &&
+                     v4->mUnk_04 < a1->mUnk_04 + a1->mUnk_0c;
             if (v9 == 0) {
-                v10 = a0->mUnk_198;
-                v11 = &v10[v1];
-                v12 = v11->mUnk_00[0].mUnk_00;
-                v12->mUnk_5c(v11, 0);
-                v13 = a0->mUnk_198;
-                v14 = &v13[v1];
-                v15 = v14->mUnk_00[0].mUnk_00;
-                v15->mUnk_1c(v14);
+                ((struct Unk02055e5cV *) a0->mUnk_198)[i].func_v23(0);
+                ((struct Unk02055e5cV *) a0->mUnk_198)[i].func_v7();
             }
         }
     }

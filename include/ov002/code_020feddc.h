@@ -32,7 +32,7 @@ struct Unkov002_020ff834Z {
     /* c0 */ s32 (*mUnk_c0)(...);
 };
 
-extern s32 data_ov002_0211fae8[];
+extern const s32 data_ov002_0211fae8[];
 
 s32 func_ov002_020ff014(void *a0, s32 a1, s32 a2, u8 *a3, s32 a4);
 void func_ov002_020ff234(struct Unkov002_020e914c *a0, s32 a1);

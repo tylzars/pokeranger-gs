@@ -36,7 +36,7 @@ struct Unkov004_022f2c7c {
     /* 00a */ u8 pad_0a[0x2];
     /* 00c */ s32 mUnk_0c;
     /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 (*mUnk_14)();
+    /* 014 */ u8 *(*mUnk_14)(u32 size);
     /* 018 */ s32 (*mUnk_18)();
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u32 mUnk_20;
@@ -47,7 +47,7 @@ struct Unkov004_022f2c7c {
     /* 034 */ u32 mUnk_34;
     /* 038 */ u32 mUnk_38;
     /* 03c */ s32 (*mUnk_3c)();
-    /* 040 */ s32 (*mUnk_40)();
+    /* 040 */ void (*mUnk_40)(void *block);
     /* 044 */ s32 mUnk_44;
     /* 048 */ s32 (*mUnk_48)();
     /* 04c */ u32 mUnk_4c;
@@ -71,16 +71,16 @@ struct Unkov004_022f2c7c {
 };
 
 struct Unkov004_022f2fa4 {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
     /* 0c */ u16 mUnk_0c[8];
     /* 1c */ u16 mUnk_1c[8];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ struct Unkov004_022a2e10B *mUnk_30;
-    /* 34 */ struct Unkov004_022a2e10C *mUnk_34;
+    /* 2c */ u32 mUnk_2c;
+    /* 30 */ u8 *mUnk_30;
+    /* 34 */ u8 *mUnk_34;
 };
 
 struct Unkov004_022a2e10Z {
@@ -88,145 +88,101 @@ struct Unkov004_022a2e10Z {
     /* 0e */ struct Unkov004_022a24f4 mUnk_0e;
 };
 
-extern struct Unkov004_022f2fa4 data_ov004_022f2fa4;
+extern struct Unkov004_022f2fa4 data_ov004_022f2fa4[];
 extern struct Unkov004_022f2c7c gSendFailed;
 
-// non-matching: size, frame: 4 bytes larger (0x2d0 vs 0x2cc); 95 words differ (first +0x8)
-struct Unkov004_022a24f4 *func_ov004_022a2e10(struct Unkov004_022a24f4 *a0, struct Unkov004_022f2fa4 **a1) {
-    struct Unkov004_022f2fa4 *v1;
-    s32 v2;
-    struct Unkov004_022f2fa4 **v3;
-    u16 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct Unkov004_022f2fa4 *v9;
+// non-matching: sched: the address of gSendFailed is loaded before the slot count is cleared (3 words, first +0x190)
+IpHeader *func_ov004_022a2e10(IpHeader *a0, u32 *a1) {
+    u16 v11;
+    u32 v5;
+    u32 i;
+    u32 v3;
+    struct Unkov004_022f2fa4 *v1 = NULL;
+    struct Unkov004_022f2fa4 *v2;
+    u32 v6;
+    u32 v7;
+    u32 v8;
+    u32 v9;
+    u32 v14;
+    u16 v13;
+    u32 j;
     u32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    u32 v19;
-    s32 v20;
-    s64 v21;
-    s32 v22;
-    s32 v23;
-    u32 v24;
-    u32 v25;
-    u32 v26;
-    u32 v27;
-    u32 v28;
-    struct Unkov004_022a2e10Z *v29;
-    u16 v30;
-    struct Unkov004_022f2fa4 **v31;
+    u32 v4;
+    IpHeader *v12;
 
-    v1 = 0;
-    *(struct Unkov004_022f2fa4 **) ((u8 *) a1) = v1;
-    v2 = *(u16 *) ((u8 *) a0 + 6);
-    v3 = a1;
-    v4 = (v2 << 8) | (v2 >> 8);
-    v5 = v4;
-    if ((v4 & 0x3fff) == 0) {
+    *a1 = 0;
+    v3 = (u16) ((a0->mFragOffset >> 8) | (a0->mFragOffset << 8));
+    if ((v3 & 0x3fff) == 0) {
         return a0;
     }
-    v6 = *(u16 *) ((u8 *) a0 + 0xe);
-    v7 = *(u16 *) ((u8 *) a0 + 0xc);
-    v8 = *(u16 *) ((u8 *) a0 + 4);
-    v9 = &data_ov004_022f2fa4;
+    v5 = (a0->mVersionIhl & 0xf) * 4;
+    v4 = ((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
+         (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8));
+    v11 = a0->mIdentifier;
+    for (i = 0, v2 = data_ov004_022f2fa4; i < 8; i++, v2++) {
+        if (v2->mUnk_04 != 0 && v2->mUnk_00 == v4 && v2->mUnk_06 == v11) {
+            break;
+        }
+        if (v2->mUnk_04 == 0 && v1 == NULL) {
+            v1 = v2;
+        }
+    }
+    v6 = (u16) ((a0->mTotalLength >> 8) | (a0->mTotalLength << 8)) - v5;
+    v7 = v3 & 0x1fff;
+    v8 = v6 + v7 * 8;
+    if (i == 8) {
+        if (v1 == NULL || v8 > 0x1000) {
+            return NULL;
+        }
+        v2 = v1;
+        v1->mUnk_34 = gSendFailed.mUnk_14(v5 + 0xe + 0x1000);
+        if (v1->mUnk_34 == NULL) {
+            return NULL;
+        }
+        v1->mUnk_00 = v4;
+        v1->mUnk_06 = v11;
+        v1->mUnk_08 = 0;
+        v1->mUnk_2c = OS_GetTick() >> 16;
+        v1->mUnk_30 = v1->mUnk_34 + 0xe + v5;
+        MI_CpuCopy8(a0, v1->mUnk_34 + 0xe, v5);
+    }
+    if (v2->mUnk_04 == 8 || v8 > 0x1000) {
+        v2->mUnk_04 = 0;
+        gSendFailed.mUnk_40(v2->mUnk_34);
+        return NULL;
+    }
+    v9 = v7 + ((v6 + 7) >> 3);
+    if ((v3 & 0x2000) == 0) {
+        v2->mUnk_0a = v8;
+        v2->mUnk_08 = v9;
+    }
+    v2->mUnk_0c[v2->mUnk_04] = v7;
+    v2->mUnk_1c[v2->mUnk_04] = v9;
+    v2->mUnk_04++;
+    MI_CpuCopy8((u8 *) a0 + v5, v2->mUnk_30 + v7 * 8, v6);
+    v13 = v2->mUnk_08;
+    if (v13 == 0) {
+        return NULL;
+    }
+    v14 = v2->mUnk_04;
     v10 = 0;
-    v11 = (u32) (*(u8 *) ((u8 *) a0) << 0x1c) >> 0x1a;
-    v12 = (u16) ((v6 << 8) | (v6 >> 8)) | (u16) ((v7 << 8) | (v7 >> 8)) << 0x10;
-    do {
-        v13 = *(u16 *) ((u8 *) v9 + 4);
-        if (v13 != 0) {
-            v14 = *(s32 *) ((u8 *) v9);
-            if (v14 == v12) {
-                v15 = *(u16 *) ((u8 *) v9 + 6);
-                if (v15 == v8) {
-                    break;
-                }
-            }
+    for (j = 0; j < v14;) {
+        if (v2->mUnk_0c[j] <= v10 && v10 < v2->mUnk_1c[j]) {
+            v10 = v2->mUnk_1c[j];
+            j = 0;
+        } else {
+            j++;
         }
-        v10++;
-        if (v13 == 0 && !v1) {
-            v1 = v9;
-        }
-        v9++;
-    } while (v10 < 8);
-    v16 = *(u16 *) ((u8 *) a0 + 2);
-    v17 = (u16) ((v16 << 8) | (v16 >> 8)) - v11;
-    v18 = v5 & 0x1fff;
-    v19 = v17 + (v18 << 3);
-    if (v10 == 8) {
-        if (!v1 || v19 > 0x1000) {
-            return 0;
-        }
-        v9 = v1;
-        v20 = (*(s32(**)())((u8 *) &gSendFailed + 0x14))(v11 + 0x100e);
-        *(s32 *) ((u8 *) v1 + 0x34) = v20;
-        if (v20 == 0) {
-            return 0;
-        }
-        *(s32 *) ((u8 *) v1) = v12;
-        *(u16 *) ((u8 *) v1 + 6) = v8;
-        *(u16 *) ((u8 *) v1 + 8) = 0;
-        v21 = OS_GetTick();
-        *(s32 *) ((u8 *) v1 + 0x2c) = (s32) (v21 >> 16);
-        *(s32 *) ((u8 *) v1 + 0x30) = *(s32 *) ((u8 *) v1 + 0x34) + 0xe + v11;
-        MI_CpuCopy8(a0, *(s32 *) ((u8 *) v1 + 0x34) + 0xe, v11);
     }
-    if (*(u16 *) ((u8 *) v9 + 4) == 8 || v19 > 0x1000) {
-        *(u16 *) ((u8 *) v9 + 4) = 0;
-        (*(s32(**)())((u8 *) &gSendFailed + 0x40))(*(struct Unkov004_022a2e10Z **) ((u8 *) v9 + 0x34));
-        return 0;
+    if (v10 < v13) {
+        return NULL;
     }
-    v22 = v17;
-    v23 = v18 + ((u32) (v17 + 7) >> 3);
-    if ((v5 & 0x2000) == 0) {
-        *(u16 *) ((u8 *) v9 + 0xa) = v19;
-        *(u16 *) ((u8 *) v9 + 8) = v23;
-    }
-    *(u16 *) ((u8 *) v9 + (*(u16 *) ((u8 *) v9 + 4) << 1) + 0xc) = v18;
-    *(u16 *) ((u8 *) v9 + (*(u16 *) ((u8 *) v9 + 4) << 1) + 0x1c) = v23;
-    (*(u16 *) ((u8 *) v9 + 4))++;
-    MI_CpuCopy8((u8 *) a0 + v11, *(s32 *) ((u8 *) v9 + 0x30) + (v18 << 3), v22);
-    v24 = *(u16 *) ((u8 *) v9 + 8);
-    if (v24 == 0) {
-        return 0;
-    }
-    v25 = *(u16 *) ((u8 *) v9 + 4);
-    v26 = 0;
-    v27 = 0;
-    if (v25 > 0) {
-        do {
-            if ((u32) * (u16 *) ((u8 *) v9 + (v27 << 1) + 0xc) <= v26) {
-                v28 = *(u16 *) ((u8 *) v9 + (v27 << 1) + 0x1c);
-                if (v26 < v28) {
-                    v26 = v28;
-                    v27 = 0;
-                } else {
-                    v27++;
-                }
-            } else {
-                v27++;
-            }
-        } while (v27 < v25);
-    }
-    if (v26 < v24) {
-        return 0;
-    }
-    v29 = *(struct Unkov004_022a2e10Z **) ((u8 *) v9 + 0x34);
-    v30 = *(u16 *) ((u8 *) v9 + 0xa) + ((u32) (*(u8 *) ((u8 *) v29 + 0xe) << 0x1c) >> 0x1a);
-    *(u16 *) ((u8 *) v29 + 0x10) = (v30 << 8) | (v30 >> 8);
-    v31 = v3;
-    *(u16 *) ((u8 *) v9 + 4) = 0;
-    *(s32 *) ((u8 *) v31) = 1;
-    return &v29->mUnk_0e;
+    v12 = (IpHeader *) (v2->mUnk_34 + 0xe);
+    v11 = v2->mUnk_0a + (v12->mVersionIhl & 0xf) * 4;
+    v12->mTotalLength = (v11 >> 8) | (v11 << 8);
+    v2->mUnk_04 = 0;
+    *a1 = 1;
+    return v12;
 }
 
 struct Unkov004_022a30dcZ {
@@ -251,74 +207,52 @@ struct Unkov004_022a30dcX {
     /* 50 */ s32 mUnk_50;
 };
 
-s32 func_ov004_022a0a3c();
-s32 func_ov004_022a10d0();
+s32 func_ov004_022a0a3c(s32 a0);
+void func_ov004_022a10d0(u8 *a0, u32 a1, u32 a2);
 
-// non-matching: size, frame: 28 bytes larger (0x1e0 vs 0x1c4); 71 words differ (first +0x0)
-void func_ov004_022a30dc(struct Unkov004_022a30dcZ *a0, u32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct Unkov004_022a30dcY *v11;
-    s32 v12;
-    s32 v13;
-    u32 v14;
-    void *v15;
-    s32 v16;
-    s32 sp0;
+void func_ov004_022a30dc(IpHeader *a0, u32 a1) {
+    u32 b0;
 
-    v1 = *(u16 *) ((u8 *) a0 + 0xe);
-    v2 = *(u16 *) ((u8 *) a0 + 0xc);
-    v3 = *(u16 *) ((u8 *) a0 + 0x12);
-    v4 = *(u16 *) ((u8 *) a0 + 0x10);
-    v5 = (u16) ((v3 << 8) | (v3 >> 8)) | (u16) ((v4 << 8) | (v4 >> 8)) << 0x10;
-    if (v5 != ((u16) ((v1 << 8) | (v1 >> 8)) | (u16) ((v2 << 8) | (v2 >> 8)) << 0x10)) {
-        if (func_ov004_022a0a3c(v5) == 0) {
+    if ((u32) (((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
+               (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8))) !=
+        (u32) (((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
+               (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8)))) {
+        if (func_ov004_022a0a3c(((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
+                                (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8))) == 0) {
             return;
         }
-        v6 = a0->mUnk_02;
-        if (a1 < (u16) ((v6 << 8) | (v6 >> 8))) {
+        if (a1 < (u16) ((a0->mTotalLength >> 8) | (a0->mTotalLength << 8))) {
             return;
         }
-        if (((s32(*)()) calc_checksum)(a0, (u32) (a0->mUnk_00 << 0x1c) >> 0x1a) != 0xffff) {
+        if (calc_checksum(a0, (a0->mVersionIhl & 0xf) << 2) != 0xffff) {
             return;
         }
-        v7 = *(u16 *) ((u8 *) a0 + 0x12);
-        v8 = *(u16 *) ((u8 *) a0 + 0x10);
-        if ((*(struct Unkov004_022a30dcX *) &gSendFailed).mUnk_50 ==
-            ((u16) ((v7 << 8) | (v7 >> 8)) | (u16) ((v8 << 8) | (v8 >> 8)) << 0x10)) {
-            v9 = *(u16 *) ((u8 *) a0 + 0xe);
-            v10 = *(u16 *) ((u8 *) a0 + 0xc);
-            func_ov004_022a10d0(a0 - 1, (u16) ((v9 << 8) | (v9 >> 8)) | (u16) ((v10 << 8) | (v10 >> 8)) << 0x10, 1);
+        if (gSendFailed.mUnk_50 == (u32) (((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
+                                          (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8)))) {
+            func_ov004_022a10d0((u8 *) a0 - 8,
+                                ((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
+                                    (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8)),
+                                1);
         }
     }
-    v11 = ((struct Unkov004_022a30dcY * (*) ()) func_ov004_022a2e10)(a0, &sp0);
-    if (!v11) {
-        return;
-    }
-    v12 = v11->mUnk_02;
-    v13 = v11->mUnk_09;
-    v14 = v11->mUnk_00 << 0x1c;
-    v15 = (void *) ((u8 *) v11 + (v14 >> 0x1a));
-    v16 = (u16) ((v12 << 8) | (v12 >> 8)) - (v14 >> 0x1a);
-    if (v13 == 0x11) {
-        ((s32(*)()) func_ov004_022a2c04)(v11, v15, v16);
-    } else if ((*(struct Unkov004_022a30dcX *) &gSendFailed).mUnk_50 != 0) {
-        if (v13 == 1) {
-            ((s32(*)()) func_ov004_022a1e4c)(v11, v15, v16);
-        } else if (v13 == 6) {
-            ((s32(*)()) func_ov004_022a2ae4)(v11, v15, v16);
+    a0 = func_ov004_022a2e10(a0, &b0);
+    if (a0 != NULL) {
+        u32 v1 = (a0->mVersionIhl & 0xf) << 2;
+        void *v2 = (u8 *) a0 + v1;
+        u32 v3 = (u16) ((a0->mTotalLength >> 8) | (a0->mTotalLength << 8)) - v1;
+        u32 v4 = a0->mProtocol;
+
+        if (v4 == 0x11) {
+            func_ov004_022a2c04(a0, v2, v3);
+        } else if (gSendFailed.mUnk_50 != 0) {
+            if (v4 == 1) {
+                func_ov004_022a1e4c(a0, v2, v3);
+            } else if (v4 == 6) {
+                func_ov004_022a2ae4(a0, v2, v3);
+            }
+        }
+        if (b0 != 0) {
+            gSendFailed.mUnk_40((u8 *) a0 - 0xe);
         }
     }
-    if (sp0 == 0) {
-        return;
-    }
-    (*(struct Unkov004_022a30dcX *) &gSendFailed).mUnk_40((void *) ((u8 *) v11 - 0xe));
 }

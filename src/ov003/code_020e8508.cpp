@@ -796,9 +796,6 @@ s32 func_ov003_020e8eb8(struct Unkov003_020e8eb8_2 *a0, struct Unkov003_020e8eb8
     s32 v3;
     s32 v4;
     struct Unkov003_020e8eb8C_2 *v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
     struct Unkov003_020e8eb8Y sp8;
 
     v1 = a1->mUnk_00;
@@ -810,14 +807,12 @@ s32 func_ov003_020e8eb8(struct Unkov003_020e8eb8_2 *a0, struct Unkov003_020e8eb8
     v5 = &a0->mUnk_1c;
     for (; v4 < 4; v4++) {
         if ((a0->mUnk_0b & (1 << v4)) != 0) {
-            v7 = v5->mUnk_10;
-            v8 = v5->mUnk_14;
-            v9 = v5->mUnk_18;
             sp8.mUnk_00.mUnk_00 = v5->mUnk_0c;
-            sp8.mUnk_00.mUnk_04 = v7;
-            sp8.mUnk_00.mUnk_08 = v8;
-            sp8.mUnk_00.mUnk_0c = v9;
-            if (((s32(*)(...)) func_ov003_020e76a0)(a1->mUnk_00, a1->mUnk_04, (&sp8)->mUnk_00) != 0) {
+            sp8.mUnk_00.mUnk_04 = v5->mUnk_10;
+            sp8.mUnk_00.mUnk_08 = v5->mUnk_14;
+            sp8.mUnk_00.mUnk_0c = v5->mUnk_18;
+            if (func_ov003_020e76a0(*(struct Unkov003_020de9c0 *) a1, *(struct Unkov003_020e762cA *) &sp8.mUnk_00) !=
+                0) {
                 v3++;
             }
         }

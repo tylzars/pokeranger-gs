@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_02078944.h"
 #include "code_022a3a04.h"
+#include "code_02274d3c_types.h"
 
 struct Unkov004_022f2c7c_6 {
     /* 000 */ u8 mUnk_00;
@@ -58,118 +59,63 @@ struct Unkov004_022a3a40Z {
 };
 
 extern struct Unkov004_022f2c7c_6 gSendFailed;
-s32 func_ov004_022a04fc();
+void func_ov004_022a04fc(void);
 
-// non-matching: size, frame: 48 bytes larger (0x238 vs 0x208); 110 words differ (first +0x4)
-s32 func_ov004_022a3a40(s32 a0, s32 a1, s32 a2, s32 a3, struct Unkov004_022a3a40Z *a4) {
+s32 func_ov004_022a3a40(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4) {
     s32 v1;
     s32 v2;
     u32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s64 v7;
-    s32 v8;
-    s64 v9;
-    s32 v10;
-    s64 v11;
-    s32 v12;
-    s64 v13;
-    s32 v14;
-    u32 v15;
-    s64 v16;
-    s32 v17;
-    s32 v18;
-    s64 v19;
-    s32 v20;
-    s64 v21;
-    s32 v22;
+    u32 v5;
+    BOOL v6;
 
-    v1 = a0;
-    v2 = 0;
-    v3 = a1;
-    v4 = a2;
-    v5 = a3;
-    v6 = 0;
-    a4->mUnk_34 = 0;
-    v7 = ((s64(*)()) OS_GetTick)();
-    v8 = (s32) (v7 >> 16);
-    while (gSendFailed.mUnk_48() != 0 && v3 != 0 && a4->mUnk_08 == 4) {
-        v9 = ((s64(*)()) OS_GetTick)();
-        if ((s32) (v9 >> 16) - v8 < 0x9f) {
-            v10 = a4->mUnk_28;
-            ((s32(*)()) tcp_write_do2)(v1, v3, v4, v5, a4, v6);
-            v11 = ((s64(*)()) OS_GetTick)();
-            v12 = (s32) (v11 >> 16);
-            do {
-                func_ov004_022a04fc();
-                if (gSendFailed.mUnk_48() != 0 && a4->mUnk_08 == 4 && a4->mUnk_28 != a4->mUnk_30) {
-                    v13 = ((s64(*)()) OS_GetTick)();
-                    if ((s32) (v13 >> 16) - v12 < 0xf) {
-                        if (v6 != 0) {
-                            v14 = a4->mUnk_2c;
-                        }
-                    } else {
+    v1 = 0;
+    a4->mAckrcvd = 0;
+    v6 = FALSE;
+    v3 = OS_GetTick() >> 16;
+    while (gSendFailed.mUnk_48() != 0 && a1 != 0 && a4->mState == 4 && (s32) ((u32) (OS_GetTick() >> 16) - v3) < 0x9f) {
+        v2 = a4->mSeqNo;
+        tcp_write_do2(a0, a1, a2, a3, a4, v6);
+        v5 = OS_GetTick() >> 16;
+        do {
+            func_ov004_022a04fc();
+        } while (gSendFailed.mUnk_48() != 0 && a4->mState == 4 && a4->mSeqNo != a4->mRemoteAckNo &&
+                 (s32) ((u32) (OS_GetTick() >> 16) - v5) < 0xf && (v6 == FALSE || a4->mRemoteWin == 0));
+        v4 = a4->mRemoteAckNo - v2;
+        if (v4 > (u32) (a4->mSeqNo - v2)) {
+            v4 = 0;
+        }
+        v1 += v4;
+        if (v4 != 0) {
+            v3 = OS_GetTick() >> 16;
+        }
+        a4->mSeqNo = a4->mRemoteAckNo;
+        if (a4->mState == 4 && a4->mRemoteWin == 0 && v4 == 0) {
+            if (v6 == FALSE) {
+                v5 = OS_GetTick() >> 16;
+                while (gSendFailed.mUnk_48() != 0 && (s32) ((u32) (OS_GetTick() >> 16) - v5) < 0xf) {
+                    func_ov004_022a04fc();
+                    if (a4->mRemoteWin != 0) {
                         break;
                     }
-                } else {
-                    break;
                 }
-            } while (v6 == 0 || v14 == 0);
-            v15 = a4->mUnk_30 - v10;
-            if (v15 > (u32) (a4->mUnk_28 - v10)) {
-                v15 = 0;
-            }
-            v2 += v15;
-            if (v15 != 0) {
-                v16 = ((s64(*)()) OS_GetTick)();
-                v8 = (s32) (v16 >> 16);
-            }
-            a4->mUnk_28 = a4->mUnk_30;
-            v17 = a4->mUnk_08;
-            if (v17 == 4) {
-                v18 = a4->mUnk_2c;
-            }
-            if (v17 == 4 && v18 == 0 && v15 == 0) {
-                if (v6 == 0) {
-                    v19 = ((s64(*)()) OS_GetTick)();
-                    v20 = (s32) (v19 >> 16);
-                    do {
-                        if (gSendFailed.mUnk_48() != 0) {
-                            v21 = ((s64(*)()) OS_GetTick)();
-                            if ((s32) (v21 >> 16) - v20 >= 0xf) {
-                                if (a4->mUnk_2c == 0) {
-                                    v6 = 1;
-                                    break;
-                                }
-                                break;
-                            }
-                        } else {
-                            if (a4->mUnk_2c == 0) {
-                                v6 = 1;
-                                break;
-                            }
-                            break;
-                        }
-                        func_ov004_022a04fc();
-                    } while (a4->mUnk_2c == 0);
+                if (a4->mRemoteWin == 0) {
+                    v6 = TRUE;
                 }
-            } else {
-                v6 = 0;
             }
-            if (v15 < v3) {
-                v1 += v15;
-                v3 -= v15;
-            } else {
-                v22 = v15 - v3;
-                v1 = v4 + v22;
-                v4 = 0;
-                v3 = v5 - v22;
-                v5 = 0;
-            }
-            continue;
+        } else {
+            v6 = FALSE;
         }
-        break;
+        if (v4 >= a1) {
+            v4 -= a1;
+            a0 = a2 + v4;
+            a1 = a3 - v4;
+            a2 = NULL;
+            a3 = 0;
+        } else {
+            a0 += v4;
+            a1 -= v4;
+        }
     }
-    return v2;
+    return v1;
 }

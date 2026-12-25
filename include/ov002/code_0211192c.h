@@ -65,6 +65,7 @@ public:
 
 class UnkStruct_02111c1c : public UnkStruct_02120e4c, public UnkStruct_02120ef0 {
 public:
+    UnkStruct_02111c1c();
     void func_ov002_02112024();
     void func_ov002_021120a0();
     s32 func_ov002_021120fc(struct Unkov002_021120fcU **a1);
@@ -224,8 +225,23 @@ struct Unkov002_02112280 {
     /* 2d4 */ s32 mUnk_2d4;
 };
 
-void func_ov002_021119a8(void);
-s32 func_ov002_021119e0(s32 a0);
+struct Unk020474cc_2 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0x30];
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+};
+
+struct Unkov002_021119ac {
+    Unkov002_021119ac();
+    ~Unkov002_021119ac();
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x10];
+    /* 18 */ u8 mUnk_18[0x24];
+    /* 3c */ struct Unk020474cc_2 mUnk_3c;
+};
+
 UnkStruct_02111b4c *func_ov002_02111b4c(UnkStruct_02111b4c *a0);
 void func_ov002_021120e0(struct Unkov002_02112024 *a0);
 s32 func_ov002_021124b0(struct Unkov002_02112280 *a0);

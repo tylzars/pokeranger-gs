@@ -30,7 +30,7 @@ public:
     UnkStruct_020ed9e8();
     s32 func_ov002_020ee90c();
     void func_ov002_020ee93c(UnkStruct_020d3fe4 *a1);
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v6();
     virtual void func_v7();

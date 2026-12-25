@@ -130,6 +130,9 @@ struct Unkov002_021131dcC {
     /* 04 */ s32 mUnk_04;
 };
 
+u8 data_ov002_02125620[16] = "ReleaseResource";
+u8 data_ov002_02125688[24] = "CommuWaitingRoom.cpp";
+
 // non-matching: frame, regs, order: 17 words differ (first +0x2c)
 void func_ov002_021131dc(struct Unkov002_02112ca0_2 *a0, struct Unkov002_021131dc *a1) {
     struct Unkov002_021131dcB *v1;
@@ -1235,6 +1238,10 @@ u16 UnkStruct_021137c0::func_v3(UnkStruct_020d3fe4 *a1, u16 a2) {
 
 u16 UnkStruct_021137c0::func_v4(UnkStruct_020d3fe4 *a1, u16 a2) {
     return 0;
+}
+
+UnkStruct_02113b00::UnkStruct_02113b00() {
+    mUnk_1c = 0;
 }
 
 UnkStruct_02113b00::~UnkStruct_02113b00() {}

@@ -30,6 +30,9 @@ struct Unk02003ca0Z {
     /* 04 */ s32 mUnk_04;
 };
 
+u8 data_020bd330[40];
+u8 data_020bd35c[4];
+
 // non-matching: size: 8 bytes larger (0x140 vs 0x138); 27 words differ (first +0x5c)
 s32 func_02003ca0(struct Unk02003ca0_2 *a0, s32 a1, s32 a2, struct Unk02003a90_3 *a3) {
     s32 v1;

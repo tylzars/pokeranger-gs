@@ -1,43 +1,27 @@
 #include "types.h"
-#include "ov004/code_02278e8c.h"
-#include "code_02078944.h"
 #include "code_0226ddf8.h"
 #include "code_0226e498.h"
+#include "code_0226e680.h"
+#include "code_02078944.h"
 
-s64 _ll_udiv();
-s32 ScanStart();
+extern const u8 WCM_Bssid_Any[];
 
-// non-matching: size: 4 bytes larger (0x124 vs 0x120); 18 words differ (first +0x14)
-s32 func_ov004_0226e378(s32 a0) {
-    s64 v1;
-    u32 v2;
-    s64 v3;
-    s32 v4;
-    s32 v5;
-    s64 v6;
-
-    v1 = OS_GetTick();
-    v2 = (s32) v1 - *(s32 *) ((u8 *) a0 + 0xcb0);
-    v3 = _ll_udiv(v2 << 6, (s32) ((v1 - *(s64 *) ((u8 *) a0 + 0xcb0)) >> 32) << 6 | (v2 >> 0x1a), 0x82ea, 0);
-    if ((v3) >= (0x96) ||
-        (u32) (*(u8 *) ((u8 *) a0 + *(u8 *) ((u8 *) a0 + 0xd0f) * 0x24 + 0x300) << 0x1c) >> 0x1c == 1) {
-        v4 = (s16) * (u8 *) ((u8 *) a0 + 0xd0f) * 0x24;
-        *(u8 *) ((u8 *) a0 + v4 + 0x300) &= ~0xf;
-        v5 = *(u8 *) ((u8 *) a0 + 0xd0f) + 1;
-        *(u8 *) ((u8 *) a0 + 0xd0f) = v5;
-        if ((u32) * (u8 *) ((u8 *) a0 + 0xd10) <= (u32) (v5 & 0xff)) {
-            (*(u8 *) ((u8 *) a0 + 0xd15))++;
-            *(u8 *) ((u8 *) a0 + 0xd0f) = 0;
-            *(u8 *) ((u8 *) a0 + 0xd11) = DWCi_AC_GetStealthChannel(*(u8 *) ((u8 *) a0 + 0xd15));
+u32 func_ov004_0226e378(ACWORK *work) {
+    if ((OS_GetTick() - work->mTimeOut) * 64 / 0x82ea >= 0x96 ||
+        work->mSearchList[work->mSearchListNo].mBeaconReceived == 1) {
+        work->mSearchList[work->mSearchListNo].mBeaconReceived = 0;
+        work->mSearchListNo++;
+        if (work->mSearchListNum <= work->mSearchListNo) {
+            work->mCount++;
+            work->mSearchListNo = 0;
+            work->mSearchChannel = DWCi_AC_GetStealthChannel(work->mCount);
         }
-        if (*(s8 *) ((u8 *) a0 + 0xd11) < 0) {
-            *(u8 *) ((u8 *) a0 + 0xd15) = 0;
-            return NextSearchCheck(a0, 5);
+        if (work->mSearchChannel < 0) {
+            work->mCount = 0;
+            return NextSearchCheck(work, AC_PHASE_SEARCH_STEALTH);
         }
-        v6 = OS_GetTick();
-        *(s64 *) ((u8 *) a0 + 0xcb0) = v6;
-        ScanStart(WCM_Bssid_Any, *(u8 *) ((u8 *) a0 + 0xd0f) * 0x24 + (a0 + 0x304), *(s8 *) ((u8 *) a0 + 0xd11),
-                  0x300000);
+        work->mTimeOut = OS_GetTick();
+        ScanStart(WCM_Bssid_Any, work->mSearchList[work->mSearchListNo].mSsid, work->mSearchChannel, 0x300000);
     }
-    return 5;
+    return AC_PHASE_SEARCH_STEALTH;
 }

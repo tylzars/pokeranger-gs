@@ -16,6 +16,8 @@
 #include "ov003/code_02109db8.h"
 #include "ov003/code_0210aa8c.h"
 
+const u8 data_ov003_0211982c[16] = {0xa6, 6, 0, 0, 0xa9, 6, 0, 0, 0xb1, 6, 0, 0, 0xb4, 6, 0, 0};
+
 // non-matching: size: 4 bytes larger (0x64 vs 0x60); 8 words differ (first +0x1c)
 void func_ov003_0210cff4(struct Unkov003_0210cff4 *a0, struct Unkov003_0210cff4Z a1, s32 a2, u8 *a3) {
     s32 v1 __attribute__((aligned(4)));
@@ -87,7 +89,7 @@ struct Unkov003_0210d054W {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size: 4 bytes smaller (0x140 vs 0x144); 11 words differ (first +0x1c)
+// non-matching: sched: 2 words differ (first +0x20): the second ldr of the point copy and its str are swapped
 s32 func_ov003_0210d054(struct Unkov003_0210d054Y *a0) {
     s32 v1;
     struct Unkov003_0210d054X *v2;
@@ -106,14 +108,15 @@ s32 func_ov003_0210d054(struct Unkov003_0210d054Y *a0) {
 
     v1 = 0;
     v2 = (Unkov003_0210d054X *) (((UnkVirtuals *) a0)->func_v11());
-    v3 = v2->mUnk_04;
-    sp0.mUnk_00 = v2->mUnk_00;
-    sp0.mUnk_04 = v3;
+    sp0 = *(struct Unkov003_0210d054W *) v2;
     v4 = a0->mUnk_2a8;
     v5 = v4 < 0 ? -v4 : v4;
     v6 = a0->mUnk_2a4;
-    v7 = v4 < 0 ? v6 - 1 : v6 + 1;
-    a0->mUnk_2a4 = v7;
+    if (v4 < 0) {
+        a0->mUnk_2a4--;
+    } else {
+        a0->mUnk_2a4++;
+    }
     v8 = a0->mUnk_2a4;
     if (v8 > v5) {
         a0->mUnk_2a4 = v5;
@@ -132,7 +135,7 @@ s32 func_ov003_0210d054(struct Unkov003_0210d054Y *a0) {
     a0->mUnk_214 = v12;
     a0->mUnk_160 = v12;
     a0->mUnk_164 = v12;
-    a0->mUnk_22c = a0->mUnk_2a4 * 0xfff91261 / v5 + 0xa646e;
+    a0->mUnk_22c = a0->mUnk_2a4 * -0x6ed9f / v5 + 0xa646e;
     v13 = v5 - a0->mUnk_2a4;
     a0->mUnk_13c = ((v13 << 5) - v13) / v5;
     return v1;
@@ -724,7 +727,7 @@ struct Unkov003_0210d70cZ {
 
 typedef s32 (*FN)(...);
 extern u8 data_020bd508[];
-extern u8 data_ov003_0211982c[];
+extern const u8 data_ov003_0211982c[];
 extern u8 data_ov003_02122df4[];
 s32 func_ov003_0210c6e4(...);
 s32 func_ov003_0210b448(...);

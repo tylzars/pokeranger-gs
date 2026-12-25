@@ -93,43 +93,42 @@ struct Unk020c55f4 {
     /* 38 */ s32 mUnk_38;
 };
 
-extern struct Unk020c55f4 data_020c55f4;
+struct Unk020c55f4 data_020c55f4;
 struct Unk0206e3f4 *NNS_SndHeapAlloc();
 s32 WaveArcTableDisposeCallback();
 struct Unkov004_022f2d06_3 *MI_CpuCopy8();
 s32 MI_CpuFill8();
 s32 DC_StoreRange();
 
-// non-matching: size: 4 bytes smaller (0x104 vs 0x108); 30 words differ (first +0x14)
-struct Unk0206e3f4 *func_0206ee24(s32 a0, s32 a1, s32 a2) {
+struct Unk0206e3f4 *func_0206ee24(s32 fileId, s32 heap, s32 bSetAddr) {
     struct Unk0206e3f4 *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0206ee24 *v4;
+    u32 v2;
+    u32 v3;
+    s32 v4;
 
-    v1 = ((struct Unk0206e3f4 * (*) ()) NNS_SndArcGetFileAddress)(a0);
-    if (!v1) {
-        if (((s32(*)()) func_0206e30c)(a0, &data_020c55f4, 0x3c, 0) != 0x3c) {
+    v1 = ((struct Unk0206e3f4 * (*) ()) NNS_SndArcGetFileAddress)(fileId);
+    if (v1 == 0) {
+        if (((s32(*)()) func_0206e30c)(fileId, &data_020c55f4, 0x3c, 0) != 0x3c) {
             return 0;
         }
-        v2 = data_020c55f4.mUnk_38 << 2;
-        if (a1 == 0) {
+        v3 = data_020c55f4.mUnk_38 * 4;
+        v2 = v3 * 2 + 0x3c;
+        if (heap == 0) {
             return 0;
         }
-        v3 = a2 == 0 ? 0 : ((s32(*)()) func_0206df8c)();
-        v1 = NNS_SndHeapAlloc(a1, (v2 << 1) + 0x5c, WaveArcTableDisposeCallback, v3, a0);
-        if (!v1) {
+        v1 = NNS_SndHeapAlloc(heap, v2 + 0x20, WaveArcTableDisposeCallback, bSetAddr ? ((s32(*)()) func_0206df8c)() : 0, fileId);
+        if (v1 == 0) {
             return 0;
         }
-        if (((s32(*)()) func_0206e30c)(a0, v1, v2 + 0x3c, 0) != v2 + 0x3c) {
+        v4 = ((s32(*)()) func_0206e30c)(fileId, v1, v3 + 0x3c, 0);
+        if (v4 != v3 + 0x3c) {
             return 0;
         }
-        v4 = &v1->mUnk_3c;
-        MI_CpuCopy8(v4, &v4[v1->mUnk_38], v2);
-        MI_CpuFill8(&v1->mUnk_3c, 0, v2);
-        DC_StoreRange(v1, (v2 << 1) + 0x3c);
-        if (a2 != 0) {
-            ((s32(*)()) NNS_SndArcSetFileAddress)(a0, v1);
+        MI_CpuCopy8((u32 *) &v1->mUnk_3c, (u32 *) &v1->mUnk_3c + v1->mUnk_38, v3);
+        MI_CpuFill8((u32 *) &v1->mUnk_3c, 0, v3);
+        DC_StoreRange(v1, v2);
+        if (bSetAddr != 0) {
+            ((s32(*)()) NNS_SndArcSetFileAddress)(fileId, v1);
         }
     }
     return v1;

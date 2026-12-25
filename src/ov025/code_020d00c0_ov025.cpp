@@ -39,6 +39,10 @@
 
 extern u8 data_ov025_020d27ec[];
 
+u8 data_ov025_020d27ac[16] = "LoadResource";
+u8 data_ov025_020d27bc[16] = "ReleaseResource";
+u8 data_ov025_020d2824[24] = {0x44, 0x6f, 0x75, 0x62, 0x6c, 0x65, 0x53, 0x63, 0x72, 0x65, 0x65, 0x6e, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0};
+
 void func_ov025_020d00c0(void **a0) {
     *a0 = data_ov025_020d27ec;
 }
@@ -287,9 +291,8 @@ void func_ov025_020d03f4(struct Unkov025_020d03f4 *a0) {
     *(volatile s32 *) 0x4000540 = 1;
 }
 
-// non-matching: size: 4 bytes smaller (0xc vs 0x10); 2 words differ (first +0x0)
 void func_ov025_020d049c(s32 a0) {
-    func_ov025_020d07b8();
+    ((s32 (*)(...)) func_ov025_020d07b8)(*(s32 *) ((u8 *) a0 + 0x14));
 }
 
 void UnkStruct_ov025_020d00c0::func_v7(s32 a1) {

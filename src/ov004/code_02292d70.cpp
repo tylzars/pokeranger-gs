@@ -37,52 +37,43 @@ s32 func_0208b094(...);
 s32 func_0208b2e8(...);
 s32 _Z19func_ov004_02293480iiP17Unkov004_02293480(...);
 
-// non-matching: size, frame: 4 bytes larger (0x124 vs 0x120); 44 words differ (first +0x4)
-void func_ov004_02292d70(s32 a0, s32 a1) {
-    s32 v1;
-    struct Unkov004_02292d70Y *v2;
-    struct Unkov004_02292d70Z *v3;
-    struct Unkov004_02292d70Z *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unkov004_02292d70Y sp4;
-    struct Unkov004_02292d70X sp12;
-    u8 sp14[20];
-    struct Unkov004_02292d70W sp28;
-    struct Unkov004_02292d70V sp2c;
+struct Unkov004_02292d70Owner {
+    u8 language;
+    u8 favoriteColor;
+    u8 birthMonth;
+    u8 birthDay;
+    u16 nickName[11];
+    u16 nickNameLength;
+    u16 comment[27];
+    u16 commentLength;
+};
 
-    ((s32(*)(...)) OS_GetOwnerInfo)(&sp28);
-    v1 = sp2c.mUnk_16;
-    sp12.mUnk_00 = (sp12.mUnk_00 & ~0xf) | (sp28.mUnk_01 & 0xf);
-    sp12.mUnk_01 = v1;
-    ((s32(*)(...)) MI_CpuCopy8)(&sp2c, sp14, v1 << 1);
-    v2 = &sp4;
-    v3 = (*(struct Unkov004_02292d70Z **) &data_ov004_022f1aa0);
-    v4 = v3;
-    sp12.mUnk_00 = sp12.mUnk_00 & ~0xf0;
-    v2->mUnk_00 = 0;
-    v2->mUnk_02 = 0;
-    *(u16 *) ((u8 *) v2 + 4) = 0;
-    *(u16 *) ((u8 *) v2 + 6) = 0;
-    *(u16 *) ((u8 *) v2 + 8) = 0;
-    *(u16 *) ((u8 *) v2 + 0xa) = 0;
-    *(u16 *) ((u8 *) v2 + 0xc) = 0;
-    v5 = 3;
-    do {
-        v6 = v2->mUnk_00;
-        v7 = v2->mUnk_02;
-        v2++;
-        v5--;
-        v4->mUnk_00 = v6;
-        v4->mUnk_02 = v7;
-        v4++;
-    } while (v5 != 0);
-    v4->mUnk_00 = v2->mUnk_00;
-    *(struct Unkov004_02292d70Z **) ((u8 *) v3 + 0x1b140) = v3 + 16400;
-    if (func_0208b094(*(s32 *) ((u8 *) (*(struct Unkov004_02292d70Z **) &data_ov004_022f1aa0) + 0x1b140), &sp12, a0, a1,
-                      2) != 0) {
-        ((s32(*)(...)) func_020793c0)();
+struct Unkov004_02292d70User {
+    u8 favoriteColor : 4;
+    u8 playerNo : 4;
+    u8 nameLength;
+    u16 name[10];
+};
+
+struct Unkov004_02292d70Zero {
+    u16 v[7];
+};
+
+void func_ov004_02292d70(s32 a0, s32 a1) {
+    struct Unkov004_02292d70Owner v1;
+    struct Unkov004_02292d70User v2;
+
+    ((void (*)(void *)) OS_GetOwnerInfo)(&v1);
+    v2.favoriteColor = v1.favoriteColor;
+    v2.nameLength = v1.nickNameLength;
+    ((void (*)(void *, void *, u32)) MI_CpuCopy8)(v1.nickName, v2.name, v1.nickNameLength << 1);
+    v2.playerNo = 0;
+    struct Unkov004_02292d70Zero v3 = {0};
+    *(struct Unkov004_02292d70Zero *) data_ov004_022f1aa0 = v3;
+    *(u8 **) ((u8 *) data_ov004_022f1aa0 + 0x1b140) = (u8 *) data_ov004_022f1aa0 + 0x10040;
+    if (func_0208b094(*(s32 *) ((u8 *) data_ov004_022f1aa0 + 0x1b140), (struct Unkov004_02292d70X *) &v2, a0, a1, 2) !=
+        0) {
+        ((void (*)(void)) func_020793c0)();
     }
     func_0208b2e8(0x100, 1);
     ((s32(*)(...)) MB_CommSetParentStateCallback)(_Z19func_ov004_02293480iiP17Unkov004_02293480);

@@ -24,6 +24,8 @@ struct Unkov027_020eaca4B_2 {
 
 struct Unkov027_020eaca4B_2 *_Z13func_020010ecii();
 
+u8 data_ov027_020ea9a8[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 void func_ov027_020d2884(s32 a0) {
     struct Unkov027_020eaca4B_2 *v1;
 

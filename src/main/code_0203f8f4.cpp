@@ -11,6 +11,10 @@
 #include "main/code_0203ed84.h"
 #include "unk_virtuals.h"
 
+u8 data_020a4954[4] = "MPK";
+u8 data_020a4958[4] = "MLY";
+u8 data_020a495c[4] = "MLG";
+
 s32 func_0203f8f4(struct Unk0203f8f4Z *a0) {
     s32 v1;
     s32 v3;

@@ -164,6 +164,8 @@ struct Unkov003_020f8188 {
 };
 
 struct Unkov003_020f81bc {
+    Unkov003_020f81bc();
+    ~Unkov003_020f81bc();
     /* 000 */ u8 pad_00[0x1c0];
     /* 1c0 */ s32 mUnk_1c0;
 };
@@ -176,6 +178,7 @@ void func_ov003_020f7904(struct Unkov003_020f7904Y *a0);
 s32 func_ov003_020f79d8(s32 a0);
 s32 func_ov003_020f7ab0(s32 a0);
 s32 func_ov003_020f7ac8(s32 a0);
+s32 func_ov003_020f7ae0(class UnkStruct_ov003_020f79e8 *a0);
 void func_ov003_020f7b88(u8 *a0, s32 a1, s32 a2);
 struct Unk02021700B *func_ov003_020f7ca8(struct Unkov003_020f7ca8 *a0, s32 a1);
 void func_ov003_020f7d28(struct Unkov003_020f7d70 *a0);
@@ -192,4 +195,3 @@ void func_ov003_020f80cc(struct Unkov003_020f80cc *a0, s32 a1, UnkStruct_020edb9
 s32 func_ov003_020f8114(struct Unkov003_020f8084 *a0);
 void func_ov003_020f8140(struct Unkov003_020f8140 *a0);
 void func_ov003_020f8188(struct Unkov003_020f8188 *a0);
-struct Unkov003_020f81bc *func_ov003_020f81bc(struct Unkov003_020f81bc *a0);

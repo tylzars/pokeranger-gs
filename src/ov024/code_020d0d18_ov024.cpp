@@ -15,6 +15,8 @@
 #include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 
+const struct Unkov024_020d1108 data_ov024_020d1108[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};
+
 static inline BOOL func_ov024_020d0d18_inline(const struct Unkov024_020d1108 *r, s16 x, s16 y) {
     if (x >= r->mUnk_00 && x < (s16) (r->mUnk_00 + r->mUnk_04)) {
         if (y >= r->mUnk_02 && y < (s16) (r->mUnk_02 + r->mUnk_06)) {

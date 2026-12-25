@@ -46,7 +46,7 @@ struct Unk020c5ccc_2 {
     /* 0c8 */ u8 pad_c8[0x20];
     /* 0e8 */ struct Unk02070d74_2 mUnk_e8;
     /* 0f8 */ u8 pad_f8[0x18];
-    /* 110 */ s32 mUnk_110;
+    /* 110 */ u32 mUnk_110_0 : 1;
     /* 114 */ s32 mUnk_114;
     /* 118 */ s32 mUnk_118;
     /* 11c */ s32 mUnk_11c;
@@ -99,7 +99,7 @@ struct Unk020c57e0 {
 
 extern struct Unk020c5630_2 data_020c5630;
 extern u8 data_020c5648[];
-extern u8 data_020c5660[0x30];
+extern struct Unk020c5660 data_020c5660[];
 extern struct Unk020c57e0 data_020c57e0;
 extern struct Unk020c5ccc_2 data_020c5ccc[];
 extern u8 data_020c62a0[];
@@ -112,10 +112,13 @@ s32 FS_InitFile();
 s32 InitStrm();
 s32 func_0206fe40();
 
-// non-matching: size, frame: 12 bytes smaller (0xf8 vs 0x104); 51 words differ (first +0x0)
+#pragma optimization_level 2
+
+u8 data_020c62a0[512];
+
 void func_0206f520(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
+    s32 i;
+    s32 j;
     struct Unk020c5ccc_2 *v3;
 
     if (data_020c5630.mUnk_00 != 0) {
@@ -124,23 +127,21 @@ void func_0206f520(s32 a0, s32 a1) {
     }
     data_020c5630.mUnk_00 = 1;
     NNS_FndInitList(sFreeCommandList, 0);
-    for (v1 = 0; v1 < 8; v1++) {
-        NNS_FndAppendListObject(sFreeCommandList, &data_020c5660[v1]);
+    for (i = 0; i < 8; i++) {
+        NNS_FndAppendListObject(sFreeCommandList, &data_020c5660[i]);
     }
     OS_InitMutex(data_020c5648);
-    v2 = 0;
     data_020c5630.mUnk_08 = data_020c62a0;
-    while (v2 < 4) {
-        v3 = &data_020c5ccc[v2];
-        v3->mUnk_110 = v3->mUnk_110 & ~1;
+    for (j = 0; j < 4; j++) {
+        v3 = &data_020c5ccc[j];
+        v3->mUnk_110_0 = 0;
         FS_InitFile(v3->mUnk_5c);
         InitStrm(v3);
-        v3->mUnk_148 = v2;
+        v3->mUnk_148 = j;
         v3->mUnk_124 = 0;
         v3->mUnk_12c = 0;
         v3->mUnk_130 = 0;
         v3->mUnk_120 = 0;
-        v2++;
     }
     func_0206f624(a1);
     func_0206fe40(&data_020c57e0, a0);

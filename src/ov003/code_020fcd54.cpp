@@ -1066,8 +1066,8 @@ s32 func_ov003_020fd4e0(UnkStruct_020fcbec *a0, struct Unkov003_020fd4e0Z *a1) {
 
 extern u8 data_ov003_0211c5f0[];
 
-void func_ov003_020fd504(void **a0) {
-    *a0 = data_ov003_0211c5f0;
+UnkStruct_ov003_020fd504::UnkStruct_ov003_020fd504() {
+    *(void **) this = data_ov003_0211c5f0;
 }
 
 void UnkStruct_020fd504::func_v0(UnkStruct_ov003_0211aa30 *a1) {

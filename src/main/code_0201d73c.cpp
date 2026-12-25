@@ -14,6 +14,11 @@
 #include "main/code_0200b4c0.h"
 #include "code_02069274.h"
 
+u8 data_020a2e78[12] = "WindowInit";
+u8 data_020a2e94[16] = "WindowCharInit";
+u8 data_020a2eb4[16] = "LoadYesNoButton";
+u8 data_020a2ec4[20] = "LoadReleaseButton";
+
 void func_0201d73c(UnkStruct_020b4da4 *a0, s32 a1) {
     func_020089f0((struct Unk020089f0 *) a0->mUnk_98, a1);
     func_020089f0((struct Unk020089f0 *) a0->mUnk_1a0, a1);
@@ -143,23 +148,25 @@ void func_0201da34(s32 a0) {
     func_020091b0(&data_020aa770, 0x1000107);
 }
 
-struct Unk0201dad8Z {
-    /* 00 */ s32 mUnk_00[6];
+struct Unk0201dad8E {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
 };
 
-extern u8 data_02096c28[];
+struct Unk0201dad8T {
+    /* 00 */ struct Unk0201dad8E mUnk_00[2];
+};
+
+extern struct Unk0201dad8T data_02096c28;
 s32 func_0201de40(...);
 
-// non-matching: regs, order: 9 words differ (first +0x8)
 void func_0201dad8(s32 a0) {
-    s32 v1;
     s32 v2;
     s32 v3;
-    u8 spc[24];
 
-    v1 = (s32) spc;
-    *(struct Unk0201dad8Z *) ((u8 *) v1) = *(struct Unk0201dad8Z *) ((u8 *) data_02096c28);
-    v2 = *(s32 *) ((u8 *) v1 + *(s32 *) ((u8 *) a0 + 0x3b4) * 0xc) + 0x14;
+    struct Unk0201dad8T spc = data_02096c28;
+    v2 = spc.mUnk_00[*(s32 *) ((u8 *) a0 + 0x3b4)].mUnk_00 + 0x14;
     *(s32 *) ((u8 *) a0 + 0x538) = 0xf1000;
     *(s32 *) ((u8 *) a0 + 0x53c) = v2 << 0xc;
     if (*(s32 *) ((u8 *) a0 + 0x13b0) == 0) {
@@ -187,9 +194,9 @@ void func_0201dad8(s32 a0) {
             func_0201de40(a0, 0, 0x18, 0xb, 3, 0, 0x11);
             return;
         }
-        if (v3 != 1) {
-            return;
-        }
+    }
+    if (v3 != 1) {
+        return;
     }
     func_0201de40(a0, 0, 0x1b, 0x20, 2, 0, 0x15);
     func_0201de40(a0, 0, 0x1f, 0x20, 1, 0, 0x17);
@@ -452,7 +459,9 @@ struct Unk020aa7d4_3 {
 
 s32 func_0201e56c(...);
 
-// non-matching: regs, order: 15 words differ (first +0x44)
+static inline s32 GetObjCharVramMode() {
+    return (s32) (*(volatile u32 *) 0x4000000 & 0x300010);
+}
 void func_0201dd18(struct Unk0201dd18 *a0) {
     struct Unk020aa7d4_3 *v1;
     s32 v4;
@@ -467,15 +476,16 @@ void func_0201dd18(struct Unk0201dd18 *a0) {
     }
     v1 = ((struct Unk020aa7d4_3 *) &data_020aa7d4);
     if (a0->mUnk_8a8 != 0) {
-        ((s32(*)(...)) func_0200b95c)(&a0->mUnk_780, *(volatile s32 *) 0x4000000 & 0x300010, v1, a0->mUnk_890);
-        ((s32(*)(...)) func_0200b95c)(&a0->mUnk_808, *(volatile s32 *) 0x4000000 & 0x300010,
-                                      (((struct Unk020aa7d4_3 *) &data_020aa7d4)), a0->mUnk_898);
+        func_0200b95c((struct Unk0200b95c *) &a0->mUnk_780, GetObjCharVramMode(), (struct Unk0200b91c *) v1,
+                      (void *) a0->mUnk_890);
+        func_0200b95c((struct Unk0200b95c *) &a0->mUnk_808, GetObjCharVramMode(), (struct Unk0200b91c *) v1,
+                      (void *) a0->mUnk_898);
     }
     struct Unk0201dd18B_2 *v2 = &a0->mUnk_760;
     struct Unk0200b95c_3 *v3 = &a0->mUnk_540;
     v4 = 0;
     for (; v4 < 4; v4++) {
-        ((s32(*)(...)) func_0200b95c)(v3, *(volatile s32 *) 0x4000000 & 0x300010, v1, v2);
+        func_0200b95c((struct Unk0200b95c *) v3, GetObjCharVramMode(), (struct Unk0200b91c *) v1, (void *) v2);
         v2++;
         v3++;
     }
@@ -491,46 +501,41 @@ void func_0201dd18(struct Unk0201dd18 *a0) {
             return;
         }
     }
-    ((s32(*)(...)) func_0200b95c)(&a0->mUnk_4b0, *(volatile s32 *) 0x4000000 & 0x300010, v1, a0->mUnk_538);
+    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_4b0, GetObjCharVramMode(), (struct Unk0200b91c *) v1,
+                  (void *) a0->mUnk_538);
 }
 
-// non-matching: regs, order: 30 words differ (first +0x8)
+// non-matching: regs: 7 words differ (first +0x14)
 void func_0201de40(struct Unk02006d08_2 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+    s32 type;
+    s32 base;
+    s32 h = a4;
+    s32 x = a5;
+    s32 y = a6;
+    s32 i;
 
-    v1 = a0->mUnk_434;
-    switch (v1) {
+    switch (a0->mUnk_434) {
         case 0:
-            v2 = 8;
-            v3 = ((s32(*)(...)) G2_GetBG0ScrPtr)();
+            type = 8;
+            base = ((s32(*)(...)) G2_GetBG0ScrPtr)();
             break;
         case 1:
-            v2 = 9;
-            v3 = ((s32(*)(...)) G2_GetBG1ScrPtr)();
+            type = 9;
+            base = ((s32(*)(...)) G2_GetBG1ScrPtr)();
             break;
         case 2:
-            v2 = 0xa;
-            v3 = ((s32(*)(...)) G2_GetBG2ScrPtr)();
+            type = 0xa;
+            base = ((s32(*)(...)) G2_GetBG2ScrPtr)();
             break;
         case 3:
-            v2 = 0xb;
-            v3 = ((s32(*)(...)) G2_GetBG3ScrPtr)();
+            type = 0xb;
+            base = ((s32(*)(...)) G2_GetBG3ScrPtr)();
             break;
     }
-    v4 = 0;
-    if (a4 <= 0) {
-        return;
+    for (i = 0; i < h; i++) {
+        ((s32(*)(...)) NNS_GfdRegisterNewVramTransferTask)(type, (y + i << 6) + (x << 1),
+                                                           base + ((a2 + i << 6) + (a1 * 0x2)), a3 * 2);
     }
-    v5 = a3 * 0x2;
-    do {
-        ((s32(*)(...)) NNS_GfdRegisterNewVramTransferTask)(v2, (a6 + v4 << 6) + (a5 << 1),
-                                                           v3 + ((a2 + v4 << 6) + (a1 * 0x2)), v5);
-        v4++;
-    } while (v4 < a4);
 }
 
 void func_0201df04(UnkStruct_020b4da4 *a0, struct Unk02026704Y *a1, s32 a2) {

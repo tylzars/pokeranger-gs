@@ -83,6 +83,8 @@ struct Unkov002_02117438_9 {
     /* 53 */ u8 mUnk_53;
 };
 
+char data_020a8c88[8] = "%03d";
+
 void func_02060b20(struct Unk020601d4_3 *a0) {
     struct Unkov002_02117438_9 *v1;
     s32 v2;

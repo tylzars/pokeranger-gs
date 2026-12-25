@@ -19,7 +19,7 @@ struct Unkov000_020d16e8 {
     /* 0c */ u8 mUnk_0c[256];
 }; /* 10c */
 
-extern u8 data_ov000_020d1b2c[];
+extern const u8 data_ov000_020d1b2c[];
 
 s32 func_ov000_020d0d90(s32 a0, s32 a1, s32 a2);
 s32 func_ov000_020d0e9c(void);

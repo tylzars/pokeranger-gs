@@ -55,6 +55,8 @@ struct Unk0204efdc {
 
 class UnkStruct_020bd2ac : public Unk0204efdc {
 public:
+    UnkStruct_020bd2ac();
+    ~UnkStruct_020bd2ac();
     s32 func_0204efd4();
     s32 func_0204eff4();
 };
@@ -68,6 +70,9 @@ public:
     virtual void func_v6(s32 a1, s32 a2);
     virtual void func_v7(s32 a1, s32 a2);
     virtual void func_v8(s32 a1);
+
+    /* 28cc */ struct Unk02040e90B mUnk_28cc;
+    /* 2924 */ s32 mUnk_2924;
 };
 
 extern char data_020a7eb4[];
@@ -89,8 +94,6 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0);
 void func_0204ec14(struct Unk0204e9e8Y *a0);
 void func_0204ed38(struct Unk0204ef24Z *a0);
 void func_0204ef0c(struct Unk0204ef0c *a0, s32 a1);
-void func_0204efc4(void);
-void func_0204efc8(void);
 struct Unk0204efdc *func_0204efcc(struct Unk0204efdc *a0, s32 a1);
 s32 func_0204efd4(struct Unk0204efdc *a0);
 void func_0204efdc(struct Unk0204efdc *a0, s32 a1);

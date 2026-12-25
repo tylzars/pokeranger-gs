@@ -19,6 +19,10 @@
 extern "C" s32 func_02072b8c(s32 a0);
 extern "C" s32 func_02072c5c(s32 a0, s32 a1);
 
+u8 data_020a97f4[8] = "Name";
+u8 data_020a97fc[4] = "Ptr";
+struct Unk02067818 *data_020c21cc;
+
 s32 func_020674b8(s32 *a0, s32 a1, s32 a2, s32 a3) {
     return (s32) (func_02072a60(*a0) >> 20);
 }
@@ -346,8 +350,8 @@ s32 func_02067948(struct Unk02067818 *a0, s32 a1) {
 }
 
 struct Unk020c21d0 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 00 */ volatile u16 mUnk_00;
+    /* 02 */ volatile u16 mUnk_02;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 (*mUnk_08)(...);
 };
@@ -459,52 +463,31 @@ s32 func_02067bb8(s32 (*a0)(), s32 a1) {
     return 1;
 }
 
-// non-matching: order: 16 words differ (first +0x38)
 void func_02067c98(s32 a0, s32 a1) {
-    s32 v1;
-
     s32 (*v3)(...);
+    s32 v1;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+    s32 v2;
 
     v1 = a1 & ~0xffff;
-    s32 v2 = a1 & 0xff;
+    v2 = a1 & 0xff;
     v3 = data_020c21d0.mUnk_08;
     v4 = data_020c21d0.mUnk_04;
     switch (v1) {
         case 0x10000:
-            switch (v2) {
-                case 7:
-                    v5 = data_020c21d0.mUnk_02;
-                    if (v5 != 0) {
-                        v6 = data_020c21d0.mUnk_00;
-                        if (v6 != 0) {
-                            OSi_UnlockVram(data_020c21d0.mUnk_02, data_020c21d0.mUnk_00);
-                            data_020c21d0.mUnk_02 = 0;
-                        }
-                    }
-                    break;
-                case 8:
-                    break;
+            if (v2 == 7) {
+                if (data_020c21d0.mUnk_02 != 0 && data_020c21d0.mUnk_00 != 0) {
+                    OSi_UnlockVram(data_020c21d0.mUnk_02, data_020c21d0.mUnk_00);
+                    data_020c21d0.mUnk_02 = 0;
+                }
             }
             break;
         case 0x20000:
-            switch (v2) {
-                case 0:
-                    v7 = data_020c21d0.mUnk_02;
-                    if (v7 != 0) {
-                        v8 = data_020c21d0.mUnk_00;
-                        if (v8 != 0) {
-                            OSi_UnlockVram(data_020c21d0.mUnk_02, data_020c21d0.mUnk_00);
-                            data_020c21d0.mUnk_02 = 0;
-                        }
-                    }
-                    break;
-                case 1:
-                    break;
+            if (v2 == 0) {
+                if (data_020c21d0.mUnk_02 != 0 && data_020c21d0.mUnk_00 != 0) {
+                    OSi_UnlockVram(data_020c21d0.mUnk_02, data_020c21d0.mUnk_00);
+                    data_020c21d0.mUnk_02 = 0;
+                }
             }
             PXI_SetFifoRecvCallback(0xf, 0);
             break;

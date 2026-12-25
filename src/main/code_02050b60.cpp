@@ -29,7 +29,7 @@ void UnkStruct_020507c0::func_02050b9c() {
     mUnk_1f4 = 0x1000;
 }
 
-s32 UnkStruct_020507c0::func_v2(s32 a1) {
+void UnkStruct_020507c0::func_v2(s32 a1) {
     if (mUnk_1e6 == 4) {
         func_v7();
         return;

@@ -59,6 +59,9 @@ struct Unkov024_020d00c0 {
     /* 6c */ s32 mUnk_6c;
 };
 
+u8 data_ov024_020d11e0[16] = "LoadResource";
+u8 data_ov024_020d1294[44] = {0x50, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x53, 0x65, 0x6c, 0x65, 0x63, 0x74, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 UnkStruct_ov024_020d00c0 *func_ov024_020d00c0(UnkStruct_ov024_020d00c0 *a0) {
     struct Unkov024_020d00c0 *v1 = (struct Unkov024_020d00c0 *) a0;
 

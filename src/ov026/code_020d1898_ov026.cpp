@@ -155,9 +155,8 @@ struct Unkov026_020d1de0Z {
     /* 20 */ s32 mUnk_20;
 };
 
-// non-matching: size: 4 bytes smaller (0x6c vs 0x70); 6 words differ (first +0x10)
 void func_ov026_020d1de0(struct Unkov026_020d1de0Z *a0, s32 a1) {
-    s32 v3 __attribute__((aligned(4)));
+    s32 v3;
     s32 v2;
     s32 v1;
 
@@ -166,18 +165,19 @@ void func_ov026_020d1de0(struct Unkov026_020d1de0Z *a0, s32 a1) {
     if (v1 <= 0) {
         return;
     }
-    while (a1 != a0->mUnk_00[v2]) {
-        v2++;
-        if (v2 >= v1) {
-            return;
+    while (v2 < v1) {
+        if (a1 == a0->mUnk_00[v2]) {
+            for (v3 = v1 - 1; v2 < v3; v3 = a0->mUnk_20 - 1) {
+                a0->mUnk_00[v2] = a0->mUnk_04[v2];
+                v2++;
+            }
+            a0->mUnk_00[v3] = -1;
+            a0->mUnk_20 = a0->mUnk_20 - 1;
+            break;
         }
-    }
-    for (v3 = v1 - 1; v2 < v3; v3 = a0->mUnk_20 - 1) {
-        a0->mUnk_00[v2] = a0->mUnk_04[v2];
         v2++;
     }
-    a0->mUnk_00[v3] = -1;
-    a0->mUnk_20 = a0->mUnk_20 - 1;
+    return;
 }
 
 void func_ov026_020d1e50(struct Unkov026_020d1e50Z *a0) {
@@ -506,6 +506,30 @@ void func_ov026_020d2390(s32 a0, s32 a1) {
         func_ov026_020d2118((struct Unkov026_020d20e0Z *) &v1[a1], (struct Unkov026_020d20e0Z *) &v1[a1 + 1]);
     }
     func_ov026_020d20e0((struct Unkov026_020d20e0Z *) &v1[0xd]);
+}
+
+UnkStruct_020d23ec::UnkStruct_020d23ec() : UnkStruct_ov026_020d00c0(0) {
+    mUnk_23c8 = 3;
+    mUnk_23cc = 3;
+    mUnk_23d8 = 0;
+    mUnk_23ec = 0;
+    mUnk_23f0 = 0;
+    mUnk_23f4 = 0;
+    mUnk_23f8 = 0;
+    mUnk_23fc = 0;
+    mUnk_2400 = 0;
+    mUnk_240c = 0;
+    mUnk_2410 = 0;
+    func_0200a82c(&mUnk_2418);
+    mUnk_2470 = -1;
+    mUnk_2474 = 0;
+    mUnk_2478 = 0;
+    mUnk_247c = 0;
+    mUnk_2480 = 0;
+    MI_CpuFill8(mUnk_23d0, 0, 8);
+    MI_CpuFill8(&mUnk_23dc, 0, 8);
+    MI_CpuFill8(mUnk_23e4, 0, 8);
+    MI_CpuFill8(&mUnk_2404, 0, 8);
 }
 
 s32 func_ov026_020d0120(...);

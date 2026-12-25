@@ -14,7 +14,6 @@
 
 extern struct UnkStruct_0200c704 data_020ab020;
 extern struct UnkStruct_0200cdcc data_020ab240;
-extern UnkStruct_020287f4 data_020b6468;
 extern const s32 data_ov002_0211f9f0[];
 extern UnkStruct_020f80d0 data_ov002_02129914;
 extern UnkStruct_020d3fe4 *data_ov002_021260e0;
@@ -49,7 +48,6 @@ void func_ov002_020edf6c(UnkStruct_020ed9e8 *a, s32 b, s32 c, s32 d, s32 e, s32 
 void func_ov002_020f6cf8(UnkStruct_020f63c8 *a);
 void func_ov002_020f7794(UnkStruct_020f63c8 *a, s32 b, s32 c);
 struct UnkStruct_020f8854 *func_ov002_020f8580(s32 a, s32 b);
-void func_ov002_020f8854(struct UnkStruct_020f8854 *a);
 void func_ov002_020f9d0c(UnkStruct_020f97d4 *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov002_020f9f84(UnkStruct_020f97d4 *a);
 void func_ov002_020fa070(UnkStruct_020f97d4 *a, s32 b);

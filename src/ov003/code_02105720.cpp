@@ -18,6 +18,10 @@
 #include "ov003/code_021018e4.h"
 #include "unk_virtuals.h"
 
+u8 data_ov003_0211cd98[8] = "init";
+u8 data_ov003_0211cda0[8] = "main";
+u8 data_ov003_0211ce70[8] = "main";
+
 class UnkStruct_02065970;
 
 extern "C" s32 _ZN18UnkStruct_0206597013func_02065a80Ei(void *a0, s32 a1);
@@ -60,25 +64,15 @@ s32 func_ov003_02105838(struct Unkov003_02105838 *a0) {
     return v2;
 }
 
-struct Unkov003_02105874 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 extern u8 data_ov003_0211ce08[];
 extern u8 data_ov003_0211d3ec[];
 
-void func_ov003_02105874(struct Unkov003_02105874 *a0) {
-    a0->mUnk_00 = data_ov003_0211ce08;
-    a0->mUnk_08 = data_ov003_0211d3ec;
-    a0->mUnk_0c = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
+Unkov003_02105874::Unkov003_02105874() {
+    mUnk_00 = data_ov003_0211ce08;
+    mUnk_08 = data_ov003_0211d3ec;
+    mUnk_0c = 0;
+    mUnk_14 = 0;
+    mUnk_18 = 0;
 }
 
 struct Unkov002_0210b5bc_46 {
@@ -901,12 +895,12 @@ void func_ov003_02105954(struct Unkov003_02105954A *a0, UnkStruct_0211c94c *a1) 
     func_02026448(&data_020b6468, 5, (u16) b0.z, -1);
 }
 
-void func_ov003_02105a54(void) {}
+Unkov003_02105874::~Unkov003_02105874() {}
 
 extern u8 data_ov003_0211ce54[];
 
-void func_ov003_02105a58(void **a0) {
-    *a0 = data_ov003_0211ce54;
+UnkStruct_ov003_02105a58::UnkStruct_ov003_02105a58() {
+    *(void **) this = data_ov003_0211ce54;
 }
 
 struct Unkov003_020d0b9c_2 {

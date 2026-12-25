@@ -104,6 +104,19 @@ struct Unk020a88c0 {
     /* c */ s32 mUnk_0c;
 };
 
+class UnkStruct_0205eb4c {
+public:
+    ~UnkStruct_0205eb4c();
+    /* 0 */ s32 mUnk_00;
+};
+
+class UnkStruct_0205eb88 {
+public:
+    UnkStruct_0205eb88();
+    ~UnkStruct_0205eb88();
+    /* 0 */ s32 mUnk_00;
+};
+
 extern u8 data_020a8898[];
 extern u8 data_020a88a0[];
 extern struct Unk020a88c0 data_020a88c0[];
@@ -116,10 +129,7 @@ void func_0205eaa0(Unk020bd32c *a0, s32 a1);
 void func_0205eaf0(Unk020bd32c *a0, s32 a1);
 s32 func_0205eb40(Unk020bd32c *a0);
 void func_0205eb48(Unk020bd32c *a0);
-void func_0205eb4c(void);
 void func_0205eb50(void);
-void func_0205eb88(void);
-void func_0205eb8c(void);
 s32 func_0205eb90(void);
 void func_0205ebd4(struct Unk0205ebd4 *a0);
 void func_0205ec58(struct Unk0205ebd4 *a0, s32 a1, s32 a2);

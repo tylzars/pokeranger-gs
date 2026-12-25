@@ -254,11 +254,11 @@ s32 func_ov004_0229d30c(s32 a0, struct Unkov004_0229c698 *a1) {
     return 0;
 }
 
-// non-matching: regs: 1 word differs (first +0x18)
 s32 func_ov004_0229d360(s32 a0, struct Unkov004_0229c698 *a1) {
     u8 sp0[4];
 
-    return ((s32(*)(...)) func_ov004_0229a05c)(a0, sp0) == a1->mUnk_14;
+    s32 v1 = ((s32(*)(...)) func_ov004_0229a05c)(a0, sp0);
+    return v1 == a1->mUnk_14;
 }
 
 struct Unkov004_0229d38cY {

@@ -16,6 +16,9 @@
 #include "main/code_0200da64.h"
 #include "unk_virtuals.h"
 
+u16 data_020a833c[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f, 0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
+s32 data_020a8360[168] = {0x5e9, 0x5ea, 0x5eb, 0x5ec, 0x5ed, 0x5ee, 0x5ef, 0x5f0, 0x5f7, 0x5f1, 0x5f2, 0x5f3, 0x5f4, 0x5f5, 0x5f6, 0x5f8, 0x5f9, 0x5fa, 0x5fb, 0x5fc, 0x5fd, 0x5fe, 0x5ff, 0x600, 0x601, 0x602, 0x603, 0x604, 0x605, 0x606, 0x607, 0x608, 0x609, 0x60a, 0x60b, 0x60c, 0x60d, 0x60e, 0x60f, 0x610, 0x611, 0x612, 0x613, 0x614, 0x615, 0x616, 0x617, 0x618, 0x619, 0x61a, 0x61b, 0x61c, 0x61d, 0x61e, 0x61f, 0x620, 0x621, 0x622, 0x623, 0x624, 0x625, 0x626, 0x627, 0x628, 0x629, 0x62a, 0x62b, 0x62c, 0x62d, 0x62e, 0x62f, 0x630, 0x631, 0x632, 0x633, 0x634, 0x635, 0x636, 0x637, 0x638, 0x639, 0x63a, 0x63b, 0x63c, 0x63d, 0x63e, 0x63f, 0x640, 0x641, 0x642, 0x643, 0x644, 0x649, 0x645, 0x646, 0x647, 0x648, 0x64a, 0x64b, 0x64c, 0x64d, 0x652, 0x64e, 0x64f, 0x650, 0x651, 0x653, 0x654, 0x655, 0x657, 0x659, 0x65a, 0x65b, 0x65c, 0x658, 0x65d, 0x65e, 0x65f, 0x660, 0x661, 0x662, 0x663, 0x664, 0x667, 0x667, 0x668, 0x669, 0x66a, 0x66b, 0x66c, 0x66d, 0x66e, 0x66f, 0x670, 0x671, 0x672, 0x673, 0x674, 0x677, 0x678, 0x675, 0x679, 0x676, 0x67a, 0x67b, 0x67c, 0x67d, 0x67e, 0x67f, 0x680, 0x681, 0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689, 0x68a, 0x68b, 0x68c, 0x68d, 0x68e, 0x690, 0x691, 0x692, 0x693};
+
 void UnkStruct_020524c8::func_v6() {
     mUnk_0c = 0;
     mUnk_08 = 0;
@@ -226,28 +229,26 @@ struct Unk02052bbc {
     /* 04 */ struct Unk02052bbcB *mUnk_04;
 };
 
-// non-matching: regs, order: 10 words differ (first +0x58)
-s32 func_02052bbc(struct Unk02052bbc *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+struct Item_i {
+    s32 mUnk_00;
+    u8 mUnk_04[0x10];
+    s32 mUnk_14;
+    s32 mUnk_18;
+};
 
-    v1 = *(s32 *) ((u8 *) a0 + 4);
-    s32 v2 = v1 + a1 * 0x1c;
-    if (*(s32 *) ((u8 *) v1 + a1 * 0x1c) != 0) {
-        v3 = *(s32 *) ((u8 *) v2 + 0x18);
-        v4 = 1;
-        if (v3 != 5 && v3 != 0) {
-            v4 = 0;
-        }
-        if (v4 == 0) {
+static inline BOOL Idle_i(struct Item_i *p) {
+    return p->mUnk_18 == 5 || p->mUnk_18 == 0;
+}
+
+s32 func_02052bbc(struct Unk02052bbc *a0, s32 a1, s32 a2) {
+    struct Item_i *items = (struct Item_i *) a0->mUnk_04;
+    if (items[a1].mUnk_00 != 0) {
+        if (!Idle_i(&items[a1])) {
             return 0;
         }
-        ((s32(*)(...)) func_02002150)(v2 + 4);
+        ((s32(*)(...)) func_02002150)(items[a1].mUnk_04);
     }
-    v5 = *(s32 *) ((u8 *) ((struct Unk020aa2d4_12 **) &data_020aa2d4));
-    (*(s32(**)(...))((u8 *) *(s32 *) ((u8 *) v5)))(v5, *(s32 *) ((u8 *) a0 + 4) + a1 * 0x1c + 4, a2, 0, 0);
+    data_020aa2d4->func_v0(((struct Item_i *) a0->mUnk_04)[a1].mUnk_04, a2, 0, 0);
     return 0;
 }
 
@@ -284,25 +285,17 @@ struct Unk02052cc4 {
     /* 04 */ struct Unk02052cc4B *mUnk_04;
 };
 
-// non-matching: regs: 21 words differ (first +0x8)
+static inline BOOL Done_i(struct Item_i *p) {
+    return p->mUnk_18 == 5;
+}
 struct Unk02021700B_6 *func_02052cc4(struct Unk02052cc4 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    for (v1 = 0; v1 < 1; v1++) {
-        v2 = *(s32 *) ((u8 *) a0 + 4) + v1 * 0x1c;
-        if (a1 == *(s32 *) ((u8 *) v2 + 0x14)) {
-            if (*(s32 *) ((u8 *) v2) == 0) {
-                v3 = *(s32 *) ((u8 *) v2 + 0x18) == 5;
-                if (v3 != 0) {
-                    *(s32 *) ((u8 *) v2) = 1;
-                }
+    for (s32 i = 0; i < 1; i++) {
+        if (a1 == ((struct Item_i *) a0->mUnk_04)[i].mUnk_14) {
+            if (((struct Item_i *) a0->mUnk_04)[i].mUnk_00 == 0 && Done_i(&((struct Item_i *) a0->mUnk_04)[i])) {
+                ((struct Item_i *) a0->mUnk_04)[i].mUnk_00 = 1;
             }
-            v4 = *(s32 *) ((u8 *) a0 + 4);
-            if (*(s32 *) ((u8 *) v4 + v1 * 0x1c) != 0) {
-                return ((struct Unk02021700B_6 * (*) (...)) func_02021700)(v4 + v1 * 0x1c + 4);
+            if (((struct Item_i *) a0->mUnk_04)[i].mUnk_00 != 0) {
+                return ((struct Unk02021700B_6 * (*) (...)) func_02021700)(((struct Item_i *) a0->mUnk_04)[i].mUnk_04);
             }
         }
     }
@@ -669,20 +662,19 @@ void func_02052f98(struct Unk02052da4_60 *a0) {
     a0->mUnk_198 = 0;
 }
 
-// non-matching: order: 14 words differ (first +0x4)
 void func_02053038(UnkStruct_02052d68 *a0, s32 a1) {
-    a0->mUnk_40 = 0;
-    a0->mUnk_40 |= 1;
-    a0->mUnk_48 = a0->mUnk_42 = 0;
-    a0->mUnk_44 = 0;
-    a0->mUnk_4c = 0;
-    a0->mUnk_5c = 0;
     if (a1 == 0xffff) {
         a1 = 1;
     }
+    a0->mUnk_42 = 0;
+    a0->mUnk_40 = 1;
+    a0->mUnk_44 = 0;
+    a0->mUnk_48 = 0;
+    a0->mUnk_4c = 0;
+    a0->mUnk_5c = 0;
+    a0->mUnk_60 = 0;
     a0->mUnk_0c = a1;
     a0->mUnk_180 = (Unk02053650 *) (((UnkVirtuals *) a0)->func_v14(a1));
-    a0->mUnk_60 = 0;
     a0->mUnk_85 = 0;
     if (a0->mUnk_0c == 0) {
         return;
@@ -690,17 +682,16 @@ void func_02053038(UnkStruct_02052d68 *a0, s32 a1) {
     ((s32(*)(...)) func_0205341c)(a0, a0->mUnk_180, 1);
 }
 
-// non-matching: regs, order: 23 words differ (first +0x4)
 void func_020530b4(UnkStruct_02052d68 *a0, s32 a1) {
-    a0->mUnk_40 = 1;
+    if (a1 == 0xffff) {
+        a1 = 1;
+    }
     a0->mUnk_42 = 0;
+    a0->mUnk_40 = 1;
     a0->mUnk_44 = 0;
     a0->mUnk_48 = 0;
     a0->mUnk_4c = 0;
     a0->mUnk_5c = 0;
-    if (a1 == 0xffff) {
-        a1 = 1;
-    }
     a0->mUnk_60 = 0;
     a0->mUnk_0c = a1;
     a0->mUnk_180 = (Unk02053650 *) (((UnkVirtuals *) a0)->func_v14(a1));

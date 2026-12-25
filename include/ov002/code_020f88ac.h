@@ -44,6 +44,7 @@ struct Unk020f88acH {
 
 class UnkStruct_020f8854 {
 public:
+    ~UnkStruct_020f8854();
     BOOL func_ov002_020f88ac(const Unk020031ac *a, const Unk020031ac *b, s32 c, s32 d, Unk020031ac *e, s32 *f,
                              Unk020031ac *g, s32 h);
     BOOL func_ov002_020f94d4(const Unk020031ac *a, const Unk020031ac *b, s32 c, const Unk020031ac *d, s32 *e,
@@ -60,4 +61,7 @@ public:
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
+    /* 2c */ u8 pad_2c[0x4];
+    /* 30 */ void *mUnk_30;
+    /* 34 */ void *mUnk_34;
 };

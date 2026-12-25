@@ -13,7 +13,7 @@ public:
         return (mUnk_271 & 0x10) != 0;
     }
 
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
 
     /* 26c */ u8 pad_26c[0x5];
     /* 271 */ u8 mUnk_271;

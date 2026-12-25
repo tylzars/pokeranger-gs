@@ -139,6 +139,8 @@ struct Unkov032_020d00c0Z {
 
 extern u8 data_ov032_020d150c[];
 
+u8 data_ov032_020d150c[12] = "c%03d_start";
+
 // non-matching: size: 12 bytes larger (0x1ac vs 0x1a0); 48 words differ (first +0x8)
 void func_ov032_020d00c0(struct Unkov032_020d00c0Z *a0) {
     s32 v1;
@@ -287,7 +289,7 @@ void UnkStruct_020d154c::func_v12() {
     if (mUnk_14 < 0) {
         return;
     }
-    func_0201da34((s32) data_020b4da4);
+    func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
 }
 
@@ -429,7 +431,7 @@ void UnkStruct_020d154c::func_v7(s32 a1) {
     if (*(s32 *) ((u8 *) this + 0x14) < 0) {
         return;
     }
-    func_0201d6b4((struct Unk0201d6b4 *) ((s32) data_020b4da4));
+    func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
 }
 
 struct Unkov032_020d0840Z {
@@ -521,7 +523,7 @@ void func_ov032_020d09f4(struct Unkov032_020d09f4 *a0) {
     a0->mUnk_4230[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[1];
     a0->mUnk_4230[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc[2];
     a0->mUnk_4234 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
-    func_0201c65c(data_020b4da4, 1, 0, 1);
+    func_0201c65c(&data_020b4da4, 1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
     data_020b617c.func_02021c8c();

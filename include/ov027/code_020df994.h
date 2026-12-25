@@ -70,6 +70,7 @@ struct Unkov027_020e16e0 {
 
 struct Unkov027_020dec64 {
     Unkov027_020dec64() : mUnk_00(0), mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
+    Unkov027_020dec64(s32 a) {}
     Unkov027_020dec64(const Unkov027_020dec64 &a);
 
     /* 0 */ s32 **mUnk_00;
@@ -207,6 +208,15 @@ struct Unkov027_020e4408Y {
 
 struct Unkov027_020dfe50 {
     Unkov027_020dfe50() : mUnk_00(0), mUnk_04(0), mUnk_08(Unkov027_020e1254()) {}
+    Unkov027_020dfe50(s32 a) : mUnk_00(a), mUnk_08(a) {
+        Unkov027_020dfe50 *c = this;
+
+        c->mUnk_04 = 0;
+        c->mUnk_08.mUnk_00 = 0;
+        c->mUnk_08.mUnk_04 = 0;
+        c->mUnk_08.mUnk_08 = 0;
+        c->mUnk_08.mUnk_0c = 0;
+    }
 
     Unkov027_020e0ef8 func_ov027_020e0ef8(s32 a1);
     Unkov027_020e4408Y func_ov027_020e52d0(u32 a1);
@@ -222,6 +232,11 @@ struct Unkov027_020dfe50 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ struct Unkov027_020dec64 mUnk_08;
+};
+
+struct Unkov027_020dfef4 : public Unkov027_020dfe50 {
+    Unkov027_020dfef4() : Unkov027_020dfe50(0) {}
+    ~Unkov027_020dfef4();
 };
 
 extern u32 data_ov027_020eaaa0;
@@ -260,7 +275,6 @@ static inline s32 **func_ov027_020e0b54_inline(s32 *const *a, s32 *const *b, s32
 }
 
 void func_ov027_020df994(struct Unkov027_020dfe50 *a0, u32 a1);
-UnkStruct_020dae58 *func_ov027_020dfef4(UnkStruct_020dae58 *a0);
 void func_ov027_020dff90(u8 *a0);
 void func_ov027_020dffa0(struct Unkov027_020dec64 *a0, u32 a1);
 void func_ov027_020e00fc(struct Unkov027_020dec64 *a0, s32 *const &a1);

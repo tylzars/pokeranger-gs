@@ -12,6 +12,12 @@
 #include "main/code_0205c000.h"
 #include "code_0226c0a4.h"
 
+u8 data_ov027_020eac14[16] = "%s %04d%s%04d";
+u8 data_ov027_020eac24[4] = {0x2d, 0, 0, 0};
+u8 data_ov027_020eac28[8] = {0x25, 0x73, 0x20, 0x25, 0x73, 0, 0, 0};
+u8 data_ov027_020eac30[8] = "%s %05d";
+s32 data_ov027_020eac38 = 3;
+
 void func_ov027_020e8844(struct Unkov027_020e8844Z *a0, s32 a1) {
     void *v1;
 

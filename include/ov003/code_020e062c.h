@@ -74,3 +74,4 @@ s32 func_ov003_020e0c80(struct Unkov003_020e0c80Y *a0);
 s32 func_ov003_020e0cdc(struct Unkov003_020dd790 *a0);
 void func_ov003_020e0ebc(struct Unkov003_020dd790 *a0);
 void func_ov003_020e0a64(UnkStruct_020dcb58 *a0);
+UnkStruct_020dcb58 *func_ov003_020e0be4(UnkStruct_020dcb58 *a0, s32 a1);

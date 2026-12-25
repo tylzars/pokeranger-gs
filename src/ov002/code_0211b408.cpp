@@ -833,13 +833,13 @@ s32 func_ov002_0211ba40(void) {
     if ((u32) (v3->mUnk_00[v4] << 0xf) >> 0x1f != 0 || (u32) (v2->mUnk_3a0 << 0x1d) >> 0x1f != 0) {
         v5 &= ~2;
     }
-    func_ov002_020eb058(&data_ov002_0212981c, 1, v5);
+    func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, 1, v5);
     v2->mUnk_3a0 = (v2->mUnk_3a0 & ~1) | 7;
     return 0;
 }
 
 void func_ov002_0211bb00(void) {
-    func_ov002_020eb1e8((struct Unk02012f04B *) ((s32) &data_ov002_0212981c));
+    func_ov002_020eb1e8((struct Unk02012f04B *) ((s32) (struct UnkStruct_020eb058 *) &data_ov002_0212981c));
 }
 
 // non-matching: regs: 18 words differ (first +0xa0)
@@ -874,7 +874,7 @@ s32 func_ov002_0211bb14(s32 *a0) {
     if ((u32) (v3->mUnk_00[v4] << 0xf) >> 0x1f == 0 && (u32) (v7->mUnk_3a0 << 0x1d) >> 0x1f == 0) {
         v5 &= ~2;
     }
-    func_ov002_020eb058(&data_ov002_0212981c, 0, v5);
+    func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, 0, v5);
     if ((v2 & 1) != 0) {
         v8 = &data_020bd32c;
         v9 = (Unkov026_020df464_12 *) (v8->mUnk_00);

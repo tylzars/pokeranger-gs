@@ -1,9 +1,17 @@
 #include "types.h"
 #include "code_020858dc.h"
 #include "code_02085d68.h"
+#include "code_02085854.h"
+#include "code_02085c18.h"
+#include "code_02085380.h"
+#include "code_020854c0.h"
+#include "code_0208cacc.h"
 #include "code_02275a28.h"
 #include "code_02078944.h"
 #include "ov004/code_02272790.h"
+
+const u8 data_ov004_022acc14[4] = {0x21, 0x53, 0x44, 0x57};
+u8 data_ov004_022ef354[4];
 
 s32 func_ov004_0226f19c(s32 a0) {
     s32 v1;
@@ -16,14 +24,12 @@ s32 func_ov004_0226f19c(s32 a0) {
 }
 
 typedef s32 (*FN)();
-extern u8 data_ov004_022acc14[];
+extern const u8 data_ov004_022acc14[];
 extern u8 data_ov004_022ef354[];
 s32 DC_InvalidateRange();
 s32 MI_CpuCopy8();
 s32 _Z13func_02067e0cP12Unk02067e0cZPhj();
 s32 func_02068078();
-s32 MATHi_CRC16UpdateRev();
-s32 MATH_CalcCRC16();
 s32 MI_CpuFill8();
 
 // non-matching: size, frame: 4 bytes smaller (0x2e8 vs 0x2ec); 117 words differ (first +0x0)
@@ -190,6 +196,25 @@ struct Unkov004_022ef354_2 {
     /* 1c96 */ struct Unk02067e0c_3 mUnk_1c96;
 };
 
+s32 func_ov004_0226f4a8(struct Unkov004_022ef354_2 *a0, void (*a1)(), u16 a2, s32 a3) {
+    s32 v1;
+
+    if (a1 == 0) {
+        return -1;
+    }
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354) = a0;
+    MI_CpuFill8((*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354), 0, func_ov004_0226f49c());
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a90 = 0;
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a94 = 0;
+    MATHi_CRC16InitTableRev(&(*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a96, 0xa001);
+    v1 = func_02085864((struct Unkov027_020d03acB *) (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354),
+                       (void (*)(...)) a1, a2, a3);
+    if (v1 == 2) {
+        v1 = 0;
+    }
+    return v1;
+}
+
 s32 func_ov004_0226f540(s32 a0) {
     s32 v1;
 
@@ -199,6 +224,29 @@ s32 func_ov004_0226f540(s32 a0) {
     (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a90 = 3;
     (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354) = 0;
     v1 = ((s32(*)()) WM_End)(a0);
+    if (v1 == 2) {
+        v1 = 0;
+    }
+    return v1;
+}
+
+s32 func_ov004_0226f580(void (*a0)()) {
+    s32 v1;
+
+    if (a0 == 0) {
+        return -1;
+    }
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300.mUnk_00 =
+        &(*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_f00;
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300.mUnk_04 = 0x400;
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300.mUnk_06 = WM_GetAllowedChannel();
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300.mUnk_08 = WM_GetDispersionScanPeriod();
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300.mUnk_10 = 1;
+    MI_CpuFill8((*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300.mUnk_0a, 0xff, 6);
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1344 = (s32(*)()) a0;
+    (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a90 = 1;
+    v1 = func_02085c18((WirelessMessageCallback) func_ov004_0226f1b0,
+                       (ScanExParam *) &(*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1300);
     if (v1 == 2) {
         v1 = 0;
     }
@@ -225,7 +273,19 @@ struct Unkov004_0226f680 {
     /* 06 */ u8 mUnk_06[0x72];
 };
 
-s32 func_ov004_0226f680();
+s32 func_ov004_0226f680(s32 a0, struct Unkov004_0226f680 *a1) {
+    if ((*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a90 != 2) {
+        return -1;
+    }
+    if (a0 < 0 || a0 >= (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a88) {
+        return -1;
+    }
+    MI_CpuFill8(a1, 0, 0x78);
+    a1->mUnk_00 = 1;
+    a1->mUnk_04 = (*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1a48[a0];
+    MI_CpuCopy8(&(*(struct Unkov004_022ef354_2 **) &data_ov004_022ef354)->mUnk_1348.mUnk_00[a0], a1->mUnk_06, 0x70);
+    return 0;
+}
 
 // non-matching: size: 4 bytes larger (0xa8 vs 0xa4); 10 words differ (first +0x30)
 s32 func_ov004_0226f71c(struct Unkov004_0226f680 *a0) {
@@ -292,15 +352,14 @@ struct Unkov004_0226f830Z {
     /* 08 */ u8 mUnk_08[0x4];
 };
 
-s32 func_ov004_0226f4a8();
-s32 func_ov004_0226fc14();
+void func_ov004_0226fc14();
 s32 func_ov004_0226f580();
-s32 func_ov004_0226fc28();
+void func_ov004_0226fc28();
 s64 _ll_udiv();
-s32 func_ov004_0226fc3c();
+void func_ov004_0226fc3c();
 s32 func_ov004_0226fbe0();
-s32 func_ov004_0226fc50();
-s32 func_ov004_0226fc64();
+void func_ov004_0226fc50();
+void func_ov004_0226fc64();
 
 // non-matching: size: 16 bytes larger (0x348 vs 0x338); 54 words differ (first +0x14)
 s32 func_ov004_0226f830(s32 a0) {
@@ -495,6 +554,26 @@ s32 func_ov004_0226fbe0(u8 *a0) {
         }
     }
     return 1;
+}
+
+void func_ov004_0226fc14(void) {
+    data_ov004_022ef358.mUnk_08 = 2;
+}
+
+void func_ov004_0226fc28(void) {
+    data_ov004_022ef358.mUnk_08 = 4;
+}
+
+void func_ov004_0226fc3c(void) {
+    data_ov004_022ef358.mUnk_08 = 7;
+}
+
+void func_ov004_0226fc50(void) {
+    data_ov004_022ef358.mUnk_08 = 9;
+}
+
+void func_ov004_0226fc64(void) {
+    data_ov004_022ef358.mUnk_08 = 0xb;
 }
 
 struct Unkov004_022b01f8B_2 {

@@ -494,7 +494,6 @@ void func_02032f8c(UnkStruct_0202cce0 *a0, s32 a1, struct Unk02032f8cB *a2, s32 
     a0->mUnk_1c8[a1] = a0->mUnk_1dc[a1] = 0x10;
 }
 
-// non-matching: size: 4 bytes smaller (0x8c vs 0x90); 7 words differ (first +0x24)
 s32 UnkStruct_02032458::func_v2(s32 a1, struct Unk020291bcB *a2) {
     struct Unk020291bcB v1 __attribute__((aligned(4)));
 
@@ -508,9 +507,19 @@ s32 UnkStruct_02032458::func_v2(s32 a1, struct Unk020291bcB *a2) {
     reg_G3_MTX_TRANS = v1.mUnk_00;
     reg_G3_MTX_TRANS = v1.mUnk_04;
     reg_G3_MTX_TRANS = a1 + mUnk_58;
-    if (mUnk_10 == 0) {
+    switch (mUnk_10) {
+    case 0:
         UnkStruct_0202902c::func_v18(1, -1);
         func_02032b74(0);
+        break;
+    case 1:
+        break;
+    case 2:
+    case 3:
+    case 4:
+        break;
+    case 7:
+        break;
     }
     return mUnk_58;
 }

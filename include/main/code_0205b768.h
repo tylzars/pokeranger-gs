@@ -98,7 +98,7 @@ struct Unk020bd320A {
     /* 0024 */ s32 mUnk_24;
     /* 0028 */ s32 mUnk_28;
     /* 002c */ u16 mUnk_2c;
-    /* 002e */ u8 mUnk_2e;
+    /* 002e */ s8 mUnk_2e;
     /* 002f */ u8 pad_2f[0x1];
     /* 0030 */ u16 mUnk_30;
     /* 0032 */ u16 mUnk_32;
@@ -186,7 +186,7 @@ struct Unk020bd320 {
     /* 10 */ s32 mUnk_10;
 };
 
-extern struct Unk0209c50c data_0209c50c;
+extern const struct Unk0209c50c data_0209c50c;
 extern s8 *data_020a8890[];
 extern struct Unk020bd320 data_020bd320;
 

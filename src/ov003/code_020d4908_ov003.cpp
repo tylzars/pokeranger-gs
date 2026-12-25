@@ -15,6 +15,8 @@
 #include "ov003/code_020d0c58.h"
 #include "ov003/code_02105c30.h"
 
+s32 data_ov003_0211abac[31] = {0, 1, 3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xa, 1, 3, 5, 3, 1, 2, 3, 1, 3, 1, 0xa, 1, 1};
+
 void func_ov003_020d4908(struct Unk0205b1f8 *a0, s32 a1) {
     struct UnkStruct_020d4908 *p = (struct UnkStruct_020d4908 *) a0;
 
@@ -186,7 +188,7 @@ void func_ov003_020d4e5c(struct Unk0205b1f8 *a0) {
     func_ov003_020d4d38(a0, 1, 0);
 }
 
-void UnkStruct_020ee588::func_v4() {
+void UnkStruct_ov003_020ee588::func_v4() {
     s32 v1;
     s32 v2;
 
@@ -198,11 +200,11 @@ void UnkStruct_020ee588::func_v4() {
     mUnk_20 = mUnk_20 + mUnk_18;
 }
 
-void UnkStruct_020ee588::func_v5() {
+void UnkStruct_ov003_020ee588::func_v5() {
     func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) this);
 }
 
-s32 UnkStruct_020ee588::func_v2(s32 a1, struct Unk020291bcB *a2) {
+s32 UnkStruct_ov003_020ee588::func_v2(s32 a1, struct Unk020291bcB *a2) {
     s32 v1;
     s32 v2;
 
@@ -238,11 +240,6 @@ void func_ov003_020d4f24(struct Unkov003_020d4f24 *a0, FN **a1) {
         return;
     }
     ((UnkVirtuals *) a1)->func_v0();
-}
-
-s32 func_ov003_020d4fa8(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
 }
 
 static inline struct Unkov003_020dd790 *func_ov003_020d4fc0_inline() {

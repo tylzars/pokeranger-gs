@@ -5,6 +5,13 @@
 #include "code_02085f5c.h"
 #include "code_02085048.h"
 #include "code_020861fc.h"
+#include "code_02086264.h"
+#include "code_020873dc.h"
+#include "code_02085aec.h"
+#include "code_02085794.h"
+#include "code_020858dc.h"
+#include "code_02085720.h"
+#include "code_020792f0.h"
 
 struct Unkov004_022f2d06_15 {
     /* 00 */ u16 mUnk_00;
@@ -17,54 +24,74 @@ struct Unkov027_020da6d8_2 {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unkov027_020da840 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct Unk020da840B {
+    u32 mUnk_00_0 : 8;
+    u32 mUnk_00_8 : 4;
+    u32 mUnk_00_12 : 4;
+    u32 mUnk_00_16 : 16;
 };
 
-struct Unkov027_020da6d8_2 *func_ov027_020da6d8();
-s32 func_ov027_020da7bc();
-s32 GetCRC16();
-s32 func_ov027_020da7b4();
-struct Unkov004_022f2d06_15 *MI_CpuCopy8();
-s32 _Z19func_ov027_020daaa0P17Unkov027_020da9fc();
-s32 func_ov027_020da7e0();
+struct Unk020da840C {
+    struct Unk020da840B mUnk_00;
+    struct Unk020da840B mUnk_04;
+};
 
-// non-matching: size: 24 bytes smaller (0x1a4 vs 0x1bc); 53 words differ (first +0x24)
-void func_ov027_020da840(struct Unkov027_020da840 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    struct Unkov027_020da6d8_2 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+struct Unkov027_020da9fc {
+    /* 00 */ struct Unk020da840B mUnk_00;
+    /* 04 */ struct Unk020da840B mUnk_04;
+    /* 08 */ u32 mUnk_08_0 : 8;
+    /* 09 */ u32 mUnk_08_8 : 8;
+    /* 0a */ u32 mUnk_08_16 : 16;
+    /* 0c */ u32 mUnk_0c_0 : 8;
+    /* 0d */ u32 mUnk_0c_8 : 24;
+    /* 10 */ s32 mUnk_10;
+};
+
+struct Unk020da840C *func_ov027_020da6d8();
+s32 func_ov027_020da7bc();
+u32 GetCRC16();
+s32 func_ov027_020da7b4();
+void *MI_CpuCopy8();
+void _Z19func_ov027_020daaa0P17Unkov027_020da9fc();
+s32 func_ov027_020da7e0(u32 a0, u32 a1, s32 *a2);
+
+void func_ov027_020da840(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3, s32 a4) {
+    struct Unk020da840C *v1;
+    u8 v2;
 
     v1 = func_ov027_020da6d8();
-    v2 = (a0->mUnk_00 & ~0xff) | (u8) v1->mUnk_00 & 0xff;
-    a0->mUnk_00 = v2;
-    v3 = (v2 & ~0xf00) | (u32) ((u32) (v1->mUnk_00 << 0x14) >> 0x1c << 0x1c) >> 0x14;
-    a0->mUnk_00 = v3;
-    a0->mUnk_00 = (v3 & ~0xf000) | (u16) ((u32) (v1->mUnk_00 << 0x10) >> 0x1c << 0xc);
-    a0->mUnk_00 = (u16) func_ov027_020da7bc() << 0x10 | (u16) a0->mUnk_00;
-    v4 = (a0->mUnk_04 & ~0xff) | (u8) v1->mUnk_04 & 0xff;
-    a0->mUnk_04 = v4;
-    v5 = (v4 & ~0xf00) | (u32) ((u32) (v1->mUnk_04 << 0x14) >> 0x1c << 0x1c) >> 0x14;
-    a0->mUnk_04 = v5;
-    v6 = a4 & 0xff;
-    a0->mUnk_04 = (u16) ((v5 & ~0xf000) | (u16) ((u32) (v1->mUnk_04 << 0x10) >> 0x1c << 0xc));
-    a0->mUnk_08 = ((a0->mUnk_08 & ~0xff) | v6) & ~0xff00 | (u16) (a3 << 8);
-    a0->mUnk_08 = (GetCRC16(0, a1, a2) << 0x10) | (u16) a0->mUnk_08;
-    a0->mUnk_0c = ((a0->mUnk_0c & ~0xff) | (func_ov027_020da7b4() & 0xff)) & 0xff | (a2 << 8);
+    a0->mUnk_00.mUnk_00_0 = v1->mUnk_00.mUnk_00_0;
+    a0->mUnk_00.mUnk_00_8 = v1->mUnk_00.mUnk_00_8;
+    a0->mUnk_00.mUnk_00_12 = v1->mUnk_00.mUnk_00_12;
+    a0->mUnk_00.mUnk_00_16 = (u16) func_ov027_020da7bc();
+    a0->mUnk_04.mUnk_00_0 = v1->mUnk_04.mUnk_00_0;
+    a0->mUnk_04.mUnk_00_8 = v1->mUnk_04.mUnk_00_8;
+    v2 = a4;
+    a0->mUnk_04.mUnk_00_12 = v1->mUnk_04.mUnk_00_12;
+    a0->mUnk_04.mUnk_00_16 = 0;
+    a0->mUnk_08_0 = v2;
+    a0->mUnk_08_8 = a3;
+    a0->mUnk_08_16 = GetCRC16(0, a1, a2);
+    a0->mUnk_0c_0 = func_ov027_020da7b4();
+    a0->mUnk_0c_8 = a2;
     if (a2 != 0) {
-        MI_CpuCopy8(a1, (u8 *) a0 + (u8) a0->mUnk_0c, a2);
+        MI_CpuCopy8(a1, (u8 *) a0 + a0->mUnk_0c_0, a2);
     }
     _Z19func_ov027_020daaa0P17Unkov027_020da9fc(a0);
-    if ((u32) (v1->mUnk_00 << 0x10) >> 0x1c != 1) {
+    if (v1->mUnk_00.mUnk_00_12 == 1) {
+        func_ov027_020da7e0(a0->mUnk_00.mUnk_00_16, a2 + a0->mUnk_0c_0 - 4, (s32 *) &a0->mUnk_04);
+    }
+}
+
+void func_ov027_020da9fc(struct Unkov027_020da9fc *a0) {
+    u32 v1;
+
+    func_ov027_020da6d8();
+    if (a0->mUnk_00.mUnk_00_12 != 1) {
         return;
     }
-    func_ov027_020da7e0(a0->mUnk_00 >> 0x10, a2 + (u8) a0->mUnk_0c - 4, &a0->mUnk_04);
+    v1 = func_ov027_020da7e0(a0->mUnk_00.mUnk_00_16, 0xc, (s32 *) &a0->mUnk_04);
+    func_ov027_020da7e0(v1, a0->mUnk_0c_0 + a0->mUnk_0c_8 - 0x10, &a0->mUnk_10);
 }
 
 struct Unkov027_020da9fc_2 {
@@ -74,20 +101,6 @@ struct Unkov027_020da9fc_2 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
-
-// non-matching: size, frame: 4 bytes smaller (0x4c vs 0x50); 18 words differ (first +0x0)
-void func_ov027_020da9fc(struct Unkov027_020da9fc_2 *a0) {
-    u32 v1;
-    u32 v2;
-
-    func_ov027_020da6d8();
-    v1 = a0->mUnk_00;
-    if ((u32) (v1 << 0x10) >> 0x1c != 1) {
-        return;
-    }
-    v2 = a0->mUnk_0c;
-    func_ov027_020da7e0(func_ov027_020da7e0(v1 >> 0x10, 0xc, &a0->mUnk_04), (v2 >> 8) + (u8) v2 - 0x10, &a0->mUnk_10);
-}
 
 s32 func_ov027_020daa4c(struct Unkov027_020da9fc_2 *a0) {
     u32 v1;
@@ -131,6 +144,10 @@ struct Unk02078118_6 {
     /* b95 */ u8 mUnk_b95;
     /* b96 */ u8 pad_b96[0x2];
 };
+
+void _Z19func_ov027_020daa80i() {}
+
+void _Z19func_ov027_020daa84i() {}
 
 void func_ov027_020daa88(s32 a0) {
     DC_InvalidateRange(a0, 0xc0);
@@ -263,7 +280,49 @@ struct Unkov027_020daba4Z *func_ov027_020da634();
 s32 func_ov027_020da6d0();
 s32 WM_SetParentParameter();
 s32 _Z19func_ov027_020d8e04P17Unkov027_020d8e04();
-s32 _Z19func_ov027_020daa80i();
+void _Z19func_ov027_020daa80i();
+
+void _Z19func_ov027_020daaa0P17Unkov027_020da9fc() {}
+
+s32 _Z19func_ov027_020d8ca4P17Unkov027_020d8ca4();
+s32 _Z19func_ov027_020d8cc8P17Unkov027_020d8cc8();
+s32 _Z19func_ov027_020d8d24P17Unkov027_020d8d24();
+s32 _Z19func_ov027_020d8d78P17Unkov027_020d8d78();
+s32 _Z19func_ov027_020da548v();
+
+s32 _Z19func_ov027_020daaa4Pvit(void *a0, s32 a1, u16 a2) {
+    if (WM_SetMPDataToPortEx((WMCallback) _Z19func_ov027_020d8ca4P17Unkov027_020d8ca4, 0, a0, a1, a2,
+                             _Z19func_ov027_020da548v(), 2) == 2) {
+        return 1;
+    }
+    _Z19func_ov027_020daa80i();
+    return 0;
+}
+
+s32 _Z19func_ov027_020dab10v(void) {
+    if (func_02085720((WirelessMessageCallback) _Z19func_ov027_020d8cc8P17Unkov027_020d8cc8) == 2) {
+        return 1;
+    }
+    _Z19func_ov027_020daa80i();
+    return 0;
+}
+
+s32 _Z19func_ov027_020dab38v(void) {
+    if (WM_Disable((WirelessMessageCallback) _Z19func_ov027_020d8d24P17Unkov027_020d8d24) == 2) {
+        return 1;
+    }
+    _Z19func_ov027_020daa80i();
+    func_020793c0();
+    return 0;
+}
+
+s32 _Z19func_ov027_020dab64i(s32 a0) {
+    if (WM_MeasureChannel((WMCallback) _Z19func_ov027_020d8d78P17Unkov027_020d8d78, 3, 0x11, (u16) a0, 0x1e) == 2) {
+        return 1;
+    }
+    _Z19func_ov027_020daa80i();
+    return 0;
+}
 
 s32 func_ov027_020daba4(void) {
     struct Unkov027_020eaa60_3 *v1;
@@ -292,6 +351,18 @@ s32 func_ov027_020dabf8(void) {
 }
 
 s32 _Z19func_ov027_020d9358P17Unkov027_020d9358();
+
+s32 _Z19func_ov027_020d92b8P17Unkov027_020d9168();
+void *_Z19func_ov027_020da558v();
+
+s32 _Z19func_ov027_020dac20v(void) {
+    if (WM_StartScan((WirelessMessageCallback) _Z19func_ov027_020d92b8P17Unkov027_020d9168,
+                     (ScanParam *) _Z19func_ov027_020da558v()) == 2) {
+        return 1;
+    }
+    _Z19func_ov027_020daa80i();
+    return 0;
+}
 
 s32 func_ov027_020dac50(void) {
     if (((s32(*)()) WM_EndScan)(_Z19func_ov027_020d9358P17Unkov027_020d9358) == 2) {
@@ -371,5 +442,36 @@ s32 func_ov027_020dadac(void) {
         return 1;
     }
     ((s32(*)()) _Z19func_ov027_020daa80i)();
+    return 0;
+}
+
+s32 _Z19func_ov027_020d99c4P15WirelessMessage();
+s32 _Z19func_ov027_020d9a00P15WirelessMessage();
+s32 _Z19func_ov027_020d9a78P15WirelessMessage();
+
+s32 _Z19func_ov027_020dadd4v(void) {
+    if (WM_PowerOff((WirelessMessageCallback) _Z19func_ov027_020d99c4P15WirelessMessage) == 2) {
+        return 1;
+    }
+    _Z19func_ov027_020daa80i();
+    func_020793c0();
+    return 0;
+}
+
+s32 _Z19func_ov027_020dae00v(void) {
+    if (WM_Reset((WMCallback) _Z19func_ov027_020d9a00P15WirelessMessage) == 2) {
+        return 1;
+    }
+    _Z19func_ov027_020daa80i();
+    func_020793c0();
+    return 0;
+}
+
+s32 _Z19func_ov027_020dae2cv(void) {
+    if (WM_End((WMCallback) _Z19func_ov027_020d9a78P15WirelessMessage) == 2) {
+        return 1;
+    }
+    _Z19func_ov027_020daa80i();
+    func_020793c0();
     return 0;
 }

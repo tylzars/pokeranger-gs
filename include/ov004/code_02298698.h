@@ -48,7 +48,7 @@ struct Unkov004_022f1b28 {
     /* 3c */ TaskEntry *mUnk_3c;
 };
 
-extern u8 data_ov004_022aff18[];
+extern const u8 data_ov004_022aff18[];
 extern struct Unkov004_022f1b28 *data_ov004_022f1b28;
 void func_ov004_02298698(void);
 void func_ov004_022986a8(void);

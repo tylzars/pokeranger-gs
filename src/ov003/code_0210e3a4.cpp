@@ -8,6 +8,8 @@
 #include "ov003/code_02105720.h"
 #include "ov003/code_0210c32c.h"
 
+s8 data_ov003_0211d404[8] = "descent";
+
 static inline BOOL func_ov003_0210e3a4_inline(struct Unkov003_0210e3a4C *a0, s32 a1) {
     return (a0->mUnk_cd0 & a1) != 0;
 }

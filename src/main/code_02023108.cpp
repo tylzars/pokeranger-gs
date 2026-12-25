@@ -540,11 +540,10 @@ struct Unk0202359cZ {
     /* 00 */ s32 mUnk_00[1];
 };
 
-// non-matching: order: 9 words differ (first +0x38)
 void func_0202359c(struct Unk0202359cZ *a0) {
     s32 v1;
     s32 v2;
-    s32 v3;
+    u32 v3;
     s32 *v4;
     s32 v5;
 
@@ -555,7 +554,8 @@ void func_0202359c(struct Unk0202359cZ *a0) {
         }
     }
     for (v3 = 0; v3 < 0x54; v3++) {
-        v4 = &a0->mUnk_00[v3];
+        s32 R7j_64 = (s32) v3;
+        v4 = &a0->mUnk_00[R7j_64];
         v5 = *(s32 *) ((u8 *) v4 + 0x250);
         if (v5 != 0) {
             v4 = *(s32 **) ((u8 *) v4 + 0x100);

@@ -95,6 +95,9 @@ struct Unk0200e470 {
 
 s32 func_02061dc8(...);
 
+char data_ov026_020e6bd0[8] = "%s%s%s";
+char data_ov026_020e6bd8[4] = " ";
+
 s32 func_ov026_020dfd28(s32 a0) {
     ((struct Unk0200e470 * (*) (...)) func_0200e470)(a0 + 0x24b8);
     ((struct Unkov026_020ded50 * (*) (...)) func_ov026_020ded50)(a0 + 0x23c8);
@@ -157,7 +160,7 @@ void func_ov026_020dfdd8(struct Unkov026_020dfdd8 *a0, s32 a1) {
 }
 
 void func_ov026_020dfe18(UnkStruct_020dfbb0 *a0, struct Unkov026_020d201c a1) {
-    a0->mUnk_2494 = a1;
+    a0->mUnk_2494.mUnk_00 = a1.mUnk_00;
 }
 
 void func_ov026_020dfe38(UnkStruct_020dfbb0 *a0, s32 a1) {

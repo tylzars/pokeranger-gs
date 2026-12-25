@@ -415,16 +415,14 @@ void func_ov002_02114dfc(struct Unkov002_02114dfc *a0) {
 void UnkStruct_021256d0::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {
     s32 v1;
     s32 v2;
-    s32 v3;
     s32 v4;
     u32 v5;
     s32 v6;
 
     v1 = (s32) func_v11(-1);
     v2 = (s32) a2 * 0x224 + (s32) data_020b8a92;
-    v3 = (*(u8 *) ((u8 *) data_020b8a92 + (s32) a2 * 0x224) & 0x80) | (*(s32 *) ((u8 *) v1 + 0x7f4) & 0xff);
-    *(u8 *) ((u8 *) data_020b8a92 + (s32) a2 * 0x224) = v3;
-    v4 = v3 & 0xff & 0x7f & 0xff;
+    *(u8 *) ((u8 *) data_020b8a92 + (s32) a2 * 0x224) = (*(u8 *) ((u8 *) data_020b8a92 + (s32) a2 * 0x224) & 0x80) | (*(s32 *) ((u8 *) v1 + 0x7f4) & 0xff);
+    v4 = (*(u8 *) ((u8 *) data_020b8a92 + (s32) a2 * 0x224)) & 0xff & 0x7f & 0xff;
     if (v4 != 0) {
         if (v4 == 1) {
             *(u16 *) ((u8 *) v2 + 4) = *(s32 *) ((u8 *) v1 + 0xc4) >> 0xc;

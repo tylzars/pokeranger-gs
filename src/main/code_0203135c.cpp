@@ -14,6 +14,8 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 
+UnkStruct_0203135c::UnkStruct_0203135c() {}
+
 void UnkStruct_0203135c::func_v27() {
     func_v6();
 }

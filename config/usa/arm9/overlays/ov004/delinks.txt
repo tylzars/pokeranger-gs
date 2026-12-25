@@ -2493,3 +2493,4 @@ libs/NitroWiFi/src/code_022ac924.c:
 // provisional: file name and boundaries
 src/ov004/code_022b00f8.cpp:
     .init       start:0x022b00f8 end:0x022b0148
+    .ctor       start:0x022b0148 end:0x022b014c

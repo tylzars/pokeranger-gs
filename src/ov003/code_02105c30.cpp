@@ -26,6 +26,10 @@
 #include "ov003/code_02116654.h"
 #include "main/code_0200148c.h"
 
+u8 data_ov003_0211ce24[8] = "Proc";
+u8 data_ov003_0211ce78[20] = "SkyCaptureState.cpp";
+u8 data_ov003_0211ce8c[12] = "gameover";
+
 static inline struct Unkov003_020d6144Y *func_ov003_02105c30_inline() {
     s32 i;
 

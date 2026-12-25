@@ -205,6 +205,27 @@ struct Unk020aa7d4 {
     /* 6 */ u8 pad_06[0x2];
 };
 
+struct UnkStruct_0200c704;
+
+class UnkStruct_020a2310 {
+public:
+    UnkStruct_020a2310();
+    void func_0200be4c(s32 a, s32 b);
+    virtual ~UnkStruct_020a2310();
+    virtual void func_v2(struct UnkStruct_0200c704 *a, s32 b, u32 c, s32 d);
+    virtual void func_v3();
+
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u16 mUnk_1a;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+};
+
 class UnkStruct_020a2358 {
 public:
     virtual ~UnkStruct_020a2358();
@@ -237,7 +258,7 @@ struct Unkov030_020d5294B {
 extern struct Unk020a2310 data_020a2328;
 extern u8 data_020a2340[];
 extern struct Unk020a2310 data_020a2358;
-extern struct Unk020aa7d4 data_020aa7d4[];
+extern struct Unk0200b91c data_020aa7d4[2];
 extern s32 data_020ab004;
 #ifdef __cplusplus
 extern "C" {
@@ -272,8 +293,6 @@ void func_0200bbbc(struct Unk0200bbbcZ *a0, struct Unk0200bbbcY *a1, s32 a2);
 void func_0200bd90(void *a0, struct Unk0200bb78Y *a1, s32 a2);
 void func_0200be4c(struct Unk0200bb78 *a0, s32 a1, s32 a2);
 void func_0200beb4(struct Unk0200beb4 *a0, void *a1, s32 a2, s32 a3);
-void func_0200bf38(struct Unk020ab014 *a0);
-struct Unk020ab014 *func_0200bf50(struct Unk020ab014 *a0);
 void func_0200bf90(struct Unk020ab014 *a0, s32 a1);
 void func_0200bfb4(struct Unk020ab014 *a0);
 struct Unk0200bff4Z *func_0200bff4(struct Unk020ab014 *a0, struct Unk0200bbbcY *a1, s32 a2, s32 a3);

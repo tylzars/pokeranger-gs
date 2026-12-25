@@ -14,6 +14,10 @@
 extern u8 data_020ab020[];
 s32 _Znwm(...);
 
+const u8 data_0209bca8[8] = {1, 0, 4, 0, 8, 0, 0xc, 0};
+const s32 data_0209bcb0[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_020ab240[516];
+
 // non-matching: order: 5 words differ (first +0x44)
 s32 func_02029ac4(s32 a0, s32 a1) {
     s32 v1;
@@ -518,12 +522,14 @@ s32 func_0202a34c(struct Unk0202a34c_2 *a0, s32 a1, s32 a2) {
     return v3;
 }
 
+UnkStruct_0202a3c8::UnkStruct_0202a3c8() {}
+
 void UnkStruct_0202a3c8::func_v27(s32 a1) {
     mUnk_e8 = a1;
     func_v6();
 }
 
-extern u8 data_0209bca8[];
+extern const u8 data_0209bca8[];
 s32 func_02029128(...);
 s32 func_0202a97c(...);
 s32 func_02029298(...);
@@ -687,7 +693,7 @@ struct Unk0202a634B {
     /* 50 */ s32 (*mUnk_50)(...);
 };
 
-extern s32 data_0209bcb0[];
+extern const s32 data_0209bcb0[];
 s32 func_0202a830(...);
 
 void func_0202a634(struct Unk0202a634 *a0) {

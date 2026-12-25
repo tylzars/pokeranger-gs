@@ -305,4 +305,3 @@ struct Unk02015bfcB {
     /* 10 */ u16 mUnk_10;
 };
 
-s32 func_02015bfc(struct Unk02015bfc *a0, s32 a1, struct Unk02015bfcB *a2);

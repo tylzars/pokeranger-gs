@@ -31,6 +31,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02025778.h"
 #include "main/code_02025fc4.h"
+#include "ov028/code_020d9310.h"
 
 struct Unkov003_0211e4dc_17 {
     /* 00 */ u8 pad_00[0x4];
@@ -109,6 +110,10 @@ struct Unk020b61b0_23 {
 };
 
 s32 func_ov028_020d2924(...);
+
+const s32 data_ov028_020dc938[2] = {0x257f, 0x257d};
+const s32 data_ov028_020dc940[2] = {0x2576, 0x257b};
+const s32 data_ov028_020dc948[10] = {0x10001d9, 0x10001db, 0x10001dd, 0x10001df, 0x10001e1, 0x10001e3, 0x258b, 0x258d, 0x258f, 0x2591};
 
 // non-matching: frame, regs, order: 144 words differ (first +0x0)
 void func_ov028_020d9e90(struct Unkov028_020d9e90 *a0, struct Unkov028_020d2924_3 *a1) {
@@ -243,11 +248,11 @@ void UnkStruct_020d9e80::func_v5(struct Unkov028_020d8fd8Z *a1) {
 }
 
 void UnkStruct_020d9e80::func_v3() {
-    func_0201dd18((struct Unk0201d6b4 *) data_020b4da4);
+    func_0201dd18((struct Unk0201d6b4 *) &data_020b4da4);
 }
 
 void UnkStruct_020d9e80::func_v4() {
-    func_0201d6b4((struct Unk0201d6b4 *) data_020b4da4);
+    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }
 
 void func_ov028_020da254(UnkStruct_020d9e80 *a0, struct Unkov028_020d8fd8Z *a1) {
@@ -255,10 +260,10 @@ void func_ov028_020da254(UnkStruct_020d9e80 *a0, struct Unkov028_020d8fd8Z *a1) 
     func_ov028_020d59fc(&a1->mUnk_1b4);
     func_ov028_020d42a8(a1->mUnk_1d8);
     func_ov028_020da7e0(a1->mUnk_178);
-    func_0201da34((s32) data_020b4da4);
+    func_0201da34((s32) &data_020b4da4);
 }
 
-void func_ov028_020da28c(void) {}
+UnkStruct_ov028_020d9e80::~UnkStruct_ov028_020d9e80() {}
 
 void func_ov028_020da290(void) {}
 
@@ -472,10 +477,7 @@ extern u8 data_ov028_020dd5e4[];
 
 UnkStruct_020da2ac::UnkStruct_020da2ac() : mUnk_00(0), mUnk_8e0(0) {}
 
-s32 func_ov028_020da4a8(s32 a0) {
-    func_02010448((void **) (a0 + 0x19c8));
-    return a0;
-}
+UnkStruct_020da2ac::~UnkStruct_020da2ac() {}
 
 s32 func_ov028_020da8f4(...);
 s32 func_ov028_020dae4c(...);
@@ -512,9 +514,9 @@ struct Unkov028_020da564Z {
     /* 19c8 */ u8 mUnk_19c8[0x4];
 };
 
-extern s32 data_ov028_020dc938[];
-extern s32 data_ov028_020dc940[];
-extern s32 data_ov028_020dc948[];
+extern const s32 data_ov028_020dc938[];
+extern const s32 data_ov028_020dc940[];
+extern const s32 data_ov028_020dc948[];
 s32 func_ov028_020db290(...);
 s32 func_ov028_020d57d8(...);
 s32 func_ov028_020d5954(...);

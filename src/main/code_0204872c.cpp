@@ -15,6 +15,8 @@
 #include "wm_api.h"
 #include "main/code_020674b8.h"
 #include "unk_virtuals.h"
+#include "main/code_020422a4.h"
+#include "mi_memory.h"
 
 void func_0204872c(struct Unk0204856c *a0) {
     s32 v1;
@@ -479,6 +481,73 @@ s32 UnkStruct_0204851c::func_v33() {
 
 s32 UnkStruct_0204851c::func_v34() {
     return (1 - func_v23()) * 0x1c0 + (s32) data_020b9b20;
+}
+
+void UnkStruct_0204851c::func_v20() {
+    u16 i;
+    u16 j;
+    u16 k;
+    struct Unk02048ce0 *v1;
+    struct Unk02048ce0 *v2;
+    u64 v3 __attribute__((aligned(4)));
+
+    if (data_020b974c.mUnk_28 == 0) {
+        func_v30(0, 1);
+        mUnk_250 = 0;
+        return;
+    }
+    if (!func_v2()) {
+        mUnk_250 = 1;
+        return;
+    }
+    if (func_0204a9bc() == 5) {
+        mUnk_1c8 = 1;
+        if (func_0204b1d4(data_020b9b20 + (1 - func_v23()) * 0x1c0)) {
+            for (i = 0; i < 4; i++) {
+                v1 = (struct Unk02048ce0 *) func_0204b1b4(i);
+                v2 = &((struct Unk02048ce0 *) (data_020b9ea0 + (1 - func_v26()) * 0x3c0))[i];
+                if (i == func_v29()) {
+                    if (v1) {
+                        v3 = v1->mUnk_1c & 0xffffffffffffULL;
+                        v2->mUnk_1c = (v2->mUnk_1c & 0xffff000000000000ULL) | (v3 & 0xffffffffffffULL);
+                        func_v30(i, 1);
+                    }
+                } else if (v1) {
+                    MIi_CpuCopyFast(v1, v2, sizeof(struct Unk02048ce0));
+                    func_v30(i, 1);
+                } else {
+                    v2->mUnk_28 &= 0x80;
+                    func_v30(i, 0);
+                }
+            }
+            mUnk_250 = 0;
+            data_020b9ac0.mUnk_0c = 0;
+        } else {
+            for (j = 0; j < 4; j++) {
+                func_v30(j, 0);
+            }
+            mUnk_250 = 1;
+            if (func_0204a9cc() == 5) {
+                if (++data_020b9ac0.mUnk_0c > 240) {
+                    func_v11();
+                    data_020b974c.mUnk_26b = 1;
+                    data_020b9ac0.mUnk_0c = 0;
+                }
+            } else {
+                func_v11();
+                data_020b974c.mUnk_26b = 1;
+                data_020b9ac0.mUnk_0c = 0;
+            }
+        }
+        mUnk_1c8 = 0;
+    } else {
+        data_020b9ac0.mUnk_0c = 0;
+        for (k = 0; k < 4; k++) {
+            func_v30(k, 0);
+        }
+        mUnk_250 = 0;
+    }
+    data_020b874c.mUnk_04 = 0;
 }
 
 void func_02048fe8(void) {}

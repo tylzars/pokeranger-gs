@@ -667,18 +667,17 @@ struct Unkov002_020d94d0_2 {
     /* 236c */ s32 *mUnk_236c;
 };
 
-// non-matching: regs, order: 4 words differ (first +0x4)
 s32 func_ov002_020da150(struct Unkov002_020d94d0_2 *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
     v1 = a0->mUnk_2348;
-    if (v1 == 0) {
-        return 0;
-    }
-    v2 = v1 + 0x56800;
-    if (a1 != 0) {
-        v2 += 0xc800;
+    v2 = 0;
+    if (v1 != 0) {
+        v2 = v1 + 0x56800;
+        if (a1 != 0) {
+            v2 += 0xc800;
+        }
     }
     return v2;
 }

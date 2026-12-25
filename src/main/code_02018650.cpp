@@ -176,116 +176,79 @@ UnkStruct_020064ac *func_02018bdc(struct Unk02018650X *a0, s32 a1, s32 a2, struc
 }
 
 // non-matching: regs, order: 150 words differ (first +0x10)
-struct Unk02018cb0Z *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    struct Unk02018cb0Y *v1 __attribute__((aligned(4)));
-    struct Unk02018cb0Y *v2;
-    u32 v3;
-    struct Unk02018cb0Z *v4;
-    s32 v5;
-    struct Unk02018cb0Z *v6;
-    u32 v7;
-    struct Unk02018cb0Y *v8;
-    u32 v9;
-    struct Unk02018cb0Z *v10;
-    s32 v11;
-    u32 v12;
-    struct Unk02018cb0Z *v13;
-    s32 v14;
-    void *v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
+static inline BOOL func_02018cb0_inline(struct Unk02018cb0Z *a) {
+    return a->mUnk_4c == 5;
+}
 
-    v1 = &a0->mUnk_27c;
-    if (data_020aa2d4->mUnk_08 != 0) {
-        v2 = &v1[a1];
+struct Unk02018cb0Z *func_02018cb0(struct Unk02018cb0X *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    if (data_020aa2d4->mUnk_08 == 0) {
+        struct Unk02018cb0Y *y = &(&a0->mUnk_27c)[a1];
+        struct Unk02018cb0Z *z;
+        u32 i;
+
         if (a7 != 0) {
-            v3 = 0;
-            v4 = &v2->mUnk_3d8;
-            do {
-                v5 = v4->mUnk_4c == 5;
-                if (v5 != 0 && a2 == v4->mUnk_48) {
-                    return v4;
+            for (i = 0, z = &y->mUnk_3d8; i < 0x18; i++, z++) {
+                if (func_02018cb0_inline(z) && a2 == z->mUnk_48) {
+                    return z;
                 }
-                v3++;
-                v4++;
-            } while (v3 < 0x18);
-        }
-        v6 = &v2->mUnk_3d8;
-        v7 = 0;
-        while (v6->mUnk_4c != 0) {
-            v7++;
-            v6++;
-            if (v7 < 0x18) {
-                continue;
             }
-            return 0;
         }
-        func_0200b0dc(v6->mUnk_38, a2);
-        func_0200b0dc(v6->mUnk_54, a3);
-        func_0200b0dc(v6, a4);
-        func_0200b0dc(&v6->mUnk_1c, a5);
-        a0->mUnk_6c[a0->mUnk_68] = v7;
-        a0->mUnk_68 = a0->mUnk_68 + 1;
-        a0->mUnk_cc[v7] = a1;
-        a0->mUnk_12c[v7] = a6;
-        return v6;
-    }
-    v8 = &v1[a1];
-    if (a7 != 0) {
-        v9 = 0;
-        v10 = &v8->mUnk_3d8;
-        do {
-            v11 = v10->mUnk_4c == 5;
-            if (v11 != 0 && a2 == v10->mUnk_48) {
-                return v10;
+        for (i = 0, z = &y->mUnk_3d8; i < 0x18; i++, z++) {
+            if (!func_02018cb0_inline(z)) {
+                func_0200b0dc(z->mUnk_38, a2);
+                func_0200b0dc(z->mUnk_54, a3);
+                func_0200b0dc(z, a4);
+                func_0200b0dc(&z->mUnk_1c, a5);
+                void *p = (void *) func_0200d2e4((struct Unk0200ac1c *) z);
+                DC_FlushRange(p, func_0200d2f8((struct Unk0200ac1c *) z));
+                y->mUnk_f18[i] = y->mUnk_3c8;
+                y->mUnk_f78[i] = y->mUnk_3d4;
+                y->mUnk_3c8 += func_0200ac1c((struct Unk0200ac1c *) z, a1, 0, y->mUnk_3c8, 0);
+                if (a6 >= 0x100) {
+                    u32 n = (a6 & 0xf) * 0x20;
+                    DC_FlushRange((void *) func_0200d3f4(&z->mUnk_1c), n);
+                    func_0200aca8((struct Unk0200ac1c *) z, a1, 0, ((a6 & 0xf0) >> 4) * 0x20, n);
+                } else if (a6 >= 0) {
+                    s32 n = a6 * 0x20;
+                    DC_FlushRange((void *) func_0200d3f4(&z->mUnk_1c), n);
+                    y->mUnk_3d4 += func_0200aca8((struct Unk0200ac1c *) z, a1, 0, y->mUnk_3d4, n);
+                } else {
+                    s32 n = -a6 * 0x20;
+                    DC_FlushRange((void *) func_0200d3f4(&z->mUnk_1c), n);
+                    y->mUnk_3d4 -= -a6 * 0x20;
+                    y->mUnk_3d4 += func_0200aca8((struct Unk0200ac1c *) z, a1, 0, y->mUnk_3d4, n);
+                }
+                func_0200abe0(z);
+                func_0200abec((s32) z);
+                return z;
             }
-            v9++;
-            v10++;
-        } while (v9 < 0x18);
-    }
-    v12 = 0;
-    v13 = &v8->mUnk_3d8;
-    while (TRUE) {
-        v14 = v13->mUnk_4c == 5;
-        if (v14 == 0) {
-            break;
         }
-        v12++;
-        v13++;
-        if (v12 < 0x18) {
-            continue;
-        }
-        return 0;
-    }
-    func_0200b0dc(v13->mUnk_38, a2);
-    func_0200b0dc(v13->mUnk_54, a3);
-    func_0200b0dc(v13, a4);
-    func_0200b0dc(&v13->mUnk_1c, a5);
-    v15 = (void *) func_0200d2e4((struct Unk0200ac1c *) v13);
-    DC_FlushRange(v15, func_0200d2f8((struct Unk0200ac1c *) v13));
-    v8->mUnk_f18[v12] = v8->mUnk_3c8;
-    v8->mUnk_f78[v12] = v8->mUnk_3d4;
-    v8->mUnk_3c8 = v8->mUnk_3c8 + func_0200ac1c((struct Unk0200ac1c *) v13, a1, 0, v8->mUnk_3c8, 0);
-    if (a6 >= 0x100) {
-        v19 = (u32) (a6 << 0x1c) >> 0x17;
-        DC_FlushRange((void *) func_0200d3f4(&v13->mUnk_1c), v19);
-        func_0200aca8((struct Unk0200ac1c *) v13, a1, 0, (a6 & 0xf0) >> 4 * 0x20, v19);
-    } else if (a6 >= 0) {
-        v16 = a6 * 0x20;
-        DC_FlushRange((void *) func_0200d3f4(&v13->mUnk_1c), v16);
-        v8->mUnk_3d4 = v8->mUnk_3d4 + func_0200aca8((struct Unk0200ac1c *) v13, a1, 0, v8->mUnk_3d4, v16);
     } else {
-        v17 = -a6;
-        v18 = v17 * 0x20;
-        DC_FlushRange((void *) func_0200d3f4(&v13->mUnk_1c), v18);
-        v8->mUnk_3d4 = v8->mUnk_3d4 - (v17 * 0x20);
-        v8->mUnk_3d4 = v8->mUnk_3d4 + func_0200aca8((struct Unk0200ac1c *) v13, a1, 0, v8->mUnk_3d4, v18);
+        struct Unk02018cb0Y *y = &(&a0->mUnk_27c)[a1];
+        struct Unk02018cb0Z *z;
+        u32 i;
+
+        if (a7 != 0) {
+            for (i = 0, z = &y->mUnk_3d8; i < 0x18; i++, z++) {
+                if (func_02018cb0_inline(z) && a2 == z->mUnk_48) {
+                    return z;
+                }
+            }
+        }
+        for (i = 0, z = &y->mUnk_3d8; i < 0x18; i++, z++) {
+            if (z->mUnk_4c == 0) {
+                func_0200b0dc(z->mUnk_38, a2);
+                func_0200b0dc(z->mUnk_54, a3);
+                func_0200b0dc(z, a4);
+                func_0200b0dc(&z->mUnk_1c, a5);
+                a0->mUnk_6c[a0->mUnk_68] = i;
+                a0->mUnk_68++;
+                a0->mUnk_cc[i] = a1;
+                a0->mUnk_12c[i] = a6;
+                return z;
+            }
+        }
     }
-    func_0200abe0(v13);
-    func_0200abec((s32) v13);
-    return v13;
     return 0;
 }
 

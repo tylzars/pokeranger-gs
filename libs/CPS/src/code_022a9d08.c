@@ -7,59 +7,42 @@
 #include "code_022a9720.h"
 #include "code_022a9be0.h"
 
-// non-matching: size, frame: 36 bytes larger (0x230 vs 0x20c); 99 words differ (first +0x0)
-void func_ov004_022a9d08(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    u32 v13;
-
-    v1 = a3 * 0x16;
-    v2 = a1;
-    v3 = a2;
-    v4 = (*(s32(**)())((u8 *) &data_ov004_022f2c90))(v1, a1, a2);
-    v5 = v4;
-    if (v4 == 0) {
+void func_ov004_022a9d08(u16 *a0, u16 *a1, u16 *a2, s32 a3, u16 *a4) {
+    u16 *p;
+    s32 n;
+    s32 i;
+    u16 *b0;
+    u16 *b1;
+    u16 *b2;
+    u16 *b3;
+    u16 *b4;
+    u16 *b5;
+    p = (u16 *) data_ov004_022f2c90(a3 * 22);
+    if (p == NULL) {
         return;
     }
-    MI_CpuFill8(v4, 0, v1);
-    v6 = v5 + (a3 << 1) + (a3 << 1);
-    v7 = v5 + (a3 << 1) + (a3 << 1) + (a3 << 1) + (a3 << 1) + (a3 << 1);
-    v8 = v5 + (a3 << 1) + (a3 << 1) + (a3 << 1) + (a3 << 1) + (a3 << 1) + (a3 << 1);
-    v9 = count_digits(a4, a3);
-    *(u16 *) ((u8 *) v5 + (v9 << 1)) = 1;
-    func_ov004_022a9a94(v5 + (a3 << 1), v5, a4, a3, v6);
-    func_ov004_022a947c(v5 + (a3 << 1) + (a3 << 1) + (a3 << 1), v5, v5 + (a3 << 1), a3);
-    CPSi_big_sub_small(v5 + (a3 << 1), v5 + (a3 << 1) + (a3 << 1) + (a3 << 1), 1, a3);
-    func_ov004_022a9720(v5 + (a3 << 1), v5 + (a3 << 1), a4, 0, a3, v8);
-    func_ov004_022a947c(v6, v2, v5, a3);
-    v10 = v6;
-    func_ov004_022a9720(0, v10, a4, v10, a3, v8);
-    func_ov004_022a9720(0, v5, a4, a0, a3, v8);
-    v11 = v9 << 4;
-    v12 = 0;
-    v13 = v11;
-    if (v11 != 0) {
-        do {
-            CPSi_big_montmult(a0, v7, 1, a3, v9, a4, v5 + (a3 << 1), v5 + (a3 << 1) + (a3 << 1) + (a3 << 1),
-                              v5 + (a3 << 1) + (a3 << 1) + (a3 << 1) + (a3 << 1));
-            if ((*(u16 *) ((u8 *) v3 + (v9 - (v12 >> 4) << 1) - 2) & (0x8000 >> (v12 & 0xf))) != 0) {
-                CPSi_big_montmult(a0, v7, v6, a3, v9, a4, v5 + (a3 << 1), v5 + (a3 << 1) + (a3 << 1) + (a3 << 1),
-                                  v5 + (a3 << 1) + (a3 << 1) + (a3 << 1) + (a3 << 1));
-            }
-            v12++;
-        } while ((u32) v12 < v13);
+    MI_CpuFill8(p, 0, a3 * 22);
+    b0 = p + a3;
+    b1 = b0 + a3;
+    b2 = b1 + a3;
+    b3 = b2 + a3;
+    b4 = b3 + a3;
+    b5 = b4 + a3;
+    n = count_digits(a4, a3);
+    p[n] = 1;
+    func_ov004_022a9a94(b0, p, a4, a3, b1);
+    func_ov004_022a947c(b2, p, b0, a3);
+    CPSi_big_sub_small(b0, b2, 1, a3);
+    func_ov004_022a9720(b0, b0, a4, NULL, a3, b5);
+    func_ov004_022a947c(b1, a1, p, a3);
+    func_ov004_022a9720(NULL, b1, a4, b1, a3, b5);
+    func_ov004_022a9720(NULL, p, a4, a0, a3, b5);
+    for (i = 0; i < (u32) (n << 4); i++) {
+        CPSi_big_montmult(a0, b4, (u16 *) 1, a3, n, a4, b0, b2, b3);
+        if ((a2[n - (i >> 4) - 1] & (0x8000u >> (i & 0xf))) != 0) {
+            CPSi_big_montmult(a0, b4, b1, a3, n, a4, b0, b2, b3);
+        }
     }
-    CPSi_big_montmult(a0, v7, 0, a3, v9, a4, v5 + (a3 << 1), v5 + (a3 << 1) + (a3 << 1) + (a3 << 1),
-                      v5 + (a3 << 1) + (a3 << 1) + (a3 << 1) + (a3 << 1));
-    (*(s32(**)())((u8 *) &data_ov004_022f2cbc))(v5);
+    CPSi_big_montmult(a0, b4, NULL, a3, n, a4, b0, b2, b3);
+    data_ov004_022f2cbc(p);
 }

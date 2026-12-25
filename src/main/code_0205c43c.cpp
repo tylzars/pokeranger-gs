@@ -79,7 +79,6 @@ void func_0205c668(s32 a0) {
     func_0205bd10_inline()->mUnk_00_14 = 0;
 }
 
-// non-matching: size: add at +0x84 ip vs r1; ldr at +0x80 r1 vs lr; add r2, lr, r6, lsl #2 at +0x9c vs no add
 s32 func_0205c790(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -103,7 +102,7 @@ s32 func_0205c790(Unk020bd32c *a0, s32 a1, s32 a2, s32 a3) {
         }
     }
     for (v1 = 0; v1 < 9; v1++) {
-        if (func_0205bd10_inline()->mUnk_6a[a3][v1] < 0) {
+        if (func_0205bd10_inline()->mUnk_6a[a3][v1] <= -1) {
             func_0205bd10_inline()->mUnk_6a[a3][v1] = a1;
             func_0205bd10_inline()->mUnk_bc[a3][v1] = a2;
             return v1 + 1;

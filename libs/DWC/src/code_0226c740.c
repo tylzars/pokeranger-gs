@@ -15,7 +15,7 @@ struct Unkov004_0226c740Z {
     /* 08 */ u8 mUnk_08;
 };
 
-struct Unkov004_0226c740Z *func_ov004_0226c8c8();
+void *func_ov004_0226c8c8(u32 name);
 
 void func_ov004_0226c740(s32 a0, s32 a1, s32 a2) {
     struct Unkov004_0226c740Z *v1;
@@ -81,4 +81,20 @@ void func_ov004_0226c7a4(void) {
     v1->mUnk_08 = v6 & ~1;
     v1->mUnk_04(1, v1, 0x24);
     (*(struct Unkov004_022ef340_4 *) &data_ov004_022ef340).mUnk_0c = 0;
+}
+
+void *func_ov004_0226c8c8(u32 name) {
+    if (name & 1) {
+        return data_ov004_022ef340.mUnk_0c;
+    }
+    if (name & 2) {
+        return data_ov004_022ef340.mUnk_00;
+    }
+    if (name & 4) {
+        return data_ov004_022ef340.mUnk_04;
+    }
+    if (name & 8) {
+        return data_ov004_022ef340.mUnk_08;
+    }
+    return name & 0x10 ? data_ov004_022ef340.mUnk_10 : 0;
 }

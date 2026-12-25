@@ -1122,12 +1122,11 @@ s32 func_ov002_0211a378(s32 *a0) {
     return 0;
 }
 
-// non-matching: size: 8 bytes smaller (0x28 vs 0x30); 4 words differ (first +0x4)
 s32 func_ov002_0211a398(void) {
-    s8 sp0;
+    union { s8 v; u8 pad[16]; } sp0;
 
-    ((s32(*)(...)) func_0205c588)((&data_020bd32c), &sp0);
-    return sp0 != 0;
+    ((s32 (*)(...)) func_0205c588)((&data_020bd32c), &sp0.v);
+    return sp0.v != 0;
 }
 
 struct Unkov002_0211a3c8Z {

@@ -10,3 +10,5 @@ extern "C" BOOL AreKeysReleased(u32 a0);
 extern "C" BOOL IsTouchDownInRect(const Rect *rect);
 extern "C" BOOL IsTouchPressedInRect(const Rect *rect);
 BOOL func_ov004_02297c48(const Rect *a0);
+BOOL func_ov004_02297d38(u16 *a0);
+extern "C" BOOL IsTouchPressedOrRepeatedInRect(const Rect *rect);

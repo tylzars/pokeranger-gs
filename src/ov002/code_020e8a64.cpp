@@ -21,6 +21,9 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "unk_virtuals.h"
 
+u8 data_ov002_021215dc[16] = "sGameOverSea";
+u8 data_ov002_021215ec[12] = "sGameOver";
+
 void UnkStruct_02121510::func_v4(UnkStruct_020d3fe4 *a1) {
     func_02012ae0((struct Unk02012ae0Y *) ((s32) &data_ov002_02126138));
     func_0200e978((struct Unk0200e724Z *) ((s32) ((s32) a1) + 0x1ea4));
@@ -33,16 +36,12 @@ void UnkStruct_02121510::func_v4(UnkStruct_020d3fe4 *a1) {
 
 void UnkStruct_02121510::func_v3() {}
 
-s32 func_ov002_020e8ad0(s32 a0) {
-    func_02002150((struct Unk02002150Z *) (a0 + 0x18));
-    func_020020d0((void **) (a0 + 0x18));
-    return a0;
-}
+Unkov002_020e8ad0::~Unkov002_020e8ad0() {}
 
 extern u8 data_ov002_02121580[];
 
-void func_ov002_020e8af0(void **a0) {
-    *a0 = data_ov002_02121580;
+UnkStruct_ov002_020e8af0::UnkStruct_ov002_020e8af0() {
+    *(void **) this = data_ov002_02121580;
 }
 
 struct Unkov002_020e8b00 {
@@ -497,8 +496,8 @@ void UnkStruct_020e8af0::func_v4(UnkStruct_020d3fe4 *a1) {}
 
 extern u8 data_ov002_021215c4[];
 
-void func_ov002_020e8c68(void **a0) {
-    *a0 = data_ov002_021215c4;
+UnkStruct_ov002_020e8c68::UnkStruct_ov002_020e8c68() {
+    *(void **) this = data_ov002_021215c4;
 }
 
 void UnkStruct_020e8c68::func_v0(UnkStruct_020d3fe4 *a1) {
@@ -625,34 +624,17 @@ void func_ov002_020e8d18(s32 a0, struct Unkov002_020e8d18Y *a1) {
 
 void UnkStruct_020e8c68::func_v3() {}
 
-struct Unkov002_020e8ff8 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x14];
-};
-
-struct Unkov002_020e8ef8 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unkov002_020e8ff8 mUnk_04;
-    /* 030 */ u8 pad_30[0x554];
-    /* 584 */ struct Unkov002_020e8ff8 mUnk_584;
-};
-
 s32 func_ov002_020e8ff8(...);
 
-struct Unkov002_020e8ef8 *func_ov002_020e8ef8(struct Unkov002_020e8ef8 *a0) {
+Unkov002_020e8ef8::Unkov002_020e8ef8() {
     struct Unkov002_020e8ff8 *v1;
 
-    a0->mUnk_00 = 0;
-    v1 = &a0->mUnk_04;
+    mUnk_00 = 0;
+    v1 = &mUnk_04;
     do {
         func_ov002_020e8ff8(v1);
         v1++;
-    } while (v1 < (&a0->mUnk_584));
-    return a0;
+    } while (v1 < (&mUnk_584));
 }
 
 struct Unkov002_020e8f30B {

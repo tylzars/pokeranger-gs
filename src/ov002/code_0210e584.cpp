@@ -161,6 +161,15 @@ struct Unkov002_0210e584Y {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
+s32 data_ov002_0212c5a8;
+u8 data_ov002_0212c858[20];
+u8 data_ov002_0212c878[24];
+u8 data_ov002_0212c89c[24];
+u8 data_ov002_0212c8c0[20];
+u8 data_ov002_0212c8e0[124];
+u8 data_ov002_0212c988[732];
+u8 data_ov002_0212cc78[636];
+
 void func_ov002_0210e584(struct Unkov002_020d5aac_3 *a0) {
     u32 v1;
     struct Unkov002_0210e584Z *v2;
@@ -195,13 +204,13 @@ void func_ov002_0210e584(struct Unkov002_020d5aac_3 *a0) {
 }
 
 void UnkStruct_0210cd90::func_v17() {
-    struct Unkov002_020f51d0B *v1;
+    UnkStruct_0204c1c8 *v1;
 
     v1 = mUnk_2434;
     if (!v1) {
         return;
     }
-    v1->mUnk_00->mUnk_20(v1);
+    v1->func_v8();
 }
 
 void UnkStruct_0210cd90::func_v42(struct Unkov002_02114490Z **a1, s32 a2) {

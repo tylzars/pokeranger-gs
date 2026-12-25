@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_0200da64.h"
 #include "main/code_020422a4.h"
+#include "main/code_02044f34.h"
+#include "main/code_02048510.h"
 
 struct Unk02047974 {
     /* 0 */ u8 mUnk_00[0xc];
@@ -47,26 +49,22 @@ struct Unkov003_0211de04 {
     /* 20 */ s32 mUnk_20[3];
 };
 
-class UnkStruct_020478e0 : public UnkStruct_020a2738 {
+class UnkStruct_020478e0 : public UnkStruct_02044f34 {
 public:
     UnkStruct_020478e0();
     virtual ~UnkStruct_020478e0();
     virtual s32 func_v13();
     virtual void func_02047974();
 
-    /* 010 */ u8 pad_10[0x328];
-    /* 338 */ struct Unk02047974F *mUnk_338;
-    /* 33c */ s32 mUnk_33c;
-    /* 340 */ s32 mUnk_340;
-    /* 344 */ u8 pad_344[0x568];
+    /* 89c */ u8 pad_89c[0x10];
     /* 8ac */ u8 mUnk_8ac;
-    /* 8ad */ u8 pad_8ad[0x25b];
+    /* 8b0 */ UnkStruct_0204851c mUnk_8b0;
+    /* b04 */ u8 pad_b04[0x4];
 };
 
-extern const char data_020a4f24[];
-extern const char data_020a4f50[];
-extern const char data_020a4f60[];
+extern char data_020a4f24[];
+extern char data_020a4f50[];
+extern char data_020a4f60[];
 extern struct Unk020b99fc *data_020b99fc;
 extern struct Unkov003_0211de04 data_ov003_0211de04;
 
-struct Unk0212282c *func_02048510(void);

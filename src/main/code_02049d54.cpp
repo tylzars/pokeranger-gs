@@ -13,6 +13,10 @@
 #include "main/code_0204a018.h"
 #include "main/code_0204ac88.h"
 
+u8 data_020a57e8[32] = "WH_StateInEndParentMP failed\n";
+u8 data_020a5808[28] = "WH_StateInEndParent failed\n";
+ScanParam data_020ba6a0;
+
 s32 func_02049d54(void) {
     s32 v1;
     s32 (*v2)(...);
@@ -107,7 +111,6 @@ s32 func_02049e84(s32 (*a0)(...), struct Unk02049e84 *a1, s32 a2) {
     return 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x10c vs 0x110); 21 words differ (first +0x98)
 s32 func_02049f08(void) {
     s32 v1;
     s32 v2;
@@ -139,9 +142,9 @@ s32 func_02049f08(void) {
         data_020ba620.mUnk_84 = v2;
     }
     v3 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
+    data_020ba620.mUnk_80 = &data_020ba760;
     data_020ba620.mUnk_86 = (u16) ((u32) ((v3 >> 0x10) * 0x1e) >> 0x10) + 0xf;
     data_020c20bc.mUnk_00 = v3;
-    data_020ba620.mUnk_80 = &data_020ba760;
     v4 = WM_StartScan(func_0204a018, &data_020ba6a0);
     if (v4 == 2) {
         return 1;

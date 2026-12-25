@@ -5,7 +5,7 @@
 struct Unk02010668;
 class UnkStruct_02116418;
 struct Unk020031ac;
-extern struct Unk020031ac data_ov002_0211fbfc[];
+extern const struct Unk020031ac data_ov002_0211fbfc[];
 
 void func_ov002_02117438(UnkStruct_02116418 *a0, s32 a1, s32 a2, s32 *a3);
 struct Unk02010668 *func_ov002_02117598(UnkStruct_02116418 *a0, s32 a1, s32 a2);

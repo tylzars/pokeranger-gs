@@ -726,12 +726,13 @@ extern u8 data_020bd3f4[];
 extern u8 data_ov031_020d0648[];
 s32 func_0201c65c(...);
 s32 func_02021c8c(...);
-s32 DC_StoreAll(...);
 struct Unk0205f364_3 *func_0205f364(...);
 s32 OS_SPrintf(...);
 s32 func_020228ec(...);
 struct Unk020b6208_5 *func_020227d8(...);
 s32 func_020225a0(...);
+
+u8 data_ov031_020d0648[24] = {0x63, 0x25, 0x30, 0x33, 0x64, 0x5f, 0x73, 0x74, 0x61, 0x72, 0x74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 // non-matching: size, frame: 8 bytes larger (0x29c vs 0x294); 86 words differ (first +0x0)
 void func_ov031_020d00c0(s32 a0) {
@@ -850,7 +851,7 @@ void func_ov031_020d0354(void) {
 }
 
 void UnkStruct_ov031_020d0610::func_v12() {
-    func_0201da34((s32) data_020b4da4);
+    func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
 }
 
@@ -886,11 +887,11 @@ s32 func_ov031_020d04ec(struct Unkov031_020d04ec *a0) {
 }
 
 void UnkStruct_ov031_020d0610::func_v3() {
-    func_0201dd18((struct Unk0201d6b4 *) ((s32) data_020b4da4));
+    func_0201dd18((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
 }
 
 void UnkStruct_ov031_020d0610::func_v7(s32 a1) {
-    func_0201d6b4((struct Unk0201d6b4 *) ((s32) data_020b4da4));
+    func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
 }
 
 struct Unk02009064_31 {

@@ -38,4 +38,3 @@ extern struct Unkov030_020d226cU data_ov030_020d5738[];
 s32 func_ov030_020d226c(UnkStruct_ov030_020d0a8c *a0, struct Unkov030_020d226cX *a1);
 void func_ov030_020d27dc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov030_020d2ad0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-s32 func_ov030_020d2bb8(s32 a0);

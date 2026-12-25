@@ -6,6 +6,18 @@
 #include "main/code_02012314.h"
 
 struct Unk02051784Z;
+
+struct Unk02052688A {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
+
+struct Unk02052688B {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
+};
 struct Unk0205209cZ;
 struct Unk020523b8Z;
 
@@ -34,7 +46,7 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4(s32 a1, s32 a2);
-    virtual void func_v5();
+    virtual void func_v5(s32 a1);
     virtual void func_v6();
     virtual s32 func_v7();
     virtual s32 func_v8(s32 a1);
@@ -44,10 +56,10 @@ public:
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ void *mUnk_18;
+    /* 18 */ struct Unk02052688A *mUnk_18;
     /* 1c */ s32 *mUnk_1c;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ void *mUnk_24;
+    /* 20 */ struct Unk02052688B *mUnk_20;
+    /* 24 */ struct Unk02052688A *mUnk_24;
     /* 28 */ u8 pad_28[0x8];
 };
 
@@ -58,7 +70,7 @@ public:
         mUnk_242 = 0;
     }
     virtual ~UnkStruct_020a7fec();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);
     virtual s32 func_v23(s32 a1);
@@ -71,7 +83,7 @@ public:
         mUnk_1e8 = 2;
     }
     virtual ~UnkStruct_020a808c();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);
     virtual s32 func_v23(s32 a1);
@@ -84,7 +96,7 @@ public:
         mUnk_1e8 = 3;
     }
     virtual ~UnkStruct_020a812c();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);
     virtual s32 func_v23(s32 a1);
@@ -97,7 +109,7 @@ public:
         mUnk_1e8 = 4;
     }
     virtual ~UnkStruct_020a81c8();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);
     virtual s32 func_v23(s32 a1);

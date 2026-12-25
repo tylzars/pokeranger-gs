@@ -56,9 +56,17 @@ struct Unkov002_020d8bd0C {
     /* 14 */ u8 pad_14[0x18];
 };
 
+class UnkStruct_02121764 : public UnkStruct_02012764 {
+public:
+    UnkStruct_02121764() {}
+    virtual ~UnkStruct_02121764();
+
+    /* 14 */ u8 pad_14[0x18];
+};
+
 class UnkStruct_021217b4 : public UnkStruct_02012764 {
 public:
-    UnkStruct_021217b4();
+    UnkStruct_021217b4() {}
     virtual ~UnkStruct_021217b4();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
@@ -84,8 +92,9 @@ public:
     virtual void func_v1(UnkStruct_020d3fe4 *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(UnkStruct_020d3fe4 *a1);
+    void func_v0(struct Unkov002_020dfaa8Y *a1);
 
-    /* 004 */ u8 pad_04[0x4];
+    /* 004 */ s32 mUnk_04;
     /* 008 */ void *mUnk_08;
     /* 00c */ u8 pad_0c[0x48];
     /* 054 */ s32 mUnk_54;
@@ -143,7 +152,7 @@ struct Unkov002_020d8a9cZ {
 extern u8 data_ov002_02126158[];
 extern UnkStruct_ov002_020df740 data_ov002_021261ec;
 extern u8 data_ov002_02128ae0[];
-extern u8 data_ov002_02128afc[];
+extern struct Unkov002_020dfeec data_ov002_02128afc;
 extern u8 data_ov002_02128b18[];
 extern u8 data_ov002_02128b94[];
 extern UnkStruct_ov002_020df740 data_ov002_02128c10;

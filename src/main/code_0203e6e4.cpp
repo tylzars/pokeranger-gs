@@ -21,6 +21,9 @@
 #include "main/code_0203e000.h"
 #include "main/code_0203ed84.h"
 
+s32 data_020a4750 = -1;
+s32 data_020b6d10;
+
 void func_0203e6e4(s32 a0) {
     void **v1;
 

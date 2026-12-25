@@ -1381,15 +1381,13 @@ struct Unkov002_020f135cV {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: sched: 6 words differ (first +0x150)
 void func_ov002_020f135c(struct Unkov002_020f135c *a0, struct Unkov002_020f135cE **a1) {
     struct Unkov002_020f135cY *v1;
     struct Unkov002_020f135cX *v2;
     struct Unkov002_020f135cW *v3;
-    s32 v4;
-    s32 v5;
     struct Unkov002_020f135cV sp14;
 
+    struct R6Pair { s32 x; s32 y; };
     if (((UnkVirtuals *) a0)->func_v38(a1) != 0) {
         return;
     }
@@ -1410,9 +1408,10 @@ void func_ov002_020f135c(struct Unkov002_020f135c *a0, struct Unkov002_020f135cE
     }
     ((UnkVirtuals *) a0)->func_v33(0xc);
     v3 = (Unkov002_020f135cW *) (((UnkVirtuals *) v1)->func_v11());
-    v4 = v3->mUnk_00 - (a0->mUnk_840.mUnk_00 + (a0->mUnk_840.mUnk_08 >> 1));
-    v5 = v3->mUnk_04 - (a0->mUnk_840.mUnk_04 + (a0->mUnk_840.mUnk_0c >> 1));
-    ((UnkVirtuals *) v1)->func_v34(v4, v5, 0x14, a0->mUnk_85c, 0x1e, 0x10, v4, v5);
+    R6Pair rp = *(R6Pair *) &v3->mUnk_00;
+    rp.x -= ((a0->mUnk_840.mUnk_00 + (a0->mUnk_840.mUnk_08 >> 1)));
+    rp.y -= ((a0->mUnk_840.mUnk_04 + (a0->mUnk_840.mUnk_0c >> 1)));
+    ((UnkVirtuals *) v1)->func_v34(rp.x, rp.y, 0x14, a0->mUnk_85c, 0x1e, 0x10);
 }
 
 struct Unk02010448_3 *func_ov002_020f14d4(struct Unk02010448_3 *a0) {

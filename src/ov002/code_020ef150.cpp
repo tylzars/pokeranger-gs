@@ -1759,7 +1759,7 @@ struct Unkov002_020eef28_6 *func_ov002_020efd8c(struct Unkov002_020eef28_6 *a0) 
     return a0;
 }
 
-s32 UnkStruct_020efd8c::func_v2(s32 a1) {
+void UnkStruct_020efd8c::func_v2(s32 a1) {
     func_0201046c(a1);
     func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
                         (struct Unkov002_020ec880Z *) ((s32) this + 0x804), 1);

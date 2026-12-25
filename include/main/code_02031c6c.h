@@ -83,6 +83,8 @@ struct Unk02032314B {
 };
 
 struct Unk020a38f4 {
+    Unk020a38f4() : mUnk_00(0), mUnk_04(0) {}
+
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };

@@ -15,8 +15,9 @@ struct Unk0206bab4B {
     /* 02 */ u16 mUnk_02;
     /* 04 */ u8 pad_04[0x4];
     /* 08 */ struct Unk0206bab4D *mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
+    /* 0c */ u32 mUnk_0c;
     /* 10 */ struct Unk0206aaa0 *mUnk_10;
+    /* 14 */ u32 mUnk_14;
 };
 
 struct Unk0206a0d4B {
@@ -26,7 +27,7 @@ struct Unk0206a0d4B {
 };
 
 struct Unk0206a0d4B *FindPartByTag();
-s32 func_0206a044();
+void func_0206a044(struct Unk0206bab4B *a0);
 
 s32 func_0206a008(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
     struct Unk0206a0d4B *v1;
@@ -41,7 +42,11 @@ s32 func_0206a008(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
     return 1;
 }
 
-s32 func_0206a090();
+void func_0206a090(struct Unk0206bab4B *a0);
+
+void func_0206a044(struct Unk0206bab4B *a0) {
+    a0->mUnk_14 += (u32) a0;
+}
 
 s32 func_0206a054(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
     struct Unk0206a0d4B *v1;
@@ -54,4 +59,8 @@ s32 func_0206a054(struct Unk0206a0d4 *a0, struct Unk0206bab4B **a1) {
     func_0206a090(&v1->mUnk_08);
     *a1 = &v1->mUnk_08;
     return 1;
+}
+
+void func_0206a090(struct Unk0206bab4B *a0) {
+    a0->mUnk_0c += (u32) a0;
 }

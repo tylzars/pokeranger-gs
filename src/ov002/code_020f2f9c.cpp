@@ -14,6 +14,7 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020f88ac.h"
 #include "main/code_02003060.h"
+#include "main/code_02022580.h"
 
 struct Unkov002_020f2f9cB {
     /* 00 */ u8 pad_00[0x78];
@@ -400,7 +401,6 @@ struct Unkov002_020f331cY {
     /* 6a */ u8 pad_6a[0x12];
 };
 
-extern struct Unk020b6468_20 data_020b6468;
 struct Unk02023088_11 *func_02023088(...);
 s32 func_02023a98(...);
 
@@ -731,7 +731,7 @@ struct Unkov002_020f34dcZ *func_ov002_020f34dc(struct Unkov002_020f34dcZ *a0) {
     return a0;
 }
 
-s32 UnkStruct_020f34dc::func_v2(s32 a1) {
+void UnkStruct_020f34dc::func_v2(s32 a1) {
     ((s32(*)(...)) * (s32 *) ((u8 *) *(s32 *) ((u8 *) this) + 0x78))(this, a1);
 }
 

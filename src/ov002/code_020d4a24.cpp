@@ -1,4 +1,5 @@
 #include "ov002/code_020d4a24.h"
+#include "ov002/code_020db61c.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_0200910c.h"
@@ -355,14 +356,6 @@ struct Unk02010448_5 {
     /* 3e20 */ struct Unk020a20ec_6 *mUnk_3e20;
 };
 
-struct Unk02010448_5 *func_ov002_020d4ab8(struct Unk02010448_5 *a0) {
-    func_020103f4((void **) &a0->mUnk_5e0);
-    func_0204f1f8((UnkStruct_0204f158 *) &a0->mUnk_1d8);
-    func_02010448((void **) a0);
-    func_0200119c(a0);
-    return a0;
-}
-
 struct Unkov003_02115bac_13 {
     /* 000 */ struct Unk02012e2c *mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -627,11 +620,11 @@ void func_ov002_020d4ae8(struct Unkov002_020d4ae8 *a0, struct Unkov002_020d4ae8B
 }
 
 struct UnkStruct_020eb058 *func_ov002_020d4ccc(void) {
-    return &data_ov002_0212981c;
+    return (struct UnkStruct_020eb058 *) &data_ov002_0212981c;
 }
 
 struct UnkStruct_020eb454 *func_ov002_020d4cd8(void) {
-    return &data_ov002_02129858;
+    return (struct UnkStruct_020eb454 *) &data_ov002_02129858;
 }
 
 struct Unk0200bb78_3 {
@@ -1437,12 +1430,12 @@ void func_ov002_020d4ce4(struct Unkov002_020d4140_2 *a0) {
     func_0200c37c(&data_020ab014, (u32) a0->mUnk_235c);
     v10 = a0->mUnk_2350;
     if (v10) {
-        __cxa_vec_delete(v10, 0xa28, 8, func_ov002_020d4a4c);
+        delete[] (UnkStruct_020eb9ec *) v10;
         a0->mUnk_2350 = 0;
     }
     v11 = a0->mUnk_234c;
     if (v11) {
-        __cxa_vec_delete(v11, 0x864, 8, func_ov002_020d4a24);
+        delete[] (UnkStruct_020f97d4 *) v11;
         a0->mUnk_234c = 0;
     }
     v12 = a0->mUnk_2348;

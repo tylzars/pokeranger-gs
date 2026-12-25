@@ -1,5 +1,10 @@
 #include "types.h"
 #include "code_020778f0.h"
+#include "code_02077350.h"
+#include "code_02077aa0.h"
+#include "code_0207769c.h"
+#include "code_02076f40.h"
+#include "os_thread.h"
 
 struct Unk02077058_10 {
     /* 00 */ struct Unk020cfca8 *mUnk_00;
@@ -59,8 +64,33 @@ struct Unk020c6594_11 {
     /* c4 */ struct Unk0208bdf4_7 mUnk_c4;
 };
 
-s32 func_020775fc();
+void func_020775fc();
 
 void func_020775d8(struct Unk020c6594_11 *a0, s32 a1) {
     func_020775fc(a0, a1, ((s32(*)()) OS_GetThreadPriority)(a0));
+}
+
+extern OSThreadSys data_020c6560;
+
+void func_020775fc(OSThread *a0, void *a1, u32 a2) {
+    OSIntrMode v1 = OS_DisableInterrupts();
+    u32 v2;
+
+    if (a0 == data_020c6560.ti.mCurrentThread) {
+        OSi_ExitThread_ArgSpecified(a0, a1);
+    }
+    func_0207769c(a0);
+    v2 = data_020c6560.exitStack;
+    if (v2 == 0) {
+        v2 = (u32) a0->mStackTop - 4;
+    }
+    OS_InitContext(a0, (u32) OSi_ExitThread, v2);
+    a0->mR0 = (u32) a1;
+    a0->mCpsr |= 0x80;
+    a0->mState = THREAD_STATE_RUNNABLE;
+    OS_DisableScheduler();
+    OS_SetThreadPriority(a0, a2);
+    OS_EnableScheduler();
+    OSi_RescheduleThread();
+    OS_RestoreInterrupts(v1);
 }

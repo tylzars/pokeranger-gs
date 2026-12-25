@@ -19,4 +19,10 @@ src/ov025/code_020d1a34_ov025.cpp:
 
 // provisional: file name and boundaries
 src/ov025/code_020d2664_ov025.cpp:
-    .init       start:0x020d2664 end:0x020d2788
+    .init       start:0x020d2664 end:0x020d2728
+    .ctor       start:0x020d2788 end:0x020d278c
+
+// provisional: file name and boundaries
+src/ov025/code_020d2728.cpp:
+    .init       start:0x020d2728 end:0x020d2788
+    .ctor       start:0x020d278c end:0x020d2790

@@ -65,6 +65,12 @@ struct Unkov003_020fd4e0Z {
     /* 34 */ u8 mUnk_34;
 };
 
+class UnkStruct_ov003_020fd504 {
+public:
+    UnkStruct_ov003_020fd504();
+    /* 0 */ u8 pad_00[0xc];
+};
+
 void func_ov003_020fd240(struct Unkov003_020fd240 *a0);
 void func_ov003_020fd260(struct Unkov003_020fd260 *a0, struct Unkov003_020f8eacT *a1, s32 a2, struct Unk0200b874 *a3,
                          Unk020031ac a4, Unk020031ac a5);

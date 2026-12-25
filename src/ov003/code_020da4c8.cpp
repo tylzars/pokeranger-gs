@@ -26,6 +26,8 @@
 #include "unk_virtuals.h"
 #include "ov003/code_020f81fc.h"
 
+u16 data_ov003_0211b044[4] = {0x369, 0x36a, 0x36b, 0x36c};
+
 void func_ov003_020da4c8(struct Unkov003_020da348 *a0, s32 a1) {
     s32 v1;
     struct Unk020031ac b0;

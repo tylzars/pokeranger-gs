@@ -17,6 +17,7 @@
 #include "main/code_02022000.h"
 #include "main/code_02023108.h"
 #include "main/code_02025778.h"
+#include "main/code_02022580.h"
 
 struct Unkov003_020d52bc_21 {
     /* 00 */ u8 pad_00[0x24];
@@ -1417,7 +1418,6 @@ struct Unkov003_020f1a0c_108 {
     /* f90 */ s32 mUnk_f90;
 };
 
-extern u8 data_020b6468[];
 extern struct Unkov003_020f1a0cS data_020b797c;
 extern struct Unkov003_020f1a0cW data_020b7ab8;
 extern struct Unkov003_020f1a0cU data_020b974c;
@@ -1459,9 +1459,9 @@ void func_ov003_020f1a0c(struct Unkov003_020f1a0cX *a0) {
         v5 = *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11() + 4);
         sp0.mUnk_00 = *(s32 *) ((u8 *) ((UnkVirtuals *) a0)->func_v11());
         sp0.mUnk_04 = v5;
-        v6 = func_02023648((UnkStruct_020287f4 *) data_020b6468, 0xa4);
-        func_02025dfc(data_020b6468, 0xa4, v6, &sp0);
-        func_02025e2c((UnkStruct_020287f4 *) data_020b6468, 0xa4, v6, 0x845);
+        v6 = func_02023648((UnkStruct_020287f4 *) &data_020b6468, 0xa4);
+        func_02025dfc(&data_020b6468, 0xa4, v6, &sp0);
+        func_02025e2c((UnkStruct_020287f4 *) &data_020b6468, 0xa4, v6, 0x845);
         if (((s32(*)(...)) func_ov003_020d40cc)((*(s32 *) &data_ov003_0211e224)) == 0) {
             func_ov003_020ffa44((*(s32 *) &data_ov003_0211e224));
             (*(struct Unkov003_020f1a0c_108 *) &data_020b874c).mUnk_f90 = 0;

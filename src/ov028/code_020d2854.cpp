@@ -956,14 +956,13 @@ s32 func_ov028_020d2b2c(struct Unkov028_020d2b2c_2 *a0) {
 
 void func_ov028_020d2b9c(void) {}
 
-s32 func_ov028_020d2ba0(s32 a0) {
-    func_ov028_020d7860(a0 + 0x1e0);
-    func_ov028_020d5724((void **) (a0 + 0x1b4));
-    func_0200e470((void **) (a0 + 0x17c));
-    func_ov028_020db378(a0 + 0x16c);
-    func_ov028_020d5a50(a0 + 0x168);
-    func_02095118((void *) (a0 + 0x138), 2, 0x18, (s32(*)(...)) func_ov028_020d2b9c);
-    return a0;
+Unkov028_020d2ba0::~Unkov028_020d2ba0() {
+    func_ov028_020d7860((s32) this + 0x1e0);
+    func_ov028_020d5724((void **) ((s32) this + 0x1b4));
+    func_0200e470((void **) ((s32) this + 0x17c));
+    func_ov028_020db378((s32) this + 0x16c);
+    func_ov028_020d5a50((s32) this + 0x168);
+    func_02095118((void *) ((s32) this + 0x138), 2, 0x18, (s32(*)(...)) func_ov028_020d2b9c);
 }
 
 void func_ov028_020d2bf0(UnkStruct_020d2bf0 *a0) {
@@ -1050,13 +1049,15 @@ struct Unkov028_020d2dc8 {
 
 typedef s32 (*FN)(...);
 
-// non-matching: sched: 6 words differ (first +0x1c)
 void func_ov028_020d2dc8(struct Unkov028_020d2dc8 *a0, FN **a1) {
+    s32 t5;
+
     if (a0->mUnk_10 >> 0xc == 0) {
         return;
     }
     *(volatile s32 *) 0x40004a8 = 0;
-    *(volatile s32 *) 0x40004a4 = (a0->mUnk_10 >> 0xc << 0x10) | (a0->mUnk_0c << 0x18) | 0xc0;
+    t5 = (a0->mUnk_0c << 0x18) | 0xc0;
+    *(volatile s32 *) 0x40004a4 = (a0->mUnk_10 >> 0xc << 0x10) | t5;
     *(volatile s32 *) 0x4000480 = a0->mUnk_14;
     *(volatile s32 *) 0x4000500 = 1;
     *(volatile s32 *) 0x400048c = 0;

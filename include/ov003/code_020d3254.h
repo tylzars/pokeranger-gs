@@ -63,7 +63,7 @@ struct Unk020a82a8 {
 
 class UnkStruct_020dcfc4 : public UnkStruct_020a29a4 {
 public:
-    virtual ~UnkStruct_020dcfc4();
+    virtual ~UnkStruct_020dcfc4() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 

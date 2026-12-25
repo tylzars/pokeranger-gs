@@ -975,7 +975,6 @@ void UnkStruct_0205a4dc::func_0205a3b0(s32 a1, s32 a2) {
     mUnk_2b54.func_v22(0, 0x78, 0);
 }
 
-// non-matching: sched: 2 words differ (first +0x78)
 void func_0205a400(s32 a0, s32 a1) {
     s32 v1;
     s32 v5;
@@ -1000,7 +999,7 @@ void func_0205a400(s32 a0, s32 a1) {
     *(s32 *) ((u8 *) a0 + 0xc3c) = (s32) a1 + 9;
     *(s32 *) ((u8 *) a0 + 0x11b8) = v3;
     ((s32(*)(...)) func_0205b294)((s32) a0 + 0x1670, v3);
-    ((s32(*)(...)) func_0205b294)((s32) a0 + 0x1c44, v3);
+    ((s32(*)(...)) func_0205b294)((s32) a0 + 0x1c44, (a1 + 0xa));
     *(s32 *) ((u8 *) a0 + 0x2c84) = v1;
     *(s32 *) ((u8 *) a0 + 0x1560) = v3;
     v4 = a0;

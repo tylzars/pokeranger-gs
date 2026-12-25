@@ -18,7 +18,7 @@ struct Unkov003_0211e4dc;
 class UnkStruct_020ef3d0 : public UnkStruct_020ed9e8 {
 public:
     UnkStruct_020ef3d0();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v33(s32 a1);
     virtual s32 func_v34(s32 a1);
@@ -30,7 +30,7 @@ public:
 class UnkStruct_020ef888 : public UnkStruct_020ed9e8 {
 public:
     UnkStruct_020ef888();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v33(s32 a1);
     virtual s32 func_v34(s32 a1);
@@ -44,7 +44,7 @@ public:
 class UnkStruct_020efd8c : public UnkStruct_020ed9e8 {
 public:
     UnkStruct_020efd8c();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v33(s32 a1);
     virtual s32 func_v34(s32 a1);

@@ -1,7 +1,7 @@
 #include "array_delete.h"
+#include "code_02094ec4.h"
 
 void func_020011b4(void *a);
-void func_02095088(void *a, u32 b, u32 c, void (*d)(void *));
 
 void __cxa_vec_delete(void *a, u32 b, u32 c, void (*d)(void *)) {
     if (a == NULL) {

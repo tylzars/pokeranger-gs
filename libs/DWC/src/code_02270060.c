@@ -90,6 +90,8 @@ extern u8 data_ov004_022b025c[];
 extern struct Unkov004_022ef364 data_ov004_022ef364;
 extern struct Unkov004_022ef370 data_ov004_022ef370;
 
+u8 data_ov004_022b025c[32] = "https://nas.nintendowifi.net/ac";
+
 // non-matching: size: 8 bytes smaller (0x108 vs 0x110); 20 words differ (first +0x2c)
 s32 func_ov004_02270060(s32 a0) {
     struct Unkov004_022705fcB_2 *v1;

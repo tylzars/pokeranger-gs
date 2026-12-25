@@ -1,6 +1,14 @@
 #include "ov002/code_020d1cec.h"
 #include "main/code_0204e55c.h"
 
+char data_ov002_02120898[16] = "LoadResource";
+char data_ov002_02120918[16] = "sGameOverSea";
+char data_ov002_02120928[12] = "sGameOver";
+char data_ov002_02120934[12] = "sRideRatys";
+char data_ov002_02120940[16] = "sSecSign%02d";
+char data_ov002_02120950[16] = "sLegSign%02d";
+char data_ov002_02120960[12] = "sRetNoSign";
+
 static inline BOOL func_ov002_020d1cec_inline6(s32 a) {
     BOOL b = a != 0;
     if (b) {
@@ -222,7 +230,7 @@ void UnkStruct_ov002_021208d0::func_v10() {
         }
     }
 
-    Unk020b61b0 *t = &data_020b61b0;
+    UnkStruct_020b61b0 *t = &data_020b61b0;
     if (mUnk_14->mUnk_1f14 != 7 && mUnk_14->mUnk_1f14 != 20) {
         t->func_020224f0(0, 30, 0);
         t->func_020224f0(1, 30, 0);

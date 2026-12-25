@@ -968,6 +968,9 @@ struct Unkov003_020f0fa4_6 *func_ov003_020f37b8(...);
 s32 func_ov003_020d6958(...);
 s32 func_ov003_020d6b74(...);
 
+u8 data_ov003_0211c6e4[16] = "DMODE : Field!\n";
+u8 data_ov003_021228a4[204];
+
 // non-matching: regs: 4 words differ (first +0xc)
 s32 func_ov003_020fe0e8(s32 *a0) {
     struct Unkov003_0211e22c_15 *v1;
@@ -1813,6 +1816,10 @@ s32 func_ov003_020fe42c(void) {
 s32 func_ov003_020fe48c(void) {
     data_ov003_0211e224.mUnk_00->mUnk_c3 = 0;
     return 0;
+}
+
+UnkStruct_020fe4a4::UnkStruct_020fe4a4() {
+    mUnk_18 = 0;
 }
 
 UnkStruct_020fe4a4::~UnkStruct_020fe4a4() {}

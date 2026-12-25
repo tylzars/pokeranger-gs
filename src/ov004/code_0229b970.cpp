@@ -157,38 +157,32 @@ s32 func_ov004_0229bbe8(struct Unkov004_0229c4e8Z *a0, s32 a1) {
     return v3 + 1;
 }
 
-// non-matching: order: 25 words differ (first +0x14)
-s32 func_ov004_0229bca4(char *a0, char *a1) {
-    s32 v4;
-    s32 v2;
-    s32 v3;
-    s32 v1 __attribute__((aligned(4)));
-    s32 v5;
+static inline BOOL func_ov004_0229bca4_inline(s32 a0) {
+    BOOL v1 = FALSE;
 
-    while (TRUE) {
-        v1 = *a1;
-        v2 = 0;
-        if (v1 >= 0x41 && v1 <= 0x5a) {
-            v2 = 1;
+    if (a0 >= 0x41 && a0 <= 0x5a) {
+        v1 = TRUE;
+    }
+    return v1;
+}
+
+static inline s32 func_ov004_0229bca4_inline3(s32 a0) {
+    char v1 = a0;
+
+    return func_ov004_0229bca4_inline(v1) ? v1 + 0x20 : v1;
+}
+
+// non-matching: regs, order: 6 words differ (first +0x38): the first ldrsb of *a0 before the cmp of *a1 with 0x41, and
+// cmp r6, r4 vs cmp r4, r6
+s32 func_ov004_0229bca4(char *a0, char *a1) {
+    char v1;
+
+    while (v1 = *a0, (func_ov004_0229bca4_inline(v1) ? v1 + 0x20 : v1) == func_ov004_0229bca4_inline3(*a1)) {
+        if (v1 == 0 || v1 == ' ') {
+            return 0;
         }
-        v3 = *a0;
-        if (v2 != 0) {
-            v1 += 0x20;
-        }
-        v4 = 0;
-        if (v3 >= 0x41 && v3 <= 0x5a) {
-            v4 = 1;
-        }
-        v5 = v4 == 0 ? v3 : v3 + 0x20;
-        if (v5 != v1) {
-            break;
-        }
-        if (v3 != 0 && v3 != 0x20) {
-            a0++;
-            a1++;
-            continue;
-        }
-        return 0;
+        a0++;
+        a1++;
     }
     return -1;
 }

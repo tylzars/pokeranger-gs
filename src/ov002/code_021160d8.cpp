@@ -35,6 +35,9 @@
 #include "main/code_0201d73c.h"
 #include "main/code_02060010.h"
 
+u8 data_ov002_021257d0[16] = "InitGraphics";
+u8 data_ov002_02125830[20] = "ReleaseScene.cpp";
+
 s32 func_ov002_021160d8(UnkStruct_02115a64 *a0, struct Unkov002_021160d8 *a1, struct Unk01ff8050B **a2) {
     s32 v1;
     s32 v2;
@@ -67,8 +70,8 @@ s32 func_ov002_02116170(UnkStruct_02115a64 *a0, UnkStruct_020422a4 *a1) {
         v1 = 1;
     }
     if (v1 != 0) {
-        func_0201cec8(data_020b4da4);
-        func_0201cccc(data_020b4da4, (struct Unk02026704Y *) 0x1000112, 0x17, 0, 1, 1, 1, 1, 0);
+        func_0201cec8(&data_020b4da4);
+        func_0201cccc(&data_020b4da4, (struct Unk02026704Y *) 0x1000112, 0x17, 0, 1, 1, 1, 1, 0);
         a0->mUnk_98 = 6;
         return 1;
     }
@@ -185,7 +188,7 @@ s32 func_ov002_0211635c(s32 a0, struct Unkov002_02115b1c_3 *a1) {
     return 0;
 }
 
-void func_ov002_02116414(void) {}
+Unkov002_02115a64::~Unkov002_02115a64() {}
 
 struct Unkov003_0211e4dc_27 {
     /* 00 */ struct Unk020a1e78_15 *mUnk_00;
@@ -252,22 +255,19 @@ struct Unk020a1e78_15 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-s32 func_ov002_02116500(s32 a0) {
-    ((struct Unk020a1e78_15 * *(*) (...)) func_02012764)(a0 + 0x25e8);
-    ((struct Unkov003_0211e4dc_27 * (*) (...)) func_0200e470)(a0 + 0x257c);
-    func_0205f6cc(a0 + 0x23ec);
-    func_020161dc(a0 + 0x64);
-    return a0;
+UnkStruct_02116418::UnkStruct_02116418() {
+    UnkStruct_020b617c *v0 = &data_020b617c;
+
+    v0->func_02021d7c();
+    v0->func_02021d6c(0x87);
+    if (!v0->func_02021c7c(0x30)) {
+        v0->func_02021968(0x31);
+        v0->func_02021b1c(0x30, 0x1e);
+    }
+    func_0205f6d4((struct Unk0205f6d4 *) &mUnk_23ec, &mUnk_64);
 }
 
-s32 func_ov002_0211653c(s32 a0) {
-    ((struct Unk020a1e78_15 * *(*) (...)) func_02012764)(a0 + 0x25e8);
-    ((struct Unkov003_0211e4dc_27 * (*) (...)) func_0200e470)(a0 + 0x257c);
-    func_0205f6cc(a0 + 0x23ec);
-    func_020161dc(a0 + 0x64);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_02116418::~UnkStruct_02116418() {}
 
 struct Unk02002330_8 {
     /* 00 */ u8 pad_00[0x70];

@@ -27,9 +27,13 @@ public:
     /* d4 */ s32 mUnk_d4;
     /* d8 */ s32 mUnk_d8;
     /* dc */ s16 mUnk_dc;
-    /* de */ u16 mUnk_de;
-    /* e0 */ u16 mUnk_e0;
+    /* de */ s16 mUnk_de;
+    /* e0 */ s16 mUnk_e0;
     /* e2 */ u8 pad_e2[0x2];
 };
 
 extern struct Unk0209bdb8 data_0209c344[];
+struct Unk0203d578;
+struct Unk0203d578B;
+struct Unk0203d578C;
+void func_0203d578(struct Unk0203d578 *a0, struct Unk0203d578B *a1, struct Unk0203d578C *a2);

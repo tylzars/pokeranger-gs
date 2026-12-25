@@ -119,6 +119,10 @@ struct Unkov003_02107494W_2 *func_ov003_02107494(s32 a0, struct Unkov003_0210749
     return v9;
 }
 
+char data_ov003_0211cf2c[12] = "%s%s%s%s%s";
+char data_ov003_0211cf38[4] = " ";
+char data_ov003_0211cf3c[4] = ", ";
+
 void UnkStruct_02107494::func_ov003_021075b4() {
     struct Unk02126550 *v1 = &data_ov003_02126550;
     s32 v2;
@@ -378,15 +382,9 @@ void UnkStruct_021066e4::func_v4() {
 
 UnkStruct_021066e4::~UnkStruct_021066e4() {}
 
-struct Unkov003_02107af8 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-};
-
 extern u8 data_ov003_0211cf6c[];
 
-void func_ov003_02107af8(struct Unkov003_02107af8 *a0) {
-    a0->mUnk_00 = data_ov003_0211cf6c;
-    a0->mUnk_08 = 0;
+Unkov003_02107af8::Unkov003_02107af8() {
+    mUnk_00 = data_ov003_0211cf6c;
+    mUnk_08 = 0;
 }

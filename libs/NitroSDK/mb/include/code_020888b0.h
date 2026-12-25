@@ -13,7 +13,7 @@ extern "C" {
 #endif
 
 extern const Unk020888b0 *data_020a9b5c;
-extern const u8 data_020a9b60[];
+extern u8 data_020a9b60[];
 
 BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2);
 

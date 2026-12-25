@@ -1,6 +1,11 @@
 #include "types.h"
 #include "code_020848b4.h"
 #include "code_020da510.h"
+#include "code_020da500.h"
+#include "ov027/code_020da180.h"
+
+extern u8 data_ov027_020eaa60[];
+extern u8 data_ov027_020eacdc[];
 
 struct Unkov027_020eacdc_4 {
     /* 00 */ u8 mUnk_00;
@@ -31,31 +36,44 @@ s32 _Z19func_ov027_020da4dcv(...);
 struct Unkov027_020eacdc_4 *_Z19func_ov027_020da4d0v(...);
 s32 _Z19func_ov027_020dae00v(...);
 
-// non-matching: size: 8 bytes smaller (0x54 vs 0x5c); 13 words differ (first +0x10)
+u8 data_ov027_020eaa60[64] = {0, 0, 0, 0, 0, 0, 0, 0, 0x31, 1, 0x40, 0, 0, 0, 1, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0xc8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x40, 0, 0x40, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_ov027_020eacdc[236];
+
 void func_ov027_020da458(void) {
-    s32 v1;
     struct Unkov027_020eacdc_4 *v2;
 
     func_ov027_020da510(0xc);
-    v1 = _Z19func_ov027_020da4dcv();
-    if (v1 == 0 || v1 == 1) {
-        func_020848b4();
-        func_ov027_020da604(1);
-    } else {
-        if (v1 != 9) {
-            return;
-        }
-        if (func_ov027_020da5cc() != 0) {
-            return;
-        }
-        v2 = _Z19func_ov027_020da4d0v();
-        _Z19func_ov027_020dae00v();
-        v2->mUnk_1c = 1;
+    switch (_Z19func_ov027_020da4dcv()) {
+        case 0:
+        case 1:
+            func_020848b4();
+            func_ov027_020da604(1);
+            break;
+        case 9:
+            if (func_ov027_020da5cc() != 0) {
+                return;
+            }
+            v2 = _Z19func_ov027_020da4d0v();
+            _Z19func_ov027_020dae00v();
+            v2->mUnk_1c = 1;
+            break;
     }
 }
 
 s32 func_ov027_020da4b4(void) {
     return _Z19func_ov027_020da4d0v()->mUnk_20;
+}
+
+ParentParameter *func_ov027_020da4c4(void) {
+    return (ParentParameter *) data_ov027_020eaa60;
+}
+
+struct Unkov027_020eacdc *func_ov027_020da4d0(void) {
+    return (struct Unkov027_020eacdc *) data_ov027_020eacdc;
+}
+
+u32 func_ov027_020da4dc(void) {
+    return *(u8 *) func_ov027_020da4d0();
 }
 
 struct Unkov027_020eacdc_4 *func_ov027_020da4ec(s32 a0) {
@@ -64,6 +82,10 @@ struct Unkov027_020eacdc_4 *func_ov027_020da4ec(s32 a0) {
     v1 = _Z19func_ov027_020da4d0v();
     v1->mUnk_00 = a0;
     return v1;
+}
+
+u8 DWCi_GetConnectionAID(void) {
+    return ((u8 *) func_ov027_020da4d0())[1];
 }
 
 struct Unkov027_020eacdc_4 *func_ov027_020da510(s32 a0) {
@@ -76,6 +98,13 @@ struct Unkov027_020eacdc_4 *func_ov027_020da510(s32 a0) {
 
 s32 func_ov027_020da524(void) {
     return _Z19func_ov027_020da4d0v()->mUnk_02;
+}
+
+struct Unkov027_020eacdc *func_ov027_020da534(s32 a0) {
+    struct Unkov027_020eacdc *p = func_ov027_020da4d0();
+
+    ((struct Unkov027_020eacdc_4 *) p)->mUnk_02 = a0;
+    return p;
 }
 
 s32 func_ov027_020da548(void) {
@@ -126,6 +155,13 @@ struct Unkov027_020da5a8_4 *func_ov027_020da5a8(void) {
     return (Unkov027_020da5a8_4 *) (_Z19func_ov027_020da4d0v()->mUnk_28);
 }
 
+struct Unkov027_020eacdc *func_ov027_020da5b8(s32 a0) {
+    struct Unkov027_020eacdc *p = func_ov027_020da4d0();
+
+    ((struct Unkov027_020eacdc_4 *) p)->mUnk_0c = a0;
+    return p;
+}
+
 s32 func_ov027_020da5cc(void) {
     return _Z19func_ov027_020da4d0v()->mUnk_14;
 }
@@ -134,11 +170,25 @@ void func_ov027_020da5dc(s32 a0) {
     _Z19func_ov027_020da4d0v()->mUnk_14 = a0;
 }
 
+struct Unkov027_020eacdc *func_ov027_020da5f0(s32 a0) {
+    struct Unkov027_020eacdc *p = func_ov027_020da4d0();
+
+    ((struct Unkov027_020eacdc_4 *) p)->mUnk_18 = a0;
+    return p;
+}
+
 void func_ov027_020da604(s32 a0) {
     _Z19func_ov027_020da4d0v()->mUnk_20 = a0;
 }
 
-// non-matching: order: 1 word differs (first +0x8)
 s32 func_ov027_020da618(void) {
-    return (int) (_Z19func_ov027_020da4d0v() + 0x90);
+    return (s32) ((u8 *) _Z19func_ov027_020da4d0v() + 0x90);
+}
+
+struct Unk020d949cD *func_ov027_020da628(void) {
+    return (struct Unk020d949cD *) func_ov027_020da618();
+}
+
+struct Unkov027_020d8b60Z *func_ov027_020da634(void) {
+    return (struct Unkov027_020d8b60Z *) func_ov027_020da618();
 }

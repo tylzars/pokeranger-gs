@@ -82,6 +82,9 @@ s32 func_0200e588(...);
 s32 func_ov003_02105708(...);
 s32 func_02023108(...);
 
+u8 data_ov003_0211dd6c[12] = "InitBase";
+u8 data_ov003_0211ddc4[28] = {0x53, 0x74, 0x61, 0x66, 0x66, 0x72, 0x6f, 0x6c, 0x6c, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x78, 0x74, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0};
+
 void func_ov003_02118c30(struct Unkov003_02118c30 *a0) {
     struct Unkov003_02118c30E **v1;
     struct Unkov003_02118c30F **v2;

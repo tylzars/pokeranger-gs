@@ -20,7 +20,17 @@ struct Unk02096b44;
 struct Unk02096b44B;
 
 struct Unk02006c4c {
-    /* 0 */ s32 mUnk_00;
+    union {
+        /* 0 */ s32 mUnk_00;
+        struct {
+            u32 mUnk_00_0 : 8;  // y
+            u32 mUnk_00_8 : 6;
+            u32 mUnk_00_14 : 2; // shape
+            u32 mUnk_00_16 : 9; // x
+            u32 mUnk_00_25 : 5;
+            u32 mUnk_00_30 : 2; // size
+        };
+    };
     /* 4 */ u16 mUnk_04;
     /* 6 */ u8 pad_06[0x2];
 };

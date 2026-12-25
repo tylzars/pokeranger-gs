@@ -14,6 +14,9 @@
 #include "ov004/code_02296148.h"
 #include "ov004/menu_pair_objects.h"
 #include "ov004/sound_data.h"
+#include "code_0206cc18.h"
+#include "code_0206cd1c.h"
+#include "code_0206cb24.h"
 #include "ov004/code_022963c4.h"
 #include "ov004/code_02291188.h"
 
@@ -55,7 +58,7 @@ struct Unkov004_022f1a8c_2 {
     /* 88 */ void *mUnk_88;
     /* 8c */ struct Unk0206e12c *mUnk_8c;
     /* 90 */ s32 mUnk_90;
-    /* 94 */ struct Unk020c4664 *mUnk_94;
+    /* 94 */ NNSSndSeqPlayer *mUnk_94;
     /* 98 */ s32 mUnk_98;
     /* 9c */ s32 mUnk_9c;
 };
@@ -86,6 +89,8 @@ struct Unk020bd52c_5 {
 extern u8 data_ov004_022b25ac[];
 struct Unkov004_022f1a8c_2 *data_ov004_022f1a8c;
 s32 func_0206deb0(...);
+
+u8 data_ov004_022b25ac[24] = "sound/sound_data.sdat.l";
 
 void func_ov004_02290e18(void) {
     struct Unkov004_022f1a8c_2 *v1;
@@ -120,6 +125,22 @@ struct Unkov004_022f1998_3 *func_ov004_02290ee8(void) {
                 FreeExpHeapBlockAndClearPointer)(((struct Unkov004_022f1a8c_2 **) &data_ov004_022f1a8c));
 }
 
+void StartSoundSeq(u32 index) {
+    NNS_SndArcPlayerStartSeqArc(&data_ov004_022f1a8c->mUnk_94, 0, index);
+}
+
+void SetSoundSeqVolume(u32 volume) {
+    func_0206cc78(&data_ov004_022f1a8c->mUnk_94, volume);
+}
+
+void SetSoundSeqTrackPitch(u32 tracks, u32 pitch) {
+    func_0206cd1c(&data_ov004_022f1a8c->mUnk_94, tracks, pitch);
+}
+
+void StopSoundSeq(void) {
+    func_0206cb24((s32 *) &data_ov004_022f1a8c->mUnk_94, 0);
+}
+
 void func_ov004_02290f9c(void) {
     NNS_SndMain();
 }
@@ -141,42 +162,24 @@ struct Unkov004_02290fa8X {
 
 s32 func_ov004_022910a4(...);
 
-// non-matching: size: 4 bytes smaller (0xf8 vs 0xfc); 38 words differ (first +0x4)
 void func_ov004_02290fa8(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u8 *v4;
-    u8 *v5;
-    s32 v6;
-    s32 v7;
+    s32 i;
 
-    v1 = a0;
-    v2 = v1;
-    v3 = 0;
     (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04 =
         ((struct Unkov004_02290fa8Y * (*) (...)) func_ov004_022975e8)(0x1c, 4);
-    v4 = (u8 *) ((u8 *) &data_ov004_022afda4)[v2] + v2;
-    v5 = (u8 *) ((u8 *) &data_ov004_022afdb3)[v2] + v2;
-    do {
-        v6 = *v4;
-        v4++;
-        (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[v3] =
-            ((s32(*)(...)) CreateOamRangeFromNceImage)(1, v6, 1);
-        ((s32(*)(...)) func_ov004_02296364)((*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[v3],
+    for (i = 0; i < 5; i++) {
+        (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i] =
+            ((s32(*)(...)) CreateOamRangeFromNceImage)(1, ((u8(*)[5]) data_ov004_022afda4)[a0][i], 1);
+        ((s32(*)(...)) func_ov004_02296364)((*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
                                             -1, 0);
-        ((s32(*)(...)) func_ov004_02296274)((*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[v3],
-                                            -1, -0x2a,
-                                            ((struct Unkov004_02290fa8Z *) &data_ov004_022afdc2)[v3].mUnk_02);
-        v7 = *v5;
-        v5++;
-        ((s32(*)(...)) func_ov004_022961f4)((*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[v3],
-                                            -1, 0, v7);
-        v3++;
-    } while (v3 < 5);
+        ((s32(*)(...)) func_ov004_02296274)((*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
+                                            -1, -0x2a, ((struct Unkov004_02290fa8Z *) &data_ov004_022afdc2)[i].mUnk_02);
+        ((s32(*)(...)) func_ov004_022961f4)((*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_00[i],
+                                            -1, 0, ((u8(*)[5]) data_ov004_022afdb3)[a0][i]);
+    }
     (*(struct Unkov004_02290fa8X *) &gMenuPairScreenMap).mUnk_04->mUnk_14 =
         ((s32(*)(...)) func_ov004_022988b4)(0, func_ov004_022910a4, 0, 0x78);
-    ((s32(*)(...)) LoadMenuPairScreenMap)(v1);
+    ((s32(*)(...)) LoadMenuPairScreenMap)(a0);
     ((s32(*)(...)) StartSoundSeq)(0xd);
 }
 

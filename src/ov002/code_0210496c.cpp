@@ -1,4 +1,5 @@
 #include "ov002/code_0210496c.h"
+#include "ov002/code_020db61c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003060.h"
 #include "main/code_0200910c.h"
@@ -98,9 +99,9 @@ void UnkStruct_0210132c::func_ov002_0210496c(UnkStruct_020d3fe4 *a) {
             }
             mUnk_08->func_ov002_021005e0();
             if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
-                func_ov002_020eb058(&data_ov002_0212981c, 0, 6);
+                func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, 0, 6);
             } else {
-                func_ov002_020eb058(&data_ov002_0212981c, 0, 7);
+                func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, 0, 7);
             }
             data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 0;
             data_020bd32c.func_0205c3a4_inline()->mUnk_00_15 = 0;
@@ -1149,6 +1150,12 @@ s32 func_020220cc(...);
 struct Unk02023088_2 *func_02023088(...);
 s32 func_020237f0(...);
 
+UnkStruct_02105020::UnkStruct_02105020() {
+    mUnk_2dcc.mUnk_04 = this;
+    mUnk_2dcc.mUnk_0c = 0x9000;
+    mUnk_2de0.mUnk_04 = this;
+}
+
 void UnkStruct_02105020::func_v0(s32 a1) {
     UnkStruct_0205a4dc::func_v0(a1);
     func_ov002_020ec880((struct Unkov002_020ec880Y *) ((s32) &data_ov002_021298b0),
@@ -1350,8 +1357,8 @@ s32 UnkStruct_02105020::func_v0(s32 a1, s32 a2) {
     v2.mUnk_00 = a1;
     v2.mUnk_04 = a2;
     func_0200d140((struct Unk0200d140 *) ((u8 *) data_ov002_021260e0 + 0xb0), &v2, &v1);
-    mUnk_2df0 = func_0205adb4((struct Unk020bd31c *) this, v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
-    switch (mUnk_2df0) {
+    mUnk_2de0.mUnk_10 = func_0205adb4((struct Unk020bd31c *) this, v1.mUnk_00 >> 12, v1.mUnk_04 >> 12, 0);
+    switch (mUnk_2de0.mUnk_10) {
         case 1:
             return 1;
         case 2:
@@ -1362,8 +1369,8 @@ s32 UnkStruct_02105020::func_v0(s32 a1, s32 a2) {
 
 s32 UnkStruct_02105020::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     if (func_ov002_021051b4_inline(a1)) {
-        func_0205add8(this, mUnk_2df0);
-        switch (mUnk_2df0) {
+        func_0205add8(this, mUnk_2de0.mUnk_10);
+        switch (mUnk_2de0.mUnk_10) {
             case 1:
                 if (mUnk_160c == 0) {
                     a1->mUnk_2334.mUnk_00_3 = 1;

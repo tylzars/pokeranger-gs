@@ -27,24 +27,26 @@ struct Unk020c64dc {
     /* 1c */ s32 mUnk_1c;
 };
 
-extern struct Unk020a0d5c data_020a0d5c[];
-extern struct Unk020a0d5e data_020a0d5e[];
-extern struct Unk020a0d60 data_020a0d60[];
-extern struct Unk020c64dc data_020c64dc;
+extern const struct Unk020a0d5c data_020a0d5c[];
+extern const struct Unk020a0d5e data_020a0d5e[];
+extern const struct Unk020a0d60 data_020a0d60[];
+extern struct Unk020c64dc data_020c64dc[1];
 
-// non-matching: regs, order: 9 words differ (first +0x1c)
-void func_02076170(void) {
+s32 func_02076170(void) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
+    s32 v5;
 
     v1 = func_02074180();
     v2 = data_020a0d5c[v1].mUnk_00;
     v3 = data_020a0d5e[v1].mUnk_00;
     v4 = data_020a0d60[v1].mUnk_00;
-    data_020c64dc.mUnk_18 = v3 * 0x1000;
-    data_020c64dc.mUnk_14 = v1;
-    data_020c64dc.mUnk_04 = v2 * 0x1000;
-    data_020c64dc.mUnk_1c = v4 * 0x1000;
+    data_020c64dc->mUnk_14 = v1;
+    data_020c64dc->mUnk_04 = v2 << 0xc;
+    data_020c64dc->mUnk_18 = v3 << 0xc;
+    v5 = v4 << 0xc;
+    data_020c64dc->mUnk_1c = v5;
+    return v5;
 }

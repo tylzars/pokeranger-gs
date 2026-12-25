@@ -4,55 +4,52 @@
 #include "exception_record_header_skip.h"
 #include "code_02094020.h"
 
-// non-matching: frame, regs, order: 14 words differ (first +0x6c)
 void func_02093b74(u32 a0, struct Unk020954ac *a1) {
-    s32 v1;
-    s32 v2;
-    struct Unk02093b74Y *v3;
-    void **v4;
-    u32 v5;
-    u8 *v6;
-    u32 v7;
-    s32 *v8;
-    s32 *v9;
-    s32 *v10;
-    u8 *v11;
-    u32 v12;
-    s32 b8;
-    s32 b4;
-    s32 b0;
+    Unk020952a0D *p;
+    u8 *q;
+    u32 c;
+    u32 d;
+    u32 f;
+    s32 e0;
+    s32 e1;
+    s32 e2;
+    struct Unk02093b74Z *v1;
 
-    ((struct Unk02093b74Z *) a1)->mUnk_04 = 0;
-    ((struct Unk02093b74Z *) a1)->mUnk_08 = 0;
-    if (__FindExceptionTable(((struct Unk02093b74Z *) a1), a0) == 0) {
+    v1 = (struct Unk02093b74Z *) a1;
+    v1->mUnk_04 = 0;
+    v1->mUnk_08 = 0;
+    if (__FindExceptionTable(v1, a0) == 0) {
         return;
     }
-    v1 = ((struct Unk02093b74Z *) a1)->mUnk_0c;
-    v2 = ((struct Unk02093b74Z *) a1)->mUnk_10 - v1;
-    v3 = (struct Unk02093b74Y *) FindRecordCoveringAddress((Unk020952a0D *) v1, v2 / 0xc, a0);
-    if (!v3) {
+    p = FindRecordCoveringAddress((Unk020952a0D *) v1->mUnk_0c,
+                                  (Unk020952a0D *) v1->mUnk_10 - (Unk020952a0D *) v1->mUnk_0c, a0);
+    if (p == 0) {
         return;
     }
-    v4 = (void **) ((v3->mUnk_04 & 1) == 0 ? v3->mUnk_08 : &v3->mUnk_08);
-    ((struct Unk02093b74Z *) a1)->mUnk_04 = v4;
-    ((struct Unk02093b74Z *) a1)->mUnk_00 = v3->mUnk_00;
-    v5 = a0 - v3->mUnk_00;
-    v6 = SkipExceptionRecordHeader((u8 *) ((struct Unk02093b74Z *) a1)->mUnk_04);
-    v7 = 0;
-    v8 = &b4;
-    v9 = &b0;
-    v10 = &b8;
-    do {
-        v11 = ReadUnsignedVariableLengthValue(v6, (u32 *) v10);
-        if (b8 == 0) {
+    if ((p->mUnk_04 & 1) != 0) {
+        v1->mUnk_04 = (void **) &p->mUnk_08;
+    } else {
+        v1->mUnk_04 = (void **) p->mUnk_08;
+    }
+    v1->mUnk_00 = p->mUnk_00;
+    c = a0 - p->mUnk_00;
+    q = SkipExceptionRecordHeader((u8 *) v1->mUnk_04);
+    d = 0;
+    for (;;) {
+        q = ReadUnsignedVariableLengthValue(q, (u32 *) &e0);
+        if (e0 == 0) {
             return;
         }
-        v6 = ReadUnsignedVariableLengthValue(ReadUnsignedVariableLengthValue(v11, (u32 *) v8), (u32 *) v9);
-        v12 = v7 + b8;
-        if (v5 < v12) {
+        q = ReadUnsignedVariableLengthValue(q, (u32 *) &e1);
+        q = ReadUnsignedVariableLengthValue(q, (u32 *) &e2);
+        f = d + e0;
+        if (c < f) {
             return;
         }
-        v7 = v12 + b4;
-    } while (v5 > v7);
-    ((struct Unk02093b74Z *) a1)->mUnk_08 = (void *) ((u8 *) ((struct Unk02093b74Z *) a1)->mUnk_04 + b0);
+        d = f + e1;
+        if (c <= d) {
+            break;
+        }
+    }
+    v1->mUnk_08 = (void *) ((u8 *) v1->mUnk_04 + e2);
 }

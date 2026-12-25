@@ -1,4 +1,10 @@
+#include "ov004/code_02292ed8.h"
 #include "types.h"
+#include "code_02087454.h"
+#include "code_02088830.h"
+#include "code_020888b0.h"
+#include "code_0207d19c.h"
+#include "code_0207d4d8.h"
 
 struct Unkov004_02293480B_2 {
     /* 00 */ u8 pad_00[0x16];
@@ -145,50 +151,160 @@ s32 OS_DisableInterrupts();
 s32 OS_RestoreInterrupts();
 s32 func_0208b770();
 s32 SetMultiBootParentState();
+s32 func_02088da0();
 
-// non-matching: size: 4 bytes larger (0xfc vs 0xf8); 38 words differ (first +0x38)
+static inline void func_ov004_02292fac_inline(s32 a0) {
+    u16 m = ~(1 << a0);
+    s32 e = OS_DisableInterrupts();
+
+    data_ov004_022f1aa0->mUnk_02 &= m;
+    data_ov004_022f1aa0->mUnk_04 &= m;
+    data_ov004_022f1aa0->mUnk_06 &= m;
+    data_ov004_022f1aa0->mUnk_08 &= m;
+    data_ov004_022f1aa0->mUnk_0a &= m;
+    data_ov004_022f1aa0->mUnk_0c &= m;
+    OS_RestoreInterrupts(e);
+}
+
+BOOL RegisterMultiBootFile(MBGameRegistry *a0) {
+    FSFile file;
+    FSFile *p;
+    BOOL result = FALSE;
+
+    if (a0->mRomFilePathp == 0) {
+        p = 0;
+    } else {
+        FS_InitFile(&file);
+        if (!FS_OpenFile(&file, (const char *) a0->mRomFilePathp)) {
+            return result;
+        }
+        p = &file;
+    }
+    if (MB_GetSegmentLength(p) != 0) {
+        data_ov004_022f1aa0->mUnk_1b144 = &data_ov004_022f1aa0->mUnk_2c;
+        if (data_ov004_022f1aa0->mUnk_1b144 != 0) {
+            if (func_020888b0(p, (SegmentBuffer *) data_ov004_022f1aa0->mUnk_1b144, 0x10000)) {
+                if (func_02088da0(a0, data_ov004_022f1aa0->mUnk_1b144)) {
+                    result = TRUE;
+                }
+            }
+        }
+    }
+    if (p == &file) {
+        FS_CloseFile(&file);
+    }
+    return result;
+}
+
+void _Z19func_ov004_02292faci(s32 a0) {
+    if (MB_CommResponseRequest(a0, 1) != 0) {
+        return;
+    }
+    func_ov004_02292fac_inline(a0);
+    func_0208b770(a0);
+}
+
+void _Z19func_ov004_0229304ci(s32 a0) {
+    if (MB_CommResponseRequest(a0, 0) == 0) {
+        func_ov004_02292fac_inline(a0);
+        func_0208b770(a0);
+    } else {
+        s32 e = OS_DisableInterrupts();
+        s32 m = ~(1 << a0);
+
+        data_ov004_022f1aa0->mUnk_04 &= m;
+        data_ov004_022f1aa0->mUnk_02 &= m;
+        OS_RestoreInterrupts(e);
+    }
+}
+
+void _Z19func_ov004_02293124i(s32 a0) {
+    if (MB_CommResponseRequest(a0, 2) == 0) {
+        func_ov004_02292fac_inline(a0);
+        func_0208b770(a0);
+    } else {
+        s32 e = OS_DisableInterrupts();
+
+        data_ov004_022f1aa0->mUnk_06 &= ~(1 << a0);
+        data_ov004_022f1aa0->mUnk_08 |= 1 << a0;
+        OS_RestoreInterrupts(e);
+    }
+}
+
+void StartMultiBootDownloads(void) {
+    u16 i;
+
+    SetMultiBootParentState(3);
+    for (i = 1; i < 0x10; i++) {
+        if ((data_ov004_022f1aa0->mUnk_02 & (1 << i)) == 0) {
+            continue;
+        }
+        if ((data_ov004_022f1aa0->mUnk_04 & (1 << i)) != 0) {
+            continue;
+        }
+        if ((data_ov004_022f1aa0->mUnk_06 & (1 << i)) == 0) {
+            func_ov004_02292fac_inline(i);
+            func_0208b770(i);
+        } else {
+            _Z19func_ov004_02293124i(i);
+        }
+    }
+}
+
+BOOL AreMultiBootChildrenBootable(void) {
+    u16 i;
+
+    if (data_ov004_022f1aa0->mUnk_02 == 0) {
+        return FALSE;
+    }
+    for (i = 1; i < 0x10; i++) {
+        if ((data_ov004_022f1aa0->mUnk_02 & (1 << i)) != 0) {
+            if (MB_CommIsBootable(i) == 0) {
+                return FALSE;
+            }
+        }
+    }
+    return TRUE;
+}
+
+
+static inline void func_ov004_02293344_inline(s32 a1) {
+    u16 a0;
+    u32 v1;
+
+    a0 = ~(1 << a1);
+    v1 = ((u32(*)(void)) OS_DisableInterrupts)();
+    data_ov004_022f1aa0->mUnk_02 &= a0;
+    data_ov004_022f1aa0->mUnk_04 &= a0;
+    data_ov004_022f1aa0->mUnk_06 &= a0;
+    data_ov004_022f1aa0->mUnk_08 &= a0;
+    data_ov004_022f1aa0->mUnk_0a &= a0;
+    data_ov004_022f1aa0->mUnk_0c &= a0;
+    ((void (*)(u32)) OS_RestoreInterrupts)(v1);
+}
+
 void func_ov004_02293344(void) {
     u16 v1;
     u16 v2;
-    u32 v3;
-    struct Unkov004_022f1aa0_2 *v4;
-    s32 v5;
-    struct Unkov004_022f1aa0_2 *v6;
-    struct Unkov004_022f1aa0_2 *v7;
-    struct Unkov004_022f1aa0_2 *v8;
-    struct Unkov004_022f1aa0_2 *v9;
-    struct Unkov004_022f1aa0_2 *v10;
+    s32 v3;
 
     v1 = 1;
     v2 = 0;
+    v3 = 1;
     do {
-        if ((data_ov004_022f1aa0->mUnk_0a & (1 << v1)) != 0) {
-            if (MB_CommResponseRequest(v1, 3) != 0) {
-                v2 |= 1 << v1;
+        if ((data_ov004_022f1aa0->mUnk_0a & (v3 << v1)) != 0) {
+            if (((s32(*)(u16, s32)) MB_CommResponseRequest)(v1, 3) == 0) {
+                func_ov004_02293344_inline(v1);
+                ((void (*)(u16)) func_0208b770)(v1);
             } else {
-                v3 = ~(1 << v1) << 0x10;
-                v4 = data_ov004_022f1aa0;
-                v5 = OS_DisableInterrupts();
-                v4->mUnk_02 = v4->mUnk_02 & (v3 >> 0x10);
-                v6 = data_ov004_022f1aa0;
-                v6->mUnk_04 = v6->mUnk_04 & (v3 >> 0x10);
-                v7 = data_ov004_022f1aa0;
-                v7->mUnk_06 = v7->mUnk_06 & (v3 >> 0x10);
-                v8 = data_ov004_022f1aa0;
-                v8->mUnk_08 = v8->mUnk_08 & (v3 >> 0x10);
-                v9 = data_ov004_022f1aa0;
-                v9->mUnk_0a = v9->mUnk_0a & (v3 >> 0x10);
-                v10 = data_ov004_022f1aa0;
-                v10->mUnk_0c = v10->mUnk_0c & (v3 >> 0x10);
-                OS_RestoreInterrupts(v5);
-                func_0208b770(v1);
+                v2 |= v3 << v1;
             }
         }
         v1++;
     } while (v1 < 0x10);
     if (v2 == 0) {
-        SetMultiBootParentState(7);
+        ((void (*)(s32)) SetMultiBootParentState)(7);
         return;
     }
-    SetMultiBootParentState(4);
+    ((void (*)(s32)) SetMultiBootParentState)(4);
 }

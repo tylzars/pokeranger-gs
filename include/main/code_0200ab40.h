@@ -61,6 +61,13 @@ struct Unk0200b29cZ {
     /* 80 */ s32 mUnk_80;
 };
 
+struct UnkStruct_0200ab40 {
+    UnkStruct_0200ab40();
+    ~UnkStruct_0200ab40();
+
+    /* 00 */ u8 pad_00[0x78];
+};
+
 struct Unk0200b300 {
     Unk0200b300();
     ~Unk0200b300();

@@ -12,6 +12,8 @@
 
 asm void MI_CpuCopy8(const void *src, void *dest, u32 size);
 
+u8 data_020a9b60[4] = "rom";
+
 // non-matching: regs: ldr of mMainRamRange[0] at +0x428: r0 vs r1; ldr of AutoloadCallback at +0x42c: r1 vs r2; ldr of
 // mPtr at +0x430: r2 vs r3; ldr of 0xe12fff1e at +0x434: r3 vs r0
 BOOL func_020888b0(FSFile *a0, SegmentBuffer *a1, u32 a2) {

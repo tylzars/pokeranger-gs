@@ -25,6 +25,7 @@
 #include "main/code_02022580.h"
 #include "main/code_020218b4.h"
 #include "ov028/code_020d9310.h"
+#include "ov028/code_020d7cac.h"
 
 struct Unk020c15a8_13 {
     /* 000 */ struct Unkov002_0210d3ecD_6 *mUnk_00;
@@ -174,6 +175,12 @@ struct Unkov002_0210d3ecD_6 {
 
 extern u8 data_ov028_020dd354[];
 s32 func_ov028_020d2924(...);
+
+u8 data_ov028_020dd354[12] = "sign_scene";
+u8 data_ov028_020dd3a0[12] = "water_scene";
+u8 data_ov028_020dd3e8[12] = "sky_scene";
+u8 data_ov028_020dd434[8] = "init";
+u8 data_ov028_020dd43c[12] = "title_scene";
 
 void func_ov028_020d8888(struct Unkov028_020d8888 *a0, struct Unkov028_020d2924_5 *a1) {
     struct Unkov028_020d2c7c_10 *v1;
@@ -999,64 +1006,16 @@ void UnkStruct_020d8864::func_v4() {
     ((vu16 *) HW_DB_BG_PLTT)[0] = 0;
 }
 
-s32 func_ov028_020d8bf8(s32 a0) {
-    func_ov028_020d79d0(a0 + 0xc);
-    return a0;
+Unkov028_020d8864::~Unkov028_020d8864() {
+    func_ov028_020d79d0((s32) this + 0xc);
 }
-
-struct Unkov028_020d6dac_3 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov028_020d5b8c_2 {
-    /* 0000 */ struct Unk020a1e78 *mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ u8 mUnk_0c[0x18];
-    /* 0024 */ u8 mUnk_24[0x18];
-    /* 003c */ s32 mUnk_3c;
-    /* 0040 */ u8 pad_40[0x68];
-    /* 00a8 */ struct Unkov028_020d6dac_3 mUnk_a8;
-    /* 00b4 */ u8 pad_b4[0xd154];
-    /* d208 */ u8 mUnk_d208[0x4];
-    /* d20c */ s32 mUnk_d20c;
-    /* d210 */ u8 pad_d210[0x20];
-    /* d230 */ s32 mUnk_d230;
-    /* d234 */ u8 pad_d234[0x20];
-    /* d254 */ s32 mUnk_d254;
-    /* d258 */ u8 pad_d258[0x20];
-    /* d278 */ s32 mUnk_d278;
-    /* d27c */ u8 pad_d27c[0xf1c];
-    /* e198 */ s32 mUnk_e198;
-    /* e19c */ u8 pad_e19c[0x44];
-    /* e1e0 */ s32 mUnk_e1e0;
-    /* e1e4 */ s32 mUnk_e1e4;
-    /* e1e8 */ s32 mUnk_e1e8;
-    /* e1ec */ s32 mUnk_e1ec;
-    /* e1f0 */ u8 pad_e1f0[0x8];
-    /* e1f8 */ s32 mUnk_e1f8;
-    /* e1fc */ s32 mUnk_e1fc;
-    /* e200 */ u8 pad_e200[0xc];
-    /* e20c */ s32 mUnk_e20c;
-    /* e210 */ s32 mUnk_e210;
-    /* e214 */ s32 mUnk_e214;
-};
-
-struct Unkov028_020d8c10 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ struct Unkov028_020d5b8c_2 mUnk_0c;
-};
 
 extern u8 data_ov028_020dd388[];
 s32 func_ov028_020d5b8c(...);
 
-struct Unkov028_020d8c10 *func_ov028_020d8c10(struct Unkov028_020d8c10 *a0) {
-    a0->mUnk_00 = data_ov028_020dd388;
-    func_ov028_020d5b8c(&a0->mUnk_0c);
-    return a0;
+Unkov028_020d8c10::Unkov028_020d8c10() {
+    mUnk_00 = data_ov028_020dd388;
+    func_ov028_020d5b8c(&mUnk_0c);
 }
 
 struct Unkov028_020d5e64_2 {
@@ -1195,15 +1154,14 @@ void UnkStruct_ov028_020d8c10::func_v3() {
                         (struct Unkov028_020d6cb0 *) &data_ov028_020dd700.mUnk_00->mUnk_08);
 }
 
-s32 func_ov028_020d8e50(s32 a0) {
-    func_ov028_020d5c70((void **) (a0 + 0xc));
-    return a0;
+Unkov028_020d8c10::~Unkov028_020d8c10() {
+    func_ov028_020d5c70((void **) ((s32) this + 0xc));
 }
 
 extern u8 data_ov028_020dd3d0[];
 
-void func_ov028_020d8e68(void **a0) {
-    *a0 = data_ov028_020dd3d0;
+UnkStruct_ov028_020d8e68::UnkStruct_ov028_020d8e68() {
+    *(void **) this = data_ov028_020dd3d0;
 }
 
 struct Unkov028_020d8e78 {
@@ -1336,12 +1294,12 @@ void UnkStruct_020d8e68::func_v3() {}
 
 void UnkStruct_020d8e68::func_v4() {}
 
-void func_ov028_020d900c(void) {}
+UnkStruct_ov028_020d8e68::~UnkStruct_ov028_020d8e68() {}
 
 extern u8 data_ov028_020dd41c[];
 
-void func_ov028_020d9010(void **a0) {
-    *a0 = data_ov028_020dd41c;
+UnkStruct_ov028_020d9010::UnkStruct_ov028_020d9010() {
+    *(void **) this = data_ov028_020dd41c;
 }
 
 struct Unkov028_020d9020 {
@@ -1455,21 +1413,14 @@ void func_ov028_020d91f4(UnkStruct_020d9010 *a0, struct Unkov028_020d8fd8Z *a1) 
     func_ov028_020da7e0(a1->mUnk_178);
 }
 
-void func_ov028_020d9220(void) {}
-
-struct Unkov028_020d9224 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-};
+UnkStruct_ov028_020d9010::~UnkStruct_ov028_020d9010() {}
 
 extern u8 data_ov028_020dd470[];
 s32 *func_ov028_020db8f0(...);
 
-struct Unkov028_020d9224 *func_ov028_020d9224(struct Unkov028_020d9224 *a0) {
-    a0->mUnk_00 = data_ov028_020dd470;
-    func_ov028_020db8f0(&a0->mUnk_0c);
-    return a0;
+Unkov028_020d9224::Unkov028_020d9224() {
+    mUnk_00 = data_ov028_020dd470;
+    func_ov028_020db8f0(&mUnk_0c);
 }
 
 struct Unkov026_020d7bb8_22 {

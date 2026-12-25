@@ -39,6 +39,10 @@
 #include "g3_util.h"
 #include "unk_virtuals.h"
 
+u8 data_ov003_0211dc28[16] = "LoadResource";
+u8 data_ov003_0211dc38[16] = "ReleaseResource";
+u8 data_ov003_0211dc98[20] = {0x53, 0x6b, 0x79, 0x47, 0x61, 0x6d, 0x65, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
+
 void func_ov003_02117324(s32 a0) {
     u8 *ge4dc = ((u8 *) &data_ov003_0211e4dc);
     s32 v1;
@@ -696,12 +700,9 @@ s32 func_ov003_02117930(struct Unkov003_02117930Z *a0) {
     return 0;
 }
 
-void func_ov003_02117a00(void) {}
+UnkStruct_021179f0::UnkStruct_021179f0() {}
 
-s32 func_ov003_02117a04(s32 a0) {
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_021179f0::~UnkStruct_021179f0() {}
 
 // non-matching: regs, sched: 13 words differ (first +0xfc)
 void func_ov003_02117a18(void) {
@@ -1357,11 +1358,11 @@ void UnkStruct_021179f0::func_v12() {
     *(s32 *) ((u8 *) this + 0x14) = 0;
     func_0206515c();
     data_020b617c.func_02021c30(0x14);
-    func_0201da34((s32) data_020b4da4);
+    func_0201da34((s32) &data_020b4da4);
 }
 
 s32 UnkStruct_021179f0::func_v2() {
-    func_0201d5b4(data_020b4da4);
+    func_0201d5b4((u8 *) &data_020b4da4);
     func_ov003_02117db0((struct Unkov003_02117db0W *) mUnk_14, 0);
 }
 
@@ -1446,7 +1447,7 @@ s32 func_ov003_02117db0(struct Unkov003_02117d88 *a0, struct Unkov003_02117db0 *
 
 void UnkStruct_021179f0::func_v3() {
     func_ov003_02117ed0();
-    func_0201dd18((struct Unk0201d6b4 *) ((s32) data_020b4da4));
+    func_0201dd18((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
 }
 
 struct Unkov003_02117ed0 {

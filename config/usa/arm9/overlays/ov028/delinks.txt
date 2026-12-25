@@ -67,4 +67,60 @@ src/ov028/code_020dc33c.cpp:
 
 // provisional: file name and boundaries
 src/ov028/code_020dca80.cpp:
-    .init       start:0x020dca80 end:0x020dcd8c
+    .init       start:0x020dca80 end:0x020dcb74
+    .ctor       start:0x020dcd8c end:0x020dcd90
+
+// provisional: file name and boundaries
+src/ov028/code_020dcb74.cpp:
+    .init       start:0x020dcb74 end:0x020dcbd4
+    .ctor       start:0x020dcd90 end:0x020dcd94
+
+// provisional: file name and boundaries
+src/ov028/code_020dcbd4.cpp:
+    .init       start:0x020dcbd4 end:0x020dcc00
+    .ctor       start:0x020dcd94 end:0x020dcd98
+
+// provisional: file name and boundaries
+src/ov028/code_020dcc00.cpp:
+    .init       start:0x020dcc00 end:0x020dcc2c
+    .ctor       start:0x020dcd98 end:0x020dcd9c
+
+// provisional: file name and boundaries
+src/ov028/code_020dcc2c.cpp:
+    .init       start:0x020dcc2c end:0x020dcc58
+    .ctor       start:0x020dcd9c end:0x020dcda0
+
+// provisional: file name and boundaries
+src/ov028/code_020dcc58.cpp:
+    .init       start:0x020dcc58 end:0x020dcc84
+    .ctor       start:0x020dcda0 end:0x020dcda4
+
+// provisional: file name and boundaries
+src/ov028/code_020dcc84.cpp:
+    .init       start:0x020dcc84 end:0x020dccb0
+    .ctor       start:0x020dcda4 end:0x020dcda8
+
+// provisional: file name and boundaries
+src/ov028/code_020dccb0.cpp:
+    .init       start:0x020dccb0 end:0x020dccdc
+    .ctor       start:0x020dcda8 end:0x020dcdac
+
+// provisional: file name and boundaries
+src/ov028/code_020dccdc.cpp:
+    .init       start:0x020dccdc end:0x020dcd08
+    .ctor       start:0x020dcdac end:0x020dcdb0
+
+// provisional: file name and boundaries
+src/ov028/code_020dcd08.cpp:
+    .init       start:0x020dcd08 end:0x020dcd34
+    .ctor       start:0x020dcdb0 end:0x020dcdb4
+
+// provisional: file name and boundaries
+src/ov028/code_020dcd34.cpp:
+    .init       start:0x020dcd34 end:0x020dcd60
+    .ctor       start:0x020dcdb4 end:0x020dcdb8
+
+// provisional: file name and boundaries
+src/ov028/code_020dcd60.cpp:
+    .init       start:0x020dcd60 end:0x020dcd8c
+    .ctor       start:0x020dcdb8 end:0x020dcdbc

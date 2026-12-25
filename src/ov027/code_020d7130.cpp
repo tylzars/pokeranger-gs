@@ -14,6 +14,9 @@
 #include "ov027/code_020db65c.h"
 #include "main/code_020620e8.h"
 
+u8 data_ov027_020ea9f4[12] = {0x82, 0xa9, 0x82, 0xab, 0x82, 0xad, 0x82, 0xaf, 0x82, 0xb1, 0, 0};
+u8 data_ov027_020eaa00[28] = "chapter_archive_%02d.fsa";
+
 // non-matching: regs: 9 words differ (first +0xcc)
 void func_ov027_020d7130(struct Unkov027_020d7130 *a0) {
     s32 v1;

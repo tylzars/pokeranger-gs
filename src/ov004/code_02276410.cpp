@@ -11,6 +11,11 @@
 #include "ov004/code_0229c9f4.h"
 #include "string.h"
 
+char data_ov004_022b1788[20] = "https:///download";
+u8 data_ov004_022b179c[20] = "https://%s/download";
+u8 data_ov004_022b17b0[8] = "9000";
+struct Unkov004_022ef47c *data_ov004_022ef47c;
+
 s32 func_ov004_02276410(void) {
     struct Unkov004_022ef478 *v1;
     struct Unkov004_022ef478 *v2;
@@ -74,14 +79,14 @@ void func_ov004_022765e4(struct Unkov004_022ef47c *a0) {
     func_ov004_02275ab8(6, a0, 0);
 }
 
-// non-matching: order: 19 words differ (first +0x4)
 void func_ov004_022765fc(s32 a0, s32 a1, s32 a2) {
+    if (a1 == 0) {
+        data_ov004_022ef47c->mUnk_00(a0, a1, a2);
+        return;
+    }
     switch (a1) {
         case 6:
             break;
-        case 0:
-            data_ov004_022ef47c->mUnk_00(a0, a1, a2);
-            return;
         case 1:
             func_ov004_02275a28(9, 0xffff86e7);
             break;
@@ -106,8 +111,6 @@ void func_ov004_022765fc(s32 a0, s32 a1, s32 a2) {
         default:
             func_020793c0();
             break;
-        case 9:
-            break;
     }
     data_ov004_022ef47c->mUnk_00(a0, a1, a2);
 }
@@ -127,53 +130,47 @@ void func_ov004_022766f4(void) {
     v2();
 }
 
-// non-matching: size: 8 bytes smaller (0x1b0 vs 0x1b8); 75 words differ (first +0x20)
 void func_ov004_02276738(void) {
-    s32 v1;
-    struct Unkov004_022ef47c *v2;
     s32 v3;
-    struct Unkov004_022ef47c *v4;
-    struct Unkov004_022ef47c *v5;
-    s32 b12;
-    u8 b16[400];
-    u8 b416[256];
 
-    while (TRUE) {
-        v1 = func_ov004_022763ec();
-        if (v1 == 3) {
-            break;
-        }
-        if (v1 == 4) {
-            func_ov004_022758d0(&b12);
-            func_ov004_02275a28(0xe, b12);
+    while (1) {
+        v3 = func_ov004_022763ec();
+        if (v3 == 3) {
+            struct Unkov004_022ef47c *v1;
+            u8 b1[0x100];
+            u8 b2[0x190];
+
+            v1 = data_ov004_022ef47c;
+            if (strlen(v1->mUnk_50) + strlen(data_ov004_022b1788) > 0xff) {
+                func_ov004_022765fc(0, 8, -1);
+                return;
+            }
+            func_02076f0c(b1, 0x100, data_ov004_022b179c, (s32) v1->mUnk_50);
+            v1 = data_ov004_022ef47c;
+            if (func_ov004_02273f6c(v1->mUnk_91, strlen((char *) v1->mUnk_91), b2, 0x190) < 0) {
+                func_ov004_022765fc(0, 8, -1);
+                return;
+            }
+            if (func_ov004_0229c2d4(func_ov004_022765cc, func_ov004_022765e4, b1, b2, data_ov004_022ef47c->mUnk_08,
+                                    data_ov004_022ef47c->mUnk_28, func_ov004_022765fc) == 0) {
+                func_ov004_022765fc(0, 8, -1);
+                return;
+            }
+            data_ov004_022ef47c->mUnk_48 = 1;
+            func_ov004_022765fc(0, 0, -1);
+            return;
+        } else if (v3 == 4) {
+            s32 b0;
+
+            func_ov004_022758d0(&b0);
+            func_ov004_02275a28(0xe, b0);
             data_ov004_022ef47c->mUnk_00(0, 3, -1);
             return;
-        }
-        if (v1 == 5) {
+        } else if (v3 == 5) {
             func_ov004_022765fc(0, 6, -1);
         }
-        func_020779a0(0x64);
+        func_020779a0(100);
     }
-    v2 = data_ov004_022ef47c;
-    v3 = strlen(v2->mUnk_50);
-    if ((u32) (v3 + strlen(data_ov004_022b1788)) > 0xff) {
-        func_ov004_022765fc(0, 8, -1);
-        return;
-    }
-    func_02076f0c(b416, 0x100, data_ov004_022b179c, (s32) v2->mUnk_50);
-    v4 = data_ov004_022ef47c;
-    if (func_ov004_02273f6c(v4->mUnk_91, strlen((char *) v4->mUnk_91), b16, 0x190) < 0) {
-        func_ov004_022765fc(0, 8, -1);
-        return;
-    }
-    v5 = data_ov004_022ef47c;
-    if (func_ov004_0229c2d4(func_ov004_022765cc, func_ov004_022765e4, b416, b16, v5->mUnk_08, v5->mUnk_28,
-                            func_ov004_022765fc) == 0) {
-        func_ov004_022765fc(0, 8, -1);
-        return;
-    }
-    data_ov004_022ef47c->mUnk_48 = 1;
-    func_ov004_022765fc(0, 0, -1);
 }
 
 struct Unkov004_022ef47c_2 {

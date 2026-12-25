@@ -11,6 +11,8 @@
 #include "code_02083a80.h"
 #include "unk_virtuals.h"
 
+s32 data_020aa6e4;
+
 s32 func_02005188(struct Unk02004304 *a0) {
     s32 v1 = 0;
 

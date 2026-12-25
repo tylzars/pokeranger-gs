@@ -286,8 +286,9 @@ void UnkStruct_02036bb8::func_020374e8(struct Unk020374e8B *a1) {
                     v5->mUnk_76 = 4;
                     v5->mUnk_6c = 0;
                     v5->mUnk_41 = 0x12;
+                    s32 tV72 = v6->mUnk_04;
                     v12 = v5->mUnk_43;
-                    v13 = v6->mUnk_04 * v6->mUnk_00 + v6->mUnk_08;
+                    v13 = tV72 * v6->mUnk_00 + v6->mUnk_08;
                     v6->mUnk_00 = v13;
                     if (v12 == 0) {
                         v14 = v13 >> 0x10;

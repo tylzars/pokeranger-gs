@@ -436,17 +436,13 @@ s32 func_ov003_0210f1e8(s32 a0) {
     return a0;
 }
 
-s32 func_ov003_0210f210(s32 a0) {
-    func_ov003_02102000(a0 + 0x4c);
-    ((s32(*)(...)) func_020127bc)(a0);
-    return a0;
-}
+UnkStruct_0211d438::~UnkStruct_0211d438() {}
 
 void func_ov003_0210f230(struct Unkov003_0210f230 *a0) {
     a0->mUnk_13c = 1;
 }
 
-s32 UnkStruct_0211d4c0::func_v2(s32 a1) {
+void UnkStruct_0211d4c0::func_v2(s32 a1) {
     func_ov003_0210f248(this);
 }
 

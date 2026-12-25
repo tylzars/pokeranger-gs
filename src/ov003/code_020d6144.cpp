@@ -50,7 +50,7 @@ s32 UnkStruct_ov003_020d5eb8::func_v5() {
                 ((struct Unk0200a910 *) &a->mUnk_23e8)->func_0200a8b8(a->mUnk_2424, 0x1000239, 0);
                 func_0201620c((struct Unk0201620cY *) a->mUnk_08, 1,
                               func_ov003_020d4088((struct Unkov003_020d4088Y *) data_ov003_0211e224.mUnk_00));
-                func_02018354((struct Unk02018354Y *) a->mUnk_08, 1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
+                func_02018354((struct Unk02018354Y_2 *) a->mUnk_08, 1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
                 a->mUnk_24a8 = 1;
             }
             return 0;

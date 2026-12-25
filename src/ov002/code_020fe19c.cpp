@@ -1547,7 +1547,6 @@ s32 func_ov002_020ff2dc(...);
 s32 func_0205651c(...);
 s32 func_0205646c(...);
 
-// non-matching: regs, sched: 4 words differ (first +0x54)
 void func_ov002_020fe91c(struct Unkov002_020fe91cV *a0, struct Unkov002_020fe91cT *a1) {
     s32 v8 __attribute__((aligned(4)));
     s32 v7;
@@ -1573,8 +1572,9 @@ void func_ov002_020fe91c(struct Unkov002_020fe91cV *a0, struct Unkov002_020fe91c
     } while (v3 != 0);
     a0->mUnk_ba4 = a1->mUnk_1b4;
     a0->mUnk_ba8 = a1->mUnk_1b8;
+    s32 tV17 = a1->mUnk_1bc;
     v6 = a1->mUnk_1c0;
-    a0->mUnk_bac = a1->mUnk_1bc;
+    a0->mUnk_bac = tV17;
     a0->mUnk_bb0 = v6;
     a0->mUnk_bb4 = a1->mUnk_1c4;
     a0->mUnk_bb6 = a1->mUnk_1c6;

@@ -18,6 +18,8 @@
 #include "ov026/code_020d98fc.h"
 #include "ov026/code_020d00c0_ov026.h"
 #include "unk_virtuals.h"
+#include "code_02079d64.h"
+#include "ov026/code_020d6390.h"
 
 struct Unkov026_020d70c8 {
     /* 00 */ u8 pad_00[0x4];
@@ -442,6 +444,27 @@ s32 func_ov026_020d7db0(struct Unkov026_020d67a0 *a0, s32 a1) {
         }
     }
     return 0xff;
+}
+
+UnkStruct_020d7e0c::UnkStruct_020d7e0c() : UnkStruct_02061d18(1) {
+    mUnk_23c4 = -1;
+    mUnk_23c8 = 0;
+    func_ov026_020d667c((struct Unkov026_020d667c *) mUnk_23cc);
+    mUnk_2434 = 4;
+    mUnk_2468 = 1;
+    mUnk_246c = 0;
+    mUnk_2470 = 0;
+    mUnk_248c = 0;
+    mUnk_249c = 0;
+    mUnk_24a0 = 3;
+    mUnk_251c = 9;
+    mUnk_2520 = 0;
+    MI_CpuFill8((u8 *) this + 0x2458, 0, 8);
+    MI_CpuFill8((u8 *) this + 0x2460, 0, 8);
+    MI_CpuFill8(mUnk_2474, 0, 0xc);
+    MI_CpuFill8(&mUnk_2480, 0, 0xc);
+    MI_CpuFill8(&mUnk_2490, 0, 0xc);
+    MI_CpuFill8(mUnk_24a4, 0, 0x18);
 }
 
 struct Unkov026_020d66d0_2 {

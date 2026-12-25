@@ -29,6 +29,8 @@ struct Unkov002_020ea8c0Y {
     /* 85c */ u16 mUnk_85c;
 };
 
+const s32 data_ov002_0211fa88[7] = {0x28, 0x38, 0x48, 0x58, 0x68, 0x18, 0x18};
+
 s32 func_ov002_020ea8c0(s32 a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;

@@ -363,13 +363,13 @@ void func_0206038c(struct Unk0206038cZ *a0) {
     v1 = data_020aa2d4->mUnk_08;
     a0->mUnk_34 = 0;
     if (v1 == 0) {
-        func_02018354(a0->mUnk_00, 1, 0x136b, 0x1800, 0x1800, 0, 1, 0);
+        func_02018354((struct Unk02018354Y_2 *) a0->mUnk_00, 1, 0x136b, 0x1800, 0x1800, 0, 1, 0);
         func_02060bfc(a0);
         return;
     }
     a0->mUnk_14 = func_0205c418(&data_020bd32c, 0);
     func_02060b20(a0);
-    func_02018354(a0->mUnk_00, 1, 0x136b, 0x1800, 0x1800, 0, 1, 0);
+    func_02018354((struct Unk02018354Y_2 *) a0->mUnk_00, 1, 0x136b, 0x1800, 0x1800, 0, 1, 0);
     a0->mUnk_04 = 0;
 }
 

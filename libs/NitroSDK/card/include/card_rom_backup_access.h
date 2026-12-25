@@ -32,6 +32,16 @@ typedef struct BuildInfoLayout {
     char mCps[1028];
 } BuildInfoLayout;
 
+extern BuildInfoLayout BuildInfo;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+const void *func_02000b9c(const void *symbol);
+#ifdef __cplusplus
+}
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif

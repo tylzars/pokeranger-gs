@@ -27,7 +27,7 @@ struct Unk02017f7cZ;
 struct Unk02017fe0Y;
 struct Unk02017fe0Z;
 struct Unk02018320;
-struct Unk02018354Y;
+struct Unk02018354Y_2;
 struct Unk0201849cZ;
 struct Unk02018574X;
 struct Unk02018574Y;
@@ -462,6 +462,7 @@ public:
     void func_020624e4(s32 a1);
     void func_020625b0();
     void func_02062658();
+    UnkStruct_02061d18(s32 a1);
     virtual ~UnkStruct_02061d18();
     virtual s32 func_v2();
     virtual void func_v3();
@@ -501,6 +502,7 @@ public:
 
 class UnkStruct_ov026_020d00c0 : public UnkStruct_02061d18 {
 public:
+    UnkStruct_ov026_020d00c0(s32 a1);
     virtual ~UnkStruct_ov026_020d00c0();
     virtual void func_v20();
     virtual void func_v25();
@@ -655,7 +657,7 @@ void func_02018248(s32 a0);
 s32 func_020182e8(u8 *a0);
 void func_0201831c(s32 a0);
 void func_02018320(struct Unk02018320 *a0);
-void func_02018354(struct Unk02018354Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+void func_02018354(struct Unk02018354Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 s32 func_0201849c(struct Unk0201849cZ *a0);
 struct Unk02018574Z *func_02018574(struct Unk02018574X *a0, s32 a1, s32 a2);
 struct Unk02018624B *func_02018624(struct Unk02018624 *a0, s32 a1, s32 a2);

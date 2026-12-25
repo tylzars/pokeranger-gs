@@ -4,11 +4,14 @@
 #include "ov002/code_020f88ac.h"
 #include "types.h"
 
+char data_ov002_021213f8[8] = "Proc";
+char data_ov002_02121480[24] = "FieldTeleportState.cpp";
+
 static inline void func_ov002_020e457c_inline(s32 a) {
     if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_1) {
-        func_ov002_020eb058(&data_ov002_0212981c, a, 7);
+        func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, a, 7);
     } else {
-        func_ov002_020eb058(&data_ov002_0212981c, a, 3);
+        func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, a, 3);
     }
 }
 
@@ -42,7 +45,7 @@ static inline void func_ov002_020e457c_inline7(UnkStruct_020f63c8 *a, s32 b) {
     a->mUnk_7c8 = b;
 }
 
-static inline void func_ov002_020e457c_inline8(Unk020b61b0 *a, s32 b, s32 c, s32 d) {
+static inline void func_ov002_020e457c_inline8(UnkStruct_020b61b0 *a, s32 b, s32 c, s32 d) {
     if (a->func_02022580(b) != 1) {
         a->func_02022538(b, c, d);
     }
@@ -50,7 +53,7 @@ static inline void func_ov002_020e457c_inline8(Unk020b61b0 *a, s32 b, s32 c, s32
 
 void UnkStruct_020e4298::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
     UnkStruct_020b4da4 *p = &data_020b4da4;
-    Unk020b61b0 *q = &data_020b61b0;
+    UnkStruct_020b61b0 *q = &data_020b61b0;
 
     switch (mUnk_04) {
         case 0:
@@ -111,7 +114,7 @@ void UnkStruct_020e4298::func_v1(UnkStruct_020d3fe4 *a, s32 b) {
             s32 y;
             s32 x;
 
-            if (func_ov002_020eb1e8(&data_ov002_0212981c) != 0) {
+            if (func_ov002_020eb1e8((struct UnkStruct_020eb058 *) &data_ov002_0212981c) != 0) {
                 return;
             }
             v = a->func_v11(-1)->func_v11();

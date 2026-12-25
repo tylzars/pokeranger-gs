@@ -16,6 +16,7 @@
 #include "ov026/code_020d0d84_ov026.h"
 #include "ov026/code_020d8c58.h"
 #include "unk_virtuals.h"
+#include "ov026/code_020e606c.h"
 
 s32 UnkStruct_020d7e0c::func_ov026_020d98fc(s32 a1) {
     s32 v1;
@@ -477,9 +478,11 @@ void *func_ov026_020da454(void *a0, s32 a1) {
     return func_02022754((struct Unk0202272c *) a0, a1);
 }
 
-void **func_ov026_020da460(void **a0) {
-    func_02002128(a0);
-    return a0;
+Unkov026_020da460::~Unkov026_020da460() {}
+
+UnkStruct_020da474::UnkStruct_020da474() : UnkStruct_02061d18(0) {
+    mUnk_23c4 = 0xc;
+    func_0200a82c(mUnk_23c8);
 }
 
 s32 func_02061dc8(...);

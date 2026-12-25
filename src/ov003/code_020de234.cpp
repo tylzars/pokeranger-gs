@@ -19,6 +19,7 @@
 #include "main/code_02045bb4.h"
 #include "ov003/code_020ff7fc.h"
 #include "unk_virtuals.h"
+#include "main/code_02022580.h"
 
 struct Unkov003_020de234Z {
     /* 000 */ u8 pad_00[0xed9];
@@ -556,7 +557,6 @@ struct Unkov003_020de69cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-extern struct Unk020b6468 data_020b6468;
 s32 func_ov003_020e5dec(...);
 s32 func_ov003_020e6fb0(...);
 s32 func_0205b08c(...);
@@ -564,7 +564,6 @@ s32 func_ov003_020e0524(...);
 s32 func_020266dc(...);
 s32 func_02025dfc(...);
 
-extern struct Unk020b6468 data_020b6468;
 s32 func_ov003_020e5dec(...);
 s32 func_ov003_020e6fb0(...);
 s32 func_0205b08c(...);

@@ -4,9 +4,91 @@
 #include "ov004/jb3_list.h"
 #include "ov004/code_02297854.h"
 #include "ov004/sound_data.h"
+#include "ov004/code_022892bc.h"
+#include "ov004/code_0227ddc4.h"
+#include "ov004/code_0227db34.h"
+#include "ov004/menu_pair_loading.h"
+#include "ov004/code_02295cb8.h"
+#include "ov004/code_0228f480.h"
+#include "ov004/bg2_scr_buffer.h"
+#include "ov004/code_0229030c.h"
+#include "ov004/code_02281b5c.h"
+#include "ov004/code_02296714.h"
+#include "ov004/code_022971ac.h"
+#include "ov004/code_022898a8.h"
+#include "vram_load_2d_graphics.h"
+#include "code_02075988.h"
+#include "registers.h"
 
 s32 _Z19func_ov004_02281b5cPFvvE(...);
 s32 _Z19func_ov004_02289594v(...);
+
+struct Unkov004_022892bc {
+    /* 00 */ u8 mUnk_00[23];
+};
+
+struct Unkov004_022892bcB {
+    /* 00 */ u8 mUnk_00[21];
+};
+
+struct Unkov004_022892bcC {
+    /* 00 */ u8 mUnk_00[22];
+};
+
+extern struct Unkov004_022892bc data_ov004_022afb2b;
+extern struct Unkov004_022892bcB data_ov004_022afb00;
+extern struct Unkov004_022892bcC data_ov004_022afb15;
+
+char data_ov004_022b2258[20] = "char/ybObjKb.ncl.l";
+char data_ov004_022b226c[24] = "char/jbBgStep2.ncg.l";
+char data_ov004_022b2284[24] = "char/jbBgStep21.ncg.l";
+char data_ov004_022b229c[20] = "char/jb3List.nsc.l";
+
+void func_ov004_022892bc(void) {
+    struct Unkov004_022892bc s1 = data_ov004_022afb2b;
+    struct Unkov004_022892bcB s2 = data_ov004_022afb00;
+    struct Unkov004_022892bcC s3 = data_ov004_022afb15;
+
+    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x218 | 0xc00;
+    LoadFileToVram(data_ov004_022b2258, GX_LoadOBJPltt);
+    LoadFileToVram(data_ov004_022b226c, func_02075ce8);
+    LoadFileToVram(data_ov004_022b2284, func_02075c28);
+    LoadFileToVram((const char *) s2.mUnk_00, GX_LoadBGPltt);
+    LoadFileToVram(data_ov004_022b229c, func_020759e8);
+    data_ov004_022f1a2c.mUnk_08->mUnk_08 =
+        (u8 *) LoadFile(BuildFilePathWithLanguage((const char *) s1.mUnk_00), 0, 4);
+    CreateBg2ScrBuffer(data_ov004_022f1a2c.mUnk_08->mUnk_08);
+    RequestBg2ScrUpload();
+    data_ov004_022f1a2c.mUnk_08->mUnk_0c = LoadFile(BuildFilePathWithLanguage((const char *) s2.mUnk_00), 0, 4);
+    data_ov004_022f1a2c.mUnk_08->mUnk_10 = LoadFile(BuildFilePathWithLanguage((const char *) s3.mUnk_00), 0, 4);
+    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 3;
+    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & ~3) | 3;
+    *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 3;
+    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 2;
+    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 3;
+    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 2;
+}
+
+void func_ov004_022894d0(void) {
+    s32 sp0;
+
+    GetApWorkCopy();
+    func_ov004_02281bbc(0, &sp0);
+    if (sp0 != 0) {
+        return;
+    }
+    data_ov004_022f1a2c.mUnk_04 = 0;
+    data_ov004_022f1a2c.mUnk_00 = 0;
+    data_ov004_022f1a2c.mUnk_02 = 0;
+}
+
+void func_ov004_0228950c(void) {
+    StartBlendBrightnessFade(2, 1, 1, 8);
+    StartBlendBrightnessFade(2, 0, 0x1d, 8);
+    CombineDispcntBits(1, 1);
+    CombineDispcntBits(0, 0x1d);
+    func_ov004_02281b5c(func_ov004_02289560);
+}
 
 void func_ov004_02289560(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
@@ -16,6 +98,11 @@ void func_ov004_02289560(void) {
         return;
     }
     _Z19func_ov004_02281b5cPFvvE(_Z19func_ov004_02289594v);
+}
+
+void func_ov004_02289594(void) {
+    func_ov004_022895a4();
+    func_ov004_02289acc();
 }
 
 struct Unkov004_022f1a2c_2 {

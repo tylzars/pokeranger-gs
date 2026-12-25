@@ -34,6 +34,12 @@
 #include "ov003/code_021159bc.h"
 #include "ov003/code_02116654.h"
 
+const s32 data_ov003_02119788[2] = {0x18dd, 0x252c};
+const s32 data_ov003_02119790[2] = {0x100011b, 0x18d7};
+u8 data_ov003_0211c928[12] = "InitBase";
+s8 data_ov003_0211c970[8] = "start";
+u8 data_ov003_0211c978[16] = "SkyContext.cpp";
+
 void UnkStruct_0211c94c::func_v8(s32 a1) {
     func_02057a94(0);
     func_020567d0(&data_020bd2c4);

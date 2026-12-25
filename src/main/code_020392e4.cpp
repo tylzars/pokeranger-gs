@@ -14,6 +14,9 @@
 #include "matrix_4x3_basic_2.h"
 #include "main/code_02023108.h"
 
+const u8 data_0209c1d4[10] = {1, 0, 0, 0, 0x80, 0xa, 0x40, 0, 0x68, 0xd};
+const u8 data_0209c1e8[10] = {2, 0, 0, 0, 0, 0xd, 0x80, 0xff, 0, 0xb};
+
 // non-matching: size, frame: 4 bytes smaller (0x384 vs 0x388); 72 words differ (first +0x4)
 void func_020392e4(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020392e4X *a2) {
     s32 v1;
@@ -470,8 +473,8 @@ struct Unk020c20bc_6 {
     /* 08 */ s32 mUnk_08;
 };
 
-extern u8 data_0209c1d4[];
-extern u8 data_0209c1e8[];
+extern const u8 data_0209c1d4[];
+extern const u8 data_0209c1e8[];
 struct Unk02023088_3 *func_02023088(...);
 
 // non-matching: size, frame: 16 bytes smaller (0x338 vs 0x348); 113 words differ (first +0x0)

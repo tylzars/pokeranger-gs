@@ -311,6 +311,22 @@ struct Unkov023_020d9d70 {
     /* 64 */ u16 mUnk_64;
 };
 
+struct Unkov023_020d2390 {
+    Unkov023_020d2390();
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 pad_0c[0x18];
+    /* 24 */ s32 mUnk_24;
+};
+
+class UnkStruct_020d2644 {
+public:
+    UnkStruct_020d2644();
+    ~UnkStruct_020d2644();
+    /* 0 */ s32 mUnk_00;
+};
+
 extern u8 data_ov023_020d9488[];
 extern struct Unk020114d4 data_ov023_020d95d0;
 extern struct Unkov023_020d5c8c data_ov023_020d969c;

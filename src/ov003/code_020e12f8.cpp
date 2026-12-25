@@ -14,6 +14,7 @@
 #include "ov003/code_020d3f24.h"
 #include "main/code_02023108.h"
 #include "main/code_02025778.h"
+#include "main/code_02022580.h"
 
 struct Unkov003_0211e230_13 {
     /* 00 */ struct Unkov003_020de054 *mUnk_00[4];
@@ -50,7 +51,6 @@ struct Unkov003_020e12f8Z {
     /* 04 */ s32 mUnk_04;
 };
 
-extern struct Unk020b6468_3 data_020b6468;
 s32 func_020266dc(...);
 s32 func_02025dfc(...);
 

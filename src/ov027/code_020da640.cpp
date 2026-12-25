@@ -1,9 +1,21 @@
 #include "types.h"
 #include "code_02079d64.h"
 #include "code_020da510.h"
+#include "ov027/code_020da180.h"
 
 void func_ov027_020da640(void) {
     MI_CpuFill8(func_ov027_020da634(), 0, 0x14);
+}
+
+struct Unkov027_020da658 *func_ov027_020da658(void) {
+    return (struct Unkov027_020da658 *) ((u8 *) func_ov027_020da4d0() + 0xcc);
+}
+
+struct Unkov027_020da658 *func_ov027_020da668(void) {
+    struct Unkov027_020da658 *p = func_ov027_020da658();
+
+    ((u8 *) p)[0x18] = 0;
+    return p;
 }
 
 struct Unkov027_020eacdc_5 {
@@ -30,15 +42,18 @@ struct Unkov027_020eacdc_5 {
     /* 44 */ u32 mUnk_44;
 };
 
+struct Unk020da68c {
+    u32 mUnk_00_0 : 8;
+};
+
 struct Unkov027_020eacdc_5 *_Z19func_ov027_020da4d0v(...);
 
 s32 func_ov027_020da67c(void) {
     return _Z19func_ov027_020da4d0v()->mUnk_04;
 }
 
-// non-matching: size: 4 bytes smaller (0x14 vs 0x18); 3 words differ (first +0xc)
 s32 func_ov027_020da68c(void) {
-    return (u8) _Z19func_ov027_020da4d0v()->mUnk_40;
+    return ((struct Unk020da68c *) &_Z19func_ov027_020da4d0v()->mUnk_40)->mUnk_00_0;
 }
 
 s32 func_ov027_020da6a4(void) {
@@ -53,12 +68,10 @@ s32 func_ov027_020da6d0(void) {
     return 0x38;
 }
 
-// non-matching: order: 1 word differs (first +0x8)
 s32 func_ov027_020da6d8(void) {
-    return (int) (_Z19func_ov027_020da4d0v() + 0x40);
+    return (s32) ((u8 *) _Z19func_ov027_020da4d0v() + 0x40);
 }
 
-// non-matching: order: 1 word differs (first +0x8)
 s32 func_ov027_020da6e8(void) {
-    return (int) (_Z19func_ov027_020da4d0v() + 0x78);
+    return (s32) ((u8 *) _Z19func_ov027_020da4d0v() + 0x78);
 }

@@ -3,6 +3,8 @@
 #include "ov004/code_02275b70.h"
 #include "ov004/code_02276410.h"
 
+u8 data_ov027_020eac74[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 void func_ov027_020e9d28(s32 a0, s32 a1) {
     data_ov027_020eadd8.z = 1;
     if (a1 != 0) {

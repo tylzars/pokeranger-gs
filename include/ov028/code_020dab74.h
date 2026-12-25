@@ -14,7 +14,7 @@ struct Vec3;
 class UnkStruct_020dd570 : public UnkStruct_020a29a4 {
 public:
     UnkStruct_020dd570() {}
-    virtual ~UnkStruct_020dd570();
+    virtual ~UnkStruct_020dd570() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v4();
@@ -26,7 +26,7 @@ public:
 class UnkStruct_020dd5ac : public UnkStruct_020a29a4 {
 public:
     UnkStruct_020dd5ac() : mUnk_10d0(0) {}
-    virtual ~UnkStruct_020dd5ac();
+    virtual ~UnkStruct_020dd5ac() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
     virtual void func_v4();
@@ -40,12 +40,13 @@ public:
 class UnkStruct_020dd5e4 : public UnkStruct_020dd120 {
 public:
     virtual ~UnkStruct_020dd5e4();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
 };
 
 class UnkStruct_020da2ac {
 public:
+    ~UnkStruct_020da2ac();
     UnkStruct_020da2ac();
 
     /* 0000 */ s32 mUnk_00;

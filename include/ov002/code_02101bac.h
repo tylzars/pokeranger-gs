@@ -36,7 +36,9 @@ public:
     /* 82c */ u8 pad_82c[0x8];
     /* 834 */ Unk020031ac mUnk_834;
     /* 83c */ s8 mUnk_83c;
-    /* 83d */ u8 pad_83d[0xf];
+    /* 83d */ u8 pad_83d[0x3];
+    /* 840 */ s32 mUnk_840;
+    /* 844 */ u8 pad_844[0x8];
     /* 84c */ s32 mUnk_84c;
     /* 850 */ u8 pad_850[0x4];
     /* 854 */ s32 mUnk_854;
@@ -88,6 +90,8 @@ public:
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;
+    /* 74 */ s32 mUnk_74;
+    /* 78 */ Unk020031ac mUnk_78;
 };
 
 s32 func_02003108(s32 a, s32 b);

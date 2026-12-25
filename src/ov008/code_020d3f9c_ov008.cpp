@@ -52,7 +52,7 @@ s32 func_ov008_020d3f9c(struct Unkov008_020d3f9cZ *a0) {
     if (func_02017a6c((s32) a0->mUnk_2c, 0) == 1 || a0->mUnk_1c != 0) {
         return 0;
     }
-    v1 = (struct Unkov008_020d3f9cY *) func_02001d9c((struct Unk020aa19c *) &data_020aa19c);
+    v1 = (struct Unkov008_020d3f9cY *) func_02001d9c((s32) &data_020aa19c);
     v2 = (struct Unkov008_020d3f9cX *) data_020aa0f4.func_0200148c();
     v3 = &data_020b617c;
     if (a0->mUnk_2bd0 == 1) {

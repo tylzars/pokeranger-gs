@@ -86,14 +86,13 @@ struct Unk02017ca0_3 {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: order: 3 words differ (first +0x8)
 void func_ov008_020d286c(s32 a0) {
     s32 v1;
     struct Unk02017ca0_3 *v2;
 
     v1 = a0 + 0x2c;
     while (TRUE) {
-        v2 = ((struct Unk02017ca0_3 * (*) (...)) func_02017ca0)(v1);
+        v2 = ((struct Unk02017ca0_3 * (*) (...)) func_02017ca0)((a0 + 0x2c));
         if (!v2) {
             break;
         }

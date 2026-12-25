@@ -449,7 +449,6 @@ void UnkStruct_0202b244::func_v19() {
 
 void UnkStruct_0202b244::func_v20() {}
 
-// non-matching: size: 124 bytes smaller (0x24c vs 0x2c8); 121 words differ (first +0x4)
 void UnkStruct_0202b244::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
     struct Unk0202b684Y *v1;
     s32 v2;
@@ -527,7 +526,7 @@ void UnkStruct_0202b244::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
                                 v5->mUnk_08[0].mUnk_1c = mUnk_8c + 0x18 - v3 - (u16) (v17 >> 0x10 >> 0xc);
                             }
                         }
-                        v20 = v5->mUnk_08[0].mUnk_18 - (mUnk_ec == 0xf7 ? 0 : v10 - mUnk_98);
+                        v20 = v5->mUnk_08[0].mUnk_18 - (0xf7 ? 0 : v10 - mUnk_98 == mUnk_ec);
                         v5->mUnk_08[0].mUnk_18 = v20;
                         v5->mUnk_08[0].mUnk_14 = FX_Atan2Idx(v20 - 0x80, v5->mUnk_08[0].mUnk_1c - 0x60);
                         v4++;
@@ -535,7 +534,7 @@ void UnkStruct_0202b244::func_v10(struct Unk0202ba6cW *a1, s32 a2) {
                         v5 += 0;
                     } while (v4 < mUnk_f4);
                 }
-                v21 = v2 + 1;
+                v21 = 0 + 1;
                 v2 = v21;
                 v22 = mUnk_f0;
                 v3 += 8;
@@ -584,7 +583,13 @@ s32 UnkStruct_0202b244::func_v4() {
 
 UnkStruct_0202b244::~UnkStruct_0202b244() {}
 
-// non-matching: sched: 8 words differ (first +0x30)
+UnkStruct_0202bd88::UnkStruct_0202bd88() {
+    mUnk_80 = 0;
+    mUnk_84 = 0;
+    mUnk_8c = 0;
+    mUnk_88 = 0;
+}
+
 void UnkStruct_0202bd88::func_v6() {
     UnkStruct_0202902c::func_v6();
     mUnk_80 = 0;
@@ -595,9 +600,7 @@ void UnkStruct_0202bd88::func_v6() {
     mUnk_450 = 0;
     mUnk_454 = 0;
     mUnk_458 = 0;
-    mUnk_420 = 0x1f;
-    mUnk_41e = 0x1f;
-    mUnk_41c = 0x1f;
+    mUnk_41c = mUnk_41e = mUnk_420 = 0x1f;
     func_02032ed8((UnkStruct_0202cce0 *) this, 0x40, 0x40, 0x80, 0x80);
 }
 

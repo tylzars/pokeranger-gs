@@ -4,6 +4,7 @@
 #include "main/code_02041f14.h"
 #include "main/code_02043bdc.h"
 #include "main/code_02045bb4.h"
+#include "main/code_02047974.h"
 #include "main/code_0204d88c.h"
 #include "ov026/code_020e08a0.h"
 #include "main/code_0204ac88.h"
@@ -25,6 +26,8 @@ typedef s32 (*FN)(...);
 extern u8 data_020b96f8[];
 extern u8 data_020b9718[];
 s32 func_ov026_020e1048(...);
+
+u8 data_020b95cc[216];
 
 // non-matching: size, frame: 8 bytes smaller (0x340 vs 0x348); 97 words differ (first +0x24)
 void func_02046f1c(s32 a0, s32 a1) {
@@ -549,6 +552,13 @@ void func_02047798(s32 a0) {
     data_020b874c.mUnk_0e = a0;
 }
 
+void func_020477a8(struct Unk020477a8 *a0, s32 a1) {
+    u8 v1;
+
+    v1 = a1 % 8;
+    a0->mUnk_08[a1 / 8] |= (u8) (1 << v1);
+}
+
 s32 func_020477e0(struct Unk020477e0 *a0, s32 a1) {
     s32 v2;
     s32 v4;
@@ -578,29 +588,10 @@ s32 func_0204785c(struct Unk0204785c *a0) {
     return i < 4;
 }
 
-struct Unk0200df90 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ struct Unk0200df90C **mUnk_04;
-};
-
-struct Unk0204511c {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ u8 pad_04[0x330];
-    /* 334 */ struct Unk0200df90 mUnk_334;
-};
-
-s32 func_0204853c(...);
-struct Unk0204511c *func_0204511c(...);
-
-s32 func_0204792c(s32 a0) {
-    func_0204853c(a0 + 0x8b0);
-    func_0204511c(a0);
-    return a0;
+UnkStruct_020478e0::UnkStruct_020478e0() {
+    data_020b99f8 = (UnkStruct_020422a4 *) &mUnk_8b0;
+    data_020b99f8->mUnk_1d4 = &data_020bcf34;
+    mUnk_8ac = 0;
 }
 
-s32 func_0204794c(s32 a0) {
-    ((s32(*)(...)) func_0204853c)(a0 + 0x8b0);
-    ((struct Unk0204511c * (*) (...)) func_0204511c)(a0);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_020478e0::~UnkStruct_020478e0() {}

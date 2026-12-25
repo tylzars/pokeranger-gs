@@ -39,6 +39,10 @@ struct Unkov004_0226c014 {
 };
 
 struct Unkov004_0226c034 {
+#ifdef __cplusplus
+    Unkov004_0226c034();
+    ~Unkov004_0226c034();
+#endif
     /* 00 */ u8 pad_00[0x68];
     /* 68 */ s32 mUnk_68;
 };
@@ -130,7 +134,7 @@ struct Unkov004_022f464c {
     /* 22f8 */ u16 mUnk_22f8;
 };
 
-extern u8 data_ov004_022b32b8[];
+extern struct Unk02000d58 data_ov004_022b32b8;
 extern u8 data_ov004_022b3340[];
 extern struct Unkov004_022ef340 data_ov004_022ef340;
 #ifdef __cplusplus
@@ -141,8 +145,6 @@ void func_ov004_0226c7a4(void);
 }
 #endif
 
-struct Unkov004_0226c034 *func_ov004_0226c000(struct Unkov004_0226c034 *a0);
-struct Unkov004_0226c014 *func_ov004_0226c014(struct Unkov004_0226c014 *a0);
 void func_ov004_0226c034(struct Unkov004_0226c034 *a0);
 s32 func_ov004_0226c040(void);
 s32 func_ov004_0226c0b0(struct Unk0226c0a4 *a0);

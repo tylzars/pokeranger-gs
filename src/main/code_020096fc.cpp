@@ -280,14 +280,13 @@ void func_02009de4(s32 *a0, s32 a1) {
     func_0200c8b0(&data_020ab234, a1);
 }
 
-void func_02009df8(void) {}
+UnkStruct_02009df8::~UnkStruct_02009df8() {}
 
-struct Unk02009dfc *func_02009dfc(struct Unk02009dfc *a0) {
-    func_02009e14(a0);
-    return a0;
+Unk02009dfc::Unk02009dfc() {
+    func_02009e14(this);
 }
 
-void func_02009e10(void) {}
+Unk02009dfc::~Unk02009dfc() {}
 
 void func_02009e14(struct Unk02009dfc *a0) {
     a0->mUnk_00 = 0xff;

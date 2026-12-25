@@ -11,7 +11,7 @@ struct Unkov024_020d1108 {
     /* 6 */ s16 mUnk_06;
 };
 
-extern struct Unkov024_020d1108 data_ov024_020d1108[];
+extern const struct Unkov024_020d1108 data_ov024_020d1108[];
 
 s32 func_ov024_020d0d18(UnkStruct_ov024_020d00c0 *a0);
 s32 func_ov024_020d0eb8(UnkStruct_ov024_020d00c0 *a0);

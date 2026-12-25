@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02012314.h"
+#include "ov002/code_020d6408_types.h"
 
 class UnkStruct_020f80d0;
 struct Unkov002_020ffb2c_2;
@@ -20,8 +21,9 @@ struct Unkov002_0210026cZ;
 struct Unkov002_02100678Y;
 struct Unkov002_02100678Z;
 
-class UnkStruct_021243b8 : public UnkStruct_02012764 {
+class UnkStruct_021243b8 : public UnkStruct_02012934 {
 public:
+    using UnkStruct_02012764::func_v3;
     virtual ~UnkStruct_021243b8();
     virtual void func_v3();
 };

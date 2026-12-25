@@ -255,3 +255,99 @@ l8:;
     a0->mUnk_12 = v7;
     return v2;
 }
+
+// non-matching: size, frame: 8 bytes larger (0x174 vs 0x16c); sub sp vs no sub sp; ldr r3 from [r0, #20] at +0x4 vs ldr r3 from [r0]; beq at +0x34 vs at +0x2c
+s32 func_0207a570(u8 *a0, void *param_2, s32 a2) {
+    struct Unk0207a2f0_3 *q = (struct Unk0207a2f0_3 *) a0;
+    u8 *a1 = (u8 *) param_2;
+    u32 *p;
+    s32 n;
+    u8 *t;
+    u32 x;
+    u32 y;
+    s32 m;
+    s32 c;
+    s32 d;
+    s32 w;
+    s32 b;
+    s32 f;
+    u8 e;
+
+    p = (u32 *) q->mUnk_00;
+    n = q->mUnk_04;
+    t = (u8 *) q->mUnk_08;
+    x = q->mUnk_0c;
+    y = q->mUnk_10;
+    m = q->mUnk_14;
+    c = q->mUnk_16;
+    d = q->mUnk_17;
+    w = q->mUnk_18;
+    if (m != 0) {
+        if (m <= 0) {
+            m = *a1++;
+            a2--;
+            *t++ = m;
+            m = ((m + 1) << 1) - 1;
+        }
+        do {
+            if (a2 == 0) {
+                goto end;
+            }
+            *t++ = *a1++;
+            a2--;
+            if (--m == 0) {
+                t = (u8 *) q + 0x1d;
+            }
+        } while (m > 0);
+    }
+    while (n > 0) {
+        while (c < 32) {
+            if (a2 == 0) {
+                goto end;
+            }
+            x |= *(u32 *) a1++ << c;
+            a2--;
+            c += 8;
+        }
+        do {
+            b = x >> 31;
+            e = *t;
+            t = (u8 *) ((((u32) t >> 1) << 1) + (((e & 0x3f) + 1) << 1) + b);
+            m = 0;
+            f = (e << b) & 0x80;
+            x <<= 1;
+            c--;
+            if (f != 0) {
+                y >>= w;
+                y |= *t << (32 - w);
+                t = (u8 *) q + 0x1d;
+                d += w;
+                if (n <= (d >> 3)) {
+                    y >>= 32 - d;
+                    d = 32;
+                }
+                if (d == 32) {
+                    *p++ = y;
+                    d = 0;
+                    n -= 4;
+                    if (n <= 0) {
+                        n = 0;
+                        goto end;
+                    }
+                }
+            }
+        } while (c > 0);
+    }
+end:
+    q->mUnk_00 = (s32) p;
+    q->mUnk_04 = n;
+    q->mUnk_08 = (struct Unk0207a2f0B_3 *) t;
+    q->mUnk_0c = x;
+    q->mUnk_10 = y;
+    q->mUnk_14 = m;
+    q->mUnk_16 = c;
+    q->mUnk_17 = d;
+    q->mUnk_18 = w;
+    return n;
+}
+

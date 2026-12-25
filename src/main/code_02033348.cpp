@@ -15,7 +15,11 @@
 #include "mi_dma_itcm.h"
 #include "unk_virtuals.h"
 
-// non-matching: regs, sched: the load of a1->mUnk_08 r1 vs r3; mov r2, r9 and add r8 before ldr r1 [sl, #40] vs after
+const u8 data_0209c0dc[10] = {2, 0, 0, 0, 0, 0x10, 0, 0xff, 0, 0};
+const u8 data_0209c0e6[10] = {1, 0, 0, 0, 0, 0, 0, 4, 0, 0x10};
+const u8 data_0209c0f0[10] = {2, 0, 0, 0, 0, 0x10, 0xf0, 0xff, 0, 0};
+const u16 data_0209c0fa[7] = {3, 4, 5, 6, 7, 8, 0};
+
 // it
 void UnkStruct_0203329c::func_v7(struct Unk02033348B *a1) {
     struct Unk020292c4B *v1;
@@ -60,9 +64,10 @@ void UnkStruct_0203329c::func_v7(struct Unk02033348B *a1) {
     v9 = a1->mUnk_04;
     mUnk_a0 = v1;
     mUnk_a4 = v9;
+    s32 tV33 = v1->mUnk_20;
     mUnk_80 = 8 << v1->mUnk_20;
     mUnk_84 = 8 << v1->mUnk_24;
-    v2 = func_02033c38(this, v1->mUnk_20);
+    v2 = func_02033c38(this, tV33);
     v3 = func_02033c38(this, v1->mUnk_24);
     mUnk_a8.mUnk_00 = mUnk_a0;
     mUnk_a8.mUnk_04 = mUnk_a4;
@@ -79,9 +84,9 @@ void UnkStruct_0203329c::func_v7(struct Unk02033348B *a1) {
     v5 = mUnk_ec;
     v6 = mUnk_f0;
     v8 = ((v4 * 2 + 3) & ~3) + v4 * 0x20 + 0x20;
-    mUnk_28 = func_020010ec(v8, 4);
+    mUnk_28[0] = func_020010ec(v8, 4);
     v7 = &a1->mUnk_08->mUnk_10;
-    func_020765e4(&b0, mUnk_28, v8);
+    func_020765e4(&b0, mUnk_28[0], v8);
     func_02074ea8(&b0, 0);
     for (i = 0; i < v4; i++) {
         func_02074cec(&b0, v7->mUnk_0c << v2, v7->mUnk_0e << v3);
@@ -93,7 +98,7 @@ void UnkStruct_0203329c::func_v7(struct Unk02033348B *a1) {
         v7++;
     }
     func_02074ecc(&b0);
-    mUnk_3c = func_02076604(&b0);
+    mUnk_3c[0] = func_02076604(&b0);
     func_02033c28();
     mUnk_e8 = 0;
 }
@@ -364,9 +369,16 @@ struct Unk020336f0B {
     /* 6c */ s32 (*mUnk_6c)(...);
 };
 
-extern u8 data_0209c0dc[];
-extern u8 data_0209c0f0[];
+extern const u8 data_0209c0dc[];
+extern const u8 data_0209c0f0[];
 s32 func_02029288(...);
+
+void UnkStruct_0203329c::func_v9() {
+    func_02029150(this);
+    mUnk_70 = 0;
+    mUnk_80 = 0;
+    mUnk_84 = 0;
+}
 
 // non-matching: size: 132 bytes larger (0x2b4 vs 0x230); 56 words differ (first +0xa0)
 void func_020336f0(struct Unk020336f0 *a0, s32 a1) {
@@ -657,7 +669,7 @@ struct Unk02033c4c {
     /* 148 */ struct Unk02030ad0B_4 mUnk_148;
 };
 
-extern u8 data_0209c0e6[];
+extern const u8 data_0209c0e6[];
 
 void func_02033c4c(struct Unk02033c4c *a0, s32 a1) {
     if (a0->mUnk_e8 != 5) {
@@ -727,13 +739,16 @@ struct Unk02033d94B {
     /* 6c */ s32 (*mUnk_6c)(...);
 };
 
-// non-matching: order: 10 words differ (first +0x10)
 void func_02033d94(struct Unk02033d94 *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
 
-    for (v1 = 0; v1 != a1; v1++) {
+    v1 = 0;
+    for (;;) {
+        if (v1 == a1)
+            break;
         ((UnkVirtuals *) a0)->func_v27();
-        a0->mUnk_9e = ((s32(*)(...)) func_02033ff8)(a0);
+        a0->mUnk_9e = ((s32 (*)(...)) func_02033ff8)(a0);
+        v1++;
     }
 }
 

@@ -92,49 +92,45 @@ struct Unk020cfc84 {
 struct Unk020cfb50 {
     /* 00 */ s32 (*mUnk_00)();
     /* 04 */ s32 (*mUnk_04)();
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ volatile s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
 
 extern struct Unk020c6584_4 OSi_ThreadInfo;
 extern struct Unk020cfb50 data_020cfb50;
-extern s32 (*data_020cfb60[])();
+extern s32 (*volatile data_020cfb60[])();
 s32 _Z13func_02095618i();
 
-// non-matching: regs: 15 words differ (first +0x54)
 s32 func_0208da80(s32 a0) {
-    struct Unk020cfc84 *v1;
-    struct Unk020cfb50 *v2;
+    s32 *v1;
     s32 v3;
-
     s32 (*v4)();
-    struct Unk020cfc84 *v5;
+    s32 *v5;
     s32 v6;
     s32 (*v7)();
 
-    if (((s32(*)()) OS_TryLockMutex)(((struct Unk020cfca8_8 *) &data_020cfca8)) == 0) {
-        (*(struct Unk020cfc60 *) &data_020cfc60).mUnk_00[0] = OSi_ThreadInfo.mUnk_04->mUnk_6c;
-        (*(struct Unk020cfc84 *) &data_020cfc84).mUnk_00[0] = 1;
-    } else if ((*(struct Unk020cfc60 *) &data_020cfc60).mUnk_00[0] == OSi_ThreadInfo.mUnk_04->mUnk_6c) {
-        v1 = ((struct Unk020cfc84 *) &data_020cfc84);
-        v1->mUnk_00[0] = v1->mUnk_00[0] + 1;
+    if (((s32(*)()) OS_TryLockMutex)(data_020cfca8) == 0) {
+        data_020cfc60[0] = OSi_ThreadInfo.mUnk_04->mUnk_6c;
+        data_020cfc84[0] = 1;
+    } else if (data_020cfc60[0] == OSi_ThreadInfo.mUnk_04->mUnk_6c) {
+        v1 = data_020cfc84;
+        v1[0] = v1[0] + 1;
     } else {
-        ((s32(*)()) OS_LockMutex)(((struct Unk020cfca8_8 *) &data_020cfca8));
-        (*(struct Unk020cfc60 *) &data_020cfc60).mUnk_00[0] = OSi_ThreadInfo.mUnk_04->mUnk_6c;
-        (*(struct Unk020cfc84 *) &data_020cfc84).mUnk_00[0] = 1;
+        ((s32(*)()) OS_LockMutex)(data_020cfca8);
+        data_020cfc60[0] = OSi_ThreadInfo.mUnk_04->mUnk_6c;
+        data_020cfc84[0] = 1;
     }
-    v2 = &data_020cfb50;
-    while ((&data_020cfb50)->mUnk_08 > 0) {
-        v3 = v2->mUnk_08 - 1;
+    while (data_020cfb50.mUnk_08 > 0) {
+        v3 = data_020cfb50.mUnk_08 - 1;
         v4 = data_020cfb60[v3];
-        v2->mUnk_08 = v3;
+        data_020cfb50.mUnk_08 = v3;
         v4();
     }
-    v5 = ((struct Unk020cfc84 *) &data_020cfc84);
-    v6 = v5->mUnk_00[0] - 1;
-    v5->mUnk_00[0] = v6;
+    v5 = data_020cfc84;
+    v6 = v5[0] - 1;
+    v5[0] = v6;
     if (v6 == 0) {
-        ((s32(*)()) OS_UnlockMutex)(((struct Unk020cfca8_8 *) &data_020cfca8));
+        ((s32(*)()) OS_UnlockMutex)(data_020cfca8);
     }
     v7 = data_020cfb50.mUnk_00;
     if (v7 != 0) {

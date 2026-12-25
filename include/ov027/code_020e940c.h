@@ -27,7 +27,7 @@ BOOL func_ov004_02276af4(Unk020e8de0B *a, void *b, s32 c);
 BOOL func_ov004_02276b2c(s32 *a, s32 *b);
 }
 
-extern const char data_ov027_020eac3c[];
-extern const char data_ov027_020eac44[];
-extern const char data_ov027_020eac58[];
+extern char data_ov027_020eac3c[];
+extern char data_ov027_020eac44[];
+extern char data_ov027_020eac58[];
 extern Unk020eadd8 data_ov027_020eadd8;

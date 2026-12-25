@@ -25,12 +25,14 @@ extern u8 data_020a292c[];
 extern u8 data_020a29a4[];
 extern u8 data_ov003_0211d270[];
 
+const u8 data_ov003_02119798[24] = {0, 1, 0, 1, 0, 0, 0, 1, 0, 2, 2, 0, 0, 2, 0, 1, 1, 0, 0, 2, 0, 2, 3, 0};
+
 UnkStruct_0210b67c::UnkStruct_0210b67c() {
     mUnk_1d8 = 0;
     mUnk_1e6 = 0;
 }
 
-s32 UnkStruct_0210b67c::func_v2(s32 a1) {
+void UnkStruct_0210b67c::func_v2(s32 a1) {
     if (mUnk_04_0 == 0) {
         return;
     }
@@ -1169,7 +1171,7 @@ struct Unkov003_0210bb3cB_2 {
     /* 04 */ u16 mUnk_04;
 };
 
-extern u8 data_ov003_02119798[];
+extern const u8 data_ov003_02119798[];
 s32 func_ov003_0210bd90(...);
 
 // non-matching: sched: 2 words differ (first +0x74)
@@ -1277,26 +1279,22 @@ struct Unkov003_0210bd90Y {
     /* 16 */ u16 mUnk_16;
 };
 
-// non-matching: size: 8 bytes smaller (0x40 vs 0x48); 5 words differ (first +0x4)
 s32 func_ov003_0210bd90(s32 a0, struct Unkov003_0210bd90Y *a1, s32 a2, s32 a3) {
-    struct Unkov003_0210bd90Y *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = a1;
+    struct R6Row { u16 m[3]; };
     v2 = 0;
-    do {
-        v3 = v1->mUnk_00;
+    for (; v2 < 4; v2++) {
+        v3 = ((R6Row *) a1)[v2].m[0];
         if (a2 <= v3) {
-            v4 = v1->mUnk_02;
+            v4 = ((R6Row *) a1)[v2].m[1];
             if (a3 <= v4) {
                 return a1->mUnk_04[v2].mUnk_00;
             }
         }
-        v2++;
-        v1 += 0;
-    } while (v2 < 4);
+    }
     return a1->mUnk_16;
 }
 

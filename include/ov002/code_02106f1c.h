@@ -1,6 +1,7 @@
 #pragma once
-
 #include "types.h"
+
+void func_ov002_02107a0c(s32 a0);
 
 struct Unkov002_021247b4;
 

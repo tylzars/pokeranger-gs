@@ -4,8 +4,11 @@
 #include "main/code_02000b98.h"
 #include "unk_virtuals.h"
 
-void *func_02048510(void) {
-    return data_ov002_0212282c;
+u8 data_020b9ce0[448];
+u8 data_020ba260[960];
+
+struct Unk0212282c *func_02048510(void) {
+    return (struct Unk0212282c *) data_ov002_0212282c;
 }
 
 struct Unk0204b7b4B_14 {
@@ -75,32 +78,9 @@ struct Unk020a4cdc_16 {
 };
 
 extern struct Unk020a4cdc_16 data_020a4f98;
-s32 func_02042108(...);
+UnkStruct_0204851c::UnkStruct_0204851c() {}
 
-struct Unk020b99f8_14 *func_0204851c(struct Unk020b99f8_14 *a0) {
-    func_02042108(a0);
-    a0->mUnk_00 = &data_020a4f98;
-    return a0;
-}
-
-s32 func_020421b0(...);
-
-s32 func_0204853c(s32 a0) {
-    func_020421b0(a0);
-    return a0;
-}
-
-struct Unk02009064_69 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_69 *mUnk_28;
-    /* 2c */ struct Unk02009064_69 *mUnk_2c;
-};
-
-s32 func_02048550(s32 a0) {
-    ((s32(*)(...)) func_020421b0)(a0);
-    func_0200119c((void *) a0);
-    return a0;
-}
+UnkStruct_0204851c::~UnkStruct_0204851c() {}
 
 struct Unk0204856cZ {
     /* 00 */ s32 pad_00[24];

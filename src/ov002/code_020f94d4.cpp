@@ -1,4 +1,5 @@
 #include "ov002/code_020f94d4.h"
+#include "ov002/code_020db61c.h"
 #include "fixed_arctangent.h"
 #include "main/code_02012fe8.h"
 #include "fixed_vector_math.h"
@@ -80,51 +81,21 @@ s32 func_ov002_020f97a4(struct Unkov002_020f97a4 *a0, s32 a1, s32 a2) {
     return v2;
 }
 
-struct Unkov002_020f97d4Z {
-    /* 00 */ s32 mUnk_00[4];
-};
+static inline struct Unkov002_020f97d4Z func_ov002_020f97d4_inline() {
+    struct Unkov002_020f97d4Z a;
+    s32 *b = (s32 *) &a;
 
-extern u8 data_ov002_02120d90[];
-extern u8 data_ov002_02120e2c[];
-extern u8 data_ov002_02124104[];
-extern u8 data_ov002_02124174[];
-extern u8 data_ov002_021241ac[];
-s32 func_ov002_020f63c8(...);
+    b[0] = 0;
+    b[1] = 0;
+    b[2] = 0;
+    b[3] = 0;
+    return a;
+}
 
-// non-matching: size: 4 bytes smaller (0xec vs 0xf0); 26 words differ (first +0x3c)
-void func_ov002_020f97d4(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    u8 sp0[16];
-
-    func_ov002_020f63c8(a0);
-    *(s32 *) ((u8 *) a0 + 0x7f0) = (s32) data_ov002_02120e2c;
-    *(s32 *) ((u8 *) a0) = (s32) data_ov002_02124104;
-    *(s32 *) ((u8 *) a0 + 0x1d4) = (s32) data_ov002_02124174;
-    *(s32 *) ((u8 *) a0 + 0x7f0) = (s32) data_ov002_021241ac;
-    *(s32 *) ((u8 *) a0 + 0x804) = 0;
-    *(s32 *) ((u8 *) a0 + 0x808) = 1;
-    *(s32 *) ((u8 *) a0 + 0x80c) = 1;
-    v1 = (s32) sp0;
-    *(s32 *) ((u8 *) a0 + 0x810) = 0x1ccc;
-    *(s32 *) ((u8 *) v1) = 0;
-    *(s32 *) ((u8 *) v1 + 4) = 0;
-    *(s32 *) ((u8 *) v1 + 8) = 0;
-    *(s32 *) ((u8 *) v1 + 0xc) = 0;
-    *(struct Unkov002_020f97d4Z *) ((u8 *) a0 + 0x814) = *(struct Unkov002_020f97d4Z *) ((u8 *) v1);
-    *(s32 *) ((u8 *) a0 + 0x824) = (s32) data_ov002_02120d90;
-    *(s32 *) ((u8 *) a0 + 0x828) = 0;
-    *(s32 *) ((u8 *) a0 + 0x82c) = 0;
-    *(s32 *) ((u8 *) a0 + 0x830) = 0;
-    *(s32 *) ((u8 *) a0 + 0x834) = 0;
-    *(u16 *) ((u8 *) a0 + 0x85c) = 0;
-    *(u8 *) ((u8 *) a0 + 0x85f) = 0;
-    v2 = a0;
-    *(s32 *) ((u8 *) a0 + 0x860) = (*(s32 *) ((u8 *) a0 + 0x860) & ~1 & ~2) | 4;
-    if (a0 != 0) {
-        v2 = (s32) a0 + 0x7f0;
-    }
-    *(s32 *) ((u8 *) a0 + 0x828) = v2;
-    *(s32 *) ((u8 *) a0 + 0x830) = 0x2000;
-    *(s32 *) ((u8 *) a0 + 0x7dc) |= 0x80;
+UnkStruct_020f97d4::UnkStruct_020f97d4()
+    : mUnk_804(0), mUnk_808(1), mUnk_80c(1), mUnk_810(0x1ccc), mUnk_814(func_ov002_020f97d4_inline()), mUnk_85c(0), mUnk_85f(0),
+      mUnk_860_0(0), mUnk_860_1(0), mUnk_860_2(1) {
+    mUnk_824.mUnk_04 = this;
+    mUnk_824.mUnk_0c = 0x2000;
+    mUnk_7dc |= 0x80;
 }

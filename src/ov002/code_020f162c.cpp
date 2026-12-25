@@ -16,6 +16,8 @@
 #include "main/code_02000b98.h"
 #include "main/code_02003060.h"
 
+u8 data_ov002_02122e4c[20] = "sFallCrumbledFloor";
+
 // non-matching: regs, order: 33 words differ (first +0x5c)
 void func_ov002_020f162c(struct Unkov002_020f162cY *a0, struct Unkov002_020f162cV *a1) {
     s32 v2;

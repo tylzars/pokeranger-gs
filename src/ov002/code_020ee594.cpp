@@ -21,6 +21,8 @@ extern u8 data_ov002_02121e80[];
 s32 func_02003880(...);
 s32 func_0202208c(...);
 
+u8 data_ov002_02121e80[12] = {0x54, 0x6f, 0x75, 0x63, 0x68, 0x25, 0x30, 0x33, 0x64, 0, 0, 0};
+
 s32 UnkStruct_020ed9e8::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0 &&
         (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&

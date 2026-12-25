@@ -7,6 +7,22 @@
 class UnkStruct_02023088;
 struct Unk02029290;
 struct Unk020292c4;
+
+struct Unk0202f5f4 {
+    /* 00 */ u16 mUnk_00[3];
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u8 pad_0a[0x2];
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u8 mUnk_10;
+    /* 11 */ u8 mUnk_11;
+};
+
+struct Unk0202f070;
+struct Unk0202f5f4_2;
+struct Unk02023088_12;
+void func_0202f5f4(struct Unk0202f070 *a0, struct Unk0202f5f4_2 *a1, struct Unk02023088_12 *a2);
 struct Unk0202e8fcW;
 struct Unk0202ea08C;
 struct Unk0202ed8c;

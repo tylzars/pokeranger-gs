@@ -61,6 +61,8 @@ struct Unkov002_02117438V {
     /* 4b */ s8 mUnk_4b;
 };
 
+const struct Unk020031ac data_ov002_0211fbfc[5] = {{0x80, 0x5a}, {0x5a, 0x5a}, {0x50, 0xb0}, {0xe1, -2}, {0x48, 0xa0}};
+
 void func_ov002_02117438(struct Unkov002_02117438W *a0, s32 a1, s32 a2, struct Unkov002_02117438V *a3) {
     struct Unkov002_02117438Y *v2;
     s32 v3;
@@ -135,7 +137,7 @@ void UnkStruct_02116418::func_ov002_021175d4() {
         s32 v9 = v7 + 0x40;
 
         if (v2 > v6 && v2 < v8 && v4 > v7 && v4 < v9) {
-            func_0201cec8(data_020b4da4);
+            func_0201cec8(&data_020b4da4);
             if (mUnk_24[v3] == 0) {
                 mUnk_20++;
                 func_ov002_021175d4_inline(this, mUnk_1c - mUnk_20);

@@ -353,7 +353,6 @@ struct Unk0201af9cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order: 13 words differ (first +0x18)
 void func_0201af9c(struct Unk0201af9c *a0, s32 a1, struct Unk020aa7d4_4 *a2) {
     s32 v1;
     s32 v2;
@@ -363,10 +362,10 @@ void func_0201af9c(struct Unk0201af9c *a0, s32 a1, struct Unk020aa7d4_4 *a2) {
         return;
     }
     v1 = a0->mUnk_2c->mUnk_2c;
-    sp0.mUnk_00 = a0->mUnk_14 << 0xc;
-    sp0.mUnk_04 = a0->mUnk_18 << 0xc;
-    v2 = *(volatile s32 *) 0x4000000;
+    sp0.mUnk_04 = a0->mUnk_18 * 0x1000;
+    sp0.mUnk_00 = a0->mUnk_14 * 0x1000;
     a2 = v1 == 0 ? ((struct Unk020aa7d4_4 *) &data_020aa7d4) : ((struct Unk020aa7d4_4 *) &data_020aabec);
+    v2 = *(volatile s32 *) 0x4000000;
     ((s32(*)(...)) func_0200b95c)(&a0->mUnk_34, v2 & 0x300010, a2, &sp0);
 }
 

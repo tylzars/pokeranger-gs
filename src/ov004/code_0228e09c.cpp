@@ -27,6 +27,10 @@ struct Unkov004_022f1a5c {
 
 extern struct Unkov004_022f1a5c data_ov004_022f1a5c;
 
+char data_ov004_022b2494[24] = "char/jbBgStep3.ncg.l";
+char data_ov004_022b24ac[24] = "char/ybBgStep3.ncl.l";
+char data_ov004_022b24c4[20] = "char/xb4Multi.nsc.l";
+
 void func_ov004_0228e09c(void) {
     s32 sp0;
 

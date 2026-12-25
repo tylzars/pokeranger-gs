@@ -8,6 +8,11 @@
 #include "code_0208c928.h"
 #include "code_0208c93c.h"
 #include "os_reset.h"
+#include "code_0208c304.h"
+#include "ctrdg_init.h"
+
+u8 data_020cf584[188];
+struct Unk020cf640 data_020cf640;
 
 void CTRDG_Init(void) {
     if (data_020cf560.mUnk_08 != 0) {
@@ -29,78 +34,59 @@ void CTRDG_Init(void) {
     CTRDG_Enable(0);
 }
 
-extern u8 data_020cf580[];
-extern u8 data_020cf584[];
-extern u8 gCartridgeWork[];
-s32 OS_SetIrqMask();
-s32 CTRDGi_LockByProcessor();
-s32 CTRDGi_ChangeLatestAccessCycle();
-s32 DC_InvalidateRange();
-s32 MI_DmaCopy16();
-s32 CTRDGi_RestoreAccessCycle();
-s32 CTRDGi_UnlockByProcessor();
-s32 CTRDG_IsExisting();
-s32 MIi_CpuCopy32();
-s32 DC_FlushAll();
-s32 CTRDGi_SendtoPxi();
-s32 WaitByLoop();
+extern struct Unk0208c304 data_020cf580 __attribute__((aligned(32)));
+extern CTRDGState gCartridgeWork;
 
-// non-matching: size, frame: 16 bytes larger (0x204 vs 0x1f4); 70 words differ (first +0x0)
+// non-matching: sched: 3 words differ (first +0x24)
 void func_0208c698(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    CTRDGLockByProc v1;
+    CTRDGLockByProc v2;
+    OSIrqMask v3;
+    u16 v4;
+    u32 v5;
     s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u8 sp0[8];
-    u8 sp8[8];
+    s32 i;
+    struct Unk0208c304 *v7;
+    CTRDGModuleInfo *v8;
 
-    if (*(s32 *) ((u8 *) ((u8 *) &data_020cf560)) != 0) {
+    if (data_020cf560.mUnk_00 != 0) {
         return;
     }
-    v1 = *(vu16 *) 0x4000300;
-    *(s32 *) ((u8 *) ((u8 *) &data_020cf560)) = 1;
-    if ((v1 & 1) == 0) {
+    data_020cf560.mUnk_00 = 1;
+    if (!((*(vu16 *) 0x4000300) & 1)) {
         return;
     }
-    v2 = *(vu16 *) 0x4000208;
     v3 = OS_SetIrqMask(0x40000);
-    *(vu16 *) 0x4000208 = 1;
-    CTRDGi_LockByProcessor(*(u16 *) ((u8 *) gCartridgeWork + 2), (s32) sp8);
-    v4 = (*(vu16 *) 0x4000204 & 0x8000) >> 0xf;
-    CTRDGi_ChangeLatestAccessCycle((s32) sp0);
-    *(vu16 *) 0x4000204 = *(vu16 *) 0x4000204 & ~0x8000;
-    DC_InvalidateRange((s32) data_020cf580 + 0x80, 0x40);
-    MI_DmaCopy16(1, 0x8000080, (s32) data_020cf580 + 0x80, 0x40);
-    *(vu16 *) 0x4000204 = (*(vu16 *) 0x4000204 & ~0x8000) | (v4 << 0xf);
-    CTRDGi_RestoreAccessCycle((s32) sp0);
-    CTRDGi_UnlockByProcessor(*(u16 *) ((u8 *) gCartridgeWork + 2), (s32) sp8);
-    if (*(vu8 *) 0x27fff9b != 0 || *(vu8 *) 0x27fff9a == 0) {
-        v5 = 0;
-        *(vu16 *) 0x27ffc30 = *(u16 *) ((u8 *) data_020cf580 + 0xbe);
-        while (v5 < 3) {
-            v6 = *(u8 *) ((u8 *) data_020cf580 + v5 + 0xb5);
-            v7 = v5 + 0x27ffc30;
-            v5++;
-            *(u8 *) ((u8 *) v7 + 2) = v6;
+    v4 = reg_OS_IME;
+    reg_OS_IME = 1;
+    CTRDGi_LockByProcessor(gCartridgeWork.id, &v1);
+    v6 = (reg_MI_EXMEMCNT & 0x8000) >> 15;
+    CTRDGi_ChangeLatestAccessCycle(&v2);
+    reg_MI_EXMEMCNT &= ~0x8000;
+    DC_InvalidateRange((u8 *) &data_020cf580 + 0x80, 0x40);
+    MI_DmaCopy16(1, (const void *) 0x8000080, (u8 *) &data_020cf580 + 0x80, 0x40);
+    reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | (v6 << 15);
+    CTRDGi_RestoreAccessCycle(&v2);
+    CTRDGi_UnlockByProcessor(gCartridgeWork.id, &v1);
+    if (SYSTEM_WORK_PTR->mUnk_39a[1] != 0 || SYSTEM_WORK_PTR->mUnk_39a[0] == 0) {
+        v8 = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
+        v7 = &data_020cf580;
+        v8->mIdHalfword = v7->mUnk_be;
+        for (i = 0; i < 3; i++) {
+            v8->mExLsiId[i] = v7->mUnk_b5[i];
         }
-        *(vu16 *) 0x27ffc36 = *(u16 *) ((u8 *) data_020cf580 + 0xb0);
-        *(volatile s32 *) 0x27ffc38 = *(s32 *) ((u8 *) data_020cf580 + 0xac);
-        v8 = CTRDG_IsExisting();
-        *(vu8 *) 0x27fff9b = v8 != 0;
-        *(vu8 *) 0x27fff9a = 1;
+        v8->mMakerCode = v7->mUnk_b0;
+        v8->mIdWord = v7->mUnk_ac;
+        SYSTEM_WORK_PTR->mUnk_39a[1] = CTRDG_IsExisting() ? 1 : 0;
+        SYSTEM_WORK_PTR->mUnk_39a[0] = 1;
     }
-    MIi_CpuCopy32(0xffff0020, (s32) data_020cf584, 0x9c);
+    MIi_CpuCopy32((const void *) 0xffff0020, data_020cf580.mUnk_04, 0x9c);
     DC_FlushAll();
-    CTRDGi_SendtoPxi((u32) ((s32) data_020cf580 + 0xfe000000) >> 5 << 6 | 1);
-    while (*(u16 *) ((u8 *) gCartridgeWork) != 1) {
+    CTRDGi_SendtoPxi((((u32) &data_020cf580 - 0x02000000) >> 5) << 6 | 1);
+    while (gCartridgeWork.flag != 1) {
         WaitByLoop(1);
     }
-    v9 = *(vu16 *) 0x4000208;
-    *(vu16 *) 0x4000208 = v2;
-    OS_SetIrqMask(v3, v9);
+    v5 = reg_OS_IME;
+    reg_OS_IME = v4;
+    OS_SetIrqMask(v3);
 }

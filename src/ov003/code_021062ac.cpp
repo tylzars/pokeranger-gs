@@ -8,6 +8,7 @@
 #include "ov003/code_02102428.h"
 #include "main/code_02028e3c.h"
 #include "unk_virtuals.h"
+#include "ov003/code_02107494.h"
 
 void UnkStruct_02105a58::func_v5() {}
 
@@ -355,16 +356,4 @@ extern u8 data_ov003_0211cedc[];
 extern struct Unk020a1e78_17 data_ov003_0211cf08;
 s32 func_ov003_021159bc(...);
 
-struct Unkov003_021066e4 *func_ov003_021066e4(struct Unkov003_021066e4 *a0) {
-    a0->mUnk_00 = data_ov003_0211cde4;
-    a0->mUnk_04 = (Unk020a1e78_17 *) (&data_020a29bc);
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_00 = data_ov003_0211cedc;
-    a0->mUnk_04 = &data_ov003_0211cf08;
-    a0->mUnk_1c = 0;
-    func_ov003_021159bc(a0->mUnk_2c);
-    return a0;
-}
+UnkStruct_021066e4::UnkStruct_021066e4() : mUnk_1c(0) {}

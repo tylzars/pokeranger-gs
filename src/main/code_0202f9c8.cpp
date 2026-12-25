@@ -192,7 +192,7 @@ void UnkStruct_0202f6d4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v10;
     s32 v11;
 
-    if (mUnk_3c != 0 && mUnk_10 == 1) {
+    if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         MI_SendGXCommand(3, mUnk_1c, mUnk_24);
         *(volatile s32 *) 0x4000440 = 3;
         *(volatile s32 *) 0x4000454 = 0;
@@ -220,7 +220,7 @@ void UnkStruct_0202f6d4::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
         *(volatile s32 *) 0x400046c = mUnk_16c;
         *(volatile s32 *) 0x400046c = v11;
         *(volatile s32 *) 0x400046c = 0x1000;
-        MI_SendGXCommand(3, mUnk_28, mUnk_3c);
+        MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
     }
     if (a1 != 0) {
         ((UnkStruct_020a29a4B *) a1)->func_v0();
@@ -241,7 +241,6 @@ void UnkStruct_0202f6d4::func_v11(struct Unk0202bd34B *a1) {
     mUnk_168 = a1->mUnk_04;
 }
 
-// non-matching: size, frame: no ldr at +0x5c vs ldr; no b at +0x6c vs b; asr reused vs asr twice; r7 pushed vs sub sp
 // #4; 16 bytes smaller (0x3b8 vs 0x3c8)
 void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
     s32 v1;
@@ -254,7 +253,8 @@ void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
     mUnk_110 = a1->mUnk_2c;
     func_v10((struct Unk0202ba6cW *) &a1->mUnk_34, -1);
     v1 = a1->mUnk_30;
-    if (mUnk_110 == 1) {
+    switch (mUnk_110) {
+    case 1:
         v1 = mUnk_8c;
         if (mUnk_7c == 0x2e) {
             v1 += 31;
@@ -262,6 +262,9 @@ void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
         if (mUnk_7c == 0x2f) {
             v1 += 29;
         }
+        break;
+    case 2:
+        break;
     }
     mUnk_04 = v1;
     mUnk_11c = a1->mUnk_0a;
@@ -344,13 +347,17 @@ void UnkStruct_0202f6d4::func_020300d0(UnkStruct_02023088 *a1) {
     if (a1->mUnk_20 != 0) {
         mUnk_184.mUnk_28 = a1->mUnk_20;
     }
-    if (mUnk_f4 == 1) {
+    switch (mUnk_f4) {
+    case 1:
         if (a1->mUnk_34.mUnk_00 != 0xffff) {
             mUnk_154 = a1->mUnk_34.mUnk_00;
         }
         if (a1->mUnk_34.mUnk_04 != 0xffff) {
             mUnk_158 = a1->mUnk_34.mUnk_04;
         }
+        break;
+    case 2:
+        break;
     }
 }
 

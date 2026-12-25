@@ -90,7 +90,7 @@ extern s32 data_ov027_020ea954[];
 extern u8 data_ov027_020ea97c[];
 extern u8 data_ov027_020ea984[];
 extern u8 data_ov027_020ea988[];
-extern struct Unkov027_020eac80 data_ov027_020eac80;
+extern struct Unk020d0164 data_ov027_020eac80;
 
 s32 func_ov027_020d0234(void);
 void func_ov027_020d03ac(struct Unkov027_020d03ac *a0);

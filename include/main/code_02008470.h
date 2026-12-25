@@ -102,6 +102,8 @@ struct Unk02008ea4 {
 };
 
 struct Unk02008f0c {
+    Unk02008f0c();
+    ~Unk02008f0c();
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unk02008cdcZ *mUnk_04;
 };
@@ -194,6 +196,13 @@ struct Unk020b7c7c {
     /* 50 */ s32 mUnk_50;
 };
 
+struct Unk02008d74 {
+    Unk02008d74();
+    ~Unk02008d74();
+    /* 00 */ u8 pad_00[0x38];
+    /* 38 */ s32 mUnk_38;
+};
+
 extern u8 data_020a2124[];
 extern u8 data_020a2134[];
 
@@ -213,18 +222,14 @@ s32 func_02008c90(struct Unk02008c84 *a0, s32 a1);
 s32 func_02008c9c(s32 a0);
 struct Unk02008cb4Y *func_02008cb4(struct Unk02008cb4Y *a0);
 void func_02008cdc(struct Unk02008cdcZ *a0, s32 a1);
-void *func_02008db4(void *a0);
 void func_02008dd8(struct Unk020aa714 *a0, s32 a1, s32 a2);
 void func_02008e30(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_02008e9c(struct Unk020aa714 *a0);
 void func_02008ea4(struct Unk02008e30 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_02008f0c(struct Unk02008f0c *a0);
 void func_02008f54(struct Unk02008f0c *a0, s32 a1);
 void func_02008f9c(struct Unk02008f0c *a0, s32 a1, s32 a2);
 NNSG2dFont *func_02008fb8(struct Unk02009008 *a0, s32 a1);
 s32 func_02009008(struct Unk02009008 *a0, s32 a1);
-struct Unk02009064 *func_02009044(struct Unk02009064 *a0);
-struct Unk02009064 *func_02009064(struct Unk02009064 *a0);
 void func_02009080(struct Unk02009064 *a0);
 void func_02009094(struct Unk02009064 *a0);
 struct Unk02009064 *func_020090dc(struct Unk02009064 *a0, s32 a1);

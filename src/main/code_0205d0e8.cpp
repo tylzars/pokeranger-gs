@@ -7,6 +7,8 @@
 #include "main/code_0205ea50.h"
 #include "main/code_02003060.h"
 
+const u8 data_0209c51c[8] = {0xa, 0xa, 4, 3, 2, 2, 2, 0};
+
 void func_0205d0e8(Unk020bd32c *a0, s32 a1) {
     switch (func_0205bd10_inline()->mUnk_1ac) {
         case 1:

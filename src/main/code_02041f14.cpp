@@ -7,6 +7,11 @@
 #include "main/code_0204ac88.h"
 #include "main/code_0205ea50.h"
 #include "unk_virtuals.h"
+#include "main/code_02095ff4.h"
+#include "main/code_0209603c.h"
+
+u8 data_020b7c78[4];
+u8 data_020b7ca4[28];
 
 void func_02041f14(s32 a0, s32 a1) {
     data_020aa2d4->func_v0((void *) (a0 + 4), 0x1abe, 0, 0);
@@ -20,10 +25,7 @@ void *func_02041f5c(s32 a0, s32 a1) {
     return func_02022754((struct Unk0202272c *) (a0 + 4), a1);
 }
 
-s32 func_02041f6c(s32 a0) {
-    func_02002128((void **) (a0 + 4));
-    return a0;
-}
+Unk02041f6c::~Unk02041f6c() {}
 
 s32 func_02041f84(s32 a0, s32 a1) {
     struct Unkov002_02117438 *v1;
@@ -96,14 +98,11 @@ struct Unk02042074 *func_02042080(struct Unk0202272c *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-void **func_020420e4(void **a0) {
-    func_02002128(a0);
-    return a0;
-}
+Unk020420e4::~Unk020420e4() {}
 
-void func_020420f8(void **a0) {}
+UnkStruct_020420f8::UnkStruct_020420f8() {}
 
-void func_020420fc(s32 a0) {}
+UnkStruct_020420f8::~UnkStruct_020420f8() {}
 
 s32 func_02042100(u8 *a0) {
     return 1;

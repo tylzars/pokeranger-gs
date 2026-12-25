@@ -8,7 +8,7 @@ class UnkStruct_020d8124 : public UnkStruct_020103f4 {
 public:
     UnkStruct_020d8124();
     virtual ~UnkStruct_020d8124();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
 };
 

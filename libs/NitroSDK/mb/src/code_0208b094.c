@@ -5,99 +5,80 @@
 #include "mi_memory.h"
 #include "code_02079d64.h"
 #include "code_0208b02c.h"
+#include "code_0208b958.h"
 
-extern u8 data_020cf500[];
+// non-matching: sched: 3 words differ (first +0x10c)
+s32 func_0208b094(u8 *a0, MBUserInfo *a1, s32 a2, s32 a3, s32 a4) {
+    struct Unk0208b958B *v1;
+    MB_CommPWork *v2;
+    u32 v3;
+    s32 i;
+    u16 v4;
+    u16 *v5;
+    u16 *v6;
+    s32 j;
 
-// non-matching: pool, regs, order: 62 words differ (first +0xc)
-s32 func_0208b094(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    u32 v14;
-
-    v1 = *(s32 *) ((u8 *) data_020cf500 + 0xc);
-    if (v1 != 0) {
-        v2 = *(u16 *) ((u8 *) v1 + 0x1316);
-    }
-    v3 = a3;
-    if (v1 != 0 && v2 != 0) {
+    if (data_020cf500.mUnk_0c != NULL && data_020cf500.mUnk_0c->mIsMbInitialized != 0) {
         return 2;
     }
-    v4 = (s32) a0 + 0x1f & ~0x1f;
-    v5 = (v4 + 0x1e1f) & ~0x1f;
-    if (v3 == 0x10000) {
-        v3 = ((s32(*)()) WM_GetNextTgid)();
+    v1 = (struct Unk0208b958B *) (((u32) a0 + 31) & ~31);
+    v2 = (MB_CommPWork *) (((u32) v1 + sizeof(*v1) + 31) & ~31);
+    if (a3 == 0x10000) {
+        a3 = WM_GetNextTgid();
     }
-    v6 = ((s32(*)()) OS_DisableInterrupts)();
-    *(u16 *) ((u8 *) ((u8 *) &data_020a9b64) + 6) = 0xffff;
-    *(u16 *) ((u8 *) ((u8 *) &data_020a9b64)) = 5;
-    *(u16 *) ((u8 *) ((u8 *) &data_020a9b64) + 2) = 0x28;
-    *(u16 *) ((u8 *) ((u8 *) &data_020a9b64) + 4) = 0x28;
-    *(s32 *) ((u8 *) ((u8 *) &data_020a9b64) + 0xc) = 1;
-    *(u16 *) ((u8 *) data_020cf500) = a4;
-    *(s32 *) ((u8 *) data_020cf500 + 8) = v4;
-    *(s32 *) ((u8 *) data_020cf500 + 0xc) = v5;
-    ((s32(*)()) func_02079c2c)(0, v4, 0x1e00);
-    ((s32(*)()) MIi_CpuClear16)(0, v5, 0x1340);
-    v7 = v4 + 0x530;
-    v8 = 0;
-    if (*(u8 *) ((u8 *) a1 + 1) > 0) {
+    v3 = OS_DisableInterrupts();
+    data_020a9b64.mUnk_06 = 0xffff;
+    data_020a9b64.mUnk_00 = 5;
+    data_020a9b64.mUnk_02 = 40;
+    data_020a9b64.mUnk_04 = 40;
+    data_020a9b64.mUnk_0c = 1;
+    data_020cf500.mUnk_00 = a4;
+    data_020cf500.mUnk_08 = v1;
+    data_020cf500.mUnk_0c = v2;
+    func_02079c2c(0, v1, sizeof(struct Unk0208b958B));
+    MIi_CpuClear16(0, v2, 0x1340);
+    v5 = v1->mUnk_530;
+    i = 0;
+    if (i < a1->mNameLength) {
         do {
-            v9 = *(u16 *) ((u8 *) a1 + (v8 << 1) + 2);
-            v8++;
-            *(u16 *) ((u8 *) v7) = v9;
-            v7 += 2;
-        } while (v8 < *(u8 *) ((u8 *) a1 + 1));
+            *v5++ = a1->mName[i];
+            i++;
+        } while (i < a1->mNameLength);
     }
-    v10 = v4 + 0x538;
-    v11 = 0;
-    v12 = *(s32 *) ((u8 *) ((u8 *) &data_020a9b64) + 8);
+    v6 = v1->mUnk_538;
+    j = 0;
     do {
-        v13 = *(u16 *) ((u8 *) v12);
-        switch (v13) {
-            case 0:
-                break;
-                break;
+        v4 = *data_020a9b64.mUnk_08;
+        if (v4 == 0) {
+            break;
         }
-        v12 += 2;
-        v11++;
-        *(s32 *) ((u8 *) ((u8 *) &data_020a9b64) + 8) = v12;
-        *(u16 *) ((u8 *) v10) = v13;
-        v10 += 2;
-    } while (v11 < 0x10);
-    ((s32(*)()) MI_CpuCopy8)(a1, v5 + 0x1300, 0x16);
-    v14 = *(u8 *) ((u8 *) a1 + 1);
-    if (v14 < 0xa) {
-        *(u16 *) ((u8 *) v5 + (v14 << 1) + 0x1302) = 0;
+        data_020a9b64.mUnk_08++;
+        j++;
+        *v6 = v4;
+        v6++;
+    } while (j < 16);
+    MI_CpuCopy8(a1, &v2->mUser, sizeof(MBUserInfo));
+    if (a1->mNameLength < 10) {
+        v2->mUser.mName[a1->mNameLength] = 0;
     }
-    *(u16 *) ((u8 *) v4 + 0x500) = 0x100;
-    *(u16 *) ((u8 *) v4 + 0x502) = 8;
-    *(u16 *) ((u8 *) v4 + 0x518) = 0;
-    *(u16 *) ((u8 *) v4 + 0x51a) = 0;
-    *(u16 *) ((u8 *) v4 + 0x52c) = 1;
-    *(s32 *) ((u8 *) v4 + 0x504) = v5 + 0x400;
-    *(u16 *) ((u8 *) v4 + 0xe) = 0;
-    *(u16 *) ((u8 *) v4 + 0x12) = 0;
-    *(u16 *) ((u8 *) v4 + 0x16) = 1;
-    *(u16 *) ((u8 *) v4 + 0x14) = 0;
-    *(s32 *) ((u8 *) v4 + 8) = a2;
-    *(u16 *) ((u8 *) v4 + 0xc) = v3;
-    *(u16 *) ((u8 *) v4 + 0x18) = ((s32(*)()) MBi_GetBeaconPeriodDispersion)() + 0xc8;
-    *(u16 *) ((u8 *) v4 + 0x10) = 0xf;
-    *(u8 *) ((u8 *) v4 + 0x50c) = 0;
-    *(u8 *) ((u8 *) v4 + 0x50d) = 0;
-    *(u16 *) ((u8 *) v5 + 0x1316) = 1;
-    *(s32 *) ((u8 *) v5 + 0x131c) = 0;
-    ((s32(*)()) OS_RestoreInterrupts)(v6);
+    v1->mUnk_500 = 0x100;
+    v1->mUnk_502 = 8;
+    v1->mUnk_518 = 0;
+    v1->mUnk_51a = 0;
+    v1->mUnk_52c = 1;
+    v1->mUnk_504 = (s32) v2->mRecvBuffer;
+    v1->mUnk_0e = 0;
+    v1->mUnk_12 = 0;
+    v1->mUnk_16 = 1;
+    v1->mUnk_14 = 0;
+    v1->mUnk_08 = a2;
+    v1->mUnk_0c = a3;
+    v1->mUnk_18 = MBi_GetBeaconPeriodDispersion() + 0xc8;
+    v1->mUnk_10 = 15;
+    v1->mUnk_50c = 0;
+    v1->mUnk_50d = 0;
+    v2->mIsMbInitialized = 1;
+    v2->mStartMpBusy = 0;
+    OS_RestoreInterrupts(v3);
     return 0;
 }

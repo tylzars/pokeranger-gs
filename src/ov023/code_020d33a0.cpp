@@ -102,7 +102,6 @@ extern u8 data_ov023_020dac84[];
 s32 func_0200e724(...);
 s32 func_02010a04(...);
 
-// non-matching: regs, order: 12 words differ (first +0x88)
 struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
     struct Unkov023_020d34acY *v1;
 
@@ -112,7 +111,8 @@ struct Unkov023_020d34acY *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
         ((UnkVirtuals *) v1)->func_v6();
         ((UnkVirtuals *) v1)->func_v5(2, 0);
         v1->mUnk_1d4 = 1;
-        v1->mUnk_1d8 = 2;
+        v1->mUnk_1d8 = 0;
+        v1->mUnk_1d8 |= 2;
         v1->mUnk_128 = 0;
         if (a1 != 0) {
             v1->mUnk_1d8 = v1->mUnk_1d8 | 0x40000000;
@@ -328,7 +328,7 @@ void func_ov023_020d3a60(struct Unkov023_020d3a60Z *a0) {
 }
 
 // non-matching: regs: the add at +0x160: add r1, r4, r1 vs add r1, r1, r4
-s32 UnkStruct_020d35ac::func_v2(s32 a1) {
+void UnkStruct_020d35ac::func_v2(s32 a1) {
     UnkStruct_0204f158 *v1;
     s32 v2;
     s32 v3;

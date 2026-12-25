@@ -38,6 +38,9 @@ extern struct Unk020a1e78 data_020a29bc;
 extern u8 data_ov007_020d2514[];
 s32 func_02016094(...);
 
+u8 data_ov007_020d24fc[16] = "LoadResource";
+u8 data_ov007_020d254c[20] = {0x53, 0x69, 0x67, 0x6e, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0};
+
 UnkStruct_ov007_020d00c0::UnkStruct_ov007_020d00c0() {
     UnkStruct_020b617c *a = &data_020b617c;
     a->func_02021d7c();

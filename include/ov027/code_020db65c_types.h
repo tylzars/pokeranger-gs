@@ -282,7 +282,7 @@ public:
     /* 23c4 */ struct Unk02004360 *mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 mUnk_23cc;
-    /* 23d0 */ struct Unkov027_020dfe50 mUnk_23d0;
+    /* 23d0 */ struct Unkov027_020dfef4 mUnk_23d0;
     /* 23e8 */ struct Unkov027_020e2aa8Z *mUnk_23e8;
     /* 23ec */ UnkStruct_ov027_020e3748 *mUnk_23ec;
     /* 23f0 */ UnkStruct_ov027_020e537c *mUnk_23f0;

@@ -64,6 +64,8 @@ struct Unk02009064_38 {
     /* 2c */ struct Unk02009064_38 *mUnk_2c;
 };
 
+const u8 data_ov011_020d1498[60] = {4, 0, 0, 0, 9, 0, 0, 0, 0xff, 0xff, 0xff, 0xff, 6, 0, 0, 0, 0xff, 0xff, 0xff, 0xff, 0xa, 0, 0, 0, 8, 0, 0, 0, 0xa, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0xa, 0, 0, 0, 0xb, 0, 0, 0, 0xb, 0, 0, 0, 0xff, 0xff, 0xff, 0xff};
+
 void func_ov011_020d0f7c(struct Unkov011_020d0f7c *a0) {
     ((s32(*)(...)) func_02017d5c)(&a0->mUnk_14);
     func_02009094(&data_020aa770);
@@ -139,7 +141,7 @@ struct Unkov011_020d1154Y {
     /* 00 */ s32 mUnk_00[2];
 };
 
-extern u8 data_ov011_020d1498[];
+extern const u8 data_ov011_020d1498[];
 s32 func_0203f478(...);
 
 // non-matching: size, frame: 12 bytes larger (0x258 vs 0x24c); 61 words differ (first +0x0)

@@ -56,6 +56,8 @@ struct Unkov028_020d34e4Z {
 
 s32 func_ov028_020d4c90(...);
 
+struct Unkov028_020d82a0 data_ov028_020dddf8;
+
 s32 func_ov028_020d34e4(struct Unkov028_020d34e4 *a0) {
     s32 v1;
     s32 v2;

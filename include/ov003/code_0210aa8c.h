@@ -49,7 +49,7 @@ class UnkStruct_0210b3e8 : public UnkStruct_02109db8 {
 public:
     UnkStruct_0210b3e8();
     virtual ~UnkStruct_0210b3e8();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
 
     /* 258 */ s32 mUnk_258;
     /* 25c */ s32 mUnk_25c;

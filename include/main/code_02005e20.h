@@ -118,7 +118,6 @@ s32 func_02005f5c(void);
 void func_02005f74(void);
 void func_02005f88(u32 a0);
 void func_02005f98(s32 a0);
-void func_02005fa8(void);
 struct Unk02005fc4Z *func_02005fac(struct Unk02005fc4Z *a0);
 struct Unk02005fc4Z *func_02005fb0(struct Unk02005fc4Z *a0);
 void func_02005fc4(struct Unk02005fc4Z *a0);

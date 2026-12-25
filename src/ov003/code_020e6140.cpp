@@ -106,6 +106,14 @@ s32 func_ov003_020e6200(...);
 s32 func_ov003_020e6550(...);
 s32 func_ov003_020e6774(...);
 
+const u8 data_ov003_02119654[24] = {0x1f, 0x42, 0x1f, 0x43, 0xff, 0x43, 0xf8, 0x43, 0xf0, 0x43, 0xf0, 0x63, 0xf0, 0x7f, 0x10, 0x7f, 0x10, 0x7e, 0x18, 0x7e, 0x1f, 0x7e, 0x1f, 0x62};
+const s32 data_ov003_0211966c[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, 0x1000};
+const s32 data_ov003_02119688[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
+u8 data_ov003_0211e57c[12];
+u8 data_ov003_0211e5a0[28];
+u8 data_ov003_0211e5bc[28];
+u8 data_ov003_0211e5d8[128];
+
 void UnkStruct_020e5298::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 v1;
 
@@ -271,7 +279,7 @@ void func_ov003_020e6200(s32 a0) {
     *(volatile s32 *) 0x4000504 = 0;
 }
 
-extern u8 data_ov003_02119654[];
+extern const u8 data_ov003_02119654[];
 
 // non-matching: regs, order: 83 words differ (first +0x64)
 void func_ov003_020e6550(s32 a0) {
@@ -568,14 +576,13 @@ void func_ov003_020e6d40(s32 a0, FN **a1) {
     ((UnkVirtuals *) a1)->func_v0();
 }
 
-// non-matching: size: 4 bytes larger (0x6c vs 0x68); 6 words differ (first +0x0)
 void func_ov003_020e6d94(u8 *a0) {
     s32 v1;
 
-    *(s32 *) ((u8 *) a0 + 4) = 0x801;
-    *(u16 *) ((u8 *) a0 + 0x1c) += 0x800;
-    *(s32 *) ((u8 *) a0 + 0x14) = *(s16 *) ((u8 *) ((u8 *) &data_0209cb44) + (*(u16 *) ((u8 *) a0 + 0x1c) >> 4 << 2));
-    v1 = *(s16 *) ((u8 *) ((u8 *) &data_0209cb44) + ((*(u16 *) ((u8 *) a0 + 0x1c) >> 4 * 0x2) + 1 << 1));
-    *(s32 *) ((u8 *) a0 + 0x18) = v1;
-    ((FN) (s32) func_0200ce9c)((s32) ((u8 *) &data_020ab4a0), a0, v1, (s32) ((u8 *) &data_0209cb44));
+    *(s32 *)((u8 *)a0 + 4) = 0x801;
+    *(u16 *)((u8 *)a0 + 0x1c) += 0x800;
+    *(s32 *)((u8 *)a0 + 0x14) = *(s16 *)((u8 *)((u8 *) &data_0209cb44) + (*(u16 *)((u8 *)a0 + 0x1c) >> 4 << 2));
+    v1 = *(s16 *)((u8 *)((u8 *) &data_0209cb44) + (((*(u16 *)((u8 *)a0 + 0x1c) >> 4) * 0x2) + 1 << 1));
+    *(s32 *)((u8 *)a0 + 0x18) = v1;
+    ((s32 (*)(...)) func_0200ce9c)((s32)((u8 *) &data_020ab4a0), a0, v1, (s32)((u8 *) &data_0209cb44));
 }

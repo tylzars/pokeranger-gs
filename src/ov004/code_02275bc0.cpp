@@ -37,6 +37,8 @@ struct Unkov004_02275bc0Z {
     /* 0a */ u8 pad_0a[0x2];
 };
 
+u8 data_ov004_022b177c[8] = "0000";
+
 void func_ov004_02275bc0(void) {
     struct Unkov004_02275b58_2 *v1;
     struct Unkov004_02275b58_2 *v2;
@@ -340,59 +342,50 @@ s32 func_ov004_02276194(void) {
     return WCM_GetLinkLevel();
 }
 
-// non-matching: size, frame: 4 bytes larger (0x164 vs 0x160); 39 words differ (first +0x0)
+static inline BOOL func_ov004_022761a0_inline(u8 a0) {
+    return a0 >= 0x30 && a0 <= 0x39;
+}
+
 s32 func_ov004_022761a0(struct Unkov004_022f2a20 *a0) {
     s32 v1;
-    s32 v2;
-    u8 *v3;
-    s32 v4;
-    void *v5;
-    u32 v6;
-    s32 v7;
-    s32 v8;
-    u16 sp0;
-    u8 sp2;
-    u8 sp3[9];
+    u8 *v2;
+    s32 v3;
+    void *v4;
+    u16 b0;
+    u8 b2[10];
 
     MI_CpuFill8(a0, 0, 0x3c);
     a0->mUnk_04 = 0xff;
     if (func_ov004_02275e44() != 4) {
         return 0;
     }
-    v1 = func_ov004_0226c4f4();
-    a0->mUnk_00 = v1;
-    if (v1 == 0xff || v1 > 0x63) {
+    a0->mUnk_00 = func_ov004_0226c4f4();
+    if (a0->mUnk_00 == 0xff || a0->mUnk_00 > 0x63) {
         a0->mUnk_00 = 0x63;
         return 0;
     }
-    v2 = OS_DisableInterrupts();
-    v3 = WCM_GetApMacAddress();
-    DC_InvalidateRange(v3, 6);
-    if (!v3) {
-        OS_RestoreInterrupts(v2);
+    v1 = OS_DisableInterrupts();
+    v2 = WCM_GetApMacAddress();
+    DC_InvalidateRange(v2, 6);
+    if (!v2) {
+        OS_RestoreInterrupts(v1);
         return 0;
     }
-    MI_CpuCopy8(v3, a0->mUnk_33, 6);
-    v4 = a0->mUnk_00;
-    if (v4 >= 0 && v4 < 3) {
-        v5 = WCM_GetApEssid(&sp0);
-        DC_InvalidateRange(v5, 0x20);
-        if (!v5) {
-            OS_RestoreInterrupts(v2);
+    MI_CpuCopy8(v2, a0->mUnk_33, 6);
+    v3 = a0->mUnk_00;
+    if (v3 >= 0 && v3 < 3) {
+        v4 = WCM_GetApEssid(&b0);
+        DC_InvalidateRange(v4, 0x20);
+        if (!v4) {
+            OS_RestoreInterrupts(v1);
             return 0;
         }
-        MI_CpuCopy8(v5, a0->mUnk_12, sp0);
+        MI_CpuCopy8(v4, a0->mUnk_12, b0);
     }
-    OS_RestoreInterrupts(v2);
-    if (func_ov004_0226c524(&sp2) != 0) {
-        v6 = sp2;
-        v7 = 0;
-        if (v6 >= 0x30 && v6 <= 0x39) {
-            v7 = 1;
-        }
-        v8 = v7 == 0 ? 0xff : v6 - 0x30;
-        a0->mUnk_04 = v8;
-        MI_CpuCopy8(sp3, a0->mUnk_08, 9);
+    OS_RestoreInterrupts(v1);
+    if (func_ov004_0226c524(b2) != 0) {
+        a0->mUnk_04 = func_ov004_022761a0_inline(b2[0]) ? b2[0] - 0x30 : 0xff;
+        MI_CpuCopy8(b2 + 1, a0->mUnk_08, 9);
     } else {
         a0->mUnk_04 = 0xff;
     }

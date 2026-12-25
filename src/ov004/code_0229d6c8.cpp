@@ -19,6 +19,9 @@
 #include "code_022a0814.h"
 #include "code_0229f740.h"
 
+const u64 data_ov004_022b0048[16] = {0x2386f26fc10000, 0x38d7ea4c68000, 0x5af3107a4000, 0x9184e72a000, 0xe8d4a51000, 0x174876e800, 0x2540be400, 0x3b9aca00, 0x5f5e100, 0x989680, 0xf4240, 0x186a0, 0x2710, 0x3e8, 0x64, 0xa};
+SOCLSocketParam data_ov004_022b3028 = {2, 0, 0, 0, 0x5ea, 0, 0, 0x6eb, 0, {0, 0, 0}, {0x800, 0xd, 0x20}};
+
 void func_ov004_0229d6c8(void) {
     OS_LockMutex(&data_ov004_022f2b60);
     data_ov004_022f2b5c = 0;

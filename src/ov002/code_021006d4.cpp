@@ -48,7 +48,7 @@ s32 UnkStruct_020ffee4::func_v1(UnkStruct_020d3fe4 *a1, s32 a2, s32 a3) {
     if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
         if (mUnk_83c < 0) {
             if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
-                a1->mUnk_22b8 != 11 && data_ov002_0212981c.mUnk_0c != 0) {
+                a1->mUnk_22b8 != 11 && ((struct UnkStruct_020eb058 *) &data_ov002_0212981c)->mUnk_0c != 0) {
                 switch (mUnk_7f4) {
                     case 0:
                     case 1:

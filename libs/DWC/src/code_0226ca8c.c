@@ -20,25 +20,26 @@ void func_ov004_0226ca8c(void) {
     func_ov004_0226c740(0x10, data_ov004_022ef340.mUnk_10, 0xd18);
 }
 
-// non-matching: regs, sched: 24 words differ (first +0x8)
 s32 func_ov004_0226cac4(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u32 v4;
-    u32 v5;
+    u8 v4;
+    u32 v3;
+    ACWORK *v1;
+    u8 *v2;
+    u8 v5;
 
-    v1 = *(s32 *) ((u8 *) &data_ov004_022ef340 + 0x10);
-    v2 = *(u8 *) ((u8 *) v1 + 0xd13);
-    v3 = v1 + 0x474;
-    if ((u32) * (u8 *) ((u8 *) v1 + 0xd0d) >= 6) {
+    v1 = (ACWORK *) data_ov004_022ef340.mUnk_10;
+    v2 = v1->mBssDesc[0].mBssid;
+    v3 = v1->mConnectNo;
+    v2 += v3 * 0xc0;
+    if (v1->mConnectApType >= AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
         return 1;
     }
-    v4 = *(u8 *) ((u8 *) v1 + 0xd12);
-    for (v5 = 0; v5 < v4; v5 = (v5 + 1) & 0xff) {
-        if (v5 != v2 && (u32) * (u8 *) ((u8 *) v1 + (v5 << 2) + 0x445) < 6) {
-            if (func_02090acc(v3 + (s16) v2 * 0xc0, v3 + v5 * 0xc0, *(u16 *) ((u8 *) v1 + v5 * 0xc0 + 0x47a)) == 0) {
-                return 2;
+    for (v4 = 0, v5 = v1->mFindListNum; v4 < v5; v4++) {
+        if (v4 != v3) {
+            if (v1->mFindList[v4].mApType < AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
+                if (func_02090acc(v2, v1->mBssDesc[v4].mBssid, v1->mBssDesc[v4].mSsidLength) == 0) {
+                    return 2;
+                }
             }
         }
     }
@@ -48,61 +49,46 @@ s32 func_ov004_0226cac4(void) {
 s32 func_ov004_0226c8c8();
 s32 func_ov004_0226c980();
 
-// non-matching: regs, order: 62 words differ (first +0x14)
-void func_ov004_0226cb64(s32 a0) {
-    s32 v1;
-    s32 v2;
+void func_ov004_0226cb64(WMBssDesc *a0) {
     s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+    u8 v4;
+    ACHOLD *v2;
+    ACWORK *v1;
 
-    v1 = -1;
-    v2 = func_ov004_0226c8c8(0x10);
-    *(u8 *) ((u8 *) func_ov004_0226c8c8(1) + 0xb) = 1;
-    v3 = func_ov004_0226c980();
-    switch (v3) {
-        default:
-            return;
+    v3 = -1;
+    v1 = func_ov004_0226c8c8(AC_MEM_WORK);
+    v2 = func_ov004_0226c8c8(AC_MEM_HOLD);
+    v2->mBeaconReceived = 1;
+    switch (func_ov004_0226c980()) {
         case 3:
-            v4 = *(u16 *) ((u8 *) a0 + 0xa);
-            v5 = *(u8 *) ((u8 *) v2 + 0xd11);
-            if (v4 != 0) {
-                v3 = *(u8 *) ((u8 *) a0 + 0xc);
-            }
-            if (v4 == 0 || v3 == 0) {
-                ((s32(*)()) DWCi_AC_SetStealthChannel)(*(u16 *) ((u8 *) a0 + 0x36));
-            } else if (v4 == 1 && v3 == 0x20) {
-                ((s32(*)()) DWCi_AC_SetStealthChannel)(*(u16 *) ((u8 *) a0 + 0x36));
-                v1 = ((s32(*)()) CompareList)(a0, *(u8 *) ((u8 *) v2 + 0xd10), v2 + 0x300);
+            v4 = v1->mSearchChannel;
+            if (a0->mSsidLength == 0 || a0->mSsid[0] == 0) {
+                DWCi_AC_SetStealthChannel(a0->mChannel);
+            } else if (a0->mSsidLength == 1 && a0->mSsid[0] == 0x20) {
+                DWCi_AC_SetStealthChannel(a0->mChannel);
+                v3 = CompareList(a0, v1->mSearchListNum, v1->mSearchList);
             } else {
-                v1 = ((s32(*)()) CompareList)(a0, *(u8 *) ((u8 *) v2 + 0xd10), v2 + 0x300);
-            }
-            if (v1 < 0) {
-                return;
+                v3 = CompareList(a0, v1->mSearchListNum, v1->mSearchList);
             }
             break;
         case 4:
-            v5 = (*(u16 *) ((u8 *) v2 + *(u8 *) ((u8 *) v2 + 0xd0f) * 0xc0 + 0x4a6) - 1) & 0xff;
-            v1 = ((s32(*)()) func_ov004_0226cde0)(a0, v2);
-            if (v1 < 0) {
-                return;
+            v4 = v1->mBssDesc[v1->mSearchListNo].mChannel - 1;
+            v3 = func_ov004_0226cde0(a0, v1);
+            if (v3 >= 0) {
+                v1->mFindList[v1->mSearchListNo].mUnk_03_7 = 1;
             }
-            v6 = *(u8 *) ((u8 *) v2 + 0xd0f);
-            v7 = v2 + 0x447;
-            *(u8 *) ((u8 *) v7 + (v6 << 2)) |= 0x80;
             break;
         case 5:
-            v5 = *(u8 *) ((u8 *) v2 + 0xd11);
-            v1 = ((s32(*)()) CompareList)(a0, 1, *(u8 *) ((u8 *) v2 + 0xd0f) * 0x24 + (v2 + 0x300));
-            if (v1 < 0) {
-                return;
+            v4 = v1->mSearchChannel;
+            v3 = CompareList(a0, 1, v1->mSearchList + v1->mSearchListNo);
+            if (v3 >= 0) {
+                v1->mSearchList[v1->mSearchListNo].mBeaconReceived = 1;
             }
-            v8 = (s16) * (u8 *) ((u8 *) v2 + 0xd0f) * 0x24;
-            *(u8 *) ((u8 *) v2 + v8 + 0x300) = (*(u8 *) ((u8 *) v2 + v8 + 0x300) & ~0xf) | 1;
             break;
+        default:
+            return;
     }
-    ((s32(*)()) func_ov004_0226cff0)(((s32(*)()) func_ov004_0226ce70)(v1, a0, v5, v2), v2);
+    if (v3 >= 0) {
+        func_ov004_0226cff0(func_ov004_0226ce70(v3, a0, v4, v1), v1);
+    }
 }

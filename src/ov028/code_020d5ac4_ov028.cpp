@@ -14,6 +14,17 @@
 #include "code_020761cc.h"
 #include "code_0207638c.h"
 #include "unk_virtuals.h"
+#include "code_020792f0.h"
+#include "code_0207a280.h"
+#include "code_0207d19c.h"
+#include "code_0207d4d8.h"
+#include "code_0207d6e4.h"
+#include "file_archive_access_7.h"
+#include "main/code_02000b98.h"
+#include "main/code_020023ac.h"
+
+char data_ov028_020dd26c[20] = "data/mapz/%s.acz";
+u8 data_ov028_020dd280[12] = "%c%03d_%02d";
 
 void func_ov028_020d5ac4(u8 *a0) {
     struct Unk0200a910 b0;
@@ -239,6 +250,71 @@ struct Unkov028_020d5e64_3 {
     /* e214 */ s32 mUnk_e214;
 };
 
+extern char data_ov028_020dd26c[];
+
+void func_ov028_020d5e64(struct Unkov028_020d5e64_3 *a0, s32 a1);
+
+#pragma opt_propagation off
+// non-matching: regs, order: add r0, sp, #8 and two str before add r0, r1, #0x200 vs add r2, sp, #8 and two str after str r1, [sp, #16]
+void func_ov028_020d5d20(struct Unkov028_020d5e64_3 *a0, void *a1) {
+    struct Unk020aa2e0 **v9;
+    FSFile *v10;
+    s32 *v7;
+    s32 v12;
+    s32 v3;
+    s32 v5;
+    u8 *v8;
+    s32 *v4;
+    void *v6;
+    s32 v11;
+    struct Unk020aa2e0 *b20[2];
+    s32 b12[2];
+    FSFile b632;
+    u8 b92[540];
+    char b28[64];
+
+    OS_SPrintf(b28, data_ov028_020dd26c, a1);
+    OS_SPrintf(b28, data_ov028_020dd26c, a1);
+    FS_InitFile(&b632);
+    FS_OpenFile(&b632, b28);
+    v3 = 0;
+    v4 = b12;
+    struct Unk020aa2e0 *p = &data_020aa2e0;
+    b20[1] = (struct Unk020aa2e0 *) ((u8 *) p + 0x200);
+    b20[0] = p;
+    v4[1] = v4[0] = v3;
+    v12 = 0x200;
+    v5 = 1;
+    func_0207d6e4(&b632, p, 4);
+    v6 = func_020010ec(b20[0]->mUnk_00 >> 8, -4);
+    func_0207a2f0((struct Unk0207a2f0 *) b92, v6, b20[0]);
+    v7 = b12;
+    v7[v3] = FS_ReadFileAsync(&b632, b20[v3], v12 - 4);
+    v8 = b92;
+    v9 = b20;
+    v10 = &b632;
+    while (TRUE) {
+        v3 ^= 1;
+        v5 ^= 1;
+        FS_WaitAsync(v10);
+        v7[v3] = FS_ReadFileAsync(v10, v9[v3], v12);
+        v11 = v7[v5];
+        if (v11 == 0) {
+            continue;
+        }
+        if (v11 == -1) {
+            func_020793c0();
+        }
+        if (func_0207a570(v8, v9[v5], v7[v5]) != 0) {
+            continue;
+        }
+        break;
+    }
+    FS_CloseFile(&b632);
+    func_ov028_020d5e64(a0, (s32) v6);
+}
+#pragma opt_propagation reset
+
 void func_ov028_020d5e64(struct Unkov028_020d5e64_3 *a0, s32 a1) {
     a0->mUnk_e20c = a1;
     a0->mUnk_e210 = ((s32(*)(...)) func_020010ec)(((s32(*)(...)) func_ov028_020d7720)(a0, 0), 4);
@@ -390,7 +466,7 @@ struct Unkov028_020d6460_2 {
 };
 
 extern u8 data_ov028_020dd280[];
-s32 func_ov028_020d5d20(...);
+void func_ov028_020d5d20(struct Unkov028_020d5e64_3 *a0, void *a1);
 s32 func_ov028_020d63b4(...);
 s32 func_ov028_020d6460(...);
 
@@ -477,12 +553,10 @@ void func_ov028_020d63a8(UnkStruct_020d5b8c *a0) {
     a0->func_ov028_020d62ac();
 }
 
-// non-matching: size: 4 bytes larger (0xb0 vs 0xac); 33 words differ (first +0x8)
 void UnkStruct_ov028_020d8c10::func_ov028_020d63b4(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
     s32 v5;
     s32 v6;
 
@@ -492,22 +566,20 @@ void UnkStruct_ov028_020d8c10::func_ov028_020d63b4(s32 a1, s32 a2) {
                               a1, a2, *(u8 *) ((u8 *) v1 + 0xc) != 0);
     v2 = 0;
     v3 = 0;
-    v4 = (s32) this;
     do {
         v5 = *(s32 *) ((u8 *) this + 0x3c) + v3;
         v6 = *(u8 *) ((u8 *) v5 + 8);
         v3++;
-        if (v6 != 4) {
+        if (v6 == 4) {
+            v2 += 0x200;
+        } else {
             v6 = *(u8 *) ((u8 *) v5 + 0xe);
             v2 += v6 << 5;
-        } else {
-            v2 += 0x200;
         }
-        *(s32 *) ((u8 *) v4 + 0xd220) = *(u8 *) ((u8 *) v5 + 9);
-        *(s32 *) ((u8 *) v4 + 0xd228) = *(s32 *) ((u8 *) this + 0xe1e4) + v2;
-        *(u8 *) ((u8 *) v4 + 0xd224) = 5;
-        *(u8 *) ((u8 *) v4 + 0xd225) = 0x1f;
-        v4 += 0x24;
+        *(s32 *) ((u8 *) (((s32) this) + v3 * 0x24) + 0xd220) = *(u8 *) ((u8 *) v5 + 9);
+        *(s32 *) ((u8 *) (((s32) this) + v3 * 0x24) + 0xd228) = *(s32 *) ((u8 *) this + 0xe1e4) + v2;
+        *(u8 *) ((u8 *) (((s32) this) + v3 * 0x24) + 0xd224) = 5;
+        *(u8 *) ((u8 *) (((s32) this) + v3 * 0x24) + 0xd225) = 0x1f;
     } while (v3 < 4);
 }
 

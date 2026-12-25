@@ -3,6 +3,10 @@
 #include "code_02090988.h"
 #include "code_020d0ddc.h"
 
+char data_ov027_020eac3c[8] = "B3RE";
+char data_ov027_020eac44[20] = "wTsHgjBDqKmdyNhW";
+char data_ov027_020eac58[28] = "chapter_archive_%02d.fsa";
+
 s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
     if (mUnk_8d4 != 0) {
         mUnk_8d4 = 0;

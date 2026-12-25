@@ -192,12 +192,14 @@ public:
 
 class UnkStruct_02001de8 {
 public:
+    UnkStruct_02001de8();
     virtual ~UnkStruct_02001de8();
 };
 
 class UnkStruct_02002190 {
 public:
     void func_0200236c();
+    void func_02002ea4();
     virtual void func_v0(void *a1, s32 a2, s32 a3, s32 a4);
     virtual s32 func_v1();
     virtual void func_v2();
@@ -224,12 +226,28 @@ public:
     virtual s32 func_v3(struct Unk02001994X *a1);
 };
 
-extern s32 data_020aa2c4[];
+struct Unk020aa18c_2 {
+    Unk020aa18c_2();
+    ~Unk020aa18c_2();
+    /* 000 */ void *mUnk_00;
+    /* 004 */ u8 pad_04[0x88];
+    /* 08c */ s32 mUnk_8c;
+    /* 090 */ u16 mUnk_90;
+    /* 092 */ u8 mUnk_92;
+    /* 093 */ u8 pad_93[0x1];
+    /* 094 */ void *mUnk_94;
+    /* 098 */ u8 pad_98[0x48];
+    /* 0e0 */ void *mUnk_e0;
+    /* 0e4 */ u8 pad_e4[0x40];
+    /* 124 */ s32 mUnk_124;
+};
+
+extern UnkStruct_02001de8 data_020aa2c4;
 extern UnkStruct_02002190 *volatile data_020aa2d4;
 
 void func_02001ab8(struct Unk02001854 *a0);
 void func_02001d10(struct Unk02001854 *a0, s32 a1);
-struct Unk020aa19c *func_02001d9c(struct Unk020aa19c *a0);
+s32 func_02001d9c(s32 a0);
 void func_02001e10(s32 *a0);
 void func_02001e44(s32 *a0, void (*a1)(void));
 void func_02001f6c(struct Unk02001f6c *a0);

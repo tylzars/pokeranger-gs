@@ -229,6 +229,7 @@ public:
 
 class UnkStruct_020013ac : public UnkStruct_020011e4 {
 public:
+    UnkStruct_020013ac();
     virtual ~UnkStruct_020013ac();
     virtual void func_v2();
     virtual s32 func_v3();
@@ -238,6 +239,8 @@ public:
 };
 
 struct Unk02001420 {
+    Unk02001420();
+    ~Unk02001420();
     /* 00 */ UnkStruct_020011e4 mUnk_00;
     /* 30 */ UnkStruct_020013ac mUnk_30;
     /* 64 */ UnkStruct_020011e4 mUnk_64;
@@ -250,11 +253,31 @@ public:
     virtual void *func_v1(s32 a1, s32 a2);
 };
 
+struct Unk02000d58 {
+    Unk02000d58();
+    ~Unk02000d58();
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+struct Unk020011cc {
+    Unk020011cc() : mUnk_1c(-1) {
+        mUnk_00 = &mUnk_10;
+    }
+    ~Unk020011cc();
+
+    /* 00 */ Unk02000d58 *mUnk_00;
+    /* 04 */ u8 pad_04[0xc];
+    /* 10 */ Unk02000d58 mUnk_10;
+    /* 18 */ u8 pad_18[0x4];
+    /* 1c */ s32 mUnk_1c;
+};
+
 extern u8 data_020a1c60[];
 extern u8 data_020a1c90[];
 extern struct Unk020aa0a0 data_020aa0a0;
 extern struct Unk020aa0bc data_020aa0bc;
-extern struct Unk020aa0c8 data_020aa0c8;
+extern struct Unk020011cc data_020aa0c8;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -288,14 +311,24 @@ void *func_02001180(s32 a0);
 void func_0200119c(void *a0);
 void func_020011b4(void *a0);
 s32 func_020011cc(s32 a0);
-UnkStruct_020011e4 *func_02001204(UnkStruct_020011e4 *a0);
-void func_02001224(UnkStruct_020011e4 *a0);
 s16 *func_02001294(UnkStruct_020011e4 *a0);
-UnkStruct_020013ac *func_020013ac(UnkStruct_020013ac *a0);
-s32 func_020013d4(UnkStruct_020013ac *a0);
-struct Unk02001420 *func_02001420(struct Unk02001420 *a0);
-struct Unk02001420 *func_0200144c(struct Unk02001420 *a0);
 void func_02001474(struct Unk02001420 *a0);
 void func_02001854(struct Unk02001854 *a0, s32 a1);
+
+struct Unk02001798A {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+};
+
+struct Unk02001798 {
+    /* 00 */ u8 pad_00[0x18];
+    /* 18 */ Unk02001798A mUnk_18[2][4];
+    /* 38 */ s32 mUnk_38[2];
+    /* 40 */ u8 mUnk_40;
+};
+
+extern struct Unk0200d668 data_020aa0a8;
+extern u8 data_020bd36c[];
+void func_02001798(struct Unk02001798 *a0, s32 a1);
 
 void func_02001124(void *a0);

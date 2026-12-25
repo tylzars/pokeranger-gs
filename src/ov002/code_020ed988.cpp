@@ -853,7 +853,8 @@ struct Unk020a1e78_32 {
 
 s32 func_ov002_020f6de4(...);
 
-void func_ov002_020edbf8(struct Unk020b617c_25 *a0, s32 a1) {
+void UnkStruct_020ed9e8::func_v2(s32 a1) {
+    struct Unk020b617c_25 *a0 = (struct Unk020b617c_25 *) this;
     func_ov002_020f6de4(a0, a1);
     ((UnkVirtuals *) a0)->func_v30(a1);
 }

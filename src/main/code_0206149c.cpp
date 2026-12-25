@@ -33,6 +33,11 @@
 #include "main/code_02009000.h"
 #include "unk_virtuals.h"
 
+s32 data_020a8c90[124] = {0, 0, 0, 0, 0, 0, 0, 0, 0x56, 0xb3, 0x53, 0xae, 0x5a, 0xaf, 0x60, 0x9d, 0x57, 0x9d, 0x57, 0x96, 0x6e, 0xa3, 0x6b, 0xab, 0x6b, 0xab, 0, 0, 0x76, 0x9b, 0x76, 0x95, 0x6d, 0x95, 0x61, 0x93, 0x6d, 0x8f, 0x78, 0x8b, 0x82, 0x8b, 0x8b, 0x8b, 0x92, 0x7e, 0x90, 0x79, 0x9f, 0x79, 0x93, 0x84, 0xa8, 0x7c, 0xa3, 0x87, 0xac, 0x92, 0xac, 0x92, 0x99, 0x48, 0x99, 0x3f, 0x90, 0x44, 0x92, 0x30, 0x7b, 0x37, 0x80, 0x49, 0x7d, 0x42, 0x7d, 0x42, 0xbe, 0xa9, 0x46, 0x62, 0x47, 0x44, 0x1e, 0x92, 0x1e, 0x92, 0x5f, 0xaa, 0xce, 0x3f, 0xce, 0x3f, 0x83, 0x66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 data_020a9250[16] = "LoadResource";
+u8 data_020a92f0[20] = "MultiPlayMenu.cpp";
+s32 data_020bd518;
+
 void UnkStruct_0206149c::func_0206149c(s32 a1) {
     s32 v1;
     s32 v2;
@@ -311,10 +316,7 @@ s32 UnkStruct_020a920c::func_v2() {
     return 1;
 }
 
-s32 func_02061ce8(s32 a0) {
-    ((struct Unk02009064_3 * (*) (...)) func_0200119c)(a0);
-    return a0;
-}
+UnkStruct_020a91cc::~UnkStruct_020a91cc() {}
 
 void func_02061d00(void) {}
 
@@ -323,53 +325,21 @@ s32 func_02061d04(s32 a0) {
     return a0;
 }
 
-struct Unk02061d18Z {
-    /* 0000 */ void *mUnk_00;
-    /* 0004 */ s32 pad_04[3];
-    /* 0010 */ u8 mUnk_10[0x2388];
-    /* 2398 */ void *mUnk_2398;
-    /* 239c */ void *mUnk_239c;
-    /* 23a0 */ s32 mUnk_23a0;
-    /* 23a4 */ s32 mUnk_23a4;
-    /* 23a8 */ s32 mUnk_23a8;
-    /* 23ac */ s32 mUnk_23ac;
-    /* 23b0 */ s32 mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-};
-
-extern u8 data_020a9280[];
-s32 func_02016094(...);
-
-struct Unk02061d18Z *func_02061d18(struct Unk02061d18Z *a0, s32 a1) {
-    a0->mUnk_00 = data_020a9280;
-    func_02016094(a0->mUnk_10);
-    a0->mUnk_23a0 = -1;
-    a0->mUnk_23a4 = 0;
-    a0->mUnk_23a8 = 0;
-    a0->mUnk_23ac = 0;
-    a0->mUnk_23b0 = -1;
-    a0->mUnk_23b4 = 5;
-    a0->mUnk_23b8 = a1;
-    a0->mUnk_23bc = 1;
-    a0->mUnk_23c0 = 0;
-    a0->mUnk_2398 = &data_020aa770;
-    a0->mUnk_239c = ((u8 *) &data_020b617c);
-    return a0;
+UnkStruct_02061d18::UnkStruct_02061d18(s32 a1) {
+    mUnk_23a0 = -1;
+    mUnk_23a4 = 0;
+    mUnk_23a8 = 0;
+    mUnk_23ac = 0;
+    mUnk_23b0 = -1;
+    mUnk_23b4 = 5;
+    mUnk_23b8 = a1;
+    mUnk_23bc = 1;
+    mUnk_23c0 = 0;
+    mUnk_2398 = (struct Unk020bd31c *) &data_020aa770;
+    mUnk_239c = &data_020b617c;
 }
 
-s32 func_02061d90(s32 a0) {
-    func_020161dc(a0 + 0x10);
-    return a0;
-}
-
-s32 func_02061da8(s32 a0) {
-    ((s32(*)(...)) func_020161dc)(a0 + 0x10);
-    ((struct Unk02009064_3 * (*) (...)) func_0200119c)(a0);
-    return a0;
-}
+UnkStruct_02061d18::~UnkStruct_02061d18() {}
 
 void UnkStruct_02061d18::func_v9() {
     func_02009bb0((s32 *) &data_020aa7a0, 1);

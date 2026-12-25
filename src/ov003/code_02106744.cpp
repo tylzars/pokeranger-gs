@@ -41,7 +41,6 @@ static inline u8 func_v0_inline6(Unk020bd32c *a, s32 b) {
     return func_v0_inline(a)->mUnk_40[b];
 }
 
-// non-matching: regs, order: 39 words differ (first +0x230)
 void UnkStruct_021066e4::func_v0(UnkStruct_0211dda0 *a1) {
     struct Unkov003_02106744 *a = (struct Unkov003_02106744 *) a1;
     a->mUnk_222c &= ~0x80000000;
@@ -78,8 +77,9 @@ void UnkStruct_021066e4::func_v0(UnkStruct_0211dda0 *a1) {
     e->mUnk_04 = func_0205d804((s32) h);
     e->mUnk_06 = ((s32(*)(Unk020bd32c *)) func_0205d860)(h);
     e->mUnk_08 = func_v0_inline3(h);
+    s32 tV36 = a->mUnk_2c8;
     e->mUnk_09 = a->mUnk_2c4;
-    e->mUnk_0a = a->mUnk_2c8;
+    e->mUnk_0a = tV36;
     e->mUnk_0b = func_v0_inline4(h);
     e->mUnk_0c = func_0205d7fc(h);
     e->mUnk_0d = func_v0_inline5(h);

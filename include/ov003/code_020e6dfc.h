@@ -23,6 +23,11 @@ struct Unkov003_020e6e48Y {
     /* c2 */ s16 mUnk_c2;
 };
 
+struct Unkov003_020e70bcY {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
 struct Unkov003_020e70bcZ {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -73,7 +78,12 @@ extern struct Unkov003_020e6e48Y data_0209df44;
 void func_ov003_020e6f9c(struct Unkov003_020e6f5c *a0, s32 a1);
 void func_ov003_020e6fa8(struct Unkov003_020e6f5c *a0, s32 a1, s32 a2);
 void func_ov003_020e6fc4(struct Unkov003_020e6f5c *a0, s32 a1);
-s32 func_ov003_020e70bc(struct Unkov003_020e70bcZ a0);
+struct Unkov003_020e7380Z {
+    /* 00 */ s32 mUnk_00[4];
+};
+
+s32 func_ov003_020e70bc(struct Unkov003_020e7380Z a0, struct Unkov003_020e70bcY a1);
+s32 func_ov003_020e7130(struct Unkov003_020e70bcY a0, struct Unkov003_020e7380Z a1);
 void func_ov003_020e725c(UnkStruct_020e71e0 *a0, s32 a1);
 void func_ov003_020e72c4(UnkStruct_020e71e0 *a0);
 void func_ov003_020e7448(struct Unk0200cef8 *a0);

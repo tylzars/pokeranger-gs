@@ -5,6 +5,10 @@
 #include "main/code_02062d28.h"
 #include "main/code_020646d4.h"
 
+u8 data_020a95b0[28] = "fsc:script endian error\n";
+u8 data_020a95cc[32] = "fsc:script block header error\n";
+u8 data_020a95ec[28] = "fsc:symbol not found %s\n";
+
 s32 func_020652dc(struct Unk02065228 *a0, const s8 *a1) {
     Unk020652dcB b0(a1);
     struct Unk02065228B *v1;

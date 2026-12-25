@@ -5,6 +5,7 @@
 #include "main/code_02022000.h"
 #include "main/code_0204f000.h"
 #include "main/code_02065000.h"
+#include "ov003/code_020d4908_ov003.h"
 #include "ov003/code_020f79e8.h"
 #include "ov003/code_020f88bc.h"
 #include "types.h"
@@ -16,7 +17,7 @@ struct Unkov003_020f26f4C;
 struct Unkov003_020f8084;
 
 extern const char data_ov003_0211bc74[];
-extern const char data_ov003_0211bc7c[];
+extern char data_ov003_0211bc7c[];
 
 class UnkStruct_ov003_020ee518 : public UnkStruct_020a29a4 {
 public:
@@ -36,26 +37,6 @@ public:
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ u16 mUnk_0c;
     /* 010 */ UnkStruct_020103f4 mUnk_10[4];
-};
-
-class UnkStruct_ov003_020ee588 : public UnkStruct_020a29a4 {
-public:
-    UnkStruct_ov003_020ee588()
-        : mUnk_14(0), mUnk_18(0), mUnk_1c(0), mUnk_20(0), mUnk_24(0x1000), mUnk_28(0x1000), mUnk_2c(0x7fff) {}
-    virtual ~UnkStruct_ov003_020ee588();
-    virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
-    virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
-    virtual void func_v4();
-    virtual void func_v5();
-
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
 };
 
 struct UnkStruct_020edb9cB {
@@ -85,13 +66,14 @@ class UnkStruct_020edb9c : public UnkStruct_020f88bc {
 public:
     UnkStruct_020edb9c();
     virtual ~UnkStruct_020edb9c();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v26();
     virtual void func_v27();
     virtual void func_v28();
     virtual void func_v29();
     virtual void func_v30();
+    void func_ov003_020ef91c(s32 a1);
     void func_ov003_020efebc(s32 a1);
     s32 func_ov003_020f06f8();
     void func_ov003_020f0a7c(s32 a1);
@@ -146,6 +128,7 @@ public:
     void func_ov003_020f7744(s32 a1);
     void func_ov003_020f7804(u16 a1);
     void func_ov003_020f7944(s32 a1);
+    void func_ov003_020f85d8();
 
     void func_ov003_020f26f4_inline() {
         mUnk_298[1].func_02065970();

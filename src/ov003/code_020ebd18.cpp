@@ -287,7 +287,6 @@ struct Unkov003_020ebe90Y {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: size: 4 bytes larger (0x184 vs 0x180); 11 words differ (first +0x74)
 void func_ov003_020ebe90(struct Unkov003_020ead48_4 *a0, s32 a1) {
     struct Unkov003_020ea02c_5 *v1;
     struct Unkov003_020ebe90_2 *v2;
@@ -345,8 +344,8 @@ void func_ov003_020ebe90(struct Unkov003_020ead48_4 *a0, s32 a1) {
         v14 = (s32) ((((s64) v11 * 0x1000) / 0x60000));
         v15 = (s32) (((s64) v13 * v14 + 0x800) >> 12);
         v12->mUnk_160 = v15;
-        a0->mUnk_ec4->mUnk_164 = v15;
         v16 = a0->mUnk_ec4;
+        a0->mUnk_ec4->mUnk_164 = v15;
         v16->mUnk_00->mUnk_08(v16, a1);
         return;
     }

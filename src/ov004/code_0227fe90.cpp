@@ -50,7 +50,6 @@ void func_ov004_0227fe90(TaskEntry *a0, void *a1) {
     FreeExpHeapBlockAndClearPointer(&gEditKeyboard);
 }
 
-// non-matching: frame, regs, order: data_ov004_022af7e0.mUnk_20 read from its own address vs from the start of the
 // object at +0x10; the ldrh from sp after the table load vs before it in the inner loop
 void func_ov004_0227ff70(void) {
     s32 i;
@@ -58,8 +57,9 @@ void func_ov004_0227ff70(void) {
     s32 j;
     struct Unkov004_0227ff70X b20;
     struct Unkov004_0227ff70W b24;
+    __typeof__(data_ov004_022af7e0) *g5a = (__typeof__(data_ov004_022af7e0) *) ((u8 *) &data_ov004_022af7e0);
 
-    const struct Unkov004_0227ff70X &t = data_ov004_022af7e0.mUnk_20;
+    const struct Unkov004_0227ff70X &t = g5a->mUnk_20;
     b24.mUnk_04 = t;
     b24.mUnk_08 = 0x1c;
     b24.mUnk_0a = 0x14;

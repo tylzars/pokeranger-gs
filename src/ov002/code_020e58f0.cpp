@@ -8,6 +8,9 @@
 #include "ov016/code_020d0b0c.h"
 #include "main/code_0200148c.h"
 
+char data_ov002_02121498[8] = "Proc";
+char data_ov002_021214e4[24] = "FieldPokePortState.cpp";
+
 static inline s32 func_ov002_020e58f0_inline(UnkStruct_020d3fe4 *a) {
     return a->mUnk_b0.mUnk_34 == 0;
 }
@@ -372,7 +375,7 @@ void UnkStruct_020e5780::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                     for (s32 j = 0; j < mUnk_0c; j++) {
                         if (!mUnk_18[j].mUnk_00 && i == mUnk_18[j].mUnk_1a) {
                             s32 n = a1->func_ov002_020da32c();
-                            UnkStruct_020f97d4 *s = (UnkStruct_020f97d4 *) func_02012934(&data_ov002_0212981c,
+                            UnkStruct_020f97d4 *s = (UnkStruct_020f97d4 *) func_02012934((struct UnkStruct_020eb058 *) &data_ov002_0212981c,
                                                                                          a1->func_ov002_020da190(n), 0);
                             s32 m = mUnk_18[j].mUnk_16;
                             s32 k = mUnk_18[j].mUnk_14 | 0x58000000;
@@ -392,7 +395,7 @@ void UnkStruct_020e5780::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                                 func_ov002_020f9d0c(s, d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
                                 s->mUnk_85c = m;
                                 s->mUnk_148.mUnk_8a = 4;
-                                s->mUnk_830 = 0x4000;
+                                s->mUnk_824.mUnk_0c = 0x4000;
                                 a1->func_v13(-1)->func_ov002_020ea39c(s);
                                 func_ov002_020e58f0_inline4(s, (d->mUnk_4e << 12) / 64);
                                 func_ov002_020f6cf8(s);
@@ -447,7 +450,7 @@ void UnkStruct_020e5780::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
             a1->mUnk_1f64 = 0xffefcfff;
             if (!func_ov002_020e58f0_inline5(&data_020bd32c)->mUnk_00_9 &&
                 !func_ov002_020e58f0_inline5(&data_020bd32c)->mUnk_00_8) {
-                func_ov002_020eb058(&data_ov002_0212981c, 0, 7);
+                func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, 0, 7);
             }
             a1->mUnk_1f18 = 1;
             a1->mUnk_1f1c = 0;

@@ -35,7 +35,7 @@ class UnkStruct_021122e0 : public UnkStruct_02109db8 {
 public:
     UnkStruct_021122e0();
     virtual ~UnkStruct_021122e0();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
 
     /* 258 */ u8 pad_258[0x4c];
@@ -80,6 +80,8 @@ struct Unkov003_02112d98A {
 void func_ov003_02112084(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_ov003_0211259c(void);
 void func_ov003_021128f0(s32 a0);
+void func_ov003_02112524(void *a0);
+s32 func_ov003_021127bc(void *a0, s32 a1);
 void func_ov003_02112940(UnkStruct_021128d0 *a0);
 void func_ov003_02112994(UnkStruct_021128d0 *a0, s32 a1);
 void func_ov003_02112b94(struct Unkov003_02112b94Z *a0, s32 a1);

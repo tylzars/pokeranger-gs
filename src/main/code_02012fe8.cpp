@@ -9,7 +9,7 @@
 #include "code_02074ddc.h"
 
 extern "C" void func_02074bb4(struct Unk02013018V *a0);
-extern "C" void func_02074da0(struct Unk02013018V *a0, s32 a1, s32 a2, s32 a3);
+extern "C" void func_02074da0(struct Unk02013018V *a0, s16 a1, s16 a2, s32 a3);
 
 s32 func_02012fe8(s32 a0, s32 a1, s32 a2) {
     s32 v1;
@@ -21,231 +21,180 @@ s32 func_02012fe8(s32 a0, s32 a1, s32 a2) {
     return a0 * 0x28 + 0x24;
 }
 
-// non-matching: size, frame: 88 bytes larger (0x5a8 vs 0x550); 196 words differ (first +0x4)
+struct Unk02013018S {
+    /* 00 */ u32 mUnk_00_0 : 8;
+    /* 01 */ u32 mUnk_00_8 : 8;
+    /* 02 */ u32 mUnk_00_16 : 9;
+    /* 03 */ u32 mUnk_00_25 : 3;
+    /* 03 */ u32 mUnk_00_28 : 1;
+    /* 03 */ u32 mUnk_00_29 : 1;
+    /* 03 */ u32 mUnk_00_30 : 2;
+    /* 04 */ u32 mUnk_04_0 : 10;
+    /* 05 */ u32 mUnk_04_10 : 2;
+    /* 05 */ u32 mUnk_04_12 : 4;
+};
+
+union Unk02013018R {
+    /* 00 */ struct Unk02013018Z a;
+    /* 00 */ struct Unk02013018S b;
+    /* 00 */ u32 c;
+};
+
+static inline u32 func_02013018_shape(const union Unk02013018R *a0) {
+    return a0->c & 0xc000c000;
+}
+
+static inline s32 func_02013018_inline(u32 a0) {
+    s32 shape = (s32) (a0 & 0xc000) >> 14;
+    s32 size = (a0 & 0xc0000000) >> 30;
+    return data_0209c9d8[shape].mUnk_00[size];
+}
+
+static inline s32 func_02013018_inline2(u32 a0) {
+    s32 shape = (s32) (a0 & 0xc000) >> 14;
+    s32 size = (a0 & 0xc0000000) >> 30;
+    return data_0209c9c0[shape].mUnk_00[size];
+}
+
+static inline u32 func_02013018_inline3(const union Unk02013018R *a0) {
+    return (a0->c & 0x1ff0000) >> 16;
+}
+
+static inline u32 func_02013018_inline4(const union Unk02013018R *a0) {
+    return a0->c & 0xff;
+}
+
+static inline s16 func_02013018_inline7(s16 a0) {
+    if (a0 > 0xff) {
+        a0 |= 0xff00;
+    }
+    return a0;
+}
+
+static inline s16 func_02013018_inline8(s16 a0) {
+    if (a0 > 0x7f) {
+        a0 |= 0xff00;
+    }
+    return a0;
+}
+
+static inline s32 func_02013018_inline5(s32 a0) {
+    switch (a0) {
+        case 8:
+            return 0;
+        case 16:
+            return 1;
+        case 32:
+            return 2;
+        case 64:
+            return 3;
+    }
+    return 0;
+}
+
+static inline void func_02013018_inline6(struct Unk02013018V *a0) {
+    switch (a0->mUnk_00 & 3) {
+        case 0:
+            break;
+        case 1:
+            func_02074bb4(a0);
+        case 2:
+            func_02074bb4(a0);
+        case 3:
+            func_02074bb4(a0);
+    }
+}
+
 s32 func_02013018(struct Unk02013018Y *a0, struct Unk02013018X *a1, struct Unk02013018W *a2, struct Unk02013018V *a3,
                   s32 a4, s32 *a5) {
-    struct Unk02013018Y *v1;
-    struct Unk02013018W *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct Unk02013018Z *v11;
-    struct Unk02013018Z *v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    u32 v22;
-    u32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    u32 v31;
-    s32 v32;
-    s32 v33;
-    s32 v34;
-    s32 v35;
-    s32 v36;
-    s32 v37;
-    s32 v38;
-    u32 v39;
-    s32 v40;
-    s32 v41;
-    s32 b60;
-    u16 b62;
-    s32 b64;
-
-    v1 = a0;
-    v2 = a2;
-    a4 = a4;
-    if (a0 && a3) {
+    if (a0 != NULL && a3 != NULL) {
         func_0200cdd8((struct Unk0200cdd8 *) a3);
-        if (!a1) {
+        if (a1 == NULL) {
             func_02074e1c(a3, 0, 0, 0, 0, 0, 0, 1, 0);
         }
         func_02074ddc(a3, 0, 0, 3, 0, 0x1f, 0);
         func_02074cc8(a3, 0x7fff);
-        v3 = a3->mUnk_00 & 3;
-        switch (v3) {
-            case 1:
-                func_02074bb4(a3);
-                func_02074bb4(a3);
-                func_02074bb4(a3);
-                break;
-            case 2:
-                func_02074bb4(a3);
-                func_02074bb4(a3);
-                break;
-            case 3:
-                func_02074bb4(a3);
-                break;
+        func_02013018_inline6(a3);
+        if (a5 != NULL) {
+            *a5 = (a3->mUnk_00 - a3->mUnk_08) / 4;
         }
-        if (a5) {
-            v4 = a3->mUnk_00 - a3->mUnk_08;
-            *a5 = v4 / 4;
-        }
-        v5 = 0;
-        v6 = 0;
-        v7 = 0;
-        v8 = 0;
-        if (v1->mUnk_00 > 0) {
-            v9 = -0x1000;
-            v10 = -0x1000 >> 0xc;
-            do {
-                v11 = v1->mUnk_04;
-                v12 = &v11[v8];
-                *(u16 *) &b60 = v11[v8].mUnk_00;
-                b62 = v12->mUnk_02;
-                *(u16 *) &b64 = v12->mUnk_04;
-                v13 = b60;
-                v14 = 0;
-                v15 = 0;
-                v16 = v13 & 0xc000c000;
-                v17 = (v16 & 0xc000) >> 0xe;
-                v18 = data_0209c9d8[v17].mUnk_00[(u32) (v16 & 0xc0000000) >> 0x1e];
-                v19 = data_0209c9c0[v17].mUnk_00[(u32) (v16 & 0xc0000000) >> 0x1e];
-                v20 = v18 << 0xc;
-                if ((u32) (v13 << 3) >> 0x1f != 0) {
-                    v14 = v20 - 0x1000;
-                }
-                v21 = b60;
-                v22 = b60 << 2;
-                v23 = v21 & 0x1ff0000;
-                if ((u32) (v13 << 3) >> 0x1f != 0) {
-                    v20 = -0x1000;
-                }
-                v24 = v23 >> 0x10 << 0x10;
-                v25 = v19 << 0xc;
-                if (v22 >> 0x1f != 0) {
-                    v15 = v25 - 0x1000;
-                }
-                v26 = (v21 & 0xff) << 0x10;
-                v27 = v24 >> 0x10;
-                if (v22 >> 0x1f != 0) {
-                    v25 = -0x1000;
-                }
-                if (v27 > 0xff) {
-                    v28 = (v27 | 0xff00) << 0x10;
-                }
-                v29 = v26 >> 0x10;
-                if (v27 > 0xff) {
-                    v27 = v28 >> 0x10;
-                }
-                if (v29 > 0x7f) {
-                    v29 = (s16) (v29 | 0xff00);
-                }
-                if (a1) {
-                    v30 = a1->mUnk_0c;
-                    if (a4 != 0) {
-                        v31 = v18 * v19;
-                        v32 = v7 + ((u16) v30 << 3);
-                        v33 = v7;
-                        if (a1->mUnk_04 == 3) {
-                            v31 = v31 >> 1;
-                        }
-                        v7 = v33 + v31;
-                    } else {
-                        v34 = b64;
-                        v32 = ((u16) v30 << 3) +
-                              (((u32) (v34 << 0x14) >> 0x1e << 0xa) + ((u32) (v34 << 0x16) >> 0x16) << 5);
+
+        s32 px = 0;
+        s32 py = 0;
+        u32 offset = 0;
+
+        for (u16 i = 0; i < a0->mUnk_00; i++) {
+            union Unk02013018R oam;
+
+            oam.a = a0->mUnk_04[i];
+
+            s32 s0 = 0;
+            s32 t0 = 0;
+            u32 shape = func_02013018_shape(&oam);
+            s32 w = func_02013018_inline(shape);
+            s32 h = func_02013018_inline2(shape);
+            s32 s1 = w << 12;
+            s32 t1 = h << 12;
+
+            if (oam.b.mUnk_00_28) {
+                s0 = s1 - 0x1000;
+                s1 = -0x1000;
+            }
+            if (oam.b.mUnk_00_29) {
+                t0 = t1 - 0x1000;
+                t1 = -0x1000;
+            }
+
+            u32 x0 = func_02013018_inline3(&oam);
+            u32 y0 = func_02013018_inline4(&oam);
+            s32 x = func_02013018_inline7(x0);
+            s32 y = func_02013018_inline8(y0);
+
+            if (a1 != NULL) {
+                u32 addr;
+                s32 base = a1->mUnk_0c;
+
+                if (a4 != 0) {
+                    u32 size = w * h;
+
+                    addr = offset + ((u16) base << 3);
+                    if (a1->mUnk_04 == 3) {
+                        size >>= 1;
                     }
-                    switch (v18) {
-                        case 8:
-                            v35 = 0;
-                            break;
-                        case 0x10:
-                            v35 = 1;
-                            break;
-                        case 0x20:
-                            v35 = 2;
-                            break;
-                        case 0x40:
-                            v35 = 3;
-                            break;
-                        default:
-                            v35 = 0;
-                            break;
-                    }
-                    switch (v19) {
-                        case 8:
-                            v36 = 0;
-                            break;
-                        case 0x10:
-                            v36 = 1;
-                            break;
-                        case 0x20:
-                            v36 = 2;
-                            break;
-                        case 0x40:
-                            v36 = 3;
-                            break;
-                        default:
-                            v36 = 0;
-                            break;
-                    }
-                    func_02074e1c(a3, a1->mUnk_04, 0, v35, v36, 0, 0, 1, v32);
-                    if (v2) {
-                        func_02074e70(a3, ((u16) v2->mUnk_04 << 3) + ((*(u16 *) &b64 & 0xf000) >> 0xc << 5),
-                                      a1->mUnk_04);
-                    }
-                }
-                func_02074ea8(a3, 1);
-                func_02074cec(a3, v14, v15);
-                if (v8 == 0) {
-                    func_02074d30(a3, (s16) v27, (s16) v29, 0);
+                    offset += size;
                 } else {
-                    func_02074da0(a3, (s16) (v27 - v5), (s16) (v29 - v6), v10);
+                    addr = (oam.b.mUnk_04_0 + (oam.b.mUnk_04_10 << 10)) << 5;
+                    addr += (u16) base << 3;
                 }
-                func_02074cec(a3, v14, v25);
-                v37 = v29 + v19;
-                func_02074d6c(a3, (s16) v27, (s16) v37);
-                func_02074cec(a3, v20, v25);
-                v5 = v27 + v18;
-                func_02074d6c(a3, (s16) v5, (s16) v37);
-                func_02074cec(a3, v20, v15);
-                func_02074d6c(a3, (s16) v5, (s16) v29);
-                func_02074ecc(a3);
-                v38 = a3->mUnk_00 & 3;
-                switch (v38) {
-                    case 1:
-                        func_02074bb4(a3);
-                        func_02074bb4(a3);
-                        func_02074bb4(a3);
-                        break;
-                    case 2:
-                        func_02074bb4(a3);
-                        func_02074bb4(a3);
-                        break;
-                    case 3:
-                        func_02074bb4(a3);
-                        break;
+                func_02074e1c(a3, a1->mUnk_04, 0, func_02013018_inline5(w), func_02013018_inline5(h), 0, 0, 1, addr);
+                if (a2 != NULL) {
+                    func_02074e70(a3, (((oam.a.mUnk_04 & 0xf000) >> 12) << 5) + ((u16) a2->mUnk_04 << 3), a1->mUnk_04);
                 }
-                v6 = v29;
-                v39 = v8 + 1 << 0x10;
-                v8 = v39 >> 0x10;
-            } while (v1->mUnk_00 > (u32) (v39 >> 0x10));
+            }
+            func_02074ea8(a3, 1);
+            func_02074cec(a3, s0, t0);
+            if (i == 0) {
+                func_02074d30(a3, (s16) x, y, 0);
+            } else {
+                func_02074da0(a3, x - px, y - py, -0x1000 >> 12);
+            }
+            func_02074cec(a3, s0, t1);
+            func_02074d6c(a3, x, y + h);
+            func_02074cec(a3, s1, t1);
+            func_02074d6c(a3, x + w, y + h);
+            func_02074cec(a3, s1, t0);
+            func_02074d6c(a3, x + w, y);
+            func_02074ecc(a3);
+            func_02013018_inline6(a3);
+            px = x + w;
+            py = y;
         }
         func_0200cdec((struct Unk0200cdd8 *) a3);
-        v40 = a3->mUnk_00;
-        v41 = a3->mUnk_08;
-        if ((v40 & 3) != 0) {
-            v40 = a3->mUnk_04;
+        s32 end = a3->mUnk_00;
+        if ((end & 3) != 0) {
+            end = a3->mUnk_04;
         }
-        return v40 - v41;
+        return end - a3->mUnk_08;
     }
     return 0;
 }

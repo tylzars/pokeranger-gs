@@ -26,7 +26,7 @@ public:
     /* 13c */ struct Unk02030ad0B mUnk_13c;
 };
 
-extern u16 data_0209c0fa[];
+extern const u16 data_0209c0fa[];
 
 s32 func_02033c38(UnkStruct_0203329c *a0, s32 a1);
 void func_02033eb0(UnkStruct_02033cd0 *a0, s32 a1, s32 a2);

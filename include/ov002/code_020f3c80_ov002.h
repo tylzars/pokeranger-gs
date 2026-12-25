@@ -19,7 +19,7 @@ class UnkStruct_020f4290 : public UnkStruct_020ed9e8 {
 public:
     UnkStruct_020f4290();
     s32 func_ov002_020f4d20();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v29(s32 a1);
     virtual s32 func_v30();
     virtual s32 func_v33(s32 a1);
@@ -126,8 +126,8 @@ struct Unkov002_020f482cZ {
     /* 874 */ u8 mUnk_874;
 };
 
-extern s16 data_ov002_0211fadc[];
-extern s16 data_ov002_0211fae2[];
+extern const s16 data_ov002_0211fadc[];
+extern const s16 data_ov002_0211fae2[];
 
 void func_ov002_020f3c80(void *a0, struct Unkov002_020f3dc4X **a1);
 s32 func_ov002_020f3d9c(void *a0);

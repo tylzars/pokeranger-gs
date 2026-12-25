@@ -25,6 +25,7 @@ struct Vec3;
 
 class UnkStruct_02111cf8 : public UnkStruct_02012764 {
 public:
+    UnkStruct_02111cf8();
     virtual ~UnkStruct_02111cf8();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();

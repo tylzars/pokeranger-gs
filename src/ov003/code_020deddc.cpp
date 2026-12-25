@@ -1064,13 +1064,13 @@ struct Unkov003_020de69cJ_2 {
 
 s32 func_ov003_020e2e08(...);
 
-// non-matching: size: 4 bytes smaller (0x88 vs 0x8c); 6 words differ (first +0x18)
 void func_ov003_020df11c(struct Unkov003_020de158_4 *a0) {
     struct Unkov003_020de69cJ_2 **v1;
     s32 v2;
 
     if (a0->mUnk_33c8 == 1) {
-        a0->mUnk_2734 = 0x3c;
+        a0->mUnk_2734 = 0;
+        a0->mUnk_2734 |= 0x3c;
         if (0x3c != 0) {
             v1 = (Unkov003_020de69cJ_2 **) (&a0->mUnk_33bc);
             ((UnkVirtuals *) v1)->func_v5(2, 1);

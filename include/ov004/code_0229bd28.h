@@ -39,7 +39,7 @@ struct Unkov004_022f2974 {
     /* 30 */ s32 mUnk_30;
 };
 
-extern s8 data_ov004_022affcc[];
+extern const s8 data_ov004_022affcc[];
 extern struct Unkov004_022b0010 data_ov004_022b0010;
 extern u8 data_ov004_022b2f18[];
 extern struct Unkov004_022f2974 data_ov004_022f2974;

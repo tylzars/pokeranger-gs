@@ -1,4 +1,5 @@
 #include "ov002/code_020f80d0.h"
+#include "ov002/code_020f88ac.h"
 #include "code_02094ec4.h"
 #include "fixed_arctangent.h"
 #include "fixed_vector_math.h"
@@ -346,25 +347,17 @@ struct Unkov002_020f8854 *func_ov002_020f8694(struct Unkov002_020f8854 *a0, stru
 
 void func_ov002_020f8850(void) {}
 
-struct Unkov002_020f8854 *func_ov002_020f8854(struct Unkov002_020f8854 *a0) {
-    void *v1;
-    void *v2;
-    void *v3;
-
-    v1 = a0->mUnk_34;
-    if (v1 != 0) {
-        func_020011b4(v1);
-        a0->mUnk_34 = 0;
+UnkStruct_020f8854::~UnkStruct_020f8854() {
+    if (mUnk_34) {
+        func_020011b4(mUnk_34);
+        mUnk_34 = 0;
     }
-    v2 = a0->mUnk_30;
-    if (v2 != 0) {
-        func_020011b4(v2);
-        a0->mUnk_30 = 0;
+    if (mUnk_30) {
+        func_020011b4(mUnk_30);
+        mUnk_30 = 0;
     }
-    v3 = a0->mUnk_0c;
-    if (v3 != 0) {
-        func_020011b4(v3);
-        a0->mUnk_0c = 0;
+    if (mUnk_0c) {
+        func_020011b4(mUnk_0c);
+        mUnk_0c = 0;
     }
-    return a0;
 }

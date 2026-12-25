@@ -14,6 +14,7 @@
 #include "main/code_0205c43c.h"
 #include "main/code_0205dd9c.h"
 #include "ov002/code_020f6224.h"
+#include "ov002/code_020e575c.h"
 
 void UnkStruct_020e5780::func_v3() {}
 
@@ -40,10 +41,9 @@ void UnkStruct_020e5780::func_v4(UnkStruct_020d3fe4 *a1) {
     (*v5)->mUnk_18(v5);
 }
 
-s32 func_ov002_020e7030(s32 a0) {
-    func_02002150((struct Unk02002150Z *) (a0 + 0x34));
-    func_020020d0((void **) (a0 + 0x34));
-    return a0;
+Unkov002_020e5780::~Unkov002_020e5780() {
+    func_02002150((struct Unk02002150Z *) ((s32) this + 0x34));
+    func_020020d0((void **) ((s32) this + 0x34));
 }
 
 struct Unk0200e688B_8 {

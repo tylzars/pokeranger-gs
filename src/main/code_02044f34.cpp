@@ -1,3 +1,4 @@
+#include "main/code_02044f34.h"
 #include "types.h"
 #include "main/code_02045bb4.h"
 #include "code_02094ec4.h"
@@ -14,116 +15,36 @@
 #include "os_reset.h"
 #include "main/code_020422a4.h"
 #include "main/code_0204ac88.h"
+#include "main/code_0204b960.h"
 #include "main/code_0204d88c.h"
 #include "ov005/code_020d0154.h"
 #include "main/code_02003ca0.h"
 #include "main/code_0201cfa4.h"
 #include "main/code_02044308.h"
 #include "main/code_0200148c.h"
+#include "unk_virtuals.h"
 
-struct Unk02044f34Z {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ s32 pad_04[3];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 mUnk_14[0xf0];
-    /* 104 */ u8 mUnk_104[0x22c];
-    /* 330 */ s32 mUnk_330;
-    /* 334 */ u8 mUnk_334[0x8];
-    /* 33c */ s32 mUnk_33c;
-    /* 340 */ s32 mUnk_340;
-    /* 344 */ u8 mUnk_344[0x554];
-    /* 898 */ s32 mUnk_898;
-};
-
-struct Unk02044f34Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ s32 mUnk_08;
-};
-
-extern u8 data_020a4e60[];
-s32 _Z13func_0200ab40Pv(...);
-s32 _Z13func_0200ab6ci(...);
-s32 _Z13func_0200b248P12Unk0200b248Z(...);
-s32 _Z13func_0200b294Pv(...);
-s32 _Z13func_0200df78P11Unk0200df78(...);
-s32 _Z13func_02044be0P11Unk02044be0(...);
-s32 _Znwm(...);
-s32 _Z13func_0204bf6cP11Unk0204bf6c(...);
-
-struct Unk02044f34Z *func_02044f34(struct Unk02044f34Z *a0) {
-    s32 v1;
-
-    a0->mUnk_00 = data_020a4e60;
-    func_02094fd8(a0->mUnk_14, 2, 0x78, _Z13func_0200ab40Pv, _Z13func_0200ab6ci);
-    func_02094fd8(a0->mUnk_104, 4, 0x88, _Z13func_0200b248P12Unk0200b248Z, _Z13func_0200b294Pv);
-    _Z13func_0200df78P11Unk0200df78(a0->mUnk_334);
-    _Z13func_02044be0P11Unk02044be0(a0->mUnk_344);
-    a0->mUnk_330 = -1;
+UnkStruct_02044f34::UnkStruct_02044f34() {
+    mUnk_330 = -1;
     data_020b99f4.mUnk_08 = 0;
-    a0->mUnk_33c = 0;
-    a0->mUnk_340 = 0;
-    a0->mUnk_10 = 0;
+    mUnk_33c = 0;
+    mUnk_340 = 0;
+    mUnk_10 = 0;
     data_020b99f4.mUnk_00 = 0;
-    v1 = _Znwm(0xc);
-    if (v1 != 0) {
-        v1 = _Z13func_0204bf6cP11Unk0204bf6c(v1);
-    }
-    data_020b99f4.mUnk_00 = (Unk02046a30 *) (v1);
-    a0->mUnk_898 = 0;
-    return a0;
+    data_020b99f4.mUnk_00 = (struct Unk02046a30 *) new UnkStruct_0204bf6c();
+    mUnk_898 = 0;
 }
 
-struct Unk02044ffcZ {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 (*mUnk_04)(...);
-};
+u8 data_020a4e38[16] = "LoadResource";
+u8 data_020a4e9c[16] = "CommuScene.cpp";
+u8 data_020a4eac[16] = "sysmode = %d\n";
+u8 data_020bcf5c[28];
 
-s32 _Z13func_02044c0cv(...);
-s32 _Z13func_0200df90P13Unk0200df90_2(...);
-
-void **func_02044ffc(void **a0) {
-    struct Unk02044ffcZ **v1;
-
-    *a0 = ((u8 *) &data_020a4e60);
-    v1 = (*(struct Unk02044ffcZ ***) &data_020b99f4);
-    if (v1) {
-        if (v1) {
-            (*v1)->mUnk_04(v1);
-        }
-        (*(struct Unk02044ffcZ ***) &data_020b99f4) = 0;
+UnkStruct_02044f34::~UnkStruct_02044f34() {
+    if (data_020b99f4.mUnk_00) {
+        delete (UnkStruct_0204bf6c *) data_020b99f4.mUnk_00;
+        data_020b99f4.mUnk_00 = 0;
     }
-    _Z13func_02044c0cv(a0 + 209);
-    _Z13func_0200df90P13Unk0200df90_2(a0 + 205);
-    ((s32(*)(...)) func_02095118)(a0 + 65, 4, 0x88, _Z13func_0200b294Pv);
-    ((s32(*)(...)) func_02095118)(a0 + 5, 2, 0x78, _Z13func_0200ab6ci);
-    return a0;
-}
-
-struct Unk02045088Z {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 (*mUnk_04)(...);
-};
-
-s32 _Z13func_0200119cPv(...);
-
-void **func_02045088(void **a0) {
-    struct Unk02045088Z **v1;
-
-    *a0 = ((u8 *) &data_020a4e60);
-    v1 = (*(struct Unk02045088Z ***) &data_020b99f4);
-    if (v1) {
-        if (v1) {
-            (*v1)->mUnk_04(v1);
-        }
-        (*(struct Unk02045088Z ***) &data_020b99f4) = 0;
-    }
-    ((s32(*)(...)) _Z13func_02044c0cv)(a0 + 209);
-    ((s32(*)(...)) _Z13func_0200df90P13Unk0200df90_2)(a0 + 205);
-    ((s32(*)(...)) func_02095118)(a0 + 65, 4, 0x88, _Z13func_0200b294Pv);
-    ((s32(*)(...)) func_02095118)(a0 + 5, 2, 0x78, _Z13func_0200ab6ci);
-    _Z13func_0200119cPv(a0);
-    return a0;
 }
 
 struct Unk020451a8Z {
@@ -146,7 +67,7 @@ s32 _Z13func_02001e44ii(...);
 s32 _Z13func_02046510v(...);
 s32 _Z13func_02009e60Ph(...);
 
-void func_020451a8(void) {
+void UnkStruct_02044f34::func_v9() {
     u8 sp1c[32];
     struct Unk020451a8Z sp0;
 
@@ -193,7 +114,7 @@ void func_020451a8(void) {
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     OS_WaitVBlankIntr();
     _Z13func_02009db0Pi(&data_020aa7a0);
-    _Z13func_02001e44ii(data_020aa2c4, _Z13func_02046510v);
+    _Z13func_02001e44ii(&data_020aa2c4, _Z13func_02046510v);
     _Z13func_02009e60Ph(sp1c);
 }
 
@@ -246,7 +167,8 @@ s32 _Z13func_0204b974ii(...);
 s32 func_02046a30(...);
 s32 _Z13func_0204b810i(...);
 
-void func_0204537c(struct Unk0204537cZ *a0) {
+void UnkStruct_02044f34::func_v10() {
+    struct Unk0204537cZ *a0 = (struct Unk0204537cZ *) this;
     struct Unk0204537cY *v1;
     s32 v2;
     struct Unk0204537cX **v3;
@@ -311,7 +233,7 @@ s32 _Z13func_0200de38v(...);
 s32 func_020775d8(...);
 s32 _Z13func_0204b814P12Unk02002150Z(...);
 
-void func_020454b8(void) {
+void UnkStruct_02044f34::func_v12() {
     struct Unk02046a30_4 *v1;
 
     ((s32(*)(...)) _Z13func_02001e44ii)(((u8 *) &data_020aa2c4), _Z13func_0200de38v);
@@ -517,8 +439,8 @@ s32 _ZN18UnkStruct_020422a413func_0204322cEv(...);
 s32 func_02046d68(...);
 struct Unk020b7cc0_5 *_Z13func_02043c74ht(...);
 
-// non-matching: sched: 2 words differ (first +0x148)
-s32 func_02045518(struct Unk02045bb4 *a0) {
+s32 UnkStruct_02044f34::func_v2() {
+    struct Unk02045bb4 *a0 = (struct Unk02045bb4 *) this;
     struct Unk020b99f8_11 *v1;
     struct Unk020b99f8_11 *v2;
     struct Unk020b87b0_2 *v3;
@@ -560,7 +482,7 @@ s32 func_02045518(struct Unk02045bb4 *a0) {
     if (a0->mUnk_894 != 0) {
         _ZN18UnkStruct_020422a413func_0204322cEv((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04);
         if (func_02046d68(a0) != 0) {
-            a0->mUnk_00->mUnk_38(a0);
+            ((UnkVirtuals *) a0)->func_v14();
         }
         v7 = (Unk020b99f8_11 *) ((*(struct Unk020b99f4_6 *) &data_020b99f4).mUnk_04);
         if (v7->mUnk_00->mUnk_74(v7) != 0) {
@@ -814,11 +736,12 @@ struct Unk02045954 {
 s32 _Z13func_0200e2d0P13Unk0200e018_3i(...);
 s32 _Z13func_0200e320P13Unk0200e018_3(...);
 
-void func_02045954(struct Unk02045954 *a0, s32 a1) {
+void UnkStruct_02044f34::func_v3() {
+    struct Unk02045954 *a0 = (struct Unk02045954 *) this;
     if (a0->mUnk_88c != 0) {
         return;
     }
-    _Z13func_0200e2d0P13Unk0200e018_3i(&a0->mUnk_334, a1);
+    _Z13func_0200e2d0P13Unk0200e018_3i(&a0->mUnk_334);
     _Z13func_0200e320P13Unk0200e018_3(&a0->mUnk_334);
 }
 
@@ -833,7 +756,8 @@ struct Unk0204597c {
 
 s32 _Z13func_0200e2f8P13Unk0200e018_3(...);
 
-void func_0204597c(struct Unk0204597c *a0) {
+void UnkStruct_02044f34::func_v4() {
+    struct Unk0204597c *a0 = (struct Unk0204597c *) this;
     if (a0->mUnk_88c != 0) {
         return;
     }
@@ -855,7 +779,8 @@ struct Unk020459b0 {
 
 s32 _Z13func_0200e348P13Unk0200e018_3(...);
 
-void func_020459b0(struct Unk020459b0 *a0) {
+void UnkStruct_02044f34::func_v6() {
+    struct Unk020459b0 *a0 = (struct Unk020459b0 *) this;
     if (a0->mUnk_88c != 0) {
         return;
     }

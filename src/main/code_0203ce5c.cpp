@@ -13,6 +13,7 @@
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 #include "unk_virtuals.h"
+#include "main/code_02023f64.h"
 
 struct Unk0203ce5cZ {
     /* 000 */ s32 pad_00[64];
@@ -36,7 +37,8 @@ s32 func_020336f0(...);
 s32 func_0203d128(...);
 s32 func_0203d030(...);
 
-// non-matching: size: 16 bytes larger (0xd4 vs 0xc4); 16 words differ (first +0x3c)
+const u8 data_0209c34e[10] = {2, 0, 0, 0, 0, 0x10, 0x80, 0xff, 0, 0};
+
 void func_0203ce5c(struct Unk0203ce5cZ *a0, u32 a1) {
     u16 v1;
     s32 v2;
@@ -53,12 +55,7 @@ void func_0203ce5c(struct Unk0203ce5cZ *a0, u32 a1) {
         if (v1 > v2) {
             v1 = v2;
         }
-        v4 = v3[v1];
-        a0->mUnk_100 =
-            (u32) ((v4 << 0x17) + 0x800) >> 0xc |
-            (s32) ((((s64) ((v4 >> 0x1f << 0x17) | (u32) v4 >> 9) << 32 | (u32) 0x800) + (u64) (u32) (v4 << 0x17)) >>
-                   32)
-                << 0x14;
+        a0->mUnk_100 = (s32) ((((s64) v3[v1] << 0x17) + 0x800) >> 12);
     }
     v5 = 1;
     if (a1 < 2 && (a0->mUnk_1e4 & 1) != 0) {
@@ -404,7 +401,7 @@ struct Unk0203d128E {
     /* 00 */ struct Unk0203d128I mUnk_00[8];
 };
 
-extern u8 data_0209c34e[];
+extern const u8 data_0209c34e[];
 s32 func_02029288(...);
 
 struct Unk020a1e78_9 {
@@ -591,16 +588,11 @@ struct Unk0203d578D {
     /* 18 */ s32 (*mUnk_18)(...);
 };
 
-// non-matching: size: 4 bytes smaller (0x180 vs 0x184); 33 words differ (first +0x28)
 void func_0203d578(struct Unk0203d578 *a0, struct Unk0203d578B *a1, struct Unk0203d578C *a2) {
     s32 v1 __attribute__((aligned(4)));
     struct Unk0203d578E *v2;
-    s32 v3;
     s32 v4;
     s32 v5;
-    u16 v6;
-    u32 v7;
-    s32 v8;
 
     ((UnkVirtuals *) a0)->func_v6(a1, a2);
     a0->mUnk_10 = 1;
@@ -628,9 +620,7 @@ void func_0203d578(struct Unk0203d578 *a0, struct Unk0203d578B *a1, struct Unk02
     a0->mUnk_a8 = v2;
     v2->mUnk_18 = a1->mUnk_24;
     while (v1 < 3) {
-        v3 = v1 << 1;
-        v1++;
-        *(u16 *) ((u8 *) v2 + v3) = a1->mUnk_00;
+        ((u16 *) v2)[v1++] = a1->mUnk_00;
     }
     v2->mUnk_11 = 1;
     v2->mUnk_06 = a1->mUnk_6e;
@@ -643,14 +633,7 @@ void func_0203d578(struct Unk0203d578 *a0, struct Unk0203d578B *a1, struct Unk02
     a0->mUnk_dc = a0->mUnk_de;
     v5 = v4 / 2;
     if (v5 != 0) {
-        v6 = v5;
-        v7 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-        data_020c20bc.mUnk_00 = v7;
-        v8 = v7 >> 0x10;
-        if (v6 != 0) {
-            v8 = (u32) (v8 * v6) >> 0x10;
-        }
-        a0->mUnk_dc = a0->mUnk_dc - (u16) v8;
+        a0->mUnk_dc -= MATH_Rand16_i(&data_020c20bc, v5);
     }
     a0->mUnk_b8 = 0;
     a0->mUnk_bc = 0;
@@ -687,4 +670,82 @@ s32 UnkStruct_0203d4c0::func_v3() {
 
 s32 UnkStruct_0203d4c0::func_v2() {
     return mUnk_1c;
+}
+
+// non-matching: size: 8 bytes smaller (0x260 vs 0x268); str r1 of mUnk_68 to mUnk_3c vs a second ldr of mUnk_68; mulne r0, r2, r0 vs mulne r1, r0, r2 at the end
+static inline void CopyPt_i(Unk020031ac *d, const Unk020031ac *s) {
+    d->mUnk_00 = s->mUnk_00;
+    d->mUnk_04 = s->mUnk_04;
+}
+void UnkStruct_0203d4c0::func_v8() {
+    struct Unk0202f5f4 *v1;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 i;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v9;
+
+    if (mUnk_08 == 1) {
+        v1 = mUnk_a8;
+        if (v1 && mUnk_bc % mUnk_dc == 0) {
+            UnkStruct_02023088 v2 __attribute__((aligned(4)));
+
+            if (mUnk_d4 == 1) {
+                v2.mUnk_2c = 0;
+                v2.mUnk_30 = mUnk_d8;
+            } else {
+                v2.mUnk_2c = mUnk_78;
+                v2.mUnk_30 = mUnk_7c;
+            }
+            v2.mUnk_0a = mUnk_58;
+            v2.mUnk_0c = mUnk_58;
+            v2.mUnk_18 = mUnk_28;
+            v2.mUnk_00 = v1->mUnk_00[mUnk_cc % 3];
+            mUnk_cc++;
+            v3 = v1->mUnk_11;
+            if (!v3) {
+                v3 = 1;
+            }
+            if (v3 > 4) {
+                v3 = 4;
+            }
+            v4 = v1->mUnk_06 / 2;
+            v5 = v1->mUnk_08 / 2;
+            for (i = 0; i < v3; i++) {
+                v6 = 0;
+                v7 = 0;
+                if (v4) {
+                    v6 = (MATH_Rand16_i(&data_020c20bc, v1->mUnk_06) - v4) << 12;
+                }
+                if (v5) {
+                    v7 = (MATH_Rand16_i(&data_020c20bc, v1->mUnk_08) - v5) << 12;
+                }
+                v2.mUnk_34.mUnk_00 = mUnk_70 + v6;
+                v2.mUnk_34.mUnk_04 = mUnk_74 + v7;
+                if (mUnk_68 == 0xffff) {
+                    v2.mUnk_04 = v1->mUnk_0c;
+                } else {
+                    CopyPt_i((Unk020031ac *) &v2.mUnk_3c, (Unk020031ac *) &mUnk_68);
+                    v2.mUnk_10 = v2.mUnk_04 = v1->mUnk_0c;
+                }
+                v2.mUnk_5c = mUnk_d0;
+                v9 = mUnk_d0 + 1;
+                if (v9 > 0x3e) {
+                    mUnk_d0 = 0x2f;
+                } else {
+                    mUnk_d0 = v9;
+                }
+                data_020b6468.func_02023b10(&v2);
+            }
+            v8 = mUnk_e0 / 2;
+            mUnk_dc = mUnk_de;
+            if (v8 != 0) {
+                mUnk_dc -= MATH_Rand16_i(&data_020c20bc, v8);
+            }
+        }
+    }
+    UnkStruct_0202ee94::func_v8();
 }

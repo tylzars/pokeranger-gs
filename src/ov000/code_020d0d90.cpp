@@ -8,6 +8,8 @@
 #include "registers.h"
 
 #pragma opt_propagation off
+const u8 data_ov000_020d1b2c[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
+
 // non-matching: size, frame: push of r4-r8 vs r3-r7; a new register for the changed a0 vs r7 kept; 4 bytes smaller
 // (0x8c vs 0x90)
 s32 func_ov000_020d0d90(s32 a0, s32 a1, s32 a2) {
@@ -161,24 +163,27 @@ static inline u32 func_ov000_020d11c4_inline(u32 a0) {
 s32 func_ov000_020d1258(...);
 s32 func_ov000_020d1294(...);
 
-static inline u32 func_ov000_020d11c4_inline_j(u32 a0) {
-    return (a0 & 1) ? a0 >> 1 : (a0 >> 1) ^ 0xedb88320;
-}
+#define CRC32_STEP(x)                  \
+    if ((x) & 1) {                     \
+        (x) >>= 1;                     \
+    } else {                           \
+        (x) = ((x) >> 1) ^ 0xedb88320; \
+    }
 
-// non-matching: regs: the eor result and the steps after it stay in r3 vs ip from the first step on
 u32 func_ov000_020d11c4(u8 *a0, s32 a1) {
     u32 v;
 
     v = 0xffffffff;
     while (a1--) {
-        v = func_ov000_020d11c4_inline_j(v ^ *a0++);
-        v = func_ov000_020d11c4_inline_j(v);
-        v = func_ov000_020d11c4_inline_j(v);
-        v = func_ov000_020d11c4_inline_j(v);
-        v = func_ov000_020d11c4_inline_j(v);
-        v = func_ov000_020d11c4_inline_j(v);
-        v = func_ov000_020d11c4_inline_j(v);
-        v = func_ov000_020d11c4_inline_j(v);
+        v ^= *a0++;
+        CRC32_STEP(v)
+        CRC32_STEP(v)
+        CRC32_STEP(v)
+        CRC32_STEP(v)
+        CRC32_STEP(v)
+        CRC32_STEP(v)
+        CRC32_STEP(v)
+        CRC32_STEP(v)
     }
     return ~v;
 }

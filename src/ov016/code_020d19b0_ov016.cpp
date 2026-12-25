@@ -29,6 +29,9 @@
 #include "main/code_020218b4.h"
 #include "main/code_0205c43c.h"
 
+u8 data_ov016_020d2110[16] = "LoadResource";
+u8 data_ov016_020d217c[36] = {0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x65, 0x6e, 0x75, 0x53, 0x75, 0x73, 0x70, 0x65, 0x6e, 0x64, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 void func_ov016_020d19b0(s32 a0) {
     func_020182e8((u8 *) (a0 + 0x14));
 }
@@ -79,6 +82,11 @@ void func_ov016_020d19e0(s32 a0) {
                                   *(s32 *) ((u8 *) sp2c + (v4 << 3)));
     ((s32(*)(...)) func_02016c84)((s32) a0 + 0x14, 0, 0xa,
                                   *(s32 *) ((u8 *) sp4 + (*(s32 *) ((u8 *) a0 + 0x2508) << 2)));
+}
+
+UnkStruct_020d1a8c::UnkStruct_020d1a8c() {
+    func_0205f6c8(&mUnk_2398);
+    func_0205f6d4((struct Unk0205f6d4 *) &mUnk_2398, &mUnk_10);
 }
 
 s32 func_ov016_020d1acc(s32 a0) {
@@ -883,9 +891,9 @@ void func_ov016_020d1c20(struct Unkov016_020d1c20 *a0) {
 }
 
 void UnkStruct_020d1a8c::func_v12() {
-    func_0201da34((s32) data_020b4da4);
+    func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
-    func_02017d5c((struct Unk02017d5cU *) mUnk_10);
+    func_02017d5c((struct Unk02017d5cU *) &mUnk_10);
     func_02060010((u8 *) &mUnk_2398);
 }
 
@@ -930,17 +938,17 @@ s32 func_ov016_020d1d94(struct Unkov016_020d1d94 *a0) {
 }
 
 void UnkStruct_020d1a8c::func_v3() {
-    func_020182e8(mUnk_10);
-    func_0201dd18((struct Unk0201d6b4 *) data_020b4da4);
+    func_020182e8((u8 *) &mUnk_10);
+    func_0201dd18((struct Unk0201d6b4 *) &data_020b4da4);
 }
 
 void UnkStruct_020d1a8c::func_v4() {}
 
 void UnkStruct_020d1a8c::func_v5() {
-    func_0201831c((s32) mUnk_10);
+    func_0201831c((s32) &mUnk_10);
 }
 
 void UnkStruct_020d1a8c::func_v7(s32 a1) {
-    func_02018320((struct Unk02018320 *) mUnk_10);
-    func_0201d6b4((struct Unk0201d6b4 *) data_020b4da4);
+    func_02018320((struct Unk02018320 *) &mUnk_10);
+    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }

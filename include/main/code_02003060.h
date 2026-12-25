@@ -29,12 +29,13 @@ struct Unk02003a90B {
     /* c */ s32 mUnk_0c;
 };
 
-extern s32 data_02096714[];
+extern const s32 data_02096714[];
 
 void *func_02003060(s32 *a0, s32 a1);
 s32 func_02003094(struct Unk02003040B **a0, s32 a1);
 s32 func_020030c4(void *a0, s32 a1);
 s32 func_02003108(s32 a0, s32 a1);
+s32 func_02003108_j(s32 a0, s32 a1);
 s32 func_0200316c(struct Unk0200316cB *a0, struct Unk0200316cB *a1);
 s32 func_020031ac(struct Unk020031ac *a0);
 s32 func_02003228(s32 a0);

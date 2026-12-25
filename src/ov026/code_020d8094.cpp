@@ -82,10 +82,7 @@ void func_ov026_020d8094(struct Unkov026_020d8094Z *a0) {
     v2 = 0;
     v3 = 0xe;
     do {
-        v4 = _Znwm(0xc);
-        if (v4 != 0) {
-            v4 = ((s32(*)(...)) func_ov026_020d09b8)(v4);
-        }
+        v4 = (s32) new UnkStruct_020d099c();
         a0->mUnk_2474[v2] = v4;
         func_ov026_020d0b08((struct Unkov026_020d0b08Z *) a0->mUnk_2474[v2], (s32) a0->mUnk_10, (s32) 0, (s32) v3,
                             (s32) (v3 + 1), (s32) (v3 + 2), (s32) (v3 + 3), (s32) 0xe);

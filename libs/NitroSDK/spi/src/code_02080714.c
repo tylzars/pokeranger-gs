@@ -7,6 +7,9 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "sound_stream_control.h"
 
+u8 data_020c85c0[4];
+u8 data_020c85c4[4];
+
 void func_02080714(PMSleepCallbackInfo *a0) {
     PMi_PrependList((PMSleepCallbackInfo **) data_020c85c4, (PMSleepCallbackInfo *) ((void *) a0));
 }

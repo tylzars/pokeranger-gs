@@ -108,6 +108,7 @@ struct Unk0204c264A {
 
 class UnkStruct_0204bf6c {
 public:
+    UnkStruct_0204bf6c();
     virtual ~UnkStruct_0204bf6c();
     virtual void func_v2();
     virtual void func_v3();
@@ -123,6 +124,7 @@ public:
 
 class UnkStruct_0204c264 {
 public:
+    UnkStruct_0204c264();
     s32 func_0204cf2c();
     void func_0204cfb8(s32 a1, s32 a2);
     void func_0204d550();

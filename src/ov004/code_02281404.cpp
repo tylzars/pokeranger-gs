@@ -35,6 +35,9 @@
 #include "ov004/code_022980a8.h"
 #include "ov004/code_022966dc.h"
 #include "ov004/code_022984f8.h"
+#include "ov004/code_0227fe90.h"
+#include "ov004/code_02290a00.h"
+#include "ov004/code_022969a4.h"
 
 struct Unkov004_022f2d06_2 {
     /* 00 */ u16 mUnk_00;
@@ -74,6 +77,42 @@ struct Unkov004_022814c4Z {
 
 extern u8 data_ov004_022af8d8[];
 extern struct Unkov004_022f19a4 data_ov004_022f19a4;
+
+EditAddrKeyboard *gEditAddrKeyboard;
+extern void *data_ov004_022f19a8;
+
+void ReleaseEditAddrKeyboard(TaskEntry *a0) {
+    s32 i;
+
+    func_ov004_0229895c(0, a0);
+    for (i = 0; i < 4; i++) {
+        func_ov004_022960bc(gEditAddrKeyboard->mRowTextRanges[i]);
+        func_ov004_02296bd0(gEditAddrKeyboard->mRowTexts[i]);
+    }
+    for (i = 0; i < 2; i++) {
+        func_ov004_022960bc(gEditAddrKeyboard->mRow4Keys[i]);
+    }
+    for (i = 0; i < 2; i++) {
+        DeleteOamEntry(gEditAddrKeyboard->mExtraKeys[i]);
+    }
+    for (i = 0; i < 0xa; i++) {
+        DeleteOamEntry(gEditAddrKeyboard->mDigitKeys[i]);
+    }
+    FreeExpHeapBlockAndClearPointer(&gEditAddrKeyboard);
+}
+
+void ReleaseValueRecordsRequest(s32 a0) {
+    struct Unkov004_022814c4_2 *v1;
+
+    func_ov004_02278f50();
+    if (a0 != 0) {
+        v1 = data_ov004_022f19a4.mUnk_04;
+        if (v1->mUnk_116 == 0 && data_ov004_022f19a4.mUnk_00 == 1) {
+            WriteApWorkFromAossResult(v1->mUnk_117);
+        }
+    }
+    FreeExpHeapBlockAndClearPointer(&data_ov004_022f19a8);
+}
 
 void func_ov004_022814c4(void) {
     s32 v3;

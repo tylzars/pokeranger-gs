@@ -31,6 +31,7 @@
 #include "ov003/code_020d3f24.h"
 #include "main/code_02012fe8.h"
 #include "unk_virtuals.h"
+#include "ov003/code_02119bf8.h"
 
 s32 func_ov003_020e91e8(s32 a0) {
     func_0200119c((void *) a0);
@@ -107,10 +108,9 @@ struct Unkov003_020e926cY *func_ov003_020e926c(struct Unkov003_020e926cY *a0) {
     return a0;
 }
 
-struct Unkov003_020e92f4W *func_ov003_020e92ac(struct Unkov003_020e92f4W *a0) {
-    func_ov003_020e92f4(a0);
-    func_ov003_020e9818(a0);
-    return a0;
+Unkov003_020e92ac::~Unkov003_020e92ac() {
+    func_ov003_020e92f4((struct Unkov003_020e92f4W *) this);
+    func_ov003_020e9818((struct Unkov003_020e92f4W *) this);
 }
 
 void func_ov003_020e92c8(struct Unkov003_020e92f4W *a0, struct Unkov003_020e9580B *a1) {
@@ -395,7 +395,7 @@ void func_ov003_020e96cc(struct Unkov003_020e94a0 *a0) {
 s32 UnkStruct_020dcb58::func_ov003_020e9718() {
     struct Unk01ff8050B **v1;
 
-    v1 = (struct Unk01ff8050B **) mUnk_c54;
+    v1 = (struct Unk01ff8050B **) ((struct Unkov003_020e92ac *) this)->mUnk_c54;
     if (v1 == 0) {
         return 0;
     }
@@ -618,11 +618,6 @@ struct Unk020aa7d4_6 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
-};
-
-struct Unkov003_0211e65c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
 };
 
 struct Unkov003_020e9924C {

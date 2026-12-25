@@ -69,30 +69,7 @@ struct Unkov004_022f2c7c_13 {
 extern struct Unkov004_022f2c7c_13 gSendFailed;
 s32 func_ov004_022a09ec();
 
-// non-matching: size: 4 bytes smaller (0x7c vs 0x80); 8 words differ (first +0x24)
-struct Unkov004_022a24f4_4 *func_ov004_022a0a3c(s32 a0) {
-    struct Unkov004_022a24f4_4 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-
-    v1 = (struct Unkov004_022a24f4_4 *) 0x1;
-    v2 = gSendFailed.mUnk_50;
-    v3 = 1;
-    if (v2 != 0 && a0 != v2) {
-        v3 = 0;
-    }
-    v4 = 1;
-    v5 = 1;
-    if (v3 == 0 && a0 != 0x7f000001) {
-        v5 = 0;
-    }
-    if (v5 == 0 && func_ov004_022a09ec(a0) == 0) {
-        v4 = 0;
-    }
-    if (v4 == 0 && !is_multicast(a0)) {
-        v1 = 0;
-    }
-    return v1;
+s32 func_ov004_022a0a3c(s32 a0) {
+    return gSendFailed.mUnk_50 == 0 || a0 == gSendFailed.mUnk_50 || a0 == 0x7f000001 || func_ov004_022a09ec(a0) != 0 ||
+           is_multicast(a0) != 0;
 }

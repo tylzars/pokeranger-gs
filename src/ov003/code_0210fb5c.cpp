@@ -152,24 +152,23 @@ struct Unk0200e470_6 {
 
 s32 func_02025fc4(...);
 
-// non-matching: size: 4 bytes smaller (0xcc vs 0xd0); 12 words differ (first +0x14)
 void func_ov003_0210fb5c(struct Unk020c15a8_4 *a0) {
     u32 v1 __attribute__((aligned(4)));
     struct Unk0200e470_6 *v2;
 
     v1 = 0;
-    if (a0->mUnk_04 <= 0) {
+    if (*(u32 *) &a0->mUnk_04 <= 0) {
         return;
     }
     do {
         v2 = a0->mUnk_08[v1];
-        if ((v2->mUnk_1e8 & 0x8000000) != 0) {
+        if ((*(u32 *) &v2->mUnk_1e8 & 0x8000000) != 0) {
             v2->mUnk_1e8 = (v2->mUnk_1e8 | 1 | 0x42000000) & 0xc79fffff;
             v2->mUnk_1d4 = 0xd;
             v2->mUnk_13c = 0x1f;
             ((UnkVirtuals *) v2)->func_v6();
         }
-        if ((v2->mUnk_1e8 & 0x4000) != 0) {
+        if ((*(u32 *) &v2->mUnk_1e8 & 0x4000) != 0) {
             func_02025fc4(&data_020b6468, 0xfb, 0, 0);
             func_02025fc4(&data_020b6468, 0xfc, 0, 0);
             func_02025fc4(&data_020b6468, 0xfa, 0, 0);

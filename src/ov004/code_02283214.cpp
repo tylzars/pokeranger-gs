@@ -17,6 +17,11 @@
 #include "ov004/code_022971ac.h"
 #include "ov004/jb5_info.h"
 
+char data_ov004_022b1fe4[20] = "char/jb5Info.nsc.l";
+u8 data_ov004_022b1ff8[32] = "%02X-%02X-%02X-%02X-%02X-%02X";
+u8 data_ov004_022b2018[20] = "%04d-%04d-%04d-%04d";
+u8 data_ov004_022b202c[20] = "-------------------";
+
 void func_ov004_02283214(void) {
     if (IsBlendBrightnessFadeSlotBusy(1) != 0) {
         return;

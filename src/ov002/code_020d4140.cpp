@@ -1,6 +1,7 @@
 #include "ov002/code_020d4140.h"
+#include "ov002/code_020da7c8.h"
 
-void UnkStruct_020d3fe4::func_ov002_020d4140(struct Unk020d6408G *a) {
+void UnkStruct_020d3fe4::func_v2(struct Unk020d6408G *a) {
     Unk020bd32c *m;
     struct UnkStruct_02012934 *p;
     struct Unk02010668 *k;
@@ -11,9 +12,9 @@ void UnkStruct_020d3fe4::func_ov002_020d4140(struct Unk020d6408G *a) {
     s32 c;
 
     mUnk_2358 = 0;
-    mUnk_12c = (UnkStruct_020f97d4 *) new UnkStruct_020f98c4();
+    mUnk_12c = new UnkStruct_020f97d4();
     mUnk_2348 = func_020010ec(0x67800, 4);
-    mUnk_234c = new UnkStruct_020f98c4[7];
+    mUnk_234c = new UnkStruct_020f97d4[7];
     mUnk_2350 = new UnkStruct_020eb9ec[2];
     mUnk_235c = func_0200c14c(&data_020ab014, 0xc00, 0, 1);
     mUnk_2360 = func_0200c14c(&data_020ab014, 0xc00, 0, 1);

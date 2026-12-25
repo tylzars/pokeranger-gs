@@ -35,6 +35,9 @@
 #include "main/code_0205d0e8.h"
 #include "main/code_0205c43c.h"
 
+u8 data_ov018_020d594c[16] = "InitGraphics";
+u8 data_ov018_020d59b4[44] = {0x53, 0x74, 0x79, 0x6c, 0x65, 0x72, 0x43, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 void UnkStruct_ov018_020d00c0::func_v9() {
     struct Unk02009e34 b32;
     struct Unk02009e6c b4;
@@ -130,7 +133,7 @@ void UnkStruct_ov018_020d00c0::func_v9() {
     func_020094f8(6, 2);
     func_020094f8(7, 3);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1d00;
-    func_0201c65c(data_020b4da4, 0, 1, 1);
+    func_0201c65c(&data_020b4da4, 0, 1, 1);
     OS_WaitVBlankIntr();
     func_02009db0((s32 *) &data_020aa7a0);
     func_02002960((struct Unk02002960Z *) data_020aa2d4, v1, data_ov018_020d59b4, 0xf5, data_ov018_020d594c);
@@ -477,12 +480,12 @@ s32 func_ov018_020d0864(struct Unkov018_020d0864 *a0) {
 
 void UnkStruct_ov018_020d00c0::func_v3() {
     func_020182e8((u8 *) &mUnk_30);
-    func_0201dd18((struct Unk0201d6b4 *) data_020b4da4);
+    func_0201dd18((struct Unk0201d6b4 *) &data_020b4da4);
 }
 
 void UnkStruct_ov018_020d00c0::func_v5() {}
 
 void UnkStruct_ov018_020d00c0::func_v7(s32 a1) {
     func_02018320((struct Unk02018320 *) &mUnk_30);
-    func_0201d6b4((struct Unk0201d6b4 *) data_020b4da4);
+    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }

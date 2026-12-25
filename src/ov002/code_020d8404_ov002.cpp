@@ -27,6 +27,24 @@
 #include "main/code_0203f8f4.h"
 #include "main/code_0204058c.h"
 
+u8 data_ov002_02126158[8];
+u8 data_ov002_02128ae0[8];
+u8 data_ov002_02128b18[20];
+u8 data_ov002_02128b94[20];
+u8 data_ov002_02128fc0[88];
+u8 data_ov002_02129018[4];
+u8 data_ov002_0212901c[4];
+u8 data_ov002_02129020[4];
+u8 data_ov002_02129024[4];
+u8 data_ov002_02129034[12];
+u8 data_ov002_02129040[4];
+u8 data_ov002_02129050[104];
+u8 data_ov002_021290c4[112];
+u8 data_ov002_02129140[116];
+u8 data_ov002_021291c0[12];
+u8 data_ov002_02129234[16];
+u8 data_ov002_02129244[4];
+
 void *UnkStruct_020d3fe4::func_v14(s32 a1) {
     switch (a1) {
         case 1:
@@ -36,7 +54,7 @@ void *UnkStruct_020d3fe4::func_v14(s32 a1) {
         case 3:
             return data_ov002_02128ae0;
         case 4:
-            return data_ov002_02128afc;
+            return ((u8 *) &data_ov002_02128afc);
         case 5:
             return data_ov002_02128b18;
         case 6:
@@ -1366,13 +1384,7 @@ s32 func_ov002_020d8b90(struct Unkov002_020d8b90 *a0) {
 }
 
 UnkStruct_020fb120 *UnkStruct_020d3fe4::func_v34() {
-    UnkStruct_020fb120 *v1;
-
-    v1 = (UnkStruct_020fb120 *) func_02001164(0x1024);
-    if (v1 == 0) {
-        return;
-    }
-    func_ov002_020fb17c(v1);
+    return new UnkStruct_020fb120();
 }
 
 void func_ov002_020d8bd0(UnkStruct_020d3fe4 *a0) {
@@ -1429,5 +1441,7 @@ void func_ov002_020d8c84(struct Unkov002_020d8c84 *a0) {
         v1++;
     } while (v1 < 4);
 }
+
+UnkStruct_02121764::~UnkStruct_02121764() {}
 
 UnkStruct_021217b4::~UnkStruct_021217b4() {}

@@ -12,8 +12,10 @@ struct Unk020c64dc_2 {
     /* 1c */ s32 mUnk_1c;
 };
 
-extern u16 data_020a0d4c[];
+extern const u16 data_020a0d4c[];
 extern struct Unk020c64dc_2 data_020c64dc;
+
+const u16 data_020a0d4c[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
 
 void func_02076358(void) {
     s32 v1;

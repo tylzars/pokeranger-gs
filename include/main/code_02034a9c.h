@@ -27,5 +27,6 @@ public:
     virtual void func_v29();
     virtual void func_v30(s32 a1);
 
-    /* 3d0 */ u8 pad_3d0[0x8];
+    /* 3d0 */ s32 mUnk_3d0;
+    /* 3d4 */ s32 mUnk_3d4;
 };

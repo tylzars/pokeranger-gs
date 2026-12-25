@@ -271,6 +271,9 @@ struct Unk020b7a7c_2 {
     /* 56 */ u16 mUnk_56;
 };
 
+u8 data_ov002_02125d00[24] = "BinaryFileLoadManage.h";
+u8 data_ov002_02125d18[4] = {0, 0, 0, 0};
+
 s32 func_ov002_0211a728(s32 *a0) {
     struct Unkov002_021260e0_9 *v2;
     Unk020bd32c *v3;
@@ -313,16 +316,16 @@ s32 func_ov002_0211a814(void) {
 }
 
 s32 func_ov002_0211a830(s32 *a0) {
-    func_0201df40(data_020b4da4, *a0);
+    func_0201df40((u8 *) &data_020b4da4, *a0);
     return 0;
 }
 
 void func_ov002_0211a84c(void) {
-    func_0201df68((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201df68(&data_020b4da4);
 }
 
 s32 func_ov002_0211a860(void) {
-    func_0201df70((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201df70(&data_020b4da4);
     return 0;
 }
 
@@ -1008,18 +1011,9 @@ s32 func_ov002_0211b22c(void) {
     return 0;
 }
 
-// non-matching: regs, order: 7 words differ (first +0xc)
 s32 func_ov002_0211b290(void) {
-    s32 v1;
     struct Unkov002_02129980_3 *pD = (struct Unkov002_02129980_3 *) &data_ov002_02129980;
-
-    v1 = 5;
-
-    if ((*(struct Unkov002_021260e0_9 **) &data_ov002_021260e0)->mUnk_2fc.mUnk_1fbc != 0xa) {
-
-        v1 = 1;
-    }
-    ((s32(*)(...)) func_ov002_021068a8)(pD, v1, 0, 1, 0);
+    ((s32(*)(...)) func_ov002_021068a8)(pD, ((*(struct Unkov002_021260e0_9 **) &data_ov002_021260e0)->mUnk_2fc.mUnk_1fbc != 0xa ? 1 : 5), 0, 1, 0);
     return 0;
 }
 

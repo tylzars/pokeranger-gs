@@ -22,11 +22,7 @@ void UnkStruct_02121128::func_v4(UnkStruct_020d3fe4 *a1) {
 
 void UnkStruct_02121128::func_v3() {}
 
-s32 func_ov002_020e1684(s32 a0) {
-    func_02002150((struct Unk02002150Z *) (a0 + 0x20));
-    func_020020d0((void **) (a0 + 0x20));
-    return a0;
-}
+Unkov002_020e1684::~Unkov002_020e1684() {}
 
 struct Unkov002_020e16a4Z {
     /* 00 */ s32 pad_00[1];

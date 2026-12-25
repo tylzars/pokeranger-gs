@@ -11,7 +11,7 @@ struct Unk02022204;
 struct Unk02022284;
 struct Unk020223a4;
 struct Unk020a2fe0A;
-class UnkStruct_02022414;
+class UnkStruct_020b61b0;
 
 struct Unk020221b4 {
     /* 00 */ u8 pad_00[0x4];
@@ -74,28 +74,43 @@ public:
 
 class UnkStruct_02022414 : public UnkStruct_0202216c {
 public:
-    virtual ~UnkStruct_02022414();
+    virtual ~UnkStruct_02022414() {}
     virtual void func_v2();
     virtual void func_v3(s32 a1);
 
     /* 04 */ u8 pad_04[0x18];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u8 pad_20[0x4];
-    /* 24 */ struct Unk020a2fe0A *mUnk_24;
-    /* 28 */ u8 pad_28[0x18];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ u8 pad_44[0x4];
-    /* 48 */ s32 mUnk_48;
 };
 
 class UnkStruct_020a2fe0 : public UnkStruct_0202216c {
 public:
-    virtual ~UnkStruct_020a2fe0();
+    virtual ~UnkStruct_020a2fe0() {}
     virtual void func_v2();
     virtual void func_v3(s32 a1);
+
+    /* 04 */ u8 pad_04[0x18];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ u8 pad_20[0x4];
 };
 
-void **func_0202216c(void **a0);
+class UnkStruct_020b61b0 {
+public:
+    UnkStruct_020b61b0();
+    ~UnkStruct_020b61b0();
+    void func_020224f0(s32 a1, s32 a2, s32 a3);
+    void func_02022538(s32 a1, s32 a2, s32 a3);
+    s32 func_02022580(s32 a1);
+    void func_020225a0(s32 a1);
+    s32 func_02022610(s32 a1);
+    void func_020225d8(s32 a1);
+    s32 func_02022664(s32 a1);
+
+    /* 00 */ UnkStruct_02022414 mUnk_00;
+    /* 24 */ UnkStruct_020a2fe0 mUnk_24;
+    /* 48 */ s32 mUnk_48;
+};
+
 void func_020221a8(void *a0);
 void func_020221b4(struct Unk020221b4 *a0);
 void func_020221d0(struct Unk020221d0 *a0, s32 a1);
@@ -105,7 +120,7 @@ void func_02022284(struct Unk02022284 *a0, s32 a1, s32 a2, s32 a3);
 void func_020222e4(struct Unk02022284 *a0, s32 a1, s32 a2);
 void func_02022324(struct Unk02022284 *a0, s32 a1, s32 a2);
 s32 func_020223a4(struct Unk020223a4 *a0);
-void func_02022474(UnkStruct_02022414 *a0);
+void func_02022474(UnkStruct_020b61b0 *a0);
 void func_02022494(s32 a0);
 void func_020224ac(struct Unk020221d0 *a0, s32 a1);
 void func_020224d8(s32 a0);

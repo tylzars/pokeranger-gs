@@ -1,4 +1,5 @@
 #include "types.h"
+#include "main/code_02022000.h"
 
 struct Unk02056300_62 {
     /* 000 */ struct Unkov002_020fb5a0B *mUnk_00;
@@ -998,7 +999,6 @@ struct Unkov002_020d5f14T {
     /* a4 */ struct Unkov002_020d5f14U *mUnk_a4;
 };
 
-extern struct Unk020b617c_60 data_020b617c;
 extern struct Unk020b6468_25 data_020b6468;
 extern struct Unk020bd32c_37 data_020bd32c;
 extern struct Unkov002_021260e0_4 *data_ov002_021260e0;

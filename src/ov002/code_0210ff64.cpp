@@ -554,13 +554,7 @@ void UnkStruct_021250c8::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
 }
 
 s32 UnkStruct_021250c8::func_v8() {
-    struct Unk020bd31c *v1;
-
-    v1 = (struct Unk020bd31c *) func_02001164(0x236c);
-    if (v1 == 0) {
-        return;
-    }
-    func_ov002_0210b5bc(v1);
+    return (s32) new UnkStruct_0210b5bc();
 }
 
 UnkStruct_021250c8::~UnkStruct_021250c8() {}

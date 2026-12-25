@@ -481,7 +481,6 @@ s32 func_ov002_0211f5ac(s32 *a0) {
 
 s32 func_ov002_020ddf3c(...);
 
-// non-matching: regs, order: 8 words differ (first +0x8)
 s32 func_ov002_0211f5cc(void) {
     s32 v1;
     s32 v3;
@@ -490,10 +489,10 @@ s32 func_ov002_0211f5cc(void) {
     s32 v2 = 0;
     v3 = 1;
     do {
-        v2++;
         if (func_ov002_020ddf3c(&data_ov002_021261ec, v2) == 1) {
             v1++;
         }
+        v2++;
     } while (v2 < 7);
     if (v1 == 7) {
         v3 = 0;

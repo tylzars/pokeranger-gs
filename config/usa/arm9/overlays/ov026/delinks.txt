@@ -144,3 +144,4 @@ src/ov026/code_020e5758_ov026.cpp:
 // provisional: file name and boundaries
 src/ov026/code_020e606c.cpp:
     .init       start:0x020e606c end:0x020e60b4
+    .ctor       start:0x020e60b4 end:0x020e60b8

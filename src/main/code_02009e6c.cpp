@@ -175,7 +175,36 @@ s32 func_0200a124(s32 a0, struct Unk0200a084 *a1) {
     return 1;
 }
 
-// non-matching: regs, sched: 31 words differ (first +0x7c)
+static inline void SetMainBG2ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
+    reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) |
+        (charBase << 2));
+}
+
+static inline void SetMainBG2ControlAffine(int screenSize, int areaOver, int screenBase, int charBase) {
+    reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) |
+        (areaOver << 13));
+}
+
+static inline void SetMainBG2Control256x16Pltt(int screenSize, int areaOver, int screenBase, int charBase) {
+    reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+static inline void SetMainBG2Control256Bmp(int screenSize, int areaOver, int screenBase) {
+    reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+static inline void SetMainBG2ControlDCBmp(int screenSize, int areaOver, int screenBase) {
+    reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+static inline void SetMainBG2ControlLargeBmp(int screenSize, int areaOver) {
+    reg_G2_BG2CNT = (u16) ((reg_G2_BG2CNT & 0x43) | (screenSize << 14) | (areaOver << 13));
+}
+
+// non-matching: regs: 18 words differ (first +0x80), ip/lr/r3 of the inline arguments in cases 3-6
 s32 func_0200a1bc(s32 a0, struct Unk0200a084 *a1) {
     s32 v1;
     s32 v2;
@@ -187,25 +216,22 @@ s32 func_0200a1bc(s32 a0, struct Unk0200a084 *a1) {
     v2 = a1->mUnk_00;
     switch (v2) {
         case 2:
-            reg_G2_BG2CNT =
-                (reg_G2_BG2CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_10 << 7) | (a1->mUnk_08 << 8) | (a1->mUnk_0c << 2);
+            SetMainBG2ControlText(v1, a1->mUnk_10, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 3:
-            reg_G2_BG2CNT =
-                (reg_G2_BG2CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_08 << 8) | (a1->mUnk_0c * 0x4) | (a1->mUnk_18 << 0xd);
+            SetMainBG2ControlAffine(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 4:
-            reg_G2_BG2CNT =
-                (reg_G2_BG2CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_0c << 2) | (a1->mUnk_08 << 8) | (a1->mUnk_18 << 0xd);
+            SetMainBG2Control256x16Pltt(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 5:
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v1 << 0xe) | 0x80 | (a1->mUnk_18 << 0xd) | (a1->mUnk_08 * 0x100);
+            SetMainBG2Control256Bmp(v1, a1->mUnk_18, a1->mUnk_08);
             break;
         case 6:
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v1 << 0xe) | 0x84 | (a1->mUnk_18 << 0xd) | (a1->mUnk_08 * 0x100);
+            SetMainBG2ControlDCBmp(v1, a1->mUnk_18, a1->mUnk_08);
             break;
         case 7:
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_18 << 0xd);
+            SetMainBG2ControlLargeBmp(v1, a1->mUnk_18);
             break;
         case 0:
         case 1:
@@ -215,7 +241,32 @@ s32 func_0200a1bc(s32 a0, struct Unk0200a084 *a1) {
     return 1;
 }
 
-// non-matching: regs, sched: 31 words differ (first +0x7c)
+static inline void SetMainBG3ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
+    reg_G2_BG3CNT = (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) |
+        (charBase << 2));
+}
+
+static inline void SetMainBG3ControlAffine(int screenSize, int areaOver, int screenBase, int charBase) {
+    reg_G2_BG3CNT = (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) |
+        (areaOver << 13));
+}
+
+static inline void SetMainBG3Control256x16Pltt(int screenSize, int areaOver, int screenBase, int charBase) {
+    reg_G2_BG3CNT = (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+static inline void SetMainBG3Control256Bmp(int screenSize, int areaOver, int screenBase) {
+    reg_G2_BG3CNT = (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+static inline void SetMainBG3ControlDCBmp(int screenSize, int areaOver, int screenBase) {
+    reg_G2_BG3CNT = (u16) ((reg_G2_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+// non-matching: regs: 18 words differ (first +0x80), ip/lr/r3 of the inline arguments in cases 3-6
 s32 func_0200a324(s32 a0, struct Unk0200a084 *a1) {
     s32 v1;
     s32 v2;
@@ -227,22 +278,19 @@ s32 func_0200a324(s32 a0, struct Unk0200a084 *a1) {
     v2 = a1->mUnk_00;
     switch (v2) {
         case 2:
-            reg_G2_BG3CNT =
-                (reg_G2_BG3CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_10 << 7) | (a1->mUnk_08 << 8) | (a1->mUnk_0c << 2);
+            SetMainBG3ControlText(v1, a1->mUnk_10, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 3:
-            reg_G2_BG3CNT =
-                (reg_G2_BG3CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_08 << 8) | (a1->mUnk_0c * 0x4) | (a1->mUnk_18 << 0xd);
+            SetMainBG3ControlAffine(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 4:
-            reg_G2_BG3CNT =
-                (reg_G2_BG3CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_0c << 2) | (a1->mUnk_08 << 8) | (a1->mUnk_18 << 0xd);
+            SetMainBG3Control256x16Pltt(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 5:
-            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (v1 << 0xe) | 0x80 | (a1->mUnk_18 << 0xd) | (a1->mUnk_08 * 0x100);
+            SetMainBG3Control256Bmp(v1, a1->mUnk_18, a1->mUnk_08);
             break;
         case 6:
-            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (v1 << 0xe) | 0x84 | (a1->mUnk_18 << 0xd) | (a1->mUnk_08 * 0x100);
+            SetMainBG3ControlDCBmp(v1, a1->mUnk_18, a1->mUnk_08);
             break;
         case 0:
         case 1:
@@ -307,7 +355,32 @@ s32 func_0200a504(s32 a0, struct Unk0200a084 *a1) {
     return 1;
 }
 
-// non-matching: regs: 21 words differ (first +0x7c)
+static inline void SetSubBG2ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
+    reg_G2S_DB_BG2CNT = (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) |
+        (charBase << 2));
+}
+
+static inline void SetSubBG2ControlAffine(int screenSize, int areaOver, int screenBase, int charBase) {
+    reg_G2S_DB_BG2CNT = (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) |
+        (areaOver << 13));
+}
+
+static inline void SetSubBG2Control256x16Pltt(int screenSize, int areaOver, int screenBase, int charBase) {
+    reg_G2S_DB_BG2CNT = (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+static inline void SetSubBG2Control256Bmp(int screenSize, int areaOver, int screenBase) {
+    reg_G2S_DB_BG2CNT = (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+static inline void SetSubBG2ControlDCBmp(int screenSize, int areaOver, int screenBase) {
+    reg_G2S_DB_BG2CNT = (u16) ((reg_G2S_DB_BG2CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+// non-matching: regs: 18 words differ (first +0x80), ip/lr/r3 of the inline arguments in cases 3-6
 s32 func_0200a59c(s32 a0, struct Unk0200a084 *a1) {
     s32 v1;
     s32 v2;
@@ -319,24 +392,19 @@ s32 func_0200a59c(s32 a0, struct Unk0200a084 *a1) {
     v2 = a1->mUnk_00;
     switch (v2) {
         case 2:
-            reg_G2S_DB_BG2CNT =
-                (reg_G2S_DB_BG2CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_10 << 7) | (a1->mUnk_08 << 8) | (a1->mUnk_0c << 2);
+            SetSubBG2ControlText(v1, a1->mUnk_10, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 3:
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_08 << 8) | (a1->mUnk_0c * 0x4) |
-                                (a1->mUnk_18 << 0xd);
+            SetSubBG2ControlAffine(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 4:
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_0c << 2) | (a1->mUnk_08 << 8) |
-                                (a1->mUnk_18 << 0xd);
+            SetSubBG2Control256x16Pltt(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 5:
-            reg_G2S_DB_BG2CNT =
-                (reg_G2S_DB_BG2CNT & 0x43) | (v1 << 0xe) | 0x80 | (a1->mUnk_08 << 8) | (a1->mUnk_18 << 0xd);
+            SetSubBG2Control256Bmp(v1, a1->mUnk_18, a1->mUnk_08);
             break;
         case 6:
-            reg_G2S_DB_BG2CNT =
-                (reg_G2S_DB_BG2CNT & 0x43) | (v1 << 0xe) | 0x84 | (a1->mUnk_08 << 8) | (a1->mUnk_18 << 0xd);
+            SetSubBG2ControlDCBmp(v1, a1->mUnk_18, a1->mUnk_08);
             break;
         case 0:
         case 1:
@@ -347,7 +415,32 @@ s32 func_0200a59c(s32 a0, struct Unk0200a084 *a1) {
     return 1;
 }
 
-// non-matching: regs: 21 words differ (first +0x7c)
+static inline void SetSubBG3ControlText(int screenSize, int colorMode, int screenBase, int charBase) {
+    reg_G2S_DB_BG3CNT = (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) |
+        (charBase << 2));
+}
+
+static inline void SetSubBG3ControlAffine(int screenSize, int areaOver, int screenBase, int charBase) {
+    reg_G2S_DB_BG3CNT = (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) |
+        (areaOver << 13));
+}
+
+static inline void SetSubBG3Control256x16Pltt(int screenSize, int areaOver, int screenBase, int charBase) {
+    reg_G2S_DB_BG3CNT = (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | (charBase << 2) | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+static inline void SetSubBG3Control256Bmp(int screenSize, int areaOver, int screenBase) {
+    reg_G2S_DB_BG3CNT = (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+static inline void SetSubBG3ControlDCBmp(int screenSize, int areaOver, int screenBase) {
+    reg_G2S_DB_BG3CNT = (u16) ((reg_G2S_DB_BG3CNT & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) |
+        (areaOver << 13));
+}
+
+// non-matching: regs: 18 words differ (first +0x80), ip/lr/r3 of the inline arguments in cases 3-6
 s32 func_0200a6e4(s32 a0, struct Unk0200a084 *a1) {
     s32 v1;
     s32 v2;
@@ -359,24 +452,19 @@ s32 func_0200a6e4(s32 a0, struct Unk0200a084 *a1) {
     v2 = a1->mUnk_00;
     switch (v2) {
         case 2:
-            reg_G2S_DB_BG3CNT =
-                (reg_G2S_DB_BG3CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_10 << 7) | (a1->mUnk_08 << 8) | (a1->mUnk_0c << 2);
+            SetSubBG3ControlText(v1, a1->mUnk_10, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 3:
-            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_08 << 8) | (a1->mUnk_0c * 0x4) |
-                                (a1->mUnk_18 << 0xd);
+            SetSubBG3ControlAffine(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 4:
-            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | (v1 << 0xe) | (a1->mUnk_0c << 2) | (a1->mUnk_08 << 8) |
-                                (a1->mUnk_18 << 0xd);
+            SetSubBG3Control256x16Pltt(v1, a1->mUnk_18, a1->mUnk_08, a1->mUnk_0c);
             break;
         case 5:
-            reg_G2S_DB_BG3CNT =
-                (reg_G2S_DB_BG3CNT & 0x43) | (v1 << 0xe) | 0x80 | (a1->mUnk_08 << 8) | (a1->mUnk_18 << 0xd);
+            SetSubBG3Control256Bmp(v1, a1->mUnk_18, a1->mUnk_08);
             break;
         case 6:
-            reg_G2S_DB_BG3CNT =
-                (reg_G2S_DB_BG3CNT & 0x43) | (v1 << 0xe) | 0x84 | (a1->mUnk_08 << 8) | (a1->mUnk_18 << 0xd);
+            SetSubBG3ControlDCBmp(v1, a1->mUnk_18, a1->mUnk_08);
             break;
         case 0:
         case 1:

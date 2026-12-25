@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02012314.h"
+#include "main/code_02012fcc.h"
 
 struct Unk020291bcB;
 struct Unkov003_020e6be4Z;
@@ -10,7 +11,7 @@ struct Unkov003_020e6c58;
 class UnkStruct_0211b500 : public UnkStruct_020a29a4 {
 public:
     UnkStruct_0211b500() : mUnk_14(0x1000) {}
-    virtual ~UnkStruct_0211b500();
+    virtual ~UnkStruct_0211b500() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(s32 (***a1)(...), s32 a2, s32 a3);
 
@@ -26,8 +27,8 @@ struct Unkov003_020e6be4Z {
     /* 8 */ s32 mUnk_08;
 };
 
-extern s32 data_ov003_0211966c[];
-extern s32 data_ov003_02119688[];
+extern const s32 data_ov003_0211966c[];
+extern const s32 data_ov003_02119688[];
 extern u8 data_ov003_0211e57c[];
 extern u8 data_ov003_0211e5a0[];
 extern u8 data_ov003_0211e5bc[];

@@ -1,4 +1,5 @@
 #include "ov002/code_020dcee0.h"
+#include "ov002/code_020ed988.h"
 #include "ov002/code_020dbab8.h"
 #include "main/code_02025fc4.h"
 #include "main/code_02000b98.h"
@@ -170,7 +171,7 @@ void UnkStruct_020dbab8::func_v0(s32 a1, s32 a2) {
             if (mUnk_74 > 0 && mUnk_7ac != (UnkStruct_020f97d4 *) a2) {
                 return;
             }
-            v2 = ((UnkStruct_020f97d4 *) a2)->mUnk_920;
+            v2 = ((UnkStruct_020ed9e8 *) a2)->mUnk_920;
             v3 = ((UnkStruct_020f97d4 *) mUnk_7a8)->mUnk_838;
             if (v3->mUnk_30 != v2->mUnk_13) {
                 return;
@@ -182,7 +183,7 @@ void UnkStruct_020dbab8::func_v0(s32 a1, s32 a2) {
             mUnk_580 = 1;
             mUnk_578 = 1;
             v4 = 0;
-            if (mUnk_7ac->mUnk_920->mUnk_15 > 1) {
+            if (((UnkStruct_020ed9e8 *) mUnk_7ac)->mUnk_920->mUnk_15 > 1) {
                 func_0204f3a8((struct Unk0204f3a8X *) ((u8 *) mUnk_7a8 + 0x1d8), 6);
                 func_ov002_020f7764((struct Unkov002_020f7764Z *) mUnk_7a8, 0x21f, -1);
                 func_ov002_020f7764((struct Unkov002_020f7764Z *) mUnk_7ac, 0x7fca, -1);
@@ -191,7 +192,7 @@ void UnkStruct_020dbab8::func_v0(s32 a1, s32 a2) {
                 mUnk_74++;
                 mUnk_54 = 1;
                 mUnk_5c = 0;
-                if (mUnk_74 >= mUnk_7ac->mUnk_920->mUnk_15) {
+                if (mUnk_74 >= ((UnkStruct_020ed9e8 *) mUnk_7ac)->mUnk_920->mUnk_15) {
                     v4 = 1;
                 } else {
                     mUnk_7a8 = 0;
@@ -738,7 +739,6 @@ struct Unkov002_020dd59c {
 
 s32 func_ov002_020ea54c(...);
 
-// non-matching: regs, order: 9 words differ (first +0x20)
 void func_ov002_020dd59c(struct Unkov002_020dc6d4_2 *a0, struct Unkov002_020dbcd4_2 *a1) {
     s32 v1;
     s32 v4;
@@ -758,7 +758,7 @@ void func_ov002_020dd59c(struct Unkov002_020dc6d4_2 *a0, struct Unkov002_020dbcd
             ((s32(*)(...)) func_0205ca38)((&data_020bd32c), a0->mUnk_78[v1]->mUnk_08);
             (*(struct Unk020c15a8_6 *) &data_ov002_0212981c)
                 .mUnk_00->mUnk_14(((struct Unk020c15a8_6 *) &data_ov002_0212981c), a0->mUnk_78[v1]);
-            ((s32(*)(...)) func_0200e920)(&v2->mUnk_1c00, v4);
+            ((s32(*)(...)) func_0200e920)(&(&a1->mUnk_234)->mUnk_1c00, v4);
         }
         v1++;
     } while (v1 < a0->mUnk_74);

@@ -72,6 +72,8 @@ struct Unkov003_02102428X {
     /* 00 */ struct Unkov003_02102428Z mUnk_00;
 };
 
+s32 data_ov003_0211c9c0[2] = {0xf3, 0xf4};
+
 s32 func_ov003_02102428(s32 *a0) {
     s32 v1;
     s32 v2;
@@ -526,16 +528,16 @@ s32 func_ov003_02102a88(struct Unkov003_02102e28 *a0) {
 }
 
 s32 func_ov003_02102afc(s32 *a0) {
-    func_0201df40(data_020b4da4, *a0);
+    func_0201df40((u8 *) &data_020b4da4, *a0);
     return 0;
 }
 
 void func_ov003_02102b18(void) {
-    func_0201df68((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201df68(&data_020b4da4);
 }
 
 s32 func_ov003_02102b2c(void) {
-    func_0201df70((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201df70(&data_020b4da4);
     return 0;
 }
 
@@ -696,15 +698,15 @@ struct Unkov003_02102cfcZ {
     /* 2280 */ s32 mUnk_2280;
 };
 
-// non-matching: size: 4 bytes smaller (0x28 vs 0x2c); 8 words differ (first +0x4)
-void func_ov003_02102cfc(s32 *a0) {
+s32 func_ov003_02102cfc(s32 *a0) {
     struct Unkov003_02102cfcZ *v1;
     s32 v2;
 
-    v1 = (Unkov003_02102cfcZ *) (data_ov003_02123148);
     v2 = *a0;
+    v1 = (Unkov003_02102cfcZ *) (data_ov003_02123148);
     v1->mUnk_e48 = v1->mUnk_e48 | 0x40;
     v1->mUnk_2280 = v2;
+    return 0;
 }
 
 struct Unkov003_02102d28Z {
@@ -904,21 +906,15 @@ struct Unkov003_02102d48 {
 s32 func_ov003_02102d48(struct Unkov003_02102d48 *a0) {
     s32 v1;
     s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
     struct Unkov003_02100a38_12 *v7;
 
+    struct R6Pair { s32 x; s32 y; };
     v1 = a0->mUnk_00 << 0xc;
     v2 = a0->mUnk_04 << 0xc;
     if (v1 < 0) {
-        v3 = (*(struct Unk020bd508_4 *) &data_020bd508).mUnk_04;
-        v4 = (*(struct Unk020bd508_4 *) &data_020bd508).mUnk_08;
-        v5 = v3;
-        v6 = v4;
-        v1 = v3 << 0xc;
-        v2 = v4 << 0xc;
+        R6Pair rp = *(R6Pair *) &(*(struct Unk020bd508_4 *) &data_020bd508).mUnk_04;
+        v1 = rp.x << 0xc;
+        v2 = rp.y << 0xc;
     }
     v7 = (Unkov003_02100a38_12 *) ((*(struct Unkov003_02123148_13 *) &data_ov003_02123148).mUnk_00);
     v7->mUnk_2308 = v1 - 0x8000;

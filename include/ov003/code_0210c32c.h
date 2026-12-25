@@ -44,3 +44,4 @@ void func_ov003_0210c32c(void *a0);
 void func_ov003_0210c534(void *a0);
 void func_ov003_0210caf0(struct Unkov003_0210caf0 *a0);
 void func_ov003_0210c6e4(struct Unkov003_0210a16c *a0, s32 a1);
+void func_ov003_0210c870(s32 a0, s32 a1);

@@ -65,6 +65,8 @@ struct Unk020626e8Z {
 };
 
 struct Unk020628b4 {
+    Unk020628b4();
+    ~Unk020628b4();
     /* 0000 */ u8 pad_00[0x4004];
     /* 4004 */ s32 mUnk_4004;
 };
@@ -120,11 +122,11 @@ s32 func_02062524(struct Unk02062524Z *a0);
 s32 func_02062540(struct Unk02062540Z *a0);
 s32 func_020626d0(void *a0);
 void func_020626e8(struct Unk020626e8Z *a0, s32 a1);
+struct Unk02062658Z;
+void func_02062658(struct Unk02062658Z *a0);
 s32 func_02062760(s32 a0);
 s32 func_02062810(s32 a0);
 s32 func_02062858(s32 a0);
-struct Unk020628b4 *func_020628b4(struct Unk020628b4 *a0);
-struct Unk020628c4 *func_020628c4(struct Unk020628c4 *a0);
 void func_02062904(struct Unk02062904 *a0);
 void func_0206297c(struct Unk0206297c *a0);
 void func_020629b8(struct Unk02062904 *a0);

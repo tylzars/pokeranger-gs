@@ -85,42 +85,33 @@ struct Unkov004_022f1ac4B {
 extern s32 data_ov004_022b2cbc[];
 extern s32 data_ov004_022b2cc4[];
 
-// non-matching: pool, regs, order: 30 words differ (first +0x14)
-s32 func_ov004_022969a4(void) {
+const u16 data_ov004_022aff04[2] = {0, 0x180};
+const u16 data_ov004_022aff08[1] = {0x20};
+const u16 data_ov004_022aff0a[3] = {0x18, 0x20, 0xc};
+
+void func_ov004_022969a4(void) {
     struct Unkov004_022f1ac4B *v1;
     s32 v2;
-    struct Unkov004_022f1ac4B **v3;
-    struct Unkov004_022f1ac4B *v4;
-    s32 v5;
-    s32 v6;
-    struct Unkov004_022f1ac4B **v7;
-    struct Unkov004_022f1ac4B *v8;
-    s32 v9;
 
     v1 = ((struct Unkov004_022f1ac4B * (*) (...)) func_ov004_022975e8)(0x680, 4);
     (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4) = v1;
     (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_670 =
         (int) (((struct Unkov004_02296588 * (*) (...)) CreateFilledPointerStack)(0x20, v1->mUnk_10, 0x30));
     if (((s32(*)(...)) func_ov004_02281be4)() == 6) {
-        v2 = 0;
-        v3 = ((struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4);
-        do {
-            (*v3)->mUnk_674[v2] = (int) (((struct Unk020bd52c_4 * (*) (...)) LoadFile)(data_ov004_022b2cbc[v2], 0, 4));
-            v4 = *v3;
-            v5 = ((s32(*)(...)) func_0206ab8c)(&v4->mUnk_00[v2], v4->mUnk_674[v2]);
-            v2++;
-        } while (v2 < 2);
-        return v5;
+        for (v2 = 0; v2 < 2; v2++) {
+            (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_674[v2] =
+                (int) (((struct Unk020bd52c_4 * (*) (...)) LoadFile)(data_ov004_022b2cbc[v2], 0, 4));
+            ((void (*)(...)) func_0206ab8c)(&(*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_00[v2],
+                                            (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_674[v2]);
+        }
+    } else {
+        for (v2 = 0; v2 < 2; v2++) {
+            (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_674[v2] =
+                (int) (((struct Unk020bd52c_4 * (*) (...)) LoadFile)(data_ov004_022b2cc4[v2], 0, 4));
+            ((void (*)(...)) func_0206ab8c)(&(*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_00[v2],
+                                            (*(struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4)->mUnk_674[v2]);
+        }
     }
-    v6 = 0;
-    v7 = ((struct Unkov004_022f1ac4B **) &data_ov004_022f1ac4);
-    do {
-        (*v7)->mUnk_674[v6] = (int) (((struct Unk020bd52c_4 * (*) (...)) LoadFile)(data_ov004_022b2cc4[v6], 0, 4));
-        v8 = *v7;
-        v9 = ((s32(*)(...)) func_0206ab8c)(&v8->mUnk_00[v6], v8->mUnk_674[v6]);
-        v6++;
-    } while (v6 < 2);
-    return v9;
 }
 
 struct Unkov004_022f1998_2 {

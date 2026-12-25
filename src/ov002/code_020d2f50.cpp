@@ -36,6 +36,9 @@
 #include "ov002/code_020da1d0.h"
 #include "main/code_0205c43c.h"
 
+u8 data_ov002_02120880[12] = "InitData";
+u8 data_ov002_021208b8[16] = "ReleaseResource";
+
 void func_ov002_020d2f50(void) {}
 
 static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
@@ -114,7 +117,7 @@ void UnkStruct_ov002_020d1b98::func_ov002_020d2f70(s32 a1, s32 a2) {
     func_02065930(0xa, (u8 *) ((s32) data_ov002_02125fdc));
     func_02065930(0x10, (u8 *) ((s32) data_ov002_021260c0));
     if (a2 != 0) {
-        func_0201c65c((void *) ((s32) data_020b4da4), 1, 0, 1);
+        func_0201c65c((void *) ((s32) &data_020b4da4), 1, 0, 1);
     }
     data_020b617c.func_02021c8c();
     v1 = *(s32 *) ((u8 *) this + 0x14);
@@ -157,7 +160,7 @@ void UnkStruct_ov002_020d1b98::func_v12() {
     if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov002_021260e0) + 0x1f2c) != 0x29) {
         data_020b617c.func_02021c30(0x14);
     }
-    func_0201da34((s32) data_020b4da4);
+    func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
     func_ov002_020d3fac();
     *(s32 *) ((u8 *) &data_020b4588 + 0x7fc) = (*(s32 *) ((u8 *) &data_020b4588 + 0x7fc) & ~1) | 1;
@@ -612,7 +615,7 @@ void UnkStruct_ov002_020d1b98::func_v4() {
 void UnkStruct_ov002_020d1b98::func_v7(s32 a1) {
     s32 v1;
 
-    func_0201d6b4((struct Unk0201d6b4 *) ((s32) data_020b4da4));
+    func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
     v1 = *(s32 *) ((u8 *) this + 0x14);
     if (v1 == 0) {
         return;

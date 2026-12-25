@@ -31,6 +31,8 @@
 #include "main/code_0200e724.h"
 #include "main/code_02059f14.h"
 
+u8 data_ov003_0212653c[8];
+
 void func_ov003_0210046c(struct Unkov003_02100394 *a0, s32 a1, struct Unk0207178c *a2) {
     a0->mUnk_00 = a0->mUnk_00 | 1;
     MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &a0->mUnk_64);
@@ -251,7 +253,6 @@ struct Unkov003_021007a8Z {
     /* 08 */ s32 mUnk_08;
 };
 
-// non-matching: frame, regs, sched: 41 words differ (first +0x0)
 s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, s32 *a2, s32 *a3) {
     s32 v1;
     s32 v2;
@@ -275,15 +276,16 @@ s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, 
     s32 v20;
     s64 v21;
     struct Unkov003_021007a8Z sp0;
+    s32 q5;
 
-    ((s32(*)(...)) MTX_MultVec43)(a1, &a0->mUnk_a4, &sp0);
+    ((s32 (*)(...)) MTX_MultVec43)(a1, &a0->mUnk_a4, &sp0);
     v1 = sp0.mUnk_04;
     v2 = a0->mUnk_80;
     v3 = sp0.mUnk_00;
     v4 = a0->mUnk_70;
     v5 = sp0.mUnk_08;
     v6 = a0->mUnk_90;
-    ((s32(*)(...)) FX_InvAsync)((s32) ((((s64) v1 * v2 + (s64) v3 * v4) + (s64) v5 * v6) >> 12) + a0->mUnk_a0);
+    ((s32 (*)(...)) FX_InvAsync)((s32)((((s64)v3 * v4 + (s64)v1 * v2) + (s64)v5 * v6) >> 12) + a0->mUnk_a0);
     v7 = sp0.mUnk_04;
     v8 = a0->mUnk_74;
     v9 = sp0.mUnk_00;
@@ -291,15 +293,19 @@ s32 func_ov003_021007a8(struct Unkov003_021007a8 *a0, struct Unk0207178c_4 *a1, 
     v11 = sp0.mUnk_08;
     v12 = a0->mUnk_64;
     v13 = a0->mUnk_84;
-    v14 = (s32) ((((s64) v7 * v8 + (s64) v9 * v12) + (s64) v11 * v13) >> 12) + a0->mUnk_94;
+    q5 = (s32)((((s64)v9 * v12 + (s64)v7 * v8) + (s64)v11 * v13) >> 12);
+    v14 = q5 + a0->mUnk_94;
     v15 = a0->mUnk_68;
     v16 = a0->mUnk_88;
-    v17 = (s32) ((((s64) v7 * v10 + (s64) v9 * v15) + (s64) v11 * v16) >> 12) + a0->mUnk_98;
-    v19 = ((v18 = ((s64(*)(...)) FX_GetDivResultFx64c)()) * v14 + 0x80000000);
-    v20 = (s32) (v19 >> 32) + 0x1000 >> 1;
+    q5 = (s32)((((s64)v9 * v15 + (s64)v7 * v10) + (s64)v11 * v16) >> 12);
+    v17 = q5 + a0->mUnk_98;
+    v19 = ((v18 = ((s64 (*)(...)) FX_GetDivResultFx64c)()) * v14 + 0x80000000);
+    q5 = (s32)(v19 >> 32);
+    v20 = q5 + 0x1000 >> 1;
     *a2 = (v20 << 8) - v20 + 0x800 >> 0xc;
     v21 = (v18 * v17 + 0x80000000);
-    *a3 = 0xbf - (((s32) (v21 >> 32) + 0x1000 >> 1) * 0xbf + 0x800 >> 0xc);
+    q5 = 0xbf;
+    *a3 = q5 - (((s32)(v21 >> 32) + 0x1000 >> 1) * 0xbf + 0x800 >> 0xc);
     return 1;
 }
 

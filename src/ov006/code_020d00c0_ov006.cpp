@@ -75,6 +75,9 @@ struct Unkov006_020d0144Z {
     /* 18 */ s32 mUnk_18;
 };
 
+u8 data_ov006_020d0648[24] = "BinaryFileLoadManage.h";
+u8 data_ov006_020d0660[32] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 // non-matching: size, frame: 20 bytes smaller (0x164 vs 0x178); 29 words differ (first +0xf8)
 void func_ov006_020d0144(void) {
     u8 sp20[32];
@@ -174,7 +177,7 @@ void UnkStruct_ov006_020d00c0::func_ov006_020d0448() {
 }
 
 void UnkStruct_ov006_020d00c0::func_v12() {
-    func_0201da34((s32) data_020b4da4);
+    func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
 }
 
@@ -233,9 +236,9 @@ s32 func_ov006_020d047c(struct Unkov006_020d047c *a0) {
 }
 
 void UnkStruct_ov006_020d00c0::func_v3() {
-    func_0201dd18((struct Unk0201d6b4 *) data_020b4da4);
+    func_0201dd18((struct Unk0201d6b4 *) &data_020b4da4);
 }
 
 void UnkStruct_ov006_020d00c0::func_v7(s32 a1) {
-    func_0201d6b4((struct Unk0201d6b4 *) data_020b4da4);
+    func_0201d6b4((struct Unk0201d6b4 *) &data_020b4da4);
 }

@@ -10,6 +10,8 @@ struct Unk020ab014;
 struct Unk020ab234;
 
 struct Unk02009dfc {
+    Unk02009dfc();
+    ~Unk02009dfc();
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
@@ -29,6 +31,9 @@ struct Unk02009e34 {
 };
 
 struct Unk0200b91c {
+    Unk0200b91c();
+    ~Unk0200b91c();
+
     /* 000 */ u8 pad_00[0x400];
     /* 400 */ s32 mUnk_400;
     /* 404 */ s32 mUnk_404;
@@ -39,6 +44,8 @@ struct Unk0200b91c {
 };
 
 struct Unk020ab014 {
+    Unk020ab014();
+    ~Unk020ab014();
     /* 0 */ s32 mUnk_00;
     /* 4 */ void *mUnk_04;
     /* 8 */ s32 mUnk_08;
@@ -46,10 +53,18 @@ struct Unk020ab014 {
 };
 
 struct Unk020ab234 {
+    Unk020ab234();
+    ~Unk020ab234();
     /* 0 */ s32 mUnk_00;
     /* 4 */ void *mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ struct Unk0200cd78 mUnk_0c;
+};
+
+class UnkStruct_02009df8 {
+public:
+    ~UnkStruct_02009df8();
+    /* 0 */ s32 mUnk_00;
 };
 
 extern s32 (*data_020a2144[])(...);
@@ -89,9 +104,6 @@ void func_02009bb0(s32 *a0, s32 a1);
 void func_02009db0(s32 *a0);
 void func_02009dd0(s32 *a0, s32 a1);
 void func_02009de4(s32 *a0, s32 a1);
-void func_02009df8(void);
-struct Unk02009dfc *func_02009dfc(struct Unk02009dfc *a0);
-void func_02009e10(void);
 void func_02009e14(struct Unk02009dfc *a0);
 void func_02009e34(struct Unk02009e34 *a0);
 void func_02009e60(u8 *a0);

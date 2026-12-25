@@ -1,5 +1,6 @@
 #include "types.h"
 #include "main/code_02009000.h"
+#include "main/code_0200191c.h"
 
 struct Unk02056300_61 {
     /* 000 */ struct Unkov002_020fb5a0B *mUnk_00;
@@ -825,7 +826,6 @@ struct Unkov026_020df464_15 {
     /* 1e08 */ s32 mUnk_1e08[1];
 };
 
-extern struct Unk020aa2d4_19 *data_020aa2d4;
 extern struct Unk020b61b0_18 data_020b61b0;
 extern struct Unk020bd32c_36 data_020bd32c;
 extern u8 data_ov016_020d208c[];
@@ -846,6 +846,9 @@ s32 _Z19func_ov016_020d19e0i(...);
 s32 _ZN11Unk0205f6d413func_0205f88cEv(...);
 s32 _Z13func_020225a0P11Unk02022414i(...);
 s32 _Z13func_020224f0Pviii(...);
+
+u8 data_ov016_020d208c[16] = "LoadResource";
+u8 data_ov016_020d20f0[8] = {0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x65, 0x6e};
 
 void func_ov016_020d034c(struct Unkov016_020d034c *a0) {
     UnkStruct_020aa770 *v1;

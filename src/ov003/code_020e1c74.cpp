@@ -254,10 +254,9 @@ struct Unkov003_020e21c8F {
     /* 240 */ struct Unkov003_020e21c8G mUnk_240[0x14];
 };
 
-// non-matching: size, frame: this vs r9 and [sp]; sub sp #8 vs #12
 void UnkStruct_020dcb58::func_ov003_020e21c8(struct Unk020031ac *a1, UnkStruct_020e71e0 *a2, s32 a3, u16 a4, s32 a5,
                                              u8 a6) {
-    struct Unk020031ac b0 __attribute__((aligned(4)));
+    struct Unk020031ac b0;
     struct Unk020031ac *v1;
     struct Unkov003_020e21c8E *v2;
     struct Unkov003_020e21c8E *v3;
@@ -281,15 +280,14 @@ void UnkStruct_020dcb58::func_ov003_020e21c8(struct Unk020031ac *a1, UnkStruct_0
         v1 = v4->func_v11();
         b0.mUnk_00 -= v1->mUnk_00;
         b0.mUnk_04 -= v1->mUnk_04;
-        v7 = ((s32(*)(...)) FX_Atan2Idx)(b0.mUnk_04, b0.mUnk_00);
-        v8 = ((s32(*)(...)) func_02003108)(b0.mUnk_00, b0.mUnk_04);
+        v7 = ((s32 (*)(...)) FX_Atan2Idx)(b0.mUnk_04, b0.mUnk_00);
+        v8 = ((s32 (*)(...)) func_02003108)(b0.mUnk_00, b0.mUnk_04);
         v4->mUnk_b0.func_02013a88(v7, v8 / 0xf);
         v4 = (UnkStruct_020103f4 *) ((u8 *) v4 + 0x1d8);
     }
     mUnk_23f = 0xf;
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x20)
 void func_ov003_020e22d4(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v4;
@@ -297,7 +295,7 @@ void func_ov003_020e22d4(s32 a0) {
     s32 v2;
     u32 v6;
     s32 v7;
-    u8 sp0[8];
+    Unk020031ac sp0;
 
     v1 = *(s32 *) ((u8 *) a0 + 0x178);
     v2 = a0;
@@ -305,13 +303,13 @@ void func_ov003_020e22d4(s32 a0) {
     v4 = 0;
     do {
         v6 = v4 * v1;
-        if (((s32(*)(...)) func_02052910)((s32) a0 + 0x170, ((s32) sp0), v6 / 0x14) != 0) {
+        if (((s32(*)(...)) func_02052910)((s32) a0 + 0x170, ((s32) &sp0), v6 / 0x14) != 0) {
             v7 = v3;
-            ((UnkVirtuals *) v7)->func_v9(*(s32 *) ((u8 *) sp0), *(s32 *) ((u8 *) sp0 + 4));
-            *(s32 *) ((u8 *) sp0 + 4) -= 0x40000;
+            ((UnkVirtuals *) v7)->func_v9(sp0.mUnk_00, sp0.mUnk_04);
+            sp0.mUnk_04 -= 0x40000;
             *(s32 *) ((u8 *) v2 + 0x3a0) = 0x1000;
             *(s32 *) ((u8 *) v2 + 0x3a4) = 0x1000;
-            ((s32(*)(...)) func_020139a0)(v3 + 0xb0, ((s32) sp0), 0xf);
+            ((s32(*)(...)) func_020139a0)(v3 + 0xb0, ((s32) &sp0), 0xf);
         }
         v4++;
         v3 += 0x1d8;
@@ -1437,7 +1435,6 @@ struct Unkov003_020e27f8Z {
 
 extern u8 data_ov003_02119638[];
 
-// non-matching: size: 4 bytes smaller (0x10c vs 0x110); 51 words differ (first +0x8)
 s32 func_ov003_020e27f8(s32 a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -1446,29 +1443,30 @@ s32 func_ov003_020e27f8(s32 a0, s32 a1) {
     s32 v5;
     s32 v6;
     u32 v7;
-    u32 v8;
     u32 v9;
     s32 v10;
     u8 sp0[28];
+    s32 t5;
 
-    v1 = ((s32(*)(...)) func_02042074)((s32) ((u8 *) &data_020b7ca4), *(u16 *) ((u8 *) a1));
-    v2 = *(u8 *) ((u8 *) v1 + 7);
-    v3 = ((s32(*)(...)) func_ov003_020df8ec)(a0);
-    v4 = (s32) sp0;
-    v5 = ((s32(*)(...)) func_02042080)((s32) ((u8 *) &data_020b7ca4), *(u8 *) ((u8 *) v1 + 6), v2 / 0xa * 0xa + 1);
-    *(struct Unkov003_020e27f8Z *) ((u8 *) v4) = *(struct Unkov003_020e27f8Z *) ((u8 *) data_ov003_02119638);
-    v6 = *(u16 *) ((u8 *) a1 + 2);
-    v7 = (u16) (*(s32 *) ((u8 *) v4 + (v6 << 2)) + ((s16) * (s16 *) ((u8 *) a0 + 0xe) * 0xccd >> 0xc));
-    v8 = *(u16 *) ((u8 *) v1 + 4);
-    v9 = *(u16 *) ((u8 *) v5 + 4);
-    if (*(u8 *) ((u8 *) v3 + 0x1d) != 0) {
+    v1 = ((s32 (*)(...)) func_02042074)((s32)((u8 *) &data_020b7ca4), *(u16 *)((u8 *)a1));
+    v3 = ((s32 (*)(...)) func_ov003_020df8ec)(a0);
+    v4 = (s32)sp0;
+    v2 = *(u8 *)((u8 *)v1 + 7);
+    v5 = ((s32 (*)(...)) func_02042080)((s32)((u8 *) &data_020b7ca4), *(u8 *)((u8 *)v1 + 6), v2 / 0xa * 0xa + 1);
+    *(struct Unkov003_020e27f8Z *)((u8 *)v4) = *(struct Unkov003_020e27f8Z *)((u8 *)data_ov003_02119638);
+    v6 = *(u16 *)((u8 *)a1 + 2);
+    v7 = (u16)(*(s32 *)((u8 *)v4 + (v6 << 2)) + ((s16)*(s16 *)((u8 *)a0 + 0xe) * 0xccd >> 0xc));
+    v1 = *(u16 *)((u8 *)v1 + 4);
+    v9 = *(u16 *)((u8 *)v5 + 4);
+    if (*(u8 *)((u8 *)v3 + 0x1d) != 0) {
         v7 = v7 + 0x14 << 0x10;
         v7 = v7 >> 0x10;
     }
-    if (v8 <= v9) {
-        v10 = v8 * v6 / 3;
+    if (v1 <= v9) {
+        v10 = v1 * v6 / 3;
     } else {
-        v10 = v9 + v6 * (v8 - v9) / 3;
+        t5 = v1 - v9;
+        v10 = v9 + v6 * t5 / 3;
     }
-    return (u16) (v7 * v10 >> 8);
+    return (u16)(v7 * v10 >> 8);
 }

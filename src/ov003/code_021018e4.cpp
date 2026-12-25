@@ -65,6 +65,8 @@ struct Unkov003_02125534 *UnkStruct_0211c94c::func_v6(s32 a1) {
     return 0;
 }
 
+struct Unkov003_02125534 data_ov003_02125858;
+
 void func_ov003_0210199c(UnkStruct_0211c94c *a0, void *a1) {
     func_ov003_021019cc(a0);
     MI_CpuCopy8(a1, a0->mUnk_2230, GetStringLength(a1));

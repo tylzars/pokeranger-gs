@@ -51,7 +51,7 @@ static inline s32 func_ov029_020d00c0_inline4() {
 
 void UnkStruct_ov029_020d1098::func_v10() {
     Unk020bd32c *v1 = &data_020bd32c;
-    struct Unk020c1c74 *v10 = &data_020c1c74;
+    struct Unk020c1c74 *v10 = (struct Unk020c1c74 *) &data_020c1c74;
     BOOL v2 = FALSE;
 
     func_ov029_020d00c0_inline3()->mUnk_00_11 = 1;
@@ -160,7 +160,7 @@ void UnkStruct_ov029_020d1098::func_v10() {
     mUnk_10.func_0200a8e0();
     mUnk_10.func_0200a8f0();
     mUnk_10.func_0200a900();
-    func_0201c65c(data_020b4da4, 1, 0, 1);
+    func_0201c65c(&data_020b4da4, 1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
     data_020b617c.func_02021c8c();

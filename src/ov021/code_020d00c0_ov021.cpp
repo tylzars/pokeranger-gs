@@ -24,6 +24,9 @@
 
 extern u8 data_ov021_020d2718[];
 
+u8 data_ov021_020d26ec[16] = "InitGraphics";
+u8 data_ov021_020d2750[24] = "NameEntryUsScene.cpp";
+
 void **func_ov021_020d00c0(void **a0) {
     *a0 = data_ov021_020d2718;
     func_02016094((s32) (a0 + 5));

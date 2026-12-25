@@ -14,7 +14,7 @@ class UnkStruct_0211754c : public UnkStruct_020103f4 {
 public:
     UnkStruct_0211754c();
     virtual ~UnkStruct_0211754c();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
 
     /* 1d4 */ s32 mUnk_1d4;

@@ -125,6 +125,8 @@ struct Unkov003_020ec980B **func_ov003_020ec980(s32 a0, struct Unkov003_020ead48
     return v1;
 }
 
+u8 data_ov003_0211e694;
+
 s32 func_ov003_020eca68(struct Unkov003_020ead48 *a0) {
     struct Unkov003_0211df3c *a = data_ov003_0211e234;
 

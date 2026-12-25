@@ -25,6 +25,9 @@
 
 extern u8 data_ov008_020d43f4[];
 
+u8 data_ov008_020d43cc[16] = "InitGraphics";
+u8 data_ov008_020d442c[20] = "BrowserScene.cpp";
+
 void **func_ov008_020d00c0(void **a0) {
     *a0 = data_ov008_020d43f4;
     func_02016094((s32) (a0 + 11));

@@ -1,4 +1,5 @@
 #include "main/code_0201071c.h"
+#include "main/code_02012fcc.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0203e6e4.h"
@@ -930,7 +931,8 @@ struct Unk02010cd8E {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-s32 func_02010cd8(struct Unk02010cd8 *a0, s32 a1) {
+s32 UnkStruct_020a28f4::func_v2(s32 a1, struct Unk020291bcB *a2) {
+    struct Unk02010cd8 *a0 = (struct Unk02010cd8 *) this;
     s32 v1;
     s32 v2;
     s32 v3;

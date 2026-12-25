@@ -4,6 +4,7 @@
 #include "ov002/code_020d2f50_types.h"
 #include "ov002/code_020f6224_types.h"
 #include "types.h"
+#include "ov002/code_020d6408_types.h"
 
 struct Unk020031ac;
 class UnkStruct_020eb9ec;
@@ -38,16 +39,21 @@ public:
     /* 170 */ s32 mUnk_170;
     /* 174 */ s32 mUnk_174;
     /* 178 */ s32 mUnk_178;
-    /* 17c */ UnkStruct_02065970 mUnk_17c;
+    /* 17c */ u8 mUnk_17c[0x24];
     /* 1a0 */ u8 pad_1a0[0x200];
     /* 3a0 */ s32 mUnk_3a0;
+};
+
+struct Unkov002_020e2fe4 {
+    ~Unkov002_020e2fe4();
+
+    /* 0 */ UnkStruct_02121170 mUnk_00;
 };
 
 extern char data_ov002_02121188[];
 extern char data_ov002_021211a0[];
 extern char data_ov002_021211a4[];
 extern struct Unkov002_02128bfc data_ov002_02128bfc;
-extern struct UnkStruct_02012934 data_ov002_02129858;
 extern class UnkStruct_02106564 data_ov002_02129980;
 
 struct Unk02012e2cZ *func_02012e2c(UnkStruct_020eb9ec *a, s32 b);

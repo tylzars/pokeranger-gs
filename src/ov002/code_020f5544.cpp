@@ -288,6 +288,8 @@ struct Unkov002_020f5544Z {
     /* 8a4 */ s32 mUnk_8a4;
 };
 
+s32 data_ov002_02123c90[7] = {0x1ee, 0x1f0, 0x1f1, 0x1ef, 0x1ec, 0x1ed, 0x1eb};
+
 s32 func_ov002_020f5544(struct Unkov002_020f489c *a0) {
     u32 v1;
     struct Unk020c15a8_11 *v2;
@@ -605,21 +607,6 @@ struct Unk02010448_6 {
     /* 3c50 */ u8 pad_3c50[0x1d0];
     /* 3e20 */ struct Unk020a20ec_7 *mUnk_3e20;
 };
-
-struct Unk02010448_6 *func_ov002_020f55d0(struct Unk02010448_6 *a0) {
-    func_020103f4((void **) &a0->mUnk_5e0);
-    ((struct Unk0204f1f8_7 * (*) (...)) func_0204f1f8)(&a0->mUnk_1d8);
-    func_02010448((void **) a0);
-    return a0;
-}
-
-struct Unk02010448_6 *func_ov002_020f55f8(struct Unk02010448_6 *a0) {
-    func_020103f4((void **) &a0->mUnk_5e0);
-    ((struct Unk0204f1f8_7 * (*) (...)) func_0204f1f8)(&a0->mUnk_1d8);
-    func_02010448((void **) a0);
-    func_0200119c(a0);
-    return a0;
-}
 
 struct Unkov002_020eef28_2 {
     /* 000 */ void *mUnk_00;

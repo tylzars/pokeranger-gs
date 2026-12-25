@@ -1,7 +1,11 @@
 #include "main/code_0205ea50.h"
+#include "ov002/code_020f88ac.h"
+#include "main/code_02055f40.h"
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020ed988.h"
 #include "types.h"
+
+const s32 data_ov002_0211f9f0[4] = {0x41a, -1, 0x41b, 0x416};
 
 static inline BOOL func_ov002_020d6408_inline(struct Unk020d6408E *a, s32 b) {
     return a->mUnk_08 != NULL && b < a->mUnk_04;
@@ -60,10 +64,7 @@ static inline void func_ov002_020d6408_inline10(struct UnkStruct_020f8854 **a) {
     struct UnkStruct_020f8854 *b = *a;
 
     if (b != NULL) {
-        if (b != NULL) {
-            func_ov002_020f8854(b);
-            func_0200119c(b);
-        }
+        delete b;
         *a = NULL;
     }
 }
@@ -274,7 +275,7 @@ void UnkStruct_020d3fe4::func_ov002_020d6408(struct Unk020d6408G *a, s32 b, s32 
             for (s32 i = 0; i < l->mUnk_04; i++) {
                 struct Unk020d6408H *e = func_ov002_020d6408_inline2(l, i);
                 Unk0205f25c *d = data_020bd37c.func_0205f25c(e->mUnk_06);
-                UnkStruct_020f97d4 *p = (UnkStruct_020f97d4 *) func_02012934(o, func_v34(), 1);
+                UnkStruct_020fb120 *p = (UnkStruct_020fb120 *) func_02012934(o, func_v34(), 1);
                 struct Unk02010668 *r;
                 s32 g;
                 s32 j;

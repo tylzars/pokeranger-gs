@@ -611,7 +611,6 @@ struct Unk02018354X {
 
 s32 func_02019e94(...);
 
-// non-matching: regs, sched: 7 words differ (first +0x44)
 void func_02018354(struct Unk02018354Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 v1 __attribute__((aligned(4)));
     s32 v3;
@@ -630,36 +629,36 @@ void func_02018354(struct Unk02018354Y_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s3
     a0->mUnk_264 = a7;
     a0->mUnk_04 = v1;
     do {
+        *(s32 *)((u8 *)(&a0->mUnk_00[v1]) + 8) = -1;
         v1++;
-        *(s32 *) ((u8 *) (&a0->mUnk_00[v1]) + 8) = -1;
     } while (v1 < 8);
     v3 = 0;
     a0->mUnk_68 = v3;
     do {
         v4 = &a0->mUnk_00[v3];
-        *(s32 *) ((u8 *) v4 + 0x6c) = -1;
-        *(s32 *) ((u8 *) v4 + 0x18c) = -1;
+        *(s32 *)((u8 *)v4 + 0x6c) = -1;
+        *(s32 *)((u8 *)v4 + 0x18c) = -1;
         v3++;
-        *(s32 *) ((u8 *) v4 + 0x1ec) = 0;
+        *(s32 *)((u8 *)v4 + 0x1ec) = 0;
     } while (v3 < 0x18);
     if (a0->mUnk_278 == 0) {
         if (a0->mUnk_254 == 0) {
-            *(vu16 *) 0x4000050 = 0;
+            *(vu16 *)0x4000050 = 0;
         } else {
-            *(vu16 *) 0x4001050 = 0;
+            *(vu16 *)0x4001050 = 0;
         }
     }
     v5 = a0->mUnk_254;
     if ((*(struct Unk02018354X **) &data_020aa2d4)->mUnk_08 == 0) {
-        v6 = ((s32(*)(...)) func_02018574)(a0, v5, 0);
+        v6 = ((s32 (*)(...)) func_02018574)(a0, v5, 0);
         a0->mUnk_24c = v6;
         func_02019e94(v6, a0->mUnk_258);
-        ((s32(*)(...)) func_0201643c)(a0, a0->mUnk_254, a0->mUnk_25c);
-        ((s32(*)(...)) func_02016468)(a0, a0->mUnk_254, a0->mUnk_260, a0->mUnk_268, a0->mUnk_26c, a0->mUnk_264);
+        ((s32 (*)(...)) func_0201643c)(a0, a0->mUnk_254, a0->mUnk_25c);
+        ((s32 (*)(...)) func_02016468)(a0, a0->mUnk_254, a0->mUnk_260, a0->mUnk_268, a0->mUnk_26c, a0->mUnk_264);
         a0->mUnk_250 = 3;
         return;
     }
-    v7 = ((s32(*)(...)) func_02018574)(a0, v5, 0);
+    v7 = ((s32 (*)(...)) func_02018574)(a0, v5, 0);
     a0->mUnk_24c = v7;
     func_02019e94(v7, a0->mUnk_258);
     a0->mUnk_250 = 0;

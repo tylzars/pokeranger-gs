@@ -5,6 +5,16 @@
 #include "main/code_02000b98.h"
 
 struct Unk02023f64 {
+    Unk02023f64() {
+    }
+    Unk02023f64(const Unk02023f64 &a) {
+        Unk02023f64 *p = this;
+        s32 x = a.mUnk_00;
+        s32 y = a.mUnk_04;
+        p->mUnk_00 = x;
+        p->mUnk_04 = y;
+    }
+
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
@@ -65,13 +75,19 @@ struct Unk0202b244 {
 extern struct Unk020c20bc data_020c20bc;
 
 static inline u16 data_020c20bc_inline(u16 a0) {
-    u32 v1;
-
-    v1 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v1;
-    v1 >>= 0x10;
-    if (a0 != 0) {
-        v1 = (u32) (v1 * a0) >> 0x10;
+    data_020c20bc.mUnk_00 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
+    if (a0 == 0) {
+        return data_020c20bc.mUnk_00 >> 16;
     }
-    return v1;
+    return (data_020c20bc.mUnk_00 >> 16) * a0 >> 16;
+}
+
+// MATH_Rand16: the context comes in as a pointer (one ldm of the three words)
+static inline u16 MATH_Rand16_i(struct Unk020c20bc *c, u16 max) {
+    c->mUnk_00 = c->mUnk_04 * c->mUnk_00 + c->mUnk_08;
+    if (max == 0) {
+        return (u16) (c->mUnk_00 >> 16);
+    } else {
+        return (u16) (((c->mUnk_00 >> 16) * max) >> 16);
+    }
 }

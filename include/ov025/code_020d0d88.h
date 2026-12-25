@@ -16,6 +16,7 @@ struct Unkov025_020d10b0Z;
 
 class UnkStruct_020d29b0 : public UnkStruct_02012764 {
 public:
+    UnkStruct_020d29b0() : mUnk_14(-1) {}
     virtual ~UnkStruct_020d29b0();
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();

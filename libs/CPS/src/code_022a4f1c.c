@@ -3,6 +3,9 @@
 #include "code_0208e2f0.h"
 #include "code_02079d64.h"
 #include "code_02078944.h"
+#include "code_022a4f1c.h"
+#include "code_022a4de8.h"
+#include "code_022a4eb8.h"
 
 struct Unkov004_022f2d06_18 {
     /* 00 */ u16 mUnk_00;
@@ -160,25 +163,63 @@ struct Unkov004_022f44c8 {
     /* 5b */ u8 pad_5b[0x1];
 };
 
-extern struct Unkov004_022f44c8 gHttpsEntries;
+extern struct Unkov004_022f44c8 gHttpsEntries[4];
 
-// non-matching: order: 2 words differ (first +0x8)
+// non-matching: sched: the shift of max and the last store of the second draw swap places (7 words, first +0x48)
+u32 func_ov004_022a4f1c(const char *name) {
+    u32 v3;
+    u8 v1[2];
+    u16 v2[2];
+    s32 v4;
+    s32 v5;
+
+    gSendFailed.mUnk_68[0] = gSendFailed.mUnk_68[1] * gSendFailed.mUnk_68[0] + gSendFailed.mUnk_68[2];
+    v2[0] = ((gSendFailed.mUnk_68[0] >> 32) * 0x10000) >> 32;
+    gSendFailed.mUnk_68[0] = gSendFailed.mUnk_68[1] * gSendFailed.mUnk_68[0] + gSendFailed.mUnk_68[2];
+    v2[1] = ((gSendFailed.mUnk_68[0] >> 32) * 0x10000) >> 32;
+    if (func_ov004_022a4e1c((u8 *) name, &v3) != 0) {
+        return v3;
+    }
+    v1[0] = 1;
+    v1[1] = 1;
+    for (v4 = 0; v4 < 3; v4++) {
+        for (v5 = 0; v5 < 2; v5++) {
+            if (v1[v5] != 0) {
+                v3 = func_ov004_022a4eb8((const u8 *) name, CPSDnsIp[v5], v2[v5]);
+                if (v3 != 0 && v3 != -1) {
+                    goto done;
+                }
+                if (v3 == -1) {
+                    v1[v5] = 0;
+                }
+            }
+        }
+    }
+done:
+    if (v3 == -1) {
+        v3 = 0;
+    }
+    return v3;
+}
+
 void func_ov004_022a5054(struct Unkov004_022a6e84_2 *a0) {
-    s32 v1;
     s32 v3;
+    s32 v2;
+    struct Unkov004_022f44c8 *v1;
 
-    struct Unkov004_022f44c8 *v2 = &gHttpsEntries;
-    v3 = OS_DisableInterrupts();
+    v2 = OS_DisableInterrupts();
+    v3 = 0;
+    v1 = gHttpsEntries;
     a0->mUnk_30 = 0;
-    for (v1 = 0; v1 < 4; v1++) {
-        if (v2->mUnk_5a != 0 && v2->mUnk_54 == 0 && v2->mUnk_58 == 0 && !memcmp(v2, a0->mUnk_74, 0x20)) {
-            MI_CpuCopy8(v2->mUnk_20, a0, 0x30);
+    for (; v3 < 4; v3++) {
+        if (v1->mUnk_5a != 0 && v1->mUnk_54 == 0 && v1->mUnk_58 == 0 && memcmp(v1, a0->mUnk_74, 0x20) == 0) {
+            MI_CpuCopy8(v1->mUnk_20, a0, 0x30);
             a0->mUnk_30 = 1;
             break;
         }
-        v2++;
+        v1++;
     }
-    OS_RestoreInterrupts(v3);
+    OS_RestoreInterrupts(v2);
 }
 
 struct Unkov004_022a50e8_2 {
@@ -195,25 +236,26 @@ struct Unkov004_022a50e8_2 {
     /* 455 */ u8 mUnk_455;
 };
 
-// non-matching: order: 2 words differ (first +0x10)
 void func_ov004_022a50e8(struct Unkov004_022a50e8_2 *a0, s32 a1, s32 a2) {
-    s32 v1;
+    s32 v2;
+    struct Unkov004_022f44c8 *v1;
     s32 v3;
 
-    struct Unkov004_022f44c8 *v2 = &gHttpsEntries;
-    v3 = OS_DisableInterrupts();
+    v2 = OS_DisableInterrupts();
+    v3 = 0;
+    v1 = gHttpsEntries;
     a0->mUnk_30 = 0;
-    for (v1 = 0; v1 < 4; v1++) {
-        if (v2->mUnk_5a != 0 && v2->mUnk_54 == a1 && v2->mUnk_58 == a2) {
-            MI_CpuCopy8(v2, a0->mUnk_74, 0x20);
-            MI_CpuCopy8(v2->mUnk_20, a0, 0x30);
-            v2->mUnk_50 = (s32) (OS_GetTick() >> 16);
+    for (; v3 < 4; v3++) {
+        if (v1->mUnk_5a != 0 && v1->mUnk_54 == a1 && v1->mUnk_58 == a2) {
+            MI_CpuCopy8(v1, a0->mUnk_74, 0x20);
+            MI_CpuCopy8(v1->mUnk_20, a0, 0x30);
+            v1->mUnk_50 = OS_GetTick() >> 16;
             a0->mUnk_30 = 1;
             break;
         }
-        v2++;
+        v1++;
     }
-    OS_RestoreInterrupts(v3);
+    OS_RestoreInterrupts(v2);
 }
 
 void func_ov004_022a5188(s32 a0, s32 a1, s32 a2) {
@@ -228,7 +270,7 @@ void func_ov004_022a5188(s32 a0, s32 a1, s32 a2) {
 
     s32 v1 = OS_DisableInterrupts();
     v2 = OS_GetTick();
-    v3 = &gHttpsEntries;
+    v3 = gHttpsEntries;
     v4 = 0;
     v5 = 0;
     v6 = v3;
@@ -263,21 +305,18 @@ void func_ov004_022a5188(s32 a0, s32 a1, s32 a2) {
     OS_RestoreInterrupts(v1);
 }
 
-// non-matching: size: 12 bytes larger (0x74 vs 0x68); 10 words differ (first +0x3c)
 s32 func_ov004_022a5274(s32 a0) {
     s32 v3;
     s32 v2;
     struct Unkov004_022f44c8 *v1;
 
     v2 = OS_DisableInterrupts();
-    v3 = 0;
-    v1 = &gHttpsEntries;
-    for (; v3 < 4; v3++) {
-        if (!(v1->mUnk_5a == 0 || memcmp(v1, a0 + 0x74, 0x20))) {
+    v1 = gHttpsEntries;
+    for (v3 = 0; v3 < 4; v3++, v1++) {
+        if (v1->mUnk_5a != 0 && memcmp(v1, a0 + 0x74, 0x20) == 0) {
             v1->mUnk_5a = 0;
-            return OS_RestoreInterrupts(v2);
+            break;
         }
-        v1++;
     }
     return OS_RestoreInterrupts(v2);
 }

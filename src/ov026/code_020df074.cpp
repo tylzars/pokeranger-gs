@@ -14,6 +14,7 @@
 #include "ov026/code_020de3ec.h"
 #include "main/code_0205ea50.h"
 #include "main/code_0205c000.h"
+#include "code_02079d64.h"
 
 struct Unkov026_020ded98 {
     /* 00 */ u8 pad_00[0x4];
@@ -495,6 +496,26 @@ struct Unk0200e470_14 {
     /* 1d8 */ u8 pad_1d8[0x10];
     /* 1e8 */ s32 mUnk_1e8;
 };
+
+UnkStruct_020dfbb0::UnkStruct_020dfbb0()
+    : UnkStruct_02061d18(1), mUnk_23c4(0), mUnk_244c(0xb), mUnk_2450(0), mUnk_2454(0), mUnk_2458(0) {
+    mUnk_2500 = 0;
+    mUnk_2504 = 0;
+    mUnk_2508 = 0;
+    MI_CpuFill8(mUnk_24f0, 0, 0x10);
+    MI_CpuFill8(mUnk_245c, 0, 0x10);
+    MI_CpuFill8(mUnk_246c, 0, 0x28);
+    mUnk_246c[0] = 0;
+    mUnk_2470[0] = -0x18;
+    mUnk_2470[1] = -mUnk_2470[0];
+    mUnk_2478[0] = -0x30;
+    mUnk_2478[1] = 0;
+    mUnk_2478[2] = -mUnk_2478[0];
+    mUnk_2484[0] = -0x48;
+    mUnk_2484[1] = -0x18;
+    mUnk_2484[2] = -mUnk_2484[1];
+    mUnk_2484[3] = -mUnk_2484[0];
+}
 
 s32 func_02061dc8(...);
 

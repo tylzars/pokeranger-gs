@@ -6,6 +6,11 @@
 #include "ov002/code_020e457c.h"
 #include "main/code_0204e55c.h"
 
+char data_ov002_02121188[24] = "BinaryFileLoadManage.h";
+char data_ov002_021211a0[4] = {0, 0, 0, 0};
+char data_ov002_021211a4[12] = "sToCapture";
+struct Unkov002_02128bfc data_ov002_02128bfc;
+
 static inline Unk020bd32cA *func_ov002_020e18b4_inline(Unk020bd32c *a) {
     return (Unk020bd32cA *) (a->mUnk_00 + a->mUnk_04);
 }
@@ -74,7 +79,7 @@ static inline void func_ov002_020e18b4_inline10(UnkStruct_020f97d4 *a, s32 b, Un
 void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
     struct Unk020031ac v = *a1->func_v11(-1)->func_v11();
 
-    if (mUnk_cc >= 4 && mUnk_cc < 8 && mUnk_17c.func_02065a80(0xfffff) == 2 && mUnk_cc != 12 && mUnk_cc != 3) {
+    if (mUnk_cc >= 4 && mUnk_cc < 8 && ((UnkStruct_02065970 *) mUnk_17c)->func_02065a80(0xfffff) == 2 && mUnk_cc != 12 && mUnk_cc != 3) {
         if (!mUnk_174) {
             mUnk_cc = 11;
         } else {
@@ -104,8 +109,8 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                 func_ov002_0210107c(a1->func_v11(-1));
                 a1->func_v11(-1)->func_v5(1, 1);
                 a1->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
-                func_ov002_020ea78c(&data_ov002_0212981c, a1->func_v11(-1)->func_v11());
-                func_ov002_020eb454(&data_ov002_02129858, a1->func_v11(-1)->func_v11());
+                func_ov002_020ea78c((struct UnkStruct_020eb058 *) &data_ov002_0212981c, a1->func_v11(-1)->func_v11());
+                func_ov002_020eb454((struct UnkStruct_020eb454 *) &data_ov002_02129858, a1->func_v11(-1)->func_v11());
                 func_ov002_020e18b4_inline(&data_020bd32c)->mUnk_2e = -1;
                 *(s8 *) &a1->func_v11(-1)->mUnk_83c = -1;
             }
@@ -154,7 +159,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                     p = func_02021700(&a1->mUnk_1fa0);
                     break;
             }
-            if (!p || !mUnk_17c.func_020667e0(p, (const char *) a1->func_ov002_020d85b0())) {
+            if (!p || !((UnkStruct_02065970 *) mUnk_17c)->func_020667e0(p, (const char *) a1->func_ov002_020d85b0())) {
                 if (data_020b61b0.func_02022610(0)) {
                     data_020b61b0.func_020224f0(0, 0x10, 0);
                 }
@@ -179,7 +184,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                         data_020bd32c.func_0205cd84(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
                         UnkStruct_020f63c8 *s = a1->func_ov002_020da1b0(i);
                         s->func_v4();
-                        s = (UnkStruct_020f63c8 *) func_02012934(&data_ov002_02129858, s, 0);
+                        s = (UnkStruct_020f63c8 *) func_02012934((struct UnkStruct_020eb454 *) &data_ov002_02129858, s, 0);
                         s->func_v10(&v);
                         func_02010668(s, r, a1->func_ov002_020da418(i));
                         s->mUnk_08 = mUnk_118[i];
@@ -207,7 +212,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                                           a1->func_ov002_020da178(), 0, 0, 0, 0);
                         data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
                         UnkStruct_020f97d4 *s =
-                            (UnkStruct_020f97d4 *) func_02012934(&data_ov002_0212981c, a1->func_ov002_020da190(n), 0);
+                            (UnkStruct_020f97d4 *) func_02012934((struct UnkStruct_020eb058 *) &data_ov002_0212981c, a1->func_ov002_020da190(n), 0);
                         s->func_ov002_020f99b4();
                         s->mUnk_860_1 = 1;
                         s->mUnk_08 = mUnk_148[i];
@@ -279,7 +284,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                             func_ov002_020f6258(&mUnk_04, &a1->mUnk_1e34, d->mUnk_00 + 0x6b7, 3, 12,
                                                 a1->func_ov002_020da130(n), a1->func_ov002_020da178(), 0, 0, 0, 0);
                             data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
-                            UnkStruct_020f97d4 *s = (UnkStruct_020f97d4 *) func_02012934(&data_ov002_0212981c,
+                            UnkStruct_020f97d4 *s = (UnkStruct_020f97d4 *) func_02012934((struct UnkStruct_020eb058 *) &data_ov002_0212981c,
                                                                                          a1->func_ov002_020da190(n), 0);
                             s->func_ov002_020f99b4();
                             func_ov002_020e18b4_inline10(s, mUnk_148[i], d, mUnk_120[i]);
@@ -356,7 +361,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
                     s32 i = k & ~0x1000;
                     UnkStruct_020f63c8 *s = a1->func_ov002_020da1b0(i);
                     s->func_v4();
-                    s = (UnkStruct_020f63c8 *) func_02012934(&data_ov002_02129858, s, 0);
+                    s = (UnkStruct_020f63c8 *) func_02012934((struct UnkStruct_020eb454 *) &data_ov002_02129858, s, 0);
                     s->func_v10(&v);
                     func_02010668(s, r, a1->func_ov002_020da418(i));
                     s->mUnk_08 = mUnk_118[i];
@@ -402,7 +407,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
             a1->mUnk_1f64 = 0xc8aff;
             func_ov002_020e18b4_inline5(1);
             if (!func_ov002_020e18b4_inline(&data_020bd32c)->mUnk_00_8) {
-                func_ov002_020eb058(&data_ov002_0212981c, 0, 1);
+                func_ov002_020eb058((struct UnkStruct_020eb058 *) &data_ov002_0212981c, 0, 1);
             }
             return;
         case 9:
@@ -421,7 +426,7 @@ void UnkStruct_02121170::func_v1(UnkStruct_020d3fe4 *a1, s32 a2) {
             data_020b617c.func_02021b1c(0x54, 0);
             void *p = func_02021700(&a1->mUnk_2000);
             if (p) {
-                mUnk_17c.func_020667e0(p, data_ov002_021211a4);
+                ((UnkStruct_02065970 *) mUnk_17c)->func_020667e0(p, data_ov002_021211a4);
             }
             mUnk_174 = 0;
             mUnk_cc = 7;

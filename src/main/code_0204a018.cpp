@@ -21,6 +21,22 @@
 #include "main/code_02049d54.h"
 #include "main/code_0204ac88.h"
 
+u8 data_020a5854[56] = "WH_StateOutStartScan : MAC=%02x%02x%02x%02x%02x%02x ";
+u8 data_020a588c[24] = "pictochat parent find\n";
+u8 data_020a58a4[24] = "not my parent ggid \n";
+u8 data_020a58bc[16] = "parent find\n";
+u8 data_020a58cc[40] = "WH_StateOutEndScan : startchild failed\n";
+u8 data_020a58f4[48] = "WH_StateOutSetChildWEPKey : startchild failed\n";
+u8 data_020a5924[44] = "WH_StateInStartChild : already connected?\n";
+u8 data_020a5950[20] = "Connect to Parent\n";
+u8 data_020a5964[32] = "WH_StateInStartChildMP failed\n";
+u8 data_020a5984[28] = "Disconnected from Parent\n";
+u8 data_020a59a0[24] = "unknown state %d, %s\n";
+u8 data_020a59b8[40] = "WH_StateInStartChildKeyShare failed\n";
+u8 data_020a59e0[52] = "WH_StateOutStartChildMP : WM_StartDataSharing OK\n";
+u8 data_020a5a14[28] = "channel %d bratio = 0x%x\n";
+u8 data_020a5a30[24] = "decided channel = %d\n";
+
 void func_0204a018(WirelessMessage *a0) {
     s32 v1;
     s32 v2;

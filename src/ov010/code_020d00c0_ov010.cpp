@@ -54,6 +54,9 @@ struct Unkov010_020d00c0Z *func_ov010_020d00c0(struct Unkov010_020d00c0Z *a0) {
     return a0;
 }
 
+u8 data_ov010_020d1ab8[16] = "InitGraphics";
+u8 data_ov010_020d1cf8[40] = {0x4d, 0x61, 0x70, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+
 s32 func_ov010_020d0140(s32 a0) {
     func_020601d0(a0 + 0x2460);
     func_0201b46c(a0 + 0x239c);

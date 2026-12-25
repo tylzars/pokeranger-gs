@@ -111,7 +111,6 @@ struct Unkov003_0211c0b4 {
 
 extern struct Unkov003_0211c0b4 data_ov003_0211c0b4;
 
-struct Unkov003_0211e228 *func_ov003_020f81fc(struct Unkov003_0211e228 *a0);
 void func_ov003_020f8228(struct Unkov003_0211e228 *a0, void *a1);
 void func_ov003_020f82d4(struct Unkov003_0211e228 *a0);
 void func_ov003_020f833c(struct Unkov003_0211e228 *a0);

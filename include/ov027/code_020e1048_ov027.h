@@ -43,7 +43,7 @@ struct Unkov027_020e17ec {
     /* 5c */ UnkStruct_020103f4 *mUnk_5c[7];
 };
 
-extern s32 data_ov027_020e9fe8[];
+extern const s32 data_ov027_020e9fe8[];
 
 struct Unkov027_020e1bd4X {
     /* 00 */ s32 pad_00[7];

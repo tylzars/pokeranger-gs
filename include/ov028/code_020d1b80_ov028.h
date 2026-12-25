@@ -37,6 +37,12 @@ public:
     virtual void *func_v0(s32 a1);
 };
 
+struct Unkov028_020d2ba0 {
+    ~Unkov028_020d2ba0();
+
+    /* 0 */ UnkStruct_020dce60 mUnk_00;
+};
+
 struct Unkov028_020d6becD {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u8 mUnk_04[0x4];

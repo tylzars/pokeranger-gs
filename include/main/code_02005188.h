@@ -33,6 +33,8 @@ public:
 
 class UnkStruct_020a2040 {
 public:
+    UnkStruct_020a2040() : mUnk_04(0), mUnk_08(0), mUnk_0c(NULL) {}
+    ~UnkStruct_020a2040();
     virtual void func_v0();
     virtual void func_v1();
 

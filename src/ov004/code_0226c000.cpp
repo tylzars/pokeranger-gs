@@ -4,20 +4,20 @@
 #include "code_020d0ddc.h"
 #include "ov004/code_02298698.h"
 
-struct Unkov004_0226c034 *func_ov004_0226c000(struct Unkov004_0226c034 *a0) {
-    func_ov004_0226c034((struct Unkov004_0226c034 *) a0);
-    return a0;
+Unkov004_0226c034::Unkov004_0226c034() {
+    func_ov004_0226c034((struct Unkov004_0226c034 *) this);
 }
 
-struct Unkov004_0226c014 *func_ov004_0226c014(struct Unkov004_0226c014 *a0) {
+Unkov004_0226c034::~Unkov004_0226c034() {
     void *v1;
 
-    v1 = a0->mUnk_68;
+    v1 = ((struct Unkov004_0226c014 *) this)->mUnk_68;
     if (v1 != 0) {
         func_02001124(v1);
     }
-    return a0;
 }
+
+u8 data_ov004_022b3340[122010];
 
 void func_ov004_0226c034(struct Unkov004_0226c034 *a0) {
     a0->mUnk_68 = 0;

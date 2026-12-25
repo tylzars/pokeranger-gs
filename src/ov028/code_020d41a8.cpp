@@ -831,7 +831,7 @@ void func_ov028_020d4788(struct Unkov028_020d4788 *a0) {
     *(s32 *) ((u8 *) a0 + 0x4b4) = 0;
 }
 
-s32 UnkStruct_ov028_020d45bc::func_v2(s32 a1) {
+void UnkStruct_ov028_020d45bc::func_v2(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;

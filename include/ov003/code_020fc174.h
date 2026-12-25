@@ -122,11 +122,22 @@ struct Unkov003_020fd260 {
     /* 2c */ s32 mUnk_2c;
 };
 
+struct Unkov003_020fcbec {
+    Unkov003_020fcbec();
+    /* 00 */ void *mUnk_00;
+    /* 04 */ u8 pad_04[0x4];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0x4];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+};
+
 extern u8 data_ov003_0211c504[];
 extern u8 data_ov003_0211c558[];
 extern u8 data_ov003_0211c5a8[];
 
 void func_ov003_020fcbac(UnkStruct_020fbf78 *a0);
 void func_ov003_020fcbc0(UnkStruct_020fbf78 *a0);
-UnkStruct_020fcbec *func_ov003_020fcbd4(UnkStruct_020fcbec *a0);
-void func_ov003_020fcbec(UnkStruct_020fcbec *a0);

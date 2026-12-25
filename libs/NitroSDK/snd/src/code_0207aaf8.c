@@ -6,6 +6,8 @@
 #include "sound_main_init_and_channel_locks.h"
 #include "thread_sync_and_console_info.h"
 
+struct Unk020c6944 data_020c83e8[1];
+
 void func_0207aaf8(void) {
     OS_LockMutex((OSMutex *) sSndMutex);
 }

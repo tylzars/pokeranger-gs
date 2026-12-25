@@ -7,6 +7,7 @@
 #include "main/code_02011414.h"
 #include "main/code_02015418.h"
 #include "unk_virtuals.h"
+#include "main/code_02051c24.h"
 
 struct Unk02056d9c_4 {
     /* 00 */ u8 pad_00[0x1c];
@@ -263,6 +264,72 @@ void func_02051a1c(struct Unk02051a1cY *a0) {
         return;
     }
     a0->mUnk_00->mUnk_5c(a0, a0->mUnk_1dc);
+}
+
+s32 UnkStruct_020507c0::func_v22(s32 a1, s32 a2, s32 a3) {
+    if (a1) {
+        mUnk_1e6 = 1;
+    } else if (a2) {
+        mUnk_1e6 = 2;
+    } else if (a3) {
+        mUnk_1e6 = 3;
+    } else {
+        mUnk_1e6 = 4;
+    }
+    mUnk_1e0 = 0;
+    mUnk_1d4 = a1;
+    mUnk_1d8 = a2;
+    mUnk_1dc = a3;
+    mUnk_1f4 = 0x1000;
+    mUnk_13c = 0x1f;
+    if (a1) {
+        if (mUnk_1e4 == 1) {
+            mUnk_1f4 = 0;
+        } else {
+            mUnk_13c = 0;
+        }
+    }
+    ::func_02010668(this, 0, 0);
+    func_v26();
+    func_02051c24();
+    func_0205209c((struct Unk0205209cZ *) this);
+    if (mUnk_242 != 7) {
+        mUnk_148.mUnk_1c = mUnk_148.mUnk_18 = (s32) (((s64) mUnk_1f4 * mUnk_1f8 + 0x800) >> 12);
+    }
+    if (mUnk_1e6 == 4) {
+        return 0;
+    }
+    func_v6();
+    return 1;
+}
+
+void UnkStruct_020507c0::func_v26() {
+    switch (mUnk_1e6) {
+        case 1:
+            if (mUnk_260[0]) {
+                ::func_02010668(this, (void *) mUnk_260[0], 0);
+                func_v5(1, 1);
+            } else if (mUnk_260[1]) {
+                ::func_02010668(this, (void *) mUnk_260[1], 0);
+                func_v5(1, 1);
+            }
+            break;
+        case 2:
+            if ((s32) mUnk_1c != mUnk_260[1] && mUnk_260[1]) {
+                ::func_02010668(this, (void *) mUnk_260[1], 0);
+                func_v5(1, 1);
+            }
+            break;
+        case 3:
+            if (mUnk_260[2]) {
+                ::func_02010668(this, (void *) mUnk_260[2], 0);
+                func_v5(1, 0);
+            } else if ((s32) mUnk_1c != mUnk_260[1] && mUnk_260[1]) {
+                ::func_02010668(this, (void *) mUnk_260[1], 0);
+                func_v5(1, 1);
+            }
+            break;
+    }
 }
 
 void UnkStruct_020507c0::func_v27() {

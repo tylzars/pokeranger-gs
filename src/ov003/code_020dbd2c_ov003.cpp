@@ -1375,7 +1375,7 @@ void UnkStruct_020dc1b4::func_v3() {
     func_0201071c((struct Unk0201071c *) this);
 }
 
-s32 UnkStruct_020dc1b4::func_v2(s32 a1) {
+void UnkStruct_020dc1b4::func_v2(s32 a1) {
     Unk020031ac b8;
     Unk020031ac b0;
     s32 v1;

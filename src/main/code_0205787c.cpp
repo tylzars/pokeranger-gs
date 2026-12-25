@@ -17,57 +17,59 @@
 #include "main/code_02012fe8.h"
 #include "main/code_0204fea8.h"
 
+s32 data_020bd318;
+
 s32 func_0205787c(struct Unk02057784 *a0) {
-    func_0201cccc(data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 1);
+    func_0201cccc(&data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 1);
     return 0;
 }
 
 s32 func_020578b8(struct Unk02057784 *a0) {
-    func_0201cccc(data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 1);
+    func_0201cccc(&data_020b4da4, a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 1);
     return 0;
 }
 
 void func_020578f4(void) {
-    func_0201ceac((struct Unk0201ceacY *) data_020b4da4);
+    func_0201ceac((struct Unk0201ceacY *) &data_020b4da4);
 }
 
 s32 func_02057908(void) {
-    func_0201cec8(data_020b4da4);
+    func_0201cec8(&data_020b4da4);
     return 0;
 }
 
 s32 func_02057920(struct Unk02057784 *a0) {
-    func_0201df04((UnkStruct_020b4da4 *) data_020b4da4, a0->mUnk_00, a0->mUnk_04);
+    func_0201df04(&data_020b4da4, a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_0205793c(void) {
-    func_0201d6f4((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201d6f4(&data_020b4da4);
     return 0;
 }
 
 s32 func_02057954(void) {
-    func_0201d718((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201d718(&data_020b4da4);
     return 0;
 }
 
 s32 func_0205796c(s32 *a0) {
-    func_0201d73c((UnkStruct_020b4da4 *) data_020b4da4, *a0);
+    func_0201d73c(&data_020b4da4, *a0);
     return 0;
 }
 
 s32 func_02057988(void) {
-    func_0201d76c((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201d76c(&data_020b4da4);
     return 0;
 }
 
 s32 func_020579a0(s32 *a0) {
-    func_0201d790((UnkStruct_020b4da4 *) data_020b4da4, *a0);
+    func_0201d790(&data_020b4da4, *a0);
     return 0;
 }
 
 s32 func_020579bc(void) {
-    func_0201d7c0((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201d7c0(&data_020b4da4);
     return 0;
 }
 
@@ -76,11 +78,11 @@ s32 func_020579d4(void) {
 }
 
 void func_020579dc(void) {
-    func_0201cfa4((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201cfa4(&data_020b4da4);
 }
 
 void func_020579f0(void) {
-    func_0201d5ac((UnkStruct_020b4da4 *) data_020b4da4);
+    func_0201d5ac(&data_020b4da4);
 }
 
 s32 func_02057a04(s32 a0) {

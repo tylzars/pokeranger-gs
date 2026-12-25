@@ -38,7 +38,7 @@ public:
         mUnk_1e4 = 0;
     }
     virtual ~UnkStruct_020d91b8();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
 
     /* 1d4 */ s32 mUnk_1d4;
@@ -63,7 +63,7 @@ public:
 class UnkStruct_020d9364 : public UnkStruct_020d91b8 {
 public:
     virtual ~UnkStruct_020d9364();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
 };
 
 class UnkStruct_020d35ac : public UnkStruct_020d91b8 {
@@ -78,7 +78,7 @@ public:
     void func_ov023_020d3f3c();
     void func_ov023_020d3fbc();
     virtual ~UnkStruct_020d35ac();
-    virtual s32 func_v2(s32 a1);
+    virtual void func_v2(s32 a1);
     virtual void func_v3();
 
     /* 33c */ UnkStruct_0204f158 mUnk_33c;

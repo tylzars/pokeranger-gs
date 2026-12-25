@@ -66,10 +66,7 @@ struct Unk020a1e78_25 {
 
 struct Unk020a1e78_25 **func_02029100(...);
 
-struct Unk020a1e78_25 **func_0202ccb0(struct Unk020a1e78_25 **a0) {
-    func_02029100(a0);
-    return a0;
-}
+UnkStruct_0202bd88::~UnkStruct_0202bd88() {}
 
 struct Unk02009064_43 {
     /* 00 */ u8 pad_00[0x28];
@@ -77,10 +74,9 @@ struct Unk02009064_43 {
     /* 2c */ struct Unk02009064_43 *mUnk_2c;
 };
 
-struct Unk020a1e78_25 **func_0202ccc4(struct Unk020a1e78_25 **a0) {
-    func_02029100(a0);
-    func_0200119c(a0);
-    return a0;
+UnkStruct_0202cce0::UnkStruct_0202cce0() {
+    mUnk_3dc = 0;
+    mUnk_3e4 = 0;
 }
 
 struct Unk0202cd0cZ {
@@ -315,12 +311,15 @@ struct Unk0202cf38B {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-// non-matching: order: 8 words differ (first +0x10)
 void func_0202cf38(struct Unk0202cf38B **a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));
 
-    for (v1 = 0; v1 != a1; v1++) {
+    v1 = 0;
+    for (;;) {
+        if (v1 == a1)
+            break;
         ((UnkVirtuals *) a0)->func_v29();
+        v1++;
     }
 }
 

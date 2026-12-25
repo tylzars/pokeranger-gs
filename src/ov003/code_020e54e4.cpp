@@ -298,7 +298,6 @@ struct Unkov003_020e5c58Z {
     /* 20 */ s32 mUnk_20;
 };
 
-// non-matching: size: 8 bytes larger (0x9c vs 0x94); 10 words differ (first +0x54)
 s32 func_ov003_020e5c58(struct Unkov003_020e5c58Z *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -310,26 +309,20 @@ s32 func_ov003_020e5c58(struct Unkov003_020e5c58Z *a0, s32 a1) {
         return 0;
     }
     v2 = 0;
-    if (v1 - 1 > 0) {
-        while (TRUE) {
-            v4 = v2 + a0->mUnk_0c;
-            if (v4 >= a0->mUnk_04) {
-                v4 -= a0->mUnk_04;
-            }
-            if (((s32(*)(...)) func_02003be4)(a0->mUnk_20 + (v4 << 4), a1) != 0) {
-                break;
-            }
-            v2++;
-            if (v2 < a0->mUnk_08 - 1) {
-                continue;
-            }
-            return 0;
+    while (v2 < a0->mUnk_08 - 1) {
+        v4 = v2 + a0->mUnk_0c;
+        if (v4 >= a0->mUnk_04) {
+            v4 -= a0->mUnk_04;
         }
-        v6 = v2 + a0->mUnk_0c;
-        if (v6 >= a0->mUnk_04) {
-            v6 -= a0->mUnk_04;
+        if (((s32(*)(...)) func_02003be4)(a0->mUnk_20 + (v4 << 4), a1) != 0) {
+            v6 = v2 + a0->mUnk_0c;
+            if (v6 >= a0->mUnk_04) {
+                v6 -= a0->mUnk_04;
+            }
+            return a0->mUnk_20 + (v6 << 4);
+            break;
         }
-        return a0->mUnk_20 + (v6 << 4);
+        v2++;
     }
     return 0;
 }
@@ -610,7 +603,6 @@ struct Unkov003_020e6070Z {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs: 8 words differ (first +0x20)
 s32 func_ov003_020e6070(struct Unkov003_020e605c_2 *a0, struct Unkov003_020e6070 *a1) {
     struct Unkov003_020e6070B_2 *v1;
     s32 v2;
@@ -619,8 +611,9 @@ s32 func_ov003_020e6070(struct Unkov003_020e605c_2 *a0, struct Unkov003_020e6070
     if (((s32(*)(...)) func_ov003_020e605c)(a0) != 0) {
         v1 = a0->mUnk_18;
         v2 = a0->mUnk_0c;
-        sp0.mUnk_00 = a1->mUnk_00 - v1[v2].mUnk_00;
-        sp0.mUnk_04 = a1->mUnk_04 - v1[v2].mUnk_04;
+        __typeof__(v1[v2]) *r6e = &v1[v2];
+        sp0.mUnk_00 = a1->mUnk_00 - r6e->mUnk_00;
+        sp0.mUnk_04 = a1->mUnk_04 - r6e->mUnk_04;
         if (((s32(*)(...)) func_020031ac)(&sp0) < 0x100000) {
             return 1;
         }

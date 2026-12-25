@@ -19,6 +19,21 @@ struct Unk0204856c {
     /* 24c */ s32 mUnk_24c;
 };
 
+class UnkStruct_02044be0 {
+public:
+    UnkStruct_02044be0();
+    virtual ~UnkStruct_02044be0();
+    virtual s32 func_v2();
+
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ u8 pad_08[0x2d0];
+    /* 2d8 */ s32 mUnk_2d8;
+    /* 2dc */ s32 mUnk_2dc;
+    /* 2e0 */ u8 pad_2e0[0x260];
+    /* 540 */ s32 mUnk_540;
+    /* 544 */ s32 mUnk_544;
+};
+
 extern const char data_020a4e14[];
 extern struct Unk020b97ec data_020b97ec[];
 extern u8 data_020b97fc[];

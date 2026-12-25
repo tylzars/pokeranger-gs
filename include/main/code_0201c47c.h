@@ -26,10 +26,16 @@ struct Unk0201ceacY {
     /* 3b0 */ s32 mUnk_3b0;
 };
 
+class UnkStruct_0201c520 {
+public:
+    UnkStruct_0201c520();
+    ~UnkStruct_0201c520();
+    /* 0 */ u8 pad_00[0x13b4];
+};
+
 void func_0201c47c(struct Unk0201b7f8Y *a0, s32 a1, s32 a2);
 s32 func_0201c510(struct Unk0201b7f8Y *a0);
 s32 func_0201c518(struct Unk0201b7f8Y *a0);
-s32 func_0201c5d0(s32 a0);
 void func_0201c65c(void *a0, s32 a1, s32 a2, s32 a3);
 void func_0201ccb8(struct Unk0201ccb8Z *a0, s32 a1, s32 a2);
 void func_0201cccc(void *a0, struct Unk02026704Y *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
