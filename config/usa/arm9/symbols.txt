@@ -5925,8 +5925,11 @@ data_020a9fa4 kind:data(any) addr:0x020a9fa4
 data_020a9fb0 kind:data(any) addr:0x020a9fb0
 data_020a9fbc kind:data(any) addr:0x020a9fbc
 data_020a9fc8 kind:data(any) addr:0x020a9fc8
+_ZTVN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020a9fd8
 data_020a9fe0 kind:data(any) addr:0x020a9fe0
+_ZTVN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020a9fe8
 data_020a9ff0 kind:data(any) addr:0x020a9ff0
+_ZTVN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020a9ff8
 data_020aa000 kind:data(any) addr:0x020aa000
 data_020aa008 kind:data(any) addr:0x020aa008
 data_020aa02c kind:data(any) addr:0x020aa02c

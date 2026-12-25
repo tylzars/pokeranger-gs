@@ -23,63 +23,50 @@ struct C020d1e54 {
     u8 pad_08[4];
     u8 trg;
 };
-struct O020d1e54 {
-    u8 pad_00[0x10];
-    s32 m10, m14, m18;
-    u8 pad_1c[8];
-    s32 m24, m28;
-    u8 pad_2c[0x238c];
-    s32 m23b8;
-    u8 pad_23bc[0x6c];
-    s32 m2428;
-    u8 pad_242c[0x2c];
-    s32 m2458, m245c, m2460;
-};
 static inline s32 hit020d1e54(R020d1e54 *r, s32 x, s32 y) {
     if (x >= r->x && x < r->x + r->w && y >= r->y && y < r->y + r->h) {
         return 1;
     }
     return 0;
 }
-s32 func_ov018_020d1e54(s32 a0) {
+s32 CStylerCustomScene::func_ov018_020d1e54() {
     u16 *p = (u16 *) &data_020aa0f4;
     C020d1e54 *c = (C020d1e54 *) func_02001d9c((s32) &data_020aa19c);
-    O020d1e54 *o = (O020d1e54 *) a0;
-    if (o->m2428 == 0) {
+    if (mUnk_2428 == 0) {
         if ((u16) (p[3] & 1)) {
-            if (o->m18 < 7) {
-                func_ov018_020d2a0c((struct Unkov018_020d2a0cY *) a0);
+            if (mUnk_18 < 7) {
+                func_ov018_020d2a0c((struct Unkov018_020d2a0cY *) this);
                 return 1;
             }
-            func_ov018_020d2cd4((struct Unkov018_020d2cd4Z *) a0);
+            func_ov018_020d2cd4((struct Unkov018_020d2cd4Z *) this);
             return 1;
         }
-        if ((u16) (p[3] & 2) && func_02016db0((struct Unk02016db0Y *) ((s32) a0 + 0x30), 0, 0) == 1) {
-            ((UnkStruct_020b617c *) o->m23b8)->func_0202208c(0xe7);
-            func_02016c84((struct Unk02016c84Y *) ((s32) a0 + 0x30), 0, 0, 1);
+        if ((u16) (p[3] & 2) && func_02016db0((struct Unk02016db0Y *) &mUnk_30, 0, 0) == 1) {
+            mUnk_23b8->func_0202208c(0xe7);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_30, 0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
-            o->m10 = 5;
+            mUnk_10 = 5;
             return 1;
         }
-        if (func_0201692c((struct Unk020169a8Z *) ((s32) a0 + 0x30), 1) == 0) {
-            ((UnkStruct_020b617c *) o->m23b8)->func_0202208c(0xe7);
-            func_02016c84((struct Unk02016c84Y *) ((s32) a0 + 0x30), 0, 0, 1);
+        if (func_0201692c((struct Unk020169a8Z *) &mUnk_30, 1) == 0) {
+            mUnk_23b8->func_0202208c(0xe7);
+            func_02016c84((struct Unk02016c84Y *) &mUnk_30, 0, 0, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
-            o->m10 = 5;
+            mUnk_10 = 5;
             return 1;
         }
     }
     s32 trg, x, y;
-    if (o->m2428 == 0) {
+    if (mUnk_2428 == 0) {
         trg = c->trg;
         x = c->x;
         y = c->y;
     } else {
-        trg = o->m2458;
-        x = o->m245c;
-        y = o->m2460;
+        trg = mUnk_2458;
+        x = mUnk_245c;
+        y = mUnk_2460;
     }
     if (trg != 0) {
         T020d1e54 t = {192, 32,  28, 16, 221, 32,  28, 16, 192, 48,  28, 16, 221, 48,  28, 16,
@@ -89,20 +76,20 @@ s32 func_ov018_020d1e54(s32 a0) {
         for (s32 i = 0; i < 8; i++) {
             for (s32 j = 0; j < 2; j++) {
                 if (hit020d1e54(&t.r[i][j], x, y)) {
-                    if (o->m24 == 0 && i > 2 && i < 7) {
+                    if (mUnk_24 == 0 && i > 2 && i < 7) {
                         return 0;
                     }
-                    if (o->m28 == 0 && i == 7) {
+                    if (mUnk_28 == 0 && i == 7) {
                         return 0;
                     }
-                    if (o->m14 != j || o->m18 != i) {
-                        ((CStylerCustomScene *) a0)->func_ov018_020d190c(j, i);
+                    if (mUnk_14 != j || mUnk_18 != i) {
+                        func_ov018_020d190c(j, i);
                     }
-                    if (o->m18 < 7) {
-                        func_ov018_020d2a0c((struct Unkov018_020d2a0cY *) a0);
+                    if (mUnk_18 < 7) {
+                        func_ov018_020d2a0c((struct Unkov018_020d2a0cY *) this);
                         return 1;
                     }
-                    func_ov018_020d2cd4((struct Unkov018_020d2cd4Z *) a0);
+                    func_ov018_020d2cd4((struct Unkov018_020d2cd4Z *) this);
                     return 1;
                 }
             }

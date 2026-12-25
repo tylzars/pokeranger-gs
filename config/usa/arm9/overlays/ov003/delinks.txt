@@ -484,7 +484,6 @@ src/ov003/code_02114dc4.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_021159bc.cpp:
-    complete
     .text       start:0x021159bc end:0x02116654
     .rodata     start:0x0211983c end:0x02119844
     .data       start:0x0211d850 end:0x0211d8e8
@@ -499,7 +498,6 @@ src/ov003/code_02117324.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_02117fcc.cpp:
-    complete
     .text       start:0x02117fcc end:0x02118c30
     .data       start:0x0211dcb4 end:0x0211dd6c
 

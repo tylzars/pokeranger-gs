@@ -446,7 +446,6 @@ src/main/code_02039e60.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0203a9c8.cpp:
-    complete
     .text       start:0x0203a9c8 end:0x0203b5f8
     .rodata     start:0x0209c274 end:0x0209c2d8
     .data       start:0x020a437c end:0x020a44c8
@@ -458,7 +457,6 @@ src/main/code_0203b5f8.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0203c224.cpp:
-    complete
     .text       start:0x0203c224 end:0x0203ce5c
     .rodata     start:0x0209c2d8 end:0x0209c344
     .data       start:0x020a4598 end:0x020a4638
@@ -3040,7 +3038,6 @@ libs/NitroSDK/wm/src/code_02084ac0.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_02084bb8.c:
-    complete
     .text       start:0x02084bb8 end:0x02084f64
     .bss        start:0x020c8f70 end:0x020c8fc0
 
