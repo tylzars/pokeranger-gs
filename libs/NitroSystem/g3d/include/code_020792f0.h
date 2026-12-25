@@ -1,5 +1,9 @@
 #pragma once
 
+#include "registers.h"
+#include "types.h"
+#include "code_020781a8.h"
+
 #define TEX_PATTERN_KEEP_PALETTE 0xff
 #define JOINT_ANIM_BLEND_FRAMES 0x1
 #define JOINT_ANIM_WRAP_AROUND 0x2
@@ -96,6 +100,27 @@ extern "C" {
 
 void func_020792f0(void *a0);
 void func_020793c0(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+struct Unk02067790;
+
+struct Unk02067790 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 #ifdef __cplusplus
 }

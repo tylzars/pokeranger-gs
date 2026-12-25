@@ -1124,6 +1124,11 @@ libs/NitroSystem/g3d/src/model_texture_bind.c:
     .text       start:0x020791a8 end:0x020792f0
 
 // provisional: file name and boundaries
+libs/NitroSystem/g3d/src/code_020792f0.c:
+    complete
+    .text       start:0x020792f0 end:0x020793c0
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/asm_02067870.s:
     complete
     .text       start:0x020793d0 end:0x020793dc
