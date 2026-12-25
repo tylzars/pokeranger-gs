@@ -1,0 +1,74 @@
+#pragma once
+
+#include "types.h"
+#include "code_02084568.h"
+#include "code_02087454.h"
+#include "multiboot_communication.h"
+#include "code_02085794.h"
+
+struct Unk0208b958 {
+    /* 000 */ u8 pad_00[0xc0];
+    /* 0c0 */ WirelessMessage mUnk_c0;
+    /* 178 */ u8 pad_178[0x8];
+};
+
+struct Unk0208b958B {
+    /* 000 */ u8 pad_00[0x8];
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ u16 mUnk_0c;
+    /* 00e */ u16 mUnk_0e;
+    /* 010 */ u16 mUnk_10;
+    /* 012 */ u16 mUnk_12;
+    /* 014 */ u16 mUnk_14;
+    /* 016 */ u16 mUnk_16;
+    /* 018 */ u16 mUnk_18;
+    /* 01a */ u8 pad_1a[0x26];
+    /* 040 */ u8 mUnk_40[0x400];
+    /* 440 */ u8 mUnk_440[0xc0];
+    /* 500 */ u16 mUnk_500;
+    /* 502 */ u16 mUnk_502;
+    /* 504 */ s32 mUnk_504;
+    /* 508 */ WMCallback mUnk_508;
+    /* 50c */ u8 mUnk_50c;
+    /* 50d */ u8 mUnk_50d;
+    /* 50e */ u8 pad_50e[0xa];
+    /* 518 */ u16 mUnk_518;
+    /* 51a */ u16 mUnk_51a;
+    /* 51c */ void (*mUnk_51c)(u32 a0, void *a1);
+    /* 520 */ u16 *mUnk_520;
+    /* 524 */ u16 mUnk_524;
+    /* 526 */ u16 mUnk_526;
+    /* 528 */ u16 mUnk_528;
+    /* 52a */ u16 mUnk_52a;
+    /* 52c */ u16 mUnk_52c;
+    /* 52e */ u8 pad_52e[0x2];
+    /* 530 */ u16 mUnk_530[4];
+    /* 538 */ u16 mUnk_538[16];
+    /* 558 */ u8 pad_558[0x88];
+    /* 5e0 */ u16 mUnk_5e0;
+    /* 5e2 */ u16 mUnk_5e2;
+    /* 5e4 */ s32 mUnk_5e4;
+    /* 5e8 */ s32 mUnk_5e8;
+    /* 5ec */ s32 mUnk_5ec;
+    /* 5f0 */ u8 pad_5f0[0x10];
+    /* 600 */ struct Unk0208b958 mUnk_600[16];
+};
+
+struct Unk0208b958C {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0x6];
+    /* 08 */ struct Unk0208b958B *mUnk_08;
+    /* 0c */ struct MB_CommPWork *mUnk_0c;
+    /* 10 */ u8 pad_10[0x10];
+    /* 20 */ ScanParam mUnk_20;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int MBi_SendMP(void *data, u32 size, u32 childMask);
+
+#ifdef __cplusplus
+}
+#endif
