@@ -139,7 +139,7 @@ void CNameEntryScene::func_v9() {
     func_02009e60((u8 *) &b32);
 }
 
-void CNameEntryScene::func_ov020_020d04e4() {
+void CNameEntryScene::func_v10() {
     struct Unkov020_020d04e4 a = {
         6,  8,  6,  8,  6,  8,  6, 8, 6, 8, 6,  8,  6, 8,  6,  8,  6, 8, 6, 8, 6, 8,  6,  8,  6,  8,  6,  8,  6,  8,
         6,  8,  6,  8,  6,  8,  6, 8, 6, 8, 6,  8,  6, 10, 6,  10, 6, 8, 6, 8, 6, 8,  6,  8,  6,  10, 6,  10, 6,  8,

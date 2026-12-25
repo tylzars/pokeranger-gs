@@ -13,7 +13,7 @@ static inline UnkStruct_02016094 *func_ov026_020e1f38_inline2(CMultiPlayQuestRes
     return &a->mUnk_10;
 }
 
-void CMultiPlayQuestResultScene::func_ov026_020e1f38() {
+void CMultiPlayQuestResultScene::func_v24() {
     if (mUnk_242c != NULL) {
         mUnk_242c->func_v2(1);
     }

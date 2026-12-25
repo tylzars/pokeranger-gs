@@ -116,7 +116,7 @@ void CSignScene::func_v9() {
     func_02009e60(b32);
 }
 
-void CSignScene::func_ov007_020d053c() {
+void CSignScene::func_v10() {
     func_02002960((struct Unk02002960Z *) data_020aa2d4, 0, data_ov007_020d254c, 0xde, data_ov007_020d24fc);
     mUnk_10.func_0201fad4(0x230f, 0x2310);
     mUnk_58f4 = 0;

@@ -164,7 +164,7 @@ void CDictionaryScene::func_v9() {
     func_02009e60((u8 *) (sp34));
 }
 
-void CDictionaryScene::func_ov009_020d0450() {
+void CDictionaryScene::func_v10() {
     data_020aa770.func_0200910c(0x10000de);
     data_020aa770.func_0200910c(0x10000df);
     data_020aa770.func_0200910c(0x10000e0);

@@ -113,7 +113,6 @@ public:
     virtual void func_v8();
     virtual void func_v9();
     virtual void func_v10();
-    s32 func_ov002_02109980();
     void func_ov002_0210aa74(s32 a, s32 b, u16 c, u16 d, u16 e, u16 f, u16 g, u16 h);
 
     /* 0008 */ UnkStruct_02016094 mUnk_08;

@@ -742,7 +742,6 @@ public:
     void func_ov026_020e19e8();
     void func_ov026_020e1cc4(s32 a1, s32 a2, s32 a3);
     void func_ov026_020e1dd0();
-    void func_ov026_020e1f38();
     void func_ov026_020e2a08();
     void func_ov026_020e2a84();
     void func_ov026_020e2aec();
@@ -955,6 +954,8 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
 
+    void func_ov002_020d1cec_inline(s32 a);
+
     /* 10 */ class CFieldState *mUnk_10;
     /* 14 */ class CFieldContext *mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -1145,7 +1146,6 @@ public:
 class CDictionaryScene : public CScene {
 public:
     CDictionaryScene();
-    void func_ov009_020d0450();
     s32 func_ov009_020d1218();
     s32 func_ov009_020d1764();
     void func_ov009_020d19b0();

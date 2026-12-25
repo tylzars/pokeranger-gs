@@ -15,38 +15,6 @@
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
-class UnkStruct_ov002_02120ab0 : public CFieldContext {
-public:
-    UnkStruct_ov002_02120ab0() {}
-    virtual ~UnkStruct_ov002_02120ab0();
-    virtual void *func_v14(s32 a);
-};
-
-class UnkStruct_ov002_021208d0 {
-public:
-    virtual ~UnkStruct_ov002_021208d0();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-
-    void func_ov002_020d2f70(Unk020d6408G *a, BOOL b);
-    void func_ov002_020d1cec_inline(s32 a) {
-        mUnk_10 = mUnk_14->func_v14(a);
-        mUnk_14->mUnk_1f14 = a;
-    }
-
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ void *mUnk_10;
-    /* 14 */ CFieldContext *mUnk_14;
-};
-
 extern char data_ov002_02120898[];
 extern char data_ov002_02120908[];
 extern char data_ov002_02120918[];

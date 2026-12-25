@@ -291,7 +291,7 @@ CScene *func_0200e018(struct Unk0200e018 *a0, s32 a1) {
     func_02009e14(&data_020aa7b0);
     v2 = (*data_020b4d88.mUnk_0c)(a1);
     a0->mUnk_04 = (struct Unkov026_020dc350 *) v2;
-    v2->mUnk_04 = (struct Unk02016750 *) v1;
+    v2->mUnk_04 = v1;
     ((CScene *) a0->mUnk_04)->func_v9();
     v2 = (CScene *) a0->mUnk_04;
     v2->mUnk_08 = 0;

@@ -10,7 +10,7 @@ static inline u8 func_ov002_02109980_inline2(const Unk020bd32cA *a) {
     return a->mUnk_00_0;
 }
 
-s32 CFieldUpperLobby::func_ov002_02109980() {
+s32 CFieldUpperLobby::func_v5() {
     UnkStruct_020aa770 *a = &data_020aa770;
 
     switch (mUnk_23a4) {

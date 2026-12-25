@@ -159,7 +159,7 @@ public:
     virtual void func_v12();
     virtual s32 func_v13() = 0;
 
-    /* 4 */ struct Unk02016750 *mUnk_04;
+    /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
 };

@@ -1,4 +1,6 @@
 #include "ov002/code_020d1cec.h"
+#include "main/code_0203e6e4.h"
+#include "ov002/code_020da1d0.h"
 #include "main/code_0204e55c.h"
 #include "code_0208cf78.h"
 #include "main/code_0205b768.h"
@@ -25,7 +27,12 @@ static inline BOOL func_ov002_020d1cec_inline6(s32 a) {
     return b;
 }
 
-void UnkStruct_ov002_021208d0::func_v10() {
+inline void CFieldScene::func_ov002_020d1cec_inline(s32 a) {
+    mUnk_10 = (CFieldState *) mUnk_14->func_v14(a);
+    mUnk_14->mUnk_1f14 = a;
+}
+
+void CFieldScene::func_v10() {
     s32 a = 0xdeff4d;
     FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     a += (~(u32) func_ov002_020d3758 ==
@@ -53,7 +60,7 @@ void UnkStruct_ov002_021208d0::func_v10() {
     if (func_ov002_020d1cec_inline6(a)) {
         d = new CFieldContext();
     } else {
-        d = new UnkStruct_ov002_02120ab0();
+        d = new CFieldContextP();
     }
     d->func_ov002_020d3f9c();
     mUnk_14 = data_ov002_021260e0;
@@ -179,7 +186,7 @@ void UnkStruct_ov002_021208d0::func_v10() {
     m->mUnk_5e = data_020bd32c.func_0205c3a4_inline()->mUnk_2f << 8;
     m->mUnk_48 = (m->mUnk_54 << 16) | 0x20000000;
     m->mUnk_4c = (m->mUnk_54 << 16) | 0x30000000;
-    func_ov002_020d2f70(m, TRUE);
+    func_ov002_020d2f70((s32) m, TRUE);
 
     CFieldActorManage *n;
     CFieldActorManage *p;

@@ -14,7 +14,6 @@ class CActor;
 class CSignScene : public CScene {
 public:
     CSignScene();
-    void func_ov007_020d053c();
     s32 func_ov007_020d12a4();
     void func_ov007_020d1554();
     s32 func_ov007_020d1898(s32 a1);

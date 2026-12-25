@@ -23,7 +23,6 @@ struct Unkov020_020d04e4 {
 class CNameEntryScene : public CScene {
 public:
     CNameEntryScene();
-    void func_ov020_020d04e4();
     void func_ov020_020d1214();
     void func_ov020_020d13ec();
     s32 func_ov020_020d14cc();
@@ -39,6 +38,7 @@ public:
     virtual s32 func_v13();
     virtual void func_v7(s32 a1);
     virtual void func_v9();
+    virtual void func_v10();
     virtual void func_v12();
     void func_ov020_020d1d4c();
     void func_ov020_020d2100();
