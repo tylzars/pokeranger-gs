@@ -162,6 +162,7 @@ struct Unk02031304 {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 pad_14[6];
 };
 
 class CEnvEfParamPrim : public CEnvEffectBase {

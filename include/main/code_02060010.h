@@ -48,8 +48,7 @@ struct Unk02018354Y {
 
 struct Unk02019218B {
     /* 000 */ u8 pad_00[0x3d8];
-    /* 3d8 */ struct Unk0200ac1c mUnk_3d8;
-    /* 450 */ u8 pad_450[0xac8];
+    /* 3d8 */ struct Unk0200ac1c mUnk_3d8[24];
     /* f18 */ s32 mUnk_f18[24];
     /* f78 */ s32 mUnk_f78[63];
 };

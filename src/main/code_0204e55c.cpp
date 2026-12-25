@@ -195,7 +195,7 @@ static inline BOOL i_(u64 f, u64 m) {
     }
     return FALSE;
 }
-// non-matching: size
+
 void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     struct Unk020b99f8_2 *v1;
     s32 v2;
@@ -207,7 +207,6 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     Unk0204e9e8Z *v8;
     s32 v9;
     s32 v10;
-    s32 v11;
     Unk0204e9e8Z *v12;
     s32 v13;
     s32 v14;
@@ -227,9 +226,9 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     }
     v4 = &data_020b8838[v2];
     a0->mUnk_00 = a0->mUnk_00 & ~0x80;
+    v7 = -1;
     v5 = 0;
     v6 = (*&v4->mUnk_04 & 0x1000000000000ULL) != 0;
-    v7 = -1;
     if (v6 == 0) {
         v8 = (Unk0204e9e8Z *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
         v5 = v8->mUnk_0a - data_020b974c.mUnk_24;
@@ -258,19 +257,16 @@ void func_0204e9e8(struct Unk0204e9e8Y *a0) {
     if (v7 == -1) {
         return;
     }
-    v11 = a0->mUnk_50;
-    switch (v7 == v11) {
-        case 1:
-            if (a0->mUnk_54 == v5) {
-                return;
-            }
+    if (v7 == a0->mUnk_50 && (v7 != a0->mUnk_50 || a0->mUnk_54 == v5)) {
+        return;
     }
     a0->mUnk_00 = a0->mUnk_00 | 0x21;
     a0->mUnk_50 = v7;
     a0->mUnk_54 = v5;
+    void *text = &data_020aa770;
     if (v7 == 1) {
         func_0208cf44((void *) &a0->mUnk_0c,
-                      (const void *) (s32) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000112, 1));
+                      (const void *) (s32) func_0200918c(text, (struct Unk02026704Y *) 0x1000112, 1));
     } else {
         v12 = (Unk0204e9e8Z *) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
         func_0204e650((struct Unk0204e650Z *) a0, (char *) &a0->mUnk_0c, v12->mUnk_16, v12->mUnk_08, (u16) v5);

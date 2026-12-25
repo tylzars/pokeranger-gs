@@ -505,11 +505,10 @@ struct Unk0202be24C {
 extern const s16 data_0209be64[];
 extern const struct Unk0209bdb8 data_0209be8e;
 extern const struct Unk0209bdd8 data_0209bebc;
-extern s32 data_0209bee4[];
+extern const s32 data_0209bee4[];
 extern const s32 data_0209bf10[];
 extern const s32 data_0209bf3c[];
 
-// non-matching: regs, order
 void CEnvEffectLenzFlare::func_v27(s32 a1) {
     struct Unk0202be24 *a0 = (struct Unk0202be24 *) this;
     s32 v1;

@@ -58,7 +58,7 @@ public:
     /* 170 */ s32 mUnk_170;
     /* 174 */ struct Unk020366d0Z mUnk_174;
     /* 180 */ u8 pad_180[0xc];
-    /* 18c */ struct Unk020366d0Y mUnk_18c[1];
+    /* 18c */ struct Unk020366d0Y mUnk_18c[2];
 };
 
 class CEnvEffectPrimTriSurfaceWater : public CEnvEffectPrimTri {

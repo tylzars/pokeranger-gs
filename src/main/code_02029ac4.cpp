@@ -445,14 +445,11 @@ void CEnvEffectFlyBoost::func_v27(s32 a1) {
 
 extern const u16 data_0209bca8[];
 
-// non-matching: regs
 void CEnvEffectFlyBoost::func_v6() {
     s32 v1 __attribute__((aligned(4)));
-    struct Unk0202a830 *v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
     struct Unk0202a830 *v6;
+    s32 v5;
+    s32 v4;
     struct Unk0202a830 *v7;
 
     CEnvEffectBase::func_v6();
@@ -461,19 +458,16 @@ void CEnvEffectFlyBoost::func_v6() {
     mUnk_f8 = 0xc0;
     mUnk_fe = 0x46;
     mUnk_ec = 0x30;
-    mUnk_58 = 0x30;
+    mUnk_58 = mUnk_ec;
     mUnk_104 = (struct Unk0202a830 *) func_020010ec(mUnk_ec << 4, 4);
     mUnk_108 = (struct Unk0202a830W *) func_020010ec(mUnk_ec * 0x12, 4);
     mUnk_100 = 0xffff / mUnk_ec;
-    v1 = 0;
-    while (v1 < mUnk_ec) {
+    for (v1 = 0; v1 < mUnk_ec; v1++) {
         mUnk_104[v1].mUnk_00 = 0;
         mUnk_104[v1].mUnk_01 = 0;
         mUnk_104[v1].mUnk_0a = data_0209bca8[v1 % 4];
         mUnk_104[v1].mUnk_08 = 0x80;
-        v2 = &mUnk_104[v1];
-        v1++;
-        v2->mUnk_04 = mUnk_fe;
+        mUnk_104[v1].mUnk_04 = mUnk_fe;
     }
     v4 = 0;
     v5 = MATH_Rand16_i(&data_020c20bc, 0xc);

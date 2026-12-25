@@ -53,7 +53,7 @@ s32 data_020a4e28 = -1;
 
 // non-matching: order
 void func_02046a30(struct Unk02046a30Z *a0) {
-    s32 v1;
+    s32 v1 __attribute__((aligned(4)));
     UnkStruct_020422a4 *v2;
     struct Unk02046a30X **v3;
     struct Unk02046a30X **v4;

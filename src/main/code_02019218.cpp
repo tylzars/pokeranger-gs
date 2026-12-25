@@ -48,7 +48,7 @@ void func_02019218(struct Unk02019218 *a0, s32 a1, Unk0200ac1c *a2, s32 a3, s32 
     v3 = a5;
     v4 = a3;
     v5 = a6;
-    v6 = &v1->mUnk_3d8;
+    v6 = v1->mUnk_3d8;
     v7 = a7 << 5;
     v8 = 0;
     do {

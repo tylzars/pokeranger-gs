@@ -10675,3 +10675,24 @@ alias data_ov012_020d11d8 _ZTV15CSubMap002Scene 8
 alias data_ov013_020d11d8 _ZTV15CSubMap003Scene 8
 alias data_ov021_020d2718 _ZTV17CNameEntryUsScene 8
 alias data_ov022_020d0c18 _ZTV17CBossProduceScene 8
+
+alias data_020a1eb0 _ZTV21CBinaryFileLoadManage 8
+alias data_020a2e4c _ZTV11CMenuExtObj 8
+alias data_020a32ac _ZTV14CEnvEffectBase 8
+alias data_020a3474 _ZTV19CEnvEffectEncounter 8
+alias data_020a39c4 _ZTV21CEnvEffectGimickStorm 8
+alias data_020a3a3c _ZTV19CEnvEffMassPrimBase 8
+alias data_020a4b80 _ZTV10CCaptureBG 8
+alias data_020a7e8c _ZTV19CCommuFieldUpperMap 8
+alias data_020a8880 _ZTV18CPlayerMapLocation 8
+alias data_ov003_0211ab94 _ZTV16CCaptureParticle 8
+alias data_ov003_0211ae3c _ZTV25CCaptureUpperResultScreen 8
+alias data_ov003_0211b130 _ZTV27CCapturePichuSupportBigIcon 8
+alias data_ov003_0211b634 _ZTV18CCapturePokeAssist 8
+alias data_ov003_0211c240 _ZTV19CCaptureBeforeState 8
+alias data_ov023_020d929c _ZTV19CWaterPlayerControl 8
+alias data_ov023_020d92dc _ZTV11CWaterGauge 8
+alias data_ov023_020d9318 _ZTV21CWaterEnvEffectManage 8
+alias data_ov026_020e6544 _ZTV21CMultiPlayPartnerInfo 8
+alias data_ov026_020e65a0 _ZTV22CMultiPlayLevelUpScene 8
+alias data_ov026_020e6cdc _ZTV20CMultiPlayTradeScene 8
