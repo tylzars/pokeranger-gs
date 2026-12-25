@@ -25,6 +25,7 @@
 #include "code_02070dfc.h"
 #include "main/code_02003060.h"
 #include "main/code_02053fac.h"
+#include "fx_mtx44.h"
 
 struct Unkov023_020d33a0Z {
     /* 00 */ s32 pad_00[1];
@@ -198,7 +199,7 @@ static inline void s3a60(CWaterEnemyObject *a0, s32 x, s32 y) {
     a0->mUnk_b0.mUnk_18 = y;
 }
 static inline s32 m3a60(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return FX_Mul(a, b);
 }
 
 void func_ov023_020d3a60(CWaterEnemyObject *a0) {
@@ -232,8 +233,8 @@ void func_ov023_020d3a60(CWaterEnemyObject *a0) {
     v5 = a0->mUnk_714;
     v6 = FX_SinCosTable_[v3];
     v7 = a0->mUnk_718;
-    v8 = (s32) (((s64) v4 * v5 + 0x800) >> 12);
-    v9 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
+    v8 = FX_Mul(v4, v5);
+    v9 = FX_Mul(v6, v7);
     v10 = FX_Atan2Idx(a0->mUnk_210 - a0->mUnk_204.mUnk_04, a0->mUnk_20c - a0->mUnk_204.mUnk_00) >> 4 << 1;
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
     v14 = a0->mUnk_204.mUnk_00;
@@ -299,7 +300,7 @@ void CWaterEnemyObject::func_ov023_020d3bcc() {
     Unk020031ac v1 = *func_v11();
 
     mUnk_71c += mUnk_71e;
-    v1.mUnk_00 = mUnk_204.mUnk_00 + MUL_FIXED12_ROUNDED(mUnk_714, FX_SinCosTable_[(mUnk_71c >> 4) * 2]);
+    v1.mUnk_00 = mUnk_204.mUnk_00 + FX_Mul(mUnk_714, FX_SinCosTable_[(mUnk_71c >> 4) * 2]);
     v1.mUnk_04 += mUnk_1f0;
     mUnk_b0.func_ov025_020d1a34_inline(&v1);
 }

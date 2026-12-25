@@ -20,6 +20,7 @@
 #include "ov002/code_020ebfe0.h"
 #include "main/code_0201071c.h"
 #include "ov002/code_020d6408.h"
+#include "fx_mtx44.h"
 
 CFieldTargetObject::CFieldTargetObject()
     : mUnk_818(0), mUnk_81c(0), mUnk_830(0), mUnk_834(0), mUnk_838(0), mUnk_83c(0), mUnk_850(0), mUnk_854(0),
@@ -172,9 +173,9 @@ void CFieldTargetObject::func_ov002_020edf6c(s32 a1, s32 a2, s32 a3, s32 a4, s32
     s32 w;
     s32 x;
     s32 h = a4 << 0xc;
-    y = func_v11()->mUnk_04 + (a2 << 0xc) - MUL_FIXED12_ROUNDED(h, 0x800);
+    y = func_v11()->mUnk_04 + (a2 << 0xc) - FX_Mul(h, 0x800);
     w = a3 << 0xc;
-    x = func_v11()->mUnk_00 + (a1 << 0xc) - MUL_FIXED12_ROUNDED(w, 0x800);
+    x = func_v11()->mUnk_00 + (a1 << 0xc) - FX_Mul(w, 0x800);
 
     mUnk_820.mUnk_00 = x;
     mUnk_820.mUnk_04 = y;

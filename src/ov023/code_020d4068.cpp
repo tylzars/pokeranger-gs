@@ -20,6 +20,7 @@
 #include "main/code_02022000.h"
 #include "unk_virtuals.h"
 #include "main/code_0205167c.h"
+#include "fx_mtx44.h"
 
 struct Unkov023_020d0690V *data_ov023_020d9460;
 
@@ -443,9 +444,9 @@ void CWaterShotObject::func_ov023_020d4798() {
     } else {
         v4 = mUnk_298.mUnk_04 - mUnk_284.mUnk_04;
         v5 = mUnk_298.mUnk_00 - mUnk_284.mUnk_00;
-        v6 = FX_Sqrt((s32) (((s64) v5 * v5 + 0x800) >> 12) + (s32) (((s64) v4 * v4 + 0x800) >> 12));
+        v6 = FX_Sqrt(FX_Mul(v5, v5) + FX_Mul(v4, v4));
         v7 = FX_SinCosTable_[((u16) ((mUnk_278 << 0xf) / (mUnk_294 << 1)) >> 4) * 2];
-        v8 = (s32) (((s64) v7 * v6 + 0x800) >> 12);
+        v8 = FX_Mul(v7, v6);
         v9 = (s64) v5 * v8;
         v2 = mUnk_284.mUnk_00 + (s32) ((v9 / (s64) v6));
         v10 = (s64) v4 * v8;
@@ -491,8 +492,7 @@ void CWaterShotObject::func_ov023_020d4968() {
     sp0.mUnk_04 = t1;
     sp0.mUnk_00 = t0;
     mUnk_280 = mUnk_280 + mUnk_2a0->mUnk_24;
-    sp0.mUnk_00 =
-        mUnk_284.mUnk_00 + (s32) (((s64) mUnk_2a0->mUnk_20 * FX_SinCosTable_[(mUnk_280 >> 4) * 2] + 0x800) >> 12);
+    sp0.mUnk_00 = mUnk_284.mUnk_00 + FX_Mul(mUnk_2a0->mUnk_20, FX_SinCosTable_[(mUnk_280 >> 4) * 2]);
     sp0.mUnk_04 = sp0.mUnk_04 + mUnk_290;
     func_v10(&sp0);
     ((CWaterShotObject *) this)->func_ov023_020d4bf4();

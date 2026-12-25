@@ -21,6 +21,7 @@
 #include "code_02070dfc.h"
 #include "main/code_02023108.h"
 #include "ov002/code_020d2f50.h"
+#include "fx_mtx44.h"
 
 const s16 data_ov002_0211fae2[3] = {3, 4, 4};
 const s16 data_ov002_0211fadc[3] = {0x14, 0, 0x14};
@@ -99,8 +100,8 @@ s32 CFieldTargetObjectSpout::func_ov002_020f3dc4(CFieldContext *a1) {
     v5 = v3->mUnk_04 - v2->mUnk_04;
     v6 = func_v11();
     Unkov002_020f3dc4Pt q;
-    q.x = v6->mUnk_00 + (MUL_FIXED12_ROUNDED(mUnk_934, v4) + MUL_FIXED12_ROUNDED(mUnk_93c, v5));
-    q.y = v6->mUnk_04 + (MUL_FIXED12_ROUNDED(mUnk_938, v4) + MUL_FIXED12_ROUNDED(mUnk_940, v5));
+    q.x = v6->mUnk_00 + (FX_Mul(mUnk_934, v4) + FX_Mul(mUnk_93c, v5));
+    q.y = v6->mUnk_04 + (FX_Mul(mUnk_938, v4) + FX_Mul(mUnk_940, v5));
     s32 v13 = func_ov002_020f3dc4_inline(&mUnk_820.mUnk_00, q);
     if (v13 != 0) {
         v14 = func_v11();

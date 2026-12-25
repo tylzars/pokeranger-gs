@@ -26,6 +26,7 @@
 #include "main/code_0205b768.h"
 #include "main/code_0200148c.h"
 #include "gx_inlines.h"
+#include "fx_mtx44.h"
 
 void func_ov026_020d787c(CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     Unk020bd32c *v1;
@@ -77,7 +78,7 @@ void func_ov026_020d787c(CMultiPlayPartnerInfo *a0, s32 a1, s32 a2, s32 a3, s32 
     v7 = (struct Unk02042074 *) func_02042074(data_020b7ca4, func_02041f84((u16) a1, 7));
     v8 = func_ov026_020d7d48((struct Unkov026_020d7d48 *) v6, a4);
     v9 = v7->mUnk_04 << 4;
-    v10 = (s32) (((s64) (v8 << 7) * v9 + 0x800) >> 12) >> 0xc;
+    v10 = FX_Mul(v8 << 7, v9) >> 0xc;
     if (v10 < 0 || v10 >= 0x3e8) {
         v10 = 0x3e7;
     }
@@ -125,7 +126,7 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7c08() {
     v4 = (struct Unk02042074 *) func_02042074(data_020b7ca4, func_02041f84((u16) v1, 7));
     v5 = func_ov026_020d7d48(v3, data_020bd32c.func_0205e138(v2)) << 7;
     v6 = v4->mUnk_04 << 4;
-    v7 = (s32) (((s64) v5 * v6 + 0x800) >> 12) >> 0xc;
+    v7 = FX_Mul(v5, v6) >> 0xc;
     if (v7 >= 0 && v7 < 0x3e8) {
         return v7;
     }

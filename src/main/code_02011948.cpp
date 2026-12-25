@@ -1,6 +1,7 @@
 #include "main/code_02011948.h"
 #include "code_020792f0.h"
 #include "main/code_02012314.h"
+#include "fx_mtx44.h"
 
 static inline s32 func_02011948_inline(struct Unk02012214 *a0) {
     return func_0201238c(a0, a0->mUnk_14, (s16 *) a0->mUnk_04);
@@ -64,22 +65,22 @@ s32 func_02011948(struct Unk02012214 *a0, s32 a1, s32 a2) {
             a0->mUnk_1c = v6 - a1;
             v10 = MUL_FIXED12_ROUNDED(v7, v7);
             if (a0->mUnk_30 != 0) {
-                a0->mUnk_24 += MUL_FIXED12_ROUNDED(a0->mUnk_30, a1) + MUL_FIXED12_ROUNDED(a0->mUnk_3c, v10);
+                a0->mUnk_24 += MUL_FIXED12_ROUNDED(a0->mUnk_30, a1) + FX_Mul(a0->mUnk_3c, v10);
             }
             if (a0->mUnk_34 != 0) {
-                a0->mUnk_28 += MUL_FIXED12_ROUNDED(a0->mUnk_34, a1) + MUL_FIXED12_ROUNDED(a0->mUnk_40, v10);
+                a0->mUnk_28 += FX_Mul(a0->mUnk_34, a1) + FX_Mul(a0->mUnk_40, v10);
             }
             if (a0->mUnk_38 != 0) {
-                a0->mUnk_2c += MUL_FIXED12_ROUNDED(a0->mUnk_38, a1) + MUL_FIXED12_ROUNDED(a0->mUnk_44, v10);
+                a0->mUnk_2c += FX_Mul(a0->mUnk_38, a1) + FX_Mul(a0->mUnk_44, v10);
             }
             if (a0->mUnk_3c != 0) {
-                a0->mUnk_30 += MUL_FIXED12_ROUNDED(a0->mUnk_3c, a1);
+                a0->mUnk_30 += FX_Mul(a0->mUnk_3c, a1);
             }
             if (a0->mUnk_40 != 0) {
-                a0->mUnk_34 += MUL_FIXED12_ROUNDED(a0->mUnk_40, a1);
+                a0->mUnk_34 += FX_Mul(a0->mUnk_40, a1);
             }
             if (a0->mUnk_44 != 0) {
-                a0->mUnk_38 += MUL_FIXED12_ROUNDED(a0->mUnk_44, a1);
+                a0->mUnk_38 += FX_Mul(a0->mUnk_44, a1);
             }
             v26 = (v6 >> 0xc) - (a0->mUnk_1c >> 0xc);
             if (a0->mUnk_4c != 0 && v26 != 0) {

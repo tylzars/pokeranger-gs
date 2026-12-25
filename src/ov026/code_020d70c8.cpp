@@ -13,6 +13,7 @@
 #include "main/code_02019218.h"
 #include "main/code_0205dd9c.h"
 #include "main/code_0205ea50.h"
+#include "fx_mtx44.h"
 
 void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
     mUnk_04->func_02016878(1, 2, 0);
@@ -81,7 +82,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
         void *l = data_020bd4c0.func_0205f578(e);
         struct Unk02042074 *m = (struct Unk02042074 *) func_02042074(data_020b7ca4, func_02041f84((u16) a2, 7));
         s32 n = func_ov026_020d7d48((struct Unkov026_020d7d48 *) l, k);
-        s32 t = MUL_FIXED12_ROUNDED(n << 7, m->mUnk_04 << 4) >> 12;
+        s32 t = FX_Mul(n << 7, m->mUnk_04 << 4) >> 12;
         if (t < 0 || t >= 1000) {
             t = 999;
         }

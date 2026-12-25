@@ -16,6 +16,7 @@
 #include "model_texture_bind.h"
 #include "unk_virtuals.h"
 #include "registers.h"
+#include "fx_mtx44.h"
 
 extern "C" s32 func_02072b8c(s32 a0);
 extern "C" s32 func_02072c5c(s32 a0, s32 a1);
@@ -60,7 +61,7 @@ s32 func_0206756c(s32 *a0) {
     v2 = *a0;
     v3 = (0x7fff & (u16) ((data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08) >> 0x10)) >> 3;
     data_020c20bc.mUnk_00 = (data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08);
-    return (s32) (((s64) v3 * v2 + 0x800) >> 12) - (v2 >> 1);
+    return FX_Mul(v3, v2) - (v2 >> 1);
 }
 
 void func_020675bc(s32 *a0) {
@@ -83,7 +84,7 @@ s32 func_02067608(s32 *a0) {
     s32 v1;
 
     v1 = *a0;
-    return (s32) ((((s64) v1 * 0x394cd) + 0x800) >> 12);
+    return FX_Mul(v1, 0x394cd);
 }
 
 void func_02067634(s32 *a0) {

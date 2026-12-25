@@ -15,6 +15,7 @@
 #include "main/code_0200ce30.h"
 #include "g3_inlines.h"
 #include "gx_inlines.h"
+#include "fx_mtx44.h"
 
 static inline void func_ov028_020d7cac_inline(s16 a0, s16 a1, s16 a2) {
     reg_G3_VTX_16 = (u16) a0 | (u16) a1 << 0x10;
@@ -27,7 +28,7 @@ static inline void func_ov028_020d7cac_inline2(s16 a0, s16 a1) {
 }
 
 static inline s32 func_ov028_020d7cac_inline3(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 0xc);
+    return FX_Mul(a0, a1);
 }
 
 static inline s32 func_ov028_020d7cac_inline4(s32 a0, s32 a1) {

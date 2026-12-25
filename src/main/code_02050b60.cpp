@@ -4,6 +4,7 @@
 #include "main/code_02011414.h"
 #include "main/code_0205167c.h"
 #include "unk_virtuals.h"
+#include "fx_mtx44.h"
 
 void CActorEffect::func_02050b60() {
     mUnk_1e6 = 0;
@@ -211,7 +212,7 @@ void func_02050c00(struct Unk02050bd8_2 *a0, s32 a1) {
     }
     v13 = a0->mUnk_1f4;
     v14 = a0->mUnk_1f8;
-    v15 = (s32) (((s64) v13 * v14 + 0x800) >> 12);
+    v15 = FX_Mul(v13, v14);
     a0->mUnk_160 = v15;
     a0->mUnk_164 = v15;
 }

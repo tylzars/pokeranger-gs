@@ -9,6 +9,7 @@
 #include "ov003/code_0210046c.h"
 #include "ov003/code_02102428.h"
 #include "main/code_0200ce30.h"
+#include "fx_mtx44.h"
 
 void CSkyActor::CDrawPers::func_v3(IDrawableListener *param_1) {
     CActor::CDrawImp *v1;
@@ -444,7 +445,7 @@ void CSkyShadow::func_v2(s32 a1) {
         v7 = v5 * ((v6 >> 1) - v6);
         v8 = v6 + v7 / 0xc0;
         v9 = mUnk_214;
-        v10 = (s32) (((s64) v8 * v9 + 0x800) >> 12);
+        v10 = FX_Mul(v8, v9);
         mUnk_148.mUnk_18 = v10;
         mUnk_148.mUnk_1c = v10;
         v11 = data_ov003_02123148->mUnk_e54->mUnk_18;

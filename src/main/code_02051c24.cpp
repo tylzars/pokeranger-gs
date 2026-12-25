@@ -15,6 +15,7 @@
 #include "main/code_02010000.h"
 #include "code_02094ec4.h"
 #include "fixed_arctangent.h"
+#include "fx_mtx44.h"
 
 static inline void func_02051c24_inline(CActorEffect *a0, const u16 &a1) {
     if (a0->mUnk_240 != 0) {
@@ -100,7 +101,7 @@ void CActorEffect::func_02051c24() {
             b16.mUnk_00 = v1->mUnk_00;
             b16.mUnk_04 = v2;
             func_02013af8((struct Unk02013730 *) &mUnk_b0, (struct Unk02013af8B *) &b16, mUnk_1fc,
-                          MUL_FIXED12_ROUNDED(mUnk_1fc, v1->mUnk_14), v1->mUnk_18, v1->mUnk_1a);
+                          FX_Mul(mUnk_1fc, v1->mUnk_14), v1->mUnk_18, v1->mUnk_1a);
             break;
         }
         case 10:

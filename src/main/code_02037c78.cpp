@@ -9,6 +9,7 @@
 #include "main/code_0202f9c8.h"
 #include "main/code_0203068c.h"
 #include "matrix_4x3_basic_2.h"
+#include "fx_mtx44.h"
 
 const struct Unk0209bdb8 data_0209c206 = {2, {0, 0}, 4096, -128, 0};
 
@@ -34,9 +35,9 @@ void func_02037c78(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     v2 = a1->mUnk_54;
     v3 = FX_SinCosTable_[v1];
     v4 = FX_SinCosTable_[v1 + 1];
-    a1->mUnk_10 = MUL_FIXED12_ROUNDED(v2, v3);
+    a1->mUnk_10 = FX_Mul(v2, v3);
     v5 = a1->mUnk_54;
-    a1->mUnk_14 = MUL_FIXED12_ROUNDED(v5, v4);
+    a1->mUnk_14 = FX_Mul(v5, v4);
     v8 = 0;
     func_02037c78_inline((Unk020031ac *) &a2->mUnk_38, a1, *(Unk020031ac *) &a1->mUnk_10, a1->mUnk_3c);
     a1->mUnk_46 = a1->mUnk_46 + a1->mUnk_64;
@@ -98,9 +99,9 @@ s32 func_02037f34(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk020
     v2 = a1->mUnk_54;
     v3 = FX_SinCosTable_[v1];
     v4 = FX_SinCosTable_[v1 + 1];
-    a1->mUnk_10 = MUL_FIXED12_ROUNDED(v2, v3);
+    a1->mUnk_10 = FX_Mul(v2, v3);
     v5 = a1->mUnk_54;
-    a1->mUnk_14 = MUL_FIXED12_ROUNDED(v5, v4);
+    a1->mUnk_14 = FX_Mul(v5, v4);
     v8 = 0;
     func_02037c78_inline((Unk020031ac *) &a2->mUnk_38, a1, *(Unk020031ac *) &a1->mUnk_10, a1->mUnk_3c);
     a1->mUnk_46 = a1->mUnk_46 + a1->mUnk_64;
@@ -141,9 +142,9 @@ void func_0203812c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     v2 = a1->mUnk_54;
     v3 = FX_SinCosTable_[v1];
     v4 = FX_SinCosTable_[v1 + 1];
-    a1->mUnk_10 = MUL_FIXED12_ROUNDED(v2, v3);
+    a1->mUnk_10 = FX_Mul(v2, v3);
     v5 = a1->mUnk_54;
-    a1->mUnk_14 = MUL_FIXED12_ROUNDED(v5, v4);
+    a1->mUnk_14 = FX_Mul(v5, v4);
     func_02037c78_inline((Unk020031ac *) &a2->mUnk_38, a1, *(Unk020031ac *) &a1->mUnk_10, a1->mUnk_3c);
     a1->mUnk_46 = a1->mUnk_46 + a1->mUnk_64;
     v12 = a1->mUnk_48;
@@ -188,9 +189,9 @@ void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         v2 = a1->mUnk_54;
         v3 = FX_SinCosTable_[v1];
         v5 = FX_SinCosTable_[v1 + 1];
-        a1->mUnk_10 = MUL_FIXED12_ROUNDED(v2, v3);
+        a1->mUnk_10 = FX_Mul(v2, v3);
         v6 = a1->mUnk_54;
-        a1->mUnk_14 = MUL_FIXED12_ROUNDED(v6, v5);
+        a1->mUnk_14 = FX_Mul(v6, v5);
         func_02037c78_inline((Unk020031ac *) &a2->mUnk_38, a1, *(Unk020031ac *) &a1->mUnk_10, a1->mUnk_3c);
         a2->mUnk_30 = FX_SinCosTable_[a1->mUnk_44 >> 4 << 1];
         a2->mUnk_34 = FX_SinCosTable_[(a1->mUnk_44 >> 4 << 1) + 1];
@@ -226,10 +227,10 @@ void func_020382f0(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
             v24 = a1->mUnk_54;
             v25 = FX_SinCosTable_[v23];
             v26 = &a2->mUnk_98;
-            a1->mUnk_10 = MUL_FIXED12_ROUNDED(v24, v25);
+            a1->mUnk_10 = FX_Mul(v24, v25);
             v28 = a1->mUnk_54;
             v29 = FX_SinCosTable_[v23 + 1];
-            a1->mUnk_14 = MUL_FIXED12_ROUNDED(v28, v29);
+            a1->mUnk_14 = FX_Mul(v28, v29);
             func_02030dc8((struct Unk0209bdb8 *) &data_0209c206, v26);
             func_020305c4(a0->mUnk_114, &a2->mUnk_58);
         }

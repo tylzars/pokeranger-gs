@@ -2,6 +2,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_02011414.h"
 #include "main/code_02012fe8.h"
+#include "fx_mtx44.h"
 
 static inline s32 func_0205103c_inline5(u16 a) {
     return ((const s16 *) FX_SinCosTable_)[(a >> 4) * 2];
@@ -23,15 +24,15 @@ static inline BOOL func_0205103c_inline2(struct Unk0205103c *a) {
 
 static inline void func_0205103c_inline3(struct Unk0205103c *a, u16 b, s32 c) {
     s32 d = func_0205103c_inline6(b);
-    a->mUnk_210.mUnk_00 = a->mUnk_208.mUnk_00 + MUL_FIXED12_ROUNDED(d, c);
+    a->mUnk_210.mUnk_00 = a->mUnk_208.mUnk_00 + FX_Mul(d, c);
     d = func_0205103c_inline5(b);
-    a->mUnk_210.mUnk_04 = a->mUnk_208.mUnk_04 + MUL_FIXED12_ROUNDED(d, c);
+    a->mUnk_210.mUnk_04 = a->mUnk_208.mUnk_04 + FX_Mul(d, c);
 }
 
 static inline void func_0205103c_inline4(CActorEffect *a, struct Unk0205103c *b, u16 c, s32 d) {
     s32 e = func_0205103c_inline6(c);
     s32 f = func_0205103c_inline5(c);
-    a->func_v9(b->mUnk_200.mUnk_00 + MUL_FIXED12_ROUNDED(e, d), b->mUnk_200.mUnk_04 + MUL_FIXED12_ROUNDED(f, d));
+    a->func_v9(b->mUnk_200.mUnk_00 + FX_Mul(e, d), b->mUnk_200.mUnk_04 + FX_Mul(f, d));
 }
 
 void CActorEffect::func_v25() {
@@ -80,7 +81,7 @@ void CActorEffect::func_v25() {
                     a->mUnk_1fc = a->mUnk_224_E.mUnk_0c;
                 }
                 s32 b = a->mUnk_1fc;
-                s32 c = MUL_FIXED12_ROUNDED(b, a->mUnk_224_E.mUnk_14);
+                s32 c = FX_Mul(b, a->mUnk_224_E.mUnk_14);
                 a->mUnk_dc = b;
                 a->mUnk_e0 = c;
             }
@@ -89,12 +90,12 @@ void CActorEffect::func_v25() {
             struct Unk0205103cF *b = &a->mUnk_224_F;
             b->mUnk_04 += b->mUnk_08;
             s32 c = func_0205103c_inline6(b->mUnk_0c);
-            a->mUnk_200.mUnk_00 += MUL_FIXED12_ROUNDED(c, a->mUnk_1f0);
+            a->mUnk_200.mUnk_00 += FX_Mul(c, a->mUnk_1f0);
             c = func_0205103c_inline5(b->mUnk_0c);
-            a->mUnk_200.mUnk_04 += MUL_FIXED12_ROUNDED(c, a->mUnk_1f0);
+            a->mUnk_200.mUnk_04 += FX_Mul(c, a->mUnk_1f0);
             a->mUnk_1ea += b->mUnk_0e;
             c = func_0205103c_inline5(a->mUnk_1ea);
-            func_0205103c_inline4(this, a, b->mUnk_0c + 0x4000, MUL_FIXED12_ROUNDED(c, b->mUnk_04));
+            func_0205103c_inline4(this, a, b->mUnk_0c + 0x4000, FX_Mul(c, b->mUnk_04));
             break;
         }
     }

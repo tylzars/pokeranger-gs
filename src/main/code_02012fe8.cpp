@@ -7,6 +7,7 @@
 #include "main/code_02011414.h"
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
+#include "fx_mtx44.h"
 
 extern "C" void func_02074bb4(struct Unk02013018V *a0);
 extern "C" void func_02074da0(struct Unk02013018V *a0, s16 a1, s16 a2, s32 a3);
@@ -308,7 +309,7 @@ static inline s16 FX_SinIdx(s32 idx) {
     return FX_SinCosTable_[(idx >> 4) << 1];
 }
 static inline s32 FX_MulRounded(s32 a, s32 b) {
-    return MUL_FIXED12_ROUNDED(a, b);
+    return FX_Mul(a, b);
 }
 static inline s32 LerpClamped(s32 from, s32 to, s32 t, s32 max) {
     if (t > 0) {
@@ -316,7 +317,7 @@ static inline s32 LerpClamped(s32 from, s32 to, s32 t, s32 max) {
             from = to;
         } else {
             s32 d = to - from;
-            from += (s32) (((s64) MUL_FIXED12_ROUNDED(d, t << 0xc) << 0xc) / (max << 0xc));
+            from += (s32) (((s64) FX_Mul(d, t << 0xc) << 0xc) / (max << 0xc));
         }
     }
     return from;
@@ -397,8 +398,8 @@ void func_02013a88(void *a0, s32 a1, s32 a2) {
     s32 v4 = FX_SinCosTable_[(v2 << 1) + 1];
 
     v1->mUnk_00 = 3;
-    v1->mUnk_1c = MUL_FIXED12_ROUNDED(v4, a2);
-    v1->mUnk_20 = MUL_FIXED12_ROUNDED(v3, a2);
+    v1->mUnk_1c = FX_Mul(v4, a2);
+    v1->mUnk_20 = FX_Mul(v3, a2);
     v1->mUnk_38 = 0;
     v1->mUnk_3c = 0;
 }

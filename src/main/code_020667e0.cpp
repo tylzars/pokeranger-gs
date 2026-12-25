@@ -3,6 +3,7 @@
 #include "main/code_02012fe8.h"
 #include "main/code_020646d4.h"
 #include "main/code_02066778.h"
+#include "fx_mtx44.h"
 
 extern "C" s32 func_02065a80(void *a0, s32 a1);
 
@@ -79,7 +80,7 @@ s32 func_02067434(struct Unk02067730 *a0) {
 
     v1 = (s32) (a0->mUnk_00);
     v2 = (s32) a0->mUnk_04;
-    return (s32) (((s64) v1 * v2 + 0x800) >> 12);
+    return FX_Mul(v1, v2);
 }
 
 void func_02067454(struct Unk02067730 *a0) {

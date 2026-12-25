@@ -10,6 +10,7 @@
 #include "main/code_02037c78.h"
 #include "matrix_4x3_basic_2.h"
 #include "main/code_02023f64.h"
+#include "fx_mtx44.h"
 
 const struct Unk0209bdb8 data_0209c1ca = {2, {0, 0}, 0x1000, -512, 0};
 
@@ -187,8 +188,8 @@ void func_02038bcc(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_00 = a1->mUnk_08;
         a1->mUnk_04 = a1->mUnk_0c;
         s32 idx = a1->mUnk_46 >> 4 << 1;
-        a1->mUnk_10 = (s32) (((s64) a1->mUnk_54 * FX_SinCosTable_[idx] + 0x800) >> 12);
-        a1->mUnk_14 = (s32) (((s64) a1->mUnk_54 * FX_SinCosTable_[idx + 1] + 0x800) >> 12);
+        a1->mUnk_10 = FX_Mul(a1->mUnk_54, FX_SinCosTable_[idx]);
+        a1->mUnk_14 = FX_Mul(a1->mUnk_54, FX_SinCosTable_[idx + 1]);
 
         struct Unk020031ac pos = *(struct Unk020031ac *) &a1->mUnk_10;
         u8 mtx[48];
@@ -268,8 +269,8 @@ void func_02038f5c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         a1->mUnk_00 = a1->mUnk_08;
         a1->mUnk_04 = a1->mUnk_0c;
         s32 idx = a1->mUnk_46 >> 4 << 1;
-        a1->mUnk_10 = (s32) (((s64) a1->mUnk_54 * FX_SinCosTable_[idx] + 0x800) >> 12);
-        a1->mUnk_14 = (s32) (((s64) a1->mUnk_54 * FX_SinCosTable_[idx + 1] + 0x800) >> 12);
+        a1->mUnk_10 = FX_Mul(a1->mUnk_54, FX_SinCosTable_[idx]);
+        a1->mUnk_14 = FX_Mul(a1->mUnk_54, FX_SinCosTable_[idx + 1]);
 
         struct Unk020031ac pos = *(struct Unk020031ac *) &a1->mUnk_10;
         u8 mtx[48];

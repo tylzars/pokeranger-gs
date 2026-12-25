@@ -6,6 +6,7 @@
 #include "main/code_0202b3ec.h"
 #include "main/code_0202bfd0.h"
 #include "main/code_02023f64.h"
+#include "fx_mtx44.h"
 
 const struct Unk0209bdb8 data_0209c01c = {0, {0, 0}, 0, 0, 0};
 const u16 data_0209c026[10] = {1, 4, 8, 0x10, 0x20, 0x30, 0x40, 0x40, 0x60, 0x80};
@@ -18,7 +19,7 @@ const struct Unk0209c03a data_0209c076[7] = {{2, {0, 0, 0, 0x10}, 0, 0x1000}, {2
                                              {2, {0, 0, 0, 0x10}, -32, 0}};
 
 static inline s32 FX_Mul_i(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return FX_Mul(a, b);
 }
 static inline s32 FX_Div_i(s32 a, s32 b) {
     return (s32) (((s64) a << 12) / b);
@@ -313,7 +314,7 @@ void func_02030cc8(s32 a0, struct Unk02030ad0B *a1) {
     func_02030dc8((struct Unk0209bdb8 *) &data_0209c01c, a1);
     a1->mUnk_08 = a0 << 0xc;
     v1 = a1->mUnk_08;
-    a1->mUnk_04 = (s32) ((((s64) v1 * 0x1f000) + 0x800) >> 12) >> 0xc;
+    a1->mUnk_04 = FX_Mul(v1, 0x1f000) >> 0xc;
     v2 = a1->mUnk_04;
     if (v2 <= 0x1f && v2 != 0) {
         return;
@@ -344,7 +345,7 @@ void func_02030dc8(struct Unk0209bdb8 *a0, struct Unk02030ad0B *a1) {
     a1->mUnk_06 = a0->mUnk_08;
     a1->mUnk_02 = 0;
     v1 = a1->mUnk_08;
-    a1->mUnk_04 = (s32) ((((s64) v1 * 0x1f000) + 0x800) >> 12) >> 0xc;
+    a1->mUnk_04 = FX_Mul(v1, 0x1f000) >> 0xc;
     v2 = a1->mUnk_04;
     if (v2 <= 0x1f && v2 != 0) {
         return;
@@ -412,7 +413,7 @@ s32 func_02030e3c(struct Unk02030ad0B *a0, s32 a1) {
     if (a0->mUnk_08 <= 0 && a1 == 0) {
         a0->mUnk_08 = 1;
     }
-    a0->mUnk_04 = (s32) ((((s64) a0->mUnk_08 * 0x1f000) + 0x800) >> 12) >> 0xc;
+    a0->mUnk_04 = FX_Mul(a0->mUnk_08, 0x1f000) >> 0xc;
     if (a0->mUnk_04 > 0x1f || a0->mUnk_04 == 0) {
         if (a1 == 1) {
             a0->mUnk_04 = 0;
@@ -513,7 +514,7 @@ void func_02031234(struct Unk02031234 *a0, struct Unk02031234B *a1, struct Unk02
     s32 v4;
 
     v1 = a3 / 2 << 0xc;
-    a0->mUnk_0c = (s32) (((s64) v1 * a4 + 0x800) >> 12);
+    a0->mUnk_0c = FX_Mul(v1, a4);
     v2 = a3 << 0xc;
     a0->mUnk_1c = a1->mUnk_00;
     a0->mUnk_20 = a1->mUnk_04;

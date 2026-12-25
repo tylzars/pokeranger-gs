@@ -21,6 +21,7 @@
 #include "ov003/code_02102428.h"
 #include "registers.h"
 #include "ov003/code_02103d64.h"
+#include "fx_mtx44.h"
 
 void func_ov003_02112084(CSkyShotObjectManage *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     UnkStruct_02112084 *v1;
@@ -244,7 +245,7 @@ void func_ov003_02112390(CSkyShotObject *a0) {
             v5 = -v5;
         }
         s32 v7 = v6 / (v5 >> 0xc);
-        v3 = (s32) (((s64) v3 * v7 + 0x800) >> 12);
+        v3 = FX_Mul(v3, v7);
         a0->mUnk_2a4.mUnk_214 = v3;
     }
     a0->mUnk_148.mUnk_18 = v3;
@@ -260,7 +261,7 @@ void func_ov003_02112390(CSkyShotObject *a0) {
         if (v8 < 0) {
             v8 = -v8;
         }
-        if (v8 <= 0x400000 && func_ov003_021127bc(a0, (s32) (((s64) v3 * a0->mUnk_1f4 + 0x800) >> 12) + 0x20000) != 1) {
+        if (v8 <= 0x400000 && func_ov003_021127bc(a0, FX_Mul(v3, a0->mUnk_1f4) + 0x20000) != 1) {
             return;
         }
     }

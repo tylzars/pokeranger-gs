@@ -25,6 +25,7 @@
 #include "ov016/code_020d00c0_ov016.h"
 #include "ov020/code_020d11f0.h"
 #include "g3_inlines.h"
+#include "fx_mtx44.h"
 
 s32 data_020a4750 = -1;
 s32 data_020b6d10;
@@ -410,15 +411,14 @@ s32 CFieldCaptureLine::func_0203eb9c(s32 a1, s32 a2) {
     if (v3 < 0) {
         v3 = -v3;
     }
-    if (MUL_FIXED12_ROUNDED(v2, v2) + MUL_FIXED12_ROUNDED(v3, v3) >= 0x40000) {
+    if (FX_Mul(v2, v2) + FX_Mul(v3, v3) >= 0x40000) {
         v4 = func_02003108(v2, v3);
         v5 = ((s64) (a1 - v1.mUnk_00) << 12) / v4;
         v6 = ((s64) (a2 - v1.mUnk_04) << 12) / v4;
         v7 = (s32) (((s64) v4 << 12) / 0x8000) >> 12;
         for (v8 = 0; v8 < v7; v8++) {
             func_0203f0bc(&v1);
-            if (func_0203eadc(v1.mUnk_00 + MUL_FIXED12_ROUNDED(v5, 0x8000),
-                              v1.mUnk_04 + MUL_FIXED12_ROUNDED(v6, 0x8000)) == 0) {
+            if (func_0203eadc(v1.mUnk_00 + FX_Mul(v5, 0x8000), v1.mUnk_04 + FX_Mul(v6, 0x8000)) == 0) {
                 return 0;
             }
         }

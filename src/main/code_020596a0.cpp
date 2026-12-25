@@ -1,4 +1,5 @@
 #include "main/code_020596a0.h"
+#include "fx_mtx44.h"
 
 void CPlayerGauge::func_020596a0() {
     if (mUnk_1610 == 0) {
@@ -108,7 +109,7 @@ void CPlayerGauge::func_020596a0() {
             }
             case 1: {
                 s32 x = mUnk_1668.mUnk_00;
-                s32 y = mUnk_1668.mUnk_04 - (s32) (((s64) mUnk_1658.mUnk_04 * 0x1800 + 0x800) >> 12);
+                s32 y = mUnk_1668.mUnk_04 - FX_Mul(mUnk_1658.mUnk_04, 0x1800);
                 p->mUnk_510 = x;
                 p->mUnk_514 = y;
                 break;

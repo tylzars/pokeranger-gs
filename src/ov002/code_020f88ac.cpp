@@ -1,5 +1,6 @@
 #include "ov002/code_020f88ac.h"
 #include "ov002/code_020d6408.h"
+#include "fx_mtx44.h"
 
 static inline s32 func_ov002_020f88ac_inline(s32 a, s32 b) {
     return (s32) (((s64) a << 12) / b);
@@ -30,7 +31,7 @@ static inline void func_ov002_020f88ac_inline7(Unk020031ac &c, const Unk020031ac
 }
 
 static inline s32 func_ov002_020f88ac_inline8(s32 a, s32 b, s32 c, s32 d) {
-    return MUL_FIXED12_ROUNDED(a, -d) + MUL_FIXED12_ROUNDED(b, c);
+    return FX_Mul(a, -d) + FX_Mul(b, c);
 }
 
 BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk020031ac *b, s32 c, s32 d, Unk020031ac *e,
@@ -128,15 +129,13 @@ BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk0200
                 struct Unk020f88acD *v14 = &mUnk_00->mUnk_10[v12->mUnk_02];
                 struct Unk020f88acH *v15 = &mUnk_0c[v11];
                 s32 v16 = v15->mUnk_0c;
-                s32 v17 = MUL_FIXED12_ROUNDED(v15->mUnk_00.mUnk_00, a->mUnk_00) +
-                          MUL_FIXED12_ROUNDED(v15->mUnk_00.mUnk_04, a->mUnk_04) - v15->mUnk_08;
+                s32 v17 =
+                    FX_Mul(v15->mUnk_00.mUnk_00, a->mUnk_00) + FX_Mul(v15->mUnk_00.mUnk_04, a->mUnk_04) - v15->mUnk_08;
                 if (v17 <= c) {
                     if (v17 < 0) {
                         continue;
                     }
-                    if (MUL_FIXED12_ROUNDED(v15->mUnk_00.mUnk_00, v9.mUnk_00) +
-                            MUL_FIXED12_ROUNDED(v15->mUnk_00.mUnk_04, v9.mUnk_04) >=
-                        -4) {
+                    if (FX_Mul(v15->mUnk_00.mUnk_00, v9.mUnk_00) + FX_Mul(v15->mUnk_00.mUnk_04, v9.mUnk_04) >= -4) {
                         continue;
                     }
                     s32 s = func_ov002_020f88ac_inline8(a->mUnk_00 - (v13->mUnk_00 << 12),
@@ -170,8 +169,7 @@ BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk0200
                         }
                     }
                 } else {
-                    s32 q = MUL_FIXED12_ROUNDED(v15->mUnk_00.mUnk_00, v9.mUnk_00) +
-                            MUL_FIXED12_ROUNDED(v15->mUnk_00.mUnk_04, v9.mUnk_04);
+                    s32 q = FX_Mul(v15->mUnk_00.mUnk_00, v9.mUnk_00) + FX_Mul(v15->mUnk_00.mUnk_04, v9.mUnk_04);
                     if (q >= -4) {
                         continue;
                     }
@@ -179,10 +177,9 @@ BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk0200
                     if (v25 > 0x1000) {
                         continue;
                     }
-                    s32 s = func_ov002_020f88ac_inline8(
-                        a->mUnk_00 + MUL_FIXED12_ROUNDED(v25, v9.mUnk_00) - (v13->mUnk_00 << 12),
-                        a->mUnk_04 + MUL_FIXED12_ROUNDED(v25, v9.mUnk_04) - (v13->mUnk_02 << 12), v15->mUnk_00.mUnk_00,
-                        v15->mUnk_00.mUnk_04);
+                    s32 s = func_ov002_020f88ac_inline8(a->mUnk_00 + FX_Mul(v25, v9.mUnk_00) - (v13->mUnk_00 << 12),
+                                                        a->mUnk_04 + FX_Mul(v25, v9.mUnk_04) - (v13->mUnk_02 << 12),
+                                                        v15->mUnk_00.mUnk_00, v15->mUnk_00.mUnk_04);
                     if (s >= 0 && s <= v16) {
                         if (v25 < t) {
                             t = v25;
@@ -251,12 +248,12 @@ BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk0200
             break;
         }
         v6 = 1;
-        s32 s = MUL_FIXED12_ROUNDED(-v5.mUnk_04, v9.mUnk_00) + MUL_FIXED12_ROUNDED(v5.mUnk_00, v9.mUnk_04);
+        s32 s = FX_Mul(-v5.mUnk_04, v9.mUnk_00) + FX_Mul(v5.mUnk_00, v9.mUnk_04);
         if (s == 0) {
             break;
         }
         Unk020031ac w;
-        func_ov002_020f88ac_inline3(w, MUL_FIXED12_ROUNDED(-v5.mUnk_04, s), MUL_FIXED12_ROUNDED(v5.mUnk_00, s));
+        func_ov002_020f88ac_inline3(w, FX_Mul(-v5.mUnk_04, s), FX_Mul(v5.mUnk_00, s));
         func_ov002_020f88ac_inline6(v4, *a, w);
         v7 = v4;
     }

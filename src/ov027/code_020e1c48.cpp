@@ -14,6 +14,7 @@
 #include "main/code_0201071c.h"
 #include "unk_virtuals.h"
 #include "registers.h"
+#include "fx_mtx44.h"
 
 s32 func_ov027_020e2488(...);
 
@@ -60,7 +61,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
     }
     if (func_ov027_020e24ac(0x100)) {
         v2 = ((s64) (0xa000 - (mUnk_84 << 12)) << 12) / 0xa000;
-        v2 = MUL_FIXED12_ROUNDED(v2, 0x4cd) + 0xb33;
+        v2 = FX_Mul(v2, 0x4cd) + 0xb33;
         if (v2 <= 0xb33) {
             func_02016d1c(mUnk_04, 0, 0x2f, 0xb33, 0x1000);
             func_ov027_020e2498(0x100);
@@ -72,7 +73,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
         }
     } else if (func_ov027_020e24ac(0x200)) {
         v2 = ((s64) (mUnk_84 << 12) << 12) / 0xa000;
-        v2 = MUL_FIXED12_ROUNDED(v2, 0x4cd) + 0xb33;
+        v2 = FX_Mul(v2, 0x4cd) + 0xb33;
         if (v2 >= 0x1000) {
             func_02016d1c(mUnk_04, 0, 0x2f, 0x1000, 0x1000);
             func_ov027_020e2498(0x200);

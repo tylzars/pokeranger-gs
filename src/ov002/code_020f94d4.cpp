@@ -3,6 +3,7 @@
 #include "fixed_arctangent.h"
 #include "main/code_02012fe8.h"
 #include "fixed_vector_math.h"
+#include "fx_mtx44.h"
 
 s32 func_ov002_020f94d4(s32 a0, struct Unkov002_020f94d4Z *a1, struct Unkov002_020f94d4Y *a2, s32 a3,
                         struct Unkov002_020f94d4X *a4, s32 a5, struct Unkov002_020f94d4W *a6) {
@@ -23,7 +24,7 @@ s32 func_ov002_020f94d4(s32 a0, struct Unkov002_020f94d4Z *a1, struct Unkov002_0
         v4 = FX_SinCosTable_[v2];
         v5 = a4->mUnk_00;
         v6 = a4->mUnk_04;
-        if ((s32) (((s64) v3 * v5 + 0x800) >> 12) + (s32) (((s64) v4 * v6 + 0x800) >> 12) < -4) {
+        if (FX_Mul(v3, v5) + FX_Mul(v4, v6) < -4) {
             if (a6) {
                 a6->mUnk_00 = v3;
                 a6->mUnk_04 = v4;
@@ -41,11 +42,11 @@ s32 func_ov002_020f95cc(s32 a0, struct Unkov002_020f94d4Z *a1, struct Unkov002_0
     s32 v2 = a2->mUnk_04;
     s32 v3 = a1->mUnk_00 - a3->mUnk_00;
     s32 v4 = a1->mUnk_04 - a3->mUnk_04;
-    s32 v5 = MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2);
-    s32 v6 = MUL_FIXED12_ROUNDED(v3, v1) + MUL_FIXED12_ROUNDED(v4, v2);
-    s32 v7 = MUL_FIXED12_ROUNDED(v3, v3) + MUL_FIXED12_ROUNDED(v4, v4) - MUL_FIXED12_ROUNDED(a4, a4);
+    s32 v5 = FX_Mul(v1, v1) + FX_Mul(v2, v2);
+    s32 v6 = FX_Mul(v3, v1) + FX_Mul(v4, v2);
+    s32 v7 = FX_Mul(v3, v3) + FX_Mul(v4, v4) - FX_Mul(a4, a4);
     if (v7 <= 0 || v6 <= 0) {
-        s32 v8 = MUL_FIXED12_ROUNDED(v6, v6) - MUL_FIXED12_ROUNDED(v5, v7);
+        s32 v8 = FX_Mul(v6, v6) - FX_Mul(v5, v7);
         if (v8 >= 0) {
             s32 v9 = (s32) (((s64) (-v6 - FX_Sqrt(v8)) << 12) / v5);
             if (v9 < 0) {
@@ -56,8 +57,8 @@ s32 func_ov002_020f95cc(s32 a0, struct Unkov002_020f94d4Z *a1, struct Unkov002_0
                     *(s32 *) a5 = v9;
                 }
                 if (a6) {
-                    s32 x = MUL_FIXED12_ROUNDED(a2->mUnk_00, v9);
-                    s32 y = MUL_FIXED12_ROUNDED(a2->mUnk_04, v9);
+                    s32 x = FX_Mul(a2->mUnk_00, v9);
+                    s32 y = FX_Mul(a2->mUnk_04, v9);
                     a6->mUnk_00 = a1->mUnk_00 + x;
                     a6->mUnk_04 = a1->mUnk_04 + y;
                 }

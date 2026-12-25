@@ -19,6 +19,7 @@
 #include "main/code_0204f000.h"
 #include "main/code_02022580.h"
 #include "ov023/code_020d33a0.h"
+#include "fx_mtx44.h"
 
 s32 func_0204f158(...);
 s32 func_ov023_020d7564(...);
@@ -52,7 +53,7 @@ void CWaterPlayer::func_v2(s32 a1) {
                 mUnk_718 = 0;
             } else {
                 s32 s = FX_SinCosTable_[((u16) ((mUnk_724 << 0xe) / 0x28) >> 4) * 2];
-                mUnk_718 = MUL_FIXED12_ROUNDED(s, mUnk_73c);
+                mUnk_718 = FX_Mul(s, mUnk_73c);
             }
             break;
         default:

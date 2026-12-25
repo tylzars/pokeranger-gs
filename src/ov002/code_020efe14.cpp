@@ -14,6 +14,7 @@
 #include "main/code_02003060.h"
 #include "ov002/code_020ef150.h"
 #include "ov002/code_020f09e0.h"
+#include "fx_mtx44.h"
 
 CFieldTargetObjectBossZone::~CFieldTargetObjectBossZone() {}
 
@@ -357,7 +358,7 @@ s32 CFieldTargetObjectMine::func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFiel
         return 0;
     }
     v4 = 0;
-    v4 = sp0.func_020031ac() <= (s32) (((s64) a2 * a2 + 0x800) >> 12) ? 1 : v4;
+    v4 = sp0.func_020031ac() <= FX_Mul(a2, a2) ? 1 : v4;
     return v4;
 }
 
