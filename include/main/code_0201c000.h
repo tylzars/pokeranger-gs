@@ -10,6 +10,7 @@ public:
     s32 func_0201cfa4();
     s32 func_0201d5ac();
     void func_0201d5b4();
+    void func_0201df04(s32 a1, u16 a2);
 };
 
 extern UnkStruct_020b4da4 data_020b4da4;

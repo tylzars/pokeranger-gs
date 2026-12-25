@@ -6,6 +6,17 @@ class UnkStruct_020b617c {
 public:
     void func_02021d6c(s32 a1);
     void func_0202208c(s32 a1);
+    void func_020218b4();
+    void func_02021900(s32 a1);
+    void func_02021a14();
+    void func_02021a48(s32 a1);
+    BOOL func_02021a6c();
+    void func_02021a8c();
+    void func_02021ac8(s32 a1);
+    BOOL func_02021af8();
+    void func_02021bd0(s32 a1);
+    BOOL func_02021c0c();
+    void func_020220ac(s32 a1, s32 a2);
     void func_020220cc(s32 a1, s32 a2);
 };
 

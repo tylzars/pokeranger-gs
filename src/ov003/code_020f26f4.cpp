@@ -189,7 +189,7 @@ BOOL UnkStruct_020edb9c::func_ov003_020f26f4(s32 a1, Unkov003_020f26f4 *a2) {
             Unk020031ac *v10 = func_v11();
             s32 v11 = v9.mUnk_00 - v10->mUnk_00;
             s32 v12 = v9.mUnk_04 - v10->mUnk_04;
-            s32 v13 = 0;
+            u16 v13 = 0;
             if (v11 != 0 || v12 != 0) {
                 v13 = FX_Atan2Idx(v12, v11);
             }

@@ -5,7 +5,8 @@
 
 struct Unk0205f25c {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x16];
+    /* 04 */ u8 pad_04[0x15];
+    /* 19 */ u8 mUnk_19;
     /* 1a */ u8 mUnk_1a;
     /* 1b */ u8 mUnk_1b;
     /* 1c */ u8 pad_1c[0x7];
