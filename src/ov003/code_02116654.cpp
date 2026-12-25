@@ -1527,8 +1527,6 @@ void func_ov003_02116a60(CSkyCapturePlayer *a0) {
     data_020b61b0.func_020224f0(0, 1, 0);
 }
 
-CSkyCapturePlayer::~CSkyCapturePlayer() {}
-
 struct Unk020b6468_4 {
     /* 000 */ struct Unk02025d04 *mUnk_00[32];
     /* 080 */ s32 mUnk_80[26];

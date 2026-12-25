@@ -66,7 +66,7 @@ public:
 class CWaterEnvEffectManage : public CActorManage {
 public:
     CWaterEnvEffectManage() : mUnk_14(0) {}
-    virtual ~CWaterEnvEffectManage();
+    virtual ~CWaterEnvEffectManage() {}
     virtual void func_v6(s32 a1);
     virtual s32 func_v8();
 

@@ -217,5 +217,3 @@ void CDownloadMissionEndScene::func_v9() {
     GXS_SetVisiblePlane(0x1);
     func_02009e60(sp20);
 }
-
-CDownloadMissionEndScene::~CDownloadMissionEndScene() {}

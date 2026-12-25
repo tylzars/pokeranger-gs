@@ -26,7 +26,7 @@ struct Unkov002_02100678Z;
 class CFieldWildPokemonManage : public CFieldActorManage {
 public:
     using CActorManage::func_v3;
-    virtual ~CFieldWildPokemonManage();
+    virtual ~CFieldWildPokemonManage() {}
     virtual void func_v3();
 };
 

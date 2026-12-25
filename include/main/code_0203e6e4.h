@@ -199,7 +199,7 @@ public:
 class CDownloadMissionRestartScene : public CScene {
 public:
     CDownloadMissionRestartScene() {}
-    virtual ~CDownloadMissionRestartScene();
+    virtual ~CDownloadMissionRestartScene() {}
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
@@ -1450,7 +1450,7 @@ public:
 class CMultiPlayToFieldScene : public CScene {
 public:
     CMultiPlayToFieldScene() {}
-    virtual ~CMultiPlayToFieldScene();
+    virtual ~CMultiPlayToFieldScene() {}
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);
@@ -1481,7 +1481,7 @@ public:
 class CDownloadMissionEndScene : public CScene {
 public:
     CDownloadMissionEndScene() {}
-    virtual ~CDownloadMissionEndScene();
+    virtual ~CDownloadMissionEndScene() {}
     virtual s32 func_v2();
     virtual void func_v3();
     virtual void func_v7(s32 a1);

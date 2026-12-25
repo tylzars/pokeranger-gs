@@ -371,8 +371,6 @@ s32 func_ov023_020d45d8(struct Unkov023_020d45d8Y *a0, s32 a1) {
     return v2 != 1;
 }
 
-CWaterShotObjectManage::~CWaterShotObjectManage() {}
-
 CWaterShotObject::CWaterShotObject() {
     func_ov023_020d4cd4();
 }

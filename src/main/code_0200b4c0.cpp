@@ -442,8 +442,6 @@ void func_0200beb4(struct Unk0200beb4 *a0, void *a1, s32 a2, s32 a3) {
     NNS_GfdRegisterNewVramTransferTask(0, a3 + ((u16) a0->mUnk_0c << 3), a1, a2);
 }
 
-CTextureVramBlock::~CTextureVramBlock() {}
-
 s32 CTextureVramBlock::func_v3() {
     return mUnk_20;
 }

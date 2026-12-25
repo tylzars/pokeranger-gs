@@ -308,5 +308,3 @@ void CMultiPlayToFieldScene::func_v3() {
 void CMultiPlayToFieldScene::func_v7(s32 a1) {
     data_020b4da4.func_0201d6b4();
 }
-
-CMultiPlayToFieldScene::~CMultiPlayToFieldScene() {}

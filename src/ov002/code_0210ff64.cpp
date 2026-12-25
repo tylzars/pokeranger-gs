@@ -467,8 +467,6 @@ s32 CCommuPlayerManage::func_v8() {
     return (s32) new CCommuPlayer();
 }
 
-CCommuPlayerManage::~CCommuPlayerManage() {}
-
 void CCommuPlayerManage::func_v6(s32 a1) {}
 
 void CCommuPlayerControl::func_v9(s32 a1) {

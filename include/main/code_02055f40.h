@@ -175,7 +175,7 @@ public:
 class CCommuPokemon : public CFieldWildPokemon {
 public:
     CCommuPokemon() : mUnk_1028(0x14000) {}
-    virtual ~CCommuPokemon();
+    virtual ~CCommuPokemon() {}
     virtual void func_v2(s32 a1);
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);
     virtual void func_v50(s32 a1);

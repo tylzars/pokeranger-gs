@@ -111,8 +111,6 @@ CSkyCapturePokemon *func_ov023_020d34ac(s32 a0, s32 a1, s32 a2) {
     return v1;
 }
 
-CWaterEnemyObjectManage::~CWaterEnemyObjectManage() {}
-
 void func_ov023_020d35a8(void) {}
 
 s32 func_0204f158(...);

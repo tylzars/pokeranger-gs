@@ -168,7 +168,7 @@ class CEnvEfParamPrim : public CEnvEffectBase {
 public:
     CEnvEfParamPrim();
     void func_020300d0(UnkStruct_02023088 *a1);
-    virtual ~CEnvEfParamPrim();
+    virtual ~CEnvEfParamPrim() {}
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);
     virtual void func_v3(IDrawableListener *a1);
     virtual void func_v6();

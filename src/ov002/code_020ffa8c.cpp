@@ -270,8 +270,6 @@ void CFieldPlayer::func_v2(s32 a1) {
     }
 }
 
-CFieldWildPokemonManage::~CFieldWildPokemonManage() {}
-
 CFieldPlayer::CFieldPlayer()
     : mUnk_7f4(0), mUnk_7f8(0x1ccc), mUnk_7fc(0x1ccc), mUnk_800(0x7000), mUnk_804(0x14000), mUnk_828(0), mUnk_830(0),
       mUnk_83c(-1), mUnk_840(0) {

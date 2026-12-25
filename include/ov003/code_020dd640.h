@@ -223,7 +223,7 @@ public:
 class CSkyCapturePlayer : public CCapturePlayer {
 public:
     CSkyCapturePlayer() {}
-    virtual ~CSkyCapturePlayer();
+    virtual ~CSkyCapturePlayer() {}
     virtual void func_v10(s32 a1);
     virtual s32 func_v13(s32 a1, s32 a2);
     virtual s32 func_v15();

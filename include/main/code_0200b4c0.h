@@ -232,7 +232,7 @@ class CTextureVramBlock : public CTextureBase {
 public:
     CTextureVramBlock();
     void func_0200be4c(s32 a, s32 b);
-    virtual ~CTextureVramBlock();
+    virtual ~CTextureVramBlock() {}
     virtual void func_v2(struct UnkStruct_0200c704 *a1, s32 a2, s32 a3, s32 a4);
     virtual s32 func_v3();
 

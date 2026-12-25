@@ -456,8 +456,6 @@ void CDownloadMissionRestartScene::func_v9() {
     func_02009e60(sp20);
 }
 
-CDownloadMissionRestartScene::~CDownloadMissionRestartScene() {}
-
 void CDownloadMissionEndScene::func_v10() {
     struct Unkov032_020d09f4 *a0 = (struct Unkov032_020d09f4 *) this;
     Unk020bd32c *v2 = &data_020bd32c;

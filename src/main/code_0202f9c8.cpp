@@ -416,8 +416,6 @@ void CEnvEfParamPrim::func_v21(struct Unk02030500B *a1) {
     mUnk_184.mUnk_28 = v6;
 }
 
-CEnvEfParamPrim::~CEnvEfParamPrim() {}
-
 void func_020305c4(struct Unk020305c4 *a0, struct Unk020305c4B *a1) {
     a1->mUnk_00.mUnk_00 = 0;
     a1->mUnk_00.mUnk_01 = 2;

@@ -61,7 +61,7 @@ public:
         mUnk_1e8 = 1;
         mUnk_242 = 0;
     }
-    virtual ~CActorEffectBullet();
+    virtual ~CActorEffectBullet() {}
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual s32 func_v22(s32 a1, s32 a2, s32 a3);

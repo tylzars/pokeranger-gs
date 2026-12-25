@@ -28,7 +28,7 @@ struct Unkov023_020d4d58D;
 class CWaterShotObjectManage : public CActorManage {
 public:
     CWaterShotObjectManage();
-    virtual ~CWaterShotObjectManage();
+    virtual ~CWaterShotObjectManage() {}
     s32 func_ov023_020d40b8();
 
     /* 014 */ u8 pad_14[0x4];
