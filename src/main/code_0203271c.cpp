@@ -241,16 +241,12 @@ void CEnvEffectGimickStorm::func_02032b74(s32 a1) {
     while (v1 < mUnk_17c) {
         v2->mUnk_00 = 0x10;
         v2->mUnk_02 = 0x7fff;
-        v4 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-        data_020c20bc.mUnk_00 = v4;
-        v2->mUnk_04 = v1 % 0xa * 0x24 + ((v5 = 0x7fff & (u16) (v4 >> 0x10)) % 0x10 - 8);
+        v2->mUnk_04 = v1 % 0xa * 0x24 + ((v5 = 0x7fff & MATH_Rand16_i(&data_020c20bc, 0)) % 0x10 - 8);
         v2->mUnk_08 = ((v1 & 0xfff0) >> 4) * 0xc - 0x100;
         v2->mUnk_14 = v2->mUnk_04 + mUnk_190 << 0xc;
         v2->mUnk_18 = v2->mUnk_08 + mUnk_194 << 0xc;
         v2->mUnk_1c = 0;
-        v6 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-        data_020c20bc.mUnk_00 = v6;
-        v7 = 0x7fff & (u16) (v6 >> 0x10);
+        v7 = 0x7fff & MATH_Rand16_i(&data_020c20bc, 0);
         v2->mUnk_20 = (v7 % 8 << 0xa) + 0x4000;
         v2++;
         func_02030dc8((struct Unk0209bdb8 *) &data_0209c0d2, &v3->mUnk_08);

@@ -1,3 +1,4 @@
+#include "main/code_02023f64.h"
 #include "ov028/code_020d9e90.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -413,9 +414,7 @@ void func_ov028_020da8f4(struct Unkov028_020da8f4Z *a0) {
     a0->mUnk_8e4 = 0;
     a0->mUnk_8e8 = 0;
     a0->mUnk_0c = (*(s32 *) &data_ov028_020dd700) + 4;
-    v1 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v1;
-    a0->mUnk_14 = (u16) (v1 >> 0x10);
+    a0->mUnk_14 = MATH_Rand16_i(&data_020c20bc, 0);
     func_02079c2c(0, a0->mUnk_18, 0x8c4);
     a0->mUnk_04 = 0x10001;
 }

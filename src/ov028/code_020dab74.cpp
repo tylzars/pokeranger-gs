@@ -128,11 +128,10 @@ void func_ov028_020dae4c(struct Unkov028_020dae4cY *a0) {
     do {
         v3 = 0;
         do {
-            v4 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
+            v4 = MATH_Rand16_i(&data_020c20bc, 0);
             v5 = &v2->mUnk_00[v3];
             v3++;
-            data_020c20bc.mUnk_00 = v4;
-            *(s32 *) ((u8 *) v5 + 0x10) = (u16) (v4 >> 0x10);
+            *(s32 *) ((u8 *) v5 + 0x10) = v4;
         } while (v3 <= 0x14);
         v1++;
         v2++;

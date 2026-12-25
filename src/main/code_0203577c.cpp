@@ -1,3 +1,4 @@
+#include "main/code_02023f64.h"
 #include "main/code_0203577c.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
@@ -317,13 +318,9 @@ void func_02035dcc(CEnvEffectVolcano *a0, struct Unk02035dcc_2 *a1, s32 a2) {
     } else {
         a1->mUnk_00 = 0x1f;
         if (((CEnvEffectBase *) a0)->func_v4() == 0x17) {
-            v1 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-            data_020c20bc.mUnk_00 = v1;
-            a1->mUnk_04 = (u16) ((u32) ((v1 >> 0x10) * 0x18) >> 0x10) + 0xc;
+            a1->mUnk_04 = MATH_Rand16_i(&data_020c20bc, 0x18) + 0xc;
         } else {
-            v2 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-            data_020c20bc.mUnk_00 = v2;
-            a1->mUnk_04 = (u16) ((u32) ((v2 >> 0x10) * 0x14) >> 0x10) + 2;
+            a1->mUnk_04 = MATH_Rand16_i(&data_020c20bc, 0x14) + 2;
         }
     }
     func_02030dc8((struct Unk0209bdb8 *) data_0209c130, (struct Unk02030ad0B *) &a1->mUnk_30);
@@ -473,9 +470,7 @@ void CEnvEffectRuinThunderFilter::func_v27() {
         case 0:
             a0->mUnk_a8.mUnk_18 = 0x10;
             a0->mUnk_a8.mUnk_20 = 0;
-            v2 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-            data_020c20bc.mUnk_00 = v2;
-            a0->mUnk_14c = ((u16) (u16) ((v2 >> 0x10) * 0x2 >> 0x10) + 2) * 0x1e;
+            a0->mUnk_14c = ((u16) MATH_Rand16_i(&data_020c20bc, 0x2) + 2) * 0x1e;
             a0->mUnk_e8 = 1;
             break;
         case 1:

@@ -1,3 +1,4 @@
+#include "main/code_02023f64.h"
 #include "ov023/code_020d0d98.h"
 #include "g3_inlines.h"
 #include "unk_virtuals.h"
@@ -234,9 +235,7 @@ s32 func_ov023_020d12f8(s32 *a0) {
     s32 v4;
 
     v3 = *a0;
-    v1 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v1;
-    v4 = (u16) (v3 != 0 ? (v1 >> 0x10) * v3 >> 0x10 : v1 >> 0x10);
+    v4 = MATH_Rand16_i(&data_020c20bc, v3);
     return v4;
 }
 

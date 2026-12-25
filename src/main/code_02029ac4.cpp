@@ -474,10 +474,8 @@ void CEnvEffectFlyBoost::func_v6() {
         v1++;
         v2->mUnk_04 = mUnk_fe;
     }
-    v3 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v3;
     v4 = 0;
-    v5 = (u16) ((u32) ((v3 >> 0x10) * 0xc) >> 0x10);
+    v5 = MATH_Rand16_i(&data_020c20bc, 0xc);
     while (v4 < mUnk_ec) {
         v6 = mUnk_104;
         v7 = &v6[v4];
@@ -681,10 +679,9 @@ void func_0202a97c(CEnvEffectFlyBoost *a0, s32 a1) {
     s32 v6;
 
     v2 = a0->mUnk_104;
-    v1 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v1;
+    v1 = MATH_Rand16_i(&data_020c20bc, 0xc);
     v3 = &v2[a1];
-    v3->mUnk_02 = (u16) ((u32) ((v1 >> 0x10) * 0xc) >> 0x10) + 4;
+    v3->mUnk_02 = v1 + 4;
     v2[a1].mUnk_00 = 0;
     v3->mUnk_04 = a0->mUnk_fe;
     v3->mUnk_06 = a0->mUnk_100 * a1;

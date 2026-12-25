@@ -224,9 +224,7 @@ void func_0202d8d0(struct Unk0202cf6c *a0, s32 a1, s32 a2);
 extern const struct Unk0209bdb8 data_0209bf68;
 
 static inline s32 func_0202cf6c_inline() {
-    u32 v = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v;
-    return (u16) (v >> 0x10) & 0x7fff;
+    return MATH_Rand16_i(&data_020c20bc, 0) & 0x7fff;
 }
 
 typedef s32 (*FN)(...);

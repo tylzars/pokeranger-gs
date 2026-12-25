@@ -1,3 +1,4 @@
+#include "main/code_02023f64.h"
 #include "ov003/code_0210fb5c.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -193,9 +194,7 @@ void func_ov003_0210fc8c(struct Unkov003_02111e08B *a0, void *a1) {
         ->func_ov003_0210aba8((s32) data_ov003_02123148 + 0xe08, a0, 0, 0, 0x20000);
     ((CSkyActorIcon *) (&((CSkyEnemyObject *) a0)->mUnk_258))->func_ov003_0210b3a8(a1);
     ((CSkyEnemyObject *) a0)->mUnk_788 = 0;
-    v1 = data_020c20bc.mUnk_04 * data_020c20bc.mUnk_00 + data_020c20bc.mUnk_08;
-    data_020c20bc.mUnk_00 = v1;
-    ((CSkyEnemyObject *) a0)->mUnk_78c = (u16) ((u32) ((v1 >> 0x10) * 0xf0) >> 0x10);
+    ((CSkyEnemyObject *) a0)->mUnk_78c = MATH_Rand16_i(&data_020c20bc, 0xf0);
     ((CSkyEnemyObject *) a0)->mUnk_784 = 0;
     ((CSkyEnemyObject *) a0)->mUnk_790 = 0;
     ((CSkyEnemyObject *) a0)->mUnk_9ec = 0;
