@@ -572,6 +572,9 @@ public:
         f += d;
         func_0201734c(a, b, e + c, f);
     }
+    inline void func_ov016_020d0b0c_inline5(s32 a, s32 b, s32 c, s32 d) {
+        func_0201734c(a, b, func_02017408(a, b) + c, func_020174a8(a, b) + d);
+    }
     static void *operator new(unsigned long a1) {
         return ::operator new(a1);
     }

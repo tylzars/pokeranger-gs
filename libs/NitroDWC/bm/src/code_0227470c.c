@@ -14,12 +14,14 @@ u8 data_ov004_022ef440[32];
 static inline BOOL func_ov004_0227470c_inline(u32 a0, u16 a1, u8 *a2) {
     u32 w;
 
-    w = (a0 >> 16) & 0xff;
+    w = a0 >> 16;
+    w &= 0xff;
     w |= 0x02002300;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
     }
-    w = (u16) a0;
+    w = a0;
+    w &= 0xffff;
     w |= 0x10000;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
@@ -31,7 +33,7 @@ static inline BOOL func_ov004_0227470c_inline(u32 a0, u16 a1, u8 *a2) {
         return FALSE;
     }
     w = a1;
-    w = (u16) w;
+    w &= 0xffff;
     w |= 0x30000;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
@@ -42,8 +44,9 @@ static inline BOOL func_ov004_0227470c_inline(u32 a0, u16 a1, u8 *a2) {
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
     }
-    w = 0x01050000;
-    w |= (u16) (u32) a2;
+    w = (u32) a2;
+    w &= 0xffff;
+    w |= 0x01050000;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
     }
@@ -53,12 +56,14 @@ static inline BOOL func_ov004_0227470c_inline(u32 a0, u16 a1, u8 *a2) {
 static inline BOOL func_ov004_0227470c_inline2(u32 a0, u32 a1, const u8 *a2) {
     u32 w;
 
-    w = (a0 >> 16) & 0xff;
+    w = a0 >> 16;
+    w &= 0xff;
     w |= 0x02002500;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
     }
-    w = (u16) a0;
+    w = a0;
+    w &= 0xffff;
     w |= 0x10000;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
@@ -73,7 +78,8 @@ static inline BOOL func_ov004_0227470c_inline2(u32 a0, u32 a1, const u8 *a2) {
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
     }
-    w = (u16) (u32) a2;
+    w = (u32) a2;
+    w &= 0xffff;
     w |= 0x01040000;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
@@ -84,17 +90,22 @@ static inline BOOL func_ov004_0227470c_inline2(u32 a0, u32 a1, const u8 *a2) {
 static inline BOOL func_ov004_0227470c_inline3(u8 *a0) {
     u32 w;
 
-    w = (u32) a0 >> 24;
+    w = (u32) a0;
+    w >>= 24;
     w |= 0x02002200;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
     }
-    w = (u16) ((u32) a0 >> 8);
+    w = (u32) a0;
+    w >>= 8;
+    w &= 0xffff;
     w |= 0x10000;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
     }
-    w = ((u32) a0 << 8) & 0xff00;
+    w = (u32) a0;
+    w <<= 8;
+    w &= 0xff00;
     w |= 0x01020000;
     if (PXI_SendWordByFifo(4, w, 0) < 0) {
         return FALSE;
@@ -110,8 +121,7 @@ static inline u64 func_ov004_0227470c_inline4(u64 a0) {
     return v0 / 0x82ea;
 }
 
-// non-matching: size, frame: the words made before the loop in another order; tick difference * 64 with the factors
-// swapped
+// non-matching: size
 BOOL func_ov004_0227470c(u32 a0, u32 a1, u16 a2, u8 *a3) {
     BOOL v1 = FALSE;
     u64 v2;

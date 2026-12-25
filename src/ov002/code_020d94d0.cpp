@@ -9,8 +9,6 @@ static inline void func_ov002_020d94d0_inline(UnkStruct_020ea134 *a, s32 b, s32 
     a->mUnk_138.mUnk_04 = c << 12;
 }
 
-// non-matching: size, frame: add r0, r4, #8192 and ldr r1, [r0, #460] and str r1, [r0, #460] at +0x894 vs add r0, r4,
-// #460 and add r2, r0, #8192 and ldr r1, [r2] and str r1, [r2]; 4 bytes smaller (0x984 vs 0x988)
 s32 CFieldContext::func_ov002_020d94d0() {
     switch (mUnk_21c8) {
         case 0:
@@ -26,8 +24,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 if (mUnk_21d4 == 107) {
                     b |= 0x1c0000;
                     c = func_ov002_020da124();
-                    d = 0;
-                    d |= 0xb400;
+                    d = 0xb400;
                 } else {
                     if (a->mUnk_23 >= 0) {
                         b |= 8 << a->mUnk_23;
@@ -165,7 +162,8 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 func_02010668(a, b, func_ov002_020da418(mUnk_21cc));
                 a->mUnk_08 = data_020bd32c.func_0205c3a4_inline()->mUnk_160[mUnk_21cc];
                 a->func_ov002_020ebef0(data_020bd32c.func_0205c3a4_inline()->mUnk_168[mUnk_21cc].mUnk_00);
-                a->func_v10(func_v11(-1)->func_v11());
+                CFieldPlayer *c = func_v11(-1);
+                a->func_v10(c->func_v11());
                 a->func_v5(1, 0);
                 a->func_02010a04(1, 0);
                 a->func_02010968(0x4000);

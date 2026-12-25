@@ -47,7 +47,7 @@ public:
 
 class UnkStruct_0210cff4 {
 public:
-    void func_ov003_0210cff4(struct Unk020031ac a, struct Unk020031ac b, s32 c);
+    void func_ov003_0210cff4(struct Unk020031acB a, struct Unk020031acB b, s32 c);
     BOOL func_ov003_02106bbc_inline() {
         return mUnk_258 != 3;
     }

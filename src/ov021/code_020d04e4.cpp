@@ -14,7 +14,6 @@ static inline u8 func_ov021_020d04e4_inline() {
     return data_020bd32c.func_0205c3a4_inline2();
 }
 
-// non-matching: regs, order
 void CNameEntryUsScene::func_v10() {
     s32 v2[3][60] = {
         {6,  6,  6,  6,  6,  6,  6,  10, 10, 10, 6,  6,  8,  8,  8,  8,  8,  8,  8,  10,
@@ -46,7 +45,7 @@ void CNameEntryUsScene::func_v10() {
         }
     }
     ((UnkStruct_02016094 *) &mUnk_14)->func_0201620c(1, 0);
-    ((UnkStruct_02016094 *) &mUnk_14)->func_02018354(1, 0x1379, 0x2c00, 0x1000, 0, 1, 0);
+    ((UnkStruct_02016094 *) &mUnk_14)->func_02018354(0, 0x1379, 0x2c00, 0x1000, 0, 1, 0);
     ((UnkStruct_02016094 *) &mUnk_14)->func_02018354(1, 0x135d, 0, 0, 0, 1, 0);
     for (s32 i = 0; i < 78; i++) {
         ((UnkStruct_02016094 *) &mUnk_14)->func_02016dfc(0, i, 3);

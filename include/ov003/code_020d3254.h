@@ -29,7 +29,6 @@ struct Unkov003_020dce30;
 struct Unkov003_020dce30B;
 struct Unkov003_020dce30C;
 struct Unkov003_020e0c80Z;
-struct Unkov003_020e16d0Y;
 struct Unkov003_020e7488C;
 struct Unkov003_020e7488D;
 struct Unkov003_020e7934C;
@@ -81,7 +80,7 @@ public:
 
 class CCaptureCircle : public CDrawable {
 public:
-    s32 func_ov003_020e7380(struct Unkov003_020e16d0Y *a1);
+    s32 func_ov003_020e7380(struct Unk020031ac *a1);
     CCaptureCircle();
     virtual ~CCaptureCircle();
     virtual s32 func_v2(s32 a1, struct Unk020291bcB *a2);

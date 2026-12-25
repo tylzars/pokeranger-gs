@@ -437,12 +437,12 @@ static inline BOOL func_ov002_02110668_inline4() {
     return data_020b98e5 == 1;
 }
 
-static inline void func_ov002_02110668_inline(Unk020031ac &a, s32 b) {
+static inline void func_ov002_02110668_inline(Unk020031ac &a, long b) {
     a.mUnk_00 = data_020b874c.mUnk_12c[b].mUnk_21a.mUnk_04[0] << 12;
     a.mUnk_04 = data_020b874c.mUnk_12c[b].mUnk_21a.mUnk_04[1] << 12;
 }
 
-static inline s32 func_ov002_02110668_inline6(s32 a) {
+static inline s32 func_ov002_02110668_inline6(long a) {
     return data_020b874c.mUnk_12c[a].mUnk_21a.mUnk_08;
 }
 
@@ -451,9 +451,17 @@ static inline void func_ov002_02110668_inline5(Unk020031ac &a, s32 b, s32 c) {
     a.mUnk_04 = c;
 }
 
-// non-matching: size
+static inline const Unk020422a4B *func_ov002_02110668_inline7(int a) {
+    return &data_020b874c.mUnk_12c[a].mUnk_21a;
+}
+
+static inline s32 func_ov002_02110668_inline8(const Unk020422a4B *a) {
+    return a->mUnk_00 & 0x7f;
+}
+
+// non-matching: order
 void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
-    u32 b = a2->vfunc_74();
+    long b = a2->vfunc_74();
     BOOL c = data_020b98c4 == 0;
 
     for (u32 i = 0; i < 4; i++) {
@@ -467,9 +475,9 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
                         func_ov002_0210ba04((struct Unkov002_0210ba04Z *) d);
                     }
                 }
-                if (i != b && data_020b874c.mUnk_12c[(s32) i].mUnk_04 != 0) {
+                if (i != b && data_020b874c.mUnk_12c[(int) i].mUnk_04 != 0) {
                     s32 e = d->mUnk_7f4;
-                    switch (data_020b874c.mUnk_12c[(s32) i].mUnk_21a.mUnk_00 & 0x7f) {
+                    switch (func_ov002_02110668_inline8(func_ov002_02110668_inline7(i))) {
                         case 1: {
                             d->func_ov002_0210b950();
                             Unk020031ac h;
@@ -511,9 +519,10 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
                         }
                         case 3: {
                             if (e != 3) {
+                                CFieldContext *context = data_ov002_021260e0;
                                 data_020b617c.func_0202209c(
                                     29,
-                                    func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) data_ov002_021260e0,
+                                    func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) context,
                                                         (struct Unkov002_020d8a9cY *) d->func_v11(), 48, 96, 0x260));
                             }
                             Unk020031ac h;
@@ -544,10 +553,11 @@ void CCommuPlayerManage::func_v9(s32 a1, UnkStruct_020422a4 *a2) {
                             d->func_v10(&h);
                             d->func_02010a04(1, 0);
                             func_ov002_021005e0(d);
+                            func_ov002_0210b774((struct Unkov002_0210b774 *) d,
+                                                func_ov002_02110668_inline6(i) + 0x20000000);
                             break;
                         }
                     }
-                    func_ov002_0210b774((struct Unkov002_0210b774 *) d, func_ov002_02110668_inline6(i) + 0x20000000);
                     d->func_v2(a1);
                     func_ov002_02110668_inline5(d->mUnk_89c, d->func_v11()->mUnk_00, d->func_v11()->mUnk_04);
                     d->mUnk_8a8 = d->mUnk_124;

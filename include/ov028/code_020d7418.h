@@ -58,11 +58,11 @@ public:
     /* 00c */ s32 mUnk_0c;
     /* 010 */ struct Unkov028_020d7b08Z mUnk_10[0x100];
     /* 810 */ u16 mUnk_810[0x100];
-    /* a10 */ s32 mUnk_a10;
+    /* a10 */ u32 mUnk_a10;
     /* a14 */ u16 mUnk_a14;
     /* a16 */ u8 pad_a16[0x2];
     /* a18 */ s32 mUnk_a18;
-    /* a1c */ u16 mUnk_a1c;
+    /* a1c */ s16 mUnk_a1c;
     /* a1e */ u8 pad_a1e[0x2];
     /* a20 */ s32 mUnk_a20;
     /* a24 */ s32 mUnk_a24;

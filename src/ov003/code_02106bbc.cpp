@@ -16,7 +16,6 @@ static inline BOOL IsActorSlotActive(struct Unkov003_02122cd8 *a) {
     return a->mUnk_20 != 0;
 }
 
-// non-matching: frame, regs, order
 void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
     UnkStruct_02115eac *p;
 
@@ -76,11 +75,9 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
             if (data_020b61b0.func_02022664(0) == 0) {
                 UnkStruct_0210cff4 *q = &a->mUnk_18;
 
-                struct Unk020031ac v;
-                struct Unk020031ac w;
+                Unk020031acB v(*q->func_v11());
+                Unk020031acB w(q->mUnk_6a0);
 
-                v = *q->func_v11();
-                w = q->mUnk_6a0;
                 q->func_ov003_0210cff4(v, w, 30);
                 func_ov003_021009ec(data_ov003_02122cd8, 0x2aaa, 60);
                 mUnk_18 = 8;
@@ -101,8 +98,9 @@ void UnkStruct_02107494::func_ov003_02106bbc(struct Unk02106bbcB *a, s32 b) {
 
             func_ov003_021075b4();
             p = &mUnk_2c;
-            v.mUnk_04 = p->func_v11()->mUnk_04;
+            s32 v1 = p->func_v11()->mUnk_04;
             v.mUnk_00 = 0x80000;
+            v.mUnk_04 = v1;
             mUnk_2c.func_ov003_02115eac(&v, 10, 1);
             data_020b617c.func_0202208c(0x164);
             a->mUnk_df4.func_ov003_02112b74(4);

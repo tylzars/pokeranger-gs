@@ -176,7 +176,9 @@ public:
     /* 7c4 */ s32 mUnk_7c4;
     /* 7c8 */ s32 mUnk_7c8;
     /* 7cc */ struct Unk020031ac mUnk_7cc;
-    /* 7d4 */ u8 pad_7d4[0x6];
+    /* 7d4 */ u16 mUnk_7d4;
+    /* 7d6 */ s16 mUnk_7d6;
+    /* 7d8 */ s16 mUnk_7d8;
     /* 7da */ u16 mUnk_7da;
     /* 7dc */ s32 mUnk_7dc;
     /* 7e0 */ s32 mUnk_7e0;

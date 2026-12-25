@@ -13,37 +13,37 @@
 #include "ov028/code_020d5ac4_ov028.h"
 #include "main/code_02001000.h"
 
-static inline void func_ov028_020d7cac_inline(s32 a0, s32 a1, s32 a2) {
+static inline void func_ov028_020d7cac_inline(s16 a0, s16 a1, s16 a2) {
     *(volatile s32 *) 0x400048c = (u16) a0 | (u16) a1 << 0x10;
     *(volatile s32 *) 0x400048c = (u16) a2;
 }
 
 static inline void func_ov028_020d7cac_inline2(s16 a0, s16 a1) {
-    *(volatile s32 *) 0x4000494 = (u16) a1 << 0x10 | (u16) a0;
+    s32 v1 = (u16) a0 | (u16) a1 << 0x10;
+    *(volatile s32 *) 0x4000494 = v1;
 }
 
 static inline s32 func_ov028_020d7cac_inline3(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 0xc);
 }
 
-static inline s64 func_ov028_020d7cac_inline4(s32 a0, s32 a1) {
-    return ((s64) a0 << 0xc) / a1;
+static inline s32 func_ov028_020d7cac_inline4(s32 a0, s32 a1) {
+    return (s32) (((s64) a0 << 0xc) / a1);
 }
 
-static inline void func_ov028_020d7cac_inline5(s32 a0, s32 a1) {
-    *(volatile s32 *) 0x4000494 = (u16) a0 | (u16) a1 << 0x10;
+static inline void func_ov028_020d7cac_inline5(u32 a0, int a1) {
+    u32 v1 = 4 - (a1 == 2);
+    *(volatile u32 *) 0x40004ac = a0 >> v1;
 }
 
-static inline void func_ov028_020d7cac_inline6(s32 v1, s32 v2) {
-    *(volatile s32 *) 0x4000500 = 2;
-    for (s32 v3 = 0; v3 <= 0x10; v3++) {
-        s32 v4 = (u16) ((v3 << 0x10) / 0x10) >> 4;
+static inline void func_ov028_020d7cac_inline6(s32 a0, s32 a1) {
+    for (s32 v1 = 0; v1 <= 0x10; v1++) {
+        long v2 = ((u16) ((v1 << 0x10) / 0x10) >> 4) * 2;
 
         *(volatile s32 *) 0x4000488 = 0x200;
-        func_ov028_020d7cac_inline((s16) (v1 + (FX_SinCosTable_[v4 * 2] * 4 >> 0xc)),
-                                   (s16) (v2 + (FX_SinCosTable_[v4 * 2 + 1] * 4 >> 0xc)), 0);
+        func_ov028_020d7cac_inline(a0 + (FX_SinCosTable_[v2] * 4 >> 0xc), a1 + (FX_SinCosTable_[v2 + 1] * 4 >> 0xc), 0);
         *(volatile s32 *) 0x4000488 = 0x100;
-        func_ov028_020d7cac_inline2(v1, v2);
+        func_ov028_020d7cac_inline2(a0, a1);
     }
     *(volatile s32 *) 0x4000504 = 0;
 }
@@ -55,19 +55,27 @@ static inline struct Unkov028_020d7cacZ *func_ov028_020d7cac_inline7(struct Unko
     return 0;
 }
 
-// non-matching: frame, regs, order
 void CDemoLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (mUnk_a10 >= 2) {
-        struct Unkov028_020d7cacX *v1 = mUnk_a38;
-        struct Unkov028_020d7cacZ *v2 = func_ov028_020d7cac_inline7(v1, 0);
-        struct Unkov028_020d7cacY *v3 = v1->mUnk_18;
+        struct Unkov028_020d7cacZ *v2 = func_ov028_020d7cac_inline7(mUnk_a38, 0);
+        struct Unkov028_020d7cacY *v3 = mUnk_a38->mUnk_18;
 
         *(volatile s32 *) 0x40004a8 = (u16) v2->mUnk_0c & -0xe0000001 | (v2->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
-        *(volatile s32 *) 0x40004ac = (u32) ((u16) v3->mUnk_04 << 3) >> 4 - (v3->mUnk_00 == 2);
+        func_ov028_020d7cac_inline5((u16) v3->mUnk_04 << 3, v3->mUnk_00);
         *(volatile s32 *) 0x40004a4 = mUnk_a1c << 0x10 | 0xc0;
         *(volatile s32 *) 0x4000480 = mUnk_a14;
-        func_ov028_020d7cac_inline6(mUnk_10[0].mUnk_00 >> 0xc, mUnk_10[0].mUnk_04 >> 0xc);
-        func_ov028_020d7cac_inline6(mUnk_10[mUnk_a10 - 1].mUnk_00 >> 0xc, mUnk_10[mUnk_a10 - 1].mUnk_04 >> 0xc);
+        *(volatile s32 *) 0x4000500 = 2;
+        {
+            s32 x = mUnk_10[0].mUnk_00 >> 0xc;
+            s32 y = mUnk_10[0].mUnk_04 >> 0xc;
+            func_ov028_020d7cac_inline6(x, y);
+        }
+        *(volatile s32 *) 0x4000500 = 2;
+        {
+            s32 x = (&mUnk_10[mUnk_a10])[-1].mUnk_00 >> 0xc;
+            s32 y = (&mUnk_10[mUnk_a10])[-1].mUnk_04 >> 0xc;
+            func_ov028_020d7cac_inline6(x, y);
+        }
         *(volatile s32 *) 0x4000500 = 3;
 
         s32 v4;
@@ -95,13 +103,13 @@ void CDemoLine::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
                 v13 += func_ov028_020d7cac_inline3(v20, v10);
                 s64 v21 = func_ov028_020d7cac_inline4(
                     func_ov028_020d7cac_inline3(v14 - v6, v17) - func_ov028_020d7cac_inline3(v15 - v7, v18), v19);
-                v14 += (s32) ((v21 * v11 + 0x800) >> 0xc);
+                v14 += (s32) (((v21 << 32 >> 32) * v11 + 0x800) >> 0xc);
                 v15 += (s32) ((v21 * v10 + 0x800) >> 0xc);
             }
             *(volatile s32 *) 0x4000488 = 0x200;
-            func_ov028_020d7cac_inline(v12 << 4 >> 0x10, v13 << 4 >> 0x10, (s16) v8);
+            func_ov028_020d7cac_inline(v12 >> 0xc, v13 >> 0xc, v8);
             *(volatile s32 *) 0x4000488 = 0;
-            func_ov028_020d7cac_inline5(v14 << 4 >> 0x10, v15 << 4 >> 0x10);
+            func_ov028_020d7cac_inline2(v14 >> 0xc, v15 >> 0xc);
             v4 = v12;
             v5 = v13;
             v6 = v14;

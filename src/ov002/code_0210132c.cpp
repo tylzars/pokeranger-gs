@@ -2081,9 +2081,8 @@ void UnkStruct_0210132c::func_ov002_02104334(BOOL a1, CFieldContext *a2, Unk0200
             mUnk_08->func_ov002_0210026c(g->mUnk_1df4, &u, a7, d, a9);
             mUnk_08->func_v11();
         } else {
+            mUnk_4c = *p;
             h += a5 * d;
-            mUnk_4c.mUnk_00 = p->mUnk_00;
-            mUnk_4c.mUnk_04 = p->mUnk_04;
             if (h > a4) {
                 h = a4;
             }

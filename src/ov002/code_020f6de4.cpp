@@ -10,32 +10,42 @@
 #include "unk_virtuals.h"
 #include "main/code_02013b3c.h"
 
-static inline Unk020031ac func_v2_inline(const Unk020031ac &a0, const Unk020031ac &a1) {
+static inline Unk020031acB func_v2_inline(const Unk020031ac &a0, const Unk020031ac &a1) {
+    Unk020031acB v1(a0);
+
+    v1.mUnk_00 += a1.mUnk_00;
+    v1.mUnk_04 += a1.mUnk_04;
+    return v1;
+}
+
+static inline void func_v2_inline5(CActor *a0, const Unk020031ac &a1, const Unk020031ac &a2) {
     Unk020031ac v1;
 
-    v1.mUnk_00 = a0.mUnk_00 + a1.mUnk_00;
-    v1.mUnk_04 = a0.mUnk_04 + a1.mUnk_04;
-    return v1;
+    v1.mUnk_00 = a1.mUnk_00 + a2.mUnk_00;
+    v1.mUnk_04 = a1.mUnk_04 + a2.mUnk_04;
+    a0->func_v10(&v1);
 }
 
 static inline BOOL func_v2_inline2(s32 a0, s32 a1) {
     return a0 != a1;
 }
 
+static inline BOOL func_v2_inline4(CActorEffect *a0) {
+    return a0->mUnk_1e6 != 0 && a0->mUnk_1e6 != 4;
+}
+
 static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
     return (a0 & a1) != 0;
 }
 
-// non-matching: size, frame
 void CFieldActor::func_v2(s32 a1) {
-    Unk020031ac v1;
     CFieldContext *v6;
     struct UnkStruct_020126e4B *v7;
     void *v8;
     s32 v9;
     s32 i;
 
-    v1 = mUnk_b0.mUnk_04;
+    Unk020031acB v1(mUnk_b0.mUnk_04);
     v6 = data_ov002_021260e0;
     switch (mUnk_7e0) {
         case 1:
@@ -91,20 +101,20 @@ void CFieldActor::func_v2(s32 a1) {
     if (func_v2_inline2(*(s32 *) ((u8 *) this + 0x58c), -1)) {
         v7 = func_020126e4((struct Unk02012214 *) &mUnk_20, 0);
         if (v7) {
-            func_0204f2c4((CActorIcon *) &mUnk_1d8, ((s16 *) v7)[0] << 4, 0,
-                          (((s16 *) v7)[2] - ((s16 *) v7)[1]) << 4);
+            func_0204f2c4((CActorIcon *) &mUnk_1d8, ((s16 *) v7)[0] << 4, 0, (((s16 *) v7)[2] - ((s16 *) v7)[1]) << 4);
         } else {
             func_0204f2c4((CActorIcon *) &mUnk_1d8, 0, 0, 0x20000);
         }
+        ((UnkVirtuals *) &mUnk_1d8)->func_v0(a1);
     }
-    ((UnkVirtuals *) &mUnk_1d8)->func_v0(a1);
     if (mUnk_5e0.mUnk_04_0) {
-        Unk020031ac v4 = func_v2_inline(func_v2_inline(*func_v11(), *(Unk020031ac *) ((u8 *) this + 0x44)), mUnk_7cc);
-        mUnk_5e0.func_v10(&v4);
+        Unk020031acB v4 = func_v2_inline(*func_v11(), *(Unk020031ac *) ((u8 *) this + 0x44));
+        func_v2_inline5(&mUnk_5e0, v4, mUnk_7cc);
         mUnk_5e0.func_v2(a1);
     }
     if (func_ov002_020e9be0_inline(1) && func_v24()) {
-        v9 = (*(s32 *) ((u8 *) this + 0xa8) >> 12) % func_v25();
+        s32 k = *(s32 *) ((u8 *) this + 0xa8);
+        v9 = (k >> 12) % func_v25();
         if (mUnk_7b9 != 0 && v9 == 0) {
             func_ov002_020f7a40((struct Unkov002_020f7a40Y *) this, 1, 1);
         }
@@ -113,34 +123,25 @@ void CFieldActor::func_v2(s32 a1) {
         mUnk_7b9 = -1;
     }
     if (func_v2_inline3(*(u32 *) ((u8 *) this + 0x184), 1)) {
-        s16 *t = (s16 *) ((u8 *) this + 0x7d4);
-
-        if (t[2] > 0 && t[1] >= t[2]) {
+        if (mUnk_7d8 > 0 && mUnk_7d6 >= mUnk_7d8) {
             func_02011558((struct Unk020114d4 *) &mUnk_148);
-            t[2] = -1;
-            t[1] = 0;
+            mUnk_7d8 = -1;
+            mUnk_7d6 = 0;
         } else {
-            u16 c;
-            s32 k;
-            s32 r;
-            s32 g;
-            s32 b;
-
-            t[1] += a1;
-            c = t[0];
-            k = (t[1] & 0x20) ? (t[1] & 0x1f) : 0x1f - (t[1] & 0x1f);
-            r = c & 0x1f;
-            g = (c & 0x3e0) >> 5;
-            b = (c & 0x7c00) >> 10;
-            *(u16 *) ((u8 *) this + 0x182) = (((0x1f - r) * k + (r << 5)) / 32) |
-                                             ((((0x1f - g) * k + (g << 5)) / 32) << 5) |
-                                             ((((0x1f - b) * k + (b << 5)) / 32) << 10);
+            mUnk_7d6 += a1;
+            u16 c = mUnk_7d4;
+            s32 r = c & 0x1f;
+            s32 g = (c & 0x3e0) >> 5;
+            s32 b = (c & 0x7c00) >> 10;
+            s32 k = (mUnk_7d6 & 0x20) ? (mUnk_7d6 & 0x1f) : 0x1f - (mUnk_7d6 & 0x1f);
+            r = ((0x1f - r) * k + (r << 5)) / 32;
+            g = ((0x1f - g) * k + (g << 5)) / 32;
+            b = ((0x1f - b) * k + (b << 5)) / 32;
+            *(u16 *) ((u8 *) this + 0x182) = r | (g << 5) | (b << 10);
         }
     }
     v9 = func_02003234(0x20);
     for (i = 0; i < 4; i++) {
-        s32 j;
-
         if (mUnk_5b0[i] == 0) {
             continue;
         }
@@ -153,17 +154,15 @@ void CFieldActor::func_v2(s32 a1) {
             }
         }
         ((UnkVirtuals *) mUnk_5b0[i])->func_v10(&v5);
-        func_ov002_020db2ac((struct Unk02012e70_13 *) ((u8 *) v6 + 0x22fc), (s32) mUnk_5b0[i], 1);
+        func_ov002_020db2ac((struct Unk02012e70_13 *) &v6->mUnk_22fc, (s32) mUnk_5b0[i], 1);
         switch (mUnk_5d0[i]) {
             case 1:
                 if (func_ov002_020d9e58((struct Unkov002_021260e0_28 *) v6, *(struct Unkov002_020d9e58Y *) &v5)) {
-                    j = *((u8 *) mUnk_5b0[i] + 0x1e6);
-                    if (!(j != 0 && j != 4)) {
+                    if (!func_v2_inline4((CActorEffect *) mUnk_5b0[i])) {
                         ((UnkVirtuals *) mUnk_5b0[i])->func_v22(v9, -1, 0);
                     }
                 } else {
-                    j = *((u8 *) mUnk_5b0[i] + 0x1e6);
-                    if (j != 0 && j != 4) {
+                    if (func_v2_inline4((CActorEffect *) mUnk_5b0[i])) {
                         ((UnkVirtuals *) mUnk_5b0[i])->func_v23(0);
                     }
                 }
@@ -176,22 +175,20 @@ void CFieldActor::func_v2(s32 a1) {
         ((UnkVirtuals *) mUnk_5b0[i])->func_v2(a1);
     }
     i = 0;
-    if (func_ov002_020e9be0_inline(0x80) && !(mUnk_7e0 != 0)) {
-        v8 = func_0203fdd8((struct Unk0203f8f4Z *) ((u8 *) v6 + 0x1f74), 10);
+    if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {
+        v8 = func_0203fdd8((struct Unk0203f8f4Z *) &v6->mUnk_1f74, 10);
         if (v8) {
             v9 = func_02040834(
                 (CMapPlacementDataLayerWallAttribute *) v8,
                 func_02040910((CMapPlacementDataLayerWallAttribute *) v8, (struct Unk02040860 *) func_v11()));
-            if (v9 > 0) {
-                if (v9 <= 50) {
-                    i = 1;
-                }
-                if (i) {
-                    mUnk_7dc |= 0x100;
-                } else {
-                    mUnk_7dc &= ~0x100;
-                }
+            if (v9 >= 1 && v9 <= 50) {
+                i = 1;
             }
         }
+    }
+    if (i) {
+        mUnk_7dc |= 0x100;
+    } else {
+        mUnk_7dc &= ~0x100;
     }
 }

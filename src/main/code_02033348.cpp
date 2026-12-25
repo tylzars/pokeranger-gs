@@ -2,6 +2,7 @@
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
 #include "code_0207638c.h"
+#include "fx_mtx44.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
 #include "main/code_02013b3c.h"
@@ -20,8 +21,10 @@ const u8 data_0209c0e6[10] = {1, 0, 0, 0, 0, 0, 0, 4, 0, 0x10};
 const u8 data_0209c0f0[10] = {2, 0, 0, 0, 0, 0x10, 0xf0, 0xff, 0, 0};
 const u16 data_0209c0fa[7] = {3, 4, 5, 6, 7, 8, 0};
 
-// it
-// non-matching: order
+static inline u16 func_02033348_inline(s32 a0) {
+    return DEG_TO_ANGLE(a0 << 0xc);
+}
+
 void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     struct Unk020292c4B *v1;
     s32 v2;
@@ -41,10 +44,9 @@ void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     mUnk_144 = a1->mUnk_44;
     mUnk_f4 = a1->mUnk_2c;
     mUnk_f8 = a1->mUnk_30;
-    mUnk_114 = DEG_TO_ANGLE(a1->mUnk_38 << 0xc);
+    mUnk_114 = func_02033348_inline(a1->mUnk_38);
     mUnk_116 = a1->mUnk_3a << 1;
-    v2 = a1->mUnk_3a;
-    mUnk_118 = MUL_FIXED12_ROUNDED(v2, 0x2000);
+    mUnk_118 = FX_Mul(a1->mUnk_3a, 0x2000);
     mUnk_fc = 0;
     mUnk_100 = 0;
     mUnk_104 = 0x1000000000LL / mUnk_f4;
@@ -69,15 +71,16 @@ void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     mUnk_84 = 8 << v1->mUnk_24;
     v2 = func_02033c38(v1->mUnk_20);
     v3 = func_02033c38(v1->mUnk_24);
-    mUnk_a8.mUnk_00 = mUnk_a0;
-    mUnk_a8.mUnk_04 = mUnk_a4;
-    mUnk_a8.mUnk_14 = a1->mUnk_18;
-    mUnk_a8.mUnk_08 = 3;
-    mUnk_a8.mUnk_0c = 0;
-    mUnk_a8.mUnk_10 = 0;
-    mUnk_a8.mUnk_18 = a1->mUnk_1c;
-    mUnk_a8.mUnk_1c = 0;
-    mUnk_a8.mUnk_20 = 0x7fff;
+    struct Unk02029298B *b = &mUnk_a8;
+    b->mUnk_00 = mUnk_a0;
+    b->mUnk_04 = mUnk_a4;
+    b->mUnk_14 = a1->mUnk_18;
+    b->mUnk_08 = 3;
+    b->mUnk_0c = 0;
+    b->mUnk_10 = 0;
+    b->mUnk_18 = a1->mUnk_1c;
+    b->mUnk_1c = 0;
+    b->mUnk_20 = 0x7fff;
     func_02030cc8(a1->mUnk_1c, &mUnk_148);
     func_02029298(&mUnk_a8);
     v4 = a1->mUnk_0c;
@@ -85,7 +88,8 @@ void CEnvEffectPrimTri::func_v7(struct Unk02033348B *a1) {
     v6 = mUnk_f0;
     v8 = ((v4 * 2 + 3) & ~3) + v4 * 0x20 + 0x20;
     mUnk_28[0] = func_020010ec(v8, 4);
-    v7 = &a1->mUnk_08->mUnk_10;
+    struct Unk02033348D *d = a1->mUnk_08;
+    v7 = &d->mUnk_10;
     func_020765e4(&b0, mUnk_28[0], v8);
     func_02074ea8(&b0, 0);
     for (i = 0; i < v4; i++) {

@@ -53,30 +53,14 @@ static inline BOOL Press020d226c(struct Unkov030_020d05e0 *a) {
     }
     return FALSE;
 }
-// non-matching: size, frame
 s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
     struct Unk02001d9c *v1;
     struct Unk02044c24X *v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
     s32 v6;
-    s32 v8;
-    u32 v9;
-    s32 v10;
     s32 v11;
-    s32 v12;
-    struct Unkov030_020d226cU *v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
     s32 v17;
-    s32 v18;
-    s32 v19;
     s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
     s32 v24;
     s32 v25;
     s32 v26;
@@ -85,58 +69,47 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
     s32 v29;
     s32 v30;
     s32 v31;
-    s32 v32;
     s32 v33;
 
     v1 = data_020aa19c.func_02001d9c();
     v2 = (struct Unk02044c24X *) data_020aa0f4.func_0200148c();
     v3 = 0;
-    v4 = v1->mUnk_0c;
-    v5 = v4;
     v6 = a0->mUnk_1b1f0;
-    if (v5 != 0 || v1->mUnk_0f != 0) {
-        v8 = (s16) v1->mUnk_06;
-        v9 = 0;
-        v10 = (s16) v1->mUnk_04;
+    if (v1->mUnk_0c != 0 || v1->mUnk_0f != 0) {
+        s16 v8 = v1->mUnk_06;
+        s16 v10 = v1->mUnk_04;
         v11 = -1;
-        do {
-            v15 = Contains020d226c(&data_ov030_020d5738[v9], v10, v8);
-            if (v15 == 1) {
-                v11 = v9;
+        for (u32 i = 0; i < 0xc; i++) {
+            if (Contains020d226c(&data_ov030_020d5738[i], v10, v8) == 1) {
+                v11 = i;
                 break;
             }
-            v9++;
-        } while (v9 < 0xc);
+        }
         if (v11 >= 0) {
-            if (v4 != 0) {
+            if (v1->mUnk_0c != 0) {
                 a0->mUnk_1b204 = v11;
             } else if (a0->mUnk_1b204 != v11) {
                 v11 = -1;
             }
             switch (v11) {
                 case 0:
-                    func_0200b888((struct Unk0200b888 *) ((u8 *) ((u8 *) a0 + 0x1b018)), 1, 0x1000, 0);
+                    func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[3].mUnk_04, 1, 0x1000, 0);
                     v3 = -1;
                     break;
                 case 1:
                     if (a0->mUnk_1b200 != 0) {
-                        func_0200b888((struct Unk0200b888 *) ((u8 *) ((u8 *) a0 + 0x1adb4)), 2, 0x1000, 0);
+                        func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[0].mUnk_04, 2, 0x1000, 0);
                         func_ov030_020d27dc(a0, 3, -1, 1, 8);
                     }
                     break;
                 case 2:
                     if (a0->mUnk_1b200 != 0) {
-                        func_0200b888((struct Unk0200b888 *) ((u8 *) ((u8 *) a0 + 0x1ae80)), 5, 0x1000, 0);
+                        func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[1].mUnk_04, 5, 0x1000, 0);
                         func_ov030_020d27dc(a0, 3, 1, 1, 8);
                     }
                     break;
                 case 3:
-                    if ((a1->mUnk_58 & 8) != 0) {
-                        v16 = 1;
-                    } else {
-                        v16 = 0;
-                    }
-                    if (v16 == 1) {
+                    if (Press020d226c(a1) == 1) {
                         v3 = 1;
                     }
                     break;
@@ -149,17 +122,11 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
                 case 0xa:
                 case 0xb:
                     v17 = v11 - 4;
-                    if ((a1->mUnk_58 & 8) != 0) {
-                        v18 = 1;
-                    } else {
-                        v18 = 0;
-                    }
-                    v19 = a0->mUnk_1b1fc;
-                    if (v18 == 1) {
-                        if (v17 + (v19 << 2) <= a0->mUnk_1b1ec) {
+                    if (Press020d226c(a1) == 1) {
+                        if (v17 + (a0->mUnk_1b1fc << 2) <= a0->mUnk_1b1ec) {
                             func_ov030_020d27dc(a0, 0, v17, 1, 1);
                         }
-                    } else if (v17 + (v19 << 2) < a0->mUnk_1b1ec) {
+                    } else if (v17 + (a0->mUnk_1b1fc << 2) < a0->mUnk_1b1ec) {
                         func_ov030_020d27dc(a0, 0, v17, 1, 1);
                     }
                     break;
@@ -169,10 +136,9 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
             v20 = a0->mUnk_1b200;
             if (v20 != 0) {
                 if (a0->mUnk_1b204 != 0x63) {
-                    v21 = a0->mUnk_1adb0[2].mUnk_8c.mUnk_04 << 4;
-                    v22 = v21 >> 0x10;
-                    v23 = a0->mUnk_1adb0[2].mUnk_8c.mUnk_08 << 4 >> 0x10;
-                    if (v10 >= v21 >> 0x10 && v10 < (s16) (v22 + 0x10) && v8 >= v23 && v8 < (s16) (v23 + 0x10)) {
+                    s16 v21 = a0->mUnk_1adb0[2].mUnk_8c.mUnk_04 >> 12;
+                    s16 v23 = a0->mUnk_1adb0[2].mUnk_8c.mUnk_08 >> 12;
+                    if (v10 >= v21 && v10 < (s16) (v21 + 0x10) && v8 >= v23 && v8 < (s16) (v23 + 0x10)) {
                         v24 = 1;
                     } else {
                         v24 = 0;
@@ -202,19 +168,14 @@ s32 func_ov030_020d226c(CSignMemoListState *a0, struct Unkov030_020d05e0 *a1) {
     } else if (v1->mUnk_0e != 0) {
         a0->mUnk_1b204 = v3 - 1;
         if (a0->mUnk_1b200 != 0) {
-            func_0200b888((struct Unk0200b888 *) ((u8 *) ((u8 *) a0 + 0x1adb4)), 1, 0x1000, v3);
-            func_0200b888((struct Unk0200b888 *) ((u8 *) ((u8 *) a0 + 0x1ae80)), 4, 0x1000, v3);
+            func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[0].mUnk_04, 1, 0x1000, v3);
+            func_0200b888((struct Unk0200b888 *) &a0->mUnk_1adb0[1].mUnk_04, 4, 0x1000, v3);
         }
     }
     if (a0->mUnk_1b1f0 == v6) {
         v29 = v2->mUnk_06;
         if ((u16) (v29 & 1) != 0) {
-            if ((a1->mUnk_58 & 8) != 0) {
-                v32 = 1;
-            } else {
-                v32 = 0;
-            }
-            if (v32 == 1) {
+            if (Press020d226c(a1) == 1) {
                 v3 = 1;
             }
         } else if ((u16) (v29 & 2) != 0) {

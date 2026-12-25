@@ -243,13 +243,12 @@ void CEnvEfParamPrim::func_v11(struct Unk0202bd34B *a1) {
     mUnk_168 = a1->mUnk_04;
 }
 
-// non-matching: frame, regs, order
+#pragma opt_common_subs off
+// non-matching: regs
 void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
 
     func_v5(a1->mUnk_02);
     mUnk_110 = a1->mUnk_2c;
@@ -264,11 +263,12 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
             if (mUnk_7c == 0x2f) {
                 v1 += 29;
             }
+            mUnk_04 = v1;
             break;
-        case 2:
+        default:
+            mUnk_04 = v1;
             break;
     }
-    mUnk_04 = v1;
     mUnk_11c = a1->mUnk_0a;
     mUnk_11e = a1->mUnk_0c;
     v2 = a1->mUnk_5c;
@@ -276,11 +276,13 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
         v2 = data_020c20bc_inline(8) + 40;
     }
     mUnk_a8.mUnk_14 = v2;
+    s32 v4 = FX_SinCosTable_[(mUnk_11c >> 4) * 2 + 1];
+    s32 v5 = FX_SinCosTable_[(mUnk_11c >> 4) * 2];
     v1 = a1->mUnk_18;
-    v4 = FX_SinCosTable_[(mUnk_11c >> 4) * 2 + 1];
-    v5 = FX_SinCosTable_[(mUnk_11c >> 4) * 2];
-    mUnk_144 = MUL_FIXED12_ROUNDED(v1, v4);
-    mUnk_148 = MUL_FIXED12_ROUNDED(v1, v5);
+    s32 x = FX_Mul(v1, v4);
+    s32 y = FX_Mul(v1, v5);
+    mUnk_144 = x;
+    mUnk_148 = y;
     CEnvEffectBase::func_v18(1, -1);
     if (a1->mUnk_3c.mUnk_00 != 0xffff) {
         v3 = a1->mUnk_10 << 12;
@@ -302,7 +304,7 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
         CEnvEffectBase::func_v18(0, -1);
         mUnk_100 = 1;
     }
-    if (mUnk_7c == 0x2e || (u32) mUnk_7c == 0x2f) {
+    if (mUnk_7c == 0x2e || mUnk_7c == 0x2f) {
         CEnvEffectBase::func_v18(0, -1);
         if (mUnk_7c == 0x2f) {
             mUnk_a8.mUnk_1c = 0x800;
@@ -321,7 +323,7 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
         mUnk_f8 = 1;
         mUnk_108 = 4;
     }
-    if (mUnk_7c == 0x86 || (u32) mUnk_7c == 0x87) {
+    if (mUnk_7c == 0x86 || mUnk_7c == 0x87) {
         mUnk_20 = (struct Unk02029424B *) data_0209c00c;
     }
     if (mUnk_7c == 0x8e) {
@@ -358,10 +360,9 @@ void CEnvEfParamPrim::func_020300d0(UnkStruct_02023088 *a1) {
                 mUnk_158 = a1->mUnk_34.mUnk_04;
             }
             break;
-        case 2:
-            break;
     }
 }
+#pragma opt_common_subs reset
 
 s32 CEnvEfParamPrim::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CEnvEffectBase::func_v2(a1, a2);

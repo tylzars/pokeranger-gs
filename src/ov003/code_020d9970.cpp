@@ -1041,7 +1041,6 @@ void CCaptureUpperPartyScreen::func_v10() {
     func_02018320((struct Unk02018320_2 *) &mUnk_15c);
 }
 
-// non-matching: regs, order
 s32 Unk0205f6d4::func_ov003_020d9cf8() {
     s32 v1;
 
@@ -1073,14 +1072,22 @@ s32 Unk0205f6d4::func_ov003_020d9cf8() {
                 }
                 for (s32 i = 0; i < mUnk_00; i++) {
                     v1 = mUnk_64[i] * 4;
-                    mUnk_108[i] =
-                        mUnk_e4->func_02018cb0(1, v1 + 0xe4a, v1 + 0xe49, v1 + 0xe4b, v1 + 0xe4c, i == 0 ? 2 : -2, 1);
+                    s32 v2 = v1 + 0xe4a;
+                    s32 v3 = v1 + 0xe49;
+                    s32 v4 = v1 + 0xe4b;
+                    s32 v5 = v1 + 0xe4c;
+                    s32 v6 = i == 0 ? 2 : -2;
+                    mUnk_108[i] = mUnk_e4->func_02018cb0(1, v2, v3, v4, v5, v6, 1);
                     mUnk_e4->func_02016c84(1, i + 8, mUnk_84[i]);
                 }
                 for (s32 i = 0; i < mUnk_00; i++) {
                     v1 = mUnk_a4[i] * 4;
-                    mUnk_128[i] =
-                        mUnk_e4->func_02018cb0(1, v1 + 0xe02, v1 + 0xe01, v1 + 0xe03, v1 + 0xe04, i == 0 ? 2 : -2, 1);
+                    s32 v2 = v1 + 0xe02;
+                    s32 v3 = v1 + 0xe01;
+                    s32 v4 = v1 + 0xe03;
+                    s32 v5 = v1 + 0xe04;
+                    s32 v6 = i == 0 ? 2 : -2;
+                    mUnk_128[i] = mUnk_e4->func_02018cb0(1, v2, v3, v4, v5, v6, 1);
                 }
                 mUnk_148 = 2;
             }

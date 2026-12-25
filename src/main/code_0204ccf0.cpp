@@ -269,7 +269,7 @@ extern u8 data_020a7cfc[];
 extern u8 data_020a7d68[];
 extern u8 data_020a7dbc[];
 
-// non-matching: size, frame
+// non-matching: regs, order
 void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     CCommuFieldUpperNormal *self = (CCommuFieldUpperNormal *) a0;
     struct Unk0201a6e0 *object = *(struct Unk0201a6e0 **) ((u8 *) self->mUnk_29c + 0x22d0);
@@ -302,8 +302,8 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     s32 index = -1;
     switch (a1) {
         case 0:
-            index = result;
             message = result;
+            index = result;
             break;
         case 1:
         case 2:
@@ -313,10 +313,10 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
             break;
     }
     if (message >= 0) {
-        message = ((s32 *) data_020a7dbc)[message];
-    }
-    if (message >= 0 && message >= 0) {
-        func_0201a6e0(object, message);
+        s32 frame = ((s32 *) data_020a7dbc)[message];
+        if (frame >= 0) {
+            func_0201a6e0(object, frame);
+        }
     }
     if (a1 > 0 && index >= 0) {
         struct Unk020b8878 *info = &data_020b8878[(u8) a2];
@@ -331,9 +331,12 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     if (index < 0) {
         return;
     }
-    s32 palette = 0;
+    s32 palette;
     switch (data_020bd32c.func_0205eb40()) {
         case 1:
+            palette = 0;
+            break;
+        default:
             palette = 0;
             break;
     }

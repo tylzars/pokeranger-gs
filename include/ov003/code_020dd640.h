@@ -24,7 +24,6 @@ class CCaptureCircle;
 struct Unkov003_020de69c;
 struct Unkov003_020e0990;
 struct Unkov003_020e0a44;
-struct Unkov003_020e16d0Y;
 struct Unkov003_020e21c8D;
 struct Unkov003_020e2ec4Y;
 union Unkov003_020e3874;
