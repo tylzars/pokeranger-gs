@@ -1,4 +1,5 @@
 #include "ov028/code_020d7cac.h"
+#include "registers.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02010000.h"
 #include "main/code_0201ab68.h"
@@ -205,7 +206,7 @@ void CDemoLogoState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
     GXS_SetVisiblePlane(0x2);
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetVisiblePlane(0x3);
     func_ov028_020d2924((Unkov028_020d29d4Z *) a1, 1, 0, 1);
     v1 = func_0207331c((vu16 *) 0x400006c) > 0 ? 2 : 1;

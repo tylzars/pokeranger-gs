@@ -254,14 +254,14 @@ s32 func_ov004_02297e1c(void) {
     data_ov004_022f1ae4.mUnk_00 = (int) (OS_GetIrqFunction(1));
     OS_SetIrqFunction(1, TaskVBlankIrqHandler);
     OS_ResetRequestIrqMask(1);
-    v1 = *(vu16 *) 0x4000208;
-    *(vu16 *) 0x4000208 = 1;
+    v1 = reg_OS_IME;
+    reg_OS_IME = 1;
     return OS_EnableInterrupts(1, v1);
 }
 
 s32 func_ov004_02297e90(void) {
-    u16 r6old = *(vu16 *) 0x4000208;
-    *(vu16 *) 0x4000208 = 0;
+    u16 r6old = reg_OS_IME;
+    reg_OS_IME = 0;
     OS_SetIrqMask((*(struct Unkov004_022f1ae4 *) &data_ov004_022f1ae4).mUnk_04);
     return ((s32(*)(...)) OS_SetIrqFunction)(1, (*(struct Unkov004_022f1ae4 *) &data_ov004_022f1ae4).mUnk_00);
 }

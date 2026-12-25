@@ -1,4 +1,5 @@
 #include "ov003/code_020ed44c.h"
+#include "registers.h"
 #include "cache_flush_and_invalidate.h"
 #include "main/code_02000b98.h"
 #include "main/code_02009e6c.h"
@@ -205,7 +206,7 @@ void func_ov003_020ed968(s32 a0) {
             v4 += 0x820;
         } while (v1 < v6);
     }
-    *(vu16 *) 0x4000050 = 0;
+    reg_G2_BLDCNT = 0;
     p->mUnk_04 = 3;
 }
 

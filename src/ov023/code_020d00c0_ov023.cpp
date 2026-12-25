@@ -1,4 +1,5 @@
 #include "ov023/code_020d00c0_ov023.h"
+#include "registers.h"
 #include "main/code_02096684.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
@@ -164,24 +165,24 @@ void CWaterScene::func_v9() {
     func_02073858(0x40);
     func_02073708(0x10);
     GX_SetOBJVRamModeChar(0x10);
-    *(vu16 *) 0x4000008 = *(vu16 *) 0x4000008 & ~3;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 1;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 2;
-    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 3;
+    reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     GX_SetVisiblePlane(0);
     GXS_SetGraphicsMode(0);
     func_02073f6c(0x100);
     GX_SetBankForSubBG(0x80);
     GXS_SetOBJVRamModeChar(0x10);
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 1;
-    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & ~3) | 2;
-    *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & ~3) | 3;
-    *(vu16 *) 0x400100e = *(vu16 *) 0x400100e & ~3;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
+    reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~3;
     GXS_SetVisiblePlane(0);
     G2x_SetBlendAlpha_((vu16 *) (0x4000050), 1, 0xf, 0, 0);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
 }
@@ -456,7 +457,7 @@ void CWaterContext::func_ov023_020d09d8() {
             v7++;
         } while (v7 < mUnk_1b00);
     }
-    *(vu16 *) 0x4000050 = 0;
+    reg_G2_BLDCNT = 0;
 }
 
 void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {

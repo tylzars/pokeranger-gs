@@ -1,4 +1,5 @@
 #include "main/code_0206149c.h"
+#include "registers.h"
 #include "code_020731b8.h"
 #include "code_02073478.h"
 #include "code_02073708.h"
@@ -329,10 +330,10 @@ void CMultiPlayMenuScene::func_v16() {
     GX_SetBankForBG(3);
     func_02073708(0x70);
     GX_SetBankForLCDC(0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | 0x10;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     GX_SetBankForSubBG(0x180);
     func_02073f6c(8);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | 0x10;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
 }
 
 void CMultiPlayMenuScene::func_v17() {

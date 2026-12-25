@@ -1,4 +1,5 @@
 #include "main/code_02005e20.h"
+#include "registers.h"
 #include "code_0206abb0.h"
 #include "code_0206ac44.h"
 #include "code_0206bab4.h"
@@ -395,42 +396,42 @@ void CBGText::func_02006544(s32 a1, s32 a2, s32 a3) {
     mUnk_08 = a1;
     switch (a1) {
         case 0:
-            *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & 0x43) | (a2 << 8) | (a3 << 2);
+            reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | (a2 << 8) | (a3 << 2);
             pl0 = GX_GetVisiblePlane();
             GX_SetVisiblePlane(pl0 | 1);
             break;
         case 1:
-            *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | (a2 << 8) | (a3 << 2);
+            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (a2 << 8) | (a3 << 2);
             pl1 = GX_GetVisiblePlane();
             GX_SetVisiblePlane(pl1 | 2);
             break;
         case 2:
-            *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | (a2 << 8) | (a3 << 2);
+            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (a2 << 8) | (a3 << 2);
             pl2 = GX_GetVisiblePlane();
             GX_SetVisiblePlane(pl2 | 4);
             break;
         case 3:
-            *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | (a2 << 8) | (a3 << 2);
+            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (a2 << 8) | (a3 << 2);
             pl3 = GX_GetVisiblePlane();
             GX_SetVisiblePlane(pl3 | 8);
             break;
         case 4:
-            *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & 0x43) | (a2 << 8) | (a3 << 2);
+            reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | (a2 << 8) | (a3 << 2);
             pl4 = GXS_GetVisiblePlane();
             GXS_SetVisiblePlane(pl4 | 1);
             break;
         case 5:
-            *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & 0x43) | (a2 << 8) | (a3 << 2);
+            reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | (a2 << 8) | (a3 << 2);
             pl5 = GXS_GetVisiblePlane();
             GXS_SetVisiblePlane(pl5 | 2);
             break;
         case 6:
-            *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & 0x43) | (a2 << 8) | (a3 << 2);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (a2 << 8) | (a3 << 2);
             pl6 = GXS_GetVisiblePlane();
             GXS_SetVisiblePlane(pl6 | 4);
             break;
         case 7:
-            *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & 0x43) | (a2 << 8) | (a3 << 2);
+            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | (a2 << 8) | (a3 << 2);
             pl7 = GXS_GetVisiblePlane();
             GXS_SetVisiblePlane(pl7 | 8);
             break;

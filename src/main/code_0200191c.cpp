@@ -1,4 +1,5 @@
 #include "main/code_0200191c.h"
+#include "registers.h"
 #include "code_02068e10.h"
 #include "code_020792f0.h"
 #include "code_0207d6e4.h"
@@ -211,8 +212,8 @@ CIrqControl::CIrqControl() {}
 CIrqControl::~CIrqControl() {}
 
 void CIrqControl::func_02001e10() {
-    u16 r6old = *(vu16 *) 0x4000208;
-    *(vu16 *) 0x4000208 = 1;
+    u16 r6old = reg_OS_IME;
+    reg_OS_IME = 1;
     func_02001e44((s32) ((s32 *) this), (s32) 0);
     func_02001e7c((s32) ((s32 *) this), (s32) 0);
 }

@@ -1,4 +1,5 @@
 #include "ov009/code_020d219c.h"
+#include "registers.h"
 #include "main/code_02013b3c.h"
 #include "main/code_0205c3a4.h"
 #include "main/code_02006ae4.h"
@@ -171,7 +172,7 @@ void CDictionaryScene::func_ov009_020d26d0() {
     v1 = &data_020aa770;
     mUnk_23e8 = func_02017988((struct Unk02016c84Y *) &mUnk_20, 0, 0);
     func_020177e0((u8 *) &mUnk_20, 0, 0, 0, 0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1900;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1900;
     func_02016878((struct Unk02016750 *) &mUnk_20, 0, 0xa, 0);
     func_02016878((struct Unk02016750 *) &mUnk_20, 0, 0xb, 0);
     func_02016878((struct Unk02016750 *) &mUnk_20, 0, 0xc, 0);

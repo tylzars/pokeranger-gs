@@ -185,10 +185,10 @@ s32 func_0203f1d4(s32 a0) {
 }
 
 s32 CFieldTargetLine::func_v2(s32 a1, struct Unk020291bcB *a2) {
-    *(volatile s32 *) 0x4000450 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    reg_G3_MTX_RESTORE = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = a1 + 1;
     return 1;
 }
 

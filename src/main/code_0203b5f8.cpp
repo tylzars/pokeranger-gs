@@ -1,4 +1,5 @@
 #include "main/code_0203b5f8.h"
+#include "registers.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
@@ -351,7 +352,7 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
 
     if (a0->mUnk_3c[0] != 0 && a0->mUnk_10 == 1) {
         MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
-        *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;
+        reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
@@ -372,7 +373,7 @@ void CEnvEffectEmitPrim::func_v3(IDrawableListener *a1) {
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        *(vu16 *) 0x4000060 = *(vu16 *) 0x4000060 & 0xcfef;
+        reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfef;
     }
     if (!a1) {
         return;

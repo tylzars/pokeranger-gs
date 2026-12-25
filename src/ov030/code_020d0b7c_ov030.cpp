@@ -1,4 +1,5 @@
 #include "ov030/code_020d0b7c_ov030.h"
+#include "registers.h"
 #include "code_02073478.h"
 #include "code_02073708.h"
 #include "code_02074110.h"
@@ -309,8 +310,8 @@ void CSignMemoListState::func_ov030_020d1564() {
 
     struct Unk0200a910 b0;
     t1 = 3;
-    t0 = (*(vu16 *) 0x400000e & 0x43) | 0x204 | 0x400;
-    *(vu16 *) 0x400000e = t0;
+    t0 = (reg_G2_BG3CNT & 0x43) | 0x204 | 0x400;
+    reg_G2_BG3CNT = t0;
     mUnk_1ad58.mUnk_00 = t1;
     func_ov030_020d17ac(&mUnk_1ad58, 0x2595, 0x2596, 0x2597);
     func_ov030_020d17f8(&mUnk_1ad58);
@@ -318,7 +319,7 @@ void CSignMemoListState::func_ov030_020d1564() {
     if (v1 == 0) {
         func_ov030_020d2ad0((s32) this, (s32) 0xb, (s32) 0, (s32) 0x1b, (s32) 0xa, (s32) 0x14, (s32) 0xc, (s32) 3);
     }
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 4 | 0x8000;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4 | 0x8000;
     b0.mUnk_00 = 1;
     b0.func_0200a8b8(&b0.mUnk_20, 0x2598, 0);
     DC_StoreAll();
@@ -332,7 +333,7 @@ void CSignMemoListState::func_ov030_020d1564() {
     DC_StoreAll();
     b0.func_0200a988(0, 0, 0);
     b0.func_0200a8f0();
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x208;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x208;
     b0.mUnk_00 = 1;
     func_ov030_020d17ac((struct Unk0200a910 *) &b0, 0x2599, 0x259a, 0x259b);
     b0.func_0200a910(0, 0, 0);

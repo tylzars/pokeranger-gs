@@ -1,4 +1,5 @@
 #include "code_02074110.h"
+#include "registers.h"
 #include "code_02073fdc.h"
 
 s32 func_02074110(void) {
@@ -10,12 +11,12 @@ s32 func_02074124(void) {
 }
 
 s32 func_02074138(void) {
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x40000000;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x40000000;
     return resetBankForX_(&data_020c64b2);
 }
 
 s32 func_0207415c(void) {
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & -0x80000001;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & -0x80000001;
     return resetBankForX_(&data_020c64b4);
 }
 
@@ -44,12 +45,12 @@ s32 func_020741e4(void) {
 }
 
 s32 func_020741f8(void) {
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x40000000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x40000000;
     return resetBankForX_(&data_020c64ba);
 }
 
 s32 func_02074220(void) {
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & -0x80000001;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & -0x80000001;
     return resetBankForX_(&data_020c64bc);
 }
 

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "registers.h"
 #include "code_020797b0.h"
 #include "code_020793dc.h"
 #include "processor_interrupt_flags_and_halt.h"
@@ -22,7 +23,7 @@ void func_020798e8(s32 a0, s32 a1, s32 a2, s32 (*a3)(), s32 a4) {
     }
     while (MIi_GXDmaParams.mIsBusy != 0) {
     }
-    while (((u32) (*(volatile s32 *) 0x4000600 & 0x7000000) >> 0x18 & 2) == 0) {
+    while (((u32) (reg_G3X_GXSTAT & 0x7000000) >> 0x18 & 2) == 0) {
     }
     MIi_GXDmaParams.mIsBusy = 1;
     MIi_GXDmaParams.mDmaNo = a0;
@@ -33,9 +34,9 @@ void func_020798e8(s32 a0, s32 a1, s32 a2, s32 (*a3)(), s32 a4) {
     MIi_CheckDma0SourceAddress(a0, a1, a2, 0);
     MI_WaitDma(a0);
     v1 = OS_DisableInterrupts();
-    MIi_GXDmaParams.mFifoCond = (u32) (*(volatile s32 *) 0x4000600 & 0xc0000000) >> 0x1e;
+    MIi_GXDmaParams.mFifoCond = (u32) (reg_G3X_GXSTAT & 0xc0000000) >> 0x1e;
     MIi_GXDmaParams.mFifoFunc = OS_GetIrqFunction(0x200000);
-    *(volatile s32 *) 0x4000600 = (*(volatile s32 *) 0x4000600 & -0xc0000001) | 0x40000000;
+    reg_G3X_GXSTAT = (reg_G3X_GXSTAT & -0xc0000001) | 0x40000000;
     OS_SetIrqFunction(0x200000, MIi_FIFOCallback);
     OS_EnableIrqMask(0x200000);
     MIi_FIFOCallback();

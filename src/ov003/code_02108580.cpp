@@ -1,4 +1,5 @@
 #include "ov003/code_02108580.h"
+#include "registers.h"
 #include "code_02074f54.h"
 #include "code_020793dc.h"
 #include "main/code_02000b98.h"
@@ -270,8 +271,8 @@ struct Unkov003_02108dc0 {
 };
 
 static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
-    *(vu16 *) 0x4000040 = (u16) (((x1 << 8) & 0xff00) | (x2 & 0xff));
-    *(vu16 *) 0x4000044 = (u16) (((y1 << 8) & 0xff00) | (y2 & 0xff));
+    reg_G2_WIN0H = (u16) (((x1 << 8) & 0xff00) | (x2 & 0xff));
+    reg_G2_WIN0V = (u16) (((y1 << 8) & 0xff00) | (y2 & 0xff));
 }
 void CSkyMenuState::func_v4() {
     struct Unkov003_02108dc0 *a0 = (Unkov003_02108dc0 *) this;
@@ -283,8 +284,8 @@ void CSkyMenuState::func_v4() {
 
     MI_StopDma(2);
     if ((a0->mUnk_08 & 4) != 0) {
-        *(vu16 *) 0x4000048 = (*(vu16 *) 0x4000048 & ~0x3f) | 0x3f;
-        *(vu16 *) 0x400004a = (*(vu16 *) 0x400004a & ~0x3f) | 0x37;
+        reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x3f;
+        reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x37;
         SetMainWnd0Position(0, a0->mUnk_96c, 0xff, a0->mUnk_970);
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
         v3 = a0->mUnk_360;

@@ -1,4 +1,5 @@
 #include "main/code_020023ac.h"
+#include "registers.h"
 #include "code_02068e10.h"
 #include "code_020776b4.h"
 #include "code_0207a280.h"
@@ -334,7 +335,7 @@ s32 CBinaryFileLoadManage::func_02002a34(struct Unk02002a34B *p1) {
             v1->mUnk_14 = v4;
             return 0;
         case 2:
-            v5 = *(vu16 *) 0x4000006;
+            v5 = reg_GX_VCOUNT;
             if (v5 > 0xbc) {
                 return 0;
             }
@@ -367,7 +368,7 @@ s32 CBinaryFileLoadManage::func_02002a34(struct Unk02002a34B *p1) {
             v1->mUnk_14 = 5;
             return 1;
         case 4:
-            v7 = *(vu16 *) 0x4000006;
+            v7 = reg_GX_VCOUNT;
             if (v7 > 0xbc) {
                 return 0;
             }

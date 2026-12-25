@@ -1,4 +1,5 @@
 #include "ov006/code_020d00c0_ov006.h"
+#include "registers.h"
 #include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
 #include "main/code_02008470.h"
@@ -53,12 +54,12 @@ void CCommuErrorMessageScene::func_v9() {
     func_02073708(0x10);
     GX_SetBankForBG(0x20);
     GX_SetBankForSubBG(4);
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x400;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     GX_SetVisiblePlane(0x12);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     data_020aa7a0.func_02009db0();
     func_020094f8(1, 1);
     func_02009e34((struct Unk02009e34 *) sp20);

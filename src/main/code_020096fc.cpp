@@ -1,4 +1,5 @@
 #include "main/code_020096fc.h"
+#include "registers.h"
 #include "code_02079c48.h"
 #include "code_020731b8.h"
 #include "code_02074110.h"
@@ -129,9 +130,9 @@ void UnkStruct_02009df8::func_0200998c() {
     data_020ab014.func_0200bf90(0xf);
     data_020ab234.func_0200c840(0x40);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
-    *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 8;
-    *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
+    reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
 s32 UnkStruct_02009df8::func_02009aa0() {
@@ -157,15 +158,15 @@ s32 UnkStruct_02009df8::func_02009aa0() {
     MIi_CpuClearFast(0xc0, (void *) 0x7000000, 0x400);
     MIi_CpuClearFast(0, (void *) 0x5000000, 0x400);
     v1 = 0;
-    *(vu16 *) 0x4001040 = v1;
-    *(vu16 *) 0x4001044 = 0xc0;
-    *(vu16 *) 0x4001042 = v1;
-    *(vu16 *) 0x4001046 = 0xc0;
+    reg_G2S_DB_WIN0H = v1;
+    reg_G2S_DB_WIN0V = 0xc0;
+    reg_G2S_DB_WIN1H = v1;
+    reg_G2S_DB_WIN1V = 0xc0;
     GXS_SetVisibleWnd(0);
-    *(vu16 *) 0x4000040 = v1;
-    *(vu16 *) 0x4000044 = 0xc0;
-    *(vu16 *) 0x4000042 = v1;
-    *(vu16 *) 0x4000046 = 0xc0;
+    reg_G2_WIN0H = v1;
+    reg_G2_WIN0V = 0xc0;
+    reg_G2_WIN1H = v1;
+    reg_G2_WIN1V = 0xc0;
     GX_SetVisibleWnd(0);
     do {
         for (v2 = 0; v2 < 4; v2++) {

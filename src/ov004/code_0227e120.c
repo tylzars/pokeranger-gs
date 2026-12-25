@@ -1,4 +1,5 @@
 #include "types.h"
+#include "registers.h"
 #include "code_02085380.h"
 #include "ov004/code_0227e120.h"
 #include "ov004/code_0229650c.h"
@@ -82,13 +83,13 @@ void func_ov004_0227e21c(void) {
     struct Unkov004_022980f4 *v5;
 
     v1 = 0;
-    v2 = *(vu16 *) 0x4000208;
-    *(vu16 *) 0x4000208 = v1;
+    v2 = reg_OS_IME;
+    reg_OS_IME = v1;
     if (WM_GetAllowedChannel() != 0x8000) {
         v1 = WM_GetLinkLevel();
     }
-    (void) *(vu16 *) 0x4000208;
-    *(vu16 *) 0x4000208 = v2;
+    (void) reg_OS_IME;
+    reg_OS_IME = v2;
     v3 = data_ov004_022f1998;
     _Z19func_ov004_0229644cjjP8OamEntry(0, data_ov004_022af4fc[v3->mUnk_08].mUnk_00[v1], v3->mUnk_00);
     v4 = data_ov004_022f1998->mUnk_00;

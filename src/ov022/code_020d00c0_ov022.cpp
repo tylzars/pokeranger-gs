@@ -1,4 +1,5 @@
 #include "ov022/code_020d00c0_ov022.h"
+#include "registers.h"
 #include "code_020744a4.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200da64.h"
@@ -74,7 +75,7 @@ void CBossProduceScene::func_v9() {
     func_020094f8(1, 2);
     func_020094f8(0, 3);
     GX_SetVisiblePlane(0x6);
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
@@ -146,7 +147,7 @@ void CBossProduceScene::func_v10() {
     sp10.mUnk_08 = 0;
     sp10.mUnk_0c = a0->mUnk_1c;
     G2x_SetBGyAffine_((vu16 *) 0x4000020, (const s32 *) &sp10, 0x80, 0x60, 0, 0);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0xc00;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0xc00;
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     data_020b61b0.func_020224f0(0, 1, 1);

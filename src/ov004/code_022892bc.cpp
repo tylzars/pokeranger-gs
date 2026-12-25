@@ -30,7 +30,7 @@ void func_ov004_022892bc(void) {
     char s2[] = "char/ybBgStep2.ncl.l";
     char s3[] = "char/ybBgStep21.ncl.l";
 
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x218 | 0xc00;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x218 | 0xc00;
     LoadFileToVram("char/ybObjKb.ncl.l", GX_LoadOBJPltt);
     LoadFileToVram("char/jbBgStep2.ncg.l", func_02075ce8);
     LoadFileToVram("char/jbBgStep21.ncg.l", func_02075c28);
@@ -41,12 +41,12 @@ void func_ov004_022892bc(void) {
     RequestBg2ScrUpload();
     data_ov004_022f1a2c.mUnk_08->mUnk_0c = LoadFile(BuildFilePathWithLanguage(s2), 0, 4);
     data_ov004_022f1a2c.mUnk_08->mUnk_10 = LoadFile(BuildFilePathWithLanguage(s3), 0, 4);
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 3;
-    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & ~3) | 3;
-    *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 3;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 2;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 3;
-    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 2;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 3;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
 }
 
 void func_ov004_022894d0(void) {

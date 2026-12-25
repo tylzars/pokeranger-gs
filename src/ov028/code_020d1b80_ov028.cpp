@@ -1,4 +1,5 @@
 #include "ov028/code_020d1b80_ov028.h"
+#include "registers.h"
 #include "code_02073ec4.h"
 #include "code_02073f6c.h"
 #include "code_02074110.h"
@@ -79,30 +80,30 @@ void CDemoScene::func_v9() {
     GX_SetBankForBG(0x10);
     func_02073708(0x40);
     GX_SetOBJVRamModeChar(0x10);
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0xc | 0xa000;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x204 | 0xc000;
-    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | 0x208 | 0x4400;
-    *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 2;
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & ~3) | 3;
-    *(vu16 *) 0x400000c = *(vu16 *) 0x400000c & ~3;
-    *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 1;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc | 0xa000;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x208 | 0x4400;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
+    reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
+    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     GX_SetVisiblePlane(0x1);
     GXS_SetGraphicsMode(5);
     GX_SetBankForSubBG(0x80);
     func_02073f6c(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & 0x43) | 0x84 | 0x4000;
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & 0x43) | 0x4e04;
-    *(vu16 *) 0x400100a = (*(vu16 *) 0x400100a & 0x43) | 0x700;
-    *(vu16 *) 0x4001008 = (*(vu16 *) 0x4001008 & ~3) | 1;
-    *(vu16 *) 0x400100a = *(vu16 *) 0x400100a & ~3;
-    *(vu16 *) 0x400100c = (*(vu16 *) 0x400100c & ~3) | 2;
-    *(vu16 *) 0x400100e = (*(vu16 *) 0x400100e & ~3) | 3;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | 0x4000;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x700;
+    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
+    reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~3;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     GXS_SetVisiblePlane(0);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 9, 0x2f, 0x1a, 6);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     if (func_0207331c((vu16 *) 0x400006c) > 0) {
         data_020b61b0.func_020225d8(0);
         data_020b61b0.func_020225d8(1);
@@ -338,7 +339,7 @@ void func_ov028_020d2410(struct Unkov028_020d233c *a0) {
         } while (v3 < a0->mUnk_658);
     }
     func_02022b84((struct Unk020228b8 *) (s32) func_020227d8());
-    *(vu16 *) 0x4000050 = 0;
+    reg_G2_BLDCNT = 0;
 }
 
 void func_ov028_020d24f0(struct Unkov028_020d233c *a0, s32 a1, s32 a2) {

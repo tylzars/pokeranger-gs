@@ -1,4 +1,5 @@
 #include "types.h"
+#include "registers.h"
 #include "code_02074110.h"
 #include "code_02074248.h"
 #include "code_02074328.h"
@@ -13,12 +14,12 @@ s32 func_0207433c(void) {
 }
 
 s32 func_02074350(void) {
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x40000000;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x40000000;
     return disableBankForX_(&data_020c64b2);
 }
 
 s32 func_02074374(void) {
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & -0x80000001;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & -0x80000001;
     return disableBankForX_(&data_020c64b4);
 }
 
@@ -51,12 +52,12 @@ s32 func_02074410(void) {
 }
 
 s32 func_02074424(void) {
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x40000000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x40000000;
     return disableBankForX_(&data_020c64ba);
 }
 
 s32 func_0207444c(void) {
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & -0x80000001;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & -0x80000001;
     return disableBankForX_(&data_020c64bc);
 }
 

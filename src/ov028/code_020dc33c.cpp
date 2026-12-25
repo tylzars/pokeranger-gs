@@ -1,4 +1,5 @@
 #include "ov028/code_020dc33c.h"
+#include "registers.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200191c.h"
 #include "main/code_0200910c.h"
@@ -71,7 +72,7 @@ void func_ov028_020dc33c(s32 a0) {
         func_ov028_020dc530((s32) a0, (s32) v2, (s32) data_ov028_020dc998, (s32) 3, (s32) 0xe0);
     }
     delete v2;
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0x204 | 0xc000;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
 }
 
 s32 func_ov028_020dc530(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
