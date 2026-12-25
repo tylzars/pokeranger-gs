@@ -225,7 +225,6 @@ libs/DWC/src/code_0226ebe8.c:
 // provisional: file name and boundaries
 libs/DWC/src/code_0226ecb8.c:
     .text       start:0x0226ecb8 end:0x0226edcc
-    .rodata     start:0x022acbdb end:0x022acbf4
 
 // provisional: file name and boundaries
 libs/DWC/src/ssid_wep_decode.c:
@@ -692,7 +691,6 @@ src/ov004/code_02280bd0.cpp:
 // provisional: file name and boundaries
 src/ov004/code_02281094.cpp:
     .text       start:0x02281094 end:0x022811cc
-    .rodata     start:0x022af85a end:0x022af8cc
 
 // provisional: file name and boundaries
 src/ov004/code_022811cc.c:
@@ -2399,7 +2397,6 @@ libs/CPS/src/code_022a4400.c:
 // provisional: file name and boundaries
 libs/CPS/src/code_022a4434.c:
     .text       start:0x022a4434 end:0x022a4950
-    .bss        start:0x022f31d2 end:0x022f3328
 
 // provisional: file name and boundaries
 libs/CPS/src/code_022a4950.c:
@@ -2755,7 +2752,6 @@ libs/NitroWiFi/src/code_022ac910.c:
 // provisional: file name and boundaries
 libs/NitroWiFi/src/code_022ac924.c:
     .text       start:0x022ac924 end:0x022acb30
-    .bss        start:0x022f467c end:0x022f4690
 
 // provisional: file name and boundaries
 src/ov004/code_022b00f8.cpp:

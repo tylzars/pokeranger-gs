@@ -768,7 +768,7 @@ data_ov027_020ea9c8 kind:data(any) addr:0x020ea9c8
 data_ov027_020ea9d0 kind:data(any) addr:0x020ea9d0
 data_ov027_020ea9d8 kind:data(any) addr:0x020ea9d8
 data_ov027_020ea9e0 kind:data(any) addr:0x020ea9e0
-data_ov027_020ea9e4 kind:data(any) addr:0x020ea9e4
+@228 kind:data(any) addr:0x020ea9e4 local
 data_ov027_020ea9e8 kind:data(any) addr:0x020ea9e8
 data_ov027_020ea9f4 kind:data(any) addr:0x020ea9f4
 data_ov027_020eaa00 kind:data(any) addr:0x020eaa00

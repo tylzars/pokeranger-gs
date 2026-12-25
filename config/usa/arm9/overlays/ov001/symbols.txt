@@ -5,5 +5,4 @@ _ZN11CStartScene8func_v10Ev kind:function(arm,size=0x4) addr:0x020d00f0
 _ZN11CStartScene7func_v2Ev kind:function(arm,size=0x1c) addr:0x020d00f4
 _ZTI11CStartScene kind:data(any) addr:0x020d0120
 _ZTS11CStartScene kind:data(any) addr:0x020d012c
-_ZTV11CStartScene kind:data(any) addr:0x020d013c
-data_ov001_020d017c kind:data(any) addr:0x020d017c
+_ZTV11CStartScene kind:data(word[16]) addr:0x020d013c
