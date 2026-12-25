@@ -209,8 +209,8 @@ struct Unkov002_020ef408B {
     /* 78 */ s32 (*mUnk_78)(...);
 };
 
-void func_ov002_020ef408(struct Unkov002_020ef408B **a0, s32 a1) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) a0;
+void CFieldTargetObjectSwitchPress::func_v2(s32 a1) {
+    CFieldTargetObject *obj = (CFieldTargetObject *) ((struct Unkov002_020ef408B **) this);
     obj->func_0201046c(a1);
     obj->func_v30(a1);
 }
@@ -903,14 +903,14 @@ struct Unk020a1e78_34 {
     /* d4 */ s32 (*mUnk_d4)(...);
 };
 
-void func_ov002_020ef8c0(struct Unk020b617c_26 *a0, s32 a1) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) a0;
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v2(s32 a1) {
+    CFieldTargetObject *obj = (CFieldTargetObject *) this;
     obj->CFieldActor::func_v2(a1);
     obj->func_v30(a1);
 }
 
-s32 func_ov002_020ef8e8(struct Unkov002_020ef8e8Z *a0, s32 a1) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) a0;
+s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v30(s32 a1) {
+    CFieldTargetObject *obj = (CFieldTargetObject *) this;
     if (obj->CFieldTargetObject::func_v30(a1) != 0) {
         if (obj->mUnk_04_0 != 0) {
             obj->mUnk_850 = obj->mUnk_850 & ~2;
@@ -921,20 +921,21 @@ s32 func_ov002_020ef8e8(struct Unkov002_020ef8e8Z *a0, s32 a1) {
     return 0;
 }
 
-s32 func_ov002_020ef930(struct Unkov002_020eddf0Z **a0) {
-    return ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v33(0x1e9) != 0;
+s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v33(s32 a1) {
+    return ((CFieldTargetObject *) ((struct Unkov002_020eddf0Z **) this))->CFieldTargetObject::func_v33(0x1e9) != 0;
 }
 
-s32 func_ov002_020ef950(struct Unkov002_020ede30Z **a0) {
-    return ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v34(-1) != 0;
+s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v34(s32 a1) {
+    return ((CFieldTargetObject *) ((struct Unkov002_020ede30Z **) this))->CFieldTargetObject::func_v34(-1) != 0;
 }
 
-s32 func_ov002_020ef96c(struct Unkov002_020ede70Z **a0) {
-    return ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v35(-1) != 0;
+s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v35(s32 a1) {
+    return ((CFieldTargetObject *) ((struct Unkov002_020ede70Z **) this))->CFieldTargetObject::func_v35(-1) != 0;
 }
 
-void func_ov002_020ef988(struct Unkov002_020ef988B **a0, s32 a1, s32 a2) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) a0;
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v50(void *a1, s32 a2, s32 a3) {
+    s32 p1 = (s32) a1;
+    CFieldTargetObject *obj = (CFieldTargetObject *) ((struct Unkov002_020ef988B **) this);
     if (a2 == obj->func_v52()) {
         return;
     }
@@ -951,8 +952,9 @@ void func_ov002_020ef988(struct Unkov002_020ef988B **a0, s32 a1, s32 a2) {
     }
 }
 
-void func_ov002_020efa0c(s32 a0, s32 a1) {
-    func_ov002_020efa18((struct Unkov002_020efa18Y *) a0, (struct Unkov002_020efa18W *) a1);
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v49(void *a1, s32 a2) {
+    s32 p1 = (s32) a1;
+    func_ov002_020efa18((struct Unkov002_020efa18Y *) (s32) this, (struct Unkov002_020efa18W *) p1);
 }
 
 // non-matching: sched
@@ -1017,8 +1019,8 @@ void func_ov002_020efa18(struct Unkov002_020efa18Y *a0, struct Unkov002_020efa18
     } while (v9 < v1);
 }
 
-void func_ov002_020efb9c(struct Unkov002_020efb9c *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    CFieldTargetObject *obj = (CFieldTargetObject *) a0;
+void CFieldTargetObjectDoorCoupledWithSwitch::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    CFieldTargetObject *obj = (CFieldTargetObject *) this;
     CActor *v1;
     CActor *v2;
 
@@ -1047,7 +1049,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v53(s32 a1, s32 a2) {
     CActor *v4;
     CActor *v5;
 
-    if (func_ov002_020ee290(this, a1, a2) != 0) {
+    if (CFieldTargetObject::func_v53(a1, a2) != 0) {
         v1 = mUnk_858;
         if (v1 == 2 || v1 == 4) {
             if (mUnk_04_0 != 0) {
@@ -1083,26 +1085,25 @@ CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
 
 void CFieldTargetObjectBossZone::func_v2(s32 a1) {
     func_0201046c(a1);
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
-                        (struct Unkov002_020ec880Z *) &mUnk_804, 1);
+    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0, (struct Unkov002_020ec880Z *) &mUnk_804, 1);
 }
 
-s32 func_ov002_020efdec(void) {
+s32 CFieldTargetObjectBossZone::func_v30(s32 a1) {
     return 0;
 }
 
-s32 func_ov002_020efdf4(void) {
+s32 CFieldTargetObjectBossZone::func_v33(s32 a1) {
     return 0;
 }
 
-s32 func_ov002_020efdfc(void) {
+s32 CFieldTargetObjectBossZone::func_v34(s32 a1) {
     return 0;
 }
 
-s32 func_ov002_020efe04(void) {
+s32 CFieldTargetObjectBossZone::func_v35(s32 a1) {
     return 0;
 }
 
-void func_ov002_020efe0c(void) {}
+void CFieldTargetObjectBossZone::func_v50(void *a1, s32 a2, s32 a3) {}
 
-void func_ov002_020efe10(void) {}
+void CFieldTargetObjectBossZone::func_v49(void *a1, s32 a2) {}

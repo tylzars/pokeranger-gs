@@ -70,8 +70,8 @@ extern u8 data_ov003_0211e4a4[];
 u8 data_ov003_0212282c[28];
 s32 _Znwm(...);
 
-void func_ov003_020feb94(struct Unkov003_020feb94Y *p0, s32 a1) {
-    CCommuCaptureContext *a0 = (CCommuCaptureContext *) p0;
+void CCommuCaptureContext::func_v2(s32 a1) {
+    CCommuCaptureContext *a0 = (CCommuCaptureContext *) this;
     UnkStruct_020422a4 *v1;
     struct Unkov002_0210d3ecD *v2;
     UnkStruct_020422a4 *v3;
@@ -111,7 +111,7 @@ void func_ov003_020feb94(struct Unkov003_020feb94Y *p0, s32 a1) {
     v5 = func_ov003_020d2ea8(v4);
     switch (v5) {
         case 6:
-            func_ov003_020d2284((struct Unkov003_020d2284Z **) a0);
+            ::func_ov003_020d2284((struct Unkov003_020d2284Z **) a0);
             a0->func_v20();
             v4 = ((UnkStruct_020422a4 *) func_ov003_020ffa44((struct Unkov003_020d2284 *) a0))->vfunc_74();
             v8 = (UnkStruct_020422a4 *) func_ov003_020ffa44((struct Unkov003_020d2284 *) a0);
@@ -231,12 +231,14 @@ void func_ov003_020fedd4(struct Unkov003_020d2284_2 *p0) {
     a0->mUnk_210 = 0;
 }
 
-void func_ov003_020fedfc(struct Unkov003_020d2284_2 *a0) {
-    func_ov003_020fee4c(a0, (struct Unkov003_020fee4c *) ((CCommuCaptureContext *) a0)->func_v20(), 1);
+void CCommuCaptureContext::func_v11() {
+    ::func_ov003_020fee4c(((struct Unkov003_020d2284_2 *) this),
+                          (struct Unkov003_020fee4c *) ((CCommuCaptureContext *) this)->func_v20(), 1);
 }
 
-void func_ov003_020fee24(struct Unkov003_020d2284_2 *a0) {
-    func_ov003_020fee4c(a0, (struct Unkov003_020fee4c *) ((CCommuCaptureContext *) a0)->func_v20(), 0);
+void CCommuCaptureContext::func_v12() {
+    ::func_ov003_020fee4c(((struct Unkov003_020d2284_2 *) this),
+                          (struct Unkov003_020fee4c *) ((CCommuCaptureContext *) this)->func_v20(), 0);
 }
 
 struct Unkov003_0211e230_3 {
@@ -549,9 +551,7 @@ s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *p0) {
     do {
         if (v7 != v3) {
             v10 = v2;
-            if (v10->vfunc_48(v7) != 0 &&
-                data_020b874c.mUnk_d8[v7] ==
-                    data_020b874c.mUnk_d8[v3]) {
+            if (v10->vfunc_48(v7) != 0 && data_020b874c.mUnk_d8[v7] == data_020b874c.mUnk_d8[v3]) {
                 v5 |= 1 << v7;
                 if ((a0->mUnk_220 & (1 << v7)) == 0) {
                     v4 |= 1 << v7;
@@ -600,8 +600,7 @@ s32 func_ov003_020ff4b8(struct Unkov003_020ff4b8Y *p0) {
                 case 7:
                 case 8: {
                     v13 = a0->func_v21();
-                    MIi_CpuCopyFast(((u8(*)[0x2c]) data_020b94e4)[v11],
-                                                    a0->func_v20(), v13);
+                    MIi_CpuCopyFast(((u8(*)[0x2c]) data_020b94e4)[v11], a0->func_v20(), v13);
                     v14 = (Unkov003_020ff4b8V *) a0->func_v20();
                     v15 = 0;
                     for (v16 = 0; v16 < 4; v16++) {

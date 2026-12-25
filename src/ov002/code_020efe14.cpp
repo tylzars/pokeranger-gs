@@ -19,12 +19,12 @@ CFieldTargetObjectBossZone::~CFieldTargetObjectBossZone() {}
 
 CFieldTargetObjectThunderBar::CFieldTargetObjectThunderBar() {}
 
-void func_ov002_020efea4(CFieldTargetObjectThunderBar *a0, s32 a1) {
-    a0->func_0201046c(a1);
-    a0->func_v30(a1);
+void CFieldTargetObjectThunderBar::func_v2(s32 a1) {
+    func_0201046c(a1);
+    func_v30(a1);
 }
 
-s32 func_ov002_020efecc(void) {
+s32 CFieldTargetObjectThunderBar::func_v30(s32 a1) {
     return 0;
 }
 
@@ -177,18 +177,18 @@ s32 func_ov002_020f0024(CFieldTargetObjectThunderBar *a0, CFieldContext *a1) {
     return 1;
 }
 
-void func_ov002_020f02cc(CFieldTargetObjectThunderBar *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
-    a0->mUnk_924 = 0;
+void CFieldTargetObjectThunderBar::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    func_ov002_020ee100((CFieldTargetObject *) this, a1, a2, a3, a4, a5, a6);
+    mUnk_924 = 0;
 }
 
 CFieldTargetObjectThunderBar::~CFieldTargetObjectThunderBar() {}
 
 CFieldTargetObjectMine::CFieldTargetObjectMine() {}
 
-void func_ov002_020f0394(CFieldTargetObjectMine *a0, s32 a1) {
-    a0->func_0201046c(a1);
-    a0->func_v30(a1);
+void CFieldTargetObjectMine::func_v2(s32 a1) {
+    func_0201046c(a1);
+    func_v30(a1);
 }
 
 struct Unkov002_021298b0_6 {
@@ -196,30 +196,30 @@ struct Unkov002_021298b0_6 {
     /* 14 */ s32 mUnk_14;
 };
 
-s32 func_ov002_020f03bc(CFieldTargetObjectMine *a0) {
+s32 CFieldTargetObjectMine::func_v30(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_858;
+    v1 = mUnk_858;
     switch (v1) {
         case 1:
-            v2 = a0->mUnk_20.mUnk_04 == 0;
+            v2 = mUnk_20.mUnk_04 == 0;
             if (v2 != 0) {
-                a0->func_v34(0);
+                func_v34(0);
             }
             break;
         case 3:
-            v3 = a0->mUnk_20.mUnk_04 == 0;
+            v3 = mUnk_20.mUnk_04 == 0;
             if (v3 != 0) {
-                a0->func_v5(0x10, 0);
-                a0->mUnk_858 = 4;
+                func_v5(0x10, 0);
+                mUnk_858 = 4;
             }
             break;
     }
     func_ov002_020ec880((struct Unkov002_020ec880Y *) ((struct Unkov002_021298b0_6 *) &data_ov002_021298b0),
-                        (struct Unkov002_020ec880Z *) &a0->mUnk_804, 1);
-    return v1 != a0->mUnk_858;
+                        (struct Unkov002_020ec880Z *) &mUnk_804, 1);
+    return v1 != mUnk_858;
 }
 
 void CFieldTargetObjectMine::func_v31(s32 a1, s32 a2, s32 a3) {
@@ -236,38 +236,40 @@ void CFieldTargetObjectMine::func_v32(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_7f4.mUnk_0c = a4;
 }
 
-s32 func_ov002_020f049c(CFieldTargetObject *a0, s32 a1) {
-    return a0->CFieldTargetObject::func_v33(a1) != 0;
+s32 CFieldTargetObjectMine::func_v33(s32 a1) {
+    return CFieldTargetObject::func_v33(a1) != 0;
 }
 
-s32 func_ov002_020f04b4(CFieldTargetObject *a0, s32 a1) {
-    return a0->CFieldTargetObject::func_v34(a1) != 0;
+s32 CFieldTargetObjectMine::func_v34(s32 a1) {
+    return CFieldTargetObject::func_v34(a1) != 0;
 }
 
-s32 func_ov002_020f04cc(void) {
+s32 CFieldTargetObjectMine::func_v35(s32 a1) {
     return 0;
 }
 
-void func_ov002_020f04d4(CFieldTargetObjectMine *a0, CFieldContext *a1, s32 a2) {
-    if (a2 != a0->func_v52()) {
+void CFieldTargetObjectMine::func_v50(void *a1, s32 a2, s32 a3) {
+    CFieldContext *p1 = (CFieldContext *) a1;
+    if (a2 != func_v52()) {
         switch (a2) {
             case 0:
-                a0->func_v35(-1);
+                func_v35(-1);
                 break;
             case 1:
-                a0->func_v33(0x198);
+                func_v33(0x198);
                 break;
             case 2:
-                a0->func_v34(0);
+                func_v34(0);
                 break;
         }
     }
-    func_ov002_020f0680(a0, a1);
+    func_ov002_020f0680(this, p1);
 }
 
-void func_ov002_020f0568(CFieldTargetObjectMine *a0, CFieldContext *a1) {
-    func_ov002_020f0588(a0, a1);
-    func_ov002_020f0680(a0, a1);
+void CFieldTargetObjectMine::func_v49(void *a1, s32 a2) {
+    CFieldContext *p1 = (CFieldContext *) a1;
+    func_ov002_020f0588(this, p1);
+    func_ov002_020f0680(this, p1);
 }
 
 struct Unkov002_020f0588Z {
@@ -297,8 +299,7 @@ void func_ov002_020f0588(CFieldTargetObjectMine *a0, CFieldContext *a1) {
             }
             do {
                 v5 = func_02012f54((struct Unk02012f04_2 *) (&sp0));
-                if (v5 != 0 && func_ov002_020f07b4(a0, a1,
-                                                   a0->mUnk_7f4.mUnk_00 << 0xc, (CFieldPlayer *) v5) != 0) {
+                if (v5 != 0 && func_ov002_020f07b4(a0, a1, a0->mUnk_7f4.mUnk_00 << 0xc, (CFieldPlayer *) v5) != 0) {
                     a0->func_v33(0x198);
                 }
                 v6 = sp0.mUnk_04 >= 0;
@@ -366,9 +367,9 @@ s32 func_ov002_020f07b4(CFieldTargetObjectMine *a0, CFieldContext *a1, s32 a2, C
     return v4;
 }
 
-void func_ov002_020f088c(CFieldTargetObjectMine *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
-    a0->mUnk_924 = 0;
+void CFieldTargetObjectMine::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    func_ov002_020ee100((CFieldTargetObject *) this, a1, a2, a3, a4, a5, a6);
+    mUnk_924 = 0;
 }
 
 void CFieldTargetObjectMine::func_v3() {
@@ -395,4 +396,4 @@ s32 CFieldTargetObjectFallRock::func_v30(s32 a1) {
     return v1;
 }
 
-void func_ov002_020f09dc(void) {}
+void CFieldTargetObjectFallRock::func_v50(void *a1, s32 a2, s32 a3) {}

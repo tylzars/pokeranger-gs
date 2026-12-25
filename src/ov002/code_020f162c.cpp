@@ -109,7 +109,7 @@ s32 CFieldTargetObjectClumbleFloor::func_v53(s32 a1, s32 a2) {
     s32 v2;
     __typeof__(data_020b617c) *gp;
 
-    v1 = func_ov002_020ee290(this, a1, a2);
+    v1 = CFieldTargetObject::func_v53(a1, a2);
     gp = &data_020b617c;
     if (v1 != 0) {
         v2 = *(s32 *) ((u8 *) this + 0x858);
@@ -371,7 +371,7 @@ void func_ov002_020f1cb8(struct Unkov002_020ee290Y *a0) {
 s32 CFieldTargetObjectPokeSwitch::func_v53(s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = func_ov002_020ee290((CFieldTargetObject *) this, a1, a2);
+    v1 = CFieldTargetObject::func_v53(a1, a2);
     if (v1 != 0 && (a1 == 2 || a1 == 4 || a1 == 6)) {
         func_ov002_020f1cb8(((struct Unkov002_020ee290Y *) this));
     }

@@ -119,22 +119,22 @@ s32 func_ov002_020f3dc4(CFieldTargetObjectSpout *a0, CFieldContext *a1) {
     return 0;
 }
 
-void func_ov002_020f3fb0(CFieldTargetObjectSpout *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectSpout::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     s32 v1;
     u32 v2;
     s32 v3;
 
-    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
-    a0->mUnk_944 = 0;
-    a0->mUnk_924 = a0->mUnk_860;
-    a0->mUnk_928 = a0->mUnk_85c + a0->mUnk_860;
-    v1 = a0->mUnk_86c;
+    func_ov002_020ee100((CFieldTargetObject *) this, a1, a2, a3, a4, a5, a6);
+    mUnk_944 = 0;
+    mUnk_924 = mUnk_860;
+    mUnk_928 = mUnk_85c + mUnk_860;
+    v1 = mUnk_86c;
     v2 = v1 << 0x10;
-    a0->mUnk_92c = v2 / 0x168;
-    v3 = (u16) -a0->mUnk_92c >> 4 << 1;
-    func_02070dfc(&a0->mUnk_934, FX_SinCosTable_[v3], FX_SinCosTable_[v3 + 1]);
-    a0->mUnk_948 = data_ov002_0211fadc[a0->mUnk_868];
-    a0->mUnk_94c = data_ov002_0211fae2[a0->mUnk_868];
+    mUnk_92c = v2 / 0x168;
+    v3 = (u16) -mUnk_92c >> 4 << 1;
+    func_02070dfc(&mUnk_934, FX_SinCosTable_[v3], FX_SinCosTable_[v3 + 1]);
+    mUnk_948 = data_ov002_0211fadc[mUnk_868];
+    mUnk_94c = data_ov002_0211fae2[mUnk_868];
 }
 
 s32 CFieldTargetObjectSpout::func_v53(s32 a1, s32 a2) {
@@ -325,10 +325,8 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     struct Unk020f4380Box box;
     box.h = height020f4380(mUnk_920);
     box.w = width020f4380(mUnk_920);
-    box.y = func_v11()->mUnk_04 + (mUnk_920->mUnk_0f << 0xc) -
-            height020f4380(mUnk_920) / 2;
-    box.x = func_v11()->mUnk_00 + (mUnk_920->mUnk_0e << 0xc) -
-            width020f4380(mUnk_920) / 2;
+    box.y = func_v11()->mUnk_04 + (mUnk_920->mUnk_0f << 0xc) - height020f4380(mUnk_920) / 2;
+    box.x = func_v11()->mUnk_00 + (mUnk_920->mUnk_0e << 0xc) - width020f4380(mUnk_920) / 2;
     *(struct Unk020f4380Box *) &mUnk_820 = box;
     mUnk_834 = mUnk_920->mUnk_0d;
     *(struct Unk020f4380Box *) &mUnk_840 = box;
@@ -448,16 +446,16 @@ s32 CFieldTargetObjectTreasureBox::func_v34(s32 a1) {
     return 0;
 }
 
-s32 func_ov002_020f482c(CFieldTargetObjectTreasureBox *a0) {
-    if (a0->CFieldTargetObject::func_v35(-1) != 0) {
-        if (a0->mUnk_04_0 != 0) {
-            a0->mUnk_830 = a0->mUnk_830 & ~2;
+s32 CFieldTargetObjectTreasureBox::func_v35(s32 a1) {
+    if (CFieldTargetObject::func_v35(-1) != 0) {
+        if (mUnk_04_0 != 0) {
+            mUnk_830 = mUnk_830 & ~2;
         }
-        a0->mUnk_874_0 = 0;
-        if (a0->mUnk_04_0 != 0) {
-            a0->mUnk_850 = a0->mUnk_850 & ~2;
+        mUnk_874_0 = 0;
+        if (mUnk_04_0 != 0) {
+            mUnk_850 = mUnk_850 & ~2;
         }
-        a0->mUnk_874_1 = 0;
+        mUnk_874_1 = 0;
         return 1;
     }
     return 0;

@@ -854,7 +854,7 @@ s32 CFieldTargetObjectFallRock::func_v53(s32 a1, s32 a2) {
     struct Unkov002_020efc54B **v3;
     struct Unkov002_020efc54B **v4;
 
-    v1 = func_ov002_020ee290((CFieldTargetObject *) a0, a1, a2);
+    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v53(a1, a2);
     if (v1 != 0) {
         v2 = a0->mUnk_858;
         switch (v2) {
@@ -981,7 +981,7 @@ void CFieldTargetObjectStayRock::func_v49(void *a1, s32 a2) {
 
 s32 CFieldTargetObjectStayRock::func_v53(s32 a1, s32 a2) {
     struct Unkov002_020edc20 *a0 = (struct Unkov002_020edc20 *) this;
-    s32 r = func_ov002_020ee290((CFieldTargetObject *) a0, a1, a2);
+    s32 r = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v53(a1, a2);
     if (r == 0) {
         return r;
     }

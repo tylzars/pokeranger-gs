@@ -78,8 +78,7 @@ s32 CFieldTargetObject::func_v30(s32 a1) {
     v5 = v4->mUnk_11 << 0xc;
     v6 = v4->mUnk_10 << 0xc;
     v10 = func_v11()->mUnk_04 + (v4->mUnk_0f << 0xc) - v4->mUnk_11 * 0x1000 / 2;
-    v12 = func_v11()->mUnk_00 + (mUnk_920->mUnk_0e << 0xc) -
-          (mUnk_920->mUnk_10 << 0xc) / 2;
+    v12 = func_v11()->mUnk_00 + (mUnk_920->mUnk_0e << 0xc) - (mUnk_920->mUnk_10 << 0xc) / 2;
     v13 = mUnk_920->mUnk_0d;
     mUnk_820.mUnk_00 = v12;
     mUnk_820.mUnk_04 = v10;
@@ -294,53 +293,51 @@ void func_ov002_020ee218(void *a0, s32 a1) {
     data_020b617c.func_0202209c(a1, v2);
 }
 
-s32 func_ov002_020ee290(CFieldTargetObject *a0, s32 a1, s32 a2) {
-    if (a0->mUnk_858 != a1) {
+s32 CFieldTargetObject::func_v53(s32 a1, s32 a2) {
+    if (mUnk_858 != a1) {
         switch (a1) {
             case 0:
-                if (a0->func_020109d8(1) != 0) {
-                    a0->func_v5(1, 0);
+                if (func_020109d8(1) != 0) {
+                    func_v5(1, 0);
                 } else {
-                    a0->func_v5(0, 0);
+                    func_v5(0, 0);
                 }
                 break;
             case 1:
-                if (a0->func_020109d8(2) != 0) {
-                    a0->func_v5(2, 0);
+                if (func_020109d8(2) != 0) {
+                    func_v5(2, 0);
                 } else {
-                    a0->func_v5(0, 0);
+                    func_v5(0, 0);
                 }
                 break;
             case 2:
-                if (a0->func_020109d8(4) != 0) {
-                    a0->func_v5(4, 0);
+                if (func_020109d8(4) != 0) {
+                    func_v5(4, 0);
                 } else {
-                    a0->func_v5(0, 0);
+                    func_v5(0, 0);
                 }
                 break;
             case 3:
-                if (a0->func_020109d8(8) != 0) {
-                    a0->func_v5(8, 0);
-                } else if (a0->func_020109d8(0x10) == 0 &&
-                           a0->func_020109d8(2) != 0 && a0->mUnk_858 == 0) {
-                    a0->func_v5(2, 0);
+                if (func_020109d8(8) != 0) {
+                    func_v5(8, 0);
+                } else if (func_020109d8(0x10) == 0 && func_020109d8(2) != 0 && mUnk_858 == 0) {
+                    func_v5(2, 0);
                 } else {
-                    a0->func_v5(0, 0);
+                    func_v5(0, 0);
                 }
                 break;
             case 4:
-                if (a0->func_020109d8(0x10) != 0) {
-                    a0->func_v5(0x10, 0);
-                } else if (a0->func_020109d8(8) == 0 &&
-                           a0->func_020109d8(4) != 0) {
-                    a0->func_v5(4, 0);
+                if (func_020109d8(0x10) != 0) {
+                    func_v5(0x10, 0);
+                } else if (func_020109d8(8) == 0 && func_020109d8(4) != 0) {
+                    func_v5(4, 0);
                 } else {
-                    a0->func_v5(0, 0);
+                    func_v5(0, 0);
                 }
                 break;
         }
-        a0->mUnk_858 = a1;
-        func_ov002_020ee218(a0, a2);
+        mUnk_858 = a1;
+        func_ov002_020ee218(this, a2);
         return 1;
     }
     return 0;

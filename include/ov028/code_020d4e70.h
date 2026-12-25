@@ -58,7 +58,6 @@ void func_ov028_020d4efc(CDemoObject *a0, s32 a1, s32 a2);
 void func_ov028_020d4f94(CDemoObject *a0, s32 a1, s32 a2);
 void func_ov028_020d5168(CDemoObject *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov028_020d548c(CDemoActor *a0, s32 a1);
-void func_ov028_020d54d8(CDemoActor *a0);
 void func_ov028_020d576c(CDemoTextureDataManage *a0, s32 a1);
 void func_ov028_020d57a4(CDemoTextureDataManage *a0);
 struct Unkov028_020d59a0Z *func_ov028_020d57d8(CDemoTextureDataManage *a0, s32 a1);

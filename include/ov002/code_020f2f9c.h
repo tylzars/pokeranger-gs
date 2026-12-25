@@ -130,27 +130,11 @@ struct Unkov002_020f3dc4X {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-void func_ov002_020f2f9c(CFieldTargetObjectElectricFloor *a0, s32 a1);
-s32 func_ov002_020f2fc4(void);
-void func_ov002_020f2fcc(void);
 void func_ov002_020f2fdc(CFieldTargetObjectElectricFloor *a0, CFieldContext *a1);
 s32 func_ov002_020f3160(CFieldTargetObjectElectricFloor *a0);
 s32 func_ov002_020f3188(CFieldTargetObjectElectricFloor *a0, CFieldContext *a1, s32 a2);
-void func_ov002_020f32bc(CFieldTargetObjectElectricFloor *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 void func_ov002_020f331c(CFieldTargetObjectElectricFloor *a0, s32 a1, s32 a2);
 void func_ov002_020f33a4(CFieldTargetObjectElectricFloor *a0);
-void func_ov002_020f353c(void);
-void func_ov002_020f3540(CFieldTargetObjectThrowRock *a0, CFieldContext *a1);
 s32 func_ov002_020f3690(CFieldTargetObjectThrowRock *a0, CFieldContext *a1);
-void func_ov002_020f3874(CFieldTargetObjectThrowRock *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-void func_ov002_020f3958(CFieldTargetObjectMagmaFloor *a0, s32 a1);
-s32 func_ov002_020f3980(void);
-void func_ov002_020f3988(void);
-void func_ov002_020f398c(CFieldTargetObjectMagmaFloor *a0, CFieldContext *a1);
 void func_ov002_020f3998(CFieldTargetObjectMagmaFloor *a0, CFieldContext *a1);
 s32 func_ov002_020f39b0(CFieldTargetObjectMagmaFloor *a0, CFieldContext *a1);
-void func_ov002_020f3b04(CFieldTargetObjectMagmaFloor *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-void func_ov002_020f3c40(CFieldTargetObjectSpout *a0, s32 a1);
-s32 func_ov002_020f3c68(void);
-void func_ov002_020f3c70(void);
-void func_ov002_020f3c74(CFieldTargetObjectSpout *a0, CFieldContext *a1);

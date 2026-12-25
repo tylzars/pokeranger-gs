@@ -1295,10 +1295,8 @@ void CFieldPokemon::func_v2(s32 a1) {
     if (mUnk_860_2 != 0) {
         v5 = (*(struct Unkov002_021260e0_11 **) &data_ov002_021260e0);
         sp0.mUnk_10 = *(Unk020031ac *) &v5->mUnk_b0.mUnk_70;
-        if (func_02003228(sp0.mUnk_10.mUnk_00 - func_v11()->mUnk_00) <
-                0xc0000 &&
-            func_02003228(sp0.mUnk_10.mUnk_04 - func_v11()->mUnk_04) <
-                0xa0000) {
+        if (func_02003228(sp0.mUnk_10.mUnk_00 - func_v11()->mUnk_00) < 0xc0000 &&
+            func_02003228(sp0.mUnk_10.mUnk_04 - func_v11()->mUnk_04) < 0xa0000) {
             ::func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
                                   (struct Unkov002_020ec880Z *) &mUnk_824, 1);
         }
@@ -1427,20 +1425,20 @@ extern u8 data_ov002_02129248[];
 
 extern u8 data_ov002_02129248[];
 
-void func_ov002_020f9e9c(struct Unkov002_020e8f80 *p0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668_4 *a6,
-                         s32 a7) {
-    CFieldPokemon *a0 = (CFieldPokemon *) p0;
+void CFieldPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7) {
+    struct Unk02010668_4 *p6 = (struct Unk02010668_4 *) a6;
+    CFieldPokemon *a0 = (CFieldPokemon *) this;
     struct Unkov002_020f9e9cZ sp0;
 
     a0->func_v9(a1, a2);
-    a0->func_02010668(a6, 0);
+    a0->func_02010668(p6, 0);
     a0->func_v6();
     a0->func_v5(a7, 0);
-    func_02010968(a0, a3);
+    ::func_02010968(a0, a3);
     sp0.mUnk_00 = a4;
     sp0.mUnk_04 = a5;
     a0->func_v37((struct Unkov002_020f9f3cB *) &sp0, 0x10000);
-    func_ov002_020e8f80((struct Unkov002_020e8ef8 *) data_ov002_02129248, (struct Unk020bd31c *) p0);
+    func_ov002_020e8f80((struct Unkov002_020e8ef8 *) data_ov002_02129248, (struct Unk020bd31c *) this);
 }
 
 void CFieldPokemon::func_v37(struct Unkov002_020f9f3cB *a1, s32 a2) {

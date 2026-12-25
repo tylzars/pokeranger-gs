@@ -1405,7 +1405,7 @@ s32 CFieldTargetObjectFallIcicle::func_v53(s32 a1, s32 a2) {
     struct Unkov002_020efc54B_2 **v3;
     struct Unkov002_020efc54B_2 **v4;
 
-    v1 = func_ov002_020ee290((CFieldTargetObject *) a0, a1, a2);
+    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v53(a1, a2);
     if (v1 != 0) {
         v2 = a0->mUnk_858;
         switch (v2) {

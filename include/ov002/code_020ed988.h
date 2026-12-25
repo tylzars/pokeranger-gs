@@ -143,4 +143,3 @@ struct Unkov002_020f10c4D {
 void func_ov002_020edf6c(CFieldTargetObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 void func_ov002_020ee100(CFieldTargetObject *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 void func_ov002_020ee218(void *a0, s32 a1);
-s32 func_ov002_020ee290(CFieldTargetObject *a0, s32 a1, s32 a2);

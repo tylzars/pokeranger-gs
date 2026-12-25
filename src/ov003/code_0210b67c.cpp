@@ -110,15 +110,17 @@ void func_ov003_0210b824(CActor *a0, s32 a1) {
     a0->mUnk_148.mUnk_20 = v7 >> 0xc;
     v9 = a0->func_v11();
     v10 = v9->mUnk_00 + a0->mUnk_20.mUnk_24.mUnk_00 >> 0xc;
-    v11 = v9->mUnk_04 + a0->mUnk_20.mUnk_24.mUnk_04 - (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov003_0210b824_inline(a0)) >> 0xc;
+    v11 = v9->mUnk_04 + a0->mUnk_20.mUnk_24.mUnk_04 -
+              (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov003_0210b824_inline(a0)) >>
+          0xc;
     SetScaleMatrix2x2(&spc, a0->mUnk_148.mUnk_18, a0->mUnk_148.mUnk_1c);
     v12 = v11 - 0x60;
     v13 = v10 - 0x80;
     v14 = spc.mUnk_00 * v13 + spc.mUnk_08 * v12 >> 0xc;
     v15 = spc.mUnk_04 * v13 + spc.mUnk_0c * v12 >> 0xc;
     s32 y = v15 + 0x60;
-    func_02011598((struct Unk02011598Y *) &a0->mUnk_148, (s32) (v14 + 0x80), y, a0->func_v21(),
-                  (s32) v4, (s32) v5, (s32) a0->mUnk_144);
+    func_02011598((struct Unk02011598Y *) &a0->mUnk_148, (s32) (v14 + 0x80), y, a0->func_v21(), (s32) v4, (s32) v5,
+                  (s32) a0->mUnk_144);
     func_0200ce9c((struct Unk0200ce64 *) ((struct Unk020ab4a0_7 *) &data_020ab4a0),
                   (struct Unk0200cef8 *) &a0->mUnk_148);
 }
@@ -1302,32 +1304,32 @@ CSkyPlayer::CSkyPlayer()
 
 CSkyPlayer::~CSkyPlayer() {}
 
-void func_ov003_0210c22c(CSkyPlayer *a0, s32 a1) {
+void CSkyPlayer::func_v2(s32 a1) {
     CActorIcon *v1;
     CActor *v2;
     s32 v3;
     CActor *v4;
     CSkyShadow *v5;
 
-    a0->func_ov003_0210c2e8(a1);
-    v1 = &a0->mUnk_2c0;
+    func_ov003_0210c2e8(a1);
+    v1 = &mUnk_2c0;
     v1->func_v0(a1);
-    if ((*(volatile s32 *) &a0->mUnk_1e8 & 0x2000000) != 0) {
-        *(volatile s32 *) &a0->mUnk_1e8 = (a0->mUnk_1e8 & ~0x2000000) | 0x40000000;
+    if ((*(volatile s32 *) &mUnk_1e8 & 0x2000000) != 0) {
+        *(volatile s32 *) &mUnk_1e8 = (mUnk_1e8 & ~0x2000000) | 0x40000000;
     }
-    if (a0->mUnk_6b8.mUnk_04_0 != 0) {
-        v2 = &a0->mUnk_6b8;
+    if (mUnk_6b8.mUnk_04_0 != 0) {
+        v2 = &mUnk_6b8;
         v2->func_v2(a1);
-        v3 = a0->mUnk_6b8.mUnk_20.mUnk_04 == 0;
+        v3 = mUnk_6b8.mUnk_20.mUnk_04 == 0;
         if (v3 == 1) {
-            v4 = &a0->mUnk_6b8;
+            v4 = &mUnk_6b8;
             v4->func_v7();
         }
     }
-    if ((a0->mUnk_1e8 & 0x80) == 0) {
+    if ((mUnk_1e8 & 0x80) == 0) {
         return;
     }
-    v5 = &a0->mUnk_8b4;
+    v5 = &mUnk_8b4;
     v5->func_v2(a1);
 }
 

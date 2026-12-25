@@ -325,7 +325,7 @@ static inline s32 func_ov028_020d54d8_inline(CDemoActor *a0) {
     return a0->mUnk_20.mUnk_2c;
 }
 
-void func_ov028_020d54d8(CDemoActor *a0) {
+void CDemoActor::func_v3() {
     s32 v1;
     struct Unk0200fe58C_7 *v2;
     s32 v3;
@@ -339,46 +339,47 @@ void func_ov028_020d54d8(CDemoActor *a0) {
     s32 v12;
     s32 v13;
 
-    if (!a0->mUnk_1c) {
+    if (!mUnk_1c) {
         return;
     }
-    if (a0->func_v21() < 0) {
-        v1 = a0->mUnk_10;
+    if (func_v21() < 0) {
+        v1 = mUnk_10;
         if (v1 == 0) {
             return;
         }
-        v2 = (struct Unk0200fe58C_7 *) func_0200fe58((struct Unk0200fe58 *) a0->mUnk_1c, (struct Unk0200fe58Y *) v1);
+        v2 = (struct Unk0200fe58C_7 *) func_0200fe58((struct Unk0200fe58 *) mUnk_1c, (struct Unk0200fe58Y *) v1);
         if (!v2) {
             return;
         }
-        v3 = a0->mUnk_20.mUnk_22;
+        v3 = mUnk_20.mUnk_22;
         v5 = func_ov028_020d54d8_inline2(v2, v3);
         v6 = v2->mUnk_0c ? v2->mUnk_0c[v3] : 0;
         if (!v5) {
             return;
         }
-        v7 = a0->func_v11();
-        v8 = v7->mUnk_00 + a0->mUnk_20.mUnk_24.mUnk_00 >> 0xc;
-        v9 = v7->mUnk_04 + a0->mUnk_20.mUnk_24.mUnk_04 - (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov028_020d54d8_inline(a0)) >> 0xc;
-        func_02011598((Unk02011598Y *) &a0->mUnk_148, (s32) v8, (s32) v9, (s32) (a0->func_v21()),
-                      (s32) v5, (s32) v6, (s32) a0->mUnk_144);
-        v10 = a0->mUnk_148.mUnk_18;
-        func_ov028_020d5664(&a0->mUnk_200, v8, v9, v10, (struct Unk0201071cF *) v5,
-                                            a0->func_v21());
-        v11 = a0->mUnk_13c;
-        v12 = a0->mUnk_20.mUnk_48;
+        v7 = func_v11();
+        v8 = v7->mUnk_00 + mUnk_20.mUnk_24.mUnk_00 >> 0xc;
+        v9 = v7->mUnk_04 + mUnk_20.mUnk_24.mUnk_04 -
+                 (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + func_ov028_020d54d8_inline(this)) >>
+             0xc;
+        func_02011598((Unk02011598Y *) &mUnk_148, (s32) v8, (s32) v9, (s32) (func_v21()), (s32) v5, (s32) v6,
+                      (s32) mUnk_144);
+        v10 = mUnk_148.mUnk_18;
+        func_ov028_020d5664(&mUnk_200, v8, v9, v10, (struct Unk0201071cF *) v5, func_v21());
+        v11 = mUnk_13c;
+        v12 = mUnk_20.mUnk_48;
         if (v11 < 0x1f) {
             v13 = v12 * v11;
             v12 = v13 / 0x1f;
         }
-        a0->mUnk_148.mUnk_20 = v12 >> 0xc;
+        mUnk_148.mUnk_20 = v12 >> 0xc;
         if (v12 < 0x1000) {
             return;
         }
-        func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) &a0->mUnk_200);
+        func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) &mUnk_200);
         return;
     }
-    a0->CActor::func_v3();
+    CActor::func_v3();
 }
 
 void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, struct Unk0201071cF *a4, s32 a5) {
@@ -480,8 +481,7 @@ struct Unkov028_020d59a0Z *func_ov028_020d5854(CDemoTextureDataManage *a0, s32 a
     data_020aa2d4->func_v0(&v1->mUnk_04, a1, 0, 0);
     v3->func_v0(&v1->mUnk_20, a1 + 1, 0, 0);
     DC_StoreAll();
-    v1->mUnk_3c =
-        (CTextureBase *) func_0200bff4(&data_020ab014, (struct Unk0200bbbcY *) v1->mUnk_04.mUnk_18, 0, 1);
+    v1->mUnk_3c = (CTextureBase *) func_0200bff4(&data_020ab014, (struct Unk0200bbbcY *) v1->mUnk_04.mUnk_18, 0, 1);
     v1->mUnk_40 = func_0200c9e4(&data_020ab234, v1->mUnk_20.mUnk_18, 1);
     v4 = v1->mUnk_3c;
     v4->func_v2((struct UnkStruct_0200c704 *) &data_020ab014.mUnk_0c, 1, 0, 0);

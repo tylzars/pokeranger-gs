@@ -1110,9 +1110,10 @@ void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
 
 extern u8 data_ov003_0211d00c[];
 
-void func_ov003_021080e0(struct Unkov003_021080e0Z *a0, struct Unkov003_021080e0Y *a1) {
-    CSkyEventFlightState *state = (CSkyEventFlightState *) a0;
-    CSkyContext *ctx = (CSkyContext *) a1;
+void CSkyEventFlightState::func_v1(struct Unkov003_021062b0X *a1, s32 a2) {
+    struct Unkov003_021080e0Y *p1 = (struct Unkov003_021080e0Y *) a1;
+    CSkyEventFlightState *state = (CSkyEventFlightState *) this;
+    CSkyContext *ctx = (CSkyContext *) p1;
     s32 v1;
     s32 (***v2)(...);
 
@@ -1134,7 +1135,7 @@ void func_ov003_021080e0(struct Unkov003_021080e0Z *a0, struct Unkov003_021080e0
         ctx->mUnk_e44 = 6;
     }
     v2 = &state->mUnk_14;
-    ((UnkVirtuals *) v2)->func_v0(a1);
+    ((UnkVirtuals *) v2)->func_v0(p1);
 }
 
 void CSkyEventFlightState::func_v5() {}

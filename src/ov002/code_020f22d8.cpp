@@ -47,19 +47,20 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
 
 CFieldTargetObjectSplinterFloor::CFieldTargetObjectSplinterFloor() {}
 
-void func_ov002_020f242c(CFieldTargetObjectSplinterFloor *a0, s32 a1) {
-    a0->func_0201046c(a1);
-    a0->func_v30(a1);
+void CFieldTargetObjectSplinterFloor::func_v2(s32 a1) {
+    func_0201046c(a1);
+    func_v30(a1);
 }
 
-s32 func_ov002_020f2454(void) {
+s32 CFieldTargetObjectSplinterFloor::func_v30(s32 a1) {
     return 0;
 }
 
-void func_ov002_020f245c(void) {}
+void CFieldTargetObjectSplinterFloor::func_v50(void *a1, s32 a2, s32 a3) {}
 
-void func_ov002_020f2460(CFieldTargetObjectSplinterFloor *a0, CFieldContext *a1) {
-    func_ov002_020f246c(a0, a1);
+void CFieldTargetObjectSplinterFloor::func_v49(void *a1, s32 a2) {
+    CFieldContext *p1 = (CFieldContext *) a1;
+    func_ov002_020f246c(this, p1);
 }
 
 void func_ov002_020f246c(CFieldTargetObjectSplinterFloor *a0, CFieldContext *a1) {
@@ -130,18 +131,18 @@ s32 func_ov002_020f2584(CFieldTargetObjectSplinterFloor *a0, CFieldContext *a1) 
     return 0;
 }
 
-void func_ov002_020f26d8(CFieldTargetObjectSplinterFloor *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
-    a0->mUnk_928 = a0->mUnk_860;
-    a0->mUnk_92c = a0->mUnk_85c + a0->mUnk_860;
+void CFieldTargetObjectSplinterFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    func_ov002_020ee100((CFieldTargetObject *) this, a1, a2, a3, a4, a5, a6);
+    mUnk_928 = mUnk_860;
+    mUnk_92c = mUnk_85c + mUnk_860;
 }
 
 s32 CFieldTargetObjectSplinterFloor::func_v35(s32 a1) {
     func_ov002_020f2734(this);
 }
 
-void func_ov002_020f2728(CFieldTargetObjectSplinterFloor *a0) {
-    func_ov002_020f2734(a0);
+void CFieldTargetObjectSplinterFloor::func_v39() {
+    func_ov002_020f2734(this);
 }
 
 s32 func_ov002_020f2734(CFieldTargetObjectSplinterFloor *a0) {
@@ -169,15 +170,16 @@ void CFieldTargetObjectFlyingPlate::func_v2(s32 a1) {
     func_v30(a1);
 }
 
-s32 func_ov002_020f288c(void) {
+s32 CFieldTargetObjectFlyingPlate::func_v30(s32 a1) {
     return 0;
 }
 
-void func_ov002_020f2894(void) {}
+void CFieldTargetObjectFlyingPlate::func_v50(void *a1, s32 a2, s32 a3) {}
 
-void func_ov002_020f2898(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1) {
-    func_ov002_020f28bc(a0, a1);
-    a0->CFieldActor::func_v2(a1->mUnk_21bc);
+void CFieldTargetObjectFlyingPlate::func_v49(void *a1, s32 a2) {
+    CFieldContext *p1 = (CFieldContext *) a1;
+    func_ov002_020f28bc(this, p1);
+    CFieldActor::func_v2(p1->mUnk_21bc);
 }
 
 void func_ov002_020f28bc(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1) {
@@ -277,15 +279,15 @@ s32 func_ov002_020f2a98(CFieldTargetObjectFlyingPlate *a0, CFieldContext *a1) {
     return 0;
 }
 
-void func_ov002_020f2bdc(CFieldTargetObjectFlyingPlate *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void CFieldTargetObjectFlyingPlate::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     Unk020031ac *v1;
 
-    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
-    v1 = a0->func_v11();
-    a0->mUnk_928 = v1->mUnk_00;
-    a0->mUnk_92c = v1->mUnk_04;
-    a0->mUnk_7c4 = 0x333;
-    a0->mUnk_7c8 = 0x333;
+    func_ov002_020ee100((CFieldTargetObject *) this, a1, a2, a3, a4, a5, a6);
+    v1 = func_v11();
+    mUnk_928 = v1->mUnk_00;
+    mUnk_92c = v1->mUnk_04;
+    mUnk_7c4 = 0x333;
+    mUnk_7c8 = 0x333;
 }
 
 void CFieldTargetObjectFlyingPlate::func_v39() {
@@ -300,10 +302,10 @@ s32 CFieldTargetObjectFallFloor::func_v30(s32 a1) {
     CFieldTargetObject::func_v30(a1);
 }
 
-void func_ov002_020f2cf4(void) {}
+void CFieldTargetObjectFallFloor::func_v50(void *a1, s32 a2, s32 a3) {}
 
-void func_ov002_020f2ee4(CFieldTargetObjectFallFloor *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    func_ov002_020ee100((CFieldTargetObject *) a0, a1, a2, a3, a4, a5, a6);
+void CFieldTargetObjectFallFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+    func_ov002_020ee100((CFieldTargetObject *) this, a1, a2, a3, a4, a5, a6);
 }
 
 struct RPoint_175 {
@@ -319,7 +321,6 @@ struct RRect_175 {
     }
 };
 u8 data_ov002_02123678[20] = "sFallCrumbledFloor";
-
 
 void CFieldTargetObjectFallFloor::func_v49(void *a1, s32 a2) {
     CFieldContext *p1 = (CFieldContext *) a1;
