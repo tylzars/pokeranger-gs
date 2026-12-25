@@ -1,0 +1,29 @@
+#include "code_02075ff8.h"
+
+void MI_WaitDma(u32 dmaNo);
+extern struct Unk02075ff8 gSubBgExtPaletteLoadBankMask;
+void func_02073fdc(u32 a0);
+extern u32 GXi_DmaId;
+void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
+void MIi_CpuCopy32(const void *src, void *dest, u32 size);
+s32 func_020741f8(void);
+
+void GXS_BeginLoadBGExtPltt(void) {
+    gSubBgExtPaletteLoadBankMask.mUnk_00 = func_020741f8();
+}
+
+void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
+    if (GXi_DmaId != -1) {
+        MI_DmaCopy32Async(GXi_DmaId, src, (void *) (offset + 0x6898000), size, 0, 0);
+    } else {
+        MIi_CpuCopy32(src, (void *) (offset + 0x6898000), size);
+    }
+}
+
+void GXS_EndLoadBGExtPltt(void) {
+    if (GXi_DmaId != -1) {
+        MI_WaitDma(GXi_DmaId);
+    }
+    func_02073fdc(gSubBgExtPaletteLoadBankMask.mUnk_00);
+    gSubBgExtPaletteLoadBankMask.mUnk_00 = 0;
+}

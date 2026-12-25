@@ -2,9 +2,24 @@
 #pragma once
 
 #include "types.h"
+
+#define reg_GX_DISPCNT (*(vu32 *) 0x04000000)
+#define reg_G2_BG0CNT (*(vu16 *) 0x04000008)
+#define reg_G2_BG1CNT (*(vu16 *) 0x0400000a)
+#define reg_G2_BG2CNT (*(vu16 *) 0x0400000c)
+#define reg_G2_BG3CNT (*(vu16 *) 0x0400000e)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
 #define reg_MI_EXMEMCNT (*(vu16 *) 0x04000204)
 #define reg_OS_IF (*(vu32 *) 0x04000214)
+#define reg_GX_VRAMCNT_A (*(vu8 *) 0x04000240)
+#define reg_GX_VRAMCNT_B (*(vu8 *) 0x04000241)
+#define reg_GX_VRAMCNT_C (*(vu8 *) 0x04000242)
+#define reg_GX_VRAMCNT_D (*(vu8 *) 0x04000243)
+#define reg_GX_VRAMCNT_E (*(vu8 *) 0x04000244)
+#define reg_GX_VRAMCNT_F (*(vu8 *) 0x04000245)
+#define reg_GX_VRAMCNT_G (*(vu8 *) 0x04000246)
+#define reg_GX_VRAMCNT_H (*(vu8 *) 0x04000248)
+#define reg_GX_VRAMCNT_I (*(vu8 *) 0x04000249)
 #define reg_CP_DIVCNT (*(vu16 *) 0x04000280)
 #define reg_CP_DIV_NUMER_L (*(vu32 *) 0x04000290)
 #define reg_CP_DIV_DENOM (*(vu64 *) 0x04000298)
@@ -13,7 +28,25 @@
 #define reg_CP_SQRTCNT (*(vu16 *) 0x040002b0)
 #define reg_CP_SQRT_RESULT (*(vu32 *) 0x040002b4)
 #define reg_CP_SQRT_PARAM (*(vu64 *) 0x040002b8)
+#define reg_G3X_EDGE_COLOR_0 (*(vu32 *) 0x04000330)
+#define reg_G3X_FOG_TABLE_0 (*(vu32 *) 0x04000360)
+#define reg_G3X_GXFIFO (*(vu32 *) 0x04000400)
+#define reg_GXS_DB_DISPCNT (*(vu32 *) 0x04001000)
+#define reg_G2S_DB_BG0CNT (*(vu16 *) 0x04001008)
+#define reg_G2S_DB_BG1CNT (*(vu16 *) 0x0400100a)
+#define reg_G2S_DB_BG2CNT (*(vu16 *) 0x0400100c)
+#define reg_G2S_DB_BG3CNT (*(vu16 *) 0x0400100e)
+#define HW_BG_PLTT 0x05000000
+#define HW_BG_VRAM 0x06000000
 #define HW_BUTTON_XY_BUF 0x027fffa8
+#define HW_DB_BG_PLTT 0x05000400
+#define HW_DB_BG_VRAM 0x06200000
+#define HW_DB_OAM 0x07000400
+#define HW_DB_OBJ_PLTT 0x05000600
+#define HW_DB_OBJ_VRAM 0x06600000
+#define HW_OAM 0x07000000
+#define HW_OBJ_PLTT 0x05000200
+#define HW_OBJ_VRAM 0x06400000
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
 #define REG_CP_SQRTCNT_BUSY_MASK 0x8000
 

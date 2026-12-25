@@ -203,6 +203,76 @@ libs/NitroSDK/fx/src/code_020724c8.c:
     .text       start:0x020724c8 end:0x02072594
 
 // provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_020731b8.c:
+    complete
+    .text       start:0x020731b8 end:0x0207331c
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/vram_bank_display_setup.c:
+    complete
+    .text       start:0x020733c0 end:0x02073478
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/vram_bank_assign_reset_and_disable.c:
+    complete
+    .text       start:0x02073ea4 end:0x02073ec4
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02074248.c:
+    complete
+    .text       start:0x02074248 end:0x02074328
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_020744a4.c:
+    complete
+    .text       start:0x020744a4 end:0x02074a08
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/display_blend_affine_setup.c:
+    complete
+    .text       start:0x02074a50 end:0x02074a94
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/geometry_matrix_commands.c:
+    complete
+    .text       start:0x02074f1c end:0x02074f38
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02074f54.c:
+    complete
+    .text       start:0x02074f54 end:0x02075344
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/geometry_render_state.s:
+    complete
+    .text       start:0x02075344 end:0x020753d8
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/g3_util.c:
+    complete
+    .text       start:0x020753d8 end:0x0207543c
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/vram_load_2d_graphics.c:
+    complete
+    .text       start:0x020754f0 end:0x020757a8
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02075ff8.c:
+    complete
+    .text       start:0x02075ff8 end:0x020760b4
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_020760cc.c:
+    complete
+    .text       start:0x020760cc end:0x02076130
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/gx_fifo.c:
+    complete
+    .text       start:0x020766d4 end:0x020766f0
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020766f0.c:
     complete
     .text       start:0x020766f0 end:0x02076764
