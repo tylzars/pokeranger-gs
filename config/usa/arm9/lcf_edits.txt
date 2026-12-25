@@ -559,8 +559,6 @@ alias _Z19func_ov002_020deb68Pv _Z19func_ov002_020deb68P17Unkov002_020deb68 0
 alias _Z19func_ov002_020eb1e8P12Unk02012f04B _Z19func_ov002_020eb1e8P18Unkov002_020eb1e8Z 0
 alias _Z19func_ov002_020eb56cPvS_ _Z19func_ov002_020eb56cPvP20Unkov002_020e98a4_20 0
 alias _Z19func_ov002_020ec3c4PvS_P18Unkov002_020ebfe0YP18Unkov002_020ebfe0W _Z19func_ov002_020ec3c4P19Unkov002_020ec2b4_9P20Unkov002_020e98a4_10P18Unkov002_020ebfe0YP18Unkov002_020ebfe0W 0
-alias _Z19func_ov002_020ed57cP17Unkov002_020ed510PP12Unk01ff8050B _Z19func_ov002_020ed57cP17Unkov002_020ed510PP12Unk01ff8050B 0
-alias _Z19func_ov002_020ed7fcP17Unkov002_020ed510i _Z19func_ov002_020ed7fcP17Unkov002_020ed510i 0
 alias _Z19func_ov002_020edaf0Pv _ZN18CFieldTargetObjectC1Ev 0
 alias _Z19func_ov002_020edc20Pv _ZN18CFieldTargetObject8func_v30Ei 0
 alias _Z19func_ov002_020ee100P18Unkov002_020ee100Yiiittt _ZN18CFieldTargetObject8func_v48Eiiittt 0
@@ -638,7 +636,6 @@ alias _Z19func_ov003_020eafa0P18Unkov003_020ea4ecX _Z19func_ov003_020eafa0P18Unk
 alias _Z19func_ov003_020ebad8i _Z19func_ov003_020ebad8P17Unkov003_020ebad8 0
 alias _Z19func_ov003_020ecd08P17Unkov003_020ecd08 _Z19func_ov003_020ecd08P19Unkov003_020ecd08_2 0
 alias _Z19func_ov003_020ed230P17Unkov003_020ed9f4 _Z19func_ov003_020ed230P17Unkov003_020ed230 0
-alias _Z19func_ov003_020ed9f4P17Unkov003_020ed9f4 _Z19func_ov003_020ed9f4P17Unkov003_020ed9f4 0
 alias _Z19func_ov003_020ee5d4Pv _ZN15CCapturePokemonC1Ev 0
 alias _Z19func_ov003_020f1a0cPv _ZN15CCapturePokemon19func_ov003_020f1a0cEv 0
 alias _Z19func_ov003_020f360cP19CSkyEnvEffectManageiP15CCapturePokemon _Z19func_ov003_020f360cP19CSkyEnvEffectManageP18Unkov003_020f360cZP20CCapturePokemonState 0
@@ -735,8 +732,6 @@ alias _Z19func_ov028_020d45bcPv _ZN11CDemoObjectC1Ev 0
 alias _Z19func_ov028_020d4da8P17Unkov028_020d3228ii _Z19func_ov028_020d4da8P11CDemoObjectii 0
 alias _Z19func_ov028_020d5724PPv _ZN22CDemoTextureDataManageD1Ev 0
 alias _Z19func_ov028_020d7b08P14CDemoSignStateii _Z19func_ov028_020d7b08P18Unkov028_020d7b08Yii 0
-alias _Z19func_ov028_020da71cP17Unkov028_020da71ci _Z19func_ov028_020da71cP17Unkov028_020da71ci 0
-alias _Z19func_ov028_020da81cP17Unkov028_020da81c _Z19func_ov028_020da81cP17Unkov028_020da81c 0
 alias _Z19func_ov028_020db744P4Vec3i _Z19func_ov028_020db744P17Unkov028_020db744i 0
 alias _Z19func_ov028_020db7a4P17Unkov028_020db7a4 _Z19func_ov028_020db7a4P19Unkov028_020db7a4_2 0
 alias _Z19func_ov028_020dba64P17Unkov028_020db9d8 _Z19func_ov028_020dba64P19Unkov028_020db9d8_3 0
@@ -1001,7 +996,7 @@ alias func_0200baa8 _Z13func_0200baa8P11Unk0200b91c 0
 alias func_0200badc _Z13func_0200badcP11Unk0200b91c 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P12Unk0200baf8Bii 0
 alias func_0200bb40 _Z13func_0200bb40P11Unk0200b91c 0
-alias func_0200bb50 __arraydtor$4375 0
+alias func_0200bb50 __arraydtor$4377 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -5254,7 +5249,6 @@ alias _Z13func_0200fbccP11Unk0200ed34PP12Unk02003040BP11Unk0200ee10iiiPiS6_ii _Z
 alias _Z13func_0200feacz _Z13func_0200feaciiiiiiiiii 0
 alias _Z13func_0201009cz _Z13func_0201009ciiiiii 0
 alias _Z13func_020106e8z _ZN6CActor8func_v21Ev 0
-alias _Z13func_02010938P11Unk02010938 _Z13func_02010938P11Unk02010938 0
 alias _Z13func_02010938z _Z13func_02010938P11Unk02010938 0
 alias _Z13func_02011414z _Z13func_02011414P11Unk02011414P11Unk0200bb78S2_ 0
 alias _Z13func_02011480z _Z13func_02011480P11Unk02011480 0
@@ -5526,7 +5520,6 @@ alias _Z13func_02053168z _Z13func_02053168P11Unk02053168P12Unk02053168BP12Unk020
 alias _Z13func_02053650z _ZN13CPokemonSkill13func_02053650EP11Unk02010668ii 0
 alias _Z13func_02053facz _Z13func_02053facP14Unk02053facW_2 0
 alias _Z13func_02054900P12Unk020570ecWi _ZN18UnkStruct_0205490013func_02054900Ei 0
-alias _Z13func_02054d8cP12Unk020570ecWi _Z13func_02054d8cP12Unk020570ecWi 0
 alias _Z13func_020552acP12Unk020570ecWP12Unk020570ecUiii _Z13func_020552acP13CPokemonSkillP11Unk02054900iii 0
 alias _Z13func_020555d0P12Unk020570ecWiiit _ZN13CPokemonSkill13func_020555d0Eiiit 0
 alias _Z13func_02055830P12Unk020570ecWiitiit _Z13func_02055830P13CPokemonSkilliitiit 0
@@ -5883,9 +5876,7 @@ alias _Z19func_ov003_020e25d4z _Z19func_ov003_020e25d4P17Unkov003_020e25d4 0
 alias _Z19func_ov003_020e2784z _Z19func_ov003_020e2784P17Unkov003_020dd790 0
 alias _Z19func_ov003_020e27f8z _Z19func_ov003_020e27f8ii 0
 alias _Z19func_ov003_020e2afcz _Z19func_ov003_020e2afcP17Unkov003_020e2afciii 0
-alias _Z19func_ov003_020e2dccP17Unkov003_020dd790i _Z19func_ov003_020e2dccP17Unkov003_020dd790i 0
 alias _Z19func_ov003_020e2dccz _Z19func_ov003_020e2dccP17Unkov003_020dd790i 0
-alias _Z19func_ov003_020e2e08P17Unkov003_020dd790i _Z19func_ov003_020e2e08P17Unkov003_020dd790i 0
 alias _Z19func_ov003_020e2e08z _Z19func_ov003_020e2e08P17Unkov003_020dd790i 0
 alias _Z19func_ov003_020e2e48z _Z19func_ov003_020e2e48P17Unkov003_020dd790i 0
 alias _Z19func_ov003_020e2f94z _ZN14CCapturePlayer19func_ov003_020e2f94Ei 0
@@ -6137,7 +6128,6 @@ alias _Z19func_ov004_022910a4z _Z19func_ov004_022910a4i 0
 alias _Z19func_ov004_022969a4z _Z19func_ov004_022969a4v 0
 alias _Z19func_ov004_02296aa8z _Z19func_ov004_02296aa8v 0
 alias _Z19func_ov004_0229701ciiiiiiii _Z19func_ov004_0229701cP17Unkov004_02296dfciiiiiiPv 0
-alias _Z19func_ov004_02297188P17Unkov004_02296dfc _Z19func_ov004_02297188P17Unkov004_02296dfc 0
 alias _Z19func_ov004_02297da0z _Z19func_ov004_02297da0v 0
 alias _Z19func_ov004_02297e1cz _Z19func_ov004_02297e1cv 0
 alias _Z19func_ov004_02297e90z _Z19func_ov004_02297e90v 0
@@ -8246,7 +8236,7 @@ alias func_ov002_020fe7dc _ZN17CFieldWildPokemon8func_v19EP12Unk02010a20T 0
 alias func_ov002_020fe91c _ZN17CFieldWildPokemon8func_v20EP12Unk02010a20T 0
 alias func_ov002_020febf0 _Z19func_ov002_020febf0P18Unkov002_020febf0YP11Unk020031aci 0
 alias func_ov002_020fecac _Z19func_ov002_020fecacP17CFieldWildPokemonP11Unk020031ac 0
-alias func_ov002_020feddc _Z19func_ov002_020feddci21Unkov002_020feddc_109 0
+alias func_ov002_020feddc _Z19func_ov002_020feddci11Unk020031aciijP18Unkov002_020ffa38Xi 0
 alias func_ov002_020ff014 _Z19func_ov002_020ff014P13Unk020108b8_6iiPhi 0
 alias func_ov002_020ff078 _Z19func_ov002_020ff078P17Unkov002_020ff078iiii 0
 alias func_ov002_020ff110 _Z19func_ov002_020ff110P17CFieldWildPokemonii 0
@@ -12096,7 +12086,6 @@ alias _Z13func_02000e38P5CHeapPv _ZN5CHeap13func_02000e38EPv 0
 
 
 
-alias _Z13func_02003108ii _Z15func_02003108_jii 0
 alias _ZN19CMultiPlayMenuScene13func_0206250cEi _Z13func_0206250cP19CMultiPlayMenuScenei 0
 
 
@@ -12483,6 +12472,391 @@ alias _ZN19CMultiPlayMenuScene13func_0206250cEi _Z13func_0206250cP19CMultiPlayMe
 
 
 alias _ZN22CSkyCaptureBeforeState7func_v1EP18Unkov003_021062b0Xi _ZN18UnkStruct_0210749419func_ov003_02106bbcEP12Unk02106bbcBi 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+alias _Z13func_02003108ii _Z15func_02003108_jii 0
 
 
 

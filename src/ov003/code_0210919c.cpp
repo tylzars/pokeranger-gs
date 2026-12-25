@@ -42,7 +42,9 @@ struct Unkov003_0210919cZ {
 struct Unkov003_0210919cY {
     /* 00 */ struct Unkov003_0210919cZ mUnk_00[2];
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[61];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 pad_10[59];
+    /* fc */ s32 mUnk_fc;
 };
 
 struct Unkov003_0210919cLine {
@@ -119,16 +121,16 @@ s32 func_ov003_021092d0(CSkyMenuState *a0, s32 a1, s32 a2, s32 a3) {
         t->mUnk_364[t->mUnk_360][i].mUnk_00 = 0;
         t->mUnk_364[t->mUnk_360][i].mUnk_02 = 0;
     }
-    v10 = (*(s32 *) ((u8 *) a0 + 0xc) << 4) - t->mUnk_964;
+    v10 = (t->mUnk_00[0].mUnk_0c << 4) - t->mUnk_964;
     v11 = v10;
-    if (v10 > *(s32 *) ((u8 *) a0 + 0xfc) << 4) {
-        v11 = *(s32 *) ((u8 *) a0 + 0xfc) << 4;
+    if (v10 > t->mUnk_00[0].mUnk_fc << 4) {
+        v11 = t->mUnk_00[0].mUnk_fc << 4;
     }
     for (i = 0x10; i < t->mUnk_964 + 0x10; i++) {
         t->mUnk_364[t->mUnk_360][i].mUnk_00 = 0;
         t->mUnk_364[t->mUnk_360][i].mUnk_02 = v11;
     }
-    v11 = (*(s32 *) ((u8 *) a0 + 0xc) << 4) - t->mUnk_964;
+    v11 = (t->mUnk_00[0].mUnk_0c << 4) - t->mUnk_964;
     for (; i < 0xc0; i++) {
         t->mUnk_364[t->mUnk_360][i].mUnk_00 = 0;
         t->mUnk_364[t->mUnk_360][i].mUnk_02 = v11;

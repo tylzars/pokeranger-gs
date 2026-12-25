@@ -66,7 +66,9 @@ static inline void func_02037054_inline(CEnvEffMassEmitter *self, s32 group) {
     }
 }
 
-// non-matching: size
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
+// non-matching: regs, order
 void CEnvEffMassEmitter::func_v3(IDrawableListener *a1) {
     if (mUnk_3c[0] != 0 && mUnk_10 == 1) {
         G3_MtxMode(3);
@@ -82,6 +84,9 @@ void CEnvEffMassEmitter::func_v3(IDrawableListener *a1) {
         a1->func_v0();
     }
 }
+
+#pragma opt_propagation reset
+#pragma opt_loop_invariants reset
 
 void CEnvEffMassEmitter::func_v19() {
     if ((u32) (func_v4() - 0xa2) > 2) {

@@ -1,3 +1,4 @@
+#include "fx_mtx44.h"
 #include "ov002/code_020e9044.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003ca0.h"
@@ -832,46 +833,30 @@ struct Unkov002_020e946cU {
     /* 0c */ s32 mUnk_0c;
 };
 
-// non-matching: frame, pool, regs, order
+static inline void Rotate(struct Unkov002_020e946cU *out, s32 x, s32 y, s32 cosine, s32 sine) {
+    out->mUnk_08 = cosine;
+    out->mUnk_0c = sine;
+    out->mUnk_00 = FX_Mul(x, cosine) - FX_Mul(y, sine);
+    out->mUnk_04 = FX_Mul(y, cosine) + FX_Mul(x, sine);
+}
+
+// non-matching: frame, regs, order
 void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946cX *a1, s32 a2) {
-    struct Unkov002_020e946cZ *v1;
-    s32 v2;
-    Unkov002_020ec2b4X *v3;
     s32 v4;
+    Unkov002_020ec2b4X *v3;
     struct Unkov002_020e946cZ *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s64 v10;
-    s64 v11;
-    s64 v12;
     s32 v13;
-    struct Unkov002_020e946cV **v14;
     s32 v15;
-    struct Unkov002_020e946cU *v16;
-    s32 v17;
-    s32 v18;
     struct Unkov002_020e946cU sp10;
 
-    v1 = a0->mUnk_120;
-    v2 = a2;
-    v3 = (Unkov002_020ec2b4X *) func_ov002_020ec5a4((s32) a0->mUnk_14, (struct Unkov002_020ec5a4X *) v1);
+    v3 = (Unkov002_020ec2b4X *) func_ov002_020ec5a4((s32) a0->mUnk_14, (struct Unkov002_020ec5a4X *) a0->mUnk_120);
     func_ov002_020ec2b4((struct Unkov002_020ec2b4Y *) a0->mUnk_14, v3);
     v4 = func_02003108(a0->mUnk_08, a0->mUnk_0c);
     if (func_02003108(v3->mUnk_00 - a1->mUnk_b4, v3->mUnk_04 - a1->mUnk_b8) > v4) {
         v5 = a0->mUnk_120;
-        v6 = a0->mUnk_0c;
-        v7 = v5->mUnk_138;
-        v8 = v5->mUnk_134;
-        v9 = a0->mUnk_08;
-        v10 = ((s64) v9 * v8 + 0x800);
-        sp10.mUnk_08 = v8;
-        v11 = (s64) v6 * v8;
-        sp10.mUnk_0c = v7;
-        v12 = (s64) v9 * v7;
-        sp10.mUnk_00 = v3->mUnk_00 + ((s32) (v10 >> 12) - (s32) (((s64) v6 * v7 + 0x800) >> 12));
-        sp10.mUnk_04 = v3->mUnk_04 + ((s32) ((v11 + 0x800) >> 12) + (s32) ((v12 + 0x800) >> 12));
+        Rotate(&sp10, a0->mUnk_08, a0->mUnk_0c, v5->mUnk_134, v5->mUnk_138);
+        sp10.mUnk_00 = v3->mUnk_00 + sp10.mUnk_00;
+        sp10.mUnk_04 = v3->mUnk_04 + sp10.mUnk_04;
         v13 = 1;
         if (func_ov002_020eaec8((s32) &data_ov002_0212981c, (struct Unkov002_020eaec8Z *) &a1->mUnk_b4,
                                 (struct Unkov002_020eaec8Y *) &sp10, 0x7000, 0, v13) == 0 &&
@@ -881,22 +866,22 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
             func_ov002_020ec2b4((struct Unkov002_020ec2b4Y *) a0->mUnk_14, v3);
             v13 = 0;
         }
-        v14 = (*(struct Unkov002_020e946cV ***) &data_ov002_021260e0);
-        v15 = ((CFieldContext *) v14)->func_v11(-1)->mUnk_7f8;
-        v16 = &sp10;
+        v15 = ((CFieldContext *) data_ov002_021260e0)->func_v11(-1)->mUnk_7f8;
         if (v15 == 0) {
-            v15 = 0;
-            v15 |= 0x1ccc;
+            v15 = 0x1ccc;
         }
         func_ov002_020ebfe0((void *) a0->mUnk_14, (struct Unkov002_020ebfe0Z *) &a1->mUnk_b4,
-                            (struct Unkov002_020ebfe0Y *) v3, (struct Unkov002_020ebfe0X *) v16, v4, (v15 + 0x800) * v2,
-                            v13);
-        if ((sp10.mUnk_00 >> 0xc) - (a1->mUnk_b4 >> 0xc) != 0 || (sp10.mUnk_04 >> 0xc) - (a1->mUnk_b8 >> 0xc) != 0) {
-            v17 = sp10.mUnk_04;
-            v18 = sp10.mUnk_00;
+                            (struct Unkov002_020ebfe0Y *) v3, (struct Unkov002_020ebfe0X *) &sp10, v4,
+                            (v15 + 0x800) * a2, v13);
+        s32 dx = (sp10.mUnk_00 >> 0xc) - (a1->mUnk_b4 >> 0xc);
+        s32 dy = (sp10.mUnk_04 >> 0xc) - (a1->mUnk_b8 >> 0xc);
+        if (dx != 0 || dy != 0) {
+            s32 y = sp10.mUnk_04;
+            s32 x = sp10.mUnk_00;
+
             a1->mUnk_b0 = 1;
-            a1->mUnk_c4 = v18;
-            a1->mUnk_c8 = v17;
+            a1->mUnk_c4 = x;
+            a1->mUnk_c8 = y;
             func_ov002_020e986c((s32) a0, (struct Unk020b617c_13 *) a1, (s32) 2);
             func_ov002_020e98a4((struct Unkov002_020e9214 *) a0, (struct Unk020b617c_13 *) a1,
                                 (Unkov002_020e98a4 *) &a1->mUnk_b4, (Unkov002_020e98a4 *) &sp10);

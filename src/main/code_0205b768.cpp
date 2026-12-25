@@ -68,18 +68,11 @@ void func_0205b924(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
 // non-matching: frame, regs, order
 void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     s32 v2;
-    s32 v3;
     s32 v4;
-    s32 v6;
-    struct Unk0205ba6cZ *v8;
-    struct Unk0205ba6cZ *v9;
     s32 v11;
     s32 v12;
-    struct Unk0205ba6cZ b36;
-    struct Unk0205ba6cZ b28;
-    struct Unk0205ba6cW b24[1];
-    struct Unk0205ba6cZ b44;
-    struct Unk0205ba6cX b20[1];
+    s32 pos[4][2];
+    s32 *point;
     struct Unk0205ba6cY b12;
     __typeof__(data_0209c50c) *gp;
 
@@ -87,28 +80,27 @@ void func_0205ba6c(struct Unk0205b624 *a0, u8 *a1, s32 a2) {
     v2 = func_0205bcb8(a0) + (a0->mUnk_510 >> 0xc);
     gp = &data_0209c50c;
     b12.mUnk_04 = gp->mUnk_0c;
-    v3 = a0->mUnk_514;
     b12.mUnk_06 = gp->mUnk_0e;
-    v4 = (v3 >> 0xc) + 0xb << 0x10;
+    v4 = (a0->mUnk_514 >> 0xc) + 0xb << 0x10;
     b12.mUnk_00[0] = gp->mUnk_08;
-    v6 = v1[a2];
     b12.mUnk_02 = gp->mUnk_0a;
-    s32 v7 = v2 + v6 * 0xa << 0x10;
-    b20[0].mUnk_00 = 1;
-    b24[0].mUnk_00 = 1;
-    v8 = &b28;
-    v8->mUnk_00 = 5;
-    v8->mUnk_04 = 1;
-    (&b36)->mUnk_00 = 1;
-    (&b36)->mUnk_04 = 4;
-    v9 = &b44;
-    v9->mUnk_04 = 4;
-    v9->mUnk_00 = 5;
+    s32 v7 = v2 + v1[a2] * 0xa << 0x10;
+    pos[0][0] = 1;
+    pos[0][1] = 1;
+    point = pos[1];
+    point[0] = 5;
+    point[1] = 1;
+    point = pos[2];
+    point[0] = 1;
+    point[1] = 4;
+    point = pos[3];
+    point[1] = 4;
+    point[0] = 5;
     s32 v10 = v4 >> 0x10;
     v11 = v7 >> 0x10;
     func_02074ddc(a1, 0, 0, 3, 0x27, 0x1f, 0);
     func_02074cc8(a1, b12.mUnk_00[a2]);
-    func_0205b4f0(a1, (s16) (b20[a2].mUnk_00 + (v7 >> 0x10)), (s16) (b24[a2].mUnk_00 + (v4 >> 0x10)), 3, 2);
+    func_0205b4f0(a1, (s16) (pos[a2][0] + (v7 >> 0x10)), (s16) (pos[a2][1] + (v4 >> 0x10)), 3, 2);
     if (a2 != a0->mUnk_51d) {
         return;
     }

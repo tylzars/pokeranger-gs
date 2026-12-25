@@ -325,7 +325,14 @@ void func_02006d98(struct Unk02006d08_4 *a0) {
     a0->mUnk_0c = 0;
 }
 
-// non-matching: size, frame
+static inline void SetCanvas(struct Unk0200696cB *line, NNSG2dFont *font, s32 x, s32 y) {
+    line->mUnk_18.mUnk_00 = &line->mUnk_00;
+    line->mUnk_18.mUnk_04 = font;
+    line->mUnk_18.mUnk_08 = x;
+    line->mUnk_18.mUnk_0c = y;
+}
+
+// non-matching: regs, sched
 void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
                    s32 a12, s32 a13, s32 a14) {
     COBJText *v17 = (COBJText *) a0;
@@ -343,14 +350,17 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
     struct Unk0200724cB *v12;
     struct Unk0200724cB *v13;
     struct Unk0200724cB *v14;
-    struct Unk0200696cB *v15;
-    NNSG2dFont *v16;
 
     if (a1 >= v17->mUnk_10) {
         return;
     }
-    v17->mUnk_08[a1].mUnk_38 = func_02009008((struct Unk02009008 *) &data_020aa750, a12) < 2 ? 0 : 1;
-    v17->mUnk_04 = func_02008fb8(&data_020aa750, a12);
+    struct Unk02009008 *fonts = &data_020aa750;
+    if (func_02009008(fonts, a12) < 2) {
+        v17->mUnk_08[a1].mUnk_38 = 0;
+    } else {
+        v17->mUnk_08[a1].mUnk_38 = 1;
+    }
+    v17->mUnk_04 = func_02008fb8(fonts, a12);
     v17->mUnk_0c[a1].mUnk_18 = a13;
     v17->mUnk_0c[a1].mUnk_1c = a11;
     v17->mUnk_0c[a1].mUnk_08 = a2;
@@ -364,10 +374,16 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | ((v6 | 0x10) << 8);
     }
     v17->mUnk_0c[a1].mUnk_00 = (struct Unk02006c4c *) a3;
-    v17->mUnk_08[a1].mUnk_30 = a4;
-    v17->mUnk_08[a1].mUnk_34 = a5;
-    v17->mUnk_08[a1].mUnk_28 = a6;
-    v17->mUnk_08[a1].mUnk_2c = a7;
+    {
+        struct Unk0200696cB *text = &v17->mUnk_08[a1];
+        text->mUnk_30 = a4;
+        text->mUnk_34 = a5;
+    }
+    {
+        struct Unk0200696cB *text = &v17->mUnk_08[a1];
+        text->mUnk_28 = a6;
+        text->mUnk_2c = a7;
+    }
     v17->mUnk_0c[a1].mUnk_10 = a8;
     v17->mUnk_0c[a1].mUnk_04 = a14;
     func_0206bc04(&v17->mUnk_08[a1].mUnk_00,
@@ -378,12 +394,7 @@ void func_02006de4(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
         v17->mUnk_0c[a1].mUnk_00, v17->mUnk_08[a1].mUnk_30, v17->mUnk_08[a1].mUnk_34, v17->mUnk_08[a1].mUnk_28,
         v17->mUnk_08[a1].mUnk_2c, 0, v17->mUnk_0c[a1].mUnk_10, v17->mUnk_0c[a1].mUnk_04);
     func_02006c4c(v17->mUnk_0c[a1].mUnk_00, v17->mUnk_0c[a1].mUnk_0c, 0, 0, 0, 0, v17->mUnk_0c[a1].mUnk_1c, 0);
-    v15 = &v17->mUnk_08[a1];
-    v16 = v17->mUnk_04;
-    v15->mUnk_18.mUnk_00 = &v15->mUnk_00;
-    v15->mUnk_18.mUnk_04 = v16;
-    v15->mUnk_18.mUnk_08 = a9;
-    v15->mUnk_18.mUnk_0c = a10;
+    SetCanvas(&v17->mUnk_08[a1], v17->mUnk_04, a9, a10);
     v17->func_v7(a1, v17->mUnk_0c[a1].mUnk_18);
 }
 

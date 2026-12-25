@@ -350,31 +350,33 @@ static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct Unkov003
     a0->mUnk_1ec = a1.mUnk_08;
 }
 
-// non-matching: size
+// non-matching: regs, order
 void CSkyEnvEffect::func_ov003_0210f248() {
-    struct Unkov003_0210f248V *v1 = *(struct Unkov003_0210f248V **) &data_ov003_02123148;
     struct Unkov003_0210ef20X pos = *(struct Unkov003_0210ef20X *) &mUnk_1e4;
-    u16 angle = v1->mUnk_e54->mUnk_34;
     s32 v14;
+    struct Unkov003_0210f248V *v1 = *(struct Unkov003_0210f248V **) &data_ov003_02123148;
+    u16 angle = v1->mUnk_e54->mUnk_34;
 
     if (angle != 0) {
+        s32 &x = pos.mUnk_00;
         s32 z;
         s32 limit;
 
-        pos.mUnk_00 += MUL_FIXED12_ROUNDED(-(pos.mUnk_08 + 0x40000), FX_SinCosTable_[angle >> 4 << 1]);
+        x += MUL_FIXED12_ROUNDED(-(pos.mUnk_08 + 0x40000), FX_SinCosTable_[angle >> 4 << 1]);
         z = pos.mUnk_08;
         if (z < 0) {
             z = -z;
         }
         limit = (((z >> 0xc) << 7) / 0x200 + 0x180) << 0xc;
-        if (pos.mUnk_00 > limit) {
-            pos.mUnk_00 -= limit * 2;
-        } else if (pos.mUnk_00 < -limit) {
-            pos.mUnk_00 += limit * 2;
+        if (x > limit) {
+            x -= limit * 2;
+        } else if (x < -limit) {
+            x += limit * 2;
         }
     }
-    pos.mUnk_08 += v1->mUnk_e54->mUnk_18;
-    pos.mUnk_04 = mUnk_1d8 + v1->mUnk_e54->mUnk_30;
+    Unkov003_0210f248W *wind = v1->mUnk_e54;
+    pos.mUnk_08 += wind->mUnk_18;
+    pos.mUnk_04 = mUnk_1d8 + wind->mUnk_30;
     func_ov003_0210f248_inline(this, pos);
     if (func_ov003_0210f248_flag(v1) && pos.mUnk_08 > 0x80000) {
         func_v7();

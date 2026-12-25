@@ -891,14 +891,21 @@ static inline void SetTarget(CTutorialObject *a0, s32 x, s32 y) {
     a0->mUnk_b0.mUnk_18 = y;
 }
 
-// non-matching: regs, sched
+static inline s32 SinIdx(u16 angle) {
+    return SIN_OF_ANGLE(angle);
+}
+
+static inline s32 CosIdx(u16 angle) {
+    return COS_OF_ANGLE(angle);
+}
+
 void func_02064154(CTutorialObject *a0) {
     a0->mUnk_280++;
     u16 angle = (a0->mUnk_2b0 * (a0->mUnk_284 - a0->mUnk_280) + a0->mUnk_2b4 * a0->mUnk_280) / a0->mUnk_284;
-    s32 v4 = a0->mUnk_278;
-    s32 v5 = SIN_OF_ANGLE(angle);
-    s32 v6 = COS_OF_ANGLE(angle);
-    SetTarget(a0, a0->mUnk_268 + MUL_FIXED12_ROUNDED(v4, v6), a0->mUnk_26c + MUL_FIXED12_ROUNDED(v4, v5));
+    s32 sine = SinIdx(angle);
+    s32 radius = a0->mUnk_278;
+    s32 cosine = CosIdx(angle);
+    SetTarget(a0, a0->mUnk_268 + MUL_FIXED12_ROUNDED(cosine, radius), a0->mUnk_26c + MUL_FIXED12_ROUNDED(sine, radius));
     if (a0->mUnk_280 >= a0->mUnk_284) {
         a0->mUnk_25c = 1;
     }

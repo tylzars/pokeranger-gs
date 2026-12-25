@@ -103,7 +103,10 @@ public:
         /* 030 */ s32 mUnk_30;
         /* 030 */ u16 mUnk_30h[2];
     };
-    /* 034 */ s32 mUnk_34;
+    union {
+        /* 034 */ s32 mUnk_34;
+        /* 034 */ u16 mUnk_34h;
+    };
     union {
         /* 038 */ s32 mUnk_38w;
         struct {

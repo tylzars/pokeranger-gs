@@ -983,14 +983,15 @@ struct Unkov027_020e40a4Z {
 
 struct Unkov027_020e40a4E {};
 
-// non-matching: regs
+// non-matching: sched
 void func_ov027_020e40a4(s32 a0, s32 a1, s32 a2, struct Unkov027_020e40a4Y a3) {
+    const Unkov027_020e40a4E &tag = Unkov027_020e40a4E();
     struct Unkov027_020e40a4Z sp4;
 
+    sp4.mUnk_08 = a3;
     sp4.mUnk_00 = a1;
     sp4.mUnk_04 = a2;
-    sp4.mUnk_08 = a3;
-    ((void (*)(...)) func_ov027_020e4408)(a0 + 0x24, &sp4, Unkov027_020e40a4E());
+    ((void (*)(...)) func_ov027_020e4408)(a0 + 0x24, &sp4, tag);
 }
 
 void func_ov027_020e4100(struct Unkov027_020e3a00_4 *a0) {

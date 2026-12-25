@@ -202,22 +202,21 @@ void CSkyActorIcon::func_ov003_0210af2c(s32 a1) {
     mUnk_04[0].mUnk_148.mUnk_1c = v5;
 }
 
-// non-matching: regs
 void CSkyActorIcon::func_ov003_0210afcc(s32 a1) {
     s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 sine;
 
     v1 = mUnk_4d8;
-    v2 = mUnk_4c8;
-    v3 = mUnk_4c4 - (u16) ((v1 >> 1) << 0xc) - v2;
-    mUnk_04[0].mUnk_200 =
-        mUnk_4c0 + (((struct Unk0209cb44_10 *) &FX_SinCosTable_)[(u16) (v1 << 0xa) >> 4].mUnk_00 << 2);
-    mUnk_04[0].mUnk_204 = v3;
-    v4 = mUnk_4b4->mUnk_214;
-    mUnk_04[0].mUnk_148.mUnk_18 = v4;
-    mUnk_04[0].mUnk_148.mUnk_1c = v4;
+    sine = FX_SinCosTable_[(u16) (v1 << 0xa) >> 4 << 1];
+    s32 x = mUnk_4c0;
+    s32 y = mUnk_4c4;
+    y -= (u32) ((v1 >> 1) << 0x1c) >> 0x10;
+    y -= mUnk_4c8;
+    mUnk_04[0].mUnk_200 = (sine << 2) + x;
+    mUnk_04[0].mUnk_204 = y;
+    s32 scale = mUnk_4b4->mUnk_214;
+    mUnk_04[0].mUnk_148.mUnk_18 = scale;
+    mUnk_04[0].mUnk_148.mUnk_1c = scale;
 }
 
 void CSkyActorIcon::func_ov003_0210b02c(s32 a1) {

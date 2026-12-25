@@ -235,28 +235,27 @@ struct Unkov030_020d21e8X {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, sched
+static inline void LoadMemoImage(void *view, s32 base, s32 slot, Unk020031ac pos) {
+    func_ov030_020d5038((struct Unkov030_020d5038 *) view, (struct Unkov030_020d5038B *) (base + 0x1f0c + (slot << 9)),
+                        *(u8 *) ((u8 *) base + slot + 0x5d0c));
+}
+
 void CSignMemoListState::func_ov030_020d21e8() {
     struct Unkov030_020d21e8Y *a0 = (struct Unkov030_020d21e8Y *) this;
     s32 v1;
     struct Unkov030_020d21e8Z *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 slot;
+    s32 base;
 
     v1 = a0->mUnk_1b1f0;
     if (v1 >= a0->mUnk_1b1ec) {
         return;
     }
     v2 = &a0->mUnk_c50[v1];
-    v3 = v2->mUnk_c34;
-    v5 = v2->mUnk_c3c;
-    v4 = v2->mUnk_c38;
-    a0->mUnk_c48 = v4;
-    a0->mUnk_c44 = v3;
-    v6 = (*(struct Unkov030_020d21e8X *) &data_020bd32c).mUnk_00 +
-         ((*(struct Unkov030_020d21e8X *) &data_020bd32c).mUnk_04 << 2);
-    ((s32(*)(...)) func_ov030_020d5038)(a0->mUnk_10, v6 + 0x1f0c + (v5 << 9), *(u8 *) ((u8 *) v6 + v5 + 0x5d0c), v6, v3,
-                                        v4);
+    slot = v2->mUnk_c3c;
+    Unk020031ac pos = *(Unk020031ac *) &v2->mUnk_c34;
+    *(Unk020031ac *) &a0->mUnk_c44 = pos;
+    base = (*(struct Unkov030_020d21e8X *) &data_020bd32c).mUnk_00 +
+           ((*(struct Unkov030_020d21e8X *) &data_020bd32c).mUnk_04 << 2);
+    LoadMemoImage(a0->mUnk_10, base, slot, pos);
 }

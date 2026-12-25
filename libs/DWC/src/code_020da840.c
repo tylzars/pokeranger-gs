@@ -15,8 +15,8 @@
 #include "code_020da840.h"
 #include "ov027/code_020da640.h"
 
-struct Unkov027_020da5a8_4;
-struct Unkov027_020da5a8_4 *func_ov027_020da5a8(void);
+struct Unkov027_020da5a8;
+struct Unkov027_020da5a8 *func_ov027_020da5a8(void);
 
 struct Unkov004_022f2d06_15 {
     /* 00 */ u16 mUnk_00;

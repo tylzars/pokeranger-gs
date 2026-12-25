@@ -94,21 +94,25 @@ struct Unk0201071cZ {
     /* 04 */ s32 mUnk_04;
 };
 
-// non-matching: regs, order
 static inline s32 func_0201071c_inline(struct Unk0201071c_4 *a0) {
     return a0->mUnk_4c;
 }
 
-// non-matching: regs, order
+static inline s32 GetFrame(struct Unk0200fe58C_2 *a, s32 i) {
+    return a->mUnk_0c ? a->mUnk_0c[i] : 0;
+}
+
+static inline Unk0201071cF *GetCell(struct Unk0200fe58C_2 *a, s32 i) {
+    return a->mUnk_08[i];
+}
+
 void CActor::func_v3() {
     struct Unk0201071c_4 *a0 = (struct Unk0201071c_4 *) this;
     struct Unk0200fe58C_2 *v3;
     struct Unk0201071cZ *v8;
-    s32 v10;
     s32 v4;
     Unk0201071cF *v6;
     Unk0200fe58 *v1;
-    s32 v9;
     s32 v2;
     s32 v7;
     u32 v11;
@@ -125,41 +129,44 @@ void CActor::func_v3() {
         return;
     }
     v2 = a0->mUnk_10;
-    if (v2 != 0 && (v3 = ((struct Unk0200fe58C_2 * (*) (...)) func_0200fe58)(v1, v2))) {
-        v4 = a0->mUnk_42;
-        v6 = v3->mUnk_08[v4];
-        v7 = v3->mUnk_0c ? v3->mUnk_0c[v4] : 0;
-        if (!v6) {
-            return;
-        }
-        v8 = (Unk0201071cZ *) (((CActor *) a0)->func_v11());
-        v10 = v8->mUnk_00 + a0->mUnk_44 >> 0xc;
-        v9 = v8->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + func_0201071c_inline(a0));
-        func_02011598((Unk02011598Y *) &a0->mUnk_148, (s32) v10, (s32) (v9 >> 0xc), (s32) (((CActor *) a0)->func_v21()),
-                      (s32) v6, (s32) v7, (s32) a0->mUnk_144);
-        v11 = a0->mUnk_13c;
-        v12 = a0->mUnk_68;
-        if (v11 < 0x1f) {
-            v13 = v12 * v11;
-            v12 = v13 / 0x1f;
-        }
-        a0->mUnk_148.mUnk_20 = v12 >> 0xc;
-        if (v12 < 0x1000) {
-            return;
-        }
-        func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) &a0->mUnk_148);
-        if (v4 != a0->mUnk_18) {
-            v14 = v6->mUnk_08 != 0;
-            if (v14 != 0) {
-                v15 = a0->mUnk_1c;
-                v16 = v3->mUnk_00;
-                v17 = v15->mUnk_20;
-                v18 = (v17 && v16 < v15->mUnk_0c) ? v17[v16].mUnk_00 : 0;
-                if (func_020114b8((struct Unk020114b8 *) &a0->mUnk_148, v6, (struct Unk020136c4B *) v18) != 0) {
+    if (v2 != 0) {
+        v3 = ((struct Unk0200fe58C_2 * (*) (...)) func_0200fe58)(v1, v2);
+        if (v3) {
+            v4 = a0->mUnk_42;
+            v6 = GetCell(v3, v4);
+            v7 = GetFrame(v3, v4);
+            if (!v6) {
+                return;
+            }
+            v8 = (Unk0201071cZ *) (((CActor *) a0)->func_v11());
+            s32 x = (v8->mUnk_00 + a0->mUnk_44) >> 0xc;
+            s32 y = (v8->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + func_0201071c_inline(a0))) >> 0xc;
+            func_02011598((Unk02011598Y *) &a0->mUnk_148, x, y, (s32) (((CActor *) a0)->func_v21()), (s32) v6, (s32) v7,
+                          (s32) a0->mUnk_144);
+            v11 = a0->mUnk_13c;
+            v12 = a0->mUnk_68;
+            if (v11 < 0x1f) {
+                v13 = v12 * v11;
+                v12 = v13 / 0x1f;
+            }
+            a0->mUnk_148.mUnk_20 = v12 >> 0xc;
+            if (v12 < 0x1000) {
+                return;
+            }
+            func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) &a0->mUnk_148);
+            if (v4 != a0->mUnk_18) {
+                v14 = v6->mUnk_08 != 0;
+                if (v14 != 0) {
+                    v15 = a0->mUnk_1c;
+                    v16 = v3->mUnk_00;
+                    v17 = v15->mUnk_20;
+                    v18 = (v17 && v16 < v15->mUnk_0c) ? v17[v16].mUnk_00 : 0;
+                    if (func_020114b8((struct Unk020114b8 *) &a0->mUnk_148, v6, (struct Unk020136c4B *) v18) != 0) {
+                        a0->mUnk_18 = v4;
+                    }
+                } else {
                     a0->mUnk_18 = v4;
                 }
-            } else {
-                a0->mUnk_18 = v4;
             }
         }
     }

@@ -116,7 +116,8 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a
     if (v8 < v9) {
         do {
             if ((a4 & v6[v8].mUnk_00) != 0) {
-                v3 = (v6[v8].mUnk_08 * 0x14 + func_02003094((struct Unk0201025c **) v5, v10 + v8)) + v3;
+                v3 += v6[v8].mUnk_08 * 0x14;
+                v3 += func_02003094((struct Unk0201025c **) v5, v10 + v8);
             }
             v8++;
         } while (v8 < v2->mUnk_0a);
@@ -153,24 +154,19 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, s32 a1, struct Unk0200fbccB *a2, s32 a
                     v24->mUnk_08 = v7;
                     v25 = v21 != 0 ? v24->mUnk_08 + (v22 << 2) : 0;
                     v24->mUnk_0c = v25;
-                    if (v17 == 0) {
-                        v26 = sp18;
-                        v27 = *v26;
-                        v7 += v27 << 3;
-                    } else {
+                    if (v17 != 0) {
                         v26 = sp18;
                         v27 = *v26;
                         v7 += v27 << 2;
+                    } else {
+                        v26 = sp18;
+                        v27 = *v26;
+                        v7 += v27 << 3;
                     }
-                    v28 = 0;
-                    if (v27 > 0) {
-                        do {
-                            v29 = (struct Unk02069f44 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) v26, (u16) v28);
-                            new (v19) CActorG2dCell(v29);
-                            v19++;
-                            v28++;
-                            v26 = sp18;
-                        } while (v28 < *v26);
+                    for (v28 = 0; v28 < *sp18; v28++) {
+                        v29 = (struct Unk02069f44 *) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) sp18, (u16) v28);
+                        new (v19) CActorG2dCell(v29);
+                        v19++;
                     }
                     v15 = (struct Unk0200fbccE *) ((u8 *) v15 + func_02003094((struct Unk0201025c **) v5, v10 + v14));
                     a7[v14] = v13;

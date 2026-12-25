@@ -216,6 +216,7 @@ extern u8 data_020a7dbc[];
 // non-matching: regs, order
 void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     CCommuFieldUpperNormal *self = (CCommuFieldUpperNormal *) a0;
+    s32 index;
     struct Unk0201a6e0 *object = *(struct Unk0201a6e0 **) ((u8 *) self->mUnk_29c + 0x22d0);
     if (object == 0) {
         return;
@@ -243,7 +244,7 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
     self->func_0204e1cc(a2, data_020a7d48[a1]);
     s32 result = self->mUnk_04->vfunc_74();
     s32 message = -1;
-    s32 index = -1;
+    index = -1;
     switch (a1) {
         case 0:
             message = result;
@@ -268,8 +269,9 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
         s32 kind = info->mUnk_0a;
         if (kind != self->mUnk_170[a1]) {
             self->mUnk_170[a1] = kind;
-            NNS_GfdRegisterNewVramTransferTask(0x1e, (index + 2) << 5,
-                                               self->mUnk_184 + ((kind == 0 ? index : index + 4) << 5), 0x20);
+            s32 offset = (index + 2) << 5;
+            NNS_GfdRegisterNewVramTransferTask(0x1e, offset, self->mUnk_184 + ((kind == 0 ? index : index + 4) << 5),
+                                               0x20);
         }
     }
     if (index < 0) {
@@ -284,11 +286,11 @@ void func_0204cfb8(s32 a0, s32 a1, s32 a2) {
             palette = 0;
             break;
     }
-    UnkStruct_020422a4 *owner = self->mUnk_04;
     s32 count = 3;
     if (a1 == 0) {
         count = 2;
     }
+    UnkStruct_020422a4 *owner = self->mUnk_04;
     func_02016878((struct Unk02016750 *) self->mUnk_29c, 1, data_020a7d38[a1], 0);
     char *text = a1 == 0 ? (char *) func_02044630((struct Unk0204856c *) owner) : owner->func_020445fc(index);
     func_02016750((struct Unk02016750 *) self->mUnk_29c, 1, data_020a7d38[a1], text, palette, count, 0xb, 0, 0);

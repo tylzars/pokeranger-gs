@@ -45,15 +45,16 @@ static inline struct Unkov003_020f360cY *func_ov003_020f37b8_inline() {
     };
     Pool *pool = (Pool *) &data_ov003_02122160;
 
+    struct Unkov003_020f360cY *found = 0;
     for (s32 i = 0; i < pool->count; i++) {
         if ((u32) (pool->elems[i].mUnk_04 << 0x1f) >> 0x1f == 0) {
-            return &pool->elems[i];
+            found = &pool->elems[i];
+            break;
         }
     }
-    return 0;
+    return found;
 }
 
-// non-matching: regs, order
 Unkov003_020f0b38 *func_ov003_020f37b8(s32 a0, s32 a1, s32 a2, Unk020b7988 *a3, FN **a4) {
     struct Unkov003_020f360cY *v2;
     Unkov003_020f0b38 *v6;
