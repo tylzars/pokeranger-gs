@@ -85,7 +85,8 @@ struct Unkov023_020d5098F {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-void func_ov023_020d5098(struct Unkov023_020d5098 *a0, s32 a1) {
+void CWaterLaser::func_v2(s32 a1) {
+    struct Unkov023_020d5098 *a0 = (struct Unkov023_020d5098 *) this;
     s32 v1;
     struct Unkov023_020d5098D *v2;
     s32 v3;
@@ -127,7 +128,7 @@ void func_ov023_020d5098(struct Unkov023_020d5098 *a0, s32 a1) {
             break;
     }
     func_ov023_020d58a8((struct Unkov023_020d58a8 *) a0);
-    func_0201046c((struct Unk0201046cY *) a0, a1);
+    ::func_0201046c((struct Unk0201046cY *) a0, a1);
     for (v10 = 0; v10 < 0x16; v10++) {
         ((UnkVirtuals *) &(&a0->mUnk_33c)[v10])->func_v2(a1);
     }
@@ -168,7 +169,7 @@ void CWaterLaser::func_v3() {
     struct Unkov023_020d5194E **v4;
 
     if ((u32) (a0->mUnk_04 << 0x1f) >> 0x1f != 0) {
-        func_ov023_020d5b84((struct Unk0201071c_2 *) a0);
+        ((CWaterActor *) a0)->CWaterActor::func_v3();
     }
     struct Unkov023_020d5194B *v1 = &a0->mUnk_33c;
     v2 = 0;

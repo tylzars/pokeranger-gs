@@ -34,7 +34,8 @@ struct Unkov026_020dbe04 {
 
 u8 data_ov026_020e69b4[4] = "%s";
 
-void func_ov026_020dbe04(struct Unkov026_020dbe04 *a0) {
+void CMultiPlayQuestSelectLeaderScene::func_v29() {
+    struct Unkov026_020dbe04 *a0 = (struct Unkov026_020dbe04 *) this;
     s32 v1;
     s32 v2;
 
@@ -131,12 +132,11 @@ struct Unkov026_020dc0f8B {
     /* 70 */ s32 (*mUnk_70)(...);
 };
 
-void func_ov026_020dc0f8(struct Unkov026_020dc0f8 *a0) {
+void CMultiPlayQuestSelectLeaderScene::func_v36() {
     s32 v1;
     struct Unk020b99f8_7 *v2;
 
-    v1 = (s32) func_0200918c((void *) a0->mUnk_2398, (struct Unk02026704Y *) 0x10000f4,
-                             ((UnkVirtuals *) a0)->func_v28());
+    v1 = (s32) func_0200918c((void *) mUnk_2398, (struct Unk02026704Y *) 0x10000f4, func_v28());
     v2 = (*(struct Unk020b99f8_7 **) &data_020b99f8);
     if (!v2) {
         return;
@@ -281,7 +281,8 @@ struct Unkov026_020d22f0 {
 
 extern u8 data_ov026_020e69b4[];
 
-void func_ov026_020dc544(s32 a0, s32 a1, s32 a2) {
+void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
+    s32 a0 = (s32) this;
     struct Unkov026_020d22f0 *v1;
     u8 sp14[56];
 

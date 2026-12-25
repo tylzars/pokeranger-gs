@@ -547,8 +547,8 @@ struct Unk020da970 {
     s32 mUnk_8e4;
     s32 mUnk_8e8;
 };
-void func_ov028_020da970(s32 a0) {
-    struct Unk020da970 *t = (struct Unk020da970 *) a0;
+void CDemoWave::func_v4() {
+    struct Unk020da970 *t = (struct Unk020da970 *) (s32) this;
 
     t->mUnk_14 -= mul020da970(t->mUnk_8e0, 0x88);
     t->mUnk_14 = (u16) (t->mUnk_14 - 0x88);

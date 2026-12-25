@@ -348,17 +348,18 @@ struct Unk02005ac4B {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-s32 func_02005ac4(struct Unk02005ac4 *a0, s32 a1, s32 a2, s32 a3) {
-    if (a0->mUnk_04 == 0 && ((UnkVirtuals *) a0)->func_v2() == 0) {
+s32 CBackupSync::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
+    s32 p2 = (s32) a2;
+    if (mUnk_04 == 0 && func_v2() == 0) {
         return 0;
     }
-    if (a0->mUnk_1c != 0) {
+    if (mUnk_1c != 0) {
         return 0;
     }
-    a0->mUnk_1c = 2;
-    a0->mUnk_14 = a2;
-    a0->mUnk_18 = a1;
-    a0->mUnk_10 = a3;
+    mUnk_1c = 2;
+    mUnk_14 = p2;
+    mUnk_18 = a1;
+    mUnk_10 = a3;
     return 1;
 }
 
@@ -377,17 +378,18 @@ struct Unk02005b28B {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-s32 func_02005b28(struct Unk02005b28 *a0, s32 a1, s32 a2, s32 a3) {
-    if (a0->mUnk_04 == 0 && ((UnkVirtuals *) a0)->func_v2() == 0) {
+s32 CBackupSync::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
+    s32 p2 = (s32) a2;
+    if (mUnk_04 == 0 && func_v2() == 0) {
         return 0;
     }
-    if (a0->mUnk_1c != 0) {
+    if (mUnk_1c != 0) {
         return 0;
     }
-    a0->mUnk_1c = 1;
-    a0->mUnk_14 = a2;
-    a0->mUnk_18 = a1;
-    a0->mUnk_10 = a3;
+    mUnk_1c = 1;
+    mUnk_14 = p2;
+    mUnk_18 = a1;
+    mUnk_10 = a3;
     return 1;
 }
 

@@ -1323,19 +1323,19 @@ struct Unkov003_020fbef0Z {
     /* 04 */ s32 mUnk_04;
 };
 
-void func_ov003_020fbef0(struct Unkov003_020fbef0 *a0) {
+void CCaptureAddBrowserState::func_v3() {
     struct Unkov003_020fbef0Z sp0;
     struct Unk020aa7d4_3 *pD = (struct Unk020aa7d4_3 *) &data_020aa7d4;
 
-    if (a0->mUnk_04 < 3) {
+    if (mUnk_04 < 3) {
         return;
     }
-    if (a0->mUnk_18 == 0) {
+    if (mUnk_18 == 0) {
         return;
     }
     sp0.mUnk_00 = 0x78000;
     sp0.mUnk_04 = 0x10000;
-    func_0200b95c((struct Unk0200b95c *) &a0->mUnk_94, GetObjCharVramMode(), (struct Unk0200b91c *) pD, (void *) &sp0);
+    func_0200b95c((struct Unk0200b95c *) &mUnk_94, GetObjCharVramMode(), (struct Unk0200b91c *) pD, (void *) &sp0);
 }
 
 CCaptureAddBrowserState::~CCaptureAddBrowserState() {}

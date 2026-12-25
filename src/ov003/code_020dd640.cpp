@@ -386,7 +386,8 @@ struct Unkov003_020dd790B_2 {
     /* b4 */ struct Unkov003_020dd790C mUnk_b4;
 };
 
-void func_ov003_020dd790(struct Unkov003_020dd790_4 *a0, s32 a1) {
+void CCapturePlayer::func_v10(s32 a1) {
+    struct Unkov003_020dd790_4 *a0 = (struct Unkov003_020dd790_4 *) this;
     struct Unk020b79e8_m *v1;
     s32 v5;
     s32 v3;
@@ -420,7 +421,7 @@ void func_ov003_020dd790(struct Unkov003_020dd790_4 *a0, s32 a1) {
             }
         }
     } else {
-        func_ov003_020e00f8((struct Unkov003_020dd790_3 *) a0, v1->mUnk_20[0]);
+        ::func_ov003_020e00f8((struct Unkov003_020dd790_3 *) a0, v1->mUnk_20[0]);
     }
     func_ov003_020dd8c8((struct Unkov003_020dd790_4 *) a0);
 }

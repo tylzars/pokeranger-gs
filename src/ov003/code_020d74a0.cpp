@@ -1265,7 +1265,8 @@ struct Unk020b61b0_25 {
     /* 40 */ s32 mUnk_40;
 };
 
-s32 func_ov003_020d7df0(struct Unkov003_020d7df0_2 *a0) {
+s32 CCaptureUpperResultScreen::func_v7() {
+    struct Unkov003_020d7df0_2 *a0 = (struct Unkov003_020d7df0_2 *) this;
     s32 v1;
     struct Unkov003_020df8bc_3 *v2;
     struct Unkov003_020d2a30_16 *v3;
@@ -1287,7 +1288,7 @@ s32 func_ov003_020d7df0(struct Unkov003_020d7df0_2 *a0) {
                     func_ov003_020d96ec((CCaptureUpperResultScreen *) a0);
                 }
             }
-            func_ov003_020d8628((struct Unkov003_020d8628 *) a0);
+            ::func_ov003_020d8628((struct Unkov003_020d8628 *) a0);
             break;
         case 2:
             if (v2->mUnk_f0 != 0) {
@@ -1296,7 +1297,7 @@ s32 func_ov003_020d7df0(struct Unkov003_020d7df0_2 *a0) {
                     func_ov003_020d9744((struct Unkov003_020d9744 *) a0, 0);
                 }
             }
-            func_ov003_020d8cc8((struct Unkov003_020d7df0 *) a0);
+            ::func_ov003_020d8cc8((struct Unkov003_020d7df0 *) a0);
             break;
         case 3:
             v2->mUnk_f4 = 1;
@@ -1315,7 +1316,7 @@ s32 func_ov003_020d7df0(struct Unkov003_020d7df0_2 *a0) {
         func_ov003_020d8778((CCaptureUpperResultScreen *) a0);
     }
     if ((a0->mUnk_23a4 & 4) != 0) {
-        func_ov003_020d8ac0((struct Unkov003_020d8ac0 *) a0);
+        ::func_ov003_020d8ac0((struct Unkov003_020d8ac0 *) a0);
         ((CCaptureUpperResultScreen *) a0)->func_ov003_020d89a8();
     }
     ((CCaptureUpperResultScreen *) a0)->func_ov003_020d9620();

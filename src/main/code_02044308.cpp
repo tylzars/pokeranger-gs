@@ -686,7 +686,7 @@ void func_02044ec8(s32 a0, s32 a1) {
 
 void func_02044efc(void) {}
 
-s32 func_02044f00(void) {
+s32 CCommuConnectBase::func_v2() {
     s32 v1;
 
     v1 = data_020b99f0;

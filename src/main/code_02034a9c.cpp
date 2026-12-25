@@ -300,7 +300,9 @@ struct Unk02034d48C_2 {
 
 typedef s32 (*FN)(...);
 
-void func_02034d48(struct Unk02034d48 *a0, FN **a1) {
+void CEnvEffectSnow::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk02034d48 *a0 = (struct Unk02034d48 *) this;
+    FN **p1 = (FN **) a1;
     FN **v1 __attribute__((aligned(4)));
     struct Unk02034d48C_2 *v3;
     s32 v2;
@@ -310,7 +312,7 @@ void func_02034d48(struct Unk02034d48 *a0, FN **a1) {
     s32 v7;
     FN **v8;
 
-    v1 = a1;
+    v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         v2 = 0;
         *(volatile s32 *) 0x4000440 = 3;
@@ -321,7 +323,7 @@ void func_02034d48(struct Unk02034d48 *a0, FN **a1) {
             *(volatile s32 *) 0x4000444 = 0;
             a0->mUnk_cc.mUnk_0a = v3->mUnk_30;
             a0->mUnk_cc.mUnk_08 = v3->mUnk_32;
-            func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
+            ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
             v4 = v3->mUnk_02;
             v5 = a0->mUnk_9e;
             if (v4 > v5) {

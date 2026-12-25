@@ -90,11 +90,11 @@ void CSkyObjMessage::func_ov003_02115c60(struct Unk0200e61cY *a1) {
     func_v5(1, 0);
 }
 
-void func_ov003_02115cc0(CActor *a0, s32 a1) {
-    func_0201046c((struct Unk0201046cY *) a0, a1);
-    Unk020031ac p = *a0->func_v11();
+void CSkyObjMessage::func_v2(s32 a1) {
+    ::func_0201046c((struct Unk0201046cY *) this, a1);
+    Unk020031ac p = *func_v11();
 
-    func_ov003_02115e80((struct Unkov003_02115bac_3 *) a0, (struct Unkov003_02115e80_2 *) &p);
+    func_ov003_02115e80((struct Unkov003_02115bac_3 *) this, (struct Unkov003_02115e80_2 *) &p);
 }
 
 void CSkyObjMessage::func_v3() {

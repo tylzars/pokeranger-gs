@@ -49,7 +49,7 @@ struct Unk020411c4_2 {
     /* c4 */ s32 mUnk_c4;
 };
 
-void func_0204123c(struct Unk020411c4_2 *a0, s32 a1, s32 a2) {
+void CFieldUpperMap::func_v7(s32 a1, s32 a2) {
     s32 v2;
     s32 v1;
     s32 v3;
@@ -78,20 +78,20 @@ void func_0204123c(struct Unk020411c4_2 *a0, s32 a1, s32 a2) {
     s32 sp8;
     s32 sp4;
 
-    if (a0->mUnk_98 == 0) {
+    if (mUnk_98 == 0) {
         return;
     }
-    v2 = a1 - a0->mUnk_b8;
-    v1 = a2 - a0->mUnk_bc;
-    sp20 = a0->mUnk_8c;
-    sp1c = a0->mUnk_90;
-    ((CFieldUpperMap *) a0)->func_020416f8(&sp20, &sp1c, &sp18, &sp14);
+    v2 = a1 - mUnk_b8;
+    v1 = a2 - mUnk_bc;
+    sp20 = mUnk_8c;
+    sp1c = mUnk_90;
+    ((CFieldUpperMap *) this)->func_020416f8(&sp20, &sp1c, &sp18, &sp14);
     v3 = sp20 + sp18;
     v4 = sp1c + sp14;
-    ((CFieldUpperMap *) a0)->func_020417f0(v2, v1);
-    sp10 = a0->mUnk_8c;
-    spc = a0->mUnk_90;
-    ((CFieldUpperMap *) a0)->func_020416f8(&sp10, &spc, &sp8, &sp4);
+    ((CFieldUpperMap *) this)->func_020417f0(v2, v1);
+    sp10 = mUnk_8c;
+    spc = mUnk_90;
+    ((CFieldUpperMap *) this)->func_020416f8(&sp10, &spc, &sp8, &sp4);
     v5 = sp8;
     v6 = sp10;
     v8 = sp4;
@@ -102,11 +102,11 @@ void func_0204123c(struct Unk020411c4_2 *a0, s32 a1, s32 a2) {
     if (v6 != sp20 || v5 > sp18) {
         if (v6 < sp20 && v10 >= sp20) {
             v13 = sp10;
-            func_02041454(a0, v13, v9, sp20 - v13, v8);
+            ::func_02041454(((struct Unk020411c4_2 *) this), v13, v9, sp20 - v13, v8);
             v11 = 1;
         }
         if (v10 > v3 && sp10 < v3) {
-            func_02041454(a0, v3, spc, v10 - v3, sp4);
+            ::func_02041454(((struct Unk020411c4_2 *) this), v3, spc, v10 - v3, sp4);
             v11 = 1;
         }
     }
@@ -115,11 +115,11 @@ void func_0204123c(struct Unk020411c4_2 *a0, s32 a1, s32 a2) {
     if (v15 != v14 || sp4 > sp14) {
         if (v15 < v14 && v12 >= v14) {
             v16 = spc;
-            func_02041454(a0, sp10, v16, sp8, v14 - v16);
+            ::func_02041454(((struct Unk020411c4_2 *) this), sp10, v16, sp8, v14 - v16);
             v11 = 1;
         }
         if (v12 > v4 && spc < v4) {
-            func_02041454(a0, sp10, v4, sp8, v12 - v4);
+            ::func_02041454(((struct Unk020411c4_2 *) this), sp10, v4, sp8, v12 - v4);
             v11 = 1;
         }
     }
@@ -139,7 +139,7 @@ void func_0204123c(struct Unk020411c4_2 *a0, s32 a1, s32 a2) {
             }
         }
     }
-    func_02041454(a0, sp10, spc, sp8, sp4);
+    ::func_02041454(((struct Unk020411c4_2 *) this), sp10, spc, sp8, sp4);
 }
 
 void func_02041454(struct Unk020411c4_2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {

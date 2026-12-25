@@ -268,7 +268,8 @@ struct Unkov026_020e3bccZ {
 
 void func_ov026_020e3e88(struct Unkov026_020e3bccZ *a0);
 
-void func_ov026_020e3bcc(struct Unkov026_020e3bccZ *a0) {
+void CMultiPlayTradeScene::func_v22() {
+    struct Unkov026_020e3bccZ *a0 = (struct Unkov026_020e3bccZ *) this;
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0xe5);
     func_02062474((struct Unk02062474Z *) a0, 0x33, 0x32);
     func_0200910c((void *) a0->mUnk_2398, 0x100010c);
@@ -289,7 +290,7 @@ void func_ov026_020e3bcc(struct Unkov026_020e3bccZ *a0) {
     func_ov026_020e4214((struct Unkov026_020e4214 *) a0);
     ((CMultiPlayTradeScene *) a0)->func_ov026_020e5ae0();
     func_02062400((CMultiPlayQuestSelectMemberScene *) a0, 1, func_ov026_020e2da8((s32 *) a0->mUnk_23c8), 0);
-    func_ov026_020e4a28((struct Unkov026_020e4a28Z *) a0, 3, 1);
+    ::func_ov026_020e4a28((struct Unkov026_020e4a28Z *) a0, 3, 1);
     a0->mUnk_258c = 0;
     a0->mUnk_2500 = 1;
 }

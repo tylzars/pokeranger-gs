@@ -750,7 +750,8 @@ struct Unkov003_0211e224_6 {
     /* e8 */ s32 mUnk_e8;
 };
 
-void func_ov003_020d9970(struct Unkov003_020d9970 *a0) {
+void CCaptureUpperPokemonScreen::func_v4() {
+    struct Unkov003_020d9970 *a0 = (struct Unkov003_020d9970 *) this;
     a0->mUnk_08 = (int) (func_0200910c((void *) &data_020aa770, 0x100010c));
     a0->mUnk_0c = (int) (func_0200910c((void *) &data_020aa770, 0x1000106));
     a0->mUnk_10 = (int) (func_0200910c((void *) &data_020aa770, 0x1000108));
@@ -810,7 +811,7 @@ s32 CCaptureUpperPokemonScreen::func_v5() {
     return func_02060444((struct Unk020601d4_2 *) &a0->mUnk_1c);
 }
 
-void func_ov003_020d9aac(s32 a0) {
+void CCaptureUpperPokemonScreen::func_v6() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
 
@@ -821,12 +822,12 @@ void func_ov003_020d9aac(s32 a0) {
     func_020091b0(&data_020aa770, 0x100003d);
     v1 = 0;
     do {
-        v2 = a0 + (v1 << 2);
+        v2 = (s32) this + (v1 << 2);
         v1++;
         *(s32 *) ((u8 *) v2 + 8) = 0;
     } while (v1 < 5);
-    ((s32(*)(...)) func_0206063c)(a0 + 0x1c, 0);
-    func_02017d5c((struct Unk02017d5cU_2 *) (a0 + 0x54));
+    ((s32(*)(...)) func_0206063c)((s32) this + 0x1c, 0);
+    func_02017d5c((struct Unk02017d5cU_2 *) ((s32) this + 0x54));
 }
 
 s32 CCaptureUpperPokemonScreen::func_v7() {
@@ -1004,7 +1005,8 @@ struct Unkov003_020da29c {
     /* 24e4 */ s32 mUnk_24e4;
 };
 
-s32 func_ov003_020da29c(struct Unkov003_020da29c *a0) {
+s32 CCaptureUpperPartyScreen::func_v5() {
+    struct Unkov003_020da29c *a0 = (struct Unkov003_020da29c *) this;
     struct Unk0205f6d4_2 *v1;
 
     v1 = &a0->mUnk_08;

@@ -150,14 +150,15 @@ struct Unk0206305cY {
 extern void (*data_020a9498[57])(void);
 s32 func_020639d0(...);
 
-void func_0206305c(struct Unk0206305cY *a0) {
+void CTutorialManage::func_02012fe4() {
+    struct Unk0206305cY *a0 = (struct Unk0206305cY *) this;
     u32 v1;
     struct Unk0206305cZ *v2;
     struct Unk0206305cZ *v3;
 
     func_02065930(0xd, (u8 *) data_020a9498);
     ((CTutorialManage *) a0)->func_020639b0(1);
-    func_02063264((s32) a0);
+    ::func_02063264((s32) a0);
     ((CActorManage *) a0)->CActorManage::func_v3(8);
     for (v1 = 0; v1 < a0->mUnk_04; v1++) {
         if (!a0->mUnk_08[v1]) {
@@ -1681,7 +1682,8 @@ static inline s32 GetObjCharVramMode(void) {
     return (s32) (*(volatile u32 *) 0x4000000 & 0x300010);
 }
 
-void func_02063e78(struct Unk0201071c_5 *a0) {
+void CTutorialObject::func_v3() {
+    struct Unk0201071c_5 *a0 = (struct Unk0201071c_5 *) this;
     s32 v1;
     struct Unk02063e78Z *v2;
 

@@ -448,7 +448,8 @@ struct Unk02040ff8 {
 static inline s32 isDone02040ff8(s32 x) {
     return x == 5;
 }
-s32 func_02040ff8(struct Unk02040ff8 *a0, s32 a1, s32 a2, s32 a3) {
+s32 CFieldUpperMap::func_v3(s32 a1, s32 a2, s32 a3) {
+    struct Unk02040ff8 *a0 = (struct Unk02040ff8 *) this;
     s32 v1;
 
     v1 = a0->mUnk_a4;

@@ -114,25 +114,28 @@ struct Unkov006_020d02bcX {
 extern u8 data_ov006_020d0648[];
 extern u8 data_ov006_020d0660[];
 
-void func_ov006_020d02bc(struct Unkov006_020d02bcY *a0) {
+void CCommuErrorMessageScene::func_v10() {
     s32 v2;
 
-    ((UnkVirtuals *) a0)->func_v9();
+    ((UnkVirtuals *) (struct Unkov006_020d02bcY *) this)->func_v9();
     struct Unkov006_020d02bcX *v1 = (*(struct Unkov006_020d02bcX **) &data_020aa2d4);
     v2 = (s64) v1->mUnk_08;
     func_02002960(v1, 0, data_ov006_020d0648, 0x18a, data_ov006_020d0660);
-    func_0200a894((struct Unk0200a910 *) &a0->mUnk_14);
-    a0->mUnk_14 = 4;
-    ((Unk0200a910 *) &a0->mUnk_14)->func_0200a8b8((void *) a0->mUnk_18, 0xb72, 0);
-    ((Unk0200a910 *) &a0->mUnk_14)->func_0200a8b8((void *) a0->mUnk_34, 0xb71, 0);
-    ((Unk0200a910 *) &a0->mUnk_14)->func_0200a8b8((void *) a0->mUnk_50, 0xb73, 0);
+    func_0200a894((struct Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14);
+    ((struct Unkov006_020d02bcY *) this)->mUnk_14 = 4;
+    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)
+        ->func_0200a8b8((void *) ((struct Unkov006_020d02bcY *) this)->mUnk_18, 0xb72, 0);
+    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)
+        ->func_0200a8b8((void *) ((struct Unkov006_020d02bcY *) this)->mUnk_34, 0xb71, 0);
+    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)
+        ->func_0200a8b8((void *) ((struct Unkov006_020d02bcY *) this)->mUnk_50, 0xb73, 0);
     DC_StoreAll();
-    ((Unk0200a910 *) &a0->mUnk_14)->func_0200a910(0, 0, 0);
-    ((Unk0200a910 *) &a0->mUnk_14)->func_0200a988(0, 0, 0);
-    ((Unk0200a910 *) &a0->mUnk_14)->func_0200aa00(0, 0, 0);
-    ((Unk0200a910 *) &a0->mUnk_14)->func_0200a8e0();
-    ((Unk0200a910 *) &a0->mUnk_14)->func_0200a8f0();
-    ((Unk0200a910 *) &a0->mUnk_14)->func_0200a900();
+    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a910(0, 0, 0);
+    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a988(0, 0, 0);
+    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200aa00(0, 0, 0);
+    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a8e0();
+    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a8f0();
+    ((Unk0200a910 *) &((struct Unkov006_020d02bcY *) this)->mUnk_14)->func_0200a900();
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     func_0200910c(&data_020aa770, 0x1000112);
     data_020b617c.func_02021c8c();
@@ -140,7 +143,7 @@ void func_ov006_020d02bc(struct Unkov006_020d02bcY *a0) {
     func_02002960(v1, v2, data_ov006_020d0648, 0x18a, data_ov006_020d0660);
     func_020225a0((struct Unk02022414 *) ((u8 *) &data_020b61b0), 0);
     func_020225a0((struct Unk02022414 *) ((u8 *) &data_020b61b0), 1);
-    a0->mUnk_10 = 0;
+    ((struct Unkov006_020d02bcY *) this)->mUnk_10 = 0;
 }
 
 void CCommuErrorMessageScene::func_ov006_020d0448() {

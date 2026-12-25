@@ -821,9 +821,9 @@ struct Unkov002_020eef60B {
     /* 78 */ s32 (*mUnk_78)(...);
 };
 
-void func_ov002_020eef60(struct Unkov002_020eef60B **a0, s32 a1) {
-    func_0201046c((struct Unk0201046cY *) a0, a1);
-    ((UnkVirtuals *) a0)->func_v30(a1);
+void CFieldTargetObjectSwitchOnce::func_v2(s32 a1) {
+    ::func_0201046c((struct Unk0201046cY *) ((struct Unkov002_020eef60B **) this), a1);
+    func_v30(a1);
 }
 
 s32 CFieldTargetObjectSwitchOnce::func_v30(s32 a1) {

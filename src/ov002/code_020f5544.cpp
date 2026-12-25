@@ -1040,16 +1040,16 @@ struct Unkov002_020f56b0B {
 
 extern s32 data_ov002_02123c90[];
 
-s32 func_ov002_020f56b0(struct Unkov002_020f56b0B **a0, s32 a1) {
+s32 CFieldTargetObjectTreasureEffect::func_v33(s32 a1) {
     struct Unkov002_021260e0_10 *v1;
     s32 v2;
 
-    ((UnkVirtuals *) a0)->func_v6(a1);
-    func_02010938((struct Unk02010938_2 *) a0);
-    ((UnkVirtuals *) a0)->func_v5(0x20 << a1, 0);
+    ((UnkVirtuals *) ((struct Unkov002_020f56b0B **) this))->func_v6(a1);
+    ::func_02010938((struct Unk02010938_2 *) ((struct Unkov002_020f56b0B **) this));
+    ((UnkVirtuals *) ((struct Unkov002_020f56b0B **) this))->func_v5(0x20 << a1, 0);
     v1 = (*(struct Unkov002_021260e0_10 **) &data_ov002_021260e0);
     v2 = func_ov002_020d8a9c((struct Unkov002_020d8a9cZ *) v1,
-                             (struct Unkov002_020d8a9cY *) ((UnkVirtuals *) a0)
+                             (struct Unkov002_020d8a9cY *) ((UnkVirtuals *) ((struct Unkov002_020f56b0B **) this))
                                  ->func_v11(((struct Unkov002_021260e0_10 **) &data_ov002_021260e0)),
                              0x30, 0x60, 0x260);
     if (v2 > 0) {
@@ -1066,9 +1066,9 @@ s32 CFieldTargetObjectTreasureEffect::func_v35(s32 a1) {
     return 0;
 }
 
-void func_ov002_020f5760(void) {}
+void CFieldTargetObjectTreasureEffect::func_v50(void *a1, s32 a2, s32 a3) {}
 
-void func_ov002_020f5764(void) {}
+void CFieldTargetObjectTreasureEffect::func_v49(void *a1, s32 a2) {}
 
 s32 CFieldTargetObjectTreasureEffect::func_v53(s32 a1, s32 a2) {
     return 0;
@@ -1078,20 +1078,20 @@ CFieldTargetObjectTreasureEffect::~CFieldTargetObjectTreasureEffect() {}
 
 CFieldTargetObjectFallIcicle::CFieldTargetObjectFallIcicle() : mUnk_924(0) {}
 
-s32 func_ov002_020f5808(struct Unkov002_020f5808Z *a0, s32 a1) {
+s32 CFieldTargetObjectFallIcicle::func_v30(s32 a1) {
     s32 v1;
 
-    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1);
+    v1 = ((CFieldTargetObject *) this)->CFieldTargetObject::func_v30(a1);
     if (v1 == 0) {
         return v1;
     }
-    if (a0->mUnk_858 == 2) {
-        a0->mUnk_928 = 0;
+    if (mUnk_858 == 2) {
+        mUnk_928 = 0;
     }
     return v1;
 }
 
-void func_ov002_020f5830(void) {}
+void CFieldTargetObjectFallIcicle::func_v50(void *a1, s32 a2, s32 a3) {}
 
 struct Unkov002_020f5834D {
     /* 00 */ u8 pad_00[0x8];
@@ -1212,7 +1212,9 @@ static inline s32 func_ov002_020f5834_inline(struct Unkov002_020f5834F *f) {
     return f->mUnk_1bc;
 }
 
-void func_ov002_020f5834(struct Unkov002_020f5834 *a0, struct Unkov002_020f5834B *a1) {
+void CFieldTargetObjectFallIcicle::func_v49(void *a1, s32 a2) {
+    struct Unkov002_020f5834 *a0 = (struct Unkov002_020f5834 *) this;
+    struct Unkov002_020f5834B *p1 = (struct Unkov002_020f5834B *) a1;
     struct Unkov002_020f5834Z **v20;
     s32 v19;
     s32 v18;
@@ -1234,9 +1236,9 @@ void func_ov002_020f5834(struct Unkov002_020f5834 *a0, struct Unkov002_020f5834B
     struct Unkov002_020f5834F *v1;
     struct Unkov002_020f5834_108 sp14;
 
-    v1 = &a1->mUnk_2000;
+    v1 = &p1->mUnk_2000;
     v2 = func_ov002_020f5834_inline(v1);
-    v3 = ((UnkVirtuals *) a1)->func_v30(v1);
+    v3 = ((UnkVirtuals *) p1)->func_v30(v1);
     UnkStruct_020b617c *pD = &data_020b617c;
     if (a0->mUnk_928 == 0) {
         if (v3 > a0->mUnk_85c) {
@@ -1245,7 +1247,7 @@ void func_ov002_020f5834(struct Unkov002_020f5834 *a0, struct Unkov002_020f5834B
                 a0->mUnk_924 = v4 + 1;
             } else {
                 v5 = (Unkov002_020f5834S *) (((UnkVirtuals *) a0)->func_v11());
-                v6 = (Unkov002_020f5834T **) (((UnkVirtuals *) a1)->func_v11(-1));
+                v6 = (Unkov002_020f5834T **) (((UnkVirtuals *) p1)->func_v11(-1));
                 v7 = (Unkov002_020f5834U *) (((UnkVirtuals *) v6)->func_v11());
                 if (func_02003108(v7->mUnk_00 - v5->mUnk_00, v7->mUnk_04 - v5->mUnk_04) <= a0->mUnk_86c << 0xc) {
                     a0->mUnk_924 = 0;
@@ -1273,18 +1275,18 @@ void func_ov002_020f5834(struct Unkov002_020f5834 *a0, struct Unkov002_020f5834B
     if (v8 >= 0x20) {
         return;
     }
-    v9 = (Unkov002_020f5834V *) (((UnkVirtuals *) a1)->func_v11(-1));
+    v9 = (Unkov002_020f5834V *) (((UnkVirtuals *) p1)->func_v11(-1));
     if (v9->mUnk_83c == 1 && v9->mUnk_840 != 0) {
         return;
     }
-    P020f5834 p = *(P020f5834 *) ((UnkVirtuals *) ((UnkVirtuals *) a1)->func_v11(-1))->func_v11();
+    P020f5834 p = *(P020f5834 *) ((UnkVirtuals *) ((UnkVirtuals *) p1)->func_v11(-1))->func_v11();
     sub020f5834(p, (UnkVirtuals *) a0);
     v19 = func_02003108(p.x, p.y);
     R020f5834 r = *(R020f5834 *) &a0->mUnk_820;
     if (v19 > r.w >> 1) {
         return;
     }
-    v20 = (Unkov002_020f5834Z **) (((UnkVirtuals *) a1)->func_v11(-1));
+    v20 = (Unkov002_020f5834Z **) (((UnkVirtuals *) p1)->func_v11(-1));
     if (((UnkVirtuals *) v20)->func_v34(p.x, p.y, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
@@ -1396,7 +1398,8 @@ struct Unkov002_020efc54B_2 {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-s32 func_ov002_020f5bc4(struct Unkov002_020edc20_2 *a0, s32 a1, s32 a2) {
+s32 CFieldTargetObjectFallIcicle::func_v53(s32 a1, s32 a2) {
+    struct Unkov002_020edc20_2 *a0 = (struct Unkov002_020edc20_2 *) this;
     s32 v1;
     s32 v2;
     struct Unkov002_020efc54B_2 **v3;
@@ -1430,20 +1433,20 @@ CFieldTargetObjectFallIcicle::~CFieldTargetObjectFallIcicle() {}
 
 CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mUnk_924(0), mUnk_928(0) {}
 
-s32 func_ov002_020f5cdc(struct Unkov002_020f5cdcZ *a0, s32 a1) {
+s32 CFieldTargetObjectFallVertical::func_v30(s32 a1) {
     s32 v1;
 
-    v1 = ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1);
+    v1 = ((CFieldTargetObject *) this)->CFieldTargetObject::func_v30(a1);
     if (v1 == 0) {
         return v1;
     }
-    if (a0->mUnk_858 == 2) {
-        a0->mUnk_92c = 0;
+    if (mUnk_858 == 2) {
+        mUnk_92c = 0;
     }
     return v1;
 }
 
-void func_ov002_020f5d04(void) {}
+void CFieldTargetObjectFallVertical::func_v50(void *a1, s32 a2, s32 a3) {}
 
 static inline BOOL func_ov002_020f5d08_inline(s32 a) {
     return (a & 2) != 0;
@@ -1621,9 +1624,9 @@ void CFieldTargetObjectFallVertical::func_v40() {
     func_v53(0, -1);
 }
 
-s32 func_ov002_020f61b8(struct Unkov002_020f61b8Z *a0, s32 a1) {
-    if (a0->mUnk_858 != a1) {
-        a0->mUnk_858 = a1;
+s32 CFieldTargetObjectFallVertical::func_v53(s32 a1, s32 a2) {
+    if (mUnk_858 != a1) {
+        mUnk_858 = a1;
     }
     return 0;
 }

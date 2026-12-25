@@ -224,8 +224,6 @@ struct Unkov002_0210c220Z {
 };
 
 extern CCommuPokemonManage data_ov002_0212c838;
-void func_ov002_0210c048(struct Unkov002_020fe6f8Z *a0, s32 a1);
-void func_ov002_0210c0c0(struct Unkov002_0210c0c0Z *a0, s32 a1, s32 a2);
 void func_ov002_0210c0dc(struct Unkov002_0210c0dcZ *a0, s32 a1);
 void func_ov002_0210c150(struct Unkov002_0210c150Z *a0, s32 a1);
 void func_ov002_0210c1c4(struct Unkov002_0210c1c4Z *a0, s32 a1);
@@ -233,6 +231,5 @@ void func_ov002_0210c1e8(struct Unkov002_0210c1e8Z *a0, struct Unkov002_020ffa38
 void func_ov002_0210c204(struct Unkov002_0210c204Z *a0, s32 a1);
 void func_ov002_0210c220(struct Unkov002_0210c220Z *a0, s32 a1);
 void func_ov002_0210c23c(void *a0);
-void func_ov002_0210c29c(void);
 void func_ov002_0210c334(struct Unkov002_0210c334 *a0, s32 a1, s32 a2);
 void func_ov002_0210c444(struct Unkov002_0210c444Z *a0, s32 a1, s32 a2);

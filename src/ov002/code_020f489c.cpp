@@ -91,7 +91,7 @@ void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0
     }
 }
 
-s32 func_ov002_020f4a64(struct Unkov002_020f4a64Y *a0, s32 a1, s32 a2) {
+s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
     s32 v1;
     s32 v4;
     u32 v5;
@@ -101,32 +101,33 @@ s32 func_ov002_020f4a64(struct Unkov002_020f4a64Y *a0, s32 a1, s32 a2) {
     s32 v9;
     s32 v10;
 
-    if (a0->mUnk_858 != a1) {
-        func_02010968(a0, 0);
+    if (mUnk_858 != a1) {
+        ::func_02010968(((struct Unkov002_020f4a64Y *) this), 0);
         switch (a1) {
             case 0:
-                v1 = a0->mUnk_868;
+                v1 = mUnk_868;
                 if (v1 == -1) {
                     v1 = 0;
                 }
-                ((UnkVirtuals *) a0)->func_v5(0x20 << v1, 0);
+                func_v5(0x20 << v1, 0);
                 break;
             case 1:
             case 5:
-                if (func_020109d8((struct Unk020109d8Z *) a0, 0x2000) != 0) {
-                    ((UnkVirtuals *) a0)->func_v5(0x2000, 0);
-                    v4 = a0->mUnk_868;
+                if (::func_020109d8((struct Unk020109d8Z *) this, 0x2000) != 0) {
+                    func_v5(0x2000, 0);
+                    v4 = mUnk_868;
                     if (v4 == -1) {
                         v4 = 0;
                     }
-                    func_02010968(a0, (u16) ((((u32) (v4 * 0x2d + 0x5a) % 360) << 16) / 360u));
+                    ::func_02010968(((struct Unkov002_020f4a64Y *) this),
+                                    (u16) ((((u32) (v4 * 0x2d + 0x5a) % 360) << 16) / 360u));
                 } else {
-                    ((UnkVirtuals *) a0)->func_v5(0, 0);
+                    func_v5(0, 0);
                 }
                 break;
             case 2:
             case 6:
-                v9 = a0->mUnk_86c;
+                v9 = mUnk_86c;
                 v10 = 0;
                 switch (v9) {
                     case 1:
@@ -162,27 +163,27 @@ s32 func_ov002_020f4a64(struct Unkov002_020f4a64Y *a0, s32 a1, s32 a2) {
                         break;
                 }
                 if (v10 == 0) {
-                    a0->mUnk_924 = 1;
-                    ((UnkVirtuals *) a0)->func_v34(-1);
+                    mUnk_924 = 1;
+                    func_v34(-1);
                 } else {
-                    ((UnkVirtuals *) a0)->func_v5(v10, 0);
+                    func_v5(v10, 0);
                     if (a1 != 2 && a1 == 6) {
-                        func_02010968(a0, 0);
+                        ::func_02010968(((struct Unkov002_020f4a64Y *) this), 0);
                     } else {
-                        func_02010968(a0, 0x6000);
+                        ::func_02010968(((struct Unkov002_020f4a64Y *) this), 0x6000);
                     }
-                    a0->mUnk_924 = 0;
+                    mUnk_924 = 0;
                 }
                 break;
             case 3:
-                ((UnkVirtuals *) a0)->func_v7();
+                func_v7();
                 break;
             case 4:
-                ((UnkVirtuals *) a0)->func_v7();
+                func_v7();
                 break;
         }
-        a0->mUnk_858 = a1;
-        func_ov002_020ee218(a0, a2);
+        mUnk_858 = a1;
+        func_ov002_020ee218(((struct Unkov002_020f4a64Y *) this), a2);
         return 1;
     }
     return 0;

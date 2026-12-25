@@ -676,7 +676,8 @@ struct Unkov003_0211e230_11 {
 };
 
 // non-matching: size
-void func_ov003_020d11d4(struct Unkov003_020d11d4 *a0, struct Unkov003_020d11d4B *a1) {
+void CCaptureCommandManage::func_v2(struct Unkov003_020d11d4B *a1) {
+    struct Unkov003_020d11d4 *a0 = (struct Unkov003_020d11d4 *) this;
     struct Unkov003_020d11d4D_2 *v2;
     s32 v3;
     s32 v4;
@@ -744,7 +745,8 @@ struct Unkov003_020d1320 {
     /* 100 */ u8 mUnk_100[1];
 };
 
-void func_ov003_020d1320(struct Unkov003_020d1320 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5, u8 a6) {
+void CCaptureCommandManage::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5, u8 a6) {
+    struct Unkov003_020d1320 *a0 = (struct Unkov003_020d1320 *) this;
     struct Unkov003_020d0b9c *v1;
     struct Unkov003_020d1320B *v2;
     struct Unkov003_020f0fa4_3 *v3;

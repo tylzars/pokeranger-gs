@@ -387,13 +387,14 @@ struct Unkov003_020d3304C {
 
 extern u8 data_ov003_0211e4a4[];
 
-void func_ov003_020d3304(struct Unkov003_020d3304 *a0) {
+void CCaptureContext::func_v7() {
+    struct Unkov003_020d3304 *a0 = (struct Unkov003_020d3304 *) this;
     struct Unkov003_020de054_10 *v4;
     struct Unkov003_0211e230_25 *v3;
     s32 v2;
     struct Unkov003_020d3304C **v1;
 
-    if ((struct Unkov003_0211e230_25 *) func_ov003_020d40cc((CCaptureContext *) a0)) {
+    if ((struct Unkov003_0211e230_25 *) ::func_ov003_020d40cc((CCaptureContext *) a0)) {
         v1 = a0->mUnk_08;
         (*v1)->mUnk_20(v1);
         func_0201d6b4((struct Unk0201d6b4 *) ((u8 *) &data_020b4da4));
@@ -1218,13 +1219,14 @@ struct Unkov003_020feb94B_5 {
     /* 1c */ s32 (*mUnk_1c)(...);
 };
 
-void func_ov003_020d3394(struct Unkov003_020d3394_2 *a0) {
+void CCaptureContext::func_v8() {
+    struct Unkov003_020d3394_2 *a0 = (struct Unkov003_020d3394_2 *) this;
     s32 v1;
     s32 v2;
     struct Unkov003_0211e22c_13 *v3;
     s32 v4;
 
-    if ((struct Unkov003_0211e230_25 *) func_ov003_020d40cc((CCaptureContext *) a0)) {
+    if ((struct Unkov003_0211e230_25 *) ::func_ov003_020d40cc((CCaptureContext *) a0)) {
         (*(struct Unk020c15a8_7 *) &data_020c15a8).mUnk_00->mUnk_1c(((struct Unk020c15a8_7 *) &data_020c15a8));
         func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
     }

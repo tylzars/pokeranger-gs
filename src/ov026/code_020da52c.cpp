@@ -1147,7 +1147,8 @@ struct Unk0201a5f8_5 {
     /* e0 */ s32 mUnk_e0;
 };
 
-void func_ov026_020dab5c(struct Unkov026_020dab5c *a0) {
+void CMultiPlayModeSelectScene::func_v22() {
+    struct Unkov026_020dab5c *a0 = (struct Unkov026_020dab5c *) this;
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0xe5);
     ((CMultiPlayMenuScene *) a0)->func_020624e4(0x1fb);
     func_02062474((struct Unk02062474Z *) a0, 0x33, 0x32);

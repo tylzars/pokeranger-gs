@@ -523,13 +523,14 @@ struct Unkov003_0211e57c {
     /* 58 */ struct Unk0200bb78B *mUnk_58;
 };
 
-void func_ov003_020e6d40(s32 a0, FN **a1) {
+void CCaptureStylerChargePoint::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    FN **p1 = (FN **) a1;
     *(volatile s32 *) 0x40004a4 = 0x1f1f00c0;
     MI_SendGXCommand(3, ((u8 *) &data_ov003_0211e5d8), (*(struct Unkov003_0211e57c *) &data_ov003_0211e57c).mUnk_00);
-    if (!a1) {
+    if (!p1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    ((UnkVirtuals *) p1)->func_v0();
 }
 
 void func_ov003_020e6d94(u8 *a0) {

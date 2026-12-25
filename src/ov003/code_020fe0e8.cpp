@@ -2185,7 +2185,8 @@ extern u8 data_ov003_0211c6e4[];
 extern struct Unkov003_020fe91c_110 data_ov003_0212281c;
 
 #pragma opt_propagation off
-s32 func_ov003_020fe91c(struct Unkov003_020fe91cY *a0) {
+s32 CCommuCaptureScene::func_v2() {
+    struct Unkov003_020fe91cY *a0 = (struct Unkov003_020fe91cY *) this;
     s32 v1;
     s32 v3;
     s32 v5;
@@ -2206,7 +2207,7 @@ s32 func_ov003_020fe91c(struct Unkov003_020fe91cY *a0) {
     } else {
         ((s32(*)(...)) func_ov003_020fe76c)(a0);
     }
-    v1 = func_ov003_020d0544((struct Unkov003_020d0520 *) a0);
+    v1 = ::func_ov003_020d0544((struct Unkov003_020d0520 *) a0);
     func_ov003_020fe888((CCommuCaptureScene *) a0);
     v3 = (*(struct Unkov003_020fe91c_109 **) &data_ov003_0211e234)->mUnk_d8[func_ov003_020feb84()->vfunc_74()];
     v5 = func_ov003_020feb84()->vfunc_74();

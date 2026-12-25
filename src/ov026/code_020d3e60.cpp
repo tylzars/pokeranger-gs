@@ -148,7 +148,8 @@ struct Unkov026_020d4214Z {
     /* 2630 */ s32 mUnk_2630;
 };
 
-void func_ov026_020d4214(struct Unkov026_020d4214Z *a0) {
+void CMultiPlayPartnerSelectScene::func_v22() {
+    struct Unkov026_020d4214Z *a0 = (struct Unkov026_020d4214Z *) this;
     s32 v1;
     s32 v2;
 
@@ -176,7 +177,7 @@ void func_ov026_020d4214(struct Unkov026_020d4214Z *a0) {
     ((UnkStruct_02016094 *) a0->mUnk_10)->func_02016dfc(0, 0xe, 3);
     ((UnkStruct_02016094 *) a0->mUnk_10)->func_02016dfc(0, 0xf, 3);
     func_ov026_020d60a4((CMultiPlayPartnerSelectScene *) a0, 0);
-    func_ov026_020d5314((struct Unkov026_020d5314Z *) a0);
+    ::func_ov026_020d5314((struct Unkov026_020d5314Z *) a0);
     a0->mUnk_2630 = 1;
 }
 

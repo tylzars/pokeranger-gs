@@ -469,77 +469,77 @@ struct Unkov003_0210a16cB_2 {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-void func_ov003_0210fd6c(CSkyEnemyObject *a0, s32 a1) {
-    if ((a0->mUnk_1e8 & 0x10000000) && !(a0->mUnk_1e8 & 0x8200000)) {
-        ((UnkStruct_02065970 *) ((u8 *) a0 + 0x7a0))->func_02065a80(0xfffff);
+void CSkyEnemyObject::func_v2(s32 a1) {
+    if ((mUnk_1e8 & 0x10000000) && !(mUnk_1e8 & 0x8200000)) {
+        ((UnkStruct_02065970 *) ((u8 *) this + 0x7a0))->func_02065a80(0xfffff);
     }
-    switch (a0->mUnk_1d4) {
+    switch (mUnk_1d4) {
         case 7:
-            func_ov003_021113a4((struct Unkov003_0210a16c_6 *) a0);
-            func_ov003_021112d4((struct Unkov003_0210a16c_5 *) a0);
-            a0->func_ov003_02111c24();
-            a0->mUnk_1d4 = 0;
+            func_ov003_021113a4((struct Unkov003_0210a16c_6 *) this);
+            func_ov003_021112d4((struct Unkov003_0210a16c_5 *) this);
+            func_ov003_02111c24();
+            mUnk_1d4 = 0;
             break;
         case 8: {
-            Vec3 a = a0->mUnk_1dc;
+            Vec3 a = mUnk_1dc;
 
-            a.z += a0->mUnk_76c;
-            func_ov003_0210fd6c_inline(a0, a);
+            a.z += mUnk_76c;
+            func_ov003_0210fd6c_inline(this, a);
             break;
         }
         case 9: {
-            Vec3 a = a0->mUnk_1dc;
+            Vec3 a = mUnk_1dc;
 
-            if (a.z > -0xf000 && a.z < 0x5000 && func_ov003_02111650((struct Unkov003_02111650Y *) a0) == 1) {
+            if (a.z > -0xf000 && a.z < 0x5000 && func_ov003_02111650((struct Unkov003_02111650Y *) this) == 1) {
                 func_ov003_0210d4b4((struct Unkov003_0210d4b4Z *) ((u8 *) data_ov003_02123148 + 0x18), 0, 0, 0x3c, 5);
             }
-            a.z += a0->mUnk_76c;
-            func_ov003_0210fd6c_inline(a0, a);
+            a.z += mUnk_76c;
+            func_ov003_0210fd6c_inline(this, a);
             break;
         }
         case 10:
-            func_ov003_02110028((struct Unkov003_0210a16c_4 *) a0);
+            func_ov003_02110028((struct Unkov003_0210a16c_4 *) this);
             break;
         case 12:
-            func_ov003_0211019c((struct Unkov003_0211019cY *) a0);
+            ::func_ov003_0211019c((struct Unkov003_0211019cY *) this);
             break;
         case 11:
-            func_ov003_02110380((struct Unkov003_0210a16c_4 *) a0);
+            ::func_ov003_02110380((struct Unkov003_0210a16c_4 *) this);
             break;
         case 13:
-            func_ov003_02110478((struct Unkov003_0210a16c_4 *) a0);
+            ::func_ov003_02110478((struct Unkov003_0210a16c_4 *) this);
             break;
         case 14:
-            func_ov003_02110028((struct Unkov003_0210a16c_4 *) a0);
+            func_ov003_02110028((struct Unkov003_0210a16c_4 *) this);
             break;
         case 15:
-            func_ov003_021106e4((struct Unkov003_021106e4Z *) a0);
+            func_ov003_021106e4((struct Unkov003_021106e4Z *) this);
             break;
         case 16:
-            func_ov003_02110a3c((struct Unkov003_0210a16c_5 *) a0);
+            func_ov003_02110a3c((struct Unkov003_0210a16c_5 *) this);
             break;
     }
-    if (a0->mUnk_1e8 & 0x1000) {
+    if (mUnk_1e8 & 0x1000) {
         return;
     }
-    func_ov003_02111ac8((struct Unkov003_0210a16c_6 *) a0);
-    func_ov003_02111bb8((struct Unkov003_0210a16c *) a0);
-    func_ov003_02110f5c((struct Unkov003_02110f5cY *) a0);
-    func_ov003_02110ad4((struct Unkov003_02110ad4Z *) a0);
-    func_ov003_02110d1c((struct Unkov003_0210a16c *) a0);
-    func_ov003_0210a6ac((struct Unkov003_0210a16c_2 *) a0, 0, 0);
-    a0->CSkyActor::func_v2(a1);
-    if (a0->mUnk_1e8 & 1) {
-        func_ov003_0210a704((struct Unkov003_0210a704 *) a0);
-        a0->func_02053858_inline4(*(s32 *) ((u8 *) a0 + 0x230), *(s32 *) ((u8 *) a0 + 0x230));
+    func_ov003_02111ac8((struct Unkov003_0210a16c_6 *) this);
+    func_ov003_02111bb8((struct Unkov003_0210a16c *) this);
+    func_ov003_02110f5c((struct Unkov003_02110f5cY *) this);
+    func_ov003_02110ad4((struct Unkov003_02110ad4Z *) this);
+    func_ov003_02110d1c((struct Unkov003_0210a16c *) this);
+    func_ov003_0210a6ac((struct Unkov003_0210a16c_2 *) this, 0, 0);
+    CSkyActor::func_v2(a1);
+    if (mUnk_1e8 & 1) {
+        func_ov003_0210a704((struct Unkov003_0210a704 *) this);
+        func_02053858_inline4(*(s32 *) ((u8 *) this + 0x230), *(s32 *) ((u8 *) this + 0x230));
     }
-    ((UnkVirtuals *) ((u8 *) a0 + 0x258))->func_v0(a1);
-    if ((a0->mUnk_1e8 & 0x1000000) && (a0->mUnk_1e8 & 0x20000000)) {
-        func_ov003_0211175c((struct Unkov003_0210a16c_6 *) a0);
-        a0->func_ov003_021118c8();
+    ((UnkVirtuals *) ((u8 *) this + 0x258))->func_v0(a1);
+    if ((mUnk_1e8 & 0x1000000) && (mUnk_1e8 & 0x20000000)) {
+        func_ov003_0211175c((struct Unkov003_0210a16c_6 *) this);
+        func_ov003_021118c8();
     }
-    if (a0->mUnk_1e8 & 0x80) {
-        ((UnkVirtuals *) &a0->mUnk_a30)->func_v2(a1);
+    if (mUnk_1e8 & 0x80) {
+        ((UnkVirtuals *) &mUnk_a30)->func_v2(a1);
     }
 }
 

@@ -1168,7 +1168,9 @@ struct Unkov003_020f967cX {
 static inline s32 done967c(struct Unkov003_020f967cY *p) {
     return p->mUnk_24 == 0;
 }
-void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_11 *a1, s32 a2) {
+void CCaptureBeforeState::func_v1(struct Unkov003_020d2284 *a1, s32 a2) {
+    struct Unkov003_020f967c *a0 = (struct Unkov003_020f967c *) this;
+    struct Unkov003_020d2a30_11 *p1 = (struct Unkov003_020d2a30_11 *) a1;
     s32 v2;
     s32 v3;
     struct Unkov003_020f967cY *v4;
@@ -1195,11 +1197,11 @@ void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_
             } else {
                 a0->mUnk_06 = a0->mUnk_06 + 1;
                 if (a0->mUnk_06 >= 0x28) {
-                    v4 = (struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 2);
+                    v4 = (struct Unkov003_020f967cY *) ::func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 2);
                     ((UnkVirtuals *) v4)->func_v6();
                     sp8.mUnk_00 = 0x30000;
                     sp8.mUnk_04 = 0x90000;
-                    func_020139a0((struct Unk020139a0 *) ((struct Unkov003_020f967cY *) func_02012dd0(
+                    func_020139a0((struct Unk020139a0 *) ((struct Unkov003_020f967cY *) ::func_02012dd0(
                                                               (struct Unk02012dd0Z *) a0->mUnk_08, 2))
                                       ->mUnk_b0,
                                   (struct Unk020139a0B *) &sp8, 0xf);
@@ -1210,14 +1212,15 @@ void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_
             }
             break;
         case 2:
-            if (((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 2))->mUnk_a8 >=
+            if (((struct Unkov003_020f967cY *) ::func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 2))->mUnk_a8 >=
                 0x2c000) {
                 data_020b617c.func_020220dc(0x21a, 0x40);
-                ((UnkVirtuals *) ((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 0)))
+                ((UnkVirtuals *) ((struct Unkov003_020f967cY *) ::func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08,
+                                                                                0)))
                     ->func_v6();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
-                func_020139a0((struct Unk020139a0 *) ((struct Unkov003_020f967cY *) func_02012dd0(
+                func_020139a0((struct Unk020139a0 *) ((struct Unkov003_020f967cY *) ::func_02012dd0(
                                                           (struct Unk02012dd0Z *) a0->mUnk_08, 0))
                                   ->mUnk_b0,
                               (struct Unk020139a0B *) &sp0, 3);
@@ -1226,11 +1229,14 @@ void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_
             }
             break;
         case 3:
-            if (((UnkVirtuals *) ((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 0)))
+            if (((UnkVirtuals *) ((struct Unkov003_020f967cY *) ::func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08,
+                                                                                0)))
                     ->func_v13() == 0) {
-                ((UnkVirtuals *) ((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 1)))
+                ((UnkVirtuals *) ((struct Unkov003_020f967cY *) ::func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08,
+                                                                                1)))
                     ->func_v6();
-                ((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 1))->mUnk_13c = 0x1f;
+                ((struct Unkov003_020f967cY *) ::func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 1))->mUnk_13c =
+                    0x1f;
                 a0->mUnk_06 = 0;
                 a0->mUnk_04 = 5;
                 a0->mUnk_06 = 0;
@@ -1242,15 +1248,16 @@ void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_
             v10 = 0x1f - ((v8 << 5) - v8) / 8;
             if (v10 <= 0) {
                 v10 = 0;
-                ((UnkVirtuals *) ((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 1)))
+                ((UnkVirtuals *) ((struct Unkov003_020f967cY *) ::func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08,
+                                                                                1)))
                     ->func_v7();
                 a0->mUnk_04 = 6;
                 a0->mUnk_06 = v10;
             }
-            ((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 1))->mUnk_13c = v10;
+            ((struct Unkov003_020f967cY *) ::func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 1))->mUnk_13c = v10;
             break;
         case 6:
-            if (done967c((struct Unkov003_020f967cY *) func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 2)) == 1) {
+            if (done967c((struct Unkov003_020f967cY *) ::func_02012dd0((struct Unk02012dd0Z *) a0->mUnk_08, 2)) == 1) {
                 a0->mUnk_04 = 7;
                 a0->mUnk_06 = 0;
             }
@@ -1265,7 +1272,7 @@ void func_ov003_020f967c(struct Unkov003_020f967c *a0, struct Unkov003_020d2a30_
             break;
         case 8:
             if (func_02022664((struct Unk02022610 *) &data_020b61b0, 0) == 0) {
-                func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) a1, 1);
+                func_ov003_020d3d80((struct Unkov003_020d2a30_22 *) p1, 1);
             }
             break;
     }

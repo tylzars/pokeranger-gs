@@ -90,9 +90,6 @@ struct Unkov002_020f0f04Z {
 void func_ov002_020f0db4(struct Unkov002_020f0db4Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 void func_ov002_020f0e54(struct Unkov002_020f0e54Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
 void func_ov002_020f0f04(struct Unkov002_020f0f04Z *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
-void func_ov002_020f10c0(void);
-void func_ov002_020f161c(void *a0, s32 a1);
-void func_ov002_020f1628(void);
 
 struct Unkov002_020eef28;
 struct Unkov002_020f15dcZ;

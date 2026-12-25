@@ -1409,7 +1409,5 @@ extern struct Unk0200ce64 data_020ab4a0;
 
 void func_0203e6e4(s32 a0);
 s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3);
-s32 func_0203e990(void);
-s32 func_0203e9d8(void);
 s32 func_0203eadc(struct Unk0203eadc *a0, s32 a1, s32 a2);
 void func_0203ed2c(struct Unk0200cef8 *a0);

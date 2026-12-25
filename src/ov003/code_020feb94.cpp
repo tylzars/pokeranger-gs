@@ -379,7 +379,7 @@ void CCommuCaptureContext::func_v3() {
         }
         mUnk_204 = 0;
     }
-    func_ov003_020d273c((struct Unkov003_020d273c *) this);
+    CCaptureContext::func_v3();
     func_020474c0(data_ov003_0211c778);
 }
 
@@ -710,7 +710,7 @@ s32 CCommuCaptureContext::func_v21() {
 void CCommuCaptureContext::func_v8() {
     struct Unk0204bf30 *v1;
 
-    func_ov003_020d3394((struct Unkov003_020d3394_2 *) this);
+    CCaptureContext::func_v8();
     v1 = (struct Unk0204bf30 *) mUnk_204;
     if (v1 == 0) {
         return;

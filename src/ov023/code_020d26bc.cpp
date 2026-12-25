@@ -349,7 +349,9 @@ struct Unkov023_020d2cd8W {
     /* 0c */ u8 mUnk_0c;
 };
 
-void func_ov023_020d2cd8(struct Unkov023_020d2cd8Y *a0, struct Unkov023_020d2cd8X *a1) {
+void CWaterInfoState::func_v1(struct Unkov023_020d2654 *a1) {
+    struct Unkov023_020d2cd8Y *a0 = (struct Unkov023_020d2cd8Y *) this;
+    struct Unkov023_020d2cd8X *p1 = (struct Unkov023_020d2cd8X *) a1;
     struct Unkov023_020d2cd8W *v1;
     s32 v2;
     s32 v3;
@@ -380,7 +382,7 @@ void func_ov023_020d2cd8(struct Unkov023_020d2cd8Y *a0, struct Unkov023_020d2cd8
         case 3:
             if (v1->mUnk_0c != 0) {
                 data_020b617c.func_0202208c(4);
-                if (a1->mUnk_185c != 0) {
+                if (p1->mUnk_185c != 0) {
                     a0->mUnk_04 = 5;
                 } else {
                     a0->mUnk_274 = 0;
@@ -406,12 +408,12 @@ void func_ov023_020d2cd8(struct Unkov023_020d2cd8Y *a0, struct Unkov023_020d2cd8
             break;
         case 6:
             if (func_02022664((struct Unk02022610 *) ((u8 *) ((struct Unk020b61b0_9 *) &data_020b61b0)), 0) == 0) {
-                if (a1->mUnk_185c == 0) {
+                if (p1->mUnk_185c == 0) {
                     *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x100;
                     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x800;
-                    a1->mUnk_1850 = 2;
-                } else if (a1->mUnk_1858 < 0) {
-                    a1->mUnk_1858 = 0x1a;
+                    p1->mUnk_1850 = 2;
+                } else if (p1->mUnk_1858 < 0) {
+                    p1->mUnk_1858 = 0x1a;
                 }
             }
             break;
@@ -436,7 +438,8 @@ struct Unkov023_020d2f04C {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_ov023_020d2f04(struct Unkov023_020d2f04 *a0) {
+void CWaterInfoState::func_v3() {
+    struct Unkov023_020d2f04 *a0 = (struct Unkov023_020d2f04 *) this;
     struct Unkov023_020d2f04C **v1;
 
     if ((u32) (a0->mUnk_0c << 0x1f) >> 0x1f == 0) {

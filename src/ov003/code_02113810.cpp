@@ -117,11 +117,11 @@ s32 CSkyUpperEventFlight::func_v5() {
     return 0;
 }
 
-s32 func_ov003_02113a7c(s32 a0) {
+s32 CSkyUpperEventFlight::func_v7() {
     s32 v1;
     s32 v3;
 
-    v1 = a0;
+    v1 = (s32) this;
     s32 v2 = v1 + 0x178;
     v3 = 0;
     do {
@@ -176,7 +176,8 @@ struct Unkov003_02113c1c {
     /* 64 */ s32 mUnk_64;
 };
 
-s32 func_ov003_02113c1c(struct Unkov003_02113c1c *a0) {
+s32 CSkyUpperFreeMap::func_v5() {
+    struct Unkov003_02113c1c *a0 = (struct Unkov003_02113c1c *) this;
     switch (a0->mUnk_60) {
         case 0:
             a0->mUnk_08 = 4;
@@ -185,7 +186,7 @@ s32 func_ov003_02113c1c(struct Unkov003_02113c1c *a0) {
             ((Unk0200a910 *) &a0->mUnk_08)->func_0200a8b8((void *) a0->mUnk_28, a0->mUnk_64 + 2, 0);
             a0->mUnk_60 = 1;
         case 1:
-            if (func_ov003_02113ce4(a0) == 0) {
+            if (::func_ov003_02113ce4(a0) == 0) {
                 break;
             }
             func_ov003_02113d3c((s32) a0);

@@ -333,7 +333,9 @@ struct Unk0203ab90C_2 {
 
 typedef s32 (*FN)(...);
 
-void func_0203ab90(struct Unk0203ab90 *a0, FN **a1) {
+void CEnvEffectEventSign::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk0203ab90 *a0 = (struct Unk0203ab90 *) this;
+    FN **p1 = (FN **) a1;
     FN **v1 __attribute__((aligned(4)));
     struct Unk0203ab90C_2 *v3;
     s32 v2;
@@ -343,7 +345,7 @@ void func_0203ab90(struct Unk0203ab90 *a0, FN **a1) {
     s32 v7;
     FN **v8;
 
-    v1 = a1;
+    v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         v2 = 0;
         *(volatile s32 *) 0x4000440 = 3;
@@ -363,7 +365,7 @@ void func_0203ab90(struct Unk0203ab90 *a0, FN **a1) {
             MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
             a0->mUnk_cc.mUnk_0a = v3->mUnk_4c;
             a0->mUnk_cc.mUnk_08 = v3->mUnk_4e;
-            func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
+            ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
             v6 = v3->mUnk_08;
             *(volatile s32 *) 0x4000470 = v3->mUnk_04;
             *(volatile s32 *) 0x4000470 = v6;
@@ -399,12 +401,12 @@ struct Unk0203acc4B {
     /* 10 */ s32 (*mUnk_10)(...);
 };
 
-void func_0203acc4(struct Unk0203acc4 *a0) {
+void CEnvEffectEventSign::func_v20() {
     func_020266dc(&data_020b6468, 0x7d, -1);
-    func_020266dc(&data_020b6468, ((UnkVirtuals *) a0)->func_v4() + 1, -1);
-    func_020266dc(&data_020b6468, ((UnkVirtuals *) a0)->func_v4() + 2, -1);
-    ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
-    a0->mUnk_0c = 1;
+    func_020266dc(&data_020b6468, func_v4() + 1, -1);
+    func_020266dc(&data_020b6468, func_v4() + 2, -1);
+    ((CEnvEffectBase *) this)->CEnvEffectBase::func_v18(0, -1);
+    mUnk_0c = 1;
 }
 
 void CEnvEffectEventSign::func_v27(s32 a1) {
@@ -528,7 +530,8 @@ struct Unk0203ae5cY {
     /* 19c */ s32 mUnk_19c;
 };
 
-void func_0203ae5c(struct Unk0203ae5cY *a0) {
+void CEnvEffectPokemonTeleport::func_v6() {
+    struct Unk0203ae5cY *a0 = (struct Unk0203ae5cY *) this;
     s32 v1 __attribute__((aligned(4)));
 
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();
@@ -691,7 +694,8 @@ extern const struct Unk0209bdd8 data_0209c288[2];
 const struct Unk0209bdd8 data_0209c288[2] = {{0x1000, 0x1000, 0, 0xa, 0x1199, 0x1000, 0x1199, 0x1000, 0, 0},
                                              {0x10cc, 0x10cc, 0, 0x5, 0x1333, 0x1000, 0x1333, 0x1000, 0, 0}};
 
-void func_0203b020(struct Unk0203b020X *a0) {
+void CEnvEffectPokemonTeleport::func_v29() {
+    struct Unk0203b020X *a0 = (struct Unk0203b020X *) this;
     s32 v1 __attribute__((aligned(4)));
     struct Unk0203b020Z_2 *v2;
     s32 v3;

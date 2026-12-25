@@ -341,7 +341,7 @@ void func_ov002_020ed6c0(struct Unkov002_020ed6c0 *a0, s32 a1, s32 a2, s32 a3) {
     ((UnkVirtuals *) a0)->func_v6(a1);
 }
 
-void func_ov002_020ed74c(void) {}
+void CFieldTargetObject::func_v49(void *a1, s32 a2) {}
 
 struct Unkov002_020ed750 {
     /* 00 */ struct Unkov002_020ed750B *mUnk_00;
@@ -380,7 +380,7 @@ void func_ov002_020ed750(struct Unkov002_020ed750 *a0, s32 a1, s32 a2, s32 a3) {
     ((UnkVirtuals *) a0)->func_v6(a1);
 }
 
-void func_ov002_020ed7f8(void) {}
+void CFieldTargetObject::func_v50(void *a1, s32 a2, s32 a3) {}
 
 struct Unkov002_020ed510_2 *func_ov002_020ed7fc(struct Unkov002_020ed510_2 *a0, s32 a1) {
     u32 v1;
@@ -400,6 +400,6 @@ struct Unkov002_020ed510_2 *func_ov002_020ed7fc(struct Unkov002_020ed510_2 *a0, 
     return a0;
 }
 
-void func_ov002_020ed83c(void) {}
+void CFieldTargetObject::func_v51() {}
 
 CFieldTargetObjectManage::~CFieldTargetObjectManage() {}

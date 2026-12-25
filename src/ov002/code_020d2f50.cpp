@@ -734,7 +734,8 @@ struct Unkov026_020df464_11 {
     /* 1e08 */ s32 mUnk_1e08[1];
 };
 
-void func_ov002_020d3568(struct Unkov002_020d3568 *a0) {
+void CFieldScene::func_v3() {
+    struct Unkov002_020d3568 *a0 = (struct Unkov002_020d3568 *) this;
     struct Unkov002_020d3568B *v1;
     s32 v2;
     s32 v3;
@@ -749,7 +750,7 @@ void func_ov002_020d3568(struct Unkov002_020d3568 *a0) {
             return;
         }
     }
-    func_ov002_020d3660(a0);
+    ::func_ov002_020d3660(a0);
     func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
     v3 = 0;
     v4 = (*(struct Unk020bd32c_18 *) &data_020bd32c).mUnk_00->mUnk_1a8[data_020bd32c.mUnk_04];

@@ -18,6 +18,7 @@
 #include "main/code_02010000.h"
 #include "main/code_0204f000.h"
 #include "main/code_02022580.h"
+#include "ov023/code_020d33a0.h"
 
 s32 func_0204f158(...);
 s32 func_ov023_020d7564(...);
@@ -118,7 +119,7 @@ struct Unk0204f71c_5 {
 };
 
 void CWaterPlayer::func_v3() {
-    func_ov023_020d5b84((struct Unk0201071c_2 *) this);
+    CWaterActor::func_v3();
     if ((mUnk_1d8 & 0x8000000) != 0) {
         func_0204f71c((struct Unk0204f71c_5 *) &mUnk_340);
     }

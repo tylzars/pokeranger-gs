@@ -84,7 +84,8 @@ struct Unkov012_020d0cbcY {
     /* 06 */ u16 mUnk_06;
 };
 
-s32 func_ov012_020d0cbc(struct Unkov012_020d0cbcZ *a0) {
+s32 CSubMap002Scene::func_v2() {
+    struct Unkov012_020d0cbcZ *a0 = (struct Unkov012_020d0cbcZ *) this;
     void *v1;
 
     v1 = ((u8 *) &data_020b617c);
@@ -95,7 +96,7 @@ s32 func_ov012_020d0cbc(struct Unkov012_020d0cbcZ *a0) {
     }
     func_02017f4c((struct Unk02017f7cY *) a0->mUnk_14, 0x1000);
     if (a0->mUnk_10 == 0) {
-        func_ov012_020d0e58((s32) a0);
+        ::func_ov012_020d0e58((s32) a0);
         if (func_0201692c((struct Unk020169a8Z *) a0->mUnk_14, 1) == 0xb) {
             ((UnkStruct_020b617c *) v1)->func_0202208c(0xe7);
             func_02016c84((struct Unk02016c84Y *) a0->mUnk_14, 0, 0xb, 1);

@@ -174,6 +174,11 @@ public:
     virtual void func_v12(struct Unk020031ac *a1, s32 a2);
     virtual void func_v50(s32 a1);
     virtual void func_v51(s32 a1);
+    virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7);
+    virtual void func_v35(s32 a1);
+    virtual void func_v39();
+    virtual void func_v48(s32 a1);
+    virtual void func_v49(s32 a1, s32 a2);
 
     /* 1024 */ u8 mUnk_1024;
     /* 1025 */ u8 pad_1025[0x1];

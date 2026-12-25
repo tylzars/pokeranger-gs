@@ -189,7 +189,6 @@ struct Unkov028_020d7418C {
     /* 10 */ u16 mUnk_10;
 };
 
-s32 func_ov028_020d7418(struct Unkov028_020d7418 *a0, s32 a1, struct Unkov028_020d7418C *a2);
 void func_ov028_020d76f0(struct Unkov028_020d76f0 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_ov028_020d7720(struct Unkov028_020d5e64 *a0, s32 a1);
 s32 func_ov028_020d776c(struct Unkov028_020d776cZ *a0, s32 a1, void *a2);

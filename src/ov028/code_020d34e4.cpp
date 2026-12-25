@@ -769,42 +769,42 @@ struct Unkov028_020d3eacZ {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-void func_ov028_020d3eac(CDemoObjectManage *a0, s32 a1) {
-    if (a0->mUnk_08) {
+void CDemoObjectManage::func_v6(s32 a1) {
+    if (mUnk_08) {
         for (u32 v2 = 0; v2 < 0x20; v2++) {
-            CActor *v3 = ((CActor **) a0->mUnk_08)[v2];
+            CActor *v3 = ((CActor **) mUnk_08)[v2];
             if (v3 && v3->mUnk_04_0) {
-                a0->mUnk_14 = (u16) v3->mUnk_08;
-                ((CActor **) a0->mUnk_08)[v2]->func_v2(1);
+                mUnk_14 = (u16) v3->mUnk_08;
+                ((CActor **) mUnk_08)[v2]->func_v2(1);
             }
         }
         struct Unkov028_020d233c_7 *v6 = (*(struct Unkov028_020dd700_7 *) &data_ov028_020dd700).mUnk_00;
         Unk020031ac pos = *(Unk020031ac *) &v6->mUnk_08;
         s32 limit = pos.mUnk_04 - 0x60000;
         for (u32 v5 = 0x20; v5 < 0x44; v5 += 6) {
-            CActor *v11 = ((CActor **) a0->mUnk_08)[v5];
+            CActor *v11 = ((CActor **) mUnk_08)[v5];
             if (v11 && v11->mUnk_04_0) {
-                CActor *v12 = a0->func_02012dd0(v5 + 5);
+                CActor *v12 = func_02012dd0(v5 + 5);
                 if (v12->func_v11()->mUnk_04 < limit) {
                     s32 r = MATH_Rand16_i(&data_020c20bc, 0x100) - 0x80;
                     s32 x = pos.mUnk_00 + (r << 0xc);
-                    func_ov028_020d4300((struct Unk020c15a8_6 *) a0, x, pos.mUnk_04 + 0x120000, v12->func_v21(), v5);
+                    func_ov028_020d4300((struct Unk020c15a8_6 *) this, x, pos.mUnk_04 + 0x120000, v12->func_v21(), v5);
                 } else {
                     for (s32 v17 = 0; v17 < 6; v17++) {
-                        CActor *v18 = a0->func_02012dd0(v5 + v17);
+                        CActor *v18 = func_02012dd0(v5 + v17);
                         v18->func_v2(a1);
                         if (v18->func_v11()->mUnk_04 < limit) {
                             s32 r = MATH_Rand16_i(&data_020c20bc, 0x100) - 0x80;
                             s32 x = pos.mUnk_00 + (r << 0xc);
-                            func_ov028_020d4300((struct Unk020c15a8_6 *) a0, x, pos.mUnk_04 + 0x120000, v18->func_v21(),
-                                                -1);
+                            func_ov028_020d4300((struct Unk020c15a8_6 *) this, x, pos.mUnk_04 + 0x120000,
+                                                v18->func_v21(), -1);
                         }
                     }
                 }
             }
         }
     }
-    a0->mUnk_14 = 0xffffffff;
+    mUnk_14 = 0xffffffff;
 }
 
 s32 CDemoObject::func_v21() {

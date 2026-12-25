@@ -520,7 +520,9 @@ struct Unk02031afcB_2 {
 
 typedef s32 (*FN)(...);
 
-void func_02031afc(struct Unk020318ec *a0, FN **a1) {
+void CEnvEffectAvalanche::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk020318ec *a0 = (struct Unk020318ec *) this;
+    FN **p1 = (FN **) a1;
     struct Unk02031afcB_2 *v1;
     s32 v2;
 
@@ -530,25 +532,25 @@ void func_02031afc(struct Unk020318ec *a0, FN **a1) {
         a0->mUnk_1e8.mUnk_18 = v2;
         a0->mUnk_a8.mUnk_18 = v2;
         func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_1e8);
-        func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_20c, 0);
+        ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_20c, 0);
         func_020318ec(a0, 8, 9);
         func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
         a0->mUnk_cc.mUnk_0a = v1->mUnk_38;
         a0->mUnk_cc.mUnk_08 = v1->mUnk_3a;
-        func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
+        ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
         func_020318ec(a0, 0, 8);
         func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
         a0->mUnk_cc.mUnk_0a = v1->mUnk_38;
         a0->mUnk_cc.mUnk_08 = v1->mUnk_3a;
-        func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
+        ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
         func_020318ec(a0, 0xa, 0x2a);
         func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_228);
         func_020319ac(a0);
     }
-    if (!a1) {
+    if (!p1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    ((UnkVirtuals *) p1)->func_v0();
 }
 
 void CEnvEffectAvalanche::func_v19() {

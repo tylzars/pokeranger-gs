@@ -43,7 +43,8 @@ struct Unkov015_020d0c28Y {
 
 s32 func_0202208c(...);
 
-s32 func_ov015_020d0c28(struct Unkov015_020d0c28Z *a0) {
+s32 CQuestScene::func_v2() {
+    struct Unkov015_020d0c28Z *a0 = (struct Unkov015_020d0c28Z *) this;
     void *v1;
     s32 v2;
     s32 v3;
@@ -62,7 +63,7 @@ s32 func_ov015_020d0c28(struct Unkov015_020d0c28Z *a0) {
         func_02017c64((struct Unk02017c64Y *) a0->mUnk_18, 1);
     }
     if (a0->mUnk_24b0 == 1) {
-        func_ov015_020d0fc8((struct Unkov015_020d0fc8Z *) a0);
+        ::func_ov015_020d0fc8((struct Unkov015_020d0fc8Z *) a0);
         a0->mUnk_24b0 = 0;
         return -2;
     }

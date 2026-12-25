@@ -21,6 +21,9 @@
 #include "main/code_0203e000.h"
 #include "main/code_0203ed84.h"
 #include "main/code_0206149c.h"
+#include "main/code_02047974.h"
+#include "ov016/code_020d00c0_ov016.h"
+#include "ov020/code_020d11f0.h"
 
 s32 data_020a4750 = -1;
 s32 data_020b6d10;
@@ -119,7 +122,7 @@ s32 CCaptureScene::func_v13() {
     return 2;
 }
 
-s32 func_0203e908(void) {
+s32 CCommuWirelessScene::func_v13() {
     return 3;
 }
 
@@ -187,7 +190,7 @@ s32 CReleaseScene::func_v13() {
     return 0x13;
 }
 
-s32 func_0203e990(void) {
+s32 CFieldMenuScene::func_v13() {
     return 0x14;
 }
 
@@ -223,7 +226,7 @@ s32 CPlayerSelectScene::func_v13() {
     return 0x1c;
 }
 
-s32 func_0203e9d8(void) {
+s32 CNameEntryScene::func_v13() {
     return 0x1d;
 }
 

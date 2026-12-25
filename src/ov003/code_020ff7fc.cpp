@@ -377,7 +377,7 @@ u8 data_ov003_0211c8b0[16] = "LoadResource";
 u8 data_ov003_0211c8c0[16] = "ReleaseResource";
 u8 data_ov003_0211c910[16] = {0x53, 0x6b, 0x79, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70, 0x70, 0, 0, 0, 0};
 
-void func_ov003_020ff7fc(struct Unkov003_020d2a30_21 *a0) {
+void CCommuCaptureContext::func_v10() {
     s32 v2;
 
     (*(struct Unkov003_0211e230_31 **) &data_ov003_0211e230) = ((struct Unkov003_0211e230_31 *) &data_ov003_0211e558);
@@ -388,8 +388,8 @@ void func_ov003_020ff7fc(struct Unkov003_020d2a30_21 *a0) {
         func_ov003_020e4614((struct Unkov003_0211e230 *) (*(struct Unkov003_0211e230_31 **) &data_ov003_0211e230), v2,
                             (struct Unkov003_020dcb58A *) new CCommuCapturePlayer);
     }
-    a0->mUnk_4f = 1;
-    (*(struct Unkov003_0211e224_26 *) &data_ov003_0211e224).mUnk_00 = a0;
+    mUnk_4f = 1;
+    (*(struct Unkov003_0211e224_26 *) &data_ov003_0211e224).mUnk_00 = ((struct Unkov003_020d2a30_21 *) this);
 }
 
 void CCommuCaptureContext::func_ov003_020ff8a8(s32 a1) {
@@ -910,7 +910,7 @@ CSkyScene::CSkyScene() {}
 
 CSkyScene::~CSkyScene() {}
 
-void func_ov003_020ffddc(void) {
+void CSkyScene::func_v9() {
     func_0206512c();
     func_02009aa0(((s32 *) &data_020aa7a0));
     GX_SetGraphicsMode(1, 0, 1);

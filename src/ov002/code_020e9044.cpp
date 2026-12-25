@@ -24,6 +24,7 @@
 #include "unk_virtuals.h"
 #include "ov002/code_020ea8c0.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020e8ff8.h"
 
 struct Unk0200d140_2 {
     /* 00 */ s32 mUnk_00;
@@ -851,31 +852,33 @@ struct Unkov002_020ee594_2 {
     /* 98 */ s32 (*mUnk_98)(...);
 };
 
-void func_ov002_020e9044(s32 a0, struct Unkov002_020da430 *a1, struct Unkov002_020dd0dc *a2) {
+void CFieldEnemyPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2) {
+    struct Unkov002_020da430 *p1 = (struct Unkov002_020da430 *) a1;
+    struct Unkov002_020dd0dc *p2 = (struct Unkov002_020dd0dc *) a2;
     s32 v1;
     s32 v2;
 
-    v1 = a1->mUnk_1f14;
-    if (v1 != 1 || (v2 = a1->mUnk_1f18) != 0) {
+    v1 = p1->mUnk_1f14;
+    if (v1 != 1 || (v2 = p1->mUnk_1f18) != 0) {
         return;
     }
-    if ((u32) (a2->mUnk_04 << 0x1f) >> 0x1f == 0) {
+    if ((u32) (p2->mUnk_04 << 0x1f) >> 0x1f == 0) {
         return;
     }
-    if (((UnkVirtuals *) a2)->func_v38() == 0) {
+    if (((UnkVirtuals *) p2)->func_v38() == 0) {
         return;
     }
-    func_ov002_020da430((struct Unkov002_020da430V *) a1);
-    func_0205c4b0((&data_020bd32c), 0, a2->mUnk_85c);
+    func_ov002_020da430((struct Unkov002_020da430V *) p1);
+    func_0205c4b0((&data_020bd32c), 0, p2->mUnk_85c);
     func_0205c4b0((&data_020bd32c), 1, 0);
-    a1->mUnk_1f48->mUnk_18 = 1;
-    func_ov002_021068a8((CFieldUpper *) a1->mUnk_1f48, 3, 1, 1, 0);
+    p1->mUnk_1f48->mUnk_18 = 1;
+    func_ov002_021068a8((CFieldUpper *) p1->mUnk_1f48, 3, 1, 1, 0);
     func_0205daf4((&data_020bd32c),
-                  ((struct Unkov002_02117438_5 *) func_0205f25c(&data_020bd37c, (u16) a2->mUnk_85c))->mUnk_2e, 1, 0);
-    func_ov002_020f7764((struct Unkov002_020f7764Z *) a2, 0x21f, 0xb4);
+                  ((struct Unkov002_02117438_5 *) func_0205f25c(&data_020bd37c, (u16) p2->mUnk_85c))->mUnk_2e, 1, 0);
+    func_ov002_020f7764((struct Unkov002_020f7764Z *) p2, 0x21f, 0xb4);
     data_020b617c.func_0202208c(4);
     func_ov002_020ecc30((struct Unkov002_020ecc30Z *) ((struct Unkov002_021298b0_2 *) &data_ov002_021298b0),
-                        (s32) a2->mUnk_824);
+                        (s32) p2->mUnk_824);
 }
 
 s32 CFieldPokemon::func_v38() {
@@ -1346,7 +1349,9 @@ struct Unkov002_020e9918V {
     /* 2344 */ struct Unkov002_020e9918W *mUnk_2344;
 };
 
-void func_ov002_020e9918(struct Unkov002_020e9918Z *a0, struct Unkov002_020e9918V *a1, struct Unkov002_020e9918W *a2) {
+void CFieldCompanionState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2) {
+    struct Unkov002_020e9918V *p1 = (struct Unkov002_020e9918V *) a1;
+    struct Unkov002_020e9918W *p2 = (struct Unkov002_020e9918W *) a2;
     struct Unkov002_020e9918V *v1;
     s32 v2;
     s32 v3;
@@ -1360,15 +1365,15 @@ void func_ov002_020e9918(struct Unkov002_020e9918Z *a0, struct Unkov002_020e9918
     struct Unkov002_020e9918V *v11;
     struct Unkov002_020e9918V *v12;
 
-    if (a0->mUnk_12c == 1) {
+    if (mUnk_12c == 1) {
         return;
     }
-    v1 = a1;
+    v1 = p1;
     v2 = v1->mUnk_1f14;
     if (v2 == 1) {
         v3 = v1->mUnk_1f18;
         if (v3 == 0) {
-            v4 = a1->mUnk_22b8;
+            v4 = p1->mUnk_22b8;
             switch (v4) {
                 case 1:
                     v5 = 1;
@@ -1384,43 +1389,43 @@ void func_ov002_020e9918(struct Unkov002_020e9918Z *a0, struct Unkov002_020e9918
                     break;
             }
             if (v5 != 3) {
-                if (*(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x7f4) != 0) {
-                    if (*(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x7f4) == 1) {
+                if (*(s32 *) ((u8 *) ((UnkVirtuals *) p1)->func_v11(-1) + 0x7f4) != 0) {
+                    if (*(s32 *) ((u8 *) ((UnkVirtuals *) p1)->func_v11(-1) + 0x7f4) == 1) {
                         goto l57;
                     }
-                    if (*(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x7f4) == 2) {
+                    if (*(s32 *) ((u8 *) ((UnkVirtuals *) p1)->func_v11(-1) + 0x7f4) == 2) {
                         goto l57;
                     }
                 } else {
                 l57:;
-                    if (*(s8 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x83c) >= 0) {
-                        if (*(s32 *) ((u8 *) ((UnkVirtuals *) a1)->func_v11(-1) + 0x870) == 0) {
+                    if (*(s8 *) ((u8 *) ((UnkVirtuals *) p1)->func_v11(-1) + 0x83c) >= 0) {
+                        if (*(s32 *) ((u8 *) ((UnkVirtuals *) p1)->func_v11(-1) + 0x870) == 0) {
                             goto l74;
                         }
                     } else {
                     l74:;
-                        v6 = a2->mUnk_838->mUnk_30;
+                        v6 = p2->mUnk_838->mUnk_30;
                         switch (v6) {
                             case 9:
-                                v7 = a1;
+                                v7 = p1;
                                 v7->mUnk_2334 = v7->mUnk_2334 | 0x10;
-                                v7->mUnk_2338 = a2;
+                                v7->mUnk_2338 = p2;
                                 break;
                             case 0xa:
-                                v8 = a1;
+                                v8 = p1;
                                 v8->mUnk_2334 = v8->mUnk_2334 | 0x20;
-                                v8->mUnk_233c = a2;
+                                v8->mUnk_233c = p2;
                                 break;
                             case 0xb:
-                                v9 = a1;
-                                v10 = a2->mUnk_08;
+                                v9 = p1;
+                                v10 = p2->mUnk_08;
                                 v9->mUnk_2334 = v9->mUnk_2334 | 0x40;
                                 v9->mUnk_2340 = v10;
                                 break;
                             default:
-                                v11 = a1;
+                                v11 = p1;
                                 v11->mUnk_2334 = v11->mUnk_2334 | 0x80;
-                                v11->mUnk_2344 = a2;
+                                v11->mUnk_2344 = p2;
                                 break;
                         }
                     }
@@ -1428,12 +1433,12 @@ void func_ov002_020e9918(struct Unkov002_020e9918Z *a0, struct Unkov002_020e9918
             }
         }
     }
-    v12 = a1;
+    v12 = p1;
     if (v12->mUnk_1f14 != 2) {
         return;
     }
-    v12->mUnk_1f20 = a2;
-    ((s32(*)(...)) func_ov002_020dabcc)(a1->mUnk_1df8, 0, a0);
+    v12->mUnk_1f20 = p2;
+    ((s32(*)(...)) func_ov002_020dabcc)(p1->mUnk_1df8, 0, ((struct Unkov002_020e9918Z *) this));
 }
 
 void CFieldPartnerPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unkov002_020f7764Z *a2) {

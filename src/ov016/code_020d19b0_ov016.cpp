@@ -31,6 +31,7 @@
 #include "main/code_0201c47c.h"
 #include "main/code_0205f88c.h"
 #include "main/code_0205c000.h"
+#include "ov016/code_020d00c0_ov016.h"
 
 struct Unk02022414;
 struct Unk02022610;
@@ -47,16 +48,16 @@ u8 data_ov016_020d217c[36] = {0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x65, 0x6e, 0x
                               0x70, 0x65, 0x6e, 0x64, 0x53, 0x63, 0x65, 0x6e, 0x65, 0x2e, 0x63, 0x70,
                               0x70, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
-void func_ov016_020d19b0(s32 a0) {
-    func_020182e8((u8 *) (a0 + 0x14));
+void CFieldMenuScene::func_v3() {
+    func_020182e8((u8 *) ((s32) this + 0x14));
 }
 
-void func_ov016_020d19c0(s32 a0) {
-    func_0201831c(a0 + 0x14);
+void CFieldMenuScene::func_v5() {
+    func_0201831c((s32) this + 0x14);
 }
 
-void func_ov016_020d19d0(s32 a0) {
-    func_02018320((struct Unk02018320_2 *) (a0 + 0x14));
+void CFieldMenuScene::func_v7(s32 a1) {
+    func_02018320((struct Unk02018320_2 *) ((s32) this + 0x14));
 }
 
 struct Unkov016_020d19e0Y {
@@ -824,19 +825,19 @@ struct Unk020b61b0_35 {
 extern u8 data_ov016_020d2110[];
 extern u8 data_ov016_020d217c[];
 
-void func_ov016_020d1c20(struct Unkov016_020d1c20 *a0) {
+void CFieldMenuSuspendScene::func_v10() {
     s32 v1;
 
     v1 = (*(struct Unk020aa2d4_17 **) &data_020aa2d4)->mUnk_08;
-    a0->mUnk_24e0 = 0;
+    ((struct Unkov016_020d1c20 *) this)->mUnk_24e0 = 0;
     func_02002960((*(struct Unk020aa2d4_17 **) &data_020aa2d4), 0, data_ov016_020d217c, 0x79, data_ov016_020d2110);
     func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
     func_0200910c(&data_020aa770, 0x100010e);
     func_0200910c(&data_020aa770, 0x10000eb);
     data_020b617c.func_02021c8c();
     func_02009db0(((s32 *) &data_020aa7a0));
-    func_0201620c((struct Unk020161dc_5 *) a0->mUnk_10, 1, 0);
-    ((Unk0205f6d4 *) a0->mUnk_2398)->func_0205f88c();
+    func_0201620c((struct Unk020161dc_5 *) ((struct Unkov016_020d1c20 *) this)->mUnk_10, 1, 0);
+    ((Unk0205f6d4 *) ((struct Unkov016_020d1c20 *) this)->mUnk_2398)->func_0205f88c();
     func_0205e43c(&data_020bd32c, 0, 0);
     func_020228ec((struct Unk020228ec *) (struct Unk020b6208_8 *) func_020227d8(), 0x41);
     func_02002960((*(struct Unk020aa2d4_17 **) &data_020aa2d4), v1, data_ov016_020d217c, 0x9b, data_ov016_020d2110);

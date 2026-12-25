@@ -37,7 +37,8 @@ struct Unk02006ae4W {
     /* 14 */ s32 mUnk_14;
 };
 
-void func_02006ae4(struct Unk02006ae4W *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void CBGText::func_v8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    struct Unk02006ae4W *a0 = (struct Unk02006ae4W *) this;
     struct Unk02006ae4Y *v1;
 
     if (a1 >= a0->mUnk_14) {

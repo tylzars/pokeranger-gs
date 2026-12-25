@@ -301,13 +301,13 @@ struct Unk0200d3b0 {
     /* 18 */ s32 mUnk_18;
 };
 
-s32 func_0200d3b0(struct Unk0200d3b0 *a0) {
-    DC_StoreRange((void *) a0->mUnk_0c, a0->mUnk_04);
-    if (((CNCLRFile *) a0->mUnk_0c)->func_0200d31c(&a0->mUnk_18) != 0) {
+s32 CNCLRFile::func_v2() {
+    DC_StoreRange((void *) mUnk_0c, mUnk_04);
+    if (((CNCLRFile *) mUnk_0c)->func_0200d31c(&mUnk_18) != 0) {
         return 1;
     }
-    a0->mUnk_18 = 0;
-    func_02002150((struct Unk02002150Z *) a0);
+    mUnk_18 = 0;
+    func_02002150((struct Unk02002150Z *) this);
     return 0;
 }
 
@@ -369,13 +369,13 @@ struct Unk0200d4f4 {
     /* 18 */ s32 mUnk_18;
 };
 
-s32 func_0200d4f4(struct Unk0200d4f4 *a0) {
-    if ((s32) NNS_G2dGetUnpackedScreenData((NNSG2dBinaryFileHeader *) a0->mUnk_0c,
-                                           (NNSG2dBinaryBlockHeader **) &a0->mUnk_18) != 0) {
+s32 CNSCRFile::func_v2() {
+    if ((s32) NNS_G2dGetUnpackedScreenData((NNSG2dBinaryFileHeader *) mUnk_0c, (NNSG2dBinaryBlockHeader **) &mUnk_18) !=
+        0) {
         return 1;
     }
-    a0->mUnk_18 = 0;
-    func_02002150((struct Unk02002150Z *) a0);
+    mUnk_18 = 0;
+    func_02002150((struct Unk02002150Z *) this);
     return 0;
 }
 
@@ -404,12 +404,12 @@ struct Unk0200d5ac {
     /* 18 */ s32 mUnk_18;
 };
 
-s32 func_0200d5ac(struct Unk0200d5ac *a0) {
+s32 CNANRFile::func_v2() {
     s32 v1;
 
-    if (func_02069d64((NNSG2dBinaryFileHeader *) a0->mUnk_0c, (s32 *) &a0->mUnk_18) == 0) {
+    if (func_02069d64((NNSG2dBinaryFileHeader *) mUnk_0c, (s32 *) &mUnk_18) == 0) {
         v1 = 0;
-        a0->mUnk_18 = v1;
+        mUnk_18 = v1;
     } else {
         v1 = 1;
     }

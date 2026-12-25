@@ -595,46 +595,46 @@ CWaterShotObject::CWaterShotObject() {
 
 s32 func_ov023_020d4798(...);
 
-void func_ov023_020d4688(CWaterShotObject *a0, s32 a1) {
+void CWaterShotObject::func_v2(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    a0->func_v11();
-    v1 = a0->mUnk_26c;
+    func_v11();
+    v1 = mUnk_26c;
     switch (v1) {
         case 2:
-            func_ov023_020d48bc(a0);
+            ::func_ov023_020d48bc(this);
             break;
         case 3:
-            a0->func_ov023_020d4798();
+            func_ov023_020d4798();
             break;
         case 6:
-            func_ov023_020d4968(a0);
+            ::func_ov023_020d4968(this);
             break;
         case 7:
-            func_ov023_020d4a74(a0);
+            ::func_ov023_020d4a74(this);
             break;
         case 8:
-            v2 = a0->mUnk_278 + 1;
-            a0->mUnk_278 = v2;
+            v2 = mUnk_278 + 1;
+            mUnk_278 = v2;
             if (v2 > 0x78) {
-                a0->func_v23(0);
+                func_v23(0);
             }
             break;
     }
-    if ((a0->mUnk_270 & 8) != 0) {
-        v3 = a0->mUnk_2a8 + 1;
-        a0->mUnk_2a8 = v3;
+    if ((mUnk_270 & 8) != 0) {
+        v3 = mUnk_2a8 + 1;
+        mUnk_2a8 = v3;
         if (v3 >= 0xa) {
-            a0->mUnk_270 = a0->mUnk_270 & ~8;
-            a0->mUnk_2a8 = 0xa;
+            mUnk_270 = mUnk_270 & ~8;
+            mUnk_2a8 = 0xa;
         }
-        v4 = a0->mUnk_2a8 * a0->mUnk_2a0->mUnk_1c;
-        a0->mUnk_1f4 = v4 / 0xa;
+        v4 = mUnk_2a8 * mUnk_2a0->mUnk_1c;
+        mUnk_1f4 = v4 / 0xa;
     }
-    a0->CActorEffect::func_v2(a1);
+    CActorEffect::func_v2(a1);
 }
 
 void CWaterShotObject::func_ov023_020d4798() {

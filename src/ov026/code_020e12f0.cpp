@@ -45,7 +45,8 @@ struct Unkov026_020e12f0Z {
 
 s32 _Znwm(...);
 
-void func_ov026_020e12f0(struct Unkov026_020e12f0Z *a0) {
+void CMultiPlayQuestResultScene::func_v22() {
+    struct Unkov026_020e12f0Z *a0 = (struct Unkov026_020e12f0Z *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -65,7 +66,7 @@ void func_ov026_020e12f0(struct Unkov026_020e12f0Z *a0) {
     func_ov026_020e1730((struct Unkov026_020e1730 *) a0);
     func_ov026_020e1d1c((s32) a0);
     func_ov026_020e1dcc((void *) a0);
-    func_ov026_020e1dd0((struct Unkov026_020e1dd0 *) a0);
+    ::func_ov026_020e1dd0((struct Unkov026_020e1dd0 *) a0);
     v2 = (s32) new CAnimatedDoubleDigitCounter((s32) a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
     a0->mUnk_25c8 = v2;
     v3 = (s32) new CAnimatedQuadrupleDigitCounter((s32) a0->mUnk_10, 0, 0x19, 0x1a, 0x1b, 0x1c, 0, a0->mUnk_23f0, 0x3c);

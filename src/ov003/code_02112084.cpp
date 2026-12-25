@@ -617,7 +617,8 @@ struct Unkov003_02112308B {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-void func_ov003_02112308(struct Unkov003_0210a16c_9 *a0, s32 a1) {
+void CSkyShotObject::func_v2(s32 a1) {
+    struct Unkov003_0210a16c_9 *a0 = (struct Unkov003_0210a16c_9 *) this;
     s32 v1;
     struct Unkov003_02112308B **v2;
 
@@ -1070,7 +1071,8 @@ struct Unkov003_02112784C {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_ov003_02112784(struct Unkov003_02112784 *a0) {
+void CSkyShotObject::func_v3() {
+    struct Unkov003_02112784 *a0 = (struct Unkov003_02112784 *) this;
     struct Unkov003_02112784C **v1;
 
     if ((a0->mUnk_1e8 & 0x20000000) != 0) {
@@ -1204,14 +1206,14 @@ void func_ov003_02112994(CSkyUpper *a0, s32 a1) {
 
 typedef s32 (*FN)(...);
 
-s32 func_ov003_02112a88(s32 a0) {
+s32 CSkyUpper::func_v5() {
     s32 v1;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x10);
-    if (v1 != 2 && v1 != 5 && (v1 = *(s32 *) ((u8 *) a0 + 0xc)) != 0) {
+    v1 = *(s32 *) ((u8 *) (s32) this + 0x10);
+    if (v1 != 2 && v1 != 5 && (v1 = *(s32 *) ((u8 *) (s32) this + 0xc)) != 0) {
         ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1) + 0x1c))(v1);
     }
-    func_ov003_02112c34((struct Unkov003_02112c34Y *) a0);
+    ::func_ov003_02112c34((struct Unkov003_02112c34Y *) (s32) this);
     return 1;
 }
 

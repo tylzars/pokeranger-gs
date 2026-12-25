@@ -889,7 +889,8 @@ struct Unkov003_020fd1ec {
     /* 20 */ s32 mUnk_20;
 };
 
-void func_ov003_020fd1ec(struct Unkov003_020fd1ec *a0) {
+void CCaptureIntrusionState::func_v3() {
+    struct Unkov003_020fd1ec *a0 = (struct Unkov003_020fd1ec *) this;
     s32 v1;
 
     ((s32(*)(...)) func_ov003_020f91dc)((*(CCaptureContext **) &data_ov003_0211e224)->mUnk_54);

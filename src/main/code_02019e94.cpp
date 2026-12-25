@@ -624,9 +624,9 @@ struct Unk0201a814B {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_0201a814(struct Unk0201a814B **a0) {
-    func_0200b2c0((struct Unk0200b2c0_2 *) (a0 + 13));
-    ((UnkVirtuals *) a0)->func_v3();
+void CMenuButton::func_v2() {
+    func_0200b2c0((struct Unk0200b2c0_2 *) (((struct Unk0201a814B **) this) + 13));
+    func_v3();
 }
 
 void CMenuButton::func_v3() {
@@ -687,12 +687,13 @@ struct Unk0201a8c8B_2 {
     /* 2c */ s32 mUnk_2c;
 };
 
-void func_0201a8c8(struct Unk0201a8c8 *a0, s32 a1, struct Unk020aa7d4_6 *a2) {
+void CMenuButton::func_v4() {
+    struct Unk0201a8c8 *a0 = (struct Unk0201a8c8 *) this;
     if (a0->mUnk_04 == 0) {
         return;
     }
-    struct Unk020aa7d4_6 *d =
-        a0->mUnk_2c->mUnk_2c == 0 ? (struct Unk020aa7d4_6 *) &data_020aa7d4 : (struct Unk020aa7d4_6 *) &data_020aa7d4[1];
+    struct Unk020aa7d4_6 *d = a0->mUnk_2c->mUnk_2c == 0 ? (struct Unk020aa7d4_6 *) &data_020aa7d4
+                                                        : (struct Unk020aa7d4_6 *) &data_020aa7d4[1];
     Unk020031acB sp0(a0->mUnk_14 << 0xc, a0->mUnk_18 << 0xc);
     s32 m = *(volatile s32 *) 0x4000000 & 0x300010;
     func_0200b95c((struct Unk0200b95c *) &a0->mUnk_34, m, (struct Unk0200b91c *) d, (void *) &sp0);

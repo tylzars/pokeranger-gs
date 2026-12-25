@@ -1233,7 +1233,8 @@ struct Unkov003_020e2ec4U {
     /* 24c */ struct Unkov003_020e2ec4V *mUnk_24c;
 };
 
-void func_ov003_020e2ec4(struct Unkov003_020e2ec4X *a0, struct Unkov003_020e2ec4U *a1) {
+void CCapturePlayer::func_v14(struct Unkov003_020e2ec4U *a1) {
+    struct Unkov003_020e2ec4X *a0 = (struct Unkov003_020e2ec4X *) this;
     u32 v1;
     s32 v3;
     s32 v6;

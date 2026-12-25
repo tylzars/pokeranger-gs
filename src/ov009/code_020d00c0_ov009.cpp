@@ -318,7 +318,8 @@ struct Unkov009_020d094cC {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-s32 func_ov009_020d094c(struct Unkov009_020d094c *a0) {
+s32 CDictionaryScene::func_v2() {
+    struct Unkov009_020d094c *a0 = (struct Unkov009_020d094c *) this;
     s32 v1;
     struct Unkov009_020d094cC **v2;
     s32 v3;
@@ -348,12 +349,12 @@ s32 func_ov009_020d094c(struct Unkov009_020d094c *a0) {
                 return ((CDictionaryScene *) a0)->func_ov009_020d1218();
             }
             a0->mUnk_18 = 1;
-            func_ov009_020d26d0((struct Unkov009_020d26d0 *) a0);
+            ::func_ov009_020d26d0((struct Unkov009_020d26d0 *) a0);
             a0->mUnk_25a4 = 0;
             return -2;
         }
         func_02017f4c((struct Unk02017f7cY *) a0->mUnk_20, 0x1000);
-        return func_ov009_020d1764((struct Unkov009_020d1764Z *) a0);
+        return ::func_ov009_020d1764((struct Unkov009_020d1764Z *) a0);
     }
     if (v3 == 5 && func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_3 *) &data_020b61b0), 0) == 0) {
         func_0205c4b0(&data_020bd32c, 0, 7);

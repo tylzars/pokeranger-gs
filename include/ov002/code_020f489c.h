@@ -91,4 +91,3 @@ struct Unkov002_020f4cccZ {
 };
 
 void func_ov002_020f49a0(struct Unkov002_020f49a0Y *a0, struct Unkov002_020f49a0X *a1);
-s32 func_ov002_020f4a64(struct Unkov002_020f4a64Y *a0, s32 a1, s32 a2);

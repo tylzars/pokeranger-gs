@@ -53,21 +53,21 @@ struct Unkov023_020d7d58Z {
 
 u8 data_ov023_020d93bc[8] = "init";
 
-void func_ov023_020d7d58(struct Unkov023_020d5b18 *a0, s32 a1) {
+void CWaterEnvEffect::func_v2(s32 a1) {
     struct Unkov023_020d7d58Z *v2;
 
     struct R6Pair {
         s32 x;
         s32 y;
     };
-    if (func_ov023_020d5b18((struct Unkov023_020d5b18_2 *) a0, 0) == 1) {
-        ((UnkVirtuals *) a0)->func_v7();
+    if (func_ov023_020d5b18((struct Unkov023_020d5b18_2 *) this, 0) == 1) {
+        func_v7();
     } else {
-        v2 = (Unkov023_020d7d58Z *) (((UnkVirtuals *) a0)->func_v11());
+        v2 = (Unkov023_020d7d58Z *) (func_v11());
         R6Pair rp = *(R6Pair *) &v2->mUnk_00;
-        ((UnkVirtuals *) a0)->func_v9(rp.x, rp.y + a0->mUnk_1f0);
+        func_v9(rp.x, rp.y + mUnk_1f0);
     }
-    func_0201046c((struct Unk0201046cY *) a0, a1);
+    ::func_0201046c((struct Unk0201046cY *) this, a1);
 }
 
 CWaterEnvEffect::~CWaterEnvEffect() {}

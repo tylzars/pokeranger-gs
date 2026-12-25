@@ -33,7 +33,9 @@ static inline s32 func_ov002_020f162c_in(struct Unkov002_020f162cY *r, struct Un
     return 0;
 }
 
-void func_ov002_020f162c(struct Unkov002_020f162cY *a0, struct Unkov002_020f162cV *a1) {
+void CFieldTargetObjectClumbleFloor::func_v49(void *a1, s32 a2) {
+    struct Unkov002_020f162cY *a0 = (struct Unkov002_020f162cY *) this;
+    struct Unkov002_020f162cV *p1 = (struct Unkov002_020f162cV *) a1;
     s32 v2;
     struct Unkov002_020f162cT *v3;
     struct Unkov002_020f162cS *v4;
@@ -46,8 +48,8 @@ void func_ov002_020f162c(struct Unkov002_020f162cY *a0, struct Unkov002_020f162c
     u32 v11;
     u32 v12;
 
-    v2 = (&a1->mUnk_2000)->mUnk_1bc;
-    v3 = (struct Unkov002_020f162cT *) ((UnkVirtuals *) a1)->func_v11(-1, (&a1->mUnk_2000));
+    v2 = (&p1->mUnk_2000)->mUnk_1bc;
+    v3 = (struct Unkov002_020f162cT *) ((UnkVirtuals *) p1)->func_v11(-1, (&p1->mUnk_2000));
     if (v3->mUnk_83c != 0 || v3->mUnk_840 == 0) {
         v4 = (struct Unkov002_020f162cS *) ((UnkVirtuals *) v3)->func_v11();
         v5 = a0->mUnk_840;
@@ -73,9 +75,9 @@ void func_ov002_020f162c(struct Unkov002_020f162cY *a0, struct Unkov002_020f162c
             v12 = a0->mUnk_85c;
             if (v11 > v12) {
                 ((UnkVirtuals *) a0)->func_v34(-1);
-                func_ov002_020d8568((struct Unkov002_020d8568Z *) a1, data_ov002_02122e4c, 0, 0);
-                a1->mUnk_1f18 = 7;
-                a1->mUnk_1f1c = 0;
+                func_ov002_020d8568((struct Unkov002_020d8568Z *) p1, data_ov002_02122e4c, 0, 0);
+                p1->mUnk_1f18 = 7;
+                p1->mUnk_1f1c = 0;
                 a0->mUnk_14 = 0x1000;
                 return;
             }
@@ -102,15 +104,15 @@ void func_ov002_020f17bc(struct Unkov002_020ee100Y *a0, s32 a1, s32 a2, s32 a3, 
     func_ov002_020ee100((struct Unkov002_020ee100 *) a0, a1, a2, a3, a4, a5, a6);
 }
 
-s32 func_ov002_020f17f4(struct Unkov002_020ee290Y *a0, s32 a1, s32 a2) {
+s32 CFieldTargetObjectClumbleFloor::func_v53(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     __typeof__(data_020b617c) *gp;
 
-    v1 = func_ov002_020ee290((struct Unkov002_020edc20_4 *) a0, a1, a2);
+    v1 = func_ov002_020ee290((struct Unkov002_020edc20_4 *) this, a1, a2);
     gp = &data_020b617c;
     if (v1 != 0) {
-        v2 = *(s32 *) ((u8 *) a0 + 0x858);
+        v2 = *(s32 *) ((u8 *) this + 0x858);
         switch (v2) {
             case 1:
                 gp->func_020220dc(0x1f5, 0x40);
@@ -134,9 +136,9 @@ struct Unkov002_020f18ecB {
     /* 78 */ s32 (*mUnk_78)(...);
 };
 
-void func_ov002_020f18ec(struct Unkov002_020f18ecB **a0, s32 a1) {
-    func_0201046c((struct Unk0201046cY *) a0, a1);
-    ((UnkVirtuals *) a0)->func_v30(a1);
+void CFieldTargetObjectPokeSwitch::func_v2(s32 a1) {
+    ::func_0201046c((struct Unk0201046cY *) ((struct Unkov002_020f18ecB **) this), a1);
+    func_v30(a1);
 }
 
 struct Unkov002_020ec880B_26 {
@@ -183,7 +185,8 @@ struct Unkov002_020edc20_3 {
     /* 92c */ s32 mUnk_92c;
 };
 
-s32 func_ov002_020f1914(struct Unkov002_020edc20_3 *a0, s32 a1) {
+s32 CFieldTargetObjectPokeSwitch::func_v30(s32 a1) {
+    struct Unkov002_020edc20_3 *a0 = (struct Unkov002_020edc20_3 *) this;
     func_ov002_020f1cb8((struct Unkov002_020ee290Y *) a0);
     if (((CFieldTargetObject *) a0)->CFieldTargetObject::func_v30(a1) != 0) {
         func_ov002_020ee218(a0, 0);
@@ -225,25 +228,27 @@ struct Unkov002_020f1a00B {
     /* d0 */ s32 (*mUnk_d0)(...);
 };
 
-void func_ov002_020f1a00(struct Unkov002_020f1a00B **a0, s32 a1, s32 a2) {
-    if (a2 == ((UnkVirtuals *) a0)->func_v52()) {
+void CFieldTargetObjectPokeSwitch::func_v50(void *a1, s32 a2, s32 a3) {
+    s32 p1 = (s32) a1;
+    if (a2 == func_v52()) {
         return;
     }
     switch (a2) {
         case 0:
-            ((UnkVirtuals *) a0)->func_v35(-1);
+            func_v35(-1);
             break;
         case 1:
-            ((UnkVirtuals *) a0)->func_v33(-1);
+            func_v33(-1);
             break;
         case 2:
-            ((UnkVirtuals *) a0)->func_v34(-1);
+            func_v34(-1);
             break;
     }
 }
 
-void func_ov002_020f1a84(s32 a0, s32 a1) {
-    func_ov002_020f1a90((struct Unkov002_020f1a90C **) a0, (struct Unkov002_020f1a90B *) a1);
+void CFieldTargetObjectPokeSwitch::func_v49(void *a1, s32 a2) {
+    s32 p1 = (s32) a1;
+    func_ov002_020f1a90((struct Unkov002_020f1a90C **) (s32) this, (struct Unkov002_020f1a90B *) p1);
 }
 
 struct Unkov002_020f1a90B {
@@ -386,12 +391,12 @@ struct Unkov002_020f1e74Y {
     /* 1f14 */ s32 mUnk_1f14;
 };
 
-void func_ov002_020f1e74(s32 a0) {
+void CFieldTargetObjectRaikouJump::func_v3() {
     struct Unkov002_020f1e74Y *v1;
 
     v1 = (Unkov002_020f1e74Y *) (data_ov002_021260e0);
     if (*(s8 *) ((u8 *) ((UnkVirtuals *) v1)->func_v11(-1) + 0x83c) == 0 && v1->mUnk_1f14 == 1) {
-        ((CFieldTargetObject *) a0)->CFieldTargetObject::func_v3();
+        ((CFieldTargetObject *) (s32) this)->CFieldTargetObject::func_v3();
     }
 }
 

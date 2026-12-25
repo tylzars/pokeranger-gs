@@ -327,7 +327,8 @@ static inline void func_0201af9c_draw(struct Unk0200b95c *cell, s32 x, s32 y, st
     func_0200b95c(cell, GX_GetOBJVRamModeChar(), anim, (void *) &pos);
 }
 
-void func_0201af9c(struct Unk0201af9c *a0, s32 a1, struct Unk020aa7d4_4 *a2) {
+void CMenuExtObj::func_v4() {
+    struct Unk0201af9c *a0 = (struct Unk0201af9c *) this;
     if (a0->mUnk_04 == 0) {
         return;
     }

@@ -755,7 +755,8 @@ static inline s32 func_ov023_020d5b84_inline(struct Unk0201071c_2 *a0) {
     return a0->mUnk_4c;
 }
 
-void func_ov023_020d5b84(struct Unk0201071c_2 *a0) {
+void CWaterActor::func_v3() {
+    struct Unk0201071c_2 *a0 = (struct Unk0201071c_2 *) this;
     struct Unk0200fe58C_5 *v1;
     s32 v2;
     struct Unk0201071cF_3 *v4;

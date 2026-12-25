@@ -34,6 +34,7 @@
 #include "main/code_0205b768.h"
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020ed988.h"
 
 struct Unkov002_02105924_7;
 struct Unkov002_02105abc_42;
@@ -52,7 +53,8 @@ struct Unkov002_020d7cb4 {
     /* 874 */ u8 mUnk_874;
 };
 
-void func_ov002_020d7cb4(struct Unkov002_020d7cb4 *a0) {
+void CFieldTargetObject::func_v6() {
+    struct Unkov002_020d7cb4 *a0 = (struct Unkov002_020d7cb4 *) this;
     s32 v2;
     s32 v4;
 

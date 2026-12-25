@@ -752,14 +752,15 @@ struct Unkov003_020dcadcB {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-void func_ov003_020dcadc(struct Unkov003_020dcadc *a0) {
+void CCapturePichuSupportBigIcon::func_v7() {
+    struct Unkov003_020dcadc *a0 = (struct Unkov003_020dcadc *) this;
     ((UnkVirtuals *) a0)->func_v8(0xc0000, 0xf0000, 0);
     a0->mUnk_160 = 0x1000;
     a0->mUnk_164 = 0x1000;
     func_02013d90((struct Unk02013d90_24 *) &a0->mUnk_f0, 0, 0, 0);
     a0->mUnk_1e8 = 0;
     a0->mUnk_1d8 = 0;
-    func_0201046c((struct Unk0201046cY *) a0, 1);
+    ::func_0201046c((struct Unk0201046cY *) a0, 1);
 }
 
 Unkov003_020dcb38::Unkov003_020dcb38() {

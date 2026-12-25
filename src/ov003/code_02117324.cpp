@@ -272,28 +272,28 @@ struct Unkov003_021177a0B {
     /* 34 */ s32 (*mUnk_34)(...);
 };
 
-void func_ov003_021177a0(struct Unkov003_021177a0 *a0, s32 a1) {
+void CSkyRatiButton::func_v2(s32 a1) {
     s32 v1;
 
-    if ((a0->mUnk_1d4 & 1) == 0) {
+    if ((mUnk_1d4 & 1) == 0) {
         return;
     }
-    v1 = a0->mUnk_1d8;
+    v1 = mUnk_1d8;
     switch (v1) {
         case 1:
-            if (((UnkVirtuals *) a0)->func_v13() == 0) {
-                a0->mUnk_1d4 = a0->mUnk_1d4 | 2;
-                a0->mUnk_1d8 = 0;
+            if (func_v13() == 0) {
+                mUnk_1d4 = mUnk_1d4 | 2;
+                mUnk_1d8 = 0;
             }
             break;
         case 3:
-            if (((UnkVirtuals *) a0)->func_v13() == 0) {
-                a0->mUnk_1d4 = a0->mUnk_1d4 & ~4;
-                a0->mUnk_1d8 = 0;
+            if (func_v13() == 0) {
+                mUnk_1d4 = mUnk_1d4 & ~4;
+                mUnk_1d8 = 0;
             }
             break;
     }
-    func_0201046c((struct Unk0201046cY *) a0, a1);
+    ::func_0201046c((struct Unk0201046cY *) this, a1);
 }
 
 void CSkyRatiButton::func_v3() {

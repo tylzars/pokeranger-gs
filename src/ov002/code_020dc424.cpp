@@ -43,7 +43,7 @@ u8 data_ov002_02120fc0[4] = "";
 
 typedef s32 (*FN)(...);
 
-void func_ov002_020dc424(s32 a0) {
+void CFieldTargetClearState::func_v3() {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -51,11 +51,11 @@ void func_ov002_020dc424(s32 a0) {
     s32 v6;
     s32 v7;
 
-    v1 = a0;
+    v1 = (s32) this;
     v2 = *(s32 *) ((u8 *) v1 + 0x4c);
     if ((v2 == 0 || v2 == 1) && (v3 = *(s32 *) ((u8 *) v1 + 0x7a8)) != 0) {
-        func_ov002_020d3c7c((CFieldTargetLineHandle *) (v1 + 0x7b0),
-                            (struct Unk020031ac *) ((UnkVirtuals *) v3)->func_v11());
+        ::func_ov002_020d3c7c((CFieldTargetLineHandle *) (v1 + 0x7b0),
+                              (struct Unk020031ac *) ((UnkVirtuals *) v3)->func_v11());
     }
     v4 = *(s32 *) ((u8 *) v1 + 0x2c4);
     if (v4 != 6 && v4 != 0x12) {

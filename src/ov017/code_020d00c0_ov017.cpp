@@ -355,7 +355,7 @@ void CPlayerStatusScene::func_v12() {
     func_0205f410(&data_020bd444);
 }
 
-s32 func_ov017_020d14f0(CPlayerStatusScene *a0) {
+s32 CPlayerStatusScene::func_v2() {
     UnkStruct_020b617c *v1;
     s32 v2;
     s32 v3;
@@ -363,36 +363,36 @@ s32 func_ov017_020d14f0(CPlayerStatusScene *a0) {
     s32 v5;
 
     v1 = &data_020b617c;
-    if (a0->mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
-        a0->mUnk_14.func_02017f4c(0x1000);
+    if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
+        mUnk_14.func_02017f4c(0x1000);
         return -2;
     }
-    a0->mUnk_14.func_02017f4c(0x1000);
-    v2 = a0->mUnk_10;
+    mUnk_14.func_02017f4c(0x1000);
+    v2 = mUnk_10;
     if (v2 == 0) {
-        v3 = a0->mUnk_14.func_0201692c(1);
+        v3 = mUnk_14.func_0201692c(1);
         switch (v3) {
             default:
                 if (v3 == 6) {
                     v1->func_0202208c(0xe7);
-                    a0->mUnk_14.func_02016c84(0, 6, 1);
+                    mUnk_14.func_02016c84(0, 6, 1);
                     data_020b61b0.func_02022538(0, 0x1e, 1);
                     data_020b61b0.func_02022538(1, 0x1e, 1);
-                    a0->mUnk_10 = 5;
+                    mUnk_10 = 5;
                     return -2;
                 }
                 break;
             case 1:
-                if (a0->mUnk_23c0 == 0) {
-                    a0->func_ov017_020d181c();
-                    a0->mUnk_10 = 3;
+                if (mUnk_23c0 == 0) {
+                    func_ov017_020d181c();
+                    mUnk_10 = 3;
                     return -2;
                 }
                 break;
             case 0:
-                if (a0->mUnk_23c0 == 0) {
-                    a0->func_ov017_020d1ab8();
-                    a0->mUnk_10 = 4;
+                if (mUnk_23c0 == 0) {
+                    func_ov017_020d1ab8();
+                    mUnk_10 = 4;
                     return -2;
                 }
                 break;
@@ -401,28 +401,27 @@ s32 func_ov017_020d14f0(CPlayerStatusScene *a0) {
         v5 = v4->mUnk_06;
         if ((u16) (v5 & 2) != 0) {
             v1->func_0202208c(0xe7);
-            a0->mUnk_14.func_02016c84(0, 6, 1);
+            mUnk_14.func_02016c84(0, 6, 1);
             data_020b61b0.func_02022538(0, 0x1e, 1);
             data_020b61b0.func_02022538(1, 0x1e, 1);
-            a0->mUnk_10 = 5;
+            mUnk_10 = 5;
             return -2;
         }
-        if ((u16) (v5 & 0x20) != 0 && func_02016db0((struct Unk02016db0Y *) &a0->mUnk_14, 0, 1) != 0 &&
-            a0->mUnk_23c0 == 0) {
-            a0->func_ov017_020d181c();
-            a0->mUnk_10 = 3;
+        if ((u16) (v5 & 0x20) != 0 && func_02016db0((struct Unk02016db0Y *) &mUnk_14, 0, 1) != 0 && mUnk_23c0 == 0) {
+            func_ov017_020d181c();
+            mUnk_10 = 3;
             return -2;
         }
-        if ((u16) (v4->mUnk_06 & 0x10) != 0 && func_02016db0((struct Unk02016db0Y *) &a0->mUnk_14, 0, 0) != 0 &&
-            a0->mUnk_23c0 == 0) {
-            a0->func_ov017_020d1ab8();
-            a0->mUnk_10 = 4;
+        if ((u16) (v4->mUnk_06 & 0x10) != 0 && func_02016db0((struct Unk02016db0Y *) &mUnk_14, 0, 0) != 0 &&
+            mUnk_23c0 == 0) {
+            func_ov017_020d1ab8();
+            mUnk_10 = 4;
             return -2;
         }
     } else if (v2 == 3) {
-        func_ov017_020d1898(a0);
+        ::func_ov017_020d1898(this);
     } else if (v2 == 4) {
-        func_ov017_020d1b34(a0);
+        ::func_ov017_020d1b34(this);
     } else if (v2 == 5 && data_020b61b0.func_02022664(0) == 0) {
         data_020bd32c.func_0205c4b0(0, 0);
         return 0x14;

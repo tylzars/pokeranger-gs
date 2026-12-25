@@ -426,7 +426,7 @@ void CWaterEnemyObject::func_v3() {
     if ((mUnk_1d8 & 0x2000000) == 0) {
         func_0204f71c((struct Unk0204f71c_5 *) &mUnk_33c);
     }
-    func_ov023_020d5b84((struct Unk0201071c_2 *) this);
+    CWaterActor::func_v3();
 }
 
 void CWaterEnemyObject::func_ov023_020d3c90() {

@@ -121,7 +121,9 @@ struct Unk0202b3ecY {
     /* 18 */ s32 mUnk_18;
 };
 
-void func_0202b3ec(struct Unk0202b3ec *a0, struct Unk0202b3ecB *a1) {
+void CEnvEffectEncounter::func_v7(struct Unk02033348B *a1) {
+    struct Unk0202b3ec *a0 = (struct Unk0202b3ec *) this;
+    struct Unk0202b3ecB *p1 = (struct Unk0202b3ecB *) a1;
     s32 v1 __attribute__((aligned(4)));
     struct Unk020292c4B_3 *v2;
     struct Unk020292c4C_3 *v3;
@@ -133,22 +135,22 @@ void func_0202b3ec(struct Unk0202b3ec *a0, struct Unk0202b3ecB *a1) {
     struct Unk0202b3ecZ sp8;
     struct Unk0202b3ecY sp10;
 
-    a0->mUnk_ec = a1->mUnk_28;
-    func_02029678((struct Unk02029678 *) a0, a1->mUnk_08, a1->mUnk_0c, a1->mUnk_14, a1->mUnk_18, 0);
-    a0->mUnk_88 = a1->mUnk_08;
-    a0->mUnk_8c = a1->mUnk_0c;
-    a0->mUnk_90 = a1->mUnk_14;
-    a0->mUnk_94 = a1->mUnk_18;
+    a0->mUnk_ec = p1->mUnk_28;
+    ::func_02029678((struct Unk02029678 *) a0, p1->mUnk_08, p1->mUnk_0c, p1->mUnk_14, p1->mUnk_18, 0);
+    a0->mUnk_88 = p1->mUnk_08;
+    a0->mUnk_8c = p1->mUnk_0c;
+    a0->mUnk_90 = p1->mUnk_14;
+    a0->mUnk_94 = p1->mUnk_18;
     v1 = a0->mUnk_90;
     a0->mUnk_98 = v1 / 2;
     a0->mUnk_9a = a0->mUnk_94;
-    v2 = a1->mUnk_00;
-    v3 = (Unk020292c4C_3 *) (a1->mUnk_04);
+    v2 = p1->mUnk_00;
+    v3 = (Unk020292c4C_3 *) (p1->mUnk_04);
     a0->mUnk_80 = 8 << v2->mUnk_20;
     a0->mUnk_84 = 8 << v2->mUnk_24;
     a0->mUnk_a8.mUnk_00 = v2;
     a0->mUnk_a8.mUnk_04 = v3;
-    a0->mUnk_a8.mUnk_14 = a1->mUnk_20 + 0x10;
+    a0->mUnk_a8.mUnk_14 = p1->mUnk_20 + 0x10;
     a0->mUnk_a8.mUnk_08 = 0;
     a0->mUnk_a8.mUnk_0c = 0;
     a0->mUnk_a8.mUnk_10 = 0;
@@ -186,7 +188,7 @@ void func_0202b3ec(struct Unk0202b3ec *a0, struct Unk0202b3ecB *a1) {
         v7->mUnk_06 = a0->mUnk_f4;
         v7->mUnk_02 = v6 * 0x4;
         for (v8 = 0; v8 < a0->mUnk_f4; v8++) {
-            func_0202b27c((struct Unk0202b27cZ *) a0, (struct Unk0202b27cY *) &v7->mUnk_08[v8]);
+            ::func_0202b27c((struct Unk0202b27cZ *) a0, (struct Unk0202b27cY *) &v7->mUnk_08[v8]);
         }
     }
     sp8.mUnk_00 = a0->mUnk_88 * 0x1000;

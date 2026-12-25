@@ -414,7 +414,9 @@ struct Unk0202d274D_2 {
 
 typedef s32 (*FN)(...);
 
-void func_0202d274(struct Unk0202d274 *a0, FN **a1) {
+void CEnvEffectRain::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk0202d274 *a0 = (struct Unk0202d274 *) this;
+    FN **p1 = (FN **) a1;
     FN **v1 __attribute__((aligned(4)));
     struct Unk0202d274C_2 *v2;
     u32 v4;
@@ -429,7 +431,7 @@ void func_0202d274(struct Unk0202d274 *a0, FN **a1) {
     s32 v13;
     FN **v14;
 
-    v1 = a1;
+    v1 = p1;
     if (a0->mUnk_3c != 0 && a0->mUnk_10 == 1) {
         *(volatile s32 *) 0x4000440 = 3;
         *(volatile s32 *) 0x4000454 = 0;
@@ -475,7 +477,7 @@ void func_0202d274(struct Unk0202d274 *a0, FN **a1) {
                 MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
                 a0->mUnk_34c.mUnk_0a = v8->mUnk_38;
                 a0->mUnk_34c.mUnk_08 = v8->mUnk_3a;
-                func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_34c, 1);
+                ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_34c, 1);
                 v12 = v8->mUnk_0c;
                 *(volatile s32 *) 0x4000470 = v8->mUnk_08;
                 *(volatile s32 *) 0x4000470 = v12;
@@ -513,7 +515,8 @@ struct Unk020c20bc_13 {
     /* 08 */ s32 mUnk_08;
 };
 
-void func_0202d7c8(struct Unk0202d7c8 *a0) {
+void CEnvEffectRain::func_v28() {
+    struct Unk0202d7c8 *a0 = (struct Unk0202d7c8 *) this;
     u32 v1;
     s32 v2;
 
@@ -522,7 +525,7 @@ void func_0202d7c8(struct Unk0202d7c8 *a0) {
     v2 = 0x7fff & (u16) (v1 >> 0x10);
     data_020c20bc.mUnk_00 = v1;
     a0->mUnk_cc.mUnk_0a = a0->mUnk_90 * (v2 % 2);
-    func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
+    ::func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &a0->mUnk_cc, 0);
 }
 
 void CEnvEffectRain::func_v29() {

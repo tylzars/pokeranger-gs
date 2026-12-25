@@ -286,7 +286,6 @@ extern u8 data_ov003_0211df3c[];
 extern struct Unkov003_0211e228 data_ov003_021222c0;
 
 void func_ov003_020d3254(s32 a0);
-void func_ov003_020d3394(struct Unkov003_020d3394_2 *a0);
 void func_ov003_020d3470(struct Unkov003_020d3394 *a0);
 void func_ov003_020d351c(CCaptureContext *a0, s32 a1);
 void func_ov003_020d3724(void *a0, s32 a1);

@@ -1462,7 +1462,8 @@ struct Unkov003_02111214C {
     /* 0c */ s32 (*mUnk_0c)(...);
 };
 
-void func_ov003_02111214(struct Unkov003_02111214 *a0) {
+void CSkyEnemyObject::func_v3() {
+    struct Unkov003_02111214 *a0 = (struct Unkov003_02111214 *) this;
     s32 v1;
     struct Unkov003_02111214C **v2;
 

@@ -333,19 +333,20 @@ struct Unkov026_020e4bc8Z {
     /* 258c */ s32 mUnk_258c;
 };
 
-void func_ov026_020e4bc8(struct Unkov026_020e4bc8Z *a0) {
-    if (func_ov026_020e4c9c((struct Unkov026_020e4c9cY *) a0) != 0) {
+void CMultiPlayTradeScene::func_v24() {
+    struct Unkov026_020e4bc8Z *a0 = (struct Unkov026_020e4bc8Z *) this;
+    if (::func_ov026_020e4c9c((struct Unkov026_020e4c9cY *) a0) != 0) {
         return;
     }
     if (a0->mUnk_258c != 0 && func_02062524((struct Unk02062524Z *) a0) == 0) {
         func_020624f8((struct Unk020624bcZ *) a0, 6);
         func_02016c84((struct Unk02016c84Y *) a0->mUnk_10, 0, 0x28, 1);
-        if (func_ov026_020e4a28((struct Unkov026_020e4a28Z *) a0, 3, 0) != 0) {
+        if (::func_ov026_020e4a28((struct Unkov026_020e4a28Z *) a0, 3, 0) != 0) {
             ((CMultiPlaySealInfo *) a0->mUnk_23c8)->func_ov026_020e2db0(a0->mUnk_2504);
         }
         a0->mUnk_258c = 0;
     }
-    if (func_ov026_020e4f90((struct Unkov026_020e4f90Z *) a0) != 0) {
+    if (::func_ov026_020e4f90((struct Unkov026_020e4f90Z *) a0) != 0) {
         return;
     }
     if (((CMultiPlayTradeScene *) a0)->func_ov026_020e50e0(func_0201692c((struct Unk020169a8Z *) a0->mUnk_10, 1)) !=

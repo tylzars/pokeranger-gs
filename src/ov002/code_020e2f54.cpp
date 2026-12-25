@@ -251,15 +251,16 @@ struct Unkov002_020e3594 {
     /* 1f2c */ s32 mUnk_1f2c;
 };
 
-void func_ov002_020e3594(s32 a0, struct Unkov002_020e3594 *a1) {
+void CFieldToTitleState::func_v1(CFieldContext *a1, s32 a2) {
+    struct Unkov002_020e3594 *p1 = (struct Unkov002_020e3594 *) a1;
     if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_5 *) &data_020b61b0), 0) != 0) {
         return;
     }
     if (func_02022664((struct Unk02022610 *) ((struct Unk020b61b0_5 *) &data_020b61b0), 0) != 0) {
         return;
     }
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = 0x25;
+    if (p1->mUnk_1f2c < 0) {
+        p1->mUnk_1f2c = 0x25;
     }
 }
 
@@ -406,7 +407,8 @@ struct Unk020bd508_2 {
     /* 0c */ s32 mUnk_0c;
 };
 
-void func_ov002_020e3700(s32 a0, struct Unkov002_020e3700 *a1) {
+void CFieldToFreeSkyState::func_v1(CFieldContext *a1, s32 a2) {
+    struct Unkov002_020e3700 *p1 = (struct Unkov002_020e3700 *) a1;
     s32 v1;
     struct Unk0203f478B_2 *v2;
     s32 v3;
@@ -414,7 +416,7 @@ void func_ov002_020e3700(s32 a0, struct Unkov002_020e3700 *a1) {
     s32 v5;
 
     v1 = data_020bd508.mUnk_02;
-    v2 = (struct Unk0203f478B_2 *) data_020b7954.func_0203f478(a1->mUnk_1f30);
+    v2 = (struct Unk0203f478B_2 *) data_020b7954.func_0203f478(p1->mUnk_1f30);
     v3 = v2->mUnk_20;
     v4 = v2->mUnk_1e;
     data_020bd508.mUnk_00 = 0;
@@ -423,13 +425,13 @@ void func_ov002_020e3700(s32 a0, struct Unkov002_020e3700 *a1) {
     data_020bd508.mUnk_08 = v3;
     data_020bd508.mUnk_0c = 1;
     v5 = v1 & 1;
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = 0x17;
+    if (p1->mUnk_1f2c < 0) {
+        p1->mUnk_1f2c = 0x17;
     }
     if (v5 != 1) {
         return;
     }
-    func_0205ca38(&data_020bd32c, a1->mUnk_2330);
+    func_0205ca38(&data_020bd32c, p1->mUnk_2330);
 }
 
 void CFieldToFreeSkyState::func_v3() {}
@@ -445,9 +447,10 @@ struct Unkov002_020e37a0 {
     /* 1f2c */ s32 mUnk_1f2c;
 };
 
-void func_ov002_020e37a0(s32 a0, struct Unkov002_020e37a0 *a1) {
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = 0x18;
+void CFieldToEventSkyState::func_v1(CFieldContext *a1, s32 a2) {
+    struct Unkov002_020e37a0 *p1 = (struct Unkov002_020e37a0 *) a1;
+    if (p1->mUnk_1f2c < 0) {
+        p1->mUnk_1f2c = 0x18;
     }
 }
 
@@ -491,7 +494,8 @@ extern u8 data_ov002_021212fc[];
 extern u8 data_ov002_0212134c[];
 extern u8 data_ov002_02121368[];
 
-void func_ov002_020e37c0(s32 a0, struct Unkov002_020e37c0Z *a1) {
+void CFieldChapterJumpState::func_v1(CFieldContext *a1, s32 a2) {
+    struct Unkov002_020e37c0Z *p1 = (struct Unkov002_020e37c0Z *) a1;
     s32 v1;
     struct Unkov002_020e37c0Y *v2;
     u8 sp4[32];
@@ -504,13 +508,13 @@ void func_ov002_020e37c0(s32 a0, struct Unkov002_020e37c0Z *a1) {
              .mUnk_00;
     v2 = (struct Unkov002_020e37c0Y *) func_0205f364((void *) ((u8 *) &data_020bd3f4), v1);
     func_0205c310((Unk020bd32c *) ((struct Unkov002_020e37c0V *) &data_020bd32c));
-    func_ov002_020d832c((struct Unkov002_020d4140_4 *) a1, v1);
+    func_ov002_020d832c((struct Unkov002_020d4140_4 *) p1, v1);
     func_02002960((void *) (*(s32 *) &data_020aa2d4), 1, (void *) data_ov002_0212134c, 0x2e,
                   (void *) data_ov002_021212fc);
     OS_SPrintf((char *) sp4, (const char *) data_ov002_02121368, v2->mUnk_08);
-    func_ov002_020d8568((struct Unkov002_020d8568Z *) a1, (u8 *) sp4, 1, 0);
-    a1->mUnk_1f18 = 7;
-    a1->mUnk_1f1c = 0;
+    func_ov002_020d8568((struct Unkov002_020d8568Z *) p1, (u8 *) sp4, 1, 0);
+    p1->mUnk_1f18 = 7;
+    p1->mUnk_1f1c = 0;
 }
 
 void CFieldChapterJumpState::func_v4(CFieldContext *a1) {}

@@ -24,59 +24,60 @@ const u8 data_0209be50[8] = {0xb, 0xb, 4, 3, 0, 0, 0, 0};
 const struct Unk0209bdb8 data_0209be7a = {2, {0, 0}, 0x1000, -128, 0};
 const struct Unk0209bdb8 data_0209be84 = {1, {0, 0}, 0, 0x80, 0x1000};
 
-void func_0202bfd0(CEnvEffectLenzFlare *a0, struct Unk0202bfd0B *a1) {
+void CEnvEffectLenzFlare::func_v7(struct Unk02033348B *a1) {
+    struct Unk0202bfd0B *p1 = (struct Unk0202bfd0B *) a1;
     s32 v3;
     struct Unk0202cd98C *v4 __attribute__((aligned(4)));
 
-    a0->mUnk_48c.x = 0x100000;
-    a0->mUnk_48c.z = 0;
-    a0->mUnk_48c.y = 0;
-    a0->mUnk_414 = 0;
-    a0->mUnk_410 = 0;
-    a0->mUnk_408 = 0;
-    a0->mUnk_404 = 0;
-    a0->mUnk_4c8 = (struct Unk0202cadcB *) func_020010ec(0x6c8, 4);
-    if (a1->mUnk_74 == 0xea) {
-        a0->mUnk_3cc = 1;
-        a0->mUnk_3f4 = 1;
-        a0->mUnk_438 = 0x33;
-        a0->mUnk_3ec = 0x1f;
+    mUnk_48c.x = 0x100000;
+    mUnk_48c.z = 0;
+    mUnk_48c.y = 0;
+    mUnk_414 = 0;
+    mUnk_410 = 0;
+    mUnk_408 = 0;
+    mUnk_404 = 0;
+    mUnk_4c8 = (struct Unk0202cadcB *) func_020010ec(0x6c8, 4);
+    if (p1->mUnk_74 == 0xea) {
+        mUnk_3cc = 1;
+        mUnk_3f4 = 1;
+        mUnk_438 = 0x33;
+        mUnk_3ec = 0x1f;
     } else {
-        a0->mUnk_3cc = 0;
-        a0->mUnk_3f4 = 0xb;
-        a0->mUnk_438 = 0x1000;
-        a0->mUnk_43c = 0x3000;
-        a0->mUnk_3e8 = 0x28;
-        a0->mUnk_3ec = 1;
+        mUnk_3cc = 0;
+        mUnk_3f4 = 0xb;
+        mUnk_438 = 0x1000;
+        mUnk_43c = 0x3000;
+        mUnk_3e8 = 0x28;
+        mUnk_3ec = 1;
     }
-    a0->func_v5(0xeb);
-    a0->mUnk_440 = 0xe66;
-    a0->mUnk_444 = 0xe66;
-    a0->mUnk_f8 = a1->mUnk_10;
-    a0->mUnk_fc = a1->mUnk_14;
-    a0->func_02029678(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10->mUnk_0b, a1->mUnk_10->mUnk_0c, 0);
-    a0->func_02029624(a1->mUnk_00, a1->mUnk_04);
-    func_02032e1c((struct Unk02032e1c *) a0, (struct Unk02030ad0_6 *) a1->mUnk_10);
+    func_v5(0xeb);
+    mUnk_440 = 0xe66;
+    mUnk_444 = 0xe66;
+    mUnk_f8 = p1->mUnk_10;
+    mUnk_fc = p1->mUnk_14;
+    func_02029678(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10->mUnk_0b, p1->mUnk_10->mUnk_0c, 0);
+    func_02029624(p1->mUnk_00, p1->mUnk_04);
+    func_02032e1c((struct Unk02032e1c *) this, (struct Unk02030ad0_6 *) p1->mUnk_10);
     for (v3 = 0; v3 < 4; v3++) {
-        v4 = a1->mUnk_2c[v3];
+        v4 = p1->mUnk_2c[v3];
         if (v4 != 0) {
-            a0->mUnk_104[v3] = v4;
-            a0->mUnk_114[v3] = a1->mUnk_3c[v3];
-            a0->mUnk_1a0[v3] = a1->mUnk_50[v3];
-            a0->mUnk_1b4[v3] = a1->mUnk_60[v3];
-            func_02032ed8((CEnvEffectRain *) a0, v3, a0->mUnk_104[v3]->mUnk_0b, a0->mUnk_104[v3]->mUnk_0c,
-                          a0->mUnk_104[v3]->mUnk_12);
-            func_02032f8c((CEnvEffectRain *) a0, v3, a0->mUnk_1a0[v3], a0->mUnk_1b4[v3]);
-            func_02032fe8(a0, v3, a0->mUnk_104[v3]);
+            mUnk_104[v3] = v4;
+            mUnk_114[v3] = p1->mUnk_3c[v3];
+            mUnk_1a0[v3] = p1->mUnk_50[v3];
+            mUnk_1b4[v3] = p1->mUnk_60[v3];
+            func_02032ed8((CEnvEffectRain *) this, v3, mUnk_104[v3]->mUnk_0b, mUnk_104[v3]->mUnk_0c,
+                          mUnk_104[v3]->mUnk_12);
+            func_02032f8c((CEnvEffectRain *) this, v3, mUnk_1a0[v3], mUnk_1b4[v3]);
+            func_02032fe8(this, v3, mUnk_104[v3]);
         }
     }
-    a0->func_v27(0);
-    a0->mUnk_3c8 = 0;
-    a0->mUnk_70 = 0;
-    a0->mUnk_9e = 0x1e;
-    func_02033214((s32) a0);
-    a0->func_v17(1);
-    a0->func_v18(0, -1);
+    func_v27(0);
+    mUnk_3c8 = 0;
+    mUnk_70 = 0;
+    mUnk_9e = 0x1e;
+    func_02033214((s32) this);
+    func_v17(1);
+    func_v18(0, -1);
 }
 
 void CEnvEffectLenzFlare::func_v9() {
@@ -268,7 +269,7 @@ static inline s32 func_0202c7e4_mul(s32 a0, s32 a1) {
 }
 
 // non-matching: regs, order
-void func_0202c7e4(CEnvEffectLenzFlare *a0, s32 (***a1)(...)) {
+void CEnvEffectLenzFlare::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 (***v1)(...) __attribute__((aligned(4)));
     struct Unk020293ecB *v6;
     struct Unk02029298B *v5;
@@ -286,37 +287,37 @@ void func_0202c7e4(CEnvEffectLenzFlare *a0, s32 (***a1)(...)) {
 
     v1 = a1;
     v2 = 0;
-    if (a0->mUnk_3c[0] != 0) {
-        v3 = a0->mUnk_10;
+    if (mUnk_3c[0] != 0) {
+        v3 = mUnk_10;
         if (v3 == 1) {
-            v4 = a0->mUnk_14;
+            v4 = mUnk_14;
             if (v4 == 1) {
-                v5 = (struct Unk02029298B *) a0->pad_27c;
+                v5 = (struct Unk02029298B *) pad_27c;
                 *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 4;
                 *(vu16 *) 0x4000340 = 1;
-                v6 = (struct Unk020293ecB *) (a0->pad_294 + 0x9c);
-                v7 = a0->mUnk_4c8->mUnk_08;
-                while (v2 < a0->mUnk_3f4) {
+                v6 = (struct Unk020293ecB *) (pad_294 + 0x9c);
+                v7 = mUnk_4c8->mUnk_08;
+                while (v2 < mUnk_3f4) {
                     *(volatile s32 *) 0x4000440 = 3;
                     *(volatile s32 *) 0x4000454 = 0;
                     *(volatile s32 *) 0x4000440 = 1;
                     v9 = v7->mUnk_24;
-                    v10 = a0->mUnk_3cc == 0 ? a0->mUnk_4c8->mUnk_6c2 : a0->mUnk_9e;
+                    v10 = mUnk_3cc == 0 ? mUnk_4c8->mUnk_6c2 : mUnk_9e;
                     v11 = v7->mUnk_18;
                     if (v11 > v10) {
-                        ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_18 = v10;
+                        ((struct Unk02029298B *) pad_27c)[v9].mUnk_18 = v10;
                     } else {
-                        ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_18 = v11;
+                        ((struct Unk02029298B *) pad_27c)[v9].mUnk_18 = v11;
                     }
-                    ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_20 = v7->mUnk_1a;
-                    ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_14 = v7->mUnk_28;
-                    ((struct Unk02029298B *) a0->pad_27c)[v9].mUnk_1c = 0x800;
-                    func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &v5[v9]);
-                    MI_SendGXCommand(3, a0->mUnk_1c, a0->mUnk_24);
-                    func_02029424((struct Unk02029424 *) a0, (struct Unk020293ecB_11 *) &v6[v9], 0);
+                    ((struct Unk02029298B *) pad_27c)[v9].mUnk_20 = v7->mUnk_1a;
+                    ((struct Unk02029298B *) pad_27c)[v9].mUnk_14 = v7->mUnk_28;
+                    ((struct Unk02029298B *) pad_27c)[v9].mUnk_1c = 0x800;
+                    func_020292c4((struct Unk020292c4 *) this, (struct Unk02029298B_15 *) &v5[v9]);
+                    MI_SendGXCommand(3, mUnk_1c, mUnk_24);
+                    ::func_02029424((struct Unk02029424 *) this, (struct Unk020293ecB_11 *) &v6[v9], 0);
                     *(volatile s32 *) 0x4000444 = 0;
-                    v13 = -func_0202c7e4_mul(a0->mUnk_254[v9], v7->mUnk_34);
-                    v14 = -func_0202c7e4_mul(a0->mUnk_268[v9], v7->mUnk_34);
+                    v13 = -func_0202c7e4_mul(mUnk_254[v9], v7->mUnk_34);
+                    v14 = -func_0202c7e4_mul(mUnk_268[v9], v7->mUnk_34);
                     *(volatile s32 *) 0x4000470 = v7->mUnk_2c;
                     *(volatile s32 *) 0x4000470 = v7->mUnk_30;
                     *(volatile s32 *) 0x4000470 = 0;
@@ -327,7 +328,7 @@ void func_0202c7e4(CEnvEffectLenzFlare *a0, s32 (***a1)(...)) {
                     *(volatile s32 *) 0x400046c = v18;
                     *(volatile s32 *) 0x400046c = v18;
                     *(volatile s32 *) 0x400046c = 0x1000;
-                    MI_SendGXCommand(3, a0->mUnk_28[0], a0->mUnk_3c[0]);
+                    MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
                     *(volatile s32 *) 0x4000448 = 1;
                     v7++;
                     v2++;
@@ -411,7 +412,8 @@ extern const u8 data_0209be50[];
 const u16 data_0209be98[6][3] = {{0x1f0, 0x1f0, 0x1f0}, {0x1f0, 0x1a0, 0x180}, {0x160, 0x160, 0x1e0},
                                  {0x100, 0x100, 0x140}, {0x1f0, 0x1f0, 0x1f0}, {0x1f0, 0x1f0, 0x1f0}};
 
-void func_0202cadc(struct Unk0202cadc *a0, s32 a1, s32 a2) {
+s32 CEnvEffectLenzFlare::func_v25(s32 a1, s32 a2) {
+    struct Unk0202cadc *a0 = (struct Unk0202cadc *) this;
     s32 v1;
     s32 v3;
     struct Unk0202cadcC *v4;

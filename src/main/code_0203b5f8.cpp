@@ -742,7 +742,8 @@ struct Unk02009064_28 {
     /* 2c */ struct Unk02009064_28 *mUnk_2c;
 };
 
-void func_0203c180(struct Unk02029150_3 *a0) {
+void CEnvEffectRoar::func_v9() {
+    struct Unk02029150_3 *a0 = (struct Unk02029150_3 *) this;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -777,7 +778,7 @@ struct Unk0203c1f0B {
     /* 74 */ s32 (*mUnk_74)(...);
 };
 
-void func_0203c1f0(struct Unk0203c1f0B **a0, s32 a1) {
+void CEnvEffectRoar::func_v8(u32 a1) {
     s32 v1 __attribute__((aligned(4)));
 
     v1 = 0;
@@ -785,7 +786,7 @@ void func_0203c1f0(struct Unk0203c1f0B **a0, s32 a1) {
         if (v1 == a1) {
             break;
         }
-        ((UnkVirtuals *) a0)->func_v29();
+        func_v29();
         v1++;
     }
 }

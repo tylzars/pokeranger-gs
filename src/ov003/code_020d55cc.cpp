@@ -361,14 +361,14 @@ void func_ov003_020d5a50(struct Unkov003_020d5a50Y *a0, s32 a1) {
 
 typedef s32 (*FN)(...);
 
-s32 func_ov003_020d5b3c(s32 a0) {
+s32 CCaptureUpper::func_v5() {
     s32 v1;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x10);
-    if (v1 != 2 && (v1 = *(s32 *) ((u8 *) a0 + 0xc)) != 0) {
+    v1 = *(s32 *) ((u8 *) (s32) this + 0x10);
+    if (v1 != 2 && (v1 = *(s32 *) ((u8 *) (s32) this + 0xc)) != 0) {
         ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v1) + 0x1c))(v1);
     }
-    func_ov003_020d5ca0((struct Unkov003_020d5ca0X *) a0);
+    ::func_ov003_020d5ca0((struct Unkov003_020d5ca0X *) (s32) this);
     return 1;
 }
 
@@ -384,7 +384,8 @@ struct Unkov003_020d5b7cB {
     /* 20 */ s32 (*mUnk_20)(...);
 };
 
-void func_ov003_020d5b7c(struct Unkov003_020d5b7c *a0) {
+void CCaptureUpper::func_v6() {
+    struct Unkov003_020d5b7c *a0 = (struct Unkov003_020d5b7c *) this;
     s32 v1;
 
     v1 = a0->mUnk_10;
@@ -406,7 +407,8 @@ struct Unkov003_020d5ba8B {
     /* 24 */ s32 (*mUnk_24)(...);
 };
 
-void func_ov003_020d5ba8(struct Unkov003_020d5ba8 *a0) {
+void CCaptureUpper::func_v7() {
+    struct Unkov003_020d5ba8 *a0 = (struct Unkov003_020d5ba8 *) this;
     s32 v1;
 
     v1 = a0->mUnk_10;
@@ -428,7 +430,8 @@ struct Unkov003_020d5bd4B {
     /* 28 */ s32 (*mUnk_28)(...);
 };
 
-void func_ov003_020d5bd4(struct Unkov003_020d5bd4 *a0) {
+void CCaptureUpper::func_v8() {
+    struct Unkov003_020d5bd4 *a0 = (struct Unkov003_020d5bd4 *) this;
     s32 v1;
 
     v1 = a0->mUnk_10;
@@ -1325,8 +1328,8 @@ struct S_ {
     u16 mUnk_252c;
     u16 mUnk_252e;
 };
-void func_ov003_020d608c(s32 a0) {
-    struct S_ *p = (struct S_ *) a0;
+void CCaptureUpperNormalScreen::func_v4() {
+    struct S_ *p = (struct S_ *) (s32) this;
 
     p->mUnk_24a8 = 0;
     p->mUnk_24a0 = (Unk020b617c_54 *) func_0200910c(&data_020aa770, 0x10000ea);

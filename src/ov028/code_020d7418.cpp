@@ -25,6 +25,7 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_02010000.h"
 #include "registers.h"
+#include "ov028/code_020d6780.h"
 
 static inline void func_ov028_020d7418_inline(struct Unkov028_020d7418B *a0, s16 a1, s16 a2) {
     if (a0) {
@@ -45,10 +46,12 @@ static inline void func_ov028_020d7418_inline2(s32 a0, s32 a1, s32 a2) {
 typedef s32 (*FN)(...);
 s32 MTX_Identity44_(...);
 
-s32 func_ov028_020d7418(struct Unkov028_020d7418 *a0, s32 a1, struct Unkov028_020d7418C *a2) {
+s32 CDemoLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *a2) {
+    struct Unkov028_020d7418 *a0 = (struct Unkov028_020d7418 *) this;
+    struct Unkov028_020d7418C *p2 = (struct Unkov028_020d7418C *) a2;
     a0->mUnk_10 = a1 + 1;
     Unk020031ac v1 __attribute__((aligned(4)));
-    v1 = *(Unk020031ac *) a2;
+    v1 = *(Unk020031ac *) p2;
     v1.mUnk_00 -= 0x80000;
     v1.mUnk_04 -= 0x60000;
     a0->mUnk_14 = v1.mUnk_00 >> 12;
@@ -57,16 +60,16 @@ s32 func_ov028_020d7418(struct Unkov028_020d7418 *a0, s32 a1, struct Unkov028_02
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_IDENTITY = 0;
     func_ov028_020d7418_inline2(0x80000, 0x60000, a0->mUnk_10);
-    if (a2->mUnk_10) {
-        G3_RotZ(a2->mUnk_08, a2->mUnk_0c);
+    if (p2->mUnk_10) {
+        G3_RotZ(p2->mUnk_08, p2->mUnk_0c);
     }
     func_ov028_020d7418_inline2(-0x80000, -0x60000, 0);
     reg_G3_MTX_SCALE = 0x1000000;
     reg_G3_MTX_SCALE = 0x1000000;
     reg_G3_MTX_SCALE = 0x1000;
     reg_G3_COLOR = 0x7fff;
-    v1.mUnk_00 = a2->mUnk_00 - 0xa0000;
-    v1.mUnk_04 = a2->mUnk_04 - 0x100000;
+    v1.mUnk_00 = p2->mUnk_00 - 0xa0000;
+    v1.mUnk_04 = p2->mUnk_04 - 0x100000;
     s16 x = v1.mUnk_00 >> 12;
     s16 y = v1.mUnk_04 >> 12;
     func_ov028_020d7418_inline(a0->mUnk_0c, x, y);
@@ -74,7 +77,9 @@ s32 func_ov028_020d7418(struct Unkov028_020d7418 *a0, s32 a1, struct Unkov028_02
 }
 
 // non-matching: regs, sched
-void func_ov028_020d7558(s32 a0, s32 a1) {
+void CDemoLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    s32 a0 = (s32) this;
+    s32 p1 = (s32) a1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -126,7 +131,7 @@ void func_ov028_020d7558(s32 a0, s32 a1) {
     }
     *(s32 *) ((u8 *) a0 + 0xc) = 0;
     *(volatile s32 *) 0x4000448 = 1;
-    v9 = a1;
+    v9 = p1;
     if (v9 == 0) {
         return;
     }

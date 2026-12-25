@@ -617,7 +617,8 @@ struct Unk02029150_7 {
     /* 4c8 */ s32 mUnk_4c8;
 };
 
-void func_0202a5ec(struct Unk02029150_7 *a0) {
+void CEnvEffectFlyBoost::func_v9() {
+    struct Unk02029150_7 *a0 = (struct Unk02029150_7 *) this;
     s32 v1;
     s32 v2;
 
@@ -669,7 +670,8 @@ struct Unk0202a634B {
 
 extern const s32 data_0209bcb0[];
 
-void func_0202a634(struct Unk0202a634 *a0) {
+void CEnvEffectFlyBoost::func_v8(u32 a1) {
+    struct Unk0202a634 *a0 = (struct Unk0202a634 *) this;
     struct Unk0202a830_2 *v2;
     s32 v3;
     u32 v4;
@@ -689,7 +691,7 @@ void func_0202a634(struct Unk0202a634 *a0) {
                 v4 = v2->mUnk_00;
                 if (v4 > 7) {
                     if (a0->mUnk_74 >= 0xc) {
-                        func_0202a97c((struct Unk0202a97c *) a0, v1);
+                        ::func_0202a97c((struct Unk0202a97c *) a0, v1);
                     }
                 } else {
                     v2->mUnk_04 = v2->mUnk_04 + data_0209bcb0[v4];
@@ -783,12 +785,14 @@ static inline u32 func_0202a70c_pack_inline(s32 x, s32 y) {
     return ((u16) (s16) x) | ((u32) (y << 16) >> 16 << 16);
 }
 
-void func_0202a70c(struct Unk0202a70c *a0, FN **a1) {
+void CEnvEffectFlyBoost::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk0202a70c *a0 = (struct Unk0202a70c *) this;
+    FN **p1 = (FN **) a1;
     FN **v1 __attribute__((aligned(4)));
     s32 v5;
     FN **v9;
 
-    v1 = a1;
+    v1 = p1;
     if (a0->mUnk_1c != 0 && a0->mUnk_108 && a0->mUnk_f0 != 0) {
         for (v5 = 0; v5 < a0->mUnk_f0; v5++) {
             struct Unk0202a70cV *v7 = (struct Unk0202a70cV *) a0->mUnk_108;
@@ -972,7 +976,8 @@ struct Unk0202aad8Y {
     /* 114 */ s32 mUnk_114;
 };
 
-void func_0202aad8(struct Unk0202aad8Y *a0) {
+void CEnvEffectStorm::func_v6() {
+    struct Unk0202aad8Y *a0 = (struct Unk0202aad8Y *) this;
     s32 v1 __attribute__((aligned(4)));
 
     ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v6();

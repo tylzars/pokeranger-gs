@@ -406,22 +406,24 @@ static inline void SetUnkF0_02034400(struct Unk02034310 *a0, s32 x) {
 }
 
 #pragma opt_propagation off
-void func_02034400(struct Unk02034310 *a0, struct Unk02034400 *a1) {
+void CEnvEffectSpot::func_v7(struct Unk02033348B *a1) {
+    struct Unk02034310 *a0 = (struct Unk02034310 *) this;
+    struct Unk02034400 *p1 = (struct Unk02034400 *) a1;
     s32 v1;
     struct Unk020292c4B_4 *v2;
     struct Unk020292c4C_4 *v3;
     struct Unk02034400Z sp4;
     s32 n;
 
-    ((CEnvEffectSpot *) a0)->func_0203435c(a1->mUnk_08, a1->mUnk_0c, a1->mUnk_10, a1->mUnk_14);
-    SetUnkF0_02034400(a0, a1->mUnk_18);
+    ((CEnvEffectSpot *) a0)->func_0203435c(p1->mUnk_08, p1->mUnk_0c, p1->mUnk_10, p1->mUnk_14);
+    SetUnkF0_02034400(a0, p1->mUnk_18);
     n = 8;
-    v2 = a1->mUnk_00;
-    v3 = (Unk020292c4C_4 *) (a1->mUnk_04);
+    v2 = p1->mUnk_00;
+    v3 = (Unk020292c4C_4 *) (p1->mUnk_04);
     a0->mUnk_fc = v2;
     a0->mUnk_104 = (int) (v3);
-    a0->mUnk_f8 = a1->mUnk_24;
-    a0->mUnk_100 = a1->mUnk_28;
+    a0->mUnk_f8 = p1->mUnk_24;
+    a0->mUnk_100 = p1->mUnk_28;
     a0->mUnk_80 = n << v2->mUnk_20;
     a0->mUnk_84 = n << v2->mUnk_24;
     a0->mUnk_ec = 0x1000;
@@ -433,7 +435,7 @@ void func_02034400(struct Unk02034310 *a0, struct Unk02034400 *a1) {
     a0->mUnk_a8.mUnk_08 = 0;
     a0->mUnk_a8.mUnk_0c = 0;
     a0->mUnk_a8.mUnk_10 = 0;
-    a0->mUnk_a8.mUnk_18 = a1->mUnk_20;
+    a0->mUnk_a8.mUnk_18 = p1->mUnk_20;
     a0->mUnk_a8.mUnk_1c = 0x800;
     a0->mUnk_a8.mUnk_20 = 0x7ed6;
     ((CEnvEffectBase *) a0)->func_02029298((struct Unk02029298B *) &a0->mUnk_a8);
@@ -504,7 +506,9 @@ static inline void TranslateMtx_inline(s32 x, s32 y, s32 z) {
     *(volatile s32 *) 0x4000470 = z;
 }
 
-void func_02034578(struct Unk02034578 *a0, FN **a1) {
+void CEnvEffectSpot::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
+    struct Unk02034578 *a0 = (struct Unk02034578 *) this;
+    FN **p1 = (FN **) a1;
     FN **v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
@@ -517,7 +521,7 @@ void func_02034578(struct Unk02034578 *a0, FN **a1) {
     s32 v11;
     FN **v12;
 
-    v1 = a1;
+    v1 = p1;
     if (a0->mUnk_10 == 1) {
         if (a0->mUnk_3c != 0) {
             for (v2 = 0; v2 < 2; v2++) {
