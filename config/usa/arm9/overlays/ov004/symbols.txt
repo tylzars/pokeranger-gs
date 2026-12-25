@@ -1337,10 +1337,10 @@ DeleteOamEntry kind:function(arm,size=0x4c) addr:0x022980f4
 GetOamBufferEntry kind:function(arm,size=0x18) addr:0x02298140
 InitObjCharRanges kind:function(arm,size=0xc0) addr:0x02298158
 _Z19func_ov004_02298218iiiPi kind:function(arm,size=0x178) addr:0x02298218
-func_ov004_02298390 kind:function(arm,size=0x40) addr:0x02298390
+DeleteObjCharRange kind:function(arm,size=0x40) addr:0x02298390
 GetStringLengthWithLimit kind:function(arm,size=0x2c) addr:0x022983d0
 func_ov004_022983fc kind:function(arm,size=0x48) addr:0x022983fc
-func_ov004_02298444 kind:function(arm,size=0xb4) addr:0x02298444
+SaveBankSettingsAndClearVram kind:function(arm,size=0xb4) addr:0x02298444
 func_ov004_022984f8 kind:function(arm,size=0xf0) addr:0x022984f8
 _Z19func_ov004_022985e8v kind:function(arm,size=0x84) addr:0x022985e8
 SendLedPatternWirelessIfDifferent kind:function(arm,size=0x2c) addr:0x0229866c
@@ -2683,7 +2683,7 @@ data_ov004_022f1ad4 kind:bss addr:0x022f1ad4
 data_ov004_022f1ae4 kind:bss addr:0x022f1ae4
 gOamBuffers kind:bss addr:0x022f1aec
 gObjCharRanges kind:bss addr:0x022f1af0
-data_ov004_022f1af4 kind:bss addr:0x022f1af4
+gSavedBankSettings kind:bss addr:0x022f1af4
 data_ov004_022f1b28 kind:bss addr:0x022f1b28
 data_ov004_022f1b2c kind:bss addr:0x022f1b2c
 data_ov004_022f1b30 kind:bss addr:0x022f1b30
