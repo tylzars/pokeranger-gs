@@ -1,0 +1,27 @@
+#pragma once
+
+#include "types.h"
+#include "code_02076f40.h"
+#include "code_02068e10.h"
+#include "code_02274d3c_types.h"
+
+struct Unk022a6084;
+
+struct Unk022a6084 {
+    /* 0 */ u16 mUnk_00[2];
+    /* 4 */ u32 mUnk_04;
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void func_ov004_022a5324(u32 a0);
+s32 func_ov004_022a5334(void);
+void func_ov004_022a5380(u32 a0);
+void func_ov004_022a53a4(CPSCaInfo **a0, s32 a1);
+CPSCaInfo *func_ov004_022a53cc(HttpsState *a0, const char *a1);
+
+#ifdef __cplusplus
+}
+#endif
