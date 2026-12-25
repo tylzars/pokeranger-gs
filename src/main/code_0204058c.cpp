@@ -51,12 +51,6 @@ void CMapPlacementDataLayerEventRect::func_v4() {
     mUnk_04 = 0;
 }
 
-struct Unk02009064_63 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_63 *mUnk_28;
-    /* 2c */ struct Unk02009064_63 *mUnk_2c;
-};
-
 s32 CMapPlacementDataLayerEventRect::func_v0() {
     return 4;
 }

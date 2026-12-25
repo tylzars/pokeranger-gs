@@ -33,34 +33,6 @@
 s8 *data_ov002_02120f04[5] = {(s8 *) "init", (s8 *) "before_act", (s8 *) "target_clear", (s8 *) "after_act",
                               (s8 *) "terminate"};
 
-struct Unkov002_020dcee0Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_020dcee0Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4f];
-    /* 53 */ u8 mUnk_53;
-};
-
-struct Unkov002_020dcee0X {
-    /* 000 */ struct Unkov002_020dcee0Z *mUnk_00;
-    /* 004 */ s32 pad_04[72];
-    /* 124 */ u16 mUnk_124;
-    /* 126 */ u8 pad_126[0x712];
-    /* 838 */ struct Unkov002_020dcee0Y *mUnk_838;
-};
-
-struct Unkov002_020dcee0W {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-    /* 20 */ s32 pad_20[2];
-    /* 28 */ s32 (*mUnk_28)(...);
-};
-
 s32 func_ov002_020dcee0(CFieldTargetClearState *a0, CFieldContext *a1) {
     s32 v1;
     s32 v2;
@@ -576,52 +548,6 @@ s32 func_ov002_020dd574(void) {
     v1 = (struct Unkov003_020d6da4V *) data_020aa2d4;
     return v1->mUnk_668 != v1->mUnk_66a;
 }
-
-struct Unkov002_020ea54cB_3 {
-    /* 000 */ struct Unkov002_020dcee0B *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x10];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 pad_20[0x104];
-    /* 124 */ u16 mUnk_124;
-    /* 126 */ u8 pad_126[0x6];
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ u8 pad_130[0x4b0];
-    /* 5e0 */ struct Unkov002_020dc6d4C *mUnk_5e0;
-    /* 5e4 */ u8 pad_5e4[0x220];
-    /* 804 */ struct Unkov002_020ea54cC *mUnk_804;
-    /* 808 */ u8 pad_808[0x30];
-    /* 838 */ struct Unkov002_020dcee0C *mUnk_838;
-    /* 83c */ u8 pad_83c[0x24];
-    /* 860 */ s32 mUnk_860;
-};
-
-struct Unkov002_020dd59cB_2 {
-    /* 0000 */ u8 pad_00[0x1bc4];
-    /* 1bc4 */ struct Unkov002_020dbcd4B *mUnk_1bc4;
-    /* 1bc8 */ u8 pad_1bc8[0x38];
-    /* 1c00 */ struct Unkov003_0211e4dc_23 mUnk_1c00;
-};
-
-struct Unkov002_020dbcd4_2 {
-    /* 0000 */ struct Unkov002_020dd59c *mUnk_00;
-    /* 0004 */ u8 pad_04[0x230];
-    /* 0234 */ struct Unkov002_020dd59cB_2 mUnk_234;
-    /* 1e6c */ u8 pad_1e6c[0xac];
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ struct Unkov002_020dd0dc *mUnk_1f20;
-    /* 1f24 */ u8 pad_1f24[0x24];
-    /* 1f48 */ struct Unkov002_02129980 *mUnk_1f48;
-    /* 1f4c */ u8 pad_1f4c[0x18];
-    /* 1f64 */ s32 mUnk_1f64;
-};
-
-struct Unkov002_020dd59c {
-    /* 00 */ u8 pad_00[0x34];
-    /* 34 */ s32 (*mUnk_34)(...);
-};
 
 void func_ov002_020dd59c(CFieldTargetClearState *a0, CFieldContext *a1) {
     s32 v1;

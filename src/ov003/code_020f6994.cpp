@@ -1477,25 +1477,6 @@ void func_ov003_020f7694(s32 a0) {
     }
 }
 
-struct Unkov003_020efc34B_4 {
-    /* 00 */ struct Unkov003_020efc34D *mUnk_00;
-    /* 04 */ u8 pad_04[0x2c];
-};
-
-struct Unkov003_020efebcC_3 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-};
-
-struct Unkov003_020f88b0_3 {
-    /* 000 */ u8 pad_00[0x530];
-    /* 530 */ u16 mUnk_530;
-    /* 532 */ u8 pad_532[0x2];
-    /* 534 */ u8 mUnk_534;
-    /* 535 */ u8 pad_535[0x1];
-};
-
 void func_ov003_020f7744(CCapturePokemon *a0) {
     s32 v1;
     struct Unkov003_020f7744 *v2;

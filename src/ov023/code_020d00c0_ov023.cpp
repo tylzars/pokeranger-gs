@@ -41,8 +41,6 @@
 struct Unk02022414;
 struct Unk02022d24Y_2;
 struct Unk02022d24Z_2;
-struct UnkStruct_020287f4;
-struct Unkov023_020d40b8X;
 void func_020225a0(struct Unk02022414 *a0, s32 a1);
 void func_02022d24(struct Unk02022d24Z_2 *a0, struct Unk02022d24Y_2 *a1);
 

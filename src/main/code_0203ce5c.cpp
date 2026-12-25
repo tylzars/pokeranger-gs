@@ -323,89 +323,7 @@ void CEnvEffectMorpthPrimTri::func_0203d128() {
     }
 }
 
-struct Unk02030ad0B_3 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-};
-
-struct Unk0203d128B_m {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x20];
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x10];
-    /* 48 */ struct Unk0203d128C *mUnk_48;
-    /* 4c */ struct Unk0203d128D *mUnk_4c;
-    /* 50 */ struct Unk0203d128E *mUnk_50;
-    /* 54 */ u8 pad_54[0xc];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0xc];
-    /* 70 */ s32 *mUnk_70;
-};
-
-struct Unk0203d128 {
-    /* 000 */ u8 pad_00[0x9e];
-    /* 09e */ u16 mUnk_9e;
-    /* 0a0 */ u8 pad_a0[0x8];
-    /* 0a8 */ struct Unk02029298B_4 mUnk_a8;
-    /* 0cc */ u8 pad_cc[0x7c];
-    /* 148 */ struct Unk02030ad0B_3 mUnk_148;
-    /* 154 */ struct Unk0203d128B_m mUnk_154;
-    /* 1c8 */ u8 pad_1c8[0x28];
-    /* 1f0 */ s32 mUnk_1f0;
-};
-
-struct Unk0209c344_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ u8 pad_06[0x8];
-    /* 0e */ s16 mUnk_0e;
-};
-
-struct Unk0203d128G {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-};
-
-struct Unk0203d128C {
-    /* 00 */ struct Unk0203d128G mUnk_00[8];
-};
-
-struct Unk0203d128H {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-};
-
-struct Unk0203d128D {
-    /* 00 */ struct Unk0203d128H mUnk_00[8];
-};
-
-struct Unk0203d128I {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
-struct Unk0203d128E {
-    /* 00 */ struct Unk0203d128I mUnk_00[8];
-};
-
 CEnvEffectMorpthPrimTri::~CEnvEffectMorpthPrimTri() {}
-
-struct Unk02009064_14 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_14 *mUnk_28;
-    /* 2c */ struct Unk02009064_14 *mUnk_2c;
-};
 
 CEnvEffectEmitterMap::CEnvEffectEmitterMap() {}
 
@@ -509,12 +427,6 @@ struct Unk0203d578C {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-};
-
-struct Unk020c20bc_5 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
 };
 
 struct Unk0203d578D {

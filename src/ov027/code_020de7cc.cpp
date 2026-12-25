@@ -41,18 +41,6 @@ struct Unkov027_020de7cc {
     /* 2424 */ s32 mUnk_2424;
 };
 
-struct Unk02009064_22 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_22 *mUnk_28;
-    /* 2c */ struct Unk02009064_22 *mUnk_2c;
-};
-
-struct Unkov027_020d7df8_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 void CRangerNetScene::func_v23() {
     struct Unkov027_020de7cc *a0 = (struct Unkov027_020de7cc *) this;
     s32 v1;

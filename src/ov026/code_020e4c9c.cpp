@@ -130,11 +130,6 @@ struct Unkov026_020e4f90Z {
     /* 2590 */ s32 mUnk_2590;
 };
 
-struct Unkov026_020e4f90Y {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-};
-
 s32 func_ov026_020e4f90(struct Unkov026_020e4f90Z *a0) {
     s32 v1;
     s32 v2;

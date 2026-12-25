@@ -738,12 +738,6 @@ void CEnvEffectRoar::func_v7(struct Unk02033348B *a1) {
     a0->mUnk_74 = 0x40;
 }
 
-struct Unk02009064_28 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_28 *mUnk_28;
-    /* 2c */ struct Unk02009064_28 *mUnk_2c;
-};
-
 void CEnvEffectRoar::func_v9() {
     struct Unk02029150_3 *a0 = (struct Unk02029150_3 *) this;
     s32 v1;
@@ -774,11 +768,6 @@ void CEnvEffectRoar::func_v9() {
     func_0200119c((void *) v4);
     a0->mUnk_3cc = 0;
 }
-
-struct Unk0203c1f0B {
-    /* 00 */ u8 pad_00[0x74];
-    /* 74 */ s32 (*mUnk_74)(...);
-};
 
 void CEnvEffectRoar::func_v8(u32 a1) {
     s32 v1 __attribute__((aligned(4)));

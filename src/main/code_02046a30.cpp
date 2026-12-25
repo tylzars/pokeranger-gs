@@ -357,10 +357,6 @@ s32 func_02046d68(struct Unk02045bb4_2 *a0) {
     return 0;
 }
 
-struct Unk02046dacZ {
-    /* 00 */ s32 mUnk_00[4];
-};
-
 typedef s32 (*FN)(...);
 
 void func_02046dac(s32 a0, s32 a1) {
@@ -386,10 +382,6 @@ void func_02046dac(s32 a0, s32 a1) {
     func_ov026_020dcee8((struct Unkov026_020dcee8 *) a1, *(u8 *) ((u8 *) v4 + 0x16), *(u16 *) ((u8 *) v4 + 8),
                         *(u16 *) ((u8 *) v4 + 0xa));
 }
-
-struct Unk02046e7cZ {
-    /* 00 */ s32 mUnk_00[4];
-};
 
 void func_02046e7c(s32 a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));

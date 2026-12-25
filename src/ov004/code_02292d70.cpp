@@ -10,28 +10,6 @@
 
 struct Unkov004_022f1aa0 *data_ov004_022f1aa0;
 
-struct Unkov004_02292d70Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
-struct Unkov004_02292d70Y {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
-
-struct Unkov004_02292d70W {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x2];
-};
-
-struct Unkov004_02292d70V {
-    /* 00 */ u8 pad_00[0x16];
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ s32 pad_18[14];
-};
-
 struct Unkov004_02292d70Owner {
     u8 language;
     u8 favoriteColor;

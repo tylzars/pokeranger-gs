@@ -351,12 +351,6 @@ void CDemoContinueState::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
 }
 
-struct Unkov028_020dd700_2 {
-    /* 00 */ struct Unkov028_020d233c_2 *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ void *mUnk_10;
-};
-
 struct Unkov003_0211e4dc_3 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ struct Unk02010668 **mUnk_04;

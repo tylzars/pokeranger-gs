@@ -368,12 +368,6 @@ void CSkyEnvEffect::func_v2(s32 a1) {
     func_ov003_0210f248(this);
 }
 
-struct Unkov003_0210f248Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unkov003_0210f248W {
     /* 00 */ s32 pad_00[6];
     /* 18 */ s32 mUnk_18;
@@ -467,18 +461,6 @@ struct Unk0200fe58C_3 {
     /* 04 */ u8 pad_04[0x4];
     /* 08 */ struct Unk0201071cF **mUnk_08;
     /* 0c */ s32 *mUnk_0c;
-};
-
-struct Unk02072638_3 {
-    /* 00 */ struct Unkov003_021007a8 *mUnk_00;
-    /* 04 */ struct Unkov003_0210e190C **mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unkov003_0210dfd4B_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
 };
 
 struct Unk020ab4a0_6 {

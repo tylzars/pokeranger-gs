@@ -124,26 +124,12 @@ void CDictionaryScene::func_ov009_020d219c() {
     }
 }
 
-struct Unkov009_020d219cZ {
-    /* 0000 */ s32 pad_00[5];
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 pad_18[2];
-    /* 0020 */ u8 mUnk_20[0x2388];
-    /* 23a8 */ s32 mUnk_23a8[16];
-    /* 23e8 */ s32 mUnk_23e8;
-};
-
 struct Unkov009_020d2580Z {
     /* 0000 */ s32 pad_00[8];
     /* 0020 */ u8 mUnk_20[0x23cc];
     /* 23ec */ s32 mUnk_23ec[81];
     /* 2530 */ s32 mUnk_2530;
     /* 2534 */ s32 mUnk_2534;
-};
-
-struct Unkov009_020d2580Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
 };
 
 extern s32 data_ov009_020d33c0[];

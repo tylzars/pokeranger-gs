@@ -42,16 +42,6 @@ struct Unkov030_020d3334X {
     /* 0c */ u8 mUnk_0c;
 };
 
-struct Unkov030_020d3088 {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ struct Unk0201fcec *mUnk_0c;
-    /* 010 */ struct Unkov030_020d3088C *mUnk_10;
-    /* 014 */ u8 pad_14[0xc6c];
-    /* c80 */ s32 mUnk_c80;
-    /* c84 */ u8 pad_c84[0x4];
-    /* c88 */ u8 mUnk_c88;
-};
-
 struct Unk020b7c7c_9 {
     /* 00 */ struct Unk020a1e78 *mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -88,13 +78,6 @@ struct Unk020b7b38_6 {
     /* 130 */ u8 mUnk_130;
     /* 131 */ u8 pad_131[0x1];
     /* 132 */ u16 mUnk_132;
-};
-
-struct Unk0201fcec {
-    /* 0000 */ u8 pad_00[0x34a4];
-    /* 34a4 */ u8 mUnk_34a4[0x44];
-    /* 34e8 */ struct Unk0201fcecC *mUnk_34e8;
-    /* 34ec */ u8 pad_34ec[0x1a4];
 };
 
 void CSignMemoInputState::func_v6(s32 a1) {

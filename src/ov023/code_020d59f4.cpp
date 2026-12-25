@@ -1019,11 +1019,6 @@ struct Unkov023_020d5fcc_2 {
     /* 98 */ u16 mUnk_98[2][0xc0][4];
 };
 
-struct Unk0209cb44_8 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};
-
 // non-matching: regs, sched
 void func_ov023_020d5fcc(struct Unkov023_020d5fcc_2 *a0) {
     struct Unkov023_020d5fccB_2 *wave = &a0->mUnk_24;

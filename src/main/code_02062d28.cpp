@@ -37,18 +37,6 @@
 #include "code_02070dfc.h"
 #include "main/code_02010000.h"
 
-struct Unkov004_02281cccC_2 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
-struct Unkov004_02281cccB_2 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ struct Unkov004_02281cccC_2 mUnk_10;
-    /* 11 */ u8 pad_11[0x3];
-};
-
 struct Unk02062d28C_2 {
     /* 00 */ u8 pad_00[0x1];
 };

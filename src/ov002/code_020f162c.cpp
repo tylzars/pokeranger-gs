@@ -218,15 +218,6 @@ s32 CFieldTargetObjectPokeSwitch::func_v35(s32 a1) {
     return 0;
 }
 
-struct Unkov002_020f1a00B {
-    /* 00 */ u8 pad_00[0x84];
-    /* 84 */ s32 (*mUnk_84)(...);
-    /* 88 */ s32 (*mUnk_88)(...);
-    /* 8c */ s32 (*mUnk_8c)(...);
-    /* 90 */ u8 pad_90[0x40];
-    /* d0 */ s32 (*mUnk_d0)(...);
-};
-
 void CFieldTargetObjectPokeSwitch::func_v50(void *a1, s32 a2, s32 a3) {
     s32 p1 = (s32) a1;
     if (a2 == func_v52()) {
@@ -424,15 +415,6 @@ void CFieldTargetObjectDropItem::func_v49(void *a1, s32 a2) {
         func_v33(-1);
     }
 }
-
-struct Unkov002_020f2254B {
-    /* 00 */ u8 pad_00[0x84];
-    /* 84 */ s32 (*mUnk_84)(...);
-    /* 88 */ s32 (*mUnk_88)(...);
-    /* 8c */ s32 (*mUnk_8c)(...);
-    /* 90 */ u8 pad_90[0x40];
-    /* d0 */ s32 (*mUnk_d0)(...);
-};
 
 void CFieldTargetObjectDropItem::func_v50(void *a1, s32 a2, s32 a3) {
     s32 p1 = (s32) a1;

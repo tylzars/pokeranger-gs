@@ -215,11 +215,6 @@ void CFieldTargetLineHandle::func_ov002_020d3cf0() {
                         1);
 }
 
-struct Unk0209cb44_5 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};
-
 // non-matching: size, frame
 void func_ov002_020d3d10(s32 a0) {
     CFieldTargetLineHandle *line = (CFieldTargetLineHandle *) a0;
@@ -261,10 +256,6 @@ void func_ov002_020d3d10(s32 a0) {
     }
     line->mUnk_20 = (u16) (line->mUnk_20 + 0x400);
 }
-
-struct Unkov002_020d3f64Z_2 {
-    /* 00 */ s32 pad_00[1];
-};
 
 void CFieldTargetLineHandle::func_ov002_020d3f64() {
     s32 v1 __attribute__((aligned(4)));

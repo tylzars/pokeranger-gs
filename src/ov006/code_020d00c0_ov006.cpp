@@ -31,12 +31,6 @@ CCommuErrorMessageScene::~CCommuErrorMessageScene() {
     func_ov006_020d0448();
 }
 
-struct Unk02009064_62 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_62 *mUnk_28;
-    /* 2c */ struct Unk02009064_62 *mUnk_2c;
-};
-
 struct Unkov006_020d0144Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -154,11 +148,6 @@ void CCommuErrorMessageScene::func_v12() {
     func_0201da34((s32) &data_020b4da4);
     func_02009094(&data_020aa770);
 }
-
-struct Unkov006_020d047c {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-};
 
 struct Unk020b61b0_31 {
     /* 00 */ struct Unk0200da20 *mUnk_00;

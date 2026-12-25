@@ -246,17 +246,6 @@ struct Unkov003_0211e22c_4 {
     /* 1e */ u8 mUnk_1e;
 };
 
-struct Unk020b7a7c_2 {
-    /* 00 */ u8 pad_00[0x3c];
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u16 mUnk_42;
-    /* 44 */ u8 pad_44[0x10];
-    /* 54 */ u16 mUnk_54;
-    /* 56 */ u16 mUnk_56;
-};
-
 struct Unk020b61b0_10 {
     /* 00 */ struct Unk0200da20 *mUnk_00;
     /* 04 */ void *mUnk_04;

@@ -34,11 +34,6 @@ struct Unkov003_020de234Y {
     /* 10 */ u16 mUnk_10;
 };
 
-struct Unkov003_020de234X {
-    /* 00 */ u8 pad_00[0x42];
-    /* 42 */ u16 mUnk_42;
-};
-
 struct Unkov003_020de234W {
     /* 00 */ s32 pad_00[1];
     /* 04 */ u8 mUnk_04;

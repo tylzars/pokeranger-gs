@@ -43,11 +43,6 @@ struct Unkov027_020df480Z {
     /* 240c */ s32 mUnk_240c;
 };
 
-struct Unkov027_020df480Y {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-};
-
 s32 func_ov027_020df480(struct Unkov027_020df480Z *a0) {
     s32 v1;
     s32 v2;
@@ -133,11 +128,6 @@ void CRangerNetScene::func_ov027_020df73c(s32 a1) {
             break;
     }
 }
-
-struct Unkov027_020df854Z {
-    /* 0000 */ s32 pad_00[2312];
-    /* 2420 */ s32 mUnk_2420;
-};
 
 s32 CRangerNetScene::func_v26() {
     if (func_ov027_020d69bc((struct Unkov027_020d74e8Z *) mUnk_2420) >= 0) {

@@ -277,10 +277,6 @@ void func_02007c28(struct Unk02007b08 *a0) {
     func_02008a6c(a0, 4);
 }
 
-struct Unk02007c64Z {
-    /* 00 */ s32 mUnk_00[12];
-};
-
 typedef s32 (*FN)(...);
 
 // non-matching: size
@@ -494,18 +490,6 @@ struct Unk020081c8 {
     /* 74 */ u8 *mUnk_74;
     /* 78 */ u8 pad_78[0x60];
     /* d8 */ s32 mUnk_d8;
-};
-
-struct Unk02096b64B {
-    /* 00 */ s32 mUnk_00[6];
-};
-
-struct Unk02096b64 {
-    /* 00 */ struct Unk02096b64B mUnk_00;
-};
-
-struct Unk020081c8Z {
-    /* 00 */ struct Unk02096b64B mUnk_00;
 };
 
 s32 func_020081c8(struct Unk020081c8 *a0) {

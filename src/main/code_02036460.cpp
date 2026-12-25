@@ -615,14 +615,6 @@ void CEnvEffMassEmitter::func_02036c80() {
     mUnk_58 = mUnk_174;
 }
 
-struct Unk02036cfcZ_2 {
-    /* 00 */ u8 pad_00[0xb];
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 pad_0d[0x5];
-    /* 12 */ u8 mUnk_12;
-};
-
 struct Unk02036cfcV {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ struct Unk0202cd98C *mUnk_1c[4];
@@ -720,10 +712,6 @@ void CEnvEffMassEmitter::func_v8(u32 a1) {
         }
     }
 }
-
-struct Unk02038614Y;
-struct Unk02038614X;
-struct Unk02038614W;
 
 struct Unk020a4238 {
     /* 0 */ void (*mUnk_00)(void);

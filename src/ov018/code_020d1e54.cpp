@@ -10,10 +10,6 @@
 #include "main/code_020218b4.h"
 #include "main/code_0200148c.h"
 
-struct Unkov018_020d1e54Z {
-    /* 00 */ s32 mUnk_00[4];
-};
-
 struct R020d1e54 {
     s32 x, y, w, h;
 };

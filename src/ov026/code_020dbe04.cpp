@@ -121,17 +121,6 @@ struct Unk020b99f8_7 {
     /* 1d4 */ struct Unk020bcf34 *mUnk_1d4;
 };
 
-struct Unkov026_020dc0f8 {
-    /* 0000 */ struct Unkov026_020dc0f8B *mUnk_00;
-    /* 0004 */ u8 pad_04[0x2394];
-    /* 2398 */ struct Unk020b617c *mUnk_2398;
-};
-
-struct Unkov026_020dc0f8B {
-    /* 00 */ u8 pad_00[0x70];
-    /* 70 */ s32 (*mUnk_70)(...);
-};
-
 void CMultiPlayQuestSelectLeaderScene::func_v36() {
     s32 v1;
     struct Unk020b99f8_7 *v2;
@@ -143,18 +132,6 @@ void CMultiPlayQuestSelectLeaderScene::func_v36() {
     }
     ((UnkStruct_020422a4 *) v2)->func_02044990((void *) v1);
 }
-
-struct Unkov004_02281cccC_7 {
-    /* 00 */ u8 pad_00[0x1];
-};
-
-struct Unkov004_02281cccB_7 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ struct Unkov004_02281cccC_7 mUnk_10;
-    /* 11 */ u8 pad_11[0x3];
-};
 
 extern s8 data_020b99b6;
 

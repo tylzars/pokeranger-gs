@@ -1094,12 +1094,6 @@ struct Unk0202b27cY {
     /* c8 */ u8 mUnk_c8[0x4];
 };
 
-struct Unk0202b27cX {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 extern const struct Unk0209bdb8 data_0209bdb8[3];
 extern const struct Unk0209bdd8 data_0209bdd8[3];
 

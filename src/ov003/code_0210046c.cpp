@@ -1155,30 +1155,6 @@ struct Unk020c15a8_5 {
     /* 6bc */ s32 mUnk_6bc;
 };
 
-struct Unkov003_02100bfc {
-    /* 0000 */ struct Unkov003_02100bfcB *mUnk_00;
-    /* 0004 */ u8 pad_04[0xd20];
-    /* 0d24 */ u8 mUnk_d24[0xd0];
-    /* 0df4 */ struct Unkov003_02100bfcH *mUnk_df4;
-    /* 0df8 */ u8 pad_df8[0x10];
-    /* 0e08 */ u8 mUnk_e08[0x38];
-    /* 0e40 */ s32 mUnk_e40;
-    /* 0e44 */ u8 pad_e44[0x10];
-    /* 0e54 */ struct Unkov003_02100bfcI **mUnk_e54;
-    /* 0e58 */ struct Unkov003_02100bfcJ **mUnk_e58;
-    /* 0e5c */ struct Unkov003_02100bfcK **mUnk_e5c;
-    /* 0e60 */ u8 mUnk_e60[0x42c];
-    /* 128c */ u8 mUnk_128c[0xce4];
-    /* 1f70 */ u8 mUnk_1f70[0x60];
-    /* 1fd0 */ u8 mUnk_1fd0[0x258];
-    /* 2228 */ s32 mUnk_2228;
-    /* 222c */ u8 pad_222c[0x28];
-    /* 2254 */ s32 mUnk_2254[8];
-    /* 2274 */ s32 mUnk_2274;
-    /* 2278 */ u8 pad_2278[0x138];
-    /* 23b0 */ struct Unkov003_02100bfcL **mUnk_23b0;
-};
-
 struct Unk020b6468_9 {
     /* 000 */ struct Unk02025d04 *mUnk_00[32];
     /* 080 */ s32 mUnk_80[26];
@@ -1202,43 +1178,6 @@ struct Unkov003_02123148_6 {
     /* 00 */ struct Unkov003_02100a38 *mUnk_00;
     /* 04 */ u8 pad_04[0xc];
     /* 10 */ struct Unkov003_0211c94c *mUnk_10;
-};
-
-struct Unkov003_02100bfcB {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 (*mUnk_18)(...);
-};
-
-struct Unkov003_02100bfcH {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ s32 (*mUnk_24)(...);
-};
-
-struct Unkov003_02100bfcI {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
-struct Unkov003_02100bfcJ {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
-struct Unkov003_02100bfcK {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
-
-struct Unkov003_02100bfcL {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 (*mUnk_04)(...);
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
-struct Unkov003_02100bfcZ {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
 };
 
 void CSkyContext::func_v5() {

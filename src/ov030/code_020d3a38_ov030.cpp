@@ -303,31 +303,6 @@ void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
     mUnk_04 = 1;
 }
 
-struct Unk0203f0f0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk020b6d20 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x4];
-    /* 00c */ struct Unk0203f0f0 mUnk_0c[383];
-    /* c04 */ u8 pad_c04[0x4];
-    /* c08 */ u32 mUnk_c08;
-    /* c0c */ s32 mUnk_c0c;
-    /* c10 */ u8 pad_c10[0x4];
-    /* c14 */ u16 mUnk_c14;
-    /* c16 */ u8 pad_c16[0xe];
-    /* c24 */ s32 mUnk_c24;
-};
-
-struct Unkov030_020d4120Z {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
-};
-
 void CSignMemoOverwriteState::func_v1(struct Unkov030_020d05e0 *a1, s32 a2) {
     UnkStruct_020b61b0 *v1 = &data_020b61b0;
     s32 v2;

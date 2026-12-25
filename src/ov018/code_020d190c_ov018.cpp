@@ -7,10 +7,6 @@
 #include "main/code_0200910c.h"
 #include "main/code_02016d6c.h"
 
-struct Unkov018_020d190cZ {
-    /* 00 */ s32 mUnk_00[4];
-};
-
 struct E190c {
     s32 a;
     s32 b;

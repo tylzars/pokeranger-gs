@@ -40,63 +40,6 @@
 #include "ov002/code_020d4f3c.h"
 #include "main/code_02058300.h"
 
-struct Unkov002_02113de0Z {
-    /* 0000 */ s32 pad_00[2147];
-    /* 218c */ u8 mUnk_218c;
-};
-
-struct Unkov002_02113de0Y {
-    /* 00 */ s32 pad_00[29];
-    /* 74 */ s32 (*mUnk_74)(...);
-};
-
-struct Unkov002_02113de0X {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov002_02113de0W {
-    /* 0000 */ struct Unkov002_02113de0X *mUnk_00;
-    /* 0004 */ s32 pad_04[1988];
-    /* 1f14 */ s32 mUnk_1f14;
-};
-
-struct Unkov002_02113de0V {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ void *mUnk_10;
-    /* 14 */ struct Unkov002_02113de0W *mUnk_14;
-    /* 18 */ s32 pad_18[1];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unkov002_02113de0Y **mUnk_20;
-};
-
-struct Unkov002_02113de0_113 {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 pad_08[135];
-};
-
-struct Unkov002_02113de0_114 {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x21a];
-};
-
-struct Unkov002_02113de0_115 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[0x3];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unkov002_02113de0_116 {
-    /* 000 */ u8 pad_00[0x199];
-    /* 199 */ u8 mUnk_199;
-};
-
 extern u8 data_ov002_02120a18[];
 s32 func_ov002_020ea1a0(...);
 s32 func_02013ee8(...);
@@ -547,10 +490,6 @@ struct Unkov002_020ffae4_2 {
 };
 
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
-
-struct Unkov002_021145d0Z {
-    /* 00 */ s32 mUnk_00[12];
-};
 
 typedef s32 (*FN)(...);
 s32 func_02058300(...);

@@ -241,13 +241,6 @@ CNCGRFile::CNCGRFile() : mUnk_18(0) {}
 
 CNCGRFile::~CNCGRFile() {}
 
-struct Unk0200d2ac {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-};
-
 s32 CNCGRFile::func_v2() {
     if (((CNCGRFile *) mUnk_0c)->func_0200d218(&mUnk_18) != 0) {
         return 1;
@@ -291,15 +284,6 @@ s32 CNCLRFile::func_0200d31c(s32 *a1) {
 CNCLRFile::CNCLRFile() : mUnk_18(0) {}
 
 CNCLRFile::~CNCLRFile() {}
-
-struct Unk0200d3b0 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-};
 
 s32 CNCLRFile::func_v2() {
     DC_StoreRange((void *) mUnk_0c, mUnk_04);
@@ -362,13 +346,6 @@ CNSCRFile::CNSCRFile() : mUnk_18(0) {}
 
 CNSCRFile::~CNSCRFile() {}
 
-struct Unk0200d4f4 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-};
-
 s32 CNSCRFile::func_v2() {
     if ((s32) NNS_G2dGetUnpackedScreenData((NNSG2dBinaryFileHeader *) mUnk_0c, (NNSG2dBinaryBlockHeader **) &mUnk_18) !=
         0) {
@@ -396,13 +373,6 @@ s32 func_0200d540(struct Unk0200d540 *a0) {
 CNANRFile::CNANRFile() : mUnk_18(0) {}
 
 CNANRFile::~CNANRFile() {}
-
-struct Unk0200d5ac {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-};
 
 s32 CNANRFile::func_v2() {
     s32 v1;

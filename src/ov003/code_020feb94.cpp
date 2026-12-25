@@ -32,37 +32,6 @@ struct Unkov003_0211de04 data_ov003_0211de04;
 
 char data_ov003_0211c778[] = "TERM_END!\n";
 
-struct Unkov003_020feb94Z {
-    /* 00 */ s32 pad_00[10];
-    /* 28 */ s32 (*mUnk_28)(...);
-    /* 2c */ s32 (*mUnk_2c)(...);
-    /* 30 */ s32 pad_30[8];
-    /* 50 */ s32 (*mUnk_50)(...);
-};
-
-struct Unkov003_020feb94Y {
-    /* 000 */ struct Unkov003_020feb94Z *mUnk_00;
-    /* 004 */ s32 pad_04[7];
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ s32 pad_24[11];
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ s32 pad_54[29];
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ s32 pad_cc[78];
-    /* 204 */ CCommuIcon *mUnk_204;
-    /* 208 */ void *mUnk_208;
-    /* 20c */ s32 pad_20c[1];
-    /* 210 */ s32 mUnk_210;
-    /* 214 */ s32 mUnk_214;
-    /* 218 */ s32 pad_218[1];
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 mUnk_224;
-    /* 228 */ s32 pad_228[1];
-    /* 22c */ s32 mUnk_22c;
-};
-
-struct Unkov003_020feb94Y;
 struct Unkov003_020ff4b8Y;
 
 extern u8 data_ov003_0211e46c[];

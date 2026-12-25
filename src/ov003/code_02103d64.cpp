@@ -279,11 +279,6 @@ struct Unkov003_021041f8Y {
     /* 54 */ s32 (*mUnk_54)(...);
 };
 
-struct Unkov003_021041f8W {
-    /* 000 */ s32 pad_00[919];
-    /* e5c */ s32 mUnk_e5c;
-};
-
 s32 func_ov003_021041f8(struct Unkov003_021041f8Z *a0) {
     u16 v1 __attribute__((aligned(4)));
     s32 v2;
@@ -320,16 +315,6 @@ struct Unkov003_02104284Z {
 struct Unkov003_02104284Y {
     /* 00 */ s32 pad_00[21];
     /* 54 */ s32 (*mUnk_54)(...);
-};
-
-struct Unkov003_02104284X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov003_02104284W {
-    /* 000 */ s32 pad_00[919];
-    /* e5c */ s32 mUnk_e5c;
 };
 
 void func_ov003_02112160(s32 a0, s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5, s32 a6, s32 a7);
@@ -374,11 +359,6 @@ struct Unkov003_02104340Z {
 struct Unkov003_02104340X {
     /* 00 */ s32 pad_00[21];
     /* 54 */ s32 (*mUnk_54)(...);
-};
-
-struct Unkov003_02104340W {
-    /* 000 */ s32 pad_00[919];
-    /* e5c */ s32 mUnk_e5c;
 };
 
 s32 func_ov003_02104340(struct Unkov003_02104340Z *a0) {

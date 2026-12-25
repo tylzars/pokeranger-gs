@@ -138,19 +138,8 @@ s32 CSkyToFieldScene::func_v2() {
     return 1;
 }
 
-struct Unk0206149cW {
-    /* 00 */ s32 pad_00[7];
-    /* 1c */ u16 mUnk_1c;
-};
-
 extern s32 data_020a8c90[];
 s32 func_0203f478(...);
-
-struct Unk02009064_3 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_3 *mUnk_28;
-    /* 2c */ struct Unk02009064_3 *mUnk_2c;
-};
 
 static inline s32 func_02061940_inline(s32 a) {
     switch (a) {
@@ -321,57 +310,6 @@ void CMultiPlayMenuScene::func_v10() {
     func_v22();
     mUnk_23a8 = 1;
 }
-
-struct Unk02017d5cD_2 {
-    /* 00 */ u8 pad_00[0x78];
-};
-
-struct Unk02017d5cE_2 {
-    /* 00 */ u8 pad_00[0x78];
-};
-
-struct Unk02017d5c_2 {
-    /* 000 */ u8 mUnk_00[0x4];
-    /* 004 */ struct Unk02017d5cH **mUnk_04;
-    /* 008 */ struct Unk02017d5cD_2 mUnk_08;
-    /* 080 */ u8 pad_80[0x348];
-    /* 3c8 */ s32 mUnk_3c8;
-    /* 3cc */ s32 mUnk_3cc;
-    /* 3d0 */ s32 mUnk_3d0;
-    /* 3d4 */ s32 mUnk_3d4;
-    /* 3d8 */ struct Unk02017d5cE_2 mUnk_3d8;
-    /* 450 */ u8 pad_450[0xb88];
-    /* fd8 */ u32 mUnk_fd8;
-    /* fdc */ s32 *mUnk_fdc;
-    /* fe0 */ s32 mUnk_fe0;
-    /* fe4 */ u8 pad_fe4[0x90];
-};
-
-struct Unk020161dc_2 {
-    /* 0000 */ u8 pad_00[0x274];
-    /* 0274 */ s32 mUnk_274;
-    /* 0278 */ s32 mUnk_278;
-    /* 027c */ struct Unk02017d5c_2 mUnk_27c;
-    /* 12f0 */ u8 pad_12f0[0x1074];
-    /* 2364 */ s32 mUnk_2364;
-    /* 2368 */ u8 mUnk_2368[0x4];
-    /* 236c */ s32 (*mUnk_236c)(...);
-    /* 2370 */ s32 (*mUnk_2370)(...);
-    /* 2374 */ s32 (*mUnk_2374)(...);
-};
-
-struct Unk02061ef8_2 {
-    /* 0000 */ struct Unk02061ef8B *mUnk_00;
-    /* 0004 */ u8 pad_04[0xc];
-    /* 0010 */ struct Unk020161dc_2 mUnk_10;
-    /* 2388 */ u8 pad_2388[0x10];
-    /* 2398 */ struct Unk02009064_3 *mUnk_2398;
-};
-
-struct Unk02061ef8B {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ s32 (*mUnk_5c)(...);
-};
 
 void CMultiPlayMenuScene::func_v12() {
     func_02017d5c((struct Unk02017d5cU_2 *) &mUnk_10);

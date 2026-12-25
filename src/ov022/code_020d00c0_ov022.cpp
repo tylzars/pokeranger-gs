@@ -34,12 +34,6 @@ u8 data_ov022_020d0c50[48] = {0x42, 0x6f, 0x73, 0x73, 0x50, 0x72, 0x6f, 0x64, 0x
 
 CBossProduceScene::~CBossProduceScene() {}
 
-struct Unk02009064_8 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_8 *mUnk_28;
-    /* 2c */ struct Unk02009064_8 *mUnk_2c;
-};
-
 struct Unk02002d14_2 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ struct Unk02002d14B *mUnk_04;
@@ -802,13 +796,6 @@ struct Unkov022_020d03e8 {
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ u8 mUnk_28[0x4];
-};
-
-struct Unk02074914_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
 };
 
 struct Unk020b61b0_6 {

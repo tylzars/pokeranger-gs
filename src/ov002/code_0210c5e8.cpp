@@ -269,12 +269,6 @@ struct Unk020127bc_2 {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk02009064_11 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_11 *mUnk_28;
-    /* 2c */ struct Unk02009064_11 *mUnk_2c;
-};
-
 struct Unk020127bc_2 *func_ov002_0210cd5c(struct Unk020127bc_2 *a0) {
     func_020127bc((struct Unk020127bc_4 *) a0);
     func_0200119c(a0);

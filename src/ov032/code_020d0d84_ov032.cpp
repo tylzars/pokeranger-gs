@@ -169,30 +169,6 @@ void CDownloadMissionEndScene::func_v7(s32 a1) {
     func_0201d6b4((struct Unk0201d6b4 *) ((s32) &data_020b4da4));
 }
 
-struct Unk020b6208_3 {
-    /* 000 */ u8 pad_00[0x248];
-    /* 248 */ s32 mUnk_248;
-};
-
-struct Unk020bd358_2 {
-    /* 00 */ struct Unk0205ec58 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unk020b61b0_7 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 struct Unkov032_020d12d0Z {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -240,11 +216,5 @@ void CDownloadMissionEndScene::func_v9() {
     *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | 0x100;
     func_02009e60(sp20);
 }
-
-struct Unk02009064_10 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_10 *mUnk_28;
-    /* 2c */ struct Unk02009064_10 *mUnk_2c;
-};
 
 CDownloadMissionEndScene::~CDownloadMissionEndScene() {}

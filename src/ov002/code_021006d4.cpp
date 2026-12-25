@@ -1253,11 +1253,6 @@ s32 func_ov002_02101068(struct Unkov002_02101068 *a0) {
     return a0->mUnk_870 == 9;
 }
 
-struct Unkov002_021260f0_2 {
-    /* 00 */ u8 pad_00[0x38];
-    /* 38 */ s32 mUnk_38;
-};
-
 struct Unkov002_020f6cf8 {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 (*mUnk_08)(...);

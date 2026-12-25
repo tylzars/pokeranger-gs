@@ -192,11 +192,6 @@ struct Unkov009_020d168cZ {
     /* 25a4 */ s32 mUnk_25a4;
 };
 
-struct Unkov009_020d168cY {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-};
-
 void func_ov009_020d168c(struct Unkov009_020d168cZ *a0) {
     UnkStruct_020b617c *v1;
 

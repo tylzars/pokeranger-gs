@@ -1030,14 +1030,6 @@ struct Unk020b617c_15 {
     /* 2df0 */ s32 mUnk_2df0;
 };
 
-struct Unkov002_020f56b0B {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
 extern s32 data_ov002_02123c90[];
 
 s32 CFieldTargetObjectTreasureEffect::func_v33(s32 a1) {
@@ -1124,11 +1116,6 @@ struct Unkov002_020f5834B {
     /* 0000 */ struct Unkov002_020f5834E *mUnk_00;
     /* 0004 */ u8 pad_04[0x1ffc];
     /* 2000 */ struct Unkov002_020f5834F mUnk_2000;
-};
-
-struct Unk0202208c_5 {
-    /* 000 */ u8 pad_00[0x159];
-    /* 159 */ u8 mUnk_159;
 };
 
 struct Unkov002_020f5834C {
@@ -1604,19 +1591,9 @@ void CFieldTargetObjectFallVertical::func_v3() {
     CFieldTargetObject::func_v3();
 }
 
-struct Unkov002_020f6180B {
-    /* 00 */ u8 pad_00[0xd4];
-    /* d4 */ s32 (*mUnk_d4)(...);
-};
-
 void CFieldTargetObjectFallVertical::func_v39() {
     func_v53(0, -1);
 }
-
-struct Unkov002_020f619cB {
-    /* 00 */ u8 pad_00[0xd4];
-    /* d4 */ s32 (*mUnk_d4)(...);
-};
 
 void CFieldTargetObjectFallVertical::func_v40() {
     func_v53(0, -1);

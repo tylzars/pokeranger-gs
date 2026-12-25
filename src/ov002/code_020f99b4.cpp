@@ -1400,22 +1400,6 @@ struct Unk02010668_4 {
     /* 2c */ struct Unk02010668_4 *mUnk_2c;
 };
 
-struct Unkov002_020e8f80 {
-    /* 000 */ struct Unkov002_020f9e9c *mUnk_00;
-    /* 004 */ u8 pad_04[0x800];
-    /* 804 */ struct Unkov002_020e8fa8B *mUnk_804;
-};
-
-struct Unkov002_020f9e9c {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ u8 pad_1c[0x8];
-    /* 24 */ s32 (*mUnk_24)(...);
-    /* 28 */ u8 pad_28[0x6c];
-    /* 94 */ s32 (*mUnk_94)(...);
-};
-
 struct Unkov002_020f9e9cZ {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

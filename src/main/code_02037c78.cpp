@@ -289,12 +289,6 @@ struct Unk02038614W {
     /* 9c */ u16 mUnk_9c;
 };
 
-struct Unk02038614V {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 static inline BOOL func_02038614_inline(struct Unk02038614W *a) {
     return a->mUnk_4d - 1 == a->mUnk_4c;
 }

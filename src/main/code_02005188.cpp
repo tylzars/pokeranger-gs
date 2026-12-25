@@ -190,20 +190,6 @@ CBackup::CBackup() {
 
 CBackup::~CBackup() {}
 
-struct Unk02005768 {
-    /* 00 */ struct Unk02005768B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk02005768B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
 s32 CBackup::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
     s32 p2 = (s32) a2;
     s32 v1;
@@ -240,20 +226,6 @@ s32 CBackup::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
     }
     return v4;
 }
-
-struct Unk020058a0 {
-    /* 00 */ struct Unk020058a0B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk020058a0B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
 
 s32 CBackup::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
     s32 p2 = (s32) a2;
@@ -333,21 +305,6 @@ s32 CBackupSync::func_v2() {
     CBackupBase::func_v2();
 }
 
-struct Unk02005ac4 {
-    /* 00 */ struct Unk02005ac4B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk02005ac4B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
-
 s32 CBackupSync::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
     s32 p2 = (s32) a2;
     if (mUnk_04 == 0 && func_v2() == 0) {
@@ -362,21 +319,6 @@ s32 CBackupSync::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
     mUnk_10 = a3;
     return 1;
 }
-
-struct Unk02005b28 {
-    /* 00 */ struct Unk02005b28B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk02005b28B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 (*mUnk_08)(...);
-};
 
 s32 CBackupSync::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
     s32 p2 = (s32) a2;

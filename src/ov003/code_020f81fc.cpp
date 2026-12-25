@@ -470,14 +470,6 @@ void CCaptureActor::func_v3() {
     CActor::func_v3();
 }
 
-struct Unkov003_020f8bf8 {
-    /* 000 */ u8 pad_00[0x1d4];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-};
-
 struct Unkov003_020f8bf8B_2 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -511,14 +503,6 @@ s32 CCaptureActor::func_v22(void *a1) {
     return v3;
 }
 
-struct Unkov003_020f8c98 {
-    /* 000 */ u8 pad_00[0x1d4];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-};
-
 struct Unkov003_020f8c98B_2 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -551,14 +535,6 @@ s32 CCaptureActor::func_v23(void *a1) {
     return v3;
 }
 
-struct Unkov003_020f8d30 {
-    /* 000 */ u8 pad_00[0x1d4];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-};
-
 struct Unkov003_020f8d30Z : public Unk020031ac {
     Unkov003_020f8d30Z(const Unk020031ac &a1) : Unk020031ac(a1) {}
 
@@ -574,20 +550,6 @@ s32 CCaptureActor::func_v24(void *a1, s32 a2) {
     sp0.mUnk_08 = mUnk_1dc + a2;
     return func_02003be4((void *) p1, (struct Unk02003a90_2 *) &sp0);
 }
-
-struct Unkov003_020f8d80 {
-    /* 000 */ u8 pad_00[0x1d4];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-};
-
-struct Unkov003_020f8d80Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
 
 s32 CCaptureActor::func_v25(void *a1, void *a2, s32 a3) {
     s32 p1 = (s32) a1;
@@ -613,11 +575,6 @@ struct Unkov003_020f8dd4 {
 struct Unkov003_020f8dd4B {
     /* 00 */ u8 pad_00[0x2c];
     /* 2c */ s32 (*mUnk_2c)(...);
-};
-
-struct Unkov003_020f8dd4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
 };
 
 void func_ov003_020f8dd4(struct Unkov003_020f8dd4 *a0, s32 a1, s32 a2) {

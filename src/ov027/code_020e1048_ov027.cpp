@@ -113,30 +113,6 @@ void func_ov027_020e1350(struct Unkov027_020dec64 *a0, struct Unkov027_020e16e0 
     func_ov027_020e13f0(a0, a1, a2, Unkov027_020dfe50C());
 }
 
-struct Unkov027_020e169c_2 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-};
-
-struct Unkov027_020e13f0Z {
-    /* 00 */ s32 pad_00[4];
-};
-
-struct Unkov027_020e13f0Y {
-    /* 00 */ struct Unkov027_020e13f0Z mUnk_00;
-};
-
-struct Unkov027_020e13f0X {
-    /* 00 */ struct Unkov027_020e13f0Z mUnk_00;
-    /* 10 */ s32 pad_10[1];
-};
-
-struct Unkov027_020e13f0W {
-    /* 00 */ struct Unkov027_020e13f0Z mUnk_00;
-};
-
 static inline const s32 &func_ov027_020e13f0_inline(const s32 &a, const s32 &b) {
     return a < b ? a : b;
 }

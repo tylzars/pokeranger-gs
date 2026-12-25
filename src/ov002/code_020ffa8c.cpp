@@ -192,25 +192,6 @@ void CFieldWildPokemonManage::func_v3() {
     }
 }
 
-struct Unkov002_02100188Z_j {
-    /* 00 */ s32 pad_00[15];
-    /* 3c */ s32 (*mUnk_3c)(...);
-    /* 40 */ s32 (*mUnk_40)(...);
-};
-
-struct Unkov002_02100188Y_j {
-    /* 000 */ struct Unkov002_02100188Z_j *mUnk_00;
-    /* 004 */ s32 pad_04[78];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 pad_140[38];
-    /* 1d8 */ u8 mUnk_1d8[0x61c];
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ s32 pad_7f8[13];
-    /* 82c */ s32 mUnk_82c;
-    /* 830 */ s32 pad_830[6];
-    /* 848 */ s32 mUnk_848;
-};
-
 struct Unkov002_020fffb4_j {
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ s32 mUnk_0c;
@@ -299,27 +280,6 @@ CFieldPlayer::CFieldPlayer()
     mUnk_880 = 0;
     mUnk_824 = 0;
 }
-
-struct Unkov002_020fffb4 {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u8 pad_10[0xc];
-    /* 01c */ s32 *mUnk_1c;
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x5b8];
-    /* 5e0 */ u8 mUnk_5e0[0x1c];
-    /* 5fc */ struct Unk02010668_5 *mUnk_5fc;
-    /* 600 */ u8 pad_600[0x208];
-    /* 808 */ u8 mUnk_808[0x1c];
-    /* 824 */ struct Unk02010668_5 *mUnk_824;
-    /* 828 */ u8 pad_828[0x8];
-    /* 830 */ s32 mUnk_830;
-    /* 834 */ u8 pad_834[0x8];
-    /* 83c */ s8 mUnk_83c;
-    /* 83d */ u8 pad_83d[0x43];
-    /* 880 */ s32 mUnk_880;
-};
 
 static inline s32 func_ov002_020fffb4_inline(s32 a) {
     return !a;

@@ -28,11 +28,6 @@ struct Unkov020_020d1214Z {
     /* 23f4 */ s32 mUnk_23f4;
 };
 
-struct Unkov020_020d1214Y {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-};
-
 void func_ov020_020d1214(struct Unkov020_020d1214Z *a0) {
     void *v1;
     s32 v2;

@@ -144,12 +144,6 @@ void CSkyUpperFreeFlight::func_v4() {
     } while (v1 < 7);
 }
 
-struct Unkov003_02123148_11 {
-    /* 00 */ struct Unkov003_02100a38 *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ struct Unkov003_0211c94c *mUnk_10;
-};
-
 struct Unkov003_02113100E {
     u8 pad[0x94];
 };

@@ -191,16 +191,6 @@ void CSkyObjMessage::func_ov003_02115eac(struct Unkov003_02106bbc_108 *a1, s32 a
     func_020139a0((struct Unk020139a0 *) &mUnk_b0, (struct Unk020139a0B *) (&b0), a2);
 }
 
-struct Unk02008fb8B_3 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u8 mUnk_08[0x1c];
-};
-
-struct Unk020aa750_3 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 s32 func_ov003_02115ef0(struct Unkov003_02115bac_3 *a0, s32 a1) {
     s32 v1;
 

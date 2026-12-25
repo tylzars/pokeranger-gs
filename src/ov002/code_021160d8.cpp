@@ -88,20 +88,6 @@ s32 func_ov002_02116170(CCommuWaitingRoomState *a0, UnkStruct_020422a4 *a1) {
     return 0;
 }
 
-struct Unk020b61b0_6 {
-    /* 00 */ struct Unk0200da20 *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x1c];
-    /* 40 */ s32 mUnk_40;
-};
-
 void func_ov002_02116240(CCommuWaitingRoomState *a0, s32 a1) {
     data_020b61b0.func_02022538(0, 0x1e, 1);
     data_020b61b0.func_02022538(1, 0x1e, 1);
@@ -344,23 +330,6 @@ void CReleaseScene::func_v9() {
     func_02009db0(((s32 *) &data_020aa7a0));
     func_0205f6dc((s32) &mUnk_23ec);
 }
-
-struct Unkov002_02116704Z {
-    /* 00 */ s32 pad_00[1];
-};
-
-struct Unkov002_02116704Y {
-    /* 0000 */ struct Unkov002_02116704Z mUnk_00[4];
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
-    /* 0024 */ s32 pad_24[16];
-    /* 0064 */ u8 mUnk_64[0x2388];
-    /* 23ec */ u8 mUnk_23ec[0x190];
-    /* 257c */ u8 mUnk_257c[0x4];
-};
 
 struct Unkov002_02116704U {
     /* 00 */ u8 mUnk_00;

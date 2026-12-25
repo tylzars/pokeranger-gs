@@ -637,12 +637,6 @@ CAnimatedTimeCounter::~CAnimatedTimeCounter() {
     }
 }
 
-struct Unk02009064_74 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_74 *mUnk_28;
-    /* 2c */ struct Unk02009064_74 *mUnk_2c;
-};
-
 void CAnimatedTimeCounter::func_ov026_020d133c() {
     s32 v1;
     s32 v2;

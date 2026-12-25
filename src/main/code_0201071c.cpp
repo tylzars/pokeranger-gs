@@ -146,15 +146,6 @@ struct Unk0200fe58C_2 {
     /* 0c */ s32 *mUnk_0c;
 };
 
-struct Unk020ab4a0_4 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-};
-
 struct Unk0201071cB_4 {
     /* 00 */ u8 pad_00[0x2c];
     /* 2c */ s32 (*mUnk_2c)(...);
@@ -220,8 +211,8 @@ void CActor::func_v3() {
         v8 = (Unk0201071cZ *) (((CActor *) a0)->func_v11());
         v10 = v8->mUnk_00 + a0->mUnk_44 >> 0xc;
         v9 = v8->mUnk_04 + a0->mUnk_48 - (a0->mUnk_f4 + a0->mUnk_f8 + func_0201071c_inline(a0));
-        func_02011598((Unk02011598Y *) &a0->mUnk_148, (s32) v10, (s32) (v9 >> 0xc),
-                      (s32) (((CActor *) a0)->func_v21()), (s32) v6, (s32) v7, (s32) a0->mUnk_144);
+        func_02011598((Unk02011598Y *) &a0->mUnk_148, (s32) v10, (s32) (v9 >> 0xc), (s32) (((CActor *) a0)->func_v21()),
+                      (s32) v6, (s32) v7, (s32) a0->mUnk_144);
         v11 = a0->mUnk_13c;
         v12 = a0->mUnk_68;
         if (v11 < 0x1f) {

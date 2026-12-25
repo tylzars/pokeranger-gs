@@ -948,30 +948,12 @@ void CRetryScene::func_v10() {
     a0->mUnk_18 = 0;
 }
 
-struct Unk02009064_7 {
-    /* 00 */ u8 pad_00[0x28];
-    /* 28 */ struct Unk02009064_7 *mUnk_28;
-    /* 2c */ struct Unk02009064_7 *mUnk_2c;
-};
-
 void CRetryScene::func_v12() {
     func_0201da34((s32) ((u8 *) &data_020b4da4));
     func_02009094(&data_020aa770);
     func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_5 *) &data_020b61b0), 0);
     func_020225a0((struct Unk02022414 *) ((struct Unk020b61b0_5 *) &data_020b61b0), 1);
 }
-
-struct Unk020b6208_2 {
-    /* 000 */ u8 pad_00[0x248];
-    /* 248 */ s32 mUnk_248;
-};
-
-struct Unkov033_020d0298Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
 
 void CRetryScene::func_v3() {
     func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);

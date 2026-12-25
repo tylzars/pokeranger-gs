@@ -87,23 +87,6 @@ void CWaterPlayer::func_v2(s32 a1) {
     }
 }
 
-struct Unkov023_020d6990 {
-    /* 000 */ u8 pad_00[0x1d8];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0x164];
-    /* 340 */ CActorIcon mUnk_340;
-    /* 718 */ u8 pad_718[0x28];
-    /* 740 */ struct Unkov023_020d6990C *mUnk_740;
-    /* 744 */ s32 mUnk_744;
-    /* 748 */ u8 pad_748[0x1d0];
-    /* 918 */ u8 mUnk_918[0x4];
-};
-
-struct Unkov023_020d6990C {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 (*mUnk_0c)(...);
-};
-
 void CWaterPlayer::func_v3() {
     CWaterActor::func_v3();
     if ((mUnk_1d8 & 0x8000000) != 0) {
@@ -225,82 +208,6 @@ struct Unkov023_020d8124_2 {
     /* 140 */ u8 pad_140[0x4];
     /* 144 */ s32 mUnk_144;
     /* 148 */ struct Unkov023_020d8124B_2 mUnk_148;
-};
-
-struct Unk020114d4_30 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x1];
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 pad_2c[0xe];
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u8 pad_40[0x40];
-    /* 80 */ u8 mUnk_80;
-    /* 81 */ u8 pad_81[0x2];
-    /* 83 */ u8 mUnk_83;
-    /* 84 */ u16 mUnk_84;
-    /* 86 */ u8 pad_86[0x2];
-};
-
-struct Unkov023_020d75f4 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unkov023_020d75f4B *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-};
-
-struct Unkov023_020d6758 {
-    /* 000 */ struct Unkov023_020d6a74 *mUnk_00;
-    /* 004 */ u8 pad_04[0xac];
-    /* 0b0 */ s32 mUnk_b0;
-    /* 0b4 */ u8 pad_b4[0x10];
-    /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ s32 mUnk_c8;
-    /* 0cc */ u8 pad_cc[0x28];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ u8 pad_fc[0x40];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x8];
-    /* 148 */ struct Unk020114d4_30 mUnk_148;
-    /* 1d0 */ u8 pad_1d0[0x8];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ u8 pad_1e4[0x4];
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ u8 pad_1f0[0x14c];
-    /* 33c */ s32 mUnk_33c;
-    /* 340 */ s32 *mUnk_340;
-    /* 344 */ u8 pad_344[0x3d4];
-    /* 718 */ s32 mUnk_718;
-    /* 71c */ s32 mUnk_71c;
-    /* 720 */ u8 pad_720[0x4];
-    /* 724 */ s32 mUnk_724;
-    /* 728 */ u16 mUnk_728;
-    /* 72a */ u8 pad_72a[0xa];
-    /* 734 */ s32 mUnk_734;
-    /* 738 */ s32 mUnk_738;
-    /* 73c */ s32 mUnk_73c;
-    /* 740 */ struct Unkov023_020d6758E *mUnk_740;
-    /* 744 */ s32 mUnk_744;
-    /* 748 */ u8 pad_748[0x1c];
-    /* 764 */ s32 mUnk_764;
-    /* 768 */ u8 pad_768[0x1ac];
-    /* 914 */ s32 mUnk_914;
-    /* 918 */ struct Unkov023_020d75f4 mUnk_918;
-    /* 944 */ u8 pad_944[0xc];
-    /* 950 */ s32 mUnk_950;
 };
 
 // non-matching: regs, order

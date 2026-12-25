@@ -22,10 +22,6 @@ void CFieldGetoffPokemonState::func_v3() {}
 
 CFieldGetoffPokemonState::~CFieldGetoffPokemonState() {}
 
-struct Unkov002_020e16a4Z {
-    /* 00 */ s32 pad_00[1];
-};
-
 struct Unkov002_020e16a4X {
     /* 00 */ s32 pad_00[11];
     /* 2c */ s32 (*mUnk_2c)(...);
@@ -51,18 +47,6 @@ struct Unkov002_020e16a4V {
     /* 1f64 */ s32 mUnk_1f64;
     /* 1f68 */ s32 pad_1f68[145];
     /* 21ac */ s32 mUnk_21ac;
-};
-
-struct Unkov002_020e16a4U {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-struct Unkov002_020e16a4T {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
 };
 
 struct P020e16a4 {

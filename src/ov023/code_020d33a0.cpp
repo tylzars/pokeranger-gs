@@ -383,44 +383,6 @@ void CWaterEnemyObject::func_ov023_020d3bcc() {
     mUnk_b0.func_ov025_020d1a34_inline(&v1);
 }
 
-struct Unkov023_020d5ca0_11 {
-    /* 000 */ u8 mUnk_00[0x10];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 mUnk_20[0x2c];
-    /* 04c */ s32 mUnk_4c;
-    /* 050 */ u8 pad_50[0xc0];
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
-    /* 11c */ s32 mUnk_11c;
-};
-
-struct Unk0204f71cB_11 {
-    /* 000 */ struct Unk0204f71cC *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x2];
-    /* 00a */ u8 mUnk_0a;
-    /* 00b */ u8 pad_0b[0x19];
-    /* 024 */ u8 mUnk_24[0x14];
-    /* 038 */ struct Unkov023_020d5ca0_11 mUnk_38;
-    /* 158 */ u8 pad_158[0x7c];
-};
-
-struct Unk0204f71c_11 {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ struct Unk0204f71cB_11 mUnk_04;
-};
-
-struct Unkov023_020d3c68 {
-    /* 000 */ u8 pad_00[0x1d8];
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ u8 pad_1dc[0x160];
-    /* 33c */ struct Unk0204f71c_11 mUnk_33c;
-};
-
 void CWaterEnemyObject::func_v3() {
     if ((mUnk_1d8 & 0x2000000) == 0) {
         func_0204f71c((CActorIcon *) &mUnk_33c);
@@ -887,20 +849,6 @@ struct Unk020108b8_7 {
     /* 3bb4 */ s32 mUnk_3bb4;
     /* 3bb8 */ u8 pad_3bb8[0x43c];
     /* 3ff4 */ struct Unk020b617c *mUnk_3ff4;
-};
-
-struct Unkov023_020da470_2 {
-    /* 000 */ u8 pad_00[0x854];
-    /* 854 */ s32 mUnk_854;
-    /* 858 */ u8 pad_858[0x8];
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ struct Unk020c15a8 *mUnk_864;
-    /* 868 */ struct Unk020c15a8 *mUnk_868;
-    /* 86c */ struct Unkov023_020d2220B *mUnk_86c;
-    /* 870 */ u8 pad_870[0x260];
-    /* ad0 */ s32 mUnk_ad0;
-    /* ad4 */ s32 mUnk_ad4;
-    /* ad8 */ s32 mUnk_ad8;
 };
 
 struct Unk02010b3cB_3 {
