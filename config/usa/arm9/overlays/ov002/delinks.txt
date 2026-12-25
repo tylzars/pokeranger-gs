@@ -325,11 +325,11 @@ src/ov002/code_0210132c.cpp:
 
 // provisional: file name and boundaries
 src/ov002/code_02105590.cpp:
-    .text       start:0x02105590 end:0x02106254
+    .text       start:0x02105590 end:0x021061a4
 
 // provisional: file name and boundaries
 src/ov002/code_02106254.cpp:
-    .text       start:0x02106254 end:0x02108724
+    .text       start:0x021061a4 end:0x02108724
     .data       start:0x021247b4 end:0x021247f4
 
 // provisional: file name and boundaries

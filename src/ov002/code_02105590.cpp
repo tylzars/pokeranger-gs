@@ -1875,24 +1875,3 @@ void func_ov002_02106158(struct Unk020108b8_7 *a0, s32 a1, s32 a2, s16 a3, s16 a
     }
     a0->mUnk_804 = 0;
 }
-
-static inline BOOL func_ov002_021061a4_inline(s32 a, s32 b, s32 c, s32 d, const struct Unk020031ac &e) {
-    if (e.mUnk_00 >= a && e.mUnk_00 < a + c && e.mUnk_04 >= b && e.mUnk_04 < b + d) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
-s32 CFieldNpc::func_v0(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    func_v11();
-    v1 = func_v11()->mUnk_00 + (mUnk_7fc << 0xc);
-    v2 = func_v11()->mUnk_04 + (mUnk_7fe << 0xc);
-    v3 = mUnk_800 << 0xc;
-    v4 = mUnk_802 << 0xc;
-    return func_ov002_021061a4_inline(v1, v2, v3, v4, Unk020031acB(a1, a2));
-}
