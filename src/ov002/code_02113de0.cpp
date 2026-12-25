@@ -365,8 +365,8 @@ void CCommuWaitingRoom::func_v10() {
     b->func_ov002_020d3f9c();
     mUnk_20 = data_020b99f8;
     data_020b974c.mUnk_199 = 1;
-    mUnk_14 = (struct Unkov002_020d5d8cZ *) data_ov002_021260e0;
-    mUnk_10 = data_ov002_0212cf00;
+    mUnk_14 = data_ov002_021260e0;
+    mUnk_10 = (CFieldState *) data_ov002_0212cf00;
     ((CFieldContext *) mUnk_14)->mUnk_1f14 = 26;
     Unk02113de0 a;
     MIi_CpuClearFast(0, &a, sizeof(a));

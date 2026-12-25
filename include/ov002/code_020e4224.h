@@ -34,7 +34,8 @@ public:
 
 struct Unkov002_020e4224Z {
     /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x4];
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mUnk_04;
 };
 
 struct Unkov002_020f7764Z {

@@ -120,7 +120,8 @@ public:
     /* 062 */ u8 pad_62[0xa];
     /* 06c */ u8 mUnk_6c;
     /* 06d */ u8 mUnk_6d;
-    /* 06e */ u8 pad_6e[0x6];
+    /* 06e */ u16 mUnk_6e;
+    /* 070 */ u8 pad_70[0x4];
     /* 074 */ s32 mUnk_74;
     /* 078 */ s32 mUnk_78;
     /* 07c */ s32 mUnk_7c;

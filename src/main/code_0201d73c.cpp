@@ -24,27 +24,27 @@ u8 data_020a2eb4[16] = "LoadYesNoButton";
 u8 data_020a2ec4[20] = "LoadReleaseButton";
 
 void UnkStruct_020b4da4::func_0201d73c(s32 a1) {
-    func_020089f0((struct Unk020089f0 *) mUnk_98, a1);
-    func_020089f0((struct Unk020089f0 *) mUnk_1a0, a1);
-    func_020089f0((struct Unk020089f0 *) mUnk_2a8, a1);
+    func_020089f0((struct Unk020089f0 *) &mUnk_98[0], a1);
+    func_020089f0((struct Unk020089f0 *) &mUnk_98[1], a1);
+    func_020089f0((struct Unk020089f0 *) &mUnk_98[2], a1);
 }
 
 void UnkStruct_020b4da4::func_0201d76c() {
-    func_02008a08((struct Unk02007b08 *) mUnk_98);
-    func_02008a08((struct Unk02007b08 *) mUnk_1a0);
-    func_02008a08((struct Unk02007b08 *) mUnk_2a8);
+    func_02008a08(&mUnk_98[0]);
+    func_02008a08(&mUnk_98[1]);
+    func_02008a08(&mUnk_98[2]);
 }
 
 void UnkStruct_020b4da4::func_0201d790(s32 a1) {
-    func_02008a1c((struct Unk02008a1c *) mUnk_98, a1);
-    func_02008a1c((struct Unk02008a1c *) mUnk_1a0, a1);
-    func_02008a1c((struct Unk02008a1c *) mUnk_2a8, a1);
+    func_02008a1c((struct Unk02008a1c *) &mUnk_98[0], a1);
+    func_02008a1c((struct Unk02008a1c *) &mUnk_98[1], a1);
+    func_02008a1c((struct Unk02008a1c *) &mUnk_98[2], a1);
 }
 
 void UnkStruct_020b4da4::func_0201d7c0() {
-    func_02008a34((struct Unk02007b08 *) mUnk_98);
-    func_02008a34((struct Unk02007b08 *) mUnk_1a0);
-    func_02008a34((struct Unk02007b08 *) mUnk_2a8);
+    func_02008a34(&mUnk_98[0]);
+    func_02008a34(&mUnk_98[1]);
+    func_02008a34(&mUnk_98[2]);
 }
 
 extern u8 data_020a2e78[];
@@ -503,9 +503,9 @@ void func_0201de40(struct Unk02006d08_2 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16
 }
 
 void func_0201df04(UnkStruct_020b4da4 *a0, struct Unk02026704Y *a1, s32 a2) {
-    func_02008c84((struct Unk02008c84 *) a0->mUnk_98, (s32) a1, a2);
-    func_02008c84((struct Unk02008c84 *) a0->mUnk_1a0, (s32) a1, a2);
-    func_02008c84((struct Unk02008c84 *) a0->mUnk_2a8, (s32) a1, a2);
+    func_02008c84((struct Unk02008c84 *) &a0->mUnk_98[0], (s32) a1, a2);
+    func_02008c84((struct Unk02008c84 *) &a0->mUnk_98[1], (s32) a1, a2);
+    func_02008c84((struct Unk02008c84 *) &a0->mUnk_98[2], (s32) a1, a2);
 }
 
 struct Unk0201df40 {

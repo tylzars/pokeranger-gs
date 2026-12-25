@@ -303,7 +303,7 @@ void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
     v1->mUnk_10c = 0;
 }
 
-void CFieldNormalStateBase::func_v5(s32 a1) {
+void CFieldNormalStateBase::func_v5(CFieldContext *a1, s32 a2) {
     s32 v1;
 
     v1 = (*(s32 *) ((u8 *) this + 0x4));
@@ -311,7 +311,7 @@ void CFieldNormalStateBase::func_v5(s32 a1) {
         return;
     }
     func_ov002_02101680(v1);
-    func_ov002_02101b8c((*(s32 *) ((u8 *) this + 0x4)), a1);
+    func_ov002_02101b8c((*(s32 *) ((u8 *) this + 0x4)), (s32) a1);
 }
 
 struct Unkov002_020db4bcZ {
@@ -811,7 +811,7 @@ struct Unkov002_020db7fcY {
 
 extern u8 data_ov002_02120ea4[];
 
-void CFieldNormalState::func_v2(CFieldContext *a1) {
+void CFieldNormalState::func_v2(CFieldContext *a1, s32 a2) {
     struct Unkov002_020db7fcY *p1 = (struct Unkov002_020db7fcY *) a1;
     struct Unkov002_020db7fcY *v1 __attribute__((aligned(4)));
     s32 v2;

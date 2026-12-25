@@ -131,13 +131,13 @@ struct Unkov002_020d85e8Y {
 typedef s32 (*FN)(...);
 
 void func_ov002_020d85e8(struct Unkov002_020d85e8Z *a0, s32 a1) {
-    FN **v1;
+    CBinaryFileLoadManage *v1;
     struct Unkov002_020d85e8Y *v2;
 
     a0->mUnk_22b0 = a1;
-    v1 = (*(FN ***) &data_020aa2d4);
+    v1 = data_020aa2d4;
     v2 = (struct Unkov002_020d85e8Y *) func_0205f364((void *) ((u8 *) &data_020bd3f4), a1);
-    ((UnkVirtuals *) v1)->func_v0(a0->mUnk_1fd0, v2->mUnk_02 + 0x47d, a0->mUnk_2370, 0);
+    v1->func_v0(a0->mUnk_1fd0, v2->mUnk_02 + 0x47d, a0->mUnk_2370, 0);
     func_0200925c((struct Unk020bd31c *) a0->mUnk_2378, v2->mUnk_03 + 0x1000003, (struct Unk0200bb78 **) a0->mUnk_2374);
     func_0200916c((struct Unk02009064 *) &data_020aa770, (struct Unk020bd31c *) a0->mUnk_2378);
     a0->mUnk_2188 = v2->mUnk_03 + 0x1000003;
@@ -1080,9 +1080,9 @@ void func_ov002_020d87d4(struct Unkov002_020d87d4X_2 *a0) {
         v2->mUnk_00 &= ~1;
         v2++;
         v3 = &a0->mUnk_00[v1];
-        *(u16 *) ((u8 *) v3 + 0x2224) = 0;
+        ((struct Unkov002_020d8794 *) v3)->mUnk_2224[0].mUnk_00 = 0;
         v1++;
-        *(u16 *) ((u8 *) v3 + 0x2226) = 0;
+        ((struct Unkov002_020d8794 *) v3)->mUnk_2224[0].mUnk_02 = 0;
     } while (v1 < 8);
     a0->mUnk_2264 = 1;
 }
@@ -1128,9 +1128,9 @@ void func_ov002_020d8870(struct Unkov002_020d8870X_2 *a0) {
         v2->mUnk_00 &= ~1;
         v2++;
         v3 = &a0->mUnk_00[v1];
-        *(u16 *) ((u8 *) v3 + 0x2268) = 0;
+        ((struct Unkov002_020d8794 *) v3)->mUnk_2268[0].mUnk_00 = 0;
         v1++;
-        *(u16 *) ((u8 *) v3 + 0x226a) = 0;
+        ((struct Unkov002_020d8794 *) v3)->mUnk_2268[0].mUnk_02 = 0;
     } while (v1 < 8);
     a0->mUnk_22a8 = 1;
 }
@@ -1140,13 +1140,11 @@ s32 CFieldContext::func_v21(s32 a1) {
 }
 
 s32 CFieldContext::func_v22(s32 a1) {
-    return (*(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x3d) ^
-            *(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x1ded)) &
-           0xff;
+    return (data_020bd32c.func_0205c3a4_inline()->mUnk_3d ^ data_020bd32c.func_0205c3a4_inline()->mUnk_1ded) & 0xff;
 }
 
 s32 CFieldContext::func_v23() {
-    return *(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x3e);
+    return data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
 }
 
 s32 CFieldContext::func_v24() {
@@ -1159,17 +1157,17 @@ void CFieldContext::func_v25(s32 a1, s32 a2) {
 
 void CFieldContext::func_v26(s32 a1, s32 a2) {
     func_0205d3ac(&data_020bd32c, a1);
-    func_0205a2a8((*(void **) ((u8 *) this + 0x2184)), a1, 1);
+    func_0205a2a8(mUnk_2184, a1, 1);
 }
 
 void CFieldContext::func_v27(s32 a1) {
-    *(u8 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x3e) = a1;
+    data_020bd32c.func_0205c3a4_inline()->mUnk_3e = a1;
 }
 
 void CFieldContext::func_v28() {}
 
 s32 CFieldContext::func_v30() {
-    return *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x1df4);
+    return data_020bd32c.func_0205c3a4_inline()->mUnk_1df4;
 }
 
 struct Unk0203f478B_3 {
@@ -1264,18 +1262,13 @@ struct Unkov002_020d89dcB {
     /* 2c */ s32 (*mUnk_2c)(...);
 };
 
-struct Unkov002_020d89dcZ {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
-};
-
 s32 CFieldContext::func_v20() {
     struct Unkov002_020d89dc *a0 = (struct Unkov002_020d89dc *) this;
     s32 v1;
     struct Unk0203f478B_3 *v2;
     struct Unk0203fdd8_34 *v3;
     struct Unk020400b0_9 *v4;
-    struct Unkov002_020d89dcZ **v5;
+    CFieldPlayer *v5;
     s32 v6;
 
     v1 = 0;
@@ -1284,10 +1277,10 @@ s32 CFieldContext::func_v20() {
         v3 = &a0->mUnk_1f74;
         v1 = v2->mUnk_6c[0];
         if (v3 && (v4 = (struct Unk020400b0_9 *) func_0203fdd8((struct Unk0203f8f4Z *) v3, 8))) {
-            v5 = (Unkov002_020d89dcZ **) (((UnkVirtuals *) a0)->func_v11(-1));
-            v6 = func_02040d1c((CMapPlacementDataLayerFloorAttribute *) v4,
-                               func_02040df8((CMapPlacementDataLayerFloorAttribute *) v4,
-                                             (struct Unk02040860 *) ((UnkVirtuals *) v5)->func_v11()));
+            v5 = func_v11(-1);
+            v6 = func_02040d1c(
+                (CMapPlacementDataLayerFloorAttribute *) v4,
+                func_02040df8((CMapPlacementDataLayerFloorAttribute *) v4, (struct Unk02040860 *) v5->func_v11()));
             if (v6 >= 0 && v6 <= 0xe) {
                 v1 = v2->mUnk_6c[v6];
             } else if (v6 <= 0x16) {
@@ -1331,11 +1324,11 @@ void func_ov002_020d8b24(s32 a0, s32 a1, s32 a2) {
 }
 
 s32 func_ov002_020d8b50(s32 a0) {
-    return *(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x1df8);
+    return *(s16 *) &data_020bd32c.func_0205c3a4_inline()->mUnk_1df8;
 }
 
 s32 func_ov002_020d8b70(s32 a0) {
-    return *(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + 0x1dfa);
+    return ((s16 *) &data_020bd32c.func_0205c3a4_inline()->mUnk_1df8)[1];
 }
 
 struct Unkov002_020d8b90 {
@@ -1387,29 +1380,16 @@ struct UnkStruct_020ea39c *CFieldContext::func_v13(s32 a1) {
     return (struct UnkStruct_020ea39c *) &mUnk_130;
 }
 
-struct Unkov002_020d8c84C {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ s32 (*mUnk_5c)(...);
-};
-
-struct Unkov002_020d8c84 {
-    /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_08[0x5a8];
-    /* 5b0 */ struct Unkov002_020d8c84C **mUnk_5b0[1];
-};
-
 void CFieldActor::func_v7() {
-    struct Unkov002_020d8c84 *a0 = (struct Unkov002_020d8c84 *) this;
     s32 v1;
-    struct Unkov002_020d8c84C **v2;
+    CActorEffect *v2;
 
     v1 = 0;
-    a0->mUnk_04 = a0->mUnk_04 & ~1;
+    mUnk_04_0 = 0;
     do {
-        v2 = a0->mUnk_5b0[v1];
+        v2 = (CActorEffect *) mUnk_5b0[v1];
         if (v2) {
-            ((UnkVirtuals *) v2)->func_v23(0);
+            v2->func_v23(0);
         }
         v1++;
     } while (v1 < 4);

@@ -134,7 +134,7 @@ struct Unk02005fc4Z *func_02005fac(struct Unk02005fc4Z *a0);
 struct Unk02005fc4Z *func_02005fb0(struct Unk02005fc4Z *a0);
 void func_02005fc4(struct Unk02005fc4Z *a0);
 void func_02006094(struct Unk02005fc4Z *a0);
-void func_020060b8(void);
+void func_020060b8(s32 a0);
 void func_020060c4(struct Unk02005fc4Z *a0);
 void func_020060fc(struct Unk02005fc4Z *a0);
 s32 func_0200611c(struct Unk02005fc4Z *a0, s32 a1);

@@ -1078,7 +1078,7 @@ void CCommuFieldTargetClearState::func_v3() {
     func_ov002_020d3c7c(&mUnk_10, v1->func_v11());
 }
 
-void CCommuFieldTargetClearState::func_v2(CFieldContext *a1) {
+void CCommuFieldTargetClearState::func_v2(CFieldContext *a1, s32 a2) {
     func_ov002_0210fc08((CCommuContext *) a1);
 }
 

@@ -110,7 +110,7 @@ void func_ov002_02116240(CCommuWaitingRoomState *a0, s32 a1) {
     a0->mUnk_98 = 5;
 }
 
-void CCommuWaitingRoomState::func_v2(CFieldContext *a1) {}
+void CCommuWaitingRoomState::func_v2(CFieldContext *a1, s32 a2) {}
 
 // non-matching: regs
 s32 func_ov002_02116294(CCommuWaitingRoomState *a0, Unk020031ac a1, s32 a2, s32 a3) {

@@ -1193,5 +1193,5 @@ void func_02054710(struct Unk02054710 *a0, void *a1, void *a2) {
 
 void CActorEffectPokemonSkill::func_v24() {
     func_020568f4();
-    func_02056a44((struct Unk02056a44X *) this);
+    func_02056a44(this);
 }

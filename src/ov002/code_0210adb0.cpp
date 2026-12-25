@@ -75,8 +75,8 @@ void CCommuField::func_v10() {
     d->func_ov002_020d3f9c();
     func_v9();
     mUnk_20 = data_020b99f8;
-    mUnk_14 = (struct Unkov002_020d5d8cZ *) data_ov002_021260e0;
-    mUnk_10 = data_ov002_0212c4f4;
+    mUnk_14 = data_ov002_021260e0;
+    mUnk_10 = (CFieldState *) data_ov002_0212c4f4;
     ((CFieldContext *) mUnk_14)->mUnk_1f14 = 1;
 
     struct Unkov002_0210adb0G b;

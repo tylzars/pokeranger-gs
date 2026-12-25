@@ -24,7 +24,7 @@ public:
     CCommuWaitingRoomState();
     ~CCommuWaitingRoomState();
     virtual void func_v1(CFieldContext *a1, s32 a2);
-    virtual void func_v2(CFieldContext *a1);
+    virtual void func_v2(CFieldContext *a1, s32 a2);
 
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;

@@ -123,7 +123,7 @@ void CActorEffectPokemonSkill::func_v20(struct Unk02010a20T *a1) {
         func_02053858_inline2(v4);
         CActor::func_v20(a1);
         func_02050f2c((struct Unk02050bd8_2 *) this);
-        func_02056a44((struct Unk02056a44X *) this);
+        func_02056a44(this);
         return;
     }
     func_v7();
@@ -196,7 +196,7 @@ void CActorEffectPokemonSkill::func_02056fa4(struct Unk02056fa4 *a1) {
         mUnk_1f4 = 0x1000;
         mUnk_13c = 0x1f;
         func_02050f2c((struct Unk02050bd8_2 *) this);
-        func_02056a44((struct Unk02056a44X *) this);
+        func_02056a44(this);
         return;
     }
     func_v7();

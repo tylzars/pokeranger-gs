@@ -387,11 +387,6 @@ struct Unk02018624B *func_0201a5cc(struct Unk0201a574 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-struct Unk0201a5f8Z {
-    /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk0201a5f8Y {
     /* 00 */ s32 pad_00[23];
     /* 5c */ s32 mUnk_5c;

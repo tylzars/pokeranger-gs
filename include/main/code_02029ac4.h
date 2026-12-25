@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"
+#include "main/code_02025fc4.h"
 #include "linked_texture_vram_alloc.h"
 
 struct Unk0202a34c_2;
@@ -28,15 +29,28 @@ struct Unk0202a30cZ {
     /* 2b0 */ struct Unk01ff8050B **mUnk_2b0[1];
 };
 
-struct Unk0202a1d0V {
-    virtual ~Unk0202a1d0V();
-
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ u32 mUnk_0c;
+struct Unk0202a830 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
 };
 
-struct Unk0202a290V {
-    virtual ~Unk0202a290V();
+struct Unk0202a830X {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+};
+
+struct Unk0202a830W {
+    /* 00 */ struct Unk0202a830X mUnk_00[3];
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u16 mUnk_10;
 };
 
 class CEnvEffectFlyBoost : public CEnvEffectBase {
@@ -54,15 +68,18 @@ public:
     virtual void func_v20();
     virtual void func_v27(s32 a1);
 
-    /* 0a8 */ u8 pad_a8[0x40];
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ s32 mUnk_ec;
     /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ u8 pad_f4[0xa];
+    /* 0f4 */ s32 mUnk_f4;
+    /* 0f8 */ s32 mUnk_f8;
+    /* 0fc */ u8 pad_fc[0x2];
     /* 0fe */ u16 mUnk_fe;
     /* 100 */ s32 mUnk_100;
     /* 104 */ struct Unk0202a830 *mUnk_104;
-    /* 108 */ void *mUnk_108;
+    /* 108 */ struct Unk0202a830W *mUnk_108;
 };
 
 struct Unkov003_02102248 {
@@ -144,14 +161,9 @@ void func_0202a2e0(struct Unk0202a34c *a0, s32 a1);
 struct Unk01ff8050B **func_0202a30c(struct Unk0202a30cZ *a0);
 s32 func_0202a34c(struct Unk0202a34c_2 *a0, s32 a1, s32 a2);
 
-#include "main/code_02025fc4.h"
-
 struct Unk0202b27cY;
 struct Unk0202b27cZ;
-struct Unk0202a97c;
 struct Unk0202a830W;
-struct Unk0202a830Y;
-struct Unk0202a830Z;
 struct Unk01ff8050B;
 struct Unk020291bcB;
 struct Unk02029298;
@@ -160,7 +172,6 @@ struct Unk020292c4B;
 struct Unk020292c4C;
 struct Unk0202ab18;
 struct Unk0202ac50D;
-struct Unk0202ac50E;
 struct Unk0202b130;
 struct Unk0202b684Z;
 struct Unk0202b684Y;
@@ -265,20 +276,13 @@ struct Unk0202ab18 {
     /* 7c */ u8 mUnk_7c[0xc];
 };
 
-struct Unk0202ac50E {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08[0x14];
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0x64];
-};
-
 struct Unk0202ac50D {
-    /* 0 */ struct Unk0202ac50E mUnk_00[9];
+    /* 000 */ u16 mUnk_00;
+    /* 002 */ u16 mUnk_02;
+    /* 004 */ u8 pad_04[0x2];
+    /* 006 */ u16 mUnk_06;
+    /* 008 */ struct Unk0202ab18 mUnk_08[8];
+    /* 448 */ u8 pad_448[0x80];
 };
 
 struct Unk0209bd84 {
@@ -287,6 +291,11 @@ struct Unk0209bd84 {
 
 struct Unk0209bd94 {
     /* 0 */ u8 pad_00[0x10];
+};
+
+struct Unk0202b048A {
+    /* 0 */ s16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
 };
 
 class CEnvEffectStorm : public CEnvEffectBase {
@@ -302,21 +311,25 @@ public:
     virtual void func_v19();
     virtual void func_v20();
 
-    /* 0a8 */ u8 pad_a8[0x40];
+    /* 0a8 */ struct Unk02029298B mUnk_a8;
+    /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ u8 pad_ec[0xc];
     /* 0f8 */ s32 mUnk_f8;
     /* 0fc */ s32 mUnk_fc;
     /* 100 */ s32 mUnk_100;
-    /* 104 */ u8 pad_104[0xc];
-    /* 110 */ void *mUnk_110;
+    /* 104 */ u8 pad_104[0x4];
+    /* 108 */ s32 mUnk_108;
+    /* 10c */ s32 mUnk_10c;
+    /* 110 */ struct Unk0202ac50D *mUnk_110;
     /* 114 */ s32 mUnk_114;
-    /* 118 */ u8 pad_118[0x100];
+    /* 118 */ s32 mUnk_118[0x40];
     /* 218 */ s64 mUnk_218;
     /* 220 */ s64 mUnk_220;
     /* 228 */ s32 mUnk_228;
     /* 22c */ s64 mUnk_22c;
-    /* 234 */ u8 pad_234[0x110];
+    /* 234 */ struct Unk0202b048A mUnk_234[48];
+    /* 2f4 */ u8 pad_2f4[0x50];
 };
 
 class CEnvEffectEncounter : public CEnvEffectBase {
@@ -348,18 +361,13 @@ public:
     /* 104 */ struct Unk0202b684Y *mUnk_104;
 };
 
-struct Unk0202b048A {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
-
 struct Unk0202b048 {
     /* 000 */ u8 pad_00[0x234];
     /* 234 */ struct Unk0202b048A mUnk_234[48];
 };
 
-void func_0202a830(struct Unk0202a830Z *a0, struct Unk0202a830Y *a1, struct Unk0202a830W *a2);
-void func_0202a97c(struct Unk0202a97c *a0, s32 a1);
+void func_0202a830(CEnvEffectFlyBoost *a0, struct Unk0202a830 *a1, struct Unk0202a830W *a2);
+void func_0202a97c(CEnvEffectFlyBoost *a0, s32 a1);
 void func_0202b048(struct Unk0202b048 *a0);
 void func_0202ab18(struct Unk02029298 *a0, struct Unk0202ab18 *a1);
 void func_0202b130(struct Unk02029298 *a0, s32 a1, struct Unk0202b130 *a2, s32 a3);

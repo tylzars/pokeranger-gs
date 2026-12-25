@@ -5,7 +5,16 @@
 struct Unk0201a694_2;
 struct Unk0201adb4_2;
 struct Unk0201a5f8Y;
-struct Unk0201a5f8Z;
+struct Unk0201a5f8Z {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 pad_0c[0x8];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 pad_1c[0x98];
+    /* b4 */ s32 mUnk_b4;
+};
 struct Unk0201a4d0;
 struct Unk0201a190W;
 struct Unk0201a190Y;

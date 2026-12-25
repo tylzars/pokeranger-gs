@@ -1,6 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02006cf8.h"
+#include "main/code_02007794.h"
+#include "main/code_02009e6c.h"
 
 class UnkStruct_020b4da4 {
 public:
@@ -21,20 +24,23 @@ public:
     s32 func_0201df68();
     void func_0201df70();
 
-    /* 000 */ u8 mUnk_00[0x50];
-    /* 050 */ u8 mUnk_50[0x48];
-    /* 098 */ u8 mUnk_98[0x108];
-    /* 1a0 */ u8 mUnk_1a0[0x108];
-    /* 2a8 */ u8 mUnk_2a8[0x108];
+    /* 000 */ COBJText mUnk_00;
+    /* 048 */ s32 mUnk_48;
+    /* 04c */ s32 mUnk_4c;
+    /* 050 */ COBJText mUnk_50;
+    /* 098 */ Unk02007b08 mUnk_98[3];
     /* 3b0 */ s32 mUnk_3b0;
-    /* 3b4 */ u8 pad_3b4[0xc];
+    /* 3b4 */ s32 mUnk_3b4;
+    /* 3b8 */ s32 mUnk_3b8;
+    /* 3bc */ s32 mUnk_3bc;
     /* 3c0 */ s32 mUnk_3c0;
-    /* 3c4 */ u8 pad_3c4[0x8];
+    /* 3c4 */ s32 mUnk_3c4;
+    /* 3c8 */ s32 mUnk_3c8;
     /* 3cc */ s32 mUnk_3cc;
     /* 3d0 */ s32 mUnk_3d0;
     /* 3d4 */ s32 mUnk_3d4;
     /* 3d8 */ s32 mUnk_3d8;
-    /* 3dc */ u8 pad_3dc[0x58];
+    /* 3dc */ Unk0200a910 mUnk_3dc;
     /* 434 */ s32 mUnk_434;
     /* 438 */ u8 mUnk_438[0x348];
     /* 780 */ u8 mUnk_780[0x88];

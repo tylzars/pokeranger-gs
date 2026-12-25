@@ -204,7 +204,7 @@ void func_02013d90(struct Unk02013d90_24 *a0, s32 a1, s32 a2, s32 a3) {
         return;
     }
     v1 = (((s64) a3 << 0xc) / (s64) a1);
-    a0->mUnk_1c = 0x8000 - ((s32(*)(...)) func_02072fc0)(v1);
+    a0->mUnk_1c = 0x8000 - func_02072fc0((s32) v1, (s32) (v1 >> 32));
 }
 
 void func_02013df8(struct Unk02013d90_24 *a0) {
@@ -670,7 +670,7 @@ void func_02014748(struct Unk02013fc4_2 *a0) {
     a0->mUnk_114c = 0;
     v2 = a0->mUnk_1158;
     if (v2 != -1) {
-        (*(s32(**)(...)) & data_020a9804)(v2);
+        data_020a9804(v2);
     }
     v3 = a0->mUnk_115c;
     if (v3 != -1) {
@@ -701,7 +701,7 @@ void func_02014748(struct Unk02013fc4_2 *a0) {
     v8 = &a0->mUnk_148;
     v9 = 0;
     do {
-        ((s32(*)(...)) func_02015be4)(v8);
+        func_02015be4((CLargeBmpMapLayerObjects *) v8);
         v9++;
         v8++;
     } while (v9 < 4);
@@ -776,7 +776,6 @@ void func_02014944(struct Unk02014944Y *a0, s32 a1, s32 a2) {
     s32 v8;
     s32 v9;
     s32 v10;
-    FN **v11;
 
     v1 = a0->mUnk_3c;
     v2 = v1->mUnk_00;
@@ -816,8 +815,7 @@ void func_02014944(struct Unk02014944Y *a0, s32 a1, s32 a2) {
         func_02001124((void *) v10);
         return;
     }
-    v11 = (*(FN ***) &data_020aa2d4);
-    ((UnkVirtuals *) v11)->func_v0(a0->mUnk_0c, 0x2000001, 0, 0);
+    data_020aa2d4->func_v0(a0->mUnk_0c, 0x2000001, 0, 0);
     DC_StoreRange((const void *) a0->mUnk_18, a0->mUnk_10);
     func_02076358();
     func_0207638c((const void *) (a0->mUnk_18 + 0x10), a0->mUnk_1144, a0->mUnk_114c);
@@ -922,11 +920,11 @@ s32 CLargeBmpMapBase::func_v2(s32 a1, struct Unk020291bcB *a2) {
         }
         v2++;
     }
-    ((UnkVirtuals *) &mUnk_58)->func_v2(mUnk_1154 - 3, a2);
-    ((UnkVirtuals *) &mUnk_148[0])->func_v2(mUnk_1154 - 2, a2);
-    ((UnkVirtuals *) &mUnk_148[1])->func_v2(mUnk_1154 - 1, a2);
-    ((UnkVirtuals *) &mUnk_148[2])->func_v2(mUnk_1154, a2);
-    ((UnkVirtuals *) &mUnk_148[3])->func_v2(mUnk_1154 - 0xa, a2);
+    ((CDrawable *) &mUnk_58)->func_v2(mUnk_1154 - 3, a2);
+    ((CDrawable *) &mUnk_148[0])->func_v2(mUnk_1154 - 2, a2);
+    ((CDrawable *) &mUnk_148[1])->func_v2(mUnk_1154 - 1, a2);
+    ((CDrawable *) &mUnk_148[2])->func_v2(mUnk_1154, a2);
+    ((CDrawable *) &mUnk_148[3])->func_v2(mUnk_1154 - 0xa, a2);
     return mUnk_1150;
 }
 
@@ -972,7 +970,7 @@ void CLargeBmpMapBase::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     if (!a1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    ((IDrawableListener *) a1)->func_v0();
 }
 
 void func_02014fac(struct CLargeBmpMapBase *a0) {}
@@ -1123,33 +1121,33 @@ void func_020153d4(struct Unk020153d4 *a0, struct Unk020153d4B *a1) {
     R6Pair rp = *(R6Pair *) &a1->mUnk_00;
     rp.x -= ((u32) a0->mUnk_50 >> 1 << 0xc);
     rp.y -= ((u32) a0->mUnk_52 >> 1 << 0xc);
-    ((s32(*)(...)) func_02015418)(a0, rp.x >> 0xc, rp.y >> 0xc, rp.y);
+    func_02015418((CLargeBmpMapBase *) a0, rp.x >> 0xc, rp.y >> 0xc, rp.y);
 }
 
-void func_02015418(struct Unk020153d4 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_02015418(struct CLargeBmpMapBase *a0, s32 a1, s32 a2, s32 a3) {
     s32 v3;
     s32 v2;
     s32 v1 __attribute__((aligned(4)));
     s32 v5;
 
     v1 = (s32) a0;
-    v2 = (s32) a0 + 0x1f8;
+    v2 = (s32) a0->mUnk_1f8;
     v3 = 0;
     do {
-        if ((*(s32 *) ((u8 *) a0 + (v3 >> 5 << 2) + 0x10fc) & (1 << (v3 & 0x1f))) != 0) {
-            v5 = *(s32 *) ((u8 *) v1 + 0x20c);
-            func_02015be8((struct Unk02015be8 *) (((s32) a0 + 0x148) + v5 * 0x2c), (struct Unk02015be8B *) v2, v5);
+        if ((a0->mUnk_10fc[v3 >> 5] & (1 << (v3 & 0x1f))) != 0) {
+            v5 = ((struct Unk02015be8B *) (v1 + 0x1f8))->mUnk_14;
+            func_02015be8((struct Unk02015be8 *) &a0->mUnk_148[v5], (struct Unk02015be8B *) v2, v5);
         }
         v3++;
         v2 += 0x18;
         v1 += 0x18;
     } while ((u32) v3 < 0xa0);
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0x58));
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0x148));
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0x174));
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0x1a0));
-    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) a0 + 0x1cc));
-    func_02014fac((struct CLargeBmpMapBase *) a0);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_58);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148[0]);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148[1]);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148[2]);
+    func_0200ce9c((struct Unk0200ce64 *) (s32) ((u8 *) &data_020ab4a0), (struct Unk0200cef8 *) &a0->mUnk_148[3]);
+    func_02014fac(a0);
 }
 
 CLargeBmpMapLayerPlane::CLargeBmpMapLayerPlane() : mUnk_b4(0) {}
@@ -1299,21 +1297,21 @@ void CLargeBmpMapLayerPlane::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     struct Unk0201576c *a0 = (struct Unk0201576c *) this;
     s32 v1;
 
-    *(volatile s32 *) 0x4000444 = 0;
+    reg_G3_MTX_PUSH = 0;
     MI_SendGXCommand(3, a0->mUnk_0c, a0->mUnk_74);
     MI_SendGXCommand(3, (const void *) a0->mUnk_6c, a0->mUnk_78);
     MI_SendGXCommand(3, (const void *) a0->mUnk_6c, a0->mUnk_78);
     v1 = a0->mUnk_ea;
-    *(volatile s32 *) 0x4000470 = -(a0->mUnk_e8 << 1);
-    *(volatile s32 *) 0x4000470 = v1;
-    *(volatile s32 *) 0x4000470 = 0;
+    reg_G3_MTX_TRANS = -(a0->mUnk_e8 << 1);
+    reg_G3_MTX_TRANS = v1;
+    reg_G3_MTX_TRANS = 0;
     MI_SendGXCommand(3, (const void *) a0->mUnk_6c, a0->mUnk_78);
     MI_SendGXCommand(3, (const void *) a0->mUnk_6c, a0->mUnk_78);
-    *(volatile s32 *) 0x4000448 = 1;
+    reg_G3_MTX_POP = 1;
     if (!a1) {
         return;
     }
-    ((UnkVirtuals *) a1)->func_v0();
+    ((IDrawableListener *) a1)->func_v0();
 }
 
 struct Unk0201582c {
@@ -1427,7 +1425,7 @@ void func_0201582c(struct Unk0201582c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 CLargeBmpMapLayerObjects::CLargeBmpMapLayerObjects() : mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_16(0) {}
 
 CLargeBmpMapLayerObjects::~CLargeBmpMapLayerObjects() {
-    func_02015be4();
+    func_02015be4(this);
 }
 
 struct Unk02015bc4 {
@@ -1448,7 +1446,7 @@ void func_02015bc4(struct Unk02015bc4 *a0, s32 a1) {
     a0->mUnk_28 = a1;
 }
 
-void func_02015be4(void) {}
+void func_02015be4(CLargeBmpMapLayerObjects *a0) {}
 
 void func_02015be8(struct Unk02015be8 *a0, struct Unk02015be8B *a1, s32 a2) {
     if (a1) {
@@ -1507,7 +1505,7 @@ s32 CLargeBmpMapLayerObjects::func_v2(s32 a1, struct Unk020291bcB *p2) {
 // non-matching: regs, sched
 void CLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     s32 p1 = (s32) a1;
-    s32 v2;
+    struct Unk02015be8B *v2;
     s32 v3;
     s32 v4;
     u16 v5;
@@ -1518,52 +1516,49 @@ void CLargeBmpMapLayerObjects::func_v3(s32 (***a1)(...), s32 a2, s32 a3) {
     u8 sp4[64];
 
     MTX_Identity44_((s32) sp4);
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
-    G3_PolygonAttr(0, 0, 3, *(u8 *) ((u8 *) (s32) this + 0x1c), *(u8 *) ((u8 *) (s32) this + 0x1d), 0);
-    v2 = *(s32 *) ((u8 *) (s32) this + 0xc);
-    switch (v2) {
+    reg_G3_MTX_MODE = 3;
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_MODE = 1;
+    G3_PolygonAttr(0, 0, 3, mUnk_1c, mUnk_1d, 0);
+    v2 = (struct Unk02015be8B *) mUnk_0c;
+    switch ((s32) v2) {
         case 0:
             break;
         default:
             while (v2 != 0) {
-                v3 = *(s16 *) ((u8 *) v2 + 0xc);
-                v4 = *(s16 *) ((u8 *) v2 + 0xe);
-                *(volatile s32 *) 0x40004ac =
-                    (u32) (*(s32 *) ((u8 *) (s32) this + 0x20) + (*(s32 *) ((u8 *) v2 + 4) << 5)) >>
-                    4 - (*(s32 *) ((u8 *) (s32) this + 0x18) == 2);
+                v3 = v2->mUnk_0c;
+                v4 = v2->mUnk_0e;
+                reg_G3_TEXPLTT_BASE = (u32) (mUnk_20 + (v2->mUnk_04 << 5)) >> 4 - (mUnk_18 == 2);
                 v5 = (s16) (v4 + 0x20);
-                *(volatile s32 *) 0x40004a8 = 0x1200000 | (*(s32 *) ((u8 *) (s32) this + 0x18) << 0x1a) |
-                                              ((u32) * (s32 *) ((u8 *) v2) >> 3) | 0x60000000;
-                *(volatile s32 *) 0x4000500 = 1;
+                reg_G3_TEXIMAGE_PARAM = 0x1200000 | (mUnk_18 << 0x1a) | ((u32) v2->mUnk_00 >> 3) | 0x60000000;
+                reg_G3_BEGIN_VTXS = 1;
                 v6 = (s16) v3;
                 v7 = (s16) v4;
-                *(volatile s32 *) 0x4000488 = 0;
-                *(volatile s32 *) 0x400048c = v6 | (v7 << 0x10);
-                *(volatile s32 *) 0x400048c = 0;
+                reg_G3_TEXCOORD = 0;
+                reg_G3_VTX_16 = v6 | (v7 << 0x10);
+                reg_G3_VTX_16 = 0;
                 v8 = (s16) (v3 + 0x20);
-                *(volatile s32 *) 0x4000488 = 0x2000000;
-                *(volatile s32 *) 0x4000494 = v6 | (v5 << 0x10);
-                *(volatile s32 *) 0x4000488 = 0x2000200;
-                *(volatile s32 *) 0x4000494 = v8 | (v5 << 0x10);
-                *(volatile s32 *) 0x4000488 = 0x200;
-                *(volatile s32 *) 0x4000494 = v8 | (v7 << 0x10);
-                *(volatile s32 *) 0x4000504 = 0;
-                v2 = *(s32 *) ((u8 *) v2 + 0x10);
+                reg_G3_TEXCOORD = 0x2000000;
+                reg_G3_VTX_XY = v6 | (v5 << 0x10);
+                reg_G3_TEXCOORD = 0x2000200;
+                reg_G3_VTX_XY = v8 | (v5 << 0x10);
+                reg_G3_TEXCOORD = 0x200;
+                reg_G3_VTX_XY = v8 | (v7 << 0x10);
+                reg_G3_END_VTXS = 0;
+                v2 = v2->mUnk_10;
             }
             break;
     }
-    *(s32 *) ((u8 *) (s32) this + 0xc) = 0;
-    *(volatile s32 *) 0x4000448 = 1;
+    mUnk_0c = 0;
+    reg_G3_MTX_POP = 1;
     v9 = p1;
     if (v9 == 0) {
         return;
     }
-    ((FN) * (s32 *) ((u8 *) *(s32 *) ((u8 *) v9)))(v9);
+    ((IDrawableListener *) v9)->func_v0();
 }
 
 void func_02015ef4(struct Unk02015ef4 *a0, s32 a1, s32 a2, s32 a3) {

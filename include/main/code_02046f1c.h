@@ -35,7 +35,9 @@ struct Unk0204785c {
 
 struct Unk020b95c4 {
     /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x37];
+    /* 1 */ u8 pad_01[0x1];
+    /* 2 */ u8 mUnk_02;
+    /* 3 */ u8 pad_03[0x35];
 };
 
 extern struct Unk020b95c4 data_020b95c4[];

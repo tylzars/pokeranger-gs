@@ -378,8 +378,9 @@ struct Unkov002_020d31d4C {
 
 struct Unkov002_020d337cY;
 struct Unkov002_020d337cW;
-s32 func_ov002_020d337c(struct Unkov002_020d337cY *a0, struct Unkov002_020d337cW *a1, s32 a2);
-void func_ov002_020d3660(struct Unkov002_020d3568 *a0);
+class CFieldScene;
+s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2);
+void func_ov002_020d3660(CFieldScene *a0);
 
 class CFieldActorEffectManage : public CActorEffectManage {
 public:

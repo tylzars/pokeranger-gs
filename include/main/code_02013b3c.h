@@ -449,10 +449,10 @@ extern "C" {
 }
 #endif
 
-void func_02015418(struct Unk020153d4 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_02015418(struct CLargeBmpMapBase *a0, s32 a1, s32 a2, s32 a3);
 void func_02015534(struct Unk02015534 *a0, s32 a1);
 void func_020155d8(struct Unk020154ec *a0);
-void func_02015be4(void);
+void func_02015be4(CLargeBmpMapLayerObjects *a0);
 void func_02015be8(struct Unk02015be8 *a0, struct Unk02015be8B *a1, s32 a2);
 void func_02015ef4(struct Unk02015ef4 *a0, s32 a1, s32 a2, s32 a3);
 s32 func_02015f20(struct Unk02015f20Z *a0, s32 a1);

@@ -466,7 +466,7 @@ void func_ov023_020d09d8(CWaterContext *a0) {
     v4->func_02012868();
     func_0200e588((struct Unk0200e724Z *) &a0->mUnk_1814);
     func_ov023_020d7ea8((struct Unkov023_020d7dfc *) &a0->mUnk_1878);
-    func_ov023_020d5f94((s32) &a0->mUnk_994);
+    func_ov023_020d5f94((struct Unkov023_020d5ed8 *) &a0->mUnk_994);
     func_ov023_020d8110((s32) &a0->mUnk_1634);
     func_ov023_020d8718((s32) &a0->mUnk_1810);
     v5 = a0->mUnk_1870;

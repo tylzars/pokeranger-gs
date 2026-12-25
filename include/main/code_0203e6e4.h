@@ -942,7 +942,7 @@ class CFieldScene : public CScene {
 public:
     CFieldScene();
     void func_ov002_020d2f70(s32 a1, s32 a2);
-    s32 func_ov002_020d337c(struct Unkov002_020d5d8cZ *a1, UnkStruct_020422a4 *a2);
+    s32 func_ov002_020d337c(class CFieldContext *a1, UnkStruct_020422a4 *a2);
     void func_ov002_020d3660();
     virtual ~CFieldScene();
     virtual s32 func_v2();
@@ -955,8 +955,8 @@ public:
     virtual void func_v12();
     virtual s32 func_v13();
 
-    /* 10 */ void *mUnk_10;
-    /* 14 */ struct Unkov002_020d5d8cZ *mUnk_14;
+    /* 10 */ class CFieldState *mUnk_10;
+    /* 14 */ class CFieldContext *mUnk_14;
     /* 18 */ s32 mUnk_18;
 };
 

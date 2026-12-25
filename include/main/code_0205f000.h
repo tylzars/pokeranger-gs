@@ -21,7 +21,7 @@ struct Unk0205f25c {
     /* 1b */ u8 mUnk_1b;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x1];
+    /* 22 */ u8 mUnk_22;
     /* 23 */ s8 mUnk_23;
     /* 24 */ s8 mUnk_24;
     /* 25 */ s8 mUnk_25;

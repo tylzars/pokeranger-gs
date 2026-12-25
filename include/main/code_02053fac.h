@@ -26,9 +26,7 @@ struct Unk02054640W;
 struct Unk02054640X;
 struct Unk02054640Z;
 struct Unk02054708;
-struct Unk02056a44X;
 struct Unk02056a44Y;
-struct Unk02056a44Z;
 struct Unk02056c28;
 class UnkStruct_02065970;
 class UnkStruct_020b617c;
@@ -136,23 +134,6 @@ struct Unk02054708 {
     /* 86 */ u8 pad_86[0x386];
 };
 
-struct Unk02056a44X {
-    /* 000 */ struct Unk02056a44Z *mUnk_00;
-    /* 004 */ s32 pad_04[60];
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 pad_fc[25];
-    /* 160 */ s32 mUnk_160;
-    /* 164 */ u8 pad_164[0x82];
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 pad_1e7[0x31];
-    /* 218 */ s32 mUnk_218;
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 pad_224[18];
-    /* 26c */ struct Unk02056a44Y *mUnk_26c;
-};
-
 struct Unk02056a44Y {
     /* 00 */ s32 pad_00[5];
     /* 14 */ u8 mUnk_14;
@@ -165,11 +146,6 @@ struct Unk02056a44Y {
     /* 1b */ s8 mUnk_1b;
     /* 1c */ s8 mUnk_1c;
     /* 1d */ s8 mUnk_1d;
-};
-
-struct Unk02056a44Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 (*mUnk_2c)(...);
 };
 
 class CActorEffectPokemonSkill : public CActorEffect {

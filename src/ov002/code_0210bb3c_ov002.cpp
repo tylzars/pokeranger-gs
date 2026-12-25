@@ -882,7 +882,7 @@ void CCommuFieldState::func_v1(CFieldContext *param_1, s32 a2) {
     ((struct Unk020b617c_37 * (*) (...)) func_0205a3a4)(v4, 4);
 }
 
-void CCommuFieldState::func_v2(CFieldContext *a1) {
+void CCommuFieldState::func_v2(CFieldContext *a1, s32 a2) {
     func_ov002_0210fc08((CCommuContext *) a1);
 }
 

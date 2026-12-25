@@ -464,7 +464,7 @@ struct Unk02021070W {
 static inline void func_02021070_inline(struct Unk02021070X **p, s32 *q, struct Unk02021070X *o, s32 k) {
     *p = o;
     *q = k;
-    ((UnkVirtuals *) *p)->func_v5(1 << *q, 0);
+    ((CActor *) *p)->func_v5(1 << *q, 0);
 }
 void func_02021070(struct Unk02021070W *a0) {
     struct Unk02021070Z **v1;
@@ -477,42 +477,42 @@ void func_02021070(struct Unk02021070W *a0) {
     struct Unk02021070X *v8;
 
     v1 = &a0->mUnk_34e8;
-    ((UnkVirtuals *) v1)->func_v4();
-    ((s32(*)(...)) func_0200e588)(a0->mUnk_34a4);
-    ((s32(*)(...)) func_0200e4f0)(a0->mUnk_34a4, 0x20);
+    ((CActorManage *) v1)->func_02012868();
+    func_0200e588((struct Unk0200e724Z *) a0->mUnk_34a4);
+    func_0200e4f0((struct Unk0200e724Z *) a0->mUnk_34a4, 0x20);
     v2 = &a0->mUnk_34e8;
-    ((UnkVirtuals *) v2)->func_v3(0x20);
+    ((CActorManage *) v2)->func_v3(0x20);
     MI_CpuFill8(&a0->mUnk_34dc, 0, 0xc);
     MI_CpuFill8(&a0->mUnk_34fc, 0, 0x30);
-    a0->mUnk_34dc = ((s32(*)(...)) func_020212f8)(a0, 0x18fc, 0xf);
-    v3 = ((struct Unk02021070X * (*) (...)) func_02012934)(&a0->mUnk_34e8, 0, 1);
+    a0->mUnk_34dc = (s32) func_020212f8((s32) a0, 0x18fc, 0xf);
+    v3 = (struct Unk02021070X *) func_02012934((struct Unk02012934B *) &a0->mUnk_34e8, 0, 1);
     if (v3) {
-        ((s32(*)(...)) func_02010668)(v3, a0->mUnk_34dc, 0);
-        ((UnkVirtuals *) v3)->func_v9(0x80000, 0x60000);
+        func_02010668(v3, (void *) a0->mUnk_34dc, 0);
+        ((CActor *) v3)->func_v9(0x80000, 0x60000);
         v3->mUnk_14 = 0x1000;
-        ((UnkVirtuals *) v3)->func_v7();
+        ((CActor *) v3)->func_v7();
         v3->mUnk_128 = 1;
         v3->mUnk_130 = 0x3000;
     }
     func_02021070_inline(&a0->mUnk_34fc, &a0->mUnk_3500, v3, 0);
-    a0->mUnk_34e0 = ((s32(*)(...)) func_020212f8)(a0, 0x1900, 0xf);
-    v5 = ((struct Unk02021070X * (*) (...)) func_02012934)(&a0->mUnk_34e8, 0, 1);
+    a0->mUnk_34e0 = (s32) func_020212f8((s32) a0, 0x1900, 0xf);
+    v5 = (struct Unk02021070X *) func_02012934((struct Unk02012934B *) &a0->mUnk_34e8, 0, 1);
     if (v5) {
-        ((s32(*)(...)) func_02010668)(v5, a0->mUnk_34e0, 0);
-        ((UnkVirtuals *) v5)->func_v9(0x80000, 0x60000);
+        func_02010668(v5, (void *) a0->mUnk_34e0, 0);
+        ((CActor *) v5)->func_v9(0x80000, 0x60000);
         v5->mUnk_14 = 0x1000;
-        ((UnkVirtuals *) v5)->func_v7();
+        ((CActor *) v5)->func_v7();
         v5->mUnk_128 = 1;
         v5->mUnk_130 = 0x2000;
     }
     func_02021070_inline(&a0->mUnk_350c, &a0->mUnk_3510, v5, 1);
-    a0->mUnk_34e4 = ((s32(*)(...)) func_020212f8)(a0, 0x1901, 0xf);
-    v7 = ((struct Unk02021070X * (*) (...)) func_02012934)(&a0->mUnk_34e8, 0, 1);
+    a0->mUnk_34e4 = (s32) func_020212f8((s32) a0, 0x1901, 0xf);
+    v7 = (struct Unk02021070X *) func_02012934((struct Unk02012934B *) &a0->mUnk_34e8, 0, 1);
     if (v7) {
-        ((s32(*)(...)) func_02010668)(v7, a0->mUnk_34e4, 0);
-        ((UnkVirtuals *) v7)->func_v9(0x80000, 0x60000);
+        func_02010668(v7, (void *) a0->mUnk_34e4, 0);
+        ((CActor *) v7)->func_v9(0x80000, 0x60000);
         v7->mUnk_14 = 0x1000;
-        ((UnkVirtuals *) v7)->func_v7();
+        ((CActor *) v7)->func_v7();
         v7->mUnk_128 = 1;
         v7->mUnk_130 = 0x2000;
     }
@@ -574,7 +574,7 @@ extern u8 data_020a2ef8[];
 extern u8 data_020a2f08[];
 
 s32 func_02021394(struct Unk02021394W *a0, s32 a1) {
-    FN **v1;
+    CBinaryFileLoadManage *v1;
     s32 v2;
     struct Unk02021394Z_2 *v3;
     s32 v4;
@@ -595,9 +595,9 @@ s32 func_02021394(struct Unk02021394W *a0, s32 a1) {
     s32 sp104[64];
     s32 sp4[64];
 
-    v1 = (*(FN ***) &data_020aa2d4);
+    v1 = data_020aa2d4;
     func_02002960(v1, 0, data_020a2f08, 0x2d, data_020a2ef8);
-    ((UnkVirtuals *) v1)->func_v0(a0, a1, 0, 0);
+    v1->func_v0(a0, a1, 0, 0);
     a0->mUnk_24 = a0->mUnk_0c;
     a0->mUnk_28 = a0->mUnk_04 >> 2;
     a0->mUnk_20 = 0;
@@ -650,11 +650,11 @@ void func_020215a8(struct Unk020215a8Z *a0, s32 a1) {
     s8 *v4;
     s32 v2;
     s32 v3;
-    FN **v1;
+    CBinaryFileLoadManage *v1;
 
-    v1 = (*(FN ***) &data_020aa2d4);
+    v1 = data_020aa2d4;
     func_02002960(v1, 0, ((u8 *) &data_020a2f08), 0x73, data_020a2eec);
-    ((UnkVirtuals *) v1)->func_v0(a0->mUnk_30, a1, 0, 0);
+    v1->func_v0(a0->mUnk_30, a1, 0, 0);
     v2 = 0;
     v4 = a0->mUnk_3c;
     for (v3 = 0; v3 < a0->mUnk_20; v3++) {
@@ -836,7 +836,7 @@ void func_02021814(struct Unk02021814Z *a0) {
 }
 
 void func_02021840(s32 a0) {
-    ((s32(*)(...)) func_020060b8)(*(s32 *) ((u8 *) a0 + 0));
+    func_020060b8(((s32 *) a0)[0]);
 }
 
 struct Unkov002_0210b5bc_24 {

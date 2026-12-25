@@ -153,7 +153,7 @@ void func_02006094(struct Unk02005fc4Z *a0) {
     func_02001124(a0->mUnk_a8);
 }
 
-void func_020060b8(void) {
+void func_020060b8(s32 a0) {
     NNS_SndMain();
 }
 

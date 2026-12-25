@@ -372,7 +372,7 @@ public:
     /* 01c */ s32 mUnk_1c;
     /* 020 */ s32 mUnk_20;
     /* 024 */ s32 mUnk_24;
-    /* 028 */ struct Unk0200e470A *mUnk_28;
+    /* 028 */ class CActorDataManage *mUnk_28;
     /* 02c */ struct UnkStruct_02062f84 mUnk_2c[8];
     /* 42c */ s32 mUnk_42c;
     /* 430 */ s32 mUnk_430;
@@ -401,12 +401,26 @@ public:
     /* 25c */ s32 mUnk_25c;
     /* 260 */ s32 mUnk_260;
     /* 264 */ s32 mUnk_264;
-    /* 268 */ u8 pad_268[0x20];
+    /* 268 */ s32 mUnk_268;
+    /* 26c */ s32 mUnk_26c;
+    /* 270 */ s32 mUnk_270;
+    /* 274 */ s32 mUnk_274;
+    /* 278 */ s32 mUnk_278;
+    /* 27c */ s32 mUnk_27c;
+    /* 280 */ s32 mUnk_280;
+    /* 284 */ s32 mUnk_284;
     /* 288 */ s32 mUnk_288;
     /* 28c */ s32 mUnk_28c;
     /* 290 */ s32 mUnk_290;
     /* 294 */ s32 mUnk_294;
-    /* 298 */ u8 pad_298[0x20];
+    /* 298 */ struct Unkov003_0211e4dc_81 *mUnk_298;
+    /* 29c */ s32 mUnk_29c;
+    /* 2a0 */ s32 mUnk_2a0;
+    /* 2a4 */ s32 mUnk_2a4;
+    /* 2a8 */ s32 mUnk_2a8;
+    /* 2ac */ s32 mUnk_2ac;
+    /* 2b0 */ s32 mUnk_2b0;
+    /* 2b4 */ s32 mUnk_2b4;
 };
 
 class CTouchEmulation : public CTutorialObject {

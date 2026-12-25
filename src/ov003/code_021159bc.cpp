@@ -70,7 +70,7 @@ void func_ov003_02115bac(struct Unkov003_02115bac_3 *a0, s32 a1, s32 a2) {
     a0->mUnk_21c = a2;
     a0->mUnk_230 = -1;
     v1 = &a0->mUnk_1d4;
-    ((UnkVirtuals *) v1)->func_v2(1);
+    ((COBJText *) v1)->func_v2(1);
     v2 = a0->mUnk_220;
     func_02006de4(&a0->mUnk_1d4, 0, 0, -0xf8fffd80, 0x20, 2, 0, 0, 0x280, a0->mUnk_230, 4, v2 == 0x1000115 ? 0xe : 0xf,
                   v2, a0->mUnk_21c, 0);
@@ -100,12 +100,12 @@ void CSkyObjMessage::func_v2(s32 a1) {
 void CSkyObjMessage::func_v3() {
     s32 v1;
 
-    v1 = *(s32 *) ((u8 *) this + 0x224);
+    v1 = mUnk_224;
     if ((v1 & 1) == 0) {
         return;
     }
     if ((v1 & 4) != 0) {
-        func_0200ce9c((struct Unk0200ce64 *) ((s32) &data_020ab4a0), (struct Unk0200cef8 *) ((s32) this + 0x234));
+        func_0200ce9c((struct Unk0200ce64 *) &data_020ab4a0, (struct Unk0200cef8 *) &mUnk_234);
         return;
     }
     CActor::func_v3();
@@ -130,11 +130,11 @@ void func_ov003_02115d3c(struct Unkov003_02115d3c_2 *a0) {
         return;
     }
     v1 = &a0->mUnk_1d4;
-    ((UnkVirtuals *) v1)->func_v10(0);
+    ((COBJText *) v1)->func_v10(0);
 }
 
 void func_ov003_02115d64(struct Unkov003_02115bac *a0, u8 *a1, s32 a2) {
-    ((UnkVirtuals *) &a0->mUnk_1d4)->func_v7(0, a0->mUnk_21c);
+    ((COBJText *) &a0->mUnk_1d4)->func_v7(0, a0->mUnk_21c);
     s32 b = func_ov003_02115ef0((struct Unkov003_02115bac_3 *) a0, (s32) a1);
 
     if (a0->mUnk_224 & 2) {
@@ -144,7 +144,7 @@ void func_ov003_02115d64(struct Unkov003_02115bac *a0, u8 *a1, s32 a2) {
     } else {
         a0->mUnk_228 = (a0->mUnk_22c - b) >> 1;
     }
-    ((UnkVirtuals *) &a0->mUnk_1d4)->func_v3(0, 0, 0, a2, a1, 0);
+    ((COBJText *) &a0->mUnk_1d4)->func_v3(0, 0, 0, a2, a1, 0);
 }
 
 void func_ov003_02115e28(struct Unkov003_02115bac *a0, s32 a1, s32 a2, s32 a3) {
@@ -204,21 +204,20 @@ struct Unk020aa750_3 {
 s32 func_ov003_02115ef0(struct Unkov003_02115bac_3 *a0, s32 a1) {
     s32 v1;
 
-    return func_0206ac44((NNSG2dFont *) (((struct Unk02008fb8B_3 * (*) (...))
-                                              func_02008fb8)(((struct Unk020aa750_3 *) &data_020aa750), a0->mUnk_220)),
-                         (v1 = a0->mUnk_230), (const u8 *) a1, 0);
+    return func_0206ac44((NNSG2dFont *) func_02008fb8((s32) &data_020aa750, a0->mUnk_220), (v1 = a0->mUnk_230),
+                         (const u8 *) a1, 0);
 }
 
 s32 N14CSkyObjMessage11CDrawWindowE::func_v2(s32 a1, struct Unk020291bcB *a2) {
     CActor *v1;
     s32 v3;
 
-    *(volatile s32 *) 0x4000450 = 0;
+    reg_G3_MTX_RESTORE = 0;
     v1 = mUnk_0c;
     v3 = v1->func_v11()->mUnk_04 >> 0xc;
-    *(volatile s32 *) 0x4000470 = (mUnk_0c->func_v11()->mUnk_00 >> 0xc) + 4;
-    *(volatile s32 *) 0x4000470 = v3 + 8;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    reg_G3_MTX_TRANS = (mUnk_0c->func_v11()->mUnk_00 >> 0xc) + 4;
+    reg_G3_MTX_TRANS = v3 + 8;
+    reg_G3_MTX_TRANS = a1 + 1;
     return 1;
 }
 
@@ -270,7 +269,7 @@ void N14CSkyObjMessage11CDrawWindowE::func_v3(s32 (***a1)(...), s32 a2, s32 a3) 
 }
 
 void CSkyObjMessage::func_v7() {
-    (*(s32 *) ((u8 *) this + 0x224)) = (*(s32 *) ((u8 *) this + 0x224)) & ~1;
+    mUnk_224 = mUnk_224 & ~1;
 }
 
 Unkov003_0211617c::Unkov003_0211617c() {
@@ -510,21 +509,21 @@ s32 func_ov003_021163c4(struct Unkov003_0212653c *a0, s32 a1, s32 a2, s32 a3) {
 
 void func_ov003_021163f4(s32 a0) {
     s32 v1;
-    u8 b0[16];
+    struct Unkov003_021162ccZ b0;
 
-    v1 = (s32) b0;
-    *(s32 *) ((u8 *) v1) = 0;
-    *(s32 *) ((u8 *) v1 + 4) = 0;
-    *(s32 *) ((u8 *) v1 + 8) = 0;
-    *(s32 *) ((u8 *) v1 + 0xc) = 0;
-    *(s32 *) ((u8 *) a0) = 0;
-    *(s32 *) ((u8 *) a0 + 4) = *(s32 *) ((u8 *) b0 + 4);
-    *(s32 *) ((u8 *) a0 + 8) = *(s32 *) ((u8 *) b0 + 8);
-    *(s32 *) ((u8 *) a0 + 0xc) = *(s32 *) ((u8 *) b0 + 0xc);
-    *(s32 *) ((u8 *) a0 + 0x10) = 0;
-    *(s32 *) ((u8 *) a0 + 0x14) = 0;
-    *(s32 *) ((u8 *) a0 + 0x250) = 2;
-    *(s32 *) ((u8 *) a0 + 0x258) = 0;
+    v1 = (s32) &b0;
+    ((struct Unkov003_021162ccZ *) v1)->pad_00[0] = 0;
+    ((struct Unkov003_021162ccZ *) v1)->pad_00[1] = 0;
+    ((struct Unkov003_021162ccZ *) v1)->pad_00[2] = 0;
+    ((struct Unkov003_021162ccZ *) v1)->pad_00[3] = 0;
+    ((struct Unkov003_0211644c *) a0)->mUnk_00 = 0;
+    ((struct Unkov003_0211644c *) a0)->mUnk_04 = b0.pad_00[1];
+    ((struct Unkov003_0211644c *) a0)->mUnk_08 = b0.pad_00[2];
+    ((struct Unkov003_0211644c *) a0)->mUnk_0c = b0.pad_00[3];
+    ((struct Unkov003_0211644c *) a0)->mUnk_10 = 0;
+    ((struct Unkov003_0211644c *) a0)->mUnk_14 = 0;
+    ((struct Unkov003_0211644c *) a0)->mUnk_250 = 2;
+    ((struct Unkov003_0211644c *) a0)->mUnk_258 = 0;
 }
 
 void func_ov003_02116448(void) {}
