@@ -844,7 +844,7 @@ void CFieldEnemyPokemonState::func_v3(struct Unkov002_020db5b4Y *a1, struct Unko
                   ((struct Unkov002_02117438_5 *) func_0205f25c(&data_020bd37c, (u16) p2->mUnk_85c))->mUnk_2e, 1, 0);
     func_ov002_020f7764((struct Unkov002_020f7764Z *) p2, 0x21f, 0xb4);
     data_020b617c.func_0202208c(4);
-    func_ov002_020ecc30((struct Unkov002_020ecc30Z *) ((Unkov002_021298b0 *) &data_ov002_021298b0), (s32) p2->mUnk_824);
+    func_ov002_020ecc30((struct Unkov002_020ecc30Z *) &data_ov002_021298b0, (s32) p2->mUnk_824);
 }
 
 s32 CFieldPokemon::func_v38() {
@@ -1063,7 +1063,7 @@ void func_ov002_020e946c(struct Unkov002_020e946cY *a0, struct Unkov002_020e946c
         v13 = 1;
         if (func_ov002_020eaec8((s32) &data_ov002_0212981c, (struct Unkov002_020eaec8Z *) &a1->mUnk_b4,
                                 (struct Unkov002_020eaec8Y *) &sp10, 0x7000, 0, v13) == 0 &&
-            ((s32(*)(...)) func_ov002_020eaec8)(((u8 *) &data_ov002_0212981c), v3, &sp10, 0x7000, 0, v13) == 0) {
+            ((s32(*)(...)) func_ov002_020eaec8)(&data_ov002_0212981c, v3, &sp10, 0x7000, 0, v13) == 0) {
             a0->mUnk_114 = 0;
             func_ov002_020ec2b4((struct Unkov002_020ec2b4Y *) a0->mUnk_14, (struct Unkov002_020ec2b4X *) &sp10);
             func_ov002_020ec2b4((struct Unkov002_020ec2b4Y *) a0->mUnk_14, v3);

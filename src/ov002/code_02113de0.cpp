@@ -373,7 +373,7 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d4ae8(&b18);
     func_02000eb8((struct Unk02000eb8 *) func_0200104c((struct Unk020aa0c8 *) &data_020aa0c8, 2), 1);
-    ((struct CFieldActorManage *) &data_ov002_0212c838)->func_v3(4);
+    data_ov002_0212c838.func_v3(4);
     ((struct CFieldActorManage *) mUnk_237c)->func_v3(1);
     v6 = &mUnk_1dfc;
     mUnk_57ac = func_0200e724((struct Unk0200e724Z *) v6, 0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
@@ -398,7 +398,7 @@ void CCommuWaitingRoomContext::func_v2(struct Unk020d6408G *a1) {
     func_v40(v2, v8->mUnk_08);
     func_ov002_02115438(v2);
     if (mUnk_2434 != 0) {
-        v4 = ((struct Unk020aa0c8 *) &data_020aa0c8)->mUnk_1c;
+        v4 = data_020aa0c8.mUnk_1c;
         func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
         v5 = func_v11(-1);
         func_0204c1c8((struct Unk0204c1c8 *) mUnk_2434);
@@ -682,7 +682,7 @@ void CCommuWaitingRoomContext::func_v3() {
     struct Unkov002_020d4140 *a0 = (struct Unkov002_020d4140 *) this;
     struct Unkov002_0210dc74B **v1;
 
-    (*(struct Unk020c15a8_3 *) &data_ov002_0212c838).mUnk_00->mUnk_10(((struct Unk020c15a8_3 *) &data_ov002_0212c838));
+    (*(struct Unk020c15a8_3 *) &data_ov002_0212c838).mUnk_00->mUnk_10(&data_ov002_0212c838);
     v1 = a0->mUnk_237c;
     (*v1)->mUnk_10(v1);
     func_ov002_020d4f3c((struct Unkov002_020d4140_5 *) a0);

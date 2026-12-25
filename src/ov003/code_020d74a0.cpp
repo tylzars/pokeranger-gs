@@ -770,8 +770,8 @@ void CCaptureUpperResultScreen::func_v4() {
     struct Unkov003_020d7a90 *a0 = (struct Unkov003_020d7a90 *) this;
     a0->mUnk_239c = 0;
     a0->mUnk_23a0 = 0;
-    a0->mUnk_2394 = (int) (func_0200910c((void *) &data_020aa770, 0x10000e9));
-    a0->mUnk_2398 = (int) (func_0200910c((void *) &data_020aa770, 0x100010c));
+    a0->mUnk_2394 = (int) (func_0200910c(&data_020aa770, 0x10000e9));
+    a0->mUnk_2398 = (int) (func_0200910c(&data_020aa770, 0x100010c));
     data_020b617c.func_02021e1c();
     data_020b617c.func_020219b4(0x58);
     data_020b617c.func_02021b1c(0x57, 0);
@@ -1034,8 +1034,7 @@ s32 CCaptureUpperResultScreen::func_v7() {
     v2 = a0->mUnk_243c;
     switch (v1) {
         case 0:
-            if (func_02022664((struct Unk02022610 *) (struct Unk02022610 *) ((UnkStruct_020b61b0 *) &data_020b61b0),
-                              1) == 0) {
+            if (func_02022664((struct Unk02022610 *) (struct Unk02022610 *) &data_020b61b0, 1) == 0) {
                 a0->mUnk_23a8 = 1;
                 a0->mUnk_23ac = 0;
             }

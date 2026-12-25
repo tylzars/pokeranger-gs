@@ -444,8 +444,6 @@ alias _Z13func_02006cf8PPv _ZN8COBJTextC1Ev 0
 alias _Z13func_02006d08PPv _ZN8COBJTextD1Ev 0
 alias _Z13func_02006d98Pv _Z13func_02006d98P13Unk02006d08_4 0
 alias _Z13func_02008b64P12Unk0201ceacZ _Z13func_02008b64P13Unk02007b08_7 0
-alias _Z13func_02008e30P11Unk02008e30iiii _Z13func_02008e30P11Unk02008e30iiii 0
-alias _Z13func_02009008P11Unk02009008i _Z13func_02009008P11Unk02009008i 0
 alias _Z13func_0200aca8P11Unk0200ac1ciiii _Z13func_0200aca8P12Unk0200aca8Ziiii 0
 alias _Z13func_0200b2c0P11Unk0200b2c0 _Z13func_0200b2c0P13Unk0200b2c0_2 0
 alias _Z13func_0200b300P8CG2DCelliP12Unk0200ad34BiiP12Unk0200b300B _ZN8CG2DCell13func_0200b300EiP12Unk0200b300XiiP12Unk0200b300B 0
@@ -554,8 +552,6 @@ alias _Z13func_0206bdf4iiiiiiii func_0206bdf4 0
 alias _Z13func_0208cbbcPtiiPFizEi func_0208cbbc 0
 alias _Z13func_02094b08PvS_S_ func_02094b08 0
 alias _Z19func_ov000_020d0ba4ii func_ov000_020d0ba4 0
-alias _Z19func_ov002_020d87d4P18Unkov002_020d87d4X _Z19func_ov002_020d87d4P18Unkov002_020d87d4X 0
-alias _Z19func_ov002_020d8870P18Unkov002_020d8870X _Z19func_ov002_020d8870P18Unkov002_020d8870X 0
 alias _Z19func_ov002_020da430P18Unkov002_020db5b4Y _ZN13CFieldContext19func_ov002_020da430Ev 0
 alias _Z19func_ov002_020de3a8P20CFieldToCaptureState _Z19func_ov002_020de3a8P17Unkov002_020de3a8 0
 alias _Z19func_ov002_020de4b8P20CFieldToCaptureState _Z19func_ov002_020de4b8P18Unkov002_020de4b8Y 0
@@ -614,7 +610,6 @@ alias _Z19func_ov003_020d39bcP18Unkov003_020e0c80Z _Z19func_ov003_020d39bcP17Unk
 alias _Z19func_ov003_020d3d80Pvi _Z19func_ov003_020d3d80P20Unkov003_020d2a30_22i 0
 alias _Z19func_ov003_020d4d38P11Unk0205b1f8ii _Z19func_ov003_020d4d38P17Unkov003_020d4d38ii 0
 alias _Z19func_ov003_020d5eb8P25CCaptureUpperNormalScreen _ZN25CCaptureUpperNormalScreenC1Ev 0
-alias _Z19func_ov003_020d7698P17Unkov003_020d7698i _Z19func_ov003_020d7698P17Unkov003_020d7698i 0
 alias _Z19func_ov003_020d7914P25CCaptureUpperResultScreen _ZN25CCaptureUpperResultScreenC1Ev 0
 alias _Z19func_ov003_020d98c8P26CCaptureUpperPokemonScreen _ZN26CCaptureUpperPokemonScreenC1Ev 0
 alias _Z19func_ov003_020da4c8ii _Z19func_ov003_020da4c8P17Unkov003_020da348i 0
@@ -744,7 +739,6 @@ alias _Z19func_ov028_020d44ecP12Unk02012dd0Zii _Z19func_ov028_020d44eciii 0
 alias _Z19func_ov028_020d45bcPv _ZN11CDemoObjectC1Ev 0
 alias _Z19func_ov028_020d4da8P17Unkov028_020d3228ii _Z19func_ov028_020d4da8P11CDemoObjectii 0
 alias _Z19func_ov028_020d5724PPv _ZN22CDemoTextureDataManageD1Ev 0
-alias _Z19func_ov028_020d795cP17Unkov028_020d795c _Z19func_ov028_020d795cP17Unkov028_020d795c 0
 alias _Z19func_ov028_020d7b08P14CDemoSignStateii _Z19func_ov028_020d7b08P18Unkov028_020d7b08Yii 0
 alias _Z19func_ov028_020da71cP17Unkov028_020da71ci _Z19func_ov028_020da71cP19Unkov028_020da71c_2i 0
 alias _Z19func_ov028_020da81cP17Unkov028_020da81c _Z19func_ov028_020da81cP19Unkov028_020da81c_2 0
@@ -1012,7 +1006,7 @@ alias func_0200baa8 _Z13func_0200baa8P11Unk0200b91c 0
 alias func_0200badc _Z13func_0200badcP11Unk0200b91c 0
 alias func_0200baf8 _Z13func_0200baf8P11Unk0200baf8P12Unk0200baf8Bii 0
 alias func_0200bb40 _Z13func_0200bb40P11Unk0200b91c 0
-alias func_0200bb50 __arraydtor$1931 0
+alias func_0200bb50 __arraydtor$4394 0
 alias func_0200bbbc _Z13func_0200bbbcP12Unk0200bbbcZP12Unk0200bbbcYi 0
 alias func_0200bd90 _Z13func_0200bd90PvP12Unk0200bb78Yi 0
 alias func_0200be4c _ZN17CTextureVramBlock13func_0200be4cEii 0
@@ -4199,10 +4193,10 @@ alias func_02009918 _Z13func_02009918Pvii 0
 alias func_02009924 _Z13func_02009924Pvii 0
 alias func_02009930 _Z13func_02009930Pvii 0
 alias func_0200993c _Z13func_0200993ciPvii 0
-alias func_02009bb0 _Z13func_02009bb0Pii 0
-alias func_02009db0 _Z13func_02009db0Pi 0
-alias func_02009dd0 _Z13func_02009dd0Pii 0
-alias func_02009de4 _Z13func_02009de4Pii 0
+alias func_02009bb0 _ZN18UnkStruct_02009df813func_02009bb0Ei 0
+alias func_02009db0 _ZN18UnkStruct_02009df813func_02009db0Ev 0
+alias func_02009dd0 _ZN18UnkStruct_02009df813func_02009dd0Ei 0
+alias func_02009de4 _ZN18UnkStruct_02009df813func_02009de4Ei 0
 alias func_02009df8 _ZN18UnkStruct_02009df8D1Ev 0
 alias func_02009dfc _ZN11Unk02009dfcC1Ev 0
 alias func_02009e10 _ZN11Unk02009dfcD1Ev 0
@@ -4829,7 +4823,7 @@ alias _Z18_Z13func_0200113ciz _Z13func_0200113ci 0
 alias _Z18_Z13func_02001154vz _Z13func_02001154v 0
 alias _Z18_Z13func_0200148ciz _Z13func_0200148cP11Unk02001420 0
 alias _Z18_Z13func_02005f88jz _Z13func_02005f88j 0
-alias _Z18_Z13func_02009aa0iz _Z13func_02009aa0Pi 0
+alias _Z18_Z13func_02009aa0iz _ZN18UnkStruct_02009df813func_02009aa0Ev 0
 alias _Z18_Z13func_0200ab6ciz _ZN18UnkStruct_0200ab40D1Ev 0
 alias _Z18_Z13func_0200de38vz _Z13func_0200de38v 0
 alias _Z18_Z13func_02044c0cvz _ZN10CCommuMenuD1Ev 0
@@ -4839,7 +4833,7 @@ alias _Z18_Z13func_0204b810iz _Z13func_0204b810i 0
 alias _Z19_Z13func_0200119cPvz _Z13func_0200119cPv 0
 alias _Z19_Z13func_02001e44iiz _Z13func_02001e44ii 0
 alias _Z19_Z13func_020094f8iiz _Z13func_020094f8ii 0
-alias _Z19_Z13func_02009db0Piz _Z13func_02009db0Pi 0
+alias _Z19_Z13func_02009db0Piz _ZN18UnkStruct_02009df813func_02009db0Ev 0
 alias _Z19_Z13func_02009e60Phz _Z13func_02009e60Ph 0
 alias _Z19_Z13func_0200ab40Pvz _ZN18UnkStruct_0200ab40C1Ev 0
 alias _Z19_Z13func_0200b294Pvz _ZN8CG2DCellD1Ev 0
@@ -5419,7 +5413,6 @@ alias _Z13func_0202ea08z _Z13func_0202ea08P19CEnvEffectStormEdge 0
 alias _Z13func_0202ed8cz _Z13func_0202ed8cP19CEnvEffectStormEdgeiP11Unk0202ed8c 0
 alias _Z13func_0202ee94z _ZN21CEnvEffectEmitterBaseC2Ev 0
 alias _Z13func_0202eefcz _ZN21CEnvEffectEmitterBaseD2Ev 0
-alias _Z13func_02031304P11Unk02031304i _Z13func_02031304P11Unk02031304i 0
 alias _Z13func_02031c6cz _ZN19CEnvEffectAvalanche13func_02031c6cEv 0
 alias _Z13func_02032b74z _ZN21CEnvEffectGimickStorm13func_02032b74Ei 0
 alias _Z13func_02032de4z _ZN19CEnvEffMassPrimBaseC2Ev 0
@@ -6090,7 +6083,6 @@ alias _Z19func_ov003_0210ccd8z _ZN10CSkyPlayer19func_ov003_0210ccd8Ev 0
 alias _Z19func_ov003_0210cf10z _Z19func_ov003_0210cf10P18Unkov003_0210cf10Yi 0
 alias _Z19func_ov003_0210d69cz _ZN10CSkyPlayer19func_ov003_0210d69cEv 0
 alias _Z19func_ov003_0210d978z _Z19func_ov003_0210d978P19Unkov003_0210d198_5P19Unkov003_0210a16c_7 0
-alias _Z19func_ov003_0210dfb8P17Unkov003_0210df78 _Z19func_ov003_0210dfb8P17Unkov003_0210df78 0
 alias _Z19func_ov003_0210dfd4z _Z19func_ov003_0210dfd4iii 0
 alias _Z19func_ov003_0210e2d0z _Z19func_ov003_0210e2d0P18Unkov003_0210e2d0YP18Unkov003_0210e2d0X 0
 alias _Z19func_ov003_0210ec64PvP17Unkov003_0211e4dc _Z19func_ov003_0210ec64P17Unkov003_0210ec64P17Unkov003_0211e4dc 0
@@ -6940,8 +6932,8 @@ alias func_02008f1c _ZN11Unk02008f0cD1Ev 0
 alias func_02008fb8 _Z13func_02008fb8P11Unk02009008i 0
 alias func_02009008 _Z13func_02009008P11Unk02009008i 0
 alias func_0200925c _Z13func_0200925cP11Unk020bd31ciPP11Unk0200bb78 0
-alias func_0200998c _Z13func_0200998cPi 0
-alias func_02009aa0 _Z13func_02009aa0Pi 0
+alias func_0200998c _ZN18UnkStruct_02009df813func_0200998cEv 0
+alias func_02009aa0 _ZN18UnkStruct_02009df813func_02009aa0Ev 0
 alias func_0200ac1c _Z13func_0200ac1cP11Unk0200ac1ciiii 0
 alias func_0200aca8 _Z13func_0200aca8P12Unk0200aca8Ziiii 0
 alias func_0200ad34 _Z13func_0200ad34P11Unk0200ad34iiP13Unk0200ad34_2iP12Unk0200b300Biii 0
@@ -12030,6 +12022,54 @@ alias _Z13func_02000e38P5CHeapPv _ZN5CHeap13func_02000e38EPv 0
 
 
 alias _Z13func_02003108ii _Z15func_02003108_jii 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

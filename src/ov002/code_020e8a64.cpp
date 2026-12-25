@@ -122,11 +122,11 @@ void CFieldPartyAbsorbState::func_v0(CFieldContext *param_1) {
     a1->mUnk_1f64 = 0xcbaff;
     if ((u32) ((*(struct Unk020bd32c_17 *) &data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x17) >> 0x1f ==
         0) {
-        func_ov002_020eb058((struct Unkov002_020eb058Z *) ((CFieldPartyManage *) &data_ov002_0212981c), 1, 1);
+        func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 1, 1);
         mUnk_08 = 0;
         return;
     }
-    func_ov002_020eb058((struct Unkov002_020eb058Z *) ((CFieldPartyManage *) &data_ov002_0212981c), 0, 1);
+    func_ov002_020eb058((struct Unkov002_020eb058Z *) &data_ov002_0212981c, 0, 1);
     mUnk_08 = 1;
     v1 = (*(struct Unk020bd32c_17 *) &data_020bd32c).mUnk_00;
     v2 = data_020bd32c.mUnk_04;
@@ -146,7 +146,7 @@ void CFieldPartyAbsorbState::func_v1(CFieldContext *param_1, s32 a2) {
     if (v1 == 2) {
         a1->mUnk_1f64 = param_1->func_v16() | 0x20;
     }
-    if (func_ov002_020eb1e8((struct Unkov002_020eb1e8Z *) ((CFieldPartyManage *) &data_ov002_0212981c)) != 0) {
+    if (func_ov002_020eb1e8((struct Unkov002_020eb1e8Z *) &data_ov002_0212981c) != 0) {
         return;
     }
     a1->mUnk_1f18 = 1;
@@ -260,10 +260,10 @@ void CFieldToGameOverState::func_v1(CFieldContext *a1, s32 a2) {
         }
         v1->mUnk_7f4 = 3;
     }
-    if (func_02022664((struct Unk02022610 *) ((u8 *) &data_020b61b0), 0) != 0) {
+    if (func_02022664((struct Unk02022610 *) &data_020b61b0, 0) != 0) {
         return;
     }
-    if (func_02022664((struct Unk02022610 *) ((u8 *) &data_020b61b0), 1) != 0) {
+    if (func_02022664((struct Unk02022610 *) &data_020b61b0, 1) != 0) {
         return;
     }
     if (p1->mUnk_22b8 == 1 ||

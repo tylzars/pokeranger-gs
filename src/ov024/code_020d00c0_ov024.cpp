@@ -71,7 +71,7 @@ void CPlayerSelectScene::func_v9() {
     *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & ~3) | 2;
     *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & ~3) | 3;
     GX_SetVisiblePlane(0x7);
-    func_0201c65c(((u8 *) &data_020b4da4), 1, 1, 1);
+    func_0201c65c(&data_020b4da4, 1, 1, 1);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 3, 0xd, 0x1d, 2);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -123,7 +123,7 @@ void CPlayerSelectScene::func_v10() {
     data_020b617c.func_02021d6c(0x112);
     func_020224f0(&data_020b61b0, 0, 0x1e, 1);
     func_020224f0(&data_020b61b0, 1, 0x1e, 1);
-    func_0200cee4((struct Unk0200ce64 *) &data_020ab4a0, 0);
+    func_0200cee4(&data_020ab4a0, 0);
     data_020aa7a0.func_02009db0();
 }
 
@@ -165,7 +165,7 @@ void func_ov024_020d05a4(s32 a0) {
         v8++;
         v9->mUnk_13c = 0;
     } while (v8 <= 6);
-    func_0201cccc((void *) ((u8 *) &data_020b4da4), (struct Unk02026704Y *) 0x10000e8, 1, 0, 1, 0, 1, 1, 0);
+    func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x10000e8, 1, 0, 1, 0, 1, 1, 0);
 }
 
 const struct Unkov024_020d05a4Z data_ov024_020d1118[10] = {
@@ -321,7 +321,7 @@ void CPlayerSelectScene::func_v3() {
     G3X_Reset();
     func_0200ce88((struct Unk0200ce64 *) &data_020ab4a0);
     CActorManage::func_v3();
-    func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
+    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
     func_0200cf88((struct Unk0200ce64 *) &data_020ab4a0);
     func_0200cef8((struct Unk0200ce64 *) &data_020ab4a0);
     reg_G3_SWAP_BUFFERS = 1;

@@ -57,12 +57,12 @@ void CSignMemoInputState::func_v6(s32 a1) {
             mUnk_04 = mUnk_c8c == 1 ? 2 : 3;
             return;
         case 2:
-            if (((struct Unkov030_020d3334X *) func_02001d9c((s32) ((u8 *) &data_020aa19c)))->mUnk_0c != 0) {
-                func_0201cec8((struct Unk02006d08 *) ((u8 *) &data_020b4da4));
+            if (((struct Unkov030_020d3334X *) func_02001d9c((s32) &data_020aa19c))->mUnk_0c != 0) {
+                func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
                 mUnk_c8c = 0;
                 mUnk_04 = 3;
-            } else if (func_0201ceac((struct Unk0201ceacY *) ((u8 *) &data_020b4da4)) == 0) {
-                func_0201cec8((struct Unk02006d08 *) ((u8 *) &data_020b4da4));
+            } else if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0) {
+                func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
                 mUnk_c8c = 0;
                 mUnk_04 = 3;
                 return;
@@ -113,7 +113,7 @@ void CSignMemoInputState::func_v5(struct Unkov030_020d05e0 *param_1) {
     v2 = &mUnk_10;
     v2->func_02012868();
     func_0200e920((struct Unk0200e724Z *) (a1 + 0x18), (struct Unk0200e61cZ *) mUnk_c80);
-    func_0201da34((s32) ((u8 *) &data_020b4da4));
+    func_0201da34((s32) &data_020b4da4);
     data_020bd32c.func_0205c43c(0xf, mUnk_c88);
 }
 
@@ -136,7 +136,7 @@ void CSignMemoInputState::func_v3() {
         func_0203ed2c((struct Unk0200cef8 *) &mUnk_40);
         return;
     }
-    func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
+    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
     v6 = &mUnk_10;
     v6->func_v3();
     data_020b7b38.func_02041d28();
@@ -204,7 +204,7 @@ s32 CSignMemoInputState::func_v9() {
     v1 = 0;
     v2 = mUnk_10.func_02012dd0(1);
     if (v2->mUnk_04_0 != 0) {
-        v3 = (struct Unkov030_020d3334X *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+        v3 = (struct Unkov030_020d3334X *) func_02001d9c((s32) &data_020aa19c);
         v4 = data_020aa0f4.func_0200148c();
         if (v3->mUnk_0c != 0) {
             v6 = v3->mUnk_06;

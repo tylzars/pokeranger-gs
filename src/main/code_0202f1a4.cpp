@@ -325,7 +325,7 @@ void func_0202f5f4(CEnvEffectEmitter *a0, struct Unk0202f5f4_2 *a1, struct Unk02
     while (v3 < v1) {
         a2->mUnk_34 = a0->mUnk_70;
         a2->mUnk_38 = a0->mUnk_74;
-        a2->mUnk_02 = ((UnkVirtuals *) a0)->func_v2();
+        a2->mUnk_02 = a0->func_v2();
         a2->mUnk_04 = 8;
         a2->mUnk_10 = 8;
         a2->mUnk_76 = a0->mUnk_c8;

@@ -829,7 +829,7 @@ void func_ov003_020f4a14(struct Unkov003_020f0fa4_5 *a0, struct Unkov003_020f4a1
             a0->mUnk_4c.mUnk_1c6 = a0->mUnk_4c.mUnk_1c6 | 2;
         }
     } else if (!func_ov003_020d1634()) {
-        func_02022664((struct Unk02022610 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0);
+        func_02022664((struct Unk02022610 *) &data_020b61b0, 0);
     }
     v2 = (a1->mUnk_0b >> 3) & 7;
     if (a0->mUnk_4c.mUnk_1f4 != v2) {
@@ -994,7 +994,7 @@ s32 func_ov003_020f4d64(struct Unkov003_020f4d64Z *a0, struct Unkov003_020f4d64Z
     s32 h = (0xc0 - v5) << 0xc;
     if (Unkov003_020f4d64InRectRef(a1->mUnk_00, a1->mUnk_04, 0x40000, 0x40000, 0x80000, 0x40000)) {
         for (v11 = 0; v11 < 4; v11++) {
-            v13 = MATH_Rand16_i(((struct Unk020c20bc *) &data_020c20bc), 0) >> 4 << 1;
+            v13 = MATH_Rand16_i(&data_020c20bc, 0) >> 4 << 1;
             v14 = (*(struct Unkov003_020f4d64W *) &FX_SinCosTable_).mUnk_02[v13];
             v15 = (*(struct Unkov003_020f4d64W *) &FX_SinCosTable_).mUnk_00[v13];
             v16 = a1->mUnk_00 + (s32) (((s64) v14 * v1 + 0x800) >> 12);

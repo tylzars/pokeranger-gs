@@ -132,6 +132,6 @@ void CFieldMenuScene::func_v10() {
     ((Unk0205f6d4 *) &a0->mUnk_239c)->func_0205f88c();
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
     func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
-    func_020224f0((void *) &data_020b61b0, 0, 0x1e, 1);
-    func_020224f0((void *) &data_020b61b0, 1, 0x1e, 1);
+    func_020224f0(&data_020b61b0, 0, 0x1e, 1);
+    func_020224f0(&data_020b61b0, 1, 0x1e, 1);
 }

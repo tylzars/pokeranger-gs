@@ -179,7 +179,7 @@ void CFieldRidePokemonState::func_v1(CFieldContext *param_1, s32 a2) {
             mUnk_68 = 7;
             break;
         case 7:
-            if (func_02022664((struct Unk02022610 *) ((u8 *) &data_020b61b0), 0) == 0) {
+            if (func_02022664((struct Unk02022610 *) &data_020b61b0, 0) == 0) {
                 v14 = mUnk_0c[1];
                 v14->func_v6();
                 v15 = mUnk_0c[1];

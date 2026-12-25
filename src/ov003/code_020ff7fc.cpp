@@ -516,9 +516,7 @@ void CCommuCapturePokemonNormalState::func_v1(s32 a1, struct Unkov003_020f49f0Z 
     switch (v2) {
         case 5:
             sp0.mUnk_01 = 0;
-            func_ov003_020f49f0(this, a2,
-                                (struct Unkov003_0211df3c *) ((struct Unkov003_0211df3c_18 *) &data_ov003_02122ae0),
-                                (u8 *) &sp0);
+            func_ov003_020f49f0(this, a2, (struct Unkov003_0211df3c *) &data_ov003_02122ae0, (u8 *) &sp0);
             break;
         case 10:
             break;
@@ -1063,7 +1061,7 @@ struct Unkov003_02113da0_3 {
 extern u8 data_ov003_0211c8b0[];
 void CSkyScene::func_v10() {
     struct Unkov003_020fff8c *a0 = (struct Unkov003_020fff8c *) this;
-    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, (u8 *) &data_ov003_0211c910, 0x98, data_ov003_0211c8b0);
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, &data_ov003_0211c910, 0x98, data_ov003_0211c8b0);
     a0->mUnk_14 = &data_ov003_02123158;
     a0->mUnk_10 = a0->mUnk_14->func_v6(1);
     a0->mUnk_14->mUnk_e40 = 1;

@@ -469,7 +469,7 @@ s32 func_ov002_020ee93c(struct Unkov002_020ee93cZ *a0, CFieldContext *a1) {
                 if (a0->mUnk_878 == 0) {
                     if (a0->mUnk_858 == 0) {
                         a1->func_ov002_020da430();
-                        ((Unk020bd32c *) &data_020bd32c)->func_0205c4b0(0, (s16) a0->mUnk_870);
+                        data_020bd32c.func_0205c4b0(0, (s16) a0->mUnk_870);
                         a1->mUnk_1f48->mUnk_18 = 1;
                         func_ov002_021068a8((CFieldUpper *) a1->mUnk_1f48, 2, 1, 1, 0);
                         func_ov002_020f7764((struct Unkov002_020f7764Z *) a0, 0x3f0, 0xb4);

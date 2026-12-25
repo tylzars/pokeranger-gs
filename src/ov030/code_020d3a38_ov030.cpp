@@ -64,7 +64,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
     UnkStruct_020aa0f4 *v12;
     s32 v13;
 
-    v1 = ((u8 *) &data_020b61b0);
+    v1 = &data_020b61b0;
     ((CSignMemoInputState *) a0)->CSignMemoInputState::func_v1((struct Unkov030_020d05e0 *) ((s32) a1), (s32) a2);
     v2 = a0->mUnk_04;
     switch (v2) {
@@ -74,7 +74,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
                 return;
             }
             a1->mUnk_9c = a0->mUnk_3c;
-            ((CFieldCaptureLine *) &data_020b6d20)->func_0203f0f0(mUnk_3c, 0);
+            data_020b6d20.func_0203f0f0(mUnk_3c, 0);
             func_ov030_020d3fa0(this);
             v4 = data_020b6d20.mUnk_c08;
             MIi_CpuCopy32((const void *) data_020b6d20.mUnk_0c, (void *) &a0->mUnk_40.mUnk_0c, v4 << 3);
@@ -109,20 +109,18 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             if (v8 != 0) {
                 return;
             }
-            v9 = func_ov030_020d0968((u8 *) ((u8 *) &data_ov030_020d5ed0), a1->mUnk_9c);
+            v9 = func_ov030_020d0968((u8 *) &data_ov030_020d5ed0, a1->mUnk_9c);
             if (v9 > 0) {
-                func_0201df04((UnkStruct_020b4da4 *) ((u8 *) &data_020b4da4), 0,
+                func_0201df04((UnkStruct_020b4da4 *) &data_020b4da4, 0,
                               ((struct Unkov030_020d3a38S *) func_0205f25c(&data_020bd37c, v9))->mUnk_2e);
-                func_0201cccc((void *) ((u8 *) &data_020b4da4), (struct Unk02026704Y *) 0x1000104, 0x23, 0, 1, 0, 1, 1,
-                              0);
+                func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
-                func_0201cccc((void *) ((u8 *) &data_020b4da4), (struct Unk02026704Y *) 0x1000104, 0x24, 0, 1, 0, 1, 1,
-                              0);
+                func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
             }
             a0->mUnk_04 = 9;
             return;
         case 9:
-            v10 = func_0201ceac((struct Unk0201ceacY *) ((u8 *) &data_020b4da4));
+            v10 = func_0201ceac((struct Unk0201ceacY *) &data_020b4da4);
             if (v10 != 0) {
                 return;
             }
@@ -131,7 +129,7 @@ void CSignMemoNewState::func_v1(struct Unkov030_020d05e0 *param_1, s32 a2) {
             if (v11->mUnk_0c == 0 && (v13 = (u16) (v12->mUnk_06 & 1)) == 0) {
                 return;
             }
-            func_0201cec8((struct Unk02006d08 *) ((u8 *) &data_020b4da4));
+            func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
             func_02022538((s32) v1, (s32) 0, (s32) 0xf, (s32) 1);
             func_02022538((s32) v1, (s32) 1, (s32) 0xf, (s32) 1);
             a0->mUnk_04 = 6;
@@ -184,9 +182,8 @@ void CSignMemoNewState::func_v17() {
     ((CBGText *) v2)->func_02006544(2, 6, 3);
     v2->func_v2(1);
     ((CBGText *) v2)->func_02006818(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
-    v4 = (s32) func_0200918c(
-        (void *) msg, (struct Unk02026704Y *) 0x1000104,
-        func_ov030_020d09ac((u8 *) ((u8 *) &data_ov030_020d5ed0), data_ov030_020d5e30.mUnk_00.mUnk_9c));
+    v4 = (s32) func_0200918c((void *) msg, (struct Unk02026704Y *) 0x1000104,
+                             func_ov030_020d09ac((u8 *) &data_ov030_020d5ed0, data_ov030_020d5e30.mUnk_00.mUnk_9c));
     v2->func_v3(0, 0x80, 0, 1, (const void *) v4, 1);
     delete v2;
 }
@@ -224,9 +221,9 @@ void CSignMemoOverwriteState::func_v0(struct Unkov030_020d05e0 *a1) {
     GXS_SetVisiblePlane(0x10);
     CSignMemoInputState::func_v0(a1);
     mUnk_c84 = 2;
-    data_020bd32c.func_0205c43c(0xf, func_ov030_020d0a58((s32) ((u8 *) &data_ov030_020d5ed0), (s32) a1->mUnk_9c));
-    func_020224f0((void *) &data_020b61b0, 0, 0xf, 1);
-    func_020224f0((void *) &data_020b61b0, 1, 0xf, 1);
+    data_020bd32c.func_0205c43c(0xf, func_ov030_020d0a58((s32) &data_ov030_020d5ed0, (s32) a1->mUnk_9c));
+    func_020224f0(&data_020b61b0, 0, 0xf, 1);
+    func_020224f0(&data_020b61b0, 1, 0xf, 1);
     mUnk_04 = 1;
 }
 

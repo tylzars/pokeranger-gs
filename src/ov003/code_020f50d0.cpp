@@ -821,7 +821,7 @@ struct Unkov003_020f6304Z {
 };
 
 static inline u16 rand020f6304(s32 n) {
-    return MATH_Rand16_i((struct Unk020c20bc *) &data_020c20bc, n);
+    return MATH_Rand16_i(&data_020c20bc, n);
 }
 static inline u16 dir020f6304(u16 base) {
     return rand020f6304(0x4000) + base;
@@ -861,7 +861,7 @@ void CCapturePokemon::func_ov003_020f6304(s32 a1, s32 a2) {
     sp0.mUnk_08 = a1;
     sp0.mUnk_06 = v1->mUnk_04;
     sp0.mUnk_04 = v4;
-    sp0.mUnk_09 = MATH_Rand16_i((struct Unk020c20bc *) &data_020c20bc, 0x100);
+    sp0.mUnk_09 = MATH_Rand16_i(&data_020c20bc, 0x100);
     sp0.mUnk_0a = a2;
     v2->func_v2(&sp0, 1);
 }

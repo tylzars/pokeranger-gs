@@ -443,9 +443,8 @@ void func_ov002_020d4f3c(struct Unkov002_020d4140_5 *a0) {
     func_ov002_020ec834((s32 *) &data_ov002_021298b0);
     func_ov002_020eccb0((void **) data_ov002_021298dc);
     func_ov002_020d8744((struct Unkov002_020d8744Z *) a0);
-    (*(struct Unk020c15a8_20 *) &data_ov002_0212981c)
-        .mUnk_00->mUnk_10(((struct Unk020c15a8_20 *) &data_ov002_0212981c));
-    ((struct UnkStruct_020eb454 *) &data_ov002_02129858)->func_02012868();
+    (*(struct Unk020c15a8_20 *) &data_ov002_0212981c).mUnk_00->mUnk_10(&data_ov002_0212981c);
+    data_ov002_02129858.func_02012868();
     func_0200e588((struct Unk0200e724Z *) &a0->mUnk_1dfc);
     func_0200e588((struct Unk0200e724Z *) &a0->mUnk_1e34);
     func_0200e588((struct Unk0200e724Z *) &a0->mUnk_1ea4);

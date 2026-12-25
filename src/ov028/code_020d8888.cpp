@@ -147,7 +147,7 @@ void CDemoSignState::func_v0(struct Unkov028_020d8fd8Z *param_1) {
     a1->mUnk_16c = (a1->mUnk_16c | 5) & ~2;
     a1->mUnk_08 = 0x80000;
     a1->mUnk_0c = 0x60000;
-    (*(struct Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_08(((struct Unk020c15a8_13 *) &data_020c15a8));
+    (*(struct Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_08(&data_020c15a8);
     mUnk_0c.func_ov028_020d79e8();
     a1->mUnk_65c = 0;
     a1->mUnk_1c8 = a1->mUnk_1c8 & ~4;
@@ -702,7 +702,7 @@ void CDemoSignState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
     Unkov028_020d8fd8Z *a1 = (Unkov028_020d8fd8Z *) param_1;
     s32 v1;
 
-    (*(struct Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_18(((struct Unk020c15a8_13 *) &data_020c15a8), a2);
+    (*(struct Unk020c15a8_13 *) &data_020c15a8).mUnk_00->mUnk_18(&data_020c15a8, a2);
     if (((*(struct Unk020c15a8_13 *) &data_020c15a8).mUnk_20 & 1) != 0) {
         mUnk_0c.func_ov028_020d7a74(a2);
     }

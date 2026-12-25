@@ -25,7 +25,7 @@ s32 func_ov008_020d164c(CBrowserScene *a0) {
     s32 v6;
 
     v1 = a0->mUnk_28;
-    v2 = ((u8 *) &data_020b617c);
+    v2 = &data_020b617c;
     if (v1 != 0) {
         v3 = v1 - 1;
         a0->mUnk_28 = v3;
@@ -75,7 +75,7 @@ s32 func_ov008_020d1818(CBrowserScene *a0) {
     s32 v6;
 
     v1 = a0->mUnk_28;
-    v2 = ((u8 *) &data_020b617c);
+    v2 = &data_020b617c;
     if (v1 != 0) {
         v3 = v1 - 1;
         a0->mUnk_28 = v3;
@@ -117,8 +117,8 @@ s32 func_ov008_020d1818(CBrowserScene *a0) {
         if (a0->mUnk_24 != a0->mUnk_20) {
             func_02016878((struct Unk02016750 *) &a0->mUnk_2c, 0, 0x10, 0);
             func_02016750((struct Unk02016750 *) &a0->mUnk_2c, 0, 0x10,
-                          (void *) ((void *) ((s32) func_0200918c((void *) &data_020aa770,
-                                                                  (struct Unk02026704Y *) 0x1000106, a0->mUnk_20 + 1))),
+                          (void *) ((void *) ((s32) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000106,
+                                                                  a0->mUnk_20 + 1))),
                           0x28, 2, 1, 1, 0);
         }
         return 1;
@@ -185,7 +185,7 @@ s32 func_ov008_020d1a7c(CBrowserScene *a0) {
         if (a0->mUnk_24 != a0->mUnk_20) {
             func_02016878((struct Unk02016750 *) &a0->mUnk_2c, 0, 0x10, 0);
             func_02016750((struct Unk02016750 *) &a0->mUnk_2c, 0, 0x10,
-                          (void *) ((s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000108,
+                          (void *) ((s32) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000108,
                                                         sp14.mUnk_00.mUnk_00[a0->mUnk_20] + 1)),
                           0x28, 2, 1, 1, 0);
         }

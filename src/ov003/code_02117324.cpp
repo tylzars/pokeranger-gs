@@ -225,16 +225,13 @@ void func_ov003_021176f8(struct Unkov003_021176e4_3 *a0) {
     Unk020bd508 *v1;
     s32 v2;
 
-    v1 = ((Unk020bd508 *) &data_020bd508);
+    v1 = &data_020bd508;
     v2 = v1->mUnk_02;
     if ((v2 & 1) != 0) {
         return;
     }
     v1 = (Unk020bd508 *) (v2 == 0 ? 0x1ab0 : 0x1aaf);
-    func_02010668(a0,
-                  ((struct Unk02010668_23 * (*) (...))
-                       func_0200e61c)(((CCaptureActorDataManage *) &data_ov003_0211e4dc), v1, 1, 0x45),
-                  0);
+    func_02010668(a0, ((struct Unk02010668_23 * (*) (...)) func_0200e61c)(&data_ov003_0211e4dc, v1, 1, 0x45), 0);
     ((UnkVirtuals *) a0)->func_v5(1, 0);
     ((UnkVirtuals *) a0)->func_v9(0x100000, 0xc0000);
     a0->mUnk_128 = 1;
@@ -376,7 +373,7 @@ s32 func_ov003_02117930(struct Unkov003_02117930Z *a0) {
     s32 *v5;
 
     if ((a0->mUnk_1d4 & 2) != 0) {
-        v1 = (struct Unkov003_02117930Y *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+        v1 = (struct Unkov003_02117930Y *) func_02001d9c((s32) &data_020aa19c);
         if (v1->mUnk_0c != 0) {
             v2 = v1->mUnk_06 << 0xc;
             v3 = v1->mUnk_04 << 0xc;
@@ -392,7 +389,7 @@ s32 func_ov003_02117930(struct Unkov003_02117930Z *a0) {
                 } else {
                     v5 = (s32 *) 0xfd;
                 }
-                ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))
+                ((UnkStruct_020b617c *) &data_020b617c)
                     ->func_020220cc(
                         (s32) ((struct Unkov003_02117930W *) func_0205f25c(&data_020bd37c, (s32) v5))->mUnk_2e,
                         (s32) 0x40);
@@ -907,8 +904,7 @@ struct Unkov003_02113da0_2 {
 
 extern u8 data_ov003_0211dc28[];
 void CSkyGameScene::func_v10() {
-    ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(0, ((u8 *) &data_ov003_0211dc98), 0x8f, data_ov003_0211dc28);
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, &data_ov003_0211dc98, 0x8f, data_ov003_0211dc28);
     mUnk_14 = &data_ov003_02123158;
     mUnk_10 = (CSkyState *) mUnk_14->func_v6(5);
     mUnk_14->mUnk_e40 = 5;
@@ -1004,7 +1000,7 @@ void func_ov003_02117ed0(CSkyGameScene *a0) {
     s32 v4;
     s32 v5;
 
-    v1 = ((Unk0200ce64 *) &data_020ab4a0);
+    v1 = &data_020ab4a0;
     v2 = a0->mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);

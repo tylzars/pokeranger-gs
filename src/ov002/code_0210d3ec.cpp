@@ -137,7 +137,7 @@ void CCommuContext::func_v2(struct Unk020d6408G *a) {
     mUnk_2384 = 0;
     mUnk_2388 = 0;
     if (mUnk_2434 != NULL) {
-        s32 v13 = ((struct Unk020aa0c8 *) &data_020aa0c8)->mUnk_1c;
+        s32 v13 = data_020aa0c8.mUnk_1c;
         func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
         CFieldActor *p = func_v11(-1);
         mUnk_2434->func_0204c1c8();

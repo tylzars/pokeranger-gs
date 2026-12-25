@@ -1393,20 +1393,19 @@ s32 func_ov003_020fb218(struct Unkov003_020fb218_2 *a0, struct Unkov003_020d2284
         case 1:
             a0->mUnk_06 = a0->mUnk_06 + 1;
             if (a0->mUnk_06 == 0xa) {
-                func_0201c65c(((u8 *) &data_020b4da4), 1, 0, 1);
+                func_0201c65c(&data_020b4da4, 1, 0, 1);
                 ((CBinaryFileLoadManage *) ((*(struct Unk020aa2d4_7 **) &data_020aa2d4)))
-                    ->func_02002960(1, (void *) (((u8 *) &data_ov003_0211c47c)), 0xdd, (void *) data_ov003_0211c42c);
-                func_0201df04((UnkStruct_020b4da4 *) ((u8 *) &data_020b4da4), 0, a1->mUnk_89);
-                func_0201cccc((void *) ((u8 *) &data_020b4da4), (struct Unk02026704Y *) 0x10000e9, 0x27, 0, 1, 0, 0, 0,
-                              0);
+                    ->func_02002960(1, (void *) (&data_ov003_0211c47c), 0xdd, (void *) data_ov003_0211c42c);
+                func_0201df04((UnkStruct_020b4da4 *) &data_020b4da4, 0, a1->mUnk_89);
+                func_0201cccc((void *) &data_020b4da4, (struct Unk02026704Y *) 0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
                 func_ov003_020fb4a8((struct Unkov003_020fb218 *) a0);
                 func_ov003_020d41c8((struct Unkov003_020d41c8Z *) a1, 2);
                 a0->mUnk_04 = 2;
             }
             break;
         case 2:
-            if (func_0201ceac((struct Unk0201ceacY *) ((u8 *) &data_020b4da4)) == 0) {
-                func_0201cec8((struct Unk02006d08 *) ((u8 *) &data_020b4da4));
+            if (func_0201ceac((struct Unk0201ceacY *) &data_020b4da4) == 0) {
+                func_0201cec8((struct Unk02006d08 *) &data_020b4da4);
                 func_ov003_020fb5f8((struct Unkov003_020fb218 *) a0, (struct Unkov003_020d2a30_8 *) a1);
             }
             break;

@@ -339,7 +339,7 @@ void func_02017d5c(struct Unk02017d5cU_2 *a0) {
         }
         a0->mUnk_2364 = 0;
     }
-    func_0200bb40((struct Unk0200b91c *) ((u8 *) &data_020aa7d4));
+    func_0200bb40((struct Unk0200b91c *) &data_020aa7d4);
     func_0200bb40(&data_020aa7d4[1]);
     if (a0->mUnk_278 != 0) {
         return;

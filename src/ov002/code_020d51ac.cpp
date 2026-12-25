@@ -112,7 +112,7 @@ void CFieldContext::func_v4(s32 a, UnkStruct_020422a4 *b) {
         Unk020031acB e(func_ov002_020d9ef4(this) << 12, func_ov002_020d9ef4(this) << 12);
 
         d.mUnk_04 -= 0xc000;
-        func_02025d04((UnkStruct_020287f4 *) &data_020b6468, 0xe8, &d, 0);
+        func_02025d04(&data_020b6468, 0xe8, &d, 0);
         func_02025ef8(&data_020b6468, 0xe8, (struct Unk0202bd34B *) &e, 0);
     }
     if ((mUnk_1f24 & 2) && mUnk_1f18 == 0 && mUnk_1f14 == 1 && func_v22(-1) && mUnk_1f28) {

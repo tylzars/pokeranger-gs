@@ -311,7 +311,7 @@ void CEnvEffectPrimTri::func_v8(u32 a1) {
     v1 = a0->mUnk_e8;
     switch (v1) {
         case 0:
-            if (((UnkVirtuals *) a0)->func_v4() >= 0xa7 && ((UnkVirtuals *) a0)->func_v4() <= 0xad) {
+            if (a0->func_v4() >= 0xa7 && a0->func_v4() <= 0xad) {
                 ((CEnvEffectBase *) a0)->CEnvEffectBase::func_v18(0, -1);
                 a0->mUnk_e8 = 2;
             } else {
@@ -366,7 +366,7 @@ void CEnvEffectPrimTri::func_v8(u32 a1) {
         if (a0->mUnk_146 != 0) {
             a0->mUnk_146--;
         } else {
-            ((UnkVirtuals *) a0)->func_v27();
+            a0->func_v27();
         }
     }
 }
@@ -377,7 +377,7 @@ void CEnvEffectPrimTri::func_v20() {
     CEnvEffectPrimTri *a0 = this;
     s32 v1;
 
-    v1 = ((UnkVirtuals *) a0)->func_v4();
+    v1 = a0->func_v4();
     if (v1 == 0xb0 || v1 == 0xb1 || v1 == 0xb2 || v1 == 0xa6) {
         if (a0->mUnk_e8 != 3) {
             a0->mUnk_e8 = 3;
@@ -585,7 +585,7 @@ void CEnvEffectFilterBase::func_v8(u32 a1) {
         if (v1 == b1) {
             break;
         }
-        ((UnkVirtuals *) a0)->func_v27();
+        a0->func_v27();
         a0->mUnk_9e = a0->func_02033ff8();
         v1++;
     }

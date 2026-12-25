@@ -185,7 +185,7 @@ void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
     sp0.mUnk_04 = a1;
     sp0.mUnk_38 = v3;
     sp0.mUnk_0a = mUnk_92c;
-    func_02023a98((UnkStruct_020287f4 *) &data_020b6468, (UnkStruct_02023088 *) &sp0);
+    func_02023a98(&data_020b6468, (UnkStruct_02023088 *) &sp0);
 }
 
 s32 CFieldTargetObjectSpout::func_v35(s32 a1) {
@@ -326,7 +326,7 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     struct Unk020f4380Pos pos = *(struct Unk020f4380Pos *) &data_ov002_021260e0->mUnk_120;
     if (func_02003228(pos.x - func_v11()->mUnk_00) < 0xc0000) {
         if (func_02003228(pos.y - func_v11()->mUnk_04) < 0xa0000) {
-            func_ov002_020ec880((struct Unkov002_020ec880Y *) ((Unkov002_021298b0 *) &data_ov002_021298b0),
+            func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0,
                                 (struct Unkov002_020ec880Z *) &mUnk_804, 1);
         }
     }

@@ -746,7 +746,7 @@ void func_ov002_020f7a40(struct Unkov002_020f7a40Y *a0, s32 a1, s32 a2) {
     sp4.mUnk_38 = v12 + (a0->mUnk_7b5 << 0xc);
     sp4.mUnk_0a = a0->mUnk_124;
     sp4.mUnk_24 = ((CFieldContext *) v1)->func_v11(-1)->mUnk_7f8;
-    ((UnkStruct_020287f4 *) &data_020b6468)->func_020237f0((UnkStruct_02023088 *) &sp4);
+    data_020b6468.func_020237f0((UnkStruct_02023088 *) &sp4);
 }
 
 struct Unk0205646c {

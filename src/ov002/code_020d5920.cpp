@@ -509,15 +509,13 @@ void func_ov002_020d5b44(struct Unkov002_020d5aac_2 *a0) {
         struct Unk020d5b44Keys *q = (struct Unk020d5b44Keys *) data_020bd32c.mUnk_00;
         s32 j = data_020bd32c.mUnk_04;
         if (q[j].b8 == 0 && q[j].b9 == 0) {
-            (*(struct Unk020c15a8_19 *) &data_ov002_0212981c)
-                .mUnk_00->mUnk_1c(((struct Unk020c15a8_19 *) &data_ov002_0212981c));
+            (*(struct Unk020c15a8_19 *) &data_ov002_0212981c).mUnk_00->mUnk_1c(&data_ov002_0212981c);
         }
     }
     if ((((CFieldContext *) a0)->func_v16() & 0x80000) != 0 &&
         (u32) ((*(struct Unk020bd32c_15 *) &data_020bd32c).mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0xf) >> 0x1f ==
             0) {
-        (*(struct Unk020c15a8_19 *) &data_ov002_02129858)
-            .mUnk_00->mUnk_1c(((struct Unk020c15a8_19 *) &data_ov002_02129858));
+        (*(struct Unk020c15a8_19 *) &data_ov002_02129858).mUnk_00->mUnk_1c(&data_ov002_02129858);
     }
     if ((((CFieldContext *) a0)->func_v16() & 0x800) != 0) {
         v6 = a0->mUnk_1f38;

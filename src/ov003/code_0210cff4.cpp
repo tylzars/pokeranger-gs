@@ -528,7 +528,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
         return;
     }
     func_ov003_0210dfd4((s32) &mUnk_b3c, (s32) v4, (s32) &mUnk_1dc);
-    func_0200ce9c((struct Unk0200ce64 *) ((Unk0200ce64 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_b3c);
+    func_0200ce9c((struct Unk0200ce64 *) &data_020ab4a0, (struct Unk0200cef8 *) &mUnk_b3c);
 }
 
 extern const u8 data_ov003_0211982c[];

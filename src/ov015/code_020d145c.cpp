@@ -25,8 +25,8 @@ s32 data_ov015_020d1b4c[124] = {
 void CQuestScene::func_ov015_020d145c(s32 a1) {
     func_02016878((struct Unk02016750 *) &mUnk_18, 0, 0xd, 0);
     func_02016750((struct Unk02016750 *) &mUnk_18, 0, 0xd,
-                  (void *) (func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000101, a1 + 1)), 0x28, 2,
-                  3, 1, 0);
+                  (void *) (func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000101, a1 + 1)), 0x28, 2, 3, 1,
+                  0);
     switch (a1) {
         case 0:
             func_02016c84((struct Unk02016c84Y *) &mUnk_18, 0, 0, 0);

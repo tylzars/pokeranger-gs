@@ -74,7 +74,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, UnkStruct_020422a4 *param_2) {
     }
     func_ov002_021157f8();
     if ((mUnk_1f24 & 1) != 0) {
-        func_ov002_020ec92c((struct Unkov002_020ec92cX_2 *) ((u8 *) &data_ov002_021298b0), (s32) this);
+        func_ov002_020ec92c((struct Unkov002_020ec92cX_2 *) &data_ov002_021298b0, (s32) this);
     }
     if ((mUnk_1f24 & 2) != 0) {
         CCommuPokemonManage *m = &data_ov002_0212c838;

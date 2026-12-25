@@ -14,7 +14,7 @@ void CSkyActor::CDrawPers::func_v3(IDrawableListener *param_1) {
     CActor::CDrawImp *v1;
 
     v1 = &mUnk_0c->mUnk_148;
-    ((UnkVirtuals *) v1)->func_v3(param_1);
+    v1->func_v3(param_1);
 }
 
 s32 func_ov003_0210aaa8(s32 a0) {

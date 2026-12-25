@@ -225,10 +225,10 @@ void CCaptureContext::func_v7() {
     if ((struct Unkov003_0211e230_25 *) ::func_ov003_020d40cc((CCaptureContext *) a0)) {
         v1 = a0->mUnk_08;
         (*v1)->mUnk_20(v1);
-        ((UnkStruct_020b4da4 *) (((u8 *) &data_020b4da4)))->func_0201d6b4();
+        ((UnkStruct_020b4da4 *) (&data_020b4da4))->func_0201d6b4();
         func_0200eb58((struct Unk0200eb58X *) data_ov003_0211e4a4);
     }
-    func_0200eb58((struct Unk0200eb58X *) ((CCaptureActorDataManage *) &data_ov003_0211e4dc));
+    func_0200eb58((struct Unk0200eb58X *) &data_ov003_0211e4dc);
     v2 = 0;
     v3 = ((struct Unkov003_0211e224_19 *) &data_ov003_0211e224)->mUnk_0c;
     while (TRUE) {
@@ -697,20 +697,19 @@ void CCaptureContext::func_v8() {
     s32 v4;
 
     if ((struct Unkov003_0211e230_25 *) ::func_ov003_020d40cc((CCaptureContext *) a0)) {
-        (*(struct Unk020c15a8_7 *) &data_020c15a8).mUnk_00->mUnk_1c(((struct Unk020c15a8_7 *) &data_020c15a8));
-        func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
+        (*(struct Unk020c15a8_7 *) &data_020c15a8).mUnk_00->mUnk_1c(&data_020c15a8);
+        func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
     }
     v1 = a0->mUnk_20;
     if (v1 == 0) {
         v2 = a0->mUnk_48;
         if (v2 == 0 && (a0->mUnk_28 & 4) != 0) {
-            func_0202359c((UnkStruct_020287f4 *) ((struct Unk020b6468_11 *) &data_020b6468));
-            ((CCaptureBG *) (((CCaptureBG *) &data_020b7b38)))->func_02041d28();
+            func_0202359c((UnkStruct_020287f4 *) &data_020b6468);
+            ((CCaptureBG *) (&data_020b7b38))->func_02041d28();
             if (a0->mUnk_200 != 0) {
                 ((CCaptureBG *) &a0->mUnk_cc)->func_02041d28();
             }
-            func_ov003_020e4948(
-                (struct Unkov003_0211e230_32 *) ((struct Unkov003_0211e224_19 *) &data_ov003_0211e224)->mUnk_0c);
+            func_ov003_020e4948((struct Unkov003_0211e230_32 *) data_ov003_0211e224.mUnk_0c);
             v3 = (Unkov003_0211e22c_13 *) ((*(struct Unkov003_0211e224_19 *) &data_ov003_0211e224).mUnk_08);
             v3->mUnk_00->mUnk_1c(v3);
             func_ov003_020f83a8((*(struct Unkov003_0211e224_19 *) &data_ov003_0211e224).mUnk_04);
@@ -1195,7 +1194,7 @@ s32 func_ov003_020d3d80(struct Unkov003_020d2a30_22 *a0, s32 a1) {
 
     v1 = a0->mUnk_10;
     a0->mUnk_14 = a1;
-    v2 = ((Unkov003_020d1d38T *) &data_020b7ad8);
+    v2 = &data_020b7ad8;
     data_020b617c.func_02021c40(0x100);
     switch (a1) {
         case 4:

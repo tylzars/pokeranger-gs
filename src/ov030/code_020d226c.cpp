@@ -242,7 +242,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
         return;
     }
     v3 = *(s32 *) ((u8 *) this + 0x1b1ec);
-    v4 = (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov030_020d5e20) + 0x58) & 8) != 0;
+    v4 = (*(s32 *) ((u8 *) *(s32 *) &data_ov030_020d5e20 + 0x58) & 8) != 0;
     if (v4 == 1) {
         v3++;
     }
@@ -381,7 +381,7 @@ void CSignMemoInputState::func_v0(struct Unkov030_020d05e0 *a1) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x318 | 0x400;
-    func_0201c65c((void *) &data_020b4da4, 3, 0, 1);
+    func_0201c65c(&data_020b4da4, 3, 0, 1);
     mUnk_08 = 0;
     mUnk_30 = 0;
     mUnk_38 = 0;

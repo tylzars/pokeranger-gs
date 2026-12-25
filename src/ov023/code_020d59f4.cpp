@@ -142,7 +142,7 @@ void CWaterActor::func_v3() {
              (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov023_020d5b84_inline(a0)) >>
          0xc;
     func_ov023_020d5ca0((s32) &a0->mUnk_214, (s32) v7, (s32) v8, (s32) a0->CActor::func_v21(), (s32) v5);
-    func_0200ce9c((struct Unk0200ce64 *) &data_020ab4a0, (struct Unk0200cef8 *) &a0->mUnk_214);
+    func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) &a0->mUnk_214);
 }
 
 void func_ov023_020d5c4c(struct Unkov023_020d5c8c *a0, s32 a1, s32 a2, s32 a3) {

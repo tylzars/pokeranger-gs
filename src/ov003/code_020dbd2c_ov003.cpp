@@ -689,16 +689,16 @@ void CCapturePichuSupport::func_v7() {
     s32 v1 __attribute__((aligned(4)));
 
     if ((mUnk_1e8 & 1) != 0) {
-        ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_020220ac(0x1aa, 0);
-        ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_020220ac(0x1ab, 0);
-        ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_020220ac(0x1ac, 0);
-        ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_020220ac(0x1ad, 0);
+        ((UnkStruct_020b617c *) &data_020b617c)->func_020220ac(0x1aa, 0);
+        ((UnkStruct_020b617c *) &data_020b617c)->func_020220ac(0x1ab, 0);
+        ((UnkStruct_020b617c *) &data_020b617c)->func_020220ac(0x1ac, 0);
+        ((UnkStruct_020b617c *) &data_020b617c)->func_020220ac(0x1ad, 0);
         v1 = mUnk_1e4;
         if (v1 == 2 || v1 == 3) {
             func_ov003_020dbfcc(this);
         }
     }
-    ((UnkStruct_020b617c *) ((struct Unk020b617c *) &data_020b617c))->func_02021c60(0x7f, 1);
+    ((UnkStruct_020b617c *) &data_020b617c)->func_02021c60(0x7f, 1);
     mUnk_1e8 = 0;
     func_02013d90((struct Unk02013d90_24 *) &mUnk_f0, 0, 0, 0);
     func_v8(0x40000, 0xe0000, 0);

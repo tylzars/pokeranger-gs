@@ -287,7 +287,7 @@ s32 func_ov023_020d13bc(void) {
 }
 
 s32 func_ov023_020d13e8(s32 *a0) {
-    func_ov023_020d0e44((s32) ((u8 *) &data_ov023_020d9470), (u8 *) *a0);
+    func_ov023_020d0e44((s32) &data_ov023_020d9470, (u8 *) *a0);
     return 0;
 }
 
@@ -307,8 +307,7 @@ s32 func_ov023_020d1438(s32 *a0) {
 }
 
 s32 func_ov023_020d1454(s32 *a0) {
-    func_ov023_020d0fbc((struct Unkov023_020d0fbc *) ((s32) ((u8 *) &data_ov023_020d9470)), a0[0] << 0xc, a0[1] << 0xc,
-                        a0[2]);
+    func_ov023_020d0fbc((struct Unkov023_020d0fbc *) ((s32) &data_ov023_020d9470), a0[0] << 0xc, a0[1] << 0xc, a0[2]);
     return 0;
 }
 

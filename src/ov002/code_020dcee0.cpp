@@ -48,7 +48,7 @@ s32 func_ov002_020dcee0(CFieldTargetClearState *a0, CFieldContext *a1) {
     } else if (!a0->mUnk_29c[v1]) {
         if (func_ov002_020f62f8((struct Unkov002_020f6224_3 *) &a0->mUnk_08) == 1) {
             v3 = (s32) a0->mUnk_08.mUnk_24;
-            v4 = (CFieldPokemon *) func_02012934((struct Unk02012934B *) ((u8 *) &data_ov002_02126138),
+            v4 = (CFieldPokemon *) func_02012934((struct Unk02012934B *) &data_ov002_02126138,
                                                  (struct Unk02012934_2 *) v2, 1);
             func_02010668((void *) v4, (void *) v3, v2);
             v4->mUnk_08 = v1 | 0x40000000;

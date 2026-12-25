@@ -547,7 +547,7 @@ void func_ov027_020e8b88(UnkStruct_ov027_020e84e0 *a0) {
     func_02016750((struct Unk02016750 *) a0->mUnk_00, 1, 0,
                   (void *) (s32) func_0200918c((void *) a0->mUnk_04, (struct Unk02026704Y *) 0x10000f9, 0x4c), 0x70,
                   0x64, 3, 1, 0);
-    OS_SPrintf((char *) sp14, (const char *) ((u8 *) &data_ov027_020eac28),
+    OS_SPrintf((char *) sp14, (const char *) &data_ov027_020eac28,
                (s32) func_0200918c((void *) a0->mUnk_04, (struct Unk02026704Y *) 0x10000f9, 0x3d),
                data_020bd32c.func_0205c3a4_inline()->mUnk_04);
     func_02016750((struct Unk02016750 *) a0->mUnk_00, 1, 0, (void *) sp14, 8, 0x84, 1, 0, 0);

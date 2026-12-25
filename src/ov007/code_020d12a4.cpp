@@ -54,7 +54,7 @@ s32 func_ov007_020d12a4(CSignScene *p0) {
     s32 v9;
     CActor *v10;
 
-    v1 = (CTouchPanel *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+    v1 = (CTouchPanel *) func_02001d9c((s32) &data_020aa19c);
     v2 = &data_020b617c;
     if (p0->mUnk_5900 == 1) {
         v3 = p0->mUnk_591c;
@@ -198,7 +198,7 @@ void CSignScene::func_v3() {
     v1->func_v3();
     func_02020b80((struct Unk02020b80_2 *) &mUnk_10);
     func_020182e8((u8 *) &mUnk_3558);
-    func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
+    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
     data_020b7b38.func_02041d28();
     func_0200cf7c((struct Unk0200ce64 *) (&data_020ab4a0));
     func_0200d018((struct Unk0200ce64 *) (&data_020ab4a0));

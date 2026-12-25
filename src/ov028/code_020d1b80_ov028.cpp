@@ -104,12 +104,12 @@ void CDemoScene::func_v9() {
     reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
     if (func_0207331c((vu16 *) 0x400006c) > 0) {
-        func_020225d8((struct Unk02022414 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0);
-        func_020225d8((struct Unk02022414 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 1);
+        func_020225d8((struct Unk02022414 *) &data_020b61b0, 0);
+        func_020225d8((struct Unk02022414 *) &data_020b61b0, 1);
         return;
     }
-    func_020225a0((struct Unk02022414 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0);
-    func_020225a0((struct Unk02022414 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 1);
+    func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
+    func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
 }
 
 typedef s32 (*FN)(...);
@@ -125,7 +125,7 @@ void CDemoScene::func_v10() {
     FS_LoadOverlay(0, id);
     h = ~(s32) func_ov028_020d22f0;
     v1 += ((s32) func_ov000_020d0550((void (*)()) func_ov028_020d1b80, (void (*)()) func_ov028_020d22f0, 0) == h) << 7;
-    data_020aa2d4->func_02002960(0, (void *) ((void *) (s32) ((u8 *) &data_ov028_020dce40)), 0xc5,
+    data_020aa2d4->func_02002960(0, (void *) ((void *) (s32) &data_ov028_020dce40), 0xc5,
                                  (void *) ((void *) data_ov028_020dcddc));
     mUnk_14 = (struct Unkov028_020d233c *) &data_ov028_020dd710;
     mUnk_10 = (CDemoState *) data_ov028_020dd710.mUnk_00.func_v0(1);
@@ -208,7 +208,7 @@ s32 CDemoScene::func_ov028_020d20b8(struct Unkov028_020d233c *a1, s32 a2) {
     if (v8 >= 0) {
         v2 = v8;
         if (v8 == 1 || v8 == 0x1c || v8 == 0x36) {
-            ((Unk020bd32c *) (((u8 *) &data_020bd32c)))->func_0205e8b0();
+            ((Unk020bd32c *) (&data_020bd32c))->func_0205e8b0();
         }
     }
     return v2;

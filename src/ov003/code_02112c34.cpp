@@ -52,7 +52,7 @@ void func_ov003_02112c34(struct Unkov003_02112c34Y *a0) {
     struct Unkov003_02112c34Z **v9;
 
     v1 = a0->mUnk_10;
-    v2 = ((u8 *) &data_020b61b0);
+    v2 = &data_020b61b0;
     switch (v1) {
         case 1:
             if (func_02022664((struct Unk02022610 *) v2, 1) != 0) {
@@ -280,8 +280,7 @@ s32 CSkyUpperFreeFlight::func_v7() {
             func_0200b874((struct Unk0200b874 *) a0->mUnk_20c, 0);
             a0->mUnk_29c = 1;
         }
-        v3 = (struct Unkov003_02113290U *) func_ov003_0210beb8((s32) ((u8 *) &data_ov003_02126308),
-                                                               (s32) (u16) v1->mUnk_23b4);
+        v3 = (struct Unkov003_02113290U *) func_ov003_0210beb8((s32) &data_ov003_02126308, (s32) (u16) v1->mUnk_23b4);
         v4 = v3->mUnk_04;
         a0->mUnk_328 = v3->mUnk_02 << 0xc;
         a0->mUnk_32c = v4 << 0xc;

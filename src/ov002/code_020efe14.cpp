@@ -212,8 +212,7 @@ s32 CFieldTargetObjectMine::func_v30(s32 a1) {
             }
             break;
     }
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) ((Unkov002_021298b0 *) &data_ov002_021298b0),
-                        (struct Unkov002_020ec880Z *) &mUnk_804, 1);
+    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0, (struct Unkov002_020ec880Z *) &mUnk_804, 1);
     return v1 != mUnk_858;
 }
 

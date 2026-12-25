@@ -59,7 +59,7 @@ void *CFieldContext::func_v14(s32 a1) {
         case 3:
             return &data_ov002_02128ae0;
         case 4:
-            return ((u8 *) &data_ov002_02128afc);
+            return &data_ov002_02128afc;
         case 5:
             return data_ov002_02128b18;
         case 6:
@@ -133,7 +133,7 @@ void func_ov002_020d85e8(struct Unkov002_020d85e8Z *a0, s32 a1) {
 
     a0->mUnk_22b0 = a1;
     v1 = data_020aa2d4;
-    v2 = (Unk0205f364 *) func_0205f364((void *) ((u8 *) &data_020bd3f4), a1);
+    v2 = (Unk0205f364 *) func_0205f364((void *) &data_020bd3f4, a1);
     v1->func_v0(a0->mUnk_1fd0, v2->mUnk_02 + 0x47d, a0->mUnk_2370, 0);
     func_0200925c((struct Unk020bd31c *) a0->mUnk_2378, v2->mUnk_03 + 0x1000003, (struct Unk0200bb78 **) a0->mUnk_2374);
     data_020aa770.func_0200916c((struct Unk020bd31c *) a0->mUnk_2378);
@@ -868,7 +868,7 @@ void func_ov002_020d8698(struct Unkov002_020d4140_7 *a0, s32 a1) {
     s32 v2;
 
     a0->mUnk_22b0 = a1;
-    v1 = (Unk0205f364 *) func_0205f364((void *) ((u8 *) &data_020bd3f4), a1);
+    v1 = (Unk0205f364 *) func_0205f364((void *) &data_020bd3f4, a1);
     v2 = data_020bd32c.func_0205e9f4()->mUnk_00 >> 8;
     func_02079fa8(data_020bd32c.func_0205e9f4(), a0->mUnk_2370);
     func_0200200c((struct Unk0200200cZ *) &a0->mUnk_1fd0, (struct Unk0200bb78 **) a0->mUnk_2370, v2, 1);

@@ -632,7 +632,7 @@ void func_ov026_020d16d8(CButtonStamper *a0) {
         func_02016d6c((struct Unk02016c84Y *) v1, v2, v3, 1);
     }
     a0->mUnk_10 = a0->mUnk_14;
-    ((s32(*)(...)) func_ov026_020d1544)(a0);
+    func_ov026_020d1544(a0);
 }
 
 s32 CButtonStamper::func_ov026_020d1720() {

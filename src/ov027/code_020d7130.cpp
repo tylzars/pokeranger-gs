@@ -477,7 +477,7 @@ void func_ov027_020d7b78(UnkStruct_ov027_020d68c0 *a0) {
             func_ov027_020d74e8(a0, 8);
             break;
         case 0x14:
-            ((s32(*)(...)) func_ov027_020d74e8)(a0, 8);
+            func_ov027_020d74e8(a0, 8);
             break;
         case 0x13:
             a0->mUnk_00->func_ov027_020db608(0x72, 0);

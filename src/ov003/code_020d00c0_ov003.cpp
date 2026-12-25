@@ -735,8 +735,7 @@ void CCaptureScene::func_v12() {
     data_020b617c.func_02021c30(0);
     data_020b617c.func_020220ac(0x152, 0);
     data_020b617c.func_0202215c();
-    ((CBinaryFileLoadManage *) data_020aa2d4)
-        ->func_02002960(0, ((u8 *) &data_ov003_0211a7e4), 0x130, data_ov003_0211a77c);
+    ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, &data_ov003_0211a7e4, 0x130, data_ov003_0211a77c);
 }
 
 void CCaptureScene::func_v14() {

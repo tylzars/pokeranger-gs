@@ -250,7 +250,7 @@ void func_ov003_020f92a4(struct Unkov003_020f92a4 *a0, s32 a1, s32 a2) {
 
     v1 = (void *) data_020b99f8->func_020445fc(a2);
     OS_SPrintf((char *) spc, (const char *) data_ov003_0211c1b0, v1,
-               (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x1000001, 1));
+               (s32) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x1000001, 1));
     v2 = &a0->mUnk_210;
     ((COBJText *) v2)->func_v3(a1, 0x70, 0, 1, spc, 1);
 }
@@ -325,7 +325,7 @@ void CCaptureBeforeState::func_v4(struct Unkov003_020f953cY *a1) {
     func_020091b0(&data_020aa770, 0x1000000);
     func_020091b0(&data_020aa770, 0x100010c);
     if (func_ov003_020d40cc((CCaptureContext *) a1) != 0) {
-        func_0201c65c((void *) &data_020b4da4, 1, 2, 1);
+        func_0201c65c(&data_020b4da4, 1, 2, 1);
     }
     func_02009e60((u8 *) b32);
 }

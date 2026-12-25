@@ -886,7 +886,7 @@ Unk02009370 *func_02063768(struct Unk020c15a8_26 *a0, s32 a1) {
         a0->mUnk_454 = a0->mUnk_454 + 1;
         a0->mUnk_434[v1] = a1;
         ((CTutorialManage *) a0)->func_020639b0(1);
-        v3 = (Unk02009370 *) func_0200910c((void *) &data_020aa770, a1);
+        v3 = (Unk02009370 *) func_0200910c(&data_020aa770, a1);
         ((CTutorialManage *) a0)->func_020639d0();
         if (func_0200937c(v3) == 1) {
             return v3;
@@ -952,7 +952,7 @@ void *func_020639a4(void *a0, s32 a1) {
 }
 
 void CTutorialManage::func_020639b0(s32 a1) {
-    mUnk_6bc = ((struct Unk020aa0c8 *) &data_020aa0c8)->mUnk_1c;
+    mUnk_6bc = data_020aa0c8.mUnk_1c;
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, a1);
 }
 
@@ -1048,8 +1048,7 @@ void CTutorialObject::func_v2(s32 a1) {
             mUnk_260 = mUnk_260 & ~2;
         }
     }
-    if ((mUnk_260 & 8) != 0 &&
-        (v5 = func_02063570((s32) ((struct Unk020c15a8_26 *) &data_020c15a8), (s32) mUnk_2ac)) != 0) {
+    if ((mUnk_260 & 8) != 0 && (v5 = func_02063570((s32) &data_020c15a8, (s32) mUnk_2ac)) != 0) {
         CG2DCell::mUnk_00 = (struct Unk0200ad34 *) v5;
         func_0200b888((struct Unk0200b888 *) (CG2DCell *) &this->CG2DCell::mUnk_00, mUnk_2a8, 0x1000, 0);
         mUnk_260 = (mUnk_260 & ~8) | 0x20;
@@ -1098,8 +1097,8 @@ void CTutorialObject::func_v3() {
         return;
     }
     struct Unkov002_020ec5d8 sp0 = *(struct Unkov002_020ec5d8 *) func_v11();
-    func_0200b91c((void *) &this->CG2DCell::mUnk_00, GetObjCharVramMode(),
-                  (struct Unk0200b91c *) ((Unk0200b91c *) &data_020aa7d4), (void *) &sp0);
+    func_0200b91c((void *) &this->CG2DCell::mUnk_00, GetObjCharVramMode(), (struct Unk0200b91c *) &data_020aa7d4,
+                  (void *) &sp0);
 }
 
 struct Unk02063f00Z {
@@ -1306,7 +1305,7 @@ void func_020643f0(struct Unk020643f0 *a0, s32 a1) {
     s32 v2;
 
     a0->mUnk_2ac = a1;
-    v1 = func_02063570((s32) ((struct Unk020c15a8_26 *) &data_020c15a8), (s32) a1);
+    v1 = func_02063570((s32) &data_020c15a8, (s32) a1);
     a0->mUnk_1d4 = v1;
     v2 = a0->mUnk_260;
     if (v1 != 0) {

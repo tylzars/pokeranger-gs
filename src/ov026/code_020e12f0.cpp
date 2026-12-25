@@ -114,7 +114,7 @@ void func_ov026_020e1730(CMultiPlayQuestResultScene *a0) {
     reg_G3_VIEWPORT = 0xbfff0000;
     a0->mUnk_2470.mUnk_00 = 0;
     a0->mUnk_2470.mUnk_04 = 0;
-    func_0200cee4((struct Unk0200ce64 *) &data_020ab4a0, (struct Unk0200d0a8 *) &a0->mUnk_2470);
+    func_0200cee4(&data_020ab4a0, (struct Unk0200d0a8 *) &a0->mUnk_2470);
     func_0200e4f0((struct Unk0200e724Z *) &a0->mUnk_23f4, 4);
     a0->func_ov026_020e17d4();
     a0->func_ov026_020e19e8();

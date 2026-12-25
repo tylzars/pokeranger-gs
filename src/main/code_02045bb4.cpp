@@ -53,7 +53,7 @@ void func_02045bb4(struct Unk02045bb4Y *a0, s32 a1) {
     s32 v8;
     UnkStruct_020422a4 *v10;
 
-    v1 = ((u8 *) &data_020b61b0);
+    v1 = &data_020b61b0;
     if (obj->mUnk_894 != 0) {
         data_020b874c.mUnk_04 = 0;
     }
@@ -469,7 +469,7 @@ s32 func_020462dc(struct Unk0204537c *a0) {
     switch (v1) {
         case 1:
             data_020b61b0.func_02022538(0, 0x1e, 1);
-            func_02022538((s32) ((struct Unk020b61b0_9 *) &data_020b61b0), (s32) 1, (s32) 0x1e, (s32) 1);
+            func_02022538((s32) &data_020b61b0, (s32) 1, (s32) 0x1e, (s32) 1);
             func_02045a3c((struct Unk02045bb4 *) a0, 9);
             return 1;
         case 2:
@@ -479,7 +479,7 @@ s32 func_020462dc(struct Unk0204537c *a0) {
             break;
         case 3:
             data_020b61b0.func_02022538(0, 0x1e, 1);
-            func_02022538((s32) ((struct Unk020b61b0_9 *) &data_020b61b0), (s32) 1, (s32) 0x1e, (s32) 1);
+            func_02022538((s32) &data_020b61b0, (s32) 1, (s32) 0x1e, (s32) 1);
             func_02045a3c((struct Unk02045bb4 *) a0, 0xa);
             return 1;
         case 4:

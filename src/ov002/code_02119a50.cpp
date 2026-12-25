@@ -506,7 +506,7 @@ s32 func_ov002_02119bec(s32 *a0) {
     struct Unkov002_021260e0_31 *v5;
 
     v1 = *a0;
-    v2 = ((CFieldPartyNpcManage *) &data_ov002_02129858);
+    v2 = &data_ov002_02129858;
     v3 = (struct Unk02012e2c_4 *) func_02012e2c((struct Unk020c15a8_4 *) v2, (s32(*)()) v1);
     if (v3) {
         v4 = v3->mUnk_1c.mUnk_00;
@@ -1041,7 +1041,7 @@ s32 func_ov002_0211a4c0(void) {
 }
 
 s32 func_ov002_0211a4e0(s32 a0) {
-    *(s32 *) (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c)) + (*(s32 *) ((u8 *) ((u8 *) &data_020bd32c) + 4) << 2) +
+    *(s32 *) (*(s32 *) ((u8 *) &data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) +
               (*(s32 *) ((u8 *) a0) << 2) + 0x1830) = 1;
     return 0;
 }
@@ -1128,7 +1128,7 @@ s32 func_ov002_0211a6bc(void) {
     if (v1) {
         data_020bd32c.func_0205c4b0(0, -1);
         data_020bd32c.func_0205c4b0(1, -1);
-        func_ov002_020e2fb0((struct Unkov002_020e2fb0 *) ((CFieldToCaptureState *) &data_ov002_02128c10));
+        func_ov002_020e2fb0((struct Unkov002_020e2fb0 *) &data_ov002_02128c10);
         v1->mUnk_2fc.mUnk_d04.mUnk_f24 = v1->mUnk_2fc.mUnk_d04.mUnk_f24 & ~3;
         v1->mUnk_232c = -1;
     }

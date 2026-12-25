@@ -126,8 +126,8 @@ void UnkStruct_02009df8::func_0200998c() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x800000;
     mUnk_00 = OS_AllocFromArenaLo((OSArenaId) 4, (u32) 0xc00, (u32) 4);
     func_02069250(mUnk_00, 0xc0);
-    func_0200bf90((struct Unk020ab014 *) ((Unk020ab014 *) &data_020ab014), 0xf);
-    func_0200c840((struct Unk020ab234 *) ((Unk020ab234 *) &data_020ab234), 0x40);
+    func_0200bf90((struct Unk020ab014 *) &data_020ab014, 0xf);
+    func_0200c840((struct Unk020ab234 *) &data_020ab234, 0x40);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 8;
     *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;

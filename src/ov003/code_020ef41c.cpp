@@ -523,7 +523,7 @@ void func_ov003_020ef53c(struct Unk020108b8_9 *a0) {
             ((UnkStruct_02065970 *) a0->mUnk_1d8.mUnk_04.mUnk_bc)->func_02065970();
             *--a0->mUnk_1d8.mUnk_04.mUnk_c0 = a0;
             func_020667e0((void *) a0->mUnk_1d8.mUnk_04.mUnk_bc, (struct Unk02021700B *) a0->mUnk_1d8.mUnk_04.mUnk_b8,
-                          (void *) ((u8 *) &data_ov003_0211bc74));
+                          (void *) &data_ov003_0211bc74);
         }
     }
     a0->mUnk_1d8.mUnk_04.mUnk_36 &= ~2;

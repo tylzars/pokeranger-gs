@@ -137,14 +137,14 @@ void CCommuDataManager::func_v19() {
     s32 v3;
     s32 v4;
 
-    MI_CpuFill8((void *) &data_020b874c, 0, 0x126c);
+    MI_CpuFill8(&data_020b874c, 0, 0x126c);
     for (s32 i = 0; i < 4; i++) {
         ((Unk020b874cA *) &data_020b874c)->mUnk_12c[i].mUnk_00 = -1;
         ((Unk020b874cA *) &data_020b874c)->mUnk_12c[i].mUnk_214 = 0xff;
         ((Unk020b874cA *) &data_020b874c)->mUnk_12c[i].mUnk_222 = 0x4000;
     }
     for (s32 i = 0; i < 0xb; i++) {
-        ((Unk020b874c *) &data_020b874c)->mUnk_9bc[i].mUnk_00 = -1;
+        data_020b874c.mUnk_9bc[i].mUnk_00 = -1;
     }
     data_020b7cc0.mUnk_a8c.mUnk_08 = 0;
     data_020b7cc0.mUnk_a8c.mUnk_09 = 0;

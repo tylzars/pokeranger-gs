@@ -1309,8 +1309,8 @@ void CFieldNpc::func_v2(s32 a1) {
     if (func_02003228(p.mUnk_04 - ((CActor *) a0)->func_v11()->mUnk_04) >= 0xa0000) {
         return;
     }
-    func_ov002_020ec880((struct Unkov002_020ec880Y *) ((Unkov002_021298b0 *) &data_ov002_021298b0),
-                        (struct Unkov002_020ec880Z *) &a0->mUnk_808, 1);
+    func_ov002_020ec880((struct Unkov002_020ec880Y *) &data_ov002_021298b0, (struct Unkov002_020ec880Z *) &a0->mUnk_808,
+                        1);
 }
 
 struct Unkov003_020f8770_7 {

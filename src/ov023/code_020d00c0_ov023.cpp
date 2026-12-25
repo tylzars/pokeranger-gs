@@ -183,18 +183,18 @@ void CWaterScene::func_v9() {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
-    func_020225a0((struct Unk02022414 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0);
-    func_020225a0((struct Unk02022414 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 1);
+    func_020225a0((struct Unk02022414 *) &data_020b61b0, 0);
+    func_020225a0((struct Unk02022414 *) &data_020b61b0, 1);
 }
 
 extern u8 data_ov023_020d8b8c[];
 
 void CWaterScene::func_v10() {
-    data_020aa2d4->func_02002960(0, (void *) (((u8 *) &data_ov023_020d8bfc)), 0x90, (void *) data_ov023_020d8b8c);
+    data_020aa2d4->func_02002960(0, (void *) (&data_ov023_020d8bfc), 0x90, (void *) data_ov023_020d8b8c);
     mUnk_14 = &data_ov023_020d9470;
     func_ov023_020d0314();
-    func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 0, 0x1e, 0);
-    func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 1, 0x1e, 0);
+    func_020224f0(&data_020b61b0, 0, 0x1e, 0);
+    func_020224f0(&data_020b61b0, 1, 0x1e, 0);
 }
 
 void CWaterScene::func_ov023_020d0314() {
@@ -284,7 +284,7 @@ void CWaterScene::func_ov023_020d053c() {
     u8 sp50[64];
     u8 sp10[64];
 
-    v1 = ((Unk0200ce64 *) &data_020ab4a0);
+    v1 = &data_020ab4a0;
     v2 = mUnk_14;
     G3X_Reset();
     func_0200ce88(v1);
@@ -492,7 +492,7 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
     }
     func_ov023_020d8120((u8 *) &mUnk_1634, a1);
     func_ov023_020d1140((struct Unkov023_020d1140 *) &mUnk_96c, a1);
-    func_020232c8((UnkStruct_020287f4 *) &data_020b6468, a1);
+    func_020232c8(&data_020b6468, a1);
 }
 
 void CWaterContext::func_ov023_020d0ca8() {
@@ -526,7 +526,7 @@ void CWaterContext::func_ov023_020d0ca8() {
         v5->func_v3();
     }
     func_ov023_020d11d4((struct Unkov023_020d11d4 *) &mUnk_96c);
-    func_0202359c((UnkStruct_020287f4 *) ((UnkStruct_020287f4 *) &data_020b6468));
+    func_0202359c((UnkStruct_020287f4 *) &data_020b6468);
 }
 
 void func_ov023_020d0d94(CWaterContext *a0) {}

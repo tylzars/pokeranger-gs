@@ -38,7 +38,7 @@ void CCommuContext::func_v5() {
     CFieldTargetObjectManage *v6;
     CFieldActorManage *v7;
 
-    ((CActorManage *) &data_ov002_0212c838)->func_v3();
+    data_ov002_0212c838.func_v3();
     for (v1 = 0; v1 < 4; v1 = (v1 + 1) & 0xff) {
         v2 = (Unkov002_0210e584Z *) func_v11(v1);
         if (v2 && (u32) (v2->mUnk_04 << 0x1f) >> 0x1f != 0) {
@@ -212,8 +212,8 @@ void CCommuContext::func_v7(s32 a1, s32 a2, s32 param_3) {
     struct Unk0204b7b4B_15 *v1;
     struct Unkov002_0210e89cY sp0;
 
-    func_ov002_020ec858((struct Unkov002_020ec858 *) ((Unkov002_021298b0 *) &data_ov002_021298b0));
-    func_ov002_020eccd4((struct Unkov002_020eccd4 *) ((u8 *) &data_ov002_021298dc));
+    func_ov002_020ec858((struct Unkov002_020ec858 *) &data_ov002_021298b0);
+    func_ov002_020eccd4((struct Unkov002_020eccd4 *) &data_ov002_021298dc);
     func_v10();
     MIi_CpuClearFast(0, &sp0, 0x84);
     sp0.mUnk_7c = a3;

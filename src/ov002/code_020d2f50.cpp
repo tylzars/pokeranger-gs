@@ -250,8 +250,7 @@ void func_ov002_020d2f50(void) {}
 static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
     struct Unkov002_020d31d4B *p;
 
-    p = (struct Unkov002_020d31d4B *) &((struct Unkov002_020d31d4C *) &data_020bd32c)
-            ->mUnk_00[((struct Unkov002_020d31d4C *) &data_020bd32c)->mUnk_04];
+    p = (struct Unkov002_020d31d4B *) &((struct Unkov002_020d31d4C *) &data_020bd32c)->mUnk_00[data_020bd32c.mUnk_04];
     p->mUnk_24 = a0.mUnk_00;
     p->mUnk_28 = a0.mUnk_04;
 }
@@ -280,7 +279,7 @@ s32 CFieldScene::func_v2() {
         ((struct Unkov002_020d31d4B *) &((struct Unkov002_020d31d4C *) &data_020bd32c)
              ->mUnk_00[((struct Unkov002_020d31d4C *) &data_020bd32c)->mUnk_04])
             ->mUnk_2c = c;
-        ((UnkStruct_020b4da4 *) &data_020b4da4)->func_0201d5b4();
+        data_020b4da4.func_0201d5b4();
         r = ::func_ov002_020d337c(this, mUnk_14, 0);
     } else {
         data_020ab588.mUnk_97fc.mUnk_00_0 = 0;
@@ -360,8 +359,7 @@ void CFieldScene::func_v12() {
 static inline void func_ov002_020d31d4_inline(struct Unk020031ac a0) {
     struct Unkov002_020d31d4B *p;
 
-    p = (struct Unkov002_020d31d4B *) &((struct Unkov002_020d31d4C *) &data_020bd32c)
-            ->mUnk_00[((struct Unkov002_020d31d4C *) &data_020bd32c)->mUnk_04];
+    p = (struct Unkov002_020d31d4B *) &((struct Unkov002_020d31d4C *) &data_020bd32c)->mUnk_00[data_020bd32c.mUnk_04];
     p->mUnk_24 = a0.mUnk_00;
     p->mUnk_28 = a0.mUnk_04;
 }
@@ -430,8 +428,8 @@ s32 func_ov002_020d337c(CFieldScene *a0, CFieldContext *a1, s32 a2) {
         }
         a1->mUnk_1f18 = 0;
         a1->mUnk_1f1c = 0;
-        func_ov002_020ec858((struct Unkov002_020ec858 *) ((u8 *) &data_ov002_021298b0));
-        func_ov002_020eccd4((struct Unkov002_020eccd4 *) ((u8 *) &data_ov002_021298dc));
+        func_ov002_020ec858((struct Unkov002_020ec858 *) &data_ov002_021298b0);
+        func_ov002_020eccd4((struct Unkov002_020eccd4 *) &data_ov002_021298dc);
     }
     v10 = a1->mUnk_1f2c;
     if (v10 >= 0) {
@@ -530,7 +528,7 @@ void CFieldScene::func_v3() {
         }
     }
     ::func_ov002_020d3660(this);
-    func_0201dd18((struct Unk0201dd18 *) ((u8 *) &data_020b4da4));
+    func_0201dd18((struct Unk0201dd18 *) &data_020b4da4);
     v3 = 0;
     v4 = (*(struct Unk020bd32c_18 *) &data_020bd32c).mUnk_00->mUnk_1a8[data_020bd32c.mUnk_04];
     v5 = data_020bd32c.func_0205d16c();

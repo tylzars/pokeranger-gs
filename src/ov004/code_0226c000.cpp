@@ -35,7 +35,7 @@ s32 func_ov004_0226c040(void *a0) {
     if (v1 != 0) {
         func_02001124(v1);
     }
-    _ZN5CHeap7func_v0EPhi(((u8 *) &data_ov004_022b32b8), ((u8 *) &data_ov004_022b3340), 0x3c000);
+    _ZN5CHeap7func_v0EPhi(&data_ov004_022b32b8, &data_ov004_022b3340, 0x3c000);
     func_ov004_02275a60((void *(*) (u32, u32, s32)) func_ov004_0226c184,
                         (void (*)(u32, void *, u32)) func_ov004_0226c1c0);
     return v2;

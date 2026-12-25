@@ -310,7 +310,7 @@ void func_02020b80(struct Unk02020b80_2 *a0) {
     if (a0->mUnk_3470 == 0) {
         return;
     }
-    func_0203ed2c((struct Unk0200cef8 *) ((CFieldCaptureLine *) &data_020b6d20));
+    func_0203ed2c((struct Unk0200cef8 *) &data_020b6d20);
 }
 
 s32 UnkStruct_0201fd68::func_02020bbc() {

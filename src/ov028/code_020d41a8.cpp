@@ -293,7 +293,7 @@ void CDemoObject::func_v3() {
         v3 = v1->mUnk_00 >> 0xc;
         v4 = v1->mUnk_04 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08) >> 0xc;
         func_ov028_020d5238(&mUnk_49c, v3, v4, v2, func_v21());
-        func_0200ce9c((struct Unk0200ce64 *) &data_020ab4a0, (struct Unk0200cef8 *) &mUnk_49c);
+        func_0200ce9c(&data_020ab4a0, (struct Unk0200cef8 *) &mUnk_49c);
         return;
     }
     CDemoActor::func_v3();

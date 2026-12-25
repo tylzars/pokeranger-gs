@@ -91,7 +91,7 @@ void func_ov003_020d8cc8(CCaptureUpperResultScreen *a0) {
                     data_020b617c.func_02021b1c(0x58, 0);
                     return;
                 case 2:
-                    func_020220ac(((UnkStruct_020b617c *) &data_020b617c), 0x156, 0);
+                    func_020220ac(&data_020b617c, 0x156, 0);
                     func_ov003_020d41c8((struct Unkov003_020d41c8Z *) a0->mUnk_2438, 2);
                     a0->mUnk_23ac = 3;
                     return;

@@ -450,7 +450,7 @@ void func_0201029c(s32 *a0) {
 }
 
 void func_020102c8(struct Unk0200c9e4 **a0, struct Unkov002_02113460U *a1) {
-    *a0 = (struct Unk0200c9e4 *) (void *) func_0200c9e4((struct Unk020ab234 *) &data_020ab234, (s32) a1, (s32) 0);
+    *a0 = (struct Unk0200c9e4 *) (void *) func_0200c9e4(&data_020ab234, (s32) a1, (s32) 0);
 }
 
 void func_020102e8(struct Unk0200f478 *a0) {

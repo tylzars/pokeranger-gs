@@ -33,7 +33,7 @@ void func_ov021_020d1350(CNameEntryUsScene *a0) {
     s32 v8;
     s32 v9;
 
-    v1 = ((u8 *) &data_020b617c);
+    v1 = &data_020b617c;
     v2 = a0->mUnk_23f4;
     if (v2 != 0 || (v3 = a0->mUnk_23f0) != -1) {
         return;

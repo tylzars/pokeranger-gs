@@ -109,7 +109,7 @@ void CSaveBetweenChaptersScene::func_v10() {
     func_020224f0(&data_020b61b0, 0, 0, 1);
     func_020224f0(&data_020b61b0, 1, 0, 1);
     mUnk_10 = 0;
-    if (v1 == 0x2a && ((Unk020bd32c *) &data_020bd32c)->func_0205c418(0) == 0) {
+    if (v1 == 0x2a && data_020bd32c.func_0205c418(0) == 0) {
         mUnk_14 = 0x25;
     } else {
         mUnk_14 = 1;

@@ -58,7 +58,7 @@ struct Unkov026_020d99a0Z {
 s32 func_ov026_020d99a0(struct Unkov026_020d99a0Z *a0, s32 a1) {
     void *v1;
 
-    v1 = ((u8 *) &data_020bd32c);
+    v1 = &data_020bd32c;
     if (a1 == 0) {
         return func_0205e068(v1, a0->mUnk_23c8) < a0->mUnk_2490;
     }
@@ -121,7 +121,7 @@ s32 func_ov026_020d9b04(struct Unkov026_020d9b04Y *a0) {
     s32 v2;
     s32 v7;
 
-    v1 = (struct Unkov026_020d9b04X *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+    v1 = (struct Unkov026_020d9b04X *) func_02001d9c((s32) &data_020aa19c);
     if (v1->mUnk_0c != 0) {
         v2 = v1->mUnk_06;
         v3 = 0;
@@ -241,7 +241,7 @@ s32 func_ov026_020d9d1c(s32 a0) {
     if (((CMultiPlayLevelUpScene *) a0)->func_ov026_020d9dc4() == 0) {
         return 3;
     }
-    v1 = (struct Unkov026_020d9d1cZ *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+    v1 = (struct Unkov026_020d9d1cZ *) func_02001d9c((s32) &data_020aa19c);
     if (v1->mUnk_0c != 0) {
         struct P9d1c pos;
         pos.x = v1->mUnk_04;

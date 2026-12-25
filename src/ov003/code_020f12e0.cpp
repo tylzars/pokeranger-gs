@@ -623,7 +623,7 @@ struct Unkov003_020f14dcZ {
 void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1) {
     struct Unkov003_020f14dcZ *v1;
 
-    v1 = (struct Unkov003_020f14dcZ *) func_02041f5c((s32) ((u8 *) &data_020b7c78), (s32) a0);
+    v1 = (struct Unkov003_020f14dcZ *) func_02041f5c((s32) &data_020b7c78, (s32) a0);
     s32 color = 0x4c;
     for (s32 i = 0; i < 4; i++) {
         if (v1->mUnk_40[i] >= 0xf) {

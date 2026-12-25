@@ -1101,7 +1101,7 @@ void func_ov002_020de528(struct Unkov002_020de528 *a0) {
     s32 v2;
     CActor *v6;
 
-    v1 = (struct Unk020b6468_22 *) ((struct Unk020b6468_22 *) &data_020b6468);
+    v1 = (struct Unk020b6468_22 *) &data_020b6468;
     v3 = (s32) func_02024c78((s32) v1, (s32) 0x10d);
     v4 = 0x1000;
     for (v2 = 0; v2 < 0x11; v2++) {

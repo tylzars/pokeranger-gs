@@ -139,7 +139,7 @@ void CFieldToSignState::func_v1(CFieldContext *a1, s32 a2) {
             if (data_020b61b0.func_02022664(0) != 0) {
                 break;
             }
-            ((CActorManage *) &data_ov002_02126138)->func_v5((struct Unk01ff8050B **) mUnk_10);
+            data_ov002_02126138.func_v5((struct Unk01ff8050B **) mUnk_10);
             func_0200e978((struct Unk0200e724Z *) &a1->mUnk_1ea4);
             if (a1->mUnk_1f2c < 0) {
                 a1->mUnk_1f2c = 7;
@@ -194,7 +194,7 @@ struct Unkov002_020e30ecB {
 
 void CFieldToSignState::func_v4(CFieldContext *param_1) {
     struct Unkov002_020e30ecB **a1 = (struct Unkov002_020e30ecB **) param_1;
-    ((UnkStruct_020bd2ac *) &data_020bd2ac)->func_0204efdc(((CFieldContext *) a1)->func_v20());
+    data_020bd2ac.func_0204efdc(((CFieldContext *) a1)->func_v20());
 }
 
 struct Unkov002_020e3114_109 {
@@ -256,7 +256,7 @@ struct Unkov002_020e365cB {
 
 void CFieldMenuState::func_v4(CFieldContext *param_1) {
     struct Unkov002_020e365cB **a1 = (struct Unkov002_020e365cB **) param_1;
-    ((UnkStruct_020bd2ac *) &data_020bd2ac)->func_0204efdc(((CFieldContext *) a1)->func_v20());
+    data_020bd2ac.func_0204efdc(((CFieldContext *) a1)->func_v20());
 }
 
 void CFieldMenuState::func_v1(CFieldContext *param_1, s32 a2) {

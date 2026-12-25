@@ -1160,13 +1160,13 @@ void func_ov003_02110380(struct Unkov003_0210a16c_4 *a0) {
 
     if (a0->mUnk_790 == 0) {
         func_ov003_02110f5c((struct Unkov003_02110f5cY *) a0);
-        v1 = ((UnkStruct_020287f4 *) &data_020b6468)->func_02023648(0xf3);
+        v1 = data_020b6468.func_02023648(0xf3);
         v2 = (Unkov003_02110380Z *) (((CActor *) a0)->func_v11());
         V2 *vq = (V2 *) &v2->mUnk_00;
         V2 sp0 = *vq;
         sp0.y += 0x18000;
-        ((UnkStruct_020287f4 *) &data_020b6468)->func_02025dfc(0xf3, v1, (void *) &sp0);
-        ((UnkStruct_020287f4 *) &data_020b6468)->func_02025e2c(0xf3, v1, ((CActor *) a0)->func_v21() + 1);
+        data_020b6468.func_02025dfc(0xf3, v1, (void *) &sp0);
+        data_020b6468.func_02025e2c(0xf3, v1, ((CActor *) a0)->func_v21() + 1);
     }
     v4 = a0->mUnk_790 + 1;
     a0->mUnk_790 = v4;

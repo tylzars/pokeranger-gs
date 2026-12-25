@@ -80,7 +80,7 @@ s32 func_ov003_020d3f24(struct Unkov003_020d3f24 *a0, struct Unkov003_020d1578B 
     gp = (Unkov003_020d1d38T *) &data_020b7ad8;
 
     v1 = a1->mUnk_01;
-    v2 = ((UnkStruct_020b617c *) &data_020b617c);
+    v2 = &data_020b617c;
     switch (v1) {
         case 0xc3:
             gp->mUnk_00 = 3;

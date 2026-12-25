@@ -246,10 +246,10 @@ void CSignScene::func_v12() {
     ((UnkStruct_0201fa34 *) a0->mUnk_10)->func_0201fd58();
     func_0201fcec((struct Unk0201fcec_2 *) a0->mUnk_10);
     func_02017d5c((struct Unk02017d5cU_2 *) a0->mUnk_3558);
-    ((CCaptureBG *) (((u8 *) &data_020b7b38)))->func_02041adc();
+    ((CCaptureBG *) (&data_020b7b38))->func_02041adc();
     v2 = &a0->mUnk_5a24;
     ((UnkVirtuals *) v2)->func_v4();
     func_0200e588((struct Unk0200e724Z *) a0->mUnk_59e0);
-    func_0201da34((s32) ((u8 *) &data_020b4da4));
+    func_0201da34((s32) &data_020b4da4);
     func_0206515c();
 }

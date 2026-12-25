@@ -366,7 +366,7 @@ s32 UnkStruct_020422a4::func_020448dc(s32 a1) {
 void UnkStruct_020422a4::func_02044990(void *a1) {
     s32 v2;
 
-    s32 v1 __attribute__((aligned(4))) = (s32) ((u8 *) &data_020b874c);
+    s32 v1 __attribute__((aligned(4))) = (s32) &data_020b874c;
     v2 = 0;
     do {
         *(u8 *) ((u8 *) v1 + 0x1214) = *(s8 *) ((u8 *) a1 + v2);

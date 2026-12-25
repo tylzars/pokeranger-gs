@@ -275,8 +275,7 @@ void CCommuContext::func_v3() {
     struct Unkov002_020d4140_8 *a0 = (struct Unkov002_020d4140_8 *) this;
     struct Unkov002_0210dc74B_2 **v1;
 
-    (*(struct Unk020c15a8_35 *) &data_ov002_0212c838)
-        .mUnk_00->mUnk_10(((struct Unk020c15a8_35 *) &data_ov002_0212c838));
+    (*(struct Unk020c15a8_35 *) &data_ov002_0212c838).mUnk_00->mUnk_10(&data_ov002_0212c838);
     func_02002150((struct Unk02002150Z *) a0->mUnk_56a0);
     v1 = a0->mUnk_237c;
     if (v1) {

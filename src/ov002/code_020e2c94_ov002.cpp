@@ -18,7 +18,7 @@ void CFieldActor::func_v17(s32 a1) {
 void CFieldActor::func_v16() {
     CFieldActor *a0 = this;
     ((CActor::CDrawImp *) &a0->mUnk_148)->func_0201157c();
-    ((UnkVirtuals *) a0)->func_v17(0x7fff);
+    a0->func_v17(0x7fff);
 }
 
 void CFieldAuthoringEventState::func_v3() {}

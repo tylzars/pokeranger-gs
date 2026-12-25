@@ -190,12 +190,12 @@ s32 func_ov003_020e93ac(struct Unkov003_020e93ac_8 *a0, s32 a1) {
             a0->mUnk_c54 = 0;
             if (a0->mUnk_c68->mUnk_159 == 1) {
                 a0->mUnk_c60 = 1;
-                func_02022538((s32) ((UnkStruct_020b61b0 *) &data_020b61b0), (s32) 0, (s32) 5, (s32) 2);
+                func_02022538((s32) &data_020b61b0, (s32) 0, (s32) 5, (s32) 2);
             }
         }
     }
-    if (a0->mUnk_c60 == 1 && func_02022664((struct Unk02022610 *) ((UnkStruct_020b61b0 *) &data_020b61b0), 0) == 0) {
-        func_020224f0(((UnkStruct_020b61b0 *) &data_020b61b0), 0, 5, 2);
+    if (a0->mUnk_c60 == 1 && func_02022664((struct Unk02022610 *) &data_020b61b0, 0) == 0) {
+        func_020224f0(&data_020b61b0, 0, 5, 2);
         a0->mUnk_c60 = 0;
     }
     v6 = a0->mUnk_c64 == 1;
@@ -539,7 +539,7 @@ void CCapturePokeAssistMaelstrom::func_v6() {
         } while (v1);
     }
     ((UnkStruct_020287f4 *) ((&data_020b6468)))->func_020266dc(0xf0, -1);
-    ((UnkStruct_020b617c *) ((UnkStruct_020b617c *) &data_020b617c))->func_020220ac(0x183, 0xb4);
+    ((UnkStruct_020b617c *) &data_020b617c)->func_020220ac(0x183, 0xb4);
 }
 
 s32 CCapturePokeAssistMaelstrom::func_v9() {
@@ -575,11 +575,11 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     if (a1 != 0) {
         v3 = a1;
     }
-    v4 = v3 + ((struct Unkov003_020e9b44Z *) func_02041f5c((s32) ((u8 *) &data_020b7c78), (s32) a0))->mUnk_4e * 0xa;
+    v4 = v3 + ((struct Unkov003_020e9b44Z *) func_02041f5c((s32) &data_020b7c78, (s32) a0))->mUnk_4e * 0xa;
     v5 = 0;
-    if (func_0202272c((struct Unk0202272c *) ((u8 *) &data_020b7ca4)) > 0) {
+    if (func_0202272c((struct Unk0202272c *) &data_020b7ca4) > 0) {
         do {
-            v6 = (struct Unk02042074 *) func_02042074((void *) ((u8 *) &data_020b7ca4), v5);
+            v6 = (struct Unk02042074 *) func_02042074((void *) &data_020b7ca4, v5);
             v7 = v6->mUnk_06;
             if (v2 == v7) {
                 v8 = v6->mUnk_07;
@@ -588,7 +588,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
                 }
             }
             v5++;
-        } while (func_0202272c((struct Unk0202272c *) ((u8 *) &data_020b7ca4)) > v5);
+        } while (func_0202272c((struct Unk0202272c *) &data_020b7ca4) > v5);
     }
     return 0;
 }

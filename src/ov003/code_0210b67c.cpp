@@ -114,7 +114,7 @@ void CActor::func_ov003_0210b824(s32 a1) {
     s32 y = v15 + 0x60;
     func_02011598((struct Unk02011598Y *) &mUnk_148, (s32) (v14 + 0x80), y, func_v21(), (s32) v4, (s32) v5,
                   (s32) mUnk_144);
-    func_0200ce9c((struct Unk0200ce64 *) ((Unk0200ce64 *) &data_020ab4a0), (struct Unk0200cef8 *) &mUnk_148);
+    func_0200ce9c((struct Unk0200ce64 *) &data_020ab4a0, (struct Unk0200cef8 *) &mUnk_148);
 }
 
 void func_ov003_0210b998(struct Unkov003_0210b998 *a0, s32 a1, s32 a2) {
@@ -1070,11 +1070,11 @@ CSkyPlayer::CSkyPlayer()
     mUnk_148.mUnk_8a = 1;
     mUnk_1f4 = 0x7000;
     mUnk_2b0 = data_020bd32c.func_0205d7a0();
-    mUnk_2ac = ((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline4();
+    mUnk_2ac = data_020bd32c.func_0205c3a4_inline4();
     if (mUnk_2ac > mUnk_2b0) {
         mUnk_2ac = mUnk_2b0;
     }
-    mUnk_2b4 = ((Unk020bd32c *) &data_020bd32c)->func_0205c3a4_inline()->mUnk_3e;
+    mUnk_2b4 = data_020bd32c.func_0205c3a4_inline()->mUnk_3e;
     mUnk_2b8 = data_020bd32c.func_0205d7fc();
     mUnk_128 = 1;
     mUnk_130 = 0xc00;

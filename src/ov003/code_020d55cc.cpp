@@ -76,19 +76,18 @@ void func_ov003_020d5610(struct Unkov003_020d5610 *a0) {
     struct Unk02010668_26 *v2;
 
     func_0205b3b4((struct Unk0205b3b4 *) &a0->mUnk_3a8, 3);
-    func_0205afe4((struct Unk0205afe4X *) &a0->mUnk_3a8, (s32) 0x18f9,
-                  (s32) ((CCaptureActorDataManage *) &data_ov003_0211e4dc), (s32) 0x65);
+    func_0205afe4((struct Unk0205afe4X *) &a0->mUnk_3a8, (s32) 0x18f9, (s32) &data_ov003_0211e4dc, (s32) 0x65);
     func_0205b4b8((struct Unk0205b3b4 *) &a0->mUnk_3a8, 1);
     func_0205b294((struct Unk0205b294 *) &a0->mUnk_3a8, 0x1001);
-    v1 = (struct Unk02010668_26 *) func_0200e61c(
-        (struct Unkov003_0211e4dc_70 *) ((CCaptureActorDataManage *) &data_ov003_0211e4dc), 0x1000163, 1, 0x45);
+    v1 = (struct Unk02010668_26 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x1000163, 1,
+                                                 0x45);
     if (v1) {
         func_02010668(a0, v1, 0);
         a0->mUnk_128 = 1;
         a0->mUnk_130 = 0x1000;
     }
-    v2 = (struct Unk02010668_26 *) func_0200e61c(
-        (struct Unkov003_0211e4dc_70 *) ((CCaptureActorDataManage *) &data_ov003_0211e4dc), 0x18f9, -1, 0x65);
+    v2 =
+        (struct Unk02010668_26 *) func_0200e61c((struct Unkov003_0211e4dc_70 *) &data_ov003_0211e4dc, 0x18f9, -1, 0x65);
     if (v2) {
         func_02010668(a0->mUnk_1d4, v2, 0);
         a0->mUnk_33d = 1;
@@ -374,7 +373,7 @@ void func_ov003_020d5ca0(CCaptureUpper *a0) {
     UnkStruct_02112d98 *v10;
 
     v1 = a0->mUnk_10;
-    v2 = ((u8 *) &data_020b61b0);
+    v2 = &data_020b61b0;
     switch (v1) {
         case 1:
             if (func_02022664((struct Unk02022610 *) v2, 1) != 0) {

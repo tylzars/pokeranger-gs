@@ -164,7 +164,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f331c(s32 a1, s32 a2) {
     sp0.mUnk_04 = a2;
     sp0.mUnk_38 = v2;
     sp0.mUnk_68 = mUnk_868;
-    func_02023a98((UnkStruct_020287f4 *) &data_020b6468, (UnkStruct_02023088 *) &sp0);
+    func_02023a98(&data_020b6468, (UnkStruct_02023088 *) &sp0);
 }
 
 s32 CFieldTargetObjectElectricFloor::func_v35(s32 a1) {

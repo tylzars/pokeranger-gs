@@ -317,7 +317,7 @@ void CCommuFieldUpper::func_v2() {
     s32 v1;
     struct Unk0204c264A *v3;
 
-    v1 = ((struct Unk020aa0c8 *) &data_020aa0c8)->mUnk_1c;
+    v1 = data_020aa0c8.mUnk_1c;
     func_02000ff0((struct Unk020aa0c8 *) &data_020aa0c8, 1);
     if (!mUnk_04) {
         mUnk_04 = (struct Unk01ff8050B **) new CCommuFieldUpperNormal;

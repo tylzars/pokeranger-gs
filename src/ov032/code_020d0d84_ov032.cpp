@@ -91,7 +91,7 @@ s32 CDownloadMissionEndScene::func_v2() {
             func_ov032_020d0d84_inline()->mUnk_18cc = mUnk_4230;
             func_ov032_020d0d84_inline()->mUnk_18cd = mUnk_4231;
             func_ov032_020d0d84_inline()->mUnk_18ce = mUnk_4232;
-            func_0205efd8((struct Unk0205ebd4 *) &data_020bd358, mUnk_4234, 1);
+            func_0205efd8(&data_020bd358, mUnk_4234, 1);
             switch (mUnk_4234) {
                 case 0:
                     func_0205ec58((struct Unk0205ebd4 *) &data_020bd358, 0, 1);

@@ -165,13 +165,13 @@ s32 func_ov003_020e413c(struct Unkov003_020e27c0 *a0, struct Unkov003_020e27c0B 
         v1 = a1->mUnk_00;
         v2 = (*(CCaptureCommandManage **) &data_ov003_0211e234);
         v3 = (*(struct Unkov003_0211e22c_12 **) &data_ov003_0211e22c);
-        v4 = (struct Unk02042074 *) func_02042074((void *) ((u8 *) &data_020b7ca4), v1);
+        v4 = (struct Unk02042074 *) func_02042074((void *) &data_020b7ca4, v1);
         v5 = v4->mUnk_08;
         v6 = v4->mUnk_02;
         if (!(struct Unkov003_0211e230_24 *) func_ov003_020d40cc((CCaptureContext *) a0->mUnk_44c8) &&
             (v5 == 1 || v5 == 4)) {
             v7 = v4->mUnk_07;
-            v6 = ((struct Unk02042074 *) func_02042080((struct Unk0202272c *) ((u8 *) &data_020b7ca4), v4->mUnk_06,
+            v6 = ((struct Unk02042074 *) func_02042080((struct Unk0202272c *) &data_020b7ca4, v4->mUnk_06,
                                                        v7 / 0xa * 0xa + 7))
                      ->mUnk_02;
         }

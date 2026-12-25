@@ -1034,7 +1034,7 @@ struct Unkov003_02111e4cY *func_ov003_02111e4c(struct Unkov003_02111e4cW *a0, Un
                 VEC_Normalize((const Vec3 *) &d, (Vec3 *) &n);
                 set278_(v5, n);
                 v5->mUnk_130 = 0xb80;
-                ((UnkStruct_020b617c *) ((u8 *) &data_020b617c))->func_0202208c(0x53);
+                ((UnkStruct_020b617c *) &data_020b617c)->func_0202208c(0x53);
                 return v5;
             }
         }

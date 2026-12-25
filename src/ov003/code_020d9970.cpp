@@ -538,11 +538,11 @@ struct Unk020b617c_4 {
 
 void CCaptureUpperPokemonScreen::func_v4() {
     struct Unkov003_020d9970 *a0 = (struct Unkov003_020d9970 *) this;
-    a0->mUnk_08 = (int) (func_0200910c((void *) &data_020aa770, 0x100010c));
-    a0->mUnk_0c = (int) (func_0200910c((void *) &data_020aa770, 0x1000106));
-    a0->mUnk_10 = (int) (func_0200910c((void *) &data_020aa770, 0x1000108));
-    a0->mUnk_14 = (int) (func_0200910c((void *) &data_020aa770, 0x1000109));
-    a0->mUnk_18 = (int) (func_0200910c((void *) &data_020aa770, 0x100003d));
+    a0->mUnk_08 = (int) (func_0200910c(&data_020aa770, 0x100010c));
+    a0->mUnk_0c = (int) (func_0200910c(&data_020aa770, 0x1000106));
+    a0->mUnk_10 = (int) (func_0200910c(&data_020aa770, 0x1000108));
+    a0->mUnk_14 = (int) (func_0200910c(&data_020aa770, 0x1000109));
+    a0->mUnk_18 = (int) (func_0200910c(&data_020aa770, 0x100003d));
     func_0201620c(
         (struct Unk020161dc_5 *) a0->mUnk_54, 1,
         ((CCaptureContext *) ((struct Unkov003_020d4088Y *) (*(Unkov003_0211e224 *) &data_ov003_0211e224).mUnk_00))
@@ -695,8 +695,8 @@ void func_ov003_020d9b80(struct Unkov003_020d9b80Z *a0) {
         a0->mUnk_a4[a0->mUnk_00] = v8->mUnk_32;
         a0->mUnk_00++;
     }
-    a0->mUnk_14c = (s32) func_0200910c((void *) &data_020aa770, 0x10000e4);
-    a0->mUnk_150 = (s32) func_0200910c((void *) &data_020aa770, 0x100010c);
+    a0->mUnk_14c = (s32) func_0200910c(&data_020aa770, 0x10000e4);
+    a0->mUnk_150 = (s32) func_0200910c(&data_020aa770, 0x100010c);
     a0->mUnk_148 = 0;
 }
 

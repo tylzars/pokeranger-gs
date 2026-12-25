@@ -93,7 +93,7 @@ s32 func_ov004_02275d28(void) {
 
     v1 = (s32) data_ov004_022ef470.mUnk_04;
     if (v1 == 0) {
-        return (s32) ((u8 *) &data_ov004_022ef470);
+        return (s32) &data_ov004_022ef470;
     }
     v2 = ((struct Unkov004_02275b58 *) v1)->mUnk_10;
     switch (v2) {
@@ -373,9 +373,8 @@ s32 func_ov004_02276378(char *a0, s32 a1) {
                             (void (*)(char *, void *, s32)) func_ov004_02275ab8) == 0) {
         return 0;
     }
-    v1 = (s32) strlen((const char *) a0) == 0
-             ? func_ov004_022739e8((const char *) ((u8 *) &data_ov004_022b177c), (void *) a1)
-             : func_ov004_022739e8((const char *) a0, (void *) a1);
+    v1 = (s32) strlen((const char *) a0) == 0 ? func_ov004_022739e8((const char *) &data_ov004_022b177c, (void *) a1)
+                                              : func_ov004_022739e8((const char *) a0, (void *) a1);
     if (v1 != 0) {
         return 1;
     }

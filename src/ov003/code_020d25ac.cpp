@@ -793,9 +793,9 @@ void CCaptureContext::func_v3() {
         v1 = a0->mUnk_08;
         (*v1)->mUnk_10(v1);
         a0->mUnk_08 = 0;
-        (*(struct Unk020c15a8_2 *) &data_020c15a8).mUnk_00->mUnk_10(((struct Unk020c15a8_2 *) &data_020c15a8));
+        (*(struct Unk020c15a8_2 *) &data_020c15a8).mUnk_00->mUnk_10(&data_020c15a8);
         func_0201da34((s32) &data_020b4da4);
-        ((UnkStruct_020bd444 *) &data_020bd444)->func_0205f410();
+        data_020bd444.func_0205f410();
     } else {
         v2 = a0->mUnk_54;
         if (v2 != 0) {
@@ -815,10 +815,10 @@ void CCaptureContext::func_v3() {
     func_02042034(data_020b7ca4);
     func_02041f4c((s32) &data_020b7c78);
     if (((CCaptureContext *) a0)->func_ov003_020d4088() == 0) {
-        func_02056808((s32) ((Unk020b7c7c *) &data_020bd2c4));
+        func_02056808((s32) &data_020bd2c4);
     }
-    ((UnkStruct_020287f4 *) (((struct Unk020b6468_5 *) &data_020b6468)))->func_02023108();
-    ((CCaptureBG *) (((CCaptureBG *) &data_020b7b38)))->func_02041adc();
+    ((UnkStruct_020287f4 *) (&data_020b6468))->func_02023108();
+    ((CCaptureBG *) (&data_020b7b38))->func_02041adc();
     func_ov003_020e472c((struct Unkov003_020e472cY *) data_ov003_0211e224.mUnk_0c);
     v4 = (Unkov003_0211e22c_8 *) (data_ov003_0211e224.mUnk_08);
     v4->mUnk_00->mUnk_10(v4);
@@ -833,12 +833,12 @@ void CCaptureContext::func_v3() {
     func_ov003_020f82d4(data_ov003_0211e224.mUnk_04);
     func_0200e588((struct Unk0200e724Z *) data_ov003_0211e46c);
     func_0200e588((struct Unk0200e724Z *) data_ov003_0211e4a4);
-    func_0200e588((struct Unk0200e724Z *) ((CCaptureActorDataManage *) &data_ov003_0211e4dc));
+    func_0200e588((struct Unk0200e724Z *) &data_ov003_0211e4dc);
     ((CBinaryFileLoadManage *) data_020aa2d4)->func_02002960(0, data_ov003_0211aa88, 0x2f3, data_ov003_0211a878);
     a0->mUnk_1c = 0;
     ((CPlayerGauge *) (*(struct Unk020b617c_18 **) &data_020bd31c))->func_02058584();
     func_02057ad0();
-    func_ov003_020d1ac4((struct Unkov003_020d188c *) ((Unkov003_0211e134 *) &data_ov003_0211e134));
+    func_ov003_020d1ac4((struct Unkov003_020d188c *) &data_ov003_0211e134);
 }
 
 void func_ov003_020d29a0(s32 a0) {

@@ -282,7 +282,7 @@ void func_02062658(CMultiPlayMenuScene *a0) {
     if (a0->mUnk_23b8 == 0) {
         return;
     }
-    v1 = ((u8 *) &data_020b61b0);
+    v1 = &data_020b61b0;
     if (a0->mUnk_23bc == 1) {
         func_02022538((s32) v1, (s32) 0, (s32) 0x1e, (s32) 1);
         func_02022538((s32) v1, (s32) 1, (s32) 0x1e, (s32) 1);
@@ -352,9 +352,9 @@ s32 func_02062760(s32 a0) {
 s32 func_02062810(s32 a0) {
     s32 v1;
 
-    v1 = func_0202272c((struct Unk0202272c *) ((UnkStruct_020bd4c0 *) &data_020bd4c0));
+    v1 = func_0202272c((struct Unk0202272c *) &data_020bd4c0);
     if (a0 >= 0 && a0 < v1) {
-        return (s16) * (s32 *) ((UnkStruct_020bd4c0 *) (((UnkStruct_020bd4c0 *) &data_020bd4c0)))->func_0205f578(a0);
+        return (s16) * (s32 *) ((UnkStruct_020bd4c0 *) (&data_020bd4c0))->func_0205f578(a0);
     }
     return -1;
 }
@@ -363,9 +363,9 @@ s32 func_02062858(s32 a0) {
     s32 v2;
     s32 v1;
 
-    v1 = func_0202272c((struct Unk0202272c *) ((UnkStruct_020bd4c0 *) &data_020bd4c0));
+    v1 = func_0202272c((struct Unk0202272c *) &data_020bd4c0);
     for (v2 = 0; v2 < v1; v2++) {
-        if (a0 == *(s32 *) ((UnkStruct_020bd4c0 *) (((UnkStruct_020bd4c0 *) &data_020bd4c0)))->func_0205f578(v2)) {
+        if (a0 == *(s32 *) ((UnkStruct_020bd4c0 *) (&data_020bd4c0))->func_0205f578(v2)) {
             return (s16) v2;
         }
     }

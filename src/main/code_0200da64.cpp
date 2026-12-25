@@ -76,7 +76,7 @@ void func_0200da64(s32 a0, s32 a1, s32 a2, s32 a3) {
             } else {
                 v12 = new CHeapP;
             }
-            func_02001038((struct Unk020aa0c8 *) ((Unk020011cc *) &data_020aa0c8), v7, (void *) v12);
+            func_02001038((struct Unk020aa0c8 *) &data_020aa0c8, v7, (void *) v12);
             v7++;
         } while (v7 < 4);
     }
@@ -136,7 +136,7 @@ void func_0200dc70(s32 a0) {
     data_020aa2d4->func_02002e10();
     OS_WaitVBlankIntr();
     func_02001b34();
-    func_020224d8((s32) ((u8 *) &data_020b61b0));
+    func_020224d8((s32) &data_020b61b0);
     if (!self->mUnk_97fc.mUnk_00_1) {
         NNS_GfdDoVramTransfer();
         func_02069250(data_020aa7a0.mUnk_00, 0xc0);
@@ -150,7 +150,7 @@ void func_0200dc70(s32 a0) {
         func_0200ba24((struct Unk0200b91c *) &data_020aa7d4, 0);
         func_0200ba24(&data_020aa7d4[1], 0);
     }
-    func_02021840((s32) ((u8 *) &data_020b617c));
+    func_02021840((s32) &data_020b617c);
 }
 
 struct Unk02076ae4_2 {

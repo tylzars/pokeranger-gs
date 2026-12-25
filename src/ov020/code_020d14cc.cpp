@@ -228,7 +228,7 @@ void func_ov020_020d1918(struct Unkov020_020d1918_2 *a0, s32 a1) {
     s32 v11;
     s32 v12;
 
-    v1 = ((UnkStruct_020b617c *) &data_020b617c);
+    v1 = &data_020b617c;
     if (a1 < 0x48) {
         v2 = a0->mUnk_23f8[a0->mUnk_23ac].mUnk_00[a1 - 0xc];
         if (v2 == 0xa) {

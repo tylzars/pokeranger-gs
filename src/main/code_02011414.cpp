@@ -26,7 +26,7 @@ void func_02011414(struct Unk02011414 *a0, struct Unk0200bb78 *a1, struct Unk020
 
     v1 = a1;
     v2 = a0->mUnk_89;
-    v3 = ((Unk020ab014 *) &data_020ab014);
+    v3 = &data_020ab014;
     if (v2 != 0 && (a1 = (Unk0200bb78 *) (a0->mUnk_34))) {
         func_0200c37c(v3, (u32) a1);
     }

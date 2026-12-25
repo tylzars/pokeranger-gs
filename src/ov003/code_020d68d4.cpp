@@ -108,8 +108,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6a84() {
     v1 = 0;
     func_02016704((struct Unk02016704 *) ((s32) this + 8), 1, 0x33, v1++, 0x1000115, -1, -1);
     func_02016750((struct Unk02016750 *) ((s32) this + 8), 1, 0x33,
-                  (void *) (s32) func_0200918c((void *) &data_020aa770, (struct Unk02026704Y *) 0x10000ea, 1), 0x28, 1,
-                  3, 1, 0);
+                  (void *) (s32) func_0200918c(&data_020aa770, (struct Unk02026704Y *) 0x10000ea, 1), 0x28, 1, 3, 1, 0);
     func_02016dfc((struct Unk02016c84Y *) ((s32) this + 8), 1, 0, 1);
     struct Unkov003_0211ad9c_m *v2 = ((struct Unkov003_0211ad9c_m *) &data_ov003_0211ad9c);
     v3 = 0;

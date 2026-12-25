@@ -42,7 +42,7 @@ static inline s32 hit020d1e54(R020d1e54 *r, s32 x, s32 y) {
 }
 s32 func_ov018_020d1e54(s32 a0) {
     u16 *p = (u16 *) &data_020aa0f4;
-    C020d1e54 *c = (C020d1e54 *) func_02001d9c((s32) ((u8 *) &data_020aa19c));
+    C020d1e54 *c = (C020d1e54 *) func_02001d9c((s32) &data_020aa19c);
     O020d1e54 *o = (O020d1e54 *) a0;
     if (o->m2428 == 0) {
         if ((u16) (p[3] & 1)) {

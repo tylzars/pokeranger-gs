@@ -557,7 +557,7 @@ s32 func_ov028_020d3354(s32 a0) {
 
     v1 = *(s32 *) a0;
     ((struct Unkov028_020d233c_6 *) data_ov028_020dd700.mUnk_00)->mUnk_1d4 = 0x1a;
-    *(s32 *) ((u8 *) &data_020bd518) = v1;
+    *(s32 *) &data_020bd518 = v1;
     return 0;
 }
 

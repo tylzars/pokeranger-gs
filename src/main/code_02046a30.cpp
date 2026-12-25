@@ -71,7 +71,7 @@ void func_02046a30(struct Unk02046a30Z *a0) {
     }
     data_020b974c.mUnk_28 = 0;
     v2 = data_020b99f4.mUnk_04;
-    ((Unk020b874c *) &data_020b874c)->mUnk_20 = v1;
+    data_020b874c.mUnk_20 = v1;
     data_020b974c.mUnk_198 = (*v2)->mUnk_44(v2);
     a0->mUnk_330 = 6;
     func_0200e018((struct Unk0200e018 *) a0->mUnk_334, 6);
@@ -363,12 +363,12 @@ void func_02046dac(s32 a0, s32 a1) {
     func_ov026_020d201c((s32 *) sp4);
     v2 = 0;
     do {
-        ((s32 *) sp4)[v2] = *(u8 *) ((u8 *) ((u8 *) &data_020b874c) + (v2 & 0xff) * 0x224 + 0x136);
+        ((s32 *) sp4)[v2] = *(u8 *) ((u8 *) &data_020b874c + (v2 & 0xff) * 0x224 + 0x136);
         v2++;
     } while (v2 < 4);
     func_ov026_020dcec8((struct Unkov026_020dcec8Y *) a1, *(struct Unkov026_020dcec8X *) sp4);
     func_ov026_020dce88((struct Unkov026_020dce88 *) a1, ((UnkStruct_020422a4 *) v1)->vfunc_44());
-    v4 = (s32) func_0204b8b8((struct Unk0202272c *) &data_020bcf34, data_020b874c.mUnk_20);
+    v4 = (s32) func_0204b8b8(&data_020bcf34, data_020b874c.mUnk_20);
     func_ov026_020dcee8((struct Unkov026_020dcee8 *) a1, *(u8 *) ((u8 *) v4 + 0x16), *(u16 *) ((u8 *) v4 + 8),
                         *(u16 *) ((u8 *) v4 + 0xa));
 }
@@ -384,7 +384,7 @@ void func_02046e7c(s32 a0, s32 a1) {
     func_ov026_020d201c((s32 *) sp4);
     v1 = 0;
     do {
-        ((s32 *) sp4)[v1] = *(u8 *) ((u8 *) ((u8 *) &data_020b874c) + (v1 & 0xff) * 0x224 + 0x136);
+        ((s32 *) sp4)[v1] = *(u8 *) ((u8 *) &data_020b874c + (v1 & 0xff) * 0x224 + 0x136);
         v1++;
     } while (v1 < 4);
     func_ov026_020dfe18((CMultiPlayQuestFailureScene *) a1, *(struct Unkov026_020d201c *) sp4);

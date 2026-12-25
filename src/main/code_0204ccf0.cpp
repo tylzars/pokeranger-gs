@@ -556,7 +556,7 @@ void func_0204d550(struct Unk0204d550W *a0) {
 
     v1 = a0->mUnk_04;
     v2 = ((UnkStruct_020422a4 *) v1)->vfunc_74() * 0x224;
-    v3 = (struct Unk0204d550Z *) ((u8 *) ((u8 *) &data_020b8878) + v2);
+    v3 = (struct Unk0204d550Z *) ((u8 *) &data_020b8878 + v2);
     v4 = v3->mUnk_216;
     v5 = v3->mUnk_218;
     v6 = (*(Unk020b8a92 *) &data_020b8a92).mUnk_01[v2] & 0xf;

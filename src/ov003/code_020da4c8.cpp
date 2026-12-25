@@ -951,7 +951,7 @@ void func_ov003_020daef8(struct Unkov003_020daef8X *a0) {
     a0->mUnk_1f2 = data_020b797c.mUnk_85;
     a0->mUnk_1e4 = v3;
     do {
-        func_02052e78((struct Unk02052e78X_2 *) v4, 0x10, (u8 *) ((u8 *) &data_ov003_0211e4dc));
+        func_02052e78((struct Unk02052e78X_2 *) v4, 0x10, (u8 *) &data_ov003_0211e4dc);
         v4->func_02053038(data_ov003_0211b044[v3]);
         v4++;
         v3++;

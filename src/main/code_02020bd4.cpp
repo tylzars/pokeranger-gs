@@ -204,16 +204,16 @@ extern u8 data_020b6158[];
 
 void func_02020d98(struct Unk02020d98Z *a0) {
     func_02081290();
-    a0->mUnk_3370 = (s32) func_02000edc((struct Unk020aa0c8 *) ((u8 *) &data_020aa0c8),
+    a0->mUnk_3370 = (s32) func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8,
                                         func_02081344((struct Unk02081344 *) a0->mUnk_1c, -1, 0, 0), 4);
     if (((s32(*)(...)) func_02081384)(a0->mUnk_32e8, a0->mUnk_3370, a0->mUnk_1c, -1, 0, 0) == 0) {
         func_020793c0();
     }
-    a0->mUnk_3374 = (s32) func_02000edc((struct Unk020aa0c8 *) ((u8 *) &data_020aa0c8), func_02081454(0x28, 0x14), 4);
-    a0->mUnk_3378 = (s32) func_02000edc((struct Unk020aa0c8 *) ((u8 *) &data_020aa0c8),
+    a0->mUnk_3374 = (s32) func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8, func_02081454(0x28, 0x14), 4);
+    a0->mUnk_3378 = (s32) func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8,
                                         func_02082190(0x28, 0x14, (struct Unk02081384 *) a0->mUnk_32e8, 0), 4);
     OS_InitMessageQueue((OSMessageQueue *) a0->mUnk_3440, (OSMessage *) a0->mUnk_3460, 2);
-    a0->mUnk_343c = (s32) func_02000edc((struct Unk020aa0c8 *) ((u8 *) &data_020aa0c8), 0x4000, 4);
+    a0->mUnk_343c = (s32) func_02000edc((struct Unk020aa0c8 *) &data_020aa0c8, 0x4000, 4);
     OS_CreateThread((OSThread *) a0->mUnk_337c, (void (*)(void *)) func_0201fa20, (void *) data_020b6158,
                     (void *) (a0->mUnk_343c + 0x4000), 0x4000, 0x14);
     OS_WakeupThreadDirect((OSThread *) a0->mUnk_337c);
@@ -312,10 +312,10 @@ void func_02020ed0(struct Unk0201fcec *a0) {
         OS_JamMessage((OSMessageQueue *) a0->mUnk_337c.mUnk_c0.mUnk_04, 0, 1);
         OS_JoinThread((OSThread *) &a0->mUnk_337c);
     }
-    func_02000ef8((struct Unk020aa0c8 *) ((Unk020011cc *) &data_020aa0c8), (void *) a0->mUnk_337c.mUnk_c0.mUnk_00);
-    func_02000ef8((struct Unk020aa0c8 *) ((Unk020011cc *) &data_020aa0c8), (void *) a0->mUnk_3378);
-    func_02000ef8((struct Unk020aa0c8 *) ((Unk020011cc *) &data_020aa0c8), (void *) a0->mUnk_3374);
-    func_02000ef8((struct Unk020aa0c8 *) ((Unk020011cc *) &data_020aa0c8), (void *) a0->mUnk_3370);
+    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, (void *) a0->mUnk_337c.mUnk_c0.mUnk_00);
+    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, (void *) a0->mUnk_3378);
+    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, (void *) a0->mUnk_3374);
+    func_02000ef8((struct Unk020aa0c8 *) &data_020aa0c8, (void *) a0->mUnk_3370);
 }
 
 BOOL UnkStruct_0201fd68::func_02020f50(Unk0201fd68D *a1) {
@@ -612,7 +612,7 @@ void func_020215a8(struct Unk020215a8Z *a0, s32 a1) {
     CBinaryFileLoadManage *v1;
 
     v1 = data_020aa2d4;
-    ((CBinaryFileLoadManage *) v1)->func_02002960(0, ((u8 *) &data_020a2f08), 0x73, data_020a2eec);
+    ((CBinaryFileLoadManage *) v1)->func_02002960(0, &data_020a2f08, 0x73, data_020a2eec);
     v1->func_v0(a0->mUnk_30, a1, 0, 0);
     v2 = 0;
     v4 = a0->mUnk_3c;

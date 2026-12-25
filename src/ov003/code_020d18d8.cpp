@@ -389,7 +389,7 @@ void func_ov003_020d19c8(struct Unkov003_020d19c8Z *a0) {
     do {
         v2 = a0->mUnk_00[v1];
         if (v2 != 0) {
-            func_0200c37c((struct Unk020ab014 *) &data_020ab014, v2);
+            func_0200c37c(&data_020ab014, v2);
             a0->mUnk_00[v1] = 0;
         }
         v3 = &a0->mUnk_00[v1];
@@ -571,7 +571,7 @@ extern u8 data_ov003_0211e4a4[];
 void CCaptureContext::func_v2(s32 a1) {
     mUnk_50 = a1;
     func_v10();
-    func_0200e4f0((struct Unk0200e724Z *) ((CCaptureActorDataManage *) &data_ov003_0211e4dc), 0x80);
+    func_0200e4f0((struct Unk0200e724Z *) &data_ov003_0211e4dc, 0x80);
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e4a4, 0x40);
     func_0200e4f0((struct Unk0200e724Z *) data_ov003_0211e46c, 8);
     ((CCaptureContext *) this)->func_ov003_020d1d38();

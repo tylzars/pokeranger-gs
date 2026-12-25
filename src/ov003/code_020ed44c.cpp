@@ -79,7 +79,7 @@ s32 func_ov003_020ed44c(struct Unkov003_020ed91c *a0) {
         s32 k = i * 0xc0;
         func_ov003_020ed44c_inline2(&g->mUnk_04);
         func_0200ac1c(&g->mUnk_04, 0, 0, a + k, 0);
-        ((s32(*)(...)) DC_FlushRange)((void *) func_0200d3f4(&g->mUnk_04.mUnk_1c), 0x20);
+        DC_FlushRange((void *) func_0200d3f4(&g->mUnk_04.mUnk_1c), 0x20);
         func_0200aca8((struct Unk0200aca8Z *) &g->mUnk_04, 0, 0, (e + i) * 0x20, 0x20);
         func_0200abe0(&g->mUnk_04);
         func_0200abec((s32) &g->mUnk_04);
