@@ -776,17 +776,8 @@ void CEnvEffectStormEdge::func_v6() {
     mUnk_84 = 0;
 }
 
-struct Unk0202e800B {
-    /* 00 */ Unk020292c4B *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-};
-
 void CEnvEffectStormEdge::func_v7(struct Unk02033348B *a1) {
-    struct Unk0202e800B *p1 = (struct Unk0202e800B *) a1;
+    Unk02033348B *p1 = (Unk02033348B *) a1;
     Unk020292c4B *v1 __attribute__((aligned(4)));
     u32 v2;
     s32 v3;

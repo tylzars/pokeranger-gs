@@ -1626,7 +1626,7 @@ void CFieldWildPokemon::func_v20(struct Unk02010a20T *a1) {
         if (v8 == 0) {
             return;
         }
-        func_0205651c((struct Unk0205651cW *) v8, (s32) &p1->mUnk_b0);
+        func_0205651c((CPokemonSkill *) v8, (s32) &p1->mUnk_b0);
         return;
     }
     ::func_0205646c((struct Unk0205646c_4 *) a0->mUnk_c08, (s32) &p1->mUnk_b0);

@@ -4,9 +4,9 @@
 #include "main/code_02012314.h"
 #include "main/code_02012fcc.h"
 
+struct Unkov028_020d8fd8Z;
 class IDrawableListener;
 struct Unkov028_020d2fd4X_2;
-struct Unkov028_020d2b2c_2;
 struct Unkov028_020d2924_4;
 struct Unkov028_020d2854;
 struct Unk01ff8050B;
@@ -118,7 +118,7 @@ s32 func_ov028_020d28c0(s32 a0, s32 a1);
 void func_ov028_020d2924(struct Unkov028_020d2924_4 *a0, s32 a1, s32 a2, s32 a3);
 void func_ov028_020d29d4(struct Unkov028_020d29d4Z *a0);
 void func_ov028_020d2a8c(struct Unkov028_020d29d4Z *a0);
-s32 func_ov028_020d2b2c(struct Unkov028_020d2b2c_2 *a0);
+s32 func_ov028_020d2b2c(Unkov028_020d8fd8Z *a0);
 
 void func_ov028_020d2c7c(struct Unkov028_020d2c7c *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov028_020d2cb4(struct Unkov028_020d2c7c *a0, s32 a1);

@@ -31,6 +31,7 @@
 #include "main/code_020620e8.h"
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0203ed84.h"
+#include "ov002/code_0211ccb8.h"
 
 u8 data_ov002_02128b18[20];
 u8 data_ov002_02128b94[20];
@@ -1000,17 +1001,10 @@ struct Unkov002_020d87d4Y_2 {
     /* 04 */ s32 pad_04[1];
 };
 
-struct Unkov002_020d87d4X_2 {
-    /* 0000 */ struct Unkov002_020d87d4Z_2 mUnk_00[1093];
-    /* 2228 */ struct Unkov002_020d87d4Y_2 mUnk_2228;
-    /* 2230 */ s32 pad_2230[13];
-    /* 2264 */ s32 mUnk_2264;
-};
-
-void func_ov002_020d87d4(struct Unkov002_020d87d4X_2 *a0) {
+void func_ov002_020d87d4(Unkov002_020d87d4X *a0) {
     u32 v1 __attribute__((aligned(4)));
-    struct Unkov002_020d87d4Y_2 *v2;
-    struct Unkov002_020d87d4Z_2 *v3;
+    Unkov002_020d87d4Y *v2;
+    Unkov002_020d87d4Z *v3;
 
     if (a0->mUnk_2264 != 0) {
         return;
@@ -1038,18 +1032,10 @@ void func_ov002_020d8830(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     p->mUnk_2268[a1].mUnk_02 = a3;
 }
 
-struct Unkov002_020d8870X_2 {
-    /* 0000 */ struct Unkov002_020d87d4Z_2 mUnk_00[1101];
-    /* 2268 */ s32 pad_2268[1];
-    /* 226c */ struct Unkov002_020d87d4Y_2 mUnk_226c;
-    /* 2274 */ s32 pad_2274[13];
-    /* 22a8 */ s32 mUnk_22a8;
-};
-
-void func_ov002_020d8870(struct Unkov002_020d8870X_2 *a0) {
+void func_ov002_020d8870(Unkov002_020d8870X *a0) {
     u32 v1 __attribute__((aligned(4)));
-    struct Unkov002_020d87d4Y_2 *v2;
-    struct Unkov002_020d87d4Z_2 *v3;
+    Unkov002_020d8870Y *v2;
+    Unkov002_020d8870Z *v3;
 
     if (a0->mUnk_22a8 != 0) {
         return;

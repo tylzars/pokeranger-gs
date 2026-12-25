@@ -35,6 +35,7 @@
 #include "ov002/code_020d6408.h"
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020ed988.h"
+#include "ov002/code_0211ccb8.h"
 
 struct Unkov002_02105abc_42;
 void func_ov002_02105978(UnkStruct_02105938 *a0);
@@ -934,7 +935,7 @@ void CFieldContext::func_v10() {
     data_020b6468.func_02023108();
     ((UnkStruct_020d3894 *) &a0->mUnk_b0)->func_ov002_020d3bc8();
     func_ov002_021048f4((UnkStruct_0210132c *) &data_ov002_02126158.mUnk_08);
-    func_ov002_020d87d4((struct Unkov002_020d87d4X_2 *) a0);
+    func_ov002_020d87d4((Unkov002_020d87d4X *) a0);
     data_020b617c.func_02021f7c();
 }
 

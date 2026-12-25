@@ -298,35 +298,6 @@ struct Unk020293ecB_9 {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unk0202d274 {
-    /* 000 */ u8 pad_00[0x10];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ u8 pad_14[0x8];
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ s32 mUnk_28;
-    /* 02c */ s32 mUnk_2c;
-    /* 030 */ u8 pad_30[0xc];
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ u8 pad_44[0x5a];
-    /* 09e */ u16 mUnk_9e;
-    /* 0a0 */ u8 pad_a0[0x8];
-    /* 0a8 */ struct Unk02029298B_13 mUnk_a8;
-    /* 0cc */ u8 pad_cc[0xa8];
-    /* 174 */ s32 mUnk_174;
-    /* 178 */ u8 pad_178[0x128];
-    /* 2a0 */ struct Unk02029298B_13 mUnk_2a0;
-    /* 2c4 */ u8 pad_2c4[0x88];
-    /* 34c */ struct Unk020293ecB_9 mUnk_34c;
-    /* 368 */ u8 pad_368[0x70];
-    /* 3d8 */ s32 mUnk_3d8;
-    /* 3dc */ struct Unk0202d274C_2 *mUnk_3dc;
-    /* 3e0 */ u8 pad_3e0[0x4];
-    /* 3e4 */ struct Unk0202d274D_2 *mUnk_3e4;
-};
-
 struct Unk0202d274C_2 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x6];
@@ -357,15 +328,15 @@ struct Unk0202d274D_2 {
 typedef s32 (*FN)(...);
 
 void CEnvEffectRain::func_v3(IDrawableListener *a1) {
-    struct Unk0202d274 *a0 = (struct Unk0202d274 *) this;
+    Unk020292c4 *a0 = (Unk020292c4 *) this;
     IDrawableListener *p1 = a1;
     IDrawableListener *v1 __attribute__((aligned(4)));
-    struct Unk0202d274C_2 *v2;
+    Unk0202d274C *v2;
     u32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unk0202d274D_2 *v8;
+    Unk0202d274D *v8;
     s32 v9;
     u32 v10;
     u32 v11;
@@ -385,9 +356,9 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
         } else {
             a0->mUnk_a8.mUnk_18 = v4;
         }
-        func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+        func_020292c4(a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
         a0->mUnk_a8.mUnk_18 = v2->mUnk_00;
-        func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
+        func_020292c4(a0, (struct Unk02029298B_15 *) &a0->mUnk_a8);
         MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
         for (v5 = 0; v5 < a0->mUnk_174; v5++) {
             G3_PushMtx();
@@ -411,7 +382,7 @@ void CEnvEffectRain::func_v3(IDrawableListener *a1) {
                 } else {
                     a0->mUnk_2a0.mUnk_18 = v10;
                 }
-                func_020292c4((struct Unk020292c4 *) a0, (struct Unk02029298B_15 *) &a0->mUnk_2a0);
+                func_020292c4(a0, (struct Unk02029298B_15 *) &a0->mUnk_2a0);
                 MI_SendGXCommand(3, (const void *) a0->mUnk_1c, a0->mUnk_24);
                 a0->mUnk_34c.mUnk_0a = v8->mUnk_38;
                 a0->mUnk_34c.mUnk_08 = v8->mUnk_3a;

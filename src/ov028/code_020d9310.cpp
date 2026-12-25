@@ -43,7 +43,7 @@ void CDemoMenuState::func_v1(struct Unkov028_020d8fd8Z *a1, s32 a2) {
             }
             break;
         case 2:
-            if (func_ov028_020d2b2c((struct Unkov028_020d2b2c_2 *) a1) == 1) {
+            if (func_ov028_020d2b2c((Unkov028_020d8fd8Z *) a1) == 1) {
                 mUnk_04 = 9;
             } else if (func_ov028_020dbc7c(&mUnk_0c) == 1) {
                 mUnk_08 = 0;
@@ -453,7 +453,7 @@ void CDemoContinueState::func_v1(struct Unkov028_020d8fd8Z *param_1, s32 a2) {
                 }
                 a1->mUnk_16c = a1->mUnk_16c & ~3 & ~4;
                 GX_SetVisiblePlane(0);
-                (this)->func_ov028_020d9e38((struct Unkov028_020d8fd8Z *) a1);
+                func_ov028_020d9e38((struct Unkov028_020d8fd8Z *) a1);
                 mUnk_0c = 0;
                 mUnk_04 = 6;
             }

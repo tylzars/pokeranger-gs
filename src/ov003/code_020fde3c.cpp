@@ -19,17 +19,6 @@
 #include "unk_virtuals.h"
 #include "ov003/code_020eb170.h"
 
-struct Unkov003_0211e230_30 {
-    /* 00 */ struct Unkov003_020de054_13 *mUnk_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 pad_1d[0x3];
-    /* 20 */ struct Unkov003_020e461c *mUnk_20;
-};
-
 struct Unk0200b95c_16 {
     /* 00 */ u8 pad_00[0x6b];
     /* 6b */ u8 mUnk_6b;
@@ -295,13 +284,13 @@ struct Unkov003_020fde3cC {
 s32 func_ov003_020fde3c(struct Unkov003_020fde3c *a0) {
     s32 v10;
     s32 v1;
-    struct Unkov003_0211e230_30 *v2;
-    struct Unkov003_020de054_13 *v3;
+    Unkov003_0211e230 *v2;
+    Unkov003_020dd790 *v3;
     struct Unkov003_020eb7a8 *v4;
     struct Unkov003_020fde3cC **v5;
 
     v1 = a0->mUnk_00;
-    v2 = (struct Unkov003_0211e230_30 *) data_ov003_0211e230;
+    v2 = (Unkov003_0211e230 *) data_ov003_0211e230;
     switch (v1) {
         case 0:
             return func_ov003_020e4d80((struct Unkov003_020e4d80Z **) v2);

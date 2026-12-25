@@ -503,36 +503,14 @@ struct Unk02033a30Z_2 {
     /* 08 */ u16 mUnk_08;
 };
 
-struct Unk02033a30Y {
-    /* 000 */ s32 pad_00[28];
-    /* 070 */ s32 mUnk_70;
-    /* 074 */ s32 pad_74[3];
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 pad_84[30];
-    /* 0fc */ s32 mUnk_fc;
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ s32 mUnk_104;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ u16 mUnk_114;
-    /* 116 */ u8 pad_116[0x2];
-    /* 118 */ s32 mUnk_118;
-    /* 11c */ s32 pad_11c[2];
-    /* 124 */ struct Unk02033a30Z_2 mUnk_124;
-    /* 12e */ u8 pad_12e[0xe];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 mUnk_140;
-};
-
 void CEnvEffectPrimTri::func_v27() {
-    struct Unk02033a30Y *a0 = (struct Unk02033a30Y *) this;
-    struct Unk02033a30Z_2 *v1;
+    CEnvEffectPrimTri *a0 = this;
+    Unk02033a30Z *v1;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk02033a30Z_2 *v7;
+    Unk02033a30Z *v7;
     s32 v8;
     s32 v9;
     s32 v10;

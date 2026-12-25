@@ -220,30 +220,22 @@ struct Unkov003_020e94d4Z_2 {
     /* 08 */ s32 (*mUnk_08)(...);
 };
 
-struct Unkov003_020e94d4Y_2 {
-    /* 00 */ struct Unkov003_020e94d4Z_2 *mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 struct Unkov003_020e94d4X_2 {
     /* 000 */ s32 pad_00[775];
-    /* c1c */ struct Unkov003_020e94d4Y_2 *mUnk_c1c[15];
+    /* c1c */ CCapturePokeAssistMaelstrom *mUnk_c1c[15];
     /* c58 */ s32 mUnk_c58;
     /* c5c */ s32 pad_c5c[3];
     /* c68 */ s32 mUnk_c68;
 };
 
-struct Unkov003_020e94d4Y_2 *func_ov003_020e94d4(struct Unkov003_020e94d4X_2 *a0, s32 a1, s32 a2) {
-    struct Unkov003_020e94d4Y_2 *v1 __attribute__((aligned(4)));
+CCapturePokeAssistMaelstrom *func_ov003_020e94d4(struct Unkov003_020e94d4X_2 *a0, s32 a1, s32 a2) {
+    CCapturePokeAssistMaelstrom *v1 __attribute__((aligned(4)));
     s32 v5;
 
     v1 = 0;
     if (a1 == 6) {
-        v1 = (struct Unkov003_020e94d4Y_2 *) new CCapturePokeAssistMaelstrom;
-        ((CCapturePokeAssistMaelstrom *) v1)->func_v2();
+        v1 = (CCapturePokeAssistMaelstrom *) new CCapturePokeAssistMaelstrom;
+        v1->func_v2();
     }
     if (!v1) {
         return 0;

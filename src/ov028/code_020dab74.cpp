@@ -334,18 +334,12 @@ struct Unkov028_020d233c_3 {
     /* 668 */ s32 mUnk_668;
 };
 
-struct Unkov028_020dd700_3 {
-    /* 00 */ struct Unkov028_020d233c_3 *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-    /* 10 */ void *mUnk_10;
-};
-
 void func_ov028_020db290(CActor *a0) {
-    func_02010668((void *) a0,
-                  (void *) func_0200e724(
-                      (struct Unk0200e724Z *) (*(struct Unkov028_020dd700_3 *) &data_ov028_020dd700).mUnk_00->mUnk_17c,
-                      0x257c, -1, 5, 0, 0, 0, 0, 0, 0),
-                  0);
+    func_02010668(
+        (void *) a0,
+        (void *) func_0200e724((struct Unk0200e724Z *) (*(Unkov028_020dd700 *) &data_ov028_020dd700).mUnk_00->mUnk_17c,
+                               0x257c, -1, 5, 0, 0, 0, 0, 0, 0),
+        0);
     a0->func_v6();
     a0->func_v5(1, 0);
     a0->func_v9(0x80000, 0x60000);

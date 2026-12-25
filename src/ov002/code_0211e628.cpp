@@ -665,32 +665,6 @@ struct Unkov002_020df420B_7 {
     /* 08 */ u8 pad_08[0xc];
 };
 
-struct Unkov002_02126158_6 {
-    /* 000 */ void *mUnk_00;
-    /* 004 */ u8 pad_04[0x4];
-    /* 008 */ void *mUnk_08;
-    /* 00c */ u8 pad_0c[0x48];
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ u8 pad_58[0x8];
-    /* 060 */ s32 mUnk_60;
-    /* 064 */ u8 pad_64[0x8];
-    /* 06c */ s32 mUnk_6c;
-    /* 070 */ u8 pad_70[0x4];
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ struct Unkov002_020df3acB **mUnk_78;
-    /* 07c */ u8 pad_7c[0x250];
-    /* 2cc */ s32 mUnk_2cc;
-    /* 2d0 */ u8 pad_2d0[0xd0];
-    /* 3a0 */ s32 mUnk_3a0;
-    /* 3a4 */ u8 pad_3a4[0x110];
-    /* 4b4 */ struct Unkov002_020df420B_7 mUnk_4b4[3];
-    /* 4f0 */ u8 pad_4f0[0x10];
-    /* 500 */ u8 mUnk_500;
-    /* 501 */ u8 pad_501[0x2a7];
-    /* 7a8 */ struct Unkov002_020ee804 *mUnk_7a8;
-    /* 7ac */ struct Unkov002_0211f668_2 *mUnk_7ac;
-};
-
 struct Unkov002_0211f668_2 {
     /* 000 */ struct Unkov002_0211f668B *mUnk_00;
     /* 004 */ s32 mUnk_04;
@@ -705,9 +679,9 @@ struct Unkov002_0211f668_2 {
 };
 
 s32 func_ov002_0211ecd4(void) {
-    struct Unkov002_02126158_6 *v1 = (struct Unkov002_02126158_6 *) &data_ov002_021261ec;
+    CFieldToCaptureState *v1 = (CFieldToCaptureState *) &data_ov002_021261ec;
     s32 r = 0;
-    struct Unkov002_0211f668_2 *v2 = v1->mUnk_7ac;
+    Unkov002_020de3d4B *v2 = v1->mUnk_7ac;
     if (v2) {
         r = func_ov002_020de514((void *) v1,
                                 (struct Unkov002_020de514 *) func_02012dd0(
@@ -923,10 +897,9 @@ s32 func_ov002_0211efac(struct Unkov002_0211efac *a0) {
     v11 = w.mUnk_00 + (v3 << 0xc);
     v12 = w.mUnk_04 + (v4 << 0xc);
     if (func_ov002_0211ec74(v1)) {
-        func_ov002_020ddb80((CFieldToCaptureState *) ((struct Unkov002_02126158_6 *) &data_ov002_021261ec), v1,
-                            v11 >> 0xc, v12 >> 0xc, 0);
-        func_ov002_020ddbd0((struct Unkov002_020ddbd0U_2 *) ((struct Unkov002_02126158_6 *) &data_ov002_021261ec), v1,
-                            v2);
+        func_ov002_020ddb80((CFieldToCaptureState *) ((CFieldToCaptureState *) &data_ov002_021261ec), v1, v11 >> 0xc,
+                            v12 >> 0xc, 0);
+        func_ov002_020ddbd0((struct Unkov002_020ddbd0U_2 *) ((CFieldToCaptureState *) &data_ov002_021261ec), v1, v2);
     }
     return 0;
 }

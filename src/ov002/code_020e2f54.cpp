@@ -150,14 +150,6 @@ void CFieldToSignState::func_v1(CFieldContext *a1, s32 a2) {
 
 CFieldToSignState::CFieldToSignState() {}
 
-struct Unkov002_020e3040B {
-    /* 0000 */ struct Unkov002_020e3040C *mUnk_00;
-    /* 0004 */ u8 pad_04[0x1f44];
-    /* 1f48 */ struct Unkov002_020e3040D *mUnk_1f48;
-    /* 1f4c */ u8 pad_1f4c[0x18];
-    /* 1f64 */ s32 mUnk_1f64;
-};
-
 struct Unkov002_020e3040C {
     /* 00 */ u8 pad_00[0x2c];
     /* 2c */ s32 (*mUnk_2c)(...);
@@ -176,8 +168,8 @@ struct Unkov002_020e3040Z {
 };
 
 void CFieldToSignState::func_v0(CFieldContext *param_1) {
-    struct Unkov002_020e3040B *a1 = (struct Unkov002_020e3040B *) param_1;
-    struct Unkov002_020e3040D *v1;
+    CFieldContext *a1 = (CFieldContext *) param_1;
+    CFieldUpper *v1;
     struct Unkov002_020e3040Z **v2;
 
     mUnk_04 = 0;
@@ -191,7 +183,7 @@ void CFieldToSignState::func_v0(CFieldContext *param_1) {
     v1 = a1->mUnk_1f48;
     v1->mUnk_1c = 0;
     v1->mUnk_14 = 0;
-    v2 = (Unkov002_020e3040Z **) (((CFieldContext *) a1)->func_v11(-1));
+    v2 = (Unkov002_020e3040Z **) (a1->func_v11(-1));
     ((CFieldPlayer *) v2)->func_v35();
 }
 

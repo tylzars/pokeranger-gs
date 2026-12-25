@@ -7,7 +7,6 @@
 struct Unkov003_020e94a0_16;
 struct Unkov003_020e92ac_3;
 struct Unkov003_020e94d4X_2;
-struct Unkov003_020e94d4Y_2;
 struct Unkov003_020e93ac_8;
 struct Unk01ff8050B;
 struct Unkov003_020e92f4W;
@@ -148,7 +147,7 @@ void func_ov003_020e92c8(struct Unkov003_020e92f4W *a0, struct Unkov003_020e9580
 void func_ov003_020e92f4(struct Unkov003_020e92f4W *a0);
 s32 func_ov003_020e93ac(struct Unkov003_020e93ac_8 *a0, s32 a1);
 void func_ov003_020e94a0(struct Unkov003_020e94a0 *a0);
-struct Unkov003_020e94d4Y_2 *func_ov003_020e94d4(struct Unkov003_020e94d4X_2 *a0, s32 a1, s32 a2);
+CCapturePokeAssistMaelstrom *func_ov003_020e94d4(struct Unkov003_020e94d4X_2 *a0, s32 a1, s32 a2);
 s32 func_ov003_020e9580(struct Unkov003_020e94a0 *a0, s32 a1);
 void func_ov003_020e96cc(struct Unkov003_020e94a0 *a0);
 void func_ov003_020e9860(struct Unkov003_020e92ac_3 *a0);
